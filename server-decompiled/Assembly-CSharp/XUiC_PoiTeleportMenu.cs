@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FCD RID: 4045
+// Token: 0x02000FCF RID: 4047
 [Preserve]
 public class XUiC_PoiTeleportMenu : XUiController
 {
-	// Token: 0x06007F24 RID: 32548 RVA: 0x00306AA8 File Offset: 0x00304CA8
+	// Token: 0x06007F4A RID: 32586 RVA: 0x00308314 File Offset: 0x00306514
 	public override void Init()
 	{
 		base.Init();
@@ -22,21 +22,21 @@ public class XUiC_PoiTeleportMenu : XUiController
 		this.cbxFilterTier.OnValueChanged += this.CbxFilterTier_OnValueChanged;
 	}
 
-	// Token: 0x06007F25 RID: 32549 RVA: 0x00306B72 File Offset: 0x00304D72
+	// Token: 0x06007F4B RID: 32587 RVA: 0x003083DE File Offset: 0x003065DE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CbxFilterTier_OnValueChanged(XUiController _sender, long _oldValue, long _newValue)
 	{
 		this.list.FilterTier = (int)_newValue;
 	}
 
-	// Token: 0x06007F26 RID: 32550 RVA: 0x00306B81 File Offset: 0x00304D81
+	// Token: 0x06007F4C RID: 32588 RVA: 0x003083ED File Offset: 0x003065ED
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void FilterSmall_Changed(XUiC_ToggleButton _sender, bool _newvalue)
 	{
 		this.list.FilterSmallPois = _newvalue;
 	}
 
-	// Token: 0x06007F27 RID: 32551 RVA: 0x00306B8F File Offset: 0x00304D8F
+	// Token: 0x06007F4D RID: 32589 RVA: 0x003083FB File Offset: 0x003065FB
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onListEntryClicked(XUiC_List<XUiC_PoiList.PoiListEntry> _list, XUiC_PoiList.PoiListEntry _entry)
 	{
@@ -46,28 +46,28 @@ public class XUiC_PoiTeleportMenu : XUiController
 		}
 	}
 
-	// Token: 0x06007F28 RID: 32552 RVA: 0x00306B9B File Offset: 0x00304D9B
+	// Token: 0x06007F4E RID: 32590 RVA: 0x00308407 File Offset: 0x00306607
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void EntryPressed(XUiC_PoiList.PoiListEntry _key)
 	{
 		this.xui.playerUI.entityPlayer.Teleport(_key.prefabInstance.boundingBoxPosition.ToVector3(), 45f);
 	}
 
-	// Token: 0x06007F29 RID: 32553 RVA: 0x00306BC7 File Offset: 0x00304DC7
+	// Token: 0x06007F4F RID: 32591 RVA: 0x00308433 File Offset: 0x00306633
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.cbxFilterTier.Max = (long)this.list.MaxTier;
 	}
 
-	// Token: 0x04005E77 RID: 24183
+	// Token: 0x04005E8C RID: 24204
 	public static string ID = "";
 
-	// Token: 0x04005E78 RID: 24184
+	// Token: 0x04005E8D RID: 24205
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_PoiList list;
 
-	// Token: 0x04005E79 RID: 24185
+	// Token: 0x04005E8E RID: 24206
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxInt cbxFilterTier;
 }

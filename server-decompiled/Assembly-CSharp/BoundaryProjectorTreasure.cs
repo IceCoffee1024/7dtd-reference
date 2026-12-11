@@ -1,11 +1,11 @@
 ﻿using System;
 
-// Token: 0x02001393 RID: 5011
+// Token: 0x02001398 RID: 5016
 public class BoundaryProjectorTreasure : BoundaryProjector
 {
-	// Token: 0x170012E0 RID: 4832
-	// (get) Token: 0x06009D62 RID: 40290 RVA: 0x003B746C File Offset: 0x003B566C
-	// (set) Token: 0x06009D63 RID: 40291 RVA: 0x003B7474 File Offset: 0x003B5674
+	// Token: 0x170012E6 RID: 4838
+	// (get) Token: 0x06009D9B RID: 40347 RVA: 0x003B99C8 File Offset: 0x003B7BC8
+	// (set) Token: 0x06009D9C RID: 40348 RVA: 0x003B99D0 File Offset: 0x003B7BD0
 	public bool WithinRadius
 	{
 		get
@@ -22,8 +22,8 @@ public class BoundaryProjectorTreasure : BoundaryProjector
 		}
 	}
 
-	// Token: 0x170012E1 RID: 4833
-	// (get) Token: 0x06009D64 RID: 40292 RVA: 0x003B748C File Offset: 0x003B568C
+	// Token: 0x170012E7 RID: 4839
+	// (get) Token: 0x06009D9D RID: 40349 RVA: 0x003B99E8 File Offset: 0x003B7BE8
 	public float CurrentRadius
 	{
 		get
@@ -32,7 +32,7 @@ public class BoundaryProjectorTreasure : BoundaryProjector
 		}
 	}
 
-	// Token: 0x06009D65 RID: 40293 RVA: 0x003B74A4 File Offset: 0x003B56A4
+	// Token: 0x06009D9E RID: 40350 RVA: 0x003B9A00 File Offset: 0x003B7C00
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void SetupProjectors()
 	{
@@ -40,14 +40,14 @@ public class BoundaryProjectorTreasure : BoundaryProjector
 		base.SetAutoRotate(0, true, 2f);
 	}
 
-	// Token: 0x06009D66 RID: 40294 RVA: 0x003B74BF File Offset: 0x003B56BF
+	// Token: 0x06009D9F RID: 40351 RVA: 0x003B9A1B File Offset: 0x003B7C1B
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void HandleWithinRadiusChange()
 	{
 		base.SetGlow(0, this.withinRadius);
 	}
 
-	// Token: 0x040076D4 RID: 30420
+	// Token: 0x040076F8 RID: 30456
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool withinRadius;

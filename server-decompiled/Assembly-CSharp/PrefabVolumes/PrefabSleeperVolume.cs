@@ -3,10 +3,10 @@ using System.Collections.Generic;
 
 namespace PrefabVolumes
 {
-	// Token: 0x0200191A RID: 6426
+	// Token: 0x0200192C RID: 6444
 	public class PrefabSleeperVolume : PrefabVolumeAbs<PrefabSleeperVolume>
 	{
-		// Token: 0x0600C5E3 RID: 50659 RVA: 0x0048B678 File Offset: 0x00489878
+		// Token: 0x0600C653 RID: 50771 RVA: 0x0048E95C File Offset: 0x0048CB5C
 		public override void Reset()
 		{
 			base.Reset();
@@ -20,7 +20,7 @@ namespace PrefabVolumes
 			this.minScript = null;
 		}
 
-		// Token: 0x0600C5E4 RID: 50660 RVA: 0x0048B6C8 File Offset: 0x004898C8
+		// Token: 0x0600C654 RID: 50772 RVA: 0x0048E9AC File Offset: 0x0048CBAC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void CopyValues(PrefabVolumeAbs<PrefabSleeperVolume> _target, bool _nonBasicOnly = false)
 		{
@@ -40,8 +40,8 @@ namespace PrefabVolumes
 			prefabSleeperVolume.minScript = this.minScript;
 		}
 
-		// Token: 0x170018F3 RID: 6387
-		// (get) Token: 0x0600C5E5 RID: 50661 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x17001909 RID: 6409
+		// (get) Token: 0x0600C655 RID: 50773 RVA: 0x00010C96 File Offset: 0x0000EE96
 		public override PrefabVolumeAbs.EVolumeType VolumeType
 		{
 			get
@@ -50,8 +50,8 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x170018F4 RID: 6388
-		// (get) Token: 0x0600C5E6 RID: 50662 RVA: 0x0048B758 File Offset: 0x00489958
+		// Token: 0x1700190A RID: 6410
+		// (get) Token: 0x0600C656 RID: 50774 RVA: 0x0048EA3C File Offset: 0x0048CC3C
 		public override int SerializedSize
 		{
 			get
@@ -64,7 +64,7 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x0600C5E7 RID: 50663 RVA: 0x0048B80C File Offset: 0x00489A0C
+		// Token: 0x0600C657 RID: 50775 RVA: 0x0048EAF0 File Offset: 0x0048CCF0
 		public override void Read(PooledBinaryReader _br)
 		{
 			base.Read(_br);
@@ -78,7 +78,7 @@ namespace PrefabVolumes
 			this.minScript = _br.ReadString();
 		}
 
-		// Token: 0x0600C5E8 RID: 50664 RVA: 0x0048B880 File Offset: 0x00489A80
+		// Token: 0x0600C658 RID: 50776 RVA: 0x0048EB64 File Offset: 0x0048CD64
 		public override void Write(PooledBinaryWriter _bw)
 		{
 			base.Write(_bw);
@@ -92,13 +92,13 @@ namespace PrefabVolumes
 			_bw.Write(this.minScript ?? "");
 		}
 
-		// Token: 0x0600C5E9 RID: 50665 RVA: 0x0048B8FD File Offset: 0x00489AFD
+		// Token: 0x0600C659 RID: 50777 RVA: 0x0048EBE1 File Offset: 0x0048CDE1
 		public void SetTrigger(SleeperVolume.ETriggerType _type)
 		{
 			this.flags = (this.flags & -8) | (int)_type;
 		}
 
-		// Token: 0x0600C5EA RID: 50666 RVA: 0x0048B910 File Offset: 0x00489B10
+		// Token: 0x0600C65A RID: 50778 RVA: 0x0048EBF4 File Offset: 0x0048CDF4
 		public void SetTriggeredByFlag(byte _index)
 		{
 			if (!this.triggeredByIndices.Contains(_index))
@@ -107,25 +107,25 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x0600C5EB RID: 50667 RVA: 0x0048B92C File Offset: 0x00489B2C
+		// Token: 0x0600C65B RID: 50779 RVA: 0x0048EC10 File Offset: 0x0048CE10
 		public void ClearTriggeredBy()
 		{
 			this.triggeredByIndices.Clear();
 		}
 
-		// Token: 0x0600C5EC RID: 50668 RVA: 0x0048B939 File Offset: 0x00489B39
+		// Token: 0x0600C65C RID: 50780 RVA: 0x0048EC1D File Offset: 0x0048CE1D
 		public void RemoveTriggeredByFlag(byte _index)
 		{
 			this.triggeredByIndices.Remove(_index);
 		}
 
-		// Token: 0x0600C5ED RID: 50669 RVA: 0x0048B948 File Offset: 0x00489B48
+		// Token: 0x0600C65D RID: 50781 RVA: 0x0048EC2C File Offset: 0x0048CE2C
 		public bool HasTriggeredBy(byte _index)
 		{
 			return this.triggeredByIndices.Contains(_index);
 		}
 
-		// Token: 0x0600C5EE RID: 50670 RVA: 0x0048B958 File Offset: 0x00489B58
+		// Token: 0x0600C65E RID: 50782 RVA: 0x0048EC3C File Offset: 0x0048CE3C
 		public void ToggleTriggeredByFlag(byte layer)
 		{
 			int num = this.triggeredByIndices.IndexOf(layer);
@@ -137,37 +137,37 @@ namespace PrefabVolumes
 			this.triggeredByIndices.Add(layer);
 		}
 
-		// Token: 0x0600C5EF RID: 50671 RVA: 0x0048B98F File Offset: 0x00489B8F
+		// Token: 0x0600C65F RID: 50783 RVA: 0x0048EC73 File Offset: 0x0048CE73
 		public bool HasAnyTriggeredBy()
 		{
 			return this.triggeredByIndices.Count > 0;
 		}
 
-		// Token: 0x040095A6 RID: 38310
+		// Token: 0x04009611 RID: 38417
 		public string groupName;
 
-		// Token: 0x040095A7 RID: 38311
+		// Token: 0x04009612 RID: 38418
 		public bool isPriority;
 
-		// Token: 0x040095A8 RID: 38312
+		// Token: 0x04009613 RID: 38419
 		public bool isQuestExclude;
 
-		// Token: 0x040095A9 RID: 38313
+		// Token: 0x04009614 RID: 38420
 		public short spawnCountMin;
 
-		// Token: 0x040095AA RID: 38314
+		// Token: 0x04009615 RID: 38421
 		public short spawnCountMax;
 
-		// Token: 0x040095AB RID: 38315
+		// Token: 0x04009616 RID: 38422
 		public short groupId;
 
-		// Token: 0x040095AC RID: 38316
+		// Token: 0x04009617 RID: 38423
 		public int flags;
 
-		// Token: 0x040095AD RID: 38317
+		// Token: 0x04009618 RID: 38424
 		public string minScript;
 
-		// Token: 0x040095AE RID: 38318
+		// Token: 0x04009619 RID: 38425
 		public readonly List<byte> triggeredByIndices = new List<byte>();
 	}
 }

@@ -6,7 +6,7 @@ using UnityEngine;
 [AddComponentMenu("NGUI/Examples/Play Idle Animations")]
 public class PlayIdleAnimations : MonoBehaviour
 {
-	// Token: 0x060001BE RID: 446 RVA: 0x000105A4 File Offset: 0x0000E7A4
+	// Token: 0x060001BD RID: 445 RVA: 0x000103D8 File Offset: 0x0000E5D8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
@@ -38,7 +38,7 @@ public class PlayIdleAnimations : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060001BF RID: 447 RVA: 0x000106BC File Offset: 0x0000E8BC
+	// Token: 0x060001BE RID: 446 RVA: 0x000104F0 File Offset: 0x0000E6F0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{

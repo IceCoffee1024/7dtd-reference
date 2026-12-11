@@ -4,11 +4,11 @@ using System.Collections.Generic;
 
 namespace UniLinq
 {
-	// Token: 0x0200180E RID: 6158
+	// Token: 0x0200181E RID: 6174
 	public interface IGrouping<TKey, TElement> : IEnumerable<TElement>, IEnumerable
 	{
-		// Token: 0x170017D1 RID: 6097
-		// (get) Token: 0x0600BF21 RID: 48929
+		// Token: 0x170017E7 RID: 6119
+		// (get) Token: 0x0600BF87 RID: 49031
 		TKey Key { get; }
 	}
 }

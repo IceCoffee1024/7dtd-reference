@@ -2,24 +2,24 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 
-// Token: 0x02000CEE RID: 3310
+// Token: 0x02000CEF RID: 3311
 public class NetPackageMeasure
 {
-	// Token: 0x060064EC RID: 25836 RVA: 0x0027BBC9 File Offset: 0x00279DC9
+	// Token: 0x0600650D RID: 25869 RVA: 0x0027CF41 File Offset: 0x0027B141
 	public NetPackageMeasure(double _windowSizeSeconds)
 	{
 		this.timeWindowTicks = (long)(_windowSizeSeconds * (double)Stopwatch.Frequency);
 		this.timer.Start();
 	}
 
-	// Token: 0x060064ED RID: 25837 RVA: 0x0027BC01 File Offset: 0x00279E01
+	// Token: 0x0600650E RID: 25870 RVA: 0x0027CF79 File Offset: 0x0027B179
 	public void AddSample(long _totalBytes)
 	{
 		this.samples.AddLast(new NetPackageMeasure.Sample(this.timer.ElapsedTicks, _totalBytes));
 		this.totalSent += _totalBytes;
 	}
 
-	// Token: 0x060064EE RID: 25838 RVA: 0x0027BC30 File Offset: 0x00279E30
+	// Token: 0x0600650F RID: 25871 RVA: 0x0027CFA8 File Offset: 0x0027B1A8
 	public void RecalculateTotals()
 	{
 		this.timer.Stop();
@@ -32,35 +32,35 @@ public class NetPackageMeasure
 		this.timer.Start();
 	}
 
-	// Token: 0x04004EC5 RID: 20165
+	// Token: 0x04004ED8 RID: 20184
 	[PublicizedFrom(EAccessModifier.Private)]
 	public long timeWindowTicks;
 
-	// Token: 0x04004EC6 RID: 20166
+	// Token: 0x04004ED9 RID: 20185
 	[PublicizedFrom(EAccessModifier.Private)]
 	public LinkedList<NetPackageMeasure.Sample> samples = new LinkedList<NetPackageMeasure.Sample>();
 
-	// Token: 0x04004EC7 RID: 20167
+	// Token: 0x04004EDA RID: 20186
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Stopwatch timer = new Stopwatch();
 
-	// Token: 0x04004EC8 RID: 20168
+	// Token: 0x04004EDB RID: 20187
 	public long totalSent;
 
-	// Token: 0x02000CEF RID: 3311
+	// Token: 0x02000CF0 RID: 3312
 	public struct Sample
 	{
-		// Token: 0x060064EF RID: 25839 RVA: 0x0027BCBF File Offset: 0x00279EBF
+		// Token: 0x06006510 RID: 25872 RVA: 0x0027D037 File Offset: 0x0027B237
 		public Sample(long _timestamp, long _totalBytesSent)
 		{
 			this.timestamp = _timestamp;
 			this.totalBytesSent = _totalBytesSent;
 		}
 
-		// Token: 0x04004EC9 RID: 20169
+		// Token: 0x04004EDC RID: 20188
 		public long totalBytesSent;
 
-		// Token: 0x04004ECA RID: 20170
+		// Token: 0x04004EDD RID: 20189
 		public long timestamp;
 	}
 }

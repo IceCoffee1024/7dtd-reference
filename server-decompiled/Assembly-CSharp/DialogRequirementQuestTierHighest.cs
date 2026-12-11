@@ -3,12 +3,12 @@ using System.Globalization;
 using SandboxOptions;
 using UnityEngine.Scripting;
 
-// Token: 0x02000301 RID: 769
+// Token: 0x02000300 RID: 768
 [Preserve]
 public class DialogRequirementQuestTierHighest : BaseDialogRequirement
 {
-	// Token: 0x1700026E RID: 622
-	// (get) Token: 0x060015BF RID: 5567 RVA: 0x00047076 File Offset: 0x00045276
+	// Token: 0x1700026D RID: 621
+	// (get) Token: 0x060015C9 RID: 5577 RVA: 0x0004700E File Offset: 0x0004520E
 	public override BaseDialogRequirement.RequirementTypes RequirementType
 	{
 		get
@@ -17,13 +17,13 @@ public class DialogRequirementQuestTierHighest : BaseDialogRequirement
 		}
 	}
 
-	// Token: 0x060015C0 RID: 5568 RVA: 0x000321FF File Offset: 0x000303FF
+	// Token: 0x060015CA RID: 5578 RVA: 0x00032197 File Offset: 0x00030397
 	public override string GetRequiredDescription(EntityPlayer player)
 	{
 		return "";
 	}
 
-	// Token: 0x060015C1 RID: 5569 RVA: 0x00081BF8 File Offset: 0x0007FDF8
+	// Token: 0x060015CB RID: 5579 RVA: 0x00081CEC File Offset: 0x0007FEEC
 	public override bool CheckRequirement(EntityPlayer player, EntityNPC talkingTo)
 	{
 		int num = StringParsers.ParseSInt32(base.Value, 0, -1, NumberStyles.Integer);

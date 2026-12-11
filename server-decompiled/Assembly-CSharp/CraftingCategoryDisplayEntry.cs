@@ -1,14 +1,14 @@
 ﻿using System;
 
-// Token: 0x020010FE RID: 4350
+// Token: 0x02001100 RID: 4352
 public class CraftingCategoryDisplayEntry
 {
-	// Token: 0x040066BF RID: 26303
+	// Token: 0x040066D4 RID: 26324
 	public string Name = "";
 
-	// Token: 0x040066C0 RID: 26304
+	// Token: 0x040066D5 RID: 26325
 	public string Icon = "";
 
-	// Token: 0x040066C1 RID: 26305
+	// Token: 0x040066D6 RID: 26326
 	public string DisplayName = "";
 }

@@ -4,11 +4,11 @@ using MusicUtils.Enums;
 
 namespace DynamicMusic
 {
-	// Token: 0x02001ACC RID: 6860
+	// Token: 0x02001ADE RID: 6878
 	public interface IConfiguration<T> : IConfiguration
 	{
-		// Token: 0x17001A05 RID: 6661
-		// (get) Token: 0x0600CF4B RID: 53067
+		// Token: 0x17001A1B RID: 6683
+		// (get) Token: 0x0600CFBB RID: 53179
 		Dictionary<LayerType, T> Layers { get; }
 	}
 }

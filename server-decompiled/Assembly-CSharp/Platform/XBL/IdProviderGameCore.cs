@@ -4,19 +4,19 @@ using Platform.Shared;
 
 namespace Platform.XBL
 {
-	// Token: 0x02001C59 RID: 7257
+	// Token: 0x02001C6B RID: 7275
 	public class IdProviderGameCore
 	{
-		// Token: 0x17001B55 RID: 6997
-		// (get) Token: 0x0600D746 RID: 55110 RVA: 0x004D407B File Offset: 0x004D227B
-		// (set) Token: 0x0600D747 RID: 55111 RVA: 0x004D4083 File Offset: 0x004D2283
+		// Token: 0x17001B6D RID: 7021
+		// (get) Token: 0x0600D7BD RID: 55229 RVA: 0x004D771B File Offset: 0x004D591B
+		// (set) Token: 0x0600D7BE RID: 55230 RVA: 0x004D7723 File Offset: 0x004D5923
 		public UserIdentifierXbl Id
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x0600D748 RID: 55112 RVA: 0x004D408C File Offset: 0x004D228C
+		// Token: 0x0600D7BF RID: 55231 RVA: 0x004D772C File Offset: 0x004D592C
 		public IdProviderGameCore(User _nativeUser, IUserClient _crossplatformUser)
 		{
 			this.m_nativeUser = _nativeUser;
@@ -28,7 +28,7 @@ namespace Platform.XBL
 			this.m_nativeUser.UserLoggedIn += this.NativeLogin;
 		}
 
-		// Token: 0x0600D749 RID: 55113 RVA: 0x004D40C8 File Offset: 0x004D22C8
+		// Token: 0x0600D7C0 RID: 55232 RVA: 0x004D7768 File Offset: 0x004D5968
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void NativeLogin(IPlatform _platform)
 		{
@@ -37,7 +37,7 @@ namespace Platform.XBL
 			XblXuidMapper.SetXuid(this.Id, this.m_nativeUser.Xuid);
 		}
 
-		// Token: 0x0600D74A RID: 55114 RVA: 0x004D4118 File Offset: 0x004D2318
+		// Token: 0x0600D7C1 RID: 55233 RVA: 0x004D77B8 File Offset: 0x004D59B8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void CrossplatformLogin(IPlatform _platform)
 		{
@@ -57,7 +57,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D74B RID: 55115 RVA: 0x004D419C File Offset: 0x004D239C
+		// Token: 0x0600D7C2 RID: 55234 RVA: 0x004D783C File Offset: 0x004D5A3C
 		public bool LoadOfflineId()
 		{
 			UserIdentifierXbl userIdentifierXbl;
@@ -70,7 +70,7 @@ namespace Platform.XBL
 			return false;
 		}
 
-		// Token: 0x0400A393 RID: 41875
+		// Token: 0x0400A402 RID: 41986
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly User m_nativeUser;
 	}

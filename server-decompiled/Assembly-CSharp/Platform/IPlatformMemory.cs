@@ -2,10 +2,10 @@
 
 namespace Platform
 {
-	// Token: 0x02001BDA RID: 7130
+	// Token: 0x02001BEC RID: 7148
 	public interface IPlatformMemory
 	{
-		// Token: 0x0600D501 RID: 54529
+		// Token: 0x0600D572 RID: 54642
 		IPlatformMemorySampler CreateSampler();
 	}
 }

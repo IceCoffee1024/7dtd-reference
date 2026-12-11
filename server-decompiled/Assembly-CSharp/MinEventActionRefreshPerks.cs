@@ -6,7 +6,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class MinEventActionRefreshPerks : MinEventActionBase
 {
-	// Token: 0x06003756 RID: 14166 RVA: 0x0016C939 File Offset: 0x0016AB39
+	// Token: 0x06003771 RID: 14193 RVA: 0x0016D061 File Offset: 0x0016B261
 	public override void Execute(MinEventParams _params)
 	{
 		if (_params.Self.Progression == null)
@@ -16,7 +16,7 @@ public class MinEventActionRefreshPerks : MinEventActionBase
 		_params.Self.Progression.RefreshPerks(this.attribute);
 	}
 
-	// Token: 0x06003757 RID: 14167 RVA: 0x0016C960 File Offset: 0x0016AB60
+	// Token: 0x06003772 RID: 14194 RVA: 0x0016D088 File Offset: 0x0016B288
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -28,7 +28,7 @@ public class MinEventActionRefreshPerks : MinEventActionBase
 		return flag;
 	}
 
-	// Token: 0x04002C92 RID: 11410
+	// Token: 0x04002CA0 RID: 11424
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string attribute = "";
 }

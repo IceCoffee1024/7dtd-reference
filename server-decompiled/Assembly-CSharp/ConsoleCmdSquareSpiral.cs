@@ -4,12 +4,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020002A7 RID: 679
+// Token: 0x020002A6 RID: 678
 [Preserve]
 public class ConsoleCmdSquareSpiral : ConsoleCmdAbstract
 {
-	// Token: 0x17000213 RID: 531
-	// (get) Token: 0x06001397 RID: 5015 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000212 RID: 530
+	// (get) Token: 0x060013A2 RID: 5026 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -18,28 +18,28 @@ public class ConsoleCmdSquareSpiral : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001398 RID: 5016 RVA: 0x00077D54 File Offset: 0x00075F54
+	// Token: 0x060013A3 RID: 5027 RVA: 0x00077E30 File Offset: 0x00076030
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "squarespiral", "sqs" };
 	}
 
-	// Token: 0x06001399 RID: 5017 RVA: 0x00077D6C File Offset: 0x00075F6C
+	// Token: 0x060013A4 RID: 5028 RVA: 0x00077E48 File Offset: 0x00076048
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Move the player chunk by chunk in a square spiral. Will start off paused and required un-pausing. Also gives god mode and flying at the start.";
 	}
 
-	// Token: 0x0600139A RID: 5018 RVA: 0x00077D73 File Offset: 0x00075F73
+	// Token: 0x060013A5 RID: 5029 RVA: 0x00077E4F File Offset: 0x0007604F
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "<s[tart] [chunks per auto-pause]|p[ause]|r[eset]|waitmode [minimal|meshes|displayed]>";
 	}
 
-	// Token: 0x0600139B RID: 5019 RVA: 0x00077D7A File Offset: 0x00075F7A
+	// Token: 0x060013A6 RID: 5030 RVA: 0x00077E56 File Offset: 0x00076056
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (!this.ExecuteInternal(_params, _senderInfo))
@@ -48,7 +48,7 @@ public class ConsoleCmdSquareSpiral : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x0600139C RID: 5020 RVA: 0x00077D98 File Offset: 0x00075F98
+	// Token: 0x060013A7 RID: 5031 RVA: 0x00077E74 File Offset: 0x00076074
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool ExecuteInternal(List<string> _params, CommandSenderInfo _senderInfo)
 	{
@@ -174,7 +174,7 @@ public class ConsoleCmdSquareSpiral : ConsoleCmdAbstract
 		return true;
 	}
 
-	// Token: 0x0600139D RID: 5021 RVA: 0x00077FA8 File Offset: 0x000761A8
+	// Token: 0x060013A8 RID: 5032 RVA: 0x00078084 File Offset: 0x00076284
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void MacroStart(int _chunksPerAutoPause)
 	{
@@ -189,7 +189,7 @@ public class ConsoleCmdSquareSpiral : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x0600139E RID: 5022 RVA: 0x00077FDA File Offset: 0x000761DA
+	// Token: 0x060013A9 RID: 5033 RVA: 0x000780B6 File Offset: 0x000762B6
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void MacroPause()
 	{
@@ -201,7 +201,7 @@ public class ConsoleCmdSquareSpiral : ConsoleCmdAbstract
 		this.m_isRunning = true;
 	}
 
-	// Token: 0x0600139F RID: 5023 RVA: 0x00077FF3 File Offset: 0x000761F3
+	// Token: 0x060013AA RID: 5034 RVA: 0x000780CF File Offset: 0x000762CF
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void MacroReset()
 	{
@@ -214,7 +214,7 @@ public class ConsoleCmdSquareSpiral : ConsoleCmdAbstract
 		this.m_coroutine = null;
 	}
 
-	// Token: 0x060013A0 RID: 5024 RVA: 0x00078017 File Offset: 0x00076217
+	// Token: 0x060013AB RID: 5035 RVA: 0x000780F3 File Offset: 0x000762F3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator CoroutineSpiral(int _chunksPerAutoPause)
 	{
@@ -294,7 +294,7 @@ public class ConsoleCmdSquareSpiral : ConsoleCmdAbstract
 		yield break;
 	}
 
-	// Token: 0x060013A1 RID: 5025 RVA: 0x0007802D File Offset: 0x0007622D
+	// Token: 0x060013AC RID: 5036 RVA: 0x00078109 File Offset: 0x00076309
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator<Vector2i> SpiralSequence()
 	{
@@ -369,45 +369,45 @@ public class ConsoleCmdSquareSpiral : ConsoleCmdAbstract
 		yield break;
 	}
 
-	// Token: 0x04000D6E RID: 3438
+	// Token: 0x04000D73 RID: 3443
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool m_isRunning;
 
-	// Token: 0x04000D6F RID: 3439
+	// Token: 0x04000D74 RID: 3444
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Coroutine m_coroutine;
 
-	// Token: 0x04000D70 RID: 3440
+	// Token: 0x04000D75 RID: 3445
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ChunkConditions.Delegate chunkCondition = ChunkConditions.Decorated;
 
-	// Token: 0x04000D71 RID: 3441
+	// Token: 0x04000D76 RID: 3446
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ConsoleCmdSquareSpiral.WaitMode waitMode;
 
-	// Token: 0x020002A8 RID: 680
+	// Token: 0x020002A7 RID: 679
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum WaitMode
 	{
-		// Token: 0x04000D73 RID: 3443
+		// Token: 0x04000D78 RID: 3448
 		SingleChunkDecorated,
-		// Token: 0x04000D74 RID: 3444
+		// Token: 0x04000D79 RID: 3449
 		SurroundingMeshesCopied,
-		// Token: 0x04000D75 RID: 3445
+		// Token: 0x04000D7A RID: 3450
 		SurroundingChunksDisplayed
 	}
 
-	// Token: 0x020002A9 RID: 681
+	// Token: 0x020002A8 RID: 680
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum SpiralSequenceState
 	{
-		// Token: 0x04000D77 RID: 3447
+		// Token: 0x04000D7C RID: 3452
 		Left,
-		// Token: 0x04000D78 RID: 3448
+		// Token: 0x04000D7D RID: 3453
 		Down,
-		// Token: 0x04000D79 RID: 3449
+		// Token: 0x04000D7E RID: 3454
 		Right,
-		// Token: 0x04000D7A RID: 3450
+		// Token: 0x04000D7F RID: 3455
 		Up
 	}
 }

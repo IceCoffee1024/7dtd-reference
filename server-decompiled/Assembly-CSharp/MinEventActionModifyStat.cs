@@ -7,7 +7,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class MinEventActionModifyStat : MinEventActionTargetedBase
 {
-	// Token: 0x06003763 RID: 14179 RVA: 0x0016CE3C File Offset: 0x0016B03C
+	// Token: 0x0600377E RID: 14206 RVA: 0x0016D564 File Offset: 0x0016B764
 	public override void Execute(MinEventParams _params)
 	{
 		for (int i = 0; i < this.targets.Count; i++)
@@ -61,7 +61,7 @@ public class MinEventActionModifyStat : MinEventActionTargetedBase
 		}
 	}
 
-	// Token: 0x06003764 RID: 14180 RVA: 0x0016CFAC File Offset: 0x0016B1AC
+	// Token: 0x0600377F RID: 14207 RVA: 0x0016D6D4 File Offset: 0x0016B8D4
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -95,23 +95,23 @@ public class MinEventActionModifyStat : MinEventActionTargetedBase
 		return flag;
 	}
 
-	// Token: 0x04002C9A RID: 11418
+	// Token: 0x04002CA8 RID: 11432
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string statName;
 
-	// Token: 0x04002C9B RID: 11419
+	// Token: 0x04002CA9 RID: 11433
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MinEventActionModifyStat.OperationTypes operation;
 
-	// Token: 0x04002C9C RID: 11420
+	// Token: 0x04002CAA RID: 11434
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float value;
 
-	// Token: 0x04002C9D RID: 11421
+	// Token: 0x04002CAB RID: 11435
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool cvarRef;
 
-	// Token: 0x04002C9E RID: 11422
+	// Token: 0x04002CAC RID: 11436
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string refCvarName;
 
@@ -119,21 +119,21 @@ public class MinEventActionModifyStat : MinEventActionTargetedBase
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum OperationTypes
 	{
-		// Token: 0x04002CA0 RID: 11424
+		// Token: 0x04002CAE RID: 11438
 		set,
-		// Token: 0x04002CA1 RID: 11425
+		// Token: 0x04002CAF RID: 11439
 		setvalue,
-		// Token: 0x04002CA2 RID: 11426
+		// Token: 0x04002CB0 RID: 11440
 		add,
-		// Token: 0x04002CA3 RID: 11427
+		// Token: 0x04002CB1 RID: 11441
 		subtract,
-		// Token: 0x04002CA4 RID: 11428
+		// Token: 0x04002CB2 RID: 11442
 		multiply,
-		// Token: 0x04002CA5 RID: 11429
+		// Token: 0x04002CB3 RID: 11443
 		divide,
-		// Token: 0x04002CA6 RID: 11430
+		// Token: 0x04002CB4 RID: 11444
 		randomfloat,
-		// Token: 0x04002CA7 RID: 11431
+		// Token: 0x04002CB5 RID: 11445
 		randomint
 	}
 }

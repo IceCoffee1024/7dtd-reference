@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000850 RID: 2128
+// Token: 0x02000851 RID: 2129
 [Preserve]
 public class NetPackageSetBlock : NetPackage
 {
-	// Token: 0x06003DDA RID: 15834 RVA: 0x00189D06 File Offset: 0x00187F06
+	// Token: 0x06003DF9 RID: 15865 RVA: 0x0018A5B2 File Offset: 0x001887B2
 	public NetPackageSetBlock Setup(PersistentPlayerData _persistentPlayerData, List<BlockChangeInfo> _blockChanges, int _localPlayerThatChanged)
 	{
 		this.persistentPlayerId = ((_persistentPlayerData != null) ? _persistentPlayerData.PrimaryId : null);
@@ -15,7 +15,7 @@ public class NetPackageSetBlock : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003DDB RID: 15835 RVA: 0x00189D2C File Offset: 0x00187F2C
+	// Token: 0x06003DFA RID: 15866 RVA: 0x0018A5D8 File Offset: 0x001887D8
 	public override void read(PooledBinaryReader _br)
 	{
 		this.persistentPlayerId = PlatformUserIdentifierAbs.FromStream(_br, false, false);
@@ -30,7 +30,7 @@ public class NetPackageSetBlock : NetPackage
 		this.localPlayerThatChanged = _br.ReadInt32();
 	}
 
-	// Token: 0x06003DDC RID: 15836 RVA: 0x00189D8C File Offset: 0x00187F8C
+	// Token: 0x06003DFB RID: 15867 RVA: 0x0018A638 File Offset: 0x00188838
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -44,7 +44,7 @@ public class NetPackageSetBlock : NetPackage
 		_bw.Write(this.localPlayerThatChanged);
 	}
 
-	// Token: 0x06003DDD RID: 15837 RVA: 0x00189DEC File Offset: 0x00187FEC
+	// Token: 0x06003DFC RID: 15868 RVA: 0x0018A698 File Offset: 0x00188898
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (!base.ValidUserIdForSender(this.persistentPlayerId))
@@ -66,15 +66,15 @@ public class NetPackageSetBlock : NetPackage
 		_callbacks.ChangeBlocks(this.persistentPlayerId, this.blockChanges);
 	}
 
-	// Token: 0x04003261 RID: 12897
+	// Token: 0x04003273 RID: 12915
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<BlockChangeInfo> blockChanges;
 
-	// Token: 0x04003262 RID: 12898
+	// Token: 0x04003274 RID: 12916
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PlatformUserIdentifierAbs persistentPlayerId;
 
-	// Token: 0x04003263 RID: 12899
+	// Token: 0x04003275 RID: 12917
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int localPlayerThatChanged;
 }

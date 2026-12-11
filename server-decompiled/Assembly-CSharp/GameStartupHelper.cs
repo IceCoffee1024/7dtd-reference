@@ -7,11 +7,11 @@ using System.Xml.Linq;
 using Platform;
 using UnityEngine;
 
-// Token: 0x02001226 RID: 4646
+// Token: 0x0200122B RID: 4651
 public class GameStartupHelper
 {
-	// Token: 0x170011DA RID: 4570
-	// (get) Token: 0x060093FD RID: 37885 RVA: 0x0037EF05 File Offset: 0x0037D105
+	// Token: 0x170011DE RID: 4574
+	// (get) Token: 0x06009432 RID: 37938 RVA: 0x00380FC1 File Offset: 0x0037F1C1
 	public static GameStartupHelper Instance
 	{
 		get
@@ -25,13 +25,13 @@ public class GameStartupHelper
 		}
 	}
 
-	// Token: 0x060093FE RID: 37886 RVA: 0x0037EF1B File Offset: 0x0037D11B
+	// Token: 0x06009433 RID: 37939 RVA: 0x00380FD7 File Offset: 0x0037F1D7
 	public static string[] GetCommandLineArgs()
 	{
 		return Environment.GetCommandLineArgs();
 	}
 
-	// Token: 0x060093FF RID: 37887 RVA: 0x0037EF24 File Offset: 0x0037D124
+	// Token: 0x06009434 RID: 37940 RVA: 0x00380FE0 File Offset: 0x0037F1E0
 	public bool InitCommandLine()
 	{
 		if (this.initCommandLineOk != null)
@@ -61,7 +61,7 @@ public class GameStartupHelper
 		return this.initCommandLineOk.Value;
 	}
 
-	// Token: 0x06009400 RID: 37888 RVA: 0x0037F030 File Offset: 0x0037D230
+	// Token: 0x06009435 RID: 37941 RVA: 0x003810EC File Offset: 0x0037F2EC
 	public bool InitGamePrefs()
 	{
 		if (this.initCommandLineOk == null || !this.initCommandLineOk.Value)
@@ -78,7 +78,7 @@ public class GameStartupHelper
 		return this.initGamePrefsOk.Value;
 	}
 
-	// Token: 0x06009401 RID: 37889 RVA: 0x0037F0B8 File Offset: 0x0037D2B8
+	// Token: 0x06009436 RID: 37942 RVA: 0x00381174 File Offset: 0x0037F374
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PrintSystemInfo()
 	{
@@ -90,7 +90,7 @@ public class GameStartupHelper
 		Log.Out(string.Format("   Graphics API: {0} (shader level {1:0.0})", SystemInfo.graphicsDeviceVersion, (float)SystemInfo.graphicsShaderLevel / 10f));
 	}
 
-	// Token: 0x06009402 RID: 37890 RVA: 0x0037F160 File Offset: 0x0037D360
+	// Token: 0x06009437 RID: 37943 RVA: 0x0038121C File Offset: 0x0037F41C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool ParseCommandLine(string[] _args)
 	{
@@ -128,7 +128,7 @@ public class GameStartupHelper
 		return true;
 	}
 
-	// Token: 0x06009403 RID: 37891 RVA: 0x0037F248 File Offset: 0x0037D448
+	// Token: 0x06009438 RID: 37944 RVA: 0x00381304 File Offset: 0x0037F504
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool ApplyParsedGamePrefs()
 	{
@@ -164,7 +164,7 @@ public class GameStartupHelper
 		return true;
 	}
 
-	// Token: 0x06009404 RID: 37892 RVA: 0x0037F314 File Offset: 0x0037D514
+	// Token: 0x06009439 RID: 37945 RVA: 0x003813D0 File Offset: 0x0037F5D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void printCommandline(string[] _args)
 	{
@@ -189,7 +189,7 @@ public class GameStartupHelper
 		Log.Out(stringBuilder.ToString());
 	}
 
-	// Token: 0x06009405 RID: 37893 RVA: 0x0037F3B8 File Offset: 0x0037D5B8
+	// Token: 0x0600943A RID: 37946 RVA: 0x00381474 File Offset: 0x0037F674
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<string, string> parseRawCommandline(string[] _args)
 	{
@@ -264,7 +264,7 @@ public class GameStartupHelper
 		return dictionary;
 	}
 
-	// Token: 0x06009406 RID: 37894 RVA: 0x0037F6C4 File Offset: 0x0037D8C4
+	// Token: 0x0600943B RID: 37947 RVA: 0x00381780 File Offset: 0x0037F980
 	public static string[] RemoveTemporaryArguments(string[] args)
 	{
 		List<string> list = new List<string>();
@@ -277,7 +277,7 @@ public class GameStartupHelper
 		return list.ToArray();
 	}
 
-	// Token: 0x06009407 RID: 37895 RVA: 0x0037F704 File Offset: 0x0037D904
+	// Token: 0x0600943C RID: 37948 RVA: 0x003817C0 File Offset: 0x0037F9C0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool LoadConfigFile(string _filename)
 	{
@@ -302,8 +302,7 @@ public class GameStartupHelper
 		catch (Exception ex)
 		{
 			Log.Error("====================================================================================================");
-			Log.Error("Error parsing configfile: ");
-			Log.Exception(ex);
+			Log.Exception(ex, "Error parsing configfile", "GameStartup", new SdtdErrorCodes?(SdtdErrorCodes.XMLFailedToParse));
 			Log.Error("====================================================================================================");
 			Application.Quit();
 			return false;
@@ -333,7 +332,7 @@ public class GameStartupHelper
 		return true;
 	}
 
-	// Token: 0x06009408 RID: 37896 RVA: 0x0037F900 File Offset: 0x0037DB00
+	// Token: 0x0600943D RID: 37949 RVA: 0x003819C4 File Offset: 0x0037FBC4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool ParsePref(string _name, string _value, bool _quitOnError = true, bool _ignoreCase = false)
 	{
@@ -377,7 +376,7 @@ public class GameStartupHelper
 		return flag;
 	}
 
-	// Token: 0x06009409 RID: 37897 RVA: 0x0037F9B8 File Offset: 0x0037DBB8
+	// Token: 0x0600943E RID: 37950 RVA: 0x00381A7C File Offset: 0x0037FC7C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool ParseLaunchPref(string trimmedName, ILaunchPref launchPref, string _value, bool _quitOnError = true)
 	{
@@ -389,7 +388,7 @@ public class GameStartupHelper
 		return true;
 	}
 
-	// Token: 0x0600940A RID: 37898 RVA: 0x0037F9E0 File Offset: 0x0037DBE0
+	// Token: 0x0600943F RID: 37951 RVA: 0x00381AA4 File Offset: 0x0037FCA4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool ParseGamePref(string trimmedName, EnumGamePrefs gpEnum, string _value, bool _quitOnError = true)
 	{
@@ -403,7 +402,7 @@ public class GameStartupHelper
 		return true;
 	}
 
-	// Token: 0x0600940B RID: 37899 RVA: 0x0037FA24 File Offset: 0x0037DC24
+	// Token: 0x06009440 RID: 37952 RVA: 0x00381AE8 File Offset: 0x0037FCE8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ShowConfigError(string _name, string _message, Exception _exc = null, bool _quitOnError = true)
 	{
@@ -421,7 +420,7 @@ public class GameStartupHelper
 		}
 		if (_exc != null)
 		{
-			Log.Exception(_exc);
+			Log.Exception(_exc, "Failed to parse config", "GameStartup", new SdtdErrorCodes?(SdtdErrorCodes.InvalidConfig));
 		}
 		if (_quitOnError)
 		{
@@ -432,7 +431,7 @@ public class GameStartupHelper
 		}
 	}
 
-	// Token: 0x0600940C RID: 37900 RVA: 0x0037FAA0 File Offset: 0x0037DCA0
+	// Token: 0x06009441 RID: 37953 RVA: 0x00381B78 File Offset: 0x0037FD78
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetDedicatedServerSettings()
 	{
@@ -450,33 +449,33 @@ public class GameStartupHelper
 		this.OpenMainMenuAfterAwake = false;
 	}
 
-	// Token: 0x04006E80 RID: 28288
+	// Token: 0x04006E9E RID: 28318
 	public const string RemoveOnRestartArgFlag = "[REMOVE_ON_RESTART]";
 
-	// Token: 0x04006E81 RID: 28289
+	// Token: 0x04006E9F RID: 28319
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Regex filterPasswordsRegex = new Regex("^(-[^=]*(Password|Secret)[^=]*=).*$", RegexOptions.IgnoreCase);
 
-	// Token: 0x04006E82 RID: 28290
+	// Token: 0x04006EA0 RID: 28320
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static GameStartupHelper instance;
 
-	// Token: 0x04006E83 RID: 28291
+	// Token: 0x04006EA1 RID: 28321
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool? initCommandLineOk;
 
-	// Token: 0x04006E84 RID: 28292
+	// Token: 0x04006EA2 RID: 28322
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool? initGamePrefsOk;
 
-	// Token: 0x04006E85 RID: 28293
+	// Token: 0x04006EA3 RID: 28323
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bConfigFileLoaded;
 
-	// Token: 0x04006E86 RID: 28294
+	// Token: 0x04006EA4 RID: 28324
 	public bool OpenMainMenuAfterAwake = true;
 
-	// Token: 0x04006E87 RID: 28295
+	// Token: 0x04006EA5 RID: 28325
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EnumDictionary<EnumGamePrefs, object> parsedGamePrefs;
 }

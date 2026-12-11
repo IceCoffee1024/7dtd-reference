@@ -6,11 +6,11 @@ using Utf8Json;
 
 namespace Webserver.WebAPI.APIs
 {
-	// Token: 0x02001B2F RID: 6959
+	// Token: 0x02001B41 RID: 6977
 	[Preserve]
 	public class Command : AbsRestApi
 	{
-		// Token: 0x0600D13D RID: 53565 RVA: 0x004BC8D4 File Offset: 0x004BAAD4
+		// Token: 0x0600D1AD RID: 53677 RVA: 0x004BFC34 File Offset: 0x004BDE34
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void HandleRestGet(RequestContext _context)
 		{
@@ -50,7 +50,7 @@ namespace Webserver.WebAPI.APIs
 			AbsRestApi.SendEnvelopedResult(_context, ref jsonWriter, HttpStatusCode.OK, null, null, null);
 		}
 
-		// Token: 0x0600D13E RID: 53566 RVA: 0x004BC9B0 File Offset: 0x004BABB0
+		// Token: 0x0600D1AE RID: 53678 RVA: 0x004BFD10 File Offset: 0x004BDF10
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void writeCommandJson(ref JsonWriter _writer, IConsoleCommand _command, int _userPermissionLevel)
 		{
@@ -84,7 +84,7 @@ namespace Webserver.WebAPI.APIs
 			_writer.WriteEndObject();
 		}
 
-		// Token: 0x0600D13F RID: 53567 RVA: 0x004BCA94 File Offset: 0x004BAC94
+		// Token: 0x0600D1AF RID: 53679 RVA: 0x004BFDF4 File Offset: 0x004BDFF4
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void HandleRestPost(RequestContext _context, IDictionary<string, object> _jsonInput, byte[] _jsonInputData)
 		{
@@ -127,45 +127,45 @@ namespace Webserver.WebAPI.APIs
 			SingletonMonoBehaviour<SdtdConsole>.Instance.ExecuteAsync(text, webCommandResult);
 		}
 
-		// Token: 0x0600D140 RID: 53568 RVA: 0x00061906 File Offset: 0x0005FB06
+		// Token: 0x0600D1B0 RID: 53680 RVA: 0x000618E2 File Offset: 0x0005FAE2
 		public override int DefaultPermissionLevel()
 		{
 			return 1000;
 		}
 
-		// Token: 0x0600D141 RID: 53569 RVA: 0x004BCBA4 File Offset: 0x004BADA4
+		// Token: 0x0600D1B1 RID: 53681 RVA: 0x004BFF04 File Offset: 0x004BE104
 		public override int[] DefaultMethodPermissionLevels()
 		{
 			return new int[] { -2147483647, 2000, int.MinValue, -2147483647, -2147483647 };
 		}
 
-		// Token: 0x0600D142 RID: 53570 RVA: 0x004B75A4 File Offset: 0x004B57A4
+		// Token: 0x0600D1B2 RID: 53682 RVA: 0x004BA8DC File Offset: 0x004B8ADC
 		public Command()
 			: base(null)
 		{
 		}
 
-		// Token: 0x04009E86 RID: 40582
+		// Token: 0x04009EF1 RID: 40689
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonCommandsKey = JsonWriter.GetEncodedPropertyNameWithBeginObject("commands");
 
-		// Token: 0x04009E87 RID: 40583
+		// Token: 0x04009EF2 RID: 40690
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonOverloadsKey = JsonWriter.GetEncodedPropertyNameWithBeginObject("overloads");
 
-		// Token: 0x04009E88 RID: 40584
+		// Token: 0x04009EF3 RID: 40691
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonCommandKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("command");
 
-		// Token: 0x04009E89 RID: 40585
+		// Token: 0x04009EF4 RID: 40692
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonDescriptionKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("description");
 
-		// Token: 0x04009E8A RID: 40586
+		// Token: 0x04009EF5 RID: 40693
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonHelpKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("help");
 
-		// Token: 0x04009E8B RID: 40587
+		// Token: 0x04009EF6 RID: 40694
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonAllowedKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("allowed");
 	}

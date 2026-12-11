@@ -4,10 +4,10 @@ using System.Runtime.CompilerServices;
 using Platform;
 using Twitch;
 
-// Token: 0x02000665 RID: 1637
+// Token: 0x02000664 RID: 1636
 public class EntityBuffs
 {
-	// Token: 0x060034E0 RID: 13536 RVA: 0x0015E53C File Offset: 0x0015C73C
+	// Token: 0x060034F7 RID: 13559 RVA: 0x0015EAF0 File Offset: 0x0015CCF0
 	public EntityBuffs(EntityAlive _parent)
 	{
 		this.parent = _parent;
@@ -17,7 +17,7 @@ public class EntityBuffs
 		this.TrackedCVars = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 	}
 
-	// Token: 0x060034E1 RID: 13537 RVA: 0x0015E594 File Offset: 0x0015C794
+	// Token: 0x060034F8 RID: 13560 RVA: 0x0015EB48 File Offset: 0x0015CD48
 	public void Tick()
 	{
 		int num = this.ActiveBuffs.Count;
@@ -85,7 +85,7 @@ public class EntityBuffs
 		this.parent.MinEventContext.Buff = null;
 	}
 
-	// Token: 0x060034E2 RID: 13538 RVA: 0x0015E7A8 File Offset: 0x0015C9A8
+	// Token: 0x060034F9 RID: 13561 RVA: 0x0015ED5C File Offset: 0x0015CF5C
 	public void ModifyValue(PassiveEffects _effect, ref float _value, ref float _perc_val, FastTags<TagGroup.Global> _tags)
 	{
 		for (int i = 0; i < this.ActiveBuffs.Count; i++)
@@ -99,7 +99,7 @@ public class EntityBuffs
 		}
 	}
 
-	// Token: 0x060034E3 RID: 13539 RVA: 0x0015E7FC File Offset: 0x0015C9FC
+	// Token: 0x060034FA RID: 13562 RVA: 0x0015EDB0 File Offset: 0x0015CFB0
 	public void GetModifiedValueData(List<EffectManager.ModifierValuesAndSources> _modValueSources, EffectManager.ModifierValuesAndSources.ValueSourceType _sourceType, PassiveEffects _effect, ref float _value, ref float _perc_val, FastTags<TagGroup.Global> _tags)
 	{
 		for (int i = 0; i < this.ActiveBuffs.Count; i++)
@@ -113,7 +113,7 @@ public class EntityBuffs
 		}
 	}
 
-	// Token: 0x060034E4 RID: 13540 RVA: 0x0015E854 File Offset: 0x0015CA54
+	// Token: 0x060034FB RID: 13563 RVA: 0x0015EE08 File Offset: 0x0015D008
 	public void FireEvent(MinEventTypes _eventType, MinEventParams _params)
 	{
 		for (int i = 0; i < this.ActiveBuffs.Count; i++)
@@ -127,7 +127,7 @@ public class EntityBuffs
 		}
 	}
 
-	// Token: 0x060034E5 RID: 13541 RVA: 0x0015E89E File Offset: 0x0015CA9E
+	// Token: 0x060034FC RID: 13564 RVA: 0x0015EE52 File Offset: 0x0015D052
 	public void FireEvent(MinEventTypes _eventType, BuffClass _buffClass, MinEventParams _params)
 	{
 		if (_buffClass != null)
@@ -136,14 +136,14 @@ public class EntityBuffs
 		}
 	}
 
-	// Token: 0x060034E6 RID: 13542 RVA: 0x0015E8AB File Offset: 0x0015CAAB
-	public EntityBuffs.BuffStatus AddBuff(string _name, int _instigatorId = -1, bool _netSync = true, bool _fromElectrical = false, float _buffDuration = -1f)
+	// Token: 0x060034FD RID: 13565 RVA: 0x0015EE5F File Offset: 0x0015D05F
+	public EntityBuffs.BuffStatus AddBuff(string _name, int _instigatorId = -1, bool _netSync = true, bool _fromElectrical = false, float _buffDuration = -1f, string _instigatorItemName = null)
 	{
-		return this.AddBuff(_name, Vector3i.zero, _instigatorId, _netSync, _fromElectrical, _buffDuration);
+		return this.AddBuff(_name, Vector3i.zero, _instigatorId, _netSync, _fromElectrical, _buffDuration, _instigatorItemName);
 	}
 
-	// Token: 0x060034E7 RID: 13543 RVA: 0x0015E8C0 File Offset: 0x0015CAC0
-	public EntityBuffs.BuffStatus AddBuff(string _name, Vector3i _instigatorPos, int _instigatorId = -1, bool _netSync = true, bool _fromElectrical = false, float _buffDuration = -1f)
+	// Token: 0x060034FE RID: 13566 RVA: 0x0015EE78 File Offset: 0x0015D078
+	public EntityBuffs.BuffStatus AddBuff(string _name, Vector3i _instigatorPos, int _instigatorId = -1, bool _netSync = true, bool _fromElectrical = false, float _buffDuration = -1f, string _instigatorItemName = null)
 	{
 		int num = -1;
 		if (_fromElectrical)
@@ -177,6 +177,10 @@ public class EntityBuffs
 			BuffValue buffValue = this.ActiveBuffs[i];
 			if (buffValue.BuffClass.Name == buff.Name)
 			{
+				if (_instigatorItemName != null)
+				{
+					buffValue.InstigatorItemName = _instigatorItemName;
+				}
 				if (_buffDuration >= 0f)
 				{
 					buffValue.BuffClass.DurationMax = _buffDuration;
@@ -221,7 +225,7 @@ public class EntityBuffs
 				}
 				if (_netSync)
 				{
-					this.AddBuffNetwork(_name, _buffDuration, _instigatorPos, _instigatorId);
+					this.AddBuffNetwork(_name, _buffDuration, _instigatorPos, _instigatorId, _instigatorItemName);
 				}
 				return EntityBuffs.BuffStatus.Added;
 			}
@@ -239,6 +243,7 @@ public class EntityBuffs
 			_instigatorId = num;
 		}
 		BuffValue buffValue3 = new BuffValue(buff.Name, _instigatorPos, _instigatorId, buff);
+		buffValue3.InstigatorItemName = _instigatorItemName;
 		if (_buffDuration >= 0f)
 		{
 			buffValue3.BuffClass.DurationMax = _buffDuration;
@@ -250,16 +255,16 @@ public class EntityBuffs
 		this.ActiveBuffs.Add(buffValue3);
 		if (_netSync)
 		{
-			this.AddBuffNetwork(_name, _buffDuration, _instigatorPos, _instigatorId);
+			this.AddBuffNetwork(_name, _buffDuration, _instigatorPos, _instigatorId, _instigatorItemName);
 		}
 		return EntityBuffs.BuffStatus.Added;
 	}
 
-	// Token: 0x060034E8 RID: 13544 RVA: 0x0015EB54 File Offset: 0x0015CD54
+	// Token: 0x060034FF RID: 13567 RVA: 0x0015F128 File Offset: 0x0015D328
 	[PublicizedFrom(EAccessModifier.Private)]
-	public void AddBuffNetwork(string _name, float _duration, Vector3i _instigatorPos, int _instigatorId = -1)
+	public void AddBuffNetwork(string _name, float _duration, Vector3i _instigatorPos, int _instigatorId = -1, string _instigatorItemName = null)
 	{
-		NetPackageAddRemoveBuff netPackageAddRemoveBuff = NetPackageManager.GetPackage<NetPackageAddRemoveBuff>().Setup(this.parent.entityId, _name, _duration, true, _instigatorId, _instigatorPos);
+		NetPackageAddRemoveBuff netPackageAddRemoveBuff = NetPackageManager.GetPackage<NetPackageAddRemoveBuff>().Setup(this.parent.entityId, _name, _duration, true, _instigatorId, _instigatorPos, _instigatorItemName);
 		if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
 		{
 			SingletonMonoBehaviour<ConnectionManager>.Instance.SendPackage(netPackageAddRemoveBuff, false, -1, -1, this.parent.entityId, null, 192, false);
@@ -268,7 +273,7 @@ public class EntityBuffs
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendToServer(netPackageAddRemoveBuff, false);
 	}
 
-	// Token: 0x060034E9 RID: 13545 RVA: 0x0015EBC0 File Offset: 0x0015CDC0
+	// Token: 0x06003500 RID: 13568 RVA: 0x0015F194 File Offset: 0x0015D394
 	public void RemoveBuff(string _name, int _instigatorId = -1, bool _netSync = true)
 	{
 		BuffClass buff = BuffManager.GetBuff(_name);
@@ -292,11 +297,11 @@ public class EntityBuffs
 		}
 	}
 
-	// Token: 0x060034EA RID: 13546 RVA: 0x0015EC48 File Offset: 0x0015CE48
+	// Token: 0x06003501 RID: 13569 RVA: 0x0015F21C File Offset: 0x0015D41C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RemoveBuffNetwork(string _name, int _instigatorId)
 	{
-		NetPackageAddRemoveBuff netPackageAddRemoveBuff = NetPackageManager.GetPackage<NetPackageAddRemoveBuff>().Setup(this.parent.entityId, _name, -1f, false, _instigatorId, Vector3i.zero);
+		NetPackageAddRemoveBuff netPackageAddRemoveBuff = NetPackageManager.GetPackage<NetPackageAddRemoveBuff>().Setup(this.parent.entityId, _name, -1f, false, _instigatorId, Vector3i.zero, null);
 		if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
 		{
 			SingletonMonoBehaviour<ConnectionManager>.Instance.SendPackage(netPackageAddRemoveBuff, false, -1, -1, this.parent.entityId, null, 192, false);
@@ -305,25 +310,25 @@ public class EntityBuffs
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendToServer(netPackageAddRemoveBuff, false);
 	}
 
-	// Token: 0x060034EB RID: 13547 RVA: 0x0015ECB9 File Offset: 0x0015CEB9
+	// Token: 0x06003502 RID: 13570 RVA: 0x0015F28E File Offset: 0x0015D48E
 	public void SetBuff(string _name, bool _isAdd)
 	{
 		if (_isAdd)
 		{
-			this.AddBuff(_name, -1, true, false, -1f);
+			this.AddBuff(_name, -1, true, false, -1f, null);
 			return;
 		}
 		this.RemoveBuff(_name, -1, true);
 	}
 
-	// Token: 0x060034EC RID: 13548 RVA: 0x0015ECD8 File Offset: 0x0015CED8
+	// Token: 0x06003503 RID: 13571 RVA: 0x0015F2AE File Offset: 0x0015D4AE
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public bool HasBuff(string _name)
 	{
 		return this.GetBuff(_name) != null;
 	}
 
-	// Token: 0x060034ED RID: 13549 RVA: 0x0015ECE4 File Offset: 0x0015CEE4
+	// Token: 0x06003504 RID: 13572 RVA: 0x0015F2BC File Offset: 0x0015D4BC
 	public bool HasBuffByTag(FastTags<TagGroup.Global> _tags)
 	{
 		for (int i = 0; i < this.ActiveBuffs.Count; i++)
@@ -337,7 +342,7 @@ public class EntityBuffs
 		return false;
 	}
 
-	// Token: 0x060034EE RID: 13550 RVA: 0x0015ED30 File Offset: 0x0015CF30
+	// Token: 0x06003505 RID: 13573 RVA: 0x0015F308 File Offset: 0x0015D508
 	public BuffValue GetBuff(string _buffName)
 	{
 		BuffClass buff = BuffManager.GetBuff(_buffName);
@@ -361,7 +366,7 @@ public class EntityBuffs
 		return null;
 	}
 
-	// Token: 0x060034EF RID: 13551 RVA: 0x0015ED94 File Offset: 0x0015CF94
+	// Token: 0x06003506 RID: 13574 RVA: 0x0015F36C File Offset: 0x0015D56C
 	public void OnDeath(EntityAlive _entityThatKilledMe, ItemValue _itemThatKilledMe, bool _blockKilledMe, FastTags<TagGroup.Global> _damageTypeTags)
 	{
 		if (_entityThatKilledMe != null)
@@ -446,7 +451,7 @@ public class EntityBuffs
 		this.Tick();
 	}
 
-	// Token: 0x060034F0 RID: 13552 RVA: 0x0015F0A4 File Offset: 0x0015D2A4
+	// Token: 0x06003507 RID: 13575 RVA: 0x0015F67C File Offset: 0x0015D87C
 	public void RemoveBuffsByTag(FastTags<TagGroup.Global> tags)
 	{
 		for (int i = 0; i < this.ActiveBuffs.Count; i++)
@@ -460,7 +465,7 @@ public class EntityBuffs
 		}
 	}
 
-	// Token: 0x060034F1 RID: 13553 RVA: 0x0015F108 File Offset: 0x0015D308
+	// Token: 0x06003508 RID: 13576 RVA: 0x0015F6E0 File Offset: 0x0015D8E0
 	public void RemoveDeathBuffs(FastTags<TagGroup.Global> excludeTags)
 	{
 		for (int i = 0; i < this.ActiveBuffs.Count; i++)
@@ -474,13 +479,13 @@ public class EntityBuffs
 		}
 	}
 
-	// Token: 0x060034F2 RID: 13554 RVA: 0x0015F176 File Offset: 0x0015D376
+	// Token: 0x06003509 RID: 13577 RVA: 0x0015F74E File Offset: 0x0015D94E
 	public void AddCustomVar(string _name, float _initialValue)
 	{
 		this.SetCustomVar(_name, _initialValue, true, CVarOperation.set, false);
 	}
 
-	// Token: 0x060034F3 RID: 13555 RVA: 0x0015F183 File Offset: 0x0015D383
+	// Token: 0x0600350A RID: 13578 RVA: 0x0015F75B File Offset: 0x0015D95B
 	public void RemoveCustomVar(string _name)
 	{
 		if (this.CVars.ContainsKey(_name))
@@ -493,7 +498,7 @@ public class EntityBuffs
 		}
 	}
 
-	// Token: 0x060034F4 RID: 13556 RVA: 0x0015F1C4 File Offset: 0x0015D3C4
+	// Token: 0x0600350B RID: 13579 RVA: 0x0015F79C File Offset: 0x0015D99C
 	public void SetCustomVar(string _name, float _value, bool _netSync = true, CVarOperation _operation = CVarOperation.set, bool _forceSendToClients = false)
 	{
 		bool flag = true;
@@ -552,7 +557,7 @@ public class EntityBuffs
 		}
 	}
 
-	// Token: 0x060034F5 RID: 13557 RVA: 0x0015F318 File Offset: 0x0015D518
+	// Token: 0x0600350C RID: 13580 RVA: 0x0015F8F0 File Offset: 0x0015DAF0
 	public void SetCustomVarNetwork(string _name, float _value, CVarOperation _operation = CVarOperation.set)
 	{
 		if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -563,13 +568,13 @@ public class EntityBuffs
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendToServer(NetPackageManager.GetPackage<NetPackageModifyCVar>().Setup(this.parent, _name, _value, _operation), false);
 	}
 
-	// Token: 0x060034F6 RID: 13558 RVA: 0x0015F380 File Offset: 0x0015D580
+	// Token: 0x0600350D RID: 13581 RVA: 0x0015F958 File Offset: 0x0015DB58
 	public bool HasCustomVar(string _name)
 	{
 		return this.CVars.ContainsKey(_name);
 	}
 
-	// Token: 0x060034F7 RID: 13559 RVA: 0x0015F390 File Offset: 0x0015D590
+	// Token: 0x0600350E RID: 13582 RVA: 0x0015F968 File Offset: 0x0015DB68
 	public float GetCustomVar(string _name)
 	{
 		float num;
@@ -580,25 +585,25 @@ public class EntityBuffs
 		return 0f;
 	}
 
-	// Token: 0x060034F8 RID: 13560 RVA: 0x000DB5A8 File Offset: 0x000D97A8
+	// Token: 0x0600350F RID: 13583 RVA: 0x000DB684 File Offset: 0x000D9884
 	public static int GetCustomVarId(string _name)
 	{
 		return _name.GetHashCode();
 	}
 
-	// Token: 0x060034F9 RID: 13561 RVA: 0x0015F3B4 File Offset: 0x0015D5B4
+	// Token: 0x06003510 RID: 13584 RVA: 0x0015F98C File Offset: 0x0015DB8C
 	public void IncrementCustomVar(string _name, float _amount)
 	{
 		this.SetCustomVar(_name, _amount, true, CVarOperation.add, false);
 	}
 
-	// Token: 0x060034FA RID: 13562 RVA: 0x0015F3C1 File Offset: 0x0015D5C1
+	// Token: 0x06003511 RID: 13585 RVA: 0x0015F999 File Offset: 0x0015DB99
 	public int CountCustomVars()
 	{
 		return this.CVars.Count;
 	}
 
-	// Token: 0x060034FB RID: 13563 RVA: 0x0015F3CE File Offset: 0x0015D5CE
+	// Token: 0x06003512 RID: 13586 RVA: 0x0015F9A6 File Offset: 0x0015DBA6
 	public IEnumerable<KeyValuePair<string, float>> EnumerateCustomVars(string searchString = null, bool startsWith = false)
 	{
 		foreach (KeyValuePair<string, float> keyValuePair in this.CVars)
@@ -624,7 +629,7 @@ public class EntityBuffs
 		yield break;
 	}
 
-	// Token: 0x060034FC RID: 13564 RVA: 0x0015F3EC File Offset: 0x0015D5EC
+	// Token: 0x06003513 RID: 13587 RVA: 0x0015F9C4 File Offset: 0x0015DBC4
 	public void TrackCustomVar(string _name, bool _isTracked)
 	{
 		if (!_isTracked)
@@ -642,7 +647,7 @@ public class EntityBuffs
 		Log.Out("Tracking CVar " + _name + ", it does not exist yet.");
 	}
 
-	// Token: 0x060034FD RID: 13565 RVA: 0x0015F474 File Offset: 0x0015D674
+	// Token: 0x06003514 RID: 13588 RVA: 0x0015FA4C File Offset: 0x0015DC4C
 	public bool HasImmunity(BuffClass _buffClass)
 	{
 		if (this.parent.IsDead() && _buffClass.RemoveOnDeath)
@@ -668,14 +673,14 @@ public class EntityBuffs
 		return this.parent.rand.RandomFloat <= num;
 	}
 
-	// Token: 0x060034FE RID: 13566 RVA: 0x0015F523 File Offset: 0x0015D723
+	// Token: 0x06003515 RID: 13589 RVA: 0x0015FAFB File Offset: 0x0015DCFB
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void removeBuff(BuffValue _buffValue)
 	{
 		_buffValue.Remove = true;
 	}
 
-	// Token: 0x060034FF RID: 13567 RVA: 0x0015F52C File Offset: 0x0015D72C
+	// Token: 0x06003516 RID: 13590 RVA: 0x0015FB04 File Offset: 0x0015DD04
 	public void Write(PooledBinaryWriter _bw, bool _netSync = false)
 	{
 		_bw.Write(EntityBuffs.Version);
@@ -708,7 +713,7 @@ public class EntityBuffs
 		}
 	}
 
-	// Token: 0x06003500 RID: 13568 RVA: 0x0015F6BC File Offset: 0x0015D8BC
+	// Token: 0x06003517 RID: 13591 RVA: 0x0015FC94 File Offset: 0x0015DE94
 	public void Read(PooledBinaryReader _br)
 	{
 		int num = (int)_br.ReadByte();
@@ -756,7 +761,7 @@ public class EntityBuffs
 		}
 	}
 
-	// Token: 0x06003501 RID: 13569 RVA: 0x0015F7FC File Offset: 0x0015D9FC
+	// Token: 0x06003518 RID: 13592 RVA: 0x0015FDD4 File Offset: 0x0015DFD4
 	public void UnPauseAll()
 	{
 		for (int i = 0; i < this.ActiveBuffs.Count; i++)
@@ -765,7 +770,7 @@ public class EntityBuffs
 		}
 	}
 
-	// Token: 0x06003502 RID: 13570 RVA: 0x0015F834 File Offset: 0x0015DA34
+	// Token: 0x06003519 RID: 13593 RVA: 0x0015FE0C File Offset: 0x0015E00C
 	public void ClearBuffClassLinks()
 	{
 		foreach (BuffValue buffValue in this.ActiveBuffs)
@@ -777,53 +782,53 @@ public class EntityBuffs
 		}
 	}
 
-	// Token: 0x04002AE2 RID: 10978
+	// Token: 0x04002AEC RID: 10988
 	public static byte Version = 3;
 
-	// Token: 0x04002AE3 RID: 10979
+	// Token: 0x04002AED RID: 10989
 	public EntityAlive parent;
 
-	// Token: 0x04002AE4 RID: 10980
+	// Token: 0x04002AEE RID: 10990
 	public List<BuffValue> ActiveBuffs;
 
-	// Token: 0x04002AE5 RID: 10981
+	// Token: 0x04002AEF RID: 10991
 	[PublicizedFrom(EAccessModifier.Private)]
 	public CaseInsensitiveStringDictionary<float> CVars;
 
-	// Token: 0x04002AE6 RID: 10982
+	// Token: 0x04002AF0 RID: 10992
 	[PublicizedFrom(EAccessModifier.Private)]
 	public CaseInsensitiveStringDictionary<float> CVarsLastNetSync;
 
-	// Token: 0x04002AE7 RID: 10983
+	// Token: 0x04002AF1 RID: 10993
 	[PublicizedFrom(EAccessModifier.Private)]
 	public HashSet<string> TrackedCVars;
 
-	// Token: 0x04002AE8 RID: 10984
+	// Token: 0x04002AF2 RID: 10994
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static FastTags<TagGroup.Global> physicalDamageTypes = FastTags<TagGroup.Global>.Parse("piercing,bashing,slashing,crushing,none,corrosive,barbedwire");
 
-	// Token: 0x04002AE9 RID: 10985
+	// Token: 0x04002AF3 RID: 10995
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static FastTags<TagGroup.Global> infection = FastTags<TagGroup.Global>.Parse("infection");
 
-	// Token: 0x04002AEA RID: 10986
+	// Token: 0x04002AF4 RID: 10996
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<string> CVarsToSend = new List<string>();
 
-	// Token: 0x02000666 RID: 1638
+	// Token: 0x02000665 RID: 1637
 	public enum BuffStatus
 	{
-		// Token: 0x04002AEC RID: 10988
+		// Token: 0x04002AF6 RID: 10998
 		Added,
-		// Token: 0x04002AED RID: 10989
+		// Token: 0x04002AF7 RID: 10999
 		FailedInvalidName,
-		// Token: 0x04002AEE RID: 10990
+		// Token: 0x04002AF8 RID: 11000
 		FailedImmune,
-		// Token: 0x04002AEF RID: 10991
+		// Token: 0x04002AF9 RID: 11001
 		FailedFriendlyFire,
-		// Token: 0x04002AF0 RID: 10992
+		// Token: 0x04002AFA RID: 11002
 		FailedEditor,
-		// Token: 0x04002AF1 RID: 10993
+		// Token: 0x04002AFB RID: 11003
 		FailedGameStat
 	}
 }

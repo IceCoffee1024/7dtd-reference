@@ -3,12 +3,12 @@ using System.Runtime.CompilerServices;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000822 RID: 2082
+// Token: 0x02000823 RID: 2083
 [Preserve]
 public class NetPackagePackageIds : NetPackage
 {
-	// Token: 0x17000681 RID: 1665
-	// (get) Token: 0x06003CED RID: 15597 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000680 RID: 1664
+	// (get) Token: 0x06003D0C RID: 15628 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool FlushQueue
 	{
 		get
@@ -17,8 +17,8 @@ public class NetPackagePackageIds : NetPackage
 		}
 	}
 
-	// Token: 0x17000682 RID: 1666
-	// (get) Token: 0x06003CEE RID: 15598 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x17000681 RID: 1665
+	// (get) Token: 0x06003D0D RID: 15629 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -27,8 +27,8 @@ public class NetPackagePackageIds : NetPackage
 		}
 	}
 
-	// Token: 0x17000683 RID: 1667
-	// (get) Token: 0x06003CEF RID: 15599 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000682 RID: 1666
+	// (get) Token: 0x06003D0E RID: 15630 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedBeforeAuth
 	{
 		get
@@ -37,7 +37,7 @@ public class NetPackagePackageIds : NetPackage
 		}
 	}
 
-	// Token: 0x06003CF0 RID: 15600 RVA: 0x00185468 File Offset: 0x00183668
+	// Token: 0x06003D0F RID: 15631 RVA: 0x00185D14 File Offset: 0x00183F14
 	public NetPackagePackageIds Setup()
 	{
 		this.toSendCount = NetPackageManager.KnownPackageCount;
@@ -73,7 +73,7 @@ public class NetPackagePackageIds : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003CF1 RID: 15601 RVA: 0x00185510 File Offset: 0x00183710
+	// Token: 0x06003D10 RID: 15632 RVA: 0x00185DBC File Offset: 0x00183FBC
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.compatVersion = VersionInformation.Read(_reader);
@@ -91,7 +91,7 @@ public class NetPackagePackageIds : NetPackage
 		}
 	}
 
-	// Token: 0x06003CF2 RID: 15602 RVA: 0x00185590 File Offset: 0x00183790
+	// Token: 0x06003D11 RID: 15633 RVA: 0x00185E3C File Offset: 0x0018403C
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -111,7 +111,7 @@ public class NetPackagePackageIds : NetPackage
 		}
 	}
 
-	// Token: 0x06003CF3 RID: 15603 RVA: 0x0018562C File Offset: 0x0018382C
+	// Token: 0x06003D12 RID: 15634 RVA: 0x00185ED8 File Offset: 0x001840D8
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (!this.compatVersion.EqualsMinor(Constants.cVersionInformation))
@@ -164,27 +164,27 @@ public class NetPackagePackageIds : NetPackage
 		}
 	}
 
-	// Token: 0x0400318A RID: 12682
+	// Token: 0x0400319C RID: 12700
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int toSendCount;
 
-	// Token: 0x0400318B RID: 12683
+	// Token: 0x0400319D RID: 12701
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string[] mappings;
 
-	// Token: 0x0400318C RID: 12684
+	// Token: 0x0400319E RID: 12702
 	[PublicizedFrom(EAccessModifier.Private)]
 	public VersionInformation compatVersion;
 
-	// Token: 0x0400318D RID: 12685
+	// Token: 0x0400319F RID: 12703
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool serverUseEAC;
 
-	// Token: 0x0400318E RID: 12686
+	// Token: 0x040031A0 RID: 12704
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hasHostUserAndToken;
 
-	// Token: 0x0400318F RID: 12687
+	// Token: 0x040031A1 RID: 12705
 	[TupleElementNames(new string[] { "userId", "token" })]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ValueTuple<PlatformUserIdentifierAbs, string> hostUserAndToken;

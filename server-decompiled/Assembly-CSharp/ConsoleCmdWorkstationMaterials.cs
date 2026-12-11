@@ -4,12 +4,12 @@ using System.Globalization;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020002C7 RID: 711
+// Token: 0x020002C6 RID: 710
 [Preserve]
 public class ConsoleCmdWorkstationMaterials : ConsoleCmdAbstract
 {
-	// Token: 0x17000236 RID: 566
-	// (get) Token: 0x06001461 RID: 5217 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000235 RID: 565
+	// (get) Token: 0x0600146B RID: 5227 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -18,14 +18,14 @@ public class ConsoleCmdWorkstationMaterials : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001462 RID: 5218 RVA: 0x0007BF91 File Offset: 0x0007A191
+	// Token: 0x0600146C RID: 5228 RVA: 0x0007C019 File Offset: 0x0007A219
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "wsmats", "workstationmaterials" };
 	}
 
-	// Token: 0x06001463 RID: 5219 RVA: 0x0007BFAC File Offset: 0x0007A1AC
+	// Token: 0x0600146D RID: 5229 RVA: 0x0007C034 File Offset: 0x0007A234
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count != 2)
@@ -100,7 +100,7 @@ public class ConsoleCmdWorkstationMaterials : ConsoleCmdAbstract
 		primaryPlayer.Stats.Stamina.MaxModifier = -primaryPlayer.Stats.Stamina.Max + (float)Mathf.CeilToInt(num4 / 100f * primaryPlayer.Stats.Stamina.Max);
 	}
 
-	// Token: 0x06001464 RID: 5220 RVA: 0x0007C1EC File Offset: 0x0007A3EC
+	// Token: 0x0600146E RID: 5230 RVA: 0x0007C274 File Offset: 0x0007A474
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setSlot(int _targetSlot, int _count, int _storedSlotCount, int _smeltSlotCount, ItemStack[] _inputStacks, string[] _materialNames)
 	{
@@ -128,14 +128,14 @@ public class ConsoleCmdWorkstationMaterials : ConsoleCmdAbstract
 		_inputStacks[num].count = _count;
 	}
 
-	// Token: 0x06001465 RID: 5221 RVA: 0x0007C2A3 File Offset: 0x0007A4A3
+	// Token: 0x0600146F RID: 5231 RVA: 0x0007C32B File Offset: 0x0007A52B
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Set material counts on workstations.";
 	}
 
-	// Token: 0x06001466 RID: 5222 RVA: 0x0007C2AA File Offset: 0x0007A4AA
+	// Token: 0x06001470 RID: 5232 RVA: 0x0007C332 File Offset: 0x0007A532
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{

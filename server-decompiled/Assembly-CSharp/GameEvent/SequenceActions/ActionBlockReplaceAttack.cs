@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A44 RID: 6724
+	// Token: 0x02001A56 RID: 6742
 	[Preserve]
 	public class ActionBlockReplaceAttack : ActionBlockReplace
 	{
-		// Token: 0x0600CCC1 RID: 52417 RVA: 0x004AA9CC File Offset: 0x004A8BCC
+		// Token: 0x0600CD31 RID: 52529 RVA: 0x004ADD04 File Offset: 0x004ABF04
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BlockChangeInfo UpdateBlock(World world, Vector3i currentPos, BlockValue blockValue)
 		{
@@ -40,7 +40,7 @@ namespace GameEvent.SequenceActions
 			return null;
 		}
 
-		// Token: 0x0600CCC2 RID: 52418 RVA: 0x004AAA74 File Offset: 0x004A8C74
+		// Token: 0x0600CD32 RID: 52530 RVA: 0x004ADDAC File Offset: 0x004ABFAC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void ChangesComplete()
 		{
@@ -60,7 +60,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CCC3 RID: 52419 RVA: 0x004AABB0 File Offset: 0x004A8DB0
+		// Token: 0x0600CD33 RID: 52531 RVA: 0x004ADEE8 File Offset: 0x004AC0E8
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -69,7 +69,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseBool(ActionBlockReplaceAttack.PropRefundOnRemove, ref this.refundOnRemove);
 		}
 
-		// Token: 0x0600CCC4 RID: 52420 RVA: 0x004AABEC File Offset: 0x004A8DEC
+		// Token: 0x0600CD34 RID: 52532 RVA: 0x004ADF24 File Offset: 0x004AC124
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -83,31 +83,31 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009B4F RID: 39759
+		// Token: 0x04009BBA RID: 39866
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public List<Vector3i> blocksAdded = new List<Vector3i>();
 
-		// Token: 0x04009B50 RID: 39760
+		// Token: 0x04009BBB RID: 39867
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float timeAlive = -1f;
 
-		// Token: 0x04009B51 RID: 39761
+		// Token: 0x04009BBC RID: 39868
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string removeSound = "";
 
-		// Token: 0x04009B52 RID: 39762
+		// Token: 0x04009BBD RID: 39869
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool refundOnRemove;
 
-		// Token: 0x04009B53 RID: 39763
+		// Token: 0x04009BBE RID: 39870
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropTimeAlive = "time_alive";
 
-		// Token: 0x04009B54 RID: 39764
+		// Token: 0x04009BBF RID: 39871
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropRemoveSound = "remove_sound";
 
-		// Token: 0x04009B55 RID: 39765
+		// Token: 0x04009BC0 RID: 39872
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropRefundOnRemove = "refund_on_remove";
 	}

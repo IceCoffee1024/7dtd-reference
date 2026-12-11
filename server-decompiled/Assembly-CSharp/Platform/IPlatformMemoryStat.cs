@@ -3,17 +3,17 @@ using System.Text;
 
 namespace Platform
 {
-	// Token: 0x02001BDD RID: 7133
+	// Token: 0x02001BEF RID: 7151
 	public interface IPlatformMemoryStat
 	{
-		// Token: 0x17001AFC RID: 6908
-		// (get) Token: 0x0600D507 RID: 54535
+		// Token: 0x17001B12 RID: 6930
+		// (get) Token: 0x0600D578 RID: 54648
 		string Name { get; }
 
-		// Token: 0x0600D508 RID: 54536
+		// Token: 0x0600D579 RID: 54649
 		void RenderColumn(StringBuilder builder, MemoryStatColumn column, bool delta);
 
-		// Token: 0x0600D509 RID: 54537
+		// Token: 0x0600D57A RID: 54650
 		void UpdateLast();
 	}
 }

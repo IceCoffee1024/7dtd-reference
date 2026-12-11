@@ -4,19 +4,19 @@ using System.Reflection;
 using System.Threading.Tasks;
 using InControl;
 
-// Token: 0x02000567 RID: 1383
+// Token: 0x02000566 RID: 1382
 public abstract class PlayerActionsBase : PlayerActionSet
 {
-	// Token: 0x170004B9 RID: 1209
-	// (get) Token: 0x06002CB3 RID: 11443 RVA: 0x0011C235 File Offset: 0x0011A435
-	// (set) Token: 0x06002CB2 RID: 11442 RVA: 0x0011C22C File Offset: 0x0011A42C
+	// Token: 0x170004B8 RID: 1208
+	// (get) Token: 0x06002CC4 RID: 11460 RVA: 0x0011C3C5 File Offset: 0x0011A5C5
+	// (set) Token: 0x06002CC3 RID: 11459 RVA: 0x0011C3BC File Offset: 0x0011A5BC
 	public string Name
 	{
 		get; [PublicizedFrom(EAccessModifier.Protected)]
 		set;
 	}
 
-	// Token: 0x06002CB4 RID: 11444 RVA: 0x0011C240 File Offset: 0x0011A440
+	// Token: 0x06002CC5 RID: 11461 RVA: 0x0011C3D0 File Offset: 0x0011A5D0
 	public PlayerActionsBase()
 	{
 		FieldInfo field = typeof(PlayerActionSet).GetField("actionsByName", BindingFlags.Instance | BindingFlags.NonPublic);
@@ -62,7 +62,7 @@ public abstract class PlayerActionsBase : PlayerActionSet
 		this.InitActionSet();
 	}
 
-	// Token: 0x06002CB5 RID: 11445 RVA: 0x0011C36C File Offset: 0x0011A56C
+	// Token: 0x06002CC6 RID: 11462 RVA: 0x0011C4FC File Offset: 0x0011A6FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitActionSet()
 	{
@@ -71,25 +71,25 @@ public abstract class PlayerActionsBase : PlayerActionSet
 		this.CreateDefaultJoystickBindings();
 	}
 
-	// Token: 0x06002CB6 RID: 11446
+	// Token: 0x06002CC7 RID: 11463
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public abstract void CreateActions();
 
-	// Token: 0x06002CB7 RID: 11447
+	// Token: 0x06002CC8 RID: 11464
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public abstract void CreateDefaultKeyboardBindings();
 
-	// Token: 0x06002CB8 RID: 11448
+	// Token: 0x06002CC9 RID: 11465
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public abstract void CreateDefaultJoystickBindings();
 
-	// Token: 0x06002CB9 RID: 11449 RVA: 0x0011C380 File Offset: 0x0011A580
+	// Token: 0x06002CCA RID: 11466 RVA: 0x0011C510 File Offset: 0x0011A710
 	public void ResetControllerBindings()
 	{
 		this.AsyncResetControllerBindings();
 	}
 
-	// Token: 0x06002CBA RID: 11450 RVA: 0x0011C388 File Offset: 0x0011A588
+	// Token: 0x06002CCB RID: 11467 RVA: 0x0011C518 File Offset: 0x0011A718
 	[PublicizedFrom(EAccessModifier.Private)]
 	public async void AsyncResetControllerBindings()
 	{
@@ -111,6 +111,6 @@ public abstract class PlayerActionsBase : PlayerActionSet
 		this.CreateDefaultJoystickBindings();
 	}
 
-	// Token: 0x04002296 RID: 8854
+	// Token: 0x0400229B RID: 8859
 	public List<PlayerAction> ControllerRebindableActions = new List<PlayerAction>();
 }

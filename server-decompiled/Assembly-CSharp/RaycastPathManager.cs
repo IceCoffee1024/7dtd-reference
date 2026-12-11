@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using RaycastPathing;
 using UnityEngine.Scripting;
 
-// Token: 0x020008F1 RID: 2289
+// Token: 0x020008F2 RID: 2290
 [Preserve]
 public class RaycastPathManager
 {
-	// Token: 0x17000708 RID: 1800
-	// (get) Token: 0x0600419D RID: 16797 RVA: 0x0019D7F3 File Offset: 0x0019B9F3
+	// Token: 0x17000707 RID: 1799
+	// (get) Token: 0x060041BC RID: 16828 RVA: 0x0019E0EF File Offset: 0x0019C2EF
 	public static RaycastPathManager Instance
 	{
 		get
@@ -17,20 +17,20 @@ public class RaycastPathManager
 		}
 	}
 
-	// Token: 0x0600419E RID: 16798 RVA: 0x0019D7FA File Offset: 0x0019B9FA
+	// Token: 0x060041BD RID: 16829 RVA: 0x0019E0F6 File Offset: 0x0019C2F6
 	public static void Init()
 	{
 		RaycastPathManager.instance = new RaycastPathManager();
 		RaycastPathManager.instance._Init();
 	}
 
-	// Token: 0x0600419F RID: 16799 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060041BE RID: 16830 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void _Init()
 	{
 	}
 
-	// Token: 0x060041A0 RID: 16800 RVA: 0x0019D810 File Offset: 0x0019BA10
+	// Token: 0x060041BF RID: 16831 RVA: 0x0019E10C File Offset: 0x0019C30C
 	public void Add(RaycastPath path)
 	{
 		if (!this.paths.Contains(path))
@@ -39,7 +39,7 @@ public class RaycastPathManager
 		}
 	}
 
-	// Token: 0x060041A1 RID: 16801 RVA: 0x0019D82C File Offset: 0x0019BA2C
+	// Token: 0x060041C0 RID: 16832 RVA: 0x0019E128 File Offset: 0x0019C328
 	public void Remove(RaycastPath path)
 	{
 		if (this.paths.Contains(path))
@@ -48,7 +48,7 @@ public class RaycastPathManager
 		}
 	}
 
-	// Token: 0x060041A2 RID: 16802 RVA: 0x0019D849 File Offset: 0x0019BA49
+	// Token: 0x060041C1 RID: 16833 RVA: 0x0019E145 File Offset: 0x0019C345
 	public void Update()
 	{
 		if (RaycastPathManager.DebugModeEnabled)
@@ -57,7 +57,7 @@ public class RaycastPathManager
 		}
 	}
 
-	// Token: 0x060041A3 RID: 16803 RVA: 0x0019D858 File Offset: 0x0019BA58
+	// Token: 0x060041C2 RID: 16834 RVA: 0x0019E154 File Offset: 0x0019C354
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void _DebugDraw()
 	{
@@ -67,20 +67,20 @@ public class RaycastPathManager
 		}
 	}
 
-	// Token: 0x060041A4 RID: 16804 RVA: 0x0019D88C File Offset: 0x0019BA8C
+	// Token: 0x060041C3 RID: 16835 RVA: 0x0019E188 File Offset: 0x0019C388
 	public static implicit operator bool(RaycastPathManager exists)
 	{
 		return exists != null;
 	}
 
-	// Token: 0x04003597 RID: 13719
+	// Token: 0x040035A9 RID: 13737
 	public static bool DebugModeEnabled;
 
-	// Token: 0x04003598 RID: 13720
+	// Token: 0x040035AA RID: 13738
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public List<RaycastPath> paths = new List<RaycastPath>();
 
-	// Token: 0x04003599 RID: 13721
+	// Token: 0x040035AB RID: 13739
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static RaycastPathManager instance;
 }

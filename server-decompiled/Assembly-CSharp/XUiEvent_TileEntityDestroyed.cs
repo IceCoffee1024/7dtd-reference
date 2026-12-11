@@ -1,5 +1,5 @@
 ﻿using System;
 
-// Token: 0x02000C7F RID: 3199
-// (Invoke) Token: 0x0600609E RID: 24734
+// Token: 0x02000C80 RID: 3200
+// (Invoke) Token: 0x060060BF RID: 24767
 public delegate void XUiEvent_TileEntityDestroyed(ITileEntity te);

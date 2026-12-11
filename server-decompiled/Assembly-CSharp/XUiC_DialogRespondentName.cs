@@ -1,13 +1,13 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F40 RID: 3904
+// Token: 0x02000F42 RID: 3906
 [Preserve]
 public class XUiC_DialogRespondentName : XUiController
 {
-	// Token: 0x17000E5C RID: 3676
-	// (get) Token: 0x060079D4 RID: 31188 RVA: 0x002E2121 File Offset: 0x002E0321
-	// (set) Token: 0x060079D5 RID: 31189 RVA: 0x002E2129 File Offset: 0x002E0329
+	// Token: 0x17000E5E RID: 3678
+	// (get) Token: 0x060079F9 RID: 31225 RVA: 0x002E3815 File Offset: 0x002E1A15
+	// (set) Token: 0x060079FA RID: 31226 RVA: 0x002E381D File Offset: 0x002E1A1D
 	public Dialog CurrentDialog
 	{
 		get
@@ -22,14 +22,14 @@ public class XUiC_DialogRespondentName : XUiController
 		}
 	}
 
-	// Token: 0x060079D6 RID: 31190 RVA: 0x002E213F File Offset: 0x002E033F
+	// Token: 0x060079FB RID: 31227 RVA: 0x002E3833 File Offset: 0x002E1A33
 	public override void OnClose()
 	{
 		base.OnClose();
 		this.currentDialog = null;
 	}
 
-	// Token: 0x060079D7 RID: 31191 RVA: 0x002E2150 File Offset: 0x002E0350
+	// Token: 0x060079FC RID: 31228 RVA: 0x002E3844 File Offset: 0x002E1A44
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -41,18 +41,18 @@ public class XUiC_DialogRespondentName : XUiController
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x060079D8 RID: 31192 RVA: 0x002E21B1 File Offset: 0x002E03B1
+	// Token: 0x060079FD RID: 31229 RVA: 0x002E38A5 File Offset: 0x002E1AA5
 	public void Refresh()
 	{
 		base.RefreshBindings();
 		this.IsDirty = true;
 	}
 
-	// Token: 0x04005A54 RID: 23124
+	// Token: 0x04005A69 RID: 23145
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label label;
 
-	// Token: 0x04005A55 RID: 23125
+	// Token: 0x04005A6A RID: 23146
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dialog currentDialog;
 }

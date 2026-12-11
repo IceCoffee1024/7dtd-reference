@@ -1,10 +1,10 @@
 ﻿using System;
 
-// Token: 0x02000BAF RID: 2991
+// Token: 0x02000BB0 RID: 2992
 public class RegionFileChunkSnapshot : IRegionFileChunkSnapshot, IMemoryPoolableObject
 {
 	// Token: 0x17000996 RID: 2454
-	// (get) Token: 0x060059E6 RID: 23014 RVA: 0x00228FDC File Offset: 0x002271DC
+	// (get) Token: 0x06005A06 RID: 23046 RVA: 0x0022A2B8 File Offset: 0x002284B8
 	public long Size
 	{
 		get
@@ -18,7 +18,7 @@ public class RegionFileChunkSnapshot : IRegionFileChunkSnapshot, IMemoryPoolable
 		}
 	}
 
-	// Token: 0x060059E7 RID: 23015 RVA: 0x00228FF0 File Offset: 0x002271F0
+	// Token: 0x06005A07 RID: 23047 RVA: 0x0022A2CC File Offset: 0x002284CC
 	public void Update(Chunk chunk, bool saveIfUnchanged)
 	{
 		if (saveIfUnchanged || chunk.NeedsSaving)
@@ -63,7 +63,7 @@ public class RegionFileChunkSnapshot : IRegionFileChunkSnapshot, IMemoryPoolable
 		}
 	}
 
-	// Token: 0x060059E8 RID: 23016 RVA: 0x00229128 File Offset: 0x00227328
+	// Token: 0x06005A08 RID: 23048 RVA: 0x0022A404 File Offset: 0x00228604
 	public void Write(RegionFileChunkWriter writer, string dir, int chunkX, int chunkZ)
 	{
 		if (this.stream != null)
@@ -72,13 +72,13 @@ public class RegionFileChunkSnapshot : IRegionFileChunkSnapshot, IMemoryPoolable
 		}
 	}
 
-	// Token: 0x060059E9 RID: 23017 RVA: 0x00229147 File Offset: 0x00227347
+	// Token: 0x06005A09 RID: 23049 RVA: 0x0022A423 File Offset: 0x00228623
 	public void Cleanup()
 	{
 		this.Reset();
 	}
 
-	// Token: 0x060059EA RID: 23018 RVA: 0x0022914F File Offset: 0x0022734F
+	// Token: 0x06005A0A RID: 23050 RVA: 0x0022A42B File Offset: 0x0022862B
 	public void Reset()
 	{
 		if (this.stream != null)
@@ -88,10 +88,10 @@ public class RegionFileChunkSnapshot : IRegionFileChunkSnapshot, IMemoryPoolable
 		}
 	}
 
-	// Token: 0x040045E5 RID: 17893
+	// Token: 0x040045F6 RID: 17910
 	public const string EXT = "7rg";
 
-	// Token: 0x040045E6 RID: 17894
+	// Token: 0x040045F7 RID: 17911
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PooledMemoryStream stream;
 }

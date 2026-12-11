@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02000A7E RID: 2686
+// Token: 0x02000A80 RID: 2688
 public class SelectionCategory
 {
-	// Token: 0x060050BC RID: 20668 RVA: 0x001F00D4 File Offset: 0x001EE2D4
+	// Token: 0x060050DF RID: 20703 RVA: 0x001F0BDC File Offset: 0x001EEDDC
 	public SelectionCategory(string _name, Transform _transform, Color _colActive, Color _colInactive, Color _colFaceSelected, bool _bCollider, string _tag, ISelectionBoxCallback _boxCallbacks, int _layer = 0)
 	{
 		this.name = _name;
@@ -20,19 +20,19 @@ public class SelectionCategory
 		this.layer = _layer;
 	}
 
-	// Token: 0x060050BD RID: 20669 RVA: 0x001F0154 File Offset: 0x001EE354
+	// Token: 0x060050E0 RID: 20704 RVA: 0x001F0C5C File Offset: 0x001EEE5C
 	public void SetCallback(ISelectionBoxCallback _callback)
 	{
 		this.BoxCallbacks = _callback;
 	}
 
-	// Token: 0x060050BE RID: 20670 RVA: 0x001F015D File Offset: 0x001EE35D
+	// Token: 0x060050E1 RID: 20705 RVA: 0x001F0C65 File Offset: 0x001EEE65
 	public bool IsVisible()
 	{
 		return this.transform.gameObject.activeSelf;
 	}
 
-	// Token: 0x060050BF RID: 20671 RVA: 0x001F0170 File Offset: 0x001EE370
+	// Token: 0x060050E2 RID: 20706 RVA: 0x001F0C78 File Offset: 0x001EEE78
 	public void SetVisible(bool _bVisible)
 	{
 		this.transform.gameObject.SetActive(_bVisible);
@@ -51,7 +51,7 @@ public class SelectionCategory
 		}
 	}
 
-	// Token: 0x060050C0 RID: 20672 RVA: 0x001F01C8 File Offset: 0x001EE3C8
+	// Token: 0x060050E3 RID: 20707 RVA: 0x001F0CD0 File Offset: 0x001EEED0
 	public void SetCaptionVisibility(bool _visible)
 	{
 		foreach (KeyValuePair<string, SelectionBox> keyValuePair in this.boxes)
@@ -60,7 +60,7 @@ public class SelectionCategory
 		}
 	}
 
-	// Token: 0x060050C1 RID: 20673 RVA: 0x001F0224 File Offset: 0x001EE424
+	// Token: 0x060050E4 RID: 20708 RVA: 0x001F0D2C File Offset: 0x001EEF2C
 	public void Clear()
 	{
 		foreach (KeyValuePair<string, SelectionBox> keyValuePair in this.boxes)
@@ -76,7 +76,7 @@ public class SelectionCategory
 		categoryCallbacks.OnSelectionCategoryCleared(this);
 	}
 
-	// Token: 0x060050C2 RID: 20674 RVA: 0x001F02A0 File Offset: 0x001EE4A0
+	// Token: 0x060050E5 RID: 20709 RVA: 0x001F0DA8 File Offset: 0x001EEFA8
 	public SelectionBox AddBox(string _name, Vector3i _pos, Vector3i _size, bool _bDrawDirection = false, bool _bAlwaysDrawDirection = false)
 	{
 		SelectionBox selectionBox;
@@ -106,7 +106,7 @@ public class SelectionCategory
 		return selectionBox2;
 	}
 
-	// Token: 0x060050C3 RID: 20675 RVA: 0x001F0354 File Offset: 0x001EE554
+	// Token: 0x060050E6 RID: 20710 RVA: 0x001F0E5C File Offset: 0x001EF05C
 	public SelectionBox GetBox(string _name)
 	{
 		SelectionBox selectionBox;
@@ -114,13 +114,13 @@ public class SelectionCategory
 		return selectionBox;
 	}
 
-	// Token: 0x060050C4 RID: 20676 RVA: 0x001F0371 File Offset: 0x001EE571
+	// Token: 0x060050E7 RID: 20711 RVA: 0x001F0E79 File Offset: 0x001EF079
 	public bool TryGetBox(string _name, out SelectionBox _box)
 	{
 		return this.boxes.TryGetValue(_name, out _box);
 	}
 
-	// Token: 0x060050C5 RID: 20677 RVA: 0x001F0380 File Offset: 0x001EE580
+	// Token: 0x060050E8 RID: 20712 RVA: 0x001F0E88 File Offset: 0x001EF088
 	public void RenameBox(SelectionBox _box, string _newName)
 	{
 		if (_box.name.Equals(_newName))
@@ -133,7 +133,7 @@ public class SelectionCategory
 		this.boxes.Remove(text);
 	}
 
-	// Token: 0x060050C6 RID: 20678 RVA: 0x001F03C4 File Offset: 0x001EE5C4
+	// Token: 0x060050E9 RID: 20713 RVA: 0x001F0ECC File Offset: 0x001EF0CC
 	public void RemoveBox(SelectionBox _box)
 	{
 		if (SelectionBoxManager.Instance.Selection == _box)
@@ -149,7 +149,7 @@ public class SelectionCategory
 		this.boxes.Remove(_box.name);
 	}
 
-	// Token: 0x060050C7 RID: 20679 RVA: 0x001F041C File Offset: 0x001EE61C
+	// Token: 0x060050EA RID: 20714 RVA: 0x001F0F24 File Offset: 0x001EF124
 	public void RemoveBox(string _name)
 	{
 		SelectionBox selectionBox;
@@ -160,51 +160,51 @@ public class SelectionCategory
 		this.RemoveBox(selectionBox);
 	}
 
-	// Token: 0x060050C8 RID: 20680 RVA: 0x001F0441 File Offset: 0x001EE641
+	// Token: 0x060050EB RID: 20715 RVA: 0x001F0F49 File Offset: 0x001EF149
 	public override string ToString()
 	{
 		return "Cat " + this.name;
 	}
 
-	// Token: 0x04003E43 RID: 15939
+	// Token: 0x04003E57 RID: 15959
 	public readonly string name;
 
-	// Token: 0x04003E44 RID: 15940
+	// Token: 0x04003E58 RID: 15960
 	public readonly string LocalizedName;
 
-	// Token: 0x04003E45 RID: 15941
+	// Token: 0x04003E59 RID: 15961
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Transform transform;
 
-	// Token: 0x04003E46 RID: 15942
+	// Token: 0x04003E5A RID: 15962
 	public readonly Color colActive;
 
-	// Token: 0x04003E47 RID: 15943
+	// Token: 0x04003E5B RID: 15963
 	public readonly Color colInactive;
 
-	// Token: 0x04003E48 RID: 15944
+	// Token: 0x04003E5C RID: 15964
 	public readonly Color colFaceSelected;
 
-	// Token: 0x04003E49 RID: 15945
+	// Token: 0x04003E5D RID: 15965
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly bool bCollider;
 
-	// Token: 0x04003E4A RID: 15946
+	// Token: 0x04003E5E RID: 15966
 	public readonly string tag;
 
-	// Token: 0x04003E4B RID: 15947
+	// Token: 0x04003E5F RID: 15967
 	public ISelectionBoxCallback BoxCallbacks;
 
-	// Token: 0x04003E4C RID: 15948
+	// Token: 0x04003E60 RID: 15968
 	public ISelectionCategoryCallback CategoryCallbacks;
 
-	// Token: 0x04003E4D RID: 15949
+	// Token: 0x04003E61 RID: 15969
 	public Action CheckKeysCallback;
 
-	// Token: 0x04003E4E RID: 15950
+	// Token: 0x04003E62 RID: 15970
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly int layer;
 
-	// Token: 0x04003E4F RID: 15951
+	// Token: 0x04003E63 RID: 15971
 	public readonly Dictionary<string, SelectionBox> boxes = new Dictionary<string, SelectionBox>();
 }

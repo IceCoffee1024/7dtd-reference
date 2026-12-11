@@ -4,11 +4,11 @@ using Unity.Collections;
 using Unity.Collections.LowLevel.Unsafe;
 using Unity.Jobs;
 
-// Token: 0x02000CEC RID: 3308
+// Token: 0x02000CED RID: 3309
 [BurstCompile(CompileSynchronously = true)]
 public struct WaterSimulationPostProcess : IJob
 {
-	// Token: 0x060064E7 RID: 25831 RVA: 0x0027B7F0 File Offset: 0x002799F0
+	// Token: 0x06006508 RID: 25864 RVA: 0x0027CB68 File Offset: 0x0027AD68
 	public void Execute()
 	{
 		for (int i = 0; i < this.nonFlowingChunks.Length; i++)
@@ -32,15 +32,15 @@ public struct WaterSimulationPostProcess : IJob
 		}
 	}
 
-	// Token: 0x04004EBD RID: 20157
+	// Token: 0x04004ED0 RID: 20176
 	public NativeArray<ChunkKey> processingChunks;
 
-	// Token: 0x04004EBE RID: 20158
+	// Token: 0x04004ED1 RID: 20177
 	public NativeList<ChunkKey> nonFlowingChunks;
 
-	// Token: 0x04004EBF RID: 20159
+	// Token: 0x04004ED2 RID: 20178
 	public UnsafeParallelHashSet<ChunkKey> activeChunks;
 
-	// Token: 0x04004EC0 RID: 20160
+	// Token: 0x04004ED3 RID: 20179
 	public UnsafeParallelHashMap<ChunkKey, WaterDataHandle> waterDataHandles;
 }

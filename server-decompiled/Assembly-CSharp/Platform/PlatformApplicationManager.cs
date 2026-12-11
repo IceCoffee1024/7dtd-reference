@@ -5,20 +5,20 @@ using System.Linq;
 
 namespace Platform
 {
-	// Token: 0x02001C2C RID: 7212
+	// Token: 0x02001C3E RID: 7230
 	public static class PlatformApplicationManager
 	{
-		// Token: 0x17001B22 RID: 6946
-		// (get) Token: 0x0600D650 RID: 54864 RVA: 0x004D0481 File Offset: 0x004CE681
-		// (set) Token: 0x0600D651 RID: 54865 RVA: 0x004D0488 File Offset: 0x004CE688
+		// Token: 0x17001B38 RID: 6968
+		// (get) Token: 0x0600D6C2 RID: 54978 RVA: 0x004D38FD File Offset: 0x004D1AFD
+		// (set) Token: 0x0600D6C3 RID: 54979 RVA: 0x004D3904 File Offset: 0x004D1B04
 		public static IPlatformApplication Application
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x17001B23 RID: 6947
-		// (get) Token: 0x0600D652 RID: 54866 RVA: 0x004D0490 File Offset: 0x004CE690
+		// Token: 0x17001B39 RID: 6969
+		// (get) Token: 0x0600D6C4 RID: 54980 RVA: 0x004D390C File Offset: 0x004D1B0C
 		public static bool IsRestartRequired
 		{
 			get
@@ -27,27 +27,27 @@ namespace Platform
 			}
 		}
 
-		// Token: 0x0600D653 RID: 54867 RVA: 0x004D0497 File Offset: 0x004CE697
+		// Token: 0x0600D6C5 RID: 54981 RVA: 0x004D3913 File Offset: 0x004D1B13
 		public static bool Init()
 		{
 			PlatformApplicationManager.Application = IPlatformApplication.Create();
 			return true;
 		}
 
-		// Token: 0x0600D654 RID: 54868 RVA: 0x004D04A4 File Offset: 0x004CE6A4
+		// Token: 0x0600D6C6 RID: 54982 RVA: 0x004D3920 File Offset: 0x004D1B20
 		public static void SetRestartRequired()
 		{
 			PlatformApplicationManager.isRestartRequired = PlatformApplicationManager.RestartIsSupported;
 			Log.Out(string.Format("[PlatformApplication] restart required = {0}", PlatformApplicationManager.isRestartRequired));
 		}
 
-		// Token: 0x0600D655 RID: 54869 RVA: 0x004D04C9 File Offset: 0x004CE6C9
+		// Token: 0x0600D6C7 RID: 54983 RVA: 0x004D3945 File Offset: 0x004D1B45
 		public static bool CheckRestartCoroutineReady()
 		{
 			return PlatformApplicationManager.isRestartRequired && !PlatformApplicationManager.isRestarting && !InviteManager.Instance.IsConnectingToInvite();
 		}
 
-		// Token: 0x0600D656 RID: 54870 RVA: 0x004D04E8 File Offset: 0x004CE6E8
+		// Token: 0x0600D6C8 RID: 54984 RVA: 0x004D3964 File Offset: 0x004D1B64
 		public static IEnumerator CheckRestartCoroutine(bool loadSaveGame = false)
 		{
 			if (!PlatformApplicationManager.CheckRestartCoroutineReady())
@@ -75,7 +75,7 @@ namespace Platform
 			yield break;
 		}
 
-		// Token: 0x0600D657 RID: 54871 RVA: 0x004D04F8 File Offset: 0x004CE6F8
+		// Token: 0x0600D6C9 RID: 54985 RVA: 0x004D3974 File Offset: 0x004D1B74
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static string[] RemoveFirstRunArguments(string[] argv)
 		{
@@ -85,7 +85,7 @@ namespace Platform
 				select arg).ToArray<string>();
 		}
 
-		// Token: 0x0600D658 RID: 54872 RVA: 0x004D0554 File Offset: 0x004CE754
+		// Token: 0x0600D6CA RID: 54986 RVA: 0x004D39D0 File Offset: 0x004D1BD0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void RestartProcess(bool loadSaveGame)
 		{
@@ -109,27 +109,26 @@ namespace Platform
 			}
 			catch (Exception ex)
 			{
-				Log.Error("Exception thrown while preparing for process restart. This may cause errors in the next run");
-				Log.Exception(ex);
+				Log.Exception(ex, "Exception thrown while preparing for process restart. This may cause errors in the next run", "PlatformApplication", new SdtdErrorCodes?(SdtdErrorCodes.GenericError));
 			}
 			PlatformApplicationManager.Application.RestartProcess(list.ToArray());
 		}
 
-		// Token: 0x0400A2E9 RID: 41705
+		// Token: 0x0400A355 RID: 41813
 		public static bool RestartIsSupported = PlatformOptimizations.RestartProcessSupported;
 
-		// Token: 0x0400A2EB RID: 41707
+		// Token: 0x0400A357 RID: 41815
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static bool isRestartRequired;
 
-		// Token: 0x0400A2EC RID: 41708
+		// Token: 0x0400A358 RID: 41816
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static bool isRestarting;
 
-		// Token: 0x02001C2D RID: 7213
+		// Token: 0x02001C3F RID: 7231
 		public static class LoadSaveGame
 		{
-			// Token: 0x0600D65A RID: 54874 RVA: 0x004D065C File Offset: 0x004CE85C
+			// Token: 0x0600D6CC RID: 54988 RVA: 0x004D3AE4 File Offset: 0x004D1CE4
 			public static EPlatformLoadSaveGameState GetState()
 			{
 				if (!LaunchPrefs.LoadSaveGame.Value)
@@ -188,7 +187,7 @@ namespace Platform
 				return PlatformApplicationManager.LoadSaveGame.loadSaveGameState = EPlatformLoadSaveGameState.ContinueGameOpen;
 			}
 
-			// Token: 0x0600D65B RID: 54875 RVA: 0x004D07A4 File Offset: 0x004CE9A4
+			// Token: 0x0600D6CD RID: 54989 RVA: 0x004D3C2C File Offset: 0x004D1E2C
 			public static void AdvanceStateFrom(EPlatformLoadSaveGameState previousState)
 			{
 				if (PlatformApplicationManager.LoadSaveGame.loadSaveGameState != previousState)
@@ -228,7 +227,7 @@ namespace Platform
 				Log.Out(string.Format("[LoadSaveGame] Advanced to state {0} (was {1})", PlatformApplicationManager.LoadSaveGame.loadSaveGameState, previousState));
 			}
 
-			// Token: 0x0600D65C RID: 54876 RVA: 0x004D085F File Offset: 0x004CEA5F
+			// Token: 0x0600D6CE RID: 54990 RVA: 0x004D3CE7 File Offset: 0x004D1EE7
 			public static void SetFailed()
 			{
 				if (PlatformApplicationManager.LoadSaveGame.loadSaveGameState == EPlatformLoadSaveGameState.Done)
@@ -239,16 +238,16 @@ namespace Platform
 				PlatformApplicationManager.LoadSaveGame.loadSaveGameState = EPlatformLoadSaveGameState.Done;
 			}
 
-			// Token: 0x0400A2ED RID: 41709
+			// Token: 0x0400A359 RID: 41817
 			public static string GameWorld;
 
-			// Token: 0x0400A2EE RID: 41710
+			// Token: 0x0400A35A RID: 41818
 			public static string GameName;
 
-			// Token: 0x0400A2EF RID: 41711
+			// Token: 0x0400A35B RID: 41819
 			public static UserDataStorageType SaveStorageType;
 
-			// Token: 0x0400A2F0 RID: 41712
+			// Token: 0x0400A35C RID: 41820
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static EPlatformLoadSaveGameState loadSaveGameState;
 		}

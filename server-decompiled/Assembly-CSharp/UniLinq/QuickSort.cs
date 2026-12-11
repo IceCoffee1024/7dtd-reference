@@ -3,11 +3,11 @@ using System.Collections.Generic;
 
 namespace UniLinq
 {
-	// Token: 0x02001816 RID: 6166
+	// Token: 0x02001826 RID: 6182
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public class QuickSort<TElement>
 	{
-		// Token: 0x0600BF48 RID: 48968 RVA: 0x00467558 File Offset: 0x00465758
+		// Token: 0x0600BFAE RID: 49070 RVA: 0x0046A5EC File Offset: 0x004687EC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public QuickSort(IEnumerable<TElement> source, SortContext<TElement> context)
 		{
@@ -21,7 +21,7 @@ namespace UniLinq
 			this.context = context;
 		}
 
-		// Token: 0x0600BF49 RID: 48969 RVA: 0x004675D4 File Offset: 0x004657D4
+		// Token: 0x0600BFAF RID: 49071 RVA: 0x0046A668 File Offset: 0x00468868
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static int[] CreateIndexes(int length)
 		{
@@ -33,7 +33,7 @@ namespace UniLinq
 			return array;
 		}
 
-		// Token: 0x0600BF4A RID: 48970 RVA: 0x004675F9 File Offset: 0x004657F9
+		// Token: 0x0600BFB0 RID: 49072 RVA: 0x0046A68D File Offset: 0x0046888D
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void PerformSort()
 		{
@@ -45,7 +45,7 @@ namespace UniLinq
 			Array.Sort<int>(this.indexes, this.context);
 		}
 
-		// Token: 0x0600BF4B RID: 48971 RVA: 0x00467629 File Offset: 0x00465829
+		// Token: 0x0600BFB1 RID: 49073 RVA: 0x0046A6BD File Offset: 0x004688BD
 		public static IEnumerable<TElement> Sort(IEnumerable<TElement> source, SortContext<TElement> context)
 		{
 			QuickSort<TElement> sorter = new QuickSort<TElement>(source, context);
@@ -59,15 +59,15 @@ namespace UniLinq
 			yield break;
 		}
 
-		// Token: 0x04008EF4 RID: 36596
+		// Token: 0x04008F56 RID: 36694
 		[PublicizedFrom(EAccessModifier.Private)]
 		public TElement[] elements;
 
-		// Token: 0x04008EF5 RID: 36597
+		// Token: 0x04008F57 RID: 36695
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int[] indexes;
 
-		// Token: 0x04008EF6 RID: 36598
+		// Token: 0x04008F58 RID: 36696
 		[PublicizedFrom(EAccessModifier.Private)]
 		public SortContext<TElement> context;
 	}

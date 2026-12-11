@@ -1,10 +1,10 @@
 ﻿using System;
 using System.IO;
 
-// Token: 0x02000BC5 RID: 3013
+// Token: 0x02000BC6 RID: 3014
 public class RegionFileV1 : RegionFileSectorBased
 {
-	// Token: 0x06005A85 RID: 23173 RVA: 0x0022EB28 File Offset: 0x0022CD28
+	// Token: 0x06005AA5 RID: 23205 RVA: 0x0022FE28 File Offset: 0x0022E028
 	public RegionFileV1(string _fullFilePath, int _rX, int _rZ, Stream _fileStream, int _version)
 		: base(_fullFilePath, _rX, _rZ, _version)
 	{
@@ -34,7 +34,7 @@ public class RegionFileV1 : RegionFileSectorBased
 		}
 	}
 
-	// Token: 0x06005A86 RID: 23174 RVA: 0x0022EBE4 File Offset: 0x0022CDE4
+	// Token: 0x06005AA6 RID: 23206 RVA: 0x0022FEE4 File Offset: 0x0022E0E4
 	public override void SaveHeaderData()
 	{
 		lock (this)
@@ -49,7 +49,7 @@ public class RegionFileV1 : RegionFileSectorBased
 		}
 	}
 
-	// Token: 0x06005A87 RID: 23175 RVA: 0x0022EC78 File Offset: 0x0022CE78
+	// Token: 0x06005AA7 RID: 23207 RVA: 0x0022FF78 File Offset: 0x0022E178
 	public override void ReadData(int _cX, int _cZ, Stream _targetStream)
 	{
 		lock (this)
@@ -73,14 +73,14 @@ public class RegionFileV1 : RegionFileSectorBased
 				}
 				catch (NotSupportedException)
 				{
-					Log.Error("Chunk length: {0}, pos before: {1}", new object[] { num2, position });
+					Log.Error(string.Format("Chunk length: {0}, pos before: {1}", num2, position));
 					throw;
 				}
 			}
 		}
 	}
 
-	// Token: 0x06005A88 RID: 23176 RVA: 0x0022ED60 File Offset: 0x0022CF60
+	// Token: 0x06005AA8 RID: 23208 RVA: 0x00230058 File Offset: 0x0022E258
 	public override void WriteData(int _cX, int _cZ, int _dataLength, byte _compression, byte[] _data, bool _saveHeaderToFile)
 	{
 		lock (this)
@@ -130,18 +130,18 @@ public class RegionFileV1 : RegionFileSectorBased
 		}
 	}
 
-	// Token: 0x06005A89 RID: 23177 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06005AA9 RID: 23209 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void OptimizeLayout()
 	{
 	}
 
-	// Token: 0x06005A8A RID: 23178 RVA: 0x00100DD1 File Offset: 0x000FEFD1
+	// Token: 0x06005AAA RID: 23210 RVA: 0x00100D71 File Offset: 0x000FEF71
 	public override int ChunkCount()
 	{
 		return -1;
 	}
 
-	// Token: 0x0400466D RID: 18029
+	// Token: 0x0400467E RID: 18046
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int FILE_HEADER_SIZE = 4;
 }

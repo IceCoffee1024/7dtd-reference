@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020002EB RID: 747
+// Token: 0x020002EA RID: 746
 [Preserve]
 public class DialogActionCompleteQuest : BaseDialogAction
 {
-	// Token: 0x17000255 RID: 597
-	// (get) Token: 0x0600155E RID: 5470 RVA: 0x00047076 File Offset: 0x00045276
+	// Token: 0x17000254 RID: 596
+	// (get) Token: 0x06001568 RID: 5480 RVA: 0x0004700E File Offset: 0x0004520E
 	public override BaseDialogAction.ActionTypes ActionType
 	{
 		get
@@ -15,7 +15,7 @@ public class DialogActionCompleteQuest : BaseDialogAction
 		}
 	}
 
-	// Token: 0x0600155F RID: 5471 RVA: 0x00080950 File Offset: 0x0007EB50
+	// Token: 0x06001569 RID: 5481 RVA: 0x00080A44 File Offset: 0x0007EC44
 	public override void PerformAction(EntityPlayer player)
 	{
 		if (base.ID != "")

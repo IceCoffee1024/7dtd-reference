@@ -7,10 +7,10 @@ using Unity.Collections;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Token: 0x02000966 RID: 2406
+// Token: 0x02000967 RID: 2407
 public static class SimpleMeshFile
 {
-	// Token: 0x060045F9 RID: 17913 RVA: 0x001BDB48 File Offset: 0x001BBD48
+	// Token: 0x06004618 RID: 17944 RVA: 0x001BE4FC File Offset: 0x001BC6FC
 	public static void WriteGameObject(PooledBinaryWriter _bw, GameObject _go, List<ImposterCanvas> _signs = null)
 	{
 		try
@@ -41,7 +41,7 @@ public static class SimpleMeshFile
 		}
 	}
 
-	// Token: 0x060045FA RID: 17914 RVA: 0x001BDC5C File Offset: 0x001BBE5C
+	// Token: 0x06004619 RID: 17945 RVA: 0x001BE610 File Offset: 0x001BC810
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void writeMesh(PooledBinaryWriter _bw, Mesh _mesh, UVRectTiling[] _uvMapping)
 	{
@@ -93,20 +93,20 @@ public static class SimpleMeshFile
 		}
 	}
 
-	// Token: 0x060045FB RID: 17915 RVA: 0x001BDE40 File Offset: 0x001BC040
+	// Token: 0x0600461A RID: 17946 RVA: 0x001BE7F4 File Offset: 0x001BC9F4
 	public static GameObject ReadGameObject(PathAbstractions.AbstractedLocation _meshLocation, float _offsetY = 0f, Material _mat = null, bool _bTextureArray = true, bool _markMeshesNoLongerReadable = false, object _userCallbackData = null, SimpleMeshFile.GameObjectLoadedCallback _asyncCallback = null)
 	{
 		return SimpleMeshFile.ReadGameObject(_meshLocation.FullPath, _offsetY, _mat, _bTextureArray, _markMeshesNoLongerReadable, _userCallbackData, _asyncCallback);
 	}
 
-	// Token: 0x060045FC RID: 17916 RVA: 0x001BDE58 File Offset: 0x001BC058
+	// Token: 0x0600461B RID: 17947 RVA: 0x001BE80C File Offset: 0x001BCA0C
 	public static GameObject ReadGameObject(string _filename, float _offsetY = 0f, Material _mat = null, bool _bTextureArray = true, bool _markMeshesNoLongerReadable = false, object _userCallbackData = null, SimpleMeshFile.GameObjectLoadedCallback _asyncCallback = null)
 	{
 		SimpleMeshInfo simpleMeshInfo;
 		return SimpleMeshFile.ReadGameObject(_filename, out simpleMeshInfo, _offsetY, _mat, _bTextureArray, _markMeshesNoLongerReadable, _userCallbackData, _asyncCallback);
 	}
 
-	// Token: 0x060045FD RID: 17917 RVA: 0x001BDE78 File Offset: 0x001BC078
+	// Token: 0x0600461C RID: 17948 RVA: 0x001BE82C File Offset: 0x001BCA2C
 	public static GameObject ReadGameObject(string _filename, out SimpleMeshInfo _meshInfo, float _offsetY = 0f, Material _mat = null, bool _bTextureArray = true, bool _markMeshesNoLongerReadable = false, object _userCallbackData = null, SimpleMeshFile.GameObjectLoadedCallback _asyncCallback = null)
 	{
 		_meshInfo = null;
@@ -128,8 +128,7 @@ public static class SimpleMeshFile
 		}
 		catch (Exception ex)
 		{
-			Log.Error("Reading mesh " + _filename + " failed:");
-			Log.Exception(ex);
+			Log.Exception(ex, "Reading mesh " + _filename + " failed:", "Engine.Prefabs", new SdtdErrorCodes?(SdtdErrorCodes.FileReadError));
 		}
 		finally
 		{
@@ -137,7 +136,7 @@ public static class SimpleMeshFile
 		return null;
 	}
 
-	// Token: 0x060045FE RID: 17918 RVA: 0x001BDF58 File Offset: 0x001BC158
+	// Token: 0x0600461D RID: 17949 RVA: 0x001BE918 File Offset: 0x001BCB18
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static SimpleMeshInfo ReadGameObjectSync(string _filename, float _offsetY, Material _mat, bool _bTextureArray, bool _markMeshesNoLongerReadable)
 	{
@@ -150,13 +149,12 @@ public static class SimpleMeshFile
 		}
 		catch (Exception ex)
 		{
-			Log.Error("Reading mesh " + _filename + " failed:");
-			Log.Exception(ex);
+			Log.Exception(ex, "Reading mesh " + _filename + " failed:", "Engine.Prefabs", new SdtdErrorCodes?(SdtdErrorCodes.FileReadError));
 		}
 		return null;
 	}
 
-	// Token: 0x060045FF RID: 17919 RVA: 0x001BDFC0 File Offset: 0x001BC1C0
+	// Token: 0x0600461E RID: 17950 RVA: 0x001BE98C File Offset: 0x001BCB8C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static async Task ReadGameObjectAsync(string _filename, float _offsetY, Material _mat, bool _bTextureArray, bool _markMeshesNoLongerReadable, object _userCallbackData, SimpleMeshFile.GameObjectLoadedCallback _asyncCallback)
 	{
@@ -190,8 +188,7 @@ public static class SimpleMeshFile
 		}
 		catch (Exception ex2)
 		{
-			Log.Error("Reading mesh " + _filename + " failed:");
-			Log.Exception(ex2);
+			Log.Exception(ex2, "Reading mesh " + _filename + " failed:", "Engine.Prefabs", new SdtdErrorCodes?(SdtdErrorCodes.FileReadError));
 			ThreadManager.AddSingleTaskMainThread("SimpleMeshFile.ReadGameObjectAsyncCallback", delegate(object data)
 			{
 				_asyncCallback(null, data);
@@ -199,7 +196,7 @@ public static class SimpleMeshFile
 		}
 	}
 
-	// Token: 0x06004600 RID: 17920 RVA: 0x001BE038 File Offset: 0x001BC238
+	// Token: 0x0600461F RID: 17951 RVA: 0x001BEA04 File Offset: 0x001BCC04
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static SimpleMeshInfo ReadGameObjectSync(Stream _inputStream, float _offsetY, Material _mat, bool _bTextureArray, bool _markMeshesNoLongerReadable)
 	{
@@ -213,7 +210,7 @@ public static class SimpleMeshFile
 		return simpleMeshInfo;
 	}
 
-	// Token: 0x06004601 RID: 17921 RVA: 0x001BE08C File Offset: 0x001BC28C
+	// Token: 0x06004620 RID: 17952 RVA: 0x001BEA58 File Offset: 0x001BCC58
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static async Task ReadGameObjectAsync(Stream _inputStream, float _offsetY, Material _mat, bool _bTextureArray, bool _markMeshesNoLongerReadable, object _userCallbackData, SimpleMeshFile.GameObjectLoadedCallback _asyncCallback)
 	{
@@ -231,7 +228,7 @@ public static class SimpleMeshFile
 		}
 	}
 
-	// Token: 0x06004602 RID: 17922 RVA: 0x001BE104 File Offset: 0x001BC304
+	// Token: 0x06004621 RID: 17953 RVA: 0x001BEAD0 File Offset: 0x001BCCD0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int readLengthFromHeaderAndReset(Stream _inputStream)
 	{
@@ -249,7 +246,7 @@ public static class SimpleMeshFile
 		return num2;
 	}
 
-	// Token: 0x06004603 RID: 17923 RVA: 0x001BE168 File Offset: 0x001BC368
+	// Token: 0x06004622 RID: 17954 RVA: 0x001BEB34 File Offset: 0x001BCD34
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void readData(SimpleMeshFile.SimpleMeshDataArray _meshDatas, Stream _inputStream, bool _bTextureArray, out List<ImposterCanvas> _signs)
 	{
@@ -286,7 +283,7 @@ public static class SimpleMeshFile
 		}
 	}
 
-	// Token: 0x06004604 RID: 17924 RVA: 0x001BE244 File Offset: 0x001BC444
+	// Token: 0x06004623 RID: 17955 RVA: 0x001BEC10 File Offset: 0x001BCE10
 	public static GameObject CreateUnityObjects(SimpleMeshInfo _meshInfo)
 	{
 		GameObject gameObject3;
@@ -320,7 +317,7 @@ public static class SimpleMeshFile
 		return gameObject3;
 	}
 
-	// Token: 0x06004605 RID: 17925 RVA: 0x001BE304 File Offset: 0x001BC504
+	// Token: 0x06004624 RID: 17956 RVA: 0x001BECD0 File Offset: 0x001BCED0
 	public static Mesh[] ReadMesh(string _filename, float _offsetY = 0f, Material _mat = null, bool _bTextureArray = true, bool _markMeshesNoLongerReadable = false, object _userCallbackData = null, SimpleMeshFile.GameObjectMeshesReadCallback _asyncCallback = null)
 	{
 		try
@@ -333,8 +330,7 @@ public static class SimpleMeshFile
 		}
 		catch (Exception ex)
 		{
-			Log.Error("Reading mesh " + _filename + " failed:");
-			Log.Exception(ex);
+			Log.Exception(ex, "Reading mesh " + _filename + " failed:", "Engine.Prefabs", new SdtdErrorCodes?(SdtdErrorCodes.FileReadError));
 		}
 		finally
 		{
@@ -342,7 +338,7 @@ public static class SimpleMeshFile
 		return null;
 	}
 
-	// Token: 0x06004606 RID: 17926 RVA: 0x001BE3D0 File Offset: 0x001BC5D0
+	// Token: 0x06004625 RID: 17957 RVA: 0x001BEDA4 File Offset: 0x001BCFA4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Mesh[] ReadMeshSync(string _filename, float _offsetY, Material _mat, bool _bTextureArray, bool _markMeshesNoLongerReadable)
 	{
@@ -354,7 +350,7 @@ public static class SimpleMeshFile
 		return array;
 	}
 
-	// Token: 0x06004607 RID: 17927 RVA: 0x001BE410 File Offset: 0x001BC610
+	// Token: 0x06004626 RID: 17958 RVA: 0x001BEDE4 File Offset: 0x001BCFE4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static async Task ReadMeshAsync(string _filename, float _offsetY, Material _mat, bool _bTextureArray, bool _markMeshesNoLongerReadable, object _userCallbackData, SimpleMeshFile.GameObjectMeshesReadCallback _asyncCallback)
 	{
@@ -364,8 +360,7 @@ public static class SimpleMeshFile
 		}
 		catch (Exception ex)
 		{
-			Log.Error("Reading mesh " + _filename + " failed:");
-			Log.Exception(ex);
+			Log.Exception(ex, "Reading mesh " + _filename + " failed:", "Engine.Prefabs", new SdtdErrorCodes?(SdtdErrorCodes.FileReadError));
 			ThreadManager.AddSingleTaskMainThread("SimpleMeshFile.ReadMeshAsyncCallback", delegate(object data)
 			{
 				_asyncCallback(null, data);
@@ -373,7 +368,7 @@ public static class SimpleMeshFile
 		}
 	}
 
-	// Token: 0x06004608 RID: 17928 RVA: 0x001BE488 File Offset: 0x001BC688
+	// Token: 0x06004627 RID: 17959 RVA: 0x001BEE5C File Offset: 0x001BD05C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Mesh[] ReadMeshSync(Stream _inputStream, float _offsetY, Material _mat, bool _bTextureArray, bool _markMeshesNoLongerReadable)
 	{
@@ -387,7 +382,7 @@ public static class SimpleMeshFile
 		return meshes;
 	}
 
-	// Token: 0x06004609 RID: 17929 RVA: 0x001BE4E0 File Offset: 0x001BC6E0
+	// Token: 0x06004628 RID: 17960 RVA: 0x001BEEB4 File Offset: 0x001BD0B4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static async Task ReadMeshAsyncInternal(string _filename, float _offsetY, Material _mat, bool _bTextureArray, bool _markMeshesNoLongerReadable, object _userCallbackData, SimpleMeshFile.GameObjectMeshesReadCallback _asyncCallback)
 	{
@@ -409,7 +404,7 @@ public static class SimpleMeshFile
 		}
 	}
 
-	// Token: 0x0600460A RID: 17930 RVA: 0x001BE558 File Offset: 0x001BC758
+	// Token: 0x06004629 RID: 17961 RVA: 0x001BEF2C File Offset: 0x001BD12C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static SimpleMeshInfo createMeshInfo(SimpleMeshFile.SimpleMeshDataArray _meshDatas, bool _markMeshesNoLongerReadable, float _offsetY, Material _mat, List<ImposterCanvas> _signs)
 	{
@@ -422,27 +417,27 @@ public static class SimpleMeshFile
 		return new SimpleMeshInfo(array, array2, _offsetY, _mat, _signs);
 	}
 
-	// Token: 0x0400387A RID: 14458
+	// Token: 0x0400388C RID: 14476
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cSaveFileVersion = 7;
 
-	// Token: 0x0400387B RID: 14459
+	// Token: 0x0400388D RID: 14477
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cHeader = 1835365224;
 
-	// Token: 0x02000967 RID: 2407
-	// (Invoke) Token: 0x0600460C RID: 17932
+	// Token: 0x02000968 RID: 2408
+	// (Invoke) Token: 0x0600462B RID: 17963
 	public delegate void GameObjectLoadedCallback(GameObject _go, object _userCallbackData);
 
-	// Token: 0x02000968 RID: 2408
-	// (Invoke) Token: 0x06004610 RID: 17936
+	// Token: 0x02000969 RID: 2409
+	// (Invoke) Token: 0x0600462F RID: 17967
 	public delegate void GameObjectMeshesReadCallback(SimpleMeshInfo _meshInfo, object _userCallbackData);
 
-	// Token: 0x02000969 RID: 2409
+	// Token: 0x0200096A RID: 2410
 	[PublicizedFrom(EAccessModifier.Private)]
 	public sealed class SimpleMeshDataArray : IDisposable
 	{
-		// Token: 0x06004613 RID: 17939 RVA: 0x001BE5A8 File Offset: 0x001BC7A8
+		// Token: 0x06004632 RID: 17970 RVA: 0x001BEF7C File Offset: 0x001BD17C
 		public SimpleMeshDataArray(Mesh.MeshDataArray _array)
 		{
 			this.meshData = _array;
@@ -454,7 +449,7 @@ public static class SimpleMeshFile
 			}
 		}
 
-		// Token: 0x06004614 RID: 17940 RVA: 0x001BE614 File Offset: 0x001BC814
+		// Token: 0x06004633 RID: 17971 RVA: 0x001BEFE8 File Offset: 0x001BD1E8
 		public void Dispose()
 		{
 			if (this.disposed)
@@ -467,7 +462,7 @@ public static class SimpleMeshFile
 			this.wrappers = null;
 		}
 
-		// Token: 0x06004615 RID: 17941 RVA: 0x001BE63A File Offset: 0x001BC83A
+		// Token: 0x06004634 RID: 17972 RVA: 0x001BF00E File Offset: 0x001BD20E
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void DisposeMeshData()
 		{
@@ -480,8 +475,8 @@ public static class SimpleMeshFile
 			this.meshData = default(Mesh.MeshDataArray);
 		}
 
-		// Token: 0x1700078D RID: 1933
-		// (get) Token: 0x06004616 RID: 17942 RVA: 0x001BE663 File Offset: 0x001BC863
+		// Token: 0x1700078C RID: 1932
+		// (get) Token: 0x06004635 RID: 17973 RVA: 0x001BF037 File Offset: 0x001BD237
 		public int Length
 		{
 			get
@@ -490,7 +485,7 @@ public static class SimpleMeshFile
 			}
 		}
 
-		// Token: 0x1700078E RID: 1934
+		// Token: 0x1700078D RID: 1933
 		public SimpleMeshFile.SimpleMeshDataArray.SimpleMeshDataWrapper this[int i]
 		{
 			get
@@ -499,14 +494,14 @@ public static class SimpleMeshFile
 			}
 		}
 
-		// Token: 0x06004618 RID: 17944 RVA: 0x001BE67E File Offset: 0x001BC87E
+		// Token: 0x06004637 RID: 17975 RVA: 0x001BF052 File Offset: 0x001BD252
 		public void ApplyAndDisposeWritableMeshData(Mesh[] meshes, MeshUpdateFlags flags = MeshUpdateFlags.Default)
 		{
 			Mesh.ApplyAndDisposeWritableMeshData(this.meshData, meshes, flags);
 			this.meshDataDisposed = true;
 		}
 
-		// Token: 0x06004619 RID: 17945 RVA: 0x001BE694 File Offset: 0x001BC894
+		// Token: 0x06004638 RID: 17976 RVA: 0x001BF068 File Offset: 0x001BD268
 		public static void ReadFromReader(SimpleMeshFile.SimpleMeshDataArray.SimpleMeshDataWrapper _meshDataWrapper, int _version, BinaryReader _br, UVRectTiling[] _uvMapping, bool _bTextureArray)
 		{
 			try
@@ -611,7 +606,7 @@ public static class SimpleMeshFile
 			}
 		}
 
-		// Token: 0x0600461A RID: 17946 RVA: 0x001BE9C0 File Offset: 0x001BCBC0
+		// Token: 0x06004639 RID: 17977 RVA: 0x001BF394 File Offset: 0x001BD594
 		public static Mesh[] ToMeshes(SimpleMeshFile.SimpleMeshDataArray _meshDataArray, bool _markMeshesNoLongerReadable)
 		{
 			Mesh[] array = new Mesh[_meshDataArray.Length];
@@ -632,38 +627,38 @@ public static class SimpleMeshFile
 			return array;
 		}
 
-		// Token: 0x0400387C RID: 14460
+		// Token: 0x0400388E RID: 14478
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool disposed;
 
-		// Token: 0x0400387D RID: 14461
+		// Token: 0x0400388F RID: 14479
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Mesh.MeshDataArray meshData;
 
-		// Token: 0x0400387E RID: 14462
+		// Token: 0x04003890 RID: 14480
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool meshDataDisposed;
 
-		// Token: 0x0400387F RID: 14463
+		// Token: 0x04003891 RID: 14481
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string[] names;
 
-		// Token: 0x04003880 RID: 14464
+		// Token: 0x04003892 RID: 14482
 		[PublicizedFrom(EAccessModifier.Private)]
 		public SimpleMeshFile.SimpleMeshDataArray.SimpleMeshDataWrapper[] wrappers;
 
-		// Token: 0x0200096A RID: 2410
+		// Token: 0x0200096B RID: 2411
 		public readonly struct SimpleMeshDataWrapper
 		{
-			// Token: 0x0600461B RID: 17947 RVA: 0x001BEA36 File Offset: 0x001BCC36
+			// Token: 0x0600463A RID: 17978 RVA: 0x001BF40A File Offset: 0x001BD60A
 			public SimpleMeshDataWrapper(SimpleMeshFile.SimpleMeshDataArray _array, int _offset)
 			{
 				this.array = _array;
 				this.offset = _offset;
 			}
 
-			// Token: 0x1700078F RID: 1935
-			// (get) Token: 0x0600461C RID: 17948 RVA: 0x001BEA46 File Offset: 0x001BCC46
+			// Token: 0x1700078E RID: 1934
+			// (get) Token: 0x0600463B RID: 17979 RVA: 0x001BF41A File Offset: 0x001BD61A
 			public Mesh.MeshData MeshData
 			{
 				get
@@ -672,9 +667,9 @@ public static class SimpleMeshFile
 				}
 			}
 
-			// Token: 0x17000790 RID: 1936
-			// (get) Token: 0x0600461D RID: 17949 RVA: 0x001BEA5E File Offset: 0x001BCC5E
-			// (set) Token: 0x0600461E RID: 17950 RVA: 0x001BEA72 File Offset: 0x001BCC72
+			// Token: 0x1700078F RID: 1935
+			// (get) Token: 0x0600463C RID: 17980 RVA: 0x001BF432 File Offset: 0x001BD632
+			// (set) Token: 0x0600463D RID: 17981 RVA: 0x001BF446 File Offset: 0x001BD646
 			public string Name
 			{
 				get
@@ -687,11 +682,11 @@ public static class SimpleMeshFile
 				}
 			}
 
-			// Token: 0x04003881 RID: 14465
+			// Token: 0x04003893 RID: 14483
 			[PublicizedFrom(EAccessModifier.Private)]
 			public readonly SimpleMeshFile.SimpleMeshDataArray array;
 
-			// Token: 0x04003882 RID: 14466
+			// Token: 0x04003894 RID: 14484
 			[PublicizedFrom(EAccessModifier.Private)]
 			public readonly int offset;
 		}

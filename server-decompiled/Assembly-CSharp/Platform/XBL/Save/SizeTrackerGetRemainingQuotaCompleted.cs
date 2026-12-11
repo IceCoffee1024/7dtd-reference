@@ -2,7 +2,7 @@
 
 namespace Platform.XBL.Save
 {
-	// Token: 0x02001CAC RID: 7340
-	// (Invoke) Token: 0x0600D937 RID: 55607
+	// Token: 0x02001CC0 RID: 7360
+	// (Invoke) Token: 0x0600D9B3 RID: 55731
 	public delegate void SizeTrackerGetRemainingQuotaCompleted(int hresult, long remainingQuota);
 }

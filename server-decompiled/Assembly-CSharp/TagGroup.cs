@@ -6,7 +6,7 @@ public class TagGroup
 	// Token: 0x02000728 RID: 1832
 	public abstract class TagsGroupAbs
 	{
-		// Token: 0x0600377B RID: 14203 RVA: 0x0000640C File Offset: 0x0000460C
+		// Token: 0x06003796 RID: 14230 RVA: 0x0000640C File Offset: 0x0000460C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public TagsGroupAbs()
 		{

@@ -4,10 +4,10 @@ using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
 
-// Token: 0x02000B46 RID: 2886
+// Token: 0x02000B47 RID: 2887
 public class ChunkProviderDisc : ChunkProviderAbstract
 {
-	// Token: 0x060056C1 RID: 22209 RVA: 0x002170D9 File Offset: 0x002152D9
+	// Token: 0x060056DF RID: 22239 RVA: 0x002181D1 File Offset: 0x002163D1
 	public ChunkProviderDisc(ChunkCluster _cc, string _worldName, PathAbstractions.AbstractedLocation _worldLocation)
 	{
 		this.cc = _cc;
@@ -15,7 +15,7 @@ public class ChunkProviderDisc : ChunkProviderAbstract
 		this.worldLocation = _worldLocation;
 	}
 
-	// Token: 0x060056C2 RID: 22210 RVA: 0x002170F6 File Offset: 0x002152F6
+	// Token: 0x060056E0 RID: 22240 RVA: 0x002181EE File Offset: 0x002163EE
 	public override IEnumerator Init(World _world)
 	{
 		this.world = _world;
@@ -122,44 +122,44 @@ public class ChunkProviderDisc : ChunkProviderAbstract
 		yield break;
 	}
 
-	// Token: 0x060056C3 RID: 22211 RVA: 0x0021710C File Offset: 0x0021530C
+	// Token: 0x060056E1 RID: 22241 RVA: 0x00218204 File Offset: 0x00216404
 	public override DynamicPrefabDecorator GetDynamicPrefabDecorator()
 	{
 		return this.prefabDecorator;
 	}
 
-	// Token: 0x060056C4 RID: 22212 RVA: 0x00217114 File Offset: 0x00215314
+	// Token: 0x060056E2 RID: 22242 RVA: 0x0021820C File Offset: 0x0021640C
 	public override SpawnPointList GetSpawnPointList()
 	{
 		return this.spawnPointManager.spawnPointList;
 	}
 
-	// Token: 0x060056C5 RID: 22213 RVA: 0x00217121 File Offset: 0x00215321
+	// Token: 0x060056E3 RID: 22243 RVA: 0x00218219 File Offset: 0x00216419
 	public override void SetSpawnPointList(SpawnPointList _spawnPointList)
 	{
 		this.spawnPointManager.spawnPointList = _spawnPointList;
 	}
 
-	// Token: 0x060056C6 RID: 22214 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x060056E4 RID: 22244 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool GetOverviewMap(Vector2i _startPos, Vector2i _size, Color[] mapColors)
 	{
 		return false;
 	}
 
-	// Token: 0x060056C7 RID: 22215 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x060056E5 RID: 22245 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override EnumChunkProviderId GetProviderId()
 	{
 		return EnumChunkProviderId.Disc;
 	}
 
-	// Token: 0x060056C8 RID: 22216 RVA: 0x0021712F File Offset: 0x0021532F
+	// Token: 0x060056E6 RID: 22246 RVA: 0x00218227 File Offset: 0x00216427
 	public override void Cleanup()
 	{
 		Thread.Sleep(200);
 		this.m_RegionFileManager.Cleanup();
 	}
 
-	// Token: 0x060056C9 RID: 22217 RVA: 0x00217148 File Offset: 0x00215348
+	// Token: 0x060056E7 RID: 22247 RVA: 0x00218240 File Offset: 0x00216440
 	public override void SaveAll()
 	{
 		if (this.world.IsEditor())
@@ -182,12 +182,12 @@ public class ChunkProviderDisc : ChunkProviderAbstract
 		this.m_RegionFileManager.WaitSaveDone();
 	}
 
-	// Token: 0x060056CA RID: 22218 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060056E8 RID: 22248 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void SaveRandomChunks(int count, ulong _curWorldTimeInTicks, ArraySegment<long> _activeChunkSet)
 	{
 	}
 
-	// Token: 0x060056CB RID: 22219 RVA: 0x00217248 File Offset: 0x00215448
+	// Token: 0x060056E9 RID: 22249 RVA: 0x00218340 File Offset: 0x00216540
 	public override bool GetWorldExtent(out Vector3i _minSize, out Vector3i _maxSize)
 	{
 		_minSize = new Vector3i(this.world.ChunkCache.ChunkMinPos.x * 16, 0, this.world.ChunkCache.ChunkMinPos.y * 16);
@@ -195,7 +195,7 @@ public class ChunkProviderDisc : ChunkProviderAbstract
 		return true;
 	}
 
-	// Token: 0x060056CC RID: 22220 RVA: 0x002172D4 File Offset: 0x002154D4
+	// Token: 0x060056EA RID: 22250 RVA: 0x002183CC File Offset: 0x002165CC
 	public override void RebuildTerrain(HashSetLong _chunks, Vector3i _areaStart, Vector3i _areaSize, bool _bStopStabilityUpdate, bool _bRegenerateChunk, bool _bFillEmptyBlocks, bool _isReset)
 	{
 		ThreadManager.RunCoroutineSync(this.prefabDecorator.Load(this.worldLocation.FullPath, false));
@@ -246,49 +246,49 @@ public class ChunkProviderDisc : ChunkProviderAbstract
 		}
 	}
 
-	// Token: 0x060056CD RID: 22221 RVA: 0x00217540 File Offset: 0x00215740
+	// Token: 0x060056EB RID: 22251 RVA: 0x00218638 File Offset: 0x00216838
 	public override ChunkProtectionLevel GetChunkProtectionLevel(Vector3i worldPos)
 	{
 		return this.m_RegionFileManager.GetChunkProtectionLevelForWorldPos(worldPos);
 	}
 
-	// Token: 0x0400436A RID: 17258
+	// Token: 0x04004378 RID: 17272
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public World world;
 
-	// Token: 0x0400436B RID: 17259
+	// Token: 0x04004379 RID: 17273
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public readonly PathAbstractions.AbstractedLocation worldLocation;
 
-	// Token: 0x0400436C RID: 17260
+	// Token: 0x0400437A RID: 17274
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public readonly string worldName;
 
-	// Token: 0x0400436D RID: 17261
+	// Token: 0x0400437B RID: 17275
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public readonly string gameName;
 
-	// Token: 0x0400436E RID: 17262
+	// Token: 0x0400437C RID: 17276
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public WorldState m_HeaderInfo;
 
-	// Token: 0x0400436F RID: 17263
+	// Token: 0x0400437D RID: 17277
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public DynamicPrefabDecorator prefabDecorator;
 
-	// Token: 0x04004370 RID: 17264
+	// Token: 0x0400437E RID: 17278
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public RegionFileManager m_RegionFileManager;
 
-	// Token: 0x04004371 RID: 17265
+	// Token: 0x0400437F RID: 17279
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IChunkProviderIndicator chunkManager;
 
-	// Token: 0x04004372 RID: 17266
+	// Token: 0x04004380 RID: 17280
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public ChunkCluster cc;
 
-	// Token: 0x04004373 RID: 17267
+	// Token: 0x04004381 RID: 17281
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public SpawnPointManager spawnPointManager;
 }

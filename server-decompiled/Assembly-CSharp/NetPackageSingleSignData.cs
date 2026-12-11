@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x0200085C RID: 2140
+// Token: 0x0200085D RID: 2141
 [Preserve]
 public class NetPackageSingleSignData : NetPackage
 {
-	// Token: 0x06003E15 RID: 15893 RVA: 0x0018ACCF File Offset: 0x00188ECF
+	// Token: 0x06003E34 RID: 15924 RVA: 0x0018B597 File Offset: 0x00189797
 	public NetPackageSingleSignData Setup(string _libraryId, byte[] _signBlob)
 	{
 		this.libraryId = _libraryId;
@@ -13,7 +13,7 @@ public class NetPackageSingleSignData : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003E16 RID: 15894 RVA: 0x0018ACE0 File Offset: 0x00188EE0
+	// Token: 0x06003E35 RID: 15925 RVA: 0x0018B5A8 File Offset: 0x001897A8
 	public override void read(PooledBinaryReader _br)
 	{
 		this.libraryId = _br.ReadString();
@@ -27,7 +27,7 @@ public class NetPackageSingleSignData : NetPackage
 		this.signBlob = null;
 	}
 
-	// Token: 0x06003E17 RID: 15895 RVA: 0x0018AD2C File Offset: 0x00188F2C
+	// Token: 0x06003E36 RID: 15926 RVA: 0x0018B5F4 File Offset: 0x001897F4
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -40,7 +40,7 @@ public class NetPackageSingleSignData : NetPackage
 		}
 	}
 
-	// Token: 0x06003E18 RID: 15896 RVA: 0x0018AD78 File Offset: 0x00188F78
+	// Token: 0x06003E37 RID: 15927 RVA: 0x0018B640 File Offset: 0x00189840
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (this.signBlob == null)
@@ -55,11 +55,11 @@ public class NetPackageSingleSignData : NetPackage
 		}
 	}
 
-	// Token: 0x0400328A RID: 12938
+	// Token: 0x0400329C RID: 12956
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string libraryId;
 
-	// Token: 0x0400328B RID: 12939
+	// Token: 0x0400329D RID: 12957
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte[] signBlob;
 }

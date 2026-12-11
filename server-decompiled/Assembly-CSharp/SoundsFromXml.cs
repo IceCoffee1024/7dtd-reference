@@ -6,10 +6,10 @@ using System.Xml.Linq;
 using Audio;
 using UniLinq;
 
-// Token: 0x02000D4E RID: 3406
+// Token: 0x02000D4F RID: 3407
 public class SoundsFromXml
 {
-	// Token: 0x06006700 RID: 26368 RVA: 0x0028D140 File Offset: 0x0028B340
+	// Token: 0x06006721 RID: 26401 RVA: 0x0028E4D0 File Offset: 0x0028C6D0
 	public static IEnumerator CreateSounds(XmlFile xmlFile)
 	{
 		XElement root = xmlFile.XmlDoc.Root;
@@ -22,7 +22,7 @@ public class SoundsFromXml
 		yield break;
 	}
 
-	// Token: 0x06006701 RID: 26369 RVA: 0x0028D150 File Offset: 0x0028B350
+	// Token: 0x06006722 RID: 26402 RVA: 0x0028E4E0 File Offset: 0x0028C6E0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseNode(string master, XElement root)
 	{
@@ -44,7 +44,7 @@ public class SoundsFromXml
 		SoundsFromXml.controllerVibrationAudioSourceExclusions = null;
 	}
 
-	// Token: 0x06006702 RID: 26370 RVA: 0x0028D258 File Offset: 0x0028B458
+	// Token: 0x06006723 RID: 26403 RVA: 0x0028E5E8 File Offset: 0x0028C7E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void Parse(XElement node)
 	{
@@ -211,7 +211,7 @@ public class SoundsFromXml
 		Manager.AddAudioData(xmlData);
 	}
 
-	// Token: 0x06006703 RID: 26371 RVA: 0x0028D9CC File Offset: 0x0028BBCC
+	// Token: 0x06006724 RID: 26404 RVA: 0x0028ED5C File Offset: 0x0028CF5C
 	public static IEnumerator LoadSubtitleXML(XmlFile xmlFile)
 	{
 		XElement root = xmlFile.XmlDoc.Root;
@@ -223,7 +223,7 @@ public class SoundsFromXml
 		yield break;
 	}
 
-	// Token: 0x06006704 RID: 26372 RVA: 0x0028D9DC File Offset: 0x0028BBDC
+	// Token: 0x06006725 RID: 26405 RVA: 0x0028ED6C File Offset: 0x0028CF6C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseSubtitleNode(string master, XElement root)
 	{
@@ -256,7 +256,7 @@ public class SoundsFromXml
 		Manager.AddSubtitleData(list, list2);
 	}
 
-	// Token: 0x04004FD6 RID: 20438
+	// Token: 0x04004FE9 RID: 20457
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<string> controllerVibrationAudioSourceExclusions;
 }

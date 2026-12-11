@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x02001114 RID: 4372
+// Token: 0x02001117 RID: 4375
 public class BindingItemStandard : BindingItem
 {
-	// Token: 0x06008A77 RID: 35447 RVA: 0x0034E604 File Offset: 0x0034C804
+	// Token: 0x06008AA0 RID: 35488 RVA: 0x00350000 File Offset: 0x0034E200
 	public BindingItemStandard(BindingInfo _parent, string _sourceText)
 		: base(_sourceText)
 	{
@@ -38,7 +38,7 @@ public class BindingItemStandard : BindingItem
 		}
 	}
 
-	// Token: 0x06008A78 RID: 35448 RVA: 0x0034E70C File Offset: 0x0034C90C
+	// Token: 0x06008AA1 RID: 35489 RVA: 0x00350108 File Offset: 0x0034E308
 	public override string GetValue()
 	{
 		if (this.bindingDelegate != null)
@@ -56,7 +56,7 @@ public class BindingItemStandard : BindingItem
 		return text;
 	}
 
-	// Token: 0x06008A79 RID: 35449 RVA: 0x0034E784 File Offset: 0x0034C984
+	// Token: 0x06008AA2 RID: 35490 RVA: 0x00350180 File Offset: 0x0034E380
 	public override bool TryGetTypedValue(out object _value)
 	{
 		if (this.boxWriter != null)
@@ -74,19 +74,19 @@ public class BindingItemStandard : BindingItem
 		return false;
 	}
 
-	// Token: 0x04006713 RID: 26387
+	// Token: 0x04006729 RID: 26409
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiController dataContext;
 
-	// Token: 0x04006714 RID: 26388
+	// Token: 0x0400672A RID: 26410
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XuiBindingDelegate bindingDelegate;
 
-	// Token: 0x04006715 RID: 26389
+	// Token: 0x0400672B RID: 26411
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XuiBindingBoxWriterDelegate boxWriter;
 
-	// Token: 0x04006716 RID: 26390
+	// Token: 0x0400672C RID: 26412
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly object reusableBox;
 }

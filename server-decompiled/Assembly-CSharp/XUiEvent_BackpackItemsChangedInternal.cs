@@ -1,5 +1,5 @@
 ﻿using System;
 
-// Token: 0x0200115C RID: 4444
-// (Invoke) Token: 0x06008BF6 RID: 35830
+// Token: 0x0200115F RID: 4447
+// (Invoke) Token: 0x06008C1F RID: 35871
 public delegate void XUiEvent_BackpackItemsChangedInternal();

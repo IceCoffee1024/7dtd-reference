@@ -1,21 +1,21 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E92 RID: 3730
+// Token: 0x02000E94 RID: 3732
 [Preserve]
 public abstract class XUiC_ComboBox<TValue> : XUiC_ComboBoxBase
 {
 	// Token: 0x140000AA RID: 170
-	// (add) Token: 0x060072B8 RID: 29368 RVA: 0x002C01CC File Offset: 0x002BE3CC
-	// (remove) Token: 0x060072B9 RID: 29369 RVA: 0x002C0204 File Offset: 0x002BE404
+	// (add) Token: 0x060072DD RID: 29405 RVA: 0x002C178C File Offset: 0x002BF98C
+	// (remove) Token: 0x060072DE RID: 29406 RVA: 0x002C17C4 File Offset: 0x002BF9C4
 	public event XUiC_ComboBox<TValue>.XUiEvent_ValueChanged OnValueChanged;
 
-	// Token: 0x17000D4B RID: 3403
-	// (get) Token: 0x060072BA RID: 29370
-	// (set) Token: 0x060072BB RID: 29371
+	// Token: 0x17000D4D RID: 3405
+	// (get) Token: 0x060072DF RID: 29407
+	// (set) Token: 0x060072E0 RID: 29408
 	public abstract TValue Value { get; set; }
 
-	// Token: 0x060072BC RID: 29372 RVA: 0x002C0239 File Offset: 0x002BE439
+	// Token: 0x060072E1 RID: 29409 RVA: 0x002C17F9 File Offset: 0x002BF9F9
 	public void TriggerValueChangedEvent(TValue _oldVal)
 	{
 		base.UpdateIndexMarkerStates();
@@ -28,7 +28,7 @@ public abstract class XUiC_ComboBox<TValue> : XUiC_ComboBoxBase
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060072BD RID: 29373 RVA: 0x002C0268 File Offset: 0x002BE468
+	// Token: 0x060072E2 RID: 29410 RVA: 0x002C1828 File Offset: 0x002BFA28
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool TryPageUp()
 	{
@@ -48,7 +48,7 @@ public abstract class XUiC_ComboBox<TValue> : XUiC_ComboBoxBase
 		return flag;
 	}
 
-	// Token: 0x060072BE RID: 29374 RVA: 0x002C02B4 File Offset: 0x002BE4B4
+	// Token: 0x060072E3 RID: 29411 RVA: 0x002C1874 File Offset: 0x002BFA74
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool TryPageDown()
 	{
@@ -68,7 +68,7 @@ public abstract class XUiC_ComboBox<TValue> : XUiC_ComboBoxBase
 		return flag;
 	}
 
-	// Token: 0x060072BF RID: 29375 RVA: 0x002C0300 File Offset: 0x002BE500
+	// Token: 0x060072E4 RID: 29412 RVA: 0x002C18C0 File Offset: 0x002BFAC0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void setRelativeValue(float _value)
 	{
@@ -86,28 +86,28 @@ public abstract class XUiC_ComboBox<TValue> : XUiC_ComboBoxBase
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060072C0 RID: 29376
+	// Token: 0x060072E5 RID: 29413
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public abstract bool isDifferentValue(TValue _oldVal, TValue _currentValue);
 
-	// Token: 0x060072C1 RID: 29377 RVA: 0x002C0348 File Offset: 0x002BE548
+	// Token: 0x060072E6 RID: 29414 RVA: 0x002C1908 File Offset: 0x002BFB08
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiC_ComboBox()
 	{
 	}
 
-	// Token: 0x0400566C RID: 22124
+	// Token: 0x04005681 RID: 22145
 	public XUiC_ComboBox<TValue>.CustomValueFormatterDelegate CustomValueFormatter;
 
-	// Token: 0x0400566D RID: 22125
+	// Token: 0x04005682 RID: 22146
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public TValue currentValue;
 
-	// Token: 0x02000E93 RID: 3731
-	// (Invoke) Token: 0x060072C3 RID: 29379
+	// Token: 0x02000E95 RID: 3733
+	// (Invoke) Token: 0x060072E8 RID: 29416
 	public delegate void XUiEvent_ValueChanged(XUiController _sender, TValue _oldValue, TValue _newValue);
 
-	// Token: 0x02000E94 RID: 3732
-	// (Invoke) Token: 0x060072C7 RID: 29383
+	// Token: 0x02000E96 RID: 3734
+	// (Invoke) Token: 0x060072EC RID: 29420
 	public delegate string CustomValueFormatterDelegate(TValue _value);
 }

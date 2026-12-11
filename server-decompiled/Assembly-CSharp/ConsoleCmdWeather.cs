@@ -4,32 +4,32 @@ using System.Globalization;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020002C4 RID: 708
+// Token: 0x020002C3 RID: 707
 [Preserve]
 public class ConsoleCmdWeather : ConsoleCmdAbstract
 {
-	// Token: 0x0600144B RID: 5195 RVA: 0x0007B15A File Offset: 0x0007935A
+	// Token: 0x06001455 RID: 5205 RVA: 0x0007B1E2 File Offset: 0x000793E2
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "weather" };
 	}
 
-	// Token: 0x0600144C RID: 5196 RVA: 0x0007B16A File Offset: 0x0007936A
+	// Token: 0x06001456 RID: 5206 RVA: 0x0007B1F2 File Offset: 0x000793F2
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Control weather settings";
 	}
 
-	// Token: 0x0600144D RID: 5197 RVA: 0x0007B171 File Offset: 0x00079371
+	// Token: 0x06001457 RID: 5207 RVA: 0x0007B1F9 File Offset: 0x000793F9
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Clouds [0 to 1 (-1 defaults)]\nFog [density (-1 defaults)] [start] [end]\nFogColor [red (-1 defaults)] [green] [blue]\nRain [0 to 1 (-1 defaults)]\nSnowFall [0 to 1 (-1 defaults)]\nTemp [-99 to 101 (< -99 defaults)]\nWind [0 to 200 (-1 defaults)]\nSimRand [0 to 1 (-1 defaults)]\nStorm <duration hours> <biome name>\nDefaults or d\n";
 	}
 
-	// Token: 0x0600144E RID: 5198 RVA: 0x0007B178 File Offset: 0x00079378
+	// Token: 0x06001458 RID: 5208 RVA: 0x0007B200 File Offset: 0x00079400
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count == 0)

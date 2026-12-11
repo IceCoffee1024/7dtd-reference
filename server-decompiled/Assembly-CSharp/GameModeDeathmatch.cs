@@ -1,27 +1,27 @@
 ﻿using System;
 
-// Token: 0x020011F6 RID: 4598
+// Token: 0x020011FB RID: 4603
 public class GameModeDeathmatch : GameModeAbstract
 {
-	// Token: 0x060092B6 RID: 37558 RVA: 0x00375A5C File Offset: 0x00373C5C
+	// Token: 0x060092EB RID: 37611 RVA: 0x00377B04 File Offset: 0x00375D04
 	public override string GetName()
 	{
 		return "gmDeathmatch";
 	}
 
-	// Token: 0x060092B7 RID: 37559 RVA: 0x00375A63 File Offset: 0x00373C63
+	// Token: 0x060092EC RID: 37612 RVA: 0x00377B0B File Offset: 0x00375D0B
 	public override string GetDescription()
 	{
 		return "gmDeathmatchDesc";
 	}
 
-	// Token: 0x060092B8 RID: 37560 RVA: 0x00047076 File Offset: 0x00045276
+	// Token: 0x060092ED RID: 37613 RVA: 0x0004700E File Offset: 0x0004520E
 	public override int GetID()
 	{
 		return 3;
 	}
 
-	// Token: 0x060092B9 RID: 37561 RVA: 0x00375A6C File Offset: 0x00373C6C
+	// Token: 0x060092EE RID: 37614 RVA: 0x00377B14 File Offset: 0x00375D14
 	public override GameMode.ModeGamePref[] GetSupportedGamePrefsInfo()
 	{
 		return new GameMode.ModeGamePref[]
@@ -43,13 +43,13 @@ public class GameModeDeathmatch : GameModeAbstract
 		};
 	}
 
-	// Token: 0x060092BA RID: 37562 RVA: 0x000809D4 File Offset: 0x0007EBD4
+	// Token: 0x060092EF RID: 37615 RVA: 0x00080AC8 File Offset: 0x0007ECC8
 	public override int GetRoundCount()
 	{
 		return 4;
 	}
 
-	// Token: 0x060092BB RID: 37563 RVA: 0x00375BC0 File Offset: 0x00373DC0
+	// Token: 0x060092F0 RID: 37616 RVA: 0x00377C68 File Offset: 0x00375E68
 	public override void Init()
 	{
 		base.Init();
@@ -70,7 +70,7 @@ public class GameModeDeathmatch : GameModeAbstract
 		GameStats.Set(EnumGameStats.EnemySpawnMode, GamePrefs.GetBool(EnumGamePrefs.EnemySpawnMode));
 	}
 
-	// Token: 0x060092BC RID: 37564 RVA: 0x00375C78 File Offset: 0x00373E78
+	// Token: 0x060092F1 RID: 37617 RVA: 0x00377D20 File Offset: 0x00375F20
 	public override void StartRound(int _idx)
 	{
 		switch (_idx)
@@ -103,11 +103,11 @@ public class GameModeDeathmatch : GameModeAbstract
 		}
 	}
 
-	// Token: 0x060092BD RID: 37565 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060092F2 RID: 37618 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void EndRound(int _idx)
 	{
 	}
 
-	// Token: 0x04006C72 RID: 27762
+	// Token: 0x04006C90 RID: 27792
 	public static readonly string TypeName = typeof(GameModeDeathmatch).Name;
 }

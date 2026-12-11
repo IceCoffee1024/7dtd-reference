@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020001D3 RID: 467
+// Token: 0x020001D2 RID: 466
 [Preserve]
 public class NetPackageEntityStatChanged : NetPackageEntityTargeted
 {
-	// Token: 0x06000E6B RID: 3691 RVA: 0x0005F590 File Offset: 0x0005D790
+	// Token: 0x06000E75 RID: 3701 RVA: 0x0005F524 File Offset: 0x0005D724
 	public NetPackageEntityStatChanged Setup(EntityAlive entity, int instigatorId, NetPackageEntityStatChanged.EnumStat Estat)
 	{
 		base.Setup(entity.entityId);
@@ -18,7 +18,7 @@ public class NetPackageEntityStatChanged : NetPackageEntityTargeted
 		return this;
 	}
 
-	// Token: 0x06000E6C RID: 3692 RVA: 0x0005F5E4 File Offset: 0x0005D7E4
+	// Token: 0x06000E76 RID: 3702 RVA: 0x0005F578 File Offset: 0x0005D778
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Stat GetStat(EntityAlive entity, NetPackageEntityStatChanged.EnumStat stat)
 	{
@@ -47,7 +47,7 @@ public class NetPackageEntityStatChanged : NetPackageEntityTargeted
 		return entity.Stats.Health;
 	}
 
-	// Token: 0x06000E6D RID: 3693 RVA: 0x0005F644 File Offset: 0x0005D844
+	// Token: 0x06000E77 RID: 3703 RVA: 0x0005F5D8 File Offset: 0x0005D7D8
 	public override void read(PooledBinaryReader _reader)
 	{
 		base.read(_reader);
@@ -58,7 +58,7 @@ public class NetPackageEntityStatChanged : NetPackageEntityTargeted
 		this.m_maxModifier = _reader.ReadSingle();
 	}
 
-	// Token: 0x06000E6E RID: 3694 RVA: 0x0005F694 File Offset: 0x0005D894
+	// Token: 0x06000E78 RID: 3704 RVA: 0x0005F628 File Offset: 0x0005D828
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -69,7 +69,7 @@ public class NetPackageEntityStatChanged : NetPackageEntityTargeted
 		_writer.Write(this.m_maxModifier);
 	}
 
-	// Token: 0x06000E6F RID: 3695 RVA: 0x0005F6E8 File Offset: 0x0005D8E8
+	// Token: 0x06000E79 RID: 3705 RVA: 0x0005F67C File Offset: 0x0005D87C
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -104,46 +104,46 @@ public class NetPackageEntityStatChanged : NetPackageEntityTargeted
 		}
 	}
 
-	// Token: 0x04000C42 RID: 3138
+	// Token: 0x04000C46 RID: 3142
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int m_instigatorId;
 
-	// Token: 0x04000C43 RID: 3139
+	// Token: 0x04000C47 RID: 3143
 	[PublicizedFrom(EAccessModifier.Private)]
 	public NetPackageEntityStatChanged.EnumStat m_enumStat;
 
-	// Token: 0x04000C44 RID: 3140
+	// Token: 0x04000C48 RID: 3144
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float m_value;
 
-	// Token: 0x04000C45 RID: 3141
+	// Token: 0x04000C49 RID: 3145
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float m_max;
 
-	// Token: 0x04000C46 RID: 3142
+	// Token: 0x04000C4A RID: 3146
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float m_maxModifier;
 
-	// Token: 0x020001D4 RID: 468
+	// Token: 0x020001D3 RID: 467
 	public enum EnumStat
 	{
-		// Token: 0x04000C48 RID: 3144
-		Health,
-		// Token: 0x04000C49 RID: 3145
-		Stamina,
-		// Token: 0x04000C4A RID: 3146
-		Sickness,
-		// Token: 0x04000C4B RID: 3147
-		Gassiness,
 		// Token: 0x04000C4C RID: 3148
-		SpeedModifier,
+		Health,
 		// Token: 0x04000C4D RID: 3149
-		Wellness,
+		Stamina,
 		// Token: 0x04000C4E RID: 3150
-		CoreTempOLD,
+		Sickness,
 		// Token: 0x04000C4F RID: 3151
-		Food,
+		Gassiness,
 		// Token: 0x04000C50 RID: 3152
+		SpeedModifier,
+		// Token: 0x04000C51 RID: 3153
+		Wellness,
+		// Token: 0x04000C52 RID: 3154
+		CoreTempOLD,
+		// Token: 0x04000C53 RID: 3155
+		Food,
+		// Token: 0x04000C54 RID: 3156
 		Water
 	}
 }

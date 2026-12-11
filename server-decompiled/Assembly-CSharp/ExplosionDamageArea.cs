@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x0200054F RID: 1359
+// Token: 0x0200054E RID: 1358
 public class ExplosionDamageArea : MonoBehaviour
 {
-	// Token: 0x06002C4D RID: 11341 RVA: 0x00119609 File Offset: 0x00117809
+	// Token: 0x06002C5E RID: 11358 RVA: 0x00119799 File Offset: 0x00117999
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Awake()
 	{
@@ -15,7 +15,7 @@ public class ExplosionDamageArea : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002C4E RID: 11342 RVA: 0x00119620 File Offset: 0x00117820
+	// Token: 0x06002C5F RID: 11359 RVA: 0x001197B0 File Offset: 0x001179B0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Entity getEntityFromCollider(Collider col)
 	{
@@ -41,7 +41,7 @@ public class ExplosionDamageArea : MonoBehaviour
 		return entityAlive;
 	}
 
-	// Token: 0x06002C4F RID: 11343 RVA: 0x001196AC File Offset: 0x001178AC
+	// Token: 0x06002C60 RID: 11360 RVA: 0x0011983C File Offset: 0x00117A3C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnTriggerEnter(Collider other)
 	{
@@ -54,14 +54,14 @@ public class ExplosionDamageArea : MonoBehaviour
 		{
 			for (int i = 0; i < this.BuffActions.Count; i++)
 			{
-				entityAlive.Buffs.AddBuff(this.BuffActions[i], this.InitiatorEntityId, entityAlive.isEntityRemote, false, -1f);
+				entityAlive.Buffs.AddBuff(this.BuffActions[i], this.InitiatorEntityId, entityAlive.isEntityRemote, false, -1f, null);
 			}
 		}
 	}
 
-	// Token: 0x0400221B RID: 8731
+	// Token: 0x04002220 RID: 8736
 	public List<string> BuffActions;
 
-	// Token: 0x0400221C RID: 8732
+	// Token: 0x04002221 RID: 8737
 	public int InitiatorEntityId = -1;
 }

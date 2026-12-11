@@ -3,11 +3,11 @@ using Audio;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000D76 RID: 3446
+// Token: 0x02000D77 RID: 3447
 [Preserve]
 public class ItemActionEntryMarkdown : BaseItemActionEntry
 {
-	// Token: 0x06006835 RID: 26677 RVA: 0x00294DCC File Offset: 0x00292FCC
+	// Token: 0x06006857 RID: 26711 RVA: 0x002961BC File Offset: 0x002943BC
 	public ItemActionEntryMarkdown(XUiController _controller)
 		: base(_controller, "OVERRIDDEN BELOW", "ui_game_symbol_subtract", BaseItemActionEntry.GamepadShortCut.DPadLeft, "", "ui/ui_denied")
 	{
@@ -24,7 +24,7 @@ public class ItemActionEntryMarkdown : BaseItemActionEntry
 		this.isOwner = false;
 	}
 
-	// Token: 0x06006836 RID: 26678 RVA: 0x00294E70 File Offset: 0x00293070
+	// Token: 0x06006858 RID: 26712 RVA: 0x00296260 File Offset: 0x00294460
 	public override void OnActivated()
 	{
 		XUiC_TraderItemEntry xuiC_TraderItemEntry = (XUiC_TraderItemEntry)base.ItemController;
@@ -36,7 +36,7 @@ public class ItemActionEntryMarkdown : BaseItemActionEntry
 		Manager.PlayInsidePlayerHead("ui_tab", -1, 0f, false, false);
 	}
 
-	// Token: 0x04005056 RID: 20566
+	// Token: 0x04005069 RID: 20585
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly bool isOwner;
 }

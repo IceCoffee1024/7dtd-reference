@@ -2,10 +2,10 @@
 using System.Collections;
 using UnityEngine;
 
-// Token: 0x02001552 RID: 5458
+// Token: 0x02001557 RID: 5463
 public static class ProfilerGameUtils
 {
-	// Token: 0x0600AAF9 RID: 43769 RVA: 0x003FDFFC File Offset: 0x003FC1FC
+	// Token: 0x0600AB32 RID: 43826 RVA: 0x004007DC File Offset: 0x003FE9DC
 	public static bool TryGetFlyingPlayer(out EntityPlayerLocal player)
 	{
 		World world = GameManager.Instance.World;
@@ -27,11 +27,11 @@ public static class ProfilerGameUtils
 		player.IsGodMode.Value = true;
 		player.IsNoCollisionMode.Value = true;
 		player.IsFlyMode.Value = true;
-		player.Buffs.AddBuff("god", -1, true, false, -1f);
+		player.Buffs.AddBuff("god", -1, true, false, -1f, null);
 		return true;
 	}
 
-	// Token: 0x0600AAFA RID: 43770 RVA: 0x003FE08A File Offset: 0x003FC28A
+	// Token: 0x0600AB33 RID: 43827 RVA: 0x0040086B File Offset: 0x003FEA6B
 	public static IEnumerator WaitForSingleChunkToLoad(int chunkX, int chunkZ, ChunkConditions.Delegate chunkCondition)
 	{
 		ChunkCluster cc = GameManager.Instance.World.ChunkCache;
@@ -45,7 +45,7 @@ public static class ProfilerGameUtils
 		yield break;
 	}
 
-	// Token: 0x0600AAFB RID: 43771 RVA: 0x003FE0A7 File Offset: 0x003FC2A7
+	// Token: 0x0600AB34 RID: 43828 RVA: 0x00400888 File Offset: 0x003FEA88
 	public static IEnumerator WaitForSingleChunkToLoad(Chunk chunk, ChunkConditions.Delegate chunkCondition)
 	{
 		if (chunk == null)
@@ -64,7 +64,7 @@ public static class ProfilerGameUtils
 		yield break;
 	}
 
-	// Token: 0x0600AAFC RID: 43772 RVA: 0x003FE0BD File Offset: 0x003FC2BD
+	// Token: 0x0600AB35 RID: 43829 RVA: 0x0040089E File Offset: 0x003FEA9E
 	public static IEnumerator WaitForChunksAroundObserverToLoad(ChunkManager.ChunkObserver observer, ChunkConditions.Delegate chunkCondition)
 	{
 		ChunkCluster cc = GameManager.Instance.World.ChunkCache;

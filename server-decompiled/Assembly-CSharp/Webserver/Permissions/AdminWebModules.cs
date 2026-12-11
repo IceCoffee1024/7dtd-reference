@@ -6,11 +6,11 @@ using UnityEngine;
 
 namespace Webserver.Permissions
 {
-	// Token: 0x02001B5D RID: 7005
+	// Token: 0x02001B6F RID: 7023
 	public class AdminWebModules : AdminSectionAbs
 	{
-		// Token: 0x17001A7B RID: 6779
-		// (get) Token: 0x0600D233 RID: 53811 RVA: 0x004C2746 File Offset: 0x004C0946
+		// Token: 0x17001A91 RID: 6801
+		// (get) Token: 0x0600D2A3 RID: 53923 RVA: 0x004C5AEE File Offset: 0x004C3CEE
 		public static AdminWebModules Instance
 		{
 			get
@@ -19,20 +19,20 @@ namespace Webserver.Permissions
 			}
 		}
 
-		// Token: 0x0600D234 RID: 53812 RVA: 0x004C2758 File Offset: 0x004C0958
+		// Token: 0x0600D2A4 RID: 53924 RVA: 0x004C5B00 File Offset: 0x004C3D00
 		public AdminWebModules(AdminTools _parent)
 			: base(_parent, "webmodules")
 		{
 		}
 
-		// Token: 0x0600D235 RID: 53813 RVA: 0x004C27A4 File Offset: 0x004C09A4
+		// Token: 0x0600D2A5 RID: 53925 RVA: 0x004C5B4C File Offset: 0x004C3D4C
 		public override void Clear()
 		{
 			this.allModulesList.Clear();
 			this.modules.Clear();
 		}
 
-		// Token: 0x0600D236 RID: 53814 RVA: 0x004C27BC File Offset: 0x004C09BC
+		// Token: 0x0600D2A6 RID: 53926 RVA: 0x004C5B64 File Offset: 0x004C3D64
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void ParseElement(XmlElement _childElement)
 		{
@@ -50,7 +50,7 @@ namespace Webserver.Permissions
 			this.modules[webModule.Name] = webModule;
 		}
 
-		// Token: 0x0600D237 RID: 53815 RVA: 0x004C2810 File Offset: 0x004C0A10
+		// Token: 0x0600D2A7 RID: 53927 RVA: 0x004C5BB8 File Offset: 0x004C3DB8
 		public override void Save(XmlElement _root)
 		{
 			XmlElement xmlElement = _root.AddXmlElement(this.SectionTypeName);
@@ -64,7 +64,7 @@ namespace Webserver.Permissions
 			}
 		}
 
-		// Token: 0x0600D238 RID: 53816 RVA: 0x004C2880 File Offset: 0x004C0A80
+		// Token: 0x0600D2A8 RID: 53928 RVA: 0x004C5C28 File Offset: 0x004C3E28
 		public void AddModule(AdminWebModules.WebModule _module)
 		{
 			AdminTools parent = this.Parent;
@@ -76,7 +76,7 @@ namespace Webserver.Permissions
 			}
 		}
 
-		// Token: 0x0600D239 RID: 53817 RVA: 0x004C28E4 File Offset: 0x004C0AE4
+		// Token: 0x0600D2A9 RID: 53929 RVA: 0x004C5C8C File Offset: 0x004C3E8C
 		public bool RemoveModule(string _module)
 		{
 			AdminTools parent = this.Parent;
@@ -94,7 +94,7 @@ namespace Webserver.Permissions
 			return flag3;
 		}
 
-		// Token: 0x0600D23A RID: 53818 RVA: 0x004C2948 File Offset: 0x004C0B48
+		// Token: 0x0600D2AA RID: 53930 RVA: 0x004C5CF0 File Offset: 0x004C3EF0
 		public List<AdminWebModules.WebModule> GetModules()
 		{
 			AdminTools parent = this.Parent;
@@ -123,7 +123,7 @@ namespace Webserver.Permissions
 			return list;
 		}
 
-		// Token: 0x0600D23B RID: 53819 RVA: 0x004C2A14 File Offset: 0x004C0C14
+		// Token: 0x0600D2AB RID: 53931 RVA: 0x004C5DBC File Offset: 0x004C3FBC
 		public void AddKnownModule(AdminWebModules.WebModule _module)
 		{
 			if (!_module.IsDefault)
@@ -148,7 +148,7 @@ namespace Webserver.Permissions
 			}
 		}
 
-		// Token: 0x0600D23C RID: 53820 RVA: 0x004C2AC8 File Offset: 0x004C0CC8
+		// Token: 0x0600D2AC RID: 53932 RVA: 0x004C5E70 File Offset: 0x004C4070
 		public bool IsKnownModule(string _module)
 		{
 			if (string.IsNullOrEmpty(_module))
@@ -164,7 +164,7 @@ namespace Webserver.Permissions
 			return flag2;
 		}
 
-		// Token: 0x0600D23D RID: 53821 RVA: 0x004C2B1C File Offset: 0x004C0D1C
+		// Token: 0x0600D2AD RID: 53933 RVA: 0x004C5EC4 File Offset: 0x004C40C4
 		public bool ModuleAllowedWithLevel(string _module, int _level)
 		{
 			AdminTools parent = this.Parent;
@@ -176,7 +176,7 @@ namespace Webserver.Permissions
 			return flag2;
 		}
 
-		// Token: 0x0600D23E RID: 53822 RVA: 0x004C2B6C File Offset: 0x004C0D6C
+		// Token: 0x0600D2AE RID: 53934 RVA: 0x004C5F14 File Offset: 0x004C4114
 		public AdminWebModules.WebModule GetModule(string _module)
 		{
 			AdminTools parent = this.Parent;
@@ -196,41 +196,41 @@ namespace Webserver.Permissions
 			return webModule2;
 		}
 
-		// Token: 0x04009F8B RID: 40843
+		// Token: 0x04009FF6 RID: 40950
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Dictionary<string, AdminWebModules.WebModule> modules = new CaseInsensitiveStringDictionary<AdminWebModules.WebModule>();
 
-		// Token: 0x04009F8C RID: 40844
+		// Token: 0x04009FF7 RID: 40951
 		public const int MethodLevelInheritGlobal = -2147483648;
 
-		// Token: 0x04009F8D RID: 40845
+		// Token: 0x04009FF8 RID: 40952
 		public const string MethodLevelInheritKeyword = "inherit";
 
-		// Token: 0x04009F8E RID: 40846
+		// Token: 0x04009FF9 RID: 40953
 		public const int MethodLevelNotSupported = -2147483647;
 
-		// Token: 0x04009F8F RID: 40847
+		// Token: 0x04009FFA RID: 40954
 		public const int PermissionLevelUser = 1000;
 
-		// Token: 0x04009F90 RID: 40848
+		// Token: 0x04009FFB RID: 40955
 		public const int PermissionLevelGuest = 2000;
 
-		// Token: 0x04009F91 RID: 40849
+		// Token: 0x04009FFC RID: 40956
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Dictionary<string, AdminWebModules.WebModule> knownModules = new CaseInsensitiveStringDictionary<AdminWebModules.WebModule>();
 
-		// Token: 0x04009F92 RID: 40850
+		// Token: 0x04009FFD RID: 40957
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly List<AdminWebModules.WebModule> allModulesList = new List<AdminWebModules.WebModule>();
 
-		// Token: 0x04009F93 RID: 40851
+		// Token: 0x04009FFE RID: 40958
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly AdminWebModules.WebModule defaultModulePermission = new AdminWebModules.WebModule("", 0, true);
 
-		// Token: 0x02001B5E RID: 7006
+		// Token: 0x02001B70 RID: 7024
 		public readonly struct WebModule
 		{
-			// Token: 0x0600D23F RID: 53823 RVA: 0x004C2BD8 File Offset: 0x004C0DD8
+			// Token: 0x0600D2AF RID: 53935 RVA: 0x004C5F80 File Offset: 0x004C4180
 			public WebModule(string _name, int _level, bool _isDefault)
 			{
 				this.LevelPerMethod = null;
@@ -239,7 +239,7 @@ namespace Webserver.Permissions
 				this.IsDefault = _isDefault;
 			}
 
-			// Token: 0x0600D240 RID: 53824 RVA: 0x004C2BF8 File Offset: 0x004C0DF8
+			// Token: 0x0600D2B0 RID: 53936 RVA: 0x004C5FA0 File Offset: 0x004C41A0
 			public WebModule(string _name, int _levelGlobal, int[] _levelPerMethod, bool _isDefault)
 			{
 				if (_levelPerMethod != null && _levelPerMethod.Length != 7)
@@ -262,7 +262,7 @@ namespace Webserver.Permissions
 				this.IsDefault = _isDefault;
 			}
 
-			// Token: 0x0600D241 RID: 53825 RVA: 0x004C2C58 File Offset: 0x004C0E58
+			// Token: 0x0600D2B1 RID: 53937 RVA: 0x004C6000 File Offset: 0x004C4200
 			public void ToXml(XmlElement _parent)
 			{
 				bool flag = this.LevelPerMethod != null;
@@ -282,7 +282,7 @@ namespace Webserver.Permissions
 				}
 			}
 
-			// Token: 0x0600D242 RID: 53826 RVA: 0x004C2D0C File Offset: 0x004C0F0C
+			// Token: 0x0600D2B2 RID: 53938 RVA: 0x004C60B4 File Offset: 0x004C42B4
 			public static bool TryParse(XmlElement _element, out AdminWebModules.WebModule _result)
 			{
 				_result = default(AdminWebModules.WebModule);
@@ -357,7 +357,7 @@ namespace Webserver.Permissions
 				return true;
 			}
 
-			// Token: 0x0600D243 RID: 53827 RVA: 0x004C2F20 File Offset: 0x004C1120
+			// Token: 0x0600D2B3 RID: 53939 RVA: 0x004C62C8 File Offset: 0x004C44C8
 			[MustUseReturnValue]
 			public AdminWebModules.WebModule SetLevelGlobal(int _level)
 			{
@@ -369,7 +369,7 @@ namespace Webserver.Permissions
 				return new AdminWebModules.WebModule(this.Name, _level, array, false);
 			}
 
-			// Token: 0x0600D244 RID: 53828 RVA: 0x004C2F68 File Offset: 0x004C1168
+			// Token: 0x0600D2B4 RID: 53940 RVA: 0x004C6310 File Offset: 0x004C4510
 			[MustUseReturnValue]
 			public AdminWebModules.WebModule SetLevelForMethod(ERequestMethod _method, int _level)
 			{
@@ -382,7 +382,7 @@ namespace Webserver.Permissions
 				return new AdminWebModules.WebModule(this.Name, this.LevelGlobal, array, false);
 			}
 
-			// Token: 0x0600D245 RID: 53829 RVA: 0x004C2FAC File Offset: 0x004C11AC
+			// Token: 0x0600D2B5 RID: 53941 RVA: 0x004C6354 File Offset: 0x004C4554
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static int[] createDefaultPerMethodArray()
 			{
@@ -394,7 +394,7 @@ namespace Webserver.Permissions
 				return array;
 			}
 
-			// Token: 0x0600D246 RID: 53830 RVA: 0x004C2FD8 File Offset: 0x004C11D8
+			// Token: 0x0600D2B6 RID: 53942 RVA: 0x004C6380 File Offset: 0x004C4580
 			[MustUseReturnValue]
 			public AdminWebModules.WebModule FixPermissionLevelsFromKnownModule(AdminWebModules.WebModule _knownModule)
 			{
@@ -417,16 +417,16 @@ namespace Webserver.Permissions
 				return this;
 			}
 
-			// Token: 0x04009F94 RID: 40852
+			// Token: 0x04009FFF RID: 40959
 			public readonly string Name;
 
-			// Token: 0x04009F95 RID: 40853
+			// Token: 0x0400A000 RID: 40960
 			public readonly int LevelGlobal;
 
-			// Token: 0x04009F96 RID: 40854
+			// Token: 0x0400A001 RID: 40961
 			public readonly int[] LevelPerMethod;
 
-			// Token: 0x04009F97 RID: 40855
+			// Token: 0x0400A002 RID: 40962
 			public readonly bool IsDefault;
 		}
 	}

@@ -2,32 +2,32 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000209 RID: 521
+// Token: 0x02000208 RID: 520
 [Preserve]
 public class ConsoleCmdDebuffPlayer : ConsoleCmdAbstract
 {
-	// Token: 0x06000FC9 RID: 4041 RVA: 0x0006642F File Offset: 0x0006462F
+	// Token: 0x06000FD3 RID: 4051 RVA: 0x0006640B File Offset: 0x0006460B
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Remove a buff from a player";
 	}
 
-	// Token: 0x06000FCA RID: 4042 RVA: 0x00066436 File Offset: 0x00064636
+	// Token: 0x06000FD4 RID: 4052 RVA: 0x00066412 File Offset: 0x00064612
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Usage:\n   debuffplayer <player name / steam id / entity id> <buff name>\nRemove the given buff from the player given by the player name or entity id (as given by e.g. \"lpi\").";
 	}
 
-	// Token: 0x06000FCB RID: 4043 RVA: 0x0006643D File Offset: 0x0006463D
+	// Token: 0x06000FD5 RID: 4053 RVA: 0x00066419 File Offset: 0x00064619
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "debuffplayer" };
 	}
 
-	// Token: 0x06000FCC RID: 4044 RVA: 0x00066450 File Offset: 0x00064650
+	// Token: 0x06000FD6 RID: 4054 RVA: 0x0006642C File Offset: 0x0006462C
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count != 2)

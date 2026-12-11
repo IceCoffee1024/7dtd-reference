@@ -1,13 +1,13 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02001033 RID: 4147
+// Token: 0x02001035 RID: 4149
 [Preserve]
 public class XUiC_RecipeTrackerWindow : XUiController
 {
-	// Token: 0x17000F5D RID: 3933
-	// (get) Token: 0x0600828B RID: 33419 RVA: 0x0031BBD7 File Offset: 0x00319DD7
-	// (set) Token: 0x0600828C RID: 33420 RVA: 0x0031BBDF File Offset: 0x00319DDF
+	// Token: 0x17000F60 RID: 3936
+	// (get) Token: 0x060082B1 RID: 33457 RVA: 0x0031D4FF File Offset: 0x0031B6FF
+	// (set) Token: 0x060082B2 RID: 33458 RVA: 0x0031D507 File Offset: 0x0031B707
 	public Recipe CurrentRecipe
 	{
 		get
@@ -22,7 +22,7 @@ public class XUiC_RecipeTrackerWindow : XUiController
 		}
 	}
 
-	// Token: 0x0600828D RID: 33421 RVA: 0x0031BBF5 File Offset: 0x00319DF5
+	// Token: 0x060082B3 RID: 33459 RVA: 0x0031D51D File Offset: 0x0031B71D
 	public override void Init()
 	{
 		base.Init();
@@ -30,7 +30,7 @@ public class XUiC_RecipeTrackerWindow : XUiController
 		this.ingredientList = base.GetChildByType<XUiC_RecipeTrackerIngredientsList>();
 	}
 
-	// Token: 0x0600828E RID: 33422 RVA: 0x0031BC1C File Offset: 0x00319E1C
+	// Token: 0x060082B4 RID: 33460 RVA: 0x0031D544 File Offset: 0x0031B744
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -63,7 +63,7 @@ public class XUiC_RecipeTrackerWindow : XUiController
 		}
 	}
 
-	// Token: 0x0600828F RID: 33423 RVA: 0x0031BD10 File Offset: 0x00319F10
+	// Token: 0x060082B5 RID: 33461 RVA: 0x0031D638 File Offset: 0x0031B838
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -72,7 +72,7 @@ public class XUiC_RecipeTrackerWindow : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06008290 RID: 33424 RVA: 0x0031BD5C File Offset: 0x00319F5C
+	// Token: 0x060082B6 RID: 33462 RVA: 0x0031D684 File Offset: 0x0031B884
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -82,7 +82,7 @@ public class XUiC_RecipeTrackerWindow : XUiController
 		}
 	}
 
-	// Token: 0x06008291 RID: 33425 RVA: 0x0031BD87 File Offset: 0x00319F87
+	// Token: 0x060082B7 RID: 33463 RVA: 0x0031D6AF File Offset: 0x0031B8AF
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RecipeTracker_OnTrackedRecipeChanged()
 	{
@@ -91,7 +91,7 @@ public class XUiC_RecipeTrackerWindow : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06008292 RID: 33426 RVA: 0x0031BDBC File Offset: 0x00319FBC
+	// Token: 0x060082B8 RID: 33464 RVA: 0x0031D6E4 File Offset: 0x0031B8E4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -135,25 +135,25 @@ public class XUiC_RecipeTrackerWindow : XUiController
 		return true;
 	}
 
-	// Token: 0x040060D1 RID: 24785
+	// Token: 0x040060E6 RID: 24806
 	public static string ID = "";
 
-	// Token: 0x040060D2 RID: 24786
+	// Token: 0x040060E7 RID: 24807
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_RecipeTrackerIngredientsList ingredientList;
 
-	// Token: 0x040060D3 RID: 24787
+	// Token: 0x040060E8 RID: 24808
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityPlayerLocal localPlayer;
 
-	// Token: 0x040060D4 RID: 24788
+	// Token: 0x040060E9 RID: 24809
 	public int Count = 1;
 
-	// Token: 0x040060D5 RID: 24789
+	// Token: 0x040060EA RID: 24810
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Recipe currentRecipe;
 
-	// Token: 0x040060D6 RID: 24790
+	// Token: 0x040060EB RID: 24811
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt trackerheightFormatter = new CachedStringFormatterInt();
 }

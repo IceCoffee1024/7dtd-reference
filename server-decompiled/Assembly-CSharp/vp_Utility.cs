@@ -4,66 +4,66 @@ using System.Diagnostics;
 using System.Linq;
 using UnityEngine;
 
-// Token: 0x020015C7 RID: 5575
+// Token: 0x020015CC RID: 5580
 public static class vp_Utility
 {
-	// Token: 0x0600ADCB RID: 44491 RVA: 0x0040B3C1 File Offset: 0x004095C1
+	// Token: 0x0600AE04 RID: 44548 RVA: 0x0040DBA1 File Offset: 0x0040BDA1
 	[Obsolete("Please use 'vp_MathUtility.NaNSafeFloat' instead.")]
 	public static float NaNSafeFloat(float value, float prevValue = 0f)
 	{
 		return vp_MathUtility.NaNSafeFloat(value, prevValue);
 	}
 
-	// Token: 0x0600ADCC RID: 44492 RVA: 0x0040B3CA File Offset: 0x004095CA
+	// Token: 0x0600AE05 RID: 44549 RVA: 0x0040DBAA File Offset: 0x0040BDAA
 	[Obsolete("Please use 'vp_MathUtility.NaNSafeVector2' instead.")]
 	public static Vector2 NaNSafeVector2(Vector2 vector, Vector2 prevVector = default(Vector2))
 	{
 		return vp_MathUtility.NaNSafeVector2(vector, prevVector);
 	}
 
-	// Token: 0x0600ADCD RID: 44493 RVA: 0x0040B3D3 File Offset: 0x004095D3
+	// Token: 0x0600AE06 RID: 44550 RVA: 0x0040DBB3 File Offset: 0x0040BDB3
 	[Obsolete("Please use 'vp_MathUtility.NaNSafeVector3' instead.")]
 	public static Vector3 NaNSafeVector3(Vector3 vector, Vector3 prevVector = default(Vector3))
 	{
 		return vp_MathUtility.NaNSafeVector3(vector, prevVector);
 	}
 
-	// Token: 0x0600ADCE RID: 44494 RVA: 0x0040B3DC File Offset: 0x004095DC
+	// Token: 0x0600AE07 RID: 44551 RVA: 0x0040DBBC File Offset: 0x0040BDBC
 	[Obsolete("Please use 'vp_MathUtility.NaNSafeQuaternion' instead.")]
 	public static Quaternion NaNSafeQuaternion(Quaternion quaternion, Quaternion prevQuaternion = default(Quaternion))
 	{
 		return vp_MathUtility.NaNSafeQuaternion(quaternion, prevQuaternion);
 	}
 
-	// Token: 0x0600ADCF RID: 44495 RVA: 0x0040B3E5 File Offset: 0x004095E5
+	// Token: 0x0600AE08 RID: 44552 RVA: 0x0040DBC5 File Offset: 0x0040BDC5
 	[Obsolete("Please use 'vp_MathUtility.SnapToZero' instead.")]
 	public static Vector3 SnapToZero(Vector3 value, float epsilon = 0.0001f)
 	{
 		return vp_MathUtility.SnapToZero(value, epsilon);
 	}
 
-	// Token: 0x0600ADD0 RID: 44496 RVA: 0x0040B3EE File Offset: 0x004095EE
+	// Token: 0x0600AE09 RID: 44553 RVA: 0x0040DBCE File Offset: 0x0040BDCE
 	[Obsolete("Please use 'vp_MathUtility.SnapToZero' instead.")]
 	public static float SnapToZero(float value, float epsilon = 0.0001f)
 	{
 		return vp_MathUtility.SnapToZero(value, epsilon);
 	}
 
-	// Token: 0x0600ADD1 RID: 44497 RVA: 0x0040B3F7 File Offset: 0x004095F7
+	// Token: 0x0600AE0A RID: 44554 RVA: 0x0040DBD7 File Offset: 0x0040BDD7
 	[Obsolete("Please use 'vp_MathUtility.ReduceDecimals' instead.")]
 	public static float ReduceDecimals(float value, float factor = 1000f)
 	{
 		return vp_MathUtility.ReduceDecimals(value, factor);
 	}
 
-	// Token: 0x0600ADD2 RID: 44498 RVA: 0x0040B400 File Offset: 0x00409600
+	// Token: 0x0600AE0B RID: 44555 RVA: 0x0040DBE0 File Offset: 0x0040BDE0
 	[Obsolete("Please use 'vp_3DUtility.HorizontalVector' instead.")]
 	public static Vector3 HorizontalVector(Vector3 value)
 	{
 		return vp_3DUtility.HorizontalVector(value);
 	}
 
-	// Token: 0x0600ADD3 RID: 44499 RVA: 0x0040B408 File Offset: 0x00409608
+	// Token: 0x0600AE0C RID: 44556 RVA: 0x0040DBE8 File Offset: 0x0040BDE8
 	public static string GetErrorLocation(int level = 1, bool showOnlyLast = false)
 	{
 		StackTrace stackTrace = new StackTrace();
@@ -97,7 +97,7 @@ public static class vp_Utility
 		return text;
 	}
 
-	// Token: 0x0600ADD4 RID: 44500 RVA: 0x0040B4E0 File Offset: 0x004096E0
+	// Token: 0x0600AE0D RID: 44557 RVA: 0x0040DCC0 File Offset: 0x0040BEC0
 	public static string GetTypeAlias(Type type)
 	{
 		string text = "";
@@ -108,21 +108,21 @@ public static class vp_Utility
 		return text;
 	}
 
-	// Token: 0x0600ADD5 RID: 44501 RVA: 0x0040B50A File Offset: 0x0040970A
+	// Token: 0x0600AE0E RID: 44558 RVA: 0x0040DCEA File Offset: 0x0040BEEA
 	public static void Activate(GameObject obj, bool activate = true)
 	{
 		obj.SetActive(activate);
 	}
 
-	// Token: 0x0600ADD6 RID: 44502 RVA: 0x0040B513 File Offset: 0x00409713
+	// Token: 0x0600AE0F RID: 44559 RVA: 0x0040DCF3 File Offset: 0x0040BEF3
 	public static bool IsActive(GameObject obj)
 	{
 		return obj.activeSelf;
 	}
 
-	// Token: 0x17001455 RID: 5205
-	// (get) Token: 0x0600ADD7 RID: 44503 RVA: 0x0040B51B File Offset: 0x0040971B
-	// (set) Token: 0x0600ADD8 RID: 44504 RVA: 0x0040B525 File Offset: 0x00409725
+	// Token: 0x1700145B RID: 5211
+	// (get) Token: 0x0600AE10 RID: 44560 RVA: 0x0040DCFB File Offset: 0x0040BEFB
+	// (set) Token: 0x0600AE11 RID: 44561 RVA: 0x0040DD05 File Offset: 0x0040BF05
 	public static bool LockCursor
 	{
 		get
@@ -136,7 +136,7 @@ public static class vp_Utility
 		}
 	}
 
-	// Token: 0x0600ADD9 RID: 44505 RVA: 0x0040B540 File Offset: 0x00409740
+	// Token: 0x0600AE12 RID: 44562 RVA: 0x0040DD20 File Offset: 0x0040BF20
 	public static void RandomizeList<T>(this List<T> list)
 	{
 		int count = list.Count;
@@ -149,7 +149,7 @@ public static class vp_Utility
 		}
 	}
 
-	// Token: 0x0600ADDA RID: 44506 RVA: 0x0040B586 File Offset: 0x00409786
+	// Token: 0x0600AE13 RID: 44563 RVA: 0x0040DD66 File Offset: 0x0040BF66
 	public static T RandomObject<T>(this List<T> list)
 	{
 		List<T> list2 = new List<T>();
@@ -158,19 +158,19 @@ public static class vp_Utility
 		return list2.FirstOrDefault<T>();
 	}
 
-	// Token: 0x0600ADDB RID: 44507 RVA: 0x0040B59F File Offset: 0x0040979F
+	// Token: 0x0600AE14 RID: 44564 RVA: 0x0040DD7F File Offset: 0x0040BF7F
 	public static List<T> ChildComponentsToList<T>(this Transform t) where T : Component
 	{
 		return t.GetComponentsInChildren<T>().ToList<T>();
 	}
 
-	// Token: 0x0600ADDC RID: 44508 RVA: 0x0040B5AC File Offset: 0x004097AC
+	// Token: 0x0600AE15 RID: 44565 RVA: 0x0040DD8C File Offset: 0x0040BF8C
 	public static bool IsDescendant(Transform descendant, Transform potentialAncestor)
 	{
 		return !(descendant == null) && !(potentialAncestor == null) && !(descendant.parent == descendant) && (descendant.parent == potentialAncestor || vp_Utility.IsDescendant(descendant.parent, potentialAncestor));
 	}
 
-	// Token: 0x0600ADDD RID: 44509 RVA: 0x0040B5FB File Offset: 0x004097FB
+	// Token: 0x0600AE16 RID: 44566 RVA: 0x0040DDDB File Offset: 0x0040BFDB
 	public static Component GetParent(Component target)
 	{
 		if (target == null)
@@ -184,7 +184,7 @@ public static class vp_Utility
 		return target.transform.parent;
 	}
 
-	// Token: 0x0600ADDE RID: 44510 RVA: 0x0040B628 File Offset: 0x00409828
+	// Token: 0x0600AE17 RID: 44567 RVA: 0x0040DE08 File Offset: 0x0040C008
 	public static Transform GetTransformByNameInChildren(Transform trans, string name, bool includeInactive = false, bool subString = false)
 	{
 		name = name.ToLower();
@@ -211,7 +211,7 @@ public static class vp_Utility
 		return null;
 	}
 
-	// Token: 0x0600ADDF RID: 44511 RVA: 0x0040B6EC File Offset: 0x004098EC
+	// Token: 0x0600AE18 RID: 44568 RVA: 0x0040DECC File Offset: 0x0040C0CC
 	public static Transform GetTransformByNameInAncestors(Transform trans, string name, bool includeInactive = false, bool subString = false)
 	{
 		if (trans.parent == null)
@@ -238,13 +238,13 @@ public static class vp_Utility
 		return null;
 	}
 
-	// Token: 0x0600ADE0 RID: 44512 RVA: 0x0040B78D File Offset: 0x0040998D
+	// Token: 0x0600AE19 RID: 44569 RVA: 0x0040DF6D File Offset: 0x0040C16D
 	public static global::UnityEngine.Object Instantiate(global::UnityEngine.Object original)
 	{
 		return vp_Utility.Instantiate(original, Vector3.zero, Quaternion.identity);
 	}
 
-	// Token: 0x0600ADE1 RID: 44513 RVA: 0x0040B79F File Offset: 0x0040999F
+	// Token: 0x0600AE1A RID: 44570 RVA: 0x0040DF7F File Offset: 0x0040C17F
 	public static global::UnityEngine.Object Instantiate(global::UnityEngine.Object original, Vector3 position, Quaternion rotation)
 	{
 		if (vp_PoolManager.Instance == null || !vp_PoolManager.Instance.enabled)
@@ -254,13 +254,13 @@ public static class vp_Utility
 		return vp_GlobalEventReturn<global::UnityEngine.Object, Vector3, Quaternion, global::UnityEngine.Object>.Send("vp_PoolManager Instantiate", original, position, rotation);
 	}
 
-	// Token: 0x0600ADE2 RID: 44514 RVA: 0x0040B7D0 File Offset: 0x004099D0
+	// Token: 0x0600AE1B RID: 44571 RVA: 0x0040DFB0 File Offset: 0x0040C1B0
 	public static void Destroy(global::UnityEngine.Object obj)
 	{
 		vp_Utility.Destroy(obj, 0f);
 	}
 
-	// Token: 0x0600ADE3 RID: 44515 RVA: 0x0040B7DD File Offset: 0x004099DD
+	// Token: 0x0600AE1C RID: 44572 RVA: 0x0040DFBD File Offset: 0x0040C1BD
 	public static void Destroy(global::UnityEngine.Object obj, float t)
 	{
 		if (vp_PoolManager.Instance == null || !vp_PoolManager.Instance.enabled)
@@ -271,8 +271,8 @@ public static class vp_Utility
 		vp_GlobalEvent<global::UnityEngine.Object, float>.Send("vp_PoolManager Destroy", obj, t);
 	}
 
-	// Token: 0x17001456 RID: 5206
-	// (get) Token: 0x0600ADE4 RID: 44516 RVA: 0x0040B80C File Offset: 0x00409A0C
+	// Token: 0x1700145C RID: 5212
+	// (get) Token: 0x0600AE1D RID: 44573 RVA: 0x0040DFEC File Offset: 0x0040C1EC
 	public static int UniqueID
 	{
 		get
@@ -296,33 +296,33 @@ public static class vp_Utility
 		}
 	}
 
-	// Token: 0x0600ADE5 RID: 44517 RVA: 0x0040B861 File Offset: 0x00409A61
+	// Token: 0x0600AE1E RID: 44574 RVA: 0x0040E041 File Offset: 0x0040C241
 	public static void ClearUniqueIDs()
 	{
 		vp_Utility.m_UniqueIDs.Clear();
 	}
 
-	// Token: 0x0600ADE6 RID: 44518 RVA: 0x0040B86D File Offset: 0x00409A6D
+	// Token: 0x0600AE1F RID: 44575 RVA: 0x0040E04D File Offset: 0x0040C24D
 	public static int PositionToID(Vector3 position)
 	{
 		return (int)Mathf.Abs(position.x * 10000f + position.y * 1000f + position.z * 100f);
 	}
 
-	// Token: 0x0600ADE7 RID: 44519 RVA: 0x0040B89B File Offset: 0x00409A9B
+	// Token: 0x0600AE20 RID: 44576 RVA: 0x0040E07B File Offset: 0x0040C27B
 	[Obsolete("Please use 'vp_AudioUtility.PlayRandomSound' instead.")]
 	public static void PlayRandomSound(AudioSource audioSource, List<AudioClip> sounds, Vector2 pitchRange)
 	{
 		vp_AudioUtility.PlayRandomSound(audioSource, sounds, pitchRange);
 	}
 
-	// Token: 0x0600ADE8 RID: 44520 RVA: 0x0040B8A5 File Offset: 0x00409AA5
+	// Token: 0x0600AE21 RID: 44577 RVA: 0x0040E085 File Offset: 0x0040C285
 	[Obsolete("Please use 'vp_AudioUtility.PlayRandomSound' instead.")]
 	public static void PlayRandomSound(AudioSource audioSource, List<AudioClip> sounds)
 	{
 		vp_AudioUtility.PlayRandomSound(audioSource, sounds);
 	}
 
-	// Token: 0x04008086 RID: 32902
+	// Token: 0x040080AA RID: 32938
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Dictionary<Type, string> m_TypeAliases = new Dictionary<Type, string>
 	{
@@ -404,7 +404,7 @@ public static class vp_Utility
 		}
 	};
 
-	// Token: 0x04008087 RID: 32903
+	// Token: 0x040080AB RID: 32939
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Dictionary<int, int> m_UniqueIDs = new Dictionary<int, int>();
 }

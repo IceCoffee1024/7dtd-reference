@@ -6,12 +6,12 @@ using UnityEngine.Scripting;
 
 namespace Platform.Steam
 {
-	// Token: 0x02001CEA RID: 7402
+	// Token: 0x02001CFE RID: 7422
 	[Preserve]
 	[PlatformFactory(EPlatformIdentifier.Steam)]
 	public class Factory : AbsPlatform
 	{
-		// Token: 0x0600DB14 RID: 56084 RVA: 0x004E54B0 File Offset: 0x004E36B0
+		// Token: 0x0600DB90 RID: 56208 RVA: 0x004E8CFC File Offset: 0x004E6EFC
 		public override void CreateInstances()
 		{
 			base.Api = new Api();
@@ -58,8 +58,8 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x17001BCD RID: 7117
-		// (get) Token: 0x0600DB15 RID: 56085 RVA: 0x004E5628 File Offset: 0x004E3828
+		// Token: 0x17001BE5 RID: 7141
+		// (get) Token: 0x0600DB91 RID: 56209 RVA: 0x004E8E74 File Offset: 0x004E7074
 		public override string NetworkProtocolName
 		{
 			[PublicizedFrom(EAccessModifier.Protected)]
@@ -69,14 +69,14 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DB16 RID: 56086 RVA: 0x004E562F File Offset: 0x004E382F
+		// Token: 0x0600DB92 RID: 56210 RVA: 0x004E8E7B File Offset: 0x004E707B
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override IPlatformNetworkServer instantiateNetworkServer(ProtocolManager _protocolManager)
 		{
 			return new NetworkServerSteam(this, _protocolManager);
 		}
 
-		// Token: 0x0600DB17 RID: 56087 RVA: 0x004E5638 File Offset: 0x004E3838
+		// Token: 0x0600DB93 RID: 56211 RVA: 0x004E8E84 File Offset: 0x004E7084
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override IPlatformNetworkClient instantiateNetworkClient(ProtocolManager _protocolManager)
 		{

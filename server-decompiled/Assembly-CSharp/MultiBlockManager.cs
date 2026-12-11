@@ -7,11 +7,11 @@ using System.IO;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
-// Token: 0x02000B97 RID: 2967
+// Token: 0x02000B98 RID: 2968
 public class MultiBlockManager
 {
 	// Token: 0x17000985 RID: 2437
-	// (get) Token: 0x0600592D RID: 22829 RVA: 0x002250B2 File Offset: 0x002232B2
+	// (get) Token: 0x0600594D RID: 22861 RVA: 0x0022636A File Offset: 0x0022456A
 	public static MultiBlockManager Instance
 	{
 		get
@@ -24,13 +24,13 @@ public class MultiBlockManager
 		}
 	}
 
-	// Token: 0x0600592E RID: 22830 RVA: 0x002250CC File Offset: 0x002232CC
+	// Token: 0x0600594E RID: 22862 RVA: 0x00226384 File Offset: 0x00224584
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MultiBlockManager()
 	{
 	}
 
-	// Token: 0x0600592F RID: 22831 RVA: 0x00225121 File Offset: 0x00223321
+	// Token: 0x0600594F RID: 22863 RVA: 0x002263D9 File Offset: 0x002245D9
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool CheckFeatures(MultiBlockManager.FeatureFlags targetFeatures, MultiBlockManager.FeatureRequirement requirement = MultiBlockManager.FeatureRequirement.AllEnabled)
 	{
@@ -46,7 +46,7 @@ public class MultiBlockManager
 	}
 
 	// Token: 0x17000986 RID: 2438
-	// (get) Token: 0x06005930 RID: 22832 RVA: 0x00225160 File Offset: 0x00223360
+	// (get) Token: 0x06005950 RID: 22864 RVA: 0x00226418 File Offset: 0x00224618
 	public bool NoFeaturesEnabled
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -56,7 +56,7 @@ public class MultiBlockManager
 		}
 	}
 
-	// Token: 0x06005931 RID: 22833 RVA: 0x0022516C File Offset: 0x0022336C
+	// Token: 0x06005951 RID: 22865 RVA: 0x00226424 File Offset: 0x00224624
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MultiBlockManager.FeatureFlags GetFeaturesForMode(MultiBlockManager.Mode mode)
 	{
@@ -86,7 +86,7 @@ public class MultiBlockManager
 	}
 
 	// Token: 0x17000987 RID: 2439
-	// (get) Token: 0x06005932 RID: 22834 RVA: 0x002251B3 File Offset: 0x002233B3
+	// (get) Token: 0x06005952 RID: 22866 RVA: 0x0022646B File Offset: 0x0022466B
 	public bool POIMBTrackingEnabled
 	{
 		get
@@ -95,7 +95,7 @@ public class MultiBlockManager
 		}
 	}
 
-	// Token: 0x06005933 RID: 22835 RVA: 0x002251C0 File Offset: 0x002233C0
+	// Token: 0x06005953 RID: 22867 RVA: 0x00226478 File Offset: 0x00224678
 	public void Initialize(RegionFileManager regionFileManager)
 	{
 		object obj = this.lockObj;
@@ -138,7 +138,7 @@ public class MultiBlockManager
 		}
 	}
 
-	// Token: 0x06005934 RID: 22836 RVA: 0x00225358 File Offset: 0x00223558
+	// Token: 0x06005954 RID: 22868 RVA: 0x00226610 File Offset: 0x00224810
 	public void Cleanup()
 	{
 		if (this.NoFeaturesEnabled)
@@ -169,7 +169,7 @@ public class MultiBlockManager
 		}
 	}
 
-	// Token: 0x06005935 RID: 22837 RVA: 0x00225488 File Offset: 0x00223688
+	// Token: 0x06005955 RID: 22869 RVA: 0x00226740 File Offset: 0x00224940
 	public void SaveIfDirty()
 	{
 		if (!this.CheckFeatures(MultiBlockManager.FeatureFlags.Serialization, MultiBlockManager.FeatureRequirement.AllEnabled))
@@ -212,7 +212,7 @@ public class MultiBlockManager
 		}
 	}
 
-	// Token: 0x06005936 RID: 22838 RVA: 0x00225620 File Offset: 0x00223820
+	// Token: 0x06005956 RID: 22870 RVA: 0x002268D8 File Offset: 0x00224AD8
 	public void CullChunklessData()
 	{
 		if (!this.CheckFeatures(MultiBlockManager.FeatureFlags.CrossChunkMBTracking, MultiBlockManager.FeatureRequirement.AllEnabled))
@@ -240,7 +240,7 @@ public class MultiBlockManager
 		}
 	}
 
-	// Token: 0x06005937 RID: 22839 RVA: 0x002256EC File Offset: 0x002238EC
+	// Token: 0x06005957 RID: 22871 RVA: 0x002269A4 File Offset: 0x00224BA4
 	public void UpdateTrackedBlockData(Vector3i worldPos, BlockValue blockValue, bool poiOwned)
 	{
 		if (this.NoFeaturesEnabled)
@@ -303,7 +303,7 @@ public class MultiBlockManager
 		}
 	}
 
-	// Token: 0x06005938 RID: 22840 RVA: 0x0022581C File Offset: 0x00223A1C
+	// Token: 0x06005958 RID: 22872 RVA: 0x00226AD4 File Offset: 0x00224CD4
 	public void DeregisterTrackedBlockData(Vector3i worldPos)
 	{
 		if (this.NoFeaturesEnabled)
@@ -318,7 +318,7 @@ public class MultiBlockManager
 		}
 	}
 
-	// Token: 0x06005939 RID: 22841 RVA: 0x0022586C File Offset: 0x00223A6C
+	// Token: 0x06005959 RID: 22873 RVA: 0x00226B24 File Offset: 0x00224D24
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DeregisterTrackedBlockDataInternal(Vector3i worldPos)
 	{
@@ -336,7 +336,7 @@ public class MultiBlockManager
 		}
 	}
 
-	// Token: 0x0600593A RID: 22842 RVA: 0x002258D0 File Offset: 0x00223AD0
+	// Token: 0x0600595A RID: 22874 RVA: 0x00226B88 File Offset: 0x00224D88
 	public void DeregisterTrackedBlockDatas(Bounds bounds)
 	{
 		if (this.NoFeaturesEnabled)
@@ -369,20 +369,20 @@ public class MultiBlockManager
 		}
 	}
 
-	// Token: 0x0600593B RID: 22843 RVA: 0x002259C4 File Offset: 0x00223BC4
+	// Token: 0x0600595B RID: 22875 RVA: 0x00226C7C File Offset: 0x00224E7C
 	public void MainThreadUpdate()
 	{
 		this.UpdateAlignment();
 		this.UpdateOversizedStability();
 	}
 
-	// Token: 0x0600593C RID: 22844 RVA: 0x002259D2 File Offset: 0x00223BD2
+	// Token: 0x0600595C RID: 22876 RVA: 0x00226C8A File Offset: 0x00224E8A
 	public bool TryRegisterTerrainAlignedBlock(Vector3i worldPos, BlockValue blockValue)
 	{
 		return this.TryRegisterTerrainAlignedBlockInternal(worldPos, blockValue);
 	}
 
-	// Token: 0x0600593D RID: 22845 RVA: 0x002259DC File Offset: 0x00223BDC
+	// Token: 0x0600595D RID: 22877 RVA: 0x00226C94 File Offset: 0x00224E94
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool TryRegisterTerrainAlignedBlockInternal(Vector3i worldPos, BlockValue blockValue)
 	{
@@ -453,7 +453,7 @@ public class MultiBlockManager
 		return flag2;
 	}
 
-	// Token: 0x0600593E RID: 22846 RVA: 0x00225BB0 File Offset: 0x00223DB0
+	// Token: 0x0600595E RID: 22878 RVA: 0x00226E68 File Offset: 0x00225068
 	public void SetTerrainAlignmentDirty(Vector3i worldPos)
 	{
 		if (!this.CheckFeatures(MultiBlockManager.FeatureFlags.TerrainAlignment, MultiBlockManager.FeatureRequirement.AllEnabled))
@@ -477,7 +477,7 @@ public class MultiBlockManager
 		}
 	}
 
-	// Token: 0x0600593F RID: 22847 RVA: 0x00225C40 File Offset: 0x00223E40
+	// Token: 0x0600595F RID: 22879 RVA: 0x00226EF8 File Offset: 0x002250F8
 	public void SetTerrainAlignmentDirty(BlockValueRef bvRef)
 	{
 		switch (bvRef.Type)
@@ -493,7 +493,7 @@ public class MultiBlockManager
 		}
 	}
 
-	// Token: 0x06005940 RID: 22848 RVA: 0x00225C7C File Offset: 0x00223E7C
+	// Token: 0x06005960 RID: 22880 RVA: 0x00226F34 File Offset: 0x00225134
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateAlignment()
 	{
@@ -520,7 +520,7 @@ public class MultiBlockManager
 		}
 	}
 
-	// Token: 0x06005941 RID: 22849 RVA: 0x00225D44 File Offset: 0x00223F44
+	// Token: 0x06005961 RID: 22881 RVA: 0x00226FFC File Offset: 0x002251FC
 	public void CullChunklessDataOnClient(List<long> removedChunks)
 	{
 		MultiBlockManager.<>c__DisplayClass47_0 CS$<>8__locals1;
@@ -550,7 +550,7 @@ public class MultiBlockManager
 		}
 	}
 
-	// Token: 0x06005942 RID: 22850 RVA: 0x00225E1C File Offset: 0x0022401C
+	// Token: 0x06005962 RID: 22882 RVA: 0x002270D4 File Offset: 0x002252D4
 	public bool TryRegisterPOIMultiBlock(Vector3i parentWorldPos, BlockValue blockValue)
 	{
 		if (!this.CheckFeatures(MultiBlockManager.FeatureFlags.POIMBTracking, MultiBlockManager.FeatureRequirement.AllEnabled))
@@ -603,7 +603,7 @@ public class MultiBlockManager
 		return flag2;
 	}
 
-	// Token: 0x06005943 RID: 22851 RVA: 0x00225FD8 File Offset: 0x002241D8
+	// Token: 0x06005963 RID: 22883 RVA: 0x00227290 File Offset: 0x00225490
 	public static void GetMinMaxWorldPositions(Vector3i parentWorldPos, BlockValue blockValue, out Vector3i minPos, out Vector3i maxPos)
 	{
 		minPos = parentWorldPos;
@@ -616,7 +616,7 @@ public class MultiBlockManager
 		}
 	}
 
-	// Token: 0x06005944 RID: 22852 RVA: 0x0022605C File Offset: 0x0022425C
+	// Token: 0x06005964 RID: 22884 RVA: 0x00227314 File Offset: 0x00225514
 	public bool TryGetPOIMultiBlock(Vector3i parentWorldPos, out MultiBlockManager.TrackedBlockData poiMultiBlock)
 	{
 		if (!this.CheckFeatures(MultiBlockManager.FeatureFlags.POIMBTracking, MultiBlockManager.FeatureRequirement.AllEnabled))
@@ -633,7 +633,7 @@ public class MultiBlockManager
 		return flag2;
 	}
 
-	// Token: 0x06005945 RID: 22853 RVA: 0x002260C0 File Offset: 0x002242C0
+	// Token: 0x06005965 RID: 22885 RVA: 0x00227378 File Offset: 0x00225578
 	public bool TryGetOversizedBlock(Vector3i worldPos, out BlockValue oversizedBlock, out Vector3i oversizedBlockParent, out Vector3i oversizedBlockOffset)
 	{
 		object obj = this.lockObj;
@@ -672,7 +672,7 @@ public class MultiBlockManager
 		return false;
 	}
 
-	// Token: 0x06005946 RID: 22854 RVA: 0x0022626C File Offset: 0x0022446C
+	// Token: 0x06005966 RID: 22886 RVA: 0x00227524 File Offset: 0x00225724
 	public void CullCompletePOIPlacements()
 	{
 		if (!this.CheckFeatures(MultiBlockManager.FeatureFlags.POIMBTracking | MultiBlockManager.FeatureFlags.Serialization, MultiBlockManager.FeatureRequirement.AllEnabled))
@@ -700,7 +700,7 @@ public class MultiBlockManager
 		}
 	}
 
-	// Token: 0x06005947 RID: 22855 RVA: 0x0022634C File Offset: 0x0022454C
+	// Token: 0x06005967 RID: 22887 RVA: 0x00227604 File Offset: 0x00225804
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool TryRegisterCrossChunkMultiBlock(Vector3i parentWorldPos, BlockValue parentBlockValue)
 	{
@@ -775,7 +775,7 @@ public class MultiBlockManager
 		return flag2;
 	}
 
-	// Token: 0x06005948 RID: 22856 RVA: 0x0022657C File Offset: 0x0022477C
+	// Token: 0x06005968 RID: 22888 RVA: 0x00227834 File Offset: 0x00225A34
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ProcessDeregistrationCleanup()
 	{
@@ -806,7 +806,7 @@ public class MultiBlockManager
 		this.deregisteredMultiBlockCount = 0;
 	}
 
-	// Token: 0x06005949 RID: 22857 RVA: 0x00226684 File Offset: 0x00224884
+	// Token: 0x06005969 RID: 22889 RVA: 0x0022793C File Offset: 0x00225B3C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool TryRegisterOversizedBlock(Vector3i worldPos, BlockValue blockValue)
 	{
@@ -835,7 +835,7 @@ public class MultiBlockManager
 		return true;
 	}
 
-	// Token: 0x0600594A RID: 22858 RVA: 0x00226784 File Offset: 0x00224984
+	// Token: 0x0600596A RID: 22890 RVA: 0x00227A3C File Offset: 0x00225C3C
 	public void SetOversizedStabilityDirty(Vector3i worldPos)
 	{
 		if (!this.CheckFeatures(MultiBlockManager.FeatureFlags.OversizedStability, MultiBlockManager.FeatureRequirement.AllEnabled))
@@ -876,7 +876,7 @@ public class MultiBlockManager
 		}
 	}
 
-	// Token: 0x0600594B RID: 22859 RVA: 0x002268F0 File Offset: 0x00224AF0
+	// Token: 0x0600596B RID: 22891 RVA: 0x00227BA8 File Offset: 0x00225DA8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnChunkRegeneratedOrDisplayed(Chunk chunk)
 	{
@@ -892,7 +892,7 @@ public class MultiBlockManager
 		}
 	}
 
-	// Token: 0x0600594C RID: 22860 RVA: 0x00226960 File Offset: 0x00224B60
+	// Token: 0x0600596C RID: 22892 RVA: 0x00227C18 File Offset: 0x00225E18
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnChunkInitialized(Chunk chunk)
 	{
@@ -915,7 +915,7 @@ public class MultiBlockManager
 		}
 	}
 
-	// Token: 0x0600594D RID: 22861 RVA: 0x002269FC File Offset: 0x00224BFC
+	// Token: 0x0600596D RID: 22893 RVA: 0x00227CB4 File Offset: 0x00225EB4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnChunkStabilityCalculationEnabled(Chunk chunk)
 	{
@@ -931,7 +931,7 @@ public class MultiBlockManager
 		}
 	}
 
-	// Token: 0x0600594E RID: 22862 RVA: 0x00226A6C File Offset: 0x00224C6C
+	// Token: 0x0600596E RID: 22894 RVA: 0x00227D24 File Offset: 0x00225F24
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void AddChunkOverlappingBlocksToSet(Vector2i chunkPos, MultiBlockManager.TrackedDataMap.SubsetAccessor blocksMap, HashSet<Vector3i> targetSet)
 	{
@@ -950,7 +950,7 @@ public class MultiBlockManager
 		}
 	}
 
-	// Token: 0x0600594F RID: 22863 RVA: 0x00226B00 File Offset: 0x00224D00
+	// Token: 0x0600596F RID: 22895 RVA: 0x00227DB8 File Offset: 0x00225FB8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateOversizedStability()
 	{
@@ -977,7 +977,7 @@ public class MultiBlockManager
 		}
 	}
 
-	// Token: 0x06005950 RID: 22864 RVA: 0x00067F98 File Offset: 0x00066198
+	// Token: 0x06005970 RID: 22896 RVA: 0x00067F74 File Offset: 0x00066174
 	[Conditional("MBM_ENABLE_GENERAL_LOG")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void DebugLogGeneral(string message)
@@ -985,7 +985,7 @@ public class MultiBlockManager
 		Log.Out(message);
 	}
 
-	// Token: 0x06005951 RID: 22865 RVA: 0x00067F98 File Offset: 0x00066198
+	// Token: 0x06005971 RID: 22897 RVA: 0x00067F74 File Offset: 0x00066174
 	[Conditional("MBM_ENABLE_PLACEMENT_LOG")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void DebugLogPlacement(string message)
@@ -993,7 +993,7 @@ public class MultiBlockManager
 		Log.Out(message);
 	}
 
-	// Token: 0x06005952 RID: 22866 RVA: 0x00067F98 File Offset: 0x00066198
+	// Token: 0x06005972 RID: 22898 RVA: 0x00067F74 File Offset: 0x00066174
 	[Conditional("MBM_ENABLE_REGISTRATION_LOG")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void DebugLogRegistration(string message)
@@ -1001,7 +1001,7 @@ public class MultiBlockManager
 		Log.Out(message);
 	}
 
-	// Token: 0x06005953 RID: 22867 RVA: 0x00067F98 File Offset: 0x00066198
+	// Token: 0x06005973 RID: 22899 RVA: 0x00067F74 File Offset: 0x00066174
 	[Conditional("MBM_ENABLE_STABILITY_LOG")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void DebugLogStability(string message)
@@ -1009,7 +1009,7 @@ public class MultiBlockManager
 		Log.Out(message);
 	}
 
-	// Token: 0x06005954 RID: 22868 RVA: 0x00067F98 File Offset: 0x00066198
+	// Token: 0x06005974 RID: 22900 RVA: 0x00067F74 File Offset: 0x00066174
 	[Conditional("MBM_ENABLE_ALIGNMENT_LOG")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void DebugLogAlignment(string message)
@@ -1017,14 +1017,14 @@ public class MultiBlockManager
 		Log.Out(message);
 	}
 
-	// Token: 0x06005955 RID: 22869 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06005975 RID: 22901 RVA: 0x000027FC File Offset: 0x000009FC
 	[Conditional("MBM_ENABLE_PROFILER_MARKERS")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateProfilerCounters()
 	{
 	}
 
-	// Token: 0x06005956 RID: 22870 RVA: 0x00226BD8 File Offset: 0x00224DD8
+	// Token: 0x06005976 RID: 22902 RVA: 0x00227E90 File Offset: 0x00226090
 	[Conditional("MBM_ENABLED_SANITY_CHECKS")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DoCurrentModeSanityChecks()
@@ -1047,7 +1047,7 @@ public class MultiBlockManager
 		}
 	}
 
-	// Token: 0x06005957 RID: 22871 RVA: 0x00226C80 File Offset: 0x00224E80
+	// Token: 0x06005977 RID: 22903 RVA: 0x00227F38 File Offset: 0x00226138
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool <Initialize>g__TryLoad|33_0()
@@ -1107,7 +1107,7 @@ public class MultiBlockManager
 		return flag;
 	}
 
-	// Token: 0x06005958 RID: 22872 RVA: 0x00226DC0 File Offset: 0x00224FC0
+	// Token: 0x06005978 RID: 22904 RVA: 0x00228078 File Offset: 0x00226278
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool <CullChunklessData>g__AnyOverlappedChunkIsSyncedOrInSaveDir|36_0(RectInt flatChunkBounds)
@@ -1126,7 +1126,7 @@ public class MultiBlockManager
 		return false;
 	}
 
-	// Token: 0x06005959 RID: 22873 RVA: 0x00226E24 File Offset: 0x00225024
+	// Token: 0x06005979 RID: 22905 RVA: 0x002280DC File Offset: 0x002262DC
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void <TryRegisterTerrainAlignedBlockInternal>g__RegisterTerrainAlignedBlock|43_0(Vector3i worldPos, BlockValue blockValue, RectInt flatChunkBounds)
@@ -1136,7 +1136,7 @@ public class MultiBlockManager
 		this.isDirty = true;
 	}
 
-	// Token: 0x0600595A RID: 22874 RVA: 0x00226E50 File Offset: 0x00225050
+	// Token: 0x0600597A RID: 22906 RVA: 0x00228108 File Offset: 0x00226308
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool <UpdateAlignment>g__AllOverlappedChunksAreReady|46_0(RectInt flatChunkBounds)
@@ -1156,7 +1156,7 @@ public class MultiBlockManager
 		return true;
 	}
 
-	// Token: 0x0600595B RID: 22875 RVA: 0x00226ED4 File Offset: 0x002250D4
+	// Token: 0x0600597B RID: 22907 RVA: 0x0022818C File Offset: 0x0022638C
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool <UpdateAlignment>g__TryAlignBlock|46_1(Vector3i worldPos, MultiBlockManager.TrackedBlockData blockData)
@@ -1178,7 +1178,7 @@ public class MultiBlockManager
 		return false;
 	}
 
-	// Token: 0x0600595C RID: 22876 RVA: 0x00226F6C File Offset: 0x0022516C
+	// Token: 0x0600597C RID: 22908 RVA: 0x00228224 File Offset: 0x00226424
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool <CullChunklessDataOnClient>g__AnyOverlappedChunkIsSynced|47_0(RectInt flatChunkBounds, ref MultiBlockManager.<>c__DisplayClass47_0 A_2)
@@ -1197,7 +1197,7 @@ public class MultiBlockManager
 		return false;
 	}
 
-	// Token: 0x0600595D RID: 22877 RVA: 0x00226FD0 File Offset: 0x002251D0
+	// Token: 0x0600597D RID: 22909 RVA: 0x00228288 File Offset: 0x00226488
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool <CullCompletePOIPlacements>g__AllOverlappedChunksAreSavedAndDormant|52_0(RectInt flatChunkBounds)
@@ -1216,7 +1216,7 @@ public class MultiBlockManager
 		return true;
 	}
 
-	// Token: 0x0600595E RID: 22878 RVA: 0x00227034 File Offset: 0x00225234
+	// Token: 0x0600597E RID: 22910 RVA: 0x002282EC File Offset: 0x002264EC
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool <UpdateOversizedStability>g__AllOverlappedChunksAreSyncedAndInitialized|61_0(RectInt flatChunkBounds)
@@ -1236,7 +1236,7 @@ public class MultiBlockManager
 		return true;
 	}
 
-	// Token: 0x0600595F RID: 22879 RVA: 0x0022709C File Offset: 0x0022529C
+	// Token: 0x0600597F RID: 22911 RVA: 0x00228354 File Offset: 0x00226554
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool <UpdateOversizedStability>g__IsOversizedBlockStable|61_1(Vector3i worldPos, MultiBlockManager.TrackedBlockData blockData)
@@ -1271,100 +1271,100 @@ public class MultiBlockManager
 		return false;
 	}
 
-	// Token: 0x04004579 RID: 17785
+	// Token: 0x0400458A RID: 17802
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const byte FILEVERSION = 6;
 
-	// Token: 0x0400457A RID: 17786
+	// Token: 0x0400458B RID: 17803
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int c_deregisteredMultiBlockLimit = 20;
 
-	// Token: 0x0400457B RID: 17787
+	// Token: 0x0400458C RID: 17804
 	[PublicizedFrom(EAccessModifier.Private)]
 	public object lockObj = new object();
 
-	// Token: 0x0400457C RID: 17788
+	// Token: 0x0400458D RID: 17805
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static MultiBlockManager m_Instance;
 
-	// Token: 0x0400457D RID: 17789
+	// Token: 0x0400458E RID: 17806
 	[PublicizedFrom(EAccessModifier.Private)]
 	public RegionFileManager regionFileManager;
 
-	// Token: 0x0400457E RID: 17790
+	// Token: 0x0400458F RID: 17807
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MultiBlockManager.TrackedDataMap trackedDataMap = new MultiBlockManager.TrackedDataMap();
 
-	// Token: 0x0400457F RID: 17791
+	// Token: 0x04004590 RID: 17808
 	[PublicizedFrom(EAccessModifier.Private)]
 	public HashSet<Vector3i> oversizedBlocksWithDirtyStability = new HashSet<Vector3i>();
 
-	// Token: 0x04004580 RID: 17792
+	// Token: 0x04004591 RID: 17809
 	[PublicizedFrom(EAccessModifier.Private)]
 	public HashSet<Vector3i> blocksWithDirtyAlignment = new HashSet<Vector3i>();
 
-	// Token: 0x04004581 RID: 17793
+	// Token: 0x04004592 RID: 17810
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Queue<Vector3i> keysToRemove = new Queue<Vector3i>();
 
-	// Token: 0x04004582 RID: 17794
+	// Token: 0x04004593 RID: 17811
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<long> tempChunksToGroup = new List<long>();
 
-	// Token: 0x04004583 RID: 17795
+	// Token: 0x04004594 RID: 17812
 	[PublicizedFrom(EAccessModifier.Private)]
 	public World world;
 
-	// Token: 0x04004584 RID: 17796
+	// Token: 0x04004595 RID: 17813
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ChunkCluster cc;
 
-	// Token: 0x04004585 RID: 17797
+	// Token: 0x04004596 RID: 17814
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ChunkManager chunkManager;
 
-	// Token: 0x04004586 RID: 17798
+	// Token: 0x04004597 RID: 17815
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string filePath;
 
-	// Token: 0x04004587 RID: 17799
+	// Token: 0x04004598 RID: 17816
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isDirty;
 
-	// Token: 0x04004588 RID: 17800
+	// Token: 0x04004599 RID: 17817
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int deregisteredMultiBlockCount;
 
-	// Token: 0x04004589 RID: 17801
+	// Token: 0x0400459A RID: 17818
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MultiBlockManager.Mode currentMode;
 
-	// Token: 0x0400458A RID: 17802
+	// Token: 0x0400459B RID: 17819
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MultiBlockManager.FeatureFlags enabledFeatures;
 
-	// Token: 0x02000B98 RID: 2968
+	// Token: 0x02000B99 RID: 2969
 	[Flags]
 	public enum TrackingTypeFlags : byte
 	{
-		// Token: 0x0400458C RID: 17804
+		// Token: 0x0400459D RID: 17821
 		None = 0,
-		// Token: 0x0400458D RID: 17805
+		// Token: 0x0400459E RID: 17822
 		PoiMultiBlock = 1,
-		// Token: 0x0400458E RID: 17806
+		// Token: 0x0400459F RID: 17823
 		CrossChunkMultiBlock = 2,
-		// Token: 0x0400458F RID: 17807
+		// Token: 0x040045A0 RID: 17824
 		OversizedBlock = 4,
-		// Token: 0x04004590 RID: 17808
+		// Token: 0x040045A1 RID: 17825
 		TerrainAlignedBlock = 8,
-		// Token: 0x04004591 RID: 17809
+		// Token: 0x040045A2 RID: 17826
 		All = 15
 	}
 
-	// Token: 0x02000B99 RID: 2969
+	// Token: 0x02000B9A RID: 2970
 	public struct TrackedBlockData
 	{
-		// Token: 0x06005960 RID: 22880 RVA: 0x0022718B File Offset: 0x0022538B
+		// Token: 0x06005980 RID: 22912 RVA: 0x00228443 File Offset: 0x00226643
 		public TrackedBlockData(uint rawData, RectInt flatChunkBounds, MultiBlockManager.TrackingTypeFlags trackingTypeFlags)
 		{
 			this.rawData = rawData;
@@ -1372,35 +1372,35 @@ public class MultiBlockManager
 			this.trackingTypeFlags = trackingTypeFlags;
 		}
 
-		// Token: 0x04004592 RID: 17810
+		// Token: 0x040045A3 RID: 17827
 		public readonly uint rawData;
 
-		// Token: 0x04004593 RID: 17811
+		// Token: 0x040045A4 RID: 17828
 		public readonly RectInt flatChunkBounds;
 
-		// Token: 0x04004594 RID: 17812
+		// Token: 0x040045A5 RID: 17829
 		public readonly MultiBlockManager.TrackingTypeFlags trackingTypeFlags;
 	}
 
-	// Token: 0x02000B9A RID: 2970
+	// Token: 0x02000B9B RID: 2971
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class TrackedDataMap
 	{
-		// Token: 0x06005961 RID: 22881 RVA: 0x002271A4 File Offset: 0x002253A4
+		// Token: 0x06005981 RID: 22913 RVA: 0x0022845C File Offset: 0x0022665C
 		public TrackedDataMap()
 		{
 			this.TrackedDataByPosition = new ReadOnlyDictionary<Vector3i, MultiBlockManager.TrackedBlockData>(this.trackedDataByPosition);
 			this.OversizedBlocksByChunkPosition = new ReadOnlyDictionary<Vector2i, HashSet<Vector3i>>(this.oversizedBlocksByChunkPosition);
 		}
 
-		// Token: 0x06005962 RID: 22882 RVA: 0x0022721B File Offset: 0x0022541B
+		// Token: 0x06005982 RID: 22914 RVA: 0x002284D3 File Offset: 0x002266D3
 		public bool ContainsKey(Vector3i key)
 		{
 			return this.trackedDataByPosition.ContainsKey(key);
 		}
 
 		// Token: 0x17000988 RID: 2440
-		// (get) Token: 0x06005963 RID: 22883 RVA: 0x00227229 File Offset: 0x00225429
+		// (get) Token: 0x06005983 RID: 22915 RVA: 0x002284E1 File Offset: 0x002266E1
 		public int Count
 		{
 			get
@@ -1409,13 +1409,13 @@ public class MultiBlockManager
 			}
 		}
 
-		// Token: 0x06005964 RID: 22884 RVA: 0x00227236 File Offset: 0x00225436
+		// Token: 0x06005984 RID: 22916 RVA: 0x002284EE File Offset: 0x002266EE
 		public bool TryGetValue(Vector3i key, out MultiBlockManager.TrackedBlockData value)
 		{
 			return this.trackedDataByPosition.TryGetValue(key, out value);
 		}
 
-		// Token: 0x06005965 RID: 22885 RVA: 0x00227248 File Offset: 0x00225448
+		// Token: 0x06005985 RID: 22917 RVA: 0x00228500 File Offset: 0x00226700
 		public void Clear()
 		{
 			this.trackedDataByPosition.Clear();
@@ -1426,7 +1426,7 @@ public class MultiBlockManager
 			this.oversizedBlocksByChunkPosition.Clear();
 		}
 
-		// Token: 0x06005966 RID: 22886 RVA: 0x00227298 File Offset: 0x00225498
+		// Token: 0x06005986 RID: 22918 RVA: 0x00228550 File Offset: 0x00226750
 		public void AddOrMergeTrackedData(Vector3i worldPos, uint rawData, RectInt flatChunkBounds, MultiBlockManager.TrackingTypeFlags trackingTypeFlags)
 		{
 			if (trackingTypeFlags == MultiBlockManager.TrackingTypeFlags.None)
@@ -1487,7 +1487,7 @@ public class MultiBlockManager
 			}
 		}
 
-		// Token: 0x06005967 RID: 22887 RVA: 0x00227400 File Offset: 0x00225600
+		// Token: 0x06005987 RID: 22919 RVA: 0x002286B8 File Offset: 0x002268B8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void AddOversizedBlockToChunkBins(Vector3i worldPos)
 		{
@@ -1513,7 +1513,7 @@ public class MultiBlockManager
 			}
 		}
 
-		// Token: 0x06005968 RID: 22888 RVA: 0x002274B4 File Offset: 0x002256B4
+		// Token: 0x06005988 RID: 22920 RVA: 0x0022876C File Offset: 0x0022696C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void RemoveOversizedBlockFromChunkBins(Vector3i worldPos)
 		{
@@ -1537,7 +1537,7 @@ public class MultiBlockManager
 			}
 		}
 
-		// Token: 0x06005969 RID: 22889 RVA: 0x00227554 File Offset: 0x00225754
+		// Token: 0x06005989 RID: 22921 RVA: 0x0022880C File Offset: 0x00226A0C
 		public void RemoveTrackedData(Vector3i worldPos, MultiBlockManager.TrackingTypeFlags flagsToRemove)
 		{
 			MultiBlockManager.TrackedBlockData trackedBlockData;
@@ -1579,7 +1579,7 @@ public class MultiBlockManager
 		}
 
 		// Token: 0x17000989 RID: 2441
-		// (get) Token: 0x0600596A RID: 22890 RVA: 0x00227632 File Offset: 0x00225832
+		// (get) Token: 0x0600598A RID: 22922 RVA: 0x002288EA File Offset: 0x00226AEA
 		public MultiBlockManager.TrackedDataMap.SubsetAccessor PoiMultiBlocks
 		{
 			get
@@ -1589,7 +1589,7 @@ public class MultiBlockManager
 		}
 
 		// Token: 0x1700098A RID: 2442
-		// (get) Token: 0x0600596B RID: 22891 RVA: 0x00227645 File Offset: 0x00225845
+		// (get) Token: 0x0600598B RID: 22923 RVA: 0x002288FD File Offset: 0x00226AFD
 		public MultiBlockManager.TrackedDataMap.SubsetAccessor CrossChunkMultiBlocks
 		{
 			get
@@ -1599,7 +1599,7 @@ public class MultiBlockManager
 		}
 
 		// Token: 0x1700098B RID: 2443
-		// (get) Token: 0x0600596C RID: 22892 RVA: 0x00227658 File Offset: 0x00225858
+		// (get) Token: 0x0600598C RID: 22924 RVA: 0x00228910 File Offset: 0x00226B10
 		public MultiBlockManager.TrackedDataMap.SubsetAccessor OversizedBlocks
 		{
 			get
@@ -1609,7 +1609,7 @@ public class MultiBlockManager
 		}
 
 		// Token: 0x1700098C RID: 2444
-		// (get) Token: 0x0600596D RID: 22893 RVA: 0x0022766B File Offset: 0x0022586B
+		// (get) Token: 0x0600598D RID: 22925 RVA: 0x00228923 File Offset: 0x00226B23
 		public MultiBlockManager.TrackedDataMap.SubsetAccessor TerrainAlignedBlocks
 		{
 			get
@@ -1618,40 +1618,40 @@ public class MultiBlockManager
 			}
 		}
 
-		// Token: 0x04004595 RID: 17813
+		// Token: 0x040045A6 RID: 17830
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Dictionary<Vector3i, MultiBlockManager.TrackedBlockData> trackedDataByPosition = new Dictionary<Vector3i, MultiBlockManager.TrackedBlockData>();
 
-		// Token: 0x04004596 RID: 17814
+		// Token: 0x040045A7 RID: 17831
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly HashSet<Vector3i> poiMultiBlocks = new HashSet<Vector3i>();
 
-		// Token: 0x04004597 RID: 17815
+		// Token: 0x040045A8 RID: 17832
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly HashSet<Vector3i> crossChunkMultiBlocks = new HashSet<Vector3i>();
 
-		// Token: 0x04004598 RID: 17816
+		// Token: 0x040045A9 RID: 17833
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly HashSet<Vector3i> oversizedBlocks = new HashSet<Vector3i>();
 
-		// Token: 0x04004599 RID: 17817
+		// Token: 0x040045AA RID: 17834
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly HashSet<Vector3i> terrainAlignedBlocks = new HashSet<Vector3i>();
 
-		// Token: 0x0400459A RID: 17818
+		// Token: 0x040045AB RID: 17835
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Dictionary<Vector2i, HashSet<Vector3i>> oversizedBlocksByChunkPosition = new Dictionary<Vector2i, HashSet<Vector3i>>();
 
-		// Token: 0x0400459B RID: 17819
+		// Token: 0x040045AC RID: 17836
 		public readonly ReadOnlyDictionary<Vector3i, MultiBlockManager.TrackedBlockData> TrackedDataByPosition;
 
-		// Token: 0x0400459C RID: 17820
+		// Token: 0x040045AD RID: 17837
 		public readonly ReadOnlyDictionary<Vector2i, HashSet<Vector3i>> OversizedBlocksByChunkPosition;
 
-		// Token: 0x02000B9B RID: 2971
+		// Token: 0x02000B9C RID: 2972
 		public struct SubsetAccessor : IEnumerator<KeyValuePair<Vector3i, MultiBlockManager.TrackedBlockData>>, IEnumerator, IDisposable
 		{
-			// Token: 0x0600596E RID: 22894 RVA: 0x0022767E File Offset: 0x0022587E
+			// Token: 0x0600598E RID: 22926 RVA: 0x00228936 File Offset: 0x00226B36
 			[MethodImpl(MethodImplOptions.AggressiveInlining)]
 			public SubsetAccessor(Dictionary<Vector3i, MultiBlockManager.TrackedBlockData> trackedData, HashSet<Vector3i> subset)
 			{
@@ -1661,7 +1661,7 @@ public class MultiBlockManager
 			}
 
 			// Token: 0x1700098D RID: 2445
-			// (get) Token: 0x0600596F RID: 22895 RVA: 0x0022769C File Offset: 0x0022589C
+			// (get) Token: 0x0600598F RID: 22927 RVA: 0x00228954 File Offset: 0x00226B54
 			public KeyValuePair<Vector3i, MultiBlockManager.TrackedBlockData> Current
 			{
 				[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1672,34 +1672,34 @@ public class MultiBlockManager
 				}
 			}
 
-			// Token: 0x06005970 RID: 22896 RVA: 0x002276C7 File Offset: 0x002258C7
+			// Token: 0x06005990 RID: 22928 RVA: 0x0022897F File Offset: 0x00226B7F
 			[MethodImpl(MethodImplOptions.AggressiveInlining)]
 			public bool MoveNext()
 			{
 				return this._subsetEnumerator.MoveNext();
 			}
 
-			// Token: 0x06005971 RID: 22897 RVA: 0x00006566 File Offset: 0x00004766
+			// Token: 0x06005991 RID: 22929 RVA: 0x00006566 File Offset: 0x00004766
 			public void Reset()
 			{
 				throw new NotSupportedException();
 			}
 
-			// Token: 0x06005972 RID: 22898 RVA: 0x002276D4 File Offset: 0x002258D4
+			// Token: 0x06005992 RID: 22930 RVA: 0x0022898C File Offset: 0x00226B8C
 			[MethodImpl(MethodImplOptions.AggressiveInlining)]
 			public void Dispose()
 			{
 				this._subsetEnumerator.Dispose();
 			}
 
-			// Token: 0x06005973 RID: 22899 RVA: 0x002276E1 File Offset: 0x002258E1
+			// Token: 0x06005993 RID: 22931 RVA: 0x00228999 File Offset: 0x00226B99
 			public bool ContainsKey(Vector3i key)
 			{
 				return this._subset.Contains(key);
 			}
 
 			// Token: 0x1700098E RID: 2446
-			// (get) Token: 0x06005974 RID: 22900 RVA: 0x002276EF File Offset: 0x002258EF
+			// (get) Token: 0x06005994 RID: 22932 RVA: 0x002289A7 File Offset: 0x00226BA7
 			public int Count
 			{
 				get
@@ -1708,7 +1708,7 @@ public class MultiBlockManager
 				}
 			}
 
-			// Token: 0x06005975 RID: 22901 RVA: 0x002276FC File Offset: 0x002258FC
+			// Token: 0x06005995 RID: 22933 RVA: 0x002289B4 File Offset: 0x00226BB4
 			public bool TryGetValue(Vector3i key, out MultiBlockManager.TrackedBlockData value)
 			{
 				if (this._subset.Contains(key) && this._trackedData.TryGetValue(key, out value))
@@ -1719,14 +1719,14 @@ public class MultiBlockManager
 				return false;
 			}
 
-			// Token: 0x06005976 RID: 22902 RVA: 0x00227725 File Offset: 0x00225925
+			// Token: 0x06005996 RID: 22934 RVA: 0x002289DD File Offset: 0x00226BDD
 			public MultiBlockManager.TrackedDataMap.SubsetAccessor GetEnumerator()
 			{
 				return this;
 			}
 
 			// Token: 0x1700098F RID: 2447
-			// (get) Token: 0x06005977 RID: 22903 RVA: 0x0022772D File Offset: 0x0022592D
+			// (get) Token: 0x06005997 RID: 22935 RVA: 0x002289E5 File Offset: 0x00226BE5
 			public object System.Collections.IEnumerator.Current
 			{
 				[PublicizedFrom(EAccessModifier.Private)]
@@ -1749,66 +1749,66 @@ public class MultiBlockManager
 				}
 			}
 
-			// Token: 0x0400459D RID: 17821
+			// Token: 0x040045AE RID: 17838
 			[PublicizedFrom(EAccessModifier.Private)]
 			public readonly Dictionary<Vector3i, MultiBlockManager.TrackedBlockData> _trackedData;
 
-			// Token: 0x0400459E RID: 17822
+			// Token: 0x040045AF RID: 17839
 			[PublicizedFrom(EAccessModifier.Private)]
 			public readonly HashSet<Vector3i> _subset;
 
-			// Token: 0x0400459F RID: 17823
+			// Token: 0x040045B0 RID: 17840
 			[PublicizedFrom(EAccessModifier.Private)]
 			public HashSet<Vector3i>.Enumerator _subsetEnumerator;
 		}
 	}
 
-	// Token: 0x02000B9C RID: 2972
+	// Token: 0x02000B9D RID: 2973
 	public enum Mode
 	{
-		// Token: 0x040045A1 RID: 17825
+		// Token: 0x040045B2 RID: 17842
 		Disabled,
-		// Token: 0x040045A2 RID: 17826
+		// Token: 0x040045B3 RID: 17843
 		Normal,
-		// Token: 0x040045A3 RID: 17827
+		// Token: 0x040045B4 RID: 17844
 		WorldEditor,
-		// Token: 0x040045A4 RID: 17828
+		// Token: 0x040045B5 RID: 17845
 		PrefabPlaytest,
-		// Token: 0x040045A5 RID: 17829
+		// Token: 0x040045B6 RID: 17846
 		PrefabEditor,
-		// Token: 0x040045A6 RID: 17830
+		// Token: 0x040045B7 RID: 17847
 		Client
 	}
 
-	// Token: 0x02000B9D RID: 2973
+	// Token: 0x02000B9E RID: 2974
 	[Flags]
 	public enum FeatureFlags
 	{
-		// Token: 0x040045A8 RID: 17832
+		// Token: 0x040045B9 RID: 17849
 		None = 0,
-		// Token: 0x040045A9 RID: 17833
+		// Token: 0x040045BA RID: 17850
 		POIMBTracking = 1,
-		// Token: 0x040045AA RID: 17834
+		// Token: 0x040045BB RID: 17851
 		Serialization = 2,
-		// Token: 0x040045AB RID: 17835
+		// Token: 0x040045BC RID: 17852
 		CrossChunkMBTracking = 4,
-		// Token: 0x040045AC RID: 17836
+		// Token: 0x040045BD RID: 17853
 		OversizedStability = 8,
-		// Token: 0x040045AD RID: 17837
+		// Token: 0x040045BE RID: 17854
 		TerrainAlignment = 16,
-		// Token: 0x040045AE RID: 17838
+		// Token: 0x040045BF RID: 17855
 		All = 31
 	}
 
-	// Token: 0x02000B9E RID: 2974
+	// Token: 0x02000B9F RID: 2975
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum FeatureRequirement
 	{
-		// Token: 0x040045B0 RID: 17840
+		// Token: 0x040045C1 RID: 17857
 		AllEnabled,
-		// Token: 0x040045B1 RID: 17841
+		// Token: 0x040045C2 RID: 17858
 		OneOrMoreEnabled,
-		// Token: 0x040045B2 RID: 17842
+		// Token: 0x040045C3 RID: 17859
 		AllDisabled
 	}
 }

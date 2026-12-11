@@ -2,26 +2,26 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x020002A5 RID: 677
+// Token: 0x020002A4 RID: 676
 [Preserve]
 public class ConsoleCmdSpectatorMode : ConsoleCmdAbstract
 {
-	// Token: 0x0600138C RID: 5004 RVA: 0x00077C84 File Offset: 0x00075E84
+	// Token: 0x06001397 RID: 5015 RVA: 0x00077D60 File Offset: 0x00075F60
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "enables/disables spectator mode";
 	}
 
-	// Token: 0x0600138D RID: 5005 RVA: 0x00077C8B File Offset: 0x00075E8B
+	// Token: 0x06001398 RID: 5016 RVA: 0x00077D67 File Offset: 0x00075F67
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "spectator", "spectatormode", "sm" };
 	}
 
-	// Token: 0x17000211 RID: 529
-	// (get) Token: 0x0600138E RID: 5006 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000210 RID: 528
+	// (get) Token: 0x06001399 RID: 5017 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -30,7 +30,7 @@ public class ConsoleCmdSpectatorMode : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x0600138F RID: 5007 RVA: 0x00077CAC File Offset: 0x00075EAC
+	// Token: 0x0600139A RID: 5018 RVA: 0x00077D88 File Offset: 0x00075F88
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (GameManager.IsDedicatedServer)

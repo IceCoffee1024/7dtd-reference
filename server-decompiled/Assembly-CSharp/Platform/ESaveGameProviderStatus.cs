@@ -2,16 +2,16 @@
 
 namespace Platform
 {
-	// Token: 0x02001BEF RID: 7151
+	// Token: 0x02001C01 RID: 7169
 	public enum ESaveGameProviderStatus
 	{
-		// Token: 0x0400A284 RID: 41604
+		// Token: 0x0400A2F0 RID: 41712
 		Uninitialized,
-		// Token: 0x0400A285 RID: 41605
+		// Token: 0x0400A2F1 RID: 41713
 		Ok,
-		// Token: 0x0400A286 RID: 41606
+		// Token: 0x0400A2F2 RID: 41714
 		PermanentError,
-		// Token: 0x0400A287 RID: 41607
+		// Token: 0x0400A2F3 RID: 41715
 		TemporaryError
 	}
 }

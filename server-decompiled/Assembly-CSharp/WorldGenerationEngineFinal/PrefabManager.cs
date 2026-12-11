@@ -7,54 +7,54 @@ using UnityEngine;
 
 namespace WorldGenerationEngineFinal
 {
-	// Token: 0x02001779 RID: 6009
+	// Token: 0x02001789 RID: 6025
 	public class PrefabManager
 	{
-		// Token: 0x0600BA8A RID: 47754 RVA: 0x0044D32C File Offset: 0x0044B52C
+		// Token: 0x0600BAF0 RID: 47856 RVA: 0x004503AC File Offset: 0x0044E5AC
 		public PrefabManager(WorldBuilder _worldBuilder)
 		{
 			this.worldBuilder = _worldBuilder;
 		}
 
-		// Token: 0x0600BA8B RID: 47755 RVA: 0x0044D367 File Offset: 0x0044B567
+		// Token: 0x0600BAF1 RID: 47857 RVA: 0x004503E7 File Offset: 0x0044E5E7
 		public void LoadPrefabs()
 		{
 			this.prefabManagerData.LoadPrefabs();
 		}
 
-		// Token: 0x0600BA8C RID: 47756 RVA: 0x0044D374 File Offset: 0x0044B574
+		// Token: 0x0600BAF2 RID: 47858 RVA: 0x004503F4 File Offset: 0x0044E5F4
 		public void ShufflePrefabData(int _seed)
 		{
 			this.prefabManagerData.ShufflePrefabData(_seed);
 		}
 
-		// Token: 0x0600BA8D RID: 47757 RVA: 0x0044D382 File Offset: 0x0044B582
+		// Token: 0x0600BAF3 RID: 47859 RVA: 0x00450402 File Offset: 0x0044E602
 		public void Clear()
 		{
 			this.StreetTilesUsed.Clear();
 		}
 
-		// Token: 0x0600BA8E RID: 47758 RVA: 0x0044D38F File Offset: 0x0044B58F
+		// Token: 0x0600BAF4 RID: 47860 RVA: 0x0045040F File Offset: 0x0044E60F
 		public void ClearDisplayed()
 		{
 			this.UsedPrefabsWorld.Clear();
 			this.WorldUsedPrefabNames.Clear();
 		}
 
-		// Token: 0x0600BA8F RID: 47759 RVA: 0x0044D3A7 File Offset: 0x0044B5A7
+		// Token: 0x0600BAF5 RID: 47861 RVA: 0x00450427 File Offset: 0x0044E627
 		public void Cleanup()
 		{
 			this.prefabManagerData.Cleanup();
 			this.ClearDisplayed();
 		}
 
-		// Token: 0x0600BA90 RID: 47760 RVA: 0x0044D3BC File Offset: 0x0044B5BC
+		// Token: 0x0600BAF6 RID: 47862 RVA: 0x0045043C File Offset: 0x0044E63C
 		public static bool isSizeValid(PrefabData prefab, Vector2i minSize, Vector2i maxSize)
 		{
 			return (maxSize == default(Vector2i) || (prefab.size.x <= maxSize.x && prefab.size.z <= maxSize.y) || (prefab.size.z <= maxSize.x && prefab.size.x <= maxSize.y)) && (minSize == default(Vector2i) || (prefab.size.x >= minSize.x && prefab.size.z >= minSize.y) || (prefab.size.z >= minSize.x && prefab.size.x >= minSize.y));
 		}
 
-		// Token: 0x0600BA91 RID: 47761 RVA: 0x0044D48C File Offset: 0x0044B68C
+		// Token: 0x0600BAF7 RID: 47863 RVA: 0x0045050C File Offset: 0x0044E70C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool isThemeValid(PrefabData prefab, Vector2i prefabPos, List<PrefabDataInstance> prefabInstances, int distance)
 		{
@@ -75,7 +75,7 @@ namespace WorldGenerationEngineFinal
 			return true;
 		}
 
-		// Token: 0x0600BA92 RID: 47762 RVA: 0x0044D55C File Offset: 0x0044B75C
+		// Token: 0x0600BAF8 RID: 47864 RVA: 0x004505DC File Offset: 0x0044E7DC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool isNameValid(PrefabData prefab, Vector2i prefabPos, List<PrefabDataInstance> prefabInstances, int distance)
 		{
@@ -92,7 +92,7 @@ namespace WorldGenerationEngineFinal
 			return true;
 		}
 
-		// Token: 0x0600BA93 RID: 47763 RVA: 0x0044D608 File Offset: 0x0044B808
+		// Token: 0x0600BAF9 RID: 47865 RVA: 0x00450688 File Offset: 0x0044E888
 		public PrefabData GetPrefabWithDistrict(District _district, FastTags<TagGroup.Poi> _markerTags, Vector2i minSize, Vector2i maxSize, Vector2i center, float densityPointsLeft, float _distanceScale)
 		{
 			bool flag = !_district.tag.IsEmpty;
@@ -139,7 +139,7 @@ namespace WorldGenerationEngineFinal
 			return prefabData;
 		}
 
-		// Token: 0x0600BA94 RID: 47764 RVA: 0x0044D77C File Offset: 0x0044B97C
+		// Token: 0x0600BAFA RID: 47866 RVA: 0x004507FC File Offset: 0x0044E9FC
 		public PrefabData GetWildernessPrefab(FastTags<TagGroup.Poi> _withoutTags, FastTags<TagGroup.Poi> _markerTags, Vector2i minSize = default(Vector2i), Vector2i maxSize = default(Vector2i), Vector2i center = default(Vector2i), bool _isRetry = false)
 		{
 			PrefabData prefabData = null;
@@ -164,7 +164,7 @@ namespace WorldGenerationEngineFinal
 			return prefabData;
 		}
 
-		// Token: 0x0600BA95 RID: 47765 RVA: 0x0044D8A0 File Offset: 0x0044BAA0
+		// Token: 0x0600BAFB RID: 47867 RVA: 0x00450920 File Offset: 0x0044EB20
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static int getRandomVal(int min, int maxExclusive, int seed)
 		{
@@ -174,7 +174,7 @@ namespace WorldGenerationEngineFinal
 			return num;
 		}
 
-		// Token: 0x0600BA96 RID: 47766 RVA: 0x0044D8CC File Offset: 0x0044BACC
+		// Token: 0x0600BAFC RID: 47868 RVA: 0x0045094C File Offset: 0x0044EB4C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static float getRandomVal(float min, float max, int seed)
 		{
@@ -184,7 +184,7 @@ namespace WorldGenerationEngineFinal
 			return num;
 		}
 
-		// Token: 0x0600BA97 RID: 47767 RVA: 0x0044D8F8 File Offset: 0x0044BAF8
+		// Token: 0x0600BAFD RID: 47869 RVA: 0x00450978 File Offset: 0x0044EB78
 		public PrefabData GetPrefabByName(string _lowerCaseName)
 		{
 			PrefabData prefabData;
@@ -195,7 +195,7 @@ namespace WorldGenerationEngineFinal
 			return prefabData;
 		}
 
-		// Token: 0x0600BA98 RID: 47768 RVA: 0x0044D924 File Offset: 0x0044BB24
+		// Token: 0x0600BAFE RID: 47870 RVA: 0x004509A4 File Offset: 0x0044EBA4
 		public PrefabData GetStreetTile(string _lowerCaseName, Vector2i centerPoint, bool useExactString = false)
 		{
 			GameRandom rnd = GameRandomManager.Instance.CreateGameRandom(this.worldBuilder.Seed + (centerPoint.x + centerPoint.x * centerPoint.y * centerPoint.y));
@@ -218,7 +218,7 @@ namespace WorldGenerationEngineFinal
 			return this.prefabManagerData.AllPrefabDatas[text];
 		}
 
-		// Token: 0x0600BA99 RID: 47769 RVA: 0x0044D9FC File Offset: 0x0044BBFC
+		// Token: 0x0600BAFF RID: 47871 RVA: 0x00450A7C File Offset: 0x0044EC7C
 		public bool SavePrefabData(Stream _stream)
 		{
 			bool flag;
@@ -251,13 +251,13 @@ namespace WorldGenerationEngineFinal
 			}
 			catch (Exception ex)
 			{
-				Log.Exception(ex);
+				Log.Exception(ex, "Failed to save prefab data", "Engine.WorldGeneration", new SdtdErrorCodes?(SdtdErrorCodes.XMLFailedToSave));
 				flag = false;
 			}
 			return flag;
 		}
 
-		// Token: 0x0600BA9A RID: 47770 RVA: 0x0044DB1C File Offset: 0x0044BD1C
+		// Token: 0x0600BB00 RID: 47872 RVA: 0x00450BB0 File Offset: 0x0044EDB0
 		public void GetPrefabsAround(Vector3 _position, float _distance, Dictionary<int, PrefabDataInstance> _prefabs)
 		{
 			for (int i = 0; i < this.UsedPrefabsWorld.Count; i++)
@@ -267,7 +267,7 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600BA9B RID: 47771 RVA: 0x0044DB70 File Offset: 0x0044BD70
+		// Token: 0x0600BB01 RID: 47873 RVA: 0x00450C04 File Offset: 0x0044EE04
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float getScoreForPrefab(PrefabData prefab, Vector2i center)
 		{
@@ -314,7 +314,7 @@ namespace WorldGenerationEngineFinal
 			return num * num2;
 		}
 
-		// Token: 0x0600BA9C RID: 47772 RVA: 0x0044DD28 File Offset: 0x0044BF28
+		// Token: 0x0600BB02 RID: 47874 RVA: 0x00450DBC File Offset: 0x0044EFBC
 		public void AddUsedPrefab(string prefabName)
 		{
 			int num;
@@ -326,38 +326,38 @@ namespace WorldGenerationEngineFinal
 			this.WorldUsedPrefabNames.Add(prefabName, 1);
 		}
 
-		// Token: 0x0600BA9D RID: 47773 RVA: 0x0044DD62 File Offset: 0x0044BF62
+		// Token: 0x0600BB03 RID: 47875 RVA: 0x00450DF6 File Offset: 0x0044EFF6
 		public void AddUsedPrefabWorld(int townshipID, PrefabDataInstance pdi)
 		{
 			this.UsedPrefabsWorld.Add(pdi);
 			this.AddUsedPrefab(pdi.prefab.Name);
 		}
 
-		// Token: 0x04008B46 RID: 35654
+		// Token: 0x04008BA8 RID: 35752
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly WorldBuilder worldBuilder;
 
-		// Token: 0x04008B47 RID: 35655
+		// Token: 0x04008BA9 RID: 35753
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly PrefabManagerData prefabManagerData = new PrefabManagerData();
 
-		// Token: 0x04008B48 RID: 35656
+		// Token: 0x04008BAA RID: 35754
 		public readonly Dictionary<string, int> StreetTilesUsed = new Dictionary<string, int>();
 
-		// Token: 0x04008B49 RID: 35657
+		// Token: 0x04008BAB RID: 35755
 		public readonly List<PrefabDataInstance> UsedPrefabsWorld = new List<PrefabDataInstance>();
 
-		// Token: 0x04008B4A RID: 35658
+		// Token: 0x04008BAC RID: 35756
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Dictionary<string, int> WorldUsedPrefabNames = new Dictionary<string, int>();
 
-		// Token: 0x04008B4B RID: 35659
+		// Token: 0x04008BAD RID: 35757
 		public int PrefabInstanceId;
 
-		// Token: 0x0200177A RID: 6010
+		// Token: 0x0200178A RID: 6026
 		public class POIWeightData
 		{
-			// Token: 0x0600BA9E RID: 47774 RVA: 0x0044DD84 File Offset: 0x0044BF84
+			// Token: 0x0600BB04 RID: 47876 RVA: 0x00450E18 File Offset: 0x0044F018
 			public POIWeightData(string _partialPOIName, FastTags<TagGroup.Poi> _tags, FastTags<TagGroup.Poi> _biomeTags, float _weight, float _bias, int minCount, int maxCount)
 			{
 				this.PartialPOIName = _partialPOIName.ToLower();
@@ -369,25 +369,25 @@ namespace WorldGenerationEngineFinal
 				this.MaxCount = maxCount;
 			}
 
-			// Token: 0x04008B4C RID: 35660
+			// Token: 0x04008BAE RID: 35758
 			public string PartialPOIName;
 
-			// Token: 0x04008B4D RID: 35661
+			// Token: 0x04008BAF RID: 35759
 			public FastTags<TagGroup.Poi> Tags;
 
-			// Token: 0x04008B4E RID: 35662
+			// Token: 0x04008BB0 RID: 35760
 			public FastTags<TagGroup.Poi> BiomeTags;
 
-			// Token: 0x04008B4F RID: 35663
+			// Token: 0x04008BB1 RID: 35761
 			public float Weight;
 
-			// Token: 0x04008B50 RID: 35664
+			// Token: 0x04008BB2 RID: 35762
 			public float Bias;
 
-			// Token: 0x04008B51 RID: 35665
+			// Token: 0x04008BB3 RID: 35763
 			public int MinCount;
 
-			// Token: 0x04008B52 RID: 35666
+			// Token: 0x04008BB4 RID: 35764
 			public int MaxCount;
 		}
 	}

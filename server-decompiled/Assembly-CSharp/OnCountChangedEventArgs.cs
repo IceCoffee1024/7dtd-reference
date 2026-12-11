@@ -1,10 +1,10 @@
 ﻿using System;
 
-// Token: 0x02000F25 RID: 3877
+// Token: 0x02000F27 RID: 3879
 public class OnCountChangedEventArgs : EventArgs
 {
-	// Token: 0x17000E46 RID: 3654
-	// (get) Token: 0x060078EF RID: 30959 RVA: 0x002DD42B File Offset: 0x002DB62B
-	// (set) Token: 0x060078F0 RID: 30960 RVA: 0x002DD433 File Offset: 0x002DB633
+	// Token: 0x17000E48 RID: 3656
+	// (get) Token: 0x06007914 RID: 30996 RVA: 0x002DEB1F File Offset: 0x002DCD1F
+	// (set) Token: 0x06007915 RID: 30997 RVA: 0x002DEB27 File Offset: 0x002DCD27
 	public int Count { get; set; }
 }

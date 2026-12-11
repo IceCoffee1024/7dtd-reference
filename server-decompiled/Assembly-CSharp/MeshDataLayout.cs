@@ -1,44 +1,44 @@
 ﻿using System;
 
-// Token: 0x02000B76 RID: 2934
+// Token: 0x02000B77 RID: 2935
 public struct MeshDataLayout
 {
-	// Token: 0x0400447D RID: 17533
+	// Token: 0x0400448E RID: 17550
 	public int Stride;
 
-	// Token: 0x0400447E RID: 17534
+	// Token: 0x0400448F RID: 17551
 	public int PositionSize;
 
-	// Token: 0x0400447F RID: 17535
+	// Token: 0x04004490 RID: 17552
 	public int PositionOffset;
 
-	// Token: 0x04004480 RID: 17536
+	// Token: 0x04004491 RID: 17553
 	public int NormalSize;
 
-	// Token: 0x04004481 RID: 17537
+	// Token: 0x04004492 RID: 17554
 	public int NormalOffset;
 
-	// Token: 0x04004482 RID: 17538
+	// Token: 0x04004493 RID: 17555
 	public int TangentSize;
 
-	// Token: 0x04004483 RID: 17539
+	// Token: 0x04004494 RID: 17556
 	public int TangentOffset;
 
-	// Token: 0x04004484 RID: 17540
+	// Token: 0x04004495 RID: 17557
 	public int ColorSize;
 
-	// Token: 0x04004485 RID: 17541
+	// Token: 0x04004496 RID: 17558
 	public int ColorOffset;
 
-	// Token: 0x04004486 RID: 17542
+	// Token: 0x04004497 RID: 17559
 	public int TexCoord0Size;
 
-	// Token: 0x04004487 RID: 17543
+	// Token: 0x04004498 RID: 17560
 	public int TexCoord0Offset;
 
-	// Token: 0x04004488 RID: 17544
+	// Token: 0x04004499 RID: 17561
 	public int TexCoord1Size;
 
-	// Token: 0x04004489 RID: 17545
+	// Token: 0x0400449A RID: 17562
 	public int TexCoord1Offset;
 }

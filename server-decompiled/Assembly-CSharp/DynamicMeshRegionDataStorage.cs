@@ -3,10 +3,10 @@ using System.Collections.Concurrent;
 using System.IO;
 using Noemax.GZip;
 
-// Token: 0x020003A0 RID: 928
+// Token: 0x0200039F RID: 927
 public class DynamicMeshRegionDataStorage
 {
-	// Token: 0x06001B86 RID: 7046 RVA: 0x000A3695 File Offset: 0x000A1895
+	// Token: 0x06001B90 RID: 7056 RVA: 0x000A37A9 File Offset: 0x000A19A9
 	public void ClearQueues()
 	{
 		Log.Out("Clearing queues.");
@@ -15,7 +15,7 @@ public class DynamicMeshRegionDataStorage
 		Log.Out("Cleared queues.");
 	}
 
-	// Token: 0x06001B87 RID: 7047 RVA: 0x000A36BC File Offset: 0x000A18BC
+	// Token: 0x06001B91 RID: 7057 RVA: 0x000A37D0 File Offset: 0x000A19D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool TryLoadItem(DynamicMeshRegionDataWrapper wrapper, bool releaseLock)
 	{
@@ -77,7 +77,7 @@ public class DynamicMeshRegionDataStorage
 		return true;
 	}
 
-	// Token: 0x06001B88 RID: 7048 RVA: 0x000A38B4 File Offset: 0x000A1AB4
+	// Token: 0x06001B92 RID: 7058 RVA: 0x000A39C8 File Offset: 0x000A1BC8
 	public void AddSaveRequest(long key, DynamicMeshChunkData data, int length, bool requestRegionUpdate, bool unloadImmediately, bool loadInWorld)
 	{
 		if (!DynamicMeshManager.CONTENT_ENABLED)
@@ -107,7 +107,7 @@ public class DynamicMeshRegionDataStorage
 		this.ClearLock(wrapper, "_SAVERELEASE_");
 	}
 
-	// Token: 0x06001B89 RID: 7049 RVA: 0x000A396C File Offset: 0x000A1B6C
+	// Token: 0x06001B93 RID: 7059 RVA: 0x000A3A80 File Offset: 0x000A1C80
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SaveItem(DynamicMeshRegionDataWrapper wrapper)
 	{
@@ -160,18 +160,18 @@ public class DynamicMeshRegionDataStorage
 		}
 	}
 
-	// Token: 0x06001B8A RID: 7050 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06001B94 RID: 7060 RVA: 0x000027FC File Offset: 0x000009FC
 	public void CleanUpAndSave()
 	{
 	}
 
-	// Token: 0x06001B8B RID: 7051 RVA: 0x000A3B10 File Offset: 0x000A1D10
+	// Token: 0x06001B95 RID: 7061 RVA: 0x000A3C24 File Offset: 0x000A1E24
 	public bool ClearLock(DynamicMeshRegionDataWrapper wrapper, string debug)
 	{
 		return wrapper.TryExit("ClearLock " + debug);
 	}
 
-	// Token: 0x06001B8C RID: 7052 RVA: 0x000A3B2C File Offset: 0x000A1D2C
+	// Token: 0x06001B96 RID: 7062 RVA: 0x000A3C40 File Offset: 0x000A1E40
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool ClearLock(long worldPosition, string debug)
 	{
@@ -179,7 +179,7 @@ public class DynamicMeshRegionDataStorage
 		return this.ClearLock(wrapper, debug);
 	}
 
-	// Token: 0x06001B8D RID: 7053 RVA: 0x000A3B4C File Offset: 0x000A1D4C
+	// Token: 0x06001B97 RID: 7063 RVA: 0x000A3C60 File Offset: 0x000A1E60
 	public DynamicMeshRegionDataWrapper GetWrapper(long key)
 	{
 		DynamicMeshRegionDataWrapper dynamicMeshRegionDataWrapper;
@@ -195,7 +195,7 @@ public class DynamicMeshRegionDataStorage
 		return dynamicMeshRegionDataWrapper;
 	}
 
-	// Token: 0x06001B8E RID: 7054 RVA: 0x000A3BA4 File Offset: 0x000A1DA4
+	// Token: 0x06001B98 RID: 7064 RVA: 0x000A3CB8 File Offset: 0x000A1EB8
 	public void LoadRegion(DyMeshRegionLoadRequest load)
 	{
 		DynamicMeshRegionDataWrapper wrapper = this.GetWrapper(load.Key);
@@ -261,7 +261,7 @@ public class DynamicMeshRegionDataStorage
 		this.ClearLock(wrapper, "loadRegionRelease");
 	}
 
-	// Token: 0x06001B8F RID: 7055 RVA: 0x000A3DD8 File Offset: 0x000A1FD8
+	// Token: 0x06001B99 RID: 7065 RVA: 0x000A3EEC File Offset: 0x000A20EC
 	public void SaveRegion(DynamicMeshThread.ThreadRegion region, Vector3i worldPosition, VoxelMesh opaque, VoxelMeshTerrain terrain)
 	{
 		long key = region.Key;
@@ -283,21 +283,21 @@ public class DynamicMeshRegionDataStorage
 		this.ClearLock(wrapper, "saveRegionRelease");
 	}
 
-	// Token: 0x040011CB RID: 4555
+	// Token: 0x040011CE RID: 4558
 	public ConcurrentDictionary<long, DynamicMeshRegionDataWrapper> ChunkData = new ConcurrentDictionary<long, DynamicMeshRegionDataWrapper>();
 
-	// Token: 0x040011CC RID: 4556
+	// Token: 0x040011CF RID: 4559
 	[PublicizedFrom(EAccessModifier.Private)]
 	public object _lock = new object();
 
-	// Token: 0x040011CD RID: 4557
+	// Token: 0x040011D0 RID: 4560
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MemoryStream FileMemoryStream = new MemoryStream();
 
-	// Token: 0x040011CE RID: 4558
+	// Token: 0x040011D1 RID: 4561
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte[] Buffer = new byte[2048];
 
-	// Token: 0x040011CF RID: 4559
+	// Token: 0x040011D2 RID: 4562
 	public int MaxAllowedItems;
 }

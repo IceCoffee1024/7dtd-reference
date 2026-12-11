@@ -4,10 +4,10 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Xml.Linq;
 
-// Token: 0x02000D0C RID: 3340
+// Token: 0x02000D0D RID: 3341
 public class BiomeSpawningFromXml
 {
-	// Token: 0x06006589 RID: 25993 RVA: 0x0027E88E File Offset: 0x0027CA8E
+	// Token: 0x060065AA RID: 26026 RVA: 0x0027FC06 File Offset: 0x0027DE06
 	public static IEnumerator Load(XmlFile _xmlFile)
 	{
 		XElement root = _xmlFile.XmlDoc.Root;

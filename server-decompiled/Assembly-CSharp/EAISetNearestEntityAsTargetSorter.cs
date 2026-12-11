@@ -2,17 +2,17 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x0200045C RID: 1116
+// Token: 0x0200045B RID: 1115
 [Preserve]
 public class EAISetNearestEntityAsTargetSorter : IComparer<Entity>
 {
-	// Token: 0x060021DD RID: 8669 RVA: 0x000CD6BD File Offset: 0x000CB8BD
+	// Token: 0x060021E7 RID: 8679 RVA: 0x000CD799 File Offset: 0x000CB999
 	public EAISetNearestEntityAsTargetSorter(Entity _entity)
 	{
 		this.theEntity = _entity;
 	}
 
-	// Token: 0x060021DE RID: 8670 RVA: 0x000CD6CC File Offset: 0x000CB8CC
+	// Token: 0x060021E8 RID: 8680 RVA: 0x000CD7A8 File Offset: 0x000CB9A8
 	public int Compare(Entity _e, Entity _e2)
 	{
 		float distanceSq = this.theEntity.GetDistanceSq(_e);
@@ -28,7 +28,7 @@ public class EAISetNearestEntityAsTargetSorter : IComparer<Entity>
 		return 0;
 	}
 
-	// Token: 0x04001777 RID: 6007
+	// Token: 0x0400177A RID: 6010
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Entity theEntity;
 }

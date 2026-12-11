@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02000419 RID: 1049
+// Token: 0x02000418 RID: 1048
 public abstract class AIDirectorHordeComponent : AIDirectorComponent
 {
-	// Token: 0x06002049 RID: 8265 RVA: 0x000C3878 File Offset: 0x000C1A78
+	// Token: 0x06002053 RID: 8275 RVA: 0x000C396C File Offset: 0x000C1B6C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public uint FindTargets(out Vector3 startPos, out Vector3 pitStop, out Vector3 endPos, List<AIDirectorPlayerState> outTargets)
 	{
@@ -152,7 +152,7 @@ public abstract class AIDirectorHordeComponent : AIDirectorComponent
 		return 0U;
 	}
 
-	// Token: 0x0600204A RID: 8266 RVA: 0x000C3D7C File Offset: 0x000C1F7C
+	// Token: 0x06002054 RID: 8276 RVA: 0x000C3E70 File Offset: 0x000C2070
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool FindOnGroundPos(ref Vector3 pos)
 	{
@@ -209,7 +209,7 @@ public abstract class AIDirectorHordeComponent : AIDirectorComponent
 		return true;
 	}
 
-	// Token: 0x0600204B RID: 8267 RVA: 0x000C3EC0 File Offset: 0x000C20C0
+	// Token: 0x06002055 RID: 8277 RVA: 0x000C3FB4 File Offset: 0x000C21B4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool FindScoutStartPos(Vector3 endPos, out Vector3 startPos)
 	{
@@ -282,25 +282,25 @@ public abstract class AIDirectorHordeComponent : AIDirectorComponent
 		return false;
 	}
 
-	// Token: 0x0600204C RID: 8268 RVA: 0x000C40E0 File Offset: 0x000C22E0
+	// Token: 0x06002056 RID: 8278 RVA: 0x000C41D4 File Offset: 0x000C23D4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public AIDirectorHordeComponent()
 	{
 	}
 
-	// Token: 0x04001626 RID: 5670
+	// Token: 0x04001629 RID: 5673
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cPitstopSideMin = 40f;
 
-	// Token: 0x04001627 RID: 5671
+	// Token: 0x0400162A RID: 5674
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cPitstopSideRange = 20f;
 
-	// Token: 0x04001628 RID: 5672
+	// Token: 0x0400162B RID: 5675
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cPlayerClosestDist = 30f;
 
-	// Token: 0x04001629 RID: 5673
+	// Token: 0x0400162C RID: 5676
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cSinglePlayerSkipPer = 0.3f;
 }

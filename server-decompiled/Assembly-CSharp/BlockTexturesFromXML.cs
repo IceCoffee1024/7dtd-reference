@@ -3,10 +3,10 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Xml.Linq;
 
-// Token: 0x02000D13 RID: 3347
+// Token: 0x02000D14 RID: 3348
 public class BlockTexturesFromXML
 {
-	// Token: 0x060065B0 RID: 26032 RVA: 0x0028060C File Offset: 0x0027E80C
+	// Token: 0x060065D1 RID: 26065 RVA: 0x00281984 File Offset: 0x0027FB84
 	public static IEnumerator CreateBlockTextures(XmlFile _xmlFile)
 	{
 		BlockTextureData.InitStatic();

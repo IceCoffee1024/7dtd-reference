@@ -3,61 +3,61 @@ using Newtonsoft.Json;
 
 namespace Twitch.PubSub
 {
-	// Token: 0x020018D8 RID: 6360
+	// Token: 0x020018E8 RID: 6376
 	public class PubSubChannelPointMessage : BasePubSubMessage
 	{
-		// Token: 0x0600C3DF RID: 50143 RVA: 0x00481233 File Offset: 0x0047F433
+		// Token: 0x0600C445 RID: 50245 RVA: 0x00484343 File Offset: 0x00482543
 		public static PubSubChannelPointMessage Deserialize(string message)
 		{
 			return JsonConvert.DeserializeObject<PubSubChannelPointMessage>(message);
 		}
 
-		// Token: 0x0400941C RID: 37916
+		// Token: 0x04009480 RID: 38016
 		public PubSubChannelPointMessage.ChannelRedemptionData data;
 
-		// Token: 0x020018D9 RID: 6361
+		// Token: 0x020018E9 RID: 6377
 		public class ChannelRedemptionData : EventArgs
 		{
-			// Token: 0x170018A2 RID: 6306
-			// (get) Token: 0x0600C3E1 RID: 50145 RVA: 0x0048123B File Offset: 0x0047F43B
-			// (set) Token: 0x0600C3E2 RID: 50146 RVA: 0x00481243 File Offset: 0x0047F443
+			// Token: 0x170018B8 RID: 6328
+			// (get) Token: 0x0600C447 RID: 50247 RVA: 0x0048434B File Offset: 0x0048254B
+			// (set) Token: 0x0600C448 RID: 50248 RVA: 0x00484353 File Offset: 0x00482553
 			public PubSubChannelPointMessage.Redemption redemption { get; set; }
 		}
 
-		// Token: 0x020018DA RID: 6362
+		// Token: 0x020018EA RID: 6378
 		public class Redemption
 		{
-			// Token: 0x170018A3 RID: 6307
-			// (get) Token: 0x0600C3E4 RID: 50148 RVA: 0x0048124C File Offset: 0x0047F44C
-			// (set) Token: 0x0600C3E5 RID: 50149 RVA: 0x00481254 File Offset: 0x0047F454
+			// Token: 0x170018B9 RID: 6329
+			// (get) Token: 0x0600C44A RID: 50250 RVA: 0x0048435C File Offset: 0x0048255C
+			// (set) Token: 0x0600C44B RID: 50251 RVA: 0x00484364 File Offset: 0x00482564
 			public PubSubChannelPointMessage.User user { get; set; }
 
-			// Token: 0x170018A4 RID: 6308
-			// (get) Token: 0x0600C3E6 RID: 50150 RVA: 0x0048125D File Offset: 0x0047F45D
-			// (set) Token: 0x0600C3E7 RID: 50151 RVA: 0x00481265 File Offset: 0x0047F465
+			// Token: 0x170018BA RID: 6330
+			// (get) Token: 0x0600C44C RID: 50252 RVA: 0x0048436D File Offset: 0x0048256D
+			// (set) Token: 0x0600C44D RID: 50253 RVA: 0x00484375 File Offset: 0x00482575
 			public PubSubChannelPointMessage.Reward reward { get; set; }
 		}
 
-		// Token: 0x020018DB RID: 6363
+		// Token: 0x020018EB RID: 6379
 		public class User
 		{
-			// Token: 0x170018A5 RID: 6309
-			// (get) Token: 0x0600C3E9 RID: 50153 RVA: 0x0048126E File Offset: 0x0047F46E
-			// (set) Token: 0x0600C3EA RID: 50154 RVA: 0x00481276 File Offset: 0x0047F476
+			// Token: 0x170018BB RID: 6331
+			// (get) Token: 0x0600C44F RID: 50255 RVA: 0x0048437E File Offset: 0x0048257E
+			// (set) Token: 0x0600C450 RID: 50256 RVA: 0x00484386 File Offset: 0x00482586
 			public string login { get; set; }
 
-			// Token: 0x170018A6 RID: 6310
-			// (get) Token: 0x0600C3EB RID: 50155 RVA: 0x0048127F File Offset: 0x0047F47F
-			// (set) Token: 0x0600C3EC RID: 50156 RVA: 0x00481287 File Offset: 0x0047F487
+			// Token: 0x170018BC RID: 6332
+			// (get) Token: 0x0600C451 RID: 50257 RVA: 0x0048438F File Offset: 0x0048258F
+			// (set) Token: 0x0600C452 RID: 50258 RVA: 0x00484397 File Offset: 0x00482597
 			public string display_name { get; set; }
 		}
 
-		// Token: 0x020018DC RID: 6364
+		// Token: 0x020018EC RID: 6380
 		public class Reward
 		{
-			// Token: 0x170018A7 RID: 6311
-			// (get) Token: 0x0600C3EE RID: 50158 RVA: 0x00481290 File Offset: 0x0047F490
-			// (set) Token: 0x0600C3EF RID: 50159 RVA: 0x00481298 File Offset: 0x0047F498
+			// Token: 0x170018BD RID: 6333
+			// (get) Token: 0x0600C454 RID: 50260 RVA: 0x004843A0 File Offset: 0x004825A0
+			// (set) Token: 0x0600C455 RID: 50261 RVA: 0x004843A8 File Offset: 0x004825A8
 			public string title { get; set; }
 		}
 	}

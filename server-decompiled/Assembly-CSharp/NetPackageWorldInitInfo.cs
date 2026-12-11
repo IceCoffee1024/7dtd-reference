@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000887 RID: 2183
+// Token: 0x02000888 RID: 2184
 [Preserve]
 public class NetPackageWorldInitInfo : NetPackage
 {
-	// Token: 0x170006BD RID: 1725
-	// (get) Token: 0x06003F03 RID: 16131 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x170006BC RID: 1724
+	// (get) Token: 0x06003F22 RID: 16162 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -16,7 +16,7 @@ public class NetPackageWorldInitInfo : NetPackage
 		}
 	}
 
-	// Token: 0x06003F04 RID: 16132 RVA: 0x0018EE5C File Offset: 0x0018D05C
+	// Token: 0x06003F23 RID: 16163 RVA: 0x0018F720 File Offset: 0x0018D920
 	public NetPackageWorldInitInfo Setup(List<PrefabInstance.Serializable> _eventPrefabs, List<ValueTuple<int, WallVolume>> _wallVolumes)
 	{
 		this.eventPrefabs = _eventPrefabs;
@@ -29,7 +29,7 @@ public class NetPackageWorldInitInfo : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003F05 RID: 16133 RVA: 0x0018EEE4 File Offset: 0x0018D0E4
+	// Token: 0x06003F24 RID: 16164 RVA: 0x0018F7A8 File Offset: 0x0018D9A8
 	public override void read(PooledBinaryReader _br)
 	{
 		if (this.eventPrefabs == null)
@@ -54,7 +54,7 @@ public class NetPackageWorldInitInfo : NetPackage
 		}
 	}
 
-	// Token: 0x06003F06 RID: 16134 RVA: 0x0018EF80 File Offset: 0x0018D180
+	// Token: 0x06003F25 RID: 16165 RVA: 0x0018F844 File Offset: 0x0018DA44
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -73,7 +73,7 @@ public class NetPackageWorldInitInfo : NetPackage
 		}
 	}
 
-	// Token: 0x06003F07 RID: 16135 RVA: 0x0018F050 File Offset: 0x0018D250
+	// Token: 0x06003F26 RID: 16166 RVA: 0x0018F914 File Offset: 0x0018DB14
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -100,15 +100,15 @@ public class NetPackageWorldInitInfo : NetPackage
 		_callbacks.worldInitInfoReceived = true;
 	}
 
-	// Token: 0x04003344 RID: 13124
+	// Token: 0x04003356 RID: 13142
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<PrefabInstance.Serializable> eventPrefabs;
 
-	// Token: 0x04003345 RID: 13125
+	// Token: 0x04003357 RID: 13143
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<ValueTuple<int, WallVolume>> wallVolumes;
 
-	// Token: 0x04003346 RID: 13126
+	// Token: 0x04003358 RID: 13144
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int dataLength;
 }

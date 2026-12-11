@@ -3,10 +3,10 @@ using UnityEngine;
 
 namespace GamePath
 {
-	// Token: 0x02001945 RID: 6469
+	// Token: 0x02001957 RID: 6487
 	public class PathPoint
 	{
-		// Token: 0x0600C702 RID: 50946 RVA: 0x0048F9F0 File Offset: 0x0048DBF0
+		// Token: 0x0600C772 RID: 51058 RVA: 0x00492CD4 File Offset: 0x00490ED4
 		public static PathPoint Allocate(Vector3 _pos)
 		{
 			DynamicObjectPool<PathPoint> s_pool = MemoryPools.s_pool;
@@ -24,7 +24,7 @@ namespace GamePath
 			return pathPoint2;
 		}
 
-		// Token: 0x0600C703 RID: 50947 RVA: 0x0048FA84 File Offset: 0x0048DC84
+		// Token: 0x0600C773 RID: 51059 RVA: 0x00492D68 File Offset: 0x00490F68
 		public static void CompactPool()
 		{
 			DynamicObjectPool<PathPoint> s_pool = MemoryPools.s_pool;
@@ -34,7 +34,7 @@ namespace GamePath
 			}
 		}
 
-		// Token: 0x0600C704 RID: 50948 RVA: 0x0048FAC8 File Offset: 0x0048DCC8
+		// Token: 0x0600C774 RID: 51060 RVA: 0x00492DAC File Offset: 0x00490FAC
 		public void Release()
 		{
 			DynamicObjectPool<PathPoint> s_pool = MemoryPools.s_pool;
@@ -44,32 +44,32 @@ namespace GamePath
 			}
 		}
 
-		// Token: 0x0600C705 RID: 50949 RVA: 0x0048FB0C File Offset: 0x0048DD0C
+		// Token: 0x0600C775 RID: 51061 RVA: 0x00492DF0 File Offset: 0x00490FF0
 		public static int makeHash(int _x, int _y, int _z)
 		{
 			return (_y & 255) | ((_x & 32767) << 8) | ((_z & 32767) << 24) | ((_x >= 0) ? 0 : int.MinValue) | ((_z >= 0) ? 0 : 32768);
 		}
 
-		// Token: 0x0600C706 RID: 50950 RVA: 0x0048FB44 File Offset: 0x0048DD44
+		// Token: 0x0600C776 RID: 51062 RVA: 0x00492E28 File Offset: 0x00491028
 		public override bool Equals(object _obj)
 		{
 			PathPoint pathPoint = _obj as PathPoint;
 			return pathPoint != null && this.hash == pathPoint.hash && this.IsSamePos(pathPoint);
 		}
 
-		// Token: 0x0600C707 RID: 50951 RVA: 0x0048FB74 File Offset: 0x0048DD74
+		// Token: 0x0600C777 RID: 51063 RVA: 0x00492E58 File Offset: 0x00491058
 		public bool IsSamePos(PathPoint _p)
 		{
 			return _p.x == this.x && _p.y == this.y && _p.z == this.z;
 		}
 
-		// Token: 0x0600C708 RID: 50952 RVA: 0x0048FBA2 File Offset: 0x0048DDA2
+		// Token: 0x0600C778 RID: 51064 RVA: 0x00492E86 File Offset: 0x00491086
 		public override int GetHashCode()
 		{
 			return this.hash;
 		}
 
-		// Token: 0x0600C709 RID: 50953 RVA: 0x0048FBAC File Offset: 0x0048DDAC
+		// Token: 0x0600C779 RID: 51065 RVA: 0x00492E90 File Offset: 0x00491090
 		public float GetDistanceSq(int _x, int _y, int _z)
 		{
 			int num = this.x - _x;
@@ -78,25 +78,25 @@ namespace GamePath
 			return (float)(num * num + num2 * num2 + num3 * num3);
 		}
 
-		// Token: 0x0600C70A RID: 50954 RVA: 0x0048FBDE File Offset: 0x0048DDDE
+		// Token: 0x0600C77A RID: 51066 RVA: 0x00492EC2 File Offset: 0x004910C2
 		public Vector3 AdjustedPositionForEntity(Entity entity)
 		{
 			return this.projectedLocation;
 		}
 
-		// Token: 0x0600C70B RID: 50955 RVA: 0x0048FBDE File Offset: 0x0048DDDE
+		// Token: 0x0600C77B RID: 51067 RVA: 0x00492EC2 File Offset: 0x004910C2
 		public Vector3 ProjectToGround(Entity entity)
 		{
 			return this.projectedLocation;
 		}
 
-		// Token: 0x0600C70C RID: 50956 RVA: 0x0048FBE6 File Offset: 0x0048DDE6
+		// Token: 0x0600C77C RID: 51068 RVA: 0x00492ECA File Offset: 0x004910CA
 		public Vector3i GetBlockPos()
 		{
 			return World.worldToBlockPos(this.projectedLocation);
 		}
 
-		// Token: 0x0600C70D RID: 50957 RVA: 0x0048FBF4 File Offset: 0x0048DDF4
+		// Token: 0x0600C77D RID: 51069 RVA: 0x00492ED8 File Offset: 0x004910D8
 		public string toString()
 		{
 			return string.Concat(new string[]
@@ -109,22 +109,22 @@ namespace GamePath
 			});
 		}
 
-		// Token: 0x0400963C RID: 38460
+		// Token: 0x040096A7 RID: 38567
 		public Vector3 projectedLocation;
 
-		// Token: 0x0400963D RID: 38461
+		// Token: 0x040096A8 RID: 38568
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int x;
 
-		// Token: 0x0400963E RID: 38462
+		// Token: 0x040096A9 RID: 38569
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int y;
 
-		// Token: 0x0400963F RID: 38463
+		// Token: 0x040096AA RID: 38570
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int z;
 
-		// Token: 0x04009640 RID: 38464
+		// Token: 0x040096AB RID: 38571
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int hash;
 	}

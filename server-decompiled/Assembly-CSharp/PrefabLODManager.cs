@@ -4,17 +4,17 @@ using System.Globalization;
 using System.Linq;
 using UnityEngine;
 
-// Token: 0x02000962 RID: 2402
+// Token: 0x02000963 RID: 2403
 public class PrefabLODManager
 {
-	// Token: 0x060045D3 RID: 17875 RVA: 0x001BC2B2 File Offset: 0x001BA4B2
+	// Token: 0x060045F2 RID: 17906 RVA: 0x001BCC66 File Offset: 0x001BAE66
 	public void TriggerUpdate()
 	{
 		this.lastTime = 0f;
 		this.lastDisplayUpdate = 0f;
 	}
 
-	// Token: 0x060045D4 RID: 17876 RVA: 0x001BC2CC File Offset: 0x001BA4CC
+	// Token: 0x060045F3 RID: 17907 RVA: 0x001BCC80 File Offset: 0x001BAE80
 	public void FrameUpdate()
 	{
 		try
@@ -76,7 +76,7 @@ public class PrefabLODManager
 		}
 	}
 
-	// Token: 0x060045D5 RID: 17877 RVA: 0x001BC4C4 File Offset: 0x001BA6C4
+	// Token: 0x060045F4 RID: 17908 RVA: 0x001BCE78 File Offset: 0x001BB078
 	public PrefabLODManager.PrefabGameObject GetInstance(int id)
 	{
 		PrefabLODManager.PrefabGameObject prefabGameObject;
@@ -84,7 +84,7 @@ public class PrefabLODManager
 		return prefabGameObject;
 	}
 
-	// Token: 0x060045D6 RID: 17878 RVA: 0x001BC4E4 File Offset: 0x001BA6E4
+	// Token: 0x060045F5 RID: 17909 RVA: 0x001BCE98 File Offset: 0x001BB098
 	public void UpdatePrefabsAround(Dictionary<int, PrefabInstance> _prefabsAroundFar, Dictionary<int, PrefabInstance> _prefabsAroundNear)
 	{
 		try
@@ -137,7 +137,7 @@ public class PrefabLODManager
 		}
 	}
 
-	// Token: 0x060045D7 RID: 17879 RVA: 0x001BC6B8 File Offset: 0x001BA8B8
+	// Token: 0x060045F6 RID: 17910 RVA: 0x001BD06C File Offset: 0x001BB26C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void removePrefabs(List<int> toRemove)
 	{
@@ -177,7 +177,7 @@ public class PrefabLODManager
 		}
 	}
 
-	// Token: 0x060045D8 RID: 17880 RVA: 0x001BC838 File Offset: 0x001BAA38
+	// Token: 0x060045F7 RID: 17911 RVA: 0x001BD1EC File Offset: 0x001BB3EC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BuildGameObjectFromMeshInfo(SimpleMeshInfo _meshInfo, PrefabLODManager.PrefabGameObject _pgo)
 	{
@@ -252,7 +252,7 @@ public class PrefabLODManager
 		}
 	}
 
-	// Token: 0x060045D9 RID: 17881 RVA: 0x001BCAC4 File Offset: 0x001BACC4
+	// Token: 0x060045F8 RID: 17912 RVA: 0x001BD478 File Offset: 0x001BB678
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LoadImposterSigns(PrefabLODManager.PrefabGameObject _pgo, GameObject _go, SimpleMeshInfo _meshInfo)
 	{
@@ -272,7 +272,7 @@ public class PrefabLODManager
 		}
 	}
 
-	// Token: 0x060045DA RID: 17882 RVA: 0x001BCB58 File Offset: 0x001BAD58
+	// Token: 0x060045F9 RID: 17913 RVA: 0x001BD50C File Offset: 0x001BB70C
 	public void meshLoadedCallback(SimpleMeshInfo meshInfo, object userCallbackData)
 	{
 		try
@@ -299,7 +299,7 @@ public class PrefabLODManager
 		}
 	}
 
-	// Token: 0x060045DB RID: 17883 RVA: 0x001BCBEC File Offset: 0x001BADEC
+	// Token: 0x060045FA RID: 17914 RVA: 0x001BD5A0 File Offset: 0x001BB7A0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateDisplay(EntityPlayerLocal _localPlayer)
 	{
@@ -516,7 +516,7 @@ public class PrefabLODManager
 		}
 	}
 
-	// Token: 0x060045DC RID: 17884 RVA: 0x001BD304 File Offset: 0x001BB504
+	// Token: 0x060045FB RID: 17915 RVA: 0x001BDCB8 File Offset: 0x001BBEB8
 	public void Cleanup()
 	{
 		if (this.parentTransform != null)
@@ -528,7 +528,7 @@ public class PrefabLODManager
 		this.removePrefabs(this.displayedPrefabs.Keys.ToList<int>());
 	}
 
-	// Token: 0x060045DD RID: 17885 RVA: 0x001BD357 File Offset: 0x001BB557
+	// Token: 0x060045FC RID: 17916 RVA: 0x001BDD0B File Offset: 0x001BBF0B
 	public void SetPOIDistance(int _distance)
 	{
 		PrefabLODManager.lodPoiDistance = _distance;
@@ -536,7 +536,7 @@ public class PrefabLODManager
 		this.lastTime = 0f;
 	}
 
-	// Token: 0x060045DE RID: 17886 RVA: 0x001BD378 File Offset: 0x001BB578
+	// Token: 0x060045FD RID: 17917 RVA: 0x001BDD2C File Offset: 0x001BBF2C
 	public void UpdateMaterials()
 	{
 		try
@@ -562,78 +562,78 @@ public class PrefabLODManager
 		}
 	}
 
-	// Token: 0x04003865 RID: 14437
+	// Token: 0x04003877 RID: 14455
 	public const int cPrefabYPosition = 4;
 
-	// Token: 0x04003866 RID: 14438
+	// Token: 0x04003878 RID: 14456
 	public const int cLodPoiDistance = 1000;
 
-	// Token: 0x04003867 RID: 14439
+	// Token: 0x04003879 RID: 14457
 	public static int lodPoiDistance = 1000;
 
-	// Token: 0x04003868 RID: 14440
+	// Token: 0x0400387A RID: 14458
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Material sharedMat;
 
-	// Token: 0x04003869 RID: 14441
+	// Token: 0x0400387B RID: 14459
 	public Dictionary<int, PrefabInstance> prefabsAroundFar = new Dictionary<int, PrefabInstance>();
 
-	// Token: 0x0400386A RID: 14442
+	// Token: 0x0400387C RID: 14460
 	public Dictionary<int, PrefabInstance> prefabsAroundNear = new Dictionary<int, PrefabInstance>();
 
-	// Token: 0x0400386B RID: 14443
+	// Token: 0x0400387D RID: 14461
 	public Dictionary<int, PrefabLODManager.PrefabGameObject> displayedPrefabs = new Dictionary<int, PrefabLODManager.PrefabGameObject>();
 
-	// Token: 0x0400386C RID: 14444
+	// Token: 0x0400387E RID: 14462
 	public Dictionary<string, PrefabLODManager.MeshPrefabSet> meshPathToData = new Dictionary<string, PrefabLODManager.MeshPrefabSet>();
 
-	// Token: 0x0400386D RID: 14445
+	// Token: 0x0400387F RID: 14463
 	public Transform parentTransform;
 
-	// Token: 0x0400386E RID: 14446
+	// Token: 0x04003880 RID: 14464
 	public float lastTime;
 
-	// Token: 0x0400386F RID: 14447
+	// Token: 0x04003881 RID: 14465
 	public float lastDisplayUpdate;
 
-	// Token: 0x04003870 RID: 14448
+	// Token: 0x04003882 RID: 14466
 	public MicroStopwatch stopWatch = new MicroStopwatch();
 
-	// Token: 0x02000963 RID: 2403
+	// Token: 0x02000964 RID: 2404
 	public class PrefabGameObject
 	{
-		// Token: 0x04003871 RID: 14449
+		// Token: 0x04003883 RID: 14467
 		public string meshPath;
 
-		// Token: 0x04003872 RID: 14450
+		// Token: 0x04003884 RID: 14468
 		public PrefabInstance prefabInstance;
 
-		// Token: 0x04003873 RID: 14451
+		// Token: 0x04003885 RID: 14469
 		public GameObject go;
 
-		// Token: 0x04003874 RID: 14452
+		// Token: 0x04003886 RID: 14470
 		public bool isAllShown;
 
-		// Token: 0x04003875 RID: 14453
+		// Token: 0x04003887 RID: 14471
 		public List<ImposterCanvas> signDatas;
 	}
 
-	// Token: 0x02000964 RID: 2404
+	// Token: 0x02000965 RID: 2405
 	public class MeshPrefabSet
 	{
-		// Token: 0x060045E2 RID: 17890 RVA: 0x001BD47B File Offset: 0x001BB67B
+		// Token: 0x06004601 RID: 17921 RVA: 0x001BDE2F File Offset: 0x001BC02F
 		public MeshPrefabSet()
 		{
 			this.prefabIDs = new List<int>();
 		}
 
-		// Token: 0x04003876 RID: 14454
+		// Token: 0x04003888 RID: 14472
 		public bool isLoading;
 
-		// Token: 0x04003877 RID: 14455
+		// Token: 0x04003889 RID: 14473
 		public SimpleMeshInfo meshInfo;
 
-		// Token: 0x04003878 RID: 14456
+		// Token: 0x0400388A RID: 14474
 		public List<int> prefabIDs;
 	}
 }

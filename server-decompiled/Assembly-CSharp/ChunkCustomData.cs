@@ -1,15 +1,15 @@
 ﻿using System;
 using System.IO;
 
-// Token: 0x02000B3C RID: 2876
+// Token: 0x02000B3D RID: 2877
 public class ChunkCustomData
 {
-	// Token: 0x0600564E RID: 22094 RVA: 0x0000640C File Offset: 0x0000460C
+	// Token: 0x0600566D RID: 22125 RVA: 0x0000640C File Offset: 0x0000460C
 	public ChunkCustomData()
 	{
 	}
 
-	// Token: 0x0600564F RID: 22095 RVA: 0x00212D9D File Offset: 0x00210F9D
+	// Token: 0x0600566E RID: 22126 RVA: 0x002136AD File Offset: 0x002118AD
 	public ChunkCustomData(string _key, ulong _expiresInWorldTime, bool _isSavedToNetwork)
 	{
 		this.key = _key;
@@ -17,7 +17,7 @@ public class ChunkCustomData
 		this.isSavedToNetwork = _isSavedToNetwork;
 	}
 
-	// Token: 0x06005650 RID: 22096 RVA: 0x00212DBC File Offset: 0x00210FBC
+	// Token: 0x0600566F RID: 22127 RVA: 0x002136CC File Offset: 0x002118CC
 	public void Read(BinaryReader _br)
 	{
 		this.key = _br.ReadString();
@@ -32,7 +32,7 @@ public class ChunkCustomData
 		this.data = null;
 	}
 
-	// Token: 0x06005651 RID: 22097 RVA: 0x00212E10 File Offset: 0x00211010
+	// Token: 0x06005670 RID: 22128 RVA: 0x00213720 File Offset: 0x00211920
 	public void Write(BinaryWriter _bw)
 	{
 		_bw.Write(this.key);
@@ -49,27 +49,27 @@ public class ChunkCustomData
 		}
 	}
 
-	// Token: 0x06005652 RID: 22098 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06005671 RID: 22129 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void OnRemove(Chunk chunk)
 	{
 	}
 
-	// Token: 0x040042EA RID: 17130
+	// Token: 0x040042F9 RID: 17145
 	public string key;
 
-	// Token: 0x040042EB RID: 17131
+	// Token: 0x040042FA RID: 17146
 	public ulong expiresInWorldTime;
 
-	// Token: 0x040042EC RID: 17132
+	// Token: 0x040042FB RID: 17147
 	public bool isSavedToNetwork;
 
-	// Token: 0x040042ED RID: 17133
+	// Token: 0x040042FC RID: 17148
 	public byte[] data;
 
-	// Token: 0x040042EE RID: 17134
+	// Token: 0x040042FD RID: 17149
 	public ChunkCustomData.TriggerWriteData TriggerWriteDataDelegate;
 
-	// Token: 0x02000B3D RID: 2877
-	// (Invoke) Token: 0x06005654 RID: 22100
+	// Token: 0x02000B3E RID: 2878
+	// (Invoke) Token: 0x06005673 RID: 22131
 	public delegate void TriggerWriteData();
 }

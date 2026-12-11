@@ -4,10 +4,10 @@ using System.Text;
 using InControl;
 using Platform;
 
-// Token: 0x0200055F RID: 1375
+// Token: 0x0200055E RID: 1374
 public static class InControlExtensions
 {
-	// Token: 0x06002C8F RID: 11407 RVA: 0x0011B3E4 File Offset: 0x001195E4
+	// Token: 0x06002CA0 RID: 11424 RVA: 0x0011B574 File Offset: 0x00119774
 	public static string GetBindingString(this PlayerAction _action, bool _forController, PlayerInputManager.InputStyle _inputStyle = PlayerInputManager.InputStyle.Undefined, XUiUtils.EmptyBindingStyle _emptyStyle = XUiUtils.EmptyBindingStyle.LocalizedNone, XUiUtils.DisplayStyle _displayStyle = XUiUtils.DisplayStyle.Plain, bool _isCustomDisplayStyle = false, string _customDisplayStyleString = null)
 	{
 		if (_action != null)
@@ -58,7 +58,7 @@ public static class InControlExtensions
 		return _action.GetBindingOfType(_forController).GetBindingSourceString(_inputStyle, _emptyStyle, _displayStyle, _isCustomDisplayStyle, _customDisplayStyleString);
 	}
 
-	// Token: 0x06002C90 RID: 11408 RVA: 0x0011B5A0 File Offset: 0x001197A0
+	// Token: 0x06002CA1 RID: 11425 RVA: 0x0011B730 File Offset: 0x00119930
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string GetBindingSourceString(this BindingSource _bs, PlayerInputManager.InputStyle _inputStyle = PlayerInputManager.InputStyle.Undefined, XUiUtils.EmptyBindingStyle _emptyStyle = XUiUtils.EmptyBindingStyle.LocalizedNone, XUiUtils.DisplayStyle _displayStyle = XUiUtils.DisplayStyle.Plain, bool _isCustomDisplayStyle = false, string _customDisplayStyleString = null)
 	{
@@ -101,7 +101,7 @@ public static class InControlExtensions
 		return text;
 	}
 
-	// Token: 0x06002C91 RID: 11409 RVA: 0x0011B668 File Offset: 0x00119868
+	// Token: 0x06002CA2 RID: 11426 RVA: 0x0011B7F8 File Offset: 0x001199F8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string GetKeyboardSourceString(KeyBindingSource _kbs, XUiUtils.DisplayStyle _displayStyle, bool _isCustomDisplayStyle, string _customDisplayStyleString)
 	{
@@ -148,7 +148,7 @@ public static class InControlExtensions
 		return InControlExtensions.bindingToString.ToString();
 	}
 
-	// Token: 0x06002C92 RID: 11410 RVA: 0x0011B7AC File Offset: 0x001199AC
+	// Token: 0x06002CA3 RID: 11427 RVA: 0x0011B93C File Offset: 0x00119B3C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string GetMouseSourceString(Mouse _control)
 	{
@@ -171,7 +171,7 @@ public static class InControlExtensions
 		return text;
 	}
 
-	// Token: 0x06002C93 RID: 11411 RVA: 0x0011B7F0 File Offset: 0x001199F0
+	// Token: 0x06002CA4 RID: 11428 RVA: 0x0011B980 File Offset: 0x00119B80
 	public static string GetGamepadSourceString(InputControlType _control)
 	{
 		PlayerInputManager.InputStyle inputStyle = PlayerInputManager.InputStyleFromSelectedIconStyle();
@@ -255,7 +255,7 @@ public static class InControlExtensions
 		return text;
 	}
 
-	// Token: 0x06002C94 RID: 11412 RVA: 0x0011B8CA File Offset: 0x00119ACA
+	// Token: 0x06002CA5 RID: 11429 RVA: 0x0011BA5A File Offset: 0x00119C5A
 	public static string GetBlankDPadSourceString()
 	{
 		if (PlayerInputManager.InputStyleFromSelectedIconStyle() == PlayerInputManager.InputStyle.PS4)
@@ -265,7 +265,7 @@ public static class InControlExtensions
 		return "[sp=XB_Button_DPadBlank]";
 	}
 
-	// Token: 0x06002C95 RID: 11413 RVA: 0x0011B8E0 File Offset: 0x00119AE0
+	// Token: 0x06002CA6 RID: 11430 RVA: 0x0011BA70 File Offset: 0x00119C70
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string GetLocalizedName(this Key _key)
 	{
@@ -279,7 +279,7 @@ public static class InControlExtensions
 		return name;
 	}
 
-	// Token: 0x06002C96 RID: 11414 RVA: 0x0011B930 File Offset: 0x00119B30
+	// Token: 0x06002CA7 RID: 11431 RVA: 0x0011BAC0 File Offset: 0x00119CC0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string GetLocalizedName(this Mouse _key)
 	{
@@ -292,7 +292,7 @@ public static class InControlExtensions
 		return _key.ToStringCached<Mouse>();
 	}
 
-	// Token: 0x06002C97 RID: 11415 RVA: 0x0011B968 File Offset: 0x00119B68
+	// Token: 0x06002CA8 RID: 11432 RVA: 0x0011BAF8 File Offset: 0x00119CF8
 	public static string TryLocalizeButtonName(string _buttonName)
 	{
 		string text = "inpButton" + _buttonName.Replace(" ", "");
@@ -304,7 +304,7 @@ public static class InControlExtensions
 		return _buttonName;
 	}
 
-	// Token: 0x06002C98 RID: 11416 RVA: 0x0011B9A8 File Offset: 0x00119BA8
+	// Token: 0x06002CA9 RID: 11433 RVA: 0x0011BB38 File Offset: 0x00119D38
 	public static void UnbindBindingsOfType(this PlayerAction _action, bool _controller)
 	{
 		foreach (BindingSource bindingSource in _action.Bindings)
@@ -316,7 +316,7 @@ public static class InControlExtensions
 		}
 	}
 
-	// Token: 0x06002C99 RID: 11417 RVA: 0x0011BA04 File Offset: 0x00119C04
+	// Token: 0x06002CAA RID: 11434 RVA: 0x0011BB94 File Offset: 0x00119D94
 	public static void UnbindBindingsOfType(this PlayerAction _action, BindingSourceType _bindingType)
 	{
 		foreach (BindingSource bindingSource in _action.Bindings)
@@ -328,7 +328,7 @@ public static class InControlExtensions
 		}
 	}
 
-	// Token: 0x06002C9A RID: 11418 RVA: 0x0011BA5C File Offset: 0x00119C5C
+	// Token: 0x06002CAB RID: 11435 RVA: 0x0011BBEC File Offset: 0x00119DEC
 	public static PlayerAction BindingUsed(this PlayerActionSet _actionSet, BindingSource _binding)
 	{
 		if (_binding == null)
@@ -346,7 +346,7 @@ public static class InControlExtensions
 		return null;
 	}
 
-	// Token: 0x06002C9B RID: 11419 RVA: 0x0011BAB0 File Offset: 0x00119CB0
+	// Token: 0x06002CAC RID: 11436 RVA: 0x0011BC40 File Offset: 0x00119E40
 	public static BindingSource GetBindingOfType(this PlayerAction _action, bool _forController = false)
 	{
 		if (_action == null)
@@ -364,7 +364,7 @@ public static class InControlExtensions
 		return null;
 	}
 
-	// Token: 0x06002C9C RID: 11420 RVA: 0x0011BB1C File Offset: 0x00119D1C
+	// Token: 0x06002CAD RID: 11437 RVA: 0x0011BCAC File Offset: 0x00119EAC
 	public static string GetNameForControlType(this InputDeviceProfile _profile, InputControlType _controlType)
 	{
 		foreach (InputControlMapping inputControlMapping in _profile.AnalogMappings)
@@ -384,7 +384,7 @@ public static class InControlExtensions
 		return null;
 	}
 
-	// Token: 0x06002C9D RID: 11421 RVA: 0x0011BB88 File Offset: 0x00119D88
+	// Token: 0x06002CAE RID: 11438 RVA: 0x0011BD18 File Offset: 0x00119F18
 	public static void GetBoundAction(this InputControlType _controlType, PlayerActionSet[] _actionSets, IList<PlayerAction> _result)
 	{
 		_result.Clear();
@@ -407,7 +407,7 @@ public static class InControlExtensions
 		}
 	}
 
-	// Token: 0x04002269 RID: 8809
+	// Token: 0x0400226E RID: 8814
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly StringBuilder bindingToString = new StringBuilder();
 }

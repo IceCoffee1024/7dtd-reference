@@ -5,7 +5,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockBatteryBank : BlockPowerSource
 {
-	// Token: 0x060008EF RID: 2287 RVA: 0x0003E993 File Offset: 0x0003CB93
+	// Token: 0x060008F4 RID: 2292 RVA: 0x0003E92B File Offset: 0x0003CB2B
 	public override TileEntityPowerSource CreateTileEntity(Chunk chunk)
 	{
 		if (this.slotItem == null)
@@ -19,7 +19,7 @@ public class BlockBatteryBank : BlockPowerSource
 		};
 	}
 
-	// Token: 0x060008F0 RID: 2288 RVA: 0x0003E9C8 File Offset: 0x0003CBC8
+	// Token: 0x060008F5 RID: 2293 RVA: 0x0003E960 File Offset: 0x0003CB60
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string GetPowerSourceIcon()
 	{

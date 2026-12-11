@@ -1,23 +1,23 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x020013E8 RID: 5096
+// Token: 0x020013ED RID: 5101
 public class CachedStringFormatter<T1, T2, T3, T4, T5>
 {
-	// Token: 0x06009FEA RID: 40938 RVA: 0x003C5B90 File Offset: 0x003C3D90
+	// Token: 0x0600A023 RID: 40995 RVA: 0x003C80E0 File Offset: 0x003C62E0
 	public CachedStringFormatter(global::Func<T1, T2, T3, T4, T5, string> _formatterFunc)
 	{
 		this.formatter = _formatterFunc;
 	}
 
-	// Token: 0x06009FEB RID: 40939 RVA: 0x003C5BE4 File Offset: 0x003C3DE4
+	// Token: 0x0600A024 RID: 40996 RVA: 0x003C8134 File Offset: 0x003C6334
 	public string Format(T1 _v1, T2 _v2, T3 _v3, T4 _v4, T5 _v5)
 	{
 		bool flag;
 		return this.Format(_v1, _v2, _v3, _v4, _v5, out flag);
 	}
 
-	// Token: 0x06009FEC RID: 40940 RVA: 0x003C5C00 File Offset: 0x003C3E00
+	// Token: 0x0600A025 RID: 40997 RVA: 0x003C8150 File Offset: 0x003C6350
 	public string Format(T1 _v1, T2 _v2, T3 _v3, T4 _v4, T5 _v5, out bool _valueChanged)
 	{
 		_valueChanged = this.cachedResult == null;
@@ -53,51 +53,51 @@ public class CachedStringFormatter<T1, T2, T3, T4, T5>
 		return this.cachedResult;
 	}
 
-	// Token: 0x04007924 RID: 31012
+	// Token: 0x04007948 RID: 31048
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly global::Func<T1, T2, T3, T4, T5, string> formatter;
 
-	// Token: 0x04007925 RID: 31013
+	// Token: 0x04007949 RID: 31049
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string cachedResult;
 
-	// Token: 0x04007926 RID: 31014
+	// Token: 0x0400794A RID: 31050
 	[PublicizedFrom(EAccessModifier.Private)]
 	public T1 oldValue1;
 
-	// Token: 0x04007927 RID: 31015
+	// Token: 0x0400794B RID: 31051
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public IEqualityComparer<T1> comparer1 = EqualityComparer<T1>.Default;
 
-	// Token: 0x04007928 RID: 31016
+	// Token: 0x0400794C RID: 31052
 	[PublicizedFrom(EAccessModifier.Private)]
 	public T2 oldValue2;
 
-	// Token: 0x04007929 RID: 31017
+	// Token: 0x0400794D RID: 31053
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public IEqualityComparer<T2> comparer2 = EqualityComparer<T2>.Default;
 
-	// Token: 0x0400792A RID: 31018
+	// Token: 0x0400794E RID: 31054
 	[PublicizedFrom(EAccessModifier.Private)]
 	public T3 oldValue3;
 
-	// Token: 0x0400792B RID: 31019
+	// Token: 0x0400794F RID: 31055
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public IEqualityComparer<T3> comparer3 = EqualityComparer<T3>.Default;
 
-	// Token: 0x0400792C RID: 31020
+	// Token: 0x04007950 RID: 31056
 	[PublicizedFrom(EAccessModifier.Private)]
 	public T4 oldValue4;
 
-	// Token: 0x0400792D RID: 31021
+	// Token: 0x04007951 RID: 31057
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public IEqualityComparer<T4> comparer4 = EqualityComparer<T4>.Default;
 
-	// Token: 0x0400792E RID: 31022
+	// Token: 0x04007952 RID: 31058
 	[PublicizedFrom(EAccessModifier.Private)]
 	public T5 oldValue5;
 
-	// Token: 0x0400792F RID: 31023
+	// Token: 0x04007953 RID: 31059
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public IEqualityComparer<T5> comparer5 = EqualityComparer<T5>.Default;
 }

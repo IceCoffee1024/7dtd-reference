@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x020013A3 RID: 5027
+// Token: 0x020013A8 RID: 5032
 public class SpeedTreeLODController : MonoBehaviour
 {
-	// Token: 0x06009DFC RID: 40444 RVA: 0x003BBA78 File Offset: 0x003B9C78
+	// Token: 0x06009E35 RID: 40501 RVA: 0x003BDFD4 File Offset: 0x003BC1D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Awake()
 	{
@@ -21,7 +21,7 @@ public class SpeedTreeLODController : MonoBehaviour
 		SpeedTreeLODController.tempTrees.Clear();
 	}
 
-	// Token: 0x06009DFD RID: 40445 RVA: 0x003BBB04 File Offset: 0x003B9D04
+	// Token: 0x06009E36 RID: 40502 RVA: 0x003BE060 File Offset: 0x003BC260
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
@@ -46,7 +46,7 @@ public class SpeedTreeLODController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0400778C RID: 30604
+	// Token: 0x040077B0 RID: 30640
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static List<Tree> tempTrees = new List<Tree>();

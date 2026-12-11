@@ -3,32 +3,32 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000270 RID: 624
+// Token: 0x0200026F RID: 623
 [Preserve]
 public class ConsoleCmdPrintChunkExpiryInfo : ConsoleCmdAbstract
 {
-	// Token: 0x06001260 RID: 4704 RVA: 0x00073810 File Offset: 0x00071A10
+	// Token: 0x0600126B RID: 4715 RVA: 0x000738D8 File Offset: 0x00071AD8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "expiryinfo" };
 	}
 
-	// Token: 0x06001261 RID: 4705 RVA: 0x00073820 File Offset: 0x00071A20
+	// Token: 0x0600126C RID: 4716 RVA: 0x000738E8 File Offset: 0x00071AE8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Prints location and expiry day/time for the next [x] chunks set to expire.";
 	}
 
-	// Token: 0x06001262 RID: 4706 RVA: 0x00073827 File Offset: 0x00071A27
+	// Token: 0x0600126D RID: 4717 RVA: 0x000738EF File Offset: 0x00071AEF
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "expiryinfo [x]\n" + this.GetDescription();
 	}
 
-	// Token: 0x06001263 RID: 4707 RVA: 0x0007383C File Offset: 0x00071A3C
+	// Token: 0x0600126E RID: 4718 RVA: 0x00073904 File Offset: 0x00071B04
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		ChunkProviderGenerateWorld chunkProviderGenerateWorld = GameManager.Instance.World.ChunkCache.ChunkProvider as ChunkProviderGenerateWorld;

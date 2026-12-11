@@ -5,10 +5,10 @@ using System.Linq;
 using Noemax.GZip;
 using UnityEngine;
 
-// Token: 0x020003B5 RID: 949
+// Token: 0x020003B4 RID: 948
 public static class DynamicMeshVoxel
 {
-	// Token: 0x06001C50 RID: 7248 RVA: 0x000A80D8 File Offset: 0x000A62D8
+	// Token: 0x06001C5A RID: 7258 RVA: 0x000A81EC File Offset: 0x000A63EC
 	public static void QefToFile(string path, string folderOut, string filename)
 	{
 		string[] array = SdFile.ReadAllLines(path);
@@ -48,13 +48,13 @@ public static class DynamicMeshVoxel
 		SdFile.WriteAllText(folderOut + filename + ".7base", text3);
 	}
 
-	// Token: 0x06001C51 RID: 7249 RVA: 0x000A823C File Offset: 0x000A643C
+	// Token: 0x06001C5B RID: 7259 RVA: 0x000A8350 File Offset: 0x000A6550
 	public static string ToDebugLocation(this Vector3i pos)
 	{
 		return string.Format("{0},{1}", pos.x, pos.z);
 	}
 
-	// Token: 0x06001C52 RID: 7250 RVA: 0x000A8260 File Offset: 0x000A6460
+	// Token: 0x06001C5C RID: 7260 RVA: 0x000A8374 File Offset: 0x000A6574
 	public static int GetByteLength(this VoxelMesh m)
 	{
 		if (m.Vertices.Count == 0)
@@ -72,7 +72,7 @@ public static class DynamicMeshVoxel
 		return num3;
 	}
 
-	// Token: 0x06001C53 RID: 7251 RVA: 0x000A8338 File Offset: 0x000A6538
+	// Token: 0x06001C5D RID: 7261 RVA: 0x000A844C File Offset: 0x000A664C
 	public static int GetByteLength(this VoxelMeshTerrain m)
 	{
 		if (m.Vertices.Count == 0)
@@ -94,7 +94,7 @@ public static class DynamicMeshVoxel
 		return num2 + num3 * 4 + m.ColorVertices.Count * 16;
 	}
 
-	// Token: 0x06001C54 RID: 7252 RVA: 0x000A83F4 File Offset: 0x000A65F4
+	// Token: 0x06001C5E RID: 7262 RVA: 0x000A8508 File Offset: 0x000A6708
 	public static Transform FindRecursive(this Transform t, string name)
 	{
 		Queue<Transform> queue = new Queue<Transform>();
@@ -115,7 +115,7 @@ public static class DynamicMeshVoxel
 		return null;
 	}
 
-	// Token: 0x06001C55 RID: 7253 RVA: 0x000A847C File Offset: 0x000A667C
+	// Token: 0x06001C5F RID: 7263 RVA: 0x000A8590 File Offset: 0x000A6790
 	public static Transform FindParent(this Transform t, string name)
 	{
 		Queue<Transform> queue = new Queue<Transform>();

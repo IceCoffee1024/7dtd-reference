@@ -3,11 +3,11 @@ using System.Globalization;
 using System.Xml.Linq;
 using UnityEngine.Scripting;
 
-// Token: 0x020006EF RID: 1775
+// Token: 0x020006EE RID: 1774
 [Preserve]
 public class MinEventActionGiveSkillExp : MinEventActionTargetedBase
 {
-	// Token: 0x060036B6 RID: 14006 RVA: 0x00168F44 File Offset: 0x00167144
+	// Token: 0x060036CE RID: 14030 RVA: 0x001694E8 File Offset: 0x001676E8
 	public override void Execute(MinEventParams _params)
 	{
 		if (this.targets == null)
@@ -31,13 +31,13 @@ public class MinEventActionGiveSkillExp : MinEventActionTargetedBase
 		}
 	}
 
-	// Token: 0x060036B7 RID: 14007 RVA: 0x0016908E File Offset: 0x0016728E
+	// Token: 0x060036CF RID: 14031 RVA: 0x00169632 File Offset: 0x00167832
 	public override bool CanExecute(MinEventTypes _eventType, MinEventParams _params)
 	{
 		return base.CanExecute(_eventType, _params) && this.skill != null && (this.exp != -1 || this.level_percent != -1f);
 	}
 
-	// Token: 0x060036B8 RID: 14008 RVA: 0x001690C0 File Offset: 0x001672C0
+	// Token: 0x060036D0 RID: 14032 RVA: 0x00169664 File Offset: 0x00167864
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -66,15 +66,15 @@ public class MinEventActionGiveSkillExp : MinEventActionTargetedBase
 		return flag;
 	}
 
-	// Token: 0x04002C03 RID: 11267
+	// Token: 0x04002C0E RID: 11278
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string skill;
 
-	// Token: 0x04002C04 RID: 11268
+	// Token: 0x04002C0F RID: 11279
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int exp = -1;
 
-	// Token: 0x04002C05 RID: 11269
+	// Token: 0x04002C10 RID: 11280
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float level_percent = -1f;
 }

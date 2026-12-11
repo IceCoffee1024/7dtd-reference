@@ -6,11 +6,11 @@ using Webserver.Permissions;
 
 namespace Webserver.WebAPI.APIs.WorldState
 {
-	// Token: 0x02001B35 RID: 6965
+	// Token: 0x02001B47 RID: 6983
 	[Preserve]
 	public class Player : AbsRestApi
 	{
-		// Token: 0x0600D154 RID: 53588 RVA: 0x004BD32C File Offset: 0x004BB52C
+		// Token: 0x0600D1C4 RID: 53700 RVA: 0x004C068C File Offset: 0x004BE88C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void HandleRestGet(RequestContext _context)
 		{
@@ -49,7 +49,7 @@ namespace Webserver.WebAPI.APIs.WorldState
 			AbsRestApi.SendEnvelopedResult(_context, ref jsonWriter, HttpStatusCode.OK, null, null, null);
 		}
 
-		// Token: 0x0600D155 RID: 53589 RVA: 0x004BD448 File Offset: 0x004BB648
+		// Token: 0x0600D1C5 RID: 53701 RVA: 0x004C07A8 File Offset: 0x004BE9A8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void writePlayerJson(ref JsonWriter _writer, ref int _written, PlatformUserIdentifierAbs _nativeUserId, bool _allowViewAll, PlatformUserIdentifierAbs _requesterNativeUserId)
 		{
@@ -166,107 +166,107 @@ namespace Webserver.WebAPI.APIs.WorldState
 			_writer.WriteEndObject();
 		}
 
-		// Token: 0x0600D156 RID: 53590 RVA: 0x004BCF21 File Offset: 0x004BB121
+		// Token: 0x0600D1C6 RID: 53702 RVA: 0x004C0281 File Offset: 0x004BE481
 		public override int DefaultPermissionLevel()
 		{
 			return 2000;
 		}
 
-		// Token: 0x0600D157 RID: 53591 RVA: 0x004B75A4 File Offset: 0x004B57A4
+		// Token: 0x0600D1C7 RID: 53703 RVA: 0x004BA8DC File Offset: 0x004B8ADC
 		public Player()
 			: base(null)
 		{
 		}
 
-		// Token: 0x04009EA2 RID: 40610
+		// Token: 0x04009F0D RID: 40717
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonPlayersKey = JsonWriter.GetEncodedPropertyNameWithBeginObject("players");
 
-		// Token: 0x04009EA3 RID: 40611
+		// Token: 0x04009F0E RID: 40718
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonEntityIdKey = JsonWriter.GetEncodedPropertyNameWithBeginObject("entityId");
 
-		// Token: 0x04009EA4 RID: 40612
+		// Token: 0x04009F0F RID: 40719
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonNameKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("name");
 
-		// Token: 0x04009EA5 RID: 40613
+		// Token: 0x04009F10 RID: 40720
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonPlatformIdKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("platformId");
 
-		// Token: 0x04009EA6 RID: 40614
+		// Token: 0x04009F11 RID: 40721
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonCrossplatformIdKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("crossplatformId");
 
-		// Token: 0x04009EA7 RID: 40615
+		// Token: 0x04009F12 RID: 40722
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonTotalPlayTimeKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("totalPlayTimeSeconds");
 
-		// Token: 0x04009EA8 RID: 40616
+		// Token: 0x04009F13 RID: 40723
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonLastOnlineKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("lastOnline");
 
-		// Token: 0x04009EA9 RID: 40617
+		// Token: 0x04009F14 RID: 40724
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonOnlineKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("online");
 
-		// Token: 0x04009EAA RID: 40618
+		// Token: 0x04009F15 RID: 40725
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonIpKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("ip");
 
-		// Token: 0x04009EAB RID: 40619
+		// Token: 0x04009F16 RID: 40726
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonPingKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("ping");
 
-		// Token: 0x04009EAC RID: 40620
+		// Token: 0x04009F17 RID: 40727
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonPositionKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("position");
 
-		// Token: 0x04009EAD RID: 40621
+		// Token: 0x04009F18 RID: 40728
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonLevelKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("level");
 
-		// Token: 0x04009EAE RID: 40622
+		// Token: 0x04009F19 RID: 40729
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonHealthKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("health");
 
-		// Token: 0x04009EAF RID: 40623
+		// Token: 0x04009F1A RID: 40730
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonStaminaKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("stamina");
 
-		// Token: 0x04009EB0 RID: 40624
+		// Token: 0x04009F1B RID: 40731
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonScoreKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("score");
 
-		// Token: 0x04009EB1 RID: 40625
+		// Token: 0x04009F1C RID: 40732
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonDeathsKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("deaths");
 
-		// Token: 0x04009EB2 RID: 40626
+		// Token: 0x04009F1D RID: 40733
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKillsKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("kills");
 
-		// Token: 0x04009EB3 RID: 40627
+		// Token: 0x04009F1E RID: 40734
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKillsZombiesKey = JsonWriter.GetEncodedPropertyNameWithBeginObject("zombies");
 
-		// Token: 0x04009EB4 RID: 40628
+		// Token: 0x04009F1F RID: 40735
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKillsPlayersKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("players");
 
-		// Token: 0x04009EB5 RID: 40629
+		// Token: 0x04009F20 RID: 40736
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonBannedKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("banned");
 
-		// Token: 0x04009EB6 RID: 40630
+		// Token: 0x04009F21 RID: 40737
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonBanActiveKey = JsonWriter.GetEncodedPropertyNameWithBeginObject("banActive");
 
-		// Token: 0x04009EB7 RID: 40631
+		// Token: 0x04009F22 RID: 40738
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonBanReasonKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("reason");
 
-		// Token: 0x04009EB8 RID: 40632
+		// Token: 0x04009F23 RID: 40739
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonBanUntilKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("until");
 	}

@@ -5,13 +5,13 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200102E RID: 4142
+// Token: 0x02001030 RID: 4144
 [Preserve]
 public class XUiC_RecipeStack : XUiController
 {
-	// Token: 0x17000F51 RID: 3921
-	// (get) Token: 0x06008242 RID: 33346 RVA: 0x003198A8 File Offset: 0x00317AA8
-	// (set) Token: 0x06008243 RID: 33347 RVA: 0x003198B0 File Offset: 0x00317AB0
+	// Token: 0x17000F54 RID: 3924
+	// (get) Token: 0x06008268 RID: 33384 RVA: 0x0031B12C File Offset: 0x0031932C
+	// (set) Token: 0x06008269 RID: 33385 RVA: 0x0031B134 File Offset: 0x00319334
 	public int OutputQuality
 	{
 		get
@@ -24,9 +24,9 @@ public class XUiC_RecipeStack : XUiController
 		}
 	}
 
-	// Token: 0x17000F52 RID: 3922
-	// (get) Token: 0x06008244 RID: 33348 RVA: 0x003198B9 File Offset: 0x00317AB9
-	// (set) Token: 0x06008245 RID: 33349 RVA: 0x003198C1 File Offset: 0x00317AC1
+	// Token: 0x17000F55 RID: 3925
+	// (get) Token: 0x0600826A RID: 33386 RVA: 0x0031B13D File Offset: 0x0031933D
+	// (set) Token: 0x0600826B RID: 33387 RVA: 0x0031B145 File Offset: 0x00319345
 	public int StartingEntityId
 	{
 		get
@@ -39,9 +39,9 @@ public class XUiC_RecipeStack : XUiController
 		}
 	}
 
-	// Token: 0x17000F53 RID: 3923
-	// (get) Token: 0x06008246 RID: 33350 RVA: 0x003198CA File Offset: 0x00317ACA
-	// (set) Token: 0x06008247 RID: 33351 RVA: 0x003198D2 File Offset: 0x00317AD2
+	// Token: 0x17000F56 RID: 3926
+	// (get) Token: 0x0600826C RID: 33388 RVA: 0x0031B14E File Offset: 0x0031934E
+	// (set) Token: 0x0600826D RID: 33389 RVA: 0x0031B156 File Offset: 0x00319356
 	public ItemValue OriginalItem
 	{
 		get
@@ -54,9 +54,9 @@ public class XUiC_RecipeStack : XUiController
 		}
 	}
 
-	// Token: 0x17000F54 RID: 3924
-	// (get) Token: 0x06008248 RID: 33352 RVA: 0x003198DB File Offset: 0x00317ADB
-	// (set) Token: 0x06008249 RID: 33353 RVA: 0x003198E3 File Offset: 0x00317AE3
+	// Token: 0x17000F57 RID: 3927
+	// (get) Token: 0x0600826E RID: 33390 RVA: 0x0031B15F File Offset: 0x0031935F
+	// (set) Token: 0x0600826F RID: 33391 RVA: 0x0031B167 File Offset: 0x00319367
 	public int AmountToRepair
 	{
 		get
@@ -69,9 +69,9 @@ public class XUiC_RecipeStack : XUiController
 		}
 	}
 
-	// Token: 0x17000F55 RID: 3925
-	// (get) Token: 0x0600824A RID: 33354 RVA: 0x003198EC File Offset: 0x00317AEC
-	// (set) Token: 0x0600824B RID: 33355 RVA: 0x003198F4 File Offset: 0x00317AF4
+	// Token: 0x17000F58 RID: 3928
+	// (get) Token: 0x06008270 RID: 33392 RVA: 0x0031B170 File Offset: 0x00319370
+	// (set) Token: 0x06008271 RID: 33393 RVA: 0x0031B178 File Offset: 0x00319378
 	public bool IsCrafting
 	{
 		get
@@ -84,9 +84,9 @@ public class XUiC_RecipeStack : XUiController
 		}
 	}
 
-	// Token: 0x17000F56 RID: 3926
-	// (get) Token: 0x0600824C RID: 33356 RVA: 0x003198FD File Offset: 0x00317AFD
-	// (set) Token: 0x0600824D RID: 33357 RVA: 0x00319922 File Offset: 0x00317B22
+	// Token: 0x17000F59 RID: 3929
+	// (get) Token: 0x06008272 RID: 33394 RVA: 0x0031B181 File Offset: 0x00319381
+	// (set) Token: 0x06008273 RID: 33395 RVA: 0x0031B1A6 File Offset: 0x003193A6
 	public string LockIconSprite
 	{
 		get
@@ -106,7 +106,7 @@ public class XUiC_RecipeStack : XUiController
 		}
 	}
 
-	// Token: 0x0600824E RID: 33358 RVA: 0x00319944 File Offset: 0x00317B44
+	// Token: 0x06008274 RID: 33396 RVA: 0x0031B1C8 File Offset: 0x003193C8
 	public void CopyTo(XUiC_RecipeStack _recipeStack)
 	{
 		_recipeStack.recipe = this.recipe;
@@ -123,7 +123,7 @@ public class XUiC_RecipeStack : XUiController
 		_recipeStack.oneItemCraftTime = this.oneItemCraftTime;
 	}
 
-	// Token: 0x0600824F RID: 33359 RVA: 0x003199E4 File Offset: 0x00317BE4
+	// Token: 0x06008275 RID: 33397 RVA: 0x0031B268 File Offset: 0x00319468
 	public override void Init()
 	{
 		base.Init();
@@ -142,20 +142,20 @@ public class XUiC_RecipeStack : XUiController
 		this.inventoryFullDropping = Localization.Get("xuiInventoryFullDropping", false, null);
 	}
 
-	// Token: 0x06008250 RID: 33360 RVA: 0x00319AB6 File Offset: 0x00317CB6
+	// Token: 0x06008276 RID: 33398 RVA: 0x0031B33A File Offset: 0x0031953A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleOnHover(XUiController _sender, bool _isOver)
 	{
 		this.isOver = _isOver;
 	}
 
-	// Token: 0x06008251 RID: 33361 RVA: 0x00319ABF File Offset: 0x00317CBF
+	// Token: 0x06008277 RID: 33399 RVA: 0x0031B343 File Offset: 0x00319543
 	public void ForceCancel()
 	{
 		this.HandleOnPress(null, -1);
 	}
 
-	// Token: 0x06008252 RID: 33362 RVA: 0x00319ACC File Offset: 0x00317CCC
+	// Token: 0x06008278 RID: 33400 RVA: 0x0031B350 File Offset: 0x00319550
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleOnPress(XUiController _sender, int _mouseButton)
 	{
@@ -243,7 +243,7 @@ public class XUiC_RecipeStack : XUiController
 		this.windowGroup.Controller.SetAllChildrenDirty();
 	}
 
-	// Token: 0x06008253 RID: 33363 RVA: 0x00319DEC File Offset: 0x00317FEC
+	// Token: 0x06008279 RID: 33401 RVA: 0x0031B670 File Offset: 0x00319870
 	public override void Update(float _dt)
 	{
 		if (this.isInventoryFull)
@@ -403,7 +403,7 @@ public class XUiC_RecipeStack : XUiController
 		base.Update(_dt);
 	}
 
-	// Token: 0x06008254 RID: 33364 RVA: 0x0031A204 File Offset: 0x00318404
+	// Token: 0x0600827A RID: 33402 RVA: 0x0031BA88 File Offset: 0x00319C88
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool outputStack()
 	{
@@ -556,6 +556,14 @@ public class XUiC_RecipeStack : XUiController
 				return false;
 			}
 			ItemStack itemStack2 = new ItemStack(this.outputItemValue, this.recipe.count);
+			if (this.originalItem != null && !this.originalItem.IsEmpty() && !this.recipe.IsScrap)
+			{
+				XUiM_PlayerInventory playerInventory = this.xui.PlayerInventory;
+				if (((playerInventory != null) ? playerInventory.Toolbelt : null) != null)
+				{
+					this.xui.PlayerInventory.Toolbelt.SuppressToolBeltUsageLog = true;
+				}
+			}
 			if (!this.xui.PlayerInventory.AddItemNoPartial(itemStack2, false))
 			{
 				if (itemStack2.count != this.recipe.count)
@@ -601,6 +609,14 @@ public class XUiC_RecipeStack : XUiController
 				{
 					Manager.PlayInsidePlayerHead("craft_complete_item", -1, 0f, false, false);
 				}
+				if (this.originalItem != null && !this.originalItem.IsEmpty() && !this.recipe.IsScrap)
+				{
+					XUiM_PlayerInventory playerInventory2 = this.xui.PlayerInventory;
+					if (((playerInventory2 != null) ? playerInventory2.Toolbelt : null) != null)
+					{
+						this.xui.PlayerInventory.Toolbelt.SuppressToolBeltUsageLog = false;
+					}
+				}
 			}
 		}
 		if (!this.isInventoryFull)
@@ -610,7 +626,7 @@ public class XUiC_RecipeStack : XUiController
 		return true;
 	}
 
-	// Token: 0x06008255 RID: 33365 RVA: 0x0031A86C File Offset: 0x00318A6C
+	// Token: 0x0600827B RID: 33403 RVA: 0x0031C194 File Offset: 0x0031A394
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool AddItemToInventory()
 	{
@@ -648,7 +664,7 @@ public class XUiC_RecipeStack : XUiController
 		return true;
 	}
 
-	// Token: 0x06008256 RID: 33366 RVA: 0x0031A950 File Offset: 0x00318B50
+	// Token: 0x0600827C RID: 33404 RVA: 0x0031C278 File Offset: 0x0031A478
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void giveExp(ItemValue _iv, ItemClass _ic)
 	{
@@ -660,49 +676,49 @@ public class XUiC_RecipeStack : XUiController
 		XUiC_RecipeStack.itemCraftedAchievementUpdate();
 	}
 
-	// Token: 0x06008257 RID: 33367 RVA: 0x0031AA1A File Offset: 0x00318C1A
+	// Token: 0x0600827D RID: 33405 RVA: 0x0031C342 File Offset: 0x0031A542
 	public bool HasRecipe()
 	{
 		return this.recipe != null;
 	}
 
-	// Token: 0x06008258 RID: 33368 RVA: 0x0031AA25 File Offset: 0x00318C25
+	// Token: 0x0600827E RID: 33406 RVA: 0x0031C34D File Offset: 0x0031A54D
 	public Recipe GetRecipe()
 	{
 		return this.recipe;
 	}
 
-	// Token: 0x06008259 RID: 33369 RVA: 0x0031AA2D File Offset: 0x00318C2D
+	// Token: 0x0600827F RID: 33407 RVA: 0x0031C355 File Offset: 0x0031A555
 	public void ClearRecipe()
 	{
 		this.SetRecipe(null, 0, 0f, true, -1, -1, -1f);
 	}
 
-	// Token: 0x0600825A RID: 33370 RVA: 0x0031AA45 File Offset: 0x00318C45
+	// Token: 0x06008280 RID: 33408 RVA: 0x0031C36D File Offset: 0x0031A56D
 	public int GetRecipeCount()
 	{
 		return this.recipeCount;
 	}
 
-	// Token: 0x0600825B RID: 33371 RVA: 0x0031AA4D File Offset: 0x00318C4D
+	// Token: 0x06008281 RID: 33409 RVA: 0x0031C375 File Offset: 0x0031A575
 	public float GetRecipeCraftingTimeLeft()
 	{
 		return this.craftingTimeLeft;
 	}
 
-	// Token: 0x0600825C RID: 33372 RVA: 0x0031AA55 File Offset: 0x00318C55
+	// Token: 0x06008282 RID: 33410 RVA: 0x0031C37D File Offset: 0x0031A57D
 	public float GetTotalRecipeCraftingTimeLeft()
 	{
 		return this.totalCraftTimeLeft;
 	}
 
-	// Token: 0x0600825D RID: 33373 RVA: 0x0031AA5D File Offset: 0x00318C5D
+	// Token: 0x06008283 RID: 33411 RVA: 0x0031C385 File Offset: 0x0031A585
 	public float GetOneItemCraftTime()
 	{
 		return this.oneItemCraftTime;
 	}
 
-	// Token: 0x0600825E RID: 33374 RVA: 0x0031AA68 File Offset: 0x00318C68
+	// Token: 0x06008284 RID: 33412 RVA: 0x0031C390 File Offset: 0x0031A590
 	public bool SetRepairRecipe(float _repairTimeLeft, ItemValue _itemToRepair, int _amountToRepair)
 	{
 		if (this.isCrafting || (this.originalItem != null && this.originalItem.type != 0))
@@ -741,7 +757,7 @@ public class XUiC_RecipeStack : XUiController
 		return true;
 	}
 
-	// Token: 0x0600825F RID: 33375 RVA: 0x0031ABF8 File Offset: 0x00318DF8
+	// Token: 0x06008285 RID: 33413 RVA: 0x0031C520 File Offset: 0x0031A720
 	public bool SetRecipe(Recipe _recipe, int _count = 1, float craftTime = -1f, bool recipeModification = false, int startingEntityId = -1, int _outputQuality = -1, float _oneItemCraftTime = -1f)
 	{
 		if ((this.isCrafting || (this.recipe != null && _recipe != null)) && !recipeModification)
@@ -792,7 +808,7 @@ public class XUiC_RecipeStack : XUiController
 		return true;
 	}
 
-	// Token: 0x06008260 RID: 33376 RVA: 0x0031AD58 File Offset: 0x00318F58
+	// Token: 0x06008286 RID: 33414 RVA: 0x0031C680 File Offset: 0x0031A880
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ClearDisplayFromLastRecipe()
 	{
@@ -813,7 +829,7 @@ public class XUiC_RecipeStack : XUiController
 		}
 	}
 
-	// Token: 0x06008261 RID: 33377 RVA: 0x0031AE1C File Offset: 0x0031901C
+	// Token: 0x06008287 RID: 33415 RVA: 0x0031C744 File Offset: 0x0031A944
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateRecipeData()
 	{
@@ -891,7 +907,7 @@ public class XUiC_RecipeStack : XUiController
 		}
 	}
 
-	// Token: 0x06008262 RID: 33378 RVA: 0x0031B0CC File Offset: 0x003192CC
+	// Token: 0x06008288 RID: 33416 RVA: 0x0031C9F4 File Offset: 0x0031ABF4
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -905,34 +921,34 @@ public class XUiC_RecipeStack : XUiController
 		this.playSound = true;
 	}
 
-	// Token: 0x06008263 RID: 33379 RVA: 0x0031B143 File Offset: 0x00319343
+	// Token: 0x06008289 RID: 33417 RVA: 0x0031CA6B File Offset: 0x0031AC6B
 	public override void OnClose()
 	{
 		base.OnClose();
 		this.playSound = false;
 	}
 
-	// Token: 0x06008264 RID: 33380 RVA: 0x0031B154 File Offset: 0x00319354
+	// Token: 0x0600828A RID: 33418 RVA: 0x0031CA7C File Offset: 0x0031AC7C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string craftingTimeToString(float time)
 	{
 		return string.Format("{0}:{1}", ((int)(time / 60f)).ToString("0").PadLeft(2, '0'), ((int)(time % 60f)).ToString("0").PadLeft(2, '0'));
 	}
 
-	// Token: 0x06008265 RID: 33381 RVA: 0x0031B1A5 File Offset: 0x003193A5
+	// Token: 0x0600828B RID: 33419 RVA: 0x0031CACD File Offset: 0x0031ACCD
 	public override void Cleanup()
 	{
 		base.Cleanup();
 		this.stopAchievementUpdateCoroutine();
 	}
 
-	// Token: 0x06008266 RID: 33382 RVA: 0x0031B1B3 File Offset: 0x003193B3
+	// Token: 0x0600828C RID: 33420 RVA: 0x0031CADB File Offset: 0x0031ACDB
 	public static void HandleCraftXPGained()
 	{
 		XUiC_RecipeStack.itemCraftedAchievementUpdate();
 	}
 
-	// Token: 0x06008267 RID: 33383 RVA: 0x0031B1BA File Offset: 0x003193BA
+	// Token: 0x0600828D RID: 33421 RVA: 0x0031CAE2 File Offset: 0x0031ACE2
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void itemCraftedAchievementUpdate()
 	{
@@ -941,7 +957,7 @@ public class XUiC_RecipeStack : XUiController
 		XUiC_RecipeStack.startAchievementUpdateCoroutine();
 	}
 
-	// Token: 0x06008268 RID: 33384 RVA: 0x0031B1D7 File Offset: 0x003193D7
+	// Token: 0x0600828E RID: 33422 RVA: 0x0031CAFF File Offset: 0x0031ACFF
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void startAchievementUpdateCoroutine()
 	{
@@ -951,7 +967,7 @@ public class XUiC_RecipeStack : XUiController
 		}
 	}
 
-	// Token: 0x06008269 RID: 33385 RVA: 0x0031B1EF File Offset: 0x003193EF
+	// Token: 0x0600828F RID: 33423 RVA: 0x0031CB17 File Offset: 0x0031AD17
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void stopAchievementUpdateCoroutine()
 	{
@@ -963,7 +979,7 @@ public class XUiC_RecipeStack : XUiController
 		}
 	}
 
-	// Token: 0x0600826A RID: 33386 RVA: 0x0031B20D File Offset: 0x0031940D
+	// Token: 0x06008290 RID: 33424 RVA: 0x0031CB35 File Offset: 0x0031AD35
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator sendCraftedItemsForAchievementsCo()
 	{
@@ -979,7 +995,7 @@ public class XUiC_RecipeStack : XUiController
 		yield break;
 	}
 
-	// Token: 0x0600826B RID: 33387 RVA: 0x0031B218 File Offset: 0x00319418
+	// Token: 0x06008291 RID: 33425 RVA: 0x0031CB40 File Offset: 0x0031AD40
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void doSendCraftingStatsForAchievements()
 	{
@@ -998,114 +1014,114 @@ public class XUiC_RecipeStack : XUiController
 		}
 	}
 
-	// Token: 0x0400609B RID: 24731
+	// Token: 0x040060B0 RID: 24752
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Recipe recipe;
 
-	// Token: 0x0400609C RID: 24732
+	// Token: 0x040060B1 RID: 24753
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int recipeCount;
 
-	// Token: 0x0400609D RID: 24733
+	// Token: 0x040060B2 RID: 24754
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int recipeTier;
 
-	// Token: 0x0400609E RID: 24734
+	// Token: 0x040060B3 RID: 24755
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float craftingTimeLeft;
 
-	// Token: 0x0400609F RID: 24735
+	// Token: 0x040060B4 RID: 24756
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float totalCraftTimeLeft;
 
-	// Token: 0x040060A0 RID: 24736
+	// Token: 0x040060B5 RID: 24757
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float oneItemCraftTime = -1f;
 
-	// Token: 0x040060A1 RID: 24737
+	// Token: 0x040060B6 RID: 24758
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isCrafting;
 
-	// Token: 0x040060A2 RID: 24738
+	// Token: 0x040060B7 RID: 24759
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isInventoryFull;
 
-	// Token: 0x040060A3 RID: 24739
+	// Token: 0x040060B8 RID: 24760
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemValue originalItem;
 
-	// Token: 0x040060A4 RID: 24740
+	// Token: 0x040060B9 RID: 24761
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int amountToRepair;
 
-	// Token: 0x040060A5 RID: 24741
+	// Token: 0x040060BA RID: 24762
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int outputQuality;
 
-	// Token: 0x040060A6 RID: 24742
+	// Token: 0x040060BB RID: 24763
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int startingEntityId = -1;
 
-	// Token: 0x040060A7 RID: 24743
+	// Token: 0x040060BC RID: 24764
 	public XUiC_CraftingQueue Owner;
 
-	// Token: 0x040060A8 RID: 24744
+	// Token: 0x040060BD RID: 24765
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool playSound;
 
-	// Token: 0x040060A9 RID: 24745
+	// Token: 0x040060BE RID: 24766
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController timer;
 
-	// Token: 0x040060AA RID: 24746
+	// Token: 0x040060BF RID: 24767
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController count;
 
-	// Token: 0x040060AB RID: 24747
+	// Token: 0x040060C0 RID: 24768
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController itemIcon;
 
-	// Token: 0x040060AC RID: 24748
+	// Token: 0x040060C1 RID: 24769
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController lockIcon;
 
-	// Token: 0x040060AD RID: 24749
+	// Token: 0x040060C2 RID: 24770
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController overlay;
 
-	// Token: 0x040060AE RID: 24750
+	// Token: 0x040060C3 RID: 24771
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController background;
 
-	// Token: 0x040060AF RID: 24751
+	// Token: 0x040060C4 RID: 24772
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController cancel;
 
-	// Token: 0x040060B0 RID: 24752
+	// Token: 0x040060C5 RID: 24773
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string inventoryFullDropping;
 
-	// Token: 0x040060B1 RID: 24753
+	// Token: 0x040060C6 RID: 24774
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isOver;
 
-	// Token: 0x040060B2 RID: 24754
+	// Token: 0x040060C7 RID: 24775
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemValue outputItemValue;
 
-	// Token: 0x040060B3 RID: 24755
+	// Token: 0x040060C8 RID: 24776
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Coroutine sendCraftedItemsForAchievementsCoroutine;
 
-	// Token: 0x040060B4 RID: 24756
+	// Token: 0x040060C9 RID: 24777
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float lastItemCraftedTime;
 
-	// Token: 0x040060B5 RID: 24757
+	// Token: 0x040060CA RID: 24778
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int itemsCraftedSinceLastAchievementUpdate;
 
-	// Token: 0x040060B6 RID: 24758
+	// Token: 0x040060CB RID: 24779
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static WaitForSeconds sendCraftedItemsForAchievementsInterval;
 }

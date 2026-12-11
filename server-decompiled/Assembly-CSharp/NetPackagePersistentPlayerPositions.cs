@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x020008FD RID: 2301
+// Token: 0x020008FE RID: 2302
 [Preserve]
 public class NetPackagePersistentPlayerPositions : NetPackage
 {
-	// Token: 0x17000716 RID: 1814
-	// (get) Token: 0x060041FF RID: 16895 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x17000715 RID: 1813
+	// (get) Token: 0x0600421E RID: 16926 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -16,8 +16,8 @@ public class NetPackagePersistentPlayerPositions : NetPackage
 		}
 	}
 
-	// Token: 0x17000717 RID: 1815
-	// (get) Token: 0x06004200 RID: 16896 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000716 RID: 1814
+	// (get) Token: 0x0600421F RID: 16927 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool FlushQueue
 	{
 		get
@@ -26,7 +26,7 @@ public class NetPackagePersistentPlayerPositions : NetPackage
 		}
 	}
 
-	// Token: 0x06004201 RID: 16897 RVA: 0x0019EBD4 File Offset: 0x0019CDD4
+	// Token: 0x06004220 RID: 16928 RVA: 0x0019F4D0 File Offset: 0x0019D6D0
 	public NetPackagePersistentPlayerPositions Setup(PersistentPlayerList _ppl)
 	{
 		foreach (KeyValuePair<PlatformUserIdentifierAbs, PersistentPlayerData> keyValuePair in _ppl.Players)
@@ -45,7 +45,7 @@ public class NetPackagePersistentPlayerPositions : NetPackage
 		return this;
 	}
 
-	// Token: 0x06004202 RID: 16898 RVA: 0x0019EC50 File Offset: 0x0019CE50
+	// Token: 0x06004221 RID: 16929 RVA: 0x0019F54C File Offset: 0x0019D74C
 	public override void read(PooledBinaryReader _reader)
 	{
 		int num = _reader.ReadInt32();
@@ -57,7 +57,7 @@ public class NetPackagePersistentPlayerPositions : NetPackage
 		}
 	}
 
-	// Token: 0x06004203 RID: 16899 RVA: 0x0019EC90 File Offset: 0x0019CE90
+	// Token: 0x06004222 RID: 16930 RVA: 0x0019F58C File Offset: 0x0019D78C
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -74,7 +74,7 @@ public class NetPackagePersistentPlayerPositions : NetPackage
 		}
 	}
 
-	// Token: 0x06004204 RID: 16900 RVA: 0x0019ED14 File Offset: 0x0019CF14
+	// Token: 0x06004223 RID: 16931 RVA: 0x0019F610 File Offset: 0x0019D810
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		PersistentPlayerList persistentPlayers = _callbacks.persistentPlayers;
@@ -98,7 +98,7 @@ public class NetPackagePersistentPlayerPositions : NetPackage
 		XUiC_SpawnNearFriendsList.Instance.UpdatePlayers();
 	}
 
-	// Token: 0x040035C9 RID: 13769
+	// Token: 0x040035DB RID: 13787
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<PlatformUserIdentifierAbs, Vector3i> positions = new Dictionary<PlatformUserIdentifierAbs, Vector3i>();
 }

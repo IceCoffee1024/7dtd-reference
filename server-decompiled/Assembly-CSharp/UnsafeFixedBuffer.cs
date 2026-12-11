@@ -4,11 +4,11 @@ using System.Threading;
 using Unity.Collections;
 using Unity.Collections.LowLevel.Unsafe;
 
-// Token: 0x02000CDF RID: 3295
+// Token: 0x02000CE0 RID: 3296
 public struct UnsafeFixedBuffer<[IsUnmanaged] T> : IDisposable where T : struct, ValueType
 {
-	// Token: 0x17000A98 RID: 2712
-	// (get) Token: 0x06006488 RID: 25736 RVA: 0x002793F4 File Offset: 0x002775F4
+	// Token: 0x17000A99 RID: 2713
+	// (get) Token: 0x060064A9 RID: 25769 RVA: 0x0027A76C File Offset: 0x0027896C
 	public unsafe int Count
 	{
 		get
@@ -17,8 +17,8 @@ public struct UnsafeFixedBuffer<[IsUnmanaged] T> : IDisposable where T : struct,
 		}
 	}
 
-	// Token: 0x17000A99 RID: 2713
-	// (get) Token: 0x06006489 RID: 25737 RVA: 0x00279401 File Offset: 0x00277601
+	// Token: 0x17000A9A RID: 2714
+	// (get) Token: 0x060064AA RID: 25770 RVA: 0x0027A779 File Offset: 0x00278979
 	public bool IsCreated
 	{
 		get
@@ -27,7 +27,7 @@ public struct UnsafeFixedBuffer<[IsUnmanaged] T> : IDisposable where T : struct,
 		}
 	}
 
-	// Token: 0x0600648A RID: 25738 RVA: 0x00279410 File Offset: 0x00277610
+	// Token: 0x060064AB RID: 25771 RVA: 0x0027A788 File Offset: 0x00278988
 	public unsafe UnsafeFixedBuffer(int _capacity, AllocatorManager.AllocatorHandle _allocator)
 	{
 		this.data = AllocatorManager.Allocate<UnsafeFixedBuffer<T>.Data>(_allocator, 1);
@@ -37,7 +37,7 @@ public struct UnsafeFixedBuffer<[IsUnmanaged] T> : IDisposable where T : struct,
 		this.allocator = _allocator;
 	}
 
-	// Token: 0x0600648B RID: 25739 RVA: 0x0027944C File Offset: 0x0027764C
+	// Token: 0x060064AC RID: 25772 RVA: 0x0027A7C4 File Offset: 0x002789C4
 	public unsafe void AddThreadSafe(T item)
 	{
 		int count;
@@ -59,19 +59,19 @@ public struct UnsafeFixedBuffer<[IsUnmanaged] T> : IDisposable where T : struct,
 		UnsafeUtility.WriteArrayElement<T>((void*)this.data->buffer, count, item);
 	}
 
-	// Token: 0x0600648C RID: 25740 RVA: 0x002794C4 File Offset: 0x002776C4
+	// Token: 0x060064AD RID: 25773 RVA: 0x0027A83C File Offset: 0x00278A3C
 	public unsafe void Clear()
 	{
 		this.data->count = 0;
 	}
 
-	// Token: 0x0600648D RID: 25741 RVA: 0x002794D2 File Offset: 0x002776D2
+	// Token: 0x060064AE RID: 25774 RVA: 0x0027A84A File Offset: 0x00278A4A
 	public unsafe NativeArray<T> AsNativeArray()
 	{
 		return NativeArrayUnsafeUtility.ConvertExistingDataToNativeArray<T>((void*)this.data->buffer, this.data->count, Allocator.Invalid);
 	}
 
-	// Token: 0x0600648E RID: 25742 RVA: 0x002794F0 File Offset: 0x002776F0
+	// Token: 0x060064AF RID: 25775 RVA: 0x0027A868 File Offset: 0x00278A68
 	public unsafe void Dispose()
 	{
 		if (this.data != null)
@@ -82,33 +82,33 @@ public struct UnsafeFixedBuffer<[IsUnmanaged] T> : IDisposable where T : struct,
 		}
 	}
 
-	// Token: 0x0600648F RID: 25743 RVA: 0x0027953D File Offset: 0x0027773D
+	// Token: 0x060064B0 RID: 25776 RVA: 0x0027A8B5 File Offset: 0x00278AB5
 	public int CalculateOwnedBytes()
 	{
 		return UnsafeUtility.SizeOf<UnsafeFixedBuffer<T>>() + CollectionHelper.Align(this.capacity * UnsafeUtility.SizeOf<T>(), UnsafeUtility.AlignOf<T>());
 	}
 
-	// Token: 0x04004E81 RID: 20097
+	// Token: 0x04004E94 RID: 20116
 	[NativeDisableUnsafePtrRestriction]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public unsafe UnsafeFixedBuffer<T>.Data* data;
 
-	// Token: 0x04004E82 RID: 20098
+	// Token: 0x04004E95 RID: 20117
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int capacity;
 
-	// Token: 0x04004E83 RID: 20099
+	// Token: 0x04004E96 RID: 20118
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AllocatorManager.AllocatorHandle allocator;
 
-	// Token: 0x02000CE0 RID: 3296
+	// Token: 0x02000CE1 RID: 3297
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct Data
 	{
-		// Token: 0x04004E84 RID: 20100
+		// Token: 0x04004E97 RID: 20119
 		public unsafe T* buffer;
 
-		// Token: 0x04004E85 RID: 20101
+		// Token: 0x04004E98 RID: 20120
 		public int count;
 	}
 }

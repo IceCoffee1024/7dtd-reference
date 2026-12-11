@@ -5,8 +5,8 @@ using UnityEngine;
 // Token: 0x020000C2 RID: 194
 public abstract class AvatarCharacterController : AvatarMultiBodyController
 {
-	// Token: 0x1700004E RID: 78
-	// (get) Token: 0x0600041A RID: 1050 RVA: 0x0001F160 File Offset: 0x0001D360
+	// Token: 0x1700004D RID: 77
+	// (get) Token: 0x06000419 RID: 1049 RVA: 0x0001EFA8 File Offset: 0x0001D1A8
 	public BodyAnimator CharacterBody
 	{
 		get
@@ -15,7 +15,7 @@ public abstract class AvatarCharacterController : AvatarMultiBodyController
 		}
 	}
 
-	// Token: 0x0600041B RID: 1051 RVA: 0x0001F168 File Offset: 0x0001D368
+	// Token: 0x0600041A RID: 1050 RVA: 0x0001EFB0 File Offset: 0x0001D1B0
 	public override void SwitchModelAndView(string _modelName, bool _bFPV, bool _bMale)
 	{
 		if (this.characterBody != null && this.modelName != _modelName)
@@ -48,7 +48,7 @@ public abstract class AvatarCharacterController : AvatarMultiBodyController
 		base.SwitchModelAndView(_modelName, _bFPV, _bMale);
 	}
 
-	// Token: 0x0600041C RID: 1052 RVA: 0x0001F240 File Offset: 0x0001D440
+	// Token: 0x0600041B RID: 1051 RVA: 0x0001F088 File Offset: 0x0001D288
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void initBodyAnimator(BodyAnimator _body, bool _bFPV, bool _bMale)
 	{
@@ -64,18 +64,18 @@ public abstract class AvatarCharacterController : AvatarMultiBodyController
 		}
 	}
 
-	// Token: 0x0600041D RID: 1053
+	// Token: 0x0600041C RID: 1052
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public abstract BodyAnimator createCharacterBody(Transform _bodyTransform);
 
-	// Token: 0x0600041E RID: 1054 RVA: 0x0001F2DD File Offset: 0x0001D4DD
+	// Token: 0x0600041D RID: 1053 RVA: 0x0001F125 File Offset: 0x0001D325
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual HashSet<int> getJumpStates()
 	{
 		return new HashSet<int> { Animator.StringToHash("Base Layer.Jump") };
 	}
 
-	// Token: 0x0600041F RID: 1055 RVA: 0x0001F2F5 File Offset: 0x0001D4F5
+	// Token: 0x0600041E RID: 1054 RVA: 0x0001F13D File Offset: 0x0001D33D
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual HashSet<int> getDeathStates()
 	{
@@ -85,7 +85,7 @@ public abstract class AvatarCharacterController : AvatarMultiBodyController
 		return hashSet;
 	}
 
-	// Token: 0x06000420 RID: 1056 RVA: 0x0001F308 File Offset: 0x0001D508
+	// Token: 0x0600041F RID: 1055 RVA: 0x0001F150 File Offset: 0x0001D350
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual HashSet<int> getReloadStates()
 	{
@@ -95,13 +95,13 @@ public abstract class AvatarCharacterController : AvatarMultiBodyController
 		return hashSet;
 	}
 
-	// Token: 0x06000421 RID: 1057 RVA: 0x0001F31B File Offset: 0x0001D51B
+	// Token: 0x06000420 RID: 1056 RVA: 0x0001F163 File Offset: 0x0001D363
 	public override Animator GetAnimator()
 	{
 		return this.characterBody.Animator;
 	}
 
-	// Token: 0x06000422 RID: 1058 RVA: 0x0001F328 File Offset: 0x0001D528
+	// Token: 0x06000421 RID: 1057 RVA: 0x0001F170 File Offset: 0x0001D370
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual HashSet<int> getHitStates()
 	{
@@ -110,7 +110,7 @@ public abstract class AvatarCharacterController : AvatarMultiBodyController
 		return hashSet;
 	}
 
-	// Token: 0x06000423 RID: 1059 RVA: 0x0001F338 File Offset: 0x0001D538
+	// Token: 0x06000422 RID: 1058 RVA: 0x0001F180 File Offset: 0x0001D380
 	public static void GetFirstPersonReloadStates(HashSet<int> hashSet)
 	{
 		hashSet.Add(Animator.StringToHash("Base Layer.fpvBlunderbussReload"));
@@ -133,7 +133,7 @@ public abstract class AvatarCharacterController : AvatarMultiBodyController
 		hashSet.Add(Animator.StringToHash("Base Layer.fpvCompoundBowReload"));
 	}
 
-	// Token: 0x06000424 RID: 1060 RVA: 0x0001F478 File Offset: 0x0001D678
+	// Token: 0x06000423 RID: 1059 RVA: 0x0001F2C0 File Offset: 0x0001D4C0
 	public static void GetThirdPersonReloadStates(HashSet<int> hashSet)
 	{
 		hashSet.Add(Animator.StringToHash("TwoHandedOverlays.FemaleSawedOffShotgunReload"));
@@ -156,12 +156,12 @@ public abstract class AvatarCharacterController : AvatarMultiBodyController
 		hashSet.Add(Animator.StringToHash("TwoHandedOverlays.femaleCompoundBowReload"));
 	}
 
-	// Token: 0x06000425 RID: 1061 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000424 RID: 1060 RVA: 0x000027FC File Offset: 0x000009FC
 	public static void GetFirstPersonHitStates(HashSet<int> hashSet)
 	{
 	}
 
-	// Token: 0x06000426 RID: 1062 RVA: 0x0001F5B8 File Offset: 0x0001D7B8
+	// Token: 0x06000425 RID: 1061 RVA: 0x0001F400 File Offset: 0x0001D600
 	public static void GetThirdPersonHitStates(HashSet<int> hashSet)
 	{
 		hashSet.Add(Animator.StringToHash("PainOverlays.femaleTwitchHeadLeft"));
@@ -170,12 +170,12 @@ public abstract class AvatarCharacterController : AvatarMultiBodyController
 		hashSet.Add(Animator.StringToHash("PainOverlays.femaleTwitchChestRight"));
 	}
 
-	// Token: 0x06000427 RID: 1063 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000426 RID: 1062 RVA: 0x000027FC File Offset: 0x000009FC
 	public static void GetFirstPersonDeathStates(HashSet<int> hashSet)
 	{
 	}
 
-	// Token: 0x06000428 RID: 1064 RVA: 0x0001F60C File Offset: 0x0001D80C
+	// Token: 0x06000427 RID: 1063 RVA: 0x0001F454 File Offset: 0x0001D654
 	public static void GetThirdPersonDeathStates(HashSet<int> hashSet)
 	{
 		hashSet.Add(Animator.StringToHash("Base Layer.generic"));
@@ -212,7 +212,7 @@ public abstract class AvatarCharacterController : AvatarMultiBodyController
 		hashSet.Add(Animator.StringToHash("Base Layer.walkingRightLeg"));
 	}
 
-	// Token: 0x06000429 RID: 1065 RVA: 0x0001F83C File Offset: 0x0001DA3C
+	// Token: 0x06000428 RID: 1064 RVA: 0x0001F684 File Offset: 0x0001D884
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void _setTrigger(int _pid, bool _netsync = true)
 	{
@@ -227,7 +227,7 @@ public abstract class AvatarCharacterController : AvatarMultiBodyController
 		}
 	}
 
-	// Token: 0x0600042A RID: 1066 RVA: 0x0001F874 File Offset: 0x0001DA74
+	// Token: 0x06000429 RID: 1065 RVA: 0x0001F6BC File Offset: 0x0001D8BC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void _resetTrigger(int _pid, bool _netsync = true)
 	{
@@ -242,7 +242,7 @@ public abstract class AvatarCharacterController : AvatarMultiBodyController
 		}
 	}
 
-	// Token: 0x0600042B RID: 1067 RVA: 0x0001F8AC File Offset: 0x0001DAAC
+	// Token: 0x0600042A RID: 1066 RVA: 0x0001F6F4 File Offset: 0x0001D8F4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void _setFloat(int _pid, float _value, bool _netsync = true)
 	{
@@ -257,7 +257,7 @@ public abstract class AvatarCharacterController : AvatarMultiBodyController
 		}
 	}
 
-	// Token: 0x0600042C RID: 1068 RVA: 0x0001F8E8 File Offset: 0x0001DAE8
+	// Token: 0x0600042B RID: 1067 RVA: 0x0001F730 File Offset: 0x0001D930
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void _setBool(int _pid, bool _value, bool _netsync = true)
 	{
@@ -272,7 +272,7 @@ public abstract class AvatarCharacterController : AvatarMultiBodyController
 		}
 	}
 
-	// Token: 0x0600042D RID: 1069 RVA: 0x0001F924 File Offset: 0x0001DB24
+	// Token: 0x0600042C RID: 1068 RVA: 0x0001F76C File Offset: 0x0001D96C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void _setInt(int _pid, int _value, bool _netsync = true)
 	{
@@ -287,7 +287,7 @@ public abstract class AvatarCharacterController : AvatarMultiBodyController
 		}
 	}
 
-	// Token: 0x0600042E RID: 1070 RVA: 0x0001F95E File Offset: 0x0001DB5E
+	// Token: 0x0600042D RID: 1069 RVA: 0x0001F7A6 File Offset: 0x0001D9A6
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public AvatarCharacterController()
 	{
@@ -306,7 +306,7 @@ public abstract class AvatarCharacterController : AvatarMultiBodyController
 	// Token: 0x020000C3 RID: 195
 	public class AnimationStates
 	{
-		// Token: 0x0600042F RID: 1071 RVA: 0x0001F966 File Offset: 0x0001DB66
+		// Token: 0x0600042E RID: 1070 RVA: 0x0001F7AE File Offset: 0x0001D9AE
 		public AnimationStates(HashSet<int> _jumpStates, HashSet<int> _deathStates, HashSet<int> _reloadStates, HashSet<int> _hitStates)
 		{
 			this.JumpStates = _jumpStates;

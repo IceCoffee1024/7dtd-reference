@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000861 RID: 2145
+// Token: 0x02000862 RID: 2146
 [Preserve]
 public class NetPackageSleeperPassiveChange : NetPackageEntityTargeted
 {
-	// Token: 0x170006A1 RID: 1697
-	// (get) Token: 0x06003E2A RID: 15914 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x170006A0 RID: 1696
+	// (get) Token: 0x06003E49 RID: 15945 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -15,14 +15,14 @@ public class NetPackageSleeperPassiveChange : NetPackageEntityTargeted
 		}
 	}
 
-	// Token: 0x06003E2B RID: 15915 RVA: 0x0018B2A3 File Offset: 0x001894A3
+	// Token: 0x06003E4A RID: 15946 RVA: 0x0018BB6B File Offset: 0x00189D6B
 	public new NetPackageSleeperPassiveChange Setup(int targetId)
 	{
 		base.Setup(targetId);
 		return this;
 	}
 
-	// Token: 0x06003E2C RID: 15916 RVA: 0x0018B2B0 File Offset: 0x001894B0
+	// Token: 0x06003E4B RID: 15947 RVA: 0x0018BB78 File Offset: 0x00189D78
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null || !_world.IsRemote())

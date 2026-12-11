@@ -14,11 +14,11 @@ using Twitch;
 using UnityEngine;
 using UnityEngine.Networking;
 
-// Token: 0x02000307 RID: 775
+// Token: 0x02000306 RID: 774
 public class DiscordManager
 {
-	// Token: 0x17000272 RID: 626
-	// (get) Token: 0x060015CE RID: 5582 RVA: 0x00081DF7 File Offset: 0x0007FFF7
+	// Token: 0x17000271 RID: 625
+	// (get) Token: 0x060015D8 RID: 5592 RVA: 0x00081EEB File Offset: 0x000800EB
 	public static DiscordManager Instance
 	{
 		get
@@ -33,87 +33,87 @@ public class DiscordManager
 	}
 
 	// Token: 0x14000005 RID: 5
-	// (add) Token: 0x060015CF RID: 5583 RVA: 0x00081E10 File Offset: 0x00080010
-	// (remove) Token: 0x060015D0 RID: 5584 RVA: 0x00081E48 File Offset: 0x00080048
+	// (add) Token: 0x060015D9 RID: 5593 RVA: 0x00081F04 File Offset: 0x00080104
+	// (remove) Token: 0x060015DA RID: 5594 RVA: 0x00081F3C File Offset: 0x0008013C
 	public event DiscordManager.UserAuthorizationResultCallback UserAuthorizationResult;
 
 	// Token: 0x14000006 RID: 6
-	// (add) Token: 0x060015D1 RID: 5585 RVA: 0x00081E80 File Offset: 0x00080080
-	// (remove) Token: 0x060015D2 RID: 5586 RVA: 0x00081EB8 File Offset: 0x000800B8
+	// (add) Token: 0x060015DB RID: 5595 RVA: 0x00081F74 File Offset: 0x00080174
+	// (remove) Token: 0x060015DC RID: 5596 RVA: 0x00081FAC File Offset: 0x000801AC
 	public event Action<DiscordManager.EDiscordStatus> StatusChanged;
 
 	// Token: 0x14000007 RID: 7
-	// (add) Token: 0x060015D3 RID: 5587 RVA: 0x00081EF0 File Offset: 0x000800F0
-	// (remove) Token: 0x060015D4 RID: 5588 RVA: 0x00081F28 File Offset: 0x00080128
+	// (add) Token: 0x060015DD RID: 5597 RVA: 0x00081FE4 File Offset: 0x000801E4
+	// (remove) Token: 0x060015DE RID: 5598 RVA: 0x0008201C File Offset: 0x0008021C
 	public event DiscordManager.LocalUserChangedCallback LocalUserChanged;
 
 	// Token: 0x14000008 RID: 8
-	// (add) Token: 0x060015D5 RID: 5589 RVA: 0x00081F60 File Offset: 0x00080160
-	// (remove) Token: 0x060015D6 RID: 5590 RVA: 0x00081F98 File Offset: 0x00080198
+	// (add) Token: 0x060015DF RID: 5599 RVA: 0x00082054 File Offset: 0x00080254
+	// (remove) Token: 0x060015E0 RID: 5600 RVA: 0x0008208C File Offset: 0x0008028C
 	public event DiscordManager.LobbyStateChangedCallback LobbyStateChanged;
 
 	// Token: 0x14000009 RID: 9
-	// (add) Token: 0x060015D7 RID: 5591 RVA: 0x00081FD0 File Offset: 0x000801D0
-	// (remove) Token: 0x060015D8 RID: 5592 RVA: 0x00082008 File Offset: 0x00080208
+	// (add) Token: 0x060015E1 RID: 5601 RVA: 0x000820C4 File Offset: 0x000802C4
+	// (remove) Token: 0x060015E2 RID: 5602 RVA: 0x000820FC File Offset: 0x000802FC
 	public event DiscordManager.LobbyMembersChangedCallback LobbyMembersChanged;
 
 	// Token: 0x1400000A RID: 10
-	// (add) Token: 0x060015D9 RID: 5593 RVA: 0x00082040 File Offset: 0x00080240
-	// (remove) Token: 0x060015DA RID: 5594 RVA: 0x00082078 File Offset: 0x00080278
+	// (add) Token: 0x060015E3 RID: 5603 RVA: 0x00082134 File Offset: 0x00080334
+	// (remove) Token: 0x060015E4 RID: 5604 RVA: 0x0008216C File Offset: 0x0008036C
 	public event DiscordManager.CallChangedCallback CallChanged;
 
 	// Token: 0x1400000B RID: 11
-	// (add) Token: 0x060015DB RID: 5595 RVA: 0x000820B0 File Offset: 0x000802B0
-	// (remove) Token: 0x060015DC RID: 5596 RVA: 0x000820E8 File Offset: 0x000802E8
+	// (add) Token: 0x060015E5 RID: 5605 RVA: 0x000821A4 File Offset: 0x000803A4
+	// (remove) Token: 0x060015E6 RID: 5606 RVA: 0x000821DC File Offset: 0x000803DC
 	public event DiscordManager.CallStatusChangedCallback CallStatusChanged;
 
 	// Token: 0x1400000C RID: 12
-	// (add) Token: 0x060015DD RID: 5597 RVA: 0x00082120 File Offset: 0x00080320
-	// (remove) Token: 0x060015DE RID: 5598 RVA: 0x00082158 File Offset: 0x00080358
+	// (add) Token: 0x060015E7 RID: 5607 RVA: 0x00082214 File Offset: 0x00080414
+	// (remove) Token: 0x060015E8 RID: 5608 RVA: 0x0008224C File Offset: 0x0008044C
 	public event DiscordManager.CallMembersChangedCallback CallMembersChanged;
 
 	// Token: 0x1400000D RID: 13
-	// (add) Token: 0x060015DF RID: 5599 RVA: 0x00082190 File Offset: 0x00080390
-	// (remove) Token: 0x060015E0 RID: 5600 RVA: 0x000821C8 File Offset: 0x000803C8
+	// (add) Token: 0x060015E9 RID: 5609 RVA: 0x00082284 File Offset: 0x00080484
+	// (remove) Token: 0x060015EA RID: 5610 RVA: 0x000822BC File Offset: 0x000804BC
 	public event DiscordManager.VoiceStateChangedCallback VoiceStateChanged;
 
 	// Token: 0x1400000E RID: 14
-	// (add) Token: 0x060015E1 RID: 5601 RVA: 0x00082200 File Offset: 0x00080400
-	// (remove) Token: 0x060015E2 RID: 5602 RVA: 0x00082238 File Offset: 0x00080438
+	// (add) Token: 0x060015EB RID: 5611 RVA: 0x000822F4 File Offset: 0x000804F4
+	// (remove) Token: 0x060015EC RID: 5612 RVA: 0x0008232C File Offset: 0x0008052C
 	public event DiscordManager.SelfMuteStateChangedCallback SelfMuteStateChanged;
 
 	// Token: 0x1400000F RID: 15
-	// (add) Token: 0x060015E3 RID: 5603 RVA: 0x00082270 File Offset: 0x00080470
-	// (remove) Token: 0x060015E4 RID: 5604 RVA: 0x000822A8 File Offset: 0x000804A8
+	// (add) Token: 0x060015ED RID: 5613 RVA: 0x00082364 File Offset: 0x00080564
+	// (remove) Token: 0x060015EE RID: 5614 RVA: 0x0008239C File Offset: 0x0008059C
 	public event DiscordManager.FriendsListChangedCallback FriendsListChanged;
 
 	// Token: 0x14000010 RID: 16
-	// (add) Token: 0x060015E5 RID: 5605 RVA: 0x000822E0 File Offset: 0x000804E0
-	// (remove) Token: 0x060015E6 RID: 5606 RVA: 0x00082318 File Offset: 0x00080518
+	// (add) Token: 0x060015EF RID: 5615 RVA: 0x000823D4 File Offset: 0x000805D4
+	// (remove) Token: 0x060015F0 RID: 5616 RVA: 0x0008240C File Offset: 0x0008060C
 	public event DiscordManager.RelationshipChangedCallback RelationshipChanged;
 
 	// Token: 0x14000011 RID: 17
-	// (add) Token: 0x060015E7 RID: 5607 RVA: 0x00082350 File Offset: 0x00080550
-	// (remove) Token: 0x060015E8 RID: 5608 RVA: 0x00082388 File Offset: 0x00080588
+	// (add) Token: 0x060015F1 RID: 5617 RVA: 0x00082444 File Offset: 0x00080644
+	// (remove) Token: 0x060015F2 RID: 5618 RVA: 0x0008247C File Offset: 0x0008067C
 	public event DiscordManager.ActivityInviteReceivedCallback ActivityInviteReceived;
 
 	// Token: 0x14000012 RID: 18
-	// (add) Token: 0x060015E9 RID: 5609 RVA: 0x000823C0 File Offset: 0x000805C0
-	// (remove) Token: 0x060015EA RID: 5610 RVA: 0x000823F8 File Offset: 0x000805F8
+	// (add) Token: 0x060015F3 RID: 5619 RVA: 0x000824B4 File Offset: 0x000806B4
+	// (remove) Token: 0x060015F4 RID: 5620 RVA: 0x000824EC File Offset: 0x000806EC
 	public event DiscordManager.ActivityJoiningCallback ActivityJoining;
 
 	// Token: 0x14000013 RID: 19
-	// (add) Token: 0x060015EB RID: 5611 RVA: 0x00082430 File Offset: 0x00080630
-	// (remove) Token: 0x060015EC RID: 5612 RVA: 0x00082468 File Offset: 0x00080668
+	// (add) Token: 0x060015F5 RID: 5621 RVA: 0x00082524 File Offset: 0x00080724
+	// (remove) Token: 0x060015F6 RID: 5622 RVA: 0x0008255C File Offset: 0x0008075C
 	public event DiscordManager.PendingActionsUpdateCallback PendingActionsUpdate;
 
 	// Token: 0x14000014 RID: 20
-	// (add) Token: 0x060015ED RID: 5613 RVA: 0x000824A0 File Offset: 0x000806A0
-	// (remove) Token: 0x060015EE RID: 5614 RVA: 0x000824D8 File Offset: 0x000806D8
+	// (add) Token: 0x060015F7 RID: 5623 RVA: 0x00082594 File Offset: 0x00080794
+	// (remove) Token: 0x060015F8 RID: 5624 RVA: 0x000825CC File Offset: 0x000807CC
 	public event DiscordManager.AudioDevicesChangedCallback AudioDevicesChanged;
 
-	// Token: 0x17000273 RID: 627
-	// (get) Token: 0x060015EF RID: 5615 RVA: 0x00082510 File Offset: 0x00080710
+	// Token: 0x17000272 RID: 626
+	// (get) Token: 0x060015F9 RID: 5625 RVA: 0x00082604 File Offset: 0x00080804
 	public DiscordManager.EDiscordStatus Status
 	{
 		get
@@ -151,8 +151,8 @@ public class DiscordManager
 		}
 	}
 
-	// Token: 0x17000274 RID: 628
-	// (get) Token: 0x060015F0 RID: 5616 RVA: 0x0008256E File Offset: 0x0008076E
+	// Token: 0x17000273 RID: 627
+	// (get) Token: 0x060015FA RID: 5626 RVA: 0x00082662 File Offset: 0x00080862
 	public bool IsReady
 	{
 		get
@@ -161,8 +161,8 @@ public class DiscordManager
 		}
 	}
 
-	// Token: 0x17000275 RID: 629
-	// (get) Token: 0x060015F1 RID: 5617 RVA: 0x00082579 File Offset: 0x00080779
+	// Token: 0x17000274 RID: 628
+	// (get) Token: 0x060015FB RID: 5627 RVA: 0x0008266D File Offset: 0x0008086D
 	public bool IsInitialized
 	{
 		get
@@ -171,9 +171,9 @@ public class DiscordManager
 		}
 	}
 
-	// Token: 0x17000276 RID: 630
-	// (get) Token: 0x060015F2 RID: 5618 RVA: 0x00082584 File Offset: 0x00080784
-	// (set) Token: 0x060015F3 RID: 5619 RVA: 0x0008258C File Offset: 0x0008078C
+	// Token: 0x17000275 RID: 629
+	// (get) Token: 0x060015FC RID: 5628 RVA: 0x00082678 File Offset: 0x00080878
+	// (set) Token: 0x060015FD RID: 5629 RVA: 0x00082680 File Offset: 0x00080880
 	public DiscordManager.DiscordUser LocalUser
 	{
 		get
@@ -198,8 +198,8 @@ public class DiscordManager
 		}
 	}
 
-	// Token: 0x17000277 RID: 631
-	// (get) Token: 0x060015F4 RID: 5620 RVA: 0x000825C5 File Offset: 0x000807C5
+	// Token: 0x17000276 RID: 630
+	// (get) Token: 0x060015FE RID: 5630 RVA: 0x000826B9 File Offset: 0x000808B9
 	public static LoggingSeverity LogLevel
 	{
 		get
@@ -208,7 +208,7 @@ public class DiscordManager
 		}
 	}
 
-	// Token: 0x060015F5 RID: 5621 RVA: 0x000825CC File Offset: 0x000807CC
+	// Token: 0x060015FF RID: 5631 RVA: 0x000826C0 File Offset: 0x000808C0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public DiscordManager()
 	{
@@ -243,7 +243,7 @@ public class DiscordManager
 		this.Init(false);
 	}
 
-	// Token: 0x060015F6 RID: 5622 RVA: 0x000826E0 File Offset: 0x000808E0
+	// Token: 0x06001600 RID: 5632 RVA: 0x000827D4 File Offset: 0x000809D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setLogLevelsFromCmdLine()
 	{
@@ -261,7 +261,7 @@ public class DiscordManager
 		}
 	}
 
-	// Token: 0x060015F7 RID: 5623 RVA: 0x0008272C File Offset: 0x0008092C
+	// Token: 0x06001601 RID: 5633 RVA: 0x00082820 File Offset: 0x00080A20
 	public void Init(bool _forceReinit = false)
 	{
 		if (!VoiceHelpers.VoiceAllowed || !PermissionsManager.IsMultiplayerAllowed())
@@ -351,7 +351,7 @@ public class DiscordManager
 		DiscordManager.CallInfo.LoadSounds();
 	}
 
-	// Token: 0x060015F8 RID: 5624 RVA: 0x00082988 File Offset: 0x00080B88
+	// Token: 0x06001602 RID: 5634 RVA: 0x00082A7C File Offset: 0x00080C7C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void registerGlobalDiscordCallbacks()
 	{
@@ -374,7 +374,7 @@ public class DiscordManager
 		this.Presence.RegisterDiscordCallbacks();
 	}
 
-	// Token: 0x060015F9 RID: 5625 RVA: 0x00082B04 File Offset: 0x00080D04
+	// Token: 0x06001603 RID: 5635 RVA: 0x00082BF8 File Offset: 0x00080DF8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void registerGameStartupForInvites()
 	{
@@ -407,7 +407,7 @@ public class DiscordManager
 		Log.Out("[Discord] Registering game for Discord invites: " + (flag2 ? "Success" : "Failed"));
 	}
 
-	// Token: 0x060015FA RID: 5626 RVA: 0x00082BB4 File Offset: 0x00080DB4
+	// Token: 0x06001604 RID: 5636 RVA: 0x00082CA8 File Offset: 0x00080EA8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void cleanup(ref ModEvents.SGameShutdownData _data)
 	{
@@ -429,8 +429,8 @@ public class DiscordManager
 		statusChanged(this.Status);
 	}
 
-	// Token: 0x17000278 RID: 632
-	// (get) Token: 0x060015FB RID: 5627 RVA: 0x00082C19 File Offset: 0x00080E19
+	// Token: 0x17000277 RID: 631
+	// (get) Token: 0x06001605 RID: 5637 RVA: 0x00082D0D File Offset: 0x00080F0D
 	public static bool SupportsProvisionalAccounts
 	{
 		get
@@ -439,8 +439,8 @@ public class DiscordManager
 		}
 	}
 
-	// Token: 0x17000279 RID: 633
-	// (get) Token: 0x060015FC RID: 5628 RVA: 0x00082C31 File Offset: 0x00080E31
+	// Token: 0x17000278 RID: 632
+	// (get) Token: 0x06001606 RID: 5638 RVA: 0x00082D25 File Offset: 0x00080F25
 	public static bool SupportsFullAccounts
 	{
 		get
@@ -449,7 +449,7 @@ public class DiscordManager
 		}
 	}
 
-	// Token: 0x060015FD RID: 5629 RVA: 0x00082C40 File Offset: 0x00080E40
+	// Token: 0x06001607 RID: 5639 RVA: 0x00082D34 File Offset: 0x00080F34
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnRelationshipCreated(ulong _userId, bool _isDiscordRelationship)
 	{
@@ -470,7 +470,7 @@ public class DiscordManager
 		friendsListChanged();
 	}
 
-	// Token: 0x060015FE RID: 5630 RVA: 0x00082CA0 File Offset: 0x00080EA0
+	// Token: 0x06001608 RID: 5640 RVA: 0x00082D94 File Offset: 0x00080F94
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnRelationshipDeleted(ulong _userId, bool _isDiscordRelationship)
 	{
@@ -491,7 +491,7 @@ public class DiscordManager
 		friendsListChanged();
 	}
 
-	// Token: 0x060015FF RID: 5631 RVA: 0x00082D00 File Offset: 0x00080F00
+	// Token: 0x06001609 RID: 5641 RVA: 0x00082DF4 File Offset: 0x00080FF4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void clearFriends()
 	{
@@ -510,7 +510,7 @@ public class DiscordManager
 		friendsListChanged();
 	}
 
-	// Token: 0x06001600 RID: 5632 RVA: 0x00082D70 File Offset: 0x00080F70
+	// Token: 0x0600160A RID: 5642 RVA: 0x00082E64 File Offset: 0x00081064
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void getFriends()
 	{
@@ -540,7 +540,7 @@ public class DiscordManager
 		}
 	}
 
-	// Token: 0x06001601 RID: 5633 RVA: 0x00082DD8 File Offset: 0x00080FD8
+	// Token: 0x0600160B RID: 5643 RVA: 0x00082ECC File Offset: 0x000810CC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnUserUpdated(ulong _userId)
 	{
@@ -555,7 +555,7 @@ public class DiscordManager
 		DiscordManager.logCallbackInfo(string.Format("OnUserUpdated: user={0}", user), LogType.Log);
 	}
 
-	// Token: 0x06001602 RID: 5634 RVA: 0x00082E1C File Offset: 0x0008101C
+	// Token: 0x0600160C RID: 5644 RVA: 0x00082F10 File Offset: 0x00081110
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onLogMessageReceivedGeneric(string _message, LoggingSeverity _severity, string _prefix)
 	{
@@ -598,50 +598,49 @@ public class DiscordManager
 		}
 	}
 
-	// Token: 0x06001603 RID: 5635 RVA: 0x00082F90 File Offset: 0x00081190
+	// Token: 0x0600160D RID: 5645 RVA: 0x00083084 File Offset: 0x00081284
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void nativeMethodException(Exception _e)
 	{
-		Log.Error("[Discord] Exception: " + _e.Message);
-		Log.Exception(_e);
+		Log.Exception(_e, "Native Method Exception", "Discord", new SdtdErrorCodes?(SdtdErrorCodes.DiscordException));
 	}
 
-	// Token: 0x06001604 RID: 5636 RVA: 0x00082FAD File Offset: 0x000811AD
+	// Token: 0x0600160E RID: 5646 RVA: 0x000830A0 File Offset: 0x000812A0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDiscordLogMessageReceived(string _message, LoggingSeverity _severity)
 	{
 		this.onLogMessageReceivedGeneric(_message, _severity, "");
 	}
 
-	// Token: 0x06001605 RID: 5637 RVA: 0x00082FBC File Offset: 0x000811BC
+	// Token: 0x0600160F RID: 5647 RVA: 0x000830AF File Offset: 0x000812AF
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDiscordRtcLogMessageReceived(string _message, LoggingSeverity _severity)
 	{
 		this.onLogMessageReceivedGeneric(_message, _severity, "[RTC]");
 	}
 
-	// Token: 0x06001606 RID: 5638 RVA: 0x00082FCB File Offset: 0x000811CB
+	// Token: 0x06001610 RID: 5648 RVA: 0x000830BE File Offset: 0x000812BE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnMessageCreated(ulong _messageId)
 	{
 		this.handleMessage(true, _messageId);
 	}
 
-	// Token: 0x06001607 RID: 5639 RVA: 0x00082FD5 File Offset: 0x000811D5
+	// Token: 0x06001611 RID: 5649 RVA: 0x000830C8 File Offset: 0x000812C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnMessageDeleted(ulong _messageId, ulong _channelId)
 	{
 		DiscordManager.logCallbackInfo(string.Format("OnMessageDeleted: msg={0}, channel={1}", _messageId, _channelId), LogType.Log);
 	}
 
-	// Token: 0x06001608 RID: 5640 RVA: 0x00082FF3 File Offset: 0x000811F3
+	// Token: 0x06001612 RID: 5650 RVA: 0x000830E6 File Offset: 0x000812E6
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnMessageUpdated(ulong _messageId)
 	{
 		this.handleMessage(false, _messageId);
 	}
 
-	// Token: 0x06001609 RID: 5641 RVA: 0x00083000 File Offset: 0x00081200
+	// Token: 0x06001613 RID: 5651 RVA: 0x000830F0 File Offset: 0x000812F0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void handleMessage(bool _created, ulong _messageId)
 	{
@@ -761,7 +760,7 @@ public class DiscordManager
 		}
 	}
 
-	// Token: 0x0600160A RID: 5642 RVA: 0x00083424 File Offset: 0x00081624
+	// Token: 0x06001614 RID: 5652 RVA: 0x00083514 File Offset: 0x00081714
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void registerGameChatHandling()
 	{
@@ -769,7 +768,7 @@ public class DiscordManager
 		XUiC_Chat.RegisterCustomMessagingHandler(EChatType.Discord, new XUiC_Chat.IsValidTarget(this.<registerGameChatHandling>g__IsValidTarget|123_4), new XUiC_Chat.GetTargetDisplayName(this.<registerGameChatHandling>g__GetTargetDisplayName|123_3), new XUiC_Chat.SendMessage(this.<registerGameChatHandling>g__SendMessage|123_2));
 	}
 
-	// Token: 0x0600160B RID: 5643 RVA: 0x0008347D File Offset: 0x0008167D
+	// Token: 0x06001615 RID: 5653 RVA: 0x0008356D File Offset: 0x0008176D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void suppressDmNotifications(bool _suppress)
 	{
@@ -788,7 +787,7 @@ public class DiscordManager
 		this.client.SetShowingChat(_suppress);
 	}
 
-	// Token: 0x0600160C RID: 5644 RVA: 0x000834B9 File Offset: 0x000816B9
+	// Token: 0x06001616 RID: 5654 RVA: 0x000835A9 File Offset: 0x000817A9
 	public DiscordManager.LobbyInfo GetLobby(DiscordManager.ELobbyType _type)
 	{
 		if (_type != DiscordManager.ELobbyType.Global)
@@ -798,7 +797,7 @@ public class DiscordManager
 		return this.globalLobby;
 	}
 
-	// Token: 0x0600160D RID: 5645 RVA: 0x000834CB File Offset: 0x000816CB
+	// Token: 0x06001617 RID: 5655 RVA: 0x000835BB File Offset: 0x000817BB
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void leaveLobbies(bool _manual = true)
 	{
@@ -807,49 +806,49 @@ public class DiscordManager
 		this.partyLobby.Leave(_manual);
 	}
 
-	// Token: 0x0600160E RID: 5646 RVA: 0x000834EC File Offset: 0x000816EC
+	// Token: 0x06001618 RID: 5656 RVA: 0x000835DC File Offset: 0x000817DC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnLobbyCreated(ulong _lobbyId)
 	{
 		DiscordManager.logCallbackInfo(string.Format("OnLobbyCreated: lobby={0}", _lobbyId), LogType.Log);
 	}
 
-	// Token: 0x0600160F RID: 5647 RVA: 0x00083504 File Offset: 0x00081704
+	// Token: 0x06001619 RID: 5657 RVA: 0x000835F4 File Offset: 0x000817F4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnLobbyDeleted(ulong _lobbyId)
 	{
 		DiscordManager.logCallbackInfo(string.Format("OnLobbyDeleted: lobby={0}", _lobbyId), LogType.Log);
 	}
 
-	// Token: 0x06001610 RID: 5648 RVA: 0x0008351C File Offset: 0x0008171C
+	// Token: 0x0600161A RID: 5658 RVA: 0x0008360C File Offset: 0x0008180C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnLobbyUpdated(ulong _lobbyId)
 	{
 		DiscordManager.logCallbackInfo(string.Format("OnLobbyUpdated: lobby={0}", _lobbyId), LogType.Log);
 	}
 
-	// Token: 0x06001611 RID: 5649 RVA: 0x00083534 File Offset: 0x00081734
+	// Token: 0x0600161B RID: 5659 RVA: 0x00083624 File Offset: 0x00081824
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnLobbyMemberAdded(ulong _lobbyId, ulong _memberId)
 	{
 		this.OnLobbyMemberChanged(_lobbyId, _memberId, DiscordManager.LobbyMemberActionType.Add);
 	}
 
-	// Token: 0x06001612 RID: 5650 RVA: 0x0008353F File Offset: 0x0008173F
+	// Token: 0x0600161C RID: 5660 RVA: 0x0008362F File Offset: 0x0008182F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnLobbyMemberRemoved(ulong _lobbyId, ulong _memberId)
 	{
 		this.OnLobbyMemberChanged(_lobbyId, _memberId, DiscordManager.LobbyMemberActionType.Remove);
 	}
 
-	// Token: 0x06001613 RID: 5651 RVA: 0x0008354A File Offset: 0x0008174A
+	// Token: 0x0600161D RID: 5661 RVA: 0x0008363A File Offset: 0x0008183A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnLobbyMemberUpdated(ulong _lobbyId, ulong _memberId)
 	{
 		this.OnLobbyMemberChanged(_lobbyId, _memberId, DiscordManager.LobbyMemberActionType.Update);
 	}
 
-	// Token: 0x06001614 RID: 5652 RVA: 0x00083558 File Offset: 0x00081758
+	// Token: 0x0600161E RID: 5662 RVA: 0x00083648 File Offset: 0x00081848
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnLobbyMemberChanged(ulong _lobbyId, ulong _memberId, DiscordManager.LobbyMemberActionType _actionType)
 	{
@@ -865,9 +864,9 @@ public class DiscordManager
 		activeVoiceLobby.VoiceCall.UpdateMembers(false);
 	}
 
-	// Token: 0x1700027A RID: 634
-	// (get) Token: 0x06001615 RID: 5653 RVA: 0x000835B6 File Offset: 0x000817B6
-	// (set) Token: 0x06001616 RID: 5654 RVA: 0x000835C9 File Offset: 0x000817C9
+	// Token: 0x17000279 RID: 633
+	// (get) Token: 0x0600161F RID: 5663 RVA: 0x000836A6 File Offset: 0x000818A6
+	// (set) Token: 0x06001620 RID: 5664 RVA: 0x000836B9 File Offset: 0x000818B9
 	public bool Mute
 	{
 		get
@@ -891,9 +890,9 @@ public class DiscordManager
 		}
 	}
 
-	// Token: 0x1700027B RID: 635
-	// (get) Token: 0x06001617 RID: 5655 RVA: 0x000835F4 File Offset: 0x000817F4
-	// (set) Token: 0x06001618 RID: 5656 RVA: 0x00083607 File Offset: 0x00081807
+	// Token: 0x1700027A RID: 634
+	// (get) Token: 0x06001621 RID: 5665 RVA: 0x000836E4 File Offset: 0x000818E4
+	// (set) Token: 0x06001622 RID: 5666 RVA: 0x000836F7 File Offset: 0x000818F7
 	public bool Deaf
 	{
 		get
@@ -917,8 +916,8 @@ public class DiscordManager
 		}
 	}
 
-	// Token: 0x1700027C RID: 636
-	// (get) Token: 0x06001619 RID: 5657 RVA: 0x00083632 File Offset: 0x00081832
+	// Token: 0x1700027B RID: 635
+	// (get) Token: 0x06001623 RID: 5667 RVA: 0x00083722 File Offset: 0x00081922
 	public DiscordManager.LobbyInfo ActiveVoiceLobby
 	{
 		get
@@ -935,8 +934,8 @@ public class DiscordManager
 		}
 	}
 
-	// Token: 0x1700027D RID: 637
-	// (get) Token: 0x0600161A RID: 5658 RVA: 0x00083660 File Offset: 0x00081860
+	// Token: 0x1700027C RID: 636
+	// (get) Token: 0x06001624 RID: 5668 RVA: 0x00083750 File Offset: 0x00081950
 	public bool AnyLobbyInUnstableVoiceState
 	{
 		get
@@ -951,7 +950,7 @@ public class DiscordManager
 		}
 	}
 
-	// Token: 0x0600161B RID: 5659 RVA: 0x000836A4 File Offset: 0x000818A4
+	// Token: 0x06001625 RID: 5669 RVA: 0x00083794 File Offset: 0x00081994
 	public void JoinLobbyVoice(DiscordManager.ELobbyType _type)
 	{
 		DiscordManager.LobbyInfo lobby = this.GetLobby(_type);
@@ -963,7 +962,7 @@ public class DiscordManager
 		lobby.VoiceCall.Join();
 	}
 
-	// Token: 0x0600161C RID: 5660 RVA: 0x000836D5 File Offset: 0x000818D5
+	// Token: 0x06001626 RID: 5670 RVA: 0x000837C5 File Offset: 0x000819C5
 	public void LeaveLobbyVoice(bool _manual = true)
 	{
 		DiscordManager.LobbyInfo activeVoiceLobby = this.ActiveVoiceLobby;
@@ -974,14 +973,14 @@ public class DiscordManager
 		activeVoiceLobby.VoiceCall.Leave(_manual);
 	}
 
-	// Token: 0x0600161D RID: 5661 RVA: 0x000836ED File Offset: 0x000818ED
+	// Token: 0x06001627 RID: 5671 RVA: 0x000837DD File Offset: 0x000819DD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnNoAudioInput(bool _inputDetected)
 	{
 		DiscordManager.logCallbackInfo(string.Format("OnNoAudioInput: inputDetected={0}", _inputDetected), LogType.Log);
 	}
 
-	// Token: 0x0600161E RID: 5662 RVA: 0x00083708 File Offset: 0x00081908
+	// Token: 0x06001628 RID: 5672 RVA: 0x000837F8 File Offset: 0x000819F8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnVoiceParticipantChanged(ulong _lobbyId, ulong _userId, bool _added)
 	{
@@ -989,7 +988,7 @@ public class DiscordManager
 		DiscordManager.logCallbackInfo(string.Format("OnVoiceParticipantChanged: lobby={0} user={1} added={2}", _lobbyId, user, _added), LogType.Log);
 	}
 
-	// Token: 0x0600161F RID: 5663 RVA: 0x0008373A File Offset: 0x0008193A
+	// Token: 0x06001629 RID: 5673 RVA: 0x0008382A File Offset: 0x00081A2A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDeviceChanged(AudioDevice[] _inputDevices, AudioDevice[] _outputDevices)
 	{
@@ -998,7 +997,7 @@ public class DiscordManager
 		this.AudioInput.ApplyDevicesFound(_inputDevices);
 	}
 
-	// Token: 0x06001620 RID: 5664 RVA: 0x00083774 File Offset: 0x00081974
+	// Token: 0x0600162A RID: 5674 RVA: 0x00083864 File Offset: 0x00081A64
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void fireAudioDevicesChanged(DiscordManager.AudioDeviceConfig _config)
 	{
@@ -1010,7 +1009,7 @@ public class DiscordManager
 		audioDevicesChanged(_config);
 	}
 
-	// Token: 0x06001621 RID: 5665 RVA: 0x00083787 File Offset: 0x00081987
+	// Token: 0x0600162B RID: 5675 RVA: 0x00083877 File Offset: 0x00081A77
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateAudioDeviceList()
 	{
@@ -1018,7 +1017,7 @@ public class DiscordManager
 		this.AudioInput.UpdateAudioDeviceList();
 	}
 
-	// Token: 0x06001622 RID: 5666 RVA: 0x000837A0 File Offset: 0x000819A0
+	// Token: 0x0600162C RID: 5676 RVA: 0x00083890 File Offset: 0x00081A90
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void registerGameEventHandlers()
 	{
@@ -1046,7 +1045,7 @@ public class DiscordManager
 		GamePrefs.OnGamePrefChanged += this.gamePrefChanged;
 	}
 
-	// Token: 0x06001623 RID: 5667 RVA: 0x0008391F File Offset: 0x00081B1F
+	// Token: 0x0600162D RID: 5677 RVA: 0x00083A0F File Offset: 0x00081C0F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void gamePrefChanged(EnumGamePrefs _pref)
 	{
@@ -1056,14 +1055,14 @@ public class DiscordManager
 		}
 	}
 
-	// Token: 0x06001624 RID: 5668 RVA: 0x0008393C File Offset: 0x00081B3C
+	// Token: 0x0600162E RID: 5678 RVA: 0x00083A2C File Offset: 0x00081C2C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void gameFocusChanged(ref ModEvents.SGameFocusData _data)
 	{
 		this.suppressDmNotifications(_data.IsFocused);
 	}
 
-	// Token: 0x06001625 RID: 5669 RVA: 0x0008394C File Offset: 0x00081B4C
+	// Token: 0x0600162F RID: 5679 RVA: 0x00083A3C File Offset: 0x00081C3C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ModEvents.EModEventResult mainMenuOpening(ref ModEvents.SMainMenuOpeningData _data)
 	{
@@ -1098,7 +1097,7 @@ public class DiscordManager
 		return ModEvents.EModEventResult.StopHandlersAndVanilla;
 	}
 
-	// Token: 0x06001626 RID: 5670 RVA: 0x00083A03 File Offset: 0x00081C03
+	// Token: 0x06001630 RID: 5680 RVA: 0x00083AF3 File Offset: 0x00081CF3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void update(ref ModEvents.SUnityUpdateData _data)
 	{
@@ -1109,7 +1108,7 @@ public class DiscordManager
 		this.handlePushToTalkButton();
 	}
 
-	// Token: 0x06001627 RID: 5671 RVA: 0x00083A14 File Offset: 0x00081C14
+	// Token: 0x06001631 RID: 5681 RVA: 0x00083B04 File Offset: 0x00081D04
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void handlePushToTalkButton()
 	{
@@ -1129,7 +1128,7 @@ public class DiscordManager
 		}
 	}
 
-	// Token: 0x06001628 RID: 5672 RVA: 0x00083A6F File Offset: 0x00081C6F
+	// Token: 0x06001632 RID: 5682 RVA: 0x00083B5F File Offset: 0x00081D5F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void serverStarted(ref ModEvents.SServerRegisteredData _data)
 	{
@@ -1140,21 +1139,21 @@ public class DiscordManager
 		this.ReceivedLobbySecret(DiscordManager.ELobbyType.Global, SingletonMonoBehaviour<ConnectionManager>.Instance.LocalServerInfo.GetValue(GameInfoString.IP) + "_" + Utils.GenerateGuid());
 	}
 
-	// Token: 0x06001629 RID: 5673 RVA: 0x00083AA5 File Offset: 0x00081CA5
+	// Token: 0x06001633 RID: 5683 RVA: 0x00083B95 File Offset: 0x00081D95
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void playerJoined(ref ModEvents.SPlayerJoinedGameData _data)
 	{
 		this.userMappings.SendMappingsToClient(_data.ClientInfo);
 	}
 
-	// Token: 0x0600162A RID: 5674 RVA: 0x00083AB8 File Offset: 0x00081CB8
+	// Token: 0x06001634 RID: 5684 RVA: 0x00083BA8 File Offset: 0x00081DA8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void playerSpawning(ref ModEvents.SPlayerSpawningData _data)
 	{
 		_data.ClientInfo.SendPackage(NetPackageManager.GetPackage<NetPackageDiscordLobbySecret>().Setup(DiscordManager.ELobbyType.Global, this.globalLobby.Secret));
 	}
 
-	// Token: 0x0600162B RID: 5675 RVA: 0x00083ADC File Offset: 0x00081CDC
+	// Token: 0x06001635 RID: 5685 RVA: 0x00083BCC File Offset: 0x00081DCC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void playerSpawned(ref ModEvents.SPlayerSpawnedInWorldData _data)
 	{
@@ -1174,7 +1173,7 @@ public class DiscordManager
 		}
 	}
 
-	// Token: 0x0600162C RID: 5676 RVA: 0x00083B34 File Offset: 0x00081D34
+	// Token: 0x06001636 RID: 5686 RVA: 0x00083C24 File Offset: 0x00081E24
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void playerDisconnected(ref ModEvents.SPlayerDisconnectedData _data)
 	{
@@ -1195,7 +1194,7 @@ public class DiscordManager
 		}
 	}
 
-	// Token: 0x0600162D RID: 5677 RVA: 0x00083BAC File Offset: 0x00081DAC
+	// Token: 0x06001637 RID: 5687 RVA: 0x00083C9C File Offset: 0x00081E9C
 	public void ReceivedLobbySecret(DiscordManager.ELobbyType _lobbyType, string _secret)
 	{
 		DiscordManager.LobbyInfo lobby = this.GetLobby(_lobbyType);
@@ -1208,7 +1207,7 @@ public class DiscordManager
 		lobby.Join(true);
 	}
 
-	// Token: 0x0600162E RID: 5678 RVA: 0x00083BFA File Offset: 0x00081DFA
+	// Token: 0x06001638 RID: 5688 RVA: 0x00083CEA File Offset: 0x00081EEA
 	public void LeftParty()
 	{
 		this.partyLobby.Secret = null;
@@ -1219,7 +1218,7 @@ public class DiscordManager
 		this.partyLobby.Leave(false);
 	}
 
-	// Token: 0x0600162F RID: 5679 RVA: 0x00083C24 File Offset: 0x00081E24
+	// Token: 0x06001639 RID: 5689 RVA: 0x00083D14 File Offset: 0x00081F14
 	public void UserMappingReceived(int _entityId, bool _remove, ulong _discordId, bool _batch = false)
 	{
 		if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -1242,7 +1241,7 @@ public class DiscordManager
 		}
 	}
 
-	// Token: 0x06001630 RID: 5680 RVA: 0x00083C9C File Offset: 0x00081E9C
+	// Token: 0x0600163A RID: 5690 RVA: 0x00083D8C File Offset: 0x00081F8C
 	public void UserMappingsReceived(List<int> _entityIds, List<ulong> _discordIds)
 	{
 		for (int i = 0; i < _entityIds.Count; i++)
@@ -1257,7 +1256,7 @@ public class DiscordManager
 		friendsListChanged();
 	}
 
-	// Token: 0x06001631 RID: 5681 RVA: 0x00083CE0 File Offset: 0x00081EE0
+	// Token: 0x0600163B RID: 5691 RVA: 0x00083DD0 File Offset: 0x00081FD0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void gameStarting(ref ModEvents.SGameStartingData _data)
 	{
@@ -1283,7 +1282,7 @@ public class DiscordManager
 		this.AuthManager.AutoLogin();
 	}
 
-	// Token: 0x06001632 RID: 5682 RVA: 0x00083D70 File Offset: 0x00081F70
+	// Token: 0x0600163C RID: 5692 RVA: 0x00083E60 File Offset: 0x00082060
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void inGameUpdate(ref ModEvents.SGameUpdateData _data)
 	{
@@ -1296,7 +1295,7 @@ public class DiscordManager
 		this.Presence.SetRichPresenceState(new IRichPresence.PresenceStates?(IRichPresence.PresenceStates.InGame));
 	}
 
-	// Token: 0x06001633 RID: 5683 RVA: 0x00083DAC File Offset: 0x00081FAC
+	// Token: 0x0600163D RID: 5693 RVA: 0x00083E9C File Offset: 0x0008209C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void gameEnded(ref ModEvents.SWorldShuttingDownData _data)
 	{
@@ -1319,7 +1318,7 @@ public class DiscordManager
 		this.UserSettings.Save();
 	}
 
-	// Token: 0x06001634 RID: 5684 RVA: 0x00083E34 File Offset: 0x00082034
+	// Token: 0x0600163E RID: 5694 RVA: 0x00083F24 File Offset: 0x00082124
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void localPlayerChangedEvent(EntityPlayerLocal _newLocalPlayer)
 	{
@@ -1343,7 +1342,7 @@ public class DiscordManager
 		friendsListChanged();
 	}
 
-	// Token: 0x06001635 RID: 5685 RVA: 0x00083E80 File Offset: 0x00082080
+	// Token: 0x0600163F RID: 5695 RVA: 0x00083F70 File Offset: 0x00082170
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void playerCreated(EntityPlayerLocal _newLocalPlayer)
 	{
@@ -1356,7 +1355,7 @@ public class DiscordManager
 		this.localPlayer.PartyLeave += this.playerLeftParty;
 	}
 
-	// Token: 0x06001636 RID: 5686 RVA: 0x00083ED8 File Offset: 0x000820D8
+	// Token: 0x06001640 RID: 5696 RVA: 0x00083FC8 File Offset: 0x000821C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void playerDestroyed()
 	{
@@ -1368,7 +1367,7 @@ public class DiscordManager
 		}
 	}
 
-	// Token: 0x06001637 RID: 5687 RVA: 0x00083F28 File Offset: 0x00082128
+	// Token: 0x06001641 RID: 5697 RVA: 0x00084018 File Offset: 0x00082218
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void playerJoinedParty(Party _affectedParty, EntityPlayer _player)
 	{
@@ -1379,14 +1378,14 @@ public class DiscordManager
 		}
 	}
 
-	// Token: 0x06001638 RID: 5688 RVA: 0x00083F79 File Offset: 0x00082179
+	// Token: 0x06001642 RID: 5698 RVA: 0x00084069 File Offset: 0x00082269
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void playerLeftParty(Party _affectedParty, EntityPlayer _player)
 	{
 		this.LeftParty();
 	}
 
-	// Token: 0x06001639 RID: 5689 RVA: 0x00083F84 File Offset: 0x00082184
+	// Token: 0x06001643 RID: 5699 RVA: 0x00084074 File Offset: 0x00082274
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void playerBlockStateChanged(IPlatformUserData _ppd, EBlockType _blockType, EUserBlockState _blockState)
 	{
@@ -1413,7 +1412,7 @@ public class DiscordManager
 		activeVoiceLobby.VoiceCall.UpdateBlockState(discordUser, _blockState.IsBlocked());
 	}
 
-	// Token: 0x0600163A RID: 5690 RVA: 0x00083FED File Offset: 0x000821ED
+	// Token: 0x06001644 RID: 5700 RVA: 0x000840DD File Offset: 0x000822DD
 	public void OpenDiscordSocialSettings()
 	{
 		this.client.OpenConnectedGamesSettingsInDiscord(delegate(ClientResult _result)
@@ -1422,7 +1421,7 @@ public class DiscordManager
 		});
 	}
 
-	// Token: 0x0600163B RID: 5691 RVA: 0x0008401C File Offset: 0x0008221C
+	// Token: 0x06001645 RID: 5701 RVA: 0x0008410C File Offset: 0x0008230C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void localDiscordOrEntityIdChanged()
 	{
@@ -1453,7 +1452,7 @@ public class DiscordManager
 		}
 	}
 
-	// Token: 0x0600163C RID: 5692 RVA: 0x000840D0 File Offset: 0x000822D0
+	// Token: 0x06001646 RID: 5702 RVA: 0x000841C0 File Offset: 0x000823C0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateUserNames()
 	{
@@ -1466,7 +1465,7 @@ public class DiscordManager
 		}
 	}
 
-	// Token: 0x0600163D RID: 5693 RVA: 0x00084130 File Offset: 0x00082330
+	// Token: 0x06001647 RID: 5703 RVA: 0x00084220 File Offset: 0x00082420
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void resetPendingOutgoingJoinRequests()
 	{
@@ -1479,7 +1478,7 @@ public class DiscordManager
 		}
 	}
 
-	// Token: 0x0600163E RID: 5694 RVA: 0x00084190 File Offset: 0x00082390
+	// Token: 0x06001648 RID: 5704 RVA: 0x00084280 File Offset: 0x00082480
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void refreshCachedUserHandlesAndRelationships()
 	{
@@ -1492,7 +1491,7 @@ public class DiscordManager
 		}
 	}
 
-	// Token: 0x0600163F RID: 5695 RVA: 0x000841F0 File Offset: 0x000823F0
+	// Token: 0x06001649 RID: 5705 RVA: 0x000842E0 File Offset: 0x000824E0
 	public int GetPendingActionsCount()
 	{
 		int num = 0;
@@ -1509,7 +1508,7 @@ public class DiscordManager
 		return num;
 	}
 
-	// Token: 0x06001640 RID: 5696 RVA: 0x00084258 File Offset: 0x00082458
+	// Token: 0x0600164A RID: 5706 RVA: 0x00084348 File Offset: 0x00082548
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updatePendingActionsEvent()
 	{
@@ -1521,7 +1520,7 @@ public class DiscordManager
 		pendingActionsUpdate(this.GetPendingActionsCount());
 	}
 
-	// Token: 0x06001641 RID: 5697 RVA: 0x00084270 File Offset: 0x00082470
+	// Token: 0x0600164B RID: 5707 RVA: 0x00084360 File Offset: 0x00082560
 	public DiscordManager.DiscordUser GetUser(ulong _userId)
 	{
 		DiscordManager.DiscordUser discordUser;
@@ -1534,7 +1533,7 @@ public class DiscordManager
 		return discordUser;
 	}
 
-	// Token: 0x06001642 RID: 5698 RVA: 0x000842AC File Offset: 0x000824AC
+	// Token: 0x0600164C RID: 5708 RVA: 0x0008439C File Offset: 0x0008259C
 	public bool TryGetUserFromEntityId(int _entityId, out DiscordManager.DiscordUser _user)
 	{
 		ulong num;
@@ -1546,7 +1545,7 @@ public class DiscordManager
 		return this.knownUsers.TryGetValue(num, out _user);
 	}
 
-	// Token: 0x06001643 RID: 5699 RVA: 0x000842DB File Offset: 0x000824DB
+	// Token: 0x0600164D RID: 5709 RVA: 0x000843CB File Offset: 0x000825CB
 	public bool TryGetUserFromEntity(EntityPlayer _entity, out DiscordManager.DiscordUser _user)
 	{
 		if (_entity == null)
@@ -1557,13 +1556,13 @@ public class DiscordManager
 		return this.TryGetUserFromEntityId(_entity.entityId, out _user);
 	}
 
-	// Token: 0x06001644 RID: 5700 RVA: 0x000842F8 File Offset: 0x000824F8
+	// Token: 0x0600164E RID: 5710 RVA: 0x000843E8 File Offset: 0x000825E8
 	public void GetAllUsers(IList<DiscordManager.DiscordUser> _target)
 	{
 		this.knownUsers.CopyValuesTo<ulong, DiscordManager.DiscordUser>(_target);
 	}
 
-	// Token: 0x06001645 RID: 5701 RVA: 0x00084308 File Offset: 0x00082508
+	// Token: 0x0600164F RID: 5711 RVA: 0x000843F8 File Offset: 0x000825F8
 	public void GetFriends(HashSet<DiscordManager.DiscordUser> _target)
 	{
 		foreach (KeyValuePair<ulong, DiscordManager.DiscordUser> keyValuePair in this.knownUsers)
@@ -1579,7 +1578,7 @@ public class DiscordManager
 		}
 	}
 
-	// Token: 0x06001646 RID: 5702 RVA: 0x00084374 File Offset: 0x00082574
+	// Token: 0x06001650 RID: 5712 RVA: 0x00084464 File Offset: 0x00082664
 	public void GetBlockedUsers(HashSet<DiscordManager.DiscordUser> _target)
 	{
 		foreach (KeyValuePair<ulong, DiscordManager.DiscordUser> keyValuePair in this.knownUsers)
@@ -1595,7 +1594,7 @@ public class DiscordManager
 		}
 	}
 
-	// Token: 0x06001647 RID: 5703 RVA: 0x000843E0 File Offset: 0x000825E0
+	// Token: 0x06001651 RID: 5713 RVA: 0x000844D0 File Offset: 0x000826D0
 	public void GetUsersWithPendingAction(HashSet<DiscordManager.DiscordUser> _target)
 	{
 		foreach (KeyValuePair<ulong, DiscordManager.DiscordUser> keyValuePair in this.knownUsers)
@@ -1611,7 +1610,7 @@ public class DiscordManager
 		}
 	}
 
-	// Token: 0x06001648 RID: 5704 RVA: 0x0008444C File Offset: 0x0008264C
+	// Token: 0x06001652 RID: 5714 RVA: 0x0008453C File Offset: 0x0008273C
 	public void GetInServer(HashSet<DiscordManager.DiscordUser> _target)
 	{
 		this.userMappings.GetAll(delegate(int _, ulong _discordId)
@@ -1630,7 +1629,7 @@ public class DiscordManager
 		});
 	}
 
-	// Token: 0x06001649 RID: 5705 RVA: 0x00084484 File Offset: 0x00082684
+	// Token: 0x06001653 RID: 5715 RVA: 0x00084574 File Offset: 0x00082774
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void logCallbackInfo(string _message, LogType _logType = LogType.Log)
 	{
@@ -1653,7 +1652,7 @@ public class DiscordManager
 		}
 	}
 
-	// Token: 0x0600164A RID: 5706 RVA: 0x000844F0 File Offset: 0x000826F0
+	// Token: 0x06001654 RID: 5716 RVA: 0x000845E0 File Offset: 0x000827E0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void logCallbackInfoWithClientResult(string _callbackName, string _message, ClientResult _result, bool _disposeClientResult = false)
 	{
@@ -1675,7 +1674,7 @@ public class DiscordManager
 		DiscordManager.logCallbackInfo(string.IsNullOrEmpty(_message) ? (_callbackName + " (" + text + ")") : string.Concat(new string[] { _callbackName, " (", text, "): ", _message }), logType);
 	}
 
-	// Token: 0x0600164B RID: 5707 RVA: 0x0008456C File Offset: 0x0008276C
+	// Token: 0x06001655 RID: 5717 RVA: 0x0008465C File Offset: 0x0008285C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string clientResultToString(ClientResult _result, bool _dispose = false)
 	{
@@ -1693,7 +1692,7 @@ public class DiscordManager
 		return text;
 	}
 
-	// Token: 0x06001654 RID: 5716 RVA: 0x00084645 File Offset: 0x00082845
+	// Token: 0x0600165E RID: 5726 RVA: 0x00084735 File Offset: 0x00082935
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool <registerGameStartupForInvites>g__RegisterSteamLauncher|100_0()
@@ -1701,7 +1700,7 @@ public class DiscordManager
 		return this.client.RegisterLaunchSteamApplication(1296840202995896363UL, 251570U);
 	}
 
-	// Token: 0x06001655 RID: 5717 RVA: 0x00084660 File Offset: 0x00082860
+	// Token: 0x0600165F RID: 5727 RVA: 0x00084750 File Offset: 0x00082950
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool <registerGameStartupForInvites>g__RegisterNativePcLauncher|100_1()
@@ -1714,7 +1713,7 @@ public class DiscordManager
 		return this.client.RegisterLaunchCommand(1296840202995896363UL, GameIO.GetLauncherExecutablePath());
 	}
 
-	// Token: 0x06001656 RID: 5718 RVA: 0x000846B0 File Offset: 0x000828B0
+	// Token: 0x06001660 RID: 5728 RVA: 0x000847A0 File Offset: 0x000829A0
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static void <registerGameChatHandling>g__DiscordButtonHoverHandler|123_0(XUiView _sender, string _sourceUrl, Dictionary<string, string> _urlElements, out string _tooltipText)
@@ -1735,7 +1734,7 @@ public class DiscordManager
 		_tooltipText = Localization.Get("xuiChatOpenMessageInDiscord", false, null);
 	}
 
-	// Token: 0x06001657 RID: 5719 RVA: 0x00084714 File Offset: 0x00082914
+	// Token: 0x06001661 RID: 5729 RVA: 0x00084804 File Offset: 0x00082A04
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void <registerGameChatHandling>g__DiscordButtonHandler|123_1(XUiView _sender, string _sourceUrl, Dictionary<string, string> _urlElements)
@@ -1758,7 +1757,7 @@ public class DiscordManager
 		});
 	}
 
-	// Token: 0x06001658 RID: 5720 RVA: 0x00084799 File Offset: 0x00082999
+	// Token: 0x06001662 RID: 5730 RVA: 0x00084889 File Offset: 0x00082A89
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static void <registerGameChatHandling>g__ProvisionalUserMergeRequiredCallback|123_6()
@@ -1766,7 +1765,7 @@ public class DiscordManager
 		Log.Warning("[Discord] ProvisionalUserMergeRequiredCallback fired!");
 	}
 
-	// Token: 0x06001659 RID: 5721 RVA: 0x000847A8 File Offset: 0x000829A8
+	// Token: 0x06001663 RID: 5731 RVA: 0x00084898 File Offset: 0x00082A98
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void <registerGameChatHandling>g__SendMessage|123_2(EChatType _chatType, string _targetId, string _message)
@@ -1783,7 +1782,7 @@ public class DiscordManager
 		});
 	}
 
-	// Token: 0x0600165A RID: 5722 RVA: 0x00084810 File Offset: 0x00082A10
+	// Token: 0x06001664 RID: 5732 RVA: 0x00084900 File Offset: 0x00082B00
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string <registerGameChatHandling>g__GetTargetDisplayName|123_3(EChatType _chatType, string _targetId)
@@ -1797,7 +1796,7 @@ public class DiscordManager
 		return string.Format(Localization.Get("xuiChatTargetWhisper", false, null), user.DisplayName + " [discord] ");
 	}
 
-	// Token: 0x0600165B RID: 5723 RVA: 0x00084868 File Offset: 0x00082A68
+	// Token: 0x06001665 RID: 5733 RVA: 0x00084958 File Offset: 0x00082B58
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool <registerGameChatHandling>g__IsValidTarget|123_4(EChatType _chatType, string _targetId)
@@ -1816,111 +1815,111 @@ public class DiscordManager
 		return num2 != ((discordUser != null) ? discordUser.ID : 0UL);
 	}
 
-	// Token: 0x04000EB2 RID: 3762
+	// Token: 0x04000EB5 RID: 3765
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const ulong DiscordApplicationId = 1296840202995896363UL;
 
-	// Token: 0x04000EB3 RID: 3763
+	// Token: 0x04000EB6 RID: 3766
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const ulong DiscordClientId = 1296840202995896363UL;
 
-	// Token: 0x04000EB4 RID: 3764
+	// Token: 0x04000EB7 RID: 3767
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static DiscordManager instance;
 
-	// Token: 0x04000EC5 RID: 3781
-	public readonly DiscordManager.DiscordSettings Settings;
-
-	// Token: 0x04000EC6 RID: 3782
-	[PublicizedFrom(EAccessModifier.Private)]
-	public readonly DiscordManager.DiscordUserSettingsManager UserSettings;
-
-	// Token: 0x04000EC7 RID: 3783
-	[PublicizedFrom(EAccessModifier.Private)]
-	public Discord.Sdk.Client client;
-
 	// Token: 0x04000EC8 RID: 3784
-	[PublicizedFrom(EAccessModifier.Private)]
-	public DiscordManager.DiscordUser localUser;
+	public readonly DiscordManager.DiscordSettings Settings;
 
 	// Token: 0x04000EC9 RID: 3785
 	[PublicizedFrom(EAccessModifier.Private)]
-	public readonly DiscordManager.DiscordUserMappingManager userMappings;
+	public readonly DiscordManager.DiscordUserSettingsManager UserSettings;
 
 	// Token: 0x04000ECA RID: 3786
 	[PublicizedFrom(EAccessModifier.Private)]
-	public readonly Dictionary<ulong, DiscordManager.DiscordUser> knownUsers = new Dictionary<ulong, DiscordManager.DiscordUser>();
+	public Discord.Sdk.Client client;
 
 	// Token: 0x04000ECB RID: 3787
 	[PublicizedFrom(EAccessModifier.Private)]
-	public readonly DiscordManager.FriendsServerList friendsServerList = new DiscordManager.FriendsServerList();
+	public DiscordManager.DiscordUser localUser;
 
 	// Token: 0x04000ECC RID: 3788
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static LoggingSeverity logLevel = LoggingSeverity.Warning;
+	public readonly DiscordManager.DiscordUserMappingManager userMappings;
 
 	// Token: 0x04000ECD RID: 3789
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static LoggingSeverity logLevelRtc = LoggingSeverity.Warning;
+	public readonly Dictionary<ulong, DiscordManager.DiscordUser> knownUsers = new Dictionary<ulong, DiscordManager.DiscordUser>();
 
 	// Token: 0x04000ECE RID: 3790
-	public readonly DiscordManager.AuthAndLoginManager AuthManager;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public readonly DiscordManager.FriendsServerList friendsServerList = new DiscordManager.FriendsServerList();
 
 	// Token: 0x04000ECF RID: 3791
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static readonly Regex logMessageMatcher = new Regex("^\\[([^\\]]+)\\] \\[(\\d+)\\] \\(([^)]+)\\): (.*)\\n$", RegexOptions.Compiled | RegexOptions.Singleline);
+	public static LoggingSeverity logLevel = LoggingSeverity.Warning;
 
 	// Token: 0x04000ED0 RID: 3792
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const string UrlTypeDiscordMessageButton = "DiscordMessageButton";
+	public static LoggingSeverity logLevelRtc = LoggingSeverity.Warning;
 
 	// Token: 0x04000ED1 RID: 3793
-	[PublicizedFrom(EAccessModifier.Private)]
-	public const string UrlFieldMessageId = "MessageId";
+	public readonly DiscordManager.AuthAndLoginManager AuthManager;
 
 	// Token: 0x04000ED2 RID: 3794
 	[PublicizedFrom(EAccessModifier.Private)]
-	public readonly DiscordManager.LobbyInfo globalLobby;
+	public static readonly Regex logMessageMatcher = new Regex("^\\[([^\\]]+)\\] \\[(\\d+)\\] \\(([^)]+)\\): (.*)\\n$", RegexOptions.Compiled | RegexOptions.Singleline);
 
 	// Token: 0x04000ED3 RID: 3795
 	[PublicizedFrom(EAccessModifier.Private)]
-	public readonly DiscordManager.LobbyInfo partyLobby;
+	public const string UrlTypeDiscordMessageButton = "DiscordMessageButton";
 
 	// Token: 0x04000ED4 RID: 3796
-	public readonly DiscordManager.PresenceManager Presence;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public const string UrlFieldMessageId = "MessageId";
 
 	// Token: 0x04000ED5 RID: 3797
-	public readonly DiscordManager.AudioDeviceConfig AudioOutput;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public readonly DiscordManager.LobbyInfo globalLobby;
 
 	// Token: 0x04000ED6 RID: 3798
-	public readonly DiscordManager.AudioDeviceConfig AudioInput;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public readonly DiscordManager.LobbyInfo partyLobby;
 
 	// Token: 0x04000ED7 RID: 3799
+	public readonly DiscordManager.PresenceManager Presence;
+
+	// Token: 0x04000ED8 RID: 3800
+	public readonly DiscordManager.AudioDeviceConfig AudioOutput;
+
+	// Token: 0x04000ED9 RID: 3801
+	public readonly DiscordManager.AudioDeviceConfig AudioInput;
+
+	// Token: 0x04000EDA RID: 3802
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float nextActivityUpdate;
 
-	// Token: 0x04000ED8 RID: 3800
+	// Token: 0x04000EDB RID: 3803
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityPlayerLocal localPlayer;
 
-	// Token: 0x04000ED9 RID: 3801
+	// Token: 0x04000EDC RID: 3804
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int CurrentFileVersion = 1;
 
-	// Token: 0x02000308 RID: 776
+	// Token: 0x02000307 RID: 775
 	public class AuthAndLoginManager
 	{
-		// Token: 0x1700027E RID: 638
-		// (get) Token: 0x0600165C RID: 5724 RVA: 0x000848B3 File Offset: 0x00082AB3
-		// (set) Token: 0x0600165D RID: 5725 RVA: 0x000848BB File Offset: 0x00082ABB
+		// Token: 0x1700027D RID: 637
+		// (get) Token: 0x06001666 RID: 5734 RVA: 0x000849A3 File Offset: 0x00082BA3
+		// (set) Token: 0x06001667 RID: 5735 RVA: 0x000849AB File Offset: 0x00082BAB
 		public DiscordManager.EDiscordAccountType IsLoggingInWith
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x1700027F RID: 639
-		// (get) Token: 0x0600165E RID: 5726 RVA: 0x000848C4 File Offset: 0x00082AC4
+		// Token: 0x1700027E RID: 638
+		// (get) Token: 0x06001668 RID: 5736 RVA: 0x000849B4 File Offset: 0x00082BB4
 		public bool IsLoggingIn
 		{
 			get
@@ -1929,13 +1928,13 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x0600165F RID: 5727 RVA: 0x000848CF File Offset: 0x00082ACF
+		// Token: 0x06001669 RID: 5737 RVA: 0x000849BF File Offset: 0x00082BBF
 		public AuthAndLoginManager(DiscordManager _owner)
 		{
 			this.owner = _owner;
 		}
 
-		// Token: 0x06001660 RID: 5728 RVA: 0x000848E0 File Offset: 0x00082AE0
+		// Token: 0x0600166A RID: 5738 RVA: 0x000849D0 File Offset: 0x00082BD0
 		public void RegisterGameEventHandlers()
 		{
 			ModEvents.MainMenuOpened.RegisterHandler(new ModEvents.ModEventHandlerDelegate<ModEvents.SMainMenuOpenedData>(this.OnMainMenuOpened));
@@ -1944,7 +1943,7 @@ public class DiscordManager
 			ModEvents.WorldShuttingDown.RegisterHandler(new ModEvents.ModEventHandlerDelegate<ModEvents.SWorldShuttingDownData>(this.OnWorldShuttingDown));
 		}
 
-		// Token: 0x06001661 RID: 5729 RVA: 0x00084948 File Offset: 0x00082B48
+		// Token: 0x0600166B RID: 5739 RVA: 0x00084A38 File Offset: 0x00082C38
 		public void RegisterDiscordCallbacks()
 		{
 			this.owner.client.SetStatusChangedCallback(new Discord.Sdk.Client.OnStatusChanged(this.OnStatusChanged));
@@ -1952,21 +1951,21 @@ public class DiscordManager
 			this.owner.StatusChanged += this.OnDiscordStatusChanged;
 		}
 
-		// Token: 0x06001662 RID: 5730 RVA: 0x000849A4 File Offset: 0x00082BA4
+		// Token: 0x0600166C RID: 5740 RVA: 0x00084A94 File Offset: 0x00082C94
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnMainMenuOpened(ref ModEvents.SMainMenuOpenedData _data)
 		{
 			this.updateExternalAuthRequestHandler();
 		}
 
-		// Token: 0x06001663 RID: 5731 RVA: 0x000849A4 File Offset: 0x00082BA4
+		// Token: 0x0600166D RID: 5741 RVA: 0x00084A94 File Offset: 0x00082C94
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnDiscordStatusChanged(DiscordManager.EDiscordStatus _status)
 		{
 			this.updateExternalAuthRequestHandler();
 		}
 
-		// Token: 0x06001664 RID: 5732 RVA: 0x000849AC File Offset: 0x00082BAC
+		// Token: 0x0600166E RID: 5742 RVA: 0x00084A9C File Offset: 0x00082C9C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnGameStarting(ref ModEvents.SGameStartingData _data)
 		{
@@ -1974,7 +1973,7 @@ public class DiscordManager
 			this.updateExternalAuthRequestHandler();
 		}
 
-		// Token: 0x06001665 RID: 5733 RVA: 0x000849BB File Offset: 0x00082BBB
+		// Token: 0x0600166F RID: 5743 RVA: 0x00084AAB File Offset: 0x00082CAB
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnPlayerSpawned(ref ModEvents.SPlayerSpawnedInWorldData _data)
 		{
@@ -1982,7 +1981,7 @@ public class DiscordManager
 			this.updateExternalAuthRequestHandler();
 		}
 
-		// Token: 0x06001666 RID: 5734 RVA: 0x000849AC File Offset: 0x00082BAC
+		// Token: 0x06001670 RID: 5744 RVA: 0x00084A9C File Offset: 0x00082C9C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnWorldShuttingDown(ref ModEvents.SWorldShuttingDownData _data)
 		{
@@ -1990,7 +1989,7 @@ public class DiscordManager
 			this.updateExternalAuthRequestHandler();
 		}
 
-		// Token: 0x06001667 RID: 5735 RVA: 0x000849CC File Offset: 0x00082BCC
+		// Token: 0x06001671 RID: 5745 RVA: 0x00084ABC File Offset: 0x00082CBC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void updateExternalAuthRequestHandler()
 		{
@@ -2037,7 +2036,7 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x06001668 RID: 5736 RVA: 0x00084AB0 File Offset: 0x00082CB0
+		// Token: 0x06001672 RID: 5746 RVA: 0x00084BA0 File Offset: 0x00082DA0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnExternalAuthorizeRequest()
 		{
@@ -2058,7 +2057,7 @@ public class DiscordManager
 			this.LoginDiscordUser();
 		}
 
-		// Token: 0x06001669 RID: 5737 RVA: 0x00084B21 File Offset: 0x00082D21
+		// Token: 0x06001673 RID: 5747 RVA: 0x00084C11 File Offset: 0x00082E11
 		public void LoginWithPlatformDefaultAccountType()
 		{
 			if (DiscordManager.SupportsProvisionalAccounts)
@@ -2069,7 +2068,7 @@ public class DiscordManager
 			this.LoginDiscordUser();
 		}
 
-		// Token: 0x0600166A RID: 5738 RVA: 0x00084B38 File Offset: 0x00082D38
+		// Token: 0x06001674 RID: 5748 RVA: 0x00084C28 File Offset: 0x00082E28
 		public void AutoLogin()
 		{
 			switch (this.owner.Settings.LastAccountType)
@@ -2088,7 +2087,7 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x0600166B RID: 5739 RVA: 0x00084B89 File Offset: 0x00082D89
+		// Token: 0x06001675 RID: 5749 RVA: 0x00084C79 File Offset: 0x00082E79
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void prepareLoginStart(DiscordManager.EDiscordAccountType _accountType)
 		{
@@ -2097,7 +2096,7 @@ public class DiscordManager
 			this.provisionalAccountLoginResult = DiscordManager.EProvisionalAccountLoginResult.None;
 		}
 
-		// Token: 0x0600166C RID: 5740 RVA: 0x00084BA0 File Offset: 0x00082DA0
+		// Token: 0x06001676 RID: 5750 RVA: 0x00084C90 File Offset: 0x00082E90
 		public void AbortAuth()
 		{
 			if (!this.inAuthProcess)
@@ -2115,7 +2114,7 @@ public class DiscordManager
 			this.inAuthProcess = false;
 		}
 
-		// Token: 0x0600166D RID: 5741 RVA: 0x00084BE0 File Offset: 0x00082DE0
+		// Token: 0x06001677 RID: 5751 RVA: 0x00084CD0 File Offset: 0x00082ED0
 		public void LoginDiscordUser()
 		{
 			this.owner.Init(false);
@@ -2144,7 +2143,7 @@ public class DiscordManager
 			this.loginDiscordUserPC();
 		}
 
-		// Token: 0x0600166E RID: 5742 RVA: 0x00084C86 File Offset: 0x00082E86
+		// Token: 0x06001678 RID: 5752 RVA: 0x00084D76 File Offset: 0x00082F76
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void loginWithStoredTokens()
 		{
@@ -2152,7 +2151,7 @@ public class DiscordManager
 			this.owner.client.UpdateToken(AuthorizationTokenType.Bearer, this.owner.Settings.AccessToken, new Discord.Sdk.Client.UpdateTokenCallback(this.updateTokenCallback));
 		}
 
-		// Token: 0x0600166F RID: 5743 RVA: 0x00084CC0 File Offset: 0x00082EC0
+		// Token: 0x06001679 RID: 5753 RVA: 0x00084DB0 File Offset: 0x00082FB0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void loginDiscordUserPC()
 		{
@@ -2224,7 +2223,7 @@ public class DiscordManager
 			});
 		}
 
-		// Token: 0x06001670 RID: 5744 RVA: 0x00084D60 File Offset: 0x00082F60
+		// Token: 0x0600167A RID: 5754 RVA: 0x00084E50 File Offset: 0x00083050
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void loginDiscordUserConsole()
 		{
@@ -2243,7 +2242,7 @@ public class DiscordManager
 			this.owner.client.GetTokenFromDeviceProvisionalMerge(deviceAuthorizationArgs, AuthenticationExternalAuthType.EpicOnlineServicesIdToken, authTicket, new Discord.Sdk.Client.TokenExchangeCallback(this.tokenExchangeCallbackFullAccount));
 		}
 
-		// Token: 0x06001671 RID: 5745 RVA: 0x00084DE8 File Offset: 0x00082FE8
+		// Token: 0x0600167B RID: 5755 RVA: 0x00084ED8 File Offset: 0x000830D8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void tokenExchangeCallbackFullAccount(ClientResult _result, string _accessToken, string _refreshToken, AuthorizationTokenType _tokenType, int _expiresIn, string _scope)
 		{
@@ -2263,7 +2262,7 @@ public class DiscordManager
 			this.loginProvisionalAccountInternal(false);
 		}
 
-		// Token: 0x06001672 RID: 5746 RVA: 0x00084EAC File Offset: 0x000830AC
+		// Token: 0x0600167C RID: 5756 RVA: 0x00084F9C File Offset: 0x0008319C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void refreshToken()
 		{
@@ -2278,7 +2277,7 @@ public class DiscordManager
 			this.owner.client.RefreshToken(1296840202995896363UL, refreshToken, new Discord.Sdk.Client.TokenExchangeCallback(this.<refreshToken>g__RefreshTokenExchangeCallback|29_0));
 		}
 
-		// Token: 0x06001673 RID: 5747 RVA: 0x00084F20 File Offset: 0x00083120
+		// Token: 0x0600167D RID: 5757 RVA: 0x00085010 File Offset: 0x00083210
 		public void UnmergeAccount()
 		{
 			this.fullAccountLoginResult = DiscordManager.EFullAccountLoginResult.None;
@@ -2308,7 +2307,7 @@ public class DiscordManager
 			});
 		}
 
-		// Token: 0x06001674 RID: 5748 RVA: 0x00084F9E File Offset: 0x0008319E
+		// Token: 0x0600167E RID: 5758 RVA: 0x0008508E File Offset: 0x0008328E
 		public void LoginProvisionalAccount()
 		{
 			this.owner.Init(false);
@@ -2316,7 +2315,7 @@ public class DiscordManager
 			this.loginProvisionalAccountInternal(false);
 		}
 
-		// Token: 0x06001675 RID: 5749 RVA: 0x00084FBC File Offset: 0x000831BC
+		// Token: 0x0600167F RID: 5759 RVA: 0x000850AC File Offset: 0x000832AC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void loginProvisionalAccountInternal(bool _isRefresh)
 		{
@@ -2354,7 +2353,7 @@ public class DiscordManager
 			this.owner.client.GetProvisionalToken(1296840202995896363UL, AuthenticationExternalAuthType.EpicOnlineServicesIdToken, authTicket, new Discord.Sdk.Client.TokenExchangeCallback(this.<loginProvisionalAccountInternal>g__TokenExchangeCallbackProvisional|33_0));
 		}
 
-		// Token: 0x06001676 RID: 5750 RVA: 0x000850AF File Offset: 0x000832AF
+		// Token: 0x06001680 RID: 5760 RVA: 0x0008519F File Offset: 0x0008339F
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void updateTokenCallback(ClientResult _result)
 		{
@@ -2368,7 +2367,7 @@ public class DiscordManager
 			this.owner.client.Connect();
 		}
 
-		// Token: 0x06001677 RID: 5751 RVA: 0x000850E4 File Offset: 0x000832E4
+		// Token: 0x06001681 RID: 5761 RVA: 0x000851D4 File Offset: 0x000833D4
 		public void Disconnect()
 		{
 			this.IsLoggingInWith = DiscordManager.EDiscordAccountType.None;
@@ -2383,7 +2382,7 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x06001678 RID: 5752 RVA: 0x00085130 File Offset: 0x00083330
+		// Token: 0x06001682 RID: 5762 RVA: 0x00085220 File Offset: 0x00083420
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnStatusChanged(Discord.Sdk.Client.Status _status, Discord.Sdk.Client.Error _error, int _errorDetail)
 		{
@@ -2513,7 +2512,7 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x06001679 RID: 5753 RVA: 0x00085458 File Offset: 0x00083658
+		// Token: 0x06001683 RID: 5763 RVA: 0x00085548 File Offset: 0x00083748
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnTokenExpiration()
 		{
@@ -2531,7 +2530,7 @@ public class DiscordManager
 			this.refreshToken();
 		}
 
-		// Token: 0x0600167A RID: 5754 RVA: 0x000854A8 File Offset: 0x000836A8
+		// Token: 0x06001684 RID: 5764 RVA: 0x00085598 File Offset: 0x00083798
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void invokeAuthResultCallback(bool _success)
 		{
@@ -2547,7 +2546,7 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x0600167B RID: 5755 RVA: 0x00085504 File Offset: 0x00083704
+		// Token: 0x06001685 RID: 5765 RVA: 0x000855F4 File Offset: 0x000837F4
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void <refreshToken>g__RefreshTokenExchangeCallback|29_0(ClientResult _result, string _accessToken, string _refreshToken, AuthorizationTokenType _tokenType, int _expiresIn, string _scope)
@@ -2567,7 +2566,7 @@ public class DiscordManager
 			this.loginProvisionalAccountInternal(false);
 		}
 
-		// Token: 0x0600167D RID: 5757 RVA: 0x000855E4 File Offset: 0x000837E4
+		// Token: 0x06001687 RID: 5767 RVA: 0x000856D4 File Offset: 0x000838D4
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void <loginProvisionalAccountInternal>g__TokenExchangeCallbackProvisional|33_0(ClientResult _result, string _accessToken, string _refreshToken, AuthorizationTokenType _tokenType, int _expiresIn, string _scope)
@@ -2591,31 +2590,31 @@ public class DiscordManager
 			this.invokeAuthResultCallback(false);
 		}
 
-		// Token: 0x04000EDA RID: 3802
+		// Token: 0x04000EDD RID: 3805
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly DiscordManager owner;
 
-		// Token: 0x04000EDC RID: 3804
+		// Token: 0x04000EDF RID: 3807
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool playerSpawned;
 
-		// Token: 0x04000EDD RID: 3805
+		// Token: 0x04000EE0 RID: 3808
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DiscordManager.EFullAccountLoginResult fullAccountLoginResult;
 
-		// Token: 0x04000EDE RID: 3806
+		// Token: 0x04000EE1 RID: 3809
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool inAuthProcess;
 
-		// Token: 0x04000EDF RID: 3807
+		// Token: 0x04000EE2 RID: 3810
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DiscordManager.EProvisionalAccountLoginResult provisionalAccountLoginResult;
 	}
 
-	// Token: 0x0200030C RID: 780
+	// Token: 0x0200030B RID: 779
 	public class CallInfo
 	{
-		// Token: 0x06001685 RID: 5765 RVA: 0x000858A4 File Offset: 0x00083AA4
+		// Token: 0x0600168F RID: 5775 RVA: 0x00085994 File Offset: 0x00083B94
 		public static void LoadSounds()
 		{
 			LoadManager.LoadAsset<AudioClip>("@:Sounds/UI/ui_discord_join.wav", delegate(AudioClip _o)
@@ -2632,17 +2631,17 @@ public class DiscordManager
 			}, null, false, false, false);
 		}
 
-		// Token: 0x17000280 RID: 640
-		// (get) Token: 0x06001686 RID: 5766 RVA: 0x0008593B File Offset: 0x00083B3B
-		// (set) Token: 0x06001687 RID: 5767 RVA: 0x00085943 File Offset: 0x00083B43
+		// Token: 0x1700027F RID: 639
+		// (get) Token: 0x06001690 RID: 5776 RVA: 0x00085A2B File Offset: 0x00083C2B
+		// (set) Token: 0x06001691 RID: 5777 RVA: 0x00085A33 File Offset: 0x00083C33
 		public Call.Status Status
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x17000281 RID: 641
-		// (get) Token: 0x06001688 RID: 5768 RVA: 0x0008594C File Offset: 0x00083B4C
+		// Token: 0x17000280 RID: 640
+		// (get) Token: 0x06001692 RID: 5778 RVA: 0x00085A3C File Offset: 0x00083C3C
 		public bool IsJoined
 		{
 			get
@@ -2651,8 +2650,8 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x17000282 RID: 642
-		// (get) Token: 0x06001689 RID: 5769 RVA: 0x00085961 File Offset: 0x00083B61
+		// Token: 0x17000281 RID: 641
+		// (get) Token: 0x06001693 RID: 5779 RVA: 0x00085A51 File Offset: 0x00083C51
 		public Call Call
 		{
 			get
@@ -2661,16 +2660,16 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x17000283 RID: 643
-		// (get) Token: 0x0600168A RID: 5770 RVA: 0x00085969 File Offset: 0x00083B69
-		// (set) Token: 0x0600168B RID: 5771 RVA: 0x00085971 File Offset: 0x00083B71
+		// Token: 0x17000282 RID: 642
+		// (get) Token: 0x06001694 RID: 5780 RVA: 0x00085A59 File Offset: 0x00083C59
+		// (set) Token: 0x06001695 RID: 5781 RVA: 0x00085A61 File Offset: 0x00083C61
 		public bool IsSpeaking
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x0600168C RID: 5772 RVA: 0x0008597C File Offset: 0x00083B7C
+		// Token: 0x06001696 RID: 5782 RVA: 0x00085A6C File Offset: 0x00083C6C
 		public CallInfo(DiscordManager.LobbyInfo _ownerLobby, DiscordManager _ownerManager)
 		{
 			this.ownerLobby = _ownerLobby;
@@ -2679,7 +2678,7 @@ public class DiscordManager
 			this.ownerManager.Settings.VoiceVadThresholdChanged += this.OnVadThresholdChanged;
 		}
 
-		// Token: 0x0600168D RID: 5773 RVA: 0x000859EC File Offset: 0x00083BEC
+		// Token: 0x06001697 RID: 5783 RVA: 0x00085ADC File Offset: 0x00083CDC
 		public void Join()
 		{
 			if (!this.ownerLobby.IsJoined)
@@ -2711,7 +2710,7 @@ public class DiscordManager
 			this.call.SetSpeakingStatusChangedCallback(new Call.OnSpeakingStatusChanged(this.OnSpeakingStatusChanged));
 		}
 
-		// Token: 0x0600168E RID: 5774 RVA: 0x00085B34 File Offset: 0x00083D34
+		// Token: 0x06001698 RID: 5784 RVA: 0x00085C24 File Offset: 0x00083E24
 		public void Leave(bool _manual)
 		{
 			this.startedJoining = false;
@@ -2736,19 +2735,19 @@ public class DiscordManager
 			callChanged(null);
 		}
 
-		// Token: 0x0600168F RID: 5775 RVA: 0x00085BCC File Offset: 0x00083DCC
+		// Token: 0x06001699 RID: 5785 RVA: 0x00085CBC File Offset: 0x00083EBC
 		public void SetPushToTalkMode()
 		{
 			this.call.SetAudioMode(this.ownerManager.Settings.VoiceModePtt ? AudioModeType.MODE_PTT : AudioModeType.MODE_VAD);
 		}
 
-		// Token: 0x06001690 RID: 5776 RVA: 0x00085BEF File Offset: 0x00083DEF
+		// Token: 0x0600169A RID: 5786 RVA: 0x00085CDF File Offset: 0x00083EDF
 		public void SetPushToTalkActive(bool _pushToTalkPressed)
 		{
 			this.call.SetPTTActive(_pushToTalkPressed);
 		}
 
-		// Token: 0x06001691 RID: 5777 RVA: 0x00085BFD File Offset: 0x00083DFD
+		// Token: 0x0600169B RID: 5787 RVA: 0x00085CED File Offset: 0x00083EED
 		public float GetParticipantVolume(DiscordManager.DiscordUser _user)
 		{
 			Call call = this.call;
@@ -2759,7 +2758,7 @@ public class DiscordManager
 			return call.GetParticipantVolume(_user.ID);
 		}
 
-		// Token: 0x06001692 RID: 5778 RVA: 0x00085C1A File Offset: 0x00083E1A
+		// Token: 0x0600169C RID: 5788 RVA: 0x00085D0A File Offset: 0x00083F0A
 		public void SetParticipantVolume(DiscordManager.DiscordUser _user, float _volume)
 		{
 			Call call = this.call;
@@ -2770,7 +2769,7 @@ public class DiscordManager
 			call.SetParticipantVolume(_user.ID, _volume);
 		}
 
-		// Token: 0x06001693 RID: 5779 RVA: 0x00085C34 File Offset: 0x00083E34
+		// Token: 0x0600169D RID: 5789 RVA: 0x00085D24 File Offset: 0x00083F24
 		public void UpdateMembers(bool _applySavedVolume = false)
 		{
 			if (!this.IsJoined)
@@ -2815,19 +2814,19 @@ public class DiscordManager
 			callMembersChanged(this);
 		}
 
-		// Token: 0x06001694 RID: 5780 RVA: 0x00085D7C File Offset: 0x00083F7C
+		// Token: 0x0600169E RID: 5790 RVA: 0x00085E6C File Offset: 0x0008406C
 		public bool TryGetMember(ulong _userId, out DiscordManager.CallInfo.MemberState _state)
 		{
 			return this.callMembersCurrent.TryGetValue(_userId, out _state);
 		}
 
-		// Token: 0x06001695 RID: 5781 RVA: 0x00085D8B File Offset: 0x00083F8B
+		// Token: 0x0600169F RID: 5791 RVA: 0x00085E7B File Offset: 0x0008407B
 		public void GetMembers(List<ulong> _target)
 		{
 			this.callMembersCurrent.CopyKeysTo<ulong, DiscordManager.CallInfo.MemberState>(_target);
 		}
 
-		// Token: 0x06001696 RID: 5782 RVA: 0x00085D9C File Offset: 0x00083F9C
+		// Token: 0x060016A0 RID: 5792 RVA: 0x00085E8C File Offset: 0x0008408C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnCallStatusChanged(Call.Status _status, Call.Error _error, int _errorDetail)
 		{
@@ -2889,7 +2888,7 @@ public class DiscordManager
 			callStatusChanged(this, this.Status);
 		}
 
-		// Token: 0x06001697 RID: 5783 RVA: 0x00085EF8 File Offset: 0x000840F8
+		// Token: 0x060016A1 RID: 5793 RVA: 0x00085FE8 File Offset: 0x000841E8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnSpeakingStatusChanged(ulong _userId, bool _isPlayingSound)
 		{
@@ -2917,7 +2916,7 @@ public class DiscordManager
 			voiceStateChanged(flag, _userId);
 		}
 
-		// Token: 0x06001698 RID: 5784 RVA: 0x00085FC4 File Offset: 0x000841C4
+		// Token: 0x060016A2 RID: 5794 RVA: 0x000860B4 File Offset: 0x000842B4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnParticipantChanged(ulong _userId, bool _added)
 		{
@@ -2953,7 +2952,7 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x06001699 RID: 5785 RVA: 0x000860E8 File Offset: 0x000842E8
+		// Token: 0x060016A3 RID: 5795 RVA: 0x000861D8 File Offset: 0x000843D8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnVoiceStateChanged(ulong _userId)
 		{
@@ -2987,7 +2986,7 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x0600169A RID: 5786 RVA: 0x000861FC File Offset: 0x000843FC
+		// Token: 0x060016A4 RID: 5796 RVA: 0x000862EC File Offset: 0x000844EC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnVadModeChanged(bool _auto)
 		{
@@ -2999,7 +2998,7 @@ public class DiscordManager
 			this.call.SetVADThreshold(_auto, vadthreshold.VadThreshold());
 		}
 
-		// Token: 0x0600169B RID: 5787 RVA: 0x00086230 File Offset: 0x00084430
+		// Token: 0x060016A5 RID: 5797 RVA: 0x00086320 File Offset: 0x00084520
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnVadThresholdChanged(int _threshold)
 		{
@@ -3011,7 +3010,7 @@ public class DiscordManager
 			this.call.SetVADThreshold(vadthreshold.Automatic(), (float)_threshold);
 		}
 
-		// Token: 0x0600169C RID: 5788 RVA: 0x00086268 File Offset: 0x00084468
+		// Token: 0x060016A6 RID: 5798 RVA: 0x00086358 File Offset: 0x00084558
 		public void UpdateBlockState(DiscordManager.DiscordUser _user, bool _isBlocked)
 		{
 			DiscordManager.CallInfo.MemberState memberState;
@@ -3022,247 +3021,247 @@ public class DiscordManager
 			_user.LocalMuted = _isBlocked;
 		}
 
-		// Token: 0x04000EE5 RID: 3813
+		// Token: 0x04000EE8 RID: 3816
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static AudioClip soundOtherJoin;
 
-		// Token: 0x04000EE6 RID: 3814
+		// Token: 0x04000EE9 RID: 3817
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static AudioClip soundOtherLeave;
 
-		// Token: 0x04000EE7 RID: 3815
+		// Token: 0x04000EEA RID: 3818
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static AudioClip soundSelfNoManualLeave;
 
-		// Token: 0x04000EE8 RID: 3816
+		// Token: 0x04000EEB RID: 3819
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly DiscordManager.LobbyInfo ownerLobby;
 
-		// Token: 0x04000EE9 RID: 3817
+		// Token: 0x04000EEC RID: 3820
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly DiscordManager ownerManager;
 
-		// Token: 0x04000EEA RID: 3818
+		// Token: 0x04000EED RID: 3821
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Call call;
 
-		// Token: 0x04000EEB RID: 3819
+		// Token: 0x04000EEE RID: 3822
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool startedJoining;
 
-		// Token: 0x04000EEC RID: 3820
+		// Token: 0x04000EEF RID: 3823
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool manualLeave;
 
-		// Token: 0x04000EEF RID: 3823
+		// Token: 0x04000EF2 RID: 3826
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Dictionary<ulong, DiscordManager.CallInfo.MemberState> callMembersCurrent = new Dictionary<ulong, DiscordManager.CallInfo.MemberState>();
 
-		// Token: 0x04000EF0 RID: 3824
+		// Token: 0x04000EF3 RID: 3827
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Dictionary<ulong, DiscordManager.CallInfo.MemberState> callMembersOld = new Dictionary<ulong, DiscordManager.CallInfo.MemberState>();
 
-		// Token: 0x0200030D RID: 781
+		// Token: 0x0200030C RID: 780
 		public struct MemberState
 		{
-			// Token: 0x04000EF1 RID: 3825
+			// Token: 0x04000EF4 RID: 3828
 			public bool Speaking;
 
-			// Token: 0x04000EF2 RID: 3826
+			// Token: 0x04000EF5 RID: 3829
 			public bool Muted;
 
-			// Token: 0x04000EF3 RID: 3827
+			// Token: 0x04000EF6 RID: 3830
 			public bool Deafened;
 		}
 	}
 
-	// Token: 0x0200030F RID: 783
+	// Token: 0x0200030E RID: 782
 	public enum EDiscordStatus
 	{
-		// Token: 0x04000EFA RID: 3834
-		NotInitialized,
-		// Token: 0x04000EFB RID: 3835
-		Disconnected,
-		// Token: 0x04000EFC RID: 3836
-		Ready,
 		// Token: 0x04000EFD RID: 3837
-		Connecting,
+		NotInitialized,
 		// Token: 0x04000EFE RID: 3838
+		Disconnected,
+		// Token: 0x04000EFF RID: 3839
+		Ready,
+		// Token: 0x04000F00 RID: 3840
+		Connecting,
+		// Token: 0x04000F01 RID: 3841
 		Disconnecting
 	}
 
-	// Token: 0x02000310 RID: 784
+	// Token: 0x0200030F RID: 783
 	public enum ELobbyType : byte
 	{
-		// Token: 0x04000F00 RID: 3840
+		// Token: 0x04000F03 RID: 3843
 		Global,
-		// Token: 0x04000F01 RID: 3841
+		// Token: 0x04000F04 RID: 3844
 		Party
 	}
 
-	// Token: 0x02000311 RID: 785
+	// Token: 0x02000310 RID: 784
 	public enum EDiscordAccountType
 	{
-		// Token: 0x04000F03 RID: 3843
+		// Token: 0x04000F06 RID: 3846
 		None,
-		// Token: 0x04000F04 RID: 3844
+		// Token: 0x04000F07 RID: 3847
 		Regular,
-		// Token: 0x04000F05 RID: 3845
+		// Token: 0x04000F08 RID: 3848
 		Provisional
 	}
 
-	// Token: 0x02000312 RID: 786
+	// Token: 0x02000311 RID: 785
 	public enum EFullAccountLoginResult
 	{
-		// Token: 0x04000F07 RID: 3847
-		None,
-		// Token: 0x04000F08 RID: 3848
-		Success,
-		// Token: 0x04000F09 RID: 3849
-		RequestingAuth,
 		// Token: 0x04000F0A RID: 3850
-		AuthAccepted,
+		None,
 		// Token: 0x04000F0B RID: 3851
-		AuthCancelled,
+		Success,
 		// Token: 0x04000F0C RID: 3852
-		AuthFailed,
+		RequestingAuth,
 		// Token: 0x04000F0D RID: 3853
-		TokenExchangeFailed,
+		AuthAccepted,
 		// Token: 0x04000F0E RID: 3854
-		TokenRefreshFailed,
+		AuthCancelled,
 		// Token: 0x04000F0F RID: 3855
-		TokenRevoked,
+		AuthFailed,
 		// Token: 0x04000F10 RID: 3856
-		ConnectionFailed,
+		TokenExchangeFailed,
 		// Token: 0x04000F11 RID: 3857
+		TokenRefreshFailed,
+		// Token: 0x04000F12 RID: 3858
+		TokenRevoked,
+		// Token: 0x04000F13 RID: 3859
+		ConnectionFailed,
+		// Token: 0x04000F14 RID: 3860
+		PlatformError
+	}
+
+	// Token: 0x02000312 RID: 786
+	public enum EProvisionalAccountLoginResult
+	{
+		// Token: 0x04000F16 RID: 3862
+		None,
+		// Token: 0x04000F17 RID: 3863
+		Success,
+		// Token: 0x04000F18 RID: 3864
+		NotSupported,
+		// Token: 0x04000F19 RID: 3865
+		PlatformIdLinkedToDiscordAccount,
+		// Token: 0x04000F1A RID: 3866
+		TokenExchangeFailed,
+		// Token: 0x04000F1B RID: 3867
+		ConnectionFailed,
+		// Token: 0x04000F1C RID: 3868
 		PlatformError
 	}
 
 	// Token: 0x02000313 RID: 787
-	public enum EProvisionalAccountLoginResult
-	{
-		// Token: 0x04000F13 RID: 3859
-		None,
-		// Token: 0x04000F14 RID: 3860
-		Success,
-		// Token: 0x04000F15 RID: 3861
-		NotSupported,
-		// Token: 0x04000F16 RID: 3862
-		PlatformIdLinkedToDiscordAccount,
-		// Token: 0x04000F17 RID: 3863
-		TokenExchangeFailed,
-		// Token: 0x04000F18 RID: 3864
-		ConnectionFailed,
-		// Token: 0x04000F19 RID: 3865
-		PlatformError
-	}
-
-	// Token: 0x02000314 RID: 788
 	public enum EAutoJoinVoiceMode
 	{
-		// Token: 0x04000F1B RID: 3867
+		// Token: 0x04000F1E RID: 3870
 		None,
-		// Token: 0x04000F1C RID: 3868
+		// Token: 0x04000F1F RID: 3871
 		Global,
-		// Token: 0x04000F1D RID: 3869
+		// Token: 0x04000F20 RID: 3872
 		Party
 	}
 
-	// Token: 0x02000315 RID: 789
-	// (Invoke) Token: 0x060016A4 RID: 5796
+	// Token: 0x02000314 RID: 788
+	// (Invoke) Token: 0x060016AE RID: 5806
 	public delegate void UserAuthorizationResultCallback(bool _isDone, DiscordManager.EFullAccountLoginResult _fullAccResult, DiscordManager.EProvisionalAccountLoginResult _provisionalAccResult, bool _isExpectedSuccess);
 
-	// Token: 0x02000316 RID: 790
-	// (Invoke) Token: 0x060016A8 RID: 5800
+	// Token: 0x02000315 RID: 789
+	// (Invoke) Token: 0x060016B2 RID: 5810
 	public delegate void LocalUserChangedCallback(bool _loggedIn);
 
-	// Token: 0x02000317 RID: 791
-	// (Invoke) Token: 0x060016AC RID: 5804
+	// Token: 0x02000316 RID: 790
+	// (Invoke) Token: 0x060016B6 RID: 5814
 	public delegate void LobbyStateChangedCallback(DiscordManager.LobbyInfo _lobby, bool _isReady, bool _isJoined);
 
-	// Token: 0x02000318 RID: 792
-	// (Invoke) Token: 0x060016B0 RID: 5808
+	// Token: 0x02000317 RID: 791
+	// (Invoke) Token: 0x060016BA RID: 5818
 	public delegate void LobbyMembersChangedCallback(DiscordManager.LobbyInfo _lobby);
 
-	// Token: 0x02000319 RID: 793
-	// (Invoke) Token: 0x060016B4 RID: 5812
+	// Token: 0x02000318 RID: 792
+	// (Invoke) Token: 0x060016BE RID: 5822
 	public delegate void CallChangedCallback(DiscordManager.CallInfo _newCall);
 
-	// Token: 0x0200031A RID: 794
-	// (Invoke) Token: 0x060016B8 RID: 5816
+	// Token: 0x02000319 RID: 793
+	// (Invoke) Token: 0x060016C2 RID: 5826
 	public delegate void CallStatusChangedCallback(DiscordManager.CallInfo _call, Call.Status _callStatus);
 
-	// Token: 0x0200031B RID: 795
-	// (Invoke) Token: 0x060016BC RID: 5820
+	// Token: 0x0200031A RID: 794
+	// (Invoke) Token: 0x060016C6 RID: 5830
 	public delegate void CallMembersChangedCallback(DiscordManager.CallInfo _call);
 
-	// Token: 0x0200031C RID: 796
-	// (Invoke) Token: 0x060016C0 RID: 5824
+	// Token: 0x0200031B RID: 795
+	// (Invoke) Token: 0x060016CA RID: 5834
 	public delegate void VoiceStateChangedCallback(bool _self, ulong _userId);
 
-	// Token: 0x0200031D RID: 797
-	// (Invoke) Token: 0x060016C4 RID: 5828
+	// Token: 0x0200031C RID: 796
+	// (Invoke) Token: 0x060016CE RID: 5838
 	public delegate void SelfMuteStateChangedCallback(bool _selfMute, bool _selfDeaf);
 
-	// Token: 0x0200031E RID: 798
-	// (Invoke) Token: 0x060016C8 RID: 5832
+	// Token: 0x0200031D RID: 797
+	// (Invoke) Token: 0x060016D2 RID: 5842
 	public delegate void FriendsListChangedCallback();
 
-	// Token: 0x0200031F RID: 799
-	// (Invoke) Token: 0x060016CC RID: 5836
+	// Token: 0x0200031E RID: 798
+	// (Invoke) Token: 0x060016D6 RID: 5846
 	public delegate void RelationshipChangedCallback(DiscordManager.DiscordUser _user);
 
-	// Token: 0x02000320 RID: 800
-	// (Invoke) Token: 0x060016D0 RID: 5840
+	// Token: 0x0200031F RID: 799
+	// (Invoke) Token: 0x060016DA RID: 5850
 	public delegate void ActivityInviteReceivedCallback(DiscordManager.DiscordUser _user, bool _cleared, ActivityActionTypes _type);
 
-	// Token: 0x02000321 RID: 801
-	// (Invoke) Token: 0x060016D4 RID: 5844
+	// Token: 0x02000320 RID: 800
+	// (Invoke) Token: 0x060016DE RID: 5854
 	public delegate void ActivityJoiningCallback();
 
-	// Token: 0x02000322 RID: 802
-	// (Invoke) Token: 0x060016D8 RID: 5848
+	// Token: 0x02000321 RID: 801
+	// (Invoke) Token: 0x060016E2 RID: 5858
 	public delegate void PendingActionsUpdateCallback(int _pendingActionsCount);
 
-	// Token: 0x02000323 RID: 803
-	// (Invoke) Token: 0x060016DC RID: 5852
+	// Token: 0x02000322 RID: 802
+	// (Invoke) Token: 0x060016E6 RID: 5862
 	public delegate void AudioDevicesChangedCallback(DiscordManager.AudioDeviceConfig _inOutConfig);
 
-	// Token: 0x02000324 RID: 804
+	// Token: 0x02000323 RID: 803
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum LobbyMemberActionType
 	{
-		// Token: 0x04000F1F RID: 3871
+		// Token: 0x04000F22 RID: 3874
 		Add,
-		// Token: 0x04000F20 RID: 3872
+		// Token: 0x04000F23 RID: 3875
 		Remove,
-		// Token: 0x04000F21 RID: 3873
+		// Token: 0x04000F24 RID: 3876
 		Update
 	}
 
-	// Token: 0x02000325 RID: 805
+	// Token: 0x02000324 RID: 804
 	public class AudioDeviceConfig
 	{
-		// Token: 0x17000284 RID: 644
-		// (get) Token: 0x060016DF RID: 5855 RVA: 0x000862B6 File Offset: 0x000844B6
-		// (set) Token: 0x060016E0 RID: 5856 RVA: 0x000862BE File Offset: 0x000844BE
+		// Token: 0x17000283 RID: 643
+		// (get) Token: 0x060016E9 RID: 5865 RVA: 0x000863A6 File Offset: 0x000845A6
+		// (set) Token: 0x060016EA RID: 5866 RVA: 0x000863AE File Offset: 0x000845AE
 		public Dictionary<string, DiscordManager.DiscordAudioDevice> CurrentAudioDevices
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		} = new Dictionary<string, DiscordManager.DiscordAudioDevice>();
 
-		// Token: 0x17000285 RID: 645
-		// (get) Token: 0x060016E1 RID: 5857 RVA: 0x000862C7 File Offset: 0x000844C7
-		// (set) Token: 0x060016E2 RID: 5858 RVA: 0x000862CF File Offset: 0x000844CF
+		// Token: 0x17000284 RID: 644
+		// (get) Token: 0x060016EB RID: 5867 RVA: 0x000863B7 File Offset: 0x000845B7
+		// (set) Token: 0x060016EC RID: 5868 RVA: 0x000863BF File Offset: 0x000845BF
 		public string ActiveAudioDevice
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x17000286 RID: 646
-		// (get) Token: 0x060016E3 RID: 5859 RVA: 0x000862D8 File Offset: 0x000844D8
+		// Token: 0x17000285 RID: 645
+		// (get) Token: 0x060016ED RID: 5869 RVA: 0x000863C8 File Offset: 0x000845C8
 		public string ConfigAudioDevice
 		{
 			get
@@ -3275,14 +3274,14 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x060016E4 RID: 5860 RVA: 0x00086303 File Offset: 0x00084503
+		// Token: 0x060016EE RID: 5870 RVA: 0x000863F3 File Offset: 0x000845F3
 		public AudioDeviceConfig(DiscordManager _owner, bool _isOutput)
 		{
 			this.owner = _owner;
 			this.IsOutput = _isOutput;
 		}
 
-		// Token: 0x060016E5 RID: 5861 RVA: 0x0008632F File Offset: 0x0008452F
+		// Token: 0x060016EF RID: 5871 RVA: 0x0008641F File Offset: 0x0008461F
 		public void UpdateAudioDeviceList()
 		{
 			if (this.owner.client == null)
@@ -3294,7 +3293,7 @@ public class DiscordManager
 			this.getDevices();
 		}
 
-		// Token: 0x060016E6 RID: 5862 RVA: 0x0008635C File Offset: 0x0008455C
+		// Token: 0x060016F0 RID: 5872 RVA: 0x0008644C File Offset: 0x0008464C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void getDevices()
 		{
@@ -3306,7 +3305,7 @@ public class DiscordManager
 			this.owner.client.GetInputDevices(new Discord.Sdk.Client.GetInputDevicesCallback(this.ApplyDevicesFound));
 		}
 
-		// Token: 0x060016E7 RID: 5863 RVA: 0x000863AC File Offset: 0x000845AC
+		// Token: 0x060016F1 RID: 5873 RVA: 0x0008649C File Offset: 0x0008469C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void swapAndClearAudioDeviceList()
 		{
@@ -3317,7 +3316,7 @@ public class DiscordManager
 			this.CurrentAudioDevices.Clear();
 		}
 
-		// Token: 0x060016E8 RID: 5864 RVA: 0x000863E4 File Offset: 0x000845E4
+		// Token: 0x060016F2 RID: 5874 RVA: 0x000864D4 File Offset: 0x000846D4
 		public void ApplyDevicesFound(AudioDevice[] _devices)
 		{
 			this.swapAndClearAudioDeviceList();
@@ -3334,7 +3333,7 @@ public class DiscordManager
 			this.owner.client.GetCurrentInputDevice(new Discord.Sdk.Client.GetCurrentInputDeviceCallback(this.getCurrentDeviceCallbackFn));
 		}
 
-		// Token: 0x060016E9 RID: 5865 RVA: 0x0008646C File Offset: 0x0008466C
+		// Token: 0x060016F3 RID: 5875 RVA: 0x0008655C File Offset: 0x0008475C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void getCurrentDeviceCallbackFn(AudioDevice _device)
 		{
@@ -3382,22 +3381,22 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x04000F22 RID: 3874
+		// Token: 0x04000F25 RID: 3877
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly DiscordManager owner;
 
-		// Token: 0x04000F23 RID: 3875
+		// Token: 0x04000F26 RID: 3878
 		public readonly bool IsOutput;
 
-		// Token: 0x04000F25 RID: 3877
+		// Token: 0x04000F28 RID: 3880
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Dictionary<string, DiscordManager.DiscordAudioDevice> oldAudioDevices = new Dictionary<string, DiscordManager.DiscordAudioDevice>();
 	}
 
-	// Token: 0x02000327 RID: 807
+	// Token: 0x02000326 RID: 806
 	public class DiscordAudioDevice : IPartyVoice.VoiceAudioDevice
 	{
-		// Token: 0x060016EE RID: 5870 RVA: 0x00086655 File Offset: 0x00084855
+		// Token: 0x060016F8 RID: 5880 RVA: 0x00086745 File Offset: 0x00084945
 		public DiscordAudioDevice(AudioDevice _device, bool _isOutput)
 			: base(_isOutput, _device.IsDefault())
 		{
@@ -3405,7 +3404,7 @@ public class DiscordManager
 			this.name = _device.Name();
 		}
 
-		// Token: 0x060016EF RID: 5871 RVA: 0x0008667C File Offset: 0x0008487C
+		// Token: 0x060016F9 RID: 5881 RVA: 0x0008676C File Offset: 0x0008496C
 		public override string ToString()
 		{
 			if (!this.IsDefault)
@@ -3415,8 +3414,8 @@ public class DiscordManager
 			return "(Default) " + this.name;
 		}
 
-		// Token: 0x17000287 RID: 647
-		// (get) Token: 0x060016F0 RID: 5872 RVA: 0x0008669D File Offset: 0x0008489D
+		// Token: 0x17000286 RID: 646
+		// (get) Token: 0x060016FA RID: 5882 RVA: 0x0008678D File Offset: 0x0008498D
 		public override string Identifier
 		{
 			get
@@ -3425,56 +3424,56 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x04000F2A RID: 3882
+		// Token: 0x04000F2D RID: 3885
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly string id;
 
-		// Token: 0x04000F2B RID: 3883
+		// Token: 0x04000F2E RID: 3886
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly string name;
 	}
 
-	// Token: 0x02000328 RID: 808
+	// Token: 0x02000327 RID: 807
 	public class DiscordSettings
 	{
 		// Token: 0x14000015 RID: 21
-		// (add) Token: 0x060016F1 RID: 5873 RVA: 0x000866A8 File Offset: 0x000848A8
-		// (remove) Token: 0x060016F2 RID: 5874 RVA: 0x000866E0 File Offset: 0x000848E0
+		// (add) Token: 0x060016FB RID: 5883 RVA: 0x00086798 File Offset: 0x00084998
+		// (remove) Token: 0x060016FC RID: 5884 RVA: 0x000867D0 File Offset: 0x000849D0
 		public event Action<string> OutputDeviceChanged;
 
 		// Token: 0x14000016 RID: 22
-		// (add) Token: 0x060016F3 RID: 5875 RVA: 0x00086718 File Offset: 0x00084918
-		// (remove) Token: 0x060016F4 RID: 5876 RVA: 0x00086750 File Offset: 0x00084950
+		// (add) Token: 0x060016FD RID: 5885 RVA: 0x00086808 File Offset: 0x00084A08
+		// (remove) Token: 0x060016FE RID: 5886 RVA: 0x00086840 File Offset: 0x00084A40
 		public event Action<string> InputDeviceChanged;
 
 		// Token: 0x14000017 RID: 23
-		// (add) Token: 0x060016F5 RID: 5877 RVA: 0x00086788 File Offset: 0x00084988
-		// (remove) Token: 0x060016F6 RID: 5878 RVA: 0x000867C0 File Offset: 0x000849C0
+		// (add) Token: 0x060016FF RID: 5887 RVA: 0x00086878 File Offset: 0x00084A78
+		// (remove) Token: 0x06001700 RID: 5888 RVA: 0x000868B0 File Offset: 0x00084AB0
 		public event Action<int> OutputVolumeChanged;
 
 		// Token: 0x14000018 RID: 24
-		// (add) Token: 0x060016F7 RID: 5879 RVA: 0x000867F8 File Offset: 0x000849F8
-		// (remove) Token: 0x060016F8 RID: 5880 RVA: 0x00086830 File Offset: 0x00084A30
+		// (add) Token: 0x06001701 RID: 5889 RVA: 0x000868E8 File Offset: 0x00084AE8
+		// (remove) Token: 0x06001702 RID: 5890 RVA: 0x00086920 File Offset: 0x00084B20
 		public event Action<int> InputVolumeChanged;
 
 		// Token: 0x14000019 RID: 25
-		// (add) Token: 0x060016F9 RID: 5881 RVA: 0x00086868 File Offset: 0x00084A68
-		// (remove) Token: 0x060016FA RID: 5882 RVA: 0x000868A0 File Offset: 0x00084AA0
+		// (add) Token: 0x06001703 RID: 5891 RVA: 0x00086958 File Offset: 0x00084B58
+		// (remove) Token: 0x06001704 RID: 5892 RVA: 0x00086990 File Offset: 0x00084B90
 		public event Action<bool> VoiceModePttChanged;
 
 		// Token: 0x1400001A RID: 26
-		// (add) Token: 0x060016FB RID: 5883 RVA: 0x000868D8 File Offset: 0x00084AD8
-		// (remove) Token: 0x060016FC RID: 5884 RVA: 0x00086910 File Offset: 0x00084B10
+		// (add) Token: 0x06001705 RID: 5893 RVA: 0x000869C8 File Offset: 0x00084BC8
+		// (remove) Token: 0x06001706 RID: 5894 RVA: 0x00086A00 File Offset: 0x00084C00
 		public event Action<bool> VoiceVadModeChanged;
 
 		// Token: 0x1400001B RID: 27
-		// (add) Token: 0x060016FD RID: 5885 RVA: 0x00086948 File Offset: 0x00084B48
-		// (remove) Token: 0x060016FE RID: 5886 RVA: 0x00086980 File Offset: 0x00084B80
+		// (add) Token: 0x06001707 RID: 5895 RVA: 0x00086A38 File Offset: 0x00084C38
+		// (remove) Token: 0x06001708 RID: 5896 RVA: 0x00086A70 File Offset: 0x00084C70
 		public event Action<int> VoiceVadThresholdChanged;
 
-		// Token: 0x17000288 RID: 648
-		// (get) Token: 0x060016FF RID: 5887 RVA: 0x000869B5 File Offset: 0x00084BB5
-		// (set) Token: 0x06001700 RID: 5888 RVA: 0x000869C1 File Offset: 0x00084BC1
+		// Token: 0x17000287 RID: 647
+		// (get) Token: 0x06001709 RID: 5897 RVA: 0x00086AA5 File Offset: 0x00084CA5
+		// (set) Token: 0x0600170A RID: 5898 RVA: 0x00086AB1 File Offset: 0x00084CB1
 		public bool DiscordFirstTimeInfoShown
 		{
 			get
@@ -3487,9 +3486,9 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x17000289 RID: 649
-		// (get) Token: 0x06001701 RID: 5889 RVA: 0x000869CE File Offset: 0x00084BCE
-		// (set) Token: 0x06001702 RID: 5890 RVA: 0x000869DA File Offset: 0x00084BDA
+		// Token: 0x17000288 RID: 648
+		// (get) Token: 0x0600170B RID: 5899 RVA: 0x00086ABE File Offset: 0x00084CBE
+		// (set) Token: 0x0600170C RID: 5900 RVA: 0x00086ACA File Offset: 0x00084CCA
 		public bool DiscordDisabled
 		{
 			get
@@ -3502,9 +3501,9 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x1700028A RID: 650
-		// (get) Token: 0x06001703 RID: 5891 RVA: 0x000869E7 File Offset: 0x00084BE7
-		// (set) Token: 0x06001704 RID: 5892 RVA: 0x000869F3 File Offset: 0x00084BF3
+		// Token: 0x17000289 RID: 649
+		// (get) Token: 0x0600170D RID: 5901 RVA: 0x00086AD7 File Offset: 0x00084CD7
+		// (set) Token: 0x0600170E RID: 5902 RVA: 0x00086AE3 File Offset: 0x00084CE3
 		public DiscordManager.EDiscordAccountType LastAccountType
 		{
 			get
@@ -3517,9 +3516,9 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x1700028B RID: 651
-		// (get) Token: 0x06001705 RID: 5893 RVA: 0x00086A00 File Offset: 0x00084C00
-		// (set) Token: 0x06001706 RID: 5894 RVA: 0x00086A0C File Offset: 0x00084C0C
+		// Token: 0x1700028A RID: 650
+		// (get) Token: 0x0600170F RID: 5903 RVA: 0x00086AF0 File Offset: 0x00084CF0
+		// (set) Token: 0x06001710 RID: 5904 RVA: 0x00086AFC File Offset: 0x00084CFC
 		public string AccessToken
 		{
 			get
@@ -3532,9 +3531,9 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x1700028C RID: 652
-		// (get) Token: 0x06001707 RID: 5895 RVA: 0x00086A19 File Offset: 0x00084C19
-		// (set) Token: 0x06001708 RID: 5896 RVA: 0x00086A25 File Offset: 0x00084C25
+		// Token: 0x1700028B RID: 651
+		// (get) Token: 0x06001711 RID: 5905 RVA: 0x00086B09 File Offset: 0x00084D09
+		// (set) Token: 0x06001712 RID: 5906 RVA: 0x00086B15 File Offset: 0x00084D15
 		public string RefreshToken
 		{
 			get
@@ -3547,9 +3546,9 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x1700028D RID: 653
-		// (get) Token: 0x06001709 RID: 5897 RVA: 0x00086A32 File Offset: 0x00084C32
-		// (set) Token: 0x0600170A RID: 5898 RVA: 0x00086A3E File Offset: 0x00084C3E
+		// Token: 0x1700028C RID: 652
+		// (get) Token: 0x06001713 RID: 5907 RVA: 0x00086B22 File Offset: 0x00084D22
+		// (set) Token: 0x06001714 RID: 5908 RVA: 0x00086B2E File Offset: 0x00084D2E
 		public string SelectedOutputDevice
 		{
 			get
@@ -3562,9 +3561,9 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x1700028E RID: 654
-		// (get) Token: 0x0600170B RID: 5899 RVA: 0x00086A4B File Offset: 0x00084C4B
-		// (set) Token: 0x0600170C RID: 5900 RVA: 0x00086A57 File Offset: 0x00084C57
+		// Token: 0x1700028D RID: 653
+		// (get) Token: 0x06001715 RID: 5909 RVA: 0x00086B3B File Offset: 0x00084D3B
+		// (set) Token: 0x06001716 RID: 5910 RVA: 0x00086B47 File Offset: 0x00084D47
 		public string SelectedInputDevice
 		{
 			get
@@ -3577,9 +3576,9 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x1700028F RID: 655
-		// (get) Token: 0x0600170D RID: 5901 RVA: 0x00086A64 File Offset: 0x00084C64
-		// (set) Token: 0x0600170E RID: 5902 RVA: 0x00086A7B File Offset: 0x00084C7B
+		// Token: 0x1700028E RID: 654
+		// (get) Token: 0x06001717 RID: 5911 RVA: 0x00086B54 File Offset: 0x00084D54
+		// (set) Token: 0x06001718 RID: 5912 RVA: 0x00086B6B File Offset: 0x00084D6B
 		public int OutputVolume
 		{
 			get
@@ -3592,9 +3591,9 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x17000290 RID: 656
-		// (get) Token: 0x0600170F RID: 5903 RVA: 0x00086A8F File Offset: 0x00084C8F
-		// (set) Token: 0x06001710 RID: 5904 RVA: 0x00086AA6 File Offset: 0x00084CA6
+		// Token: 0x1700028F RID: 655
+		// (get) Token: 0x06001719 RID: 5913 RVA: 0x00086B7F File Offset: 0x00084D7F
+		// (set) Token: 0x0600171A RID: 5914 RVA: 0x00086B96 File Offset: 0x00084D96
 		public int InputVolume
 		{
 			get
@@ -3607,9 +3606,9 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x17000291 RID: 657
-		// (get) Token: 0x06001711 RID: 5905 RVA: 0x00086ABA File Offset: 0x00084CBA
-		// (set) Token: 0x06001712 RID: 5906 RVA: 0x00086AC6 File Offset: 0x00084CC6
+		// Token: 0x17000290 RID: 656
+		// (get) Token: 0x0600171B RID: 5915 RVA: 0x00086BAA File Offset: 0x00084DAA
+		// (set) Token: 0x0600171C RID: 5916 RVA: 0x00086BB6 File Offset: 0x00084DB6
 		public bool VoiceModePtt
 		{
 			get
@@ -3622,9 +3621,9 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x17000292 RID: 658
-		// (get) Token: 0x06001713 RID: 5907 RVA: 0x00086AD3 File Offset: 0x00084CD3
-		// (set) Token: 0x06001714 RID: 5908 RVA: 0x00086ADF File Offset: 0x00084CDF
+		// Token: 0x17000291 RID: 657
+		// (get) Token: 0x0600171D RID: 5917 RVA: 0x00086BC3 File Offset: 0x00084DC3
+		// (set) Token: 0x0600171E RID: 5918 RVA: 0x00086BCF File Offset: 0x00084DCF
 		public bool VoiceVadModeAuto
 		{
 			get
@@ -3637,9 +3636,9 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x17000293 RID: 659
-		// (get) Token: 0x06001715 RID: 5909 RVA: 0x00086AEC File Offset: 0x00084CEC
-		// (set) Token: 0x06001716 RID: 5910 RVA: 0x00086AF8 File Offset: 0x00084CF8
+		// Token: 0x17000292 RID: 658
+		// (get) Token: 0x0600171F RID: 5919 RVA: 0x00086BDC File Offset: 0x00084DDC
+		// (set) Token: 0x06001720 RID: 5920 RVA: 0x00086BE8 File Offset: 0x00084DE8
 		public int VoiceVadThreshold
 		{
 			get
@@ -3652,9 +3651,9 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x17000294 RID: 660
-		// (get) Token: 0x06001717 RID: 5911 RVA: 0x00086B05 File Offset: 0x00084D05
-		// (set) Token: 0x06001718 RID: 5912 RVA: 0x00086B11 File Offset: 0x00084D11
+		// Token: 0x17000293 RID: 659
+		// (get) Token: 0x06001721 RID: 5921 RVA: 0x00086BF5 File Offset: 0x00084DF5
+		// (set) Token: 0x06001722 RID: 5922 RVA: 0x00086C01 File Offset: 0x00084E01
 		public bool DmPrivacyMode
 		{
 			get
@@ -3667,9 +3666,9 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x17000295 RID: 661
-		// (get) Token: 0x06001719 RID: 5913 RVA: 0x00086B1E File Offset: 0x00084D1E
-		// (set) Token: 0x0600171A RID: 5914 RVA: 0x00086B2A File Offset: 0x00084D2A
+		// Token: 0x17000294 RID: 660
+		// (get) Token: 0x06001723 RID: 5923 RVA: 0x00086C0E File Offset: 0x00084E0E
+		// (set) Token: 0x06001724 RID: 5924 RVA: 0x00086C1A File Offset: 0x00084E1A
 		public DiscordManager.EAutoJoinVoiceMode AutoJoinVoiceMode
 		{
 			get
@@ -3682,14 +3681,14 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x0600171B RID: 5915 RVA: 0x00086B37 File Offset: 0x00084D37
+		// Token: 0x06001725 RID: 5925 RVA: 0x00086C27 File Offset: 0x00084E27
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DiscordSettings()
 		{
 			GamePrefs.OnGamePrefChanged += this.OnGamePrefChanged;
 		}
 
-		// Token: 0x0600171C RID: 5916 RVA: 0x00086B50 File Offset: 0x00084D50
+		// Token: 0x06001726 RID: 5926 RVA: 0x00086C40 File Offset: 0x00084E40
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnGamePrefChanged(EnumGamePrefs _pref)
 		{
@@ -3770,7 +3769,7 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x0600171D RID: 5917 RVA: 0x00086C28 File Offset: 0x00084E28
+		// Token: 0x06001727 RID: 5927 RVA: 0x00086D18 File Offset: 0x00084F18
 		public static DiscordManager.DiscordSettings Load()
 		{
 			if (!SdPlayerPrefs.HasKey("DiscordSettings"))
@@ -3787,30 +3786,29 @@ public class DiscordManager
 			}
 			catch (JsonException ex)
 			{
-				Log.Error("[Discord] Failed loading legacy settings:");
-				Log.Exception(ex);
+				Log.Exception(ex, "Failed loading legacy settings", "Discord", new SdtdErrorCodes?(SdtdErrorCodes.DeserializeError));
 				discordSettings = new DiscordManager.DiscordSettings();
 			}
 			SdPlayerPrefs.DeleteKey("DiscordSettings");
 			return discordSettings;
 		}
 
-		// Token: 0x0600171E RID: 5918 RVA: 0x00086CB8 File Offset: 0x00084EB8
+		// Token: 0x06001728 RID: 5928 RVA: 0x00086DB0 File Offset: 0x00084FB0
 		public void Save()
 		{
 			Log.Out(string.Format("[Discord] Saving settings with DiscordDisabled={0}", this.DiscordDisabled));
 			GamePrefs.Instance.Save();
 		}
 
-		// Token: 0x04000F33 RID: 3891
+		// Token: 0x04000F36 RID: 3894
 		public const string DiscordSettingsPlayerPrefName = "DiscordSettings";
 
-		// Token: 0x02000329 RID: 809
+		// Token: 0x02000328 RID: 808
 		[PublicizedFrom(EAccessModifier.Private)]
 		public class LegacySettings
 		{
-			// Token: 0x17000296 RID: 662
-			// (set) Token: 0x0600171F RID: 5919 RVA: 0x000869C1 File Offset: 0x00084BC1
+			// Token: 0x17000295 RID: 661
+			// (set) Token: 0x06001729 RID: 5929 RVA: 0x00086AB1 File Offset: 0x00084CB1
 			public bool DiscordFirstTimeInfoShown
 			{
 				set
@@ -3819,8 +3817,8 @@ public class DiscordManager
 				}
 			}
 
-			// Token: 0x17000297 RID: 663
-			// (set) Token: 0x06001720 RID: 5920 RVA: 0x000869DA File Offset: 0x00084BDA
+			// Token: 0x17000296 RID: 662
+			// (set) Token: 0x0600172A RID: 5930 RVA: 0x00086ACA File Offset: 0x00084CCA
 			public bool DiscordDisabled
 			{
 				set
@@ -3829,8 +3827,8 @@ public class DiscordManager
 				}
 			}
 
-			// Token: 0x17000298 RID: 664
-			// (set) Token: 0x06001721 RID: 5921 RVA: 0x000869F3 File Offset: 0x00084BF3
+			// Token: 0x17000297 RID: 663
+			// (set) Token: 0x0600172B RID: 5931 RVA: 0x00086AE3 File Offset: 0x00084CE3
 			public DiscordManager.EDiscordAccountType LastAccountType
 			{
 				set
@@ -3839,8 +3837,8 @@ public class DiscordManager
 				}
 			}
 
-			// Token: 0x17000299 RID: 665
-			// (set) Token: 0x06001722 RID: 5922 RVA: 0x00086A0C File Offset: 0x00084C0C
+			// Token: 0x17000298 RID: 664
+			// (set) Token: 0x0600172C RID: 5932 RVA: 0x00086AFC File Offset: 0x00084CFC
 			public string AccessToken
 			{
 				set
@@ -3849,8 +3847,8 @@ public class DiscordManager
 				}
 			}
 
-			// Token: 0x1700029A RID: 666
-			// (set) Token: 0x06001723 RID: 5923 RVA: 0x00086A25 File Offset: 0x00084C25
+			// Token: 0x17000299 RID: 665
+			// (set) Token: 0x0600172D RID: 5933 RVA: 0x00086B15 File Offset: 0x00084D15
 			public string RefreshToken
 			{
 				set
@@ -3859,8 +3857,8 @@ public class DiscordManager
 				}
 			}
 
-			// Token: 0x1700029B RID: 667
-			// (set) Token: 0x06001724 RID: 5924 RVA: 0x00086A3E File Offset: 0x00084C3E
+			// Token: 0x1700029A RID: 666
+			// (set) Token: 0x0600172E RID: 5934 RVA: 0x00086B2E File Offset: 0x00084D2E
 			public string SelectedOutputDevice
 			{
 				set
@@ -3869,8 +3867,8 @@ public class DiscordManager
 				}
 			}
 
-			// Token: 0x1700029C RID: 668
-			// (set) Token: 0x06001725 RID: 5925 RVA: 0x00086A57 File Offset: 0x00084C57
+			// Token: 0x1700029B RID: 667
+			// (set) Token: 0x0600172F RID: 5935 RVA: 0x00086B47 File Offset: 0x00084D47
 			public string SelectedInputDevice
 			{
 				set
@@ -3879,8 +3877,8 @@ public class DiscordManager
 				}
 			}
 
-			// Token: 0x1700029D RID: 669
-			// (set) Token: 0x06001726 RID: 5926 RVA: 0x00086A7B File Offset: 0x00084C7B
+			// Token: 0x1700029C RID: 668
+			// (set) Token: 0x06001730 RID: 5936 RVA: 0x00086B6B File Offset: 0x00084D6B
 			public int OutputVolume
 			{
 				set
@@ -3889,8 +3887,8 @@ public class DiscordManager
 				}
 			}
 
-			// Token: 0x1700029E RID: 670
-			// (set) Token: 0x06001727 RID: 5927 RVA: 0x00086AA6 File Offset: 0x00084CA6
+			// Token: 0x1700029D RID: 669
+			// (set) Token: 0x06001731 RID: 5937 RVA: 0x00086B96 File Offset: 0x00084D96
 			public int InputVolume
 			{
 				set
@@ -3899,8 +3897,8 @@ public class DiscordManager
 				}
 			}
 
-			// Token: 0x1700029F RID: 671
-			// (set) Token: 0x06001728 RID: 5928 RVA: 0x00086AC6 File Offset: 0x00084CC6
+			// Token: 0x1700029E RID: 670
+			// (set) Token: 0x06001732 RID: 5938 RVA: 0x00086BB6 File Offset: 0x00084DB6
 			public bool VoiceModePtt
 			{
 				set
@@ -3909,8 +3907,8 @@ public class DiscordManager
 				}
 			}
 
-			// Token: 0x170002A0 RID: 672
-			// (set) Token: 0x06001729 RID: 5929 RVA: 0x00086ADF File Offset: 0x00084CDF
+			// Token: 0x1700029F RID: 671
+			// (set) Token: 0x06001733 RID: 5939 RVA: 0x00086BCF File Offset: 0x00084DCF
 			public bool VoiceVadModeAuto
 			{
 				set
@@ -3919,8 +3917,8 @@ public class DiscordManager
 				}
 			}
 
-			// Token: 0x170002A1 RID: 673
-			// (set) Token: 0x0600172A RID: 5930 RVA: 0x00086AF8 File Offset: 0x00084CF8
+			// Token: 0x170002A0 RID: 672
+			// (set) Token: 0x06001734 RID: 5940 RVA: 0x00086BE8 File Offset: 0x00084DE8
 			public int VoiceVadThreshold
 			{
 				set
@@ -3929,8 +3927,8 @@ public class DiscordManager
 				}
 			}
 
-			// Token: 0x170002A2 RID: 674
-			// (set) Token: 0x0600172B RID: 5931 RVA: 0x00086B11 File Offset: 0x00084D11
+			// Token: 0x170002A1 RID: 673
+			// (set) Token: 0x06001735 RID: 5941 RVA: 0x00086C01 File Offset: 0x00084E01
 			public bool DmPrivacyMode
 			{
 				set
@@ -3939,8 +3937,8 @@ public class DiscordManager
 				}
 			}
 
-			// Token: 0x170002A3 RID: 675
-			// (set) Token: 0x0600172C RID: 5932 RVA: 0x00086B2A File Offset: 0x00084D2A
+			// Token: 0x170002A2 RID: 674
+			// (set) Token: 0x06001736 RID: 5942 RVA: 0x00086C1A File Offset: 0x00084E1A
 			public DiscordManager.EAutoJoinVoiceMode AutoJoinVoiceMode
 			{
 				set
@@ -3951,20 +3949,20 @@ public class DiscordManager
 		}
 	}
 
-	// Token: 0x0200032A RID: 810
+	// Token: 0x02000329 RID: 809
 	public class DiscordUser : IDisposable, IEquatable<DiscordManager.DiscordUser>
 	{
-		// Token: 0x170002A4 RID: 676
-		// (get) Token: 0x0600172E RID: 5934 RVA: 0x00086CDE File Offset: 0x00084EDE
-		// (set) Token: 0x0600172F RID: 5935 RVA: 0x00086CE6 File Offset: 0x00084EE6
+		// Token: 0x170002A3 RID: 675
+		// (get) Token: 0x06001738 RID: 5944 RVA: 0x00086DD6 File Offset: 0x00084FD6
+		// (set) Token: 0x06001739 RID: 5945 RVA: 0x00086DDE File Offset: 0x00084FDE
 		public bool IsProvisionalAccount
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x170002A5 RID: 677
-		// (get) Token: 0x06001730 RID: 5936 RVA: 0x00086CEF File Offset: 0x00084EEF
+		// Token: 0x170002A4 RID: 676
+		// (get) Token: 0x0600173A RID: 5946 RVA: 0x00086DE7 File Offset: 0x00084FE7
 		public StatusType DiscordState
 		{
 			get
@@ -3978,8 +3976,8 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x170002A6 RID: 678
-		// (get) Token: 0x06001731 RID: 5937 RVA: 0x00086D02 File Offset: 0x00084F02
+		// Token: 0x170002A5 RID: 677
+		// (get) Token: 0x0600173B RID: 5947 RVA: 0x00086DFA File Offset: 0x00084FFA
 		public string DiscordStateLocalized
 		{
 			get
@@ -3990,8 +3988,8 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x170002A7 RID: 679
-		// (get) Token: 0x06001732 RID: 5938 RVA: 0x00086D2C File Offset: 0x00084F2C
+		// Token: 0x170002A6 RID: 678
+		// (get) Token: 0x0600173C RID: 5948 RVA: 0x00086E24 File Offset: 0x00085024
 		public string DisplayName
 		{
 			get
@@ -4000,8 +3998,8 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x170002A8 RID: 680
-		// (get) Token: 0x06001733 RID: 5939 RVA: 0x00086D3E File Offset: 0x00084F3E
+		// Token: 0x170002A7 RID: 679
+		// (get) Token: 0x0600173D RID: 5949 RVA: 0x00086E36 File Offset: 0x00085036
 		public string DiscordDisplayName
 		{
 			get
@@ -4010,8 +4008,8 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x170002A9 RID: 681
-		// (get) Token: 0x06001734 RID: 5940 RVA: 0x00086D4F File Offset: 0x00084F4F
+		// Token: 0x170002A8 RID: 680
+		// (get) Token: 0x0600173E RID: 5950 RVA: 0x00086E47 File Offset: 0x00085047
 		public string DiscordUserName
 		{
 			get
@@ -4021,8 +4019,8 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x170002AA RID: 682
-		// (get) Token: 0x06001735 RID: 5941 RVA: 0x00086D6C File Offset: 0x00084F6C
+		// Token: 0x170002A9 RID: 681
+		// (get) Token: 0x0600173F RID: 5951 RVA: 0x00086E64 File Offset: 0x00085064
 		public string PlayerName
 		{
 			get
@@ -4031,8 +4029,8 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x170002AB RID: 683
-		// (get) Token: 0x06001736 RID: 5942 RVA: 0x00086D7D File Offset: 0x00084F7D
+		// Token: 0x170002AA RID: 682
+		// (get) Token: 0x06001740 RID: 5952 RVA: 0x00086E75 File Offset: 0x00085075
 		public Texture2D Avatar
 		{
 			get
@@ -4041,8 +4039,8 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x170002AC RID: 684
-		// (get) Token: 0x06001737 RID: 5943 RVA: 0x00086D85 File Offset: 0x00084F85
+		// Token: 0x170002AB RID: 683
+		// (get) Token: 0x06001741 RID: 5953 RVA: 0x00086E7D File Offset: 0x0008507D
 		public bool InGlobalLobby
 		{
 			get
@@ -4051,8 +4049,8 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x170002AD RID: 685
-		// (get) Token: 0x06001738 RID: 5944 RVA: 0x00086D9D File Offset: 0x00084F9D
+		// Token: 0x170002AC RID: 684
+		// (get) Token: 0x06001742 RID: 5954 RVA: 0x00086E95 File Offset: 0x00085095
 		public bool InPartyLobby
 		{
 			get
@@ -4061,8 +4059,8 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x170002AE RID: 686
-		// (get) Token: 0x06001739 RID: 5945 RVA: 0x00086DB5 File Offset: 0x00084FB5
+		// Token: 0x170002AD RID: 685
+		// (get) Token: 0x06001743 RID: 5955 RVA: 0x00086EAD File Offset: 0x000850AD
 		public bool PendingAction
 		{
 			get
@@ -4071,7 +4069,7 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x0600173A RID: 5946 RVA: 0x00086DCF File Offset: 0x00084FCF
+		// Token: 0x06001744 RID: 5956 RVA: 0x00086EC7 File Offset: 0x000850C7
 		public DiscordUser(DiscordManager _ownerManager, ulong _id, bool _isLocalAccount = false)
 		{
 			this.ownerManager = _ownerManager;
@@ -4080,7 +4078,7 @@ public class DiscordManager
 			this.TryUpdateDiscordHandle();
 		}
 
-		// Token: 0x0600173B RID: 5947 RVA: 0x00086DF4 File Offset: 0x00084FF4
+		// Token: 0x06001745 RID: 5957 RVA: 0x00086EEC File Offset: 0x000850EC
 		public void TryUpdateDiscordHandle()
 		{
 			this.userHandle = ((!this.ownerManager.IsReady) ? null : this.ownerManager.client.GetUser(this.ID));
@@ -4092,7 +4090,7 @@ public class DiscordManager
 			this.UpdateRelationship();
 		}
 
-		// Token: 0x0600173C RID: 5948 RVA: 0x00086E54 File Offset: 0x00085054
+		// Token: 0x06001746 RID: 5958 RVA: 0x00086F4C File Offset: 0x0008514C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void updateDisplayName()
 		{
@@ -4108,7 +4106,7 @@ public class DiscordManager
 			this.discordDisplayName = text;
 		}
 
-		// Token: 0x0600173D RID: 5949 RVA: 0x00086EB1 File Offset: 0x000850B1
+		// Token: 0x06001747 RID: 5959 RVA: 0x00086FA9 File Offset: 0x000851A9
 		public void RequestAvatar()
 		{
 			if (!this.avatarStartedDownload && this.userHandle != null)
@@ -4117,7 +4115,7 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x0600173E RID: 5950 RVA: 0x00086ECF File Offset: 0x000850CF
+		// Token: 0x06001748 RID: 5960 RVA: 0x00086FC7 File Offset: 0x000851C7
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator downloadDiscordAvatar()
 		{
@@ -4129,7 +4127,7 @@ public class DiscordManager
 			}
 			catch (Exception ex)
 			{
-				Log.Exception(ex);
+				Log.Exception(ex, "Failed to download Avatar", "Discord", new SdtdErrorCodes?(SdtdErrorCodes.DiscordException));
 			}
 			if (string.IsNullOrEmpty(text))
 			{
@@ -4171,7 +4169,7 @@ public class DiscordManager
 			yield break;
 		}
 
-		// Token: 0x0600173F RID: 5951 RVA: 0x00086EE0 File Offset: 0x000850E0
+		// Token: 0x06001749 RID: 5961 RVA: 0x00086FD8 File Offset: 0x000851D8
 		public void UpdatePlayerName(EntityPlayer _entity = null)
 		{
 			if (_entity != null)
@@ -4197,8 +4195,8 @@ public class DiscordManager
 			friendsListChanged();
 		}
 
-		// Token: 0x170002AF RID: 687
-		// (get) Token: 0x06001740 RID: 5952 RVA: 0x00086F6C File Offset: 0x0008516C
+		// Token: 0x170002AE RID: 686
+		// (get) Token: 0x0600174A RID: 5962 RVA: 0x00087064 File Offset: 0x00085264
 		public bool InCurrentVoice
 		{
 			get
@@ -4209,9 +4207,9 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x170002B0 RID: 688
-		// (get) Token: 0x06001741 RID: 5953 RVA: 0x00086F9C File Offset: 0x0008519C
-		// (set) Token: 0x06001742 RID: 5954 RVA: 0x00086FCC File Offset: 0x000851CC
+		// Token: 0x170002AF RID: 687
+		// (get) Token: 0x0600174B RID: 5963 RVA: 0x00087094 File Offset: 0x00085294
+		// (set) Token: 0x0600174C RID: 5964 RVA: 0x000870C4 File Offset: 0x000852C4
 		public double Volume
 		{
 			get
@@ -4233,8 +4231,8 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x170002B1 RID: 689
-		// (get) Token: 0x06001743 RID: 5955 RVA: 0x00087030 File Offset: 0x00085230
+		// Token: 0x170002B0 RID: 688
+		// (get) Token: 0x0600174D RID: 5965 RVA: 0x00087128 File Offset: 0x00085328
 		public bool IsSpeaking
 		{
 			get
@@ -4245,8 +4243,8 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x170002B2 RID: 690
-		// (get) Token: 0x06001744 RID: 5956 RVA: 0x0008706B File Offset: 0x0008526B
+		// Token: 0x170002B1 RID: 689
+		// (get) Token: 0x0600174E RID: 5966 RVA: 0x00087163 File Offset: 0x00085363
 		public bool IsMutedLocalOrRemote
 		{
 			get
@@ -4255,9 +4253,9 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x170002B3 RID: 691
-		// (get) Token: 0x06001745 RID: 5957 RVA: 0x00087080 File Offset: 0x00085280
-		// (set) Token: 0x06001746 RID: 5958 RVA: 0x000870D8 File Offset: 0x000852D8
+		// Token: 0x170002B2 RID: 690
+		// (get) Token: 0x0600174F RID: 5967 RVA: 0x00087178 File Offset: 0x00085378
+		// (set) Token: 0x06001750 RID: 5968 RVA: 0x000871D0 File Offset: 0x000853D0
 		public bool LocalMuted
 		{
 			get
@@ -4292,8 +4290,8 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x170002B4 RID: 692
-		// (get) Token: 0x06001747 RID: 5959 RVA: 0x00087108 File Offset: 0x00085308
+		// Token: 0x170002B3 RID: 691
+		// (get) Token: 0x06001751 RID: 5969 RVA: 0x00087200 File Offset: 0x00085400
 		public bool IsMuted
 		{
 			get
@@ -4304,8 +4302,8 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x170002B5 RID: 693
-		// (get) Token: 0x06001748 RID: 5960 RVA: 0x00087144 File Offset: 0x00085344
+		// Token: 0x170002B4 RID: 692
+		// (get) Token: 0x06001752 RID: 5970 RVA: 0x0008723C File Offset: 0x0008543C
 		public bool IsDeafened
 		{
 			get
@@ -4316,8 +4314,8 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x170002B6 RID: 694
-		// (get) Token: 0x06001749 RID: 5961 RVA: 0x00087180 File Offset: 0x00085380
+		// Token: 0x170002B5 RID: 693
+		// (get) Token: 0x06001753 RID: 5971 RVA: 0x00087278 File Offset: 0x00085478
 		public IPartyVoice.EVoiceMemberState VoiceState
 		{
 			get
@@ -4340,26 +4338,26 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x170002B7 RID: 695
-		// (get) Token: 0x0600174A RID: 5962 RVA: 0x000871D2 File Offset: 0x000853D2
-		// (set) Token: 0x0600174B RID: 5963 RVA: 0x000871DA File Offset: 0x000853DA
+		// Token: 0x170002B6 RID: 694
+		// (get) Token: 0x06001754 RID: 5972 RVA: 0x000872CA File Offset: 0x000854CA
+		// (set) Token: 0x06001755 RID: 5973 RVA: 0x000872D2 File Offset: 0x000854D2
 		public RelationshipType DiscordRelationship
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x170002B8 RID: 696
-		// (get) Token: 0x0600174C RID: 5964 RVA: 0x000871E3 File Offset: 0x000853E3
-		// (set) Token: 0x0600174D RID: 5965 RVA: 0x000871EB File Offset: 0x000853EB
+		// Token: 0x170002B7 RID: 695
+		// (get) Token: 0x06001756 RID: 5974 RVA: 0x000872DB File Offset: 0x000854DB
+		// (set) Token: 0x06001757 RID: 5975 RVA: 0x000872E3 File Offset: 0x000854E3
 		public RelationshipType GameRelationship
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x170002B9 RID: 697
-		// (get) Token: 0x0600174E RID: 5966 RVA: 0x000871F4 File Offset: 0x000853F4
+		// Token: 0x170002B8 RID: 696
+		// (get) Token: 0x06001758 RID: 5976 RVA: 0x000872EC File Offset: 0x000854EC
 		public bool IsDiscordFriend
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -4369,8 +4367,8 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x170002BA RID: 698
-		// (get) Token: 0x0600174F RID: 5967 RVA: 0x000871FF File Offset: 0x000853FF
+		// Token: 0x170002B9 RID: 697
+		// (get) Token: 0x06001759 RID: 5977 RVA: 0x000872F7 File Offset: 0x000854F7
 		public bool IsGameFriend
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -4380,8 +4378,8 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x170002BB RID: 699
-		// (get) Token: 0x06001750 RID: 5968 RVA: 0x0008720A File Offset: 0x0008540A
+		// Token: 0x170002BA RID: 698
+		// (get) Token: 0x0600175A RID: 5978 RVA: 0x00087302 File Offset: 0x00085502
 		public bool IsFriend
 		{
 			get
@@ -4390,8 +4388,8 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x170002BC RID: 700
-		// (get) Token: 0x06001751 RID: 5969 RVA: 0x0008721C File Offset: 0x0008541C
+		// Token: 0x170002BB RID: 699
+		// (get) Token: 0x0600175B RID: 5979 RVA: 0x00087314 File Offset: 0x00085514
 		public bool IsBlocked
 		{
 			get
@@ -4400,8 +4398,8 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x170002BD RID: 701
-		// (get) Token: 0x06001752 RID: 5970 RVA: 0x00087227 File Offset: 0x00085427
+		// Token: 0x170002BC RID: 700
+		// (get) Token: 0x0600175C RID: 5980 RVA: 0x0008731F File Offset: 0x0008551F
 		public bool PendingFriendRequest
 		{
 			get
@@ -4410,7 +4408,7 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x06001753 RID: 5971 RVA: 0x00087248 File Offset: 0x00085448
+		// Token: 0x0600175D RID: 5981 RVA: 0x00087340 File Offset: 0x00085540
 		public void UpdateRelationship()
 		{
 			if (this.ownerManager.IsReady)
@@ -4432,7 +4430,7 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x06001754 RID: 5972 RVA: 0x000872D4 File Offset: 0x000854D4
+		// Token: 0x0600175E RID: 5982 RVA: 0x000873CC File Offset: 0x000855CC
 		public void SendFriendRequest(bool _gameFriend)
 		{
 			if (!this.ownerManager.IsReady)
@@ -4462,7 +4460,7 @@ public class DiscordManager
 			this.ownerManager.client.SendDiscordFriendRequestById(this.ID, new Discord.Sdk.Client.UpdateRelationshipCallback(DiscordManager.DiscordUser.<SendFriendRequest>g__SendRequestCallback|77_0));
 		}
 
-		// Token: 0x06001755 RID: 5973 RVA: 0x000873C8 File Offset: 0x000855C8
+		// Token: 0x0600175F RID: 5983 RVA: 0x000874C0 File Offset: 0x000856C0
 		public void DeclineFriendRequest(bool _gameFriend)
 		{
 			if (!this.ownerManager.IsReady)
@@ -4484,7 +4482,7 @@ public class DiscordManager
 			this.ownerManager.client.RejectDiscordFriendRequest(this.ID, new Discord.Sdk.Client.UpdateRelationshipCallback(DiscordManager.DiscordUser.<DeclineFriendRequest>g__RejectRequestCallback|78_0));
 		}
 
-		// Token: 0x06001756 RID: 5974 RVA: 0x00087474 File Offset: 0x00085674
+		// Token: 0x06001760 RID: 5984 RVA: 0x0008756C File Offset: 0x0008576C
 		public void RemoveFriend()
 		{
 			if (!this.ownerManager.IsReady)
@@ -4499,7 +4497,7 @@ public class DiscordManager
 			this.ownerManager.client.RemoveDiscordAndGameFriend(this.ID, new Discord.Sdk.Client.UpdateRelationshipCallback(DiscordManager.DiscordUser.<RemoveFriend>g__RemoveFriendCallback|79_0));
 		}
 
-		// Token: 0x06001757 RID: 5975 RVA: 0x000874CC File Offset: 0x000856CC
+		// Token: 0x06001761 RID: 5985 RVA: 0x000875C4 File Offset: 0x000857C4
 		public void BlockUser()
 		{
 			if (!this.ownerManager.IsReady)
@@ -4514,7 +4512,7 @@ public class DiscordManager
 			this.ownerManager.client.BlockUser(this.ID, new Discord.Sdk.Client.UpdateRelationshipCallback(DiscordManager.DiscordUser.<BlockUser>g__BlockUserCallback|80_0));
 		}
 
-		// Token: 0x06001758 RID: 5976 RVA: 0x00087524 File Offset: 0x00085724
+		// Token: 0x06001762 RID: 5986 RVA: 0x0008761C File Offset: 0x0008581C
 		public void UnblockUser()
 		{
 			if (!this.ownerManager.IsReady)
@@ -4529,23 +4527,23 @@ public class DiscordManager
 			this.ownerManager.client.UnblockUser(this.ID, new Discord.Sdk.Client.UpdateRelationshipCallback(DiscordManager.DiscordUser.<UnblockUser>g__UnblockUserUserCallback|81_0));
 		}
 
-		// Token: 0x170002BE RID: 702
-		// (get) Token: 0x06001759 RID: 5977 RVA: 0x0008757B File Offset: 0x0008577B
-		// (set) Token: 0x0600175A RID: 5978 RVA: 0x00087583 File Offset: 0x00085783
+		// Token: 0x170002BD RID: 701
+		// (get) Token: 0x06001763 RID: 5987 RVA: 0x00087673 File Offset: 0x00085873
+		// (set) Token: 0x06001764 RID: 5988 RVA: 0x0008767B File Offset: 0x0008587B
 		public Activity Activity
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x170002BF RID: 703
-		// (get) Token: 0x0600175B RID: 5979 RVA: 0x0008758C File Offset: 0x0008578C
-		// (set) Token: 0x0600175C RID: 5980 RVA: 0x00087594 File Offset: 0x00085794
+		// Token: 0x170002BE RID: 702
+		// (get) Token: 0x06001765 RID: 5989 RVA: 0x00087684 File Offset: 0x00085884
+		// (set) Token: 0x06001766 RID: 5990 RVA: 0x0008768C File Offset: 0x0008588C
 		public bool PendingOutgoingJoinRequest { get; set; }
 
-		// Token: 0x170002C0 RID: 704
-		// (get) Token: 0x0600175D RID: 5981 RVA: 0x0008759D File Offset: 0x0008579D
-		// (set) Token: 0x0600175E RID: 5982 RVA: 0x000875A5 File Offset: 0x000857A5
+		// Token: 0x170002BF RID: 703
+		// (get) Token: 0x06001767 RID: 5991 RVA: 0x00087695 File Offset: 0x00085895
+		// (set) Token: 0x06001768 RID: 5992 RVA: 0x0008769D File Offset: 0x0008589D
 		public bool PendingIncomingJoinRequest
 		{
 			get
@@ -4568,8 +4566,8 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x170002C1 RID: 705
-		// (get) Token: 0x0600175F RID: 5983 RVA: 0x000875D3 File Offset: 0x000857D3
+		// Token: 0x170002C0 RID: 704
+		// (get) Token: 0x06001769 RID: 5993 RVA: 0x000876CB File Offset: 0x000858CB
 		public bool PendingIncomingInvite
 		{
 			get
@@ -4578,8 +4576,8 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x170002C2 RID: 706
-		// (get) Token: 0x06001760 RID: 5984 RVA: 0x000875DE File Offset: 0x000857DE
+		// Token: 0x170002C1 RID: 705
+		// (get) Token: 0x0600176A RID: 5994 RVA: 0x000876D6 File Offset: 0x000858D6
 		public bool JoinableActivity
 		{
 			get
@@ -4589,8 +4587,8 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x170002C3 RID: 707
-		// (get) Token: 0x06001761 RID: 5985 RVA: 0x000875F5 File Offset: 0x000857F5
+		// Token: 0x170002C2 RID: 706
+		// (get) Token: 0x0600176B RID: 5995 RVA: 0x000876ED File Offset: 0x000858ED
 		public bool InGame
 		{
 			get
@@ -4599,8 +4597,8 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x170002C4 RID: 708
-		// (get) Token: 0x06001762 RID: 5986 RVA: 0x00087600 File Offset: 0x00085800
+		// Token: 0x170002C3 RID: 707
+		// (get) Token: 0x0600176C RID: 5996 RVA: 0x000876F8 File Offset: 0x000858F8
 		public bool InSameSession
 		{
 			get
@@ -4610,7 +4608,7 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x06001763 RID: 5987 RVA: 0x00087625 File Offset: 0x00085825
+		// Token: 0x0600176D RID: 5997 RVA: 0x0008771D File Offset: 0x0008591D
 		public void UpdatePresenceInfo()
 		{
 			if (!this.ownerManager.IsReady)
@@ -4622,7 +4620,7 @@ public class DiscordManager
 			this.logPresenceInfo();
 		}
 
-		// Token: 0x06001764 RID: 5988 RVA: 0x00087654 File Offset: 0x00085854
+		// Token: 0x0600176E RID: 5998 RVA: 0x0008774C File Offset: 0x0008594C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void logPresenceInfo()
 		{
@@ -4674,7 +4672,7 @@ public class DiscordManager
 			DiscordManager.logCallbackInfo(string.Format("OnPresenceChanged: user={0}, status={1}, activity=<{2}>", this, statusType.ToStringCached<StatusType>(), text), LogType.Log);
 		}
 
-		// Token: 0x06001765 RID: 5989 RVA: 0x0008786C File Offset: 0x00085A6C
+		// Token: 0x0600176F RID: 5999 RVA: 0x00087964 File Offset: 0x00085B64
 		public void SetIncomingInviteActivity(ActivityInvite _invite)
 		{
 			this.incomingInviteActivity = _invite;
@@ -4686,7 +4684,7 @@ public class DiscordManager
 			activityInviteReceived(this, _invite == null, ActivityActionTypes.Join);
 		}
 
-		// Token: 0x06001766 RID: 5990 RVA: 0x00087890 File Offset: 0x00085A90
+		// Token: 0x06001770 RID: 6000 RVA: 0x00087988 File Offset: 0x00085B88
 		public void SendInvite()
 		{
 			if (!this.ownerManager.IsReady)
@@ -4701,7 +4699,7 @@ public class DiscordManager
 			});
 		}
 
-		// Token: 0x06001767 RID: 5991 RVA: 0x000878FC File Offset: 0x00085AFC
+		// Token: 0x06001771 RID: 6001 RVA: 0x000879F4 File Offset: 0x00085BF4
 		public void SendJoinRequest()
 		{
 			if (!this.ownerManager.IsReady)
@@ -4716,7 +4714,7 @@ public class DiscordManager
 			});
 		}
 
-		// Token: 0x06001768 RID: 5992 RVA: 0x00087949 File Offset: 0x00085B49
+		// Token: 0x06001772 RID: 6002 RVA: 0x00087A41 File Offset: 0x00085C41
 		public void DeclineJoinRequest()
 		{
 			if (!this.PendingIncomingJoinRequest)
@@ -4727,7 +4725,7 @@ public class DiscordManager
 			this.PendingIncomingJoinRequest = false;
 		}
 
-		// Token: 0x06001769 RID: 5993 RVA: 0x0008796B File Offset: 0x00085B6B
+		// Token: 0x06001773 RID: 6003 RVA: 0x00087A63 File Offset: 0x00085C63
 		public void DeclineInvite()
 		{
 			if (!this.PendingIncomingInvite)
@@ -4744,7 +4742,7 @@ public class DiscordManager
 			activityInviteReceived(this, true, ActivityActionTypes.Join);
 		}
 
-		// Token: 0x0600176A RID: 5994 RVA: 0x000879A8 File Offset: 0x00085BA8
+		// Token: 0x06001774 RID: 6004 RVA: 0x00087AA0 File Offset: 0x00085CA0
 		public void AcceptInvite(ActivityInvite _invite = null)
 		{
 			if (!this.ownerManager.IsReady)
@@ -4775,7 +4773,7 @@ public class DiscordManager
 			});
 		}
 
-		// Token: 0x0600176B RID: 5995 RVA: 0x00087A58 File Offset: 0x00085C58
+		// Token: 0x06001775 RID: 6005 RVA: 0x00087B50 File Offset: 0x00085D50
 		public override string ToString()
 		{
 			return string.Format("<Id={0}, local={1}, Discord='{2}', Player='{3}', DcRel={4}, GameRel={5}>", new object[]
@@ -4789,7 +4787,7 @@ public class DiscordManager
 			});
 		}
 
-		// Token: 0x0600176C RID: 5996 RVA: 0x00087ABF File Offset: 0x00085CBF
+		// Token: 0x06001776 RID: 6006 RVA: 0x00087BB7 File Offset: 0x00085DB7
 		public void Dispose()
 		{
 			UserHandle userHandle = this.userHandle;
@@ -4805,25 +4803,25 @@ public class DiscordManager
 			GC.SuppressFinalize(this);
 		}
 
-		// Token: 0x0600176D RID: 5997 RVA: 0x00087AE9 File Offset: 0x00085CE9
+		// Token: 0x06001777 RID: 6007 RVA: 0x00087BE1 File Offset: 0x00085DE1
 		public bool Equals(DiscordManager.DiscordUser _other)
 		{
 			return _other != null && (this == _other || this.ID == _other.ID);
 		}
 
-		// Token: 0x0600176E RID: 5998 RVA: 0x00087B04 File Offset: 0x00085D04
+		// Token: 0x06001778 RID: 6008 RVA: 0x00087BFC File Offset: 0x00085DFC
 		public override bool Equals(object _obj)
 		{
 			return _obj != null && (this == _obj || (!(_obj.GetType() != base.GetType()) && this.Equals((DiscordManager.DiscordUser)_obj)));
 		}
 
-		// Token: 0x0600176F RID: 5999 RVA: 0x00087B34 File Offset: 0x00085D34
+		// Token: 0x06001779 RID: 6009 RVA: 0x00087C2C File Offset: 0x00085E2C
 		public override int GetHashCode()
 		{
 			return this.ID.GetHashCode();
 		}
 
-		// Token: 0x06001770 RID: 6000 RVA: 0x00087B4F File Offset: 0x00085D4F
+		// Token: 0x0600177A RID: 6010 RVA: 0x00087C47 File Offset: 0x00085E47
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void <SendFriendRequest>g__SendRequestCallback|77_0(ClientResult _result)
@@ -4831,7 +4829,7 @@ public class DiscordManager
 			DiscordManager.logCallbackInfoWithClientResult("Send*FriendRequestById", null, _result, true);
 		}
 
-		// Token: 0x06001771 RID: 6001 RVA: 0x00087B5E File Offset: 0x00085D5E
+		// Token: 0x0600177B RID: 6011 RVA: 0x00087C56 File Offset: 0x00085E56
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void <DeclineFriendRequest>g__RejectRequestCallback|78_0(ClientResult _result)
@@ -4839,7 +4837,7 @@ public class DiscordManager
 			DiscordManager.logCallbackInfoWithClientResult("Reject*FriendRequest", null, _result, true);
 		}
 
-		// Token: 0x06001772 RID: 6002 RVA: 0x00087B6D File Offset: 0x00085D6D
+		// Token: 0x0600177C RID: 6012 RVA: 0x00087C65 File Offset: 0x00085E65
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void <RemoveFriend>g__RemoveFriendCallback|79_0(ClientResult _result)
@@ -4847,7 +4845,7 @@ public class DiscordManager
 			DiscordManager.logCallbackInfoWithClientResult("RemoveDiscordAndGameFriend", null, _result, true);
 		}
 
-		// Token: 0x06001773 RID: 6003 RVA: 0x00087B7C File Offset: 0x00085D7C
+		// Token: 0x0600177D RID: 6013 RVA: 0x00087C74 File Offset: 0x00085E74
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void <BlockUser>g__BlockUserCallback|80_0(ClientResult _result)
@@ -4855,7 +4853,7 @@ public class DiscordManager
 			DiscordManager.logCallbackInfoWithClientResult("BlockUser", null, _result, true);
 		}
 
-		// Token: 0x06001774 RID: 6004 RVA: 0x00087B8B File Offset: 0x00085D8B
+		// Token: 0x0600177E RID: 6014 RVA: 0x00087C83 File Offset: 0x00085E83
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void <UnblockUser>g__UnblockUserUserCallback|81_0(ClientResult _result)
@@ -4863,62 +4861,62 @@ public class DiscordManager
 			DiscordManager.logCallbackInfoWithClientResult("UnblockUser", null, _result, true);
 		}
 
-		// Token: 0x04000F34 RID: 3892
+		// Token: 0x04000F37 RID: 3895
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly DiscordManager ownerManager;
 
-		// Token: 0x04000F35 RID: 3893
+		// Token: 0x04000F38 RID: 3896
 		[PublicizedFrom(EAccessModifier.Private)]
 		public UserHandle userHandle;
 
-		// Token: 0x04000F36 RID: 3894
+		// Token: 0x04000F39 RID: 3897
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string discordDisplayName;
 
-		// Token: 0x04000F37 RID: 3895
+		// Token: 0x04000F3A RID: 3898
 		public readonly ulong ID;
 
-		// Token: 0x04000F38 RID: 3896
+		// Token: 0x04000F3B RID: 3899
 		public readonly bool IsLocalAccount;
 
-		// Token: 0x04000F3A RID: 3898
+		// Token: 0x04000F3D RID: 3901
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string playerName;
 
-		// Token: 0x04000F3B RID: 3899
+		// Token: 0x04000F3E RID: 3902
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool avatarStartedDownload;
 
-		// Token: 0x04000F3C RID: 3900
+		// Token: 0x04000F3F RID: 3903
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Texture2D avatar;
 
-		// Token: 0x04000F3D RID: 3901
-		public bool MessageSentFromGame;
-
 		// Token: 0x04000F40 RID: 3904
-		[PublicizedFrom(EAccessModifier.Private)]
-		public bool isSpamRequest;
+		public bool MessageSentFromGame;
 
 		// Token: 0x04000F43 RID: 3907
 		[PublicizedFrom(EAccessModifier.Private)]
+		public bool isSpamRequest;
+
+		// Token: 0x04000F46 RID: 3910
+		[PublicizedFrom(EAccessModifier.Private)]
 		public bool pendingIncomingJoinRequest;
 
-		// Token: 0x04000F44 RID: 3908
+		// Token: 0x04000F47 RID: 3911
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ActivityInvite incomingInviteActivity;
 	}
 
-	// Token: 0x0200032E RID: 814
+	// Token: 0x0200032D RID: 813
 	public class DiscordUserMappingManager
 	{
-		// Token: 0x06001781 RID: 6017 RVA: 0x00087DB0 File Offset: 0x00085FB0
+		// Token: 0x0600178B RID: 6027 RVA: 0x00087EBC File Offset: 0x000860BC
 		public DiscordUserMappingManager(DiscordManager _ownerManager)
 		{
 			this.ownerManager = _ownerManager;
 		}
 
-		// Token: 0x06001782 RID: 6018 RVA: 0x00087DD8 File Offset: 0x00085FD8
+		// Token: 0x0600178C RID: 6028 RVA: 0x00087EE4 File Offset: 0x000860E4
 		public void UpdateMapping(int _entityId, bool _remove, ulong _discordId)
 		{
 			ulong num;
@@ -4935,19 +4933,19 @@ public class DiscordManager
 			this.discordIdToEntityId[_discordId] = _entityId;
 		}
 
-		// Token: 0x06001783 RID: 6019 RVA: 0x00087E2D File Offset: 0x0008602D
+		// Token: 0x0600178D RID: 6029 RVA: 0x00087F39 File Offset: 0x00086139
 		public bool TryGetDiscordId(int _entity, out ulong _discordId)
 		{
 			return this.entityIdToDiscordId.TryGetValue(_entity, out _discordId);
 		}
 
-		// Token: 0x06001784 RID: 6020 RVA: 0x00087E3C File Offset: 0x0008603C
+		// Token: 0x0600178E RID: 6030 RVA: 0x00087F48 File Offset: 0x00086148
 		public bool TryGetEntityId(ulong _discordId, out int _entity)
 		{
 			return this.discordIdToEntityId.TryGetValue(_discordId, out _entity);
 		}
 
-		// Token: 0x06001785 RID: 6021 RVA: 0x00087E4C File Offset: 0x0008604C
+		// Token: 0x0600178F RID: 6031 RVA: 0x00087F58 File Offset: 0x00086158
 		public void SendMappingsToClient(ClientInfo _clientInfo)
 		{
 			List<int> list = new List<int>();
@@ -4965,14 +4963,14 @@ public class DiscordManager
 			_clientInfo.SendPackage(NetPackageManager.GetPackage<NetPackageDiscordIdMappings>().Setup(list, list2));
 		}
 
-		// Token: 0x06001786 RID: 6022 RVA: 0x00087ED8 File Offset: 0x000860D8
+		// Token: 0x06001790 RID: 6032 RVA: 0x00087FE4 File Offset: 0x000861E4
 		public void Clear()
 		{
 			this.discordIdToEntityId.Clear();
 			this.entityIdToDiscordId.Clear();
 		}
 
-		// Token: 0x06001787 RID: 6023 RVA: 0x00087EF0 File Offset: 0x000860F0
+		// Token: 0x06001791 RID: 6033 RVA: 0x00087FFC File Offset: 0x000861FC
 		public void GetAll(Action<int, ulong> _callback)
 		{
 			if (GameManager.Instance.World == null)
@@ -4990,23 +4988,23 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x04000F4D RID: 3917
+		// Token: 0x04000F50 RID: 3920
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly DiscordManager ownerManager;
 
-		// Token: 0x04000F4E RID: 3918
+		// Token: 0x04000F51 RID: 3921
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Dictionary<ulong, int> discordIdToEntityId = new Dictionary<ulong, int>();
 
-		// Token: 0x04000F4F RID: 3919
+		// Token: 0x04000F52 RID: 3922
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Dictionary<int, ulong> entityIdToDiscordId = new Dictionary<int, ulong>();
 	}
 
-	// Token: 0x0200032F RID: 815
+	// Token: 0x0200032E RID: 814
 	public class DiscordUserSettingsManager
 	{
-		// Token: 0x06001788 RID: 6024 RVA: 0x00087F64 File Offset: 0x00086164
+		// Token: 0x06001792 RID: 6034 RVA: 0x00088070 File Offset: 0x00086270
 		public double GetUserVolume(ulong _userId)
 		{
 			int num;
@@ -5017,7 +5015,7 @@ public class DiscordManager
 			return 1.0;
 		}
 
-		// Token: 0x06001789 RID: 6025 RVA: 0x00087F98 File Offset: 0x00086198
+		// Token: 0x06001793 RID: 6035 RVA: 0x000880A4 File Offset: 0x000862A4
 		public void SetUserVolume(ulong _userId, double _volume)
 		{
 			int num = Mathf.RoundToInt((float)(_volume * 100.0));
@@ -5030,8 +5028,8 @@ public class DiscordManager
 			this.userVolumes[_userId] = num;
 		}
 
-		// Token: 0x170002C7 RID: 711
-		// (get) Token: 0x0600178A RID: 6026 RVA: 0x00087FE9 File Offset: 0x000861E9
+		// Token: 0x170002C6 RID: 710
+		// (get) Token: 0x06001794 RID: 6036 RVA: 0x000880F5 File Offset: 0x000862F5
 		public static string DataFilePath
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -5041,7 +5039,7 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x0600178B RID: 6027 RVA: 0x00087FFC File Offset: 0x000861FC
+		// Token: 0x06001795 RID: 6037 RVA: 0x00088108 File Offset: 0x00086308
 		public static DiscordManager.DiscordUserSettingsManager Load()
 		{
 			DiscordManager.DiscordUserSettingsManager discordUserSettingsManager = new DiscordManager.DiscordUserSettingsManager();
@@ -5071,14 +5069,13 @@ public class DiscordManager
 			}
 			catch (Exception ex)
 			{
-				Log.Error("[Discord] Failed loading UserSettings file: " + ex.Message);
-				Log.Exception(ex);
+				Log.Exception(ex, "Failed to load UserSettings file:", "Discord", new SdtdErrorCodes?(SdtdErrorCodes.FileReadError));
 				discordUserSettingsManager2 = new DiscordManager.DiscordUserSettingsManager();
 			}
 			return discordUserSettingsManager2;
 		}
 
-		// Token: 0x0600178C RID: 6028 RVA: 0x000880E4 File Offset: 0x000862E4
+		// Token: 0x06001796 RID: 6038 RVA: 0x000881EC File Offset: 0x000863EC
 		public void Save()
 		{
 			using (Stream stream = SdFile.Open(DiscordManager.DiscordUserSettingsManager.DataFilePath, FileMode.Create, FileAccess.Write, FileShare.Read))
@@ -5102,16 +5099,16 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x04000F50 RID: 3920
+		// Token: 0x04000F53 RID: 3923
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Dictionary<ulong, int> userVolumes = new Dictionary<ulong, int>();
 	}
 
-	// Token: 0x02000330 RID: 816
+	// Token: 0x0200032F RID: 815
 	public class FriendsServerList : IServerListInterface
 	{
-		// Token: 0x170002C8 RID: 712
-		// (get) Token: 0x0600178E RID: 6030 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x170002C7 RID: 711
+		// (get) Token: 0x06001798 RID: 6040 RVA: 0x00010C96 File Offset: 0x0000EE96
 		public bool IsPrefiltered
 		{
 			get
@@ -5120,8 +5117,8 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x170002C9 RID: 713
-		// (get) Token: 0x0600178F RID: 6031 RVA: 0x000881CB File Offset: 0x000863CB
+		// Token: 0x170002C8 RID: 712
+		// (get) Token: 0x06001799 RID: 6041 RVA: 0x000882D3 File Offset: 0x000864D3
 		public bool IsRefreshing
 		{
 			get
@@ -5130,7 +5127,7 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x06001790 RID: 6032 RVA: 0x000881E0 File Offset: 0x000863E0
+		// Token: 0x0600179A RID: 6042 RVA: 0x000882E8 File Offset: 0x000864E8
 		public void Init(IPlatform _owner)
 		{
 			IPlatform crossplatformPlatform = PlatformManager.CrossplatformPlatform;
@@ -5141,7 +5138,7 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x06001791 RID: 6033 RVA: 0x0008820B File Offset: 0x0008640B
+		// Token: 0x0600179B RID: 6043 RVA: 0x00088313 File Offset: 0x00086513
 		public void RegisterGameServerFoundCallback(GameServerFoundCallback _serverFound, MaxResultsReachedCallback _maxResultsCallback, ServerSearchErrorCallback _sessionSearchErrorCallback)
 		{
 			if (this.serverLookup == null)
@@ -5151,7 +5148,7 @@ public class DiscordManager
 			this.gameServerFoundCallback = _serverFound;
 		}
 
-		// Token: 0x06001792 RID: 6034 RVA: 0x0008821D File Offset: 0x0008641D
+		// Token: 0x0600179C RID: 6044 RVA: 0x00088325 File Offset: 0x00086525
 		public void StartSearch(IList<IServerListInterface.ServerFilter> _activeFilters)
 		{
 			if (this.serverLookup == null)
@@ -5163,7 +5160,7 @@ public class DiscordManager
 			ThreadManager.StartCoroutine(this.refreshFriendsCo());
 		}
 
-		// Token: 0x06001793 RID: 6035 RVA: 0x00088245 File Offset: 0x00086445
+		// Token: 0x0600179D RID: 6045 RVA: 0x0008834D File Offset: 0x0008654D
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator refreshFriendsCo()
 		{
@@ -5212,7 +5209,7 @@ public class DiscordManager
 			yield break;
 		}
 
-		// Token: 0x06001794 RID: 6036 RVA: 0x00088254 File Offset: 0x00086454
+		// Token: 0x0600179E RID: 6046 RVA: 0x0008835C File Offset: 0x0008655C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnServerFound(IPlatform _sourcePlatform, GameServerInfo _info, EServerRelationType _source)
 		{
@@ -5230,52 +5227,52 @@ public class DiscordManager
 			gameServerFoundCallback(_sourcePlatform, _info, _source);
 		}
 
-		// Token: 0x06001795 RID: 6037 RVA: 0x00088288 File Offset: 0x00086488
+		// Token: 0x0600179F RID: 6047 RVA: 0x00088390 File Offset: 0x00086590
 		public void StopSearch()
 		{
 			this.isRefreshing = false;
 		}
 
-		// Token: 0x06001796 RID: 6038 RVA: 0x00088291 File Offset: 0x00086491
+		// Token: 0x060017A0 RID: 6048 RVA: 0x00088399 File Offset: 0x00086599
 		public void Disconnect()
 		{
 			this.StopSearch();
 			this.gameServerFoundCallback = null;
 		}
 
-		// Token: 0x06001797 RID: 6039 RVA: 0x000882A0 File Offset: 0x000864A0
+		// Token: 0x060017A1 RID: 6049 RVA: 0x000883A8 File Offset: 0x000865A8
 		public void GetSingleServerDetails(GameServerInfo _serverInfo, EServerRelationType _relation, GameServerFoundCallback _callback)
 		{
 			throw new NotImplementedException();
 		}
 
-		// Token: 0x04000F51 RID: 3921
+		// Token: 0x04000F54 RID: 3924
 		[PublicizedFrom(EAccessModifier.Private)]
 		public GameServerFoundCallback gameServerFoundCallback;
 
-		// Token: 0x04000F52 RID: 3922
+		// Token: 0x04000F55 RID: 3925
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IServerListInterface serverLookup;
 
-		// Token: 0x04000F53 RID: 3923
+		// Token: 0x04000F56 RID: 3926
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool isRefreshing;
 
-		// Token: 0x04000F54 RID: 3924
+		// Token: 0x04000F57 RID: 3927
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int sessionSearchCount;
 
-		// Token: 0x04000F55 RID: 3925
+		// Token: 0x04000F58 RID: 3928
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly HashSet<DiscordManager.DiscordUser> users = new HashSet<DiscordManager.DiscordUser>();
 	}
 
-	// Token: 0x02000332 RID: 818
+	// Token: 0x02000331 RID: 817
 	public class LobbyInfo
 	{
-		// Token: 0x170002CC RID: 716
-		// (get) Token: 0x0600179F RID: 6047 RVA: 0x0008841C File Offset: 0x0008661C
-		// (set) Token: 0x060017A0 RID: 6048 RVA: 0x00088424 File Offset: 0x00086624
+		// Token: 0x170002CB RID: 715
+		// (get) Token: 0x060017A9 RID: 6057 RVA: 0x00088524 File Offset: 0x00086724
+		// (set) Token: 0x060017AA RID: 6058 RVA: 0x0008852C File Offset: 0x0008672C
 		public string Secret
 		{
 			get
@@ -5298,8 +5295,8 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x170002CD RID: 717
-		// (get) Token: 0x060017A1 RID: 6049 RVA: 0x0008845E File Offset: 0x0008665E
+		// Token: 0x170002CC RID: 716
+		// (get) Token: 0x060017AB RID: 6059 RVA: 0x00088566 File Offset: 0x00086766
 		public bool IsReady
 		{
 			get
@@ -5308,8 +5305,8 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x170002CE RID: 718
-		// (get) Token: 0x060017A2 RID: 6050 RVA: 0x0008846E File Offset: 0x0008666E
+		// Token: 0x170002CD RID: 717
+		// (get) Token: 0x060017AC RID: 6060 RVA: 0x00088576 File Offset: 0x00086776
 		public bool IsJoined
 		{
 			get
@@ -5318,9 +5315,9 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x170002CF RID: 719
-		// (get) Token: 0x060017A3 RID: 6051 RVA: 0x0008847A File Offset: 0x0008667A
-		// (set) Token: 0x060017A4 RID: 6052 RVA: 0x00088482 File Offset: 0x00086682
+		// Token: 0x170002CE RID: 718
+		// (get) Token: 0x060017AD RID: 6061 RVA: 0x00088582 File Offset: 0x00086782
+		// (set) Token: 0x060017AE RID: 6062 RVA: 0x0008858A File Offset: 0x0008678A
 		public ulong Id
 		{
 			get
@@ -5344,8 +5341,8 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x170002D0 RID: 720
-		// (get) Token: 0x060017A5 RID: 6053 RVA: 0x000884B7 File Offset: 0x000866B7
+		// Token: 0x170002CF RID: 719
+		// (get) Token: 0x060017AF RID: 6063 RVA: 0x000885BF File Offset: 0x000867BF
 		public DiscordManager.CallInfo VoiceCall
 		{
 			get
@@ -5354,8 +5351,8 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x170002D1 RID: 721
-		// (get) Token: 0x060017A6 RID: 6054 RVA: 0x000884BF File Offset: 0x000866BF
+		// Token: 0x170002D0 RID: 720
+		// (get) Token: 0x060017B0 RID: 6064 RVA: 0x000885C7 File Offset: 0x000867C7
 		public bool IsInVoice
 		{
 			get
@@ -5364,7 +5361,7 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x060017A7 RID: 6055 RVA: 0x000884CC File Offset: 0x000866CC
+		// Token: 0x060017B1 RID: 6065 RVA: 0x000885D4 File Offset: 0x000867D4
 		public LobbyInfo(DiscordManager _ownerManager, DiscordManager.ELobbyType _lobbyType)
 		{
 			this.ownerManager = _ownerManager;
@@ -5372,7 +5369,7 @@ public class DiscordManager
 			this.voiceCall = new DiscordManager.CallInfo(this, this.ownerManager);
 		}
 
-		// Token: 0x060017A8 RID: 6056 RVA: 0x00088500 File Offset: 0x00086700
+		// Token: 0x060017B2 RID: 6066 RVA: 0x00088608 File Offset: 0x00086808
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void Finalize()
 		{
@@ -5390,7 +5387,7 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x060017A9 RID: 6057 RVA: 0x00088538 File Offset: 0x00086738
+		// Token: 0x060017B3 RID: 6067 RVA: 0x00088640 File Offset: 0x00086840
 		public void Join(bool _errorWithoutSecret = true)
 		{
 			if (this.IsJoined)
@@ -5435,7 +5432,7 @@ public class DiscordManager
 			});
 		}
 
-		// Token: 0x060017AA RID: 6058 RVA: 0x00088658 File Offset: 0x00086858
+		// Token: 0x060017B4 RID: 6068 RVA: 0x00088760 File Offset: 0x00086960
 		public void Leave(bool _manual = true)
 		{
 			if (this.IsInVoice)
@@ -5459,7 +5456,7 @@ public class DiscordManager
 			this.UpdateMembers();
 		}
 
-		// Token: 0x060017AB RID: 6059 RVA: 0x000886CC File Offset: 0x000868CC
+		// Token: 0x060017B5 RID: 6069 RVA: 0x000887D4 File Offset: 0x000869D4
 		public void UpdateMembers()
 		{
 			this.lobbyMembers.Clear();
@@ -5479,53 +5476,53 @@ public class DiscordManager
 			lobbyMembersChanged(this);
 		}
 
-		// Token: 0x060017AC RID: 6060 RVA: 0x0008873A File Offset: 0x0008693A
+		// Token: 0x060017B6 RID: 6070 RVA: 0x00088842 File Offset: 0x00086A42
 		public bool HasMember(ulong _userId)
 		{
 			return this.lobbyMembers.Contains(_userId);
 		}
 
-		// Token: 0x04000F59 RID: 3929
+		// Token: 0x04000F5C RID: 3932
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string LobbyMetadataKeyGameSession = "GameSession";
 
-		// Token: 0x04000F5A RID: 3930
+		// Token: 0x04000F5D RID: 3933
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string LobbyMetadataKeyPlatform = "Platform";
 
-		// Token: 0x04000F5B RID: 3931
+		// Token: 0x04000F5E RID: 3934
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly DiscordManager ownerManager;
 
-		// Token: 0x04000F5C RID: 3932
-		public readonly DiscordManager.ELobbyType LobbyType;
-
-		// Token: 0x04000F5D RID: 3933
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string secret;
-
-		// Token: 0x04000F5E RID: 3934
-		[PublicizedFrom(EAccessModifier.Private)]
-		public ulong id;
-
 		// Token: 0x04000F5F RID: 3935
-		[PublicizedFrom(EAccessModifier.Private)]
-		public LobbyHandle handle;
+		public readonly DiscordManager.ELobbyType LobbyType;
 
 		// Token: 0x04000F60 RID: 3936
 		[PublicizedFrom(EAccessModifier.Private)]
-		public readonly DiscordManager.CallInfo voiceCall;
+		public string secret;
 
 		// Token: 0x04000F61 RID: 3937
+		[PublicizedFrom(EAccessModifier.Private)]
+		public ulong id;
+
+		// Token: 0x04000F62 RID: 3938
+		[PublicizedFrom(EAccessModifier.Private)]
+		public LobbyHandle handle;
+
+		// Token: 0x04000F63 RID: 3939
+		[PublicizedFrom(EAccessModifier.Private)]
+		public readonly DiscordManager.CallInfo voiceCall;
+
+		// Token: 0x04000F64 RID: 3940
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly HashSet<ulong> lobbyMembers = new HashSet<ulong>();
 	}
 
-	// Token: 0x02000333 RID: 819
+	// Token: 0x02000332 RID: 818
 	public class PresenceManager
 	{
-		// Token: 0x170002D2 RID: 722
-		// (get) Token: 0x060017AF RID: 6063 RVA: 0x000887CD File Offset: 0x000869CD
+		// Token: 0x170002D1 RID: 721
+		// (get) Token: 0x060017B9 RID: 6073 RVA: 0x000888D5 File Offset: 0x00086AD5
 		public bool JoinableActivitySet
 		{
 			get
@@ -5534,13 +5531,13 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x060017B0 RID: 6064 RVA: 0x000887E0 File Offset: 0x000869E0
+		// Token: 0x060017BA RID: 6074 RVA: 0x000888E8 File Offset: 0x00086AE8
 		public PresenceManager(DiscordManager _owner)
 		{
 			this.owner = _owner;
 		}
 
-		// Token: 0x060017B1 RID: 6065 RVA: 0x0008884C File Offset: 0x00086A4C
+		// Token: 0x060017BB RID: 6075 RVA: 0x00088954 File Offset: 0x00086B54
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ActivityAssets initActivity()
 		{
@@ -5552,7 +5549,7 @@ public class DiscordManager
 			return activityAssets;
 		}
 
-		// Token: 0x060017B2 RID: 6066 RVA: 0x00088888 File Offset: 0x00086A88
+		// Token: 0x060017BC RID: 6076 RVA: 0x00088990 File Offset: 0x00086B90
 		public void RegisterDiscordCallbacks()
 		{
 			this.owner.client.SetActivityInviteCreatedCallback(new Discord.Sdk.Client.ActivityInviteCallback(this.OnActivityInviteCreated));
@@ -5561,7 +5558,7 @@ public class DiscordManager
 			this.SetRichPresenceState(new IRichPresence.PresenceStates?(IRichPresence.PresenceStates.Menu));
 		}
 
-		// Token: 0x060017B3 RID: 6067 RVA: 0x000888F8 File Offset: 0x00086AF8
+		// Token: 0x060017BD RID: 6077 RVA: 0x00088A00 File Offset: 0x00086C00
 		public void SetRichPresenceState(IRichPresence.PresenceStates? _state = null)
 		{
 			if (GameManager.IsDedicatedServer)
@@ -5592,7 +5589,7 @@ public class DiscordManager
 			this.sendCurrentRichPresence();
 		}
 
-		// Token: 0x060017B4 RID: 6068 RVA: 0x0008899C File Offset: 0x00086B9C
+		// Token: 0x060017BE RID: 6078 RVA: 0x00088AA4 File Offset: 0x00086CA4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void sendCurrentRichPresence()
 		{
@@ -5625,7 +5622,7 @@ public class DiscordManager
 			});
 		}
 
-		// Token: 0x060017B5 RID: 6069 RVA: 0x000889EC File Offset: 0x00086BEC
+		// Token: 0x060017BF RID: 6079 RVA: 0x00088AF4 File Offset: 0x00086CF4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void refreshRichPresenceData()
 		{
@@ -5645,7 +5642,7 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x060017B6 RID: 6070 RVA: 0x00088A58 File Offset: 0x00086C58
+		// Token: 0x060017C0 RID: 6080 RVA: 0x00088B60 File Offset: 0x00086D60
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void setDetailsAndState()
 		{
@@ -5714,7 +5711,7 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x060017B7 RID: 6071 RVA: 0x00088CD4 File Offset: 0x00086ED4
+		// Token: 0x060017C1 RID: 6081 RVA: 0x00088DDC File Offset: 0x00086FDC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void setTimestamps()
 		{
@@ -5730,7 +5727,7 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x060017B8 RID: 6072 RVA: 0x00088D34 File Offset: 0x00086F34
+		// Token: 0x060017C2 RID: 6082 RVA: 0x00088E3C File Offset: 0x0008703C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void setLargeImageAndTooltip(ActivityAssets _activityAssets)
 		{
@@ -5775,7 +5772,7 @@ public class DiscordManager
 			CS$<>8__locals1._activityAssets.SetLargeText(valueTuple.Item1);
 		}
 
-		// Token: 0x060017B9 RID: 6073 RVA: 0x00088E68 File Offset: 0x00087068
+		// Token: 0x060017C3 RID: 6083 RVA: 0x00088F70 File Offset: 0x00087170
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void setSmallImageAndTooltip(ActivityAssets _activityAssets)
 		{
@@ -5827,7 +5824,7 @@ public class DiscordManager
 			CS$<>8__locals1._activityAssets.SetSmallText(text);
 		}
 
-		// Token: 0x060017BA RID: 6074 RVA: 0x00088FAC File Offset: 0x000871AC
+		// Token: 0x060017C4 RID: 6084 RVA: 0x000890B4 File Offset: 0x000872B4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void setParty()
 		{
@@ -5863,7 +5860,7 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x060017BB RID: 6075 RVA: 0x000890C0 File Offset: 0x000872C0
+		// Token: 0x060017C5 RID: 6085 RVA: 0x000891C8 File Offset: 0x000873C8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void setPlatforms()
 		{
@@ -5884,46 +5881,46 @@ public class DiscordManager
 				throw new ArgumentException("None", "SetSupportedPlatforms");
 			case EPlatformIdentifier.Local:
 				activityGamePlatforms = ActivityGamePlatforms.Desktop;
-				break;
+				goto IL_00CE;
 			case EPlatformIdentifier.EOS:
 				throw new ArgumentException("EOS", "SetSupportedPlatforms");
 			case EPlatformIdentifier.Steam:
 				activityGamePlatforms = ActivityGamePlatforms.Desktop;
-				break;
+				goto IL_00CE;
 			case EPlatformIdentifier.XBL:
 				activityGamePlatforms = ActivityGamePlatforms.Xbox;
-				break;
+				goto IL_00CE;
 			case EPlatformIdentifier.PSN:
 				activityGamePlatforms = ActivityGamePlatforms.PS5;
-				break;
+				goto IL_00CE;
 			case EPlatformIdentifier.EGS:
 				activityGamePlatforms = ActivityGamePlatforms.Desktop;
-				break;
+				goto IL_00CE;
 			case EPlatformIdentifier.LAN:
 				throw new ArgumentException("LAN", "SetSupportedPlatforms");
 			case EPlatformIdentifier.Count:
 				throw new ArgumentException("Count", "SetSupportedPlatforms");
-			default:
-				throw new ArgumentOutOfRangeException();
 			}
+			throw new ArgumentOutOfRangeException();
+			IL_00CE:
 			activity.SetSupportedPlatforms(activityGamePlatforms);
 		}
 
-		// Token: 0x060017BC RID: 6076 RVA: 0x0008919E File Offset: 0x0008739E
+		// Token: 0x060017C6 RID: 6086 RVA: 0x000892AA File Offset: 0x000874AA
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnActivityInviteCreated(ActivityInvite _invite)
 		{
 			this.handleInvite(true, _invite);
 		}
 
-		// Token: 0x060017BD RID: 6077 RVA: 0x000891A8 File Offset: 0x000873A8
+		// Token: 0x060017C7 RID: 6087 RVA: 0x000892B4 File Offset: 0x000874B4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnActivityInviteUpdated(ActivityInvite _invite)
 		{
 			this.handleInvite(false, _invite);
 		}
 
-		// Token: 0x060017BE RID: 6078 RVA: 0x000891B4 File Offset: 0x000873B4
+		// Token: 0x060017C8 RID: 6088 RVA: 0x000892C0 File Offset: 0x000874C0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void handleInvite(bool _created, ActivityInvite _invite)
 		{
@@ -5966,7 +5963,7 @@ public class DiscordManager
 			}
 		}
 
-		// Token: 0x060017BF RID: 6079 RVA: 0x00089288 File Offset: 0x00087488
+		// Token: 0x060017C9 RID: 6089 RVA: 0x00089394 File Offset: 0x00087594
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnActivityJoin(string _joinSecret)
 		{
@@ -5978,8 +5975,7 @@ public class DiscordManager
 			}
 			catch (JsonException ex)
 			{
-				Log.Error("[Discord] Failed reading invite secret:");
-				Log.Exception(ex);
+				Log.Exception(ex, "Failed reading invite secret:", "Discord", new SdtdErrorCodes?(SdtdErrorCodes.DeserializeError));
 				return;
 			}
 			DiscordManager.ActivityJoiningCallback activityJoining = this.owner.ActivityJoining;
@@ -5990,7 +5986,7 @@ public class DiscordManager
 			DiscordInviteListener.ListenerInstance.SetPendingInvite(activitySecret.SessionID, activitySecret.Password);
 		}
 
-		// Token: 0x060017C2 RID: 6082 RVA: 0x00089360 File Offset: 0x00087560
+		// Token: 0x060017CC RID: 6092 RVA: 0x00089474 File Offset: 0x00087674
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static bool <setDetailsAndState>g__PlayerAtHome|16_0(EntityPlayerLocal _player)
@@ -5999,7 +5995,7 @@ public class DiscordManager
 			return (!spawnPoint.IsUndef() && (spawnPoint.position - _player.position).sqrMagnitude <= 2500f) || GameManager.Instance.World.GetLandClaimOwnerInParty(_player, _player.persistentPlayerData);
 		}
 
-		// Token: 0x060017C3 RID: 6083 RVA: 0x000893B5 File Offset: 0x000875B5
+		// Token: 0x060017CD RID: 6093 RVA: 0x000894C9 File Offset: 0x000876C9
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void <setLargeImageAndTooltip>g__SetDefaultImage|20_0(ref DiscordManager.PresenceManager.<>c__DisplayClass20_0 A_0)
@@ -6008,7 +6004,7 @@ public class DiscordManager
 			A_0._activityAssets.SetLargeText(null);
 		}
 
-		// Token: 0x060017C4 RID: 6084 RVA: 0x000893D3 File Offset: 0x000875D3
+		// Token: 0x060017CE RID: 6094 RVA: 0x000894E7 File Offset: 0x000876E7
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void <setSmallImageAndTooltip>g__ClearImage|22_0(ref DiscordManager.PresenceManager.<>c__DisplayClass22_0 A_0)
@@ -6017,40 +6013,40 @@ public class DiscordManager
 			A_0._activityAssets.SetSmallText(null);
 		}
 
-		// Token: 0x04000F62 RID: 3938
+		// Token: 0x04000F65 RID: 3941
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly string discordPresenceLocalizationLanguage = "english";
 
-		// Token: 0x04000F63 RID: 3939
+		// Token: 0x04000F66 RID: 3942
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly DiscordManager owner;
 
-		// Token: 0x04000F64 RID: 3940
+		// Token: 0x04000F67 RID: 3943
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IRichPresence.PresenceStates currentRichPresenceState = IRichPresence.PresenceStates.InGame;
 
-		// Token: 0x04000F65 RID: 3941
+		// Token: 0x04000F68 RID: 3944
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ulong timeStartedCurrentActivity = (ulong)Utils.CurrentUnixTime;
 
-		// Token: 0x04000F66 RID: 3942
+		// Token: 0x04000F69 RID: 3945
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string joinSecretJson;
 
-		// Token: 0x04000F67 RID: 3943
+		// Token: 0x04000F6A RID: 3946
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Activity activity;
 
-		// Token: 0x04000F68 RID: 3944
+		// Token: 0x04000F6B RID: 3947
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string DefaultLargeImageName = "7dtd";
 
-		// Token: 0x04000F69 RID: 3945
+		// Token: 0x04000F6C RID: 3948
 		[TupleElementNames(new string[] { "label", "image" })]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Dictionary<string, ValueTuple<string, string>> biomeNameToAssetsMap = new Dictionary<string, ValueTuple<string, string>>();
 
-		// Token: 0x04000F6A RID: 3946
+		// Token: 0x04000F6D RID: 3949
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly HashSet<BiomeDefinition.BiomeType> supportedBiomeImages = new HashSet<BiomeDefinition.BiomeType>
 		{
@@ -6061,16 +6057,16 @@ public class DiscordManager
 			BiomeDefinition.BiomeType.Wasteland
 		};
 
-		// Token: 0x04000F6B RID: 3947
+		// Token: 0x04000F6E RID: 3950
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly string dayTimeFormatString = Localization.Get("xuiDay", false, DiscordManager.PresenceManager.discordPresenceLocalizationLanguage) + " {0}, {1:00}:{2:00}";
 
-		// Token: 0x02000334 RID: 820
+		// Token: 0x02000333 RID: 819
 		[JsonObject(MemberSerialization.Fields)]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public class ActivitySecret
 		{
-			// Token: 0x060017C5 RID: 6085 RVA: 0x000893F0 File Offset: 0x000875F0
+			// Token: 0x060017CF RID: 6095 RVA: 0x00089504 File Offset: 0x00087704
 			public ActivitySecret(GameServerInfo _gsi)
 			{
 				this.SessionID = _gsi.GetValue(GameInfoString.UniqueId);
@@ -6084,19 +6080,19 @@ public class DiscordManager
 				this.Password = ServerInfoCache.Instance.GetPassword(_gsi) ?? "";
 			}
 
-			// Token: 0x04000F6C RID: 3948
+			// Token: 0x04000F6F RID: 3951
 			[JsonProperty("ID")]
 			public readonly string SessionID;
 
-			// Token: 0x04000F6D RID: 3949
+			// Token: 0x04000F70 RID: 3952
 			[JsonProperty("IP")]
 			public string ServerIP;
 
-			// Token: 0x04000F6E RID: 3950
+			// Token: 0x04000F71 RID: 3953
 			[JsonProperty("Port")]
 			public int ServerPort;
 
-			// Token: 0x04000F6F RID: 3951
+			// Token: 0x04000F72 RID: 3954
 			[JsonProperty("PW")]
 			public string Password;
 		}

@@ -2,31 +2,31 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02000C93 RID: 3219
+// Token: 0x02000C94 RID: 3220
 public class TileEntityPowerSource : TileEntityPowered
 {
-	// Token: 0x060061DA RID: 25050 RVA: 0x0026D51F File Offset: 0x0026B71F
+	// Token: 0x060061FB RID: 25083 RVA: 0x0026E89F File Offset: 0x0026CA9F
 	public bool IsOwner(PlatformUserIdentifierAbs _userIdentifier)
 	{
 		return _userIdentifier != null && _userIdentifier.Equals(this.ownerID);
 	}
 
-	// Token: 0x060061DB RID: 25051 RVA: 0x0026D532 File Offset: 0x0026B732
+	// Token: 0x060061FC RID: 25084 RVA: 0x0026E8B2 File Offset: 0x0026CAB2
 	public PlatformUserIdentifierAbs GetOwner()
 	{
 		return this.ownerID;
 	}
 
-	// Token: 0x060061DC RID: 25052 RVA: 0x0026D53A File Offset: 0x0026B73A
+	// Token: 0x060061FD RID: 25085 RVA: 0x0026E8BA File Offset: 0x0026CABA
 	public void SetOwner(PlatformUserIdentifierAbs _userIdentifier)
 	{
 		this.ownerID = _userIdentifier;
 		this.setModified();
 	}
 
-	// Token: 0x17000A1E RID: 2590
-	// (get) Token: 0x060061DD RID: 25053 RVA: 0x0026D54C File Offset: 0x0026B74C
-	// (set) Token: 0x060061DE RID: 25054 RVA: 0x0026D596 File Offset: 0x0026B796
+	// Token: 0x17000A1F RID: 2591
+	// (get) Token: 0x060061FE RID: 25086 RVA: 0x0026E8CC File Offset: 0x0026CACC
+	// (set) Token: 0x060061FF RID: 25087 RVA: 0x0026E916 File Offset: 0x0026CB16
 	public ItemClass SlotItem
 	{
 		get
@@ -43,21 +43,21 @@ public class TileEntityPowerSource : TileEntityPowered
 		}
 	}
 
-	// Token: 0x060061DF RID: 25055 RVA: 0x0026D59F File Offset: 0x0026B79F
+	// Token: 0x06006200 RID: 25088 RVA: 0x0026E91F File Offset: 0x0026CB1F
 	public TileEntityPowerSource(Chunk _chunk)
 		: base(_chunk)
 	{
 		this.ownerID = null;
 	}
 
-	// Token: 0x060061E0 RID: 25056 RVA: 0x0026D5C1 File Offset: 0x0026B7C1
+	// Token: 0x06006201 RID: 25089 RVA: 0x0026E941 File Offset: 0x0026CB41
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public void SetSendSlots()
 	{
 		this.ClientData.SendSlots = true;
 	}
 
-	// Token: 0x060061E1 RID: 25057 RVA: 0x0026D5CF File Offset: 0x0026B7CF
+	// Token: 0x06006202 RID: 25090 RVA: 0x0026E94F File Offset: 0x0026CB4F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TileEntityPowerSource(TileEntityPowerSource _other)
 		: base(null)
@@ -66,13 +66,13 @@ public class TileEntityPowerSource : TileEntityPowered
 		this.PowerItem = _other.PowerItem;
 	}
 
-	// Token: 0x060061E2 RID: 25058 RVA: 0x0026D602 File Offset: 0x0026B802
+	// Token: 0x06006203 RID: 25091 RVA: 0x0026E982 File Offset: 0x0026CB82
 	public override TileEntity Clone()
 	{
 		return new TileEntityPowerSource(this);
 	}
 
-	// Token: 0x060061E3 RID: 25059 RVA: 0x0026D60C File Offset: 0x0026B80C
+	// Token: 0x06006204 RID: 25092 RVA: 0x0026E98C File Offset: 0x0026CB8C
 	public override bool Activate(bool activated)
 	{
 		World world = GameManager.Instance.World;
@@ -80,13 +80,13 @@ public class TileEntityPowerSource : TileEntityPowered
 		return block.Block.ActivateBlock(world, base.ToWorldPos(), block, activated, activated);
 	}
 
-	// Token: 0x060061E4 RID: 25060 RVA: 0x0026D64C File Offset: 0x0026B84C
+	// Token: 0x06006205 RID: 25093 RVA: 0x0026E9CC File Offset: 0x0026CBCC
 	public override bool CanHaveParent(IPowered powered)
 	{
 		return this.PowerItemType == PowerItem.PowerItemTypes.BatteryBank;
 	}
 
-	// Token: 0x060061E5 RID: 25061 RVA: 0x0026D658 File Offset: 0x0026B858
+	// Token: 0x06006206 RID: 25094 RVA: 0x0026E9D8 File Offset: 0x0026CBD8
 	public override void UpdateTick(World world)
 	{
 		base.UpdateTick(world);
@@ -105,7 +105,7 @@ public class TileEntityPowerSource : TileEntityPowered
 		}
 	}
 
-	// Token: 0x060061E6 RID: 25062 RVA: 0x0026D6C0 File Offset: 0x0026B8C0
+	// Token: 0x06006207 RID: 25095 RVA: 0x0026EA40 File Offset: 0x0026CC40
 	public override void read(PooledBinaryReader _br, StreamModeRead _eStreamMode)
 	{
 		base.read(_br, _eStreamMode);
@@ -175,7 +175,7 @@ public class TileEntityPowerSource : TileEntityPowered
 		}
 	}
 
-	// Token: 0x060061E7 RID: 25063 RVA: 0x0026D898 File Offset: 0x0026BA98
+	// Token: 0x06006208 RID: 25096 RVA: 0x0026EC18 File Offset: 0x0026CE18
 	public override void write(PooledBinaryWriter _bw, StreamModeWrite _eStreamMode)
 	{
 		base.write(_bw, _eStreamMode);
@@ -222,7 +222,7 @@ public class TileEntityPowerSource : TileEntityPowered
 		}
 	}
 
-	// Token: 0x060061E8 RID: 25064 RVA: 0x0026D9BC File Offset: 0x0026BBBC
+	// Token: 0x06006209 RID: 25097 RVA: 0x0026ED3C File Offset: 0x0026CF3C
 	public bool HasSlottedItems()
 	{
 		ItemStack[] itemSlots = this.ItemSlots;
@@ -236,8 +236,8 @@ public class TileEntityPowerSource : TileEntityPowered
 		return false;
 	}
 
-	// Token: 0x17000A1F RID: 2591
-	// (get) Token: 0x060061E9 RID: 25065 RVA: 0x0026D9EC File Offset: 0x0026BBEC
+	// Token: 0x17000A20 RID: 2592
+	// (get) Token: 0x0600620A RID: 25098 RVA: 0x0026ED6C File Offset: 0x0026CF6C
 	public bool IsOn
 	{
 		get
@@ -251,9 +251,9 @@ public class TileEntityPowerSource : TileEntityPowered
 		}
 	}
 
-	// Token: 0x17000A20 RID: 2592
-	// (get) Token: 0x060061EA RID: 25066 RVA: 0x0026DA28 File Offset: 0x0026BC28
-	// (set) Token: 0x060061EB RID: 25067 RVA: 0x0026DA52 File Offset: 0x0026BC52
+	// Token: 0x17000A21 RID: 2593
+	// (get) Token: 0x0600620B RID: 25099 RVA: 0x0026EDA8 File Offset: 0x0026CFA8
+	// (set) Token: 0x0600620C RID: 25100 RVA: 0x0026EDD2 File Offset: 0x0026CFD2
 	public ushort CurrentFuel
 	{
 		get
@@ -276,8 +276,8 @@ public class TileEntityPowerSource : TileEntityPowered
 		}
 	}
 
-	// Token: 0x17000A21 RID: 2593
-	// (get) Token: 0x060061EC RID: 25068 RVA: 0x0026DA84 File Offset: 0x0026BC84
+	// Token: 0x17000A22 RID: 2594
+	// (get) Token: 0x0600620D RID: 25101 RVA: 0x0026EE04 File Offset: 0x0026D004
 	public ushort MaxFuel
 	{
 		get
@@ -290,8 +290,8 @@ public class TileEntityPowerSource : TileEntityPowered
 		}
 	}
 
-	// Token: 0x17000A22 RID: 2594
-	// (get) Token: 0x060061ED RID: 25069 RVA: 0x0026DAAE File Offset: 0x0026BCAE
+	// Token: 0x17000A23 RID: 2595
+	// (get) Token: 0x0600620E RID: 25102 RVA: 0x0026EE2E File Offset: 0x0026D02E
 	public ushort MaxOutput
 	{
 		get
@@ -304,8 +304,8 @@ public class TileEntityPowerSource : TileEntityPowered
 		}
 	}
 
-	// Token: 0x17000A23 RID: 2595
-	// (get) Token: 0x060061EE RID: 25070 RVA: 0x0026DAD8 File Offset: 0x0026BCD8
+	// Token: 0x17000A24 RID: 2596
+	// (get) Token: 0x0600620F RID: 25103 RVA: 0x0026EE58 File Offset: 0x0026D058
 	public ushort LastOutput
 	{
 		get
@@ -318,9 +318,9 @@ public class TileEntityPowerSource : TileEntityPowered
 		}
 	}
 
-	// Token: 0x17000A24 RID: 2596
-	// (get) Token: 0x060061EF RID: 25071 RVA: 0x0026DB02 File Offset: 0x0026BD02
-	// (set) Token: 0x060061F0 RID: 25072 RVA: 0x0026DB2C File Offset: 0x0026BD2C
+	// Token: 0x17000A25 RID: 2597
+	// (get) Token: 0x06006210 RID: 25104 RVA: 0x0026EE82 File Offset: 0x0026D082
+	// (set) Token: 0x06006211 RID: 25105 RVA: 0x0026EEAC File Offset: 0x0026D0AC
 	public ItemStack[] ItemSlots
 	{
 		get
@@ -343,7 +343,7 @@ public class TileEntityPowerSource : TileEntityPowered
 		}
 	}
 
-	// Token: 0x060061F1 RID: 25073 RVA: 0x0026DB60 File Offset: 0x0026BD60
+	// Token: 0x06006212 RID: 25106 RVA: 0x0026EEE0 File Offset: 0x0026D0E0
 	public bool TryAddItemToSlot(ItemClass itemClass, ItemStack itemStack)
 	{
 		if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -366,7 +366,7 @@ public class TileEntityPowerSource : TileEntityPowered
 		return false;
 	}
 
-	// Token: 0x060061F2 RID: 25074 RVA: 0x0026DBE4 File Offset: 0x0026BDE4
+	// Token: 0x06006213 RID: 25107 RVA: 0x0026EF64 File Offset: 0x0026D164
 	public override void OnDestroy()
 	{
 		base.OnDestroy();
@@ -378,7 +378,7 @@ public class TileEntityPowerSource : TileEntityPowered
 		}
 	}
 
-	// Token: 0x060061F3 RID: 25075 RVA: 0x0026DC20 File Offset: 0x0026BE20
+	// Token: 0x06006214 RID: 25108 RVA: 0x0026EFA0 File Offset: 0x0026D1A0
 	public override void ReplacedBy(BlockValue _bvOld, BlockValue _bvNew, TileEntity _teNew)
 	{
 		base.ReplacedBy(_bvOld, _bvNew, _teNew);
@@ -405,13 +405,13 @@ public class TileEntityPowerSource : TileEntityPowered
 		GameManager.Instance.DropContentInLootContainerServer(-1, "DroppedLootContainer", vector, list.ToArray(), true, null);
 	}
 
-	// Token: 0x060061F4 RID: 25076 RVA: 0x0026DCF0 File Offset: 0x0026BEF0
+	// Token: 0x06006215 RID: 25109 RVA: 0x0026F070 File Offset: 0x0026D270
 	public override TileEntityType GetTileEntityType()
 	{
 		return TileEntityType.PowerSource;
 	}
 
-	// Token: 0x060061F5 RID: 25077 RVA: 0x0026DCF4 File Offset: 0x0026BEF4
+	// Token: 0x06006216 RID: 25110 RVA: 0x0026F074 File Offset: 0x0026D274
 	public override bool OnLockResponseLocal(bool _success, PooledBinaryReader _brServerContext, ushort _channel)
 	{
 		LocalPlayerUI uiforPrimaryPlayer = LocalPlayerUI.GetUIForPrimaryPlayer();
@@ -425,28 +425,28 @@ public class TileEntityPowerSource : TileEntityPowered
 		return true;
 	}
 
-	// Token: 0x04004CA4 RID: 19620
+	// Token: 0x04004CB7 RID: 19639
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new const int Version = 18;
 
-	// Token: 0x04004CA5 RID: 19621
+	// Token: 0x04004CB8 RID: 19640
 	public bool syncNeeded = true;
 
-	// Token: 0x04004CA6 RID: 19622
+	// Token: 0x04004CB9 RID: 19641
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PlatformUserIdentifierAbs ownerID;
 
-	// Token: 0x04004CA7 RID: 19623
+	// Token: 0x04004CBA RID: 19642
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemClass slotItem;
 
-	// Token: 0x04004CA8 RID: 19624
+	// Token: 0x04004CBB RID: 19643
 	public TileEntityPowerSource.ClientPowerData ClientData = new TileEntityPowerSource.ClientPowerData();
 
-	// Token: 0x02000C94 RID: 3220
+	// Token: 0x02000C95 RID: 3221
 	public class ClientPowerData
 	{
-		// Token: 0x060061F6 RID: 25078 RVA: 0x0026DD6C File Offset: 0x0026BF6C
+		// Token: 0x06006217 RID: 25111 RVA: 0x0026F0EC File Offset: 0x0026D2EC
 		public ClientPowerData()
 		{
 			for (int i = 0; i < this.ItemSlots.Length; i++)
@@ -455,31 +455,31 @@ public class TileEntityPowerSource : TileEntityPowered
 			}
 		}
 
-		// Token: 0x04004CA9 RID: 19625
+		// Token: 0x04004CBC RID: 19644
 		public bool IsOn;
 
-		// Token: 0x04004CAA RID: 19626
+		// Token: 0x04004CBD RID: 19645
 		public ushort MaxFuel;
 
-		// Token: 0x04004CAB RID: 19627
+		// Token: 0x04004CBE RID: 19646
 		public ushort CurrentFuel;
 
-		// Token: 0x04004CAC RID: 19628
+		// Token: 0x04004CBF RID: 19647
 		public ushort SolarInput;
 
-		// Token: 0x04004CAD RID: 19629
+		// Token: 0x04004CC0 RID: 19648
 		public ushort MaxOutput;
 
-		// Token: 0x04004CAE RID: 19630
+		// Token: 0x04004CC1 RID: 19649
 		public ushort LastOutput;
 
-		// Token: 0x04004CAF RID: 19631
+		// Token: 0x04004CC2 RID: 19650
 		public ushort AddedFuel;
 
-		// Token: 0x04004CB0 RID: 19632
+		// Token: 0x04004CC3 RID: 19651
 		public bool SendSlots;
 
-		// Token: 0x04004CB1 RID: 19633
+		// Token: 0x04004CC4 RID: 19652
 		public ItemStack[] ItemSlots = new ItemStack[6];
 	}
 }

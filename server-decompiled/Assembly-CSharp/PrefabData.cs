@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using PrefabVolumes;
 
-// Token: 0x02000938 RID: 2360
+// Token: 0x02000939 RID: 2361
 public class PrefabData
 {
-	// Token: 0x060043D7 RID: 17367 RVA: 0x001A9DEC File Offset: 0x001A7FEC
+	// Token: 0x060043F6 RID: 17398 RVA: 0x001AA718 File Offset: 0x001A8918
 	public PrefabData(PathAbstractions.AbstractedLocation _location)
 	{
 		this.POIMarkers = new PrefabMarkerVolumeList(null);
@@ -13,14 +13,14 @@ public class PrefabData
 		this.Name = _location.Name.ToLower();
 	}
 
-	// Token: 0x060043D8 RID: 17368 RVA: 0x001A9E3C File Offset: 0x001A803C
+	// Token: 0x060043F7 RID: 17399 RVA: 0x001AA768 File Offset: 0x001A8968
 	public bool Init(DynamicProperties properties)
 	{
 		this.size = new Vector3i(-1, -1, -1);
 		properties.ParseVec("PrefabSize", ref this.size);
 		if (this.size.x < 0 || this.size.y < 0 || this.size.z < 0)
 		{
-			Log.Error("PrefabData {0} PrefabSize error", new object[] { this.Name });
+			Log.Error("PrefabData " + this.Name + " PrefabSize error");
 			return false;
 		}
 		this.POIMarkers.ReadFromProperties(properties);
@@ -48,7 +48,7 @@ public class PrefabData
 		return true;
 	}
 
-	// Token: 0x060043D9 RID: 17369 RVA: 0x001A9FCC File Offset: 0x001A81CC
+	// Token: 0x060043F8 RID: 17400 RVA: 0x001AA8FC File Offset: 0x001A8AFC
 	public List<Marker> RotatePOIMarkers(bool _bLeft, int _rotCount)
 	{
 		Vector3i vector3i = this.size;
@@ -68,7 +68,7 @@ public class PrefabData
 		return list;
 	}
 
-	// Token: 0x060043DA RID: 17370 RVA: 0x001AA064 File Offset: 0x001A8264
+	// Token: 0x060043F9 RID: 17401 RVA: 0x001AA994 File Offset: 0x001A8B94
 	public static PrefabData LoadPrefabData(PathAbstractions.AbstractedLocation _location)
 	{
 		if (!SdFile.Exists(_location.FullPathNoExtension + ".xml"))
@@ -88,45 +88,45 @@ public class PrefabData
 		return prefabData;
 	}
 
-	// Token: 0x04003700 RID: 14080
+	// Token: 0x04003712 RID: 14098
 	public const int ThemeRepeatDistanceDefault = 300;
 
-	// Token: 0x04003701 RID: 14081
+	// Token: 0x04003713 RID: 14099
 	public const int DuplicateRepeatDistanceDefault = 1000;
 
-	// Token: 0x04003702 RID: 14082
+	// Token: 0x04003714 RID: 14100
 	public Vector3i size;
 
-	// Token: 0x04003703 RID: 14083
+	// Token: 0x04003715 RID: 14101
 	public readonly string Name;
 
-	// Token: 0x04003704 RID: 14084
+	// Token: 0x04003716 RID: 14102
 	public FastTags<TagGroup.Poi> Tags;
 
-	// Token: 0x04003705 RID: 14085
+	// Token: 0x04003717 RID: 14103
 	public FastTags<TagGroup.Poi> ThemeTags;
 
-	// Token: 0x04003706 RID: 14086
+	// Token: 0x04003718 RID: 14104
 	public int ThemeRepeatDistance = 300;
 
-	// Token: 0x04003707 RID: 14087
+	// Token: 0x04003719 RID: 14105
 	public int DuplicateRepeatDistance = 1000;
 
-	// Token: 0x04003708 RID: 14088
+	// Token: 0x0400371A RID: 14106
 	public byte rotationToFaceNorth;
 
-	// Token: 0x04003709 RID: 14089
+	// Token: 0x0400371B RID: 14107
 	public float DensityScore;
 
-	// Token: 0x0400370A RID: 14090
+	// Token: 0x0400371C RID: 14108
 	public int DifficultyTier;
 
-	// Token: 0x0400370B RID: 14091
+	// Token: 0x0400371D RID: 14109
 	public int yOffset;
 
-	// Token: 0x0400370C RID: 14092
+	// Token: 0x0400371E RID: 14110
 	public PathAbstractions.AbstractedLocation location;
 
-	// Token: 0x0400370D RID: 14093
+	// Token: 0x0400371F RID: 14111
 	public readonly PrefabMarkerVolumeList POIMarkers;
 }

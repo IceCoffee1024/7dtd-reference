@@ -9,8 +9,8 @@ using UnityEngine.Scripting;
 [Preserve]
 public class TEFeatureLockPickable : TEFeatureAbs, IFeatureTriggerCapability
 {
-	// Token: 0x170000E2 RID: 226
-	// (get) Token: 0x06000B6F RID: 2927 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170000E1 RID: 225
+	// (get) Token: 0x06000B79 RID: 2937 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public IFeatureTriggerCapability.ETriggerRole TriggerRole
 	{
 		get
@@ -19,7 +19,7 @@ public class TEFeatureLockPickable : TEFeatureAbs, IFeatureTriggerCapability
 		}
 	}
 
-	// Token: 0x06000B70 RID: 2928 RVA: 0x00048AB8 File Offset: 0x00046CB8
+	// Token: 0x06000B7A RID: 2938 RVA: 0x00048B20 File Offset: 0x00046D20
 	public override void Init(TileEntityComposite _parent, TileEntityFeatureData _featureData)
 	{
 		base.Init(_parent, _featureData);
@@ -64,13 +64,13 @@ public class TEFeatureLockPickable : TEFeatureAbs, IFeatureTriggerCapability
 		this.unlockCompletion = 1f;
 	}
 
-	// Token: 0x06000B71 RID: 2929 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000B7B RID: 2939 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void CopyFromInternal(TileEntityComposite _other)
 	{
 	}
 
-	// Token: 0x06000B72 RID: 2930 RVA: 0x00045EFE File Offset: 0x000440FE
+	// Token: 0x06000B7C RID: 2940 RVA: 0x00045E96 File Offset: 0x00044096
 	public override void Read(PooledBinaryReader _br, StreamModeRead _eStreamMode)
 	{
 		base.Read(_br, _eStreamMode);
@@ -85,7 +85,7 @@ public class TEFeatureLockPickable : TEFeatureAbs, IFeatureTriggerCapability
 		}
 	}
 
-	// Token: 0x06000B73 RID: 2931 RVA: 0x00045F2C File Offset: 0x0004412C
+	// Token: 0x06000B7D RID: 2941 RVA: 0x00045EC4 File Offset: 0x000440C4
 	public override void Write(PooledBinaryWriter _bw, StreamModeWrite _eStreamMode)
 	{
 		base.Write(_bw, _eStreamMode);
@@ -95,20 +95,20 @@ public class TEFeatureLockPickable : TEFeatureAbs, IFeatureTriggerCapability
 		}
 	}
 
-	// Token: 0x06000B74 RID: 2932 RVA: 0x00048C32 File Offset: 0x00046E32
+	// Token: 0x06000B7E RID: 2942 RVA: 0x00048C9A File Offset: 0x00046E9A
 	public bool NeedsLockpicking()
 	{
 		return this.unlockCompletion < 1f;
 	}
 
-	// Token: 0x06000B75 RID: 2933 RVA: 0x00048C41 File Offset: 0x00046E41
+	// Token: 0x06000B7F RID: 2943 RVA: 0x00048CA9 File Offset: 0x00046EA9
 	public override bool OnLockResponseLocal(bool _success, PooledBinaryReader _brServerContext, ushort _channel)
 	{
 		this.ShowUI(_success);
 		return true;
 	}
 
-	// Token: 0x06000B76 RID: 2934 RVA: 0x00048C4C File Offset: 0x00046E4C
+	// Token: 0x06000B80 RID: 2944 RVA: 0x00048CB4 File Offset: 0x00046EB4
 	public void ShowUI(bool _lockGranted)
 	{
 		TEFeatureLockPickable.<>c__DisplayClass24_0 CS$<>8__locals1;
@@ -145,7 +145,7 @@ public class TEFeatureLockPickable : TEFeatureAbs, IFeatureTriggerCapability
 		Manager.BroadcastPlayByLocalPlayer(base.ToWorldPos().ToVector3() + Vector3.one * 0.5f, "Misc/unlocking");
 	}
 
-	// Token: 0x06000B77 RID: 2935 RVA: 0x00048E38 File Offset: 0x00047038
+	// Token: 0x06000B81 RID: 2945 RVA: 0x00048EA0 File Offset: 0x000470A0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void EventData_CloseEvent(TimerEventData _timerData)
 	{
@@ -154,7 +154,7 @@ public class TEFeatureLockPickable : TEFeatureAbs, IFeatureTriggerCapability
 		LockManager.Instance.UnlockRequestLocal();
 	}
 
-	// Token: 0x06000B78 RID: 2936 RVA: 0x00048E88 File Offset: 0x00047088
+	// Token: 0x06000B82 RID: 2946 RVA: 0x00048EF0 File Offset: 0x000470F0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void EventData_BreakEvent(TimerEventData _timerData)
 	{
@@ -176,7 +176,7 @@ public class TEFeatureLockPickable : TEFeatureAbs, IFeatureTriggerCapability
 		LockManager.Instance.UnlockRequestLocal();
 	}
 
-	// Token: 0x06000B79 RID: 2937 RVA: 0x00048F88 File Offset: 0x00047188
+	// Token: 0x06000B83 RID: 2947 RVA: 0x00048FF0 File Offset: 0x000471F0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void EventData_Event(TimerEventData _timerData)
 	{
@@ -193,7 +193,7 @@ public class TEFeatureLockPickable : TEFeatureAbs, IFeatureTriggerCapability
 		}
 	}
 
-	// Token: 0x06000B7A RID: 2938 RVA: 0x0004902C File Offset: 0x0004722C
+	// Token: 0x06000B84 RID: 2948 RVA: 0x00049094 File Offset: 0x00047294
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DowngradeToUnlockedVariant(Vector3i _blockPos)
 	{
@@ -210,7 +210,7 @@ public class TEFeatureLockPickable : TEFeatureAbs, IFeatureTriggerCapability
 		world.SetBlockRPC(_blockPos, blockValue, blockValue.Block.Density);
 	}
 
-	// Token: 0x06000B7B RID: 2939 RVA: 0x000490B5 File Offset: 0x000472B5
+	// Token: 0x06000B85 RID: 2949 RVA: 0x0004911D File Offset: 0x0004731D
 	public override string GetActivationText(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityAlive _entityFocusing, string _activateHotkeyMarkup, string _focusedTileEntityName)
 	{
 		base.GetActivationText(_world, _blockPos, _blockValue, _entityFocusing, _activateHotkeyMarkup, _focusedTileEntityName);
@@ -221,14 +221,14 @@ public class TEFeatureLockPickable : TEFeatureAbs, IFeatureTriggerCapability
 		return null;
 	}
 
-	// Token: 0x06000B7C RID: 2940 RVA: 0x000490EB File Offset: 0x000472EB
+	// Token: 0x06000B86 RID: 2950 RVA: 0x00049153 File Offset: 0x00047353
 	public override void InitBlockActivationCommands(Action<BlockActivationCommand, TileEntityComposite.EBlockCommandOrder, TileEntityFeatureData> _addCallback)
 	{
 		base.InitBlockActivationCommands(_addCallback);
 		_addCallback(new BlockActivationCommand("pick", "unlock", false, false, null), TileEntityComposite.EBlockCommandOrder.First, base.FeatureData);
 	}
 
-	// Token: 0x06000B7D RID: 2941 RVA: 0x00049114 File Offset: 0x00047314
+	// Token: 0x06000B87 RID: 2951 RVA: 0x0004917C File Offset: 0x0004737C
 	public override bool AllowBlockActivationCommand(ITileEntityFeature _module, ReadOnlySpan<char> _commandName, WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityAlive _entityFocusing)
 	{
 		if (!base.AllowBlockActivationCommand(_module, _commandName, _world, _blockPos, _blockValue, _entityFocusing))
@@ -242,7 +242,7 @@ public class TEFeatureLockPickable : TEFeatureAbs, IFeatureTriggerCapability
 		return !base.CommandIs(_commandName, "pick") || !base.Parent.LocalPlayerIsOwner;
 	}
 
-	// Token: 0x06000B7E RID: 2942 RVA: 0x00049176 File Offset: 0x00047376
+	// Token: 0x06000B88 RID: 2952 RVA: 0x000491DE File Offset: 0x000473DE
 	public void OnBlockTriggered(EntityPlayer _player, Vector3i _blockPos, BlockValue _blockValue, List<BlockChangeInfo> _blockChanges, BlockTrigger _triggeredBy)
 	{
 		if (_triggeredBy == null)
@@ -255,7 +255,7 @@ public class TEFeatureLockPickable : TEFeatureAbs, IFeatureTriggerCapability
 		}
 	}
 
-	// Token: 0x06000B7F RID: 2943 RVA: 0x00049190 File Offset: 0x00047390
+	// Token: 0x06000B89 RID: 2953 RVA: 0x000491F8 File Offset: 0x000473F8
 	public override bool OnBlockActivated(ReadOnlySpan<char> _commandName, WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityPlayerLocal _player)
 	{
 		base.OnBlockActivated(_commandName, _world, _blockPos, _blockValue, _player);
@@ -276,7 +276,7 @@ public class TEFeatureLockPickable : TEFeatureAbs, IFeatureTriggerCapability
 		return true;
 	}
 
-	// Token: 0x06000B82 RID: 2946 RVA: 0x00049290 File Offset: 0x00047490
+	// Token: 0x06000B8C RID: 2956 RVA: 0x000492F8 File Offset: 0x000474F8
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int <ShowUI>g__CalculateLockpicksNeeded|24_0(float _lpSuccess, float _nthPercentile, int _maxTries = 15, ref TEFeatureLockPickable.<>c__DisplayClass24_0 A_4)
@@ -289,7 +289,7 @@ public class TEFeatureLockPickable : TEFeatureAbs, IFeatureTriggerCapability
 		return Utils.FastMin(Utils.Fastfloor(Math.Log(1.0 - (double)this.nthPercentile) / Math.Log((double)num)) + 1, _maxTries);
 	}
 
-	// Token: 0x06000B83 RID: 2947 RVA: 0x000492E8 File Offset: 0x000474E8
+	// Token: 0x06000B8D RID: 2957 RVA: 0x00049350 File Offset: 0x00047550
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float <ShowUI>g__RandomizeNextBreak|24_1(int _breaksRemaining, ref TEFeatureLockPickable.<>c__DisplayClass24_0 A_2)
@@ -310,67 +310,67 @@ public class TEFeatureLockPickable : TEFeatureAbs, IFeatureTriggerCapability
 		return Utils.FastClamp(num, 0.05f, 0.95f);
 	}
 
-	// Token: 0x04000A89 RID: 2697
+	// Token: 0x04000A8C RID: 2700
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int Version = 18;
 
-	// Token: 0x04000A8A RID: 2698
+	// Token: 0x04000A8D RID: 2701
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string PropLockPickTime = "LockPickTime";
 
-	// Token: 0x04000A8B RID: 2699
+	// Token: 0x04000A8E RID: 2702
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string PropLockPickItem = "LockPickItem";
 
-	// Token: 0x04000A8C RID: 2700
+	// Token: 0x04000A8F RID: 2703
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string PropLockPickBreakChance = "LockPickBreakChance";
 
-	// Token: 0x04000A8D RID: 2701
+	// Token: 0x04000A90 RID: 2704
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string PropOnLockPickSuccessEvent = "LockPickSuccessEvent";
 
-	// Token: 0x04000A8E RID: 2702
+	// Token: 0x04000A91 RID: 2705
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string PropOnLockPickFailedEvent = "LockPickFailedEvent";
 
-	// Token: 0x04000A8F RID: 2703
+	// Token: 0x04000A92 RID: 2706
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string PropLockpickDowngradeBlock = "LockPickDowngradeBlock";
 
-	// Token: 0x04000A90 RID: 2704
+	// Token: 0x04000A93 RID: 2707
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string lockPickItem;
 
-	// Token: 0x04000A91 RID: 2705
+	// Token: 0x04000A94 RID: 2708
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float lockPickTime;
 
-	// Token: 0x04000A92 RID: 2706
+	// Token: 0x04000A95 RID: 2709
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float lockPickBreakChance;
 
-	// Token: 0x04000A93 RID: 2707
+	// Token: 0x04000A96 RID: 2710
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string lockPickSuccessEvent;
 
-	// Token: 0x04000A94 RID: 2708
+	// Token: 0x04000A97 RID: 2711
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string lockPickFailedEvent;
 
-	// Token: 0x04000A95 RID: 2709
+	// Token: 0x04000A98 RID: 2712
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockValue lockpickDowngradeBlock;
 
-	// Token: 0x04000A96 RID: 2710
+	// Token: 0x04000A99 RID: 2713
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float unlockCompletion = -1f;
 
-	// Token: 0x04000A97 RID: 2711
+	// Token: 0x04000A9A RID: 2714
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int lockPicksUsed = -1;
 
-	// Token: 0x04000A98 RID: 2712
+	// Token: 0x04000A9B RID: 2715
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float nthPercentile = -1f;
 }

@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200101B RID: 4123
+// Token: 0x0200101D RID: 4125
 [Preserve]
 public class XUiC_QuestTurnInWindowGroup : XUiController
 {
-	// Token: 0x06008190 RID: 33168 RVA: 0x003149C0 File Offset: 0x00312BC0
+	// Token: 0x060081B6 RID: 33206 RVA: 0x00316244 File Offset: 0x00314444
 	public static void Open(XUi xui, Action _OnCloseAction = null)
 	{
 		xui.playerUI.windowManager.Open("questTurnIn", true);
@@ -17,7 +17,7 @@ public class XUiC_QuestTurnInWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06008191 RID: 33169 RVA: 0x00314A11 File Offset: 0x00312C11
+	// Token: 0x060081B7 RID: 33207 RVA: 0x00316295 File Offset: 0x00314495
 	public override void Init()
 	{
 		base.Init();
@@ -26,7 +26,7 @@ public class XUiC_QuestTurnInWindowGroup : XUiController
 		this.rewardsWindow = base.GetChildByType<XUiC_QuestTurnInRewardsWindow>();
 	}
 
-	// Token: 0x06008192 RID: 33170 RVA: 0x00314A40 File Offset: 0x00312C40
+	// Token: 0x060081B8 RID: 33208 RVA: 0x003162C4 File Offset: 0x003144C4
 	public override void OnOpen()
 	{
 		if (this.xui.Dialog.Respondent != null)
@@ -57,7 +57,7 @@ public class XUiC_QuestTurnInWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06008193 RID: 33171 RVA: 0x00314B78 File Offset: 0x00312D78
+	// Token: 0x060081B9 RID: 33209 RVA: 0x003163FC File Offset: 0x003145FC
 	public override void OnClose()
 	{
 		EntityTrader entityTrader = this.xui.Dialog.Respondent as EntityTrader;
@@ -79,7 +79,7 @@ public class XUiC_QuestTurnInWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06008194 RID: 33172 RVA: 0x00314C38 File Offset: 0x00312E38
+	// Token: 0x060081BA RID: 33210 RVA: 0x003164BC File Offset: 0x003146BC
 	public void TryNextComplete()
 	{
 		Quest nextCompletedQuest = this.xui.playerUI.entityPlayer.QuestJournal.GetNextCompletedQuest(this.xui.Dialog.QuestTurnIn, this.NPC.entityId);
@@ -93,21 +93,21 @@ public class XUiC_QuestTurnInWindowGroup : XUiController
 		base.RefreshBindings();
 	}
 
-	// Token: 0x0400602F RID: 24623
+	// Token: 0x04006044 RID: 24644
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_QuestTurnInDetailsWindow detailsWindow;
 
-	// Token: 0x04006030 RID: 24624
+	// Token: 0x04006045 RID: 24645
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_QuestTurnInRewardsWindow rewardsWindow;
 
-	// Token: 0x04006031 RID: 24625
+	// Token: 0x04006046 RID: 24646
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_WindowNonPagingHeader nonPagingHeaderWindow;
 
-	// Token: 0x04006032 RID: 24626
+	// Token: 0x04006047 RID: 24647
 	public static string ID = "questTurnIn";
 
-	// Token: 0x04006033 RID: 24627
+	// Token: 0x04006048 RID: 24648
 	public EntityNPC NPC;
 }

@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x0200067B RID: 1659
+// Token: 0x0200067A RID: 1658
 [Preserve]
 public class StatCompareModMax : StatCompareAbs
 {
-	// Token: 0x0600353B RID: 13627 RVA: 0x001608D8 File Offset: 0x0015EAD8
+	// Token: 0x06003552 RID: 13650 RVA: 0x00160EB0 File Offset: 0x0015F0B0
 	public override bool Compare(MinEventParams _params)
 	{
 		float num;

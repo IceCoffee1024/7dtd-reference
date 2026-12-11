@@ -2,10 +2,10 @@
 
 namespace Twitch
 {
-	// Token: 0x020018C0 RID: 6336
+	// Token: 0x020018D0 RID: 6352
 	public class GiftSubEntry
 	{
-		// Token: 0x0600C351 RID: 50001 RVA: 0x0047E5C0 File Offset: 0x0047C7C0
+		// Token: 0x0600C3B7 RID: 50103 RVA: 0x004816D0 File Offset: 0x0047F8D0
 		public GiftSubEntry(string userName, int userID, TwitchSubEventEntry.SubTierTypes tier, int subCount)
 		{
 			this.UserName = userName;
@@ -15,33 +15,33 @@ namespace Twitch
 			this.Tier = tier;
 		}
 
-		// Token: 0x0600C352 RID: 50002 RVA: 0x0047E61F File Offset: 0x0047C81F
+		// Token: 0x0600C3B8 RID: 50104 RVA: 0x0048172F File Offset: 0x0047F92F
 		public void AddSub()
 		{
 			this.SubCount++;
 			this.TimeRemaining = 1f;
 		}
 
-		// Token: 0x0600C353 RID: 50003 RVA: 0x0047E63A File Offset: 0x0047C83A
+		// Token: 0x0600C3B9 RID: 50105 RVA: 0x0048174A File Offset: 0x0047F94A
 		public bool Update(float deltaTime)
 		{
 			this.TimeRemaining -= deltaTime;
 			return this.TimeRemaining <= 0f;
 		}
 
-		// Token: 0x04009327 RID: 37671
+		// Token: 0x0400938B RID: 37771
 		public float TimeRemaining = 1f;
 
-		// Token: 0x04009328 RID: 37672
+		// Token: 0x0400938C RID: 37772
 		public string UserName = "";
 
-		// Token: 0x04009329 RID: 37673
+		// Token: 0x0400938D RID: 37773
 		public int UserID = -1;
 
-		// Token: 0x0400932A RID: 37674
+		// Token: 0x0400938E RID: 37774
 		public int SubCount;
 
-		// Token: 0x0400932B RID: 37675
+		// Token: 0x0400938F RID: 37775
 		public TwitchSubEventEntry.SubTierTypes Tier = TwitchSubEventEntry.SubTierTypes.Tier1;
 	}
 }

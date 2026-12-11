@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200042A RID: 1066
+// Token: 0x02000429 RID: 1065
 [Preserve]
 public class AIWanderingHordeSpawner
 {
-	// Token: 0x060020AE RID: 8366 RVA: 0x000C5648 File Offset: 0x000C3848
+	// Token: 0x060020B8 RID: 8376 RVA: 0x000C573C File Offset: 0x000C393C
 	public AIWanderingHordeSpawner(AIDirector _director, AIWanderingHordeSpawner.SpawnType _spawnType, AIWanderingHordeSpawner.HordeArrivedDelegate _arrivedEvent, List<AIDirectorPlayerState> _targets, ulong _endTime, Vector3 _startPos, Vector3 _pitStopPos, Vector3 _endPos)
 	{
 		this.director = _director;
@@ -42,7 +42,7 @@ public class AIWanderingHordeSpawner
 		this.spawner.ClearMembers();
 	}
 
-	// Token: 0x060020AF RID: 8367 RVA: 0x000C5714 File Offset: 0x000C3914
+	// Token: 0x060020B9 RID: 8377 RVA: 0x000C5808 File Offset: 0x000C3A08
 	public bool Update(World world, float _deltaTime)
 	{
 		if (world.GetPlayers().Count == 0)
@@ -93,7 +93,7 @@ public class AIWanderingHordeSpawner
 		return false;
 	}
 
-	// Token: 0x060020B0 RID: 8368 RVA: 0x000C5814 File Offset: 0x000C3A14
+	// Token: 0x060020BA RID: 8378 RVA: 0x000C5908 File Offset: 0x000C3B08
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool UpdateSpawn(World _world, float _deltaTime)
 	{
@@ -155,7 +155,7 @@ public class AIWanderingHordeSpawner
 		return false;
 	}
 
-	// Token: 0x060020B1 RID: 8369 RVA: 0x000C59C0 File Offset: 0x000C3BC0
+	// Token: 0x060020BB RID: 8379 RVA: 0x000C5AB4 File Offset: 0x000C3CB4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateHorde(float dt)
 	{
@@ -227,7 +227,7 @@ public class AIWanderingHordeSpawner
 		}
 	}
 
-	// Token: 0x060020B2 RID: 8370 RVA: 0x000C5C10 File Offset: 0x000C3E10
+	// Token: 0x060020BC RID: 8380 RVA: 0x000C5D04 File Offset: 0x000C3F04
 	public void Cleanup()
 	{
 		for (int i = 0; i < this.commandList.Count; i++)
@@ -238,104 +238,104 @@ public class AIWanderingHordeSpawner
 		}
 	}
 
-	// Token: 0x060020B3 RID: 8371 RVA: 0x000C5C58 File Offset: 0x000C3E58
+	// Token: 0x060020BD RID: 8381 RVA: 0x000C5D4C File Offset: 0x000C3F4C
 	public static Vector3 RandomPos(AIDirector director, Vector3 target, float radius)
 	{
 		Vector2 vector = director.random.RandomOnUnitCircle * radius;
 		return target + new Vector3(vector.x, 0f, vector.y);
 	}
 
-	// Token: 0x04001669 RID: 5737
+	// Token: 0x0400166C RID: 5740
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cInvestigateTime = 6000;
 
-	// Token: 0x0400166A RID: 5738
+	// Token: 0x0400166D RID: 5741
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AIDirector director;
 
-	// Token: 0x0400166B RID: 5739
+	// Token: 0x0400166E RID: 5742
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AIWanderingHordeSpawner.HordeArrivedDelegate arrivedCallback;
 
-	// Token: 0x0400166C RID: 5740
+	// Token: 0x0400166F RID: 5743
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 startPos;
 
-	// Token: 0x0400166D RID: 5741
+	// Token: 0x04001670 RID: 5744
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 pitStopPos;
 
-	// Token: 0x0400166E RID: 5742
+	// Token: 0x04001671 RID: 5745
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 endPos;
 
-	// Token: 0x0400166F RID: 5743
+	// Token: 0x04001672 RID: 5746
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ulong endTime;
 
-	// Token: 0x04001670 RID: 5744
-	public AIWanderingHordeSpawner.SpawnType spawnType;
-
-	// Token: 0x04001671 RID: 5745
-	[PublicizedFrom(EAccessModifier.Private)]
-	public AIDirectorGameStagePartySpawner spawner;
-
-	// Token: 0x04001672 RID: 5746
-	[PublicizedFrom(EAccessModifier.Private)]
-	public float spawnDelay;
-
 	// Token: 0x04001673 RID: 5747
-	[PublicizedFrom(EAccessModifier.Private)]
-	public int lastClassId;
+	public AIWanderingHordeSpawner.SpawnType spawnType;
 
 	// Token: 0x04001674 RID: 5748
 	[PublicizedFrom(EAccessModifier.Private)]
-	public List<AIWanderingHordeSpawner.ZombieCommand> commandList = new List<AIWanderingHordeSpawner.ZombieCommand>();
+	public AIDirectorGameStagePartySpawner spawner;
 
 	// Token: 0x04001675 RID: 5749
 	[PublicizedFrom(EAccessModifier.Private)]
+	public float spawnDelay;
+
+	// Token: 0x04001676 RID: 5750
+	[PublicizedFrom(EAccessModifier.Private)]
+	public int lastClassId;
+
+	// Token: 0x04001677 RID: 5751
+	[PublicizedFrom(EAccessModifier.Private)]
+	public List<AIWanderingHordeSpawner.ZombieCommand> commandList = new List<AIWanderingHordeSpawner.ZombieCommand>();
+
+	// Token: 0x04001678 RID: 5752
+	[PublicizedFrom(EAccessModifier.Private)]
 	public int bonusLootSpawnCount;
 
-	// Token: 0x0200042B RID: 1067
-	// (Invoke) Token: 0x060020B5 RID: 8373
+	// Token: 0x0200042A RID: 1066
+	// (Invoke) Token: 0x060020BF RID: 8383
 	public delegate void HordeArrivedDelegate();
 
-	// Token: 0x0200042C RID: 1068
+	// Token: 0x0200042B RID: 1067
 	public enum SpawnType
 	{
-		// Token: 0x04001677 RID: 5751
+		// Token: 0x0400167A RID: 5754
 		Bandits,
-		// Token: 0x04001678 RID: 5752
+		// Token: 0x0400167B RID: 5755
 		Horde
 	}
 
-	// Token: 0x0200042D RID: 1069
+	// Token: 0x0200042C RID: 1068
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum ECommand
 	{
-		// Token: 0x0400167A RID: 5754
+		// Token: 0x0400167D RID: 5757
 		PitStop,
-		// Token: 0x0400167B RID: 5755
+		// Token: 0x0400167E RID: 5758
 		Wander,
-		// Token: 0x0400167C RID: 5756
+		// Token: 0x0400167F RID: 5759
 		EndPos
 	}
 
-	// Token: 0x0200042E RID: 1070
+	// Token: 0x0200042D RID: 1069
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class ZombieCommand
 	{
-		// Token: 0x0400167D RID: 5757
+		// Token: 0x04001680 RID: 5760
 		public AIWanderingHordeSpawner.ECommand Command;
 
-		// Token: 0x0400167E RID: 5758
+		// Token: 0x04001681 RID: 5761
 		public EntityEnemy Enemy;
 
-		// Token: 0x0400167F RID: 5759
+		// Token: 0x04001682 RID: 5762
 		public float WanderTime;
 
-		// Token: 0x04001680 RID: 5760
+		// Token: 0x04001683 RID: 5763
 		public Vector3 TargetPos;
 	}
 }

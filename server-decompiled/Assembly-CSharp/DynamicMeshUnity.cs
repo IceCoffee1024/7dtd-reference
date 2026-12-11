@@ -7,10 +7,10 @@ using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.Profiling;
 
-// Token: 0x020003B4 RID: 948
+// Token: 0x020003B3 RID: 947
 public class DynamicMeshUnity
 {
-	// Token: 0x06001C27 RID: 7207 RVA: 0x000A7828 File Offset: 0x000A5A28
+	// Token: 0x06001C31 RID: 7217 RVA: 0x000A793C File Offset: 0x000A5B3C
 	public static int RoundChunk(int value)
 	{
 		if (value < 0)
@@ -20,109 +20,109 @@ public class DynamicMeshUnity
 		return value / 16 * 16;
 	}
 
-	// Token: 0x06001C28 RID: 7208 RVA: 0x000A783B File Offset: 0x000A5A3B
+	// Token: 0x06001C32 RID: 7218 RVA: 0x000A794F File Offset: 0x000A5B4F
 	public static int RoundChunk(float value)
 	{
 		return DynamicMeshUnity.RoundChunk((int)value);
 	}
 
-	// Token: 0x06001C29 RID: 7209 RVA: 0x000A7844 File Offset: 0x000A5A44
+	// Token: 0x06001C33 RID: 7219 RVA: 0x000A7958 File Offset: 0x000A5B58
 	public static string GetItemPath(long key)
 	{
 		return DynamicMeshFile.MeshLocation + key.ToString() + ".update";
 	}
 
-	// Token: 0x06001C2A RID: 7210 RVA: 0x000A783B File Offset: 0x000A5A3B
+	// Token: 0x06001C34 RID: 7220 RVA: 0x000A794F File Offset: 0x000A5B4F
 	public static int GetChunkPositionFromWorldPosition(float pos)
 	{
 		return DynamicMeshUnity.RoundChunk((int)pos);
 	}
 
-	// Token: 0x06001C2B RID: 7211 RVA: 0x000A785C File Offset: 0x000A5A5C
+	// Token: 0x06001C35 RID: 7221 RVA: 0x000A7970 File Offset: 0x000A5B70
 	public static int GetChunkPositionFromWorldPosition(int pos)
 	{
 		return DynamicMeshUnity.RoundChunk(pos);
 	}
 
-	// Token: 0x06001C2C RID: 7212 RVA: 0x000A7864 File Offset: 0x000A5A64
+	// Token: 0x06001C36 RID: 7222 RVA: 0x000A7978 File Offset: 0x000A5B78
 	public static long GetRegionKeyFromItemKey(long itemKey)
 	{
 		return DynamicMeshUnity.GetRegionKeyFromWorldPosition(DynamicMeshUnity.GetWorldPosFromKey(itemKey));
 	}
 
-	// Token: 0x06001C2D RID: 7213 RVA: 0x000A7871 File Offset: 0x000A5A71
+	// Token: 0x06001C37 RID: 7223 RVA: 0x000A7985 File Offset: 0x000A5B85
 	public static long GetRegionKeyFromWorldPosition(Vector3i pos)
 	{
 		return WorldChunkCache.MakeChunkKey(World.toChunkXZ(DynamicMeshUnity.RoundRegion(pos.x)), World.toChunkXZ(DynamicMeshUnity.RoundRegion(pos.z)));
 	}
 
-	// Token: 0x06001C2E RID: 7214 RVA: 0x000A7898 File Offset: 0x000A5A98
+	// Token: 0x06001C38 RID: 7224 RVA: 0x000A79AC File Offset: 0x000A5BAC
 	public static Vector2 GetXZFromKey(long key)
 	{
 		return new Vector2((float)(WorldChunkCache.extractX(key) * 16), (float)(WorldChunkCache.extractZ(key) * 16));
 	}
 
-	// Token: 0x06001C2F RID: 7215 RVA: 0x000A78B3 File Offset: 0x000A5AB3
+	// Token: 0x06001C39 RID: 7225 RVA: 0x000A79C7 File Offset: 0x000A5BC7
 	public static Vector3i GetWorldPosFromKey(long key)
 	{
 		return new Vector3i(WorldChunkCache.extractX(key) * 16, 0, WorldChunkCache.extractZ(key) * 16);
 	}
 
-	// Token: 0x06001C30 RID: 7216 RVA: 0x000A78CD File Offset: 0x000A5ACD
+	// Token: 0x06001C3A RID: 7226 RVA: 0x000A79E1 File Offset: 0x000A5BE1
 	public static string GetDebugPositionFromKey(long key)
 	{
 		return string.Format("{0},{1}", WorldChunkCache.extractX(key) * 16, WorldChunkCache.extractZ(key) * 16);
 	}
 
-	// Token: 0x06001C31 RID: 7217 RVA: 0x000A78CD File Offset: 0x000A5ACD
+	// Token: 0x06001C3B RID: 7227 RVA: 0x000A79E1 File Offset: 0x000A5BE1
 	public static string GetDebugPositionKey(long key)
 	{
 		return string.Format("{0},{1}", WorldChunkCache.extractX(key) * 16, WorldChunkCache.extractZ(key) * 16);
 	}
 
-	// Token: 0x06001C32 RID: 7218 RVA: 0x000A78F5 File Offset: 0x000A5AF5
+	// Token: 0x06001C3C RID: 7228 RVA: 0x000A7A09 File Offset: 0x000A5C09
 	public static int GetChunkSectionX(long key)
 	{
 		return WorldChunkCache.extractX(key);
 	}
 
-	// Token: 0x06001C33 RID: 7219 RVA: 0x000A78FD File Offset: 0x000A5AFD
+	// Token: 0x06001C3D RID: 7229 RVA: 0x000A7A11 File Offset: 0x000A5C11
 	public static int GetChunkSectionZ(long key)
 	{
 		return WorldChunkCache.extractZ(key);
 	}
 
-	// Token: 0x06001C34 RID: 7220 RVA: 0x000A7905 File Offset: 0x000A5B05
+	// Token: 0x06001C3E RID: 7230 RVA: 0x000A7A19 File Offset: 0x000A5C19
 	public static int GetWorldXFromKey(long key)
 	{
 		return WorldChunkCache.extractX(key) * 16;
 	}
 
-	// Token: 0x06001C35 RID: 7221 RVA: 0x000A7910 File Offset: 0x000A5B10
+	// Token: 0x06001C3F RID: 7231 RVA: 0x000A7A24 File Offset: 0x000A5C24
 	public static int GetWorldZFromKey(long key)
 	{
 		return WorldChunkCache.extractZ(key) * 16;
 	}
 
-	// Token: 0x06001C36 RID: 7222 RVA: 0x000A791B File Offset: 0x000A5B1B
+	// Token: 0x06001C40 RID: 7232 RVA: 0x000A7A2F File Offset: 0x000A5C2F
 	public static long GetRegionKeyFromWorldPosition(int worldX, int worldZ)
 	{
 		return WorldChunkCache.MakeChunkKey(World.toChunkXZ(DynamicMeshUnity.RoundRegion(worldX)), World.toChunkXZ(DynamicMeshUnity.RoundRegion(worldZ)));
 	}
 
-	// Token: 0x06001C37 RID: 7223 RVA: 0x000A7938 File Offset: 0x000A5B38
+	// Token: 0x06001C41 RID: 7233 RVA: 0x000A7A4C File Offset: 0x000A5C4C
 	public static Vector3i GetRegionPositionFromWorldPosition(int worldX, int worldZ)
 	{
 		return new Vector3i(DynamicMeshUnity.RoundRegion(worldX), 0, DynamicMeshUnity.RoundRegion(worldZ));
 	}
 
-	// Token: 0x06001C38 RID: 7224 RVA: 0x000A794C File Offset: 0x000A5B4C
+	// Token: 0x06001C42 RID: 7234 RVA: 0x000A7A60 File Offset: 0x000A5C60
 	public static Vector3i GetRegionPositionFromWorldPosition(Vector3i worldPos)
 	{
 		return new Vector3i(DynamicMeshUnity.RoundRegion(worldPos.x), 0, DynamicMeshUnity.RoundRegion(worldPos.z));
 	}
 
-	// Token: 0x06001C39 RID: 7225 RVA: 0x000A796A File Offset: 0x000A5B6A
+	// Token: 0x06001C43 RID: 7235 RVA: 0x000A7A7E File Offset: 0x000A5C7E
 	public static int RoundRegion(int value)
 	{
 		if (value < 0)
@@ -132,49 +132,49 @@ public class DynamicMeshUnity
 		return value / 160 * 160;
 	}
 
-	// Token: 0x06001C3A RID: 7226 RVA: 0x000A7986 File Offset: 0x000A5B86
+	// Token: 0x06001C44 RID: 7236 RVA: 0x000A7A9A File Offset: 0x000A5C9A
 	public static int RoundRegion(float value)
 	{
 		return DynamicMeshUnity.RoundRegion((int)value);
 	}
 
-	// Token: 0x06001C3B RID: 7227 RVA: 0x000A798F File Offset: 0x000A5B8F
+	// Token: 0x06001C45 RID: 7237 RVA: 0x000A7AA3 File Offset: 0x000A5CA3
 	public static Vector3i GetRegionPositionFromWorldPosition(Vector3 worldPos)
 	{
 		return new Vector3i(DynamicMeshUnity.RoundRegion(worldPos.x), 0, DynamicMeshUnity.RoundRegion(worldPos.z));
 	}
 
-	// Token: 0x06001C3C RID: 7228 RVA: 0x000A79AD File Offset: 0x000A5BAD
+	// Token: 0x06001C46 RID: 7238 RVA: 0x000A7AC1 File Offset: 0x000A5CC1
 	public static long GetItemKey(int worldX, int worldZ)
 	{
 		return WorldChunkCache.MakeChunkKey(World.toChunkXZ(worldX), World.toChunkXZ(worldZ));
 	}
 
-	// Token: 0x06001C3D RID: 7229 RVA: 0x000A79C0 File Offset: 0x000A5BC0
+	// Token: 0x06001C47 RID: 7239 RVA: 0x000A7AD4 File Offset: 0x000A5CD4
 	public static int GetItemPosition(int pos)
 	{
 		return World.toChunkXZ(pos) * 16;
 	}
 
-	// Token: 0x06001C3E RID: 7230 RVA: 0x000A79CB File Offset: 0x000A5BCB
+	// Token: 0x06001C48 RID: 7240 RVA: 0x000A7ADF File Offset: 0x000A5CDF
 	public static float Distance(Vector3i a, Vector3i b)
 	{
 		return Mathf.Abs(Mathf.Sqrt(Mathf.Pow((float)(a.x - b.x), 2f) + Mathf.Pow((float)(a.z - b.z), 2f)));
 	}
 
-	// Token: 0x06001C3F RID: 7231 RVA: 0x000A7A08 File Offset: 0x000A5C08
+	// Token: 0x06001C49 RID: 7241 RVA: 0x000A7B1C File Offset: 0x000A5D1C
 	public static float Distance(Vector3i a, Vector3 b)
 	{
 		return Mathf.Abs(Mathf.Sqrt(Mathf.Pow((float)a.x - b.x, 2f) + Mathf.Pow((float)a.z - b.z, 2f)));
 	}
 
-	// Token: 0x06001C40 RID: 7232 RVA: 0x000A7A45 File Offset: 0x000A5C45
+	// Token: 0x06001C4A RID: 7242 RVA: 0x000A7B59 File Offset: 0x000A5D59
 	public static float Distance(int x1, int y1, int x2, int y2)
 	{
 		return Mathf.Abs(Mathf.Sqrt(Mathf.Pow((float)(x1 - x2), 2f) + Mathf.Pow((float)(y1 - y2), 2f)));
 	}
 
-	// Token: 0x06001C41 RID: 7233 RVA: 0x000A7A6E File Offset: 0x000A5C6E
+	// Token: 0x06001C4B RID: 7243 RVA: 0x000A7B82 File Offset: 0x000A5D82
 	public static void log(string msg)
 	{
 		if (DynamicMeshManager.ShowDebug && DynamicMeshManager.DoLog)
@@ -183,7 +183,7 @@ public class DynamicMeshUnity
 		}
 	}
 
-	// Token: 0x06001C42 RID: 7234 RVA: 0x000A33A3 File Offset: 0x000A15A3
+	// Token: 0x06001C4C RID: 7244 RVA: 0x000A34B7 File Offset: 0x000A16B7
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void LogMsg(string msg)
 	{
@@ -193,13 +193,13 @@ public class DynamicMeshUnity
 		}
 	}
 
-	// Token: 0x06001C43 RID: 7235 RVA: 0x000A7A84 File Offset: 0x000A5C84
+	// Token: 0x06001C4D RID: 7245 RVA: 0x000A7B98 File Offset: 0x000A5D98
 	public static Vector3i GetChunkPositionFromWorldPosition(Vector3i worldPosition)
 	{
 		return new Vector3i(DynamicMeshUnity.RoundChunk(worldPosition.x), worldPosition.y, DynamicMeshUnity.RoundChunk(worldPosition.z));
 	}
 
-	// Token: 0x06001C44 RID: 7236 RVA: 0x000A7AA8 File Offset: 0x000A5CA8
+	// Token: 0x06001C4E RID: 7246 RVA: 0x000A7BBC File Offset: 0x000A5DBC
 	public static bool IsInBuffer(float x, float z, int bufferSize, int xIndex, int zIndex)
 	{
 		int num = (int)(x / 160f);
@@ -215,7 +215,7 @@ public class DynamicMeshUnity
 		return zIndex >= num2 - bufferSize && zIndex <= num2 + bufferSize && xIndex >= num - bufferSize && xIndex <= num + bufferSize;
 	}
 
-	// Token: 0x06001C45 RID: 7237 RVA: 0x000A7B00 File Offset: 0x000A5D00
+	// Token: 0x06001C4F RID: 7247 RVA: 0x000A7C14 File Offset: 0x000A5E14
 	public static void WaitCoroutine(IEnumerator func)
 	{
 		while (func.MoveNext())
@@ -240,7 +240,7 @@ public class DynamicMeshUnity
 		}
 	}
 
-	// Token: 0x06001C46 RID: 7238 RVA: 0x000A7B6C File Offset: 0x000A5D6C
+	// Token: 0x06001C50 RID: 7248 RVA: 0x000A7C80 File Offset: 0x000A5E80
 	public static long GetMeshSize(GameObject go)
 	{
 		long num = 0L;
@@ -261,7 +261,7 @@ public class DynamicMeshUnity
 		return num;
 	}
 
-	// Token: 0x06001C47 RID: 7239 RVA: 0x000A7C00 File Offset: 0x000A5E00
+	// Token: 0x06001C51 RID: 7249 RVA: 0x000A7D14 File Offset: 0x000A5F14
 	public static Bounds GetBoundsFromVertsJustY(ArrayListMP<Vector3> verts, Bounds bounds)
 	{
 		float num = verts[0].y;
@@ -278,7 +278,7 @@ public class DynamicMeshUnity
 		return bounds;
 	}
 
-	// Token: 0x06001C48 RID: 7240 RVA: 0x000A7C90 File Offset: 0x000A5E90
+	// Token: 0x06001C52 RID: 7250 RVA: 0x000A7DA4 File Offset: 0x000A5FA4
 	public static void DeleteDynamicMeshData(ICollection<long> chunks)
 	{
 		string text;
@@ -361,7 +361,7 @@ public class DynamicMeshUnity
 		DynamicMeshUnity.tempRegionKeys.Clear();
 	}
 
-	// Token: 0x06001C49 RID: 7241 RVA: 0x000A7F48 File Offset: 0x000A6148
+	// Token: 0x06001C53 RID: 7251 RVA: 0x000A805C File Offset: 0x000A625C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void GetOrCreateDynamicMeshChunksList(out string meshLocation, out HashSetLong keys)
 	{
@@ -391,7 +391,7 @@ public class DynamicMeshUnity
 		keys = DynamicMeshUnity.cachedDynamicMeshChunksList.Item2;
 	}
 
-	// Token: 0x06001C4A RID: 7242 RVA: 0x000A8034 File Offset: 0x000A6234
+	// Token: 0x06001C54 RID: 7252 RVA: 0x000A8148 File Offset: 0x000A6348
 	public static void AddDisabledImposterChunk(long key)
 	{
 		string text;
@@ -400,7 +400,7 @@ public class DynamicMeshUnity
 		hashSetLong.Add(key);
 	}
 
-	// Token: 0x06001C4B RID: 7243 RVA: 0x000A8054 File Offset: 0x000A6254
+	// Token: 0x06001C55 RID: 7253 RVA: 0x000A8168 File Offset: 0x000A6368
 	public static void RemoveDisabledImposterChunk(long key)
 	{
 		string text;
@@ -409,14 +409,14 @@ public class DynamicMeshUnity
 		hashSetLong.Remove(key);
 	}
 
-	// Token: 0x06001C4C RID: 7244 RVA: 0x000A8072 File Offset: 0x000A6272
+	// Token: 0x06001C56 RID: 7254 RVA: 0x000A8186 File Offset: 0x000A6386
 	public static void ClearCachedDynamicMeshChunksList()
 	{
 		DynamicMeshUnity.cachedDynamicMeshChunksList.Item1 = string.Empty;
 		DynamicMeshUnity.cachedDynamicMeshChunksList.Item2.Clear();
 	}
 
-	// Token: 0x06001C4D RID: 7245 RVA: 0x000A8092 File Offset: 0x000A6292
+	// Token: 0x06001C57 RID: 7255 RVA: 0x000A81A6 File Offset: 0x000A63A6
 	[Conditional("UNITY_STANDALONE")]
 	public static void EnsureDMDirectoryExists()
 	{
@@ -426,18 +426,18 @@ public class DynamicMeshUnity
 		}
 	}
 
-	// Token: 0x0400125C RID: 4700
+	// Token: 0x0400125F RID: 4703
 	public const int RegionSize = 160;
 
-	// Token: 0x0400125D RID: 4701
+	// Token: 0x04001260 RID: 4704
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static HashSet<DynamicMeshRegion> tempRegions = new HashSet<DynamicMeshRegion>();
 
-	// Token: 0x0400125E RID: 4702
+	// Token: 0x04001261 RID: 4705
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static HashSet<long> tempRegionKeys = new HashSet<long>();
 
-	// Token: 0x0400125F RID: 4703
+	// Token: 0x04001262 RID: 4706
 	[TupleElementNames(new string[] { "path", "keys" })]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static ValueTuple<string, HashSetLong> cachedDynamicMeshChunksList = new ValueTuple<string, HashSetLong>(string.Empty, new HashSetLong());

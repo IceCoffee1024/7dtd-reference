@@ -4,7 +4,7 @@ using UnityEngine;
 // Token: 0x02000024 RID: 36
 public class TurnTable : MonoBehaviour
 {
-	// Token: 0x06000108 RID: 264 RVA: 0x0000BEC8 File Offset: 0x0000A0C8
+	// Token: 0x06000107 RID: 263 RVA: 0x0000BCFC File Offset: 0x00009EFC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{

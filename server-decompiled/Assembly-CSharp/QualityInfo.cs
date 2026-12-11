@@ -1,30 +1,30 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02000592 RID: 1426
+// Token: 0x02000591 RID: 1425
 public class QualityInfo
 {
-	// Token: 0x06002ED8 RID: 11992 RVA: 0x00128E29 File Offset: 0x00127029
+	// Token: 0x06002EEB RID: 12011 RVA: 0x00129299 File Offset: 0x00127499
 	public static void Cleanup()
 	{
 		QualityInfo.qualityColors = new Color[7];
 		QualityInfo.hexColors = new string[7];
 	}
 
-	// Token: 0x06002ED9 RID: 11993 RVA: 0x00128E41 File Offset: 0x00127041
+	// Token: 0x06002EEC RID: 12012 RVA: 0x001292B1 File Offset: 0x001274B1
 	public static void Add(int _key, string _hexColor)
 	{
 		QualityInfo.qualityColors[_key] = QualityInfo.HexToRGB(_hexColor);
 		QualityInfo.hexColors[_key] = _hexColor;
 	}
 
-	// Token: 0x06002EDA RID: 11994 RVA: 0x00128E5C File Offset: 0x0012705C
+	// Token: 0x06002EED RID: 12013 RVA: 0x001292CC File Offset: 0x001274CC
 	public static Color GetQualityColor(int _quality)
 	{
 		return QualityInfo.GetTierColor(_quality);
 	}
 
-	// Token: 0x06002EDB RID: 11995 RVA: 0x00128E64 File Offset: 0x00127064
+	// Token: 0x06002EEE RID: 12014 RVA: 0x001292D4 File Offset: 0x001274D4
 	public static Color GetTierColor(int _tier)
 	{
 		if (_tier > QualityInfo.qualityColors.Length - 1)
@@ -34,7 +34,7 @@ public class QualityInfo
 		return QualityInfo.qualityColors[_tier];
 	}
 
-	// Token: 0x06002EDC RID: 11996 RVA: 0x00128E88 File Offset: 0x00127088
+	// Token: 0x06002EEF RID: 12015 RVA: 0x001292F8 File Offset: 0x001274F8
 	public static string GetQualityColorHex(int _quality)
 	{
 		if (_quality > QualityInfo.qualityColors.Length - 1)
@@ -44,7 +44,7 @@ public class QualityInfo
 		return QualityInfo.hexColors[_quality];
 	}
 
-	// Token: 0x06002EDD RID: 11997 RVA: 0x00128EA8 File Offset: 0x001270A8
+	// Token: 0x06002EF0 RID: 12016 RVA: 0x00129318 File Offset: 0x00127518
 	public static string GetQualityLevelName(int _quality, bool _useQualityColor = false)
 	{
 		if (_quality == 0)
@@ -84,7 +84,7 @@ public class QualityInfo
 		return text;
 	}
 
-	// Token: 0x06002EDE RID: 11998 RVA: 0x00128F74 File Offset: 0x00127174
+	// Token: 0x06002EF1 RID: 12017 RVA: 0x001293E4 File Offset: 0x001275E4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int HexToInt(char hexChar)
 	{
@@ -126,7 +126,7 @@ public class QualityInfo
 		return -1;
 	}
 
-	// Token: 0x06002EDF RID: 11999 RVA: 0x00129010 File Offset: 0x00127210
+	// Token: 0x06002EF2 RID: 12018 RVA: 0x00129480 File Offset: 0x00127680
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Color HexToRGB(string color)
 	{
@@ -143,11 +143,11 @@ public class QualityInfo
 		};
 	}
 
-	// Token: 0x04002417 RID: 9239
+	// Token: 0x0400241F RID: 9247
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Color[] qualityColors = new Color[7];
 
-	// Token: 0x04002418 RID: 9240
+	// Token: 0x04002420 RID: 9248
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string[] hexColors = new string[7];
 }

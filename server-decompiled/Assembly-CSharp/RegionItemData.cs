@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000396 RID: 918
+// Token: 0x02000395 RID: 917
 [Preserve]
 public class RegionItemData
 {
-	// Token: 0x06001B2A RID: 6954 RVA: 0x000A177D File Offset: 0x0009F97D
+	// Token: 0x06001B34 RID: 6964 RVA: 0x000A1891 File Offset: 0x0009FA91
 	public RegionItemData(int x, int z, int updateTime)
 	{
 		this.X = x;
@@ -13,7 +13,7 @@ public class RegionItemData
 		this.UpdateTime = updateTime;
 	}
 
-	// Token: 0x06001B2B RID: 6955 RVA: 0x000A179A File Offset: 0x0009F99A
+	// Token: 0x06001B35 RID: 6965 RVA: 0x000A18AE File Offset: 0x0009FAAE
 	public void Update(int x, int z, int updateTime)
 	{
 		this.X = x;
@@ -21,7 +21,7 @@ public class RegionItemData
 		this.UpdateTime = updateTime;
 	}
 
-	// Token: 0x06001B2C RID: 6956 RVA: 0x000A17B1 File Offset: 0x0009F9B1
+	// Token: 0x06001B36 RID: 6966 RVA: 0x000A18C5 File Offset: 0x0009FAC5
 	public void Update(DynamicMeshItem item)
 	{
 		this.X = item.WorldPosition.x;
@@ -29,12 +29,12 @@ public class RegionItemData
 		this.UpdateTime = item.UpdateTime;
 	}
 
-	// Token: 0x04001187 RID: 4487
+	// Token: 0x0400118A RID: 4490
 	public int X;
 
-	// Token: 0x04001188 RID: 4488
+	// Token: 0x0400118B RID: 4491
 	public int Z;
 
-	// Token: 0x04001189 RID: 4489
+	// Token: 0x0400118C RID: 4492
 	public int UpdateTime;
 }

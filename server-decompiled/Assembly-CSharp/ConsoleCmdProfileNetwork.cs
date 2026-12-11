@@ -6,12 +6,12 @@ using System.Text;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000273 RID: 627
+// Token: 0x02000272 RID: 626
 [Preserve]
 public class ConsoleCmdProfileNetwork : ConsoleCmdAbstract
 {
-	// Token: 0x170001DD RID: 477
-	// (get) Token: 0x0600126A RID: 4714 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170001DC RID: 476
+	// (get) Token: 0x06001275 RID: 4725 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -20,20 +20,20 @@ public class ConsoleCmdProfileNetwork : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x0600126B RID: 4715 RVA: 0x00073A6B File Offset: 0x00071C6B
+	// Token: 0x06001276 RID: 4726 RVA: 0x00073B33 File Offset: 0x00071D33
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "profilenetwork" };
 	}
 
-	// Token: 0x0600126C RID: 4716 RVA: 0x00073A7B File Offset: 0x00071C7B
+	// Token: 0x06001277 RID: 4727 RVA: 0x00073B43 File Offset: 0x00071D43
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		this.doProfileNetwork();
 	}
 
-	// Token: 0x0600126D RID: 4717 RVA: 0x00073A84 File Offset: 0x00071C84
+	// Token: 0x06001278 RID: 4728 RVA: 0x00073B4C File Offset: 0x00071D4C
 	public void resetData()
 	{
 		ConsoleCmdProfileNetwork.lastTimeWritten = Time.time;
@@ -56,7 +56,7 @@ public class ConsoleCmdProfileNetwork : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x0600126E RID: 4718 RVA: 0x00073B08 File Offset: 0x00071D08
+	// Token: 0x06001279 RID: 4729 RVA: 0x00073BD0 File Offset: 0x00071DD0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void resetDataOnConnection(INetConnection[] _con)
 	{
@@ -78,7 +78,7 @@ public class ConsoleCmdProfileNetwork : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x0600126F RID: 4719 RVA: 0x00073B90 File Offset: 0x00071D90
+	// Token: 0x0600127A RID: 4730 RVA: 0x00073C58 File Offset: 0x00071E58
 	public void doProfileNetwork()
 	{
 		string text = (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer ? "server" : "client");
@@ -144,7 +144,7 @@ public class ConsoleCmdProfileNetwork : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001270 RID: 4720 RVA: 0x00073EAC File Offset: 0x000720AC
+	// Token: 0x0600127B RID: 4731 RVA: 0x00073F74 File Offset: 0x00072174
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void printChannelStats(StreamWriter _file, int _channel, int _pkgsRx, int _bytesRx, int _pkgsTx, int _bytesTx, float _interval)
 	{
@@ -165,7 +165,7 @@ public class ConsoleCmdProfileNetwork : ConsoleCmdAbstract
 		}));
 	}
 
-	// Token: 0x06001271 RID: 4721 RVA: 0x00073F90 File Offset: 0x00072190
+	// Token: 0x0600127C RID: 4732 RVA: 0x00074058 File Offset: 0x00072258
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void doResultsForConnection(INetConnection[] _con, StreamWriter _outFile, int[] _tBytesSent, int[] _tBytesReceived, int[] _tPackagesSent, int[] _tPackagesReceived, int[] _tPackagesPerTypeSent, int[] _tBytesPerTypeSent, int[] _tPackagesPerTypeReceived, int[] _tBytesPerTypeReceived, float _interval)
 	{
@@ -197,7 +197,7 @@ public class ConsoleCmdProfileNetwork : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001272 RID: 4722 RVA: 0x000740B0 File Offset: 0x000722B0
+	// Token: 0x0600127D RID: 4733 RVA: 0x00074178 File Offset: 0x00072378
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string printPackageSequence(RingBuffer<SNetPackageInfo> _sequence, string _addInfo)
 	{
@@ -246,7 +246,7 @@ public class ConsoleCmdProfileNetwork : ConsoleCmdAbstract
 		return stringBuilder.ToString();
 	}
 
-	// Token: 0x06001273 RID: 4723 RVA: 0x000741E4 File Offset: 0x000723E4
+	// Token: 0x0600127E RID: 4734 RVA: 0x000742AC File Offset: 0x000724AC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string formatPackage(ulong _baseTick, SNetPackageInfo _lastPackage, int _lastPackageCnt, int _size)
 	{
@@ -259,30 +259,30 @@ public class ConsoleCmdProfileNetwork : ConsoleCmdAbstract
 		});
 	}
 
-	// Token: 0x06001274 RID: 4724 RVA: 0x00074232 File Offset: 0x00072432
+	// Token: 0x0600127F RID: 4735 RVA: 0x000742FA File Offset: 0x000724FA
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Writes network profiling information";
 	}
 
-	// Token: 0x04000D36 RID: 3382
+	// Token: 0x04000D3B RID: 3387
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float lastTimeWritten;
 
-	// Token: 0x04000D37 RID: 3383
+	// Token: 0x04000D3C RID: 3388
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int ColWidthType = 3;
 
-	// Token: 0x04000D38 RID: 3384
+	// Token: 0x04000D3D RID: 3389
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int ColWidthCount = 6;
 
-	// Token: 0x04000D39 RID: 3385
+	// Token: 0x04000D3E RID: 3390
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int ColWidthSize = 8;
 
-	// Token: 0x04000D3A RID: 3386
+	// Token: 0x04000D3F RID: 3391
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int ColWidthRate = 10;
 }

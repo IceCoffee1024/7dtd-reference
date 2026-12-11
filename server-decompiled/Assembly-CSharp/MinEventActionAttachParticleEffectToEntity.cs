@@ -4,11 +4,11 @@ using Audio;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020006E7 RID: 1767
+// Token: 0x020006E6 RID: 1766
 [Preserve]
 public class MinEventActionAttachParticleEffectToEntity : MinEventActionTargetedBase
 {
-	// Token: 0x0600369A RID: 13978 RVA: 0x00167F0C File Offset: 0x0016610C
+	// Token: 0x060036B2 RID: 14002 RVA: 0x001684B0 File Offset: 0x001666B0
 	public override void Execute(MinEventParams _params)
 	{
 		if (_params.Self == null)
@@ -178,13 +178,13 @@ public class MinEventActionAttachParticleEffectToEntity : MinEventActionTargeted
 		}
 	}
 
-	// Token: 0x0600369B RID: 13979 RVA: 0x001683A3 File Offset: 0x001665A3
+	// Token: 0x060036B3 RID: 14003 RVA: 0x00168947 File Offset: 0x00166B47
 	public override bool CanExecute(MinEventTypes _eventType, MinEventParams _params)
 	{
 		return base.CanExecute(_eventType, _params) && _params.Self != null && this.goToInstantiate != null;
 	}
 
-	// Token: 0x0600369C RID: 13980 RVA: 0x001683CC File Offset: 0x001665CC
+	// Token: 0x060036B4 RID: 14004 RVA: 0x00168970 File Offset: 0x00166B70
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -258,38 +258,38 @@ public class MinEventActionAttachParticleEffectToEntity : MinEventActionTargeted
 		return flag;
 	}
 
-	// Token: 0x04002BE9 RID: 11241
+	// Token: 0x04002BF4 RID: 11252
 	public const string cParticlePrefix = "Ptl_";
 
-	// Token: 0x04002BEA RID: 11242
+	// Token: 0x04002BF5 RID: 11253
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameObject goToInstantiate;
 
-	// Token: 0x04002BEB RID: 11243
+	// Token: 0x04002BF6 RID: 11254
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string parent_transform_path;
 
-	// Token: 0x04002BEC RID: 11244
+	// Token: 0x04002BF7 RID: 11255
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 local_offset;
 
-	// Token: 0x04002BED RID: 11245
+	// Token: 0x04002BF8 RID: 11256
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 local_rotation;
 
-	// Token: 0x04002BEE RID: 11246
+	// Token: 0x04002BF9 RID: 11257
 	[PublicizedFrom(EAccessModifier.Private)]
 	public FastTags<TagGroup.Global> usePassedInTransformTag = FastTags<TagGroup.Global>.Parse("usePassedInTransform");
 
-	// Token: 0x04002BEF RID: 11247
+	// Token: 0x04002BFA RID: 11258
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool setShapeMesh;
 
-	// Token: 0x04002BF0 RID: 11248
+	// Token: 0x04002BFB RID: 11259
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string soundName;
 
-	// Token: 0x04002BF1 RID: 11249
+	// Token: 0x04002BFC RID: 11260
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isOneshot;
 }

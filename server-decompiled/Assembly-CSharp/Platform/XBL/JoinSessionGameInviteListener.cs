@@ -6,11 +6,11 @@ using Unity.XGamingRuntime;
 
 namespace Platform.XBL
 {
-	// Token: 0x02001C99 RID: 7321
+	// Token: 0x02001CAD RID: 7341
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public class JoinSessionGameInviteListener : IJoinSessionGameInviteListener
 	{
-		// Token: 0x0600D8C8 RID: 55496 RVA: 0x004D9DE2 File Offset: 0x004D7FE2
+		// Token: 0x0600D944 RID: 55620 RVA: 0x004DD5FE File Offset: 0x004DB7FE
 		public void Init(IPlatform _owner)
 		{
 			PlatformManager.NativePlatform.User.UserLoggedIn += delegate(IPlatform _platform)
@@ -20,7 +20,7 @@ namespace Platform.XBL
 			};
 		}
 
-		// Token: 0x0600D8C9 RID: 55497 RVA: 0x004D9E00 File Offset: 0x004D8000
+		// Token: 0x0600D945 RID: 55621 RVA: 0x004DD61C File Offset: 0x004DB81C
 		[return: TupleElementNames(new string[] { "invite", "password" })]
 		public ValueTuple<string, string> TakePendingInvite()
 		{
@@ -37,20 +37,20 @@ namespace Platform.XBL
 			return valueTuple;
 		}
 
-		// Token: 0x0600D8CA RID: 55498 RVA: 0x004D9E60 File Offset: 0x004D8060
+		// Token: 0x0600D946 RID: 55622 RVA: 0x004DD67C File Offset: 0x004DB87C
 		public IEnumerator ConnectToInvite(string _invite, string _password = null, Action<bool> _onFinished = null)
 		{
 			yield return InviteManager.HandleSessionIdInvite(_invite, _password, _onFinished);
 			yield break;
 		}
 
-		// Token: 0x0600D8CB RID: 55499 RVA: 0x004D9E7D File Offset: 0x004D807D
+		// Token: 0x0600D947 RID: 55623 RVA: 0x004DD699 File Offset: 0x004DB899
 		public string GetListenerIdentifier()
 		{
 			return "XBL";
 		}
 
-		// Token: 0x0600D8CC RID: 55500 RVA: 0x004D9E84 File Offset: 0x004D8084
+		// Token: 0x0600D948 RID: 55624 RVA: 0x004DD6A0 File Offset: 0x004DB8A0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void InviteReceivedCallback(IntPtr _, string _inviteuri)
 		{
@@ -68,7 +68,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D8CD RID: 55501 RVA: 0x004D9EF0 File Offset: 0x004D80F0
+		// Token: 0x0600D949 RID: 55625 RVA: 0x004DD70C File Offset: 0x004DB90C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string ParseInviteUri(string _inviteUri)
 		{
@@ -89,19 +89,19 @@ namespace Platform.XBL
 			return null;
 		}
 
-		// Token: 0x0400A4EA RID: 42218
+		// Token: 0x0400A55D RID: 42333
 		[PublicizedFrom(EAccessModifier.Private)]
 		public object inviteLock = new object();
 
-		// Token: 0x0400A4EB RID: 42219
+		// Token: 0x0400A55E RID: 42334
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string pendingInvite;
 
-		// Token: 0x0400A4EC RID: 42220
+		// Token: 0x0400A55F RID: 42335
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string pendingPassword;
 
-		// Token: 0x0400A4ED RID: 42221
+		// Token: 0x0400A560 RID: 42336
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly Regex msInviteUriMatcher = new Regex("^ms-xbl-(\\w+):\\/\\/(\\w+)\\/?\\?(.*)$", RegexOptions.Compiled);
 	}

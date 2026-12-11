@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000CBB RID: 3259
+// Token: 0x02000CBC RID: 3260
 [Preserve]
 public class VPHeadlight : VehiclePart
 {
-	// Token: 0x06006348 RID: 25416 RVA: 0x00273E20 File Offset: 0x00272020
+	// Token: 0x06006369 RID: 25449 RVA: 0x002751A0 File Offset: 0x002733A0
 	public override void InitPrefabConnections()
 	{
 		this.headlightT = base.GetTransform();
@@ -71,7 +71,7 @@ public class VPHeadlight : VehiclePart
 		this.curIntensity = -1f;
 	}
 
-	// Token: 0x06006349 RID: 25417 RVA: 0x00273FE4 File Offset: 0x002721E4
+	// Token: 0x0600636A RID: 25450 RVA: 0x00275364 File Offset: 0x00273564
 	public override void SetProperties(DynamicProperties _properties)
 	{
 		base.SetProperties(_properties);
@@ -81,14 +81,14 @@ public class VPHeadlight : VehiclePart
 		this.properties.ParseColorHex("tailEmissive", ref this.tailLightEmissive);
 	}
 
-	// Token: 0x0600634A RID: 25418 RVA: 0x00274051 File Offset: 0x00272251
+	// Token: 0x0600636B RID: 25451 RVA: 0x002753D1 File Offset: 0x002735D1
 	public override void SetMods()
 	{
 		base.SetMods();
 		this.UpdateOn();
 	}
 
-	// Token: 0x0600634B RID: 25419 RVA: 0x0027405F File Offset: 0x0027225F
+	// Token: 0x0600636C RID: 25452 RVA: 0x002753DF File Offset: 0x002735DF
 	public override void HandleEvent(VehiclePart.Event _event, VehiclePart _part, float _arg)
 	{
 		if (_event == VehiclePart.Event.LightsOn)
@@ -98,7 +98,7 @@ public class VPHeadlight : VehiclePart
 		}
 	}
 
-	// Token: 0x0600634C RID: 25420 RVA: 0x0027407C File Offset: 0x0027227C
+	// Token: 0x0600636D RID: 25453 RVA: 0x002753FC File Offset: 0x002735FC
 	public override void Update(float _dt)
 	{
 		if (this.IsBroken())
@@ -136,7 +136,7 @@ public class VPHeadlight : VehiclePart
 		this.SetTailLights();
 	}
 
-	// Token: 0x0600634D RID: 25421 RVA: 0x0027417C File Offset: 0x0027237C
+	// Token: 0x0600636E RID: 25454 RVA: 0x002754FC File Offset: 0x002736FC
 	public void SetTailLights()
 	{
 		float num = 0f;
@@ -163,13 +163,13 @@ public class VPHeadlight : VehiclePart
 		}
 	}
 
-	// Token: 0x0600634E RID: 25422 RVA: 0x00274226 File Offset: 0x00272426
+	// Token: 0x0600636F RID: 25455 RVA: 0x002755A6 File Offset: 0x002737A6
 	public bool IsOn()
 	{
 		return this.isOn;
 	}
 
-	// Token: 0x0600634F RID: 25423 RVA: 0x0027422E File Offset: 0x0027242E
+	// Token: 0x06006370 RID: 25456 RVA: 0x002755AE File Offset: 0x002737AE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetOn(bool _isOn)
 	{
@@ -182,7 +182,7 @@ public class VPHeadlight : VehiclePart
 		this.SetTailLights();
 	}
 
-	// Token: 0x06006350 RID: 25424 RVA: 0x00274250 File Offset: 0x00272450
+	// Token: 0x06006371 RID: 25457 RVA: 0x002755D0 File Offset: 0x002737D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateOn()
 	{
@@ -210,7 +210,7 @@ public class VPHeadlight : VehiclePart
 		}
 	}
 
-	// Token: 0x06006351 RID: 25425 RVA: 0x0027431E File Offset: 0x0027251E
+	// Token: 0x06006372 RID: 25458 RVA: 0x0027569E File Offset: 0x0027389E
 	public float GetLightLevel()
 	{
 		if (!this.isOn)
@@ -220,7 +220,7 @@ public class VPHeadlight : VehiclePart
 		return this.bright * 3f;
 	}
 
-	// Token: 0x06006352 RID: 25426 RVA: 0x0027433C File Offset: 0x0027253C
+	// Token: 0x06006373 RID: 25459 RVA: 0x002756BC File Offset: 0x002738BC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PlaySound()
 	{
@@ -235,67 +235,67 @@ public class VPHeadlight : VehiclePart
 		}
 	}
 
-	// Token: 0x04004D74 RID: 19828
+	// Token: 0x04004D87 RID: 19847
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cRange = 50f;
 
-	// Token: 0x04004D75 RID: 19829
+	// Token: 0x04004D88 RID: 19848
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cModBrightPer = 0.58f;
 
-	// Token: 0x04004D76 RID: 19830
+	// Token: 0x04004D89 RID: 19849
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Transform headlightT;
 
-	// Token: 0x04004D77 RID: 19831
+	// Token: 0x04004D8A RID: 19850
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<Light> lights;
 
-	// Token: 0x04004D78 RID: 19832
+	// Token: 0x04004D8B RID: 19851
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Material headlightMat;
 
-	// Token: 0x04004D79 RID: 19833
+	// Token: 0x04004D8C RID: 19852
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color headLightEmissive;
 
-	// Token: 0x04004D7A RID: 19834
+	// Token: 0x04004D8D RID: 19853
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Transform modT;
 
-	// Token: 0x04004D7B RID: 19835
+	// Token: 0x04004D8E RID: 19854
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Material modMat;
 
-	// Token: 0x04004D7C RID: 19836
+	// Token: 0x04004D8F RID: 19855
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color modMatEmissive;
 
-	// Token: 0x04004D7D RID: 19837
+	// Token: 0x04004D90 RID: 19856
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Transform modOnT;
 
-	// Token: 0x04004D7E RID: 19838
+	// Token: 0x04004D91 RID: 19857
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<Light> modLights;
 
-	// Token: 0x04004D7F RID: 19839
+	// Token: 0x04004D92 RID: 19858
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float bright;
 
-	// Token: 0x04004D80 RID: 19840
+	// Token: 0x04004D93 RID: 19859
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color tailLightEmissive;
 
-	// Token: 0x04004D81 RID: 19841
+	// Token: 0x04004D94 RID: 19860
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float tailLightIntensity = -1f;
 
-	// Token: 0x04004D82 RID: 19842
+	// Token: 0x04004D95 RID: 19861
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isOn;
 
-	// Token: 0x04004D83 RID: 19843
+	// Token: 0x04004D96 RID: 19862
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float curIntensity;
 }

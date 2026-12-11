@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020004FB RID: 1275
+// Token: 0x020004FA RID: 1274
 [Preserve]
 public class EntityVulture : EntityFlying
 {
-	// Token: 0x06002974 RID: 10612 RVA: 0x00104FB0 File Offset: 0x001031B0
+	// Token: 0x06002985 RID: 10629 RVA: 0x00105130 File Offset: 0x00103330
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Awake()
 	{
@@ -21,14 +21,14 @@ public class EntityVulture : EntityFlying
 		this.state = EntityVulture.State.WanderStart;
 	}
 
-	// Token: 0x06002975 RID: 10613 RVA: 0x00105012 File Offset: 0x00103212
+	// Token: 0x06002986 RID: 10630 RVA: 0x00105192 File Offset: 0x00103392
 	public override void Init(int _entityClass, EntityInstanceAssets _assets, EModelInstanceAssets _eModelAssets)
 	{
 		base.Init(_entityClass, _assets, _eModelAssets);
 		this.Init();
 	}
 
-	// Token: 0x06002976 RID: 10614 RVA: 0x00105023 File Offset: 0x00103223
+	// Token: 0x06002987 RID: 10631 RVA: 0x001051A3 File Offset: 0x001033A3
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Init()
 	{
@@ -39,7 +39,7 @@ public class EntityVulture : EntityFlying
 		this.battleFatigueSeconds = this.rand.RandomRange(30f, 60f);
 	}
 
-	// Token: 0x06002977 RID: 10615 RVA: 0x00105054 File Offset: 0x00103254
+	// Token: 0x06002988 RID: 10632 RVA: 0x001051D4 File Offset: 0x001033D4
 	public override void SetSleeper()
 	{
 		base.SetSleeper();
@@ -48,7 +48,7 @@ public class EntityVulture : EntityFlying
 		this.battleFatigueSeconds = float.MaxValue;
 	}
 
-	// Token: 0x06002978 RID: 10616 RVA: 0x00105090 File Offset: 0x00103290
+	// Token: 0x06002989 RID: 10633 RVA: 0x00105210 File Offset: 0x00103410
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void updateTasks()
 	{
@@ -537,7 +537,7 @@ public class EntityVulture : EntityFlying
 		this.aiManager.UpdateDebugName();
 	}
 
-	// Token: 0x06002979 RID: 10617 RVA: 0x00106074 File Offset: 0x00104274
+	// Token: 0x0600298A RID: 10634 RVA: 0x001061F4 File Offset: 0x001043F4
 	public override string MakeDebugNameInfo()
 	{
 		return string.Format("\n{0} {1}\nWaypoint {2}\nTarget {3}, AtkDelay {4}, BtlTime {5}\nSpeed {6}, Motion {7}, Accel {8}", new object[]
@@ -554,7 +554,7 @@ public class EntityVulture : EntityFlying
 		});
 	}
 
-	// Token: 0x0600297A RID: 10618 RVA: 0x00106142 File Offset: 0x00104342
+	// Token: 0x0600298B RID: 10635 RVA: 0x001062C2 File Offset: 0x001044C2
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void SetState(EntityVulture.State newState)
 	{
@@ -563,7 +563,7 @@ public class EntityVulture : EntityFlying
 		this.motionReverseScale = 1f;
 	}
 
-	// Token: 0x0600297B RID: 10619 RVA: 0x00106164 File Offset: 0x00104364
+	// Token: 0x0600298C RID: 10636 RVA: 0x001062E4 File Offset: 0x001044E4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void AdjustWaypoint()
 	{
@@ -577,7 +577,7 @@ public class EntityVulture : EntityFlying
 		this.waypoint.y = Mathf.Min(this.waypoint.y, 250f);
 	}
 
-	// Token: 0x0600297C RID: 10620 RVA: 0x001061E4 File Offset: 0x001043E4
+	// Token: 0x0600298D RID: 10637 RVA: 0x00106364 File Offset: 0x00104564
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void StartAttackReposition()
 	{
@@ -605,7 +605,7 @@ public class EntityVulture : EntityFlying
 		}
 	}
 
-	// Token: 0x0600297D RID: 10621 RVA: 0x00106323 File Offset: 0x00104523
+	// Token: 0x0600298E RID: 10638 RVA: 0x001064A3 File Offset: 0x001046A3
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void StartHome(Vector3 _homePos)
 	{
@@ -614,7 +614,7 @@ public class EntityVulture : EntityFlying
 		this.waypoint = _homePos;
 	}
 
-	// Token: 0x0600297E RID: 10622 RVA: 0x0010633A File Offset: 0x0010453A
+	// Token: 0x0600298F RID: 10639 RVA: 0x001064BA File Offset: 0x001046BA
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ClearTarget()
 	{
@@ -623,7 +623,7 @@ public class EntityVulture : EntityFlying
 		this.currentTarget = null;
 	}
 
-	// Token: 0x0600297F RID: 10623 RVA: 0x00106354 File Offset: 0x00104554
+	// Token: 0x06002990 RID: 10640 RVA: 0x001064D4 File Offset: 0x001046D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityPlayer FindTarget()
 	{
@@ -658,33 +658,33 @@ public class EntityVulture : EntityFlying
 		return null;
 	}
 
-	// Token: 0x06002980 RID: 10624 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06002991 RID: 10641 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void fallHitGround(float _v, Vector3 _fallMotion)
 	{
 	}
 
-	// Token: 0x06002981 RID: 10625 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x06002992 RID: 10642 RVA: 0x0001FF61 File Offset: 0x0001E161
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool isDetailedHeadBodyColliders()
 	{
 		return true;
 	}
 
-	// Token: 0x06002982 RID: 10626 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06002993 RID: 10643 RVA: 0x00010C96 File Offset: 0x0000EE96
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool isRadiationSensitive()
 	{
 		return false;
 	}
 
-	// Token: 0x06002983 RID: 10627 RVA: 0x00106411 File Offset: 0x00104611
+	// Token: 0x06002994 RID: 10644 RVA: 0x00106591 File Offset: 0x00104791
 	public override float GetEyeHeight()
 	{
 		return 0.3f;
 	}
 
-	// Token: 0x06002984 RID: 10628 RVA: 0x000E9E2B File Offset: 0x000E802B
+	// Token: 0x06002995 RID: 10645 RVA: 0x000E9EDB File Offset: 0x000E80DB
 	public override Vector3 GetLookVector()
 	{
 		if (this.lookAtPosition.Equals(Vector3.zero))
@@ -694,14 +694,14 @@ public class EntityVulture : EntityFlying
 		return this.lookAtPosition - this.getHeadPosition();
 	}
 
-	// Token: 0x06002985 RID: 10629 RVA: 0x00106418 File Offset: 0x00104618
+	// Token: 0x06002996 RID: 10646 RVA: 0x00106598 File Offset: 0x00104798
 	public override bool CanDamageEntity(int _sourceEntityId)
 	{
 		Entity entity = this.world.GetEntity(_sourceEntityId);
 		return !entity || entity.entityClass != this.entityClass;
 	}
 
-	// Token: 0x06002986 RID: 10630 RVA: 0x0010644C File Offset: 0x0010464C
+	// Token: 0x06002997 RID: 10647 RVA: 0x001065CC File Offset: 0x001047CC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void AttackAndAdjust(bool isBlock)
 	{
@@ -727,7 +727,7 @@ public class EntityVulture : EntityFlying
 		}
 	}
 
-	// Token: 0x06002987 RID: 10631 RVA: 0x001064EC File Offset: 0x001046EC
+	// Token: 0x06002998 RID: 10648 RVA: 0x0010666C File Offset: 0x0010486C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsCourseTraversable(Vector3 _pos, out float _distance)
 	{
@@ -758,233 +758,233 @@ public class EntityVulture : EntityFlying
 		return true;
 	}
 
-	// Token: 0x04001F72 RID: 8050
+	// Token: 0x04001F77 RID: 8055
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float cFlyingMinimumSpeed = 0.02f;
 
-	// Token: 0x04001F73 RID: 8051
+	// Token: 0x04001F78 RID: 8056
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float cTargetDistanceClose = 0.9f;
 
-	// Token: 0x04001F74 RID: 8052
+	// Token: 0x04001F79 RID: 8057
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float cTargetDistanceMax = 80f;
 
-	// Token: 0x04001F75 RID: 8053
+	// Token: 0x04001F7A RID: 8058
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float cTargetAttackOffsetY = -0.1f;
 
-	// Token: 0x04001F76 RID: 8054
+	// Token: 0x04001F7B RID: 8059
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float cVomitMinRange = 3f;
 
-	// Token: 0x04001F77 RID: 8055
+	// Token: 0x04001F7C RID: 8060
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const int cAttackDelay = 18;
 
-	// Token: 0x04001F78 RID: 8056
+	// Token: 0x04001F7D RID: 8061
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const int cCollisionMask = 1082195968;
 
-	// Token: 0x04001F79 RID: 8057
+	// Token: 0x04001F7E RID: 8062
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float cBattleFatigueMin = 30f;
 
-	// Token: 0x04001F7A RID: 8058
+	// Token: 0x04001F7F RID: 8063
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float cBattleFatigueMax = 60f;
 
-	// Token: 0x04001F7B RID: 8059
+	// Token: 0x04001F80 RID: 8064
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float cBattleFatigueCooldownMin = 80f;
 
-	// Token: 0x04001F7C RID: 8060
+	// Token: 0x04001F81 RID: 8065
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float cBattleFatigueCooldownMax = 180f;
 
-	// Token: 0x04001F7D RID: 8061
+	// Token: 0x04001F82 RID: 8066
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int moveUpdateDelay;
 
-	// Token: 0x04001F7E RID: 8062
+	// Token: 0x04001F83 RID: 8067
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float motionReverseScale = 1f;
 
-	// Token: 0x04001F7F RID: 8063
+	// Token: 0x04001F84 RID: 8068
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 waypoint;
 
-	// Token: 0x04001F80 RID: 8064
+	// Token: 0x04001F85 RID: 8069
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool isCircling;
 
-	// Token: 0x04001F81 RID: 8065
+	// Token: 0x04001F86 RID: 8070
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 circleCenter;
 
-	// Token: 0x04001F82 RID: 8066
+	// Token: 0x04001F87 RID: 8071
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float circleReverseScale;
 
-	// Token: 0x04001F83 RID: 8067
+	// Token: 0x04001F88 RID: 8072
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float glidingCurrentPercent;
 
-	// Token: 0x04001F84 RID: 8068
+	// Token: 0x04001F89 RID: 8073
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float glidingPercent;
 
-	// Token: 0x04001F85 RID: 8069
+	// Token: 0x04001F8A RID: 8074
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float accel;
 
-	// Token: 0x04001F86 RID: 8070
+	// Token: 0x04001F8B RID: 8075
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Vector2 wanderHeightRange = new Vector2(10f, 30f);
 
-	// Token: 0x04001F87 RID: 8071
+	// Token: 0x04001F8C RID: 8076
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public EntityAlive currentTarget;
 
-	// Token: 0x04001F88 RID: 8072
+	// Token: 0x04001F8D RID: 8077
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public float targetAttackHealthPercent = 0.8f;
 
-	// Token: 0x04001F89 RID: 8073
+	// Token: 0x04001F8E RID: 8078
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public bool ignoreTargetAttached;
 
-	// Token: 0x04001F8A RID: 8074
+	// Token: 0x04001F8F RID: 8079
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int targetSwitchDelay;
 
-	// Token: 0x04001F8B RID: 8075
+	// Token: 0x04001F90 RID: 8080
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int homeCheckDelay;
 
-	// Token: 0x04001F8C RID: 8076
+	// Token: 0x04001F91 RID: 8081
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int homeSeekDelay;
 
-	// Token: 0x04001F8D RID: 8077
+	// Token: 0x04001F92 RID: 8082
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int wanderChangeDelay;
 
-	// Token: 0x04001F8E RID: 8078
+	// Token: 0x04001F93 RID: 8083
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int checkBlockedDelay;
 
-	// Token: 0x04001F8F RID: 8079
+	// Token: 0x04001F94 RID: 8084
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float battleDuration;
 
-	// Token: 0x04001F90 RID: 8080
+	// Token: 0x04001F95 RID: 8085
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float battleFatigueSeconds;
 
-	// Token: 0x04001F91 RID: 8081
+	// Token: 0x04001F96 RID: 8086
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool isBattleFatigued;
 
-	// Token: 0x04001F92 RID: 8082
+	// Token: 0x04001F97 RID: 8087
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int attackDelay;
 
-	// Token: 0x04001F93 RID: 8083
+	// Token: 0x04001F98 RID: 8088
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int attackCount;
 
-	// Token: 0x04001F94 RID: 8084
+	// Token: 0x04001F99 RID: 8089
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int attack2Delay;
 
-	// Token: 0x04001F95 RID: 8085
+	// Token: 0x04001F9A RID: 8090
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool isAttack2On;
 
-	// Token: 0x04001F96 RID: 8086
+	// Token: 0x04001F9B RID: 8091
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public EAISetNearestEntityAsTargetSorter sorter;
 
-	// Token: 0x04001F97 RID: 8087
+	// Token: 0x04001F9C RID: 8092
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static List<Entity> list = new List<Entity>();
 
-	// Token: 0x04001F98 RID: 8088
+	// Token: 0x04001F9D RID: 8093
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public EntityVulture.State state;
 
-	// Token: 0x04001F99 RID: 8089
+	// Token: 0x04001F9E RID: 8094
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float stateTime;
 
-	// Token: 0x04001F9A RID: 8090
+	// Token: 0x04001F9F RID: 8095
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float stateMaxTime;
 
-	// Token: 0x04001F9B RID: 8091
+	// Token: 0x04001FA0 RID: 8096
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public List<Bounds> collBB = new List<Bounds>();
 
-	// Token: 0x020004FC RID: 1276
+	// Token: 0x020004FB RID: 1275
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public enum State
 	{
-		// Token: 0x04001F9D RID: 8093
-		Attack,
-		// Token: 0x04001F9E RID: 8094
-		AttackReposition,
-		// Token: 0x04001F9F RID: 8095
-		AttackStop,
-		// Token: 0x04001FA0 RID: 8096
-		Home,
-		// Token: 0x04001FA1 RID: 8097
-		Stun,
 		// Token: 0x04001FA2 RID: 8098
-		WanderStart,
+		Attack,
 		// Token: 0x04001FA3 RID: 8099
+		AttackReposition,
+		// Token: 0x04001FA4 RID: 8100
+		AttackStop,
+		// Token: 0x04001FA5 RID: 8101
+		Home,
+		// Token: 0x04001FA6 RID: 8102
+		Stun,
+		// Token: 0x04001FA7 RID: 8103
+		WanderStart,
+		// Token: 0x04001FA8 RID: 8104
 		Wander
 	}
 }

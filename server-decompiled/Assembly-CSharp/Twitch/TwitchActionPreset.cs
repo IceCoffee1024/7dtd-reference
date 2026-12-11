@@ -3,10 +3,10 @@ using System.Collections.Generic;
 
 namespace Twitch
 {
-	// Token: 0x0200185B RID: 6235
+	// Token: 0x0200186B RID: 6251
 	public class TwitchActionPreset
 	{
-		// Token: 0x0600C090 RID: 49296 RVA: 0x0046D712 File Offset: 0x0046B912
+		// Token: 0x0600C0F6 RID: 49398 RVA: 0x00470822 File Offset: 0x0046EA22
 		public void AddCooldownModifier(TwitchActionCooldownModifier modifier)
 		{
 			if (this.ActionCooldownModifiers == null)
@@ -16,7 +16,7 @@ namespace Twitch
 			this.ActionCooldownModifiers.Add(modifier);
 		}
 
-		// Token: 0x0600C091 RID: 49297 RVA: 0x0046D734 File Offset: 0x0046B934
+		// Token: 0x0600C0F7 RID: 49399 RVA: 0x00470844 File Offset: 0x0046EA44
 		public void HandleCooldowns()
 		{
 			foreach (TwitchAction twitchAction in TwitchActionManager.TwitchActions.Values)
@@ -56,40 +56,40 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x040090BD RID: 37053
+		// Token: 0x04009121 RID: 37153
 		public string Name;
 
-		// Token: 0x040090BE RID: 37054
+		// Token: 0x04009122 RID: 37154
 		public bool IsEnabled = true;
 
-		// Token: 0x040090BF RID: 37055
+		// Token: 0x04009123 RID: 37155
 		public bool IsDefault;
 
-		// Token: 0x040090C0 RID: 37056
+		// Token: 0x04009124 RID: 37156
 		public bool IsEmpty;
 
-		// Token: 0x040090C1 RID: 37057
+		// Token: 0x04009125 RID: 37157
 		public string Title;
 
-		// Token: 0x040090C2 RID: 37058
+		// Token: 0x04009126 RID: 37158
 		public string Description;
 
-		// Token: 0x040090C3 RID: 37059
+		// Token: 0x04009127 RID: 37159
 		public bool AllowPointGeneration = true;
 
-		// Token: 0x040090C4 RID: 37060
+		// Token: 0x04009128 RID: 37160
 		public bool UseHelperReward = true;
 
-		// Token: 0x040090C5 RID: 37061
+		// Token: 0x04009129 RID: 37161
 		public bool ShowNewCommands = true;
 
-		// Token: 0x040090C6 RID: 37062
+		// Token: 0x0400912A RID: 37162
 		public List<TwitchActionCooldownModifier> ActionCooldownModifiers;
 
-		// Token: 0x040090C7 RID: 37063
+		// Token: 0x0400912B RID: 37163
 		public List<string> AddedActions = new List<string>();
 
-		// Token: 0x040090C8 RID: 37064
+		// Token: 0x0400912C RID: 37164
 		public List<string> RemovedActions = new List<string>();
 	}
 }

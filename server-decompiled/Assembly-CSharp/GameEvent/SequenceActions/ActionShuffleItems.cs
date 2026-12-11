@@ -6,11 +6,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A20 RID: 6688
+	// Token: 0x02001A32 RID: 6706
 	[Preserve]
 	public class ActionShuffleItems : ActionBaseClientAction
 	{
-		// Token: 0x0600CC0E RID: 52238 RVA: 0x004A7A74 File Offset: 0x004A5C74
+		// Token: 0x0600CC7E RID: 52350 RVA: 0x004AADAC File Offset: 0x004A8FAC
 		public override void OnClientPerform(Entity target)
 		{
 			EntityPlayer entityPlayer = target as EntityPlayer;
@@ -20,7 +20,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CC0F RID: 52239 RVA: 0x004A7A9D File Offset: 0x004A5C9D
+		// Token: 0x0600CC7F RID: 52351 RVA: 0x004AADD5 File Offset: 0x004A8FD5
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator handleShuffle(EntityPlayer player)
 		{
@@ -73,7 +73,7 @@ namespace GameEvent.SequenceActions
 			yield break;
 		}
 
-		// Token: 0x0600CC10 RID: 52240 RVA: 0x004A7AB4 File Offset: 0x004A5CB4
+		// Token: 0x0600CC80 RID: 52352 RVA: 0x004AADEC File Offset: 0x004A8FEC
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -91,7 +91,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CC11 RID: 52241 RVA: 0x004A7B1C File Offset: 0x004A5D1C
+		// Token: 0x0600CC81 RID: 52353 RVA: 0x004AAE54 File Offset: 0x004A9054
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -102,21 +102,21 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009A9B RID: 39579
+		// Token: 0x04009B06 RID: 39686
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public List<ActionShuffleItems.ItemLocations> itemLocations = new List<ActionShuffleItems.ItemLocations>();
 
-		// Token: 0x04009A9C RID: 39580
+		// Token: 0x04009B07 RID: 39687
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropItemLocation = "items_location";
 
-		// Token: 0x02001A21 RID: 6689
+		// Token: 0x02001A33 RID: 6707
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public enum ItemLocations
 		{
-			// Token: 0x04009A9E RID: 39582
+			// Token: 0x04009B09 RID: 39689
 			Toolbelt,
-			// Token: 0x04009A9F RID: 39583
+			// Token: 0x04009B0A RID: 39690
 			Backpack
 		}
 	}

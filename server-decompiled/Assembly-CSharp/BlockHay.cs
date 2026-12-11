@@ -7,20 +7,20 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockHay : Block
 {
-	// Token: 0x0600079F RID: 1951 RVA: 0x000361BB File Offset: 0x000343BB
+	// Token: 0x060007A4 RID: 1956 RVA: 0x00036153 File Offset: 0x00034353
 	public BlockHay()
 	{
 		this.IsCheckCollideWithEntity = true;
 	}
 
-	// Token: 0x060007A0 RID: 1952 RVA: 0x000361CC File Offset: 0x000343CC
+	// Token: 0x060007A5 RID: 1957 RVA: 0x00036164 File Offset: 0x00034364
 	public override void GetCollisionAABB(BlockValue _blockValue, int _x, int _y, int _z, float _distortedY, List<Bounds> _result)
 	{
 		float num = 0.0625f;
 		_result.Add(BoundsUtils.BoundsForMinMax((float)_x + num, (float)_y, (float)_z + num, (float)(_x + 1) - num, (float)(_y + 1) - num, (float)(_z + 1) - num));
 	}
 
-	// Token: 0x060007A1 RID: 1953 RVA: 0x000355A7 File Offset: 0x000337A7
+	// Token: 0x060007A6 RID: 1958 RVA: 0x0003553F File Offset: 0x0003373F
 	public override IList<Bounds> GetClipBoundsList(BlockValue _blockValue, Vector3 _blockPos)
 	{
 		Block.staticList_IntersectRayWithBlockList.Clear();
@@ -28,7 +28,7 @@ public class BlockHay : Block
 		return Block.staticList_IntersectRayWithBlockList;
 	}
 
-	// Token: 0x060007A2 RID: 1954 RVA: 0x00036209 File Offset: 0x00034409
+	// Token: 0x060007A7 RID: 1959 RVA: 0x000361A1 File Offset: 0x000343A1
 	public override bool OnEntityCollidedWithBlock(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, Entity _e)
 	{
 		_e.fallDistance = Mathf.Max(_e.fallDistance - 5f, 0f);

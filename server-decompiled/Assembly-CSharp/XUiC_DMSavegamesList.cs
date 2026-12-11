@@ -2,13 +2,13 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000D9F RID: 3487
+// Token: 0x02000DA0 RID: 3488
 [Preserve]
 public class XUiC_DMSavegamesList : XUiC_DMBaseList<XUiC_DMSavegamesList.ListEntry>
 {
-	// Token: 0x17000B4C RID: 2892
-	// (get) Token: 0x06006924 RID: 26916 RVA: 0x0029B79F File Offset: 0x0029999F
-	// (set) Token: 0x06006925 RID: 26917 RVA: 0x0029B7A7 File Offset: 0x002999A7
+	// Token: 0x17000B4E RID: 2894
+	// (get) Token: 0x06006946 RID: 26950 RVA: 0x0029CC0F File Offset: 0x0029AE0F
+	// (set) Token: 0x06006947 RID: 26951 RVA: 0x0029CC17 File Offset: 0x0029AE17
 	[XuiXmlAttribute("matching_version_color", false)]
 	public string MatchingVersionColor
 	{
@@ -18,9 +18,9 @@ public class XUiC_DMSavegamesList : XUiC_DMBaseList<XUiC_DMSavegamesList.ListEnt
 		set;
 	}
 
-	// Token: 0x17000B4D RID: 2893
-	// (get) Token: 0x06006926 RID: 26918 RVA: 0x0029B7B0 File Offset: 0x002999B0
-	// (set) Token: 0x06006927 RID: 26919 RVA: 0x0029B7B8 File Offset: 0x002999B8
+	// Token: 0x17000B4F RID: 2895
+	// (get) Token: 0x06006948 RID: 26952 RVA: 0x0029CC20 File Offset: 0x0029AE20
+	// (set) Token: 0x06006949 RID: 26953 RVA: 0x0029CC28 File Offset: 0x0029AE28
 	[XuiXmlAttribute("compatible_version_color", false)]
 	public string CompatibleVersionColor
 	{
@@ -30,9 +30,9 @@ public class XUiC_DMSavegamesList : XUiC_DMBaseList<XUiC_DMSavegamesList.ListEnt
 		set;
 	}
 
-	// Token: 0x17000B4E RID: 2894
-	// (get) Token: 0x06006928 RID: 26920 RVA: 0x0029B7C1 File Offset: 0x002999C1
-	// (set) Token: 0x06006929 RID: 26921 RVA: 0x0029B7C9 File Offset: 0x002999C9
+	// Token: 0x17000B50 RID: 2896
+	// (get) Token: 0x0600694A RID: 26954 RVA: 0x0029CC31 File Offset: 0x0029AE31
+	// (set) Token: 0x0600694B RID: 26955 RVA: 0x0029CC39 File Offset: 0x0029AE39
 	[XuiXmlAttribute("incompatible_version_color", false)]
 	public string IncompatibleVersionColor
 	{
@@ -42,12 +42,12 @@ public class XUiC_DMSavegamesList : XUiC_DMBaseList<XUiC_DMSavegamesList.ListEnt
 		set;
 	}
 
-	// Token: 0x0600692A RID: 26922 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600694C RID: 26956 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void RebuildList(bool _resetFilter = false)
 	{
 	}
 
-	// Token: 0x0600692B RID: 26923 RVA: 0x0029B7D4 File Offset: 0x002999D4
+	// Token: 0x0600694D RID: 26957 RVA: 0x0029CC44 File Offset: 0x0029AE44
 	public void RebuildList(IReadOnlyCollection<SaveInfoProvider.SaveEntryInfo> _saveEntryInfos, bool _resetFilter = false)
 	{
 		this.allEntries.Clear();
@@ -59,14 +59,14 @@ public class XUiC_DMSavegamesList : XUiC_DMBaseList<XUiC_DMSavegamesList.ListEnt
 		base.RebuildList(_resetFilter);
 	}
 
-	// Token: 0x0600692C RID: 26924 RVA: 0x0029B858 File Offset: 0x00299A58
+	// Token: 0x0600694E RID: 26958 RVA: 0x0029CCC8 File Offset: 0x0029AEC8
 	public void ClearList()
 	{
 		this.allEntries.Clear();
 		this.RebuildList(true);
 	}
 
-	// Token: 0x0600692D RID: 26925 RVA: 0x0029B86C File Offset: 0x00299A6C
+	// Token: 0x0600694F RID: 26959 RVA: 0x0029CCDC File Offset: 0x0029AEDC
 	public bool SelectByName(string _name)
 	{
 		if (!string.IsNullOrEmpty(_name))
@@ -83,7 +83,7 @@ public class XUiC_DMSavegamesList : XUiC_DMBaseList<XUiC_DMSavegamesList.ListEnt
 		return false;
 	}
 
-	// Token: 0x0600692E RID: 26926 RVA: 0x0029B8BB File Offset: 0x00299ABB
+	// Token: 0x06006950 RID: 26960 RVA: 0x0029CD2B File Offset: 0x0029AF2B
 	public void SetWorldFilter(string _worldKey)
 	{
 		this.worldFilter = _worldKey;
@@ -92,7 +92,7 @@ public class XUiC_DMSavegamesList : XUiC_DMBaseList<XUiC_DMSavegamesList.ListEnt
 		this.RefreshView(false, true);
 	}
 
-	// Token: 0x0600692F RID: 26927 RVA: 0x0029B8E4 File Offset: 0x00299AE4
+	// Token: 0x06006951 RID: 26961 RVA: 0x0029CD54 File Offset: 0x0029AF54
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void FilterResults(string _textMatch)
 	{
@@ -111,7 +111,7 @@ public class XUiC_DMSavegamesList : XUiC_DMBaseList<XUiC_DMSavegamesList.ListEnt
 		}
 	}
 
-	// Token: 0x06006930 RID: 26928 RVA: 0x0029B945 File Offset: 0x00299B45
+	// Token: 0x06006952 RID: 26962 RVA: 0x0029CDB5 File Offset: 0x0029AFB5
 	public IEnumerable<XUiC_DMSavegamesList.ListEntry> GetSavesInWorld(string _worldKey)
 	{
 		if (string.IsNullOrEmpty(_worldKey))
@@ -130,15 +130,15 @@ public class XUiC_DMSavegamesList : XUiC_DMBaseList<XUiC_DMSavegamesList.ListEnt
 		yield break;
 	}
 
-	// Token: 0x04005111 RID: 20753
+	// Token: 0x04005124 RID: 20772
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string worldFilter;
 
-	// Token: 0x02000DA0 RID: 3488
+	// Token: 0x02000DA1 RID: 3489
 	[Preserve]
 	public class ListEntry : XUiListEntry<XUiC_DMSavegamesList.ListEntry>
 	{
-		// Token: 0x06006932 RID: 26930 RVA: 0x0029B964 File Offset: 0x00299B64
+		// Token: 0x06006954 RID: 26964 RVA: 0x0029CDD4 File Offset: 0x0029AFD4
 		public ListEntry(SaveInfoProvider.SaveEntryInfo _saveEntryInfo, string _matchingColor = "255,255,255", string _compatibleColor = "255,255,255", string _incompatibleColor = "255,255,255")
 		{
 			this.SaveEntryInfo = _saveEntryInfo;
@@ -155,7 +155,7 @@ public class XUiC_DMSavegamesList : XUiC_DMBaseList<XUiC_DMSavegamesList.ListEnt
 			this.IncompatibleColor = _incompatibleColor;
 		}
 
-		// Token: 0x06006933 RID: 26931 RVA: 0x0029B9F9 File Offset: 0x00299BF9
+		// Token: 0x06006955 RID: 26965 RVA: 0x0029CE69 File Offset: 0x0029B069
 		public override int CompareTo(XUiC_DMSavegamesList.ListEntry _otherEntry)
 		{
 			if (_otherEntry != null)
@@ -165,52 +165,52 @@ public class XUiC_DMSavegamesList : XUiC_DMBaseList<XUiC_DMSavegamesList.ListEnt
 			return 1;
 		}
 
-		// Token: 0x06006934 RID: 26932 RVA: 0x0029BA11 File Offset: 0x00299C11
+		// Token: 0x06006956 RID: 26966 RVA: 0x0029CE81 File Offset: 0x0029B081
 		public override bool MatchesSearch(string _searchString)
 		{
 			return this.SaveName.ContainsCaseInsensitive(_searchString);
 		}
 
-		// Token: 0x04005112 RID: 20754
+		// Token: 0x04005125 RID: 20773
 		public readonly string SaveName;
 
-		// Token: 0x04005113 RID: 20755
+		// Token: 0x04005126 RID: 20774
 		public readonly string DisplayName;
 
-		// Token: 0x04005114 RID: 20756
+		// Token: 0x04005127 RID: 20775
 		public readonly string WorldKey;
 
-		// Token: 0x04005115 RID: 20757
+		// Token: 0x04005128 RID: 20776
 		public readonly string SaveDirectory;
 
-		// Token: 0x04005116 RID: 20758
+		// Token: 0x04005129 RID: 20777
 		public readonly DateTime LastSaved;
 
-		// Token: 0x04005117 RID: 20759
+		// Token: 0x0400512A RID: 20778
 		public readonly VersionInformation Version;
 
-		// Token: 0x04005118 RID: 20760
+		// Token: 0x0400512B RID: 20779
 		public readonly VersionInformation.EVersionComparisonResult VersionComparison;
 
-		// Token: 0x04005119 RID: 20761
+		// Token: 0x0400512C RID: 20780
 		public readonly SaveInfoProvider.SaveEntryInfo SaveEntryInfo;
 
-		// Token: 0x0400511A RID: 20762
+		// Token: 0x0400512D RID: 20781
 		public readonly string MatchingColor;
 
-		// Token: 0x0400511B RID: 20763
+		// Token: 0x0400512E RID: 20782
 		public readonly string CompatibleColor;
 
-		// Token: 0x0400511C RID: 20764
+		// Token: 0x0400512F RID: 20783
 		public readonly string IncompatibleColor;
 	}
 
-	// Token: 0x02000DA1 RID: 3489
+	// Token: 0x02000DA2 RID: 3490
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public class EntryController : XUiC_List<XUiC_DMSavegamesList.ListEntry>.XUiC_ListEntry
 	{
-		// Token: 0x06006935 RID: 26933 RVA: 0x0029BA1F File Offset: 0x00299C1F
+		// Token: 0x06006957 RID: 26967 RVA: 0x0029CE8F File Offset: 0x0029B08F
 		[XuiXmlBinding("savename")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingSaveName()
@@ -219,7 +219,7 @@ public class XUiC_DMSavegamesList : XUiC_DMBaseList<XUiC_DMSavegamesList.ListEnt
 			return ((entryData != null) ? entryData.DisplayName : null) ?? "";
 		}
 
-		// Token: 0x06006936 RID: 26934 RVA: 0x0029BA3C File Offset: 0x00299C3C
+		// Token: 0x06006958 RID: 26968 RVA: 0x0029CEAC File Offset: 0x0029B0AC
 		[XuiXmlBinding("worldname")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingWorldName()
@@ -228,7 +228,7 @@ public class XUiC_DMSavegamesList : XUiC_DMBaseList<XUiC_DMSavegamesList.ListEnt
 			return ((entryData != null) ? entryData.WorldKey : null) ?? "";
 		}
 
-		// Token: 0x06006937 RID: 26935 RVA: 0x0029BA5C File Offset: 0x00299C5C
+		// Token: 0x06006959 RID: 26969 RVA: 0x0029CECC File Offset: 0x0029B0CC
 		[XuiXmlBinding("version")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingVersion()
@@ -245,7 +245,7 @@ public class XUiC_DMSavegamesList : XUiC_DMBaseList<XUiC_DMSavegamesList.ListEnt
 			return this.entryData.Version.LongStringNoBuild;
 		}
 
-		// Token: 0x06006938 RID: 26936 RVA: 0x0029BAB4 File Offset: 0x00299CB4
+		// Token: 0x0600695A RID: 26970 RVA: 0x0029CF24 File Offset: 0x0029B124
 		[XuiXmlBinding("versiontooltip")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingVersionTooltip()
@@ -276,7 +276,7 @@ public class XUiC_DMSavegamesList : XUiC_DMBaseList<XUiC_DMSavegamesList.ListEnt
 			return text;
 		}
 
-		// Token: 0x06006939 RID: 26937 RVA: 0x0029BB30 File Offset: 0x00299D30
+		// Token: 0x0600695B RID: 26971 RVA: 0x0029CFA0 File Offset: 0x0029B1A0
 		[XuiXmlBinding("lastplayed")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingLastPlayed()
@@ -285,7 +285,7 @@ public class XUiC_DMSavegamesList : XUiC_DMBaseList<XUiC_DMSavegamesList.ListEnt
 			return ((entryData != null) ? entryData.LastSaved.ToString("yyyy-MM-dd HH:mm") : null) ?? "";
 		}
 
-		// Token: 0x0600693A RID: 26938 RVA: 0x0029BB68 File Offset: 0x00299D68
+		// Token: 0x0600695C RID: 26972 RVA: 0x0029CFD8 File Offset: 0x0029B1D8
 		[XuiXmlBinding("lastplayedinfo")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingLastPlayedInfo()
@@ -302,7 +302,7 @@ public class XUiC_DMSavegamesList : XUiC_DMBaseList<XUiC_DMSavegamesList.ListEnt
 			return string.Format("[ffffff88]{0} {1}[-]", num, Localization.Get("xuiDmDaysAgo", false, null));
 		}
 
-		// Token: 0x0600693B RID: 26939 RVA: 0x0029BBF4 File Offset: 0x00299DF4
+		// Token: 0x0600695D RID: 26973 RVA: 0x0029D064 File Offset: 0x0029B264
 		[XuiXmlBinding("savesize")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingSaveSize()
@@ -322,7 +322,7 @@ public class XUiC_DMSavegamesList : XUiC_DMBaseList<XUiC_DMSavegamesList.ListEnt
 			});
 		}
 
-		// Token: 0x0600693C RID: 26940 RVA: 0x0029BC77 File Offset: 0x00299E77
+		// Token: 0x0600695E RID: 26974 RVA: 0x0029D0E7 File Offset: 0x0029B2E7
 		[XuiXmlBinding("nameColor")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingNameColor()
@@ -334,7 +334,7 @@ public class XUiC_DMSavegamesList : XUiC_DMBaseList<XUiC_DMSavegamesList.ListEnt
 			return "0,0,0,0";
 		}
 
-		// Token: 0x0600693D RID: 26941 RVA: 0x0029BC77 File Offset: 0x00299E77
+		// Token: 0x0600695F RID: 26975 RVA: 0x0029D0E7 File Offset: 0x0029B2E7
 		[XuiXmlBinding("saveSizeColor")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingSaveSizeColor()
@@ -346,7 +346,7 @@ public class XUiC_DMSavegamesList : XUiC_DMBaseList<XUiC_DMSavegamesList.ListEnt
 			return "0,0,0,0";
 		}
 
-		// Token: 0x0600693E RID: 26942 RVA: 0x0029BC8C File Offset: 0x00299E8C
+		// Token: 0x06006960 RID: 26976 RVA: 0x0029D0FC File Offset: 0x0029B2FC
 		[XuiXmlBinding("versioncolor")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingVersionColor()
@@ -377,7 +377,7 @@ public class XUiC_DMSavegamesList : XUiC_DMBaseList<XUiC_DMSavegamesList.ListEnt
 			return text;
 		}
 
-		// Token: 0x0600693F RID: 26943 RVA: 0x0029BD10 File Offset: 0x00299F10
+		// Token: 0x06006961 RID: 26977 RVA: 0x0029D180 File Offset: 0x0029B380
 		[XuiXmlBinding("entrycolor")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingEntryColor()

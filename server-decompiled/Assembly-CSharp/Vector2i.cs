@@ -2,10 +2,10 @@
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
-// Token: 0x02001525 RID: 5413
+// Token: 0x0200152A RID: 5418
 public struct Vector2i : IEquatable<Vector2i>
 {
-	// Token: 0x17001405 RID: 5125
+	// Token: 0x1700140B RID: 5131
 	public int this[int _index]
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -37,7 +37,7 @@ public struct Vector2i : IEquatable<Vector2i>
 		}
 	}
 
-	// Token: 0x0600A99B RID: 43419 RVA: 0x003F2D29 File Offset: 0x003F0F29
+	// Token: 0x0600A9D4 RID: 43476 RVA: 0x003F54DD File Offset: 0x003F36DD
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public Vector2i(int _x, int _y)
 	{
@@ -45,7 +45,7 @@ public struct Vector2i : IEquatable<Vector2i>
 		this.y = _y;
 	}
 
-	// Token: 0x0600A99C RID: 43420 RVA: 0x003F2D39 File Offset: 0x003F0F39
+	// Token: 0x0600A9D5 RID: 43477 RVA: 0x003F54ED File Offset: 0x003F36ED
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public Vector2i(Vector2 vector2)
 	{
@@ -54,7 +54,7 @@ public struct Vector2i : IEquatable<Vector2i>
 		this.y = Mathf.FloorToInt(vector2.y);
 	}
 
-	// Token: 0x0600A99D RID: 43421 RVA: 0x003F2D64 File Offset: 0x003F0F64
+	// Token: 0x0600A9D6 RID: 43478 RVA: 0x003F5518 File Offset: 0x003F3718
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public Vector2i(Vector2Int vector2)
 	{
@@ -63,7 +63,7 @@ public struct Vector2i : IEquatable<Vector2i>
 		this.y = vector2.y;
 	}
 
-	// Token: 0x0600A99E RID: 43422 RVA: 0x003F2D29 File Offset: 0x003F0F29
+	// Token: 0x0600A9D7 RID: 43479 RVA: 0x003F54DD File Offset: 0x003F36DD
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public void Set(int _x, int _y)
 	{
@@ -71,21 +71,21 @@ public struct Vector2i : IEquatable<Vector2i>
 		this.y = _y;
 	}
 
-	// Token: 0x0600A99F RID: 43423 RVA: 0x003F2D87 File Offset: 0x003F0F87
+	// Token: 0x0600A9D8 RID: 43480 RVA: 0x003F553B File Offset: 0x003F373B
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public Vector2Int AsVector2Int()
 	{
 		return new Vector2Int(this.x, this.y);
 	}
 
-	// Token: 0x0600A9A0 RID: 43424 RVA: 0x003F2D9A File Offset: 0x003F0F9A
+	// Token: 0x0600A9D9 RID: 43481 RVA: 0x003F554E File Offset: 0x003F374E
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public Vector2 AsVector2()
 	{
 		return new Vector2((float)this.x, (float)this.y);
 	}
 
-	// Token: 0x0600A9A1 RID: 43425 RVA: 0x003F2DB0 File Offset: 0x003F0FB0
+	// Token: 0x0600A9DA RID: 43482 RVA: 0x003F5564 File Offset: 0x003F3764
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public override bool Equals(object obj)
 	{
@@ -93,14 +93,14 @@ public struct Vector2i : IEquatable<Vector2i>
 		return this.Equals(vector2i);
 	}
 
-	// Token: 0x0600A9A2 RID: 43426 RVA: 0x003F2DCB File Offset: 0x003F0FCB
+	// Token: 0x0600A9DB RID: 43483 RVA: 0x003F557F File Offset: 0x003F377F
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public bool Equals(Vector2i other)
 	{
 		return other.x == this.x && other.y == this.y;
 	}
 
-	// Token: 0x0600A9A3 RID: 43427 RVA: 0x003F2DEC File Offset: 0x003F0FEC
+	// Token: 0x0600A9DC RID: 43484 RVA: 0x003F55A0 File Offset: 0x003F37A0
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static float Distance(Vector2i a, Vector2i b)
 	{
@@ -109,7 +109,7 @@ public struct Vector2i : IEquatable<Vector2i>
 		return (float)Math.Sqrt(num * num + num2 * num2);
 	}
 
-	// Token: 0x0600A9A4 RID: 43428 RVA: 0x003F2E24 File Offset: 0x003F1024
+	// Token: 0x0600A9DD RID: 43485 RVA: 0x003F55D8 File Offset: 0x003F37D8
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static float DistanceSqr(Vector2i a, Vector2i b)
 	{
@@ -118,7 +118,7 @@ public struct Vector2i : IEquatable<Vector2i>
 		return num * num + num2 * num2;
 	}
 
-	// Token: 0x0600A9A5 RID: 43429 RVA: 0x003F2E54 File Offset: 0x003F1054
+	// Token: 0x0600A9DE RID: 43486 RVA: 0x003F5608 File Offset: 0x003F3808
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static int DistanceSqrInt(Vector2i a, Vector2i b)
 	{
@@ -127,7 +127,7 @@ public struct Vector2i : IEquatable<Vector2i>
 		return num * num + num2 * num2;
 	}
 
-	// Token: 0x0600A9A6 RID: 43430 RVA: 0x003F2E84 File Offset: 0x003F1084
+	// Token: 0x0600A9DF RID: 43487 RVA: 0x003F5638 File Offset: 0x003F3838
 	public void Normalize()
 	{
 		if (this.x < 0)
@@ -149,95 +149,95 @@ public struct Vector2i : IEquatable<Vector2i>
 		}
 	}
 
-	// Token: 0x0600A9A7 RID: 43431 RVA: 0x003F2ED4 File Offset: 0x003F10D4
+	// Token: 0x0600A9E0 RID: 43488 RVA: 0x003F5688 File Offset: 0x003F3888
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator ==(Vector2i one, Vector2i other)
 	{
 		return one.x == other.x && one.y == other.y;
 	}
 
-	// Token: 0x0600A9A8 RID: 43432 RVA: 0x003F2EF4 File Offset: 0x003F10F4
+	// Token: 0x0600A9E1 RID: 43489 RVA: 0x003F56A8 File Offset: 0x003F38A8
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public override int GetHashCode()
 	{
 		return this.x * 8976890 + this.y * 981131;
 	}
 
-	// Token: 0x0600A9A9 RID: 43433 RVA: 0x003F2F0F File Offset: 0x003F110F
+	// Token: 0x0600A9E2 RID: 43490 RVA: 0x003F56C3 File Offset: 0x003F38C3
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator !=(Vector2i one, Vector2i other)
 	{
 		return !(one == other);
 	}
 
-	// Token: 0x0600A9AA RID: 43434 RVA: 0x003F2F1B File Offset: 0x003F111B
+	// Token: 0x0600A9E3 RID: 43491 RVA: 0x003F56CF File Offset: 0x003F38CF
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector2i operator +(Vector2i one, Vector2i other)
 	{
 		return new Vector2i(one.x + other.x, one.y + other.y);
 	}
 
-	// Token: 0x0600A9AB RID: 43435 RVA: 0x003F2F3C File Offset: 0x003F113C
+	// Token: 0x0600A9E4 RID: 43492 RVA: 0x003F56F0 File Offset: 0x003F38F0
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector2i operator -(Vector2i one, Vector2i other)
 	{
 		return new Vector2i(one.x - other.x, one.y - other.y);
 	}
 
-	// Token: 0x0600A9AC RID: 43436 RVA: 0x003F2F5D File Offset: 0x003F115D
+	// Token: 0x0600A9E5 RID: 43493 RVA: 0x003F5711 File Offset: 0x003F3911
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector2i operator /(Vector2i one, int div)
 	{
 		return new Vector2i(one.x / div, one.y / div);
 	}
 
-	// Token: 0x0600A9AD RID: 43437 RVA: 0x003F2F74 File Offset: 0x003F1174
+	// Token: 0x0600A9E6 RID: 43494 RVA: 0x003F5728 File Offset: 0x003F3928
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector2i operator *(Vector2i a, int i)
 	{
 		return new Vector2i(a.x * i, a.y * i);
 	}
 
-	// Token: 0x0600A9AE RID: 43438 RVA: 0x003F2F8B File Offset: 0x003F118B
+	// Token: 0x0600A9E7 RID: 43495 RVA: 0x003F573F File Offset: 0x003F393F
 	public override string ToString()
 	{
 		return string.Format("{0}, {1}", this.x, this.y);
 	}
 
-	// Token: 0x0600A9AF RID: 43439 RVA: 0x003F2D87 File Offset: 0x003F0F87
+	// Token: 0x0600A9E8 RID: 43496 RVA: 0x003F553B File Offset: 0x003F373B
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static implicit operator Vector2Int(Vector2i _v2i)
 	{
 		return new Vector2Int(_v2i.x, _v2i.y);
 	}
 
-	// Token: 0x04007D9E RID: 32158
+	// Token: 0x04007DC2 RID: 32194
 	public static readonly Vector2i zero = new Vector2i(0, 0);
 
-	// Token: 0x04007D9F RID: 32159
+	// Token: 0x04007DC3 RID: 32195
 	public static readonly Vector2i one = new Vector2i(1, 1);
 
-	// Token: 0x04007DA0 RID: 32160
+	// Token: 0x04007DC4 RID: 32196
 	public static readonly Vector2i min = new Vector2i(int.MinValue, int.MinValue);
 
-	// Token: 0x04007DA1 RID: 32161
+	// Token: 0x04007DC5 RID: 32197
 	public static readonly Vector2i max = new Vector2i(int.MaxValue, int.MaxValue);
 
-	// Token: 0x04007DA2 RID: 32162
+	// Token: 0x04007DC6 RID: 32198
 	public static readonly Vector2i up = new Vector2i(0, 1);
 
-	// Token: 0x04007DA3 RID: 32163
+	// Token: 0x04007DC7 RID: 32199
 	public static readonly Vector2i down = new Vector2i(0, -1);
 
-	// Token: 0x04007DA4 RID: 32164
+	// Token: 0x04007DC8 RID: 32200
 	public static readonly Vector2i right = new Vector2i(1, 0);
 
-	// Token: 0x04007DA5 RID: 32165
+	// Token: 0x04007DC9 RID: 32201
 	public static readonly Vector2i left = new Vector2i(-1, 0);
 
-	// Token: 0x04007DA6 RID: 32166
+	// Token: 0x04007DCA RID: 32202
 	public int x;
 
-	// Token: 0x04007DA7 RID: 32167
+	// Token: 0x04007DCB RID: 32203
 	public int y;
 }

@@ -2,17 +2,17 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02001228 RID: 4648
+// Token: 0x0200122D RID: 4653
 public class GameStateManager
 {
-	// Token: 0x06009413 RID: 37907 RVA: 0x0037FBAB File Offset: 0x0037DDAB
+	// Token: 0x06009448 RID: 37960 RVA: 0x00381C83 File Offset: 0x0037FE83
 	public GameStateManager(GameManager _gameManager)
 	{
 		this.bGameStarted = false;
 		this.gameManager = _gameManager;
 	}
 
-	// Token: 0x06009414 RID: 37908 RVA: 0x0037FBD4 File Offset: 0x0037DDD4
+	// Token: 0x06009449 RID: 37961 RVA: 0x00381CAC File Offset: 0x0037FEAC
 	public void InitGame(bool _bServer)
 	{
 		this.bServer = _bServer;
@@ -34,19 +34,19 @@ public class GameStateManager
 		}
 	}
 
-	// Token: 0x06009415 RID: 37909 RVA: 0x0037FC78 File Offset: 0x0037DE78
+	// Token: 0x0600944A RID: 37962 RVA: 0x00381D50 File Offset: 0x0037FF50
 	public void StartGame()
 	{
 		this.bGameStarted = true;
 	}
 
-	// Token: 0x06009416 RID: 37910 RVA: 0x0037FC81 File Offset: 0x0037DE81
+	// Token: 0x0600944B RID: 37963 RVA: 0x00381D59 File Offset: 0x0037FF59
 	public bool IsGameStarted()
 	{
 		return this.bGameStarted;
 	}
 
-	// Token: 0x06009417 RID: 37911 RVA: 0x0037FC89 File Offset: 0x0037DE89
+	// Token: 0x0600944C RID: 37964 RVA: 0x00381D61 File Offset: 0x0037FF61
 	public void EndGame()
 	{
 		GameStats.Set(EnumGameStats.GameState, 0);
@@ -55,7 +55,7 @@ public class GameStateManager
 		this.bServer = false;
 	}
 
-	// Token: 0x06009418 RID: 37912 RVA: 0x0037FCA8 File Offset: 0x0037DEA8
+	// Token: 0x0600944D RID: 37965 RVA: 0x00381D80 File Offset: 0x0037FF80
 	public void SetBloodMoonDay(int day)
 	{
 		int @int = GameStats.GetInt(EnumGameStats.BloodMoonDay);
@@ -66,7 +66,7 @@ public class GameStateManager
 		}
 	}
 
-	// Token: 0x06009419 RID: 37913 RVA: 0x0037FCD0 File Offset: 0x0037DED0
+	// Token: 0x0600944E RID: 37966 RVA: 0x00381DA8 File Offset: 0x0037FFA8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int nextRound()
 	{
@@ -82,7 +82,7 @@ public class GameStateManager
 		return num;
 	}
 
-	// Token: 0x0600941A RID: 37914 RVA: 0x0037FD20 File Offset: 0x0037DF20
+	// Token: 0x0600944F RID: 37967 RVA: 0x00381DF8 File Offset: 0x0037FFF8
 	public bool OnUpdateTick()
 	{
 		if (this.bServer)
@@ -158,7 +158,7 @@ public class GameStateManager
 		return true;
 	}
 
-	// Token: 0x0600941B RID: 37915 RVA: 0x0037FF44 File Offset: 0x0037E144
+	// Token: 0x06009450 RID: 37968 RVA: 0x0038201C File Offset: 0x0038021C
 	public string GetModeName()
 	{
 		if (this.currentGameMode == null)
@@ -173,45 +173,45 @@ public class GameStateManager
 		return this.lastGameModeString;
 	}
 
-	// Token: 0x0600941C RID: 37916 RVA: 0x0037FFA1 File Offset: 0x0037E1A1
+	// Token: 0x06009451 RID: 37969 RVA: 0x00382079 File Offset: 0x00380279
 	public GameMode GetGameMode()
 	{
 		return this.currentGameMode;
 	}
 
-	// Token: 0x04006E8B RID: 28299
+	// Token: 0x04006EA9 RID: 28329
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float timeRoundStarted;
 
-	// Token: 0x04006E8C RID: 28300
+	// Token: 0x04006EAA RID: 28330
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bDirty;
 
-	// Token: 0x04006E8D RID: 28301
+	// Token: 0x04006EAB RID: 28331
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameMode currentGameMode;
 
-	// Token: 0x04006E8E RID: 28302
+	// Token: 0x04006EAC RID: 28332
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameManager gameManager;
 
-	// Token: 0x04006E8F RID: 28303
+	// Token: 0x04006EAD RID: 28333
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bServer;
 
-	// Token: 0x04006E90 RID: 28304
+	// Token: 0x04006EAE RID: 28334
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bGameStarted;
 
-	// Token: 0x04006E91 RID: 28305
+	// Token: 0x04006EAF RID: 28335
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int fragLimitCounter;
 
-	// Token: 0x04006E92 RID: 28306
+	// Token: 0x04006EB0 RID: 28336
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int lastGameModeID = -1;
 
-	// Token: 0x04006E93 RID: 28307
+	// Token: 0x04006EB1 RID: 28337
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string lastGameModeString = string.Empty;
 }

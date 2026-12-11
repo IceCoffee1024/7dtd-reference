@@ -5,11 +5,11 @@ using UnityEngine;
 
 namespace DynamicMusic
 {
-	// Token: 0x02001AB4 RID: 6836
+	// Token: 0x02001AC6 RID: 6854
 	public class PlayerTracker : AbstractFilter, IFilter<SectionType>
 	{
-		// Token: 0x170019EC RID: 6636
-		// (get) Token: 0x0600CECC RID: 52940 RVA: 0x0035513C File Offset: 0x0035333C
+		// Token: 0x17001A02 RID: 6658
+		// (get) Token: 0x0600CF3C RID: 53052 RVA: 0x00356BF0 File Offset: 0x00354DF0
 		public EntityPlayerLocal player
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -19,8 +19,8 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x170019ED RID: 6637
-		// (get) Token: 0x0600CECD RID: 52941 RVA: 0x004B184C File Offset: 0x004AFA4C
+		// Token: 0x17001A03 RID: 6659
+		// (get) Token: 0x0600CF3D RID: 53053 RVA: 0x004B4B84 File Offset: 0x004B2D84
 		public bool isPlayerInTraderArea
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -31,7 +31,7 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x0600CECE RID: 52942 RVA: 0x004B1880 File Offset: 0x004AFA80
+		// Token: 0x0600CF3E RID: 53054 RVA: 0x004B4BB8 File Offset: 0x004B2DB8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool IsTraderAreaOpen(TraderArea _ta)
 		{
@@ -51,8 +51,8 @@ namespace DynamicMusic
 			return entityTrader.TraderInfo.IsOpen;
 		}
 
-		// Token: 0x170019EE RID: 6638
-		// (get) Token: 0x0600CECF RID: 52943 RVA: 0x004B192C File Offset: 0x004AFB2C
+		// Token: 0x17001A04 RID: 6660
+		// (get) Token: 0x0600CF3F RID: 53055 RVA: 0x004B4C64 File Offset: 0x004B2E64
 		public bool isPlayerHome
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -62,7 +62,7 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x0600CED0 RID: 52944 RVA: 0x004B1980 File Offset: 0x004AFB80
+		// Token: 0x0600CF40 RID: 53056 RVA: 0x004B4CB8 File Offset: 0x004B2EB8
 		public override List<SectionType> Filter(List<SectionType> _sectionTypes)
 		{
 			if (this.player != null && this.player.IsAlive())
@@ -120,14 +120,14 @@ namespace DynamicMusic
 			return _sectionTypes;
 		}
 
-		// Token: 0x0600CED1 RID: 52945 RVA: 0x004B1AB9 File Offset: 0x004AFCB9
+		// Token: 0x0600CF41 RID: 53057 RVA: 0x004B4DF1 File Offset: 0x004B2FF1
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool isPlayerInPOI()
 		{
 			return (this.player.prefab != null || GamePrefs.GetString(EnumGamePrefs.GameWorld).Equals("Playtesting")) && this.player.PlayerStats.LightInsidePer > 0.2f;
 		}
 
-		// Token: 0x0600CED2 RID: 52946 RVA: 0x004B1AF4 File Offset: 0x004AFCF4
+		// Token: 0x0600CF42 RID: 53058 RVA: 0x004B4E2C File Offset: 0x004B302C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public SectionType determineTrader()
 		{
@@ -149,25 +149,25 @@ namespace DynamicMusic
 			return SectionType.None;
 		}
 
-		// Token: 0x0600CED3 RID: 52947 RVA: 0x004B1B7C File Offset: 0x004AFD7C
+		// Token: 0x0600CF43 RID: 53059 RVA: 0x004B4EB4 File Offset: 0x004B30B4
 		public override string ToString()
 		{
 			return "PlayerTracker:\n" + string.Format("Is Player in a trader station: {0}\n", this.isPlayerInTraderArea) + string.Format("Is Player home: {0}\n", this.isPlayerHome) + string.Format("Player Threat Level: {0}", this.player.ThreatLevel.Category);
 		}
 
-		// Token: 0x04009CEF RID: 40175
+		// Token: 0x04009D5A RID: 40282
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const float cMaxHomeDistance = 50f;
 
-		// Token: 0x04009CF0 RID: 40176
+		// Token: 0x04009D5B RID: 40283
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<Entity> traders = new List<Entity>();
 
-		// Token: 0x04009CF1 RID: 40177
+		// Token: 0x04009D5C RID: 40284
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static Vector3 boundingBoxRange = new Vector3(200f, 200f, 200f);
 
-		// Token: 0x04009CF2 RID: 40178
+		// Token: 0x04009D5D RID: 40285
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static List<Entity> npcs = new List<Entity>();
 	}

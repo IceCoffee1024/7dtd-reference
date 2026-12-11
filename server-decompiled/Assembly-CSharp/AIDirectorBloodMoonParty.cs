@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200040C RID: 1036
+// Token: 0x0200040B RID: 1035
 [Preserve]
 public class AIDirectorBloodMoonParty
 {
-	// Token: 0x06001FEB RID: 8171 RVA: 0x000C1C68 File Offset: 0x000BFE68
+	// Token: 0x06001FF5 RID: 8181 RVA: 0x000C1D5C File Offset: 0x000BFF5C
 	public AIDirectorBloodMoonParty(EntityPlayer _initialPlayer, AIDirectorBloodMoonComponent _controller, int _bloodMoonCountUNUSED)
 	{
 		this.spawnWorld = _initialPlayer.world;
@@ -20,7 +20,7 @@ public class AIDirectorBloodMoonParty
 		this.groupIndex = -1;
 	}
 
-	// Token: 0x06001FEC RID: 8172 RVA: 0x000C1CF4 File Offset: 0x000BFEF4
+	// Token: 0x06001FF6 RID: 8182 RVA: 0x000C1DE8 File Offset: 0x000BFFE8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CalcBestDir(Vector3 basePos)
 	{
@@ -71,7 +71,7 @@ public class AIDirectorBloodMoonParty
 		this.spawnDirectionV = Quaternion.AngleAxis((float)num5 * 22.5f, Vector3.up) * Vector3.forward * 40f;
 	}
 
-	// Token: 0x06001FED RID: 8173 RVA: 0x000C1E58 File Offset: 0x000C0058
+	// Token: 0x06001FF7 RID: 8183 RVA: 0x000C1F4C File Offset: 0x000C014C
 	public bool Tick(World _world, double _dt, bool _canSpawn)
 	{
 		if (this.partySpawner.partyLevel < 0)
@@ -137,7 +137,7 @@ public class AIDirectorBloodMoonParty
 		return flag;
 	}
 
-	// Token: 0x06001FEE RID: 8174 RVA: 0x000C2009 File Offset: 0x000C0209
+	// Token: 0x06001FF8 RID: 8184 RVA: 0x000C20FD File Offset: 0x000C02FD
 	public void PlayerLoggedOut(EntityPlayer _player)
 	{
 		this.partySpawner.RemoveMember(_player, false);
@@ -147,7 +147,7 @@ public class AIDirectorBloodMoonParty
 		}
 	}
 
-	// Token: 0x06001FEF RID: 8175 RVA: 0x000C2038 File Offset: 0x000C0238
+	// Token: 0x06001FF9 RID: 8185 RVA: 0x000C212C File Offset: 0x000C032C
 	public void KillPartyZombies()
 	{
 		int count = this.zombies.Count;
@@ -166,8 +166,8 @@ public class AIDirectorBloodMoonParty
 		}
 	}
 
-	// Token: 0x170003AD RID: 941
-	// (get) Token: 0x06001FF0 RID: 8176 RVA: 0x000C20BB File Offset: 0x000C02BB
+	// Token: 0x170003AC RID: 940
+	// (get) Token: 0x06001FFA RID: 8186 RVA: 0x000C21AF File Offset: 0x000C03AF
 	public bool IsEmpty
 	{
 		get
@@ -176,13 +176,13 @@ public class AIDirectorBloodMoonParty
 		}
 	}
 
-	// Token: 0x06001FF1 RID: 8177 RVA: 0x000C20D3 File Offset: 0x000C02D3
+	// Token: 0x06001FFB RID: 8187 RVA: 0x000C21C7 File Offset: 0x000C03C7
 	public bool IsMemberOfParty(int _entityID)
 	{
 		return this.partySpawner.IsMemberOfParty(_entityID);
 	}
 
-	// Token: 0x06001FF2 RID: 8178 RVA: 0x000C20E4 File Offset: 0x000C02E4
+	// Token: 0x06001FFC RID: 8188 RVA: 0x000C21D8 File Offset: 0x000C03D8
 	public bool TryAddPlayer(EntityPlayer _player)
 	{
 		for (int i = 0; i < this.partySpawner.partyMembers.Count; i++)
@@ -196,14 +196,14 @@ public class AIDirectorBloodMoonParty
 		return false;
 	}
 
-	// Token: 0x06001FF3 RID: 8179 RVA: 0x000C2146 File Offset: 0x000C0346
+	// Token: 0x06001FFD RID: 8189 RVA: 0x000C223A File Offset: 0x000C043A
 	public void AddPlayer(EntityPlayer _player)
 	{
 		this.partySpawner.AddMember(_player);
 		_player.bloodMoonParty = this;
 	}
 
-	// Token: 0x06001FF4 RID: 8180 RVA: 0x000C215C File Offset: 0x000C035C
+	// Token: 0x06001FFE RID: 8190 RVA: 0x000C2250 File Offset: 0x000C0450
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitParty()
 	{
@@ -217,7 +217,7 @@ public class AIDirectorBloodMoonParty
 		this.bonusLootSpawnCount = this.partySpawner.bonusLootEvery / 2;
 	}
 
-	// Token: 0x06001FF5 RID: 8181 RVA: 0x000C21F0 File Offset: 0x000C03F0
+	// Token: 0x06001FFF RID: 8191 RVA: 0x000C22E4 File Offset: 0x000C04E4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool SpawnZombie(World _world, EntityPlayer _target, Vector3 _focusPos, Vector3 _radiusV)
 	{
@@ -278,7 +278,7 @@ public class AIDirectorBloodMoonParty
 		return true;
 	}
 
-	// Token: 0x06001FF6 RID: 8182 RVA: 0x000C23D4 File Offset: 0x000C05D4
+	// Token: 0x06002000 RID: 8192 RVA: 0x000C24C8 File Offset: 0x000C06C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool CalcSpawnPos(World _world, Vector3 _focusPos, Vector3 _radiusV, out Vector3 spawnPos)
 	{
@@ -286,7 +286,7 @@ public class AIDirectorBloodMoonParty
 		return _world.GetMobRandomSpawnPosWithWater(_focusPos + _radiusV, 0, 10, 30, false, out spawnPos);
 	}
 
-	// Token: 0x06001FF7 RID: 8183 RVA: 0x000C242C File Offset: 0x000C062C
+	// Token: 0x06002001 RID: 8193 RVA: 0x000C2520 File Offset: 0x000C0720
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityPlayer FindPartyTarget(Vector3 fromPos)
 	{
@@ -308,7 +308,7 @@ public class AIDirectorBloodMoonParty
 		return entityPlayer;
 	}
 
-	// Token: 0x06001FF8 RID: 8184 RVA: 0x000C249C File Offset: 0x000C069C
+	// Token: 0x06002002 RID: 8194 RVA: 0x000C2590 File Offset: 0x000C0790
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool SeekTarget(AIDirectorBloodMoonParty.ManagedZombie mz)
 	{
@@ -371,15 +371,15 @@ public class AIDirectorBloodMoonParty
 		return true;
 	}
 
-	// Token: 0x06001FF9 RID: 8185 RVA: 0x000C2690 File Offset: 0x000C0890
+	// Token: 0x06002003 RID: 8195 RVA: 0x000C2784 File Offset: 0x000C0984
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsPlayerATarget(EntityPlayer player)
 	{
 		return !player.IsDead() && player.IsSpawned() && player.entityId != -1 && !player.IsIgnoredByAI() && player.Progression.Level > 1 && !player.IsBloodMoonDead;
 	}
 
-	// Token: 0x170003AE RID: 942
-	// (get) Token: 0x06001FFA RID: 8186 RVA: 0x000C26D0 File Offset: 0x000C08D0
+	// Token: 0x170003AD RID: 941
+	// (get) Token: 0x06002004 RID: 8196 RVA: 0x000C27C4 File Offset: 0x000C09C4
 	public bool BloodmoonZombiesRemain
 	{
 		get
@@ -388,118 +388,118 @@ public class AIDirectorBloodMoonParty
 		}
 	}
 
-	// Token: 0x040015B0 RID: 5552
+	// Token: 0x040015B3 RID: 5555
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cPartyJoinDistance = 80f;
 
-	// Token: 0x040015B1 RID: 5553
+	// Token: 0x040015B4 RID: 5556
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cPartyJoinDistanceSq = 6400f;
 
-	// Token: 0x040015B2 RID: 5554
+	// Token: 0x040015B5 RID: 5557
 	public const float cSightDist = 100f;
 
-	// Token: 0x040015B3 RID: 5555
-	public const float cSightDistSq = 10000f;
-
-	// Token: 0x040015B4 RID: 5556
-	[PublicizedFrom(EAccessModifier.Private)]
-	public const float cTeleportDist = 150f;
-
-	// Token: 0x040015B5 RID: 5557
-	[PublicizedFrom(EAccessModifier.Private)]
-	public const float cTeleportDistSq = 22500f;
-
 	// Token: 0x040015B6 RID: 5558
-	[PublicizedFrom(EAccessModifier.Private)]
-	public const int cSpawnPreferredArc = 120;
+	public const float cSightDistSq = 10000f;
 
 	// Token: 0x040015B7 RID: 5559
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const float cSpawnAngle = 90f;
+	public const float cTeleportDist = 150f;
 
 	// Token: 0x040015B8 RID: 5560
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const float cSpawnDistance = 40f;
+	public const float cTeleportDistSq = 22500f;
 
 	// Token: 0x040015B9 RID: 5561
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const int cSpawnMinRandDistance = 0;
+	public const int cSpawnPreferredArc = 120;
 
 	// Token: 0x040015BA RID: 5562
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const int cSpawnMaxRandDistance = 10;
+	public const float cSpawnAngle = 90f;
 
 	// Token: 0x040015BB RID: 5563
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const int cSpawnMinPlayerDistance = 30;
+	public const float cSpawnDistance = 40f;
 
 	// Token: 0x040015BC RID: 5564
-	public AIDirectorGameStagePartySpawner partySpawner;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public const int cSpawnMinRandDistance = 0;
 
 	// Token: 0x040015BD RID: 5565
 	[PublicizedFrom(EAccessModifier.Private)]
-	public int lastClassId;
+	public const int cSpawnMaxRandDistance = 10;
 
 	// Token: 0x040015BE RID: 5566
 	[PublicizedFrom(EAccessModifier.Private)]
-	public List<AIDirectorBloodMoonParty.ManagedZombie> zombies = new List<AIDirectorBloodMoonParty.ManagedZombie>();
+	public const int cSpawnMinPlayerDistance = 30;
 
 	// Token: 0x040015BF RID: 5567
-	[PublicizedFrom(EAccessModifier.Private)]
-	public World spawnWorld;
+	public AIDirectorGameStagePartySpawner partySpawner;
 
 	// Token: 0x040015C0 RID: 5568
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Vector3 spawnBasePos;
+	public int lastClassId;
 
 	// Token: 0x040015C1 RID: 5569
 	[PublicizedFrom(EAccessModifier.Private)]
-	public int spawnBaseDir;
+	public List<AIDirectorBloodMoonParty.ManagedZombie> zombies = new List<AIDirectorBloodMoonParty.ManagedZombie>();
 
 	// Token: 0x040015C2 RID: 5570
 	[PublicizedFrom(EAccessModifier.Private)]
-	public int enemyActiveMax;
+	public World spawnWorld;
 
 	// Token: 0x040015C3 RID: 5571
 	[PublicizedFrom(EAccessModifier.Private)]
-	public AIDirectorBloodMoonComponent controller;
+	public Vector3 spawnBasePos;
 
 	// Token: 0x040015C4 RID: 5572
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Vector3 spawnDirectionV;
+	public int spawnBaseDir;
 
 	// Token: 0x040015C5 RID: 5573
 	[PublicizedFrom(EAccessModifier.Private)]
-	public int nextPlayer;
+	public int enemyActiveMax;
 
 	// Token: 0x040015C6 RID: 5574
 	[PublicizedFrom(EAccessModifier.Private)]
-	public int groupIndex;
+	public AIDirectorBloodMoonComponent controller;
 
 	// Token: 0x040015C7 RID: 5575
 	[PublicizedFrom(EAccessModifier.Private)]
+	public Vector3 spawnDirectionV;
+
+	// Token: 0x040015C8 RID: 5576
+	[PublicizedFrom(EAccessModifier.Private)]
+	public int nextPlayer;
+
+	// Token: 0x040015C9 RID: 5577
+	[PublicizedFrom(EAccessModifier.Private)]
+	public int groupIndex;
+
+	// Token: 0x040015CA RID: 5578
+	[PublicizedFrom(EAccessModifier.Private)]
 	public int bonusLootSpawnCount;
 
-	// Token: 0x0200040D RID: 1037
+	// Token: 0x0200040C RID: 1036
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class ManagedZombie
 	{
-		// Token: 0x06001FFB RID: 8187 RVA: 0x000C26E0 File Offset: 0x000C08E0
+		// Token: 0x06002005 RID: 8197 RVA: 0x000C27D4 File Offset: 0x000C09D4
 		public ManagedZombie(EntityEnemy _zombie, EntityPlayer _player)
 		{
 			this.zombie = _zombie;
 			this.player = _player;
 		}
 
-		// Token: 0x040015C8 RID: 5576
+		// Token: 0x040015CB RID: 5579
 		public EntityPlayer player;
 
-		// Token: 0x040015C9 RID: 5577
+		// Token: 0x040015CC RID: 5580
 		public EntityEnemy zombie;
 
-		// Token: 0x040015CA RID: 5578
+		// Token: 0x040015CD RID: 5581
 		public float updateDelay;
 	}
 }

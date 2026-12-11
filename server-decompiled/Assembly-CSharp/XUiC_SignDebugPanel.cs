@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02001049 RID: 4169
+// Token: 0x0200104B RID: 4171
 [Preserve]
 public class XUiC_SignDebugPanel : XUiController
 {
-	// Token: 0x06008339 RID: 33593 RVA: 0x0031F048 File Offset: 0x0031D248
+	// Token: 0x0600835F RID: 33631 RVA: 0x00320970 File Offset: 0x0031EB70
 	public override void Init()
 	{
 		base.Init();
@@ -20,13 +20,13 @@ public class XUiC_SignDebugPanel : XUiController
 		this.lblMaxUVDepth = (XUiV_Label)base.GetChildById("lblMaxUVDepth").GetChildById("value").ViewComponent;
 	}
 
-	// Token: 0x0600833A RID: 33594 RVA: 0x0031F1A8 File Offset: 0x0031D3A8
+	// Token: 0x06008360 RID: 33632 RVA: 0x00320AD0 File Offset: 0x0031ECD0
 	public void Clear()
 	{
 		this.SetAll("-");
 	}
 
-	// Token: 0x0600833B RID: 33595 RVA: 0x0031F1B8 File Offset: 0x0031D3B8
+	// Token: 0x06008361 RID: 33633 RVA: 0x00320AE0 File Offset: 0x0031ECE0
 	public void Populate(in LayerComplexityInfo layerComplexityInfo)
 	{
 		XUiV_Label xuiV_Label = this.lblGroupDepth;
@@ -58,7 +58,7 @@ public class XUiC_SignDebugPanel : XUiController
 		xuiV_Label9.Text = num.ToString();
 	}
 
-	// Token: 0x0600833C RID: 33596 RVA: 0x0031F2A8 File Offset: 0x0031D4A8
+	// Token: 0x06008362 RID: 33634 RVA: 0x00320BD0 File Offset: 0x0031EDD0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetAll(string value)
 	{
@@ -73,39 +73,39 @@ public class XUiC_SignDebugPanel : XUiController
 		this.lblMaxUVDepth.Text = value;
 	}
 
-	// Token: 0x0400615C RID: 24924
+	// Token: 0x04006171 RID: 24945
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label lblGroupDepth;
 
-	// Token: 0x0400615D RID: 24925
+	// Token: 0x04006172 RID: 24946
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label lblComplexity;
 
-	// Token: 0x0400615E RID: 24926
+	// Token: 0x04006173 RID: 24947
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label lblDescCount;
 
-	// Token: 0x0400615F RID: 24927
+	// Token: 0x04006174 RID: 24948
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label lblWarpCount;
 
-	// Token: 0x04006160 RID: 24928
+	// Token: 0x04006175 RID: 24949
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label lblDrawCount;
 
-	// Token: 0x04006161 RID: 24929
+	// Token: 0x04006176 RID: 24950
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label lblBgnCompDepth;
 
-	// Token: 0x04006162 RID: 24930
+	// Token: 0x04006177 RID: 24951
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label lblMaxCompDepth;
 
-	// Token: 0x04006163 RID: 24931
+	// Token: 0x04006178 RID: 24952
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label lblEndCompDepth;
 
-	// Token: 0x04006164 RID: 24932
+	// Token: 0x04006179 RID: 24953
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label lblMaxUVDepth;
 }

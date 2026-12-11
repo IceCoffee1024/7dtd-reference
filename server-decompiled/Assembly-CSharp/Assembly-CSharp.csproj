@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
   <PropertyGroup>
-    <ProjectGuid>{A5BAC4D5-1B96-4E46-9051-E9727E2E9E3C}</ProjectGuid>
+    <ProjectGuid>{7E0F7A15-DD94-4E17-8479-B78C031D2A95}</ProjectGuid>
     <OutputType>Library</OutputType>
     <RootNamespace>Assembly-CSharp</RootNamespace>
     <AssemblyName>Assembly-CSharp</AssemblyName>
@@ -207,6 +207,7 @@
     <Compile Include="BenchmarkObject.cs" />
     <Compile Include="BiDictionary.cs" />
     <Compile Include="BinaryReaderExtensions.cs" />
+    <Compile Include="BindingExpressionCache.cs" />
     <Compile Include="BindingInfo.cs" />
     <Compile Include="BindingInfoNcalc.cs" />
     <Compile Include="BindingItem.cs" />
@@ -604,8 +605,8 @@
     <Compile Include="ConsoleCmdListPlayerIds.cs" />
     <Compile Include="ConsoleCmdListPlayers.cs" />
     <Compile Include="ConsoleCmdListThreads.cs" />
+    <Compile Include="ConsoleCmdLogChunkGenerationDebugInfo.cs" />
     <Compile Include="ConsoleCmdLogEnvironment.cs" />
-    <Compile Include="ConsoleCmdLogFellThroughWorldDebugInfo.cs" />
     <Compile Include="ConsoleCmdLogGameState.cs" />
     <Compile Include="ConsoleCmdLogLevel.cs" />
     <Compile Include="ConsoleCmdLogOwnedEntities.cs" />
@@ -1954,6 +1955,7 @@
     <Compile Include="MinEventActionBuffModifierBase.cs" />
     <Compile Include="MinEventActionCallGameEvent.cs" />
     <Compile Include="MinEventActionCVarLogValue.cs" />
+    <Compile Include="MinEventActionDamage.cs" />
     <Compile Include="MinEventActionExplode.cs" />
     <Compile Include="MinEventActionFadeOutSound.cs" />
     <Compile Include="MinEventActionGetBuffDuration.cs" />
@@ -2535,6 +2537,14 @@
     <Compile Include="Platform\IUtils.cs" />
     <Compile Include="Platform\IVirtualKeyboard.cs" />
     <Compile Include="Platform\KickPlayerDelegate.cs" />
+    <Compile Include="Platform\Kraken\Api.cs" />
+    <Compile Include="Platform\Kraken\Factory.cs" />
+    <Compile Include="Platform\Kraken\LoginTicketProviders\IKrakenLoginTicketProvider.cs" />
+    <Compile Include="Platform\Kraken\LoginTicketProviders\PsnLoginTicketProvider.cs" />
+    <Compile Include="Platform\Kraken\LoginTicketProviders\SteamLoginTicketProvider.cs" />
+    <Compile Include="Platform\Kraken\LoginTicketProviders\XblLoginTicketProvider.cs" />
+    <Compile Include="Platform\Kraken\User.cs" />
+    <Compile Include="Platform\Kraken\UserIdentifierKraken.cs" />
     <Compile Include="Platform\LAN\Factory.cs" />
     <Compile Include="Platform\LAN\LANMasterServerAnnouncer.cs" />
     <Compile Include="Platform\LAN\LANServerCacheControl.cs" />
@@ -3030,6 +3040,7 @@
     <Compile Include="SDCSArchetypesFromXml.cs" />
     <Compile Include="SDCSDataUtils.cs" />
     <Compile Include="SDCSUtils.cs" />
+    <Compile Include="SDCS\SkinToneTable.cs" />
     <Compile Include="SdDirectory.cs" />
     <Compile Include="SdDirectoryInfo.cs" />
     <Compile Include="SdDirectoryInfoExtensions.cs" />
@@ -3091,6 +3102,14 @@
     <Compile Include="Services\Analytics\Events\ServerStartEventData.cs" />
     <Compile Include="Services\Analytics\Events\ToolBeltUsageEventData.cs" />
     <Compile Include="Services\Analytics\EventTypes.cs" />
+    <Compile Include="Services\Analytics\GameLog\BaseEventData.cs" />
+    <Compile Include="Services\Analytics\GameLog\DuplicateServerSessionEventData.cs" />
+    <Compile Include="Services\Analytics\GameLog\HardwareInfoEventData.cs" />
+    <Compile Include="Services\Analytics\GameLog\KrakenAuthEventData.cs" />
+    <Compile Include="Services\Analytics\GameLog\LoggerEventData.cs" />
+    <Compile Include="Services\Analytics\GameLog\PlatformLoginResult.cs" />
+    <Compile Include="Services\Analytics\GameLog\PlatformLoginsEventData.cs" />
+    <Compile Include="Services\Analytics\GameLog\Utils.cs" />
     <Compile Include="Services\Analytics\Helper.cs" />
     <Compile Include="Services\Analytics\TruncateStringSerializerConverter.cs" />
     <Compile Include="Services\ServiceProvider.cs" />
@@ -4538,15 +4557,15 @@
     <Compile Include="XuiXmlBindingAttribute.cs" />
     <Compile Include="XUi_FallThrough.cs" />
     <Compile Include="ZipFileExtensionsSd.cs" />
-    <Compile Include="__JobReflectionRegistrationOutput__1221567004.cs" />
+    <Compile Include="__JobReflectionRegistrationOutput__708691340.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\LogLibrary\LogLibrary.csproj">
-      <Project>{A5BAC4D5-1B96-4E46-9051-E9727E2E9E3D}</Project>
+      <Project>{7E0F7A15-DD94-4E17-8479-B78C031D2A96}</Project>
       <Name>LogLibrary</Name>
     </ProjectReference>
     <ProjectReference Include="..\UnityEngine.CoreModule\UnityEngine.CoreModule.csproj">
-      <Project>{A5BAC4D5-1B96-4E46-9051-E9727E2E9E3E}</Project>
+      <Project>{7E0F7A15-DD94-4E17-8479-B78C031D2A97}</Project>
       <Name>UnityEngine.CoreModule</Name>
     </ProjectReference>
   </ItemGroup>
@@ -4562,6 +4581,9 @@
     </Reference>
     <Reference Include="BhvrAnalytics">
       <HintPath>../../runtime/7DaysToDieServer_Data/Managed/BhvrAnalytics.dll</HintPath>
+    </Reference>
+    <Reference Include="BhvrKraken">
+      <HintPath>../../runtime/7DaysToDieServer_Data/Managed/BhvrKraken.dll</HintPath>
     </Reference>
     <Reference Include="com.rlabrecque.steamworks.net">
       <HintPath>../../runtime/7DaysToDieServer_Data/Managed/com.rlabrecque.steamworks.net.dll</HintPath>

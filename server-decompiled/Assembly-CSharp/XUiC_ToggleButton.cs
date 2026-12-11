@@ -2,30 +2,30 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000EC4 RID: 3780
+// Token: 0x02000EC6 RID: 3782
 [Preserve]
 public class XUiC_ToggleButton : XUiController
 {
 	// Token: 0x140000BD RID: 189
-	// (add) Token: 0x06007531 RID: 30001 RVA: 0x002C5EE8 File Offset: 0x002C40E8
-	// (remove) Token: 0x06007532 RID: 30002 RVA: 0x002C5F20 File Offset: 0x002C4120
+	// (add) Token: 0x06007556 RID: 30038 RVA: 0x002C74B8 File Offset: 0x002C56B8
+	// (remove) Token: 0x06007557 RID: 30039 RVA: 0x002C74F0 File Offset: 0x002C56F0
 	public event XUiEvent_ToggleButtonValueChanged OnValueChanged;
 
-	// Token: 0x17000DEB RID: 3563
-	// (get) Token: 0x06007533 RID: 30003 RVA: 0x002C5F55 File Offset: 0x002C4155
-	// (set) Token: 0x06007534 RID: 30004 RVA: 0x002C5F5D File Offset: 0x002C415D
+	// Token: 0x17000DED RID: 3565
+	// (get) Token: 0x06007558 RID: 30040 RVA: 0x002C7525 File Offset: 0x002C5725
+	// (set) Token: 0x06007559 RID: 30041 RVA: 0x002C752D File Offset: 0x002C572D
 	[XuiXmlAttribute("enabled_font_color", false)]
 	public Color EnabledLabelColor { get; set; }
 
-	// Token: 0x17000DEC RID: 3564
-	// (get) Token: 0x06007535 RID: 30005 RVA: 0x002C5F66 File Offset: 0x002C4166
-	// (set) Token: 0x06007536 RID: 30006 RVA: 0x002C5F6E File Offset: 0x002C416E
+	// Token: 0x17000DEE RID: 3566
+	// (get) Token: 0x0600755A RID: 30042 RVA: 0x002C7536 File Offset: 0x002C5736
+	// (set) Token: 0x0600755B RID: 30043 RVA: 0x002C753E File Offset: 0x002C573E
 	[XuiXmlAttribute("disabled_font_color", false)]
 	public Color DisabledLabelColor { get; set; }
 
-	// Token: 0x17000DED RID: 3565
-	// (get) Token: 0x06007537 RID: 30007 RVA: 0x002C5F77 File Offset: 0x002C4177
-	// (set) Token: 0x06007538 RID: 30008 RVA: 0x002C5F94 File Offset: 0x002C4194
+	// Token: 0x17000DEF RID: 3567
+	// (get) Token: 0x0600755C RID: 30044 RVA: 0x002C7547 File Offset: 0x002C5747
+	// (set) Token: 0x0600755D RID: 30045 RVA: 0x002C7564 File Offset: 0x002C5764
 	public string Label
 	{
 		get
@@ -42,9 +42,9 @@ public class XUiC_ToggleButton : XUiController
 		}
 	}
 
-	// Token: 0x17000DEE RID: 3566
-	// (get) Token: 0x06007539 RID: 30009 RVA: 0x002C5FAA File Offset: 0x002C41AA
-	// (set) Token: 0x0600753A RID: 30010 RVA: 0x002C5FC7 File Offset: 0x002C41C7
+	// Token: 0x17000DF0 RID: 3568
+	// (get) Token: 0x0600755E RID: 30046 RVA: 0x002C757A File Offset: 0x002C577A
+	// (set) Token: 0x0600755F RID: 30047 RVA: 0x002C7597 File Offset: 0x002C5797
 	public string Tooltip
 	{
 		get
@@ -61,9 +61,9 @@ public class XUiC_ToggleButton : XUiController
 		}
 	}
 
-	// Token: 0x17000DEF RID: 3567
-	// (get) Token: 0x0600753B RID: 30011 RVA: 0x002C5FDD File Offset: 0x002C41DD
-	// (set) Token: 0x0600753C RID: 30012 RVA: 0x002C5FE5 File Offset: 0x002C41E5
+	// Token: 0x17000DF1 RID: 3569
+	// (get) Token: 0x06007560 RID: 30048 RVA: 0x002C75AD File Offset: 0x002C57AD
+	// (set) Token: 0x06007561 RID: 30049 RVA: 0x002C75B5 File Offset: 0x002C57B5
 	[XuiXmlAttribute("toggle_value", false)]
 	[XuiXmlBinding("value")]
 	public bool Value
@@ -83,9 +83,9 @@ public class XUiC_ToggleButton : XUiController
 		}
 	}
 
-	// Token: 0x17000DF0 RID: 3568
-	// (get) Token: 0x0600753D RID: 30013 RVA: 0x002C5FFF File Offset: 0x002C41FF
-	// (set) Token: 0x0600753E RID: 30014 RVA: 0x002C6008 File Offset: 0x002C4208
+	// Token: 0x17000DF2 RID: 3570
+	// (get) Token: 0x06007562 RID: 30050 RVA: 0x002C75CF File Offset: 0x002C57CF
+	// (set) Token: 0x06007563 RID: 30051 RVA: 0x002C75D8 File Offset: 0x002C57D8
 	public bool Enabled
 	{
 		get
@@ -111,7 +111,7 @@ public class XUiC_ToggleButton : XUiController
 		}
 	}
 
-	// Token: 0x0600753F RID: 30015 RVA: 0x002C607B File Offset: 0x002C427B
+	// Token: 0x06007564 RID: 30052 RVA: 0x002C764B File Offset: 0x002C584B
 	public override void Init()
 	{
 		base.Init();
@@ -122,7 +122,7 @@ public class XUiC_ToggleButton : XUiController
 		}
 	}
 
-	// Token: 0x06007540 RID: 30016 RVA: 0x002C60B8 File Offset: 0x002C42B8
+	// Token: 0x06007565 RID: 30053 RVA: 0x002C7688 File Offset: 0x002C5888
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Btn_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -140,31 +140,31 @@ public class XUiC_ToggleButton : XUiController
 		onValueChanged(this, this.value);
 	}
 
-	// Token: 0x06007541 RID: 30017 RVA: 0x002926AB File Offset: 0x002908AB
+	// Token: 0x06007566 RID: 30054 RVA: 0x00293A3B File Offset: 0x00291C3B
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
 		base.handleDirtyUpdateDefault();
 	}
 
-	// Token: 0x0400573B RID: 22331
+	// Token: 0x04005750 RID: 22352
 	[XuiBindComponent("btnLabel", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_Label label;
 
-	// Token: 0x0400573C RID: 22332
+	// Token: 0x04005751 RID: 22353
 	[XuiBindComponent("clickable", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_Button button;
 
-	// Token: 0x0400573D RID: 22333
+	// Token: 0x04005752 RID: 22354
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool value;
 
-	// Token: 0x0400573E RID: 22334
+	// Token: 0x04005753 RID: 22355
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isEnabled = true;
 
-	// Token: 0x0400573F RID: 22335
+	// Token: 0x04005754 RID: 22356
 	public string Tag;
 }

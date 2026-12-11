@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x02000987 RID: 2439
+// Token: 0x02000988 RID: 2440
 public class BaseQuestData
 {
-	// Token: 0x06004699 RID: 18073 RVA: 0x001C04AC File Offset: 0x001BE6AC
+	// Token: 0x060046B8 RID: 18104 RVA: 0x001C0E94 File Offset: 0x001BF094
 	public void AddSharedQuester(int _entityID)
 	{
 		if (!this.entityList.Contains(_entityID))
@@ -18,7 +18,7 @@ public class BaseQuestData
 		}
 	}
 
-	// Token: 0x0600469A RID: 18074 RVA: 0x001C04F4 File Offset: 0x001BE6F4
+	// Token: 0x060046B9 RID: 18105 RVA: 0x001C0EDC File Offset: 0x001BF0DC
 	public void RemoveSharedQuester(EntityPlayer _player)
 	{
 		if (this.entityList.Contains(_player.entityId))
@@ -32,53 +32,53 @@ public class BaseQuestData
 		}
 	}
 
-	// Token: 0x0600469B RID: 18075 RVA: 0x001C0540 File Offset: 0x001BE740
+	// Token: 0x060046BA RID: 18106 RVA: 0x001C0F28 File Offset: 0x001BF128
 	public bool ContainsEntity(int _entityID)
 	{
 		return this.entityList.Contains(_entityID);
 	}
 
-	// Token: 0x0600469C RID: 18076 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060046BB RID: 18107 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void SetModifier(string _name)
 	{
 	}
 
-	// Token: 0x0600469D RID: 18077 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060046BC RID: 18108 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void RemoveFromDictionary()
 	{
 	}
 
-	// Token: 0x0600469E RID: 18078 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060046BD RID: 18109 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnCreated()
 	{
 	}
 
-	// Token: 0x0600469F RID: 18079 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060046BE RID: 18110 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnAdd(EntityPlayer player)
 	{
 	}
 
-	// Token: 0x060046A0 RID: 18080 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060046BF RID: 18111 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnRemove(EntityPlayer player)
 	{
 	}
 
-	// Token: 0x060046A1 RID: 18081 RVA: 0x001C054E File Offset: 0x001BE74E
+	// Token: 0x060046C0 RID: 18112 RVA: 0x001C0F36 File Offset: 0x001BF136
 	public void Remove()
 	{
 		this.entityList.Clear();
 		this.OnRemove(null);
 	}
 
-	// Token: 0x0400390B RID: 14603
+	// Token: 0x0400391D RID: 14621
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int questCode;
 
-	// Token: 0x0400390C RID: 14604
+	// Token: 0x0400391E RID: 14622
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public List<int> entityList = new List<int>();
 }

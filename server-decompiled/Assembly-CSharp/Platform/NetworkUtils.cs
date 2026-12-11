@@ -3,16 +3,16 @@ using System.Net;
 
 namespace Platform
 {
-	// Token: 0x02001C2A RID: 7210
+	// Token: 0x02001C3C RID: 7228
 	public static class NetworkUtils
 	{
-		// Token: 0x0600D640 RID: 54848 RVA: 0x004D0046 File Offset: 0x004CE246
+		// Token: 0x0600D6B2 RID: 54962 RVA: 0x004D34C2 File Offset: 0x004D16C2
 		public static uint ToInt(string _addr)
 		{
 			return (uint)IPAddress.HostToNetworkOrder(BitConverter.ToInt32(IPAddress.Parse(_addr).GetAddressBytes(), 0));
 		}
 
-		// Token: 0x0600D641 RID: 54849 RVA: 0x004D0060 File Offset: 0x004CE260
+		// Token: 0x0600D6B3 RID: 54963 RVA: 0x004D34DC File Offset: 0x004D16DC
 		public static string ToAddr(uint _address)
 		{
 			string[] array = new IPAddress((long)((ulong)_address)).ToString().Split('.', StringSplitOptions.None);
@@ -28,7 +28,7 @@ namespace Platform
 			});
 		}
 
-		// Token: 0x0600D642 RID: 54850 RVA: 0x004D00C0 File Offset: 0x004CE2C0
+		// Token: 0x0600D6B4 RID: 54964 RVA: 0x004D353C File Offset: 0x004D173C
 		public static string BuildGameTags(GameServerInfo _game)
 		{
 			string text;
@@ -62,13 +62,13 @@ namespace Platform
 			return text;
 		}
 
-		// Token: 0x0600D643 RID: 54851 RVA: 0x004D01B4 File Offset: 0x004CE3B4
+		// Token: 0x0600D6B5 RID: 54965 RVA: 0x004D3630 File Offset: 0x004D1830
 		public static bool ParseGameTags(string _tags, GameServerInfo _gameInfo)
 		{
 			return _tags.IndexOf(';') < 0 && NetworkUtils.ParseGameTags2(_tags, _gameInfo);
 		}
 
-		// Token: 0x0600D644 RID: 54852 RVA: 0x004D01CC File Offset: 0x004CE3CC
+		// Token: 0x0600D6B6 RID: 54966 RVA: 0x004D3648 File Offset: 0x004D1848
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static bool ParseGameTags2(string _tags, GameServerInfo _gameInfo)
 		{

@@ -5,26 +5,26 @@ using System.Text;
 using LiteNetLib;
 using UnityEngine.Networking;
 
-// Token: 0x02000892 RID: 2194
+// Token: 0x02000893 RID: 2195
 public class NetworkClientLiteNetLib : INetworkClient
 {
-	// Token: 0x06003F41 RID: 16193 RVA: 0x0018F285 File Offset: 0x0018D485
+	// Token: 0x06003F60 RID: 16224 RVA: 0x0018FB50 File Offset: 0x0018DD50
 	public NetworkClientLiteNetLib(IProtocolManagerProtocolInterface _protoManager)
 	{
 		this.protoManager = _protoManager;
 	}
 
-	// Token: 0x06003F42 RID: 16194 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06003F61 RID: 16225 RVA: 0x000027FC File Offset: 0x000009FC
 	public void Update()
 	{
 	}
 
-	// Token: 0x06003F43 RID: 16195 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06003F62 RID: 16226 RVA: 0x000027FC File Offset: 0x000009FC
 	public void LateUpdate()
 	{
 	}
 
-	// Token: 0x06003F44 RID: 16196 RVA: 0x0018F294 File Offset: 0x0018D494
+	// Token: 0x06003F63 RID: 16227 RVA: 0x0018FB60 File Offset: 0x0018DD60
 	public void Connect(GameServerInfo _gsi)
 	{
 		string value = _gsi.GetValue(GameInfoString.IP);
@@ -60,13 +60,13 @@ public class NetworkClientLiteNetLib : INetworkClient
 		eventBasedNetListener.NetworkReceiveEvent += this.authWrapper.OnNetworkReceiveEvent;
 		eventBasedNetListener.NetworkErrorEvent += delegate(IPEndPoint _endpoint, SocketError _code)
 		{
-			Log.Error("NET: LiteNetLib: Network error: {0}", new object[] { _code });
+			Log.Error(string.Format("NET: LiteNetLib: Network error: {0}", _code));
 		};
 		this.client.Start();
 		this.client.Connect(value, value2 + 2, text);
 	}
 
-	// Token: 0x06003F45 RID: 16197 RVA: 0x0018F3FA File Offset: 0x0018D5FA
+	// Token: 0x06003F64 RID: 16228 RVA: 0x0018FCC6 File Offset: 0x0018DEC6
 	public void Disconnect()
 	{
 		this.connected = false;
@@ -79,7 +79,7 @@ public class NetworkClientLiteNetLib : INetworkClient
 		this.authWrapper = null;
 	}
 
-	// Token: 0x06003F46 RID: 16198 RVA: 0x0018F438 File Offset: 0x0018D638
+	// Token: 0x06003F65 RID: 16229 RVA: 0x0018FD04 File Offset: 0x0018DF04
 	public NetworkError SendData(int _channel, ArrayListMP<byte> _data)
 	{
 		if (this.serverPeer == null)
@@ -96,7 +96,7 @@ public class NetworkClientLiteNetLib : INetworkClient
 		return NetworkError.Ok;
 	}
 
-	// Token: 0x06003F47 RID: 16199 RVA: 0x0018F4AC File Offset: 0x0018D6AC
+	// Token: 0x06003F66 RID: 16230 RVA: 0x0018FD78 File Offset: 0x0018DF78
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void NetworkReceiveEvent(NetPeer _peer, NetPacketReader _reader, DeliveryMethod _deliveryMethod)
 	{
@@ -119,7 +119,7 @@ public class NetworkClientLiteNetLib : INetworkClient
 		SingletonMonoBehaviour<ConnectionManager>.Instance.Net_DataReceivedClient((int)array[0], array, availableBytes);
 	}
 
-	// Token: 0x06003F48 RID: 16200 RVA: 0x0018F524 File Offset: 0x0018D724
+	// Token: 0x06003F67 RID: 16231 RVA: 0x0018FDF0 File Offset: 0x0018DFF0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnPeerConnectedEvent(NetPeer _peer)
 	{
@@ -134,7 +134,7 @@ public class NetworkClientLiteNetLib : INetworkClient
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SetConnectionToServer(array);
 	}
 
-	// Token: 0x06003F49 RID: 16201 RVA: 0x0018F578 File Offset: 0x0018D778
+	// Token: 0x06003F68 RID: 16232 RVA: 0x0018FE44 File Offset: 0x0018E044
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDisconnectedFromServer(NetPeer _peer, DisconnectInfo _info)
 	{
@@ -193,7 +193,7 @@ public class NetworkClientLiteNetLib : INetworkClient
 		}, null);
 	}
 
-	// Token: 0x06003F4A RID: 16202 RVA: 0x0018F68E File Offset: 0x0018D88E
+	// Token: 0x06003F69 RID: 16233 RVA: 0x0018FF5A File Offset: 0x0018E15A
 	public void SetLatencySimulation(bool _enable, int _minLatency, int _maxLatency)
 	{
 		if (this.client != null)
@@ -204,7 +204,7 @@ public class NetworkClientLiteNetLib : INetworkClient
 		}
 	}
 
-	// Token: 0x06003F4B RID: 16203 RVA: 0x0018F6BC File Offset: 0x0018D8BC
+	// Token: 0x06003F6A RID: 16234 RVA: 0x0018FF88 File Offset: 0x0018E188
 	public void SetPacketLossSimulation(bool _enable, int _chance)
 	{
 		if (this.client != null)
@@ -214,7 +214,7 @@ public class NetworkClientLiteNetLib : INetworkClient
 		}
 	}
 
-	// Token: 0x06003F4C RID: 16204 RVA: 0x0018F6DE File Offset: 0x0018D8DE
+	// Token: 0x06003F6B RID: 16235 RVA: 0x0018FFAA File Offset: 0x0018E1AA
 	public void EnableStatistics()
 	{
 		if (this.client != null)
@@ -223,7 +223,7 @@ public class NetworkClientLiteNetLib : INetworkClient
 		}
 	}
 
-	// Token: 0x06003F4D RID: 16205 RVA: 0x0018F6F4 File Offset: 0x0018D8F4
+	// Token: 0x06003F6C RID: 16236 RVA: 0x0018FFC0 File Offset: 0x0018E1C0
 	public void DisableStatistics()
 	{
 		if (this.client != null)
@@ -232,7 +232,7 @@ public class NetworkClientLiteNetLib : INetworkClient
 		}
 	}
 
-	// Token: 0x06003F4E RID: 16206 RVA: 0x0018F70A File Offset: 0x0018D90A
+	// Token: 0x06003F6D RID: 16237 RVA: 0x0018FFD6 File Offset: 0x0018E1D6
 	public string PrintNetworkStatistics()
 	{
 		if (this.client != null)
@@ -242,7 +242,7 @@ public class NetworkClientLiteNetLib : INetworkClient
 		return "No client!";
 	}
 
-	// Token: 0x06003F4F RID: 16207 RVA: 0x0018F72A File Offset: 0x0018D92A
+	// Token: 0x06003F6E RID: 16238 RVA: 0x0018FFF6 File Offset: 0x0018E1F6
 	public void ResetNetworkStatistics()
 	{
 		if (this.client != null)
@@ -251,50 +251,50 @@ public class NetworkClientLiteNetLib : INetworkClient
 		}
 	}
 
-	// Token: 0x0400334D RID: 13133
+	// Token: 0x0400335F RID: 13151
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly IProtocolManagerProtocolInterface protoManager;
 
-	// Token: 0x0400334E RID: 13134
+	// Token: 0x04003360 RID: 13152
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool connected;
 
-	// Token: 0x0400334F RID: 13135
+	// Token: 0x04003361 RID: 13153
 	[PublicizedFrom(EAccessModifier.Private)]
 	public NetManager client;
 
-	// Token: 0x04003350 RID: 13136
+	// Token: 0x04003362 RID: 13154
 	[PublicizedFrom(EAccessModifier.Private)]
 	public NetworkClientLiteNetLib.LiteNetLibAuthWrapperClient authWrapper;
 
-	// Token: 0x04003351 RID: 13137
+	// Token: 0x04003363 RID: 13155
 	[PublicizedFrom(EAccessModifier.Private)]
 	public NetPeer serverPeer;
 
-	// Token: 0x02000893 RID: 2195
+	// Token: 0x02000894 RID: 2196
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class LiteNetLibAuthWrapperClient
 	{
-		// Token: 0x06003F50 RID: 16208 RVA: 0x0018F744 File Offset: 0x0018D944
+		// Token: 0x06003F6F RID: 16239 RVA: 0x00190010 File Offset: 0x0018E210
 		public LiteNetLibAuthWrapperClient(NetworkClientLiteNetLib _owner)
 		{
 			this.owner = _owner;
 		}
 
-		// Token: 0x06003F51 RID: 16209 RVA: 0x0018F753 File Offset: 0x0018D953
+		// Token: 0x06003F70 RID: 16240 RVA: 0x0019001F File Offset: 0x0018E21F
 		public void OnPeerConnectedEvent(NetPeer _peer)
 		{
 			Log.Out("NET: LiteNetLib: Connected to server");
 			this.owner.OnPeerConnectedEvent(_peer);
 		}
 
-		// Token: 0x06003F52 RID: 16210 RVA: 0x0018F76B File Offset: 0x0018D96B
+		// Token: 0x06003F71 RID: 16241 RVA: 0x00190037 File Offset: 0x0018E237
 		public void OnPeerDisconnectedEvent(NetPeer _peer, DisconnectInfo _info)
 		{
 			this.owner.OnDisconnectedFromServer(_peer, _info);
 		}
 
-		// Token: 0x06003F53 RID: 16211 RVA: 0x0018F77C File Offset: 0x0018D97C
+		// Token: 0x06003F72 RID: 16242 RVA: 0x00190048 File Offset: 0x0018E248
 		public void OnNetworkReceiveEvent(NetPeer _peer, NetPacketReader _reader, byte _channel, DeliveryMethod _deliveryMethod)
 		{
 			if (_reader.PeekByte() == 202)
@@ -313,7 +313,7 @@ public class NetworkClientLiteNetLib : INetworkClient
 			this.owner.NetworkReceiveEvent(_peer, _reader, _deliveryMethod);
 		}
 
-		// Token: 0x04003352 RID: 13138
+		// Token: 0x04003364 RID: 13156
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly NetworkClientLiteNetLib owner;
 	}

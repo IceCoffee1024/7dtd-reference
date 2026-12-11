@@ -5,32 +5,32 @@ using UnityEngine;
 using UnityEngine.Scripting;
 using WorldGenerationEngineFinal;
 
-// Token: 0x02000E70 RID: 3696
+// Token: 0x02000E72 RID: 3698
 [Preserve]
 public class XUiC_WorldGenerationWindow : XUiController
 {
 	// Token: 0x1400009F RID: 159
-	// (add) Token: 0x06007117 RID: 28951 RVA: 0x002BBDF0 File Offset: 0x002B9FF0
-	// (remove) Token: 0x06007118 RID: 28952 RVA: 0x002BBE28 File Offset: 0x002BA028
+	// (add) Token: 0x0600713C RID: 28988 RVA: 0x002BD3B0 File Offset: 0x002BB5B0
+	// (remove) Token: 0x0600713D RID: 28989 RVA: 0x002BD3E8 File Offset: 0x002BB5E8
 	public event Action OnCountyNameChanged;
 
 	// Token: 0x140000A0 RID: 160
-	// (add) Token: 0x06007119 RID: 28953 RVA: 0x002BBE60 File Offset: 0x002BA060
-	// (remove) Token: 0x0600711A RID: 28954 RVA: 0x002BBE98 File Offset: 0x002BA098
+	// (add) Token: 0x0600713E RID: 28990 RVA: 0x002BD420 File Offset: 0x002BB620
+	// (remove) Token: 0x0600713F RID: 28991 RVA: 0x002BD458 File Offset: 0x002BB658
 	public event Action OnWorldSizeChanged;
 
 	// Token: 0x140000A1 RID: 161
-	// (add) Token: 0x0600711B RID: 28955 RVA: 0x002BBED0 File Offset: 0x002BA0D0
-	// (remove) Token: 0x0600711C RID: 28956 RVA: 0x002BBF08 File Offset: 0x002BA108
+	// (add) Token: 0x06007140 RID: 28992 RVA: 0x002BD490 File Offset: 0x002BB690
+	// (remove) Token: 0x06007141 RID: 28993 RVA: 0x002BD4C8 File Offset: 0x002BB6C8
 	public event Action OnWorldStorageChanged;
 
 	// Token: 0x140000A2 RID: 162
-	// (add) Token: 0x0600711D RID: 28957 RVA: 0x002BBF40 File Offset: 0x002BA140
-	// (remove) Token: 0x0600711E RID: 28958 RVA: 0x002BBF78 File Offset: 0x002BA178
+	// (add) Token: 0x06007142 RID: 28994 RVA: 0x002BD500 File Offset: 0x002BB700
+	// (remove) Token: 0x06007143 RID: 28995 RVA: 0x002BD538 File Offset: 0x002BB738
 	public event Action<UserDataStorageType> OnGameSaveStorageChanged;
 
-	// Token: 0x17000CEA RID: 3306
-	// (get) Token: 0x0600711F RID: 28959 RVA: 0x002BBFAD File Offset: 0x002BA1AD
+	// Token: 0x17000CEC RID: 3308
+	// (get) Token: 0x06007144 RID: 28996 RVA: 0x002BD56D File Offset: 0x002BB76D
 	public XUiC_WorldGenerationWindow.PreviewQuality PreviewQualityLevel
 	{
 		get
@@ -44,9 +44,9 @@ public class XUiC_WorldGenerationWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000CEB RID: 3307
-	// (get) Token: 0x06007120 RID: 28960 RVA: 0x002BBFC0 File Offset: 0x002BA1C0
-	// (set) Token: 0x06007121 RID: 28961 RVA: 0x002BBFD3 File Offset: 0x002BA1D3
+	// Token: 0x17000CED RID: 3309
+	// (get) Token: 0x06007145 RID: 28997 RVA: 0x002BD580 File Offset: 0x002BB780
+	// (set) Token: 0x06007146 RID: 28998 RVA: 0x002BD593 File Offset: 0x002BB793
 	public WorldBuilder.BiomeLayout BiomeLayout
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -69,9 +69,9 @@ public class XUiC_WorldGenerationWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000CEC RID: 3308
-	// (get) Token: 0x06007122 RID: 28962 RVA: 0x002BBFE9 File Offset: 0x002BA1E9
-	// (set) Token: 0x06007123 RID: 28963 RVA: 0x002BBFFF File Offset: 0x002BA1FF
+	// Token: 0x17000CEE RID: 3310
+	// (get) Token: 0x06007147 RID: 28999 RVA: 0x002BD5A9 File Offset: 0x002BB7A9
+	// (set) Token: 0x06007148 RID: 29000 RVA: 0x002BD5BF File Offset: 0x002BB7BF
 	public int PlainsWeight
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -90,9 +90,9 @@ public class XUiC_WorldGenerationWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000CED RID: 3309
-	// (get) Token: 0x06007124 RID: 28964 RVA: 0x002BC016 File Offset: 0x002BA216
-	// (set) Token: 0x06007125 RID: 28965 RVA: 0x002BC02C File Offset: 0x002BA22C
+	// Token: 0x17000CEF RID: 3311
+	// (get) Token: 0x06007149 RID: 29001 RVA: 0x002BD5D6 File Offset: 0x002BB7D6
+	// (set) Token: 0x0600714A RID: 29002 RVA: 0x002BD5EC File Offset: 0x002BB7EC
 	public int HillsWeight
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -111,9 +111,9 @@ public class XUiC_WorldGenerationWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000CEE RID: 3310
-	// (get) Token: 0x06007126 RID: 28966 RVA: 0x002BC043 File Offset: 0x002BA243
-	// (set) Token: 0x06007127 RID: 28967 RVA: 0x002BC059 File Offset: 0x002BA259
+	// Token: 0x17000CF0 RID: 3312
+	// (get) Token: 0x0600714B RID: 29003 RVA: 0x002BD603 File Offset: 0x002BB803
+	// (set) Token: 0x0600714C RID: 29004 RVA: 0x002BD619 File Offset: 0x002BB819
 	public int MountainsWeight
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -132,9 +132,9 @@ public class XUiC_WorldGenerationWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000CEF RID: 3311
-	// (get) Token: 0x06007128 RID: 28968 RVA: 0x002BC070 File Offset: 0x002BA270
-	// (set) Token: 0x06007129 RID: 28969 RVA: 0x002BC083 File Offset: 0x002BA283
+	// Token: 0x17000CF1 RID: 3313
+	// (get) Token: 0x0600714D RID: 29005 RVA: 0x002BD630 File Offset: 0x002BB830
+	// (set) Token: 0x0600714E RID: 29006 RVA: 0x002BD643 File Offset: 0x002BB843
 	public WorldBuilder.GenerationSelections Rivers
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -157,9 +157,9 @@ public class XUiC_WorldGenerationWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000CF0 RID: 3312
-	// (get) Token: 0x0600712A RID: 28970 RVA: 0x002BC099 File Offset: 0x002BA299
-	// (set) Token: 0x0600712B RID: 28971 RVA: 0x002BC0AC File Offset: 0x002BA2AC
+	// Token: 0x17000CF2 RID: 3314
+	// (get) Token: 0x0600714F RID: 29007 RVA: 0x002BD659 File Offset: 0x002BB859
+	// (set) Token: 0x06007150 RID: 29008 RVA: 0x002BD66C File Offset: 0x002BB86C
 	public WorldBuilder.GenerationSelections Craters
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -182,9 +182,9 @@ public class XUiC_WorldGenerationWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000CF1 RID: 3313
-	// (get) Token: 0x0600712C RID: 28972 RVA: 0x002BC0C2 File Offset: 0x002BA2C2
-	// (set) Token: 0x0600712D RID: 28973 RVA: 0x002BC0D5 File Offset: 0x002BA2D5
+	// Token: 0x17000CF3 RID: 3315
+	// (get) Token: 0x06007151 RID: 29009 RVA: 0x002BD682 File Offset: 0x002BB882
+	// (set) Token: 0x06007152 RID: 29010 RVA: 0x002BD695 File Offset: 0x002BB895
 	public WorldBuilder.GenerationSelections Canyons
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -207,9 +207,9 @@ public class XUiC_WorldGenerationWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000CF2 RID: 3314
-	// (get) Token: 0x0600712E RID: 28974 RVA: 0x002BC0EB File Offset: 0x002BA2EB
-	// (set) Token: 0x0600712F RID: 28975 RVA: 0x002BC0FE File Offset: 0x002BA2FE
+	// Token: 0x17000CF4 RID: 3316
+	// (get) Token: 0x06007153 RID: 29011 RVA: 0x002BD6AB File Offset: 0x002BB8AB
+	// (set) Token: 0x06007154 RID: 29012 RVA: 0x002BD6BE File Offset: 0x002BB8BE
 	public WorldBuilder.GenerationSelections Lakes
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -232,9 +232,9 @@ public class XUiC_WorldGenerationWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000CF3 RID: 3315
-	// (get) Token: 0x06007130 RID: 28976 RVA: 0x002BC114 File Offset: 0x002BA314
-	// (set) Token: 0x06007131 RID: 28977 RVA: 0x002BC127 File Offset: 0x002BA327
+	// Token: 0x17000CF5 RID: 3317
+	// (get) Token: 0x06007155 RID: 29013 RVA: 0x002BD6D4 File Offset: 0x002BB8D4
+	// (set) Token: 0x06007156 RID: 29014 RVA: 0x002BD6E7 File Offset: 0x002BB8E7
 	public WorldBuilder.GenerationSelections Rural
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -257,9 +257,9 @@ public class XUiC_WorldGenerationWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000CF4 RID: 3316
-	// (get) Token: 0x06007132 RID: 28978 RVA: 0x002BC13D File Offset: 0x002BA33D
-	// (set) Token: 0x06007133 RID: 28979 RVA: 0x002BC150 File Offset: 0x002BA350
+	// Token: 0x17000CF6 RID: 3318
+	// (get) Token: 0x06007157 RID: 29015 RVA: 0x002BD6FD File Offset: 0x002BB8FD
+	// (set) Token: 0x06007158 RID: 29016 RVA: 0x002BD710 File Offset: 0x002BB910
 	public WorldBuilder.GenerationSelections Town
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -282,9 +282,9 @@ public class XUiC_WorldGenerationWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000CF5 RID: 3317
-	// (get) Token: 0x06007134 RID: 28980 RVA: 0x002BC166 File Offset: 0x002BA366
-	// (set) Token: 0x06007135 RID: 28981 RVA: 0x002BC179 File Offset: 0x002BA379
+	// Token: 0x17000CF7 RID: 3319
+	// (get) Token: 0x06007159 RID: 29017 RVA: 0x002BD726 File Offset: 0x002BB926
+	// (set) Token: 0x0600715A RID: 29018 RVA: 0x002BD739 File Offset: 0x002BB939
 	public WorldBuilder.GenerationSelections City
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -307,9 +307,9 @@ public class XUiC_WorldGenerationWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000CF6 RID: 3318
-	// (get) Token: 0x06007136 RID: 28982 RVA: 0x002BC18F File Offset: 0x002BA38F
-	// (set) Token: 0x06007137 RID: 28983 RVA: 0x002BC1A2 File Offset: 0x002BA3A2
+	// Token: 0x17000CF8 RID: 3320
+	// (get) Token: 0x0600715B RID: 29019 RVA: 0x002BD74F File Offset: 0x002BB94F
+	// (set) Token: 0x0600715C RID: 29020 RVA: 0x002BD762 File Offset: 0x002BB962
 	public WorldBuilder.GenerationSelections Towns
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -332,9 +332,9 @@ public class XUiC_WorldGenerationWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000CF7 RID: 3319
-	// (get) Token: 0x06007138 RID: 28984 RVA: 0x002BC1B8 File Offset: 0x002BA3B8
-	// (set) Token: 0x06007139 RID: 28985 RVA: 0x002BC1CB File Offset: 0x002BA3CB
+	// Token: 0x17000CF9 RID: 3321
+	// (get) Token: 0x0600715D RID: 29021 RVA: 0x002BD778 File Offset: 0x002BB978
+	// (set) Token: 0x0600715E RID: 29022 RVA: 0x002BD78B File Offset: 0x002BB98B
 	public WorldBuilder.GenerationSelections Wilderness
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -357,8 +357,8 @@ public class XUiC_WorldGenerationWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000CF8 RID: 3320
-	// (get) Token: 0x0600713A RID: 28986 RVA: 0x002BC1E1 File Offset: 0x002BA3E1
+	// Token: 0x17000CFA RID: 3322
+	// (get) Token: 0x0600715F RID: 29023 RVA: 0x002BD7A1 File Offset: 0x002BB9A1
 	public bool HasSufficientSpace
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -368,8 +368,8 @@ public class XUiC_WorldGenerationWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000CF9 RID: 3321
-	// (get) Token: 0x0600713B RID: 28987 RVA: 0x002BC1FD File Offset: 0x002BA3FD
+	// Token: 0x17000CFB RID: 3323
+	// (get) Token: 0x06007160 RID: 29024 RVA: 0x002BD7BD File Offset: 0x002BB9BD
 	public bool IsAdvancedUi
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -379,18 +379,18 @@ public class XUiC_WorldGenerationWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000CFA RID: 3322
-	// (get) Token: 0x0600713C RID: 28988 RVA: 0x002BC214 File Offset: 0x002BA414
-	// (set) Token: 0x0600713D RID: 28989 RVA: 0x002BC21C File Offset: 0x002BA41C
+	// Token: 0x17000CFC RID: 3324
+	// (get) Token: 0x06007161 RID: 29025 RVA: 0x002BD7D4 File Offset: 0x002BB9D4
+	// (set) Token: 0x06007162 RID: 29026 RVA: 0x002BD7DC File Offset: 0x002BB9DC
 	public int WorldSize
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x17000CFB RID: 3323
-	// (get) Token: 0x0600713E RID: 28990 RVA: 0x002BC225 File Offset: 0x002BA425
-	// (set) Token: 0x0600713F RID: 28991 RVA: 0x002BC22D File Offset: 0x002BA42D
+	// Token: 0x17000CFD RID: 3325
+	// (get) Token: 0x06007163 RID: 29027 RVA: 0x002BD7E5 File Offset: 0x002BB9E5
+	// (set) Token: 0x06007164 RID: 29028 RVA: 0x002BD7ED File Offset: 0x002BB9ED
 	[XuiXmlBinding("countynamevalid")]
 	public bool ValidCountyName
 	{
@@ -406,9 +406,9 @@ public class XUiC_WorldGenerationWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000CFC RID: 3324
-	// (get) Token: 0x06007140 RID: 28992 RVA: 0x002BC23D File Offset: 0x002BA43D
-	// (set) Token: 0x06007141 RID: 28993 RVA: 0x002BC24E File Offset: 0x002BA44E
+	// Token: 0x17000CFE RID: 3326
+	// (get) Token: 0x06007165 RID: 29029 RVA: 0x002BD7FD File Offset: 0x002BB9FD
+	// (set) Token: 0x06007166 RID: 29030 RVA: 0x002BD80E File Offset: 0x002BBA0E
 	[XuiXmlBinding("countyname")]
 	public string CountyName
 	{
@@ -424,9 +424,9 @@ public class XUiC_WorldGenerationWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000CFD RID: 3325
-	// (get) Token: 0x06007142 RID: 28994 RVA: 0x002BC25E File Offset: 0x002BA45E
-	// (set) Token: 0x06007143 RID: 28995 RVA: 0x002BC26F File Offset: 0x002BA46F
+	// Token: 0x17000CFF RID: 3327
+	// (get) Token: 0x06007167 RID: 29031 RVA: 0x002BD81E File Offset: 0x002BBA1E
+	// (set) Token: 0x06007168 RID: 29032 RVA: 0x002BD82F File Offset: 0x002BBA2F
 	[XuiXmlBinding("statustext")]
 	public string StatusText
 	{
@@ -441,8 +441,8 @@ public class XUiC_WorldGenerationWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000CFE RID: 3326
-	// (get) Token: 0x06007144 RID: 28996 RVA: 0x002BC27F File Offset: 0x002BA47F
+	// Token: 0x17000D00 RID: 3328
+	// (get) Token: 0x06007169 RID: 29033 RVA: 0x002BD83F File Offset: 0x002BBA3F
 	[XuiXmlBinding("showbar")]
 	public bool HasDataManagementBar
 	{
@@ -453,8 +453,8 @@ public class XUiC_WorldGenerationWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000CFF RID: 3327
-	// (get) Token: 0x06007145 RID: 28997 RVA: 0x002BC290 File Offset: 0x002BA490
+	// Token: 0x17000D01 RID: 3329
+	// (get) Token: 0x0600716A RID: 29034 RVA: 0x002BD850 File Offset: 0x002BBA50
 	[XuiXmlBinding("canstartnewgame")]
 	public bool CanStartNewGame
 	{
@@ -473,7 +473,7 @@ public class XUiC_WorldGenerationWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007146 RID: 28998 RVA: 0x0029A7DA File Offset: 0x002989DA
+	// Token: 0x0600716B RID: 29035 RVA: 0x0029BC4A File Offset: 0x00299E4A
 	[XuiXmlBinding("isroamingoptional")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bindingIsRoamingOptional()
@@ -481,18 +481,18 @@ public class XUiC_WorldGenerationWindow : XUiController
 		return PlatformManager.MultiPlatform.UserDataRoaming.IsRoamingOptional;
 	}
 
-	// Token: 0x17000D00 RID: 3328
-	// (get) Token: 0x06007147 RID: 28999 RVA: 0x002BC2D4 File Offset: 0x002BA4D4
-	// (set) Token: 0x06007148 RID: 29000 RVA: 0x002BC2DC File Offset: 0x002BA4DC
+	// Token: 0x17000D02 RID: 3330
+	// (get) Token: 0x0600716C RID: 29036 RVA: 0x002BD894 File Offset: 0x002BBA94
+	// (set) Token: 0x0600716D RID: 29037 RVA: 0x002BD89C File Offset: 0x002BBA9C
 	public WorldBuilder WorldBuilder
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x17000D01 RID: 3329
-	// (get) Token: 0x06007149 RID: 29001 RVA: 0x002BC2E5 File Offset: 0x002BA4E5
-	// (set) Token: 0x0600714A RID: 29002 RVA: 0x002BC2ED File Offset: 0x002BA4ED
+	// Token: 0x17000D03 RID: 3331
+	// (get) Token: 0x0600716E RID: 29038 RVA: 0x002BD8A5 File Offset: 0x002BBAA5
+	// (set) Token: 0x0600716F RID: 29039 RVA: 0x002BD8AD File Offset: 0x002BBAAD
 	[XuiXmlBinding("isgenerating")]
 	public bool IsGenerating
 	{
@@ -509,9 +509,9 @@ public class XUiC_WorldGenerationWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000D02 RID: 3330
-	// (get) Token: 0x0600714B RID: 29003 RVA: 0x002BC2FD File Offset: 0x002BA4FD
-	// (set) Token: 0x0600714C RID: 29004 RVA: 0x002BC305 File Offset: 0x002BA505
+	// Token: 0x17000D04 RID: 3332
+	// (get) Token: 0x06007170 RID: 29040 RVA: 0x002BD8BD File Offset: 0x002BBABD
+	// (set) Token: 0x06007171 RID: 29041 RVA: 0x002BD8C5 File Offset: 0x002BBAC5
 	[XuiXmlBinding("iscancelling")]
 	public bool IsCancelling
 	{
@@ -526,8 +526,8 @@ public class XUiC_WorldGenerationWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000D03 RID: 3331
-	// (get) Token: 0x0600714D RID: 29005 RVA: 0x002BC318 File Offset: 0x002BA518
+	// Token: 0x17000D05 RID: 3333
+	// (get) Token: 0x06007172 RID: 29042 RVA: 0x002BD8D8 File Offset: 0x002BBAD8
 	public static bool WorldBuilderIsGenerating
 	{
 		get
@@ -538,7 +538,7 @@ public class XUiC_WorldGenerationWindow : XUiController
 		}
 	}
 
-	// Token: 0x0600714E RID: 29006 RVA: 0x002BC348 File Offset: 0x002BA548
+	// Token: 0x06007173 RID: 29043 RVA: 0x002BD908 File Offset: 0x002BBB08
 	public static void CancelGeneration()
 	{
 		XUiC_WorldGenerationWindow instance = XUiC_WorldGenerationWindow.Instance;
@@ -550,7 +550,7 @@ public class XUiC_WorldGenerationWindow : XUiController
 		}
 	}
 
-	// Token: 0x0600714F RID: 29007 RVA: 0x002BC37C File Offset: 0x002BA57C
+	// Token: 0x06007174 RID: 29044 RVA: 0x002BD93C File Offset: 0x002BBB3C
 	[XuiBindEvent("OnPress", "btnNewGame")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void NewGameButton_OnPressed(XUiController _sender, int _mouseButton)
@@ -558,7 +558,7 @@ public class XUiC_WorldGenerationWindow : XUiController
 		this.xui.StartCoroutine(this.saveAndNewGameCo());
 	}
 
-	// Token: 0x06007150 RID: 29008 RVA: 0x002BC390 File Offset: 0x002BA590
+	// Token: 0x06007175 RID: 29045 RVA: 0x002BD950 File Offset: 0x002BBB50
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator saveAndNewGameCo()
 	{
@@ -588,7 +588,7 @@ public class XUiC_WorldGenerationWindow : XUiController
 		yield break;
 	}
 
-	// Token: 0x06007151 RID: 29009 RVA: 0x002BC3A0 File Offset: 0x002BA5A0
+	// Token: 0x06007176 RID: 29046 RVA: 0x002BD960 File Offset: 0x002BBB60
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void checkProfile(string _windowToOpen)
 	{
@@ -604,7 +604,7 @@ public class XUiC_WorldGenerationWindow : XUiController
 		this.xui.playerUI.windowManager.Open(_windowToOpen, true);
 	}
 
-	// Token: 0x06007152 RID: 29010 RVA: 0x002BC420 File Offset: 0x002BA620
+	// Token: 0x06007177 RID: 29047 RVA: 0x002BD9E0 File Offset: 0x002BBBE0
 	public override void OnOpen()
 	{
 		XUiC_WorldGenerationWindow.Instance = this;
@@ -681,7 +681,7 @@ public class XUiC_WorldGenerationWindow : XUiController
 		this.updateBarValues();
 	}
 
-	// Token: 0x06007153 RID: 29011 RVA: 0x002BC680 File Offset: 0x002BA880
+	// Token: 0x06007178 RID: 29048 RVA: 0x002BDC40 File Offset: 0x002BBE40
 	[XuiBindEvent("OnValueChanged", "cbxPreviewQuality")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Quality_OnValueChanged(XUiController _sender, XUiC_WorldGenerationWindow.PreviewQuality _oldValue, XUiC_WorldGenerationWindow.PreviewQuality _newValue)
@@ -704,7 +704,7 @@ public class XUiC_WorldGenerationWindow : XUiController
 		this.prefabPreviewManagerInstance.ForceUpdate();
 	}
 
-	// Token: 0x06007154 RID: 29012 RVA: 0x002BC6FB File Offset: 0x002BA8FB
+	// Token: 0x06007179 RID: 29049 RVA: 0x002BDCBB File Offset: 0x002BBEBB
 	[XuiBindEvent("ValueChanged", "biomeBoxes")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BiomeWeight_OnValueChanged()
@@ -712,7 +712,7 @@ public class XUiC_WorldGenerationWindow : XUiController
 		this.updateBiomePercentages();
 	}
 
-	// Token: 0x06007155 RID: 29013 RVA: 0x002BC703 File Offset: 0x002BA903
+	// Token: 0x0600717A RID: 29050 RVA: 0x002BDCC3 File Offset: 0x002BBEC3
 	[XuiBindEvent("OnValueChanged", "cbxPlainsWeight")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PlainsWeight_OnValueChanged(XUiController _sender, long _oldValue, long _newValue)
@@ -720,7 +720,7 @@ public class XUiC_WorldGenerationWindow : XUiController
 		this.updateTerrainPercentages(false);
 	}
 
-	// Token: 0x06007156 RID: 29014 RVA: 0x002BC703 File Offset: 0x002BA903
+	// Token: 0x0600717B RID: 29051 RVA: 0x002BDCC3 File Offset: 0x002BBEC3
 	[XuiBindEvent("OnValueChanged", "cbxHillsWeight")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HillsWeight_OnValueChanged(XUiController _sender, long _oldValue, long _newValue)
@@ -728,7 +728,7 @@ public class XUiC_WorldGenerationWindow : XUiController
 		this.updateTerrainPercentages(false);
 	}
 
-	// Token: 0x06007157 RID: 29015 RVA: 0x002BC70C File Offset: 0x002BA90C
+	// Token: 0x0600717C RID: 29052 RVA: 0x002BDCCC File Offset: 0x002BBECC
 	[XuiBindEvent("OnValueChanged", "cbxMountainsWeight")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void MountainsWeight_OnValueChanged(XUiController _sender, long _oldValue, long _newValue)
@@ -736,7 +736,7 @@ public class XUiC_WorldGenerationWindow : XUiController
 		this.updateTerrainPercentages(true);
 	}
 
-	// Token: 0x06007158 RID: 29016 RVA: 0x002BC718 File Offset: 0x002BA918
+	// Token: 0x0600717D RID: 29053 RVA: 0x002BDCD8 File Offset: 0x002BBED8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateTerrainPercentages(bool _isMountainsChanged = false)
 	{
@@ -782,7 +782,7 @@ public class XUiC_WorldGenerationWindow : XUiController
 		this.cbxMountainsWeight.IsDirty = true;
 	}
 
-	// Token: 0x06007159 RID: 29017 RVA: 0x002BC860 File Offset: 0x002BAA60
+	// Token: 0x0600717E RID: 29054 RVA: 0x002BDE20 File Offset: 0x002BC020
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateBiomePercentages()
 	{
@@ -829,7 +829,7 @@ public class XUiC_WorldGenerationWindow : XUiController
 		}
 	}
 
-	// Token: 0x0600715A RID: 29018 RVA: 0x002BC991 File Offset: 0x002BAB91
+	// Token: 0x0600717F RID: 29055 RVA: 0x002BDF51 File Offset: 0x002BC151
 	[XuiBindEvent("OnValueChanged", "cbxWorldSize")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void WorldSizeComboBox_OnValueChanged(XUiController _sender, int _oldValue, int _newValue)
@@ -844,7 +844,7 @@ public class XUiC_WorldGenerationWindow : XUiController
 		onWorldSizeChanged();
 	}
 
-	// Token: 0x0600715B RID: 29019 RVA: 0x002BC9B0 File Offset: 0x002BABB0
+	// Token: 0x06007180 RID: 29056 RVA: 0x002BDF70 File Offset: 0x002BC170
 	[XuiBindEvent("OnChangeHandler", "txtSeedInput")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SeedInput_OnChangeHandler(XUiController _sender, string _text, bool _changeFromCode)
@@ -852,7 +852,7 @@ public class XUiC_WorldGenerationWindow : XUiController
 		this.RefreshCountyName();
 	}
 
-	// Token: 0x0600715C RID: 29020 RVA: 0x002BC9B8 File Offset: 0x002BABB8
+	// Token: 0x06007181 RID: 29057 RVA: 0x002BDF78 File Offset: 0x002BC178
 	[XuiBindEvent("OnValueChanged", "cbxGameSaveStorage")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void GameSaveStorage_OnValueChanged(XUiController _sender, UserDataStorageType _oldValue, UserDataStorageType _newValue)
@@ -868,7 +868,7 @@ public class XUiC_WorldGenerationWindow : XUiController
 		onGameSaveStorageChanged(_newValue);
 	}
 
-	// Token: 0x0600715D RID: 29021 RVA: 0x002BC9E7 File Offset: 0x002BABE7
+	// Token: 0x06007182 RID: 29058 RVA: 0x002BDFA7 File Offset: 0x002BC1A7
 	[XuiBindEvent("OnValueChanged", "cbxWorldSaveStorage")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void WorldSaveStorage_OnValueChanged(XUiController _sender, UserDataStorageType _oldValue, UserDataStorageType _newValue)
@@ -889,20 +889,20 @@ public class XUiC_WorldGenerationWindow : XUiController
 		onWorldStorageChanged();
 	}
 
-	// Token: 0x0600715E RID: 29022 RVA: 0x002BCA22 File Offset: 0x002BAC22
+	// Token: 0x06007183 RID: 29059 RVA: 0x002BDFE2 File Offset: 0x002BC1E2
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SaveDataLimit_OnChanged()
 	{
 		this.validateDataLimit();
 	}
 
-	// Token: 0x0600715F RID: 29023 RVA: 0x002BCA2A File Offset: 0x002BAC2A
+	// Token: 0x06007184 RID: 29060 RVA: 0x002BDFEA File Offset: 0x002BC1EA
 	public void SetGameSaveStorageValue(UserDataStorageType _newValue)
 	{
 		this.cbxGameSaveStorage.Value = _newValue;
 	}
 
-	// Token: 0x06007160 RID: 29024 RVA: 0x002BCA38 File Offset: 0x002BAC38
+	// Token: 0x06007185 RID: 29061 RVA: 0x002BDFF8 File Offset: 0x002BC1F8
 	public void RefreshCountyName()
 	{
 		this.CountyName = WorldBuilder.GetGeneratedWorldName(this.txtSeedInput.Text, this.WorldSize);
@@ -915,7 +915,7 @@ public class XUiC_WorldGenerationWindow : XUiController
 		onCountyNameChanged();
 	}
 
-	// Token: 0x06007161 RID: 29025 RVA: 0x002BCA6C File Offset: 0x002BAC6C
+	// Token: 0x06007186 RID: 29062 RVA: 0x002BE02C File Offset: 0x002BC22C
 	public void ValidateNewRwg()
 	{
 		string text = this.CountyName;
@@ -924,7 +924,7 @@ public class XUiC_WorldGenerationWindow : XUiController
 		this.validateDataLimit();
 	}
 
-	// Token: 0x06007162 RID: 29026 RVA: 0x002BCABC File Offset: 0x002BACBC
+	// Token: 0x06007187 RID: 29063 RVA: 0x002BE07C File Offset: 0x002BC27C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void validateDataLimit()
 	{
@@ -936,7 +936,7 @@ public class XUiC_WorldGenerationWindow : XUiController
 		this.cbxSaveDataLimit.TextColor = (flag ? Color.white : Color.red);
 	}
 
-	// Token: 0x06007163 RID: 29027 RVA: 0x002BCB0F File Offset: 0x002BAD0F
+	// Token: 0x06007188 RID: 29064 RVA: 0x002BE0CF File Offset: 0x002BC2CF
 	[XuiBindEvent("OnPress", "btnManage")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnManage_OnPressed(XUiController _sender, int _mouseButton)
@@ -944,14 +944,14 @@ public class XUiC_WorldGenerationWindow : XUiController
 		XUiC_DataManagement.OpenDataManagementWindow(this, new Action(this.OnDataManagementWindowClosed));
 	}
 
-	// Token: 0x06007164 RID: 29028 RVA: 0x002BCB23 File Offset: 0x002BAD23
+	// Token: 0x06007189 RID: 29065 RVA: 0x002BE0E3 File Offset: 0x002BC2E3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDataManagementWindowClosed()
 	{
 		this.updateBarValues();
 	}
 
-	// Token: 0x06007165 RID: 29029 RVA: 0x002BCB2C File Offset: 0x002BAD2C
+	// Token: 0x0600718A RID: 29066 RVA: 0x002BE0EC File Offset: 0x002BC2EC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateBarValues()
 	{
@@ -971,7 +971,7 @@ public class XUiC_WorldGenerationWindow : XUiController
 		base.RefreshBindings();
 	}
 
-	// Token: 0x06007166 RID: 29030 RVA: 0x002BCBB8 File Offset: 0x002BADB8
+	// Token: 0x0600718B RID: 29067 RVA: 0x002BE178 File Offset: 0x002BC378
 	[XuiBindEvent("OnPress", "btnGenerate")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void GenerateButton_OnPressed(XUiController _sender, int _mouseButton)
@@ -997,7 +997,7 @@ public class XUiC_WorldGenerationWindow : XUiController
 		ThreadManager.StartCoroutine(this.GenerateCo(null, null));
 	}
 
-	// Token: 0x06007167 RID: 29031 RVA: 0x002BCC12 File Offset: 0x002BAE12
+	// Token: 0x0600718C RID: 29068 RVA: 0x002BE1D2 File Offset: 0x002BC3D2
 	public IEnumerator GenerateCo(Action<string> _onSuccess = null, Action _onFailure = null)
 	{
 		this.IsGenerating = true;
@@ -1086,7 +1086,7 @@ public class XUiC_WorldGenerationWindow : XUiController
 		yield break;
 	}
 
-	// Token: 0x06007168 RID: 29032 RVA: 0x002BCC2F File Offset: 0x002BAE2F
+	// Token: 0x0600718D RID: 29069 RVA: 0x002BE1EF File Offset: 0x002BC3EF
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void destroyBuilder()
 	{
@@ -1098,7 +1098,7 @@ public class XUiC_WorldGenerationWindow : XUiController
 		this.WorldBuilder = null;
 	}
 
-	// Token: 0x06007169 RID: 29033 RVA: 0x002BCC4C File Offset: 0x002BAE4C
+	// Token: 0x0600718E RID: 29070 RVA: 0x002BE20C File Offset: 0x002BC40C
 	public void StartClose()
 	{
 		if (this.IsGenerating)
@@ -1113,7 +1113,7 @@ public class XUiC_WorldGenerationWindow : XUiController
 		this.xui.StartCoroutine(this.startCloseCo());
 	}
 
-	// Token: 0x0600716A RID: 29034 RVA: 0x002BCC9D File Offset: 0x002BAE9D
+	// Token: 0x0600718F RID: 29071 RVA: 0x002BE25D File Offset: 0x002BC45D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator startCloseCo()
 	{
@@ -1146,7 +1146,7 @@ public class XUiC_WorldGenerationWindow : XUiController
 		yield break;
 	}
 
-	// Token: 0x0600716B RID: 29035 RVA: 0x002BCCAC File Offset: 0x002BAEAC
+	// Token: 0x06007190 RID: 29072 RVA: 0x002BE26C File Offset: 0x002BC46C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void close()
 	{
@@ -1154,7 +1154,7 @@ public class XUiC_WorldGenerationWindow : XUiController
 		this.xui.playerUI.windowManager.Open(this.lastWindowID, true);
 	}
 
-	// Token: 0x0600716C RID: 29036 RVA: 0x002BCCE8 File Offset: 0x002BAEE8
+	// Token: 0x06007191 RID: 29073 RVA: 0x002BE2A8 File Offset: 0x002BC4A8
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -1165,7 +1165,7 @@ public class XUiC_WorldGenerationWindow : XUiController
 		SaveDataLimitUIHelper.OnValueChanged = (Action)Delegate.Remove(SaveDataLimitUIHelper.OnValueChanged, new Action(this.SaveDataLimit_OnChanged));
 	}
 
-	// Token: 0x0600716D RID: 29037 RVA: 0x002BCD38 File Offset: 0x002BAF38
+	// Token: 0x06007192 RID: 29074 RVA: 0x002BE2F8 File Offset: 0x002BC4F8
 	public void CleanupPreviewManager()
 	{
 		if (this.prefabPreviewManagerInstance == null)
@@ -1176,7 +1176,7 @@ public class XUiC_WorldGenerationWindow : XUiController
 		this.prefabPreviewManagerInstance = null;
 	}
 
-	// Token: 0x0600716E RID: 29038 RVA: 0x002BCD58 File Offset: 0x002BAF58
+	// Token: 0x06007193 RID: 29075 RVA: 0x002BE318 File Offset: 0x002BC518
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -1195,7 +1195,7 @@ public class XUiC_WorldGenerationWindow : XUiController
 		}
 	}
 
-	// Token: 0x0600716F RID: 29039 RVA: 0x002BCDD8 File Offset: 0x002BAFD8
+	// Token: 0x06007194 RID: 29076 RVA: 0x002BE398 File Offset: 0x002BC598
 	public static void Open(XUi _xui, string _previousWindowId)
 	{
 		XUiC_WorldGenerationWindow childByType = _xui.GetChildByType<XUiC_WorldGenerationWindowGroup>().GetChildByType<XUiC_WorldGenerationWindow>();
@@ -1203,224 +1203,224 @@ public class XUiC_WorldGenerationWindow : XUiController
 		_xui.playerUI.windowManager.Open(childByType.windowGroup, true);
 	}
 
-	// Token: 0x06007170 RID: 29040 RVA: 0x002BCE10 File Offset: 0x002BB010
+	// Token: 0x06007195 RID: 29077 RVA: 0x002BE3D0 File Offset: 0x002BC5D0
 	public static bool IsWindowOpen(XUi _xui)
 	{
 		XUiC_WorldGenerationWindow childByType = _xui.GetChildByType<XUiC_WorldGenerationWindowGroup>().GetChildByType<XUiC_WorldGenerationWindow>();
 		return _xui.playerUI.windowManager.IsWindowOpen(childByType.windowGroup);
 	}
 
-	// Token: 0x040055A3 RID: 21923
+	// Token: 0x040055B8 RID: 21944
 	public static XUiC_WorldGenerationWindow Instance;
 
-	// Token: 0x040055A4 RID: 21924
+	// Token: 0x040055B9 RID: 21945
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string lastWindowID = string.Empty;
 
-	// Token: 0x040055A9 RID: 21929
+	// Token: 0x040055BE RID: 21950
 	[XuiBindComponent(false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_WorldGenerationPreview previewWindow;
 
-	// Token: 0x040055AA RID: 21930
+	// Token: 0x040055BF RID: 21951
 	[XuiBindComponent("progress", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiView progressView;
 
-	// Token: 0x040055AB RID: 21931
+	// Token: 0x040055C0 RID: 21952
 	[XuiBindComponent("seedInput", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_TextInput txtSeedInput;
 
-	// Token: 0x040055AC RID: 21932
+	// Token: 0x040055C1 RID: 21953
 	[XuiBindComponent("generate", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnGenerate;
 
-	// Token: 0x040055AD RID: 21933
+	// Token: 0x040055C2 RID: 21954
 	[XuiBindComponent("btnNewGame", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnNewGame;
 
-	// Token: 0x040055AE RID: 21934
+	// Token: 0x040055C3 RID: 21955
 	[XuiBindComponent("WorldSize", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxList<int> cbxWorldSize;
 
-	// Token: 0x040055AF RID: 21935
+	// Token: 0x040055C4 RID: 21956
 	[XuiBindComponent("SaveDataLimitComboBox", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxEnum<SaveDataLimitType> cbxSaveDataLimit;
 
-	// Token: 0x040055B0 RID: 21936
+	// Token: 0x040055C5 RID: 21957
 	[XuiBindComponent("PreviewQuality", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxEnum<XUiC_WorldGenerationWindow.PreviewQuality> cbxPreviewQuality;
 
-	// Token: 0x040055B1 RID: 21937
+	// Token: 0x040055C6 RID: 21958
 	[XuiBindComponent("BiomeLayout", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxEnum<WorldBuilder.BiomeLayout> cbxBiomeLayout;
 
-	// Token: 0x040055B2 RID: 21938
+	// Token: 0x040055C7 RID: 21959
 	[XuiBindComponent(false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_WorldGenerationWindow.XUiC_RwgBiome[] biomeBoxes;
 
-	// Token: 0x040055B3 RID: 21939
+	// Token: 0x040055C8 RID: 21960
 	[XuiBindComponent("PlainsWeight", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxInt cbxPlainsWeight;
 
-	// Token: 0x040055B4 RID: 21940
+	// Token: 0x040055C9 RID: 21961
 	[XuiBindComponent("HillsWeight", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxInt cbxHillsWeight;
 
-	// Token: 0x040055B5 RID: 21941
+	// Token: 0x040055CA RID: 21962
 	[XuiBindComponent("MountainsWeight", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxInt cbxMountainsWeight;
 
-	// Token: 0x040055B6 RID: 21942
+	// Token: 0x040055CB RID: 21963
 	[XuiBindComponent("Rivers", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxEnum<WorldBuilder.GenerationSelections> cbxRivers;
 
-	// Token: 0x040055B7 RID: 21943
+	// Token: 0x040055CC RID: 21964
 	[XuiBindComponent("Craters", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxEnum<WorldBuilder.GenerationSelections> cbxCraters;
 
-	// Token: 0x040055B8 RID: 21944
+	// Token: 0x040055CD RID: 21965
 	[XuiBindComponent("Cracks", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxEnum<WorldBuilder.GenerationSelections> cbxCanyons;
 
-	// Token: 0x040055B9 RID: 21945
+	// Token: 0x040055CE RID: 21966
 	[XuiBindComponent("Lakes", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxEnum<WorldBuilder.GenerationSelections> cbxLakes;
 
-	// Token: 0x040055BA RID: 21946
+	// Token: 0x040055CF RID: 21967
 	[XuiBindComponent("Rural", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxEnum<WorldBuilder.GenerationSelections> cbxRural;
 
-	// Token: 0x040055BB RID: 21947
+	// Token: 0x040055D0 RID: 21968
 	[XuiBindComponent("Town", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxEnum<WorldBuilder.GenerationSelections> cbxTown;
 
-	// Token: 0x040055BC RID: 21948
+	// Token: 0x040055D1 RID: 21969
 	[XuiBindComponent("City", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxEnum<WorldBuilder.GenerationSelections> cbxCity;
 
-	// Token: 0x040055BD RID: 21949
+	// Token: 0x040055D2 RID: 21970
 	[XuiBindComponent("Towns", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxEnum<WorldBuilder.GenerationSelections> cbxTowns;
 
-	// Token: 0x040055BE RID: 21950
+	// Token: 0x040055D3 RID: 21971
 	[XuiBindComponent("Wilderness", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxEnum<WorldBuilder.GenerationSelections> cbxWilderness;
 
-	// Token: 0x040055BF RID: 21951
+	// Token: 0x040055D4 RID: 21972
 	[XuiBindComponent("btnDataManagement", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnManage;
 
-	// Token: 0x040055C0 RID: 21952
+	// Token: 0x040055D5 RID: 21973
 	[XuiBindComponent("data_bar_controller", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_DataManagementBar dataManagementBar;
 
-	// Token: 0x040055C1 RID: 21953
+	// Token: 0x040055D6 RID: 21974
 	[XuiBindComponent("GameSaveStorageComboBox", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxEnum<UserDataStorageType> cbxGameSaveStorage;
 
-	// Token: 0x040055C2 RID: 21954
+	// Token: 0x040055D7 RID: 21975
 	[XuiBindComponent("WorldSaveStorage", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxEnum<UserDataStorageType> cbxWorldSaveStorage;
 
-	// Token: 0x040055C3 RID: 21955
+	// Token: 0x040055D8 RID: 21976
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PrefabPreviewManager prefabPreviewManagerInstance;
 
-	// Token: 0x040055C4 RID: 21956
+	// Token: 0x040055D9 RID: 21977
 	[PublicizedFrom(EAccessModifier.Private)]
 	public long pendingBytes;
 
-	// Token: 0x040055C5 RID: 21957
+	// Token: 0x040055DA RID: 21978
 	[PublicizedFrom(EAccessModifier.Private)]
 	public long totalAvailableBytes;
 
-	// Token: 0x040055C7 RID: 21959
+	// Token: 0x040055DC RID: 21980
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool validCountyName;
 
-	// Token: 0x040055C8 RID: 21960
+	// Token: 0x040055DD RID: 21981
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string countyName;
 
-	// Token: 0x040055C9 RID: 21961
+	// Token: 0x040055DE RID: 21982
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string statusText;
 
-	// Token: 0x040055CA RID: 21962
+	// Token: 0x040055DF RID: 21983
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float oldFogDensity;
 
-	// Token: 0x040055CC RID: 21964
+	// Token: 0x040055E1 RID: 21985
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isClosing;
 
-	// Token: 0x040055CD RID: 21965
+	// Token: 0x040055E2 RID: 21986
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly string[] biomeToUiName = new string[] { "xuiPineForest", "xuiBurntForest", "xuiDesert", "xuiSnow", "xuiWasteland" };
 
-	// Token: 0x040055CE RID: 21966
+	// Token: 0x040055E3 RID: 21987
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isGenerating;
 
-	// Token: 0x040055CF RID: 21967
+	// Token: 0x040055E4 RID: 21988
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isCancelling;
 
-	// Token: 0x02000E71 RID: 3697
+	// Token: 0x02000E73 RID: 3699
 	public enum PreviewQuality
 	{
-		// Token: 0x040055D1 RID: 21969
+		// Token: 0x040055E6 RID: 21990
 		NoPreview,
-		// Token: 0x040055D2 RID: 21970
+		// Token: 0x040055E7 RID: 21991
 		Lowest,
-		// Token: 0x040055D3 RID: 21971
+		// Token: 0x040055E8 RID: 21992
 		Low,
-		// Token: 0x040055D4 RID: 21972
+		// Token: 0x040055E9 RID: 21993
 		Default,
-		// Token: 0x040055D5 RID: 21973
+		// Token: 0x040055EA RID: 21994
 		High,
-		// Token: 0x040055D6 RID: 21974
+		// Token: 0x040055EB RID: 21995
 		Highest
 	}
 
-	// Token: 0x02000E72 RID: 3698
+	// Token: 0x02000E74 RID: 3700
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class XUiC_RwgBiome : XUiController
 	{
 		// Token: 0x140000A3 RID: 163
-		// (add) Token: 0x06007173 RID: 29043 RVA: 0x002BCE88 File Offset: 0x002BB088
-		// (remove) Token: 0x06007174 RID: 29044 RVA: 0x002BCEC0 File Offset: 0x002BB0C0
+		// (add) Token: 0x06007198 RID: 29080 RVA: 0x002BE448 File Offset: 0x002BC648
+		// (remove) Token: 0x06007199 RID: 29081 RVA: 0x002BE480 File Offset: 0x002BC680
 		public event Action ValueChanged;
 
-		// Token: 0x17000D04 RID: 3332
-		// (get) Token: 0x06007175 RID: 29045 RVA: 0x002BCEF5 File Offset: 0x002BB0F5
-		// (set) Token: 0x06007176 RID: 29046 RVA: 0x002BCEFD File Offset: 0x002BB0FD
+		// Token: 0x17000D06 RID: 3334
+		// (get) Token: 0x0600719A RID: 29082 RVA: 0x002BE4B5 File Offset: 0x002BC6B5
+		// (set) Token: 0x0600719B RID: 29083 RVA: 0x002BE4BD File Offset: 0x002BC6BD
 		public int BiomeIdx
 		{
 			get
@@ -1435,8 +1435,8 @@ public class XUiC_WorldGenerationWindow : XUiController
 			}
 		}
 
-		// Token: 0x17000D05 RID: 3333
-		// (get) Token: 0x06007177 RID: 29047 RVA: 0x002BCF37 File Offset: 0x002BB137
+		// Token: 0x17000D07 RID: 3335
+		// (get) Token: 0x0600719C RID: 29084 RVA: 0x002BE4F7 File Offset: 0x002BC6F7
 		[XuiXmlBinding("biomename")]
 		public string BiomeName
 		{
@@ -1451,8 +1451,8 @@ public class XUiC_WorldGenerationWindow : XUiController
 			}
 		}
 
-		// Token: 0x17000D06 RID: 3334
-		// (get) Token: 0x06007178 RID: 29048 RVA: 0x002BCF5C File Offset: 0x002BB15C
+		// Token: 0x17000D08 RID: 3336
+		// (get) Token: 0x0600719D RID: 29085 RVA: 0x002BE51C File Offset: 0x002BC71C
 		[XuiXmlBinding("biomecolor")]
 		public Color BiomeColor
 		{
@@ -1467,8 +1467,8 @@ public class XUiC_WorldGenerationWindow : XUiController
 			}
 		}
 
-		// Token: 0x17000D07 RID: 3335
-		// (get) Token: 0x06007179 RID: 29049 RVA: 0x002BCFAA File Offset: 0x002BB1AA
+		// Token: 0x17000D09 RID: 3337
+		// (get) Token: 0x0600719E RID: 29086 RVA: 0x002BE56A File Offset: 0x002BC76A
 		public int Value
 		{
 			get
@@ -1477,7 +1477,7 @@ public class XUiC_WorldGenerationWindow : XUiController
 			}
 		}
 
-		// Token: 0x0600717A RID: 29050 RVA: 0x002BCFB8 File Offset: 0x002BB1B8
+		// Token: 0x0600719F RID: 29087 RVA: 0x002BE578 File Offset: 0x002BC778
 		[XuiBindEvent("OnValueChanged", "combo")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void comboValueChanged(XUiController _sender, long _oldValue, long _newValue)
@@ -1490,25 +1490,25 @@ public class XUiC_WorldGenerationWindow : XUiController
 			valueChanged();
 		}
 
-		// Token: 0x0600717B RID: 29051 RVA: 0x002926AB File Offset: 0x002908AB
+		// Token: 0x060071A0 RID: 29088 RVA: 0x00293A3B File Offset: 0x00291C3B
 		public override void Update(float _dt)
 		{
 			base.Update(_dt);
 			base.handleDirtyUpdateDefault();
 		}
 
-		// Token: 0x0600717C RID: 29052 RVA: 0x002BCFCA File Offset: 0x002BB1CA
+		// Token: 0x060071A1 RID: 29089 RVA: 0x002BE58A File Offset: 0x002BC78A
 		public void SetLabel(string _text)
 		{
 			this.combo.ValueTextOverride = _text;
 		}
 
-		// Token: 0x040055D7 RID: 21975
+		// Token: 0x040055EC RID: 21996
 		[XuiBindComponent(true)]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly XUiC_ComboBoxInt combo;
 
-		// Token: 0x040055D9 RID: 21977
+		// Token: 0x040055EE RID: 21998
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int biomeIdx;
 	}

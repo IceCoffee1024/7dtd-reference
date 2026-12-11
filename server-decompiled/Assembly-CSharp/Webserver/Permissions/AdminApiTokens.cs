@@ -4,11 +4,11 @@ using System.Xml;
 
 namespace Webserver.Permissions
 {
-	// Token: 0x02001B5B RID: 7003
+	// Token: 0x02001B6D RID: 7021
 	public class AdminApiTokens : AdminSectionAbs
 	{
-		// Token: 0x17001A7A RID: 6778
-		// (get) Token: 0x0600D226 RID: 53798 RVA: 0x004C235F File Offset: 0x004C055F
+		// Token: 0x17001A90 RID: 6800
+		// (get) Token: 0x0600D296 RID: 53910 RVA: 0x004C5707 File Offset: 0x004C3907
 		public static AdminApiTokens Instance
 		{
 			get
@@ -17,19 +17,19 @@ namespace Webserver.Permissions
 			}
 		}
 
-		// Token: 0x0600D227 RID: 53799 RVA: 0x004C2370 File Offset: 0x004C0570
+		// Token: 0x0600D297 RID: 53911 RVA: 0x004C5718 File Offset: 0x004C3918
 		public AdminApiTokens(AdminTools _parent)
 			: base(_parent, "apitokens")
 		{
 		}
 
-		// Token: 0x0600D228 RID: 53800 RVA: 0x004C2389 File Offset: 0x004C0589
+		// Token: 0x0600D298 RID: 53912 RVA: 0x004C5731 File Offset: 0x004C3931
 		public override void Clear()
 		{
 			this.tokens.Clear();
 		}
 
-		// Token: 0x0600D229 RID: 53801 RVA: 0x004C2398 File Offset: 0x004C0598
+		// Token: 0x0600D299 RID: 53913 RVA: 0x004C5740 File Offset: 0x004C3940
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void ParseElement(XmlElement _childElement)
 		{
@@ -40,7 +40,7 @@ namespace Webserver.Permissions
 			}
 		}
 
-		// Token: 0x0600D22A RID: 53802 RVA: 0x004C23C4 File Offset: 0x004C05C4
+		// Token: 0x0600D29A RID: 53914 RVA: 0x004C576C File Offset: 0x004C396C
 		public override void Save(XmlElement _root)
 		{
 			XmlElement xmlElement = _root.AddXmlElement(this.SectionTypeName);
@@ -55,7 +55,7 @@ namespace Webserver.Permissions
 			}
 		}
 
-		// Token: 0x0600D22B RID: 53803 RVA: 0x004C2440 File Offset: 0x004C0640
+		// Token: 0x0600D29B RID: 53915 RVA: 0x004C57E8 File Offset: 0x004C39E8
 		public void AddToken(string _name, string _secret, int _permissionLevel)
 		{
 			AdminTools parent = this.Parent;
@@ -67,7 +67,7 @@ namespace Webserver.Permissions
 			}
 		}
 
-		// Token: 0x0600D22C RID: 53804 RVA: 0x004C249C File Offset: 0x004C069C
+		// Token: 0x0600D29C RID: 53916 RVA: 0x004C5844 File Offset: 0x004C3A44
 		public bool RemoveToken(string _name)
 		{
 			AdminTools parent = this.Parent;
@@ -84,7 +84,7 @@ namespace Webserver.Permissions
 			return flag3;
 		}
 
-		// Token: 0x0600D22D RID: 53805 RVA: 0x004C24F4 File Offset: 0x004C06F4
+		// Token: 0x0600D29D RID: 53917 RVA: 0x004C589C File Offset: 0x004C3A9C
 		public Dictionary<string, AdminApiTokens.ApiToken> GetTokens()
 		{
 			AdminTools parent = this.Parent;
@@ -96,7 +96,7 @@ namespace Webserver.Permissions
 			return dictionary;
 		}
 
-		// Token: 0x0600D22E RID: 53806 RVA: 0x004C2538 File Offset: 0x004C0738
+		// Token: 0x0600D29E RID: 53918 RVA: 0x004C58E0 File Offset: 0x004C3AE0
 		public int GetPermissionLevel(string _name, string _secret)
 		{
 			AdminTools parent = this.Parent;
@@ -120,7 +120,7 @@ namespace Webserver.Permissions
 			return num;
 		}
 
-		// Token: 0x0600D22F RID: 53807 RVA: 0x004C25B0 File Offset: 0x004C07B0
+		// Token: 0x0600D29F RID: 53919 RVA: 0x004C5958 File Offset: 0x004C3B58
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool IsCommandlineToken(string _name, string _secret)
 		{
@@ -133,26 +133,26 @@ namespace Webserver.Permissions
 			return !string.IsNullOrEmpty(this.commandlineTokenName) && !string.IsNullOrEmpty(this.commandlineTokenSecret) && _name == this.commandlineTokenName && _secret == this.commandlineTokenSecret;
 		}
 
-		// Token: 0x04009F84 RID: 40836
+		// Token: 0x04009FEF RID: 40943
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Dictionary<string, AdminApiTokens.ApiToken> tokens = new CaseInsensitiveStringDictionary<AdminApiTokens.ApiToken>();
 
-		// Token: 0x04009F85 RID: 40837
+		// Token: 0x04009FF0 RID: 40944
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool commandlineChecked;
 
-		// Token: 0x04009F86 RID: 40838
+		// Token: 0x04009FF1 RID: 40945
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string commandlineTokenName;
 
-		// Token: 0x04009F87 RID: 40839
+		// Token: 0x04009FF2 RID: 40946
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string commandlineTokenSecret;
 
-		// Token: 0x02001B5C RID: 7004
+		// Token: 0x02001B6E RID: 7022
 		public readonly struct ApiToken
 		{
-			// Token: 0x0600D230 RID: 53808 RVA: 0x004C2624 File Offset: 0x004C0824
+			// Token: 0x0600D2A0 RID: 53920 RVA: 0x004C59CC File Offset: 0x004C3BCC
 			public ApiToken(string _name, string _secret, int _permissionLevel)
 			{
 				this.Name = _name;
@@ -160,14 +160,14 @@ namespace Webserver.Permissions
 				this.PermissionLevel = _permissionLevel;
 			}
 
-			// Token: 0x0600D231 RID: 53809 RVA: 0x004C263C File Offset: 0x004C083C
+			// Token: 0x0600D2A1 RID: 53921 RVA: 0x004C59E4 File Offset: 0x004C3BE4
 			public void ToXml(XmlElement _parent)
 			{
 				_parent.AddXmlElement("token").SetAttrib("name", this.Name).SetAttrib("secret", this.Secret)
 					.SetAttrib("permission_level", this.PermissionLevel.ToString());
 			}
 
-			// Token: 0x0600D232 RID: 53810 RVA: 0x004C2690 File Offset: 0x004C0890
+			// Token: 0x0600D2A2 RID: 53922 RVA: 0x004C5A38 File Offset: 0x004C3C38
 			public static bool TryParse(XmlElement _element, out AdminApiTokens.ApiToken _result)
 			{
 				_result = default(AdminApiTokens.ApiToken);
@@ -199,13 +199,13 @@ namespace Webserver.Permissions
 				return true;
 			}
 
-			// Token: 0x04009F88 RID: 40840
+			// Token: 0x04009FF3 RID: 40947
 			public readonly string Name;
 
-			// Token: 0x04009F89 RID: 40841
+			// Token: 0x04009FF4 RID: 40948
 			public readonly string Secret;
 
-			// Token: 0x04009F8A RID: 40842
+			// Token: 0x04009FF5 RID: 40949
 			public readonly int PermissionLevel;
 		}
 	}

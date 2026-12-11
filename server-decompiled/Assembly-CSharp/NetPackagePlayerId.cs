@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000831 RID: 2097
+// Token: 0x02000832 RID: 2098
 [Preserve]
 public class NetPackagePlayerId : NetPackage
 {
-	// Token: 0x1700068A RID: 1674
-	// (get) Token: 0x06003D30 RID: 15664 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x17000689 RID: 1673
+	// (get) Token: 0x06003D4F RID: 15695 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -15,7 +15,7 @@ public class NetPackagePlayerId : NetPackage
 		}
 	}
 
-	// Token: 0x06003D31 RID: 15665 RVA: 0x001866EA File Offset: 0x001848EA
+	// Token: 0x06003D50 RID: 15696 RVA: 0x00186F96 File Offset: 0x00185196
 	public NetPackagePlayerId Setup(int _id, int _teamNumber, PlayerDataFile _playerDataFile, int _chunkViewDim)
 	{
 		this.id = _id;
@@ -25,7 +25,7 @@ public class NetPackagePlayerId : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003D32 RID: 15666 RVA: 0x0018670A File Offset: 0x0018490A
+	// Token: 0x06003D51 RID: 15697 RVA: 0x00186FB6 File Offset: 0x001851B6
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.id = _reader.ReadInt32();
@@ -35,7 +35,7 @@ public class NetPackagePlayerId : NetPackage
 		this.chunkViewDim = _reader.ReadInt32();
 	}
 
-	// Token: 0x06003D33 RID: 15667 RVA: 0x00186748 File Offset: 0x00184948
+	// Token: 0x06003D52 RID: 15698 RVA: 0x00186FF4 File Offset: 0x001851F4
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -45,25 +45,25 @@ public class NetPackagePlayerId : NetPackage
 		_writer.Write(this.chunkViewDim);
 	}
 
-	// Token: 0x06003D34 RID: 15668 RVA: 0x00186783 File Offset: 0x00184983
+	// Token: 0x06003D53 RID: 15699 RVA: 0x0018702F File Offset: 0x0018522F
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		_callbacks.PlayerId(this.id, this.teamNumber, this.playerDataFile, this.chunkViewDim);
 	}
 
-	// Token: 0x040031C3 RID: 12739
+	// Token: 0x040031D5 RID: 12757
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int id;
 
-	// Token: 0x040031C4 RID: 12740
+	// Token: 0x040031D6 RID: 12758
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int teamNumber;
 
-	// Token: 0x040031C5 RID: 12741
+	// Token: 0x040031D7 RID: 12759
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PlayerDataFile playerDataFile;
 
-	// Token: 0x040031C6 RID: 12742
+	// Token: 0x040031D8 RID: 12760
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int chunkViewDim;
 }

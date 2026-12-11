@@ -3,18 +3,18 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000457 RID: 1111
+// Token: 0x02000456 RID: 1110
 [Preserve]
 public class EAISetAsTargetIfHurt : EAITarget
 {
-	// Token: 0x060021BE RID: 8638 RVA: 0x000CC5B7 File Offset: 0x000CA7B7
+	// Token: 0x060021C8 RID: 8648 RVA: 0x000CC693 File Offset: 0x000CA893
 	public override void Init(EntityAlive _theEntity)
 	{
 		base.Init(_theEntity, 0f, false);
 		this.MutexBits = 1;
 	}
 
-	// Token: 0x060021BF RID: 8639 RVA: 0x000CC5D0 File Offset: 0x000CA7D0
+	// Token: 0x060021C9 RID: 8649 RVA: 0x000CC6AC File Offset: 0x000CA8AC
 	public override void SetData(Dictionary<string, string> data)
 	{
 		base.SetData(data);
@@ -32,7 +32,7 @@ public class EAISetAsTargetIfHurt : EAITarget
 		}
 	}
 
-	// Token: 0x060021C0 RID: 8640 RVA: 0x000CC63C File Offset: 0x000CA83C
+	// Token: 0x060021CA RID: 8650 RVA: 0x000CC718 File Offset: 0x000CA918
 	public override bool CanExecute()
 	{
 		EntityAlive revengeTarget = this.theEntity.GetRevengeTarget();
@@ -85,7 +85,7 @@ public class EAISetAsTargetIfHurt : EAITarget
 		return false;
 	}
 
-	// Token: 0x060021C1 RID: 8641 RVA: 0x000CC820 File Offset: 0x000CAA20
+	// Token: 0x060021CB RID: 8651 RVA: 0x000CC8FC File Offset: 0x000CAAFC
 	public override void Start()
 	{
 		this.theEntity.SetAttackTarget(this.theEntity.GetRevengeTarget(), 400);
@@ -95,7 +95,7 @@ public class EAISetAsTargetIfHurt : EAITarget
 		base.Start();
 	}
 
-	// Token: 0x060021C2 RID: 8642 RVA: 0x000CC877 File Offset: 0x000CAA77
+	// Token: 0x060021CC RID: 8652 RVA: 0x000CC953 File Offset: 0x000CAB53
 	public override void Update()
 	{
 		if (this.viewAngleRestoreCounter > 0)
@@ -108,20 +108,20 @@ public class EAISetAsTargetIfHurt : EAITarget
 		}
 	}
 
-	// Token: 0x060021C3 RID: 8643 RVA: 0x000CC89E File Offset: 0x000CAA9E
+	// Token: 0x060021CD RID: 8653 RVA: 0x000CC97A File Offset: 0x000CAB7A
 	public override bool Continue()
 	{
 		return (!(this.theEntity.GetRevengeTarget() != null) || !(this.theEntity.GetAttackTarget() != this.theEntity.GetRevengeTarget())) && base.Continue();
 	}
 
-	// Token: 0x060021C4 RID: 8644 RVA: 0x000CC8D8 File Offset: 0x000CAAD8
+	// Token: 0x060021CE RID: 8654 RVA: 0x000CC9B4 File Offset: 0x000CABB4
 	public override void Reset()
 	{
 		base.Reset();
 		this.restoreViewAngle();
 	}
 
-	// Token: 0x060021C5 RID: 8645 RVA: 0x000CC8E6 File Offset: 0x000CAAE6
+	// Token: 0x060021CF RID: 8655 RVA: 0x000CC9C2 File Offset: 0x000CABC2
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void restoreViewAngle()
 	{
@@ -133,23 +133,23 @@ public class EAISetAsTargetIfHurt : EAITarget
 		}
 	}
 
-	// Token: 0x0400175D RID: 5981
+	// Token: 0x04001760 RID: 5984
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<EAISetAsTargetIfHurt.TargetClass> targetClasses;
 
-	// Token: 0x0400175E RID: 5982
+	// Token: 0x04001761 RID: 5985
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float viewAngleSave;
 
-	// Token: 0x0400175F RID: 5983
+	// Token: 0x04001762 RID: 5986
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int viewAngleRestoreCounter;
 
-	// Token: 0x02000458 RID: 1112
+	// Token: 0x02000457 RID: 1111
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct TargetClass
 	{
-		// Token: 0x04001760 RID: 5984
+		// Token: 0x04001763 RID: 5987
 		public Type type;
 	}
 }

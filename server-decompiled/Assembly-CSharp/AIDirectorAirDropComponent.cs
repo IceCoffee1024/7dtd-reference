@@ -4,17 +4,17 @@ using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000408 RID: 1032
+// Token: 0x02000407 RID: 1031
 [Preserve]
 public class AIDirectorAirDropComponent : AIDirectorComponent
 {
-	// Token: 0x06001FC6 RID: 8134 RVA: 0x000C0AD5 File Offset: 0x000BECD5
+	// Token: 0x06001FD0 RID: 8144 RVA: 0x000C0BC9 File Offset: 0x000BEDC9
 	public override void Connect()
 	{
 		base.Connect();
 	}
 
-	// Token: 0x06001FC7 RID: 8135 RVA: 0x000C0AE0 File Offset: 0x000BECE0
+	// Token: 0x06001FD1 RID: 8145 RVA: 0x000C0BD4 File Offset: 0x000BEDD4
 	public override void InitNewGame()
 	{
 		base.InitNewGame();
@@ -24,7 +24,7 @@ public class AIDirectorAirDropComponent : AIDirectorComponent
 		this.supplyCrates.Clear();
 	}
 
-	// Token: 0x06001FC8 RID: 8136 RVA: 0x000C0B30 File Offset: 0x000BED30
+	// Token: 0x06001FD2 RID: 8146 RVA: 0x000C0C24 File Offset: 0x000BEE24
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ulong packDropFrequency()
 	{
@@ -37,7 +37,7 @@ public class AIDirectorAirDropComponent : AIDirectorComponent
 		}.Value;
 	}
 
-	// Token: 0x06001FC9 RID: 8137 RVA: 0x000C0B80 File Offset: 0x000BED80
+	// Token: 0x06001FD3 RID: 8147 RVA: 0x000C0C74 File Offset: 0x000BEE74
 	public override void Tick(double _dt)
 	{
 		base.Tick(_dt);
@@ -74,7 +74,7 @@ public class AIDirectorAirDropComponent : AIDirectorComponent
 		}
 	}
 
-	// Token: 0x06001FCA RID: 8138 RVA: 0x000C0C50 File Offset: 0x000BEE50
+	// Token: 0x06001FD4 RID: 8148 RVA: 0x000C0D44 File Offset: 0x000BEF44
 	public override void Read(PooledBinaryReader _stream, int _version)
 	{
 		base.Read(_stream, _version);
@@ -112,7 +112,7 @@ public class AIDirectorAirDropComponent : AIDirectorComponent
 		this.RefreshCrates(-1);
 	}
 
-	// Token: 0x06001FCB RID: 8139 RVA: 0x000C0D20 File Offset: 0x000BEF20
+	// Token: 0x06001FD5 RID: 8149 RVA: 0x000C0E14 File Offset: 0x000BF014
 	public override void Write(PooledBinaryWriter _stream)
 	{
 		base.Write(_stream);
@@ -132,7 +132,7 @@ public class AIDirectorAirDropComponent : AIDirectorComponent
 		}
 	}
 
-	// Token: 0x06001FCC RID: 8140 RVA: 0x000C0E08 File Offset: 0x000BF008
+	// Token: 0x06001FD6 RID: 8150 RVA: 0x000C0EFC File Offset: 0x000BF0FC
 	public bool SpawnAirDrop()
 	{
 		bool flag = false;
@@ -161,7 +161,7 @@ public class AIDirectorAirDropComponent : AIDirectorComponent
 		return flag;
 	}
 
-	// Token: 0x06001FCD RID: 8141 RVA: 0x000C0EAC File Offset: 0x000BF0AC
+	// Token: 0x06001FD7 RID: 8151 RVA: 0x000C0FA0 File Offset: 0x000BF1A0
 	public void RemoveSupplyCrate(int entityId)
 	{
 		int num = -1;
@@ -182,7 +182,7 @@ public class AIDirectorAirDropComponent : AIDirectorComponent
 		Log.Warning(string.Format("{0} AIDirectorAirDropComponent: Attempted to remove supply crate cache with missing entityID {1}", GameManager.frameCount, entityId));
 	}
 
-	// Token: 0x06001FCE RID: 8142 RVA: 0x000C0F44 File Offset: 0x000BF144
+	// Token: 0x06001FD8 RID: 8152 RVA: 0x000C1038 File Offset: 0x000BF238
 	public void SetSupplyCratePosition(int entityId, Vector3i blockPos)
 	{
 		foreach (AIDirectorAirDropComponent.SupplyCrateCache supplyCrateCache in this.supplyCrates)
@@ -196,7 +196,7 @@ public class AIDirectorAirDropComponent : AIDirectorComponent
 		Log.Warning(string.Format("Supply crate {0} not in the list, can't set position", entityId));
 	}
 
-	// Token: 0x06001FCF RID: 8143 RVA: 0x000C0FB8 File Offset: 0x000BF1B8
+	// Token: 0x06001FD9 RID: 8153 RVA: 0x000C10AC File Offset: 0x000BF2AC
 	public EntitySupplyCrate SpawnSupplyCrate(Vector3 spawnPos, ChunkManager.ChunkObserver chunkObserver)
 	{
 		if (this.Director.World == null)
@@ -222,7 +222,7 @@ public class AIDirectorAirDropComponent : AIDirectorComponent
 		return entity2 as EntitySupplyCrate;
 	}
 
-	// Token: 0x06001FD0 RID: 8144 RVA: 0x000C10AC File Offset: 0x000BF2AC
+	// Token: 0x06001FDA RID: 8154 RVA: 0x000C11A0 File Offset: 0x000BF3A0
 	public void RefreshCrates(int _shareWithClient = -1)
 	{
 		foreach (AIDirectorAirDropComponent.SupplyCrateCache supplyCrateCache in this.supplyCrates)
@@ -261,7 +261,7 @@ public class AIDirectorAirDropComponent : AIDirectorComponent
 		}
 	}
 
-	// Token: 0x06001FD1 RID: 8145 RVA: 0x000C1290 File Offset: 0x000BF490
+	// Token: 0x06001FDB RID: 8155 RVA: 0x000C1384 File Offset: 0x000BF584
 	public void AddSupplyCrate(int entityId)
 	{
 		using (List<AIDirectorAirDropComponent.SupplyCrateCache>.Enumerator enumerator = this.supplyCrates.GetEnumerator())
@@ -277,7 +277,7 @@ public class AIDirectorAirDropComponent : AIDirectorComponent
 		this.supplyCrates.Add(new AIDirectorAirDropComponent.SupplyCrateCache(entityId, Vector3i.zero, false));
 	}
 
-	// Token: 0x06001FD2 RID: 8146 RVA: 0x000C12FC File Offset: 0x000BF4FC
+	// Token: 0x06001FDC RID: 8156 RVA: 0x000C13F0 File Offset: 0x000BF5F0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void AddSupplyCrate(AIDirectorAirDropComponent.SupplyCrateCache scc)
 	{
@@ -294,7 +294,7 @@ public class AIDirectorAirDropComponent : AIDirectorComponent
 		this.supplyCrates.Add(scc);
 	}
 
-	// Token: 0x06001FD3 RID: 8147 RVA: 0x000C1364 File Offset: 0x000BF564
+	// Token: 0x06001FDD RID: 8157 RVA: 0x000C1458 File Offset: 0x000BF658
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ulong calcNextAirdrop(ulong currentTime)
 	{
@@ -305,54 +305,54 @@ public class AIDirectorAirDropComponent : AIDirectorComponent
 		return num3;
 	}
 
-	// Token: 0x0400158B RID: 5515
-	public List<AIDirectorAirDropComponent.SupplyCrateCache> supplyCrates = new List<AIDirectorAirDropComponent.SupplyCrateCache>();
-
-	// Token: 0x0400158C RID: 5516
-	[PublicizedFrom(EAccessModifier.Private)]
-	public AIAirDrop activeAirDrop;
-
-	// Token: 0x0400158D RID: 5517
-	[PublicizedFrom(EAccessModifier.Private)]
-	public ulong nextAirDropTime;
-
 	// Token: 0x0400158E RID: 5518
-	[PublicizedFrom(EAccessModifier.Private)]
-	public ulong lastAirdropCheckTime;
+	public List<AIDirectorAirDropComponent.SupplyCrateCache> supplyCrates = new List<AIDirectorAirDropComponent.SupplyCrateCache>();
 
 	// Token: 0x0400158F RID: 5519
 	[PublicizedFrom(EAccessModifier.Private)]
-	public ulong lastFrequency;
+	public AIAirDrop activeAirDrop;
 
 	// Token: 0x04001590 RID: 5520
 	[PublicizedFrom(EAccessModifier.Private)]
-	public int lastID = -1;
+	public ulong nextAirDropTime;
 
 	// Token: 0x04001591 RID: 5521
-	public static ulong MinTimeOfDay = 12000UL;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public ulong lastAirdropCheckTime;
 
 	// Token: 0x04001592 RID: 5522
-	public static ulong MaxTimeOfDay = 12000UL;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public ulong lastFrequency;
 
 	// Token: 0x04001593 RID: 5523
-	public static int MinDayCount = 3;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public int lastID = -1;
 
 	// Token: 0x04001594 RID: 5524
-	public static int MaxDayCount = 3;
+	public static ulong MinTimeOfDay = 12000UL;
 
 	// Token: 0x04001595 RID: 5525
+	public static ulong MaxTimeOfDay = 12000UL;
+
+	// Token: 0x04001596 RID: 5526
+	public static int MinDayCount = 3;
+
+	// Token: 0x04001597 RID: 5527
+	public static int MaxDayCount = 3;
+
+	// Token: 0x04001598 RID: 5528
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string NavObjectClass = "supply_drop";
 
-	// Token: 0x04001596 RID: 5526
+	// Token: 0x04001599 RID: 5529
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string[] crateTypes = new string[] { "sc_General" };
 
-	// Token: 0x02000409 RID: 1033
+	// Token: 0x02000408 RID: 1032
 	[Preserve]
 	public class SupplyCrateCache
 	{
-		// Token: 0x06001FD6 RID: 8150 RVA: 0x000C1420 File Offset: 0x000BF620
+		// Token: 0x06001FE0 RID: 8160 RVA: 0x000C1514 File Offset: 0x000BF714
 		public SupplyCrateCache(int id, Vector3i blockPos, bool requiresObserver)
 		{
 			this.entityId = id;
@@ -360,40 +360,40 @@ public class AIDirectorAirDropComponent : AIDirectorComponent
 			this.requiresObserver = requiresObserver;
 		}
 
-		// Token: 0x04001597 RID: 5527
+		// Token: 0x0400159A RID: 5530
 		public ChunkManager.ChunkObserver ChunkObserver;
 
-		// Token: 0x04001598 RID: 5528
+		// Token: 0x0400159B RID: 5531
 		public int entityId;
 
-		// Token: 0x04001599 RID: 5529
+		// Token: 0x0400159C RID: 5532
 		public Vector3i blockPos;
 
-		// Token: 0x0400159A RID: 5530
+		// Token: 0x0400159D RID: 5533
 		public bool requiresObserver;
 	}
 
-	// Token: 0x0200040A RID: 1034
+	// Token: 0x02000409 RID: 1033
 	[StructLayout(LayoutKind.Explicit)]
 	public struct UlongAsUshorts
 	{
-		// Token: 0x0400159B RID: 5531
+		// Token: 0x0400159E RID: 5534
 		[FieldOffset(0)]
 		public ulong Value;
 
-		// Token: 0x0400159C RID: 5532
+		// Token: 0x0400159F RID: 5535
 		[FieldOffset(0)]
 		public ushort MinDays;
 
-		// Token: 0x0400159D RID: 5533
+		// Token: 0x040015A0 RID: 5536
 		[FieldOffset(2)]
 		public ushort MaxDays;
 
-		// Token: 0x0400159E RID: 5534
+		// Token: 0x040015A1 RID: 5537
 		[FieldOffset(4)]
 		public ushort MinTime;
 
-		// Token: 0x0400159F RID: 5535
+		// Token: 0x040015A2 RID: 5538
 		[FieldOffset(6)]
 		public ushort MaxTime;
 	}

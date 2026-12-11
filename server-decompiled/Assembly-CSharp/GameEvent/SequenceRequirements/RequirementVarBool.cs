@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceRequirements
 {
-	// Token: 0x020019A3 RID: 6563
+	// Token: 0x020019B5 RID: 6581
 	[Preserve]
 	public class RequirementVarBool : BaseRequirement
 	{
-		// Token: 0x0600C9D4 RID: 51668 RVA: 0x00499DC8 File Offset: 0x00497FC8
+		// Token: 0x0600CA44 RID: 51780 RVA: 0x0049D0A4 File Offset: 0x0049B2A4
 		public override bool CanPerform(Entity target)
 		{
 			if (target is EntityAlive)
@@ -22,7 +22,7 @@ namespace GameEvent.SequenceRequirements
 			return this.Invert;
 		}
 
-		// Token: 0x0600C9D5 RID: 51669 RVA: 0x00499E18 File Offset: 0x00498018
+		// Token: 0x0600CA45 RID: 51781 RVA: 0x0049D0F4 File Offset: 0x0049B2F4
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -30,7 +30,7 @@ namespace GameEvent.SequenceRequirements
 			properties.ParseString(RequirementVarBool.PropValue, ref this.valueText);
 		}
 
-		// Token: 0x0600C9D6 RID: 51670 RVA: 0x00499E43 File Offset: 0x00498043
+		// Token: 0x0600CA46 RID: 51782 RVA: 0x0049D11F File Offset: 0x0049B31F
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseRequirement CloneChildSettings()
 		{
@@ -42,19 +42,19 @@ namespace GameEvent.SequenceRequirements
 			};
 		}
 
-		// Token: 0x040097C9 RID: 38857
+		// Token: 0x04009834 RID: 38964
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string varName;
 
-		// Token: 0x040097CA RID: 38858
+		// Token: 0x04009835 RID: 38965
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string valueText;
 
-		// Token: 0x040097CB RID: 38859
+		// Token: 0x04009836 RID: 38966
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropVarName = "var_name";
 
-		// Token: 0x040097CC RID: 38860
+		// Token: 0x04009837 RID: 38967
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropValue = "value";
 	}

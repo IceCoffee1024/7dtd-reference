@@ -3,20 +3,20 @@ using System.Globalization;
 using System.Xml.Linq;
 using UnityEngine.Scripting;
 
-// Token: 0x020006F8 RID: 1784
+// Token: 0x020006F7 RID: 1783
 [Preserve]
 public class MinEventActionSetTwitchCooldown : MinEventActionTargetedBase
 {
-	// Token: 0x17000591 RID: 1425
-	// (get) Token: 0x060036E4 RID: 14052 RVA: 0x0016A0A8 File Offset: 0x001682A8
-	// (set) Token: 0x060036E5 RID: 14053 RVA: 0x0016A0B0 File Offset: 0x001682B0
+	// Token: 0x17000590 RID: 1424
+	// (get) Token: 0x060036FC RID: 14076 RVA: 0x0016A6A4 File Offset: 0x001688A4
+	// (set) Token: 0x060036FD RID: 14077 RVA: 0x0016A6AC File Offset: 0x001688AC
 	public EntityPlayer.TwitchActionsStates state
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x060036E6 RID: 14054 RVA: 0x0016A0BC File Offset: 0x001682BC
+	// Token: 0x060036FE RID: 14078 RVA: 0x0016A6B8 File Offset: 0x001688B8
 	public override void Execute(MinEventParams _params)
 	{
 		if (this.targets == null)
@@ -33,7 +33,7 @@ public class MinEventActionSetTwitchCooldown : MinEventActionTargetedBase
 		}
 	}
 
-	// Token: 0x060036E7 RID: 14055 RVA: 0x0016A118 File Offset: 0x00168318
+	// Token: 0x060036FF RID: 14079 RVA: 0x0016A714 File Offset: 0x00168914
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);

@@ -4,22 +4,22 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02001044 RID: 4164
+// Token: 0x02001046 RID: 4166
 [global::UnityEngine.Scripting.Preserve]
 public class XUiC_ShapeStack : XUiC_SelectableEntry
 {
-	// Token: 0x17000F6D RID: 3949
-	// (get) Token: 0x06008302 RID: 33538 RVA: 0x0031DD61 File Offset: 0x0031BF61
-	// (set) Token: 0x06008303 RID: 33539 RVA: 0x0031DD69 File Offset: 0x0031BF69
+	// Token: 0x17000F70 RID: 3952
+	// (get) Token: 0x06008328 RID: 33576 RVA: 0x0031F689 File Offset: 0x0031D889
+	// (set) Token: 0x06008329 RID: 33577 RVA: 0x0031F691 File Offset: 0x0031D891
 	public bool IsLocked
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x17000F6E RID: 3950
-	// (get) Token: 0x06008304 RID: 33540 RVA: 0x0031DD72 File Offset: 0x0031BF72
-	// (set) Token: 0x06008305 RID: 33541 RVA: 0x0031DD7C File Offset: 0x0031BF7C
+	// Token: 0x17000F71 RID: 3953
+	// (get) Token: 0x0600832A RID: 33578 RVA: 0x0031F69A File Offset: 0x0031D89A
+	// (set) Token: 0x0600832B RID: 33579 RVA: 0x0031F6A4 File Offset: 0x0031D8A4
 	public Block BlockData
 	{
 		get
@@ -47,17 +47,17 @@ public class XUiC_ShapeStack : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x17000F6F RID: 3951
-	// (get) Token: 0x06008306 RID: 33542 RVA: 0x0031DE06 File Offset: 0x0031C006
-	// (set) Token: 0x06008307 RID: 33543 RVA: 0x0031DE0E File Offset: 0x0031C00E
+	// Token: 0x17000F72 RID: 3954
+	// (get) Token: 0x0600832C RID: 33580 RVA: 0x0031F72E File Offset: 0x0031D92E
+	// (set) Token: 0x0600832D RID: 33581 RVA: 0x0031F736 File Offset: 0x0031D936
 	public XUiC_ShapeInfoWindow InfoWindow { get; set; }
 
-	// Token: 0x17000F70 RID: 3952
-	// (get) Token: 0x06008308 RID: 33544 RVA: 0x0031DE17 File Offset: 0x0031C017
-	// (set) Token: 0x06008309 RID: 33545 RVA: 0x0031DE1F File Offset: 0x0031C01F
+	// Token: 0x17000F73 RID: 3955
+	// (get) Token: 0x0600832E RID: 33582 RVA: 0x0031F73F File Offset: 0x0031D93F
+	// (set) Token: 0x0600832F RID: 33583 RVA: 0x0031F747 File Offset: 0x0031D947
 	public XUiC_ShapeMaterialInfoWindow MaterialInfoWindow { get; set; }
 
-	// Token: 0x0600830A RID: 33546 RVA: 0x0031DE28 File Offset: 0x0031C028
+	// Token: 0x06008330 RID: 33584 RVA: 0x0031F750 File Offset: 0x0031D950
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void SelectedChanged(bool isSelected)
 	{
@@ -86,14 +86,14 @@ public class XUiC_ShapeStack : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x0600830B RID: 33547 RVA: 0x0031DE8B File Offset: 0x0031C08B
+	// Token: 0x06008331 RID: 33585 RVA: 0x0031F7B3 File Offset: 0x0031D9B3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetColor(Color32 color)
 	{
 		this.background.Color = color;
 	}
 
-	// Token: 0x0600830C RID: 33548 RVA: 0x0031DEA0 File Offset: 0x0031C0A0
+	// Token: 0x06008332 RID: 33586 RVA: 0x0031F7C8 File Offset: 0x0031D9C8
 	public override void Init()
 	{
 		base.Init();
@@ -102,7 +102,7 @@ public class XUiC_ShapeStack : XUiC_SelectableEntry
 		this.background = base.GetChildById("background").ViewComponent as XUiV_Sprite;
 	}
 
-	// Token: 0x0600830D RID: 33549 RVA: 0x0031DEFC File Offset: 0x0031C0FC
+	// Token: 0x06008333 RID: 33587 RVA: 0x0031F824 File Offset: 0x0031DA24
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -168,7 +168,7 @@ public class XUiC_ShapeStack : XUiC_SelectableEntry
 		this.UpdateInput();
 	}
 
-	// Token: 0x0600830E RID: 33550 RVA: 0x0031E0CC File Offset: 0x0031C2CC
+	// Token: 0x06008334 RID: 33588 RVA: 0x0031F9F4 File Offset: 0x0031DBF4
 	public static string GetFavoritesEntryName(Block _block)
 	{
 		if (_block == null)
@@ -182,7 +182,7 @@ public class XUiC_ShapeStack : XUiC_SelectableEntry
 		return _block.GetAutoShapeShapeName();
 	}
 
-	// Token: 0x0600830F RID: 33551 RVA: 0x0031E0E8 File Offset: 0x0031C2E8
+	// Token: 0x06008335 RID: 33589 RVA: 0x0031FA10 File Offset: 0x0031DC10
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateInput()
 	{
@@ -206,7 +206,7 @@ public class XUiC_ShapeStack : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x06008310 RID: 33552 RVA: 0x0031E1CD File Offset: 0x0031C3CD
+	// Token: 0x06008336 RID: 33590 RVA: 0x0031FAF5 File Offset: 0x0031DCF5
 	public void SetSelectedShapeForItem()
 	{
 		if (!this.IsLocked)
@@ -217,7 +217,7 @@ public class XUiC_ShapeStack : XUiC_SelectableEntry
 		base.IsSelected = true;
 	}
 
-	// Token: 0x06008311 RID: 33553 RVA: 0x0031E20C File Offset: 0x0031C40C
+	// Token: 0x06008337 RID: 33591 RVA: 0x0031FB34 File Offset: 0x0031DD34
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnHovered(bool _isOver)
 	{
@@ -236,13 +236,13 @@ public class XUiC_ShapeStack : XUiC_SelectableEntry
 		base.OnHovered(_isOver);
 	}
 
-	// Token: 0x06008312 RID: 33554 RVA: 0x0031E260 File Offset: 0x0031C460
+	// Token: 0x06008338 RID: 33592 RVA: 0x0031FB88 File Offset: 0x0031DD88
 	public XUiC_ShapeStack()
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06008313 RID: 33555 RVA: 0x0031E2DC File Offset: 0x0031C4DC
+	// Token: 0x06008339 RID: 33593 RVA: 0x0031FC04 File Offset: 0x0031DE04
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -275,7 +275,7 @@ public class XUiC_ShapeStack : XUiC_SelectableEntry
 		return true;
 	}
 
-	// Token: 0x06008314 RID: 33556 RVA: 0x0031E3C8 File Offset: 0x0031C5C8
+	// Token: 0x0600833A RID: 33594 RVA: 0x0031FCF0 File Offset: 0x0031DEF0
 	public override bool ParseAttribute(string name, string value)
 	{
 		bool flag = base.ParseAttribute(name, value);
@@ -322,79 +322,79 @@ public class XUiC_ShapeStack : XUiC_SelectableEntry
 		return flag;
 	}
 
-	// Token: 0x04006124 RID: 24868
+	// Token: 0x04006139 RID: 24889
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bHighlightEnabled;
 
-	// Token: 0x04006125 RID: 24869
+	// Token: 0x0400613A RID: 24890
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bDropEnabled = true;
 
-	// Token: 0x04006126 RID: 24870
+	// Token: 0x0400613B RID: 24891
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AudioClip selectSound;
 
-	// Token: 0x04006127 RID: 24871
+	// Token: 0x0400613C RID: 24892
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AudioClip placeSound;
 
-	// Token: 0x04006128 RID: 24872
+	// Token: 0x0400613D RID: 24893
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isOver;
 
-	// Token: 0x04006129 RID: 24873
+	// Token: 0x0400613E RID: 24894
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color32 currentColor;
 
-	// Token: 0x0400612A RID: 24874
+	// Token: 0x0400613F RID: 24895
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color32 selectColor = new Color32(byte.MaxValue, byte.MaxValue, byte.MaxValue, byte.MaxValue);
 
-	// Token: 0x0400612B RID: 24875
+	// Token: 0x04006140 RID: 24896
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color32 pressColor = new Color32(byte.MaxValue, byte.MaxValue, byte.MaxValue, byte.MaxValue);
 
-	// Token: 0x0400612C RID: 24876
+	// Token: 0x04006141 RID: 24897
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool lastClicked;
 
-	// Token: 0x0400612D RID: 24877
+	// Token: 0x04006142 RID: 24898
 	public static Color32 backgroundColor = new Color32(96, 96, 96, byte.MaxValue);
 
-	// Token: 0x0400612E RID: 24878
+	// Token: 0x04006143 RID: 24899
 	public static Color32 highlightColor = new Color32(222, 206, 163, byte.MaxValue);
 
-	// Token: 0x0400612F RID: 24879
+	// Token: 0x04006144 RID: 24900
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController tintedOverlay;
 
-	// Token: 0x04006130 RID: 24880
+	// Token: 0x04006145 RID: 24901
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label stackValue;
 
-	// Token: 0x04006131 RID: 24881
+	// Token: 0x04006146 RID: 24902
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite highlightOverlay;
 
-	// Token: 0x04006132 RID: 24882
+	// Token: 0x04006147 RID: 24903
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite background;
 
-	// Token: 0x04006133 RID: 24883
+	// Token: 0x04006148 RID: 24904
 	public int ShapeIndex = -1;
 
-	// Token: 0x04006135 RID: 24885
+	// Token: 0x0400614A RID: 24906
 	public XUiC_ShapeStackGrid Owner;
 
-	// Token: 0x04006136 RID: 24886
+	// Token: 0x0400614B RID: 24907
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Block blockData;
 
-	// Token: 0x04006139 RID: 24889
+	// Token: 0x0400614E RID: 24910
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 startMousePos = Vector3.zero;
 
-	// Token: 0x0400613A RID: 24890
+	// Token: 0x0400614F RID: 24911
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor itemicontintcolorFormatter = new CachedStringFormatterXuiRgbaColor();
 }

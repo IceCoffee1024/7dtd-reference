@@ -3,19 +3,19 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020002C8 RID: 712
+// Token: 0x020002C7 RID: 711
 [Preserve]
 public class ConsoleCmdXui : ConsoleCmdAbstract
 {
-	// Token: 0x06001468 RID: 5224 RVA: 0x0007C2B1 File Offset: 0x0007A4B1
+	// Token: 0x06001472 RID: 5234 RVA: 0x0007C339 File Offset: 0x0007A539
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "xui" };
 	}
 
-	// Token: 0x17000237 RID: 567
-	// (get) Token: 0x06001469 RID: 5225 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000236 RID: 566
+	// (get) Token: 0x06001473 RID: 5235 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -24,8 +24,8 @@ public class ConsoleCmdXui : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x17000238 RID: 568
-	// (get) Token: 0x0600146A RID: 5226 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000237 RID: 567
+	// (get) Token: 0x06001474 RID: 5236 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedInMainMenu
 	{
 		get
@@ -34,21 +34,21 @@ public class ConsoleCmdXui : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x0600146B RID: 5227 RVA: 0x0007C2C1 File Offset: 0x0007A4C1
+	// Token: 0x06001475 RID: 5237 RVA: 0x0007C349 File Offset: 0x0007A549
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Execute XUi operations";
 	}
 
-	// Token: 0x0600146C RID: 5228 RVA: 0x0007C2C8 File Offset: 0x0007A4C8
+	// Token: 0x06001476 RID: 5238 RVA: 0x0007C350 File Offset: 0x0007A550
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Usage:\n   xui open <window group name> [instance] [closeOthers]\n   xui close <window group name> [instance]\n   xui reload [window group name] [instance]\n   xui list <\"instances\" / \"windows\"> [instance]\n";
 	}
 
-	// Token: 0x0600146D RID: 5229 RVA: 0x0007C2D0 File Offset: 0x0007A4D0
+	// Token: 0x06001477 RID: 5239 RVA: 0x0007C358 File Offset: 0x0007A558
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count < 1)
@@ -84,7 +84,7 @@ public class ConsoleCmdXui : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("Invalid sub command \"" + _params[0] + "\".");
 	}
 
-	// Token: 0x0600146E RID: 5230 RVA: 0x0007C3A0 File Offset: 0x0007A5A0
+	// Token: 0x06001478 RID: 5240 RVA: 0x0007C428 File Offset: 0x0007A628
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ExecuteOpen(List<string> _params)
 	{
@@ -115,7 +115,7 @@ public class ConsoleCmdXui : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("XUi window group \"" + _params[1] + "\" does not exist.");
 	}
 
-	// Token: 0x0600146F RID: 5231 RVA: 0x0007C478 File Offset: 0x0007A678
+	// Token: 0x06001479 RID: 5241 RVA: 0x0007C500 File Offset: 0x0007A700
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ExecuteClose(List<string> _params)
 	{
@@ -141,7 +141,7 @@ public class ConsoleCmdXui : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("XUi window group \"" + _params[1] + "\" does not exist.");
 	}
 
-	// Token: 0x06001470 RID: 5232 RVA: 0x0007C534 File Offset: 0x0007A734
+	// Token: 0x0600147A RID: 5242 RVA: 0x0007C5BC File Offset: 0x0007A7BC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ExecuteReload(List<string> _params)
 	{
@@ -176,7 +176,7 @@ public class ConsoleCmdXui : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("XUi window group \"" + text + "\" not found or failed to load.");
 	}
 
-	// Token: 0x06001471 RID: 5233 RVA: 0x0007C610 File Offset: 0x0007A810
+	// Token: 0x0600147B RID: 5243 RVA: 0x0007C698 File Offset: 0x0007A898
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ExecuteList(List<string> _params)
 	{
@@ -225,7 +225,7 @@ public class ConsoleCmdXui : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001472 RID: 5234 RVA: 0x0007C79C File Offset: 0x0007A99C
+	// Token: 0x0600147C RID: 5244 RVA: 0x0007C824 File Offset: 0x0007AA24
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ExecuteLimits()
 	{
@@ -246,7 +246,7 @@ public class ConsoleCmdXui : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("XUi window group \"" + xuiWindow + "\" opened.");
 	}
 
-	// Token: 0x06001473 RID: 5235 RVA: 0x0007C840 File Offset: 0x0007AA40
+	// Token: 0x0600147D RID: 5245 RVA: 0x0007C8C8 File Offset: 0x0007AAC8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUi getXuiInstance(List<string> _params, int _index, out int _xuiInstanceId)
 	{
@@ -268,7 +268,7 @@ public class ConsoleCmdXui : ConsoleCmdAbstract
 		return array[_xuiInstanceId];
 	}
 
-	// Token: 0x06001474 RID: 5236 RVA: 0x0007C8C4 File Offset: 0x0007AAC4
+	// Token: 0x0600147E RID: 5246 RVA: 0x0007C94C File Offset: 0x0007AB4C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string getXuiWindow(XUi _xuiInstance, string _name)
 	{
@@ -282,7 +282,7 @@ public class ConsoleCmdXui : ConsoleCmdAbstract
 		return null;
 	}
 
-	// Token: 0x06001475 RID: 5237 RVA: 0x0007C913 File Offset: 0x0007AB13
+	// Token: 0x0600147F RID: 5247 RVA: 0x0007C99B File Offset: 0x0007AB9B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUi[] xuiInstances()
 	{

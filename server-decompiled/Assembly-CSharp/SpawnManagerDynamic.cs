@@ -3,17 +3,17 @@ using System.IO;
 using System.Xml;
 using UnityEngine;
 
-// Token: 0x02000B0F RID: 2831
+// Token: 0x02000B11 RID: 2833
 public class SpawnManagerDynamic : SpawnManagerAbstract
 {
-	// Token: 0x060053BF RID: 21439 RVA: 0x00202CD0 File Offset: 0x00200ED0
+	// Token: 0x060053E2 RID: 21474 RVA: 0x002037E8 File Offset: 0x002019E8
 	public SpawnManagerDynamic(World _world, XmlDocument _spawnXml)
 		: base(_world)
 	{
 		this.lastDaySpawned = -1;
 	}
 
-	// Token: 0x060053C0 RID: 21440 RVA: 0x00202CE0 File Offset: 0x00200EE0
+	// Token: 0x060053E3 RID: 21475 RVA: 0x002037F8 File Offset: 0x002019F8
 	public void Write(BinaryWriter _bw)
 	{
 		_bw.Write(1);
@@ -25,7 +25,7 @@ public class SpawnManagerDynamic : SpawnManagerAbstract
 		}
 	}
 
-	// Token: 0x060053C1 RID: 21441 RVA: 0x00202D18 File Offset: 0x00200F18
+	// Token: 0x060053E4 RID: 21476 RVA: 0x00203830 File Offset: 0x00201A30
 	public void Read(BinaryReader _br)
 	{
 		_br.ReadByte();
@@ -37,7 +37,7 @@ public class SpawnManagerDynamic : SpawnManagerAbstract
 		}
 	}
 
-	// Token: 0x060053C2 RID: 21442 RVA: 0x00202D4C File Offset: 0x00200F4C
+	// Token: 0x060053E5 RID: 21477 RVA: 0x00203864 File Offset: 0x00201A64
 	public override void Update(string _spawnerName, bool _bSpawnEnemyEntities, object _userData)
 	{
 		if (this.world.IsDaytime())
@@ -69,21 +69,21 @@ public class SpawnManagerDynamic : SpawnManagerAbstract
 		}
 	}
 
-	// Token: 0x040041A5 RID: 16805
+	// Token: 0x040041B9 RID: 16825
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const byte CurrentFileVersion = 1;
 
-	// Token: 0x040041A6 RID: 16806
+	// Token: 0x040041BA RID: 16826
 	public const int cMinRange = 64;
 
-	// Token: 0x040041A7 RID: 16807
+	// Token: 0x040041BB RID: 16827
 	public const int cMaxRange = 96;
 
-	// Token: 0x040041A8 RID: 16808
+	// Token: 0x040041BC RID: 16828
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntitySpawner currentSpawner;
 
-	// Token: 0x040041A9 RID: 16809
+	// Token: 0x040041BD RID: 16829
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int lastDaySpawned;
 }

@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200081B RID: 2075
+// Token: 0x0200081C RID: 2076
 [Preserve]
 public class NetPackageNavObject : NetPackage
 {
-	// Token: 0x06003CCC RID: 15564 RVA: 0x0018495D File Offset: 0x00182B5D
+	// Token: 0x06003CEB RID: 15595 RVA: 0x00185209 File Offset: 0x00183409
 	public NetPackageNavObject Setup(string _navObjectClass, string _displayName, Vector3 _position, bool _isAdd, bool _usingLocalizationId, int _entityId = -1)
 	{
 		this.navObjectClass = _navObjectClass;
@@ -18,7 +18,7 @@ public class NetPackageNavObject : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003CCD RID: 15565 RVA: 0x0018498D File Offset: 0x00182B8D
+	// Token: 0x06003CEC RID: 15596 RVA: 0x00185239 File Offset: 0x00183439
 	public NetPackageNavObject Setup(int _entityId)
 	{
 		this.navObjectClass = "";
@@ -30,7 +30,7 @@ public class NetPackageNavObject : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003CCE RID: 15566 RVA: 0x001849C6 File Offset: 0x00182BC6
+	// Token: 0x06003CED RID: 15597 RVA: 0x00185272 File Offset: 0x00183472
 	public NetPackageNavObject Setup(string _navObjectClass, string _displayName, Vector3 _position, bool _isAdd, Color _overrideColor, bool _usingLocalizationId)
 	{
 		this.navObjectClass = _navObjectClass;
@@ -43,7 +43,7 @@ public class NetPackageNavObject : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003CCF RID: 15567 RVA: 0x00184A00 File Offset: 0x00182C00
+	// Token: 0x06003CEE RID: 15598 RVA: 0x001852AC File Offset: 0x001834AC
 	public override void read(PooledBinaryReader _br)
 	{
 		this.navObjectClass = _br.ReadString();
@@ -56,7 +56,7 @@ public class NetPackageNavObject : NetPackage
 		this.entityId = _br.ReadInt32();
 	}
 
-	// Token: 0x06003CD0 RID: 15568 RVA: 0x00184A70 File Offset: 0x00182C70
+	// Token: 0x06003CEF RID: 15599 RVA: 0x0018531C File Offset: 0x0018351C
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -70,7 +70,7 @@ public class NetPackageNavObject : NetPackage
 		_bw.Write(this.entityId);
 	}
 
-	// Token: 0x06003CD1 RID: 15569 RVA: 0x00184AF0 File Offset: 0x00182CF0
+	// Token: 0x06003CF0 RID: 15600 RVA: 0x0018539C File Offset: 0x0018359C
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -109,8 +109,8 @@ public class NetPackageNavObject : NetPackage
 		}
 	}
 
-	// Token: 0x1700067F RID: 1663
-	// (get) Token: 0x06003CD2 RID: 15570 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x1700067E RID: 1662
+	// (get) Token: 0x06003CF1 RID: 15601 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -119,35 +119,35 @@ public class NetPackageNavObject : NetPackage
 		}
 	}
 
-	// Token: 0x04003163 RID: 12643
+	// Token: 0x04003175 RID: 12661
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string navObjectClass;
 
-	// Token: 0x04003164 RID: 12644
+	// Token: 0x04003176 RID: 12662
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string name;
 
-	// Token: 0x04003165 RID: 12645
+	// Token: 0x04003177 RID: 12663
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool usingLocalizationId;
 
-	// Token: 0x04003166 RID: 12646
+	// Token: 0x04003178 RID: 12664
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 position;
 
-	// Token: 0x04003167 RID: 12647
+	// Token: 0x04003179 RID: 12665
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isAdd;
 
-	// Token: 0x04003168 RID: 12648
+	// Token: 0x0400317A RID: 12666
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int entityId;
 
-	// Token: 0x04003169 RID: 12649
+	// Token: 0x0400317B RID: 12667
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool useOverrideColor;
 
-	// Token: 0x0400316A RID: 12650
+	// Token: 0x0400317C RID: 12668
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color overrideColor;
 }

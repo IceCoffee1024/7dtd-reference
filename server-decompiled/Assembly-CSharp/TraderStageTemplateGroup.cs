@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x020008C4 RID: 2244
+// Token: 0x020008C5 RID: 2245
 public class TraderStageTemplateGroup
 {
-	// Token: 0x06004061 RID: 16481 RVA: 0x001948B4 File Offset: 0x00192AB4
+	// Token: 0x06004080 RID: 16512 RVA: 0x001951B0 File Offset: 0x001933B0
 	public bool IsWithin(int traderStage, int quality)
 	{
 		for (int i = 0; i < this.Templates.Count; i++)
@@ -17,9 +17,9 @@ public class TraderStageTemplateGroup
 		return false;
 	}
 
-	// Token: 0x04003472 RID: 13426
+	// Token: 0x04003484 RID: 13444
 	public string Name = "";
 
-	// Token: 0x04003473 RID: 13427
+	// Token: 0x04003485 RID: 13445
 	public List<TraderStageTemplate> Templates = new List<TraderStageTemplate>();
 }

@@ -2,13 +2,13 @@
 using Twitch;
 using UnityEngine.Scripting;
 
-// Token: 0x020010C6 RID: 4294
+// Token: 0x020010C8 RID: 4296
 [Preserve]
 public class XUiC_TwitchLeaderboardEntry : XUiController
 {
-	// Token: 0x17001013 RID: 4115
-	// (get) Token: 0x06008861 RID: 34913 RVA: 0x0034348D File Offset: 0x0034168D
-	// (set) Token: 0x06008862 RID: 34914 RVA: 0x00343495 File Offset: 0x00341695
+	// Token: 0x17001016 RID: 4118
+	// (get) Token: 0x06008887 RID: 34951 RVA: 0x00344DCD File Offset: 0x00342FCD
+	// (set) Token: 0x06008888 RID: 34952 RVA: 0x00344DD5 File Offset: 0x00342FD5
 	public TwitchLeaderboardEntry LeaderboardEntry
 	{
 		get
@@ -23,12 +23,12 @@ public class XUiC_TwitchLeaderboardEntry : XUiController
 		}
 	}
 
-	// Token: 0x17001014 RID: 4116
-	// (get) Token: 0x06008863 RID: 34915 RVA: 0x003434B4 File Offset: 0x003416B4
-	// (set) Token: 0x06008864 RID: 34916 RVA: 0x003434BC File Offset: 0x003416BC
+	// Token: 0x17001017 RID: 4119
+	// (get) Token: 0x06008889 RID: 34953 RVA: 0x00344DF4 File Offset: 0x00342FF4
+	// (set) Token: 0x0600888A RID: 34954 RVA: 0x00344DFC File Offset: 0x00342FFC
 	public XUiC_TwitchInfoWindowGroup TwitchInfoUIHandler { get; set; }
 
-	// Token: 0x06008865 RID: 34917 RVA: 0x003434C8 File Offset: 0x003416C8
+	// Token: 0x0600888B RID: 34955 RVA: 0x00344E08 File Offset: 0x00343008
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -46,14 +46,14 @@ public class XUiC_TwitchLeaderboardEntry : XUiController
 		return true;
 	}
 
-	// Token: 0x06008866 RID: 34918 RVA: 0x002E23C8 File Offset: 0x002E05C8
+	// Token: 0x0600888C RID: 34956 RVA: 0x002E3ABC File Offset: 0x002E1CBC
 	public override void Init()
 	{
 		base.Init();
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06008867 RID: 34919 RVA: 0x002C8B51 File Offset: 0x002C6D51
+	// Token: 0x0600888D RID: 34957 RVA: 0x002CA121 File Offset: 0x002C8321
 	public override void Update(float _dt)
 	{
 		base.RefreshBindings();
@@ -61,20 +61,20 @@ public class XUiC_TwitchLeaderboardEntry : XUiController
 		base.Update(_dt);
 	}
 
-	// Token: 0x06008868 RID: 34920 RVA: 0x0034354F File Offset: 0x0034174F
+	// Token: 0x0600888E RID: 34958 RVA: 0x00344E8F File Offset: 0x0034308F
 	public override void OnCursorSelected(bool _isActualElement)
 	{
 		base.OnCursorSelected(_isActualElement);
 		base.GetParentByType<XUiC_TwitchLeaderboardEntryList>().SelectedEntry = this;
 	}
 
-	// Token: 0x06008869 RID: 34921 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x0600888F RID: 34959 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	public void Refresh()
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x0600886A RID: 34922 RVA: 0x00343564 File Offset: 0x00341764
+	// Token: 0x06008890 RID: 34960 RVA: 0x00344EA4 File Offset: 0x003430A4
 	public override bool ParseAttribute(string name, string value)
 	{
 		if (name == "enabled_color")
@@ -110,40 +110,40 @@ public class XUiC_TwitchLeaderboardEntry : XUiController
 		return true;
 	}
 
-	// Token: 0x0400659E RID: 26014
+	// Token: 0x040065B3 RID: 26035
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string enabledColor;
 
-	// Token: 0x0400659F RID: 26015
+	// Token: 0x040065B4 RID: 26036
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string disabledColor;
 
-	// Token: 0x040065A0 RID: 26016
+	// Token: 0x040065B5 RID: 26037
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string rowColor;
 
-	// Token: 0x040065A1 RID: 26017
+	// Token: 0x040065B6 RID: 26038
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string hoverColor;
 
-	// Token: 0x040065A2 RID: 26018
+	// Token: 0x040065B7 RID: 26039
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string positiveColor = "0,0,255";
 
-	// Token: 0x040065A3 RID: 26019
+	// Token: 0x040065B8 RID: 26040
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string negativeColor = "255,0,0";
 
-	// Token: 0x040065A4 RID: 26020
+	// Token: 0x040065B9 RID: 26041
 	public new bool Selected;
 
-	// Token: 0x040065A5 RID: 26021
+	// Token: 0x040065BA RID: 26042
 	public bool IsHovered;
 
-	// Token: 0x040065A6 RID: 26022
+	// Token: 0x040065BB RID: 26043
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TwitchLeaderboardEntry leaderboardEntry;
 
-	// Token: 0x040065A8 RID: 26024
+	// Token: 0x040065BD RID: 26045
 	public XUiC_TwitchLeaderboardEntryList Owner;
 }

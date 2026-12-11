@@ -4,10 +4,10 @@ using UnityEngine;
 using UnityEngine.Scripting;
 using UnityEngine.UI;
 
-// Token: 0x0200127C RID: 4732
+// Token: 0x02001281 RID: 4737
 public class LightManager
 {
-	// Token: 0x06009623 RID: 38435 RVA: 0x0038BCCC File Offset: 0x00389ECC
+	// Token: 0x06009658 RID: 38488 RVA: 0x0038DF88 File Offset: 0x0038C188
 	public static void Init()
 	{
 		for (int i = 0; i < 512; i++)
@@ -16,7 +16,7 @@ public class LightManager
 		}
 	}
 
-	// Token: 0x06009624 RID: 38436 RVA: 0x0038BCF8 File Offset: 0x00389EF8
+	// Token: 0x06009659 RID: 38489 RVA: 0x0038DFB4 File Offset: 0x0038C1B4
 	public static void RegisterMovingLight(Entity owner, Light _light)
 	{
 		int num = ((owner == null) ? (-1) : owner.entityId);
@@ -29,7 +29,7 @@ public class LightManager
 		list.Add(_light);
 	}
 
-	// Token: 0x06009625 RID: 38437 RVA: 0x0038BD48 File Offset: 0x00389F48
+	// Token: 0x0600965A RID: 38490 RVA: 0x0038E004 File Offset: 0x0038C204
 	public static void UnRegisterMovingLight(Entity owner, Light _light)
 	{
 		int num = ((owner == null) ? (-1) : owner.entityId);
@@ -44,7 +44,7 @@ public class LightManager
 		}
 	}
 
-	// Token: 0x06009626 RID: 38438 RVA: 0x0038BD9C File Offset: 0x00389F9C
+	// Token: 0x0600965B RID: 38491 RVA: 0x0038E058 File Offset: 0x0038C258
 	public static float RegisterLight(Light _light)
 	{
 		float range = _light.range;
@@ -56,7 +56,7 @@ public class LightManager
 		return range;
 	}
 
-	// Token: 0x06009627 RID: 38439 RVA: 0x0038BDEA File Offset: 0x00389FEA
+	// Token: 0x0600965C RID: 38492 RVA: 0x0038E0A6 File Offset: 0x0038C2A6
 	public static void UnRegisterLight(Vector3 _worldPosition, float _lightRange)
 	{
 		if (_lightRange <= 0f)
@@ -66,7 +66,7 @@ public class LightManager
 		LightManager.RegisterLight(_worldPosition - Vector3.one * _lightRange, null, _lightRange, _worldPosition, LightManager.SearchDir.All, false);
 	}
 
-	// Token: 0x06009628 RID: 38440 RVA: 0x0038BE10 File Offset: 0x0038A010
+	// Token: 0x0600965D RID: 38493 RVA: 0x0038E0CC File Offset: 0x0038C2CC
 	public static void Clear()
 	{
 		for (int i = 0; i < 512; i++)
@@ -81,7 +81,7 @@ public class LightManager
 		LightManager.debugPoints.Clear();
 	}
 
-	// Token: 0x06009629 RID: 38441 RVA: 0x0038BE98 File Offset: 0x0038A098
+	// Token: 0x0600965E RID: 38494 RVA: 0x0038E154 File Offset: 0x0038C354
 	public static void ShowSearchPattern(bool _bShow = true)
 	{
 		LightManager.ShowSearchPatternOn = _bShow;
@@ -91,18 +91,18 @@ public class LightManager
 		}
 	}
 
-	// Token: 0x0600962A RID: 38442 RVA: 0x0038BEFC File Offset: 0x0038A0FC
+	// Token: 0x0600965F RID: 38495 RVA: 0x0038E1B8 File Offset: 0x0038C3B8
 	public static void ShowLightLevel(bool _bShow = true)
 	{
 		LightManager.ShowLightLevelOn = _bShow;
 	}
 
-	// Token: 0x0600962B RID: 38443 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06009660 RID: 38496 RVA: 0x000027FC File Offset: 0x000009FC
 	public static void UpdateUI()
 	{
 	}
 
-	// Token: 0x0600962C RID: 38444 RVA: 0x0038BF04 File Offset: 0x0038A104
+	// Token: 0x06009661 RID: 38497 RVA: 0x0038E1C0 File Offset: 0x0038C3C0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float GetLightLevelFromMovingLights(int _excludeEntityId, Vector3 _worldPosition)
 	{
@@ -124,7 +124,7 @@ public class LightManager
 		return Utils.FastClamp01(num);
 	}
 
-	// Token: 0x0600962D RID: 38445 RVA: 0x0038BFAC File Offset: 0x0038A1AC
+	// Token: 0x06009662 RID: 38498 RVA: 0x0038E268 File Offset: 0x0038C468
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float GetLightLevel(Light _light, Vector3 _worldPosition, bool _bAllowPointToSpot = false)
 	{
@@ -192,7 +192,7 @@ public class LightManager
 		return (1f - magnitude / range) * Utils.FastClamp01(_light.intensity) * SkyManager.GetLuma(color) * num5;
 	}
 
-	// Token: 0x0600962E RID: 38446 RVA: 0x0038C230 File Offset: 0x0038A430
+	// Token: 0x06009663 RID: 38499 RVA: 0x0038E4EC File Offset: 0x0038C6EC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float BlockLight(Vector3 _worldPosition)
 	{
@@ -207,7 +207,7 @@ public class LightManager
 		return num;
 	}
 
-	// Token: 0x0600962F RID: 38447 RVA: 0x0038C2B8 File Offset: 0x0038A4B8
+	// Token: 0x06009664 RID: 38500 RVA: 0x0038E574 File Offset: 0x0038C774
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float CalcShadeLight(Vector3 _worldPosition)
 	{
@@ -236,7 +236,7 @@ public class LightManager
 		return num;
 	}
 
-	// Token: 0x06009630 RID: 38448 RVA: 0x0038C340 File Offset: 0x0038A540
+	// Token: 0x06009665 RID: 38501 RVA: 0x0038E5FC File Offset: 0x0038C7FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float GetLightLevel(Vector3 _worldPosition)
 	{
@@ -289,7 +289,7 @@ public class LightManager
 		return Utils.FastClamp01(num);
 	}
 
-	// Token: 0x06009631 RID: 38449 RVA: 0x0038C488 File Offset: 0x0038A688
+	// Token: 0x06009666 RID: 38502 RVA: 0x0038E744 File Offset: 0x0038C944
 	public static Dictionary<Vector3, Light> GetLightsEffecting(Vector3 _worldPosition)
 	{
 		Dictionary<Vector3i, LightManager.RegLightGroup> dictionary = LightManager.regLightBins[(Utils.Fastfloor(_worldPosition.x) >> 3) & 511];
@@ -303,7 +303,7 @@ public class LightManager
 		return regLightGroup.lights;
 	}
 
-	// Token: 0x06009632 RID: 38450 RVA: 0x0038C4D0 File Offset: 0x0038A6D0
+	// Token: 0x06009667 RID: 38503 RVA: 0x0038E78C File Offset: 0x0038C98C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void RegisterLight(Vector3 _searchPosition, Light _light, float _lightRange, Vector3 _lightPosition, LightManager.SearchDir _, bool _bRegister)
 	{
@@ -354,13 +354,13 @@ public class LightManager
 		}
 	}
 
-	// Token: 0x06009633 RID: 38451 RVA: 0x0038C61D File Offset: 0x0038A81D
+	// Token: 0x06009668 RID: 38504 RVA: 0x0038E8D9 File Offset: 0x0038CAD9
 	public static void SetPlayerLightLevel(float _lightLevel)
 	{
 		LightManager.PlayerLightLevel = _lightLevel;
 	}
 
-	// Token: 0x06009634 RID: 38452 RVA: 0x0038C628 File Offset: 0x0038A828
+	// Token: 0x06009669 RID: 38505 RVA: 0x0038E8E4 File Offset: 0x0038CAE4
 	public static float GetStealthLightLevel(EntityAlive _entity, out float selfLight)
 	{
 		if (LightManager.myServer != null)
@@ -375,7 +375,7 @@ public class LightManager
 		return 0f;
 	}
 
-	// Token: 0x06009635 RID: 38453 RVA: 0x0038C680 File Offset: 0x0038A880
+	// Token: 0x0600966A RID: 38506 RVA: 0x0038E93C File Offset: 0x0038CB3C
 	public static float GetWorldLightLevelInRange(Vector3 pos, float distanceMax)
 	{
 		float lightLevel = LightManager.GetLightLevel(pos);
@@ -386,7 +386,7 @@ public class LightManager
 		return lightLevel;
 	}
 
-	// Token: 0x06009636 RID: 38454 RVA: 0x0038C6A4 File Offset: 0x0038A8A4
+	// Token: 0x0600966B RID: 38507 RVA: 0x0038E960 File Offset: 0x0038CB60
 	public static void LightChanged(Vector3 lightPos)
 	{
 		List<EntityPlayerLocal> localPlayers = GameManager.Instance.World.GetLocalPlayers();
@@ -396,7 +396,7 @@ public class LightManager
 		}
 	}
 
-	// Token: 0x06009637 RID: 38455 RVA: 0x0038C6EB File Offset: 0x0038A8EB
+	// Token: 0x0600966C RID: 38508 RVA: 0x0038E9A7 File Offset: 0x0038CBA7
 	public static void Dispose()
 	{
 		if (LightManager.myServer != null)
@@ -406,7 +406,7 @@ public class LightManager
 		}
 	}
 
-	// Token: 0x06009638 RID: 38456 RVA: 0x0038C704 File Offset: 0x0038A904
+	// Token: 0x0600966D RID: 38509 RVA: 0x0038E9C0 File Offset: 0x0038CBC0
 	public static void AttachLocalPlayer(EntityPlayerLocal localPlayer, World world)
 	{
 		if (LightManager.myServer != null)
@@ -415,7 +415,7 @@ public class LightManager
 		}
 	}
 
-	// Token: 0x06009639 RID: 38457 RVA: 0x0038C718 File Offset: 0x0038A918
+	// Token: 0x0600966E RID: 38510 RVA: 0x0038E9D4 File Offset: 0x0038CBD4
 	public static void EntityAddedToWorld(Entity entity, World world)
 	{
 		if (LightManager.myServer != null)
@@ -424,7 +424,7 @@ public class LightManager
 		}
 	}
 
-	// Token: 0x0600963A RID: 38458 RVA: 0x0038C72D File Offset: 0x0038A92D
+	// Token: 0x0600966F RID: 38511 RVA: 0x0038E9E9 File Offset: 0x0038CBE9
 	public static void EntityRemovedFromWorld(Entity entity, World world)
 	{
 		if (entity == null)
@@ -437,7 +437,7 @@ public class LightManager
 		}
 	}
 
-	// Token: 0x0600963B RID: 38459 RVA: 0x0038C74C File Offset: 0x0038A94C
+	// Token: 0x06009670 RID: 38512 RVA: 0x0038EA08 File Offset: 0x0038CC08
 	public static void CreateServer()
 	{
 		if (LightManager.myServer == null && SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -446,98 +446,98 @@ public class LightManager
 		}
 	}
 
-	// Token: 0x040070B1 RID: 28849
+	// Token: 0x040070D3 RID: 28883
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int raycastMask = 65536;
 
-	// Token: 0x040070B2 RID: 28850
+	// Token: 0x040070D4 RID: 28884
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int enclosureRaycastMask = 8454417;
 
-	// Token: 0x040070B3 RID: 28851
+	// Token: 0x040070D5 RID: 28885
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cRegGridSize = 8;
 
-	// Token: 0x040070B4 RID: 28852
+	// Token: 0x040070D6 RID: 28886
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cRegPosMask = -8;
 
-	// Token: 0x040070B5 RID: 28853
+	// Token: 0x040070D7 RID: 28887
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cRegBins = 512;
 
-	// Token: 0x040070B6 RID: 28854
+	// Token: 0x040070D8 RID: 28888
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cRegBinShift = 3;
 
-	// Token: 0x040070B7 RID: 28855
+	// Token: 0x040070D9 RID: 28889
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Dictionary<Vector3i, LightManager.RegLightGroup>[] regLightBins = new Dictionary<Vector3i, LightManager.RegLightGroup>[512];
 
-	// Token: 0x040070B8 RID: 28856
+	// Token: 0x040070DA RID: 28890
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static DictionaryList<int, List<Light>> movingLights = new DictionaryList<int, List<Light>>();
 
-	// Token: 0x040070B9 RID: 28857
+	// Token: 0x040070DB RID: 28891
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static LightManager.Server myServer = null;
 
-	// Token: 0x040070BA RID: 28858
+	// Token: 0x040070DC RID: 28892
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float PlayerLightLevel = 0f;
 
-	// Token: 0x040070BB RID: 28859
+	// Token: 0x040070DD RID: 28893
 	public static bool ShowSearchPatternOn = false;
 
-	// Token: 0x040070BC RID: 28860
+	// Token: 0x040070DE RID: 28894
 	public static bool ShowLightLevelOn = false;
 
-	// Token: 0x040070BD RID: 28861
+	// Token: 0x040070DF RID: 28895
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Canvas debugUI = null;
 
-	// Token: 0x040070BE RID: 28862
+	// Token: 0x040070E0 RID: 28896
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Text debugText;
 
-	// Token: 0x040070BF RID: 28863
+	// Token: 0x040070E1 RID: 28897
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Dictionary<Vector3i, GameObject> debugPoints = new Dictionary<Vector3i, GameObject>();
 
-	// Token: 0x040070C0 RID: 28864
+	// Token: 0x040070E2 RID: 28898
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static GameObject LightLevelDebugPoints = new GameObject("LightLevelDebugPoints");
 
-	// Token: 0x040070C1 RID: 28865
+	// Token: 0x040070E3 RID: 28899
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<Vector3> lightsEffectingRemovals = new List<Vector3>();
 
-	// Token: 0x0200127D RID: 4733
+	// Token: 0x02001282 RID: 4738
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum SearchDir
 	{
-		// Token: 0x040070C3 RID: 28867
+		// Token: 0x040070E5 RID: 28901
 		All,
-		// Token: 0x040070C4 RID: 28868
+		// Token: 0x040070E6 RID: 28902
 		Forward,
-		// Token: 0x040070C5 RID: 28869
+		// Token: 0x040070E7 RID: 28903
 		Right
 	}
 
-	// Token: 0x0200127E RID: 4734
+	// Token: 0x02001283 RID: 4739
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct RegLightGroup
 	{
-		// Token: 0x040070C6 RID: 28870
+		// Token: 0x040070E8 RID: 28904
 		public Dictionary<Vector3, Light> lights;
 	}
 
-	// Token: 0x0200127F RID: 4735
+	// Token: 0x02001284 RID: 4740
 	[Preserve]
 	public class NetPackageLight : NetPackage
 	{
-		// Token: 0x1700120B RID: 4619
-		// (get) Token: 0x0600963E RID: 38462 RVA: 0x0002F260 File Offset: 0x0002D460
+		// Token: 0x1700120F RID: 4623
+		// (get) Token: 0x06009673 RID: 38515 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 		public override NetPackageDirection PackageDirection
 		{
 			get
@@ -546,7 +546,7 @@ public class LightManager
 			}
 		}
 
-		// Token: 0x0600963F RID: 38463 RVA: 0x0038C7D7 File Offset: 0x0038A9D7
+		// Token: 0x06009674 RID: 38516 RVA: 0x0038EA93 File Offset: 0x0038CC93
 		public LightManager.NetPackageLight Setup(int _entityId, float _lightLevel = 0f)
 		{
 			this.entityId = _entityId;
@@ -554,14 +554,14 @@ public class LightManager
 			return this;
 		}
 
-		// Token: 0x06009640 RID: 38464 RVA: 0x0038C7E8 File Offset: 0x0038A9E8
+		// Token: 0x06009675 RID: 38517 RVA: 0x0038EAA4 File Offset: 0x0038CCA4
 		public override void read(PooledBinaryReader _reader)
 		{
 			this.entityId = _reader.ReadInt32();
 			this.lightLevel = _reader.ReadSingle();
 		}
 
-		// Token: 0x06009641 RID: 38465 RVA: 0x0038C802 File Offset: 0x0038AA02
+		// Token: 0x06009676 RID: 38518 RVA: 0x0038EABE File Offset: 0x0038CCBE
 		public override void write(PooledBinaryWriter _writer)
 		{
 			base.write(_writer);
@@ -569,7 +569,7 @@ public class LightManager
 			_writer.Write(this.lightLevel);
 		}
 
-		// Token: 0x06009642 RID: 38466 RVA: 0x0038C824 File Offset: 0x0038AA24
+		// Token: 0x06009677 RID: 38519 RVA: 0x0038EAE0 File Offset: 0x0038CCE0
 		public override void ProcessPackage(World _world, GameManager _callbacks)
 		{
 			if (GameManager.Instance == null || GameManager.Instance.World == null)
@@ -591,17 +591,17 @@ public class LightManager
 			LightManager.myServer.SendLightLevel(this.entityId, num);
 		}
 
-		// Token: 0x040070C7 RID: 28871
+		// Token: 0x040070E9 RID: 28905
 		public int entityId;
 
-		// Token: 0x040070C8 RID: 28872
+		// Token: 0x040070EA RID: 28906
 		public float lightLevel;
 	}
 
-	// Token: 0x02001280 RID: 4736
+	// Token: 0x02001285 RID: 4741
 	public class Server : IDisposable
 	{
-		// Token: 0x06009645 RID: 38469 RVA: 0x0038C8FC File Offset: 0x0038AAFC
+		// Token: 0x0600967A RID: 38522 RVA: 0x0038EBB8 File Offset: 0x0038CDB8
 		public void SendLightLevel(int entityId, float lightLevel)
 		{
 			LightManager.Client client;
@@ -611,13 +611,13 @@ public class LightManager
 			}
 		}
 
-		// Token: 0x06009646 RID: 38470 RVA: 0x0038C920 File Offset: 0x0038AB20
+		// Token: 0x0600967B RID: 38523 RVA: 0x0038EBDC File Offset: 0x0038CDDC
 		public void AttachLocalPlayer(EntityPlayerLocal localPlayer)
 		{
 			this.m_localPlayer = localPlayer;
 		}
 
-		// Token: 0x06009647 RID: 38471 RVA: 0x0038C92C File Offset: 0x0038AB2C
+		// Token: 0x0600967C RID: 38524 RVA: 0x0038EBE8 File Offset: 0x0038CDE8
 		public void EntityAddedToWorld(Entity entity, World world)
 		{
 			if (entity is EntityPlayer && (this.m_localPlayer == null || entity.entityId != this.m_localPlayer.entityId))
@@ -632,7 +632,7 @@ public class LightManager
 			}
 		}
 
-		// Token: 0x06009648 RID: 38472 RVA: 0x0038C998 File Offset: 0x0038AB98
+		// Token: 0x0600967D RID: 38525 RVA: 0x0038EC54 File Offset: 0x0038CE54
 		public void EntityRemovedFromWorld(Entity entity, World world)
 		{
 			LightManager.Client client;
@@ -643,7 +643,7 @@ public class LightManager
 			}
 		}
 
-		// Token: 0x06009649 RID: 38473 RVA: 0x0038C9D4 File Offset: 0x0038ABD4
+		// Token: 0x0600967E RID: 38526 RVA: 0x0038EC90 File Offset: 0x0038CE90
 		public void Dispose()
 		{
 			foreach (KeyValuePair<int, LightManager.Client> keyValuePair in this.m_players)
@@ -654,37 +654,37 @@ public class LightManager
 			this.m_localPlayer = null;
 		}
 
-		// Token: 0x040070C9 RID: 28873
+		// Token: 0x040070EB RID: 28907
 		[PublicizedFrom(EAccessModifier.Private)]
 		public EntityPlayerLocal m_localPlayer;
 
-		// Token: 0x040070CA RID: 28874
+		// Token: 0x040070EC RID: 28908
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Dictionary<int, LightManager.Client> m_players = new Dictionary<int, LightManager.Client>();
 	}
 
-	// Token: 0x02001281 RID: 4737
+	// Token: 0x02001286 RID: 4742
 	public class Client : IDisposable
 	{
-		// Token: 0x0600964A RID: 38474 RVA: 0x0038CA3C File Offset: 0x0038AC3C
+		// Token: 0x0600967F RID: 38527 RVA: 0x0038ECF8 File Offset: 0x0038CEF8
 		public Client(int _entityId)
 		{
 			this.entityId = _entityId;
 		}
 
-		// Token: 0x0600964B RID: 38475 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x06009680 RID: 38528 RVA: 0x000027FC File Offset: 0x000009FC
 		public void Dispose()
 		{
 		}
 
-		// Token: 0x0600964C RID: 38476 RVA: 0x0038CA4C File Offset: 0x0038AC4C
+		// Token: 0x06009681 RID: 38529 RVA: 0x0038ED08 File Offset: 0x0038CF08
 		public void SetPlayerLightLevel(float _lightLevel)
 		{
 			LightManager.NetPackageLight netPackageLight = NetPackageManager.GetPackage<LightManager.NetPackageLight>().Setup(this.entityId, _lightLevel);
 			SingletonMonoBehaviour<ConnectionManager>.Instance.SendPackage(netPackageLight, false, this.entityId, -1, -1, null, 192, false);
 		}
 
-		// Token: 0x040070CB RID: 28875
+		// Token: 0x040070ED RID: 28909
 		public int entityId;
 	}
 }

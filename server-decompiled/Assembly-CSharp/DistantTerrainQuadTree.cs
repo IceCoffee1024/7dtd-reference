@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-// Token: 0x02000C57 RID: 3159
+// Token: 0x02000C58 RID: 3160
 public class DistantTerrainQuadTree
 {
-	// Token: 0x06005F89 RID: 24457 RVA: 0x0025F614 File Offset: 0x0025D814
+	// Token: 0x06005FAA RID: 24490 RVA: 0x00260998 File Offset: 0x0025EB98
 	public DistantTerrainQuadTree(int AreaXSize, int AreaYSize, int ElementXSize, int ElementYSize)
 	{
 		this.AreaSize = new int[] { AreaXSize, AreaYSize };
@@ -21,13 +21,13 @@ public class DistantTerrainQuadTree
 		this.Root = new object[4];
 	}
 
-	// Token: 0x06005F8A RID: 24458 RVA: 0x0025F70D File Offset: 0x0025D90D
+	// Token: 0x06005FAB RID: 24491 RVA: 0x00260A91 File Offset: 0x0025EC91
 	public void AddChunk(int PosX, int PosY, byte[] Data)
 	{
 		this.AddElement(PosX * this.ElementSize[0] + this.AreaSize[0] / 2, PosY * this.ElementSize[1] + this.AreaSize[1] / 2, Data);
 	}
 
-	// Token: 0x06005F8B RID: 24459 RVA: 0x0025F740 File Offset: 0x0025D940
+	// Token: 0x06005FAC RID: 24492 RVA: 0x00260AC4 File Offset: 0x0025ECC4
 	public void AddElement(int PosX, int PosY, byte[] Data)
 	{
 		int num = this.ExtendedElementSizeX;
@@ -79,7 +79,7 @@ public class DistantTerrainQuadTree
 		((QTDataElement)this.CurNode[num5]).Data = Data;
 	}
 
-	// Token: 0x06005F8C RID: 24460 RVA: 0x0025F870 File Offset: 0x0025DA70
+	// Token: 0x06005FAD RID: 24493 RVA: 0x00260BF4 File Offset: 0x0025EDF4
 	public QTDataElement GetElement(uint PosX, uint PosY)
 	{
 		int num = this.ExtendedElementSizeX;
@@ -127,7 +127,7 @@ public class DistantTerrainQuadTree
 		return (QTDataElement)this.CurNode[num5];
 	}
 
-	// Token: 0x06005F8D RID: 24461 RVA: 0x0025F948 File Offset: 0x0025DB48
+	// Token: 0x06005FAE RID: 24494 RVA: 0x00260CCC File Offset: 0x0025EECC
 	public List<QTDataElement> GetAllElementFromLevelId(uint PosX, uint PosY, int LevelIdFromLeaf)
 	{
 		object nodeFromLevelId = this.GetNodeFromLevelId(PosX, PosY, LevelIdFromLeaf);
@@ -174,7 +174,7 @@ public class DistantTerrainQuadTree
 		return list;
 	}
 
-	// Token: 0x06005F8E RID: 24462 RVA: 0x0025FA68 File Offset: 0x0025DC68
+	// Token: 0x06005FAF RID: 24495 RVA: 0x00260DEC File Offset: 0x0025EFEC
 	public object GetNodeFromLevelId(uint PosX, uint PosY, int LevelIdFromLeaf)
 	{
 		int num = this.ExtendedElementSizeX;
@@ -208,7 +208,7 @@ public class DistantTerrainQuadTree
 		return obj;
 	}
 
-	// Token: 0x06005F8F RID: 24463 RVA: 0x0025FB0C File Offset: 0x0025DD0C
+	// Token: 0x06005FB0 RID: 24496 RVA: 0x00260E90 File Offset: 0x0025F090
 	public byte[] GetAllElementFromLevelId(uint PosX, uint PosY)
 	{
 		PosX <<= 32 - this.NbPosBit;
@@ -228,7 +228,7 @@ public class DistantTerrainQuadTree
 		return (byte[])this.CurNode[(int)(((PosX & 2147483648U) >> 31) + ((PosY & 2147483648U) >> 30))];
 	}
 
-	// Token: 0x06005F90 RID: 24464 RVA: 0x0025FBB8 File Offset: 0x0025DDB8
+	// Token: 0x06005FB1 RID: 24497 RVA: 0x00260F3C File Offset: 0x0025F13C
 	public List<QTDataElement> SetRandomData(byte DefaultHeight, int NbChunk)
 	{
 		int num = 50;
@@ -271,7 +271,7 @@ public class DistantTerrainQuadTree
 		return list;
 	}
 
-	// Token: 0x06005F91 RID: 24465 RVA: 0x0025FDE0 File Offset: 0x0025DFE0
+	// Token: 0x06005FB2 RID: 24498 RVA: 0x00261164 File Offset: 0x0025F364
 	public void CreateFile(List<QTDataElement> NewData, string DirName, string FileName)
 	{
 		for (int i = 0; i < NewData.Count; i++)
@@ -281,7 +281,7 @@ public class DistantTerrainQuadTree
 		this.DataBase.Save(DirName, FileName);
 	}
 
-	// Token: 0x06005F92 RID: 24466 RVA: 0x0025FE30 File Offset: 0x0025E030
+	// Token: 0x06005FB3 RID: 24499 RVA: 0x002611B4 File Offset: 0x0025F3B4
 	public void SetQuadtreeFromDatabase(string DirName, string FileName)
 	{
 		this.DataBase = new ExtensionChunkDatabase(4660, this.AreaSize[0], this.AreaSize[1], this.ElementSize[0]);
@@ -296,46 +296,46 @@ public class DistantTerrainQuadTree
 		}
 	}
 
-	// Token: 0x04004B20 RID: 19232
+	// Token: 0x04004B33 RID: 19251
 	public object[] Root;
 
-	// Token: 0x04004B21 RID: 19233
+	// Token: 0x04004B34 RID: 19252
 	public int[] AreaSize;
 
-	// Token: 0x04004B22 RID: 19234
+	// Token: 0x04004B35 RID: 19253
 	public int[] ElementSize;
 
-	// Token: 0x04004B23 RID: 19235
+	// Token: 0x04004B36 RID: 19254
 	public int ExtendedElementSizeX;
 
-	// Token: 0x04004B24 RID: 19236
+	// Token: 0x04004B37 RID: 19255
 	public int ExtendedElementSizeY;
 
-	// Token: 0x04004B25 RID: 19237
+	// Token: 0x04004B38 RID: 19256
 	public int DataSize;
 
-	// Token: 0x04004B26 RID: 19238
+	// Token: 0x04004B39 RID: 19257
 	public int NbTreeLevel;
 
-	// Token: 0x04004B27 RID: 19239
+	// Token: 0x04004B3A RID: 19258
 	public int NbPosBit;
 
-	// Token: 0x04004B28 RID: 19240
+	// Token: 0x04004B3B RID: 19259
 	public int NbTreeElement;
 
-	// Token: 0x04004B29 RID: 19241
+	// Token: 0x04004B3C RID: 19260
 	[PublicizedFrom(EAccessModifier.Private)]
 	public object[] CurNode;
 
-	// Token: 0x04004B2A RID: 19242
+	// Token: 0x04004B3D RID: 19261
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<object[]> ObjList;
 
-	// Token: 0x04004B2B RID: 19243
+	// Token: 0x04004B3E RID: 19262
 	[PublicizedFrom(EAccessModifier.Private)]
 	public DatabaseWithFixedDS<long, byte[]> DataBase;
 
-	// Token: 0x04004B2C RID: 19244
+	// Token: 0x04004B3F RID: 19263
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<int> NodeSeqList = new List<int>();
 }

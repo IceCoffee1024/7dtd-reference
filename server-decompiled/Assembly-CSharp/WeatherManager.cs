@@ -4,10 +4,10 @@ using System.Diagnostics;
 using System.IO;
 using UnityEngine;
 
-// Token: 0x020013A9 RID: 5033
+// Token: 0x020013AE RID: 5038
 public class WeatherManager : MonoBehaviour
 {
-	// Token: 0x06009E12 RID: 40466 RVA: 0x003BC663 File Offset: 0x003BA863
+	// Token: 0x06009E4B RID: 40523 RVA: 0x003BEBBF File Offset: 0x003BCDBF
 	public static void Init(World _world, GameObject _obj)
 	{
 		WeatherManager.Cleanup();
@@ -15,7 +15,7 @@ public class WeatherManager : MonoBehaviour
 		WeatherManager.Instance.Init(_world);
 	}
 
-	// Token: 0x06009E13 RID: 40467 RVA: 0x003BC680 File Offset: 0x003BA880
+	// Token: 0x06009E4C RID: 40524 RVA: 0x003BEBDC File Offset: 0x003BCDDC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Init(World _world)
 	{
@@ -27,7 +27,7 @@ public class WeatherManager : MonoBehaviour
 		this.ApplyLoad();
 	}
 
-	// Token: 0x06009E14 RID: 40468 RVA: 0x003BC6D8 File Offset: 0x003BA8D8
+	// Token: 0x06009E4D RID: 40525 RVA: 0x003BEC34 File Offset: 0x003BCE34
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitBiomeWeather()
 	{
@@ -53,7 +53,7 @@ public class WeatherManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009E15 RID: 40469 RVA: 0x003BC7C8 File Offset: 0x003BA9C8
+	// Token: 0x06009E4E RID: 40526 RVA: 0x003BED24 File Offset: 0x003BCF24
 	public static void Cleanup()
 	{
 		if (WeatherManager.Instance)
@@ -67,7 +67,7 @@ public class WeatherManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009E16 RID: 40470 RVA: 0x003BC822 File Offset: 0x003BAA22
+	// Token: 0x06009E4F RID: 40527 RVA: 0x003BED7E File Offset: 0x003BCF7E
 	public static void SetWorldTime(ulong _time)
 	{
 		if (WeatherManager.Instance)
@@ -81,7 +81,7 @@ public class WeatherManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009E17 RID: 40471 RVA: 0x003BC84C File Offset: 0x003BAA4C
+	// Token: 0x06009E50 RID: 40528 RVA: 0x003BEDA8 File Offset: 0x003BCFA8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void AdjustTimeRewind()
 	{
@@ -95,7 +95,7 @@ public class WeatherManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009E18 RID: 40472 RVA: 0x003BC89A File Offset: 0x003BAA9A
+	// Token: 0x06009E51 RID: 40529 RVA: 0x003BEDF6 File Offset: 0x003BCFF6
 	public static void Load(IBinaryReaderOrWriter _RW, int _loadSize)
 	{
 		if (WeatherManager.loadData == null)
@@ -107,7 +107,7 @@ public class WeatherManager : MonoBehaviour
 		WeatherManager.loadData.Position = 0L;
 	}
 
-	// Token: 0x06009E19 RID: 40473 RVA: 0x003BC8D8 File Offset: 0x003BAAD8
+	// Token: 0x06009E52 RID: 40530 RVA: 0x003BEE34 File Offset: 0x003BD034
 	public void ApplyLoad()
 	{
 		if (WeatherManager.loadData != null)
@@ -124,7 +124,7 @@ public class WeatherManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009E1A RID: 40474 RVA: 0x003BC93C File Offset: 0x003BAB3C
+	// Token: 0x06009E53 RID: 40531 RVA: 0x003BEE98 File Offset: 0x003BD098
 	public static void Save(IBinaryReaderOrWriter _RW)
 	{
 		if (WeatherManager.loadData != null)
@@ -138,7 +138,7 @@ public class WeatherManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009E1B RID: 40475 RVA: 0x003BC97C File Offset: 0x003BAB7C
+	// Token: 0x06009E54 RID: 40532 RVA: 0x003BEED8 File Offset: 0x003BD0D8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ReadWriteData(IBinaryReaderOrWriter _RW, bool _load)
 	{
@@ -198,7 +198,7 @@ public class WeatherManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009E1C RID: 40476 RVA: 0x003BCB78 File Offset: 0x003BAD78
+	// Token: 0x06009E55 RID: 40533 RVA: 0x003BF0D4 File Offset: 0x003BD2D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public WeatherManager.BiomeWeather FindBiomeWeather(int _id)
 	{
@@ -213,7 +213,7 @@ public class WeatherManager : MonoBehaviour
 		return null;
 	}
 
-	// Token: 0x06009E1D RID: 40477 RVA: 0x003BCBBC File Offset: 0x003BADBC
+	// Token: 0x06009E56 RID: 40534 RVA: 0x003BF118 File Offset: 0x003BD318
 	[PublicizedFrom(EAccessModifier.Private)]
 	public WeatherManager.BiomeWeather FindBiomeWeather(BiomeDefinition.BiomeType _type)
 	{
@@ -228,30 +228,30 @@ public class WeatherManager : MonoBehaviour
 		return null;
 	}
 
-	// Token: 0x06009E1E RID: 40478 RVA: 0x003BCC00 File Offset: 0x003BAE00
+	// Token: 0x06009E57 RID: 40535 RVA: 0x003BF15C File Offset: 0x003BD35C
 	public bool IsStorming(BiomeDefinition.BiomeType _type)
 	{
 		WeatherManager.BiomeWeather biomeWeather = WeatherManager.Instance.FindBiomeWeather(_type);
 		return biomeWeather != null && biomeWeather.stormState >= 2;
 	}
 
-	// Token: 0x06009E1F RID: 40479 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06009E58 RID: 40536 RVA: 0x000027FC File Offset: 0x000009FC
 	public static void ClearTemperatureOffSetHeights()
 	{
 	}
 
-	// Token: 0x06009E20 RID: 40480 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06009E59 RID: 40537 RVA: 0x000027FC File Offset: 0x000009FC
 	public static void AddTemperatureOffSetHeight(float height, float degreesOffset)
 	{
 	}
 
-	// Token: 0x06009E21 RID: 40481 RVA: 0x0003D372 File Offset: 0x0003B572
+	// Token: 0x06009E5A RID: 40538 RVA: 0x0003D30A File Offset: 0x0003B50A
 	public static float SeaLevel()
 	{
 		return 0f;
 	}
 
-	// Token: 0x06009E22 RID: 40482 RVA: 0x003BCC2A File Offset: 0x003BAE2A
+	// Token: 0x06009E5B RID: 40539 RVA: 0x003BF186 File Offset: 0x003BD386
 	public static float GetCloudThickness()
 	{
 		if (WeatherManager.forceClouds >= 0f)
@@ -265,29 +265,29 @@ public class WeatherManager : MonoBehaviour
 		return WeatherManager.currentWeather.parameters[2].value;
 	}
 
-	// Token: 0x06009E23 RID: 40483 RVA: 0x0003D372 File Offset: 0x0003B572
+	// Token: 0x06009E5C RID: 40540 RVA: 0x0003D30A File Offset: 0x0003B50A
 	public static float GetTemperature()
 	{
 		return 0f;
 	}
 
-	// Token: 0x06009E24 RID: 40484 RVA: 0x0003D372 File Offset: 0x0003B572
+	// Token: 0x06009E5D RID: 40541 RVA: 0x0003D30A File Offset: 0x0003B50A
 	public static float GetWindSpeed()
 	{
 		return 0f;
 	}
 
-	// Token: 0x06009E25 RID: 40485 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06009E5E RID: 40542 RVA: 0x000027FC File Offset: 0x000009FC
 	public static void EntityAddedToWorld(Entity entity)
 	{
 	}
 
-	// Token: 0x06009E26 RID: 40486 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06009E5F RID: 40543 RVA: 0x000027FC File Offset: 0x000009FC
 	public static void EntityRemovedFromWorld(Entity entity)
 	{
 	}
 
-	// Token: 0x06009E27 RID: 40487 RVA: 0x003BCC62 File Offset: 0x003BAE62
+	// Token: 0x06009E60 RID: 40544 RVA: 0x003BF1BE File Offset: 0x003BD3BE
 	public float GetCurrentSnowfallPercent()
 	{
 		if (WeatherManager.forceSnowfall < 0f && WeatherManager.currentWeather != null)
@@ -297,7 +297,7 @@ public class WeatherManager : MonoBehaviour
 		return WeatherManager.forceSnowfall;
 	}
 
-	// Token: 0x06009E28 RID: 40488 RVA: 0x003BCC8C File Offset: 0x003BAE8C
+	// Token: 0x06009E61 RID: 40545 RVA: 0x003BF1E8 File Offset: 0x003BD3E8
 	public float GetCurrentRainfallPercent()
 	{
 		if (WeatherManager.forceRain < 0f && WeatherManager.currentWeather != null)
@@ -307,7 +307,7 @@ public class WeatherManager : MonoBehaviour
 		return WeatherManager.forceRain;
 	}
 
-	// Token: 0x06009E29 RID: 40489 RVA: 0x003BCCB8 File Offset: 0x003BAEB8
+	// Token: 0x06009E62 RID: 40546 RVA: 0x003BF214 File Offset: 0x003BD414
 	public float GetCurrentWetPercent(EntityAlive _ea)
 	{
 		float num = 0f;
@@ -320,19 +320,19 @@ public class WeatherManager : MonoBehaviour
 		return Utils.FastMax(num, num2);
 	}
 
-	// Token: 0x06009E2A RID: 40490 RVA: 0x003BCD0B File Offset: 0x003BAF0B
+	// Token: 0x06009E63 RID: 40547 RVA: 0x003BF267 File Offset: 0x003BD467
 	public float GetCurrentCloudThicknessPercent()
 	{
 		return WeatherManager.GetCloudThickness() * 0.01f;
 	}
 
-	// Token: 0x06009E2B RID: 40491 RVA: 0x003BCD18 File Offset: 0x003BAF18
+	// Token: 0x06009E64 RID: 40548 RVA: 0x003BF274 File Offset: 0x003BD474
 	public float GetCurrentTemperatureValue()
 	{
 		return WeatherManager.GetTemperature();
 	}
 
-	// Token: 0x06009E2C RID: 40492 RVA: 0x003BCD1F File Offset: 0x003BAF1F
+	// Token: 0x06009E65 RID: 40549 RVA: 0x003BF27B File Offset: 0x003BD47B
 	public static void SetSimRandom(float _random)
 	{
 		WeatherManager.forceSimRandom = _random;
@@ -342,22 +342,22 @@ public class WeatherManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009E2D RID: 40493 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06009E66 RID: 40550 RVA: 0x000027FC File Offset: 0x000009FC
 	public static void ReloadSpectrums()
 	{
 	}
 
-	// Token: 0x06009E2E RID: 40494 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06009E67 RID: 40551 RVA: 0x000027FC File Offset: 0x000009FC
 	public void Start()
 	{
 	}
 
-	// Token: 0x06009E2F RID: 40495 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06009E68 RID: 40552 RVA: 0x000027FC File Offset: 0x000009FC
 	public void PushTransitions()
 	{
 	}
 
-	// Token: 0x06009E30 RID: 40496 RVA: 0x003BCD44 File Offset: 0x003BAF44
+	// Token: 0x06009E69 RID: 40553 RVA: 0x003BF2A0 File Offset: 0x003BD4A0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void GenerateWeatherServerFrameUpdate()
 	{
@@ -401,7 +401,7 @@ public class WeatherManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009E31 RID: 40497 RVA: 0x003BCE4C File Offset: 0x003BB04C
+	// Token: 0x06009E6A RID: 40554 RVA: 0x003BF3A8 File Offset: 0x003BD5A8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string CalcGlobalWeatherType()
 	{
@@ -421,7 +421,7 @@ public class WeatherManager : MonoBehaviour
 		return null;
 	}
 
-	// Token: 0x06009E32 RID: 40498 RVA: 0x003BCEAC File Offset: 0x003BB0AC
+	// Token: 0x06009E6B RID: 40555 RVA: 0x003BF408 File Offset: 0x003BD608
 	public void ForceWeather(string _weatherName, float _duration)
 	{
 		this.CustomWeatherName = _weatherName;
@@ -430,7 +430,7 @@ public class WeatherManager : MonoBehaviour
 		this.SetAllWeather(_weatherName);
 	}
 
-	// Token: 0x06009E33 RID: 40499 RVA: 0x003BCECC File Offset: 0x003BB0CC
+	// Token: 0x06009E6C RID: 40556 RVA: 0x003BF428 File Offset: 0x003BD628
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetAllWeather(string _weatherName)
 	{
@@ -444,7 +444,7 @@ public class WeatherManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009E34 RID: 40500 RVA: 0x003BCF18 File Offset: 0x003BB118
+	// Token: 0x06009E6D RID: 40557 RVA: 0x003BF474 File Offset: 0x003BD674
 	public void SetStorm(string _biomeName, int _duration)
 	{
 		for (int i = 0; i < this.biomeWeather.Count; i++)
@@ -458,20 +458,20 @@ public class WeatherManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009E35 RID: 40501 RVA: 0x003BCF70 File Offset: 0x003BB170
+	// Token: 0x06009E6E RID: 40558 RVA: 0x003BF4CC File Offset: 0x003BD6CC
 	public void TriggerUpdate()
 	{
 		this.weatherAllName = null;
 		this.weatherLastUpdateWorldTime = 0f;
 	}
 
-	// Token: 0x06009E36 RID: 40502 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06009E6F RID: 40559 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void GeneralReset()
 	{
 	}
 
-	// Token: 0x06009E37 RID: 40503 RVA: 0x003BCF84 File Offset: 0x003BB184
+	// Token: 0x06009E70 RID: 40560 RVA: 0x003BF4E0 File Offset: 0x003BD6E0
 	public void FrameUpdate()
 	{
 		if (GameManager.Instance == null || SkyManager.random == null)
@@ -494,13 +494,13 @@ public class WeatherManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009E38 RID: 40504 RVA: 0x003BCFFB File Offset: 0x003BB1FB
+	// Token: 0x06009E71 RID: 40561 RVA: 0x003BF557 File Offset: 0x003BD757
 	public void TriggerThunder(int _playWorldTime, Vector3 _pos)
 	{
 		EnvironmentAudioManager.Instance.TriggerThunder(_pos);
 	}
 
-	// Token: 0x06009E39 RID: 40505 RVA: 0x003BD008 File Offset: 0x003BB208
+	// Token: 0x06009E72 RID: 40562 RVA: 0x003BF564 File Offset: 0x003BD764
 	public void SendPackages()
 	{
 		this.CalcPackages();
@@ -509,7 +509,7 @@ public class WeatherManager : MonoBehaviour
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendPackage(package, true, -1, -1, -1, null, 192, false);
 	}
 
-	// Token: 0x06009E3A RID: 40506 RVA: 0x003BD04C File Offset: 0x003BB24C
+	// Token: 0x06009E73 RID: 40563 RVA: 0x003BF5A8 File Offset: 0x003BD7A8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CalcPackages()
 	{
@@ -530,7 +530,7 @@ public class WeatherManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009E3B RID: 40507 RVA: 0x003BD0F0 File Offset: 0x003BB2F0
+	// Token: 0x06009E74 RID: 40564 RVA: 0x003BF64C File Offset: 0x003BD84C
 	public override string ToString()
 	{
 		string text = string.Format("#{0}", this.biomeWeather.Count);
@@ -542,7 +542,7 @@ public class WeatherManager : MonoBehaviour
 		return text;
 	}
 
-	// Token: 0x06009E3C RID: 40508 RVA: 0x003BD14E File Offset: 0x003BB34E
+	// Token: 0x06009E75 RID: 40565 RVA: 0x003BF6AA File Offset: 0x003BD8AA
 	[Conditional("DEBUG_WEATHERNET")]
 	public void LogNet(string _format = "", params object[] _args)
 	{
@@ -550,149 +550,149 @@ public class WeatherManager : MonoBehaviour
 		Log.Warning(_format, _args);
 	}
 
-	// Token: 0x040077CB RID: 30667
+	// Token: 0x040077EF RID: 30703
 	public const ushort cVersion = 4;
 
-	// Token: 0x040077CC RID: 30668
+	// Token: 0x040077F0 RID: 30704
 	public static WeatherManager Instance;
 
-	// Token: 0x040077CD RID: 30669
+	// Token: 0x040077F1 RID: 30705
 	public const float cStormWarningDuration = 60f;
 
-	// Token: 0x040077CE RID: 30670
+	// Token: 0x040077F2 RID: 30706
 	public const int BaseTemperature = 70;
 
-	// Token: 0x040077CF RID: 30671
+	// Token: 0x040077F3 RID: 30707
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float cWeatherTransitionSeconds = 10f;
 
-	// Token: 0x040077D0 RID: 30672
+	// Token: 0x040077F4 RID: 30708
 	public List<WeatherManager.BiomeWeather> biomeWeather;
 
-	// Token: 0x040077D1 RID: 30673
+	// Token: 0x040077F5 RID: 30709
 	public static float forceClouds = -1f;
 
-	// Token: 0x040077D2 RID: 30674
+	// Token: 0x040077F6 RID: 30710
 	public static float forceRain = -1f;
 
-	// Token: 0x040077D3 RID: 30675
+	// Token: 0x040077F7 RID: 30711
 	public static float forceSnowfall = -1f;
 
-	// Token: 0x040077D4 RID: 30676
+	// Token: 0x040077F8 RID: 30712
 	public const float cForceTempDefault = -100f;
 
-	// Token: 0x040077D5 RID: 30677
+	// Token: 0x040077F9 RID: 30713
 	public static float forceTemperature = -100f;
 
-	// Token: 0x040077D6 RID: 30678
+	// Token: 0x040077FA RID: 30714
 	public static float forceWind = -1f;
 
-	// Token: 0x040077D7 RID: 30679
+	// Token: 0x040077FB RID: 30715
 	public static bool needToReUpdateWeatherSpectrums;
 
-	// Token: 0x040077D8 RID: 30680
+	// Token: 0x040077FC RID: 30716
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static float forceSimRandom = -1f;
 
-	// Token: 0x040077D9 RID: 30681
+	// Token: 0x040077FD RID: 30717
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const int cGracePeriodWorldTime = 22000;
 
-	// Token: 0x040077DA RID: 30682
+	// Token: 0x040077FE RID: 30718
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static int worldTime;
 
-	// Token: 0x040077DB RID: 30683
+	// Token: 0x040077FF RID: 30719
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public World world;
 
-	// Token: 0x040077DC RID: 30684
+	// Token: 0x04007800 RID: 30720
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static GameRandom gameRand;
 
-	// Token: 0x040077DD RID: 30685
+	// Token: 0x04007801 RID: 30721
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool isGameModeNormal;
 
-	// Token: 0x040077DE RID: 30686
+	// Token: 0x04007802 RID: 30722
 	public static bool inWeatherGracePeriod = true;
 
-	// Token: 0x040077DF RID: 30687
+	// Token: 0x04007803 RID: 30723
 	public static WeatherManager.BiomeWeather currentWeather;
 
-	// Token: 0x040077E0 RID: 30688
+	// Token: 0x04007804 RID: 30724
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public WeatherPackage[] weatherPackages;
 
-	// Token: 0x040077E1 RID: 30689
+	// Token: 0x04007805 RID: 30725
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float cLightningDelayMin = 30f;
 
-	// Token: 0x040077E2 RID: 30690
+	// Token: 0x04007806 RID: 30726
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float cLightningDelayMax = 60f;
 
-	// Token: 0x040077E3 RID: 30691
+	// Token: 0x04007807 RID: 30727
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float thunderDelay = 30f;
 
-	// Token: 0x040077E4 RID: 30692
+	// Token: 0x04007808 RID: 30728
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static float stormFog;
 
-	// Token: 0x040077E5 RID: 30693
+	// Token: 0x04007809 RID: 30729
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int frameCount = -1;
 
-	// Token: 0x040077E6 RID: 30694
+	// Token: 0x0400780A RID: 30730
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 playerPosition;
 
-	// Token: 0x040077E7 RID: 30695
+	// Token: 0x0400780B RID: 30731
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float checkPlayerMoveTime;
 
-	// Token: 0x040077E8 RID: 30696
+	// Token: 0x0400780C RID: 30732
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static MemoryStream loadData;
 
-	// Token: 0x040077E9 RID: 30697
+	// Token: 0x0400780D RID: 30733
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public string weatherAllName;
 
-	// Token: 0x040077EA RID: 30698
+	// Token: 0x0400780E RID: 30734
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float weatherLastUpdateWorldTime;
 
-	// Token: 0x040077EB RID: 30699
+	// Token: 0x0400780F RID: 30735
 	public string CustomWeatherName = "";
 
-	// Token: 0x040077EC RID: 30700
+	// Token: 0x04007810 RID: 30736
 	public float CustomWeatherTime = -1f;
 
-	// Token: 0x020013AA RID: 5034
+	// Token: 0x020013AF RID: 5039
 	[Serializable]
 	public class Param
 	{
-		// Token: 0x06009E3F RID: 40511 RVA: 0x003BD1EF File Offset: 0x003BB3EF
+		// Token: 0x06009E78 RID: 40568 RVA: 0x003BF74B File Offset: 0x003BD94B
 		public Param(float _value, float _step1Time = 0.25f)
 		{
 			this.name = "Param";
@@ -701,7 +701,7 @@ public class WeatherManager : MonoBehaviour
 			this.step1Time = _step1Time;
 		}
 
-		// Token: 0x06009E40 RID: 40512 RVA: 0x003BD218 File Offset: 0x003BB418
+		// Token: 0x06009E79 RID: 40569 RVA: 0x003BF774 File Offset: 0x003BD974
 		public void FrameUpdate()
 		{
 			float time = Time.time;
@@ -742,21 +742,21 @@ public class WeatherManager : MonoBehaviour
 			}
 		}
 
-		// Token: 0x06009E41 RID: 40513 RVA: 0x003BD2DF File Offset: 0x003BB4DF
+		// Token: 0x06009E7A RID: 40570 RVA: 0x003BF83B File Offset: 0x003BDA3B
 		public void Clamp()
 		{
 			this.value = Utils.FastClamp01(this.value);
 			this.target = Utils.FastClamp01(this.target);
 		}
 
-		// Token: 0x06009E42 RID: 40514 RVA: 0x003BD303 File Offset: 0x003BB503
+		// Token: 0x06009E7B RID: 40571 RVA: 0x003BF85F File Offset: 0x003BDA5F
 		public void Set(float _value)
 		{
 			this.value = _value;
 			this.target = _value;
 		}
 
-		// Token: 0x06009E43 RID: 40515 RVA: 0x003BD313 File Offset: 0x003BB513
+		// Token: 0x06009E7C RID: 40572 RVA: 0x003BF86F File Offset: 0x003BDA6F
 		public void SetTarget(float _target)
 		{
 			if (this.target == _target)
@@ -767,29 +767,29 @@ public class WeatherManager : MonoBehaviour
 			this.lastTime = Time.time;
 		}
 
-		// Token: 0x040077ED RID: 30701
+		// Token: 0x04007811 RID: 30737
 		public string name;
 
-		// Token: 0x040077EE RID: 30702
+		// Token: 0x04007812 RID: 30738
 		public float value;
 
-		// Token: 0x040077EF RID: 30703
+		// Token: 0x04007813 RID: 30739
 		public float target;
 
-		// Token: 0x040077F0 RID: 30704
+		// Token: 0x04007814 RID: 30740
 		public float step1Time;
 
-		// Token: 0x040077F1 RID: 30705
+		// Token: 0x04007815 RID: 30741
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public float lastTime;
 	}
 
-	// Token: 0x020013AB RID: 5035
+	// Token: 0x020013B0 RID: 5040
 	[Serializable]
 	public class BiomeWeather
 	{
-		// Token: 0x06009E44 RID: 40516 RVA: 0x003BD334 File Offset: 0x003BB534
+		// Token: 0x06009E7D RID: 40573 RVA: 0x003BF890 File Offset: 0x003BDA90
 		public BiomeWeather(BiomeDefinition _definition)
 		{
 			this.biomeDefinition = _definition;
@@ -800,25 +800,25 @@ public class WeatherManager : MonoBehaviour
 			this.parameters[0].step1Time = 0.15f;
 		}
 
-		// Token: 0x06009E45 RID: 40517 RVA: 0x003BD3C5 File Offset: 0x003BB5C5
+		// Token: 0x06009E7E RID: 40574 RVA: 0x003BF921 File Offset: 0x003BDB21
 		public float CloudThickness()
 		{
 			return this.parameters[2].value;
 		}
 
-		// Token: 0x06009E46 RID: 40518 RVA: 0x003BD3D4 File Offset: 0x003BB5D4
+		// Token: 0x06009E7F RID: 40575 RVA: 0x003BF930 File Offset: 0x003BDB30
 		public float FogPercent()
 		{
 			return this.parameters[4].value * 0.01f + WeatherManager.stormFog;
 		}
 
-		// Token: 0x06009E47 RID: 40519 RVA: 0x003BD3EF File Offset: 0x003BB5EF
+		// Token: 0x06009E80 RID: 40576 RVA: 0x003BF94B File Offset: 0x003BDB4B
 		public float Wind()
 		{
 			return this.parameters[3].value;
 		}
 
-		// Token: 0x06009E48 RID: 40520 RVA: 0x003BD400 File Offset: 0x003BB600
+		// Token: 0x06009E81 RID: 40577 RVA: 0x003BF95C File Offset: 0x003BDB5C
 		public void FrameUpdate(bool _isServer)
 		{
 			WeatherManager.Param[] array = this.parameters;
@@ -858,7 +858,7 @@ public class WeatherManager : MonoBehaviour
 			}
 		}
 
-		// Token: 0x06009E49 RID: 40521 RVA: 0x003BD560 File Offset: 0x003BB760
+		// Token: 0x06009E82 RID: 40578 RVA: 0x003BFABC File Offset: 0x003BDCBC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void CalcGlobalTemperature(float _precipitation, float _cloudThickness, ref float _temperature)
 		{
@@ -872,7 +872,7 @@ public class WeatherManager : MonoBehaviour
 			_temperature += (-num2 + 1f) * -7.5f;
 		}
 
-		// Token: 0x06009E4A RID: 40522 RVA: 0x003BD5B8 File Offset: 0x003BB7B8
+		// Token: 0x06009E83 RID: 40579 RVA: 0x003BFB14 File Offset: 0x003BDD14
 		public void ParamsFrameUpdate()
 		{
 			for (int i = 0; i < this.parameters.Length; i++)
@@ -885,7 +885,7 @@ public class WeatherManager : MonoBehaviour
 			this.snowFallParam.FrameUpdate();
 		}
 
-		// Token: 0x06009E4B RID: 40523 RVA: 0x003BD60C File Offset: 0x003BB80C
+		// Token: 0x06009E84 RID: 40580 RVA: 0x003BFB68 File Offset: 0x003BDD68
 		public void Reset()
 		{
 			this.stormWorldTime = 0;
@@ -899,7 +899,7 @@ public class WeatherManager : MonoBehaviour
 			this.snowFallParam.Set(0f);
 		}
 
-		// Token: 0x06009E4C RID: 40524 RVA: 0x003BD67C File Offset: 0x003BB87C
+		// Token: 0x06009E85 RID: 40581 RVA: 0x003BFBD8 File Offset: 0x003BDDD8
 		public void ServerTimeUpdate(int _worldTime, float _freq)
 		{
 			if (_freq == 0f)
@@ -964,7 +964,7 @@ public class WeatherManager : MonoBehaviour
 			}
 		}
 
-		// Token: 0x06009E4D RID: 40525 RVA: 0x003BD818 File Offset: 0x003BBA18
+		// Token: 0x06009E86 RID: 40582 RVA: 0x003BFD74 File Offset: 0x003BDF74
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void SetWeather(int _worldTime, float _rand)
 		{
@@ -980,7 +980,7 @@ public class WeatherManager : MonoBehaviour
 			}
 		}
 
-		// Token: 0x06009E4E RID: 40526 RVA: 0x003BD878 File Offset: 0x003BBA78
+		// Token: 0x06009E87 RID: 40583 RVA: 0x003BFDD4 File Offset: 0x003BDFD4
 		public void SetWeather(string name)
 		{
 			if (this.biomeDefinition != null)
@@ -995,7 +995,7 @@ public class WeatherManager : MonoBehaviour
 			}
 		}
 
-		// Token: 0x06009E4F RID: 40527 RVA: 0x003BD8C8 File Offset: 0x003BBAC8
+		// Token: 0x06009E88 RID: 40584 RVA: 0x003BFE24 File Offset: 0x003BE024
 		public override string ToString()
 		{
 			string text = string.Format("{0}: {1}, nxtT{2}, ", this.biomeDefinition.m_sBiomeName, this.biomeDefinition.weatherName, this.nextRandWorldTime);
@@ -1009,47 +1009,47 @@ public class WeatherManager : MonoBehaviour
 			return text + string.Format("storm WT {0}, dur {1}, state {2}", this.stormWorldTime, this.stormDuration, this.stormState);
 		}
 
-		// Token: 0x040077F2 RID: 30706
+		// Token: 0x04007816 RID: 30742
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public const float cStep1Time = 0.15f;
 
-		// Token: 0x040077F3 RID: 30707
+		// Token: 0x04007817 RID: 30743
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public const float cPrecipitationPercentVisibleMin = 0.3f;
 
-		// Token: 0x040077F4 RID: 30708
+		// Token: 0x04007818 RID: 30744
 		public BiomeDefinition biomeDefinition;
 
-		// Token: 0x040077F5 RID: 30709
+		// Token: 0x04007819 RID: 30745
 		public int stormWorldTime;
 
-		// Token: 0x040077F6 RID: 30710
+		// Token: 0x0400781A RID: 30746
 		public int stormDuration;
 
-		// Token: 0x040077F7 RID: 30711
+		// Token: 0x0400781B RID: 30747
 		public int stormState;
 
-		// Token: 0x040077F8 RID: 30712
+		// Token: 0x0400781C RID: 30748
 		public int stormIndex;
 
-		// Token: 0x040077F9 RID: 30713
+		// Token: 0x0400781D RID: 30749
 		public int nextRandWorldTime;
 
-		// Token: 0x040077FA RID: 30714
+		// Token: 0x0400781E RID: 30750
 		public byte remainingSeconds;
 
-		// Token: 0x040077FB RID: 30715
+		// Token: 0x0400781F RID: 30751
 		public WeatherManager.Param[] parameters = new WeatherManager.Param[5];
 
-		// Token: 0x040077FC RID: 30716
+		// Token: 0x04007820 RID: 30752
 		public float[] parameterFinals = new float[5];
 
-		// Token: 0x040077FD RID: 30717
+		// Token: 0x04007821 RID: 30753
 		public WeatherManager.Param rainParam = new WeatherManager.Param(0f, 0.25f);
 
-		// Token: 0x040077FE RID: 30718
+		// Token: 0x04007822 RID: 30754
 		public WeatherManager.Param snowFallParam = new WeatherManager.Param(0f, 0.25f);
 	}
 }

@@ -3,8 +3,8 @@
 // Token: 0x02000062 RID: 98
 public static class Submission
 {
-	// Token: 0x1700002A RID: 42
-	// (get) Token: 0x060001E1 RID: 481 RVA: 0x00010E10 File Offset: 0x0000F010
+	// Token: 0x17000029 RID: 41
+	// (get) Token: 0x060001E0 RID: 480 RVA: 0x00010C44 File Offset: 0x0000EE44
 	public static bool Enabled
 	{
 		get

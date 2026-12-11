@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x0200027B RID: 635
+// Token: 0x0200027A RID: 634
 public static class ChunkResetCommandHelpers
 {
-	// Token: 0x060012A6 RID: 4774 RVA: 0x00074878 File Offset: 0x00072A78
+	// Token: 0x060012B1 RID: 4785 RVA: 0x00074940 File Offset: 0x00072B40
 	public static bool TryParseProtectionMode(List<string> _params, out ChunkProtectionLevel _protection, out int _pmode)
 	{
 		_protection = ChunkProtectionLevel.All;
@@ -42,7 +42,7 @@ public static class ChunkResetCommandHelpers
 		return true;
 	}
 
-	// Token: 0x060012A7 RID: 4775 RVA: 0x00074944 File Offset: 0x00072B44
+	// Token: 0x060012B2 RID: 4786 RVA: 0x00074A0C File Offset: 0x00072C0C
 	public static bool TryParseGroupingMode(List<string> _params, out EnumResetUnprotectedChunksGroupingMode _grouping)
 	{
 		_grouping = EnumResetUnprotectedChunksGroupingMode.GroupedPOIs;
@@ -61,7 +61,7 @@ public static class ChunkResetCommandHelpers
 		return true;
 	}
 
-	// Token: 0x060012A8 RID: 4776 RVA: 0x000749C4 File Offset: 0x00072BC4
+	// Token: 0x060012B3 RID: 4787 RVA: 0x00074A8C File Offset: 0x00072C8C
 	public static bool TryParseRegion(List<string> _params, out int? _regionX, out int? _regionZ)
 	{
 		_regionX = null;
@@ -83,7 +83,7 @@ public static class ChunkResetCommandHelpers
 		return true;
 	}
 
-	// Token: 0x060012A9 RID: 4777 RVA: 0x00074A6C File Offset: 0x00072C6C
+	// Token: 0x060012B4 RID: 4788 RVA: 0x00074B34 File Offset: 0x00072D34
 	public static void ExecuteReset(ChunkProtectionLevel _protectionMask, EnumResetUnprotectedChunksGroupingMode _groupingMode, int? _regionX, int? _regionZ, string _opName)
 	{
 		World world = GameManager.Instance.World;
@@ -128,7 +128,7 @@ public static class ChunkResetCommandHelpers
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output(string.Format("{0} complete. Reset {1} chunks.", _opName, hashSetLong.Count));
 	}
 
-	// Token: 0x060012AA RID: 4778 RVA: 0x00074C44 File Offset: 0x00072E44
+	// Token: 0x060012B5 RID: 4789 RVA: 0x00074D0C File Offset: 0x00072F0C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int FindFlag(List<string> _params, params string[] _flags)
 	{

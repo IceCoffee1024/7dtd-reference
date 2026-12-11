@@ -5,10 +5,10 @@ using Unity.XGamingRuntime;
 
 namespace Platform.XBL
 {
-	// Token: 0x02001C76 RID: 7286
+	// Token: 0x02001C8A RID: 7306
 	public class UserPrivilegeHelper
 	{
-		// Token: 0x0600D824 RID: 55332 RVA: 0x004D73D8 File Offset: 0x004D55D8
+		// Token: 0x0600D8A0 RID: 55456 RVA: 0x004DABB8 File Offset: 0x004D8DB8
 		public UserPrivilegeHelper(XUserHandle userHandle)
 		{
 			this.AllAllowed = new PrivilegeState[]
@@ -23,7 +23,7 @@ namespace Platform.XBL
 			this.CrossPlayAllowed = new PrivilegeState[] { this.CrossPlay };
 		}
 
-		// Token: 0x0600D825 RID: 55333 RVA: 0x004D749B File Offset: 0x004D569B
+		// Token: 0x0600D8A1 RID: 55457 RVA: 0x004DAC7B File Offset: 0x004D8E7B
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static IEnumerator ResolveAllowed(bool canPrompt, CoroutineCancellationToken _cancellationToken = null, params PrivilegeState[] privilegeStates)
 		{
@@ -35,7 +35,7 @@ namespace Platform.XBL
 			return privilegeStates.ResolveWithPrompt(_cancellationToken);
 		}
 
-		// Token: 0x0600D826 RID: 55334 RVA: 0x004D74B8 File Offset: 0x004D56B8
+		// Token: 0x0600D8A2 RID: 55458 RVA: 0x004DAC98 File Offset: 0x004D8E98
 		public IEnumerator ResolvePermissions(EUserPerms _perms, bool _canPrompt, CoroutineCancellationToken _cancellationToken = null)
 		{
 			if (_perms.HasMultiplayer() || _perms.HasHostMultiplayer())
@@ -66,28 +66,28 @@ namespace Platform.XBL
 			yield break;
 		}
 
-		// Token: 0x0400A421 RID: 42017
+		// Token: 0x0400A494 RID: 42132
 		public readonly PrivilegeState Multiplayer;
 
-		// Token: 0x0400A422 RID: 42018
+		// Token: 0x0400A495 RID: 42133
 		public readonly PrivilegeState Communications;
 
-		// Token: 0x0400A423 RID: 42019
+		// Token: 0x0400A496 RID: 42134
 		public readonly PrivilegeState CrossPlay;
 
-		// Token: 0x0400A424 RID: 42020
+		// Token: 0x0400A497 RID: 42135
 		public readonly PrivilegeState UserGeneratedContent;
 
-		// Token: 0x0400A425 RID: 42021
+		// Token: 0x0400A498 RID: 42136
 		public readonly PrivilegeState[] AllAllowed;
 
-		// Token: 0x0400A426 RID: 42022
+		// Token: 0x0400A499 RID: 42137
 		public readonly PrivilegeState[] MultiplayerAllowed;
 
-		// Token: 0x0400A427 RID: 42023
+		// Token: 0x0400A49A RID: 42138
 		public readonly PrivilegeState[] CommunicationAllowed;
 
-		// Token: 0x0400A428 RID: 42024
+		// Token: 0x0400A49B RID: 42139
 		public readonly PrivilegeState[] CrossPlayAllowed;
 	}
 }

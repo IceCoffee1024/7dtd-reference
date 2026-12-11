@@ -3,10 +3,10 @@ using System.Buffers.Binary;
 using System.IO;
 using Force.Crc32;
 
-// Token: 0x02000AD4 RID: 2772
+// Token: 0x02000AD6 RID: 2774
 public static class SignStoreIO
 {
-	// Token: 0x06005291 RID: 21137 RVA: 0x001FA190 File Offset: 0x001F8390
+	// Token: 0x060052B4 RID: 21172 RVA: 0x001FAC98 File Offset: 0x001F8E98
 	public unsafe static void BeginImage(PooledExpandableMemoryStream image)
 	{
 		image.SetLength(0L);
@@ -16,7 +16,7 @@ public static class SignStoreIO
 		image.Write(span);
 	}
 
-	// Token: 0x06005292 RID: 21138 RVA: 0x001FA1D0 File Offset: 0x001F83D0
+	// Token: 0x060052B5 RID: 21173 RVA: 0x001FACD8 File Offset: 0x001F8ED8
 	public unsafe static void FinalizeImage(PooledExpandableMemoryStream image, uint magic, int version, int recordCount, byte flags = 0)
 	{
 		long num = image.Length - 32L;
@@ -39,7 +39,7 @@ public static class SignStoreIO
 		image.Position = 0L;
 	}
 
-	// Token: 0x06005293 RID: 21139 RVA: 0x001FA2AA File Offset: 0x001F84AA
+	// Token: 0x060052B6 RID: 21174 RVA: 0x001FADB2 File Offset: 0x001F8FB2
 	public static void WriteWithBackup(string path, PooledExpandableMemoryStream image)
 	{
 		image.Position = 0L;
@@ -50,7 +50,7 @@ public static class SignStoreIO
 		}
 	}
 
-	// Token: 0x06005294 RID: 21140 RVA: 0x001FA2E0 File Offset: 0x001F84E0
+	// Token: 0x060052B7 RID: 21175 RVA: 0x001FADE8 File Offset: 0x001F8FE8
 	public static bool TryReadAllBytes(string logTag, string path, out byte[] image)
 	{
 		image = null;
@@ -103,7 +103,7 @@ public static class SignStoreIO
 		return flag;
 	}
 
-	// Token: 0x06005295 RID: 21141 RVA: 0x001FA41C File Offset: 0x001F861C
+	// Token: 0x060052B8 RID: 21176 RVA: 0x001FAF24 File Offset: 0x001F9124
 	public unsafe static bool TryValidateHeader(string logTag, string path, byte[] image, uint magic, int minReadableVersion, int currentVersion, out int version, out int recordCount, out byte flags)
 	{
 		version = 0;
@@ -138,9 +138,9 @@ public static class SignStoreIO
 		return true;
 	}
 
-	// Token: 0x04004034 RID: 16436
+	// Token: 0x04004048 RID: 16456
 	public const int cHeaderSize = 32;
 
-	// Token: 0x04004035 RID: 16437
+	// Token: 0x04004049 RID: 16457
 	public const string cBackupExt = ".bak";
 }

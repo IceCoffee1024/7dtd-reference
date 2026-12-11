@@ -4,12 +4,12 @@ using System.Globalization;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020004BE RID: 1214
+// Token: 0x020004BD RID: 1213
 [Preserve]
 public class EntityHuman : EntityEnemy
 {
-	// Token: 0x1700043A RID: 1082
-	// (get) Token: 0x06002625 RID: 9765 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000439 RID: 1081
+	// (get) Token: 0x0600262F RID: 9775 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override Entity.EnumPositionUpdateMovementType positionUpdateMovementType
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -19,14 +19,14 @@ public class EntityHuman : EntityEnemy
 		}
 	}
 
-	// Token: 0x06002626 RID: 9766 RVA: 0x000E9A20 File Offset: 0x000E7C20
+	// Token: 0x06002630 RID: 9776 RVA: 0x000E9AD0 File Offset: 0x000E7CD0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Awake()
 	{
 		base.Awake();
 	}
 
-	// Token: 0x06002627 RID: 9767 RVA: 0x000E9A28 File Offset: 0x000E7C28
+	// Token: 0x06002631 RID: 9777 RVA: 0x000E9AD8 File Offset: 0x000E7CD8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void InitCommon()
 	{
@@ -37,7 +37,7 @@ public class EntityHuman : EntityEnemy
 		}
 	}
 
-	// Token: 0x06002628 RID: 9768 RVA: 0x000E9A40 File Offset: 0x000E7C40
+	// Token: 0x06002632 RID: 9778 RVA: 0x000E9AF0 File Offset: 0x000E7CF0
 	public override void CopyPropertiesFromEntityClass()
 	{
 		base.CopyPropertiesFromEntityClass();
@@ -48,7 +48,7 @@ public class EntityHuman : EntityEnemy
 		}
 	}
 
-	// Token: 0x06002629 RID: 9769 RVA: 0x000E9AAC File Offset: 0x000E7CAC
+	// Token: 0x06002633 RID: 9779 RVA: 0x000E9B5C File Offset: 0x000E7D5C
 	public override void OnAddedToWorld()
 	{
 		base.OnAddedToWorld();
@@ -82,13 +82,13 @@ public class EntityHuman : EntityEnemy
 		this.SetupHandItem();
 	}
 
-	// Token: 0x0600262A RID: 9770 RVA: 0x000E9BA7 File Offset: 0x000E7DA7
+	// Token: 0x06002634 RID: 9780 RVA: 0x000E9C57 File Offset: 0x000E7E57
 	public virtual void SetupHandItem()
 	{
 		this.ShowHoldingItem(false);
 	}
 
-	// Token: 0x0600262B RID: 9771 RVA: 0x000E9BB0 File Offset: 0x000E7DB0
+	// Token: 0x06002635 RID: 9781 RVA: 0x000E9C60 File Offset: 0x000E7E60
 	public override void OnUpdateLive()
 	{
 		base.OnUpdateLive();
@@ -151,13 +151,13 @@ public class EntityHuman : EntityEnemy
 		}
 	}
 
-	// Token: 0x0600262C RID: 9772 RVA: 0x000E9D79 File Offset: 0x000E7F79
+	// Token: 0x06002636 RID: 9782 RVA: 0x000E9E29 File Offset: 0x000E8029
 	public bool IsStormEffected()
 	{
 		return base.GetSpawnerSource() == EnumSpawnerSource.Biome && this.biomeStandingOn != null && this.biomeStandingOn.m_BiomeType != BiomeDefinition.BiomeType.PineForest && WeatherManager.Instance.IsStorming(this.biomeStandingOn.m_BiomeType);
 	}
 
-	// Token: 0x0600262D RID: 9773 RVA: 0x000E9DB4 File Offset: 0x000E7FB4
+	// Token: 0x06002637 RID: 9783 RVA: 0x000E9E64 File Offset: 0x000E8064
 	public override Ray GetLookRay()
 	{
 		Ray ray;
@@ -176,7 +176,7 @@ public class EntityHuman : EntityEnemy
 		return ray;
 	}
 
-	// Token: 0x0600262E RID: 9774 RVA: 0x000E9E2B File Offset: 0x000E802B
+	// Token: 0x06002638 RID: 9784 RVA: 0x000E9EDB File Offset: 0x000E80DB
 	public override Vector3 GetLookVector()
 	{
 		if (this.lookAtPosition.Equals(Vector3.zero))
@@ -186,8 +186,8 @@ public class EntityHuman : EntityEnemy
 		return this.lookAtPosition - this.getHeadPosition();
 	}
 
-	// Token: 0x1700043B RID: 1083
-	// (get) Token: 0x0600262F RID: 9775 RVA: 0x000E9E58 File Offset: 0x000E8058
+	// Token: 0x1700043A RID: 1082
+	// (get) Token: 0x06002639 RID: 9785 RVA: 0x000E9F08 File Offset: 0x000E8108
 	public override bool IsRunning
 	{
 		get
@@ -209,7 +209,7 @@ public class EntityHuman : EntityEnemy
 		}
 	}
 
-	// Token: 0x06002630 RID: 9776 RVA: 0x000E9EA0 File Offset: 0x000E80A0
+	// Token: 0x0600263A RID: 9786 RVA: 0x000E9F50 File Offset: 0x000E8150
 	public override float GetMoveSpeed()
 	{
 		if (this.IsBloodMoon)
@@ -235,7 +235,7 @@ public class EntityHuman : EntityEnemy
 		return EffectManager.GetValue(PassiveEffects.CrouchSpeed, null, this.moveSpeed, this, null, default(FastTags<TagGroup.Global>), true, true, true, true, true, 1, true, false);
 	}
 
-	// Token: 0x06002631 RID: 9777 RVA: 0x000E9F74 File Offset: 0x000E8174
+	// Token: 0x0600263B RID: 9787 RVA: 0x000EA024 File Offset: 0x000E8224
 	public override float GetMoveSpeedAggro()
 	{
 		EnumGamePrefs enumGamePrefs = EnumGamePrefs.ZombieMove;
@@ -283,7 +283,7 @@ public class EntityHuman : EntityEnemy
 		return EffectManager.GetValue(PassiveEffects.RunSpeed, null, num2, this, null, default(FastTags<TagGroup.Global>), true, true, true, true, true, 1, true, false);
 	}
 
-	// Token: 0x06002632 RID: 9778 RVA: 0x000EA0B8 File Offset: 0x000E82B8
+	// Token: 0x0600263C RID: 9788 RVA: 0x000EA168 File Offset: 0x000E8368
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void MoveSpeedPatternTick()
 	{
@@ -304,7 +304,7 @@ public class EntityHuman : EntityEnemy
 		}
 	}
 
-	// Token: 0x06002633 RID: 9779 RVA: 0x000EA145 File Offset: 0x000E8345
+	// Token: 0x0600263D RID: 9789 RVA: 0x000EA1F5 File Offset: 0x000E83F5
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override float getNextStepSoundDistance()
 	{
@@ -315,13 +315,13 @@ public class EntityHuman : EntityEnemy
 		return 1.5f;
 	}
 
-	// Token: 0x06002634 RID: 9780 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600263E RID: 9790 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void updateStepSound(float _distX, float _distZ, float _rotYDelta)
 	{
 	}
 
-	// Token: 0x06002635 RID: 9781 RVA: 0x000EA15C File Offset: 0x000E835C
+	// Token: 0x0600263F RID: 9791 RVA: 0x000EA20C File Offset: 0x000E840C
 	public override void MoveEntityHeaded(Vector3 _direction, bool _isDirAbsolute)
 	{
 		if (this.walkType == 21 && this.Jumping)
@@ -359,7 +359,7 @@ public class EntityHuman : EntityEnemy
 		base.MoveEntityHeaded(_direction, _isDirAbsolute);
 	}
 
-	// Token: 0x06002636 RID: 9782 RVA: 0x000EA298 File Offset: 0x000E8498
+	// Token: 0x06002640 RID: 9792 RVA: 0x000EA348 File Offset: 0x000E8548
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void UpdateJump()
 	{
@@ -385,7 +385,7 @@ public class EntityHuman : EntityEnemy
 		this.accumulatedRootMotion.y = 0f;
 	}
 
-	// Token: 0x06002637 RID: 9783 RVA: 0x000EA331 File Offset: 0x000E8531
+	// Token: 0x06002641 RID: 9793 RVA: 0x000EA3E1 File Offset: 0x000E85E1
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void EndJump()
 	{
@@ -393,7 +393,7 @@ public class EntityHuman : EntityEnemy
 		this.IsRotateToGroundFlat = false;
 	}
 
-	// Token: 0x06002638 RID: 9784 RVA: 0x000EA340 File Offset: 0x000E8540
+	// Token: 0x06002642 RID: 9794 RVA: 0x000EA3F0 File Offset: 0x000E85F0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool ExecuteFallBehavior(EntityAlive.FallBehavior behavior, float _distance, Vector3 _fallMotion)
 	{
@@ -435,7 +435,7 @@ public class EntityHuman : EntityEnemy
 		return true;
 	}
 
-	// Token: 0x06002639 RID: 9785 RVA: 0x000EA48C File Offset: 0x000E868C
+	// Token: 0x06002643 RID: 9795 RVA: 0x000EA53C File Offset: 0x000E873C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool ExecuteDestroyBlockBehavior(EntityAlive.DestroyBlockBehavior behavior, ItemActionAttack.AttackHitInfo attackHitInfo)
 	{
@@ -469,7 +469,7 @@ public class EntityHuman : EntityEnemy
 		return true;
 	}
 
-	// Token: 0x0600263A RID: 9786 RVA: 0x000EA5D4 File Offset: 0x000E87D4
+	// Token: 0x06002644 RID: 9796 RVA: 0x000EA684 File Offset: 0x000E8884
 	public override int DamageEntity(DamageSource _damageSource, int _strength, bool _criticalHit, float impulseScale)
 	{
 		if (_damageSource.GetDamageType() == EnumDamageTypes.Falling && this.rand.RandomFloat >= 0.25f)
@@ -484,14 +484,14 @@ public class EntityHuman : EntityEnemy
 		return base.DamageEntity(_damageSource, _strength, _criticalHit, impulseScale);
 	}
 
-	// Token: 0x0600263B RID: 9787 RVA: 0x000EA621 File Offset: 0x000E8821
+	// Token: 0x06002645 RID: 9797 RVA: 0x000EA6D1 File Offset: 0x000E88D1
 	public static void SetupRageChance(float chance, int index)
 	{
 		EntityHuman.rageChance = chance;
 		EntityHuman.superRageChance = EntityHuman.superRageChances[index];
 	}
 
-	// Token: 0x0600263C RID: 9788 RVA: 0x000EA638 File Offset: 0x000E8838
+	// Token: 0x06002646 RID: 9798 RVA: 0x000EA6E8 File Offset: 0x000E88E8
 	public override void ProcessDamageResponseLocal(DamageResponse _dmResponse)
 	{
 		base.ProcessDamageResponseLocal(_dmResponse);
@@ -516,7 +516,7 @@ public class EntityHuman : EntityEnemy
 		}
 	}
 
-	// Token: 0x0600263D RID: 9789 RVA: 0x000EA6FD File Offset: 0x000E88FD
+	// Token: 0x06002647 RID: 9799 RVA: 0x000EA7AD File Offset: 0x000E89AD
 	public bool StartRage(float speedPercent, float time)
 	{
 		if (speedPercent >= this.moveSpeedRagePer)
@@ -528,20 +528,20 @@ public class EntityHuman : EntityEnemy
 		return false;
 	}
 
-	// Token: 0x0600263E RID: 9790 RVA: 0x000EA719 File Offset: 0x000E8919
+	// Token: 0x06002648 RID: 9800 RVA: 0x000EA7C9 File Offset: 0x000E89C9
 	public void StopRage()
 	{
 		this.moveSpeedRagePer = 0f;
 		this.moveSpeedScaleTime = 0f;
 	}
 
-	// Token: 0x0600263F RID: 9791 RVA: 0x000EA731 File Offset: 0x000E8931
+	// Token: 0x06002649 RID: 9801 RVA: 0x000EA7E1 File Offset: 0x000E89E1
 	public override void OnEntityDeath()
 	{
 		base.OnEntityDeath();
 	}
 
-	// Token: 0x06002640 RID: 9792 RVA: 0x000EA73C File Offset: 0x000E893C
+	// Token: 0x0600264A RID: 9802 RVA: 0x000EA7EC File Offset: 0x000E89EC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void AnalyticsSendDeath(DamageResponse _dmResponse)
 	{
@@ -566,7 +566,7 @@ public class EntityHuman : EntityEnemy
 		GameSparksCollector.IncrementCounter(GameSparksCollector.GSDataKey.ZombiesKilledBy, text, 1, true, GameSparksCollector.GSDataCollection.SessionUpdates);
 	}
 
-	// Token: 0x06002641 RID: 9793 RVA: 0x000EA78C File Offset: 0x000E898C
+	// Token: 0x0600264B RID: 9803 RVA: 0x000EA83C File Offset: 0x000E8A3C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void TurnIntoCrawler()
 	{
@@ -581,7 +581,7 @@ public class EntityHuman : EntityEnemy
 		this.bCanClimbLadders = false;
 	}
 
-	// Token: 0x06002642 RID: 9794 RVA: 0x000EA80A File Offset: 0x000E8A0A
+	// Token: 0x0600264C RID: 9804 RVA: 0x000EA8BA File Offset: 0x000E8ABA
 	public override void BuffAdded(BuffValue _buff)
 	{
 		if (_buff.BuffClass.DamageType == EnumDamageTypes.Electrical)
@@ -590,75 +590,75 @@ public class EntityHuman : EntityEnemy
 		}
 	}
 
-	// Token: 0x04001C76 RID: 7286
-	public ulong timeToDie;
-
-	// Token: 0x04001C77 RID: 7287
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float moveSpeedRagePer;
-
-	// Token: 0x04001C78 RID: 7288
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float moveSpeedScaleTime;
-
 	// Token: 0x04001C79 RID: 7289
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float fallTime;
+	public ulong timeToDie;
 
 	// Token: 0x04001C7A RID: 7290
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float fallThresholdTime;
+	public float moveSpeedRagePer;
 
 	// Token: 0x04001C7B RID: 7291
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static float[] moveSpeeds = new float[] { 0f, 0.35f, 0.7f, 1f, 1.35f };
+	public float moveSpeedScaleTime;
 
 	// Token: 0x04001C7C RID: 7292
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static float[] moveRageSpeeds = new float[] { 0.75f, 0.8f, 0.9f, 1.15f, 1.7f };
+	public float fallTime;
 
 	// Token: 0x04001C7D RID: 7293
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static float[] moveSuperRageSpeeds = new float[] { 0.88f, 0.92f, 1f, 1.2f, 1.7f };
+	public float fallThresholdTime;
 
 	// Token: 0x04001C7E RID: 7294
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public int moveSpeedPatternIndex;
+	public static float[] moveSpeeds = new float[] { 0f, 0.35f, 0.7f, 1f, 1.35f };
 
 	// Token: 0x04001C7F RID: 7295
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float moveSpeedPatternScale = 1f;
+	public static float[] moveRageSpeeds = new float[] { 0.75f, 0.8f, 0.9f, 1.15f, 1.7f };
 
 	// Token: 0x04001C80 RID: 7296
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float moveSpeedPatternDelay;
+	public static float[] moveSuperRageSpeeds = new float[] { 0.88f, 0.92f, 1f, 1.2f, 1.7f };
 
 	// Token: 0x04001C81 RID: 7297
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public List<float> moveSpeedPattern;
+	public int moveSpeedPatternIndex;
 
 	// Token: 0x04001C82 RID: 7298
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static float[] superRageChances = new float[] { 0f, 0.01f, 0.03f, 0.05f, 0.08f, 0.15f, 0.18f, 0.2f, 0.25f, 0.3f };
+	public float moveSpeedPatternScale = 1f;
 
 	// Token: 0x04001C83 RID: 7299
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static float rageChance;
+	public float moveSpeedPatternDelay;
 
 	// Token: 0x04001C84 RID: 7300
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public List<float> moveSpeedPattern;
+
+	// Token: 0x04001C85 RID: 7301
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static float[] superRageChances = new float[] { 0f, 0.01f, 0.03f, 0.05f, 0.08f, 0.15f, 0.18f, 0.2f, 0.25f, 0.3f };
+
+	// Token: 0x04001C86 RID: 7302
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static float rageChance;
+
+	// Token: 0x04001C87 RID: 7303
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static float superRageChance;

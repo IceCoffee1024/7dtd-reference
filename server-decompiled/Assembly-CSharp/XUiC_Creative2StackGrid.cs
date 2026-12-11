@@ -1,22 +1,22 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F30 RID: 3888
+// Token: 0x02000F32 RID: 3890
 [Preserve]
 public class XUiC_Creative2StackGrid : XUiC_ItemStackGrid
 {
-	// Token: 0x17000E51 RID: 3665
-	// (get) Token: 0x06007949 RID: 31049 RVA: 0x002DF7CD File Offset: 0x002DD9CD
-	// (set) Token: 0x0600794A RID: 31050 RVA: 0x002DF7D5 File Offset: 0x002DD9D5
+	// Token: 0x17000E53 RID: 3667
+	// (get) Token: 0x0600796E RID: 31086 RVA: 0x002E0EC1 File Offset: 0x002DF0C1
+	// (set) Token: 0x0600796F RID: 31087 RVA: 0x002E0EC9 File Offset: 0x002DF0C9
 	public int Length
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x17000E52 RID: 3666
-	// (get) Token: 0x0600794B RID: 31051 RVA: 0x002DF7DE File Offset: 0x002DD9DE
-	// (set) Token: 0x0600794C RID: 31052 RVA: 0x002DF7E6 File Offset: 0x002DD9E6
+	// Token: 0x17000E54 RID: 3668
+	// (get) Token: 0x06007970 RID: 31088 RVA: 0x002E0ED2 File Offset: 0x002DF0D2
+	// (set) Token: 0x06007971 RID: 31089 RVA: 0x002E0EDA File Offset: 0x002DF0DA
 	public int Page
 	{
 		get
@@ -30,7 +30,7 @@ public class XUiC_Creative2StackGrid : XUiC_ItemStackGrid
 		}
 	}
 
-	// Token: 0x0600794D RID: 31053 RVA: 0x002DF7F6 File Offset: 0x002DD9F6
+	// Token: 0x06007972 RID: 31090 RVA: 0x002E0EEA File Offset: 0x002DF0EA
 	public override void Init()
 	{
 		base.Init();
@@ -38,25 +38,25 @@ public class XUiC_Creative2StackGrid : XUiC_ItemStackGrid
 		this.IsDirty = false;
 	}
 
-	// Token: 0x0600794E RID: 31054 RVA: 0x002DF813 File Offset: 0x002DDA13
+	// Token: 0x06007973 RID: 31091 RVA: 0x002E0F07 File Offset: 0x002DF107
 	public override ItemStack[] GetSlots()
 	{
 		return this.items;
 	}
 
-	// Token: 0x0600794F RID: 31055 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06007974 RID: 31092 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void UpdateBackend(ItemStack[] stackList)
 	{
 	}
 
-	// Token: 0x06007950 RID: 31056 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06007975 RID: 31093 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void SetStacks(ItemStack[] stackList)
 	{
 	}
 
-	// Token: 0x06007951 RID: 31057 RVA: 0x002DF81C File Offset: 0x002DDA1C
+	// Token: 0x06007976 RID: 31094 RVA: 0x002E0F10 File Offset: 0x002DF110
 	public void SetSlots(ItemStack[] stackList)
 	{
 		if (stackList == null)
@@ -75,7 +75,7 @@ public class XUiC_Creative2StackGrid : XUiC_ItemStackGrid
 		}
 	}
 
-	// Token: 0x06007952 RID: 31058 RVA: 0x002DF880 File Offset: 0x002DDA80
+	// Token: 0x06007977 RID: 31095 RVA: 0x002E0F74 File Offset: 0x002DF174
 	public override void Update(float _dt)
 	{
 		if (!base.ViewComponent.IsVisible)
@@ -113,7 +113,7 @@ public class XUiC_Creative2StackGrid : XUiC_ItemStackGrid
 		base.Update(_dt);
 	}
 
-	// Token: 0x040059F3 RID: 23027
+	// Token: 0x04005A08 RID: 23048
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int page;
 }

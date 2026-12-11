@@ -5,14 +5,14 @@ using UnityEngine;
 [AddComponentMenu("NGUI/Examples/Spin With Mouse")]
 public class SpinWithMouse : MonoBehaviour
 {
-	// Token: 0x060001C8 RID: 456 RVA: 0x000108E1 File Offset: 0x0000EAE1
+	// Token: 0x060001C7 RID: 455 RVA: 0x00010715 File Offset: 0x0000E915
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
 		this.mTrans = base.transform;
 	}
 
-	// Token: 0x060001C9 RID: 457 RVA: 0x000108F0 File Offset: 0x0000EAF0
+	// Token: 0x060001C8 RID: 456 RVA: 0x00010724 File Offset: 0x0000E924
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDrag(Vector2 delta)
 	{

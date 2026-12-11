@@ -2,7 +2,7 @@
 
 namespace Twitch
 {
-	// Token: 0x020018A3 RID: 6307
-	// (Invoke) Token: 0x0600C200 RID: 49664
+	// Token: 0x020018B3 RID: 6323
+	// (Invoke) Token: 0x0600C266 RID: 49766
 	public delegate void OnCommandsChanged();
 }

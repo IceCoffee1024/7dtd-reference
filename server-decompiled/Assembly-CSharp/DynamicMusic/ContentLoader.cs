@@ -5,11 +5,11 @@ using UnityEngine;
 
 namespace DynamicMusic
 {
-	// Token: 0x02001AA4 RID: 6820
+	// Token: 0x02001AB6 RID: 6838
 	public class ContentLoader
 	{
-		// Token: 0x170019DB RID: 6619
-		// (get) Token: 0x0600CE65 RID: 52837 RVA: 0x004B00B6 File Offset: 0x004AE2B6
+		// Token: 0x170019F1 RID: 6641
+		// (get) Token: 0x0600CED5 RID: 52949 RVA: 0x004B33EE File Offset: 0x004B15EE
 		public static ContentLoader Instance
 		{
 			get
@@ -22,14 +22,14 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x0600CE66 RID: 52838 RVA: 0x004B00CE File Offset: 0x004AE2CE
+		// Token: 0x0600CED6 RID: 52950 RVA: 0x004B3406 File Offset: 0x004B1606
 		public void Start()
 		{
 			this.LoadQueue = new Queue<IEnumerator>();
 			this.Loader = GameManager.Instance.StartCoroutine(this.Load());
 		}
 
-		// Token: 0x0600CE67 RID: 52839 RVA: 0x004B00F1 File Offset: 0x004AE2F1
+		// Token: 0x0600CED7 RID: 52951 RVA: 0x004B3429 File Offset: 0x004B1629
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator Load()
 		{
@@ -42,7 +42,7 @@ namespace DynamicMusic
 			yield break;
 		}
 
-		// Token: 0x0600CE68 RID: 52840 RVA: 0x004B0100 File Offset: 0x004AE300
+		// Token: 0x0600CED8 RID: 52952 RVA: 0x004B3438 File Offset: 0x004B1638
 		public void Cleanup()
 		{
 			if (this.Loader != null)
@@ -57,14 +57,14 @@ namespace DynamicMusic
 			this.LoadQueue = null;
 		}
 
-		// Token: 0x04009CB0 RID: 40112
+		// Token: 0x04009D1B RID: 40219
 		public static ContentLoader instance;
 
-		// Token: 0x04009CB1 RID: 40113
+		// Token: 0x04009D1C RID: 40220
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Coroutine Loader;
 
-		// Token: 0x04009CB2 RID: 40114
+		// Token: 0x04009D1D RID: 40221
 		public Queue<IEnumerator> LoadQueue;
 	}
 }

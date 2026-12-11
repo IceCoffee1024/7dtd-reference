@@ -5,13 +5,13 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FA4 RID: 4004
+// Token: 0x02000FA6 RID: 4006
 [Preserve]
 public class XUiC_MapInvitesList : XUiController
 {
-	// Token: 0x17000EE2 RID: 3810
-	// (get) Token: 0x06007DF4 RID: 32244 RVA: 0x002FE09C File Offset: 0x002FC29C
-	// (set) Token: 0x06007DF5 RID: 32245 RVA: 0x002FE0A4 File Offset: 0x002FC2A4
+	// Token: 0x17000EE5 RID: 3813
+	// (get) Token: 0x06007E1A RID: 32282 RVA: 0x002FF900 File Offset: 0x002FDB00
+	// (set) Token: 0x06007E1B RID: 32283 RVA: 0x002FF908 File Offset: 0x002FDB08
 	public Waypoint SelectedInvite
 	{
 		get
@@ -24,7 +24,7 @@ public class XUiC_MapInvitesList : XUiController
 		}
 	}
 
-	// Token: 0x06007DF6 RID: 32246 RVA: 0x002FE0B0 File Offset: 0x002FC2B0
+	// Token: 0x06007E1C RID: 32284 RVA: 0x002FF914 File Offset: 0x002FDB14
 	public override void Init()
 	{
 		base.Init();
@@ -39,14 +39,14 @@ public class XUiC_MapInvitesList : XUiController
 		this.list = (XUiV_Grid)base.GetChildById("invitesList").ViewComponent;
 	}
 
-	// Token: 0x06007DF7 RID: 32247 RVA: 0x002FE1A6 File Offset: 0x002FC3A6
+	// Token: 0x06007E1D RID: 32285 RVA: 0x002FFA0A File Offset: 0x002FDC0A
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.UpdateInvitesList();
 	}
 
-	// Token: 0x06007DF8 RID: 32248 RVA: 0x002FE1B4 File Offset: 0x002FC3B4
+	// Token: 0x06007E1E RID: 32286 RVA: 0x002FFA18 File Offset: 0x002FDC18
 	public void UpdateInvitesList()
 	{
 		EntityPlayer entityPlayer = this.xui.playerUI.entityPlayer;
@@ -98,7 +98,7 @@ public class XUiC_MapInvitesList : XUiController
 		}
 	}
 
-	// Token: 0x06007DF9 RID: 32249 RVA: 0x002FE3E0 File Offset: 0x002FC5E0
+	// Token: 0x06007E1F RID: 32287 RVA: 0x002FFC44 File Offset: 0x002FDE44
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onInviteAddToWaypoints(XUiController _sender, int _mouseButton)
 	{
@@ -126,7 +126,7 @@ public class XUiC_MapInvitesList : XUiController
 		}
 	}
 
-	// Token: 0x06007DFA RID: 32250 RVA: 0x002FE50A File Offset: 0x002FC70A
+	// Token: 0x06007E20 RID: 32288 RVA: 0x002FFD6E File Offset: 0x002FDF6E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onInviteShowOnMapPressed(XUiController _sender, int _mouseButton)
 	{
@@ -136,7 +136,7 @@ public class XUiC_MapInvitesList : XUiController
 		}
 	}
 
-	// Token: 0x06007DFB RID: 32251 RVA: 0x002FE544 File Offset: 0x002FC744
+	// Token: 0x06007E21 RID: 32289 RVA: 0x002FFDA8 File Offset: 0x002FDFA8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onInviteRemovePressed(XUiController _sender, int _mouseButton)
 	{
@@ -154,7 +154,7 @@ public class XUiC_MapInvitesList : XUiController
 		Manager.PlayInsidePlayerHead("ui_denied", -1, 0f, false, false);
 	}
 
-	// Token: 0x06007DFC RID: 32252 RVA: 0x002FE5C4 File Offset: 0x002FC7C4
+	// Token: 0x06007E22 RID: 32290 RVA: 0x002FFE28 File Offset: 0x002FE028
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onReportWaypointPressed(XUiController _sender, int _mouseButton)
 	{
@@ -177,30 +177,30 @@ public class XUiC_MapInvitesList : XUiController
 		Manager.PlayInsidePlayerHead("ui_denied", -1, 0f, false, false);
 	}
 
-	// Token: 0x04005D7B RID: 23931
+	// Token: 0x04005D90 RID: 23952
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Waypoint selectedInvite;
 
-	// Token: 0x04005D7C RID: 23932
+	// Token: 0x04005D91 RID: 23953
 	public XUiC_MapInvitesListEntry SelectedInviteEntry;
 
-	// Token: 0x04005D7D RID: 23933
+	// Token: 0x04005D92 RID: 23954
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Grid list;
 
-	// Token: 0x04005D7E RID: 23934
+	// Token: 0x04005D93 RID: 23955
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController waypointSetBtn;
 
-	// Token: 0x04005D7F RID: 23935
+	// Token: 0x04005D94 RID: 23956
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController waypointShowOnMapBtn;
 
-	// Token: 0x04005D80 RID: 23936
+	// Token: 0x04005D95 RID: 23957
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController waypointRemoveBtn;
 
-	// Token: 0x04005D81 RID: 23937
+	// Token: 0x04005D96 RID: 23958
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController waypointReportBtn;
 }

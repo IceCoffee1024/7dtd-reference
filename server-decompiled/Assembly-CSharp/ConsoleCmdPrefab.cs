@@ -5,25 +5,25 @@ using System.Text;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200026B RID: 619
+// Token: 0x0200026A RID: 618
 [Preserve]
 public class ConsoleCmdPrefab : ConsoleCmdAbstract
 {
-	// Token: 0x06001239 RID: 4665 RVA: 0x0007219B File Offset: 0x0007039B
+	// Token: 0x06001244 RID: 4676 RVA: 0x00072263 File Offset: 0x00070463
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "prefab" };
 	}
 
-	// Token: 0x0600123A RID: 4666 RVA: 0x000721AB File Offset: 0x000703AB
+	// Token: 0x06001245 RID: 4677 RVA: 0x00072273 File Offset: 0x00070473
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Prefab commands";
 	}
 
-	// Token: 0x0600123B RID: 4667 RVA: 0x000721B4 File Offset: 0x000703B4
+	// Token: 0x06001246 RID: 4678 RVA: 0x0007227C File Offset: 0x0007047C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
@@ -35,7 +35,7 @@ public class ConsoleCmdPrefab : ConsoleCmdAbstract
 		}).Unindent(true);
 	}
 
-	// Token: 0x0600123C RID: 4668 RVA: 0x000722E0 File Offset: 0x000704E0
+	// Token: 0x06001247 RID: 4679 RVA: 0x000723A8 File Offset: 0x000705A8
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (!GameManager.Instance.IsEditMode())
@@ -305,7 +305,7 @@ public class ConsoleCmdPrefab : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x0600123D RID: 4669 RVA: 0x00072994 File Offset: 0x00070B94
+	// Token: 0x06001248 RID: 4680 RVA: 0x00072A5C File Offset: 0x00070C5C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void getPrefabStats(PathAbstractions.AbstractedLocation _path, Prefab _prefab)
 	{
@@ -326,7 +326,7 @@ public class ConsoleCmdPrefab : ConsoleCmdAbstract
 		}));
 	}
 
-	// Token: 0x0600123E RID: 4670 RVA: 0x00072A6C File Offset: 0x00070C6C
+	// Token: 0x06001249 RID: 4681 RVA: 0x00072B34 File Offset: 0x00070D34
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void thumbnailBulk()
 	{
@@ -348,7 +348,7 @@ public class ConsoleCmdPrefab : ConsoleCmdAbstract
 		ThreadManager.StartCoroutine(this.thumbnailWaitForAllChunksBuilt(abstractedLocation, 0f));
 	}
 
-	// Token: 0x0600123F RID: 4671 RVA: 0x00072B2C File Offset: 0x00070D2C
+	// Token: 0x0600124A RID: 4682 RVA: 0x00072BF4 File Offset: 0x00070DF4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator thumbnailWaitForAllChunksBuilt(PathAbstractions.AbstractedLocation _location, float _delay = 0f)
 	{
@@ -382,7 +382,7 @@ public class ConsoleCmdPrefab : ConsoleCmdAbstract
 		yield break;
 	}
 
-	// Token: 0x06001240 RID: 4672 RVA: 0x00072B4C File Offset: 0x00070D4C
+	// Token: 0x0600124B RID: 4683 RVA: 0x00072C14 File Offset: 0x00070E14
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void mergeBulk()
 	{
@@ -403,7 +403,7 @@ public class ConsoleCmdPrefab : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001241 RID: 4673 RVA: 0x00072BEC File Offset: 0x00070DEC
+	// Token: 0x0600124C RID: 4684 RVA: 0x00072CB4 File Offset: 0x00070EB4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void convertBulk()
 	{
@@ -436,7 +436,7 @@ public class ConsoleCmdPrefab : ConsoleCmdAbstract
 		PrefabHelpers.convert(new Action(this.convertBulk));
 	}
 
-	// Token: 0x06001242 RID: 4674 RVA: 0x00072CC8 File Offset: 0x00070EC8
+	// Token: 0x0600124D RID: 4685 RVA: 0x00072D90 File Offset: 0x00070F90
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void convertBulkInsideOutside()
 	{
@@ -459,7 +459,7 @@ public class ConsoleCmdPrefab : ConsoleCmdAbstract
 		PrefabHelpers.convertInsideOutside(new Action(this.convertBulkInsideOutside));
 	}
 
-	// Token: 0x06001243 RID: 4675 RVA: 0x00072D60 File Offset: 0x00070F60
+	// Token: 0x0600124E RID: 4686 RVA: 0x00072E28 File Offset: 0x00071028
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void restore()
 	{
@@ -473,31 +473,31 @@ public class ConsoleCmdPrefab : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x04000D1E RID: 3358
+	// Token: 0x04000D23 RID: 3363
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly MicroStopwatch processedSW = new MicroStopwatch();
 
-	// Token: 0x04000D1F RID: 3359
+	// Token: 0x04000D24 RID: 3364
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int processedCount;
 
-	// Token: 0x04000D20 RID: 3360
+	// Token: 0x04000D25 RID: 3365
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int stopCount;
 
-	// Token: 0x04000D21 RID: 3361
+	// Token: 0x04000D26 RID: 3366
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly List<PathAbstractions.AbstractedLocation> prefabsToConvert = new List<PathAbstractions.AbstractedLocation>();
 
-	// Token: 0x04000D22 RID: 3362
+	// Token: 0x04000D27 RID: 3367
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly List<PathAbstractions.AbstractedLocation> prefabsToMerge = new List<PathAbstractions.AbstractedLocation>();
 
-	// Token: 0x04000D23 RID: 3363
+	// Token: 0x04000D28 RID: 3368
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly List<PathAbstractions.AbstractedLocation> prefabsToThumbnail = new List<PathAbstractions.AbstractedLocation>();
 
-	// Token: 0x04000D24 RID: 3364
+	// Token: 0x04000D29 RID: 3369
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly string PrefabStatsFilename = GameIO.GetDeviceLocalUserGameDataDir() + "/_prefabstats.csv";
 }

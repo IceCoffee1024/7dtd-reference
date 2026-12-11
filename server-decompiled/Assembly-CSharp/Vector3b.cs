@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Runtime.CompilerServices;
 
-// Token: 0x02001526 RID: 5414
+// Token: 0x0200152B RID: 5419
 public struct Vector3b : IEquatable<Vector3b>
 {
-	// Token: 0x0600A9B1 RID: 43441 RVA: 0x003F302D File Offset: 0x003F122D
+	// Token: 0x0600A9EA RID: 43498 RVA: 0x003F57E1 File Offset: 0x003F39E1
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public Vector3b(byte _x, byte _y, byte _z)
 	{
@@ -13,7 +13,7 @@ public struct Vector3b : IEquatable<Vector3b>
 		this.z = _z;
 	}
 
-	// Token: 0x0600A9B2 RID: 43442 RVA: 0x003F3044 File Offset: 0x003F1244
+	// Token: 0x0600A9EB RID: 43499 RVA: 0x003F57F8 File Offset: 0x003F39F8
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public Vector3b(int _x, int _y, int _z)
 	{
@@ -22,38 +22,38 @@ public struct Vector3b : IEquatable<Vector3b>
 		this.z = (byte)_z;
 	}
 
-	// Token: 0x0600A9B3 RID: 43443 RVA: 0x003F305E File Offset: 0x003F125E
+	// Token: 0x0600A9EC RID: 43500 RVA: 0x003F5812 File Offset: 0x003F3A12
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public Vector3i ToVector3i()
 	{
 		return new Vector3i((int)this.x, (int)this.y, (int)this.z);
 	}
 
-	// Token: 0x0600A9B4 RID: 43444 RVA: 0x003F3077 File Offset: 0x003F1277
+	// Token: 0x0600A9ED RID: 43501 RVA: 0x003F582B File Offset: 0x003F3A2B
 	public override int GetHashCode()
 	{
 		return ((int)this.x << 16) | ((int)this.y << 8) | (int)this.z;
 	}
 
-	// Token: 0x0600A9B5 RID: 43445 RVA: 0x003F3092 File Offset: 0x003F1292
+	// Token: 0x0600A9EE RID: 43502 RVA: 0x003F5846 File Offset: 0x003F3A46
 	public override bool Equals(object obj)
 	{
 		return obj != null && obj is Vector3b && this.Equals((Vector3b)obj);
 	}
 
-	// Token: 0x0600A9B6 RID: 43446 RVA: 0x003F30AF File Offset: 0x003F12AF
+	// Token: 0x0600A9EF RID: 43503 RVA: 0x003F5863 File Offset: 0x003F3A63
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public bool Equals(Vector3b other)
 	{
 		return this.x == other.x && this.y == other.y && this.z == other.z;
 	}
 
-	// Token: 0x04007DA8 RID: 32168
+	// Token: 0x04007DCC RID: 32204
 	public byte x;
 
-	// Token: 0x04007DA9 RID: 32169
+	// Token: 0x04007DCD RID: 32205
 	public byte y;
 
-	// Token: 0x04007DAA RID: 32170
+	// Token: 0x04007DCE RID: 32206
 	public byte z;
 }

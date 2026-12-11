@@ -2,12 +2,12 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02001064 RID: 4196
+// Token: 0x02001066 RID: 4198
 [Preserve]
 public class XUiC_TwirlWarpSettings : XUiC_SignWarpSettings
 {
-	// Token: 0x17000F9A RID: 3994
-	// (get) Token: 0x060084B7 RID: 33975 RVA: 0x0032A94B File Offset: 0x00328B4B
+	// Token: 0x17000F9D RID: 3997
+	// (get) Token: 0x060084DD RID: 34013 RVA: 0x0032C273 File Offset: 0x0032A473
 	public override SignData.SignWarp CurrentWarp
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -17,7 +17,7 @@ public class XUiC_TwirlWarpSettings : XUiC_SignWarpSettings
 		}
 	}
 
-	// Token: 0x060084B8 RID: 33976 RVA: 0x0032A954 File Offset: 0x00328B54
+	// Token: 0x060084DE RID: 34014 RVA: 0x0032C27C File Offset: 0x0032A47C
 	public override void Init()
 	{
 		base.Init();
@@ -48,7 +48,7 @@ public class XUiC_TwirlWarpSettings : XUiC_SignWarpSettings
 		base.SetDefaultValue("cbxFreq", twirlWarp.frequency);
 	}
 
-	// Token: 0x060084B9 RID: 33977 RVA: 0x0032AAAC File Offset: 0x00328CAC
+	// Token: 0x060084DF RID: 34015 RVA: 0x0032C3D4 File Offset: 0x0032A5D4
 	public override void SetWarp(SignData.SignWarp warp)
 	{
 		this.currentWarp = warp as SignData.TwirlWarp;
@@ -66,7 +66,7 @@ public class XUiC_TwirlWarpSettings : XUiC_SignWarpSettings
 		this.cbxFreq.Value = (double)this.currentWarp.frequency;
 	}
 
-	// Token: 0x060084BA RID: 33978 RVA: 0x0032AB84 File Offset: 0x00328D84
+	// Token: 0x060084E0 RID: 34016 RVA: 0x0032C4AC File Offset: 0x0032A6AC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnValueChangedGeneric(string _changeDescription)
 	{
@@ -90,23 +90,23 @@ public class XUiC_TwirlWarpSettings : XUiC_SignWarpSettings
 		onLayerSettingsChanged();
 	}
 
-	// Token: 0x04006289 RID: 25225
+	// Token: 0x0400629E RID: 25246
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SignData.TwirlWarp currentWarp;
 
-	// Token: 0x0400628A RID: 25226
+	// Token: 0x0400629F RID: 25247
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxOffsetX;
 
-	// Token: 0x0400628B RID: 25227
+	// Token: 0x040062A0 RID: 25248
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxOffsetY;
 
-	// Token: 0x0400628C RID: 25228
+	// Token: 0x040062A1 RID: 25249
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxAmount;
 
-	// Token: 0x0400628D RID: 25229
+	// Token: 0x040062A2 RID: 25250
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxFreq;
 }

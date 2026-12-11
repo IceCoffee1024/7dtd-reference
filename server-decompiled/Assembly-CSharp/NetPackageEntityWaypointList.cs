@@ -4,11 +4,11 @@ using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020007FE RID: 2046
+// Token: 0x020007FF RID: 2047
 [Preserve]
 public class NetPackageEntityWaypointList : NetPackage
 {
-	// Token: 0x06003C2B RID: 15403 RVA: 0x001822CB File Offset: 0x001804CB
+	// Token: 0x06003C4A RID: 15434 RVA: 0x00182B77 File Offset: 0x00180D77
 	public NetPackageEntityWaypointList Setup(eWayPointListType _listType, [TupleElementNames(new string[] { "entityId", "position" })] List<ValueTuple<int, Vector3>> _positions)
 	{
 		this.listType = (short)_listType;
@@ -16,7 +16,7 @@ public class NetPackageEntityWaypointList : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003C2C RID: 15404 RVA: 0x001822E4 File Offset: 0x001804E4
+	// Token: 0x06003C4B RID: 15435 RVA: 0x00182B90 File Offset: 0x00180D90
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		EntityPlayerLocal primaryPlayer = _world.GetPrimaryPlayer();
@@ -31,7 +31,7 @@ public class NetPackageEntityWaypointList : NetPackage
 		}
 	}
 
-	// Token: 0x06003C2D RID: 15405 RVA: 0x0018232C File Offset: 0x0018052C
+	// Token: 0x06003C4C RID: 15436 RVA: 0x00182BD8 File Offset: 0x00180DD8
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.listType = _reader.ReadInt16();
@@ -43,7 +43,7 @@ public class NetPackageEntityWaypointList : NetPackage
 		}
 	}
 
-	// Token: 0x06003C2E RID: 15406 RVA: 0x00182380 File Offset: 0x00180580
+	// Token: 0x06003C4D RID: 15437 RVA: 0x00182C2C File Offset: 0x00180E2C
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -56,11 +56,11 @@ public class NetPackageEntityWaypointList : NetPackage
 		}
 	}
 
-	// Token: 0x040030E3 RID: 12515
+	// Token: 0x040030F5 RID: 12533
 	[PublicizedFrom(EAccessModifier.Private)]
 	public short listType;
 
-	// Token: 0x040030E4 RID: 12516
+	// Token: 0x040030F6 RID: 12534
 	[TupleElementNames(new string[] { "entityId", "position" })]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<ValueTuple<int, Vector3>> positions;

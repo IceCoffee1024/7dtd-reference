@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02000D07 RID: 3335
+// Token: 0x02000D08 RID: 3336
 public class FlatArea
 {
-	// Token: 0x17000AAF RID: 2735
-	// (get) Token: 0x06006567 RID: 25959 RVA: 0x0027D9A6 File Offset: 0x0027BBA6
+	// Token: 0x17000AB0 RID: 2736
+	// (get) Token: 0x06006588 RID: 25992 RVA: 0x0027ED1E File Offset: 0x0027CF1E
 	public int Height
 	{
 		get
@@ -15,8 +15,8 @@ public class FlatArea
 		}
 	}
 
-	// Token: 0x17000AB0 RID: 2736
-	// (get) Token: 0x06006568 RID: 25960 RVA: 0x0027D9B3 File Offset: 0x0027BBB3
+	// Token: 0x17000AB1 RID: 2737
+	// (get) Token: 0x06006589 RID: 25993 RVA: 0x0027ED2B File Offset: 0x0027CF2B
 	public int MinX
 	{
 		get
@@ -25,8 +25,8 @@ public class FlatArea
 		}
 	}
 
-	// Token: 0x17000AB1 RID: 2737
-	// (get) Token: 0x06006569 RID: 25961 RVA: 0x0027D9C0 File Offset: 0x0027BBC0
+	// Token: 0x17000AB2 RID: 2738
+	// (get) Token: 0x0600658A RID: 25994 RVA: 0x0027ED38 File Offset: 0x0027CF38
 	public int MaxX
 	{
 		get
@@ -35,8 +35,8 @@ public class FlatArea
 		}
 	}
 
-	// Token: 0x17000AB2 RID: 2738
-	// (get) Token: 0x0600656A RID: 25962 RVA: 0x0027D9D6 File Offset: 0x0027BBD6
+	// Token: 0x17000AB3 RID: 2739
+	// (get) Token: 0x0600658B RID: 25995 RVA: 0x0027ED4E File Offset: 0x0027CF4E
 	public int MinZ
 	{
 		get
@@ -45,8 +45,8 @@ public class FlatArea
 		}
 	}
 
-	// Token: 0x17000AB3 RID: 2739
-	// (get) Token: 0x0600656B RID: 25963 RVA: 0x0027D9E3 File Offset: 0x0027BBE3
+	// Token: 0x17000AB4 RID: 2740
+	// (get) Token: 0x0600658C RID: 25996 RVA: 0x0027ED5B File Offset: 0x0027CF5B
 	public int MaxZ
 	{
 		get
@@ -55,8 +55,8 @@ public class FlatArea
 		}
 	}
 
-	// Token: 0x17000AB4 RID: 2740
-	// (get) Token: 0x0600656C RID: 25964 RVA: 0x0027D9F9 File Offset: 0x0027BBF9
+	// Token: 0x17000AB5 RID: 2741
+	// (get) Token: 0x0600658D RID: 25997 RVA: 0x0027ED71 File Offset: 0x0027CF71
 	public Vector3 Center
 	{
 		get
@@ -65,14 +65,14 @@ public class FlatArea
 		}
 	}
 
-	// Token: 0x0600656D RID: 25965 RVA: 0x0027DA27 File Offset: 0x0027BC27
+	// Token: 0x0600658E RID: 25998 RVA: 0x0027ED9F File Offset: 0x0027CF9F
 	public FlatArea(Vector3i _position, int _size)
 	{
 		this.position = _position;
 		this.size = _size;
 	}
 
-	// Token: 0x0600656E RID: 25966 RVA: 0x0027DA40 File Offset: 0x0027BC40
+	// Token: 0x0600658F RID: 25999 RVA: 0x0027EDB8 File Offset: 0x0027CFB8
 	public bool IsValid(World world, BiomeFilterTypes biomeFilter = BiomeFilterTypes.AnyBiome, string[] biomeNames = null, ChunkProtectionLevel maxAllowedChunkProtectionLevel = ChunkProtectionLevel.NearLandClaim)
 	{
 		this.maxChunkProtectionLevel = ChunkProtectionLevel.None;
@@ -133,13 +133,13 @@ public class FlatArea
 		return !world.ChunkCache.ChunkProvider.GetDynamicPrefabDecorator().HasPrefabsAtXZ(this.MinX, this.MaxX, this.MinZ, this.MaxZ);
 	}
 
-	// Token: 0x0600656F RID: 25967 RVA: 0x0027DBAA File Offset: 0x0027BDAA
+	// Token: 0x06006590 RID: 26000 RVA: 0x0027EF22 File Offset: 0x0027D122
 	public bool IsInArea(int _x, int _z)
 	{
 		return _x >= this.MinX && _x <= this.MaxX && _z >= this.MinZ && _z <= this.MaxZ;
 	}
 
-	// Token: 0x06006570 RID: 25968 RVA: 0x0027DBD8 File Offset: 0x0027BDD8
+	// Token: 0x06006591 RID: 26001 RVA: 0x0027EF50 File Offset: 0x0027D150
 	public List<Vector2i> GetPositions()
 	{
 		List<Vector2i> list = new List<Vector2i>();
@@ -153,31 +153,31 @@ public class FlatArea
 		return list;
 	}
 
-	// Token: 0x06006571 RID: 25969 RVA: 0x0027DC28 File Offset: 0x0027BE28
+	// Token: 0x06006592 RID: 26002 RVA: 0x0027EFA0 File Offset: 0x0027D1A0
 	public Vector3 GetRandomPosition(float margin = 0f)
 	{
 		return new Vector3(global::UnityEngine.Random.Range((float)this.MinX + margin, (float)this.MaxX - margin + 1f), (float)this.Height, global::UnityEngine.Random.Range((float)this.MinZ + margin, (float)this.MaxZ - margin + 1f));
 	}
 
-	// Token: 0x06006572 RID: 25970 RVA: 0x0027DC7C File Offset: 0x0027BE7C
+	// Token: 0x06006593 RID: 26003 RVA: 0x0027EFF4 File Offset: 0x0027D1F4
 	public override bool Equals(object obj)
 	{
 		FlatArea flatArea = obj as FlatArea;
 		return flatArea != null && this.position == flatArea.position && this.size == flatArea.size;
 	}
 
-	// Token: 0x06006573 RID: 25971 RVA: 0x000111D7 File Offset: 0x0000F3D7
+	// Token: 0x06006594 RID: 26004 RVA: 0x0001100B File Offset: 0x0000F20B
 	public override int GetHashCode()
 	{
 		return base.GetHashCode();
 	}
 
-	// Token: 0x04004F2B RID: 20267
+	// Token: 0x04004F3E RID: 20286
 	public Vector3i position;
 
-	// Token: 0x04004F2C RID: 20268
+	// Token: 0x04004F3F RID: 20287
 	public int size;
 
-	// Token: 0x04004F2D RID: 20269
+	// Token: 0x04004F40 RID: 20288
 	public ChunkProtectionLevel maxChunkProtectionLevel;
 }

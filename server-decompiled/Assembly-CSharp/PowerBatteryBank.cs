@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02000917 RID: 2327
+// Token: 0x02000918 RID: 2328
 public class PowerBatteryBank : PowerSource
 {
-	// Token: 0x17000732 RID: 1842
-	// (get) Token: 0x0600429D RID: 17053 RVA: 0x00060491 File Offset: 0x0005E691
+	// Token: 0x17000731 RID: 1841
+	// (get) Token: 0x060042BC RID: 17084 RVA: 0x0006046D File Offset: 0x0005E66D
 	public override PowerItem.PowerItemTypes PowerItemType
 	{
 		get
@@ -14,8 +14,8 @@ public class PowerBatteryBank : PowerSource
 		}
 	}
 
-	// Token: 0x17000733 RID: 1843
-	// (get) Token: 0x0600429E RID: 17054 RVA: 0x001A2F3F File Offset: 0x001A113F
+	// Token: 0x17000732 RID: 1842
+	// (get) Token: 0x060042BD RID: 17085 RVA: 0x001A383B File Offset: 0x001A1A3B
 	public override string OnSound
 	{
 		get
@@ -24,8 +24,8 @@ public class PowerBatteryBank : PowerSource
 		}
 	}
 
-	// Token: 0x17000734 RID: 1844
-	// (get) Token: 0x0600429F RID: 17055 RVA: 0x001A2F46 File Offset: 0x001A1146
+	// Token: 0x17000733 RID: 1843
+	// (get) Token: 0x060042BE RID: 17086 RVA: 0x001A3842 File Offset: 0x001A1A42
 	public override string OffSound
 	{
 		get
@@ -34,14 +34,14 @@ public class PowerBatteryBank : PowerSource
 		}
 	}
 
-	// Token: 0x060042A1 RID: 17057 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x060042C0 RID: 17088 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool CanParent(PowerItem parent)
 	{
 		return true;
 	}
 
-	// Token: 0x17000735 RID: 1845
-	// (get) Token: 0x060042A2 RID: 17058 RVA: 0x001A2F55 File Offset: 0x001A1155
+	// Token: 0x17000734 RID: 1844
+	// (get) Token: 0x060042C1 RID: 17089 RVA: 0x001A3851 File Offset: 0x001A1A51
 	public override bool IsPowered
 	{
 		get
@@ -50,8 +50,8 @@ public class PowerBatteryBank : PowerSource
 		}
 	}
 
-	// Token: 0x17000736 RID: 1846
-	// (get) Token: 0x060042A3 RID: 17059 RVA: 0x001A2F68 File Offset: 0x001A1168
+	// Token: 0x17000735 RID: 1845
+	// (get) Token: 0x060042C2 RID: 17090 RVA: 0x001A3864 File Offset: 0x001A1A64
 	public bool ParentPowering
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -78,7 +78,7 @@ public class PowerBatteryBank : PowerSource
 		}
 	}
 
-	// Token: 0x060042A4 RID: 17060 RVA: 0x001A2FFF File Offset: 0x001A11FF
+	// Token: 0x060042C3 RID: 17091 RVA: 0x001A38FB File Offset: 0x001A1AFB
 	public override void Update()
 	{
 		if (this.Parent != null && this.LastPowerReceived > 0)
@@ -92,7 +92,7 @@ public class PowerBatteryBank : PowerSource
 		base.Update();
 	}
 
-	// Token: 0x060042A5 RID: 17061 RVA: 0x001A3038 File Offset: 0x001A1238
+	// Token: 0x060042C4 RID: 17092 RVA: 0x001A3934 File Offset: 0x001A1B34
 	public override void HandleSendPower()
 	{
 		if (base.IsOn && !this.ParentPowering)
@@ -135,7 +135,7 @@ public class PowerBatteryBank : PowerSource
 		}
 	}
 
-	// Token: 0x060042A6 RID: 17062 RVA: 0x001A3148 File Offset: 0x001A1348
+	// Token: 0x060042C5 RID: 17093 RVA: 0x001A3A44 File Offset: 0x001A1C44
 	public override void HandlePowerReceived(ref ushort power)
 	{
 		this.LastPowerUsed = 0;
@@ -171,7 +171,7 @@ public class PowerBatteryBank : PowerSource
 		}
 	}
 
-	// Token: 0x060042A7 RID: 17063 RVA: 0x001A3208 File Offset: 0x001A1408
+	// Token: 0x060042C6 RID: 17094 RVA: 0x001A3B04 File Offset: 0x001A1D04
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void AddPowerToBatteries(int power)
 	{
@@ -202,7 +202,7 @@ public class PowerBatteryBank : PowerSource
 		}
 	}
 
-	// Token: 0x060042A8 RID: 17064 RVA: 0x001A32B8 File Offset: 0x001A14B8
+	// Token: 0x060042C7 RID: 17095 RVA: 0x001A3BB4 File Offset: 0x001A1DB4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void TickPowerGeneration()
 	{
@@ -224,13 +224,13 @@ public class PowerBatteryBank : PowerSource
 		}
 	}
 
-	// Token: 0x060042A9 RID: 17065 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x060042C8 RID: 17096 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool PowerChildren()
 	{
 		return true;
 	}
 
-	// Token: 0x060042AA RID: 17066 RVA: 0x001A3364 File Offset: 0x001A1564
+	// Token: 0x060042C9 RID: 17097 RVA: 0x001A3C60 File Offset: 0x001A1E60
 	public override void HandlePowerUpdate(bool isOn)
 	{
 		if (this.Parent != null && this.LastPowerReceived > 0 && this.PowerChildren())
@@ -242,7 +242,7 @@ public class PowerBatteryBank : PowerSource
 		}
 	}
 
-	// Token: 0x060042AB RID: 17067 RVA: 0x001A33B4 File Offset: 0x001A15B4
+	// Token: 0x060042CA RID: 17098 RVA: 0x001A3CB0 File Offset: 0x001A1EB0
 	public override void HandleDisconnect()
 	{
 		if (this.isPowered)
@@ -263,7 +263,7 @@ public class PowerBatteryBank : PowerSource
 		}
 	}
 
-	// Token: 0x060042AC RID: 17068 RVA: 0x001A3428 File Offset: 0x001A1628
+	// Token: 0x060042CB RID: 17099 RVA: 0x001A3D24 File Offset: 0x001A1F24
 	public override void SetValuesFromBlock()
 	{
 		base.SetValuesFromBlock();
@@ -286,18 +286,18 @@ public class PowerBatteryBank : PowerSource
 		}
 	}
 
-	// Token: 0x04003632 RID: 13874
+	// Token: 0x04003644 RID: 13892
 	public ushort LastInputAmount;
 
-	// Token: 0x04003633 RID: 13875
+	// Token: 0x04003645 RID: 13893
 	public ushort LastPowerReceived;
 
-	// Token: 0x04003634 RID: 13876
+	// Token: 0x04003646 RID: 13894
 	public ushort InputPerTick;
 
-	// Token: 0x04003635 RID: 13877
+	// Token: 0x04003647 RID: 13895
 	public ushort ChargePerInput;
 
-	// Token: 0x04003636 RID: 13878
+	// Token: 0x04003648 RID: 13896
 	public ushort OutputPerCharge;
 }

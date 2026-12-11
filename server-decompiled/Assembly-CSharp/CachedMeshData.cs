@@ -1,22 +1,22 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001423 RID: 5155
+// Token: 0x02001428 RID: 5160
 [Serializable]
 public class CachedMeshData
 {
-	// Token: 0x0600A159 RID: 41305 RVA: 0x003CB248 File Offset: 0x003C9448
+	// Token: 0x0600A192 RID: 41362 RVA: 0x003CD87C File Offset: 0x003CBA7C
 	public bool ApproximatelyEquals(CachedMeshData other)
 	{
 		return this.name.Equals(other.name) && Mathf.Abs(this.vertexCount - other.vertexCount) < 10 && Mathf.Abs(this.triCount - other.triCount) < 10;
 	}
 
-	// Token: 0x040079CC RID: 31180
+	// Token: 0x040079F0 RID: 31216
 	public string name;
 
-	// Token: 0x040079CD RID: 31181
+	// Token: 0x040079F1 RID: 31217
 	public int vertexCount;
 
-	// Token: 0x040079CE RID: 31182
+	// Token: 0x040079F2 RID: 31218
 	public int triCount;
 }

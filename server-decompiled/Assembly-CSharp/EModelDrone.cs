@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200051D RID: 1309
+// Token: 0x0200051C RID: 1308
 [Preserve]
 public class EModelDrone : EModelBase
 {
-	// Token: 0x06002AD2 RID: 10962 RVA: 0x0010FEC8 File Offset: 0x0010E0C8
+	// Token: 0x06002AE3 RID: 10979 RVA: 0x00110048 File Offset: 0x0010E248
 	public override void Init(World _world, Entity _entity, EModelInstanceAssets _assets)
 	{
 		this.entity = _entity;
@@ -31,7 +31,7 @@ public class EModelDrone : EModelBase
 		}
 	}
 
-	// Token: 0x06002AD3 RID: 10963 RVA: 0x0010FF95 File Offset: 0x0010E195
+	// Token: 0x06002AE4 RID: 10980 RVA: 0x00110115 File Offset: 0x0010E315
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void createAvatarController(EntityClass _ec)
 	{

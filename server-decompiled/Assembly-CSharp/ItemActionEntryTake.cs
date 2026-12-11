@@ -1,17 +1,17 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000D83 RID: 3459
+// Token: 0x02000D84 RID: 3460
 [Preserve]
 public class ItemActionEntryTake : BaseItemActionEntry
 {
-	// Token: 0x06006861 RID: 26721 RVA: 0x00297289 File Offset: 0x00295489
+	// Token: 0x06006883 RID: 26755 RVA: 0x002986FD File Offset: 0x002968FD
 	public ItemActionEntryTake(XUiController _controller)
 		: base(_controller, "lblContextActionTake", "ui_game_symbol_hand", BaseItemActionEntry.GamepadShortCut.DPadUp, "crafting/craft_click_craft", "ui/ui_denied")
 	{
 	}
 
-	// Token: 0x06006862 RID: 26722 RVA: 0x002972A8 File Offset: 0x002954A8
+	// Token: 0x06006884 RID: 26756 RVA: 0x0029871C File Offset: 0x0029691C
 	public override void RefreshEnabled()
 	{
 		ItemStack itemStack = this.getItemStack();
@@ -24,7 +24,7 @@ public class ItemActionEntryTake : BaseItemActionEntry
 		base.Enabled = num >= 1;
 	}
 
-	// Token: 0x06006863 RID: 26723 RVA: 0x00297300 File Offset: 0x00295500
+	// Token: 0x06006885 RID: 26757 RVA: 0x00298774 File Offset: 0x00296974
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemStack getItemStack()
 	{
@@ -58,7 +58,7 @@ public class ItemActionEntryTake : BaseItemActionEntry
 		return itemStack;
 	}
 
-	// Token: 0x06006864 RID: 26724 RVA: 0x00297358 File Offset: 0x00295558
+	// Token: 0x06006886 RID: 26758 RVA: 0x002987CC File Offset: 0x002969CC
 	public override void OnActivated()
 	{
 		XUiController itemController = base.ItemController;

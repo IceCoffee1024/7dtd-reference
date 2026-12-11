@@ -9,26 +9,27 @@ using Platform.EOS;
 using SandboxOptions;
 using Services.Analytics.Events;
 using Steamworks;
+using UnityEngine;
 
 namespace Services.Analytics
 {
-	// Token: 0x020016B0 RID: 5808
+	// Token: 0x020016B5 RID: 5813
 	public static class Helper
 	{
-		// Token: 0x0600B55F RID: 46431 RVA: 0x0043D074 File Offset: 0x0043B274
+		// Token: 0x0600B598 RID: 46488 RVA: 0x0043F860 File Offset: 0x0043DA60
 		public static bool IsBuffEventValidOrNew(BuffValue buffV)
 		{
 			DateTime dateTime;
 			return !Helper.DictionaryStatusTime.TryGetValue(buffV, out dateTime) || (DateTime.UtcNow - dateTime).TotalSeconds >= 60.0;
 		}
 
-		// Token: 0x0600B560 RID: 46432 RVA: 0x0043D0B3 File Offset: 0x0043B2B3
+		// Token: 0x0600B599 RID: 46489 RVA: 0x0043F89F File Offset: 0x0043DA9F
 		public static void SetUseDateTimeForBuff(BuffValue buffV, DateTime time)
 		{
 			Helper.DictionaryStatusTime[buffV] = time;
 		}
 
-		// Token: 0x0600B561 RID: 46433 RVA: 0x0043D0C4 File Offset: 0x0043B2C4
+		// Token: 0x0600B59A RID: 46490 RVA: 0x0043F8B0 File Offset: 0x0043DAB0
 		public static string GetServerId()
 		{
 			GameServerInfo currentGameServerInfoServerOrClient = SingletonMonoBehaviour<ConnectionManager>.Instance.CurrentGameServerInfoServerOrClient;
@@ -40,7 +41,7 @@ namespace Services.Analytics
 			return null;
 		}
 
-		// Token: 0x0600B562 RID: 46434 RVA: 0x0043D0F5 File Offset: 0x0043B2F5
+		// Token: 0x0600B59B RID: 46491 RVA: 0x0043F8E1 File Offset: 0x0043DAE1
 		public static string GetSaveId()
 		{
 			if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsClient)
@@ -59,7 +60,7 @@ namespace Services.Analytics
 			return world.Guid;
 		}
 
-		// Token: 0x0600B563 RID: 46435 RVA: 0x0043D134 File Offset: 0x0043B334
+		// Token: 0x0600B59C RID: 46492 RVA: 0x0043F920 File Offset: 0x0043DB20
 		public static int? GetServerPlayerCount()
 		{
 			World world = GameManager.Instance.World;
@@ -78,7 +79,7 @@ namespace Services.Analytics
 			return new int?(world.Players.dict.Values.Count);
 		}
 
-		// Token: 0x0600B564 RID: 46436 RVA: 0x0043D1B8 File Offset: 0x0043B3B8
+		// Token: 0x0600B59D RID: 46493 RVA: 0x0043F9A4 File Offset: 0x0043DBA4
 		public static bool IsDevConfig()
 		{
 			if (!GameManager.IsDedicatedServer && PlatformManager.NativePlatform.PlatformIdentifier == EPlatformIdentifier.Steam)
@@ -101,7 +102,7 @@ namespace Services.Analytics
 			return false;
 		}
 
-		// Token: 0x0600B565 RID: 46437 RVA: 0x0043D22C File Offset: 0x0043B42C
+		// Token: 0x0600B59E RID: 46494 RVA: 0x0043FA18 File Offset: 0x0043DC18
 		public static string GetSaveID()
 		{
 			if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsClient)
@@ -116,49 +117,71 @@ namespace Services.Analytics
 			return world.Guid;
 		}
 
-		// Token: 0x0600B566 RID: 46438 RVA: 0x0043D25A File Offset: 0x0043B45A
+		// Token: 0x0600B59F RID: 46495 RVA: 0x0043FA46 File Offset: 0x0043DC46
 		public static IList<Mod> GetTruncatedLoadedMods(int modCountLimit)
 		{
 			return ModManager.GetLoadedMods().GetRange(0, Math.Min(ModManager.GetLoadedMods().Count, modCountLimit));
 		}
 
-		// Token: 0x0600B567 RID: 46439 RVA: 0x0043D278 File Offset: 0x0043B478
+		// Token: 0x0600B5A0 RID: 46496 RVA: 0x0043FA64 File Offset: 0x0043DC64
 		public static Dictionary<string, string> GetSandboxSettingsDelta(SandboxOptionPreset preset)
 		{
 			return preset.PresetValues.ToDictionary<KeyValuePair<global::SandboxOptions.SandboxOptions, int>, string, string>((KeyValuePair<global::SandboxOptions.SandboxOptions, int> kvp) => SandboxOptionManager.Current.SandboxOptionsDict[kvp.Key].OptionName, (KeyValuePair<global::SandboxOptions.SandboxOptions, int> kvp) => SandboxOptionManager.Current.SandboxOptionsDict[kvp.Key].GetValueTextFromIndex(kvp.Value, "english"));
 		}
 
-		// Token: 0x0600B568 RID: 46440 RVA: 0x0043D2CE File Offset: 0x0043B4CE
+		// Token: 0x0600B5A1 RID: 46497 RVA: 0x0043FABA File Offset: 0x0043DCBA
 		public static bool IsEditingOrPlaytesting()
 		{
 			return GameManager.Instance.IsEditMode() || GameUtils.IsPlaytesting();
 		}
 
-		// Token: 0x0600B569 RID: 46441 RVA: 0x0043D2E3 File Offset: 0x0043B4E3
+		// Token: 0x0600B5A2 RID: 46498 RVA: 0x0043FACF File Offset: 0x0043DCCF
 		public static IEnumerator LoginEventAnalyticCoroutine(bool isNewLogin)
 		{
+			float startTime = Time.realtimeSinceStartup;
+			for (;;)
+			{
+				IPlatform backendPlatform = PlatformManager.BackendPlatform;
+				bool flag;
+				if (backendPlatform == null)
+				{
+					flag = false;
+				}
+				else
+				{
+					IPlatformApi api = backendPlatform.Api;
+					EApiStatus? eapiStatus = ((api != null) ? new EApiStatus?(api.ClientApiStatus) : null);
+					EApiStatus eapiStatus2 = EApiStatus.Ok;
+					flag = (eapiStatus.GetValueOrDefault() == eapiStatus2) & (eapiStatus != null);
+				}
+				if (!flag || PlatformManager.BackendPlatform.User.UserStatus != EUserStatus.NotAttempted || Time.realtimeSinceStartup - startTime > 60f)
+				{
+					break;
+				}
+				yield return Helper.WaitForOneSecondRealtime;
+			}
 			LoginEventData loginEventData = new LoginEventData();
 			loginEventData.SessionStartTimeStamp = DateTime.UtcNow.ToString("O");
 			loginEventData.CrossplayEnabled = GamePrefs.GetBool(EnumGamePrefs.OptionsCrossplay);
 			LoginEventData loginEventData2 = loginEventData;
 			EUserAccountState userAccountState = EosHelpers.UserAccountState;
-			bool? flag;
+			bool? flag2;
 			if (userAccountState != EUserAccountState.NewUser)
 			{
 				if (userAccountState == EUserAccountState.Unknown)
 				{
-					flag = null;
+					flag2 = null;
 				}
 				else
 				{
-					flag = new bool?(false);
+					flag2 = new bool?(false);
 				}
 			}
 			else
 			{
-				flag = new bool?(true);
+				flag2 = new bool?(true);
 			}
-			loginEventData2.IsFirstLaunchEos = flag;
+			loginEventData2.IsFirstLaunchEos = flag2;
 			loginEventData.IsNewLogin = isNewLogin;
 			LoginEventData loginEventData3 = loginEventData;
 			IAnalyticsService analyticsService = ServiceProvider.Instance.Get<IAnalyticsService>();
@@ -169,7 +192,7 @@ namespace Services.Analytics
 				analyticsService.LogEvent(new HardwareInfoEventData());
 				if (PlatformManager.NativePlatform.Api.ClientApiStatus != EApiStatus.Ok)
 				{
-					PlatformManager.NativePlatform.Api.ClientApiInitialized += Helper.<LoginEventAnalyticCoroutine>g__OnClientApiInitialized|14_0;
+					PlatformManager.NativePlatform.Api.ClientApiInitialized += Helper.<LoginEventAnalyticCoroutine>g__OnClientApiInitialized|17_0;
 				}
 				else
 				{
@@ -179,7 +202,7 @@ namespace Services.Analytics
 			yield break;
 		}
 
-		// Token: 0x0600B56A RID: 46442 RVA: 0x0043D2F2 File Offset: 0x0043B4F2
+		// Token: 0x0600B5A3 RID: 46499 RVA: 0x0043FADE File Offset: 0x0043DCDE
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static IEnumerator LogDlcEntitlementsAnalytic()
 		{
@@ -219,27 +242,44 @@ namespace Services.Analytics
 			yield break;
 		}
 
-		// Token: 0x0600B56C RID: 46444 RVA: 0x0043D306 File Offset: 0x0043B506
+		// Token: 0x0600B5A5 RID: 46501 RVA: 0x0043FB01 File Offset: 0x0043DD01
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Internal)]
-		public static void <LoginEventAnalyticCoroutine>g__OnClientApiInitialized|14_0()
+		public static void <LoginEventAnalyticCoroutine>g__OnClientApiInitialized|17_0()
 		{
-			PlatformManager.NativePlatform.Api.ClientApiInitialized -= Helper.<LoginEventAnalyticCoroutine>g__OnClientApiInitialized|14_0;
+			PlatformManager.NativePlatform.Api.ClientApiInitialized -= Helper.<LoginEventAnalyticCoroutine>g__OnClientApiInitialized|17_0;
 			GameManager.Instance.StartCoroutine(Helper.LogDlcEntitlementsAnalytic());
 		}
 
-		// Token: 0x040087F1 RID: 34801
+		// Token: 0x04008815 RID: 34837
 		public const int ModCountLimit = 100;
 
-		// Token: 0x040087F2 RID: 34802
+		// Token: 0x04008816 RID: 34838
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string TestingPrefix = "testing_";
 
-		// Token: 0x040087F3 RID: 34803
+		// Token: 0x04008817 RID: 34839
 		public const int MinIntervalStatusUpdate = 60;
 
-		// Token: 0x040087F4 RID: 34804
+		// Token: 0x04008818 RID: 34840
+		[PublicizedFrom(EAccessModifier.Private)]
+		public const float BackendLoginTimeoutSeconds = 60f;
+
+		// Token: 0x04008819 RID: 34841
+		[PublicizedFrom(EAccessModifier.Private)]
+		public static readonly WaitForSecondsRealtime WaitForOneSecondRealtime = new WaitForSecondsRealtime(1f);
+
+		// Token: 0x0400881A RID: 34842
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static Dictionary<BuffValue, DateTime> DictionaryStatusTime = new Dictionary<BuffValue, DateTime>();
+
+		// Token: 0x020016B6 RID: 5814
+		public enum GenderType
+		{
+			// Token: 0x0400881C RID: 34844
+			Male,
+			// Token: 0x0400881D RID: 34845
+			Female
+		}
 	}
 }

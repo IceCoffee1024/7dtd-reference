@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000A0C RID: 2572
+// Token: 0x02000A0E RID: 2574
 [Preserve]
 public class RewardTreasureItem : BaseReward
 {
-	// Token: 0x06004C1A RID: 19482 RVA: 0x001DA4BB File Offset: 0x001D86BB
+	// Token: 0x06004C3C RID: 19516 RVA: 0x001DB003 File Offset: 0x001D9203
 	public override void SetupReward()
 	{
 		base.Description = ItemClass.GetItemClass(base.ID, false).Name;
@@ -14,7 +14,7 @@ public class RewardTreasureItem : BaseReward
 		base.IconAtlas = "ItemIconAtlas";
 	}
 
-	// Token: 0x06004C1B RID: 19483 RVA: 0x001DA4F8 File Offset: 0x001D86F8
+	// Token: 0x06004C3D RID: 19517 RVA: 0x001DB040 File Offset: 0x001D9240
 	public override void GiveReward(EntityPlayer player)
 	{
 		if (base.OwnerQuest == null)
@@ -66,7 +66,7 @@ public class RewardTreasureItem : BaseReward
 		}
 	}
 
-	// Token: 0x06004C1C RID: 19484 RVA: 0x001DA67C File Offset: 0x001D887C
+	// Token: 0x06004C3E RID: 19518 RVA: 0x001DB1C4 File Offset: 0x001D93C4
 	public override BaseReward Clone()
 	{
 		RewardTreasureItem rewardTreasureItem = new RewardTreasureItem();

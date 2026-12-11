@@ -2,10 +2,10 @@
 using System.IO;
 using UnityEngine;
 
-// Token: 0x0200052A RID: 1322
+// Token: 0x02000529 RID: 1321
 public class FactionManager
 {
-	// Token: 0x06002B35 RID: 11061 RVA: 0x001128C4 File Offset: 0x00110AC4
+	// Token: 0x06002B46 RID: 11078 RVA: 0x00112A44 File Offset: 0x00110C44
 	public void PrintData()
 	{
 		for (int i = 0; i < this.Factions.Length; i++)
@@ -17,13 +17,13 @@ public class FactionManager
 		}
 	}
 
-	// Token: 0x06002B36 RID: 11062 RVA: 0x00112900 File Offset: 0x00110B00
+	// Token: 0x06002B47 RID: 11079 RVA: 0x00112A80 File Offset: 0x00110C80
 	public static void Init()
 	{
 		FactionManager.Instance = new FactionManager();
 	}
 
-	// Token: 0x06002B37 RID: 11063 RVA: 0x0011290C File Offset: 0x00110B0C
+	// Token: 0x06002B48 RID: 11080 RVA: 0x00112A8C File Offset: 0x00110C8C
 	public void Update()
 	{
 		if (!SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer || GameManager.Instance.World == null || GameManager.Instance.World.Players == null || GameManager.Instance.World.Players.Count == 0 || GameManager.Instance.gameStateManager.IsGameStarted())
@@ -38,7 +38,7 @@ public class FactionManager
 		}
 	}
 
-	// Token: 0x06002B38 RID: 11064 RVA: 0x001129B0 File Offset: 0x00110BB0
+	// Token: 0x06002B49 RID: 11081 RVA: 0x00112B30 File Offset: 0x00110D30
 	public FactionManager.Relationship GetRelationshipTier(EntityAlive checkingEntity, EntityAlive targetEntity)
 	{
 		if (checkingEntity == null || targetEntity == null)
@@ -69,7 +69,7 @@ public class FactionManager
 		return FactionManager.Relationship.Leader;
 	}
 
-	// Token: 0x06002B39 RID: 11065 RVA: 0x00112A44 File Offset: 0x00110C44
+	// Token: 0x06002B4A RID: 11082 RVA: 0x00112BC4 File Offset: 0x00110DC4
 	public Faction CreateFaction(string _name = "", bool _playerFaction = true, string _icon = "")
 	{
 		Faction faction = new Faction(_name, _playerFaction, _icon);
@@ -77,7 +77,7 @@ public class FactionManager
 		return faction;
 	}
 
-	// Token: 0x06002B3A RID: 11066 RVA: 0x00112A64 File Offset: 0x00110C64
+	// Token: 0x06002B4B RID: 11083 RVA: 0x00112BE4 File Offset: 0x00110DE4
 	public void AddFaction(Faction _faction)
 	{
 		for (int i = (_faction.IsPlayerFaction ? 8 : 0); i < this.Factions.Length; i++)
@@ -91,19 +91,19 @@ public class FactionManager
 		}
 	}
 
-	// Token: 0x06002B3B RID: 11067 RVA: 0x00112AAB File Offset: 0x00110CAB
+	// Token: 0x06002B4C RID: 11084 RVA: 0x00112C2B File Offset: 0x00110E2B
 	public void RemoveFaction(byte _id)
 	{
 		this.Factions[(int)_id] = null;
 	}
 
-	// Token: 0x06002B3C RID: 11068 RVA: 0x00112AB6 File Offset: 0x00110CB6
+	// Token: 0x06002B4D RID: 11085 RVA: 0x00112C36 File Offset: 0x00110E36
 	public Faction GetFaction(byte _id)
 	{
 		return this.Factions[(int)_id];
 	}
 
-	// Token: 0x06002B3D RID: 11069 RVA: 0x00112AC0 File Offset: 0x00110CC0
+	// Token: 0x06002B4E RID: 11086 RVA: 0x00112C40 File Offset: 0x00110E40
 	public Faction GetFactionByName(string _name)
 	{
 		for (int i = 0; i < this.Factions.Length; i++)
@@ -116,7 +116,7 @@ public class FactionManager
 		return null;
 	}
 
-	// Token: 0x06002B3E RID: 11070 RVA: 0x00112B00 File Offset: 0x00110D00
+	// Token: 0x06002B4F RID: 11087 RVA: 0x00112C80 File Offset: 0x00110E80
 	public float GetRelationshipValue(EntityAlive checkingEntity, EntityAlive targetEntity)
 	{
 		if (checkingEntity == null || targetEntity == null)
@@ -134,7 +134,7 @@ public class FactionManager
 		return 400f;
 	}
 
-	// Token: 0x06002B3F RID: 11071 RVA: 0x00112B75 File Offset: 0x00110D75
+	// Token: 0x06002B50 RID: 11088 RVA: 0x00112CF5 File Offset: 0x00110EF5
 	public void SetRelationship(byte _myFaction, byte _targetFaction, sbyte _modification)
 	{
 		if (this.Factions[(int)_myFaction] != null)
@@ -143,7 +143,7 @@ public class FactionManager
 		}
 	}
 
-	// Token: 0x06002B40 RID: 11072 RVA: 0x00112B75 File Offset: 0x00110D75
+	// Token: 0x06002B51 RID: 11089 RVA: 0x00112CF5 File Offset: 0x00110EF5
 	public void ModifyRelationship(byte _myFaction, byte _targetFaction, sbyte _modification)
 	{
 		if (this.Factions[(int)_myFaction] != null)
@@ -152,7 +152,7 @@ public class FactionManager
 		}
 	}
 
-	// Token: 0x06002B41 RID: 11073 RVA: 0x00112B94 File Offset: 0x00110D94
+	// Token: 0x06002B52 RID: 11090 RVA: 0x00112D14 File Offset: 0x00110F14
 	public void Write(PooledBinaryWriter _bw)
 	{
 		_bw.Write(FactionManager.Version);
@@ -166,7 +166,7 @@ public class FactionManager
 		}
 	}
 
-	// Token: 0x06002B42 RID: 11074 RVA: 0x00112BE8 File Offset: 0x00110DE8
+	// Token: 0x06002B53 RID: 11091 RVA: 0x00112D68 File Offset: 0x00110F68
 	public void Read(PooledBinaryReader _br)
 	{
 		_br.ReadByte();
@@ -180,7 +180,7 @@ public class FactionManager
 		}
 	}
 
-	// Token: 0x06002B43 RID: 11075 RVA: 0x00112C30 File Offset: 0x00110E30
+	// Token: 0x06002B54 RID: 11092 RVA: 0x00112DB0 File Offset: 0x00110FB0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int saveFactionDataThreaded(ThreadManager.ThreadInfo _threadInfo)
 	{
@@ -200,7 +200,7 @@ public class FactionManager
 		return -1;
 	}
 
-	// Token: 0x06002B44 RID: 11076 RVA: 0x00112CAC File Offset: 0x00110EAC
+	// Token: 0x06002B55 RID: 11093 RVA: 0x00112E2C File Offset: 0x0011102C
 	public void Save()
 	{
 		if (this.dataSaveThreadInfo == null || !ThreadManager.ActiveThreads.ContainsKey("factionDataSave"))
@@ -215,7 +215,7 @@ public class FactionManager
 		}
 	}
 
-	// Token: 0x06002B45 RID: 11077 RVA: 0x00112D38 File Offset: 0x00110F38
+	// Token: 0x06002B56 RID: 11094 RVA: 0x00112EB8 File Offset: 0x001110B8
 	public void Load()
 	{
 		string text = string.Format("{0}/{1}", GameIO.GetSaveGameDir(), "factions.dat");
@@ -250,47 +250,47 @@ public class FactionManager
 		}
 	}
 
-	// Token: 0x0400212B RID: 8491
+	// Token: 0x04002130 RID: 8496
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float SAVE_TIME_SEC = 60f;
 
-	// Token: 0x0400212C RID: 8492
+	// Token: 0x04002131 RID: 8497
 	public static FactionManager Instance;
 
-	// Token: 0x0400212D RID: 8493
+	// Token: 0x04002132 RID: 8498
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static byte Version = 1;
 
-	// Token: 0x0400212E RID: 8494
+	// Token: 0x04002133 RID: 8499
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Faction[] Factions = new Faction[255];
 
-	// Token: 0x0400212F RID: 8495
+	// Token: 0x04002134 RID: 8500
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float saveTime = 60f;
 
-	// Token: 0x04002130 RID: 8496
+	// Token: 0x04002135 RID: 8501
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ThreadManager.ThreadInfo dataSaveThreadInfo;
 
-	// Token: 0x04002131 RID: 8497
+	// Token: 0x04002136 RID: 8502
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float rel;
 
-	// Token: 0x0200052B RID: 1323
+	// Token: 0x0200052A RID: 1322
 	public enum Relationship
 	{
-		// Token: 0x04002133 RID: 8499
-		Hate,
-		// Token: 0x04002134 RID: 8500
-		Dislike = 200,
-		// Token: 0x04002135 RID: 8501
-		Neutral = 400,
-		// Token: 0x04002136 RID: 8502
-		Like = 600,
-		// Token: 0x04002137 RID: 8503
-		Love = 800,
 		// Token: 0x04002138 RID: 8504
+		Hate,
+		// Token: 0x04002139 RID: 8505
+		Dislike = 200,
+		// Token: 0x0400213A RID: 8506
+		Neutral = 400,
+		// Token: 0x0400213B RID: 8507
+		Like = 600,
+		// Token: 0x0400213C RID: 8508
+		Love = 800,
+		// Token: 0x0400213D RID: 8509
 		Leader = 1001
 	}
 }

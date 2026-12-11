@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Runtime.CompilerServices;
 
-// Token: 0x02000B85 RID: 2949
+// Token: 0x02000B86 RID: 2950
 public abstract class PinnedBuffer : IDisposable
 {
-	// Token: 0x060058A5 RID: 22693 RVA: 0x00220E04 File Offset: 0x0021F004
+	// Token: 0x060058C5 RID: 22725 RVA: 0x002220BC File Offset: 0x002202BC
 	public static PinnedBuffer<T> Create<[IsUnmanaged] T>(ArrayListMP<T> list, PinnedBuffer.Ownership ownership) where T : struct, ValueType
 	{
 		if (list == null || list.Count <= 0)
@@ -34,23 +34,23 @@ public abstract class PinnedBuffer : IDisposable
 		}
 	}
 
-	// Token: 0x060058A6 RID: 22694
+	// Token: 0x060058C6 RID: 22726
 	public abstract void Dispose();
 
-	// Token: 0x060058A7 RID: 22695 RVA: 0x0000640C File Offset: 0x0000460C
+	// Token: 0x060058C7 RID: 22727 RVA: 0x0000640C File Offset: 0x0000460C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public PinnedBuffer()
 	{
 	}
 
-	// Token: 0x02000B86 RID: 2950
+	// Token: 0x02000B87 RID: 2951
 	public enum Ownership
 	{
-		// Token: 0x040044D5 RID: 17621
+		// Token: 0x040044E6 RID: 17638
 		Pin,
-		// Token: 0x040044D6 RID: 17622
+		// Token: 0x040044E7 RID: 17639
 		Clone,
-		// Token: 0x040044D7 RID: 17623
+		// Token: 0x040044E8 RID: 17640
 		Steal
 	}
 }

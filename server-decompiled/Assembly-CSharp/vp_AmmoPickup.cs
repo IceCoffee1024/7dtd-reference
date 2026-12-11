@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x02001617 RID: 5655
+// Token: 0x0200161C RID: 5660
 public class vp_AmmoPickup : vp_Pickup
 {
-	// Token: 0x0600AFEB RID: 45035 RVA: 0x00419C30 File Offset: 0x00417E30
+	// Token: 0x0600B024 RID: 45092 RVA: 0x0041C410 File Offset: 0x0041A610
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool TryGive(vp_FPPlayerEventHandler player)
 	{
@@ -32,13 +32,13 @@ public class vp_AmmoPickup : vp_Pickup
 		return true;
 	}
 
-	// Token: 0x0600AFEC RID: 45036 RVA: 0x00419C84 File Offset: 0x00417E84
+	// Token: 0x0600B025 RID: 45093 RVA: 0x0041C464 File Offset: 0x0041A664
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool TryReloadIfEmpty(vp_FPPlayerEventHandler player)
 	{
 		return player.CurrentWeaponAmmoCount.Get() <= 0 && !(player.CurrentWeaponClipType.Get() != this.InventoryName) && player.Reload.TryStart(true);
 	}
 
-	// Token: 0x04008352 RID: 33618
+	// Token: 0x04008376 RID: 33654
 	public int GiveAmount = 1;
 }

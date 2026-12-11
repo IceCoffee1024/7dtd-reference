@@ -1,20 +1,20 @@
 ﻿using System;
 
-// Token: 0x020011C8 RID: 4552
+// Token: 0x020011CD RID: 4557
 public enum EnumGameMessages
 {
-	// Token: 0x04006B35 RID: 27445
+	// Token: 0x04006B50 RID: 27472
 	PlainTextLocal,
-	// Token: 0x04006B36 RID: 27446
+	// Token: 0x04006B51 RID: 27473
 	EntityWasKilled,
-	// Token: 0x04006B37 RID: 27447
+	// Token: 0x04006B52 RID: 27474
 	JoinedGame,
-	// Token: 0x04006B38 RID: 27448
+	// Token: 0x04006B53 RID: 27475
 	LeftGame,
-	// Token: 0x04006B39 RID: 27449
+	// Token: 0x04006B54 RID: 27476
 	ChangedTeam,
-	// Token: 0x04006B3A RID: 27450
+	// Token: 0x04006B55 RID: 27477
 	Chat,
-	// Token: 0x04006B3B RID: 27451
+	// Token: 0x04006B56 RID: 27478
 	BlockedPlayerAlert
 }

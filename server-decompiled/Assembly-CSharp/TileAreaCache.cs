@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
-// Token: 0x02000BEC RID: 3052
+// Token: 0x02000BED RID: 3053
 public class TileAreaCache<[IsUnmanaged] T> : ITileArea<T[,]> where T : struct, ValueType
 {
-	// Token: 0x06005B5A RID: 23386 RVA: 0x00234BF2 File Offset: 0x00232DF2
+	// Token: 0x06005B7A RID: 23418 RVA: 0x00235EE6 File Offset: 0x002340E6
 	public TileAreaCache(TileAreaConfig _config, TileFile<T> _tileFile, int _cacheMax)
 	{
 		this.tilesDatabase = _tileFile;
@@ -14,7 +14,7 @@ public class TileAreaCache<[IsUnmanaged] T> : ITileArea<T[,]> where T : struct, 
 	}
 
 	// Token: 0x170009AE RID: 2478
-	// (get) Token: 0x06005B5B RID: 23387 RVA: 0x00234C25 File Offset: 0x00232E25
+	// (get) Token: 0x06005B7B RID: 23419 RVA: 0x00235F19 File Offset: 0x00234119
 	public TileAreaConfig Config
 	{
 		get
@@ -57,7 +57,7 @@ public class TileAreaCache<[IsUnmanaged] T> : ITileArea<T[,]> where T : struct, 
 		}
 	}
 
-	// Token: 0x06005B5E RID: 23390 RVA: 0x00234CB8 File Offset: 0x00232EB8
+	// Token: 0x06005B7E RID: 23422 RVA: 0x00235FAC File Offset: 0x002341AC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PromoteEntry(uint _key)
 	{
@@ -72,7 +72,7 @@ public class TileAreaCache<[IsUnmanaged] T> : ITileArea<T[,]> where T : struct, 
 		}
 	}
 
-	// Token: 0x06005B5F RID: 23391 RVA: 0x00234D0C File Offset: 0x00232F0C
+	// Token: 0x06005B7F RID: 23423 RVA: 0x00236000 File Offset: 0x00234200
 	[PublicizedFrom(EAccessModifier.Private)]
 	public T[,] Cache(uint _key, int _tileX, int _tileZ)
 	{
@@ -105,7 +105,7 @@ public class TileAreaCache<[IsUnmanaged] T> : ITileArea<T[,]> where T : struct, 
 		return array;
 	}
 
-	// Token: 0x06005B60 RID: 23392 RVA: 0x00234DE5 File Offset: 0x00232FE5
+	// Token: 0x06005B80 RID: 23424 RVA: 0x002360D9 File Offset: 0x002342D9
 	public void Cleanup()
 	{
 		if (this.tilesDatabase != null)
@@ -115,23 +115,23 @@ public class TileAreaCache<[IsUnmanaged] T> : ITileArea<T[,]> where T : struct, 
 		}
 	}
 
-	// Token: 0x0400471D RID: 18205
+	// Token: 0x0400472E RID: 18222
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TileFile<T> tilesDatabase;
 
-	// Token: 0x0400471E RID: 18206
+	// Token: 0x0400472F RID: 18223
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TileAreaConfig config;
 
-	// Token: 0x0400471F RID: 18207
+	// Token: 0x04004730 RID: 18224
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<uint, T[,]> cache = new Dictionary<uint, T[,]>();
 
-	// Token: 0x04004720 RID: 18208
+	// Token: 0x04004731 RID: 18225
 	[PublicizedFrom(EAccessModifier.Private)]
 	public LinkedList<uint> cacheQueue = new LinkedList<uint>();
 
-	// Token: 0x04004721 RID: 18209
+	// Token: 0x04004732 RID: 18226
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int cacheMax;
 }

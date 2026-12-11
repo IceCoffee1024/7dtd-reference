@@ -6,7 +6,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockPlacementDoor : BlockPlacementTowardsPlacerInverted
 {
-	// Token: 0x0600063D RID: 1597 RVA: 0x0002C504 File Offset: 0x0002A704
+	// Token: 0x06000642 RID: 1602 RVA: 0x0002C494 File Offset: 0x0002A694
 	public override BlockPlacement.Result OnPlaceBlock(BlockPlacement.EnumPlacement _placement, BlockPlacement.EnumRotationMode _mode, int _localRot, WorldBase _world, BlockValue _blockValue, PropTransform _propTransform, HitInfoDetails _hitInfo, Vector3 _entityPos)
 	{
 		if (_mode != BlockPlacement.EnumRotationMode.Auto)
@@ -45,7 +45,7 @@ public class BlockPlacementDoor : BlockPlacementTowardsPlacerInverted
 		return result;
 	}
 
-	// Token: 0x0600063E RID: 1598 RVA: 0x0002C66C File Offset: 0x0002A86C
+	// Token: 0x06000643 RID: 1603 RVA: 0x0002C5FC File Offset: 0x0002A7FC
 	public override byte LimitRotation(BlockPlacement.EnumRotationMode _mode, ref int _localRot, HitInfoDetails _hitInfo, bool _bAdd, BlockValue _bv, byte _rotation)
 	{
 		if (_mode != BlockPlacement.EnumRotationMode.Auto)

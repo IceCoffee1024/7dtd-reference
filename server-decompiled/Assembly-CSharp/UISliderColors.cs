@@ -5,7 +5,7 @@ using UnityEngine;
 [AddComponentMenu("NGUI/Examples/Slider Colors")]
 public class UISliderColors : MonoBehaviour
 {
-	// Token: 0x060001CD RID: 461 RVA: 0x000109E7 File Offset: 0x0000EBE7
+	// Token: 0x060001CC RID: 460 RVA: 0x0001081B File Offset: 0x0000EA1B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
@@ -14,7 +14,7 @@ public class UISliderColors : MonoBehaviour
 		this.Update();
 	}
 
-	// Token: 0x060001CE RID: 462 RVA: 0x00010A08 File Offset: 0x0000EC08
+	// Token: 0x060001CD RID: 461 RVA: 0x0001083C File Offset: 0x0000EA3C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{

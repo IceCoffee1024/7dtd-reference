@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x020011B8 RID: 4536
+// Token: 0x020011BB RID: 4539
 public static class CosmeticSetRegistrar
 {
-	// Token: 0x060090AC RID: 37036 RVA: 0x00367464 File Offset: 0x00365664
+	// Token: 0x060090D5 RID: 37077 RVA: 0x00368F74 File Offset: 0x00367174
 	[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void RegisterAddressablePrefixes()
@@ -28,7 +28,7 @@ public static class CosmeticSetRegistrar
 		}
 	}
 
-	// Token: 0x060090AD RID: 37037 RVA: 0x00367500 File Offset: 0x00365700
+	// Token: 0x060090D6 RID: 37078 RVA: 0x00369010 File Offset: 0x00367210
 	public static void RegisterCosmeticMappings()
 	{
 		ValueTuple<EntitlementSetEnum, string, ValueTuple<string, int>[]>[] all = CosmeticSets.All;

@@ -7,27 +7,27 @@ using UnityEngine.Scripting;
 
 namespace DynamicMusic
 {
-	// Token: 0x02001AA1 RID: 6817
+	// Token: 0x02001AB3 RID: 6835
 	[Preserve]
 	public class SingleClip : Content
 	{
-		// Token: 0x170019D8 RID: 6616
-		// (get) Token: 0x0600CE57 RID: 52823 RVA: 0x004AFF70 File Offset: 0x004AE170
-		// (set) Token: 0x0600CE58 RID: 52824 RVA: 0x004AFF78 File Offset: 0x004AE178
+		// Token: 0x170019EE RID: 6638
+		// (get) Token: 0x0600CEC7 RID: 52935 RVA: 0x004B32A8 File Offset: 0x004B14A8
+		// (set) Token: 0x0600CEC8 RID: 52936 RVA: 0x004B32B0 File Offset: 0x004B14B0
 		public AudioClip Clip
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x0600CE59 RID: 52825 RVA: 0x004AFF81 File Offset: 0x004AE181
+		// Token: 0x0600CEC9 RID: 52937 RVA: 0x004B32B9 File Offset: 0x004B14B9
 		public override void Unload()
 		{
 			this.Clip.UnloadAudioData();
 			this.IsLoaded = false;
 		}
 
-		// Token: 0x0600CE5A RID: 52826 RVA: 0x004AFF96 File Offset: 0x004AE196
+		// Token: 0x0600CECA RID: 52938 RVA: 0x004B32CE File Offset: 0x004B14CE
 		public override IEnumerator Load()
 		{
 			if (!this.IsLoaded)
@@ -42,7 +42,7 @@ namespace DynamicMusic
 			yield break;
 		}
 
-		// Token: 0x0600CE5B RID: 52827 RVA: 0x004AFFA5 File Offset: 0x004AE1A5
+		// Token: 0x0600CECB RID: 52939 RVA: 0x004B32DD File Offset: 0x004B14DD
 		public override void ParseFromXml(XElement _xmlNode)
 		{
 			base.ParseFromXml(_xmlNode);
@@ -50,7 +50,7 @@ namespace DynamicMusic
 			this.path = _xmlNode.GetAttribute("path");
 		}
 
-		// Token: 0x04009CA9 RID: 40105
+		// Token: 0x04009D14 RID: 40212
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string path;
 	}

@@ -8,13 +8,13 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockElectricWire : BlockPowered
 {
-	// Token: 0x06000789 RID: 1929 RVA: 0x000357CF File Offset: 0x000339CF
+	// Token: 0x0600078E RID: 1934 RVA: 0x00035767 File Offset: 0x00033967
 	public BlockElectricWire()
 	{
 		this.HasTileEntity = true;
 	}
 
-	// Token: 0x0600078A RID: 1930 RVA: 0x000357E0 File Offset: 0x000339E0
+	// Token: 0x0600078F RID: 1935 RVA: 0x00035778 File Offset: 0x00033978
 	public override void Init()
 	{
 		base.Init();
@@ -26,7 +26,7 @@ public class BlockElectricWire : BlockPowered
 		this.brokenPercentage = 0.25f;
 	}
 
-	// Token: 0x0600078B RID: 1931 RVA: 0x00035842 File Offset: 0x00033A42
+	// Token: 0x06000790 RID: 1936 RVA: 0x000357DA File Offset: 0x000339DA
 	public override TileEntityPowered CreateTileEntity(Chunk chunk)
 	{
 		return new TileEntityPoweredMeleeTrap(chunk)
@@ -35,7 +35,7 @@ public class BlockElectricWire : BlockPowered
 		};
 	}
 
-	// Token: 0x0600078C RID: 1932 RVA: 0x00035854 File Offset: 0x00033A54
+	// Token: 0x06000791 RID: 1937 RVA: 0x000357EC File Offset: 0x000339EC
 	public override void OnBlockAdded(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue, PlatformUserIdentifierAbs _addedByPlayer)
 	{
 		base.OnBlockAdded(_world, _chunk, _blockPos, _blockValue, _addedByPlayer);
@@ -58,7 +58,7 @@ public class BlockElectricWire : BlockPowered
 		}
 	}
 
-	// Token: 0x0600078D RID: 1933 RVA: 0x000358D0 File Offset: 0x00033AD0
+	// Token: 0x06000792 RID: 1938 RVA: 0x00035868 File Offset: 0x00033A68
 	public override int OnBlockDamaged(WorldBase _world, BlockValueRef _bvRef, BlockValue _blockValue, int _damagePoints, int _entityIdThatDamaged, ItemActionAttack.AttackHitInfo _attackHitInfo, bool _bUseHarvestTool, bool _bBypassMaxDamage, int _recDepth = 0)
 	{
 		if ((_blockValue.meta & 2) > 0 && 1f - (float)_blockValue.damage / (float)_blockValue.Block.MaxDamage > this.brokenPercentage)
@@ -87,27 +87,27 @@ public class BlockElectricWire : BlockPowered
 								ItemActionRanged itemActionRanged = itemAction as ItemActionRanged;
 								if (itemActionRanged == null || (itemActionRanged.Hitmask & 128) == 0)
 								{
-									goto IL_014E;
+									goto IL_014F;
 								}
 							}
 							for (int j = 0; j < this.buffActions.Count; j++)
 							{
-								entityAlive.Buffs.AddBuff(this.buffActions[j], tileEntityPoweredMeleeTrap.OwnerEntityID, true, false, -1f);
+								entityAlive.Buffs.AddBuff(this.buffActions[j], tileEntityPoweredMeleeTrap.OwnerEntityID, true, false, -1f, null);
 							}
 						}
 					}
 				}
 			}
 		}
-		IL_014E:
+		IL_014F:
 		return base.OnBlockDamaged(_world, _bvRef, _blockValue, _damagePoints, _entityIdThatDamaged, _attackHitInfo, _bUseHarvestTool, _bBypassMaxDamage, _recDepth);
 	}
 
-	// Token: 0x040008EB RID: 2283
+	// Token: 0x040008ED RID: 2285
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<string> buffActions;
 
-	// Token: 0x040008EC RID: 2284
+	// Token: 0x040008EE RID: 2286
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float brokenPercentage;
 }

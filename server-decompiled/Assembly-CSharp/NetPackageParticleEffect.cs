@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000824 RID: 2084
+// Token: 0x02000825 RID: 2085
 [Preserve]
 public class NetPackageParticleEffect : NetPackage
 {
-	// Token: 0x06003CF9 RID: 15609 RVA: 0x0018580A File Offset: 0x00183A0A
+	// Token: 0x06003D18 RID: 15640 RVA: 0x001860B6 File Offset: 0x001842B6
 	public NetPackageParticleEffect Setup(ParticleEffect _pe, int _entityThatCausedIt, bool _forceCreation = false, bool _worldSpawn = false)
 	{
 		this.pe = _pe;
@@ -15,7 +15,7 @@ public class NetPackageParticleEffect : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003CFA RID: 15610 RVA: 0x0018582A File Offset: 0x00183A2A
+	// Token: 0x06003D19 RID: 15641 RVA: 0x001860D6 File Offset: 0x001842D6
 	public override void read(PooledBinaryReader _br)
 	{
 		this.pe = new ParticleEffect();
@@ -25,7 +25,7 @@ public class NetPackageParticleEffect : NetPackage
 		this.worldSpawn = _br.ReadBoolean();
 	}
 
-	// Token: 0x06003CFB RID: 15611 RVA: 0x00185867 File Offset: 0x00183A67
+	// Token: 0x06003D1A RID: 15642 RVA: 0x00186113 File Offset: 0x00184313
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -35,7 +35,7 @@ public class NetPackageParticleEffect : NetPackage
 		_bw.Write(this.worldSpawn);
 	}
 
-	// Token: 0x06003CFC RID: 15612 RVA: 0x001858A0 File Offset: 0x00183AA0
+	// Token: 0x06003D1B RID: 15643 RVA: 0x0018614C File Offset: 0x0018434C
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -50,19 +50,19 @@ public class NetPackageParticleEffect : NetPackage
 		_world.GetGameManager().SpawnParticleEffectClient(this.pe, this.entityThatCausedIt, this.forceCreation, this.worldSpawn);
 	}
 
-	// Token: 0x04003193 RID: 12691
+	// Token: 0x040031A5 RID: 12709
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ParticleEffect pe;
 
-	// Token: 0x04003194 RID: 12692
+	// Token: 0x040031A6 RID: 12710
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int entityThatCausedIt;
 
-	// Token: 0x04003195 RID: 12693
+	// Token: 0x040031A7 RID: 12711
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool forceCreation;
 
-	// Token: 0x04003196 RID: 12694
+	// Token: 0x040031A8 RID: 12712
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool worldSpawn;
 }

@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02001628 RID: 5672
+// Token: 0x0200162D RID: 5677
 public class vp_FPInput : vp_Component
 {
-	// Token: 0x170014BD RID: 5309
-	// (get) Token: 0x0600B0EA RID: 45290 RVA: 0x004207E4 File Offset: 0x0041E9E4
+	// Token: 0x170014C3 RID: 5315
+	// (get) Token: 0x0600B123 RID: 45347 RVA: 0x00422FC4 File Offset: 0x004211C4
 	public Vector2 MousePos
 	{
 		get
@@ -15,9 +15,9 @@ public class vp_FPInput : vp_Component
 		}
 	}
 
-	// Token: 0x170014BE RID: 5310
-	// (get) Token: 0x0600B0EB RID: 45291 RVA: 0x004207EC File Offset: 0x0041E9EC
-	// (set) Token: 0x0600B0EC RID: 45292 RVA: 0x004207F4 File Offset: 0x0041E9F4
+	// Token: 0x170014C4 RID: 5316
+	// (get) Token: 0x0600B124 RID: 45348 RVA: 0x00422FCC File Offset: 0x004211CC
+	// (set) Token: 0x0600B125 RID: 45349 RVA: 0x00422FD4 File Offset: 0x004211D4
 	public bool AllowGameplayInput
 	{
 		get
@@ -30,8 +30,8 @@ public class vp_FPInput : vp_Component
 		}
 	}
 
-	// Token: 0x170014BF RID: 5311
-	// (get) Token: 0x0600B0ED RID: 45293 RVA: 0x004207FD File Offset: 0x0041E9FD
+	// Token: 0x170014C5 RID: 5317
+	// (get) Token: 0x0600B126 RID: 45350 RVA: 0x00422FDD File Offset: 0x004211DD
 	public vp_FPPlayerEventHandler FPPlayer
 	{
 		get
@@ -44,7 +44,7 @@ public class vp_FPInput : vp_Component
 		}
 	}
 
-	// Token: 0x0600B0EE RID: 45294 RVA: 0x00420829 File Offset: 0x0041EA29
+	// Token: 0x0600B127 RID: 45351 RVA: 0x00423009 File Offset: 0x00421209
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnEnable()
 	{
@@ -54,7 +54,7 @@ public class vp_FPInput : vp_Component
 		}
 	}
 
-	// Token: 0x0600B0EF RID: 45295 RVA: 0x00420845 File Offset: 0x0041EA45
+	// Token: 0x0600B128 RID: 45352 RVA: 0x00423025 File Offset: 0x00421225
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnDisable()
 	{
@@ -64,7 +64,7 @@ public class vp_FPInput : vp_Component
 		}
 	}
 
-	// Token: 0x0600B0F0 RID: 45296 RVA: 0x00420864 File Offset: 0x0041EA64
+	// Token: 0x0600B129 RID: 45353 RVA: 0x00423044 File Offset: 0x00421244
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Update()
 	{
@@ -89,7 +89,7 @@ public class vp_FPInput : vp_Component
 		this.InputCamera();
 	}
 
-	// Token: 0x0600B0F1 RID: 45297 RVA: 0x004208D4 File Offset: 0x0041EAD4
+	// Token: 0x0600B12A RID: 45354 RVA: 0x004230B4 File Offset: 0x004212B4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void InputInteract()
 	{
@@ -101,14 +101,14 @@ public class vp_FPInput : vp_Component
 		this.FPPlayer.Interact.TryStop(true);
 	}
 
-	// Token: 0x0600B0F2 RID: 45298 RVA: 0x00420907 File Offset: 0x0041EB07
+	// Token: 0x0600B12B RID: 45355 RVA: 0x004230E7 File Offset: 0x004212E7
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void InputMove()
 	{
 		this.FPPlayer.InputMoveVector.Set(new Vector2(vp_Input.GetAxisRaw("Horizontal"), vp_Input.GetAxisRaw("Vertical")));
 	}
 
-	// Token: 0x0600B0F3 RID: 45299 RVA: 0x00420937 File Offset: 0x0041EB37
+	// Token: 0x0600B12C RID: 45356 RVA: 0x00423117 File Offset: 0x00421317
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void InputRun()
 	{
@@ -120,7 +120,7 @@ public class vp_FPInput : vp_Component
 		this.FPPlayer.Run.TryStop(true);
 	}
 
-	// Token: 0x0600B0F4 RID: 45300 RVA: 0x0042096A File Offset: 0x0041EB6A
+	// Token: 0x0600B12D RID: 45357 RVA: 0x0042314A File Offset: 0x0042134A
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void InputJump()
 	{
@@ -132,7 +132,7 @@ public class vp_FPInput : vp_Component
 		this.FPPlayer.Jump.Stop(0f);
 	}
 
-	// Token: 0x0600B0F5 RID: 45301 RVA: 0x004209A0 File Offset: 0x0041EBA0
+	// Token: 0x0600B12E RID: 45358 RVA: 0x00423180 File Offset: 0x00421380
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void InputCrouch()
 	{
@@ -144,7 +144,7 @@ public class vp_FPInput : vp_Component
 		this.FPPlayer.Crouch.TryStop(true);
 	}
 
-	// Token: 0x0600B0F6 RID: 45302 RVA: 0x004209D4 File Offset: 0x0041EBD4
+	// Token: 0x0600B12F RID: 45359 RVA: 0x004231B4 File Offset: 0x004213B4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void InputCamera()
 	{
@@ -162,7 +162,7 @@ public class vp_FPInput : vp_Component
 		}
 	}
 
-	// Token: 0x0600B0F7 RID: 45303 RVA: 0x00420A34 File Offset: 0x0041EC34
+	// Token: 0x0600B130 RID: 45360 RVA: 0x00423214 File Offset: 0x00421414
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void InputAttack()
 	{
@@ -178,7 +178,7 @@ public class vp_FPInput : vp_Component
 		this.FPPlayer.Attack.TryStop(true);
 	}
 
-	// Token: 0x0600B0F8 RID: 45304 RVA: 0x00420A6F File Offset: 0x0041EC6F
+	// Token: 0x0600B131 RID: 45361 RVA: 0x0042324F File Offset: 0x0042144F
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void InputReload()
 	{
@@ -188,7 +188,7 @@ public class vp_FPInput : vp_Component
 		}
 	}
 
-	// Token: 0x0600B0F9 RID: 45305 RVA: 0x00420A90 File Offset: 0x0041EC90
+	// Token: 0x0600B132 RID: 45362 RVA: 0x00423270 File Offset: 0x00421470
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void InputSetWeapon()
 	{
@@ -246,7 +246,7 @@ public class vp_FPInput : vp_Component
 		}
 	}
 
-	// Token: 0x0600B0FA RID: 45306 RVA: 0x00420C0F File Offset: 0x0041EE0F
+	// Token: 0x0600B133 RID: 45363 RVA: 0x004233EF File Offset: 0x004215EF
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void UpdatePause()
 	{
@@ -256,7 +256,7 @@ public class vp_FPInput : vp_Component
 		}
 	}
 
-	// Token: 0x0600B0FB RID: 45307 RVA: 0x00420C4C File Offset: 0x0041EE4C
+	// Token: 0x0600B134 RID: 45364 RVA: 0x0042342C File Offset: 0x0042162C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void UpdateCursorLock()
 	{
@@ -289,7 +289,7 @@ public class vp_FPInput : vp_Component
 		}
 	}
 
-	// Token: 0x0600B0FC RID: 45308 RVA: 0x00420D28 File Offset: 0x0041EF28
+	// Token: 0x0600B135 RID: 45365 RVA: 0x00423508 File Offset: 0x00421708
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual Vector2 GetMouseLook()
 	{
@@ -336,7 +336,7 @@ public class vp_FPInput : vp_Component
 		return this.m_CurrentMouseLook;
 	}
 
-	// Token: 0x0600B0FD RID: 45309 RVA: 0x00420F48 File Offset: 0x0041F148
+	// Token: 0x0600B136 RID: 45366 RVA: 0x00423728 File Offset: 0x00421928
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual Vector2 GetMouseLookRaw()
 	{
@@ -349,9 +349,9 @@ public class vp_FPInput : vp_Component
 		return this.m_MouseLookRawMove;
 	}
 
-	// Token: 0x170014C0 RID: 5312
-	// (get) Token: 0x0600B0FE RID: 45310 RVA: 0x00420F9A File Offset: 0x0041F19A
-	// (set) Token: 0x0600B0FF RID: 45311 RVA: 0x00420FA2 File Offset: 0x0041F1A2
+	// Token: 0x170014C6 RID: 5318
+	// (get) Token: 0x0600B137 RID: 45367 RVA: 0x0042377A File Offset: 0x0042197A
+	// (set) Token: 0x0600B138 RID: 45368 RVA: 0x00423782 File Offset: 0x00421982
 	public virtual Vector2 OnValue_InputMoveVector
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -366,8 +366,8 @@ public class vp_FPInput : vp_Component
 		}
 	}
 
-	// Token: 0x170014C1 RID: 5313
-	// (get) Token: 0x0600B100 RID: 45312 RVA: 0x00420FC1 File Offset: 0x0041F1C1
+	// Token: 0x170014C7 RID: 5319
+	// (get) Token: 0x0600B139 RID: 45369 RVA: 0x004237A1 File Offset: 0x004219A1
 	public virtual float OnValue_InputClimbVector
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -377,9 +377,9 @@ public class vp_FPInput : vp_Component
 		}
 	}
 
-	// Token: 0x170014C2 RID: 5314
-	// (get) Token: 0x0600B101 RID: 45313 RVA: 0x004207EC File Offset: 0x0041E9EC
-	// (set) Token: 0x0600B102 RID: 45314 RVA: 0x004207F4 File Offset: 0x0041E9F4
+	// Token: 0x170014C8 RID: 5320
+	// (get) Token: 0x0600B13A RID: 45370 RVA: 0x00422FCC File Offset: 0x004211CC
+	// (set) Token: 0x0600B13B RID: 45371 RVA: 0x00422FD4 File Offset: 0x004211D4
 	public virtual bool OnValue_InputAllowGameplay
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -394,9 +394,9 @@ public class vp_FPInput : vp_Component
 		}
 	}
 
-	// Token: 0x170014C3 RID: 5315
-	// (get) Token: 0x0600B103 RID: 45315 RVA: 0x00420FCD File Offset: 0x0041F1CD
-	// (set) Token: 0x0600B104 RID: 45316 RVA: 0x00420FD4 File Offset: 0x0041F1D4
+	// Token: 0x170014C9 RID: 5321
+	// (get) Token: 0x0600B13C RID: 45372 RVA: 0x004237AD File Offset: 0x004219AD
+	// (set) Token: 0x0600B13D RID: 45373 RVA: 0x004237B4 File Offset: 0x004219B4
 	public virtual bool OnValue_Pause
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -411,29 +411,29 @@ public class vp_FPInput : vp_Component
 		}
 	}
 
-	// Token: 0x0600B105 RID: 45317 RVA: 0x00420FE6 File Offset: 0x0041F1E6
+	// Token: 0x0600B13E RID: 45374 RVA: 0x004237C6 File Offset: 0x004219C6
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual bool OnMessage_InputGetButton(string button)
 	{
 		return vp_Input.GetButton(button);
 	}
 
-	// Token: 0x0600B106 RID: 45318 RVA: 0x00420FEE File Offset: 0x0041F1EE
+	// Token: 0x0600B13F RID: 45375 RVA: 0x004237CE File Offset: 0x004219CE
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual bool OnMessage_InputGetButtonUp(string button)
 	{
 		return vp_Input.GetButtonUp(button);
 	}
 
-	// Token: 0x0600B107 RID: 45319 RVA: 0x00420FF6 File Offset: 0x0041F1F6
+	// Token: 0x0600B140 RID: 45376 RVA: 0x004237D6 File Offset: 0x004219D6
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual bool OnMessage_InputGetButtonDown(string button)
 	{
 		return vp_Input.GetButtonDown(button);
 	}
 
-	// Token: 0x170014C4 RID: 5316
-	// (get) Token: 0x0600B108 RID: 45320 RVA: 0x00420FFE File Offset: 0x0041F1FE
+	// Token: 0x170014CA RID: 5322
+	// (get) Token: 0x0600B141 RID: 45377 RVA: 0x004237DE File Offset: 0x004219DE
 	public virtual Vector2 OnValue_InputSmoothLook
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -443,8 +443,8 @@ public class vp_FPInput : vp_Component
 		}
 	}
 
-	// Token: 0x170014C5 RID: 5317
-	// (get) Token: 0x0600B109 RID: 45321 RVA: 0x00421006 File Offset: 0x0041F206
+	// Token: 0x170014CB RID: 5323
+	// (get) Token: 0x0600B142 RID: 45378 RVA: 0x004237E6 File Offset: 0x004219E6
 	public virtual Vector2 OnValue_InputRawLook
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -454,74 +454,74 @@ public class vp_FPInput : vp_Component
 		}
 	}
 
-	// Token: 0x04008435 RID: 33845
+	// Token: 0x04008459 RID: 33881
 	public Vector2 MouseLookSensitivity = new Vector2(5f, 5f);
 
-	// Token: 0x04008436 RID: 33846
+	// Token: 0x0400845A RID: 33882
 	public int MouseLookSmoothSteps = 10;
 
-	// Token: 0x04008437 RID: 33847
+	// Token: 0x0400845B RID: 33883
 	public float MouseLookSmoothWeight = 0.5f;
 
-	// Token: 0x04008438 RID: 33848
+	// Token: 0x0400845C RID: 33884
 	public bool MouseLookAcceleration;
 
-	// Token: 0x04008439 RID: 33849
+	// Token: 0x0400845D RID: 33885
 	public float MouseLookAccelerationThreshold = 0.4f;
 
-	// Token: 0x0400843A RID: 33850
+	// Token: 0x0400845E RID: 33886
 	public bool MouseLookInvert;
 
-	// Token: 0x0400843B RID: 33851
+	// Token: 0x0400845F RID: 33887
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Vector2 m_MouseLookSmoothMove = Vector2.zero;
 
-	// Token: 0x0400843C RID: 33852
+	// Token: 0x04008460 RID: 33888
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Vector2 m_MouseLookRawMove = Vector2.zero;
 
-	// Token: 0x0400843D RID: 33853
+	// Token: 0x04008461 RID: 33889
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public List<Vector2> m_MouseLookSmoothBuffer = new List<Vector2>();
 
-	// Token: 0x0400843E RID: 33854
+	// Token: 0x04008462 RID: 33890
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public int m_LastMouseLookFrame = -1;
 
-	// Token: 0x0400843F RID: 33855
+	// Token: 0x04008463 RID: 33891
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Vector2 m_CurrentMouseLook = Vector2.zero;
 
-	// Token: 0x04008440 RID: 33856
+	// Token: 0x04008464 RID: 33892
 	public Rect[] MouseCursorZones;
 
-	// Token: 0x04008441 RID: 33857
+	// Token: 0x04008465 RID: 33893
 	public bool MouseCursorForced;
 
-	// Token: 0x04008442 RID: 33858
+	// Token: 0x04008466 RID: 33894
 	public bool MouseCursorBlocksMouseLook = true;
 
-	// Token: 0x04008443 RID: 33859
+	// Token: 0x04008467 RID: 33895
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Vector2 m_MousePos = Vector2.zero;
 
-	// Token: 0x04008444 RID: 33860
+	// Token: 0x04008468 RID: 33896
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Vector2 m_MoveVector = Vector2.zero;
 
-	// Token: 0x04008445 RID: 33861
+	// Token: 0x04008469 RID: 33897
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public bool m_AllowGameplayInput = true;
 
-	// Token: 0x04008446 RID: 33862
+	// Token: 0x0400846A RID: 33898
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_FPPlayerEventHandler m_FPPlayer;

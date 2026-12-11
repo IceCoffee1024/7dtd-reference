@@ -4,12 +4,12 @@ using Steamworks;
 
 namespace Platform.Steam
 {
-	// Token: 0x02001CE2 RID: 7394
+	// Token: 0x02001CF6 RID: 7414
 	public class Api : IPlatformApi
 	{
-		// Token: 0x17001BC1 RID: 7105
-		// (get) Token: 0x0600DAD5 RID: 56021 RVA: 0x004E46F2 File Offset: 0x004E28F2
-		// (set) Token: 0x0600DAD6 RID: 56022 RVA: 0x004E46FA File Offset: 0x004E28FA
+		// Token: 0x17001BD9 RID: 7129
+		// (get) Token: 0x0600DB51 RID: 56145 RVA: 0x004E7F0A File Offset: 0x004E610A
+		// (set) Token: 0x0600DB52 RID: 56146 RVA: 0x004E7F12 File Offset: 0x004E6112
 		public EApiStatus ClientApiStatus
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
@@ -17,8 +17,8 @@ namespace Platform.Steam
 		} = EApiStatus.Uninitialized;
 
 		// Token: 0x14000134 RID: 308
-		// (add) Token: 0x0600DAD7 RID: 56023 RVA: 0x004E4704 File Offset: 0x004E2904
-		// (remove) Token: 0x0600DAD8 RID: 56024 RVA: 0x004E4760 File Offset: 0x004E2960
+		// (add) Token: 0x0600DB53 RID: 56147 RVA: 0x004E7F1C File Offset: 0x004E611C
+		// (remove) Token: 0x0600DB54 RID: 56148 RVA: 0x004E7F78 File Offset: 0x004E6178
 		public event Action ClientApiInitialized
 		{
 			add
@@ -41,12 +41,12 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DAD9 RID: 56025 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600DB55 RID: 56149 RVA: 0x000027FC File Offset: 0x000009FC
 		public void Init(IPlatform _owner)
 		{
 		}
 
-		// Token: 0x0600DADA RID: 56026 RVA: 0x004E47AC File Offset: 0x004E29AC
+		// Token: 0x0600DB56 RID: 56150 RVA: 0x004E7FC4 File Offset: 0x004E61C4
 		public bool InitClientApis()
 		{
 			if (!Packsize.Test())
@@ -90,13 +90,13 @@ namespace Platform.Steam
 			return true;
 		}
 
-		// Token: 0x0600DADB RID: 56027 RVA: 0x00020119 File Offset: 0x0001E319
+		// Token: 0x0600DB57 RID: 56151 RVA: 0x0001FF61 File Offset: 0x0001E161
 		public bool InitServerApis()
 		{
 			return true;
 		}
 
-		// Token: 0x0600DADC RID: 56028 RVA: 0x004E4880 File Offset: 0x004E2A80
+		// Token: 0x0600DB58 RID: 56152 RVA: 0x004E8098 File Offset: 0x004E6298
 		public void ServerApiLoaded()
 		{
 			if (this.ClientApiStatus != EApiStatus.Ok)
@@ -110,7 +110,7 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DADD RID: 56029 RVA: 0x004E489C File Offset: 0x004E2A9C
+		// Token: 0x0600DB59 RID: 56153 RVA: 0x004E80B4 File Offset: 0x004E62B4
 		public void Update()
 		{
 			if (this.ClientApiStatus == EApiStatus.Ok)
@@ -125,7 +125,7 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DADE RID: 56030 RVA: 0x004E48EF File Offset: 0x004E2AEF
+		// Token: 0x0600DB5A RID: 56154 RVA: 0x004E8107 File Offset: 0x004E6307
 		public void Destroy()
 		{
 			if (this.ClientApiStatus == EApiStatus.Ok)
@@ -134,24 +134,24 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DADF RID: 56031 RVA: 0x004E48FE File Offset: 0x004E2AFE
+		// Token: 0x0600DB5B RID: 56155 RVA: 0x004E8116 File Offset: 0x004E6316
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void ExceptionThrown(int _severity, StringBuilder _message)
 		{
 			Log.Error("[Steamworks.NET] " + ((_severity == 0) ? "Info: " : "Warning: ") + ": " + ((_message != null) ? _message.ToString() : null));
 		}
 
-		// Token: 0x0600DAE0 RID: 56032 RVA: 0x00041024 File Offset: 0x0003F224
+		// Token: 0x0600DB5C RID: 56156 RVA: 0x00040FBC File Offset: 0x0003F1BC
 		public float GetScreenBoundsValueFromSystem()
 		{
 			return 1f;
 		}
 
-		// Token: 0x0400A613 RID: 42515
+		// Token: 0x0400A686 RID: 42630
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Action clientApiInitialized;
 
-		// Token: 0x0400A614 RID: 42516
+		// Token: 0x0400A687 RID: 42631
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly MicroStopwatch tickDurationStopwatch = new MicroStopwatch(false);
 	}

@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x02000601 RID: 1537
+// Token: 0x02000600 RID: 1536
 public static class EquipmentSlotExtensions
 {
-	// Token: 0x0600321B RID: 12827 RVA: 0x001452F0 File Offset: 0x001434F0
+	// Token: 0x06003230 RID: 12848 RVA: 0x0014584C File Offset: 0x00143A4C
 	public static EquipmentSlotType SlotType(this EquipmentSlots slot)
 	{
 		EquipmentSlotType equipmentSlotType;

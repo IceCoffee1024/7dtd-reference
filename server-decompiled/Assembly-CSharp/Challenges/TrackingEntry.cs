@@ -5,11 +5,11 @@ using UnityEngine.Scripting;
 
 namespace Challenges
 {
-	// Token: 0x0200197B RID: 6523
+	// Token: 0x0200198D RID: 6541
 	[Preserve]
 	public class TrackingEntry
 	{
-		// Token: 0x0600C907 RID: 51463 RVA: 0x00498000 File Offset: 0x00496200
+		// Token: 0x0600C977 RID: 51575 RVA: 0x0049B2DC File Offset: 0x004994DC
 		public void AddHooks()
 		{
 			if (this.TrackingHelper != null)
@@ -20,7 +20,7 @@ namespace Challenges
 			QuestEventManager.Current.BlockChange += this.Current_BlockChange;
 		}
 
-		// Token: 0x0600C908 RID: 51464 RVA: 0x00498050 File Offset: 0x00496250
+		// Token: 0x0600C978 RID: 51576 RVA: 0x0049B32C File Offset: 0x0049952C
 		public void RemoveHooks()
 		{
 			if (this.TrackingHelper != null)
@@ -36,7 +36,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C909 RID: 51465 RVA: 0x004980C8 File Offset: 0x004962C8
+		// Token: 0x0600C979 RID: 51577 RVA: 0x0049B3A4 File Offset: 0x004995A4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Current_BlockChange(Block blockOld, Block blockNew, Vector3i blockPos)
 		{
@@ -54,7 +54,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C90A RID: 51466 RVA: 0x00498140 File Offset: 0x00496340
+		// Token: 0x0600C97A RID: 51578 RVA: 0x0049B41C File Offset: 0x0049961C
 		public void StartUpdate()
 		{
 			if (this.localPlayer == null)
@@ -67,7 +67,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C90B RID: 51467 RVA: 0x004981A0 File Offset: 0x004963A0
+		// Token: 0x0600C97B RID: 51579 RVA: 0x0049B47C File Offset: 0x0049967C
 		public void HandleTrack(Chunk c)
 		{
 			List<Vector3i> list;
@@ -84,7 +84,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C90C RID: 51468 RVA: 0x0049823C File Offset: 0x0049643C
+		// Token: 0x0600C97C RID: 51580 RVA: 0x0049B518 File Offset: 0x00499718
 		public void EndUpdate()
 		{
 			NavObjectManager instance = NavObjectManager.Instance;
@@ -98,7 +98,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C90D RID: 51469 RVA: 0x004982A0 File Offset: 0x004964A0
+		// Token: 0x0600C97D RID: 51581 RVA: 0x0049B57C File Offset: 0x0049977C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public void HandleAddTrackedBlock(Vector3i pos)
 		{
@@ -112,36 +112,36 @@ namespace Challenges
 			this.TrackedBlocks.Add(new TrackingEntry.TrackedBlock(pos, this.navObjectName));
 		}
 
-		// Token: 0x0400974F RID: 38735
+		// Token: 0x040097BA RID: 38842
 		public float trackDistance = 20f;
 
-		// Token: 0x04009750 RID: 38736
+		// Token: 0x040097BB RID: 38843
 		[PublicizedFrom(EAccessModifier.Private)]
 		public EntityPlayerLocal localPlayer;
 
-		// Token: 0x04009751 RID: 38737
+		// Token: 0x040097BC RID: 38844
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public List<TrackingEntry.TrackedBlock> TrackedBlocks = new List<TrackingEntry.TrackedBlock>();
 
-		// Token: 0x04009752 RID: 38738
+		// Token: 0x040097BD RID: 38845
 		public ItemClass TrackedItem;
 
-		// Token: 0x04009753 RID: 38739
+		// Token: 0x040097BE RID: 38846
 		public BaseChallengeObjective Owner;
 
-		// Token: 0x04009754 RID: 38740
+		// Token: 0x040097BF RID: 38847
 		public ChallengeTrackingHandler TrackingHelper;
 
-		// Token: 0x04009755 RID: 38741
+		// Token: 0x040097C0 RID: 38848
 		public string blockIndexName = "quest_wood";
 
-		// Token: 0x04009756 RID: 38742
+		// Token: 0x040097C1 RID: 38849
 		public string navObjectName = "quest_resource";
 
-		// Token: 0x0200197C RID: 6524
+		// Token: 0x0200198E RID: 6542
 		public class TrackedBlock
 		{
-			// Token: 0x0600C90F RID: 51471 RVA: 0x00498339 File Offset: 0x00496539
+			// Token: 0x0600C97F RID: 51583 RVA: 0x0049B615 File Offset: 0x00499815
 			public TrackedBlock(Vector3i worldPos, string NavObjectName)
 			{
 				this.WorldPos = worldPos;
@@ -149,13 +149,13 @@ namespace Challenges
 				this.KeepAlive = true;
 			}
 
-			// Token: 0x04009757 RID: 38743
+			// Token: 0x040097C2 RID: 38850
 			public Vector3i WorldPos;
 
-			// Token: 0x04009758 RID: 38744
+			// Token: 0x040097C3 RID: 38851
 			public NavObject NavObject;
 
-			// Token: 0x04009759 RID: 38745
+			// Token: 0x040097C4 RID: 38852
 			public bool KeepAlive;
 		}
 	}

@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001382 RID: 4994
+// Token: 0x02001387 RID: 4999
 [CreateAssetMenu(fileName = "MeshMorphMatrix", menuName = "Mesh Morphing/MeshMorphMatrix", order = 1)]
 public class MeshMorphMatrix : ScriptableObject
 {
-	// Token: 0x170012D3 RID: 4819
-	// (get) Token: 0x06009D1B RID: 40219 RVA: 0x003B5F52 File Offset: 0x003B4152
+	// Token: 0x170012D9 RID: 4825
+	// (get) Token: 0x06009D54 RID: 40276 RVA: 0x003B84B6 File Offset: 0x003B66B6
 	public SkinnedMeshRenderer MorphTargetsSource
 	{
 		get
@@ -15,8 +15,8 @@ public class MeshMorphMatrix : ScriptableObject
 		}
 	}
 
-	// Token: 0x170012D4 RID: 4820
-	// (get) Token: 0x06009D1C RID: 40220 RVA: 0x003B5F5A File Offset: 0x003B415A
+	// Token: 0x170012DA RID: 4826
+	// (get) Token: 0x06009D55 RID: 40277 RVA: 0x003B84BE File Offset: 0x003B66BE
 	public MeshMorphMatrix.MorphTarget[] MorphTargets
 	{
 		get
@@ -25,8 +25,8 @@ public class MeshMorphMatrix : ScriptableObject
 		}
 	}
 
-	// Token: 0x170012D5 RID: 4821
-	// (get) Token: 0x06009D1D RID: 40221 RVA: 0x003B5F62 File Offset: 0x003B4162
+	// Token: 0x170012DB RID: 4827
+	// (get) Token: 0x06009D56 RID: 40278 RVA: 0x003B84C6 File Offset: 0x003B66C6
 	public MeshMorphMatrix.MeshData[] Meshes
 	{
 		get
@@ -35,8 +35,8 @@ public class MeshMorphMatrix : ScriptableObject
 		}
 	}
 
-	// Token: 0x170012D6 RID: 4822
-	// (get) Token: 0x06009D1E RID: 40222 RVA: 0x003B5F6A File Offset: 0x003B416A
+	// Token: 0x170012DC RID: 4828
+	// (get) Token: 0x06009D57 RID: 40279 RVA: 0x003B84CE File Offset: 0x003B66CE
 	public MeshMorph[] MorphedMeshes
 	{
 		get
@@ -45,8 +45,8 @@ public class MeshMorphMatrix : ScriptableObject
 		}
 	}
 
-	// Token: 0x170012D7 RID: 4823
-	// (get) Token: 0x06009D1F RID: 40223 RVA: 0x003B5F72 File Offset: 0x003B4172
+	// Token: 0x170012DD RID: 4829
+	// (get) Token: 0x06009D58 RID: 40280 RVA: 0x003B84D6 File Offset: 0x003B66D6
 	public float MaxDistance
 	{
 		get
@@ -55,8 +55,8 @@ public class MeshMorphMatrix : ScriptableObject
 		}
 	}
 
-	// Token: 0x170012D8 RID: 4824
-	// (get) Token: 0x06009D20 RID: 40224 RVA: 0x003B5F7A File Offset: 0x003B417A
+	// Token: 0x170012DE RID: 4830
+	// (get) Token: 0x06009D59 RID: 40281 RVA: 0x003B84DE File Offset: 0x003B66DE
 	public float NormalBias
 	{
 		get
@@ -65,73 +65,73 @@ public class MeshMorphMatrix : ScriptableObject
 		}
 	}
 
-	// Token: 0x0400768D RID: 30349
+	// Token: 0x040076B1 RID: 30385
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MeshMorphMatrix.MeshMorphMatrixType matrixType;
 
-	// Token: 0x0400768E RID: 30350
+	// Token: 0x040076B2 RID: 30386
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SkinnedMeshRenderer morphTargetsSource;
 
-	// Token: 0x0400768F RID: 30351
+	// Token: 0x040076B3 RID: 30387
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float maxDistance = 0.1f;
 
-	// Token: 0x04007690 RID: 30352
+	// Token: 0x040076B4 RID: 30388
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float normalBias;
 
-	// Token: 0x04007691 RID: 30353
+	// Token: 0x040076B5 RID: 30389
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MeshMorphMatrix.MorphTarget[] morphTargets;
 
-	// Token: 0x04007692 RID: 30354
+	// Token: 0x040076B6 RID: 30390
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MeshMorphMatrix.MeshData[] meshes;
 
-	// Token: 0x04007693 RID: 30355
+	// Token: 0x040076B7 RID: 30391
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MeshMorph[] morphedMeshes;
 
-	// Token: 0x04007694 RID: 30356
+	// Token: 0x040076B8 RID: 30392
 	[HideInInspector]
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool initialized;
 
-	// Token: 0x02001383 RID: 4995
+	// Token: 0x02001388 RID: 5000
 	public enum MeshMorphMatrixType
 	{
-		// Token: 0x04007696 RID: 30358
+		// Token: 0x040076BA RID: 30394
 		Hair,
-		// Token: 0x04007697 RID: 30359
+		// Token: 0x040076BB RID: 30395
 		Headgear
 	}
 
-	// Token: 0x02001384 RID: 4996
+	// Token: 0x02001389 RID: 5001
 	[Serializable]
 	public struct MorphTarget
 	{
-		// Token: 0x04007698 RID: 30360
+		// Token: 0x040076BC RID: 30396
 		public int blendshapeIndex;
 
-		// Token: 0x04007699 RID: 30361
+		// Token: 0x040076BD RID: 30397
 		public string name;
 	}
 
-	// Token: 0x02001385 RID: 4997
+	// Token: 0x0200138A RID: 5002
 	[Serializable]
 	public struct MeshData
 	{
-		// Token: 0x170012D9 RID: 4825
-		// (get) Token: 0x06009D22 RID: 40226 RVA: 0x003B5F95 File Offset: 0x003B4195
+		// Token: 0x170012DF RID: 4831
+		// (get) Token: 0x06009D5B RID: 40283 RVA: 0x003B84F9 File Offset: 0x003B66F9
 		public string MeshName
 		{
 			get
@@ -144,13 +144,13 @@ public class MeshMorphMatrix : ScriptableObject
 			}
 		}
 
-		// Token: 0x0400769A RID: 30362
+		// Token: 0x040076BE RID: 30398
 		public int blendshapeIndex;
 
-		// Token: 0x0400769B RID: 30363
+		// Token: 0x040076BF RID: 30399
 		public string typeName;
 
-		// Token: 0x0400769C RID: 30364
+		// Token: 0x040076C0 RID: 30400
 		public GameObject gameObject;
 	}
 }

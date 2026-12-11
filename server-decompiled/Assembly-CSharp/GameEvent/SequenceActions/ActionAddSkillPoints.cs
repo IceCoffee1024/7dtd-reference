@@ -7,11 +7,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019BF RID: 6591
+	// Token: 0x020019D1 RID: 6609
 	[Preserve]
 	public class ActionAddSkillPoints : ActionBaseClientAction
 	{
-		// Token: 0x0600CA5E RID: 51806 RVA: 0x0049D1F4 File Offset: 0x0049B3F4
+		// Token: 0x0600CACE RID: 51918 RVA: 0x004A04E0 File Offset: 0x0049E6E0
 		public override void OnClientPerform(Entity target)
 		{
 			EntityPlayer entityPlayer = target as EntityPlayer;
@@ -26,37 +26,37 @@ namespace GameEvent.SequenceActions
 				entityPlayer.Progression.SkillPoints += intValue;
 				if (!Helper.IsEditingOrPlaytesting())
 				{
-					PlayerSkillPointEventData playerSkillPointEventData = new PlayerSkillPointEventData
-					{
-						ServerId = Helper.GetServerId(),
-						SaveId = Helper.GetSaveId(),
-						TransactionTimestamp = DateTime.UtcNow.ToString("O"),
-						ElapsedTime = (int)(entityPlayer.totalTimePlayed * 60f),
-						PlayerLevel = entityPlayer.Progression.Level,
-						InGameDays = GameUtils.WorldTimeToDays(GameManager.Instance.World.worldTime),
-						TransactionType = "Earn",
-						Amount = entityPlayer.Progression.SkillPoints - skillPoints,
-						BalanceBefore = skillPoints,
-						BalanceAfter = entityPlayer.Progression.SkillPoints,
-						TotalSpent = entityPlayer.Progression.GetAllTimeSkillPoint(),
-						SPSource = "challenge_completed",
-						SPTarget = null,
-						SPTargetDetail = null,
-						SPTargerLevel = null
-					};
-					ServiceProvider.Instance.Get<IAnalyticsService>().LogEvent(playerSkillPointEventData);
+					PlayerSkillPointEventData playerSkillPointEventData = new PlayerSkillPointEventData();
+					playerSkillPointEventData.ServerId = Helper.GetServerId();
+					playerSkillPointEventData.SaveId = Helper.GetSaveId();
+					playerSkillPointEventData.TransactionTimestamp = DateTime.UtcNow.ToString("O");
+					playerSkillPointEventData.ElapsedTime = (int)(entityPlayer.totalTimePlayed * 60f);
+					playerSkillPointEventData.PlayerLevel = entityPlayer.Progression.Level;
+					playerSkillPointEventData.InGameDays = GameUtils.WorldTimeToDays(GameManager.Instance.World.worldTime);
+					playerSkillPointEventData.TransactionType = "Earn";
+					playerSkillPointEventData.Amount = entityPlayer.Progression.SkillPoints - skillPoints;
+					playerSkillPointEventData.BalanceBefore = skillPoints;
+					playerSkillPointEventData.BalanceAfter = entityPlayer.Progression.SkillPoints;
+					playerSkillPointEventData.TotalSpent = entityPlayer.Progression.GetAllTimeSkillPointSpent();
+					GameEventActionSequence owner = base.Owner;
+					playerSkillPointEventData.SPSource = ((owner != null) ? owner.Name : null);
+					playerSkillPointEventData.SPTarget = null;
+					playerSkillPointEventData.SPTargetDetail = null;
+					playerSkillPointEventData.SPTargerLevel = null;
+					PlayerSkillPointEventData playerSkillPointEventData2 = playerSkillPointEventData;
+					ServiceProvider.Instance.Get<IAnalyticsService>().LogEvent(playerSkillPointEventData2);
 				}
 			}
 		}
 
-		// Token: 0x0600CA5F RID: 51807 RVA: 0x0049D33D File Offset: 0x0049B53D
+		// Token: 0x0600CACF RID: 51919 RVA: 0x004A0636 File Offset: 0x0049E836
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
 			properties.ParseString(ActionAddSkillPoints.PropSkillPoints, ref this.skillPointsText);
 		}
 
-		// Token: 0x0600CA60 RID: 51808 RVA: 0x0049D357 File Offset: 0x0049B557
+		// Token: 0x0600CAD0 RID: 51920 RVA: 0x004A0650 File Offset: 0x0049E850
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -66,11 +66,11 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x0400986B RID: 39019
+		// Token: 0x040098D6 RID: 39126
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string skillPointsText = "";
 
-		// Token: 0x0400986C RID: 39020
+		// Token: 0x040098D7 RID: 39127
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropSkillPoints = "skill_points";
 	}

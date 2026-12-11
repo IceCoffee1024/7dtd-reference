@@ -5,22 +5,22 @@ using UniLinq;
 
 namespace Twitch
 {
-	// Token: 0x0200189F RID: 6303
+	// Token: 0x020018AF RID: 6319
 	public class TwitchLeaderboardStats
 	{
 		// Token: 0x1400010B RID: 267
-		// (add) Token: 0x0600C1E2 RID: 49634 RVA: 0x00472524 File Offset: 0x00470724
-		// (remove) Token: 0x0600C1E3 RID: 49635 RVA: 0x0047255C File Offset: 0x0047075C
+		// (add) Token: 0x0600C248 RID: 49736 RVA: 0x00475634 File Offset: 0x00473834
+		// (remove) Token: 0x0600C249 RID: 49737 RVA: 0x0047566C File Offset: 0x0047386C
 		public event OnLeaderboardStatsChanged StatsChanged;
 
 		// Token: 0x1400010C RID: 268
-		// (add) Token: 0x0600C1E4 RID: 49636 RVA: 0x00472594 File Offset: 0x00470794
-		// (remove) Token: 0x0600C1E5 RID: 49637 RVA: 0x004725CC File Offset: 0x004707CC
+		// (add) Token: 0x0600C24A RID: 49738 RVA: 0x004756A4 File Offset: 0x004738A4
+		// (remove) Token: 0x0600C24B RID: 49739 RVA: 0x004756DC File Offset: 0x004738DC
 		public event OnLeaderboardStatsChanged LeaderboardChanged;
 
-		// Token: 0x17001869 RID: 6249
-		// (get) Token: 0x0600C1E6 RID: 49638 RVA: 0x00472601 File Offset: 0x00470801
-		// (set) Token: 0x0600C1E7 RID: 49639 RVA: 0x00472609 File Offset: 0x00470809
+		// Token: 0x1700187F RID: 6271
+		// (get) Token: 0x0600C24C RID: 49740 RVA: 0x00475711 File Offset: 0x00473911
+		// (set) Token: 0x0600C24D RID: 49741 RVA: 0x00475719 File Offset: 0x00473919
 		public int GoodRewardTime
 		{
 			get
@@ -37,14 +37,14 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C1E8 RID: 49640 RVA: 0x0047262B File Offset: 0x0047082B
+		// Token: 0x0600C24E RID: 49742 RVA: 0x0047573B File Offset: 0x0047393B
 		public void SetupLocalization()
 		{
 			this.chatOutput_GoodReward = Localization.Get("TwitchChat_GoodReward", false, null);
 			this.ingameOutput_GoodReward = Localization.Get("TwitchInGame_GoodReward", false, null);
 		}
 
-		// Token: 0x0600C1E9 RID: 49641 RVA: 0x00472651 File Offset: 0x00470851
+		// Token: 0x0600C24F RID: 49743 RVA: 0x00475761 File Offset: 0x00473961
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void HandleStatsChanged()
 		{
@@ -54,7 +54,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C1EA RID: 49642 RVA: 0x00472666 File Offset: 0x00470866
+		// Token: 0x0600C250 RID: 49744 RVA: 0x00475776 File Offset: 0x00473976
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void HandleLeaderboardChanged()
 		{
@@ -64,7 +64,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C1EB RID: 49643 RVA: 0x0047267C File Offset: 0x0047087C
+		// Token: 0x0600C251 RID: 49745 RVA: 0x0047578C File Offset: 0x0047398C
 		public void UpdateStats(float deltaTime)
 		{
 			if (this.CurrentGoodDirty)
@@ -131,7 +131,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C1EC RID: 49644 RVA: 0x004728D9 File Offset: 0x00470AD9
+		// Token: 0x0600C252 RID: 49746 RVA: 0x004759E9 File Offset: 0x00473BE9
 		public void CheckTopKiller(TwitchLeaderboardStats.StatEntry newData)
 		{
 			if (this.TopKillerViewer == null || this.TopKillerViewer.Kills < newData.Kills)
@@ -146,7 +146,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C1ED RID: 49645 RVA: 0x00472914 File Offset: 0x00470B14
+		// Token: 0x0600C253 RID: 49747 RVA: 0x00475A24 File Offset: 0x00473C24
 		public void CheckTopGood(TwitchLeaderboardStats.StatEntry newData)
 		{
 			if (this.TopGoodViewer == null || this.TopGoodViewer.GoodActions < newData.GoodActions)
@@ -162,7 +162,7 @@ namespace Twitch
 			this.CurrentGoodDirty = true;
 		}
 
-		// Token: 0x0600C1EE RID: 49646 RVA: 0x00472968 File Offset: 0x00470B68
+		// Token: 0x0600C254 RID: 49748 RVA: 0x00475A78 File Offset: 0x00473C78
 		public void CheckTopBad(TwitchLeaderboardStats.StatEntry newData)
 		{
 			if (this.TopBadViewer == null || this.TopBadViewer.BadActions < newData.BadActions)
@@ -178,7 +178,7 @@ namespace Twitch
 			this.CurrentGoodDirty = true;
 		}
 
-		// Token: 0x0600C1EF RID: 49647 RVA: 0x004729BC File Offset: 0x00470BBC
+		// Token: 0x0600C255 RID: 49749 RVA: 0x00475ACC File Offset: 0x00473CCC
 		public void CheckMostBitsSpent(TwitchLeaderboardStats.StatEntry newData)
 		{
 			if (this.MostBitsSpentViewer == null || this.MostBitsSpentViewer.BitsUsed < newData.BitsUsed)
@@ -193,7 +193,7 @@ namespace Twitch
 			this.HandleLeaderboardChanged();
 		}
 
-		// Token: 0x0600C1F0 RID: 49648 RVA: 0x00472A08 File Offset: 0x00470C08
+		// Token: 0x0600C256 RID: 49750 RVA: 0x00475B18 File Offset: 0x00473D18
 		public TwitchLeaderboardStats.StatEntry AddKill(string name, string userColor)
 		{
 			if (!this.StatEntries.ContainsKey(name))
@@ -207,7 +207,7 @@ namespace Twitch
 			return statEntry;
 		}
 
-		// Token: 0x0600C1F1 RID: 49649 RVA: 0x00472A5C File Offset: 0x00470C5C
+		// Token: 0x0600C257 RID: 49751 RVA: 0x00475B6C File Offset: 0x00473D6C
 		public TwitchLeaderboardStats.StatEntry AddGoodActionUsed(string name, string userColor, bool isBits)
 		{
 			if (!this.StatEntries.ContainsKey(name))
@@ -224,7 +224,7 @@ namespace Twitch
 			return statEntry;
 		}
 
-		// Token: 0x0600C1F2 RID: 49650 RVA: 0x00472AD4 File Offset: 0x00470CD4
+		// Token: 0x0600C258 RID: 49752 RVA: 0x00475BE4 File Offset: 0x00473DE4
 		public TwitchLeaderboardStats.StatEntry AddBadActionUsed(string name, string userColor, bool isBits)
 		{
 			if (!this.StatEntries.ContainsKey(name))
@@ -241,7 +241,7 @@ namespace Twitch
 			return statEntry;
 		}
 
-		// Token: 0x0600C1F3 RID: 49651 RVA: 0x00472B4C File Offset: 0x00470D4C
+		// Token: 0x0600C259 RID: 49753 RVA: 0x00475C5C File Offset: 0x00473E5C
 		public TwitchLeaderboardStats.StatEntry AddBitsUsed(string name, string userColor, int amount)
 		{
 			if (!this.StatEntries.ContainsKey(name))
@@ -255,7 +255,7 @@ namespace Twitch
 			return statEntry;
 		}
 
-		// Token: 0x0600C1F4 RID: 49652 RVA: 0x00472BA0 File Offset: 0x00470DA0
+		// Token: 0x0600C25A RID: 49754 RVA: 0x00475CB0 File Offset: 0x00473EB0
 		public void ClearAllCurrentGood()
 		{
 			foreach (TwitchLeaderboardStats.StatEntry statEntry in this.StatEntries.Values)
@@ -268,93 +268,93 @@ namespace Twitch
 			this.HandleLeaderboardChanged();
 		}
 
-		// Token: 0x040091A6 RID: 37286
+		// Token: 0x0400920A RID: 37386
 		public int LargestPimpPot;
 
-		// Token: 0x040091A7 RID: 37287
+		// Token: 0x0400920B RID: 37387
 		public int LargestBitPot;
 
-		// Token: 0x040091A8 RID: 37288
+		// Token: 0x0400920C RID: 37388
 		public int TotalGood;
 
-		// Token: 0x040091A9 RID: 37289
+		// Token: 0x0400920D RID: 37389
 		public int TotalBad;
 
-		// Token: 0x040091AA RID: 37290
+		// Token: 0x0400920E RID: 37390
 		public int TotalActions;
 
-		// Token: 0x040091AB RID: 37291
+		// Token: 0x0400920F RID: 37391
 		public int TotalBits;
 
-		// Token: 0x040091AC RID: 37292
+		// Token: 0x04009210 RID: 37392
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string chatOutput_GoodReward;
 
-		// Token: 0x040091AD RID: 37293
+		// Token: 0x04009211 RID: 37393
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string ingameOutput_GoodReward;
 
-		// Token: 0x040091B0 RID: 37296
+		// Token: 0x04009214 RID: 37396
 		public TwitchLeaderboardStats.StatEntry TopKillerViewer;
 
-		// Token: 0x040091B1 RID: 37297
+		// Token: 0x04009215 RID: 37397
 		public TwitchLeaderboardStats.StatEntry TopGoodViewer;
 
-		// Token: 0x040091B2 RID: 37298
+		// Token: 0x04009216 RID: 37398
 		public TwitchLeaderboardStats.StatEntry TopBadViewer;
 
-		// Token: 0x040091B3 RID: 37299
+		// Token: 0x04009217 RID: 37399
 		public TwitchLeaderboardStats.StatEntry MostBitsSpentViewer;
 
-		// Token: 0x040091B4 RID: 37300
+		// Token: 0x04009218 RID: 37400
 		public TwitchLeaderboardStats.StatEntry CurrentGoodViewer;
 
-		// Token: 0x040091B5 RID: 37301
+		// Token: 0x04009219 RID: 37401
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool CurrentGoodDirty;
 
-		// Token: 0x040091B6 RID: 37302
+		// Token: 0x0400921A RID: 37402
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float lastTime = 1f;
 
-		// Token: 0x040091B7 RID: 37303
+		// Token: 0x0400921B RID: 37403
 		public float nextGoodTime = -1f;
 
-		// Token: 0x040091B8 RID: 37304
+		// Token: 0x0400921C RID: 37404
 		public int GoodRewardAmount = 1000;
 
-		// Token: 0x040091B9 RID: 37305
+		// Token: 0x0400921D RID: 37405
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int goodRewardTime = 15;
 
-		// Token: 0x040091BA RID: 37306
+		// Token: 0x0400921E RID: 37406
 		public Dictionary<string, TwitchLeaderboardStats.StatEntry> StatEntries = new Dictionary<string, TwitchLeaderboardStats.StatEntry>();
 
-		// Token: 0x020018A0 RID: 6304
+		// Token: 0x020018B0 RID: 6320
 		public class StatEntry
 		{
-			// Token: 0x040091BB RID: 37307
+			// Token: 0x0400921F RID: 37407
 			public string Name;
 
-			// Token: 0x040091BC RID: 37308
+			// Token: 0x04009220 RID: 37408
 			public string UserColor;
 
-			// Token: 0x040091BD RID: 37309
+			// Token: 0x04009221 RID: 37409
 			public int Kills;
 
-			// Token: 0x040091BE RID: 37310
+			// Token: 0x04009222 RID: 37410
 			public int GoodActions;
 
-			// Token: 0x040091BF RID: 37311
+			// Token: 0x04009223 RID: 37411
 			public int BadActions;
 
-			// Token: 0x040091C0 RID: 37312
+			// Token: 0x04009224 RID: 37412
 			public int BitsUsed;
 
-			// Token: 0x040091C1 RID: 37313
+			// Token: 0x04009225 RID: 37413
 			public int CurrentGoodActions;
 
-			// Token: 0x040091C2 RID: 37314
+			// Token: 0x04009226 RID: 37414
 			public int CurrentActions;
 		}
 	}

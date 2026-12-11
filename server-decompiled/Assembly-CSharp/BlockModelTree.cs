@@ -7,13 +7,13 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockModelTree : BlockPlantGrowing
 {
-	// Token: 0x06000833 RID: 2099 RVA: 0x0003A6D0 File Offset: 0x000388D0
+	// Token: 0x06000838 RID: 2104 RVA: 0x0003A668 File Offset: 0x00038868
 	public BlockModelTree()
 	{
 		this.fertileLevel = 1;
 	}
 
-	// Token: 0x06000834 RID: 2100 RVA: 0x0003A6E0 File Offset: 0x000388E0
+	// Token: 0x06000839 RID: 2105 RVA: 0x0003A678 File Offset: 0x00038878
 	public override void Init()
 	{
 		base.Init();
@@ -31,13 +31,13 @@ public class BlockModelTree : BlockPlantGrowing
 		this.CanMobsSpawnOn = false;
 	}
 
-	// Token: 0x06000835 RID: 2101 RVA: 0x0003A752 File Offset: 0x00038952
+	// Token: 0x0600083A RID: 2106 RVA: 0x0003A6EA File Offset: 0x000388EA
 	public override bool UpdateTick(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, bool _bRandomTick, ulong _ticksIfLoaded, GameRandom _rnd)
 	{
 		return !_blockValue.ischild && base.UpdateTick(_world, _blockPos, _blockValue, _bRandomTick, _ticksIfLoaded, _rnd);
 	}
 
-	// Token: 0x06000836 RID: 2102 RVA: 0x0003A76E File Offset: 0x0003896E
+	// Token: 0x0600083B RID: 2107 RVA: 0x0003A706 File Offset: 0x00038906
 	public override void OnNeighborBlockChange(WorldBase _world, Vector3i _myBlockPos, BlockValue _myBlockValue, Vector3i _blockPosThatChanged, BlockValue _newNeighborBlockValue, BlockValue _oldNeighborBlockValue)
 	{
 		if (!_myBlockValue.ischild)
@@ -46,7 +46,7 @@ public class BlockModelTree : BlockPlantGrowing
 		}
 	}
 
-	// Token: 0x06000837 RID: 2103 RVA: 0x0003A788 File Offset: 0x00038988
+	// Token: 0x0600083C RID: 2108 RVA: 0x0003A720 File Offset: 0x00038920
 	public override void OnBlockValueChanged(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _oldBlockValue, BlockValue _newBlockValue)
 	{
 		if (!_newBlockValue.ischild)
@@ -55,13 +55,13 @@ public class BlockModelTree : BlockPlantGrowing
 		}
 	}
 
-	// Token: 0x06000838 RID: 2104 RVA: 0x0003A7A0 File Offset: 0x000389A0
+	// Token: 0x0600083D RID: 2109 RVA: 0x0003A738 File Offset: 0x00038938
 	public override bool CheckPlantAlive(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		return this.isPlantGrowingRandom || _world.IsRemote() || base.CheckPlantAlive(_world, _blockPos, _blockValue);
 	}
 
-	// Token: 0x06000839 RID: 2105 RVA: 0x0003A7C0 File Offset: 0x000389C0
+	// Token: 0x0600083E RID: 2110 RVA: 0x0003A758 File Offset: 0x00038958
 	public override bool CanPlaceBlockAt(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, bool _bOmitCollideCheck = false)
 	{
 		if (!base.CanPlaceBlockAt(_world, _blockPos, _blockValue, _bOmitCollideCheck))
@@ -84,14 +84,14 @@ public class BlockModelTree : BlockPlantGrowing
 		return true;
 	}
 
-	// Token: 0x0600083A RID: 2106 RVA: 0x0003A84A File Offset: 0x00038A4A
+	// Token: 0x0600083F RID: 2111 RVA: 0x0003A7E2 File Offset: 0x000389E2
 	public override void OnBlockRemoved(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		base.OnBlockRemoved(_world, _chunk, _blockPos, _blockValue);
 		this.removeAllTrunks(_world, _chunk, _blockPos, _blockValue, -1, false);
 	}
 
-	// Token: 0x0600083B RID: 2107 RVA: 0x0003A864 File Offset: 0x00038A64
+	// Token: 0x06000840 RID: 2112 RVA: 0x0003A7FC File Offset: 0x000389FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void removeAllTrunks(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue, int _entityid, bool _bDropItemsAndStartParticle)
 	{
@@ -111,21 +111,21 @@ public class BlockModelTree : BlockPlantGrowing
 		}
 	}
 
-	// Token: 0x0600083C RID: 2108 RVA: 0x0003A8BC File Offset: 0x00038ABC
+	// Token: 0x06000841 RID: 2113 RVA: 0x0003A854 File Offset: 0x00038A54
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void dropItems(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, int _entityId)
 	{
 		_blockValue.Block.DropItemsOnEvent(_world, _blockValue, EnumDropEvent.Destroy, 1f, World.blockToTransformPos(_blockPos), new Vector3(0.5f, 0f, 0.5f), 0f, _entityId, true);
 	}
 
-	// Token: 0x0600083D RID: 2109 RVA: 0x0003A8FF File Offset: 0x00038AFF
+	// Token: 0x06000842 RID: 2114 RVA: 0x0003A897 File Offset: 0x00038A97
 	public override Block.DestroyedResult OnBlockDestroyedByExplosion(WorldBase _world, BlockValueRef _bvRef, BlockValue _blockValue, int _playerThatStartedExpl)
 	{
 		this.startToFall(_world, _bvRef, _blockValue, -1);
 		return Block.DestroyedResult.Keep;
 	}
 
-	// Token: 0x0600083E RID: 2110 RVA: 0x0003A914 File Offset: 0x00038B14
+	// Token: 0x06000843 RID: 2115 RVA: 0x0003A8AC File Offset: 0x00038AAC
 	public override void OnBlockStartsToFall(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		if (_blockValue.ischild)
@@ -141,27 +141,27 @@ public class BlockModelTree : BlockPlantGrowing
 		this.SpawnDestroyParticleEffect(_world, _blockValue, _blockPos, lightBrightness, base.GetColorForSide(_blockValue, BlockFace.Top), -1);
 	}
 
-	// Token: 0x0600083F RID: 2111 RVA: 0x0003A968 File Offset: 0x00038B68
+	// Token: 0x06000844 RID: 2116 RVA: 0x0003A900 File Offset: 0x00038B00
 	public override void SpawnDestroyParticleEffect(WorldBase _world, BlockValue _blockValue, BlockValueRef _bvRef, float _lightValue, Color _color, int _entityIdThatCaused)
 	{
 		base.SpawnDestroyParticleEffect(_world, _blockValue, _bvRef, _lightValue, _color, _entityIdThatCaused);
 		_world.GetGameManager().PlaySoundAtPositionServer(_bvRef.ToVector3(_world), "trunkbreak", AudioRolloffMode.Logarithmic, 100, -1, 1f);
 	}
 
-	// Token: 0x06000840 RID: 2112 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06000845 RID: 2117 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool ShowModelOnFall()
 	{
 		return false;
 	}
 
-	// Token: 0x06000841 RID: 2113 RVA: 0x0003A99A File Offset: 0x00038B9A
+	// Token: 0x06000846 RID: 2118 RVA: 0x0003A932 File Offset: 0x00038B32
 	public override BlockValue OnBlockPlaced(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, GameRandom _rnd)
 	{
 		_blockValue.rotation = BiomeBlockDecoration.GetRandomRotation(_rnd.RandomFloat, 7);
 		return _blockValue;
 	}
 
-	// Token: 0x06000842 RID: 2114 RVA: 0x0003A9B1 File Offset: 0x00038BB1
+	// Token: 0x06000847 RID: 2119 RVA: 0x0003A949 File Offset: 0x00038B49
 	public override Block.DestroyedResult OnBlockDestroyedBy(WorldBase _world, BlockValueRef _bvRef, BlockValue _blockValue, int _entityId, bool _bUseHarvestTool)
 	{
 		if (!this.bFallOver)
@@ -175,7 +175,7 @@ public class BlockModelTree : BlockPlantGrowing
 		return Block.DestroyedResult.Keep;
 	}
 
-	// Token: 0x06000843 RID: 2115 RVA: 0x0003A9D4 File Offset: 0x00038BD4
+	// Token: 0x06000848 RID: 2120 RVA: 0x0003A96C File Offset: 0x00038B6C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool startToFall(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, int _entityId)
 	{
@@ -218,7 +218,7 @@ public class BlockModelTree : BlockPlantGrowing
 		return true;
 	}
 
-	// Token: 0x06000844 RID: 2116 RVA: 0x0003AB34 File Offset: 0x00038D34
+	// Token: 0x06000849 RID: 2121 RVA: 0x0003AACC File Offset: 0x00038CCC
 	public override int OnBlockDamaged(WorldBase _world, BlockValueRef _bvRef, BlockValue _blockValue, int _damagePoints, int _entityIdThatDamaged, ItemActionAttack.AttackHitInfo _attackHitInfo, bool _bUseHarvestTool, bool _bBypassMaxDamage, int _recDepth = 0)
 	{
 		if (!_world.IsRemote() && _blockValue.damage > _blockValue.Block.MaxDamage + 100)
@@ -228,7 +228,7 @@ public class BlockModelTree : BlockPlantGrowing
 		return base.OnBlockDamaged(_world, _bvRef, _blockValue, _damagePoints, _entityIdThatDamaged, _attackHitInfo, _bUseHarvestTool, _bBypassMaxDamage, _recDepth);
 	}
 
-	// Token: 0x0400094F RID: 2383
+	// Token: 0x04000951 RID: 2385
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bFallOver;
 }

@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020005A4 RID: 1444
+// Token: 0x020005A3 RID: 1443
 [Preserve]
 public class ItemActionCollectWater : ItemAction
 {
-	// Token: 0x06002F6F RID: 12143 RVA: 0x0012C477 File Offset: 0x0012A677
+	// Token: 0x06002F82 RID: 12162 RVA: 0x0012C90F File Offset: 0x0012AB0F
 	public override void ReadFrom(DynamicProperties _props)
 	{
 		base.ReadFrom(_props);
@@ -15,13 +15,13 @@ public class ItemActionCollectWater : ItemAction
 		this.isReduceWater = _props.GetBool("ReduceWater");
 	}
 
-	// Token: 0x06002F70 RID: 12144 RVA: 0x0012C4A2 File Offset: 0x0012A6A2
+	// Token: 0x06002F83 RID: 12163 RVA: 0x0012C93A File Offset: 0x0012AB3A
 	public override ItemActionData CreateModifierData(ItemInventoryData _invData, int _indexInEntityOfAction)
 	{
 		return new ItemActionCollectWater.CollectWaterActionData(_invData, _indexInEntityOfAction);
 	}
 
-	// Token: 0x06002F71 RID: 12145 RVA: 0x0012C4AC File Offset: 0x0012A6AC
+	// Token: 0x06002F84 RID: 12164 RVA: 0x0012C944 File Offset: 0x0012AB44
 	public override void ExecuteAction(ItemActionData _actionData, bool _bReleased)
 	{
 		if (!_bReleased)
@@ -62,20 +62,20 @@ public class ItemActionCollectWater : ItemAction
 		}
 	}
 
-	// Token: 0x06002F72 RID: 12146 RVA: 0x0012BD98 File Offset: 0x00129F98
+	// Token: 0x06002F85 RID: 12165 RVA: 0x0012C230 File Offset: 0x0012A430
 	public override bool IsActionRunning(ItemActionData _actionData)
 	{
 		return _actionData.lastUseTime != 0f && Time.time - _actionData.lastUseTime < this.Delay;
 	}
 
-	// Token: 0x06002F73 RID: 12147 RVA: 0x0012C5CA File Offset: 0x0012A7CA
+	// Token: 0x06002F86 RID: 12166 RVA: 0x0012CA62 File Offset: 0x0012AC62
 	public override void StopHolding(ItemActionData _actionDatadata)
 	{
 		base.StopHolding(_actionDatadata);
 		_actionDatadata.lastUseTime = 0f;
 	}
 
-	// Token: 0x06002F74 RID: 12148 RVA: 0x0012C5E0 File Offset: 0x0012A7E0
+	// Token: 0x06002F87 RID: 12167 RVA: 0x0012CA78 File Offset: 0x0012AC78
 	public override void OnHoldingUpdate(ItemActionData _actionData)
 	{
 		if (_actionData.lastUseTime == 0f || this.IsActionRunning(_actionData))
@@ -115,32 +115,32 @@ public class ItemActionCollectWater : ItemAction
 		this.waterPoints.Clear();
 	}
 
-	// Token: 0x0400249B RID: 9371
+	// Token: 0x040024A3 RID: 9379
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string changeItemToItem;
 
-	// Token: 0x0400249C RID: 9372
+	// Token: 0x040024A4 RID: 9380
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isReduceWater;
 
-	// Token: 0x0400249D RID: 9373
+	// Token: 0x040024A5 RID: 9381
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<CollectWaterUtils.WaterPoint> waterPoints = new List<CollectWaterUtils.WaterPoint>();
 
-	// Token: 0x020005A5 RID: 1445
+	// Token: 0x020005A4 RID: 1444
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class CollectWaterActionData : ItemActionAttackData
 	{
-		// Token: 0x06002F76 RID: 12150 RVA: 0x0012BE18 File Offset: 0x0012A018
+		// Token: 0x06002F89 RID: 12169 RVA: 0x0012C2B0 File Offset: 0x0012A4B0
 		public CollectWaterActionData(ItemInventoryData _invData, int _indexInEntityOfAction)
 			: base(_invData, _indexInEntityOfAction)
 		{
 		}
 
-		// Token: 0x0400249E RID: 9374
+		// Token: 0x040024A6 RID: 9382
 		public Vector3i targetPosition;
 
-		// Token: 0x0400249F RID: 9375
+		// Token: 0x040024A7 RID: 9383
 		public int targetMass;
 	}
 }

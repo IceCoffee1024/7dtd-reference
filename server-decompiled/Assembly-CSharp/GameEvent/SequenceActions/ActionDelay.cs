@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019D3 RID: 6611
+	// Token: 0x020019E5 RID: 6629
 	[Preserve]
 	public class ActionDelay : BaseAction
 	{
-		// Token: 0x0600CABE RID: 51902 RVA: 0x0049F5B4 File Offset: 0x0049D7B4
+		// Token: 0x0600CB2E RID: 52014 RVA: 0x004A28AC File Offset: 0x004A0AAC
 		public override BaseAction.ActionCompleteStates OnPerformAction()
 		{
 			if (this.currentTime == -999f)
@@ -23,21 +23,21 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.InComplete;
 		}
 
-		// Token: 0x0600CABF RID: 51903 RVA: 0x0049F616 File Offset: 0x0049D816
+		// Token: 0x0600CB2F RID: 52015 RVA: 0x004A290E File Offset: 0x004A0B0E
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void OnReset()
 		{
 			this.currentTime = -999f;
 		}
 
-		// Token: 0x0600CAC0 RID: 51904 RVA: 0x0049F623 File Offset: 0x0049D823
+		// Token: 0x0600CB30 RID: 52016 RVA: 0x004A291B File Offset: 0x004A0B1B
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
 			properties.ParseString(ActionDelay.PropTime, ref this.delayTimeText);
 		}
 
-		// Token: 0x0600CAC1 RID: 51905 RVA: 0x0049F63D File Offset: 0x0049D83D
+		// Token: 0x0600CB31 RID: 52017 RVA: 0x004A2935 File Offset: 0x004A0B35
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -47,19 +47,19 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x040098E2 RID: 39138
+		// Token: 0x0400994D RID: 39245
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string delayTimeText = "";
 
-		// Token: 0x040098E3 RID: 39139
+		// Token: 0x0400994E RID: 39246
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float delayTime = 5f;
 
-		// Token: 0x040098E4 RID: 39140
+		// Token: 0x0400994F RID: 39247
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float currentTime = -999f;
 
-		// Token: 0x040098E5 RID: 39141
+		// Token: 0x04009950 RID: 39248
 		public static string PropTime = "time";
 	}
 }

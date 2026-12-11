@@ -2,16 +2,16 @@
 
 namespace KinematicCharacterController
 {
-	// Token: 0x02001DB4 RID: 7604
+	// Token: 0x02001DDA RID: 7642
 	public enum MovementSweepState
 	{
-		// Token: 0x0400A9B4 RID: 43444
+		// Token: 0x0400AA54 RID: 43604
 		Initial,
-		// Token: 0x0400A9B5 RID: 43445
+		// Token: 0x0400AA55 RID: 43605
 		AfterFirstHit,
-		// Token: 0x0400A9B6 RID: 43446
+		// Token: 0x0400AA56 RID: 43606
 		FoundBlockingCrease,
-		// Token: 0x0400A9B7 RID: 43447
+		// Token: 0x0400AA57 RID: 43607
 		FoundBlockingCorner
 	}
 }

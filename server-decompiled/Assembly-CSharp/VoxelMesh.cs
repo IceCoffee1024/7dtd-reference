@@ -5,10 +5,10 @@ using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Token: 0x02000BFC RID: 3068
+// Token: 0x02000BFD RID: 3069
 public class VoxelMesh
 {
-	// Token: 0x06005BB3 RID: 23475 RVA: 0x0023A0B8 File Offset: 0x002382B8
+	// Token: 0x06005BD3 RID: 23507 RVA: 0x0023B3AC File Offset: 0x002395AC
 	public VoxelMesh(int _meshIndex, int _minSize = 1024, VoxelMesh.CreateFlags _flags = VoxelMesh.CreateFlags.Default)
 	{
 		this.meshIndex = _meshIndex;
@@ -29,7 +29,7 @@ public class VoxelMesh
 		}
 	}
 
-	// Token: 0x06005BB4 RID: 23476 RVA: 0x0023A177 File Offset: 0x00238377
+	// Token: 0x06005BD4 RID: 23508 RVA: 0x0023B46B File Offset: 0x0023966B
 	public static VoxelMesh Create(int _meshIdx, VoxelMesh.EnumMeshType _meshType, int _minSize = 500)
 	{
 		if (_meshType == VoxelMesh.EnumMeshType.Terrain)
@@ -43,13 +43,13 @@ public class VoxelMesh
 		return new VoxelMesh(_meshIdx, _minSize, VoxelMesh.CreateFlags.Default);
 	}
 
-	// Token: 0x06005BB5 RID: 23477 RVA: 0x0023A19A File Offset: 0x0023839A
+	// Token: 0x06005BD5 RID: 23509 RVA: 0x0023B48E File Offset: 0x0023968E
 	public void SetTemperature(float _temperature)
 	{
 		this.temperature = _temperature;
 	}
 
-	// Token: 0x06005BB6 RID: 23478 RVA: 0x0023A1A4 File Offset: 0x002383A4
+	// Token: 0x06005BD6 RID: 23510 RVA: 0x0023B498 File Offset: 0x00239698
 	public virtual void Write(BinaryWriter _bw)
 	{
 		_bw.Write((uint)this.m_Vertices.Count);
@@ -95,7 +95,7 @@ public class VoxelMesh
 		}
 	}
 
-	// Token: 0x06005BB7 RID: 23479 RVA: 0x0023A410 File Offset: 0x00238610
+	// Token: 0x06005BD7 RID: 23511 RVA: 0x0023B704 File Offset: 0x00239904
 	public virtual void Read(BinaryReader _br)
 	{
 		uint num = _br.ReadUInt32();
@@ -162,7 +162,7 @@ public class VoxelMesh
 		this.m_Tangents.Clear();
 	}
 
-	// Token: 0x06005BB8 RID: 23480 RVA: 0x0023A624 File Offset: 0x00238824
+	// Token: 0x06005BD8 RID: 23512 RVA: 0x0023B918 File Offset: 0x00239B18
 	public static float BlockFaceToColor(BlockFace _blockFace)
 	{
 		switch (_blockFace)
@@ -184,14 +184,14 @@ public class VoxelMesh
 		}
 	}
 
-	// Token: 0x06005BB9 RID: 23481 RVA: 0x0023A67A File Offset: 0x0023887A
+	// Token: 0x06005BD9 RID: 23513 RVA: 0x0023B96E File Offset: 0x00239B6E
 	public static void CreateMeshFilter(int _meshIndex, int _yOffset, GameObject _gameObject, string _meshTag, bool _bAllowLOD, out MeshFilter _mf, out MeshRenderer _mr, out MeshCollider _mc)
 	{
 		VoxelMesh.CreateMeshFilter(_meshIndex, _yOffset, _gameObject, _meshTag, _bAllowLOD, out _mf, out _mr);
 		VoxelMesh.CreateMeshCollider(_meshIndex, _gameObject, _meshTag, out _mc);
 	}
 
-	// Token: 0x06005BBA RID: 23482 RVA: 0x0023A698 File Offset: 0x00238898
+	// Token: 0x06005BDA RID: 23514 RVA: 0x0023B98C File Offset: 0x00239B8C
 	public static void CreateMeshFilter(int _meshIndex, int _yOffset, GameObject _gameObject, string _meshTag, bool _bAllowLOD, out MeshFilter _mf, out MeshRenderer _mr)
 	{
 		_mf = null;
@@ -230,7 +230,7 @@ public class VoxelMesh
 		}
 	}
 
-	// Token: 0x06005BBB RID: 23483 RVA: 0x0023A76C File Offset: 0x0023896C
+	// Token: 0x06005BDB RID: 23515 RVA: 0x0023BA60 File Offset: 0x00239C60
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void CreateMeshCollider(int _meshIndex, GameObject _gameObject, string _meshTag, out MeshCollider _mc)
 	{
@@ -249,7 +249,7 @@ public class VoxelMesh
 		}
 	}
 
-	// Token: 0x06005BBC RID: 23484 RVA: 0x0023A7E4 File Offset: 0x002389E4
+	// Token: 0x06005BDC RID: 23516 RVA: 0x0023BAD8 File Offset: 0x00239CD8
 	public static Mesh GetPooledMesh()
 	{
 		int num = VoxelMesh.meshPool.Count;
@@ -268,7 +268,7 @@ public class VoxelMesh
 		return mesh;
 	}
 
-	// Token: 0x06005BBD RID: 23485 RVA: 0x0023A82F File Offset: 0x00238A2F
+	// Token: 0x06005BDD RID: 23517 RVA: 0x0023BB23 File Offset: 0x00239D23
 	public static void AddPooledMesh(Mesh mesh)
 	{
 		if (!mesh)
@@ -284,7 +284,7 @@ public class VoxelMesh
 		global::UnityEngine.Object.Destroy(mesh);
 	}
 
-	// Token: 0x06005BBE RID: 23486 RVA: 0x0023A864 File Offset: 0x00238A64
+	// Token: 0x06005BDE RID: 23518 RVA: 0x0023BB58 File Offset: 0x00239D58
 	public virtual int CopyToMesh(MeshFilter _mf, MeshRenderer _mr, int _lodLevel, Action _onCopyComplete = null)
 	{
 		VoxelMesh.<>c__DisplayClass39_0 CS$<>8__locals1 = new VoxelMesh.<>c__DisplayClass39_0();
@@ -315,12 +315,13 @@ public class VoxelMesh
 		}
 		if (count != this.m_ColorVertices.Count)
 		{
-			Log.Error("ERROR: VM.mesh[{2}].Vertices.Count ({0}) != VM.mesh[{2}].ColorSides.Count ({1})", new object[]
+			Log.Error(string.Format("ERROR: VM.mesh[{0}].Vertices.Count ({1}) != VM.mesh[{2}].ColorSides.Count ({3})", new object[]
 			{
+				this.meshIndex,
 				count,
-				this.m_ColorVertices.Count,
-				this.meshIndex
-			});
+				this.meshIndex,
+				this.m_ColorVertices.Count
+			}));
 			Action onCopyComplete2 = CS$<>8__locals1._onCopyComplete;
 			if (onCopyComplete2 != null)
 			{
@@ -330,12 +331,13 @@ public class VoxelMesh
 		}
 		if (count != this.m_Uvs.Count)
 		{
-			Log.Error("ERROR: VM.mesh.chunkMesh[{2}].Vertices.Count ({0}) != VM.mesh[{2}].Uvs.Count ({1})", new object[]
+			Log.Error(string.Format("ERROR: VM.mesh.chunkMesh[{0}].Vertices.Count ({1}) != VM.mesh[{2}].Uvs.Count ({3})", new object[]
 			{
+				this.meshIndex,
 				count,
-				this.m_Uvs.Count,
-				this.meshIndex
-			});
+				this.meshIndex,
+				this.m_Uvs.Count
+			}));
 			Action onCopyComplete3 = CS$<>8__locals1._onCopyComplete;
 			if (onCopyComplete3 != null)
 			{
@@ -380,7 +382,7 @@ public class VoxelMesh
 		return this.m_Triangles;
 	}
 
-	// Token: 0x06005BBF RID: 23487 RVA: 0x0023AA34 File Offset: 0x00238C34
+	// Token: 0x06005BDF RID: 23519 RVA: 0x0023BD50 File Offset: 0x00239F50
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void copyToMesh(Mesh _mesh, ArrayListMP<Vector3> _vertices, ArrayListMP<int> _indices, ArrayListMP<Vector2> _uvs, ArrayListMP<Vector2> _uvCracks, ArrayListMP<Vector3> _normals, ArrayListMP<Vector4> _tangents, ArrayListMP<Color> _colorVertices, Action _onCopyComplete = null)
 	{
@@ -409,7 +411,7 @@ public class VoxelMesh
 		{
 			if (_vertices.Count != _normals.Count)
 			{
-				Log.Error("ERROR: Vertices.Count ({0}) != Normals.Count ({1}), MeshIdx={2} TriIdx={3}", new object[] { _vertices.Count, _normals.Count, this.meshIndex, this.CurTriangleIndex });
+				Log.Error(string.Format("ERROR: Vertices.Count ({0}) != Normals.Count ({1}), MeshIdx={2} TriIdx={3}", new object[] { _vertices.Count, _normals.Count, this.meshIndex, this.CurTriangleIndex }));
 			}
 			MeshUnsafeCopyHelper.CopyNormals(_normals, _mesh);
 		}
@@ -437,7 +439,7 @@ public class VoxelMesh
 		}
 	}
 
-	// Token: 0x06005BC0 RID: 23488 RVA: 0x0023ABCC File Offset: 0x00238DCC
+	// Token: 0x06005BE0 RID: 23520 RVA: 0x0023BEEC File Offset: 0x0023A0EC
 	public virtual int CopyToColliders(MeshCollider _meshCollider, out Mesh mesh)
 	{
 		if (this.m_CollIndices == null)
@@ -457,7 +459,7 @@ public class VoxelMesh
 		return this.m_CollIndices.Count / 3;
 	}
 
-	// Token: 0x06005BC1 RID: 23489 RVA: 0x0023AC40 File Offset: 0x00238E40
+	// Token: 0x06005BE1 RID: 23521 RVA: 0x0023BF60 File Offset: 0x0023A160
 	public Mesh ResetMesh(MeshCollider _meshCollider)
 	{
 		Mesh mesh = GameManager.Instance.World.m_ChunkManager.BakeCancelAndGetMesh(_meshCollider);
@@ -472,7 +474,7 @@ public class VoxelMesh
 		return mesh;
 	}
 
-	// Token: 0x06005BC2 RID: 23490 RVA: 0x0023AC7B File Offset: 0x00238E7B
+	// Token: 0x06005BE2 RID: 23522 RVA: 0x0023BF9B File Offset: 0x0023A19B
 	public virtual void GetColorForTextureId(int _subMeshIdx, ref Transvoxel.BuildVertex _data)
 	{
 		_data.color = Color.black;
@@ -482,13 +484,13 @@ public class VoxelMesh
 		_data.uv4 = Vector2.zero;
 	}
 
-	// Token: 0x06005BC3 RID: 23491 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06005BE3 RID: 23523 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public virtual int FindOrCreateSubMesh(int _t0, int _t1, int _t2)
 	{
 		return 0;
 	}
 
-	// Token: 0x06005BC4 RID: 23492 RVA: 0x0023ACB4 File Offset: 0x00238EB4
+	// Token: 0x06005BE4 RID: 23524 RVA: 0x0023BFD4 File Offset: 0x0023A1D4
 	public virtual void AddIndices(int _i0, int _i1, int _i2, int _submesh)
 	{
 		this.m_Indices.Add(_i0);
@@ -496,7 +498,7 @@ public class VoxelMesh
 		this.m_Indices.Add(_i2);
 	}
 
-	// Token: 0x06005BC5 RID: 23493 RVA: 0x0023ACDC File Offset: 0x00238EDC
+	// Token: 0x06005BE5 RID: 23525 RVA: 0x0023BFFC File Offset: 0x0023A1FC
 	public virtual void ClearMesh()
 	{
 		this.CurTriangleIndex = 0;
@@ -525,7 +527,7 @@ public class VoxelMesh
 		}
 	}
 
-	// Token: 0x06005BC6 RID: 23494 RVA: 0x0023AD8C File Offset: 0x00238F8C
+	// Token: 0x06005BE6 RID: 23526 RVA: 0x0023C0AC File Offset: 0x0023A2AC
 	public virtual void SizeToChunkDefaults(int _meshIndex)
 	{
 		int num;
@@ -554,7 +556,7 @@ public class VoxelMesh
 		}
 	}
 
-	// Token: 0x06005BC7 RID: 23495 RVA: 0x0023AE44 File Offset: 0x00239044
+	// Token: 0x06005BE7 RID: 23527 RVA: 0x0023C164 File Offset: 0x0023A364
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void GetDefaultSizes(int _meshIndex, out int _vertMax, out int _indexMax, out int _colliderMax)
 	{
@@ -598,13 +600,13 @@ public class VoxelMesh
 		}
 	}
 
-	// Token: 0x06005BC8 RID: 23496 RVA: 0x0023AF09 File Offset: 0x00239109
+	// Token: 0x06005BE8 RID: 23528 RVA: 0x0023C229 File Offset: 0x0023A429
 	public virtual void Finished()
 	{
 		this.m_Triangles = this.m_Indices.Count / 3;
 	}
 
-	// Token: 0x06005BC9 RID: 23497 RVA: 0x0023AF20 File Offset: 0x00239120
+	// Token: 0x06005BE9 RID: 23529 RVA: 0x0023C240 File Offset: 0x0023A440
 	public virtual Color[] UpdateColors(byte _suncolor, byte _blockcolor)
 	{
 		for (int i = 0; i < this.m_ColorVertices.Count; i++)
@@ -614,34 +616,34 @@ public class VoxelMesh
 		return this.m_ColorVertices.ToArray();
 	}
 
-	// Token: 0x06005BCA RID: 23498 RVA: 0x0023AF68 File Offset: 0x00239168
+	// Token: 0x06005BEA RID: 23530 RVA: 0x0023C288 File Offset: 0x0023A488
 	public void AddBlockSide(Vector3 v1, Vector3 v2, Vector3 v3, Vector3 v4, BlockValue _blockValue, BlockFace blockFace, Lighting _lighting, int meshIndex)
 	{
 		Color color = _lighting.ToColor();
 		this.AddQuadWithCracks(v1, color, v2, color, v3, color, v4, color, _blockValue.Block.getUVRectFromSideAndMetadata(meshIndex, blockFace, v1, _blockValue), WorldConstants.MapDamageToUVRect(_blockValue), false);
 	}
 
-	// Token: 0x06005BCB RID: 23499 RVA: 0x0023AFA8 File Offset: 0x002391A8
+	// Token: 0x06005BEB RID: 23531 RVA: 0x0023C2C8 File Offset: 0x0023A4C8
 	public void AddBlockSide(Vector3 v1, Vector3 v2, Vector3 v3, Vector3 v4, BlockValue _blockValue, float colorBlockFace, BlockFace blockFace, byte sunlight, byte blocklight, int meshIndex)
 	{
 		Color color = Lighting.ToColor((int)sunlight, (int)blocklight, colorBlockFace);
 		this.AddQuadWithCracks(v1, color, v2, color, v3, color, v4, color, _blockValue.Block.getUVRectFromSideAndMetadata(meshIndex, blockFace, v1, _blockValue), WorldConstants.MapDamageToUVRect(_blockValue), false);
 	}
 
-	// Token: 0x06005BCC RID: 23500 RVA: 0x0023AFEC File Offset: 0x002391EC
+	// Token: 0x06005BEC RID: 23532 RVA: 0x0023C30C File Offset: 0x0023A50C
 	public void AddBlockSideTri(Vector3 v1, Vector3 v2, Vector3 v3, int _meshIdx, BlockValue _blockValue, float colorBlockFace, BlockFace blockFace, byte sunlight, byte blocklight)
 	{
 		Color color = Lighting.ToColor((int)sunlight, (int)blocklight, colorBlockFace);
 		this.AddTriWithCracks(v1, color, v2, color, v3, color, WorldConstants.MapBlockToUVRect(_meshIdx, _blockValue, blockFace), WorldConstants.MapDamageToUVRect(_blockValue), false);
 	}
 
-	// Token: 0x06005BCD RID: 23501 RVA: 0x0023B024 File Offset: 0x00239224
+	// Token: 0x06005BED RID: 23533 RVA: 0x0023C344 File Offset: 0x0023A544
 	public void AddBlockSideTri(Vector3 v1, Color c1, Vector3 v2, Color c2, Vector3 v3, Color c3, Rect uv1, Rect uv2)
 	{
 		this.AddTriWithCracks(v1, c1, v2, c2, v3, c3, uv1, uv2, false);
 	}
 
-	// Token: 0x06005BCE RID: 23502 RVA: 0x0023B048 File Offset: 0x00239248
+	// Token: 0x06005BEE RID: 23534 RVA: 0x0023C368 File Offset: 0x0023A568
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void AddQuad(Vector3 _v0, Vector2 _uv0, Vector3 _v1, Vector2 _uv1, Vector3 _v2, Vector2 _uv3, Vector3 _v3, Vector2 _uv4, byte sunlight, byte blocklight, float sideColor)
 	{
@@ -691,7 +693,7 @@ public class VoxelMesh
 		this.CurTriangleIndex += 4;
 	}
 
-	// Token: 0x06005BCF RID: 23503 RVA: 0x0023B300 File Offset: 0x00239500
+	// Token: 0x06005BEF RID: 23535 RVA: 0x0023C620 File Offset: 0x0023A820
 	public void CreateFromQuadList(Vector3[] _vertices, Color _color)
 	{
 		this.m_Vertices.Add(_vertices[0]);
@@ -751,7 +753,7 @@ public class VoxelMesh
 		this.CurTriangleIndex += 5;
 	}
 
-	// Token: 0x06005BD0 RID: 23504 RVA: 0x0023B7D0 File Offset: 0x002399D0
+	// Token: 0x06005BF0 RID: 23536 RVA: 0x0023CAF0 File Offset: 0x0023ACF0
 	public void AddBasicQuad(Vector3[] _vertices, Color _color, Vector2 _UVdata, bool bForceNormalsUp = false, bool bAlternateWinding = false)
 	{
 		if (this.m_Vertices.Count > 786428)
@@ -828,7 +830,7 @@ public class VoxelMesh
 		this.CurTriangleIndex += 4;
 	}
 
-	// Token: 0x06005BD1 RID: 23505 RVA: 0x0023BC84 File Offset: 0x00239E84
+	// Token: 0x06005BF1 RID: 23537 RVA: 0x0023CFA4 File Offset: 0x0023B1A4
 	public void AddQuadNoCollision(Vector3 _v0, Vector3 _v1, Vector3 _v2, Vector3 _v3, Color _color, Rect _uvTex)
 	{
 		if (this.m_Vertices.Count > 786428)
@@ -874,7 +876,7 @@ public class VoxelMesh
 		this.CurTriangleIndex += 4;
 	}
 
-	// Token: 0x06005BD2 RID: 23506 RVA: 0x0023BF90 File Offset: 0x0023A190
+	// Token: 0x06005BF2 RID: 23538 RVA: 0x0023D2B0 File Offset: 0x0023B4B0
 	public void AddQuadWithCracks(Vector3 _v0, Color _c0, Vector3 _v1, Color _c1, Vector3 _v2, Color _c2, Vector3 _v3, Color _c3, Rect _uvTex, Rect _uvOverlay, bool bSwitchUvHorizontal)
 	{
 		if (this.m_Vertices.Count > 786428)
@@ -962,7 +964,7 @@ public class VoxelMesh
 		this.CurTriangleIndex += 4;
 	}
 
-	// Token: 0x06005BD3 RID: 23507 RVA: 0x0023C534 File Offset: 0x0023A734
+	// Token: 0x06005BF3 RID: 23539 RVA: 0x0023D854 File Offset: 0x0023BA54
 	public void AddRectangle(Vector3 _v0, Vector2 _uv0, Color _c0, Vector3 _v1, Vector2 _uv1, Color _c1, Vector3 _v2, Vector2 _uv2, Color _c2, Vector3 _v3, Vector2 _uv3, Color _c3, Rect _uvTex, Rect _uvOverlay)
 	{
 		if (this.m_Vertices.Count > 786428)
@@ -1014,7 +1016,7 @@ public class VoxelMesh
 		this.CurTriangleIndex += 4;
 	}
 
-	// Token: 0x06005BD4 RID: 23508 RVA: 0x0023C97C File Offset: 0x0023AB7C
+	// Token: 0x06005BF4 RID: 23540 RVA: 0x0023DC9C File Offset: 0x0023BE9C
 	public void AddRectangle(Vector3 _v0, Vector2 _uv0, Vector3 _v1, Vector2 _uv1, Vector3 _v2, Vector2 _uv2, Vector3 _v3, Vector2 _uv3, Vector3 _normal, Vector3 _normalTop, Vector4 _tangent, Rect _uvTex, byte _sunlight, byte _blocklight)
 	{
 		if (this.m_Vertices.Count > 786428)
@@ -1071,7 +1073,7 @@ public class VoxelMesh
 		this.CurTriangleIndex += 4;
 	}
 
-	// Token: 0x06005BD5 RID: 23509 RVA: 0x0023CD14 File Offset: 0x0023AF14
+	// Token: 0x06005BF5 RID: 23541 RVA: 0x0023E034 File Offset: 0x0023C234
 	public void AddRectangleColliderPair(Vector3 _v0, Vector3 _v1, Vector3 _v2, Vector3 _v3)
 	{
 		if (this.m_CollVertices.Count > 786428)
@@ -1098,7 +1100,7 @@ public class VoxelMesh
 		this.m_CollIndices[num2 + 11] = num;
 	}
 
-	// Token: 0x06005BD6 RID: 23510 RVA: 0x0023CE50 File Offset: 0x0023B050
+	// Token: 0x06005BF6 RID: 23542 RVA: 0x0023E170 File Offset: 0x0023C370
 	public void AddColoredRectangle(Vector3 _v0, Color _c0, Vector3 _v1, Color _c1, Vector3 _v2, Color _c2, Vector3 _v3, Color _c3)
 	{
 		if (this.m_Vertices.Count > 786428)
@@ -1142,7 +1144,7 @@ public class VoxelMesh
 		this.CurTriangleIndex += 4;
 	}
 
-	// Token: 0x06005BD7 RID: 23511 RVA: 0x0023D0A8 File Offset: 0x0023B2A8
+	// Token: 0x06005BF7 RID: 23543 RVA: 0x0023E3C8 File Offset: 0x0023C5C8
 	public void AddTriWithCracks(Vector3 _v0, Color _c0, Vector3 _v1, Color _c1, Vector3 _v2, Color _c2, Rect uvTex, Rect uvOverlay, bool bSwitchUvHorizontal)
 	{
 		if (this.m_Vertices.Count > 786429)
@@ -1195,7 +1197,7 @@ public class VoxelMesh
 		this.CurTriangleIndex += 3;
 	}
 
-	// Token: 0x06005BD8 RID: 23512 RVA: 0x0023D3E4 File Offset: 0x0023B5E4
+	// Token: 0x06005BF8 RID: 23544 RVA: 0x0023E704 File Offset: 0x0023C904
 	public void AddTriangle(Vector3 _v0, Vector2 _uv0, Color _c0, Vector3 _v1, Vector2 _uv1, Color _c1, Vector3 _v2, Vector2 _uv2, Color _c2, Rect uvTex, Rect uvOverlay)
 	{
 		if (this.m_Vertices.Count > 786429)
@@ -1234,7 +1236,7 @@ public class VoxelMesh
 		this.CurTriangleIndex += 3;
 	}
 
-	// Token: 0x06005BD9 RID: 23513 RVA: 0x0023D6F8 File Offset: 0x0023B8F8
+	// Token: 0x06005BF9 RID: 23545 RVA: 0x0023EA18 File Offset: 0x0023CC18
 	public virtual void AddMesh(Vector3 _drawPos, int _count, Vector3[] _vertices, Vector3[] _normals, ArrayListMP<int> _indices, ArrayListMP<Vector2> _uvs, byte _sunlight, byte _blocklight, VoxelMesh _specialColliders, int damage)
 	{
 		if (_count + this.m_Vertices.Count > 786432)
@@ -1266,8 +1268,8 @@ public class VoxelMesh
 	}
 
 	// Token: 0x170009B4 RID: 2484
-	// (get) Token: 0x06005BDA RID: 23514 RVA: 0x0023D83E File Offset: 0x0023BA3E
-	// (set) Token: 0x06005BDB RID: 23515 RVA: 0x0023D846 File Offset: 0x0023BA46
+	// (get) Token: 0x06005BFA RID: 23546 RVA: 0x0023EB5E File Offset: 0x0023CD5E
+	// (set) Token: 0x06005BFB RID: 23547 RVA: 0x0023EB66 File Offset: 0x0023CD66
 	public ArrayListMP<int> Indices
 	{
 		get
@@ -1281,8 +1283,8 @@ public class VoxelMesh
 	}
 
 	// Token: 0x170009B5 RID: 2485
-	// (get) Token: 0x06005BDC RID: 23516 RVA: 0x0023D84F File Offset: 0x0023BA4F
-	// (set) Token: 0x06005BDD RID: 23517 RVA: 0x0023D857 File Offset: 0x0023BA57
+	// (get) Token: 0x06005BFC RID: 23548 RVA: 0x0023EB6F File Offset: 0x0023CD6F
+	// (set) Token: 0x06005BFD RID: 23549 RVA: 0x0023EB77 File Offset: 0x0023CD77
 	public ArrayListMP<Vector2> Uvs
 	{
 		get
@@ -1296,8 +1298,8 @@ public class VoxelMesh
 	}
 
 	// Token: 0x170009B6 RID: 2486
-	// (get) Token: 0x06005BDE RID: 23518 RVA: 0x0023D860 File Offset: 0x0023BA60
-	// (set) Token: 0x06005BDF RID: 23519 RVA: 0x0023D868 File Offset: 0x0023BA68
+	// (get) Token: 0x06005BFE RID: 23550 RVA: 0x0023EB80 File Offset: 0x0023CD80
+	// (set) Token: 0x06005BFF RID: 23551 RVA: 0x0023EB88 File Offset: 0x0023CD88
 	public ArrayListMP<Vector2> Uvs3
 	{
 		get
@@ -1311,8 +1313,8 @@ public class VoxelMesh
 	}
 
 	// Token: 0x170009B7 RID: 2487
-	// (get) Token: 0x06005BE0 RID: 23520 RVA: 0x0023D871 File Offset: 0x0023BA71
-	// (set) Token: 0x06005BE1 RID: 23521 RVA: 0x0023D879 File Offset: 0x0023BA79
+	// (get) Token: 0x06005C00 RID: 23552 RVA: 0x0023EB91 File Offset: 0x0023CD91
+	// (set) Token: 0x06005C01 RID: 23553 RVA: 0x0023EB99 File Offset: 0x0023CD99
 	public ArrayListMP<Vector2> Uvs4
 	{
 		get
@@ -1326,8 +1328,8 @@ public class VoxelMesh
 	}
 
 	// Token: 0x170009B8 RID: 2488
-	// (get) Token: 0x06005BE2 RID: 23522 RVA: 0x0023D882 File Offset: 0x0023BA82
-	// (set) Token: 0x06005BE3 RID: 23523 RVA: 0x0023D88A File Offset: 0x0023BA8A
+	// (get) Token: 0x06005C02 RID: 23554 RVA: 0x0023EBA2 File Offset: 0x0023CDA2
+	// (set) Token: 0x06005C03 RID: 23555 RVA: 0x0023EBAA File Offset: 0x0023CDAA
 	public ArrayListMP<Vector3> Vertices
 	{
 		get
@@ -1341,8 +1343,8 @@ public class VoxelMesh
 	}
 
 	// Token: 0x170009B9 RID: 2489
-	// (get) Token: 0x06005BE4 RID: 23524 RVA: 0x0023D893 File Offset: 0x0023BA93
-	// (set) Token: 0x06005BE5 RID: 23525 RVA: 0x0023D89B File Offset: 0x0023BA9B
+	// (get) Token: 0x06005C04 RID: 23556 RVA: 0x0023EBB3 File Offset: 0x0023CDB3
+	// (set) Token: 0x06005C05 RID: 23557 RVA: 0x0023EBBB File Offset: 0x0023CDBB
 	public ArrayListMP<Vector3> Normals
 	{
 		get
@@ -1356,8 +1358,8 @@ public class VoxelMesh
 	}
 
 	// Token: 0x170009BA RID: 2490
-	// (get) Token: 0x06005BE6 RID: 23526 RVA: 0x0023D8A4 File Offset: 0x0023BAA4
-	// (set) Token: 0x06005BE7 RID: 23527 RVA: 0x0023D8AC File Offset: 0x0023BAAC
+	// (get) Token: 0x06005C06 RID: 23558 RVA: 0x0023EBC4 File Offset: 0x0023CDC4
+	// (set) Token: 0x06005C07 RID: 23559 RVA: 0x0023EBCC File Offset: 0x0023CDCC
 	public ArrayListMP<Vector4> Tangents
 	{
 		get
@@ -1371,8 +1373,8 @@ public class VoxelMesh
 	}
 
 	// Token: 0x170009BB RID: 2491
-	// (get) Token: 0x06005BE8 RID: 23528 RVA: 0x0023D8B5 File Offset: 0x0023BAB5
-	// (set) Token: 0x06005BE9 RID: 23529 RVA: 0x0023D8BD File Offset: 0x0023BABD
+	// (get) Token: 0x06005C08 RID: 23560 RVA: 0x0023EBD5 File Offset: 0x0023CDD5
+	// (set) Token: 0x06005C09 RID: 23561 RVA: 0x0023EBDD File Offset: 0x0023CDDD
 	public ArrayListMP<Color> ColorVertices
 	{
 		get
@@ -1386,7 +1388,7 @@ public class VoxelMesh
 	}
 
 	// Token: 0x170009BC RID: 2492
-	// (get) Token: 0x06005BEA RID: 23530 RVA: 0x0023D8C6 File Offset: 0x0023BAC6
+	// (get) Token: 0x06005C0A RID: 23562 RVA: 0x0023EBE6 File Offset: 0x0023CDE6
 	public ArrayListMP<int> CollIndices
 	{
 		get
@@ -1396,7 +1398,7 @@ public class VoxelMesh
 	}
 
 	// Token: 0x170009BD RID: 2493
-	// (get) Token: 0x06005BEB RID: 23531 RVA: 0x0023D8CE File Offset: 0x0023BACE
+	// (get) Token: 0x06005C0B RID: 23563 RVA: 0x0023EBEE File Offset: 0x0023CDEE
 	public ArrayListMP<Vector3> CollVertices
 	{
 		get
@@ -1406,7 +1408,7 @@ public class VoxelMesh
 	}
 
 	// Token: 0x170009BE RID: 2494
-	// (get) Token: 0x06005BEC RID: 23532 RVA: 0x0023D8D8 File Offset: 0x0023BAD8
+	// (get) Token: 0x06005C0C RID: 23564 RVA: 0x0023EBF8 File Offset: 0x0023CDF8
 	public int Size
 	{
 		get
@@ -1421,7 +1423,7 @@ public class VoxelMesh
 	}
 
 	// Token: 0x170009BF RID: 2495
-	// (get) Token: 0x06005BED RID: 23533 RVA: 0x0023D956 File Offset: 0x0023BB56
+	// (get) Token: 0x06005C0D RID: 23565 RVA: 0x0023EC76 File Offset: 0x0023CE76
 	public int Triangles
 	{
 		get
@@ -1430,7 +1432,7 @@ public class VoxelMesh
 		}
 	}
 
-	// Token: 0x06005BEE RID: 23534 RVA: 0x0023D960 File Offset: 0x0023BB60
+	// Token: 0x06005C0E RID: 23566 RVA: 0x0023EC80 File Offset: 0x0023CE80
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static void calculateMeshTangentsDummy(Mesh mesh)
 	{
@@ -1443,7 +1445,7 @@ public class VoxelMesh
 		mesh.tangents = array;
 	}
 
-	// Token: 0x06005BEF RID: 23535 RVA: 0x0023D99C File Offset: 0x0023BB9C
+	// Token: 0x06005C0F RID: 23567 RVA: 0x0023ECBC File Offset: 0x0023CEBC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static void calculateMeshNormalsDummy(Mesh mesh)
 	{
@@ -1456,12 +1458,12 @@ public class VoxelMesh
 		mesh.normals = array;
 	}
 
-	// Token: 0x06005BF0 RID: 23536 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06005C10 RID: 23568 RVA: 0x000027FC File Offset: 0x000009FC
 	public void CheckVertexLimit(int _count)
 	{
 	}
 
-	// Token: 0x06005BF1 RID: 23537 RVA: 0x0023D9D8 File Offset: 0x0023BBD8
+	// Token: 0x06005C11 RID: 23569 RVA: 0x0023ECF8 File Offset: 0x0023CEF8
 	public void AddRectXYFacingNorth(float _x, float _y, float _z, int _xAdd, int _yAdd)
 	{
 		int count = this.m_Vertices.Count;
@@ -1477,7 +1479,7 @@ public class VoxelMesh
 		this.m_Indices.Add(count);
 	}
 
-	// Token: 0x06005BF2 RID: 23538 RVA: 0x0023DAA0 File Offset: 0x0023BCA0
+	// Token: 0x06005C12 RID: 23570 RVA: 0x0023EDC0 File Offset: 0x0023CFC0
 	public void AddRectXYFacingNorth(float _x, float _y, float _z, int _xAdd, int _yAdd, Color _c)
 	{
 		int count = this.m_Vertices.Count;
@@ -1498,7 +1500,7 @@ public class VoxelMesh
 		this.m_Indices.Add(count);
 	}
 
-	// Token: 0x06005BF3 RID: 23539 RVA: 0x0023DBA8 File Offset: 0x0023BDA8
+	// Token: 0x06005C13 RID: 23571 RVA: 0x0023EEC8 File Offset: 0x0023D0C8
 	public void AddRectXYFacingSouth(float _x, float _y, float _z, int _xAdd, int _zAdd)
 	{
 		int count = this.m_Vertices.Count;
@@ -1514,7 +1516,7 @@ public class VoxelMesh
 		this.m_Indices.Add(count);
 	}
 
-	// Token: 0x06005BF4 RID: 23540 RVA: 0x0023DC70 File Offset: 0x0023BE70
+	// Token: 0x06005C14 RID: 23572 RVA: 0x0023EF90 File Offset: 0x0023D190
 	public void AddRectXYFacingSouth(float _x, float _y, float _z, int _xAdd, int _zAdd, Color _c)
 	{
 		int count = this.m_Vertices.Count;
@@ -1535,7 +1537,7 @@ public class VoxelMesh
 		this.m_Indices.Add(count);
 	}
 
-	// Token: 0x06005BF5 RID: 23541 RVA: 0x0023DD78 File Offset: 0x0023BF78
+	// Token: 0x06005C15 RID: 23573 RVA: 0x0023F098 File Offset: 0x0023D298
 	public void AddRectYZFacingWest(float _x, float _y, float _z, int _yAdd, int _zAdd)
 	{
 		int count = this.m_Vertices.Count;
@@ -1551,7 +1553,7 @@ public class VoxelMesh
 		this.m_Indices.Add(count);
 	}
 
-	// Token: 0x06005BF6 RID: 23542 RVA: 0x0023DE40 File Offset: 0x0023C040
+	// Token: 0x06005C16 RID: 23574 RVA: 0x0023F160 File Offset: 0x0023D360
 	public void AddRectYZFacingWest(float _x, float _y, float _z, int _yAdd, int _zAdd, Color _c)
 	{
 		int count = this.m_Vertices.Count;
@@ -1572,7 +1574,7 @@ public class VoxelMesh
 		this.m_Indices.Add(count);
 	}
 
-	// Token: 0x06005BF7 RID: 23543 RVA: 0x0023DF48 File Offset: 0x0023C148
+	// Token: 0x06005C17 RID: 23575 RVA: 0x0023F268 File Offset: 0x0023D468
 	public void AddRectYZFacingEast(float _x, float _y, float _z, int _yAdd, int _zAdd)
 	{
 		int count = this.m_Vertices.Count;
@@ -1588,7 +1590,7 @@ public class VoxelMesh
 		this.m_Indices.Add(count);
 	}
 
-	// Token: 0x06005BF8 RID: 23544 RVA: 0x0023E010 File Offset: 0x0023C210
+	// Token: 0x06005C18 RID: 23576 RVA: 0x0023F330 File Offset: 0x0023D530
 	public void AddRectYZFacingEast(float _x, float _y, float _z, int _yAdd, int _zAdd, Color _c)
 	{
 		int count = this.m_Vertices.Count;
@@ -1609,7 +1611,7 @@ public class VoxelMesh
 		this.m_Indices.Add(count);
 	}
 
-	// Token: 0x06005BF9 RID: 23545 RVA: 0x0023E118 File Offset: 0x0023C318
+	// Token: 0x06005C19 RID: 23577 RVA: 0x0023F438 File Offset: 0x0023D638
 	public void AddRectXZFacingUp(float _x, float _y, float _z, int _xAdd, int _zAdd)
 	{
 		int count = this.m_Vertices.Count;
@@ -1625,7 +1627,7 @@ public class VoxelMesh
 		this.m_Indices.Add(count);
 	}
 
-	// Token: 0x06005BFA RID: 23546 RVA: 0x0023E1E0 File Offset: 0x0023C3E0
+	// Token: 0x06005C1A RID: 23578 RVA: 0x0023F500 File Offset: 0x0023D700
 	public void AddRectXZFacingUp(float _x, float _y, float _z, int _xAdd, int _zAdd, Color _c)
 	{
 		int count = this.m_Vertices.Count;
@@ -1646,7 +1648,7 @@ public class VoxelMesh
 		this.m_Indices.Add(count);
 	}
 
-	// Token: 0x06005BFB RID: 23547 RVA: 0x0023E2E8 File Offset: 0x0023C4E8
+	// Token: 0x06005C1B RID: 23579 RVA: 0x0023F608 File Offset: 0x0023D808
 	public void AddRectXZFacingDown(float _x, float _y, float _z, int _xAdd, int _zAdd)
 	{
 		int count = this.m_Vertices.Count;
@@ -1662,7 +1664,7 @@ public class VoxelMesh
 		this.m_Indices.Add(count);
 	}
 
-	// Token: 0x06005BFC RID: 23548 RVA: 0x0023E3B0 File Offset: 0x0023C5B0
+	// Token: 0x06005C1C RID: 23580 RVA: 0x0023F6D0 File Offset: 0x0023D8D0
 	public void AddRectXZFacingDown(float _x, float _y, float _z, int _xAdd, int _zAdd, Color _c)
 	{
 		int count = this.m_Vertices.Count;
@@ -1683,7 +1685,7 @@ public class VoxelMesh
 		this.m_Indices.Add(count);
 	}
 
-	// Token: 0x06005BFD RID: 23549 RVA: 0x0023E4B6 File Offset: 0x0023C6B6
+	// Token: 0x06005C1D RID: 23581 RVA: 0x0023F7D6 File Offset: 0x0023D9D6
 	public static float GetTemperature(BiomeDefinition bd)
 	{
 		if (bd == null)
@@ -1693,7 +1695,7 @@ public class VoxelMesh
 		return 0f;
 	}
 
-	// Token: 0x06005BFE RID: 23550 RVA: 0x0023E4C8 File Offset: 0x0023C6C8
+	// Token: 0x06005C1E RID: 23582 RVA: 0x0023F7E8 File Offset: 0x0023D9E8
 	public void ClearTemperatureValues()
 	{
 		for (int i = 0; i < this.m_ColorVertices.Count; i++)
@@ -1702,120 +1704,120 @@ public class VoxelMesh
 		}
 	}
 
-	// Token: 0x0400479D RID: 18333
+	// Token: 0x040047AE RID: 18350
 	public static float COLOR_SOUTH = 0.9f;
 
-	// Token: 0x0400479E RID: 18334
+	// Token: 0x040047AF RID: 18351
 	public static float COLOR_WEST = 0.8f;
 
-	// Token: 0x0400479F RID: 18335
+	// Token: 0x040047B0 RID: 18352
 	public static float COLOR_NORTH = 0.7f;
 
-	// Token: 0x040047A0 RID: 18336
+	// Token: 0x040047B1 RID: 18353
 	public static float COLOR_EAST = 0.85f;
 
-	// Token: 0x040047A1 RID: 18337
+	// Token: 0x040047B2 RID: 18354
 	public static float COLOR_TOP = 1f;
 
-	// Token: 0x040047A2 RID: 18338
-	public static float COLOR_BOTTOM = 0.65f;
-
-	// Token: 0x040047A3 RID: 18339
-	[PublicizedFrom(EAccessModifier.Private)]
-	public static readonly ConditionalWeakTable<MeshFilter, VoxelMesh.MeshFilterState> m_meshFilterStates = new ConditionalWeakTable<MeshFilter, VoxelMesh.MeshFilterState>();
-
-	// Token: 0x040047A4 RID: 18340
-	public ArrayListMP<Vector3> m_Vertices;
-
-	// Token: 0x040047A5 RID: 18341
-	public ArrayListMP<int> m_Indices;
-
-	// Token: 0x040047A6 RID: 18342
-	public ArrayListMP<Vector2> m_Uvs;
-
-	// Token: 0x040047A7 RID: 18343
-	public ArrayListMP<Vector2> UvsCrack;
-
-	// Token: 0x040047A8 RID: 18344
-	public ArrayListMP<Vector2> m_Uvs3;
-
-	// Token: 0x040047A9 RID: 18345
-	public ArrayListMP<Vector2> m_Uvs4;
-
-	// Token: 0x040047AA RID: 18346
-	public ArrayListMP<Vector3> m_Normals;
-
-	// Token: 0x040047AB RID: 18347
-	public ArrayListMP<Vector4> m_Tangents;
-
-	// Token: 0x040047AC RID: 18348
-	public ArrayListMP<Color> m_ColorVertices;
-
-	// Token: 0x040047AD RID: 18349
-	public ArrayListMP<Vector3> m_CollVertices;
-
-	// Token: 0x040047AE RID: 18350
-	public ArrayListMP<int> m_CollIndices;
-
-	// Token: 0x040047AF RID: 18351
-	public int CurTriangleIndex;
-
-	// Token: 0x040047B0 RID: 18352
-	[PublicizedFrom(EAccessModifier.Protected)]
-	public int m_Triangles;
-
-	// Token: 0x040047B1 RID: 18353
-	public int meshIndex;
-
-	// Token: 0x040047B2 RID: 18354
-	[PublicizedFrom(EAccessModifier.Private)]
-	public const float cTemperatureDefault = -10f;
-
 	// Token: 0x040047B3 RID: 18355
-	[PublicizedFrom(EAccessModifier.Private)]
-	public float temperature;
+	public static float COLOR_BOTTOM = 0.65f;
 
 	// Token: 0x040047B4 RID: 18356
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const int cPoolMeshMax = 250;
+	public static readonly ConditionalWeakTable<MeshFilter, VoxelMesh.MeshFilterState> m_meshFilterStates = new ConditionalWeakTable<MeshFilter, VoxelMesh.MeshFilterState>();
 
 	// Token: 0x040047B5 RID: 18357
+	public ArrayListMP<Vector3> m_Vertices;
+
+	// Token: 0x040047B6 RID: 18358
+	public ArrayListMP<int> m_Indices;
+
+	// Token: 0x040047B7 RID: 18359
+	public ArrayListMP<Vector2> m_Uvs;
+
+	// Token: 0x040047B8 RID: 18360
+	public ArrayListMP<Vector2> UvsCrack;
+
+	// Token: 0x040047B9 RID: 18361
+	public ArrayListMP<Vector2> m_Uvs3;
+
+	// Token: 0x040047BA RID: 18362
+	public ArrayListMP<Vector2> m_Uvs4;
+
+	// Token: 0x040047BB RID: 18363
+	public ArrayListMP<Vector3> m_Normals;
+
+	// Token: 0x040047BC RID: 18364
+	public ArrayListMP<Vector4> m_Tangents;
+
+	// Token: 0x040047BD RID: 18365
+	public ArrayListMP<Color> m_ColorVertices;
+
+	// Token: 0x040047BE RID: 18366
+	public ArrayListMP<Vector3> m_CollVertices;
+
+	// Token: 0x040047BF RID: 18367
+	public ArrayListMP<int> m_CollIndices;
+
+	// Token: 0x040047C0 RID: 18368
+	public int CurTriangleIndex;
+
+	// Token: 0x040047C1 RID: 18369
+	[PublicizedFrom(EAccessModifier.Protected)]
+	public int m_Triangles;
+
+	// Token: 0x040047C2 RID: 18370
+	public int meshIndex;
+
+	// Token: 0x040047C3 RID: 18371
+	[PublicizedFrom(EAccessModifier.Private)]
+	public const float cTemperatureDefault = -10f;
+
+	// Token: 0x040047C4 RID: 18372
+	[PublicizedFrom(EAccessModifier.Private)]
+	public float temperature;
+
+	// Token: 0x040047C5 RID: 18373
+	[PublicizedFrom(EAccessModifier.Private)]
+	public const int cPoolMeshMax = 250;
+
+	// Token: 0x040047C6 RID: 18374
 	public static List<Mesh> meshPool = new List<Mesh>();
 
-	// Token: 0x02000BFD RID: 3069
+	// Token: 0x02000BFE RID: 3070
 	public enum EnumMeshType
 	{
-		// Token: 0x040047B7 RID: 18359
+		// Token: 0x040047C8 RID: 18376
 		Blocks,
-		// Token: 0x040047B8 RID: 18360
+		// Token: 0x040047C9 RID: 18377
 		Models,
-		// Token: 0x040047B9 RID: 18361
+		// Token: 0x040047CA RID: 18378
 		Terrain,
-		// Token: 0x040047BA RID: 18362
+		// Token: 0x040047CB RID: 18379
 		Decals
 	}
 
-	// Token: 0x02000BFE RID: 3070
+	// Token: 0x02000BFF RID: 3071
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class MeshFilterState
 	{
-		// Token: 0x040047BB RID: 18363
+		// Token: 0x040047CC RID: 18380
 		public int NextGeneration;
 
-		// Token: 0x040047BC RID: 18364
+		// Token: 0x040047CD RID: 18381
 		public int AppliedGeneration = -1;
 	}
 
-	// Token: 0x02000BFF RID: 3071
+	// Token: 0x02000C00 RID: 3072
 	public enum CreateFlags
 	{
-		// Token: 0x040047BE RID: 18366
+		// Token: 0x040047CF RID: 18383
 		None,
-		// Token: 0x040047BF RID: 18367
+		// Token: 0x040047D0 RID: 18384
 		Collider,
-		// Token: 0x040047C0 RID: 18368
+		// Token: 0x040047D1 RID: 18385
 		Cracks,
-		// Token: 0x040047C1 RID: 18369
+		// Token: 0x040047D2 RID: 18386
 		Default
 	}
 }

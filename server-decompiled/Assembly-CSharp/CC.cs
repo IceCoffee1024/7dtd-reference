@@ -2,10 +2,10 @@
 using KinematicCharacterController;
 using UnityEngine;
 
-// Token: 0x02000509 RID: 1289
+// Token: 0x02000508 RID: 1288
 public class CC : ICharacterController
 {
-	// Token: 0x060029F6 RID: 10742 RVA: 0x00108670 File Offset: 0x00106870
+	// Token: 0x06002A07 RID: 10759 RVA: 0x001087F0 File Offset: 0x001069F0
 	public void Move()
 	{
 		this.collisionFlags = CollisionFlags.None;
@@ -16,12 +16,12 @@ public class CC : ICharacterController
 		this.motor.Transform.SetPositionAndRotation(this.motor.TransientPosition, this.motor.TransientRotation);
 	}
 
-	// Token: 0x060029F7 RID: 10743 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06002A08 RID: 10760 RVA: 0x000027FC File Offset: 0x000009FC
 	public void BeforeCharacterUpdate(float deltaTime)
 	{
 	}
 
-	// Token: 0x060029F8 RID: 10744 RVA: 0x001086E0 File Offset: 0x001068E0
+	// Token: 0x06002A09 RID: 10761 RVA: 0x00108860 File Offset: 0x00106A60
 	public bool OnCollisionOverlap(int nbOverlaps, Collider[] _colliders)
 	{
 		Vector3 position = this.motor.Transform.position;
@@ -66,7 +66,7 @@ public class CC : ICharacterController
 		return true;
 	}
 
-	// Token: 0x060029F9 RID: 10745 RVA: 0x001087C0 File Offset: 0x001069C0
+	// Token: 0x06002A0A RID: 10762 RVA: 0x00108940 File Offset: 0x00106B40
 	public float GetCollisionOverlapScale(Transform overlappedTransform)
 	{
 		if (overlappedTransform.gameObject.layer != 15)
@@ -80,12 +80,12 @@ public class CC : ICharacterController
 		return 0.5f;
 	}
 
-	// Token: 0x060029FA RID: 10746 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06002A0B RID: 10763 RVA: 0x000027FC File Offset: 0x000009FC
 	public void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
 	{
 	}
 
-	// Token: 0x060029FB RID: 10747 RVA: 0x001087FC File Offset: 0x001069FC
+	// Token: 0x06002A0C RID: 10764 RVA: 0x0010897C File Offset: 0x00106B7C
 	public void UpdateVelocity(ref Vector3 currentVelocity, float deltaTime)
 	{
 		if (this.vel.y <= 0.001f)
@@ -107,28 +107,28 @@ public class CC : ICharacterController
 		currentVelocity = this.vel;
 	}
 
-	// Token: 0x060029FC RID: 10748 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06002A0D RID: 10765 RVA: 0x000027FC File Offset: 0x000009FC
 	public void AfterCharacterUpdate(float deltaTime)
 	{
 	}
 
-	// Token: 0x060029FD RID: 10749 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x06002A0E RID: 10766 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public bool IsColliderValidForCollisions(Collider coll)
 	{
 		return true;
 	}
 
-	// Token: 0x060029FE RID: 10750 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06002A0F RID: 10767 RVA: 0x000027FC File Offset: 0x000009FC
 	public void OnDiscreteCollisionDetected(Collider hitCollider)
 	{
 	}
 
-	// Token: 0x060029FF RID: 10751 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06002A10 RID: 10768 RVA: 0x000027FC File Offset: 0x000009FC
 	public void OnGroundHit(Collider hitCollider, Vector3 hitNormal, Vector3 hitPoint, ref HitStabilityReport hitStabilityReport)
 	{
 	}
 
-	// Token: 0x06002A00 RID: 10752 RVA: 0x001088F6 File Offset: 0x00106AF6
+	// Token: 0x06002A11 RID: 10769 RVA: 0x00108A76 File Offset: 0x00106C76
 	public void OnMovementHit(Collider hitCollider, Vector3 hitNormal, Vector3 hitPoint, ref HitStabilityReport hitStabilityReport)
 	{
 		if (hitNormal.y >= 0.64f)
@@ -142,33 +142,33 @@ public class CC : ICharacterController
 		}
 	}
 
-	// Token: 0x06002A01 RID: 10753 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06002A12 RID: 10770 RVA: 0x000027FC File Offset: 0x000009FC
 	public void PostGroundingUpdate(float deltaTime)
 	{
 	}
 
-	// Token: 0x06002A02 RID: 10754 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06002A13 RID: 10771 RVA: 0x000027FC File Offset: 0x000009FC
 	public void ProcessHitStabilityReport(Collider hitCollider, Vector3 hitNormal, Vector3 hitPoint, Vector3 atCharacterPosition, Quaternion atCharacterRotation, ref HitStabilityReport hitStabilityReport)
 	{
 	}
 
-	// Token: 0x04002000 RID: 8192
+	// Token: 0x04002005 RID: 8197
 	public Entity entity;
 
-	// Token: 0x04002001 RID: 8193
+	// Token: 0x04002006 RID: 8198
 	public KinematicCharacterMotor motor;
 
-	// Token: 0x04002002 RID: 8194
+	// Token: 0x04002007 RID: 8199
 	public CollisionFlags collisionFlags;
 
-	// Token: 0x04002003 RID: 8195
+	// Token: 0x04002008 RID: 8200
 	public Vector3 vel;
 
-	// Token: 0x04002004 RID: 8196
+	// Token: 0x04002009 RID: 8201
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int tickCount;
 
-	// Token: 0x04002005 RID: 8197
+	// Token: 0x0400200A RID: 8202
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hadWallOverlap;
 }

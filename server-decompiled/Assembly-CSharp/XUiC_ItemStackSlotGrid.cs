@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F82 RID: 3970
+// Token: 0x02000F84 RID: 3972
 [Preserve]
 public class XUiC_ItemStackSlotGrid : XUiController
 {
-	// Token: 0x17000ED8 RID: 3800
-	// (get) Token: 0x06007C82 RID: 31874 RVA: 0x002F2F3E File Offset: 0x002F113E
+	// Token: 0x17000EDB RID: 3803
+	// (get) Token: 0x06007CA8 RID: 31912 RVA: 0x002F4736 File Offset: 0x002F2936
 	public ItemStackGrid Source
 	{
 		get
@@ -15,7 +15,7 @@ public class XUiC_ItemStackSlotGrid : XUiController
 		}
 	}
 
-	// Token: 0x06007C83 RID: 31875 RVA: 0x002F2F48 File Offset: 0x002F1148
+	// Token: 0x06007CA9 RID: 31913 RVA: 0x002F4740 File Offset: 0x002F2940
 	public override void Init()
 	{
 		base.Init();
@@ -26,7 +26,7 @@ public class XUiC_ItemStackSlotGrid : XUiController
 		}
 	}
 
-	// Token: 0x06007C84 RID: 31876 RVA: 0x002F2F8C File Offset: 0x002F118C
+	// Token: 0x06007CAA RID: 31914 RVA: 0x002F4784 File Offset: 0x002F2984
 	public void SetSource(ItemStackGrid _source)
 	{
 		if (this.source != null)
@@ -46,14 +46,14 @@ public class XUiC_ItemStackSlotGrid : XUiController
 		this.source.SlotChanged += this.OnSlotChanged;
 	}
 
-	// Token: 0x06007C85 RID: 31877 RVA: 0x002F3026 File Offset: 0x002F1226
+	// Token: 0x06007CAB RID: 31915 RVA: 0x002F481E File Offset: 0x002F2A1E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnSlotChanged(int _index)
 	{
 		this.itemControllers[_index].IsDirty = true;
 	}
 
-	// Token: 0x06007C86 RID: 31878 RVA: 0x002F3038 File Offset: 0x002F1238
+	// Token: 0x06007CAC RID: 31916 RVA: 0x002F4830 File Offset: 0x002F2A30
 	public void OnCellSelected(int _index)
 	{
 		if (this.source == null)
@@ -77,7 +77,7 @@ public class XUiC_ItemStackSlotGrid : XUiController
 		this.source.SetItem(_index, ItemStack.Empty);
 	}
 
-	// Token: 0x06007C87 RID: 31879 RVA: 0x002F30DC File Offset: 0x002F12DC
+	// Token: 0x06007CAD RID: 31917 RVA: 0x002F48D4 File Offset: 0x002F2AD4
 	public void MoveToPreferred(int _index)
 	{
 		if (this.source == null || this.source.IsLocked(_index))
@@ -98,7 +98,7 @@ public class XUiC_ItemStackSlotGrid : XUiController
 		this.source.SetItem(_index, (itemStack.count > 0) ? itemStack : ItemStack.Empty);
 	}
 
-	// Token: 0x06007C88 RID: 31880 RVA: 0x002F3165 File Offset: 0x002F1365
+	// Token: 0x06007CAE RID: 31918 RVA: 0x002F495D File Offset: 0x002F2B5D
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -108,17 +108,17 @@ public class XUiC_ItemStackSlotGrid : XUiController
 		}
 	}
 
-	// Token: 0x06007C89 RID: 31881 RVA: 0x002F318C File Offset: 0x002F138C
+	// Token: 0x06007CAF RID: 31919 RVA: 0x002F4984 File Offset: 0x002F2B84
 	public XUiC_ItemStackSlot[] GetItemStackControllers()
 	{
 		return this.itemControllers;
 	}
 
-	// Token: 0x04005C39 RID: 23609
+	// Token: 0x04005C4E RID: 23630
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiC_ItemStackSlot[] itemControllers;
 
-	// Token: 0x04005C3A RID: 23610
+	// Token: 0x04005C4F RID: 23631
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemStackGrid source;
 }

@@ -4,10 +4,10 @@ using System.Linq.Expressions;
 using System.Reflection;
 using UnityEngine.Scripting;
 
-// Token: 0x020014C1 RID: 5313
+// Token: 0x020014C6 RID: 5318
 public static class ReflectionHelpers
 {
-	// Token: 0x0600A632 RID: 42546 RVA: 0x003DDFAC File Offset: 0x003DC1AC
+	// Token: 0x0600A66B RID: 42603 RVA: 0x003E0670 File Offset: 0x003DE870
 	public static void FindTypesImplementingBase(Type _searchType, Action<Type> _typeFoundCallback, bool _allowAbstract = false)
 	{
 		try
@@ -36,16 +36,14 @@ public static class ReflectionHelpers
 							}
 							catch (Exception ex)
 							{
-								Log.Error("Error invoking found type callback for '" + type.FullName + "'");
-								Log.Exception(ex);
+								Log.Exception(ex, "Error invoking found type callback for '" + type.FullName + "'", "ReflectionHelpers", new SdtdErrorCodes?(SdtdErrorCodes.CallbackInvokeError));
 							}
 						}
 					}
 				}
 				catch (ReflectionTypeLoadException ex2)
 				{
-					Log.Error("Error loading types from assembly " + ReflectionHelpers.GetAssemblyNameWithLocation(assembly, null));
-					Log.Exception(ex2);
+					Log.Exception(ex2, "Error loading types from assembly " + ReflectionHelpers.GetAssemblyNameWithLocation(assembly, null), "ReflectionHelpers", new SdtdErrorCodes?(SdtdErrorCodes.AssemblyLoadError));
 					Console.WriteLine();
 					Console.WriteLine("Successfully loaded Types:");
 					int num = 1;
@@ -64,19 +62,17 @@ public static class ReflectionHelpers
 				}
 				catch (Exception ex4)
 				{
-					Log.Error("Error loading types from assembly " + ReflectionHelpers.GetAssemblyNameWithLocation(assembly, null));
-					Log.Exception(ex4);
+					Log.Exception(ex4, "Error loading types from assembly " + ReflectionHelpers.GetAssemblyNameWithLocation(assembly, null), "ReflectionHelpers", new SdtdErrorCodes?(SdtdErrorCodes.AssemblyLoadError));
 				}
 			}
 		}
 		catch (Exception ex5)
 		{
-			Log.Error("Error loading types");
-			Log.Exception(ex5);
+			Log.Exception(ex5, "Error loading types", "ReflectionHelpers", new SdtdErrorCodes?(SdtdErrorCodes.ReflectionError));
 		}
 	}
 
-	// Token: 0x0600A633 RID: 42547 RVA: 0x003DE20C File Offset: 0x003DC40C
+	// Token: 0x0600A66C RID: 42604 RVA: 0x003E08F8 File Offset: 0x003DEAF8
 	public static T Instantiate<T>(Type _type) where T : class
 	{
 		try
@@ -94,13 +90,12 @@ public static class ReflectionHelpers
 		}
 		catch (Exception ex)
 		{
-			Log.Error("Could not instantiate type '" + _type.FullName + "'");
-			Log.Exception(ex);
+			Log.Exception(ex, "Could not instantiate type '" + _type.FullName + "'", "ReflectionHelpers", new SdtdErrorCodes?(SdtdErrorCodes.InstantiationError));
 		}
 		return default(T);
 	}
 
-	// Token: 0x0600A634 RID: 42548 RVA: 0x003DE2D0 File Offset: 0x003DC4D0
+	// Token: 0x0600A66D RID: 42605 RVA: 0x003E09C4 File Offset: 0x003DEBC4
 	public static Type GetTypeWithPrefix(string _prefix, string _name)
 	{
 		int num = _name.IndexOfAny(ReflectionHelpers.classnameEndMarkers);
@@ -140,7 +135,7 @@ public static class ReflectionHelpers
 		return null;
 	}
 
-	// Token: 0x0600A635 RID: 42549 RVA: 0x003DE3BC File Offset: 0x003DC5BC
+	// Token: 0x0600A66E RID: 42606 RVA: 0x003E0AB0 File Offset: 0x003DECB0
 	public static void FindTypesWithAttribute<T>(Action<Type, bool, T> _typeFoundCallback, bool _allowAbstract = false) where T : Attribute
 	{
 		Type typeFromHandle = typeof(T);
@@ -172,16 +167,14 @@ public static class ReflectionHelpers
 							}
 							catch (Exception ex)
 							{
-								Log.Error("Error invoking found type callback for '" + type.FullName + "'");
-								Log.Exception(ex);
+								Log.Exception(ex, "Error invoking found type callback for '" + type.FullName + "'", "ReflectionHelpers", new SdtdErrorCodes?(SdtdErrorCodes.CallbackInvokeError));
 							}
 						}
 					}
 				}
 				catch (ReflectionTypeLoadException ex2)
 				{
-					Log.Error("Error loading types from assembly " + ReflectionHelpers.GetAssemblyNameWithLocation(assembly, null));
-					Log.Exception(ex2);
+					Log.Exception(ex2, "Error loading types from assembly " + ReflectionHelpers.GetAssemblyNameWithLocation(assembly, null), "ReflectionHelpers", new SdtdErrorCodes?(SdtdErrorCodes.AssemblyLoadError));
 					Console.WriteLine();
 					Console.WriteLine("Successfully loaded Types:");
 					int num = 1;
@@ -200,19 +193,17 @@ public static class ReflectionHelpers
 				}
 				catch (Exception ex4)
 				{
-					Log.Error("Error loading types from assembly " + ReflectionHelpers.GetAssemblyNameWithLocation(assembly, null));
-					Log.Exception(ex4);
+					Log.Exception(ex4, "Error loading types from assembly " + ReflectionHelpers.GetAssemblyNameWithLocation(assembly, null), "ReflectionHelpers", new SdtdErrorCodes?(SdtdErrorCodes.AssemblyLoadError));
 				}
 			}
 		}
 		catch (Exception ex5)
 		{
-			Log.Error("Error loading types");
-			Log.Exception(ex5);
+			Log.Exception(ex5, "Error loading types", "ReflectionHelpers", new SdtdErrorCodes?(SdtdErrorCodes.ReflectionError));
 		}
 	}
 
-	// Token: 0x0600A636 RID: 42550 RVA: 0x003DE634 File Offset: 0x003DC834
+	// Token: 0x0600A66F RID: 42607 RVA: 0x003E0D50 File Offset: 0x003DEF50
 	public static void GetMethodsWithAttribute<T>(Action<MethodInfo, bool, T> _methodFoundCallback) where T : Attribute
 	{
 		Type typeFromHandle = typeof(T);
@@ -244,15 +235,14 @@ public static class ReflectionHelpers
 									}
 									catch (Exception ex)
 									{
-										Log.Error(string.Concat(new string[]
+										Log.Exception(ex, string.Concat(new string[]
 										{
 											"Error invoking found method callback for '",
 											methodInfo.DeclaringType.FullName,
 											".",
 											methodInfo.Name,
 											"'"
-										}));
-										Log.Exception(ex);
+										}), "ReflectionHelpers", new SdtdErrorCodes?(SdtdErrorCodes.CallbackInvokeError));
 									}
 								}
 							}
@@ -261,8 +251,7 @@ public static class ReflectionHelpers
 				}
 				catch (ReflectionTypeLoadException ex2)
 				{
-					Log.Error("Error loading types from assembly " + ReflectionHelpers.GetAssemblyNameWithLocation(assembly, null));
-					Log.Exception(ex2);
+					Log.Exception(ex2, "Error loading types from assembly " + ReflectionHelpers.GetAssemblyNameWithLocation(assembly, null), "ReflectionHelpers", new SdtdErrorCodes?(SdtdErrorCodes.AssemblyLoadError));
 					Console.WriteLine();
 					Console.WriteLine("Successfully loaded Types:");
 					int num = 1;
@@ -281,19 +270,17 @@ public static class ReflectionHelpers
 				}
 				catch (Exception ex4)
 				{
-					Log.Error("Error loading types from assembly " + ReflectionHelpers.GetAssemblyNameWithLocation(assembly, null));
-					Log.Exception(ex4);
+					Log.Exception(ex4, "Error loading types from assembly " + ReflectionHelpers.GetAssemblyNameWithLocation(assembly, null), "ReflectionHelpers", new SdtdErrorCodes?(SdtdErrorCodes.AssemblyLoadError));
 				}
 			}
 		}
 		catch (Exception ex5)
 		{
-			Log.Error("Error loading types");
-			Log.Exception(ex5);
+			Log.Exception(ex5, "Error loading types", "ReflectionHelpers", new SdtdErrorCodes?(SdtdErrorCodes.ReflectionError));
 		}
 	}
 
-	// Token: 0x0600A637 RID: 42551 RVA: 0x003DE8D0 File Offset: 0x003DCAD0
+	// Token: 0x0600A670 RID: 42608 RVA: 0x003E1010 File Offset: 0x003DF210
 	public static void GetMethodsWithAttribute<T>(Type _containingType, Action<MethodInfo, bool, T> _methodFoundCallback, bool _declaredOnly = true, bool _allowInstance = true, bool _allowStatic = true) where T : Attribute
 	{
 		Type typeFromHandle = typeof(T);
@@ -329,15 +316,14 @@ public static class ReflectionHelpers
 						}
 						catch (Exception ex)
 						{
-							Log.Error(string.Concat(new string[]
+							Log.Exception(ex, string.Concat(new string[]
 							{
 								"Error invoking found method callback for '",
 								methodInfo.DeclaringType.FullName,
 								".",
 								methodInfo.Name,
 								"'"
-							}));
-							Log.Exception(ex);
+							}), "ReflectionHelpers", new SdtdErrorCodes?(SdtdErrorCodes.CallbackInvokeError));
 						}
 					}
 				}
@@ -345,12 +331,11 @@ public static class ReflectionHelpers
 		}
 		catch (Exception ex2)
 		{
-			Log.Error("Error loading methods from type " + _containingType.FullName);
-			Log.Exception(ex2);
+			Log.Exception(ex2, "Error loading methods from type " + _containingType.FullName, "ReflectionHelpers", new SdtdErrorCodes?(SdtdErrorCodes.ReflectionError));
 		}
 	}
 
-	// Token: 0x0600A638 RID: 42552 RVA: 0x003DE9D0 File Offset: 0x003DCBD0
+	// Token: 0x0600A671 RID: 42609 RVA: 0x003E1124 File Offset: 0x003DF324
 	public static void GetPropertiesWithAttribute<T>(Type _containingType, Action<PropertyInfo, bool, T> _propertyFoundCallback, bool _declaredOnly = true, bool _allowInstance = true, bool _allowStatic = true) where T : Attribute
 	{
 		Type typeFromHandle = typeof(T);
@@ -386,15 +371,14 @@ public static class ReflectionHelpers
 						}
 						catch (Exception ex)
 						{
-							Log.Error(string.Concat(new string[]
+							Log.Exception(ex, string.Concat(new string[]
 							{
 								"Error invoking found property callback for '",
 								propertyInfo.DeclaringType.FullName,
 								".",
 								propertyInfo.Name,
 								"'"
-							}));
-							Log.Exception(ex);
+							}), "ReflectionHelpers", new SdtdErrorCodes?(SdtdErrorCodes.CallbackInvokeError));
 						}
 					}
 				}
@@ -402,12 +386,11 @@ public static class ReflectionHelpers
 		}
 		catch (Exception ex2)
 		{
-			Log.Error("Error loading property from type " + _containingType.FullName);
-			Log.Exception(ex2);
+			Log.Exception(ex2, "Error loading property from type " + _containingType.FullName, "ReflectionHelpers", new SdtdErrorCodes?(SdtdErrorCodes.ReflectionError));
 		}
 	}
 
-	// Token: 0x0600A639 RID: 42553 RVA: 0x003DEAD0 File Offset: 0x003DCCD0
+	// Token: 0x0600A672 RID: 42610 RVA: 0x003E1238 File Offset: 0x003DF438
 	public static void GetFieldsWithAttribute<T>(Type _containingType, Action<FieldInfo, bool, T> _fieldFoundCallback, bool _declaredOnly = true, bool _allowInstance = true, bool _allowStatic = true) where T : Attribute
 	{
 		Type typeFromHandle = typeof(T);
@@ -443,15 +426,14 @@ public static class ReflectionHelpers
 						}
 						catch (Exception ex)
 						{
-							Log.Error(string.Concat(new string[]
+							Log.Exception(ex, string.Concat(new string[]
 							{
 								"Error invoking found field callback for '",
 								fieldInfo.DeclaringType.FullName,
 								".",
 								fieldInfo.Name,
 								"'"
-							}));
-							Log.Exception(ex);
+							}), "ReflectionHelpers", new SdtdErrorCodes?(SdtdErrorCodes.CallbackInvokeError));
 						}
 					}
 				}
@@ -459,12 +441,11 @@ public static class ReflectionHelpers
 		}
 		catch (Exception ex2)
 		{
-			Log.Error("Error loading fields from type " + _containingType.FullName);
-			Log.Exception(ex2);
+			Log.Exception(ex2, "Error loading fields from type " + _containingType.FullName, "ReflectionHelpers", new SdtdErrorCodes?(SdtdErrorCodes.ReflectionError));
 		}
 	}
 
-	// Token: 0x0600A63A RID: 42554 RVA: 0x003DEBD0 File Offset: 0x003DCDD0
+	// Token: 0x0600A673 RID: 42611 RVA: 0x003E134C File Offset: 0x003DF54C
 	public static bool MemberHasAttribute<T>(MemberInfo _memberInfo, Type _attributeType, out T _attribute, out bool _hasMultiple) where T : Attribute
 	{
 		_hasMultiple = false;
@@ -487,13 +468,13 @@ public static class ReflectionHelpers
 		return _attribute != null;
 	}
 
-	// Token: 0x0600A63B RID: 42555 RVA: 0x003DEC5C File Offset: 0x003DCE5C
+	// Token: 0x0600A674 RID: 42612 RVA: 0x003E13D8 File Offset: 0x003DF5D8
 	public static bool MethodCompatibleWithDelegate<TDelegateType>(MethodInfo _method, bool _openDelegate = false) where TDelegateType : Delegate
 	{
 		return ReflectionHelpers.MethodCompatibleWithDelegate(typeof(TDelegateType), _method, _openDelegate);
 	}
 
-	// Token: 0x0600A63C RID: 42556 RVA: 0x003DEC70 File Offset: 0x003DCE70
+	// Token: 0x0600A675 RID: 42613 RVA: 0x003E13EC File Offset: 0x003DF5EC
 	public static bool MethodCompatibleWithDelegate(Type _delegateType, MethodInfo _method, bool _openDelegate = false)
 	{
 		MethodInfo method = _delegateType.GetMethod("Invoke");
@@ -530,7 +511,7 @@ public static class ReflectionHelpers
 		return true;
 	}
 
-	// Token: 0x0600A63D RID: 42557 RVA: 0x003DED18 File Offset: 0x003DCF18
+	// Token: 0x0600A676 RID: 42614 RVA: 0x003E1494 File Offset: 0x003DF694
 	public static string GetAssemblyNameWithLocation(Assembly _assembly, string _manualLocation = null)
 	{
 		AssemblyName assemblyName = new AssemblyName(_assembly.FullName);
@@ -546,13 +527,13 @@ public static class ReflectionHelpers
 		return assemblyName.Name;
 	}
 
-	// Token: 0x0600A63E RID: 42558 RVA: 0x003DED67 File Offset: 0x003DCF67
+	// Token: 0x0600A677 RID: 42615 RVA: 0x003E14E3 File Offset: 0x003DF6E3
 	public static MethodInfo GetMethodInfo(Expression<Action> _expression)
 	{
 		return ReflectionHelpers.GetMethodInfo(_expression);
 	}
 
-	// Token: 0x0600A63F RID: 42559 RVA: 0x003DED6F File Offset: 0x003DCF6F
+	// Token: 0x0600A678 RID: 42616 RVA: 0x003E14EB File Offset: 0x003DF6EB
 	public static MethodInfo GetMethodInfo(LambdaExpression _expression)
 	{
 		MethodCallExpression methodCallExpression = _expression.Body as MethodCallExpression;
@@ -563,7 +544,7 @@ public static class ReflectionHelpers
 		return methodCallExpression.Method;
 	}
 
-	// Token: 0x04007BD6 RID: 31702
+	// Token: 0x04007BFA RID: 31738
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly char[] classnameEndMarkers = new char[] { '`', ',' };
 }

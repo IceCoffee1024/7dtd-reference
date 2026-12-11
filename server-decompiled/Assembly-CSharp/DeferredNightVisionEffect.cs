@@ -6,8 +6,8 @@ using UnityEngine;
 [RequireComponent(typeof(Camera))]
 public class DeferredNightVisionEffect : MonoBehaviour
 {
-	// Token: 0x1700003B RID: 59
-	// (get) Token: 0x06000233 RID: 563 RVA: 0x00012A12 File Offset: 0x00010C12
+	// Token: 0x1700003A RID: 58
+	// (get) Token: 0x06000232 RID: 562 RVA: 0x00012846 File Offset: 0x00010A46
 	public Shader NightVisionShader
 	{
 		get
@@ -16,7 +16,7 @@ public class DeferredNightVisionEffect : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06000234 RID: 564 RVA: 0x00012A1A File Offset: 0x00010C1A
+	// Token: 0x06000233 RID: 563 RVA: 0x0001284E File Offset: 0x00010A4E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DestroyMaterial(Material mat)
 	{
@@ -27,7 +27,7 @@ public class DeferredNightVisionEffect : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06000235 RID: 565 RVA: 0x00012A30 File Offset: 0x00010C30
+	// Token: 0x06000234 RID: 564 RVA: 0x00012864 File Offset: 0x00010A64
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CreateMaterials()
 	{
@@ -41,7 +41,7 @@ public class DeferredNightVisionEffect : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06000236 RID: 566 RVA: 0x00012A96 File Offset: 0x00010C96
+	// Token: 0x06000235 RID: 565 RVA: 0x000128CA File Offset: 0x00010ACA
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Material CreateMaterial(Shader shader)
 	{
@@ -55,7 +55,7 @@ public class DeferredNightVisionEffect : MonoBehaviour
 		};
 	}
 
-	// Token: 0x06000237 RID: 567 RVA: 0x00012AB0 File Offset: 0x00010CB0
+	// Token: 0x06000236 RID: 566 RVA: 0x000128E4 File Offset: 0x00010AE4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDisable()
 	{
@@ -64,7 +64,7 @@ public class DeferredNightVisionEffect : MonoBehaviour
 		this.m_Shader = null;
 	}
 
-	// Token: 0x06000238 RID: 568 RVA: 0x00012ACC File Offset: 0x00010CCC
+	// Token: 0x06000237 RID: 567 RVA: 0x00012900 File Offset: 0x00010B00
 	[ContextMenu("UpdateShaderValues")]
 	public void UpdateShaderValues()
 	{
@@ -85,7 +85,7 @@ public class DeferredNightVisionEffect : MonoBehaviour
 		Shader.DisableKeyword("USE_VIGNETTE");
 	}
 
-	// Token: 0x06000239 RID: 569 RVA: 0x00012B73 File Offset: 0x00010D73
+	// Token: 0x06000238 RID: 568 RVA: 0x000129A7 File Offset: 0x00010BA7
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnEnable()
 	{
@@ -93,13 +93,13 @@ public class DeferredNightVisionEffect : MonoBehaviour
 		this.UpdateShaderValues();
 	}
 
-	// Token: 0x0600023A RID: 570 RVA: 0x00012B81 File Offset: 0x00010D81
+	// Token: 0x06000239 RID: 569 RVA: 0x000129B5 File Offset: 0x00010BB5
 	public void ReloadShaders()
 	{
 		this.OnDisable();
 	}
 
-	// Token: 0x0600023B RID: 571 RVA: 0x00012B89 File Offset: 0x00010D89
+	// Token: 0x0600023A RID: 570 RVA: 0x000129BD File Offset: 0x00010BBD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnRenderImage(RenderTexture source, RenderTexture destination)
 	{

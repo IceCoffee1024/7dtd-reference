@@ -2,16 +2,16 @@
 
 namespace Platform
 {
-	// Token: 0x02001BB1 RID: 7089
+	// Token: 0x02001BC3 RID: 7107
 	public enum EPlayGroup
 	{
-		// Token: 0x0400A206 RID: 41478
+		// Token: 0x0400A272 RID: 41586
 		Unknown,
-		// Token: 0x0400A207 RID: 41479
+		// Token: 0x0400A273 RID: 41587
 		Standalone,
-		// Token: 0x0400A208 RID: 41480
+		// Token: 0x0400A274 RID: 41588
 		XBS,
-		// Token: 0x0400A209 RID: 41481
+		// Token: 0x0400A275 RID: 41589
 		PS5
 	}
 }

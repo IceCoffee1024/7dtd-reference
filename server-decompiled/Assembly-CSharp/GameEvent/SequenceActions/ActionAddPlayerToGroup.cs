@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019BC RID: 6588
+	// Token: 0x020019CE RID: 6606
 	[Preserve]
 	public class ActionAddPlayerToGroup : BaseAction
 	{
-		// Token: 0x0600CA4F RID: 51791 RVA: 0x0049CE64 File Offset: 0x0049B064
+		// Token: 0x0600CABF RID: 51903 RVA: 0x004A014C File Offset: 0x0049E34C
 		public override BaseAction.ActionCompleteStates OnPerformAction()
 		{
 			List<Entity> list = new List<Entity>();
@@ -34,7 +34,7 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CA50 RID: 51792 RVA: 0x0049CF3E File Offset: 0x0049B13E
+		// Token: 0x0600CAC0 RID: 51904 RVA: 0x004A0226 File Offset: 0x0049E426
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -43,7 +43,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseBool(ActionAddPlayerToGroup.PropTwitchNegative, ref this.twitchNegative);
 		}
 
-		// Token: 0x0600CA51 RID: 51793 RVA: 0x0049CF7A File Offset: 0x0049B17A
+		// Token: 0x0600CAC1 RID: 51905 RVA: 0x004A0262 File Offset: 0x0049E462
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -55,27 +55,27 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x0400985B RID: 39003
+		// Token: 0x040098C6 RID: 39110
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string groupName = "";
 
-		// Token: 0x0400985C RID: 39004
+		// Token: 0x040098C7 RID: 39111
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string playerName = "";
 
-		// Token: 0x0400985D RID: 39005
+		// Token: 0x040098C8 RID: 39112
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool twitchNegative = true;
 
-		// Token: 0x0400985E RID: 39006
+		// Token: 0x040098C9 RID: 39113
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropGroupName = "group_name";
 
-		// Token: 0x0400985F RID: 39007
+		// Token: 0x040098CA RID: 39114
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropPlayerName = "player_name";
 
-		// Token: 0x04009860 RID: 39008
+		// Token: 0x040098CB RID: 39115
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropTwitchNegative = "twitch_negative";
 	}

@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
 
-// Token: 0x02000BDB RID: 3035
+// Token: 0x02000BDC RID: 3036
 public class TerrainMapGenerator
 {
-	// Token: 0x06005B1D RID: 23325 RVA: 0x002335D0 File Offset: 0x002317D0
+	// Token: 0x06005B3D RID: 23357 RVA: 0x002348BC File Offset: 0x00232ABC
 	public void GenerateTerrain(IChunkProvider _chunkProvider)
 	{
 		World world = GameManager.Instance.World;
@@ -117,7 +117,7 @@ public class TerrainMapGenerator
 		GCUtils.UnloadAndCollectStart();
 	}
 
-	// Token: 0x06005B1E RID: 23326 RVA: 0x00233B9C File Offset: 0x00231D9C
+	// Token: 0x06005B3E RID: 23358 RVA: 0x00234E88 File Offset: 0x00233088
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 calcNormal(int x, int z, int _xAdd1, int _zAdd1, int _xAdd2, int _zAdd2)
 	{
@@ -130,51 +130,51 @@ public class TerrainMapGenerator
 		return Vector3.Cross(vector, vector2).normalized;
 	}
 
-	// Token: 0x040046E5 RID: 18149
+	// Token: 0x040046F6 RID: 18166
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int xs;
 
-	// Token: 0x040046E6 RID: 18150
+	// Token: 0x040046F7 RID: 18167
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int zs;
 
-	// Token: 0x040046E7 RID: 18151
+	// Token: 0x040046F8 RID: 18168
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int w = 1024;
 
-	// Token: 0x040046E8 RID: 18152
+	// Token: 0x040046F9 RID: 18169
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int h = 1024;
 
-	// Token: 0x040046E9 RID: 18153
+	// Token: 0x040046FA RID: 18170
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color[] colArray = new Color[1048576];
 
-	// Token: 0x040046EA RID: 18154
+	// Token: 0x040046FB RID: 18171
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color[] normalArray = new Color[1048576];
 
-	// Token: 0x040046EB RID: 18155
+	// Token: 0x040046FC RID: 18172
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int[] heights = new int[1050625];
 
-	// Token: 0x040046EC RID: 18156
+	// Token: 0x040046FD RID: 18173
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float[] densitySub = new float[1050625];
 
-	// Token: 0x040046ED RID: 18157
+	// Token: 0x040046FE RID: 18174
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float[] biomeIntens = new float[1050625];
 
-	// Token: 0x040046EE RID: 18158
+	// Token: 0x040046FF RID: 18175
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockValue[] blockValues = new BlockValue[1050625];
 
-	// Token: 0x040046EF RID: 18159
+	// Token: 0x04004700 RID: 18176
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BiomeDefinition[] biomeDefs = new BiomeDefinition[1050625];
 
-	// Token: 0x040046F0 RID: 18160
+	// Token: 0x04004701 RID: 18177
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int[] subbiome = new int[1050625];
 }

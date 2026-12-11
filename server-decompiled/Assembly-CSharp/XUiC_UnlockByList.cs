@@ -2,13 +2,13 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x020010D0 RID: 4304
+// Token: 0x020010D2 RID: 4306
 [Preserve]
 public class XUiC_UnlockByList : XUiController
 {
-	// Token: 0x17001023 RID: 4131
-	// (get) Token: 0x060088D9 RID: 35033 RVA: 0x003465C4 File Offset: 0x003447C4
-	// (set) Token: 0x060088DA RID: 35034 RVA: 0x003465CC File Offset: 0x003447CC
+	// Token: 0x17001026 RID: 4134
+	// (get) Token: 0x060088FF RID: 35071 RVA: 0x00347F04 File Offset: 0x00346104
+	// (set) Token: 0x06008900 RID: 35072 RVA: 0x00347F0C File Offset: 0x0034610C
 	public Recipe Recipe
 	{
 		get
@@ -22,7 +22,7 @@ public class XUiC_UnlockByList : XUiController
 		}
 	}
 
-	// Token: 0x060088DB RID: 35035 RVA: 0x003465DC File Offset: 0x003447DC
+	// Token: 0x06008901 RID: 35073 RVA: 0x00347F1C File Offset: 0x0034611C
 	public override void Init()
 	{
 		base.Init();
@@ -37,7 +37,7 @@ public class XUiC_UnlockByList : XUiController
 		}
 	}
 
-	// Token: 0x060088DC RID: 35036 RVA: 0x0034661C File Offset: 0x0034481C
+	// Token: 0x06008902 RID: 35074 RVA: 0x00347F5C File Offset: 0x0034615C
 	public override void Update(float _dt)
 	{
 		if (this.IsDirty)
@@ -96,11 +96,11 @@ public class XUiC_UnlockByList : XUiController
 		base.Update(_dt);
 	}
 
-	// Token: 0x040065FD RID: 26109
+	// Token: 0x04006612 RID: 26130
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Recipe recipe;
 
-	// Token: 0x040065FE RID: 26110
+	// Token: 0x04006613 RID: 26131
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<XUiController> unlockByEntries = new List<XUiController>();
 }

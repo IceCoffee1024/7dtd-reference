@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using Twitch;
 using UnityEngine.Scripting;
 
-// Token: 0x020010CB RID: 4299
+// Token: 0x020010CD RID: 4301
 [Preserve]
 public class XUiC_TwitchVoteInfoEntryList : XUiController
 {
-	// Token: 0x1700101C RID: 4124
-	// (get) Token: 0x06008894 RID: 34964 RVA: 0x00344351 File Offset: 0x00342551
-	// (set) Token: 0x06008895 RID: 34965 RVA: 0x00344359 File Offset: 0x00342559
+	// Token: 0x1700101F RID: 4127
+	// (get) Token: 0x060088BA RID: 35002 RVA: 0x00345C91 File Offset: 0x00343E91
+	// (set) Token: 0x060088BB RID: 35003 RVA: 0x00345C99 File Offset: 0x00343E99
 	public int Page
 	{
 		get
@@ -32,9 +32,9 @@ public class XUiC_TwitchVoteInfoEntryList : XUiController
 		}
 	}
 
-	// Token: 0x1700101D RID: 4125
-	// (get) Token: 0x06008896 RID: 34966 RVA: 0x00344388 File Offset: 0x00342588
-	// (set) Token: 0x06008897 RID: 34967 RVA: 0x00344390 File Offset: 0x00342590
+	// Token: 0x17001020 RID: 4128
+	// (get) Token: 0x060088BC RID: 35004 RVA: 0x00345CC8 File Offset: 0x00343EC8
+	// (set) Token: 0x060088BD RID: 35005 RVA: 0x00345CD0 File Offset: 0x00343ED0
 	public XUiC_TwitchVoteInfoEntry SelectedEntry
 	{
 		get
@@ -55,7 +55,7 @@ public class XUiC_TwitchVoteInfoEntryList : XUiController
 		}
 	}
 
-	// Token: 0x06008898 RID: 34968 RVA: 0x003443C4 File Offset: 0x003425C4
+	// Token: 0x060088BE RID: 35006 RVA: 0x00345D04 File Offset: 0x00343F04
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetFirstEntry()
 	{
@@ -72,7 +72,7 @@ public class XUiC_TwitchVoteInfoEntryList : XUiController
 		((XUiC_TwitchInfoWindowGroup)base.WindowGroup.Controller).SetEntry(this.selectedEntry);
 	}
 
-	// Token: 0x06008899 RID: 34969 RVA: 0x0034444C File Offset: 0x0034264C
+	// Token: 0x060088BF RID: 35007 RVA: 0x00345D8C File Offset: 0x00343F8C
 	public override void Init()
 	{
 		base.Init();
@@ -103,7 +103,7 @@ public class XUiC_TwitchVoteInfoEntryList : XUiController
 		}
 	}
 
-	// Token: 0x0600889A RID: 34970 RVA: 0x0034452C File Offset: 0x0034272C
+	// Token: 0x060088C0 RID: 35008 RVA: 0x00345E6C File Offset: 0x0034406C
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -150,7 +150,7 @@ public class XUiC_TwitchVoteInfoEntryList : XUiController
 		}
 	}
 
-	// Token: 0x0600889B RID: 34971 RVA: 0x0034466C File Offset: 0x0034286C
+	// Token: 0x060088C1 RID: 35009 RVA: 0x00345FAC File Offset: 0x003441AC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnPressEntry(XUiController _sender, int _mouseButton)
 	{
@@ -162,7 +162,7 @@ public class XUiC_TwitchVoteInfoEntryList : XUiController
 		}
 	}
 
-	// Token: 0x0600889C RID: 34972 RVA: 0x003446A0 File Offset: 0x003428A0
+	// Token: 0x060088C2 RID: 35010 RVA: 0x00345FE0 File Offset: 0x003441E0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnScrollEntry(XUiController _sender, float _delta)
 	{
@@ -188,7 +188,7 @@ public class XUiC_TwitchVoteInfoEntryList : XUiController
 		}
 	}
 
-	// Token: 0x0600889D RID: 34973 RVA: 0x003446CD File Offset: 0x003428CD
+	// Token: 0x060088C3 RID: 35011 RVA: 0x0034600D File Offset: 0x0034420D
 	public void SetTwitchVoteList(List<TwitchVote> newVoteEntryList)
 	{
 		this.Page = 0;
@@ -197,7 +197,7 @@ public class XUiC_TwitchVoteInfoEntryList : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x0600889E RID: 34974 RVA: 0x003446EB File Offset: 0x003428EB
+	// Token: 0x060088C4 RID: 35012 RVA: 0x0034602B File Offset: 0x0034422B
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -205,40 +205,40 @@ public class XUiC_TwitchVoteInfoEntryList : XUiController
 		this.player = this.xui.playerUI.entityPlayer;
 	}
 
-	// Token: 0x0600889F RID: 34975 RVA: 0x00344710 File Offset: 0x00342910
+	// Token: 0x060088C5 RID: 35013 RVA: 0x00346050 File Offset: 0x00344250
 	public override void OnClose()
 	{
 		base.OnClose();
 		this.SelectedEntry = null;
 	}
 
-	// Token: 0x040065C9 RID: 26057
+	// Token: 0x040065DE RID: 26078
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityPlayerLocal player;
 
-	// Token: 0x040065CA RID: 26058
+	// Token: 0x040065DF RID: 26079
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<XUiC_TwitchVoteInfoEntry> entryList = new List<XUiC_TwitchVoteInfoEntry>();
 
-	// Token: 0x040065CB RID: 26059
+	// Token: 0x040065E0 RID: 26080
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int page;
 
-	// Token: 0x040065CC RID: 26060
+	// Token: 0x040065E1 RID: 26081
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TwitchVoteInfoEntry selectedEntry;
 
-	// Token: 0x040065CD RID: 26061
+	// Token: 0x040065E2 RID: 26082
 	public bool setFirstEntry = true;
 
-	// Token: 0x040065CE RID: 26062
+	// Token: 0x040065E3 RID: 26083
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<TwitchVote> voteList = new List<TwitchVote>();
 
-	// Token: 0x040065CF RID: 26063
+	// Token: 0x040065E4 RID: 26084
 	public XUiC_TwitchEntryListWindow TwitchEntryListWindow;
 
-	// Token: 0x040065D0 RID: 26064
+	// Token: 0x040065E5 RID: 26085
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_Paging pager;
 }

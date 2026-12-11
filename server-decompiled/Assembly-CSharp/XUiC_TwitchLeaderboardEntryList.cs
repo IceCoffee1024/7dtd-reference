@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using Twitch;
 using UnityEngine.Scripting;
 
-// Token: 0x020010C7 RID: 4295
+// Token: 0x020010C9 RID: 4297
 [Preserve]
 public class XUiC_TwitchLeaderboardEntryList : XUiController
 {
-	// Token: 0x17001015 RID: 4117
-	// (get) Token: 0x0600886C RID: 34924 RVA: 0x0034361D File Offset: 0x0034181D
-	// (set) Token: 0x0600886D RID: 34925 RVA: 0x00343625 File Offset: 0x00341825
+	// Token: 0x17001018 RID: 4120
+	// (get) Token: 0x06008892 RID: 34962 RVA: 0x00344F5D File Offset: 0x0034315D
+	// (set) Token: 0x06008893 RID: 34963 RVA: 0x00344F65 File Offset: 0x00343165
 	public int Page
 	{
 		get
@@ -32,9 +32,9 @@ public class XUiC_TwitchLeaderboardEntryList : XUiController
 		}
 	}
 
-	// Token: 0x17001016 RID: 4118
-	// (get) Token: 0x0600886E RID: 34926 RVA: 0x00343654 File Offset: 0x00341854
-	// (set) Token: 0x0600886F RID: 34927 RVA: 0x0034365C File Offset: 0x0034185C
+	// Token: 0x17001019 RID: 4121
+	// (get) Token: 0x06008894 RID: 34964 RVA: 0x00344F94 File Offset: 0x00343194
+	// (set) Token: 0x06008895 RID: 34965 RVA: 0x00344F9C File Offset: 0x0034319C
 	public XUiC_TwitchLeaderboardEntry SelectedEntry
 	{
 		get
@@ -55,7 +55,7 @@ public class XUiC_TwitchLeaderboardEntryList : XUiController
 		}
 	}
 
-	// Token: 0x06008870 RID: 34928 RVA: 0x00343690 File Offset: 0x00341890
+	// Token: 0x06008896 RID: 34966 RVA: 0x00344FD0 File Offset: 0x003431D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetFirstEntry()
 	{
@@ -72,7 +72,7 @@ public class XUiC_TwitchLeaderboardEntryList : XUiController
 		((XUiC_TwitchInfoWindowGroup)base.WindowGroup.Controller).ClearEntries();
 	}
 
-	// Token: 0x06008871 RID: 34929 RVA: 0x00343714 File Offset: 0x00341914
+	// Token: 0x06008897 RID: 34967 RVA: 0x00345054 File Offset: 0x00343254
 	public override void Init()
 	{
 		base.Init();
@@ -103,7 +103,7 @@ public class XUiC_TwitchLeaderboardEntryList : XUiController
 		}
 	}
 
-	// Token: 0x06008872 RID: 34930 RVA: 0x003437F4 File Offset: 0x003419F4
+	// Token: 0x06008898 RID: 34968 RVA: 0x00345134 File Offset: 0x00343334
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -142,7 +142,7 @@ public class XUiC_TwitchLeaderboardEntryList : XUiController
 		}
 	}
 
-	// Token: 0x06008873 RID: 34931 RVA: 0x003438F4 File Offset: 0x00341AF4
+	// Token: 0x06008899 RID: 34969 RVA: 0x00345234 File Offset: 0x00343434
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnPressEntry(XUiController _sender, int _mouseButton)
 	{
@@ -153,7 +153,7 @@ public class XUiC_TwitchLeaderboardEntryList : XUiController
 		}
 	}
 
-	// Token: 0x06008874 RID: 34932 RVA: 0x00343912 File Offset: 0x00341B12
+	// Token: 0x0600889A RID: 34970 RVA: 0x00345252 File Offset: 0x00343452
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnScrollEntry(XUiController _sender, float _delta)
 	{
@@ -179,7 +179,7 @@ public class XUiC_TwitchLeaderboardEntryList : XUiController
 		}
 	}
 
-	// Token: 0x06008875 RID: 34933 RVA: 0x0034393F File Offset: 0x00341B3F
+	// Token: 0x0600889B RID: 34971 RVA: 0x0034527F File Offset: 0x0034347F
 	public void SetTwitchLeaderboardList(List<TwitchLeaderboardEntry> newLeaderboardList)
 	{
 		this.Page = 0;
@@ -188,44 +188,44 @@ public class XUiC_TwitchLeaderboardEntryList : XUiController
 		((XUiC_TwitchInfoWindowGroup)base.WindowGroup.Controller).ClearEntries();
 	}
 
-	// Token: 0x06008876 RID: 34934 RVA: 0x0034396B File Offset: 0x00341B6B
+	// Token: 0x0600889C RID: 34972 RVA: 0x003452AB File Offset: 0x003434AB
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.player = this.xui.playerUI.entityPlayer;
 	}
 
-	// Token: 0x06008877 RID: 34935 RVA: 0x00343989 File Offset: 0x00341B89
+	// Token: 0x0600889D RID: 34973 RVA: 0x003452C9 File Offset: 0x003434C9
 	public override void OnClose()
 	{
 		base.OnClose();
 		this.SelectedEntry = null;
 	}
 
-	// Token: 0x040065A9 RID: 26025
+	// Token: 0x040065BE RID: 26046
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityPlayerLocal player;
 
-	// Token: 0x040065AA RID: 26026
+	// Token: 0x040065BF RID: 26047
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<XUiC_TwitchLeaderboardEntry> entryList = new List<XUiC_TwitchLeaderboardEntry>();
 
-	// Token: 0x040065AB RID: 26027
+	// Token: 0x040065C0 RID: 26048
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int page;
 
-	// Token: 0x040065AC RID: 26028
+	// Token: 0x040065C1 RID: 26049
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TwitchLeaderboardEntry selectedEntry;
 
-	// Token: 0x040065AD RID: 26029
+	// Token: 0x040065C2 RID: 26050
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<TwitchLeaderboardEntry> leaderboardList = new List<TwitchLeaderboardEntry>();
 
-	// Token: 0x040065AE RID: 26030
+	// Token: 0x040065C3 RID: 26051
 	public XUiC_TwitchEntryListWindow TwitchEntryListWindow;
 
-	// Token: 0x040065AF RID: 26031
+	// Token: 0x040065C4 RID: 26052
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_Paging pager;
 }

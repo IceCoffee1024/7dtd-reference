@@ -4,19 +4,19 @@ using System.Runtime.CompilerServices;
 using SandboxOptions;
 using UnityEngine.Scripting;
 
-// Token: 0x02000222 RID: 546
+// Token: 0x02000221 RID: 545
 [Preserve]
 public class ConsoleCmdGetSandboxOptions : ConsoleCmdAbstract
 {
-	// Token: 0x06001072 RID: 4210 RVA: 0x00067D18 File Offset: 0x00065F18
+	// Token: 0x0600107C RID: 4220 RVA: 0x00067CF4 File Offset: 0x00065EF4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "getsandboxoptions", "gso" };
 	}
 
-	// Token: 0x1700018A RID: 394
-	// (get) Token: 0x06001073 RID: 4211 RVA: 0x00061906 File Offset: 0x0005FB06
+	// Token: 0x17000189 RID: 393
+	// (get) Token: 0x0600107D RID: 4221 RVA: 0x000618E2 File Offset: 0x0005FAE2
 	public override int DefaultPermissionLevel
 	{
 		get
@@ -25,28 +25,28 @@ public class ConsoleCmdGetSandboxOptions : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001074 RID: 4212 RVA: 0x00067D30 File Offset: 0x00065F30
+	// Token: 0x0600107E RID: 4222 RVA: 0x00067D0C File Offset: 0x00065F0C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Gets the current game's Sandbox Options";
 	}
 
-	// Token: 0x06001075 RID: 4213 RVA: 0x00067D37 File Offset: 0x00065F37
+	// Token: 0x0600107F RID: 4223 RVA: 0x00067D13 File Offset: 0x00065F13
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return ("\r\n\t\t\t|Usage:\r\n\t\t\t|  " + this.PrimaryCommand + " [show all]\r\n\t\t\t|Shows the currently loaded game's Sandbox Options.\r\n\t\t\t|By default only shows those that have non-default values, but can show all options by specifying the optional argument with \"true\".\r\n\t\t\t").Unindent(true);
 	}
 
-	// Token: 0x06001076 RID: 4214 RVA: 0x00067D54 File Offset: 0x00065F54
+	// Token: 0x06001080 RID: 4224 RVA: 0x00067D30 File Offset: 0x00065F30
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		bool flag = _params.Count > 0 && StringParsers.ParseBool(_params[0], 0, -1, true);
 		ConsoleCmdGetSandboxOptions.LogOptions(GameStats.GetString(EnumGameStats.SandboxCode), flag, ConsoleCmdGetSandboxOptions.ELogType.RemoteConsole);
 	}
 
-	// Token: 0x06001077 RID: 4215 RVA: 0x00067D8C File Offset: 0x00065F8C
+	// Token: 0x06001081 RID: 4225 RVA: 0x00067D68 File Offset: 0x00065F68
 	public static void LogOptions(string _code, bool _showAll, ConsoleCmdGetSandboxOptions.ELogType _logTarget)
 	{
 		Action<string> action;
@@ -112,7 +112,7 @@ public class ConsoleCmdGetSandboxOptions : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001079 RID: 4217 RVA: 0x00067F90 File Offset: 0x00066190
+	// Token: 0x06001083 RID: 4227 RVA: 0x00067F6C File Offset: 0x0006616C
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static void <LogOptions>g__PrintLog|7_0(string _line)
@@ -120,7 +120,7 @@ public class ConsoleCmdGetSandboxOptions : ConsoleCmdAbstract
 		Log.WriteLine(_line);
 	}
 
-	// Token: 0x0600107A RID: 4218 RVA: 0x00067F98 File Offset: 0x00066198
+	// Token: 0x06001084 RID: 4228 RVA: 0x00067F74 File Offset: 0x00066174
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static void <LogOptions>g__PrintConsole|7_1(string _line)
@@ -128,7 +128,7 @@ public class ConsoleCmdGetSandboxOptions : ConsoleCmdAbstract
 		Log.Out(_line);
 	}
 
-	// Token: 0x0600107B RID: 4219 RVA: 0x00067FA0 File Offset: 0x000661A0
+	// Token: 0x06001085 RID: 4229 RVA: 0x00067F7C File Offset: 0x0006617C
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static void <LogOptions>g__PrintRemoteConsole|7_2(string _line)
@@ -136,14 +136,14 @@ public class ConsoleCmdGetSandboxOptions : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output(_line);
 	}
 
-	// Token: 0x02000223 RID: 547
+	// Token: 0x02000222 RID: 546
 	public enum ELogType
 	{
-		// Token: 0x04000CB2 RID: 3250
+		// Token: 0x04000CB7 RID: 3255
 		LogOnly,
-		// Token: 0x04000CB3 RID: 3251
+		// Token: 0x04000CB8 RID: 3256
 		Console,
-		// Token: 0x04000CB4 RID: 3252
+		// Token: 0x04000CB9 RID: 3257
 		RemoteConsole
 	}
 }

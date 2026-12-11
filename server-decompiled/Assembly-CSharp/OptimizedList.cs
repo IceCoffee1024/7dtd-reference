@@ -1,18 +1,18 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x0200149C RID: 5276
+// Token: 0x020014A1 RID: 5281
 [Serializable]
 public class OptimizedList<T>
 {
-	// Token: 0x0600A4F4 RID: 42228 RVA: 0x003D93C4 File Offset: 0x003D75C4
+	// Token: 0x0600A52D RID: 42285 RVA: 0x003DBA50 File Offset: 0x003D9C50
 	public OptimizedList()
 		: this(10)
 	{
 		this.IsValueType = typeof(T).IsValueType;
 	}
 
-	// Token: 0x0600A4F5 RID: 42229 RVA: 0x003D93E3 File Offset: 0x003D75E3
+	// Token: 0x0600A52E RID: 42286 RVA: 0x003DBA6F File Offset: 0x003D9C6F
 	public OptimizedList(int Capacity)
 	{
 		this.Count = 0;
@@ -22,7 +22,7 @@ public class OptimizedList<T>
 		this.IsValueType = typeof(T).IsValueType;
 	}
 
-	// Token: 0x0600A4F6 RID: 42230 RVA: 0x003D9424 File Offset: 0x003D7624
+	// Token: 0x0600A52F RID: 42287 RVA: 0x003DBAB0 File Offset: 0x003D9CB0
 	public OptimizedList(OptimizedList<T> L)
 	{
 		if (L.Count == 0)
@@ -40,7 +40,7 @@ public class OptimizedList<T>
 		this.AddRange(L);
 	}
 
-	// Token: 0x0600A4F7 RID: 42231 RVA: 0x003D94A4 File Offset: 0x003D76A4
+	// Token: 0x0600A530 RID: 42288 RVA: 0x003DBB30 File Offset: 0x003D9D30
 	public OptimizedList(T[] L)
 	{
 		if (L.Length == 0)
@@ -58,7 +58,7 @@ public class OptimizedList<T>
 		this.AddRange(L);
 	}
 
-	// Token: 0x0600A4F8 RID: 42232 RVA: 0x003D9517 File Offset: 0x003D7717
+	// Token: 0x0600A531 RID: 42289 RVA: 0x003DBBA3 File Offset: 0x003D9DA3
 	public OptimizedList(int Capacity, int DoubleSize)
 	{
 		this.Count = 0;
@@ -68,7 +68,7 @@ public class OptimizedList<T>
 		this.IsValueType = typeof(T).IsValueType;
 	}
 
-	// Token: 0x0600A4F9 RID: 42233 RVA: 0x003D9558 File Offset: 0x003D7758
+	// Token: 0x0600A532 RID: 42290 RVA: 0x003DBBE4 File Offset: 0x003D9DE4
 	public T Last()
 	{
 		if (this.Count > 0)
@@ -78,7 +78,7 @@ public class OptimizedList<T>
 		return default(T);
 	}
 
-	// Token: 0x0600A4FA RID: 42234 RVA: 0x003D958C File Offset: 0x003D778C
+	// Token: 0x0600A533 RID: 42291 RVA: 0x003DBC18 File Offset: 0x003D9E18
 	public void Add(T value)
 	{
 		if (this.length == this.Count)
@@ -94,7 +94,7 @@ public class OptimizedList<T>
 		array2[count] = value;
 	}
 
-	// Token: 0x0600A4FB RID: 42235 RVA: 0x003D9610 File Offset: 0x003D7810
+	// Token: 0x0600A534 RID: 42292 RVA: 0x003DBC9C File Offset: 0x003D9E9C
 	public void Add(ref T value)
 	{
 		if (this.length == this.Count)
@@ -110,7 +110,7 @@ public class OptimizedList<T>
 		array2[count] = value;
 	}
 
-	// Token: 0x0600A4FC RID: 42236 RVA: 0x003D969C File Offset: 0x003D789C
+	// Token: 0x0600A535 RID: 42293 RVA: 0x003DBD28 File Offset: 0x003D9F28
 	public void AddSafe(T value)
 	{
 		T[] array = this.array;
@@ -119,7 +119,7 @@ public class OptimizedList<T>
 		array[count] = value;
 	}
 
-	// Token: 0x0600A4FD RID: 42237 RVA: 0x003D96C8 File Offset: 0x003D78C8
+	// Token: 0x0600A536 RID: 42294 RVA: 0x003DBD54 File Offset: 0x003D9F54
 	public void AddSafe(T valueA, T valueB, T valueC, T valueD)
 	{
 		if (this.length - (this.Count + 4) <= 0)
@@ -147,7 +147,7 @@ public class OptimizedList<T>
 		array5[num] = valueD;
 	}
 
-	// Token: 0x0600A4FE RID: 42238 RVA: 0x003D97AC File Offset: 0x003D79AC
+	// Token: 0x0600A537 RID: 42295 RVA: 0x003DBE38 File Offset: 0x003DA038
 	public void AddRange(T[] values)
 	{
 		int num = values.Length;
@@ -162,7 +162,7 @@ public class OptimizedList<T>
 		this.Count += num;
 	}
 
-	// Token: 0x0600A4FF RID: 42239 RVA: 0x003D982C File Offset: 0x003D7A2C
+	// Token: 0x0600A538 RID: 42296 RVA: 0x003DBEB8 File Offset: 0x003DA0B8
 	public void AddRange(OptimizedList<T> values)
 	{
 		if (values == null || values.Count == 0)
@@ -181,7 +181,7 @@ public class OptimizedList<T>
 		this.Count += num;
 	}
 
-	// Token: 0x0600A500 RID: 42240 RVA: 0x003D98BC File Offset: 0x003D7ABC
+	// Token: 0x0600A539 RID: 42297 RVA: 0x003DBF48 File Offset: 0x003DA148
 	public bool Remove(T obj)
 	{
 		int num = Array.IndexOf<T>(this.array, obj, 0, this.Count);
@@ -198,7 +198,7 @@ public class OptimizedList<T>
 		return false;
 	}
 
-	// Token: 0x0600A501 RID: 42241 RVA: 0x003D9934 File Offset: 0x003D7B34
+	// Token: 0x0600A53A RID: 42298 RVA: 0x003DBFC0 File Offset: 0x003DA1C0
 	public void RemoveAt(int index)
 	{
 		if (index >= this.Count)
@@ -213,13 +213,13 @@ public class OptimizedList<T>
 		this.array[this.Count] = default(T);
 	}
 
-	// Token: 0x0600A502 RID: 42242 RVA: 0x003D9999 File Offset: 0x003D7B99
+	// Token: 0x0600A53B RID: 42299 RVA: 0x003DC025 File Offset: 0x003DA225
 	public bool Contains(T obj)
 	{
 		return Array.IndexOf<T>(this.array, obj, 0, this.Count) >= 0;
 	}
 
-	// Token: 0x0600A503 RID: 42243 RVA: 0x003D99B4 File Offset: 0x003D7BB4
+	// Token: 0x0600A53C RID: 42300 RVA: 0x003DC040 File Offset: 0x003DA240
 	public void Set(T[] values)
 	{
 		this.array = values;
@@ -227,7 +227,7 @@ public class OptimizedList<T>
 		this.Count = this.length;
 	}
 
-	// Token: 0x0600A504 RID: 42244 RVA: 0x003D99D2 File Offset: 0x003D7BD2
+	// Token: 0x0600A53D RID: 42301 RVA: 0x003DC05E File Offset: 0x003DA25E
 	public void Clear()
 	{
 		if (this.Count > 0)
@@ -237,7 +237,7 @@ public class OptimizedList<T>
 		this.Count = 0;
 	}
 
-	// Token: 0x0600A505 RID: 42245 RVA: 0x003D99F8 File Offset: 0x003D7BF8
+	// Token: 0x0600A53E RID: 42302 RVA: 0x003DC084 File Offset: 0x003DA284
 	public T[] ToArray()
 	{
 		if (this.Count == 0)
@@ -249,7 +249,7 @@ public class OptimizedList<T>
 		return array;
 	}
 
-	// Token: 0x0600A506 RID: 42246 RVA: 0x003D9A30 File Offset: 0x003D7C30
+	// Token: 0x0600A53F RID: 42303 RVA: 0x003DC0BC File Offset: 0x003DA2BC
 	public void CheckArray(int Size)
 	{
 		if (this.length - (this.Count + Size) <= 0)
@@ -261,13 +261,13 @@ public class OptimizedList<T>
 		}
 	}
 
-	// Token: 0x0600A507 RID: 42247 RVA: 0x003D9A9F File Offset: 0x003D7C9F
+	// Token: 0x0600A540 RID: 42304 RVA: 0x003DC12B File Offset: 0x003DA32B
 	public void Sort(IComparer<T> comparer)
 	{
 		this.Sort(0, this.Count, comparer);
 	}
 
-	// Token: 0x0600A508 RID: 42248 RVA: 0x003D9AAF File Offset: 0x003D7CAF
+	// Token: 0x0600A541 RID: 42305 RVA: 0x003DC13B File Offset: 0x003DA33B
 	public void Sort(int index, int count, IComparer<T> comparer)
 	{
 		if (this.length - index < count)
@@ -277,8 +277,8 @@ public class OptimizedList<T>
 		Array.Sort<T>(this.array, index, count, comparer);
 	}
 
-	// Token: 0x1700139F RID: 5023
-	// (get) Token: 0x0600A509 RID: 42249 RVA: 0x003D9ACB File Offset: 0x003D7CCB
+	// Token: 0x170013A5 RID: 5029
+	// (get) Token: 0x0600A542 RID: 42306 RVA: 0x003DC157 File Offset: 0x003DA357
 	public int Length
 	{
 		get
@@ -287,18 +287,18 @@ public class OptimizedList<T>
 		}
 	}
 
-	// Token: 0x04007B69 RID: 31593
+	// Token: 0x04007B8D RID: 31629
 	public T[] array;
 
-	// Token: 0x04007B6A RID: 31594
+	// Token: 0x04007B8E RID: 31630
 	public int Count;
 
-	// Token: 0x04007B6B RID: 31595
+	// Token: 0x04007B8F RID: 31631
 	public int length;
 
-	// Token: 0x04007B6C RID: 31596
+	// Token: 0x04007B90 RID: 31632
 	public int DoubleSize;
 
-	// Token: 0x04007B6D RID: 31597
+	// Token: 0x04007B91 RID: 31633
 	public bool IsValueType;
 }

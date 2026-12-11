@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001647 RID: 5703
+// Token: 0x0200164C RID: 5708
 public class vp_WeaponShooter : vp_Shooter
 {
-	// Token: 0x1700151F RID: 5407
-	// (get) Token: 0x0600B2AF RID: 45743 RVA: 0x0042B3F8 File Offset: 0x004295F8
+	// Token: 0x17001525 RID: 5413
+	// (get) Token: 0x0600B2E8 RID: 45800 RVA: 0x0042DBD8 File Offset: 0x0042BDD8
 	public vp_PlayerEventHandler Player
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -19,8 +19,8 @@ public class vp_WeaponShooter : vp_Shooter
 		}
 	}
 
-	// Token: 0x17001520 RID: 5408
-	// (get) Token: 0x0600B2B0 RID: 45744 RVA: 0x0042B42D File Offset: 0x0042962D
+	// Token: 0x17001526 RID: 5414
+	// (get) Token: 0x0600B2E9 RID: 45801 RVA: 0x0042DC0D File Offset: 0x0042BE0D
 	public vp_Weapon Weapon
 	{
 		get
@@ -33,7 +33,7 @@ public class vp_WeaponShooter : vp_Shooter
 		}
 	}
 
-	// Token: 0x0600B2B1 RID: 45745 RVA: 0x0042B454 File Offset: 0x00429654
+	// Token: 0x0600B2EA RID: 45802 RVA: 0x0042DC34 File Offset: 0x0042BE34
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Awake()
 	{
@@ -66,14 +66,14 @@ public class vp_WeaponShooter : vp_Shooter
 		this.ProjectileSpawnDelay = Mathf.Min(this.ProjectileSpawnDelay, this.ProjectileFiringRate - 0.1f);
 	}
 
-	// Token: 0x0600B2B2 RID: 45746 RVA: 0x0042B522 File Offset: 0x00429722
+	// Token: 0x0600B2EB RID: 45803 RVA: 0x0042DD02 File Offset: 0x0042BF02
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Start()
 	{
 		base.Start();
 	}
 
-	// Token: 0x0600B2B3 RID: 45747 RVA: 0x0042B52C File Offset: 0x0042972C
+	// Token: 0x0600B2EC RID: 45804 RVA: 0x0042DD0C File Offset: 0x0042BF0C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void LateUpdate()
 	{
@@ -93,7 +93,7 @@ public class vp_WeaponShooter : vp_Shooter
 		base.LateUpdate();
 	}
 
-	// Token: 0x0600B2B4 RID: 45748 RVA: 0x0042B5A0 File Offset: 0x004297A0
+	// Token: 0x0600B2ED RID: 45805 RVA: 0x0042DD80 File Offset: 0x0042BF80
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Fire()
 	{
@@ -117,7 +117,7 @@ public class vp_WeaponShooter : vp_Shooter
 		base.Fire();
 	}
 
-	// Token: 0x0600B2B5 RID: 45749 RVA: 0x0042B634 File Offset: 0x00429834
+	// Token: 0x0600B2EE RID: 45806 RVA: 0x0042DE14 File Offset: 0x0042C014
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void ShowMuzzleFlash()
 	{
@@ -142,7 +142,7 @@ public class vp_WeaponShooter : vp_Shooter
 		base.ShowMuzzleFlash();
 	}
 
-	// Token: 0x0600B2B6 RID: 45750 RVA: 0x0042B73C File Offset: 0x0042993C
+	// Token: 0x0600B2EF RID: 45807 RVA: 0x0042DF1C File Offset: 0x0042C11C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void ApplyRecoil()
 	{
@@ -154,7 +154,7 @@ public class vp_WeaponShooter : vp_Shooter
 		this.Weapon.AddForce2(this.MotionPositionRecoil, Vector3.Scale(this.MotionRotationRecoil, Vector3.one + Vector3.back) + ((global::UnityEngine.Random.value < 0.5f) ? Vector3.forward : Vector3.back) * global::UnityEngine.Random.Range(this.MotionRotationRecoil.z * this.MotionRotationRecoilDeadZone, this.MotionRotationRecoil.z));
 	}
 
-	// Token: 0x0600B2B7 RID: 45751 RVA: 0x0042B7E4 File Offset: 0x004299E4
+	// Token: 0x0600B2F0 RID: 45808 RVA: 0x0042DFC4 File Offset: 0x0042C1C4
 	public virtual void DryFire()
 	{
 		if (base.Audio != null)
@@ -167,13 +167,13 @@ public class vp_WeaponShooter : vp_Shooter
 		this.Weapon.AddForce2(this.MotionPositionRecoil * this.MotionDryFireRecoil, this.MotionRotationRecoil * this.MotionDryFireRecoil);
 	}
 
-	// Token: 0x0600B2B8 RID: 45752 RVA: 0x0042B863 File Offset: 0x00429A63
+	// Token: 0x0600B2F1 RID: 45809 RVA: 0x0042E043 File Offset: 0x0042C243
 	public void OnMessage_DryFire()
 	{
 		this.DryFire();
 	}
 
-	// Token: 0x0600B2B9 RID: 45753 RVA: 0x0042B86B File Offset: 0x00429A6B
+	// Token: 0x0600B2F2 RID: 45810 RVA: 0x0042E04B File Offset: 0x0042C24B
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnStop_Attack()
 	{
@@ -185,7 +185,7 @@ public class vp_WeaponShooter : vp_Shooter
 		this.DisableFiring(this.ProjectileTapFiringRate - (Time.time - this.m_LastFireTime));
 	}
 
-	// Token: 0x0600B2BA RID: 45754 RVA: 0x0042B89A File Offset: 0x00429A9A
+	// Token: 0x0600B2F3 RID: 45811 RVA: 0x0042E07A File Offset: 0x0042C27A
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual bool OnAttempt_Fire()
 	{
@@ -202,66 +202,66 @@ public class vp_WeaponShooter : vp_Shooter
 		return true;
 	}
 
-	// Token: 0x04008626 RID: 34342
+	// Token: 0x0400864A RID: 34378
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_Weapon m_Weapon;
 
-	// Token: 0x04008627 RID: 34343
+	// Token: 0x0400864B RID: 34379
 	public float ProjectileTapFiringRate = 0.1f;
 
-	// Token: 0x04008628 RID: 34344
+	// Token: 0x0400864C RID: 34380
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public float m_LastFireTime;
 
-	// Token: 0x04008629 RID: 34345
+	// Token: 0x0400864D RID: 34381
 	public Vector3 MotionPositionRecoil = new Vector3(0f, 0f, -0.035f);
 
-	// Token: 0x0400862A RID: 34346
+	// Token: 0x0400864E RID: 34382
 	public Vector3 MotionRotationRecoil = new Vector3(-10f, 0f, 0f);
 
-	// Token: 0x0400862B RID: 34347
+	// Token: 0x0400864F RID: 34383
 	public float MotionRotationRecoilDeadZone = 0.5f;
 
-	// Token: 0x0400862C RID: 34348
+	// Token: 0x04008650 RID: 34384
 	public float MotionDryFireRecoil = -0.1f;
 
-	// Token: 0x0400862D RID: 34349
+	// Token: 0x04008651 RID: 34385
 	public float MotionRecoilDelay;
 
-	// Token: 0x0400862E RID: 34350
+	// Token: 0x04008652 RID: 34386
 	public float MuzzleFlashFirstShotMaxDeviation = 180f;
 
-	// Token: 0x0400862F RID: 34351
+	// Token: 0x04008653 RID: 34387
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public bool m_WeaponWasInAttackStateLastFrame;
 
-	// Token: 0x04008630 RID: 34352
+	// Token: 0x04008654 RID: 34388
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public float m_MuzzleFlashWeaponAngle;
 
-	// Token: 0x04008631 RID: 34353
+	// Token: 0x04008655 RID: 34389
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public float m_MuzzleFlashFireAngle;
 
-	// Token: 0x04008632 RID: 34354
+	// Token: 0x04008656 RID: 34390
 	public AudioClip SoundDryFire;
 
-	// Token: 0x04008633 RID: 34355
+	// Token: 0x04008657 RID: 34391
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Quaternion m_MuzzlePointRotation = Quaternion.identity;
 
-	// Token: 0x04008634 RID: 34356
+	// Token: 0x04008658 RID: 34392
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public bool m_3rdPersonFiredThisFrame;
 
-	// Token: 0x04008635 RID: 34357
+	// Token: 0x04008659 RID: 34393
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_PlayerEventHandler m_Player;

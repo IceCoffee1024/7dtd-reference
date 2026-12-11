@@ -6,11 +6,11 @@ using Twitch;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Token: 0x0200121D RID: 4637
+// Token: 0x02001222 RID: 4642
 public class GameSparksManager : MonoBehaviour
 {
-	// Token: 0x170011D2 RID: 4562
-	// (get) Token: 0x060093C8 RID: 37832 RVA: 0x0037DD12 File Offset: 0x0037BF12
+	// Token: 0x170011D6 RID: 4566
+	// (get) Token: 0x060093FD RID: 37885 RVA: 0x0037FDCE File Offset: 0x0037DFCE
 	public int sessionUpdateIntervalSec
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -20,15 +20,15 @@ public class GameSparksManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060093C9 RID: 37833 RVA: 0x0037DD24 File Offset: 0x0037BF24
+	// Token: 0x060093FE RID: 37886 RVA: 0x0037FDE0 File Offset: 0x0037DFE0
 	public static GameSparksManager Instance()
 	{
 		GameSparksManager.instance != null;
 		return GameSparksManager.instance;
 	}
 
-	// Token: 0x170011D3 RID: 4563
-	// (get) Token: 0x060093CA RID: 37834 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x170011D7 RID: 4567
+	// (get) Token: 0x060093FF RID: 37887 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public bool DebugEnabled
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -38,8 +38,8 @@ public class GameSparksManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x170011D4 RID: 4564
-	// (get) Token: 0x060093CB RID: 37835 RVA: 0x000321FF File Offset: 0x000303FF
+	// Token: 0x170011D8 RID: 4568
+	// (get) Token: 0x06009400 RID: 37888 RVA: 0x00032197 File Offset: 0x00030397
 	public string DeviceId
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -49,14 +49,14 @@ public class GameSparksManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060093CC RID: 37836 RVA: 0x00148FD3 File Offset: 0x001471D3
+	// Token: 0x06009401 RID: 37889 RVA: 0x00149533 File Offset: 0x00147733
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Awake()
 	{
 		global::UnityEngine.Object.Destroy(base.gameObject);
 	}
 
-	// Token: 0x060093CD RID: 37837 RVA: 0x0037DD37 File Offset: 0x0037BF37
+	// Token: 0x06009402 RID: 37890 RVA: 0x0037FDF3 File Offset: 0x0037DFF3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator Start()
 	{
@@ -65,7 +65,7 @@ public class GameSparksManager : MonoBehaviour
 		yield break;
 	}
 
-	// Token: 0x060093CE RID: 37838 RVA: 0x0037DD48 File Offset: 0x0037BF48
+	// Token: 0x06009403 RID: 37891 RVA: 0x0037FE04 File Offset: 0x0037E004
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void AuthError(string _error)
 	{
@@ -87,26 +87,26 @@ public class GameSparksManager : MonoBehaviour
 		Log.Error("[GSM] AuthError" + _error);
 	}
 
-	// Token: 0x060093CF RID: 37839 RVA: 0x0037DDAD File Offset: 0x0037BFAD
+	// Token: 0x06009404 RID: 37892 RVA: 0x0037FE69 File Offset: 0x0037E069
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PlayerAuthenticated(PlayerDetails _playerDetails)
 	{
 		this.ProgramStarted();
 	}
 
-	// Token: 0x060093D0 RID: 37840 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06009405 RID: 37893 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DeviceAuth(GameSparksManager.OnPlayerAuthenticated _onPlayerAuthSuccess, GameSparksManager.OnError _onAuthError)
 	{
 	}
 
-	// Token: 0x060093D1 RID: 37841 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06009406 RID: 37894 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PrepareAndSendRequest(GSRequestData _data, string _eventKey)
 	{
 	}
 
-	// Token: 0x060093D2 RID: 37842 RVA: 0x0037DDB8 File Offset: 0x0037BFB8
+	// Token: 0x06009407 RID: 37895 RVA: 0x0037FE74 File Offset: 0x0037E074
 	public void ProgramStarted()
 	{
 		string text = "PROGRAM_START";
@@ -220,7 +220,7 @@ public class GameSparksManager : MonoBehaviour
 		this.PrepareAndSendRequest(gsrequestData, text);
 	}
 
-	// Token: 0x060093D3 RID: 37843 RVA: 0x0037E318 File Offset: 0x0037C518
+	// Token: 0x06009408 RID: 37896 RVA: 0x003803D4 File Offset: 0x0037E5D4
 	public void PrepareNewSession()
 	{
 		GameSparksCollector.GetSessionUpdateDataAndReset();
@@ -228,7 +228,7 @@ public class GameSparksManager : MonoBehaviour
 		PlatformManager.NativePlatform.Input.ResetInputStyleUsage();
 	}
 
-	// Token: 0x060093D4 RID: 37844 RVA: 0x0037E338 File Offset: 0x0037C538
+	// Token: 0x06009409 RID: 37897 RVA: 0x003803F4 File Offset: 0x0037E5F4
 	public void SessionStarted(string _world, string _gameMode, bool _isServer)
 	{
 		GameServerInfo gameServerInfo = (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer ? SingletonMonoBehaviour<ConnectionManager>.Instance.LocalServerInfo : SingletonMonoBehaviour<ConnectionManager>.Instance.LastGameServerInfo);
@@ -311,7 +311,7 @@ public class GameSparksManager : MonoBehaviour
 		this.nextDediSessionEndTransmitTime = Time.unscaledTime + 28800f;
 	}
 
-	// Token: 0x060093D5 RID: 37845 RVA: 0x0037E67C File Offset: 0x0037C87C
+	// Token: 0x0600940A RID: 37898 RVA: 0x00380738 File Offset: 0x0037E938
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator SessionUpdate()
 	{
@@ -341,7 +341,7 @@ public class GameSparksManager : MonoBehaviour
 		yield break;
 	}
 
-	// Token: 0x060093D6 RID: 37846 RVA: 0x0037E68C File Offset: 0x0037C88C
+	// Token: 0x0600940B RID: 37899 RVA: 0x00380748 File Offset: 0x0037E948
 	public void SessionEnded()
 	{
 		if (this.sessionUpdateCoroutine != null)
@@ -371,12 +371,12 @@ public class GameSparksManager : MonoBehaviour
 		this.PrepareAndSendRequest(sessionUpdateDataAndReset, text);
 	}
 
-	// Token: 0x04006E4D RID: 28237
+	// Token: 0x04006E6B RID: 28267
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const int dediSessionEndIntervalSec = 28800;
 
-	// Token: 0x04006E4E RID: 28238
+	// Token: 0x04006E6C RID: 28268
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static readonly List<GameInfoString> IgnoredGameInfoStrings = new List<GameInfoString>
@@ -389,7 +389,7 @@ public class GameSparksManager : MonoBehaviour
 		GameInfoString.ServerWebsiteURL
 	};
 
-	// Token: 0x04006E4F RID: 28239
+	// Token: 0x04006E6D RID: 28269
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static readonly List<GameInfoInt> IgnoredGameInfoInts = new List<GameInfoInt>
@@ -400,43 +400,43 @@ public class GameSparksManager : MonoBehaviour
 		GameInfoInt.CurrentServerTime
 	};
 
-	// Token: 0x04006E50 RID: 28240
+	// Token: 0x04006E6E RID: 28270
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static readonly List<GameInfoBool> IgnoredGameInfoBools = new List<GameInfoBool> { GameInfoBool.Architecture64 };
 
-	// Token: 0x04006E51 RID: 28241
+	// Token: 0x04006E6F RID: 28271
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool authenticated;
 
-	// Token: 0x04006E52 RID: 28242
+	// Token: 0x04006E70 RID: 28272
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static GameSparksManager instance;
 
-	// Token: 0x04006E53 RID: 28243
+	// Token: 0x04006E71 RID: 28273
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Coroutine sessionUpdateCoroutine;
 
-	// Token: 0x04006E54 RID: 28244
+	// Token: 0x04006E72 RID: 28274
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool endCoroutine;
 
-	// Token: 0x04006E55 RID: 28245
+	// Token: 0x04006E73 RID: 28275
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float nextDediSessionEndTransmitTime = -1f;
 
-	// Token: 0x0200121E RID: 4638
-	// (Invoke) Token: 0x060093DA RID: 37850
+	// Token: 0x02001223 RID: 4643
+	// (Invoke) Token: 0x0600940F RID: 37903
 	[PublicizedFrom(EAccessModifier.Private)]
 	public delegate void OnError(string _error);
 
-	// Token: 0x0200121F RID: 4639
-	// (Invoke) Token: 0x060093DE RID: 37854
+	// Token: 0x02001224 RID: 4644
+	// (Invoke) Token: 0x06009413 RID: 37907
 	[PublicizedFrom(EAccessModifier.Private)]
 	public delegate void OnPlayerAuthenticated(PlayerDetails _playerDetails);
 }

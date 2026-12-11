@@ -9,19 +9,19 @@ using UnityEngine;
 
 namespace Platform.EOS
 {
-	// Token: 0x02001D7A RID: 7546
+	// Token: 0x02001DA0 RID: 7584
 	public class User : UserBase
 	{
-		// Token: 0x17001C74 RID: 7284
-		// (get) Token: 0x0600DF55 RID: 57173 RVA: 0x004F8A82 File Offset: 0x004F6C82
-		// (set) Token: 0x0600DF54 RID: 57172 RVA: 0x004F8A79 File Offset: 0x004F6C79
+		// Token: 0x17001C97 RID: 7319
+		// (get) Token: 0x0600E035 RID: 57397 RVA: 0x004FD67A File Offset: 0x004FB87A
+		// (set) Token: 0x0600E034 RID: 57396 RVA: 0x004FD671 File Offset: 0x004FB871
 		public PlatformUserIdentifierAbs NativePlatformUserId
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x0600DF56 RID: 57174 RVA: 0x004F8A8C File Offset: 0x004F6C8C
+		// Token: 0x0600E036 RID: 57398 RVA: 0x004FD684 File Offset: 0x004FB884
 		public override void Init(IPlatform _owner)
 		{
 			base.Init(_owner);
@@ -49,7 +49,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DF57 RID: 57175 RVA: 0x004F8B1E File Offset: 0x004F6D1E
+		// Token: 0x0600E037 RID: 57399 RVA: 0x004FD716 File Offset: 0x004FB916
 		public override void Destroy()
 		{
 			base.Destroy();
@@ -60,7 +60,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DF58 RID: 57176 RVA: 0x004F8B4C File Offset: 0x004F6D4C
+		// Token: 0x0600E038 RID: 57400 RVA: 0x004FD744 File Offset: 0x004FB944
 		public override void Login(LoginUserCallback _delegate)
 		{
 			if (base.UserStatus == EUserStatus.LoggedIn)
@@ -88,7 +88,7 @@ namespace Platform.EOS
 			});
 		}
 
-		// Token: 0x0600DF59 RID: 57177 RVA: 0x004F8BA8 File Offset: 0x004F6DA8
+		// Token: 0x0600E039 RID: 57401 RVA: 0x004FD7A0 File Offset: 0x004FB9A0
 		public override void PlayOffline(LoginUserCallback _delegate)
 		{
 			base.UserStatus = EUserStatus.NotAttempted;
@@ -122,14 +122,14 @@ namespace Platform.EOS
 			_delegate(this.Owner, EApiStatusReason.NotLoggedOn, null);
 		}
 
-		// Token: 0x0600DF5A RID: 57178 RVA: 0x004F8C67 File Offset: 0x004F6E67
+		// Token: 0x0600E03A RID: 57402 RVA: 0x004FD85F File Offset: 0x004FBA5F
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void startLogin(LoginUserCallback _delegate, bool _refreshing = false)
 		{
 			this.fetchTicket(_delegate, _refreshing);
 		}
 
-		// Token: 0x0600DF5B RID: 57179 RVA: 0x004F8C74 File Offset: 0x004F6E74
+		// Token: 0x0600E03B RID: 57403 RVA: 0x004FD86C File Offset: 0x004FBA6C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void fetchTicket(LoginUserCallback _delegate, bool _refreshing = false)
 		{
@@ -151,7 +151,7 @@ namespace Platform.EOS
 			});
 		}
 
-		// Token: 0x0600DF5C RID: 57180 RVA: 0x004F8CB8 File Offset: 0x004F6EB8
+		// Token: 0x0600E03C RID: 57404 RVA: 0x004FD8B0 File Offset: 0x004FBAB0
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void connectCreateUser(ContinuanceToken _continuanceToken, LoginUserCallback _callback)
 		{
@@ -203,7 +203,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DF5D RID: 57181 RVA: 0x004F8D50 File Offset: 0x004F6F50
+		// Token: 0x0600E03D RID: 57405 RVA: 0x004FD948 File Offset: 0x004FBB48
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void syncExternalAccountInfo(ProductUserId _puid, LoginUserCallback _callback)
 		{
@@ -275,7 +275,7 @@ namespace Platform.EOS
 			this.eosLoggedIn(_puid, _callback);
 		}
 
-		// Token: 0x0600DF5E RID: 57182 RVA: 0x004F8DB1 File Offset: 0x004F6FB1
+		// Token: 0x0600E03E RID: 57406 RVA: 0x004FD9A9 File Offset: 0x004FBBA9
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void eosLoggedIn(ProductUserId _puid, LoginUserCallback _callback)
 		{
@@ -283,7 +283,7 @@ namespace Platform.EOS
 			this.getNativePlatformUserIdentifier(_callback);
 		}
 
-		// Token: 0x0600DF5F RID: 57183 RVA: 0x004F8DC4 File Offset: 0x004F6FC4
+		// Token: 0x0600E03F RID: 57407 RVA: 0x004FD9BC File Offset: 0x004FBBBC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void getNativePlatformUserIdentifier(LoginUserCallback _callback)
 		{
@@ -349,7 +349,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DF60 RID: 57184 RVA: 0x004F8E9C File Offset: 0x004F709C
+		// Token: 0x0600E040 RID: 57408 RVA: 0x004FDA94 File Offset: 0x004FBC94
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void eosLoginDone(LoginUserCallback _callback)
 		{
@@ -357,8 +357,8 @@ namespace Platform.EOS
 			this.saveUserMapping();
 		}
 
-		// Token: 0x17001C75 RID: 7285
-		// (get) Token: 0x0600DF61 RID: 57185 RVA: 0x004F8EAB File Offset: 0x004F70AB
+		// Token: 0x17001C98 RID: 7320
+		// (get) Token: 0x0600E041 RID: 57409 RVA: 0x004FDAA3 File Offset: 0x004FBCA3
 		public override EUserPerms Permissions
 		{
 			get
@@ -371,7 +371,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DF62 RID: 57186 RVA: 0x004F8EBC File Offset: 0x004F70BC
+		// Token: 0x0600E042 RID: 57410 RVA: 0x004FDAB4 File Offset: 0x004FBCB4
 		public override string GetPermissionDenyReason(EUserPerms _perms)
 		{
 			EUserPerms euserPerms = ~this.Permissions & _perms;
@@ -382,7 +382,7 @@ namespace Platform.EOS
 			return null;
 		}
 
-		// Token: 0x0600DF63 RID: 57187 RVA: 0x004F8EEE File Offset: 0x004F70EE
+		// Token: 0x0600E043 RID: 57411 RVA: 0x004FDAE6 File Offset: 0x004FBCE6
 		public override IEnumerator ResolvePermissions(EUserPerms _perms, bool _canPrompt, CoroutineCancellationToken _cancellationToken = null)
 		{
 			Log.Out(string.Format("[EOS] {0}({1}: [{2}], {3}: {4})", new object[] { "ResolvePermissions", "_perms", _perms, "_canPrompt", _canPrompt }));
@@ -443,7 +443,7 @@ namespace Platform.EOS
 			yield break;
 		}
 
-		// Token: 0x0600DF64 RID: 57188 RVA: 0x004F8F14 File Offset: 0x004F7114
+		// Token: 0x0600E044 RID: 57412 RVA: 0x004FDB0C File Offset: 0x004FBD0C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnApplicationStateChanged(ApplicationState _newState)
 		{
@@ -462,7 +462,7 @@ namespace Platform.EOS
 			this.OnResume();
 		}
 
-		// Token: 0x0600DF65 RID: 57189 RVA: 0x004F8F55 File Offset: 0x004F7155
+		// Token: 0x0600E045 RID: 57413 RVA: 0x004FDB4D File Offset: 0x004FBD4D
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnSuspend()
 		{
@@ -470,7 +470,7 @@ namespace Platform.EOS
 			Log.Out(string.Format("[EOS] User.OnSuspend() shouldRefreshLoginOnResume: {0}", this.shouldRefreshLoginOnResume));
 		}
 
-		// Token: 0x0600DF66 RID: 57190 RVA: 0x004F8F8B File Offset: 0x004F718B
+		// Token: 0x0600E046 RID: 57414 RVA: 0x004FDB83 File Offset: 0x004FBD83
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnResume()
 		{
@@ -481,7 +481,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DF67 RID: 57191 RVA: 0x004F8FBB File Offset: 0x004F71BB
+		// Token: 0x0600E047 RID: 57415 RVA: 0x004FDBB3 File Offset: 0x004FBDB3
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator OnResumeRefreshLoginCoroutine()
 		{
@@ -567,7 +567,7 @@ namespace Platform.EOS
 			yield break;
 		}
 
-		// Token: 0x0600DF68 RID: 57192 RVA: 0x004F8FCA File Offset: 0x004F71CA
+		// Token: 0x0600E048 RID: 57416 RVA: 0x004FDBC2 File Offset: 0x004FBDC2
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator refreshLoginCoroutine()
 		{
@@ -584,7 +584,7 @@ namespace Platform.EOS
 			yield break;
 		}
 
-		// Token: 0x0600DF69 RID: 57193 RVA: 0x004F8FDC File Offset: 0x004F71DC
+		// Token: 0x0600E049 RID: 57417 RVA: 0x004FDBD4 File Offset: 0x004FBDD4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Dictionary<PlatformUserIdentifierAbs, UserIdentifierEos> loadUserMappings()
 		{
@@ -637,7 +637,7 @@ namespace Platform.EOS
 			return dictionary;
 		}
 
-		// Token: 0x0600DF6A RID: 57194 RVA: 0x004F9108 File Offset: 0x004F7308
+		// Token: 0x0600E04A RID: 57418 RVA: 0x004FDD00 File Offset: 0x004FBF00
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void saveUserMapping()
 		{
@@ -652,7 +652,7 @@ namespace Platform.EOS
 			SdPlayerPrefs.Save();
 		}
 
-		// Token: 0x0600DF6D RID: 57197 RVA: 0x004F9244 File Offset: 0x004F7444
+		// Token: 0x0600E04D RID: 57421 RVA: 0x004FDE3C File Offset: 0x004FC03C
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool <OnResumeRefreshLoginCoroutine>g__ShouldExitCoroutine|30_0(bool _attemptedLogin, ref User.<>c__DisplayClass30_0 A_2)
@@ -683,35 +683,35 @@ namespace Platform.EOS
 			return false;
 		}
 
-		// Token: 0x0400A89C RID: 43164
+		// Token: 0x0400A93C RID: 43324
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string EosMappingsPrefName = "EosMappings";
 
-		// Token: 0x0400A89D RID: 43165
+		// Token: 0x0400A93D RID: 43325
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IApplicationStateController nativeApplicationStateController;
 
-		// Token: 0x0400A89E RID: 43166
+		// Token: 0x0400A93E RID: 43326
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ExternalCredentialType externalCredentialType;
 
-		// Token: 0x0400A8A0 RID: 43168
+		// Token: 0x0400A940 RID: 43328
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool playerHasSanctions;
 
-		// Token: 0x0400A8A1 RID: 43169
+		// Token: 0x0400A941 RID: 43329
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string reasonForPermissions;
 
-		// Token: 0x0400A8A2 RID: 43170
+		// Token: 0x0400A942 RID: 43330
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool wasSuspended;
 
-		// Token: 0x0400A8A3 RID: 43171
+		// Token: 0x0400A943 RID: 43331
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int resumeCount;
 
-		// Token: 0x0400A8A4 RID: 43172
+		// Token: 0x0400A944 RID: 43332
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool shouldRefreshLoginOnResume;
 	}

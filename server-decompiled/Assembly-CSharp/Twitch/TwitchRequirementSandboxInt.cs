@@ -4,25 +4,25 @@ using UnityEngine.Scripting;
 
 namespace Twitch
 {
-	// Token: 0x020018BC RID: 6332
+	// Token: 0x020018CC RID: 6348
 	[Preserve]
 	public class TwitchRequirementSandboxInt : BaseTwitchOperationRequirement
 	{
-		// Token: 0x0600C319 RID: 49945 RVA: 0x0047C8EE File Offset: 0x0047AAEE
+		// Token: 0x0600C37F RID: 50047 RVA: 0x0047F9FE File Offset: 0x0047DBFE
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override object LeftSide(Entity target)
 		{
 			return SandboxOptionManager.GetFloat(this.sandboxOption);
 		}
 
-		// Token: 0x0600C31A RID: 49946 RVA: 0x0047C900 File Offset: 0x0047AB00
+		// Token: 0x0600C380 RID: 50048 RVA: 0x0047FA10 File Offset: 0x0047DC10
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override object RightSide(Entity target)
 		{
 			return this.value;
 		}
 
-		// Token: 0x0600C31B RID: 49947 RVA: 0x0047C910 File Offset: 0x0047AB10
+		// Token: 0x0600C381 RID: 50049 RVA: 0x0047FA20 File Offset: 0x0047DC20
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -32,19 +32,19 @@ namespace Twitch
 			properties.ParseInt(TwitchRequirementSandboxInt.PropValue, ref this.value);
 		}
 
-		// Token: 0x040092F9 RID: 37625
+		// Token: 0x0400935D RID: 37725
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public global::SandboxOptions.SandboxOptions sandboxOption;
 
-		// Token: 0x040092FA RID: 37626
+		// Token: 0x0400935E RID: 37726
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public int value;
 
-		// Token: 0x040092FB RID: 37627
+		// Token: 0x0400935F RID: 37727
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropSandbox = "sandbox_option";
 
-		// Token: 0x040092FC RID: 37628
+		// Token: 0x04009360 RID: 37728
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropValue = "value";
 	}

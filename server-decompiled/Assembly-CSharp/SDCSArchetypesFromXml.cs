@@ -4,10 +4,10 @@ using System.Globalization;
 using System.IO;
 using System.Xml.Linq;
 
-// Token: 0x02000D0B RID: 3339
+// Token: 0x02000D0C RID: 3340
 public class SDCSArchetypesFromXml
 {
-	// Token: 0x06006584 RID: 25988 RVA: 0x0027E3BC File Offset: 0x0027C5BC
+	// Token: 0x060065A5 RID: 26021 RVA: 0x0027F734 File Offset: 0x0027D934
 	public static void Load(XmlFile _xmlFile)
 	{
 		XElement root = _xmlFile.XmlDoc.Root;
@@ -24,7 +24,7 @@ public class SDCSArchetypesFromXml
 		}
 	}
 
-	// Token: 0x06006585 RID: 25989 RVA: 0x0027E438 File Offset: 0x0027C638
+	// Token: 0x060065A6 RID: 26022 RVA: 0x0027F7B0 File Offset: 0x0027D9B0
 	public static void Save(string _filename, List<Archetype> _archetypes)
 	{
 		StreamWriter streamWriter = new StreamWriter(GameIO.GetGameDir("Data/Config") + "/" + _filename + ".xml");
@@ -47,7 +47,7 @@ public class SDCSArchetypesFromXml
 		streamWriter.Close();
 	}
 
-	// Token: 0x06006586 RID: 25990 RVA: 0x0027E4F4 File Offset: 0x0027C6F4
+	// Token: 0x060065A7 RID: 26023 RVA: 0x0027F86C File Offset: 0x0027DA6C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void parseArchetype(XElement element)
 	{
@@ -139,7 +139,7 @@ public class SDCSArchetypesFromXml
 		Archetype.SetArchetype(archetype);
 	}
 
-	// Token: 0x06006587 RID: 25991 RVA: 0x0027E7D0 File Offset: 0x0027C9D0
+	// Token: 0x060065A8 RID: 26024 RVA: 0x0027FB48 File Offset: 0x0027DD48
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static SDCSUtils.SlotData parseEquipment(XElement element)
 	{

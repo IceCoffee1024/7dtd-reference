@@ -5,10 +5,10 @@ using Webserver.UrlHandlers;
 
 namespace Webserver
 {
-	// Token: 0x02001B25 RID: 6949
+	// Token: 0x02001B37 RID: 6967
 	public class WebMod
 	{
-		// Token: 0x0600D0FB RID: 53499 RVA: 0x004BB44C File Offset: 0x004B964C
+		// Token: 0x0600D16B RID: 53611 RVA: 0x004BE7A4 File Offset: 0x004BC9A4
 		public WebMod(Web _parentWeb, Mod _parentMod, bool _useStaticCache)
 		{
 			this.ParentMod = _parentMod;
@@ -26,31 +26,31 @@ namespace Webserver
 			_parentWeb.RegisterPathHandler(this.ModUrl, new StaticHandler(text, _useStaticCache ? new SimpleCache() : new DirectAccess(), false, null));
 		}
 
-		// Token: 0x04009E38 RID: 40504
+		// Token: 0x04009EA3 RID: 40611
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string modsBaseUrl = "/webmods/";
 
-		// Token: 0x04009E39 RID: 40505
+		// Token: 0x04009EA4 RID: 40612
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string reactBundleName = "bundle.js";
 
-		// Token: 0x04009E3A RID: 40506
+		// Token: 0x04009EA5 RID: 40613
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string stylingFileName = "styling.css";
 
-		// Token: 0x04009E3B RID: 40507
+		// Token: 0x04009EA6 RID: 40614
 		public readonly Mod ParentMod;
 
-		// Token: 0x04009E3C RID: 40508
+		// Token: 0x04009EA7 RID: 40615
 		public readonly string ModUrl;
 
-		// Token: 0x04009E3D RID: 40509
+		// Token: 0x04009EA8 RID: 40616
 		public readonly string ReactBundle;
 
-		// Token: 0x04009E3E RID: 40510
+		// Token: 0x04009EA9 RID: 40617
 		public readonly string CssPath;
 
-		// Token: 0x04009E3F RID: 40511
+		// Token: 0x04009EAA RID: 40618
 		public readonly bool IsWebMod;
 	}
 }

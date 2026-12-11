@@ -2,16 +2,16 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02001363 RID: 4963
+// Token: 0x02001368 RID: 4968
 public class CharacterMatrixOverride : MonoBehaviour
 {
-	// Token: 0x06009C21 RID: 39969 RVA: 0x003AFEC0 File Offset: 0x003AE0C0
+	// Token: 0x06009C5A RID: 40026 RVA: 0x003B2424 File Offset: 0x003B0624
 	public void Init(EntityPlayerLocal epl)
 	{
 		this.referenceCamera = epl.playerCamera;
 	}
 
-	// Token: 0x06009C22 RID: 39970 RVA: 0x003AFED0 File Offset: 0x003AE0D0
+	// Token: 0x06009C5B RID: 40027 RVA: 0x003B2434 File Offset: 0x003B0634
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnEnable()
 	{
@@ -20,7 +20,7 @@ public class CharacterMatrixOverride : MonoBehaviour
 		Camera.onPostRender = (Camera.CameraCallback)Delegate.Combine(Camera.onPostRender, new Camera.CameraCallback(this.OnPostRenderCallback));
 	}
 
-	// Token: 0x06009C23 RID: 39971 RVA: 0x003AFF40 File Offset: 0x003AE140
+	// Token: 0x06009C5C RID: 40028 RVA: 0x003B24A4 File Offset: 0x003B06A4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDisable()
 	{
@@ -29,7 +29,7 @@ public class CharacterMatrixOverride : MonoBehaviour
 		Camera.onPostRender = (Camera.CameraCallback)Delegate.Remove(Camera.onPostRender, new Camera.CameraCallback(this.OnPostRenderCallback));
 	}
 
-	// Token: 0x06009C24 RID: 39972 RVA: 0x003AFFAD File Offset: 0x003AE1AD
+	// Token: 0x06009C5D RID: 40029 RVA: 0x003B2511 File Offset: 0x003B0711
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnPreCullCallback(Camera camera)
 	{
@@ -39,7 +39,7 @@ public class CharacterMatrixOverride : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009C25 RID: 39973 RVA: 0x003AFFCC File Offset: 0x003AE1CC
+	// Token: 0x06009C5E RID: 40030 RVA: 0x003B2530 File Offset: 0x003B0730
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateRendererList()
 	{
@@ -58,7 +58,7 @@ public class CharacterMatrixOverride : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009C26 RID: 39974 RVA: 0x003B0068 File Offset: 0x003AE268
+	// Token: 0x06009C5F RID: 40031 RVA: 0x003B25CC File Offset: 0x003B07CC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnPreRenderCallback(Camera camera)
 	{
@@ -85,7 +85,7 @@ public class CharacterMatrixOverride : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009C27 RID: 39975 RVA: 0x003B0148 File Offset: 0x003AE348
+	// Token: 0x06009C60 RID: 40032 RVA: 0x003B26AC File Offset: 0x003B08AC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnPostRenderCallback(Camera camera)
 	{
@@ -103,32 +103,32 @@ public class CharacterMatrixOverride : MonoBehaviour
 		}
 	}
 
-	// Token: 0x040075B3 RID: 30131
+	// Token: 0x040075D7 RID: 30167
 	public bool Active;
 
-	// Token: 0x040075B4 RID: 30132
+	// Token: 0x040075D8 RID: 30168
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Camera referenceCamera;
 
-	// Token: 0x040075B5 RID: 30133
+	// Token: 0x040075D9 RID: 30169
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public List<Renderer> overriddenRenderers = new List<Renderer>();
 
-	// Token: 0x040075B6 RID: 30134
+	// Token: 0x040075DA RID: 30170
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Dictionary<Renderer, CharacterMatrixOverride.RendererSettings> rendererSettingsMap = new Dictionary<Renderer, CharacterMatrixOverride.RendererSettings>();
 
-	// Token: 0x02001364 RID: 4964
+	// Token: 0x02001369 RID: 4969
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class RendererSettings
 	{
-		// Token: 0x040075B7 RID: 30135
+		// Token: 0x040075DB RID: 30171
 		public MaterialPropertyBlock originalProperties;
 
-		// Token: 0x040075B8 RID: 30136
+		// Token: 0x040075DC RID: 30172
 		public MaterialPropertyBlock overriddenProperties;
 	}
 }

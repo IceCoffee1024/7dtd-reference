@@ -4,11 +4,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 
-// Token: 0x02000361 RID: 865
+// Token: 0x02000360 RID: 864
 public class DynamicMeshPrefabPreviewThread
 {
-	// Token: 0x170002EE RID: 750
-	// (get) Token: 0x060018EB RID: 6379 RVA: 0x0008CCA6 File Offset: 0x0008AEA6
+	// Token: 0x170002ED RID: 749
+	// (get) Token: 0x060018F5 RID: 6389 RVA: 0x0008CDBA File Offset: 0x0008AFBA
 	public bool HasStopBeenRequested
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -18,7 +18,7 @@ public class DynamicMeshPrefabPreviewThread
 		}
 	}
 
-	// Token: 0x060018EC RID: 6380 RVA: 0x0008CCB4 File Offset: 0x0008AEB4
+	// Token: 0x060018F6 RID: 6390 RVA: 0x0008CDC8 File Offset: 0x0008AFC8
 	public void StartThread()
 	{
 		this.StopThread();
@@ -33,7 +33,7 @@ public class DynamicMeshPrefabPreviewThread
 		this.PreviewCheckThread.Start();
 	}
 
-	// Token: 0x060018ED RID: 6381 RVA: 0x0008CD44 File Offset: 0x0008AF44
+	// Token: 0x060018F7 RID: 6391 RVA: 0x0008CE58 File Offset: 0x0008B058
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ThreadLoop()
 	{
@@ -55,7 +55,7 @@ public class DynamicMeshPrefabPreviewThread
 		}
 	}
 
-	// Token: 0x060018EE RID: 6382 RVA: 0x0008CD94 File Offset: 0x0008AF94
+	// Token: 0x060018F8 RID: 6392 RVA: 0x0008CEA8 File Offset: 0x0008B0A8
 	public void StopThread()
 	{
 		if (this.PreviewCheckThread == null)
@@ -85,7 +85,7 @@ public class DynamicMeshPrefabPreviewThread
 		}
 	}
 
-	// Token: 0x060018EF RID: 6383 RVA: 0x0008CE2C File Offset: 0x0008B02C
+	// Token: 0x060018F9 RID: 6393 RVA: 0x0008CF40 File Offset: 0x0008B140
 	public void AddChunk(DynamicMeshItem item)
 	{
 		this.LockGenerationUntil = DateTime.Now.AddMilliseconds(300.0);
@@ -93,20 +93,20 @@ public class DynamicMeshPrefabPreviewThread
 		this.Wait.Set();
 	}
 
-	// Token: 0x060018F0 RID: 6384 RVA: 0x0008CE74 File Offset: 0x0008B074
+	// Token: 0x060018FA RID: 6394 RVA: 0x0008CF88 File Offset: 0x0008B188
 	public void ClearChunks()
 	{
 		this.ChunksToProcess.Clear();
 	}
 
-	// Token: 0x060018F1 RID: 6385 RVA: 0x0008CE81 File Offset: 0x0008B081
+	// Token: 0x060018FB RID: 6395 RVA: 0x0008CF95 File Offset: 0x0008B195
 	public void CleanUp()
 	{
 		this.BuilderManager.StopThreads(true);
 		this.ChunksToProcess.Clear();
 	}
 
-	// Token: 0x060018F2 RID: 6386 RVA: 0x0008CE9C File Offset: 0x0008B09C
+	// Token: 0x060018FC RID: 6396 RVA: 0x0008CFB0 File Offset: 0x0008B1B0
 	public bool ProcessList()
 	{
 		if (this.LockGenerationUntil > DateTime.Now)
@@ -129,44 +129,44 @@ public class DynamicMeshPrefabPreviewThread
 		return true;
 	}
 
-	// Token: 0x04000FE6 RID: 4070
-	public ConcurrentDictionary<long, DynamicMeshItem> ChunksToProcess = new ConcurrentDictionary<long, DynamicMeshItem>();
-
-	// Token: 0x04000FE7 RID: 4071
-	[PublicizedFrom(EAccessModifier.Private)]
-	public DynamicMeshBuilderManager BuilderManager;
-
-	// Token: 0x04000FE8 RID: 4072
-	public static DynamicMeshPrefabPreviewThread Instance;
-
 	// Token: 0x04000FE9 RID: 4073
-	public ChunkPreviewData PreviewData;
+	public ConcurrentDictionary<long, DynamicMeshItem> ChunksToProcess = new ConcurrentDictionary<long, DynamicMeshItem>();
 
 	// Token: 0x04000FEA RID: 4074
 	[PublicizedFrom(EAccessModifier.Private)]
-	public AutoResetEvent Wait;
+	public DynamicMeshBuilderManager BuilderManager;
 
 	// Token: 0x04000FEB RID: 4075
-	[PublicizedFrom(EAccessModifier.Private)]
-	public CancellationTokenSource TokenSource;
+	public static DynamicMeshPrefabPreviewThread Instance;
 
 	// Token: 0x04000FEC RID: 4076
-	[PublicizedFrom(EAccessModifier.Private)]
-	public CancellationToken CancelToken;
+	public ChunkPreviewData PreviewData;
 
 	// Token: 0x04000FED RID: 4077
 	[PublicizedFrom(EAccessModifier.Private)]
-	public WaitHandle[] WaitHandles = new WaitHandle[2];
+	public AutoResetEvent Wait;
 
 	// Token: 0x04000FEE RID: 4078
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Thread PreviewCheckThread;
+	public CancellationTokenSource TokenSource;
 
 	// Token: 0x04000FEF RID: 4079
 	[PublicizedFrom(EAccessModifier.Private)]
-	public bool chunkAdded;
+	public CancellationToken CancelToken;
 
 	// Token: 0x04000FF0 RID: 4080
+	[PublicizedFrom(EAccessModifier.Private)]
+	public WaitHandle[] WaitHandles = new WaitHandle[2];
+
+	// Token: 0x04000FF1 RID: 4081
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Thread PreviewCheckThread;
+
+	// Token: 0x04000FF2 RID: 4082
+	[PublicizedFrom(EAccessModifier.Private)]
+	public bool chunkAdded;
+
+	// Token: 0x04000FF3 RID: 4083
 	[PublicizedFrom(EAccessModifier.Private)]
 	public DateTime LockGenerationUntil;
 }

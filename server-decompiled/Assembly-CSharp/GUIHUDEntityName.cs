@@ -2,10 +2,10 @@
 using Platform;
 using UnityEngine;
 
-// Token: 0x02001255 RID: 4693
+// Token: 0x0200125A RID: 4698
 public class GUIHUDEntityName : MonoBehaviour
 {
-	// Token: 0x06009568 RID: 38248 RVA: 0x00388BDC File Offset: 0x00386DDC
+	// Token: 0x0600959D RID: 38301 RVA: 0x0038AE98 File Offset: 0x00389098
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Start()
 	{
@@ -47,7 +47,7 @@ public class GUIHUDEntityName : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009569 RID: 38249 RVA: 0x00388D6D File Offset: 0x00386F6D
+	// Token: 0x0600959E RID: 38302 RVA: 0x0038B029 File Offset: 0x00389229
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void OnDestroy()
 	{
@@ -59,7 +59,7 @@ public class GUIHUDEntityName : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600956A RID: 38250 RVA: 0x00388D98 File Offset: 0x00386F98
+	// Token: 0x0600959F RID: 38303 RVA: 0x0038B054 File Offset: 0x00389254
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void findRenderers()
 	{
@@ -73,7 +73,7 @@ public class GUIHUDEntityName : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600956B RID: 38251 RVA: 0x00388DDC File Offset: 0x00386FDC
+	// Token: 0x060095A0 RID: 38304 RVA: 0x0038B098 File Offset: 0x00389298
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void OnGUI()
 	{
@@ -225,7 +225,7 @@ public class GUIHUDEntityName : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600956C RID: 38252 RVA: 0x0038936D File Offset: 0x0038756D
+	// Token: 0x060095A1 RID: 38305 RVA: 0x0038B629 File Offset: 0x00389829
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setActiveIfDifferent(bool _active)
 	{
@@ -235,77 +235,77 @@ public class GUIHUDEntityName : MonoBehaviour
 		}
 	}
 
-	// Token: 0x04006FED RID: 28653
+	// Token: 0x0400700F RID: 28687
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const int cRaycastFrameDelay = 5;
 
-	// Token: 0x04006FEE RID: 28654
+	// Token: 0x04007010 RID: 28688
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const int cVisibleDistance = 8;
 
-	// Token: 0x04006FEF RID: 28655
+	// Token: 0x04007011 RID: 28689
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float cHeadOffset = 0.6f;
 
-	// Token: 0x04006FF0 RID: 28656
+	// Token: 0x04007012 RID: 28690
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public EntityAlive entity;
 
-	// Token: 0x04006FF1 RID: 28657
+	// Token: 0x04007013 RID: 28691
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public EntityPlayer entityPlayer;
 
-	// Token: 0x04006FF2 RID: 28658
+	// Token: 0x04007014 RID: 28692
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Renderer[] renderers;
 
-	// Token: 0x04006FF3 RID: 28659
+	// Token: 0x04007015 RID: 28693
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int updatePhysicsVisibilityCounter;
 
-	// Token: 0x04006FF4 RID: 28660
+	// Token: 0x04007016 RID: 28694
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool bShowHUDText;
 
-	// Token: 0x04006FF5 RID: 28661
+	// Token: 0x04007017 RID: 28695
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool bLastShowHUDText;
 
-	// Token: 0x04006FF6 RID: 28662
+	// Token: 0x04007018 RID: 28696
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float hideCountdownTime;
 
-	// Token: 0x04006FF7 RID: 28663
+	// Token: 0x04007019 RID: 28697
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static GameManager gameManager;
 
-	// Token: 0x04006FF8 RID: 28664
+	// Token: 0x0400701A RID: 28698
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static Camera mainCamera;
 
-	// Token: 0x04006FF9 RID: 28665
+	// Token: 0x0400701B RID: 28699
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public NGuiHUDText hudText;
 
-	// Token: 0x04006FFA RID: 28666
+	// Token: 0x0400701C RID: 28700
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public GameObject hudTextObj;
 
-	// Token: 0x04006FFB RID: 28667
+	// Token: 0x0400701D RID: 28701
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public NGuiUIFollowTarget followTarget;

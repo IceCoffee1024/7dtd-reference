@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019DA RID: 6618
+	// Token: 0x020019EC RID: 6636
 	[Preserve]
 	public class ActionEnemyToCrawler : ActionBaseTargetAction
 	{
-		// Token: 0x0600CADC RID: 51932 RVA: 0x004A0740 File Offset: 0x0049E940
+		// Token: 0x0600CB4C RID: 52044 RVA: 0x004A3A50 File Offset: 0x004A1C50
 		public override BaseAction.ActionCompleteStates PerformTargetAction(Entity target)
 		{
 			EntityAlive entityAlive = target as EntityAlive;
@@ -26,7 +26,7 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CADD RID: 51933 RVA: 0x004A07C3 File Offset: 0x0049E9C3
+		// Token: 0x0600CB4D RID: 52045 RVA: 0x004A3AD3 File Offset: 0x004A1CD3
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{

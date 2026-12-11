@@ -5,12 +5,12 @@ using UnityEngine.Scripting;
 
 namespace XMLData
 {
-	// Token: 0x02001669 RID: 5737
+	// Token: 0x0200166E RID: 5742
 	[Preserve]
 	public class ColorMappingData : IXMLData
 	{
-		// Token: 0x17001550 RID: 5456
-		// (get) Token: 0x0600B372 RID: 45938 RVA: 0x0042E6A7 File Offset: 0x0042C8A7
+		// Token: 0x17001556 RID: 5462
+		// (get) Token: 0x0600B3AB RID: 45995 RVA: 0x00430E87 File Offset: 0x0042F087
 		public static ColorMappingData Instance
 		{
 			get
@@ -24,7 +24,7 @@ namespace XMLData
 			}
 		}
 
-		// Token: 0x0600B373 RID: 45939 RVA: 0x0042E6BD File Offset: 0x0042C8BD
+		// Token: 0x0600B3AC RID: 45996 RVA: 0x00430E9D File Offset: 0x0042F09D
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ColorMappingData()
 		{
@@ -33,17 +33,17 @@ namespace XMLData
 			this.ColorFromID = new Dictionary<int, Color>();
 		}
 
-		// Token: 0x040086B8 RID: 34488
+		// Token: 0x040086DC RID: 34524
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static ColorMappingData instance;
 
-		// Token: 0x040086B9 RID: 34489
+		// Token: 0x040086DD RID: 34525
 		public Dictionary<string, int> IDFromName;
 
-		// Token: 0x040086BA RID: 34490
+		// Token: 0x040086DE RID: 34526
 		public Dictionary<int, string> NameFromID;
 
-		// Token: 0x040086BB RID: 34491
+		// Token: 0x040086DF RID: 34527
 		public Dictionary<int, Color> ColorFromID;
 	}
 }

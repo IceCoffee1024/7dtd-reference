@@ -4,16 +4,16 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
-// Token: 0x02000953 RID: 2387
+// Token: 0x02000954 RID: 2388
 public static class PrefabHelpers
 {
-	// Token: 0x06004549 RID: 17737 RVA: 0x001B752E File Offset: 0x001B572E
+	// Token: 0x06004568 RID: 17768 RVA: 0x001B7EAA File Offset: 0x001B60AA
 	public static Coroutine IteratePrefabs(bool _ignoreExcludeImposterCheck = false, Action<Prefab> _onPrefabLoaded = null, Action<PathAbstractions.AbstractedLocation, Prefab> _onChunksBuilt = null, Func<PathAbstractions.AbstractedLocation, bool> _prefabPathFilter = null, Func<Prefab, bool> _prefabContentFilter = null, Action _cleanupAction = null)
 	{
 		return ThreadManager.StartCoroutine(PrefabHelpers.runBulk(_ignoreExcludeImposterCheck, _onPrefabLoaded, _onChunksBuilt, _prefabPathFilter, _prefabContentFilter, _cleanupAction));
 	}
 
-	// Token: 0x0600454A RID: 17738 RVA: 0x001B7542 File Offset: 0x001B5742
+	// Token: 0x06004569 RID: 17769 RVA: 0x001B7EBE File Offset: 0x001B60BE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator runBulk(bool _ignoreExcludeImposterCheck, Action<Prefab> _onPrefabLoaded, Action<PathAbstractions.AbstractedLocation, Prefab> _onChunksBuilt, Func<PathAbstractions.AbstractedLocation, bool> _prefabPathFilter, Func<Prefab, bool> _prefabContentFilter, Action _cleanupAction)
 	{
@@ -43,7 +43,7 @@ public static class PrefabHelpers
 		yield break;
 	}
 
-	// Token: 0x0600454B RID: 17739 RVA: 0x001B7576 File Offset: 0x001B5776
+	// Token: 0x0600456A RID: 17770 RVA: 0x001B7EF2 File Offset: 0x001B60F2
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator processPrefab(Action<Prefab> _onPrefabLoaded, Action<PathAbstractions.AbstractedLocation, Prefab> _onChunksBuilt, Prefab _prefab, PathAbstractions.AbstractedLocation _path)
 	{
@@ -77,21 +77,21 @@ public static class PrefabHelpers
 		yield break;
 	}
 
-	// Token: 0x0600454C RID: 17740 RVA: 0x001B759A File Offset: 0x001B579A
+	// Token: 0x0600456B RID: 17771 RVA: 0x001B7F16 File Offset: 0x001B6116
 	public static void Cleanup()
 	{
 		PrefabHelpers.cInnerBlockBVReplace = BlockValue.Air;
 		BlockShapeNew.bImposterGenerationActive = false;
 	}
 
-	// Token: 0x0600454D RID: 17741 RVA: 0x001B75AC File Offset: 0x001B57AC
+	// Token: 0x0600456C RID: 17772 RVA: 0x001B7F28 File Offset: 0x001B6128
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void Init()
 	{
 		PrefabHelpers.cInnerBlockBVReplace = Block.GetBlockValue(PrefabHelpers.cInnerBlockReplace, false);
 	}
 
-	// Token: 0x0600454E RID: 17742 RVA: 0x001B75BE File Offset: 0x001B57BE
+	// Token: 0x0600456D RID: 17773 RVA: 0x001B7F3A File Offset: 0x001B613A
 	public static void convert(Action _callbackOnDone = null)
 	{
 		PrefabEditModeManager.Instance.ImposterSignData = PrefabHelpers.CollectImposterSignData();
@@ -99,7 +99,7 @@ public static class PrefabHelpers
 		ThreadManager.StartCoroutine(PrefabHelpers.convertWaitForAllChunksBuilt(_callbackOnDone));
 	}
 
-	// Token: 0x0600454F RID: 17743 RVA: 0x001B75E4 File Offset: 0x001B57E4
+	// Token: 0x0600456E RID: 17774 RVA: 0x001B7F60 File Offset: 0x001B6160
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<ImposterCanvas> CollectImposterSignData()
 	{
@@ -160,7 +160,7 @@ public static class PrefabHelpers
 		return list;
 	}
 
-	// Token: 0x06004550 RID: 17744 RVA: 0x001B7834 File Offset: 0x001B5A34
+	// Token: 0x0600456F RID: 17775 RVA: 0x001B81B0 File Offset: 0x001B63B0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator convertWaitForAllChunksBuilt(Action _callbackOnDone)
 	{
@@ -210,13 +210,13 @@ public static class PrefabHelpers
 		yield break;
 	}
 
-	// Token: 0x06004551 RID: 17745 RVA: 0x001B7843 File Offset: 0x001B5A43
+	// Token: 0x06004570 RID: 17776 RVA: 0x001B81BF File Offset: 0x001B63BF
 	public static void convertInsideOutside(Action _callbackOnDone = null)
 	{
 		ThreadManager.StartCoroutine(PrefabHelpers.convertInsideOutsideWaitForAllChunksBuilt(_callbackOnDone));
 	}
 
-	// Token: 0x06004552 RID: 17746 RVA: 0x001B7851 File Offset: 0x001B5A51
+	// Token: 0x06004571 RID: 17777 RVA: 0x001B81CD File Offset: 0x001B63CD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator convertInsideOutsideWaitForAllChunksBuilt(Action _callbackOnDone)
 	{
@@ -247,7 +247,7 @@ public static class PrefabHelpers
 		yield break;
 	}
 
-	// Token: 0x06004553 RID: 17747 RVA: 0x001B7860 File Offset: 0x001B5A60
+	// Token: 0x06004572 RID: 17778 RVA: 0x001B81DC File Offset: 0x001B63DC
 	public static void SimplifyPrefab(bool _bOnlySimplify1 = false)
 	{
 		Prefab voxelPrefab = PrefabEditModeManager.Instance.VoxelPrefab;
@@ -351,7 +351,7 @@ public static class PrefabHelpers
 		PrefabHelpers.rebuildMesh();
 	}
 
-	// Token: 0x06004554 RID: 17748 RVA: 0x001B7CA4 File Offset: 0x001B5EA4
+	// Token: 0x06004573 RID: 17779 RVA: 0x001B8620 File Offset: 0x001B6820
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void simplifyPrefab1()
 	{
@@ -393,7 +393,7 @@ public static class PrefabHelpers
 		}
 	}
 
-	// Token: 0x06004555 RID: 17749 RVA: 0x001B7E58 File Offset: 0x001B6058
+	// Token: 0x06004574 RID: 17780 RVA: 0x001B87D4 File Offset: 0x001B69D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void simplifyPrefab2()
 	{
@@ -412,7 +412,7 @@ public static class PrefabHelpers
 		}
 	}
 
-	// Token: 0x06004556 RID: 17750 RVA: 0x001B7ED8 File Offset: 0x001B60D8
+	// Token: 0x06004575 RID: 17781 RVA: 0x001B8854 File Offset: 0x001B6A54
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void insideOutsidePrefab()
 	{
@@ -490,7 +490,7 @@ public static class PrefabHelpers
 		}
 	}
 
-	// Token: 0x06004557 RID: 17751 RVA: 0x001B81AC File Offset: 0x001B63AC
+	// Token: 0x06004576 RID: 17782 RVA: 0x001B8B28 File Offset: 0x001B6D28
 	public static void mergePrefab(bool _bRebuildMesh = true)
 	{
 		ChunkCluster chunkCache = GameManager.Instance.World.ChunkCache;
@@ -562,7 +562,7 @@ public static class PrefabHelpers
 		}
 	}
 
-	// Token: 0x06004558 RID: 17752 RVA: 0x001B8584 File Offset: 0x001B6784
+	// Token: 0x06004577 RID: 17783 RVA: 0x001B8F00 File Offset: 0x001B7100
 	public static void cull()
 	{
 		PrefabHelpers.Init();
@@ -612,7 +612,7 @@ public static class PrefabHelpers
 		}
 	}
 
-	// Token: 0x06004559 RID: 17753 RVA: 0x001B8868 File Offset: 0x001B6A68
+	// Token: 0x06004578 RID: 17784 RVA: 0x001B91E4 File Offset: 0x001B73E4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void rebuildMesh()
 	{
@@ -623,7 +623,7 @@ public static class PrefabHelpers
 		}
 	}
 
-	// Token: 0x0600455A RID: 17754 RVA: 0x001B88D0 File Offset: 0x001B6AD0
+	// Token: 0x06004579 RID: 17785 RVA: 0x001B924C File Offset: 0x001B744C
 	public static void export()
 	{
 		using (Stream stream = SdFile.Create(PrefabEditModeManager.Instance.VoxelPrefab.location.FullPathNoExtension + ".mesh"))
@@ -636,7 +636,7 @@ public static class PrefabHelpers
 		}
 	}
 
-	// Token: 0x0600455B RID: 17755 RVA: 0x001B8960 File Offset: 0x001B6B60
+	// Token: 0x0600457A RID: 17786 RVA: 0x001B92DC File Offset: 0x001B74DC
 	public static bool combine(bool _bCombineSliced)
 	{
 		if (PrefabEditModeManager.Instance.VoxelPrefab == null)
@@ -749,7 +749,7 @@ public static class PrefabHelpers
 		return true;
 	}
 
-	// Token: 0x0600455C RID: 17756 RVA: 0x001B8CE0 File Offset: 0x001B6EE0
+	// Token: 0x0600457B RID: 17787 RVA: 0x001B965C File Offset: 0x001B785C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static GameObject combine_createSubGameObject(string _goName, Mesh _mesh, Vector3 _goPosition)
 	{
@@ -826,7 +826,7 @@ public static class PrefabHelpers
 		return gameObject;
 	}
 
-	// Token: 0x0600455D RID: 17757 RVA: 0x001B8F70 File Offset: 0x001B7170
+	// Token: 0x0600457C RID: 17788 RVA: 0x001B98EC File Offset: 0x001B7AEC
 	public static void DensityChange(int _densityMatch, int _densitySet)
 	{
 		MicroStopwatch microStopwatch = new MicroStopwatch();
@@ -869,7 +869,7 @@ public static class PrefabHelpers
 		}
 	}
 
-	// Token: 0x0600455E RID: 17758 RVA: 0x001B918C File Offset: 0x001B738C
+	// Token: 0x0600457D RID: 17789 RVA: 0x001B9B08 File Offset: 0x001B7D08
 	public static void SmoothPOI(int _passes, bool _land)
 	{
 		ChunkCluster chunkCache = GameManager.Instance.World.ChunkCache;
@@ -909,7 +909,7 @@ public static class PrefabHelpers
 		}
 	}
 
-	// Token: 0x0600455F RID: 17759 RVA: 0x001B9304 File Offset: 0x001B7504
+	// Token: 0x0600457E RID: 17790 RVA: 0x001B9C80 File Offset: 0x001B7E80
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void smoothChunk(List<BlockChangeInfo> _listBci, Chunk _chunk, ChunkCluster _regionCache, bool _bLand)
 	{
@@ -1035,31 +1035,31 @@ public static class PrefabHelpers
 		}
 	}
 
-	// Token: 0x040037FD RID: 14333
+	// Token: 0x0400380F RID: 14351
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string cInnerBlockReplace = "imposterBlock";
 
-	// Token: 0x040037FE RID: 14334
+	// Token: 0x04003810 RID: 14352
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static BlockValue cInnerBlockBVReplace;
 
-	// Token: 0x040037FF RID: 14335
+	// Token: 0x04003811 RID: 14353
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Vector3i dim;
 
-	// Token: 0x04003800 RID: 14336
+	// Token: 0x04003812 RID: 14354
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static EnumInsideOutside[] eInsideOutside;
 
-	// Token: 0x04003801 RID: 14337
+	// Token: 0x04003813 RID: 14355
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static BlockValue[] blockIds;
 
-	// Token: 0x04003802 RID: 14338
+	// Token: 0x04003814 RID: 14356
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static byte[] textureIdxOverride;
 
-	// Token: 0x04003803 RID: 14339
+	// Token: 0x04003815 RID: 14357
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool[] bTouched;
 }

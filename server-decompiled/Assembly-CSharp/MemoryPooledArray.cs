@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x02001473 RID: 5235
+// Token: 0x02001478 RID: 5240
 public class MemoryPooledArray<T> where T : new()
 {
-	// Token: 0x0600A3E6 RID: 41958 RVA: 0x003D55E4 File Offset: 0x003D37E4
+	// Token: 0x0600A41F RID: 42015 RVA: 0x003D7C68 File Offset: 0x003D5E68
 	public MemoryPooledArray()
 	{
 		this.pools = new List<T[]>[MemoryPooledArraySizes.poolElements.Length];
@@ -15,7 +15,7 @@ public class MemoryPooledArray<T> where T : new()
 		this.poolSize = new int[MemoryPooledArraySizes.poolElements.Length];
 	}
 
-	// Token: 0x0600A3E7 RID: 41959 RVA: 0x003D563C File Offset: 0x003D383C
+	// Token: 0x0600A420 RID: 42016 RVA: 0x003D7CC0 File Offset: 0x003D5EC0
 	public T[] Alloc(int _minSize = 0)
 	{
 		List<T[]>[] array = this.pools;
@@ -43,13 +43,13 @@ public class MemoryPooledArray<T> where T : new()
 		return array4;
 	}
 
-	// Token: 0x0600A3E8 RID: 41960 RVA: 0x003D56D8 File Offset: 0x003D38D8
+	// Token: 0x0600A421 RID: 42017 RVA: 0x003D7D5C File Offset: 0x003D5F5C
 	public T[] Grow(T[] _array)
 	{
 		return this.Grow(_array, _array.Length + 1);
 	}
 
-	// Token: 0x0600A3E9 RID: 41961 RVA: 0x003D56E8 File Offset: 0x003D38E8
+	// Token: 0x0600A422 RID: 42018 RVA: 0x003D7D6C File Offset: 0x003D5F6C
 	public T[] Grow(T[] _array, int _minSize)
 	{
 		T[] array = this.Alloc(_minSize);
@@ -58,7 +58,7 @@ public class MemoryPooledArray<T> where T : new()
 		return array;
 	}
 
-	// Token: 0x0600A3EA RID: 41962 RVA: 0x003D5710 File Offset: 0x003D3910
+	// Token: 0x0600A423 RID: 42019 RVA: 0x003D7D94 File Offset: 0x003D5F94
 	public void Free(T[] _array)
 	{
 		if (_array == null)
@@ -86,7 +86,7 @@ public class MemoryPooledArray<T> where T : new()
 		}
 	}
 
-	// Token: 0x0600A3EB RID: 41963 RVA: 0x003D57B4 File Offset: 0x003D39B4
+	// Token: 0x0600A424 RID: 42020 RVA: 0x003D7E38 File Offset: 0x003D6038
 	public void FreeAll()
 	{
 		List<T[]>[] array = this.pools;
@@ -100,7 +100,7 @@ public class MemoryPooledArray<T> where T : new()
 		}
 	}
 
-	// Token: 0x0600A3EC RID: 41964 RVA: 0x003D5818 File Offset: 0x003D3A18
+	// Token: 0x0600A425 RID: 42021 RVA: 0x003D7E9C File Offset: 0x003D609C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int sizeToIdx(int _size)
 	{
@@ -120,7 +120,7 @@ public class MemoryPooledArray<T> where T : new()
 		return num;
 	}
 
-	// Token: 0x0600A3ED RID: 41965 RVA: 0x003D5864 File Offset: 0x003D3A64
+	// Token: 0x0600A426 RID: 42022 RVA: 0x003D7EE8 File Offset: 0x003D60E8
 	public int GetCount()
 	{
 		int num = 0;
@@ -134,7 +134,7 @@ public class MemoryPooledArray<T> where T : new()
 		return num;
 	}
 
-	// Token: 0x0600A3EE RID: 41966 RVA: 0x003D58A1 File Offset: 0x003D3AA1
+	// Token: 0x0600A427 RID: 42023 RVA: 0x003D7F25 File Offset: 0x003D6125
 	public int GetCount(int _poolIndex)
 	{
 		if (_poolIndex < 0 || _poolIndex >= this.pools.Length)
@@ -149,7 +149,7 @@ public class MemoryPooledArray<T> where T : new()
 		return list.Count;
 	}
 
-	// Token: 0x0600A3EF RID: 41967 RVA: 0x003D58C8 File Offset: 0x003D3AC8
+	// Token: 0x0600A428 RID: 42024 RVA: 0x003D7F4C File Offset: 0x003D614C
 	public long GetElementsCount()
 	{
 		int num = 0;
@@ -163,15 +163,15 @@ public class MemoryPooledArray<T> where T : new()
 		return (long)num;
 	}
 
-	// Token: 0x04007AE1 RID: 31457
+	// Token: 0x04007B05 RID: 31493
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<T[]>[] pools;
 
-	// Token: 0x04007AE2 RID: 31458
+	// Token: 0x04007B06 RID: 31494
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int[] poolSize;
 
-	// Token: 0x04007AE3 RID: 31459
+	// Token: 0x04007B07 RID: 31495
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int maxCapacity;
 }

@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000825 RID: 2085
+// Token: 0x02000826 RID: 2086
 [Preserve]
 public class NetPackagePartyActions : NetPackage
 {
-	// Token: 0x06003CFE RID: 15614 RVA: 0x00185900 File Offset: 0x00183B00
+	// Token: 0x06003D1D RID: 15645 RVA: 0x001861AC File Offset: 0x001843AC
 	public NetPackagePartyActions Setup(NetPackagePartyActions.PartyActions _operation, int _invitedByEntityID, int _invitedEntityID, int[] _partyMembers = null, string _voiceLobbyId = null)
 	{
 		this.currentOperation = _operation;
@@ -16,7 +16,7 @@ public class NetPackagePartyActions : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003CFF RID: 15615 RVA: 0x00185928 File Offset: 0x00183B28
+	// Token: 0x06003D1E RID: 15646 RVA: 0x001861D4 File Offset: 0x001843D4
 	public override void read(PooledBinaryReader _br)
 	{
 		this.currentOperation = (NetPackagePartyActions.PartyActions)_br.ReadByte();
@@ -25,7 +25,7 @@ public class NetPackagePartyActions : NetPackage
 		this.voiceLobbyId = _br.ReadString();
 	}
 
-	// Token: 0x06003D00 RID: 15616 RVA: 0x0018595C File Offset: 0x00183B5C
+	// Token: 0x06003D1F RID: 15647 RVA: 0x00186208 File Offset: 0x00184408
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -35,7 +35,7 @@ public class NetPackagePartyActions : NetPackage
 		_bw.Write(this.voiceLobbyId ?? "");
 	}
 
-	// Token: 0x06003D01 RID: 15617 RVA: 0x001859AC File Offset: 0x00183BAC
+	// Token: 0x06003D20 RID: 15648 RVA: 0x00186258 File Offset: 0x00184458
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -137,44 +137,44 @@ public class NetPackagePartyActions : NetPackage
 		}
 	}
 
-	// Token: 0x04003197 RID: 12695
+	// Token: 0x040031A9 RID: 12713
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int invitedByEntityID;
 
-	// Token: 0x04003198 RID: 12696
+	// Token: 0x040031AA RID: 12714
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int invitedEntityID;
 
-	// Token: 0x04003199 RID: 12697
+	// Token: 0x040031AB RID: 12715
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string voiceLobbyId;
 
-	// Token: 0x0400319A RID: 12698
+	// Token: 0x040031AC RID: 12716
 	[PublicizedFrom(EAccessModifier.Private)]
 	public NetPackagePartyActions.PartyActions currentOperation;
 
-	// Token: 0x0400319B RID: 12699
+	// Token: 0x040031AD RID: 12717
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int[] partyMembers;
 
-	// Token: 0x02000826 RID: 2086
+	// Token: 0x02000827 RID: 2087
 	public enum PartyActions
 	{
-		// Token: 0x0400319D RID: 12701
+		// Token: 0x040031AF RID: 12719
 		SendInvite,
-		// Token: 0x0400319E RID: 12702
+		// Token: 0x040031B0 RID: 12720
 		AcceptInvite,
-		// Token: 0x0400319F RID: 12703
+		// Token: 0x040031B1 RID: 12721
 		ChangeLead,
-		// Token: 0x040031A0 RID: 12704
+		// Token: 0x040031B2 RID: 12722
 		LeaveParty,
-		// Token: 0x040031A1 RID: 12705
+		// Token: 0x040031B3 RID: 12723
 		KickFromParty,
-		// Token: 0x040031A2 RID: 12706
+		// Token: 0x040031B4 RID: 12724
 		Disconnected,
-		// Token: 0x040031A3 RID: 12707
+		// Token: 0x040031B5 RID: 12725
 		JoinAutoParty,
-		// Token: 0x040031A4 RID: 12708
+		// Token: 0x040031B6 RID: 12726
 		SetVoiceLobby
 	}
 }

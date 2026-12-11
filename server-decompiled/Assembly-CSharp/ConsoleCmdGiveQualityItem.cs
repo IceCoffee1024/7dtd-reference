@@ -4,19 +4,19 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000227 RID: 551
+// Token: 0x02000226 RID: 550
 [Preserve]
 public class ConsoleCmdGiveQualityItem : ConsoleCmdAbstract
 {
-	// Token: 0x06001092 RID: 4242 RVA: 0x000699D9 File Offset: 0x00067BD9
+	// Token: 0x0600109C RID: 4252 RVA: 0x000699D1 File Offset: 0x00067BD1
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "giveself" };
 	}
 
-	// Token: 0x17000190 RID: 400
-	// (get) Token: 0x06001093 RID: 4243 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x1700018F RID: 399
+	// (get) Token: 0x0600109D RID: 4253 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -25,8 +25,8 @@ public class ConsoleCmdGiveQualityItem : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x17000191 RID: 401
-	// (get) Token: 0x06001094 RID: 4244 RVA: 0x0006064B File Offset: 0x0005E84B
+	// Token: 0x17000190 RID: 400
+	// (get) Token: 0x0600109E RID: 4254 RVA: 0x00060627 File Offset: 0x0005E827
 	public override DeviceFlag AllowedDeviceTypesClient
 	{
 		get
@@ -35,7 +35,7 @@ public class ConsoleCmdGiveQualityItem : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001095 RID: 4245 RVA: 0x000699EC File Offset: 0x00067BEC
+	// Token: 0x0600109F RID: 4255 RVA: 0x000699E4 File Offset: 0x00067BE4
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (GameManager.IsDedicatedServer)
@@ -89,7 +89,7 @@ public class ConsoleCmdGiveQualityItem : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001096 RID: 4246 RVA: 0x00069B38 File Offset: 0x00067D38
+	// Token: 0x060010A0 RID: 4256 RVA: 0x00069B30 File Offset: 0x00067D30
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{

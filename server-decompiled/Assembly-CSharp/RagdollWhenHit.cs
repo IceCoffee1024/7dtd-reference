@@ -5,8 +5,8 @@ using UnityEngine;
 [RequireComponent(typeof(Collider))]
 public class RagdollWhenHit : RootTransformRefEntity
 {
-	// Token: 0x17000064 RID: 100
-	// (get) Token: 0x0600060E RID: 1550 RVA: 0x0002B72B File Offset: 0x0002992B
+	// Token: 0x17000063 RID: 99
+	// (get) Token: 0x0600060D RID: 1549 RVA: 0x0002B573 File Offset: 0x00029773
 	public Entity theEntity
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -20,7 +20,7 @@ public class RagdollWhenHit : RootTransformRefEntity
 		}
 	}
 
-	// Token: 0x0600060F RID: 1551 RVA: 0x0002B760 File Offset: 0x00029960
+	// Token: 0x0600060E RID: 1550 RVA: 0x0002B5A8 File Offset: 0x000297A8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Start()
 	{
@@ -49,14 +49,14 @@ public class RagdollWhenHit : RootTransformRefEntity
 		this._offset = component3.center;
 	}
 
-	// Token: 0x06000610 RID: 1552 RVA: 0x0002B813 File Offset: 0x00029A13
+	// Token: 0x0600060F RID: 1551 RVA: 0x0002B65B File Offset: 0x0002985B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnEnable()
 	{
 		this._pos = base.transform.position;
 	}
 
-	// Token: 0x06000611 RID: 1553 RVA: 0x0002B828 File Offset: 0x00029A28
+	// Token: 0x06000610 RID: 1552 RVA: 0x0002B670 File Offset: 0x00029870
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LateUpdate()
 	{

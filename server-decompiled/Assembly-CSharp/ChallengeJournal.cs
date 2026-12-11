@@ -6,10 +6,10 @@ using Challenges;
 using UniLinq;
 using UnityEngine;
 
-// Token: 0x02000611 RID: 1553
+// Token: 0x02000610 RID: 1552
 public class ChallengeJournal
 {
-	// Token: 0x0600329B RID: 12955 RVA: 0x001492D0 File Offset: 0x001474D0
+	// Token: 0x060032B0 RID: 12976 RVA: 0x00149830 File Offset: 0x00147A30
 	public void Read(PooledBinaryReader _br)
 	{
 		this.SetupData();
@@ -64,7 +64,7 @@ public class ChallengeJournal
 		}
 	}
 
-	// Token: 0x0600329C RID: 12956 RVA: 0x001494E8 File Offset: 0x001476E8
+	// Token: 0x060032B1 RID: 12977 RVA: 0x00149A48 File Offset: 0x00147C48
 	public void Write(PooledBinaryWriter _bw)
 	{
 		string text = "";
@@ -99,7 +99,7 @@ public class ChallengeJournal
 		_bw.Write(text);
 	}
 
-	// Token: 0x0600329D RID: 12957 RVA: 0x001495F8 File Offset: 0x001477F8
+	// Token: 0x060032B2 RID: 12978 RVA: 0x00149B58 File Offset: 0x00147D58
 	public ChallengeJournal Clone()
 	{
 		ChallengeJournal challengeJournal = new ChallengeJournal();
@@ -117,7 +117,7 @@ public class ChallengeJournal
 		return challengeJournal;
 	}
 
-	// Token: 0x0600329E RID: 12958 RVA: 0x00149690 File Offset: 0x00147890
+	// Token: 0x060032B3 RID: 12979 RVA: 0x00149BF0 File Offset: 0x00147DF0
 	public void Update(World world)
 	{
 		int num = GameUtils.WorldTimeToDays(world.worldTime);
@@ -136,7 +136,7 @@ public class ChallengeJournal
 		}
 	}
 
-	// Token: 0x0600329F RID: 12959 RVA: 0x00149718 File Offset: 0x00147918
+	// Token: 0x060032B4 RID: 12980 RVA: 0x00149C78 File Offset: 0x00147E78
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetupData()
 	{
@@ -150,7 +150,7 @@ public class ChallengeJournal
 		}
 	}
 
-	// Token: 0x060032A0 RID: 12960 RVA: 0x00149790 File Offset: 0x00147990
+	// Token: 0x060032B5 RID: 12981 RVA: 0x00149CF0 File Offset: 0x00147EF0
 	public void FireEvent(MinEventTypes _eventType, MinEventParams _params)
 	{
 		if (this.eventList == null)
@@ -166,7 +166,7 @@ public class ChallengeJournal
 		}
 	}
 
-	// Token: 0x060032A1 RID: 12961 RVA: 0x001497E0 File Offset: 0x001479E0
+	// Token: 0x060032B6 RID: 12982 RVA: 0x00149D40 File Offset: 0x00147F40
 	public void ModifyValue(PassiveEffects _effect, ref float _base_val, ref float _perc_val, FastTags<TagGroup.Global> _tags)
 	{
 		for (int i = 0; i < this.CompleteChallengesForMinEvents.Count; i++)
@@ -207,7 +207,7 @@ public class ChallengeJournal
 		}
 	}
 
-	// Token: 0x060032A2 RID: 12962 RVA: 0x001498B4 File Offset: 0x00147AB4
+	// Token: 0x060032B7 RID: 12983 RVA: 0x00149E14 File Offset: 0x00148014
 	public void StartChallenges(EntityPlayerLocal player)
 	{
 		if (this.Player == null)
@@ -273,7 +273,7 @@ public class ChallengeJournal
 		}
 	}
 
-	// Token: 0x060032A3 RID: 12963 RVA: 0x00149AC8 File Offset: 0x00147CC8
+	// Token: 0x060032B8 RID: 12984 RVA: 0x0014A028 File Offset: 0x00148228
 	public void EndChallenges()
 	{
 		for (int i = 0; i < this.Challenges.Count; i++)
@@ -282,14 +282,14 @@ public class ChallengeJournal
 		}
 	}
 
-	// Token: 0x060032A4 RID: 12964 RVA: 0x00149AFD File Offset: 0x00147CFD
+	// Token: 0x060032B9 RID: 12985 RVA: 0x0014A05D File Offset: 0x0014825D
 	public void AddChallenge(Challenge challenge)
 	{
 		this.ChallengeDictionary.Add(challenge.ChallengeClass.Name, challenge);
 		this.Challenges.Add(challenge);
 	}
 
-	// Token: 0x060032A5 RID: 12965 RVA: 0x00149B24 File Offset: 0x00147D24
+	// Token: 0x060032BA RID: 12986 RVA: 0x0014A084 File Offset: 0x00148284
 	public void RemoveChallengesForGroup(ChallengeGroup challengeGroup)
 	{
 		for (int i = this.Challenges.Count - 1; i >= 0; i--)
@@ -304,7 +304,7 @@ public class ChallengeJournal
 		}
 	}
 
-	// Token: 0x060032A6 RID: 12966 RVA: 0x00149B8C File Offset: 0x00147D8C
+	// Token: 0x060032BB RID: 12987 RVA: 0x0014A0EC File Offset: 0x001482EC
 	public void ResetChallenges()
 	{
 		if (!GameManager.Instance.World.IsEditor() && !GameUtils.IsWorldEditor() && !GameUtils.IsPlaytesting())
@@ -320,7 +320,7 @@ public class ChallengeJournal
 		}
 	}
 
-	// Token: 0x060032A7 RID: 12967 RVA: 0x00149C16 File Offset: 0x00147E16
+	// Token: 0x060032BC RID: 12988 RVA: 0x0014A176 File Offset: 0x00148376
 	public void HandleChallengeRedeemed(Challenge challenge)
 	{
 		if (this.eventList.ContainsKey(challenge.ChallengeClass.Name))
@@ -329,7 +329,7 @@ public class ChallengeJournal
 		}
 	}
 
-	// Token: 0x060032A8 RID: 12968 RVA: 0x00149C3C File Offset: 0x00147E3C
+	// Token: 0x060032BD RID: 12989 RVA: 0x0014A19C File Offset: 0x0014839C
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public void HandleChallengeGroupComplete(ChallengeGroup group)
 	{
@@ -356,7 +356,7 @@ public class ChallengeJournal
 		GameManager.Instance.StartCoroutine(this.unhideRowLater(group));
 	}
 
-	// Token: 0x060032A9 RID: 12969 RVA: 0x00149D10 File Offset: 0x00147F10
+	// Token: 0x060032BE RID: 12990 RVA: 0x0014A270 File Offset: 0x00148470
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator unhideRowLater(ChallengeGroup group)
 	{
@@ -377,7 +377,7 @@ public class ChallengeJournal
 		yield break;
 	}
 
-	// Token: 0x060032AA RID: 12970 RVA: 0x00149D20 File Offset: 0x00147F20
+	// Token: 0x060032BF RID: 12991 RVA: 0x0014A280 File Offset: 0x00148480
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public Challenge GetNextChallenge(Challenge challenge)
 	{
@@ -402,7 +402,7 @@ public class ChallengeJournal
 		return challenge2;
 	}
 
-	// Token: 0x060032AB RID: 12971 RVA: 0x00149DB4 File Offset: 0x00147FB4
+	// Token: 0x060032C0 RID: 12992 RVA: 0x0014A314 File Offset: 0x00148514
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public Challenge GetNextRedeemableChallenge(Challenge challenge)
 	{
@@ -427,7 +427,7 @@ public class ChallengeJournal
 		return challenge2;
 	}
 
-	// Token: 0x060032AC RID: 12972 RVA: 0x00149E48 File Offset: 0x00148048
+	// Token: 0x060032C1 RID: 12993 RVA: 0x0014A3A8 File Offset: 0x001485A8
 	public bool HasCompletedChallenges()
 	{
 		for (int i = 0; i < this.Challenges.Count; i++)
@@ -440,7 +440,7 @@ public class ChallengeJournal
 		return false;
 	}
 
-	// Token: 0x060032AD RID: 12973 RVA: 0x00149E84 File Offset: 0x00148084
+	// Token: 0x060032C2 RID: 12994 RVA: 0x0014A3E4 File Offset: 0x001485E4
 	public void CompleteIntroChallenges()
 	{
 		for (int i = 0; i < this.Challenges.Count; i++)
@@ -460,43 +460,43 @@ public class ChallengeJournal
 		}
 	}
 
-	// Token: 0x0400280A RID: 10250
+	// Token: 0x04002812 RID: 10258
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cCurrentSaveVersion = 2;
 
-	// Token: 0x0400280B RID: 10251
+	// Token: 0x04002813 RID: 10259
 	public List<ChallengeGroupEntry> ChallengeGroups = new List<ChallengeGroupEntry>();
 
-	// Token: 0x0400280C RID: 10252
+	// Token: 0x04002814 RID: 10260
 	public Dictionary<string, Challenge> ChallengeDictionary = new Dictionary<string, Challenge>();
 
-	// Token: 0x0400280D RID: 10253
+	// Token: 0x04002815 RID: 10261
 	public List<Challenge> Challenges = new List<Challenge>();
 
-	// Token: 0x0400280E RID: 10254
+	// Token: 0x04002816 RID: 10262
 	public List<Challenge> CompleteChallengesForMinEvents = new List<Challenge>();
 
-	// Token: 0x0400280F RID: 10255
+	// Token: 0x04002817 RID: 10263
 	public List<ChallengeGroup> CompleteChallengeGroupsForMinEvents = new List<ChallengeGroup>();
 
-	// Token: 0x04002810 RID: 10256
+	// Token: 0x04002818 RID: 10264
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<string, ChallengeClass> eventList = new Dictionary<string, ChallengeClass>();
 
-	// Token: 0x04002811 RID: 10257
+	// Token: 0x04002819 RID: 10265
 	public EntityPlayerLocal Player;
 
-	// Token: 0x04002812 RID: 10258
+	// Token: 0x0400281A RID: 10266
 	public static bool AllowChallenges = true;
 
-	// Token: 0x04002813 RID: 10259
+	// Token: 0x0400281B RID: 10267
 	public static bool IntroChallengesEnabled = true;
 
-	// Token: 0x04002814 RID: 10260
+	// Token: 0x0400281C RID: 10268
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int lastDay;
 
-	// Token: 0x04002815 RID: 10261
+	// Token: 0x0400281D RID: 10269
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float lastUpdateTime;
 }

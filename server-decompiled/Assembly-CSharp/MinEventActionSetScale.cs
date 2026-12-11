@@ -3,11 +3,11 @@ using System.Globalization;
 using System.Xml.Linq;
 using UnityEngine.Scripting;
 
-// Token: 0x02000701 RID: 1793
+// Token: 0x02000700 RID: 1792
 [Preserve]
 public class MinEventActionSetScale : MinEventActionTargetedBase
 {
-	// Token: 0x06003704 RID: 14084 RVA: 0x0016A7A8 File Offset: 0x001689A8
+	// Token: 0x0600371C RID: 14108 RVA: 0x0016ADA4 File Offset: 0x00168FA4
 	public override void Execute(MinEventParams _params)
 	{
 		for (int i = 0; i < this.targets.Count; i++)
@@ -18,7 +18,7 @@ public class MinEventActionSetScale : MinEventActionTargetedBase
 		}
 	}
 
-	// Token: 0x06003705 RID: 14085 RVA: 0x0016A7F0 File Offset: 0x001689F0
+	// Token: 0x0600371D RID: 14109 RVA: 0x0016ADEC File Offset: 0x00168FEC
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -30,7 +30,7 @@ public class MinEventActionSetScale : MinEventActionTargetedBase
 		return flag;
 	}
 
-	// Token: 0x04002C37 RID: 11319
+	// Token: 0x04002C42 RID: 11330
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float scale = 1f;
 }

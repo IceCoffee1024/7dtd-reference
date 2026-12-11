@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02000932 RID: 2354
+// Token: 0x02000933 RID: 2355
 public class DesignatedAreaStore<T> where T : class, IDesignatedArea
 {
-	// Token: 0x17000760 RID: 1888
-	// (get) Token: 0x060043BC RID: 17340 RVA: 0x001A9260 File Offset: 0x001A7460
+	// Token: 0x1700075F RID: 1887
+	// (get) Token: 0x060043DB RID: 17371 RVA: 0x001A9B84 File Offset: 0x001A7D84
 	public List<T> Areas
 	{
 		get
@@ -15,8 +15,8 @@ public class DesignatedAreaStore<T> where T : class, IDesignatedArea
 		}
 	}
 
-	// Token: 0x17000761 RID: 1889
-	// (get) Token: 0x060043BD RID: 17341 RVA: 0x001A9268 File Offset: 0x001A7468
+	// Token: 0x17000760 RID: 1888
+	// (get) Token: 0x060043DC RID: 17372 RVA: 0x001A9B8C File Offset: 0x001A7D8C
 	public int Count
 	{
 		get
@@ -25,14 +25,14 @@ public class DesignatedAreaStore<T> where T : class, IDesignatedArea
 		}
 	}
 
-	// Token: 0x060043BE RID: 17342 RVA: 0x001A9275 File Offset: 0x001A7475
+	// Token: 0x060043DD RID: 17373 RVA: 0x001A9B99 File Offset: 0x001A7D99
 	public void Clear()
 	{
 		this.areas.Clear();
 		this.maxSizeX = int.MinValue;
 	}
 
-	// Token: 0x060043BF RID: 17343 RVA: 0x001A9290 File Offset: 0x001A7490
+	// Token: 0x060043DE RID: 17374 RVA: 0x001A9BB4 File Offset: 0x001A7DB4
 	public void Add(T _area)
 	{
 		this.maxSizeX = Utils.FastMax(this.maxSizeX, _area.AreaBounds.size.x);
@@ -40,7 +40,7 @@ public class DesignatedAreaStore<T> where T : class, IDesignatedArea
 		this.areas.Sort(DesignatedAreaStore<T>.sortByMinX);
 	}
 
-	// Token: 0x060043C0 RID: 17344 RVA: 0x001A92E8 File Offset: 0x001A74E8
+	// Token: 0x060043DF RID: 17375 RVA: 0x001A9C0C File Offset: 0x001A7E0C
 	public bool OverlapsBounds(Vector3i _min, Vector3i _max)
 	{
 		for (int i = 0; i < this.areas.Count; i++)
@@ -54,7 +54,7 @@ public class DesignatedAreaStore<T> where T : class, IDesignatedArea
 		return false;
 	}
 
-	// Token: 0x060043C1 RID: 17345 RVA: 0x001A9364 File Offset: 0x001A7564
+	// Token: 0x060043E0 RID: 17376 RVA: 0x001A9C88 File Offset: 0x001A7E88
 	public T GetAt(int _x, int _z, int _padding = 0)
 	{
 		T t = default(T);
@@ -89,7 +89,7 @@ public class DesignatedAreaStore<T> where T : class, IDesignatedArea
 		return t;
 	}
 
-	// Token: 0x060043C2 RID: 17346 RVA: 0x001A946C File Offset: 0x001A766C
+	// Token: 0x060043E1 RID: 17377 RVA: 0x001A9D90 File Offset: 0x001A7F90
 	public T GetOuterAt(int _x, int _z, int _depth = 0)
 	{
 		T t = default(T);
@@ -124,21 +124,21 @@ public class DesignatedAreaStore<T> where T : class, IDesignatedArea
 		return t;
 	}
 
-	// Token: 0x060043C3 RID: 17347 RVA: 0x001A95D8 File Offset: 0x001A77D8
+	// Token: 0x060043E2 RID: 17378 RVA: 0x001A9EFC File Offset: 0x001A80FC
 	public bool ContainsPoint(int _x, int _z, int _padding = 0)
 	{
 		return this.GetAt(_x, _z, _padding) != null;
 	}
 
-	// Token: 0x040036F0 RID: 14064
+	// Token: 0x04003702 RID: 14082
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<T> areas = new List<T>();
 
-	// Token: 0x040036F1 RID: 14065
+	// Token: 0x04003703 RID: 14083
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int maxSizeX = int.MinValue;
 
-	// Token: 0x040036F2 RID: 14066
+	// Token: 0x04003704 RID: 14084
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Comparison<T> sortByMinX = (T a, T b) => a.AreaBounds.xMin - b.AreaBounds.xMin;
 }

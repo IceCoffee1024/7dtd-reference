@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FC5 RID: 4037
+// Token: 0x02000FC7 RID: 4039
 [Preserve]
 public class XUiC_PartyWindow : XUiController
 {
-	// Token: 0x06007EDD RID: 32477 RVA: 0x00304348 File Offset: 0x00302548
+	// Token: 0x06007F03 RID: 32515 RVA: 0x00305BAC File Offset: 0x00303DAC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -33,7 +33,7 @@ public class XUiC_PartyWindow : XUiController
 		return true;
 	}
 
-	// Token: 0x06007EDE RID: 32478 RVA: 0x00304480 File Offset: 0x00302680
+	// Token: 0x06007F04 RID: 32516 RVA: 0x00305CE4 File Offset: 0x00303EE4
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -43,7 +43,7 @@ public class XUiC_PartyWindow : XUiController
 		this.playerDead = this.xui.playerUI.entityPlayer.IsDead();
 	}
 
-	// Token: 0x06007EDF RID: 32479 RVA: 0x00304514 File Offset: 0x00302714
+	// Token: 0x06007F05 RID: 32517 RVA: 0x00305D78 File Offset: 0x00303F78
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -52,7 +52,7 @@ public class XUiC_PartyWindow : XUiController
 		this.xui.playerUI.entityPlayer.PartyLeave -= this.Player_PartyChanged;
 	}
 
-	// Token: 0x06007EE0 RID: 32480 RVA: 0x0030458C File Offset: 0x0030278C
+	// Token: 0x06007F06 RID: 32518 RVA: 0x00305DF0 File Offset: 0x00303FF0
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -72,14 +72,14 @@ public class XUiC_PartyWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007EE1 RID: 32481 RVA: 0x0008B76F File Offset: 0x0008996F
+	// Token: 0x06007F07 RID: 32519 RVA: 0x0008B883 File Offset: 0x00089A83
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Player_PartyChanged(Party _affectedParty, EntityPlayer _player)
 	{
 		base.RefreshBindings();
 	}
 
-	// Token: 0x06007EE2 RID: 32482 RVA: 0x00304614 File Offset: 0x00302814
+	// Token: 0x06007F08 RID: 32520 RVA: 0x00305E78 File Offset: 0x00304078
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool updateVoiceState()
 	{
@@ -104,19 +104,19 @@ public class XUiC_PartyWindow : XUiController
 		return true;
 	}
 
-	// Token: 0x04005E2C RID: 24108
+	// Token: 0x04005E41 RID: 24129
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float ForcedRefreshTime = 1f;
 
-	// Token: 0x04005E2D RID: 24109
+	// Token: 0x04005E42 RID: 24130
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool voiceActive;
 
-	// Token: 0x04005E2E RID: 24110
+	// Token: 0x04005E43 RID: 24131
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool playerDead;
 
-	// Token: 0x04005E2F RID: 24111
+	// Token: 0x04005E44 RID: 24132
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float updateTime;
 }

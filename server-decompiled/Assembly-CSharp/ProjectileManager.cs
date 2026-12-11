@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x020012F2 RID: 4850
+// Token: 0x020012F7 RID: 4855
 public static class ProjectileManager
 {
-	// Token: 0x06009955 RID: 39253 RVA: 0x003A23F9 File Offset: 0x003A05F9
+	// Token: 0x0600998C RID: 39308 RVA: 0x003A47F9 File Offset: 0x003A29F9
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void init()
 	{
@@ -16,7 +16,7 @@ public static class ProjectileManager
 		Origin.Add(ProjectileManager.blockHitParent, 0);
 	}
 
-	// Token: 0x06009956 RID: 39254 RVA: 0x003A2434 File Offset: 0x003A0634
+	// Token: 0x0600998D RID: 39309 RVA: 0x003A4834 File Offset: 0x003A2A34
 	public static void Update()
 	{
 		if (ProjectileManager.projectiles == null)
@@ -43,7 +43,7 @@ public static class ProjectileManager
 		ProjectileManager.keysToRemove.Clear();
 	}
 
-	// Token: 0x06009957 RID: 39255 RVA: 0x003A2554 File Offset: 0x003A0754
+	// Token: 0x0600998E RID: 39310 RVA: 0x003A4954 File Offset: 0x003A2B54
 	public static void Cleanup()
 	{
 		ProjectileManager.keysToRemove = new List<int>();
@@ -61,7 +61,7 @@ public static class ProjectileManager
 		}
 	}
 
-	// Token: 0x06009958 RID: 39256 RVA: 0x003A25D0 File Offset: 0x003A07D0
+	// Token: 0x0600998F RID: 39311 RVA: 0x003A49D0 File Offset: 0x003A2BD0
 	public static int AddProjectileItem(Transform _transform, int _pId = -1, Vector3 _position = default(Vector3), Vector3 _movementLastFrame = default(Vector3), int _itemValueType = -1)
 	{
 		if (ProjectileManager.projectiles == null)
@@ -202,7 +202,7 @@ public static class ProjectileManager
 		return _pId;
 	}
 
-	// Token: 0x06009959 RID: 39257 RVA: 0x003A2A8C File Offset: 0x003A0C8C
+	// Token: 0x06009990 RID: 39312 RVA: 0x003A4E8C File Offset: 0x003A308C
 	public static bool RemoveProjectile(int _id, bool revive = false)
 	{
 		if (ProjectileManager.projectiles == null)
@@ -254,7 +254,7 @@ public static class ProjectileManager
 		return true;
 	}
 
-	// Token: 0x0600995A RID: 39258 RVA: 0x003A2B7C File Offset: 0x003A0D7C
+	// Token: 0x06009991 RID: 39313 RVA: 0x003A4F7C File Offset: 0x003A317C
 	public static Transform GetProjectile(int _id)
 	{
 		Transform transform = null;
@@ -265,19 +265,19 @@ public static class ProjectileManager
 		return transform;
 	}
 
-	// Token: 0x04007327 RID: 29479
+	// Token: 0x04007349 RID: 29513
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int nextId;
 
-	// Token: 0x04007328 RID: 29480
+	// Token: 0x0400734A RID: 29514
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static DictionaryKeyValueList<int, Transform> projectiles;
 
-	// Token: 0x04007329 RID: 29481
+	// Token: 0x0400734B RID: 29515
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<int> keysToRemove;
 
-	// Token: 0x0400732A RID: 29482
+	// Token: 0x0400734C RID: 29516
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Transform blockHitParent;
 }

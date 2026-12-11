@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using System.IO;
 
-// Token: 0x02000A3D RID: 2621
+// Token: 0x02000A3F RID: 2623
 public class SaveDataManager_Minimal : SaveDataManagerBase
 {
-	// Token: 0x1700088F RID: 2191
-	// (get) Token: 0x06004E7B RID: 20091 RVA: 0x001E153D File Offset: 0x001DF73D
+	// Token: 0x1700088E RID: 2190
+	// (get) Token: 0x06004E9D RID: 20125 RVA: 0x001E20A1 File Offset: 0x001E02A1
 	public static SaveDataManager_Minimal Instance
 	{
 		get
@@ -19,7 +19,7 @@ public class SaveDataManager_Minimal : SaveDataManagerBase
 		}
 	}
 
-	// Token: 0x06004E7C RID: 20092 RVA: 0x001E1558 File Offset: 0x001DF758
+	// Token: 0x06004E9E RID: 20126 RVA: 0x001E20BC File Offset: 0x001E02BC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override Stream GetStream(SaveDataManagedPath path, FileMode mode, FileAccess access, FileShare share)
 	{
@@ -50,7 +50,7 @@ public class SaveDataManager_Minimal : SaveDataManagerBase
 		return stream2;
 	}
 
-	// Token: 0x06004E7D RID: 20093 RVA: 0x001E1624 File Offset: 0x001DF824
+	// Token: 0x06004E9F RID: 20127 RVA: 0x001E2188 File Offset: 0x001E0388
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void ReturnStream(Stream stream)
 	{
@@ -70,23 +70,23 @@ public class SaveDataManager_Minimal : SaveDataManagerBase
 		}
 	}
 
-	// Token: 0x04003CE0 RID: 15584
+	// Token: 0x04003CF3 RID: 15603
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly bool concurrencyCheckEnabled = true;
 
-	// Token: 0x04003CE1 RID: 15585
+	// Token: 0x04003CF4 RID: 15604
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<SaveDataManagedPath, int> openCountMap = new Dictionary<SaveDataManagedPath, int>();
 
-	// Token: 0x04003CE2 RID: 15586
+	// Token: 0x04003CF5 RID: 15605
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<Stream, SaveDataManagedPath> streamToPathMap = new Dictionary<Stream, SaveDataManagedPath>();
 
-	// Token: 0x04003CE3 RID: 15587
+	// Token: 0x04003CF6 RID: 15606
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly object lockObj = new object();
 
-	// Token: 0x04003CE4 RID: 15588
+	// Token: 0x04003CF7 RID: 15607
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static SaveDataManager_Minimal instance;
 }

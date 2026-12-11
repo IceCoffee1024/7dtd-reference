@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x0200164E RID: 5710
+// Token: 0x02001653 RID: 5715
 public class vp_SimpleHUD : MonoBehaviour
 {
-	// Token: 0x1700152D RID: 5421
-	// (get) Token: 0x0600B2F0 RID: 45808 RVA: 0x0042C74A File Offset: 0x0042A94A
+	// Token: 0x17001533 RID: 5427
+	// (get) Token: 0x0600B329 RID: 45865 RVA: 0x0042EF2A File Offset: 0x0042D12A
 	public float m_HealthWidth
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -15,8 +15,8 @@ public class vp_SimpleHUD : MonoBehaviour
 		}
 	}
 
-	// Token: 0x1700152E RID: 5422
-	// (get) Token: 0x0600B2F1 RID: 45809 RVA: 0x0042C767 File Offset: 0x0042A967
+	// Token: 0x17001534 RID: 5428
+	// (get) Token: 0x0600B32A RID: 45866 RVA: 0x0042EF47 File Offset: 0x0042D147
 	public GUIStyle MessageStyle
 	{
 		get
@@ -31,8 +31,8 @@ public class vp_SimpleHUD : MonoBehaviour
 		}
 	}
 
-	// Token: 0x1700152F RID: 5423
-	// (get) Token: 0x0600B2F2 RID: 45810 RVA: 0x0042C7A4 File Offset: 0x0042A9A4
+	// Token: 0x17001535 RID: 5429
+	// (get) Token: 0x0600B32B RID: 45867 RVA: 0x0042EF84 File Offset: 0x0042D184
 	public GUIStyle HealthStyle
 	{
 		get
@@ -49,8 +49,8 @@ public class vp_SimpleHUD : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17001530 RID: 5424
-	// (get) Token: 0x0600B2F3 RID: 45811 RVA: 0x0042C80C File Offset: 0x0042AA0C
+	// Token: 0x17001536 RID: 5430
+	// (get) Token: 0x0600B32C RID: 45868 RVA: 0x0042EFEC File Offset: 0x0042D1EC
 	public GUIStyle AmmoStyle
 	{
 		get
@@ -67,8 +67,8 @@ public class vp_SimpleHUD : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17001531 RID: 5425
-	// (get) Token: 0x0600B2F4 RID: 45812 RVA: 0x0042C874 File Offset: 0x0042AA74
+	// Token: 0x17001537 RID: 5431
+	// (get) Token: 0x0600B32D RID: 45869 RVA: 0x0042F054 File Offset: 0x0042D254
 	public GUIStyle AmmoStyleSmall
 	{
 		get
@@ -85,7 +85,7 @@ public class vp_SimpleHUD : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600B2F5 RID: 45813 RVA: 0x0042C8DA File Offset: 0x0042AADA
+	// Token: 0x0600B32E RID: 45870 RVA: 0x0042F0BA File Offset: 0x0042D2BA
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Awake()
 	{
@@ -93,7 +93,7 @@ public class vp_SimpleHUD : MonoBehaviour
 		this.m_Audio = this.m_Player.transform.GetComponent<AudioSource>();
 	}
 
-	// Token: 0x0600B2F6 RID: 45814 RVA: 0x0042C903 File Offset: 0x0042AB03
+	// Token: 0x0600B32F RID: 45871 RVA: 0x0042F0E3 File Offset: 0x0042D2E3
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnEnable()
 	{
@@ -103,7 +103,7 @@ public class vp_SimpleHUD : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600B2F7 RID: 45815 RVA: 0x0042C91F File Offset: 0x0042AB1F
+	// Token: 0x0600B330 RID: 45872 RVA: 0x0042F0FF File Offset: 0x0042D2FF
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnDisable()
 	{
@@ -113,8 +113,8 @@ public class vp_SimpleHUD : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17001532 RID: 5426
-	// (get) Token: 0x0600B2F8 RID: 45816 RVA: 0x0042C93C File Offset: 0x0042AB3C
+	// Token: 0x17001538 RID: 5432
+	// (get) Token: 0x0600B331 RID: 45873 RVA: 0x0042F11C File Offset: 0x0042D31C
 	public string FormattedHealth
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -133,7 +133,7 @@ public class vp_SimpleHUD : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600B2F9 RID: 45817 RVA: 0x0042C9E0 File Offset: 0x0042ABE0
+	// Token: 0x0600B332 RID: 45874 RVA: 0x0042F1C0 File Offset: 0x0042D3C0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -173,7 +173,7 @@ public class vp_SimpleHUD : MonoBehaviour
 		this.AmmoColor = Color.white;
 	}
 
-	// Token: 0x0600B2FA RID: 45818 RVA: 0x0042CBBD File Offset: 0x0042ADBD
+	// Token: 0x0600B333 RID: 45875 RVA: 0x0042F39D File Offset: 0x0042D59D
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnGUI()
 	{
@@ -186,7 +186,7 @@ public class vp_SimpleHUD : MonoBehaviour
 		this.DrawText();
 	}
 
-	// Token: 0x0600B2FB RID: 45819 RVA: 0x0042CBDC File Offset: 0x0042ADDC
+	// Token: 0x0600B334 RID: 45876 RVA: 0x0042F3BC File Offset: 0x0042D5BC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DrawHealth()
 	{
@@ -200,7 +200,7 @@ public class vp_SimpleHUD : MonoBehaviour
 		GUI.color = Color.white;
 	}
 
-	// Token: 0x0600B2FC RID: 45820 RVA: 0x0042CD3C File Offset: 0x0042AF3C
+	// Token: 0x0600B335 RID: 45877 RVA: 0x0042F51C File Offset: 0x0042D71C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DrawAmmo()
 	{
@@ -223,7 +223,7 @@ public class vp_SimpleHUD : MonoBehaviour
 		this.DrawLabel("/ " + this.m_Player.CurrentWeaponClipCount.Get().ToString(), new Vector2(this.m_CurrentAmmoOffset + (float)Screen.width - 60f, (float)Screen.height - this.SmallFontOffset), new Vector2(110f, 60f), this.AmmoStyleSmall, this.AmmoColor, Color.clear, null);
 	}
 
-	// Token: 0x0600B2FD RID: 45821 RVA: 0x0042D12C File Offset: 0x0042B32C
+	// Token: 0x0600B336 RID: 45878 RVA: 0x0042F90C File Offset: 0x0042DB0C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DrawText()
 	{
@@ -241,7 +241,7 @@ public class vp_SimpleHUD : MonoBehaviour
 		GUI.color = Color.white;
 	}
 
-	// Token: 0x0600B2FE RID: 45822 RVA: 0x0042D1C4 File Offset: 0x0042B3C4
+	// Token: 0x0600B337 RID: 45879 RVA: 0x0042F9A4 File Offset: 0x0042DBA4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnMessage_HUDText(string message)
 	{
@@ -249,7 +249,7 @@ public class vp_SimpleHUD : MonoBehaviour
 		this.m_PickupMessage = message;
 	}
 
-	// Token: 0x0600B2FF RID: 45823 RVA: 0x0042D1D8 File Offset: 0x0042B3D8
+	// Token: 0x0600B338 RID: 45880 RVA: 0x0042F9B8 File Offset: 0x0042DBB8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DrawLabel(string text, Vector2 position, Vector2 scale, GUIStyle textStyle, Color textColor, Color bgColor, Texture texture)
 	{
@@ -284,21 +284,21 @@ public class vp_SimpleHUD : MonoBehaviour
 		this.m_DrawPos.y = this.m_DrawPos.y + this.m_DrawSize.y;
 	}
 
-	// Token: 0x0600B300 RID: 45824 RVA: 0x0042D33E File Offset: 0x0042B53E
+	// Token: 0x0600B339 RID: 45881 RVA: 0x0042FB1E File Offset: 0x0042DD1E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnStart_SetWeapon()
 	{
 		this.m_TargetAmmoOffset = 200f;
 	}
 
-	// Token: 0x0600B301 RID: 45825 RVA: 0x0042D34B File Offset: 0x0042B54B
+	// Token: 0x0600B33A RID: 45882 RVA: 0x0042FB2B File Offset: 0x0042DD2B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnStop_SetWeapon()
 	{
 		this.m_TargetAmmoOffset = 10f;
 	}
 
-	// Token: 0x0600B302 RID: 45826 RVA: 0x0042D358 File Offset: 0x0042B558
+	// Token: 0x0600B33B RID: 45883 RVA: 0x0042FB38 File Offset: 0x0042DD38
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnStop_Dead()
 	{
@@ -307,155 +307,155 @@ public class vp_SimpleHUD : MonoBehaviour
 		this.HealthColor = Color.white;
 	}
 
-	// Token: 0x0400865B RID: 34395
+	// Token: 0x0400867F RID: 34431
 	public bool ShowHUD = true;
 
-	// Token: 0x0400865C RID: 34396
+	// Token: 0x04008680 RID: 34432
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_FPPlayerEventHandler m_Player;
 
-	// Token: 0x0400865D RID: 34397
+	// Token: 0x04008681 RID: 34433
 	public Font BigFont;
 
-	// Token: 0x0400865E RID: 34398
+	// Token: 0x04008682 RID: 34434
 	public Font SmallFont;
 
-	// Token: 0x0400865F RID: 34399
+	// Token: 0x04008683 RID: 34435
 	public Font MessageFont;
 
-	// Token: 0x04008660 RID: 34400
+	// Token: 0x04008684 RID: 34436
 	public float BigFontOffset = 69f;
 
-	// Token: 0x04008661 RID: 34401
+	// Token: 0x04008685 RID: 34437
 	public float SmallFontOffset = 56f;
 
-	// Token: 0x04008662 RID: 34402
+	// Token: 0x04008686 RID: 34438
 	public Texture Background;
 
-	// Token: 0x04008663 RID: 34403
+	// Token: 0x04008687 RID: 34439
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Vector2 m_DrawPos = Vector2.zero;
 
-	// Token: 0x04008664 RID: 34404
+	// Token: 0x04008688 RID: 34440
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Vector2 m_DrawSize = Vector2.zero;
 
-	// Token: 0x04008665 RID: 34405
+	// Token: 0x04008689 RID: 34441
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Rect m_DrawLabelRect = new Rect(0f, 0f, 0f, 0f);
 
-	// Token: 0x04008666 RID: 34406
+	// Token: 0x0400868A RID: 34442
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Rect m_DrawShadowRect = new Rect(0f, 0f, 0f, 0f);
 
-	// Token: 0x04008667 RID: 34407
+	// Token: 0x0400868B RID: 34443
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public float m_TargetHealthOffset;
 
-	// Token: 0x04008668 RID: 34408
+	// Token: 0x0400868C RID: 34444
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public float m_CurrentHealthOffset;
 
-	// Token: 0x04008669 RID: 34409
+	// Token: 0x0400868D RID: 34445
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public float m_TargetAmmoOffset = 200f;
 
-	// Token: 0x0400866A RID: 34410
+	// Token: 0x0400868E RID: 34446
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public float m_CurrentAmmoOffset = 200f;
 
-	// Token: 0x0400866B RID: 34411
+	// Token: 0x0400868F RID: 34447
 	public Texture2D HealthIcon;
 
-	// Token: 0x0400866C RID: 34412
+	// Token: 0x04008690 RID: 34448
 	public float HealthMultiplier = 10f;
 
-	// Token: 0x0400866D RID: 34413
+	// Token: 0x04008691 RID: 34449
 	public Color HealthColor = Color.white;
 
-	// Token: 0x0400866E RID: 34414
+	// Token: 0x04008692 RID: 34450
 	public float HealthLowLevel = 2.5f;
 
-	// Token: 0x0400866F RID: 34415
+	// Token: 0x04008693 RID: 34451
 	public Color HealthLowColor = new Color(0.75f, 0f, 0f, 1f);
 
-	// Token: 0x04008670 RID: 34416
+	// Token: 0x04008694 RID: 34452
 	public AudioClip HealthLowSound;
 
-	// Token: 0x04008671 RID: 34417
+	// Token: 0x04008695 RID: 34453
 	public float HealthLowSoundInterval = 1f;
 
-	// Token: 0x04008672 RID: 34418
+	// Token: 0x04008696 RID: 34454
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public float m_FormattedHealth;
 
-	// Token: 0x04008673 RID: 34419
+	// Token: 0x04008697 RID: 34455
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public float m_NextAllowedPlayHealthLowSoundTime;
 
-	// Token: 0x04008674 RID: 34420
+	// Token: 0x04008698 RID: 34456
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public AudioSource m_Audio;
 
-	// Token: 0x04008675 RID: 34421
+	// Token: 0x04008699 RID: 34457
 	public Color AmmoColor = Color.white;
 
-	// Token: 0x04008676 RID: 34422
+	// Token: 0x0400869A RID: 34458
 	public Color AmmoLowColor = new Color(0f, 0f, 0f, 1f);
 
-	// Token: 0x04008677 RID: 34423
+	// Token: 0x0400869B RID: 34459
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public string m_PickupMessage = "";
 
-	// Token: 0x04008678 RID: 34424
+	// Token: 0x0400869C RID: 34460
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Color m_MessageColor = new Color(1f, 1f, 1f, 2f);
 
-	// Token: 0x04008679 RID: 34425
+	// Token: 0x0400869D RID: 34461
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Color m_InvisibleColor = new Color(0f, 0f, 0f, 0f);
 
-	// Token: 0x0400867A RID: 34426
+	// Token: 0x0400869E RID: 34462
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Color m_TranspBlack = new Color(0f, 0f, 0f, 0.5f);
 
-	// Token: 0x0400867B RID: 34427
+	// Token: 0x0400869F RID: 34463
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Color m_TranspWhite = new Color(1f, 1f, 1f, 0.5f);
 
-	// Token: 0x0400867C RID: 34428
+	// Token: 0x040086A0 RID: 34464
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public static GUIStyle m_MessageStyle;
 
-	// Token: 0x0400867D RID: 34429
+	// Token: 0x040086A1 RID: 34465
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public GUIStyle m_HealthStyle;
 
-	// Token: 0x0400867E RID: 34430
+	// Token: 0x040086A2 RID: 34466
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public GUIStyle m_AmmoStyle;
 
-	// Token: 0x0400867F RID: 34431
+	// Token: 0x040086A3 RID: 34467
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public GUIStyle m_AmmoStyleSmall;

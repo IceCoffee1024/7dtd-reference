@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020007C5 RID: 1989
+// Token: 0x020007C6 RID: 1990
 [Preserve]
 public class NetPackageChunkRemove : NetPackage
 {
-	// Token: 0x1700063D RID: 1597
-	// (get) Token: 0x06003B00 RID: 15104 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x1700063C RID: 1596
+	// (get) Token: 0x06003B1F RID: 15135 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override int Channel
 	{
 		get
@@ -15,27 +15,27 @@ public class NetPackageChunkRemove : NetPackage
 		}
 	}
 
-	// Token: 0x06003B01 RID: 15105 RVA: 0x0017E0F6 File Offset: 0x0017C2F6
+	// Token: 0x06003B20 RID: 15136 RVA: 0x0017E9A2 File Offset: 0x0017CBA2
 	public NetPackageChunkRemove Setup(long _chunkKey)
 	{
 		this.chunkKey = _chunkKey;
 		return this;
 	}
 
-	// Token: 0x06003B02 RID: 15106 RVA: 0x0017E100 File Offset: 0x0017C300
+	// Token: 0x06003B21 RID: 15137 RVA: 0x0017E9AC File Offset: 0x0017CBAC
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.chunkKey = _reader.ReadInt64();
 	}
 
-	// Token: 0x06003B03 RID: 15107 RVA: 0x0017E10E File Offset: 0x0017C30E
+	// Token: 0x06003B22 RID: 15138 RVA: 0x0017E9BA File Offset: 0x0017CBBA
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
 		_writer.Write(this.chunkKey);
 	}
 
-	// Token: 0x06003B04 RID: 15108 RVA: 0x0017E123 File Offset: 0x0017C323
+	// Token: 0x06003B23 RID: 15139 RVA: 0x0017E9CF File Offset: 0x0017CBCF
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -45,8 +45,8 @@ public class NetPackageChunkRemove : NetPackage
 		_callbacks.RemoveChunk(this.chunkKey);
 	}
 
-	// Token: 0x1700063E RID: 1598
-	// (get) Token: 0x06003B05 RID: 15109 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x1700063D RID: 1597
+	// (get) Token: 0x06003B24 RID: 15140 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -55,7 +55,7 @@ public class NetPackageChunkRemove : NetPackage
 		}
 	}
 
-	// Token: 0x04003019 RID: 12313
+	// Token: 0x0400302B RID: 12331
 	[PublicizedFrom(EAccessModifier.Private)]
 	public long chunkKey;
 }

@@ -7,12 +7,12 @@ using RaycastPathing;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020004A1 RID: 1185
+// Token: 0x020004A0 RID: 1184
 [Preserve]
 public class EntityDrone : EntityNPC, ILockable
 {
-	// Token: 0x1700041E RID: 1054
-	// (get) Token: 0x0600245D RID: 9309 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x1700041D RID: 1053
+	// (get) Token: 0x06002467 RID: 9319 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool IsValidAimAssistSlowdownTarget
 	{
 		get
@@ -21,8 +21,8 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x1700041F RID: 1055
-	// (get) Token: 0x0600245E RID: 9310 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x1700041E RID: 1054
+	// (get) Token: 0x06002468 RID: 9320 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool IsValidAimAssistSnapTarget
 	{
 		get
@@ -31,8 +31,8 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x17000420 RID: 1056
-	// (get) Token: 0x0600245F RID: 9311 RVA: 0x000DF010 File Offset: 0x000DD210
+	// Token: 0x1700041F RID: 1055
+	// (get) Token: 0x06002469 RID: 9321 RVA: 0x000DF0E8 File Offset: 0x000DD2E8
 	public DroneLightManager lightManager
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -46,8 +46,8 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x17000421 RID: 1057
-	// (get) Token: 0x06002460 RID: 9312 RVA: 0x000DF036 File Offset: 0x000DD236
+	// Token: 0x17000420 RID: 1056
+	// (get) Token: 0x0600246A RID: 9322 RVA: 0x000DF10E File Offset: 0x000DD30E
 	public float TimeSinceCreation
 	{
 		get
@@ -60,27 +60,27 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x06002461 RID: 9313 RVA: 0x000DF058 File Offset: 0x000DD258
+	// Token: 0x0600246B RID: 9323 RVA: 0x000DF130 File Offset: 0x000DD330
 	public static bool IsValidForLocalPlayer()
 	{
 		PersistentPlayerData playerData = GameManager.Instance.GetPersistentPlayerList().GetPlayerData(PlatformManager.InternalLocalUserIdentifier);
 		return playerData != null && EntityDrone.isValidForPlayer(GameManager.Instance.World.GetEntity(playerData.EntityId) as EntityPlayerLocal);
 	}
 
-	// Token: 0x06002462 RID: 9314 RVA: 0x000DF09E File Offset: 0x000DD29E
+	// Token: 0x0600246C RID: 9324 RVA: 0x000DF176 File Offset: 0x000DD376
 	public static bool isValidForPlayer(int entityId)
 	{
 		return GameManager.Instance.GetPersistentPlayerList().GetPlayerDataFromEntityID(entityId) != null && EntityDrone.isValidForPlayer(GameManager.Instance.World.GetEntity(entityId) as EntityAlive);
 	}
 
-	// Token: 0x06002463 RID: 9315 RVA: 0x000DF0D0 File Offset: 0x000DD2D0
+	// Token: 0x0600246D RID: 9325 RVA: 0x000DF1A8 File Offset: 0x000DD3A8
 	public static bool isValidForEntity(int entityId)
 	{
 		EntityAlive entityAlive = GameManager.Instance.World.GetEntity(entityId) as EntityAlive;
 		return entityAlive && EntityDrone.isValidForPlayer(entityAlive);
 	}
 
-	// Token: 0x06002464 RID: 9316 RVA: 0x000DF104 File Offset: 0x000DD304
+	// Token: 0x0600246E RID: 9326 RVA: 0x000DF1DC File Offset: 0x000DD3DC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool isValidForPlayer(EntityAlive entityAlive)
 	{
@@ -94,7 +94,7 @@ public class EntityDrone : EntityNPC, ILockable
 		return true;
 	}
 
-	// Token: 0x06002465 RID: 9317 RVA: 0x000DF144 File Offset: 0x000DD344
+	// Token: 0x0600246F RID: 9327 RVA: 0x000DF21C File Offset: 0x000DD41C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int GetItemClassId()
 	{
@@ -109,13 +109,13 @@ public class EntityDrone : EntityNPC, ILockable
 		return -1;
 	}
 
-	// Token: 0x06002466 RID: 9318 RVA: 0x000DF18A File Offset: 0x000DD38A
+	// Token: 0x06002470 RID: 9328 RVA: 0x000DF262 File Offset: 0x000DD462
 	public void PrepareToSpawn()
 	{
 		this.PlayWakeupAnim = true;
 	}
 
-	// Token: 0x06002467 RID: 9319 RVA: 0x000DF194 File Offset: 0x000DD394
+	// Token: 0x06002471 RID: 9329 RVA: 0x000DF26C File Offset: 0x000DD46C
 	public void OnApplyToEntity(int orderState)
 	{
 		if (orderState < 0)
@@ -141,9 +141,9 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x06002468 RID: 9320 RVA: 0x000DF1D8 File Offset: 0x000DD3D8
+	// Token: 0x06002472 RID: 9330 RVA: 0x000DF2B0 File Offset: 0x000DD4B0
 	[PublicizedFrom(EAccessModifier.Private)]
-	public void DebugDroneLog(EntityDrone.LoggingTypes logType, string format, params object[] args)
+	public void DebugDroneLog(EntityDrone.LoggingTypes logType, string format)
 	{
 		int num = 0;
 		switch (logType)
@@ -160,25 +160,25 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 		if (num == 1)
 		{
-			Log.Warning(format, args);
+			Log.Warning(format);
 			return;
 		}
 		if (num != 2)
 		{
-			Log.Out(format, args);
+			Log.Out(format);
 			return;
 		}
-		Log.Error(format, args);
+		Log.Error(format);
 	}
 
-	// Token: 0x06002469 RID: 9321 RVA: 0x000DF234 File Offset: 0x000DD434
+	// Token: 0x06002473 RID: 9331 RVA: 0x000DF309 File Offset: 0x000DD509
 	[PublicizedFrom(EAccessModifier.Private)]
-	public void DebugDroneLog(string format, params object[] args)
+	public void DebugDroneLog(string format)
 	{
-		this.DebugDroneLog(EntityDrone.LoggingTypes.Any, format, args);
+		this.DebugDroneLog(EntityDrone.LoggingTypes.Any, format);
 	}
 
-	// Token: 0x0600246A RID: 9322 RVA: 0x000DF23F File Offset: 0x000DD43F
+	// Token: 0x06002474 RID: 9332 RVA: 0x000DF313 File Offset: 0x000DD513
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Awake()
 	{
@@ -187,7 +187,7 @@ public class EntityDrone : EntityNPC, ILockable
 		this.isLocked = true;
 	}
 
-	// Token: 0x0600246B RID: 9323 RVA: 0x000DF25C File Offset: 0x000DD45C
+	// Token: 0x06002475 RID: 9333 RVA: 0x000DF330 File Offset: 0x000DD530
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new void LateUpdate()
 	{
@@ -207,13 +207,13 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x0600246C RID: 9324 RVA: 0x000DF3AC File Offset: 0x000DD5AC
+	// Token: 0x06002476 RID: 9334 RVA: 0x000DF480 File Offset: 0x000DD680
 	public override void Init(int _entityClass, EntityInstanceAssets _assets, EModelInstanceAssets _eModelAssets)
 	{
 		base.Init(_entityClass, _assets, _eModelAssets);
 	}
 
-	// Token: 0x0600246D RID: 9325 RVA: 0x000DF3B8 File Offset: 0x000DD5B8
+	// Token: 0x06002477 RID: 9335 RVA: 0x000DF48C File Offset: 0x000DD68C
 	public override void PostInit()
 	{
 		float num = 1f / base.transform.localScale.x;
@@ -232,7 +232,7 @@ public class EntityDrone : EntityNPC, ILockable
 		this.prefabColor = this.GetPaintColor();
 	}
 
-	// Token: 0x0600246E RID: 9326 RVA: 0x000DF484 File Offset: 0x000DD684
+	// Token: 0x06002478 RID: 9336 RVA: 0x000DF558 File Offset: 0x000DD758
 	public override void OnAddedToWorld()
 	{
 		base.OnAddedToWorld();
@@ -267,7 +267,7 @@ public class EntityDrone : EntityNPC, ILockable
 		this.creationTime = Time.time;
 	}
 
-	// Token: 0x0600246F RID: 9327 RVA: 0x000DF5B8 File Offset: 0x000DD7B8
+	// Token: 0x06002479 RID: 9337 RVA: 0x000DF68C File Offset: 0x000DD88C
 	public override void OnEntityUnload()
 	{
 		Origin.OriginChanged = (Action<Vector3>)Delegate.Remove(Origin.OriginChanged, new Action<Vector3>(this.OnOriginChanged));
@@ -287,25 +287,25 @@ public class EntityDrone : EntityNPC, ILockable
 		base.OnEntityUnload();
 	}
 
-	// Token: 0x06002470 RID: 9328 RVA: 0x000DF64C File Offset: 0x000DD84C
+	// Token: 0x0600247A RID: 9338 RVA: 0x000DF720 File Offset: 0x000DD920
 	public override bool CanUpdateEntity()
 	{
 		return base.CanUpdateEntity();
 	}
 
-	// Token: 0x06002471 RID: 9329 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x0600247B RID: 9339 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool CanNavigatePath()
 	{
 		return true;
 	}
 
-	// Token: 0x06002472 RID: 9330 RVA: 0x000DF654 File Offset: 0x000DD854
+	// Token: 0x0600247C RID: 9340 RVA: 0x000DF728 File Offset: 0x000DD928
 	public override void SetPosition(Vector3 _pos, bool _bUpdatePhysics = true)
 	{
 		base.SetPosition(_pos, _bUpdatePhysics);
 	}
 
-	// Token: 0x06002473 RID: 9331 RVA: 0x000DF660 File Offset: 0x000DD860
+	// Token: 0x0600247D RID: 9341 RVA: 0x000DF734 File Offset: 0x000DD934
 	public override float GetEyeHeight()
 	{
 		if (this.head == null)
@@ -315,39 +315,39 @@ public class EntityDrone : EntityNPC, ILockable
 		return this.head.position.y - base.transform.position.y;
 	}
 
-	// Token: 0x06002474 RID: 9332 RVA: 0x000DF6B4 File Offset: 0x000DD8B4
+	// Token: 0x0600247E RID: 9342 RVA: 0x000DF788 File Offset: 0x000DD988
 	public override Ray GetLookRay()
 	{
 		return new Ray(this.position + new Vector3(0f, this.GetEyeHeight(), 0f), (base.GetAttackTarget() == null) ? this.GetLookVector() : (base.GetAttackTarget().getChestPosition() - this.position).normalized);
 	}
 
-	// Token: 0x06002475 RID: 9333 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x0600247F RID: 9343 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool CanBePushed()
 	{
 		return true;
 	}
 
-	// Token: 0x06002476 RID: 9334 RVA: 0x000DF71A File Offset: 0x000DD91A
+	// Token: 0x06002480 RID: 9344 RVA: 0x000DF7EE File Offset: 0x000DD9EE
 	public override float GetWeight()
 	{
 		return base.GetWeight();
 	}
 
-	// Token: 0x06002477 RID: 9335 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06002481 RID: 9345 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool IsDead()
 	{
 		return false;
 	}
 
-	// Token: 0x06002478 RID: 9336 RVA: 0x000DF722 File Offset: 0x000DD922
+	// Token: 0x06002482 RID: 9346 RVA: 0x000DF7F6 File Offset: 0x000DD9F6
 	public override bool IsAttackValid()
 	{
 		return this.activeWeapon != null && this.activeWeapon.canFire();
 	}
 
-	// Token: 0x17000422 RID: 1058
-	// (get) Token: 0x06002479 RID: 9337 RVA: 0x000D1EC9 File Offset: 0x000D00C9
-	// (set) Token: 0x0600247A RID: 9338 RVA: 0x000DF73C File Offset: 0x000DD93C
+	// Token: 0x17000421 RID: 1057
+	// (get) Token: 0x06002483 RID: 9347 RVA: 0x000D1FA5 File Offset: 0x000D01A5
+	// (set) Token: 0x06002484 RID: 9348 RVA: 0x000DF810 File Offset: 0x000DDA10
 	public override int Health
 	{
 		get
@@ -365,7 +365,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x0600247B RID: 9339 RVA: 0x000DF788 File Offset: 0x000DD988
+	// Token: 0x06002485 RID: 9349 RVA: 0x000DF85C File Offset: 0x000DDA5C
 	public override int DamageEntity(DamageSource _damageSource, int _strength, bool _criticalHit, float _impulseScale)
 	{
 		int num = Mathf.RoundToInt((float)_strength * this.armorDamageReduction);
@@ -377,7 +377,7 @@ public class EntityDrone : EntityNPC, ILockable
 		return base.DamageEntity(_damageSource, num, _criticalHit, _impulseScale);
 	}
 
-	// Token: 0x0600247C RID: 9340 RVA: 0x000DF7F8 File Offset: 0x000DD9F8
+	// Token: 0x06002486 RID: 9350 RVA: 0x000DF8CC File Offset: 0x000DDACC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void HandleNavObject()
 	{
@@ -403,7 +403,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x0600247D RID: 9341 RVA: 0x000DF8B0 File Offset: 0x000DDAB0
+	// Token: 0x06002487 RID: 9351 RVA: 0x000DF984 File Offset: 0x000DDB84
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void AddCharacterController()
 	{
@@ -421,37 +421,37 @@ public class EntityDrone : EntityNPC, ILockable
 		this.setNoClip(true);
 	}
 
-	// Token: 0x0600247E RID: 9342 RVA: 0x00041024 File Offset: 0x0003F224
+	// Token: 0x06002488 RID: 9352 RVA: 0x00040FBC File Offset: 0x0003F1BC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override float GetPushBoundsVertical()
 	{
 		return 1f;
 	}
 
-	// Token: 0x0600247F RID: 9343 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06002489 RID: 9353 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void PlayStepSound(float _volume)
 	{
 	}
 
-	// Token: 0x06002480 RID: 9344 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600248A RID: 9354 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void updateStepSound(float _distX, float _distZ, float _rotYDelta)
 	{
 	}
 
-	// Token: 0x06002481 RID: 9345 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x0600248B RID: 9355 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsIgnoredByAI()
 	{
 		return true;
 	}
 
-	// Token: 0x06002482 RID: 9346 RVA: 0x000DF90B File Offset: 0x000DDB0B
+	// Token: 0x0600248C RID: 9356 RVA: 0x000DF9DF File Offset: 0x000DDBDF
 	public override string ToString()
 	{
 		return string.Format("[type={0}, id={1}, belongsPlayerId={2}]", base.GetType(), this.entityId, this.belongsPlayerId);
 	}
 
-	// Token: 0x06002483 RID: 9347 RVA: 0x000DF934 File Offset: 0x000DDB34
+	// Token: 0x0600248D RID: 9357 RVA: 0x000DFA08 File Offset: 0x000DDC08
 	public override void Write(PooledBinaryWriter _bw, StreamModeWrite _eStreamMode)
 	{
 		base.Write(_bw, _eStreamMode);
@@ -464,7 +464,7 @@ public class EntityDrone : EntityNPC, ILockable
 		this.WriteSyncData(_bw, num);
 	}
 
-	// Token: 0x06002484 RID: 9348 RVA: 0x000DF98C File Offset: 0x000DDB8C
+	// Token: 0x0600248E RID: 9358 RVA: 0x000DFA60 File Offset: 0x000DDC60
 	public override void Read(byte _version, PooledBinaryReader _br, StreamModeRead _eStreamMode)
 	{
 		base.Read(_version, _br, _eStreamMode);
@@ -476,7 +476,7 @@ public class EntityDrone : EntityNPC, ILockable
 		this.ReadSyncData(_br, num, 0);
 	}
 
-	// Token: 0x06002485 RID: 9349 RVA: 0x000DF9E0 File Offset: 0x000DDBE0
+	// Token: 0x0600248F RID: 9359 RVA: 0x000DFAB4 File Offset: 0x000DDCB4
 	public override void OnUpdateEntity()
 	{
 		base.OnUpdateEntity();
@@ -542,7 +542,7 @@ public class EntityDrone : EntityNPC, ILockable
 		this.updateDroneServiceMenu();
 	}
 
-	// Token: 0x06002486 RID: 9350 RVA: 0x000DFC0C File Offset: 0x000DDE0C
+	// Token: 0x06002490 RID: 9360 RVA: 0x000DFCE0 File Offset: 0x000DDEE0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void updateTasks()
 	{
@@ -599,7 +599,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x06002487 RID: 9351 RVA: 0x000DFDD4 File Offset: 0x000DDFD4
+	// Token: 0x06002491 RID: 9361 RVA: 0x000DFEA8 File Offset: 0x000DE0A8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void InitLocalActivationCommands(Action<EntityActivationCommand> _addCallback)
 	{
@@ -622,7 +622,7 @@ public class EntityDrone : EntityNPC, ILockable
 		_addCallback(new EntityActivationCommand("drone_command_heal", "cardio", null, null));
 	}
 
-	// Token: 0x06002488 RID: 9352 RVA: 0x000DFF70 File Offset: 0x000DE170
+	// Token: 0x06002492 RID: 9362 RVA: 0x000E0044 File Offset: 0x000DE244
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void ReorderActivationCommands(List<EntityActivationCommand> _commands)
 	{
@@ -632,7 +632,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x06002489 RID: 9353 RVA: 0x000DFF90 File Offset: 0x000DE190
+	// Token: 0x06002493 RID: 9363 RVA: 0x000E0064 File Offset: 0x000DE264
 	public override bool AllowActivationCommand(ReadOnlySpan<char> _commandName, EntityPlayerLocal _playerFocusing)
 	{
 		if (this.IsDead())
@@ -735,7 +735,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x0600248A RID: 9354 RVA: 0x000E0260 File Offset: 0x000DE460
+	// Token: 0x06002494 RID: 9364 RVA: 0x000E0334 File Offset: 0x000DE534
 	public override string GetActivationText()
 	{
 		GameManager instance = GameManager.Instance;
@@ -763,7 +763,7 @@ public class EntityDrone : EntityNPC, ILockable
 		return text2;
 	}
 
-	// Token: 0x0600248B RID: 9355 RVA: 0x000E0314 File Offset: 0x000DE514
+	// Token: 0x06002495 RID: 9365 RVA: 0x000E03E8 File Offset: 0x000DE5E8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnEntityActivated(EntityActivationCommand _command, EntityPlayerLocal _playerFocusing)
 	{
@@ -776,13 +776,13 @@ public class EntityDrone : EntityNPC, ILockable
 		LockManager.Instance.LockRequestLocal(this, 0);
 	}
 
-	// Token: 0x0600248C RID: 9356 RVA: 0x000E037C File Offset: 0x000DE57C
+	// Token: 0x06002496 RID: 9366 RVA: 0x000E0450 File Offset: 0x000DE650
 	public void StopUIInteraction()
 	{
 		this.stopInteraction(234);
 	}
 
-	// Token: 0x0600248D RID: 9357 RVA: 0x000E038C File Offset: 0x000DE58C
+	// Token: 0x06002497 RID: 9367 RVA: 0x000E0460 File Offset: 0x000DE660
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void startInteraction(ReadOnlySpan<char> _commandName)
 	{
@@ -875,7 +875,7 @@ public class EntityDrone : EntityNPC, ILockable
 		this.stopInteraction(0);
 	}
 
-	// Token: 0x0600248E RID: 9358 RVA: 0x000E0601 File Offset: 0x000DE801
+	// Token: 0x06002498 RID: 9368 RVA: 0x000E06D5 File Offset: 0x000DE8D5
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void stopInteraction(ushort syncFlags = 0)
 	{
@@ -886,7 +886,7 @@ public class EntityDrone : EntityNPC, ILockable
 		LockManager.Instance.UnlockRequestLocal();
 	}
 
-	// Token: 0x0600248F RID: 9359 RVA: 0x000E0618 File Offset: 0x000DE818
+	// Token: 0x06002499 RID: 9369 RVA: 0x000E06EC File Offset: 0x000DE8EC
 	public void OpenStorageFromDialog(Entity _entityFocusing)
 	{
 		LocalPlayerUI uiforPlayer = LocalPlayerUI.GetUIForPlayer(_entityFocusing as EntityPlayerLocal);
@@ -895,7 +895,7 @@ public class EntityDrone : EntityNPC, ILockable
 		LockManager.Instance.LockRequestLocal(this, 0);
 	}
 
-	// Token: 0x06002490 RID: 9360 RVA: 0x000E0650 File Offset: 0x000DE850
+	// Token: 0x0600249A RID: 9370 RVA: 0x000E0724 File Offset: 0x000DE924
 	public void ToggleOrderState()
 	{
 		EntityDrone.Orders orders = this.orderState;
@@ -911,7 +911,7 @@ public class EntityDrone : EntityNPC, ILockable
 		this.FollowMode();
 	}
 
-	// Token: 0x06002491 RID: 9361 RVA: 0x000E0679 File Offset: 0x000DE879
+	// Token: 0x0600249B RID: 9371 RVA: 0x000E074D File Offset: 0x000DE94D
 	public void ToggleHealAllies()
 	{
 		this.playVO("drone_command", true, 1f);
@@ -919,7 +919,7 @@ public class EntityDrone : EntityNPC, ILockable
 		this.SendSyncData(256);
 	}
 
-	// Token: 0x06002492 RID: 9362 RVA: 0x000E06A8 File Offset: 0x000DE8A8
+	// Token: 0x0600249C RID: 9372 RVA: 0x000E077C File Offset: 0x000DE97C
 	public void ToggleAttackMode()
 	{
 		this.playVO("drone_command", true, 1f);
@@ -936,7 +936,7 @@ public class EntityDrone : EntityNPC, ILockable
 		this.SetAttacKMode(EntityDrone.AttackMode.Passive);
 	}
 
-	// Token: 0x06002493 RID: 9363 RVA: 0x000E06E4 File Offset: 0x000DE8E4
+	// Token: 0x0600249D RID: 9373 RVA: 0x000E07B8 File Offset: 0x000DE9B8
 	public void ToggleLightAction()
 	{
 		this.IsFlashlightOn = !this.IsFlashlightOn;
@@ -944,7 +944,7 @@ public class EntityDrone : EntityNPC, ILockable
 		this.SendSyncData(64);
 	}
 
-	// Token: 0x06002494 RID: 9364 RVA: 0x000E070C File Offset: 0x000DE90C
+	// Token: 0x0600249E RID: 9374 RVA: 0x000E07E0 File Offset: 0x000DE9E0
 	public void ToggleQuietMode()
 	{
 		this.isQuietMode = !this.isQuietMode;
@@ -958,7 +958,7 @@ public class EntityDrone : EntityNPC, ILockable
 		this.stopInteraction(32);
 	}
 
-	// Token: 0x06002495 RID: 9365 RVA: 0x000E0760 File Offset: 0x000DE960
+	// Token: 0x0600249F RID: 9375 RVA: 0x000E0834 File Offset: 0x000DEA34
 	public void DoRepairAction(LocalPlayerUI playerUI)
 	{
 		string text = "resourceRepairKit";
@@ -980,7 +980,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x06002496 RID: 9366 RVA: 0x000E07F4 File Offset: 0x000DE9F4
+	// Token: 0x060024A0 RID: 9376 RVA: 0x000E08C8 File Offset: 0x000DEAC8
 	public void HealRequest()
 	{
 		if (!this.healWeapon.hasHealingItem())
@@ -1004,7 +1004,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x06002497 RID: 9367 RVA: 0x000E0897 File Offset: 0x000DEA97
+	// Token: 0x060024A1 RID: 9377 RVA: 0x000E096B File Offset: 0x000DEB6B
 	public void ProcessDialog(string _dialogId)
 	{
 		if (!string.IsNullOrEmpty(_dialogId) && _dialogId.EqualsCaseInsensitive("trader_response_nevermind"))
@@ -1013,7 +1013,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x06002498 RID: 9368 RVA: 0x000E08C0 File Offset: 0x000DEAC0
+	// Token: 0x060024A2 RID: 9378 RVA: 0x000E0994 File Offset: 0x000DEB94
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void startDialog(Entity _entityFocusing)
 	{
@@ -1024,7 +1024,7 @@ public class EntityDrone : EntityNPC, ILockable
 		this.playVO("drone_greeting", false, 1f);
 	}
 
-	// Token: 0x06002499 RID: 9369 RVA: 0x000E0920 File Offset: 0x000DEB20
+	// Token: 0x060024A3 RID: 9379 RVA: 0x000E09F4 File Offset: 0x000DEBF4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void openStorageWindow(LocalPlayerUI playerUI)
 	{
@@ -1039,7 +1039,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}, false);
 	}
 
-	// Token: 0x0600249A RID: 9370 RVA: 0x000E0994 File Offset: 0x000DEB94
+	// Token: 0x060024A4 RID: 9380 RVA: 0x000E0A68 File Offset: 0x000DEC68
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void doKeypadAction(LocalPlayerUI playerUI)
 	{
@@ -1051,18 +1051,18 @@ public class EntityDrone : EntityNPC, ILockable
 		});
 	}
 
-	// Token: 0x0600249B RID: 9371 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060024A5 RID: 9381 RVA: 0x000027FC File Offset: 0x000009FC
 	public void OnWakeUp()
 	{
 	}
 
-	// Token: 0x0600249C RID: 9372 RVA: 0x000E09D9 File Offset: 0x000DEBD9
+	// Token: 0x060024A6 RID: 9382 RVA: 0x000E0AAD File Offset: 0x000DECAD
 	public void SetItemValueToLoad(ItemValue itemValue)
 	{
 		this.itemvalueToLoad = itemValue.Clone();
 	}
 
-	// Token: 0x0600249D RID: 9373 RVA: 0x000E09E8 File Offset: 0x000DEBE8
+	// Token: 0x060024A7 RID: 9383 RVA: 0x000E0ABC File Offset: 0x000DECBC
 	public void LoadMods()
 	{
 		Vector2i size = LootContainer.GetLootContainer("roboticDrone", true).size;
@@ -1231,14 +1231,14 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x0600249E RID: 9374 RVA: 0x000E0EA7 File Offset: 0x000DF0A7
+	// Token: 0x060024A8 RID: 9384 RVA: 0x000E0F7B File Offset: 0x000DF17B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void initWorldValues(bool value)
 	{
 		this.bWillRespawn = value;
 	}
 
-	// Token: 0x0600249F RID: 9375 RVA: 0x000E0EB0 File Offset: 0x000DF0B0
+	// Token: 0x060024A9 RID: 9385 RVA: 0x000E0F84 File Offset: 0x000DF184
 	public void SyncOwnerData()
 	{
 		if (this.isOwnerSyncPending)
@@ -1273,7 +1273,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024A0 RID: 9376 RVA: 0x000E0F78 File Offset: 0x000DF178
+	// Token: 0x060024AA RID: 9386 RVA: 0x000E104C File Offset: 0x000DF24C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void notifySyncOwner()
 	{
@@ -1296,20 +1296,20 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024A1 RID: 9377 RVA: 0x000E1037 File Offset: 0x000DF237
+	// Token: 0x060024AB RID: 9387 RVA: 0x000E110B File Offset: 0x000DF30B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool belongsToPlayerId(int id)
 	{
 		return this.belongsPlayerId == id;
 	}
 
-	// Token: 0x060024A2 RID: 9378 RVA: 0x000E1042 File Offset: 0x000DF242
+	// Token: 0x060024AC RID: 9388 RVA: 0x000E1116 File Offset: 0x000DF316
 	public Color GetPaintColor()
 	{
 		return base.transform.FindRecursive("BaseMesh").GetComponentInChildren<Renderer>().sharedMaterial.color;
 	}
 
-	// Token: 0x060024A3 RID: 9379 RVA: 0x000E1064 File Offset: 0x000DF264
+	// Token: 0x060024AD RID: 9389 RVA: 0x000E1138 File Offset: 0x000DF338
 	public void SetPaint(string childName, Color color)
 	{
 		Transform transform = base.transform.FindRecursive(childName);
@@ -1323,12 +1323,12 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x17000423 RID: 1059
-	// (get) Token: 0x060024A4 RID: 9380 RVA: 0x000E10B6 File Offset: 0x000DF2B6
-	// (set) Token: 0x060024A5 RID: 9381 RVA: 0x000E10BE File Offset: 0x000DF2BE
+	// Token: 0x17000422 RID: 1058
+	// (get) Token: 0x060024AE RID: 9390 RVA: 0x000E118A File Offset: 0x000DF38A
+	// (set) Token: 0x060024AF RID: 9391 RVA: 0x000E1192 File Offset: 0x000DF392
 	public bool PlayWakeupAnim { get; set; }
 
-	// Token: 0x060024A6 RID: 9382 RVA: 0x000E10C8 File Offset: 0x000DF2C8
+	// Token: 0x060024B0 RID: 9392 RVA: 0x000E119C File Offset: 0x000DF39C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void playWakeupAnim()
 	{
@@ -1341,7 +1341,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024A7 RID: 9383 RVA: 0x000E1118 File Offset: 0x000DF318
+	// Token: 0x060024B1 RID: 9393 RVA: 0x000E11EC File Offset: 0x000DF3EC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void playIdleAnim()
 	{
@@ -1354,7 +1354,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024A8 RID: 9384 RVA: 0x000E1170 File Offset: 0x000DF370
+	// Token: 0x060024B2 RID: 9394 RVA: 0x000E1244 File Offset: 0x000DF444
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setShutdownAnim()
 	{
@@ -1368,7 +1368,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024A9 RID: 9385 RVA: 0x000E11D4 File Offset: 0x000DF3D4
+	// Token: 0x060024B3 RID: 9395 RVA: 0x000E12A8 File Offset: 0x000DF4A8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateAnimStates()
 	{
@@ -1407,7 +1407,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024AA RID: 9386 RVA: 0x000E129C File Offset: 0x000DF49C
+	// Token: 0x060024B4 RID: 9396 RVA: 0x000E1370 File Offset: 0x000DF570
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void unRegsiterMovingLights()
 	{
@@ -1418,7 +1418,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024AB RID: 9387 RVA: 0x000E12CE File Offset: 0x000DF4CE
+	// Token: 0x060024B5 RID: 9397 RVA: 0x000E13A2 File Offset: 0x000DF5A2
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setFlashlightOn(bool value)
 	{
@@ -1430,7 +1430,7 @@ public class EntityDrone : EntityNPC, ILockable
 		this.lightManager.DisableMaterials("junkDroneLamp");
 	}
 
-	// Token: 0x060024AC RID: 9388 RVA: 0x000E12F4 File Offset: 0x000DF4F4
+	// Token: 0x060024B6 RID: 9398 RVA: 0x000E13C8 File Offset: 0x000DF5C8
 	public void BroadcastPlayVO(string sound_path, bool _hasPriority = false, float _vol = 1f)
 	{
 		if (!this.isQuietMode && this.initSuppressVOTimer <= 0f && SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -1443,14 +1443,14 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024AD RID: 9389 RVA: 0x000E1365 File Offset: 0x000DF565
+	// Token: 0x060024B7 RID: 9399 RVA: 0x000E1439 File Offset: 0x000DF639
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void playSound(string sound_path, float _vol = 1f)
 	{
 		this.playSound(this, sound_path, false, false, _vol);
 	}
 
-	// Token: 0x060024AE RID: 9390 RVA: 0x000E1374 File Offset: 0x000DF574
+	// Token: 0x060024B8 RID: 9400 RVA: 0x000E1448 File Offset: 0x000DF648
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void playSound(Entity entity, string sound_path, bool _isVO = false, bool _hasPriority = false, float _vol = 1f)
 	{
@@ -1473,14 +1473,14 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024AF RID: 9391 RVA: 0x000E13C3 File Offset: 0x000DF5C3
+	// Token: 0x060024B9 RID: 9401 RVA: 0x000E1497 File Offset: 0x000DF697
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Handle playSoundLoop(string sound_path, float _vol = 1f)
 	{
 		return Manager.Play(this, sound_path, _vol, true);
 	}
 
-	// Token: 0x060024B0 RID: 9392 RVA: 0x000E13CE File Offset: 0x000DF5CE
+	// Token: 0x060024BA RID: 9402 RVA: 0x000E14A2 File Offset: 0x000DF6A2
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void playVO(string sound_path, bool _hasPriority = false, float _vol = 1f)
 	{
@@ -1490,7 +1490,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024B1 RID: 9393 RVA: 0x000E13F4 File Offset: 0x000DF5F4
+	// Token: 0x060024BB RID: 9403 RVA: 0x000E14C8 File Offset: 0x000DF6C8
 	public bool isAlly(EntityAlive _target)
 	{
 		if (this.debugFriendlyFire)
@@ -1520,14 +1520,14 @@ public class EntityDrone : EntityNPC, ILockable
 		return false;
 	}
 
-	// Token: 0x060024B2 RID: 9394 RVA: 0x000E14B5 File Offset: 0x000DF6B5
+	// Token: 0x060024BC RID: 9404 RVA: 0x000E1589 File Offset: 0x000DF789
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onPartyMemberAdded(EntityPlayer player)
 	{
 		this.registeredPartyMembers.Add(player.entityId);
 	}
 
-	// Token: 0x060024B3 RID: 9395 RVA: 0x000E14C8 File Offset: 0x000DF6C8
+	// Token: 0x060024BD RID: 9405 RVA: 0x000E159C File Offset: 0x000DF79C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onPartyMemberRemoved(EntityPlayer player)
 	{
@@ -1535,7 +1535,7 @@ public class EntityDrone : EntityNPC, ILockable
 		this.removeSupportBuff(player);
 	}
 
-	// Token: 0x060024B4 RID: 9396 RVA: 0x000E14E4 File Offset: 0x000DF6E4
+	// Token: 0x060024BE RID: 9406 RVA: 0x000E15B8 File Offset: 0x000DF7B8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void removePartyBuffs(EntityPlayer owner)
 	{
@@ -1549,7 +1549,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024B5 RID: 9397 RVA: 0x000E1530 File Offset: 0x000DF730
+	// Token: 0x060024BF RID: 9407 RVA: 0x000E1604 File Offset: 0x000DF804
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void procBuffRange(EntityAlive entity)
 	{
@@ -1564,17 +1564,17 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024B6 RID: 9398 RVA: 0x000E1574 File Offset: 0x000DF774
+	// Token: 0x060024C0 RID: 9408 RVA: 0x000E1648 File Offset: 0x000DF848
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void addSupportBuff(EntityAlive entity)
 	{
 		if (this.state != EntityDrone.State.Shutdown && !entity.Buffs.HasBuff("buffJunkDroneSupportEffect"))
 		{
-			entity.Buffs.AddBuff("buffJunkDroneSupportEffect", -1, true, false, -1f);
+			entity.Buffs.AddBuff("buffJunkDroneSupportEffect", -1, true, false, -1f, null);
 		}
 	}
 
-	// Token: 0x060024B7 RID: 9399 RVA: 0x000E15AA File Offset: 0x000DF7AA
+	// Token: 0x060024C1 RID: 9409 RVA: 0x000E167F File Offset: 0x000DF87F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void removeSupportBuff(EntityAlive entity)
 	{
@@ -1584,7 +1584,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024B8 RID: 9400 RVA: 0x000E15E4 File Offset: 0x000DF7E4
+	// Token: 0x060024C2 RID: 9410 RVA: 0x000E16B8 File Offset: 0x000DF8B8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool doesEntityHaveSupport(EntityAlive entity)
 	{
@@ -1599,7 +1599,7 @@ public class EntityDrone : EntityNPC, ILockable
 		return false;
 	}
 
-	// Token: 0x060024B9 RID: 9401 RVA: 0x000E163C File Offset: 0x000DF83C
+	// Token: 0x060024C3 RID: 9411 RVA: 0x000E1710 File Offset: 0x000DF910
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void buffAllies()
 	{
@@ -1629,7 +1629,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024BA RID: 9402 RVA: 0x000E1701 File Offset: 0x000DF901
+	// Token: 0x060024C4 RID: 9412 RVA: 0x000E17D5 File Offset: 0x000DF9D5
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updatePartyBuffs()
 	{
@@ -1639,7 +1639,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024BB RID: 9403 RVA: 0x000E1728 File Offset: 0x000DF928
+	// Token: 0x060024C5 RID: 9413 RVA: 0x000E17FC File Offset: 0x000DF9FC
 	public bool HasStoredItem(EntityAlive entity, string itemGroupOrName, FastTags<TagGroup.Global> fastTags)
 	{
 		ItemValue item = ItemClass.GetItem(itemGroupOrName, false);
@@ -1654,7 +1654,7 @@ public class EntityDrone : EntityNPC, ILockable
 		return num + num2 > 0;
 	}
 
-	// Token: 0x060024BC RID: 9404 RVA: 0x000E1770 File Offset: 0x000DF970
+	// Token: 0x060024C6 RID: 9414 RVA: 0x000E1844 File Offset: 0x000DFA44
 	public ItemStack TakeStoredItem(EntityAlive entity, string itemGroupOrName, FastTags<TagGroup.Global> fastTags)
 	{
 		ItemValue item = ItemClass.GetItem(itemGroupOrName, false);
@@ -1674,14 +1674,14 @@ public class EntityDrone : EntityNPC, ILockable
 		return null;
 	}
 
-	// Token: 0x060024BD RID: 9405 RVA: 0x000E17E0 File Offset: 0x000DF9E0
+	// Token: 0x060024C7 RID: 9415 RVA: 0x000E18B4 File Offset: 0x000DFAB4
 	public ItemValue GetUpdatedItemValue()
 	{
 		this.OriginalItemValue.UseTimes = (float)this.OriginalItemValue.MaxUseTimes * (1f - (float)this.Health / base.Stats.Health.BaseMax);
 		return this.OriginalItemValue;
 	}
 
-	// Token: 0x060024BE RID: 9406 RVA: 0x000E1820 File Offset: 0x000DFA20
+	// Token: 0x060024C8 RID: 9416 RVA: 0x000E18F4 File Offset: 0x000DFAF4
 	public override void OnCollectServer(int _playerId)
 	{
 		this.OriginalItemValue = this.GetUpdatedItemValue();
@@ -1697,7 +1697,7 @@ public class EntityDrone : EntityNPC, ILockable
 		this.world.RemoveEntity(this.entityId, EnumRemoveEntityReason.Killed);
 	}
 
-	// Token: 0x060024BF RID: 9407 RVA: 0x000E1890 File Offset: 0x000DFA90
+	// Token: 0x060024C9 RID: 9417 RVA: 0x000E1964 File Offset: 0x000DFB64
 	public override void OnCollectLocal(int _playerId)
 	{
 		EntityPlayerLocal entityPlayerLocal = this.world.GetEntity(_playerId) as EntityPlayerLocal;
@@ -1709,7 +1709,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024C0 RID: 9408 RVA: 0x000E190C File Offset: 0x000DFB0C
+	// Token: 0x060024CA RID: 9418 RVA: 0x000E19E0 File Offset: 0x000DFBE0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void pickup(Entity _entityFocusing)
 	{
@@ -1743,8 +1743,8 @@ public class EntityDrone : EntityNPC, ILockable
 		this.stopInteraction(0);
 	}
 
-	// Token: 0x17000424 RID: 1060
-	// (get) Token: 0x060024C1 RID: 9409 RVA: 0x000E1A39 File Offset: 0x000DFC39
+	// Token: 0x17000423 RID: 1059
+	// (get) Token: 0x060024CB RID: 9419 RVA: 0x000E1B0D File Offset: 0x000DFD0D
 	public int StorageCapacity
 	{
 		get
@@ -1753,19 +1753,19 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024C2 RID: 9410 RVA: 0x000E1A46 File Offset: 0x000DFC46
+	// Token: 0x060024CC RID: 9420 RVA: 0x000E1B1A File Offset: 0x000DFD1A
 	public int GetStoredItemCount()
 	{
 		return this.bag.GetUsedSlotCount();
 	}
 
-	// Token: 0x060024C3 RID: 9411 RVA: 0x000E1A53 File Offset: 0x000DFC53
+	// Token: 0x060024CD RID: 9421 RVA: 0x000E1B27 File Offset: 0x000DFD27
 	public bool CanRemoveExtraStorage()
 	{
 		return this.GetStoredItemCount() < this.StorageCapacity - 8;
 	}
 
-	// Token: 0x060024C4 RID: 9412 RVA: 0x000E1A68 File Offset: 0x000DFC68
+	// Token: 0x060024CE RID: 9422 RVA: 0x000E1B3C File Offset: 0x000DFD3C
 	public void NotifyToManyStoredItems()
 	{
 		if (this.overItemLimitCooldown > 0f)
@@ -1780,7 +1780,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024C5 RID: 9413 RVA: 0x000E1AC5 File Offset: 0x000DFCC5
+	// Token: 0x060024CF RID: 9423 RVA: 0x000E1B99 File Offset: 0x000DFD99
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateDroneServiceMenu()
 	{
@@ -1790,19 +1790,19 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024C6 RID: 9414 RVA: 0x000E1AE6 File Offset: 0x000DFCE6
+	// Token: 0x060024D0 RID: 9424 RVA: 0x000E1BBA File Offset: 0x000DFDBA
 	public int GetRepairAmountNeeded()
 	{
 		return this.GetMaxHealth() - this.Health;
 	}
 
-	// Token: 0x060024C7 RID: 9415 RVA: 0x000E1AF5 File Offset: 0x000DFCF5
+	// Token: 0x060024D1 RID: 9425 RVA: 0x000E1BC9 File Offset: 0x000DFDC9
 	public void RepairParts(int _amount)
 	{
 		this.Health += _amount;
 	}
 
-	// Token: 0x060024C8 RID: 9416 RVA: 0x000E1B08 File Offset: 0x000DFD08
+	// Token: 0x060024D2 RID: 9426 RVA: 0x000E1BDC File Offset: 0x000DFDDC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void performRepair()
 	{
@@ -1816,8 +1816,8 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x17000425 RID: 1061
-	// (get) Token: 0x060024C9 RID: 9417 RVA: 0x000E1B5D File Offset: 0x000DFD5D
+	// Token: 0x17000424 RID: 1060
+	// (get) Token: 0x060024D3 RID: 9427 RVA: 0x000E1C31 File Offset: 0x000DFE31
 	public float EnemyDetectionRadius
 	{
 		get
@@ -1826,25 +1826,25 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024CA RID: 9418 RVA: 0x000E1B6A File Offset: 0x000DFD6A
+	// Token: 0x060024D4 RID: 9428 RVA: 0x000E1C3E File Offset: 0x000DFE3E
 	public EntityAlive GetNearestEnemyInRange(Vector3 targetPos)
 	{
 		return this.sensors.GetNearestEnemyInRange(targetPos);
 	}
 
-	// Token: 0x060024CB RID: 9419 RVA: 0x000E1B78 File Offset: 0x000DFD78
+	// Token: 0x060024D5 RID: 9429 RVA: 0x000E1C4C File Offset: 0x000DFE4C
 	public bool IsOwnerSneaking()
 	{
 		return this.Owner && this.Owner.IsCrouching && !this.sensors.IsOwnerAttackTarget();
 	}
 
-	// Token: 0x060024CC RID: 9420 RVA: 0x000E1BA4 File Offset: 0x000DFDA4
+	// Token: 0x060024D6 RID: 9430 RVA: 0x000E1C78 File Offset: 0x000DFE78
 	public EntityDrone.State GetState()
 	{
 		return this.state;
 	}
 
-	// Token: 0x060024CD RID: 9421 RVA: 0x000E1BAC File Offset: 0x000DFDAC
+	// Token: 0x060024D7 RID: 9431 RVA: 0x000E1C80 File Offset: 0x000DFE80
 	public void SetState(EntityDrone.State next, bool sync = false)
 	{
 		this.setState(next);
@@ -1854,7 +1854,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024CE RID: 9422 RVA: 0x000E1BC4 File Offset: 0x000DFDC4
+	// Token: 0x060024D8 RID: 9432 RVA: 0x000E1C98 File Offset: 0x000DFE98
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setState(EntityDrone.State next)
 	{
@@ -1881,7 +1881,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024CF RID: 9423 RVA: 0x000E1C54 File Offset: 0x000DFE54
+	// Token: 0x060024D9 RID: 9433 RVA: 0x000E1D28 File Offset: 0x000DFF28
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateState()
 	{
@@ -1911,7 +1911,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024D0 RID: 9424 RVA: 0x000E1CC0 File Offset: 0x000DFEC0
+	// Token: 0x060024DA RID: 9434 RVA: 0x000E1D94 File Offset: 0x000DFF94
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateTransitionState()
 	{
@@ -1969,7 +1969,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024D1 RID: 9425 RVA: 0x000E1DC0 File Offset: 0x000DFFC0
+	// Token: 0x060024DB RID: 9435 RVA: 0x000E1E94 File Offset: 0x000E0094
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void idleState()
 	{
@@ -2006,8 +2006,8 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x17000426 RID: 1062
-	// (get) Token: 0x060024D2 RID: 9426 RVA: 0x000E1EDA File Offset: 0x000E00DA
+	// Token: 0x17000425 RID: 1061
+	// (get) Token: 0x060024DC RID: 9436 RVA: 0x000E1FAE File Offset: 0x000E01AE
 	public EntityDrone.Orders OrderState
 	{
 		get
@@ -2016,7 +2016,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024D3 RID: 9427 RVA: 0x000E1EE4 File Offset: 0x000E00E4
+	// Token: 0x060024DD RID: 9437 RVA: 0x000E1FB8 File Offset: 0x000E01B8
 	public void SentryMode()
 	{
 		this.playVO("drone_command", true, 1f);
@@ -2030,7 +2030,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024D4 RID: 9428 RVA: 0x000E1F63 File Offset: 0x000E0163
+	// Token: 0x060024DE RID: 9438 RVA: 0x000E2037 File Offset: 0x000E0237
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setOrders(EntityDrone.Orders orders)
 	{
@@ -2042,7 +2042,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024D5 RID: 9429 RVA: 0x000E1F98 File Offset: 0x000E0198
+	// Token: 0x060024DF RID: 9439 RVA: 0x000E206C File Offset: 0x000E026C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void sentryState()
 	{
@@ -2067,8 +2067,8 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x17000427 RID: 1063
-	// (get) Token: 0x060024D6 RID: 9430 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000426 RID: 1062
+	// (get) Token: 0x060024E0 RID: 9440 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public bool CanInterruptFollow
 	{
 		get
@@ -2077,7 +2077,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024D7 RID: 9431 RVA: 0x000E2053 File Offset: 0x000E0253
+	// Token: 0x060024E1 RID: 9441 RVA: 0x000E2127 File Offset: 0x000E0327
 	public void FollowMode()
 	{
 		this.playVO("drone_command", true, 1f);
@@ -2086,13 +2086,13 @@ public class EntityDrone : EntityNPC, ILockable
 		this.SendSyncData(49152);
 	}
 
-	// Token: 0x060024D8 RID: 9432 RVA: 0x000E207F File Offset: 0x000E027F
+	// Token: 0x060024E2 RID: 9442 RVA: 0x000E2153 File Offset: 0x000E0353
 	public bool IsAttachedToVehicle(Entity entity)
 	{
 		return entity && entity.AttachedToEntity as EntityVehicle != null;
 	}
 
-	// Token: 0x060024D9 RID: 9433 RVA: 0x000E209C File Offset: 0x000E029C
+	// Token: 0x060024E3 RID: 9443 RVA: 0x000E2170 File Offset: 0x000E0370
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isInteractionFocusOwner()
 	{
@@ -2112,7 +2112,7 @@ public class EntityDrone : EntityNPC, ILockable
 		return false;
 	}
 
-	// Token: 0x060024DA RID: 9434 RVA: 0x000E213B File Offset: 0x000E033B
+	// Token: 0x060024E4 RID: 9444 RVA: 0x000E220F File Offset: 0x000E040F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool onInterruptState()
 	{
@@ -2129,7 +2129,7 @@ public class EntityDrone : EntityNPC, ILockable
 		return false;
 	}
 
-	// Token: 0x060024DB RID: 9435 RVA: 0x000E217C File Offset: 0x000E037C
+	// Token: 0x060024E5 RID: 9445 RVA: 0x000E2250 File Offset: 0x000E0450
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool onVehicleState(EntityAlive entity, Vector3 followPoint)
 	{
@@ -2154,7 +2154,7 @@ public class EntityDrone : EntityNPC, ILockable
 		return false;
 	}
 
-	// Token: 0x060024DC RID: 9436 RVA: 0x000E2220 File Offset: 0x000E0420
+	// Token: 0x060024E6 RID: 9446 RVA: 0x000E22F4 File Offset: 0x000E04F4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool onUnderWaterState(Vector3 chestPos)
 	{
@@ -2172,7 +2172,7 @@ public class EntityDrone : EntityNPC, ILockable
 		return false;
 	}
 
-	// Token: 0x060024DD RID: 9437 RVA: 0x000E2280 File Offset: 0x000E0480
+	// Token: 0x060024E7 RID: 9447 RVA: 0x000E2354 File Offset: 0x000E0554
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool DoMoveIntoFollowPos(Vector3 targetPos, float seekDist, Vector3 seekForward, float pointRadius, bool debugDraw = false, float duration = 0f)
 	{
@@ -2203,7 +2203,7 @@ public class EntityDrone : EntityNPC, ILockable
 		return !EntityDrone.IsPositionBlocked(this.position, targetPos, 1073807360, false, 0f) && magnitude <= seekDist;
 	}
 
-	// Token: 0x060024DE RID: 9438 RVA: 0x000E23D4 File Offset: 0x000E05D4
+	// Token: 0x060024E8 RID: 9448 RVA: 0x000E24A8 File Offset: 0x000E06A8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool DoMoveIntoFollowPos(EntityAlive avaliableTarget, float seekDist, Vector3 seekForward, float pointRadius, bool debugDraw = false, float duration = 0f)
 	{
@@ -2211,7 +2211,7 @@ public class EntityDrone : EntityNPC, ILockable
 		return this.DoMoveIntoFollowPos(chestPosition, seekDist, seekForward, pointRadius, debugDraw, duration);
 	}
 
-	// Token: 0x060024DF RID: 9439 RVA: 0x000E23F8 File Offset: 0x000E05F8
+	// Token: 0x060024E9 RID: 9449 RVA: 0x000E24CC File Offset: 0x000E06CC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void steerFollow(EntityAlive entity, Vector3 followPoint)
 	{
@@ -2261,7 +2261,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024E0 RID: 9440 RVA: 0x000E2690 File Offset: 0x000E0890
+	// Token: 0x060024EA RID: 9450 RVA: 0x000E2764 File Offset: 0x000E0964
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void followState()
 	{
@@ -2301,8 +2301,8 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x17000428 RID: 1064
-	// (get) Token: 0x060024E1 RID: 9441 RVA: 0x000E2766 File Offset: 0x000E0966
+	// Token: 0x17000427 RID: 1063
+	// (get) Token: 0x060024EB RID: 9451 RVA: 0x000E283A File Offset: 0x000E0A3A
 	public bool IsWeaponAttached
 	{
 		get
@@ -2311,8 +2311,8 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x17000429 RID: 1065
-	// (get) Token: 0x060024E2 RID: 9442 RVA: 0x000E2771 File Offset: 0x000E0971
+	// Token: 0x17000428 RID: 1064
+	// (get) Token: 0x060024EC RID: 9452 RVA: 0x000E2845 File Offset: 0x000E0A45
 	public EntityDrone.AttackMode AttackState
 	{
 		get
@@ -2321,8 +2321,8 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x1700042A RID: 1066
-	// (get) Token: 0x060024E3 RID: 9443 RVA: 0x000E2779 File Offset: 0x000E0979
+	// Token: 0x17000429 RID: 1065
+	// (get) Token: 0x060024ED RID: 9453 RVA: 0x000E284D File Offset: 0x000E0A4D
 	public bool CanAttack
 	{
 		get
@@ -2331,19 +2331,19 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024E4 RID: 9444 RVA: 0x000E27A8 File Offset: 0x000E09A8
+	// Token: 0x060024EE RID: 9454 RVA: 0x000E287C File Offset: 0x000E0A7C
 	public void SetAttacKMode(EntityDrone.AttackMode mode)
 	{
 		this.attackMode = mode;
 	}
 
-	// Token: 0x060024E5 RID: 9445 RVA: 0x000E27B1 File Offset: 0x000E09B1
+	// Token: 0x060024EF RID: 9455 RVA: 0x000E2885 File Offset: 0x000E0A85
 	public List<DroneWeapons.Weapon> GetInstalledWeapons()
 	{
 		return this.installedWeapons;
 	}
 
-	// Token: 0x060024E6 RID: 9446 RVA: 0x000E27BC File Offset: 0x000E09BC
+	// Token: 0x060024F0 RID: 9456 RVA: 0x000E2890 File Offset: 0x000E0A90
 	public DroneWeapons.Weapon GetInstalledWeapon(string itemKey)
 	{
 		for (int i = 0; i < this.installedWeapons.Count; i++)
@@ -2357,26 +2357,26 @@ public class EntityDrone : EntityNPC, ILockable
 		return null;
 	}
 
-	// Token: 0x060024E7 RID: 9447 RVA: 0x000E27FD File Offset: 0x000E09FD
+	// Token: 0x060024F1 RID: 9457 RVA: 0x000E28D1 File Offset: 0x000E0AD1
 	public void SetActiveWeapon(DroneWeapons.Weapon _weapon)
 	{
 		this.activeWeapon = _weapon;
 	}
 
-	// Token: 0x060024E8 RID: 9448 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060024F2 RID: 9458 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void attackState()
 	{
 	}
 
-	// Token: 0x060024E9 RID: 9449 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060024F3 RID: 9459 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void exitAttackState()
 	{
 	}
 
-	// Token: 0x1700042B RID: 1067
-	// (get) Token: 0x060024EA RID: 9450 RVA: 0x000E2806 File Offset: 0x000E0A06
+	// Token: 0x1700042A RID: 1066
+	// (get) Token: 0x060024F4 RID: 9460 RVA: 0x000E28DA File Offset: 0x000E0ADA
 	public bool IsHealModAttached
 	{
 		get
@@ -2385,7 +2385,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024EB RID: 9451 RVA: 0x000E2811 File Offset: 0x000E0A11
+	// Token: 0x060024F5 RID: 9461 RVA: 0x000E28E5 File Offset: 0x000E0AE5
 	public Vector3 GetHealArmPosition()
 	{
 		if (this.healWeapon != null)
@@ -2395,8 +2395,8 @@ public class EntityDrone : EntityNPC, ILockable
 		return this.position + Origin.position;
 	}
 
-	// Token: 0x1700042C RID: 1068
-	// (get) Token: 0x060024EC RID: 9452 RVA: 0x000E2846 File Offset: 0x000E0A46
+	// Token: 0x1700042B RID: 1067
+	// (get) Token: 0x060024F6 RID: 9462 RVA: 0x000E291A File Offset: 0x000E0B1A
 	public EntityDrone.AllyHealMode HealAllyMode
 	{
 		get
@@ -2405,19 +2405,19 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024ED RID: 9453 RVA: 0x000E284E File Offset: 0x000E0A4E
+	// Token: 0x060024F7 RID: 9463 RVA: 0x000E2922 File Offset: 0x000E0B22
 	public bool TargetCanBeHealed(EntityAlive entity)
 	{
 		return this.healWeapon != null && this.healWeapon.targetCanBeHealed(entity) && this.healWeapon.hasHealingItem();
 	}
 
-	// Token: 0x060024EE RID: 9454 RVA: 0x000E2873 File Offset: 0x000E0A73
+	// Token: 0x060024F8 RID: 9464 RVA: 0x000E2947 File Offset: 0x000E0B47
 	public bool IsTargetInNeedOfMedical(EntityAlive target)
 	{
 		return this.healWeapon != null && this.healWeapon.isTargetInNeedOfMedical(target);
 	}
 
-	// Token: 0x060024EF RID: 9455 RVA: 0x000E288C File Offset: 0x000E0A8C
+	// Token: 0x060024F9 RID: 9465 RVA: 0x000E2960 File Offset: 0x000E0B60
 	public EntityAlive GetNearestHealTargetInRange(float range)
 	{
 		if (!this.IsHealingAllies || this.registeredPartyMembers == null)
@@ -2436,7 +2436,7 @@ public class EntityDrone : EntityNPC, ILockable
 		return null;
 	}
 
-	// Token: 0x060024F0 RID: 9456 RVA: 0x000E28FE File Offset: 0x000E0AFE
+	// Token: 0x060024FA RID: 9466 RVA: 0x000E29D2 File Offset: 0x000E0BD2
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setHealAllies(bool value)
 	{
@@ -2444,7 +2444,7 @@ public class EntityDrone : EntityNPC, ILockable
 		this.allyHealMode = (value ? EntityDrone.AllyHealMode.HealAllies : EntityDrone.AllyHealMode.DoNotHeal);
 	}
 
-	// Token: 0x060024F1 RID: 9457 RVA: 0x000E2914 File Offset: 0x000E0B14
+	// Token: 0x060024FB RID: 9467 RVA: 0x000E29E8 File Offset: 0x000E0BE8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<EntityAlive> getHealingTargetsInRange(List<int> playerIds, float range)
 	{
@@ -2466,7 +2466,7 @@ public class EntityDrone : EntityNPC, ILockable
 		return EntityDrone.healTargetsInRange;
 	}
 
-	// Token: 0x060024F2 RID: 9458 RVA: 0x000E29BC File Offset: 0x000E0BBC
+	// Token: 0x060024FC RID: 9468 RVA: 0x000E2A90 File Offset: 0x000E0C90
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void healTargetServer(EntityAlive target, bool healReq = false)
 	{
@@ -2476,7 +2476,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024F3 RID: 9459 RVA: 0x000E29EC File Offset: 0x000E0BEC
+	// Token: 0x060024FD RID: 9469 RVA: 0x000E2AC0 File Offset: 0x000E0CC0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void healRequestClient()
 	{
@@ -2484,7 +2484,7 @@ public class EntityDrone : EntityNPC, ILockable
 		this.SetState(EntityDrone.State.Idle, false);
 	}
 
-	// Token: 0x060024F4 RID: 9460 RVA: 0x000E29FE File Offset: 0x000E0BFE
+	// Token: 0x060024FE RID: 9470 RVA: 0x000E2AD2 File Offset: 0x000E0CD2
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void healTarget(EntityAlive target)
 	{
@@ -2496,7 +2496,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024F5 RID: 9461 RVA: 0x000E2A30 File Offset: 0x000E0C30
+	// Token: 0x060024FF RID: 9471 RVA: 0x000E2B04 File Offset: 0x000E0D04
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool checkNotifityNeedsHealItem()
 	{
@@ -2509,7 +2509,7 @@ public class EntityDrone : EntityNPC, ILockable
 		return false;
 	}
 
-	// Token: 0x060024F6 RID: 9462 RVA: 0x000E2A8C File Offset: 0x000E0C8C
+	// Token: 0x06002500 RID: 9472 RVA: 0x000E2B60 File Offset: 0x000E0D60
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateNeedsHealItemCheck()
 	{
@@ -2524,7 +2524,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024F7 RID: 9463 RVA: 0x000E2AEF File Offset: 0x000E0CEF
+	// Token: 0x06002501 RID: 9473 RVA: 0x000E2BC3 File Offset: 0x000E0DC3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void clearNeedsHealItemCheck()
 	{
@@ -2532,25 +2532,25 @@ public class EntityDrone : EntityNPC, ILockable
 		this.needsHealNotifyCount = 0;
 	}
 
-	// Token: 0x060024F8 RID: 9464 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06002502 RID: 9474 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void healState()
 	{
 	}
 
-	// Token: 0x060024F9 RID: 9465 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06002503 RID: 9475 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onHealDone()
 	{
 	}
 
-	// Token: 0x060024FA RID: 9466 RVA: 0x000E2B03 File Offset: 0x000E0D03
+	// Token: 0x06002504 RID: 9476 RVA: 0x000E2BD7 File Offset: 0x000E0DD7
 	public bool IsOnTeleportCooldown()
 	{
 		return this.teleportAtkCooldownTimer > 0f;
 	}
 
-	// Token: 0x060024FB RID: 9467 RVA: 0x000E2B12 File Offset: 0x000E0D12
+	// Token: 0x06002505 RID: 9477 RVA: 0x000E2BE6 File Offset: 0x000E0DE6
 	public void TeleportIfFollowing()
 	{
 		if (this.orderState == EntityDrone.Orders.Follow && !this.isShutdown)
@@ -2559,7 +2559,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x060024FC RID: 9468 RVA: 0x000E2B2A File Offset: 0x000E0D2A
+	// Token: 0x06002506 RID: 9478 RVA: 0x000E2BFE File Offset: 0x000E0DFE
 	public void TeleportOutOfRange()
 	{
 		if (this.state == EntityDrone.State.Attack)
@@ -2573,13 +2573,13 @@ public class EntityDrone : EntityNPC, ILockable
 		this.teleportState();
 	}
 
-	// Token: 0x060024FD RID: 9469 RVA: 0x000E2B50 File Offset: 0x000E0D50
+	// Token: 0x06002507 RID: 9479 RVA: 0x000E2C24 File Offset: 0x000E0E24
 	public void TeleportToPosition(Vector3 telePos)
 	{
 		this.teleportToPosition(telePos);
 	}
 
-	// Token: 0x060024FE RID: 9470 RVA: 0x000E2B59 File Offset: 0x000E0D59
+	// Token: 0x06002508 RID: 9480 RVA: 0x000E2C2D File Offset: 0x000E0E2D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void teleportToPosition(Vector3 telePos)
 	{
@@ -2587,7 +2587,7 @@ public class EntityDrone : EntityNPC, ILockable
 		this.SetPosition(telePos, true);
 	}
 
-	// Token: 0x060024FF RID: 9471 RVA: 0x000E2B6E File Offset: 0x000E0D6E
+	// Token: 0x06002509 RID: 9481 RVA: 0x000E2C42 File Offset: 0x000E0E42
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void checkTeleportPos(Vector3 target)
 	{
@@ -2602,7 +2602,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x06002500 RID: 9472 RVA: 0x000E2BAC File Offset: 0x000E0DAC
+	// Token: 0x0600250A RID: 9482 RVA: 0x000E2C80 File Offset: 0x000E0E80
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void teleportState()
 	{
@@ -2637,11 +2637,11 @@ public class EntityDrone : EntityNPC, ILockable
 		this.checkTeleportPos(vector);
 	}
 
-	// Token: 0x06002501 RID: 9473 RVA: 0x000E2CEC File Offset: 0x000E0EEC
+	// Token: 0x0600250B RID: 9483 RVA: 0x000E2DC0 File Offset: 0x000E0FC0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void performShutdown()
 	{
-		this.DebugDroneLog(EntityDrone.LoggingTypes.Shutdown, "performShutdown() {0}", new object[] { this });
+		this.DebugDroneLog(EntityDrone.LoggingTypes.Shutdown, string.Format("performShutdown() {0}", this));
 		if (this.Owner)
 		{
 			Manager.Stop(this.Owner.entityId, "drone_take");
@@ -2655,11 +2655,11 @@ public class EntityDrone : EntityNPC, ILockable
 		this.isShutdownPending = false;
 	}
 
-	// Token: 0x06002502 RID: 9474 RVA: 0x000E2D8C File Offset: 0x000E0F8C
+	// Token: 0x0600250C RID: 9484 RVA: 0x000E2E5C File Offset: 0x000E105C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setShutdown(bool value)
 	{
-		this.DebugDroneLog(EntityDrone.LoggingTypes.Shutdown, "setShutdown({0}) {1}", new object[] { value, this });
+		this.DebugDroneLog(EntityDrone.LoggingTypes.Shutdown, string.Format("setShutdown({0}) {1}", value, this));
 		this.animator = base.GetComponentInChildren<Animator>();
 		if (this.animator)
 		{
@@ -2704,7 +2704,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x06002503 RID: 9475 RVA: 0x000E2EBC File Offset: 0x000E10BC
+	// Token: 0x0600250D RID: 9485 RVA: 0x000E2F84 File Offset: 0x000E1184
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setShutdownDestruction(bool value)
 	{
@@ -2724,7 +2724,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x06002504 RID: 9476 RVA: 0x000E2F24 File Offset: 0x000E1124
+	// Token: 0x0600250E RID: 9486 RVA: 0x000E2FEC File Offset: 0x000E11EC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void processShutdown()
 	{
@@ -2755,7 +2755,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x06002505 RID: 9477 RVA: 0x000E3040 File Offset: 0x000E1240
+	// Token: 0x0600250F RID: 9487 RVA: 0x000E3108 File Offset: 0x000E1308
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateShutdownState()
 	{
@@ -2779,9 +2779,9 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x1700042D RID: 1069
-	// (get) Token: 0x06002506 RID: 9478 RVA: 0x000E30E2 File Offset: 0x000E12E2
-	// (set) Token: 0x06002507 RID: 9479 RVA: 0x000E30EF File Offset: 0x000E12EF
+	// Token: 0x1700042C RID: 1068
+	// (get) Token: 0x06002510 RID: 9488 RVA: 0x000E31AA File Offset: 0x000E13AA
+	// (set) Token: 0x06002511 RID: 9489 RVA: 0x000E31B7 File Offset: 0x000E13B7
 	public int AmmoCount
 	{
 		get
@@ -2794,9 +2794,9 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x1700042E RID: 1070
-	// (get) Token: 0x06002508 RID: 9480 RVA: 0x000E30FD File Offset: 0x000E12FD
-	// (set) Token: 0x06002509 RID: 9481 RVA: 0x000E3108 File Offset: 0x000E1308
+	// Token: 0x1700042D RID: 1069
+	// (get) Token: 0x06002512 RID: 9490 RVA: 0x000E31C5 File Offset: 0x000E13C5
+	// (set) Token: 0x06002513 RID: 9491 RVA: 0x000E31D0 File Offset: 0x000E13D0
 	public bool IsVisible
 	{
 		get
@@ -2817,7 +2817,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x0600250A RID: 9482 RVA: 0x000E3150 File Offset: 0x000E1350
+	// Token: 0x06002514 RID: 9492 RVA: 0x000E3218 File Offset: 0x000E1418
 	public void SetRenderersEnabled(bool value)
 	{
 		Renderer[] componentsInChildren = base.GetComponentsInChildren<Renderer>();
@@ -2827,7 +2827,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x0600250B RID: 9483 RVA: 0x000E317B File Offset: 0x000E137B
+	// Token: 0x06002515 RID: 9493 RVA: 0x000E3243 File Offset: 0x000E1443
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setNoClip(bool value)
 	{
@@ -2835,14 +2835,14 @@ public class EntityDrone : EntityNPC, ILockable
 		this.PhysicsTransform.gameObject.layer = (value ? 14 : 15);
 	}
 
-	// Token: 0x0600250C RID: 9484 RVA: 0x000E31A4 File Offset: 0x000E13A4
+	// Token: 0x06002516 RID: 9494 RVA: 0x000E326C File Offset: 0x000E146C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isOutOfRange(Vector3 _target, float _distance)
 	{
 		return (this.position - _target).sqrMagnitude > _distance * _distance;
 	}
 
-	// Token: 0x0600250D RID: 9485 RVA: 0x000E31CC File Offset: 0x000E13CC
+	// Token: 0x06002517 RID: 9495 RVA: 0x000E3294 File Offset: 0x000E1494
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsAnyPlayerWithingDist(float dist)
 	{
@@ -2862,7 +2862,7 @@ public class EntityDrone : EntityNPC, ILockable
 		return false;
 	}
 
-	// Token: 0x0600250E RID: 9486 RVA: 0x000E3278 File Offset: 0x000E1478
+	// Token: 0x06002518 RID: 9496 RVA: 0x000E3340 File Offset: 0x000E1540
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float getTargetView(EntityAlive target, float degrees, float weight)
 	{
@@ -2876,18 +2876,18 @@ public class EntityDrone : EntityNPC, ILockable
 		return 0f;
 	}
 
-	// Token: 0x0600250F RID: 9487 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06002519 RID: 9497 RVA: 0x000027FC File Offset: 0x000009FC
 	public void NotifyOffTheWorld()
 	{
 	}
 
-	// Token: 0x06002510 RID: 9488 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600251A RID: 9498 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnOriginChanged(Vector3 _origin)
 	{
 	}
 
-	// Token: 0x06002511 RID: 9489 RVA: 0x000E32C8 File Offset: 0x000E14C8
+	// Token: 0x0600251B RID: 9499 RVA: 0x000E3390 File Offset: 0x000E1590
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateDroneSystems()
 	{
@@ -2950,26 +2950,26 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x06002512 RID: 9490 RVA: 0x000E34A3 File Offset: 0x000E16A3
+	// Token: 0x0600251C RID: 9500 RVA: 0x000E356B File Offset: 0x000E176B
 	public bool IsInRange(Vector3 target, float range)
 	{
 		return this.steering.IsInRange(target, range);
 	}
 
-	// Token: 0x06002513 RID: 9491 RVA: 0x000E34B4 File Offset: 0x000E16B4
+	// Token: 0x0600251D RID: 9501 RVA: 0x000E357C File Offset: 0x000E177C
 	public void MoveTo(Vector3 targetPos, float pointRadius)
 	{
 		Vector3 vector = this.steering.Seek(this.position, targetPos, pointRadius);
 		this.move(vector, this.SpeedFlying, false);
 	}
 
-	// Token: 0x06002514 RID: 9492 RVA: 0x000E34E3 File Offset: 0x000E16E3
+	// Token: 0x0600251E RID: 9502 RVA: 0x000E35AB File Offset: 0x000E17AB
 	public void RotateTo(Vector3 dir)
 	{
 		this.rotateTo(dir);
 	}
 
-	// Token: 0x06002515 RID: 9493 RVA: 0x000E34EC File Offset: 0x000E16EC
+	// Token: 0x0600251F RID: 9503 RVA: 0x000E35B4 File Offset: 0x000E17B4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool canMove(Vector3 dir)
 	{
@@ -2977,7 +2977,7 @@ public class EntityDrone : EntityNPC, ILockable
 		return !RaycastPathUtils.IsPositionBlocked(this.position, vector, 1073807360, false);
 	}
 
-	// Token: 0x06002516 RID: 9494 RVA: 0x000E352C File Offset: 0x000E172C
+	// Token: 0x06002520 RID: 9504 RVA: 0x000E35F4 File Offset: 0x000E17F4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void move(Vector3 dir, float speedFlying, bool ignoreObsticles = false)
 	{
@@ -2988,7 +2988,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x06002517 RID: 9495 RVA: 0x000E35A4 File Offset: 0x000E17A4
+	// Token: 0x06002521 RID: 9505 RVA: 0x000E366C File Offset: 0x000E186C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void move(Vector3 dir, Vector3 target, float speedFlying, bool ignoreObsticles = false)
 	{
@@ -2999,14 +2999,14 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x06002518 RID: 9496 RVA: 0x000E3634 File Offset: 0x000E1834
+	// Token: 0x06002522 RID: 9506 RVA: 0x000E36FC File Offset: 0x000E18FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void move(Vector3 dir, bool ignoreObsticles = false)
 	{
 		this.move(dir, this.currentSpeedFlying, ignoreObsticles);
 	}
 
-	// Token: 0x06002519 RID: 9497 RVA: 0x000E3644 File Offset: 0x000E1844
+	// Token: 0x06002523 RID: 9507 RVA: 0x000E370C File Offset: 0x000E190C
 	public override void MoveEntityHeadedFlying(Vector3 _direction, bool _isDirAbsolute)
 	{
 		if (!this.IsNoCollisionMode.Value)
@@ -3019,7 +3019,7 @@ public class EntityDrone : EntityNPC, ILockable
 		this.motion = Vector3.zero;
 	}
 
-	// Token: 0x0600251A RID: 9498 RVA: 0x000E36AA File Offset: 0x000E18AA
+	// Token: 0x06002524 RID: 9508 RVA: 0x000E3772 File Offset: 0x000E1972
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void rotateTo(Vector3 dir)
 	{
@@ -3029,21 +3029,21 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x0600251B RID: 9499 RVA: 0x000E36C8 File Offset: 0x000E18C8
+	// Token: 0x06002525 RID: 9509 RVA: 0x000E3790 File Offset: 0x000E1990
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 rotateToDir(Vector3 dir)
 	{
 		return Quaternion.Lerp(base.transform.rotation, Quaternion.LookRotation(dir), (1f - Vector3.Angle(base.transform.forward, dir) / 180f) * this.RotationSpeed * 0.05f).eulerAngles;
 	}
 
-	// Token: 0x0600251C RID: 9500 RVA: 0x000E3720 File Offset: 0x000E1920
+	// Token: 0x06002526 RID: 9510 RVA: 0x000E37E8 File Offset: 0x000E19E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 rotateToEuler(Vector3 rot)
 	{
 		return Quaternion.Lerp(base.transform.rotation, Quaternion.Euler(rot), (1f - Vector3.Angle(base.transform.forward, (rot - base.transform.eulerAngles).normalized) / 180f) * this.RotationSpeed * 0.05f).eulerAngles;
 	}
 
-	// Token: 0x0600251D RID: 9501 RVA: 0x000E3790 File Offset: 0x000E1990
+	// Token: 0x06002527 RID: 9511 RVA: 0x000E3858 File Offset: 0x000E1A58
 	public static bool GetPath(List<Vector3> currentPath, EntityAlive entity, Vector3 start, Vector3 end, float speed, EAIBase aiTask = null, float seekDist = 0f, float pointRadius = 0.1f, bool debugDraw = false, float duration = 0f)
 	{
 		RaycastPathUtils.DrawBounds(start, Color.yellow, duration, 1f);
@@ -3107,7 +3107,7 @@ public class EntityDrone : EntityNPC, ILockable
 		return false;
 	}
 
-	// Token: 0x0600251E RID: 9502 RVA: 0x000E3B18 File Offset: 0x000E1D18
+	// Token: 0x06002528 RID: 9512 RVA: 0x000E3BE0 File Offset: 0x000E1DE0
 	public static bool GetProjectedPath(List<Vector3> projectedPath, EntityAlive entity, Vector3 start, Vector3 end, float speed, EAIBase aiTask = null, bool debugDraw = false, float duration = 0f)
 	{
 		projectedPath.Clear();
@@ -3139,7 +3139,7 @@ public class EntityDrone : EntityNPC, ILockable
 		return true;
 	}
 
-	// Token: 0x0600251F RID: 9503 RVA: 0x000E3BEC File Offset: 0x000E1DEC
+	// Token: 0x06002529 RID: 9513 RVA: 0x000E3CB4 File Offset: 0x000E1EB4
 	public static Vector3 GetProjectedGroundPoint(Vector3 currentPos, bool debugDraw = false, float duration = 0f)
 	{
 		Vector3 vector = currentPos;
@@ -3164,7 +3164,7 @@ public class EntityDrone : EntityNPC, ILockable
 		return vector;
 	}
 
-	// Token: 0x06002520 RID: 9504 RVA: 0x000E3C8C File Offset: 0x000E1E8C
+	// Token: 0x0600252A RID: 9514 RVA: 0x000E3D54 File Offset: 0x000E1F54
 	public static Vector3[] GetGroupPositions(EntityAlive _entity, float followDist, bool debugDraw = false, float duration = 0f)
 	{
 		Vector3[] array = new Vector3[5];
@@ -3206,21 +3206,21 @@ public class EntityDrone : EntityNPC, ILockable
 		return array;
 	}
 
-	// Token: 0x06002521 RID: 9505 RVA: 0x000E3E94 File Offset: 0x000E2094
+	// Token: 0x0600252B RID: 9515 RVA: 0x000E3F5C File Offset: 0x000E215C
 	public static bool IsPositionBlocked(Vector3 start, Vector3 end, int layerMask = 0, bool debugDraw = false, float duration = 0f)
 	{
 		RaycastHit raycastHit;
 		return EntityDrone.IsPositionBlocked(start, end, out raycastHit, layerMask, debugDraw, duration);
 	}
 
-	// Token: 0x06002522 RID: 9506 RVA: 0x000E3EB0 File Offset: 0x000E20B0
+	// Token: 0x0600252C RID: 9516 RVA: 0x000E3F78 File Offset: 0x000E2178
 	public static bool IsPositionBlocked(Vector3 start, Vector3 end, out RaycastHit hit, int layerMask = 0, bool debugDraw = false, float duration = 0f)
 	{
 		Vector3 vector = end - start;
 		return EntityDrone.IsPositionBlocked(new Ray(start - Origin.position, vector), out hit, layerMask, vector.magnitude, debugDraw, duration);
 	}
 
-	// Token: 0x06002523 RID: 9507 RVA: 0x000E3EE8 File Offset: 0x000E20E8
+	// Token: 0x0600252D RID: 9517 RVA: 0x000E3FB0 File Offset: 0x000E21B0
 	public static bool IsPositionBlocked(Ray ray, out RaycastHit hit, int layerMask = 0, float maxDist = 100f, bool debugDraw = false, float duration = 0f)
 	{
 		bool flag = Physics.Raycast(ray, out hit, maxDist, layerMask);
@@ -3238,7 +3238,7 @@ public class EntityDrone : EntityNPC, ILockable
 		return flag;
 	}
 
-	// Token: 0x06002524 RID: 9508 RVA: 0x000E3F5C File Offset: 0x000E215C
+	// Token: 0x0600252E RID: 9518 RVA: 0x000E4024 File Offset: 0x000E2224
 	public static EntityDrone FindCollisionEntity(Transform t)
 	{
 		if (t)
@@ -3252,7 +3252,7 @@ public class EntityDrone : EntityNPC, ILockable
 		return null;
 	}
 
-	// Token: 0x06002525 RID: 9509 RVA: 0x000E3F84 File Offset: 0x000E2184
+	// Token: 0x0600252F RID: 9519 RVA: 0x000E404C File Offset: 0x000E224C
 	public bool IgnoreCollisionEntity(Ray ray, float seeDist)
 	{
 		bool flag = false;
@@ -3270,7 +3270,7 @@ public class EntityDrone : EntityNPC, ILockable
 		return flag;
 	}
 
-	// Token: 0x06002526 RID: 9510 RVA: 0x000E3FF4 File Offset: 0x000E21F4
+	// Token: 0x06002530 RID: 9520 RVA: 0x000E40BC File Offset: 0x000E22BC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i getBlockPosition(Vector3 worldPos)
 	{
@@ -3279,7 +3279,7 @@ public class EntityDrone : EntityNPC, ILockable
 		return vector3i + Vector3i.FromVector3Rounded(vector);
 	}
 
-	// Token: 0x06002527 RID: 9511 RVA: 0x000E4024 File Offset: 0x000E2224
+	// Token: 0x06002531 RID: 9521 RVA: 0x000E40EC File Offset: 0x000E22EC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 findOpenBlockAbove(Vector3 targetPosition, int maxHeight = 256)
 	{
@@ -3296,7 +3296,7 @@ public class EntityDrone : EntityNPC, ILockable
 		return vector3i.ToVector3Center();
 	}
 
-	// Token: 0x06002528 RID: 9512 RVA: 0x000E4088 File Offset: 0x000E2288
+	// Token: 0x06002532 RID: 9522 RVA: 0x000E4150 File Offset: 0x000E2350
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isEntityAboveOrBelow(Entity entity)
 	{
@@ -3312,7 +3312,7 @@ public class EntityDrone : EntityNPC, ILockable
 		return flag;
 	}
 
-	// Token: 0x06002529 RID: 9513 RVA: 0x000E4110 File Offset: 0x000E2310
+	// Token: 0x06002533 RID: 9523 RVA: 0x000E41D8 File Offset: 0x000E23D8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isTargetUnderWater(Vector3 targetPosition)
 	{
@@ -3320,7 +3320,7 @@ public class EntityDrone : EntityNPC, ILockable
 		return this.world.GetBlock(blockPosition).type == 240;
 	}
 
-	// Token: 0x0600252A RID: 9514 RVA: 0x000E4140 File Offset: 0x000E2340
+	// Token: 0x06002534 RID: 9524 RVA: 0x000E4208 File Offset: 0x000E2408
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void followPlannedPath(float speed, float pointRadius = 0.1f, bool debugDraw = false, float duration = 0f)
 	{
@@ -3353,7 +3353,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x0600252B RID: 9515 RVA: 0x000E4262 File Offset: 0x000E2462
+	// Token: 0x06002535 RID: 9525 RVA: 0x000E432A File Offset: 0x000E252A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void clearCurrentPath()
 	{
@@ -3361,7 +3361,7 @@ public class EntityDrone : EntityNPC, ILockable
 		this.OnPathInterupted();
 	}
 
-	// Token: 0x0600252C RID: 9516 RVA: 0x000E4275 File Offset: 0x000E2475
+	// Token: 0x06002536 RID: 9526 RVA: 0x000E433D File Offset: 0x000E253D
 	public void OnPathInterupted()
 	{
 		this.moveHelper.Stop();
@@ -3372,20 +3372,20 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x0600252D RID: 9517 RVA: 0x000E42A4 File Offset: 0x000E24A4
+	// Token: 0x06002537 RID: 9527 RVA: 0x000E436C File Offset: 0x000E256C
 	public override string MakeDebugNameInfo()
 	{
 		return string.Format("\nState: {0}", this.state.ToStringCached<EntityDrone.State>());
 	}
 
-	// Token: 0x0600252E RID: 9518 RVA: 0x000E42BB File Offset: 0x000E24BB
+	// Token: 0x06002538 RID: 9528 RVA: 0x000E4383 File Offset: 0x000E2583
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateDebugName()
 	{
 		this.aiManager.UpdateDebugName();
 	}
 
-	// Token: 0x0600252F RID: 9519 RVA: 0x000E42C8 File Offset: 0x000E24C8
+	// Token: 0x06002539 RID: 9529 RVA: 0x000E4390 File Offset: 0x000E2590
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void debugUpdate()
 	{
@@ -3401,13 +3401,13 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x06002530 RID: 9520 RVA: 0x000E4343 File Offset: 0x000E2543
+	// Token: 0x0600253A RID: 9530 RVA: 0x000E440B File Offset: 0x000E260B
 	public void DebugTeleportUnstuck()
 	{
 		this.teleportState();
 	}
 
-	// Token: 0x06002531 RID: 9521 RVA: 0x000E434B File Offset: 0x000E254B
+	// Token: 0x0600253B RID: 9531 RVA: 0x000E4413 File Offset: 0x000E2613
 	public void DebugTeleportTo(Vector3 pos)
 	{
 		this.clearCurrentPath();
@@ -3415,8 +3415,8 @@ public class EntityDrone : EntityNPC, ILockable
 		this.SetPosition(pos, true);
 	}
 
-	// Token: 0x1700042F RID: 1071
-	// (get) Token: 0x06002532 RID: 9522 RVA: 0x000E4366 File Offset: 0x000E2566
+	// Token: 0x1700042E RID: 1070
+	// (get) Token: 0x0600253C RID: 9532 RVA: 0x000E442E File Offset: 0x000E262E
 	public bool DebugFrendlyFireEnabled
 	{
 		get
@@ -3425,14 +3425,14 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x06002533 RID: 9523 RVA: 0x000E436E File Offset: 0x000E256E
+	// Token: 0x0600253D RID: 9533 RVA: 0x000E4436 File Offset: 0x000E2636
 	public void DebugToggleFriendlyFire()
 	{
 		this.debugFriendlyFire = !this.debugFriendlyFire;
 	}
 
-	// Token: 0x17000430 RID: 1072
-	// (get) Token: 0x06002534 RID: 9524 RVA: 0x000E437F File Offset: 0x000E257F
+	// Token: 0x1700042F RID: 1071
+	// (get) Token: 0x0600253E RID: 9534 RVA: 0x000E4447 File Offset: 0x000E2647
 	public bool IsDebugCameraEnabled
 	{
 		get
@@ -3441,21 +3441,21 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x06002535 RID: 9525 RVA: 0x000E4387 File Offset: 0x000E2587
+	// Token: 0x0600253F RID: 9535 RVA: 0x000E444F File Offset: 0x000E264F
 	public void DebugToggleDebugCamera()
 	{
 		this._prepareDebugCamera();
 		this.debugShowCamera = !this.debugShowCamera;
 	}
 
-	// Token: 0x06002536 RID: 9526 RVA: 0x000E439E File Offset: 0x000E259E
+	// Token: 0x06002540 RID: 9536 RVA: 0x000E4466 File Offset: 0x000E2666
 	public void SetDebugCameraEnabled(bool value)
 	{
 		this._prepareDebugCamera();
 		this.debugShowCamera = value;
 	}
 
-	// Token: 0x06002537 RID: 9527 RVA: 0x000E43B0 File Offset: 0x000E25B0
+	// Token: 0x06002541 RID: 9537 RVA: 0x000E4478 File Offset: 0x000E2678
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void _prepareDebugCamera()
 	{
@@ -3480,7 +3480,7 @@ public class EntityDrone : EntityNPC, ILockable
 		camera.farClipPlane = 64f;
 	}
 
-	// Token: 0x06002538 RID: 9528 RVA: 0x000E4480 File Offset: 0x000E2680
+	// Token: 0x06002542 RID: 9538 RVA: 0x000E4548 File Offset: 0x000E2748
 	public void Debug_ToggleReconMode()
 	{
 		this._prepareReconCam();
@@ -3493,7 +3493,7 @@ public class EntityDrone : EntityNPC, ILockable
 		entityPlayerLocal.IsFlyMode.Value = DroneManager.Debug_LocalControl;
 		if (entityPlayerLocal.IsGodMode.Value)
 		{
-			entityPlayerLocal.Buffs.AddBuff("god", -1, true, false, -1f);
+			entityPlayerLocal.Buffs.AddBuff("god", -1, true, false, -1f, null);
 		}
 		else if (!GameManager.Instance.World.IsEditor() && !GameModeCreative.TypeName.Equals(GamePrefs.GetString(EnumGamePrefs.GameMode)))
 		{
@@ -3502,7 +3502,7 @@ public class EntityDrone : EntityNPC, ILockable
 		entityPlayerLocal.IsSpectator = DroneManager.Debug_LocalControl;
 	}
 
-	// Token: 0x06002539 RID: 9529 RVA: 0x000E4568 File Offset: 0x000E2768
+	// Token: 0x06002543 RID: 9539 RVA: 0x000E4630 File Offset: 0x000E2830
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void _prepareReconCam()
 	{
@@ -3518,7 +3518,7 @@ public class EntityDrone : EntityNPC, ILockable
 		this.reconCam = gameObject.AddComponent<Camera>();
 	}
 
-	// Token: 0x0600253A RID: 9530 RVA: 0x000E45F4 File Offset: 0x000E27F4
+	// Token: 0x06002544 RID: 9540 RVA: 0x000E46BC File Offset: 0x000E28BC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool procEnemiesInRange()
 	{
@@ -3546,20 +3546,20 @@ public class EntityDrone : EntityNPC, ILockable
 		return false;
 	}
 
-	// Token: 0x0600253B RID: 9531 RVA: 0x000E473A File Offset: 0x000E293A
+	// Token: 0x06002545 RID: 9541 RVA: 0x000E4802 File Offset: 0x000E2A02
 	public ushort GetSyncFlagsReplicated(ushort syncFlags)
 	{
 		return syncFlags & 2;
 	}
 
-	// Token: 0x0600253C RID: 9532 RVA: 0x000E4740 File Offset: 0x000E2940
+	// Token: 0x06002546 RID: 9542 RVA: 0x000E4808 File Offset: 0x000E2A08
 	public void SendSyncData(ushort syncFlags)
 	{
 		int primaryPlayerId = GameManager.Instance.World.GetPrimaryPlayerId();
 		this.SendSyncData(syncFlags, primaryPlayerId);
 	}
 
-	// Token: 0x0600253D RID: 9533 RVA: 0x000E4768 File Offset: 0x000E2968
+	// Token: 0x06002547 RID: 9543 RVA: 0x000E4830 File Offset: 0x000E2A30
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SendSyncData(ushort syncFlags, int playerId)
 	{
@@ -3572,7 +3572,7 @@ public class EntityDrone : EntityNPC, ILockable
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendPackage(netPackageDroneDataSync, false, -1, -1, -1, null, 192, false);
 	}
 
-	// Token: 0x0600253E RID: 9534 RVA: 0x000E47BC File Offset: 0x000E29BC
+	// Token: 0x06002548 RID: 9544 RVA: 0x000E4884 File Offset: 0x000E2A84
 	public void WriteSyncData(PooledBinaryWriter _bw, ushort syncFlags)
 	{
 		_bw.Write(3);
@@ -3645,7 +3645,7 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x0600253F RID: 9535 RVA: 0x000E4970 File Offset: 0x000E2B70
+	// Token: 0x06002549 RID: 9545 RVA: 0x000E4A38 File Offset: 0x000E2C38
 	public void ReadSyncData(PooledBinaryReader _br, ushort syncFlags, int senderId)
 	{
 		byte b = _br.ReadByte();
@@ -3677,7 +3677,7 @@ public class EntityDrone : EntityNPC, ILockable
 			{
 				this.userRequestedHeal = _br.ReadBoolean();
 			}
-			this.DebugDroneLog("{0} read transition {1} > {2}", new object[] { this, this.state, this.transitionState });
+			this.DebugDroneLog(string.Format("{0} read transition {1} > {2}", this, this.state, this.transitionState));
 		}
 		if ((syncFlags & 2) > 0)
 		{
@@ -3750,13 +3750,13 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x06002540 RID: 9536 RVA: 0x000E4BF2 File Offset: 0x000E2DF2
+	// Token: 0x0600254A RID: 9546 RVA: 0x000E4CB0 File Offset: 0x000E2EB0
 	public override void OnLockResponseServer(int _lockingPlayerID, PooledBinaryWriter _bwServerContext, ushort _channel)
 	{
 		this.bag.ItemGrid.Write(_bwServerContext, StreamModeWrite.ToClient);
 	}
 
-	// Token: 0x06002541 RID: 9537 RVA: 0x000E4C08 File Offset: 0x000E2E08
+	// Token: 0x0600254B RID: 9547 RVA: 0x000E4CC4 File Offset: 0x000E2EC4
 	public override bool OnLockResponseLocal(bool _success, PooledBinaryReader _brServerContext, ushort _channel)
 	{
 		if (!_success)
@@ -3769,9 +3769,9 @@ public class EntityDrone : EntityNPC, ILockable
 		return true;
 	}
 
-	// Token: 0x17000431 RID: 1073
-	// (get) Token: 0x06002542 RID: 9538 RVA: 0x000E4C70 File Offset: 0x000E2E70
-	// (set) Token: 0x06002543 RID: 9539 RVA: 0x000E4C78 File Offset: 0x000E2E78
+	// Token: 0x17000430 RID: 1072
+	// (get) Token: 0x0600254C RID: 9548 RVA: 0x000E4D2C File Offset: 0x000E2F2C
+	// (set) Token: 0x0600254D RID: 9549 RVA: 0x000E4D34 File Offset: 0x000E2F34
 	public int EntityId
 	{
 		get
@@ -3784,49 +3784,49 @@ public class EntityDrone : EntityNPC, ILockable
 		}
 	}
 
-	// Token: 0x06002544 RID: 9540 RVA: 0x000E4C81 File Offset: 0x000E2E81
+	// Token: 0x0600254E RID: 9550 RVA: 0x000E4D3D File Offset: 0x000E2F3D
 	public bool IsLocked()
 	{
 		return this.isLocked;
 	}
 
-	// Token: 0x06002545 RID: 9541 RVA: 0x000E4C89 File Offset: 0x000E2E89
+	// Token: 0x0600254F RID: 9551 RVA: 0x000E4D45 File Offset: 0x000E2F45
 	public void SetLocked(bool _isLocked)
 	{
 		this.isLocked = _isLocked;
 	}
 
-	// Token: 0x06002546 RID: 9542 RVA: 0x000E4C92 File Offset: 0x000E2E92
+	// Token: 0x06002550 RID: 9552 RVA: 0x000E4D4E File Offset: 0x000E2F4E
 	public PlatformUserIdentifierAbs GetOwner()
 	{
 		return this.ownerSteamId;
 	}
 
-	// Token: 0x06002547 RID: 9543 RVA: 0x000E4C9A File Offset: 0x000E2E9A
+	// Token: 0x06002551 RID: 9553 RVA: 0x000E4D56 File Offset: 0x000E2F56
 	public void SetOwner(PlatformUserIdentifierAbs _userIdentifier)
 	{
 		this.ownerSteamId = _userIdentifier;
 	}
 
-	// Token: 0x06002548 RID: 9544 RVA: 0x000E4CA3 File Offset: 0x000E2EA3
+	// Token: 0x06002552 RID: 9554 RVA: 0x000E4D5F File Offset: 0x000E2F5F
 	public bool IsUserAllowed(PlatformUserIdentifierAbs _userIdentifier)
 	{
 		return (_userIdentifier != null && _userIdentifier.Equals(this.ownerSteamId)) || this.allowedUsers.Contains(_userIdentifier) || this.IsOwner(_userIdentifier);
 	}
 
-	// Token: 0x06002549 RID: 9545 RVA: 0x000E4CCD File Offset: 0x000E2ECD
+	// Token: 0x06002553 RID: 9555 RVA: 0x000E4D89 File Offset: 0x000E2F89
 	public List<PlatformUserIdentifierAbs> GetUsers()
 	{
 		return new List<PlatformUserIdentifierAbs>();
 	}
 
-	// Token: 0x0600254A RID: 9546 RVA: 0x000E4CD4 File Offset: 0x000E2ED4
+	// Token: 0x06002554 RID: 9556 RVA: 0x000E4D90 File Offset: 0x000E2F90
 	public bool LocalPlayerIsOwner()
 	{
 		return this.IsOwner(PlatformManager.InternalLocalUserIdentifier);
 	}
 
-	// Token: 0x0600254B RID: 9547 RVA: 0x000E4CE1 File Offset: 0x000E2EE1
+	// Token: 0x06002555 RID: 9557 RVA: 0x000E4D9D File Offset: 0x000E2F9D
 	public bool IsOwner(PlatformUserIdentifierAbs _userIdentifier)
 	{
 		if (this.ownerSteamId == null && this.OwnerID != null)
@@ -3836,19 +3836,19 @@ public class EntityDrone : EntityNPC, ILockable
 		return this.ownerSteamId != null && this.ownerSteamId.Equals(_userIdentifier);
 	}
 
-	// Token: 0x0600254C RID: 9548 RVA: 0x000E4D16 File Offset: 0x000E2F16
+	// Token: 0x06002556 RID: 9558 RVA: 0x000E4DD2 File Offset: 0x000E2FD2
 	public bool HasPassword()
 	{
 		return !string.IsNullOrEmpty(this.passwordHash);
 	}
 
-	// Token: 0x0600254D RID: 9549 RVA: 0x000E4D26 File Offset: 0x000E2F26
+	// Token: 0x06002557 RID: 9559 RVA: 0x000E4DE2 File Offset: 0x000E2FE2
 	public string GetHashForPassword(string _password)
 	{
 		return Utils.HashString(_password);
 	}
 
-	// Token: 0x0600254E RID: 9550 RVA: 0x000E4D2E File Offset: 0x000E2F2E
+	// Token: 0x06002558 RID: 9560 RVA: 0x000E4DEA File Offset: 0x000E2FEA
 	public bool SetPasswordHash(string _passwordHash, PlatformUserIdentifierAbs _userIdentifier)
 	{
 		if (this.LocalPlayerIsOwner() && _passwordHash != null)
@@ -3867,7 +3867,7 @@ public class EntityDrone : EntityNPC, ILockable
 		return false;
 	}
 
-	// Token: 0x0600254F RID: 9551 RVA: 0x000E4D6D File Offset: 0x000E2F6D
+	// Token: 0x06002559 RID: 9561 RVA: 0x000E4E29 File Offset: 0x000E3029
 	public bool CheckPasswordHash(string _passwordHash, PlatformUserIdentifierAbs _userIdentifier)
 	{
 		if (this.LocalPlayerIsOwner() || !this.HasPassword())
@@ -3884,888 +3884,888 @@ public class EntityDrone : EntityNPC, ILockable
 		return false;
 	}
 
-	// Token: 0x06002550 RID: 9552 RVA: 0x000E4DAC File Offset: 0x000E2FAC
+	// Token: 0x0600255A RID: 9562 RVA: 0x000E4E68 File Offset: 0x000E3068
 	public string GetPasswordHash()
 	{
 		return this.passwordHash;
 	}
 
-	// Token: 0x04001B25 RID: 6949
+	// Token: 0x04001B28 RID: 6952
 	public const string ClassName = "entityJunkDrone";
 
-	// Token: 0x04001B26 RID: 6950
+	// Token: 0x04001B29 RID: 6953
 	public const string ItemName = "gunBotT3JunkDrone";
 
-	// Token: 0x04001B27 RID: 6951
+	// Token: 0x04001B2A RID: 6954
 	public const int SaveVersion = 1;
 
-	// Token: 0x04001B28 RID: 6952
+	// Token: 0x04001B2B RID: 6955
 	public const string cSupportModBuff = "buffJunkDroneSupportEffect";
 
-	// Token: 0x04001B29 RID: 6953
+	// Token: 0x04001B2C RID: 6956
 	public static readonly FastTags<TagGroup.Global> StorageModifierTags = FastTags<TagGroup.Global>.Parse("droneStorage");
 
-	// Token: 0x04001B2A RID: 6954
+	// Token: 0x04001B2D RID: 6957
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const string cIdleAnimName = "Base Layer.Idle";
 
-	// Token: 0x04001B2B RID: 6955
+	// Token: 0x04001B2E RID: 6958
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const string cSpawnAnimName = "Base Layer.SpawnIn";
 
-	// Token: 0x04001B2C RID: 6956
+	// Token: 0x04001B2F RID: 6959
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static FastTags<TagGroup.Global> repairKitTags = FastTags<TagGroup.Global>.Parse("junk");
 
-	// Token: 0x04001B2D RID: 6957
+	// Token: 0x04001B30 RID: 6960
 	public static bool DebugModeEnabled;
 
-	// Token: 0x04001B2E RID: 6958
+	// Token: 0x04001B31 RID: 6961
 	public ItemValue OriginalItemValue;
 
-	// Token: 0x04001B2F RID: 6959
+	// Token: 0x04001B32 RID: 6962
 	public PlatformUserIdentifierAbs OwnerID;
 
-	// Token: 0x04001B30 RID: 6960
+	// Token: 0x04001B33 RID: 6963
 	public EntityAlive Owner;
 
-	// Token: 0x04001B31 RID: 6961
+	// Token: 0x04001B34 RID: 6964
 	public const float cBaseFollowDistance = 5f;
 
-	// Token: 0x04001B32 RID: 6962
+	// Token: 0x04001B35 RID: 6965
 	public const float cCombatFollowRange = 10f;
 
-	// Token: 0x04001B33 RID: 6963
+	// Token: 0x04001B36 RID: 6966
 	public float FollowDistance = 5f;
 
-	// Token: 0x04001B34 RID: 6964
+	// Token: 0x04001B37 RID: 6967
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float cAvoidRange = 2.5f;
 
-	// Token: 0x04001B35 RID: 6965
+	// Token: 0x04001B38 RID: 6968
 	public float FollowHoverHeight = 1f;
 
-	// Token: 0x04001B36 RID: 6966
+	// Token: 0x04001B39 RID: 6969
 	public float StayHoverHeight = 2f;
 
-	// Token: 0x04001B37 RID: 6967
+	// Token: 0x04001B3A RID: 6970
 	public float SpeedPathing = 2f;
 
-	// Token: 0x04001B38 RID: 6968
+	// Token: 0x04001B3B RID: 6971
 	public float SpeedFlying = 3f;
 
-	// Token: 0x04001B39 RID: 6969
+	// Token: 0x04001B3C RID: 6972
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float cMaxSpeedFlying = 15f;
 
-	// Token: 0x04001B3A RID: 6970
+	// Token: 0x04001B3D RID: 6973
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const int cVehicleInventorySize = 45;
 
-	// Token: 0x04001B3B RID: 6971
+	// Token: 0x04001B3E RID: 6974
 	public float RotationSpeed = 30f;
 
-	// Token: 0x04001B3C RID: 6972
+	// Token: 0x04001B3F RID: 6975
 	public float AttackActionTime = 3f;
 
-	// Token: 0x04001B3D RID: 6973
+	// Token: 0x04001B40 RID: 6976
 	public float HealActionTime = 7f;
 
-	// Token: 0x04001B3E RID: 6974
+	// Token: 0x04001B41 RID: 6977
 	public DroneWeapons.HealBeamWeapon healWeapon;
 
-	// Token: 0x04001B3F RID: 6975
+	// Token: 0x04001B42 RID: 6978
 	public DroneWeapons.StunBeamWeapon stunWeapon;
 
-	// Token: 0x04001B40 RID: 6976
-	public DroneWeapons.Weapon activeWeapon;
-
-	// Token: 0x04001B41 RID: 6977
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public List<DroneWeapons.Weapon> installedWeapons = new List<DroneWeapons.Weapon>();
-
-	// Token: 0x04001B42 RID: 6978
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public bool weaponDischarged;
-
 	// Token: 0x04001B43 RID: 6979
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public const float cAttackEnterTime = 1f;
+	public DroneWeapons.Weapon activeWeapon;
 
 	// Token: 0x04001B44 RID: 6980
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const float cAttackExitTime = 1.5f;
+	public List<DroneWeapons.Weapon> installedWeapons = new List<DroneWeapons.Weapon>();
 
 	// Token: 0x04001B45 RID: 6981
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float attackEnterTimer = 1f;
+	public bool weaponDischarged;
 
 	// Token: 0x04001B46 RID: 6982
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float attackExitTimer = 1.5f;
+	public const float cAttackEnterTime = 1f;
 
 	// Token: 0x04001B47 RID: 6983
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float accelerationTime;
+	public const float cAttackExitTime = 1.5f;
 
 	// Token: 0x04001B48 RID: 6984
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float decelerationTime;
+	public float attackEnterTimer = 1f;
 
 	// Token: 0x04001B49 RID: 6985
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float armorDamageReduction = 1f;
+	public float attackExitTimer = 1.5f;
 
 	// Token: 0x04001B4A RID: 6986
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float currentSpeedFlying = 3f;
+	public float accelerationTime;
 
 	// Token: 0x04001B4B RID: 6987
-	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Private)]
-	public EntityDrone.State state;
+	[NonSerialized]
+	public float decelerationTime;
 
 	// Token: 0x04001B4C RID: 6988
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public EntityDrone.State lastState;
+	public float armorDamageReduction = 1f;
 
 	// Token: 0x04001B4D RID: 6989
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public EntityDrone.State transitionState = EntityDrone.State.None;
+	public float currentSpeedFlying = 3f;
 
 	// Token: 0x04001B4E RID: 6990
+	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float stateTime;
+	public EntityDrone.State state;
 
 	// Token: 0x04001B4F RID: 6991
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float stateMaxTime;
+	public EntityDrone.State lastState;
 
 	// Token: 0x04001B50 RID: 6992
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Vector3 lastPosition;
+	public EntityDrone.State transitionState = EntityDrone.State.None;
 
 	// Token: 0x04001B51 RID: 6993
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float timeSpentAtLocation;
+	public float stateTime;
 
 	// Token: 0x04001B52 RID: 6994
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool isVisible = true;
+	public float stateMaxTime;
 
 	// Token: 0x04001B53 RID: 6995
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public EntityAlive currentTarget;
+	public Vector3 lastPosition;
 
 	// Token: 0x04001B54 RID: 6996
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public List<Vector3> currentPath = new List<Vector3>();
+	public float timeSpentAtLocation;
 
 	// Token: 0x04001B55 RID: 6997
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public EntityDrone.EntitySteering steering;
+	public bool isVisible = true;
 
 	// Token: 0x04001B56 RID: 6998
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public EntityDrone.DroneSensors sensors;
+	public EntityAlive currentTarget;
 
 	// Token: 0x04001B57 RID: 6999
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public FloodFillEntityPathGenerator pathMan;
+	public List<Vector3> currentPath = new List<Vector3>();
 
 	// Token: 0x04001B58 RID: 7000
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const float cInitSuppressVOTime = 5f;
+	public EntityDrone.EntitySteering steering;
 
 	// Token: 0x04001B59 RID: 7001
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float initSuppressVOTimer = 5f;
+	public EntityDrone.DroneSensors sensors;
 
 	// Token: 0x04001B5A RID: 7002
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Transform head;
+	public FloodFillEntityPathGenerator pathMan;
 
 	// Token: 0x04001B5B RID: 7003
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Color prefabColor;
+	public const float cInitSuppressVOTime = 5f;
 
 	// Token: 0x04001B5C RID: 7004
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public DroneLightManager _lm;
+	public float initSuppressVOTimer = 5f;
 
 	// Token: 0x04001B5D RID: 7005
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float creationTime;
+	public Transform head;
 
 	// Token: 0x04001B5E RID: 7006
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool hasNavObjectsEnabled;
+	public Color prefabColor;
 
 	// Token: 0x04001B5F RID: 7007
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool isOwnerSyncPending;
+	public DroneLightManager _lm;
 
 	// Token: 0x04001B60 RID: 7008
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public ItemValue itemvalueToLoad;
+	public float creationTime;
 
 	// Token: 0x04001B61 RID: 7009
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool isBeingPickedUp;
+	public bool hasNavObjectsEnabled;
 
 	// Token: 0x04001B62 RID: 7010
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public BoxCollider interactionCollider;
+	public bool isOwnerSyncPending;
 
 	// Token: 0x04001B63 RID: 7011
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public string[] paintableParts = new string[] { "BaseMesh", "junkDroneArmRight", "armor" };
+	public ItemValue itemvalueToLoad;
 
 	// Token: 0x04001B64 RID: 7012
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool debugFriendlyFire;
+	public bool isBeingPickedUp;
 
 	// Token: 0x04001B65 RID: 7013
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool debugShowCamera;
+	public BoxCollider interactionCollider;
 
 	// Token: 0x04001B66 RID: 7014
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public GameObject debugCamera;
+	public string[] paintableParts = new string[] { "BaseMesh", "junkDroneArmRight", "armor" };
 
 	// Token: 0x04001B67 RID: 7015
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Camera reconCam;
+	public bool debugFriendlyFire;
 
 	// Token: 0x04001B68 RID: 7016
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool isQuietMode;
+	public bool debugShowCamera;
 
 	// Token: 0x04001B69 RID: 7017
-	public bool IsFlashlightAttached;
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public GameObject debugCamera;
 
 	// Token: 0x04001B6A RID: 7018
-	public bool IsFlashlightOn;
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Camera reconCam;
 
 	// Token: 0x04001B6B RID: 7019
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool isSupportModAttached;
+	public bool isQuietMode;
 
 	// Token: 0x04001B6C RID: 7020
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Handle voHandle;
+	public bool IsFlashlightAttached;
 
 	// Token: 0x04001B6D RID: 7021
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Handle idleLoop;
+	public bool IsFlashlightOn;
 
 	// Token: 0x04001B6E RID: 7022
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool partyEventsSet;
+	public bool isSupportModAttached;
 
 	// Token: 0x04001B6F RID: 7023
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public int[] knownPartyMembers;
+	public Handle voHandle;
 
 	// Token: 0x04001B70 RID: 7024
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float areaScanTime = 0.5f;
+	public Handle idleLoop;
 
 	// Token: 0x04001B71 RID: 7025
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float areaScanTimer = 0.5f;
+	public bool partyEventsSet;
 
 	// Token: 0x04001B72 RID: 7026
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool isInConfinedSpace;
+	public int[] knownPartyMembers;
 
 	// Token: 0x04001B73 RID: 7027
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float debugInputRotX;
+	public float areaScanTime = 0.5f;
 
 	// Token: 0x04001B74 RID: 7028
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float debugInputRotY;
+	public float areaScanTimer = 0.5f;
 
 	// Token: 0x04001B75 RID: 7029
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Vector3 debugInputFwd;
+	public bool isInConfinedSpace;
 
 	// Token: 0x04001B76 RID: 7030
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Vector3 debugInputRgt;
+	public float debugInputRotX;
 
 	// Token: 0x04001B77 RID: 7031
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Vector3 debugInputUp;
+	public float debugInputRotY;
 
 	// Token: 0x04001B78 RID: 7032
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float debugInputSpeed = 3f;
+	public Vector3 debugInputFwd;
 
 	// Token: 0x04001B79 RID: 7033
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Vector3i debugOwnerPos;
+	public Vector3 debugInputRgt;
 
 	// Token: 0x04001B7A RID: 7034
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float overItemLimitCooldown;
+	public Vector3 debugInputUp;
 
 	// Token: 0x04001B7B RID: 7035
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float retryPathTime = 0.5f;
+	public float debugInputSpeed = 3f;
 
 	// Token: 0x04001B7C RID: 7036
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool isTryingToFindPath;
+	public Vector3i debugOwnerPos;
 
 	// Token: 0x04001B7D RID: 7037
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool userRequestedHeal;
+	public float overItemLimitCooldown;
 
 	// Token: 0x04001B7E RID: 7038
-	public bool isSystemSpawn;
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float retryPathTime = 0.5f;
 
 	// Token: 0x04001B7F RID: 7039
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static byte debugDroneInitLogPriority = 0;
+	public bool isTryingToFindPath;
 
 	// Token: 0x04001B80 RID: 7040
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static byte debugDroneAnimationLogPriority = 0;
+	public bool userRequestedHeal;
 
 	// Token: 0x04001B81 RID: 7041
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static byte debugDroneShutdownLogPriority = 0;
+	public bool isSystemSpawn;
 
 	// Token: 0x04001B82 RID: 7042
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float physColHeight = 0.6f;
+	public static byte debugDroneInitLogPriority = 0;
 
 	// Token: 0x04001B83 RID: 7043
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public RaycastNode focusBoxNode;
+	public static byte debugDroneAnimationLogPriority = 0;
 
 	// Token: 0x04001B84 RID: 7044
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const string cActivationStay = "drone_command_stay";
+	public static byte debugDroneShutdownLogPriority = 0;
 
 	// Token: 0x04001B85 RID: 7045
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const string cActivationFollow = "drone_command_follow";
+	public float physColHeight = 0.6f;
 
 	// Token: 0x04001B86 RID: 7046
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const string cActivationDontHealAllies = "drone_dont_heal_allies";
+	public RaycastNode focusBoxNode;
 
 	// Token: 0x04001B87 RID: 7047
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const string cActivationHealAllies = "drone_heal_allies";
+	public const string cActivationStay = "drone_command_stay";
 
 	// Token: 0x04001B88 RID: 7048
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const string cActivationLightOn = "drone_light_on";
+	public const string cActivationFollow = "drone_command_follow";
 
 	// Token: 0x04001B89 RID: 7049
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const string cActivationLightOff = "drone_light_off";
+	public const string cActivationDontHealAllies = "drone_dont_heal_allies";
 
 	// Token: 0x04001B8A RID: 7050
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const string cActivationSilentOn = "drone_silent_on";
+	public const string cActivationHealAllies = "drone_heal_allies";
 
 	// Token: 0x04001B8B RID: 7051
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const string cActivationSilentOff = "drone_silent_off";
+	public const string cActivationLightOn = "drone_light_on";
 
 	// Token: 0x04001B8C RID: 7052
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const string cActivationHealMe = "drone_command_heal";
+	public const string cActivationLightOff = "drone_light_off";
 
 	// Token: 0x04001B8D RID: 7053
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const string cActivationModPassive = "drone_attack_mode_passive";
+	public const string cActivationSilentOn = "drone_silent_on";
 
 	// Token: 0x04001B8E RID: 7054
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const string cActivationModAgressive = "drone_attack_mode_aggressive";
+	public const string cActivationSilentOff = "drone_silent_off";
 
 	// Token: 0x04001B8F RID: 7055
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Animator animator;
+	public const string cActivationHealMe = "drone_command_heal";
 
 	// Token: 0x04001B90 RID: 7056
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool isAnimationStateSet;
+	public const string cActivationModPassive = "drone_attack_mode_passive";
 
 	// Token: 0x04001B91 RID: 7057
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const float cWakeUpTime = 2.5f;
+	public const string cActivationModAgressive = "drone_attack_mode_aggressive";
 
 	// Token: 0x04001B92 RID: 7058
-	public float WakeupAnimTime;
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Animator animator;
+
+	// Token: 0x04001B93 RID: 7059
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool isAnimationStateSet;
 
 	// Token: 0x04001B94 RID: 7060
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool registeredOwnerHandlers;
+	public const float cWakeUpTime = 2.5f;
 
 	// Token: 0x04001B95 RID: 7061
-	public List<int> registeredPartyMembers;
-
-	// Token: 0x04001B96 RID: 7062
-	public Vector3 SentryPos;
+	public float WakeupAnimTime;
 
 	// Token: 0x04001B97 RID: 7063
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool registeredOwnerHandlers;
+
+	// Token: 0x04001B98 RID: 7064
+	public List<int> registeredPartyMembers;
+
+	// Token: 0x04001B99 RID: 7065
+	public Vector3 SentryPos;
+
+	// Token: 0x04001B9A RID: 7066
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityDrone.Orders orderState;
 
-	// Token: 0x04001B98 RID: 7064
+	// Token: 0x04001B9B RID: 7067
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float cOwnerFocusTime = 0.2f;
 
-	// Token: 0x04001B99 RID: 7065
+	// Token: 0x04001B9C RID: 7068
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float ownerFocusTimer;
 
-	// Token: 0x04001B9A RID: 7066
+	// Token: 0x04001B9D RID: 7069
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool ownerIsOnVehicle;
 
-	// Token: 0x04001B9B RID: 7067
+	// Token: 0x04001B9E RID: 7070
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityDrone.AttackMode attackMode;
 
-	// Token: 0x04001B9C RID: 7068
+	// Token: 0x04001B9F RID: 7071
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float cNotifyNeedsHealItemCooldown = 30f;
 
-	// Token: 0x04001B9D RID: 7069
+	// Token: 0x04001BA0 RID: 7072
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const int cNotifyNeedsHealMaxNotifyCount = 2;
 
-	// Token: 0x04001B9E RID: 7070
+	// Token: 0x04001BA1 RID: 7073
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float needsHealItemTimer;
 
-	// Token: 0x04001B9F RID: 7071
+	// Token: 0x04001BA2 RID: 7074
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int needsHealNotifyCount;
 
-	// Token: 0x04001BA0 RID: 7072
+	// Token: 0x04001BA3 RID: 7075
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool IsHealingAllies;
 
-	// Token: 0x04001BA1 RID: 7073
+	// Token: 0x04001BA4 RID: 7076
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public EntityDrone.AllyHealMode allyHealMode;
 
-	// Token: 0x04001BA2 RID: 7074
+	// Token: 0x04001BA5 RID: 7077
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static List<EntityAlive> healTargetsInRange = new List<EntityAlive>();
 
-	// Token: 0x04001BA3 RID: 7075
+	// Token: 0x04001BA6 RID: 7078
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float cTeleportAtkCooldownTime = 5f;
 
-	// Token: 0x04001BA4 RID: 7076
+	// Token: 0x04001BA7 RID: 7079
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float teleportAtkCooldownTimer;
 
-	// Token: 0x04001BA5 RID: 7077
+	// Token: 0x04001BA8 RID: 7080
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool isShutdown;
 
-	// Token: 0x04001BA6 RID: 7078
+	// Token: 0x04001BA9 RID: 7081
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isGrounded;
 
-	// Token: 0x04001BA7 RID: 7079
+	// Token: 0x04001BAA RID: 7082
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 fallPoint;
 
-	// Token: 0x04001BA8 RID: 7080
+	// Token: 0x04001BAB RID: 7083
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool hasFallPoint;
 
-	// Token: 0x04001BA9 RID: 7081
+	// Token: 0x04001BAC RID: 7084
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3i fallBlockPos;
 
-	// Token: 0x04001BAA RID: 7082
+	// Token: 0x04001BAD RID: 7085
 	public const int cPathLayer = 1073807360;
 
-	// Token: 0x04001BAB RID: 7083
+	// Token: 0x04001BAE RID: 7086
 	public const float cFollowHoverHeight = 1f;
 
-	// Token: 0x04001BAC RID: 7084
-	public const float cAddPathDist = 1.414f;
-
-	// Token: 0x04001BAD RID: 7085
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static Vector3 blockHeightOffset = new Vector3(0f, 0.5f, 0f);
-
-	// Token: 0x04001BAE RID: 7086
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public EntityDrone.PathTracker pathTracker = new EntityDrone.PathTracker();
-
 	// Token: 0x04001BAF RID: 7087
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Vector3 currentPathTarget;
+	public const float cAddPathDist = 1.414f;
 
 	// Token: 0x04001BB0 RID: 7088
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Vector3 currentPathDest;
+	public static Vector3 blockHeightOffset = new Vector3(0f, 0.5f, 0f);
 
 	// Token: 0x04001BB1 RID: 7089
-	public bool DebugEnemiesInRange;
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public EntityDrone.PathTracker pathTracker = new EntityDrone.PathTracker();
 
 	// Token: 0x04001BB2 RID: 7090
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const ushort cSyncReplicate = 2;
+	public Vector3 currentPathTarget;
 
 	// Token: 0x04001BB3 RID: 7091
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const byte cSyncVersion = 3;
+	public Vector3 currentPathDest;
 
 	// Token: 0x04001BB4 RID: 7092
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public const ushort cSyncOwnerKey = 1;
+	public bool DebugEnemiesInRange;
 
 	// Token: 0x04001BB5 RID: 7093
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const ushort cSyncInteractAndSecurity = 2;
+	public const ushort cSyncReplicate = 2;
 
 	// Token: 0x04001BB6 RID: 7094
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const ushort cSyncAction = 4;
+	public const byte cSyncVersion = 3;
 
 	// Token: 0x04001BB7 RID: 7095
-	public const ushort cSyncStorage = 8;
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public const ushort cSyncOwnerKey = 1;
 
 	// Token: 0x04001BB8 RID: 7096
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const ushort cSyncOrderState = 16384;
+	public const ushort cSyncInteractAndSecurity = 2;
 
 	// Token: 0x04001BB9 RID: 7097
-	public const ushort cSyncState = 32768;
-
-	// Token: 0x04001BBA RID: 7098
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const byte cSyncInteractAndSecurityFLocked = 2;
+	public const ushort cSyncAction = 4;
+
+	// Token: 0x04001BBA RID: 7098
+	public const ushort cSyncStorage = 8;
 
 	// Token: 0x04001BBB RID: 7099
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const ushort cSyncRepairAction = 16;
+	public const ushort cSyncOrderState = 16384;
 
 	// Token: 0x04001BBC RID: 7100
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public const ushort cSyncQuietMode = 32;
+	public const ushort cSyncState = 32768;
 
 	// Token: 0x04001BBD RID: 7101
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const ushort cSyncLightMod = 64;
+	public const byte cSyncInteractAndSecurityFLocked = 2;
 
 	// Token: 0x04001BBE RID: 7102
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const ushort cSyncService = 128;
+	public const ushort cSyncRepairAction = 16;
 
 	// Token: 0x04001BBF RID: 7103
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const ushort cSyncHealAllies = 256;
+	public const ushort cSyncQuietMode = 32;
 
 	// Token: 0x04001BC0 RID: 7104
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool isShutdownPending;
+	public const ushort cSyncLightMod = 64;
 
 	// Token: 0x04001BC1 RID: 7105
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public string transientLockCommand;
+	public const ushort cSyncService = 128;
 
 	// Token: 0x04001BC2 RID: 7106
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool isLocked;
+	public const ushort cSyncHealAllies = 256;
 
 	// Token: 0x04001BC3 RID: 7107
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public string passwordHash = string.Empty;
+	public bool isShutdownPending;
 
 	// Token: 0x04001BC4 RID: 7108
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public List<PlatformUserIdentifierAbs> allowedUsers = new List<PlatformUserIdentifierAbs>();
+	public string transientLockCommand;
 
 	// Token: 0x04001BC5 RID: 7109
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
+	public bool isLocked;
+
+	// Token: 0x04001BC6 RID: 7110
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public string passwordHash = string.Empty;
+
+	// Token: 0x04001BC7 RID: 7111
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public List<PlatformUserIdentifierAbs> allowedUsers = new List<PlatformUserIdentifierAbs>();
+
+	// Token: 0x04001BC8 RID: 7112
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
 	public PlatformUserIdentifierAbs ownerSteamId;
 
-	// Token: 0x020004A2 RID: 1186
+	// Token: 0x020004A1 RID: 1185
 	public class SoundKeys
 	{
-		// Token: 0x04001BC6 RID: 7110
+		// Token: 0x04001BC9 RID: 7113
 		public const string cIdleHover = "drone_idle_hover";
 
-		// Token: 0x04001BC7 RID: 7111
+		// Token: 0x04001BCA RID: 7114
 		public const string cFly = "drone_fly";
 
-		// Token: 0x04001BC8 RID: 7112
+		// Token: 0x04001BCB RID: 7115
 		public const string cCommand = "drone_command";
 
-		// Token: 0x04001BC9 RID: 7113
+		// Token: 0x04001BCC RID: 7116
 		public const string cEmpty = "drone_empty";
 
-		// Token: 0x04001BCA RID: 7114
+		// Token: 0x04001BCD RID: 7117
 		public const string cEnemySense = "drone_enemy_sense";
 
-		// Token: 0x04001BCB RID: 7115
+		// Token: 0x04001BCE RID: 7118
 		public const string cEnemyEngauge = "drone_enemy_engauge";
 
-		// Token: 0x04001BCC RID: 7116
+		// Token: 0x04001BCF RID: 7119
 		public const string cDroneOther = "drone_other";
 
-		// Token: 0x04001BCD RID: 7117
+		// Token: 0x04001BD0 RID: 7120
 		public const string cShutDown = "drone_shutdown";
 
-		// Token: 0x04001BCE RID: 7118
+		// Token: 0x04001BD1 RID: 7121
 		public const string cTake = "drone_take";
 
-		// Token: 0x04001BCF RID: 7119
+		// Token: 0x04001BD2 RID: 7122
 		public const string cTakeFail = "drone_takefail";
 
-		// Token: 0x04001BD0 RID: 7120
+		// Token: 0x04001BD3 RID: 7123
 		public const string cWakeUp = "drone_wakeup";
 
-		// Token: 0x04001BD1 RID: 7121
+		// Token: 0x04001BD4 RID: 7124
 		public const string cGreeting = "drone_greeting";
 	}
 
-	// Token: 0x020004A3 RID: 1187
+	// Token: 0x020004A2 RID: 1186
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class ModKeys
 	{
-		// Token: 0x04001BD2 RID: 7122
+		// Token: 0x04001BD5 RID: 7125
 		public const string cStorageMod = "modRoboticDroneCargoMod";
 
-		// Token: 0x04001BD3 RID: 7123
+		// Token: 0x04001BD6 RID: 7126
 		public const string cArmorMod = "modRoboticDroneArmorPlatingMod";
 
-		// Token: 0x04001BD4 RID: 7124
+		// Token: 0x04001BD7 RID: 7127
 		public const string cHealMod = "modRoboticDroneMedicMod";
 
-		// Token: 0x04001BD5 RID: 7125
+		// Token: 0x04001BD8 RID: 7128
 		public const string cStunMod = "modRoboticDroneStunWeaponMod";
 
-		// Token: 0x04001BD6 RID: 7126
+		// Token: 0x04001BD9 RID: 7129
 		public const string cGunMod = "modRoboticDroneWeaponMod";
 
-		// Token: 0x04001BD7 RID: 7127
+		// Token: 0x04001BDA RID: 7130
 		public const string cMoraleMod = "modRoboticDroneMoraleBoosterMod";
 
-		// Token: 0x04001BD8 RID: 7128
+		// Token: 0x04001BDB RID: 7131
 		public const string cHeadlampMod = "modRoboticDroneHeadlampMod";
 
-		// Token: 0x04001BD9 RID: 7129
+		// Token: 0x04001BDC RID: 7132
 		public const string cHeadlampLightName = "junkDroneLamp";
 	}
 
-	// Token: 0x020004A4 RID: 1188
+	// Token: 0x020004A3 RID: 1187
 	public enum State
 	{
-		// Token: 0x04001BDB RID: 7131
-		Idle,
-		// Token: 0x04001BDC RID: 7132
-		Sentry,
-		// Token: 0x04001BDD RID: 7133
-		Follow,
 		// Token: 0x04001BDE RID: 7134
-		Heal,
+		Idle,
 		// Token: 0x04001BDF RID: 7135
-		Attack,
+		Sentry,
 		// Token: 0x04001BE0 RID: 7136
-		Shutdown,
+		Follow,
 		// Token: 0x04001BE1 RID: 7137
-		NoClip,
+		Heal,
 		// Token: 0x04001BE2 RID: 7138
-		Teleport,
+		Attack,
 		// Token: 0x04001BE3 RID: 7139
+		Shutdown,
+		// Token: 0x04001BE4 RID: 7140
+		NoClip,
+		// Token: 0x04001BE5 RID: 7141
+		Teleport,
+		// Token: 0x04001BE6 RID: 7142
 		None
 	}
 
-	// Token: 0x020004A5 RID: 1189
+	// Token: 0x020004A4 RID: 1188
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum LoggingTypes
 	{
-		// Token: 0x04001BE5 RID: 7141
-		Any,
-		// Token: 0x04001BE6 RID: 7142
-		Init,
-		// Token: 0x04001BE7 RID: 7143
-		Animation,
 		// Token: 0x04001BE8 RID: 7144
+		Any,
+		// Token: 0x04001BE9 RID: 7145
+		Init,
+		// Token: 0x04001BEA RID: 7146
+		Animation,
+		// Token: 0x04001BEB RID: 7147
 		Shutdown
 	}
 
-	// Token: 0x020004A6 RID: 1190
+	// Token: 0x020004A5 RID: 1189
 	public enum Orders
 	{
-		// Token: 0x04001BEA RID: 7146
+		// Token: 0x04001BED RID: 7149
 		Follow,
-		// Token: 0x04001BEB RID: 7147
+		// Token: 0x04001BEE RID: 7150
 		Stay
 	}
 
-	// Token: 0x020004A7 RID: 1191
+	// Token: 0x020004A6 RID: 1190
 	public enum AttackMode
 	{
-		// Token: 0x04001BED RID: 7149
+		// Token: 0x04001BF0 RID: 7152
 		Passive,
-		// Token: 0x04001BEE RID: 7150
+		// Token: 0x04001BF1 RID: 7153
 		Aggressive
 	}
 
-	// Token: 0x020004A8 RID: 1192
+	// Token: 0x020004A7 RID: 1191
 	public enum AllyHealMode
 	{
-		// Token: 0x04001BF0 RID: 7152
+		// Token: 0x04001BF3 RID: 7155
 		DoNotHeal,
-		// Token: 0x04001BF1 RID: 7153
+		// Token: 0x04001BF4 RID: 7156
 		HealAllies
 	}
 
-	// Token: 0x020004A9 RID: 1193
+	// Token: 0x020004A8 RID: 1192
 	[Preserve]
 	public class PathTracker
 	{
-		// Token: 0x06002557 RID: 9559 RVA: 0x000E4FB5 File Offset: 0x000E31B5
+		// Token: 0x06002561 RID: 9569 RVA: 0x000E5071 File Offset: 0x000E3271
 		public bool IsStuck(Vector3 pos, Vector3 target, float time = 0.5f, bool debugDraw = false)
 		{
 			return this.IsStuckInBlock(pos, time, debugDraw) || this.IsNotAbleToReachTarget(target);
 		}
 
-		// Token: 0x06002558 RID: 9560 RVA: 0x000E4FD4 File Offset: 0x000E31D4
+		// Token: 0x06002562 RID: 9570 RVA: 0x000E5090 File Offset: 0x000E3290
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool IsStuckInBlock(Vector3 position, float time = 0.5f, bool debugDraw = false)
 		{
@@ -4783,7 +4783,7 @@ public class EntityDrone : EntityNPC, ILockable
 			return this.timeInBlock > time;
 		}
 
-		// Token: 0x06002559 RID: 9561 RVA: 0x000E5054 File Offset: 0x000E3254
+		// Token: 0x06002563 RID: 9571 RVA: 0x000E5110 File Offset: 0x000E3310
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool IsNotAbleToReachTarget(Vector3 currentTarget)
 		{
@@ -4801,29 +4801,29 @@ public class EntityDrone : EntityNPC, ILockable
 			return false;
 		}
 
-		// Token: 0x04001BF2 RID: 7154
+		// Token: 0x04001BF5 RID: 7157
 		public Vector3i currentBlockPosition;
 
-		// Token: 0x04001BF3 RID: 7155
+		// Token: 0x04001BF6 RID: 7158
 		public Vector3i lastBlockPosition;
 
-		// Token: 0x04001BF4 RID: 7156
+		// Token: 0x04001BF7 RID: 7159
 		public float timeInBlock;
 
-		// Token: 0x04001BF5 RID: 7157
+		// Token: 0x04001BF8 RID: 7160
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float timeSpentToNextTarget;
 
-		// Token: 0x04001BF6 RID: 7158
+		// Token: 0x04001BF9 RID: 7161
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Vector3 targetDestination;
 	}
 
-	// Token: 0x020004AA RID: 1194
+	// Token: 0x020004A9 RID: 1193
 	[Preserve]
 	public class NetPackageDroneDataSync : NetPackage
 	{
-		// Token: 0x0600255B RID: 9563 RVA: 0x000E50B0 File Offset: 0x000E32B0
+		// Token: 0x06002565 RID: 9573 RVA: 0x000E516C File Offset: 0x000E336C
 		public EntityDrone.NetPackageDroneDataSync Setup(EntityDrone _ev, int _senderId, ushort _syncFlags)
 		{
 			this.senderId = _senderId;
@@ -4837,14 +4837,14 @@ public class EntityDrone : EntityNPC, ILockable
 			return this;
 		}
 
-		// Token: 0x0600255C RID: 9564 RVA: 0x000E5114 File Offset: 0x000E3314
+		// Token: 0x06002566 RID: 9574 RVA: 0x000E51D0 File Offset: 0x000E33D0
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public ~NetPackageDroneDataSync()
 		{
 			MemoryPools.poolMemoryStream.FreeSync(this.entityData);
 		}
 
-		// Token: 0x0600255D RID: 9565 RVA: 0x000E514C File Offset: 0x000E334C
+		// Token: 0x06002567 RID: 9575 RVA: 0x000E5208 File Offset: 0x000E3408
 		public override void read(PooledBinaryReader _br)
 		{
 			this.senderId = _br.ReadInt32();
@@ -4854,7 +4854,7 @@ public class EntityDrone : EntityNPC, ILockable
 			StreamUtils.StreamCopy(_br.BaseStream, this.entityData, num, null, true);
 		}
 
-		// Token: 0x0600255E RID: 9566 RVA: 0x000E5198 File Offset: 0x000E3398
+		// Token: 0x06002568 RID: 9576 RVA: 0x000E5254 File Offset: 0x000E3454
 		public override void write(PooledBinaryWriter _bw)
 		{
 			base.write(_bw);
@@ -4865,7 +4865,7 @@ public class EntityDrone : EntityNPC, ILockable
 			this.entityData.WriteTo(_bw.BaseStream);
 		}
 
-		// Token: 0x0600255F RID: 9567 RVA: 0x000E51F4 File Offset: 0x000E33F4
+		// Token: 0x06002569 RID: 9577 RVA: 0x000E52B0 File Offset: 0x000E34B0
 		public override void ProcessPackage(World _world, GameManager _callbacks)
 		{
 			if (_world == null)
@@ -4893,10 +4893,7 @@ public class EntityDrone : EntityNPC, ILockable
 					}
 					catch (Exception ex)
 					{
-						Log.Exception(ex);
-						string text = "Error syncing data for entity ";
-						EntityDrone entityDrone2 = entityDrone;
-						Log.Error(text + ((entityDrone2 != null) ? entityDrone2.ToString() : null) + "; Sender id = " + this.senderId.ToString());
+						Log.Exception(ex, string.Format("Error syncing data for entity {0}; Sender id = {1}", entityDrone, this.senderId), "Entity", new SdtdErrorCodes?(SdtdErrorCodes.NetworkSyncError));
 					}
 				}
 			}
@@ -4910,40 +4907,40 @@ public class EntityDrone : EntityNPC, ILockable
 			}
 		}
 
-		// Token: 0x04001BF7 RID: 7159
+		// Token: 0x04001BFA RID: 7162
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int senderId;
 
-		// Token: 0x04001BF8 RID: 7160
+		// Token: 0x04001BFB RID: 7163
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int vehicleId;
 
-		// Token: 0x04001BF9 RID: 7161
+		// Token: 0x04001BFC RID: 7164
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ushort syncFlags;
 
-		// Token: 0x04001BFA RID: 7162
+		// Token: 0x04001BFD RID: 7165
 		[PublicizedFrom(EAccessModifier.Private)]
 		public PooledExpandableMemoryStream entityData = MemoryPools.poolMemoryStream.AllocSync(true);
 	}
 
-	// Token: 0x020004AB RID: 1195
+	// Token: 0x020004AA RID: 1194
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class DroneSensors
 	{
-		// Token: 0x06002561 RID: 9569 RVA: 0x000E5365 File Offset: 0x000E3565
+		// Token: 0x0600256B RID: 9579 RVA: 0x000E541D File Offset: 0x000E361D
 		public DroneSensors(EntityDrone _drone)
 		{
 			this.drone = _drone;
 		}
 
-		// Token: 0x06002562 RID: 9570 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600256C RID: 9580 RVA: 0x000027FC File Offset: 0x000009FC
 		public void Init()
 		{
 		}
 
-		// Token: 0x06002563 RID: 9571 RVA: 0x000E53A0 File Offset: 0x000E35A0
+		// Token: 0x0600256D RID: 9581 RVA: 0x000E5458 File Offset: 0x000E3658
 		public void Update()
 		{
 			if (this.enemyDetectedBarkTimer > 0f)
@@ -4960,19 +4957,19 @@ public class EntityDrone : EntityNPC, ILockable
 			}
 		}
 
-		// Token: 0x06002564 RID: 9572 RVA: 0x000E53F6 File Offset: 0x000E35F6
+		// Token: 0x0600256E RID: 9582 RVA: 0x000E54AE File Offset: 0x000E36AE
 		public bool IsEnemyInRange()
 		{
 			return this.drone && this.GetNearestEnemyInRange(this.drone.position) != null;
 		}
 
-		// Token: 0x06002565 RID: 9573 RVA: 0x000E541E File Offset: 0x000E361E
+		// Token: 0x0600256F RID: 9583 RVA: 0x000E54D6 File Offset: 0x000E36D6
 		public EntityAlive GetNearestEnemyInRange(Vector3 targetPos)
 		{
 			return this.GetNearestEnemyInRange(targetPos, this.EnemyDetectionRadius);
 		}
 
-		// Token: 0x06002566 RID: 9574 RVA: 0x000E5430 File Offset: 0x000E3630
+		// Token: 0x06002570 RID: 9584 RVA: 0x000E54E8 File Offset: 0x000E36E8
 		public EntityAlive GetNearestEnemyInRange(Vector3 targetPos, float weaponRange)
 		{
 			EntityAlive revengeTarget = this.drone.GetRevengeTarget();
@@ -5000,7 +4997,7 @@ public class EntityDrone : EntityNPC, ILockable
 			return entityEnemy;
 		}
 
-		// Token: 0x06002567 RID: 9575 RVA: 0x000E5514 File Offset: 0x000E3714
+		// Token: 0x06002571 RID: 9585 RVA: 0x000E55CC File Offset: 0x000E37CC
 		public bool IsOwnerAttackTarget()
 		{
 			if (this.drone && this.drone.Owner)
@@ -5019,14 +5016,14 @@ public class EntityDrone : EntityNPC, ILockable
 			return false;
 		}
 
-		// Token: 0x06002568 RID: 9576 RVA: 0x000E55D0 File Offset: 0x000E37D0
+		// Token: 0x06002572 RID: 9586 RVA: 0x000E5688 File Offset: 0x000E3888
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool canAttackTarget(EntityAlive enemy)
 		{
 			return !enemy.IsDead() && (!enemy.IsSleeper || !enemy.IsSleeping) && !enemy.Buffs.HasBuff("buffShocked") && !EntityDrone.IsPositionBlocked(this.drone.position, enemy.getChestPosition(), 1073807360, false, 0f);
 		}
 
-		// Token: 0x06002569 RID: 9577 RVA: 0x000E5634 File Offset: 0x000E3834
+		// Token: 0x06002573 RID: 9587 RVA: 0x000E56EC File Offset: 0x000E38EC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void barkEnemyDetected()
 		{
@@ -5046,65 +5043,65 @@ public class EntityDrone : EntityNPC, ILockable
 			}
 		}
 
-		// Token: 0x04001BFB RID: 7163
+		// Token: 0x04001BFE RID: 7166
 		public float EnemyDetectionRadius = 22f;
 
-		// Token: 0x04001BFC RID: 7164
+		// Token: 0x04001BFF RID: 7167
 		public float EnemyDetectedBarkCooldown = 90f;
 
-		// Token: 0x04001BFD RID: 7165
+		// Token: 0x04001C00 RID: 7168
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float enemyDetectedBarkTimer = 10f;
 
-		// Token: 0x04001BFE RID: 7166
+		// Token: 0x04001C01 RID: 7169
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool canBarkEnemyDetected;
 
-		// Token: 0x04001BFF RID: 7167
+		// Token: 0x04001C02 RID: 7170
 		[PublicizedFrom(EAccessModifier.Private)]
 		public EntityDrone drone;
 
-		// Token: 0x04001C00 RID: 7168
+		// Token: 0x04001C03 RID: 7171
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<Entity> entitiesInRange = new List<Entity>();
 	}
 
-	// Token: 0x020004AC RID: 1196
+	// Token: 0x020004AB RID: 1195
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class SteeringMan
 	{
-		// Token: 0x0600256A RID: 9578 RVA: 0x000E56B2 File Offset: 0x000E38B2
+		// Token: 0x06002574 RID: 9588 RVA: 0x000E576A File Offset: 0x000E396A
 		public Vector3 Seek(Vector3 pos, Vector3 target, float slowingRadius)
 		{
 			return this.doSeek(pos, target, slowingRadius);
 		}
 
-		// Token: 0x0600256B RID: 9579 RVA: 0x000E56BD File Offset: 0x000E38BD
+		// Token: 0x06002575 RID: 9589 RVA: 0x000E5775 File Offset: 0x000E3975
 		public Vector3 Seek2D(Vector3 pos, Vector3 target, float slowingRadius)
 		{
 			return this.doSeek2D(pos, target, slowingRadius);
 		}
 
-		// Token: 0x0600256C RID: 9580 RVA: 0x000E56C8 File Offset: 0x000E38C8
+		// Token: 0x06002576 RID: 9590 RVA: 0x000E5780 File Offset: 0x000E3980
 		public Vector3 Flee(Vector3 pos, Vector3 target, float avoidRadius)
 		{
 			return this.doFlee(pos, target, avoidRadius);
 		}
 
-		// Token: 0x0600256D RID: 9581 RVA: 0x000E56D3 File Offset: 0x000E38D3
+		// Token: 0x06002577 RID: 9591 RVA: 0x000E578B File Offset: 0x000E398B
 		public Vector3 Flee2D(Vector3 pos, Vector3 target, float avoidRadius)
 		{
 			return this.doFlee2D(pos, target, avoidRadius);
 		}
 
-		// Token: 0x0600256E RID: 9582 RVA: 0x000E56DE File Offset: 0x000E38DE
+		// Token: 0x06002578 RID: 9592 RVA: 0x000E5796 File Offset: 0x000E3996
 		public Vector3 GetDir(Vector3 from, Vector3 to)
 		{
 			return this.getDirVector(from, to);
 		}
 
-		// Token: 0x0600256F RID: 9583 RVA: 0x000E56E8 File Offset: 0x000E38E8
+		// Token: 0x06002579 RID: 9593 RVA: 0x000E57A0 File Offset: 0x000E39A0
 		public Vector3 GetDir2D(Vector3 from, Vector3 to)
 		{
 			Vector3 vector = new Vector3(from.x, 0f, from.z);
@@ -5112,53 +5109,53 @@ public class EntityDrone : EntityNPC, ILockable
 			return this.getDirVector(vector, vector2);
 		}
 
-		// Token: 0x06002570 RID: 9584 RVA: 0x000E572D File Offset: 0x000E392D
+		// Token: 0x0600257A RID: 9594 RVA: 0x000E57E5 File Offset: 0x000E39E5
 		public bool IsInRange(Vector3 from, Vector3 to, float dist)
 		{
 			return this.isInRange(from, to, dist);
 		}
 
-		// Token: 0x06002571 RID: 9585 RVA: 0x000E5738 File Offset: 0x000E3938
+		// Token: 0x0600257B RID: 9595 RVA: 0x000E57F0 File Offset: 0x000E39F0
 		public bool IsInRange2D(Vector3 from, Vector3 to, float dist)
 		{
 			return this.isInRange2D(from, to, dist);
 		}
 
-		// Token: 0x06002572 RID: 9586 RVA: 0x000E5743 File Offset: 0x000E3943
+		// Token: 0x0600257C RID: 9596 RVA: 0x000E57FB File Offset: 0x000E39FB
 		public Vector3 GetPointAround(Vector3 lhs, Vector3 rhs, float radius)
 		{
 			return this.getPointAround(lhs, rhs, radius);
 		}
 
-		// Token: 0x06002573 RID: 9587 RVA: 0x000E574E File Offset: 0x000E394E
+		// Token: 0x0600257D RID: 9597 RVA: 0x000E5806 File Offset: 0x000E3A06
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Vector3 getVec(Vector3 pos, Vector3 target)
 		{
 			return target - pos;
 		}
 
-		// Token: 0x06002574 RID: 9588 RVA: 0x000E5758 File Offset: 0x000E3958
+		// Token: 0x0600257E RID: 9598 RVA: 0x000E5810 File Offset: 0x000E3A10
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Vector3 getDirVector(Vector3 pos, Vector3 target)
 		{
 			return this.getVec(pos, target).normalized;
 		}
 
-		// Token: 0x06002575 RID: 9589 RVA: 0x000E5778 File Offset: 0x000E3978
+		// Token: 0x0600257F RID: 9599 RVA: 0x000E5830 File Offset: 0x000E3A30
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float getDist(Vector3 pos, Vector3 target)
 		{
 			return this.getVec(pos, target).magnitude;
 		}
 
-		// Token: 0x06002576 RID: 9590 RVA: 0x000E5798 File Offset: 0x000E3998
+		// Token: 0x06002580 RID: 9600 RVA: 0x000E5850 File Offset: 0x000E3A50
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool isInRange(Vector3 from, Vector3 to, float dist)
 		{
 			return (from - to).sqrMagnitude < dist * dist;
 		}
 
-		// Token: 0x06002577 RID: 9591 RVA: 0x000E57BC File Offset: 0x000E39BC
+		// Token: 0x06002581 RID: 9601 RVA: 0x000E5874 File Offset: 0x000E3A74
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool isInRange2D(Vector3 from, Vector3 to, float dist)
 		{
@@ -5167,14 +5164,14 @@ public class EntityDrone : EntityNPC, ILockable
 			return this.isInRange(vector, vector2, dist);
 		}
 
-		// Token: 0x06002578 RID: 9592 RVA: 0x000E5802 File Offset: 0x000E3A02
+		// Token: 0x06002582 RID: 9602 RVA: 0x000E58BA File Offset: 0x000E3ABA
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Vector3 getPointAround(Vector3 lhs, Vector3 rhs, float radius)
 		{
 			return Vector3.Cross(lhs, rhs) * radius * 0.5f;
 		}
 
-		// Token: 0x06002579 RID: 9593 RVA: 0x000E581C File Offset: 0x000E3A1C
+		// Token: 0x06002583 RID: 9603 RVA: 0x000E58D4 File Offset: 0x000E3AD4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Vector3 doSeek(Vector3 pos, Vector3 target, float radius)
 		{
@@ -5186,7 +5183,7 @@ public class EntityDrone : EntityNPC, ILockable
 			return this.getDirVector(pos, target);
 		}
 
-		// Token: 0x0600257A RID: 9594 RVA: 0x000E5850 File Offset: 0x000E3A50
+		// Token: 0x06002584 RID: 9604 RVA: 0x000E5908 File Offset: 0x000E3B08
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Vector3 doSeek2D(Vector3 pos, Vector3 target, float radius)
 		{
@@ -5195,14 +5192,14 @@ public class EntityDrone : EntityNPC, ILockable
 			return vector;
 		}
 
-		// Token: 0x0600257B RID: 9595 RVA: 0x000E5874 File Offset: 0x000E3A74
+		// Token: 0x06002585 RID: 9605 RVA: 0x000E592C File Offset: 0x000E3B2C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Vector3 doFlee(Vector3 pos, Vector3 target, float radius)
 		{
 			return -this.doSeek(pos, target, radius);
 		}
 
-		// Token: 0x0600257C RID: 9596 RVA: 0x000E5884 File Offset: 0x000E3A84
+		// Token: 0x06002586 RID: 9606 RVA: 0x000E593C File Offset: 0x000E3B3C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Vector3 doFlee2D(Vector3 pos, Vector3 target, float radius)
 		{
@@ -5211,107 +5208,107 @@ public class EntityDrone : EntityNPC, ILockable
 			return vector;
 		}
 
-		// Token: 0x04001C01 RID: 7169
+		// Token: 0x04001C04 RID: 7172
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public const int kMaxDistance = 1000;
 	}
 
-	// Token: 0x020004AD RID: 1197
+	// Token: 0x020004AC RID: 1196
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class EntitySteering : EntityDrone.SteeringMan
 	{
-		// Token: 0x0600257E RID: 9598 RVA: 0x000E58A8 File Offset: 0x000E3AA8
+		// Token: 0x06002588 RID: 9608 RVA: 0x000E5960 File Offset: 0x000E3B60
 		public EntitySteering(EntityAlive _entity)
 		{
 			this.entity = _entity;
 		}
 
-		// Token: 0x0600257F RID: 9599 RVA: 0x000E58B7 File Offset: 0x000E3AB7
+		// Token: 0x06002589 RID: 9609 RVA: 0x000E596F File Offset: 0x000E3B6F
 		public Vector3 Hover(float height, float slowingRadius = 1f)
 		{
 			return this.doHover(this.entity.position, height, slowingRadius);
 		}
 
-		// Token: 0x06002580 RID: 9600 RVA: 0x000E58CC File Offset: 0x000E3ACC
+		// Token: 0x0600258A RID: 9610 RVA: 0x000E5984 File Offset: 0x000E3B84
 		public Vector3 FollowPlayer(Vector3 playerPos, Vector3 playerLookDir, float followDist, float degrees = 90f, float maxDist = 15f)
 		{
 			return this.followTarget(this.entity.position, playerPos, playerLookDir, followDist, degrees, maxDist);
 		}
 
-		// Token: 0x06002581 RID: 9601 RVA: 0x000E58E6 File Offset: 0x000E3AE6
+		// Token: 0x0600258B RID: 9611 RVA: 0x000E599E File Offset: 0x000E3B9E
 		public Vector3 AvoidArc(Vector3 fromPos, Vector3 toPos, Vector3 dir, Vector3 up, bool subtract, float degrees, float maxDist = 1000f)
 		{
 			return this.doAvoidArc(fromPos, toPos, dir, up, subtract, degrees, maxDist);
 		}
 
-		// Token: 0x06002582 RID: 9602 RVA: 0x000E58F9 File Offset: 0x000E3AF9
+		// Token: 0x0600258C RID: 9612 RVA: 0x000E59B1 File Offset: 0x000E3BB1
 		public Vector3 AvoidArc2D(Vector3 fromPos, Vector3 toPos, Vector3 dir, bool subtract, float degrees, float maxDist = 1000f)
 		{
 			return this.doAvoidArc2D(fromPos, toPos, dir, subtract, degrees, maxDist);
 		}
 
-		// Token: 0x06002583 RID: 9603 RVA: 0x000E590A File Offset: 0x000E3B0A
+		// Token: 0x0600258D RID: 9613 RVA: 0x000E59C2 File Offset: 0x000E3BC2
 		public Vector3 AvoidTargetView(EntityAlive target, float followDist, bool subtract, float degrees = 90f, float maxDist = 15f)
 		{
 			return this.avoidTargetView(this.entity.position, target.getHeadPosition(), target.GetLookVector(), followDist, subtract, degrees, maxDist);
 		}
 
-		// Token: 0x06002584 RID: 9604 RVA: 0x000E5930 File Offset: 0x000E3B30
+		// Token: 0x0600258E RID: 9614 RVA: 0x000E59E8 File Offset: 0x000E3BE8
 		public Vector3 FollowTarget(EntityAlive target, Vector3 viewDir, float followDist, bool subtract, float degrees = 90f, float maxDist = 15f)
 		{
 			return this.pursueAvoidOwnerView(this.entity.position, target.getHeadPosition(), viewDir, Vector3.zero, followDist, subtract, degrees, maxDist);
 		}
 
-		// Token: 0x06002585 RID: 9605 RVA: 0x000E5961 File Offset: 0x000E3B61
+		// Token: 0x0600258F RID: 9615 RVA: 0x000E5A19 File Offset: 0x000E3C19
 		public bool IsInRange(Vector3 target, float dist)
 		{
 			return base.IsInRange(this.entity.position, target, dist);
 		}
 
-		// Token: 0x06002586 RID: 9606 RVA: 0x000E5976 File Offset: 0x000E3B76
+		// Token: 0x06002590 RID: 9616 RVA: 0x000E5A2E File Offset: 0x000E3C2E
 		public bool IsInRange2D(Vector3 target, float dist)
 		{
 			return base.IsInRange2D(this.entity.position, target, dist);
 		}
 
-		// Token: 0x06002587 RID: 9607 RVA: 0x000E598B File Offset: 0x000E3B8B
+		// Token: 0x06002591 RID: 9617 RVA: 0x000E5A43 File Offset: 0x000E3C43
 		public bool IsInRange2D(EntityAlive target, float dist)
 		{
 			return base.IsInRange2D(this.entity.position, target.position, dist);
 		}
 
-		// Token: 0x06002588 RID: 9608 RVA: 0x000E59A5 File Offset: 0x000E3BA5
+		// Token: 0x06002592 RID: 9618 RVA: 0x000E5A5D File Offset: 0x000E3C5D
 		public float GetYPos(float height)
 		{
 			return this.getYPos(this.entity.position, height);
 		}
 
-		// Token: 0x06002589 RID: 9609 RVA: 0x000E59B9 File Offset: 0x000E3BB9
+		// Token: 0x06002593 RID: 9619 RVA: 0x000E5A71 File Offset: 0x000E3C71
 		public float GetAltitude(Vector3 pos)
 		{
 			return this.getAltitude(pos);
 		}
 
-		// Token: 0x0600258A RID: 9610 RVA: 0x000E59C2 File Offset: 0x000E3BC2
+		// Token: 0x06002594 RID: 9620 RVA: 0x000E5A7A File Offset: 0x000E3C7A
 		public bool IsAboveGround(Vector3 pos)
 		{
 			return this.getAltitude(pos) > -1f;
 		}
 
-		// Token: 0x0600258B RID: 9611 RVA: 0x000E59D2 File Offset: 0x000E3BD2
+		// Token: 0x06002595 RID: 9621 RVA: 0x000E5A8A File Offset: 0x000E3C8A
 		public float GetCeiling(Vector3 pos)
 		{
 			return this.getCeiling(pos);
 		}
 
-		// Token: 0x0600258C RID: 9612 RVA: 0x000E59DB File Offset: 0x000E3BDB
+		// Token: 0x06002596 RID: 9622 RVA: 0x000E5A93 File Offset: 0x000E3C93
 		public bool IsBelowCeiling(Vector3 pos)
 		{
 			return this.getCeiling(pos) > -1f;
 		}
 
-		// Token: 0x0600258D RID: 9613 RVA: 0x000E59EC File Offset: 0x000E3BEC
+		// Token: 0x06002597 RID: 9623 RVA: 0x000E5AA4 File Offset: 0x000E3CA4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float getAltitude(Vector3 pos)
 		{
@@ -5323,7 +5320,7 @@ public class EntityDrone : EntityNPC, ILockable
 			return -1f;
 		}
 
-		// Token: 0x0600258E RID: 9614 RVA: 0x000E5A2C File Offset: 0x000E3C2C
+		// Token: 0x06002598 RID: 9624 RVA: 0x000E5AE4 File Offset: 0x000E3CE4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float getCeiling(Vector3 pos)
 		{
@@ -5335,7 +5332,7 @@ public class EntityDrone : EntityNPC, ILockable
 			return -1f;
 		}
 
-		// Token: 0x0600258F RID: 9615 RVA: 0x000E5A6C File Offset: 0x000E3C6C
+		// Token: 0x06002599 RID: 9625 RVA: 0x000E5B24 File Offset: 0x000E3D24
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float getYPos(Vector3 pos, float height)
 		{
@@ -5347,7 +5344,7 @@ public class EntityDrone : EntityNPC, ILockable
 			return -1f;
 		}
 
-		// Token: 0x06002590 RID: 9616 RVA: 0x000E5A9C File Offset: 0x000E3C9C
+		// Token: 0x0600259A RID: 9626 RVA: 0x000E5B54 File Offset: 0x000E3D54
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Vector3 doHover(Vector3 pos, float height, float radius)
 		{
@@ -5365,21 +5362,21 @@ public class EntityDrone : EntityNPC, ILockable
 			return vector;
 		}
 
-		// Token: 0x06002591 RID: 9617 RVA: 0x000E5AE8 File Offset: 0x000E3CE8
+		// Token: 0x0600259B RID: 9627 RVA: 0x000E5BA0 File Offset: 0x000E3DA0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Vector3 followTarget(Vector3 pos, Vector3 target, Vector3 lookDir, float followDist, float degrees, float maxDist)
 		{
 			return base.Seek(pos, target, followDist).normalized;
 		}
 
-		// Token: 0x06002592 RID: 9618 RVA: 0x000E5B08 File Offset: 0x000E3D08
+		// Token: 0x0600259C RID: 9628 RVA: 0x000E5BC0 File Offset: 0x000E3DC0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Vector3 avoidTargetView(Vector3 pos, Vector3 target, Vector3 lookDir, float followDist, bool subtract, float degrees, float maxDist)
 		{
 			return this.AvoidArc2D(pos, target, lookDir, subtract, degrees, maxDist).normalized;
 		}
 
-		// Token: 0x06002593 RID: 9619 RVA: 0x000E5B2C File Offset: 0x000E3D2C
+		// Token: 0x0600259D RID: 9629 RVA: 0x000E5BE4 File Offset: 0x000E3DE4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Vector3 pursueAvoidOwnerView(Vector3 pos, Vector3 target, Vector3 lookDir, Vector3 offSet, float followDist, bool subtract, float degrees, float maxDist)
 		{
@@ -5388,7 +5385,7 @@ public class EntityDrone : EntityNPC, ILockable
 			return (vector + vector2).normalized;
 		}
 
-		// Token: 0x06002594 RID: 9620 RVA: 0x000E5B64 File Offset: 0x000E3D64
+		// Token: 0x0600259E RID: 9630 RVA: 0x000E5C1C File Offset: 0x000E3E1C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Vector3 doAvoidArc(Vector3 from, Vector3 to, Vector3 dir, Vector3 up, bool subtract, float degrees, float maxDist)
 		{
@@ -5405,7 +5402,7 @@ public class EntityDrone : EntityNPC, ILockable
 			return Vector3.zero;
 		}
 
-		// Token: 0x06002595 RID: 9621 RVA: 0x000E5BEC File Offset: 0x000E3DEC
+		// Token: 0x0600259F RID: 9631 RVA: 0x000E5CA4 File Offset: 0x000E3EA4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Vector3 doAvoidArc2D(Vector3 from, Vector3 to, Vector3 dir, bool subtract, float degrees, float maxDist)
 		{
@@ -5414,7 +5411,7 @@ public class EntityDrone : EntityNPC, ILockable
 			return vector;
 		}
 
-		// Token: 0x04001C02 RID: 7170
+		// Token: 0x04001C05 RID: 7173
 		[PublicizedFrom(EAccessModifier.Private)]
 		public EntityAlive entity;
 	}

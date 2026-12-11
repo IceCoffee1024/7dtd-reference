@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000263 RID: 611
+// Token: 0x02000262 RID: 610
 [Preserve]
 public class ConsoleCmdPlaceBlockRotations : ConsoleCmdAbstract
 {
-	// Token: 0x170001D0 RID: 464
-	// (get) Token: 0x06001200 RID: 4608 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170001CF RID: 463
+	// (get) Token: 0x0600120B RID: 4619 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -17,28 +17,28 @@ public class ConsoleCmdPlaceBlockRotations : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001201 RID: 4609 RVA: 0x00070ADA File Offset: 0x0006ECDA
+	// Token: 0x0600120C RID: 4620 RVA: 0x00070BA2 File Offset: 0x0006EDA2
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Places all rotations of the currently held block";
 	}
 
-	// Token: 0x06001202 RID: 4610 RVA: 0x00070AE1 File Offset: 0x0006ECE1
+	// Token: 0x0600120D RID: 4621 RVA: 0x00070BA9 File Offset: 0x0006EDA9
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Places the block you currently hold in your hand in all supported rotations. Starts\nat the current selection box and spreads out towards the right relative to the\ncurrent view direction of the player. Spaces out each block by 1m meter.";
 	}
 
-	// Token: 0x06001203 RID: 4611 RVA: 0x00070AE8 File Offset: 0x0006ECE8
+	// Token: 0x0600120E RID: 4622 RVA: 0x00070BB0 File Offset: 0x0006EDB0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "placeblockrotations", "pbr" };
 	}
 
-	// Token: 0x06001204 RID: 4612 RVA: 0x00070B00 File Offset: 0x0006ED00
+	// Token: 0x0600120F RID: 4623 RVA: 0x00070BC8 File Offset: 0x0006EDC8
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (!_senderInfo.IsLocalGame)
@@ -97,7 +97,7 @@ public class ConsoleCmdPlaceBlockRotations : ConsoleCmdAbstract
 		while (blockValue.rotation != 0);
 	}
 
-	// Token: 0x06001205 RID: 4613 RVA: 0x00070C8C File Offset: 0x0006EE8C
+	// Token: 0x06001210 RID: 4624 RVA: 0x00070D54 File Offset: 0x0006EF54
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void PlaceBlock(BlockValue _blockValue, ItemInventoryData _holdingData, Vector3i _placementPos, EntityPlayerLocal _player)
 	{

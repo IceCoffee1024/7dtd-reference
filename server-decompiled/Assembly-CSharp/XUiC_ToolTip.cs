@@ -3,13 +3,13 @@ using System.Globalization;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020010AB RID: 4267
+// Token: 0x020010AD RID: 4269
 [Preserve]
 public class XUiC_ToolTip : XUiController
 {
-	// Token: 0x17000FEB RID: 4075
-	// (get) Token: 0x0600872B RID: 34603 RVA: 0x0033A08D File Offset: 0x0033828D
-	// (set) Token: 0x0600872C RID: 34604 RVA: 0x0033A098 File Offset: 0x00338298
+	// Token: 0x17000FEE RID: 4078
+	// (get) Token: 0x06008751 RID: 34641 RVA: 0x0033B9CD File Offset: 0x00339BCD
+	// (set) Token: 0x06008752 RID: 34642 RVA: 0x0033B9D8 File Offset: 0x00339BD8
 	public string ToolTip
 	{
 		get
@@ -45,7 +45,7 @@ public class XUiC_ToolTip : XUiController
 		}
 	}
 
-	// Token: 0x0600872D RID: 34605 RVA: 0x0033A156 File Offset: 0x00338356
+	// Token: 0x06008753 RID: 34643 RVA: 0x0033BA96 File Offset: 0x00339C96
 	public override void Init()
 	{
 		base.Init();
@@ -53,14 +53,14 @@ public class XUiC_ToolTip : XUiController
 		this.border = (XUiV_Sprite)base.GetChildById("sprBackgroundBorder").ViewComponent;
 	}
 
-	// Token: 0x0600872E RID: 34606 RVA: 0x0033A185 File Offset: 0x00338385
+	// Token: 0x06008754 RID: 34644 RVA: 0x0033BAC5 File Offset: 0x00339CC5
 	public override void Cleanup()
 	{
 		base.Cleanup();
 		this.xui.ToolTipWindow = null;
 	}
 
-	// Token: 0x0600872F RID: 34607 RVA: 0x0033A19C File Offset: 0x0033839C
+	// Token: 0x06008755 RID: 34645 RVA: 0x0033BADC File Offset: 0x00339CDC
 	public override void Update(float _dt)
 	{
 		base.RefreshBindings();
@@ -83,7 +83,7 @@ public class XUiC_ToolTip : XUiController
 		base.Update(_dt);
 	}
 
-	// Token: 0x06008730 RID: 34608 RVA: 0x0033A2A0 File Offset: 0x003384A0
+	// Token: 0x06008756 RID: 34646 RVA: 0x0033BBE0 File Offset: 0x00339DE0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -105,7 +105,7 @@ public class XUiC_ToolTip : XUiController
 		return true;
 	}
 
-	// Token: 0x06008731 RID: 34609 RVA: 0x0033A33C File Offset: 0x0033853C
+	// Token: 0x06008757 RID: 34647 RVA: 0x0033BC7C File Offset: 0x00339E7C
 	public override bool ParseAttribute(string _name, string _value)
 	{
 		if (_name == "show_delay")
@@ -121,29 +121,29 @@ public class XUiC_ToolTip : XUiController
 		return true;
 	}
 
-	// Token: 0x04006476 RID: 25718
+	// Token: 0x0400648B RID: 25739
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite border;
 
-	// Token: 0x04006477 RID: 25719
+	// Token: 0x0400648C RID: 25740
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string tooltip = "";
 
-	// Token: 0x04006478 RID: 25720
+	// Token: 0x0400648D RID: 25741
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string tooltipOld = "";
 
-	// Token: 0x04006479 RID: 25721
+	// Token: 0x0400648E RID: 25742
 	public float ShowDelaySec = 0.3f;
 
-	// Token: 0x0400647A RID: 25722
+	// Token: 0x0400648F RID: 25743
 	public Vector2i PositionOffset = new Vector2i(0, -36);
 
-	// Token: 0x0400647B RID: 25723
+	// Token: 0x04006490 RID: 25744
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float showDelay;
 
-	// Token: 0x0400647C RID: 25724
+	// Token: 0x04006491 RID: 25745
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool show;
 }

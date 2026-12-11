@@ -2,10 +2,10 @@
 
 namespace SharpEXR.AttributeTypes
 {
-	// Token: 0x02001730 RID: 5936
+	// Token: 0x02001740 RID: 5952
 	public struct M44F
 	{
-		// Token: 0x0600B952 RID: 47442 RVA: 0x00445F70 File Offset: 0x00444170
+		// Token: 0x0600B9B8 RID: 47544 RVA: 0x00448FF8 File Offset: 0x004471F8
 		public M44F(float v0, float v1, float v2, float v3, float v4, float v5, float v6, float v7, float v8, float v9, float v10, float v11, float v12, float v13, float v14, float v15)
 		{
 			this.Values = new float[9];
@@ -27,7 +27,7 @@ namespace SharpEXR.AttributeTypes
 			this.Values[15] = v15;
 		}
 
-		// Token: 0x04008A54 RID: 35412
+		// Token: 0x04008AB6 RID: 35510
 		public readonly float[] Values;
 	}
 }

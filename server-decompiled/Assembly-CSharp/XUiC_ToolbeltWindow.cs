@@ -3,11 +3,11 @@ using System.Globalization;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020010A9 RID: 4265
+// Token: 0x020010AB RID: 4267
 [Preserve]
 public class XUiC_ToolbeltWindow : XUiController
 {
-	// Token: 0x06008723 RID: 34595 RVA: 0x00339AC0 File Offset: 0x00337CC0
+	// Token: 0x06008749 RID: 34633 RVA: 0x0033B400 File Offset: 0x00339600
 	public override void Init()
 	{
 		base.Init();
@@ -25,7 +25,7 @@ public class XUiC_ToolbeltWindow : XUiController
 		}
 	}
 
-	// Token: 0x06008724 RID: 34596 RVA: 0x00339B2C File Offset: 0x00337D2C
+	// Token: 0x0600874A RID: 34634 RVA: 0x0033B46C File Offset: 0x0033966C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnClearInventory_OnPress(int idx)
 	{
@@ -39,7 +39,7 @@ public class XUiC_ToolbeltWindow : XUiController
 		this.xui.playerUI.entityPlayer.EmptyToolbelt(num, num2);
 	}
 
-	// Token: 0x06008725 RID: 34597 RVA: 0x00339BA0 File Offset: 0x00337DA0
+	// Token: 0x0600874B RID: 34635 RVA: 0x0033B4E0 File Offset: 0x003396E0
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -81,7 +81,7 @@ public class XUiC_ToolbeltWindow : XUiController
 		}
 	}
 
-	// Token: 0x06008726 RID: 34598 RVA: 0x00339D50 File Offset: 0x00337F50
+	// Token: 0x0600874C RID: 34636 RVA: 0x0033B690 File Offset: 0x00339890
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -92,7 +92,7 @@ public class XUiC_ToolbeltWindow : XUiController
 		this.currentValue = (this.lastValue = XUiM_Player.GetLevelPercent(this.localPlayer));
 	}
 
-	// Token: 0x06008727 RID: 34599 RVA: 0x00339DA4 File Offset: 0x00337FA4
+	// Token: 0x0600874D RID: 34637 RVA: 0x0033B6E4 File Offset: 0x003398E4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -172,51 +172,51 @@ public class XUiC_ToolbeltWindow : XUiController
 		}
 	}
 
-	// Token: 0x04006468 RID: 25704
+	// Token: 0x0400647D RID: 25725
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityPlayer localPlayer;
 
-	// Token: 0x04006469 RID: 25705
+	// Token: 0x0400647E RID: 25726
 	[PublicizedFrom(EAccessModifier.Private)]
 	public DateTime updateTime;
 
-	// Token: 0x0400646A RID: 25706
+	// Token: 0x0400647F RID: 25727
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float lmpPositionAdjustment = 0.05f;
 
-	// Token: 0x0400646B RID: 25707
+	// Token: 0x04006480 RID: 25728
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float lastValue;
 
-	// Token: 0x0400646C RID: 25708
+	// Token: 0x04006481 RID: 25729
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float currentValue;
 
-	// Token: 0x0400646D RID: 25709
+	// Token: 0x04006482 RID: 25730
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float lastDeficitValue;
 
-	// Token: 0x0400646E RID: 25710
+	// Token: 0x04006483 RID: 25731
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float deltaTime;
 
-	// Token: 0x0400646F RID: 25711
+	// Token: 0x04006484 RID: 25732
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string standardXPColor = "255,255,255,255";
 
-	// Token: 0x04006470 RID: 25712
+	// Token: 0x04006485 RID: 25733
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string updatingXPColor = "255,255,255,255";
 
-	// Token: 0x04006471 RID: 25713
+	// Token: 0x04006486 RID: 25734
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string expDeficitColor = "255,255,255,255";
 
-	// Token: 0x04006472 RID: 25714
+	// Token: 0x04006487 RID: 25735
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float xpFillSpeed = 2.5f;
 
-	// Token: 0x04006473 RID: 25715
+	// Token: 0x04006488 RID: 25736
 	[PublicizedFrom(EAccessModifier.Private)]
 	public CachedStringFormatterFloat bindingXp = new CachedStringFormatterFloat(null);
 }

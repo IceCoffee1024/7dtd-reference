@@ -1,29 +1,29 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020011F5 RID: 4597
+// Token: 0x020011FA RID: 4602
 [Preserve]
 public class GameModeCreative : GameModeAbstract
 {
-	// Token: 0x060092AB RID: 37547 RVA: 0x003758CA File Offset: 0x00373ACA
+	// Token: 0x060092E0 RID: 37600 RVA: 0x00377972 File Offset: 0x00375B72
 	public override string GetName()
 	{
 		return "gmCreative";
 	}
 
-	// Token: 0x060092AC RID: 37548 RVA: 0x003758D1 File Offset: 0x00373AD1
+	// Token: 0x060092E1 RID: 37601 RVA: 0x00377979 File Offset: 0x00375B79
 	public override string GetDescription()
 	{
 		return "gmCreativeDesc";
 	}
 
-	// Token: 0x060092AD RID: 37549 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x060092E2 RID: 37602 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override int GetID()
 	{
 		return 2;
 	}
 
-	// Token: 0x060092AE RID: 37550 RVA: 0x003758D8 File Offset: 0x00373AD8
+	// Token: 0x060092E3 RID: 37603 RVA: 0x00377980 File Offset: 0x00375B80
 	public override GameMode.ModeGamePref[] GetSupportedGamePrefsInfo()
 	{
 		return new GameMode.ModeGamePref[]
@@ -34,7 +34,7 @@ public class GameModeCreative : GameModeAbstract
 		};
 	}
 
-	// Token: 0x060092AF RID: 37551 RVA: 0x00375930 File Offset: 0x00373B30
+	// Token: 0x060092E4 RID: 37604 RVA: 0x003779D8 File Offset: 0x00375BD8
 	public override void Init()
 	{
 		base.Init();
@@ -58,24 +58,24 @@ public class GameModeCreative : GameModeAbstract
 		GamePrefs.Set(EnumGamePrefs.DynamicSpawner, "");
 	}
 
-	// Token: 0x060092B0 RID: 37552 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x060092E5 RID: 37605 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override int GetRoundCount()
 	{
 		return 1;
 	}
 
-	// Token: 0x060092B1 RID: 37553 RVA: 0x003759D8 File Offset: 0x00373BD8
+	// Token: 0x060092E6 RID: 37606 RVA: 0x00377A80 File Offset: 0x00375C80
 	public override void StartRound(int _idx)
 	{
 		GameStats.Set(EnumGameStats.GameState, 1);
 	}
 
-	// Token: 0x060092B2 RID: 37554 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060092E7 RID: 37607 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void EndRound(int _idx)
 	{
 	}
 
-	// Token: 0x060092B3 RID: 37555 RVA: 0x003759E4 File Offset: 0x00373BE4
+	// Token: 0x060092E8 RID: 37608 RVA: 0x00377A8C File Offset: 0x00375C8C
 	public override string GetAdditionalGameInfo(World _world)
 	{
 		switch (GamePrefs.GetInt(EnumGamePrefs.SelectionOperationMode))
@@ -91,6 +91,6 @@ public class GameModeCreative : GameModeAbstract
 		}
 	}
 
-	// Token: 0x04006C71 RID: 27761
+	// Token: 0x04006C8F RID: 27791
 	public static readonly string TypeName = typeof(GameModeCreative).Name;
 }

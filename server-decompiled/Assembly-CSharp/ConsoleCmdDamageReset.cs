@@ -2,32 +2,32 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000204 RID: 516
+// Token: 0x02000203 RID: 515
 [Preserve]
 public class ConsoleCmdDamageReset : ConsoleCmdAbstract
 {
-	// Token: 0x06000FB5 RID: 4021 RVA: 0x00065F68 File Offset: 0x00064168
+	// Token: 0x06000FBF RID: 4031 RVA: 0x00065F44 File Offset: 0x00064144
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "damagereset" };
 	}
 
-	// Token: 0x06000FB6 RID: 4022 RVA: 0x00065F78 File Offset: 0x00064178
+	// Token: 0x06000FC0 RID: 4032 RVA: 0x00065F54 File Offset: 0x00064154
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Reset damage on all blocks in the currently loaded POI";
 	}
 
-	// Token: 0x06000FB7 RID: 4023 RVA: 0x00065F7F File Offset: 0x0006417F
+	// Token: 0x06000FC1 RID: 4033 RVA: 0x00065F5B File Offset: 0x0006415B
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "\r\n\t\t\t|Usage:\r\n\t\t\t|    damagereset [include doors]\r\n\t\t\t|By default the command only resets non-door blocks to full health. If the optional argument is \"true\" doors are also repaired.\r\n\t\t\t".Unindent(true);
 	}
 
-	// Token: 0x06000FB8 RID: 4024 RVA: 0x00065F8C File Offset: 0x0006418C
+	// Token: 0x06000FC2 RID: 4034 RVA: 0x00065F68 File Offset: 0x00064168
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (GameManager.Instance.IsEditMode())

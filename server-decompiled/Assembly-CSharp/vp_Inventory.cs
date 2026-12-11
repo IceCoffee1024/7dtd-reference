@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x020015EF RID: 5615
+// Token: 0x020015F4 RID: 5620
 [Serializable]
 public class vp_Inventory : MonoBehaviour
 {
-	// Token: 0x1700146D RID: 5229
-	// (get) Token: 0x0600AF0A RID: 44810 RVA: 0x00414485 File Offset: 0x00412685
+	// Token: 0x17001473 RID: 5235
+	// (get) Token: 0x0600AF43 RID: 44867 RVA: 0x00416C65 File Offset: 0x00414E65
 	public Transform Transform
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -21,8 +21,8 @@ public class vp_Inventory : MonoBehaviour
 		}
 	}
 
-	// Token: 0x1700146E RID: 5230
-	// (get) Token: 0x0600AF0B RID: 44811 RVA: 0x004144A7 File Offset: 0x004126A7
+	// Token: 0x17001474 RID: 5236
+	// (get) Token: 0x0600AF44 RID: 44868 RVA: 0x00416C87 File Offset: 0x00414E87
 	public List<vp_UnitBankInstance> UnitBankInstances
 	{
 		get
@@ -31,8 +31,8 @@ public class vp_Inventory : MonoBehaviour
 		}
 	}
 
-	// Token: 0x1700146F RID: 5231
-	// (get) Token: 0x0600AF0C RID: 44812 RVA: 0x004144AF File Offset: 0x004126AF
+	// Token: 0x17001475 RID: 5237
+	// (get) Token: 0x0600AF45 RID: 44869 RVA: 0x00416C8F File Offset: 0x00414E8F
 	public List<vp_UnitBankInstance> InternalUnitBanks
 	{
 		get
@@ -41,9 +41,9 @@ public class vp_Inventory : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17001470 RID: 5232
-	// (get) Token: 0x0600AF0D RID: 44813 RVA: 0x004144B7 File Offset: 0x004126B7
-	// (set) Token: 0x0600AF0E RID: 44814 RVA: 0x004144C9 File Offset: 0x004126C9
+	// Token: 0x17001476 RID: 5238
+	// (get) Token: 0x0600AF46 RID: 44870 RVA: 0x00416C97 File Offset: 0x00414E97
+	// (set) Token: 0x0600AF47 RID: 44871 RVA: 0x00416CA9 File Offset: 0x00414EA9
 	public float TotalSpace
 	{
 		get
@@ -56,9 +56,9 @@ public class vp_Inventory : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17001471 RID: 5233
-	// (get) Token: 0x0600AF10 RID: 44816 RVA: 0x004144E5 File Offset: 0x004126E5
-	// (set) Token: 0x0600AF0F RID: 44815 RVA: 0x004144D2 File Offset: 0x004126D2
+	// Token: 0x17001477 RID: 5239
+	// (get) Token: 0x0600AF49 RID: 44873 RVA: 0x00416CC5 File Offset: 0x00414EC5
+	// (set) Token: 0x0600AF48 RID: 44872 RVA: 0x00416CB2 File Offset: 0x00414EB2
 	public float UsedSpace
 	{
 		get
@@ -71,8 +71,8 @@ public class vp_Inventory : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17001472 RID: 5234
-	// (get) Token: 0x0600AF11 RID: 44817 RVA: 0x004144F7 File Offset: 0x004126F7
+	// Token: 0x17001478 RID: 5240
+	// (get) Token: 0x0600AF4A RID: 44874 RVA: 0x00416CD7 File Offset: 0x00414ED7
 	[HideInInspector]
 	public float RemainingSpace
 	{
@@ -82,21 +82,21 @@ public class vp_Inventory : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AF12 RID: 44818 RVA: 0x00414510 File Offset: 0x00412710
+	// Token: 0x0600AF4B RID: 44875 RVA: 0x00416CF0 File Offset: 0x00414EF0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Awake()
 	{
 		this.SaveInitialState();
 	}
 
-	// Token: 0x0600AF13 RID: 44819 RVA: 0x00414518 File Offset: 0x00412718
+	// Token: 0x0600AF4C RID: 44876 RVA: 0x00416CF8 File Offset: 0x00414EF8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Start()
 	{
 		this.Refresh();
 	}
 
-	// Token: 0x0600AF14 RID: 44820 RVA: 0x00414520 File Offset: 0x00412720
+	// Token: 0x0600AF4D RID: 44877 RVA: 0x00416D00 File Offset: 0x00414F00
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnEnable()
 	{
@@ -109,7 +109,7 @@ public class vp_Inventory : MonoBehaviour
 		vp_TargetEventReturn<vp_ItemType, int>.Register(this.Transform, "GetItemCount", new Func<vp_ItemType, int>(this.GetItemCount));
 	}
 
-	// Token: 0x0600AF15 RID: 44821 RVA: 0x004145F8 File Offset: 0x004127F8
+	// Token: 0x0600AF4E RID: 44878 RVA: 0x00416DD8 File Offset: 0x00414FD8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnDisable()
 	{
@@ -122,14 +122,14 @@ public class vp_Inventory : MonoBehaviour
 		vp_TargetEventReturn<vp_Inventory>.Unregister(this.Transform, "HasInventory", new Func<vp_Inventory>(this.GetInventory));
 	}
 
-	// Token: 0x0600AF16 RID: 44822 RVA: 0x0012B879 File Offset: 0x00129A79
+	// Token: 0x0600AF4F RID: 44879 RVA: 0x0012BD11 File Offset: 0x00129F11
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual vp_Inventory GetInventory()
 	{
 		return this;
 	}
 
-	// Token: 0x0600AF17 RID: 44823 RVA: 0x004146D0 File Offset: 0x004128D0
+	// Token: 0x0600AF50 RID: 44880 RVA: 0x00416EB0 File Offset: 0x004150B0
 	public virtual bool TryGiveItems(vp_ItemType type, int amount)
 	{
 		bool flag = false;
@@ -144,7 +144,7 @@ public class vp_Inventory : MonoBehaviour
 		return flag;
 	}
 
-	// Token: 0x0600AF18 RID: 44824 RVA: 0x004146F8 File Offset: 0x004128F8
+	// Token: 0x0600AF51 RID: 44881 RVA: 0x00416ED8 File Offset: 0x004150D8
 	public virtual bool TryGiveItem(vp_ItemType itemType, int id)
 	{
 		if (itemType == null)
@@ -178,7 +178,7 @@ public class vp_Inventory : MonoBehaviour
 		return true;
 	}
 
-	// Token: 0x0600AF19 RID: 44825 RVA: 0x004147AC File Offset: 0x004129AC
+	// Token: 0x0600AF52 RID: 44882 RVA: 0x00416F8C File Offset: 0x0041518C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void DoAddItem(vp_ItemType type, int id)
 	{
@@ -192,7 +192,7 @@ public class vp_Inventory : MonoBehaviour
 		this.SetDirty();
 	}
 
-	// Token: 0x0600AF1A RID: 44826 RVA: 0x004147FC File Offset: 0x004129FC
+	// Token: 0x0600AF53 RID: 44883 RVA: 0x00416FDC File Offset: 0x004151DC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void DoRemoveItem(vp_ItemInstance item)
 	{
@@ -211,7 +211,7 @@ public class vp_Inventory : MonoBehaviour
 		this.SetDirty();
 	}
 
-	// Token: 0x0600AF1B RID: 44827 RVA: 0x0041486C File Offset: 0x00412A6C
+	// Token: 0x0600AF54 RID: 44884 RVA: 0x0041704C File Offset: 0x0041524C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void DoAddUnitBank(vp_UnitBankType unitBankType, int id, int unitsLoaded)
 	{
@@ -231,7 +231,7 @@ public class vp_Inventory : MonoBehaviour
 		this.SetDirty();
 	}
 
-	// Token: 0x0600AF1C RID: 44828 RVA: 0x00414914 File Offset: 0x00412B14
+	// Token: 0x0600AF55 RID: 44885 RVA: 0x004170F4 File Offset: 0x004152F4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void DoRemoveUnitBank(vp_UnitBankInstance bank)
 	{
@@ -256,25 +256,25 @@ public class vp_Inventory : MonoBehaviour
 		this.SetDirty();
 	}
 
-	// Token: 0x0600AF1D RID: 44829 RVA: 0x004149B5 File Offset: 0x00412BB5
+	// Token: 0x0600AF56 RID: 44886 RVA: 0x00417195 File Offset: 0x00415395
 	public virtual bool DoAddUnits(vp_UnitBankInstance bank, int amount)
 	{
 		return bank.DoAddUnits(amount);
 	}
 
-	// Token: 0x0600AF1E RID: 44830 RVA: 0x004149BE File Offset: 0x00412BBE
+	// Token: 0x0600AF57 RID: 44887 RVA: 0x0041719E File Offset: 0x0041539E
 	public virtual bool DoRemoveUnits(vp_UnitBankInstance bank, int amount)
 	{
 		return bank.DoRemoveUnits(amount);
 	}
 
-	// Token: 0x0600AF1F RID: 44831 RVA: 0x004149C7 File Offset: 0x00412BC7
+	// Token: 0x0600AF58 RID: 44888 RVA: 0x004171A7 File Offset: 0x004153A7
 	public virtual bool TryGiveUnits(vp_UnitType unitType, int amount)
 	{
 		return this.GetItemCap(unitType) != 0 && this.TryGiveUnits(this.GetInternalUnitBank(unitType), amount);
 	}
 
-	// Token: 0x0600AF20 RID: 44832 RVA: 0x004149E4 File Offset: 0x00412BE4
+	// Token: 0x0600AF59 RID: 44889 RVA: 0x004171C4 File Offset: 0x004153C4
 	public virtual bool TryGiveUnits(vp_UnitBankInstance bank, int amount)
 	{
 		if (bank == null)
@@ -290,14 +290,14 @@ public class vp_Inventory : MonoBehaviour
 		return this.DoAddUnits(bank, amount);
 	}
 
-	// Token: 0x0600AF21 RID: 44833 RVA: 0x00414A54 File Offset: 0x00412C54
+	// Token: 0x0600AF5A RID: 44890 RVA: 0x00417234 File Offset: 0x00415434
 	public virtual bool TryRemoveUnits(vp_UnitType unitType, int amount)
 	{
 		vp_UnitBankInstance internalUnitBank = this.GetInternalUnitBank(unitType);
 		return internalUnitBank != null && this.DoRemoveUnits(internalUnitBank, amount);
 	}
 
-	// Token: 0x0600AF22 RID: 44834 RVA: 0x00414A78 File Offset: 0x00412C78
+	// Token: 0x0600AF5B RID: 44891 RVA: 0x00417258 File Offset: 0x00415458
 	public virtual bool TryGiveUnitBank(vp_UnitBankType unitBankType, int unitsLoaded, int id)
 	{
 		if (unitBankType == null)
@@ -347,7 +347,7 @@ public class vp_Inventory : MonoBehaviour
 		return true;
 	}
 
-	// Token: 0x0600AF23 RID: 44835 RVA: 0x00414B74 File Offset: 0x00412D74
+	// Token: 0x0600AF5C RID: 44892 RVA: 0x00417354 File Offset: 0x00415554
 	public virtual bool TryRemoveItems(vp_ItemType type, int amount)
 	{
 		bool flag = false;
@@ -362,13 +362,13 @@ public class vp_Inventory : MonoBehaviour
 		return flag;
 	}
 
-	// Token: 0x0600AF24 RID: 44836 RVA: 0x00414B9B File Offset: 0x00412D9B
+	// Token: 0x0600AF5D RID: 44893 RVA: 0x0041737B File Offset: 0x0041557B
 	public virtual bool TryRemoveItem(vp_ItemType type, int id)
 	{
 		return this.TryRemoveItem(this.GetItem(type, id));
 	}
 
-	// Token: 0x0600AF25 RID: 44837 RVA: 0x00414BAB File Offset: 0x00412DAB
+	// Token: 0x0600AF5E RID: 44894 RVA: 0x0041738B File Offset: 0x0041558B
 	public virtual bool TryRemoveItem(vp_ItemInstance item)
 	{
 		if (item == null)
@@ -380,7 +380,7 @@ public class vp_Inventory : MonoBehaviour
 		return true;
 	}
 
-	// Token: 0x0600AF26 RID: 44838 RVA: 0x00414BC0 File Offset: 0x00412DC0
+	// Token: 0x0600AF5F RID: 44895 RVA: 0x004173A0 File Offset: 0x004155A0
 	public virtual bool TryRemoveUnitBanks(vp_UnitBankType type, int amount)
 	{
 		bool flag = false;
@@ -395,13 +395,13 @@ public class vp_Inventory : MonoBehaviour
 		return flag;
 	}
 
-	// Token: 0x0600AF27 RID: 44839 RVA: 0x00414BE7 File Offset: 0x00412DE7
+	// Token: 0x0600AF60 RID: 44896 RVA: 0x004173C7 File Offset: 0x004155C7
 	public virtual bool TryRemoveUnitBank(vp_UnitBankType type, int id)
 	{
 		return this.TryRemoveUnitBank(this.GetItem(type, id) as vp_UnitBankInstance);
 	}
 
-	// Token: 0x0600AF28 RID: 44840 RVA: 0x00414BFC File Offset: 0x00412DFC
+	// Token: 0x0600AF61 RID: 44897 RVA: 0x004173DC File Offset: 0x004155DC
 	public virtual bool TryRemoveUnitBank(vp_UnitBankInstance unitBank)
 	{
 		if (unitBank == null)
@@ -413,25 +413,25 @@ public class vp_Inventory : MonoBehaviour
 		return true;
 	}
 
-	// Token: 0x0600AF29 RID: 44841 RVA: 0x00414C11 File Offset: 0x00412E11
+	// Token: 0x0600AF62 RID: 44898 RVA: 0x004173F1 File Offset: 0x004155F1
 	public virtual bool TryReload(vp_ItemType itemType, int unitBankId)
 	{
 		return this.TryReload(this.GetItem(itemType, unitBankId) as vp_UnitBankInstance, -1);
 	}
 
-	// Token: 0x0600AF2A RID: 44842 RVA: 0x00414C27 File Offset: 0x00412E27
+	// Token: 0x0600AF63 RID: 44899 RVA: 0x00417407 File Offset: 0x00415607
 	public virtual bool TryReload(vp_ItemType itemType, int unitBankId, int amount)
 	{
 		return this.TryReload(this.GetItem(itemType, unitBankId) as vp_UnitBankInstance, amount);
 	}
 
-	// Token: 0x0600AF2B RID: 44843 RVA: 0x00414C3D File Offset: 0x00412E3D
+	// Token: 0x0600AF64 RID: 44900 RVA: 0x0041741D File Offset: 0x0041561D
 	public virtual bool TryReload(vp_UnitBankInstance bank)
 	{
 		return this.TryReload(bank, -1);
 	}
 
-	// Token: 0x0600AF2C RID: 44844 RVA: 0x00414C48 File Offset: 0x00412E48
+	// Token: 0x0600AF65 RID: 44901 RVA: 0x00417428 File Offset: 0x00415628
 	public virtual bool TryReload(vp_UnitBankInstance bank, int amount)
 	{
 		if (bank == null || bank.IsInternal || bank.ID == -1)
@@ -471,7 +471,7 @@ public class vp_Inventory : MonoBehaviour
 		return true;
 	}
 
-	// Token: 0x0600AF2D RID: 44845 RVA: 0x00414D14 File Offset: 0x00412F14
+	// Token: 0x0600AF66 RID: 44902 RVA: 0x004174F4 File Offset: 0x004156F4
 	public virtual bool TryDeduct(vp_UnitBankType unitBankType, int unitBankId, int amount)
 	{
 		vp_UnitBankInstance vp_UnitBankInstance = ((unitBankId < 1) ? (this.GetItem(unitBankType) as vp_UnitBankInstance) : (this.GetItem(unitBankType, unitBankId) as vp_UnitBankInstance));
@@ -490,7 +490,7 @@ public class vp_Inventory : MonoBehaviour
 		return true;
 	}
 
-	// Token: 0x0600AF2E RID: 44846 RVA: 0x00414D78 File Offset: 0x00412F78
+	// Token: 0x0600AF67 RID: 44903 RVA: 0x00417558 File Offset: 0x00415758
 	public virtual vp_ItemInstance GetItem(vp_ItemType itemType)
 	{
 		if (this.m_FirstItemsDirty)
@@ -524,7 +524,7 @@ public class vp_Inventory : MonoBehaviour
 		return this.m_GetFirstItemInstanceResult;
 	}
 
-	// Token: 0x0600AF2F RID: 44847 RVA: 0x00414EA8 File Offset: 0x004130A8
+	// Token: 0x0600AF68 RID: 44904 RVA: 0x00417688 File Offset: 0x00415888
 	public vp_ItemInstance GetItem(vp_ItemType itemType, int id)
 	{
 		if (itemType == null)
@@ -565,7 +565,7 @@ public class vp_Inventory : MonoBehaviour
 		return this.m_GetItemResult;
 	}
 
-	// Token: 0x0600AF30 RID: 44848 RVA: 0x00414F94 File Offset: 0x00413194
+	// Token: 0x0600AF69 RID: 44905 RVA: 0x00417774 File Offset: 0x00415974
 	public virtual vp_ItemInstance GetItem(string itemTypeName)
 	{
 		for (int i = 0; i < this.InternalUnitBanks.Count; i++)
@@ -592,7 +592,7 @@ public class vp_Inventory : MonoBehaviour
 		return null;
 	}
 
-	// Token: 0x0600AF31 RID: 44849 RVA: 0x00415068 File Offset: 0x00413268
+	// Token: 0x0600AF6A RID: 44906 RVA: 0x00417848 File Offset: 0x00415A48
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual vp_ItemInstance GetItemFromList(vp_ItemType itemType, int id = -1)
 	{
@@ -613,13 +613,13 @@ public class vp_Inventory : MonoBehaviour
 		return null;
 	}
 
-	// Token: 0x0600AF32 RID: 44850 RVA: 0x0041511E File Offset: 0x0041331E
+	// Token: 0x0600AF6B RID: 44907 RVA: 0x004178FE File Offset: 0x00415AFE
 	public virtual bool HaveItem(vp_ItemType itemType, int id = -1)
 	{
 		return !(itemType == null) && this.GetItem(itemType, id) != null;
 	}
 
-	// Token: 0x0600AF33 RID: 44851 RVA: 0x00415138 File Offset: 0x00413338
+	// Token: 0x0600AF6C RID: 44908 RVA: 0x00417918 File Offset: 0x00415B18
 	public virtual vp_UnitBankInstance GetInternalUnitBank(vp_UnitType unitType)
 	{
 		for (int i = 0; i < this.m_InternalUnitBanks.Count; i++)
@@ -640,7 +640,7 @@ public class vp_Inventory : MonoBehaviour
 		return vp_UnitBankInstance2;
 	}
 
-	// Token: 0x0600AF34 RID: 44852 RVA: 0x004151DC File Offset: 0x004133DC
+	// Token: 0x0600AF6D RID: 44909 RVA: 0x004179BC File Offset: 0x00415BBC
 	public virtual bool HaveInternalUnitBank(vp_UnitType unitType)
 	{
 		for (int i = 0; i < this.m_InternalUnitBanks.Count; i++)
@@ -653,7 +653,7 @@ public class vp_Inventory : MonoBehaviour
 		return false;
 	}
 
-	// Token: 0x0600AF35 RID: 44853 RVA: 0x00415258 File Offset: 0x00413458
+	// Token: 0x0600AF6E RID: 44910 RVA: 0x00417A38 File Offset: 0x00415C38
 	public virtual void Refresh()
 	{
 		for (int i = 0; i < this.m_InternalUnitBanks.Count; i++)
@@ -690,7 +690,7 @@ public class vp_Inventory : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AF36 RID: 44854 RVA: 0x004153E0 File Offset: 0x004135E0
+	// Token: 0x0600AF6F RID: 44911 RVA: 0x00417BC0 File Offset: 0x00415DC0
 	public virtual int GetItemCount(vp_ItemType type)
 	{
 		vp_UnitType vp_UnitType = type as vp_UnitType;
@@ -716,7 +716,7 @@ public class vp_Inventory : MonoBehaviour
 		return num;
 	}
 
-	// Token: 0x0600AF37 RID: 44855 RVA: 0x00415470 File Offset: 0x00413670
+	// Token: 0x0600AF70 RID: 44912 RVA: 0x00417C50 File Offset: 0x00415E50
 	public virtual void SetItemCount(vp_ItemType type, int amount)
 	{
 		if (type is vp_UnitType)
@@ -741,13 +741,13 @@ public class vp_Inventory : MonoBehaviour
 		this.SpaceEnabled = spaceEnabled;
 	}
 
-	// Token: 0x0600AF38 RID: 44856 RVA: 0x004154E4 File Offset: 0x004136E4
+	// Token: 0x0600AF71 RID: 44913 RVA: 0x00417CC4 File Offset: 0x00415EC4
 	public virtual void SetUnitCount(vp_UnitType unitType, int amount)
 	{
 		this.TrySetUnitCount(this.GetInternalUnitBank(unitType), amount);
 	}
 
-	// Token: 0x0600AF39 RID: 44857 RVA: 0x004154F8 File Offset: 0x004136F8
+	// Token: 0x0600AF72 RID: 44914 RVA: 0x00417CD8 File Offset: 0x00415ED8
 	public virtual void SetUnitCount(vp_UnitBankInstance bank, int amount)
 	{
 		if (bank == null)
@@ -774,13 +774,13 @@ public class vp_Inventory : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AF3A RID: 44858 RVA: 0x0041554E File Offset: 0x0041374E
+	// Token: 0x0600AF73 RID: 44915 RVA: 0x00417D2E File Offset: 0x00415F2E
 	public virtual bool TrySetUnitCount(vp_UnitType unitType, int amount)
 	{
 		return this.TrySetUnitCount(this.GetInternalUnitBank(unitType), amount);
 	}
 
-	// Token: 0x0600AF3B RID: 44859 RVA: 0x00415560 File Offset: 0x00413760
+	// Token: 0x0600AF74 RID: 44916 RVA: 0x00417D40 File Offset: 0x00415F40
 	public virtual bool TrySetUnitCount(vp_UnitBankInstance bank, int amount)
 	{
 		if (bank == null)
@@ -818,7 +818,7 @@ public class vp_Inventory : MonoBehaviour
 		return this.m_Result;
 	}
 
-	// Token: 0x0600AF3C RID: 44860 RVA: 0x004155FC File Offset: 0x004137FC
+	// Token: 0x0600AF75 RID: 44917 RVA: 0x00417DDC File Offset: 0x00415FDC
 	public virtual int GetItemCap(vp_ItemType type)
 	{
 		if (!this.CapsEnabled)
@@ -839,7 +839,7 @@ public class vp_Inventory : MonoBehaviour
 		return -1;
 	}
 
-	// Token: 0x0600AF3D RID: 44861 RVA: 0x00415660 File Offset: 0x00413860
+	// Token: 0x0600AF76 RID: 44918 RVA: 0x00417E40 File Offset: 0x00416040
 	public virtual void SetItemCap(vp_ItemType type, int cap, bool clamp = false)
 	{
 		this.SetDirty();
@@ -880,7 +880,7 @@ public class vp_Inventory : MonoBehaviour
 		goto IL_005B;
 	}
 
-	// Token: 0x0600AF3E RID: 44862 RVA: 0x00415760 File Offset: 0x00413960
+	// Token: 0x0600AF77 RID: 44919 RVA: 0x00417F40 File Offset: 0x00416140
 	public virtual int GetUnitCount(vp_UnitType unitType)
 	{
 		vp_UnitBankInstance internalUnitBank = this.GetInternalUnitBank(unitType);
@@ -891,7 +891,7 @@ public class vp_Inventory : MonoBehaviour
 		return internalUnitBank.Count;
 	}
 
-	// Token: 0x0600AF3F RID: 44863 RVA: 0x00415780 File Offset: 0x00413980
+	// Token: 0x0600AF78 RID: 44920 RVA: 0x00417F60 File Offset: 0x00416160
 	public virtual void SaveInitialState()
 	{
 		for (int i = 0; i < this.InternalUnitBanks.Count; i++)
@@ -908,7 +908,7 @@ public class vp_Inventory : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AF40 RID: 44864 RVA: 0x00415878 File Offset: 0x00413A78
+	// Token: 0x0600AF79 RID: 44921 RVA: 0x00418058 File Offset: 0x00416258
 	public virtual void Reset()
 	{
 		this.Clear();
@@ -941,7 +941,7 @@ public class vp_Inventory : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AF41 RID: 44865 RVA: 0x00415AE4 File Offset: 0x00413CE4
+	// Token: 0x0600AF7A RID: 44922 RVA: 0x004182C4 File Offset: 0x004164C4
 	public virtual void Clear()
 	{
 		for (int i = this.InternalUnitBanks.Count - 1; i > -1; i--)
@@ -958,204 +958,204 @@ public class vp_Inventory : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AF42 RID: 44866 RVA: 0x00415B6F File Offset: 0x00413D6F
+	// Token: 0x0600AF7B RID: 44923 RVA: 0x0041834F File Offset: 0x0041654F
 	public virtual void SetTotalSpace(float spaceLimitation)
 	{
 		this.SetDirty();
 		this.TotalSpace = Mathf.Max(0f, spaceLimitation);
 	}
 
-	// Token: 0x0600AF43 RID: 44867 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600AF7C RID: 44924 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void SetDirty()
 	{
 	}
 
-	// Token: 0x0600AF44 RID: 44868 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600AF7D RID: 44925 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void ClearItemDictionaries()
 	{
 	}
 
-	// Token: 0x04008252 RID: 33362
+	// Token: 0x04008276 RID: 33398
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public vp_Inventory.ItemRecordsSection m_ItemRecords;
 
-	// Token: 0x04008253 RID: 33363
+	// Token: 0x04008277 RID: 33399
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public vp_Inventory.ItemCapsSection m_ItemCaps;
 
-	// Token: 0x04008254 RID: 33364
+	// Token: 0x04008278 RID: 33400
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public vp_Inventory.SpaceLimitSection m_SpaceLimit;
 
-	// Token: 0x04008255 RID: 33365
+	// Token: 0x04008279 RID: 33401
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Transform m_Transform;
 
-	// Token: 0x04008256 RID: 33366
+	// Token: 0x0400827A RID: 33402
 	[SerializeField]
 	[HideInInspector]
 	public List<vp_ItemInstance> ItemInstances = new List<vp_ItemInstance>();
 
-	// Token: 0x04008257 RID: 33367
+	// Token: 0x0400827B RID: 33403
 	[SerializeField]
 	[HideInInspector]
 	public List<vp_Inventory.ItemCap> m_ItemCapInstances = new List<vp_Inventory.ItemCap>();
 
-	// Token: 0x04008258 RID: 33368
+	// Token: 0x0400827C RID: 33404
 	[SerializeField]
 	[HideInInspector]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public List<vp_UnitBankInstance> m_UnitBankInstances = new List<vp_UnitBankInstance>();
 
-	// Token: 0x04008259 RID: 33369
+	// Token: 0x0400827D RID: 33405
 	[SerializeField]
 	[HideInInspector]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public List<vp_UnitBankInstance> m_InternalUnitBanks = new List<vp_UnitBankInstance>();
 
-	// Token: 0x0400825A RID: 33370
+	// Token: 0x0400827E RID: 33406
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public const int UNLIMITED = -1;
 
-	// Token: 0x0400825B RID: 33371
+	// Token: 0x0400827F RID: 33407
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public const int UNIDENTIFIED = -1;
 
-	// Token: 0x0400825C RID: 33372
+	// Token: 0x04008280 RID: 33408
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public const int MAXCAPACITY = -1;
 
-	// Token: 0x0400825D RID: 33373
+	// Token: 0x04008281 RID: 33409
 	[SerializeField]
 	[HideInInspector]
 	public bool CapsEnabled;
 
-	// Token: 0x0400825E RID: 33374
+	// Token: 0x04008282 RID: 33410
 	[SerializeField]
 	[HideInInspector]
 	public bool SpaceEnabled;
 
-	// Token: 0x0400825F RID: 33375
+	// Token: 0x04008283 RID: 33411
 	[SerializeField]
 	[HideInInspector]
 	public vp_Inventory.Mode SpaceMode;
 
-	// Token: 0x04008260 RID: 33376
+	// Token: 0x04008284 RID: 33412
 	[SerializeField]
 	[HideInInspector]
 	public bool AllowOnlyListed;
 
-	// Token: 0x04008261 RID: 33377
+	// Token: 0x04008285 RID: 33413
 	[SerializeField]
 	[HideInInspector]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float m_TotalSpace = 100f;
 
-	// Token: 0x04008262 RID: 33378
+	// Token: 0x04008286 RID: 33414
 	[SerializeField]
 	[HideInInspector]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float m_UsedSpace;
 
-	// Token: 0x04008263 RID: 33379
+	// Token: 0x04008287 RID: 33415
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public bool m_Result;
 
-	// Token: 0x04008264 RID: 33380
+	// Token: 0x04008288 RID: 33416
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public List<vp_Inventory.StartItemRecord> m_StartItems = new List<vp_Inventory.StartItemRecord>();
 
-	// Token: 0x04008265 RID: 33381
+	// Token: 0x04008289 RID: 33417
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public bool m_FirstItemsDirty = true;
 
-	// Token: 0x04008266 RID: 33382
+	// Token: 0x0400828A RID: 33418
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Dictionary<vp_ItemType, vp_ItemInstance> m_FirstItemsOfType = new Dictionary<vp_ItemType, vp_ItemInstance>(100);
 
-	// Token: 0x04008267 RID: 33383
+	// Token: 0x0400828B RID: 33419
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_ItemInstance m_GetFirstItemInstanceResult;
 
-	// Token: 0x04008268 RID: 33384
+	// Token: 0x0400828C RID: 33420
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public bool m_ItemDictionaryDirty = true;
 
-	// Token: 0x04008269 RID: 33385
+	// Token: 0x0400828D RID: 33421
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Dictionary<int, vp_ItemInstance> m_ItemDictionary = new Dictionary<int, vp_ItemInstance>();
 
-	// Token: 0x0400826A RID: 33386
+	// Token: 0x0400828E RID: 33422
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_ItemInstance m_GetItemResult;
 
-	// Token: 0x020015F0 RID: 5616
+	// Token: 0x020015F5 RID: 5621
 	[Serializable]
 	public class ItemRecordsSection
 	{
 	}
 
-	// Token: 0x020015F1 RID: 5617
+	// Token: 0x020015F6 RID: 5622
 	[Serializable]
 	public class ItemCapsSection
 	{
 	}
 
-	// Token: 0x020015F2 RID: 5618
+	// Token: 0x020015F7 RID: 5623
 	[Serializable]
 	public class SpaceLimitSection
 	{
 	}
 
-	// Token: 0x020015F3 RID: 5619
+	// Token: 0x020015F8 RID: 5624
 	[Serializable]
 	public class ItemCap
 	{
-		// Token: 0x0600AF49 RID: 44873 RVA: 0x00415C03 File Offset: 0x00413E03
+		// Token: 0x0600AF82 RID: 44930 RVA: 0x004183E3 File Offset: 0x004165E3
 		public ItemCap(vp_ItemType type, int cap)
 		{
 			this.Type = type;
 			this.Cap = cap;
 		}
 
-		// Token: 0x0400826B RID: 33387
+		// Token: 0x0400828F RID: 33423
 		[SerializeField]
 		public vp_ItemType Type;
 
-		// Token: 0x0400826C RID: 33388
+		// Token: 0x04008290 RID: 33424
 		[SerializeField]
 		public int Cap;
 	}
 
-	// Token: 0x020015F4 RID: 5620
+	// Token: 0x020015F9 RID: 5625
 	public enum Mode
 	{
-		// Token: 0x0400826E RID: 33390
+		// Token: 0x04008292 RID: 33426
 		Weight,
-		// Token: 0x0400826F RID: 33391
+		// Token: 0x04008293 RID: 33427
 		Volume
 	}
 
-	// Token: 0x020015F5 RID: 5621
+	// Token: 0x020015FA RID: 5626
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public struct StartItemRecord
 	{
-		// Token: 0x0600AF4A RID: 44874 RVA: 0x00415C19 File Offset: 0x00413E19
+		// Token: 0x0600AF83 RID: 44931 RVA: 0x004183F9 File Offset: 0x004165F9
 		public StartItemRecord(vp_ItemType type, int id, int amount)
 		{
 			this.Type = type;
@@ -1163,13 +1163,13 @@ public class vp_Inventory : MonoBehaviour
 			this.Amount = amount;
 		}
 
-		// Token: 0x04008270 RID: 33392
+		// Token: 0x04008294 RID: 33428
 		public vp_ItemType Type;
 
-		// Token: 0x04008271 RID: 33393
+		// Token: 0x04008295 RID: 33429
 		public int ID;
 
-		// Token: 0x04008272 RID: 33394
+		// Token: 0x04008296 RID: 33430
 		public int Amount;
 	}
 }

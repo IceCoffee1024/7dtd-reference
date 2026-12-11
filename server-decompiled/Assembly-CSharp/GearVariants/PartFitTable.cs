@@ -4,11 +4,11 @@ using System.Linq;
 
 namespace GearVariants
 {
-	// Token: 0x02001747 RID: 5959
+	// Token: 0x02001757 RID: 5975
 	[Serializable]
 	public class PartFitTable
 	{
-		// Token: 0x0600B99C RID: 47516 RVA: 0x00446E7C File Offset: 0x0044507C
+		// Token: 0x0600BA02 RID: 47618 RVA: 0x00449F04 File Offset: 0x00448104
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void EnsureIndex()
 		{
@@ -24,14 +24,14 @@ namespace GearVariants
 			this._builtStamp = this._stamp;
 		}
 
-		// Token: 0x0600B99D RID: 47517 RVA: 0x00446F2C File Offset: 0x0044512C
+		// Token: 0x0600BA03 RID: 47619 RVA: 0x00449FB4 File Offset: 0x004481B4
 		public void InvalidateIndex()
 		{
 			this._stamp++;
 			this._byWornKey = null;
 		}
 
-		// Token: 0x0600B99E RID: 47518 RVA: 0x00446F43 File Offset: 0x00445143
+		// Token: 0x0600BA04 RID: 47620 RVA: 0x00449FCB File Offset: 0x004481CB
 		public GearFitEntry Find(string wornKey)
 		{
 			if (string.IsNullOrEmpty(wornKey))
@@ -42,7 +42,7 @@ namespace GearVariants
 			return this._byWornKey.GetValueOrDefault(wornKey);
 		}
 
-		// Token: 0x0600B99F RID: 47519 RVA: 0x00446F64 File Offset: 0x00445164
+		// Token: 0x0600BA05 RID: 47621 RVA: 0x00449FEC File Offset: 0x004481EC
 		public string GetVariantOrEmpty(string wornKey, string bodyKey)
 		{
 			if (string.IsNullOrEmpty(bodyKey))
@@ -71,20 +71,20 @@ namespace GearVariants
 			return "";
 		}
 
-		// Token: 0x04008A92 RID: 35474
+		// Token: 0x04008AF4 RID: 35572
 		public List<GearFitEntry> entries = new List<GearFitEntry>();
 
-		// Token: 0x04008A93 RID: 35475
+		// Token: 0x04008AF5 RID: 35573
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public Dictionary<string, GearFitEntry> _byWornKey;
 
-		// Token: 0x04008A94 RID: 35476
+		// Token: 0x04008AF6 RID: 35574
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int _builtStamp = -1;
 
-		// Token: 0x04008A95 RID: 35477
+		// Token: 0x04008AF7 RID: 35575
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int _stamp;

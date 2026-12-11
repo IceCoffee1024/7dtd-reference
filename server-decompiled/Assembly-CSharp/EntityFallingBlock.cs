@@ -5,12 +5,12 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Scripting;
 
-// Token: 0x020004B6 RID: 1206
+// Token: 0x020004B5 RID: 1205
 [Preserve]
 public class EntityFallingBlock : Entity
 {
-	// Token: 0x17000435 RID: 1077
-	// (get) Token: 0x060025D0 RID: 9680 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x17000434 RID: 1076
+	// (get) Token: 0x060025DA RID: 9690 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override Entity.EnumPositionUpdateMovementType positionUpdateMovementType
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -20,7 +20,7 @@ public class EntityFallingBlock : Entity
 		}
 	}
 
-	// Token: 0x060025D1 RID: 9681 RVA: 0x000E6E1C File Offset: 0x000E501C
+	// Token: 0x060025DB RID: 9691 RVA: 0x000E6ED4 File Offset: 0x000E50D4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Awake()
 	{
@@ -36,7 +36,7 @@ public class EntityFallingBlock : Entity
 		transform.GetComponent<SphereCollider>().enabled = false;
 	}
 
-	// Token: 0x060025D2 RID: 9682 RVA: 0x000E6E78 File Offset: 0x000E5078
+	// Token: 0x060025DC RID: 9692 RVA: 0x000E6F30 File Offset: 0x000E5130
 	public override void InitLocation(Vector3 _pos, Vector3 _rot)
 	{
 		base.InitLocation(_pos, _rot);
@@ -54,13 +54,13 @@ public class EntityFallingBlock : Entity
 		}
 	}
 
-	// Token: 0x060025D3 RID: 9683 RVA: 0x000E6F17 File Offset: 0x000E5117
+	// Token: 0x060025DD RID: 9693 RVA: 0x000E6FCF File Offset: 0x000E51CF
 	public BlockValue GetBlockValue()
 	{
 		return this.blockValue;
 	}
 
-	// Token: 0x060025D4 RID: 9684 RVA: 0x000E6F20 File Offset: 0x000E5120
+	// Token: 0x060025DE RID: 9694 RVA: 0x000E6FD8 File Offset: 0x000E51D8
 	public void SetBlockValue(BlockValue _blockValue)
 	{
 		this.blockValue = _blockValue;
@@ -74,32 +74,32 @@ public class EntityFallingBlock : Entity
 		this.myCollider = base.transform.GetComponent<BoxCollider>();
 	}
 
-	// Token: 0x060025D5 RID: 9685 RVA: 0x000E6F95 File Offset: 0x000E5195
+	// Token: 0x060025DF RID: 9695 RVA: 0x000E704D File Offset: 0x000E524D
 	public TextureFullArray GetTextureFull()
 	{
 		return this.textureFull;
 	}
 
-	// Token: 0x060025D6 RID: 9686 RVA: 0x000E6F9D File Offset: 0x000E519D
+	// Token: 0x060025E0 RID: 9696 RVA: 0x000E7055 File Offset: 0x000E5255
 	public void SetTextureFull(TextureFullArray _textureFull)
 	{
 		this.textureFull = _textureFull;
 	}
 
-	// Token: 0x060025D7 RID: 9687 RVA: 0x000E6FA6 File Offset: 0x000E51A6
+	// Token: 0x060025E1 RID: 9697 RVA: 0x000E705E File Offset: 0x000E525E
 	public void SetCanvasState(SignCanvas.CanvasState _state)
 	{
 		this.pendingCanvasState = _state;
 	}
 
-	// Token: 0x060025D8 RID: 9688 RVA: 0x000E6FAF File Offset: 0x000E51AF
+	// Token: 0x060025E2 RID: 9698 RVA: 0x000E7067 File Offset: 0x000E5267
 	public void SetStartVelocity(Vector3 _vel, float _angularVel)
 	{
 		this.startVel = _vel;
 		this.startAngularVel = _angularVel;
 	}
 
-	// Token: 0x060025D9 RID: 9689 RVA: 0x000E6FC0 File Offset: 0x000E51C0
+	// Token: 0x060025E3 RID: 9699 RVA: 0x000E7078 File Offset: 0x000E5278
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Update()
 	{
@@ -138,7 +138,7 @@ public class EntityFallingBlock : Entity
 		}
 	}
 
-	// Token: 0x060025DA RID: 9690 RVA: 0x000E71A4 File Offset: 0x000E53A4
+	// Token: 0x060025E4 RID: 9700 RVA: 0x000E725C File Offset: 0x000E545C
 	public override void OnUpdateEntity()
 	{
 		base.OnUpdateEntity();
@@ -245,7 +245,7 @@ public class EntityFallingBlock : Entity
 		}
 	}
 
-	// Token: 0x060025DB RID: 9691 RVA: 0x000E759B File Offset: 0x000E579B
+	// Token: 0x060025E5 RID: 9701 RVA: 0x000E7653 File Offset: 0x000E5853
 	public override void SetDead()
 	{
 		SignCanvas signCanvas = this.signCanvas;
@@ -258,7 +258,7 @@ public class EntityFallingBlock : Entity
 		base.SetDead();
 	}
 
-	// Token: 0x060025DC RID: 9692 RVA: 0x000E75D4 File Offset: 0x000E57D4
+	// Token: 0x060025E6 RID: 9702 RVA: 0x000E768C File Offset: 0x000E588C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CreateMesh()
 	{
@@ -266,7 +266,7 @@ public class EntityFallingBlock : Entity
 		ItemClass forId = ItemClass.GetForId(num);
 		if (num == 0 || forId == null)
 		{
-			Log.Error("EntityFallingBlock failed id {0}, type", new object[] { num });
+			Log.Error(string.Format("EntityFallingBlock failed id {0}, type", num));
 			this.SetDead();
 			return;
 		}
@@ -324,7 +324,7 @@ public class EntityFallingBlock : Entity
 		}
 	}
 
-	// Token: 0x060025DD RID: 9693 RVA: 0x000E779A File Offset: 0x000E599A
+	// Token: 0x060025E7 RID: 9703 RVA: 0x000E784E File Offset: 0x000E5A4E
 	public override void VisiblityCheck(float _distanceSqr, bool _masterIsZooming)
 	{
 		if (this.meshRenderer)
@@ -333,13 +333,13 @@ public class EntityFallingBlock : Entity
 		}
 	}
 
-	// Token: 0x060025DE RID: 9694 RVA: 0x000E77C7 File Offset: 0x000E59C7
+	// Token: 0x060025E8 RID: 9704 RVA: 0x000E787B File Offset: 0x000E5A7B
 	public override bool CanCollideWith(Entity _other)
 	{
 		return _other is EntityAlive;
 	}
 
-	// Token: 0x060025DF RID: 9695 RVA: 0x000E77D4 File Offset: 0x000E59D4
+	// Token: 0x060025E9 RID: 9705 RVA: 0x000E7888 File Offset: 0x000E5A88
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void updateTransform()
 	{
@@ -369,7 +369,7 @@ public class EntityFallingBlock : Entity
 		this.qrotation = transform.rotation;
 	}
 
-	// Token: 0x060025E0 RID: 9696 RVA: 0x000E7900 File Offset: 0x000E5B00
+	// Token: 0x060025EA RID: 9706 RVA: 0x000E79B4 File Offset: 0x000E5BB4
 	public void OnContactEvent()
 	{
 		if (this.isGroundHit || this.isEntityRemote)
@@ -390,13 +390,13 @@ public class EntityFallingBlock : Entity
 		this.world.GetGameManager().SpawnParticleEffectServer(new ParticleEffect(text, base.GetPosition(), Quaternion.identity, lightBrightness, colorForSide, this.blockValue.Block.blockMaterial.SurfaceCategory + "hit" + block.Block.blockMaterial.SurfaceCategory, null, 1f, ""), this.entityId, false, false);
 	}
 
-	// Token: 0x060025E1 RID: 9697 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x060025EB RID: 9707 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsQRotationUsed()
 	{
 		return true;
 	}
 
-	// Token: 0x060025E2 RID: 9698 RVA: 0x000E79EF File Offset: 0x000E5BEF
+	// Token: 0x060025EC RID: 9708 RVA: 0x000E7AA3 File Offset: 0x000E5CA3
 	public override void OnEntityUnload()
 	{
 		base.OnEntityUnload();
@@ -406,7 +406,7 @@ public class EntityFallingBlock : Entity
 		}
 	}
 
-	// Token: 0x060025E3 RID: 9699 RVA: 0x000E7A1C File Offset: 0x000E5C1C
+	// Token: 0x060025ED RID: 9709 RVA: 0x000E7AD0 File Offset: 0x000E5CD0
 	public static void ClearFallingBlocksForChunks(HashSetLong chunks)
 	{
 		List<EntityFallingBlock> list = new List<EntityFallingBlock>();
@@ -426,135 +426,135 @@ public class EntityFallingBlock : Entity
 		}
 	}
 
-	// Token: 0x04001C1C RID: 7196
+	// Token: 0x04001C1F RID: 7199
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const int cMaxHitsPerEntity = 3;
 
-	// Token: 0x04001C1D RID: 7197
+	// Token: 0x04001C20 RID: 7200
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const int cMinDamageToCountHit = 1;
 
-	// Token: 0x04001C1E RID: 7198
-	public Transform prefabParticleOnFallT;
-
-	// Token: 0x04001C1F RID: 7199
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Renderer meshRenderer;
-
-	// Token: 0x04001C20 RID: 7200
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Rigidbody rigidBody;
-
 	// Token: 0x04001C21 RID: 7201
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public BlockValue blockValue;
+	public Transform prefabParticleOnFallT;
 
 	// Token: 0x04001C22 RID: 7202
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool isTerrain;
+	public Renderer meshRenderer;
 
 	// Token: 0x04001C23 RID: 7203
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float terrainScale;
+	public Rigidbody rigidBody;
 
 	// Token: 0x04001C24 RID: 7204
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float massKg;
+	public BlockValue blockValue;
 
 	// Token: 0x04001C25 RID: 7205
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public TextureFullArray textureFull;
+	public bool isTerrain;
 
 	// Token: 0x04001C26 RID: 7206
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool isMeshCreated;
+	public float terrainScale;
 
 	// Token: 0x04001C27 RID: 7207
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public SignCanvas.CanvasState pendingCanvasState;
+	public float massKg;
 
 	// Token: 0x04001C28 RID: 7208
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public SignCanvas signCanvas;
+	public TextureFullArray textureFull;
 
 	// Token: 0x04001C29 RID: 7209
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public int fallTimeInTicks;
+	public bool isMeshCreated;
 
 	// Token: 0x04001C2A RID: 7210
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Dictionary<int, int> entityHits = new Dictionary<int, int>(8);
+	public SignCanvas.CanvasState pendingCanvasState;
 
 	// Token: 0x04001C2B RID: 7211
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static float lastTimeStartParticleSpawned;
+	public SignCanvas signCanvas;
 
 	// Token: 0x04001C2C RID: 7212
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static float lastTimeEndParticleSpawned;
+	public int fallTimeInTicks;
 
 	// Token: 0x04001C2D RID: 7213
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public int notMovingCount;
+	public Dictionary<int, int> entityHits = new Dictionary<int, int>(8);
 
 	// Token: 0x04001C2E RID: 7214
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool isGroundHit;
+	public static float lastTimeStartParticleSpawned;
 
 	// Token: 0x04001C2F RID: 7215
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Collider myCollider;
+	public static float lastTimeEndParticleSpawned;
 
 	// Token: 0x04001C30 RID: 7216
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public long chunkKey;
+	public int notMovingCount;
 
 	// Token: 0x04001C31 RID: 7217
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static Dictionary<long, List<EntityFallingBlock>> fallingBlocksByChunk = new Dictionary<long, List<EntityFallingBlock>>();
+	public bool isGroundHit;
 
 	// Token: 0x04001C32 RID: 7218
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Vector3 startVel;
+	public Collider myCollider;
 
 	// Token: 0x04001C33 RID: 7219
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float startAngularVel = 0.5f;
+	public long chunkKey;
 
 	// Token: 0x04001C34 RID: 7220
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Vector3 interpStartPos;
+	public static Dictionary<long, List<EntityFallingBlock>> fallingBlocksByChunk = new Dictionary<long, List<EntityFallingBlock>>();
 
 	// Token: 0x04001C35 RID: 7221
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Vector3 interpEndPos;
+	public Vector3 startVel;
 
 	// Token: 0x04001C36 RID: 7222
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float startAngularVel = 0.5f;
+
+	// Token: 0x04001C37 RID: 7223
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Vector3 interpStartPos;
+
+	// Token: 0x04001C38 RID: 7224
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Vector3 interpEndPos;
+
+	// Token: 0x04001C39 RID: 7225
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float interpTime;

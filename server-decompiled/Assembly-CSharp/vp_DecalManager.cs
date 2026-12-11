@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x020015D9 RID: 5593
+// Token: 0x020015DE RID: 5598
 public sealed class vp_DecalManager
 {
-	// Token: 0x1700145B RID: 5211
-	// (get) Token: 0x0600AE69 RID: 44649 RVA: 0x004115B4 File Offset: 0x0040F7B4
-	// (set) Token: 0x0600AE6A RID: 44650 RVA: 0x004115BB File Offset: 0x0040F7BB
+	// Token: 0x17001461 RID: 5217
+	// (get) Token: 0x0600AEA2 RID: 44706 RVA: 0x00413D94 File Offset: 0x00411F94
+	// (set) Token: 0x0600AEA3 RID: 44707 RVA: 0x00413D9B File Offset: 0x00411F9B
 	public static float MaxDecals
 	{
 		get
@@ -21,9 +21,9 @@ public sealed class vp_DecalManager
 		}
 	}
 
-	// Token: 0x1700145C RID: 5212
-	// (get) Token: 0x0600AE6B RID: 44651 RVA: 0x004115C8 File Offset: 0x0040F7C8
-	// (set) Token: 0x0600AE6C RID: 44652 RVA: 0x004115CF File Offset: 0x0040F7CF
+	// Token: 0x17001462 RID: 5218
+	// (get) Token: 0x0600AEA4 RID: 44708 RVA: 0x00413DA8 File Offset: 0x00411FA8
+	// (set) Token: 0x0600AEA5 RID: 44709 RVA: 0x00413DAF File Offset: 0x00411FAF
 	public static float FadedDecals
 	{
 		get
@@ -42,20 +42,20 @@ public sealed class vp_DecalManager
 		}
 	}
 
-	// Token: 0x0600AE6D RID: 44653 RVA: 0x004115F0 File Offset: 0x0040F7F0
+	// Token: 0x0600AEA6 RID: 44710 RVA: 0x00413DD0 File Offset: 0x00411FD0
 	[PublicizedFrom(EAccessModifier.Private)]
 	static vp_DecalManager()
 	{
 		vp_DecalManager.Refresh();
 	}
 
-	// Token: 0x0600AE6E RID: 44654 RVA: 0x0000640C File Offset: 0x0000460C
+	// Token: 0x0600AEA7 RID: 44711 RVA: 0x0000640C File Offset: 0x0000460C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public vp_DecalManager()
 	{
 	}
 
-	// Token: 0x0600AE6F RID: 44655 RVA: 0x00411640 File Offset: 0x0040F840
+	// Token: 0x0600AEA8 RID: 44712 RVA: 0x00413E20 File Offset: 0x00412020
 	public static void Add(GameObject decal)
 	{
 		if (vp_DecalManager.m_Decals.Contains(decal))
@@ -69,7 +69,7 @@ public sealed class vp_DecalManager
 		vp_DecalManager.FadeAndRemove();
 	}
 
-	// Token: 0x0600AE70 RID: 44656 RVA: 0x004116A4 File Offset: 0x0040F8A4
+	// Token: 0x0600AEA9 RID: 44713 RVA: 0x00413E84 File Offset: 0x00412084
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void FadeAndRemove()
 	{
@@ -102,7 +102,7 @@ public sealed class vp_DecalManager
 		}
 	}
 
-	// Token: 0x0600AE71 RID: 44657 RVA: 0x004117A4 File Offset: 0x0040F9A4
+	// Token: 0x0600AEAA RID: 44714 RVA: 0x00413F84 File Offset: 0x00412184
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void Refresh()
 	{
@@ -114,7 +114,7 @@ public sealed class vp_DecalManager
 		vp_DecalManager.m_NonFadedDecals = vp_DecalManager.m_MaxDecals - vp_DecalManager.m_FadedDecals;
 	}
 
-	// Token: 0x0600AE72 RID: 44658 RVA: 0x004117E4 File Offset: 0x0040F9E4
+	// Token: 0x0600AEAB RID: 44715 RVA: 0x00413FC4 File Offset: 0x004121C4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void DebugOutput()
 	{
@@ -145,26 +145,26 @@ public sealed class vp_DecalManager
 		}));
 	}
 
-	// Token: 0x040081AA RID: 33194
+	// Token: 0x040081CE RID: 33230
 	public static readonly vp_DecalManager instance = new vp_DecalManager();
 
-	// Token: 0x040081AB RID: 33195
+	// Token: 0x040081CF RID: 33231
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<GameObject> m_Decals = new List<GameObject>();
 
-	// Token: 0x040081AC RID: 33196
+	// Token: 0x040081D0 RID: 33232
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float m_MaxDecals = 100f;
 
-	// Token: 0x040081AD RID: 33197
+	// Token: 0x040081D1 RID: 33233
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float m_FadedDecals = 20f;
 
-	// Token: 0x040081AE RID: 33198
+	// Token: 0x040081D2 RID: 33234
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float m_NonFadedDecals = 0f;
 
-	// Token: 0x040081AF RID: 33199
+	// Token: 0x040081D3 RID: 33235
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float m_FadeAmount = 0f;
 }

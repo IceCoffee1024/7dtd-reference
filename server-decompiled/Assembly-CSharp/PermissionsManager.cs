@@ -3,10 +3,10 @@ using System.Collections;
 using System.Runtime.CompilerServices;
 using Platform;
 
-// Token: 0x020012D6 RID: 4822
+// Token: 0x020012DB RID: 4827
 public class PermissionsManager
 {
-	// Token: 0x0600988A RID: 39050 RVA: 0x00398C54 File Offset: 0x00396E54
+	// Token: 0x060098BF RID: 39103 RVA: 0x0039AF34 File Offset: 0x00399134
 	public static EUserPerms GetPermissions(PermissionsManager.PermissionSources _sources = PermissionsManager.PermissionSources.All)
 	{
 		EUserPerms euserPerms = EUserPerms.All;
@@ -40,7 +40,7 @@ public class PermissionsManager
 		return euserPerms;
 	}
 
-	// Token: 0x0600988B RID: 39051 RVA: 0x00398D76 File Offset: 0x00396F76
+	// Token: 0x060098C0 RID: 39104 RVA: 0x0039B056 File Offset: 0x00399256
 	public static IEnumerator ResolvePermissions(EUserPerms _perms, bool _canPrompt, CoroutineCancellationToken _cancellationToken = null)
 	{
 		PermissionsManager.<>c__DisplayClass5_0 CS$<>8__locals1 = new PermissionsManager.<>c__DisplayClass5_0();
@@ -108,7 +108,7 @@ public class PermissionsManager
 		yield break;
 	}
 
-	// Token: 0x0600988C RID: 39052 RVA: 0x00398D94 File Offset: 0x00396F94
+	// Token: 0x060098C1 RID: 39105 RVA: 0x0039B074 File Offset: 0x00399274
 	public static string GetPermissionDenyReason(EUserPerms _perms, PermissionsManager.PermissionSources _sources = PermissionsManager.PermissionSources.All)
 	{
 		if (_sources.HasFlag(PermissionsManager.PermissionSources.DebugMask))
@@ -152,35 +152,35 @@ public class PermissionsManager
 		return null;
 	}
 
-	// Token: 0x0600988D RID: 39053 RVA: 0x00398F42 File Offset: 0x00397142
+	// Token: 0x060098C2 RID: 39106 RVA: 0x0039B222 File Offset: 0x00399422
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool IsAllowed(EUserPerms _checkPerms)
 	{
 		return PermissionsManager.GetPermissions(PermissionsManager.PermissionSources.All).HasFlag(_checkPerms);
 	}
 
-	// Token: 0x0600988E RID: 39054 RVA: 0x00398F5B File Offset: 0x0039715B
+	// Token: 0x060098C3 RID: 39107 RVA: 0x0039B23B File Offset: 0x0039943B
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool IsMultiplayerAllowed()
 	{
 		return PermissionsManager.GetPermissions(PermissionsManager.PermissionSources.All).HasMultiplayer();
 	}
 
-	// Token: 0x0600988F RID: 39055 RVA: 0x00398F69 File Offset: 0x00397169
+	// Token: 0x060098C4 RID: 39108 RVA: 0x0039B249 File Offset: 0x00399449
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool IsCommunicationAllowed()
 	{
 		return PermissionsManager.GetPermissions(PermissionsManager.PermissionSources.All).HasCommunication();
 	}
 
-	// Token: 0x06009890 RID: 39056 RVA: 0x00398F77 File Offset: 0x00397177
+	// Token: 0x060098C5 RID: 39109 RVA: 0x0039B257 File Offset: 0x00399457
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool IsCrossplayAllowed()
 	{
 		return PermissionsManager.GetPermissions(PermissionsManager.PermissionSources.All).HasCrossplay();
 	}
 
-	// Token: 0x06009891 RID: 39057 RVA: 0x00398F88 File Offset: 0x00397188
+	// Token: 0x060098C6 RID: 39110 RVA: 0x0039B268 File Offset: 0x00399468
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool CanHostMultiplayer()
 	{
@@ -188,32 +188,32 @@ public class PermissionsManager
 		return permissions.HasMultiplayer() && permissions.HasHostMultiplayer();
 	}
 
-	// Token: 0x04007256 RID: 29270
+	// Token: 0x04007278 RID: 29304
 	public static EUserPerms DebugPermissionsMask = EUserPerms.All;
 
-	// Token: 0x04007257 RID: 29271
+	// Token: 0x04007279 RID: 29305
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static TitleStorageOverridesManager.TSOverrides tsOverrides = default(TitleStorageOverridesManager.TSOverrides);
 
-	// Token: 0x04007258 RID: 29272
+	// Token: 0x0400727A RID: 29306
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool resolvingPermissions;
 
-	// Token: 0x020012D7 RID: 4823
+	// Token: 0x020012DC RID: 4828
 	[Flags]
 	public enum PermissionSources
 	{
-		// Token: 0x0400725A RID: 29274
+		// Token: 0x0400727C RID: 29308
 		Platform = 1,
-		// Token: 0x0400725B RID: 29275
+		// Token: 0x0400727D RID: 29309
 		GamePrefs = 2,
-		// Token: 0x0400725C RID: 29276
+		// Token: 0x0400727E RID: 29310
 		LaunchPrefs = 4,
-		// Token: 0x0400725D RID: 29277
+		// Token: 0x0400727F RID: 29311
 		DebugMask = 8,
-		// Token: 0x0400725E RID: 29278
+		// Token: 0x04007280 RID: 29312
 		TitleStorage = 16,
-		// Token: 0x0400725F RID: 29279
+		// Token: 0x04007281 RID: 29313
 		All = 31
 	}
 }

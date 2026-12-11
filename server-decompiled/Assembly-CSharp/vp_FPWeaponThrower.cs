@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001636 RID: 5686
+// Token: 0x0200163B RID: 5691
 public class vp_FPWeaponThrower : vp_WeaponThrower
 {
-	// Token: 0x170014E0 RID: 5344
-	// (get) Token: 0x0600B1B8 RID: 45496 RVA: 0x00425F9D File Offset: 0x0042419D
+	// Token: 0x170014E6 RID: 5350
+	// (get) Token: 0x0600B1F1 RID: 45553 RVA: 0x0042877D File Offset: 0x0042697D
 	public vp_FPWeapon FPWeapon
 	{
 		get
@@ -18,8 +18,8 @@ public class vp_FPWeaponThrower : vp_WeaponThrower
 		}
 	}
 
-	// Token: 0x170014E1 RID: 5345
-	// (get) Token: 0x0600B1B9 RID: 45497 RVA: 0x00425FD3 File Offset: 0x004241D3
+	// Token: 0x170014E7 RID: 5351
+	// (get) Token: 0x0600B1F2 RID: 45554 RVA: 0x004287B3 File Offset: 0x004269B3
 	public vp_FPWeaponShooter FPWeaponShooter
 	{
 		get
@@ -32,8 +32,8 @@ public class vp_FPWeaponThrower : vp_WeaponThrower
 		}
 	}
 
-	// Token: 0x170014E2 RID: 5346
-	// (get) Token: 0x0600B1BA RID: 45498 RVA: 0x0042600C File Offset: 0x0042420C
+	// Token: 0x170014E8 RID: 5352
+	// (get) Token: 0x0600B1F3 RID: 45555 RVA: 0x004287EC File Offset: 0x004269EC
 	public Transform FirePosition
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -49,7 +49,7 @@ public class vp_FPWeaponThrower : vp_WeaponThrower
 		}
 	}
 
-	// Token: 0x0600B1BB RID: 45499 RVA: 0x00426059 File Offset: 0x00424259
+	// Token: 0x0600B1F4 RID: 45556 RVA: 0x00428839 File Offset: 0x00426A39
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Start()
 	{
@@ -57,7 +57,7 @@ public class vp_FPWeaponThrower : vp_WeaponThrower
 		this.m_OriginalLookDownActive = this.FPWeapon.LookDownActive;
 	}
 
-	// Token: 0x0600B1BC RID: 45500 RVA: 0x00426074 File Offset: 0x00424274
+	// Token: 0x0600B1F5 RID: 45557 RVA: 0x00428854 File Offset: 0x00426A54
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void RewindAnimation()
 	{
@@ -91,7 +91,7 @@ public class vp_FPWeaponThrower : vp_WeaponThrower
 		this.FPWeapon.WeaponModel.GetComponent<Animation>().Stop();
 	}
 
-	// Token: 0x0600B1BD RID: 45501 RVA: 0x00426168 File Offset: 0x00424368
+	// Token: 0x0600B1F6 RID: 45558 RVA: 0x00428948 File Offset: 0x00426B48
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnStart_Attack()
 	{
@@ -146,14 +146,14 @@ public class vp_FPWeaponThrower : vp_WeaponThrower
 		}, this.m_Timer1);
 	}
 
-	// Token: 0x0600B1BE RID: 45502 RVA: 0x0042620F File Offset: 0x0042440F
+	// Token: 0x0600B1F7 RID: 45559 RVA: 0x004289EF File Offset: 0x00426BEF
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnStart_SetWeapon()
 	{
 		this.RewindAnimation();
 	}
 
-	// Token: 0x0600B1BF RID: 45503 RVA: 0x00426217 File Offset: 0x00424417
+	// Token: 0x0600B1F8 RID: 45560 RVA: 0x004289F7 File Offset: 0x00426BF7
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnStop_Attack()
 	{
@@ -161,45 +161,45 @@ public class vp_FPWeaponThrower : vp_WeaponThrower
 		this.FPWeapon.LookDownActive = this.m_OriginalLookDownActive;
 	}
 
-	// Token: 0x04008518 RID: 34072
+	// Token: 0x0400853C RID: 34108
 	public Vector3 FirePositionOffset = new Vector3(0.35f, 0f, 0f);
 
-	// Token: 0x04008519 RID: 34073
+	// Token: 0x0400853D RID: 34109
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public bool m_OriginalLookDownActive;
 
-	// Token: 0x0400851A RID: 34074
+	// Token: 0x0400853E RID: 34110
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_Timer.Handle m_Timer1 = new vp_Timer.Handle();
 
-	// Token: 0x0400851B RID: 34075
+	// Token: 0x0400853F RID: 34111
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_Timer.Handle m_Timer2 = new vp_Timer.Handle();
 
-	// Token: 0x0400851C RID: 34076
+	// Token: 0x04008540 RID: 34112
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_Timer.Handle m_Timer3 = new vp_Timer.Handle();
 
-	// Token: 0x0400851D RID: 34077
+	// Token: 0x04008541 RID: 34113
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_Timer.Handle m_Timer4 = new vp_Timer.Handle();
 
-	// Token: 0x0400851E RID: 34078
+	// Token: 0x04008542 RID: 34114
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_FPWeapon m_FPWeapon;
 
-	// Token: 0x0400851F RID: 34079
+	// Token: 0x04008543 RID: 34115
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_FPWeaponShooter m_FPWeaponShooter;
 
-	// Token: 0x04008520 RID: 34080
+	// Token: 0x04008544 RID: 34116
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Transform m_FirePosition;

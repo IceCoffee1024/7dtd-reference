@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x020002DA RID: 730
+// Token: 0x020002D9 RID: 729
 public class CraftingData
 {
-	// Token: 0x060014EE RID: 5358 RVA: 0x0007EBD2 File Offset: 0x0007CDD2
+	// Token: 0x060014F8 RID: 5368 RVA: 0x0007ECC6 File Offset: 0x0007CEC6
 	public CraftingData()
 	{
 		this.items = new ItemStack[0];
@@ -12,7 +12,7 @@ public class CraftingData
 		this.RecipeQueueItems = new RecipeQueueItem[0];
 	}
 
-	// Token: 0x060014EF RID: 5359 RVA: 0x0007EC08 File Offset: 0x0007CE08
+	// Token: 0x060014F9 RID: 5369 RVA: 0x0007ECFC File Offset: 0x0007CEFC
 	public void Write(PooledBinaryWriter _bw)
 	{
 		_bw.Write(2);
@@ -28,7 +28,7 @@ public class CraftingData
 		}
 	}
 
-	// Token: 0x060014F0 RID: 5360 RVA: 0x0007EC60 File Offset: 0x0007CE60
+	// Token: 0x060014FA RID: 5370 RVA: 0x0007ED54 File Offset: 0x0007CF54
 	public void Read(PooledBinaryReader _br)
 	{
 		_br.ReadUInt16();
@@ -41,7 +41,7 @@ public class CraftingData
 		}
 	}
 
-	// Token: 0x060014F1 RID: 5361 RVA: 0x0007ECB0 File Offset: 0x0007CEB0
+	// Token: 0x060014FB RID: 5371 RVA: 0x0007EDA4 File Offset: 0x0007CFA4
 	public void ReadLegacy(PooledBinaryReader _br)
 	{
 		int num = (int)_br.ReadByte();
@@ -53,57 +53,57 @@ public class CraftingData
 		}
 	}
 
-	// Token: 0x04000DE0 RID: 3552
+	// Token: 0x04000DE3 RID: 3555
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const ushort Version = 2;
 
-	// Token: 0x04000DE1 RID: 3553
+	// Token: 0x04000DE4 RID: 3556
 	public ItemStack[] items;
 
-	// Token: 0x04000DE2 RID: 3554
+	// Token: 0x04000DE5 RID: 3557
 	public ItemStack[] outputItems;
 
-	// Token: 0x04000DE3 RID: 3555
+	// Token: 0x04000DE6 RID: 3558
 	public bool isCrafting;
 
-	// Token: 0x04000DE4 RID: 3556
+	// Token: 0x04000DE7 RID: 3559
 	public ulong lastWorldTick;
 
-	// Token: 0x04000DE5 RID: 3557
+	// Token: 0x04000DE8 RID: 3560
 	public int totalLeftToCraft;
 
-	// Token: 0x04000DE6 RID: 3558
+	// Token: 0x04000DE9 RID: 3561
 	public float currentRecipeTimer;
 
-	// Token: 0x04000DE7 RID: 3559
+	// Token: 0x04000DEA RID: 3562
 	public Recipe currentRecipeToCraft;
 
-	// Token: 0x04000DE8 RID: 3560
+	// Token: 0x04000DEB RID: 3563
 	public Recipe lastRecipeToCraft;
 
-	// Token: 0x04000DE9 RID: 3561
+	// Token: 0x04000DEC RID: 3564
 	public ItemValue repairedItem;
 
-	// Token: 0x04000DEA RID: 3562
+	// Token: 0x04000DED RID: 3565
 	public CraftingData.BreakdownType breakDownType;
 
-	// Token: 0x04000DEB RID: 3563
+	// Token: 0x04000DEE RID: 3566
 	public bool isItemPlacedByUser;
 
-	// Token: 0x04000DEC RID: 3564
+	// Token: 0x04000DEF RID: 3567
 	public ulong savedWorldTick;
 
-	// Token: 0x04000DED RID: 3565
+	// Token: 0x04000DF0 RID: 3568
 	public RecipeQueueItem[] RecipeQueueItems;
 
-	// Token: 0x020002DB RID: 731
+	// Token: 0x020002DA RID: 730
 	public enum BreakdownType
 	{
-		// Token: 0x04000DEF RID: 3567
+		// Token: 0x04000DF2 RID: 3570
 		None,
-		// Token: 0x04000DF0 RID: 3568
+		// Token: 0x04000DF3 RID: 3571
 		Part,
-		// Token: 0x04000DF1 RID: 3569
+		// Token: 0x04000DF4 RID: 3572
 		Recipe
 	}
 }

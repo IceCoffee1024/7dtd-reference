@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000459 RID: 1113
+// Token: 0x02000458 RID: 1112
 [Preserve]
 public class EAISetNearestCorpseAsTarget : EAITarget
 {
-	// Token: 0x060021C7 RID: 8647 RVA: 0x000CC920 File Offset: 0x000CAB20
+	// Token: 0x060021D1 RID: 8657 RVA: 0x000CC9FC File Offset: 0x000CABFC
 	public override void Init(EntityAlive _theEntity)
 	{
 		base.Init(_theEntity, 50f, true);
@@ -16,7 +16,7 @@ public class EAISetNearestCorpseAsTarget : EAITarget
 		this.sorter = new EAISetNearestEntityAsTargetSorter(_theEntity);
 	}
 
-	// Token: 0x060021C8 RID: 8648 RVA: 0x000CC954 File Offset: 0x000CAB54
+	// Token: 0x060021D2 RID: 8658 RVA: 0x000CCA30 File Offset: 0x000CAC30
 	public override void SetData(Dictionary<string, string> data)
 	{
 		base.SetData(data);
@@ -28,7 +28,7 @@ public class EAISetNearestCorpseAsTarget : EAITarget
 		base.GetData(data, "maxDistance2d", ref this.maxXZDistance);
 	}
 
-	// Token: 0x060021C9 RID: 8649 RVA: 0x000CC998 File Offset: 0x000CAB98
+	// Token: 0x060021D3 RID: 8659 RVA: 0x000CCA74 File Offset: 0x000CAC74
 	public override bool CanExecute()
 	{
 		if (this.theEntity.HasInvestigatePosition)
@@ -66,39 +66,39 @@ public class EAISetNearestCorpseAsTarget : EAITarget
 		return this.targetEntity != null;
 	}
 
-	// Token: 0x060021CA RID: 8650 RVA: 0x000CCAD5 File Offset: 0x000CACD5
+	// Token: 0x060021D4 RID: 8660 RVA: 0x000CCBB1 File Offset: 0x000CADB1
 	public override void Start()
 	{
 		base.Start();
 		this.theEntity.SetAttackTarget(this.targetEntity, 600);
 	}
 
-	// Token: 0x060021CB RID: 8651 RVA: 0x000CCAF3 File Offset: 0x000CACF3
+	// Token: 0x060021D5 RID: 8661 RVA: 0x000CCBCF File Offset: 0x000CADCF
 	public override bool Continue()
 	{
 		return this.targetEntity && this.targetEntity.IsDead() && !(this.targetEntity != this.theEntity.GetAttackTarget());
 	}
 
-	// Token: 0x04001761 RID: 5985
+	// Token: 0x04001764 RID: 5988
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityAlive targetEntity;
 
-	// Token: 0x04001762 RID: 5986
+	// Token: 0x04001765 RID: 5989
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityFlags targetFlags;
 
-	// Token: 0x04001763 RID: 5987
+	// Token: 0x04001766 RID: 5990
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int rndTimeout;
 
-	// Token: 0x04001764 RID: 5988
+	// Token: 0x04001767 RID: 5991
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EAISetNearestEntityAsTargetSorter sorter;
 
-	// Token: 0x04001765 RID: 5989
+	// Token: 0x04001768 RID: 5992
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<Entity> entityList = new List<Entity>();
 
-	// Token: 0x04001766 RID: 5990
+	// Token: 0x04001769 RID: 5993
 	public static bool ZombiesEatAnimalCorpses = true;
 }

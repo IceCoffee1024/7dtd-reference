@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02001028 RID: 4136
+// Token: 0x0200102A RID: 4138
 [Preserve]
 public class XUiC_RecipeCraftCount : XUiC_Counter
 {
-	// Token: 0x060081EF RID: 33263 RVA: 0x0031778C File Offset: 0x0031598C
+	// Token: 0x06008215 RID: 33301 RVA: 0x00319010 File Offset: 0x00317210
 	public override void Init()
 	{
 		base.Init();
@@ -18,7 +18,7 @@ public class XUiC_RecipeCraftCount : XUiC_Counter
 		}
 	}
 
-	// Token: 0x060081F0 RID: 33264 RVA: 0x003177CC File Offset: 0x003159CC
+	// Token: 0x06008216 RID: 33302 RVA: 0x00319050 File Offset: 0x00317250
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleRecipeChanged(Recipe _recipe, XUiC_RecipeEntry recipeEntry)
 	{
@@ -30,7 +30,7 @@ public class XUiC_RecipeCraftCount : XUiC_Counter
 		}
 	}
 
-	// Token: 0x060081F1 RID: 33265 RVA: 0x003177EB File Offset: 0x003159EB
+	// Token: 0x06008217 RID: 33303 RVA: 0x0031906F File Offset: 0x0031726F
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void HandleMaxCountOnPress(XUiController _sender, int _mouseButton)
 	{
@@ -38,7 +38,7 @@ public class XUiC_RecipeCraftCount : XUiC_Counter
 		base.HandleCountChangedEvent();
 	}
 
-	// Token: 0x060081F2 RID: 33266 RVA: 0x003177FF File Offset: 0x003159FF
+	// Token: 0x06008218 RID: 33304 RVA: 0x00319083 File Offset: 0x00317283
 	public void CalculateMaxCount()
 	{
 		this.MaxCount = this.calcMaxCraftable();
@@ -49,7 +49,7 @@ public class XUiC_RecipeCraftCount : XUiC_Counter
 		base.RefreshBindings();
 	}
 
-	// Token: 0x060081F3 RID: 33267 RVA: 0x00317830 File Offset: 0x00315A30
+	// Token: 0x06008219 RID: 33305 RVA: 0x003190B4 File Offset: 0x003172B4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int calcMaxCraftable()
 	{
@@ -130,7 +130,7 @@ public class XUiC_RecipeCraftCount : XUiC_Counter
 		return Mathf.Clamp(num, 1, 10000);
 	}
 
-	// Token: 0x060081F4 RID: 33268 RVA: 0x00317A94 File Offset: 0x00315C94
+	// Token: 0x0600821A RID: 33306 RVA: 0x00319318 File Offset: 0x00317518
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -140,7 +140,7 @@ public class XUiC_RecipeCraftCount : XUiC_Counter
 		}
 	}
 
-	// Token: 0x060081F5 RID: 33269 RVA: 0x00317AAC File Offset: 0x00315CAC
+	// Token: 0x0600821B RID: 33307 RVA: 0x00319330 File Offset: 0x00317530
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -153,7 +153,7 @@ public class XUiC_RecipeCraftCount : XUiC_Counter
 		((XUiV_Label)this.counter.ViewComponent).Text = (this.textInput.Text = base.Count.ToString());
 	}
 
-	// Token: 0x060081F6 RID: 33270 RVA: 0x00317B3B File Offset: 0x00315D3B
+	// Token: 0x0600821C RID: 33308 RVA: 0x003193BF File Offset: 0x003175BF
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -161,28 +161,28 @@ public class XUiC_RecipeCraftCount : XUiC_Counter
 		this.xui.PlayerInventory.OnToolbeltItemsChanged -= this.PlayerInventory_OnToolbeltItemsChanged;
 	}
 
-	// Token: 0x060081F7 RID: 33271 RVA: 0x00317B7B File Offset: 0x00315D7B
+	// Token: 0x0600821D RID: 33309 RVA: 0x003193FF File Offset: 0x003175FF
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PlayerInventory_OnToolbeltItemsChanged()
 	{
 		this.CalculateMaxCount();
 	}
 
-	// Token: 0x060081F8 RID: 33272 RVA: 0x00317B7B File Offset: 0x00315D7B
+	// Token: 0x0600821E RID: 33310 RVA: 0x003193FF File Offset: 0x003175FF
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PlayerInventory_OnBackpackItemsChanged()
 	{
 		this.CalculateMaxCount();
 	}
 
-	// Token: 0x060081F9 RID: 33273 RVA: 0x00317B83 File Offset: 0x00315D83
+	// Token: 0x0600821F RID: 33311 RVA: 0x00319407 File Offset: 0x00317607
 	public void RefreshCounts()
 	{
 		this.CalculateMaxCount();
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060081FA RID: 33274 RVA: 0x00317B94 File Offset: 0x00315D94
+	// Token: 0x06008220 RID: 33312 RVA: 0x00319418 File Offset: 0x00317618
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -199,11 +199,11 @@ public class XUiC_RecipeCraftCount : XUiC_Counter
 		return true;
 	}
 
-	// Token: 0x04006070 RID: 24688
+	// Token: 0x04006085 RID: 24709
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int maxAllowed = 10000;
 
-	// Token: 0x04006071 RID: 24689
+	// Token: 0x04006086 RID: 24710
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Recipe recipe;
 }

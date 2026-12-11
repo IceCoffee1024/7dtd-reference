@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02001187 RID: 4487
+// Token: 0x0200118A RID: 4490
 public class XUiV_ScrollView : XUiV_Panel
 {
-	// Token: 0x17001120 RID: 4384
-	// (get) Token: 0x06008EA8 RID: 36520 RVA: 0x0035E9E9 File Offset: 0x0035CBE9
-	// (set) Token: 0x06008EA9 RID: 36521 RVA: 0x0035E9F1 File Offset: 0x0035CBF1
+	// Token: 0x17001123 RID: 4387
+	// (get) Token: 0x06008ED1 RID: 36561 RVA: 0x003604C1 File Offset: 0x0035E6C1
+	// (set) Token: 0x06008ED2 RID: 36562 RVA: 0x003604C9 File Offset: 0x0035E6C9
 	[XuiXmlAttribute("movement", false)]
 	public UIScrollView.Movement Movement
 	{
@@ -26,9 +26,9 @@ public class XUiV_ScrollView : XUiV_Panel
 		}
 	}
 
-	// Token: 0x17001121 RID: 4385
-	// (get) Token: 0x06008EAA RID: 36522 RVA: 0x0035EA0A File Offset: 0x0035CC0A
-	// (set) Token: 0x06008EAB RID: 36523 RVA: 0x0035EA12 File Offset: 0x0035CC12
+	// Token: 0x17001124 RID: 4388
+	// (get) Token: 0x06008ED3 RID: 36563 RVA: 0x003604E2 File Offset: 0x0035E6E2
+	// (set) Token: 0x06008ED4 RID: 36564 RVA: 0x003604EA File Offset: 0x0035E6EA
 	[XuiXmlAttribute("drageffect", false)]
 	public UIScrollView.DragEffect DragEffect
 	{
@@ -47,9 +47,9 @@ public class XUiV_ScrollView : XUiV_Panel
 		}
 	}
 
-	// Token: 0x17001122 RID: 4386
-	// (get) Token: 0x06008EAC RID: 36524 RVA: 0x0035EA2B File Offset: 0x0035CC2B
-	// (set) Token: 0x06008EAD RID: 36525 RVA: 0x0035EA33 File Offset: 0x0035CC33
+	// Token: 0x17001125 RID: 4389
+	// (get) Token: 0x06008ED5 RID: 36565 RVA: 0x00360503 File Offset: 0x0035E703
+	// (set) Token: 0x06008ED6 RID: 36566 RVA: 0x0036050B File Offset: 0x0035E70B
 	[XuiXmlAttribute("showcondition", false)]
 	public UIScrollView.ShowCondition ShowCondition
 	{
@@ -68,9 +68,9 @@ public class XUiV_ScrollView : XUiV_Panel
 		}
 	}
 
-	// Token: 0x17001123 RID: 4387
-	// (get) Token: 0x06008EAE RID: 36526 RVA: 0x0035EA4C File Offset: 0x0035CC4C
-	// (set) Token: 0x06008EAF RID: 36527 RVA: 0x0035EA54 File Offset: 0x0035CC54
+	// Token: 0x17001126 RID: 4390
+	// (get) Token: 0x06008ED7 RID: 36567 RVA: 0x00360524 File Offset: 0x0035E724
+	// (set) Token: 0x06008ED8 RID: 36568 RVA: 0x0036052C File Offset: 0x0035E72C
 	[XuiXmlAttribute("scrollfactor", false)]
 	public float ScrollFactor
 	{
@@ -89,9 +89,9 @@ public class XUiV_ScrollView : XUiV_Panel
 		}
 	}
 
-	// Token: 0x17001124 RID: 4388
-	// (get) Token: 0x06008EB0 RID: 36528 RVA: 0x0035EA72 File Offset: 0x0035CC72
-	// (set) Token: 0x06008EB1 RID: 36529 RVA: 0x0035EA7A File Offset: 0x0035CC7A
+	// Token: 0x17001127 RID: 4391
+	// (get) Token: 0x06008ED9 RID: 36569 RVA: 0x0036054A File Offset: 0x0035E74A
+	// (set) Token: 0x06008EDA RID: 36570 RVA: 0x00360552 File Offset: 0x0035E752
 	[XuiXmlAttribute("scrollwithoutfocus", false)]
 	public bool ScrollWithoutFocus
 	{
@@ -110,21 +110,21 @@ public class XUiV_ScrollView : XUiV_Panel
 		}
 	}
 
-	// Token: 0x17001125 RID: 4389
-	// (get) Token: 0x06008EB2 RID: 36530 RVA: 0x0035EA93 File Offset: 0x0035CC93
-	// (set) Token: 0x06008EB3 RID: 36531 RVA: 0x0035EA9B File Offset: 0x0035CC9B
+	// Token: 0x17001128 RID: 4392
+	// (get) Token: 0x06008EDB RID: 36571 RVA: 0x0036056B File Offset: 0x0035E76B
+	// (set) Token: 0x06008EDC RID: 36572 RVA: 0x00360573 File Offset: 0x0035E773
 	[XuiXmlAttribute("resetpositiononopen", false)]
 	public bool ResetPositionOnOpen { get; set; } = true;
 
-	// Token: 0x17001126 RID: 4390
-	// (get) Token: 0x06008EB4 RID: 36532 RVA: 0x0035EAA4 File Offset: 0x0035CCA4
-	// (set) Token: 0x06008EB5 RID: 36533 RVA: 0x0035EAAC File Offset: 0x0035CCAC
+	// Token: 0x17001129 RID: 4393
+	// (get) Token: 0x06008EDD RID: 36573 RVA: 0x0036057C File Offset: 0x0035E77C
+	// (set) Token: 0x06008EDE RID: 36574 RVA: 0x00360584 File Offset: 0x0035E784
 	[XuiXmlAttribute("updatepositiononopen", false)]
 	public bool UpdatePositionOnOpen { get; set; } = true;
 
-	// Token: 0x17001127 RID: 4391
-	// (get) Token: 0x06008EB6 RID: 36534 RVA: 0x0035EAB5 File Offset: 0x0035CCB5
-	// (set) Token: 0x06008EB7 RID: 36535 RVA: 0x0035EABD File Offset: 0x0035CCBD
+	// Token: 0x1700112A RID: 4394
+	// (get) Token: 0x06008EDF RID: 36575 RVA: 0x0036058D File Offset: 0x0035E78D
+	// (set) Token: 0x06008EE0 RID: 36576 RVA: 0x00360595 File Offset: 0x0035E795
 	[XuiXmlAttribute("maxboundsdepth", false)]
 	public int MaxBoundsDepth
 	{
@@ -143,13 +143,13 @@ public class XUiV_ScrollView : XUiV_Panel
 		}
 	}
 
-	// Token: 0x06008EB8 RID: 36536 RVA: 0x0035EAD6 File Offset: 0x0035CCD6
+	// Token: 0x06008EE1 RID: 36577 RVA: 0x003605AE File Offset: 0x0035E7AE
 	public XUiV_ScrollView(XUi _xui, string _id)
 		: base(_xui, _id)
 	{
 	}
 
-	// Token: 0x06008EB9 RID: 36537 RVA: 0x0035EB0E File Offset: 0x0035CD0E
+	// Token: 0x06008EE2 RID: 36578 RVA: 0x003605E6 File Offset: 0x0035E7E6
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void createComponents(GameObject _go)
 	{
@@ -157,7 +157,7 @@ public class XUiV_ScrollView : XUiV_Panel
 		_go.AddComponent<UIScrollView>();
 	}
 
-	// Token: 0x06008EBA RID: 36538 RVA: 0x0035EB1E File Offset: 0x0035CD1E
+	// Token: 0x06008EE3 RID: 36579 RVA: 0x003605F6 File Offset: 0x0035E7F6
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void captureComponents()
 	{
@@ -165,7 +165,7 @@ public class XUiV_ScrollView : XUiV_Panel
 		this.scrollView = this.uiTransform.gameObject.GetComponent<UIScrollView>();
 	}
 
-	// Token: 0x06008EBB RID: 36539 RVA: 0x0035EB3C File Offset: 0x0035CD3C
+	// Token: 0x06008EE4 RID: 36580 RVA: 0x00360614 File Offset: 0x0035E814
 	public override void InitView()
 	{
 		base.InitView();
@@ -174,14 +174,14 @@ public class XUiV_ScrollView : XUiV_Panel
 		base.SetDirty();
 	}
 
-	// Token: 0x06008EBC RID: 36540 RVA: 0x0035EB88 File Offset: 0x0035CD88
+	// Token: 0x06008EE5 RID: 36581 RVA: 0x00360660 File Offset: 0x0035E860
 	public override void Cleanup()
 	{
 		base.Cleanup();
 		this.xui.OnBuilt -= this.OnXuiLoadDone;
 	}
 
-	// Token: 0x06008EBD RID: 36541 RVA: 0x0035EBA8 File Offset: 0x0035CDA8
+	// Token: 0x06008EE6 RID: 36582 RVA: 0x00360680 File Offset: 0x0035E880
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnXuiLoadDone()
 	{
@@ -196,7 +196,7 @@ public class XUiV_ScrollView : XUiV_Panel
 		xuiV_ScrollBar.Connect(new XUiEvent_OnScrollEventHandler(this.OnScrolled), new EventDelegate.Callback(this.scrollbarChanged));
 	}
 
-	// Token: 0x06008EBE RID: 36542 RVA: 0x0035EC1C File Offset: 0x0035CE1C
+	// Token: 0x06008EE7 RID: 36583 RVA: 0x003606F4 File Offset: 0x0035E8F4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void applyScrollEventToChildren(XUiController _controller)
 	{
@@ -208,14 +208,14 @@ public class XUiV_ScrollView : XUiV_Panel
 		}
 	}
 
-	// Token: 0x06008EBF RID: 36543 RVA: 0x0035EC90 File Offset: 0x0035CE90
+	// Token: 0x06008EE8 RID: 36584 RVA: 0x00360768 File Offset: 0x0035E968
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void scrollbarChanged()
 	{
 		this.updateScrollbarsNextUpdate = true;
 	}
 
-	// Token: 0x06008EC0 RID: 36544 RVA: 0x0035EC9C File Offset: 0x0035CE9C
+	// Token: 0x06008EE9 RID: 36585 RVA: 0x00360774 File Offset: 0x0035E974
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -244,7 +244,7 @@ public class XUiV_ScrollView : XUiV_Panel
 		}
 	}
 
-	// Token: 0x06008EC1 RID: 36545 RVA: 0x0035ED38 File Offset: 0x0035CF38
+	// Token: 0x06008EEA RID: 36586 RVA: 0x00360810 File Offset: 0x0035EA10
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void controllerScroll(float _dt)
 	{
@@ -285,7 +285,7 @@ public class XUiV_ScrollView : XUiV_Panel
 		}
 	}
 
-	// Token: 0x06008EC2 RID: 36546 RVA: 0x0035EE3C File Offset: 0x0035D03C
+	// Token: 0x06008EEB RID: 36587 RVA: 0x00360914 File Offset: 0x0035EB14
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void updateData()
 	{
@@ -322,8 +322,8 @@ public class XUiV_ScrollView : XUiV_Panel
 		base.updateData();
 	}
 
-	// Token: 0x17001128 RID: 4392
-	// (get) Token: 0x06008EC3 RID: 36547 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x1700112B RID: 4395
+	// (get) Token: 0x06008EEC RID: 36588 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool updateClippingOffset
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -333,14 +333,14 @@ public class XUiV_ScrollView : XUiV_Panel
 		}
 	}
 
-	// Token: 0x06008EC4 RID: 36548 RVA: 0x0035EF4A File Offset: 0x0035D14A
+	// Token: 0x06008EED RID: 36589 RVA: 0x00360A22 File Offset: 0x0035EC22
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.openFrame = Time.frameCount;
 	}
 
-	// Token: 0x06008EC5 RID: 36549 RVA: 0x0035EF5D File Offset: 0x0035D15D
+	// Token: 0x06008EEE RID: 36590 RVA: 0x00360A35 File Offset: 0x0035EC35
 	public override void OnVisibilityChanged(bool _visibleInScene)
 	{
 		base.OnVisibilityChanged(_visibleInScene);
@@ -350,7 +350,7 @@ public class XUiV_ScrollView : XUiV_Panel
 		}
 	}
 
-	// Token: 0x06008EC6 RID: 36550 RVA: 0x0035EF74 File Offset: 0x0035D174
+	// Token: 0x06008EEF RID: 36591 RVA: 0x00360A4C File Offset: 0x0035EC4C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnScrolled(XUiController _sender, float _delta)
 	{
@@ -361,27 +361,27 @@ public class XUiV_ScrollView : XUiV_Panel
 		this.scrollView.Scroll(_delta);
 	}
 
-	// Token: 0x06008EC7 RID: 36551 RVA: 0x0035EF8A File Offset: 0x0035D18A
+	// Token: 0x06008EF0 RID: 36592 RVA: 0x00360A62 File Offset: 0x0035EC62
 	public void ResetPosition()
 	{
 		this.scrollView.ResetPosition();
 		this.UpdateScrollbarsRequired();
 	}
 
-	// Token: 0x06008EC8 RID: 36552 RVA: 0x0035EF9E File Offset: 0x0035D19E
+	// Token: 0x06008EF1 RID: 36593 RVA: 0x00360A76 File Offset: 0x0035EC76
 	public void UpdatePosition()
 	{
 		this.scrollView.UpdatePosition();
 		this.UpdateScrollbarsRequired();
 	}
 
-	// Token: 0x06008EC9 RID: 36553 RVA: 0x0035EFB4 File Offset: 0x0035D1B4
+	// Token: 0x06008EF2 RID: 36594 RVA: 0x00360A8C File Offset: 0x0035EC8C
 	public bool UpdateScrollbarsRequired()
 	{
 		return this.scrollBar.BarRequired = ((this.Movement == UIScrollView.Movement.Vertical) ? this.scrollView.shouldMoveVertically : this.scrollView.shouldMoveHorizontally);
 	}
 
-	// Token: 0x06008ECA RID: 36554 RVA: 0x0035EFF0 File Offset: 0x0035D1F0
+	// Token: 0x06008EF3 RID: 36595 RVA: 0x00360AC8 File Offset: 0x0035ECC8
 	public void MakeVisible(XUiView _viewComponent)
 	{
 		if (_viewComponent == null)
@@ -392,7 +392,7 @@ public class XUiV_ScrollView : XUiV_Panel
 		this.MakeVisible(worldCorners);
 	}
 
-	// Token: 0x06008ECB RID: 36555 RVA: 0x0035F010 File Offset: 0x0035D210
+	// Token: 0x06008EF4 RID: 36596 RVA: 0x00360AE8 File Offset: 0x0035ECE8
 	public void MakeVisible(IList<Vector3> _worldCorners)
 	{
 		if (_worldCorners == null || _worldCorners.Count < 4)
@@ -439,7 +439,7 @@ public class XUiV_ScrollView : XUiV_Panel
 		this.scrollView.UpdateScrollbars();
 	}
 
-	// Token: 0x06008ECC RID: 36556 RVA: 0x0035F1E0 File Offset: 0x0035D3E0
+	// Token: 0x06008EF5 RID: 36597 RVA: 0x00360CB8 File Offset: 0x0035EEB8
 	public void CenterOn(XUiView _target)
 	{
 		if (_target == null)
@@ -469,43 +469,43 @@ public class XUiV_ScrollView : XUiV_Panel
 		this.scrollView.UpdateScrollbars();
 	}
 
-	// Token: 0x040068D0 RID: 26832
+	// Token: 0x040068E6 RID: 26854
 	[PublicizedFrom(EAccessModifier.Private)]
 	public UIScrollView scrollView;
 
-	// Token: 0x040068D1 RID: 26833
+	// Token: 0x040068E7 RID: 26855
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_ScrollBar scrollBar;
 
-	// Token: 0x040068D2 RID: 26834
+	// Token: 0x040068E8 RID: 26856
 	[PublicizedFrom(EAccessModifier.Private)]
 	public UIScrollView.Movement movement = UIScrollView.Movement.Vertical;
 
-	// Token: 0x040068D3 RID: 26835
+	// Token: 0x040068E9 RID: 26857
 	[PublicizedFrom(EAccessModifier.Private)]
 	public UIScrollView.DragEffect dragEffect;
 
-	// Token: 0x040068D4 RID: 26836
+	// Token: 0x040068EA RID: 26858
 	[PublicizedFrom(EAccessModifier.Private)]
 	public UIScrollView.ShowCondition showCondition = UIScrollView.ShowCondition.OnlyIfNeeded;
 
-	// Token: 0x040068D5 RID: 26837
+	// Token: 0x040068EB RID: 26859
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float scrollFactor = 2f;
 
-	// Token: 0x040068D6 RID: 26838
+	// Token: 0x040068EC RID: 26860
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool scrollWithoutFocus;
 
-	// Token: 0x040068D9 RID: 26841
+	// Token: 0x040068EF RID: 26863
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int maxBoundsDepth = -1;
 
-	// Token: 0x040068DA RID: 26842
+	// Token: 0x040068F0 RID: 26864
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int openFrame;
 
-	// Token: 0x040068DB RID: 26843
+	// Token: 0x040068F1 RID: 26865
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool updateScrollbarsNextUpdate;
 }

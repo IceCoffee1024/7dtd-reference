@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020012F8 RID: 4856
+// Token: 0x020012FD RID: 4861
 public class RenderItem : MonoBehaviour
 {
 }

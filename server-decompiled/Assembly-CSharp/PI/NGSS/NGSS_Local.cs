@@ -4,18 +4,18 @@ using UnityEngine.Rendering;
 
 namespace PI.NGSS
 {
-	// Token: 0x02001B8D RID: 7053
+	// Token: 0x02001B9F RID: 7071
 	[ExecuteInEditMode]
 	public class NGSS_Local : MonoBehaviour
 	{
-		// Token: 0x0600D34C RID: 54092 RVA: 0x004CB1B3 File Offset: 0x004C93B3
+		// Token: 0x0600D3BC RID: 54204 RVA: 0x004CE5A3 File Offset: 0x004CC7A3
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnDisable()
 		{
 			this.isInitialized = false;
 		}
 
-		// Token: 0x0600D34D RID: 54093 RVA: 0x004CB1BC File Offset: 0x004C93BC
+		// Token: 0x0600D3BD RID: 54205 RVA: 0x004CE5AC File Offset: 0x004CC7AC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnEnable()
 		{
@@ -28,7 +28,7 @@ namespace PI.NGSS
 			this.Init();
 		}
 
-		// Token: 0x0600D34E RID: 54094 RVA: 0x004CB1E0 File Offset: 0x004C93E0
+		// Token: 0x0600D3BE RID: 54206 RVA: 0x004CE5D0 File Offset: 0x004CC7D0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Init()
 		{
@@ -47,14 +47,14 @@ namespace PI.NGSS
 			this.isInitialized = true;
 		}
 
-		// Token: 0x0600D34F RID: 54095 RVA: 0x004C994E File Offset: 0x004C7B4E
+		// Token: 0x0600D3BF RID: 54207 RVA: 0x004CCD3E File Offset: 0x004CAF3E
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool IsNotSupported()
 		{
 			return SystemInfo.graphicsDeviceType == GraphicsDeviceType.OpenGLES2;
 		}
 
-		// Token: 0x0600D350 RID: 54096 RVA: 0x004CB251 File Offset: 0x004C9451
+		// Token: 0x0600D3C0 RID: 54208 RVA: 0x004CE641 File Offset: 0x004CC841
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Update()
 		{
@@ -65,7 +65,7 @@ namespace PI.NGSS
 			this.SetProperties();
 		}
 
-		// Token: 0x0600D351 RID: 54097 RVA: 0x004CB26C File Offset: 0x004C946C
+		// Token: 0x0600D3C1 RID: 54209 RVA: 0x004CE65C File Offset: 0x004CC85C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void SetProperties()
 		{
@@ -81,67 +81,67 @@ namespace PI.NGSS
 			Shader.SetGlobalFloat("NGSS_LOCAL_NORMAL_BIAS", this.NGSS_NORMAL_BIAS * 0.1f);
 		}
 
-		// Token: 0x0400A11A RID: 41242
+		// Token: 0x0400A185 RID: 41349
 		[Header("GLOBAL SETTINGS FOR LOCAL LIGHTS")]
 		[Tooltip("Check this option if you don't need to update shadows variables at runtime, only once when scene loads.")]
 		public bool NGSS_NO_UPDATE_ON_PLAY;
 
-		// Token: 0x0400A11B RID: 41243
+		// Token: 0x0400A186 RID: 41350
 		[Tooltip("Check this option if you want to force hard shadows even when NGSS is installed. Useful to force a fallback to cheap shadows manually.")]
 		public bool NGSS_FORCE_HARD_SHADOWS;
 
-		// Token: 0x0400A11C RID: 41244
+		// Token: 0x0400A187 RID: 41351
 		[Tooltip("Check this option if you want to be warn about having multiple instances of NGSS_Local in your scene, which was deprecated in v2.1")]
 		public bool NGSS_MULTIPLE_INSTANCES_WARNING = true;
 
-		// Token: 0x0400A11D RID: 41245
+		// Token: 0x0400A188 RID: 41352
 		[Space]
 		[Tooltip("Used to test blocker search and early bail out algorithms. Keep it as low as possible, might lead to noise artifacts if too low.\nRecommended values: Mobile = 8, Consoles & VR = 16, Desktop = 24")]
 		[Range(4f, 32f)]
 		public int NGSS_SAMPLING_TEST = 16;
 
-		// Token: 0x0400A11E RID: 41246
+		// Token: 0x0400A189 RID: 41353
 		[Tooltip("Number of samplers per pixel used for PCF and PCSS shadows algorithms.\nRecommended values: Mobile = 12, Consoles & VR = 24, Desktop Med = 32, Desktop High = 48, Desktop Ultra = 64")]
 		[Range(4f, 64f)]
 		public int NGSS_SAMPLING_FILTER = 32;
 
-		// Token: 0x0400A11F RID: 41247
+		// Token: 0x0400A18A RID: 41354
 		[Tooltip("New optimization that reduces sampling over distance. Interpolates current sampling set (TEST and FILTER) down to 4spp when reaching this distance.")]
 		[Range(0f, 500f)]
 		public float NGSS_SAMPLING_DISTANCE = 75f;
 
-		// Token: 0x0400A120 RID: 41248
+		// Token: 0x0400A18B RID: 41355
 		[Tooltip("Normal Offset Bias algorith. Scale position along vertex normals inwards using this value. A value of 0.01 provides good results. Requires the install of NGSS Shadows Bias library.")]
 		[Range(0f, 1f)]
 		public float NGSS_NORMAL_BIAS = 0.1f;
 
-		// Token: 0x0400A121 RID: 41249
+		// Token: 0x0400A18C RID: 41356
 		[Space]
 		[Tooltip("If zero = 100% noise.\nIf one = 100% dithering.\nUseful when fighting banding.")]
 		[Range(0f, 1f)]
 		public int NGSS_NOISE_TO_DITHERING_SCALE;
 
-		// Token: 0x0400A122 RID: 41250
+		// Token: 0x0400A18D RID: 41357
 		[Tooltip("If you set the noise scale value to something less than 1 you need to input a noise texture.\nRecommended noise textures are blue noise signals.")]
 		public Texture2D NGSS_NOISE_TEXTURE;
 
-		// Token: 0x0400A123 RID: 41251
+		// Token: 0x0400A18E RID: 41358
 		[Space]
 		[Tooltip("Number of samplers per pixel used for PCF and PCSS shadows algorithms.\nRecommended values: Mobile = 12, Consoles & VR = 24, Desktop Med = 32, Desktop High = 48, Desktop Ultra = 64")]
 		[Range(0f, 1f)]
 		public float NGSS_SHADOWS_OPACITY = 1f;
 
-		// Token: 0x0400A124 RID: 41252
+		// Token: 0x0400A18F RID: 41359
 		[Tooltip("How soft shadows are when close to caster. Low values means sharper shadows.")]
 		[Range(0f, 2f)]
 		public float NGSS_PCSS_SOFTNESS_NEAR;
 
-		// Token: 0x0400A125 RID: 41253
+		// Token: 0x0400A190 RID: 41360
 		[Tooltip("How soft shadows are when far from caster. Low values means sharper shadows.")]
 		[Range(0f, 2f)]
 		public float NGSS_PCSS_SOFTNESS_FAR = 1f;
 
-		// Token: 0x0400A126 RID: 41254
+		// Token: 0x0400A191 RID: 41361
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public bool isInitialized;

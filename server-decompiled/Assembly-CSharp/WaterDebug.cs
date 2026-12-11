@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Diagnostics;
 
-// Token: 0x02000CF5 RID: 3317
+// Token: 0x02000CF6 RID: 3318
 public static class WaterDebug
 {
-	// Token: 0x17000AA5 RID: 2725
-	// (get) Token: 0x060064FD RID: 25853 RVA: 0x0027BD97 File Offset: 0x00279F97
-	// (set) Token: 0x060064FE RID: 25854 RVA: 0x0027BD9E File Offset: 0x00279F9E
+	// Token: 0x17000AA6 RID: 2726
+	// (get) Token: 0x0600651E RID: 25886 RVA: 0x0027D10F File Offset: 0x0027B30F
+	// (set) Token: 0x0600651F RID: 25887 RVA: 0x0027D116 File Offset: 0x0027B316
 	public static WaterDebugManager Manager
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -15,8 +15,8 @@ public static class WaterDebug
 		set;
 	}
 
-	// Token: 0x17000AA6 RID: 2726
-	// (get) Token: 0x060064FF RID: 25855 RVA: 0x0027BDA6 File Offset: 0x00279FA6
+	// Token: 0x17000AA7 RID: 2727
+	// (get) Token: 0x06006520 RID: 25888 RVA: 0x0027D11E File Offset: 0x0027B31E
 	public static bool IsAvailable
 	{
 		get
@@ -25,9 +25,9 @@ public static class WaterDebug
 		}
 	}
 
-	// Token: 0x17000AA7 RID: 2727
-	// (get) Token: 0x06006500 RID: 25856 RVA: 0x0027BDB0 File Offset: 0x00279FB0
-	// (set) Token: 0x06006501 RID: 25857 RVA: 0x0027BDC2 File Offset: 0x00279FC2
+	// Token: 0x17000AA8 RID: 2728
+	// (get) Token: 0x06006521 RID: 25889 RVA: 0x0027D128 File Offset: 0x0027B328
+	// (set) Token: 0x06006522 RID: 25890 RVA: 0x0027D13A File Offset: 0x0027B33A
 	public static bool RenderingEnabled
 	{
 		get
@@ -44,7 +44,7 @@ public static class WaterDebug
 		}
 	}
 
-	// Token: 0x06006502 RID: 25858 RVA: 0x0027BDD6 File Offset: 0x00279FD6
+	// Token: 0x06006523 RID: 25891 RVA: 0x0027D14E File Offset: 0x0027B34E
 	[Conditional("UNITY_EDITOR")]
 	public static void Init()
 	{
@@ -57,7 +57,7 @@ public static class WaterDebug
 		WaterDebug.RenderingEnabled = false;
 	}
 
-	// Token: 0x06006503 RID: 25859 RVA: 0x0027BDFA File Offset: 0x00279FFA
+	// Token: 0x06006524 RID: 25892 RVA: 0x0027D172 File Offset: 0x0027B372
 	[Conditional("UNITY_EDITOR")]
 	public static void InitializeForChunk(Chunk _chunk)
 	{
@@ -69,7 +69,7 @@ public static class WaterDebug
 		manager.InitializeDebugRender(_chunk);
 	}
 
-	// Token: 0x06006504 RID: 25860 RVA: 0x0027BE0C File Offset: 0x0027A00C
+	// Token: 0x06006525 RID: 25893 RVA: 0x0027D184 File Offset: 0x0027B384
 	[Conditional("UNITY_EDITOR")]
 	public static void Draw()
 	{
@@ -81,7 +81,7 @@ public static class WaterDebug
 		manager.DebugDraw();
 	}
 
-	// Token: 0x06006505 RID: 25861 RVA: 0x0027BE1D File Offset: 0x0027A01D
+	// Token: 0x06006526 RID: 25894 RVA: 0x0027D195 File Offset: 0x0027B395
 	[Conditional("UNITY_EDITOR")]
 	public static void Cleanup()
 	{

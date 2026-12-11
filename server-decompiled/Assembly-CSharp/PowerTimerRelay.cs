@@ -2,11 +2,11 @@
 using Audio;
 using UnityEngine;
 
-// Token: 0x02000923 RID: 2339
+// Token: 0x02000924 RID: 2340
 public class PowerTimerRelay : PowerTrigger
 {
-	// Token: 0x1700074D RID: 1869
-	// (get) Token: 0x0600431F RID: 17183 RVA: 0x000809D4 File Offset: 0x0007EBD4
+	// Token: 0x1700074C RID: 1868
+	// (get) Token: 0x0600433E RID: 17214 RVA: 0x00080AC8 File Offset: 0x0007ECC8
 	public override PowerItem.PowerItemTypes PowerItemType
 	{
 		get
@@ -15,9 +15,9 @@ public class PowerTimerRelay : PowerTrigger
 		}
 	}
 
-	// Token: 0x1700074E RID: 1870
-	// (get) Token: 0x06004320 RID: 17184 RVA: 0x001A510F File Offset: 0x001A330F
-	// (set) Token: 0x06004321 RID: 17185 RVA: 0x001A5118 File Offset: 0x001A3318
+	// Token: 0x1700074D RID: 1869
+	// (get) Token: 0x0600433F RID: 17215 RVA: 0x001A5A1F File Offset: 0x001A3C1F
+	// (set) Token: 0x06004340 RID: 17216 RVA: 0x001A5A28 File Offset: 0x001A3C28
 	public byte StartTime
 	{
 		get
@@ -33,9 +33,9 @@ public class PowerTimerRelay : PowerTrigger
 		}
 	}
 
-	// Token: 0x1700074F RID: 1871
-	// (get) Token: 0x06004322 RID: 17186 RVA: 0x001A5156 File Offset: 0x001A3356
-	// (set) Token: 0x06004323 RID: 17187 RVA: 0x001A5160 File Offset: 0x001A3360
+	// Token: 0x1700074E RID: 1870
+	// (get) Token: 0x06004341 RID: 17217 RVA: 0x001A5A66 File Offset: 0x001A3C66
+	// (set) Token: 0x06004342 RID: 17218 RVA: 0x001A5A70 File Offset: 0x001A3C70
 	public byte EndTime
 	{
 		get
@@ -51,16 +51,16 @@ public class PowerTimerRelay : PowerTrigger
 		}
 	}
 
-	// Token: 0x06004324 RID: 17188 RVA: 0x001A519E File Offset: 0x001A339E
+	// Token: 0x06004343 RID: 17219 RVA: 0x001A5AAE File Offset: 0x001A3CAE
 	public PowerTimerRelay()
 	{
 		this.StartTime = 0;
 		this.EndTime = 24;
 	}
 
-	// Token: 0x17000750 RID: 1872
-	// (get) Token: 0x06004325 RID: 17189 RVA: 0x001A51BD File Offset: 0x001A33BD
-	// (set) Token: 0x06004326 RID: 17190 RVA: 0x001A51C8 File Offset: 0x001A33C8
+	// Token: 0x1700074F RID: 1871
+	// (get) Token: 0x06004344 RID: 17220 RVA: 0x001A5ACD File Offset: 0x001A3CCD
+	// (set) Token: 0x06004345 RID: 17221 RVA: 0x001A5AD8 File Offset: 0x001A3CD8
 	public override bool IsTriggered
 	{
 		get
@@ -92,13 +92,13 @@ public class PowerTimerRelay : PowerTrigger
 		}
 	}
 
-	// Token: 0x06004327 RID: 17191 RVA: 0x001A5259 File Offset: 0x001A3459
+	// Token: 0x06004346 RID: 17222 RVA: 0x001A5B69 File Offset: 0x001A3D69
 	public override bool PowerChildren()
 	{
 		return this.IsTriggered;
 	}
 
-	// Token: 0x06004328 RID: 17192 RVA: 0x001A5264 File Offset: 0x001A3464
+	// Token: 0x06004347 RID: 17223 RVA: 0x001A5B74 File Offset: 0x001A3D74
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void CheckForActiveChange()
 	{
@@ -119,7 +119,7 @@ public class PowerTimerRelay : PowerTrigger
 		}
 	}
 
-	// Token: 0x06004329 RID: 17193 RVA: 0x001A52EF File Offset: 0x001A34EF
+	// Token: 0x06004348 RID: 17224 RVA: 0x001A5BFF File Offset: 0x001A3DFF
 	public override void CachedUpdateCall()
 	{
 		if (Time.time > this.updateTime)
@@ -129,7 +129,7 @@ public class PowerTimerRelay : PowerTrigger
 		}
 	}
 
-	// Token: 0x0600432A RID: 17194 RVA: 0x001A5318 File Offset: 0x001A3518
+	// Token: 0x06004349 RID: 17225 RVA: 0x001A5C28 File Offset: 0x001A3E28
 	public override void HandlePowerReceived(ref ushort power)
 	{
 		ushort num = (ushort)Mathf.Min((int)this.RequiredPower, (int)power);
@@ -154,7 +154,7 @@ public class PowerTimerRelay : PowerTrigger
 		}
 	}
 
-	// Token: 0x0600432B RID: 17195 RVA: 0x001A539C File Offset: 0x001A359C
+	// Token: 0x0600434A RID: 17226 RVA: 0x001A5CAC File Offset: 0x001A3EAC
 	public override void HandlePowerUpdate(bool parentIsOn)
 	{
 		if (this.TileEntity != null)
@@ -169,7 +169,7 @@ public class PowerTimerRelay : PowerTrigger
 		this.hasChangesLocal = true;
 	}
 
-	// Token: 0x0600432C RID: 17196 RVA: 0x001A5411 File Offset: 0x001A3611
+	// Token: 0x0600434B RID: 17227 RVA: 0x001A5D21 File Offset: 0x001A3F21
 	public override void read(PooledBinaryReader _br, byte _version)
 	{
 		base.read(_br, _version);
@@ -177,7 +177,7 @@ public class PowerTimerRelay : PowerTrigger
 		this.EndTime = _br.ReadByte();
 	}
 
-	// Token: 0x0600432D RID: 17197 RVA: 0x001A5433 File Offset: 0x001A3633
+	// Token: 0x0600434C RID: 17228 RVA: 0x001A5D43 File Offset: 0x001A3F43
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -185,23 +185,23 @@ public class PowerTimerRelay : PowerTrigger
 		_bw.Write(this.EndTime);
 	}
 
-	// Token: 0x0400367C RID: 13948
+	// Token: 0x0400368E RID: 13966
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte startTime;
 
-	// Token: 0x0400367D RID: 13949
+	// Token: 0x0400368F RID: 13967
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte endTime = 12;
 
-	// Token: 0x0400367E RID: 13950
+	// Token: 0x04003690 RID: 13968
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ulong startTimeInTicks;
 
-	// Token: 0x0400367F RID: 13951
+	// Token: 0x04003691 RID: 13969
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ulong endTimeInTicks;
 
-	// Token: 0x04003680 RID: 13952
+	// Token: 0x04003692 RID: 13970
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float updateTime;
 }

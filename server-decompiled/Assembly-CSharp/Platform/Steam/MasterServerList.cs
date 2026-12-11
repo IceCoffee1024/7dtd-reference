@@ -6,10 +6,10 @@ using UnityEngine;
 
 namespace Platform.Steam
 {
-	// Token: 0x02001CF1 RID: 7409
+	// Token: 0x02001D05 RID: 7429
 	public class MasterServerList : IServerListInterface
 	{
-		// Token: 0x0600DB46 RID: 56134 RVA: 0x004E5C08 File Offset: 0x004E3E08
+		// Token: 0x0600DBC4 RID: 56260 RVA: 0x004E950C File Offset: 0x004E770C
 		public MasterServerList(EServerRelationType _source)
 		{
 			if (GameManager.IsDedicatedServer)
@@ -21,8 +21,8 @@ namespace Platform.Steam
 			this.compatVersionInt = int.Parse(Platform.Steam.Constants.SteamVersionNr.Replace(".", ""));
 		}
 
-		// Token: 0x17001BD4 RID: 7124
-		// (get) Token: 0x0600DB47 RID: 56135 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x17001BEC RID: 7148
+		// (get) Token: 0x0600DBC5 RID: 56261 RVA: 0x00010C96 File Offset: 0x0000EE96
 		public bool IsPrefiltered
 		{
 			get
@@ -31,7 +31,7 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DB48 RID: 56136 RVA: 0x004E5C65 File Offset: 0x004E3E65
+		// Token: 0x0600DBC6 RID: 56262 RVA: 0x004E9569 File Offset: 0x004E7769
 		public void Init(IPlatform _owner)
 		{
 			this.owner = _owner;
@@ -44,14 +44,14 @@ namespace Platform.Steam
 			};
 		}
 
-		// Token: 0x0600DB49 RID: 56137 RVA: 0x004E5C85 File Offset: 0x004E3E85
+		// Token: 0x0600DBC7 RID: 56263 RVA: 0x004E9589 File Offset: 0x004E7789
 		public void RegisterGameServerFoundCallback(GameServerFoundCallback _serverFound, MaxResultsReachedCallback _maxResultsCallback, ServerSearchErrorCallback _errorCallback)
 		{
 			this.gameServerFoundCallback = _serverFound;
 		}
 
-		// Token: 0x17001BD5 RID: 7125
-		// (get) Token: 0x0600DB4A RID: 56138 RVA: 0x004E5C8E File Offset: 0x004E3E8E
+		// Token: 0x17001BED RID: 7149
+		// (get) Token: 0x0600DBC8 RID: 56264 RVA: 0x004E9592 File Offset: 0x004E7792
 		public bool IsRefreshing
 		{
 			get
@@ -60,7 +60,7 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DB4B RID: 56139 RVA: 0x004E5C98 File Offset: 0x004E3E98
+		// Token: 0x0600DBC9 RID: 56265 RVA: 0x004E959C File Offset: 0x004E779C
 		public void StartSearch(IList<IServerListInterface.ServerFilter> _activeFilters)
 		{
 			if (this.gameServerFoundCallback == null)
@@ -102,7 +102,7 @@ namespace Platform.Steam
 			this.isRefreshing = true;
 		}
 
-		// Token: 0x0600DB4C RID: 56140 RVA: 0x004E5DC3 File Offset: 0x004E3FC3
+		// Token: 0x0600DBCA RID: 56266 RVA: 0x004E96C7 File Offset: 0x004E78C7
 		public void StopSearch()
 		{
 			if (this.requestHandle != HServerListRequest.Invalid)
@@ -113,20 +113,20 @@ namespace Platform.Steam
 			this.isRefreshing = false;
 		}
 
-		// Token: 0x0600DB4D RID: 56141 RVA: 0x004E5DF4 File Offset: 0x004E3FF4
+		// Token: 0x0600DBCB RID: 56267 RVA: 0x004E96F8 File Offset: 0x004E78F8
 		public void Disconnect()
 		{
 			this.StopSearch();
 			this.gameServerFoundCallback = null;
 		}
 
-		// Token: 0x0600DB4E RID: 56142 RVA: 0x000882A0 File Offset: 0x000864A0
+		// Token: 0x0600DBCC RID: 56268 RVA: 0x000883A8 File Offset: 0x000865A8
 		public void GetSingleServerDetails(GameServerInfo _serverInfo, EServerRelationType _relation, GameServerFoundCallback _callback)
 		{
 			throw new NotImplementedException();
 		}
 
-		// Token: 0x0600DB4F RID: 56143 RVA: 0x004E5E03 File Offset: 0x004E4003
+		// Token: 0x0600DBCD RID: 56269 RVA: 0x004E9707 File Offset: 0x004E7907
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool OnApplicationQuit()
 		{
@@ -134,7 +134,7 @@ namespace Platform.Steam
 			return true;
 		}
 
-		// Token: 0x0600DB50 RID: 56144 RVA: 0x004E5E0C File Offset: 0x004E400C
+		// Token: 0x0600DBCE RID: 56270 RVA: 0x004E9710 File Offset: 0x004E7910
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void ServerResponded(HServerListRequest _hRequest, int _iServer)
 		{
@@ -178,20 +178,20 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DB51 RID: 56145 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600DBCF RID: 56271 RVA: 0x000027FC File Offset: 0x000009FC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void ServerFailedToRespond(HServerListRequest _hRequest, int _iServer)
 		{
 		}
 
-		// Token: 0x0600DB52 RID: 56146 RVA: 0x004E5F71 File Offset: 0x004E4171
+		// Token: 0x0600DBD0 RID: 56272 RVA: 0x004E9875 File Offset: 0x004E7A75
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void RefreshComplete(HServerListRequest _hRequest, EMatchMakingServerResponse _response)
 		{
 			ThreadManager.StartCoroutine(this.restartRefreshCo());
 		}
 
-		// Token: 0x0600DB53 RID: 56147 RVA: 0x004E5F7F File Offset: 0x004E417F
+		// Token: 0x0600DBD1 RID: 56273 RVA: 0x004E9883 File Offset: 0x004E7A83
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator restartRefreshCo()
 		{
@@ -200,31 +200,31 @@ namespace Platform.Steam
 			yield break;
 		}
 
-		// Token: 0x0400A63A RID: 42554
+		// Token: 0x0400A6AE RID: 42670
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IPlatform owner;
 
-		// Token: 0x0400A63B RID: 42555
+		// Token: 0x0400A6AF RID: 42671
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly int compatVersionInt;
 
-		// Token: 0x0400A63C RID: 42556
+		// Token: 0x0400A6B0 RID: 42672
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly EServerRelationType source;
 
-		// Token: 0x0400A63D RID: 42557
+		// Token: 0x0400A6B1 RID: 42673
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool isRefreshing;
 
-		// Token: 0x0400A63E RID: 42558
+		// Token: 0x0400A6B2 RID: 42674
 		[PublicizedFrom(EAccessModifier.Private)]
 		public GameServerFoundCallback gameServerFoundCallback;
 
-		// Token: 0x0400A63F RID: 42559
+		// Token: 0x0400A6B3 RID: 42675
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ISteamMatchmakingServerListResponse matchmakingServerListResponse;
 
-		// Token: 0x0400A640 RID: 42560
+		// Token: 0x0400A6B4 RID: 42676
 		[PublicizedFrom(EAccessModifier.Private)]
 		public HServerListRequest requestHandle = HServerListRequest.Invalid;
 	}

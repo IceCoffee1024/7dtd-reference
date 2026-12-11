@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x0200045D RID: 1117
+// Token: 0x0200045C RID: 1116
 [Preserve]
 public abstract class EAITarget : EAIBase
 {
-	// Token: 0x060021DF RID: 8671 RVA: 0x000CD700 File Offset: 0x000CB900
+	// Token: 0x060021E9 RID: 8681 RVA: 0x000CD7DC File Offset: 0x000CB9DC
 	public void Init(EntityAlive _theEntity, float _maxXZDistance, bool _bNeedToSee)
 	{
 		base.Init(_theEntity);
@@ -14,13 +14,13 @@ public abstract class EAITarget : EAIBase
 		this.bNeedToSee = _bNeedToSee;
 	}
 
-	// Token: 0x060021E0 RID: 8672 RVA: 0x000CD71E File Offset: 0x000CB91E
+	// Token: 0x060021EA RID: 8682 RVA: 0x000CD7FA File Offset: 0x000CB9FA
 	public override void Start()
 	{
 		this.seeCounter = 0;
 	}
 
-	// Token: 0x060021E1 RID: 8673 RVA: 0x000CD728 File Offset: 0x000CB928
+	// Token: 0x060021EB RID: 8683 RVA: 0x000CD804 File Offset: 0x000CBA04
 	public override bool Continue()
 	{
 		EntityAlive attackTarget = this.theEntity.GetAttackTarget();
@@ -55,13 +55,13 @@ public abstract class EAITarget : EAIBase
 		return true;
 	}
 
-	// Token: 0x060021E2 RID: 8674 RVA: 0x000CD7B8 File Offset: 0x000CB9B8
+	// Token: 0x060021EC RID: 8684 RVA: 0x000CD894 File Offset: 0x000CBA94
 	public override void Reset()
 	{
 		this.theEntity.SetAttackTarget(null, 0);
 	}
 
-	// Token: 0x060021E3 RID: 8675 RVA: 0x000CD7C8 File Offset: 0x000CB9C8
+	// Token: 0x060021ED RID: 8685 RVA: 0x000CD8A4 File Offset: 0x000CBAA4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool check(EntityAlive _e)
 	{
@@ -94,21 +94,21 @@ public abstract class EAITarget : EAIBase
 		return !(entityPlayer != null) || this.theEntity.CanSeeStealth(this.manager.GetSeeDistance(entityPlayer), entityPlayer.Stealth.lightLevel);
 	}
 
-	// Token: 0x060021E4 RID: 8676 RVA: 0x000C6DF1 File Offset: 0x000C4FF1
+	// Token: 0x060021EE RID: 8686 RVA: 0x000C6EE5 File Offset: 0x000C50E5
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public EAITarget()
 	{
 	}
 
-	// Token: 0x04001778 RID: 6008
+	// Token: 0x0400177B RID: 6011
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float maxXZDistance;
 
-	// Token: 0x04001779 RID: 6009
+	// Token: 0x0400177C RID: 6012
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bNeedToSee;
 
-	// Token: 0x0400177A RID: 6010
+	// Token: 0x0400177D RID: 6013
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int seeCounter;
 }

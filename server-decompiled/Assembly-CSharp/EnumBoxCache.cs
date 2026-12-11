@@ -1,17 +1,17 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x02001129 RID: 4393
+// Token: 0x0200112C RID: 4396
 [PublicizedFrom(EAccessModifier.Internal)]
 public sealed class EnumBoxCache<TEnum>
 {
-	// Token: 0x06008AF6 RID: 35574 RVA: 0x00350CAB File Offset: 0x0034EEAB
+	// Token: 0x06008B1F RID: 35615 RVA: 0x00352713 File Offset: 0x00350913
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EnumBoxCache()
 	{
 	}
 
-	// Token: 0x06008AF7 RID: 35575 RVA: 0x00350CC0 File Offset: 0x0034EEC0
+	// Token: 0x06008B20 RID: 35616 RVA: 0x00352728 File Offset: 0x00350928
 	public object GetBoxed(TEnum _value)
 	{
 		object obj;
@@ -23,10 +23,10 @@ public sealed class EnumBoxCache<TEnum>
 		return obj;
 	}
 
-	// Token: 0x04006748 RID: 26440
+	// Token: 0x0400675E RID: 26462
 	public static readonly EnumBoxCache<TEnum> Instance = new EnumBoxCache<TEnum>();
 
-	// Token: 0x04006749 RID: 26441
+	// Token: 0x0400675F RID: 26463
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<TEnum, object> boxes = new Dictionary<TEnum, object>();
 }

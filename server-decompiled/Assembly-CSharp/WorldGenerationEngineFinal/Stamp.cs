@@ -4,11 +4,11 @@ using UnityEngine;
 
 namespace WorldGenerationEngineFinal
 {
-	// Token: 0x02001782 RID: 6018
+	// Token: 0x02001792 RID: 6034
 	public class Stamp
 	{
-		// Token: 0x17001752 RID: 5970
-		// (get) Token: 0x0600BAC3 RID: 47811 RVA: 0x0044E444 File Offset: 0x0044C644
+		// Token: 0x17001768 RID: 5992
+		// (get) Token: 0x0600BB29 RID: 47913 RVA: 0x004514D8 File Offset: 0x0044F6D8
 		public int imageHeight
 		{
 			get
@@ -17,8 +17,8 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x17001753 RID: 5971
-		// (get) Token: 0x0600BAC4 RID: 47812 RVA: 0x0044E451 File Offset: 0x0044C651
+		// Token: 0x17001769 RID: 5993
+		// (get) Token: 0x0600BB2A RID: 47914 RVA: 0x004514E5 File Offset: 0x0044F6E5
 		public int imageWidth
 		{
 			get
@@ -27,7 +27,7 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600BAC5 RID: 47813 RVA: 0x0044E460 File Offset: 0x0044C660
+		// Token: 0x0600BB2B RID: 47915 RVA: 0x004514F4 File Offset: 0x0044F6F4
 		public Stamp(WorldBuilder _worldBuilder, RawStamp _stamp, TranslationData _transData, Color32 _customColor = default(Color32), float _alphaCutoff = 0.1f, bool _isWater = false, string stampName = "")
 		{
 			this.worldBuilder = _worldBuilder;
@@ -66,7 +66,7 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600BAC6 RID: 47814 RVA: 0x0044E6BC File Offset: 0x0044C8BC
+		// Token: 0x0600BB2C RID: 47916 RVA: 0x00451750 File Offset: 0x0044F950
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Color[] rotateColorArray(Color[] src, float angle, int width, int height)
 		{
@@ -110,14 +110,14 @@ namespace WorldGenerationEngineFinal
 			return array;
 		}
 
-		// Token: 0x0600BAC7 RID: 47815 RVA: 0x0044E818 File Offset: 0x0044CA18
+		// Token: 0x0600BB2D RID: 47917 RVA: 0x004518AC File Offset: 0x0044FAAC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Color QuadLerpColor(Color selfVal, Color rightVal, Color upRightVal, Color upVal, float horizontalPerc, float verticalPerc)
 		{
 			return Color.Lerp(Color.Lerp(selfVal, rightVal, horizontalPerc), Color.Lerp(upVal, upRightVal, horizontalPerc), verticalPerc);
 		}
 
-		// Token: 0x0600BAC8 RID: 47816 RVA: 0x0044E834 File Offset: 0x0044CA34
+		// Token: 0x0600BB2E RID: 47918 RVA: 0x004518C8 File Offset: 0x0044FAC8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Vector2i getRotatedPoint(int x, int y, int cx, int cy, int angle)
 		{
@@ -126,41 +126,41 @@ namespace WorldGenerationEngineFinal
 			return new Vector2i(Mathf.RoundToInt((float)((double)(x - cx) * num - (double)(y - cy) * num2 + (double)cx)), Mathf.RoundToInt((float)((double)(x - cx) * num2 + (double)(y - cy) * num + (double)cy)));
 		}
 
-		// Token: 0x04008B68 RID: 35688
+		// Token: 0x04008BCA RID: 35786
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly WorldBuilder worldBuilder;
 
-		// Token: 0x04008B69 RID: 35689
+		// Token: 0x04008BCB RID: 35787
 		public TranslationData transform;
 
-		// Token: 0x04008B6A RID: 35690
+		// Token: 0x04008BCC RID: 35788
 		public float alpha;
 
-		// Token: 0x04008B6B RID: 35691
+		// Token: 0x04008BCD RID: 35789
 		public bool additive;
 
-		// Token: 0x04008B6C RID: 35692
+		// Token: 0x04008BCE RID: 35790
 		public float scale;
 
-		// Token: 0x04008B6D RID: 35693
+		// Token: 0x04008BCF RID: 35791
 		public Color32 customColor;
 
-		// Token: 0x04008B6E RID: 35694
+		// Token: 0x04008BD0 RID: 35792
 		public float alphaCutoff;
 
-		// Token: 0x04008B6F RID: 35695
+		// Token: 0x04008BD1 RID: 35793
 		public Rect Area;
 
-		// Token: 0x04008B70 RID: 35696
+		// Token: 0x04008BD2 RID: 35794
 		public bool isWater;
 
-		// Token: 0x04008B71 RID: 35697
+		// Token: 0x04008BD3 RID: 35795
 		public string Name = "";
 
-		// Token: 0x04008B72 RID: 35698
+		// Token: 0x04008BD4 RID: 35796
 		public RawStamp stamp;
 
-		// Token: 0x04008B73 RID: 35699
+		// Token: 0x04008BD5 RID: 35797
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const float cOneByoneScale = 1.4f;
 	}

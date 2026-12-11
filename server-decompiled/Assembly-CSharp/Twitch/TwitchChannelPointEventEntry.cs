@@ -7,16 +7,16 @@ using UnityEngine.Networking;
 
 namespace Twitch
 {
-	// Token: 0x0200188A RID: 6282
+	// Token: 0x0200189A RID: 6298
 	public class TwitchChannelPointEventEntry : BaseTwitchEventEntry
 	{
-		// Token: 0x0600C186 RID: 49542 RVA: 0x00470F3A File Offset: 0x0046F13A
+		// Token: 0x0600C1EC RID: 49644 RVA: 0x0047404A File Offset: 0x0047224A
 		public override bool IsValid(int amount = -1, string name = "", TwitchSubEventEntry.SubTierTypes subTier = TwitchSubEventEntry.SubTierTypes.Any)
 		{
 			return this.ChannelPointTitle == name;
 		}
 
-		// Token: 0x0600C187 RID: 49543 RVA: 0x00470F48 File Offset: 0x0046F148
+		// Token: 0x0600C1ED RID: 49645 RVA: 0x00474058 File Offset: 0x00472258
 		public TwitchChannelPointEventEntry.CreateCustomReward SetupRewardEntry(string channelID)
 		{
 			return new TwitchChannelPointEventEntry.CreateCustomReward
@@ -33,7 +33,7 @@ namespace Twitch
 			};
 		}
 
-		// Token: 0x0600C188 RID: 49544 RVA: 0x00470FCA File Offset: 0x0046F1CA
+		// Token: 0x0600C1EE RID: 49646 RVA: 0x004740DA File Offset: 0x004722DA
 		public static IEnumerator CreateCustomRewardPost(TwitchChannelPointEventEntry.CreateCustomReward _rd, Action<string> _onSucess, Action<string> _onFail)
 		{
 			yield return new WaitUntil(() => TwitchManager.Current.Authentication != null && TwitchManager.Current.Authentication.oauth != "" && TwitchManager.Current.Authentication.userID != "");
@@ -70,7 +70,7 @@ namespace Twitch
 			yield break;
 		}
 
-		// Token: 0x0600C189 RID: 49545 RVA: 0x00470FE7 File Offset: 0x0046F1E7
+		// Token: 0x0600C1EF RID: 49647 RVA: 0x004740F7 File Offset: 0x004722F7
 		public static IEnumerator DeleteCustomRewardsDelete(string id, Action<string> _onSucess, Action<string> _onFail)
 		{
 			string text = string.Format("https://api.twitch.tv/helix/channel_points/custom_rewards?broadcaster_id={0}&id={1}", TwitchManager.Current.Authentication.userID, id);
@@ -110,97 +110,97 @@ namespace Twitch
 			yield break;
 		}
 
-		// Token: 0x0400913C RID: 37180
+		// Token: 0x040091A0 RID: 37280
 		public string ChannelPointTitle = "";
 
-		// Token: 0x0400913D RID: 37181
+		// Token: 0x040091A1 RID: 37281
 		public int Cost = 1000;
 
-		// Token: 0x0400913E RID: 37182
+		// Token: 0x040091A2 RID: 37282
 		public int MaxPerUserPerStream;
 
-		// Token: 0x0400913F RID: 37183
+		// Token: 0x040091A3 RID: 37283
 		public int MaxPerStream;
 
-		// Token: 0x04009140 RID: 37184
+		// Token: 0x040091A4 RID: 37284
 		public int GlobalCooldown;
 
-		// Token: 0x04009141 RID: 37185
+		// Token: 0x040091A5 RID: 37285
 		public string ChannelPointID = "";
 
-		// Token: 0x04009142 RID: 37186
+		// Token: 0x040091A6 RID: 37286
 		public bool AutoCreate = true;
 
-		// Token: 0x0200188B RID: 6283
+		// Token: 0x0200189B RID: 6299
 		[Serializable]
 		public class CreateCustomRewards
 		{
-			// Token: 0x04009143 RID: 37187
+			// Token: 0x040091A7 RID: 37287
 			public List<TwitchChannelPointEventEntry.CreateCustomReward> data = new List<TwitchChannelPointEventEntry.CreateCustomReward>();
 		}
 
-		// Token: 0x0200188C RID: 6284
+		// Token: 0x0200189C RID: 6300
 		[Serializable]
 		public class CreateCustomReward
 		{
-			// Token: 0x04009144 RID: 37188
+			// Token: 0x040091A8 RID: 37288
 			public string broadcaster_id;
 
-			// Token: 0x04009145 RID: 37189
+			// Token: 0x040091A9 RID: 37289
 			public string title;
 
-			// Token: 0x04009146 RID: 37190
+			// Token: 0x040091AA RID: 37290
 			public string background_color = "#F13030";
 
-			// Token: 0x04009147 RID: 37191
+			// Token: 0x040091AB RID: 37291
 			public int cost;
 
-			// Token: 0x04009148 RID: 37192
+			// Token: 0x040091AC RID: 37292
 			public int max_per_user_per_stream;
 
-			// Token: 0x04009149 RID: 37193
+			// Token: 0x040091AD RID: 37293
 			public bool is_max_per_user_per_stream_enabled;
 
-			// Token: 0x0400914A RID: 37194
+			// Token: 0x040091AE RID: 37294
 			public int max_per_stream;
 
-			// Token: 0x0400914B RID: 37195
+			// Token: 0x040091AF RID: 37295
 			public bool is_max_per_stream_enabled;
 
-			// Token: 0x0400914C RID: 37196
+			// Token: 0x040091B0 RID: 37296
 			public int global_cooldown_seconds;
 
-			// Token: 0x0400914D RID: 37197
+			// Token: 0x040091B1 RID: 37297
 			public bool is_global_cooldown_enabled;
 		}
 
-		// Token: 0x0200188D RID: 6285
+		// Token: 0x0200189D RID: 6301
 		[Serializable]
 		public class CreateCustomRewardResponses
 		{
-			// Token: 0x0400914E RID: 37198
+			// Token: 0x040091B2 RID: 37298
 			public List<TwitchChannelPointEventEntry.CreateCustomRewardResponse> data;
 		}
 
-		// Token: 0x0200188E RID: 6286
+		// Token: 0x0200189E RID: 6302
 		[Serializable]
 		public class CreateCustomRewardResponse
 		{
-			// Token: 0x0400914F RID: 37199
+			// Token: 0x040091B3 RID: 37299
 			public string id;
 
-			// Token: 0x04009150 RID: 37200
+			// Token: 0x040091B4 RID: 37300
 			public string title;
 		}
 
-		// Token: 0x0200188F RID: 6287
+		// Token: 0x0200189F RID: 6303
 		[Serializable]
 		public class ErrorResponse
 		{
-			// Token: 0x04009151 RID: 37201
+			// Token: 0x040091B5 RID: 37301
 			public string status;
 
-			// Token: 0x04009152 RID: 37202
+			// Token: 0x040091B6 RID: 37302
 			public string message;
 		}
 	}

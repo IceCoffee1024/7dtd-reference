@@ -3,10 +3,10 @@ using System.Collections.Generic;
 
 namespace GameEvent.GameEventHelpers
 {
-	// Token: 0x020019AD RID: 6573
+	// Token: 0x020019BF RID: 6591
 	public class HomerunManager
 	{
-		// Token: 0x0600CA04 RID: 51716 RVA: 0x0049AA10 File Offset: 0x00498C10
+		// Token: 0x0600CA74 RID: 51828 RVA: 0x0049DCEC File Offset: 0x0049BEEC
 		public void Cleanup()
 		{
 			for (int i = 0; i < this.HomerunDataList.Count; i++)
@@ -16,7 +16,7 @@ namespace GameEvent.GameEventHelpers
 			this.HomerunDataList.Clear();
 		}
 
-		// Token: 0x0600CA05 RID: 51717 RVA: 0x0049AA54 File Offset: 0x00498C54
+		// Token: 0x0600CA75 RID: 51829 RVA: 0x0049DD30 File Offset: 0x0049BF30
 		public void Update(float deltaTime)
 		{
 			for (int i = this.HomerunDataList.Count - 1; i >= 0; i--)
@@ -31,7 +31,7 @@ namespace GameEvent.GameEventHelpers
 			}
 		}
 
-		// Token: 0x0600CA06 RID: 51718 RVA: 0x0049AAC8 File Offset: 0x00498CC8
+		// Token: 0x0600CA76 RID: 51830 RVA: 0x0049DDA4 File Offset: 0x0049BFA4
 		public void AddPlayerToHomerun(EntityPlayer player, List<int> rewardLevels, List<string> rewardEvents, float gameTime, Action completeCallback)
 		{
 			if (!this.HomerunDataList.dict.ContainsKey(player))
@@ -40,13 +40,13 @@ namespace GameEvent.GameEventHelpers
 			}
 		}
 
-		// Token: 0x0600CA07 RID: 51719 RVA: 0x0049AB06 File Offset: 0x00498D06
+		// Token: 0x0600CA77 RID: 51831 RVA: 0x0049DDE2 File Offset: 0x0049BFE2
 		public bool HasHomerunActive(EntityPlayer player)
 		{
 			return this.HomerunDataList.dict.ContainsKey(player);
 		}
 
-		// Token: 0x040097F4 RID: 38900
+		// Token: 0x0400985F RID: 39007
 		public DictionaryList<EntityPlayer, HomerunData> HomerunDataList = new DictionaryList<EntityPlayer, HomerunData>();
 	}
 }

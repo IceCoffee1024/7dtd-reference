@@ -1,16 +1,16 @@
 ﻿using System;
 
-// Token: 0x02000CF6 RID: 3318
+// Token: 0x02000CF7 RID: 3319
 public static class WaterDebugPools
 {
-	// Token: 0x06006506 RID: 25862 RVA: 0x0027BE3A File Offset: 0x0027A03A
+	// Token: 0x06006527 RID: 25895 RVA: 0x0027D1B2 File Offset: 0x0027B3B2
 	public static void CreatePools()
 	{
 		WaterDebugPools.rendererPool = new MemoryPooledObject<WaterDebugRenderer>(250);
 		WaterDebugPools.layerPool = new MemoryPooledObject<WaterDebugRendererLayer>(4000);
 	}
 
-	// Token: 0x06006507 RID: 25863 RVA: 0x0027BE5A File Offset: 0x0027A05A
+	// Token: 0x06006528 RID: 25896 RVA: 0x0027D1D2 File Offset: 0x0027B3D2
 	public static void Cleanup()
 	{
 		MemoryPooledObject<WaterDebugRenderer> memoryPooledObject = WaterDebugPools.rendererPool;
@@ -27,17 +27,17 @@ public static class WaterDebugPools
 		WaterDebugPools.layerPool = null;
 	}
 
-	// Token: 0x04004ED4 RID: 20180
+	// Token: 0x04004EE7 RID: 20199
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int maxActiveChunks = 250;
 
-	// Token: 0x04004ED5 RID: 20181
+	// Token: 0x04004EE8 RID: 20200
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int numLayers = 16;
 
-	// Token: 0x04004ED6 RID: 20182
+	// Token: 0x04004EE9 RID: 20201
 	public static MemoryPooledObject<WaterDebugRenderer> rendererPool;
 
-	// Token: 0x04004ED7 RID: 20183
+	// Token: 0x04004EEA RID: 20202
 	public static MemoryPooledObject<WaterDebugRendererLayer> layerPool;
 }

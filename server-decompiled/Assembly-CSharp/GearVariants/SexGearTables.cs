@@ -4,11 +4,11 @@ using UnityEngine;
 
 namespace GearVariants
 {
-	// Token: 0x0200174D RID: 5965
+	// Token: 0x0200175D RID: 5981
 	[Serializable]
 	public class SexGearTables
 	{
-		// Token: 0x0600B9B2 RID: 47538 RVA: 0x0044768F File Offset: 0x0044588F
+		// Token: 0x0600BA18 RID: 47640 RVA: 0x0044A717 File Offset: 0x00448917
 		public StringTable2D GetTable(GearVariantMatrixSO.GearPart part)
 		{
 			switch (part)
@@ -24,7 +24,7 @@ namespace GearVariants
 			}
 		}
 
-		// Token: 0x0600B9B3 RID: 47539 RVA: 0x004476C0 File Offset: 0x004458C0
+		// Token: 0x0600BA19 RID: 47641 RVA: 0x0044A748 File Offset: 0x00448948
 		public void EnsureShapes()
 		{
 			while (this.gearGuids.Count < this.gearPaths.Count)
@@ -40,7 +40,7 @@ namespace GearVariants
 			this.feet.EnsureShapeSymmetric(this.gearPaths, this.gearGuids);
 		}
 
-		// Token: 0x0600B9B4 RID: 47540 RVA: 0x00447784 File Offset: 0x00445984
+		// Token: 0x0600BA1A RID: 47642 RVA: 0x0044A80C File Offset: 0x00448A0C
 		public void ApplyUnifiedReorder(IList<string> newOrder)
 		{
 			if (newOrder == null)
@@ -77,19 +77,19 @@ namespace GearVariants
 			this.feet.ApplyReorder(array);
 		}
 
-		// Token: 0x04008AA6 RID: 35494
+		// Token: 0x04008B08 RID: 35592
 		public List<string> gearPaths = new List<string>();
 
-		// Token: 0x04008AA7 RID: 35495
+		// Token: 0x04008B09 RID: 35593
 		public List<string> gearGuids = new List<string>();
 
-		// Token: 0x04008AA8 RID: 35496
+		// Token: 0x04008B0A RID: 35594
 		public StringTable2D head = new StringTable2D();
 
-		// Token: 0x04008AA9 RID: 35497
+		// Token: 0x04008B0B RID: 35595
 		public StringTable2D hands = new StringTable2D();
 
-		// Token: 0x04008AAA RID: 35498
+		// Token: 0x04008B0C RID: 35596
 		public StringTable2D feet = new StringTable2D();
 	}
 }

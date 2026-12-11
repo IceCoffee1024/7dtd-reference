@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000D80 RID: 3456
+// Token: 0x02000D81 RID: 3457
 [Preserve]
 public class ItemActionEntryShowChallenge : BaseItemActionEntry
 {
-	// Token: 0x06006858 RID: 26712 RVA: 0x00297010 File Offset: 0x00295210
+	// Token: 0x0600687A RID: 26746 RVA: 0x00298484 File Offset: 0x00296684
 	public ItemActionEntryShowChallenge(XUiController controller, RecipeUnlockData unlockData)
 		: base(controller, "Challenge", "ui_game_symbol_challenge", BaseItemActionEntry.GamepadShortCut.DPadUp, "crafting/craft_click_craft", "ui/ui_denied")
 	{
@@ -14,13 +14,13 @@ public class ItemActionEntryShowChallenge : BaseItemActionEntry
 		base.IconName = "ui_game_symbol_challenge";
 	}
 
-	// Token: 0x06006859 RID: 26713 RVA: 0x0029570E File Offset: 0x0029390E
+	// Token: 0x0600687B RID: 26747 RVA: 0x00296AFE File Offset: 0x00294CFE
 	public override void RefreshEnabled()
 	{
 		base.Enabled = true;
 	}
 
-	// Token: 0x0600685A RID: 26714 RVA: 0x00297060 File Offset: 0x00295260
+	// Token: 0x0600687C RID: 26748 RVA: 0x002984D4 File Offset: 0x002966D4
 	public override void OnActivated()
 	{
 		XUi xui = base.ItemController.xui;
@@ -33,6 +33,6 @@ public class ItemActionEntryShowChallenge : BaseItemActionEntry
 		}
 	}
 
-	// Token: 0x0400506F RID: 20591
+	// Token: 0x04005082 RID: 20610
 	public RecipeUnlockData UnlockData;
 }

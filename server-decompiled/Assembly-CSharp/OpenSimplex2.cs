@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Runtime.CompilerServices;
 
-// Token: 0x02001540 RID: 5440
+// Token: 0x02001545 RID: 5445
 public static class OpenSimplex2
 {
-	// Token: 0x0600AA79 RID: 43641 RVA: 0x003F7730 File Offset: 0x003F5930
+	// Token: 0x0600AAB2 RID: 43698 RVA: 0x003F9F10 File Offset: 0x003F8110
 	public static float Noise2(long seed, double x, double y)
 	{
 		double num = 0.366025403784439 * (x + y);
@@ -13,7 +13,7 @@ public static class OpenSimplex2
 		return OpenSimplex2.Noise2_UnskewedBase(seed, num2, num3);
 	}
 
-	// Token: 0x0600AA7A RID: 43642 RVA: 0x003F775C File Offset: 0x003F595C
+	// Token: 0x0600AAB3 RID: 43699 RVA: 0x003F9F3C File Offset: 0x003F813C
 	public static float Noise2_ImproveX(long seed, double x, double y)
 	{
 		double num = x * 0.7071067811865476;
@@ -21,7 +21,7 @@ public static class OpenSimplex2
 		return OpenSimplex2.Noise2_UnskewedBase(seed, num2 + num, num2 - num);
 	}
 
-	// Token: 0x0600AA7B RID: 43643 RVA: 0x003F7790 File Offset: 0x003F5990
+	// Token: 0x0600AAB4 RID: 43700 RVA: 0x003F9F70 File Offset: 0x003F8170
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float Noise2_UnskewedBase(long seed, double xs, double ys)
 	{
@@ -70,7 +70,7 @@ public static class OpenSimplex2
 		return num10;
 	}
 
-	// Token: 0x0600AA7C RID: 43644 RVA: 0x003F7944 File Offset: 0x003F5B44
+	// Token: 0x0600AAB5 RID: 43701 RVA: 0x003FA124 File Offset: 0x003F8324
 	public static float Noise3_ImproveXY(long seed, double x, double y, double z)
 	{
 		double num = x + y;
@@ -82,7 +82,7 @@ public static class OpenSimplex2
 		return OpenSimplex2.Noise3_UnrotatedBase(seed, num4, num5, num6);
 	}
 
-	// Token: 0x0600AA7D RID: 43645 RVA: 0x003F7990 File Offset: 0x003F5B90
+	// Token: 0x0600AAB6 RID: 43702 RVA: 0x003FA170 File Offset: 0x003F8370
 	public static float Noise3_ImproveXZ(long seed, double x, double y, double z)
 	{
 		double num = x + z;
@@ -94,7 +94,7 @@ public static class OpenSimplex2
 		return OpenSimplex2.Noise3_UnrotatedBase(seed, num4, num6, num5);
 	}
 
-	// Token: 0x0600AA7E RID: 43646 RVA: 0x003F79DC File Offset: 0x003F5BDC
+	// Token: 0x0600AAB7 RID: 43703 RVA: 0x003FA1BC File Offset: 0x003F83BC
 	public static float Noise3_Fallback(long seed, double x, double y, double z)
 	{
 		double num = 0.6666666666666666 * (x + y + z);
@@ -104,7 +104,7 @@ public static class OpenSimplex2
 		return OpenSimplex2.Noise3_UnrotatedBase(seed, num2, num3, num4);
 	}
 
-	// Token: 0x0600AA7F RID: 43647 RVA: 0x003F7A0C File Offset: 0x003F5C0C
+	// Token: 0x0600AAB8 RID: 43704 RVA: 0x003FA1EC File Offset: 0x003F83EC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float Noise3_UnrotatedBase(long seed, double xr, double yr, double zr)
 	{
@@ -182,7 +182,7 @@ public static class OpenSimplex2
 		return num16;
 	}
 
-	// Token: 0x0600AA80 RID: 43648 RVA: 0x003F7CC8 File Offset: 0x003F5EC8
+	// Token: 0x0600AAB9 RID: 43705 RVA: 0x003FA4A8 File Offset: 0x003F86A8
 	public static float Noise4_ImproveXYZ_ImproveXY(long seed, double x, double y, double z, double w)
 	{
 		double num = x + y;
@@ -196,7 +196,7 @@ public static class OpenSimplex2
 		return OpenSimplex2.Noise4_UnskewedBase(seed, num5, num6, num7, num8);
 	}
 
-	// Token: 0x0600AA81 RID: 43649 RVA: 0x003F7D3C File Offset: 0x003F5F3C
+	// Token: 0x0600AABA RID: 43706 RVA: 0x003FA51C File Offset: 0x003F871C
 	public static float Noise4_ImproveXYZ_ImproveXZ(long seed, double x, double y, double z, double w)
 	{
 		double num = x + z;
@@ -210,7 +210,7 @@ public static class OpenSimplex2
 		return OpenSimplex2.Noise4_UnskewedBase(seed, num5, num7, num6, num8);
 	}
 
-	// Token: 0x0600AA82 RID: 43650 RVA: 0x003F7DB0 File Offset: 0x003F5FB0
+	// Token: 0x0600AABB RID: 43707 RVA: 0x003FA590 File Offset: 0x003F8790
 	public static float Noise4_ImproveXYZ(long seed, double x, double y, double z, double w)
 	{
 		double num = x + y + z;
@@ -223,7 +223,7 @@ public static class OpenSimplex2
 		return OpenSimplex2.Noise4_UnskewedBase(seed, num4, num5, num6, num7);
 	}
 
-	// Token: 0x0600AA83 RID: 43651 RVA: 0x003F7E08 File Offset: 0x003F6008
+	// Token: 0x0600AABC RID: 43708 RVA: 0x003FA5E8 File Offset: 0x003F87E8
 	public static float Noise4_Fallback(long seed, double x, double y, double z, double w)
 	{
 		double num = -0.13819660246372223 * (x + y + z + w);
@@ -234,7 +234,7 @@ public static class OpenSimplex2
 		return OpenSimplex2.Noise4_UnskewedBase(seed, num2, num3, num4, num5);
 	}
 
-	// Token: 0x0600AA84 RID: 43652 RVA: 0x003F7E48 File Offset: 0x003F6048
+	// Token: 0x0600AABD RID: 43709 RVA: 0x003FA628 File Offset: 0x003F8828
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float Noise4_UnskewedBase(long seed, double xs, double ys, double zs, double ws)
 	{
@@ -322,7 +322,7 @@ public static class OpenSimplex2
 		return num17;
 	}
 
-	// Token: 0x0600AA85 RID: 43653 RVA: 0x003F8154 File Offset: 0x003F6354
+	// Token: 0x0600AABE RID: 43710 RVA: 0x003FA934 File Offset: 0x003F8B34
 	[PublicizedFrom(EAccessModifier.Private)]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static float Grad(long seed, long xsvp, long ysvp, float dx, float dy)
@@ -332,7 +332,7 @@ public static class OpenSimplex2
 		return OpenSimplex2.GRADIENTS_2D[num2 | 0] * dx + OpenSimplex2.GRADIENTS_2D[num2 | 1] * dy;
 	}
 
-	// Token: 0x0600AA86 RID: 43654 RVA: 0x003F8198 File Offset: 0x003F6398
+	// Token: 0x0600AABF RID: 43711 RVA: 0x003FA978 File Offset: 0x003F8B78
 	[PublicizedFrom(EAccessModifier.Private)]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static float Grad(long seed, long xrvp, long yrvp, long zrvp, float dx, float dy, float dz)
@@ -342,7 +342,7 @@ public static class OpenSimplex2
 		return OpenSimplex2.GRADIENTS_3D[num2 | 0] * dx + OpenSimplex2.GRADIENTS_3D[num2 | 1] * dy + OpenSimplex2.GRADIENTS_3D[num2 | 2] * dz;
 	}
 
-	// Token: 0x0600AA87 RID: 43655 RVA: 0x003F81EC File Offset: 0x003F63EC
+	// Token: 0x0600AAC0 RID: 43712 RVA: 0x003FA9CC File Offset: 0x003F8BCC
 	[PublicizedFrom(EAccessModifier.Private)]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static float Grad(long seed, long xsvp, long ysvp, long zsvp, long wsvp, float dx, float dy, float dz, float dw)
@@ -352,7 +352,7 @@ public static class OpenSimplex2
 		return OpenSimplex2.GRADIENTS_4D[num2 | 0] * dx + OpenSimplex2.GRADIENTS_4D[num2 | 1] * dy + (OpenSimplex2.GRADIENTS_4D[num2 | 2] * dz + OpenSimplex2.GRADIENTS_4D[num2 | 3] * dw);
 	}
 
-	// Token: 0x0600AA88 RID: 43656 RVA: 0x003F8250 File Offset: 0x003F6450
+	// Token: 0x0600AAC1 RID: 43713 RVA: 0x003FAA30 File Offset: 0x003F8C30
 	[PublicizedFrom(EAccessModifier.Private)]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static int FastFloor(double x)
@@ -365,7 +365,7 @@ public static class OpenSimplex2
 		return num - 1;
 	}
 
-	// Token: 0x0600AA89 RID: 43657 RVA: 0x003F826A File Offset: 0x003F646A
+	// Token: 0x0600AAC2 RID: 43714 RVA: 0x003FAA4A File Offset: 0x003F8C4A
 	[PublicizedFrom(EAccessModifier.Private)]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static int FastRound(double x)
@@ -377,7 +377,7 @@ public static class OpenSimplex2
 		return (int)(x - 0.5);
 	}
 
-	// Token: 0x0600AA8A RID: 43658 RVA: 0x003F8294 File Offset: 0x003F6494
+	// Token: 0x0600AAC3 RID: 43715 RVA: 0x003FAA74 File Offset: 0x003F8C74
 	[PublicizedFrom(EAccessModifier.Private)]
 	static OpenSimplex2()
 	{
@@ -531,127 +531,127 @@ public static class OpenSimplex2
 		}
 	}
 
-	// Token: 0x04007E1B RID: 32283
+	// Token: 0x04007E3F RID: 32319
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const long PRIME_X = 5910200641878280303L;
 
-	// Token: 0x04007E1C RID: 32284
+	// Token: 0x04007E40 RID: 32320
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const long PRIME_Y = 6452764530575939509L;
 
-	// Token: 0x04007E1D RID: 32285
+	// Token: 0x04007E41 RID: 32321
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const long PRIME_Z = 6614699811220273867L;
 
-	// Token: 0x04007E1E RID: 32286
+	// Token: 0x04007E42 RID: 32322
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const long PRIME_W = 6254464313819354443L;
 
-	// Token: 0x04007E1F RID: 32287
+	// Token: 0x04007E43 RID: 32323
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const long HASH_MULTIPLIER = 6026932503003350773L;
 
-	// Token: 0x04007E20 RID: 32288
+	// Token: 0x04007E44 RID: 32324
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const long SEED_FLIP_3D = -5968755714895566377L;
 
-	// Token: 0x04007E21 RID: 32289
+	// Token: 0x04007E45 RID: 32325
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const long SEED_OFFSET_4D = 1045921697555224141L;
 
-	// Token: 0x04007E22 RID: 32290
+	// Token: 0x04007E46 RID: 32326
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const double ROOT2OVER2 = 0.7071067811865476;
 
-	// Token: 0x04007E23 RID: 32291
+	// Token: 0x04007E47 RID: 32327
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const double SKEW_2D = 0.366025403784439;
 
-	// Token: 0x04007E24 RID: 32292
+	// Token: 0x04007E48 RID: 32328
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const double UNSKEW_2D = -0.21132486540518713;
 
-	// Token: 0x04007E25 RID: 32293
+	// Token: 0x04007E49 RID: 32329
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const double ROOT3OVER3 = 0.577350269189626;
 
-	// Token: 0x04007E26 RID: 32294
+	// Token: 0x04007E4A RID: 32330
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const double FALLBACK_ROTATE_3D = 0.6666666666666666;
 
-	// Token: 0x04007E27 RID: 32295
+	// Token: 0x04007E4B RID: 32331
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const double ROTATE_3D_ORTHOGONALIZER = -0.21132486540518713;
 
-	// Token: 0x04007E28 RID: 32296
+	// Token: 0x04007E4C RID: 32332
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float SKEW_4D = -0.1381966f;
 
-	// Token: 0x04007E29 RID: 32297
+	// Token: 0x04007E4D RID: 32333
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float UNSKEW_4D = 0.309017f;
 
-	// Token: 0x04007E2A RID: 32298
+	// Token: 0x04007E4E RID: 32334
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float LATTICE_STEP_4D = 0.2f;
 
-	// Token: 0x04007E2B RID: 32299
+	// Token: 0x04007E4F RID: 32335
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int N_GRADS_2D_EXPONENT = 7;
 
-	// Token: 0x04007E2C RID: 32300
+	// Token: 0x04007E50 RID: 32336
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int N_GRADS_3D_EXPONENT = 8;
 
-	// Token: 0x04007E2D RID: 32301
+	// Token: 0x04007E51 RID: 32337
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int N_GRADS_4D_EXPONENT = 9;
 
-	// Token: 0x04007E2E RID: 32302
+	// Token: 0x04007E52 RID: 32338
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int N_GRADS_2D = 128;
 
-	// Token: 0x04007E2F RID: 32303
+	// Token: 0x04007E53 RID: 32339
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int N_GRADS_3D = 256;
 
-	// Token: 0x04007E30 RID: 32304
+	// Token: 0x04007E54 RID: 32340
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int N_GRADS_4D = 512;
 
-	// Token: 0x04007E31 RID: 32305
+	// Token: 0x04007E55 RID: 32341
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const double NORMALIZER_2D = 0.01001634121365712;
 
-	// Token: 0x04007E32 RID: 32306
+	// Token: 0x04007E56 RID: 32342
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const double NORMALIZER_3D = 0.07969837668935331;
 
-	// Token: 0x04007E33 RID: 32307
+	// Token: 0x04007E57 RID: 32343
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const double NORMALIZER_4D = 0.0220065933241897;
 
-	// Token: 0x04007E34 RID: 32308
+	// Token: 0x04007E58 RID: 32344
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float RSQUARED_2D = 0.5f;
 
-	// Token: 0x04007E35 RID: 32309
+	// Token: 0x04007E59 RID: 32345
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float RSQUARED_3D = 0.6f;
 
-	// Token: 0x04007E36 RID: 32310
+	// Token: 0x04007E5A RID: 32346
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float RSQUARED_4D = 0.6f;
 
-	// Token: 0x04007E37 RID: 32311
+	// Token: 0x04007E5B RID: 32347
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly float[] GRADIENTS_2D = new float[256];
 
-	// Token: 0x04007E38 RID: 32312
+	// Token: 0x04007E5C RID: 32348
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly float[] GRADIENTS_3D;
 
-	// Token: 0x04007E39 RID: 32313
+	// Token: 0x04007E5D RID: 32349
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly float[] GRADIENTS_4D;
 }

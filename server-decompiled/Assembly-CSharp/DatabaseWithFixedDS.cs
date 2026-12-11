@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
-// Token: 0x020013F3 RID: 5107
+// Token: 0x020013F8 RID: 5112
 public abstract class DatabaseWithFixedDS<KEY, DATA> where KEY : struct where DATA : class
 {
-	// Token: 0x0600A017 RID: 40983 RVA: 0x003C663C File Offset: 0x003C483C
+	// Token: 0x0600A050 RID: 41040 RVA: 0x003C8B8C File Offset: 0x003C6D8C
 	public DatabaseWithFixedDS(int _magicBytes, int _sizeofKey, int _maxCountOfDataSets, int _sizeOfDataSet, KEY _invalidKeyValue, int _oldMaxCountOfDataSets = -1)
 	{
 		this.magicBytes = _magicBytes;
@@ -17,7 +17,7 @@ public abstract class DatabaseWithFixedDS<KEY, DATA> where KEY : struct where DA
 		this.invalidKeyValue = _invalidKeyValue;
 	}
 
-	// Token: 0x0600A018 RID: 40984 RVA: 0x003C66A0 File Offset: 0x003C48A0
+	// Token: 0x0600A051 RID: 41041 RVA: 0x003C8BF0 File Offset: 0x003C6DF0
 	public List<KEY> GetAllKeys()
 	{
 		DictionaryKeyList<KEY, int> dictionaryKeyList = this.catalog;
@@ -29,7 +29,7 @@ public abstract class DatabaseWithFixedDS<KEY, DATA> where KEY : struct where DA
 		return list;
 	}
 
-	// Token: 0x0600A019 RID: 40985 RVA: 0x003C66E8 File Offset: 0x003C48E8
+	// Token: 0x0600A052 RID: 41042 RVA: 0x003C8C38 File Offset: 0x003C6E38
 	public DATA GetDS(KEY _key)
 	{
 		DictionaryKeyList<KEY, int> dictionaryKeyList = this.catalog;
@@ -49,7 +49,7 @@ public abstract class DatabaseWithFixedDS<KEY, DATA> where KEY : struct where DA
 		return data;
 	}
 
-	// Token: 0x0600A01A RID: 40986 RVA: 0x003C6750 File Offset: 0x003C4950
+	// Token: 0x0600A053 RID: 41043 RVA: 0x003C8CA0 File Offset: 0x003C6EA0
 	public void SetDS(KEY _key, DATA _data)
 	{
 		DictionaryKeyList<KEY, int> dictionaryKeyList = this.catalog;
@@ -81,7 +81,7 @@ public abstract class DatabaseWithFixedDS<KEY, DATA> where KEY : struct where DA
 		}
 	}
 
-	// Token: 0x0600A01B RID: 40987 RVA: 0x003C6898 File Offset: 0x003C4A98
+	// Token: 0x0600A054 RID: 41044 RVA: 0x003C8DE8 File Offset: 0x003C6FE8
 	public bool ContainsDS(KEY _key)
 	{
 		DictionaryKeyList<KEY, int> dictionaryKeyList = this.catalog;
@@ -93,7 +93,7 @@ public abstract class DatabaseWithFixedDS<KEY, DATA> where KEY : struct where DA
 		return flag2;
 	}
 
-	// Token: 0x0600A01C RID: 40988 RVA: 0x003C68E8 File Offset: 0x003C4AE8
+	// Token: 0x0600A055 RID: 41045 RVA: 0x003C8E38 File Offset: 0x003C7038
 	public int CountDS()
 	{
 		DictionaryKeyList<KEY, int> dictionaryKeyList = this.catalog;
@@ -105,7 +105,7 @@ public abstract class DatabaseWithFixedDS<KEY, DATA> where KEY : struct where DA
 		return count;
 	}
 
-	// Token: 0x0600A01D RID: 40989 RVA: 0x003C6934 File Offset: 0x003C4B34
+	// Token: 0x0600A056 RID: 41046 RVA: 0x003C8E84 File Offset: 0x003C7084
 	public virtual void Clear()
 	{
 		DictionaryKeyList<KEY, int> dictionaryKeyList = this.catalog;
@@ -117,7 +117,7 @@ public abstract class DatabaseWithFixedDS<KEY, DATA> where KEY : struct where DA
 		}
 	}
 
-	// Token: 0x0600A01E RID: 40990 RVA: 0x003C6990 File Offset: 0x003C4B90
+	// Token: 0x0600A057 RID: 41047 RVA: 0x003C8EE0 File Offset: 0x003C70E0
 	public void Load(string _dir, string _filename)
 	{
 		try
@@ -150,12 +150,11 @@ public abstract class DatabaseWithFixedDS<KEY, DATA> where KEY : struct where DA
 		}
 		catch (Exception ex)
 		{
-			Log.Error(string.Concat(new string[] { "Could not load file '", _dir, "/", _filename, "': ", ex.Message }));
-			Log.Exception(ex);
+			Log.Exception(ex, string.Concat(new string[] { "Could not load file '", _dir, "/", _filename, "': ", ex.Message }), "Database", new SdtdErrorCodes?(SdtdErrorCodes.FileReadError));
 		}
 	}
 
-	// Token: 0x0600A01F RID: 40991 RVA: 0x003C6AC8 File Offset: 0x003C4CC8
+	// Token: 0x0600A058 RID: 41048 RVA: 0x003C9020 File Offset: 0x003C7220
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void read(BinaryReader _br, uint _version)
 	{
@@ -224,7 +223,7 @@ public abstract class DatabaseWithFixedDS<KEY, DATA> where KEY : struct where DA
 		}
 	}
 
-	// Token: 0x0600A020 RID: 40992 RVA: 0x003C6D14 File Offset: 0x003C4F14
+	// Token: 0x0600A059 RID: 41049 RVA: 0x003C926C File Offset: 0x003C746C
 	public void Save(string _dir, string _filename)
 	{
 		try
@@ -253,12 +252,11 @@ public abstract class DatabaseWithFixedDS<KEY, DATA> where KEY : struct where DA
 		}
 		catch (Exception ex)
 		{
-			Log.Error(string.Concat(new string[] { "Could not save file '", _dir, "/", _filename, "': ", ex.Message }));
-			Log.Exception(ex);
+			Log.Exception(ex, string.Concat(new string[] { "Could not save file '", _dir, "/", _filename, "': ", ex.Message }), "Database", new SdtdErrorCodes?(SdtdErrorCodes.FileWriteError));
 		}
 	}
 
-	// Token: 0x0600A021 RID: 40993 RVA: 0x003C6E44 File Offset: 0x003C5044
+	// Token: 0x0600A05A RID: 41050 RVA: 0x003C93A4 File Offset: 0x003C75A4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void write(BinaryWriter _bw)
 	{
@@ -313,75 +311,75 @@ public abstract class DatabaseWithFixedDS<KEY, DATA> where KEY : struct where DA
 		}
 	}
 
-	// Token: 0x0600A022 RID: 40994
+	// Token: 0x0600A05B RID: 41051
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public abstract KEY readKey(BinaryReader _br);
 
-	// Token: 0x0600A023 RID: 40995
+	// Token: 0x0600A05C RID: 41052
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public abstract void writeKey(BinaryWriter _bw, KEY _key);
 
-	// Token: 0x0600A024 RID: 40996
+	// Token: 0x0600A05D RID: 41053
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public abstract void copyFromRead(byte[] _dataRead, DATA _data);
 
-	// Token: 0x0600A025 RID: 40997
+	// Token: 0x0600A05E RID: 41054
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public abstract void copyToWrite(DATA _data, byte[] _dataWrite);
 
-	// Token: 0x0600A026 RID: 40998
+	// Token: 0x0600A05F RID: 41055
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public abstract DATA allocateDataStorage();
 
-	// Token: 0x0400793F RID: 31039
+	// Token: 0x04007963 RID: 31075
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cHeaderSize = 16;
 
-	// Token: 0x04007940 RID: 31040
+	// Token: 0x04007964 RID: 31076
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int VERSION = 3;
 
-	// Token: 0x04007941 RID: 31041
+	// Token: 0x04007965 RID: 31077
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int magicBytes;
 
-	// Token: 0x04007942 RID: 31042
+	// Token: 0x04007966 RID: 31078
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int sizeofKey;
 
-	// Token: 0x04007943 RID: 31043
+	// Token: 0x04007967 RID: 31079
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int maxCountOfDataSets;
 
-	// Token: 0x04007944 RID: 31044
+	// Token: 0x04007968 RID: 31080
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int oldMaxCountOfDataSets;
 
-	// Token: 0x04007945 RID: 31045
+	// Token: 0x04007969 RID: 31081
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int sizeOfDataSet;
 
-	// Token: 0x04007946 RID: 31046
+	// Token: 0x0400796A RID: 31082
 	[PublicizedFrom(EAccessModifier.Private)]
 	public KEY invalidKeyValue;
 
-	// Token: 0x04007947 RID: 31047
+	// Token: 0x0400796B RID: 31083
 	[PublicizedFrom(EAccessModifier.Private)]
 	public DictionaryKeyList<KEY, int> catalog = new DictionaryKeyList<KEY, int>();
 
-	// Token: 0x04007948 RID: 31048
+	// Token: 0x0400796C RID: 31084
 	[PublicizedFrom(EAccessModifier.Private)]
 	public DictionarySave<KEY, DATA> database = new DictionarySave<KEY, DATA>();
 
-	// Token: 0x04007949 RID: 31049
+	// Token: 0x0400796D RID: 31085
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<KEY, bool> dirty = new Dictionary<KEY, bool>();
 
-	// Token: 0x0400794A RID: 31050
+	// Token: 0x0400796E RID: 31086
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte[] arrayReadBuf;
 
-	// Token: 0x0400794B RID: 31051
+	// Token: 0x0400796F RID: 31087
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte[] arrayWriteBuf;
 }

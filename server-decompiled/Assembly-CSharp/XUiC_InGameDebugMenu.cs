@@ -4,12 +4,12 @@ using System.Diagnostics;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F61 RID: 3937
+// Token: 0x02000F63 RID: 3939
 [Preserve]
 public class XUiC_InGameDebugMenu : XUiController
 {
-	// Token: 0x17000E76 RID: 3702
-	// (get) Token: 0x06007AE0 RID: 31456 RVA: 0x002E8BED File Offset: 0x002E6DED
+	// Token: 0x17000E78 RID: 3704
+	// (get) Token: 0x06007B05 RID: 31493 RVA: 0x002EA2E1 File Offset: 0x002E84E1
 	public ChunkCluster ChunkCluster0
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -27,8 +27,8 @@ public class XUiC_InGameDebugMenu : XUiController
 		}
 	}
 
-	// Token: 0x17000E77 RID: 3703
-	// (get) Token: 0x06007AE1 RID: 31457 RVA: 0x002E8C1B File Offset: 0x002E6E1B
+	// Token: 0x17000E79 RID: 3705
+	// (get) Token: 0x06007B06 RID: 31494 RVA: 0x002EA30F File Offset: 0x002E850F
 	public bool HasWorld
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -38,7 +38,7 @@ public class XUiC_InGameDebugMenu : XUiController
 		}
 	}
 
-	// Token: 0x06007AE2 RID: 31458 RVA: 0x002E8C2C File Offset: 0x002E6E2C
+	// Token: 0x06007B07 RID: 31495 RVA: 0x002EA320 File Offset: 0x002E8520
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -62,7 +62,7 @@ public class XUiC_InGameDebugMenu : XUiController
 		return true;
 	}
 
-	// Token: 0x06007AE3 RID: 31459 RVA: 0x002E8CAC File Offset: 0x002E6EAC
+	// Token: 0x06007B08 RID: 31496 RVA: 0x002EA3A0 File Offset: 0x002E85A0
 	public override void Init()
 	{
 		base.Init();
@@ -201,7 +201,7 @@ public class XUiC_InGameDebugMenu : XUiController
 		}
 	}
 
-	// Token: 0x06007AE4 RID: 31460 RVA: 0x002E913C File Offset: 0x002E733C
+	// Token: 0x06007B09 RID: 31497 RVA: 0x002EA830 File Offset: 0x002E8A30
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnSuicide_Controller_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -214,7 +214,7 @@ public class XUiC_InGameDebugMenu : XUiController
 		GameManager.Instance.Pause(false);
 	}
 
-	// Token: 0x06007AE5 RID: 31461 RVA: 0x002E91AC File Offset: 0x002E73AC
+	// Token: 0x06007B0A RID: 31498 RVA: 0x002EA8A0 File Offset: 0x002E8AA0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void TeleportX_OnChangeHandler(XUiController _sender, string _text, bool _changeFromCode)
 	{
@@ -224,7 +224,7 @@ public class XUiC_InGameDebugMenu : XUiController
 		}
 	}
 
-	// Token: 0x06007AE6 RID: 31462 RVA: 0x002E91C5 File Offset: 0x002E73C5
+	// Token: 0x06007B0B RID: 31499 RVA: 0x002EA8B9 File Offset: 0x002E8AB9
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void TeleportZ_OnChangeHandler(XUiController _sender, string _text, bool _changeFromCode)
 	{
@@ -234,14 +234,14 @@ public class XUiC_InGameDebugMenu : XUiController
 		}
 	}
 
-	// Token: 0x06007AE7 RID: 31463 RVA: 0x002E91DE File Offset: 0x002E73DE
+	// Token: 0x06007B0C RID: 31500 RVA: 0x002EA8D2 File Offset: 0x002E8AD2
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Teleport_OnSubmitHandler(XUiController _sender, string _text)
 	{
 		this.BtnTeleport_Controller_OnPress(_sender, -1);
 	}
 
-	// Token: 0x06007AE8 RID: 31464 RVA: 0x002E91E8 File Offset: 0x002E73E8
+	// Token: 0x06007B0D RID: 31501 RVA: 0x002EA8DC File Offset: 0x002E8ADC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnTeleport_Controller_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -257,7 +257,7 @@ public class XUiC_InGameDebugMenu : XUiController
 		this.xui.playerUI.entityPlayer.Teleport(new Vector3((float)XUiC_InGameDebugMenu.lastTeleportX, 240f, (float)XUiC_InGameDebugMenu.lastTeleportZ), float.MinValue);
 	}
 
-	// Token: 0x06007AE9 RID: 31465 RVA: 0x002E9274 File Offset: 0x002E7474
+	// Token: 0x06007B0E RID: 31502 RVA: 0x002EA968 File Offset: 0x002E8B68
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnRecalcLight_Controller_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -301,7 +301,7 @@ public class XUiC_InGameDebugMenu : XUiController
 		}));
 	}
 
-	// Token: 0x06007AEA RID: 31466 RVA: 0x002E9444 File Offset: 0x002E7644
+	// Token: 0x06007B0F RID: 31503 RVA: 0x002EAB38 File Offset: 0x002E8D38
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnRecalcStability_Controller_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -329,7 +329,7 @@ public class XUiC_InGameDebugMenu : XUiController
 		});
 	}
 
-	// Token: 0x06007AEB RID: 31467 RVA: 0x002E9550 File Offset: 0x002E7750
+	// Token: 0x06007B10 RID: 31504 RVA: 0x002EAC44 File Offset: 0x002E8E44
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnReloadChunks_Controller_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -342,7 +342,7 @@ public class XUiC_InGameDebugMenu : XUiController
 		GameManager.Instance.World.UnloadEntities(GameManager.Instance.World.Entities.list, false);
 	}
 
-	// Token: 0x06007AEC RID: 31468 RVA: 0x002E95AE File Offset: 0x002E77AE
+	// Token: 0x06007B11 RID: 31505 RVA: 0x002EACA2 File Offset: 0x002E8EA2
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ToggleFlyMode_OnValueChanged(XUiC_ToggleButton _sender, bool _newValue)
 	{
@@ -352,7 +352,7 @@ public class XUiC_InGameDebugMenu : XUiController
 		}
 	}
 
-	// Token: 0x06007AED RID: 31469 RVA: 0x002E95E4 File Offset: 0x002E77E4
+	// Token: 0x06007B12 RID: 31506 RVA: 0x002EACD8 File Offset: 0x002E8ED8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ToggleGodMode_OnValueChanged(XUiC_ToggleButton _sender, bool _newValue)
 	{
@@ -374,7 +374,7 @@ public class XUiC_InGameDebugMenu : XUiController
 		action();
 	}
 
-	// Token: 0x06007AEE RID: 31470 RVA: 0x002E9626 File Offset: 0x002E7826
+	// Token: 0x06007B13 RID: 31507 RVA: 0x002EAD1A File Offset: 0x002E8F1A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ToggleNoCollisionMode_OnValueChanged(XUiC_ToggleButton _sender, bool _newValue)
 	{
@@ -384,7 +384,7 @@ public class XUiC_InGameDebugMenu : XUiController
 		}
 	}
 
-	// Token: 0x06007AEF RID: 31471 RVA: 0x002E965B File Offset: 0x002E785B
+	// Token: 0x06007B14 RID: 31508 RVA: 0x002EAD4F File Offset: 0x002E8F4F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void toggleInvisibleModeOnValueChanged(XUiC_ToggleButton _sender, bool _newValue)
 	{
@@ -394,35 +394,35 @@ public class XUiC_InGameDebugMenu : XUiController
 		}
 	}
 
-	// Token: 0x06007AF0 RID: 31472 RVA: 0x002E968B File Offset: 0x002E788B
+	// Token: 0x06007B15 RID: 31509 RVA: 0x002EAD7F File Offset: 0x002E8F7F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TogglePhysics_OnValueChanged(XUiC_ToggleButton _sender, bool _newValue)
 	{
 		GameManager.bPhysicsActive = _newValue;
 	}
 
-	// Token: 0x06007AF1 RID: 31473 RVA: 0x002E9693 File Offset: 0x002E7893
+	// Token: 0x06007B16 RID: 31510 RVA: 0x002EAD87 File Offset: 0x002E8F87
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ToggleWaterSim_OnValueChanged(XUiC_ToggleButton _sender, bool _newValue)
 	{
 		WaterSimulationNative.Instance.SetPaused(!_newValue);
 	}
 
-	// Token: 0x06007AF2 RID: 31474 RVA: 0x002E96A3 File Offset: 0x002E78A3
+	// Token: 0x06007B17 RID: 31511 RVA: 0x002EAD97 File Offset: 0x002E8F97
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ToggleDebugShaders_OnValueChanged(XUiC_ToggleButton _sender, bool _newValue)
 	{
 		MeshDescription.SetDebugStabilityShader(_newValue);
 	}
 
-	// Token: 0x06007AF3 RID: 31475 RVA: 0x002E96AB File Offset: 0x002E78AB
+	// Token: 0x06007B18 RID: 31512 RVA: 0x002EAD9F File Offset: 0x002E8F9F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ToggleLightPerformance_OnValueChanged(XUiC_ToggleButton _sender, bool _newValue)
 	{
 		LightViewer.SetEnabled(_newValue);
 	}
 
-	// Token: 0x06007AF4 RID: 31476 RVA: 0x002E96B4 File Offset: 0x002E78B4
+	// Token: 0x06007B19 RID: 31513 RVA: 0x002EADA8 File Offset: 0x002E8FA8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ToggleStabilityGlue_OnValueChanged(XUiC_ToggleButton _sender, bool _newValue)
 	{
@@ -441,7 +441,7 @@ public class XUiC_InGameDebugMenu : XUiController
 		}
 	}
 
-	// Token: 0x06007AF5 RID: 31477 RVA: 0x002E9702 File Offset: 0x002E7902
+	// Token: 0x06007B1A RID: 31514 RVA: 0x002EADF6 File Offset: 0x002E8FF6
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnPlaytestOnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -453,7 +453,7 @@ public class XUiC_InGameDebugMenu : XUiController
 		this.startPlaytest(XUiC_SaveDirtyPrefab.ESelectedAction.DontSave);
 	}
 
-	// Token: 0x06007AF6 RID: 31478 RVA: 0x002E973C File Offset: 0x002E793C
+	// Token: 0x06007B1B RID: 31515 RVA: 0x002EAE30 File Offset: 0x002E9030
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void startPlaytest(XUiC_SaveDirtyPrefab.ESelectedAction _action)
 	{
@@ -464,14 +464,14 @@ public class XUiC_InGameDebugMenu : XUiController
 		GameUtils.StartPlaytesting(GameUtils.IsPlaytesting() ? GamePrefs.GetString(EnumGamePrefs.GameName) : GamePrefs.GetString(EnumGamePrefs.LastLoadedPrefab));
 	}
 
-	// Token: 0x06007AF7 RID: 31479 RVA: 0x002E9762 File Offset: 0x002E7962
+	// Token: 0x06007B1C RID: 31516 RVA: 0x002EAE56 File Offset: 0x002E9056
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnBackToEditorOnPressed(XUiController _sender, int _mouseButton)
 	{
 		GameUtils.StartSinglePrefabEditing(null);
 	}
 
-	// Token: 0x06007AF8 RID: 31480 RVA: 0x002E976C File Offset: 0x002E796C
+	// Token: 0x06007B1D RID: 31517 RVA: 0x002EAE60 File Offset: 0x002E9060
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -511,54 +511,54 @@ public class XUiC_InGameDebugMenu : XUiController
 		base.RefreshBindings();
 	}
 
-	// Token: 0x04005B47 RID: 23367
+	// Token: 0x04005B5C RID: 23388
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int lastTeleportX;
 
-	// Token: 0x04005B48 RID: 23368
+	// Token: 0x04005B5D RID: 23389
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int lastTeleportZ;
 
-	// Token: 0x04005B49 RID: 23369
+	// Token: 0x04005B5E RID: 23390
 	public static string ID = "";
 
-	// Token: 0x04005B4A RID: 23370
+	// Token: 0x04005B5F RID: 23391
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ToggleButton togglePhysics;
 
-	// Token: 0x04005B4B RID: 23371
+	// Token: 0x04005B60 RID: 23392
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ToggleButton toggleWaterSim;
 
-	// Token: 0x04005B4C RID: 23372
+	// Token: 0x04005B61 RID: 23393
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ToggleButton toggleDebugShaders;
 
-	// Token: 0x04005B4D RID: 23373
+	// Token: 0x04005B62 RID: 23394
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ToggleButton toggleLightPerformance;
 
-	// Token: 0x04005B4E RID: 23374
+	// Token: 0x04005B63 RID: 23395
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ToggleButton toggleStabilityGlue;
 
-	// Token: 0x04005B4F RID: 23375
+	// Token: 0x04005B64 RID: 23396
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ToggleButton toggleFlyMode;
 
-	// Token: 0x04005B50 RID: 23376
+	// Token: 0x04005B65 RID: 23397
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ToggleButton toggleGodMode;
 
-	// Token: 0x04005B51 RID: 23377
+	// Token: 0x04005B66 RID: 23398
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ToggleButton toggleNoCollisionMode;
 
-	// Token: 0x04005B52 RID: 23378
+	// Token: 0x04005B67 RID: 23399
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ToggleButton toggleInvisibleMode;
 
-	// Token: 0x04005B53 RID: 23379
+	// Token: 0x04005B68 RID: 23400
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool showCamPositions;
 }

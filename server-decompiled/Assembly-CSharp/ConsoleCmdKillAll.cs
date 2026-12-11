@@ -2,32 +2,32 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000236 RID: 566
+// Token: 0x02000235 RID: 565
 [Preserve]
 public class ConsoleCmdKillAll : ConsoleCmdAbstract
 {
-	// Token: 0x060010EF RID: 4335 RVA: 0x0006BEB3 File Offset: 0x0006A0B3
+	// Token: 0x060010F9 RID: 4345 RVA: 0x0006BEAB File Offset: 0x0006A0AB
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "killall" };
 	}
 
-	// Token: 0x060010F0 RID: 4336 RVA: 0x0006BEC3 File Offset: 0x0006A0C3
+	// Token: 0x060010FA RID: 4346 RVA: 0x0006BEBB File Offset: 0x0006A0BB
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Kill all entities";
 	}
 
-	// Token: 0x060010F1 RID: 4337 RVA: 0x0006BECA File Offset: 0x0006A0CA
+	// Token: 0x060010FB RID: 4347 RVA: 0x0006BEC2 File Offset: 0x0006A0C2
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Kills all matching entities (but never players)\nUsage:\n   killall (all enemies)\n   killall alive (all EntityAlive types except vehicles and turrets)\n   killall all (all types)";
 	}
 
-	// Token: 0x060010F2 RID: 4338 RVA: 0x0006BED4 File Offset: 0x0006A0D4
+	// Token: 0x060010FC RID: 4348 RVA: 0x0006BECC File Offset: 0x0006A0CC
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		bool flag = _params.Count > 0 && _params[0].EqualsCaseInsensitive("alive");

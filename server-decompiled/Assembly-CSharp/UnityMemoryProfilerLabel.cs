@@ -6,7 +6,7 @@ using UnityEngine;
 // Token: 0x02000026 RID: 38
 public class UnityMemoryProfilerLabel : MonoBehaviour
 {
-	// Token: 0x0600010D RID: 269 RVA: 0x0000C013 File Offset: 0x0000A213
+	// Token: 0x0600010C RID: 268 RVA: 0x0000BE47 File Offset: 0x0000A047
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Awake()
 	{
@@ -20,7 +20,7 @@ public class UnityMemoryProfilerLabel : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600010E RID: 270 RVA: 0x0000C050 File Offset: 0x0000A250
+	// Token: 0x0600010D RID: 269 RVA: 0x0000BE84 File Offset: 0x0000A084
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnEnable()
 	{
@@ -43,7 +43,7 @@ public class UnityMemoryProfilerLabel : MonoBehaviour
 		this.verticesRecorder = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Vertices Count", 1, ProfilerRecorderOptions.Default);
 	}
 
-	// Token: 0x0600010F RID: 271 RVA: 0x0000C1F8 File Offset: 0x0000A3F8
+	// Token: 0x0600010E RID: 270 RVA: 0x0000C02C File Offset: 0x0000A22C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -136,7 +136,7 @@ public class UnityMemoryProfilerLabel : MonoBehaviour
 		this.label.text = this.sb.ToString();
 	}
 
-	// Token: 0x06000110 RID: 272 RVA: 0x0000C69C File Offset: 0x0000A89C
+	// Token: 0x0600010F RID: 271 RVA: 0x0000C4D0 File Offset: 0x0000A6D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDisable()
 	{
@@ -157,7 +157,7 @@ public class UnityMemoryProfilerLabel : MonoBehaviour
 		this.verticesRecorder.Dispose();
 	}
 
-	// Token: 0x06000111 RID: 273 RVA: 0x0000C750 File Offset: 0x0000A950
+	// Token: 0x06000110 RID: 272 RVA: 0x0000C584 File Offset: 0x0000A784
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string ToSize(long _value, UnityMemoryProfilerLabel.SiSizeUnits _unit)
 	{

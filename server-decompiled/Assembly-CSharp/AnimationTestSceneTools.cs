@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001564 RID: 5476
+// Token: 0x02001569 RID: 5481
 public class AnimationTestSceneTools : MonoBehaviour
 {
-	// Token: 0x0600AB58 RID: 43864 RVA: 0x003FEF26 File Offset: 0x003FD126
+	// Token: 0x0600AB91 RID: 43921 RVA: 0x00401706 File Offset: 0x003FF906
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
@@ -12,7 +12,7 @@ public class AnimationTestSceneTools : MonoBehaviour
 		this.weaponPrefabCount = this.weaponPrefabs.Length;
 	}
 
-	// Token: 0x0600AB59 RID: 43865 RVA: 0x003FEF44 File Offset: 0x003FD144
+	// Token: 0x0600AB92 RID: 43922 RVA: 0x00401724 File Offset: 0x003FF924
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -98,7 +98,7 @@ public class AnimationTestSceneTools : MonoBehaviour
 		this.anim.SetFloat("Forward", this.forward);
 	}
 
-	// Token: 0x0600AB5A RID: 43866 RVA: 0x003FF19C File Offset: 0x003FD39C
+	// Token: 0x0600AB93 RID: 43923 RVA: 0x0040197C File Offset: 0x003FFB7C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void attachWeapon(int weaponPrefabIndex)
 	{
@@ -114,7 +114,7 @@ public class AnimationTestSceneTools : MonoBehaviour
 		this.anim.SetInteger("WeaponHoldType", this.weaponHoldTypes[weaponPrefabIndex]);
 	}
 
-	// Token: 0x0600AB5B RID: 43867 RVA: 0x003FF23C File Offset: 0x003FD43C
+	// Token: 0x0600AB94 RID: 43924 RVA: 0x00401A1C File Offset: 0x003FFC1C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void removeAllWeapons()
 	{
@@ -129,7 +129,7 @@ public class AnimationTestSceneTools : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AB5C RID: 43868 RVA: 0x003FF298 File Offset: 0x003FD498
+	// Token: 0x0600AB95 RID: 43925 RVA: 0x00401A78 File Offset: 0x003FFC78
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateYLook()
 	{
@@ -141,156 +141,156 @@ public class AnimationTestSceneTools : MonoBehaviour
 		this.anim.SetFloat("YLook", this.mousePosY);
 	}
 
-	// Token: 0x04007F21 RID: 32545
+	// Token: 0x04007F45 RID: 32581
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Animator anim;
 
-	// Token: 0x04007F22 RID: 32546
+	// Token: 0x04007F46 RID: 32582
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int layerIndex;
 
-	// Token: 0x04007F23 RID: 32547
+	// Token: 0x04007F47 RID: 32583
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float oneHandMeleeTargetWeight;
 
-	// Token: 0x04007F24 RID: 32548
+	// Token: 0x04007F48 RID: 32584
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float oneHandPistolTargetWeight;
 
-	// Token: 0x04007F25 RID: 32549
+	// Token: 0x04007F49 RID: 32585
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int maxLayers;
 
-	// Token: 0x04007F26 RID: 32550
+	// Token: 0x04007F4A RID: 32586
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float layerWeight;
 
-	// Token: 0x04007F27 RID: 32551
+	// Token: 0x04007F4B RID: 32587
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float turnRate = 200f;
 
-	// Token: 0x04007F28 RID: 32552
+	// Token: 0x04007F4C RID: 32588
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int totalModels;
 
-	// Token: 0x04007F29 RID: 32553
+	// Token: 0x04007F4D RID: 32589
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int currentModel = 1;
 
-	// Token: 0x04007F2A RID: 32554
+	// Token: 0x04007F4E RID: 32590
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int weaponPrefabIndex;
 
-	// Token: 0x04007F2B RID: 32555
+	// Token: 0x04007F4F RID: 32591
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int weaponJointChildrenCount;
 
-	// Token: 0x04007F2C RID: 32556
+	// Token: 0x04007F50 RID: 32592
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float currOneHandMeleeWeight;
 
-	// Token: 0x04007F2D RID: 32557
+	// Token: 0x04007F51 RID: 32593
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float currOneHandPistolWeight;
 
-	// Token: 0x04007F2E RID: 32558
+	// Token: 0x04007F52 RID: 32594
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool isCrouching;
 
-	// Token: 0x04007F2F RID: 32559
+	// Token: 0x04007F53 RID: 32595
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int weaponPrefabCount;
 
-	// Token: 0x04007F30 RID: 32560
+	// Token: 0x04007F54 RID: 32596
 	public GameObject[] weaponPrefabs;
 
-	// Token: 0x04007F31 RID: 32561
+	// Token: 0x04007F55 RID: 32597
 	public int[] weaponHoldTypes;
 
-	// Token: 0x04007F32 RID: 32562
+	// Token: 0x04007F56 RID: 32598
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float[] locomotionSpeeds = new float[] { 0f, 2.08f, 4.2f };
 
-	// Token: 0x04007F33 RID: 32563
+	// Token: 0x04007F57 RID: 32599
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int locomotionState;
 
-	// Token: 0x04007F34 RID: 32564
+	// Token: 0x04007F58 RID: 32600
 	public Transform weaponJoint;
 
-	// Token: 0x04007F35 RID: 32565
+	// Token: 0x04007F59 RID: 32601
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public GameObject existingChild;
 
-	// Token: 0x04007F36 RID: 32566
+	// Token: 0x04007F5A RID: 32602
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public GameObject newWeapon;
 
-	// Token: 0x04007F37 RID: 32567
+	// Token: 0x04007F5B RID: 32603
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float mousePosXRatio;
 
-	// Token: 0x04007F38 RID: 32568
+	// Token: 0x04007F5C RID: 32604
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float mousePosYRatio;
 
-	// Token: 0x04007F39 RID: 32569
+	// Token: 0x04007F5D RID: 32605
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float mousePosX;
 
-	// Token: 0x04007F3A RID: 32570
+	// Token: 0x04007F5E RID: 32606
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float mousePosY;
 
-	// Token: 0x04007F3B RID: 32571
+	// Token: 0x04007F5F RID: 32607
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float forward;
 
-	// Token: 0x04007F3C RID: 32572
+	// Token: 0x04007F60 RID: 32608
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float forwardGoal;
 
-	// Token: 0x04007F3D RID: 32573
+	// Token: 0x04007F61 RID: 32609
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float strafe;
 
-	// Token: 0x04007F3E RID: 32574
+	// Token: 0x04007F62 RID: 32610
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float YLook;
 
-	// Token: 0x04007F3F RID: 32575
+	// Token: 0x04007F63 RID: 32611
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float horizontalMax = 4.2f;
 
-	// Token: 0x04007F40 RID: 32576
+	// Token: 0x04007F64 RID: 32612
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float verticalMax = 4.2f;

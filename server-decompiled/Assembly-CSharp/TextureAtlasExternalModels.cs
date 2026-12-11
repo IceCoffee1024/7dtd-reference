@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine.Scripting;
 
-// Token: 0x02000BE1 RID: 3041
+// Token: 0x02000BE2 RID: 3042
 [Preserve]
 public class TextureAtlasExternalModels : TextureAtlas
 {
-	// Token: 0x06005B33 RID: 23347 RVA: 0x002344F0 File Offset: 0x002326F0
+	// Token: 0x06005B53 RID: 23379 RVA: 0x002357E4 File Offset: 0x002339E4
 	public override bool LoadTextureAtlas(int _idx, MeshDescriptionCollection _tac, bool _bLoadTextures)
 	{
 		bool flag;
@@ -41,6 +41,6 @@ public class TextureAtlasExternalModels : TextureAtlas
 		return flag;
 	}
 
-	// Token: 0x04004710 RID: 18192
+	// Token: 0x04004721 RID: 18209
 	public Dictionary<string, VoxelMeshExt3dModel> Meshes = new Dictionary<string, VoxelMeshExt3dModel>();
 }

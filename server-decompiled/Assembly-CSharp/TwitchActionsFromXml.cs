@@ -5,10 +5,10 @@ using System.Globalization;
 using System.Xml.Linq;
 using Twitch;
 
-// Token: 0x02000D55 RID: 3413
+// Token: 0x02000D56 RID: 3414
 public class TwitchActionsFromXml
 {
-	// Token: 0x0600672B RID: 26411 RVA: 0x0028ED11 File Offset: 0x0028CF11
+	// Token: 0x0600674C RID: 26444 RVA: 0x002900A1 File Offset: 0x0028E2A1
 	public static IEnumerator CreateTwitchActions(XmlFile xmlFile)
 	{
 		XElement root = xmlFile.XmlDoc.Root;
@@ -111,7 +111,7 @@ public class TwitchActionsFromXml
 		yield break;
 	}
 
-	// Token: 0x0600672C RID: 26412 RVA: 0x0028ED20 File Offset: 0x0028CF20
+	// Token: 0x0600674D RID: 26445 RVA: 0x002900B0 File Offset: 0x0028E2B0
 	public static IEnumerator CreateTwitchEvents(XmlFile xmlFile)
 	{
 		XElement root = xmlFile.XmlDoc.Root;
@@ -177,7 +177,7 @@ public class TwitchActionsFromXml
 		yield break;
 	}
 
-	// Token: 0x0600672D RID: 26413 RVA: 0x0028ED30 File Offset: 0x0028CF30
+	// Token: 0x0600674E RID: 26446 RVA: 0x002900C0 File Offset: 0x0028E2C0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void HandleTwitchSettings(XElement e)
 	{
@@ -284,13 +284,13 @@ public class TwitchActionsFromXml
 		}
 	}
 
-	// Token: 0x0600672E RID: 26414 RVA: 0x0028F104 File Offset: 0x0028D304
+	// Token: 0x0600674F RID: 26447 RVA: 0x00290494 File Offset: 0x0028E694
 	public static void Reload(XmlFile xmlFile)
 	{
 		ThreadManager.RunCoroutineSync(TwitchActionsFromXml.CreateTwitchActions(xmlFile));
 	}
 
-	// Token: 0x0600672F RID: 26415 RVA: 0x0028F111 File Offset: 0x0028D311
+	// Token: 0x06006750 RID: 26448 RVA: 0x002904A1 File Offset: 0x0028E6A1
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static DynamicProperties HandleExtends(TwitchAction extendedClass)
 	{
@@ -303,7 +303,7 @@ public class TwitchActionsFromXml
 		return null;
 	}
 
-	// Token: 0x06006730 RID: 26416 RVA: 0x0028F134 File Offset: 0x0028D334
+	// Token: 0x06006751 RID: 26449 RVA: 0x002904C4 File Offset: 0x0028E6C4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseActionsPreset(XElement e)
 	{
@@ -362,7 +362,7 @@ public class TwitchActionsFromXml
 		TwitchManager.Current.AddTwitchActionPreset(twitchActionPreset);
 	}
 
-	// Token: 0x06006731 RID: 26417 RVA: 0x0028F3A0 File Offset: 0x0028D5A0
+	// Token: 0x06006752 RID: 26450 RVA: 0x00290730 File Offset: 0x0028E930
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseCooldownModifier(XElement e, TwitchActionPreset actionPreset)
 	{
@@ -386,7 +386,7 @@ public class TwitchActionsFromXml
 		actionPreset.AddCooldownModifier(twitchActionCooldownModifier);
 	}
 
-	// Token: 0x06006732 RID: 26418 RVA: 0x0028F46C File Offset: 0x0028D66C
+	// Token: 0x06006753 RID: 26451 RVA: 0x002907FC File Offset: 0x0028E9FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseVotesPreset(XElement e)
 	{
@@ -426,7 +426,7 @@ public class TwitchActionsFromXml
 		TwitchManager.Current.AddTwitchVotePreset(twitchVotePreset);
 	}
 
-	// Token: 0x06006733 RID: 26419 RVA: 0x0028F600 File Offset: 0x0028D800
+	// Token: 0x06006754 RID: 26452 RVA: 0x00290990 File Offset: 0x0028EB90
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseTwitchActions(XElement e)
 	{
@@ -480,7 +480,7 @@ public class TwitchActionsFromXml
 		}
 	}
 
-	// Token: 0x06006734 RID: 26420 RVA: 0x0028F764 File Offset: 0x0028D964
+	// Token: 0x06006755 RID: 26453 RVA: 0x00290AF4 File Offset: 0x0028ECF4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static DynamicProperties HandleExtends(TwitchVote extendedClass)
 	{
@@ -493,7 +493,7 @@ public class TwitchActionsFromXml
 		return null;
 	}
 
-	// Token: 0x06006735 RID: 26421 RVA: 0x0028F788 File Offset: 0x0028D988
+	// Token: 0x06006756 RID: 26454 RVA: 0x00290B18 File Offset: 0x0028ED18
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseVoteEntry(XElement e)
 	{
@@ -539,7 +539,7 @@ public class TwitchActionsFromXml
 		TwitchActionManager.Current.AddVoteClass(twitchVote2);
 	}
 
-	// Token: 0x06006736 RID: 26422 RVA: 0x0028F8C8 File Offset: 0x0028DAC8
+	// Token: 0x06006757 RID: 26455 RVA: 0x00290C58 File Offset: 0x0028EE58
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseCommandPermission(XElement e)
 	{
@@ -552,7 +552,7 @@ public class TwitchActionsFromXml
 		BaseTwitchCommand.AddCommandPermissionOverride(attribute, permissionLevels);
 	}
 
-	// Token: 0x06006737 RID: 26423 RVA: 0x0028F928 File Offset: 0x0028DB28
+	// Token: 0x06006758 RID: 26456 RVA: 0x00290CB8 File Offset: 0x0028EEB8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseVoteTypeEntry(XElement e)
 	{
@@ -574,7 +574,7 @@ public class TwitchActionsFromXml
 		TwitchManager.Current.VotingManager.AddVoteType(twitchVoteType);
 	}
 
-	// Token: 0x06006738 RID: 26424 RVA: 0x0028F9C4 File Offset: 0x0028DBC4
+	// Token: 0x06006759 RID: 26457 RVA: 0x00290D54 File Offset: 0x0028EF54
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseCooldownPreset(XElement e)
 	{
@@ -603,7 +603,7 @@ public class TwitchActionsFromXml
 		TwitchManager.Current.AddCooldownPreset(cooldownPreset);
 	}
 
-	// Token: 0x06006739 RID: 26425 RVA: 0x0028FA88 File Offset: 0x0028DC88
+	// Token: 0x0600675A RID: 26458 RVA: 0x00290E18 File Offset: 0x0028F018
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseCooldownEntry(XElement e, CooldownPreset preset)
 	{
@@ -637,7 +637,7 @@ public class TwitchActionsFromXml
 		}
 	}
 
-	// Token: 0x0600673A RID: 26426 RVA: 0x0028FB84 File Offset: 0x0028DD84
+	// Token: 0x0600675B RID: 26459 RVA: 0x00290F14 File Offset: 0x0028F114
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseRandomGroup(XElement e)
 	{
@@ -657,7 +657,7 @@ public class TwitchActionsFromXml
 		}
 	}
 
-	// Token: 0x0600673B RID: 26427 RVA: 0x0028FC00 File Offset: 0x0028DE00
+	// Token: 0x0600675C RID: 26460 RVA: 0x00290F90 File Offset: 0x0028F190
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseCooldownAddition(XElement e, TwitchAction action, TwitchVote vote)
 	{
@@ -700,7 +700,7 @@ public class TwitchActionsFromXml
 		}
 	}
 
-	// Token: 0x0600673C RID: 26428 RVA: 0x0028FCE8 File Offset: 0x0028DEE8
+	// Token: 0x0600675D RID: 26461 RVA: 0x00291078 File Offset: 0x0028F278
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static BaseTwitchRequirement ParseRequirement(XElement e)
 	{
@@ -744,7 +744,7 @@ public class TwitchActionsFromXml
 		return baseTwitchRequirement;
 	}
 
-	// Token: 0x0600673D RID: 26429 RVA: 0x0028FDF8 File Offset: 0x0028DFF8
+	// Token: 0x0600675E RID: 26462 RVA: 0x00291188 File Offset: 0x0028F388
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseRequirement(XElement e, TwitchAction action)
 	{
@@ -755,7 +755,7 @@ public class TwitchActionsFromXml
 		}
 	}
 
-	// Token: 0x0600673E RID: 26430 RVA: 0x0028FE18 File Offset: 0x0028E018
+	// Token: 0x0600675F RID: 26463 RVA: 0x002911A8 File Offset: 0x0028F3A8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseRequirement(XElement e, TwitchVote vote)
 	{
@@ -766,7 +766,7 @@ public class TwitchActionsFromXml
 		}
 	}
 
-	// Token: 0x0600673F RID: 26431 RVA: 0x0028FE38 File Offset: 0x0028E038
+	// Token: 0x06006760 RID: 26464 RVA: 0x002911C8 File Offset: 0x0028F3C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseEventsPreset(XElement e, string nodeName)
 	{
@@ -802,7 +802,7 @@ public class TwitchActionsFromXml
 		TwitchManager.Current.AddTwitchEventPreset(twitchEventPreset);
 	}
 
-	// Token: 0x06006740 RID: 26432 RVA: 0x0028FF8C File Offset: 0x0028E18C
+	// Token: 0x06006761 RID: 26465 RVA: 0x0029131C File Offset: 0x0028F51C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseEvent(XElement e, string nodeName)
 	{
@@ -893,7 +893,7 @@ public class TwitchActionsFromXml
 		}
 	}
 
-	// Token: 0x06006741 RID: 26433 RVA: 0x002902FC File Offset: 0x0028E4FC
+	// Token: 0x06006762 RID: 26466 RVA: 0x0029168C File Offset: 0x0028F88C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseHypeTrainEvent(XElement e, string nodeName)
 	{
@@ -983,7 +983,7 @@ public class TwitchActionsFromXml
 		}
 	}
 
-	// Token: 0x06006742 RID: 26434 RVA: 0x002906B8 File Offset: 0x0028E8B8
+	// Token: 0x06006763 RID: 26467 RVA: 0x00291A48 File Offset: 0x0028FC48
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseCreatorGoalEvent(XElement e, string nodeName)
 	{
@@ -1073,7 +1073,7 @@ public class TwitchActionsFromXml
 		}
 	}
 
-	// Token: 0x06006743 RID: 26435 RVA: 0x00290A50 File Offset: 0x0028EC50
+	// Token: 0x06006764 RID: 26468 RVA: 0x00291DE0 File Offset: 0x0028FFE0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseSubEvent(XElement e, string nodeName)
 	{
@@ -1167,7 +1167,7 @@ public class TwitchActionsFromXml
 		}
 	}
 
-	// Token: 0x06006744 RID: 26436 RVA: 0x00290E0C File Offset: 0x0028F00C
+	// Token: 0x06006765 RID: 26469 RVA: 0x0029219C File Offset: 0x0029039C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseChannelPointEvent(XElement e)
 	{

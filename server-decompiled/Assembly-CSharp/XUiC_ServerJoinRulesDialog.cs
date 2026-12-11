@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x0200103E RID: 4158
+// Token: 0x02001040 RID: 4160
 [Preserve]
 public class XUiC_ServerJoinRulesDialog : XUiController
 {
-	// Token: 0x060082D9 RID: 33497 RVA: 0x0031CF5C File Offset: 0x0031B15C
+	// Token: 0x060082FF RID: 33535 RVA: 0x0031E884 File Offset: 0x0031CA84
 	public override void Init()
 	{
 		base.Init();
@@ -24,7 +24,7 @@ public class XUiC_ServerJoinRulesDialog : XUiController
 		}
 	}
 
-	// Token: 0x060082DA RID: 33498 RVA: 0x0031CFED File Offset: 0x0031B1ED
+	// Token: 0x06008300 RID: 33536 RVA: 0x0031E915 File Offset: 0x0031CB15
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -32,7 +32,7 @@ public class XUiC_ServerJoinRulesDialog : XUiController
 		base.GetChildById("btnLeave").SelectCursorElement(false, false);
 	}
 
-	// Token: 0x060082DB RID: 33499 RVA: 0x0031D01E File Offset: 0x0031B21E
+	// Token: 0x06008301 RID: 33537 RVA: 0x0031E946 File Offset: 0x0031CB46
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnLeave_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -40,7 +40,7 @@ public class XUiC_ServerJoinRulesDialog : XUiController
 		SingletonMonoBehaviour<ConnectionManager>.Instance.Disconnect();
 	}
 
-	// Token: 0x060082DC RID: 33500 RVA: 0x0031D046 File Offset: 0x0031B246
+	// Token: 0x06008302 RID: 33538 RVA: 0x0031E96E File Offset: 0x0031CB6E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnSpawn_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -48,7 +48,7 @@ public class XUiC_ServerJoinRulesDialog : XUiController
 		GameManager.Instance.DoSpawn();
 	}
 
-	// Token: 0x060082DD RID: 33501 RVA: 0x0031D070 File Offset: 0x0031B270
+	// Token: 0x06008303 RID: 33539 RVA: 0x0031E998 File Offset: 0x0031CB98
 	public static void Show(LocalPlayerUI _playerUi, string _confirmationText)
 	{
 		XUiC_ServerJoinRulesDialog childByType = _playerUi.xui.FindWindowGroupByName(XUiC_ServerJoinRulesDialog.ID).GetChildByType<XUiC_ServerJoinRulesDialog>();
@@ -59,10 +59,10 @@ public class XUiC_ServerJoinRulesDialog : XUiController
 		_playerUi.windowManager.Open(XUiC_ServerJoinRulesDialog.ID, true, true);
 	}
 
-	// Token: 0x04006104 RID: 24836
+	// Token: 0x04006119 RID: 24857
 	public static string ID = "";
 
-	// Token: 0x04006105 RID: 24837
+	// Token: 0x0400611A RID: 24858
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label labelConfirmationText;
 }

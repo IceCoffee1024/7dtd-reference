@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Xml.Linq;
 using UnityEngine.Scripting;
 
-// Token: 0x02000696 RID: 1686
+// Token: 0x02000695 RID: 1685
 [Preserve]
 public class ProgressionLevel : TargetedCompareRequirementBase
 {
-	// Token: 0x06003587 RID: 13703 RVA: 0x00161BA8 File Offset: 0x0015FDA8
+	// Token: 0x0600359E RID: 13726 RVA: 0x00162180 File Offset: 0x00160380
 	public override bool IsValid(MinEventParams _params)
 	{
 		if (!base.IsValid(_params))
@@ -29,7 +29,7 @@ public class ProgressionLevel : TargetedCompareRequirementBase
 		return false;
 	}
 
-	// Token: 0x06003588 RID: 13704 RVA: 0x00161C44 File Offset: 0x0015FE44
+	// Token: 0x0600359F RID: 13727 RVA: 0x0016221C File Offset: 0x0016041C
 	public override void GetInfoStrings(ref List<string> list)
 	{
 		list.Add(string.Format("'{1}' level {0} {2} {3}", new object[]
@@ -41,7 +41,7 @@ public class ProgressionLevel : TargetedCompareRequirementBase
 		}));
 	}
 
-	// Token: 0x06003589 RID: 13705 RVA: 0x00161CA4 File Offset: 0x0015FEA4
+	// Token: 0x060035A0 RID: 13728 RVA: 0x0016227C File Offset: 0x0016047C
 	public override bool ParseXAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXAttribute(_attribute);
@@ -54,15 +54,15 @@ public class ProgressionLevel : TargetedCompareRequirementBase
 		return flag;
 	}
 
-	// Token: 0x04002B5F RID: 11103
+	// Token: 0x04002B69 RID: 11113
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string progressionName = string.Empty;
 
-	// Token: 0x04002B60 RID: 11104
+	// Token: 0x04002B6A RID: 11114
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int progressionId;
 
-	// Token: 0x04002B61 RID: 11105
+	// Token: 0x04002B6B RID: 11115
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ProgressionValue pv;
 }

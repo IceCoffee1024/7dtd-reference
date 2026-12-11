@@ -8,12 +8,12 @@ using Noemax.GZip;
 using Platform;
 using UnityEngine;
 
-// Token: 0x02001297 RID: 4759
+// Token: 0x0200129C RID: 4764
 public static class Localization
 {
-	// Token: 0x17001225 RID: 4645
-	// (get) Token: 0x060096F1 RID: 38641 RVA: 0x0038E970 File Offset: 0x0038CB70
-	// (set) Token: 0x060096F2 RID: 38642 RVA: 0x0038E977 File Offset: 0x0038CB77
+	// Token: 0x17001229 RID: 4649
+	// (get) Token: 0x06009726 RID: 38694 RVA: 0x00390C2C File Offset: 0x0038EE2C
+	// (set) Token: 0x06009727 RID: 38695 RVA: 0x00390C33 File Offset: 0x0038EE33
 	public static bool LocalizationChecks
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
@@ -21,12 +21,12 @@ public static class Localization
 	}
 
 	// Token: 0x140000FA RID: 250
-	// (add) Token: 0x060096F3 RID: 38643 RVA: 0x0038E980 File Offset: 0x0038CB80
-	// (remove) Token: 0x060096F4 RID: 38644 RVA: 0x0038E9B4 File Offset: 0x0038CBB4
+	// (add) Token: 0x06009728 RID: 38696 RVA: 0x00390C3C File Offset: 0x0038EE3C
+	// (remove) Token: 0x06009729 RID: 38697 RVA: 0x00390C70 File Offset: 0x0038EE70
 	public static event Action<string> LanguageSelected;
 
-	// Token: 0x17001226 RID: 4646
-	// (get) Token: 0x060096F5 RID: 38645 RVA: 0x0038E9E7 File Offset: 0x0038CBE7
+	// Token: 0x1700122A RID: 4650
+	// (get) Token: 0x0600972A RID: 38698 RVA: 0x00390CA3 File Offset: 0x0038EEA3
 	public static Dictionary<string, string[]> Dictionary
 	{
 		get
@@ -36,8 +36,8 @@ public static class Localization
 		}
 	}
 
-	// Token: 0x17001227 RID: 4647
-	// (get) Token: 0x060096F6 RID: 38646 RVA: 0x0038E9F4 File Offset: 0x0038CBF4
+	// Token: 0x1700122B RID: 4651
+	// (get) Token: 0x0600972B RID: 38699 RVA: 0x00390CB0 File Offset: 0x0038EEB0
 	public static string[] KnownLanguages
 	{
 		get
@@ -47,9 +47,9 @@ public static class Localization
 		}
 	}
 
-	// Token: 0x17001228 RID: 4648
-	// (get) Token: 0x060096F7 RID: 38647 RVA: 0x0038EA06 File Offset: 0x0038CC06
-	// (set) Token: 0x060096F8 RID: 38648 RVA: 0x0038EA42 File Offset: 0x0038CC42
+	// Token: 0x1700122C RID: 4652
+	// (get) Token: 0x0600972C RID: 38700 RVA: 0x00390CC2 File Offset: 0x0038EEC2
+	// (set) Token: 0x0600972D RID: 38701 RVA: 0x00390CFE File Offset: 0x0038EEFE
 	public static string ActiveLanguage
 	{
 		get
@@ -71,8 +71,8 @@ public static class Localization
 		}
 	}
 
-	// Token: 0x17001229 RID: 4649
-	// (get) Token: 0x060096F9 RID: 38649 RVA: 0x0038EA54 File Offset: 0x0038CC54
+	// Token: 0x1700122D RID: 4653
+	// (get) Token: 0x0600972E RID: 38702 RVA: 0x00390D10 File Offset: 0x0038EF10
 	public static string RequestedLanguage
 	{
 		get
@@ -90,8 +90,8 @@ public static class Localization
 		}
 	}
 
-	// Token: 0x1700122A RID: 4650
-	// (get) Token: 0x060096FA RID: 38650 RVA: 0x0038EA8D File Offset: 0x0038CC8D
+	// Token: 0x1700122E RID: 4654
+	// (get) Token: 0x0600972F RID: 38703 RVA: 0x00390D49 File Offset: 0x0038EF49
 	public static int TotalKeys
 	{
 		get
@@ -101,16 +101,16 @@ public static class Localization
 		}
 	}
 
-	// Token: 0x1700122B RID: 4651
-	// (get) Token: 0x060096FB RID: 38651 RVA: 0x0038EA9F File Offset: 0x0038CC9F
-	// (set) Token: 0x060096FC RID: 38652 RVA: 0x0038EAA6 File Offset: 0x0038CCA6
+	// Token: 0x1700122F RID: 4655
+	// (get) Token: 0x06009730 RID: 38704 RVA: 0x00390D5B File Offset: 0x0038EF5B
+	// (set) Token: 0x06009731 RID: 38705 RVA: 0x00390D62 File Offset: 0x0038EF62
 	public static byte[] PatchedData
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x060096FD RID: 38653 RVA: 0x0038EAAE File Offset: 0x0038CCAE
+	// Token: 0x06009732 RID: 38706 RVA: 0x00390D6A File Offset: 0x0038EF6A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void checkLoaded(bool _throwExc = false)
 	{
@@ -124,7 +124,7 @@ public static class Localization
 		}
 	}
 
-	// Token: 0x060096FE RID: 38654 RVA: 0x0038EAD8 File Offset: 0x0038CCD8
+	// Token: 0x06009733 RID: 38707 RVA: 0x00390D94 File Offset: 0x0038EF94
 	public static void Init()
 	{
 		if (Localization.initialized)
@@ -160,13 +160,13 @@ public static class Localization
 		Localization.LocalizationChecks = GameUtils.GetLaunchArgument("localizationchecks") != null;
 	}
 
-	// Token: 0x060096FF RID: 38655 RVA: 0x0038EB8A File Offset: 0x0038CD8A
+	// Token: 0x06009734 RID: 38708 RVA: 0x00390E46 File Offset: 0x0038F046
 	public static bool ReloadBaseLocalization()
 	{
 		return Localization.LoadAndSelectLanguage(true);
 	}
 
-	// Token: 0x06009700 RID: 38656 RVA: 0x0038EB92 File Offset: 0x0038CD92
+	// Token: 0x06009735 RID: 38709 RVA: 0x00390E4E File Offset: 0x0038F04E
 	public static bool LoadAndSelectLanguage(bool _forceReload = false)
 	{
 		if (_forceReload)
@@ -177,7 +177,7 @@ public static class Localization
 		return (Localization.mDictionary != null || Localization.loadBaseDictionaries()) && Localization.selectLanguage();
 	}
 
-	// Token: 0x06009701 RID: 38657 RVA: 0x0038EBB8 File Offset: 0x0038CDB8
+	// Token: 0x06009736 RID: 38710 RVA: 0x00390E74 File Offset: 0x0038F074
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool loadBaseDictionaries()
 	{
@@ -196,7 +196,7 @@ public static class Localization
 		return true;
 	}
 
-	// Token: 0x06009702 RID: 38658 RVA: 0x0038EC24 File Offset: 0x0038CE24
+	// Token: 0x06009737 RID: 38711 RVA: 0x00390EE0 File Offset: 0x0038F0E0
 	public static bool LoadPatchDictionaries(string _modName, string _folder, bool _loadingInGame)
 	{
 		Localization.checkLoaded(true);
@@ -214,7 +214,7 @@ public static class Localization
 		return true;
 	}
 
-	// Token: 0x06009703 RID: 38659 RVA: 0x0038EC80 File Offset: 0x0038CE80
+	// Token: 0x06009738 RID: 38712 RVA: 0x00390F3C File Offset: 0x0038F13C
 	public static bool LoadServerPatchDictionary(byte[] _data)
 	{
 		Localization.checkLoaded(true);
@@ -227,7 +227,7 @@ public static class Localization
 		return true;
 	}
 
-	// Token: 0x06009704 RID: 38660 RVA: 0x0038ECA8 File Offset: 0x0038CEA8
+	// Token: 0x06009739 RID: 38713 RVA: 0x00390F64 File Offset: 0x0038F164
 	public static void UnloadMetaData()
 	{
 		string[] array;
@@ -274,7 +274,7 @@ public static class Localization
 		}
 	}
 
-	// Token: 0x06009705 RID: 38661 RVA: 0x0038EDC0 File Offset: 0x0038CFC0
+	// Token: 0x0600973A RID: 38714 RVA: 0x0039107C File Offset: 0x0038F27C
 	public static void UnloadUnusedLanguages()
 	{
 		string[] array;
@@ -317,7 +317,7 @@ public static class Localization
 		}
 	}
 
-	// Token: 0x06009706 RID: 38662 RVA: 0x0038EEC4 File Offset: 0x0038D0C4
+	// Token: 0x0600973B RID: 38715 RVA: 0x00391180 File Offset: 0x0038F380
 	[PublicizedFrom(EAccessModifier.Private)]
 	[return: TupleElementNames(new string[] { "defaultLanguage", "userLanguage" })]
 	public static ValueTuple<int, int> findUserLanguageColumns(string[] _headerColumns, string _userLanguage)
@@ -342,7 +342,7 @@ public static class Localization
 		return new ValueTuple<int, int>(num2, num);
 	}
 
-	// Token: 0x06009707 RID: 38663 RVA: 0x0038EF18 File Offset: 0x0038D118
+	// Token: 0x0600973C RID: 38716 RVA: 0x003911D4 File Offset: 0x0038F3D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool selectLanguage()
 	{
@@ -364,7 +364,7 @@ public static class Localization
 		return Localization.currentLanguageIndex >= 0;
 	}
 
-	// Token: 0x06009708 RID: 38664 RVA: 0x0038EF8C File Offset: 0x0038D18C
+	// Token: 0x0600973D RID: 38717 RVA: 0x00391248 File Offset: 0x0038F448
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void updateLanguages()
 	{
@@ -383,7 +383,7 @@ public static class Localization
 		}
 	}
 
-	// Token: 0x06009709 RID: 38665 RVA: 0x0038F000 File Offset: 0x0038D200
+	// Token: 0x0600973E RID: 38718 RVA: 0x003912BC File Offset: 0x0038F4BC
 	public static void WriteCsv()
 	{
 		new MicroStopwatch(true);
@@ -447,7 +447,7 @@ public static class Localization
 		}
 	}
 
-	// Token: 0x0600970A RID: 38666 RVA: 0x0038F270 File Offset: 0x0038D470
+	// Token: 0x0600973F RID: 38719 RVA: 0x0039152C File Offset: 0x0038F72C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool getLanguageEntry(string[] _entry, int _languageColumn, out string _result, string _localizationCheckPrefix = "L_")
 	{
@@ -473,7 +473,7 @@ public static class Localization
 		return true;
 	}
 
-	// Token: 0x0600970B RID: 38667 RVA: 0x0038F2B4 File Offset: 0x0038D4B4
+	// Token: 0x06009740 RID: 38720 RVA: 0x00391570 File Offset: 0x0038F770
 	public static string Get(string _key, bool _caseInsensitive = false, string _languageName = null)
 	{
 		Localization.checkLoaded(false);
@@ -511,7 +511,7 @@ public static class Localization
 		return _key;
 	}
 
-	// Token: 0x0600970C RID: 38668 RVA: 0x0038F38D File Offset: 0x0038D58D
+	// Token: 0x06009741 RID: 38721 RVA: 0x00391649 File Offset: 0x0038F849
 	public static bool Exists(string _key, bool _caseInsensitive = false)
 	{
 		Localization.checkLoaded(false);
@@ -526,7 +526,7 @@ public static class Localization
 		return Localization.mDictionaryCaseInsensitive.ContainsKey(_key);
 	}
 
-	// Token: 0x0600970D RID: 38669 RVA: 0x0038F3B9 File Offset: 0x0038D5B9
+	// Token: 0x06009742 RID: 38722 RVA: 0x00391675 File Offset: 0x0038F875
 	public static bool TryGet(string _key, out string _localizedString)
 	{
 		if (!Localization.Exists(_key, false))
@@ -538,19 +538,19 @@ public static class Localization
 		return true;
 	}
 
-	// Token: 0x0600970E RID: 38670 RVA: 0x0038F3D4 File Offset: 0x0038D5D4
+	// Token: 0x06009743 RID: 38723 RVA: 0x00391690 File Offset: 0x0038F890
 	public static string FormatListAnd(params object[] _items)
 	{
 		return Localization.formatListX("listAndTwo", "listAndStart", "listAndMiddle", "listAndEnd", _items);
 	}
 
-	// Token: 0x0600970F RID: 38671 RVA: 0x0038F3F0 File Offset: 0x0038D5F0
+	// Token: 0x06009744 RID: 38724 RVA: 0x003916AC File Offset: 0x0038F8AC
 	public static string FormatListOr(params object[] _items)
 	{
 		return Localization.formatListX("listOrTwo", "listOrStart", "listOrMiddle", "listOrEnd", _items);
 	}
 
-	// Token: 0x06009710 RID: 38672 RVA: 0x0038F40C File Offset: 0x0038D60C
+	// Token: 0x06009745 RID: 38725 RVA: 0x003916C8 File Offset: 0x0038F8C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string formatListX(string _listXTwo, string _listXStart, string _listXMiddle, string _listXEnd, object[] _items)
 	{
@@ -586,7 +586,7 @@ public static class Localization
 		return text;
 	}
 
-	// Token: 0x06009711 RID: 38673 RVA: 0x0038F488 File Offset: 0x0038D688
+	// Token: 0x06009746 RID: 38726 RVA: 0x00391744 File Offset: 0x0038F944
 	public static IEnumerable<KeyValuePair<string, string[]>> EnumerateAll()
 	{
 		foreach (KeyValuePair<string, string[]> keyValuePair in Localization.mDictionary)
@@ -598,7 +598,7 @@ public static class Localization
 		yield break;
 	}
 
-	// Token: 0x06009712 RID: 38674 RVA: 0x0038F494 File Offset: 0x0038D694
+	// Token: 0x06009747 RID: 38727 RVA: 0x00391750 File Offset: 0x0038F950
 	public static string GetCurrentLocale()
 	{
 		string activeLanguage = Localization.ActiveLanguage;
@@ -709,14 +709,14 @@ public static class Localization
 		throw new Exception("No language code mapping found for Language \"" + Localization.ActiveLanguage + "\".");
 	}
 
-	// Token: 0x06009713 RID: 38675 RVA: 0x0038F6EF File Offset: 0x0038D8EF
+	// Token: 0x06009748 RID: 38728 RVA: 0x003919AB File Offset: 0x0038FBAB
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool loadCsv(string _filename, bool _patch = false)
 	{
 		return Localization.loadCsv(SdFile.ReadAllBytes(_filename), _patch, false);
 	}
 
-	// Token: 0x06009714 RID: 38676 RVA: 0x0038F700 File Offset: 0x0038D900
+	// Token: 0x06009749 RID: 38729 RVA: 0x003919BC File Offset: 0x0038FBBC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool loadCsv(byte[] _asset, bool _patch = false, bool _serverData = false)
 	{
@@ -784,7 +784,7 @@ public static class Localization
 		return true;
 	}
 
-	// Token: 0x06009715 RID: 38677 RVA: 0x0038F888 File Offset: 0x0038DA88
+	// Token: 0x0600974A RID: 38730 RVA: 0x00391B44 File Offset: 0x0038FD44
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void addCsv(BetterList<string> _temp, int[] _colTranslationTable, int _newLength, int _origColIndexUsedInMainMenu, bool _serverData = false)
 	{
@@ -870,7 +870,7 @@ public static class Localization
 		Log.Warning("Localization: Duplicate key \"" + text + "\" found! Please check Localization file. Skipping entry...");
 	}
 
-	// Token: 0x06009716 RID: 38678 RVA: 0x0038FA44 File Offset: 0x0038DC44
+	// Token: 0x0600974B RID: 38731 RVA: 0x00391D00 File Offset: 0x0038FF00
 	public static int EstimateOwnedBytes()
 	{
 		int num = 0;
@@ -891,7 +891,7 @@ public static class Localization
 		return num;
 	}
 
-	// Token: 0x06009718 RID: 38680 RVA: 0x0038FB54 File Offset: 0x0038DD54
+	// Token: 0x0600974D RID: 38733 RVA: 0x00391E10 File Offset: 0x00390010
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static string <formatListX>g__FormatThreeOrMore|56_0(ref Localization.<>c__DisplayClass56_0 A_0)
@@ -916,64 +916,64 @@ public static class Localization
 		return stringBuilder2.ToString();
 	}
 
-	// Token: 0x04007114 RID: 28948
+	// Token: 0x04007136 RID: 28982
 	public const string DefaultLanguage = "english";
 
-	// Token: 0x04007115 RID: 28949
+	// Token: 0x04007137 RID: 28983
 	public const string HeaderKey = "KEY";
 
-	// Token: 0x04007116 RID: 28950
+	// Token: 0x04007138 RID: 28984
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string KeepLoadedColumnName = "KeepLoaded";
 
-	// Token: 0x04007117 RID: 28951
+	// Token: 0x04007139 RID: 28985
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string UsedInMainMenuColumnName = "UsedInMainMenu";
 
-	// Token: 0x04007118 RID: 28952
+	// Token: 0x0400713A RID: 28986
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly string[] ignoredMetaColumnNames = new string[] { "File", "Type", "NoTranslate", "Context / Alternate Text" };
 
-	// Token: 0x04007119 RID: 28953
+	// Token: 0x0400713B RID: 28987
 	public const string MainLocalizationFilename = "Localization.csv";
 
-	// Token: 0x0400711B RID: 28955
+	// Token: 0x0400713D RID: 28989
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly List<string> allLanguages = new List<string>();
 
-	// Token: 0x0400711C RID: 28956
+	// Token: 0x0400713E RID: 28990
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Dictionary<string, int> languageToColumnIndex = new CaseInsensitiveStringDictionary<int>();
 
-	// Token: 0x0400711D RID: 28957
+	// Token: 0x0400713F RID: 28991
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Dictionary<string, string[]> mDictionary;
 
-	// Token: 0x0400711E RID: 28958
+	// Token: 0x04007140 RID: 28992
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Dictionary<string, string[]> mDictionaryCaseInsensitive;
 
-	// Token: 0x0400711F RID: 28959
+	// Token: 0x04007141 RID: 28993
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Dictionary<string, bool[]> patchedCells = new Dictionary<string, bool[]>();
 
-	// Token: 0x04007120 RID: 28960
+	// Token: 0x04007142 RID: 28994
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int defaultLanguageIndex = -1;
 
-	// Token: 0x04007121 RID: 28961
+	// Token: 0x04007143 RID: 28995
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int currentLanguageIndex = -1;
 
-	// Token: 0x04007123 RID: 28963
+	// Token: 0x04007145 RID: 28997
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string platformLanguage;
 
-	// Token: 0x04007124 RID: 28964
+	// Token: 0x04007146 RID: 28998
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool initialized;
 
-	// Token: 0x04007126 RID: 28966
+	// Token: 0x04007148 RID: 29000
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Regex languageHeaderMatcher = new Regex("^[A-Za-z]+$");
 }

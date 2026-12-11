@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x0200033D RID: 829
+// Token: 0x0200033C RID: 828
 [Preserve]
 public class NetPackageDiscordIdMappings : NetPackage
 {
-	// Token: 0x060017E3 RID: 6115 RVA: 0x00089602 File Offset: 0x00087802
+	// Token: 0x060017ED RID: 6125 RVA: 0x00089716 File Offset: 0x00087916
 	public NetPackageDiscordIdMappings Setup(int _entityId, bool _remove, ulong _discordId)
 	{
 		this.entityId = _entityId;
@@ -25,7 +25,7 @@ public class NetPackageDiscordIdMappings : NetPackage
 		return this;
 	}
 
-	// Token: 0x060017E4 RID: 6116 RVA: 0x0008963C File Offset: 0x0008783C
+	// Token: 0x060017EE RID: 6126 RVA: 0x00089750 File Offset: 0x00087950
 	public NetPackageDiscordIdMappings Setup(List<int> _entityIds, List<ulong> _discordIds)
 	{
 		this.entityId = 0;
@@ -36,7 +36,7 @@ public class NetPackageDiscordIdMappings : NetPackage
 		return this;
 	}
 
-	// Token: 0x060017E5 RID: 6117 RVA: 0x00089664 File Offset: 0x00087864
+	// Token: 0x060017EF RID: 6127 RVA: 0x00089778 File Offset: 0x00087978
 	public override void read(PooledBinaryReader _reader)
 	{
 		List<int> list = this.entityIds;
@@ -75,7 +75,7 @@ public class NetPackageDiscordIdMappings : NetPackage
 		}
 	}
 
-	// Token: 0x060017E6 RID: 6118 RVA: 0x00089734 File Offset: 0x00087934
+	// Token: 0x060017F0 RID: 6128 RVA: 0x00089848 File Offset: 0x00087A48
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -97,7 +97,7 @@ public class NetPackageDiscordIdMappings : NetPackage
 		}
 	}
 
-	// Token: 0x060017E7 RID: 6119 RVA: 0x000897C4 File Offset: 0x000879C4
+	// Token: 0x060017F1 RID: 6129 RVA: 0x000898D8 File Offset: 0x00087AD8
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (this.entityId > 0)
@@ -130,23 +130,23 @@ public class NetPackageDiscordIdMappings : NetPackage
 		}
 	}
 
-	// Token: 0x04000F80 RID: 3968
+	// Token: 0x04000F83 RID: 3971
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int entityId;
 
-	// Token: 0x04000F81 RID: 3969
+	// Token: 0x04000F84 RID: 3972
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool remove;
 
-	// Token: 0x04000F82 RID: 3970
+	// Token: 0x04000F85 RID: 3973
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ulong discordId;
 
-	// Token: 0x04000F83 RID: 3971
+	// Token: 0x04000F86 RID: 3974
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<int> entityIds;
 
-	// Token: 0x04000F84 RID: 3972
+	// Token: 0x04000F87 RID: 3975
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<ulong> discordIds;
 }

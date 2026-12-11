@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace Audio
 {
-	// Token: 0x02001B80 RID: 7040
+	// Token: 0x02001B92 RID: 7058
 	[Preserve]
 	public class NetPackageAudio : NetPackageEntityTargeted
 	{
-		// Token: 0x0600D2EE RID: 53998 RVA: 0x004C85AE File Offset: 0x004C67AE
+		// Token: 0x0600D35E RID: 54110 RVA: 0x004CB99E File Offset: 0x004C9B9E
 		public NetPackageAudio Setup(int _playOnEntityId, string _soundGroupName, float _occlusion, bool _play, bool _signalOnly = false, float _volumeScale = 1f)
 		{
 			base.Setup(_playOnEntityId);
@@ -21,7 +21,7 @@ namespace Audio
 			return this;
 		}
 
-		// Token: 0x0600D2EF RID: 53999 RVA: 0x004C85E5 File Offset: 0x004C67E5
+		// Token: 0x0600D35F RID: 54111 RVA: 0x004CB9D5 File Offset: 0x004C9BD5
 		public NetPackageAudio Setup(Vector3 _position, string _soundGroupName, float _occlusion, bool _play, int _entityId = -1, float _volumeScale = 1f)
 		{
 			base.Setup(_entityId);
@@ -34,7 +34,7 @@ namespace Audio
 			return this;
 		}
 
-		// Token: 0x0600D2F0 RID: 54000 RVA: 0x004C861C File Offset: 0x004C681C
+		// Token: 0x0600D360 RID: 54112 RVA: 0x004CBA0C File Offset: 0x004C9C0C
 		public override void read(PooledBinaryReader _reader)
 		{
 			base.read(_reader);
@@ -52,7 +52,7 @@ namespace Audio
 			this.signalOnly = _reader.ReadBoolean();
 		}
 
-		// Token: 0x0600D2F1 RID: 54001 RVA: 0x004C86B4 File Offset: 0x004C68B4
+		// Token: 0x0600D361 RID: 54113 RVA: 0x004CBAA4 File Offset: 0x004C9CA4
 		public override void write(PooledBinaryWriter _writer)
 		{
 			base.write(_writer);
@@ -67,7 +67,7 @@ namespace Audio
 			_writer.Write(this.signalOnly);
 		}
 
-		// Token: 0x0600D2F2 RID: 54002 RVA: 0x004C8758 File Offset: 0x004C6958
+		// Token: 0x0600D362 RID: 54114 RVA: 0x004CBB48 File Offset: 0x004C9D48
 		public override void ProcessPackage(World _world, GameManager _callbacks)
 		{
 			if (_world == null)
@@ -154,25 +154,25 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0400A08F RID: 41103
+		// Token: 0x0400A0FA RID: 41210
 		public string soundGroupName;
 
-		// Token: 0x0400A090 RID: 41104
+		// Token: 0x0400A0FB RID: 41211
 		public bool play;
 
-		// Token: 0x0400A091 RID: 41105
+		// Token: 0x0400A0FC RID: 41212
 		public Vector3 position;
 
-		// Token: 0x0400A092 RID: 41106
+		// Token: 0x0400A0FD RID: 41213
 		public bool playOnEntity;
 
-		// Token: 0x0400A093 RID: 41107
+		// Token: 0x0400A0FE RID: 41214
 		public float occlusion;
 
-		// Token: 0x0400A094 RID: 41108
+		// Token: 0x0400A0FF RID: 41215
 		public bool signalOnly;
 
-		// Token: 0x0400A095 RID: 41109
+		// Token: 0x0400A100 RID: 41216
 		public float volumeScale;
 	}
 }

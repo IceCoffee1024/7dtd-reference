@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FCA RID: 4042
+// Token: 0x02000FCC RID: 4044
 [Preserve]
 public class XUiC_PoiList : XUiC_List<XUiC_PoiList.PoiListEntry>
 {
-	// Token: 0x17000EFC RID: 3836
-	// (get) Token: 0x06007F12 RID: 32530 RVA: 0x0030671B File Offset: 0x0030491B
-	// (set) Token: 0x06007F13 RID: 32531 RVA: 0x00306723 File Offset: 0x00304923
+	// Token: 0x17000EFF RID: 3839
+	// (get) Token: 0x06007F38 RID: 32568 RVA: 0x00307F87 File Offset: 0x00306187
+	// (set) Token: 0x06007F39 RID: 32569 RVA: 0x00307F8F File Offset: 0x0030618F
 	public bool FilterSmallPois
 	{
 		get
@@ -26,9 +26,9 @@ public class XUiC_PoiList : XUiC_List<XUiC_PoiList.PoiListEntry>
 		}
 	}
 
-	// Token: 0x17000EFD RID: 3837
-	// (get) Token: 0x06007F14 RID: 32532 RVA: 0x0030673C File Offset: 0x0030493C
-	// (set) Token: 0x06007F15 RID: 32533 RVA: 0x00306744 File Offset: 0x00304944
+	// Token: 0x17000F00 RID: 3840
+	// (get) Token: 0x06007F3A RID: 32570 RVA: 0x00307FA8 File Offset: 0x003061A8
+	// (set) Token: 0x06007F3B RID: 32571 RVA: 0x00307FB0 File Offset: 0x003061B0
 	public int FilterTier
 	{
 		get
@@ -45,25 +45,25 @@ public class XUiC_PoiList : XUiC_List<XUiC_PoiList.PoiListEntry>
 		}
 	}
 
-	// Token: 0x17000EFE RID: 3838
-	// (get) Token: 0x06007F16 RID: 32534 RVA: 0x0030675D File Offset: 0x0030495D
-	// (set) Token: 0x06007F17 RID: 32535 RVA: 0x00306765 File Offset: 0x00304965
+	// Token: 0x17000F01 RID: 3841
+	// (get) Token: 0x06007F3C RID: 32572 RVA: 0x00307FC9 File Offset: 0x003061C9
+	// (set) Token: 0x06007F3D RID: 32573 RVA: 0x00307FD1 File Offset: 0x003061D1
 	public int MinTier
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x17000EFF RID: 3839
-	// (get) Token: 0x06007F18 RID: 32536 RVA: 0x0030676E File Offset: 0x0030496E
-	// (set) Token: 0x06007F19 RID: 32537 RVA: 0x00306776 File Offset: 0x00304976
+	// Token: 0x17000F02 RID: 3842
+	// (get) Token: 0x06007F3E RID: 32574 RVA: 0x00307FDA File Offset: 0x003061DA
+	// (set) Token: 0x06007F3F RID: 32575 RVA: 0x00307FE2 File Offset: 0x003061E2
 	public int MaxTier
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x06007F1A RID: 32538 RVA: 0x00306780 File Offset: 0x00304980
+	// Token: 0x06007F40 RID: 32576 RVA: 0x00307FEC File Offset: 0x003061EC
 	public override void RebuildList(bool _resetFilter = false)
 	{
 		this.allEntries.Clear();
@@ -92,7 +92,7 @@ public class XUiC_PoiList : XUiC_List<XUiC_PoiList.PoiListEntry>
 		base.RebuildList(_resetFilter);
 	}
 
-	// Token: 0x06007F1B RID: 32539 RVA: 0x0030689C File Offset: 0x00304A9C
+	// Token: 0x06007F41 RID: 32577 RVA: 0x00308108 File Offset: 0x00306308
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -103,33 +103,33 @@ public class XUiC_PoiList : XUiC_List<XUiC_PoiList.PoiListEntry>
 		this.openedBefore = true;
 	}
 
-	// Token: 0x04005E70 RID: 24176
+	// Token: 0x04005E85 RID: 24197
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int SmallPoiVolumeLimit = 100;
 
-	// Token: 0x04005E71 RID: 24177
+	// Token: 0x04005E86 RID: 24198
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool filterSmallPois = true;
 
-	// Token: 0x04005E72 RID: 24178
+	// Token: 0x04005E87 RID: 24199
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int filterTier = -1;
 
-	// Token: 0x04005E73 RID: 24179
+	// Token: 0x04005E88 RID: 24200
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool openedBefore;
 
-	// Token: 0x02000FCB RID: 4043
+	// Token: 0x02000FCD RID: 4045
 	[Preserve]
 	public class PoiListEntry : XUiListEntry<XUiC_PoiList.PoiListEntry>
 	{
-		// Token: 0x06007F1D RID: 32541 RVA: 0x003068DD File Offset: 0x00304ADD
+		// Token: 0x06007F43 RID: 32579 RVA: 0x00308149 File Offset: 0x00306349
 		public PoiListEntry(PrefabInstance _prefabInstance)
 		{
 			this.prefabInstance = _prefabInstance;
 		}
 
-		// Token: 0x06007F1E RID: 32542 RVA: 0x003068EC File Offset: 0x00304AEC
+		// Token: 0x06007F44 RID: 32580 RVA: 0x00308158 File Offset: 0x00306358
 		public override int CompareTo(XUiC_PoiList.PoiListEntry _otherEntry)
 		{
 			if (_otherEntry == null)
@@ -149,7 +149,7 @@ public class XUiC_PoiList : XUiC_List<XUiC_PoiList.PoiListEntry>
 			return this.prefabInstance.boundingBoxPosition.z - _otherEntry.prefabInstance.boundingBoxPosition.z;
 		}
 
-		// Token: 0x06007F1F RID: 32543 RVA: 0x00306968 File Offset: 0x00304B68
+		// Token: 0x06007F45 RID: 32581 RVA: 0x003081D4 File Offset: 0x003063D4
 		public override bool MatchesSearch(string _searchString)
 		{
 			Prefab prefab = this.prefabInstance.prefab;
@@ -162,16 +162,16 @@ public class XUiC_PoiList : XUiC_List<XUiC_PoiList.PoiListEntry>
 			return biomeInWorld != null && biomeInWorld.LocalizedName.ContainsCaseInsensitive(_searchString);
 		}
 
-		// Token: 0x04005E76 RID: 24182
+		// Token: 0x04005E8B RID: 24203
 		public readonly PrefabInstance prefabInstance;
 	}
 
-	// Token: 0x02000FCC RID: 4044
+	// Token: 0x02000FCE RID: 4046
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public class EntryController : XUiC_List<XUiC_PoiList.PoiListEntry>.XUiC_ListEntry
 	{
-		// Token: 0x06007F20 RID: 32544 RVA: 0x003069D8 File Offset: 0x00304BD8
+		// Token: 0x06007F46 RID: 32582 RVA: 0x00308244 File Offset: 0x00306444
 		[XuiXmlBinding("name")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingName()
@@ -180,7 +180,7 @@ public class XUiC_PoiList : XUiC_List<XUiC_PoiList.PoiListEntry>
 			return ((entryData != null) ? entryData.prefabInstance.prefab.PrefabName : null) ?? "";
 		}
 
-		// Token: 0x06007F21 RID: 32545 RVA: 0x003069FF File Offset: 0x00304BFF
+		// Token: 0x06007F47 RID: 32583 RVA: 0x0030826B File Offset: 0x0030646B
 		[XuiXmlBinding("localizedname")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingLocalizedName()
@@ -189,7 +189,7 @@ public class XUiC_PoiList : XUiC_List<XUiC_PoiList.PoiListEntry>
 			return ((entryData != null) ? entryData.prefabInstance.prefab.LocalizedName : null) ?? "";
 		}
 
-		// Token: 0x06007F22 RID: 32546 RVA: 0x00306A28 File Offset: 0x00304C28
+		// Token: 0x06007F48 RID: 32584 RVA: 0x00308294 File Offset: 0x00306494
 		[XuiXmlBinding("coords")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingCoords()

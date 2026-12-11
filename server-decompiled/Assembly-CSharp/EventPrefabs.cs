@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using System.IO;
 
-// Token: 0x02000936 RID: 2358
+// Token: 0x02000937 RID: 2359
 public class EventPrefabs
 {
-	// Token: 0x060043CD RID: 17357 RVA: 0x001A9690 File Offset: 0x001A7890
+	// Token: 0x060043EC RID: 17388 RVA: 0x001A9FB4 File Offset: 0x001A81B4
 	public EventPrefabs(World world, DynamicPrefabDecorator prefabDecorator, RegionFileManager regionFileManager)
 	{
 		this.world = world;
@@ -15,13 +15,13 @@ public class EventPrefabs
 		this.saveWriter = new ThreadedFileWriterQueue("EventPrefabs.Save", Path.Combine(GameIO.GetSaveGameDir(), "eventprefabs.dat"));
 	}
 
-	// Token: 0x060043CE RID: 17358 RVA: 0x001A96EE File Offset: 0x001A78EE
+	// Token: 0x060043ED RID: 17389 RVA: 0x001AA012 File Offset: 0x001A8212
 	public void GetPrefabs(List<PrefabInstance> prefabs)
 	{
 		prefabs.AddRange(this.prefabs);
 	}
 
-	// Token: 0x060043CF RID: 17359 RVA: 0x001A96FC File Offset: 0x001A78FC
+	// Token: 0x060043EE RID: 17390 RVA: 0x001AA020 File Offset: 0x001A8220
 	public List<PrefabInstance.Serializable> GetPrefabsSerialized()
 	{
 		List<PrefabInstance.Serializable> list = new List<PrefabInstance.Serializable>();
@@ -32,7 +32,7 @@ public class EventPrefabs
 		return list;
 	}
 
-	// Token: 0x060043D0 RID: 17360 RVA: 0x001A975C File Offset: 0x001A795C
+	// Token: 0x060043EF RID: 17391 RVA: 0x001AA080 File Offset: 0x001A8280
 	public PrefabInstance TryPlaceAt(string prefabName, byte rotation, Vector3i position, bool yIsGroundLevel = true)
 	{
 		Prefab prefabRotated = this.prefabCache.GetPrefabRotated(prefabName, (int)rotation, true, true, false, false);
@@ -63,7 +63,7 @@ public class EventPrefabs
 		return prefabInstance;
 	}
 
-	// Token: 0x060043D1 RID: 17361 RVA: 0x001A989C File Offset: 0x001A7A9C
+	// Token: 0x060043F0 RID: 17392 RVA: 0x001AA1C0 File Offset: 0x001A83C0
 	public bool Remove(PrefabInstance pi)
 	{
 		HashSetLong occupiedChunks = pi.GetOccupiedChunks();
@@ -88,7 +88,7 @@ public class EventPrefabs
 		return true;
 	}
 
-	// Token: 0x060043D2 RID: 17362 RVA: 0x001A9968 File Offset: 0x001A7B68
+	// Token: 0x060043F1 RID: 17393 RVA: 0x001AA28C File Offset: 0x001A848C
 	public void Save(bool waitForComplete = false)
 	{
 		if (!this.needsSaving)
@@ -113,7 +113,7 @@ public class EventPrefabs
 		this.saveWriter.Write(pooledExpandableMemoryStream, waitForComplete);
 	}
 
-	// Token: 0x060043D3 RID: 17363 RVA: 0x001A9A50 File Offset: 0x001A7C50
+	// Token: 0x060043F2 RID: 17394 RVA: 0x001AA374 File Offset: 0x001A8574
 	public void Load()
 	{
 		string text = Path.Combine(GameIO.GetSaveGameDir(), "eventprefabs.dat");
@@ -145,8 +145,7 @@ public class EventPrefabs
 		}
 		catch (Exception ex)
 		{
-			Log.Error("[EventPrefabs] error while reading save data " + ex.Message);
-			Log.Exception(ex);
+			Log.Exception(ex, "[EventPrefabs] error while reading save data " + ex.Message, "Engine.Prefabs", new SdtdErrorCodes?(SdtdErrorCodes.FileReadError));
 		}
 		foreach (PrefabInstance prefabInstance2 in this.prefabs)
 		{
@@ -156,39 +155,39 @@ public class EventPrefabs
 		}
 	}
 
-	// Token: 0x040036F5 RID: 14069
+	// Token: 0x04003707 RID: 14087
 	[PublicizedFrom(EAccessModifier.Private)]
 	public World world;
 
-	// Token: 0x040036F6 RID: 14070
+	// Token: 0x04003708 RID: 14088
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PrefabCache prefabCache;
 
-	// Token: 0x040036F7 RID: 14071
+	// Token: 0x04003709 RID: 14089
 	[PublicizedFrom(EAccessModifier.Private)]
 	public DynamicPrefabDecorator dpd;
 
-	// Token: 0x040036F8 RID: 14072
+	// Token: 0x0400370A RID: 14090
 	[PublicizedFrom(EAccessModifier.Private)]
 	public RegionFileManager rfm;
 
-	// Token: 0x040036F9 RID: 14073
+	// Token: 0x0400370B RID: 14091
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<PrefabInstance> prefabs = new List<PrefabInstance>();
 
-	// Token: 0x040036FA RID: 14074
+	// Token: 0x0400370C RID: 14092
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ThreadedFileWriterQueue saveWriter;
 
-	// Token: 0x040036FB RID: 14075
+	// Token: 0x0400370D RID: 14093
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool needsSaving;
 
-	// Token: 0x040036FC RID: 14076
+	// Token: 0x0400370E RID: 14094
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cSaveVersion = 1;
 
-	// Token: 0x040036FD RID: 14077
+	// Token: 0x0400370F RID: 14095
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string cSaveFilename = "eventprefabs.dat";
 }

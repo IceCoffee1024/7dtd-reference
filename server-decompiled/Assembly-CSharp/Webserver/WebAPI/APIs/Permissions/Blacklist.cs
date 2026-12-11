@@ -6,12 +6,12 @@ using Utf8Json;
 
 namespace Webserver.WebAPI.APIs.Permissions
 {
-	// Token: 0x02001B3E RID: 6974
+	// Token: 0x02001B50 RID: 6992
 	[Preserve]
 	public class Blacklist : AbsRestApi
 	{
-		// Token: 0x17001A64 RID: 6756
-		// (get) Token: 0x0600D17A RID: 53626 RVA: 0x004BE2C4 File Offset: 0x004BC4C4
+		// Token: 0x17001A7A RID: 6778
+		// (get) Token: 0x0600D1EA RID: 53738 RVA: 0x004C1624 File Offset: 0x004BF824
 		public static AdminBlacklist BlacklistInstance
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -21,7 +21,7 @@ namespace Webserver.WebAPI.APIs.Permissions
 			}
 		}
 
-		// Token: 0x0600D17B RID: 53627 RVA: 0x004BE2D8 File Offset: 0x004BC4D8
+		// Token: 0x0600D1EB RID: 53739 RVA: 0x004C1638 File Offset: 0x004BF838
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void HandleRestGet(RequestContext _context)
 		{
@@ -49,7 +49,7 @@ namespace Webserver.WebAPI.APIs.Permissions
 			AbsRestApi.SendEnvelopedResult(_context, ref jsonWriter, HttpStatusCode.BadRequest, null, null, null);
 		}
 
-		// Token: 0x0600D17C RID: 53628 RVA: 0x004BE390 File Offset: 0x004BC590
+		// Token: 0x0600D1EC RID: 53740 RVA: 0x004C16F0 File Offset: 0x004BF8F0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void writeBan(ref JsonWriter _writer, AdminBlacklist.BannedUser _ban)
 		{
@@ -64,7 +64,7 @@ namespace Webserver.WebAPI.APIs.Permissions
 			_writer.WriteEndObject();
 		}
 
-		// Token: 0x0600D17D RID: 53629 RVA: 0x004BE408 File Offset: 0x004BC608
+		// Token: 0x0600D1ED RID: 53741 RVA: 0x004C1768 File Offset: 0x004BF968
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void HandleRestPost(RequestContext _context, IDictionary<string, object> _jsonInput, byte[] _jsonInputData)
 		{
@@ -87,7 +87,7 @@ namespace Webserver.WebAPI.APIs.Permissions
 			AbsRestApi.SendEmptyResponse(_context, HttpStatusCode.Created, null, null, null);
 		}
 
-		// Token: 0x0600D17E RID: 53630 RVA: 0x004BE478 File Offset: 0x004BC678
+		// Token: 0x0600D1EE RID: 53742 RVA: 0x004C17D8 File Offset: 0x004BF9D8
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void HandleRestDelete(RequestContext _context)
 		{
@@ -99,7 +99,7 @@ namespace Webserver.WebAPI.APIs.Permissions
 			AbsRestApi.SendEmptyResponse(_context, Blacklist.BlacklistInstance.RemoveBan(platformUserIdentifierAbs) ? HttpStatusCode.NoContent : HttpStatusCode.NotFound, null, null, null);
 		}
 
-		// Token: 0x0600D17F RID: 53631 RVA: 0x004BE4B8 File Offset: 0x004BC6B8
+		// Token: 0x0600D1EF RID: 53743 RVA: 0x004C1818 File Offset: 0x004BFA18
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool TryParseId(RequestContext _context, byte[] _jsonInputData, out PlatformUserIdentifierAbs _userId)
 		{
@@ -118,8 +118,8 @@ namespace Webserver.WebAPI.APIs.Permissions
 			return true;
 		}
 
-		// Token: 0x17001A65 RID: 6757
-		// (get) Token: 0x0600D180 RID: 53632 RVA: 0x00020119 File Offset: 0x0001E319
+		// Token: 0x17001A7B RID: 6779
+		// (get) Token: 0x0600D1F0 RID: 53744 RVA: 0x0001FF61 File Offset: 0x0001E161
 		public override bool AllowPostWithId
 		{
 			[PublicizedFrom(EAccessModifier.Protected)]
@@ -129,47 +129,47 @@ namespace Webserver.WebAPI.APIs.Permissions
 			}
 		}
 
-		// Token: 0x0600D181 RID: 53633 RVA: 0x004BE501 File Offset: 0x004BC701
+		// Token: 0x0600D1F1 RID: 53745 RVA: 0x004C1861 File Offset: 0x004BFA61
 		public override int[] DefaultMethodPermissionLevels()
 		{
 			return new int[] { -2147483647, int.MinValue, int.MinValue, -2147483647, int.MinValue };
 		}
 
-		// Token: 0x0600D182 RID: 53634 RVA: 0x004B75A4 File Offset: 0x004B57A4
+		// Token: 0x0600D1F2 RID: 53746 RVA: 0x004BA8DC File Offset: 0x004B8ADC
 		public Blacklist()
 			: base(null)
 		{
 		}
 
-		// Token: 0x04009ED5 RID: 40661
+		// Token: 0x04009F40 RID: 40768
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string propertyName = "name";
 
-		// Token: 0x04009ED6 RID: 40662
+		// Token: 0x04009F41 RID: 40769
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string propertyUserId = "userId";
 
-		// Token: 0x04009ED7 RID: 40663
+		// Token: 0x04009F42 RID: 40770
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string propertyBannedUntil = "bannedUntil";
 
-		// Token: 0x04009ED8 RID: 40664
+		// Token: 0x04009F43 RID: 40771
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string propertyBanReason = "banReason";
 
-		// Token: 0x04009ED9 RID: 40665
+		// Token: 0x04009F44 RID: 40772
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyName = JsonWriter.GetEncodedPropertyNameWithBeginObject("name");
 
-		// Token: 0x04009EDA RID: 40666
+		// Token: 0x04009F45 RID: 40773
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyUserId = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("userId");
 
-		// Token: 0x04009EDB RID: 40667
+		// Token: 0x04009F46 RID: 40774
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyBannedUntil = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("bannedUntil");
 
-		// Token: 0x04009EDC RID: 40668
+		// Token: 0x04009F47 RID: 40775
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyBanReason = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("banReason");
 	}

@@ -6,11 +6,11 @@ using UnityEngine.Scripting;
 
 namespace DynamicMusic
 {
-	// Token: 0x02001AB5 RID: 6837
+	// Token: 0x02001AC7 RID: 6855
 	[Preserve]
 	public class Adventure : LayeredSection<FixedLayerMixer>
 	{
-		// Token: 0x0600CED6 RID: 52950 RVA: 0x004B1C14 File Offset: 0x004AFE14
+		// Token: 0x0600CF46 RID: 53062 RVA: 0x004B4F4C File Offset: 0x004B314C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override IEnumerator PlayCoroutine()
 		{

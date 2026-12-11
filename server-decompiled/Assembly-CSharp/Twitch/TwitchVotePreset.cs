@@ -2,25 +2,25 @@
 
 namespace Twitch
 {
-	// Token: 0x020018C5 RID: 6341
+	// Token: 0x020018D5 RID: 6357
 	public class TwitchVotePreset
 	{
-		// Token: 0x04009377 RID: 37751
+		// Token: 0x040093DB RID: 37851
 		public string Name;
 
-		// Token: 0x04009378 RID: 37752
+		// Token: 0x040093DC RID: 37852
 		public bool IsDefault;
 
-		// Token: 0x04009379 RID: 37753
+		// Token: 0x040093DD RID: 37853
 		public bool IsEmpty;
 
-		// Token: 0x0400937A RID: 37754
+		// Token: 0x040093DE RID: 37854
 		public string Title;
 
-		// Token: 0x0400937B RID: 37755
+		// Token: 0x040093DF RID: 37855
 		public string Description;
 
-		// Token: 0x0400937C RID: 37756
+		// Token: 0x040093E0 RID: 37856
 		public TwitchVotingManager.BossVoteSettings BossVoteSetting = TwitchVotingManager.BossVoteSettings.Standard;
 	}
 }

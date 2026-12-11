@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x020013AD RID: 5037
+// Token: 0x020013B2 RID: 5042
 public class WireManager
 {
-	// Token: 0x170012EA RID: 4842
-	// (get) Token: 0x06009E57 RID: 40535 RVA: 0x003BDB05 File Offset: 0x003BBD05
+	// Token: 0x170012F0 RID: 4848
+	// (get) Token: 0x06009E90 RID: 40592 RVA: 0x003C0061 File Offset: 0x003BE261
 	public static WireManager Instance
 	{
 		get
@@ -19,8 +19,8 @@ public class WireManager
 		}
 	}
 
-	// Token: 0x170012EB RID: 4843
-	// (get) Token: 0x06009E58 RID: 40536 RVA: 0x003BDB1D File Offset: 0x003BBD1D
+	// Token: 0x170012F1 RID: 4849
+	// (get) Token: 0x06009E91 RID: 40593 RVA: 0x003C0079 File Offset: 0x003BE279
 	public static bool HasInstance
 	{
 		get
@@ -29,8 +29,8 @@ public class WireManager
 		}
 	}
 
-	// Token: 0x170012EC RID: 4844
-	// (get) Token: 0x06009E59 RID: 40537 RVA: 0x003BDB27 File Offset: 0x003BBD27
+	// Token: 0x170012F2 RID: 4850
+	// (get) Token: 0x06009E92 RID: 40594 RVA: 0x003C0083 File Offset: 0x003BE283
 	public Transform WireManagerRoot
 	{
 		get
@@ -39,7 +39,7 @@ public class WireManager
 		}
 	}
 
-	// Token: 0x06009E5A RID: 40538 RVA: 0x003BDB30 File Offset: 0x003BBD30
+	// Token: 0x06009E93 RID: 40595 RVA: 0x003C008C File Offset: 0x003BE28C
 	public void Init()
 	{
 		this.activeWires = new HashSet<IWireNode>();
@@ -69,7 +69,7 @@ public class WireManager
 		}
 	}
 
-	// Token: 0x06009E5B RID: 40539 RVA: 0x003BDC10 File Offset: 0x003BBE10
+	// Token: 0x06009E94 RID: 40596 RVA: 0x003C016C File Offset: 0x003BE36C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void addNewNode()
 	{
@@ -93,7 +93,7 @@ public class WireManager
 		gameObject.transform.localRotation = Quaternion.identity;
 	}
 
-	// Token: 0x06009E5C RID: 40540 RVA: 0x003BDCB0 File Offset: 0x003BBEB0
+	// Token: 0x06009E95 RID: 40597 RVA: 0x003C020C File Offset: 0x003BE40C
 	public void ReturnToPool(IWireNode wireNode)
 	{
 		this.activeWires.Remove(wireNode);
@@ -105,7 +105,7 @@ public class WireManager
 		wireNode.Reset();
 	}
 
-	// Token: 0x06009E5D RID: 40541 RVA: 0x003BDD10 File Offset: 0x003BBF10
+	// Token: 0x06009E96 RID: 40598 RVA: 0x003C026C File Offset: 0x003BE46C
 	public IWireNode GetWireNodeFromPool()
 	{
 		if (this.wirePool.childCount < 1)
@@ -128,31 +128,31 @@ public class WireManager
 		return wireNode;
 	}
 
-	// Token: 0x06009E5E RID: 40542 RVA: 0x003BDD93 File Offset: 0x003BBF93
+	// Token: 0x06009E97 RID: 40599 RVA: 0x003C02EF File Offset: 0x003BE4EF
 	public bool AddActiveWire(IWireNode wire)
 	{
 		return this.activeWires.Add(wire);
 	}
 
-	// Token: 0x06009E5F RID: 40543 RVA: 0x003BDDA1 File Offset: 0x003BBFA1
+	// Token: 0x06009E98 RID: 40600 RVA: 0x003C02FD File Offset: 0x003BE4FD
 	public bool RemoveActiveWire(IWireNode wire)
 	{
 		return this.activeWires.Remove(wire);
 	}
 
-	// Token: 0x06009E60 RID: 40544 RVA: 0x003BDDAF File Offset: 0x003BBFAF
+	// Token: 0x06009E99 RID: 40601 RVA: 0x003C030B File Offset: 0x003BE50B
 	public bool AddPulseObject(GameObject pulseObject)
 	{
 		return this.activePulseObjects.Add(pulseObject);
 	}
 
-	// Token: 0x06009E61 RID: 40545 RVA: 0x003BDDBD File Offset: 0x003BBFBD
+	// Token: 0x06009E9A RID: 40602 RVA: 0x003C0319 File Offset: 0x003BE519
 	public bool RemovePulseObject(GameObject pulseObject)
 	{
 		return this.activePulseObjects.Remove(pulseObject);
 	}
 
-	// Token: 0x06009E62 RID: 40546 RVA: 0x003BDDCC File Offset: 0x003BBFCC
+	// Token: 0x06009E9B RID: 40603 RVA: 0x003C0328 File Offset: 0x003BE528
 	public void ToggleAllWirePulse(bool isPulseOn)
 	{
 		World world = GameManager.Instance.World;
@@ -216,13 +216,13 @@ public class WireManager
 		}
 	}
 
-	// Token: 0x06009E63 RID: 40547 RVA: 0x003BDFC8 File Offset: 0x003BC1C8
+	// Token: 0x06009E9C RID: 40604 RVA: 0x003C0524 File Offset: 0x003BE724
 	public void SetWirePulse(IWireNode node)
 	{
 		node.TogglePulse(this.ShowPulse);
 	}
 
-	// Token: 0x06009E64 RID: 40548 RVA: 0x003BDFD8 File Offset: 0x003BC1D8
+	// Token: 0x06009E9D RID: 40605 RVA: 0x003C0534 File Offset: 0x003BE734
 	public void RefreshPulseObjects()
 	{
 		foreach (GameObject gameObject in this.activePulseObjects)
@@ -232,7 +232,7 @@ public class WireManager
 		}
 	}
 
-	// Token: 0x06009E65 RID: 40549 RVA: 0x003BE044 File Offset: 0x003BC244
+	// Token: 0x06009E9E RID: 40606 RVA: 0x003C05A0 File Offset: 0x003BE7A0
 	public void Cleanup()
 	{
 		foreach (IWireNode wireNode in this.activeWires)
@@ -250,45 +250,45 @@ public class WireManager
 		WireManager.instance = null;
 	}
 
-	// Token: 0x04007800 RID: 30720
+	// Token: 0x04007824 RID: 30756
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool USE_FAST_WIRE_NODES = true;
 
-	// Token: 0x04007801 RID: 30721
+	// Token: 0x04007825 RID: 30757
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static WireManager instance = null;
 
-	// Token: 0x04007802 RID: 30722
+	// Token: 0x04007826 RID: 30758
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int wireIndex;
 
-	// Token: 0x04007803 RID: 30723
+	// Token: 0x04007827 RID: 30759
 	public bool ShowPulse;
 
-	// Token: 0x04007804 RID: 30724
+	// Token: 0x04007828 RID: 30760
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color standardPulseColor = new Color32(0, 97, byte.MaxValue, byte.MaxValue);
 
-	// Token: 0x04007805 RID: 30725
+	// Token: 0x04007829 RID: 30761
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color tripWirePulseColor = Color.magenta;
 
-	// Token: 0x04007806 RID: 30726
+	// Token: 0x0400782A RID: 30762
 	[PublicizedFrom(EAccessModifier.Private)]
 	public HashSet<IWireNode> activeWires;
 
-	// Token: 0x04007807 RID: 30727
+	// Token: 0x0400782B RID: 30763
 	[PublicizedFrom(EAccessModifier.Private)]
 	public HashSet<GameObject> activePulseObjects;
 
-	// Token: 0x04007808 RID: 30728
+	// Token: 0x0400782C RID: 30764
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Transform wireManagerRoot;
 
-	// Token: 0x04007809 RID: 30729
+	// Token: 0x0400782D RID: 30765
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Transform wirePool;
 
-	// Token: 0x0400780A RID: 30730
+	// Token: 0x0400782E RID: 30766
 	public bool WiresShowing;
 }

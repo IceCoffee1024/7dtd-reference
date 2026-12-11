@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A66 RID: 6758
+	// Token: 0x02001A78 RID: 6776
 	[Preserve]
 	public class WaitUntil : BaseWait
 	{
-		// Token: 0x0600CD5B RID: 52571 RVA: 0x004AD2CC File Offset: 0x004AB4CC
+		// Token: 0x0600CDCB RID: 52683 RVA: 0x004B0604 File Offset: 0x004AE804
 		public override BaseAction.ActionCompleteStates OnPerformAction()
 		{
 			if (this.Requirements != null)
@@ -39,7 +39,7 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CD5C RID: 52572 RVA: 0x004AD365 File Offset: 0x004AB565
+		// Token: 0x0600CDCC RID: 52684 RVA: 0x004B069D File Offset: 0x004AE89D
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{

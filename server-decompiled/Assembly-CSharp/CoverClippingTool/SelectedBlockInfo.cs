@@ -4,13 +4,13 @@ using UnityEngine;
 
 namespace CoverClippingTool
 {
-	// Token: 0x020016A5 RID: 5797
+	// Token: 0x020016AA RID: 5802
 	[Serializable]
 	public struct SelectedBlockInfo
 	{
-		// Token: 0x170015F6 RID: 5622
-		// (get) Token: 0x0600B53D RID: 46397 RVA: 0x0043C19A File Offset: 0x0043A39A
-		// (set) Token: 0x0600B53E RID: 46398 RVA: 0x0043C1A4 File Offset: 0x0043A3A4
+		// Token: 0x170015FC RID: 5628
+		// (get) Token: 0x0600B576 RID: 46454 RVA: 0x0043E986 File Offset: 0x0043CB86
+		// (set) Token: 0x0600B577 RID: 46455 RVA: 0x0043E990 File Offset: 0x0043CB90
 		public BlockShapeInfo shapeInfo
 		{
 			get
@@ -26,8 +26,8 @@ namespace CoverClippingTool
 			}
 		}
 
-		// Token: 0x170015F7 RID: 5623
-		// (get) Token: 0x0600B53F RID: 46399 RVA: 0x0043C1F6 File Offset: 0x0043A3F6
+		// Token: 0x170015FD RID: 5629
+		// (get) Token: 0x0600B578 RID: 46456 RVA: 0x0043E9E2 File Offset: 0x0043CBE2
 		public ShapeReference savedShapeReference
 		{
 			get
@@ -36,7 +36,7 @@ namespace CoverClippingTool
 			}
 		}
 
-		// Token: 0x0600B540 RID: 46400 RVA: 0x0043C1FE File Offset: 0x0043A3FE
+		// Token: 0x0600B579 RID: 46457 RVA: 0x0043E9EA File Offset: 0x0043CBEA
 		public SelectedBlockInfo(int thisIsDumb)
 		{
 			this._shapeInfo = null;
@@ -44,17 +44,17 @@ namespace CoverClippingTool
 			this.renderables = new List<Renderable>();
 		}
 
-		// Token: 0x040087C0 RID: 34752
+		// Token: 0x040087E4 RID: 34788
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public BlockShapeInfo _shapeInfo;
 
-		// Token: 0x040087C1 RID: 34753
+		// Token: 0x040087E5 RID: 34789
 		[SerializeField]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ShapeReference _savedShapeReference;
 
-		// Token: 0x040087C2 RID: 34754
+		// Token: 0x040087E6 RID: 34790
 		public readonly List<Renderable> renderables;
 	}
 }

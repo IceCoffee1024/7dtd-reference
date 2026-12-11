@@ -4,10 +4,10 @@ using Platform;
 using SDF;
 using UnityEngine;
 
-// Token: 0x02000A5B RID: 2651
+// Token: 0x02000A5D RID: 2653
 public static class ProfileSDF
 {
-	// Token: 0x06004F94 RID: 20372 RVA: 0x001E4D60 File Offset: 0x001E2F60
+	// Token: 0x06004FB6 RID: 20406 RVA: 0x001E58E8 File Offset: 0x001E3AE8
 	public static void InitializeStatics()
 	{
 		string text = Path.Combine(GameIO.GetSaveGameRootDir(), "sdcs_profiles.sdf");
@@ -27,19 +27,19 @@ public static class ProfileSDF
 		}
 	}
 
-	// Token: 0x06004F95 RID: 20373 RVA: 0x001E4DE2 File Offset: 0x001E2FE2
+	// Token: 0x06004FB7 RID: 20407 RVA: 0x001E596A File Offset: 0x001E3B6A
 	public static string CurrentProfileName()
 	{
 		return ProfileSDF.profileSDF.GetString("selectedProfile") ?? "";
 	}
 
-	// Token: 0x06004F96 RID: 20374 RVA: 0x001E4DFC File Offset: 0x001E2FFC
+	// Token: 0x06004FB8 RID: 20408 RVA: 0x001E5984 File Offset: 0x001E3B84
 	public static void Save()
 	{
 		ProfileSDF.profileSDF.Save();
 	}
 
-	// Token: 0x06004F97 RID: 20375 RVA: 0x001E4E08 File Offset: 0x001E3008
+	// Token: 0x06004FB9 RID: 20409 RVA: 0x001E5990 File Offset: 0x001E3B90
 	public static bool ProfileExists(string _profileName)
 	{
 		string @string = ProfileSDF.profileSDF.GetString("profileNames");
@@ -62,7 +62,7 @@ public static class ProfileSDF
 		return false;
 	}
 
-	// Token: 0x06004F98 RID: 20376 RVA: 0x001E4E68 File Offset: 0x001E3068
+	// Token: 0x06004FBA RID: 20410 RVA: 0x001E59F0 File Offset: 0x001E3BF0
 	public static void DeleteProfile(string _profileName)
 	{
 		if (!ProfileSDF.ProfileExists(_profileName))
@@ -81,7 +81,7 @@ public static class ProfileSDF
 		ProfileSDF.Save();
 	}
 
-	// Token: 0x06004F99 RID: 20377 RVA: 0x001E4EC9 File Offset: 0x001E30C9
+	// Token: 0x06004FBB RID: 20411 RVA: 0x001E5A51 File Offset: 0x001E3C51
 	public static void SaveArchetype(string _archetype, bool _isMale)
 	{
 		if (!ProfileSDF.ProfileExists(_archetype))
@@ -93,7 +93,7 @@ public static class ProfileSDF
 		ProfileSDF.Save();
 	}
 
-	// Token: 0x06004F9A RID: 20378 RVA: 0x001E4EEC File Offset: 0x001E30EC
+	// Token: 0x06004FBC RID: 20412 RVA: 0x001E5A74 File Offset: 0x001E3C74
 	public static void SaveProfile(string _profileName, string _archetype, bool _isMale, string _raceName, int _variantNumber, string _eyeColorName, string _hairName, string _hairColor, string _mustacheName, string _chopsName, string _beardName)
 	{
 		if (!ProfileSDF.ProfileExists(_profileName))
@@ -125,7 +125,7 @@ public static class ProfileSDF
 		ProfileSDF.Save();
 	}
 
-	// Token: 0x06004F9B RID: 20379 RVA: 0x001E4F80 File Offset: 0x001E3180
+	// Token: 0x06004FBD RID: 20413 RVA: 0x001E5B08 File Offset: 0x001E3D08
 	public static Archetype CreateTempArchetype(string _profileName)
 	{
 		Archetype archetype = new Archetype(_profileName, ProfileSDF.GetIsMale(_profileName), true);
@@ -158,13 +158,13 @@ public static class ProfileSDF
 		return archetype;
 	}
 
-	// Token: 0x06004F9C RID: 20380 RVA: 0x001E507E File Offset: 0x001E327E
+	// Token: 0x06004FBE RID: 20414 RVA: 0x001E5C06 File Offset: 0x001E3E06
 	public static void SetSelectedProfile(string _profileName)
 	{
 		ProfileSDF.profileSDF.Set("selectedProfile", _profileName);
 	}
 
-	// Token: 0x06004F9D RID: 20381 RVA: 0x001E5090 File Offset: 0x001E3290
+	// Token: 0x06004FBF RID: 20415 RVA: 0x001E5C18 File Offset: 0x001E3E18
 	public static void addProfileName(string _profileName)
 	{
 		string @string = ProfileSDF.profileSDF.GetString("profileNames");
@@ -176,7 +176,7 @@ public static class ProfileSDF
 		ProfileSDF.profileSDF.Set("profileNames", ProfileSDF.profileSDF.GetString("profileNames") + "," + _profileName, false);
 	}
 
-	// Token: 0x06004F9E RID: 20382 RVA: 0x001E50F4 File Offset: 0x001E32F4
+	// Token: 0x06004FC0 RID: 20416 RVA: 0x001E5C7C File Offset: 0x001E3E7C
 	public static void removeProfileName(string _profileName)
 	{
 		string @string = ProfileSDF.profileSDF.GetString("profileNames");
@@ -202,25 +202,25 @@ public static class ProfileSDF
 		ProfileSDF.profileSDF.Set("profileNames", text, false);
 	}
 
-	// Token: 0x06004F9F RID: 20383 RVA: 0x001E5191 File Offset: 0x001E3391
+	// Token: 0x06004FC1 RID: 20417 RVA: 0x001E5D19 File Offset: 0x001E3F19
 	public static void setSex(string _profileName, bool _isMale)
 	{
 		ProfileSDF.profileSDF.Set(_profileName + ".isMale", _isMale);
 	}
 
-	// Token: 0x06004FA0 RID: 20384 RVA: 0x001E51A9 File Offset: 0x001E33A9
+	// Token: 0x06004FC2 RID: 20418 RVA: 0x001E5D31 File Offset: 0x001E3F31
 	public static void setRace(string _profileName, string _raceName)
 	{
 		ProfileSDF.profileSDF.Set(_profileName + ".race", _raceName);
 	}
 
-	// Token: 0x06004FA1 RID: 20385 RVA: 0x001E51C1 File Offset: 0x001E33C1
+	// Token: 0x06004FC3 RID: 20419 RVA: 0x001E5D49 File Offset: 0x001E3F49
 	public static void setVariant(string _profileName, int _variantNumber)
 	{
 		ProfileSDF.profileSDF.Set(_profileName + ".variant", _variantNumber);
 	}
 
-	// Token: 0x06004FA2 RID: 20386 RVA: 0x001E51DC File Offset: 0x001E33DC
+	// Token: 0x06004FC4 RID: 20420 RVA: 0x001E5D64 File Offset: 0x001E3F64
 	public static void setColor(string _profileName, string _colorName, Color _color)
 	{
 		ProfileSDF.profileSDF.Set(_profileName + "." + _colorName + ".r", _color.r);
@@ -229,55 +229,55 @@ public static class ProfileSDF
 		ProfileSDF.profileSDF.Set(_profileName + "." + _colorName + ".a", _color.a);
 	}
 
-	// Token: 0x06004FA3 RID: 20387 RVA: 0x001E526D File Offset: 0x001E346D
+	// Token: 0x06004FC5 RID: 20421 RVA: 0x001E5DF5 File Offset: 0x001E3FF5
 	public static void setEyeColor(string _profileName, string _eyeColorName)
 	{
 		ProfileSDF.profileSDF.Set(_profileName + ".eyeColor", _eyeColorName);
 	}
 
-	// Token: 0x06004FA4 RID: 20388 RVA: 0x001E5285 File Offset: 0x001E3485
+	// Token: 0x06004FC6 RID: 20422 RVA: 0x001E5E0D File Offset: 0x001E400D
 	public static void setHairName(string _profileName, string _hairName)
 	{
 		ProfileSDF.profileSDF.Set(_profileName + ".hairName", _hairName);
 	}
 
-	// Token: 0x06004FA5 RID: 20389 RVA: 0x001E529D File Offset: 0x001E349D
+	// Token: 0x06004FC7 RID: 20423 RVA: 0x001E5E25 File Offset: 0x001E4025
 	public static void setHairColor(string _profileName, string _hairColorName)
 	{
 		ProfileSDF.profileSDF.Set(_profileName + ".hairColor", _hairColorName);
 	}
 
-	// Token: 0x06004FA6 RID: 20390 RVA: 0x001E52B5 File Offset: 0x001E34B5
+	// Token: 0x06004FC8 RID: 20424 RVA: 0x001E5E3D File Offset: 0x001E403D
 	public static void setMustacheName(string _profileName, string _mustacheName)
 	{
 		ProfileSDF.profileSDF.Set(_profileName + ".mustacheName", _mustacheName);
 	}
 
-	// Token: 0x06004FA7 RID: 20391 RVA: 0x001E52CD File Offset: 0x001E34CD
+	// Token: 0x06004FC9 RID: 20425 RVA: 0x001E5E55 File Offset: 0x001E4055
 	public static void setChopsName(string _profileName, string _chopsName)
 	{
 		ProfileSDF.profileSDF.Set(_profileName + ".chopsName", _chopsName);
 	}
 
-	// Token: 0x06004FA8 RID: 20392 RVA: 0x001E52E5 File Offset: 0x001E34E5
+	// Token: 0x06004FCA RID: 20426 RVA: 0x001E5E6D File Offset: 0x001E406D
 	public static void setBeardName(string _profileName, string _beardName)
 	{
 		ProfileSDF.profileSDF.Set(_profileName + ".beardName", _beardName);
 	}
 
-	// Token: 0x06004FA9 RID: 20393 RVA: 0x001E52FD File Offset: 0x001E34FD
+	// Token: 0x06004FCB RID: 20427 RVA: 0x001E5E85 File Offset: 0x001E4085
 	public static void setEyebrowName(string _profileName, string _eyebrowName)
 	{
 		ProfileSDF.profileSDF.Set(_profileName + ".eyebrowName", _eyebrowName);
 	}
 
-	// Token: 0x06004FAA RID: 20394 RVA: 0x001E5315 File Offset: 0x001E3515
+	// Token: 0x06004FCC RID: 20428 RVA: 0x001E5E9D File Offset: 0x001E409D
 	public static void setArchetype(string _profileName, string _archetype)
 	{
 		ProfileSDF.profileSDF.Set(_profileName + ".archetype", _archetype);
 	}
 
-	// Token: 0x06004FAB RID: 20395 RVA: 0x001E5330 File Offset: 0x001E3530
+	// Token: 0x06004FCD RID: 20429 RVA: 0x001E5EB8 File Offset: 0x001E40B8
 	public static Color GetSkinColor(string _profileName)
 	{
 		float num = ProfileSDF.profileSDF.GetFloat(_profileName + ".skin.r").GetValueOrDefault();
@@ -287,7 +287,7 @@ public static class ProfileSDF
 		return new Color(num, num2, num3, num4);
 	}
 
-	// Token: 0x06004FAC RID: 20396 RVA: 0x001E53C0 File Offset: 0x001E35C0
+	// Token: 0x06004FCE RID: 20430 RVA: 0x001E5F48 File Offset: 0x001E4148
 	public static Color GetEyebrowColor(string _profileName)
 	{
 		float num = ProfileSDF.profileSDF.GetFloat(_profileName + ".eyebrow.r").GetValueOrDefault();
@@ -297,13 +297,13 @@ public static class ProfileSDF
 		return new Color(num, num2, num3, num4);
 	}
 
-	// Token: 0x06004FAD RID: 20397 RVA: 0x001E5450 File Offset: 0x001E3650
+	// Token: 0x06004FCF RID: 20431 RVA: 0x001E5FD8 File Offset: 0x001E41D8
 	public static bool GetIsMale(string _profileName)
 	{
 		return ProfileSDF.profileSDF.GetBool(_profileName + ".isMale").GetValueOrDefault();
 	}
 
-	// Token: 0x06004FAE RID: 20398 RVA: 0x001E547C File Offset: 0x001E367C
+	// Token: 0x06004FD0 RID: 20432 RVA: 0x001E6004 File Offset: 0x001E4204
 	public static string GetRaceName(string _profileName)
 	{
 		string @string = ProfileSDF.profileSDF.GetString(_profileName + ".race");
@@ -314,13 +314,13 @@ public static class ProfileSDF
 		return @string;
 	}
 
-	// Token: 0x06004FAF RID: 20399 RVA: 0x001E54AC File Offset: 0x001E36AC
+	// Token: 0x06004FD1 RID: 20433 RVA: 0x001E6034 File Offset: 0x001E4234
 	public static int GetVariantNumber(string _profileName)
 	{
 		return ProfileSDF.profileSDF.GetInt(_profileName + ".variant").GetValueOrDefault();
 	}
 
-	// Token: 0x06004FB0 RID: 20400 RVA: 0x001E54D8 File Offset: 0x001E36D8
+	// Token: 0x06004FD2 RID: 20434 RVA: 0x001E6060 File Offset: 0x001E4260
 	public static string GetArchetype(string _profileName)
 	{
 		string @string = ProfileSDF.profileSDF.GetString(_profileName + ".archetype");
@@ -335,55 +335,55 @@ public static class ProfileSDF
 		return "BaseMale";
 	}
 
-	// Token: 0x06004FB1 RID: 20401 RVA: 0x001E5514 File Offset: 0x001E3714
+	// Token: 0x06004FD3 RID: 20435 RVA: 0x001E609C File Offset: 0x001E429C
 	public static float GetBodyDna(string _profileName, string _bodyPartName)
 	{
 		return Mathf.Clamp01(ProfileSDF.profileSDF.GetFloat(_profileName + ".bodyData." + _bodyPartName).GetValueOrDefault());
 	}
 
-	// Token: 0x06004FB2 RID: 20402 RVA: 0x001E5544 File Offset: 0x001E3744
+	// Token: 0x06004FD4 RID: 20436 RVA: 0x001E60CC File Offset: 0x001E42CC
 	public static string GetEyeColorName(string _profileName)
 	{
 		return ProfileSDF.profileSDF.GetString(_profileName + ".eyeColor");
 	}
 
-	// Token: 0x06004FB3 RID: 20403 RVA: 0x001E555B File Offset: 0x001E375B
+	// Token: 0x06004FD5 RID: 20437 RVA: 0x001E60E3 File Offset: 0x001E42E3
 	public static string GetHairName(string _profileName)
 	{
 		return ProfileSDF.profileSDF.GetString(_profileName + ".hairName");
 	}
 
-	// Token: 0x06004FB4 RID: 20404 RVA: 0x001E5572 File Offset: 0x001E3772
+	// Token: 0x06004FD6 RID: 20438 RVA: 0x001E60FA File Offset: 0x001E42FA
 	public static string GetHairColorName(string _profileName)
 	{
 		return ProfileSDF.profileSDF.GetString(_profileName + ".hairColor");
 	}
 
-	// Token: 0x06004FB5 RID: 20405 RVA: 0x001E5589 File Offset: 0x001E3789
+	// Token: 0x06004FD7 RID: 20439 RVA: 0x001E6111 File Offset: 0x001E4311
 	public static string GetMustacheName(string _profileName)
 	{
 		return ProfileSDF.profileSDF.GetString(_profileName + ".mustacheName");
 	}
 
-	// Token: 0x06004FB6 RID: 20406 RVA: 0x001E55A0 File Offset: 0x001E37A0
+	// Token: 0x06004FD8 RID: 20440 RVA: 0x001E6128 File Offset: 0x001E4328
 	public static string GetChopsName(string _profileName)
 	{
 		return ProfileSDF.profileSDF.GetString(_profileName + ".chopsName");
 	}
 
-	// Token: 0x06004FB7 RID: 20407 RVA: 0x001E55B7 File Offset: 0x001E37B7
+	// Token: 0x06004FD9 RID: 20441 RVA: 0x001E613F File Offset: 0x001E433F
 	public static string GetBeardName(string _profileName)
 	{
 		return ProfileSDF.profileSDF.GetString(_profileName + ".beardName");
 	}
 
-	// Token: 0x06004FB8 RID: 20408 RVA: 0x001E55CE File Offset: 0x001E37CE
+	// Token: 0x06004FDA RID: 20442 RVA: 0x001E6156 File Offset: 0x001E4356
 	public static string GetEyebrowName(string _profileName)
 	{
 		return ProfileSDF.profileSDF.GetString(_profileName + ".eyebrowName");
 	}
 
-	// Token: 0x06004FB9 RID: 20409 RVA: 0x001E55E8 File Offset: 0x001E37E8
+	// Token: 0x06004FDB RID: 20443 RVA: 0x001E6170 File Offset: 0x001E4370
 	public static string[] GetProfiles()
 	{
 		string @string = ProfileSDF.profileSDF.GetString("profileNames");
@@ -398,15 +398,15 @@ public static class ProfileSDF
 		return new string[] { @string };
 	}
 
-	// Token: 0x04003D62 RID: 15714
+	// Token: 0x04003D75 RID: 15733
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static SdfFile profileSDF;
 
-	// Token: 0x04003D63 RID: 15715
+	// Token: 0x04003D76 RID: 15734
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string PROFILE_NAMES = "profileNames";
 
-	// Token: 0x04003D64 RID: 15716
+	// Token: 0x04003D77 RID: 15735
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string PROFILE_FILENAME = "sdcs_profiles.sdf";
 }

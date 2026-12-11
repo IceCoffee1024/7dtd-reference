@@ -8,16 +8,16 @@ using Webserver.Permissions;
 
 namespace Webserver.UrlHandlers
 {
-	// Token: 0x02001B52 RID: 6994
+	// Token: 0x02001B64 RID: 7012
 	public class SessionHandler : AbsHandler
 	{
-		// Token: 0x0600D1FF RID: 53759 RVA: 0x004C10F5 File Offset: 0x004BF2F5
+		// Token: 0x0600D26F RID: 53871 RVA: 0x004C4469 File Offset: 0x004C2669
 		public SessionHandler()
 			: base(null, 0)
 		{
 		}
 
-		// Token: 0x0600D200 RID: 53760 RVA: 0x004C1100 File Offset: 0x004BF300
+		// Token: 0x0600D270 RID: 53872 RVA: 0x004C4474 File Offset: 0x004C2674
 		public override void HandleRequest(RequestContext _context)
 		{
 			if (_context.Request.RemoteEndPoint == null)
@@ -59,7 +59,7 @@ namespace Webserver.UrlHandlers
 			}
 		}
 
-		// Token: 0x0600D201 RID: 53761 RVA: 0x004C1220 File Offset: 0x004BF420
+		// Token: 0x0600D271 RID: 53873 RVA: 0x004C4594 File Offset: 0x004C2794
 		public static bool HandleUserPassLogin(ConnectionHandler _connectionHandler, RequestContext _context, string _remoteEndpointString)
 		{
 			if (!_context.Request.HasEntityBody)
@@ -77,8 +77,7 @@ namespace Webserver.UrlHandlers
 			}
 			catch (Exception ex)
 			{
-				Log.Error("Error deserializing JSON from user/password login:");
-				Log.Exception(ex);
+				Log.Exception(ex, "Error deserializing JSON from user/password login:", "WebServer", new SdtdErrorCodes?(SdtdErrorCodes.DeserializeError));
 				WebUtils.WriteText(_context.Response, "InvalidLoginJson", HttpStatusCode.BadRequest, null);
 				return false;
 			}
@@ -118,7 +117,7 @@ namespace Webserver.UrlHandlers
 			return false;
 		}
 
-		// Token: 0x0600D202 RID: 53762 RVA: 0x004C13BC File Offset: 0x004BF5BC
+		// Token: 0x0600D272 RID: 53874 RVA: 0x004C473C File Offset: 0x004C293C
 		public static void HandleSteamLogin(RequestContext _context, string _verificationCallbackUrl)
 		{
 			string text = (WebUtils.IsSslRedirected(_context.Request) ? "https://" : "http://") + _context.Request.UserHostName;
@@ -126,7 +125,7 @@ namespace Webserver.UrlHandlers
 			_context.Response.Redirect(openIdLoginUrl);
 		}
 
-		// Token: 0x0600D203 RID: 53763 RVA: 0x004C140C File Offset: 0x004BF60C
+		// Token: 0x0600D273 RID: 53875 RVA: 0x004C478C File Offset: 0x004C298C
 		public static bool HandleLogout(ConnectionHandler _connectionHandler, RequestContext _context, string _pageBase)
 		{
 			Cookie cookie = new Cookie("sid", "", "/")
@@ -144,7 +143,7 @@ namespace Webserver.UrlHandlers
 			return true;
 		}
 
-		// Token: 0x0600D204 RID: 53764 RVA: 0x004C1478 File Offset: 0x004BF678
+		// Token: 0x0600D274 RID: 53876 RVA: 0x004C47F8 File Offset: 0x004C29F8
 		public static bool HandleSteamVerification(ConnectionHandler _connectionHandler, RequestContext _context, string _remoteEndpointString)
 		{
 			ulong num;
@@ -154,8 +153,7 @@ namespace Webserver.UrlHandlers
 			}
 			catch (Exception ex)
 			{
-				Log.Error("[Web] Error validating Steam login from " + _remoteEndpointString + ":");
-				Log.Exception(ex);
+				Log.Exception(ex, "[Web] Error validating Steam login from " + _remoteEndpointString + ":", "WebServer", new SdtdErrorCodes?(SdtdErrorCodes.AuthenticationError));
 				return false;
 			}
 			if (num <= 0UL)
@@ -167,7 +165,7 @@ namespace Webserver.UrlHandlers
 			return SessionHandler.HandleUserIdLogin(_connectionHandler, _context, _remoteEndpointString, "Steam OpenID", userIdentifierSteam.ToString(), userIdentifierSteam, null);
 		}
 
-		// Token: 0x0600D205 RID: 53765 RVA: 0x004C14F8 File Offset: 0x004BF6F8
+		// Token: 0x0600D275 RID: 53877 RVA: 0x004C4880 File Offset: 0x004C2A80
 		public static bool HandleUserIdLogin(ConnectionHandler _connectionHandler, RequestContext _context, string _remoteEndpointString, string _loginName, string _username, PlatformUserIdentifierAbs _userId, PlatformUserIdentifierAbs _crossUserId = null)
 		{
 			try
@@ -201,41 +199,40 @@ namespace Webserver.UrlHandlers
 			}
 			catch (Exception ex)
 			{
-				Log.Error("[Web] Error during " + _loginName + " login:");
-				Log.Exception(ex);
+				Log.Exception(ex, "[Web] Error during " + _loginName + " login:", "WebServer", new SdtdErrorCodes?(SdtdErrorCodes.AuthenticationError));
 			}
 			return false;
 		}
 
-		// Token: 0x04009F56 RID: 40790
+		// Token: 0x04009FC1 RID: 40897
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string pageBasePath = "/app";
 
-		// Token: 0x04009F57 RID: 40791
+		// Token: 0x04009FC2 RID: 40898
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string pageErrorPath = "/app/error/";
 
-		// Token: 0x04009F58 RID: 40792
+		// Token: 0x04009FC3 RID: 40899
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string steamOpenIdVerifyUrl = "verifysteamopenid";
 
-		// Token: 0x04009F59 RID: 40793
+		// Token: 0x04009FC4 RID: 40900
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string steamLoginUrl = "loginsteam";
 
-		// Token: 0x04009F5A RID: 40794
+		// Token: 0x04009FC5 RID: 40901
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string steamLoginName = "Steam OpenID";
 
-		// Token: 0x04009F5B RID: 40795
+		// Token: 0x04009FC6 RID: 40902
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string steamLoginFailedPage = "SteamLoginFailed";
 
-		// Token: 0x04009F5C RID: 40796
+		// Token: 0x04009FC7 RID: 40903
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string userPassLoginUrl = "login";
 
-		// Token: 0x04009F5D RID: 40797
+		// Token: 0x04009FC8 RID: 40904
 		public const string userPassLoginName = "User/pass";
 	}
 }

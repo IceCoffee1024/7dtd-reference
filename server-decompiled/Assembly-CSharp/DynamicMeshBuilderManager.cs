@@ -2,22 +2,22 @@
 using System.Collections.Generic;
 using System.Threading;
 
-// Token: 0x02000364 RID: 868
+// Token: 0x02000363 RID: 867
 public class DynamicMeshBuilderManager
 {
-	// Token: 0x060018FD RID: 6397 RVA: 0x0008D1F3 File Offset: 0x0008B3F3
+	// Token: 0x06001907 RID: 6407 RVA: 0x0008D307 File Offset: 0x0008B507
 	public static DynamicMeshBuilderManager GetOrCreate()
 	{
 		return DynamicMeshBuilderManager.Instance ?? new DynamicMeshBuilderManager();
 	}
 
-	// Token: 0x060018FE RID: 6398 RVA: 0x0008D203 File Offset: 0x0008B403
+	// Token: 0x06001908 RID: 6408 RVA: 0x0008D317 File Offset: 0x0008B517
 	public DynamicMeshBuilderManager()
 	{
 		DynamicMeshBuilderManager.Instance = this;
 	}
 
-	// Token: 0x060018FF RID: 6399 RVA: 0x0008D228 File Offset: 0x0008B428
+	// Token: 0x06001909 RID: 6409 RVA: 0x0008D33C File Offset: 0x0008B53C
 	public void StartThreads()
 	{
 		Log.Out("Starting builder threads: " + DynamicMeshBuilderManager.MaxBuilderThreads.ToString());
@@ -31,7 +31,7 @@ public class DynamicMeshBuilderManager
 		}
 	}
 
-	// Token: 0x06001900 RID: 6400 RVA: 0x0008D2AC File Offset: 0x0008B4AC
+	// Token: 0x0600190A RID: 6410 RVA: 0x0008D3C0 File Offset: 0x0008B5C0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public DynamicMeshChunkProcessor AddBuilder()
 	{
@@ -43,7 +43,7 @@ public class DynamicMeshBuilderManager
 		return dynamicMeshChunkProcessor;
 	}
 
-	// Token: 0x06001901 RID: 6401 RVA: 0x0008D2EC File Offset: 0x0008B4EC
+	// Token: 0x0600190B RID: 6411 RVA: 0x0008D400 File Offset: 0x0008B600
 	public void MainThreadRunJobs()
 	{
 		foreach (DynamicMeshChunkProcessor dynamicMeshChunkProcessor in this.BuilderThreads)
@@ -55,14 +55,14 @@ public class DynamicMeshBuilderManager
 		}
 	}
 
-	// Token: 0x06001902 RID: 6402 RVA: 0x0008D344 File Offset: 0x0008B544
+	// Token: 0x0600190C RID: 6412 RVA: 0x0008D458 File Offset: 0x0008B658
 	public void SetNewLimit(int limit)
 	{
 		DynamicMeshBuilderManager.MaxBuilderThreads = limit;
 		this.StartThreads();
 	}
 
-	// Token: 0x06001903 RID: 6403 RVA: 0x0008D354 File Offset: 0x0008B554
+	// Token: 0x0600190D RID: 6413 RVA: 0x0008D468 File Offset: 0x0008B668
 	public void StopThreads(bool forceStop)
 	{
 		foreach (DynamicMeshChunkProcessor dynamicMeshChunkProcessor in this.BuilderThreads)
@@ -71,7 +71,7 @@ public class DynamicMeshBuilderManager
 		}
 	}
 
-	// Token: 0x06001904 RID: 6404 RVA: 0x0008D3A8 File Offset: 0x0008B5A8
+	// Token: 0x0600190E RID: 6414 RVA: 0x0008D4BC File Offset: 0x0008B6BC
 	public DynamicMeshChunkProcessor GetRegionBuilder(bool useAllThreads)
 	{
 		if (!Monitor.TryEnter(this._lock, 1))
@@ -101,7 +101,7 @@ public class DynamicMeshBuilderManager
 		return dynamicMeshChunkProcessor;
 	}
 
-	// Token: 0x06001905 RID: 6405 RVA: 0x0008D438 File Offset: 0x0008B638
+	// Token: 0x0600190F RID: 6415 RVA: 0x0008D54C File Offset: 0x0008B74C
 	public DynamicMeshChunkProcessor GetNextBuilder()
 	{
 		if (!Monitor.TryEnter(this._lock, 1))
@@ -126,8 +126,8 @@ public class DynamicMeshBuilderManager
 		return dynamicMeshChunkProcessor;
 	}
 
-	// Token: 0x170002EF RID: 751
-	// (get) Token: 0x06001906 RID: 6406 RVA: 0x0008D4DC File Offset: 0x0008B6DC
+	// Token: 0x170002EE RID: 750
+	// (get) Token: 0x06001910 RID: 6416 RVA: 0x0008D5F0 File Offset: 0x0008B7F0
 	public bool HasThreadAvailable
 	{
 		get
@@ -136,7 +136,7 @@ public class DynamicMeshBuilderManager
 		}
 	}
 
-	// Token: 0x06001907 RID: 6407 RVA: 0x0008D4E8 File Offset: 0x0008B6E8
+	// Token: 0x06001911 RID: 6417 RVA: 0x0008D5FC File Offset: 0x0008B7FC
 	public int AddItemForExport(DynamicMeshItem item, bool isPrimary)
 	{
 		DynamicMeshChunkProcessor nextBuilder = this.GetNextBuilder();
@@ -151,7 +151,7 @@ public class DynamicMeshBuilderManager
 		return nextBuilder.AddNewItem(item, isPrimary);
 	}
 
-	// Token: 0x06001908 RID: 6408 RVA: 0x0008D518 File Offset: 0x0008B718
+	// Token: 0x06001912 RID: 6418 RVA: 0x0008D62C File Offset: 0x0008B82C
 	public int AddItemForMeshGeneration(DynamicMeshItem item, bool isPrimary)
 	{
 		DynamicMeshChunkProcessor nextBuilder = this.GetNextBuilder();
@@ -167,7 +167,7 @@ public class DynamicMeshBuilderManager
 		return nextBuilder.AddItemForMeshGeneration(item, isPrimary);
 	}
 
-	// Token: 0x06001909 RID: 6409 RVA: 0x0008D554 File Offset: 0x0008B754
+	// Token: 0x06001913 RID: 6419 RVA: 0x0008D668 File Offset: 0x0008B868
 	public int AddItemForPreview(DynamicMeshItem item, ChunkPreviewData previewData)
 	{
 		DynamicMeshChunkProcessor nextBuilder = this.GetNextBuilder();
@@ -178,7 +178,7 @@ public class DynamicMeshBuilderManager
 		return nextBuilder.AddItemForMeshPreview(item, previewData);
 	}
 
-	// Token: 0x0600190A RID: 6410 RVA: 0x0008D578 File Offset: 0x0008B778
+	// Token: 0x06001914 RID: 6420 RVA: 0x0008D68C File Offset: 0x0008B88C
 	public int RegenerateRegion(DynamicMeshThread.ThreadRegion region, bool useAllThreads)
 	{
 		DynamicMeshChunkProcessor regionBuilder = this.GetRegionBuilder(useAllThreads);
@@ -190,7 +190,7 @@ public class DynamicMeshBuilderManager
 		return regionBuilder.AddRegenerateRegion(region);
 	}
 
-	// Token: 0x0600190B RID: 6411 RVA: 0x0008D5A8 File Offset: 0x0008B7A8
+	// Token: 0x06001915 RID: 6421 RVA: 0x0008D6BC File Offset: 0x0008B8BC
 	public void CheckBuilders()
 	{
 		for (int i = this.BuilderThreads.Count - 1; i >= 0; i--)
@@ -218,7 +218,7 @@ public class DynamicMeshBuilderManager
 		}
 	}
 
-	// Token: 0x0600190C RID: 6412 RVA: 0x0008D638 File Offset: 0x0008B838
+	// Token: 0x06001916 RID: 6422 RVA: 0x0008D74C File Offset: 0x0008B94C
 	public void CheckPreviews()
 	{
 		for (int i = this.BuilderThreads.Count - 1; i >= 0; i--)
@@ -236,7 +236,7 @@ public class DynamicMeshBuilderManager
 		}
 	}
 
-	// Token: 0x0600190D RID: 6413 RVA: 0x0008D68C File Offset: 0x0008B88C
+	// Token: 0x06001917 RID: 6423 RVA: 0x0008D7A0 File Offset: 0x0008B9A0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleResult(DynamicMeshChunkProcessor builder)
 	{
@@ -311,24 +311,24 @@ public class DynamicMeshBuilderManager
 		builder.ResetAfterJob();
 	}
 
-	// Token: 0x04000FFA RID: 4090
+	// Token: 0x04000FFD RID: 4093
 	public static DynamicMeshBuilderManager Instance;
 
-	// Token: 0x04000FFB RID: 4091
+	// Token: 0x04000FFE RID: 4094
 	public static int MaxBuilderThreads = 1;
 
-	// Token: 0x04000FFC RID: 4092
+	// Token: 0x04000FFF RID: 4095
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int ThreadId = 1;
 
-	// Token: 0x04000FFD RID: 4093
+	// Token: 0x04001000 RID: 4096
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const double MaxInactiveTime = 10.0;
 
-	// Token: 0x04000FFE RID: 4094
+	// Token: 0x04001001 RID: 4097
 	public List<DynamicMeshChunkProcessor> BuilderThreads = new List<DynamicMeshChunkProcessor>();
 
-	// Token: 0x04000FFF RID: 4095
+	// Token: 0x04001002 RID: 4098
 	[PublicizedFrom(EAccessModifier.Private)]
 	public object _lock = new object();
 }

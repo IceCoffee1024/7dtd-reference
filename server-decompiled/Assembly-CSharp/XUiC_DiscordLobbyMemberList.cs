@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x0200034E RID: 846
+// Token: 0x0200034D RID: 845
 [Preserve]
 public class XUiC_DiscordLobbyMemberList : XUiC_List<XUiC_DiscordLobbyMemberList.LobbyMember>
 {
-	// Token: 0x06001849 RID: 6217 RVA: 0x0008AD38 File Offset: 0x00088F38
+	// Token: 0x06001853 RID: 6227 RVA: 0x0008AE4C File Offset: 0x0008904C
 	public override void Init()
 	{
 		base.Init();
@@ -16,7 +16,7 @@ public class XUiC_DiscordLobbyMemberList : XUiC_List<XUiC_DiscordLobbyMemberList
 		DiscordManager.Instance.VoiceStateChanged += this.InstanceOnVoiceStateChanged;
 	}
 
-	// Token: 0x0600184A RID: 6218 RVA: 0x0008ADA4 File Offset: 0x00088FA4
+	// Token: 0x06001854 RID: 6228 RVA: 0x0008AEB8 File Offset: 0x000890B8
 	public override void Cleanup()
 	{
 		base.Cleanup();
@@ -26,35 +26,35 @@ public class XUiC_DiscordLobbyMemberList : XUiC_List<XUiC_DiscordLobbyMemberList
 		DiscordManager.Instance.VoiceStateChanged -= this.InstanceOnVoiceStateChanged;
 	}
 
-	// Token: 0x0600184B RID: 6219 RVA: 0x0008AE0F File Offset: 0x0008900F
+	// Token: 0x06001855 RID: 6229 RVA: 0x0008AF23 File Offset: 0x00089123
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InstanceOnLobbyMembersChanged(DiscordManager.LobbyInfo _lobby)
 	{
 		this.RebuildList(false);
 	}
 
-	// Token: 0x0600184C RID: 6220 RVA: 0x0008AE0F File Offset: 0x0008900F
+	// Token: 0x06001856 RID: 6230 RVA: 0x0008AF23 File Offset: 0x00089123
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InstanceOnCallChanged(DiscordManager.CallInfo _newCall)
 	{
 		this.RebuildList(false);
 	}
 
-	// Token: 0x0600184D RID: 6221 RVA: 0x0008AE0F File Offset: 0x0008900F
+	// Token: 0x06001857 RID: 6231 RVA: 0x0008AF23 File Offset: 0x00089123
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InstanceOnCallMembersChanged(DiscordManager.CallInfo _call)
 	{
 		this.RebuildList(false);
 	}
 
-	// Token: 0x0600184E RID: 6222 RVA: 0x0008AE18 File Offset: 0x00089018
+	// Token: 0x06001858 RID: 6232 RVA: 0x0008AF2C File Offset: 0x0008912C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InstanceOnVoiceStateChanged(bool _self, ulong _userId)
 	{
 		base.RefreshBindingsSelfAndChildren();
 	}
 
-	// Token: 0x0600184F RID: 6223 RVA: 0x0008AE20 File Offset: 0x00089020
+	// Token: 0x06001859 RID: 6233 RVA: 0x0008AF34 File Offset: 0x00089134
 	public override void RebuildList(bool _resetFilter = false)
 	{
 		this.allEntries.Clear();
@@ -72,7 +72,7 @@ public class XUiC_DiscordLobbyMemberList : XUiC_List<XUiC_DiscordLobbyMemberList
 		base.RebuildList(_resetFilter);
 	}
 
-	// Token: 0x06001850 RID: 6224 RVA: 0x0008AED0 File Offset: 0x000890D0
+	// Token: 0x0600185A RID: 6234 RVA: 0x0008AFE4 File Offset: 0x000891E4
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -82,21 +82,21 @@ public class XUiC_DiscordLobbyMemberList : XUiC_List<XUiC_DiscordLobbyMemberList
 		}
 	}
 
-	// Token: 0x04000FAD RID: 4013
+	// Token: 0x04000FB0 RID: 4016
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<ulong> membersTempCopy = new List<ulong>();
 
-	// Token: 0x0200034F RID: 847
+	// Token: 0x0200034E RID: 846
 	[Preserve]
 	public class LobbyMember : XUiListEntry<XUiC_DiscordLobbyMemberList.LobbyMember>
 	{
-		// Token: 0x06001852 RID: 6226 RVA: 0x0008AEFF File Offset: 0x000890FF
+		// Token: 0x0600185C RID: 6236 RVA: 0x0008B013 File Offset: 0x00089213
 		public LobbyMember(DiscordManager.DiscordUser _discordUser)
 		{
 			this.User = _discordUser;
 		}
 
-		// Token: 0x06001853 RID: 6227 RVA: 0x0008AF10 File Offset: 0x00089110
+		// Token: 0x0600185D RID: 6237 RVA: 0x0008B024 File Offset: 0x00089224
 		public override int CompareTo(XUiC_DiscordLobbyMemberList.LobbyMember _otherEntry)
 		{
 			if (_otherEntry == null)
@@ -114,22 +114,22 @@ public class XUiC_DiscordLobbyMemberList : XUiC_List<XUiC_DiscordLobbyMemberList
 			return string.Compare(this.User.DisplayName, _otherEntry.User.DisplayName, StringComparison.OrdinalIgnoreCase);
 		}
 
-		// Token: 0x06001854 RID: 6228 RVA: 0x0008AF5C File Offset: 0x0008915C
+		// Token: 0x0600185E RID: 6238 RVA: 0x0008B070 File Offset: 0x00089270
 		public override bool MatchesSearch(string _searchString)
 		{
 			return this.User.DisplayName.ContainsCaseInsensitive(_searchString);
 		}
 
-		// Token: 0x04000FAE RID: 4014
+		// Token: 0x04000FB1 RID: 4017
 		public readonly DiscordManager.DiscordUser User;
 	}
 
-	// Token: 0x02000350 RID: 848
+	// Token: 0x0200034F RID: 847
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public class EntryController : XUiC_List<XUiC_DiscordLobbyMemberList.LobbyMember>.XUiC_ListEntry
 	{
-		// Token: 0x06001855 RID: 6229 RVA: 0x0008AF70 File Offset: 0x00089170
+		// Token: 0x0600185F RID: 6239 RVA: 0x0008B084 File Offset: 0x00089284
 		[XuiXmlBinding("is_self")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool bindingIsSelf()
@@ -149,7 +149,7 @@ public class XUiC_DiscordLobbyMemberList : XUiC_List<XUiC_DiscordLobbyMemberList
 			return flag2.GetValueOrDefault();
 		}
 
-		// Token: 0x06001856 RID: 6230 RVA: 0x0008AFB8 File Offset: 0x000891B8
+		// Token: 0x06001860 RID: 6240 RVA: 0x0008B0CC File Offset: 0x000892CC
 		[XuiXmlBinding("displayname")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingDisplayName()
@@ -168,7 +168,7 @@ public class XUiC_DiscordLobbyMemberList : XUiC_List<XUiC_DiscordLobbyMemberList
 			return text ?? "";
 		}
 
-		// Token: 0x06001857 RID: 6231 RVA: 0x0008AFE4 File Offset: 0x000891E4
+		// Token: 0x06001861 RID: 6241 RVA: 0x0008B0F8 File Offset: 0x000892F8
 		[XuiXmlBinding("is_speaking")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool bindingIsSpeaking()
@@ -188,7 +188,7 @@ public class XUiC_DiscordLobbyMemberList : XUiC_List<XUiC_DiscordLobbyMemberList
 			return flag2.GetValueOrDefault();
 		}
 
-		// Token: 0x06001858 RID: 6232 RVA: 0x0008B02C File Offset: 0x0008922C
+		// Token: 0x06001862 RID: 6242 RVA: 0x0008B140 File Offset: 0x00089340
 		[XuiXmlBinding("voice_muted")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool bindingVoiceMuted()
@@ -208,7 +208,7 @@ public class XUiC_DiscordLobbyMemberList : XUiC_List<XUiC_DiscordLobbyMemberList
 			return flag2.GetValueOrDefault();
 		}
 
-		// Token: 0x06001859 RID: 6233 RVA: 0x0008B074 File Offset: 0x00089274
+		// Token: 0x06001863 RID: 6243 RVA: 0x0008B188 File Offset: 0x00089388
 		[XuiXmlBinding("output_muted")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool bindingOutputMuted()

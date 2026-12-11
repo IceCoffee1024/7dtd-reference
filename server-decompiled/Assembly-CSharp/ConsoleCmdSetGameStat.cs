@@ -2,19 +2,19 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x0200028A RID: 650
+// Token: 0x02000289 RID: 649
 [Preserve]
 public class ConsoleCmdSetGameStat : ConsoleCmdAbstract
 {
-	// Token: 0x060012EB RID: 4843 RVA: 0x00075723 File Offset: 0x00073923
+	// Token: 0x060012F6 RID: 4854 RVA: 0x000757EB File Offset: 0x000739EB
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "setgamestat", "sgs" };
 	}
 
-	// Token: 0x170001F4 RID: 500
-	// (get) Token: 0x060012EC RID: 4844 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170001F3 RID: 499
+	// (get) Token: 0x060012F7 RID: 4855 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedInMainMenu
 	{
 		get
@@ -23,7 +23,7 @@ public class ConsoleCmdSetGameStat : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x060012ED RID: 4845 RVA: 0x0007573C File Offset: 0x0007393C
+	// Token: 0x060012F8 RID: 4856 RVA: 0x00075804 File Offset: 0x00073A04
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count != 2)
@@ -55,7 +55,7 @@ public class ConsoleCmdSetGameStat : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output(enumGameStats.ToStringCached<EnumGameStats>() + " set to " + ((obj != null) ? obj.ToString() : null));
 	}
 
-	// Token: 0x060012EE RID: 4846 RVA: 0x0007580C File Offset: 0x00073A0C
+	// Token: 0x060012F9 RID: 4857 RVA: 0x000758D4 File Offset: 0x00073AD4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{

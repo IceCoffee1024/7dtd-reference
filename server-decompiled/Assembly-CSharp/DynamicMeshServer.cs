@@ -4,10 +4,10 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-// Token: 0x020003A2 RID: 930
+// Token: 0x020003A1 RID: 929
 public static class DynamicMeshServer
 {
-	// Token: 0x06001B9E RID: 7070 RVA: 0x000A4274 File Offset: 0x000A2474
+	// Token: 0x06001BA8 RID: 7080 RVA: 0x000A4388 File Offset: 0x000A2588
 	public static void OnClientConnect(ClientInfo info)
 	{
 		DynamicMeshServer.GetData(info.entityId);
@@ -17,7 +17,7 @@ public static class DynamicMeshServer
 		}
 	}
 
-	// Token: 0x06001B9F RID: 7071 RVA: 0x000A42C8 File Offset: 0x000A24C8
+	// Token: 0x06001BA9 RID: 7081 RVA: 0x000A43DC File Offset: 0x000A25DC
 	public static void OnClientDisconnect(ClientInfo info)
 	{
 		int entityId = info.entityId;
@@ -32,7 +32,7 @@ public static class DynamicMeshServer
 		}
 	}
 
-	// Token: 0x06001BA0 RID: 7072 RVA: 0x000A4340 File Offset: 0x000A2540
+	// Token: 0x06001BAA RID: 7082 RVA: 0x000A4454 File Offset: 0x000A2654
 	public static void CleanUp()
 	{
 		DynamicMeshServer.ClientData.Clear();
@@ -48,7 +48,7 @@ public static class DynamicMeshServer
 		DynamicMeshServer.ActiveSyncs.Clear();
 	}
 
-	// Token: 0x06001BA1 RID: 7073 RVA: 0x000A4388 File Offset: 0x000A2588
+	// Token: 0x06001BAB RID: 7083 RVA: 0x000A449C File Offset: 0x000A269C
 	public static void SendToAllClients(DynamicMeshItem item, bool isDelete)
 	{
 		if (SingletonMonoBehaviour<ConnectionManager>.Instance.ClientCount() == 0)
@@ -59,7 +59,7 @@ public static class DynamicMeshServer
 		DynamicMeshServer.SyncRequests.Enqueue(dynamicMeshSyncRequest);
 	}
 
-	// Token: 0x06001BA2 RID: 7074 RVA: 0x000A43B5 File Offset: 0x000A25B5
+	// Token: 0x06001BAC RID: 7084 RVA: 0x000A44C9 File Offset: 0x000A26C9
 	public static void SyncRelease(DynamicMeshItem item)
 	{
 		if (item == null)
@@ -69,7 +69,7 @@ public static class DynamicMeshServer
 		DynamicMeshServer.SyncReleaseQueue.Enqueue(item);
 	}
 
-	// Token: 0x06001BA3 RID: 7075 RVA: 0x000A43C8 File Offset: 0x000A25C8
+	// Token: 0x06001BAD RID: 7085 RVA: 0x000A44DC File Offset: 0x000A26DC
 	public static void Update()
 	{
 		for (;;)
@@ -211,7 +211,7 @@ public static class DynamicMeshServer
 		}
 	}
 
-	// Token: 0x06001BA4 RID: 7076 RVA: 0x000A499C File Offset: 0x000A2B9C
+	// Token: 0x06001BAE RID: 7086 RVA: 0x000A4AB0 File Offset: 0x000A2CB0
 	public static void ChunkRequested(long key, bool isFinal, ClientInfo client)
 	{
 		DynamicMeshClientConnection data = DynamicMeshServer.GetData(client.entityId);
@@ -222,7 +222,7 @@ public static class DynamicMeshServer
 		}
 	}
 
-	// Token: 0x06001BA5 RID: 7077 RVA: 0x000A49D0 File Offset: 0x000A2BD0
+	// Token: 0x06001BAF RID: 7087 RVA: 0x000A4AE4 File Offset: 0x000A2CE4
 	public static DynamicMeshClientConnection GetData(int entityId)
 	{
 		DynamicMeshClientConnection dynamicMeshClientConnection;
@@ -234,19 +234,19 @@ public static class DynamicMeshServer
 		return dynamicMeshClientConnection;
 	}
 
-	// Token: 0x06001BA6 RID: 7078 RVA: 0x000A4A00 File Offset: 0x000A2C00
+	// Token: 0x06001BB0 RID: 7088 RVA: 0x000A4B14 File Offset: 0x000A2D14
 	public static DynamicMeshClientConnection GetData(NetPackage package)
 	{
 		return DynamicMeshServer.GetData(package.Sender.entityId);
 	}
 
-	// Token: 0x06001BA7 RID: 7079 RVA: 0x000A4A12 File Offset: 0x000A2C12
+	// Token: 0x06001BB1 RID: 7089 RVA: 0x000A4B26 File Offset: 0x000A2D26
 	public static void ClientMessageRecieved(NetPackageDynamicClientArrive package)
 	{
 		DynamicMeshServer.GetData(package).UpdateItemsToSend(package);
 	}
 
-	// Token: 0x06001BA8 RID: 7080 RVA: 0x000A4A20 File Offset: 0x000A2C20
+	// Token: 0x06001BB2 RID: 7090 RVA: 0x000A4B34 File Offset: 0x000A2D34
 	public static void ProcessDelayedPackages()
 	{
 		if (DynamicMeshManager.DoLog)
@@ -259,44 +259,44 @@ public static class DynamicMeshServer
 		}
 	}
 
-	// Token: 0x06001BA9 RID: 7081 RVA: 0x000A4AA0 File Offset: 0x000A2CA0
+	// Token: 0x06001BB3 RID: 7091 RVA: 0x000A4BB4 File Offset: 0x000A2DB4
 	public static void ClientReadyForNextMesh(NetPackageDynamicMesh package)
 	{
 		DynamicMeshServer.GetData(package).SendMessage = true;
 	}
 
-	// Token: 0x040011D6 RID: 4566
+	// Token: 0x040011D9 RID: 4569
 	public static Dictionary<int, DynamicMeshClientConnection> ClientData = new Dictionary<int, DynamicMeshClientConnection>();
 
-	// Token: 0x040011D7 RID: 4567
+	// Token: 0x040011DA RID: 4570
 	public static List<NetPackageDynamicClientArrive> DelayedClientChecks = new List<NetPackageDynamicClientArrive>();
 
-	// Token: 0x040011D8 RID: 4568
+	// Token: 0x040011DB RID: 4571
 	public static bool AutoSend = false;
 
-	// Token: 0x040011D9 RID: 4569
+	// Token: 0x040011DC RID: 4572
 	public static DynamicMeshServerType ConnectionType = DynamicMeshServerType.Mesh;
 
-	// Token: 0x040011DA RID: 4570
+	// Token: 0x040011DD RID: 4573
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float debugTime = 0f;
 
-	// Token: 0x040011DB RID: 4571
+	// Token: 0x040011DE RID: 4574
 	public static bool ResendPackages = true;
 
-	// Token: 0x040011DC RID: 4572
+	// Token: 0x040011DF RID: 4575
 	public static bool ShowSender = true;
 
-	// Token: 0x040011DD RID: 4573
+	// Token: 0x040011E0 RID: 4576
 	public static ConcurrentQueue<DynamicMeshSyncRequest> SyncRequests = new ConcurrentQueue<DynamicMeshSyncRequest>();
 
-	// Token: 0x040011DE RID: 4574
+	// Token: 0x040011E1 RID: 4577
 	public static List<DynamicMeshSyncRequest> ActiveSyncs = new List<DynamicMeshSyncRequest>();
 
-	// Token: 0x040011DF RID: 4575
+	// Token: 0x040011E2 RID: 4578
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static ConcurrentQueue<DynamicMeshItem> SyncReleaseQueue = new ConcurrentQueue<DynamicMeshItem>();
 
-	// Token: 0x040011E0 RID: 4576
+	// Token: 0x040011E3 RID: 4579
 	public static int MaxActiveSyncs = 10;
 }

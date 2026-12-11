@@ -1,12 +1,12 @@
 ﻿using System;
 
-// Token: 0x0200052E RID: 1326
+// Token: 0x0200052D RID: 1325
 public enum ActionTargetType : byte
 {
-	// Token: 0x04002141 RID: 8513
+	// Token: 0x04002146 RID: 8518
 	None,
-	// Token: 0x04002142 RID: 8514
+	// Token: 0x04002147 RID: 8519
 	Position,
-	// Token: 0x04002143 RID: 8515
+	// Token: 0x04002148 RID: 8520
 	BlockValueRef
 }

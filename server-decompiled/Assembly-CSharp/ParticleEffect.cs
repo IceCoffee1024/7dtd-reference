@@ -5,10 +5,10 @@ using System.IO;
 using Audio;
 using UnityEngine;
 
-// Token: 0x020008D4 RID: 2260
+// Token: 0x020008D5 RID: 2261
 public class ParticleEffect
 {
-	// Token: 0x060040B5 RID: 16565 RVA: 0x00197232 File Offset: 0x00195432
+	// Token: 0x060040D4 RID: 16596 RVA: 0x00197B2E File Offset: 0x00195D2E
 	public static void Init()
 	{
 		ParticleEffect.RootT = GameObject.Find("/Particles").transform;
@@ -16,7 +16,7 @@ public class ParticleEffect
 		ParticleEffect.entityParticles.Clear();
 	}
 
-	// Token: 0x060040B6 RID: 16566 RVA: 0x0019725D File Offset: 0x0019545D
+	// Token: 0x060040D5 RID: 16597 RVA: 0x00197B59 File Offset: 0x00195D59
 	public static IEnumerator LoadResources()
 	{
 		ParticleEffect.loadedTs.Clear();
@@ -65,7 +65,7 @@ public class ParticleEffect
 		yield break;
 	}
 
-	// Token: 0x060040B7 RID: 16567 RVA: 0x00197268 File Offset: 0x00195468
+	// Token: 0x060040D6 RID: 16598 RVA: 0x00197B64 File Offset: 0x00195D64
 	public static void LoadAsset(string _path)
 	{
 		DataLoader.DataPathIdentifier dataPathIdentifier = DataLoader.ParseDataPathIdentifier(_path);
@@ -83,12 +83,12 @@ public class ParticleEffect
 		ParticleEffect.loadedTs.Add(num, transform);
 	}
 
-	// Token: 0x060040B8 RID: 16568 RVA: 0x001972C5 File Offset: 0x001954C5
+	// Token: 0x060040D7 RID: 16599 RVA: 0x00197BC1 File Offset: 0x00195DC1
 	public ParticleEffect()
 	{
 	}
 
-	// Token: 0x060040B9 RID: 16569 RVA: 0x001972D4 File Offset: 0x001954D4
+	// Token: 0x060040D8 RID: 16600 RVA: 0x00197BD0 File Offset: 0x00195DD0
 	public ParticleEffect(ParticleType _type, Vector3 _pos, float _lightValue, Color _color)
 	{
 		this.type = _type;
@@ -97,14 +97,14 @@ public class ParticleEffect
 		this.color = _color;
 	}
 
-	// Token: 0x060040BA RID: 16570 RVA: 0x00197300 File Offset: 0x00195500
+	// Token: 0x060040D9 RID: 16601 RVA: 0x00197BFC File Offset: 0x00195DFC
 	public ParticleEffect(ParticleType _type, Vector3 _pos, float _lightValue, Color _color, Transform _parentTransform)
 		: this(_type, _pos, _lightValue, _color)
 	{
 		this.SetParent(_parentTransform);
 	}
 
-	// Token: 0x060040BB RID: 16571 RVA: 0x00197315 File Offset: 0x00195515
+	// Token: 0x060040DA RID: 16602 RVA: 0x00197C11 File Offset: 0x00195E11
 	public ParticleEffect(ParticleType _type, Vector3 _pos, float _lightValue, Color _color, string _soundName, Transform _parentTransform)
 		: this(_type, _pos, _lightValue, _color)
 	{
@@ -112,13 +112,13 @@ public class ParticleEffect
 		this.SetParent(_parentTransform);
 	}
 
-	// Token: 0x060040BC RID: 16572 RVA: 0x00197334 File Offset: 0x00195534
+	// Token: 0x060040DB RID: 16603 RVA: 0x00197C30 File Offset: 0x00195E30
 	public ParticleEffect(string _name, Vector3 _pos, Quaternion _rot, float _lightValue, Color _color)
 		: this(_name, _pos, _rot, _lightValue, _color, null, null, 1f, "")
 	{
 	}
 
-	// Token: 0x060040BD RID: 16573 RVA: 0x0019735C File Offset: 0x0019555C
+	// Token: 0x060040DC RID: 16604 RVA: 0x00197C58 File Offset: 0x00195E58
 	public ParticleEffect(string _name, Vector3 _pos, Quaternion _rot, float _lightValue, Color _color, string _soundName, Transform _parentTransform, float _volumeScale = 1f, string _additionalHitSound = "")
 		: this(_name, _pos, _lightValue, _color, _soundName, _parentTransform, false, 1f, "")
 	{
@@ -127,7 +127,7 @@ public class ParticleEffect
 		this.additionalHitSoundName = _additionalHitSound;
 	}
 
-	// Token: 0x060040BE RID: 16574 RVA: 0x0019739C File Offset: 0x0019559C
+	// Token: 0x060040DD RID: 16605 RVA: 0x00197C98 File Offset: 0x00195E98
 	public ParticleEffect(string _name, Vector3 _pos, float _lightValue, Color _color, string _soundName, Transform _parentTransform, bool _OLDCreateColliders, float _volumeScale = 1f, string _additionalHitSound = "")
 		: this(ParticleType.Dynamic, _pos, _lightValue, _color)
 	{
@@ -139,7 +139,7 @@ public class ParticleEffect
 		this.SetParent(_parentTransform);
 	}
 
-	// Token: 0x060040BF RID: 16575 RVA: 0x001973ED File Offset: 0x001955ED
+	// Token: 0x060040DE RID: 16606 RVA: 0x00197CE9 File Offset: 0x00195EE9
 	public ParticleEffect(string _name, Vector3 _pos, float _lightValue, Color _color, string _soundName, int _parentEntityId, ParticleEffect.Attachment _attachment)
 		: this(ParticleType.Dynamic, _pos, _lightValue, _color)
 	{
@@ -149,13 +149,13 @@ public class ParticleEffect
 		this.SetParent(_parentEntityId, _attachment);
 	}
 
-	// Token: 0x060040C0 RID: 16576 RVA: 0x000DB5A8 File Offset: 0x000D97A8
+	// Token: 0x060040DF RID: 16607 RVA: 0x000DB684 File Offset: 0x000D9884
 	public static int ToId(string _name)
 	{
 		return _name.GetHashCode();
 	}
 
-	// Token: 0x060040C1 RID: 16577 RVA: 0x00197428 File Offset: 0x00195628
+	// Token: 0x060040E0 RID: 16608 RVA: 0x00197D24 File Offset: 0x00195F24
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Transform GetParentTransform()
 	{
@@ -195,7 +195,7 @@ public class ParticleEffect
 		return this.parentTransform;
 	}
 
-	// Token: 0x060040C2 RID: 16578 RVA: 0x001974D0 File Offset: 0x001956D0
+	// Token: 0x060040E1 RID: 16609 RVA: 0x00197DCC File Offset: 0x00195FCC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetParent(Transform _parentT)
 	{
@@ -208,7 +208,7 @@ public class ParticleEffect
 		}
 	}
 
-	// Token: 0x060040C3 RID: 16579 RVA: 0x00197511 File Offset: 0x00195711
+	// Token: 0x060040E2 RID: 16610 RVA: 0x00197E0D File Offset: 0x0019600D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetParent(int _entityId, ParticleEffect.Attachment _attachment = ParticleEffect.Attachment.None)
 	{
@@ -217,7 +217,7 @@ public class ParticleEffect
 		this.parentEntityId = _entityId;
 	}
 
-	// Token: 0x060040C4 RID: 16580 RVA: 0x00197528 File Offset: 0x00195728
+	// Token: 0x060040E3 RID: 16611 RVA: 0x00197E24 File Offset: 0x00196024
 	public static Transform GetDynamicTransform(int _particleId)
 	{
 		Transform transform;
@@ -229,13 +229,13 @@ public class ParticleEffect
 		return null;
 	}
 
-	// Token: 0x060040C5 RID: 16581 RVA: 0x0019755C File Offset: 0x0019575C
+	// Token: 0x060040E4 RID: 16612 RVA: 0x00197E58 File Offset: 0x00196058
 	public static bool IsAvailable(string _name)
 	{
 		return ParticleEffect.loadedTs.ContainsKey(ParticleEffect.ToId(_name));
 	}
 
-	// Token: 0x060040C6 RID: 16582 RVA: 0x00197570 File Offset: 0x00195770
+	// Token: 0x060040E5 RID: 16613 RVA: 0x00197E6C File Offset: 0x0019606C
 	public void Read(BinaryReader _br)
 	{
 		this.ParticleId = _br.ReadInt32();
@@ -257,7 +257,7 @@ public class ParticleEffect
 		this.attachment = (ParticleEffect.Attachment)_br.ReadByte();
 	}
 
-	// Token: 0x060040C7 RID: 16583 RVA: 0x0019761C File Offset: 0x0019581C
+	// Token: 0x060040E6 RID: 16614 RVA: 0x00197F18 File Offset: 0x00196118
 	public void Write(BinaryWriter _bw)
 	{
 		_bw.Write(this.ParticleId);
@@ -271,7 +271,7 @@ public class ParticleEffect
 		_bw.Write((byte)this.attachment);
 	}
 
-	// Token: 0x060040C8 RID: 16584 RVA: 0x001976B4 File Offset: 0x001958B4
+	// Token: 0x060040E7 RID: 16615 RVA: 0x00197FB0 File Offset: 0x001961B0
 	public static Transform SpawnParticleEffect(ParticleEffect _pe, int _entityThatCausedIt, bool _forceCreation = false, bool _isWorldPos = false)
 	{
 		ParticleEffect.PlaySoundInServer(_entityThatCausedIt, _pe.pos, _pe.soundName, _pe.volumeScale);
@@ -394,7 +394,7 @@ public class ParticleEffect
 		return transform;
 	}
 
-	// Token: 0x060040C9 RID: 16585 RVA: 0x00197A45 File Offset: 0x00195C45
+	// Token: 0x060040E8 RID: 16616 RVA: 0x00198341 File Offset: 0x00196541
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool PlaySoundInServer(int entityId, Vector3 position, string soundName, float volumeScale)
 	{
@@ -406,7 +406,7 @@ public class ParticleEffect
 		return false;
 	}
 
-	// Token: 0x060040CA RID: 16586 RVA: 0x00197A76 File Offset: 0x00195C76
+	// Token: 0x060040E9 RID: 16617 RVA: 0x00198372 File Offset: 0x00196572
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool PlaySoundInClient(int entityId, Vector3 position, string soundName, float volumeScale)
 	{
@@ -418,90 +418,90 @@ public class ParticleEffect
 		return false;
 	}
 
-	// Token: 0x040034E0 RID: 13536
+	// Token: 0x040034F2 RID: 13554
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string prefix = "p_";
 
-	// Token: 0x040034E1 RID: 13537
+	// Token: 0x040034F3 RID: 13555
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cEntitySameParticleMax = 3;
 
-	// Token: 0x040034E2 RID: 13538
+	// Token: 0x040034F4 RID: 13556
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ParticleType type;
 
-	// Token: 0x040034E3 RID: 13539
+	// Token: 0x040034F5 RID: 13557
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ParticleEffect.Attachment attachment;
 
-	// Token: 0x040034E4 RID: 13540
+	// Token: 0x040034F6 RID: 13558
 	public Vector3 pos;
 
-	// Token: 0x040034E5 RID: 13541
+	// Token: 0x040034F7 RID: 13559
 	public Quaternion rot;
 
-	// Token: 0x040034E6 RID: 13542
+	// Token: 0x040034F8 RID: 13560
 	public Color color;
 
-	// Token: 0x040034E7 RID: 13543
+	// Token: 0x040034F9 RID: 13561
 	public float lightValue;
 
-	// Token: 0x040034E8 RID: 13544
+	// Token: 0x040034FA RID: 13562
 	public int ParticleId;
 
-	// Token: 0x040034E9 RID: 13545
+	// Token: 0x040034FB RID: 13563
 	public string soundName;
 
-	// Token: 0x040034EA RID: 13546
+	// Token: 0x040034FC RID: 13564
 	public float volumeScale;
 
-	// Token: 0x040034EB RID: 13547
+	// Token: 0x040034FD RID: 13565
 	public string additionalHitSoundName;
 
-	// Token: 0x040034EC RID: 13548
+	// Token: 0x040034FE RID: 13566
 	public int opqueTextureId;
 
-	// Token: 0x040034ED RID: 13549
+	// Token: 0x040034FF RID: 13567
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int parentEntityId = -1;
 
-	// Token: 0x040034EE RID: 13550
+	// Token: 0x04003500 RID: 13568
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Transform parentTransform;
 
-	// Token: 0x040034EF RID: 13551
+	// Token: 0x04003501 RID: 13569
 	public string debugName;
 
-	// Token: 0x040034F0 RID: 13552
+	// Token: 0x04003502 RID: 13570
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Transform RootT;
 
-	// Token: 0x040034F1 RID: 13553
+	// Token: 0x04003503 RID: 13571
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Dictionary<int, Transform> loadedTs = new Dictionary<int, Transform>();
 
-	// Token: 0x040034F2 RID: 13554
+	// Token: 0x04003504 RID: 13572
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Dictionary<int, List<ParticleEffect.EntityData>> entityParticles = new Dictionary<int, List<ParticleEffect.EntityData>>();
 
-	// Token: 0x020008D5 RID: 2261
+	// Token: 0x020008D6 RID: 2262
 	public enum Attachment : byte
 	{
-		// Token: 0x040034F4 RID: 13556
+		// Token: 0x04003506 RID: 13574
 		None,
-		// Token: 0x040034F5 RID: 13557
+		// Token: 0x04003507 RID: 13575
 		Head,
-		// Token: 0x040034F6 RID: 13558
+		// Token: 0x04003508 RID: 13576
 		Pelvis
 	}
 
-	// Token: 0x020008D6 RID: 2262
+	// Token: 0x020008D7 RID: 2263
 	public struct EntityData
 	{
-		// Token: 0x040034F7 RID: 13559
+		// Token: 0x04003509 RID: 13577
 		public int id;
 
-		// Token: 0x040034F8 RID: 13560
+		// Token: 0x0400350A RID: 13578
 		public Transform t;
 	}
 }

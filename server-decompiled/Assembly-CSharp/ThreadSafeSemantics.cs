@@ -1,22 +1,22 @@
 ﻿using System;
 using System.Threading;
 
-// Token: 0x02000BE5 RID: 3045
+// Token: 0x02000BE6 RID: 3046
 public class ThreadSafeSemantics : IThreadingSemantics
 {
-	// Token: 0x06005B3E RID: 23358 RVA: 0x0023489B File Offset: 0x00232A9B
+	// Token: 0x06005B5E RID: 23390 RVA: 0x00235B8F File Offset: 0x00233D8F
 	public ThreadSafeSemantics()
 	{
 		this.monitor = this;
 	}
 
-	// Token: 0x06005B3F RID: 23359 RVA: 0x002348AA File Offset: 0x00232AAA
+	// Token: 0x06005B5F RID: 23391 RVA: 0x00235B9E File Offset: 0x00233D9E
 	public ThreadSafeSemantics(object _monitor)
 	{
 		this.monitor = _monitor;
 	}
 
-	// Token: 0x06005B40 RID: 23360 RVA: 0x002348BC File Offset: 0x00232ABC
+	// Token: 0x06005B60 RID: 23392 RVA: 0x00235BB0 File Offset: 0x00233DB0
 	public void Synchronize(AtomicActionDelegate _delegate)
 	{
 		object obj = this.monitor;
@@ -26,13 +26,13 @@ public class ThreadSafeSemantics : IThreadingSemantics
 		}
 	}
 
-	// Token: 0x06005B41 RID: 23361 RVA: 0x002348FC File Offset: 0x00232AFC
+	// Token: 0x06005B61 RID: 23393 RVA: 0x00235BF0 File Offset: 0x00233DF0
 	public int InterlockedAdd(ref int _number, int _add)
 	{
 		return Interlocked.Add(ref _number, _add);
 	}
 
-	// Token: 0x06005B42 RID: 23362 RVA: 0x00234908 File Offset: 0x00232B08
+	// Token: 0x06005B62 RID: 23394 RVA: 0x00235BFC File Offset: 0x00233DFC
 	public T Synchronize<T>(Func<T> _delegate)
 	{
 		object obj = this.monitor;
@@ -44,7 +44,7 @@ public class ThreadSafeSemantics : IThreadingSemantics
 		return t;
 	}
 
-	// Token: 0x04004714 RID: 18196
+	// Token: 0x04004725 RID: 18213
 	[PublicizedFrom(EAccessModifier.Private)]
 	public object monitor;
 }

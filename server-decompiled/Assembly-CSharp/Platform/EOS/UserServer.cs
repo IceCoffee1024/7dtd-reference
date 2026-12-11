@@ -4,11 +4,11 @@ using Epic.OnlineServices.Connect;
 
 namespace Platform.EOS
 {
-	// Token: 0x02001D8F RID: 7567
+	// Token: 0x02001DB5 RID: 7605
 	public class UserServer : UserBase
 	{
-		// Token: 0x17001C89 RID: 7305
-		// (get) Token: 0x0600DFD2 RID: 57298 RVA: 0x001B39BC File Offset: 0x001B1BBC
+		// Token: 0x17001CAC RID: 7340
+		// (get) Token: 0x0600E0B3 RID: 57523 RVA: 0x001B4338 File Offset: 0x001B2538
 		public override EUserPerms Permissions
 		{
 			get
@@ -17,7 +17,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DFD3 RID: 57299 RVA: 0x004FA8B0 File Offset: 0x004F8AB0
+		// Token: 0x0600E0B4 RID: 57524 RVA: 0x004FF4A8 File Offset: 0x004FD6A8
 		public override void Login(LoginUserCallback _delegate)
 		{
 			if (base.UserStatus == EUserStatus.LoggedIn)
@@ -39,14 +39,14 @@ namespace Platform.EOS
 			});
 		}
 
-		// Token: 0x0600DFD4 RID: 57300 RVA: 0x004FA90B File Offset: 0x004F8B0B
+		// Token: 0x0600E0B5 RID: 57525 RVA: 0x004FF503 File Offset: 0x004FD703
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void startLogin(LoginUserCallback _delegate, bool _refreshing = false)
 		{
 			this.fetchDeviceId(_delegate, _refreshing);
 		}
 
-		// Token: 0x0600DFD5 RID: 57301 RVA: 0x004FA918 File Offset: 0x004F8B18
+		// Token: 0x0600E0B6 RID: 57526 RVA: 0x004FF510 File Offset: 0x004FD710
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void fetchDeviceId(LoginUserCallback _delegate, bool _refreshing)
 		{
@@ -73,14 +73,14 @@ namespace Platform.EOS
 			});
 		}
 
-		// Token: 0x0600DFD6 RID: 57302 RVA: 0x000882A0 File Offset: 0x000864A0
+		// Token: 0x0600E0B7 RID: 57527 RVA: 0x000883A8 File Offset: 0x000865A8
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void connectCreateUser(ContinuanceToken _continuanceToken, LoginUserCallback _callback)
 		{
 			throw new NotImplementedException();
 		}
 
-		// Token: 0x0600DFD7 RID: 57303 RVA: 0x004FA99D File Offset: 0x004F8B9D
+		// Token: 0x0600E0B8 RID: 57528 RVA: 0x004FF595 File Offset: 0x004FD795
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void eosLoggedIn(ProductUserId _puid, LoginUserCallback _callback)
 		{

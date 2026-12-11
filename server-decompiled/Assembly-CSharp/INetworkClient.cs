@@ -1,39 +1,39 @@
 ﻿using System;
 using UnityEngine.Networking;
 
-// Token: 0x02000890 RID: 2192
+// Token: 0x02000891 RID: 2193
 public interface INetworkClient
 {
-	// Token: 0x06003F24 RID: 16164
+	// Token: 0x06003F43 RID: 16195
 	void Update();
 
-	// Token: 0x06003F25 RID: 16165
+	// Token: 0x06003F44 RID: 16196
 	void LateUpdate();
 
-	// Token: 0x06003F26 RID: 16166
+	// Token: 0x06003F45 RID: 16197
 	void Connect(GameServerInfo _gsi);
 
-	// Token: 0x06003F27 RID: 16167
+	// Token: 0x06003F46 RID: 16198
 	void Disconnect();
 
-	// Token: 0x06003F28 RID: 16168
+	// Token: 0x06003F47 RID: 16199
 	NetworkError SendData(int _channel, ArrayListMP<byte> _data);
 
-	// Token: 0x06003F29 RID: 16169
+	// Token: 0x06003F48 RID: 16200
 	void SetLatencySimulation(bool _enable, int _min, int _max);
 
-	// Token: 0x06003F2A RID: 16170
+	// Token: 0x06003F49 RID: 16201
 	void SetPacketLossSimulation(bool _enable, int _chance);
 
-	// Token: 0x06003F2B RID: 16171
+	// Token: 0x06003F4A RID: 16202
 	void EnableStatistics();
 
-	// Token: 0x06003F2C RID: 16172
+	// Token: 0x06003F4B RID: 16203
 	void DisableStatistics();
 
-	// Token: 0x06003F2D RID: 16173
+	// Token: 0x06003F4C RID: 16204
 	string PrintNetworkStatistics();
 
-	// Token: 0x06003F2E RID: 16174
+	// Token: 0x06003F4D RID: 16205
 	void ResetNetworkStatistics();
 }

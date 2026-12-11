@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02000466 RID: 1126
+// Token: 0x02000465 RID: 1125
 public class TokenManager
 {
-	// Token: 0x060021FE RID: 8702 RVA: 0x000CDF00 File Offset: 0x000CC100
+	// Token: 0x06002208 RID: 8712 RVA: 0x000CDFDC File Offset: 0x000CC1DC
 	public AITokenClaim TryClaimToken(EntityAlive claimer, AITokenType tokenType, EntityAlive target, float claimTimeout, AIClaimTokenFlags claimTokenFlags = AIClaimTokenFlags.None)
 	{
 		if (claimer == null || target == null)
@@ -84,7 +84,7 @@ public class TokenManager
 		return AITokenClaim.NoneAvailable;
 	}
 
-	// Token: 0x060021FF RID: 8703 RVA: 0x000CE0D0 File Offset: 0x000CC2D0
+	// Token: 0x06002209 RID: 8713 RVA: 0x000CE1AC File Offset: 0x000CC3AC
 	public void ReleaseClaimToken(AITokenType tokenType, EntityAlive claimer, EntityAlive target)
 	{
 		TokenManager.EntityTokenState entityTokenState;
@@ -103,7 +103,7 @@ public class TokenManager
 		}
 	}
 
-	// Token: 0x06002200 RID: 8704 RVA: 0x000CE188 File Offset: 0x000CC388
+	// Token: 0x0600220A RID: 8714 RVA: 0x000CE264 File Offset: 0x000CC464
 	public bool HasClaimToken(AITokenType tokenType, EntityAlive claimer, EntityAlive target)
 	{
 		TokenManager.EntityTokenState entityTokenState;
@@ -122,23 +122,23 @@ public class TokenManager
 		return false;
 	}
 
-	// Token: 0x170003DD RID: 989
-	// (get) Token: 0x06002201 RID: 8705 RVA: 0x000CE214 File Offset: 0x000CC414
-	// (set) Token: 0x06002202 RID: 8706 RVA: 0x000CE21B File Offset: 0x000CC41B
+	// Token: 0x170003DC RID: 988
+	// (get) Token: 0x0600220B RID: 8715 RVA: 0x000CE2F0 File Offset: 0x000CC4F0
+	// (set) Token: 0x0600220C RID: 8716 RVA: 0x000CE2F7 File Offset: 0x000CC4F7
 	public static TokenManager Instance
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x06002203 RID: 8707 RVA: 0x000CE223 File Offset: 0x000CC423
+	// Token: 0x0600220D RID: 8717 RVA: 0x000CE2FF File Offset: 0x000CC4FF
 	public static void Init()
 	{
 		TokenManager.Instance = new TokenManager();
 		TokenManager.Instance.Load();
 	}
 
-	// Token: 0x06002204 RID: 8708 RVA: 0x000CE239 File Offset: 0x000CC439
+	// Token: 0x0600220E RID: 8718 RVA: 0x000CE315 File Offset: 0x000CC515
 	public static void Cleanup()
 	{
 		TokenManager instance = TokenManager.Instance;
@@ -149,18 +149,18 @@ public class TokenManager
 		TokenManager.Instance = null;
 	}
 
-	// Token: 0x06002205 RID: 8709 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600220F RID: 8719 RVA: 0x000027FC File Offset: 0x000009FC
 	public void Clear()
 	{
 	}
 
-	// Token: 0x06002206 RID: 8710 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06002210 RID: 8720 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Load()
 	{
 	}
 
-	// Token: 0x06002207 RID: 8711 RVA: 0x000CE258 File Offset: 0x000CC458
+	// Token: 0x06002211 RID: 8721 RVA: 0x000CE334 File Offset: 0x000CC534
 	public void Update()
 	{
 		using (new ProfilerScope("TokenManager"))
@@ -205,38 +205,38 @@ public class TokenManager
 		}
 	}
 
-	// Token: 0x04001798 RID: 6040
+	// Token: 0x0400179B RID: 6043
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Stack<EntityAlive> deadEntities = new Stack<EntityAlive>();
 
-	// Token: 0x04001799 RID: 6041
+	// Token: 0x0400179C RID: 6044
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<TokenManager.TokenRequester> deadRequesters = new List<TokenManager.TokenRequester>();
 
-	// Token: 0x0400179B RID: 6043
+	// Token: 0x0400179E RID: 6046
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<EntityAlive, TokenManager.EntityTokenState> EntityTokenStates = new Dictionary<EntityAlive, TokenManager.EntityTokenState>();
 
-	// Token: 0x02000467 RID: 1127
+	// Token: 0x02000466 RID: 1126
 	public class TokenRequester
 	{
-		// Token: 0x0400179C RID: 6044
+		// Token: 0x0400179F RID: 6047
 		public EntityAlive Entity;
 
-		// Token: 0x0400179D RID: 6045
+		// Token: 0x040017A0 RID: 6048
 		public double WorldTimeExpireRequest;
 
-		// Token: 0x0400179E RID: 6046
+		// Token: 0x040017A1 RID: 6049
 		public double WorldTimeExpireClaim;
 
-		// Token: 0x0400179F RID: 6047
+		// Token: 0x040017A2 RID: 6050
 		public double WorldTimeLastToken;
 	}
 
-	// Token: 0x02000468 RID: 1128
+	// Token: 0x02000467 RID: 1127
 	public struct TokenState
 	{
-		// Token: 0x0600220B RID: 8715 RVA: 0x000CE461 File Offset: 0x000CC661
+		// Token: 0x06002215 RID: 8725 RVA: 0x000CE53D File Offset: 0x000CC73D
 		public TokenState(int maxClaims)
 		{
 			this.MaxClaims = maxClaims;
@@ -244,21 +244,21 @@ public class TokenManager
 			this.Requesters = new Queue<TokenManager.TokenRequester>();
 		}
 
-		// Token: 0x040017A0 RID: 6048
+		// Token: 0x040017A3 RID: 6051
 		public readonly int MaxClaims;
 
-		// Token: 0x040017A1 RID: 6049
+		// Token: 0x040017A4 RID: 6052
 		public readonly HashSet<TokenManager.TokenRequester> Claims;
 
-		// Token: 0x040017A2 RID: 6050
+		// Token: 0x040017A5 RID: 6053
 		public readonly Queue<TokenManager.TokenRequester> Requesters;
 	}
 
-	// Token: 0x02000469 RID: 1129
+	// Token: 0x02000468 RID: 1128
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class EntityTokenState
 	{
-		// Token: 0x0600220C RID: 8716 RVA: 0x000CE480 File Offset: 0x000CC680
+		// Token: 0x06002216 RID: 8726 RVA: 0x000CE55C File Offset: 0x000CC75C
 		public EntityTokenState(EntityAlive entity)
 		{
 			this.Entity = entity;
@@ -277,10 +277,10 @@ public class TokenManager
 			}
 		}
 
-		// Token: 0x040017A3 RID: 6051
+		// Token: 0x040017A6 RID: 6054
 		public readonly EntityAlive Entity;
 
-		// Token: 0x040017A4 RID: 6052
+		// Token: 0x040017A7 RID: 6055
 		public readonly TokenManager.TokenState[] TokenStates = new TokenManager.TokenState[Enum.GetValues(typeof(AITokenType)).Length];
 	}
 }

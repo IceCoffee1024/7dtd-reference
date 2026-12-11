@@ -3,11 +3,11 @@ using SandboxOptions;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FAB RID: 4011
+// Token: 0x02000FAD RID: 4013
 [Preserve]
 public class XUiC_MapStats : XUiController
 {
-	// Token: 0x06007E15 RID: 32277 RVA: 0x002FEC34 File Offset: 0x002FCE34
+	// Token: 0x06007E3B RID: 32315 RVA: 0x00300498 File Offset: 0x002FE698
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -145,26 +145,26 @@ public class XUiC_MapStats : XUiController
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x06007E16 RID: 32278 RVA: 0x002AF555 File Offset: 0x002AD755
+	// Token: 0x06007E3C RID: 32316 RVA: 0x002B0AF1 File Offset: 0x002AECF1
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
 		base.RefreshBindings();
 	}
 
-	// Token: 0x04005D8F RID: 23951
+	// Token: 0x04005DA4 RID: 23972
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<ulong> mapdaytimeFormatter = new CachedStringFormatter<ulong>((ulong _worldTime) => ValueDisplayFormatters.WorldTime(_worldTime, "{0}/{1:00}:{2:00}"));
 
-	// Token: 0x04005D90 RID: 23952
+	// Token: 0x04005DA5 RID: 23973
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<float> tempFormatter = new CachedStringFormatter<float>((float _f) => ValueDisplayFormatters.Temperature(_f, -1));
 
-	// Token: 0x04005D91 RID: 23953
+	// Token: 0x04005DA6 RID: 23974
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt mapwindFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x04005D92 RID: 23954
+	// Token: 0x04005DA7 RID: 23975
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<int> levelFormatter = new CachedStringFormatter<int>((int _i) => _i.ToString("+0;-#"));
 }

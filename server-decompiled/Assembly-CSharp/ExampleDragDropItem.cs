@@ -5,7 +5,7 @@ using UnityEngine;
 [AddComponentMenu("NGUI/Examples/Drag and Drop Item (Example)")]
 public class ExampleDragDropItem : UIDragDropItem
 {
-	// Token: 0x060001A2 RID: 418 RVA: 0x0000FFC4 File Offset: 0x0000E1C4
+	// Token: 0x060001A1 RID: 417 RVA: 0x0000FDF8 File Offset: 0x0000DFF8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnDragDropRelease(GameObject surface)
 	{

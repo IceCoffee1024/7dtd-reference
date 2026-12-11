@@ -4,59 +4,59 @@ using SharpEXR.AttributeTypes;
 
 namespace SharpEXR
 {
-	// Token: 0x0200170E RID: 5902
+	// Token: 0x0200171E RID: 5918
 	public class EXRAttribute
 	{
-		// Token: 0x17001720 RID: 5920
-		// (get) Token: 0x0600B841 RID: 47169 RVA: 0x0044198D File Offset: 0x0043FB8D
-		// (set) Token: 0x0600B842 RID: 47170 RVA: 0x00441995 File Offset: 0x0043FB95
+		// Token: 0x17001736 RID: 5942
+		// (get) Token: 0x0600B8A7 RID: 47271 RVA: 0x00444A15 File Offset: 0x00442C15
+		// (set) Token: 0x0600B8A8 RID: 47272 RVA: 0x00444A1D File Offset: 0x00442C1D
 		public string Name
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001721 RID: 5921
-		// (get) Token: 0x0600B843 RID: 47171 RVA: 0x0044199E File Offset: 0x0043FB9E
-		// (set) Token: 0x0600B844 RID: 47172 RVA: 0x004419A6 File Offset: 0x0043FBA6
+		// Token: 0x17001737 RID: 5943
+		// (get) Token: 0x0600B8A9 RID: 47273 RVA: 0x00444A26 File Offset: 0x00442C26
+		// (set) Token: 0x0600B8AA RID: 47274 RVA: 0x00444A2E File Offset: 0x00442C2E
 		public string Type
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001722 RID: 5922
-		// (get) Token: 0x0600B845 RID: 47173 RVA: 0x004419AF File Offset: 0x0043FBAF
-		// (set) Token: 0x0600B846 RID: 47174 RVA: 0x004419B7 File Offset: 0x0043FBB7
+		// Token: 0x17001738 RID: 5944
+		// (get) Token: 0x0600B8AB RID: 47275 RVA: 0x00444A37 File Offset: 0x00442C37
+		// (set) Token: 0x0600B8AC RID: 47276 RVA: 0x00444A3F File Offset: 0x00442C3F
 		public int Size
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001723 RID: 5923
-		// (get) Token: 0x0600B847 RID: 47175 RVA: 0x004419C0 File Offset: 0x0043FBC0
-		// (set) Token: 0x0600B848 RID: 47176 RVA: 0x004419C8 File Offset: 0x0043FBC8
+		// Token: 0x17001739 RID: 5945
+		// (get) Token: 0x0600B8AD RID: 47277 RVA: 0x00444A48 File Offset: 0x00442C48
+		// (set) Token: 0x0600B8AE RID: 47278 RVA: 0x00444A50 File Offset: 0x00442C50
 		public object Value
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x0600B84A RID: 47178 RVA: 0x004419D1 File Offset: 0x0043FBD1
+		// Token: 0x0600B8B0 RID: 47280 RVA: 0x00444A59 File Offset: 0x00442C59
 		public static bool Read(EXRFile file, IEXRReader reader, out EXRAttribute attribute)
 		{
 			attribute = new EXRAttribute();
 			return attribute.Read(file, reader);
 		}
 
-		// Token: 0x0600B84B RID: 47179 RVA: 0x004419E3 File Offset: 0x0043FBE3
+		// Token: 0x0600B8B1 RID: 47281 RVA: 0x00444A6B File Offset: 0x00442C6B
 		public override string ToString()
 		{
 			return this.Value.ToString();
 		}
 
-		// Token: 0x0600B84C RID: 47180 RVA: 0x004419F0 File Offset: 0x0043FBF0
+		// Token: 0x0600B8B2 RID: 47282 RVA: 0x00444A78 File Offset: 0x00442C78
 		public bool Read(EXRFile file, IEXRReader reader)
 		{
 			int maxNameLength = file.Version.MaxNameLength;

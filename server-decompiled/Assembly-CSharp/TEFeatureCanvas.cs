@@ -6,16 +6,16 @@ using UnityEngine.Scripting;
 [Preserve]
 public class TEFeatureCanvas : TEFeatureAbs, IFeatureSavedInPrefab
 {
-	// Token: 0x170000DD RID: 221
-	// (get) Token: 0x06000AE9 RID: 2793 RVA: 0x00046711 File Offset: 0x00044911
-	// (set) Token: 0x06000AEA RID: 2794 RVA: 0x00046719 File Offset: 0x00044919
+	// Token: 0x170000DC RID: 220
+	// (get) Token: 0x06000AEE RID: 2798 RVA: 0x000466A9 File Offset: 0x000448A9
+	// (set) Token: 0x06000AEF RID: 2799 RVA: 0x000466B1 File Offset: 0x000448B1
 	public SignCanvas Canvas
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x06000AEB RID: 2795 RVA: 0x00046724 File Offset: 0x00044924
+	// Token: 0x06000AF0 RID: 2800 RVA: 0x000466BC File Offset: 0x000448BC
 	public static CanvasRotationMode GetUprightRotation(byte blockRotation)
 	{
 		int num = (int)(blockRotation & 3);
@@ -49,13 +49,13 @@ public class TEFeatureCanvas : TEFeatureAbs, IFeatureSavedInPrefab
 		}
 	}
 
-	// Token: 0x06000AEC RID: 2796 RVA: 0x00046788 File Offset: 0x00044988
+	// Token: 0x06000AF1 RID: 2801 RVA: 0x00046720 File Offset: 0x00044920
 	public override void Init(TileEntityComposite _parent, TileEntityFeatureData _featureData)
 	{
 		base.Init(_parent, _featureData);
 	}
 
-	// Token: 0x06000AED RID: 2797 RVA: 0x00046794 File Offset: 0x00044994
+	// Token: 0x06000AF2 RID: 2802 RVA: 0x0004672C File Offset: 0x0004492C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void CopyFromInternal(TileEntityComposite _other)
 	{
@@ -87,7 +87,7 @@ public class TEFeatureCanvas : TEFeatureAbs, IFeatureSavedInPrefab
 		}
 	}
 
-	// Token: 0x06000AEE RID: 2798 RVA: 0x0004687C File Offset: 0x00044A7C
+	// Token: 0x06000AF3 RID: 2803 RVA: 0x00046814 File Offset: 0x00044A14
 	public override void SetBlockEntityData(BlockEntityData _blockEntityData)
 	{
 		if (_blockEntityData == null || !_blockEntityData.bHasTransform)
@@ -115,14 +115,14 @@ public class TEFeatureCanvas : TEFeatureAbs, IFeatureSavedInPrefab
 		}
 	}
 
-	// Token: 0x06000AEF RID: 2799 RVA: 0x0004692C File Offset: 0x00044B2C
+	// Token: 0x06000AF4 RID: 2804 RVA: 0x000468C4 File Offset: 0x00044AC4
 	public override void OnAdded(Vector3i _blockPos, BlockValue _blockValue)
 	{
 		base.OnAdded(_blockPos, _blockValue);
 		this.pendingCanvasState.CanvasRotation = TEFeatureCanvas.GetUprightRotation(_blockValue.rotation);
 	}
 
-	// Token: 0x06000AF0 RID: 2800 RVA: 0x00046950 File Offset: 0x00044B50
+	// Token: 0x06000AF5 RID: 2805 RVA: 0x000468E8 File Offset: 0x00044AE8
 	public bool TryReplaceSignReference(GlobalSignId from, GlobalSignId to)
 	{
 		SignCanvas.CanvasState canvasState = ((this.Canvas != null) ? this.Canvas.State : this.pendingCanvasState);
@@ -141,7 +141,7 @@ public class TEFeatureCanvas : TEFeatureAbs, IFeatureSavedInPrefab
 		return true;
 	}
 
-	// Token: 0x06000AF1 RID: 2801 RVA: 0x000469BC File Offset: 0x00044BBC
+	// Token: 0x06000AF6 RID: 2806 RVA: 0x00046954 File Offset: 0x00044B54
 	public override void OnLoad()
 	{
 		base.OnLoad();
@@ -169,7 +169,7 @@ public class TEFeatureCanvas : TEFeatureAbs, IFeatureSavedInPrefab
 		Log.Error(string.Format("TEFeatureCanvas at {0} references sign '{1}', which has no data but is not recorded as ", base.ToWorldPos(), signId) + "deleted. The reference has been left intact in case the data can be restored.");
 	}
 
-	// Token: 0x06000AF2 RID: 2802 RVA: 0x00046A69 File Offset: 0x00044C69
+	// Token: 0x06000AF7 RID: 2807 RVA: 0x00046A01 File Offset: 0x00044C01
 	public override void OnDestroy()
 	{
 		base.OnDestroy();
@@ -181,7 +181,7 @@ public class TEFeatureCanvas : TEFeatureAbs, IFeatureSavedInPrefab
 		canvas.Cleanup();
 	}
 
-	// Token: 0x06000AF3 RID: 2803 RVA: 0x00046A81 File Offset: 0x00044C81
+	// Token: 0x06000AF8 RID: 2808 RVA: 0x00046A19 File Offset: 0x00044C19
 	public override void OnUnload(World _world)
 	{
 		base.OnUnload(_world);
@@ -193,7 +193,7 @@ public class TEFeatureCanvas : TEFeatureAbs, IFeatureSavedInPrefab
 		canvas.Cleanup();
 	}
 
-	// Token: 0x06000AF4 RID: 2804 RVA: 0x00046A9A File Offset: 0x00044C9A
+	// Token: 0x06000AF9 RID: 2809 RVA: 0x00046A32 File Offset: 0x00044C32
 	public override void OnRemove(World _world)
 	{
 		base.OnRemove(_world);
@@ -205,20 +205,20 @@ public class TEFeatureCanvas : TEFeatureAbs, IFeatureSavedInPrefab
 		canvas.Cleanup();
 	}
 
-	// Token: 0x06000AF5 RID: 2805 RVA: 0x00046AB3 File Offset: 0x00044CB3
+	// Token: 0x06000AFA RID: 2810 RVA: 0x00046A4B File Offset: 0x00044C4B
 	public override bool OnLockResponseLocal(bool _success, PooledBinaryReader _brServerContext, ushort _channel)
 	{
 		this.ShowUI(_success);
 		return true;
 	}
 
-	// Token: 0x06000AF6 RID: 2806 RVA: 0x00046ABD File Offset: 0x00044CBD
+	// Token: 0x06000AFB RID: 2811 RVA: 0x00046A55 File Offset: 0x00044C55
 	public void ReleaseLock()
 	{
 		LockManager.Instance.UnlockRequestLocal();
 	}
 
-	// Token: 0x06000AF7 RID: 2807 RVA: 0x00046ACC File Offset: 0x00044CCC
+	// Token: 0x06000AFC RID: 2812 RVA: 0x00046A64 File Offset: 0x00044C64
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ShowUI(bool _lockGranted)
 	{
@@ -231,21 +231,21 @@ public class TEFeatureCanvas : TEFeatureAbs, IFeatureSavedInPrefab
 		XUiC_SignGalleryWindow.Open(uiforPrimaryPlayer, this);
 	}
 
-	// Token: 0x06000AF8 RID: 2808 RVA: 0x00046B13 File Offset: 0x00044D13
+	// Token: 0x06000AFD RID: 2813 RVA: 0x00046AAB File Offset: 0x00044CAB
 	public override string GetActivationText(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityAlive _entityFocusing, string _activateHotkeyMarkup, string _focusedTileEntityName)
 	{
 		base.GetActivationText(_world, _blockPos, _blockValue, _entityFocusing, _activateHotkeyMarkup, _focusedTileEntityName);
 		return Localization.Get("useWorkstation", false, null);
 	}
 
-	// Token: 0x06000AF9 RID: 2809 RVA: 0x00046B31 File Offset: 0x00044D31
+	// Token: 0x06000AFE RID: 2814 RVA: 0x00046AC9 File Offset: 0x00044CC9
 	public override void InitBlockActivationCommands(Action<BlockActivationCommand, TileEntityComposite.EBlockCommandOrder, TileEntityFeatureData> _addCallback)
 	{
 		base.InitBlockActivationCommands(_addCallback);
 		_addCallback(new BlockActivationCommand("edit", "pen", true, false, null), TileEntityComposite.EBlockCommandOrder.Normal, base.FeatureData);
 	}
 
-	// Token: 0x06000AFA RID: 2810 RVA: 0x00046B5C File Offset: 0x00044D5C
+	// Token: 0x06000AFF RID: 2815 RVA: 0x00046AF4 File Offset: 0x00044CF4
 	public override bool AllowBlockActivationCommand(ITileEntityFeature _module, ReadOnlySpan<char> _commandName, WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityAlive _entityFocusing)
 	{
 		if (!base.AllowBlockActivationCommand(_module, _commandName, _world, _blockPos, _blockValue, _entityFocusing))
@@ -270,7 +270,7 @@ public class TEFeatureCanvas : TEFeatureAbs, IFeatureSavedInPrefab
 		return true;
 	}
 
-	// Token: 0x06000AFB RID: 2811 RVA: 0x00046BD8 File Offset: 0x00044DD8
+	// Token: 0x06000B00 RID: 2816 RVA: 0x00046B70 File Offset: 0x00044D70
 	public override bool OnBlockActivated(ReadOnlySpan<char> _commandName, WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityPlayerLocal _player)
 	{
 		base.OnBlockActivated(_commandName, _world, _blockPos, _blockValue, _player);
@@ -309,7 +309,7 @@ public class TEFeatureCanvas : TEFeatureAbs, IFeatureSavedInPrefab
 		return base.CommandIs(_commandName, "report");
 	}
 
-	// Token: 0x06000AFC RID: 2812 RVA: 0x00046CCC File Offset: 0x00044ECC
+	// Token: 0x06000B01 RID: 2817 RVA: 0x00046C64 File Offset: 0x00044E64
 	public override void Read(PooledBinaryReader _br, StreamModeRead _eStreamMode)
 	{
 		base.Read(_br, _eStreamMode);
@@ -361,7 +361,7 @@ public class TEFeatureCanvas : TEFeatureAbs, IFeatureSavedInPrefab
 		this.pendingCanvasState = canvasState;
 	}
 
-	// Token: 0x06000AFD RID: 2813 RVA: 0x00046DBC File Offset: 0x00044FBC
+	// Token: 0x06000B02 RID: 2818 RVA: 0x00046D54 File Offset: 0x00044F54
 	public override void Write(PooledBinaryWriter _bw, StreamModeWrite _eStreamMode)
 	{
 		base.Write(_bw, _eStreamMode);
@@ -372,11 +372,11 @@ public class TEFeatureCanvas : TEFeatureAbs, IFeatureSavedInPrefab
 		((this.Canvas != null) ? this.Canvas.State : this.pendingCanvasState).Write(_bw);
 	}
 
-	// Token: 0x04000A56 RID: 2646
+	// Token: 0x04000A58 RID: 2648
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int Version = 21;
 
-	// Token: 0x04000A57 RID: 2647
+	// Token: 0x04000A59 RID: 2649
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SignCanvas.CanvasState pendingCanvasState = new SignCanvas.CanvasState();
 }

@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x0200078F RID: 1935
+// Token: 0x02000790 RID: 1936
 [Preserve]
 public class VersionAuthorizer : AuthorizerAbs
 {
-	// Token: 0x170005F5 RID: 1525
-	// (get) Token: 0x060039B8 RID: 14776 RVA: 0x001792AA File Offset: 0x001774AA
+	// Token: 0x170005F4 RID: 1524
+	// (get) Token: 0x060039D7 RID: 14807 RVA: 0x00179B56 File Offset: 0x00177D56
 	public override int Order
 	{
 		get
@@ -15,8 +15,8 @@ public class VersionAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x170005F6 RID: 1526
-	// (get) Token: 0x060039B9 RID: 14777 RVA: 0x001792AE File Offset: 0x001774AE
+	// Token: 0x170005F5 RID: 1525
+	// (get) Token: 0x060039D8 RID: 14808 RVA: 0x00179B5A File Offset: 0x00177D5A
 	public override string AuthorizerName
 	{
 		get
@@ -25,8 +25,8 @@ public class VersionAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x170005F7 RID: 1527
-	// (get) Token: 0x060039BA RID: 14778 RVA: 0x000200DA File Offset: 0x0001E2DA
+	// Token: 0x170005F6 RID: 1526
+	// (get) Token: 0x060039D9 RID: 14809 RVA: 0x0001FF22 File Offset: 0x0001E122
 	public override string StateLocalizationKey
 	{
 		get
@@ -35,7 +35,7 @@ public class VersionAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x060039BB RID: 14779 RVA: 0x001792B8 File Offset: 0x001774B8
+	// Token: 0x060039DA RID: 14810 RVA: 0x00179B64 File Offset: 0x00177D64
 	public override ValueTuple<EAuthorizerSyncResult, GameUtils.KickPlayerData?> Authorize(ClientInfo _clientInfo)
 	{
 		if (!string.Equals(Constants.cVersionInformation.LongStringNoBuild, _clientInfo.compatibilityVersion, StringComparison.Ordinal))

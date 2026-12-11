@@ -2,12 +2,12 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02001065 RID: 4197
+// Token: 0x02001067 RID: 4199
 [Preserve]
 public class XUiC_KaleidoWarpSettings : XUiC_SignWarpSettings
 {
-	// Token: 0x17000F9B RID: 3995
-	// (get) Token: 0x060084C0 RID: 33984 RVA: 0x0032AC47 File Offset: 0x00328E47
+	// Token: 0x17000F9E RID: 3998
+	// (get) Token: 0x060084E6 RID: 34022 RVA: 0x0032C56F File Offset: 0x0032A76F
 	public override SignData.SignWarp CurrentWarp
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -17,7 +17,7 @@ public class XUiC_KaleidoWarpSettings : XUiC_SignWarpSettings
 		}
 	}
 
-	// Token: 0x060084C1 RID: 33985 RVA: 0x0032AC50 File Offset: 0x00328E50
+	// Token: 0x060084E7 RID: 34023 RVA: 0x0032C578 File Offset: 0x0032A778
 	public override void Init()
 	{
 		base.Init();
@@ -54,7 +54,7 @@ public class XUiC_KaleidoWarpSettings : XUiC_SignWarpSettings
 		base.SetDefaultValue("cbxRotation", kaleidoWarp.rotation);
 	}
 
-	// Token: 0x060084C2 RID: 33986 RVA: 0x0032ADF4 File Offset: 0x00328FF4
+	// Token: 0x060084E8 RID: 34024 RVA: 0x0032C71C File Offset: 0x0032A91C
 	public override void SetWarp(SignData.SignWarp warp)
 	{
 		this.currentWarp = warp as SignData.KaleidoWarp;
@@ -74,7 +74,7 @@ public class XUiC_KaleidoWarpSettings : XUiC_SignWarpSettings
 		this.cbxRotation.Value = (double)this.currentWarp.rotation;
 	}
 
-	// Token: 0x060084C3 RID: 33987 RVA: 0x0032AEF0 File Offset: 0x003290F0
+	// Token: 0x060084E9 RID: 34025 RVA: 0x0032C818 File Offset: 0x0032AA18
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnValueChangedGeneric(string _changeDescription)
 	{
@@ -99,27 +99,27 @@ public class XUiC_KaleidoWarpSettings : XUiC_SignWarpSettings
 		onLayerSettingsChanged();
 	}
 
-	// Token: 0x0400628E RID: 25230
+	// Token: 0x040062A3 RID: 25251
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SignData.KaleidoWarp currentWarp;
 
-	// Token: 0x0400628F RID: 25231
+	// Token: 0x040062A4 RID: 25252
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxOffsetX;
 
-	// Token: 0x04006290 RID: 25232
+	// Token: 0x040062A5 RID: 25253
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxOffsetY;
 
-	// Token: 0x04006291 RID: 25233
+	// Token: 0x040062A6 RID: 25254
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxOffsetScale;
 
-	// Token: 0x04006292 RID: 25234
+	// Token: 0x040062A7 RID: 25255
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxInt cbxSides;
 
-	// Token: 0x04006293 RID: 25235
+	// Token: 0x040062A8 RID: 25256
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxRotation;
 }

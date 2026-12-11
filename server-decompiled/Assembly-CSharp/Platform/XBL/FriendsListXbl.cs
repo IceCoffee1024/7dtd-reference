@@ -4,10 +4,10 @@ using Unity.XGamingRuntime;
 
 namespace Platform.XBL
 {
-	// Token: 0x02001C58 RID: 7256
+	// Token: 0x02001C6A RID: 7274
 	public class FriendsListXbl
 	{
-		// Token: 0x0600D743 RID: 55107 RVA: 0x004D3F87 File Offset: 0x004D2187
+		// Token: 0x0600D7BA RID: 55226 RVA: 0x004D7627 File Offset: 0x004D5827
 		public FriendsListXbl(SocialManagerXbl socialManager)
 		{
 			this.socialManager = socialManager;
@@ -18,7 +18,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D744 RID: 55108 RVA: 0x004D3FC4 File Offset: 0x004D21C4
+		// Token: 0x0600D7BB RID: 55227 RVA: 0x004D7664 File Offset: 0x004D5864
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnFriendsListChanged(ulong[] friends)
 		{
@@ -42,7 +42,7 @@ namespace Platform.XBL
 			XblXuidMapper.ResolveUserIdentifiers(this.friendXuids);
 		}
 
-		// Token: 0x0600D745 RID: 55109 RVA: 0x004D403F File Offset: 0x004D223F
+		// Token: 0x0600D7BC RID: 55228 RVA: 0x004D76DF File Offset: 0x004D58DF
 		public bool IsFriend(ulong xuid)
 		{
 			if (this.friendsUserGroup == null)
@@ -58,19 +58,19 @@ namespace Platform.XBL
 			return this.friendXuids.Contains(xuid);
 		}
 
-		// Token: 0x0400A38F RID: 41871
+		// Token: 0x0400A3FE RID: 41982
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly SocialManagerXbl socialManager;
 
-		// Token: 0x0400A390 RID: 41872
+		// Token: 0x0400A3FF RID: 41983
 		[PublicizedFrom(EAccessModifier.Private)]
 		public XblSocialManagerUserGroupHandle friendsUserGroup;
 
-		// Token: 0x0400A391 RID: 41873
+		// Token: 0x0400A400 RID: 41984
 		[PublicizedFrom(EAccessModifier.Private)]
 		public HashSet<ulong> friendXuids;
 
-		// Token: 0x0400A392 RID: 41874
+		// Token: 0x0400A401 RID: 41985
 		[PublicizedFrom(EAccessModifier.Private)]
 		public HashSet<ulong> friendsXuidsTemp;
 	}

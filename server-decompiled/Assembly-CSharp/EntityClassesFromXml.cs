@@ -4,22 +4,22 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Xml.Linq;
 
-// Token: 0x02000D1F RID: 3359
+// Token: 0x02000D20 RID: 3360
 public class EntityClassesFromXml
 {
-	// Token: 0x060065F3 RID: 26099 RVA: 0x00282414 File Offset: 0x00280614
+	// Token: 0x06006614 RID: 26132 RVA: 0x0028378C File Offset: 0x0028198C
 	public static IEnumerator LoadMain(XmlFile _xmlFile)
 	{
 		return EntityClassesFromXml.Load(_xmlFile, false);
 	}
 
-	// Token: 0x060065F4 RID: 26100 RVA: 0x0028241D File Offset: 0x0028061D
+	// Token: 0x06006615 RID: 26133 RVA: 0x00283795 File Offset: 0x00281995
 	public static IEnumerator LoadAppend(XmlFile _xmlFile)
 	{
 		return EntityClassesFromXml.Load(_xmlFile, true);
 	}
 
-	// Token: 0x060065F5 RID: 26101 RVA: 0x00282426 File Offset: 0x00280626
+	// Token: 0x06006616 RID: 26134 RVA: 0x0028379E File Offset: 0x0028199E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator Load(XmlFile _xmlFile, bool _append)
 	{
@@ -179,7 +179,7 @@ public class EntityClassesFromXml
 		yield break;
 	}
 
-	// Token: 0x060065F6 RID: 26102 RVA: 0x0028243C File Offset: 0x0028063C
+	// Token: 0x06006617 RID: 26135 RVA: 0x002837B4 File Offset: 0x002819B4
 	public static string ReplaceProperty(string _value)
 	{
 		if (_value.Length > 0 && _value[0] == '^')
@@ -189,12 +189,12 @@ public class EntityClassesFromXml
 		return _value;
 	}
 
-	// Token: 0x04004F66 RID: 20326
+	// Token: 0x04004F79 RID: 20345
 	public const char cReplaceChar = '^';
 
-	// Token: 0x04004F67 RID: 20327
+	// Token: 0x04004F7A RID: 20346
 	public static Dictionary<string, string> sReplaceProperties = new Dictionary<string, string>();
 
-	// Token: 0x04004F68 RID: 20328
+	// Token: 0x04004F7B RID: 20347
 	public static Dictionary<string, string> sReplacePassiveEffects = new Dictionary<string, string>();
 }

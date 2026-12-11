@@ -5,7 +5,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockInfo : Block
 {
-	// Token: 0x060007B8 RID: 1976 RVA: 0x00036BD8 File Offset: 0x00034DD8
+	// Token: 0x060007BD RID: 1981 RVA: 0x00036B70 File Offset: 0x00034D70
 	public override void Init()
 	{
 		base.Init();
@@ -16,13 +16,13 @@ public class BlockInfo : Block
 		base.Properties.ParseFloat(BlockInfo.PropTakeDelay, ref this.TakeDelay);
 	}
 
-	// Token: 0x060007B9 RID: 1977 RVA: 0x00036C38 File Offset: 0x00034E38
+	// Token: 0x060007BE RID: 1982 RVA: 0x00036BD0 File Offset: 0x00034DD0
 	public override bool HasBlockActivationCommands(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		return this.TakeDelay > 0f;
 	}
 
-	// Token: 0x060007BA RID: 1978 RVA: 0x00036C48 File Offset: 0x00034E48
+	// Token: 0x060007BF RID: 1983 RVA: 0x00036BE0 File Offset: 0x00034DE0
 	public override BlockActivationCommand[] GetBlockActivationCommands(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		bool flag = _world.IsMyLandProtectedBlock(_blockPos, _world.GetGameManager().GetPersistentLocalPlayer());
@@ -30,7 +30,7 @@ public class BlockInfo : Block
 		return this.cmds;
 	}
 
-	// Token: 0x060007BB RID: 1979 RVA: 0x00036C94 File Offset: 0x00034E94
+	// Token: 0x060007C0 RID: 1984 RVA: 0x00036C2C File Offset: 0x00034E2C
 	public override string GetActivationText(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		string text;
@@ -52,7 +52,7 @@ public class BlockInfo : Block
 		return text;
 	}
 
-	// Token: 0x060007BC RID: 1980 RVA: 0x00036D5C File Offset: 0x00034F5C
+	// Token: 0x060007C1 RID: 1985 RVA: 0x00036CF4 File Offset: 0x00034EF4
 	public override bool OnBlockActivated(string _commandName, WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityPlayerLocal _player)
 	{
 		if (_commandName == "take")
@@ -63,22 +63,22 @@ public class BlockInfo : Block
 		return false;
 	}
 
-	// Token: 0x0400090F RID: 2319
+	// Token: 0x04000911 RID: 2321
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static string PropTakeDelay = "TakeDelay";
 
-	// Token: 0x04000910 RID: 2320
+	// Token: 0x04000912 RID: 2322
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static string PropInfoType = "InfoType";
 
-	// Token: 0x04000911 RID: 2321
+	// Token: 0x04000913 RID: 2323
 	public BlockInfo.InformationTypes InformationType;
 
-	// Token: 0x04000912 RID: 2322
+	// Token: 0x04000914 RID: 2324
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float TakeDelay = 2f;
 
-	// Token: 0x04000913 RID: 2323
+	// Token: 0x04000915 RID: 2325
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new BlockActivationCommand[] cmds = new BlockActivationCommand[]
 	{
@@ -88,11 +88,11 @@ public class BlockInfo : Block
 	// Token: 0x02000125 RID: 293
 	public enum InformationTypes
 	{
-		// Token: 0x04000915 RID: 2325
-		Time,
-		// Token: 0x04000916 RID: 2326
-		Day,
 		// Token: 0x04000917 RID: 2327
+		Time,
+		// Token: 0x04000918 RID: 2328
+		Day,
+		// Token: 0x04000919 RID: 2329
 		TimeAndDay
 	}
 }

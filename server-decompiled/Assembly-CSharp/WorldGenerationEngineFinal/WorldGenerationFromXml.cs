@@ -7,10 +7,10 @@ using UnityEngine;
 
 namespace WorldGenerationEngineFinal
 {
-	// Token: 0x020017CE RID: 6094
+	// Token: 0x020017DE RID: 6110
 	public static class WorldGenerationFromXml
 	{
-		// Token: 0x0600BC9E RID: 48286 RVA: 0x0045CDC4 File Offset: 0x0045AFC4
+		// Token: 0x0600BD04 RID: 48388 RVA: 0x0045FE58 File Offset: 0x0045E058
 		public static void Cleanup()
 		{
 			WorldBuilderStatic.Properties.Clear();
@@ -22,7 +22,7 @@ namespace WorldGenerationEngineFinal
 			DistrictPlannerStatic.Districts.Clear();
 		}
 
-		// Token: 0x0600BC9F RID: 48287 RVA: 0x0045CE17 File Offset: 0x0045B017
+		// Token: 0x0600BD05 RID: 48389 RVA: 0x0045FEAB File Offset: 0x0045E0AB
 		public static void Reload(XmlFile _xmlFile)
 		{
 			Debug.LogError("Reloading world generation data!");
@@ -30,7 +30,7 @@ namespace WorldGenerationEngineFinal
 			ThreadManager.RunCoroutineSync(WorldGenerationFromXml.Load(_xmlFile));
 		}
 
-		// Token: 0x0600BCA0 RID: 48288 RVA: 0x0045CE33 File Offset: 0x0045B033
+		// Token: 0x0600BD06 RID: 48390 RVA: 0x0045FEC7 File Offset: 0x0045E0C7
 		public static IEnumerator Load(XmlFile file)
 		{
 			WorldGenerationFromXml.Cleanup();

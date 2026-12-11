@@ -5,7 +5,7 @@ using UnityEngine;
 // Token: 0x020001BC RID: 444
 public class BlockTools
 {
-	// Token: 0x06000D48 RID: 3400 RVA: 0x00056FC4 File Offset: 0x000551C4
+	// Token: 0x06000D52 RID: 3410 RVA: 0x00057048 File Offset: 0x00055248
 	public static void PlaceTerrain(WorldBase _world, Vector3i _targetPos, BlockTools.Brush _brush, List<BlockChangeInfo> _blockChanges)
 	{
 		BlockValue block = _world.GetBlock(_targetPos);
@@ -53,7 +53,7 @@ public class BlockTools
 		}
 	}
 
-	// Token: 0x06000D49 RID: 3401 RVA: 0x00057138 File Offset: 0x00055338
+	// Token: 0x06000D53 RID: 3411 RVA: 0x000571BC File Offset: 0x000553BC
 	public static void PaintTerrain(WorldBase _world, Vector3i _targetPos, BlockTools.Brush _brush, List<BlockChangeInfo> _blockChanges, BlockValue _paintBlock)
 	{
 		_world.GetBlock(_targetPos);
@@ -70,7 +70,7 @@ public class BlockTools
 		}
 	}
 
-	// Token: 0x06000D4A RID: 3402 RVA: 0x000571CC File Offset: 0x000553CC
+	// Token: 0x06000D54 RID: 3412 RVA: 0x00057250 File Offset: 0x00055450
 	public static void RemoveTerrain(WorldBase _world, Vector3i _targetPos, BlockTools.Brush _brush, List<BlockChangeInfo> _blockChanges)
 	{
 		BlockValue block = _world.GetBlock(_targetPos);
@@ -106,7 +106,7 @@ public class BlockTools
 		}
 	}
 
-	// Token: 0x06000D4B RID: 3403 RVA: 0x000572FC File Offset: 0x000554FC
+	// Token: 0x06000D55 RID: 3413 RVA: 0x00057380 File Offset: 0x00055580
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool HasValidNeighbor(Vector3i _pos, sbyte _denThreshold, WorldBase _world)
 	{
@@ -117,7 +117,7 @@ public class BlockTools
 		return _denThreshold >= 0 && (_world.GetDensity(_pos.x - 1, _pos.y, _pos.z) >= _denThreshold || _world.GetDensity(_pos.x + 1, _pos.y, _pos.z) >= _denThreshold || _world.GetDensity(_pos.x, _pos.y - 1, _pos.z) >= _denThreshold || _world.GetDensity(_pos.x, _pos.y + 1, _pos.z) >= _denThreshold || _world.GetDensity(_pos.x, _pos.y, _pos.z - 1) >= _denThreshold || _world.GetDensity(_pos.x, _pos.y, _pos.z + 1) >= _denThreshold);
 	}
 
-	// Token: 0x06000D4C RID: 3404 RVA: 0x00057490 File Offset: 0x00055690
+	// Token: 0x06000D56 RID: 3414 RVA: 0x00057514 File Offset: 0x00055714
 	public static void CubeRPC(GameManager _gm, Vector3i pos1, Vector3i pos2, BlockValue _blockValue, sbyte _density, int _Fillmode, TextureFullArray _textureFull)
 	{
 		List<BlockChangeInfo> list = new List<BlockChangeInfo>();
@@ -159,7 +159,7 @@ public class BlockTools
 		_gm.SetBlocksRPC(list, null);
 	}
 
-	// Token: 0x06000D4D RID: 3405 RVA: 0x0005769C File Offset: 0x0005589C
+	// Token: 0x06000D57 RID: 3415 RVA: 0x00057720 File Offset: 0x00055920
 	public static void CubeWaterRPC(GameManager _gm, Vector3i _pos1, Vector3i _pos2, WaterValue _waterValue)
 	{
 		NetPackageWaterSet package = NetPackageManager.GetPackage<NetPackageWaterSet>();
@@ -198,7 +198,7 @@ public class BlockTools
 		_gm.SetWaterRPC(package);
 	}
 
-	// Token: 0x06000D4E RID: 3406 RVA: 0x00057758 File Offset: 0x00055958
+	// Token: 0x06000D58 RID: 3416 RVA: 0x000577DC File Offset: 0x000559DC
 	public static void CubeDensityRPC(GameManager _gm, Vector3i pos1, Vector3i pos2, sbyte _density)
 	{
 		List<BlockChangeInfo> list = new List<BlockChangeInfo>();
@@ -237,7 +237,7 @@ public class BlockTools
 		_gm.SetBlocksRPC(list, null);
 	}
 
-	// Token: 0x06000D4F RID: 3407 RVA: 0x0005781C File Offset: 0x00055A1C
+	// Token: 0x06000D59 RID: 3417 RVA: 0x000578A0 File Offset: 0x00055AA0
 	public static void CubeRandomRPC(GameManager _gm, Vector3i pos1, Vector3i pos2, BlockValue _blockValue, float _rnd, EBlockRotationClasses? _randomRotation = null)
 	{
 		List<BlockChangeInfo> list = new List<BlockChangeInfo>();
@@ -283,7 +283,7 @@ public class BlockTools
 		_gm.SetBlocksRPC(list, null);
 	}
 
-	// Token: 0x06000D50 RID: 3408 RVA: 0x00057928 File Offset: 0x00055B28
+	// Token: 0x06000D5A RID: 3418 RVA: 0x000579AC File Offset: 0x00055BAC
 	public static byte GetMaxBlockRotations(EBlockRotationClasses _rotations)
 	{
 		byte b = 28;
@@ -302,7 +302,7 @@ public class BlockTools
 		return b;
 	}
 
-	// Token: 0x06000D51 RID: 3409 RVA: 0x00057950 File Offset: 0x00055B50
+	// Token: 0x06000D5B RID: 3419 RVA: 0x000579D4 File Offset: 0x00055BD4
 	public static byte GetRandomBlockRotation(EBlockRotationClasses _rotations, GameRandom _rnd = null)
 	{
 		if (_rnd == null)
@@ -325,7 +325,7 @@ public class BlockTools
 		return (byte)num;
 	}
 
-	// Token: 0x06000D52 RID: 3410 RVA: 0x000579A8 File Offset: 0x00055BA8
+	// Token: 0x06000D5C RID: 3420 RVA: 0x00057A2C File Offset: 0x00055C2C
 	public static Prefab CopyIntoStorage(GameManager _gm, Vector3i pos1, Vector3i pos2)
 	{
 		Prefab prefab = new Prefab(new Vector3i(Math.Abs(pos1.x - pos2.x) + 1, Math.Abs(pos1.y - pos2.y) + 1, Math.Abs(pos1.z - pos2.z) + 1));
@@ -371,7 +371,7 @@ public class BlockTools
 		return prefab;
 	}
 
-	// Token: 0x06000D53 RID: 3411 RVA: 0x00057B5C File Offset: 0x00055D5C
+	// Token: 0x06000D5D RID: 3421 RVA: 0x00057BE0 File Offset: 0x00055DE0
 	public static void ClearRPC(World _world, Vector3i _pos, int _xd, int _yd, int _zd, bool _bClearLight)
 	{
 		List<BlockChangeInfo> list = new List<BlockChangeInfo>();
@@ -396,7 +396,7 @@ public class BlockTools
 		_world.SetBlocksRPC(list);
 	}
 
-	// Token: 0x06000D54 RID: 3412 RVA: 0x00057C1C File Offset: 0x00055E1C
+	// Token: 0x06000D5E RID: 3422 RVA: 0x00057CA0 File Offset: 0x00055EA0
 	public static bool IsCubeBorderEmpty(World _world, Vector3i _pos, Vector3i _size)
 	{
 		for (int i = 0; i <= _size.x; i++)
@@ -428,9 +428,9 @@ public class BlockTools
 	// Token: 0x020001BD RID: 445
 	public class Brush
 	{
-		// Token: 0x170000F6 RID: 246
-		// (get) Token: 0x06000D56 RID: 3414 RVA: 0x00057CE6 File Offset: 0x00055EE6
-		// (set) Token: 0x06000D57 RID: 3415 RVA: 0x00057CEE File Offset: 0x00055EEE
+		// Token: 0x170000F5 RID: 245
+		// (get) Token: 0x06000D60 RID: 3424 RVA: 0x00057D6A File Offset: 0x00055F6A
+		// (set) Token: 0x06000D61 RID: 3425 RVA: 0x00057D72 File Offset: 0x00055F72
 		public int Size
 		{
 			get
@@ -444,8 +444,8 @@ public class BlockTools
 			}
 		}
 
-		// Token: 0x170000F7 RID: 247
-		// (get) Token: 0x06000D58 RID: 3416 RVA: 0x00057CFE File Offset: 0x00055EFE
+		// Token: 0x170000F6 RID: 246
+		// (get) Token: 0x06000D62 RID: 3426 RVA: 0x00057D82 File Offset: 0x00055F82
 		public int SizeHalf
 		{
 			get
@@ -454,9 +454,9 @@ public class BlockTools
 			}
 		}
 
-		// Token: 0x170000F8 RID: 248
-		// (get) Token: 0x06000D59 RID: 3417 RVA: 0x00057D08 File Offset: 0x00055F08
-		// (set) Token: 0x06000D5A RID: 3418 RVA: 0x00057D10 File Offset: 0x00055F10
+		// Token: 0x170000F7 RID: 247
+		// (get) Token: 0x06000D63 RID: 3427 RVA: 0x00057D8C File Offset: 0x00055F8C
+		// (set) Token: 0x06000D64 RID: 3428 RVA: 0x00057D94 File Offset: 0x00055F94
 		public int Strength
 		{
 			get
@@ -470,9 +470,9 @@ public class BlockTools
 			}
 		}
 
-		// Token: 0x170000F9 RID: 249
-		// (get) Token: 0x06000D5B RID: 3419 RVA: 0x00057D20 File Offset: 0x00055F20
-		// (set) Token: 0x06000D5C RID: 3420 RVA: 0x00057D28 File Offset: 0x00055F28
+		// Token: 0x170000F8 RID: 248
+		// (get) Token: 0x06000D65 RID: 3429 RVA: 0x00057DA4 File Offset: 0x00055FA4
+		// (set) Token: 0x06000D66 RID: 3430 RVA: 0x00057DAC File Offset: 0x00055FAC
 		public int Falloff
 		{
 			get
@@ -486,9 +486,9 @@ public class BlockTools
 			}
 		}
 
-		// Token: 0x170000FA RID: 250
-		// (get) Token: 0x06000D5D RID: 3421 RVA: 0x00057D38 File Offset: 0x00055F38
-		// (set) Token: 0x06000D5E RID: 3422 RVA: 0x00057D40 File Offset: 0x00055F40
+		// Token: 0x170000F9 RID: 249
+		// (get) Token: 0x06000D67 RID: 3431 RVA: 0x00057DBC File Offset: 0x00055FBC
+		// (set) Token: 0x06000D68 RID: 3432 RVA: 0x00057DC4 File Offset: 0x00055FC4
 		public BlockTools.Brush.BrushShape Shape
 		{
 			get
@@ -502,7 +502,7 @@ public class BlockTools
 			}
 		}
 
-		// Token: 0x06000D5F RID: 3423 RVA: 0x00057D50 File Offset: 0x00055F50
+		// Token: 0x06000D69 RID: 3433 RVA: 0x00057DD4 File Offset: 0x00055FD4
 		public Brush(BlockTools.Brush.BrushShape _shape, int _size, int _falloff, int _strength)
 		{
 			this.shape = _shape;
@@ -512,7 +512,7 @@ public class BlockTools
 			this.bRecalcNeeded = true;
 		}
 
-		// Token: 0x06000D60 RID: 3424 RVA: 0x00057D8C File Offset: 0x00055F8C
+		// Token: 0x06000D6A RID: 3434 RVA: 0x00057E10 File Offset: 0x00056010
 		public Vector3i[] GetCubesInBrush()
 		{
 			if (this.bRecalcNeeded)
@@ -534,7 +534,7 @@ public class BlockTools
 			return this.positions;
 		}
 
-		// Token: 0x06000D61 RID: 3425 RVA: 0x00057DDC File Offset: 0x00055FDC
+		// Token: 0x06000D6B RID: 3435 RVA: 0x00057E60 File Offset: 0x00056060
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void CalcCubesInSphere()
 		{
@@ -557,7 +557,7 @@ public class BlockTools
 			this.positions = list.ToArray();
 		}
 
-		// Token: 0x06000D62 RID: 3426 RVA: 0x00057E68 File Offset: 0x00056068
+		// Token: 0x06000D6C RID: 3436 RVA: 0x00057EEC File Offset: 0x000560EC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void CalcCubesInCube()
 		{
@@ -576,36 +576,36 @@ public class BlockTools
 			this.positions = list.ToArray();
 		}
 
-		// Token: 0x04000BB0 RID: 2992
+		// Token: 0x04000BB3 RID: 2995
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Vector3i[] positions;
 
-		// Token: 0x04000BB1 RID: 2993
+		// Token: 0x04000BB4 RID: 2996
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int size = 1;
 
-		// Token: 0x04000BB2 RID: 2994
+		// Token: 0x04000BB5 RID: 2997
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int strength = 1;
 
-		// Token: 0x04000BB3 RID: 2995
+		// Token: 0x04000BB6 RID: 2998
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int falloff;
 
-		// Token: 0x04000BB4 RID: 2996
+		// Token: 0x04000BB7 RID: 2999
 		[PublicizedFrom(EAccessModifier.Private)]
 		public BlockTools.Brush.BrushShape shape;
 
-		// Token: 0x04000BB5 RID: 2997
+		// Token: 0x04000BB8 RID: 3000
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool bRecalcNeeded;
 
 		// Token: 0x020001BE RID: 446
 		public enum BrushShape
 		{
-			// Token: 0x04000BB7 RID: 2999
+			// Token: 0x04000BBA RID: 3002
 			Sphere,
-			// Token: 0x04000BB8 RID: 3000
+			// Token: 0x04000BBB RID: 3003
 			Cube
 		}
 	}

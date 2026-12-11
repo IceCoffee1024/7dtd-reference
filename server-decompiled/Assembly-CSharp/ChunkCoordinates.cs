@@ -1,34 +1,34 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02000B3B RID: 2875
+// Token: 0x02000B3C RID: 2876
 public class ChunkCoordinates
 {
-	// Token: 0x06005648 RID: 22088 RVA: 0x00212C98 File Offset: 0x00210E98
+	// Token: 0x06005667 RID: 22119 RVA: 0x002135A8 File Offset: 0x002117A8
 	public ChunkCoordinates(int _x, int _y, int _z)
 	{
 		this.position = new Vector3i(_x, _y, _z);
 	}
 
-	// Token: 0x06005649 RID: 22089 RVA: 0x00212CAE File Offset: 0x00210EAE
+	// Token: 0x06005668 RID: 22120 RVA: 0x002135BE File Offset: 0x002117BE
 	public ChunkCoordinates(ChunkCoordinates _cc)
 	{
 		this.position = _cc.position;
 	}
 
-	// Token: 0x0600564A RID: 22090 RVA: 0x00212CC2 File Offset: 0x00210EC2
+	// Token: 0x06005669 RID: 22121 RVA: 0x002135D2 File Offset: 0x002117D2
 	public override bool Equals(object _obj)
 	{
 		return _obj is ChunkCoordinates && this.position.Equals(((ChunkCoordinates)_obj).position);
 	}
 
-	// Token: 0x0600564B RID: 22091 RVA: 0x00212CE4 File Offset: 0x00210EE4
+	// Token: 0x0600566A RID: 22122 RVA: 0x002135F4 File Offset: 0x002117F4
 	public override int GetHashCode()
 	{
 		return this.position.x + this.position.z << 8 + this.position.y << 16;
 	}
 
-	// Token: 0x0600564C RID: 22092 RVA: 0x00212D14 File Offset: 0x00210F14
+	// Token: 0x0600566B RID: 22123 RVA: 0x00213624 File Offset: 0x00211824
 	public float getDistance(int _x, int _y, int _z)
 	{
 		int num = this.position.x - _x;
@@ -37,7 +37,7 @@ public class ChunkCoordinates
 		return Mathf.Sqrt((float)(num * num + num2 * num2 + num3 * num3));
 	}
 
-	// Token: 0x0600564D RID: 22093 RVA: 0x00212D5C File Offset: 0x00210F5C
+	// Token: 0x0600566C RID: 22124 RVA: 0x0021366C File Offset: 0x0021186C
 	public float getDistanceSquared(int _x, int _y, int _z)
 	{
 		int num = this.position.x - _x;
@@ -46,6 +46,6 @@ public class ChunkCoordinates
 		return (float)(num * num + num2 * num2 + num3 * num3);
 	}
 
-	// Token: 0x040042E9 RID: 17129
+	// Token: 0x040042F8 RID: 17144
 	public Vector3i position;
 }

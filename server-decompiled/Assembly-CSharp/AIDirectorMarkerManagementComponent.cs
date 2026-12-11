@@ -3,18 +3,18 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200041A RID: 1050
+// Token: 0x02000419 RID: 1049
 [Preserve]
 public class AIDirectorMarkerManagementComponent : AIDirectorComponent
 {
-	// Token: 0x0600204D RID: 8269 RVA: 0x000C40E8 File Offset: 0x000C22E8
+	// Token: 0x06002057 RID: 8279 RVA: 0x000C41DC File Offset: 0x000C23DC
 	public override void Tick(double _dt)
 	{
 		base.Tick(_dt);
 		this.TickMarkers(_dt);
 	}
 
-	// Token: 0x0600204E RID: 8270 RVA: 0x000C40F8 File Offset: 0x000C22F8
+	// Token: 0x06002058 RID: 8280 RVA: 0x000C41EC File Offset: 0x000C23EC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TickMarkers(double _dt)
 	{
@@ -30,7 +30,7 @@ public class AIDirectorMarkerManagementComponent : AIDirectorComponent
 		}
 	}
 
-	// Token: 0x0600204F RID: 8271 RVA: 0x000C416C File Offset: 0x000C236C
+	// Token: 0x06002059 RID: 8281 RVA: 0x000C4260 File Offset: 0x000C2460
 	public IAIDirectorMarker FindBestMarker(Vector3 _pos, ref double _inOutIntensity)
 	{
 		IAIDirectorMarker iaidirectorMarker = null;
@@ -52,7 +52,7 @@ public class AIDirectorMarkerManagementComponent : AIDirectorComponent
 		return iaidirectorMarker;
 	}
 
-	// Token: 0x0400162A RID: 5674
+	// Token: 0x0400162D RID: 5677
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<IAIDirectorMarker> markers = new List<IAIDirectorMarker>(256);
 }

@@ -1,11 +1,11 @@
 ﻿using System;
 
-// Token: 0x020013F1 RID: 5105
+// Token: 0x020013F6 RID: 5110
 public class CountdownTimer
 {
-	// Token: 0x17001317 RID: 4887
-	// (get) Token: 0x0600A008 RID: 40968 RVA: 0x003C6333 File Offset: 0x003C4533
-	// (set) Token: 0x0600A009 RID: 40969 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x1700131D RID: 4893
+	// (get) Token: 0x0600A041 RID: 41025 RVA: 0x003C8883 File Offset: 0x003C6A83
+	// (set) Token: 0x0600A042 RID: 41026 RVA: 0x000027FC File Offset: 0x000009FC
 	public long ElapsedMilliseconds
 	{
 		get
@@ -18,7 +18,7 @@ public class CountdownTimer
 		}
 	}
 
-	// Token: 0x0600A00A RID: 40970 RVA: 0x003C6341 File Offset: 0x003C4541
+	// Token: 0x0600A043 RID: 41027 RVA: 0x003C8891 File Offset: 0x003C6A91
 	public CountdownTimer(float _seconds, bool _start = true)
 	{
 		this.ms = (long)((int)(_seconds * 1000f));
@@ -32,13 +32,13 @@ public class CountdownTimer
 		this.Reset();
 	}
 
-	// Token: 0x0600A00B RID: 40971 RVA: 0x003C637C File Offset: 0x003C457C
+	// Token: 0x0600A044 RID: 41028 RVA: 0x003C88CC File Offset: 0x003C6ACC
 	public void SetTimeout(float _seconds)
 	{
 		this.ms = (long)((int)(_seconds * 1000f));
 	}
 
-	// Token: 0x0600A00C RID: 40972 RVA: 0x003C6390 File Offset: 0x003C4590
+	// Token: 0x0600A045 RID: 41029 RVA: 0x003C88E0 File Offset: 0x003C6AE0
 	public bool HasPassed()
 	{
 		bool flag = false;
@@ -54,20 +54,20 @@ public class CountdownTimer
 		return flag;
 	}
 
-	// Token: 0x0600A00D RID: 40973 RVA: 0x003C63E7 File Offset: 0x003C45E7
+	// Token: 0x0600A046 RID: 41030 RVA: 0x003C8937 File Offset: 0x003C6B37
 	public void SetPassedIn(float _seconds)
 	{
 		this.offset = (long)((float)this.ms - _seconds * 1000f) - this.ElapsedMilliseconds;
 	}
 
-	// Token: 0x0600A00E RID: 40974 RVA: 0x003C6408 File Offset: 0x003C4608
+	// Token: 0x0600A047 RID: 41031 RVA: 0x003C8958 File Offset: 0x003C6B58
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
 		this.Elapsed = DateTime.Now.Subtract(this.StartTime);
 	}
 
-	// Token: 0x0600A00F RID: 40975 RVA: 0x003C642E File Offset: 0x003C462E
+	// Token: 0x0600A048 RID: 41032 RVA: 0x003C897E File Offset: 0x003C6B7E
 	public void Reset()
 	{
 		this.Elapsed = TimeSpan.Zero;
@@ -75,34 +75,34 @@ public class CountdownTimer
 		this.IsRunning = false;
 	}
 
-	// Token: 0x0600A010 RID: 40976 RVA: 0x003C644D File Offset: 0x003C464D
+	// Token: 0x0600A049 RID: 41033 RVA: 0x003C899D File Offset: 0x003C6B9D
 	public void ResetAndRestart()
 	{
 		this.Reset();
 		this.IsRunning = true;
 	}
 
-	// Token: 0x0600A011 RID: 40977 RVA: 0x003C645C File Offset: 0x003C465C
+	// Token: 0x0600A04A RID: 41034 RVA: 0x003C89AC File Offset: 0x003C6BAC
 	public void Stop()
 	{
 		this.IsRunning = false;
 	}
 
-	// Token: 0x04007935 RID: 31029
+	// Token: 0x04007959 RID: 31065
 	[PublicizedFrom(EAccessModifier.Private)]
 	public long ms;
 
-	// Token: 0x04007936 RID: 31030
+	// Token: 0x0400795A RID: 31066
 	[PublicizedFrom(EAccessModifier.Private)]
 	public long offset;
 
-	// Token: 0x04007937 RID: 31031
+	// Token: 0x0400795B RID: 31067
 	public TimeSpan Elapsed;
 
-	// Token: 0x04007938 RID: 31032
+	// Token: 0x0400795C RID: 31068
 	public bool IsRunning;
 
-	// Token: 0x04007939 RID: 31033
+	// Token: 0x0400795D RID: 31069
 	[PublicizedFrom(EAccessModifier.Private)]
 	public DateTime StartTime;
 }

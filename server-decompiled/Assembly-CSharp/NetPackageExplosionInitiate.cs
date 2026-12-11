@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000802 RID: 2050
+// Token: 0x02000803 RID: 2051
 [Preserve]
 public class NetPackageExplosionInitiate : NetPackage
 {
-	// Token: 0x06003C3C RID: 15420 RVA: 0x001826CE File Offset: 0x001808CE
+	// Token: 0x06003C5B RID: 15451 RVA: 0x00182F7A File Offset: 0x0018117A
 	public NetPackageExplosionInitiate Setup(Vector3 _worldPos, Vector3i _blockPos, Quaternion _rotation, ExplosionData _explosionData, int _entityId, float _delay, bool _bRemoveBlockAtExplPosition, ItemValue _itemValueExplosive)
 	{
 		this.worldPos = _worldPos;
@@ -20,7 +20,7 @@ public class NetPackageExplosionInitiate : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003C3D RID: 15421 RVA: 0x00182710 File Offset: 0x00180910
+	// Token: 0x06003C5C RID: 15452 RVA: 0x00182FBC File Offset: 0x001811BC
 	public override void read(PooledBinaryReader _br)
 	{
 		this.worldPos = StreamUtils.ReadVector3(_br);
@@ -38,7 +38,7 @@ public class NetPackageExplosionInitiate : NetPackage
 		}
 	}
 
-	// Token: 0x06003C3E RID: 15422 RVA: 0x001827A0 File Offset: 0x001809A0
+	// Token: 0x06003C5D RID: 15453 RVA: 0x0018304C File Offset: 0x0018124C
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -58,7 +58,7 @@ public class NetPackageExplosionInitiate : NetPackage
 		}
 	}
 
-	// Token: 0x06003C3F RID: 15423 RVA: 0x00182840 File Offset: 0x00180A40
+	// Token: 0x06003C5E RID: 15454 RVA: 0x001830EC File Offset: 0x001812EC
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -68,8 +68,8 @@ public class NetPackageExplosionInitiate : NetPackage
 		_world.GetGameManager().ExplosionServer(this.worldPos, this.blockPos, this.rotation, this.explosionData, this.entityId, this.delay, this.bRemoveBlockAtExplPosition, this.itemValueExplosive);
 	}
 
-	// Token: 0x17000668 RID: 1640
-	// (get) Token: 0x06003C40 RID: 15424 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000667 RID: 1639
+	// (get) Token: 0x06003C5F RID: 15455 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -78,35 +78,35 @@ public class NetPackageExplosionInitiate : NetPackage
 		}
 	}
 
-	// Token: 0x040030F2 RID: 12530
+	// Token: 0x04003104 RID: 12548
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 worldPos;
 
-	// Token: 0x040030F3 RID: 12531
+	// Token: 0x04003105 RID: 12549
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i blockPos;
 
-	// Token: 0x040030F4 RID: 12532
+	// Token: 0x04003106 RID: 12550
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Quaternion rotation;
 
-	// Token: 0x040030F5 RID: 12533
+	// Token: 0x04003107 RID: 12551
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ExplosionData explosionData;
 
-	// Token: 0x040030F6 RID: 12534
+	// Token: 0x04003108 RID: 12552
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int entityId;
 
-	// Token: 0x040030F7 RID: 12535
+	// Token: 0x04003109 RID: 12553
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float delay;
 
-	// Token: 0x040030F8 RID: 12536
+	// Token: 0x0400310A RID: 12554
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bRemoveBlockAtExplPosition;
 
-	// Token: 0x040030F9 RID: 12537
+	// Token: 0x0400310B RID: 12555
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemValue itemValueExplosive;
 }

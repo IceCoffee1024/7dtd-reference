@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E7C RID: 3708
+// Token: 0x02000E7E RID: 3710
 [Preserve]
 public class XUiC_WorldList : XUiC_List<XUiC_WorldList.WorldListEntry>
 {
-	// Token: 0x060071A3 RID: 29091 RVA: 0x002BD5FC File Offset: 0x002BB7FC
+	// Token: 0x060071C8 RID: 29128 RVA: 0x002BEBBC File Offset: 0x002BCDBC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public long getWorldMemory(XUiC_WorldList.WorldListEntry _worldEntry)
 	{
@@ -19,7 +19,7 @@ public class XUiC_WorldList : XUiC_List<XUiC_WorldList.WorldListEntry>
 		return this.worldDataSizeCache[location];
 	}
 
-	// Token: 0x060071A4 RID: 29092 RVA: 0x002BD643 File Offset: 0x002BB843
+	// Token: 0x060071C9 RID: 29129 RVA: 0x002BEC03 File Offset: 0x002BCE03
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -27,14 +27,14 @@ public class XUiC_WorldList : XUiC_List<XUiC_WorldList.WorldListEntry>
 		this.RebuildList(false);
 	}
 
-	// Token: 0x060071A5 RID: 29093 RVA: 0x002BD65D File Offset: 0x002BB85D
+	// Token: 0x060071CA RID: 29130 RVA: 0x002BEC1D File Offset: 0x002BCE1D
 	public override void OnClose()
 	{
 		base.OnClose();
 		this.worldDataSizeCache.Clear();
 	}
 
-	// Token: 0x060071A6 RID: 29094 RVA: 0x002BD670 File Offset: 0x002BB870
+	// Token: 0x060071CB RID: 29131 RVA: 0x002BEC30 File Offset: 0x002BCE30
 	public override void RebuildList(bool _resetFilter = false)
 	{
 		this.worldDataSizeCache.Clear();
@@ -54,7 +54,7 @@ public class XUiC_WorldList : XUiC_List<XUiC_WorldList.WorldListEntry>
 		base.RebuildList(_resetFilter);
 	}
 
-	// Token: 0x060071A7 RID: 29095 RVA: 0x002BD760 File Offset: 0x002BB960
+	// Token: 0x060071CC RID: 29132 RVA: 0x002BED20 File Offset: 0x002BCF20
 	public void SetUserDataStorageTypeFilter(params UserDataStorageType[] _storageTypes)
 	{
 		this.userDataStorageTypeFilter.Clear();
@@ -67,7 +67,7 @@ public class XUiC_WorldList : XUiC_List<XUiC_WorldList.WorldListEntry>
 		this.RefreshView(false, true);
 	}
 
-	// Token: 0x060071A8 RID: 29096 RVA: 0x002BD7B8 File Offset: 0x002BB9B8
+	// Token: 0x060071CD RID: 29133 RVA: 0x002BED78 File Offset: 0x002BCF78
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void FilterResults(string _textMatch)
 	{
@@ -86,7 +86,7 @@ public class XUiC_WorldList : XUiC_List<XUiC_WorldList.WorldListEntry>
 		}
 	}
 
-	// Token: 0x060071A9 RID: 29097 RVA: 0x002BD828 File Offset: 0x002BBA28
+	// Token: 0x060071CE RID: 29134 RVA: 0x002BEDE8 File Offset: 0x002BCFE8
 	public bool SelectByName(string _name)
 	{
 		if (string.IsNullOrEmpty(_name))
@@ -104,23 +104,23 @@ public class XUiC_WorldList : XUiC_List<XUiC_WorldList.WorldListEntry>
 		return false;
 	}
 
-	// Token: 0x040055F1 RID: 22001
+	// Token: 0x04005606 RID: 22022
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly List<string> forbiddenWorlds = new List<string> { "Empty", "Playtesting" };
 
-	// Token: 0x040055F2 RID: 22002
+	// Token: 0x04005607 RID: 22023
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<UserDataStorageType> userDataStorageTypeFilter = new List<UserDataStorageType>();
 
-	// Token: 0x040055F3 RID: 22003
+	// Token: 0x04005608 RID: 22024
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<PathAbstractions.AbstractedLocation, long> worldDataSizeCache = new Dictionary<PathAbstractions.AbstractedLocation, long>();
 
-	// Token: 0x02000E7D RID: 3709
+	// Token: 0x02000E7F RID: 3711
 	[Preserve]
 	public class WorldListEntry : XUiListEntry<XUiC_WorldList.WorldListEntry>
 	{
-		// Token: 0x060071AC RID: 29100 RVA: 0x002BD8BE File Offset: 0x002BBABE
+		// Token: 0x060071D1 RID: 29137 RVA: 0x002BEE7E File Offset: 0x002BD07E
 		public WorldListEntry(PathAbstractions.AbstractedLocation _location, bool _generatedWorld, VersionInformation _version)
 		{
 			this.Location = _location;
@@ -129,7 +129,7 @@ public class XUiC_WorldList : XUiC_List<XUiC_WorldList.WorldListEntry>
 			this.VersionComparison = this.Version.CompareToRunningBuild();
 		}
 
-		// Token: 0x060071AD RID: 29101 RVA: 0x002BD8EC File Offset: 0x002BBAEC
+		// Token: 0x060071D2 RID: 29138 RVA: 0x002BEEAC File Offset: 0x002BD0AC
 		public override int CompareTo(XUiC_WorldList.WorldListEntry _otherEntry)
 		{
 			if (_otherEntry == null)
@@ -139,31 +139,31 @@ public class XUiC_WorldList : XUiC_List<XUiC_WorldList.WorldListEntry>
 			return this.Location.CompareTo(_otherEntry.Location);
 		}
 
-		// Token: 0x060071AE RID: 29102 RVA: 0x002BD904 File Offset: 0x002BBB04
+		// Token: 0x060071D3 RID: 29139 RVA: 0x002BEEC4 File Offset: 0x002BD0C4
 		public override bool MatchesSearch(string _searchString)
 		{
 			return this.Location.Name.IndexOf(_searchString, StringComparison.OrdinalIgnoreCase) >= 0;
 		}
 
-		// Token: 0x040055F4 RID: 22004
+		// Token: 0x04005609 RID: 22025
 		public readonly PathAbstractions.AbstractedLocation Location;
 
-		// Token: 0x040055F5 RID: 22005
+		// Token: 0x0400560A RID: 22026
 		public readonly bool GeneratedWorld;
 
-		// Token: 0x040055F6 RID: 22006
+		// Token: 0x0400560B RID: 22027
 		public readonly VersionInformation Version;
 
-		// Token: 0x040055F7 RID: 22007
+		// Token: 0x0400560C RID: 22028
 		public readonly VersionInformation.EVersionComparisonResult VersionComparison;
 	}
 
-	// Token: 0x02000E7E RID: 3710
+	// Token: 0x02000E80 RID: 3712
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public class EntryController : XUiC_List<XUiC_WorldList.WorldListEntry>.XUiC_ListEntry
 	{
-		// Token: 0x060071AF RID: 29103 RVA: 0x002BD91E File Offset: 0x002BBB1E
+		// Token: 0x060071D4 RID: 29140 RVA: 0x002BEEDE File Offset: 0x002BD0DE
 		[XuiXmlBinding("name")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingName()
@@ -175,7 +175,7 @@ public class XUiC_WorldList : XUiC_List<XUiC_WorldList.WorldListEntry>
 			return "";
 		}
 
-		// Token: 0x060071B0 RID: 29104 RVA: 0x002BD93E File Offset: 0x002BBB3E
+		// Token: 0x060071D5 RID: 29141 RVA: 0x002BEEFE File Offset: 0x002BD0FE
 		[XuiXmlBinding("location")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingLocation()
@@ -187,7 +187,7 @@ public class XUiC_WorldList : XUiC_List<XUiC_WorldList.WorldListEntry>
 			return this.entryData.Location.GetLocationTypeDisplayString();
 		}
 
-		// Token: 0x060071B1 RID: 29105 RVA: 0x002BD960 File Offset: 0x002BBB60
+		// Token: 0x060071D6 RID: 29142 RVA: 0x002BEF20 File Offset: 0x002BD120
 		[XuiXmlBinding("version")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingVersion()
@@ -203,7 +203,7 @@ public class XUiC_WorldList : XUiC_List<XUiC_WorldList.WorldListEntry>
 			return this.entryData.Version.LongStringNoBuild;
 		}
 
-		// Token: 0x060071B2 RID: 29106 RVA: 0x002BD9C0 File Offset: 0x002BBBC0
+		// Token: 0x060071D7 RID: 29143 RVA: 0x002BEF80 File Offset: 0x002BD180
 		[XuiXmlBinding("versionvalid")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool bindingValidVersion()
@@ -211,7 +211,7 @@ public class XUiC_WorldList : XUiC_List<XUiC_WorldList.WorldListEntry>
 			return this.entryData == null || !this.entryData.Version.IsValid || this.entryData.Version.Major == 3;
 		}
 
-		// Token: 0x060071B3 RID: 29107 RVA: 0x002BD9F3 File Offset: 0x002BBBF3
+		// Token: 0x060071D8 RID: 29144 RVA: 0x002BEFB3 File Offset: 0x002BD1B3
 		[XuiXmlBinding("worldsize")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingWorldSize()
@@ -223,7 +223,7 @@ public class XUiC_WorldList : XUiC_List<XUiC_WorldList.WorldListEntry>
 			return "";
 		}
 
-		// Token: 0x060071B4 RID: 29108 RVA: 0x002BDA1C File Offset: 0x002BBC1C
+		// Token: 0x060071D9 RID: 29145 RVA: 0x002BEFDC File Offset: 0x002BD1DC
 		[XuiXmlBinding("versionstate")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingVersionState()
@@ -258,7 +258,7 @@ public class XUiC_WorldList : XUiC_List<XUiC_WorldList.WorldListEntry>
 			return text;
 		}
 
-		// Token: 0x040055F8 RID: 22008
+		// Token: 0x0400560D RID: 22029
 		[XuiBindParent(true)]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public XUiC_WorldList parentList;

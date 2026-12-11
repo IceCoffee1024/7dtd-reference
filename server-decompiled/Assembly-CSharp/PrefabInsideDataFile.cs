@@ -1,36 +1,36 @@
 ﻿using System;
 using System.IO;
 
-// Token: 0x0200095B RID: 2395
+// Token: 0x0200095C RID: 2396
 public class PrefabInsideDataFile
 {
-	// Token: 0x06004581 RID: 17793 RVA: 0x0000640C File Offset: 0x0000460C
+	// Token: 0x060045A0 RID: 17824 RVA: 0x0000640C File Offset: 0x0000460C
 	public PrefabInsideDataFile()
 	{
 	}
 
-	// Token: 0x06004582 RID: 17794 RVA: 0x001BA03A File Offset: 0x001B823A
+	// Token: 0x060045A1 RID: 17825 RVA: 0x001BA9B6 File Offset: 0x001B8BB6
 	public PrefabInsideDataFile(PrefabInsideDataFile _other)
 	{
 		this.size = _other.size;
 		this.data = _other.data;
 	}
 
-	// Token: 0x06004583 RID: 17795 RVA: 0x001BA05A File Offset: 0x001B825A
+	// Token: 0x060045A2 RID: 17826 RVA: 0x001BA9D6 File Offset: 0x001B8BD6
 	public void Init(Vector3i _size)
 	{
 		this.size = _size;
 		this.data = null;
 	}
 
-	// Token: 0x06004584 RID: 17796 RVA: 0x001BA06A File Offset: 0x001B826A
+	// Token: 0x060045A3 RID: 17827 RVA: 0x001BA9E6 File Offset: 0x001B8BE6
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Alloc()
 	{
 		this.data = new byte[this.size.x * this.size.y * this.size.z + 7 >> 3];
 	}
 
-	// Token: 0x06004585 RID: 17797 RVA: 0x001BA09E File Offset: 0x001B829E
+	// Token: 0x060045A4 RID: 17828 RVA: 0x001BAA1A File Offset: 0x001B8C1A
 	public void Add(int _offset)
 	{
 		if (this.data == null)
@@ -42,14 +42,14 @@ public class PrefabInsideDataFile
 		array[num] |= (byte)(1 << (_offset & 7));
 	}
 
-	// Token: 0x06004586 RID: 17798 RVA: 0x001BA0CC File Offset: 0x001B82CC
+	// Token: 0x060045A5 RID: 17829 RVA: 0x001BAA48 File Offset: 0x001B8C48
 	public void Add(int x, int y, int z)
 	{
 		int num = x + y * this.size.x + z * this.size.x * this.size.y;
 		this.Add(num);
 	}
 
-	// Token: 0x06004587 RID: 17799 RVA: 0x001BA10C File Offset: 0x001B830C
+	// Token: 0x060045A6 RID: 17830 RVA: 0x001BAA88 File Offset: 0x001B8C88
 	public bool Contains(int x, int y, int z)
 	{
 		if (this.data == null)
@@ -60,13 +60,13 @@ public class PrefabInsideDataFile
 		return ((int)this.data[num >> 3] & (1 << (num & 7))) > 0;
 	}
 
-	// Token: 0x06004588 RID: 17800 RVA: 0x001BA163 File Offset: 0x001B8363
+	// Token: 0x060045A7 RID: 17831 RVA: 0x001BAADF File Offset: 0x001B8CDF
 	public PrefabInsideDataFile Clone()
 	{
 		return new PrefabInsideDataFile(this);
 	}
 
-	// Token: 0x06004589 RID: 17801 RVA: 0x001BA16C File Offset: 0x001B836C
+	// Token: 0x060045A8 RID: 17832 RVA: 0x001BAAE8 File Offset: 0x001B8CE8
 	public void Load(string _filename, Vector3i _size)
 	{
 		this.Init(_size);
@@ -87,23 +87,18 @@ public class PrefabInsideDataFile
 					}
 					catch (Exception ex)
 					{
-						Log.Error("PrefabInsideDataFile Load {0}, expected data len {1}. Probably outdated ins file, please re-save to fix. Read error:", new object[]
-						{
-							_filename,
-							this.data.Length
-						});
-						Log.Exception(ex);
+						Log.Exception(ex, string.Format("PrefabInsideDataFile Load {0}, expected data len {1}. Probably outdated ins file, please re-save to fix. Read error:", _filename, this.data.Length), "Engine.Prefabs", new SdtdErrorCodes?(SdtdErrorCodes.FileReadError));
 					}
 				}
 			}
 		}
 		catch (Exception ex2)
 		{
-			Log.Exception(ex2);
+			Log.Exception(ex2, "Failed to load PrefabInsideDataFile " + _filename, "Engine.Prefabs", new SdtdErrorCodes?(SdtdErrorCodes.PrefabLoadError));
 		}
 	}
 
-	// Token: 0x0600458A RID: 17802 RVA: 0x001BA230 File Offset: 0x001B8430
+	// Token: 0x060045A9 RID: 17833 RVA: 0x001BABC8 File Offset: 0x001B8DC8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Read(BinaryReader _br)
 	{
@@ -127,7 +122,7 @@ public class PrefabInsideDataFile
 		}
 	}
 
-	// Token: 0x0600458B RID: 17803 RVA: 0x001BA294 File Offset: 0x001B8494
+	// Token: 0x060045AA RID: 17834 RVA: 0x001BAC2C File Offset: 0x001B8E2C
 	public void Save(string _filename)
 	{
 		try
@@ -143,11 +138,11 @@ public class PrefabInsideDataFile
 		}
 		catch (Exception ex)
 		{
-			Log.Exception(ex);
+			Log.Exception(ex, "Failed to save " + _filename, "Engine.Prefabs", new SdtdErrorCodes?(SdtdErrorCodes.FileWriteError));
 		}
 	}
 
-	// Token: 0x0600458C RID: 17804 RVA: 0x001BA30C File Offset: 0x001B850C
+	// Token: 0x060045AB RID: 17835 RVA: 0x001BACC0 File Offset: 0x001B8EC0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Write(BinaryWriter _bw)
 	{
@@ -160,15 +155,15 @@ public class PrefabInsideDataFile
 		}
 	}
 
-	// Token: 0x04003829 RID: 14377
+	// Token: 0x0400383B RID: 14395
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cSaveVersion = 2;
 
-	// Token: 0x0400382A RID: 14378
+	// Token: 0x0400383C RID: 14396
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i size;
 
-	// Token: 0x0400382B RID: 14379
+	// Token: 0x0400383D RID: 14397
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte[] data;
 }

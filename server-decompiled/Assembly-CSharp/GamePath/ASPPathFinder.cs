@@ -4,10 +4,10 @@ using UnityEngine;
 
 namespace GamePath
 {
-	// Token: 0x02001933 RID: 6451
+	// Token: 0x02001945 RID: 6469
 	public class ASPPathFinder : PathFinder
 	{
-		// Token: 0x0600C6A3 RID: 50851 RVA: 0x0048E354 File Offset: 0x0048C554
+		// Token: 0x0600C713 RID: 50963 RVA: 0x00491638 File Offset: 0x0048F838
 		public ASPPathFinder(PathInfo _pathInfo, bool _bDrn, bool _canClimbLadders, bool _bCanClimbWalls)
 			: base(_pathInfo, _bDrn, _canClimbLadders, _bCanClimbWalls)
 		{
@@ -15,7 +15,7 @@ namespace GamePath
 			this.smoothPercent = 0.82f + this.entity.rand.RandomFloat * 0.07f;
 		}
 
-		// Token: 0x0600C6A4 RID: 50852 RVA: 0x0048E390 File Offset: 0x0048C590
+		// Token: 0x0600C714 RID: 50964 RVA: 0x00491674 File Offset: 0x0048F874
 		public override void Calculate(Vector3 _fromPos)
 		{
 			if (AstarPath.active == null)
@@ -139,7 +139,7 @@ namespace GamePath
 			this.pathInfo.state = PathInfo.State.Pathing;
 		}
 
-		// Token: 0x0600C6A5 RID: 50853 RVA: 0x0048E7AC File Offset: 0x0048C9AC
+		// Token: 0x0600C715 RID: 50965 RVA: 0x00491A90 File Offset: 0x0048FC90
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnPathFinished(Path p)
 		{
@@ -272,7 +272,7 @@ namespace GamePath
 			this.pathInfo.path.SetPoints(array);
 		}
 
-		// Token: 0x0600C6A6 RID: 50854 RVA: 0x0048ECEC File Offset: 0x0048CEEC
+		// Token: 0x0600C716 RID: 50966 RVA: 0x00491FD0 File Offset: 0x004901D0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool IsLineClear(Vector3 pos1, Vector3 pos2, bool isTall)
 		{
@@ -309,7 +309,7 @@ namespace GamePath
 			return true;
 		}
 
-		// Token: 0x0600C6A7 RID: 50855 RVA: 0x0048EDC7 File Offset: 0x0048CFC7
+		// Token: 0x0600C717 RID: 50967 RVA: 0x004920AB File Offset: 0x004902AB
 		public void Cancel()
 		{
 			if (this.path != null)
@@ -318,19 +318,19 @@ namespace GamePath
 			}
 		}
 
-		// Token: 0x040095FD RID: 38397
+		// Token: 0x04009668 RID: 38504
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int cCollisionMask = 1082195968;
 
-		// Token: 0x040095FE RID: 38398
+		// Token: 0x04009669 RID: 38505
 		[PublicizedFrom(EAccessModifier.Private)]
 		public EntityAlive entity;
 
-		// Token: 0x040095FF RID: 38399
+		// Token: 0x0400966A RID: 38506
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float smoothPercent;
 
-		// Token: 0x04009600 RID: 38400
+		// Token: 0x0400966B RID: 38507
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ABPath path;
 	}

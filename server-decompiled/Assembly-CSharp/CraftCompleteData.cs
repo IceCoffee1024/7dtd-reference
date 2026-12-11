@@ -1,14 +1,14 @@
 ﻿using System;
 
-// Token: 0x020002DC RID: 732
+// Token: 0x020002DB RID: 731
 public class CraftCompleteData
 {
-	// Token: 0x060014F2 RID: 5362 RVA: 0x0007ECF7 File Offset: 0x0007CEF7
+	// Token: 0x060014FC RID: 5372 RVA: 0x0007EDEB File Offset: 0x0007CFEB
 	public CraftCompleteData()
 	{
 	}
 
-	// Token: 0x060014F3 RID: 5363 RVA: 0x0007ED18 File Offset: 0x0007CF18
+	// Token: 0x060014FD RID: 5373 RVA: 0x0007EE0C File Offset: 0x0007D00C
 	public CraftCompleteData(int crafterEntityID, ItemStack craftedItemStack, string recipeName, string itemScrapped, int craftExpGain, ushort recipeUsedCount)
 	{
 		this.CrafterEntityID = crafterEntityID;
@@ -19,7 +19,7 @@ public class CraftCompleteData
 		this.CraftExpGain = craftExpGain;
 	}
 
-	// Token: 0x060014F4 RID: 5364 RVA: 0x0007ED70 File Offset: 0x0007CF70
+	// Token: 0x060014FE RID: 5374 RVA: 0x0007EE64 File Offset: 0x0007D064
 	public void Write(PooledBinaryWriter _bw)
 	{
 		_bw.Write(1);
@@ -31,7 +31,7 @@ public class CraftCompleteData
 		_bw.Write(this.ItemScrapped);
 	}
 
-	// Token: 0x060014F5 RID: 5365 RVA: 0x0007EDCC File Offset: 0x0007CFCC
+	// Token: 0x060014FF RID: 5375 RVA: 0x0007EEC0 File Offset: 0x0007D0C0
 	public void Read(PooledBinaryReader _br)
 	{
 		_br.ReadUInt16();
@@ -43,7 +43,7 @@ public class CraftCompleteData
 		this.ItemScrapped = _br.ReadString();
 	}
 
-	// Token: 0x060014F6 RID: 5366 RVA: 0x0007EE30 File Offset: 0x0007D030
+	// Token: 0x06001500 RID: 5376 RVA: 0x0007EF24 File Offset: 0x0007D124
 	public void ReadLegacy(PooledBinaryReader _br)
 	{
 		this.CrafterEntityID = _br.ReadInt32();
@@ -54,25 +54,25 @@ public class CraftCompleteData
 		this.ItemScrapped = _br.ReadString();
 	}
 
-	// Token: 0x04000DF2 RID: 3570
+	// Token: 0x04000DF5 RID: 3573
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const ushort Version = 1;
 
-	// Token: 0x04000DF3 RID: 3571
+	// Token: 0x04000DF6 RID: 3574
 	public int CrafterEntityID;
 
-	// Token: 0x04000DF4 RID: 3572
+	// Token: 0x04000DF7 RID: 3575
 	public ItemStack CraftedItemStack;
 
-	// Token: 0x04000DF5 RID: 3573
+	// Token: 0x04000DF8 RID: 3576
 	public string RecipeName = "";
 
-	// Token: 0x04000DF6 RID: 3574
+	// Token: 0x04000DF9 RID: 3577
 	public string ItemScrapped = "";
 
-	// Token: 0x04000DF7 RID: 3575
+	// Token: 0x04000DFA RID: 3578
 	public ushort RecipeUsedCount;
 
-	// Token: 0x04000DF8 RID: 3576
+	// Token: 0x04000DFB RID: 3579
 	public int CraftExpGain;
 }

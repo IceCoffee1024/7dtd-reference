@@ -5,38 +5,38 @@ using UnityEngine;
 
 namespace DynamicMusic.Legacy
 {
-	// Token: 0x02001AF6 RID: 6902
+	// Token: 0x02001B08 RID: 6920
 	public class ThreatLevelTracker
 	{
-		// Token: 0x17001A3B RID: 6715
-		// (get) Token: 0x0600CFF3 RID: 53235 RVA: 0x004B4034 File Offset: 0x004B2234
-		// (set) Token: 0x0600CFF4 RID: 53236 RVA: 0x004B403C File Offset: 0x004B223C
+		// Token: 0x17001A51 RID: 6737
+		// (get) Token: 0x0600D063 RID: 53347 RVA: 0x004B736C File Offset: 0x004B556C
+		// (set) Token: 0x0600D064 RID: 53348 RVA: 0x004B7374 File Offset: 0x004B5574
 		public int DeadEnemies
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x17001A3C RID: 6716
-		// (get) Token: 0x0600CFF5 RID: 53237 RVA: 0x004B4045 File Offset: 0x004B2245
-		// (set) Token: 0x0600CFF6 RID: 53238 RVA: 0x004B404D File Offset: 0x004B224D
+		// Token: 0x17001A52 RID: 6738
+		// (get) Token: 0x0600D065 RID: 53349 RVA: 0x004B737D File Offset: 0x004B557D
+		// (set) Token: 0x0600D066 RID: 53350 RVA: 0x004B7385 File Offset: 0x004B5585
 		public int InactiveEnemies
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x17001A3D RID: 6717
-		// (get) Token: 0x0600CFF7 RID: 53239 RVA: 0x004B4056 File Offset: 0x004B2256
-		// (set) Token: 0x0600CFF8 RID: 53240 RVA: 0x004B405E File Offset: 0x004B225E
+		// Token: 0x17001A53 RID: 6739
+		// (get) Token: 0x0600D067 RID: 53351 RVA: 0x004B738E File Offset: 0x004B558E
+		// (set) Token: 0x0600D068 RID: 53352 RVA: 0x004B7396 File Offset: 0x004B5596
 		public int SleepingEnemies
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x17001A3E RID: 6718
-		// (get) Token: 0x0600CFF9 RID: 53241 RVA: 0x004B4067 File Offset: 0x004B2267
+		// Token: 0x17001A54 RID: 6740
+		// (get) Token: 0x0600D069 RID: 53353 RVA: 0x004B739F File Offset: 0x004B559F
 		public int ActiveEnemies
 		{
 			get
@@ -49,17 +49,17 @@ namespace DynamicMusic.Legacy
 			}
 		}
 
-		// Token: 0x17001A3F RID: 6719
-		// (get) Token: 0x0600CFFA RID: 53242 RVA: 0x004B4093 File Offset: 0x004B2293
-		// (set) Token: 0x0600CFFB RID: 53243 RVA: 0x004B409B File Offset: 0x004B229B
+		// Token: 0x17001A55 RID: 6741
+		// (get) Token: 0x0600D06A RID: 53354 RVA: 0x004B73CB File Offset: 0x004B55CB
+		// (set) Token: 0x0600D06B RID: 53355 RVA: 0x004B73D3 File Offset: 0x004B55D3
 		public float NumericalThreatLevel
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x17001A40 RID: 6720
-		// (get) Token: 0x0600CFFC RID: 53244 RVA: 0x004B40A4 File Offset: 0x004B22A4
+		// Token: 0x17001A56 RID: 6742
+		// (get) Token: 0x0600D06C RID: 53356 RVA: 0x004B73DC File Offset: 0x004B55DC
 		public ThreatLevelLegacyType ThreatLevel
 		{
 			get
@@ -72,8 +72,8 @@ namespace DynamicMusic.Legacy
 			}
 		}
 
-		// Token: 0x17001A41 RID: 6721
-		// (get) Token: 0x0600CFFD RID: 53245 RVA: 0x004B40B6 File Offset: 0x004B22B6
+		// Token: 0x17001A57 RID: 6743
+		// (get) Token: 0x0600D06D RID: 53357 RVA: 0x004B73EE File Offset: 0x004B55EE
 		public bool IsMusicPlayingThisTick
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -83,8 +83,8 @@ namespace DynamicMusic.Legacy
 			}
 		}
 
-		// Token: 0x17001A42 RID: 6722
-		// (get) Token: 0x0600CFFE RID: 53246 RVA: 0x004B40C3 File Offset: 0x004B22C3
+		// Token: 0x17001A58 RID: 6744
+		// (get) Token: 0x0600D06E RID: 53358 RVA: 0x004B73FB File Offset: 0x004B55FB
 		public bool IsThreatLevelInExploration
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -94,8 +94,8 @@ namespace DynamicMusic.Legacy
 			}
 		}
 
-		// Token: 0x17001A43 RID: 6723
-		// (get) Token: 0x0600CFFF RID: 53247 RVA: 0x004B40D2 File Offset: 0x004B22D2
+		// Token: 0x17001A59 RID: 6745
+		// (get) Token: 0x0600D06F RID: 53359 RVA: 0x004B740A File Offset: 0x004B560A
 		public bool IsTargetInExploration
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -105,8 +105,8 @@ namespace DynamicMusic.Legacy
 			}
 		}
 
-		// Token: 0x17001A44 RID: 6724
-		// (get) Token: 0x0600D000 RID: 53248 RVA: 0x004B40E4 File Offset: 0x004B22E4
+		// Token: 0x17001A5A RID: 6746
+		// (get) Token: 0x0600D070 RID: 53360 RVA: 0x004B741C File Offset: 0x004B561C
 		public bool IsTargetAboveThreatLevel
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -116,7 +116,7 @@ namespace DynamicMusic.Legacy
 			}
 		}
 
-		// Token: 0x0600D001 RID: 53249 RVA: 0x004B40F4 File Offset: 0x004B22F4
+		// Token: 0x0600D071 RID: 53361 RVA: 0x004B742C File Offset: 0x004B562C
 		public static void Init(DynamicMusicManager _dmManager)
 		{
 			_dmManager.ThreatLevelTracker = new ThreatLevelTracker();
@@ -127,7 +127,7 @@ namespace DynamicMusic.Legacy
 			_dmManager.ThreatLevelTracker.enemies = new List<Entity>();
 		}
 
-		// Token: 0x0600D002 RID: 53250 RVA: 0x004B4163 File Offset: 0x004B2363
+		// Token: 0x0600D072 RID: 53362 RVA: 0x004B749B File Offset: 0x004B569B
 		public void Tick()
 		{
 			if (GameTimer.Instance.ticks % 20UL == 0UL)
@@ -137,7 +137,7 @@ namespace DynamicMusic.Legacy
 			this.TickMoveThreatLevel();
 		}
 
-		// Token: 0x0600D003 RID: 53251 RVA: 0x004B4184 File Offset: 0x004B2384
+		// Token: 0x0600D073 RID: 53363 RVA: 0x004B74BC File Offset: 0x004B56BC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void TickMoveThreatLevel()
 		{
@@ -159,7 +159,7 @@ namespace DynamicMusic.Legacy
 			this.NumericalThreatLevel = Utils.FastClamp(this.NumericalThreatLevel + 0.0015f, 0f, this.threatLevelTarget);
 		}
 
-		// Token: 0x0600D004 RID: 53252 RVA: 0x004B4218 File Offset: 0x004B2418
+		// Token: 0x0600D074 RID: 53364 RVA: 0x004B7550 File Offset: 0x004B5750
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void TickTrackThreatLevel()
 		{
@@ -199,7 +199,7 @@ namespace DynamicMusic.Legacy
 			this.enemies.Clear();
 		}
 
-		// Token: 0x0600D005 RID: 53253 RVA: 0x004B4378 File Offset: 0x004B2578
+		// Token: 0x0600D075 RID: 53365 RVA: 0x004B76B0 File Offset: 0x004B58B0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool EnemyIsTargetingPlayer(EntityEnemy _enemy)
 		{
@@ -207,52 +207,52 @@ namespace DynamicMusic.Legacy
 			return attackTarget != null && attackTarget.Equals(this.epLocal);
 		}
 
-		// Token: 0x0600D006 RID: 53254 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600D076 RID: 53366 RVA: 0x000027FC File Offset: 0x000009FC
 		public void Event(MinEventTypes _eventType, MinEventParams _eventParms)
 		{
 		}
 
-		// Token: 0x04009D67 RID: 40295
+		// Token: 0x04009DD2 RID: 40402
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DynamicMusicManager dynamicMusicManager;
 
-		// Token: 0x04009D68 RID: 40296
+		// Token: 0x04009DD3 RID: 40403
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const float cSleeperIncrement = 0.03125f;
 
-		// Token: 0x04009D69 RID: 40297
+		// Token: 0x04009DD4 RID: 40404
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const float cTargetIncrement = 0.25f;
 
-		// Token: 0x04009D6A RID: 40298
+		// Token: 0x04009DD5 RID: 40405
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const float cAlertIncrement = 0.125f;
 
-		// Token: 0x04009D6B RID: 40299
+		// Token: 0x04009DD6 RID: 40406
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const float cInactiveIncrement = 0.0625f;
 
-		// Token: 0x04009D6C RID: 40300
+		// Token: 0x04009DD7 RID: 40407
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const float cBaseIncrement = 0.0015f;
 
-		// Token: 0x04009D71 RID: 40305
+		// Token: 0x04009DDC RID: 40412
 		[PublicizedFrom(EAccessModifier.Private)]
 		public EntityPlayerLocal epLocal;
 
-		// Token: 0x04009D72 RID: 40306
+		// Token: 0x04009DDD RID: 40413
 		[PublicizedFrom(EAccessModifier.Private)]
 		public EntityPlayerLocal somePlayer;
 
-		// Token: 0x04009D73 RID: 40307
+		// Token: 0x04009DDE RID: 40414
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<Entity> enemies;
 
-		// Token: 0x04009D74 RID: 40308
+		// Token: 0x04009DDF RID: 40415
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float threatLevelTarget;
 
-		// Token: 0x04009D75 RID: 40309
+		// Token: 0x04009DE0 RID: 40416
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static Vector3 boundingBoxRange = new Vector3(50f, 50f, 50f);
 	}

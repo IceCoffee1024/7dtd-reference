@@ -5,24 +5,24 @@ using RaycastPathing;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020008F4 RID: 2292
+// Token: 0x020008F5 RID: 2293
 [Preserve]
 public class FloodFillEntityPathGenerator : RaycastEntityPathGenerator
 {
-	// Token: 0x060041C4 RID: 16836 RVA: 0x0019DAD2 File Offset: 0x0019BCD2
+	// Token: 0x060041E3 RID: 16867 RVA: 0x0019E3CE File Offset: 0x0019C5CE
 	public FloodFillEntityPathGenerator(World _world, EntityAlive _entity)
 		: base(_world, _entity)
 	{
 	}
 
-	// Token: 0x060041C5 RID: 16837 RVA: 0x0019DADC File Offset: 0x0019BCDC
+	// Token: 0x060041E4 RID: 16868 RVA: 0x0019E3D8 File Offset: 0x0019C5D8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void InitPath(Vector3 start, Vector3 end)
 	{
 		this.Path = new FloodFillPath(start, end);
 	}
 
-	// Token: 0x060041C6 RID: 16838 RVA: 0x0019DAEB File Offset: 0x0019BCEB
+	// Token: 0x060041E5 RID: 16869 RVA: 0x0019E3E7 File Offset: 0x0019C5E7
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override IEnumerator BuildPathProc()
 	{
@@ -63,7 +63,7 @@ public class FloodFillEntityPathGenerator : RaycastEntityPathGenerator
 		yield break;
 	}
 
-	// Token: 0x060041C7 RID: 16839 RVA: 0x0019DAFC File Offset: 0x0019BCFC
+	// Token: 0x060041E6 RID: 16870 RVA: 0x0019E3F8 File Offset: 0x0019C5F8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsValidNeighbor(World world, FloodFillPath path, FloodFillNode current, FloodFillNode adjacent)
 	{
@@ -83,7 +83,7 @@ public class FloodFillEntityPathGenerator : RaycastEntityPathGenerator
 		return false;
 	}
 
-	// Token: 0x060041C8 RID: 16840 RVA: 0x0019DB78 File Offset: 0x0019BD78
+	// Token: 0x060041E7 RID: 16871 RVA: 0x0019E474 File Offset: 0x0019C674
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<FloodFillNode> AddNeighborNodes(World world, FloodFillPath path, FloodFillNode current)
 	{
@@ -99,7 +99,7 @@ public class FloodFillEntityPathGenerator : RaycastEntityPathGenerator
 		return list;
 	}
 
-	// Token: 0x060041C9 RID: 16841 RVA: 0x0019DBE4 File Offset: 0x0019BDE4
+	// Token: 0x060041E8 RID: 16872 RVA: 0x0019E4E0 File Offset: 0x0019C6E0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public FloodFillNode IsNeighborEnd(List<FloodFillNode> currentNeighbors)
 	{
@@ -114,7 +114,7 @@ public class FloodFillEntityPathGenerator : RaycastEntityPathGenerator
 		return null;
 	}
 
-	// Token: 0x060041CA RID: 16842 RVA: 0x0019DC28 File Offset: 0x0019BE28
+	// Token: 0x060041E9 RID: 16873 RVA: 0x0019E524 File Offset: 0x0019C724
 	[PublicizedFrom(EAccessModifier.Private)]
 	public FloodFillNode ProcNeighborNodes(List<FloodFillNode> currentNeighbors, FloodFillNode current)
 	{
@@ -171,7 +171,7 @@ public class FloodFillEntityPathGenerator : RaycastEntityPathGenerator
 		return floodFillNode7;
 	}
 
-	// Token: 0x040035A2 RID: 13730
+	// Token: 0x040035B4 RID: 13748
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float debugTick;
 }

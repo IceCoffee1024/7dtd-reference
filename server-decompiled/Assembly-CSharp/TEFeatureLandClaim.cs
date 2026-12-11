@@ -7,9 +7,9 @@ using UnityEngine.Scripting;
 [Preserve]
 public class TEFeatureLandClaim : TEFeatureAbs
 {
-	// Token: 0x170000E0 RID: 224
-	// (get) Token: 0x06000B36 RID: 2870 RVA: 0x00047DB0 File Offset: 0x00045FB0
-	// (set) Token: 0x06000B37 RID: 2871 RVA: 0x00047DB8 File Offset: 0x00045FB8
+	// Token: 0x170000DF RID: 223
+	// (get) Token: 0x06000B40 RID: 2880 RVA: 0x00047E18 File Offset: 0x00046018
+	// (set) Token: 0x06000B41 RID: 2881 RVA: 0x00047E20 File Offset: 0x00046020
 	public bool ShowBounds
 	{
 		get
@@ -23,7 +23,7 @@ public class TEFeatureLandClaim : TEFeatureAbs
 		}
 	}
 
-	// Token: 0x06000B38 RID: 2872 RVA: 0x00047DC8 File Offset: 0x00045FC8
+	// Token: 0x06000B42 RID: 2882 RVA: 0x00047E30 File Offset: 0x00046030
 	public override void Init(TileEntityComposite _parent, TileEntityFeatureData _featureData)
 	{
 		base.Init(_parent, _featureData);
@@ -33,7 +33,7 @@ public class TEFeatureLandClaim : TEFeatureAbs
 		this.inactivePrompt = Localization.Get("inactiveBlockPrompt", false, null);
 	}
 
-	// Token: 0x06000B39 RID: 2873 RVA: 0x00047E24 File Offset: 0x00046024
+	// Token: 0x06000B43 RID: 2883 RVA: 0x00047E8C File Offset: 0x0004608C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void CopyFromInternal(TileEntityComposite _other)
 	{
@@ -44,7 +44,7 @@ public class TEFeatureLandClaim : TEFeatureAbs
 		}
 	}
 
-	// Token: 0x06000B3A RID: 2874 RVA: 0x00047E48 File Offset: 0x00046048
+	// Token: 0x06000B44 RID: 2884 RVA: 0x00047EB0 File Offset: 0x000460B0
 	public override string GetActivationText(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityAlive _entityFocusing, string _activateHotkeyMarkup, string _focusedTileEntityName)
 	{
 		base.GetActivationText(_world, _blockPos, _blockValue, _entityFocusing, _activateHotkeyMarkup, _focusedTileEntityName);
@@ -64,7 +64,7 @@ public class TEFeatureLandClaim : TEFeatureAbs
 		return string.Format(this.inactivePrompt, _blockValue.Block.GetLocalizedBlockName());
 	}
 
-	// Token: 0x06000B3B RID: 2875 RVA: 0x00047F38 File Offset: 0x00046138
+	// Token: 0x06000B45 RID: 2885 RVA: 0x00047FA0 File Offset: 0x000461A0
 	public override void InitBlockActivationCommands(Action<BlockActivationCommand, TileEntityComposite.EBlockCommandOrder, TileEntityFeatureData> _addCallback)
 	{
 		base.InitBlockActivationCommands(_addCallback);
@@ -73,7 +73,7 @@ public class TEFeatureLandClaim : TEFeatureAbs
 		_addCallback(new BlockActivationCommand("remove", "x", false, false, null), TileEntityComposite.EBlockCommandOrder.Normal, base.FeatureData);
 	}
 
-	// Token: 0x06000B3C RID: 2876 RVA: 0x00047FAC File Offset: 0x000461AC
+	// Token: 0x06000B46 RID: 2886 RVA: 0x00048014 File Offset: 0x00046214
 	public override bool AllowBlockActivationCommand(ITileEntityFeature _module, ReadOnlySpan<char> _commandName, WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityAlive _entityFocusing)
 	{
 		if (!base.AllowBlockActivationCommand(_module, _commandName, _world, _blockPos, _blockValue, _entityFocusing))
@@ -101,7 +101,7 @@ public class TEFeatureLandClaim : TEFeatureAbs
 		return flag;
 	}
 
-	// Token: 0x06000B3D RID: 2877 RVA: 0x00048068 File Offset: 0x00046268
+	// Token: 0x06000B47 RID: 2887 RVA: 0x000480D0 File Offset: 0x000462D0
 	public override bool OnBlockActivated(ReadOnlySpan<char> _commandName, WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityPlayerLocal _player)
 	{
 		base.OnBlockActivated(_commandName, _world, _blockPos, _blockValue, _player);
@@ -125,7 +125,7 @@ public class TEFeatureLandClaim : TEFeatureAbs
 		return false;
 	}
 
-	// Token: 0x06000B3E RID: 2878 RVA: 0x0004811C File Offset: 0x0004631C
+	// Token: 0x06000B48 RID: 2888 RVA: 0x00048184 File Offset: 0x00046384
 	public override void OnAdded(Vector3i _blockPos, BlockValue _blockValue)
 	{
 		base.OnAdded(_blockPos, _blockValue);
@@ -141,7 +141,7 @@ public class TEFeatureLandClaim : TEFeatureAbs
 		}
 	}
 
-	// Token: 0x06000B3F RID: 2879 RVA: 0x00048190 File Offset: 0x00046390
+	// Token: 0x06000B49 RID: 2889 RVA: 0x000481F8 File Offset: 0x000463F8
 	public override void Read(PooledBinaryReader _br, StreamModeRead _eStreamMode)
 	{
 		base.Read(_br, _eStreamMode);
@@ -159,7 +159,7 @@ public class TEFeatureLandClaim : TEFeatureAbs
 		this.showBounds = _br.ReadBoolean();
 	}
 
-	// Token: 0x06000B40 RID: 2880 RVA: 0x000481CB File Offset: 0x000463CB
+	// Token: 0x06000B4A RID: 2890 RVA: 0x00048233 File Offset: 0x00046433
 	public override void Write(PooledBinaryWriter _bw, StreamModeWrite _eStreamMode)
 	{
 		base.Write(_bw, _eStreamMode);
@@ -170,7 +170,7 @@ public class TEFeatureLandClaim : TEFeatureAbs
 		_bw.Write(this.showBounds);
 	}
 
-	// Token: 0x06000B41 RID: 2881 RVA: 0x000481EC File Offset: 0x000463EC
+	// Token: 0x06000B4B RID: 2891 RVA: 0x00048254 File Offset: 0x00046454
 	public override void UpdateTick(World world)
 	{
 		base.UpdateTick(world);
@@ -180,7 +180,7 @@ public class TEFeatureLandClaim : TEFeatureAbs
 		}
 	}
 
-	// Token: 0x06000B42 RID: 2882 RVA: 0x0004824C File Offset: 0x0004644C
+	// Token: 0x06000B4C RID: 2892 RVA: 0x000482B4 File Offset: 0x000464B4
 	public override void OnLoad()
 	{
 		base.OnLoad();
@@ -211,21 +211,21 @@ public class TEFeatureLandClaim : TEFeatureAbs
 		}
 	}
 
-	// Token: 0x06000B43 RID: 2883 RVA: 0x00048324 File Offset: 0x00046524
+	// Token: 0x06000B4D RID: 2893 RVA: 0x0004838C File Offset: 0x0004658C
 	public override void OnUnload(World _world)
 	{
 		base.OnUnload(_world);
 		LandClaimBoundsHelper.RemoveBoundsHelper(base.ToWorldPos());
 	}
 
-	// Token: 0x06000B44 RID: 2884 RVA: 0x0004833D File Offset: 0x0004653D
+	// Token: 0x06000B4E RID: 2894 RVA: 0x000483A5 File Offset: 0x000465A5
 	public override void OnRemove(World _world)
 	{
 		base.OnRemove(_world);
 		LandClaimBoundsHelper.RemoveBoundsHelper(base.ToWorldPos());
 	}
 
-	// Token: 0x06000B45 RID: 2885 RVA: 0x00048358 File Offset: 0x00046558
+	// Token: 0x06000B4F RID: 2895 RVA: 0x000483C0 File Offset: 0x000465C0
 	public override void OnDestroy()
 	{
 		base.OnDestroy();
@@ -236,7 +236,7 @@ public class TEFeatureLandClaim : TEFeatureAbs
 		}
 	}
 
-	// Token: 0x06000B46 RID: 2886 RVA: 0x000483C0 File Offset: 0x000465C0
+	// Token: 0x06000B50 RID: 2896 RVA: 0x00048428 File Offset: 0x00046628
 	public override void ReplacedBy(BlockValue _bvOld, BlockValue _bvNew, TileEntity _teNew)
 	{
 		base.ReplacedBy(_bvOld, _bvNew, _teNew);
@@ -253,13 +253,13 @@ public class TEFeatureLandClaim : TEFeatureAbs
 		}
 	}
 
-	// Token: 0x06000B47 RID: 2887 RVA: 0x00048422 File Offset: 0x00046622
+	// Token: 0x06000B51 RID: 2897 RVA: 0x0004848A File Offset: 0x0004668A
 	public bool IsPrimary()
 	{
 		return GameManager.Instance.persistentPlayers.GetLandProtectionBlockOwner(base.ToWorldPos()) != null;
 	}
 
-	// Token: 0x06000B48 RID: 2888 RVA: 0x0004843C File Offset: 0x0004663C
+	// Token: 0x06000B52 RID: 2898 RVA: 0x000484A4 File Offset: 0x000466A4
 	public static void HandleDeactivateLandClaim(Vector3i _blockPos)
 	{
 		World world = GameManager.Instance.World;
@@ -278,30 +278,30 @@ public class TEFeatureLandClaim : TEFeatureAbs
 		}
 	}
 
-	// Token: 0x04000A7E RID: 2686
+	// Token: 0x04000A81 RID: 2689
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int Version = 18;
 
-	// Token: 0x04000A7F RID: 2687
+	// Token: 0x04000A82 RID: 2690
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TEFeatureLockable lockFeature;
 
-	// Token: 0x04000A80 RID: 2688
+	// Token: 0x04000A83 RID: 2691
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TEFeatureLockPickable lockpickFeature;
 
-	// Token: 0x04000A81 RID: 2689
+	// Token: 0x04000A84 RID: 2692
 	public Transform BoundsHelper;
 
-	// Token: 0x04000A82 RID: 2690
+	// Token: 0x04000A85 RID: 2693
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool showBounds;
 
-	// Token: 0x04000A83 RID: 2691
+	// Token: 0x04000A86 RID: 2694
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string activePrompt;
 
-	// Token: 0x04000A84 RID: 2692
+	// Token: 0x04000A87 RID: 2695
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string inactivePrompt;
 }

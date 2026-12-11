@@ -5,11 +5,11 @@ using Unity.XGamingRuntime.Interop;
 
 namespace Platform.XBL
 {
-	// Token: 0x02001C83 RID: 7299
+	// Token: 0x02001C97 RID: 7319
 	public class XblSandboxHelper
 	{
-		// Token: 0x17001B7D RID: 7037
-		// (get) Token: 0x0600D866 RID: 55398 RVA: 0x004D7EF4 File Offset: 0x004D60F4
+		// Token: 0x17001B95 RID: 7061
+		// (get) Token: 0x0600D8E2 RID: 55522 RVA: 0x004DB6E8 File Offset: 0x004D98E8
 		public string SandboxId
 		{
 			get
@@ -24,14 +24,14 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D867 RID: 55399 RVA: 0x004D7F18 File Offset: 0x004D6118
+		// Token: 0x0600D8E3 RID: 55523 RVA: 0x004DB70C File Offset: 0x004D990C
 		public void RefreshSandboxId()
 		{
 			this.sandboxId = null;
 			ThreadManager.AddSingleTask(new ThreadManager.TaskFunctionDelegate(this.<RefreshSandboxId>g__GetSandboxTask|3_0), null, null, true);
 		}
 
-		// Token: 0x0600D868 RID: 55400 RVA: 0x004D7F36 File Offset: 0x004D6136
+		// Token: 0x0600D8E4 RID: 55524 RVA: 0x004DB72A File Offset: 0x004D992A
 		public static EMatchmakingGroup SandboxIdToMatchmakingGroup(string sandboxId)
 		{
 			if (sandboxId == "CERT" || sandboxId == "CERT.DEBUG")
@@ -45,7 +45,7 @@ namespace Platform.XBL
 			return EMatchmakingGroup.Retail;
 		}
 
-		// Token: 0x0600D869 RID: 55401 RVA: 0x004D7F66 File Offset: 0x004D6166
+		// Token: 0x0600D8E5 RID: 55525 RVA: 0x004DB75A File Offset: 0x004D995A
 		public static DLCEnvironmentFlags SandboxIdToDLCEnvironment(string sandboxId)
 		{
 			if (sandboxId == "CERT" || sandboxId == "CERT.DEBUG")
@@ -59,7 +59,7 @@ namespace Platform.XBL
 			return DLCEnvironmentFlags.Retail;
 		}
 
-		// Token: 0x0600D86B RID: 55403 RVA: 0x004D7F98 File Offset: 0x004D6198
+		// Token: 0x0600D8E7 RID: 55527 RVA: 0x004DB78C File Offset: 0x004D998C
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void <RefreshSandboxId>g__GetSandboxTask|3_0(ThreadManager.TaskInfo taskInfo)
@@ -74,7 +74,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0400A4A5 RID: 42149
+		// Token: 0x0400A518 RID: 42264
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string sandboxId;
 	}

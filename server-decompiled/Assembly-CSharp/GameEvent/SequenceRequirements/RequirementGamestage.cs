@@ -3,17 +3,17 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceRequirements
 {
-	// Token: 0x02001984 RID: 6532
+	// Token: 0x02001996 RID: 6550
 	[Preserve]
 	public class RequirementGamestage : BaseOperationRequirement
 	{
-		// Token: 0x0600C93A RID: 51514 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600C9AA RID: 51626 RVA: 0x000027FC File Offset: 0x000009FC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void OnInit()
 		{
 		}
 
-		// Token: 0x0600C93B RID: 51515 RVA: 0x00498A20 File Offset: 0x00496C20
+		// Token: 0x0600C9AB RID: 51627 RVA: 0x0049BCFC File Offset: 0x00499EFC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override object LeftSide(Entity target)
 		{
@@ -21,21 +21,21 @@ namespace GameEvent.SequenceRequirements
 			return (entityPlayer != null) ? entityPlayer.gameStage : 0;
 		}
 
-		// Token: 0x0600C93C RID: 51516 RVA: 0x00498A45 File Offset: 0x00496C45
+		// Token: 0x0600C9AC RID: 51628 RVA: 0x0049BD21 File Offset: 0x00499F21
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override object RightSide(Entity target)
 		{
 			return GameEventManager.GetIntValue(target as EntityAlive, this.gamestageText, 0);
 		}
 
-		// Token: 0x0600C93D RID: 51517 RVA: 0x00498A5E File Offset: 0x00496C5E
+		// Token: 0x0600C9AD RID: 51629 RVA: 0x0049BD3A File Offset: 0x00499F3A
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
 			properties.ParseString(RequirementGamestage.PropGamestage, ref this.gamestageText);
 		}
 
-		// Token: 0x0600C93E RID: 51518 RVA: 0x00498A78 File Offset: 0x00496C78
+		// Token: 0x0600C9AE RID: 51630 RVA: 0x0049BD54 File Offset: 0x00499F54
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseRequirement CloneChildSettings()
 		{
@@ -47,11 +47,11 @@ namespace GameEvent.SequenceRequirements
 			};
 		}
 
-		// Token: 0x04009782 RID: 38786
+		// Token: 0x040097ED RID: 38893
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string gamestageText;
 
-		// Token: 0x04009783 RID: 38787
+		// Token: 0x040097EE RID: 38894
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropGamestage = "game_stage";
 	}

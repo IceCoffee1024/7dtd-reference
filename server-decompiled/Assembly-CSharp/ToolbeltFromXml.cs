@@ -2,10 +2,10 @@
 using System.Collections;
 using System.Xml.Linq;
 
-// Token: 0x02000D51 RID: 3409
+// Token: 0x02000D52 RID: 3410
 public static class ToolbeltFromXml
 {
-	// Token: 0x06006712 RID: 26386 RVA: 0x0028DC40 File Offset: 0x0028BE40
+	// Token: 0x06006733 RID: 26419 RVA: 0x0028EFD0 File Offset: 0x0028D1D0
 	public static IEnumerator Load(XmlFile _xmlFile)
 	{
 		XElement root = _xmlFile.XmlDoc.Root;
@@ -17,7 +17,7 @@ public static class ToolbeltFromXml
 		yield break;
 	}
 
-	// Token: 0x06006713 RID: 26387 RVA: 0x0028DC50 File Offset: 0x0028BE50
+	// Token: 0x06006734 RID: 26420 RVA: 0x0028EFE0 File Offset: 0x0028D1E0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseConfig(XElement root, string configId, ToolbeltConfig config)
 	{
@@ -56,27 +56,27 @@ public static class ToolbeltFromXml
 		}
 	}
 
-	// Token: 0x04004FDD RID: 20445
+	// Token: 0x04004FF0 RID: 20464
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int MinSlotsPerBar = 1;
 
-	// Token: 0x04004FDE RID: 20446
+	// Token: 0x04004FF1 RID: 20465
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int MaxSlotsPerBar = 10;
 
-	// Token: 0x04004FDF RID: 20447
+	// Token: 0x04004FF2 RID: 20466
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int MinBarPerPage = 1;
 
-	// Token: 0x04004FE0 RID: 20448
+	// Token: 0x04004FF3 RID: 20467
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int MaxBarPerPage = 2;
 
-	// Token: 0x04004FE1 RID: 20449
+	// Token: 0x04004FF4 RID: 20468
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int MinPages = 1;
 
-	// Token: 0x04004FE2 RID: 20450
+	// Token: 0x04004FF5 RID: 20469
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int MaxPages = 10;
 }

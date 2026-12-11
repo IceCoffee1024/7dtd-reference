@@ -3,16 +3,16 @@ using System.IO;
 
 namespace Platform.Shared
 {
-	// Token: 0x02001D11 RID: 7441
+	// Token: 0x02001D25 RID: 7461
 	public class SaveGameProvider : SaveGameIOProviderFixedRoot, IPlatformSaveGameProvider, IPlatformSaveGameIOProvider
 	{
-		// Token: 0x0600DC5B RID: 56411 RVA: 0x004EA388 File Offset: 0x004E8588
+		// Token: 0x0600DCE1 RID: 56545 RVA: 0x004EDEA8 File Offset: 0x004EC0A8
 		public SaveGameProvider()
 			: base(null)
 		{
 		}
 
-		// Token: 0x0600DC5C RID: 56412 RVA: 0x004EA391 File Offset: 0x004E8591
+		// Token: 0x0600DCE2 RID: 56546 RVA: 0x004EDEB1 File Offset: 0x004EC0B1
 		public SaveGameProvider(string rootPath, long maxStorageSizeBytes = 0L)
 			: base(rootPath)
 		{
@@ -20,8 +20,8 @@ namespace Platform.Shared
 			this.UpdateSizes();
 		}
 
-		// Token: 0x17001BFD RID: 7165
-		// (get) Token: 0x0600DC5D RID: 56413 RVA: 0x00020119 File Offset: 0x0001E319
+		// Token: 0x17001C16 RID: 7190
+		// (get) Token: 0x0600DCE3 RID: 56547 RVA: 0x0001FF61 File Offset: 0x0001E161
 		public ESaveGameProviderStatus Status
 		{
 			get
@@ -30,8 +30,8 @@ namespace Platform.Shared
 			}
 		}
 
-		// Token: 0x17001BFE RID: 7166
-		// (get) Token: 0x0600DC5E RID: 56414 RVA: 0x000200DA File Offset: 0x0001E2DA
+		// Token: 0x17001C17 RID: 7191
+		// (get) Token: 0x0600DCE4 RID: 56548 RVA: 0x0001FF22 File Offset: 0x0001E122
 		public IPlatformSaveGameIOProvider Cache
 		{
 			get
@@ -41,8 +41,8 @@ namespace Platform.Shared
 		}
 
 		// Token: 0x14000138 RID: 312
-		// (add) Token: 0x0600DC5F RID: 56415 RVA: 0x004EA3A7 File Offset: 0x004E85A7
-		// (remove) Token: 0x0600DC60 RID: 56416 RVA: 0x000027FC File Offset: 0x000009FC
+		// (add) Token: 0x0600DCE5 RID: 56549 RVA: 0x004EDEC7 File Offset: 0x004EC0C7
+		// (remove) Token: 0x0600DCE6 RID: 56550 RVA: 0x000027FC File Offset: 0x000009FC
 		public event Action Initialized
 		{
 			add
@@ -54,46 +54,46 @@ namespace Platform.Shared
 			}
 		}
 
-		// Token: 0x0600DC61 RID: 56417 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600DCE7 RID: 56551 RVA: 0x000027FC File Offset: 0x000009FC
 		public void Init(IPlatform _owner)
 		{
 		}
 
-		// Token: 0x0600DC62 RID: 56418 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600DCE8 RID: 56552 RVA: 0x000027FC File Offset: 0x000009FC
 		public void Destroy()
 		{
 		}
 
-		// Token: 0x0600DC63 RID: 56419 RVA: 0x00020119 File Offset: 0x0001E319
+		// Token: 0x0600DCE9 RID: 56553 RVA: 0x0001FF61 File Offset: 0x0001E161
 		public bool ShouldBackup()
 		{
 			return true;
 		}
 
-		// Token: 0x0600DC64 RID: 56420 RVA: 0x00020119 File Offset: 0x0001E319
+		// Token: 0x0600DCEA RID: 56554 RVA: 0x0001FF61 File Offset: 0x0001E161
 		public bool ShouldCommit()
 		{
 			return true;
 		}
 
-		// Token: 0x0600DC65 RID: 56421 RVA: 0x004D4AE9 File Offset: 0x004D2CE9
+		// Token: 0x0600DCEB RID: 56555 RVA: 0x004D8189 File Offset: 0x004D6389
 		public double GetCommitProgress()
 		{
 			return 1.0;
 		}
 
-		// Token: 0x0600DC66 RID: 56422 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600DCEC RID: 56556 RVA: 0x000027FC File Offset: 0x000009FC
 		public void Flush(bool waitForFlush)
 		{
 		}
 
-		// Token: 0x0600DC67 RID: 56423 RVA: 0x004EA3AF File Offset: 0x004E85AF
+		// Token: 0x0600DCED RID: 56557 RVA: 0x004EDECF File Offset: 0x004EC0CF
 		public bool ShouldLimitSize()
 		{
 			return !string.IsNullOrEmpty(this.m_rootPath) && this.m_maxStorageSizeBytes > 0L;
 		}
 
-		// Token: 0x0600DC68 RID: 56424 RVA: 0x004EA3CC File Offset: 0x004E85CC
+		// Token: 0x0600DCEE RID: 56558 RVA: 0x004EDEEC File Offset: 0x004EC0EC
 		public void UpdateSizes()
 		{
 			if (this.ShouldLimitSize())
@@ -108,17 +108,17 @@ namespace Platform.Shared
 			}
 		}
 
-		// Token: 0x0600DC69 RID: 56425 RVA: 0x004EA450 File Offset: 0x004E8650
+		// Token: 0x0600DCEF RID: 56559 RVA: 0x004EDF70 File Offset: 0x004EC170
 		public SaveDataSizes GetSizes()
 		{
 			return this.m_currentSize;
 		}
 
-		// Token: 0x0400A6DE RID: 42718
+		// Token: 0x0400A75A RID: 42842
 		[PublicizedFrom(EAccessModifier.Private)]
 		public long m_maxStorageSizeBytes;
 
-		// Token: 0x0400A6DF RID: 42719
+		// Token: 0x0400A75B RID: 42843
 		[PublicizedFrom(EAccessModifier.Private)]
 		public SaveDataSizes m_currentSize;
 	}

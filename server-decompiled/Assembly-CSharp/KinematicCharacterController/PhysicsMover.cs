@@ -3,55 +3,55 @@ using UnityEngine;
 
 namespace KinematicCharacterController
 {
-	// Token: 0x02001DBE RID: 7614
+	// Token: 0x02001DE4 RID: 7652
 	[RequireComponent(typeof(Rigidbody))]
 	public class PhysicsMover : MonoBehaviour
 	{
-		// Token: 0x17001CA7 RID: 7335
-		// (get) Token: 0x0600E0B5 RID: 57525 RVA: 0x005014B4 File Offset: 0x004FF6B4
-		// (set) Token: 0x0600E0B6 RID: 57526 RVA: 0x005014BC File Offset: 0x004FF6BC
+		// Token: 0x17001CCA RID: 7370
+		// (get) Token: 0x0600E196 RID: 57750 RVA: 0x005060AC File Offset: 0x005042AC
+		// (set) Token: 0x0600E197 RID: 57751 RVA: 0x005060B4 File Offset: 0x005042B4
 		public int IndexInCharacterSystem { get; set; }
 
-		// Token: 0x17001CA8 RID: 7336
-		// (get) Token: 0x0600E0B7 RID: 57527 RVA: 0x005014C5 File Offset: 0x004FF6C5
-		// (set) Token: 0x0600E0B8 RID: 57528 RVA: 0x005014CD File Offset: 0x004FF6CD
+		// Token: 0x17001CCB RID: 7371
+		// (get) Token: 0x0600E198 RID: 57752 RVA: 0x005060BD File Offset: 0x005042BD
+		// (set) Token: 0x0600E199 RID: 57753 RVA: 0x005060C5 File Offset: 0x005042C5
 		public Vector3 InitialTickPosition { get; set; }
 
-		// Token: 0x17001CA9 RID: 7337
-		// (get) Token: 0x0600E0B9 RID: 57529 RVA: 0x005014D6 File Offset: 0x004FF6D6
-		// (set) Token: 0x0600E0BA RID: 57530 RVA: 0x005014DE File Offset: 0x004FF6DE
+		// Token: 0x17001CCC RID: 7372
+		// (get) Token: 0x0600E19A RID: 57754 RVA: 0x005060CE File Offset: 0x005042CE
+		// (set) Token: 0x0600E19B RID: 57755 RVA: 0x005060D6 File Offset: 0x005042D6
 		public Quaternion InitialTickRotation { get; set; }
 
-		// Token: 0x17001CAA RID: 7338
-		// (get) Token: 0x0600E0BB RID: 57531 RVA: 0x005014E7 File Offset: 0x004FF6E7
-		// (set) Token: 0x0600E0BC RID: 57532 RVA: 0x005014EF File Offset: 0x004FF6EF
+		// Token: 0x17001CCD RID: 7373
+		// (get) Token: 0x0600E19C RID: 57756 RVA: 0x005060DF File Offset: 0x005042DF
+		// (set) Token: 0x0600E19D RID: 57757 RVA: 0x005060E7 File Offset: 0x005042E7
 		public Transform Transform
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x17001CAB RID: 7339
-		// (get) Token: 0x0600E0BD RID: 57533 RVA: 0x005014F8 File Offset: 0x004FF6F8
-		// (set) Token: 0x0600E0BE RID: 57534 RVA: 0x00501500 File Offset: 0x004FF700
+		// Token: 0x17001CCE RID: 7374
+		// (get) Token: 0x0600E19E RID: 57758 RVA: 0x005060F0 File Offset: 0x005042F0
+		// (set) Token: 0x0600E19F RID: 57759 RVA: 0x005060F8 File Offset: 0x005042F8
 		public Vector3 InitialSimulationPosition
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x17001CAC RID: 7340
-		// (get) Token: 0x0600E0BF RID: 57535 RVA: 0x00501509 File Offset: 0x004FF709
-		// (set) Token: 0x0600E0C0 RID: 57536 RVA: 0x00501511 File Offset: 0x004FF711
+		// Token: 0x17001CCF RID: 7375
+		// (get) Token: 0x0600E1A0 RID: 57760 RVA: 0x00506101 File Offset: 0x00504301
+		// (set) Token: 0x0600E1A1 RID: 57761 RVA: 0x00506109 File Offset: 0x00504309
 		public Quaternion InitialSimulationRotation
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x17001CAD RID: 7341
-		// (get) Token: 0x0600E0C1 RID: 57537 RVA: 0x0050151A File Offset: 0x004FF71A
-		// (set) Token: 0x0600E0C2 RID: 57538 RVA: 0x00501522 File Offset: 0x004FF722
+		// Token: 0x17001CD0 RID: 7376
+		// (get) Token: 0x0600E1A2 RID: 57762 RVA: 0x00506112 File Offset: 0x00504312
+		// (set) Token: 0x0600E1A3 RID: 57763 RVA: 0x0050611A File Offset: 0x0050431A
 		public Vector3 TransientPosition
 		{
 			get
@@ -65,9 +65,9 @@ namespace KinematicCharacterController
 			}
 		}
 
-		// Token: 0x17001CAE RID: 7342
-		// (get) Token: 0x0600E0C3 RID: 57539 RVA: 0x0050152B File Offset: 0x004FF72B
-		// (set) Token: 0x0600E0C4 RID: 57540 RVA: 0x00501533 File Offset: 0x004FF733
+		// Token: 0x17001CD1 RID: 7377
+		// (get) Token: 0x0600E1A4 RID: 57764 RVA: 0x00506123 File Offset: 0x00504323
+		// (set) Token: 0x0600E1A5 RID: 57765 RVA: 0x0050612B File Offset: 0x0050432B
 		public Quaternion TransientRotation
 		{
 			get
@@ -81,21 +81,21 @@ namespace KinematicCharacterController
 			}
 		}
 
-		// Token: 0x0600E0C5 RID: 57541 RVA: 0x0050153C File Offset: 0x004FF73C
+		// Token: 0x0600E1A6 RID: 57766 RVA: 0x00506134 File Offset: 0x00504334
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Reset()
 		{
 			this.ValidateData();
 		}
 
-		// Token: 0x0600E0C6 RID: 57542 RVA: 0x0050153C File Offset: 0x004FF73C
+		// Token: 0x0600E1A7 RID: 57767 RVA: 0x00506134 File Offset: 0x00504334
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnValidate()
 		{
 			this.ValidateData();
 		}
 
-		// Token: 0x0600E0C7 RID: 57543 RVA: 0x00501544 File Offset: 0x004FF744
+		// Token: 0x0600E1A8 RID: 57768 RVA: 0x0050613C File Offset: 0x0050433C
 		public void ValidateData()
 		{
 			this.Rigidbody = base.gameObject.GetComponent<Rigidbody>();
@@ -111,7 +111,7 @@ namespace KinematicCharacterController
 			this.Rigidbody.interpolation = RigidbodyInterpolation.None;
 		}
 
-		// Token: 0x0600E0C8 RID: 57544 RVA: 0x005015EE File Offset: 0x004FF7EE
+		// Token: 0x0600E1A9 RID: 57769 RVA: 0x005061E6 File Offset: 0x005043E6
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnEnable()
 		{
@@ -119,14 +119,14 @@ namespace KinematicCharacterController
 			KinematicCharacterSystem.RegisterPhysicsMover(this);
 		}
 
-		// Token: 0x0600E0C9 RID: 57545 RVA: 0x005015FB File Offset: 0x004FF7FB
+		// Token: 0x0600E1AA RID: 57770 RVA: 0x005061F3 File Offset: 0x005043F3
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnDisable()
 		{
 			KinematicCharacterSystem.UnregisterPhysicsMover(this);
 		}
 
-		// Token: 0x0600E0CA RID: 57546 RVA: 0x00501604 File Offset: 0x004FF804
+		// Token: 0x0600E1AB RID: 57771 RVA: 0x005061FC File Offset: 0x005043FC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Awake()
 		{
@@ -138,7 +138,7 @@ namespace KinematicCharacterController
 			this.InitialSimulationRotation = this.Rigidbody.rotation;
 		}
 
-		// Token: 0x0600E0CB RID: 57547 RVA: 0x00501667 File Offset: 0x004FF867
+		// Token: 0x0600E1AC RID: 57772 RVA: 0x0050625F File Offset: 0x0050445F
 		public void SetPosition(Vector3 position)
 		{
 			this.Transform.position = position;
@@ -147,7 +147,7 @@ namespace KinematicCharacterController
 			this.TransientPosition = position;
 		}
 
-		// Token: 0x0600E0CC RID: 57548 RVA: 0x0050168F File Offset: 0x004FF88F
+		// Token: 0x0600E1AD RID: 57773 RVA: 0x00506287 File Offset: 0x00504487
 		public void SetRotation(Quaternion rotation)
 		{
 			this.Transform.rotation = rotation;
@@ -156,7 +156,7 @@ namespace KinematicCharacterController
 			this.TransientRotation = rotation;
 		}
 
-		// Token: 0x0600E0CD RID: 57549 RVA: 0x005016B8 File Offset: 0x004FF8B8
+		// Token: 0x0600E1AE RID: 57774 RVA: 0x005062B0 File Offset: 0x005044B0
 		public void SetPositionAndRotation(Vector3 position, Quaternion rotation)
 		{
 			this.Transform.SetPositionAndRotation(position, rotation);
@@ -168,7 +168,7 @@ namespace KinematicCharacterController
 			this.TransientRotation = rotation;
 		}
 
-		// Token: 0x0600E0CE RID: 57550 RVA: 0x00501708 File Offset: 0x004FF908
+		// Token: 0x0600E1AF RID: 57775 RVA: 0x00506300 File Offset: 0x00504500
 		public void VelocityUpdate(float deltaTime)
 		{
 			this.InitialSimulationPosition = this.TransientPosition;
@@ -182,20 +182,20 @@ namespace KinematicCharacterController
 			}
 		}
 
-		// Token: 0x0400AA4C RID: 43596
+		// Token: 0x0400AAEC RID: 43756
 		[ReadOnly]
 		public Rigidbody Rigidbody;
 
-		// Token: 0x0400AA4D RID: 43597
+		// Token: 0x0400AAED RID: 43757
 		[NonSerialized]
 		public IMoverController MoverController;
 
-		// Token: 0x0400AA54 RID: 43604
+		// Token: 0x0400AAF4 RID: 43764
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public Vector3 _internalTransientPosition;
 
-		// Token: 0x0400AA55 RID: 43605
+		// Token: 0x0400AAF5 RID: 43765
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public Quaternion _internalTransientRotation;

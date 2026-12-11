@@ -1,28 +1,28 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020015A3 RID: 5539
+// Token: 0x020015A8 RID: 5544
 public static class vp_TargetEventReturn<T, U, V, R>
 {
-	// Token: 0x0600ACDD RID: 44253 RVA: 0x00407248 File Offset: 0x00405448
+	// Token: 0x0600AD16 RID: 44310 RVA: 0x00409A28 File Offset: 0x00407C28
 	public static void Register(object target, string eventName, Func<T, U, V, R> callback)
 	{
 		vp_TargetEventHandler.Register(target, eventName, callback, 7);
 	}
 
-	// Token: 0x0600ACDE RID: 44254 RVA: 0x00406CFB File Offset: 0x00404EFB
+	// Token: 0x0600AD17 RID: 44311 RVA: 0x004094DB File Offset: 0x004076DB
 	public static void Unregister(object target, string eventName, Func<T, U, V, R> callback)
 	{
 		vp_TargetEventHandler.Unregister(target, eventName, callback);
 	}
 
-	// Token: 0x0600ACDF RID: 44255 RVA: 0x00406D05 File Offset: 0x00404F05
+	// Token: 0x0600AD18 RID: 44312 RVA: 0x004094E5 File Offset: 0x004076E5
 	public static void Unregister(object target)
 	{
 		vp_TargetEventHandler.Unregister(target, null, null);
 	}
 
-	// Token: 0x0600ACE0 RID: 44256 RVA: 0x00407254 File Offset: 0x00405454
+	// Token: 0x0600AD19 RID: 44313 RVA: 0x00409A34 File Offset: 0x00407C34
 	public static R Send(object target, string eventName, T arg1, U arg2, V arg3, vp_TargetEventOptions options = vp_TargetEventOptions.DontRequireReceiver)
 	{
 		R r;
@@ -49,7 +49,7 @@ public static class vp_TargetEventReturn<T, U, V, R>
 		return r;
 	}
 
-	// Token: 0x0600ACE1 RID: 44257 RVA: 0x004072B8 File Offset: 0x004054B8
+	// Token: 0x0600AD1A RID: 44314 RVA: 0x00409A98 File Offset: 0x00407C98
 	public static R SendUpwards(Component target, string eventName, T arg1, U arg2, V arg3, vp_TargetEventOptions options = vp_TargetEventOptions.DontRequireReceiver)
 	{
 		R r;

@@ -1,12 +1,12 @@
 ﻿using System;
 
-// Token: 0x020005FE RID: 1534
+// Token: 0x020005FD RID: 1533
 public enum EquipmentSlotGroups
 {
-	// Token: 0x0400275B RID: 10075
+	// Token: 0x04002763 RID: 10083
 	Head,
-	// Token: 0x0400275C RID: 10076
+	// Token: 0x04002764 RID: 10084
 	UpperBody,
-	// Token: 0x0400275D RID: 10077
+	// Token: 0x04002765 RID: 10085
 	LowerBody
 }

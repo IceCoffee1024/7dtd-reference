@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020004F9 RID: 1273
+// Token: 0x020004F8 RID: 1272
 [Preserve]
 public class EntityVHelicopter : EntityDriveable
 {
-	// Token: 0x0600296C RID: 10604 RVA: 0x00104C2C File Offset: 0x00102E2C
+	// Token: 0x0600297D RID: 10621 RVA: 0x00104DAC File Offset: 0x00102FAC
 	public override void Init(int _entityClass, EntityInstanceAssets _assets, EModelInstanceAssets _eModelAssets)
 	{
 		base.Init(_entityClass, _assets, _eModelAssets);
@@ -15,7 +15,7 @@ public class EntityVHelicopter : EntityDriveable
 		this.rearPropT = meshTransform.Find("Origin/BackPropellerJoint");
 	}
 
-	// Token: 0x0600296D RID: 10605 RVA: 0x00104C70 File Offset: 0x00102E70
+	// Token: 0x0600297E RID: 10622 RVA: 0x00104DF0 File Offset: 0x00102FF0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void PhysicsInputMove()
 	{
@@ -63,7 +63,7 @@ public class EntityVHelicopter : EntityDriveable
 		this.topRPM *= 0.99f;
 	}
 
-	// Token: 0x0600296E RID: 10606 RVA: 0x00104E94 File Offset: 0x00103094
+	// Token: 0x0600297F RID: 10623 RVA: 0x00105014 File Offset: 0x00103214
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void SetWheelsForces(float motorTorque, float motorTorqueBase, float brakeTorque, float _friction)
 	{
@@ -75,14 +75,14 @@ public class EntityVHelicopter : EntityDriveable
 		}
 	}
 
-	// Token: 0x0600296F RID: 10607 RVA: 0x00100070 File Offset: 0x000FE270
+	// Token: 0x06002980 RID: 10624 RVA: 0x00100010 File Offset: 0x000FE210
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void UpdateWheelsSteering()
 	{
 		this.wheels[0].wheelC.steerAngle = this.wheelDir;
 	}
 
-	// Token: 0x06002970 RID: 10608 RVA: 0x00104ED8 File Offset: 0x001030D8
+	// Token: 0x06002981 RID: 10625 RVA: 0x00105058 File Offset: 0x00103258
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Update()
 	{
@@ -101,22 +101,22 @@ public class EntityVHelicopter : EntityDriveable
 		}
 	}
 
-	// Token: 0x04001F6E RID: 8046
+	// Token: 0x04001F73 RID: 8051
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float cTopRPMMax = 3f;
 
-	// Token: 0x04001F6F RID: 8047
+	// Token: 0x04001F74 RID: 8052
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Transform topPropT;
 
-	// Token: 0x04001F70 RID: 8048
+	// Token: 0x04001F75 RID: 8053
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float topRPM;
 
-	// Token: 0x04001F71 RID: 8049
+	// Token: 0x04001F76 RID: 8054
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Transform rearPropT;

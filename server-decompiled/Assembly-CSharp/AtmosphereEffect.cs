@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x02000B15 RID: 2837
+// Token: 0x02000B17 RID: 2839
 public class AtmosphereEffect
 {
-	// Token: 0x060053ED RID: 21485 RVA: 0x00204DF8 File Offset: 0x00202FF8
+	// Token: 0x06005410 RID: 21520 RVA: 0x00205910 File Offset: 0x00203B10
 	public static AtmosphereEffect Load(string _folder, AtmosphereEffect _default)
 	{
 		AtmosphereEffect atmosphereEffect = new AtmosphereEffect();
@@ -27,25 +27,25 @@ public class AtmosphereEffect
 		return atmosphereEffect;
 	}
 
-	// Token: 0x040041CF RID: 16847
+	// Token: 0x040041E3 RID: 16867
 	public ColorSpectrum[] spectrums = new ColorSpectrum[6];
 
-	// Token: 0x02000B16 RID: 2838
+	// Token: 0x02000B18 RID: 2840
 	public enum ESpecIdx
 	{
-		// Token: 0x040041D1 RID: 16849
+		// Token: 0x040041E5 RID: 16869
 		Sky,
-		// Token: 0x040041D2 RID: 16850
+		// Token: 0x040041E6 RID: 16870
 		Ambient,
-		// Token: 0x040041D3 RID: 16851
+		// Token: 0x040041E7 RID: 16871
 		Sun,
-		// Token: 0x040041D4 RID: 16852
+		// Token: 0x040041E8 RID: 16872
 		Moon,
-		// Token: 0x040041D5 RID: 16853
+		// Token: 0x040041E9 RID: 16873
 		Fog,
-		// Token: 0x040041D6 RID: 16854
+		// Token: 0x040041EA RID: 16874
 		FogFade,
-		// Token: 0x040041D7 RID: 16855
+		// Token: 0x040041EB RID: 16875
 		Count
 	}
 }

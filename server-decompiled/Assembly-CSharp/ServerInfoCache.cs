@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using System.Text;
 
-// Token: 0x020008A8 RID: 2216
+// Token: 0x020008A9 RID: 2217
 public class ServerInfoCache
 {
-	// Token: 0x170006CD RID: 1741
-	// (get) Token: 0x06003FBC RID: 16316 RVA: 0x00191828 File Offset: 0x0018FA28
+	// Token: 0x170006CC RID: 1740
+	// (get) Token: 0x06003FDB RID: 16347 RVA: 0x001920E4 File Offset: 0x001902E4
 	public static ServerInfoCache Instance
 	{
 		get
@@ -20,14 +20,14 @@ public class ServerInfoCache
 		}
 	}
 
-	// Token: 0x06003FBD RID: 16317 RVA: 0x00191840 File Offset: 0x0018FA40
+	// Token: 0x06003FDC RID: 16348 RVA: 0x001920FC File Offset: 0x001902FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int serverInfoToPersistentKey(GameServerInfo _gsi)
 	{
 		return (_gsi.GetValue(GameInfoString.IP) + _gsi.GetValue(GameInfoInt.Port).ToString()).GetHashCode();
 	}
 
-	// Token: 0x06003FBE RID: 16318 RVA: 0x00191870 File Offset: 0x0018FA70
+	// Token: 0x06003FDD RID: 16349 RVA: 0x0019212C File Offset: 0x0019032C
 	public void SavePassword(GameServerInfo _gsi, string _password)
 	{
 		Dictionary<int, string> passwordCacheList = this.GetPasswordCacheList();
@@ -36,7 +36,7 @@ public class ServerInfoCache
 		GamePrefs.Set(EnumGamePrefs.ServerPasswordCache, this.DictToString<int, string>(passwordCacheList));
 	}
 
-	// Token: 0x06003FBF RID: 16319 RVA: 0x001918A4 File Offset: 0x0018FAA4
+	// Token: 0x06003FDE RID: 16350 RVA: 0x00192160 File Offset: 0x00190360
 	public string GetPassword(GameServerInfo _gsi)
 	{
 		Dictionary<int, string> passwordCacheList = this.GetPasswordCacheList();
@@ -49,7 +49,7 @@ public class ServerInfoCache
 		return text;
 	}
 
-	// Token: 0x06003FC0 RID: 16320 RVA: 0x001918D0 File Offset: 0x0018FAD0
+	// Token: 0x06003FDF RID: 16351 RVA: 0x0019218C File Offset: 0x0019038C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<int, string> GetPasswordCacheList()
 	{
@@ -66,7 +66,7 @@ public class ServerInfoCache
 		return dictionary;
 	}
 
-	// Token: 0x06003FC1 RID: 16321 RVA: 0x00191940 File Offset: 0x0018FB40
+	// Token: 0x06003FE0 RID: 16352 RVA: 0x001921FC File Offset: 0x001903FC
 	public void AddHistory(GameServerInfo _info)
 	{
 		try
@@ -85,12 +85,11 @@ public class ServerInfoCache
 		}
 		catch (Exception ex)
 		{
-			Log.Error("Could not add server " + _info.GetValue(GameInfoString.IP) + " to history:");
-			Log.Exception(ex);
+			Log.Exception(ex, "Could not add server " + _info.GetValue(GameInfoString.IP) + " to history:", "Engine.Net", new SdtdErrorCodes?(SdtdErrorCodes.GameServerInfoError));
 		}
 	}
 
-	// Token: 0x06003FC2 RID: 16322 RVA: 0x001919DC File Offset: 0x0018FBDC
+	// Token: 0x06003FE1 RID: 16353 RVA: 0x001922A0 File Offset: 0x001904A0
 	public uint IsHistory(GameServerInfo _info)
 	{
 		uint num;
@@ -111,14 +110,13 @@ public class ServerInfoCache
 		}
 		catch (Exception ex)
 		{
-			Log.Error("Could not check if server " + _info.GetValue(GameInfoString.IP) + " is in history:");
-			Log.Exception(ex);
+			Log.Exception(ex, "Could not check if server " + _info.GetValue(GameInfoString.IP) + " is in history:", "Engine.Net", new SdtdErrorCodes?(SdtdErrorCodes.GameServerInfoError));
 			num = 0U;
 		}
 		return num;
 	}
 
-	// Token: 0x06003FC3 RID: 16323 RVA: 0x00191A6C File Offset: 0x0018FC6C
+	// Token: 0x06003FE2 RID: 16354 RVA: 0x00192338 File Offset: 0x00190538
 	public void ToggleFavorite(GameServerInfo _info)
 	{
 		try
@@ -141,12 +139,11 @@ public class ServerInfoCache
 		}
 		catch (Exception ex)
 		{
-			Log.Error("Could not toggle server " + _info.GetValue(GameInfoString.IP) + " favorite:");
-			Log.Exception(ex);
+			Log.Exception(ex, "Could not toggle server " + _info.GetValue(GameInfoString.IP) + " favorite:", "Engine.Net", new SdtdErrorCodes?(SdtdErrorCodes.GameServerInfoError));
 		}
 	}
 
-	// Token: 0x06003FC4 RID: 16324 RVA: 0x00191B3C File Offset: 0x0018FD3C
+	// Token: 0x06003FE3 RID: 16355 RVA: 0x00192414 File Offset: 0x00190614
 	public bool IsFavorite(GameServerInfo _info)
 	{
 		bool flag;
@@ -167,21 +164,20 @@ public class ServerInfoCache
 		}
 		catch (Exception ex)
 		{
-			Log.Error("Could not check if server " + _info.GetValue(GameInfoString.IP) + " is favorite:");
-			Log.Exception(ex);
+			Log.Exception(ex, "Could not check if server " + _info.GetValue(GameInfoString.IP) + " is favorite:", "Engine.Net", new SdtdErrorCodes?(SdtdErrorCodes.GameServerInfoError));
 			flag = false;
 		}
 		return flag;
 	}
 
-	// Token: 0x06003FC5 RID: 16325 RVA: 0x00191BCC File Offset: 0x0018FDCC
+	// Token: 0x06003FE4 RID: 16356 RVA: 0x001924AC File Offset: 0x001906AC
 	public Dictionary<ServerInfoCache.FavoritesHistoryKey, ServerInfoCache.FavoritesHistoryValue>.Enumerator GetFavoriteServersEnumerator()
 	{
 		this.getFavHistoryCacheList();
 		return this.favoritesHistoryCache.GetEnumerator();
 	}
 
-	// Token: 0x06003FC6 RID: 16326 RVA: 0x00191BE0 File Offset: 0x0018FDE0
+	// Token: 0x06003FE5 RID: 16357 RVA: 0x001924C0 File Offset: 0x001906C0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ServerInfoCache.FavoritesHistoryKey getKeyFromInfo(GameServerInfo _info)
 	{
@@ -194,7 +190,7 @@ public class ServerInfoCache
 		return new ServerInfoCache.FavoritesHistoryKey(value, value2);
 	}
 
-	// Token: 0x06003FC7 RID: 16327 RVA: 0x00191C1C File Offset: 0x0018FE1C
+	// Token: 0x06003FE6 RID: 16358 RVA: 0x001924FC File Offset: 0x001906FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void getFavHistoryCacheList()
 	{
@@ -213,28 +209,28 @@ public class ServerInfoCache
 		}
 	}
 
-	// Token: 0x06003FC8 RID: 16328 RVA: 0x00191C90 File Offset: 0x0018FE90
+	// Token: 0x06003FE7 RID: 16359 RVA: 0x00192570 File Offset: 0x00190770
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void saveFavHistoryCacheList()
 	{
 		GamePrefs.Set(EnumGamePrefs.ServerHistoryCache, this.DictToString<ServerInfoCache.FavoritesHistoryKey, ServerInfoCache.FavoritesHistoryValue>(this.favoritesHistoryCache));
 	}
 
-	// Token: 0x06003FC9 RID: 16329 RVA: 0x00191CA8 File Offset: 0x0018FEA8
+	// Token: 0x06003FE8 RID: 16360 RVA: 0x00192588 File Offset: 0x00190788
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string escapeString(string _input)
 	{
 		return _input.Replace(ServerInfoCache.elementSeparatorString, ServerInfoCache.elementSeparatorEscaped).Replace(ServerInfoCache.fieldSeparatorString, ServerInfoCache.fieldSeparatorEscaped);
 	}
 
-	// Token: 0x06003FCA RID: 16330 RVA: 0x00191CC9 File Offset: 0x0018FEC9
+	// Token: 0x06003FE9 RID: 16361 RVA: 0x001925A9 File Offset: 0x001907A9
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string unescapeString(string _input)
 	{
 		return _input.Replace(ServerInfoCache.elementSeparatorEscaped, ServerInfoCache.elementSeparatorString).Replace(ServerInfoCache.fieldSeparatorEscaped, ServerInfoCache.fieldSeparatorString);
 	}
 
-	// Token: 0x06003FCB RID: 16331 RVA: 0x00191CEC File Offset: 0x0018FEEC
+	// Token: 0x06003FEA RID: 16362 RVA: 0x001925CC File Offset: 0x001907CC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string DictToString<TKey, TValue>(Dictionary<TKey, TValue> _dictionary)
 	{
@@ -256,7 +252,7 @@ public class ServerInfoCache
 		return stringBuilder.ToString();
 	}
 
-	// Token: 0x06003FCC RID: 16332 RVA: 0x00191DA0 File Offset: 0x0018FFA0
+	// Token: 0x06003FEB RID: 16363 RVA: 0x00192680 File Offset: 0x00190880
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<TKey, TValue> StringToDict<TKey, TValue>(string _input, Func<string, TKey> _keyParser, Func<string, TValue> _valueParser)
 	{
@@ -292,7 +288,7 @@ public class ServerInfoCache
 		return dictionary;
 	}
 
-	// Token: 0x06003FCD RID: 16333 RVA: 0x00191E8C File Offset: 0x0019008C
+	// Token: 0x06003FEC RID: 16364 RVA: 0x0019276C File Offset: 0x0019096C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int findNextSeparator(string _input, char _separator, int _startInclusive)
 	{
@@ -308,42 +304,42 @@ public class ServerInfoCache
 		return num;
 	}
 
-	// Token: 0x040033B5 RID: 13237
+	// Token: 0x040033C7 RID: 13255
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static ServerInfoCache instance;
 
-	// Token: 0x040033B6 RID: 13238
+	// Token: 0x040033C8 RID: 13256
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<ServerInfoCache.FavoritesHistoryKey, ServerInfoCache.FavoritesHistoryValue> favoritesHistoryCache;
 
-	// Token: 0x040033B7 RID: 13239
+	// Token: 0x040033C9 RID: 13257
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const char elementSeparator = ';';
 
-	// Token: 0x040033B8 RID: 13240
+	// Token: 0x040033CA RID: 13258
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const char fieldSeparator = ':';
 
-	// Token: 0x040033B9 RID: 13241
+	// Token: 0x040033CB RID: 13259
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly string elementSeparatorString = ';'.ToString();
 
-	// Token: 0x040033BA RID: 13242
+	// Token: 0x040033CC RID: 13260
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly string fieldSeparatorString = ':'.ToString();
 
-	// Token: 0x040033BB RID: 13243
+	// Token: 0x040033CD RID: 13261
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly string elementSeparatorEscaped = new string(';', 2);
 
-	// Token: 0x040033BC RID: 13244
+	// Token: 0x040033CE RID: 13262
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly string fieldSeparatorEscaped = new string(':', 2);
 
-	// Token: 0x020008A9 RID: 2217
+	// Token: 0x020008AA RID: 2218
 	public class FavoritesHistoryKey : IEquatable<ServerInfoCache.FavoritesHistoryKey>
 	{
-		// Token: 0x06003FD0 RID: 16336 RVA: 0x00191F20 File Offset: 0x00190120
+		// Token: 0x06003FEF RID: 16367 RVA: 0x00192800 File Offset: 0x00190A00
 		public FavoritesHistoryKey(string _address, int _port)
 		{
 			if (string.IsNullOrEmpty(_address))
@@ -358,13 +354,13 @@ public class ServerInfoCache
 			this.Port = _port;
 		}
 
-		// Token: 0x06003FD1 RID: 16337 RVA: 0x00191F80 File Offset: 0x00190180
+		// Token: 0x06003FF0 RID: 16368 RVA: 0x00192860 File Offset: 0x00190A60
 		public override string ToString()
 		{
 			return string.Format("{0}${1}", this.Address, this.Port);
 		}
 
-		// Token: 0x06003FD2 RID: 16338 RVA: 0x00191FA0 File Offset: 0x001901A0
+		// Token: 0x06003FF1 RID: 16369 RVA: 0x00192880 File Offset: 0x00190A80
 		public static ServerInfoCache.FavoritesHistoryKey FromString(string _input)
 		{
 			int num = _input.IndexOf('$');
@@ -373,48 +369,48 @@ public class ServerInfoCache
 			return new ServerInfoCache.FavoritesHistoryKey(text, num2);
 		}
 
-		// Token: 0x06003FD3 RID: 16339 RVA: 0x00191FD3 File Offset: 0x001901D3
+		// Token: 0x06003FF2 RID: 16370 RVA: 0x001928B3 File Offset: 0x00190AB3
 		public bool Equals(ServerInfoCache.FavoritesHistoryKey _other)
 		{
 			return _other != null && (this == _other || (string.Equals(this.Address, _other.Address, StringComparison.OrdinalIgnoreCase) && this.Port == _other.Port));
 		}
 
-		// Token: 0x06003FD4 RID: 16340 RVA: 0x00192004 File Offset: 0x00190204
+		// Token: 0x06003FF3 RID: 16371 RVA: 0x001928E4 File Offset: 0x00190AE4
 		public override bool Equals(object _obj)
 		{
 			return _obj != null && (this == _obj || (_obj.GetType() == base.GetType() && this.Equals((ServerInfoCache.FavoritesHistoryKey)_obj)));
 		}
 
-		// Token: 0x06003FD5 RID: 16341 RVA: 0x00192032 File Offset: 0x00190232
+		// Token: 0x06003FF4 RID: 16372 RVA: 0x00192912 File Offset: 0x00190B12
 		public override int GetHashCode()
 		{
 			return (StringComparer.OrdinalIgnoreCase.GetHashCode(this.Address) * 397) ^ this.Port;
 		}
 
-		// Token: 0x040033BD RID: 13245
+		// Token: 0x040033CF RID: 13263
 		public readonly string Address;
 
-		// Token: 0x040033BE RID: 13246
+		// Token: 0x040033D0 RID: 13264
 		public readonly int Port;
 	}
 
-	// Token: 0x020008AA RID: 2218
+	// Token: 0x020008AB RID: 2219
 	public class FavoritesHistoryValue
 	{
-		// Token: 0x06003FD6 RID: 16342 RVA: 0x00192051 File Offset: 0x00190251
+		// Token: 0x06003FF5 RID: 16373 RVA: 0x00192931 File Offset: 0x00190B31
 		public FavoritesHistoryValue(uint _lastPlayedTime, bool _isFavorite)
 		{
 			this.LastPlayedTime = _lastPlayedTime;
 			this.IsFavorite = _isFavorite;
 		}
 
-		// Token: 0x06003FD7 RID: 16343 RVA: 0x00192067 File Offset: 0x00190267
+		// Token: 0x06003FF6 RID: 16374 RVA: 0x00192947 File Offset: 0x00190B47
 		public override string ToString()
 		{
 			return string.Format("{0}${1}", this.LastPlayedTime, this.IsFavorite);
 		}
 
-		// Token: 0x06003FD8 RID: 16344 RVA: 0x0019208C File Offset: 0x0019028C
+		// Token: 0x06003FF7 RID: 16375 RVA: 0x0019296C File Offset: 0x00190B6C
 		public static ServerInfoCache.FavoritesHistoryValue FromString(string _input)
 		{
 			int num = _input.IndexOf('$');
@@ -425,10 +421,10 @@ public class ServerInfoCache
 			return new ServerInfoCache.FavoritesHistoryValue(num2, flag);
 		}
 
-		// Token: 0x040033BF RID: 13247
+		// Token: 0x040033D1 RID: 13265
 		public uint LastPlayedTime;
 
-		// Token: 0x040033C0 RID: 13248
+		// Token: 0x040033D2 RID: 13266
 		public bool IsFavorite;
 	}
 }

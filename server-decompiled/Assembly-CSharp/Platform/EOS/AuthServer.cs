@@ -5,11 +5,11 @@ using Epic.OnlineServices.Sanctions;
 
 namespace Platform.EOS
 {
-	// Token: 0x02001D4B RID: 7499
+	// Token: 0x02001D6C RID: 7532
 	public class AuthServer : IAuthenticationServer
 	{
-		// Token: 0x17001C57 RID: 7255
-		// (get) Token: 0x0600DE37 RID: 56887 RVA: 0x004F06F5 File Offset: 0x004EE8F5
+		// Token: 0x17001C79 RID: 7289
+		// (get) Token: 0x0600DF09 RID: 57097 RVA: 0x004F4C49 File Offset: 0x004F2E49
 		public ConnectInterface connectInterface
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -19,8 +19,8 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x17001C58 RID: 7256
-		// (get) Token: 0x0600DE38 RID: 56888 RVA: 0x004F070C File Offset: 0x004EE90C
+		// Token: 0x17001C7A RID: 7290
+		// (get) Token: 0x0600DF0A RID: 57098 RVA: 0x004F4C60 File Offset: 0x004F2E60
 		public SanctionsInterface sanctionsInterface
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -30,13 +30,13 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DE39 RID: 56889 RVA: 0x004F0723 File Offset: 0x004EE923
+		// Token: 0x0600DF0B RID: 57099 RVA: 0x004F4C77 File Offset: 0x004F2E77
 		public void Init(IPlatform _owner)
 		{
 			this.owner = _owner;
 		}
 
-		// Token: 0x0600DE3A RID: 56890 RVA: 0x004F072C File Offset: 0x004EE92C
+		// Token: 0x0600DF0C RID: 57100 RVA: 0x004F4C80 File Offset: 0x004F2E80
 		public EBeginUserAuthenticationResult AuthenticateUser(ClientInfo _cInfo)
 		{
 			UserIdentifierEos identifierEos = (UserIdentifierEos)_cInfo.CrossplatformId;
@@ -186,47 +186,47 @@ namespace Platform.EOS
 			return EBeginUserAuthenticationResult.Ok;
 		}
 
-		// Token: 0x0600DE3B RID: 56891 RVA: 0x004F0820 File Offset: 0x004EEA20
+		// Token: 0x0600DF0D RID: 57101 RVA: 0x004F4D74 File Offset: 0x004F2F74
 		public void RemoveUser(ClientInfo _cInfo)
 		{
 			((SessionsHost)this.owner.ServerListAnnouncer).UnregisterUser(_cInfo);
 		}
 
-		// Token: 0x0600DE3C RID: 56892 RVA: 0x004F0838 File Offset: 0x004EEA38
+		// Token: 0x0600DF0E RID: 57102 RVA: 0x004F4D8C File Offset: 0x004F2F8C
 		public void StartServer(AuthenticationSuccessfulCallbackDelegate _authSuccessfulDelegate, KickPlayerDelegate _kickPlayerDelegate)
 		{
 			this.authSuccessfulDelegate = _authSuccessfulDelegate;
 			this.kickPlayerDelegate = _kickPlayerDelegate;
 		}
 
-		// Token: 0x0600DE3D RID: 56893 RVA: 0x000882A0 File Offset: 0x000864A0
+		// Token: 0x0600DF0F RID: 57103 RVA: 0x000883A8 File Offset: 0x000865A8
 		public void StartServerSteamGroups(SteamGroupStatusResponse _groupStatusResponseDelegate)
 		{
 			throw new NotImplementedException();
 		}
 
-		// Token: 0x0600DE3E RID: 56894 RVA: 0x004F0848 File Offset: 0x004EEA48
+		// Token: 0x0600DF10 RID: 57104 RVA: 0x004F4D9C File Offset: 0x004F2F9C
 		public void StopServer()
 		{
 			this.authSuccessfulDelegate = null;
 			this.kickPlayerDelegate = null;
 		}
 
-		// Token: 0x0600DE3F RID: 56895 RVA: 0x000882A0 File Offset: 0x000864A0
+		// Token: 0x0600DF11 RID: 57105 RVA: 0x000883A8 File Offset: 0x000865A8
 		public bool RequestUserInGroupStatus(ClientInfo _cInfo, string _steamIdGroup)
 		{
 			throw new NotImplementedException();
 		}
 
-		// Token: 0x0400A7BB RID: 42939
+		// Token: 0x0400A851 RID: 43089
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IPlatform owner;
 
-		// Token: 0x0400A7BC RID: 42940
+		// Token: 0x0400A852 RID: 43090
 		[PublicizedFrom(EAccessModifier.Private)]
 		public AuthenticationSuccessfulCallbackDelegate authSuccessfulDelegate;
 
-		// Token: 0x0400A7BD RID: 42941
+		// Token: 0x0400A853 RID: 43091
 		[PublicizedFrom(EAccessModifier.Private)]
 		public KickPlayerDelegate kickPlayerDelegate;
 	}

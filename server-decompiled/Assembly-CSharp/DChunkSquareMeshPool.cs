@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x02000C43 RID: 3139
+// Token: 0x02000C44 RID: 3140
 public class DChunkSquareMeshPool
 {
-	// Token: 0x170009D5 RID: 2517
-	// (get) Token: 0x06005F0E RID: 24334 RVA: 0x00254070 File Offset: 0x00252270
+	// Token: 0x170009D6 RID: 2518
+	// (get) Token: 0x06005F2F RID: 24367 RVA: 0x002553F4 File Offset: 0x002535F4
 	public int Count
 	{
 		get
@@ -25,7 +25,7 @@ public class DChunkSquareMeshPool
 		}
 	}
 
-	// Token: 0x06005F0F RID: 24335 RVA: 0x002540D4 File Offset: 0x002522D4
+	// Token: 0x06005F30 RID: 24368 RVA: 0x00255458 File Offset: 0x00253658
 	public DChunkSquareMeshPool(int initialCapacity, int NbLODLevel)
 	{
 		this._poolLock = new object();
@@ -36,7 +36,7 @@ public class DChunkSquareMeshPool
 		}
 	}
 
-	// Token: 0x06005F10 RID: 24336 RVA: 0x00254118 File Offset: 0x00252318
+	// Token: 0x06005F31 RID: 24369 RVA: 0x0025549C File Offset: 0x0025369C
 	public DChunkSquareMesh GetObject(DistantChunkMap DCMap, int LODLevel)
 	{
 		object poolLock = this._poolLock;
@@ -58,7 +58,7 @@ public class DChunkSquareMeshPool
 		return dchunkSquareMesh;
 	}
 
-	// Token: 0x06005F11 RID: 24337 RVA: 0x00254190 File Offset: 0x00252390
+	// Token: 0x06005F32 RID: 24370 RVA: 0x00255514 File Offset: 0x00253714
 	public void ReturnObject(DChunkSquareMesh item, int LODLevel)
 	{
 		if (item == null)
@@ -76,11 +76,11 @@ public class DChunkSquareMeshPool
 		}
 	}
 
-	// Token: 0x04004A24 RID: 18980
+	// Token: 0x04004A37 RID: 18999
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<DChunkSquareMesh>[] pool;
 
-	// Token: 0x04004A25 RID: 18981
+	// Token: 0x04004A38 RID: 19000
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly object _poolLock;
 }

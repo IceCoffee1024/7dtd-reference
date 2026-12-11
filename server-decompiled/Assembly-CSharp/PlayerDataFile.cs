@@ -4,10 +4,10 @@ using System.IO;
 using Audio;
 using UnityEngine;
 
-// Token: 0x020012DB RID: 4827
+// Token: 0x020012E0 RID: 4832
 public class PlayerDataFile
 {
-	// Token: 0x060098A1 RID: 39073 RVA: 0x00399428 File Offset: 0x00397628
+	// Token: 0x060098D6 RID: 39126 RVA: 0x0039B708 File Offset: 0x00399908
 	public void ToPlayer(EntityPlayer _player, StreamModeRead _eStreamMode)
 	{
 		if (this.id != -1)
@@ -135,7 +135,7 @@ public class PlayerDataFile
 		_player.favoriteShapes = this.favoriteShapes;
 	}
 
-	// Token: 0x060098A2 RID: 39074 RVA: 0x00399A20 File Offset: 0x00397C20
+	// Token: 0x060098D7 RID: 39127 RVA: 0x0039BD00 File Offset: 0x00399F00
 	public void SetInventoryFrom(EntityPlayer _player, StreamModeWrite _eStreamMode)
 	{
 		this.inventoryData = StreamUtils.ToBlob(delegate(PooledBinaryWriter pbw)
@@ -152,7 +152,7 @@ public class PlayerDataFile
 		});
 	}
 
-	// Token: 0x060098A3 RID: 39075 RVA: 0x00399A88 File Offset: 0x00397C88
+	// Token: 0x060098D8 RID: 39128 RVA: 0x0039BD68 File Offset: 0x00399F68
 	public void FromPlayer(EntityPlayer _player, StreamModeWrite _eStreamMode = StreamModeWrite.Persistency)
 	{
 		this.ecd = new EntityCreationData(_player, StreamModeWrite.ToClient);
@@ -221,7 +221,7 @@ public class PlayerDataFile
 		this.bLoaded = true;
 	}
 
-	// Token: 0x060098A4 RID: 39076 RVA: 0x00399E3C File Offset: 0x0039803C
+	// Token: 0x060098D9 RID: 39129 RVA: 0x0039C11C File Offset: 0x0039A31C
 	public void ToggleWaypointHiddenStatus(NavObject nav)
 	{
 		Waypoint waypointForNavObject = this.waypoints.GetWaypointForNavObject(nav);
@@ -231,7 +231,7 @@ public class PlayerDataFile
 		}
 	}
 
-	// Token: 0x060098A5 RID: 39077 RVA: 0x00399E68 File Offset: 0x00398068
+	// Token: 0x060098DA RID: 39130 RVA: 0x0039C148 File Offset: 0x0039A348
 	public void Load(string _dir, string _playerName)
 	{
 		try
@@ -299,14 +299,14 @@ public class PlayerDataFile
 		}
 	}
 
-	// Token: 0x060098A6 RID: 39078 RVA: 0x0039A10C File Offset: 0x0039830C
+	// Token: 0x060098DB RID: 39131 RVA: 0x0039C3EC File Offset: 0x0039A5EC
 	public void ReadNetwork(PooledBinaryReader _br, StreamModeRead _eStreamMode)
 	{
 		this.Read(_br, uint.MaxValue, _eStreamMode);
 		this.metadata = PlayerMetaInfo.FromStream(_br);
 	}
 
-	// Token: 0x060098A7 RID: 39079 RVA: 0x0039A124 File Offset: 0x00398324
+	// Token: 0x060098DC RID: 39132 RVA: 0x0039C404 File Offset: 0x0039A604
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Read(PooledBinaryReader _br, uint _version, StreamModeRead _eStreamMode)
 	{
@@ -574,7 +574,7 @@ public class PlayerDataFile
 		}
 	}
 
-	// Token: 0x060098A8 RID: 39080 RVA: 0x0039A7DC File Offset: 0x003989DC
+	// Token: 0x060098DD RID: 39133 RVA: 0x0039CABC File Offset: 0x0039ACBC
 	public void Save(string _dir, string _playerId)
 	{
 		try
@@ -626,14 +626,14 @@ public class PlayerDataFile
 		}
 	}
 
-	// Token: 0x060098A9 RID: 39081 RVA: 0x0039A990 File Offset: 0x00398B90
+	// Token: 0x060098DE RID: 39134 RVA: 0x0039CC70 File Offset: 0x0039AE70
 	public void WriteNetwork(PooledBinaryWriter _bw, StreamModeWrite _eStreamMode)
 	{
 		this.Write(_bw, _eStreamMode);
 		this.metadata.Write(_bw);
 	}
 
-	// Token: 0x060098AA RID: 39082 RVA: 0x0039A9A8 File Offset: 0x00398BA8
+	// Token: 0x060098DF RID: 39135 RVA: 0x0039CC88 File Offset: 0x0039AE88
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Write(PooledBinaryWriter _bw, StreamModeWrite _eStreamMode)
 	{
@@ -711,7 +711,7 @@ public class PlayerDataFile
 		_bw.Write(this.totalTimePlayed);
 	}
 
-	// Token: 0x060098AB RID: 39083 RVA: 0x0039AD88 File Offset: 0x00398F88
+	// Token: 0x060098E0 RID: 39136 RVA: 0x0039D068 File Offset: 0x0039B268
 	public static bool Exists(string _dir, string _playerName)
 	{
 		return SdFile.Exists(string.Concat(new string[]
@@ -724,146 +724,146 @@ public class PlayerDataFile
 		}));
 	}
 
-	// Token: 0x0400726C RID: 29292
-	public static string EXT = "ttp";
-
-	// Token: 0x0400726D RID: 29293
-	[PublicizedFrom(EAccessModifier.Private)]
-	public const int cFileVersion = 62;
-
-	// Token: 0x0400726E RID: 29294
-	public bool bLoaded;
-
-	// Token: 0x0400726F RID: 29295
-	public bool bModifiedSinceLastSave;
-
-	// Token: 0x04007270 RID: 29296
-	public EntityCreationData ecd = new EntityCreationData();
-
-	// Token: 0x04007271 RID: 29297
-	public MemoryStream inventoryData = new MemoryStream(0);
-
-	// Token: 0x04007272 RID: 29298
-	public MemoryStream bagData = new MemoryStream(0);
-
-	// Token: 0x04007273 RID: 29299
-	public MemoryStream equipmentData = new MemoryStream(0);
-
-	// Token: 0x04007274 RID: 29300
-	public ItemStack dragAndDropItem = new ItemStack();
-
-	// Token: 0x04007275 RID: 29301
-	public List<Vector3i> spawnPoints = new List<Vector3i>();
-
-	// Token: 0x04007276 RID: 29302
-	public long selectedSpawnPointKey;
-
-	// Token: 0x04007277 RID: 29303
-	public HashSet<string> alreadyCraftedList = new HashSet<string>();
-
-	// Token: 0x04007278 RID: 29304
-	public List<string> unlockedRecipeList = new List<string>();
-
-	// Token: 0x04007279 RID: 29305
-	public List<string> favoriteRecipeList = new List<string>();
-
-	// Token: 0x0400727A RID: 29306
-	public SpawnPosition lastSpawnPosition = SpawnPosition.Undef;
-
-	// Token: 0x0400727B RID: 29307
-	public List<OwnedEntityData> ownedEntities = new List<OwnedEntityData>();
-
-	// Token: 0x0400727C RID: 29308
-	public int playerKills;
-
-	// Token: 0x0400727D RID: 29309
-	public int zombieKills;
-
-	// Token: 0x0400727E RID: 29310
-	public int deaths;
-
-	// Token: 0x0400727F RID: 29311
-	public int score;
-
-	// Token: 0x04007280 RID: 29312
-	public int id = -1;
-
-	// Token: 0x04007281 RID: 29313
-	public Vector3i markerPosition;
-
-	// Token: 0x04007282 RID: 29314
-	public bool markerHidden;
-
-	// Token: 0x04007283 RID: 29315
-	public bool bCrouchedLocked;
-
-	// Token: 0x04007284 RID: 29316
-	public CraftingData craftingData = new CraftingData();
-
-	// Token: 0x04007285 RID: 29317
-	public int deathUpdateTime;
-
-	// Token: 0x04007286 RID: 29318
-	public bool bDead;
-
-	// Token: 0x04007287 RID: 29319
-	public float distanceWalked;
-
-	// Token: 0x04007288 RID: 29320
-	public uint totalItemsCrafted;
-
-	// Token: 0x04007289 RID: 29321
-	public float longestLife;
-
-	// Token: 0x0400728A RID: 29322
-	public float currentLife;
-
-	// Token: 0x0400728B RID: 29323
-	public float totalTimePlayed;
-
-	// Token: 0x0400728C RID: 29324
-	public ulong gameStageBornAtWorldTime = ulong.MaxValue;
-
-	// Token: 0x0400728D RID: 29325
-	public MemoryStream progressionData = new MemoryStream(0);
-
 	// Token: 0x0400728E RID: 29326
-	[PublicizedFrom(EAccessModifier.Private)]
-	public MemoryStream buffData = new MemoryStream(0);
+	public static string EXT = "ttp";
 
 	// Token: 0x0400728F RID: 29327
 	[PublicizedFrom(EAccessModifier.Private)]
-	public MemoryStream stealthData = new MemoryStream(0);
+	public const int cFileVersion = 62;
 
 	// Token: 0x04007290 RID: 29328
-	public WaypointCollection waypoints = new WaypointCollection();
+	public bool bLoaded;
 
 	// Token: 0x04007291 RID: 29329
-	public QuestJournal questJournal = new QuestJournal();
+	public bool bModifiedSinceLastSave;
 
 	// Token: 0x04007292 RID: 29330
+	public EntityCreationData ecd = new EntityCreationData();
+
+	// Token: 0x04007293 RID: 29331
+	public MemoryStream inventoryData = new MemoryStream(0);
+
+	// Token: 0x04007294 RID: 29332
+	public MemoryStream bagData = new MemoryStream(0);
+
+	// Token: 0x04007295 RID: 29333
+	public MemoryStream equipmentData = new MemoryStream(0);
+
+	// Token: 0x04007296 RID: 29334
+	public ItemStack dragAndDropItem = new ItemStack();
+
+	// Token: 0x04007297 RID: 29335
+	public List<Vector3i> spawnPoints = new List<Vector3i>();
+
+	// Token: 0x04007298 RID: 29336
+	public long selectedSpawnPointKey;
+
+	// Token: 0x04007299 RID: 29337
+	public HashSet<string> alreadyCraftedList = new HashSet<string>();
+
+	// Token: 0x0400729A RID: 29338
+	public List<string> unlockedRecipeList = new List<string>();
+
+	// Token: 0x0400729B RID: 29339
+	public List<string> favoriteRecipeList = new List<string>();
+
+	// Token: 0x0400729C RID: 29340
+	public SpawnPosition lastSpawnPosition = SpawnPosition.Undef;
+
+	// Token: 0x0400729D RID: 29341
+	public List<OwnedEntityData> ownedEntities = new List<OwnedEntityData>();
+
+	// Token: 0x0400729E RID: 29342
+	public int playerKills;
+
+	// Token: 0x0400729F RID: 29343
+	public int zombieKills;
+
+	// Token: 0x040072A0 RID: 29344
+	public int deaths;
+
+	// Token: 0x040072A1 RID: 29345
+	public int score;
+
+	// Token: 0x040072A2 RID: 29346
+	public int id = -1;
+
+	// Token: 0x040072A3 RID: 29347
+	public Vector3i markerPosition;
+
+	// Token: 0x040072A4 RID: 29348
+	public bool markerHidden;
+
+	// Token: 0x040072A5 RID: 29349
+	public bool bCrouchedLocked;
+
+	// Token: 0x040072A6 RID: 29350
+	public CraftingData craftingData = new CraftingData();
+
+	// Token: 0x040072A7 RID: 29351
+	public int deathUpdateTime;
+
+	// Token: 0x040072A8 RID: 29352
+	public bool bDead;
+
+	// Token: 0x040072A9 RID: 29353
+	public float distanceWalked;
+
+	// Token: 0x040072AA RID: 29354
+	public uint totalItemsCrafted;
+
+	// Token: 0x040072AB RID: 29355
+	public float longestLife;
+
+	// Token: 0x040072AC RID: 29356
+	public float currentLife;
+
+	// Token: 0x040072AD RID: 29357
+	public float totalTimePlayed;
+
+	// Token: 0x040072AE RID: 29358
+	public ulong gameStageBornAtWorldTime = ulong.MaxValue;
+
+	// Token: 0x040072AF RID: 29359
+	public MemoryStream progressionData = new MemoryStream(0);
+
+	// Token: 0x040072B0 RID: 29360
+	[PublicizedFrom(EAccessModifier.Private)]
+	public MemoryStream buffData = new MemoryStream(0);
+
+	// Token: 0x040072B1 RID: 29361
+	[PublicizedFrom(EAccessModifier.Private)]
+	public MemoryStream stealthData = new MemoryStream(0);
+
+	// Token: 0x040072B2 RID: 29362
+	public WaypointCollection waypoints = new WaypointCollection();
+
+	// Token: 0x040072B3 RID: 29363
+	public QuestJournal questJournal = new QuestJournal();
+
+	// Token: 0x040072B4 RID: 29364
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bModdedSaveGame;
 
-	// Token: 0x04007293 RID: 29331
+	// Token: 0x040072B5 RID: 29365
 	public ChallengeJournal challengeJournal = new ChallengeJournal();
 
-	// Token: 0x04007294 RID: 29332
+	// Token: 0x040072B6 RID: 29366
 	public Vector3i rentedVMPosition = Vector3i.zero;
 
-	// Token: 0x04007295 RID: 29333
+	// Token: 0x040072B7 RID: 29367
 	public ulong rentalEndTime;
 
-	// Token: 0x04007296 RID: 29334
+	// Token: 0x040072B8 RID: 29368
 	public int rentalEndDay;
 
-	// Token: 0x04007297 RID: 29335
+	// Token: 0x040072B9 RID: 29369
 	public List<ushort> favoriteCreativeStacks = new List<ushort>();
 
-	// Token: 0x04007298 RID: 29336
+	// Token: 0x040072BA RID: 29370
 	public List<string> favoriteShapes = new List<string>();
 
-	// Token: 0x04007299 RID: 29337
+	// Token: 0x040072BB RID: 29371
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PlayerMetaInfo metadata;
 }

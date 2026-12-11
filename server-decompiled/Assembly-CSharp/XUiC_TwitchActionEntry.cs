@@ -2,12 +2,12 @@
 using Twitch;
 using UnityEngine.Scripting;
 
-// Token: 0x020010B5 RID: 4277
+// Token: 0x020010B7 RID: 4279
 [Preserve]
 public class XUiC_TwitchActionEntry : XUiController
 {
-	// Token: 0x17000FFF RID: 4095
-	// (get) Token: 0x060087A0 RID: 34720 RVA: 0x0033D632 File Offset: 0x0033B832
+	// Token: 0x17001002 RID: 4098
+	// (get) Token: 0x060087C6 RID: 34758 RVA: 0x0033EF72 File Offset: 0x0033D172
 	public bool isEnabled
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -17,9 +17,9 @@ public class XUiC_TwitchActionEntry : XUiController
 		}
 	}
 
-	// Token: 0x17001000 RID: 4096
-	// (get) Token: 0x060087A1 RID: 34721 RVA: 0x0033D659 File Offset: 0x0033B859
-	// (set) Token: 0x060087A2 RID: 34722 RVA: 0x0033D661 File Offset: 0x0033B861
+	// Token: 0x17001003 RID: 4099
+	// (get) Token: 0x060087C7 RID: 34759 RVA: 0x0033EF99 File Offset: 0x0033D199
+	// (set) Token: 0x060087C8 RID: 34760 RVA: 0x0033EFA1 File Offset: 0x0033D1A1
 	public TwitchAction Action
 	{
 		get
@@ -34,17 +34,17 @@ public class XUiC_TwitchActionEntry : XUiController
 		}
 	}
 
-	// Token: 0x17001001 RID: 4097
-	// (get) Token: 0x060087A3 RID: 34723 RVA: 0x0033D680 File Offset: 0x0033B880
-	// (set) Token: 0x060087A4 RID: 34724 RVA: 0x0033D688 File Offset: 0x0033B888
+	// Token: 0x17001004 RID: 4100
+	// (get) Token: 0x060087C9 RID: 34761 RVA: 0x0033EFC0 File Offset: 0x0033D1C0
+	// (set) Token: 0x060087CA RID: 34762 RVA: 0x0033EFC8 File Offset: 0x0033D1C8
 	public XUiC_TwitchInfoWindowGroup TwitchInfoUIHandler { get; set; }
 
-	// Token: 0x17001002 RID: 4098
-	// (get) Token: 0x060087A5 RID: 34725 RVA: 0x0033D691 File Offset: 0x0033B891
-	// (set) Token: 0x060087A6 RID: 34726 RVA: 0x0033D699 File Offset: 0x0033B899
+	// Token: 0x17001005 RID: 4101
+	// (get) Token: 0x060087CB RID: 34763 RVA: 0x0033EFD1 File Offset: 0x0033D1D1
+	// (set) Token: 0x060087CC RID: 34764 RVA: 0x0033EFD9 File Offset: 0x0033D1D9
 	public bool Tracked { get; set; }
 
-	// Token: 0x060087A7 RID: 34727 RVA: 0x0033D6A4 File Offset: 0x0033B8A4
+	// Token: 0x060087CD RID: 34765 RVA: 0x0033EFE4 File Offset: 0x0033D1E4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -171,14 +171,14 @@ public class XUiC_TwitchActionEntry : XUiController
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x060087A8 RID: 34728 RVA: 0x002E23C8 File Offset: 0x002E05C8
+	// Token: 0x060087CE RID: 34766 RVA: 0x002E3ABC File Offset: 0x002E1CBC
 	public override void Init()
 	{
 		base.Init();
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060087A9 RID: 34729 RVA: 0x0033D9A2 File Offset: 0x0033BBA2
+	// Token: 0x060087CF RID: 34767 RVA: 0x0033F2E2 File Offset: 0x0033D4E2
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnHovered(bool _isOver)
 	{
@@ -195,7 +195,7 @@ public class XUiC_TwitchActionEntry : XUiController
 		}
 	}
 
-	// Token: 0x060087AA RID: 34730 RVA: 0x002C8B51 File Offset: 0x002C6D51
+	// Token: 0x060087D0 RID: 34768 RVA: 0x002CA121 File Offset: 0x002C8321
 	public override void Update(float _dt)
 	{
 		base.RefreshBindings();
@@ -203,13 +203,13 @@ public class XUiC_TwitchActionEntry : XUiController
 		base.Update(_dt);
 	}
 
-	// Token: 0x060087AB RID: 34731 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x060087D1 RID: 34769 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	public void Refresh()
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060087AC RID: 34732 RVA: 0x0033D9D4 File Offset: 0x0033BBD4
+	// Token: 0x060087D2 RID: 34770 RVA: 0x0033F314 File Offset: 0x0033D514
 	public string GetModifiedWithColor()
 	{
 		if (this.Action != null)
@@ -227,7 +227,7 @@ public class XUiC_TwitchActionEntry : XUiController
 		return "";
 	}
 
-	// Token: 0x060087AD RID: 34733 RVA: 0x0033DA1A File Offset: 0x0033BC1A
+	// Token: 0x060087D3 RID: 34771 RVA: 0x0033F35A File Offset: 0x0033D55A
 	public override void OnCursorSelected(bool _isActualElement)
 	{
 		base.OnCursorSelected(_isActualElement);
@@ -235,7 +235,7 @@ public class XUiC_TwitchActionEntry : XUiController
 		this.TwitchInfoUIHandler.SetEntry(this);
 	}
 
-	// Token: 0x060087AE RID: 34734 RVA: 0x0033DA3C File Offset: 0x0033BC3C
+	// Token: 0x060087D4 RID: 34772 RVA: 0x0033F37C File Offset: 0x0033D57C
 	public override bool ParseAttribute(string name, string value)
 	{
 		if (name == "enabled_color")
@@ -271,40 +271,40 @@ public class XUiC_TwitchActionEntry : XUiController
 		return true;
 	}
 
-	// Token: 0x040064D0 RID: 25808
+	// Token: 0x040064E5 RID: 25829
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string enabledColor;
 
-	// Token: 0x040064D1 RID: 25809
+	// Token: 0x040064E6 RID: 25830
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string disabledColor;
 
-	// Token: 0x040064D2 RID: 25810
+	// Token: 0x040064E7 RID: 25831
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string rowColor;
 
-	// Token: 0x040064D3 RID: 25811
+	// Token: 0x040064E8 RID: 25832
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string hoverColor;
 
-	// Token: 0x040064D4 RID: 25812
+	// Token: 0x040064E9 RID: 25833
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string positiveColor = "0,0,255";
 
-	// Token: 0x040064D5 RID: 25813
+	// Token: 0x040064EA RID: 25834
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string negativeColor = "255,0,0";
 
-	// Token: 0x040064D6 RID: 25814
+	// Token: 0x040064EB RID: 25835
 	public new bool Selected;
 
-	// Token: 0x040064D7 RID: 25815
+	// Token: 0x040064EC RID: 25836
 	public bool IsHovered;
 
-	// Token: 0x040064D8 RID: 25816
+	// Token: 0x040064ED RID: 25837
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TwitchAction action;
 
-	// Token: 0x040064DA RID: 25818
+	// Token: 0x040064EF RID: 25839
 	public XUiC_TwitchActionEntryList Owner;
 }

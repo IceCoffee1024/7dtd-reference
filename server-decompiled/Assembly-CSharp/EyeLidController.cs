@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02000A5E RID: 2654
+// Token: 0x02000A60 RID: 2656
 public class EyeLidController : MonoBehaviour
 {
-	// Token: 0x06004FCB RID: 20427 RVA: 0x001E615C File Offset: 0x001E435C
+	// Token: 0x06004FED RID: 20461 RVA: 0x001E6CE4 File Offset: 0x001E4EE4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
@@ -24,7 +24,7 @@ public class EyeLidController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06004FCC RID: 20428 RVA: 0x001E623C File Offset: 0x001E443C
+	// Token: 0x06004FEE RID: 20462 RVA: 0x001E6DC4 File Offset: 0x001E4FC4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LateUpdate()
 	{
@@ -69,97 +69,97 @@ public class EyeLidController : MonoBehaviour
 		this.rightBottomTransform.localRotation = Quaternion.Euler(this.bottomRotation * this.blinkProgress) * this.rightBottomRotation;
 	}
 
-	// Token: 0x04003D85 RID: 15749
+	// Token: 0x04003D98 RID: 15768
 	public Transform leftTopTransform;
 
-	// Token: 0x04003D86 RID: 15750
+	// Token: 0x04003D99 RID: 15769
 	public Transform leftBottomTransform;
 
-	// Token: 0x04003D87 RID: 15751
+	// Token: 0x04003D9A RID: 15770
 	public Transform rightTopTransform;
 
-	// Token: 0x04003D88 RID: 15752
+	// Token: 0x04003D9B RID: 15771
 	public Transform rightBottomTransform;
 
-	// Token: 0x04003D89 RID: 15753
+	// Token: 0x04003D9C RID: 15772
 	public Vector3 leftTopLocalPosition;
 
-	// Token: 0x04003D8A RID: 15754
+	// Token: 0x04003D9D RID: 15773
 	public Vector3 leftBottomLocalPosition;
 
-	// Token: 0x04003D8B RID: 15755
+	// Token: 0x04003D9E RID: 15774
 	public Quaternion leftTopRotation;
 
-	// Token: 0x04003D8C RID: 15756
+	// Token: 0x04003D9F RID: 15775
 	public Quaternion leftBottomRotation;
 
-	// Token: 0x04003D8D RID: 15757
+	// Token: 0x04003DA0 RID: 15776
 	public Vector3 rightTopLocalPosition;
 
-	// Token: 0x04003D8E RID: 15758
+	// Token: 0x04003DA1 RID: 15777
 	public Vector3 rightBottomLocalPosition;
 
-	// Token: 0x04003D8F RID: 15759
+	// Token: 0x04003DA2 RID: 15778
 	public Quaternion rightTopRotation;
 
-	// Token: 0x04003D90 RID: 15760
+	// Token: 0x04003DA3 RID: 15779
 	public Quaternion rightBottomRotation;
 
-	// Token: 0x04003D91 RID: 15761
+	// Token: 0x04003DA4 RID: 15780
 	public bool autoRecordEyeBoneTransforms;
 
-	// Token: 0x04003D92 RID: 15762
+	// Token: 0x04003DA5 RID: 15781
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float nextBlinkTime;
 
-	// Token: 0x04003D93 RID: 15763
+	// Token: 0x04003DA6 RID: 15782
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float blinkProgress;
 
-	// Token: 0x04003D94 RID: 15764
+	// Token: 0x04003DA7 RID: 15783
 	public bool debug;
 
-	// Token: 0x04003D95 RID: 15765
+	// Token: 0x04003DA8 RID: 15784
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public EntityAlive entityAlive;
 
-	// Token: 0x04003D96 RID: 15766
+	// Token: 0x04003DA9 RID: 15785
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public GameRandom random;
 
-	// Token: 0x04003D97 RID: 15767
+	// Token: 0x04003DAA RID: 15786
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 topOffset = new Vector3(0f, 0f, 0.007f);
 
-	// Token: 0x04003D98 RID: 15768
+	// Token: 0x04003DAB RID: 15787
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 topRotation = new Vector3(40f, 0f, 0f);
 
-	// Token: 0x04003D99 RID: 15769
+	// Token: 0x04003DAC RID: 15788
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 bottomRotation = new Vector3(-10f, 0f, -10f);
 
-	// Token: 0x04003D9A RID: 15770
+	// Token: 0x04003DAD RID: 15789
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public EyeLidController.BlinkState blinkState;
 
-	// Token: 0x02000A5F RID: 2655
+	// Token: 0x02000A61 RID: 2657
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum BlinkState
 	{
-		// Token: 0x04003D9C RID: 15772
+		// Token: 0x04003DAF RID: 15791
 		Open,
-		// Token: 0x04003D9D RID: 15773
+		// Token: 0x04003DB0 RID: 15792
 		Closing,
-		// Token: 0x04003D9E RID: 15774
+		// Token: 0x04003DB1 RID: 15793
 		Opening
 	}
 }

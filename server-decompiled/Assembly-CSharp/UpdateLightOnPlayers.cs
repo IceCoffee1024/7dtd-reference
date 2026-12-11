@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x0200132B RID: 4907
+// Token: 0x02001330 RID: 4912
 public class UpdateLightOnPlayers : UpdateLight
 {
-	// Token: 0x06009AD3 RID: 39635 RVA: 0x003AAA9C File Offset: 0x003A8C9C
+	// Token: 0x06009B0C RID: 39692 RVA: 0x003ACFC4 File Offset: 0x003AB1C4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -48,7 +48,7 @@ public class UpdateLightOnPlayers : UpdateLight
 		base.UpdateLighting(0.15f);
 	}
 
-	// Token: 0x06009AD4 RID: 39636 RVA: 0x003AABB5 File Offset: 0x003A8DB5
+	// Token: 0x06009B0D RID: 39693 RVA: 0x003AD0DD File Offset: 0x003AB2DD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnApplicationFocus(bool focusStatus)
 	{
@@ -56,33 +56,33 @@ public class UpdateLightOnPlayers : UpdateLight
 		this.isForceUpdate = true;
 	}
 
-	// Token: 0x06009AD5 RID: 39637 RVA: 0x003AABCB File Offset: 0x003A8DCB
+	// Token: 0x06009B0E RID: 39694 RVA: 0x003AD0F3 File Offset: 0x003AB2F3
 	public void ForceUpdate()
 	{
 		this.updateDelay = 0f;
 	}
 
-	// Token: 0x040074A5 RID: 29861
+	// Token: 0x040074C9 RID: 29897
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float cUpdateTime = 0.05f;
 
-	// Token: 0x040074A6 RID: 29862
+	// Token: 0x040074CA RID: 29898
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool isForceUpdate;
 
-	// Token: 0x040074A7 RID: 29863
+	// Token: 0x040074CB RID: 29899
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int forceUpdateFrame;
 
-	// Token: 0x040074A8 RID: 29864
+	// Token: 0x040074CC RID: 29900
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool lastFPV;
 
-	// Token: 0x040074A9 RID: 29865
+	// Token: 0x040074CD RID: 29901
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float updateDelay;

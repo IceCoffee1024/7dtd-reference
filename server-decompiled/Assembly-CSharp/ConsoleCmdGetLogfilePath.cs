@@ -3,19 +3,19 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000220 RID: 544
+// Token: 0x0200021F RID: 543
 [Preserve]
 public class ConsoleCmdGetLogfilePath : ConsoleCmdAbstract
 {
-	// Token: 0x06001061 RID: 4193 RVA: 0x00067BD0 File Offset: 0x00065DD0
+	// Token: 0x0600106B RID: 4203 RVA: 0x00067BAC File Offset: 0x00065DAC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "getlogpath", "glp" };
 	}
 
-	// Token: 0x17000182 RID: 386
-	// (get) Token: 0x06001062 RID: 4194 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000181 RID: 385
+	// (get) Token: 0x0600106C RID: 4204 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedInMainMenu
 	{
 		get
@@ -24,8 +24,8 @@ public class ConsoleCmdGetLogfilePath : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x17000183 RID: 387
-	// (get) Token: 0x06001063 RID: 4195 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000182 RID: 386
+	// (get) Token: 0x0600106D RID: 4205 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -34,8 +34,8 @@ public class ConsoleCmdGetLogfilePath : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x17000184 RID: 388
-	// (get) Token: 0x06001064 RID: 4196 RVA: 0x00061906 File Offset: 0x0005FB06
+	// Token: 0x17000183 RID: 387
+	// (get) Token: 0x0600106E RID: 4206 RVA: 0x000618E2 File Offset: 0x0005FAE2
 	public override int DefaultPermissionLevel
 	{
 		get
@@ -44,14 +44,14 @@ public class ConsoleCmdGetLogfilePath : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001065 RID: 4197 RVA: 0x00067BE8 File Offset: 0x00065DE8
+	// Token: 0x0600106F RID: 4207 RVA: 0x00067BC4 File Offset: 0x00065DC4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Get the path of the logfile the game currently writes to";
 	}
 
-	// Token: 0x06001066 RID: 4198 RVA: 0x00067BEF File Offset: 0x00065DEF
+	// Token: 0x06001070 RID: 4208 RVA: 0x00067BCB File Offset: 0x00065DCB
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output(Application.consoleLogPath);

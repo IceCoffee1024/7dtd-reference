@@ -4,11 +4,11 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Xml.Linq;
 
-// Token: 0x02000D24 RID: 3364
+// Token: 0x02000D25 RID: 3365
 public static class EventsFromXml
 {
-	// Token: 0x17000ACD RID: 2765
-	// (get) Token: 0x0600660E RID: 26126 RVA: 0x00283250 File Offset: 0x00281450
+	// Token: 0x17000ACE RID: 2766
+	// (get) Token: 0x0600662F RID: 26159 RVA: 0x002845C8 File Offset: 0x002827C8
 	public static DateTime Now
 	{
 		get
@@ -21,7 +21,7 @@ public static class EventsFromXml
 		}
 	}
 
-	// Token: 0x0600660F RID: 26127 RVA: 0x0028326E File Offset: 0x0028146E
+	// Token: 0x06006630 RID: 26160 RVA: 0x002845E6 File Offset: 0x002827E6
 	public static IEnumerator Load(XmlFile _xmlFile)
 	{
 		XElement root = _xmlFile.XmlDoc.Root;
@@ -41,7 +41,7 @@ public static class EventsFromXml
 		yield break;
 	}
 
-	// Token: 0x06006610 RID: 26128 RVA: 0x00283280 File Offset: 0x00281480
+	// Token: 0x06006631 RID: 26161 RVA: 0x002845F8 File Offset: 0x002827F8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void parseEvent(XElement _element)
 	{
@@ -159,7 +159,7 @@ public static class EventsFromXml
 		}
 	}
 
-	// Token: 0x06006611 RID: 26129 RVA: 0x00283624 File Offset: 0x00281824
+	// Token: 0x06006632 RID: 26162 RVA: 0x0028499C File Offset: 0x00282B9C
 	public static bool TryParseDate(string _dateString, out DateTime _date)
 	{
 		_dateString = _dateString.Trim();
@@ -177,19 +177,19 @@ public static class EventsFromXml
 		return true;
 	}
 
-	// Token: 0x06006612 RID: 26130 RVA: 0x0028368C File Offset: 0x0028188C
+	// Token: 0x06006633 RID: 26163 RVA: 0x00284A04 File Offset: 0x00282C04
 	public static DateTime ChangeYear(this DateTime _dt, int _newYear)
 	{
 		return _dt.AddYears(_newYear - _dt.Year);
 	}
 
-	// Token: 0x06006613 RID: 26131 RVA: 0x0028369E File Offset: 0x0028189E
+	// Token: 0x06006634 RID: 26164 RVA: 0x00284A16 File Offset: 0x00282C16
 	public static void Cleanup()
 	{
 		EventsFromXml.Events.Clear();
 	}
 
-	// Token: 0x06006614 RID: 26132 RVA: 0x002836AC File Offset: 0x002818AC
+	// Token: 0x06006635 RID: 26165 RVA: 0x00284A24 File Offset: 0x00282C24
 	[PublicizedFrom(EAccessModifier.Private)]
 	static EventsFromXml()
 	{
@@ -198,13 +198,13 @@ public static class EventsFromXml
 		EventsFromXml.specialDateHandlers["thanksgiving"] = new EventsFromXml.SpecialDateDelegate(EventsFromXml.ThanksgivingDate);
 	}
 
-	// Token: 0x06006615 RID: 26133 RVA: 0x00283728 File Offset: 0x00281928
+	// Token: 0x06006636 RID: 26166 RVA: 0x00284AA0 File Offset: 0x00282CA0
 	public static DateTime EasterDate(string _origString)
 	{
 		return EventsFromXml.EasterSunday(DateTime.Now.Year);
 	}
 
-	// Token: 0x06006616 RID: 26134 RVA: 0x00283748 File Offset: 0x00281948
+	// Token: 0x06006637 RID: 26167 RVA: 0x00284AC0 File Offset: 0x00282CC0
 	public static DateTime EasterSunday(int _year)
 	{
 		int num;
@@ -213,7 +213,7 @@ public static class EventsFromXml
 		return new DateTime(_year, num, num2);
 	}
 
-	// Token: 0x06006617 RID: 26135 RVA: 0x00283768 File Offset: 0x00281968
+	// Token: 0x06006638 RID: 26168 RVA: 0x00284AE0 File Offset: 0x00282CE0
 	public static void EasterSunday(int _year, out int _month, out int _day)
 	{
 		int num = _year % 19;
@@ -229,13 +229,13 @@ public static class EventsFromXml
 		}
 	}
 
-	// Token: 0x06006618 RID: 26136 RVA: 0x002837E8 File Offset: 0x002819E8
+	// Token: 0x06006639 RID: 26169 RVA: 0x00284B60 File Offset: 0x00282D60
 	public static DateTime FirstSundayOfAdvent(string _origString)
 	{
 		return EventsFromXml.FirstSundayOfAdvent(DateTime.Now.Year);
 	}
 
-	// Token: 0x06006619 RID: 26137 RVA: 0x00283808 File Offset: 0x00281A08
+	// Token: 0x0600663A RID: 26170 RVA: 0x00284B80 File Offset: 0x00282D80
 	public static DateTime FirstSundayOfAdvent(int _year)
 	{
 		int num = 4;
@@ -249,7 +249,7 @@ public static class EventsFromXml
 		return dateTime.AddDays((double)(-1 * (num * 7 + num2)));
 	}
 
-	// Token: 0x0600661A RID: 26138 RVA: 0x0028384C File Offset: 0x00281A4C
+	// Token: 0x0600663B RID: 26171 RVA: 0x00284BC4 File Offset: 0x00282DC4
 	public static DateTime ThanksgivingDate(string _origString)
 	{
 		DateTime dateTime = default(DateTime);
@@ -264,25 +264,25 @@ public static class EventsFromXml
 		return dateTime;
 	}
 
-	// Token: 0x04004F73 RID: 20339
+	// Token: 0x04004F86 RID: 20358
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string XMLName = "events.xml";
 
-	// Token: 0x04004F74 RID: 20340
+	// Token: 0x04004F87 RID: 20359
 	public static DateTime ForceTestDateTime = DateTime.MinValue;
 
-	// Token: 0x04004F75 RID: 20341
+	// Token: 0x04004F88 RID: 20360
 	public static readonly Dictionary<string, EventsFromXml.EventDefinition> Events = new CaseInsensitiveStringDictionary<EventsFromXml.EventDefinition>();
 
-	// Token: 0x04004F76 RID: 20342
+	// Token: 0x04004F89 RID: 20361
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Dictionary<string, EventsFromXml.SpecialDateDelegate> specialDateHandlers = new CaseInsensitiveStringDictionary<EventsFromXml.SpecialDateDelegate>();
 
-	// Token: 0x02000D25 RID: 3365
+	// Token: 0x02000D26 RID: 3366
 	public readonly struct EventDefinition
 	{
-		// Token: 0x17000ACE RID: 2766
-		// (get) Token: 0x0600661B RID: 26139 RVA: 0x00283894 File Offset: 0x00281A94
+		// Token: 0x17000ACF RID: 2767
+		// (get) Token: 0x0600663C RID: 26172 RVA: 0x00284C0C File Offset: 0x00282E0C
 		public bool Active
 		{
 			get
@@ -292,7 +292,7 @@ public static class EventsFromXml
 			}
 		}
 
-		// Token: 0x0600661C RID: 26140 RVA: 0x002838C3 File Offset: 0x00281AC3
+		// Token: 0x0600663D RID: 26173 RVA: 0x00284C3B File Offset: 0x00282E3B
 		public EventDefinition(string _name, DateTime _start, DateTime _end)
 		{
 			this.Name = _name;
@@ -300,18 +300,18 @@ public static class EventsFromXml
 			this.End = _end;
 		}
 
-		// Token: 0x04004F77 RID: 20343
+		// Token: 0x04004F8A RID: 20362
 		public readonly string Name;
 
-		// Token: 0x04004F78 RID: 20344
+		// Token: 0x04004F8B RID: 20363
 		public readonly DateTime Start;
 
-		// Token: 0x04004F79 RID: 20345
+		// Token: 0x04004F8C RID: 20364
 		public readonly DateTime End;
 	}
 
-	// Token: 0x02000D26 RID: 3366
-	// (Invoke) Token: 0x0600661E RID: 26142
+	// Token: 0x02000D27 RID: 3367
+	// (Invoke) Token: 0x0600663F RID: 26175
 	[PublicizedFrom(EAccessModifier.Private)]
 	public delegate DateTime SpecialDateDelegate(string _origString);
 }

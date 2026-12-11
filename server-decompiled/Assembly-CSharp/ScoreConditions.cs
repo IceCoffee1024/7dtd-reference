@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x02000470 RID: 1136
+// Token: 0x0200046F RID: 1135
 [Flags]
 public enum ScoreConditions
 {
-	// Token: 0x040017D3 RID: 6099
+	// Token: 0x040017D6 RID: 6102
 	MagnumKill = 2
 }

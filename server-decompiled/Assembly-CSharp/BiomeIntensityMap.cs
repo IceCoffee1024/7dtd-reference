@@ -1,21 +1,21 @@
 ﻿using System;
 using System.IO;
 
-// Token: 0x02000C5F RID: 3167
+// Token: 0x02000C60 RID: 3168
 public class BiomeIntensityMap
 {
-	// Token: 0x06005FC8 RID: 24520 RVA: 0x0000640C File Offset: 0x0000460C
+	// Token: 0x06005FE9 RID: 24553 RVA: 0x0000640C File Offset: 0x0000460C
 	public BiomeIntensityMap()
 	{
 	}
 
-	// Token: 0x06005FC9 RID: 24521 RVA: 0x00260CC4 File Offset: 0x0025EEC4
+	// Token: 0x06005FEA RID: 24554 RVA: 0x00262048 File Offset: 0x00260248
 	public BiomeIntensityMap(int _w, int _h)
 	{
 		this.intensities = new ArrayWithOffset<BiomeIntensity>(_w, _h);
 	}
 
-	// Token: 0x06005FCA RID: 24522 RVA: 0x00260CDC File Offset: 0x0025EEDC
+	// Token: 0x06005FEB RID: 24555 RVA: 0x00262060 File Offset: 0x00260260
 	public void Load(string _worldName)
 	{
 		try
@@ -61,7 +61,7 @@ public class BiomeIntensityMap
 		}
 	}
 
-	// Token: 0x06005FCB RID: 24523 RVA: 0x00260E6C File Offset: 0x0025F06C
+	// Token: 0x06005FEC RID: 24556 RVA: 0x002621F0 File Offset: 0x002603F0
 	public void Save(string _worldPath)
 	{
 		try
@@ -98,7 +98,7 @@ public class BiomeIntensityMap
 		}
 	}
 
-	// Token: 0x06005FCC RID: 24524 RVA: 0x00260F8C File Offset: 0x0025F18C
+	// Token: 0x06005FED RID: 24557 RVA: 0x00262310 File Offset: 0x00260510
 	public void SetBiomeIntensity(int _x, int _y, BiomeIntensity _bi)
 	{
 		if (this.intensities != null && this.intensities.Contains(_x, _y))
@@ -107,7 +107,7 @@ public class BiomeIntensityMap
 		}
 	}
 
-	// Token: 0x06005FCD RID: 24525 RVA: 0x00260FB3 File Offset: 0x0025F1B3
+	// Token: 0x06005FEE RID: 24558 RVA: 0x00262337 File Offset: 0x00260537
 	public BiomeIntensity GetBiomeIntensity(int _x, int _y)
 	{
 		if (this.intensities != null && this.intensities.Contains(_x, _y))
@@ -117,7 +117,7 @@ public class BiomeIntensityMap
 		return BiomeIntensity.Default;
 	}
 
-	// Token: 0x04004B54 RID: 19284
+	// Token: 0x04004B67 RID: 19303
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ArrayWithOffset<BiomeIntensity> intensities;
 }

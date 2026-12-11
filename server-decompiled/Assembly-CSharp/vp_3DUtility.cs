@@ -1,23 +1,23 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020015B3 RID: 5555
+// Token: 0x020015B8 RID: 5560
 public static class vp_3DUtility
 {
-	// Token: 0x0600AD3A RID: 44346 RVA: 0x004090CC File Offset: 0x004072CC
+	// Token: 0x0600AD73 RID: 44403 RVA: 0x0040B8AC File Offset: 0x00409AAC
 	public static Vector3 HorizontalVector(Vector3 value)
 	{
 		value.y = 0f;
 		return value;
 	}
 
-	// Token: 0x0600AD3B RID: 44347 RVA: 0x004090DC File Offset: 0x004072DC
+	// Token: 0x0600AD74 RID: 44404 RVA: 0x0040B8BC File Offset: 0x00409ABC
 	public static Vector3 RandomHorizontalDirection()
 	{
 		return (global::UnityEngine.Random.rotation * Vector3.up).normalized;
 	}
 
-	// Token: 0x0600AD3C RID: 44348 RVA: 0x00409100 File Offset: 0x00407300
+	// Token: 0x0600AD75 RID: 44405 RVA: 0x0040B8E0 File Offset: 0x00409AE0
 	public static bool OnScreen(Camera camera, Renderer renderer, Vector3 worldPosition, out Vector3 screenPosition)
 	{
 		screenPosition = Vector2.zero;
@@ -29,7 +29,7 @@ public static class vp_3DUtility
 		return screenPosition.z >= 0f;
 	}
 
-	// Token: 0x0600AD3D RID: 44349 RVA: 0x00409158 File Offset: 0x00407358
+	// Token: 0x0600AD76 RID: 44406 RVA: 0x0040B938 File Offset: 0x00409B38
 	public static bool InLineOfSight(Vector3 from, Transform target, Vector3 targetOffset, int layerMask)
 	{
 		RaycastHit raycastHit;
@@ -37,20 +37,20 @@ public static class vp_3DUtility
 		return raycastHit.collider == null || raycastHit.collider.transform.root == target;
 	}
 
-	// Token: 0x0600AD3E RID: 44350 RVA: 0x004091A6 File Offset: 0x004073A6
+	// Token: 0x0600AD77 RID: 44407 RVA: 0x0040B986 File Offset: 0x00409B86
 	public static bool WithinRange(Vector3 from, Vector3 to, float range, out float distance)
 	{
 		distance = Vector3.Distance(from, to);
 		return distance <= range;
 	}
 
-	// Token: 0x0600AD3F RID: 44351 RVA: 0x004091BC File Offset: 0x004073BC
+	// Token: 0x0600AD78 RID: 44408 RVA: 0x0040B99C File Offset: 0x00409B9C
 	public static float DistanceToRay(Ray ray, Vector3 point)
 	{
 		return Vector3.Cross(ray.direction, point - ray.origin).magnitude;
 	}
 
-	// Token: 0x0600AD40 RID: 44352 RVA: 0x004091EC File Offset: 0x004073EC
+	// Token: 0x0600AD79 RID: 44409 RVA: 0x0040B9CC File Offset: 0x00409BCC
 	public static float LookAtAngle(Vector3 fromPosition, Vector3 fromForward, Vector3 toPosition)
 	{
 		if (Vector3.Cross(fromForward, (toPosition - fromPosition).normalized).y >= 0f)
@@ -60,13 +60,13 @@ public static class vp_3DUtility
 		return -Vector3.Angle(fromForward, (toPosition - fromPosition).normalized);
 	}
 
-	// Token: 0x0600AD41 RID: 44353 RVA: 0x00409246 File Offset: 0x00407446
+	// Token: 0x0600AD7A RID: 44410 RVA: 0x0040BA26 File Offset: 0x00409C26
 	public static float LookAtAngleHorizontal(Vector3 fromPosition, Vector3 fromForward, Vector3 toPosition)
 	{
 		return vp_3DUtility.LookAtAngle(vp_3DUtility.HorizontalVector(fromPosition), vp_3DUtility.HorizontalVector(fromForward), vp_3DUtility.HorizontalVector(toPosition));
 	}
 
-	// Token: 0x0600AD42 RID: 44354 RVA: 0x00409260 File Offset: 0x00407460
+	// Token: 0x0600AD7B RID: 44411 RVA: 0x0040BA40 File Offset: 0x00409C40
 	public static float AngleAroundAxis(Vector3 dirA, Vector3 dirB, Vector3 axis)
 	{
 		dirA -= Vector3.Project(dirA, axis);
@@ -74,7 +74,7 @@ public static class vp_3DUtility
 		return Vector3.Angle(dirA, dirB) * (float)((Vector3.Dot(axis, Vector3.Cross(dirA, dirB)) < 0f) ? (-1) : 1);
 	}
 
-	// Token: 0x0600AD43 RID: 44355 RVA: 0x004092AC File Offset: 0x004074AC
+	// Token: 0x0600AD7C RID: 44412 RVA: 0x0040BA8C File Offset: 0x00409C8C
 	public static Quaternion GetBoneLookRotationInWorldSpace(Quaternion originalRotation, Quaternion parentRotation, Vector3 worldLookDir, float amount, Vector3 referenceLookDir, Vector3 referenceUpDir, Quaternion relativeWorldSpaceDifference)
 	{
 		Vector3 vector = Quaternion.Inverse(parentRotation) * worldLookDir.normalized;
@@ -87,7 +87,7 @@ public static class vp_3DUtility
 		return Quaternion.Lerp(Quaternion.identity, parentRotation * Quaternion.LookRotation(vector3, vector4) * Quaternion.Inverse(parentRotation * Quaternion.LookRotation(referenceLookDir, referenceUpDir)), amount) * originalRotation * relativeWorldSpaceDifference;
 	}
 
-	// Token: 0x0600AD44 RID: 44356 RVA: 0x0040936C File Offset: 0x0040756C
+	// Token: 0x0600AD7D RID: 44413 RVA: 0x0040BB4C File Offset: 0x00409D4C
 	public static GameObject DebugPrimitive(PrimitiveType primitiveType, Vector3 scale, Color color, Vector3 pivotOffset, Transform parent = null)
 	{
 		GameObject gameObject = null;
@@ -125,13 +125,13 @@ public static class vp_3DUtility
 		return gameObject;
 	}
 
-	// Token: 0x0600AD45 RID: 44357 RVA: 0x0040947F File Offset: 0x0040767F
+	// Token: 0x0600AD7E RID: 44414 RVA: 0x0040BC5F File Offset: 0x00409E5F
 	public static GameObject DebugPointer(Transform parent = null)
 	{
 		return vp_3DUtility.DebugPrimitive(PrimitiveType.Sphere, new Vector3(0.01f, 0.01f, 3f), new Color(1f, 1f, 0f, 0.75f), Vector3.forward, parent);
 	}
 
-	// Token: 0x0600AD46 RID: 44358 RVA: 0x004094BA File Offset: 0x004076BA
+	// Token: 0x0600AD7F RID: 44415 RVA: 0x0040BC9A File Offset: 0x00409E9A
 	public static GameObject DebugBall(Transform parent = null)
 	{
 		return vp_3DUtility.DebugPrimitive(PrimitiveType.Sphere, Vector3.one * 0.25f, new Color(1f, 0f, 0f, 0.5f), Vector3.zero, parent);

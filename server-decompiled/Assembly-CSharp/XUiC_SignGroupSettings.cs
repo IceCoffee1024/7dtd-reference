@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200105A RID: 4186
+// Token: 0x0200105C RID: 4188
 [Preserve]
 public class XUiC_SignGroupSettings : XUiC_SignLayerSettings
 {
-	// Token: 0x0600845C RID: 33884 RVA: 0x003283C0 File Offset: 0x003265C0
+	// Token: 0x06008482 RID: 33922 RVA: 0x00329CE8 File Offset: 0x00327EE8
 	public override void Init()
 	{
 		base.Init();
@@ -59,7 +59,7 @@ public class XUiC_SignGroupSettings : XUiC_SignLayerSettings
 		};
 	}
 
-	// Token: 0x0600845D RID: 33885 RVA: 0x00328560 File Offset: 0x00326760
+	// Token: 0x06008483 RID: 33923 RVA: 0x00329E88 File Offset: 0x00328088
 	public void SetAffectModeVisual(XUiC_SignEditorWindow.AffectMode mode)
 	{
 		bool flag = mode == XUiC_SignEditorWindow.AffectMode.Children;
@@ -68,7 +68,7 @@ public class XUiC_SignGroupSettings : XUiC_SignLayerSettings
 		this.btnAffectPivot.Button.Selected = flag2;
 	}
 
-	// Token: 0x0600845E RID: 33886 RVA: 0x0032859C File Offset: 0x0032679C
+	// Token: 0x06008484 RID: 33924 RVA: 0x00329EC4 File Offset: 0x003280C4
 	public override void SetLayer(SignData.SignLayer layer)
 	{
 		this.currentLayer = layer as SignData.GroupSignLayer;
@@ -86,7 +86,7 @@ public class XUiC_SignGroupSettings : XUiC_SignLayerSettings
 		this.cbxDilateOffset.Value = (double)this.currentLayer.dilateOffset;
 	}
 
-	// Token: 0x0600845F RID: 33887 RVA: 0x00328658 File Offset: 0x00326858
+	// Token: 0x06008485 RID: 33925 RVA: 0x00329F80 File Offset: 0x00328180
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnValueChangedGeneric(string _changeDescription)
 	{
@@ -111,7 +111,7 @@ public class XUiC_SignGroupSettings : XUiC_SignLayerSettings
 		onLayerSettingsChanged();
 	}
 
-	// Token: 0x06008460 RID: 33888 RVA: 0x003286F0 File Offset: 0x003268F0
+	// Token: 0x06008486 RID: 33926 RVA: 0x0032A018 File Offset: 0x00328218
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnBakeColor_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -134,7 +134,7 @@ public class XUiC_SignGroupSettings : XUiC_SignLayerSettings
 		onLayerSettingsChanged();
 	}
 
-	// Token: 0x06008461 RID: 33889 RVA: 0x0032874C File Offset: 0x0032694C
+	// Token: 0x06008487 RID: 33927 RVA: 0x0032A074 File Offset: 0x00328274
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnBakeOffsets_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -157,7 +157,7 @@ public class XUiC_SignGroupSettings : XUiC_SignLayerSettings
 		onLayerSettingsChanged();
 	}
 
-	// Token: 0x06008462 RID: 33890 RVA: 0x003287AC File Offset: 0x003269AC
+	// Token: 0x06008488 RID: 33928 RVA: 0x0032A0D4 File Offset: 0x003282D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void BakeColorRecursive(SignData.GroupSignLayer group, List<SignDataManager.ColorOperation> colorOps)
 	{
@@ -191,7 +191,7 @@ public class XUiC_SignGroupSettings : XUiC_SignLayerSettings
 		group.renderSettings.color = Color.white;
 	}
 
-	// Token: 0x06008463 RID: 33891 RVA: 0x003288C8 File Offset: 0x00326AC8
+	// Token: 0x06008489 RID: 33929 RVA: 0x0032A1F0 File Offset: 0x003283F0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void BakeOffsetsRecursive(SignData.GroupSignLayer group, SignDataManager.GroupOffsets offsets)
 	{
@@ -236,42 +236,42 @@ public class XUiC_SignGroupSettings : XUiC_SignLayerSettings
 		group.dilateOffset = 0f;
 	}
 
-	// Token: 0x04006243 RID: 25155
+	// Token: 0x04006258 RID: 25176
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SimpleButton btnBakeColor;
 
-	// Token: 0x04006244 RID: 25156
+	// Token: 0x04006259 RID: 25177
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SimpleButton btnBakeOffsets;
 
-	// Token: 0x04006245 RID: 25157
+	// Token: 0x0400625A RID: 25178
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SimpleButton btnAffectChildren;
 
-	// Token: 0x04006246 RID: 25158
+	// Token: 0x0400625B RID: 25179
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SimpleButton btnAffectPivot;
 
-	// Token: 0x04006247 RID: 25159
+	// Token: 0x0400625C RID: 25180
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxList<string> cbxColorMode;
 
-	// Token: 0x04006248 RID: 25160
+	// Token: 0x0400625D RID: 25181
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxList<string> cbxOffsetTarget;
 
-	// Token: 0x04006249 RID: 25161
+	// Token: 0x0400625E RID: 25182
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxSoftnessOffset;
 
-	// Token: 0x0400624A RID: 25162
+	// Token: 0x0400625F RID: 25183
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxDilateOffset;
 
-	// Token: 0x0400624B RID: 25163
+	// Token: 0x04006260 RID: 25184
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SignData.GroupSignLayer currentLayer;
 
-	// Token: 0x0400624C RID: 25164
+	// Token: 0x04006261 RID: 25185
 	public Action<XUiC_SignEditorWindow.AffectMode> OnAffectModePressed;
 }

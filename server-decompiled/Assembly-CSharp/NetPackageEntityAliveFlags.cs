@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020007E6 RID: 2022
+// Token: 0x020007E7 RID: 2023
 [Preserve]
 public class NetPackageEntityAliveFlags : NetPackageEntityTargeted
 {
-	// Token: 0x06003BAD RID: 15277 RVA: 0x0018040C File Offset: 0x0017E60C
+	// Token: 0x06003BCC RID: 15308 RVA: 0x00180CB8 File Offset: 0x0017EEB8
 	public NetPackageEntityAliveFlags Setup(EntityAlive _entity)
 	{
 		base.Setup(_entity.entityId);
@@ -41,21 +41,21 @@ public class NetPackageEntityAliveFlags : NetPackageEntityTargeted
 		return this;
 	}
 
-	// Token: 0x06003BAE RID: 15278 RVA: 0x001804DE File Offset: 0x0017E6DE
+	// Token: 0x06003BCD RID: 15309 RVA: 0x00180D8A File Offset: 0x0017EF8A
 	public override void read(PooledBinaryReader _reader)
 	{
 		base.read(_reader);
 		this.flags = _reader.ReadUInt16();
 	}
 
-	// Token: 0x06003BAF RID: 15279 RVA: 0x001804F3 File Offset: 0x0017E6F3
+	// Token: 0x06003BCE RID: 15310 RVA: 0x00180D9F File Offset: 0x0017EF9F
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
 		_writer.Write(this.flags);
 	}
 
-	// Token: 0x06003BB0 RID: 15280 RVA: 0x00180508 File Offset: 0x0017E708
+	// Token: 0x06003BCF RID: 15311 RVA: 0x00180DB4 File Offset: 0x0017EFB4
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -86,43 +86,43 @@ public class NetPackageEntityAliveFlags : NetPackageEntityTargeted
 		}
 	}
 
-	// Token: 0x04003090 RID: 12432
+	// Token: 0x040030A2 RID: 12450
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const ushort cFApproachingEnemy = 1;
 
-	// Token: 0x04003091 RID: 12433
+	// Token: 0x040030A3 RID: 12451
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const ushort cFApproachingPlayer = 2;
 
-	// Token: 0x04003092 RID: 12434
+	// Token: 0x040030A4 RID: 12452
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const ushort cFAimingGun = 4;
 
-	// Token: 0x04003093 RID: 12435
+	// Token: 0x040030A5 RID: 12453
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const ushort cFSpawned = 8;
 
-	// Token: 0x04003094 RID: 12436
+	// Token: 0x040030A6 RID: 12454
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const ushort cFJumping = 16;
 
-	// Token: 0x04003095 RID: 12437
+	// Token: 0x040030A7 RID: 12455
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const ushort cFIsBreakingBlocks = 32;
 
-	// Token: 0x04003096 RID: 12438
+	// Token: 0x040030A8 RID: 12456
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const ushort cFIsAlert = 64;
 
-	// Token: 0x04003097 RID: 12439
+	// Token: 0x040030A9 RID: 12457
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const ushort cFIsGodMode = 128;
 
-	// Token: 0x04003098 RID: 12440
+	// Token: 0x040030AA RID: 12458
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const ushort cFCrouching = 256;
 
-	// Token: 0x04003099 RID: 12441
+	// Token: 0x040030AB RID: 12459
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ushort flags;
 }

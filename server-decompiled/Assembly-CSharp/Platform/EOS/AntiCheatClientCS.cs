@@ -5,17 +5,17 @@ using Epic.OnlineServices.AntiCheatClient;
 
 namespace Platform.EOS
 {
-	// Token: 0x02001D3C RID: 7484
+	// Token: 0x02001D5D RID: 7517
 	public class AntiCheatClientCS
 	{
-		// Token: 0x0600DDBC RID: 56764 RVA: 0x004ED0F0 File Offset: 0x004EB2F0
+		// Token: 0x0600DE8E RID: 56974 RVA: 0x004F1614 File Offset: 0x004EF814
 		public AntiCheatClientCS(IPlatform _owner, AntiCheatClientInterface _antiCheatInterface)
 		{
 			this.owner = _owner;
 			this.antiCheatInterface = _antiCheatInterface;
 		}
 
-		// Token: 0x0600DDBD RID: 56765 RVA: 0x004ED108 File Offset: 0x004EB308
+		// Token: 0x0600DE8F RID: 56975 RVA: 0x004F162C File Offset: 0x004EF82C
 		public void Activate()
 		{
 			AddNotifyMessageToServerOptions addNotifyMessageToServerOptions = default(AddNotifyMessageToServerOptions);
@@ -26,7 +26,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DDBE RID: 56766 RVA: 0x004ED16C File Offset: 0x004EB36C
+		// Token: 0x0600DE90 RID: 56976 RVA: 0x004F1690 File Offset: 0x004EF890
 		public void Deactivate()
 		{
 			if (this.handleMessageToServerID != 0UL)
@@ -36,7 +36,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DDBF RID: 56767 RVA: 0x004ED190 File Offset: 0x004EB390
+		// Token: 0x0600DE91 RID: 56977 RVA: 0x004F16B4 File Offset: 0x004EF8B4
 		public void ConnectToServer(Action _onNoAntiCheatOrConnectionComplete, Action<string> _onConnectionFailed)
 		{
 			ProductUserId productUserId = ((UserIdentifierEos)this.owner.User.PlatformUserId).ProductUserId;
@@ -66,7 +66,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DDC0 RID: 56768 RVA: 0x004ED24C File Offset: 0x004EB44C
+		// Token: 0x0600DE92 RID: 56978 RVA: 0x004F1770 File Offset: 0x004EF970
 		public void HandleMessageFromServer(byte[] _data)
 		{
 			if (AntiCheatCommon.DebugEacVerbose)
@@ -90,7 +90,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DDC1 RID: 56769 RVA: 0x004ED2EC File Offset: 0x004EB4EC
+		// Token: 0x0600DE93 RID: 56979 RVA: 0x004F1810 File Offset: 0x004EFA10
 		public void DisconnectFromServer()
 		{
 			Log.Out("[EOS-ACC] Disconnected from game server");
@@ -108,7 +108,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DDC2 RID: 56770 RVA: 0x004ED368 File Offset: 0x004EB568
+		// Token: 0x0600DE94 RID: 56980 RVA: 0x004F188C File Offset: 0x004EFA8C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void handleMessageToServer(ref OnMessageToServerCallbackInfo _data)
 		{
@@ -119,7 +119,7 @@ namespace Platform.EOS
 			SingletonMonoBehaviour<ConnectionManager>.Instance.SendToServer(NetPackageManager.GetPackage<NetPackageEAC>().Setup(_data.MessageData.Count, _data.MessageData.Array), false);
 		}
 
-		// Token: 0x0600DDC3 RID: 56771 RVA: 0x004ED3D0 File Offset: 0x004EB5D0
+		// Token: 0x0600DE95 RID: 56981 RVA: 0x004F18F4 File Offset: 0x004EFAF4
 		public bool EncryptStream(ClientInfo _cInfo, MemoryStream _stream)
 		{
 			int num = (int)_stream.Length;
@@ -156,7 +156,7 @@ namespace Platform.EOS
 			return true;
 		}
 
-		// Token: 0x0600DDC4 RID: 56772 RVA: 0x004ED4E8 File Offset: 0x004EB6E8
+		// Token: 0x0600DE96 RID: 56982 RVA: 0x004F1A0C File Offset: 0x004EFC0C
 		public bool DecryptStream(ClientInfo _cInfo, MemoryStream _stream)
 		{
 			int num = (int)_stream.Length;
@@ -182,7 +182,7 @@ namespace Platform.EOS
 			}
 			catch (Exception ex)
 			{
-				Log.Exception(ex);
+				Log.Exception(ex, "Failed to write to stream", "EOS-ACC", new SdtdErrorCodes?(SdtdErrorCodes.StreamWriteError));
 			}
 			_stream.Position = 0L;
 			MemoryPools.poolByte.Free(array);
@@ -199,15 +199,15 @@ namespace Platform.EOS
 			return true;
 		}
 
-		// Token: 0x0400A76C RID: 42860
+		// Token: 0x0400A802 RID: 43010
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IPlatform owner;
 
-		// Token: 0x0400A76D RID: 42861
+		// Token: 0x0400A803 RID: 43011
 		[PublicizedFrom(EAccessModifier.Private)]
 		public AntiCheatClientInterface antiCheatInterface;
 
-		// Token: 0x0400A76E RID: 42862
+		// Token: 0x0400A804 RID: 43012
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ulong handleMessageToServerID;
 	}

@@ -2,11 +2,11 @@
 using System.Xml.Linq;
 using UnityEngine.Scripting;
 
-// Token: 0x020006D2 RID: 1746
+// Token: 0x020006D1 RID: 1745
 [Preserve]
 public class MinEventActionAnimatorSetBool : MinEventActionTargetedBase
 {
-	// Token: 0x0600365A RID: 13914 RVA: 0x001669C4 File Offset: 0x00164BC4
+	// Token: 0x06003671 RID: 13937 RVA: 0x00166F9C File Offset: 0x0016519C
 	public override void Execute(MinEventParams _params)
 	{
 		for (int i = 0; i < this.targets.Count; i++)
@@ -18,7 +18,7 @@ public class MinEventActionAnimatorSetBool : MinEventActionTargetedBase
 		}
 	}
 
-	// Token: 0x0600365B RID: 13915 RVA: 0x00166A48 File Offset: 0x00164C48
+	// Token: 0x06003672 RID: 13938 RVA: 0x00167020 File Offset: 0x00165220
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -39,11 +39,11 @@ public class MinEventActionAnimatorSetBool : MinEventActionTargetedBase
 		return flag;
 	}
 
-	// Token: 0x04002BB8 RID: 11192
+	// Token: 0x04002BC2 RID: 11202
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string property;
 
-	// Token: 0x04002BB9 RID: 11193
+	// Token: 0x04002BC3 RID: 11203
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool value;
 }

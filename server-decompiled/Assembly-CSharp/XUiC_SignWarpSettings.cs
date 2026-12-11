@@ -1,19 +1,19 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02001061 RID: 4193
+// Token: 0x02001063 RID: 4195
 [Preserve]
 public abstract class XUiC_SignWarpSettings : XUiC_SignLayerSettings
 {
-	// Token: 0x17000F97 RID: 3991
-	// (get) Token: 0x060084A1 RID: 33953
+	// Token: 0x17000F9A RID: 3994
+	// (get) Token: 0x060084C7 RID: 33991
 	public abstract SignData.SignWarp CurrentWarp
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
 		get;
 	}
 
-	// Token: 0x060084A2 RID: 33954 RVA: 0x0032A376 File Offset: 0x00328576
+	// Token: 0x060084C8 RID: 33992 RVA: 0x0032BC9E File Offset: 0x00329E9E
 	public override void Init()
 	{
 		base.Init();
@@ -21,7 +21,7 @@ public abstract class XUiC_SignWarpSettings : XUiC_SignLayerSettings
 		this.btnRemove.OnPressed += this.BtnRemove_OnPressed;
 	}
 
-	// Token: 0x060084A3 RID: 33955 RVA: 0x0032A3AC File Offset: 0x003285AC
+	// Token: 0x060084C9 RID: 33993 RVA: 0x0032BCD4 File Offset: 0x00329ED4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnRemove_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -60,29 +60,29 @@ public abstract class XUiC_SignWarpSettings : XUiC_SignLayerSettings
 		onWarpRemoved();
 	}
 
-	// Token: 0x060084A4 RID: 33956
+	// Token: 0x060084CA RID: 33994
 	public abstract void SetWarp(SignData.SignWarp warp);
 
-	// Token: 0x060084A5 RID: 33957 RVA: 0x0032A473 File Offset: 0x00328673
+	// Token: 0x060084CB RID: 33995 RVA: 0x0032BD9B File Offset: 0x00329F9B
 	public override void SetLayer(SignData.SignLayer layer)
 	{
 		this.currentLayer = layer;
 	}
 
-	// Token: 0x060084A6 RID: 33958 RVA: 0x00328A34 File Offset: 0x00326C34
+	// Token: 0x060084CC RID: 33996 RVA: 0x0032A35C File Offset: 0x0032855C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiC_SignWarpSettings()
 	{
 	}
 
-	// Token: 0x0400627E RID: 25214
+	// Token: 0x04006293 RID: 25235
 	public Action OnWarpRemoved;
 
-	// Token: 0x0400627F RID: 25215
+	// Token: 0x04006294 RID: 25236
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public SignData.SignLayer currentLayer;
 
-	// Token: 0x04006280 RID: 25216
+	// Token: 0x04006295 RID: 25237
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiC_SimpleButton btnRemove;
 }

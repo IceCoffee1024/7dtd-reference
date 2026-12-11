@@ -5,12 +5,12 @@ using Newtonsoft.Json;
 
 namespace Services.Analytics.Events
 {
-	// Token: 0x020016C8 RID: 5832
+	// Token: 0x020016D7 RID: 5847
 	[EventTitle("Player Join Server")]
 	public class PlayerJoinServerEventData : BaseEventData
 	{
-		// Token: 0x17001679 RID: 5753
-		// (get) Token: 0x0600B671 RID: 46705 RVA: 0x0043DFFF File Offset: 0x0043C1FF
+		// Token: 0x17001693 RID: 5779
+		// (get) Token: 0x0600B6DE RID: 46814 RVA: 0x004410B9 File Offset: 0x0043F2B9
 		public override string EventType
 		{
 			get
@@ -19,110 +19,122 @@ namespace Services.Analytics.Events
 			}
 		}
 
-		// Token: 0x1700167A RID: 5754
-		// (get) Token: 0x0600B672 RID: 46706 RVA: 0x0043E006 File Offset: 0x0043C206
-		// (set) Token: 0x0600B673 RID: 46707 RVA: 0x0043E00E File Offset: 0x0043C20E
+		// Token: 0x17001694 RID: 5780
+		// (get) Token: 0x0600B6DF RID: 46815 RVA: 0x004410C0 File Offset: 0x0043F2C0
+		// (set) Token: 0x0600B6E0 RID: 46816 RVA: 0x004410C8 File Offset: 0x0043F2C8
 		[JsonProperty(PropertyName = "server_id")]
 		[Description("Id of the connected server")]
 		public string ServerId { get; set; }
 
-		// Token: 0x1700167B RID: 5755
-		// (get) Token: 0x0600B674 RID: 46708 RVA: 0x0043E017 File Offset: 0x0043C217
-		// (set) Token: 0x0600B675 RID: 46709 RVA: 0x0043E01F File Offset: 0x0043C21F
+		// Token: 0x17001695 RID: 5781
+		// (get) Token: 0x0600B6E1 RID: 46817 RVA: 0x004410D1 File Offset: 0x0043F2D1
+		// (set) Token: 0x0600B6E2 RID: 46818 RVA: 0x004410D9 File Offset: 0x0043F2D9
 		[JsonProperty(PropertyName = "save_id")]
 		[Description("Unique Id of the world save")]
 		public string SaveId { get; set; }
 
-		// Token: 0x1700167C RID: 5756
-		// (get) Token: 0x0600B676 RID: 46710 RVA: 0x0043E028 File Offset: 0x0043C228
-		// (set) Token: 0x0600B677 RID: 46711 RVA: 0x0043E030 File Offset: 0x0043C230
+		// Token: 0x17001696 RID: 5782
+		// (get) Token: 0x0600B6E3 RID: 46819 RVA: 0x004410E2 File Offset: 0x0043F2E2
+		// (set) Token: 0x0600B6E4 RID: 46820 RVA: 0x004410EA File Offset: 0x0043F2EA
 		[JsonProperty(PropertyName = "server_join_ts")]
 		[DateTimeFormat]
 		[Description("Whenever the player joins the server")]
 		public string ServerJoinTimestamp { get; set; }
 
-		// Token: 0x1700167D RID: 5757
-		// (get) Token: 0x0600B678 RID: 46712 RVA: 0x0043E039 File Offset: 0x0043C239
-		// (set) Token: 0x0600B679 RID: 46713 RVA: 0x0043E041 File Offset: 0x0043C241
+		// Token: 0x17001697 RID: 5783
+		// (get) Token: 0x0600B6E5 RID: 46821 RVA: 0x004410F3 File Offset: 0x0043F2F3
+		// (set) Token: 0x0600B6E6 RID: 46822 RVA: 0x004410FB File Offset: 0x0043F2FB
 		[JsonProperty(PropertyName = "online_players")]
 		[Description("Number of players on the server (inclusive)")]
 		public int? OnlinePlayers { get; set; }
 
-		// Token: 0x1700167E RID: 5758
-		// (get) Token: 0x0600B67A RID: 46714 RVA: 0x0043E04A File Offset: 0x0043C24A
-		// (set) Token: 0x0600B67B RID: 46715 RVA: 0x0043E052 File Offset: 0x0043C252
+		// Token: 0x17001698 RID: 5784
+		// (get) Token: 0x0600B6E7 RID: 46823 RVA: 0x00441104 File Offset: 0x0043F304
+		// (set) Token: 0x0600B6E8 RID: 46824 RVA: 0x0044110C File Offset: 0x0043F30C
 		[JsonProperty(PropertyName = "server_join_source")]
 		[Description("How the player joined the server")]
 		public string ServerJoinSource { get; set; }
 
-		// Token: 0x1700167F RID: 5759
-		// (get) Token: 0x0600B67C RID: 46716 RVA: 0x0043E05B File Offset: 0x0043C25B
-		// (set) Token: 0x0600B67D RID: 46717 RVA: 0x0043E063 File Offset: 0x0043C263
+		// Token: 0x17001699 RID: 5785
+		// (get) Token: 0x0600B6E9 RID: 46825 RVA: 0x00441115 File Offset: 0x0043F315
+		// (set) Token: 0x0600B6EA RID: 46826 RVA: 0x0044111D File Offset: 0x0043F31D
 		[JsonProperty(PropertyName = "local_mods")]
 		[Description("List of active mods with name, display name and description. Limited to the first 100")]
 		public object LocalMods { get; set; }
 
-		// Token: 0x17001680 RID: 5760
-		// (get) Token: 0x0600B67E RID: 46718 RVA: 0x0043E06C File Offset: 0x0043C26C
-		// (set) Token: 0x0600B67F RID: 46719 RVA: 0x0043E074 File Offset: 0x0043C274
+		// Token: 0x1700169A RID: 5786
+		// (get) Token: 0x0600B6EB RID: 46827 RVA: 0x00441126 File Offset: 0x0043F326
+		// (set) Token: 0x0600B6EC RID: 46828 RVA: 0x0044112E File Offset: 0x0043F32E
 		[JsonProperty(PropertyName = "has_modified_xml_files")]
 		[Description("Are the hashes different than the stock file hashes?")]
 		public bool? HasModifiedXML { get; set; }
 
-		// Token: 0x17001681 RID: 5761
-		// (get) Token: 0x0600B680 RID: 46720 RVA: 0x0043E07D File Offset: 0x0043C27D
-		// (set) Token: 0x0600B681 RID: 46721 RVA: 0x0043E085 File Offset: 0x0043C285
+		// Token: 0x1700169B RID: 5787
+		// (get) Token: 0x0600B6ED RID: 46829 RVA: 0x00441137 File Offset: 0x0043F337
+		// (set) Token: 0x0600B6EE RID: 46830 RVA: 0x0044113F File Offset: 0x0043F33F
 		[JsonProperty(PropertyName = "elapsed_player_time")]
 		[Description("Cumulative seconds that the player has previously played on the server")]
 		public uint? ElapsedPlayerTime { get; set; }
 
-		// Token: 0x17001682 RID: 5762
-		// (get) Token: 0x0600B682 RID: 46722 RVA: 0x0043E08E File Offset: 0x0043C28E
-		// (set) Token: 0x0600B683 RID: 46723 RVA: 0x0043E096 File Offset: 0x0043C296
+		// Token: 0x1700169C RID: 5788
+		// (get) Token: 0x0600B6EF RID: 46831 RVA: 0x00441148 File Offset: 0x0043F348
+		// (set) Token: 0x0600B6F0 RID: 46832 RVA: 0x00441150 File Offset: 0x0043F350
 		[JsonProperty(PropertyName = "in_game_days")]
 		[Description("Seconds with at least one player online on this specific save")]
 		public int? InGameDays { get; set; }
 
-		// Token: 0x17001683 RID: 5763
-		// (get) Token: 0x0600B684 RID: 46724 RVA: 0x0043E09F File Offset: 0x0043C29F
-		// (set) Token: 0x0600B685 RID: 46725 RVA: 0x0043E0A7 File Offset: 0x0043C2A7
+		// Token: 0x1700169D RID: 5789
+		// (get) Token: 0x0600B6F1 RID: 46833 RVA: 0x00441159 File Offset: 0x0043F359
+		// (set) Token: 0x0600B6F2 RID: 46834 RVA: 0x00441161 File Offset: 0x0043F361
 		[JsonProperty(PropertyName = "character_level")]
 		[Description("Current level of the character")]
 		public int? CharacterLevel { get; set; }
 
-		// Token: 0x17001684 RID: 5764
-		// (get) Token: 0x0600B686 RID: 46726 RVA: 0x0043E0B0 File Offset: 0x0043C2B0
-		// (set) Token: 0x0600B687 RID: 46727 RVA: 0x0043E0B8 File Offset: 0x0043C2B8
+		// Token: 0x1700169E RID: 5790
+		// (get) Token: 0x0600B6F3 RID: 46835 RVA: 0x0044116A File Offset: 0x0043F36A
+		// (set) Token: 0x0600B6F4 RID: 46836 RVA: 0x00441172 File Offset: 0x0043F372
 		[JsonProperty(PropertyName = "total_deaths")]
 		[Description("Total number of deaths this player suffered")]
 		public int? TotalDeaths { get; set; }
 
-		// Token: 0x17001685 RID: 5765
-		// (get) Token: 0x0600B688 RID: 46728 RVA: 0x0043E0C1 File Offset: 0x0043C2C1
-		// (set) Token: 0x0600B689 RID: 46729 RVA: 0x0043E0C9 File Offset: 0x0043C2C9
+		// Token: 0x1700169F RID: 5791
+		// (get) Token: 0x0600B6F5 RID: 46837 RVA: 0x0044117B File Offset: 0x0043F37B
+		// (set) Token: 0x0600B6F6 RID: 46838 RVA: 0x00441183 File Offset: 0x0043F383
 		[JsonProperty(PropertyName = "personal_game_stage_modified")]
 		[Description("Current gamestage of the player taking into account biomes and quest modifiers")]
 		public float? PersonalGameStageModified { get; set; }
 
-		// Token: 0x17001686 RID: 5766
-		// (get) Token: 0x0600B68A RID: 46730 RVA: 0x0043E0D2 File Offset: 0x0043C2D2
-		// (set) Token: 0x0600B68B RID: 46731 RVA: 0x0043E0DA File Offset: 0x0043C2DA
+		// Token: 0x170016A0 RID: 5792
+		// (get) Token: 0x0600B6F7 RID: 46839 RVA: 0x0044118C File Offset: 0x0043F38C
+		// (set) Token: 0x0600B6F8 RID: 46840 RVA: 0x00441194 File Offset: 0x0043F394
 		[JsonProperty(PropertyName = "personal_game_stage_unmodified")]
 		[Description("Current gamestage of the player")]
 		public float? PersonalGameStageUnmodified { get; set; }
 
-		// Token: 0x17001687 RID: 5767
-		// (get) Token: 0x0600B68C RID: 46732 RVA: 0x0043E0E3 File Offset: 0x0043C2E3
-		// (set) Token: 0x0600B68D RID: 46733 RVA: 0x0043E0EB File Offset: 0x0043C2EB
+		// Token: 0x170016A1 RID: 5793
+		// (get) Token: 0x0600B6F9 RID: 46841 RVA: 0x0044119D File Offset: 0x0043F39D
+		// (set) Token: 0x0600B6FA RID: 46842 RVA: 0x004411A5 File Offset: 0x0043F3A5
 		[JsonProperty(PropertyName = "game_stages_json")]
 		[Description("Breakdown of the variables used in the gamestage modified calculation")]
 		public object GameStagesJson { get; set; }
 
-		// Token: 0x17001688 RID: 5768
-		// (get) Token: 0x0600B68E RID: 46734 RVA: 0x0043E0F4 File Offset: 0x0043C2F4
-		// (set) Token: 0x0600B68F RID: 46735 RVA: 0x0043E0FC File Offset: 0x0043C2FC
+		// Token: 0x170016A2 RID: 5794
+		// (get) Token: 0x0600B6FB RID: 46843 RVA: 0x004411AE File Offset: 0x0043F3AE
+		// (set) Token: 0x0600B6FC RID: 46844 RVA: 0x004411B6 File Offset: 0x0043F3B6
 		[JsonProperty(PropertyName = "total_mods")]
 		[Description("Total number of active mods")]
 		public int? TotalMods { get; set; }
+
+		// Token: 0x170016A3 RID: 5795
+		// (get) Token: 0x0600B6FD RID: 46845 RVA: 0x004411BF File Offset: 0x0043F3BF
+		// (set) Token: 0x0600B6FE RID: 46846 RVA: 0x004411C7 File Offset: 0x0043F3C7
+		[JsonProperty(PropertyName = "model_name")]
+		[Description("Name of the character model used by the player")]
+		public string ModelName { get; set; }
+
+		// Token: 0x040088ED RID: 35053
+		[JsonProperty(PropertyName = "character_gender")]
+		[Description("Gender either male or female")]
+		public string CharacterGender;
 	}
 }

@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x020006CC RID: 1740
+// Token: 0x020006CB RID: 1739
 public class MinEffectGameVars
 {
-	// Token: 0x06003646 RID: 13894 RVA: 0x001653C7 File Offset: 0x001635C7
+	// Token: 0x0600365D RID: 13917 RVA: 0x0016599F File Offset: 0x00163B9F
 	public static float GetValueForVar(string varName)
 	{
 		if (!(varName == "#self") && !(varName == "#buff"))

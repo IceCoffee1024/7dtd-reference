@@ -2,12 +2,12 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000619 RID: 1561
+// Token: 0x02000618 RID: 1560
 [Preserve]
 public class Pulsing : LightState
 {
-	// Token: 0x17000557 RID: 1367
-	// (get) Token: 0x060032D7 RID: 13015 RVA: 0x00149FEC File Offset: 0x001481EC
+	// Token: 0x17000556 RID: 1366
+	// (get) Token: 0x060032EC RID: 13036 RVA: 0x0014A54C File Offset: 0x0014874C
 	public override float LODThreshold
 	{
 		get
@@ -16,8 +16,8 @@ public class Pulsing : LightState
 		}
 	}
 
-	// Token: 0x17000558 RID: 1368
-	// (get) Token: 0x060032D8 RID: 13016 RVA: 0x0014A464 File Offset: 0x00148664
+	// Token: 0x17000557 RID: 1367
+	// (get) Token: 0x060032ED RID: 13037 RVA: 0x0014A9C4 File Offset: 0x00148BC4
 	public override float Intensity
 	{
 		get
@@ -26,8 +26,8 @@ public class Pulsing : LightState
 		}
 	}
 
-	// Token: 0x17000559 RID: 1369
-	// (get) Token: 0x060032D9 RID: 13017 RVA: 0x0014A48E File Offset: 0x0014868E
+	// Token: 0x17000558 RID: 1368
+	// (get) Token: 0x060032EE RID: 13038 RVA: 0x0014A9EE File Offset: 0x00148BEE
 	public override float Emissive
 	{
 		get

@@ -5,11 +5,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceLoops
 {
-	// Token: 0x020019A7 RID: 6567
+	// Token: 0x020019B9 RID: 6585
 	[Preserve]
 	public class BaseLoop : BaseAction
 	{
-		// Token: 0x0600C9EE RID: 51694 RVA: 0x0049A0B4 File Offset: 0x004982B4
+		// Token: 0x0600CA5E RID: 51806 RVA: 0x0049D390 File Offset: 0x0049B590
 		public override void SetActionKeyData(int _actionIndex, BaseAction _parent, string prefix = "")
 		{
 			base.SetActionKeyData(_actionIndex, _parent, prefix);
@@ -19,7 +19,7 @@ namespace GameEvent.SequenceLoops
 			}
 		}
 
-		// Token: 0x0600C9EF RID: 51695 RVA: 0x0049A0F8 File Offset: 0x004982F8
+		// Token: 0x0600CA5F RID: 51807 RVA: 0x0049D3D4 File Offset: 0x0049B5D4
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void OnInit()
 		{
@@ -41,7 +41,7 @@ namespace GameEvent.SequenceLoops
 			this.PhaseMax = 0;
 		}
 
-		// Token: 0x0600C9F0 RID: 51696 RVA: 0x0049A184 File Offset: 0x00498384
+		// Token: 0x0600CA60 RID: 51808 RVA: 0x0049D460 File Offset: 0x0049B660
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public BaseAction.ActionCompleteStates HandleActions()
 		{
@@ -102,7 +102,7 @@ namespace GameEvent.SequenceLoops
 			return BaseAction.ActionCompleteStates.InComplete;
 		}
 
-		// Token: 0x0600C9F1 RID: 51697 RVA: 0x0049A348 File Offset: 0x00498548
+		// Token: 0x0600CA61 RID: 51809 RVA: 0x0049D624 File Offset: 0x0049B824
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void OnReset()
 		{
@@ -114,7 +114,7 @@ namespace GameEvent.SequenceLoops
 			}
 		}
 
-		// Token: 0x0600C9F2 RID: 51698 RVA: 0x0049A38C File Offset: 0x0049858C
+		// Token: 0x0600CA62 RID: 51810 RVA: 0x0049D668 File Offset: 0x0049B868
 		public override void HandleTemplateInit(GameEventActionSequence seq)
 		{
 			base.HandleTemplateInit(seq);
@@ -124,7 +124,7 @@ namespace GameEvent.SequenceLoops
 			}
 		}
 
-		// Token: 0x0600C9F3 RID: 51699 RVA: 0x0049A3C8 File Offset: 0x004985C8
+		// Token: 0x0600CA63 RID: 51811 RVA: 0x0049D6A4 File Offset: 0x0049B8A4
 		public override BaseAction Clone()
 		{
 			BaseLoop baseLoop = (BaseLoop)base.Clone();
@@ -136,13 +136,13 @@ namespace GameEvent.SequenceLoops
 			return baseLoop;
 		}
 
-		// Token: 0x040097D9 RID: 38873
+		// Token: 0x04009844 RID: 38980
 		public List<BaseAction> Actions = new List<BaseAction>();
 
-		// Token: 0x040097DA RID: 38874
+		// Token: 0x04009845 RID: 38981
 		public int PhaseMax = 1;
 
-		// Token: 0x040097DB RID: 38875
+		// Token: 0x04009846 RID: 38982
 		public int CurrentPhase;
 	}
 }

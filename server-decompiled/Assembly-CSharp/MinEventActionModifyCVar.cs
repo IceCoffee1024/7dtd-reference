@@ -4,47 +4,47 @@ using System.Xml.Linq;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020006DF RID: 1759
+// Token: 0x020006DE RID: 1758
 [Preserve]
 public class MinEventActionModifyCVar : MinEventActionTargetedBase
 {
-	// Token: 0x17000587 RID: 1415
-	// (get) Token: 0x0600367F RID: 13951 RVA: 0x00167582 File Offset: 0x00165782
-	// (set) Token: 0x06003680 RID: 13952 RVA: 0x0016758A File Offset: 0x0016578A
+	// Token: 0x17000586 RID: 1414
+	// (get) Token: 0x06003697 RID: 13975 RVA: 0x00167B26 File Offset: 0x00165D26
+	// (set) Token: 0x06003698 RID: 13976 RVA: 0x00167B2E File Offset: 0x00165D2E
 	public string cvarName
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x17000588 RID: 1416
-	// (get) Token: 0x06003681 RID: 13953 RVA: 0x00167593 File Offset: 0x00165793
-	// (set) Token: 0x06003682 RID: 13954 RVA: 0x0016759B File Offset: 0x0016579B
+	// Token: 0x17000587 RID: 1415
+	// (get) Token: 0x06003699 RID: 13977 RVA: 0x00167B37 File Offset: 0x00165D37
+	// (set) Token: 0x0600369A RID: 13978 RVA: 0x00167B3F File Offset: 0x00165D3F
 	public float value
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x17000589 RID: 1417
-	// (get) Token: 0x06003683 RID: 13955 RVA: 0x001675A4 File Offset: 0x001657A4
-	// (set) Token: 0x06003684 RID: 13956 RVA: 0x001675AC File Offset: 0x001657AC
+	// Token: 0x17000588 RID: 1416
+	// (get) Token: 0x0600369B RID: 13979 RVA: 0x00167B48 File Offset: 0x00165D48
+	// (set) Token: 0x0600369C RID: 13980 RVA: 0x00167B50 File Offset: 0x00165D50
 	public bool cvarRef
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x1700058A RID: 1418
-	// (get) Token: 0x06003685 RID: 13957 RVA: 0x001675B5 File Offset: 0x001657B5
-	// (set) Token: 0x06003686 RID: 13958 RVA: 0x001675BD File Offset: 0x001657BD
+	// Token: 0x17000589 RID: 1417
+	// (get) Token: 0x0600369D RID: 13981 RVA: 0x00167B59 File Offset: 0x00165D59
+	// (set) Token: 0x0600369E RID: 13982 RVA: 0x00167B61 File Offset: 0x00165D61
 	public string refCvarName
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	} = string.Empty;
 
-	// Token: 0x06003687 RID: 13959 RVA: 0x001675C8 File Offset: 0x001657C8
+	// Token: 0x0600369F RID: 13983 RVA: 0x00167B6C File Offset: 0x00165D6C
 	public override void Execute(MinEventParams _params)
 	{
 		if (this.rollType == MinEventActionModifyCVar.RandomRollTypes.tierList)
@@ -87,7 +87,7 @@ public class MinEventActionModifyCVar : MinEventActionTargetedBase
 		}
 	}
 
-	// Token: 0x06003688 RID: 13960 RVA: 0x00167778 File Offset: 0x00165978
+	// Token: 0x060036A0 RID: 13984 RVA: 0x00167D1C File Offset: 0x00165F1C
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -152,7 +152,7 @@ public class MinEventActionModifyCVar : MinEventActionTargetedBase
 		return flag;
 	}
 
-	// Token: 0x06003689 RID: 13961 RVA: 0x001679B7 File Offset: 0x00165BB7
+	// Token: 0x060036A1 RID: 13985 RVA: 0x00167F5B File Offset: 0x0016615B
 	public override bool CanExecute(MinEventTypes _eventType, MinEventParams _params)
 	{
 		if (this.cvarName != null && this.cvarName.StartsWith("_"))
@@ -163,7 +163,7 @@ public class MinEventActionModifyCVar : MinEventActionTargetedBase
 		return base.CanExecute(_eventType, _params);
 	}
 
-	// Token: 0x0600368A RID: 13962 RVA: 0x001679F6 File Offset: 0x00165BF6
+	// Token: 0x060036A2 RID: 13986 RVA: 0x00167F9A File Offset: 0x0016619A
 	public float GetValueForDisplay()
 	{
 		if (this.operation == CVarOperation.add)
@@ -177,52 +177,52 @@ public class MinEventActionModifyCVar : MinEventActionTargetedBase
 		return 0f;
 	}
 
-	// Token: 0x04002BCC RID: 11212
+	// Token: 0x04002BD7 RID: 11223
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MinEventActionModifyCVar.SeedType seedType;
 
-	// Token: 0x04002BCE RID: 11214
+	// Token: 0x04002BD9 RID: 11225
 	[PublicizedFrom(EAccessModifier.Private)]
 	public CVarOperation operation;
 
-	// Token: 0x04002BD0 RID: 11216
+	// Token: 0x04002BDB RID: 11227
 	public float[] valueList;
 
-	// Token: 0x04002BD1 RID: 11217
+	// Token: 0x04002BDC RID: 11228
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float minValue;
 
-	// Token: 0x04002BD2 RID: 11218
+	// Token: 0x04002BDD RID: 11229
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float maxValue;
 
-	// Token: 0x04002BD5 RID: 11221
+	// Token: 0x04002BE0 RID: 11232
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MinEventActionModifyCVar.RandomRollTypes rollType;
 
-	// Token: 0x020006E0 RID: 1760
+	// Token: 0x020006DF RID: 1759
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum SeedType
 	{
-		// Token: 0x04002BD7 RID: 11223
+		// Token: 0x04002BE2 RID: 11234
 		Item,
-		// Token: 0x04002BD8 RID: 11224
+		// Token: 0x04002BE3 RID: 11235
 		Player,
-		// Token: 0x04002BD9 RID: 11225
+		// Token: 0x04002BE4 RID: 11236
 		Random
 	}
 
-	// Token: 0x020006E1 RID: 1761
+	// Token: 0x020006E0 RID: 1760
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum RandomRollTypes : byte
 	{
-		// Token: 0x04002BDB RID: 11227
+		// Token: 0x04002BE6 RID: 11238
 		none,
-		// Token: 0x04002BDC RID: 11228
+		// Token: 0x04002BE7 RID: 11239
 		randomInt,
-		// Token: 0x04002BDD RID: 11229
+		// Token: 0x04002BE8 RID: 11240
 		randomFloat,
-		// Token: 0x04002BDE RID: 11230
+		// Token: 0x04002BE9 RID: 11241
 		tierList
 	}
 }

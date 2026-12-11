@@ -3,22 +3,22 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020010AE RID: 4270
+// Token: 0x020010B0 RID: 4272
 [Preserve]
 public class XUiC_TraderItemList : XUiController
 {
-	// Token: 0x17000FEF RID: 4079
-	// (get) Token: 0x06008742 RID: 34626 RVA: 0x0033AF52 File Offset: 0x00339152
-	// (set) Token: 0x06008743 RID: 34627 RVA: 0x0033AF5A File Offset: 0x0033915A
+	// Token: 0x17000FF2 RID: 4082
+	// (get) Token: 0x06008768 RID: 34664 RVA: 0x0033C892 File Offset: 0x0033AA92
+	// (set) Token: 0x06008769 RID: 34665 RVA: 0x0033C89A File Offset: 0x0033AA9A
 	public ItemStack CurrentItem
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x17000FF0 RID: 4080
-	// (get) Token: 0x06008744 RID: 34628 RVA: 0x0033AF63 File Offset: 0x00339163
-	// (set) Token: 0x06008745 RID: 34629 RVA: 0x0033AF6B File Offset: 0x0033916B
+	// Token: 0x17000FF3 RID: 4083
+	// (get) Token: 0x0600876A RID: 34666 RVA: 0x0033C8A3 File Offset: 0x0033AAA3
+	// (set) Token: 0x0600876B RID: 34667 RVA: 0x0033C8AB File Offset: 0x0033AAAB
 	public int Page
 	{
 		get
@@ -31,14 +31,14 @@ public class XUiC_TraderItemList : XUiController
 		}
 	}
 
-	// Token: 0x17000FF1 RID: 4081
-	// (get) Token: 0x06008746 RID: 34630 RVA: 0x0033AF74 File Offset: 0x00339174
-	// (set) Token: 0x06008747 RID: 34631 RVA: 0x0033AF7C File Offset: 0x0033917C
+	// Token: 0x17000FF4 RID: 4084
+	// (get) Token: 0x0600876C RID: 34668 RVA: 0x0033C8B4 File Offset: 0x0033AAB4
+	// (set) Token: 0x0600876D RID: 34669 RVA: 0x0033C8BC File Offset: 0x0033AABC
 	public XUiC_ItemInfoWindow InfoWindow { get; set; }
 
-	// Token: 0x17000FF2 RID: 4082
-	// (get) Token: 0x06008748 RID: 34632 RVA: 0x0033AF85 File Offset: 0x00339185
-	// (set) Token: 0x06008749 RID: 34633 RVA: 0x0033AF90 File Offset: 0x00339190
+	// Token: 0x17000FF5 RID: 4085
+	// (get) Token: 0x0600876E RID: 34670 RVA: 0x0033C8C5 File Offset: 0x0033AAC5
+	// (set) Token: 0x0600876F RID: 34671 RVA: 0x0033C8D0 File Offset: 0x0033AAD0
 	public XUiC_TraderItemEntry SelectedEntry
 	{
 		get
@@ -88,7 +88,7 @@ public class XUiC_TraderItemList : XUiController
 		}
 	}
 
-	// Token: 0x0600874A RID: 34634 RVA: 0x0033B0CC File Offset: 0x003392CC
+	// Token: 0x06008770 RID: 34672 RVA: 0x0033CA0C File Offset: 0x0033AC0C
 	public override void Init()
 	{
 		base.Init();
@@ -108,7 +108,7 @@ public class XUiC_TraderItemList : XUiController
 		this.InfoWindow = this.xui.GetChildByType<XUiC_ItemInfoWindow>();
 	}
 
-	// Token: 0x0600874B RID: 34635 RVA: 0x0033B150 File Offset: 0x00339350
+	// Token: 0x06008771 RID: 34673 RVA: 0x0033CA90 File Offset: 0x0033AC90
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnPressEntry(XUiController _sender, int _mouseButton)
 	{
@@ -125,7 +125,7 @@ public class XUiC_TraderItemList : XUiController
 		}
 	}
 
-	// Token: 0x0600874C RID: 34636 RVA: 0x0033B1AB File Offset: 0x003393AB
+	// Token: 0x06008772 RID: 34674 RVA: 0x0033CAEB File Offset: 0x0033ACEB
 	public override void OnOpen()
 	{
 		if (base.ViewComponent != null && !base.ViewComponent.IsVisible)
@@ -136,7 +136,7 @@ public class XUiC_TraderItemList : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x0600874D RID: 34637 RVA: 0x0033B1DB File Offset: 0x003393DB
+	// Token: 0x06008773 RID: 34675 RVA: 0x0033CB1B File Offset: 0x0033AD1B
 	public override void OnClose()
 	{
 		if (base.ViewComponent != null && base.ViewComponent.IsVisible)
@@ -146,7 +146,7 @@ public class XUiC_TraderItemList : XUiController
 		this.ClearSelection();
 	}
 
-	// Token: 0x0600874E RID: 34638 RVA: 0x0033B204 File Offset: 0x00339404
+	// Token: 0x06008774 RID: 34676 RVA: 0x0033CB44 File Offset: 0x0033AD44
 	public void ClearSelection()
 	{
 		this.CurrentItem = null;
@@ -155,7 +155,7 @@ public class XUiC_TraderItemList : XUiController
 		this.InfoWindow.SetItemStack(null, false);
 	}
 
-	// Token: 0x0600874F RID: 34639 RVA: 0x0033B228 File Offset: 0x00339428
+	// Token: 0x06008775 RID: 34677 RVA: 0x0033CB68 File Offset: 0x0033AD68
 	public void SetItems(ItemStack[] _stackList, List<int> _indexList)
 	{
 		if (_stackList == null)
@@ -207,46 +207,46 @@ public class XUiC_TraderItemList : XUiController
 		this.ClearSelection();
 	}
 
-	// Token: 0x04006490 RID: 25744
+	// Token: 0x040064A5 RID: 25765
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TraderItemEntry selectedEntry;
 
-	// Token: 0x04006491 RID: 25745
+	// Token: 0x040064A6 RID: 25766
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int selectedIndex = -1;
 
-	// Token: 0x04006492 RID: 25746
+	// Token: 0x040064A7 RID: 25767
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<ItemStack> items = new List<ItemStack>();
 
-	// Token: 0x04006493 RID: 25747
+	// Token: 0x040064A8 RID: 25768
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<int> indexList = new List<int>();
 
-	// Token: 0x04006494 RID: 25748
+	// Token: 0x040064A9 RID: 25769
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int page;
 
-	// Token: 0x04006495 RID: 25749
+	// Token: 0x040064AA RID: 25770
 	public int Length;
 
-	// Token: 0x04006496 RID: 25750
+	// Token: 0x040064AB RID: 25771
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool showFavorites;
 
-	// Token: 0x04006497 RID: 25751
+	// Token: 0x040064AC RID: 25772
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color32 selectedColor = new Color32(222, 206, 163, byte.MaxValue);
 
-	// Token: 0x04006498 RID: 25752
+	// Token: 0x040064AD RID: 25773
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput txtInput;
 
-	// Token: 0x04006499 RID: 25753
+	// Token: 0x040064AE RID: 25774
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string category;
 
-	// Token: 0x0400649A RID: 25754
+	// Token: 0x040064AF RID: 25775
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<XUiC_TraderItemEntry> entryList = new List<XUiC_TraderItemEntry>();
 }

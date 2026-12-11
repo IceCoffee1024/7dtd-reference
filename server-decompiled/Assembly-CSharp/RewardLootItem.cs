@@ -2,11 +2,11 @@
 using System.Globalization;
 using UnityEngine.Scripting;
 
-// Token: 0x02000A06 RID: 2566
+// Token: 0x02000A08 RID: 2568
 [Preserve]
 public class RewardLootItem : BaseReward
 {
-	// Token: 0x06004BF4 RID: 19444 RVA: 0x001D9A5C File Offset: 0x001D7C5C
+	// Token: 0x06004C16 RID: 19478 RVA: 0x001DA5A4 File Offset: 0x001D87A4
 	public override void SetupReward()
 	{
 		this.LootGameStage = Convert.ToInt32(base.Value);
@@ -121,8 +121,8 @@ public class RewardLootItem : BaseReward
 		base.IconAtlas = "ItemIconAtlas";
 	}
 
-	// Token: 0x1700083E RID: 2110
-	// (get) Token: 0x06004BF5 RID: 19445 RVA: 0x001D9D46 File Offset: 0x001D7F46
+	// Token: 0x1700083D RID: 2109
+	// (get) Token: 0x06004C17 RID: 19479 RVA: 0x001DA88E File Offset: 0x001D8A8E
 	public ItemStack Item
 	{
 		get
@@ -135,7 +135,7 @@ public class RewardLootItem : BaseReward
 		}
 	}
 
-	// Token: 0x06004BF6 RID: 19446 RVA: 0x001D9D69 File Offset: 0x001D7F69
+	// Token: 0x06004C18 RID: 19480 RVA: 0x001DA8B1 File Offset: 0x001D8AB1
 	public override void Read(PooledBinaryReader _br)
 	{
 		base.Read(_br);
@@ -143,7 +143,7 @@ public class RewardLootItem : BaseReward
 		this.item.Read(_br);
 	}
 
-	// Token: 0x06004BF7 RID: 19447 RVA: 0x001D9D8A File Offset: 0x001D7F8A
+	// Token: 0x06004C19 RID: 19481 RVA: 0x001DA8D2 File Offset: 0x001D8AD2
 	public override void Write(PooledBinaryWriter _bw)
 	{
 		base.Write(_bw);
@@ -154,7 +154,7 @@ public class RewardLootItem : BaseReward
 		this.item.Write(_bw);
 	}
 
-	// Token: 0x06004BF8 RID: 19448 RVA: 0x001D9DB4 File Offset: 0x001D7FB4
+	// Token: 0x06004C1A RID: 19482 RVA: 0x001DA8FC File Offset: 0x001D8AFC
 	public override void GiveReward(EntityPlayer player)
 	{
 		XUiM_PlayerInventory playerInventory = LocalPlayerUI.GetUIForPlayer(base.OwnerQuest.OwnerJournal.OwnerPlayer).xui.PlayerInventory;
@@ -164,13 +164,13 @@ public class RewardLootItem : BaseReward
 		}
 	}
 
-	// Token: 0x06004BF9 RID: 19449 RVA: 0x001D9DFB File Offset: 0x001D7FFB
+	// Token: 0x06004C1B RID: 19483 RVA: 0x001DA943 File Offset: 0x001D8B43
 	public override ItemStack GetRewardItem()
 	{
 		return this.item.Clone();
 	}
 
-	// Token: 0x06004BFA RID: 19450 RVA: 0x001D9E08 File Offset: 0x001D8008
+	// Token: 0x06004C1C RID: 19484 RVA: 0x001DA950 File Offset: 0x001D8B50
 	public void SetupItem()
 	{
 		string[] array = base.ID.Split(',', StringSplitOptions.None);
@@ -217,7 +217,7 @@ public class RewardLootItem : BaseReward
 		this.item.itemValue.MaxDurabilityModifier = 1f;
 	}
 
-	// Token: 0x06004BFB RID: 19451 RVA: 0x001D9F48 File Offset: 0x001D8148
+	// Token: 0x06004C1D RID: 19485 RVA: 0x001DAA90 File Offset: 0x001D8C90
 	public override BaseReward Clone()
 	{
 		RewardLootItem rewardLootItem = new RewardLootItem();
@@ -230,7 +230,7 @@ public class RewardLootItem : BaseReward
 		return rewardLootItem;
 	}
 
-	// Token: 0x06004BFC RID: 19452 RVA: 0x001D9F88 File Offset: 0x001D8188
+	// Token: 0x06004C1E RID: 19486 RVA: 0x001DAAD0 File Offset: 0x001D8CD0
 	public override string GetRewardText()
 	{
 		string localizedItemName = this.Item.itemValue.ItemClass.GetLocalizedItemName();
@@ -245,7 +245,7 @@ public class RewardLootItem : BaseReward
 		return string.Format("{0} ({1})", localizedItemName, this.Item.count);
 	}
 
-	// Token: 0x06004BFD RID: 19453 RVA: 0x001D9FEA File Offset: 0x001D81EA
+	// Token: 0x06004C1F RID: 19487 RVA: 0x001DAB32 File Offset: 0x001D8D32
 	public override void ParseProperties(DynamicProperties properties)
 	{
 		base.ParseProperties(properties);
@@ -255,14 +255,14 @@ public class RewardLootItem : BaseReward
 		}
 	}
 
-	// Token: 0x04003BF5 RID: 15349
+	// Token: 0x04003C08 RID: 15368
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int LootGameStage = 1;
 
-	// Token: 0x04003BF6 RID: 15350
+	// Token: 0x04003C09 RID: 15369
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemStack item;
 
-	// Token: 0x04003BF7 RID: 15351
+	// Token: 0x04003C0A RID: 15370
 	public static string PropLootTier = "loot_tier";
 }

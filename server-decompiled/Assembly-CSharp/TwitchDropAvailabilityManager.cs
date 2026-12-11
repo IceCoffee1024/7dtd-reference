@@ -10,11 +10,11 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Networking;
 
-// Token: 0x02000CAC RID: 3244
+// Token: 0x02000CAD RID: 3245
 public sealed class TwitchDropAvailabilityManager
 {
-	// Token: 0x17000A60 RID: 2656
-	// (get) Token: 0x060062F2 RID: 25330 RVA: 0x00272121 File Offset: 0x00270321
+	// Token: 0x17000A61 RID: 2657
+	// (get) Token: 0x06006313 RID: 25363 RVA: 0x00273495 File Offset: 0x00271695
 	public static TwitchDropAvailabilityManager Instance
 	{
 		get
@@ -29,17 +29,17 @@ public sealed class TwitchDropAvailabilityManager
 	}
 
 	// Token: 0x1400008B RID: 139
-	// (add) Token: 0x060062F3 RID: 25331 RVA: 0x00272138 File Offset: 0x00270338
-	// (remove) Token: 0x060062F4 RID: 25332 RVA: 0x00272170 File Offset: 0x00270370
+	// (add) Token: 0x06006314 RID: 25364 RVA: 0x002734AC File Offset: 0x002716AC
+	// (remove) Token: 0x06006315 RID: 25365 RVA: 0x002734E4 File Offset: 0x002716E4
 	public event Action<TwitchDropAvailabilityManager> Updated;
 
-	// Token: 0x060062F5 RID: 25333 RVA: 0x002721A5 File Offset: 0x002703A5
+	// Token: 0x06006316 RID: 25366 RVA: 0x00273519 File Offset: 0x00271719
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TwitchDropAvailabilityManager()
 	{
 	}
 
-	// Token: 0x060062F6 RID: 25334 RVA: 0x002721B8 File Offset: 0x002703B8
+	// Token: 0x06006317 RID: 25367 RVA: 0x0027352C File Offset: 0x0027172C
 	public void RegisterSource(string uri)
 	{
 		if (this._sources.ContainsKey(uri))
@@ -51,7 +51,7 @@ public sealed class TwitchDropAvailabilityManager
 		dropSource.RequestData(false);
 	}
 
-	// Token: 0x060062F7 RID: 25335 RVA: 0x002721F0 File Offset: 0x002703F0
+	// Token: 0x06006318 RID: 25368 RVA: 0x00273564 File Offset: 0x00271764
 	public void UpdateAll(bool force = false)
 	{
 		foreach (KeyValuePair<string, TwitchDropAvailabilityManager.DropSource> keyValuePair in this._sources)
@@ -60,7 +60,7 @@ public sealed class TwitchDropAvailabilityManager
 		}
 	}
 
-	// Token: 0x060062F8 RID: 25336 RVA: 0x0027224C File Offset: 0x0027044C
+	// Token: 0x06006319 RID: 25369 RVA: 0x002735C0 File Offset: 0x002717C0
 	public void GetEntries(List<string> sourceUris, List<TwitchDropAvailabilityManager.TwitchDropEntry> target)
 	{
 		target.Clear();
@@ -75,7 +75,7 @@ public sealed class TwitchDropAvailabilityManager
 		target.Sort((TwitchDropAvailabilityManager.TwitchDropEntry a, TwitchDropAvailabilityManager.TwitchDropEntry b) => b.Start.CompareTo(a.Start));
 	}
 
-	// Token: 0x060062F9 RID: 25337 RVA: 0x002722D8 File Offset: 0x002704D8
+	// Token: 0x0600631A RID: 25370 RVA: 0x0027364C File Offset: 0x0027184C
 	public TwitchDropAvailabilityManager.TwitchDropEntry GetLatestForBenefit(string benefitId, List<string> sourceUris)
 	{
 		List<TwitchDropAvailabilityManager.TwitchDropEntry> list = new List<TwitchDropAvailabilityManager.TwitchDropEntry>();
@@ -90,7 +90,7 @@ public sealed class TwitchDropAvailabilityManager
 		return null;
 	}
 
-	// Token: 0x060062FA RID: 25338 RVA: 0x00272322 File Offset: 0x00270522
+	// Token: 0x0600631B RID: 25371 RVA: 0x00273696 File Offset: 0x00271896
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public void Notify()
 	{
@@ -102,7 +102,7 @@ public sealed class TwitchDropAvailabilityManager
 		updated(this);
 	}
 
-	// Token: 0x060062FB RID: 25339 RVA: 0x00272338 File Offset: 0x00270538
+	// Token: 0x0600631C RID: 25372 RVA: 0x002736AC File Offset: 0x002718AC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<TwitchDropAvailabilityManager.TwitchDropEntry> ParseEntries(byte[] bytes)
 	{
@@ -119,8 +119,7 @@ public sealed class TwitchDropAvailabilityManager
 		}
 		catch (Exception ex)
 		{
-			Log.Error("TwitchDrop XML parse failed:");
-			Log.Exception(ex);
+			Log.Exception(ex, "TwitchDrop XML parse failed:", "Engine.Twitch", new SdtdErrorCodes?(SdtdErrorCodes.XMLFailedToParse));
 			return list;
 		}
 		XElement root = xdocument.Root;
@@ -155,7 +154,7 @@ public sealed class TwitchDropAvailabilityManager
 		return list;
 	}
 
-	// Token: 0x060062FC RID: 25340 RVA: 0x0027248C File Offset: 0x0027068C
+	// Token: 0x0600631D RID: 25373 RVA: 0x0027380C File Offset: 0x00271A0C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static TwitchDropAvailabilityManager.TwitchDropEntry FromXmlBenefit(XElement element)
 	{
@@ -199,18 +198,18 @@ public sealed class TwitchDropAvailabilityManager
 		return new TwitchDropAvailabilityManager.TwitchDropEntry(text, dateTime, entitlementSetEnum);
 	}
 
-	// Token: 0x04004D31 RID: 19761
+	// Token: 0x04004D44 RID: 19780
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static TwitchDropAvailabilityManager _instance;
 
-	// Token: 0x04004D32 RID: 19762
+	// Token: 0x04004D45 RID: 19781
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<string, TwitchDropAvailabilityManager.DropSource> _sources = new CaseInsensitiveStringDictionary<TwitchDropAvailabilityManager.DropSource>();
 
-	// Token: 0x02000CAD RID: 3245
+	// Token: 0x02000CAE RID: 3246
 	public sealed class TwitchDropEntry : IEquatable<TwitchDropAvailabilityManager.TwitchDropEntry>
 	{
-		// Token: 0x060062FD RID: 25341 RVA: 0x0027260D File Offset: 0x0027080D
+		// Token: 0x0600631E RID: 25374 RVA: 0x0027398D File Offset: 0x00271B8D
 		public TwitchDropEntry(string benefitId, DateTime startUtc, EntitlementSetEnum entitlementSet)
 		{
 			this.BenefitId = benefitId;
@@ -218,45 +217,45 @@ public sealed class TwitchDropAvailabilityManager
 			this.EntitlementSet = entitlementSet;
 		}
 
-		// Token: 0x060062FE RID: 25342 RVA: 0x0027262A File Offset: 0x0027082A
+		// Token: 0x0600631F RID: 25375 RVA: 0x002739AA File Offset: 0x00271BAA
 		public bool IsAvailable(DateTime localNow)
 		{
 			return localNow.ToUniversalTime() >= this.Start;
 		}
 
-		// Token: 0x060062FF RID: 25343 RVA: 0x00272640 File Offset: 0x00270840
+		// Token: 0x06006320 RID: 25376 RVA: 0x002739C0 File Offset: 0x00271BC0
 		public bool Equals(TwitchDropAvailabilityManager.TwitchDropEntry other)
 		{
 			return other != null && (this == other || (string.Equals(this.BenefitId, other.BenefitId, StringComparison.OrdinalIgnoreCase) && this.Start.Equals(other.Start) && this.EntitlementSet == other.EntitlementSet));
 		}
 
-		// Token: 0x06006300 RID: 25344 RVA: 0x00272694 File Offset: 0x00270894
+		// Token: 0x06006321 RID: 25377 RVA: 0x00273A14 File Offset: 0x00271C14
 		public override bool Equals(object obj)
 		{
 			TwitchDropAvailabilityManager.TwitchDropEntry twitchDropEntry = obj as TwitchDropAvailabilityManager.TwitchDropEntry;
 			return twitchDropEntry != null && this.Equals(twitchDropEntry);
 		}
 
-		// Token: 0x06006301 RID: 25345 RVA: 0x002726B4 File Offset: 0x002708B4
+		// Token: 0x06006322 RID: 25378 RVA: 0x00273A34 File Offset: 0x00271C34
 		public override int GetHashCode()
 		{
 			return (((StringComparer.OrdinalIgnoreCase.GetHashCode(this.BenefitId ?? string.Empty) * 397) ^ this.Start.GetHashCode()) * 397) ^ (int)this.EntitlementSet;
 		}
 
-		// Token: 0x04004D34 RID: 19764
+		// Token: 0x04004D47 RID: 19783
 		public readonly string BenefitId;
 
-		// Token: 0x04004D35 RID: 19765
+		// Token: 0x04004D48 RID: 19784
 		public readonly DateTime Start;
 
-		// Token: 0x04004D36 RID: 19766
+		// Token: 0x04004D49 RID: 19785
 		public readonly EntitlementSetEnum EntitlementSet;
 	}
 
-	// Token: 0x02000CAE RID: 3246
+	// Token: 0x02000CAF RID: 3247
 	public abstract class DropSource
 	{
-		// Token: 0x06006302 RID: 25346 RVA: 0x002726FC File Offset: 0x002708FC
+		// Token: 0x06006323 RID: 25379 RVA: 0x00273A7C File Offset: 0x00271C7C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public DropSource(TwitchDropAvailabilityManager owner, string uri)
 		{
@@ -264,7 +263,7 @@ public sealed class TwitchDropAvailabilityManager
 			this.OrigUri = uri;
 		}
 
-		// Token: 0x06006303 RID: 25347 RVA: 0x00272720 File Offset: 0x00270920
+		// Token: 0x06006324 RID: 25380 RVA: 0x00273AA0 File Offset: 0x00271CA0
 		public void RequestData(bool force)
 		{
 			if (this._isUpdating)
@@ -285,7 +284,7 @@ public sealed class TwitchDropAvailabilityManager
 			ThreadManager.StartCoroutine(this.GetDataCo());
 		}
 
-		// Token: 0x06006304 RID: 25348 RVA: 0x002727B8 File Offset: 0x002709B8
+		// Token: 0x06006325 RID: 25381 RVA: 0x00273B38 File Offset: 0x00271D38
 		public void GetData(List<TwitchDropAvailabilityManager.TwitchDropEntry> target)
 		{
 			TwitchDropAvailabilityManager owner = this.Owner;
@@ -295,7 +294,7 @@ public sealed class TwitchDropAvailabilityManager
 			}
 		}
 
-		// Token: 0x06006305 RID: 25349 RVA: 0x00272800 File Offset: 0x00270A00
+		// Token: 0x06006326 RID: 25382 RVA: 0x00273B80 File Offset: 0x00271D80
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public void ApplyBytes(byte[] bytes)
 		{
@@ -310,11 +309,11 @@ public sealed class TwitchDropAvailabilityManager
 			this.Owner.Notify();
 		}
 
-		// Token: 0x06006306 RID: 25350
+		// Token: 0x06006327 RID: 25383
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public abstract IEnumerator GetDataCo();
 
-		// Token: 0x06006307 RID: 25351 RVA: 0x0027286C File Offset: 0x00270A6C
+		// Token: 0x06006328 RID: 25384 RVA: 0x00273BEC File Offset: 0x00271DEC
 		public static TwitchDropAvailabilityManager.DropSource FromUri(TwitchDropAvailabilityManager owner, string uri)
 		{
 			if (uri.StartsWith("rfs://", StringComparison.OrdinalIgnoreCase))
@@ -324,43 +323,43 @@ public sealed class TwitchDropAvailabilityManager
 			return new TwitchDropAvailabilityManager.DropSourceWww(owner, uri);
 		}
 
-		// Token: 0x04004D37 RID: 19767
+		// Token: 0x04004D4A RID: 19786
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public const string RfsScheme = "rfs://";
 
-		// Token: 0x04004D38 RID: 19768
+		// Token: 0x04004D4B RID: 19787
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public readonly TwitchDropAvailabilityManager Owner;
 
-		// Token: 0x04004D39 RID: 19769
+		// Token: 0x04004D4C RID: 19788
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public readonly string OrigUri;
 
-		// Token: 0x04004D3A RID: 19770
+		// Token: 0x04004D4D RID: 19789
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool _isUpdating;
 
-		// Token: 0x04004D3B RID: 19771
+		// Token: 0x04004D4E RID: 19790
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public DateTime _lastUpdated;
 
-		// Token: 0x04004D3C RID: 19772
+		// Token: 0x04004D4F RID: 19791
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly List<TwitchDropAvailabilityManager.TwitchDropEntry> _entries = new List<TwitchDropAvailabilityManager.TwitchDropEntry>();
 	}
 
-	// Token: 0x02000CAF RID: 3247
+	// Token: 0x02000CB0 RID: 3248
 	[PublicizedFrom(EAccessModifier.Private)]
 	public sealed class DropSourceRfs : TwitchDropAvailabilityManager.DropSource
 	{
-		// Token: 0x06006308 RID: 25352 RVA: 0x0027288B File Offset: 0x00270A8B
+		// Token: 0x06006329 RID: 25385 RVA: 0x00273C0B File Offset: 0x00271E0B
 		public DropSourceRfs(TwitchDropAvailabilityManager owner, string uri)
 			: base(owner, uri)
 		{
 			this._rfsKey = uri.Substring("rfs://".Length);
 		}
 
-		// Token: 0x06006309 RID: 25353 RVA: 0x002728AB File Offset: 0x00270AAB
+		// Token: 0x0600632A RID: 25386 RVA: 0x00273C2B File Offset: 0x00271E2B
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override IEnumerator GetDataCo()
 		{
@@ -397,7 +396,7 @@ public sealed class TwitchDropAvailabilityManager
 			yield break;
 		}
 
-		// Token: 0x0600630A RID: 25354 RVA: 0x002728BC File Offset: 0x00270ABC
+		// Token: 0x0600632B RID: 25387 RVA: 0x00273C3C File Offset: 0x00271E3C
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void <GetDataCo>g__Callback|2_0(IRemoteFileStorage.EFileDownloadResult result, string error, byte[] data)
@@ -420,16 +419,16 @@ public sealed class TwitchDropAvailabilityManager
 			base.ApplyBytes(data);
 		}
 
-		// Token: 0x04004D3D RID: 19773
+		// Token: 0x04004D50 RID: 19792
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly string _rfsKey;
 	}
 
-	// Token: 0x02000CB1 RID: 3249
+	// Token: 0x02000CB2 RID: 3250
 	[PublicizedFrom(EAccessModifier.Private)]
 	public sealed class DropSourceWww : TwitchDropAvailabilityManager.DropSource
 	{
-		// Token: 0x06006311 RID: 25361 RVA: 0x00272A64 File Offset: 0x00270C64
+		// Token: 0x06006332 RID: 25394 RVA: 0x00273DE4 File Offset: 0x00271FE4
 		public DropSourceWww(TwitchDropAvailabilityManager owner, string uri)
 			: base(owner, uri)
 		{
@@ -447,7 +446,7 @@ public sealed class TwitchDropAvailabilityManager
 			this._patchedUri = text;
 		}
 
-		// Token: 0x06006312 RID: 25362 RVA: 0x00272ADC File Offset: 0x00270CDC
+		// Token: 0x06006333 RID: 25395 RVA: 0x00273E5C File Offset: 0x0027205C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override IEnumerator GetDataCo()
 		{
@@ -467,7 +466,7 @@ public sealed class TwitchDropAvailabilityManager
 			yield break;
 		}
 
-		// Token: 0x04004D44 RID: 19780
+		// Token: 0x04004D57 RID: 19799
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly string _patchedUri;
 	}

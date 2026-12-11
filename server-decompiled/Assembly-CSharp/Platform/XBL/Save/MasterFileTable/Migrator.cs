@@ -10,10 +10,10 @@ using Platform.XBL.Save.MasterFileTable.V05;
 
 namespace Platform.XBL.Save.MasterFileTable
 {
-	// Token: 0x02001CC7 RID: 7367
+	// Token: 0x02001CDB RID: 7387
 	public static class Migrator
 	{
-		// Token: 0x0600D9BE RID: 55742 RVA: 0x004DF63C File Offset: 0x004DD83C
+		// Token: 0x0600DA3A RID: 55866 RVA: 0x004E2E58 File Offset: 0x004E1058
 		public static void ReadMigrate(Stream inputStream, IMigratable newMigratable, string identifier, Dictionary<ushort, Action<PooledBinaryReader, PooledBinaryWriter>> migrators)
 		{
 			ushort version = newMigratable.Version;
@@ -56,7 +56,7 @@ namespace Platform.XBL.Save.MasterFileTable
 			}
 		}
 
-		// Token: 0x0600D9BF RID: 55743 RVA: 0x004DF760 File Offset: 0x004DD960
+		// Token: 0x0600DA3B RID: 55867 RVA: 0x004E2F7C File Offset: 0x004E117C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void MigrateNode(Platform.XBL.Save.MasterFileTable.V01.Node oldNode, Platform.XBL.Save.MasterFileTable.V02.Node newNode)
 		{
@@ -72,14 +72,14 @@ namespace Platform.XBL.Save.MasterFileTable
 			}
 		}
 
-		// Token: 0x0600D9C0 RID: 55744 RVA: 0x004DF81C File Offset: 0x004DDA1C
+		// Token: 0x0600DA3C RID: 55868 RVA: 0x004E3038 File Offset: 0x004E1238
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void MigrateContainerData(Platform.XBL.Save.MasterFileTable.V01.ContainerData oldContainerData, Platform.XBL.Save.MasterFileTable.V02.ContainerData newContainerData)
 		{
 			Migrator.MigrateNode(oldContainerData.RootNode, newContainerData.RootNode);
 		}
 
-		// Token: 0x0600D9C1 RID: 55745 RVA: 0x004DF830 File Offset: 0x004DDA30
+		// Token: 0x0600DA3D RID: 55869 RVA: 0x004E304C File Offset: 0x004E124C
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void MigrateFromV1(PooledBinaryReader reader, PooledBinaryWriter writer)
 		{
@@ -94,7 +94,7 @@ namespace Platform.XBL.Save.MasterFileTable
 			}
 		}
 
-		// Token: 0x0600D9C2 RID: 55746 RVA: 0x004DF890 File Offset: 0x004DDA90
+		// Token: 0x0600DA3E RID: 55870 RVA: 0x004E30AC File Offset: 0x004E12AC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void MigrateNode(Platform.XBL.Save.MasterFileTable.V02.Node oldNode, Platform.XBL.Save.MasterFileTable.V03.Node newNode)
 		{
@@ -108,14 +108,14 @@ namespace Platform.XBL.Save.MasterFileTable
 			newNode.LastWriteTimeUtc = oldNode.LastWriteTimeUtc;
 		}
 
-		// Token: 0x0600D9C3 RID: 55747 RVA: 0x004DF92C File Offset: 0x004DDB2C
+		// Token: 0x0600DA3F RID: 55871 RVA: 0x004E3148 File Offset: 0x004E1348
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void MigrateContainerData(Platform.XBL.Save.MasterFileTable.V02.ContainerData oldContainerData, Platform.XBL.Save.MasterFileTable.V03.ContainerData newContainerData)
 		{
 			Migrator.MigrateNode(oldContainerData.RootNode, newContainerData.RootNode);
 		}
 
-		// Token: 0x0600D9C4 RID: 55748 RVA: 0x004DF940 File Offset: 0x004DDB40
+		// Token: 0x0600DA40 RID: 55872 RVA: 0x004E315C File Offset: 0x004E135C
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void MigrateFromV2(PooledBinaryReader reader, PooledBinaryWriter writer)
 		{
@@ -130,7 +130,7 @@ namespace Platform.XBL.Save.MasterFileTable
 			}
 		}
 
-		// Token: 0x0600D9C5 RID: 55749 RVA: 0x004DF9A0 File Offset: 0x004DDBA0
+		// Token: 0x0600DA41 RID: 55873 RVA: 0x004E31BC File Offset: 0x004E13BC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void MigrateNodeAttributes(Platform.XBL.Save.MasterFileTable.V03.NodeAttributes oldAttributes, out Platform.XBL.Save.MasterFileTable.V04.NodeAttributes newAttributes)
 		{
@@ -141,14 +141,14 @@ namespace Platform.XBL.Save.MasterFileTable
 			}
 		}
 
-		// Token: 0x0600D9C6 RID: 55750 RVA: 0x004DF9BE File Offset: 0x004DDBBE
+		// Token: 0x0600DA42 RID: 55874 RVA: 0x004E31DA File Offset: 0x004E13DA
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void MigrateBlobRef(ulong oldBlobRef, out Platform.XBL.Save.MasterFileTable.V04.BlobRef newBlobRef)
 		{
 			newBlobRef = new Platform.XBL.Save.MasterFileTable.V04.BlobRef(oldBlobRef, 0U);
 		}
 
-		// Token: 0x0600D9C7 RID: 55751 RVA: 0x004DF9CC File Offset: 0x004DDBCC
+		// Token: 0x0600DA43 RID: 55875 RVA: 0x004E31E8 File Offset: 0x004E13E8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void MigrateNode(Platform.XBL.Save.MasterFileTable.V03.Node oldNode, Platform.XBL.Save.MasterFileTable.V04.Node newNode)
 		{
@@ -168,14 +168,14 @@ namespace Platform.XBL.Save.MasterFileTable
 			newNode.LastWriteTimeUtc = oldNode.LastWriteTimeUtc;
 		}
 
-		// Token: 0x0600D9C8 RID: 55752 RVA: 0x004DFA98 File Offset: 0x004DDC98
+		// Token: 0x0600DA44 RID: 55876 RVA: 0x004E32B4 File Offset: 0x004E14B4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void MigrateContainerData(Platform.XBL.Save.MasterFileTable.V03.ContainerData oldContainerData, Platform.XBL.Save.MasterFileTable.V04.ContainerData newContainerData)
 		{
 			Migrator.MigrateNode(oldContainerData.RootNode, newContainerData.RootNode);
 		}
 
-		// Token: 0x0600D9C9 RID: 55753 RVA: 0x004DFAAC File Offset: 0x004DDCAC
+		// Token: 0x0600DA45 RID: 55877 RVA: 0x004E32C8 File Offset: 0x004E14C8
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void MigrateFromV3(PooledBinaryReader reader, PooledBinaryWriter writer)
 		{
@@ -190,7 +190,7 @@ namespace Platform.XBL.Save.MasterFileTable
 			}
 		}
 
-		// Token: 0x0600D9CA RID: 55754 RVA: 0x004DFB0C File Offset: 0x004DDD0C
+		// Token: 0x0600DA46 RID: 55878 RVA: 0x004E3328 File Offset: 0x004E1528
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void MigrateNodeAttributes(Platform.XBL.Save.MasterFileTable.V04.NodeAttributes oldAttributes, out Platform.XBL.Save.MasterFileTable.V05.NodeAttributes newAttributes)
 		{
@@ -201,7 +201,7 @@ namespace Platform.XBL.Save.MasterFileTable
 			}
 		}
 
-		// Token: 0x0600D9CB RID: 55755 RVA: 0x004DFB2A File Offset: 0x004DDD2A
+		// Token: 0x0600DA47 RID: 55879 RVA: 0x004E3346 File Offset: 0x004E1546
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void MigrateBlobRef(Platform.XBL.Save.MasterFileTable.V04.BlobRef oldBlobRef, out Platform.XBL.Save.MasterFileTable.V05.BlobRef newBlobRef)
 		{
@@ -213,7 +213,7 @@ namespace Platform.XBL.Save.MasterFileTable
 			};
 		}
 
-		// Token: 0x0600D9CC RID: 55756 RVA: 0x004DFB58 File Offset: 0x004DDD58
+		// Token: 0x0600DA48 RID: 55880 RVA: 0x004E3374 File Offset: 0x004E1574
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void MigrateNode(Platform.XBL.Save.MasterFileTable.V04.Node oldNode, Platform.XBL.Save.MasterFileTable.V05.Node newNode)
 		{
@@ -233,14 +233,14 @@ namespace Platform.XBL.Save.MasterFileTable
 			newNode.LastWriteTimeUtc = oldNode.LastWriteTimeUtc;
 		}
 
-		// Token: 0x0600D9CD RID: 55757 RVA: 0x004DFC24 File Offset: 0x004DDE24
+		// Token: 0x0600DA49 RID: 55881 RVA: 0x004E3440 File Offset: 0x004E1640
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void MigrateContainerData(Platform.XBL.Save.MasterFileTable.V04.ContainerData oldContainerData, Platform.XBL.Save.MasterFileTable.V05.ContainerData newContainerData)
 		{
 			Migrator.MigrateNode(oldContainerData.RootNode, newContainerData.RootNode);
 		}
 
-		// Token: 0x0600D9CE RID: 55758 RVA: 0x004DFC38 File Offset: 0x004DDE38
+		// Token: 0x0600DA4A RID: 55882 RVA: 0x004E3454 File Offset: 0x004E1654
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void MigrateFromV4(PooledBinaryReader reader, PooledBinaryWriter writer)
 		{
@@ -255,7 +255,7 @@ namespace Platform.XBL.Save.MasterFileTable
 			}
 		}
 
-		// Token: 0x0600D9CF RID: 55759 RVA: 0x004DFC98 File Offset: 0x004DDE98
+		// Token: 0x0600DA4B RID: 55883 RVA: 0x004E34B4 File Offset: 0x004E16B4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void MigrateNodeAttributes(Platform.XBL.Save.MasterFileTable.V05.NodeAttributes oldAttributes, out Platform.XBL.Save.MasterFileTable.Latest.NodeAttributes newAttributes)
 		{
@@ -266,7 +266,7 @@ namespace Platform.XBL.Save.MasterFileTable
 			}
 		}
 
-		// Token: 0x0600D9D0 RID: 55760 RVA: 0x004DFCB6 File Offset: 0x004DDEB6
+		// Token: 0x0600DA4C RID: 55884 RVA: 0x004E34D2 File Offset: 0x004E16D2
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void MigrateBlobRef(Platform.XBL.Save.MasterFileTable.V05.BlobRef oldBlobRef, Platform.XBL.Save.MasterFileTable.Latest.BlobRef newBlobRef)
 		{
@@ -275,7 +275,7 @@ namespace Platform.XBL.Save.MasterFileTable
 			newBlobRef.Hash = oldBlobRef.Hash;
 		}
 
-		// Token: 0x0600D9D1 RID: 55761 RVA: 0x004DFCDC File Offset: 0x004DDEDC
+		// Token: 0x0600DA4D RID: 55885 RVA: 0x004E34F8 File Offset: 0x004E16F8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void MigrateNode(Platform.XBL.Save.MasterFileTable.V05.Node oldNode, Platform.XBL.Save.MasterFileTable.Latest.Node newNode)
 		{
@@ -297,14 +297,14 @@ namespace Platform.XBL.Save.MasterFileTable
 			newNode.LastWriteTimeUtc = oldNode.LastWriteTimeUtc;
 		}
 
-		// Token: 0x0600D9D2 RID: 55762 RVA: 0x004DFDB8 File Offset: 0x004DDFB8
+		// Token: 0x0600DA4E RID: 55886 RVA: 0x004E35D4 File Offset: 0x004E17D4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void MigrateContainerData(Platform.XBL.Save.MasterFileTable.V05.ContainerData oldContainerData, Platform.XBL.Save.MasterFileTable.Latest.ContainerData newContainerData)
 		{
 			Migrator.MigrateNode(oldContainerData.RootNode, newContainerData.RootNode);
 		}
 
-		// Token: 0x0600D9D3 RID: 55763 RVA: 0x004DFDCC File Offset: 0x004DDFCC
+		// Token: 0x0600DA4F RID: 55887 RVA: 0x004E35E8 File Offset: 0x004E17E8
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void MigrateFromV5ContainerData(PooledBinaryReader reader, PooledBinaryWriter writer)
 		{
@@ -319,7 +319,7 @@ namespace Platform.XBL.Save.MasterFileTable
 			}
 		}
 
-		// Token: 0x0600D9D4 RID: 55764 RVA: 0x004DFE2C File Offset: 0x004DE02C
+		// Token: 0x0600DA50 RID: 55888 RVA: 0x004E3648 File Offset: 0x004E1848
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void MigrateFromV5Node(PooledBinaryReader reader, PooledBinaryWriter writer)
 		{
@@ -334,7 +334,7 @@ namespace Platform.XBL.Save.MasterFileTable
 			}
 		}
 
-		// Token: 0x0600D9D5 RID: 55765 RVA: 0x004DFE8C File Offset: 0x004DE08C
+		// Token: 0x0600DA51 RID: 55889 RVA: 0x004E36A8 File Offset: 0x004E18A8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void MigrateFromV5BlobRef(PooledBinaryReader reader, PooledBinaryWriter writer)
 		{
@@ -345,7 +345,7 @@ namespace Platform.XBL.Save.MasterFileTable
 			blobRef2.Write(writer);
 		}
 
-		// Token: 0x0400A595 RID: 42389
+		// Token: 0x0400A608 RID: 42504
 		public static readonly Dictionary<ushort, Action<PooledBinaryReader, PooledBinaryWriter>> s_containerDataMigrators = new Dictionary<ushort, Action<PooledBinaryReader, PooledBinaryWriter>>
 		{
 			{
@@ -370,14 +370,14 @@ namespace Platform.XBL.Save.MasterFileTable
 			}
 		};
 
-		// Token: 0x0400A596 RID: 42390
+		// Token: 0x0400A609 RID: 42505
 		public static readonly Dictionary<ushort, Action<PooledBinaryReader, PooledBinaryWriter>> s_nodeMigrators = new Dictionary<ushort, Action<PooledBinaryReader, PooledBinaryWriter>> { 
 		{
 			5,
 			new Action<PooledBinaryReader, PooledBinaryWriter>(Migrator.MigrateFromV5Node)
 		} };
 
-		// Token: 0x0400A597 RID: 42391
+		// Token: 0x0400A60A RID: 42506
 		public static readonly Dictionary<ushort, Action<PooledBinaryReader, PooledBinaryWriter>> s_blobRefMigrators = new Dictionary<ushort, Action<PooledBinaryReader, PooledBinaryWriter>> { 
 		{
 			5,

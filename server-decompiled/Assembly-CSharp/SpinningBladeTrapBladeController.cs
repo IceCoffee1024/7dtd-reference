@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using Audio;
 using UnityEngine;
 
-// Token: 0x020003DC RID: 988
+// Token: 0x020003DB RID: 987
 public class SpinningBladeTrapBladeController : MonoBehaviour
 {
-	// Token: 0x06001DBD RID: 7613 RVA: 0x000B4F3C File Offset: 0x000B313C
+	// Token: 0x06001DC7 RID: 7623 RVA: 0x000B5040 File Offset: 0x000B3240
 	public void Init(DynamicProperties _properties, Block _block)
 	{
 		this.entityDamage = 20f;
@@ -29,7 +29,7 @@ public class SpinningBladeTrapBladeController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06001DBE RID: 7614 RVA: 0x000B5023 File Offset: 0x000B3223
+	// Token: 0x06001DC8 RID: 7624 RVA: 0x000B5127 File Offset: 0x000B3327
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnTriggerEnter(Collider other)
 	{
@@ -43,7 +43,7 @@ public class SpinningBladeTrapBladeController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06001DBF RID: 7615 RVA: 0x000B5052 File Offset: 0x000B3252
+	// Token: 0x06001DC9 RID: 7625 RVA: 0x000B5156 File Offset: 0x000B3356
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnTriggerExit(Collider other)
 	{
@@ -57,7 +57,7 @@ public class SpinningBladeTrapBladeController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06001DC0 RID: 7616 RVA: 0x000B5084 File Offset: 0x000B3284
+	// Token: 0x06001DCA RID: 7626 RVA: 0x000B5188 File Offset: 0x000B3388
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -127,7 +127,7 @@ public class SpinningBladeTrapBladeController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06001DC1 RID: 7617 RVA: 0x000B5368 File Offset: 0x000B3568
+	// Token: 0x06001DCB RID: 7627 RVA: 0x000B546C File Offset: 0x000B366C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityAlive GetEntityFromCollider(Collider collider)
 	{
@@ -151,67 +151,67 @@ public class SpinningBladeTrapBladeController : MonoBehaviour
 		return entityAlive;
 	}
 
-	// Token: 0x040013C8 RID: 5064
+	// Token: 0x040013CB RID: 5067
 	public SpinningBladeTrapController controller;
 
-	// Token: 0x040013C9 RID: 5065
+	// Token: 0x040013CC RID: 5068
 	public Transform[] Blades;
 
-	// Token: 0x040013CA RID: 5066
+	// Token: 0x040013CD RID: 5069
 	public Transform BladeCenter;
 
-	// Token: 0x040013CB RID: 5067
-	public bool IsOn;
-
-	// Token: 0x040013CC RID: 5068
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public string bladeImpactSound = "Electricity/BladeTrap/bladetrap_impact";
-
-	// Token: 0x040013CD RID: 5069
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float entityDamage;
-
 	// Token: 0x040013CE RID: 5070
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float blockDamage;
+	public bool IsOn;
 
 	// Token: 0x040013CF RID: 5071
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float selfDamage;
+	public string bladeImpactSound = "Electricity/BladeTrap/bladetrap_impact";
 
 	// Token: 0x040013D0 RID: 5072
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float brokenPercentage;
+	public float entityDamage;
 
 	// Token: 0x040013D1 RID: 5073
-	public TileEntityPoweredMeleeTrap OwnerTE;
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float blockDamage;
 
 	// Token: 0x040013D2 RID: 5074
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public List<string> buffActions;
+	public float selfDamage;
 
 	// Token: 0x040013D3 RID: 5075
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public List<Collider> CollidersThisFrame;
+	public float brokenPercentage;
 
 	// Token: 0x040013D4 RID: 5076
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Dictionary<int, float> entityHitCount;
+	public TileEntityPoweredMeleeTrap OwnerTE;
 
 	// Token: 0x040013D5 RID: 5077
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float entityHitTime = 0.05f;
+	public List<string> buffActions;
 
 	// Token: 0x040013D6 RID: 5078
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public List<Collider> CollidersThisFrame;
+
+	// Token: 0x040013D7 RID: 5079
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Dictionary<int, float> entityHitCount;
+
+	// Token: 0x040013D8 RID: 5080
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float entityHitTime = 0.05f;
+
+	// Token: 0x040013D9 RID: 5081
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public List<Entity> entityHitList = new List<Entity>();

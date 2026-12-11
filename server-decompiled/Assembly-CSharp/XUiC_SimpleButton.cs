@@ -1,23 +1,23 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000EAE RID: 3758
+// Token: 0x02000EB0 RID: 3760
 [Preserve]
 public class XUiC_SimpleButton : XUiController
 {
 	// Token: 0x140000B4 RID: 180
-	// (add) Token: 0x06007442 RID: 29762 RVA: 0x002C3D90 File Offset: 0x002C1F90
-	// (remove) Token: 0x06007443 RID: 29763 RVA: 0x002C3DC8 File Offset: 0x002C1FC8
+	// (add) Token: 0x06007467 RID: 29799 RVA: 0x002C5360 File Offset: 0x002C3560
+	// (remove) Token: 0x06007468 RID: 29800 RVA: 0x002C5398 File Offset: 0x002C3598
 	public event XUiEvent_OnPressEventHandler OnPressed;
 
 	// Token: 0x140000B5 RID: 181
-	// (add) Token: 0x06007444 RID: 29764 RVA: 0x002C3E00 File Offset: 0x002C2000
-	// (remove) Token: 0x06007445 RID: 29765 RVA: 0x002C3E38 File Offset: 0x002C2038
+	// (add) Token: 0x06007469 RID: 29801 RVA: 0x002C53D0 File Offset: 0x002C35D0
+	// (remove) Token: 0x0600746A RID: 29802 RVA: 0x002C5408 File Offset: 0x002C3608
 	public new event XUiEvent_OnHoverEventHandler OnHovered;
 
-	// Token: 0x17000DAF RID: 3503
-	// (get) Token: 0x06007446 RID: 29766 RVA: 0x002C3E6D File Offset: 0x002C206D
-	// (set) Token: 0x06007447 RID: 29767 RVA: 0x002C3E80 File Offset: 0x002C2080
+	// Token: 0x17000DB1 RID: 3505
+	// (get) Token: 0x0600746B RID: 29803 RVA: 0x002C543D File Offset: 0x002C363D
+	// (set) Token: 0x0600746C RID: 29804 RVA: 0x002C5450 File Offset: 0x002C3650
 	public string Text
 	{
 		get
@@ -38,9 +38,9 @@ public class XUiC_SimpleButton : XUiController
 		}
 	}
 
-	// Token: 0x17000DB0 RID: 3504
-	// (get) Token: 0x06007448 RID: 29768 RVA: 0x002C3E96 File Offset: 0x002C2096
-	// (set) Token: 0x06007449 RID: 29769 RVA: 0x002C3EA3 File Offset: 0x002C20A3
+	// Token: 0x17000DB2 RID: 3506
+	// (get) Token: 0x0600746D RID: 29805 RVA: 0x002C5466 File Offset: 0x002C3666
+	// (set) Token: 0x0600746E RID: 29806 RVA: 0x002C5473 File Offset: 0x002C3673
 	public string Tooltip
 	{
 		get
@@ -56,9 +56,9 @@ public class XUiC_SimpleButton : XUiController
 		}
 	}
 
-	// Token: 0x17000DB1 RID: 3505
-	// (get) Token: 0x0600744A RID: 29770 RVA: 0x002C3EC4 File Offset: 0x002C20C4
-	// (set) Token: 0x0600744B RID: 29771 RVA: 0x002C3ED1 File Offset: 0x002C20D1
+	// Token: 0x17000DB3 RID: 3507
+	// (get) Token: 0x0600746F RID: 29807 RVA: 0x002C5494 File Offset: 0x002C3694
+	// (set) Token: 0x06007470 RID: 29808 RVA: 0x002C54A1 File Offset: 0x002C36A1
 	public string DisabledToolTip
 	{
 		get
@@ -74,8 +74,8 @@ public class XUiC_SimpleButton : XUiController
 		}
 	}
 
-	// Token: 0x17000DB2 RID: 3506
-	// (get) Token: 0x0600744C RID: 29772 RVA: 0x002C3EF2 File Offset: 0x002C20F2
+	// Token: 0x17000DB4 RID: 3508
+	// (get) Token: 0x06007471 RID: 29809 RVA: 0x002C54C2 File Offset: 0x002C36C2
 	public XUiV_Button Button
 	{
 		get
@@ -84,9 +84,9 @@ public class XUiC_SimpleButton : XUiController
 		}
 	}
 
-	// Token: 0x17000DB3 RID: 3507
-	// (get) Token: 0x0600744D RID: 29773 RVA: 0x002C3EFA File Offset: 0x002C20FA
-	// (set) Token: 0x0600744E RID: 29774 RVA: 0x002C3F04 File Offset: 0x002C2104
+	// Token: 0x17000DB5 RID: 3509
+	// (get) Token: 0x06007472 RID: 29810 RVA: 0x002C54CA File Offset: 0x002C36CA
+	// (set) Token: 0x06007473 RID: 29811 RVA: 0x002C54D4 File Offset: 0x002C36D4
 	[XuiXmlAttribute("button_enabled", false)]
 	[XuiXmlBinding("enabled")]
 	public bool Enabled
@@ -110,8 +110,8 @@ public class XUiC_SimpleButton : XUiController
 		}
 	}
 
-	// Token: 0x17000DB4 RID: 3508
-	// (get) Token: 0x0600744F RID: 29775 RVA: 0x002C3F53 File Offset: 0x002C2153
+	// Token: 0x17000DB6 RID: 3510
+	// (get) Token: 0x06007474 RID: 29812 RVA: 0x002C5523 File Offset: 0x002C3723
 	[XuiXmlBinding("selected")]
 	public bool ButtonSelected
 	{
@@ -122,8 +122,8 @@ public class XUiC_SimpleButton : XUiController
 		}
 	}
 
-	// Token: 0x17000DB5 RID: 3509
-	// (get) Token: 0x06007450 RID: 29776 RVA: 0x002C3F66 File Offset: 0x002C2166
+	// Token: 0x17000DB7 RID: 3511
+	// (get) Token: 0x06007475 RID: 29813 RVA: 0x002C5536 File Offset: 0x002C3736
 	[XuiXmlBinding("hovered")]
 	public bool ButtonHovered
 	{
@@ -133,7 +133,7 @@ public class XUiC_SimpleButton : XUiController
 		}
 	}
 
-	// Token: 0x06007451 RID: 29777 RVA: 0x002C3F78 File Offset: 0x002C2178
+	// Token: 0x06007476 RID: 29814 RVA: 0x002C5548 File Offset: 0x002C3748
 	public override void Init()
 	{
 		base.Init();
@@ -163,7 +163,7 @@ public class XUiC_SimpleButton : XUiController
 		this.button.Controller.OnHover += this.Btn_OnHover;
 	}
 
-	// Token: 0x06007452 RID: 29778 RVA: 0x002C4049 File Offset: 0x002C2249
+	// Token: 0x06007477 RID: 29815 RVA: 0x002C5619 File Offset: 0x002C3819
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Btn_OnHover(XUiController _sender, bool _isOver)
 	{
@@ -177,7 +177,7 @@ public class XUiC_SimpleButton : XUiController
 		onHovered(this, _isOver);
 	}
 
-	// Token: 0x06007453 RID: 29779 RVA: 0x002C406B File Offset: 0x002C226B
+	// Token: 0x06007478 RID: 29816 RVA: 0x002C563B File Offset: 0x002C383B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Btn_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -193,7 +193,7 @@ public class XUiC_SimpleButton : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007454 RID: 29780 RVA: 0x0008ABF1 File Offset: 0x00088DF1
+	// Token: 0x06007479 RID: 29817 RVA: 0x0008AD05 File Offset: 0x00088F05
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -204,23 +204,23 @@ public class XUiC_SimpleButton : XUiController
 		}
 	}
 
-	// Token: 0x040056D7 RID: 22231
+	// Token: 0x040056EC RID: 22252
 	[XuiBindComponent("btnLabel", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_Label label;
 
-	// Token: 0x040056D8 RID: 22232
+	// Token: 0x040056ED RID: 22253
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Button button;
 
-	// Token: 0x040056D9 RID: 22233
+	// Token: 0x040056EE RID: 22254
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isEnabled = true;
 
-	// Token: 0x040056DA RID: 22234
+	// Token: 0x040056EF RID: 22255
 	public string Tag;
 
-	// Token: 0x040056DB RID: 22235
+	// Token: 0x040056F0 RID: 22256
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isOver;
 }

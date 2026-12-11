@@ -5,17 +5,17 @@ using GUI_2;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020005D2 RID: 1490
+// Token: 0x020005D1 RID: 1489
 [Preserve]
 public class ItemActionReplaceBlock : ItemActionRanged
 {
-	// Token: 0x0600309F RID: 12447 RVA: 0x00139735 File Offset: 0x00137935
+	// Token: 0x060030B4 RID: 12468 RVA: 0x00139C8D File Offset: 0x00137E8D
 	public override ItemActionData CreateModifierData(ItemInventoryData _invData, int _indexInEntityOfAction)
 	{
 		return new ItemActionReplaceBlock.ItemActionReplaceBlockData(_invData, _indexInEntityOfAction);
 	}
 
-	// Token: 0x060030A0 RID: 12448 RVA: 0x0013973E File Offset: 0x0013793E
+	// Token: 0x060030B5 RID: 12469 RVA: 0x00139C96 File Offset: 0x00137E96
 	public override void ReadFrom(DynamicProperties _props)
 	{
 		base.ReadFrom(_props);
@@ -25,26 +25,26 @@ public class ItemActionReplaceBlock : ItemActionRanged
 		}
 	}
 
-	// Token: 0x060030A1 RID: 12449 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x060030B6 RID: 12470 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool ConsumeScrollWheel(ItemActionData _actionData, float _scrollWheelInput, PlayerActionsLocal _playerInput)
 	{
 		return false;
 	}
 
-	// Token: 0x060030A2 RID: 12450 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x060030B7 RID: 12471 RVA: 0x0001FF61 File Offset: 0x0001E161
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool checkAmmo(ItemActionData _actionData)
 	{
 		return true;
 	}
 
-	// Token: 0x060030A3 RID: 12451 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x060030B8 RID: 12472 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsAmmoUsableUnderwater(EntityAlive holdingEntity)
 	{
 		return true;
 	}
 
-	// Token: 0x060030A4 RID: 12452 RVA: 0x00139778 File Offset: 0x00137978
+	// Token: 0x060030B9 RID: 12473 RVA: 0x00139CD0 File Offset: 0x00137ED0
 	public override void ExecuteAction(ItemActionData _actionData, bool _bReleased)
 	{
 		AnimationDelayData.AnimationDelays animationDelays = AnimationDelayData.AnimationDelay[_actionData.invData.item.HoldType.Value];
@@ -52,7 +52,7 @@ public class ItemActionReplaceBlock : ItemActionRanged
 		base.ExecuteAction(_actionData, _bReleased);
 	}
 
-	// Token: 0x060030A5 RID: 12453 RVA: 0x001397DD File Offset: 0x001379DD
+	// Token: 0x060030BA RID: 12474 RVA: 0x00139D35 File Offset: 0x00137F35
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override Vector3 fireShot(int _shotIdx, ItemActionRanged.ItemActionDataRanged _actionData, ref bool hitEntity)
 	{
@@ -61,7 +61,7 @@ public class ItemActionReplaceBlock : ItemActionRanged
 		return Vector3.zero;
 	}
 
-	// Token: 0x060030A6 RID: 12454 RVA: 0x001397FC File Offset: 0x001379FC
+	// Token: 0x060030BB RID: 12475 RVA: 0x00139D54 File Offset: 0x00137F54
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool checkBlockCanBeChanged(World _world, Vector3i _blockPos, int _entityId)
 	{
@@ -69,7 +69,7 @@ public class ItemActionReplaceBlock : ItemActionRanged
 		return _world.CanPlaceBlockAt(_blockPos, playerDataFromEntityID, false);
 	}
 
-	// Token: 0x060030A7 RID: 12455 RVA: 0x00139823 File Offset: 0x00137A23
+	// Token: 0x060030BC RID: 12476 RVA: 0x00139D7B File Offset: 0x00137F7B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator fireShotLater(int _shotIdx, ItemActionRanged.ItemActionDataRanged _actionData)
 	{
@@ -144,7 +144,7 @@ public class ItemActionReplaceBlock : ItemActionRanged
 		yield break;
 	}
 
-	// Token: 0x060030A8 RID: 12456 RVA: 0x0013983C File Offset: 0x00137A3C
+	// Token: 0x060030BD RID: 12477 RVA: 0x00139D94 File Offset: 0x00137F94
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockChangeInfo replaceSingleBlock(ChunkCluster _cc, Vector3i _blockPos, ItemActionReplaceBlock.ItemActionReplaceBlockData _actionData)
 	{
@@ -188,7 +188,7 @@ public class ItemActionReplaceBlock : ItemActionRanged
 		return blockChangeInfo;
 	}
 
-	// Token: 0x060030A9 RID: 12457 RVA: 0x00139940 File Offset: 0x00137B40
+	// Token: 0x060030BE RID: 12478 RVA: 0x00139E98 File Offset: 0x00138098
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void replace(ChunkCluster _cc, ItemActionReplaceBlock.ItemActionReplaceBlockData _actionData, BlockValue _srcBlock, Vector3i _startPos, Vector3i _endPos)
 	{
@@ -212,7 +212,7 @@ public class ItemActionReplaceBlock : ItemActionRanged
 		GameManager.Instance.SetBlocksRPC(list, null);
 	}
 
-	// Token: 0x060030AA RID: 12458 RVA: 0x001399F0 File Offset: 0x00137BF0
+	// Token: 0x060030BF RID: 12479 RVA: 0x00139F48 File Offset: 0x00138148
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool GetHitBlock(ItemActionRanged.ItemActionDataRanged _actionData, out Vector3i _blockPos, out BlockValue _bv, out WorldRayHitInfo _hitInfo)
 	{
@@ -240,7 +240,7 @@ public class ItemActionReplaceBlock : ItemActionRanged
 		return true;
 	}
 
-	// Token: 0x060030AB RID: 12459 RVA: 0x00139AC5 File Offset: 0x00137CC5
+	// Token: 0x060030C0 RID: 12480 RVA: 0x0013A01D File Offset: 0x0013821D
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void onHoldingEntityFired(ItemActionData _actionData)
 	{
@@ -252,19 +252,19 @@ public class ItemActionReplaceBlock : ItemActionRanged
 		_actionData.invData.holdingEntity.RightArmAnimationAttack = true;
 	}
 
-	// Token: 0x060030AC RID: 12460 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x060030C1 RID: 12481 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override EnumCameraShake GetCameraShakeType(ItemActionData _actionData)
 	{
 		return EnumCameraShake.None;
 	}
 
-	// Token: 0x060030AD RID: 12461 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x060030C2 RID: 12482 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsEditingTool()
 	{
 		return true;
 	}
 
-	// Token: 0x060030AE RID: 12462 RVA: 0x00139AF4 File Offset: 0x00137CF4
+	// Token: 0x060030C3 RID: 12483 RVA: 0x0013A04C File Offset: 0x0013824C
 	public override string GetStat(ItemActionData _data)
 	{
 		Block replaceBlockClass = ((ItemActionReplaceBlock.ItemActionReplaceBlockData)_data).ReplaceBlockClass;
@@ -275,7 +275,7 @@ public class ItemActionReplaceBlock : ItemActionRanged
 		return replaceBlockClass.GetLocalizedBlockName();
 	}
 
-	// Token: 0x060030AF RID: 12463 RVA: 0x00139B1C File Offset: 0x00137D1C
+	// Token: 0x060030C4 RID: 12484 RVA: 0x0013A074 File Offset: 0x00138274
 	public override bool IsStatChanged()
 	{
 		bool flag = this.isHUDDirty;
@@ -283,13 +283,13 @@ public class ItemActionReplaceBlock : ItemActionRanged
 		return flag;
 	}
 
-	// Token: 0x060030B0 RID: 12464 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x060030C5 RID: 12485 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool HasRadial()
 	{
 		return true;
 	}
 
-	// Token: 0x060030B1 RID: 12465 RVA: 0x00139B2C File Offset: 0x00137D2C
+	// Token: 0x060030C6 RID: 12486 RVA: 0x0013A084 File Offset: 0x00138284
 	public override void SetupRadial(XUiC_Radial _xuiRadialWindow, EntityPlayerLocal _epl)
 	{
 		ItemActionReplaceBlock.ItemActionReplaceBlockData itemActionReplaceBlockData = (ItemActionReplaceBlock.ItemActionReplaceBlockData)_epl.inventory.holdingItemData.actionData[1];
@@ -303,7 +303,7 @@ public class ItemActionReplaceBlock : ItemActionRanged
 		_xuiRadialWindow.SetCommonData(UIUtils.GetButtonIconForAction(_epl.playerInput.Activate), new XUiC_Radial.CommandHandlerDelegate(this.handleRadialCommand), new XUiC_Radial.RadialContextHoldingSlotIndex(_epl.inventory.holdingItemIdx), -1, false, new XUiC_Radial.RadialStillValidDelegate(XUiC_Radial.RadialValidSameHoldingSlotIndex));
 	}
 
-	// Token: 0x060030B2 RID: 12466 RVA: 0x00139CA0 File Offset: 0x00137EA0
+	// Token: 0x060030C7 RID: 12487 RVA: 0x0013A1F8 File Offset: 0x001383F8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new void handleRadialCommand(XUiC_Radial _sender, int _commandIndex, XUiC_Radial.RadialContextAbs _context)
 	{
@@ -338,45 +338,45 @@ public class ItemActionReplaceBlock : ItemActionRanged
 		this.isHUDDirty = true;
 	}
 
-	// Token: 0x0400259C RID: 9628
+	// Token: 0x040025A4 RID: 9636
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float rayCastDelay;
 
-	// Token: 0x0400259D RID: 9629
+	// Token: 0x040025A5 RID: 9637
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bCopyBlock;
 
-	// Token: 0x0400259E RID: 9630
+	// Token: 0x040025A6 RID: 9638
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isHUDDirty = true;
 
-	// Token: 0x020005D3 RID: 1491
+	// Token: 0x020005D2 RID: 1490
 	public enum EnumReplaceMode
 	{
-		// Token: 0x040025A0 RID: 9632
+		// Token: 0x040025A8 RID: 9640
 		SingleBlock,
-		// Token: 0x040025A1 RID: 9633
+		// Token: 0x040025A9 RID: 9641
 		AllIdenticalBlocks
 	}
 
-	// Token: 0x020005D4 RID: 1492
+	// Token: 0x020005D3 RID: 1491
 	public enum EnumReplacePaintMode
 	{
-		// Token: 0x040025A3 RID: 9635
+		// Token: 0x040025AB RID: 9643
 		KeepCurrentPaint,
-		// Token: 0x040025A4 RID: 9636
+		// Token: 0x040025AC RID: 9644
 		RemoveCurrentPaint,
-		// Token: 0x040025A5 RID: 9637
+		// Token: 0x040025AD RID: 9645
 		UseNewPaint,
-		// Token: 0x040025A6 RID: 9638
+		// Token: 0x040025AE RID: 9646
 		ReplaceWithAirBlocks
 	}
 
-	// Token: 0x020005D5 RID: 1493
+	// Token: 0x020005D4 RID: 1492
 	public class ItemActionReplaceBlockData : ItemActionRanged.ItemActionDataRanged
 	{
-		// Token: 0x1700052D RID: 1325
-		// (get) Token: 0x060030B4 RID: 12468 RVA: 0x00139D7C File Offset: 0x00137F7C
+		// Token: 0x1700052C RID: 1324
+		// (get) Token: 0x060030C9 RID: 12489 RVA: 0x0013A2D4 File Offset: 0x001384D4
 		public Block ReplaceBlockClass
 		{
 			get
@@ -393,25 +393,25 @@ public class ItemActionReplaceBlock : ItemActionRanged
 			}
 		}
 
-		// Token: 0x060030B5 RID: 12469 RVA: 0x00139DC0 File Offset: 0x00137FC0
+		// Token: 0x060030CA RID: 12490 RVA: 0x0013A318 File Offset: 0x00138518
 		public ItemActionReplaceBlockData(ItemInventoryData _invData, int _indexInEntityOfAction)
 			: base(_invData, _indexInEntityOfAction)
 		{
 		}
 
-		// Token: 0x040025A7 RID: 9639
+		// Token: 0x040025AF RID: 9647
 		public BlockValue? Block;
 
-		// Token: 0x040025A8 RID: 9640
+		// Token: 0x040025B0 RID: 9648
 		public TextureFullArray PaintTextures;
 
-		// Token: 0x040025A9 RID: 9641
+		// Token: 0x040025B1 RID: 9649
 		public sbyte Density;
 
-		// Token: 0x040025AA RID: 9642
+		// Token: 0x040025B2 RID: 9650
 		public ItemActionReplaceBlock.EnumReplaceMode ReplaceMode;
 
-		// Token: 0x040025AB RID: 9643
+		// Token: 0x040025B3 RID: 9651
 		public ItemActionReplaceBlock.EnumReplacePaintMode ReplacePaintMode;
 	}
 }

@@ -4,26 +4,26 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000287 RID: 647
+// Token: 0x02000286 RID: 646
 [Preserve]
 public class ConsoleCmdSelfExp : ConsoleCmdAbstract
 {
-	// Token: 0x060012DA RID: 4826 RVA: 0x000754EA File Offset: 0x000736EA
+	// Token: 0x060012E5 RID: 4837 RVA: 0x000755B2 File Offset: 0x000737B2
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "giveselfxp" };
 	}
 
-	// Token: 0x060012DB RID: 4827 RVA: 0x000754FA File Offset: 0x000736FA
+	// Token: 0x060012E6 RID: 4838 RVA: 0x000755C2 File Offset: 0x000737C2
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Give yourself experience\nUsage:\n   giveselfxp <number> [1 (use xp bonuses)]";
 	}
 
-	// Token: 0x170001F0 RID: 496
-	// (get) Token: 0x060012DC RID: 4828 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170001EF RID: 495
+	// (get) Token: 0x060012E7 RID: 4839 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -32,8 +32,8 @@ public class ConsoleCmdSelfExp : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x170001F1 RID: 497
-	// (get) Token: 0x060012DD RID: 4829 RVA: 0x0006064B File Offset: 0x0005E84B
+	// Token: 0x170001F0 RID: 496
+	// (get) Token: 0x060012E8 RID: 4840 RVA: 0x00060627 File Offset: 0x0005E827
 	public override DeviceFlag AllowedDeviceTypesClient
 	{
 		get
@@ -42,7 +42,7 @@ public class ConsoleCmdSelfExp : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x060012DE RID: 4830 RVA: 0x00075504 File Offset: 0x00073704
+	// Token: 0x060012E9 RID: 4841 RVA: 0x000755CC File Offset: 0x000737CC
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (GameManager.IsDedicatedServer)
@@ -70,7 +70,7 @@ public class ConsoleCmdSelfExp : ConsoleCmdAbstract
 		GameManager.Instance.World.GetPrimaryPlayer().Progression.AddLevelExp((int)num, "_xpOther", Progression.XPTypes.Debug, flag, true, -1, null);
 	}
 
-	// Token: 0x060012DF RID: 4831 RVA: 0x000755BD File Offset: 0x000737BD
+	// Token: 0x060012EA RID: 4842 RVA: 0x00075685 File Offset: 0x00073885
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{

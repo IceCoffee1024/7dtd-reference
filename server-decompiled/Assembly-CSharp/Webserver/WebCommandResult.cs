@@ -10,10 +10,10 @@ using Utf8Json;
 
 namespace Webserver
 {
-	// Token: 0x02001B22 RID: 6946
+	// Token: 0x02001B34 RID: 6964
 	public class WebCommandResult : IConsoleConnection
 	{
-		// Token: 0x0600D0E8 RID: 53480 RVA: 0x004BB0F8 File Offset: 0x004B92F8
+		// Token: 0x0600D158 RID: 53592 RVA: 0x004BE450 File Offset: 0x004BC650
 		public WebCommandResult(string _command, string _parameters, WebCommandResult.ResultType _responseType, RequestContext _context)
 		{
 			this.context = _context;
@@ -24,7 +24,7 @@ namespace Webserver
 			this.sourceName = ((connection != null) ? connection.Username : null) ?? ("Unauth-PermLevel-" + _context.PermissionLevel.ToString());
 		}
 
-		// Token: 0x0600D0E9 RID: 53481 RVA: 0x004BB160 File Offset: 0x004B9360
+		// Token: 0x0600D159 RID: 53593 RVA: 0x004BE4B8 File Offset: 0x004BC6B8
 		public void SendLines(List<string> _output)
 		{
 			StringBuilder stringBuilder = new StringBuilder();
@@ -91,71 +91,71 @@ namespace Webserver
 			}
 		}
 
-		// Token: 0x0600D0EA RID: 53482 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600D15A RID: 53594 RVA: 0x000027FC File Offset: 0x000009FC
 		public void SendLine(string _text)
 		{
 		}
 
-		// Token: 0x0600D0EB RID: 53483 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600D15B RID: 53595 RVA: 0x000027FC File Offset: 0x000009FC
 		public void SendLog(string _formattedMessage, string _plainMessage, string _trace, LogType _type, DateTime _timestamp, long _uptime)
 		{
 		}
 
-		// Token: 0x0600D0EC RID: 53484 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600D15C RID: 53596 RVA: 0x000027FC File Offset: 0x000009FC
 		public void EnableLogLevel(LogType _type, bool _enable)
 		{
 		}
 
-		// Token: 0x0600D0ED RID: 53485 RVA: 0x004BB338 File Offset: 0x004B9538
+		// Token: 0x0600D15D RID: 53597 RVA: 0x004BE690 File Offset: 0x004BC890
 		public string GetDescription()
 		{
 			return "WebCommandResult_for_" + this.command + "_by_" + this.sourceName;
 		}
 
-		// Token: 0x04009E23 RID: 40483
+		// Token: 0x04009E8E RID: 40590
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly string command;
 
-		// Token: 0x04009E24 RID: 40484
+		// Token: 0x04009E8F RID: 40591
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly string parameters;
 
-		// Token: 0x04009E25 RID: 40485
+		// Token: 0x04009E90 RID: 40592
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly string sourceName;
 
-		// Token: 0x04009E26 RID: 40486
+		// Token: 0x04009E91 RID: 40593
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly RequestContext context;
 
-		// Token: 0x04009E27 RID: 40487
+		// Token: 0x04009E92 RID: 40594
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly WebCommandResult.ResultType responseType;
 
-		// Token: 0x04009E28 RID: 40488
+		// Token: 0x04009E93 RID: 40595
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonRawKey = JsonWriter.GetEncodedPropertyNameWithBeginObject("resultRaw");
 
-		// Token: 0x04009E29 RID: 40489
+		// Token: 0x04009E94 RID: 40596
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonCommandKey = JsonWriter.GetEncodedPropertyNameWithBeginObject("command");
 
-		// Token: 0x04009E2A RID: 40490
+		// Token: 0x04009E95 RID: 40597
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonParametersKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("parameters");
 
-		// Token: 0x04009E2B RID: 40491
+		// Token: 0x04009E96 RID: 40598
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonResultKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("result");
 
-		// Token: 0x02001B23 RID: 6947
+		// Token: 0x02001B35 RID: 6965
 		public enum ResultType
 		{
-			// Token: 0x04009E2D RID: 40493
+			// Token: 0x04009E98 RID: 40600
 			Full,
-			// Token: 0x04009E2E RID: 40494
+			// Token: 0x04009E99 RID: 40601
 			ResultOnly,
-			// Token: 0x04009E2F RID: 40495
+			// Token: 0x04009E9A RID: 40602
 			Raw
 		}
 	}

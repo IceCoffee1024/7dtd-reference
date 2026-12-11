@@ -5,7 +5,7 @@ using UnityEngine;
 // Token: 0x02000021 RID: 33
 public class CharacterShaderLODControl : MonoBehaviour
 {
-	// Token: 0x06000100 RID: 256 RVA: 0x0000B9A0 File Offset: 0x00009BA0
+	// Token: 0x060000FF RID: 255 RVA: 0x0000B7D4 File Offset: 0x000099D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
@@ -24,7 +24,7 @@ public class CharacterShaderLODControl : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06000101 RID: 257 RVA: 0x0000BA10 File Offset: 0x00009C10
+	// Token: 0x06000100 RID: 256 RVA: 0x0000B844 File Offset: 0x00009A44
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{

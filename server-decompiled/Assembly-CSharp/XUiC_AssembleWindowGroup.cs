@@ -3,13 +3,13 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000EDB RID: 3803
+// Token: 0x02000EDD RID: 3805
 [Preserve]
 public class XUiC_AssembleWindowGroup : XUiController
 {
-	// Token: 0x17000E06 RID: 3590
-	// (get) Token: 0x06007625 RID: 30245 RVA: 0x002C98A4 File Offset: 0x002C7AA4
-	// (set) Token: 0x06007626 RID: 30246 RVA: 0x002C98AC File Offset: 0x002C7AAC
+	// Token: 0x17000E08 RID: 3592
+	// (get) Token: 0x0600764A RID: 30282 RVA: 0x002CAE74 File Offset: 0x002C9074
+	// (set) Token: 0x0600764B RID: 30283 RVA: 0x002CAE7C File Offset: 0x002C907C
 	public ItemStack ItemStack
 	{
 		get
@@ -27,7 +27,7 @@ public class XUiC_AssembleWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06007627 RID: 30247 RVA: 0x002C9906 File Offset: 0x002C7B06
+	// Token: 0x0600764C RID: 30284 RVA: 0x002CAED6 File Offset: 0x002C90D6
 	public override void Init()
 	{
 		base.Init();
@@ -37,7 +37,7 @@ public class XUiC_AssembleWindowGroup : XUiController
 		this.nonPagingHeaderWindow = base.GetChildByType<XUiC_WindowNonPagingHeader>();
 	}
 
-	// Token: 0x06007628 RID: 30248 RVA: 0x002C9940 File Offset: 0x002C7B40
+	// Token: 0x0600764D RID: 30285 RVA: 0x002CAF10 File Offset: 0x002C9110
 	public override void OnOpen()
 	{
 		this.ItemStack = this.xui.AssembleItem.CurrentItem;
@@ -64,7 +64,7 @@ public class XUiC_AssembleWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06007629 RID: 30249 RVA: 0x002C9A3B File Offset: 0x002C7C3B
+	// Token: 0x0600764E RID: 30286 RVA: 0x002CB00B File Offset: 0x002C920B
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -75,7 +75,7 @@ public class XUiC_AssembleWindowGroup : XUiController
 		GameManager.Instance.StartCoroutine(this.showCraftingLater());
 	}
 
-	// Token: 0x0600762A RID: 30250 RVA: 0x002C9A73 File Offset: 0x002C7C73
+	// Token: 0x0600764F RID: 30287 RVA: 0x002CB043 File Offset: 0x002C9243
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public IEnumerator showCraftingLater()
 	{
@@ -87,36 +87,36 @@ public class XUiC_AssembleWindowGroup : XUiController
 		yield break;
 	}
 
-	// Token: 0x0600762B RID: 30251 RVA: 0x002C9A82 File Offset: 0x002C7C82
+	// Token: 0x06007650 RID: 30288 RVA: 0x002CB052 File Offset: 0x002C9252
 	public static XUiC_AssembleWindowGroup GetWindowGroup(XUi _xuiInstance)
 	{
 		return _xuiInstance.FindWindowGroupByName(XUiC_AssembleWindowGroup.ID) as XUiC_AssembleWindowGroup;
 	}
 
-	// Token: 0x040057A3 RID: 22435
+	// Token: 0x040057B8 RID: 22456
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_AssembleWindow assembleWindow;
 
-	// Token: 0x040057A4 RID: 22436
+	// Token: 0x040057B9 RID: 22457
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ItemPartStackGrid grid;
 
-	// Token: 0x040057A5 RID: 22437
+	// Token: 0x040057BA RID: 22458
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ItemCosmeticStackGrid cosmeticGrid;
 
-	// Token: 0x040057A6 RID: 22438
+	// Token: 0x040057BB RID: 22459
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_WindowNonPagingHeader nonPagingHeaderWindow;
 
-	// Token: 0x040057A7 RID: 22439
+	// Token: 0x040057BC RID: 22460
 	public static string ID = "assemble";
 
-	// Token: 0x040057A8 RID: 22440
+	// Token: 0x040057BD RID: 22461
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool openEquipmentOnClose;
 
-	// Token: 0x040057A9 RID: 22441
+	// Token: 0x040057BE RID: 22462
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemStack itemStack;
 }

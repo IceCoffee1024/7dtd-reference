@@ -1,28 +1,28 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x0200136B RID: 4971
+// Token: 0x02001370 RID: 4976
 [Serializable]
 public class BrushSettings
 {
-	// Token: 0x170012C1 RID: 4801
-	// (get) Token: 0x06009C6C RID: 40044 RVA: 0x003B143D File Offset: 0x003AF63D
-	// (set) Token: 0x06009C6D RID: 40045 RVA: 0x003B1445 File Offset: 0x003AF645
+	// Token: 0x170012C7 RID: 4807
+	// (get) Token: 0x06009CA5 RID: 40101 RVA: 0x003B39A1 File Offset: 0x003B1BA1
+	// (set) Token: 0x06009CA6 RID: 40102 RVA: 0x003B39A9 File Offset: 0x003B1BA9
 	public string MainTexName { get; set; } = "_MainTex";
 
-	// Token: 0x170012C2 RID: 4802
-	// (get) Token: 0x06009C6E RID: 40046 RVA: 0x003B144E File Offset: 0x003AF64E
-	// (set) Token: 0x06009C6F RID: 40047 RVA: 0x003B1456 File Offset: 0x003AF656
+	// Token: 0x170012C8 RID: 4808
+	// (get) Token: 0x06009CA7 RID: 40103 RVA: 0x003B39B2 File Offset: 0x003B1BB2
+	// (set) Token: 0x06009CA8 RID: 40104 RVA: 0x003B39BA File Offset: 0x003B1BBA
 	public string DirectionMapName { get; set; } = "_DirectionMap";
 
-	// Token: 0x170012C3 RID: 4803
-	// (get) Token: 0x06009C70 RID: 40048 RVA: 0x003B145F File Offset: 0x003AF65F
-	// (set) Token: 0x06009C71 RID: 40049 RVA: 0x003B1467 File Offset: 0x003AF667
+	// Token: 0x170012C9 RID: 4809
+	// (get) Token: 0x06009CA9 RID: 40105 RVA: 0x003B39C3 File Offset: 0x003B1BC3
+	// (set) Token: 0x06009CAA RID: 40106 RVA: 0x003B39CB File Offset: 0x003B1BCB
 	public string RMOLMapName { get; set; } = "_RMOL";
 
-	// Token: 0x170012C4 RID: 4804
-	// (get) Token: 0x06009C72 RID: 40050 RVA: 0x003B1470 File Offset: 0x003AF670
-	// (set) Token: 0x06009C73 RID: 40051 RVA: 0x003B1478 File Offset: 0x003AF678
+	// Token: 0x170012CA RID: 4810
+	// (get) Token: 0x06009CAB RID: 40107 RVA: 0x003B39D4 File Offset: 0x003B1BD4
+	// (set) Token: 0x06009CAC RID: 40108 RVA: 0x003B39DC File Offset: 0x003B1BDC
 	public float Size
 	{
 		get
@@ -36,9 +36,9 @@ public class BrushSettings
 		}
 	}
 
-	// Token: 0x170012C5 RID: 4805
-	// (get) Token: 0x06009C74 RID: 40052 RVA: 0x003B1491 File Offset: 0x003AF691
-	// (set) Token: 0x06009C75 RID: 40053 RVA: 0x003B1499 File Offset: 0x003AF699
+	// Token: 0x170012CB RID: 4811
+	// (get) Token: 0x06009CAD RID: 40109 RVA: 0x003B39F5 File Offset: 0x003B1BF5
+	// (set) Token: 0x06009CAE RID: 40110 RVA: 0x003B39FD File Offset: 0x003B1BFD
 	public float Strength
 	{
 		get
@@ -52,9 +52,9 @@ public class BrushSettings
 		}
 	}
 
-	// Token: 0x170012C6 RID: 4806
-	// (get) Token: 0x06009C76 RID: 40054 RVA: 0x003B14AE File Offset: 0x003AF6AE
-	// (set) Token: 0x06009C77 RID: 40055 RVA: 0x003B14B6 File Offset: 0x003AF6B6
+	// Token: 0x170012CC RID: 4812
+	// (get) Token: 0x06009CAF RID: 40111 RVA: 0x003B3A12 File Offset: 0x003B1C12
+	// (set) Token: 0x06009CB0 RID: 40112 RVA: 0x003B3A1A File Offset: 0x003B1C1A
 	public float Falloff
 	{
 		get
@@ -68,9 +68,9 @@ public class BrushSettings
 		}
 	}
 
-	// Token: 0x170012C7 RID: 4807
-	// (get) Token: 0x06009C78 RID: 40056 RVA: 0x003B14CB File Offset: 0x003AF6CB
-	// (set) Token: 0x06009C79 RID: 40057 RVA: 0x003B14D3 File Offset: 0x003AF6D3
+	// Token: 0x170012CD RID: 4813
+	// (get) Token: 0x06009CB1 RID: 40113 RVA: 0x003B3A2F File Offset: 0x003B1C2F
+	// (set) Token: 0x06009CB2 RID: 40114 RVA: 0x003B3A37 File Offset: 0x003B1C37
 	public float Matting
 	{
 		get
@@ -83,9 +83,9 @@ public class BrushSettings
 		}
 	}
 
-	// Token: 0x170012C8 RID: 4808
-	// (get) Token: 0x06009C7A RID: 40058 RVA: 0x003B14E1 File Offset: 0x003AF6E1
-	// (set) Token: 0x06009C7B RID: 40059 RVA: 0x003B14E9 File Offset: 0x003AF6E9
+	// Token: 0x170012CE RID: 4814
+	// (get) Token: 0x06009CB3 RID: 40115 RVA: 0x003B3A45 File Offset: 0x003B1C45
+	// (set) Token: 0x06009CB4 RID: 40116 RVA: 0x003B3A4D File Offset: 0x003B1C4D
 	public float Length
 	{
 		get
@@ -98,9 +98,9 @@ public class BrushSettings
 		}
 	}
 
-	// Token: 0x170012C9 RID: 4809
-	// (get) Token: 0x06009C7C RID: 40060 RVA: 0x003B14F7 File Offset: 0x003AF6F7
-	// (set) Token: 0x06009C7D RID: 40061 RVA: 0x003B14FF File Offset: 0x003AF6FF
+	// Token: 0x170012CF RID: 4815
+	// (get) Token: 0x06009CB5 RID: 40117 RVA: 0x003B3A5B File Offset: 0x003B1C5B
+	// (set) Token: 0x06009CB6 RID: 40118 RVA: 0x003B3A63 File Offset: 0x003B1C63
 	public float Roughness
 	{
 		get
@@ -113,9 +113,9 @@ public class BrushSettings
 		}
 	}
 
-	// Token: 0x170012CA RID: 4810
-	// (get) Token: 0x06009C7E RID: 40062 RVA: 0x003B150D File Offset: 0x003AF70D
-	// (set) Token: 0x06009C7F RID: 40063 RVA: 0x003B1515 File Offset: 0x003AF715
+	// Token: 0x170012D0 RID: 4816
+	// (get) Token: 0x06009CB7 RID: 40119 RVA: 0x003B3A71 File Offset: 0x003B1C71
+	// (set) Token: 0x06009CB8 RID: 40120 RVA: 0x003B3A79 File Offset: 0x003B1C79
 	public float Metallic
 	{
 		get
@@ -128,9 +128,9 @@ public class BrushSettings
 		}
 	}
 
-	// Token: 0x170012CB RID: 4811
-	// (get) Token: 0x06009C80 RID: 40064 RVA: 0x003B1523 File Offset: 0x003AF723
-	// (set) Token: 0x06009C81 RID: 40065 RVA: 0x003B152B File Offset: 0x003AF72B
+	// Token: 0x170012D1 RID: 4817
+	// (get) Token: 0x06009CB9 RID: 40121 RVA: 0x003B3A87 File Offset: 0x003B1C87
+	// (set) Token: 0x06009CBA RID: 40122 RVA: 0x003B3A8F File Offset: 0x003B1C8F
 	public float Occlusion
 	{
 		get
@@ -143,9 +143,9 @@ public class BrushSettings
 		}
 	}
 
-	// Token: 0x170012CC RID: 4812
-	// (get) Token: 0x06009C82 RID: 40066 RVA: 0x003B1539 File Offset: 0x003AF739
-	// (set) Token: 0x06009C83 RID: 40067 RVA: 0x003B1541 File Offset: 0x003AF741
+	// Token: 0x170012D2 RID: 4818
+	// (get) Token: 0x06009CBB RID: 40123 RVA: 0x003B3A9D File Offset: 0x003B1C9D
+	// (set) Token: 0x06009CBC RID: 40124 RVA: 0x003B3AA5 File Offset: 0x003B1CA5
 	public Color Color
 	{
 		get
@@ -158,9 +158,9 @@ public class BrushSettings
 		}
 	}
 
-	// Token: 0x170012CD RID: 4813
-	// (get) Token: 0x06009C84 RID: 40068 RVA: 0x003B154A File Offset: 0x003AF74A
-	// (set) Token: 0x06009C85 RID: 40069 RVA: 0x003B1558 File Offset: 0x003AF758
+	// Token: 0x170012D3 RID: 4819
+	// (get) Token: 0x06009CBD RID: 40125 RVA: 0x003B3AAE File Offset: 0x003B1CAE
+	// (set) Token: 0x06009CBE RID: 40126 RVA: 0x003B3ABC File Offset: 0x003B1CBC
 	public Texture2D BrushPreview
 	{
 		get
@@ -174,7 +174,7 @@ public class BrushSettings
 		}
 	}
 
-	// Token: 0x06009C86 RID: 40070 RVA: 0x003B1564 File Offset: 0x003AF764
+	// Token: 0x06009CBF RID: 40127 RVA: 0x003B3AC8 File Offset: 0x003B1CC8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateBrushPreview()
 	{
@@ -214,57 +214,57 @@ public class BrushSettings
 		this.brushPreview.Apply();
 	}
 
-	// Token: 0x040075E4 RID: 30180
+	// Token: 0x04007608 RID: 30216
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Texture2D brushPreview;
 
-	// Token: 0x040075E5 RID: 30181
+	// Token: 0x04007609 RID: 30217
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float size = 100f;
 
-	// Token: 0x040075E6 RID: 30182
+	// Token: 0x0400760A RID: 30218
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float strength = 0.5f;
 
-	// Token: 0x040075E7 RID: 30183
+	// Token: 0x0400760B RID: 30219
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float falloff = 0.5f;
 
-	// Token: 0x040075E8 RID: 30184
+	// Token: 0x0400760C RID: 30220
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float matting = 1f;
 
-	// Token: 0x040075E9 RID: 30185
+	// Token: 0x0400760D RID: 30221
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float length = 1f;
 
-	// Token: 0x040075EA RID: 30186
+	// Token: 0x0400760E RID: 30222
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float roughness = 0.5f;
 
-	// Token: 0x040075EB RID: 30187
+	// Token: 0x0400760F RID: 30223
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float metallic = 0.5f;
 
-	// Token: 0x040075EC RID: 30188
+	// Token: 0x04007610 RID: 30224
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float occlusion = 1f;
 
-	// Token: 0x040075ED RID: 30189
+	// Token: 0x04007611 RID: 30225
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Color color = Color.white;
 
-	// Token: 0x040075EE RID: 30190
+	// Token: 0x04007612 RID: 30226
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool isDirty = true;

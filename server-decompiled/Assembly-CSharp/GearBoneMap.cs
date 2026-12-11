@@ -4,11 +4,11 @@ using System.Linq;
 using Unity.Collections;
 using UnityEngine;
 
-// Token: 0x02000A60 RID: 2656
+// Token: 0x02000A62 RID: 2658
 [DisallowMultipleComponent]
 public class GearBoneMap : MonoBehaviour
 {
-	// Token: 0x06004FCE RID: 20430 RVA: 0x001E64C0 File Offset: 0x001E46C0
+	// Token: 0x06004FF0 RID: 20464 RVA: 0x001E7048 File Offset: 0x001E5248
 	public IReadOnlyList<Transform> GetPartBones(string partName)
 	{
 		if (string.IsNullOrEmpty(partName))
@@ -34,13 +34,13 @@ public class GearBoneMap : MonoBehaviour
 		return Array.Empty<Transform>();
 	}
 
-	// Token: 0x06004FCF RID: 20431 RVA: 0x001E657A File Offset: 0x001E477A
+	// Token: 0x06004FF1 RID: 20465 RVA: 0x001E7102 File Offset: 0x001E5302
 	public IReadOnlyList<string> GetPartNames()
 	{
 		return this.parts.Select<GearBoneMap.PartBones, string>((GearBoneMap.PartBones p) => p.partName).ToArray<string>();
 	}
 
-	// Token: 0x06004FD0 RID: 20432 RVA: 0x001E65AC File Offset: 0x001E47AC
+	// Token: 0x06004FF2 RID: 20466 RVA: 0x001E7134 File Offset: 0x001E5334
 	public void SetBones(string partName, IEnumerable<Transform> newBones)
 	{
 		if (string.IsNullOrEmpty(partName))
@@ -63,13 +63,13 @@ public class GearBoneMap : MonoBehaviour
 		partBones.bones.AddRange(list);
 	}
 
-	// Token: 0x06004FD1 RID: 20433 RVA: 0x001E669C File Offset: 0x001E489C
+	// Token: 0x06004FF3 RID: 20467 RVA: 0x001E7224 File Offset: 0x001E5424
 	public void ClearAll()
 	{
 		this.parts.Clear();
 	}
 
-	// Token: 0x06004FD2 RID: 20434 RVA: 0x001E66AC File Offset: 0x001E48AC
+	// Token: 0x06004FF4 RID: 20468 RVA: 0x001E7234 File Offset: 0x001E5434
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string GetHierarchyPath(Transform t)
 	{
@@ -87,7 +87,7 @@ public class GearBoneMap : MonoBehaviour
 		return string.Join("/", stack);
 	}
 
-	// Token: 0x06004FD3 RID: 20435 RVA: 0x001E66FC File Offset: 0x001E48FC
+	// Token: 0x06004FF5 RID: 20469 RVA: 0x001E7284 File Offset: 0x001E5484
 	public void Bake()
 	{
 		List<Transform> list = new List<Transform>();
@@ -162,7 +162,7 @@ public class GearBoneMap : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06004FD4 RID: 20436 RVA: 0x001E6964 File Offset: 0x001E4B64
+	// Token: 0x06004FF6 RID: 20470 RVA: 0x001E74EC File Offset: 0x001E56EC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void AddComponentHostsUnderIncluded<DynamicComponent>(HashSet<Transform> collected) where DynamicComponent : Component
 	{
@@ -187,25 +187,25 @@ public class GearBoneMap : MonoBehaviour
 		}
 	}
 
-	// Token: 0x04003D9F RID: 15775
+	// Token: 0x04003DB2 RID: 15794
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<GearBoneMap.PartBones> parts = new List<GearBoneMap.PartBones>();
 
-	// Token: 0x04003DA0 RID: 15776
+	// Token: 0x04003DB3 RID: 15795
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static readonly string[] DefaultParts = new string[] { "head", "body", "feet", "hands" };
 
-	// Token: 0x02000A61 RID: 2657
+	// Token: 0x02000A63 RID: 2659
 	[Serializable]
 	public class PartBones
 	{
-		// Token: 0x04003DA1 RID: 15777
+		// Token: 0x04003DB4 RID: 15796
 		[Tooltip("e.g. head, body, feet, hands")]
 		public string partName;
 
-		// Token: 0x04003DA2 RID: 15778
+		// Token: 0x04003DB5 RID: 15797
 		[Tooltip("The unique bones actually referenced by skin weights for this part")]
 		public List<Transform> bones = new List<Transform>();
 	}

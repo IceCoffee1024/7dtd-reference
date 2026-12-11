@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Xml.Linq;
 using UnityEngine.Scripting;
 
-// Token: 0x0200068F RID: 1679
+// Token: 0x0200068E RID: 1678
 [Preserve]
 public class HasBuff : TargetedCompareRequirementBase
 {
-	// Token: 0x0600356F RID: 13679 RVA: 0x00161538 File Offset: 0x0015F738
+	// Token: 0x06003586 RID: 13702 RVA: 0x00161B10 File Offset: 0x0015FD10
 	public override bool IsValid(MinEventParams _params)
 	{
 		if (!base.IsValid(_params))
@@ -25,7 +25,7 @@ public class HasBuff : TargetedCompareRequirementBase
 		return this.invert;
 	}
 
-	// Token: 0x06003570 RID: 13680 RVA: 0x00161590 File Offset: 0x0015F790
+	// Token: 0x06003587 RID: 13703 RVA: 0x00161B68 File Offset: 0x0015FD68
 	public override bool ParseXAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXAttribute(_attribute);
@@ -37,13 +37,13 @@ public class HasBuff : TargetedCompareRequirementBase
 		return flag;
 	}
 
-	// Token: 0x06003571 RID: 13681 RVA: 0x001615DD File Offset: 0x0015F7DD
+	// Token: 0x06003588 RID: 13704 RVA: 0x00161BB5 File Offset: 0x0015FDB5
 	public override void GetInfoStrings(ref List<string> list)
 	{
 		list.Add(string.Format("Target does {0}have buff '{1}(0)'", this.invert ? "NOT " : "", this.buffNames));
 	}
 
-	// Token: 0x04002B56 RID: 11094
+	// Token: 0x04002B60 RID: 11104
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string[] buffNames;
 }

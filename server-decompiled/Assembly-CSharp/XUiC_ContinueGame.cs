@@ -5,12 +5,12 @@ using SandboxOptions;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E11 RID: 3601
+// Token: 0x02000E13 RID: 3603
 [Preserve]
 public class XUiC_ContinueGame : XUiC_NewContinueBase
 {
-	// Token: 0x17000C43 RID: 3139
-	// (get) Token: 0x06006D85 RID: 28037 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x17000C45 RID: 3141
+	// (get) Token: 0x06006DAA RID: 28074 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool PlayIntroMovie
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -20,8 +20,8 @@ public class XUiC_ContinueGame : XUiC_NewContinueBase
 		}
 	}
 
-	// Token: 0x17000C44 RID: 3140
-	// (get) Token: 0x06006D86 RID: 28038 RVA: 0x002AC7C1 File Offset: 0x002AA9C1
+	// Token: 0x17000C46 RID: 3142
+	// (get) Token: 0x06006DAB RID: 28075 RVA: 0x002ADD18 File Offset: 0x002ABF18
 	public override bool AllowChangingCreativeMode
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -31,8 +31,8 @@ public class XUiC_ContinueGame : XUiC_NewContinueBase
 		}
 	}
 
-	// Token: 0x17000C45 RID: 3141
-	// (get) Token: 0x06006D87 RID: 28039 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000C47 RID: 3143
+	// (get) Token: 0x06006DAC RID: 28076 RVA: 0x0001FF61 File Offset: 0x0001E161
 	[XuiXmlBinding("iscontinuegame")]
 	public bool IsContinueGame
 	{
@@ -43,8 +43,8 @@ public class XUiC_ContinueGame : XUiC_NewContinueBase
 		}
 	}
 
-	// Token: 0x17000C46 RID: 3142
-	// (get) Token: 0x06006D88 RID: 28040 RVA: 0x002AC7CD File Offset: 0x002AA9CD
+	// Token: 0x17000C48 RID: 3144
+	// (get) Token: 0x06006DAD RID: 28077 RVA: 0x002ADD24 File Offset: 0x002ABF24
 	[XuiXmlBinding("saveselected")]
 	public bool SaveSelected
 	{
@@ -56,8 +56,8 @@ public class XUiC_ContinueGame : XUiC_NewContinueBase
 		}
 	}
 
-	// Token: 0x17000C47 RID: 3143
-	// (get) Token: 0x06006D89 RID: 28041 RVA: 0x002AC7E4 File Offset: 0x002AA9E4
+	// Token: 0x17000C49 RID: 3145
+	// (get) Token: 0x06006DAE RID: 28078 RVA: 0x002ADD3C File Offset: 0x002ABF3C
 	[XuiXmlBinding("saveplayable")]
 	public bool SavePlayable
 	{
@@ -80,14 +80,14 @@ public class XUiC_ContinueGame : XUiC_NewContinueBase
 		}
 	}
 
-	// Token: 0x06006D8A RID: 28042 RVA: 0x002AC82C File Offset: 0x002AAA2C
+	// Token: 0x06006DAF RID: 28079 RVA: 0x002ADD84 File Offset: 0x002ABF84
 	public override void Init()
 	{
 		base.Init();
 		XUiC_ContinueGame.ID = base.WindowGroup.Id;
 	}
 
-	// Token: 0x06006D8B RID: 28043 RVA: 0x002AC844 File Offset: 0x002AAA44
+	// Token: 0x06006DB0 RID: 28080 RVA: 0x002ADD9C File Offset: 0x002ABF9C
 	public override void OnOpen()
 	{
 		this.IsDirty = true;
@@ -130,7 +130,7 @@ public class XUiC_ContinueGame : XUiC_NewContinueBase
 		GamePrefs.SetObject(EnumGamePrefs.ResetUnprotectedChunks, GamePrefs.GetDefault(EnumGamePrefs.ResetUnprotectedChunks));
 	}
 
-	// Token: 0x06006D8C RID: 28044 RVA: 0x002AC958 File Offset: 0x002AAB58
+	// Token: 0x06006DB1 RID: 28081 RVA: 0x002ADEB0 File Offset: 0x002AC0B0
 	[XuiBindEvent("ListEntryDoubleClicked", "savesList")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SavesList_OnEntryDoubleClicked(XUiC_List<XUiC_SavegamesList.ListEntry> _list, XUiC_SavegamesList.ListEntry _entry)
@@ -141,7 +141,7 @@ public class XUiC_ContinueGame : XUiC_NewContinueBase
 		}
 	}
 
-	// Token: 0x06006D8D RID: 28045 RVA: 0x002AC984 File Offset: 0x002AAB84
+	// Token: 0x06006DB2 RID: 28082 RVA: 0x002ADEDC File Offset: 0x002AC0DC
 	[XuiBindEvent("SelectionChanged", "savesList")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SavesList_OnSelectionChanged(XUiC_List<XUiC_SavegamesList.ListEntry> _list, XUiC_SavegamesList.ListEntry _previousEntry, XUiC_SavegamesList.ListEntry _newEntry)
@@ -162,7 +162,7 @@ public class XUiC_ContinueGame : XUiC_NewContinueBase
 		this.validateStartable();
 	}
 
-	// Token: 0x06006D8E RID: 28046 RVA: 0x002ACA33 File Offset: 0x002AAC33
+	// Token: 0x06006DB3 RID: 28083 RVA: 0x002ADF8B File Offset: 0x002AC18B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SelectSaveEntry(string _gameWorld, string _gameName, UserDataStorageType _storageType)
 	{
@@ -173,7 +173,7 @@ public class XUiC_ContinueGame : XUiC_NewContinueBase
 		this.savesList.SelectCursorElementForSelectedEntry();
 	}
 
-	// Token: 0x06006D8F RID: 28047 RVA: 0x002ACA5C File Offset: 0x002AAC5C
+	// Token: 0x06006DB4 RID: 28084 RVA: 0x002ADFB4 File Offset: 0x002AC1B4
 	[XuiBindEvent("OnPress", "btnDeleteSave")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnDeleteSave_OnPressed(XUiController _sender, int _mouseButton)
@@ -181,7 +181,7 @@ public class XUiC_ContinueGame : XUiC_NewContinueBase
 		this.deleteSaveWithConfirmation();
 	}
 
-	// Token: 0x06006D90 RID: 28048 RVA: 0x002ACA64 File Offset: 0x002AAC64
+	// Token: 0x06006DB5 RID: 28085 RVA: 0x002ADFBC File Offset: 0x002AC1BC
 	[XuiBindEvent("OnHover", "btnDeleteSave")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnDeleteSave_OnHover(XUiController _sender, bool _isOver)
@@ -192,7 +192,7 @@ public class XUiC_ContinueGame : XUiC_NewContinueBase
 		}
 	}
 
-	// Token: 0x06006D91 RID: 28049 RVA: 0x002ACA7C File Offset: 0x002AAC7C
+	// Token: 0x06006DB6 RID: 28086 RVA: 0x002ADFD4 File Offset: 0x002AC1D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void deleteSaveWithConfirmation()
 	{
@@ -202,7 +202,7 @@ public class XUiC_ContinueGame : XUiC_NewContinueBase
 		XUiC_MessageBoxWindowGroup.ShowConfirmCancel(this.xui, Localization.Get("xuiDeleteSaveGame", false, null), string.Format(Localization.Get("xuiSavegameDeleteConfirmation", false, null), CS$<>8__locals1.saveEntry.SaveName), "", new Action(CS$<>8__locals1.<deleteSaveWithConfirmation>g__Confirm|0), new Action(CS$<>8__locals1.<deleteSaveWithConfirmation>g__Cancel|1), 1.5f, false, false, false);
 	}
 
-	// Token: 0x06006D92 RID: 28050 RVA: 0x002ACB00 File Offset: 0x002AAD00
+	// Token: 0x06006DB7 RID: 28087 RVA: 0x002AE058 File Offset: 0x002AC258
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnOpenSandboxSettingsRequested()
 	{
@@ -211,7 +211,7 @@ public class XUiC_ContinueGame : XUiC_NewContinueBase
 		base.OnOpenSandboxSettingsRequested();
 	}
 
-	// Token: 0x06006D93 RID: 28051 RVA: 0x002ACB38 File Offset: 0x002AAD38
+	// Token: 0x06006DB8 RID: 28088 RVA: 0x002AE090 File Offset: 0x002AC290
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnDataManagementWindowClosed()
 	{
@@ -236,7 +236,7 @@ public class XUiC_ContinueGame : XUiC_NewContinueBase
 		base.RefreshBindings();
 	}
 
-	// Token: 0x06006D94 RID: 28052 RVA: 0x002ACBB4 File Offset: 0x002AADB4
+	// Token: 0x06006DB9 RID: 28089 RVA: 0x002AE10C File Offset: 0x002AC30C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateBarSelectionValues()
 	{
@@ -256,7 +256,7 @@ public class XUiC_ContinueGame : XUiC_NewContinueBase
 		this.DataManagementBar.SetSelectedByteRegion(XUiC_DataManagementBar.BarRegion.None);
 	}
 
-	// Token: 0x06006D95 RID: 28053 RVA: 0x002ACC47 File Offset: 0x002AAE47
+	// Token: 0x06006DBA RID: 28090 RVA: 0x002AE19F File Offset: 0x002AC39F
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override IEnumerator startGameCo()
 	{
@@ -352,7 +352,7 @@ public class XUiC_ContinueGame : XUiC_NewContinueBase
 		yield break;
 	}
 
-	// Token: 0x06006D96 RID: 28054 RVA: 0x002ACC56 File Offset: 0x002AAE56
+	// Token: 0x06006DBB RID: 28091 RVA: 0x002AE1AE File Offset: 0x002AC3AE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void gameModeChanged(GameMode _newMode)
 	{
@@ -362,7 +362,7 @@ public class XUiC_ContinueGame : XUiC_NewContinueBase
 		this.validateStartable();
 	}
 
-	// Token: 0x06006D97 RID: 28055 RVA: 0x002ACC84 File Offset: 0x002AAE84
+	// Token: 0x06006DBC RID: 28092 RVA: 0x002AE1DC File Offset: 0x002AC3DC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void validateStartable()
 	{
@@ -380,7 +380,7 @@ public class XUiC_ContinueGame : XUiC_NewContinueBase
 		base.ValidStartableState = flag;
 	}
 
-	// Token: 0x06006D98 RID: 28056 RVA: 0x002ACCDC File Offset: 0x002AAEDC
+	// Token: 0x06006DBD RID: 28093 RVA: 0x002AE234 File Offset: 0x002AC434
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateInput()
 	{
@@ -398,7 +398,7 @@ public class XUiC_ContinueGame : XUiC_NewContinueBase
 		}
 	}
 
-	// Token: 0x06006D99 RID: 28057 RVA: 0x002ACD52 File Offset: 0x002AAF52
+	// Token: 0x06006DBE RID: 28094 RVA: 0x002AE2AA File Offset: 0x002AC4AA
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -406,7 +406,7 @@ public class XUiC_ContinueGame : XUiC_NewContinueBase
 		this.updateInput();
 	}
 
-	// Token: 0x06006D9A RID: 28058 RVA: 0x002ACD68 File Offset: 0x002AAF68
+	// Token: 0x06006DBF RID: 28095 RVA: 0x002AE2C0 File Offset: 0x002AC4C0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void doLoadSaveGameAutomation()
 	{
@@ -451,15 +451,15 @@ public class XUiC_ContinueGame : XUiC_NewContinueBase
 		}
 	}
 
-	// Token: 0x040053BE RID: 21438
+	// Token: 0x040053D3 RID: 21459
 	public static string ID = "";
 
-	// Token: 0x040053BF RID: 21439
+	// Token: 0x040053D4 RID: 21460
 	[XuiBindComponent("saves", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_SavegamesList savesList;
 
-	// Token: 0x040053C0 RID: 21440
+	// Token: 0x040053D5 RID: 21461
 	[XuiBindComponent("btnDeleteSave", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnDeleteSave;

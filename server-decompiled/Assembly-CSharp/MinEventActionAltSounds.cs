@@ -3,11 +3,11 @@ using System.Xml.Linq;
 using Audio;
 using UnityEngine.Scripting;
 
-// Token: 0x02000706 RID: 1798
+// Token: 0x02000705 RID: 1797
 [Preserve]
 public class MinEventActionAltSounds : MinEventActionTargetedBase
 {
-	// Token: 0x06003713 RID: 14099 RVA: 0x0016ABA4 File Offset: 0x00168DA4
+	// Token: 0x0600372B RID: 14123 RVA: 0x0016B1A0 File Offset: 0x001693A0
 	public override void Execute(MinEventParams _params)
 	{
 		for (int i = 0; i < this.targets.Count; i++)
@@ -29,7 +29,7 @@ public class MinEventActionAltSounds : MinEventActionTargetedBase
 		}
 	}
 
-	// Token: 0x06003714 RID: 14100 RVA: 0x0016AC34 File Offset: 0x00168E34
+	// Token: 0x0600372C RID: 14124 RVA: 0x0016B230 File Offset: 0x00169430
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -40,7 +40,7 @@ public class MinEventActionAltSounds : MinEventActionTargetedBase
 		return flag;
 	}
 
-	// Token: 0x04002C3E RID: 11326
+	// Token: 0x04002C49 RID: 11337
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool enabled;
 }

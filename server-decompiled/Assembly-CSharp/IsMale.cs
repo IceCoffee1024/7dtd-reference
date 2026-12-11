@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x0200067F RID: 1663
+// Token: 0x0200067E RID: 1662
 [Preserve]
 public class IsMale : TargetedCompareRequirementBase
 {
-	// Token: 0x06003543 RID: 13635 RVA: 0x00160C0D File Offset: 0x0015EE0D
+	// Token: 0x0600355A RID: 13658 RVA: 0x001611E5 File Offset: 0x0015F3E5
 	public override bool IsValid(MinEventParams _params)
 	{
 		if (!base.IsValid(_params))
@@ -20,7 +20,7 @@ public class IsMale : TargetedCompareRequirementBase
 		return !this.target.IsMale;
 	}
 
-	// Token: 0x06003544 RID: 13636 RVA: 0x00160C3C File Offset: 0x0015EE3C
+	// Token: 0x0600355B RID: 13659 RVA: 0x00161214 File Offset: 0x0015F414
 	public override void GetInfoStrings(ref List<string> list)
 	{
 		list.Add(string.Format("Is {0}Male", this.invert ? "NOT " : ""));

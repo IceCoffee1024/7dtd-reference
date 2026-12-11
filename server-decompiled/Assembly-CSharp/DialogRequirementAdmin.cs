@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020002F8 RID: 760
+// Token: 0x020002F7 RID: 759
 [Preserve]
 public class DialogRequirementAdmin : BaseDialogRequirement
 {
-	// Token: 0x17000266 RID: 614
-	// (get) Token: 0x060015A1 RID: 5537 RVA: 0x00060491 File Offset: 0x0005E691
+	// Token: 0x17000265 RID: 613
+	// (get) Token: 0x060015AB RID: 5547 RVA: 0x0006046D File Offset: 0x0005E66D
 	public override BaseDialogRequirement.RequirementTypes RequirementType
 	{
 		get
@@ -15,20 +15,20 @@ public class DialogRequirementAdmin : BaseDialogRequirement
 		}
 	}
 
-	// Token: 0x060015A2 RID: 5538 RVA: 0x00081620 File Offset: 0x0007F820
+	// Token: 0x060015AC RID: 5548 RVA: 0x00081714 File Offset: 0x0007F914
 	public override void SetupRequirement()
 	{
 		string text = Localization.Get("RequirementAdmin_keyword", false, null);
 		base.Description = text;
 	}
 
-	// Token: 0x060015A3 RID: 5539 RVA: 0x00081641 File Offset: 0x0007F841
+	// Token: 0x060015AD RID: 5549 RVA: 0x00081735 File Offset: 0x0007F935
 	public override bool CheckRequirement(EntityPlayer player, EntityNPC talkingTo)
 	{
 		return GamePrefs.GetBool(EnumGamePrefs.DebugMenuEnabled);
 	}
 
-	// Token: 0x04000E9D RID: 3741
+	// Token: 0x04000EA0 RID: 3744
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string name = "";
 }

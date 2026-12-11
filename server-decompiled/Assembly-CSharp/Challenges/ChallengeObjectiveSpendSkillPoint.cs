@@ -4,12 +4,12 @@ using UnityEngine.Scripting;
 
 namespace Challenges
 {
-	// Token: 0x0200196A RID: 6506
+	// Token: 0x0200197C RID: 6524
 	[Preserve]
 	public class ChallengeObjectiveSpendSkillPoint : BaseChallengeObjective
 	{
-		// Token: 0x1700196C RID: 6508
-		// (get) Token: 0x0600C87C RID: 51324 RVA: 0x00495B4B File Offset: 0x00493D4B
+		// Token: 0x17001982 RID: 6530
+		// (get) Token: 0x0600C8EC RID: 51436 RVA: 0x00498E27 File Offset: 0x00497027
 		public override ChallengeObjectiveType ObjectiveType
 		{
 			get
@@ -18,8 +18,8 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x1700196D RID: 6509
-		// (get) Token: 0x0600C87D RID: 51325 RVA: 0x00495B4F File Offset: 0x00493D4F
+		// Token: 0x17001983 RID: 6531
+		// (get) Token: 0x0600C8ED RID: 51437 RVA: 0x00498E2B File Offset: 0x0049702B
 		public override string DescriptionText
 		{
 			get
@@ -28,14 +28,14 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C87E RID: 51326 RVA: 0x00495B78 File Offset: 0x00493D78
+		// Token: 0x0600C8EE RID: 51438 RVA: 0x00498E54 File Offset: 0x00497054
 		public override void HandleOnCreated()
 		{
 			base.HandleOnCreated();
 			this.CreateRequirements();
 		}
 
-		// Token: 0x0600C87F RID: 51327 RVA: 0x00495B86 File Offset: 0x00493D86
+		// Token: 0x0600C8EF RID: 51439 RVA: 0x00498E62 File Offset: 0x00497062
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void CreateRequirements()
 		{
@@ -46,19 +46,19 @@ namespace Challenges
 			this.Owner.SetRequirementGroup(new RequirementObjectiveGroupWindowOpen("Skills"));
 		}
 
-		// Token: 0x0600C880 RID: 51328 RVA: 0x00495BA6 File Offset: 0x00493DA6
+		// Token: 0x0600C8F0 RID: 51440 RVA: 0x00498E82 File Offset: 0x00497082
 		public override void HandleAddHooks()
 		{
 			QuestEventManager.Current.SkillPointSpent += this.Current_SkillPointSpent;
 		}
 
-		// Token: 0x0600C881 RID: 51329 RVA: 0x00495BBE File Offset: 0x00493DBE
+		// Token: 0x0600C8F1 RID: 51441 RVA: 0x00498E9A File Offset: 0x0049709A
 		public override void HandleRemoveHooks()
 		{
 			QuestEventManager.Current.SkillPointSpent -= this.Current_SkillPointSpent;
 		}
 
-		// Token: 0x0600C882 RID: 51330 RVA: 0x00495BD8 File Offset: 0x00493DD8
+		// Token: 0x0600C8F2 RID: 51442 RVA: 0x00498EB4 File Offset: 0x004970B4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Current_SkillPointSpent(string skillName)
 		{
@@ -74,7 +74,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C883 RID: 51331 RVA: 0x00495C37 File Offset: 0x00493E37
+		// Token: 0x0600C8F3 RID: 51443 RVA: 0x00498F13 File Offset: 0x00497113
 		public override void ParseElement(XElement e)
 		{
 			base.ParseElement(e);
@@ -84,7 +84,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C884 RID: 51332 RVA: 0x00495C68 File Offset: 0x00493E68
+		// Token: 0x0600C8F4 RID: 51444 RVA: 0x00498F44 File Offset: 0x00497144
 		public override BaseChallengeObjective Clone()
 		{
 			return new ChallengeObjectiveSpendSkillPoint
@@ -93,7 +93,7 @@ namespace Challenges
 			};
 		}
 
-		// Token: 0x0400971C RID: 38684
+		// Token: 0x04009787 RID: 38791
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string progressionName = "";
 	}

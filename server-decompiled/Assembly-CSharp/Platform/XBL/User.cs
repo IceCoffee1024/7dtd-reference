@@ -3,15 +3,16 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using Services.Analytics;
 using Unity.XGamingRuntime;
 using Unity.XGamingRuntime.Interop;
 
 namespace Platform.XBL
 {
-	// Token: 0x02001C6C RID: 7276
+	// Token: 0x02001C7E RID: 7294
 	public class User : IUserClient
 	{
-		// Token: 0x0600D7C1 RID: 55233 RVA: 0x004D5DAC File Offset: 0x004D3FAC
+		// Token: 0x0600D838 RID: 55352 RVA: 0x004D944C File Offset: 0x004D764C
 		[PublicizedFrom(EAccessModifier.Private)]
 		static User()
 		{
@@ -52,8 +53,8 @@ namespace Platform.XBL
 			};
 		}
 
-		// Token: 0x17001B5E RID: 7006
-		// (get) Token: 0x0600D7C2 RID: 55234 RVA: 0x004D5E90 File Offset: 0x004D4090
+		// Token: 0x17001B76 RID: 7030
+		// (get) Token: 0x0600D839 RID: 55353 RVA: 0x004D9530 File Offset: 0x004D7730
 		public bool IsMultiplayerActivityActive
 		{
 			get
@@ -68,8 +69,8 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x17001B5F RID: 7007
-		// (get) Token: 0x0600D7C3 RID: 55235 RVA: 0x004D5ED4 File Offset: 0x004D40D4
+		// Token: 0x17001B77 RID: 7031
+		// (get) Token: 0x0600D83A RID: 55354 RVA: 0x004D9574 File Offset: 0x004D7774
 		public XUserLocalId LocalID
 		{
 			get
@@ -78,8 +79,8 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x17001B60 RID: 7008
-		// (get) Token: 0x0600D7C4 RID: 55236 RVA: 0x004D5EDC File Offset: 0x004D40DC
+		// Token: 0x17001B78 RID: 7032
+		// (get) Token: 0x0600D83B RID: 55355 RVA: 0x004D957C File Offset: 0x004D777C
 		public ulong Xuid
 		{
 			get
@@ -88,8 +89,8 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x17001B61 RID: 7009
-		// (get) Token: 0x0600D7C5 RID: 55237 RVA: 0x004D5EE4 File Offset: 0x004D40E4
+		// Token: 0x17001B79 RID: 7033
+		// (get) Token: 0x0600D83C RID: 55356 RVA: 0x004D9584 File Offset: 0x004D7784
 		public Unity.XGamingRuntime.XblContextHandle XblContextHandle
 		{
 			get
@@ -98,8 +99,8 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x17001B62 RID: 7010
-		// (get) Token: 0x0600D7C6 RID: 55238 RVA: 0x004D5EEC File Offset: 0x004D40EC
+		// Token: 0x17001B7A RID: 7034
+		// (get) Token: 0x0600D83D RID: 55357 RVA: 0x004D958C File Offset: 0x004D778C
 		public XUserHandle UserHandle
 		{
 			get
@@ -108,9 +109,9 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x17001B63 RID: 7011
-		// (get) Token: 0x0600D7C7 RID: 55239 RVA: 0x004D5EF4 File Offset: 0x004D40F4
-		// (set) Token: 0x0600D7C8 RID: 55240 RVA: 0x004D5EFC File Offset: 0x004D40FC
+		// Token: 0x17001B7B RID: 7035
+		// (get) Token: 0x0600D83E RID: 55358 RVA: 0x004D9594 File Offset: 0x004D7794
+		// (set) Token: 0x0600D83F RID: 55359 RVA: 0x004D959C File Offset: 0x004D779C
 		public EUserStatus UserStatus
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
@@ -118,8 +119,8 @@ namespace Platform.XBL
 		} = EUserStatus.NotAttempted;
 
 		// Token: 0x1400012B RID: 299
-		// (add) Token: 0x0600D7C9 RID: 55241 RVA: 0x004D5F08 File Offset: 0x004D4108
-		// (remove) Token: 0x0600D7CA RID: 55242 RVA: 0x004D5F74 File Offset: 0x004D4174
+		// (add) Token: 0x0600D840 RID: 55360 RVA: 0x004D95A8 File Offset: 0x004D77A8
+		// (remove) Token: 0x0600D841 RID: 55361 RVA: 0x004D9614 File Offset: 0x004D7814
 		public event Action<XUserHandle> UserHandleReady
 		{
 			add
@@ -145,8 +146,8 @@ namespace Platform.XBL
 		}
 
 		// Token: 0x1400012C RID: 300
-		// (add) Token: 0x0600D7CB RID: 55243 RVA: 0x004D5FC8 File Offset: 0x004D41C8
-		// (remove) Token: 0x0600D7CC RID: 55244 RVA: 0x004D6030 File Offset: 0x004D4230
+		// (add) Token: 0x0600D842 RID: 55362 RVA: 0x004D9668 File Offset: 0x004D7868
+		// (remove) Token: 0x0600D843 RID: 55363 RVA: 0x004D96D0 File Offset: 0x004D78D0
 		public event Action<IPlatform> UserLoggedIn
 		{
 			add
@@ -172,12 +173,12 @@ namespace Platform.XBL
 		}
 
 		// Token: 0x1400012D RID: 301
-		// (add) Token: 0x0600D7CD RID: 55245 RVA: 0x004D6084 File Offset: 0x004D4284
-		// (remove) Token: 0x0600D7CE RID: 55246 RVA: 0x004D60BC File Offset: 0x004D42BC
+		// (add) Token: 0x0600D844 RID: 55364 RVA: 0x004D9724 File Offset: 0x004D7924
+		// (remove) Token: 0x0600D845 RID: 55365 RVA: 0x004D975C File Offset: 0x004D795C
 		public event UserBlocksChangedCallback UserBlocksChanged;
 
-		// Token: 0x17001B64 RID: 7012
-		// (get) Token: 0x0600D7CF RID: 55247 RVA: 0x004D60F1 File Offset: 0x004D42F1
+		// Token: 0x17001B7C RID: 7036
+		// (get) Token: 0x0600D846 RID: 55366 RVA: 0x004D9791 File Offset: 0x004D7991
 		public PlatformUserIdentifierAbs PlatformUserId
 		{
 			get
@@ -186,43 +187,43 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x17001B65 RID: 7013
-		// (get) Token: 0x0600D7D0 RID: 55248 RVA: 0x004D60FE File Offset: 0x004D42FE
-		// (set) Token: 0x0600D7D1 RID: 55249 RVA: 0x004D6106 File Offset: 0x004D4306
+		// Token: 0x17001B7D RID: 7037
+		// (get) Token: 0x0600D847 RID: 55367 RVA: 0x004D979E File Offset: 0x004D799E
+		// (set) Token: 0x0600D848 RID: 55368 RVA: 0x004D97A6 File Offset: 0x004D79A6
 		public string GamerTag
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x17001B66 RID: 7014
-		// (get) Token: 0x0600D7D2 RID: 55250 RVA: 0x004D610F File Offset: 0x004D430F
-		// (set) Token: 0x0600D7D3 RID: 55251 RVA: 0x004D6117 File Offset: 0x004D4317
+		// Token: 0x17001B7E RID: 7038
+		// (get) Token: 0x0600D849 RID: 55369 RVA: 0x004D97AF File Offset: 0x004D79AF
+		// (set) Token: 0x0600D84A RID: 55370 RVA: 0x004D97B7 File Offset: 0x004D79B7
 		public SocialManagerXbl SocialManager
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x17001B67 RID: 7015
-		// (get) Token: 0x0600D7D4 RID: 55252 RVA: 0x004D6120 File Offset: 0x004D4320
-		// (set) Token: 0x0600D7D5 RID: 55253 RVA: 0x004D6128 File Offset: 0x004D4328
+		// Token: 0x17001B7F RID: 7039
+		// (get) Token: 0x0600D84B RID: 55371 RVA: 0x004D97C0 File Offset: 0x004D79C0
+		// (set) Token: 0x0600D84C RID: 55372 RVA: 0x004D97C8 File Offset: 0x004D79C8
 		public MultiplayerActivityQueryManager MultiplayerActivityQueryManager
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x17001B68 RID: 7016
-		// (get) Token: 0x0600D7D6 RID: 55254 RVA: 0x004D6131 File Offset: 0x004D4331
-		// (set) Token: 0x0600D7D7 RID: 55255 RVA: 0x004D6139 File Offset: 0x004D4339
+		// Token: 0x17001B80 RID: 7040
+		// (get) Token: 0x0600D84D RID: 55373 RVA: 0x004D97D1 File Offset: 0x004D79D1
+		// (set) Token: 0x0600D84E RID: 55374 RVA: 0x004D97D9 File Offset: 0x004D79D9
 		public XblSandboxHelper SandboxHelper
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		} = new XblSandboxHelper();
 
-		// Token: 0x0600D7D8 RID: 55256 RVA: 0x004D6144 File Offset: 0x004D4344
+		// Token: 0x0600D84F RID: 55375 RVA: 0x004D97E4 File Offset: 0x004D79E4
 		public void Init(IPlatform _owner)
 		{
 			this.m_owner = _owner;
@@ -236,7 +237,7 @@ namespace Platform.XBL
 			this.m_appState.OnNetworkStateChanged += this.OnNetworkStateChanged;
 		}
 
-		// Token: 0x0600D7D9 RID: 55257 RVA: 0x004D61E0 File Offset: 0x004D43E0
+		// Token: 0x0600D850 RID: 55376 RVA: 0x004D9880 File Offset: 0x004D7A80
 		public void Destroy()
 		{
 			this.m_appState.OnNetworkStateChanged -= this.OnNetworkStateChanged;
@@ -251,7 +252,7 @@ namespace Platform.XBL
 			this.m_api.ClientApiInitialized -= this.OnClientApiInitialized;
 		}
 
-		// Token: 0x0600D7DA RID: 55258 RVA: 0x004D6258 File Offset: 0x004D4458
+		// Token: 0x0600D851 RID: 55377 RVA: 0x004D98F8 File Offset: 0x004D7AF8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void SetNameOnPlayerLogin(IPlatform platform)
 		{
@@ -265,7 +266,7 @@ namespace Platform.XBL
 			this.GamerTag = text;
 		}
 
-		// Token: 0x0600D7DB RID: 55259 RVA: 0x004D6294 File Offset: 0x004D4494
+		// Token: 0x0600D852 RID: 55378 RVA: 0x004D9934 File Offset: 0x004D7B34
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnClientApiInitialized()
 		{
@@ -273,7 +274,7 @@ namespace Platform.XBL
 			SDK.XUserAddAsync(XUserAddOptions.AddDefaultUserSilently, new XUserAddCompleted(this.<OnClientApiInitialized>g__XUserAddAsyncSilentCompletionRoutine|77_0));
 		}
 
-		// Token: 0x0600D7DC RID: 55260 RVA: 0x004D62B4 File Offset: 0x004D44B4
+		// Token: 0x0600D853 RID: 55379 RVA: 0x004D9954 File Offset: 0x004D7B54
 		public void Login(LoginUserCallback _delegate)
 		{
 			User.<>c__DisplayClass78_0 CS$<>8__locals1 = new User.<>c__DisplayClass78_0();
@@ -295,7 +296,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D7DD RID: 55261 RVA: 0x004D6380 File Offset: 0x004D4580
+		// Token: 0x0600D854 RID: 55380 RVA: 0x004D9A20 File Offset: 0x004D7C20
 		public void PlayOffline(LoginUserCallback _delegate)
 		{
 			if (!this.m_idProvider.LoadOfflineId())
@@ -314,13 +315,13 @@ namespace Platform.XBL
 			userLoggedIn(this.m_owner);
 		}
 
-		// Token: 0x0600D7DE RID: 55262 RVA: 0x000200DA File Offset: 0x0001E2DA
+		// Token: 0x0600D855 RID: 55381 RVA: 0x0001FF22 File Offset: 0x0001E122
 		public Action IsConnectToServerFromCommandline()
 		{
 			return null;
 		}
 
-		// Token: 0x0600D7DF RID: 55263 RVA: 0x004D63DC File Offset: 0x004D45DC
+		// Token: 0x0600D856 RID: 55382 RVA: 0x004D9A7C File Offset: 0x004D7C7C
 		public void StartAdvertisePlaying(GameServerInfo _serverInfo)
 		{
 			if (_serverInfo == null)
@@ -344,7 +345,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D7E0 RID: 55264 RVA: 0x004D6454 File Offset: 0x004D4654
+		// Token: 0x0600D857 RID: 55383 RVA: 0x004D9AF4 File Offset: 0x004D7CF4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void RegisterGameServerInfoEvents(GameServerInfo _serverInfo)
 		{
@@ -352,7 +353,7 @@ namespace Platform.XBL
 			_serverInfo.OnChangedInt += this.OnServerInfoChangedInt;
 		}
 
-		// Token: 0x0600D7E1 RID: 55265 RVA: 0x004D647A File Offset: 0x004D467A
+		// Token: 0x0600D858 RID: 55384 RVA: 0x004D9B1A File Offset: 0x004D7D1A
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void UnregisterGameServerInfoEvents(GameServerInfo _serverInfo)
 		{
@@ -360,7 +361,7 @@ namespace Platform.XBL
 			_serverInfo.OnChangedString -= this.OnServerInfoChangedString;
 		}
 
-		// Token: 0x0600D7E2 RID: 55266 RVA: 0x004D64A0 File Offset: 0x004D46A0
+		// Token: 0x0600D859 RID: 55385 RVA: 0x004D9B40 File Offset: 0x004D7D40
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnServerInfoChangedString(GameServerInfo _serverInfo, GameInfoString _key)
 		{
@@ -370,7 +371,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D7E3 RID: 55267 RVA: 0x004D64AE File Offset: 0x004D46AE
+		// Token: 0x0600D85A RID: 55386 RVA: 0x004D9B4E File Offset: 0x004D7D4E
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnServerInfoChangedInt(GameServerInfo _serverInfo, GameInfoInt _key)
 		{
@@ -380,7 +381,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D7E4 RID: 55268 RVA: 0x004D64C4 File Offset: 0x004D46C4
+		// Token: 0x0600D85B RID: 55387 RVA: 0x004D9B64 File Offset: 0x004D7D64
 		public void StopAdvertisePlaying()
 		{
 			object activityLock = this.m_activityLock;
@@ -396,7 +397,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D7E5 RID: 55269 RVA: 0x004D6528 File Offset: 0x004D4728
+		// Token: 0x0600D85C RID: 55388 RVA: 0x004D9BC8 File Offset: 0x004D7DC8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void DeleteActivity()
 		{
@@ -419,7 +420,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D7E6 RID: 55270 RVA: 0x004D65B4 File Offset: 0x004D47B4
+		// Token: 0x0600D85D RID: 55389 RVA: 0x004D9C54 File Offset: 0x004D7E54
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnNetworkStateChanged(bool state)
 		{
@@ -433,7 +434,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D7E7 RID: 55271 RVA: 0x004D6604 File Offset: 0x004D4804
+		// Token: 0x0600D85E RID: 55390 RVA: 0x004D9CA4 File Offset: 0x004D7EA4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void SetActivity(GameServerInfo _serverInfo)
 		{
@@ -489,7 +490,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D7E8 RID: 55272 RVA: 0x004D670C File Offset: 0x004D490C
+		// Token: 0x0600D85F RID: 55391 RVA: 0x004D9DAC File Offset: 0x004D7FAC
 		public void GetLoginTicket(Action<bool, byte[], string> _callback)
 		{
 			User.<>c__DisplayClass93_0 CS$<>8__locals1 = new User.<>c__DisplayClass93_0();
@@ -500,16 +501,31 @@ namespace Platform.XBL
 				CS$<>8__locals1._callback(false, null, null);
 				return;
 			}
-			SDK.XUserGetTokenAndSignatureUtf16Async(this.m_userHandle, XUserGetTokenAndSignatureOptions.None, "GET", "https://eos.epicgames.com", User.eosRelyingPartyRequestHeaders, null, new XUserGetTokenAndSignatureUtf16Result(CS$<>8__locals1.<GetLoginTicket>g__CompletionRoutine|0));
+			SDK.XUserGetTokenAndSignatureUtf16Async(this.m_userHandle, XUserGetTokenAndSignatureOptions.None, "GET", "https://eos.epicgames.com", User.relyingPartyRequestHeaders, null, new XUserGetTokenAndSignatureUtf16Result(CS$<>8__locals1.<GetLoginTicket>g__CompletionRoutine|0));
 		}
 
-		// Token: 0x0600D7E9 RID: 55273 RVA: 0x000200DA File Offset: 0x0001E2DA
+		// Token: 0x0600D860 RID: 55392 RVA: 0x004D9E18 File Offset: 0x004D8018
+		public void GetLoginTicketForWebApi(string _identity, Action<bool, byte[], string> _callback)
+		{
+			User.<>c__DisplayClass94_0 CS$<>8__locals1 = new User.<>c__DisplayClass94_0();
+			CS$<>8__locals1._callback = _callback;
+			if (this.m_userHandle == null)
+			{
+				Log.Error("[XBL] Attempting to retrieve XSTS for web api token before acquiring XUserHandle", "XBL", SdtdErrorCodes.AuthenticationError);
+				CS$<>8__locals1._callback(false, null, null);
+				return;
+			}
+			string text = (Helper.IsDevConfig() ? "https://latest.dev.bhvr7dtd.com" : "https://latest.live.bhvr7dtd.com");
+			SDK.XUserGetTokenAndSignatureUtf16Async(this.m_userHandle, XUserGetTokenAndSignatureOptions.None, "GET", text, User.relyingPartyRequestHeaders, null, new XUserGetTokenAndSignatureUtf16Result(CS$<>8__locals1.<GetLoginTicketForWebApi>g__CompletionRoutine|0));
+		}
+
+		// Token: 0x0600D861 RID: 55393 RVA: 0x0001FF22 File Offset: 0x0001E122
 		public string GetFriendName(PlatformUserIdentifierAbs _playerId)
 		{
 			return null;
 		}
 
-		// Token: 0x0600D7EA RID: 55274 RVA: 0x004D6778 File Offset: 0x004D4978
+		// Token: 0x0600D862 RID: 55394 RVA: 0x004D9E9C File Offset: 0x004D809C
 		public bool IsFriend(PlatformUserIdentifierAbs _playerId)
 		{
 			ulong xuid = XblXuidMapper.GetXuid(_playerId);
@@ -521,13 +537,13 @@ namespace Platform.XBL
 			return friendsListXbl != null && friendsListXbl.IsFriend(xuid);
 		}
 
-		// Token: 0x0600D7EB RID: 55275 RVA: 0x004D67A3 File Offset: 0x004D49A3
+		// Token: 0x0600D863 RID: 55395 RVA: 0x004D9EC7 File Offset: 0x004D80C7
 		public bool CanShowProfile(PlatformUserIdentifierAbs _playerId)
 		{
 			return XblXuidMapper.GetXuid(_playerId) > 0UL;
 		}
 
-		// Token: 0x0600D7EC RID: 55276 RVA: 0x004D67B0 File Offset: 0x004D49B0
+		// Token: 0x0600D864 RID: 55396 RVA: 0x004D9ED4 File Offset: 0x004D80D4
 		public void ShowProfile(PlatformUserIdentifierAbs _playerId)
 		{
 			ulong xuid = XblXuidMapper.GetXuid(_playerId);
@@ -546,8 +562,8 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x17001B69 RID: 7017
-		// (get) Token: 0x0600D7ED RID: 55277 RVA: 0x004D67F4 File Offset: 0x004D49F4
+		// Token: 0x17001B81 RID: 7041
+		// (get) Token: 0x0600D865 RID: 55397 RVA: 0x004D9F18 File Offset: 0x004D8118
 		public EUserPerms Permissions
 		{
 			get
@@ -573,13 +589,13 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D7EE RID: 55278 RVA: 0x000200DA File Offset: 0x0001E2DA
+		// Token: 0x0600D866 RID: 55398 RVA: 0x0001FF22 File Offset: 0x0001E122
 		public string GetPermissionDenyReason(EUserPerms _perms)
 		{
 			return null;
 		}
 
-		// Token: 0x0600D7EF RID: 55279 RVA: 0x004D6851 File Offset: 0x004D4A51
+		// Token: 0x0600D867 RID: 55399 RVA: 0x004D9F75 File Offset: 0x004D8175
 		public IEnumerator ResolvePermissions(EUserPerms _perms, bool _canPrompt, CoroutineCancellationToken _cancellationToken = null)
 		{
 			Log.Out(string.Format("[XBL] {0}({1}: [{2}], {3}: {4})", new object[] { "ResolvePermissions", "_perms", _perms, "_canPrompt", _canPrompt }));
@@ -591,7 +607,7 @@ namespace Platform.XBL
 			yield break;
 		}
 
-		// Token: 0x0600D7F0 RID: 55280 RVA: 0x004D6875 File Offset: 0x004D4A75
+		// Token: 0x0600D868 RID: 55400 RVA: 0x004D9F99 File Offset: 0x004D8199
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnXuidMapped(IReadOnlyCollection<PlatformUserIdentifierAbs> userIds, ulong xuid)
 		{
@@ -603,10 +619,10 @@ namespace Platform.XBL
 			userBlocksChanged(userIds);
 		}
 
-		// Token: 0x0600D7F1 RID: 55281 RVA: 0x004D6888 File Offset: 0x004D4A88
+		// Token: 0x0600D869 RID: 55401 RVA: 0x004D9FAC File Offset: 0x004D81AC
 		public IEnumerator ResolveUserBlocks(IReadOnlyList<IPlatformUserBlockedResults> _results)
 		{
-			User.<>c__DisplayClass103_0 CS$<>8__locals1 = new User.<>c__DisplayClass103_0();
+			User.<>c__DisplayClass104_0 CS$<>8__locals1 = new User.<>c__DisplayClass104_0();
 			CS$<>8__locals1._results = _results;
 			CS$<>8__locals1.<>4__this = this;
 			this.userBlockedXuidToResultsTemp.Clear();
@@ -638,7 +654,7 @@ namespace Platform.XBL
 			yield break;
 		}
 
-		// Token: 0x0600D7F2 RID: 55282 RVA: 0x004D68A0 File Offset: 0x004D4AA0
+		// Token: 0x0600D86A RID: 55402 RVA: 0x004D9FC4 File Offset: 0x004D81C4
 		public EMatchmakingGroup GetMatchmakingGroup()
 		{
 			string sandboxId = this.SandboxHelper.SandboxId;
@@ -651,7 +667,7 @@ namespace Platform.XBL
 			return XblSandboxHelper.SandboxIdToMatchmakingGroup(sandboxId);
 		}
 
-		// Token: 0x0600D7F4 RID: 55284 RVA: 0x004D693C File Offset: 0x004D4B3C
+		// Token: 0x0600D86C RID: 55404 RVA: 0x004DA060 File Offset: 0x004D8260
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void <OnClientApiInitialized>g__XUserAddAsyncSilentCompletionRoutine|77_0(int hr, XUserHandle userHandle)
@@ -672,7 +688,7 @@ namespace Platform.XBL
 			SDK.XUserAddAsync(XUserAddOptions.AddDefaultUserSilently, new XUserAddCompleted(this.<OnClientApiInitialized>g__XUserAddAsyncSilentCompletionRoutine|77_0));
 		}
 
-		// Token: 0x0600D7F5 RID: 55285 RVA: 0x004D69A2 File Offset: 0x004D4BA2
+		// Token: 0x0600D86D RID: 55405 RVA: 0x004DA0C6 File Offset: 0x004D82C6
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void <OnClientApiInitialized>g__XUserAddAsyncAllowingUICompletionRoutine|77_1(int hr, XUserHandle userHandle)
@@ -687,7 +703,7 @@ namespace Platform.XBL
 			SDK.XUserAddAsync(XUserAddOptions.AddDefaultUserSilently, new XUserAddCompleted(this.<OnClientApiInitialized>g__XUserAddAsyncSilentCompletionRoutine|77_0));
 		}
 
-		// Token: 0x0600D7F6 RID: 55286 RVA: 0x004D69DC File Offset: 0x004D4BDC
+		// Token: 0x0600D86E RID: 55406 RVA: 0x004DA100 File Offset: 0x004D8300
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void <OnClientApiInitialized>g__XUserAddSucceeded|77_2(XUserHandle userHandle)
@@ -709,7 +725,7 @@ namespace Platform.XBL
 			this.<OnClientApiInitialized>g__GetXuid|77_3();
 		}
 
-		// Token: 0x0600D7F7 RID: 55287 RVA: 0x004D6A78 File Offset: 0x004D4C78
+		// Token: 0x0600D86F RID: 55407 RVA: 0x004DA19C File Offset: 0x004D839C
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void <OnClientApiInitialized>g__GetXuid|77_3()
@@ -729,7 +745,7 @@ namespace Platform.XBL
 			this.<OnClientApiInitialized>g__DoLoginUserCallback|77_7(EUserStatus.PermanentError, EApiStatusReason.Other, "Could not obtain User's Xuid.");
 		}
 
-		// Token: 0x0600D7F8 RID: 55288 RVA: 0x004D6ACE File Offset: 0x004D4CCE
+		// Token: 0x0600D870 RID: 55408 RVA: 0x004DA1F2 File Offset: 0x004D83F2
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void <OnClientApiInitialized>g__ResolveXuidIssue|77_4()
@@ -737,7 +753,7 @@ namespace Platform.XBL
 			SDK.XUserResolveIssueWithUiUtf16Async(this.m_userHandle, null, new XUserResolveIssueWithUiUtf16Result(this.<OnClientApiInitialized>g__ResolveXuidIssueCompletionRoutine|77_5));
 		}
 
-		// Token: 0x0600D7F9 RID: 55289 RVA: 0x004D6AE9 File Offset: 0x004D4CE9
+		// Token: 0x0600D871 RID: 55409 RVA: 0x004DA20D File Offset: 0x004D840D
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void <OnClientApiInitialized>g__ResolveXuidIssueCompletionRoutine|77_5(int hrResolve)
@@ -746,7 +762,7 @@ namespace Platform.XBL
 			this.<OnClientApiInitialized>g__GetXuid|77_3();
 		}
 
-		// Token: 0x0600D7FA RID: 55290 RVA: 0x004D6B00 File Offset: 0x004D4D00
+		// Token: 0x0600D872 RID: 55410 RVA: 0x004DA224 File Offset: 0x004D8424
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void <OnClientApiInitialized>g__PostLogin|77_6()
@@ -769,7 +785,7 @@ namespace Platform.XBL
 			this.<OnClientApiInitialized>g__DoLoginUserCallback|77_7(EUserStatus.LoggedIn, EApiStatusReason.Ok, null);
 		}
 
-		// Token: 0x0600D7FB RID: 55291 RVA: 0x004D6B8C File Offset: 0x004D4D8C
+		// Token: 0x0600D873 RID: 55411 RVA: 0x004DA2B0 File Offset: 0x004D84B0
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void <OnClientApiInitialized>g__DoLoginUserCallback|77_7(EUserStatus userStatus, EApiStatusReason reason, string reasonAdditional)
@@ -792,7 +808,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D7FC RID: 55292 RVA: 0x004D6C34 File Offset: 0x004D4E34
+		// Token: 0x0600D874 RID: 55412 RVA: 0x004DA358 File Offset: 0x004D8558
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void <DeleteActivity>g__CompletionRoutine|87_0(int _hresult)
@@ -835,7 +851,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D7FD RID: 55293 RVA: 0x004D6D18 File Offset: 0x004D4F18
+		// Token: 0x0600D875 RID: 55413 RVA: 0x004DA43C File Offset: 0x004D863C
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void <SetActivity>g__CompletionRoutine|89_0(int _hresult)
@@ -863,144 +879,144 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0400A3DD RID: 41949
+		// Token: 0x0400A44C RID: 42060
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly EnumDictionary<XblPermission, EBlockType> xblPermissionToBlockType;
 
-		// Token: 0x0400A3DE RID: 41950
+		// Token: 0x0400A44D RID: 42061
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly XblPermission[] userBlockedPermissions;
 
-		// Token: 0x0400A3DF RID: 41951
+		// Token: 0x0400A44E RID: 42062
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly XblAnonymousUserType[] userBlockedAnonymousTypes;
 
-		// Token: 0x0400A3E0 RID: 41952
+		// Token: 0x0400A44F RID: 42063
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IPlatform m_owner;
 
-		// Token: 0x0400A3E1 RID: 41953
+		// Token: 0x0400A450 RID: 42064
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IPlatformApi m_api;
 
-		// Token: 0x0400A3E2 RID: 41954
+		// Token: 0x0400A451 RID: 42065
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IApplicationStateController m_appState;
 
-		// Token: 0x0400A3E3 RID: 41955
+		// Token: 0x0400A452 RID: 42066
 		[PublicizedFrom(EAccessModifier.Private)]
 		public XUserHandle m_userHandle;
 
-		// Token: 0x0400A3E4 RID: 41956
+		// Token: 0x0400A453 RID: 42067
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly object m_userHandleLock = new object();
 
-		// Token: 0x0400A3E5 RID: 41957
+		// Token: 0x0400A454 RID: 42068
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Action<XUserHandle> m_userHandleReady;
 
-		// Token: 0x0400A3E6 RID: 41958
+		// Token: 0x0400A455 RID: 42069
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Unity.XGamingRuntime.XblContextHandle m_contextHandle;
 
-		// Token: 0x0400A3E7 RID: 41959
+		// Token: 0x0400A456 RID: 42070
 		[PublicizedFrom(EAccessModifier.Private)]
 		public XUserLocalId m_userLocalId;
 
-		// Token: 0x0400A3E8 RID: 41960
+		// Token: 0x0400A457 RID: 42071
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ulong m_userXuid;
 
-		// Token: 0x0400A3E9 RID: 41961
+		// Token: 0x0400A458 RID: 42072
 		[PublicizedFrom(EAccessModifier.Private)]
 		public UserIdentifierXbl m_platformUserId;
 
-		// Token: 0x0400A3EA RID: 41962
+		// Token: 0x0400A459 RID: 42073
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly object m_loginLock = new object();
 
-		// Token: 0x0400A3EB RID: 41963
+		// Token: 0x0400A45A RID: 42074
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool m_loginDone;
 
-		// Token: 0x0400A3EC RID: 41964
+		// Token: 0x0400A45B RID: 42075
 		[PublicizedFrom(EAccessModifier.Private)]
 		public EUserStatus m_loginUserStatus;
 
-		// Token: 0x0400A3ED RID: 41965
+		// Token: 0x0400A45C RID: 42076
 		[PublicizedFrom(EAccessModifier.Private)]
 		public LoginUserCallback m_loginUserCallback;
 
-		// Token: 0x0400A3EE RID: 41966
+		// Token: 0x0400A45D RID: 42077
 		[PublicizedFrom(EAccessModifier.Private)]
 		public EApiStatusReason m_loginUserCallbackReason;
 
-		// Token: 0x0400A3EF RID: 41967
+		// Token: 0x0400A45E RID: 42078
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string m_loginUserCallbackReasonAdditional;
 
-		// Token: 0x0400A3F0 RID: 41968
+		// Token: 0x0400A45F RID: 42079
 		[PublicizedFrom(EAccessModifier.Private)]
 		public UserPrivilegeHelper m_privilegeHelper;
 
-		// Token: 0x0400A3F1 RID: 41969
+		// Token: 0x0400A460 RID: 42080
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly object m_activityLock = new object();
 
-		// Token: 0x0400A3F2 RID: 41970
+		// Token: 0x0400A461 RID: 42081
 		[PublicizedFrom(EAccessModifier.Private)]
 		public GameServerInfo m_activityLastServerInfo;
 
-		// Token: 0x0400A3F3 RID: 41971
+		// Token: 0x0400A462 RID: 42082
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool m_isActivityActive;
 
-		// Token: 0x0400A3F4 RID: 41972
+		// Token: 0x0400A463 RID: 42083
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool m_shouldActivityBeActive;
 
-		// Token: 0x0400A3F5 RID: 41973
+		// Token: 0x0400A464 RID: 42084
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool m_shouldRetryDeleteActivity;
 
-		// Token: 0x0400A3F6 RID: 41974
+		// Token: 0x0400A465 RID: 42085
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool m_currentlyDeletingActivity;
 
-		// Token: 0x0400A3F7 RID: 41975
+		// Token: 0x0400A466 RID: 42086
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Dictionary<ulong, IPlatformUserBlockedResults> userBlockedXuidToResultsTemp = new Dictionary<ulong, IPlatformUserBlockedResults>();
 
-		// Token: 0x0400A3F8 RID: 41976
+		// Token: 0x0400A467 RID: 42087
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly List<IPlatformUserBlockedResults> userBlockedAnonymousResultsTemp = new List<IPlatformUserBlockedResults>();
 
-		// Token: 0x0400A3FA RID: 41978
+		// Token: 0x0400A469 RID: 42089
 		public string SandboxName;
 
-		// Token: 0x0400A3FB RID: 41979
+		// Token: 0x0400A46A RID: 42090
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Action<IPlatform> m_userLoggedIn;
 
-		// Token: 0x0400A3FD RID: 41981
+		// Token: 0x0400A46C RID: 42092
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IdProviderGameCore m_idProvider;
 
-		// Token: 0x0400A400 RID: 41984
+		// Token: 0x0400A46F RID: 42095
 		[PublicizedFrom(EAccessModifier.Private)]
 		public FriendsListXbl friendsList;
 
-		// Token: 0x0400A403 RID: 41987
+		// Token: 0x0400A472 RID: 42098
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string eosRelyingPartyUrl = "https://eos.epicgames.com";
 
-		// Token: 0x0400A404 RID: 41988
+		// Token: 0x0400A473 RID: 42099
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string eosRelyingPartyHttpMethod = "GET";
 
-		// Token: 0x0400A405 RID: 41989
+		// Token: 0x0400A474 RID: 42100
 		[PublicizedFrom(EAccessModifier.Private)]
-		public static readonly XUserGetTokenAndSignatureUtf16HttpHeader[] eosRelyingPartyRequestHeaders = new XUserGetTokenAndSignatureUtf16HttpHeader[]
+		public static readonly XUserGetTokenAndSignatureUtf16HttpHeader[] relyingPartyRequestHeaders = new XUserGetTokenAndSignatureUtf16HttpHeader[]
 		{
 			new XUserGetTokenAndSignatureUtf16HttpHeader
 			{

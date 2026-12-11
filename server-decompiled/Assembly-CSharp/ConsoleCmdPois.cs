@@ -3,32 +3,32 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000268 RID: 616
+// Token: 0x02000267 RID: 615
 [Preserve]
 public class ConsoleCmdPois : ConsoleCmdAbstract
 {
-	// Token: 0x06001226 RID: 4646 RVA: 0x00071CE8 File Offset: 0x0006FEE8
+	// Token: 0x06001231 RID: 4657 RVA: 0x00071DB0 File Offset: 0x0006FFB0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "pois" };
 	}
 
-	// Token: 0x06001227 RID: 4647 RVA: 0x00071CF8 File Offset: 0x0006FEF8
+	// Token: 0x06001232 RID: 4658 RVA: 0x00071DC0 File Offset: 0x0006FFC0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Switches distant POIs on/off";
 	}
 
-	// Token: 0x06001228 RID: 4648 RVA: 0x00071CFF File Offset: 0x0006FEFF
+	// Token: 0x06001233 RID: 4659 RVA: 0x00071DC7 File Offset: 0x0006FFC7
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Use on or off or only the command to toggle";
 	}
 
-	// Token: 0x06001229 RID: 4649 RVA: 0x00071D08 File Offset: 0x0006FF08
+	// Token: 0x06001234 RID: 4660 RVA: 0x00071DD0 File Offset: 0x0006FFD0
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		GameObject gameObject = GameObject.Find("/PrefabsLOD");
@@ -75,7 +75,7 @@ public class ConsoleCmdPois : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("POIs set to " + (ConsoleCmdPois.parentGO.activeSelf ? "on" : "off"));
 	}
 
-	// Token: 0x04000D1C RID: 3356
+	// Token: 0x04000D21 RID: 3361
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static GameObject parentGO;
 }

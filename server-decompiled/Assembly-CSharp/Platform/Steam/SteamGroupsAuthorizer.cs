@@ -5,12 +5,12 @@ using UnityEngine.Scripting;
 
 namespace Platform.Steam
 {
-	// Token: 0x02001CE5 RID: 7397
+	// Token: 0x02001CF9 RID: 7417
 	[Preserve]
 	public class SteamGroupsAuthorizer : AuthorizerAbs
 	{
-		// Token: 0x17001BC2 RID: 7106
-		// (get) Token: 0x0600DAF3 RID: 56051 RVA: 0x004E4DE1 File Offset: 0x004E2FE1
+		// Token: 0x17001BDA RID: 7130
+		// (get) Token: 0x0600DB6F RID: 56175 RVA: 0x004E85F9 File Offset: 0x004E67F9
 		public override int Order
 		{
 			get
@@ -19,8 +19,8 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x17001BC3 RID: 7107
-		// (get) Token: 0x0600DAF4 RID: 56052 RVA: 0x004E4DE8 File Offset: 0x004E2FE8
+		// Token: 0x17001BDB RID: 7131
+		// (get) Token: 0x0600DB70 RID: 56176 RVA: 0x004E8600 File Offset: 0x004E6800
 		public override string AuthorizerName
 		{
 			get
@@ -29,8 +29,8 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x17001BC4 RID: 7108
-		// (get) Token: 0x0600DAF5 RID: 56053 RVA: 0x004E4DEF File Offset: 0x004E2FEF
+		// Token: 0x17001BDC RID: 7132
+		// (get) Token: 0x0600DB71 RID: 56177 RVA: 0x004E8607 File Offset: 0x004E6807
 		public override string StateLocalizationKey
 		{
 			get
@@ -39,8 +39,8 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x17001BC5 RID: 7109
-		// (get) Token: 0x0600DAF6 RID: 56054 RVA: 0x00047076 File Offset: 0x00045276
+		// Token: 0x17001BDD RID: 7133
+		// (get) Token: 0x0600DB72 RID: 56178 RVA: 0x0004700E File Offset: 0x0004520E
 		public override EPlatformIdentifier PlatformRestriction
 		{
 			get
@@ -49,8 +49,8 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x17001BC6 RID: 7110
-		// (get) Token: 0x0600DAF7 RID: 56055 RVA: 0x004E4DF6 File Offset: 0x004E2FF6
+		// Token: 0x17001BDE RID: 7134
+		// (get) Token: 0x0600DB73 RID: 56179 RVA: 0x004E860E File Offset: 0x004E680E
 		public override bool AuthorizerActive
 		{
 			get
@@ -59,7 +59,7 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DAF8 RID: 56056 RVA: 0x004E4E0F File Offset: 0x004E300F
+		// Token: 0x0600DB74 RID: 56180 RVA: 0x004E8627 File Offset: 0x004E6827
 		public override void ServerStart()
 		{
 			base.ServerStart();
@@ -71,7 +71,7 @@ namespace Platform.Steam
 			authenticationServer.StartServerSteamGroups(new SteamGroupStatusResponse(this.groupStatusCallback));
 		}
 
-		// Token: 0x0600DAF9 RID: 56057 RVA: 0x004E4E38 File Offset: 0x004E3038
+		// Token: 0x0600DB75 RID: 56181 RVA: 0x004E8650 File Offset: 0x004E6850
 		public override ValueTuple<EAuthorizerSyncResult, GameUtils.KickPlayerData?> Authorize(ClientInfo _clientInfo)
 		{
 			Dictionary<string, AdminWhitelist.WhitelistGroup> groups = GameManager.Instance.adminTools.Whitelist.GetGroups();
@@ -108,7 +108,7 @@ namespace Platform.Steam
 			return new ValueTuple<EAuthorizerSyncResult, GameUtils.KickPlayerData?>(EAuthorizerSyncResult.WaitAsync, null);
 		}
 
-		// Token: 0x0600DAFA RID: 56058 RVA: 0x004E4F7C File Offset: 0x004E317C
+		// Token: 0x0600DB76 RID: 56182 RVA: 0x004E8794 File Offset: 0x004E6994
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void groupStatusCallback(ClientInfo _clientInfo, ulong _groupId, bool _member, bool _officer)
 		{

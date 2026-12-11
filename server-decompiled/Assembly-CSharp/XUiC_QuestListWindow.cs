@@ -5,11 +5,11 @@ using UniLinq;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FFF RID: 4095
+// Token: 0x02001001 RID: 4097
 [Preserve]
 public class XUiC_QuestListWindow : XUiController
 {
-	// Token: 0x060080A4 RID: 32932 RVA: 0x0030DEEC File Offset: 0x0030C0EC
+	// Token: 0x060080CA RID: 32970 RVA: 0x0030F758 File Offset: 0x0030D958
 	public override void Init()
 	{
 		base.Init();
@@ -32,7 +32,7 @@ public class XUiC_QuestListWindow : XUiController
 		}
 	}
 
-	// Token: 0x060080A5 RID: 32933 RVA: 0x0030E060 File Offset: 0x0030C260
+	// Token: 0x060080CB RID: 32971 RVA: 0x0030F8CC File Offset: 0x0030DACC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void questShareBtn_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -42,7 +42,7 @@ public class XUiC_QuestListWindow : XUiController
 		PartyQuests.ShareQuestWithParty(quest, entityPlayer, true);
 	}
 
-	// Token: 0x060080A6 RID: 32934 RVA: 0x0030E09C File Offset: 0x0030C29C
+	// Token: 0x060080CC RID: 32972 RVA: 0x0030F908 File Offset: 0x0030DB08
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void showOnMapBtn_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -59,7 +59,7 @@ public class XUiC_QuestListWindow : XUiController
 		}
 	}
 
-	// Token: 0x060080A7 RID: 32935 RVA: 0x0030E13C File Offset: 0x0030C33C
+	// Token: 0x060080CD RID: 32973 RVA: 0x0030F9A8 File Offset: 0x0030DBA8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void trackBtn_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -76,7 +76,7 @@ public class XUiC_QuestListWindow : XUiController
 		}
 	}
 
-	// Token: 0x060080A8 RID: 32936 RVA: 0x0030E1CA File Offset: 0x0030C3CA
+	// Token: 0x060080CE RID: 32974 RVA: 0x0030FA36 File Offset: 0x0030DC36
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleOnChangedHandler(XUiController _sender, string _text, bool _changeFromCode)
 	{
@@ -84,7 +84,7 @@ public class XUiC_QuestListWindow : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060080A9 RID: 32937 RVA: 0x0030E1DC File Offset: 0x0030C3DC
+	// Token: 0x060080CF RID: 32975 RVA: 0x0030FA48 File Offset: 0x0030DC48
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void questRemoveBtn_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -95,7 +95,7 @@ public class XUiC_QuestListWindow : XUiController
 		}
 	}
 
-	// Token: 0x060080AA RID: 32938 RVA: 0x0030E22C File Offset: 0x0030C42C
+	// Token: 0x060080D0 RID: 32976 RVA: 0x0030FA98 File Offset: 0x0030DC98
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -111,7 +111,7 @@ public class XUiC_QuestListWindow : XUiController
 		}
 	}
 
-	// Token: 0x060080AB RID: 32939 RVA: 0x0030E30C File Offset: 0x0030C50C
+	// Token: 0x060080D1 RID: 32977 RVA: 0x0030FB78 File Offset: 0x0030DD78
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -121,7 +121,7 @@ public class XUiC_QuestListWindow : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060080AC RID: 32940 RVA: 0x0030E36A File Offset: 0x0030C56A
+	// Token: 0x060080D2 RID: 32978 RVA: 0x0030FBD6 File Offset: 0x0030DDD6
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -129,7 +129,7 @@ public class XUiC_QuestListWindow : XUiController
 		this.player.QuestRemoved -= this.QuestJournal_QuestRemoved;
 	}
 
-	// Token: 0x060080AD RID: 32941 RVA: 0x0030E3A0 File Offset: 0x0030C5A0
+	// Token: 0x060080D3 RID: 32979 RVA: 0x0030FC0C File Offset: 0x0030DE0C
 	public override bool ParseAttribute(string _name, string _value)
 	{
 		if (_name == "visible_quest_count")
@@ -140,14 +140,14 @@ public class XUiC_QuestListWindow : XUiController
 		return base.ParseAttribute(_name, _value);
 	}
 
-	// Token: 0x060080AE RID: 32942 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x060080D4 RID: 32980 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void QuestJournal_QuestAccepted(Quest q)
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060080AF RID: 32943 RVA: 0x0030E3CD File Offset: 0x0030C5CD
+	// Token: 0x060080D5 RID: 32981 RVA: 0x0030FC39 File Offset: 0x0030DE39
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void QuestJournal_QuestRemoved(Quest q)
 	{
@@ -158,7 +158,7 @@ public class XUiC_QuestListWindow : XUiController
 		}
 	}
 
-	// Token: 0x060080B0 RID: 32944 RVA: 0x0030E3FC File Offset: 0x0030C5FC
+	// Token: 0x060080D6 RID: 32982 RVA: 0x0030FC68 File Offset: 0x0030DE68
 	public void ShowTrackButton(bool _show)
 	{
 		this.trackBtn.IsVisible = _show;
@@ -179,75 +179,75 @@ public class XUiC_QuestListWindow : XUiController
 		}
 	}
 
-	// Token: 0x060080B1 RID: 32945 RVA: 0x0030E516 File Offset: 0x0030C716
+	// Token: 0x060080D7 RID: 32983 RVA: 0x0030FD82 File Offset: 0x0030DF82
 	public void ShowShareQuest(bool _show)
 	{
 		this.questShareBtn.IsVisible = _show && !PartyQuests.AutoShare;
 	}
 
-	// Token: 0x060080B2 RID: 32946 RVA: 0x0030E531 File Offset: 0x0030C731
+	// Token: 0x060080D8 RID: 32984 RVA: 0x0030FD9D File Offset: 0x0030DF9D
 	public void ShowRemoveQuest(bool _show)
 	{
 		this.questRemoveBtn.IsVisible = _show;
 	}
 
-	// Token: 0x04005F5E RID: 24414
+	// Token: 0x04005F73 RID: 24435
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityPlayerLocal player;
 
-	// Token: 0x04005F5F RID: 24415
+	// Token: 0x04005F74 RID: 24436
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_QuestListWindow.SearchTypes searchType;
 
-	// Token: 0x04005F60 RID: 24416
+	// Token: 0x04005F75 RID: 24437
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_QuestList questList;
 
-	// Token: 0x04005F61 RID: 24417
+	// Token: 0x04005F76 RID: 24438
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Button trackBtn;
 
-	// Token: 0x04005F62 RID: 24418
+	// Token: 0x04005F77 RID: 24439
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Button questRemoveBtn;
 
-	// Token: 0x04005F63 RID: 24419
+	// Token: 0x04005F78 RID: 24440
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Button showOnMapBtn;
 
-	// Token: 0x04005F64 RID: 24420
+	// Token: 0x04005F79 RID: 24441
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Button questShareBtn;
 
-	// Token: 0x04005F65 RID: 24421
+	// Token: 0x04005F7A RID: 24442
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput txtInput;
 
-	// Token: 0x04005F66 RID: 24422
+	// Token: 0x04005F7B RID: 24443
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<Quest> currentItems;
 
-	// Token: 0x04005F67 RID: 24423
+	// Token: 0x04005F7C RID: 24444
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string filterText = "";
 
-	// Token: 0x04005F68 RID: 24424
+	// Token: 0x04005F7D RID: 24445
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int buttonSpacing;
 
-	// Token: 0x04005F69 RID: 24425
+	// Token: 0x04005F7E RID: 24446
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool showingTrackButton = true;
 
-	// Token: 0x02001000 RID: 4096
+	// Token: 0x02001002 RID: 4098
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum SearchTypes
 	{
-		// Token: 0x04005F6B RID: 24427
+		// Token: 0x04005F80 RID: 24448
 		All,
-		// Token: 0x04005F6C RID: 24428
+		// Token: 0x04005F81 RID: 24449
 		Active,
-		// Token: 0x04005F6D RID: 24429
+		// Token: 0x04005F82 RID: 24450
 		Completed
 	}
 }

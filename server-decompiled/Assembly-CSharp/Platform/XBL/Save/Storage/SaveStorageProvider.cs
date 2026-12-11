@@ -2,12 +2,12 @@
 
 namespace Platform.XBL.Save.Storage
 {
-	// Token: 0x02001CB1 RID: 7345
+	// Token: 0x02001CC5 RID: 7365
 	public enum SaveStorageProvider
 	{
-		// Token: 0x0400A53E RID: 42302
+		// Token: 0x0400A5B1 RID: 42417
 		Blobs,
-		// Token: 0x0400A53F RID: 42303
+		// Token: 0x0400A5B2 RID: 42418
 		Files
 	}
 }

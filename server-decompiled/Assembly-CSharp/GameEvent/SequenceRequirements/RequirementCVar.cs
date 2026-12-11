@@ -3,17 +3,17 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceRequirements
 {
-	// Token: 0x02001981 RID: 6529
+	// Token: 0x02001993 RID: 6547
 	[Preserve]
 	public class RequirementCVar : BaseOperationRequirement
 	{
-		// Token: 0x0600C929 RID: 51497 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600C999 RID: 51609 RVA: 0x000027FC File Offset: 0x000009FC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void OnInit()
 		{
 		}
 
-		// Token: 0x0600C92A RID: 51498 RVA: 0x00498834 File Offset: 0x00496A34
+		// Token: 0x0600C99A RID: 51610 RVA: 0x0049BB10 File Offset: 0x00499D10
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override object LeftSide(Entity target)
 		{
@@ -21,14 +21,14 @@ namespace GameEvent.SequenceRequirements
 			return (entityAlive != null) ? entityAlive.Buffs.GetCustomVar(this.cvar) : 0f;
 		}
 
-		// Token: 0x0600C92B RID: 51499 RVA: 0x00498868 File Offset: 0x00496A68
+		// Token: 0x0600C99B RID: 51611 RVA: 0x0049BB44 File Offset: 0x00499D44
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override object RightSide(Entity target)
 		{
 			return GameEventManager.GetFloatValue(target as EntityAlive, this.valueText, 0f);
 		}
 
-		// Token: 0x0600C92C RID: 51500 RVA: 0x00498885 File Offset: 0x00496A85
+		// Token: 0x0600C99C RID: 51612 RVA: 0x0049BB61 File Offset: 0x00499D61
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -36,7 +36,7 @@ namespace GameEvent.SequenceRequirements
 			properties.ParseString(RequirementCVar.PropValue, ref this.valueText);
 		}
 
-		// Token: 0x0600C92D RID: 51501 RVA: 0x004988B0 File Offset: 0x00496AB0
+		// Token: 0x0600C99D RID: 51613 RVA: 0x0049BB8C File Offset: 0x00499D8C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseRequirement CloneChildSettings()
 		{
@@ -49,19 +49,19 @@ namespace GameEvent.SequenceRequirements
 			};
 		}
 
-		// Token: 0x0400977C RID: 38780
+		// Token: 0x040097E7 RID: 38887
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string cvar = "";
 
-		// Token: 0x0400977D RID: 38781
+		// Token: 0x040097E8 RID: 38888
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string valueText;
 
-		// Token: 0x0400977E RID: 38782
+		// Token: 0x040097E9 RID: 38889
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropCvar = "cvar";
 
-		// Token: 0x0400977F RID: 38783
+		// Token: 0x040097EA RID: 38890
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropValue = "value";
 	}

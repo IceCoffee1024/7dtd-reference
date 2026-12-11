@@ -2,11 +2,11 @@
 
 namespace Platform
 {
-	// Token: 0x02001C29 RID: 7209
+	// Token: 0x02001C3B RID: 7227
 	public class UserDataRoamingMultiPlatform : UserDataRoamingAbs
 	{
-		// Token: 0x17001B1C RID: 6940
-		// (get) Token: 0x0600D63D RID: 54845 RVA: 0x004CFFFE File Offset: 0x004CE1FE
+		// Token: 0x17001B32 RID: 6962
+		// (get) Token: 0x0600D6AF RID: 54959 RVA: 0x004D347A File Offset: 0x004D167A
 		public override SaveRoamingMode SaveRoamingMode
 		{
 			get
@@ -24,8 +24,8 @@ namespace Platform
 			}
 		}
 
-		// Token: 0x17001B1D RID: 6941
-		// (get) Token: 0x0600D63E RID: 54846 RVA: 0x004D001E File Offset: 0x004CE21E
+		// Token: 0x17001B33 RID: 6963
+		// (get) Token: 0x0600D6B0 RID: 54960 RVA: 0x004D349A File Offset: 0x004D169A
 		public override UserDataStorageType DefaultSaveStorage
 		{
 			get

@@ -7,20 +7,20 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Token: 0x020003BD RID: 957
+// Token: 0x020003BC RID: 956
 public class DynamicMeshVoxelRegionLoad
 {
-	// Token: 0x17000358 RID: 856
-	// (get) Token: 0x06001C96 RID: 7318 RVA: 0x000AAF8D File Offset: 0x000A918D
-	// (set) Token: 0x06001C97 RID: 7319 RVA: 0x000AAF95 File Offset: 0x000A9195
+	// Token: 0x17000357 RID: 855
+	// (get) Token: 0x06001CA0 RID: 7328 RVA: 0x000AB0A1 File Offset: 0x000A92A1
+	// (set) Token: 0x06001CA1 RID: 7329 RVA: 0x000AB0A9 File Offset: 0x000A92A9
 	public Vector3i WorldPosition { get; set; }
 
-	// Token: 0x17000359 RID: 857
-	// (get) Token: 0x06001C98 RID: 7320 RVA: 0x000AAF9E File Offset: 0x000A919E
-	// (set) Token: 0x06001C99 RID: 7321 RVA: 0x000AAFA6 File Offset: 0x000A91A6
+	// Token: 0x17000358 RID: 856
+	// (get) Token: 0x06001CA2 RID: 7330 RVA: 0x000AB0B2 File Offset: 0x000A92B2
+	// (set) Token: 0x06001CA3 RID: 7331 RVA: 0x000AB0BA File Offset: 0x000A92BA
 	public List<VoxelMesh> Meshes { get; set; }
 
-	// Token: 0x06001C9A RID: 7322 RVA: 0x000AAFAF File Offset: 0x000A91AF
+	// Token: 0x06001CA4 RID: 7332 RVA: 0x000AB0C3 File Offset: 0x000A92C3
 	public static DynamicMeshVoxelRegionLoad Create(Vector3i position, List<VoxelMesh> meshes)
 	{
 		return new DynamicMeshVoxelRegionLoad
@@ -30,7 +30,7 @@ public class DynamicMeshVoxelRegionLoad
 		};
 	}
 
-	// Token: 0x06001C9B RID: 7323 RVA: 0x000AAFC4 File Offset: 0x000A91C4
+	// Token: 0x06001CA5 RID: 7333 RVA: 0x000AB0D8 File Offset: 0x000A92D8
 	public IEnumerator CreateMeshCoroutine(DynamicMeshRegion region)
 	{
 		DateTime start = DateTime.Now;
@@ -65,7 +65,7 @@ public class DynamicMeshVoxelRegionLoad
 		yield break;
 	}
 
-	// Token: 0x06001C9C RID: 7324 RVA: 0x000AAFDA File Offset: 0x000A91DA
+	// Token: 0x06001CA6 RID: 7334 RVA: 0x000AB0EE File Offset: 0x000A92EE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator CreateOpaqueGo(VoxelMesh vm, GameObject parent, MeshTiming time)
 	{
@@ -92,7 +92,7 @@ public class DynamicMeshVoxelRegionLoad
 		yield break;
 	}
 
-	// Token: 0x06001C9D RID: 7325 RVA: 0x000AB000 File Offset: 0x000A9200
+	// Token: 0x06001CA7 RID: 7335 RVA: 0x000AB114 File Offset: 0x000A9314
 	public IEnumerator copyToMesh(Mesh _mesh, ArrayListMP<Vector3> _vertices, ArrayListMP<int> _indices, ArrayListMP<Vector2> _uvs, ArrayListMP<Vector2> _uvCracks, ArrayListMP<Vector3> _normals, ArrayListMP<Vector4> _tangents, ArrayListMP<Color> _colorVertices, MeshTiming time)
 	{
 		DateTime start = DateTime.Now;
@@ -151,7 +151,7 @@ public class DynamicMeshVoxelRegionLoad
 		{
 			if (_vertices.Count != _normals.Count)
 			{
-				Log.Error("ERROR: Vertices.Count ({0}) != Normals.Count ({1})", new object[] { _vertices.Count, _normals.Count });
+				Log.Error(string.Format("ERROR: Vertices.Count ({0}) != Normals.Count ({1})", _vertices.Count, _normals.Count));
 			}
 			time.Reset();
 			MeshUnsafeCopyHelper.CopyNormals(_normals, _mesh);
@@ -170,7 +170,7 @@ public class DynamicMeshVoxelRegionLoad
 			}
 			if (_vertices.Count != _tangents.Count)
 			{
-				Log.Error("ERROR: Vertices.Count ({0}) != tangents.Count ({1})", new object[] { _vertices.Count, _tangents.Count });
+				Log.Error(string.Format("ERROR: Vertices.Count ({0}) != tangents.Count ({1})", _vertices.Count, _tangents.Count));
 			}
 			else
 			{
@@ -191,7 +191,7 @@ public class DynamicMeshVoxelRegionLoad
 		yield break;
 	}
 
-	// Token: 0x06001C9E RID: 7326 RVA: 0x000AB060 File Offset: 0x000A9260
+	// Token: 0x06001CA8 RID: 7336 RVA: 0x000AB174 File Offset: 0x000A9374
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CreateTerrainGo(VoxelMeshTerrain terrain, GameObject parent, MeshTiming time)
 	{
@@ -219,7 +219,7 @@ public class DynamicMeshVoxelRegionLoad
 		DynamicMeshVoxelLoad.CopyTerrain(terrain, mesh, component, time, null);
 	}
 
-	// Token: 0x06001C9F RID: 7327 RVA: 0x000AB110 File Offset: 0x000A9310
+	// Token: 0x06001CA9 RID: 7337 RVA: 0x000AB224 File Offset: 0x000A9424
 	public static DynamicMeshLoadResult LoadRegionFromFile(BinaryReader reader, DyMeshRegionLoadRequest load)
 	{
 		DynamicMeshLoadResult dynamicMeshLoadResult = DynamicMeshVoxelRegionLoad.ReadVoxelMesh(reader, load.OpaqueMesh);
@@ -245,7 +245,7 @@ public class DynamicMeshVoxelRegionLoad
 		return DynamicMeshLoadResult.Ok;
 	}
 
-	// Token: 0x06001CA0 RID: 7328 RVA: 0x000AB1F4 File Offset: 0x000A93F4
+	// Token: 0x06001CAA RID: 7338 RVA: 0x000AB308 File Offset: 0x000A9508
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static DynamicMeshLoadResult ReadVoxelMesh(BinaryReader reader, MeshLists cache)
 	{
@@ -348,7 +348,7 @@ public class DynamicMeshVoxelRegionLoad
 		return DynamicMeshLoadResult.Error;
 	}
 
-	// Token: 0x06001CA1 RID: 7329 RVA: 0x000AB5D8 File Offset: 0x000A97D8
+	// Token: 0x06001CAB RID: 7339 RVA: 0x000AB6EC File Offset: 0x000A98EC
 	public static DynamicMeshLoadResult ReadTerrainMesh(BinaryReader reader, MeshLists cache)
 	{
 		if (reader.ReadInt32() == 0)
@@ -450,14 +450,14 @@ public class DynamicMeshVoxelRegionLoad
 		return DynamicMeshLoadResult.Ok;
 	}
 
-	// Token: 0x06001CA2 RID: 7330 RVA: 0x000ABA39 File Offset: 0x000A9C39
+	// Token: 0x06001CAC RID: 7340 RVA: 0x000ABB4D File Offset: 0x000A9D4D
 	public static void SaveRegionToFile(BinaryWriter _bw, VoxelMesh meshes, VoxelMeshTerrain terrain, Vector3i worldPos, int updateTime, DynamicMeshChunkProcessor builder, DynamicMeshRegion region)
 	{
 		DynamicMeshVoxelRegionLoad.WriteOpaqueMesh(_bw, meshes);
 		DynamicMeshVoxelRegionLoad.WriteTerrainVoxelMeshesToDisk(_bw, terrain);
 	}
 
-	// Token: 0x06001CA3 RID: 7331 RVA: 0x000ABA4C File Offset: 0x000A9C4C
+	// Token: 0x06001CAD RID: 7341 RVA: 0x000ABB60 File Offset: 0x000A9D60
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void WriteTerrainVoxelMeshesToDisk(BinaryWriter writer, VoxelMeshTerrain mesh)
 	{
@@ -577,7 +577,7 @@ public class DynamicMeshVoxelRegionLoad
 		}
 	}
 
-	// Token: 0x06001CA4 RID: 7332 RVA: 0x000ABFBC File Offset: 0x000AA1BC
+	// Token: 0x06001CAE RID: 7342 RVA: 0x000AC0D0 File Offset: 0x000AA2D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void WriteOpaqueMesh(BinaryWriter writer, VoxelMesh mesh)
 	{
@@ -668,10 +668,10 @@ public class DynamicMeshVoxelRegionLoad
 		}
 	}
 
-	// Token: 0x0400129B RID: 4763
+	// Token: 0x0400129E RID: 4766
 	public static ConcurrentDictionary<int, int> TileLinks = new ConcurrentDictionary<int, int>();
 
-	// Token: 0x0400129C RID: 4764
+	// Token: 0x0400129F RID: 4767
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<Bounds> bounds = new List<Bounds>(10);
 }

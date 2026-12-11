@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FAA RID: 4010
+// Token: 0x02000FAC RID: 4012
 [Preserve]
 public class XUiC_MapPopupList : XUiController
 {
-	// Token: 0x06007E11 RID: 32273 RVA: 0x002FEB04 File Offset: 0x002FCD04
+	// Token: 0x06007E37 RID: 32311 RVA: 0x00300368 File Offset: 0x002FE568
 	public override void Init()
 	{
 		base.Init();
@@ -13,7 +13,7 @@ public class XUiC_MapPopupList : XUiController
 		this.children[1].OnPress += this.onPressEntry2;
 	}
 
-	// Token: 0x06007E12 RID: 32274 RVA: 0x002FEB51 File Offset: 0x002FCD51
+	// Token: 0x06007E38 RID: 32312 RVA: 0x003003B5 File Offset: 0x002FE5B5
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onPressEntry1(XUiController _sender, int _mouseButton)
 	{
@@ -22,7 +22,7 @@ public class XUiC_MapPopupList : XUiController
 		xuiC_MapArea.GetChildById("mapView").SelectCursorElement(true, false);
 	}
 
-	// Token: 0x06007E13 RID: 32275 RVA: 0x002FEB88 File Offset: 0x002FCD88
+	// Token: 0x06007E39 RID: 32313 RVA: 0x003003EC File Offset: 0x002FE5EC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onPressEntry2(XUiController _sender, int _mouseButton)
 	{

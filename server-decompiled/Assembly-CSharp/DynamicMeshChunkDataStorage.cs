@@ -3,16 +3,16 @@ using System.Collections.Concurrent;
 using System.IO;
 using Noemax.GZip;
 
-// Token: 0x02000367 RID: 871
+// Token: 0x02000366 RID: 870
 public class DynamicMeshChunkDataStorage<T> where T : DynamicMeshContainer
 {
-	// Token: 0x0600194B RID: 6475 RVA: 0x0008EB40 File Offset: 0x0008CD40
+	// Token: 0x06001955 RID: 6485 RVA: 0x0008EC54 File Offset: 0x0008CE54
 	public DynamicMeshChunkDataStorage(int purgeInterval)
 	{
 		this.PurgeInterval = purgeInterval;
 	}
 
-	// Token: 0x0600194C RID: 6476 RVA: 0x0008EBA8 File Offset: 0x0008CDA8
+	// Token: 0x06001956 RID: 6486 RVA: 0x0008ECBC File Offset: 0x0008CEBC
 	public void ClearQueues()
 	{
 		Log.Out("Clearing queues.");
@@ -25,20 +25,20 @@ public class DynamicMeshChunkDataStorage<T> where T : DynamicMeshContainer
 		Log.Out("Cleared queues.");
 	}
 
-	// Token: 0x0600194D RID: 6477 RVA: 0x0008EBE9 File Offset: 0x0008CDE9
+	// Token: 0x06001957 RID: 6487 RVA: 0x0008ECFD File Offset: 0x0008CEFD
 	public bool IsReadyThreaded()
 	{
 		return this.MaxAllowedItems == 0 || this.LiveItems < this.MaxAllowedItems - 1;
 	}
 
-	// Token: 0x0600194E RID: 6478 RVA: 0x0008EC05 File Offset: 0x0008CE05
+	// Token: 0x06001958 RID: 6488 RVA: 0x0008ED19 File Offset: 0x0008CF19
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool ForceLoadItem(DynamicMeshChunkDataWrapper wrapper)
 	{
 		return this.TryLoadItem(wrapper, false);
 	}
 
-	// Token: 0x0600194F RID: 6479 RVA: 0x0008EC10 File Offset: 0x0008CE10
+	// Token: 0x06001959 RID: 6489 RVA: 0x0008ED24 File Offset: 0x0008CF24
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool TryLoadItem(DynamicMeshChunkDataWrapper wrapper, bool releaseLock)
 	{
@@ -106,19 +106,19 @@ public class DynamicMeshChunkDataStorage<T> where T : DynamicMeshContainer
 		return true;
 	}
 
-	// Token: 0x06001950 RID: 6480 RVA: 0x0008EE44 File Offset: 0x0008D044
+	// Token: 0x0600195A RID: 6490 RVA: 0x0008EF58 File Offset: 0x0008D158
 	public bool IsUpdating(T item)
 	{
 		return this.GetWrapper(item.Key).StateInfo.HasFlag(DynamicMeshStates.ThreadUpdating);
 	}
 
-	// Token: 0x06001951 RID: 6481 RVA: 0x0008EE6C File Offset: 0x0008D06C
+	// Token: 0x0600195B RID: 6491 RVA: 0x0008EF80 File Offset: 0x0008D180
 	public void MarkAsUpdating(T item)
 	{
 		this.GetWrapper(item.Key).StateInfo |= DynamicMeshStates.ThreadUpdating;
 	}
 
-	// Token: 0x06001952 RID: 6482 RVA: 0x0008EE8C File Offset: 0x0008D08C
+	// Token: 0x0600195C RID: 6492 RVA: 0x0008EFA0 File Offset: 0x0008D1A0
 	public void MarkAsUpdated(T item)
 	{
 		if (item == null)
@@ -128,13 +128,13 @@ public class DynamicMeshChunkDataStorage<T> where T : DynamicMeshContainer
 		this.GetWrapper(item.Key).StateInfo &= ~DynamicMeshStates.ThreadUpdating;
 	}
 
-	// Token: 0x06001953 RID: 6483 RVA: 0x0008EEB6 File Offset: 0x0008D0B6
+	// Token: 0x0600195D RID: 6493 RVA: 0x0008EFCA File Offset: 0x0008D1CA
 	public void MarkAsGenerating(T item)
 	{
 		this.GetWrapper(item.Key).StateInfo |= DynamicMeshStates.Generating;
 	}
 
-	// Token: 0x06001954 RID: 6484 RVA: 0x0008EEDA File Offset: 0x0008D0DA
+	// Token: 0x0600195E RID: 6494 RVA: 0x0008EFEE File Offset: 0x0008D1EE
 	public void MarkAsGenerated(T item)
 	{
 		if (item == null)
@@ -144,7 +144,7 @@ public class DynamicMeshChunkDataStorage<T> where T : DynamicMeshContainer
 		this.GetWrapper(item.Key).StateInfo &= ~DynamicMeshStates.Generating;
 	}
 
-	// Token: 0x06001955 RID: 6485 RVA: 0x0008EF08 File Offset: 0x0008D108
+	// Token: 0x0600195F RID: 6495 RVA: 0x0008F01C File Offset: 0x0008D21C
 	public bool SaveNetPackageData(int x, int z, byte[] data, int updateTime)
 	{
 		long itemKey = DynamicMeshUnity.GetItemKey(x, z);
@@ -193,7 +193,7 @@ public class DynamicMeshChunkDataStorage<T> where T : DynamicMeshContainer
 		return flag2;
 	}
 
-	// Token: 0x06001956 RID: 6486 RVA: 0x0008F06C File Offset: 0x0008D26C
+	// Token: 0x06001960 RID: 6496 RVA: 0x0008F180 File Offset: 0x0008D380
 	public void AddSaveRequest(long key, DynamicMeshChunkData data)
 	{
 		if (!DynamicMeshManager.CONTENT_ENABLED)
@@ -217,7 +217,7 @@ public class DynamicMeshChunkDataStorage<T> where T : DynamicMeshContainer
 		this.ClearLock(wrapper, "_SAVERELEASE_");
 	}
 
-	// Token: 0x06001957 RID: 6487 RVA: 0x0008F108 File Offset: 0x0008D308
+	// Token: 0x06001961 RID: 6497 RVA: 0x0008F21C File Offset: 0x0008D41C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SaveItem(DynamicMeshChunkDataWrapper wrapper)
 	{
@@ -281,18 +281,18 @@ public class DynamicMeshChunkDataStorage<T> where T : DynamicMeshContainer
 		}
 	}
 
-	// Token: 0x06001958 RID: 6488 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06001962 RID: 6498 RVA: 0x000027FC File Offset: 0x000009FC
 	public void CleanUpAndSave()
 	{
 	}
 
-	// Token: 0x06001959 RID: 6489 RVA: 0x0008F338 File Offset: 0x0008D538
+	// Token: 0x06001963 RID: 6499 RVA: 0x0008F44C File Offset: 0x0008D64C
 	public void MarkForDeletion(long worldPosition)
 	{
 		this.GetWrapper(worldPosition).StateInfo |= DynamicMeshStates.MarkedForDelete;
 	}
 
-	// Token: 0x0600195A RID: 6490 RVA: 0x0008F34F File Offset: 0x0008D54F
+	// Token: 0x06001964 RID: 6500 RVA: 0x0008F463 File Offset: 0x0008D663
 	public void MarkForUnload(long worldPosition)
 	{
 		DynamicMeshChunkDataWrapper wrapper = this.GetWrapper(worldPosition);
@@ -301,7 +301,7 @@ public class DynamicMeshChunkDataStorage<T> where T : DynamicMeshContainer
 		wrapper.StateInfo |= DynamicMeshStates.UnloadMark3;
 	}
 
-	// Token: 0x0600195B RID: 6491 RVA: 0x0008F383 File Offset: 0x0008D583
+	// Token: 0x06001965 RID: 6501 RVA: 0x0008F497 File Offset: 0x0008D697
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool ReplaceData(DynamicMeshChunkDataWrapper wrapper, DynamicMeshChunkData data, string debug)
 	{
@@ -313,31 +313,31 @@ public class DynamicMeshChunkDataStorage<T> where T : DynamicMeshContainer
 		return true;
 	}
 
-	// Token: 0x0600195C RID: 6492 RVA: 0x0008F3B2 File Offset: 0x0008D5B2
+	// Token: 0x06001966 RID: 6502 RVA: 0x0008F4C6 File Offset: 0x0008D6C6
 	public bool ClearLock(DynamicMeshChunkDataWrapper wrapper, string debug)
 	{
 		this.ReleaseData(wrapper.Key, "CL_" + debug);
 		return wrapper.TryExit("ClearLock " + debug);
 	}
 
-	// Token: 0x0600195D RID: 6493 RVA: 0x0008F3E4 File Offset: 0x0008D5E4
+	// Token: 0x06001967 RID: 6503 RVA: 0x0008F4F8 File Offset: 0x0008D6F8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool ClearLock(long worldPosition, string debug)
 	{
 		return this.GetWrapper(worldPosition).TryExit(debug);
 	}
 
-	// Token: 0x0600195E RID: 6494 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06001968 RID: 6504 RVA: 0x000027FC File Offset: 0x000009FC
 	public void LogMemoryUsage()
 	{
 	}
 
-	// Token: 0x0600195F RID: 6495 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06001969 RID: 6505 RVA: 0x000027FC File Offset: 0x000009FC
 	public void FreeMemory()
 	{
 	}
 
-	// Token: 0x06001960 RID: 6496 RVA: 0x0008F3F8 File Offset: 0x0008D5F8
+	// Token: 0x0600196A RID: 6506 RVA: 0x0008F50C File Offset: 0x0008D70C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool ReleaseData(DynamicMeshChunkDataWrapper wrapper, string debug)
 	{
@@ -360,7 +360,7 @@ public class DynamicMeshChunkDataStorage<T> where T : DynamicMeshContainer
 		return false;
 	}
 
-	// Token: 0x06001961 RID: 6497 RVA: 0x0008F460 File Offset: 0x0008D660
+	// Token: 0x0600196B RID: 6507 RVA: 0x0008F574 File Offset: 0x0008D774
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool ReleaseData(long worldPosition, string debug)
 	{
@@ -394,7 +394,7 @@ public class DynamicMeshChunkDataStorage<T> where T : DynamicMeshContainer
 		return flag;
 	}
 
-	// Token: 0x06001962 RID: 6498 RVA: 0x0008F524 File Offset: 0x0008D724
+	// Token: 0x0600196C RID: 6508 RVA: 0x0008F638 File Offset: 0x0008D838
 	public bool CollectBytes(long key, out byte[] data, out int length)
 	{
 		DynamicMeshChunkDataWrapper wrapper = this.GetWrapper(key);
@@ -427,7 +427,7 @@ public class DynamicMeshChunkDataStorage<T> where T : DynamicMeshContainer
 		return true;
 	}
 
-	// Token: 0x06001963 RID: 6499 RVA: 0x0008F5D4 File Offset: 0x0008D7D4
+	// Token: 0x0600196D RID: 6509 RVA: 0x0008F6E8 File Offset: 0x0008D8E8
 	public bool CollectItem(long worldPosition, out DynamicMeshChunkDataWrapper wrapper, out string debugMessage)
 	{
 		debugMessage = string.Empty;
@@ -450,7 +450,7 @@ public class DynamicMeshChunkDataStorage<T> where T : DynamicMeshContainer
 		return true;
 	}
 
-	// Token: 0x06001964 RID: 6500 RVA: 0x0008F65C File Offset: 0x0008D85C
+	// Token: 0x0600196E RID: 6510 RVA: 0x0008F770 File Offset: 0x0008D970
 	public DynamicMeshChunkDataWrapper GetWrapper(long key)
 	{
 		DynamicMeshChunkDataWrapper dynamicMeshChunkDataWrapper;
@@ -466,7 +466,7 @@ public class DynamicMeshChunkDataStorage<T> where T : DynamicMeshContainer
 		return dynamicMeshChunkDataWrapper;
 	}
 
-	// Token: 0x06001965 RID: 6501 RVA: 0x0008F6B4 File Offset: 0x0008D8B4
+	// Token: 0x0600196F RID: 6511 RVA: 0x0008F7C8 File Offset: 0x0008D9C8
 	public byte[] GetFromPool(int length)
 	{
 		byte[] array = DynamicMeshChunkDataStorage<T>.Pool.Alloc(length);
@@ -478,7 +478,7 @@ public class DynamicMeshChunkDataStorage<T> where T : DynamicMeshContainer
 		return array;
 	}
 
-	// Token: 0x06001966 RID: 6502 RVA: 0x0008F6F3 File Offset: 0x0008D8F3
+	// Token: 0x06001970 RID: 6512 RVA: 0x0008F807 File Offset: 0x0008DA07
 	public bool ManuallyReleaseBytes(byte[] bytes)
 	{
 		if (bytes != null)
@@ -490,54 +490,54 @@ public class DynamicMeshChunkDataStorage<T> where T : DynamicMeshContainer
 		return false;
 	}
 
-	// Token: 0x06001967 RID: 6503 RVA: 0x0008F717 File Offset: 0x0008D917
+	// Token: 0x06001971 RID: 6513 RVA: 0x0008F82B File Offset: 0x0008DA2B
 	public bool IsReadyToCollect(long worldPosition)
 	{
 		return this.GetWrapper(worldPosition).Data != null;
 	}
 
-	// Token: 0x04001016 RID: 4118
+	// Token: 0x04001019 RID: 4121
 	public ConcurrentDictionary<long, DynamicMeshChunkDataWrapper> ChunkData = new ConcurrentDictionary<long, DynamicMeshChunkDataWrapper>();
 
-	// Token: 0x04001017 RID: 4119
-	public ConcurrentStack<DynamicMeshChunkDataWrapper> LoadRequests = new ConcurrentStack<DynamicMeshChunkDataWrapper>();
-
-	// Token: 0x04001018 RID: 4120
-	[PublicizedFrom(EAccessModifier.Private)]
-	public DateTime NextCachePurge = DateTime.MinValue;
-
-	// Token: 0x04001019 RID: 4121
-	[PublicizedFrom(EAccessModifier.Private)]
-	public int PurgeInterval = 3;
-
 	// Token: 0x0400101A RID: 4122
-	public int LiveItems;
+	public ConcurrentStack<DynamicMeshChunkDataWrapper> LoadRequests = new ConcurrentStack<DynamicMeshChunkDataWrapper>();
 
 	// Token: 0x0400101B RID: 4123
 	[PublicizedFrom(EAccessModifier.Private)]
-	public object _lock = new object();
+	public DateTime NextCachePurge = DateTime.MinValue;
 
 	// Token: 0x0400101C RID: 4124
 	[PublicizedFrom(EAccessModifier.Private)]
-	public MemoryStream FileMemoryStream = new MemoryStream();
+	public int PurgeInterval = 3;
 
 	// Token: 0x0400101D RID: 4125
-	[PublicizedFrom(EAccessModifier.Private)]
-	public byte[] Buffer = new byte[2048];
+	public int LiveItems;
 
 	// Token: 0x0400101E RID: 4126
-	public int MaxAllowedItems;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public object _lock = new object();
 
 	// Token: 0x0400101F RID: 4127
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static readonly LoosePool<byte> Pool = new LoosePool<byte>();
+	public MemoryStream FileMemoryStream = new MemoryStream();
 
 	// Token: 0x04001020 RID: 4128
-	public long BytesAllocated;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public byte[] Buffer = new byte[2048];
 
 	// Token: 0x04001021 RID: 4129
-	public long BytesReleased;
+	public int MaxAllowedItems;
 
 	// Token: 0x04001022 RID: 4130
+	[PublicizedFrom(EAccessModifier.Private)]
+	public static readonly LoosePool<byte> Pool = new LoosePool<byte>();
+
+	// Token: 0x04001023 RID: 4131
+	public long BytesAllocated;
+
+	// Token: 0x04001024 RID: 4132
+	public long BytesReleased;
+
+	// Token: 0x04001025 RID: 4133
 	public int LargestAllocation;
 }

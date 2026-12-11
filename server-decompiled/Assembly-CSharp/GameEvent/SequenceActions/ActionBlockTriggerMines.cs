@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A46 RID: 6726
+	// Token: 0x02001A58 RID: 6744
 	[Preserve]
 	public class ActionBlockTriggerMines : ActionBaseBlockAction
 	{
-		// Token: 0x0600CCCB RID: 52427 RVA: 0x004A9F5A File Offset: 0x004A815A
+		// Token: 0x0600CD3B RID: 52539 RVA: 0x004AD292 File Offset: 0x004AB492
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BlockChangeInfo UpdateBlock(World world, Vector3i currentPos, BlockValue blockValue)
 		{
@@ -19,7 +19,7 @@ namespace GameEvent.SequenceActions
 			return null;
 		}
 
-		// Token: 0x0600CCCC RID: 52428 RVA: 0x004AACC4 File Offset: 0x004A8EC4
+		// Token: 0x0600CD3C RID: 52540 RVA: 0x004ADFFC File Offset: 0x004AC1FC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void ProcessChanges(World world, List<BlockChangeInfo> blockChanges)
 		{
@@ -33,14 +33,14 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CCCD RID: 52429 RVA: 0x004AAD25 File Offset: 0x004A8F25
+		// Token: 0x0600CD3D RID: 52541 RVA: 0x004AE05D File Offset: 0x004AC25D
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
 			this.Properties.ParseBool(ActionBlockTriggerMines.PropUseTrigger, ref this.useTrigger);
 		}
 
-		// Token: 0x0600CCCE RID: 52430 RVA: 0x004AAD44 File Offset: 0x004A8F44
+		// Token: 0x0600CD3E RID: 52542 RVA: 0x004AE07C File Offset: 0x004AC27C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -50,11 +50,11 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009B56 RID: 39766
+		// Token: 0x04009BC1 RID: 39873
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool useTrigger;
 
-		// Token: 0x04009B57 RID: 39767
+		// Token: 0x04009BC2 RID: 39874
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropUseTrigger = "use_trigger";
 	}

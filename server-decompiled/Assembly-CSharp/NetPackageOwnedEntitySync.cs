@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000820 RID: 2080
+// Token: 0x02000821 RID: 2081
 [Preserve]
 public class NetPackageOwnedEntitySync : NetPackage
 {
-	// Token: 0x06003CE7 RID: 15591 RVA: 0x00185372 File Offset: 0x00183572
+	// Token: 0x06003D06 RID: 15622 RVA: 0x00185C1E File Offset: 0x00183E1E
 	public NetPackageOwnedEntitySync Setup(int _ownerId, int _entityId, int _entityClassId, NetPackageOwnedEntitySync.SyncType _syncType)
 	{
 		this.ownerId = _ownerId;
@@ -15,7 +15,7 @@ public class NetPackageOwnedEntitySync : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003CE8 RID: 15592 RVA: 0x00185392 File Offset: 0x00183592
+	// Token: 0x06003D07 RID: 15623 RVA: 0x00185C3E File Offset: 0x00183E3E
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.ownerId = _reader.ReadInt32();
@@ -24,7 +24,7 @@ public class NetPackageOwnedEntitySync : NetPackage
 		this.syncType = (NetPackageOwnedEntitySync.SyncType)_reader.ReadByte();
 	}
 
-	// Token: 0x06003CE9 RID: 15593 RVA: 0x001853C4 File Offset: 0x001835C4
+	// Token: 0x06003D08 RID: 15624 RVA: 0x00185C70 File Offset: 0x00183E70
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -34,7 +34,7 @@ public class NetPackageOwnedEntitySync : NetPackage
 		_writer.Write((byte)this.syncType);
 	}
 
-	// Token: 0x06003CEA RID: 15594 RVA: 0x00185400 File Offset: 0x00183600
+	// Token: 0x06003D09 RID: 15625 RVA: 0x00185CAC File Offset: 0x00183EAC
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -60,8 +60,8 @@ public class NetPackageOwnedEntitySync : NetPackage
 		}
 	}
 
-	// Token: 0x17000680 RID: 1664
-	// (get) Token: 0x06003CEB RID: 15595 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x1700067F RID: 1663
+	// (get) Token: 0x06003D0A RID: 15626 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -70,24 +70,24 @@ public class NetPackageOwnedEntitySync : NetPackage
 		}
 	}
 
-	// Token: 0x04003183 RID: 12675
+	// Token: 0x04003195 RID: 12693
 	public int ownerId;
 
-	// Token: 0x04003184 RID: 12676
+	// Token: 0x04003196 RID: 12694
 	public int entityId;
 
-	// Token: 0x04003185 RID: 12677
+	// Token: 0x04003197 RID: 12695
 	public int entityClassId;
 
-	// Token: 0x04003186 RID: 12678
+	// Token: 0x04003198 RID: 12696
 	public NetPackageOwnedEntitySync.SyncType syncType;
 
-	// Token: 0x02000821 RID: 2081
+	// Token: 0x02000822 RID: 2082
 	public enum SyncType : byte
 	{
-		// Token: 0x04003188 RID: 12680
+		// Token: 0x0400319A RID: 12698
 		Remove,
-		// Token: 0x04003189 RID: 12681
+		// Token: 0x0400319B RID: 12699
 		Add
 	}
 }

@@ -4,11 +4,11 @@ using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.Networking;
 
-// Token: 0x0200118B RID: 4491
+// Token: 0x0200118E RID: 4494
 public class XUiV_Texture : XUiV_TextureBased
 {
-	// Token: 0x1700113F RID: 4415
-	// (set) Token: 0x06008F0F RID: 36623 RVA: 0x0035FA5E File Offset: 0x0035DC5E
+	// Token: 0x17001142 RID: 4418
+	// (set) Token: 0x06008F38 RID: 36664 RVA: 0x00361536 File Offset: 0x0035F736
 	public override Texture Texture
 	{
 		set
@@ -25,9 +25,9 @@ public class XUiV_Texture : XUiV_TextureBased
 		}
 	}
 
-	// Token: 0x17001140 RID: 4416
-	// (get) Token: 0x06008F10 RID: 36624 RVA: 0x0035FA93 File Offset: 0x0035DC93
-	// (set) Token: 0x06008F11 RID: 36625 RVA: 0x0035FA9B File Offset: 0x0035DC9B
+	// Token: 0x17001143 RID: 4419
+	// (get) Token: 0x06008F39 RID: 36665 RVA: 0x0036156B File Offset: 0x0035F76B
+	// (set) Token: 0x06008F3A RID: 36666 RVA: 0x00361573 File Offset: 0x0035F773
 	[XuiXmlAttribute("textures", false)]
 	public string[] TextureUris
 	{
@@ -49,9 +49,9 @@ public class XUiV_Texture : XUiV_TextureBased
 		}
 	}
 
-	// Token: 0x17001141 RID: 4417
-	// (get) Token: 0x06008F12 RID: 36626 RVA: 0x0035FACB File Offset: 0x0035DCCB
-	// (set) Token: 0x06008F13 RID: 36627 RVA: 0x0035FAD5 File Offset: 0x0035DCD5
+	// Token: 0x17001144 RID: 4420
+	// (get) Token: 0x06008F3B RID: 36667 RVA: 0x003615A3 File Offset: 0x0035F7A3
+	// (set) Token: 0x06008F3C RID: 36668 RVA: 0x003615AD File Offset: 0x0035F7AD
 	[XuiXmlAttribute("texture", false)]
 	public string Path
 	{
@@ -74,9 +74,9 @@ public class XUiV_Texture : XUiV_TextureBased
 		}
 	}
 
-	// Token: 0x17001142 RID: 4418
-	// (get) Token: 0x06008F14 RID: 36628 RVA: 0x0035FB13 File Offset: 0x0035DD13
-	// (set) Token: 0x06008F15 RID: 36629 RVA: 0x0035FB1B File Offset: 0x0035DD1B
+	// Token: 0x17001145 RID: 4421
+	// (get) Token: 0x06008F3D RID: 36669 RVA: 0x003615EB File Offset: 0x0035F7EB
+	// (set) Token: 0x06008F3E RID: 36670 RVA: 0x003615F3 File Offset: 0x0035F7F3
 	[XuiXmlAttribute("autounload", false)]
 	public bool AutoUnload
 	{
@@ -94,13 +94,13 @@ public class XUiV_Texture : XUiV_TextureBased
 		}
 	}
 
-	// Token: 0x06008F16 RID: 36630 RVA: 0x0035FB2E File Offset: 0x0035DD2E
+	// Token: 0x06008F3F RID: 36671 RVA: 0x00361606 File Offset: 0x0035F806
 	public XUiV_Texture(XUi _xui, string _id)
 		: base(_xui, _id)
 	{
 	}
 
-	// Token: 0x06008F17 RID: 36631 RVA: 0x0035FB44 File Offset: 0x0035DD44
+	// Token: 0x06008F40 RID: 36672 RVA: 0x0036161C File Offset: 0x0035F81C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void loadTexture(int _index = 0)
 	{
@@ -140,13 +140,12 @@ public class XUiV_Texture : XUiV_TextureBased
 		}
 		catch (Exception ex)
 		{
-			Log.Error("[XUi] Could not load texture: " + text + ", on " + base.GetXuiHierarchy());
-			Log.Exception(ex);
+			Log.Exception(ex, "[XUi] Could not load texture: " + text + ", on " + base.GetXuiHierarchy(), "Engine.XUi", new SdtdErrorCodes?(SdtdErrorCodes.TextureLoadError));
 		}
 		base.SetDirty();
 	}
 
-	// Token: 0x06008F18 RID: 36632 RVA: 0x0035FC78 File Offset: 0x0035DE78
+	// Token: 0x06008F41 RID: 36673 RVA: 0x00361758 File Offset: 0x0035F958
 	public override void UnloadTexture()
 	{
 		Texture texture = this.Texture;
@@ -164,7 +163,7 @@ public class XUiV_Texture : XUiV_TextureBased
 		global::UnityEngine.Object.DestroyImmediate(texture);
 	}
 
-	// Token: 0x06008F1A RID: 36634 RVA: 0x0035FCC8 File Offset: 0x0035DEC8
+	// Token: 0x06008F43 RID: 36675 RVA: 0x003617A8 File Offset: 0x0035F9A8
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void <loadTexture>g__FetchWwwTexture|15_0(int _currentIndex, string _fetchUri)
@@ -175,7 +174,7 @@ public class XUiV_Texture : XUiV_TextureBased
 		ThreadManager.StartCoroutine(this.<loadTexture>g__WaitForWwwData|15_1(_currentIndex, texture, _fetchUri));
 	}
 
-	// Token: 0x06008F1B RID: 36635 RVA: 0x0035FD13 File Offset: 0x0035DF13
+	// Token: 0x06008F44 RID: 36676 RVA: 0x003617F3 File Offset: 0x0035F9F3
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator <loadTexture>g__WaitForWwwData|15_1(int _currentIndex, UnityWebRequest _www, string _fetchUri)
@@ -209,15 +208,15 @@ public class XUiV_Texture : XUiV_TextureBased
 		yield break;
 	}
 
-	// Token: 0x040068F6 RID: 26870
+	// Token: 0x0400690C RID: 26892
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string[] textureUris = Array.Empty<string>();
 
-	// Token: 0x040068F7 RID: 26871
+	// Token: 0x0400690D RID: 26893
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool autoUnload;
 
-	// Token: 0x040068F8 RID: 26872
+	// Token: 0x0400690E RID: 26894
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool isExternalTexture;
 }

@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x02000A2B RID: 2603
+// Token: 0x02000A2D RID: 2605
 public readonly struct SaveDataSlot : IEquatable<SaveDataSlot>, IComparable<SaveDataSlot>, IComparable
 {
-	// Token: 0x06004D98 RID: 19864 RVA: 0x001DDE84 File Offset: 0x001DC084
+	// Token: 0x06004DBA RID: 19898 RVA: 0x001DE9CC File Offset: 0x001DCBCC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SaveDataSlot(SaveDataType type, StringSpan slotPath)
 	{
@@ -18,14 +18,14 @@ public readonly struct SaveDataSlot : IEquatable<SaveDataSlot>, IComparable<Save
 		}
 	}
 
-	// Token: 0x06004D99 RID: 19865 RVA: 0x001DDF4F File Offset: 0x001DC14F
+	// Token: 0x06004DBB RID: 19899 RVA: 0x001DEA97 File Offset: 0x001DCC97
 	public SaveDataSlot(SaveDataManagedPath managedPath)
 	{
 		this.m_internalPath = managedPath;
 	}
 
-	// Token: 0x1700086C RID: 2156
-	// (get) Token: 0x06004D9A RID: 19866 RVA: 0x001DDF58 File Offset: 0x001DC158
+	// Token: 0x1700086B RID: 2155
+	// (get) Token: 0x06004DBC RID: 19900 RVA: 0x001DEAA0 File Offset: 0x001DCCA0
 	public SaveDataType Type
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -35,8 +35,8 @@ public readonly struct SaveDataSlot : IEquatable<SaveDataSlot>, IComparable<Save
 		}
 	}
 
-	// Token: 0x1700086D RID: 2157
-	// (get) Token: 0x06004D9B RID: 19867 RVA: 0x001DDF65 File Offset: 0x001DC165
+	// Token: 0x1700086C RID: 2156
+	// (get) Token: 0x06004DBD RID: 19901 RVA: 0x001DEAAD File Offset: 0x001DCCAD
 	public StringSpan SlotPath
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -46,7 +46,7 @@ public readonly struct SaveDataSlot : IEquatable<SaveDataSlot>, IComparable<Save
 		}
 	}
 
-	// Token: 0x06004D9C RID: 19868 RVA: 0x001DDF72 File Offset: 0x001DC172
+	// Token: 0x06004DBE RID: 19902 RVA: 0x001DEABA File Offset: 0x001DCCBA
 	public SaveDataSlot GetSimpleSlot()
 	{
 		if (!(this.m_internalPath.PathRelativeToSlot == "d"))
@@ -56,7 +56,7 @@ public readonly struct SaveDataSlot : IEquatable<SaveDataSlot>, IComparable<Save
 		return this;
 	}
 
-	// Token: 0x06004D9D RID: 19869 RVA: 0x001DDFA8 File Offset: 0x001DC1A8
+	// Token: 0x06004DBF RID: 19903 RVA: 0x001DEAF0 File Offset: 0x001DCCF0
 	public override string ToString()
 	{
 		if (this.SlotPath.Length != 0)
@@ -66,7 +66,7 @@ public readonly struct SaveDataSlot : IEquatable<SaveDataSlot>, IComparable<Save
 		return this.Type.ToStringCached<SaveDataType>();
 	}
 
-	// Token: 0x06004D9E RID: 19870 RVA: 0x001DE000 File Offset: 0x001DC200
+	// Token: 0x06004DC0 RID: 19904 RVA: 0x001DEB48 File Offset: 0x001DCD48
 	public bool Equals(SaveDataSlot other)
 	{
 		if (other.m_internalPath == null)
@@ -76,7 +76,7 @@ public readonly struct SaveDataSlot : IEquatable<SaveDataSlot>, IComparable<Save
 		return this.Type == other.Type && this.SlotPath == other.SlotPath;
 	}
 
-	// Token: 0x06004D9F RID: 19871 RVA: 0x001DE040 File Offset: 0x001DC240
+	// Token: 0x06004DC1 RID: 19905 RVA: 0x001DEB88 File Offset: 0x001DCD88
 	public override bool Equals(object obj)
 	{
 		if (obj is SaveDataSlot)
@@ -87,25 +87,25 @@ public readonly struct SaveDataSlot : IEquatable<SaveDataSlot>, IComparable<Save
 		return false;
 	}
 
-	// Token: 0x06004DA0 RID: 19872 RVA: 0x001DE068 File Offset: 0x001DC268
+	// Token: 0x06004DC2 RID: 19906 RVA: 0x001DEBB0 File Offset: 0x001DCDB0
 	public override int GetHashCode()
 	{
 		return (int)((this.Type * (SaveDataType)397) ^ (SaveDataType)this.SlotPath.GetHashCode());
 	}
 
-	// Token: 0x06004DA1 RID: 19873 RVA: 0x001DE096 File Offset: 0x001DC296
+	// Token: 0x06004DC3 RID: 19907 RVA: 0x001DEBDE File Offset: 0x001DCDDE
 	public static bool operator ==(SaveDataSlot left, SaveDataSlot right)
 	{
 		return left.Equals(right);
 	}
 
-	// Token: 0x06004DA2 RID: 19874 RVA: 0x001DE0A0 File Offset: 0x001DC2A0
+	// Token: 0x06004DC4 RID: 19908 RVA: 0x001DEBE8 File Offset: 0x001DCDE8
 	public static bool operator !=(SaveDataSlot left, SaveDataSlot right)
 	{
 		return !left.Equals(right);
 	}
 
-	// Token: 0x06004DA3 RID: 19875 RVA: 0x001DE0B0 File Offset: 0x001DC2B0
+	// Token: 0x06004DC5 RID: 19909 RVA: 0x001DEBF8 File Offset: 0x001DCDF8
 	public int CompareTo(SaveDataSlot other)
 	{
 		int num = this.Type.CompareTo(other.Type);
@@ -116,7 +116,7 @@ public readonly struct SaveDataSlot : IEquatable<SaveDataSlot>, IComparable<Save
 		return this.SlotPath.CompareTo(other.SlotPath, StringComparison.Ordinal);
 	}
 
-	// Token: 0x06004DA4 RID: 19876 RVA: 0x001DE0FC File Offset: 0x001DC2FC
+	// Token: 0x06004DC6 RID: 19910 RVA: 0x001DEC44 File Offset: 0x001DCE44
 	public int CompareTo(object obj)
 	{
 		if (obj == null)
@@ -131,39 +131,39 @@ public readonly struct SaveDataSlot : IEquatable<SaveDataSlot>, IComparable<Save
 		throw new ArgumentException("Object must be of type SaveDataSlot");
 	}
 
-	// Token: 0x06004DA5 RID: 19877 RVA: 0x001DE131 File Offset: 0x001DC331
+	// Token: 0x06004DC7 RID: 19911 RVA: 0x001DEC79 File Offset: 0x001DCE79
 	public static bool operator <(SaveDataSlot left, SaveDataSlot right)
 	{
 		return left.CompareTo(right) < 0;
 	}
 
-	// Token: 0x06004DA6 RID: 19878 RVA: 0x001DE13E File Offset: 0x001DC33E
+	// Token: 0x06004DC8 RID: 19912 RVA: 0x001DEC86 File Offset: 0x001DCE86
 	public static bool operator >(SaveDataSlot left, SaveDataSlot right)
 	{
 		return left.CompareTo(right) > 0;
 	}
 
-	// Token: 0x06004DA7 RID: 19879 RVA: 0x001DE14B File Offset: 0x001DC34B
+	// Token: 0x06004DC9 RID: 19913 RVA: 0x001DEC93 File Offset: 0x001DCE93
 	public static bool operator <=(SaveDataSlot left, SaveDataSlot right)
 	{
 		return left.CompareTo(right) <= 0;
 	}
 
-	// Token: 0x06004DA8 RID: 19880 RVA: 0x001DE15B File Offset: 0x001DC35B
+	// Token: 0x06004DCA RID: 19914 RVA: 0x001DECA3 File Offset: 0x001DCEA3
 	public static bool operator >=(SaveDataSlot left, SaveDataSlot right)
 	{
 		return left.CompareTo(right) >= 0;
 	}
 
-	// Token: 0x04003C58 RID: 15448
+	// Token: 0x04003C6B RID: 15467
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string DUMMY_POSTFIX_WITHOUT_SLASH = "d";
 
-	// Token: 0x04003C59 RID: 15449
+	// Token: 0x04003C6C RID: 15468
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string DUMMY_POSTFIX_WITH_SLASH = "/d";
 
-	// Token: 0x04003C5A RID: 15450
+	// Token: 0x04003C6D RID: 15469
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly SaveDataManagedPath m_internalPath;
 }

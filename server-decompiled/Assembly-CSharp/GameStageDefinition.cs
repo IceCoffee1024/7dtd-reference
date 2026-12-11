@@ -2,53 +2,53 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02000B06 RID: 2822
+// Token: 0x02000B08 RID: 2824
 public sealed class GameStageDefinition
 {
-	// Token: 0x06005394 RID: 21396 RVA: 0x00202167 File Offset: 0x00200367
+	// Token: 0x060053B7 RID: 21431 RVA: 0x00202C7F File Offset: 0x00200E7F
 	public GameStageDefinition(string _name)
 	{
 		this.name = _name;
 	}
 
-	// Token: 0x06005395 RID: 21397 RVA: 0x00202181 File Offset: 0x00200381
+	// Token: 0x060053B8 RID: 21432 RVA: 0x00202C99 File Offset: 0x00200E99
 	public static void AddGameStage(GameStageDefinition gameStage)
 	{
 		gameStage.SortStages();
 		GameStageDefinition.gameStages.Add(gameStage.name, gameStage);
 	}
 
-	// Token: 0x06005396 RID: 21398 RVA: 0x0020219A File Offset: 0x0020039A
+	// Token: 0x060053B9 RID: 21433 RVA: 0x00202CB2 File Offset: 0x00200EB2
 	public static GameStageDefinition GetGameStage(string name)
 	{
 		return GameStageDefinition.gameStages[name];
 	}
 
-	// Token: 0x06005397 RID: 21399 RVA: 0x002021A7 File Offset: 0x002003A7
+	// Token: 0x060053BA RID: 21434 RVA: 0x00202CBF File Offset: 0x00200EBF
 	public static bool TryGetGameStage(string name, out GameStageDefinition definition)
 	{
 		return GameStageDefinition.gameStages.TryGetValue(name, out definition);
 	}
 
-	// Token: 0x06005398 RID: 21400 RVA: 0x002021B5 File Offset: 0x002003B5
+	// Token: 0x060053BB RID: 21435 RVA: 0x00202CCD File Offset: 0x00200ECD
 	public static void Clear()
 	{
 		GameStageDefinition.gameStages.Clear();
 	}
 
-	// Token: 0x06005399 RID: 21401 RVA: 0x002021C1 File Offset: 0x002003C1
+	// Token: 0x060053BC RID: 21436 RVA: 0x00202CD9 File Offset: 0x00200ED9
 	public void AddStage(GameStageDefinition.Stage stage)
 	{
 		this.stages.Add(stage);
 	}
 
-	// Token: 0x0600539A RID: 21402 RVA: 0x002021CF File Offset: 0x002003CF
+	// Token: 0x060053BD RID: 21437 RVA: 0x00202CE7 File Offset: 0x00200EE7
 	public void SortStages()
 	{
 		this.stages.Sort((GameStageDefinition.Stage x, GameStageDefinition.Stage y) => x.stageNum.CompareTo(y.stageNum));
 	}
 
-	// Token: 0x0600539B RID: 21403 RVA: 0x002021FC File Offset: 0x002003FC
+	// Token: 0x060053BE RID: 21438 RVA: 0x00202D14 File Offset: 0x00200F14
 	public GameStageDefinition.Stage GetStage(int stage)
 	{
 		if (this.stages.Count < 1)
@@ -64,7 +64,7 @@ public sealed class GameStageDefinition
 		return this.stages[num];
 	}
 
-	// Token: 0x0600539C RID: 21404 RVA: 0x0020227C File Offset: 0x0020047C
+	// Token: 0x060053BF RID: 21439 RVA: 0x00202D94 File Offset: 0x00200F94
 	public static int GetBoundIndex<T>(IList<T> sortedList, Func<T, bool> f)
 	{
 		int num = 0;
@@ -88,7 +88,7 @@ public sealed class GameStageDefinition
 		return num;
 	}
 
-	// Token: 0x0600539D RID: 21405 RVA: 0x002022D0 File Offset: 0x002004D0
+	// Token: 0x060053C0 RID: 21440 RVA: 0x00202DE8 File Offset: 0x00200FE8
 	public static int CalcPartyLevel(List<int> playerGameStages)
 	{
 		float num = 0f;
@@ -102,7 +102,7 @@ public sealed class GameStageDefinition
 		return Mathf.FloorToInt(num);
 	}
 
-	// Token: 0x0600539E RID: 21406 RVA: 0x00202320 File Offset: 0x00200520
+	// Token: 0x060053C1 RID: 21441 RVA: 0x00202E38 File Offset: 0x00201038
 	public static int CalcGameStageAround(EntityPlayer player)
 	{
 		List<EntityPlayer> list = new List<EntityPlayer>();
@@ -119,60 +119,60 @@ public sealed class GameStageDefinition
 		return GameStageDefinition.CalcPartyLevel(list2);
 	}
 
-	// Token: 0x0400417F RID: 16767
+	// Token: 0x04004193 RID: 16787
 	public static float DifficultyBonus = 1f;
 
-	// Token: 0x04004180 RID: 16768
+	// Token: 0x04004194 RID: 16788
 	public static float StartingWeight = 1f;
 
-	// Token: 0x04004181 RID: 16769
+	// Token: 0x04004195 RID: 16789
 	public static float DiminishingReturns = 0.5f;
 
-	// Token: 0x04004182 RID: 16770
+	// Token: 0x04004196 RID: 16790
 	public static long DaysAliveChangeWhenKilled = 2L;
 
-	// Token: 0x04004183 RID: 16771
+	// Token: 0x04004197 RID: 16791
 	public static int LootBonusEvery;
 
-	// Token: 0x04004184 RID: 16772
+	// Token: 0x04004198 RID: 16792
 	public static int LootBonusMaxCount;
 
-	// Token: 0x04004185 RID: 16773
+	// Token: 0x04004199 RID: 16793
 	public static float LootBonusScale;
 
-	// Token: 0x04004186 RID: 16774
+	// Token: 0x0400419A RID: 16794
 	public static int LootWanderingBonusEvery;
 
-	// Token: 0x04004187 RID: 16775
+	// Token: 0x0400419B RID: 16795
 	public static float LootWanderingBonusScale;
 
-	// Token: 0x04004188 RID: 16776
+	// Token: 0x0400419C RID: 16796
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Dictionary<string, GameStageDefinition> gameStages = new Dictionary<string, GameStageDefinition>();
 
-	// Token: 0x04004189 RID: 16777
+	// Token: 0x0400419D RID: 16797
 	public string name;
 
-	// Token: 0x0400418A RID: 16778
+	// Token: 0x0400419E RID: 16798
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<GameStageDefinition.Stage> stages = new List<GameStageDefinition.Stage>();
 
-	// Token: 0x02000B07 RID: 2823
+	// Token: 0x02000B09 RID: 2825
 	public class Stage
 	{
-		// Token: 0x060053A0 RID: 21408 RVA: 0x002023BA File Offset: 0x002005BA
+		// Token: 0x060053C3 RID: 21443 RVA: 0x00202ED2 File Offset: 0x002010D2
 		public Stage(int _stageNum)
 		{
 			this.stageNum = _stageNum;
 		}
 
-		// Token: 0x060053A1 RID: 21409 RVA: 0x002023D4 File Offset: 0x002005D4
+		// Token: 0x060053C4 RID: 21444 RVA: 0x00202EEC File Offset: 0x002010EC
 		public void AddSpawnGroup(GameStageDefinition.SpawnGroup spawn)
 		{
 			this.spawnGroups.Add(spawn);
 		}
 
-		// Token: 0x060053A2 RID: 21410 RVA: 0x002023E2 File Offset: 0x002005E2
+		// Token: 0x060053C5 RID: 21445 RVA: 0x00202EFA File Offset: 0x002010FA
 		public GameStageDefinition.SpawnGroup GetSpawnGroup(int index)
 		{
 			if (index >= 0 && index < this.spawnGroups.Count)
@@ -183,7 +183,7 @@ public sealed class GameStageDefinition
 		}
 
 		// Token: 0x17000930 RID: 2352
-		// (get) Token: 0x060053A3 RID: 21411 RVA: 0x00202404 File Offset: 0x00200604
+		// (get) Token: 0x060053C6 RID: 21446 RVA: 0x00202F1C File Offset: 0x0020111C
 		public int Count
 		{
 			get
@@ -192,18 +192,18 @@ public sealed class GameStageDefinition
 			}
 		}
 
-		// Token: 0x0400418B RID: 16779
+		// Token: 0x0400419F RID: 16799
 		public readonly int stageNum;
 
-		// Token: 0x0400418C RID: 16780
+		// Token: 0x040041A0 RID: 16800
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly List<GameStageDefinition.SpawnGroup> spawnGroups = new List<GameStageDefinition.SpawnGroup>();
 	}
 
-	// Token: 0x02000B08 RID: 2824
+	// Token: 0x02000B0A RID: 2826
 	public class SpawnGroup
 	{
-		// Token: 0x060053A4 RID: 21412 RVA: 0x00202411 File Offset: 0x00200611
+		// Token: 0x060053C7 RID: 21447 RVA: 0x00202F29 File Offset: 0x00201129
 		public SpawnGroup(string _groupName, int _spawnCount, int _maxAlive, int _interval, int _duration)
 		{
 			this.groupName = _groupName;
@@ -213,19 +213,19 @@ public sealed class GameStageDefinition
 			this.duration = (ushort)_duration;
 		}
 
-		// Token: 0x0400418D RID: 16781
+		// Token: 0x040041A1 RID: 16801
 		public readonly string groupName;
 
-		// Token: 0x0400418E RID: 16782
+		// Token: 0x040041A2 RID: 16802
 		public readonly ushort spawnCount;
 
-		// Token: 0x0400418F RID: 16783
+		// Token: 0x040041A3 RID: 16803
 		public readonly ushort maxAlive;
 
-		// Token: 0x04004190 RID: 16784
+		// Token: 0x040041A4 RID: 16804
 		public readonly ushort interval;
 
-		// Token: 0x04004191 RID: 16785
+		// Token: 0x040041A5 RID: 16805
 		public readonly ushort duration;
 	}
 }

@@ -1,27 +1,27 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x020007A3 RID: 1955
+// Token: 0x020007A4 RID: 1956
 public class PackagesSentInfoEntry
 {
-	// Token: 0x04002F9C RID: 12188
+	// Token: 0x04002FAE RID: 12206
 	public List<NetPackageInfo> packages;
 
-	// Token: 0x04002F9D RID: 12189
+	// Token: 0x04002FAF RID: 12207
 	public int count;
 
-	// Token: 0x04002F9E RID: 12190
+	// Token: 0x04002FB0 RID: 12208
 	public long uncompressedSize;
 
-	// Token: 0x04002F9F RID: 12191
+	// Token: 0x04002FB1 RID: 12209
 	public long compressedSize;
 
-	// Token: 0x04002FA0 RID: 12192
+	// Token: 0x04002FB2 RID: 12210
 	public bool bCompressed;
 
-	// Token: 0x04002FA1 RID: 12193
+	// Token: 0x04002FB3 RID: 12211
 	public float timestamp;
 
-	// Token: 0x04002FA2 RID: 12194
+	// Token: 0x04002FB4 RID: 12212
 	public string client;
 }

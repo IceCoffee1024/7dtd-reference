@@ -4,11 +4,11 @@ using System.Xml.Linq;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020006B7 RID: 1719
+// Token: 0x020006B6 RID: 1718
 [Preserve]
 public class HasTrackedEntity : TargetedCompareRequirementBase
 {
-	// Token: 0x060035ED RID: 13805 RVA: 0x00163084 File Offset: 0x00161284
+	// Token: 0x06003604 RID: 13828 RVA: 0x0016365C File Offset: 0x0016185C
 	public override bool IsValid(MinEventParams _params)
 	{
 		if (!base.IsValid(_params))
@@ -45,13 +45,13 @@ public class HasTrackedEntity : TargetedCompareRequirementBase
 		return flag == !this.invert;
 	}
 
-	// Token: 0x060035EE RID: 13806 RVA: 0x00163169 File Offset: 0x00161369
+	// Token: 0x06003605 RID: 13829 RVA: 0x00163741 File Offset: 0x00161941
 	public override void GetInfoStrings(ref List<string> list)
 	{
 		list.Add(string.Format("Is {0} Tracking Entity", this.invert ? "NOT " : ""));
 	}
 
-	// Token: 0x060035EF RID: 13807 RVA: 0x00163190 File Offset: 0x00161390
+	// Token: 0x06003606 RID: 13830 RVA: 0x00163768 File Offset: 0x00161968
 	public override bool ParseXAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXAttribute(_attribute);
@@ -72,11 +72,11 @@ public class HasTrackedEntity : TargetedCompareRequirementBase
 		return flag;
 	}
 
-	// Token: 0x04002B73 RID: 11123
+	// Token: 0x04002B7D RID: 11133
 	[PublicizedFrom(EAccessModifier.Private)]
 	public FastTags<TagGroup.Global> trackerTags;
 
-	// Token: 0x04002B74 RID: 11124
+	// Token: 0x04002B7E RID: 11134
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hasAllTags;
 }

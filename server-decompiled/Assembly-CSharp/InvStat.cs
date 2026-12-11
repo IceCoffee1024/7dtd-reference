@@ -4,13 +4,13 @@
 [Serializable]
 public class InvStat
 {
-	// Token: 0x06000191 RID: 401 RVA: 0x0000FBFF File Offset: 0x0000DDFF
+	// Token: 0x06000190 RID: 400 RVA: 0x0000FA33 File Offset: 0x0000DC33
 	public static string GetName(InvStat.Identifier i)
 	{
 		return i.ToString();
 	}
 
-	// Token: 0x06000192 RID: 402 RVA: 0x0000FC10 File Offset: 0x0000DE10
+	// Token: 0x06000191 RID: 401 RVA: 0x0000FA44 File Offset: 0x0000DC44
 	public static string GetDescription(InvStat.Identifier i)
 	{
 		switch (i)
@@ -38,7 +38,7 @@ public class InvStat
 		}
 	}
 
-	// Token: 0x06000193 RID: 403 RVA: 0x0000FC80 File Offset: 0x0000DE80
+	// Token: 0x06000192 RID: 402 RVA: 0x0000FAB4 File Offset: 0x0000DCB4
 	public static int CompareArmor(InvStat a, InvStat b)
 	{
 		int num = (int)a.id;
@@ -86,7 +86,7 @@ public class InvStat
 		return 0;
 	}
 
-	// Token: 0x06000194 RID: 404 RVA: 0x0000FD30 File Offset: 0x0000DF30
+	// Token: 0x06000193 RID: 403 RVA: 0x0000FB64 File Offset: 0x0000DD64
 	public static int CompareWeapon(InvStat a, InvStat b)
 	{
 		int num = (int)a.id;

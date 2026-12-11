@@ -2,13 +2,13 @@
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E47 RID: 3655
+// Token: 0x02000E49 RID: 3657
 [Preserve]
 public class XUiC_PlayersRecentListEntry : XUiC_PlayersBlockedListEntryBase
 {
-	// Token: 0x17000CAC RID: 3244
-	// (get) Token: 0x06006FB8 RID: 28600 RVA: 0x002B5B18 File Offset: 0x002B3D18
-	// (set) Token: 0x06006FB9 RID: 28601 RVA: 0x002B5B29 File Offset: 0x002B3D29
+	// Token: 0x17000CAE RID: 3246
+	// (get) Token: 0x06006FDD RID: 28637 RVA: 0x002B70C4 File Offset: 0x002B52C4
+	// (set) Token: 0x06006FDE RID: 28638 RVA: 0x002B70D5 File Offset: 0x002B52D5
 	[XuiXmlBinding("lastseenage")]
 	public string LastSeenAge
 	{
@@ -23,9 +23,9 @@ public class XUiC_PlayersRecentListEntry : XUiC_PlayersBlockedListEntryBase
 		}
 	}
 
-	// Token: 0x17000CAD RID: 3245
-	// (get) Token: 0x06006FBA RID: 28602 RVA: 0x002B5B39 File Offset: 0x002B3D39
-	// (set) Token: 0x06006FBB RID: 28603 RVA: 0x002B5B41 File Offset: 0x002B3D41
+	// Token: 0x17000CAF RID: 3247
+	// (get) Token: 0x06006FDF RID: 28639 RVA: 0x002B70E5 File Offset: 0x002B52E5
+	// (set) Token: 0x06006FE0 RID: 28640 RVA: 0x002B70ED File Offset: 0x002B52ED
 	[XuiXmlBinding("canshowprofile")]
 	public bool CanShowProfile
 	{
@@ -40,7 +40,7 @@ public class XUiC_PlayersRecentListEntry : XUiC_PlayersBlockedListEntryBase
 		}
 	}
 
-	// Token: 0x06006FBC RID: 28604 RVA: 0x002B5B54 File Offset: 0x002B3D54
+	// Token: 0x06006FE1 RID: 28641 RVA: 0x002B7100 File Offset: 0x002B5300
 	public override void UpdateEntry(PlatformUserIdentifierAbs _playerId)
 	{
 		base.UpdateEntry(_playerId);
@@ -52,7 +52,7 @@ public class XUiC_PlayersRecentListEntry : XUiC_PlayersBlockedListEntryBase
 		}
 	}
 
-	// Token: 0x06006FBD RID: 28605 RVA: 0x002B5BA4 File Offset: 0x002B3DA4
+	// Token: 0x06006FE2 RID: 28642 RVA: 0x002B7150 File Offset: 0x002B5350
 	[XuiBindEvent("OnPress", "btnBlockPlayer")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void blockPlayerPressed(XUiController _sender, int _mouseButton)
@@ -79,7 +79,7 @@ public class XUiC_PlayersRecentListEntry : XUiC_PlayersBlockedListEntryBase
 		}
 	}
 
-	// Token: 0x06006FBE RID: 28606 RVA: 0x002B5C27 File Offset: 0x002B3E27
+	// Token: 0x06006FE3 RID: 28643 RVA: 0x002B71D3 File Offset: 0x002B53D3
 	[XuiBindEvent("OnPress", "btnViewProfile")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void bntViewProfilePressed(XUiController _sender, int _mouseButton)
@@ -90,26 +90,26 @@ public class XUiC_PlayersRecentListEntry : XUiC_PlayersBlockedListEntryBase
 		}
 	}
 
-	// Token: 0x040054D5 RID: 21717
+	// Token: 0x040054EA RID: 21738
 	[XuiBindComponent("lastSeen", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_Label lblLastSeenTime;
 
-	// Token: 0x040054D6 RID: 21718
+	// Token: 0x040054EB RID: 21739
 	[XuiBindComponent("blockBtn", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnBlockPlayer;
 
-	// Token: 0x040054D7 RID: 21719
+	// Token: 0x040054EC RID: 21740
 	[XuiBindComponent("btnViewProfile", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnViewProfile;
 
-	// Token: 0x040054D8 RID: 21720
+	// Token: 0x040054ED RID: 21741
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string lastSeenAge;
 
-	// Token: 0x040054D9 RID: 21721
+	// Token: 0x040054EE RID: 21742
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool canShowProfile;
 }

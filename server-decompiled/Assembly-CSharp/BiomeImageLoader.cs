@@ -4,10 +4,10 @@ using System.Collections.Generic;
 using Unity.Collections;
 using UnityEngine;
 
-// Token: 0x02000C5A RID: 3162
+// Token: 0x02000C5B RID: 3163
 public struct BiomeImageLoader
 {
-	// Token: 0x06005FA4 RID: 24484 RVA: 0x00260324 File Offset: 0x0025E524
+	// Token: 0x06005FC5 RID: 24517 RVA: 0x002616A8 File Offset: 0x0025F8A8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static uint BiomeValueFromARGB32(BiomeImageLoader.BiomePixel _argb)
 	{
@@ -17,7 +17,7 @@ public struct BiomeImageLoader
 		return num | num2 | c;
 	}
 
-	// Token: 0x06005FA5 RID: 24485 RVA: 0x00260350 File Offset: 0x0025E550
+	// Token: 0x06005FC6 RID: 24518 RVA: 0x002616D4 File Offset: 0x0025F8D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static uint BiomeValueFromRGBA32(BiomeImageLoader.BiomePixel _rgba)
 	{
@@ -27,7 +27,7 @@ public struct BiomeImageLoader
 		return num | num2 | c;
 	}
 
-	// Token: 0x06005FA6 RID: 24486 RVA: 0x0026037C File Offset: 0x0025E57C
+	// Token: 0x06005FC7 RID: 24519 RVA: 0x00261700 File Offset: 0x0025F900
 	public BiomeImageLoader(Texture2D _biomesTex, Dictionary<uint, BiomeDefinition> _biomeDefinitions)
 	{
 		if (_biomesTex.format == TextureFormat.ARGB32)
@@ -51,7 +51,7 @@ public struct BiomeImageLoader
 		this.biomeId = byte.MaxValue;
 	}
 
-	// Token: 0x06005FA7 RID: 24487 RVA: 0x0026041D File Offset: 0x0025E61D
+	// Token: 0x06005FC8 RID: 24520 RVA: 0x002617A1 File Offset: 0x0025F9A1
 	public IEnumerator Load()
 	{
 		this.isError = false;
@@ -96,7 +96,7 @@ public struct BiomeImageLoader
 		yield break;
 	}
 
-	// Token: 0x06005FA8 RID: 24488 RVA: 0x00260434 File Offset: 0x0025E634
+	// Token: 0x06005FC9 RID: 24521 RVA: 0x002617B8 File Offset: 0x0025F9B8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte GetBiomeId(uint iBiomeValue)
 	{
@@ -112,7 +112,7 @@ public struct BiomeImageLoader
 		return this.biomeId;
 	}
 
-	// Token: 0x06005FA9 RID: 24489 RVA: 0x00260474 File Offset: 0x0025E674
+	// Token: 0x06005FCA RID: 24522 RVA: 0x002617F8 File Offset: 0x0025F9F8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color32 BiomeIdToColor32(uint iBiomeValue)
 	{
@@ -122,60 +122,60 @@ public struct BiomeImageLoader
 		return new Color32(b, b2, b3, 0);
 	}
 
-	// Token: 0x04004B36 RID: 19254
+	// Token: 0x04004B49 RID: 19273
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static BiomeImageLoader.PixelToBiomeValue fromARGB32 = new BiomeImageLoader.PixelToBiomeValue(BiomeImageLoader.BiomeValueFromARGB32);
 
-	// Token: 0x04004B37 RID: 19255
+	// Token: 0x04004B4A RID: 19274
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static BiomeImageLoader.PixelToBiomeValue fromRGBA32 = new BiomeImageLoader.PixelToBiomeValue(BiomeImageLoader.BiomeValueFromRGBA32);
 
-	// Token: 0x04004B38 RID: 19256
+	// Token: 0x04004B4B RID: 19275
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BiomeImageLoader.PixelToBiomeValue toBiomeValue;
 
-	// Token: 0x04004B39 RID: 19257
+	// Token: 0x04004B4C RID: 19276
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Texture2D biomesTex;
 
-	// Token: 0x04004B3A RID: 19258
+	// Token: 0x04004B4D RID: 19277
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<uint, BiomeDefinition> biomeDefinitions;
 
-	// Token: 0x04004B3B RID: 19259
+	// Token: 0x04004B4E RID: 19278
 	public GridCompressedData<byte> biomeMap;
 
-	// Token: 0x04004B3C RID: 19260
+	// Token: 0x04004B4F RID: 19279
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isError;
 
-	// Token: 0x04004B3D RID: 19261
+	// Token: 0x04004B50 RID: 19280
 	[PublicizedFrom(EAccessModifier.Private)]
 	public uint lastBiomeValue;
 
-	// Token: 0x04004B3E RID: 19262
+	// Token: 0x04004B51 RID: 19281
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte biomeId;
 
-	// Token: 0x02000C5B RID: 3163
+	// Token: 0x02000C5C RID: 3164
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct BiomePixel
 	{
-		// Token: 0x04004B3F RID: 19263
+		// Token: 0x04004B52 RID: 19282
 		public byte c1;
 
-		// Token: 0x04004B40 RID: 19264
+		// Token: 0x04004B53 RID: 19283
 		public byte c2;
 
-		// Token: 0x04004B41 RID: 19265
+		// Token: 0x04004B54 RID: 19284
 		public byte c3;
 
-		// Token: 0x04004B42 RID: 19266
+		// Token: 0x04004B55 RID: 19285
 		public byte c4;
 	}
 
-	// Token: 0x02000C5C RID: 3164
-	// (Invoke) Token: 0x06005FAC RID: 24492
+	// Token: 0x02000C5D RID: 3165
+	// (Invoke) Token: 0x06005FCD RID: 24525
 	[PublicizedFrom(EAccessModifier.Private)]
 	public delegate uint PixelToBiomeValue(BiomeImageLoader.BiomePixel pix);
 }

@@ -6,10 +6,10 @@ using UnityEngine;
 
 namespace WorldGenerationEngineFinal
 {
-	// Token: 0x02001760 RID: 5984
+	// Token: 0x02001770 RID: 6000
 	public class Path
 	{
-		// Token: 0x0600B9F5 RID: 47605 RVA: 0x00449FF0 File Offset: 0x004481F0
+		// Token: 0x0600BA5B RID: 47707 RVA: 0x0044D078 File Offset: 0x0044B278
 		public Path(WorldBuilder _worldBuilder, Vector2i _startPosition, Vector2i _endPosition, int _lanes, bool _isCountryRoad)
 		{
 			this.worldBuilder = _worldBuilder;
@@ -21,7 +21,7 @@ namespace WorldGenerationEngineFinal
 			this.CreatePath();
 		}
 
-		// Token: 0x0600B9F6 RID: 47606 RVA: 0x0044A064 File Offset: 0x00448264
+		// Token: 0x0600BA5C RID: 47708 RVA: 0x0044D0EC File Offset: 0x0044B2EC
 		public Path(WorldBuilder _worldBuilder, Vector2i _startPosition, Vector2i _endPosition, float _radius, bool _isCountryRoad)
 		{
 			this.worldBuilder = _worldBuilder;
@@ -33,14 +33,14 @@ namespace WorldGenerationEngineFinal
 			this.CreatePath();
 		}
 
-		// Token: 0x0600B9F7 RID: 47607 RVA: 0x0044A0DC File Offset: 0x004482DC
+		// Token: 0x0600BA5D RID: 47709 RVA: 0x0044D164 File Offset: 0x0044B364
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public ~Path()
 		{
 			this.Cleanup();
 		}
 
-		// Token: 0x0600B9F8 RID: 47608 RVA: 0x0044A108 File Offset: 0x00448308
+		// Token: 0x0600BA5E RID: 47710 RVA: 0x0044D190 File Offset: 0x0044B390
 		public void Cleanup()
 		{
 			if (this.FinalPathPoints.IsCreated)
@@ -53,7 +53,7 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600B9F9 RID: 47609 RVA: 0x0044A13C File Offset: 0x0044833C
+		// Token: 0x0600BA5F RID: 47711 RVA: 0x0044D1C4 File Offset: 0x0044B3C4
 		public void RemoveFromStreetTiles()
 		{
 			if (this.isCountryRoad)
@@ -79,13 +79,13 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600B9FA RID: 47610 RVA: 0x0044A1C8 File Offset: 0x004483C8
+		// Token: 0x0600BA60 RID: 47712 RVA: 0x0044D250 File Offset: 0x0044B450
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void CreatePath()
 		{
 			if (this.StartPosition.x < 8 || this.StartPosition.y < 8 || this.EndPosition.x < 8 || this.EndPosition.y < 8)
 			{
-				Log.Error("CreatePath position oob {0} to {1}", new object[] { this.StartPosition, this.EndPosition });
+				Log.Error(string.Format("CreatePath position oob {0} to {1}", this.StartPosition, this.EndPosition));
 				return;
 			}
 			NativeList<Vector2i> path = this.worldBuilder.PathingUtils.GetPath(this.StartPosition, this.EndPosition, this.isCountryRoad, this.isRiver);
@@ -111,7 +111,7 @@ namespace WorldGenerationEngineFinal
 			this.ProcessPath();
 		}
 
-		// Token: 0x0600B9FB RID: 47611 RVA: 0x0044A364 File Offset: 0x00448564
+		// Token: 0x0600BA61 RID: 47713 RVA: 0x0044D3E4 File Offset: 0x0044B5E4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void ProcessPath()
 		{
@@ -190,7 +190,7 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600B9FC RID: 47612 RVA: 0x0044A64C File Offset: 0x0044884C
+		// Token: 0x0600BA62 RID: 47714 RVA: 0x0044D6CC File Offset: 0x0044B8CC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void RoundOffCorners(float _weight, int _skipIndex)
 		{
@@ -204,7 +204,7 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600B9FD RID: 47613 RVA: 0x0044A6D4 File Offset: 0x004488D4
+		// Token: 0x0600BA63 RID: 47715 RVA: 0x0044D754 File Offset: 0x0044B954
 		public void DrawPathToRoadIds(byte[] ids)
 		{
 			float num = this.radius;
@@ -338,7 +338,7 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600B9FE RID: 47614 RVA: 0x0044AB44 File Offset: 0x00448D44
+		// Token: 0x0600BA64 RID: 47716 RVA: 0x0044DBC4 File Offset: 0x0044BDC4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float GetPointToLineDistanceSq(Vector2 point, Vector2 lineStart, Vector2 lineEnd, out Vector2 pointOnLine)
 		{
@@ -358,7 +358,7 @@ namespace WorldGenerationEngineFinal
 			return this.distanceSqr(point, pointOnLine);
 		}
 
-		// Token: 0x0600B9FF RID: 47615 RVA: 0x0044AC10 File Offset: 0x00448E10
+		// Token: 0x0600BA65 RID: 47717 RVA: 0x0044DC90 File Offset: 0x0044BE90
 		public bool Crosses(Path path)
 		{
 			foreach (Vector2 vector in this.FinalPathPoints)
@@ -374,7 +374,7 @@ namespace WorldGenerationEngineFinal
 			return false;
 		}
 
-		// Token: 0x0600BA00 RID: 47616 RVA: 0x0044ACB0 File Offset: 0x00448EB0
+		// Token: 0x0600BA66 RID: 47718 RVA: 0x0044DD30 File Offset: 0x0044BF30
 		public bool IsConnectedTo(Path path)
 		{
 			if (this.Crosses(path))
@@ -395,7 +395,7 @@ namespace WorldGenerationEngineFinal
 			return false;
 		}
 
-		// Token: 0x0600BA01 RID: 47617 RVA: 0x0044AD4C File Offset: 0x00448F4C
+		// Token: 0x0600BA67 RID: 47719 RVA: 0x0044DDCC File Offset: 0x0044BFCC
 		public bool IsConnectedToHighway()
 		{
 			if (this.worldBuilder.PathingUtils.IsPointOnHighwayWorld(this.StartPosition.x, this.StartPosition.y))
@@ -416,7 +416,7 @@ namespace WorldGenerationEngineFinal
 			return false;
 		}
 
-		// Token: 0x0600BA02 RID: 47618 RVA: 0x0044AE14 File Offset: 0x00449014
+		// Token: 0x0600BA68 RID: 47720 RVA: 0x0044DE94 File Offset: 0x0044C094
 		[PublicizedFrom(EAccessModifier.Private)]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static float DistanceSqr(Vector2i v1, Vector2i v2)
@@ -426,7 +426,7 @@ namespace WorldGenerationEngineFinal
 			return (float)(num * num + num2 * num2);
 		}
 
-		// Token: 0x0600BA03 RID: 47619 RVA: 0x0044AE44 File Offset: 0x00449044
+		// Token: 0x0600BA69 RID: 47721 RVA: 0x0044DEC4 File Offset: 0x0044C0C4
 		[PublicizedFrom(EAccessModifier.Protected)]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public float distanceSqr(Vector2 v1, Vector2 v2)
@@ -436,7 +436,7 @@ namespace WorldGenerationEngineFinal
 			return num * num + num2 * num2;
 		}
 
-		// Token: 0x0600BA04 RID: 47620 RVA: 0x0044AE74 File Offset: 0x00449074
+		// Token: 0x0600BA6A RID: 47722 RVA: 0x0044DEF4 File Offset: 0x0044C0F4
 		[PublicizedFrom(EAccessModifier.Protected)]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public float distanceSqr(float x, float y, Vector2 v2)
@@ -446,7 +446,7 @@ namespace WorldGenerationEngineFinal
 			return num * num + num2 * num2;
 		}
 
-		// Token: 0x0600BA05 RID: 47621 RVA: 0x0044AE98 File Offset: 0x00449098
+		// Token: 0x0600BA6B RID: 47723 RVA: 0x0044DF18 File Offset: 0x0044C118
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public List<Vector3> romChain(List<Vector3> points, int numberOfPointsOnCurve = 5, float parametricSplineVal = 0.2f)
 		{
@@ -458,7 +458,7 @@ namespace WorldGenerationEngineFinal
 			return list;
 		}
 
-		// Token: 0x0600BA06 RID: 47622 RVA: 0x0044AEFC File Offset: 0x004490FC
+		// Token: 0x0600BA6C RID: 47724 RVA: 0x0044DF7C File Offset: 0x0044C17C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<Vector3> catmulRom(Vector3 p0, Vector3 p1, Vector3 p2, Vector3 p3, int numberOfPointsOnCurve, float parametricSplineVal)
 		{
@@ -479,7 +479,7 @@ namespace WorldGenerationEngineFinal
 			return list;
 		}
 
-		// Token: 0x0600BA07 RID: 47623 RVA: 0x0044B054 File Offset: 0x00449254
+		// Token: 0x0600BA6D RID: 47725 RVA: 0x0044E0D4 File Offset: 0x0044C2D4
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float getT(float t, Vector3 p0, Vector3 p1, float alpha)
 		{
@@ -490,7 +490,7 @@ namespace WorldGenerationEngineFinal
 			return Mathf.Pow((p1 - p0).sqrMagnitude, 0.5f * alpha) + t;
 		}
 
-		// Token: 0x0600BA08 RID: 47624 RVA: 0x0044B08C File Offset: 0x0044928C
+		// Token: 0x0600BA6E RID: 47726 RVA: 0x0044E10C File Offset: 0x0044C30C
 		public void CommitPathingMapData()
 		{
 			PathTile pathTile;
@@ -516,7 +516,7 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600BA09 RID: 47625 RVA: 0x0044B150 File Offset: 0x00449350
+		// Token: 0x0600BA6F RID: 47727 RVA: 0x0044E1D0 File Offset: 0x0044C3D0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void SetPathTileWorld(int x, int y, PathTile _tile)
 		{
@@ -534,7 +534,7 @@ namespace WorldGenerationEngineFinal
 			this.worldBuilder.data.PathTileGrid[num] = _tile;
 		}
 
-		// Token: 0x0600BA0A RID: 47626 RVA: 0x0044B1C4 File Offset: 0x004493C4
+		// Token: 0x0600BA70 RID: 47728 RVA: 0x0044E244 File Offset: 0x0044C444
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void SetPathTileAnd4WayWorld(int x, int y, PathTile _tile)
 		{
@@ -567,7 +567,7 @@ namespace WorldGenerationEngineFinal
 			this.worldBuilder.data.PathTileGrid[num + 2] = _tile;
 		}
 
-		// Token: 0x0600BA0B RID: 47627 RVA: 0x0044B300 File Offset: 0x00449500
+		// Token: 0x0600BA71 RID: 47729 RVA: 0x0044E380 File Offset: 0x0044C580
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void SmoothHeights(float[] heights)
 		{
@@ -587,91 +587,91 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x04008AE7 RID: 35559
+		// Token: 0x04008B49 RID: 35657
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const float cSingleLaneRadius = 4.5f;
 
-		// Token: 0x04008AE8 RID: 35560
+		// Token: 0x04008B4A RID: 35658
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int cShoulderWidth = 1;
 
-		// Token: 0x04008AE9 RID: 35561
+		// Token: 0x04008B4B RID: 35659
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const float cBlendDistCountry = 6f;
 
-		// Token: 0x04008AEA RID: 35562
+		// Token: 0x04008B4C RID: 35660
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const float cBlendDistHighway = 10f;
 
-		// Token: 0x04008AEB RID: 35563
+		// Token: 0x04008B4D RID: 35661
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const float cHeightSmoothAverageBias = 8f;
 
-		// Token: 0x04008AEC RID: 35564
+		// Token: 0x04008B4E RID: 35662
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const float cHeightSmoothDecreasePer = 0.3f;
 
-		// Token: 0x04008AED RID: 35565
+		// Token: 0x04008B4F RID: 35663
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly WorldBuilder worldBuilder;
 
-		// Token: 0x04008AEE RID: 35566
+		// Token: 0x04008B50 RID: 35664
 		public readonly Vector2i StartPosition;
 
-		// Token: 0x04008AEF RID: 35567
+		// Token: 0x04008B51 RID: 35665
 		public readonly Vector2i EndPosition;
 
-		// Token: 0x04008AF0 RID: 35568
+		// Token: 0x04008B52 RID: 35666
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int lanes;
 
-		// Token: 0x04008AF1 RID: 35569
+		// Token: 0x04008B53 RID: 35667
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float radius = 8f;
 
-		// Token: 0x04008AF2 RID: 35570
+		// Token: 0x04008B54 RID: 35668
 		public bool isCountryRoad;
 
-		// Token: 0x04008AF3 RID: 35571
+		// Token: 0x04008B55 RID: 35669
 		public bool isRiver;
 
-		// Token: 0x04008AF4 RID: 35572
+		// Token: 0x04008B56 RID: 35670
 		public bool connectsToHighway;
 
-		// Token: 0x04008AF5 RID: 35573
+		// Token: 0x04008B57 RID: 35671
 		public int Cost;
 
-		// Token: 0x04008AF6 RID: 35574
+		// Token: 0x04008B58 RID: 35672
 		public bool IsValid;
 
-		// Token: 0x04008AF7 RID: 35575
+		// Token: 0x04008B59 RID: 35673
 		public NativeList<Vector2> FinalPathPoints;
 
-		// Token: 0x04008AF8 RID: 35576
+		// Token: 0x04008B5A RID: 35674
 		[PublicizedFrom(EAccessModifier.Private)]
 		public NativeList<Vector3> pathPoints3d = new NativeList<Vector3>(Allocator.Persistent);
 
-		// Token: 0x04008AF9 RID: 35577
+		// Token: 0x04008B5B RID: 35675
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int FreeId = 0;
 
-		// Token: 0x04008AFA RID: 35578
+		// Token: 0x04008B5C RID: 35676
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int CountryId = 1;
 
-		// Token: 0x04008AFB RID: 35579
+		// Token: 0x04008B5D RID: 35677
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int HighwayId = 2;
 
-		// Token: 0x04008AFC RID: 35580
+		// Token: 0x04008B5E RID: 35678
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int HighwayDirtId = 3;
 
-		// Token: 0x04008AFD RID: 35581
+		// Token: 0x04008B5F RID: 35679
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int WaterId = 4;
 
-		// Token: 0x04008AFE RID: 35582
+		// Token: 0x04008B60 RID: 35680
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int HighwayBlendIdMask = 128;
 	}

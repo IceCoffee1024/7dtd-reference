@@ -1,16 +1,16 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x0200144E RID: 5198
+// Token: 0x02001453 RID: 5203
 public static class HSVUtil
 {
-	// Token: 0x0600A2CE RID: 41678 RVA: 0x003D255A File Offset: 0x003D075A
+	// Token: 0x0600A307 RID: 41735 RVA: 0x003D4BDE File Offset: 0x003D2DDE
 	public static HsvColor ConvertRgbToHsv(Color color)
 	{
 		return HSVUtil.ConvertRgbToHsv((double)((int)(color.r * 255f)), (double)((int)(color.g * 255f)), (double)((int)(color.b * 255f)));
 	}
 
-	// Token: 0x0600A2CF RID: 41679 RVA: 0x003D258C File Offset: 0x003D078C
+	// Token: 0x0600A308 RID: 41736 RVA: 0x003D4C10 File Offset: 0x003D2E10
 	public static HsvColor ConvertRgbToHsv(double r, double b, double g)
 	{
 		double num = 0.0;
@@ -58,7 +58,7 @@ public static class HSVUtil
 		};
 	}
 
-	// Token: 0x0600A2D0 RID: 41680 RVA: 0x003D2690 File Offset: 0x003D0890
+	// Token: 0x0600A309 RID: 41737 RVA: 0x003D4D14 File Offset: 0x003D2F14
 	public static Color ConvertHsvToRgb(double h, double s, double v, float alpha)
 	{
 		double num;

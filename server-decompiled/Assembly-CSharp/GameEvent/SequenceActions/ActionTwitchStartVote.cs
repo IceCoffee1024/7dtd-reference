@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A5F RID: 6751
+	// Token: 0x02001A71 RID: 6769
 	[Preserve]
 	public class ActionTwitchStartVote : BaseAction
 	{
-		// Token: 0x0600CD3C RID: 52540 RVA: 0x004ACD88 File Offset: 0x004AAF88
+		// Token: 0x0600CDAC RID: 52652 RVA: 0x004B00C0 File Offset: 0x004AE2C0
 		public override BaseAction.ActionCompleteStates OnPerformAction()
 		{
 			if (this.voteType == "")
@@ -24,14 +24,14 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CD3D RID: 52541 RVA: 0x004ACDD8 File Offset: 0x004AAFD8
+		// Token: 0x0600CDAD RID: 52653 RVA: 0x004B0110 File Offset: 0x004AE310
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
 			properties.ParseString(ActionTwitchStartVote.PropVoteType, ref this.voteType);
 		}
 
-		// Token: 0x0600CD3E RID: 52542 RVA: 0x004ACDF2 File Offset: 0x004AAFF2
+		// Token: 0x0600CDAE RID: 52654 RVA: 0x004B012A File Offset: 0x004AE32A
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -41,11 +41,11 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009BB5 RID: 39861
+		// Token: 0x04009C20 RID: 39968
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string voteType = "";
 
-		// Token: 0x04009BB6 RID: 39862
+		// Token: 0x04009C21 RID: 39969
 		public static string PropVoteType = "vote_type";
 	}
 }

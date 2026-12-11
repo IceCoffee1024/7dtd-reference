@@ -7,8 +7,8 @@ using UnityEngine.Rendering.PostProcessing;
 // Token: 0x02000074 RID: 116
 public sealed class SunShaftsEffectRenderer : PostProcessEffectRenderer<SunShaftsEffect>
 {
-	// Token: 0x1700003A RID: 58
-	// (get) Token: 0x0600022D RID: 557 RVA: 0x000123D4 File Offset: 0x000105D4
+	// Token: 0x17000039 RID: 57
+	// (get) Token: 0x0600022C RID: 556 RVA: 0x00012208 File Offset: 0x00010408
 	public Mesh fullscreenTriangle
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -34,7 +34,7 @@ public sealed class SunShaftsEffectRenderer : PostProcessEffectRenderer<SunShaft
 		}
 	}
 
-	// Token: 0x0600022E RID: 558 RVA: 0x00012498 File Offset: 0x00010698
+	// Token: 0x0600022D RID: 557 RVA: 0x000122CC File Offset: 0x000104CC
 	public override void Init()
 	{
 		base.Init();
@@ -44,7 +44,7 @@ public sealed class SunShaftsEffectRenderer : PostProcessEffectRenderer<SunShaft
 		this.simpleClearMaterial.hideFlags = HideFlags.DontSave;
 	}
 
-	// Token: 0x0600022F RID: 559 RVA: 0x000124FB File Offset: 0x000106FB
+	// Token: 0x0600022E RID: 558 RVA: 0x0001232F File Offset: 0x0001052F
 	public override void Release()
 	{
 		base.Release();
@@ -52,7 +52,7 @@ public sealed class SunShaftsEffectRenderer : PostProcessEffectRenderer<SunShaft
 		global::UnityEngine.Object.Destroy(this.simpleClearMaterial);
 	}
 
-	// Token: 0x06000230 RID: 560 RVA: 0x0001251C File Offset: 0x0001071C
+	// Token: 0x0600022F RID: 559 RVA: 0x00012350 File Offset: 0x00010550
 	public void DrawBorder(CommandBuffer cmd, RenderTargetIdentifier dest, int width, int height, Material material, int borderWidth = 1)
 	{
 		cmd.SetRenderTarget(dest);
@@ -69,7 +69,7 @@ public sealed class SunShaftsEffectRenderer : PostProcessEffectRenderer<SunShaft
 		cmd.DrawMesh(this.fullscreenTriangle, Matrix4x4.identity, material);
 	}
 
-	// Token: 0x06000231 RID: 561 RVA: 0x0001261C File Offset: 0x0001081C
+	// Token: 0x06000230 RID: 560 RVA: 0x00012450 File Offset: 0x00010650
 	public override void Render(PostProcessRenderContext context)
 	{
 		SunShaftsEffect.SunSettings sunSettings = (base.settings.autoUpdateSun ? SkyManager.GetSunShaftSettings() : base.settings.GetSunSettings());

@@ -1,15 +1,15 @@
 ﻿using System;
 using System.Collections;
-using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Text;
 using System.Threading;
 using UnityEngine;
 
-// Token: 0x02000B41 RID: 2881
+// Token: 0x02000B42 RID: 2882
 public class ChunkManager : IChunkProviderIndicator
 {
-	// Token: 0x06005674 RID: 22132 RVA: 0x00213D74 File Offset: 0x00211F74
+	// Token: 0x06005693 RID: 22163 RVA: 0x00214684 File Offset: 0x00212884
 	public void Init(World _world)
 	{
 		this.m_World = _world;
@@ -35,7 +35,7 @@ public class ChunkManager : IChunkProviderIndicator
 		this.BakeInit();
 	}
 
-	// Token: 0x06005675 RID: 22133 RVA: 0x00213E64 File Offset: 0x00212064
+	// Token: 0x06005694 RID: 22164 RVA: 0x00214774 File Offset: 0x00212974
 	public void Cleanup()
 	{
 		this.threadInfoRegenerating.WaitForEnd(30);
@@ -51,10 +51,9 @@ public class ChunkManager : IChunkProviderIndicator
 		}
 		this.FreePools();
 		this.m_UsedChunkGameObjects.Clear();
-		ChunkManager.chunkGenerationTimestamps.Clear();
 	}
 
-	// Token: 0x06005676 RID: 22134 RVA: 0x00213EF8 File Offset: 0x002120F8
+	// Token: 0x06005695 RID: 22165 RVA: 0x002147FC File Offset: 0x002129FC
 	public void FreePools()
 	{
 		for (int i = 0; i < this.m_FreeChunkGameObjects.Count; i++)
@@ -66,7 +65,7 @@ public class ChunkManager : IChunkProviderIndicator
 		this.m_FreeChunkGameObjects.Clear();
 	}
 
-	// Token: 0x06005677 RID: 22135 RVA: 0x00213F42 File Offset: 0x00212142
+	// Token: 0x06005696 RID: 22166 RVA: 0x00214846 File Offset: 0x00212A46
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnGamePrefChanged(EnumGamePrefs _pref)
 	{
@@ -76,7 +75,7 @@ public class ChunkManager : IChunkProviderIndicator
 		}
 	}
 
-	// Token: 0x06005678 RID: 22136 RVA: 0x00213F58 File Offset: 0x00212158
+	// Token: 0x06005697 RID: 22167 RVA: 0x0021485C File Offset: 0x00212A5C
 	public void OriginChanged(Vector3 _offset)
 	{
 		for (int i = 0; i < this.m_UsedChunkGameObjects.Count; i++)
@@ -89,7 +88,7 @@ public class ChunkManager : IChunkProviderIndicator
 		}
 	}
 
-	// Token: 0x06005679 RID: 22137 RVA: 0x00213FAC File Offset: 0x002121AC
+	// Token: 0x06005698 RID: 22168 RVA: 0x002148B0 File Offset: 0x00212AB0
 	public ChunkManager.ChunkObserver AddChunkObserver(Vector3 _initialPosition, bool _bBuildVisualMeshAround, int _viewDim, int _entityIdToSendChunksTo)
 	{
 		ChunkManager.ChunkObserver chunkObserver = new ChunkManager.ChunkObserver(_initialPosition, _bBuildVisualMeshAround, _viewDim, _entityIdToSendChunksTo);
@@ -98,7 +97,7 @@ public class ChunkManager : IChunkProviderIndicator
 		return chunkObserver;
 	}
 
-	// Token: 0x0600567A RID: 22138 RVA: 0x00213FD8 File Offset: 0x002121D8
+	// Token: 0x06005699 RID: 22169 RVA: 0x002148DC File Offset: 0x00212ADC
 	public void RemoveChunkObserver(ChunkManager.ChunkObserver _chunkObserver)
 	{
 		for (int i = 0; i < this.m_ObservedEntities.Count; i++)
@@ -112,7 +111,7 @@ public class ChunkManager : IChunkProviderIndicator
 		}
 	}
 
-	// Token: 0x0600567B RID: 22139 RVA: 0x00214028 File Offset: 0x00212228
+	// Token: 0x0600569A RID: 22170 RVA: 0x0021492C File Offset: 0x00212B2C
 	public void SendChunksToClients()
 	{
 		ChunkCluster chunkCache = this.m_World.ChunkCache;
@@ -184,7 +183,7 @@ public class ChunkManager : IChunkProviderIndicator
 		}
 	}
 
-	// Token: 0x0600567C RID: 22140 RVA: 0x002142AC File Offset: 0x002124AC
+	// Token: 0x0600569B RID: 22171 RVA: 0x00214BB0 File Offset: 0x00212DB0
 	public void ResendChunksToClients(HashSetLong _chunks)
 	{
 		List<EntityPlayerLocal> localPlayers = this.m_World.GetLocalPlayers();
@@ -211,7 +210,7 @@ public class ChunkManager : IChunkProviderIndicator
 		}
 	}
 
-	// Token: 0x0600567D RID: 22141 RVA: 0x00214330 File Offset: 0x00212530
+	// Token: 0x0600569C RID: 22172 RVA: 0x00214C34 File Offset: 0x00212E34
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Chunk FindNextChunkToCopy()
 	{
@@ -294,7 +293,7 @@ public class ChunkManager : IChunkProviderIndicator
 		return chunkSync;
 	}
 
-	// Token: 0x0600567E RID: 22142 RVA: 0x002144E4 File Offset: 0x002126E4
+	// Token: 0x0600569D RID: 22173 RVA: 0x00214DE8 File Offset: 0x00212FE8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void freeChunkGameObjects()
 	{
@@ -325,7 +324,7 @@ public class ChunkManager : IChunkProviderIndicator
 		}
 	}
 
-	// Token: 0x0600567F RID: 22143 RVA: 0x002145B8 File Offset: 0x002127B8
+	// Token: 0x0600569E RID: 22174 RVA: 0x00214EBC File Offset: 0x002130BC
 	public void ResetChunksToCopyInOneFrame()
 	{
 		this.ChunksToCopyInOneFrame.Clear();
@@ -333,7 +332,7 @@ public class ChunkManager : IChunkProviderIndicator
 		this.chunksToCopyInOneFramePass = 0;
 	}
 
-	// Token: 0x06005680 RID: 22144 RVA: 0x002145D4 File Offset: 0x002127D4
+	// Token: 0x0600569F RID: 22175 RVA: 0x00214ED8 File Offset: 0x002130D8
 	public bool CopyChunksToUnity()
 	{
 		bool flag;
@@ -345,7 +344,7 @@ public class ChunkManager : IChunkProviderIndicator
 		return flag;
 	}
 
-	// Token: 0x06005681 RID: 22145 RVA: 0x00214600 File Offset: 0x00212800
+	// Token: 0x060056A0 RID: 22176 RVA: 0x00214F04 File Offset: 0x00213104
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool doCopyChunksToUnity()
 	{
@@ -455,7 +454,7 @@ public class ChunkManager : IChunkProviderIndicator
 		return this.isContinueCopying;
 	}
 
-	// Token: 0x06005682 RID: 22146 RVA: 0x002148D0 File Offset: 0x00212AD0
+	// Token: 0x060056A1 RID: 22177 RVA: 0x002151D4 File Offset: 0x002133D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void task_Lighting(ThreadManager.TaskInfo _taskInfo)
 	{
@@ -582,7 +581,7 @@ public class ChunkManager : IChunkProviderIndicator
 		this.bLightingDone = true;
 	}
 
-	// Token: 0x06005683 RID: 22147 RVA: 0x00214BA4 File Offset: 0x00212DA4
+	// Token: 0x060056A2 RID: 22178 RVA: 0x002154A8 File Offset: 0x002136A8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool lockLightingInProgress(Chunk[] chunks)
 	{
@@ -605,7 +604,7 @@ public class ChunkManager : IChunkProviderIndicator
 		return true;
 	}
 
-	// Token: 0x06005684 RID: 22148 RVA: 0x00214C00 File Offset: 0x00212E00
+	// Token: 0x060056A3 RID: 22179 RVA: 0x00215504 File Offset: 0x00213704
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int thread_Calc(ThreadManager.ThreadInfo _threadInfo)
 	{
@@ -619,7 +618,7 @@ public class ChunkManager : IChunkProviderIndicator
 		return -1;
 	}
 
-	// Token: 0x06005685 RID: 22149 RVA: 0x00214C28 File Offset: 0x00212E28
+	// Token: 0x060056A4 RID: 22180 RVA: 0x0021552C File Offset: 0x0021372C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void task_CalcChunkPositions(ThreadManager.ThreadInfo _threadInfo)
 	{
@@ -721,14 +720,14 @@ public class ChunkManager : IChunkProviderIndicator
 		this.bCalcPositionsDone = true;
 	}
 
-	// Token: 0x06005686 RID: 22150 RVA: 0x00215058 File Offset: 0x00213258
+	// Token: 0x060056A5 RID: 22181 RVA: 0x0021595C File Offset: 0x00213B5C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void thread_RegeneratingInit(ThreadManager.ThreadInfo _threadInfo)
 	{
 		_threadInfo.threadData = new ChunkManager.ThreadRegeneratingData();
 	}
 
-	// Token: 0x06005687 RID: 22151 RVA: 0x00215068 File Offset: 0x00213268
+	// Token: 0x060056A6 RID: 22182 RVA: 0x0021596C File Offset: 0x00213B6C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int thread_Regenerating(ThreadManager.ThreadInfo _threadInfo)
 	{
@@ -791,7 +790,7 @@ public class ChunkManager : IChunkProviderIndicator
 		return 5;
 	}
 
-	// Token: 0x06005688 RID: 22152 RVA: 0x002152B0 File Offset: 0x002134B0
+	// Token: 0x060056A7 RID: 22183 RVA: 0x00215BB4 File Offset: 0x00213DB4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Chunk RegenerateNextChunk(List<long> _chunkPositions, bool _isOnlyColliders)
 	{
@@ -870,14 +869,14 @@ public class ChunkManager : IChunkProviderIndicator
 		return null;
 	}
 
-	// Token: 0x06005689 RID: 22153 RVA: 0x002154C8 File Offset: 0x002136C8
+	// Token: 0x060056A8 RID: 22184 RVA: 0x00215DCC File Offset: 0x00213FCC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hasAnyChunkEntities(Chunk[] chunks)
 	{
 		return chunks[0].hasEntities || chunks[1].hasEntities || chunks[2].hasEntities || chunks[3].hasEntities || chunks[4].hasEntities || chunks[5].hasEntities || chunks[6].hasEntities || chunks[7].hasEntities;
 	}
 
-	// Token: 0x0600568A RID: 22154 RVA: 0x00215548 File Offset: 0x00213748
+	// Token: 0x060056A9 RID: 22185 RVA: 0x00215E4C File Offset: 0x0021404C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool lockGenerateInProgress(Chunk[] chunks)
 	{
@@ -900,7 +899,7 @@ public class ChunkManager : IChunkProviderIndicator
 		return true;
 	}
 
-	// Token: 0x0600568B RID: 22155 RVA: 0x002155A4 File Offset: 0x002137A4
+	// Token: 0x060056AA RID: 22186 RVA: 0x00215EA8 File Offset: 0x002140A8
 	public void ReloadAllChunks()
 	{
 		this.m_ViewingChunkPositions.Clear();
@@ -918,19 +917,19 @@ public class ChunkManager : IChunkProviderIndicator
 		}
 	}
 
-	// Token: 0x0600568C RID: 22156 RVA: 0x00215621 File Offset: 0x00213821
+	// Token: 0x060056AB RID: 22187 RVA: 0x00215F25 File Offset: 0x00214125
 	public ArraySegment<long> GetActiveChunkSet()
 	{
 		return new ArraySegment<long>(this.activeChunkSetArr, 0, this.m_AllChunkPositions.list.Count);
 	}
 
-	// Token: 0x0600568D RID: 22157 RVA: 0x0021563F File Offset: 0x0021383F
+	// Token: 0x060056AC RID: 22188 RVA: 0x00215F43 File Offset: 0x00214143
 	public bool IsForceUpdate()
 	{
 		return this.isInternalForceUpdate || this.isChunkClusterChanged;
 	}
 
-	// Token: 0x0600568E RID: 22158 RVA: 0x00215654 File Offset: 0x00213854
+	// Token: 0x060056AD RID: 22189 RVA: 0x00215F58 File Offset: 0x00214158
 	public void DetermineChunksToLoad()
 	{
 		int num = this.removeChunksToUnload(8);
@@ -968,10 +967,6 @@ public class ChunkManager : IChunkProviderIndicator
 					chunkObserver.chunksToRemove.Clear();
 					chunkObserver.chunksToRemove.UnionWithHashSetLong(chunkObserver.chunksLoaded);
 					chunkObserver.chunksAround.ExceptTarget(chunkObserver.chunksToRemove);
-					foreach (long num2 in chunkObserver.chunksToLoad.list)
-					{
-						ChunkManager.chunkGenerationTimestamps[num2] = DateTime.UtcNow;
-					}
 				}
 			}
 		}
@@ -1007,10 +1002,10 @@ public class ChunkManager : IChunkProviderIndicator
 				{
 					this.m_AllChunkPositions.list.CopyTo(this.activeChunkSetArr);
 					this.m_CollisionChunkPositions.Clear();
-					for (int num3 = 0; num3 < this.m_CollisionChunkPositions.buckets.Count; num3++)
+					for (int num2 = 0; num2 < this.m_CollisionChunkPositions.buckets.Count; num2++)
 					{
-						this.m_CollisionChunkPositions.buckets.array[num3].UnionWithHashSetLong(this.m_AllChunkPositions.buckets.array[num3]);
-						this.m_CollisionChunkPositions.buckets.array[num3].ExceptWithHashSetLong(this.m_ViewingChunkPositions.buckets.array[num3]);
+						this.m_CollisionChunkPositions.buckets.array[num2].UnionWithHashSetLong(this.m_AllChunkPositions.buckets.array[num2]);
+						this.m_CollisionChunkPositions.buckets.array[num2].ExceptWithHashSetLong(this.m_ViewingChunkPositions.buckets.array[num2]);
 					}
 					this.m_CollisionChunkPositions.RecalcHashSetList();
 					ChunkCluster chunkCache = this.m_World.ChunkCache;
@@ -1021,11 +1016,11 @@ public class ChunkManager : IChunkProviderIndicator
 						{
 							HashSetLong chunkKeysCopySync = chunkCache.GetChunkKeysCopySync();
 							bool flag5 = false;
-							foreach (long num4 in chunkKeysCopySync)
+							foreach (long num3 in chunkKeysCopySync)
 							{
-								if (!this.m_AllChunkPositions.Contains(num4))
+								if (!this.m_AllChunkPositions.Contains(num3))
 								{
-									Chunk chunkSync = chunkCache.GetChunkSync(num4);
+									Chunk chunkSync = chunkCache.GetChunkSync(num3);
 									chunkSync.InProgressUnloading = true;
 									this.chunksToUnload.Add(chunkSync);
 									flag5 = true;
@@ -1035,9 +1030,9 @@ public class ChunkManager : IChunkProviderIndicator
 							{
 								this.UpdateChunkKeysToUnloadSnapshot();
 							}
-							for (int num5 = 0; num5 < this.chunksToUnload.list.Count; num5++)
+							for (int num4 = 0; num4 < this.chunksToUnload.list.Count; num4++)
 							{
-								chunkCache.RemoveChunk(this.chunksToUnload.list[num5]);
+								chunkCache.RemoveChunk(this.chunksToUnload.list[num4]);
 							}
 						}
 					}
@@ -1051,7 +1046,7 @@ public class ChunkManager : IChunkProviderIndicator
 		this.calcThreadWaitHandle.Set();
 	}
 
-	// Token: 0x0600568F RID: 22159 RVA: 0x00215BD0 File Offset: 0x00213DD0
+	// Token: 0x060056AE RID: 22190 RVA: 0x00216474 File Offset: 0x00214674
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int removeChunksToUnload(int _maxCGOsToUnload = 2147483647)
 	{
@@ -1102,7 +1097,7 @@ public class ChunkManager : IChunkProviderIndicator
 		return num2;
 	}
 
-	// Token: 0x06005690 RID: 22160 RVA: 0x00215CC4 File Offset: 0x00213EC4
+	// Token: 0x060056AF RID: 22191 RVA: 0x00216568 File Offset: 0x00214768
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateChunkKeysToUnloadSnapshot()
 	{
@@ -1115,13 +1110,13 @@ public class ChunkManager : IChunkProviderIndicator
 		this.chunkKeysToUnloadSnapshot = array;
 	}
 
-	// Token: 0x06005691 RID: 22161 RVA: 0x00215D21 File Offset: 0x00213F21
+	// Token: 0x060056B0 RID: 22192 RVA: 0x002165C5 File Offset: 0x002147C5
 	public ReadOnlySpan<long> GetChunkKeysToUnloadSnapshot()
 	{
 		return this.chunkKeysToUnloadSnapshot;
 	}
 
-	// Token: 0x06005692 RID: 22162 RVA: 0x00215D30 File Offset: 0x00213F30
+	// Token: 0x060056B1 RID: 22193 RVA: 0x002165D4 File Offset: 0x002147D4
 	public long GetNextChunkToProvide()
 	{
 		ChunkCluster chunkCache = this.m_World.ChunkCache;
@@ -1165,7 +1160,7 @@ public class ChunkManager : IChunkProviderIndicator
 		return long.MaxValue;
 	}
 
-	// Token: 0x06005693 RID: 22163 RVA: 0x00215E54 File Offset: 0x00214054
+	// Token: 0x060056B2 RID: 22194 RVA: 0x002166F8 File Offset: 0x002148F8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Chunk checkChunkNeedsCopying(long key)
 	{
@@ -1203,13 +1198,13 @@ public class ChunkManager : IChunkProviderIndicator
 		return null;
 	}
 
-	// Token: 0x06005694 RID: 22164 RVA: 0x00215F40 File Offset: 0x00214140
+	// Token: 0x060056B3 RID: 22195 RVA: 0x002167E4 File Offset: 0x002149E4
 	public ICollection GetCurrDisplayedChunkGameObjects()
 	{
 		return this.tempDisplayedCGOs;
 	}
 
-	// Token: 0x06005695 RID: 22165 RVA: 0x00215F48 File Offset: 0x00214148
+	// Token: 0x060056B4 RID: 22196 RVA: 0x002167EC File Offset: 0x002149EC
 	public IList<ChunkGameObject> GetDisplayedChunkGameObjects()
 	{
 		this.tempDisplayedCGOs.Clear();
@@ -1221,7 +1216,7 @@ public class ChunkManager : IChunkProviderIndicator
 		return this.tempDisplayedCGOs;
 	}
 
-	// Token: 0x06005696 RID: 22166 RVA: 0x00215F90 File Offset: 0x00214190
+	// Token: 0x060056B5 RID: 22197 RVA: 0x00216834 File Offset: 0x00214A34
 	public int GetDisplayedChunkGameObjectsCount()
 	{
 		ChunkCluster chunkCache = this.m_World.ChunkCache;
@@ -1239,19 +1234,19 @@ public class ChunkManager : IChunkProviderIndicator
 		return num2.GetValueOrDefault();
 	}
 
-	// Token: 0x06005697 RID: 22167 RVA: 0x00215FDD File Offset: 0x002141DD
+	// Token: 0x060056B6 RID: 22198 RVA: 0x00216881 File Offset: 0x00214A81
 	public List<ChunkGameObject> GetFreeChunkGameObjects()
 	{
 		return this.m_FreeChunkGameObjects;
 	}
 
-	// Token: 0x06005698 RID: 22168 RVA: 0x00215FE5 File Offset: 0x002141E5
+	// Token: 0x060056B7 RID: 22199 RVA: 0x00216889 File Offset: 0x00214A89
 	public List<ChunkGameObject> GetUsedChunkGameObjects()
 	{
 		return this.m_UsedChunkGameObjects;
 	}
 
-	// Token: 0x06005699 RID: 22169 RVA: 0x00215FF0 File Offset: 0x002141F0
+	// Token: 0x060056B8 RID: 22200 RVA: 0x00216894 File Offset: 0x00214A94
 	public void RemoveChunk(long _chunkKey)
 	{
 		ChunkCluster chunkCache = this.m_World.ChunkCache;
@@ -1276,7 +1271,7 @@ public class ChunkManager : IChunkProviderIndicator
 		}
 	}
 
-	// Token: 0x0600569A RID: 22170 RVA: 0x002160A4 File Offset: 0x002142A4
+	// Token: 0x060056B9 RID: 22201 RVA: 0x00216948 File Offset: 0x00214B48
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void recalcFreeChunkGameObjects(int _maxToUnload = 2147483647, bool _bIgnoreFixedSizeFlag = false)
 	{
@@ -1303,7 +1298,7 @@ public class ChunkManager : IChunkProviderIndicator
 		}
 	}
 
-	// Token: 0x0600569B RID: 22171 RVA: 0x00216188 File Offset: 0x00214388
+	// Token: 0x060056BA RID: 22202 RVA: 0x00216A2C File Offset: 0x00214C2C
 	public void FreeChunkGameObject(ChunkCluster _cc, Chunk _chunk)
 	{
 		long key = _chunk.Key;
@@ -1319,7 +1314,7 @@ public class ChunkManager : IChunkProviderIndicator
 		this.FreeChunkGameObject(_cc, key);
 	}
 
-	// Token: 0x0600569C RID: 22172 RVA: 0x002161C8 File Offset: 0x002143C8
+	// Token: 0x060056BB RID: 22203 RVA: 0x00216A6C File Offset: 0x00214C6C
 	public void FreeChunkGameObject(ChunkCluster _cc, long _key)
 	{
 		ChunkGameObject chunkGameObject = _cc.RemoveDisplayedChunkGameObject(_key);
@@ -1335,7 +1330,7 @@ public class ChunkManager : IChunkProviderIndicator
 		this.m_FreeChunkGameObjects.Add(chunkGameObject);
 	}
 
-	// Token: 0x0600569D RID: 22173 RVA: 0x00216240 File Offset: 0x00214440
+	// Token: 0x060056BC RID: 22204 RVA: 0x00216AE4 File Offset: 0x00214CE4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ChunkGameObject GetNextFreeChunkGameObject()
 	{
@@ -1353,7 +1348,7 @@ public class ChunkManager : IChunkProviderIndicator
 		return chunkGameObject;
 	}
 
-	// Token: 0x0600569E RID: 22174 RVA: 0x002162AC File Offset: 0x002144AC
+	// Token: 0x060056BD RID: 22205 RVA: 0x00216B50 File Offset: 0x00214D50
 	public void ClearChunksForAllObservers(ChunkCluster _cc)
 	{
 		for (int i = 0; i < this.m_ObservedEntities.Count; i++)
@@ -1363,7 +1358,7 @@ public class ChunkManager : IChunkProviderIndicator
 		}
 	}
 
-	// Token: 0x0600569F RID: 22175 RVA: 0x002162E4 File Offset: 0x002144E4
+	// Token: 0x060056BE RID: 22206 RVA: 0x00216B88 File Offset: 0x00214D88
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ClearChunksForObserver(ChunkManager.ChunkObserver _chunkObserver, ChunkCluster cc)
 	{
@@ -1380,7 +1375,7 @@ public class ChunkManager : IChunkProviderIndicator
 		_chunkObserver.chunksToRemove.ExceptWithHashSetLong(chunkKeysCopySync);
 	}
 
-	// Token: 0x060056A0 RID: 22176 RVA: 0x0021637C File Offset: 0x0021457C
+	// Token: 0x060056BF RID: 22207 RVA: 0x00216C20 File Offset: 0x00214E20
 	public void DebugOnGUI(float middleX, float middleY, int size)
 	{
 		for (int i = 0; i < this.m_ObservedEntities.Count; i++)
@@ -1395,7 +1390,7 @@ public class ChunkManager : IChunkProviderIndicator
 		}
 	}
 
-	// Token: 0x060056A1 RID: 22177 RVA: 0x00216428 File Offset: 0x00214628
+	// Token: 0x060056C0 RID: 22208 RVA: 0x00216CCC File Offset: 0x00214ECC
 	public void RemoveAllChunksOnAllClients()
 	{
 		HashSetLong chunkKeysCopySync = this.m_World.ChunkCache.GetChunkKeysCopySync();
@@ -1427,7 +1422,7 @@ public class ChunkManager : IChunkProviderIndicator
 		this.isChunkClusterChanged = true;
 	}
 
-	// Token: 0x060056A2 RID: 22178 RVA: 0x00216554 File Offset: 0x00214754
+	// Token: 0x060056C1 RID: 22209 RVA: 0x00216DF8 File Offset: 0x00214FF8
 	public void RemoveAllChunks()
 	{
 		ChunkCluster chunkCache = this.m_World.ChunkCache;
@@ -1443,19 +1438,19 @@ public class ChunkManager : IChunkProviderIndicator
 		chunkCache.Clear();
 	}
 
-	// Token: 0x060056A3 RID: 22179 RVA: 0x002165D8 File Offset: 0x002147D8
+	// Token: 0x060056C2 RID: 22210 RVA: 0x00216E7C File Offset: 0x0021507C
 	public void ForceUpdate()
 	{
 		this.isInternalForceUpdate = true;
 	}
 
-	// Token: 0x060056A4 RID: 22180 RVA: 0x002165E1 File Offset: 0x002147E1
+	// Token: 0x060056C3 RID: 22211 RVA: 0x00216E85 File Offset: 0x00215085
 	public void AddGroundAlignBlock(BlockEntityData _data)
 	{
 		this.groundAlignBlockLists[this.groundAlignIndex].Add(_data);
 	}
 
-	// Token: 0x060056A5 RID: 22181 RVA: 0x002165F8 File Offset: 0x002147F8
+	// Token: 0x060056C4 RID: 22212 RVA: 0x00216E9C File Offset: 0x0021509C
 	public void GroundAlignFrameUpdate()
 	{
 		this.groundAlignIndex = (this.groundAlignIndex + 1) & 1;
@@ -1472,7 +1467,7 @@ public class ChunkManager : IChunkProviderIndicator
 		}
 	}
 
-	// Token: 0x060056A6 RID: 22182 RVA: 0x00216659 File Offset: 0x00214859
+	// Token: 0x060056C5 RID: 22213 RVA: 0x00216EFD File Offset: 0x002150FD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void GroundAlignCleanup()
 	{
@@ -1480,7 +1475,7 @@ public class ChunkManager : IChunkProviderIndicator
 		this.groundAlignBlockLists[1].Clear();
 	}
 
-	// Token: 0x060056A7 RID: 22183 RVA: 0x00216678 File Offset: 0x00214878
+	// Token: 0x060056C6 RID: 22214 RVA: 0x00216F1C File Offset: 0x0021511C
 	public void BakeInit()
 	{
 		this.bakeThreadInfo = ThreadManager.StartThread("ChunkMeshBake", null, new ThreadManager.ThreadFunctionLoopDelegate(this.BakeThread), null, null, null, true, false);
@@ -1488,7 +1483,7 @@ public class ChunkManager : IChunkProviderIndicator
 		GameManager.Instance.StartCoroutine(this.bakeCoroutine);
 	}
 
-	// Token: 0x060056A8 RID: 22184 RVA: 0x002166C4 File Offset: 0x002148C4
+	// Token: 0x060056C7 RID: 22215 RVA: 0x00216F68 File Offset: 0x00215168
 	public void BakeCleanup()
 	{
 		this.bakeThreadInfo.RequestTermination();
@@ -1499,7 +1494,7 @@ public class ChunkManager : IChunkProviderIndicator
 		GameManager.Instance.StopCoroutine(this.bakeCoroutine);
 	}
 
-	// Token: 0x060056A9 RID: 22185 RVA: 0x00216718 File Offset: 0x00214918
+	// Token: 0x060056C8 RID: 22216 RVA: 0x00216FBC File Offset: 0x002151BC
 	public void BakeDestroyCancel(MeshCollider _meshCollider)
 	{
 		List<ChunkManager.BakeCollider> list = this.bakes;
@@ -1527,7 +1522,7 @@ public class ChunkManager : IChunkProviderIndicator
 		}
 	}
 
-	// Token: 0x060056AA RID: 22186 RVA: 0x002167CC File Offset: 0x002149CC
+	// Token: 0x060056C9 RID: 22217 RVA: 0x00217070 File Offset: 0x00215270
 	public Mesh BakeCancelAndGetMesh(MeshCollider _meshCollider)
 	{
 		List<ChunkManager.BakeCollider> list = this.bakes;
@@ -1565,7 +1560,7 @@ public class ChunkManager : IChunkProviderIndicator
 		return mesh2;
 	}
 
-	// Token: 0x060056AB RID: 22187 RVA: 0x002168B4 File Offset: 0x00214AB4
+	// Token: 0x060056CA RID: 22218 RVA: 0x00217158 File Offset: 0x00215358
 	public void BakeAdd(Mesh _mesh, MeshCollider _meshCollider)
 	{
 		ChunkManager.BakeCollider bakeCollider = new ChunkManager.BakeCollider();
@@ -1580,7 +1575,7 @@ public class ChunkManager : IChunkProviderIndicator
 		this.bakeEvent.Set();
 	}
 
-	// Token: 0x060056AC RID: 22188 RVA: 0x00216928 File Offset: 0x00214B28
+	// Token: 0x060056CB RID: 22219 RVA: 0x002171CC File Offset: 0x002153CC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int BakeThread(ThreadManager.ThreadInfo _threadInfo)
 	{
@@ -1616,7 +1611,7 @@ public class ChunkManager : IChunkProviderIndicator
 		return 0;
 	}
 
-	// Token: 0x060056AD RID: 22189 RVA: 0x002169DC File Offset: 0x00214BDC
+	// Token: 0x060056CC RID: 22220 RVA: 0x00217280 File Offset: 0x00215480
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator BakeEndOfFrame()
 	{
@@ -1629,7 +1624,7 @@ public class ChunkManager : IChunkProviderIndicator
 		yield break;
 	}
 
-	// Token: 0x060056AE RID: 22190 RVA: 0x002169EC File Offset: 0x00214BEC
+	// Token: 0x060056CD RID: 22221 RVA: 0x00217290 File Offset: 0x00215490
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BakeMeshAssign()
 	{
@@ -1661,7 +1656,7 @@ public class ChunkManager : IChunkProviderIndicator
 		}
 	}
 
-	// Token: 0x060056AF RID: 22191 RVA: 0x00216ABC File Offset: 0x00214CBC
+	// Token: 0x060056CE RID: 22222 RVA: 0x00217360 File Offset: 0x00215560
 	public int SetBlockEntitiesVisible(bool _on, string _name)
 	{
 		ChunkCluster chunkCache = this.m_World.ChunkCache;
@@ -1682,14 +1677,14 @@ public class ChunkManager : IChunkProviderIndicator
 		return num;
 	}
 
-	// Token: 0x060056B0 RID: 22192 RVA: 0x00216B23 File Offset: 0x00214D23
+	// Token: 0x060056CF RID: 22223 RVA: 0x002173C7 File Offset: 0x002155C7
 	public static void LogChunk(string format, params object[] args)
 	{
 		format = string.Format("{0} {1}", GameManager.frameCount, format);
 		Log.Warning(format, args);
 	}
 
-	// Token: 0x060056B1 RID: 22193 RVA: 0x00216B44 File Offset: 0x00214D44
+	// Token: 0x060056D0 RID: 22224 RVA: 0x002173E8 File Offset: 0x002155E8
 	[Conditional("DEBUG_CHUNK")]
 	public static void TimerStart(string _name)
 	{
@@ -1706,7 +1701,7 @@ public class ChunkManager : IChunkProviderIndicator
 		microStopwatch.Restart();
 	}
 
-	// Token: 0x060056B2 RID: 22194 RVA: 0x00216BA8 File Offset: 0x00214DA8
+	// Token: 0x060056D1 RID: 22225 RVA: 0x0021744C File Offset: 0x0021564C
 	[Conditional("DEBUG_CHUNK")]
 	public static void TimerLog(string _name, string _format = "", params object[] _args)
 	{
@@ -1730,27 +1725,21 @@ public class ChunkManager : IChunkProviderIndicator
 		}
 	}
 
-	// Token: 0x060056B3 RID: 22195 RVA: 0x00216C50 File Offset: 0x00214E50
-	public static double SecondsSinceChunkSelectedForGeneration(long chunkKey)
-	{
-		DateTime dateTime;
-		if (ChunkManager.chunkGenerationTimestamps.TryGetValue(chunkKey, out dateTime))
-		{
-			return (DateTime.UtcNow - dateTime).TotalSeconds;
-		}
-		return -1.0;
-	}
-
-	// Token: 0x060056B4 RID: 22196 RVA: 0x00216C8C File Offset: 0x00214E8C
+	// Token: 0x060056D2 RID: 22226 RVA: 0x002174F4 File Offset: 0x002156F4
 	public void LogCurrentGenerationState()
 	{
+		ChunkCluster chunkCache = this.m_World.ChunkCache;
 		int poolSize = MemoryPools.poolVML.GetPoolSize();
 		int instanceCount = VoxelMeshLayer.InstanceCount;
 		int num = instanceCount - poolSize;
-		if (num > ChunkManager.MaxQueuedMeshLayers)
+		if (this.threadInfoRegenerating.HasTerminated())
+		{
+			Log.Error("[ChunkGenState] ChunkManager mesh regeneration thread is terminated.");
+		}
+		else if (num > ChunkManager.MaxQueuedMeshLayers)
 		{
 			int num2 = num - ChunkManager.MaxQueuedMeshLayers;
-			Log.Warning(string.Format("[FELLTHROUGHWORLD] ChunkManager mesh regeneration thread blocked for {0:F1}s - VML max queued exceeded by {1}, (Instance: {2}, Pooled: {3}, MaxQueued: {4})", new object[]
+			Log.Warning(string.Format("[ChunkGenState] ChunkManager mesh regeneration thread blocked for {0:F1}s - VML max queued exceeded by {1}, (Instance: {2}, Pooled: {3}, MaxQueued: {4})", new object[]
 			{
 				(DateTime.UtcNow - ChunkManager.vmlExhaustionStartTime).TotalSeconds,
 				num2,
@@ -1758,280 +1747,439 @@ public class ChunkManager : IChunkProviderIndicator
 				poolSize,
 				ChunkManager.MaxQueuedMeshLayers
 			}));
+			chunkCache.LogCurrentChunkRegenerationState();
 		}
 		else
 		{
-			Log.Out(string.Format("[FELLTHROUGHWORLD] ChunkManager mesh regeneration thread running - VML pool (Instance: {0}, Pooled: {1}, Queued: {2})", instanceCount, poolSize, num));
-		}
-		if (this.threadInfoRegenerating.HasTerminated())
-		{
-			Log.Error("[FELLTHROUGHWORLD] ChunkManager mesh regeneration thread is terminated.");
-		}
-		else
-		{
-			Log.Out("[FELLTHROUGHWORLD] ChunkManager mesh regeneration thread is running.");
+			Log.Out(string.Format("[ChunkGenState] ChunkManager mesh regeneration thread running - VML pool (Instance: {0}, Pooled: {1}, Queued: {2})", instanceCount, poolSize, num));
+			chunkCache.LogCurrentChunkRegenerationState();
 		}
 		if (this.threadInfoCalc.HasTerminated())
 		{
-			Log.Error("[FELLTHROUGHWORLD] ChunkManager mesh calculation thread is terminated.");
-			return;
+			Log.Error("[ChunkGenState] ChunkManager mesh calculation thread is terminated.");
 		}
-		Log.Out("[FELLTHROUGHWORLD] ChunkManager mesh calculation thread is running.");
+		else
+		{
+			Log.Out("[ChunkGenState] ChunkManager mesh calculation thread is running.");
+			long[] array = this.chunksToCopyArr;
+			lock (array)
+			{
+				StringBuilder stringBuilder = new StringBuilder();
+				stringBuilder.Append(string.Format("[ChunkGenState] m_ChunksToCopy: {0}", this.m_ChunksToCopy.Count));
+				if (this.m_ChunksToCopy.Count > 0)
+				{
+					stringBuilder.AppendLine();
+					foreach (long num3 in this.m_ChunksToCopy)
+					{
+						Vector2i vector2i = WorldChunkCache.extractXZ(num3);
+						stringBuilder.Append(string.Format("[{0} ({1}, {2})] ", num3, vector2i.x, vector2i.y));
+					}
+					Log.Out(stringBuilder.ToString());
+				}
+			}
+		}
+		Log.Out(string.Format("[ChunkGenState] ChunksToCopyInOneFrame: {0}", this.ChunksToCopyInOneFrame.Count));
+		if (this.ChunksToCopyInOneFrame.Count > 0)
+		{
+			StringBuilder stringBuilder2 = new StringBuilder();
+			foreach (Chunk chunk in this.ChunksToCopyInOneFrame)
+			{
+				stringBuilder2.Append(string.Format("[{0} ({1}, {2})] ", chunk.Key, chunk.X, chunk.Z));
+			}
+			Log.Out(stringBuilder2.ToString());
+		}
+		if (this.currentCopiedChunk == null)
+		{
+			Log.Out("[ChunkGenState] no chunk is currently in progress copying");
+		}
+		else
+		{
+			Log.Out(string.Format("[ChunkGenState] currentCopiedChunk: [{0} ({1}, {2})], currentCopiedChunkLayer: {3}, isContinueCopying: {4}", new object[]
+			{
+				this.currentCopiedChunk.Key,
+				this.currentCopiedChunk.X,
+				this.currentCopiedChunk.Z,
+				this.currentCopiedChunkLayer,
+				this.isContinueCopying
+			}));
+			this.currentCopiedChunk.LogChunkState();
+		}
+		List<Chunk> chunkArrayCopySync = chunkCache.GetChunkArrayCopySync();
+		HashSet<long> hashSet = new HashSet<long>();
+		object obj = this.lockObject;
+		lock (obj)
+		{
+			foreach (long num4 in this.m_ViewingChunkPositions.list)
+			{
+				hashSet.Add(num4);
+			}
+		}
+		List<Chunk> list = new List<Chunk>();
+		List<Chunk> list2 = new List<Chunk>();
+		List<Chunk> list3 = new List<Chunk>();
+		List<Chunk> list4 = new List<Chunk>();
+		List<Chunk> list5 = new List<Chunk>();
+		List<Chunk> list6 = new List<Chunk>();
+		foreach (Chunk chunk2 in chunkArrayCopySync)
+		{
+			if (chunk2.NeedsCopying)
+			{
+				list2.Add(chunk2);
+			}
+			else if (!hashSet.Contains(chunk2.Key))
+			{
+				list.Add(chunk2);
+			}
+			else if (chunk2.NeedsDecoration || chunk2.NeedsLightDecoration || chunk2.NeedsLightCalculation)
+			{
+				list4.Add(chunk2);
+			}
+			else if (chunk2.NeedsRegeneration)
+			{
+				list3.Add(chunk2);
+			}
+			else if (!chunk2.IsDisplayed || chunk2.displayState != Chunk.DisplayState.Done)
+			{
+				list5.Add(chunk2);
+			}
+			else
+			{
+				list6.Add(chunk2);
+			}
+		}
+		Log.Out(string.Format("[ChunkGenState] Synced chunk count: {0}", chunkArrayCopySync.Count));
+		StringBuilder stringBuilder3 = new StringBuilder();
+		stringBuilder3.Append(string.Format("NeedsDecoration: {0}", list4.Count));
+		if (list4.Count > 0)
+		{
+			stringBuilder3.AppendLine();
+			foreach (Chunk chunk3 in list4)
+			{
+				stringBuilder3.Append(string.Format("[{0} ({1}, {2})] ", chunk3.Key, chunk3.X, chunk3.Z));
+			}
+		}
+		Log.Out(stringBuilder3.ToString());
+		stringBuilder3.Clear();
+		stringBuilder3.Append(string.Format("NeedsRegeneration: {0}", list3.Count));
+		if (list3.Count > 0)
+		{
+			stringBuilder3.AppendLine();
+			foreach (Chunk chunk4 in list3)
+			{
+				stringBuilder3.Append(string.Format("[{0} ({1}, {2}) IsLocked={3}, Regen={4}] ", new object[]
+				{
+					chunk4.Key,
+					chunk4.X,
+					chunk4.Z,
+					chunk4.IsLocked,
+					chunk4.GetNeedsRegenerationDebugString()
+				}));
+			}
+		}
+		Log.Out(stringBuilder3.ToString());
+		stringBuilder3.Clear();
+		stringBuilder3.Append(string.Format("NeedsCopying: {0}", list2.Count));
+		if (list2.Count > 0)
+		{
+			stringBuilder3.AppendLine();
+			foreach (Chunk chunk5 in list2)
+			{
+				stringBuilder3.Append(string.Format("[{0} ({1}, {2}) Copy={3} Regen={4}] ", new object[]
+				{
+					chunk5.Key,
+					chunk5.X,
+					chunk5.Z,
+					chunk5.GetNeedsCopyingDebugString(),
+					chunk5.GetNeedsRegenerationDebugString()
+				}));
+			}
+		}
+		Log.Out(stringBuilder3.ToString());
+		stringBuilder3.Clear();
+		stringBuilder3.Append(string.Format("Not Displayed: {0}", list5.Count));
+		if (list5.Count > 0)
+		{
+			stringBuilder3.AppendLine();
+			foreach (Chunk chunk6 in list5)
+			{
+				stringBuilder3.Append(string.Format("[{0} ({1}, {2}) displayState={3}] ", new object[] { chunk6.Key, chunk6.X, chunk6.Z, chunk6.displayState }));
+			}
+		}
+		Log.Out(stringBuilder3.ToString());
+		stringBuilder3.Clear();
+		stringBuilder3.Append(string.Format("Finished Chunks: {0}", list6.Count));
+		if (list6.Count > 0)
+		{
+			stringBuilder3.AppendLine();
+			foreach (Chunk chunk7 in list6)
+			{
+				stringBuilder3.Append(string.Format("[{0} ({1}, {2})] ", chunk7.Key, chunk7.X, chunk7.Z));
+			}
+		}
+		Log.Out(stringBuilder3.ToString());
+		stringBuilder3.Clear();
+		stringBuilder3.Append(string.Format("Not viewed Chunks: {0}", list.Count));
+		if (list.Count > 0)
+		{
+			stringBuilder3.AppendLine();
+			foreach (Chunk chunk8 in list)
+			{
+				stringBuilder3.Append(string.Format("[{0} ({1}, {2})] ", chunk8.Key, chunk8.X, chunk8.Z));
+			}
+		}
+		Log.Out(stringBuilder3.ToString());
+		stringBuilder3.Clear();
 	}
-
-	// Token: 0x04004308 RID: 17160
-	[PublicizedFrom(EAccessModifier.Private)]
-	public const int cReloadPosY = -1;
-
-	// Token: 0x04004309 RID: 17161
-	[PublicizedFrom(EAccessModifier.Private)]
-	public const int cMaxChunksSupported = 100000;
-
-	// Token: 0x0400430A RID: 17162
-	[PublicizedFrom(EAccessModifier.Private)]
-	public const int cMaxChunksAroundPlayers = 15;
-
-	// Token: 0x0400430B RID: 17163
-	public static bool GenerateCollidersOnlyAroundEntites = true;
-
-	// Token: 0x0400430C RID: 17164
-	[PublicizedFrom(EAccessModifier.Private)]
-	public World m_World;
-
-	// Token: 0x0400430D RID: 17165
-	[PublicizedFrom(EAccessModifier.Private)]
-	public object lockObject = new object();
-
-	// Token: 0x0400430E RID: 17166
-	[PublicizedFrom(EAccessModifier.Private)]
-	public int chunksToCopyIdx;
-
-	// Token: 0x0400430F RID: 17167
-	[PublicizedFrom(EAccessModifier.Private)]
-	public ArraySegment<long> m_ChunksToCopy;
-
-	// Token: 0x04004310 RID: 17168
-	[PublicizedFrom(EAccessModifier.Private)]
-	public long[] chunksToCopyArr = new long[100000];
-
-	// Token: 0x04004311 RID: 17169
-	[PublicizedFrom(EAccessModifier.Private)]
-	public ArraySegment<long> m_ChunksToFree;
-
-	// Token: 0x04004312 RID: 17170
-	[PublicizedFrom(EAccessModifier.Private)]
-	public long[] chunksToFreeArr = new long[100000];
-
-	// Token: 0x04004313 RID: 17171
-	[PublicizedFrom(EAccessModifier.Private)]
-	public int chunksToLightIdx;
-
-	// Token: 0x04004314 RID: 17172
-	[PublicizedFrom(EAccessModifier.Private)]
-	public ArraySegment<long> m_ChunksToLight;
-
-	// Token: 0x04004315 RID: 17173
-	[PublicizedFrom(EAccessModifier.Private)]
-	public long[] chunksToLightArr = new long[100000];
-
-	// Token: 0x04004316 RID: 17174
-	[PublicizedFrom(EAccessModifier.Private)]
-	public long[] allChunkPositionsCopy = new long[100000];
 
 	// Token: 0x04004317 RID: 17175
 	[PublicizedFrom(EAccessModifier.Private)]
-	public BucketHashSetList m_ViewingChunkPositions = new BucketHashSetList(15);
+	public const int cReloadPosY = -1;
 
 	// Token: 0x04004318 RID: 17176
 	[PublicizedFrom(EAccessModifier.Private)]
-	public BucketHashSetList m_AllChunkPositions = new BucketHashSetList(15);
+	public const int cMaxChunksSupported = 100000;
 
 	// Token: 0x04004319 RID: 17177
 	[PublicizedFrom(EAccessModifier.Private)]
-	public BucketHashSetList m_CollisionChunkPositions = new BucketHashSetList(15);
+	public const int cMaxChunksAroundPlayers = 15;
 
 	// Token: 0x0400431A RID: 17178
-	[PublicizedFrom(EAccessModifier.Private)]
-	public long[] activeChunkSetArr = new long[100000];
+	public static bool GenerateCollidersOnlyAroundEntites = true;
 
 	// Token: 0x0400431B RID: 17179
 	[PublicizedFrom(EAccessModifier.Private)]
-	public List<ChunkGameObject> m_FreeChunkGameObjects = new List<ChunkGameObject>();
+	public World m_World;
 
 	// Token: 0x0400431C RID: 17180
 	[PublicizedFrom(EAccessModifier.Private)]
-	public List<ChunkGameObject> m_UsedChunkGameObjects = new List<ChunkGameObject>();
+	public object lockObject = new object();
 
 	// Token: 0x0400431D RID: 17181
-	public List<ChunkManager.ChunkObserver> m_ObservedEntities = new List<ChunkManager.ChunkObserver>();
+	[PublicizedFrom(EAccessModifier.Private)]
+	public int chunksToCopyIdx;
 
 	// Token: 0x0400431E RID: 17182
 	[PublicizedFrom(EAccessModifier.Private)]
-	public ThreadManager.ThreadInfo threadInfoRegenerating;
+	public ArraySegment<long> m_ChunksToCopy;
 
 	// Token: 0x0400431F RID: 17183
 	[PublicizedFrom(EAccessModifier.Private)]
-	public ThreadManager.ThreadInfo threadInfoCalc;
+	public long[] chunksToCopyArr = new long[100000];
 
 	// Token: 0x04004320 RID: 17184
 	[PublicizedFrom(EAccessModifier.Private)]
-	public HashSetList<Chunk> chunksToUnload = new HashSetList<Chunk>();
+	public ArraySegment<long> m_ChunksToFree;
 
 	// Token: 0x04004321 RID: 17185
 	[PublicizedFrom(EAccessModifier.Private)]
-	public volatile long[] chunkKeysToUnloadSnapshot = Array.Empty<long>();
+	public long[] chunksToFreeArr = new long[100000];
 
 	// Token: 0x04004322 RID: 17186
 	[PublicizedFrom(EAccessModifier.Private)]
-	public List<Vector2i>[] rectanglesAroundPlayers;
+	public int chunksToLightIdx;
 
 	// Token: 0x04004323 RID: 17187
 	[PublicizedFrom(EAccessModifier.Private)]
-	public readonly List<NetPackage> sendToClientPackages = new List<NetPackage>();
+	public ArraySegment<long> m_ChunksToLight;
 
 	// Token: 0x04004324 RID: 17188
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static ConcurrentDictionary<long, DateTime> chunkGenerationTimestamps = new ConcurrentDictionary<long, DateTime>();
+	public long[] chunksToLightArr = new long[100000];
 
 	// Token: 0x04004325 RID: 17189
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static DateTime lastVmlExhaustionLog = DateTime.MinValue;
+	public long[] allChunkPositionsCopy = new long[100000];
 
 	// Token: 0x04004326 RID: 17190
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static TimeSpan vmlExhaustionLogInterval = TimeSpan.FromSeconds(30.0);
+	public BucketHashSetList m_ViewingChunkPositions = new BucketHashSetList(15);
 
 	// Token: 0x04004327 RID: 17191
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static TimeSpan MaxVmlLogInterval = TimeSpan.FromMinutes(10.0);
+	public BucketHashSetList m_AllChunkPositions = new BucketHashSetList(15);
 
 	// Token: 0x04004328 RID: 17192
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static DateTime vmlExhaustionStartTime = DateTime.MinValue;
+	public BucketHashSetList m_CollisionChunkPositions = new BucketHashSetList(15);
 
 	// Token: 0x04004329 RID: 17193
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const double MinLogThresholdSeconds = 1.0;
+	public long[] activeChunkSetArr = new long[100000];
 
 	// Token: 0x0400432A RID: 17194
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Chunk currentCopiedChunk;
+	public List<ChunkGameObject> m_FreeChunkGameObjects = new List<ChunkGameObject>();
 
 	// Token: 0x0400432B RID: 17195
 	[PublicizedFrom(EAccessModifier.Private)]
-	public ChunkGameObject currentCopiedChunkGameObject;
+	public List<ChunkGameObject> m_UsedChunkGameObjects = new List<ChunkGameObject>();
 
 	// Token: 0x0400432C RID: 17196
-	[PublicizedFrom(EAccessModifier.Private)]
-	public bool isContinueCopying;
+	public List<ChunkManager.ChunkObserver> m_ObservedEntities = new List<ChunkManager.ChunkObserver>();
 
 	// Token: 0x0400432D RID: 17197
 	[PublicizedFrom(EAccessModifier.Private)]
-	public int currentCopiedChunkLayer;
+	public ThreadManager.ThreadInfo threadInfoRegenerating;
 
 	// Token: 0x0400432E RID: 17198
 	[PublicizedFrom(EAccessModifier.Private)]
-	public bool isInternalForceUpdate;
+	public ThreadManager.ThreadInfo threadInfoCalc;
 
 	// Token: 0x0400432F RID: 17199
 	[PublicizedFrom(EAccessModifier.Private)]
-	public bool isChunkClusterChanged;
+	public HashSetList<Chunk> chunksToUnload = new HashSetList<Chunk>();
 
 	// Token: 0x04004330 RID: 17200
 	[PublicizedFrom(EAccessModifier.Private)]
-	public AutoResetEvent calcThreadWaitHandle = new AutoResetEvent(false);
+	public volatile long[] chunkKeysToUnloadSnapshot = Array.Empty<long>();
 
 	// Token: 0x04004331 RID: 17201
-	public static int MaxQueuedMeshLayers = 1000;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public List<Vector2i>[] rectanglesAroundPlayers;
 
 	// Token: 0x04004332 RID: 17202
-	public Action<Chunk> OnChunkInitialized;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public readonly List<NetPackage> sendToClientPackages = new List<NetPackage>();
 
 	// Token: 0x04004333 RID: 17203
-	public Action<Chunk> OnChunkRegenerated;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public static DateTime lastVmlExhaustionLog = DateTime.MinValue;
 
 	// Token: 0x04004334 RID: 17204
-	public Action<Chunk> OnChunkCopiedToUnity;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public static TimeSpan vmlExhaustionLogInterval = TimeSpan.FromSeconds(30.0);
 
 	// Token: 0x04004335 RID: 17205
-	public Action<Chunk> OnChunkStabilityCalculationEnabled;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public static TimeSpan MaxVmlLogInterval = TimeSpan.FromMinutes(10.0);
 
 	// Token: 0x04004336 RID: 17206
-	public List<Chunk> ChunksToCopyInOneFrame = new List<Chunk>();
+	[PublicizedFrom(EAccessModifier.Private)]
+	public static DateTime vmlExhaustionStartTime = DateTime.MinValue;
 
 	// Token: 0x04004337 RID: 17207
 	[PublicizedFrom(EAccessModifier.Private)]
-	public int chunksToCopyInOneFrameIndex;
+	public const double MinLogThresholdSeconds = 1.0;
 
 	// Token: 0x04004338 RID: 17208
 	[PublicizedFrom(EAccessModifier.Private)]
-	public int chunksToCopyInOneFramePass;
+	public Chunk currentCopiedChunk;
 
 	// Token: 0x04004339 RID: 17209
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Chunk[] neighborsLightingThread = new Chunk[8];
+	public ChunkGameObject currentCopiedChunkGameObject;
 
 	// Token: 0x0400433A RID: 17210
 	[PublicizedFrom(EAccessModifier.Private)]
-	public volatile bool bLightingDone = true;
+	public bool isContinueCopying;
 
 	// Token: 0x0400433B RID: 17211
 	[PublicizedFrom(EAccessModifier.Private)]
-	public volatile bool bCalcPositionsDone = true;
+	public int currentCopiedChunkLayer;
 
 	// Token: 0x0400433C RID: 17212
 	[PublicizedFrom(EAccessModifier.Private)]
-	public volatile bool isViewingOrCollisionPositionsChanged_threadCalc;
+	public bool isInternalForceUpdate;
 
 	// Token: 0x0400433D RID: 17213
 	[PublicizedFrom(EAccessModifier.Private)]
-	public List<long> viewingChunkPositionsCopy = new List<long>();
+	public bool isChunkClusterChanged;
 
 	// Token: 0x0400433E RID: 17214
 	[PublicizedFrom(EAccessModifier.Private)]
-	public List<long> collisionChunkPositionsCopy = new List<long>();
+	public AutoResetEvent calcThreadWaitHandle = new AutoResetEvent(false);
 
 	// Token: 0x0400433F RID: 17215
-	[PublicizedFrom(EAccessModifier.Private)]
-	public List<long> lightingChunkPositionsCopy = new List<long>();
+	public static int MaxQueuedMeshLayers = 1000;
 
 	// Token: 0x04004340 RID: 17216
-	[PublicizedFrom(EAccessModifier.Private)]
-	public List<long> chunksToCopyTemp = new List<long>();
+	public Action<Chunk> OnChunkInitialized;
 
 	// Token: 0x04004341 RID: 17217
-	[PublicizedFrom(EAccessModifier.Private)]
-	public List<long> chunksToFreeTemp = new List<long>();
+	public Action<Chunk> OnChunkRegenerated;
 
 	// Token: 0x04004342 RID: 17218
-	[PublicizedFrom(EAccessModifier.Private)]
-	public List<long> chunksToLightTemp = new List<long>();
+	public Action<Chunk> OnChunkCopiedToUnity;
 
 	// Token: 0x04004343 RID: 17219
-	[PublicizedFrom(EAccessModifier.Private)]
-	public Chunk[] neighborsGenerationThread2 = new Chunk[8];
+	public Action<Chunk> OnChunkStabilityCalculationEnabled;
 
 	// Token: 0x04004344 RID: 17220
-	[PublicizedFrom(EAccessModifier.Private)]
-	public volatile bool isViewingOrCollisionPositionsChanged_threadReg = true;
+	public List<Chunk> ChunksToCopyInOneFrame = new List<Chunk>();
 
 	// Token: 0x04004345 RID: 17221
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Chunk[] regenerateNextChunkNeighbors = new Chunk[8];
+	public int chunksToCopyInOneFrameIndex;
 
 	// Token: 0x04004346 RID: 17222
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const int cMaxCGOsToUnloadPerFrame = 8;
+	public int chunksToCopyInOneFramePass;
 
 	// Token: 0x04004347 RID: 17223
 	[PublicizedFrom(EAccessModifier.Private)]
-	public List<ChunkGameObject> tempDisplayedCGOs = new List<ChunkGameObject>();
+	public Chunk[] neighborsLightingThread = new Chunk[8];
 
 	// Token: 0x04004348 RID: 17224
 	[PublicizedFrom(EAccessModifier.Private)]
-	public List<long> cgoToRemove = new List<long>();
+	public volatile bool bLightingDone = true;
 
 	// Token: 0x04004349 RID: 17225
+	[PublicizedFrom(EAccessModifier.Private)]
+	public volatile bool bCalcPositionsDone = true;
+
+	// Token: 0x0400434A RID: 17226
+	[PublicizedFrom(EAccessModifier.Private)]
+	public volatile bool isViewingOrCollisionPositionsChanged_threadCalc;
+
+	// Token: 0x0400434B RID: 17227
+	[PublicizedFrom(EAccessModifier.Private)]
+	public List<long> viewingChunkPositionsCopy = new List<long>();
+
+	// Token: 0x0400434C RID: 17228
+	[PublicizedFrom(EAccessModifier.Private)]
+	public List<long> collisionChunkPositionsCopy = new List<long>();
+
+	// Token: 0x0400434D RID: 17229
+	[PublicizedFrom(EAccessModifier.Private)]
+	public List<long> lightingChunkPositionsCopy = new List<long>();
+
+	// Token: 0x0400434E RID: 17230
+	[PublicizedFrom(EAccessModifier.Private)]
+	public List<long> chunksToCopyTemp = new List<long>();
+
+	// Token: 0x0400434F RID: 17231
+	[PublicizedFrom(EAccessModifier.Private)]
+	public List<long> chunksToFreeTemp = new List<long>();
+
+	// Token: 0x04004350 RID: 17232
+	[PublicizedFrom(EAccessModifier.Private)]
+	public List<long> chunksToLightTemp = new List<long>();
+
+	// Token: 0x04004351 RID: 17233
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Chunk[] neighborsGenerationThread2 = new Chunk[8];
+
+	// Token: 0x04004352 RID: 17234
+	[PublicizedFrom(EAccessModifier.Private)]
+	public volatile bool isViewingOrCollisionPositionsChanged_threadReg = true;
+
+	// Token: 0x04004353 RID: 17235
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Chunk[] regenerateNextChunkNeighbors = new Chunk[8];
+
+	// Token: 0x04004354 RID: 17236
+	[PublicizedFrom(EAccessModifier.Private)]
+	public const int cMaxCGOsToUnloadPerFrame = 8;
+
+	// Token: 0x04004355 RID: 17237
+	[PublicizedFrom(EAccessModifier.Private)]
+	public List<ChunkGameObject> tempDisplayedCGOs = new List<ChunkGameObject>();
+
+	// Token: 0x04004356 RID: 17238
+	[PublicizedFrom(EAccessModifier.Private)]
+	public List<long> cgoToRemove = new List<long>();
+
+	// Token: 0x04004357 RID: 17239
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<BlockEntityData>[] groundAlignBlockLists = new List<BlockEntityData>[]
 	{
@@ -2039,42 +2187,42 @@ public class ChunkManager : IChunkProviderIndicator
 		new List<BlockEntityData>()
 	};
 
-	// Token: 0x0400434A RID: 17226
+	// Token: 0x04004358 RID: 17240
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int groundAlignIndex;
 
-	// Token: 0x0400434B RID: 17227
+	// Token: 0x04004359 RID: 17241
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ThreadManager.ThreadInfo bakeThreadInfo;
 
-	// Token: 0x0400434C RID: 17228
+	// Token: 0x0400435A RID: 17242
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AutoResetEvent bakeEvent = new AutoResetEvent(false);
 
-	// Token: 0x0400434D RID: 17229
+	// Token: 0x0400435B RID: 17243
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator bakeCoroutine;
 
-	// Token: 0x0400434E RID: 17230
+	// Token: 0x0400435C RID: 17244
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<ChunkManager.BakeCollider> bakes = new List<ChunkManager.BakeCollider>();
 
-	// Token: 0x0400434F RID: 17231
+	// Token: 0x0400435D RID: 17245
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int bakeIndex;
 
-	// Token: 0x04004350 RID: 17232
+	// Token: 0x0400435E RID: 17246
 	[PublicizedFrom(EAccessModifier.Private)]
 	public volatile ChunkManager.BakeCollider bakeCurrent;
 
-	// Token: 0x04004351 RID: 17233
+	// Token: 0x0400435F RID: 17247
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Dictionary<string, MicroStopwatch> debugTimers = new Dictionary<string, MicroStopwatch>();
 
-	// Token: 0x02000B42 RID: 2882
+	// Token: 0x02000B43 RID: 2883
 	public class ChunkObserver
 	{
-		// Token: 0x060056B7 RID: 22199 RVA: 0x00216FAC File Offset: 0x002151AC
+		// Token: 0x060056D5 RID: 22229 RVA: 0x002180A4 File Offset: 0x002162A4
 		public ChunkObserver(Vector3 _initialPosition, bool _bBuildVisualMeshAround, int _viewDim, int _entityIdToSendChunksTo)
 		{
 			this.id = ++ChunkManager.ChunkObserver.idCnt;
@@ -2090,80 +2238,80 @@ public class ChunkManager : IChunkProviderIndicator
 			this.chunksAround = new BucketHashSetList(_viewDim + 2);
 		}
 
-		// Token: 0x060056B8 RID: 22200 RVA: 0x00217042 File Offset: 0x00215242
+		// Token: 0x060056D6 RID: 22230 RVA: 0x0021813A File Offset: 0x0021633A
 		public void SetPosition(Vector3 _position)
 		{
 			this.position = _position;
 		}
 
-		// Token: 0x04004352 RID: 17234
+		// Token: 0x04004360 RID: 17248
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static int idCnt;
 
-		// Token: 0x04004353 RID: 17235
+		// Token: 0x04004361 RID: 17249
 		public int id;
 
-		// Token: 0x04004354 RID: 17236
+		// Token: 0x04004362 RID: 17250
 		public Vector3 position;
 
-		// Token: 0x04004355 RID: 17237
+		// Token: 0x04004363 RID: 17251
 		public Vector3i curChunkPos;
 
-		// Token: 0x04004356 RID: 17238
+		// Token: 0x04004364 RID: 17252
 		public bool bBuildVisualMeshAround;
 
-		// Token: 0x04004357 RID: 17239
+		// Token: 0x04004365 RID: 17253
 		public int viewDim;
 
-		// Token: 0x04004358 RID: 17240
+		// Token: 0x04004366 RID: 17254
 		public HashSetLong chunksLoaded;
 
-		// Token: 0x04004359 RID: 17241
+		// Token: 0x04004367 RID: 17255
 		public BucketHashSetList chunksToLoad;
 
-		// Token: 0x0400435A RID: 17242
+		// Token: 0x04004368 RID: 17256
 		public List<long> chunksToReload;
 
-		// Token: 0x0400435B RID: 17243
+		// Token: 0x04004369 RID: 17257
 		public HashSetLong chunksToRemove;
 
-		// Token: 0x0400435C RID: 17244
+		// Token: 0x0400436A RID: 17258
 		public BucketHashSetList chunksAround;
 
-		// Token: 0x0400435D RID: 17245
+		// Token: 0x0400436B RID: 17259
 		public int entityIdToSendChunksTo;
 
-		// Token: 0x0400435E RID: 17246
+		// Token: 0x0400436C RID: 17260
 		public IMapChunkDatabase mapDatabase;
 	}
 
-	// Token: 0x02000B43 RID: 2883
+	// Token: 0x02000B44 RID: 2884
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class ThreadRegeneratingData
 	{
-		// Token: 0x0400435F RID: 17247
+		// Token: 0x0400436D RID: 17261
 		public List<long> viewingChunkPositionsCopy = new List<long>();
 
-		// Token: 0x04004360 RID: 17248
+		// Token: 0x0400436E RID: 17262
 		public List<long> collisionChunkPositionsCopy = new List<long>();
 	}
 
-	// Token: 0x02000B44 RID: 2884
+	// Token: 0x02000B45 RID: 2885
 	public class BakeCollider
 	{
-		// Token: 0x04004361 RID: 17249
+		// Token: 0x0400436F RID: 17263
 		public Mesh mesh;
 
-		// Token: 0x04004362 RID: 17250
+		// Token: 0x04004370 RID: 17264
 		public int id;
 
-		// Token: 0x04004363 RID: 17251
+		// Token: 0x04004371 RID: 17265
 		public MeshCollider meshCollider;
 
-		// Token: 0x04004364 RID: 17252
+		// Token: 0x04004372 RID: 17266
 		public bool isBaked;
 
-		// Token: 0x04004365 RID: 17253
+		// Token: 0x04004373 RID: 17267
 		public bool isCancelledDestroy;
 	}
 }

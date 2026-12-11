@@ -7,10 +7,10 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-// Token: 0x0200124C RID: 4684
+// Token: 0x02001251 RID: 4689
 public class GUIWindowManager : MonoBehaviour
 {
-	// Token: 0x0600951B RID: 38171 RVA: 0x00386F58 File Offset: 0x00385158
+	// Token: 0x06009550 RID: 38224 RVA: 0x00389200 File Offset: 0x00387400
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Awake()
 	{
@@ -18,7 +18,7 @@ public class GUIWindowManager : MonoBehaviour
 		this.playerUI = base.GetComponent<LocalPlayerUI>();
 	}
 
-	// Token: 0x0600951C RID: 38172 RVA: 0x00386F74 File Offset: 0x00385174
+	// Token: 0x06009551 RID: 38225 RVA: 0x0038921C File Offset: 0x0038741C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void OnGUI()
 	{
@@ -70,7 +70,7 @@ public class GUIWindowManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600951D RID: 38173 RVA: 0x00387110 File Offset: 0x00385310
+	// Token: 0x06009552 RID: 38226 RVA: 0x003893B8 File Offset: 0x003875B8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Update()
 	{
@@ -134,13 +134,13 @@ public class GUIWindowManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600951E RID: 38174 RVA: 0x00387388 File Offset: 0x00385588
+	// Token: 0x06009553 RID: 38227 RVA: 0x00389630 File Offset: 0x00387830
 	public bool IsInputActive()
 	{
 		return (UIInput.selection != null && UIInput.selection.gameObject.activeInHierarchy) || (this.topmostWindow != null && this.topmostWindow.isInputActive) || this.IsUGUIInputActive() || GUIWindowConsole.IsOpen();
 	}
 
-	// Token: 0x0600951F RID: 38175 RVA: 0x003873D8 File Offset: 0x003855D8
+	// Token: 0x06009554 RID: 38228 RVA: 0x00389680 File Offset: 0x00387880
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsUGUIInputActive()
 	{
@@ -163,13 +163,13 @@ public class GUIWindowManager : MonoBehaviour
 		return currentSelectedGameObject.TryGetComponent<TMP_InputField>(out tmp_InputField) && tmp_InputField.isFocused;
 	}
 
-	// Token: 0x06009520 RID: 38176 RVA: 0x0038742B File Offset: 0x0038562B
+	// Token: 0x06009555 RID: 38229 RVA: 0x003896D3 File Offset: 0x003878D3
 	public bool IsKeyShortcutsAllowed()
 	{
 		return !this.IsInputLocked && (PlatformManager.NativePlatform.Input.CurrentInputStyle != PlayerInputManager.InputStyle.Keyboard || !this.IsInputActive());
 	}
 
-	// Token: 0x06009521 RID: 38177 RVA: 0x00387454 File Offset: 0x00385654
+	// Token: 0x06009556 RID: 38230 RVA: 0x003896FC File Offset: 0x003878FC
 	public void Add(GUIWindow _window)
 	{
 		this.nameToWindowMap.Add(_window.Id, _window);
@@ -185,7 +185,7 @@ public class GUIWindowManager : MonoBehaviour
 		_window.playerUI = this.playerUI;
 	}
 
-	// Token: 0x06009522 RID: 38178 RVA: 0x003874BA File Offset: 0x003856BA
+	// Token: 0x06009557 RID: 38231 RVA: 0x00389762 File Offset: 0x00387962
 	public void Remove(GUIWindow _w)
 	{
 		if (_w.isShowing)
@@ -196,7 +196,7 @@ public class GUIWindowManager : MonoBehaviour
 		this.nameToWindowMap.Remove(_w.Id);
 	}
 
-	// Token: 0x06009523 RID: 38179 RVA: 0x003874E4 File Offset: 0x003856E4
+	// Token: 0x06009558 RID: 38232 RVA: 0x0038978C File Offset: 0x0038798C
 	public GUIWindow GetWindow(string _windowName)
 	{
 		GUIWindow guiwindow;
@@ -208,19 +208,19 @@ public class GUIWindowManager : MonoBehaviour
 		return guiwindow;
 	}
 
-	// Token: 0x06009524 RID: 38180 RVA: 0x00387518 File Offset: 0x00385718
+	// Token: 0x06009559 RID: 38233 RVA: 0x003897C0 File Offset: 0x003879C0
 	public bool TryGetWindow(string _windowName, out GUIWindow _window)
 	{
 		return this.nameToWindowMap.TryGetValue(_windowName, out _window);
 	}
 
-	// Token: 0x06009525 RID: 38181 RVA: 0x00387527 File Offset: 0x00385727
+	// Token: 0x0600955A RID: 38234 RVA: 0x003897CF File Offset: 0x003879CF
 	public T GetWindow<T>(string _windowName) where T : GUIWindow
 	{
 		return (T)((object)this.nameToWindowMap[_windowName]);
 	}
 
-	// Token: 0x06009526 RID: 38182 RVA: 0x0038753C File Offset: 0x0038573C
+	// Token: 0x0600955B RID: 38235 RVA: 0x003897E4 File Offset: 0x003879E4
 	public void SwitchVisible(string _windowName, bool _modal = true)
 	{
 		GUIWindow guiwindow;
@@ -230,7 +230,7 @@ public class GUIWindowManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009527 RID: 38183 RVA: 0x00387561 File Offset: 0x00385761
+	// Token: 0x0600955C RID: 38236 RVA: 0x00389809 File Offset: 0x00387A09
 	public void SwitchVisible(GUIWindow _guiWindow, bool _modal = true)
 	{
 		if ((!_modal || _guiWindow.isModal) && _guiWindow.isShowing)
@@ -241,7 +241,7 @@ public class GUIWindowManager : MonoBehaviour
 		this.Open(_guiWindow, _modal);
 	}
 
-	// Token: 0x06009528 RID: 38184 RVA: 0x00387588 File Offset: 0x00385788
+	// Token: 0x0600955D RID: 38237 RVA: 0x00389830 File Offset: 0x00387A30
 	public bool CloseAllOpenModalWindows(string _exceptWindowName)
 	{
 		GUIWindow guiwindow;
@@ -249,7 +249,7 @@ public class GUIWindowManager : MonoBehaviour
 		return this.CloseAllOpenModalWindows(guiwindow, false);
 	}
 
-	// Token: 0x06009529 RID: 38185 RVA: 0x003875AC File Offset: 0x003857AC
+	// Token: 0x0600955E RID: 38238 RVA: 0x00389854 File Offset: 0x00387A54
 	public bool CloseAllOpenModalWindows(GUIWindow _exceptWindow = null, bool _fromEsc = false)
 	{
 		bool flag = false;
@@ -274,7 +274,7 @@ public class GUIWindowManager : MonoBehaviour
 		return flag;
 	}
 
-	// Token: 0x0600952A RID: 38186 RVA: 0x0038765C File Offset: 0x0038585C
+	// Token: 0x0600955F RID: 38239 RVA: 0x00389904 File Offset: 0x00387B04
 	public void Open(string _windowName, bool _bModal)
 	{
 		GUIWindow guiwindow;
@@ -287,7 +287,7 @@ public class GUIWindowManager : MonoBehaviour
 		this.openInternal(guiwindow, _bModal, false);
 	}
 
-	// Token: 0x0600952B RID: 38187 RVA: 0x003876AC File Offset: 0x003858AC
+	// Token: 0x06009560 RID: 38240 RVA: 0x00389954 File Offset: 0x00387B54
 	public void Open(string _windowName, bool _bModal, bool _bIsNotEscClosable)
 	{
 		GUIWindow guiwindow;
@@ -300,19 +300,19 @@ public class GUIWindowManager : MonoBehaviour
 		this.openInternal(guiwindow, _bModal, _bIsNotEscClosable);
 	}
 
-	// Token: 0x0600952C RID: 38188 RVA: 0x003876FB File Offset: 0x003858FB
+	// Token: 0x06009561 RID: 38241 RVA: 0x003899A3 File Offset: 0x00387BA3
 	public void Open(GUIWindow _w, bool _bModal)
 	{
 		this.openInternal(_w, _bModal, false);
 	}
 
-	// Token: 0x0600952D RID: 38189 RVA: 0x00387706 File Offset: 0x00385906
+	// Token: 0x06009562 RID: 38242 RVA: 0x003899AE File Offset: 0x00387BAE
 	public void Open(GUIWindow _w, bool _bModal, bool _bIsNotEscClosable)
 	{
 		this.openInternal(_w, _bModal, _bIsNotEscClosable);
 	}
 
-	// Token: 0x0600952E RID: 38190 RVA: 0x00387714 File Offset: 0x00385914
+	// Token: 0x06009563 RID: 38243 RVA: 0x003899BC File Offset: 0x00387BBC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void openInternal(GUIWindow _w, bool _bModal, bool _bIsNotEscClosable)
 	{
@@ -379,38 +379,38 @@ public class GUIWindowManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600952F RID: 38191 RVA: 0x00387838 File Offset: 0x00385A38
+	// Token: 0x06009564 RID: 38244 RVA: 0x00389AE0 File Offset: 0x00387CE0
 	public bool IsWindowOpen(string _wdwID)
 	{
 		GUIWindow guiwindow;
 		return this.nameToWindowMap.TryGetValue(_wdwID, out guiwindow) && this.IsWindowOpen(guiwindow);
 	}
 
-	// Token: 0x06009530 RID: 38192 RVA: 0x0038785E File Offset: 0x00385A5E
+	// Token: 0x06009565 RID: 38245 RVA: 0x00389B06 File Offset: 0x00387D06
 	public bool IsWindowOpen(GUIWindow _window)
 	{
 		return _window != null && (_window.isShowing || this.windowsToOpen.Contains(_window));
 	}
 
-	// Token: 0x06009531 RID: 38193 RVA: 0x0038787B File Offset: 0x00385A7B
+	// Token: 0x06009566 RID: 38246 RVA: 0x00389B23 File Offset: 0x00387D23
 	public bool IsModalWindowOpen()
 	{
 		return this.modalWindow != null;
 	}
 
-	// Token: 0x06009532 RID: 38194 RVA: 0x00387886 File Offset: 0x00385A86
+	// Token: 0x06009567 RID: 38247 RVA: 0x00389B2E File Offset: 0x00387D2E
 	public GUIWindow GetModalWindow()
 	{
 		return this.modalWindow;
 	}
 
-	// Token: 0x06009533 RID: 38195 RVA: 0x0038788E File Offset: 0x00385A8E
+	// Token: 0x06009568 RID: 38248 RVA: 0x00389B36 File Offset: 0x00387D36
 	public bool IsCursorWindowOpen()
 	{
 		return this.cursorWindowOpen;
 	}
 
-	// Token: 0x06009534 RID: 38196 RVA: 0x00387898 File Offset: 0x00385A98
+	// Token: 0x06009569 RID: 38249 RVA: 0x00389B40 File Offset: 0x00387D40
 	public void Close(string _windowName)
 	{
 		GUIWindow guiwindow;
@@ -420,7 +420,7 @@ public class GUIWindowManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009535 RID: 38197 RVA: 0x003878C0 File Offset: 0x00385AC0
+	// Token: 0x0600956A RID: 38250 RVA: 0x00389B68 File Offset: 0x00387D68
 	public void Close(GUIWindow _w, bool _fromEsc = false)
 	{
 		if (_w == null)
@@ -447,7 +447,7 @@ public class GUIWindowManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009536 RID: 38198 RVA: 0x0038793A File Offset: 0x00385B3A
+	// Token: 0x0600956B RID: 38251 RVA: 0x00389BE2 File Offset: 0x00387DE2
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DisableWindowActionSet(GUIWindow _w)
 	{
@@ -458,7 +458,7 @@ public class GUIWindowManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009537 RID: 38199 RVA: 0x0038796F File Offset: 0x00385B6F
+	// Token: 0x0600956C RID: 38252 RVA: 0x00389C17 File Offset: 0x00387E17
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void EnableWindowActionSet(GUIWindow _w)
 	{
@@ -469,7 +469,7 @@ public class GUIWindowManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009538 RID: 38200 RVA: 0x003879A4 File Offset: 0x00385BA4
+	// Token: 0x0600956D RID: 38253 RVA: 0x00389C4C File Offset: 0x00387E4C
 	public void ResetActionSets()
 	{
 		ActionSetManager actionSetManager = this.playerUI.ActionSetManager;
@@ -495,44 +495,44 @@ public class GUIWindowManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009539 RID: 38201 RVA: 0x00387A78 File Offset: 0x00385C78
+	// Token: 0x0600956E RID: 38254 RVA: 0x00389D20 File Offset: 0x00387F20
 	public void RemoveGlobalAction(NGuiAction _action)
 	{
 		this.globalActions.Remove(_action);
 	}
 
-	// Token: 0x0600953A RID: 38202 RVA: 0x00387A87 File Offset: 0x00385C87
+	// Token: 0x0600956F RID: 38255 RVA: 0x00389D2F File Offset: 0x00387F2F
 	public void AddGlobalAction(NGuiAction _action)
 	{
 		this.globalActions.Add(_action);
 	}
 
-	// Token: 0x0600953B RID: 38203 RVA: 0x00387A95 File Offset: 0x00385C95
+	// Token: 0x06009570 RID: 38256 RVA: 0x00389D3D File Offset: 0x00387F3D
 	public bool IsHUDEnabled()
 	{
 		return this.bHUDEnabled == GUIWindowManager.HudEnabledStates.Enabled;
 	}
 
-	// Token: 0x0600953C RID: 38204 RVA: 0x00387AA0 File Offset: 0x00385CA0
+	// Token: 0x06009571 RID: 38257 RVA: 0x00389D48 File Offset: 0x00387F48
 	public bool IsHUDPartialHidden()
 	{
 		return this.bHUDEnabled == GUIWindowManager.HudEnabledStates.PartialHide;
 	}
 
-	// Token: 0x0600953D RID: 38205 RVA: 0x00387AAB File Offset: 0x00385CAB
+	// Token: 0x06009572 RID: 38258 RVA: 0x00389D53 File Offset: 0x00387F53
 	public bool IsFullHUDDisabled()
 	{
 		return this.bHUDEnabled == GUIWindowManager.HudEnabledStates.FullHide;
 	}
 
-	// Token: 0x0600953E RID: 38206 RVA: 0x00387AB6 File Offset: 0x00385CB6
+	// Token: 0x06009573 RID: 38259 RVA: 0x00389D5E File Offset: 0x00387F5E
 	public void ToggleHUDEnabled()
 	{
 		this.bHUDEnabled = this.bHUDEnabled.CycleEnum(false, true);
 		this.SetHUDEnabled(this.bHUDEnabled);
 	}
 
-	// Token: 0x0600953F RID: 38207 RVA: 0x00387AD7 File Offset: 0x00385CD7
+	// Token: 0x06009574 RID: 38260 RVA: 0x00389D7F File Offset: 0x00387F7F
 	public void TempHUDDisable()
 	{
 		this.bTempEnabled = this.bHUDEnabled;
@@ -540,14 +540,14 @@ public class GUIWindowManager : MonoBehaviour
 		this.SetHUDEnabled(this.bHUDEnabled);
 	}
 
-	// Token: 0x06009540 RID: 38208 RVA: 0x00387AF8 File Offset: 0x00385CF8
+	// Token: 0x06009575 RID: 38261 RVA: 0x00389DA0 File Offset: 0x00387FA0
 	public void ReEnableHUD()
 	{
 		this.bHUDEnabled = this.bTempEnabled;
 		this.SetHUDEnabled(this.bHUDEnabled);
 	}
 
-	// Token: 0x06009541 RID: 38209 RVA: 0x00387B14 File Offset: 0x00385D14
+	// Token: 0x06009576 RID: 38262 RVA: 0x00389DBC File Offset: 0x00387FBC
 	public void SetHUDEnabled(GUIWindowManager.HudEnabledStates _hudState)
 	{
 		this.bHUDEnabled = _hudState;
@@ -565,90 +565,90 @@ public class GUIWindowManager : MonoBehaviour
 		this.playerUI.xui.transform.gameObject.SetActive(false);
 	}
 
-	// Token: 0x04006FBE RID: 28606
+	// Token: 0x04006FE0 RID: 28640
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly List<GUIWindow> windowsToOpen = new List<GUIWindow>();
 
-	// Token: 0x04006FBF RID: 28607
+	// Token: 0x04006FE1 RID: 28641
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly List<GUIWindow> windowsToRemove = new List<GUIWindow>();
 
-	// Token: 0x04006FC0 RID: 28608
+	// Token: 0x04006FE2 RID: 28642
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly List<GUIWindow> openWindows = new List<GUIWindow>();
 
-	// Token: 0x04006FC1 RID: 28609
+	// Token: 0x04006FE3 RID: 28643
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly Dictionary<string, GUIWindow> nameToWindowMap = new CaseInsensitiveStringDictionary<GUIWindow>();
 
-	// Token: 0x04006FC2 RID: 28610
+	// Token: 0x04006FE4 RID: 28644
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public GUIWindow topmostWindow;
 
-	// Token: 0x04006FC3 RID: 28611
+	// Token: 0x04006FE5 RID: 28645
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public GUIWindow modalWindow;
 
-	// Token: 0x04006FC4 RID: 28612
+	// Token: 0x04006FE6 RID: 28646
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool cursorWindowOpen;
 
-	// Token: 0x04006FC5 RID: 28613
+	// Token: 0x04006FE7 RID: 28647
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly List<NGuiAction> globalActions = new List<NGuiAction>();
 
-	// Token: 0x04006FC6 RID: 28614
+	// Token: 0x04006FE8 RID: 28648
 	public bool IsInputLocked;
 
-	// Token: 0x04006FC7 RID: 28615
+	// Token: 0x04006FE9 RID: 28649
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public NGUIWindowManager nguiWindowManager;
 
-	// Token: 0x04006FC8 RID: 28616
+	// Token: 0x04006FEA RID: 28650
 	public LocalPlayerUI playerUI;
 
-	// Token: 0x04006FC9 RID: 28617
+	// Token: 0x04006FEB RID: 28651
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly List<NGuiAction> lastActionClicked = new List<NGuiAction>();
 
-	// Token: 0x04006FCA RID: 28618
+	// Token: 0x04006FEC RID: 28652
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly List<NGuiAction> actionsToClear = new List<NGuiAction>();
 
-	// Token: 0x04006FCB RID: 28619
+	// Token: 0x04006FED RID: 28653
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly List<NGuiAction> actionsForGlobalHotkeys = new List<NGuiAction>();
 
-	// Token: 0x04006FCC RID: 28620
+	// Token: 0x04006FEE RID: 28654
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public GUIWindowManager.HudEnabledStates bHUDEnabled;
 
-	// Token: 0x04006FCD RID: 28621
+	// Token: 0x04006FEF RID: 28655
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public GUIWindowManager.HudEnabledStates bTempEnabled;
 
-	// Token: 0x0200124D RID: 4685
+	// Token: 0x02001252 RID: 4690
 	public enum HudEnabledStates
 	{
-		// Token: 0x04006FCF RID: 28623
+		// Token: 0x04006FF1 RID: 28657
 		Enabled,
-		// Token: 0x04006FD0 RID: 28624
+		// Token: 0x04006FF2 RID: 28658
 		PartialHide,
-		// Token: 0x04006FD1 RID: 28625
+		// Token: 0x04006FF3 RID: 28659
 		FullHide
 	}
 }

@@ -5,20 +5,20 @@ using System.Xml;
 // Token: 0x02000092 RID: 146
 public class AdminWhitelist : AdminSectionAbs
 {
-	// Token: 0x060002DF RID: 735 RVA: 0x00016340 File Offset: 0x00014540
+	// Token: 0x060002DE RID: 734 RVA: 0x00016188 File Offset: 0x00014388
 	public AdminWhitelist(AdminTools _parent)
 		: base(_parent, "whitelist")
 	{
 	}
 
-	// Token: 0x060002E0 RID: 736 RVA: 0x00016364 File Offset: 0x00014564
+	// Token: 0x060002DF RID: 735 RVA: 0x000161AC File Offset: 0x000143AC
 	public override void Clear()
 	{
 		this.whitelistedUsers.Clear();
 		this.whitelistedGroups.Clear();
 	}
 
-	// Token: 0x060002E1 RID: 737 RVA: 0x0001637C File Offset: 0x0001457C
+	// Token: 0x060002E0 RID: 736 RVA: 0x000161C4 File Offset: 0x000143C4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void ParseElement(XmlElement _childElement)
 	{
@@ -38,7 +38,7 @@ public class AdminWhitelist : AdminSectionAbs
 		}
 	}
 
-	// Token: 0x060002E2 RID: 738 RVA: 0x000163D4 File Offset: 0x000145D4
+	// Token: 0x060002E1 RID: 737 RVA: 0x0001621C File Offset: 0x0001441C
 	public override void Save(XmlElement _root)
 	{
 		XmlElement xmlElement = _root.AddXmlElement(this.SectionTypeName);
@@ -58,7 +58,7 @@ public class AdminWhitelist : AdminSectionAbs
 		}
 	}
 
-	// Token: 0x060002E3 RID: 739 RVA: 0x000164D4 File Offset: 0x000146D4
+	// Token: 0x060002E2 RID: 738 RVA: 0x0001631C File Offset: 0x0001451C
 	public void AddUser(string _name, PlatformUserIdentifierAbs _identifier)
 	{
 		AdminTools parent = this.Parent;
@@ -70,7 +70,7 @@ public class AdminWhitelist : AdminSectionAbs
 		}
 	}
 
-	// Token: 0x060002E4 RID: 740 RVA: 0x00016530 File Offset: 0x00014730
+	// Token: 0x060002E3 RID: 739 RVA: 0x00016378 File Offset: 0x00014578
 	public bool RemoveUser(PlatformUserIdentifierAbs _identifier)
 	{
 		AdminTools parent = this.Parent;
@@ -87,7 +87,7 @@ public class AdminWhitelist : AdminSectionAbs
 		return flag3;
 	}
 
-	// Token: 0x060002E5 RID: 741 RVA: 0x00016588 File Offset: 0x00014788
+	// Token: 0x060002E4 RID: 740 RVA: 0x000163D0 File Offset: 0x000145D0
 	public Dictionary<PlatformUserIdentifierAbs, AdminWhitelist.WhitelistUser> GetUsers()
 	{
 		AdminTools parent = this.Parent;
@@ -99,7 +99,7 @@ public class AdminWhitelist : AdminSectionAbs
 		return dictionary;
 	}
 
-	// Token: 0x060002E6 RID: 742 RVA: 0x000165CC File Offset: 0x000147CC
+	// Token: 0x060002E5 RID: 741 RVA: 0x00016414 File Offset: 0x00014614
 	public void AddGroup(string _name, string _steamId)
 	{
 		AdminTools parent = this.Parent;
@@ -111,7 +111,7 @@ public class AdminWhitelist : AdminSectionAbs
 		}
 	}
 
-	// Token: 0x060002E7 RID: 743 RVA: 0x00016628 File Offset: 0x00014828
+	// Token: 0x060002E6 RID: 742 RVA: 0x00016470 File Offset: 0x00014670
 	public bool RemoveGroup(string _steamId)
 	{
 		AdminTools parent = this.Parent;
@@ -128,7 +128,7 @@ public class AdminWhitelist : AdminSectionAbs
 		return flag3;
 	}
 
-	// Token: 0x060002E8 RID: 744 RVA: 0x00016680 File Offset: 0x00014880
+	// Token: 0x060002E7 RID: 743 RVA: 0x000164C8 File Offset: 0x000146C8
 	public Dictionary<string, AdminWhitelist.WhitelistGroup> GetGroups()
 	{
 		AdminTools parent = this.Parent;
@@ -140,7 +140,7 @@ public class AdminWhitelist : AdminSectionAbs
 		return dictionary;
 	}
 
-	// Token: 0x060002E9 RID: 745 RVA: 0x000166C4 File Offset: 0x000148C4
+	// Token: 0x060002E8 RID: 744 RVA: 0x0001650C File Offset: 0x0001470C
 	public bool IsWhitelisted(ClientInfo _clientInfo)
 	{
 		AdminTools parent = this.Parent;
@@ -166,7 +166,7 @@ public class AdminWhitelist : AdminSectionAbs
 		return flag2;
 	}
 
-	// Token: 0x060002EA RID: 746 RVA: 0x00016780 File Offset: 0x00014980
+	// Token: 0x060002E9 RID: 745 RVA: 0x000165C8 File Offset: 0x000147C8
 	public bool IsWhiteListEnabled()
 	{
 		AdminTools parent = this.Parent;
@@ -189,14 +189,14 @@ public class AdminWhitelist : AdminSectionAbs
 	// Token: 0x02000093 RID: 147
 	public readonly struct WhitelistUser
 	{
-		// Token: 0x060002EB RID: 747 RVA: 0x000167DC File Offset: 0x000149DC
+		// Token: 0x060002EA RID: 746 RVA: 0x00016624 File Offset: 0x00014824
 		public WhitelistUser(string _name, PlatformUserIdentifierAbs _userIdentifier)
 		{
 			this.Name = _name;
 			this.UserIdentifier = _userIdentifier;
 		}
 
-		// Token: 0x060002EC RID: 748 RVA: 0x000167EC File Offset: 0x000149EC
+		// Token: 0x060002EB RID: 747 RVA: 0x00016634 File Offset: 0x00014834
 		public void ToXml(XmlElement _parent)
 		{
 			XmlElement xmlElement = _parent.AddXmlElement("user");
@@ -207,7 +207,7 @@ public class AdminWhitelist : AdminSectionAbs
 			}
 		}
 
-		// Token: 0x060002ED RID: 749 RVA: 0x00016830 File Offset: 0x00014A30
+		// Token: 0x060002EC RID: 748 RVA: 0x00016678 File Offset: 0x00014878
 		public static bool TryParse(XmlElement _element, out AdminWhitelist.WhitelistUser _result)
 		{
 			_result = default(AdminWhitelist.WhitelistUser);
@@ -235,14 +235,14 @@ public class AdminWhitelist : AdminSectionAbs
 	// Token: 0x02000094 RID: 148
 	public readonly struct WhitelistGroup
 	{
-		// Token: 0x060002EE RID: 750 RVA: 0x00016874 File Offset: 0x00014A74
+		// Token: 0x060002ED RID: 749 RVA: 0x000166BC File Offset: 0x000148BC
 		public WhitelistGroup(string _name, string _steamIdGroup)
 		{
 			this.Name = _name;
 			this.SteamIdGroup = _steamIdGroup;
 		}
 
-		// Token: 0x060002EF RID: 751 RVA: 0x00016884 File Offset: 0x00014A84
+		// Token: 0x060002EE RID: 750 RVA: 0x000166CC File Offset: 0x000148CC
 		public void ToXml(XmlElement _parent)
 		{
 			XmlElement xmlElement = _parent.AddXmlElement("group");
@@ -253,7 +253,7 @@ public class AdminWhitelist : AdminSectionAbs
 			}
 		}
 
-		// Token: 0x060002F0 RID: 752 RVA: 0x000168CC File Offset: 0x00014ACC
+		// Token: 0x060002EF RID: 751 RVA: 0x00016714 File Offset: 0x00014914
 		public static bool TryParse(XmlElement _element, out AdminWhitelist.WhitelistGroup _result)
 		{
 			_result = default(AdminWhitelist.WhitelistGroup);

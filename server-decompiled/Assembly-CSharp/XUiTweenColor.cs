@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x0200116F RID: 4463
+// Token: 0x02001172 RID: 4466
 public class XUiTweenColor : XUiTweenAbs
 {
-	// Token: 0x17001069 RID: 4201
-	// (get) Token: 0x06008CAD RID: 36013 RVA: 0x003597FB File Offset: 0x003579FB
-	// (set) Token: 0x06008CAE RID: 36014 RVA: 0x00359803 File Offset: 0x00357A03
+	// Token: 0x1700106C RID: 4204
+	// (get) Token: 0x06008CD6 RID: 36054 RVA: 0x0035B2D3 File Offset: 0x003594D3
+	// (set) Token: 0x06008CD7 RID: 36055 RVA: 0x0035B2DB File Offset: 0x003594DB
 	[XuiXmlAttribute("start", false)]
 	public Color Start
 	{
@@ -24,9 +24,9 @@ public class XUiTweenColor : XUiTweenAbs
 		}
 	}
 
-	// Token: 0x1700106A RID: 4202
-	// (get) Token: 0x06008CAF RID: 36015 RVA: 0x0035982B File Offset: 0x00357A2B
-	// (set) Token: 0x06008CB0 RID: 36016 RVA: 0x00359833 File Offset: 0x00357A33
+	// Token: 0x1700106D RID: 4205
+	// (get) Token: 0x06008CD8 RID: 36056 RVA: 0x0035B303 File Offset: 0x00359503
+	// (set) Token: 0x06008CD9 RID: 36057 RVA: 0x0035B30B File Offset: 0x0035950B
 	[XuiXmlAttribute("end", false)]
 	public Color End
 	{
@@ -44,7 +44,7 @@ public class XUiTweenColor : XUiTweenAbs
 		}
 	}
 
-	// Token: 0x06008CB1 RID: 36017 RVA: 0x0035985C File Offset: 0x00357A5C
+	// Token: 0x06008CDA RID: 36058 RVA: 0x0035B334 File Offset: 0x00359534
 	[XuiXmlAttribute("play_to", false)]
 	public void AttributePlayToEnd(Color _value)
 	{
@@ -64,13 +64,13 @@ public class XUiTweenColor : XUiTweenAbs
 		this.tween.PlayForward();
 	}
 
-	// Token: 0x06008CB2 RID: 36018 RVA: 0x00359910 File Offset: 0x00357B10
+	// Token: 0x06008CDB RID: 36059 RVA: 0x0035B3E8 File Offset: 0x003595E8
 	public XUiTweenColor(XUiView _targetView)
 		: base(_targetView)
 	{
 	}
 
-	// Token: 0x06008CB3 RID: 36019 RVA: 0x0035992F File Offset: 0x00357B2F
+	// Token: 0x06008CDC RID: 36060 RVA: 0x0035B407 File Offset: 0x00359607
 	public override void CreateTween(GameObject _uiGameObject)
 	{
 		this.tween = _uiGameObject.AddMissingComponent<TweenColor>();
@@ -79,15 +79,15 @@ public class XUiTweenColor : XUiTweenAbs
 		base.setCommonTweenValues(this.tween);
 	}
 
-	// Token: 0x040067F9 RID: 26617
+	// Token: 0x0400680F RID: 26639
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TweenColor tween;
 
-	// Token: 0x040067FA RID: 26618
+	// Token: 0x04006810 RID: 26640
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color start = Color.black;
 
-	// Token: 0x040067FB RID: 26619
+	// Token: 0x04006811 RID: 26641
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color end = Color.white;
 }

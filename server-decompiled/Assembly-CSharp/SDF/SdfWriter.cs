@@ -4,10 +4,10 @@ using System.IO;
 
 namespace SDF
 {
-	// Token: 0x020016DE RID: 5854
+	// Token: 0x020016EE RID: 5870
 	public static class SdfWriter
 	{
-		// Token: 0x0600B791 RID: 46993 RVA: 0x0043F6F0 File Offset: 0x0043D8F0
+		// Token: 0x0600B7F7 RID: 47095 RVA: 0x00442778 File Offset: 0x00440978
 		public static void Write(Stream fs, Dictionary<string, SdfTag> sdfTags)
 		{
 			using (PooledBinaryWriter pooledBinaryWriter = MemoryPools.poolBinaryWriter.AllocSync(false))

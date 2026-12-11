@@ -1,22 +1,22 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x020007A1 RID: 1953
+// Token: 0x020007A2 RID: 1954
 public class NetEntityPackageQueue
 {
-	// Token: 0x06003A36 RID: 14902 RVA: 0x0017B2AB File Offset: 0x001794AB
+	// Token: 0x06003A55 RID: 14933 RVA: 0x0017BB57 File Offset: 0x00179D57
 	public NetEntityPackageQueue(World world)
 	{
 		this.world = world;
 	}
 
-	// Token: 0x06003A37 RID: 14903 RVA: 0x0017B2C7 File Offset: 0x001794C7
+	// Token: 0x06003A56 RID: 14934 RVA: 0x0017BB73 File Offset: 0x00179D73
 	public bool HasPackagesForEntity(int entityId)
 	{
 		return this.entityPackageQueues.ContainsKey(entityId);
 	}
 
-	// Token: 0x06003A38 RID: 14904 RVA: 0x0017B2D8 File Offset: 0x001794D8
+	// Token: 0x06003A57 RID: 14935 RVA: 0x0017BB84 File Offset: 0x00179D84
 	public void EnqueueNetPackageForEntity(int entityId, NetPackage netPackage)
 	{
 		Queue<NetPackage> queue;
@@ -28,7 +28,7 @@ public class NetEntityPackageQueue
 		queue.Enqueue(netPackage);
 	}
 
-	// Token: 0x06003A39 RID: 14905 RVA: 0x0017B314 File Offset: 0x00179514
+	// Token: 0x06003A58 RID: 14936 RVA: 0x0017BBC0 File Offset: 0x00179DC0
 	public void ProcessPackagesForEntity(int entityId)
 	{
 		Queue<NetPackage> queue;
@@ -44,7 +44,7 @@ public class NetEntityPackageQueue
 		}
 	}
 
-	// Token: 0x06003A3A RID: 14906 RVA: 0x0017B358 File Offset: 0x00179558
+	// Token: 0x06003A59 RID: 14937 RVA: 0x0017BC04 File Offset: 0x00179E04
 	public void Cleanup()
 	{
 		foreach (Queue<NetPackage> queue in this.entityPackageQueues.Values)
@@ -58,11 +58,11 @@ public class NetEntityPackageQueue
 		this.entityPackageQueues.Clear();
 	}
 
-	// Token: 0x04002F97 RID: 12183
+	// Token: 0x04002FA9 RID: 12201
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly World world;
 
-	// Token: 0x04002F98 RID: 12184
+	// Token: 0x04002FAA RID: 12202
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<int, Queue<NetPackage>> entityPackageQueues = new Dictionary<int, Queue<NetPackage>>(64);
 }

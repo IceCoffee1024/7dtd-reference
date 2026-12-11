@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x0200116C RID: 4460
+// Token: 0x0200116F RID: 4463
 public abstract class XUiTweenAbs : IXUiElement
 {
-	// Token: 0x17001061 RID: 4193
-	// (get) Token: 0x06008C91 RID: 35985 RVA: 0x00359325 File Offset: 0x00357525
-	// (set) Token: 0x06008C92 RID: 35986 RVA: 0x0035932D File Offset: 0x0035752D
+	// Token: 0x17001064 RID: 4196
+	// (get) Token: 0x06008CBA RID: 36026 RVA: 0x0035ADFD File Offset: 0x00358FFD
+	// (set) Token: 0x06008CBB RID: 36027 RVA: 0x0035AE05 File Offset: 0x00359005
 	[XuiXmlAttribute("repeat", false)]
 	public UITweener.Style RepeatStyle
 	{
@@ -28,9 +28,9 @@ public abstract class XUiTweenAbs : IXUiElement
 		}
 	}
 
-	// Token: 0x17001062 RID: 4194
-	// (get) Token: 0x06008C93 RID: 35987 RVA: 0x0035935A File Offset: 0x0035755A
-	// (set) Token: 0x06008C94 RID: 35988 RVA: 0x00359362 File Offset: 0x00357562
+	// Token: 0x17001065 RID: 4197
+	// (get) Token: 0x06008CBC RID: 36028 RVA: 0x0035AE32 File Offset: 0x00359032
+	// (set) Token: 0x06008CBD RID: 36029 RVA: 0x0035AE3A File Offset: 0x0035903A
 	[XuiXmlAttribute("duration", false)]
 	public float Duration
 	{
@@ -52,9 +52,9 @@ public abstract class XUiTweenAbs : IXUiElement
 		}
 	}
 
-	// Token: 0x17001063 RID: 4195
-	// (get) Token: 0x06008C95 RID: 35989 RVA: 0x00359394 File Offset: 0x00357594
-	// (set) Token: 0x06008C96 RID: 35990 RVA: 0x0035939C File Offset: 0x0035759C
+	// Token: 0x17001066 RID: 4198
+	// (get) Token: 0x06008CBE RID: 36030 RVA: 0x0035AE6C File Offset: 0x0035906C
+	// (set) Token: 0x06008CBF RID: 36031 RVA: 0x0035AE74 File Offset: 0x00359074
 	[XuiXmlAttribute("method", false)]
 	public UITweener.Method Method
 	{
@@ -76,9 +76,9 @@ public abstract class XUiTweenAbs : IXUiElement
 		}
 	}
 
-	// Token: 0x17001064 RID: 4196
-	// (get) Token: 0x06008C97 RID: 35991 RVA: 0x003593C9 File Offset: 0x003575C9
-	// (set) Token: 0x06008C98 RID: 35992 RVA: 0x003593D1 File Offset: 0x003575D1
+	// Token: 0x17001067 RID: 4199
+	// (get) Token: 0x06008CC0 RID: 36032 RVA: 0x0035AEA1 File Offset: 0x003590A1
+	// (set) Token: 0x06008CC1 RID: 36033 RVA: 0x0035AEA9 File Offset: 0x003590A9
 	[XuiXmlAttribute("enabled", false)]
 	public bool Enabled
 	{
@@ -100,7 +100,7 @@ public abstract class XUiTweenAbs : IXUiElement
 		}
 	}
 
-	// Token: 0x06008C99 RID: 35993 RVA: 0x003593FE File Offset: 0x003575FE
+	// Token: 0x06008CC2 RID: 36034 RVA: 0x0035AED6 File Offset: 0x003590D6
 	[XuiXmlAttribute("curve", false)]
 	public void AttributeCurve(string _curveString)
 	{
@@ -111,7 +111,7 @@ public abstract class XUiTweenAbs : IXUiElement
 		}
 	}
 
-	// Token: 0x06008C9A RID: 35994 RVA: 0x0035942B File Offset: 0x0035762B
+	// Token: 0x06008CC3 RID: 36035 RVA: 0x0035AF03 File Offset: 0x00359103
 	[XuiXmlAttribute("play_forward", false)]
 	public void AttributePlayForward(bool _play)
 	{
@@ -126,7 +126,7 @@ public abstract class XUiTweenAbs : IXUiElement
 		}
 	}
 
-	// Token: 0x06008C9B RID: 35995 RVA: 0x00359451 File Offset: 0x00357651
+	// Token: 0x06008CC4 RID: 36036 RVA: 0x0035AF29 File Offset: 0x00359129
 	[XuiXmlAttribute("play_reverse", false)]
 	public void AttributePlayReverse(bool _play)
 	{
@@ -141,7 +141,7 @@ public abstract class XUiTweenAbs : IXUiElement
 		}
 	}
 
-	// Token: 0x06008C9C RID: 35996 RVA: 0x00359477 File Offset: 0x00357677
+	// Token: 0x06008CC5 RID: 36037 RVA: 0x0035AF4F File Offset: 0x0035914F
 	[XuiXmlAttribute("set_to_start", false)]
 	public void AttributeSetToStart(bool _set)
 	{
@@ -157,7 +157,7 @@ public abstract class XUiTweenAbs : IXUiElement
 		}
 	}
 
-	// Token: 0x06008C9D RID: 35997 RVA: 0x003594B3 File Offset: 0x003576B3
+	// Token: 0x06008CC6 RID: 36038 RVA: 0x0035AF8B File Offset: 0x0035918B
 	[XuiXmlAttribute("set_to_end", false)]
 	public void AttributeSetToEnd(bool _set)
 	{
@@ -173,14 +173,14 @@ public abstract class XUiTweenAbs : IXUiElement
 		}
 	}
 
-	// Token: 0x06008C9E RID: 35998 RVA: 0x003594EF File Offset: 0x003576EF
+	// Token: 0x06008CC7 RID: 36039 RVA: 0x0035AFC7 File Offset: 0x003591C7
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiTweenAbs(XUiView _targetView)
 	{
 		this.targetView = _targetView;
 	}
 
-	// Token: 0x06008C9F RID: 35999 RVA: 0x0035951C File Offset: 0x0035771C
+	// Token: 0x06008CC8 RID: 36040 RVA: 0x0035AFF4 File Offset: 0x003591F4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void setCommonTweenValues(UITweener _tween)
 	{
@@ -192,11 +192,11 @@ public abstract class XUiTweenAbs : IXUiElement
 		_tween.enabled = this.enabled;
 	}
 
-	// Token: 0x06008CA0 RID: 36000
+	// Token: 0x06008CC9 RID: 36041
 	public abstract void CreateTween(GameObject _uiGameObject);
 
-	// Token: 0x17001065 RID: 4197
-	// (get) Token: 0x06008CA1 RID: 36001 RVA: 0x0035956C File Offset: 0x0035776C
+	// Token: 0x17001068 RID: 4200
+	// (get) Token: 0x06008CCA RID: 36042 RVA: 0x0035B044 File Offset: 0x00359244
 	public XUiController Controller
 	{
 		get
@@ -205,13 +205,13 @@ public abstract class XUiTweenAbs : IXUiElement
 		}
 	}
 
-	// Token: 0x06008CA2 RID: 36002 RVA: 0x00359579 File Offset: 0x00357779
+	// Token: 0x06008CCB RID: 36043 RVA: 0x0035B051 File Offset: 0x00359251
 	public string GetXuiHierarchy()
 	{
 		return XUiUtils.GetXuiHierarchy(this.targetView.Controller);
 	}
 
-	// Token: 0x06008CA3 RID: 36003 RVA: 0x0035958C File Offset: 0x0035778C
+	// Token: 0x06008CCC RID: 36044 RVA: 0x0035B064 File Offset: 0x00359264
 	public void ParseInitialAttributeValue(string _attribute, string _value)
 	{
 		if (_value.Contains("{"))
@@ -226,8 +226,8 @@ public abstract class XUiTweenAbs : IXUiElement
 		Log.Error("[XUi] Unknown Tween attribute '" + _attribute + "', hierarchy: " + this.GetXuiHierarchy());
 	}
 
-	// Token: 0x17001066 RID: 4198
-	// (get) Token: 0x06008CA4 RID: 36004 RVA: 0x003595DC File Offset: 0x003577DC
+	// Token: 0x17001069 RID: 4201
+	// (get) Token: 0x06008CCD RID: 36045 RVA: 0x0035B0B4 File Offset: 0x003592B4
 	public static AnimationCurve SecondHalfLinear
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -242,7 +242,7 @@ public abstract class XUiTweenAbs : IXUiElement
 		}
 	}
 
-	// Token: 0x06008CA5 RID: 36005 RVA: 0x00359654 File Offset: 0x00357854
+	// Token: 0x06008CCE RID: 36046 RVA: 0x0035B12C File Offset: 0x0035932C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static AnimationCurve parseCurve(string _curveString)
 	{
@@ -269,52 +269,52 @@ public abstract class XUiTweenAbs : IXUiElement
 		return animationCurve;
 	}
 
-	// Token: 0x040067E6 RID: 26598
+	// Token: 0x040067FC RID: 26620
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiView targetView;
 
-	// Token: 0x040067E7 RID: 26599
+	// Token: 0x040067FD RID: 26621
 	[PublicizedFrom(EAccessModifier.Private)]
 	public UITweener tweenGeneric;
 
-	// Token: 0x040067E8 RID: 26600
+	// Token: 0x040067FE RID: 26622
 	[PublicizedFrom(EAccessModifier.Private)]
 	public UITweener.Style repeatStyle;
 
-	// Token: 0x040067E9 RID: 26601
+	// Token: 0x040067FF RID: 26623
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float duration = 1f;
 
-	// Token: 0x040067EA RID: 26602
+	// Token: 0x04006800 RID: 26624
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public UITweener.Method method;
 
-	// Token: 0x040067EB RID: 26603
+	// Token: 0x04006801 RID: 26625
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool enabled;
 
-	// Token: 0x040067EC RID: 26604
+	// Token: 0x04006802 RID: 26626
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public AnimationCurve curve = XUiTweenAbs.parseCurve("Linear");
 
-	// Token: 0x0200116D RID: 4461
+	// Token: 0x02001170 RID: 4464
 	public enum ETweenType
 	{
-		// Token: 0x040067EE RID: 26606
+		// Token: 0x04006804 RID: 26628
 		Alpha,
-		// Token: 0x040067EF RID: 26607
+		// Token: 0x04006805 RID: 26629
 		Color,
-		// Token: 0x040067F0 RID: 26608
+		// Token: 0x04006806 RID: 26630
 		Fill,
-		// Token: 0x040067F1 RID: 26609
+		// Token: 0x04006807 RID: 26631
 		Height,
-		// Token: 0x040067F2 RID: 26610
+		// Token: 0x04006808 RID: 26632
 		Position,
-		// Token: 0x040067F3 RID: 26611
+		// Token: 0x04006809 RID: 26633
 		Rotation,
-		// Token: 0x040067F4 RID: 26612
+		// Token: 0x0400680A RID: 26634
 		Scale,
-		// Token: 0x040067F5 RID: 26613
+		// Token: 0x0400680B RID: 26635
 		Width
 	}
 }

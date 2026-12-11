@@ -1,14 +1,14 @@
 ﻿using System;
 
-// Token: 0x02000CC7 RID: 3271
+// Token: 0x02000CC8 RID: 3272
 public struct VideoSubtitle
 {
-	// Token: 0x04004DF7 RID: 19959
+	// Token: 0x04004E0A RID: 19978
 	public double timestamp;
 
-	// Token: 0x04004DF8 RID: 19960
+	// Token: 0x04004E0B RID: 19979
 	public float duration;
 
-	// Token: 0x04004DF9 RID: 19961
+	// Token: 0x04004E0C RID: 19980
 	public string subtitleId;
 }

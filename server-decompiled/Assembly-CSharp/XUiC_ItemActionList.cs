@@ -4,11 +4,11 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F6B RID: 3947
+// Token: 0x02000F6D RID: 3949
 [Preserve]
 public class XUiC_ItemActionList : XUiController
 {
-	// Token: 0x06007B4E RID: 31566 RVA: 0x002EB074 File Offset: 0x002E9274
+	// Token: 0x06007B73 RID: 31603 RVA: 0x002EC768 File Offset: 0x002EA968
 	public override void Init()
 	{
 		base.Init();
@@ -22,7 +22,7 @@ public class XUiC_ItemActionList : XUiController
 		this.craftCountControl = this.windowGroup.Controller.GetChildByType<XUiC_RecipeCraftCount>();
 	}
 
-	// Token: 0x06007B4F RID: 31567 RVA: 0x002EB0E4 File Offset: 0x002E92E4
+	// Token: 0x06007B74 RID: 31604 RVA: 0x002EC7D8 File Offset: 0x002EA9D8
 	public override void Update(float _dt)
 	{
 		ItemAction holdingPrimary = this.xui.playerUI.entityPlayer.inventory.GetHoldingPrimary();
@@ -70,7 +70,7 @@ public class XUiC_ItemActionList : XUiController
 		base.Update(_dt);
 	}
 
-	// Token: 0x06007B50 RID: 31568 RVA: 0x002EB328 File Offset: 0x002E9528
+	// Token: 0x06007B75 RID: 31605 RVA: 0x002ECA1C File Offset: 0x002EAC1C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SortActionList()
 	{
@@ -120,20 +120,20 @@ public class XUiC_ItemActionList : XUiController
 		}
 	}
 
-	// Token: 0x06007B51 RID: 31569 RVA: 0x002EB47E File Offset: 0x002E967E
+	// Token: 0x06007B76 RID: 31606 RVA: 0x002ECB72 File Offset: 0x002EAD72
 	public void AddActionListEntry(BaseItemActionEntry actionEntry)
 	{
 		this.itemActionEntries.Add(actionEntry);
 		actionEntry.ParentActionList = this;
 	}
 
-	// Token: 0x06007B52 RID: 31570 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x06007B77 RID: 31607 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	public void RefreshActionList()
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007B53 RID: 31571 RVA: 0x002EB494 File Offset: 0x002E9694
+	// Token: 0x06007B78 RID: 31608 RVA: 0x002ECB88 File Offset: 0x002EAD88
 	public void SetCraftingActionList(XUiC_ItemActionList.ItemActionListTypes _actionListType, XUiController itemController)
 	{
 		for (int i = 0; i < this.itemActionEntries.Count; i++)
@@ -385,7 +385,7 @@ public class XUiC_ItemActionList : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007B54 RID: 31572 RVA: 0x002EBCC4 File Offset: 0x002E9EC4
+	// Token: 0x06007B79 RID: 31609 RVA: 0x002ED3B8 File Offset: 0x002EB5B8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void AddActionActions(ItemValue itemValue, ItemClass itemClass, IItemStackController stackController, ref bool equipFound)
 	{
@@ -393,7 +393,7 @@ public class XUiC_ItemActionList : XUiController
 		{
 			ItemAction itemAction = itemClass.Actions[i];
 			ItemActionEat itemActionEat = itemAction as ItemActionEat;
-			if (itemActionEat != null && (!itemActionEat.UsePrompt || stackController.StackLocation == XUiC_ItemStack.StackLocationTypes.Backpack || stackController.StackLocation == XUiC_ItemStack.StackLocationTypes.ToolBelt))
+			if (itemActionEat != null && (!itemActionEat.UsePrompt || stackController.StackLocation == XUiC_ItemStack.StackLocationTypes.Backpack || stackController.StackLocation == XUiC_ItemStack.StackLocationTypes.ToolBelt) && (stackController.StackLocation != XUiC_ItemStack.StackLocationTypes.Workstation || itemActionEat.UseAnimation))
 			{
 				this.AddActionListEntry(new ItemActionEntryUse(stackController.Controller, ItemActionEntryUse.ConsumeType.Heal));
 			}
@@ -433,7 +433,7 @@ public class XUiC_ItemActionList : XUiController
 		}
 	}
 
-	// Token: 0x06007B55 RID: 31573 RVA: 0x002EBEA8 File Offset: 0x002EA0A8
+	// Token: 0x06007B7A RID: 31610 RVA: 0x002ED5B0 File Offset: 0x002EB7B0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleUnlockedBy(XUiController itemController, XUiC_RecipeEntry entry)
 	{
@@ -496,7 +496,7 @@ public class XUiC_ItemActionList : XUiController
 		}
 	}
 
-	// Token: 0x06007B56 RID: 31574 RVA: 0x002EBFEA File Offset: 0x002EA1EA
+	// Token: 0x06007B7B RID: 31611 RVA: 0x002ED6F2 File Offset: 0x002EB8F2
 	public void SetServiceActionList(InGameService service, XUiController itemController)
 	{
 		this.itemActionEntries.Clear();
@@ -507,60 +507,60 @@ public class XUiC_ItemActionList : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x04005B7F RID: 23423
+	// Token: 0x04005B94 RID: 23444
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<XUiC_ItemActionEntry> entryList = new List<XUiC_ItemActionEntry>();
 
-	// Token: 0x04005B80 RID: 23424
+	// Token: 0x04005B95 RID: 23445
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<BaseItemActionEntry> itemActionEntries = new List<BaseItemActionEntry>();
 
-	// Token: 0x04005B81 RID: 23425
+	// Token: 0x04005B96 RID: 23446
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ItemActionList.ItemActionListTypes itemActionListType = XUiC_ItemActionList.ItemActionListTypes.Crafting;
 
-	// Token: 0x04005B82 RID: 23426
+	// Token: 0x04005B97 RID: 23447
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_RecipeEntry recipeEntry;
 
-	// Token: 0x04005B83 RID: 23427
+	// Token: 0x04005B98 RID: 23448
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int length;
 
-	// Token: 0x04005B84 RID: 23428
+	// Token: 0x04005B99 RID: 23449
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_RecipeCraftCount craftCountControl;
 
-	// Token: 0x04005B85 RID: 23429
+	// Token: 0x04005B9A RID: 23450
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool actionWasRunning;
 
-	// Token: 0x02000F6C RID: 3948
+	// Token: 0x02000F6E RID: 3950
 	public enum ItemActionListTypes
 	{
-		// Token: 0x04005B87 RID: 23431
+		// Token: 0x04005B9C RID: 23452
 		None,
-		// Token: 0x04005B88 RID: 23432
+		// Token: 0x04005B9D RID: 23453
 		Buff,
-		// Token: 0x04005B89 RID: 23433
+		// Token: 0x04005B9E RID: 23454
 		Crafting,
-		// Token: 0x04005B8A RID: 23434
+		// Token: 0x04005B9F RID: 23455
 		Forge,
-		// Token: 0x04005B8B RID: 23435
+		// Token: 0x04005BA0 RID: 23456
 		Item,
-		// Token: 0x04005B8C RID: 23436
+		// Token: 0x04005BA1 RID: 23457
 		Loot,
-		// Token: 0x04005B8D RID: 23437
+		// Token: 0x04005BA2 RID: 23458
 		Equipment,
-		// Token: 0x04005B8E RID: 23438
+		// Token: 0x04005BA3 RID: 23459
 		Creative,
-		// Token: 0x04005B8F RID: 23439
+		// Token: 0x04005BA4 RID: 23460
 		Skill,
-		// Token: 0x04005B90 RID: 23440
+		// Token: 0x04005BA5 RID: 23461
 		Part,
-		// Token: 0x04005B91 RID: 23441
+		// Token: 0x04005BA6 RID: 23462
 		Trader,
-		// Token: 0x04005B92 RID: 23442
+		// Token: 0x04005BA7 RID: 23463
 		QuestReward
 	}
 }

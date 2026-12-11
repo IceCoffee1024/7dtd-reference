@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using UnityEngine.Profiling;
 using UnityEngine.Scripting;
 
-// Token: 0x020007E7 RID: 2023
+// Token: 0x020007E8 RID: 2024
 [Preserve]
 public class NetPackageEntityAnimationData : NetPackageEntityTargeted, IMemoryPoolableObject
 {
-	// Token: 0x06003BB2 RID: 15282 RVA: 0x00180613 File Offset: 0x0017E813
+	// Token: 0x06003BD1 RID: 15313 RVA: 0x00180EBF File Offset: 0x0017F0BF
 	public NetPackageEntityAnimationData Setup(int _entityId, List<AnimParamData> _animationParameterData)
 	{
 		base.Setup(_entityId);
@@ -15,7 +15,7 @@ public class NetPackageEntityAnimationData : NetPackageEntityTargeted, IMemoryPo
 		return this;
 	}
 
-	// Token: 0x06003BB3 RID: 15283 RVA: 0x00180629 File Offset: 0x0017E829
+	// Token: 0x06003BD2 RID: 15314 RVA: 0x00180ED5 File Offset: 0x0017F0D5
 	public NetPackageEntityAnimationData Setup(int _entityId, Dictionary<int, AnimParamData> _animationParameterData)
 	{
 		base.Setup(_entityId);
@@ -23,7 +23,7 @@ public class NetPackageEntityAnimationData : NetPackageEntityTargeted, IMemoryPo
 		return this;
 	}
 
-	// Token: 0x06003BB4 RID: 15284 RVA: 0x00180640 File Offset: 0x0017E840
+	// Token: 0x06003BD3 RID: 15315 RVA: 0x00180EEC File Offset: 0x0017F0EC
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -34,7 +34,7 @@ public class NetPackageEntityAnimationData : NetPackageEntityTargeted, IMemoryPo
 		}
 	}
 
-	// Token: 0x06003BB5 RID: 15285 RVA: 0x00180690 File Offset: 0x0017E890
+	// Token: 0x06003BD4 RID: 15316 RVA: 0x00180F3C File Offset: 0x0017F13C
 	public override void read(PooledBinaryReader _reader)
 	{
 		base.read(_reader);
@@ -45,7 +45,7 @@ public class NetPackageEntityAnimationData : NetPackageEntityTargeted, IMemoryPo
 		}
 	}
 
-	// Token: 0x06003BB6 RID: 15286 RVA: 0x001806C8 File Offset: 0x0017E8C8
+	// Token: 0x06003BD5 RID: 15317 RVA: 0x00180F74 File Offset: 0x0017F174
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -75,24 +75,24 @@ public class NetPackageEntityAnimationData : NetPackageEntityTargeted, IMemoryPo
 		avatarController.SetAnimParameters(list);
 	}
 
-	// Token: 0x06003BB7 RID: 15287 RVA: 0x00180784 File Offset: 0x0017E984
+	// Token: 0x06003BD6 RID: 15318 RVA: 0x00181030 File Offset: 0x0017F230
 	public void Reset()
 	{
 		this.entityId = 0;
 		this.animationParameterData.Clear();
 	}
 
-	// Token: 0x06003BB8 RID: 15288 RVA: 0x00180798 File Offset: 0x0017E998
+	// Token: 0x06003BD7 RID: 15319 RVA: 0x00181044 File Offset: 0x0017F244
 	public void Cleanup()
 	{
 		this.Reset();
 	}
 
-	// Token: 0x0400309A RID: 12442
+	// Token: 0x040030AC RID: 12460
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<AnimParamData> animationParameterData = new List<AnimParamData>();
 
-	// Token: 0x0400309B RID: 12443
+	// Token: 0x040030AD RID: 12461
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CustomSampler getSampler = CustomSampler.Create("NetPackageEntityAnimationData.read", false);
 }

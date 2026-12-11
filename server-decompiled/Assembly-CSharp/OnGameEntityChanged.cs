@@ -1,5 +1,5 @@
 ﻿using System;
 
-// Token: 0x02000533 RID: 1331
-// (Invoke) Token: 0x06002B76 RID: 11126
+// Token: 0x02000532 RID: 1330
+// (Invoke) Token: 0x06002B87 RID: 11143
 public delegate void OnGameEntityChanged(int entityID);

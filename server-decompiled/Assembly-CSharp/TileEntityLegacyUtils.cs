@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x02000C87 RID: 3207
+// Token: 0x02000C88 RID: 3208
 public static class TileEntityLegacyUtils
 {
-	// Token: 0x0600613F RID: 24895 RVA: 0x0026A300 File Offset: 0x00268500
+	// Token: 0x06006160 RID: 24928 RVA: 0x0026B680 File Offset: 0x00269880
 	public static bool TryReadLegacyType(PooledBinaryReader _br, StreamModeRead _eStreamMode, TileEntityType _type, Chunk _chunk, Func<int, int, int, BlockValue> _getBlock, out TileEntity _tileEntity)
 	{
 		if (_eStreamMode != StreamModeRead.Persistency)
@@ -56,7 +56,7 @@ public static class TileEntityLegacyUtils
 		return false;
 	}
 
-	// Token: 0x06006140 RID: 24896 RVA: 0x0026A3C0 File Offset: 0x002685C0
+	// Token: 0x06006161 RID: 24929 RVA: 0x0026B740 File Offset: 0x00269940
 	public static void MigrateLegacyMetadata(TileEntityComposite _teComposite, BlockValue _blockValue)
 	{
 		byte meta = _blockValue.meta;
@@ -75,7 +75,7 @@ public static class TileEntityLegacyUtils
 		}
 	}
 
-	// Token: 0x06006141 RID: 24897 RVA: 0x0026A410 File Offset: 0x00268610
+	// Token: 0x06006162 RID: 24930 RVA: 0x0026B790 File Offset: 0x00269990
 	public static Bag ReadLegacyLootIntoBag(PooledBinaryReader _br)
 	{
 		TileEntityLegacyUtils.LegacyLootContainerData legacyLootContainerData = TileEntityLegacyUtils.ReadLegacyLootContainerData(_br);
@@ -92,7 +92,7 @@ public static class TileEntityLegacyUtils
 		return bag;
 	}
 
-	// Token: 0x06006142 RID: 24898 RVA: 0x0026A4A4 File Offset: 0x002686A4
+	// Token: 0x06006163 RID: 24931 RVA: 0x0026B824 File Offset: 0x00269A24
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static TileEntityLegacyUtils.LegacyLootContainerData ReadLegacyLootContainerData(PooledBinaryReader _br)
 	{
@@ -168,7 +168,7 @@ public static class TileEntityLegacyUtils
 		throw new Exception("Outdated loot data");
 	}
 
-	// Token: 0x06006143 RID: 24899 RVA: 0x0026A6A0 File Offset: 0x002688A0
+	// Token: 0x06006164 RID: 24932 RVA: 0x0026BA20 File Offset: 0x00269C20
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static TileEntityComposite ReadLegacyLootIntoComposite(PooledBinaryReader _br, Chunk _chunk, Func<int, int, int, BlockValue> _getBlock, out BlockValue _blockValue)
 	{
@@ -195,7 +195,7 @@ public static class TileEntityLegacyUtils
 		return tileEntityComposite;
 	}
 
-	// Token: 0x06006144 RID: 24900 RVA: 0x0026A798 File Offset: 0x00268998
+	// Token: 0x06006165 RID: 24933 RVA: 0x0026BB18 File Offset: 0x00269D18
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static TileEntityComposite ReadLegacySecureLootIntoComposite(PooledBinaryReader _br, Chunk _chunk, Func<int, int, int, BlockValue> _getBlock)
 	{
@@ -237,7 +237,7 @@ public static class TileEntityLegacyUtils
 		return tileEntityComposite;
 	}
 
-	// Token: 0x06006145 RID: 24901 RVA: 0x0026A884 File Offset: 0x00268A84
+	// Token: 0x06006166 RID: 24934 RVA: 0x0026BC04 File Offset: 0x00269E04
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static TileEntityComposite ReadLegacySecureLootSignedIntoComposite(PooledBinaryReader _br, Chunk _chunk, Func<int, int, int, BlockValue> _getBlock)
 	{
@@ -273,7 +273,7 @@ public static class TileEntityLegacyUtils
 		return tileEntityComposite;
 	}
 
-	// Token: 0x06006146 RID: 24902 RVA: 0x0026A92C File Offset: 0x00268B2C
+	// Token: 0x06006167 RID: 24935 RVA: 0x0026BCAC File Offset: 0x00269EAC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static TileEntityComposite ReadLegacyLandClaimIntoComposite(PooledBinaryReader _br, Chunk _chunk, Func<int, int, int, BlockValue> _getBlock)
 	{
@@ -310,7 +310,7 @@ public static class TileEntityLegacyUtils
 		return tileEntityComposite;
 	}
 
-	// Token: 0x06006147 RID: 24903 RVA: 0x0026AA00 File Offset: 0x00268C00
+	// Token: 0x06006168 RID: 24936 RVA: 0x0026BD80 File Offset: 0x00269F80
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static TileEntityComposite ReadLegacySignIntoComposite(PooledBinaryReader _br, Chunk _chunk, Func<int, int, int, BlockValue> _getBlock)
 	{
@@ -380,7 +380,7 @@ public static class TileEntityLegacyUtils
 		return tileEntityComposite;
 	}
 
-	// Token: 0x06006148 RID: 24904 RVA: 0x0026ABA4 File Offset: 0x00268DA4
+	// Token: 0x06006169 RID: 24937 RVA: 0x0026BF24 File Offset: 0x0026A124
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static TileEntityComposite ReadLegacySecureDoorIntoComposite(PooledBinaryReader _br, Chunk _chunk, Func<int, int, int, BlockValue> _getBlock)
 	{
@@ -431,7 +431,7 @@ public static class TileEntityLegacyUtils
 		return tileEntityComposite;
 	}
 
-	// Token: 0x06006149 RID: 24905 RVA: 0x0026ACA8 File Offset: 0x00268EA8
+	// Token: 0x0600616A RID: 24938 RVA: 0x0026C028 File Offset: 0x0026A228
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ReadLegacyGoreAndDiscard(PooledBinaryReader _br)
 	{
@@ -485,7 +485,7 @@ public static class TileEntityLegacyUtils
 		throw new Exception("Outdated loot data");
 	}
 
-	// Token: 0x0600614A RID: 24906 RVA: 0x0026ADB9 File Offset: 0x00268FB9
+	// Token: 0x0600616B RID: 24939 RVA: 0x0026C139 File Offset: 0x0026A339
 	public static TraderData ReadLegacyTileEntityTraderData(PooledBinaryReader _br)
 	{
 		byte b = (byte)_br.ReadInt32();
@@ -502,10 +502,10 @@ public static class TileEntityLegacyUtils
 		return traderData;
 	}
 
-	// Token: 0x02000C88 RID: 3208
+	// Token: 0x02000C89 RID: 3209
 	public struct LegacyState
 	{
-		// Token: 0x0600614B RID: 24907 RVA: 0x0026ADF4 File Offset: 0x00268FF4
+		// Token: 0x0600616C RID: 24940 RVA: 0x0026C174 File Offset: 0x0026A374
 		public LegacyState(Vector3i _chunkPos, int _entityId, ulong _heapMapUpdateTime, ulong _heapMapLastTime)
 		{
 			this.chunkPos = _chunkPos;
@@ -514,54 +514,54 @@ public static class TileEntityLegacyUtils
 			this.heapMapLastTime = _heapMapLastTime;
 		}
 
-		// Token: 0x04004C5F RID: 19551
+		// Token: 0x04004C72 RID: 19570
 		public Vector3i chunkPos;
 
-		// Token: 0x04004C60 RID: 19552
+		// Token: 0x04004C73 RID: 19571
 		public int entityId;
 
-		// Token: 0x04004C61 RID: 19553
+		// Token: 0x04004C74 RID: 19572
 		public ulong heapMapUpdateTime;
 
-		// Token: 0x04004C62 RID: 19554
+		// Token: 0x04004C75 RID: 19573
 		public ulong heapMapLastTime;
 	}
 
-	// Token: 0x02000C89 RID: 3209
+	// Token: 0x02000C8A RID: 3210
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct LegacyLootContainerData
 	{
-		// Token: 0x04004C63 RID: 19555
+		// Token: 0x04004C76 RID: 19574
 		public TileEntityLegacyUtils.LegacyState state;
 
-		// Token: 0x04004C64 RID: 19556
+		// Token: 0x04004C77 RID: 19575
 		public string lootListName;
 
-		// Token: 0x04004C65 RID: 19557
+		// Token: 0x04004C78 RID: 19576
 		public Vector2i containerSize;
 
-		// Token: 0x04004C66 RID: 19558
+		// Token: 0x04004C79 RID: 19577
 		public bool bTouched;
 
-		// Token: 0x04004C67 RID: 19559
+		// Token: 0x04004C7A RID: 19578
 		public ulong worldTimeTouched;
 
-		// Token: 0x04004C68 RID: 19560
+		// Token: 0x04004C7B RID: 19579
 		public bool bPlayerBackpack;
 
-		// Token: 0x04004C69 RID: 19561
+		// Token: 0x04004C7C RID: 19580
 		public ItemStack[] items;
 
-		// Token: 0x04004C6A RID: 19562
+		// Token: 0x04004C7D RID: 19581
 		public bool bPlayerStorage;
 
-		// Token: 0x04004C6B RID: 19563
+		// Token: 0x04004C7E RID: 19582
 		public bool hasPreferences;
 
-		// Token: 0x04004C6C RID: 19564
+		// Token: 0x04004C7F RID: 19583
 		public PreferenceTracker preferences;
 
-		// Token: 0x04004C6D RID: 19565
+		// Token: 0x04004C80 RID: 19584
 		public PackedBoolArray slotLocks;
 	}
 }

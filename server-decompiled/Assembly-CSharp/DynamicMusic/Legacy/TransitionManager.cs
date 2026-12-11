@@ -5,11 +5,11 @@ using UnityEngine.Audio;
 
 namespace DynamicMusic.Legacy
 {
-	// Token: 0x02001AF7 RID: 6903
+	// Token: 0x02001B09 RID: 6921
 	public class TransitionManager : IGamePrefsChangedListener
 	{
-		// Token: 0x17001A45 RID: 6725
-		// (get) Token: 0x0600D009 RID: 53257 RVA: 0x004B43C1 File Offset: 0x004B25C1
+		// Token: 0x17001A5B RID: 6747
+		// (get) Token: 0x0600D079 RID: 53369 RVA: 0x004B76F9 File Offset: 0x004B58F9
 		public float MasterParam
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -23,7 +23,7 @@ namespace DynamicMusic.Legacy
 			}
 		}
 
-		// Token: 0x0600D00A RID: 53258 RVA: 0x004B43E8 File Offset: 0x004B25E8
+		// Token: 0x0600D07A RID: 53370 RVA: 0x004B7720 File Offset: 0x004B5920
 		public static void Init(DynamicMusicManager _dynamicMusicManager)
 		{
 			_dynamicMusicManager.TransitionManager = new TransitionManager();
@@ -34,7 +34,7 @@ namespace DynamicMusic.Legacy
 			GamePrefs.AddChangeListener(_dynamicMusicManager.TransitionManager);
 		}
 
-		// Token: 0x0600D00B RID: 53259 RVA: 0x004B4464 File Offset: 0x004B2664
+		// Token: 0x0600D07B RID: 53371 RVA: 0x004B779C File Offset: 0x004B599C
 		public void Tick()
 		{
 			if (TransitionManager.Master == null)
@@ -58,7 +58,7 @@ namespace DynamicMusic.Legacy
 			TransitionManager.Master.SetFloat("dmsVol", TransitionManager.currentEventDMSLogVolume = TransitionManager.DmsEventRangeVolumeCurve.GetMixerValue(this.dynamicMusicManager.DistanceFromDeadWindow));
 		}
 
-		// Token: 0x0600D00C RID: 53260 RVA: 0x004B4564 File Offset: 0x004B2764
+		// Token: 0x0600D07C RID: 53372 RVA: 0x004B789C File Offset: 0x004B5A9C
 		public static void SetDynamicMusicVolume(float _value)
 		{
 			if (TransitionManager.Master != null)
@@ -69,7 +69,7 @@ namespace DynamicMusic.Legacy
 			}
 		}
 
-		// Token: 0x0600D00D RID: 53261 RVA: 0x004B45D3 File Offset: 0x004B27D3
+		// Token: 0x0600D07D RID: 53373 RVA: 0x004B790B File Offset: 0x004B5B0B
 		public static void ApplyPauseFilter()
 		{
 			if (TransitionManager.Master != null)
@@ -78,7 +78,7 @@ namespace DynamicMusic.Legacy
 			}
 		}
 
-		// Token: 0x0600D00E RID: 53262 RVA: 0x004B45F7 File Offset: 0x004B27F7
+		// Token: 0x0600D07E RID: 53374 RVA: 0x004B792F File Offset: 0x004B5B2F
 		public static void RemovePauseFilter()
 		{
 			if (TransitionManager.Master != null)
@@ -87,7 +87,7 @@ namespace DynamicMusic.Legacy
 			}
 		}
 
-		// Token: 0x0600D00F RID: 53263 RVA: 0x004B461B File Offset: 0x004B281B
+		// Token: 0x0600D07F RID: 53375 RVA: 0x004B7953 File Offset: 0x004B5B53
 		public void OnGamePrefChanged(EnumGamePrefs _enum)
 		{
 			if (_enum == EnumGamePrefs.OptionsMusicVolumeLevel)
@@ -96,31 +96,31 @@ namespace DynamicMusic.Legacy
 			}
 		}
 
-		// Token: 0x04009D76 RID: 40310
+		// Token: 0x04009DE1 RID: 40417
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DynamicMusicManager dynamicMusicManager;
 
-		// Token: 0x04009D77 RID: 40311
+		// Token: 0x04009DE2 RID: 40418
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static AudioMixer Master;
 
-		// Token: 0x04009D78 RID: 40312
+		// Token: 0x04009DE3 RID: 40419
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static LogarithmicCurve DmsAbsoluteVolumeCurve;
 
-		// Token: 0x04009D79 RID: 40313
+		// Token: 0x04009DE4 RID: 40420
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static LogarithmicCurve DmsEventRangeVolumeCurve;
 
-		// Token: 0x04009D7A RID: 40314
+		// Token: 0x04009DE5 RID: 40421
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly float dawnDuskFadeTime = 0.16666667f;
 
-		// Token: 0x04009D7B RID: 40315
+		// Token: 0x04009DE6 RID: 40422
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static float currentAbsoluteDMSLogVolume;
 
-		// Token: 0x04009D7C RID: 40316
+		// Token: 0x04009DE7 RID: 40423
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static float currentEventDMSLogVolume;
 	}

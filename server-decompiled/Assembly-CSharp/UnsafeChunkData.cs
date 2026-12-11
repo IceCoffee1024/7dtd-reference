@@ -3,11 +3,11 @@ using System.Runtime.CompilerServices;
 using Unity.Collections;
 using Unity.Collections.LowLevel.Unsafe;
 
-// Token: 0x02000CDC RID: 3292
+// Token: 0x02000CDD RID: 3293
 public struct UnsafeChunkData<[IsUnmanaged] T> : IDisposable where T : struct, ValueType, IEquatable<T>
 {
-	// Token: 0x17000A96 RID: 2710
-	// (get) Token: 0x06006475 RID: 25717 RVA: 0x00278EBD File Offset: 0x002770BD
+	// Token: 0x17000A97 RID: 2711
+	// (get) Token: 0x06006496 RID: 25750 RVA: 0x0027A235 File Offset: 0x00278435
 	public bool IsCreated
 	{
 		get
@@ -16,7 +16,7 @@ public struct UnsafeChunkData<[IsUnmanaged] T> : IDisposable where T : struct, V
 		}
 	}
 
-	// Token: 0x06006476 RID: 25718 RVA: 0x00278ECC File Offset: 0x002770CC
+	// Token: 0x06006497 RID: 25751 RVA: 0x0027A244 File Offset: 0x00278444
 	public unsafe UnsafeChunkData(AllocatorManager.AllocatorHandle _allocator)
 	{
 		this.allocator = _allocator;
@@ -26,7 +26,7 @@ public struct UnsafeChunkData<[IsUnmanaged] T> : IDisposable where T : struct, V
 		UnsafeUtility.MemClear((void*)this.sameValues, (long)(UnsafeUtility.SizeOf<T>() * 64));
 	}
 
-	// Token: 0x06006477 RID: 25719 RVA: 0x00278F30 File Offset: 0x00277130
+	// Token: 0x06006498 RID: 25752 RVA: 0x0027A2A8 File Offset: 0x002784A8
 	public unsafe T Get(int _x, int _y, int _z)
 	{
 		int num = _y / 4;
@@ -41,7 +41,7 @@ public struct UnsafeChunkData<[IsUnmanaged] T> : IDisposable where T : struct, V
 		return ptr->items[(IntPtr)num4 * (IntPtr)sizeof(T) / (IntPtr)sizeof(T)];
 	}
 
-	// Token: 0x06006478 RID: 25720 RVA: 0x00278F9C File Offset: 0x0027719C
+	// Token: 0x06006499 RID: 25753 RVA: 0x0027A314 File Offset: 0x00278514
 	public unsafe T Get(int _chunkIndex)
 	{
 		int num = _chunkIndex / 256;
@@ -57,7 +57,7 @@ public struct UnsafeChunkData<[IsUnmanaged] T> : IDisposable where T : struct, V
 		return ptr->items[(IntPtr)num5 * (IntPtr)sizeof(T) / (IntPtr)sizeof(T)];
 	}
 
-	// Token: 0x06006479 RID: 25721 RVA: 0x00279014 File Offset: 0x00277214
+	// Token: 0x0600649A RID: 25754 RVA: 0x0027A38C File Offset: 0x0027858C
 	public void CheckSameValues()
 	{
 		for (int i = 0; i < 64; i++)
@@ -66,7 +66,7 @@ public struct UnsafeChunkData<[IsUnmanaged] T> : IDisposable where T : struct, V
 		}
 	}
 
-	// Token: 0x0600647A RID: 25722 RVA: 0x00279038 File Offset: 0x00277238
+	// Token: 0x0600649B RID: 25755 RVA: 0x0027A3B0 File Offset: 0x002785B0
 	public unsafe void CheckSameValue(int _layerIndex)
 	{
 		UnsafeChunkData<T>.LayerData* ptr = this.layers + (IntPtr)_layerIndex * (IntPtr)sizeof(UnsafeChunkData<T>.LayerData) / (IntPtr)sizeof(UnsafeChunkData<T>.LayerData);
@@ -91,7 +91,7 @@ public struct UnsafeChunkData<[IsUnmanaged] T> : IDisposable where T : struct, V
 		}
 	}
 
-	// Token: 0x0600647B RID: 25723 RVA: 0x002790D4 File Offset: 0x002772D4
+	// Token: 0x0600649C RID: 25756 RVA: 0x0027A44C File Offset: 0x0027864C
 	public unsafe void Set(int _chunkIndex, T _value)
 	{
 		int num = _chunkIndex / 256;
@@ -113,7 +113,7 @@ public struct UnsafeChunkData<[IsUnmanaged] T> : IDisposable where T : struct, V
 		ptr->items[(IntPtr)num5 * (IntPtr)sizeof(T) / (IntPtr)sizeof(T)] = _value;
 	}
 
-	// Token: 0x0600647C RID: 25724 RVA: 0x00279190 File Offset: 0x00277390
+	// Token: 0x0600649D RID: 25757 RVA: 0x0027A508 File Offset: 0x00278708
 	public unsafe void Clear()
 	{
 		if (this.layers != null)
@@ -134,7 +134,7 @@ public struct UnsafeChunkData<[IsUnmanaged] T> : IDisposable where T : struct, V
 		}
 	}
 
-	// Token: 0x0600647D RID: 25725 RVA: 0x0027920C File Offset: 0x0027740C
+	// Token: 0x0600649E RID: 25758 RVA: 0x0027A584 File Offset: 0x00278784
 	public void Dispose()
 	{
 		this.Clear();
@@ -150,7 +150,7 @@ public struct UnsafeChunkData<[IsUnmanaged] T> : IDisposable where T : struct, V
 		}
 	}
 
-	// Token: 0x0600647E RID: 25726 RVA: 0x0027926C File Offset: 0x0027746C
+	// Token: 0x0600649F RID: 25759 RVA: 0x0027A5E4 File Offset: 0x002787E4
 	public unsafe int CalculateOwnedBytes()
 	{
 		int num = UnsafeUtility.SizeOf<UnsafeChunkData<T>>();
@@ -172,31 +172,31 @@ public struct UnsafeChunkData<[IsUnmanaged] T> : IDisposable where T : struct, V
 		return num;
 	}
 
-	// Token: 0x04004E78 RID: 20088
+	// Token: 0x04004E8B RID: 20107
 	public const int LAYER_SIZE = 1024;
 
-	// Token: 0x04004E79 RID: 20089
+	// Token: 0x04004E8C RID: 20108
 	public const int NUM_LAYERS = 64;
 
-	// Token: 0x04004E7A RID: 20090
+	// Token: 0x04004E8D RID: 20109
 	[NativeDisableUnsafePtrRestriction]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public unsafe UnsafeChunkData<T>.LayerData* layers;
 
-	// Token: 0x04004E7B RID: 20091
+	// Token: 0x04004E8E RID: 20110
 	[NativeDisableUnsafePtrRestriction]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public unsafe T* sameValues;
 
-	// Token: 0x04004E7C RID: 20092
+	// Token: 0x04004E8F RID: 20111
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AllocatorManager.AllocatorHandle allocator;
 
-	// Token: 0x02000CDD RID: 3293
+	// Token: 0x02000CDE RID: 3294
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct LayerData
 	{
-		// Token: 0x04004E7D RID: 20093
+		// Token: 0x04004E90 RID: 20112
 		public unsafe T* items;
 	}
 }

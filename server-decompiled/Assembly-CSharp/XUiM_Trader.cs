@@ -2,11 +2,11 @@
 using SandboxOptions;
 using UnityEngine;
 
-// Token: 0x02001169 RID: 4457
+// Token: 0x0200116C RID: 4460
 public class XUiM_Trader : XUiModel
 {
-	// Token: 0x1700105E RID: 4190
-	// (get) Token: 0x06008C67 RID: 35943 RVA: 0x0035898F File Offset: 0x00356B8F
+	// Token: 0x17001061 RID: 4193
+	// (get) Token: 0x06008C90 RID: 35984 RVA: 0x0035A467 File Offset: 0x00358667
 	public TraderData TraderData
 	{
 		get
@@ -19,7 +19,7 @@ public class XUiM_Trader : XUiModel
 		}
 	}
 
-	// Token: 0x06008C68 RID: 35944 RVA: 0x003589A8 File Offset: 0x00356BA8
+	// Token: 0x06008C91 RID: 35985 RVA: 0x0035A480 File Offset: 0x00358680
 	public static int GetBuyPrice(XUi _xui, ItemValue itemValue, int count, ItemClass itemClass = null, int index = -1)
 	{
 		bool flag = false;
@@ -100,7 +100,7 @@ public class XUiM_Trader : XUiModel
 		return Mathf.CeilToInt((float)((int)(num3 * (float)(count / num2))) * SandboxOptionManager.GetFloat(global::SandboxOptions.SandboxOptions.TraderBuyPrices));
 	}
 
-	// Token: 0x06008C69 RID: 35945 RVA: 0x00358BEC File Offset: 0x00356DEC
+	// Token: 0x06008C92 RID: 35986 RVA: 0x0035A6C4 File Offset: 0x003588C4
 	public static int GetSellPrice(XUi _xui, ItemValue itemValue, int count, ItemClass itemClass = null)
 	{
 		bool flag = false;
@@ -177,9 +177,9 @@ public class XUiM_Trader : XUiModel
 		return Mathf.CeilToInt((float)((int)(num3 * (float)(count / num2))) * SandboxOptionManager.GetFloat(global::SandboxOptions.SandboxOptions.TraderSellPrices));
 	}
 
-	// Token: 0x040067DF RID: 26591
+	// Token: 0x040067F5 RID: 26613
 	public ITrader Trader;
 
-	// Token: 0x040067E0 RID: 26592
+	// Token: 0x040067F6 RID: 26614
 	public XUiC_TraderWindowGroup TraderWindowGroup;
 }

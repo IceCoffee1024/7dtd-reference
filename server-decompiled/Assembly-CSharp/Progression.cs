@@ -7,16 +7,16 @@ using Services.Analytics;
 using Services.Analytics.Events;
 using UnityEngine;
 
-// Token: 0x02000AE5 RID: 2789
+// Token: 0x02000AE7 RID: 2791
 public class Progression
 {
-	// Token: 0x060052E2 RID: 21218 RVA: 0x001FD690 File Offset: 0x001FB890
+	// Token: 0x06005305 RID: 21253 RVA: 0x001FE198 File Offset: 0x001FC398
 	public Progression()
 	{
 		this.ExpToNextLevel = this.getExpForLevel((float)(this.Level + 1));
 	}
 
-	// Token: 0x060052E3 RID: 21219 RVA: 0x001FD6FC File Offset: 0x001FB8FC
+	// Token: 0x06005306 RID: 21254 RVA: 0x001FE204 File Offset: 0x001FC404
 	public Progression(EntityAlive _parent)
 	{
 		this.parent = _parent;
@@ -24,57 +24,57 @@ public class Progression
 		this.SetupData();
 	}
 
-	// Token: 0x060052E4 RID: 21220 RVA: 0x001FD774 File Offset: 0x001FB974
+	// Token: 0x06005307 RID: 21255 RVA: 0x001FE27C File Offset: 0x001FC47C
 	public Dictionary<int, ProgressionValue> GetDict()
 	{
 		return this.ProgressionValues.Dict;
 	}
 
-	// Token: 0x060052E5 RID: 21221 RVA: 0x001FD781 File Offset: 0x001FB981
+	// Token: 0x06005308 RID: 21256 RVA: 0x001FE289 File Offset: 0x001FC489
 	public static int CalcId(string _name)
 	{
 		return Progression.ProgressionNameIds.Add(_name);
 	}
 
-	// Token: 0x060052E6 RID: 21222 RVA: 0x001FD78E File Offset: 0x001FB98E
+	// Token: 0x06005309 RID: 21257 RVA: 0x001FE296 File Offset: 0x001FC496
 	public ProgressionValue GetProgressionValue(int _id)
 	{
 		return this.ProgressionValues.Get(_id);
 	}
 
-	// Token: 0x060052E7 RID: 21223 RVA: 0x001FD79C File Offset: 0x001FB99C
+	// Token: 0x0600530A RID: 21258 RVA: 0x001FE2A4 File Offset: 0x001FC4A4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float getLevelFloat()
 	{
 		return (float)this.Level + (1f - (float)this.ExpToNextLevel / (float)this.GetExpForNextLevel());
 	}
 
-	// Token: 0x060052E8 RID: 21224 RVA: 0x001FD7BB File Offset: 0x001FB9BB
+	// Token: 0x0600530B RID: 21259 RVA: 0x001FE2C3 File Offset: 0x001FC4C3
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int getExpForLevel(float _level)
 	{
 		return (int)Math.Min((float)Progression.BaseExpToLevel * Mathf.Pow(Progression.ExpMultiplier, _level), 2.1474836E+09f);
 	}
 
-	// Token: 0x060052E9 RID: 21225 RVA: 0x001FD7DA File Offset: 0x001FB9DA
+	// Token: 0x0600530C RID: 21260 RVA: 0x001FE2E2 File Offset: 0x001FC4E2
 	public int GetLevel()
 	{
 		return this.Level;
 	}
 
-	// Token: 0x060052EA RID: 21226 RVA: 0x001FD7E2 File Offset: 0x001FB9E2
+	// Token: 0x0600530D RID: 21261 RVA: 0x001FE2EA File Offset: 0x001FC4EA
 	public int GetExpForNextLevel()
 	{
 		return this.getExpForLevel((float)Mathf.Clamp(this.Level + 1, 0, Progression.ClampExpCostAtLevel));
 	}
 
-	// Token: 0x060052EB RID: 21227 RVA: 0x001FD7FE File Offset: 0x001FB9FE
+	// Token: 0x0600530E RID: 21262 RVA: 0x001FE306 File Offset: 0x001FC506
 	public float GetLevelProgressPercentage()
 	{
 		return this.getLevelFloat() - (float)this.Level;
 	}
 
-	// Token: 0x060052EC RID: 21228 RVA: 0x001FD810 File Offset: 0x001FBA10
+	// Token: 0x0600530F RID: 21263 RVA: 0x001FE318 File Offset: 0x001FC518
 	public void ModifyValue(PassiveEffects _effect, ref float _baseVal, ref float _percVal, FastTags<TagGroup.Global> _tags)
 	{
 		if (_effect == PassiveEffects.AttributeLevel)
@@ -104,7 +104,7 @@ public class Progression
 		}
 	}
 
-	// Token: 0x060052ED RID: 21229 RVA: 0x001FD874 File Offset: 0x001FBA74
+	// Token: 0x06005310 RID: 21264 RVA: 0x001FE37C File Offset: 0x001FC57C
 	public void GetModifiedValueData(List<EffectManager.ModifierValuesAndSources> _modValueSources, EffectManager.ModifierValuesAndSources.ValueSourceType _sourceType, PassiveEffects _effect, ref float _base_val, ref float _perc_val, FastTags<TagGroup.Global> _tags)
 	{
 		if (_effect == PassiveEffects.AttributeLevel)
@@ -133,7 +133,7 @@ public class Progression
 		}
 	}
 
-	// Token: 0x060052EE RID: 21230 RVA: 0x001FD904 File Offset: 0x001FBB04
+	// Token: 0x06005311 RID: 21265 RVA: 0x001FE40C File Offset: 0x001FC60C
 	public void Update()
 	{
 		if (this.timer <= 0f)
@@ -148,7 +148,7 @@ public class Progression
 		this.parent.Buffs.SetCustomVar("_expdeficit", (float)this.ExpDeficit, true, CVarOperation.set, false);
 	}
 
-	// Token: 0x060052EF RID: 21231 RVA: 0x001FD970 File Offset: 0x001FBB70
+	// Token: 0x06005312 RID: 21266 RVA: 0x001FE478 File Offset: 0x001FC678
 	public void FireEvent(MinEventTypes _eventType, MinEventParams _params)
 	{
 		if (this.eventList == null)
@@ -164,7 +164,7 @@ public class Progression
 		}
 	}
 
-	// Token: 0x060052F0 RID: 21232 RVA: 0x001FD9C0 File Offset: 0x001FBBC0
+	// Token: 0x06005313 RID: 21267 RVA: 0x001FE4C8 File Offset: 0x001FC6C8
 	public int AddLevelExp(int _exp, string _cvarXPName = "_xpOther", Progression.XPTypes _xpType = Progression.XPTypes.Other, bool useBonus = true, bool notifyUI = true, int _instigatorID = -1, ItemValue _itemValue = null)
 	{
 		if (this.parent as EntityPlayer == null)
@@ -229,7 +229,7 @@ public class Progression
 					Amount = this.SkillPoints - skillPoints,
 					BalanceBefore = skillPoints,
 					BalanceAfter = this.SkillPoints,
-					TotalSpent = this.GetAllTimeSkillPoint(),
+					TotalSpent = this.GetAllTimeSkillPointSpent(),
 					SPSource = "character_level_up",
 					SPTarget = null,
 					SPTargetDetail = null,
@@ -241,12 +241,12 @@ public class Progression
 		return (int)num;
 	}
 
-	// Token: 0x060052F1 RID: 21233 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06005314 RID: 21268 RVA: 0x000027FC File Offset: 0x000009FC
 	public void OnDeath()
 	{
 	}
 
-	// Token: 0x060052F2 RID: 21234 RVA: 0x001FDC54 File Offset: 0x001FBE54
+	// Token: 0x06005315 RID: 21269 RVA: 0x001FE75C File Offset: 0x001FC95C
 	public void AddXPDeficit()
 	{
 		if (Progression.XPGain == 0f)
@@ -258,7 +258,7 @@ public class Progression
 		this.ExpDeficitGained = true;
 	}
 
-	// Token: 0x060052F3 RID: 21235 RVA: 0x001FDCF0 File Offset: 0x001FBEF0
+	// Token: 0x06005316 RID: 21270 RVA: 0x001FE7F8 File Offset: 0x001FC9F8
 	public void OnRespawnFromDeath()
 	{
 		if (!this.ExpDeficitGained)
@@ -277,7 +277,7 @@ public class Progression
 		this.ExpDeficitGained = false;
 	}
 
-	// Token: 0x060052F4 RID: 21236 RVA: 0x001FDDB8 File Offset: 0x001FBFB8
+	// Token: 0x06005317 RID: 21271 RVA: 0x001FE8C0 File Offset: 0x001FCAC0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void AddLevelExpRecursive(int exp, string _cvarXPName, bool notifyUI = true)
 	{
@@ -334,7 +334,7 @@ public class Progression
 		}
 	}
 
-	// Token: 0x060052F5 RID: 21237 RVA: 0x001FDF98 File Offset: 0x001FC198
+	// Token: 0x06005318 RID: 21272 RVA: 0x001FEAA0 File Offset: 0x001FCCA0
 	public void SpendSkillPoints(int _points, string _progressionName)
 	{
 		ProgressionValue progressionValue = this.GetProgressionValue(_progressionName);
@@ -358,7 +358,7 @@ public class Progression
 				Amount = _points,
 				BalanceBefore = skillPoints,
 				BalanceAfter = this.SkillPoints,
-				TotalSpent = this.GetAllTimeSkillPoint(),
+				TotalSpent = this.GetAllTimeSkillPointSpent(),
 				SPSource = null,
 				SPTarget = "perk_purchase",
 				SPTargetDetail = _progressionName,
@@ -368,13 +368,13 @@ public class Progression
 		}
 	}
 
-	// Token: 0x060052F6 RID: 21238 RVA: 0x001FE0C7 File Offset: 0x001FC2C7
+	// Token: 0x06005319 RID: 21273 RVA: 0x001FEBCF File Offset: 0x001FCDCF
 	public ProgressionValue GetProgressionValue(string _progressionName)
 	{
 		return this.ProgressionValues.Get(_progressionName);
 	}
 
-	// Token: 0x060052F7 RID: 21239 RVA: 0x001FE0D8 File Offset: 0x001FC2D8
+	// Token: 0x0600531A RID: 21274 RVA: 0x001FEBE0 File Offset: 0x001FCDE0
 	public void GetPerkList(List<ProgressionValue> perkList, string _skillName)
 	{
 		perkList.Clear();
@@ -388,7 +388,7 @@ public class Progression
 		}
 	}
 
-	// Token: 0x060052F8 RID: 21240 RVA: 0x001FE14C File Offset: 0x001FC34C
+	// Token: 0x0600531B RID: 21275 RVA: 0x001FEC54 File Offset: 0x001FCE54
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void addProgressionCurrency(int _currencyAmount, ProgressionValue _pv)
 	{
@@ -423,7 +423,7 @@ public class Progression
 		}
 	}
 
-	// Token: 0x060052F9 RID: 21241 RVA: 0x001FE20C File Offset: 0x001FC40C
+	// Token: 0x0600531C RID: 21276 RVA: 0x001FED14 File Offset: 0x001FCF14
 	public byte[] ToBytes(bool _IsNetwork = false)
 	{
 		byte[] array = null;
@@ -438,7 +438,7 @@ public class Progression
 		return array;
 	}
 
-	// Token: 0x060052FA RID: 21242 RVA: 0x001FE268 File Offset: 0x001FC468
+	// Token: 0x0600531D RID: 21277 RVA: 0x001FED70 File Offset: 0x001FCF70
 	public void Write(BinaryWriter _bw, bool _IsNetwork = false)
 	{
 		_bw.Write(3);
@@ -454,7 +454,7 @@ public class Progression
 		_bw.Write(this.ExpDeficit);
 	}
 
-	// Token: 0x060052FB RID: 21243 RVA: 0x001FE314 File Offset: 0x001FC514
+	// Token: 0x0600531E RID: 21278 RVA: 0x001FEE1C File Offset: 0x001FD01C
 	public static Progression FromBytes(byte[] data, EntityAlive _parent)
 	{
 		Progression progression = null;
@@ -475,7 +475,7 @@ public class Progression
 		return progression;
 	}
 
-	// Token: 0x060052FC RID: 21244 RVA: 0x001FE37C File Offset: 0x001FC57C
+	// Token: 0x0600531F RID: 21279 RVA: 0x001FEE84 File Offset: 0x001FD084
 	public static Progression Read(BinaryReader _br, EntityAlive _parent)
 	{
 		Progression progression = _parent.Progression;
@@ -503,7 +503,7 @@ public class Progression
 				}
 				else
 				{
-					Log.Error("ProgressionValues missing {0}", new object[] { progressionValue.Name });
+					Log.Error("ProgressionValues missing " + progressionValue.Name);
 					progressionValue2 = new ProgressionValue();
 					progressionValue2.CopyFrom(progressionValue);
 					progression.ProgressionValues.Add(progressionValue.Name, progressionValue2);
@@ -518,7 +518,7 @@ public class Progression
 		return progression;
 	}
 
-	// Token: 0x060052FD RID: 21245 RVA: 0x001FE48C File Offset: 0x001FC68C
+	// Token: 0x06005320 RID: 21280 RVA: 0x001FEF90 File Offset: 0x001FD190
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetupData()
 	{
@@ -571,7 +571,7 @@ public class Progression
 		}
 	}
 
-	// Token: 0x060052FE RID: 21246 RVA: 0x001FE674 File Offset: 0x001FC874
+	// Token: 0x06005321 RID: 21281 RVA: 0x001FF178 File Offset: 0x001FD378
 	public void ClearProgressionClassLinks()
 	{
 		if (this.ProgressionValueQuickList == null)
@@ -588,7 +588,7 @@ public class Progression
 		this.SetupData();
 	}
 
-	// Token: 0x060052FF RID: 21247 RVA: 0x001FE6DC File Offset: 0x001FC8DC
+	// Token: 0x06005322 RID: 21282 RVA: 0x001FF1E0 File Offset: 0x001FD3E0
 	public static void Cleanup()
 	{
 		if (Progression.ProgressionClasses != null)
@@ -597,8 +597,8 @@ public class Progression
 		}
 	}
 
-	// Token: 0x06005300 RID: 21248 RVA: 0x001FE6F0 File Offset: 0x001FC8F0
-	public void ResetProgression(bool _resetSkills = true, bool _resetBooks = false, bool _resetCrafting = false)
+	// Token: 0x06005323 RID: 21283 RVA: 0x001FF1F4 File Offset: 0x001FD3F4
+	public void ResetProgression(bool _resetSkills = true, bool _resetBooks = false, bool _resetCrafting = false, string _source = null)
 	{
 		int num = 0;
 		int i = 0;
@@ -615,7 +615,7 @@ public class Progression
 				progressionValue.Level = 0;
 				goto IL_0039;
 			}
-			IL_01B1:
+			IL_01DB:
 			i++;
 			continue;
 			IL_0039:
@@ -623,13 +623,13 @@ public class Progression
 			{
 				if (!_resetCrafting)
 				{
-					goto IL_01B1;
+					goto IL_01DB;
 				}
 				progressionValue.Level = 1;
 			}
 			if (!_resetSkills)
 			{
-				goto IL_01B1;
+				goto IL_01DB;
 			}
 			if (progressionClass.IsAttribute)
 			{
@@ -640,19 +640,23 @@ public class Progression
 						num += progressionClass.CalculatedCostForLevel(j);
 					}
 					progressionValue.Level = 1;
-					goto IL_01B1;
+					goto IL_01DB;
 				}
-				goto IL_01B1;
+				goto IL_01DB;
 			}
 			else
 			{
-				if (progressionClass.IsPerk && progressionValue.Level > 0)
+				if (!progressionClass.IsPerk || progressionValue.Level <= 0)
 				{
-					for (int k = 1; k <= progressionValue.Level; k++)
-					{
-						num += progressionClass.CalculatedCostForLevel(k);
-					}
-					progressionValue.Level = 0;
+					goto IL_01DB;
+				}
+				for (int k = 1; k <= progressionValue.Level; k++)
+				{
+					num += progressionClass.CalculatedCostForLevel(k);
+				}
+				progressionValue.Level = 0;
+				if (!Helper.IsEditingOrPlaytesting())
+				{
 					EntityPlayerLocal entityPlayerLocal = this.parent as EntityPlayerLocal;
 					PlayerPerkProgressionEventData playerPerkProgressionEventData = new PlayerPerkProgressionEventData
 					{
@@ -660,18 +664,19 @@ public class Progression
 						SaveId = Helper.GetSaveId(),
 						ProgressionEventTS = DateTime.UtcNow.ToString("O"),
 						ElapsedTime = (int)(entityPlayerLocal.totalTimePlayed * 60f),
+						InGameDays = GameUtils.WorldTimeToDays(GameManager.Instance.World.worldTime),
 						PlayerLevel = entityPlayerLocal.Progression.Level,
 						PerkSection = progressionClass.Parent.ParentName,
 						PerkSubSection = null,
 						PerkParent = progressionClass.ParentName,
 						PerkName = progressionClass.Name,
 						ChangeType = "Unlearn",
-						ChangeSource = (entityPlayerLocal.IsDead() ? "PlayerPermaDeath" : "DrinkJarGrandpasForgettingElixir")
+						ChangeSource = (_source ?? (entityPlayerLocal.IsDead() ? "PlayerPermaDeath" : "DrinkJarGrandpasForgettingElixir"))
 					};
 					ServiceProvider.Instance.Get<IAnalyticsService>().LogEvent(playerPerkProgressionEventData);
-					goto IL_01B1;
+					goto IL_01DB;
 				}
-				goto IL_01B1;
+				break;
 			}
 		}
 		EntityPlayerLocal entityPlayerLocal2 = this.parent as EntityPlayerLocal;
@@ -696,8 +701,8 @@ public class Progression
 				Amount = num,
 				BalanceBefore = skillPoints,
 				BalanceAfter = this.SkillPoints,
-				TotalSpent = this.SkillPoints,
-				SPSource = (entityPlayerLocal3.IsDead() ? "PlayerPermaDeath" : "DrinkJarGrandpasForgettingElixir"),
+				TotalSpent = this.GetAllTimeSkillPointSpent(),
+				SPSource = (_source ?? (entityPlayerLocal3.IsDead() ? "PlayerPermaDeath" : "DrinkJarGrandpasForgettingElixir")),
 				SPTarget = null,
 				SPTargetDetail = null,
 				SPTargerLevel = null
@@ -706,7 +711,7 @@ public class Progression
 		}
 	}
 
-	// Token: 0x06005301 RID: 21249 RVA: 0x001FEA14 File Offset: 0x001FCC14
+	// Token: 0x06005324 RID: 21284 RVA: 0x001FF548 File Offset: 0x001FD748
 	public void RefreshPerks(string attribute)
 	{
 		for (int i = 0; i < this.ProgressionValueQuickList.Count; i++)
@@ -720,7 +725,7 @@ public class Progression
 		}
 	}
 
-	// Token: 0x06005302 RID: 21250 RVA: 0x001FEA7C File Offset: 0x001FCC7C
+	// Token: 0x06005325 RID: 21285 RVA: 0x001FF5B0 File Offset: 0x001FD7B0
 	public void UpdateForSandbox()
 	{
 		foreach (ProgressionClass progressionClass in Progression.ProgressionClasses.Values)
@@ -732,8 +737,8 @@ public class Progression
 		}
 	}
 
-	// Token: 0x06005303 RID: 21251 RVA: 0x001FEADC File Offset: 0x001FCCDC
-	public int GetAllTimeSkillPoint()
+	// Token: 0x06005326 RID: 21286 RVA: 0x001FF610 File Offset: 0x001FD810
+	public int GetAllTimeSkillPointSpent()
 	{
 		int num = 0;
 		for (int i = 0; i < this.ProgressionValueQuickList.Count; i++)
@@ -755,146 +760,146 @@ public class Progression
 				}
 			}
 		}
-		return this.SkillPoints + num;
+		return num;
 	}
 
-	// Token: 0x040040AD RID: 16557
+	// Token: 0x040040C1 RID: 16577
 	public const byte cVersion = 3;
 
-	// Token: 0x040040AE RID: 16558
+	// Token: 0x040040C2 RID: 16578
 	public static int BaseExpToLevel;
 
-	// Token: 0x040040AF RID: 16559
+	// Token: 0x040040C3 RID: 16579
 	public static int ClampExpCostAtLevel;
 
-	// Token: 0x040040B0 RID: 16560
+	// Token: 0x040040C4 RID: 16580
 	public static float ExpMultiplier;
 
-	// Token: 0x040040B1 RID: 16561
+	// Token: 0x040040C5 RID: 16581
 	public static int MaxLevel;
 
-	// Token: 0x040040B2 RID: 16562
+	// Token: 0x040040C6 RID: 16582
 	public static int SkillPointsPerLevelXML;
 
-	// Token: 0x040040B3 RID: 16563
+	// Token: 0x040040C7 RID: 16583
 	public static int SkillPointsGainRate;
 
-	// Token: 0x040040B4 RID: 16564
+	// Token: 0x040040C8 RID: 16584
 	public static int SkillPointsPerLevel;
 
-	// Token: 0x040040B5 RID: 16565
+	// Token: 0x040040C9 RID: 16585
 	public static float SkillPointMultiplier;
 
-	// Token: 0x040040B6 RID: 16566
+	// Token: 0x040040CA RID: 16586
 	public static Dictionary<string, ProgressionClass> ProgressionClasses;
 
-	// Token: 0x040040B7 RID: 16567
+	// Token: 0x040040CB RID: 16587
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static DictionaryNameIdMapping ProgressionNameIds = new DictionaryNameIdMapping();
 
-	// Token: 0x040040B8 RID: 16568
+	// Token: 0x040040CC RID: 16588
 	public bool bProgressionStatsChanged;
 
-	// Token: 0x040040B9 RID: 16569
+	// Token: 0x040040CD RID: 16589
 	public int ExpToNextLevel;
 
-	// Token: 0x040040BA RID: 16570
+	// Token: 0x040040CE RID: 16590
 	public int ExpDeficit;
 
-	// Token: 0x040040BB RID: 16571
+	// Token: 0x040040CF RID: 16591
 	public int Level = 1;
 
-	// Token: 0x040040BC RID: 16572
+	// Token: 0x040040D0 RID: 16592
 	public int SkillPoints;
 
-	// Token: 0x040040BD RID: 16573
+	// Token: 0x040040D1 RID: 16593
 	public static float XPGain = 1f;
 
-	// Token: 0x040040BE RID: 16574
+	// Token: 0x040040D2 RID: 16594
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool ExpDeficitGained;
 
-	// Token: 0x040040BF RID: 16575
+	// Token: 0x040040D3 RID: 16595
 	[PublicizedFrom(EAccessModifier.Private)]
 	public DictionaryNameId<ProgressionValue> ProgressionValues = new DictionaryNameId<ProgressionValue>(Progression.ProgressionNameIds);
 
-	// Token: 0x040040C0 RID: 16576
+	// Token: 0x040040D4 RID: 16596
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<ProgressionValue> ProgressionValueQuickList = new List<ProgressionValue>();
 
-	// Token: 0x040040C1 RID: 16577
+	// Token: 0x040040D5 RID: 16597
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<ProgressionValue> eventList = new List<ProgressionValue>();
 
-	// Token: 0x040040C2 RID: 16578
+	// Token: 0x040040D6 RID: 16598
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<PassiveEffects, List<ProgressionValue>> passiveEffects = new Dictionary<PassiveEffects, List<ProgressionValue>>();
 
-	// Token: 0x040040C3 RID: 16579
+	// Token: 0x040040D7 RID: 16599
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityAlive parent;
 
-	// Token: 0x040040C4 RID: 16580
+	// Token: 0x040040D8 RID: 16600
 	[PublicizedFrom(EAccessModifier.Private)]
 	public FastTags<TagGroup.Global>[] xpFastTags;
 
-	// Token: 0x040040C5 RID: 16581
+	// Token: 0x040040D9 RID: 16601
 	public static Progression.ShowXPTypes ShowXPType = Progression.ShowXPTypes.All;
 
-	// Token: 0x040040C6 RID: 16582
+	// Token: 0x040040DA RID: 16602
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float timer = 1f;
 
-	// Token: 0x02000AE6 RID: 2790
+	// Token: 0x02000AE8 RID: 2792
 	public enum XPTypes
 	{
-		// Token: 0x040040C8 RID: 16584
+		// Token: 0x040040DC RID: 16604
 		Kill,
-		// Token: 0x040040C9 RID: 16585
+		// Token: 0x040040DD RID: 16605
 		Harvesting,
-		// Token: 0x040040CA RID: 16586
+		// Token: 0x040040DE RID: 16606
 		Upgrading,
-		// Token: 0x040040CB RID: 16587
+		// Token: 0x040040DF RID: 16607
 		Crafting,
-		// Token: 0x040040CC RID: 16588
+		// Token: 0x040040E0 RID: 16608
 		Selling,
-		// Token: 0x040040CD RID: 16589
+		// Token: 0x040040E1 RID: 16609
 		Quest,
-		// Token: 0x040040CE RID: 16590
+		// Token: 0x040040E2 RID: 16610
 		Looting,
-		// Token: 0x040040CF RID: 16591
+		// Token: 0x040040E3 RID: 16611
 		Party,
-		// Token: 0x040040D0 RID: 16592
+		// Token: 0x040040E4 RID: 16612
 		Other,
-		// Token: 0x040040D1 RID: 16593
+		// Token: 0x040040E5 RID: 16613
 		Repairing,
-		// Token: 0x040040D2 RID: 16594
+		// Token: 0x040040E6 RID: 16614
 		Debug,
-		// Token: 0x040040D3 RID: 16595
+		// Token: 0x040040E7 RID: 16615
 		Max
 	}
 
-	// Token: 0x02000AE7 RID: 2791
+	// Token: 0x02000AE9 RID: 2793
 	public enum SkillTransactionType
 	{
-		// Token: 0x040040D5 RID: 16597
+		// Token: 0x040040E9 RID: 16617
 		Earn,
-		// Token: 0x040040D6 RID: 16598
+		// Token: 0x040040EA RID: 16618
 		Spend,
-		// Token: 0x040040D7 RID: 16599
+		// Token: 0x040040EB RID: 16619
 		Refund
 	}
 
-	// Token: 0x02000AE8 RID: 2792
+	// Token: 0x02000AEA RID: 2794
 	public enum ShowXPTypes
 	{
-		// Token: 0x040040D9 RID: 16601
+		// Token: 0x040040ED RID: 16621
 		All,
-		// Token: 0x040040DA RID: 16602
+		// Token: 0x040040EE RID: 16622
 		BarOnly,
-		// Token: 0x040040DB RID: 16603
+		// Token: 0x040040EF RID: 16623
 		NotificationsOnly,
-		// Token: 0x040040DC RID: 16604
+		// Token: 0x040040F0 RID: 16624
 		None
 	}
 }

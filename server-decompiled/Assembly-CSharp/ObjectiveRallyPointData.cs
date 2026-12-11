@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x020009B6 RID: 2486
+// Token: 0x020009B7 RID: 2487
 public class ObjectiveRallyPointData : MonoBehaviour
 {
-	// Token: 0x060048A6 RID: 18598 RVA: 0x001C8B78 File Offset: 0x001C6D78
+	// Token: 0x060048C5 RID: 18629 RVA: 0x001C95A0 File Offset: 0x001C77A0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
@@ -45,13 +45,13 @@ public class ObjectiveRallyPointData : MonoBehaviour
 		this.Root.SetActive(GameManager.Instance.World.IsEditor());
 	}
 
-	// Token: 0x060048A7 RID: 18599 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060048C6 RID: 18630 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
 	}
 
-	// Token: 0x060048A8 RID: 18600 RVA: 0x001C8CE4 File Offset: 0x001C6EE4
+	// Token: 0x060048C7 RID: 18631 RVA: 0x001C970C File Offset: 0x001C790C
 	public void ClearAllFlags()
 	{
 		for (int i = 0; i < this.Flags.Length; i++)
@@ -61,7 +61,7 @@ public class ObjectiveRallyPointData : MonoBehaviour
 		this.highlightFlag = -1;
 	}
 
-	// Token: 0x060048A9 RID: 18601 RVA: 0x001C8D14 File Offset: 0x001C6F14
+	// Token: 0x060048C8 RID: 18632 RVA: 0x001C973C File Offset: 0x001C793C
 	public void AddFlag(string flagName, bool highLight)
 	{
 		for (int i = 0; i < this.Flags.Length; i++)
@@ -77,7 +77,7 @@ public class ObjectiveRallyPointData : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060048AA RID: 18602 RVA: 0x001C8D64 File Offset: 0x001C6F64
+	// Token: 0x060048C9 RID: 18633 RVA: 0x001C978C File Offset: 0x001C798C
 	public void RemoveFlag(string flagName)
 	{
 		for (int i = 0; i < this.Flags.Length; i++)
@@ -89,7 +89,7 @@ public class ObjectiveRallyPointData : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060048AB RID: 18603 RVA: 0x001C8DB8 File Offset: 0x001C6FB8
+	// Token: 0x060048CA RID: 18634 RVA: 0x001C97E0 File Offset: 0x001C79E0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetRootActive(bool active)
 	{
@@ -104,7 +104,7 @@ public class ObjectiveRallyPointData : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060048AC RID: 18604 RVA: 0x001C8DF8 File Offset: 0x001C6FF8
+	// Token: 0x060048CB RID: 18635 RVA: 0x001C9820 File Offset: 0x001C7A20
 	public void UpdateAllFlags()
 	{
 		int i = 0;
@@ -149,7 +149,7 @@ public class ObjectiveRallyPointData : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060048AD RID: 18605 RVA: 0x001C8F54 File Offset: 0x001C7154
+	// Token: 0x060048CC RID: 18636 RVA: 0x001C997C File Offset: 0x001C7B7C
 	public GameObject GetFlagParentNode(int flagCount, int flagIndex)
 	{
 		if (flagCount >= 0 && flagCount < this.FlagParents.Length)
@@ -163,47 +163,47 @@ public class ObjectiveRallyPointData : MonoBehaviour
 		return null;
 	}
 
-	// Token: 0x04003A1A RID: 14874
+	// Token: 0x04003A2C RID: 14892
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameObject[] Flags;
 
-	// Token: 0x04003A1B RID: 14875
+	// Token: 0x04003A2D RID: 14893
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameObject[] FlagParents;
 
-	// Token: 0x04003A1C RID: 14876
+	// Token: 0x04003A2E RID: 14894
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameObject Root;
 
-	// Token: 0x04003A1D RID: 14877
+	// Token: 0x04003A2F RID: 14895
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameObject HelperFlag;
 
-	// Token: 0x04003A1E RID: 14878
+	// Token: 0x04003A30 RID: 14896
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameObject Highlight;
 
-	// Token: 0x04003A1F RID: 14879
+	// Token: 0x04003A31 RID: 14897
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Dictionary<GameObject, List<GameObject>> flagNodes = new Dictionary<GameObject, List<GameObject>>();
 
-	// Token: 0x04003A20 RID: 14880
+	// Token: 0x04003A32 RID: 14898
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Dictionary<GameObject, List<GameObject>> highlightNodes = new Dictionary<GameObject, List<GameObject>>();
 
-	// Token: 0x04003A21 RID: 14881
+	// Token: 0x04003A33 RID: 14899
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int[] flagCounts;
 
-	// Token: 0x04003A22 RID: 14882
+	// Token: 0x04003A34 RID: 14900
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int highlightFlag = -1;

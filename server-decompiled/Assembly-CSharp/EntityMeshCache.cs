@@ -2,16 +2,16 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02001424 RID: 5156
+// Token: 0x02001429 RID: 5161
 public class EntityMeshCache : MonoBehaviour
 {
-	// Token: 0x0600A15B RID: 41307 RVA: 0x003CB296 File Offset: 0x003C9496
+	// Token: 0x0600A194 RID: 41364 RVA: 0x003CD8CA File Offset: 0x003CBACA
 	public void InitData(List<CachedMeshData> collection)
 	{
 		this.collection = new List<CachedMeshData>(collection);
 	}
 
-	// Token: 0x0600A15C RID: 41308 RVA: 0x003CB2A4 File Offset: 0x003C94A4
+	// Token: 0x0600A195 RID: 41365 RVA: 0x003CD8D8 File Offset: 0x003CBAD8
 	public bool TryGetMeshData(string name, out CachedMeshData data)
 	{
 		name = name.Replace(" Instance", "");
@@ -32,7 +32,7 @@ public class EntityMeshCache : MonoBehaviour
 		return false;
 	}
 
-	// Token: 0x0600A15D RID: 41309 RVA: 0x003CB344 File Offset: 0x003C9544
+	// Token: 0x0600A196 RID: 41366 RVA: 0x003CD978 File Offset: 0x003CBB78
 	public bool EqualsCollection(List<CachedMeshData> otherCollection)
 	{
 		if (otherCollection.Count != this.collection.Count)
@@ -49,7 +49,7 @@ public class EntityMeshCache : MonoBehaviour
 		return true;
 	}
 
-	// Token: 0x040079CF RID: 31183
+	// Token: 0x040079F3 RID: 31219
 	[Header("This collection is filled on import. Do not edit manually")]
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Protected)]

@@ -7,11 +7,11 @@ using XMLData;
 
 namespace ModInfo
 {
-	// Token: 0x02001654 RID: 5716
+	// Token: 0x02001659 RID: 5721
 	[XmlParser]
 	public static class ModInfoLoader
 	{
-		// Token: 0x0600B31A RID: 45850 RVA: 0x0042DC14 File Offset: 0x0042BE14
+		// Token: 0x0600B353 RID: 45907 RVA: 0x004303F4 File Offset: 0x0042E5F4
 		public static List<ModInfo> ParseXml(string _filename, XmlFile _xml)
 		{
 			List<ModInfo> list = new List<ModInfo>();

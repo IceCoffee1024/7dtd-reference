@@ -6,10 +6,10 @@ using UnityEngine;
 
 namespace Platform
 {
-	// Token: 0x02001C52 RID: 7250
+	// Token: 0x02001C64 RID: 7268
 	public class PlayerInputManager
 	{
-		// Token: 0x0600D72B RID: 55083 RVA: 0x004D3754 File Offset: 0x004D1954
+		// Token: 0x0600D7A2 RID: 55202 RVA: 0x004D6DF4 File Offset: 0x004D4FF4
 		public PlayerInputManager()
 		{
 			Log.Out("Starting PlayerInputManager...");
@@ -103,7 +103,7 @@ namespace Platform
 			this.CurrentInputStyle = this.defaultInputStyle;
 		}
 
-		// Token: 0x0600D72C RID: 55084 RVA: 0x004D3A10 File Offset: 0x004D1C10
+		// Token: 0x0600D7A3 RID: 55203 RVA: 0x004D70B0 File Offset: 0x004D52B0
 		public void Update()
 		{
 			BindingSourceType bindingSourceType;
@@ -167,7 +167,7 @@ namespace Platform
 			onLastInputStyleChanged(this.CurrentInputStyle);
 		}
 
-		// Token: 0x0600D72D RID: 55085 RVA: 0x004D3B8E File Offset: 0x004D1D8E
+		// Token: 0x0600D7A4 RID: 55204 RVA: 0x004D722E File Offset: 0x004D542E
 		public void ForceInputStyleChange()
 		{
 			Action<PlayerInputManager.InputStyle> onLastInputStyleChanged = this.OnLastInputStyleChanged;
@@ -179,13 +179,13 @@ namespace Platform
 		}
 
 		// Token: 0x14000129 RID: 297
-		// (add) Token: 0x0600D72E RID: 55086 RVA: 0x004D3BA8 File Offset: 0x004D1DA8
-		// (remove) Token: 0x0600D72F RID: 55087 RVA: 0x004D3BE0 File Offset: 0x004D1DE0
+		// (add) Token: 0x0600D7A5 RID: 55205 RVA: 0x004D7248 File Offset: 0x004D5448
+		// (remove) Token: 0x0600D7A6 RID: 55206 RVA: 0x004D7280 File Offset: 0x004D5480
 		public event Action<PlayerInputManager.InputStyle> OnLastInputStyleChanged;
 
-		// Token: 0x17001B51 RID: 6993
-		// (get) Token: 0x0600D730 RID: 55088 RVA: 0x004D3C15 File Offset: 0x004D1E15
-		// (set) Token: 0x0600D731 RID: 55089 RVA: 0x004D3C1D File Offset: 0x004D1E1D
+		// Token: 0x17001B69 RID: 7017
+		// (get) Token: 0x0600D7A7 RID: 55207 RVA: 0x004D72B5 File Offset: 0x004D54B5
+		// (set) Token: 0x0600D7A8 RID: 55208 RVA: 0x004D72BD File Offset: 0x004D54BD
 		public PlayerInputManager.InputStyle CurrentInputStyle
 		{
 			get
@@ -203,9 +203,9 @@ namespace Platform
 			}
 		}
 
-		// Token: 0x17001B52 RID: 6994
-		// (get) Token: 0x0600D732 RID: 55090 RVA: 0x004D3C35 File Offset: 0x004D1E35
-		// (set) Token: 0x0600D733 RID: 55091 RVA: 0x004D3C53 File Offset: 0x004D1E53
+		// Token: 0x17001B6A RID: 7018
+		// (get) Token: 0x0600D7A9 RID: 55209 RVA: 0x004D72D5 File Offset: 0x004D54D5
+		// (set) Token: 0x0600D7AA RID: 55210 RVA: 0x004D72F3 File Offset: 0x004D54F3
 		public PlayerInputManager.InputStyle CurrentControllerInputStyle
 		{
 			get
@@ -227,11 +227,11 @@ namespace Platform
 			}
 		}
 
-		// Token: 0x17001B53 RID: 6995
-		// (get) Token: 0x0600D734 RID: 55092 RVA: 0x004D3C5C File Offset: 0x004D1E5C
+		// Token: 0x17001B6B RID: 7019
+		// (get) Token: 0x0600D7AB RID: 55211 RVA: 0x004D72FC File Offset: 0x004D54FC
 		public ReadOnlyCollection<PlayerActionsBase> ActionSets { get; }
 
-		// Token: 0x0600D735 RID: 55093 RVA: 0x004D3C64 File Offset: 0x004D1E64
+		// Token: 0x0600D7AC RID: 55212 RVA: 0x004D7304 File Offset: 0x004D5504
 		[PublicizedFrom(EAccessModifier.Private)]
 		public InputDevice LastActiveInputDevice(out BindingSourceType lastBindingSource)
 		{
@@ -258,7 +258,7 @@ namespace Platform
 			return InputDevice.Null;
 		}
 
-		// Token: 0x0600D736 RID: 55094 RVA: 0x004D3CE0 File Offset: 0x004D1EE0
+		// Token: 0x0600D7AD RID: 55213 RVA: 0x004D7380 File Offset: 0x004D5580
 		public void ResetInputStyleUsage()
 		{
 			for (int i = 0; i < this.inputStylesUsedMinutes.Length; i++)
@@ -268,7 +268,7 @@ namespace Platform
 			}
 		}
 
-		// Token: 0x0600D737 RID: 55095 RVA: 0x004D3D18 File Offset: 0x004D1F18
+		// Token: 0x0600D7AE RID: 55214 RVA: 0x004D73B8 File Offset: 0x004D55B8
 		public PlayerInputManager.InputStyle MostUsedInputStyle()
 		{
 			if (this.CurrentInputStyle != PlayerInputManager.InputStyle.Undefined)
@@ -290,7 +290,7 @@ namespace Platform
 			return inputStyle;
 		}
 
-		// Token: 0x0600D738 RID: 55096 RVA: 0x004D3D90 File Offset: 0x004D1F90
+		// Token: 0x0600D7AF RID: 55215 RVA: 0x004D7430 File Offset: 0x004D5630
 		public PlayerActionsBase GetActionSetForName(string _name)
 		{
 			foreach (PlayerActionsBase playerActionsBase in this.ActionSets)
@@ -303,11 +303,11 @@ namespace Platform
 			return null;
 		}
 
-		// Token: 0x17001B54 RID: 6996
-		// (get) Token: 0x0600D739 RID: 55097 RVA: 0x004D3DEC File Offset: 0x004D1FEC
+		// Token: 0x17001B6C RID: 7020
+		// (get) Token: 0x0600D7B0 RID: 55216 RVA: 0x004D748C File Offset: 0x004D568C
 		public PlayerActionsLocal PrimaryPlayer { get; }
 
-		// Token: 0x0600D73A RID: 55098 RVA: 0x004D3DF4 File Offset: 0x004D1FF4
+		// Token: 0x0600D7B1 RID: 55217 RVA: 0x004D7494 File Offset: 0x004D5694
 		public void LoadActionSetsFromStrings(IList<string> actionSets)
 		{
 			if (this.ActionSets.Count != actionSets.Count)
@@ -321,7 +321,7 @@ namespace Platform
 			}
 		}
 
-		// Token: 0x0600D73B RID: 55099 RVA: 0x004D3E80 File Offset: 0x004D2080
+		// Token: 0x0600D7B2 RID: 55218 RVA: 0x004D7520 File Offset: 0x004D5720
 		public static PlayerInputManager.InputStyle InputStyleFromSelectedIconStyle()
 		{
 			PlayerInputManager.ControllerIconStyle @int = (PlayerInputManager.ControllerIconStyle)GamePrefs.GetInt(EnumGamePrefs.OptionsControllerIconStyle);
@@ -352,76 +352,76 @@ namespace Platform
 			return inputStyle2.GetValueOrDefault();
 		}
 
-		// Token: 0x0400A370 RID: 41840
+		// Token: 0x0400A3DF RID: 41951
 		[PublicizedFrom(EAccessModifier.Private)]
 		public PlayerInputManager.InputStyle defaultInputStyle = PlayerInputManager.InputStyle.Keyboard;
 
-		// Token: 0x0400A371 RID: 41841
+		// Token: 0x0400A3E0 RID: 41952
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool firstInputDetected;
 
-		// Token: 0x0400A372 RID: 41842
+		// Token: 0x0400A3E1 RID: 41953
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly float[] inputStylesUsedMinutes = new float[4];
 
-		// Token: 0x0400A373 RID: 41843
+		// Token: 0x0400A3E2 RID: 41954
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float lastInputStyleSwitchTime;
 
-		// Token: 0x0400A375 RID: 41845
+		// Token: 0x0400A3E4 RID: 41956
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string lastInputDeviceName;
 
-		// Token: 0x0400A376 RID: 41846
+		// Token: 0x0400A3E5 RID: 41957
 		[PublicizedFrom(EAccessModifier.Private)]
 		public InputDevice lastInputDevice;
 
-		// Token: 0x0400A377 RID: 41847
+		// Token: 0x0400A3E6 RID: 41958
 		[PublicizedFrom(EAccessModifier.Private)]
 		public InputDevice newInputDevice;
 
-		// Token: 0x0400A378 RID: 41848
+		// Token: 0x0400A3E7 RID: 41959
 		[PublicizedFrom(EAccessModifier.Private)]
 		public BindingSourceType lastBindingSource;
 
-		// Token: 0x0400A379 RID: 41849
+		// Token: 0x0400A3E8 RID: 41960
 		[PublicizedFrom(EAccessModifier.Private)]
 		public PlayerInputManager.InputStyle _currentInputStyle;
 
-		// Token: 0x0400A37A RID: 41850
+		// Token: 0x0400A3E9 RID: 41961
 		[PublicizedFrom(EAccessModifier.Private)]
 		public PlayerInputManager.InputStyle _currentControllerInputStyle = PlayerInputManager.InputStyle.XB1;
 
-		// Token: 0x0400A37C RID: 41852
+		// Token: 0x0400A3EB RID: 41963
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly List<PlayerActionsBase> actionSets = new List<PlayerActionsBase>();
 
-		// Token: 0x0400A37E RID: 41854
+		// Token: 0x0400A3ED RID: 41965
 		public readonly ActionSetManager ActionSetManager = new ActionSetManager();
 
-		// Token: 0x02001C53 RID: 7251
+		// Token: 0x02001C65 RID: 7269
 		public enum InputStyle
 		{
-			// Token: 0x0400A380 RID: 41856
+			// Token: 0x0400A3EF RID: 41967
 			Undefined,
-			// Token: 0x0400A381 RID: 41857
+			// Token: 0x0400A3F0 RID: 41968
 			Keyboard,
-			// Token: 0x0400A382 RID: 41858
+			// Token: 0x0400A3F1 RID: 41969
 			PS4,
-			// Token: 0x0400A383 RID: 41859
+			// Token: 0x0400A3F2 RID: 41970
 			XB1,
-			// Token: 0x0400A384 RID: 41860
+			// Token: 0x0400A3F3 RID: 41971
 			Count
 		}
 
-		// Token: 0x02001C54 RID: 7252
+		// Token: 0x02001C66 RID: 7270
 		public enum ControllerIconStyle
 		{
-			// Token: 0x0400A386 RID: 41862
+			// Token: 0x0400A3F5 RID: 41973
 			Automatic,
-			// Token: 0x0400A387 RID: 41863
+			// Token: 0x0400A3F6 RID: 41974
 			Xbox,
-			// Token: 0x0400A388 RID: 41864
+			// Token: 0x0400A3F7 RID: 41975
 			Playstation
 		}
 	}

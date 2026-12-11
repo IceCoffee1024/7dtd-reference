@@ -4,38 +4,38 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020001FC RID: 508
+// Token: 0x020001FB RID: 507
 [Preserve]
 public class ConsoleCmdChunkReset : ConsoleCmdAbstract
 {
-	// Token: 0x06000F76 RID: 3958 RVA: 0x0006497F File Offset: 0x00062B7F
+	// Token: 0x06000F80 RID: 3968 RVA: 0x0006495B File Offset: 0x00062B5B
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "chunkreset", "cr" };
 	}
 
-	// Token: 0x06000F77 RID: 3959 RVA: 0x00064997 File Offset: 0x00062B97
+	// Token: 0x06000F81 RID: 3969 RVA: 0x00064973 File Offset: 0x00062B73
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "resets the specified chunks";
 	}
 
-	// Token: 0x06000F78 RID: 3960 RVA: 0x0006499E File Offset: 0x00062B9E
+	// Token: 0x06000F82 RID: 3970 RVA: 0x0006497A File Offset: 0x00062B7A
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Usage:\n  1. chunkreset <x1> <z1> <x2> <z2>\n  2. chunkreset [f]\n1. Rebuilds the chunks that contain the given coordinate range.\n2. Can only be executed by a player in the ingame console! Behaviour depends on whether the\n   player is currently within the bounds of a POI:\n   Within a POI: The POI is reset.\n   Not within a POI: The chunk the player is in and the eight chunks around that one are\n     rebuilt. Not deco! Does not reload POI data!\n   d - regen deco\n   f - fully regenerates chunks (may cause double entities!)\n   u, utimed, ue - Unload chunks or entities\n   nq - Enqueue a 3x3 group of chunks centred around the player to be reset when unsynced, unless they are otherwise protected from the chunk reset system.";
 	}
 
-	// Token: 0x06000F79 RID: 3961 RVA: 0x000649A5 File Offset: 0x00062BA5
+	// Token: 0x06000F83 RID: 3971 RVA: 0x00064981 File Offset: 0x00062B81
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		GameManager.Instance.StartCoroutine(this.execute(_params, _senderInfo));
 	}
 
-	// Token: 0x06000F7A RID: 3962 RVA: 0x000649BA File Offset: 0x00062BBA
+	// Token: 0x06000F84 RID: 3972 RVA: 0x00064996 File Offset: 0x00062B96
 	public IEnumerator execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		World world = GameManager.Instance.World;
@@ -260,7 +260,7 @@ public class ConsoleCmdChunkReset : ConsoleCmdAbstract
 		yield break;
 	}
 
-	// Token: 0x06000F7B RID: 3963 RVA: 0x000649D7 File Offset: 0x00062BD7
+	// Token: 0x06000F85 RID: 3973 RVA: 0x000649B3 File Offset: 0x00062BB3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator UnloadTimed()
 	{
@@ -295,7 +295,7 @@ public class ConsoleCmdChunkReset : ConsoleCmdAbstract
 		yield break;
 	}
 
-	// Token: 0x04000C94 RID: 3220
+	// Token: 0x04000C99 RID: 3225
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Coroutine unloadTimed;
 }

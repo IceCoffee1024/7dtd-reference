@@ -7,10 +7,10 @@ using UnityEngine;
 
 namespace DynamicMusic
 {
-	// Token: 0x02001AE9 RID: 6889
+	// Token: 0x02001AFB RID: 6907
 	public static class TrackerTests
 	{
-		// Token: 0x0600CF82 RID: 53122 RVA: 0x004B2D0C File Offset: 0x004B0F0C
+		// Token: 0x0600CFF2 RID: 53234 RVA: 0x004B6044 File Offset: 0x004B4244
 		public static void Run(int num)
 		{
 			switch (num)
@@ -38,7 +38,7 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x0600CF83 RID: 53123 RVA: 0x004B2D9D File Offset: 0x004B0F9D
+		// Token: 0x0600CFF3 RID: 53235 RVA: 0x004B60D5 File Offset: 0x004B42D5
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static IEnumerator MusicTimeTrackerTest()
 		{
@@ -61,7 +61,7 @@ namespace DynamicMusic
 			yield break;
 		}
 
-		// Token: 0x0600CF84 RID: 53124 RVA: 0x004B2DA5 File Offset: 0x004B0FA5
+		// Token: 0x0600CFF4 RID: 53236 RVA: 0x004B60DD File Offset: 0x004B42DD
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static IEnumerator DayTimeTrackerTest()
 		{
@@ -78,7 +78,7 @@ namespace DynamicMusic
 			yield break;
 		}
 
-		// Token: 0x0600CF85 RID: 53125 RVA: 0x004B2DAD File Offset: 0x004B0FAD
+		// Token: 0x0600CFF5 RID: 53237 RVA: 0x004B60E5 File Offset: 0x004B42E5
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static IEnumerator PlayerTrackerTest()
 		{
@@ -94,7 +94,7 @@ namespace DynamicMusic
 			yield break;
 		}
 
-		// Token: 0x0600CF86 RID: 53126 RVA: 0x004B2DB5 File Offset: 0x004B0FB5
+		// Token: 0x0600CFF6 RID: 53238 RVA: 0x004B60ED File Offset: 0x004B42ED
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static IEnumerator SelectorTest()
 		{
@@ -110,7 +110,7 @@ namespace DynamicMusic
 			yield break;
 		}
 
-		// Token: 0x0600CF87 RID: 53127 RVA: 0x004B2DBD File Offset: 0x004B0FBD
+		// Token: 0x0600CFF7 RID: 53239 RVA: 0x004B60F5 File Offset: 0x004B42F5
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static IEnumerator ConductorTest()
 		{
@@ -125,7 +125,7 @@ namespace DynamicMusic
 			yield break;
 		}
 
-		// Token: 0x0600CF88 RID: 53128 RVA: 0x004B2DC5 File Offset: 0x004B0FC5
+		// Token: 0x0600CFF8 RID: 53240 RVA: 0x004B60FD File Offset: 0x004B42FD
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static IEnumerator RealTimeConductorTest()
 		{
@@ -139,13 +139,13 @@ namespace DynamicMusic
 			yield break;
 		}
 
-		// Token: 0x04009D2C RID: 40236
+		// Token: 0x04009D97 RID: 40343
 		public static bool continueTest = false;
 
-		// Token: 0x04009D2D RID: 40237
+		// Token: 0x04009D98 RID: 40344
 		public static bool isFinished = false;
 
-		// Token: 0x04009D2E RID: 40238
+		// Token: 0x04009D99 RID: 40345
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static List<SectionType> sections = new List<SectionType>
 		{

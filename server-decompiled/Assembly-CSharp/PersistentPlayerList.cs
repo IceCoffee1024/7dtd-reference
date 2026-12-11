@@ -4,16 +4,16 @@ using System.Xml;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000906 RID: 2310
+// Token: 0x02000907 RID: 2311
 [Preserve]
 public class PersistentPlayerList
 {
 	// Token: 0x1400004D RID: 77
-	// (add) Token: 0x0600423E RID: 16958 RVA: 0x001A0828 File Offset: 0x0019EA28
-	// (remove) Token: 0x0600423F RID: 16959 RVA: 0x001A085C File Offset: 0x0019EA5C
+	// (add) Token: 0x0600425D RID: 16989 RVA: 0x001A1124 File Offset: 0x0019F324
+	// (remove) Token: 0x0600425E RID: 16990 RVA: 0x001A1158 File Offset: 0x0019F358
 	public static event AllyStore.AllyChangeEvent OnPersistentAllyChangeEvent;
 
-	// Token: 0x06004240 RID: 16960 RVA: 0x001A0890 File Offset: 0x0019EA90
+	// Token: 0x0600425F RID: 16991 RVA: 0x001A118C File Offset: 0x0019F38C
 	public PersistentPlayerList()
 	{
 		this.Players = new ObservableDictionary<PlatformUserIdentifierAbs, PersistentPlayerData>();
@@ -32,7 +32,7 @@ public class PersistentPlayerList
 		};
 	}
 
-	// Token: 0x06004241 RID: 16961 RVA: 0x001A0904 File Offset: 0x0019EB04
+	// Token: 0x06004260 RID: 16992 RVA: 0x001A1200 File Offset: 0x0019F400
 	public void HandlePlayerDetailsUpdate(IPlatformUserData platformUserData, string name)
 	{
 		PersistentPlayerData persistentPlayerData;
@@ -42,7 +42,7 @@ public class PersistentPlayerList
 		}
 	}
 
-	// Token: 0x06004242 RID: 16962 RVA: 0x001A0938 File Offset: 0x0019EB38
+	// Token: 0x06004261 RID: 16993 RVA: 0x001A1234 File Offset: 0x0019F434
 	public void PlaceLandProtectionBlock(Vector3i pos, PlatformUserIdentifierAbs owner)
 	{
 		PersistentPlayerData playerData = this.GetPlayerData(owner);
@@ -62,7 +62,7 @@ public class PersistentPlayerList
 		this.SavePersistentPlayerData();
 	}
 
-	// Token: 0x06004243 RID: 16963 RVA: 0x001A09C8 File Offset: 0x0019EBC8
+	// Token: 0x06004262 RID: 16994 RVA: 0x001A12C4 File Offset: 0x0019F4C4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RemoveExtraLandClaims(PersistentPlayerData owner)
 	{
@@ -85,7 +85,7 @@ public class PersistentPlayerList
 		}
 	}
 
-	// Token: 0x06004244 RID: 16964 RVA: 0x001A0A58 File Offset: 0x0019EC58
+	// Token: 0x06004263 RID: 16995 RVA: 0x001A1354 File Offset: 0x0019F554
 	public void RemoveLandProtectionBlock(Vector3i pos)
 	{
 		PersistentPlayerData persistentPlayerData;
@@ -106,7 +106,7 @@ public class PersistentPlayerList
 		this.SavePersistentPlayerData();
 	}
 
-	// Token: 0x06004245 RID: 16965 RVA: 0x001A0AF0 File Offset: 0x0019ECF0
+	// Token: 0x06004264 RID: 16996 RVA: 0x001A13EC File Offset: 0x0019F5EC
 	public PersistentPlayerData GetLandProtectionBlockOwner(Vector3i pos)
 	{
 		PersistentPlayerData persistentPlayerData;
@@ -114,7 +114,7 @@ public class PersistentPlayerList
 		return persistentPlayerData;
 	}
 
-	// Token: 0x06004246 RID: 16966 RVA: 0x001A0B0D File Offset: 0x0019ED0D
+	// Token: 0x06004265 RID: 16997 RVA: 0x001A1409 File Offset: 0x0019F609
 	public void AddPlayerEventHandler(PersistentPlayerData.PlayerEventHandler handler)
 	{
 		if (this.m_dispatch == null)
@@ -124,13 +124,13 @@ public class PersistentPlayerList
 		this.m_dispatch.Add(handler);
 	}
 
-	// Token: 0x06004247 RID: 16967 RVA: 0x001A0B2E File Offset: 0x0019ED2E
+	// Token: 0x06004266 RID: 16998 RVA: 0x001A142A File Offset: 0x0019F62A
 	public void RemovePlayerEventHandler(PersistentPlayerData.PlayerEventHandler handler)
 	{
 		this.m_dispatch.Remove(handler);
 	}
 
-	// Token: 0x06004248 RID: 16968 RVA: 0x001A0B40 File Offset: 0x0019ED40
+	// Token: 0x06004267 RID: 16999 RVA: 0x001A143C File Offset: 0x0019F63C
 	public void DispatchPlayerEvent(PersistentPlayerData player, PersistentPlayerData otherPlayer, EnumPersistentPlayerDataReason reason)
 	{
 		if (this.m_dispatch != null)
@@ -142,7 +142,7 @@ public class PersistentPlayerList
 		}
 	}
 
-	// Token: 0x06004249 RID: 16969 RVA: 0x001A0B80 File Offset: 0x0019ED80
+	// Token: 0x06004268 RID: 17000 RVA: 0x001A147C File Offset: 0x0019F67C
 	public PersistentPlayerData GetPlayerDataFromEntityID(int _entityId)
 	{
 		PersistentPlayerData persistentPlayerData;
@@ -153,7 +153,7 @@ public class PersistentPlayerList
 		return persistentPlayerData;
 	}
 
-	// Token: 0x0600424A RID: 16970 RVA: 0x001A0BA0 File Offset: 0x0019EDA0
+	// Token: 0x06004269 RID: 17001 RVA: 0x001A149C File Offset: 0x0019F69C
 	public EntityPlayer GetEntityPlayerFromUserId(PlatformUserIdentifierAbs _userIdentifier)
 	{
 		int num;
@@ -168,7 +168,7 @@ public class PersistentPlayerList
 		return null;
 	}
 
-	// Token: 0x0600424B RID: 16971 RVA: 0x001A0BDC File Offset: 0x0019EDDC
+	// Token: 0x0600426A RID: 17002 RVA: 0x001A14D8 File Offset: 0x0019F6D8
 	public PersistentPlayerData GetPlayerData(PlatformUserIdentifierAbs _userIdentifier)
 	{
 		if (_userIdentifier == null)
@@ -183,7 +183,7 @@ public class PersistentPlayerList
 		return persistentPlayerData;
 	}
 
-	// Token: 0x0600424C RID: 16972 RVA: 0x001A0C04 File Offset: 0x0019EE04
+	// Token: 0x0600426B RID: 17003 RVA: 0x001A1500 File Offset: 0x0019F700
 	public PersistentPlayerData CreatePlayerData(PlatformUserIdentifierAbs _primaryId, PlatformUserIdentifierAbs _nativeId, string _playerName, EPlayGroup _playGroup)
 	{
 		PersistentPlayerData persistentPlayerData = new PersistentPlayerData(_primaryId, _nativeId, new AuthoredText(_playerName, _primaryId), _playGroup);
@@ -193,7 +193,7 @@ public class PersistentPlayerList
 		return persistentPlayerData;
 	}
 
-	// Token: 0x0600424D RID: 16973 RVA: 0x001A0C44 File Offset: 0x0019EE44
+	// Token: 0x0600426C RID: 17004 RVA: 0x001A1540 File Offset: 0x0019F740
 	public void UnmapPlayer(PlatformUserIdentifierAbs _userIdentifier)
 	{
 		PersistentPlayerData playerData = this.GetPlayerData(_userIdentifier);
@@ -205,7 +205,7 @@ public class PersistentPlayerList
 		}
 	}
 
-	// Token: 0x0600424E RID: 16974 RVA: 0x001A0C8B File Offset: 0x0019EE8B
+	// Token: 0x0600426D RID: 17005 RVA: 0x001A1587 File Offset: 0x0019F787
 	public void MapPlayer(PersistentPlayerData ppd)
 	{
 		if (ppd.EntityId != -1)
@@ -215,7 +215,7 @@ public class PersistentPlayerList
 		}
 	}
 
-	// Token: 0x0600424F RID: 16975 RVA: 0x001A0CC0 File Offset: 0x0019EEC0
+	// Token: 0x0600426E RID: 17006 RVA: 0x001A15BC File Offset: 0x0019F7BC
 	public void AutoFixNameCollisions()
 	{
 		if (this.EntityToPlayerMap.Count == 0)
@@ -234,14 +234,14 @@ public class PersistentPlayerList
 		GameManager.Instance.persistentPlayers.Players.EntryModified += this.NameCollisionEvent;
 	}
 
-	// Token: 0x06004250 RID: 16976 RVA: 0x001A0D98 File Offset: 0x0019EF98
+	// Token: 0x0600426F RID: 17007 RVA: 0x001A1694 File Offset: 0x0019F894
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void NameCollisionEvent(object _sender, DictionaryChangedEventArgs<PlatformUserIdentifierAbs, PersistentPlayerData> _entry)
 	{
 		GameManager.Instance.persistentPlayers.FixNameCollisions(_entry.Value.PlayerName.AuthoredName.Text);
 	}
 
-	// Token: 0x06004251 RID: 16977 RVA: 0x001A0DC0 File Offset: 0x0019EFC0
+	// Token: 0x06004270 RID: 17008 RVA: 0x001A16BC File Offset: 0x0019F8BC
 	public void FixNameCollisions(string _name)
 	{
 		if (this.EntityToPlayerMap.Count == 0 || _name == null)
@@ -290,7 +290,7 @@ public class PersistentPlayerList
 		}
 	}
 
-	// Token: 0x06004252 RID: 16978 RVA: 0x001A103C File Offset: 0x0019F23C
+	// Token: 0x06004271 RID: 17009 RVA: 0x001A1938 File Offset: 0x0019FB38
 	public void SetPlayerData(PersistentPlayerData ppData)
 	{
 		if (ppData.EntityId == -1)
@@ -309,7 +309,7 @@ public class PersistentPlayerList
 		this.MapPlayer(ppData);
 	}
 
-	// Token: 0x06004253 RID: 16979 RVA: 0x001A10B0 File Offset: 0x0019F2B0
+	// Token: 0x06004272 RID: 17010 RVA: 0x001A19AC File Offset: 0x0019FBAC
 	public PersistentPlayerList NetworkCloneRelevantForPlayer()
 	{
 		PersistentPlayerList persistentPlayerList = new PersistentPlayerList();
@@ -332,7 +332,7 @@ public class PersistentPlayerList
 		return persistentPlayerList;
 	}
 
-	// Token: 0x06004254 RID: 16980 RVA: 0x001A11B8 File Offset: 0x0019F3B8
+	// Token: 0x06004273 RID: 17011 RVA: 0x001A1AB4 File Offset: 0x0019FCB4
 	public bool CleanupPlayers()
 	{
 		List<PersistentPlayerData> list = null;
@@ -368,7 +368,7 @@ public class PersistentPlayerList
 		return list != null;
 	}
 
-	// Token: 0x06004255 RID: 16981 RVA: 0x001A1300 File Offset: 0x0019F500
+	// Token: 0x06004274 RID: 17012 RVA: 0x001A1BFC File Offset: 0x0019FDFC
 	public void SpawnPointRemoved(Vector3i _pos)
 	{
 		foreach (KeyValuePair<PlatformUserIdentifierAbs, PersistentPlayerData> keyValuePair in this.Players)
@@ -381,7 +381,7 @@ public class PersistentPlayerList
 		}
 	}
 
-	// Token: 0x06004256 RID: 16982 RVA: 0x001A1368 File Offset: 0x0019F568
+	// Token: 0x06004275 RID: 17013 RVA: 0x001A1C64 File Offset: 0x0019FE64
 	public void SavePersistentPlayerData()
 	{
 		if (!GameManager.Instance.IsEditMode() && SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -390,7 +390,7 @@ public class PersistentPlayerList
 		}
 	}
 
-	// Token: 0x06004257 RID: 16983 RVA: 0x001A1398 File Offset: 0x0019F598
+	// Token: 0x06004276 RID: 17014 RVA: 0x001A1C94 File Offset: 0x0019FE94
 	public void Write(PooledBinaryWriter stream)
 	{
 		stream.Write(this.Players.Count);
@@ -409,7 +409,7 @@ public class PersistentPlayerList
 		this.Allies.Write(stream);
 	}
 
-	// Token: 0x06004258 RID: 16984 RVA: 0x001A14A0 File Offset: 0x0019F6A0
+	// Token: 0x06004277 RID: 17015 RVA: 0x001A1D9C File Offset: 0x0019FF9C
 	public static PersistentPlayerList Read(PooledBinaryReader stream)
 	{
 		PersistentPlayerList persistentPlayerList = new PersistentPlayerList();
@@ -435,7 +435,7 @@ public class PersistentPlayerList
 		return persistentPlayerList;
 	}
 
-	// Token: 0x06004259 RID: 16985 RVA: 0x001A1558 File Offset: 0x0019F758
+	// Token: 0x06004278 RID: 17016 RVA: 0x001A1E54 File Offset: 0x001A0054
 	public static PersistentPlayerList ReadXML(string filePath)
 	{
 		Log.Out("Loading players.xml");
@@ -508,7 +508,7 @@ public class PersistentPlayerList
 		return persistentPlayerList;
 	}
 
-	// Token: 0x0600425A RID: 16986 RVA: 0x001A1770 File Offset: 0x0019F970
+	// Token: 0x06004279 RID: 17017 RVA: 0x001A206C File Offset: 0x001A026C
 	public void Write(string filePath)
 	{
 		XmlDocument xmlDocument = new XmlDocument();
@@ -523,31 +523,31 @@ public class PersistentPlayerList
 		xmlDocument.SdSave(filePath);
 	}
 
-	// Token: 0x0600425B RID: 16987 RVA: 0x001A1804 File Offset: 0x0019FA04
+	// Token: 0x0600427A RID: 17018 RVA: 0x001A2100 File Offset: 0x001A0300
 	public void Destroy()
 	{
 		PlatformUserManager.DetailsUpdated -= this.HandlePlayerDetailsUpdate;
 	}
 
-	// Token: 0x040035EC RID: 13804
+	// Token: 0x040035FE RID: 13822
 	public const int cCurrentXmlVersion = 1;
 
-	// Token: 0x040035ED RID: 13805
+	// Token: 0x040035FF RID: 13823
 	public ObservableDictionary<PlatformUserIdentifierAbs, PersistentPlayerData> Players;
 
-	// Token: 0x040035EE RID: 13806
+	// Token: 0x04003600 RID: 13824
 	public Dictionary<int, PersistentPlayerData> EntityToPlayerMap;
 
-	// Token: 0x040035EF RID: 13807
+	// Token: 0x04003601 RID: 13825
 	public Dictionary<PlatformUserIdentifierAbs, int> PlayerToEntityMap;
 
-	// Token: 0x040035F0 RID: 13808
+	// Token: 0x04003602 RID: 13826
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<PersistentPlayerData.PlayerEventHandler> m_dispatch;
 
-	// Token: 0x040035F1 RID: 13809
+	// Token: 0x04003603 RID: 13827
 	public Dictionary<Vector3i, PersistentPlayerData> m_lpBlockMap;
 
-	// Token: 0x040035F2 RID: 13810
+	// Token: 0x04003604 RID: 13828
 	public readonly AllyStore Allies;
 }

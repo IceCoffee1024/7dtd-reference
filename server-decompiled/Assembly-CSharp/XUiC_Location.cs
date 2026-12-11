@@ -2,18 +2,18 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F99 RID: 3993
+// Token: 0x02000F9B RID: 3995
 [Preserve]
 public class XUiC_Location : XUiController
 {
-	// Token: 0x06007D6C RID: 32108 RVA: 0x002E23C8 File Offset: 0x002E05C8
+	// Token: 0x06007D92 RID: 32146 RVA: 0x002E3ABC File Offset: 0x002E1CBC
 	public override void Init()
 	{
 		base.Init();
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007D6D RID: 32109 RVA: 0x002F8A10 File Offset: 0x002F6C10
+	// Token: 0x06007D93 RID: 32147 RVA: 0x002FA218 File Offset: 0x002F8418
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -97,14 +97,14 @@ public class XUiC_Location : XUiController
 		}
 	}
 
-	// Token: 0x06007D6E RID: 32110 RVA: 0x002F8CC8 File Offset: 0x002F6EC8
+	// Token: 0x06007D94 RID: 32148 RVA: 0x002FA4D0 File Offset: 0x002F86D0
 	public override void OnClose()
 	{
 		base.OnClose();
 		base.RefreshBindings();
 	}
 
-	// Token: 0x06007D6F RID: 32111 RVA: 0x002F8CD8 File Offset: 0x002F6ED8
+	// Token: 0x06007D95 RID: 32149 RVA: 0x002FA4E0 File Offset: 0x002F86E0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -341,7 +341,7 @@ public class XUiC_Location : XUiController
 		return base.GetBindingValueInternal(ref _value, _bindingName);
 	}
 
-	// Token: 0x06007D70 RID: 32112 RVA: 0x002F93D4 File Offset: 0x002F75D4
+	// Token: 0x06007D96 RID: 32150 RVA: 0x002FABDC File Offset: 0x002F8DDC
 	public override bool ParseAttribute(string name, string value)
 	{
 		bool flag = base.ParseAttribute(name, value);
@@ -364,81 +364,81 @@ public class XUiC_Location : XUiController
 		return flag;
 	}
 
-	// Token: 0x04005CFB RID: 23803
+	// Token: 0x04005D10 RID: 23824
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Prefab lastPrefab;
 
-	// Token: 0x04005CFC RID: 23804
+	// Token: 0x04005D11 RID: 23825
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PrefabInstance lastPrefabInstance;
 
-	// Token: 0x04005CFD RID: 23805
+	// Token: 0x04005D12 RID: 23826
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BiomeDefinition lastBiome;
 
-	// Token: 0x04005CFE RID: 23806
+	// Token: 0x04005D13 RID: 23827
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityPlayerLocal LocalPlayer;
 
-	// Token: 0x04005CFF RID: 23807
+	// Token: 0x04005D14 RID: 23828
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int prefabDiff;
 
-	// Token: 0x04005D00 RID: 23808
+	// Token: 0x04005D15 RID: 23829
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int biomeDiff;
 
-	// Token: 0x04005D01 RID: 23809
+	// Token: 0x04005D16 RID: 23830
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool showBiomeHalf;
 
-	// Token: 0x04005D02 RID: 23810
+	// Token: 0x04005D17 RID: 23831
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color difficultyActiveColor = Color.red;
 
-	// Token: 0x04005D03 RID: 23811
+	// Token: 0x04005D18 RID: 23832
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color biomeActiveColor = new Color(1f, 0.5f, 0f);
 
-	// Token: 0x04005D04 RID: 23812
+	// Token: 0x04005D19 RID: 23833
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color inactiveColor = Color.grey;
 
-	// Token: 0x04005D05 RID: 23813
+	// Token: 0x04005D1A RID: 23834
 	public static XUiC_Location.ShowLocationInfoTypes ShowLocation = XUiC_Location.ShowLocationInfoTypes.Yes;
 
-	// Token: 0x04005D06 RID: 23814
+	// Token: 0x04005D1B RID: 23835
 	[PublicizedFrom(EAccessModifier.Private)]
 	public FastTags<TagGroup.Poi> partTag = FastTags<TagGroup.Poi>.Parse("part");
 
-	// Token: 0x04005D07 RID: 23815
+	// Token: 0x04005D1C RID: 23836
 	[PublicizedFrom(EAccessModifier.Private)]
 	public FastTags<TagGroup.Poi> streetTileTag = FastTags<TagGroup.Poi>.Parse("streettile");
 
-	// Token: 0x04005D08 RID: 23816
+	// Token: 0x04005D1D RID: 23837
 	[PublicizedFrom(EAccessModifier.Private)]
 	public FastTags<TagGroup.Poi> navOnlyTileTag = FastTags<TagGroup.Poi>.Parse("navonly");
 
-	// Token: 0x04005D09 RID: 23817
+	// Token: 0x04005D1E RID: 23838
 	[PublicizedFrom(EAccessModifier.Private)]
 	public FastTags<TagGroup.Poi> hideUITag = FastTags<TagGroup.Poi>.Parse("hideui");
 
-	// Token: 0x04005D0A RID: 23818
+	// Token: 0x04005D1F RID: 23839
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor activeColorFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x04005D0B RID: 23819
+	// Token: 0x04005D20 RID: 23840
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor inactiveColorFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x02000F9A RID: 3994
+	// Token: 0x02000F9C RID: 3996
 	public enum ShowLocationInfoTypes
 	{
-		// Token: 0x04005D0D RID: 23821
+		// Token: 0x04005D22 RID: 23842
 		No,
-		// Token: 0x04005D0E RID: 23822
+		// Token: 0x04005D23 RID: 23843
 		Yes,
-		// Token: 0x04005D0F RID: 23823
+		// Token: 0x04005D24 RID: 23844
 		NameOnly
 	}
 }

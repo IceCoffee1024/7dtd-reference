@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020007B7 RID: 1975
+// Token: 0x020007B8 RID: 1976
 [Preserve]
 public class NetPackageAuthConfirmation : NetPackage
 {
-	// Token: 0x17000631 RID: 1585
-	// (get) Token: 0x06003AB8 RID: 15032 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000630 RID: 1584
+	// (get) Token: 0x06003AD7 RID: 15063 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool FlushQueue
 	{
 		get
@@ -15,8 +15,8 @@ public class NetPackageAuthConfirmation : NetPackage
 		}
 	}
 
-	// Token: 0x17000632 RID: 1586
-	// (get) Token: 0x06003AB9 RID: 15033 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000631 RID: 1585
+	// (get) Token: 0x06003AD8 RID: 15064 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedBeforeAuth
 	{
 		get
@@ -25,24 +25,24 @@ public class NetPackageAuthConfirmation : NetPackage
 		}
 	}
 
-	// Token: 0x06003ABA RID: 15034 RVA: 0x0012B879 File Offset: 0x00129A79
+	// Token: 0x06003AD9 RID: 15065 RVA: 0x0012BD11 File Offset: 0x00129F11
 	public NetPackageAuthConfirmation Setup()
 	{
 		return this;
 	}
 
-	// Token: 0x06003ABB RID: 15035 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06003ADA RID: 15066 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void read(PooledBinaryReader _reader)
 	{
 	}
 
-	// Token: 0x06003ABC RID: 15036 RVA: 0x0017D267 File Offset: 0x0017B467
+	// Token: 0x06003ADB RID: 15067 RVA: 0x0017DB13 File Offset: 0x0017BD13
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
 	}
 
-	// Token: 0x06003ABD RID: 15037 RVA: 0x0017D270 File Offset: 0x0017B470
+	// Token: 0x06003ADC RID: 15068 RVA: 0x0017DB1C File Offset: 0x0017BD1C
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)

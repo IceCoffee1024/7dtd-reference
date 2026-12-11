@@ -3,17 +3,17 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020005C0 RID: 1472
+// Token: 0x020005BF RID: 1471
 [Preserve]
 public class ItemActionMelee : ItemActionAttack
 {
-	// Token: 0x06003011 RID: 12305 RVA: 0x00132DB1 File Offset: 0x00130FB1
+	// Token: 0x06003026 RID: 12326 RVA: 0x00133309 File Offset: 0x00131509
 	public override ItemActionData CreateModifierData(ItemInventoryData _invData, int _indexInEntityOfAction)
 	{
 		return new ItemActionMelee.InventoryDataMelee(_invData, _indexInEntityOfAction);
 	}
 
-	// Token: 0x06003012 RID: 12306 RVA: 0x00132DBA File Offset: 0x00130FBA
+	// Token: 0x06003027 RID: 12327 RVA: 0x00133312 File Offset: 0x00131512
 	public override ItemClass.EnumCrosshairType GetCrosshairType(ItemActionData _actionData)
 	{
 		if (this.isShowOverlay((ItemActionAttackData)_actionData))
@@ -23,7 +23,7 @@ public class ItemActionMelee : ItemActionAttack
 		return ItemClass.EnumCrosshairType.Plus;
 	}
 
-	// Token: 0x06003013 RID: 12307 RVA: 0x00132DD0 File Offset: 0x00130FD0
+	// Token: 0x06003028 RID: 12328 RVA: 0x00133328 File Offset: 0x00131528
 	public override WorldRayHitInfo GetExecuteActionTarget(ItemActionData _actionData)
 	{
 		ItemActionMelee.InventoryDataMelee inventoryDataMelee = (ItemActionMelee.InventoryDataMelee)_actionData;
@@ -69,7 +69,7 @@ public class ItemActionMelee : ItemActionAttack
 		return _actionData.GetUpdatedHitInfo();
 	}
 
-	// Token: 0x06003014 RID: 12308 RVA: 0x00132FCC File Offset: 0x001311CC
+	// Token: 0x06003029 RID: 12329 RVA: 0x00133524 File Offset: 0x00131724
 	public override void ExecuteAction(ItemActionData _actionData, bool _bReleased)
 	{
 		ItemActionMelee.InventoryDataMelee inventoryDataMelee = (ItemActionMelee.InventoryDataMelee)_actionData;
@@ -110,7 +110,7 @@ public class ItemActionMelee : ItemActionAttack
 		this.rayCastDelay = AnimationDelayData.AnimationDelay[inventoryDataMelee.invData.item.HoldType.Value].RayCast;
 	}
 
-	// Token: 0x06003015 RID: 12309 RVA: 0x00133140 File Offset: 0x00131340
+	// Token: 0x0600302A RID: 12330 RVA: 0x00133698 File Offset: 0x00131898
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool isShowOverlay(ItemActionData actionData)
 	{
@@ -126,7 +126,7 @@ public class ItemActionMelee : ItemActionAttack
 		return executeActionTarget.bHitValid && (executeActionTarget.tag == null || !GameUtils.IsBlockOrTerrain(executeActionTarget.tag) || executeActionTarget.hit.distanceSq <= this.BlockRange * this.BlockRange) && (executeActionTarget.tag == null || !executeActionTarget.tag.StartsWith("E_") || executeActionTarget.hit.distanceSq <= this.Range * this.Range);
 	}
 
-	// Token: 0x06003016 RID: 12310 RVA: 0x001331F8 File Offset: 0x001313F8
+	// Token: 0x0600302B RID: 12331 RVA: 0x00133750 File Offset: 0x00131950
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool checkHarvesting(ItemActionData _actionData, out ItemActionAttack.AttackHitInfo myAttackHitInfo)
 	{
@@ -167,14 +167,14 @@ public class ItemActionMelee : ItemActionAttack
 		return false;
 	}
 
-	// Token: 0x06003017 RID: 12311 RVA: 0x001333A4 File Offset: 0x001315A4
+	// Token: 0x0600302C RID: 12332 RVA: 0x001338FC File Offset: 0x00131AFC
 	public override bool IsActionRunning(ItemActionData _actionData)
 	{
 		ItemActionMelee.InventoryDataMelee inventoryDataMelee = (ItemActionMelee.InventoryDataMelee)_actionData;
 		return Time.time - inventoryDataMelee.lastUseTime < this.Delay + 0.1f;
 	}
 
-	// Token: 0x06003018 RID: 12312 RVA: 0x001333D8 File Offset: 0x001315D8
+	// Token: 0x0600302D RID: 12333 RVA: 0x00133930 File Offset: 0x00131B30
 	public override void OnHoldingUpdate(ItemActionData _actionData)
 	{
 		ItemActionMelee.InventoryDataMelee inventoryDataMelee = (ItemActionMelee.InventoryDataMelee)_actionData;
@@ -234,7 +234,7 @@ public class ItemActionMelee : ItemActionAttack
 		}
 	}
 
-	// Token: 0x06003019 RID: 12313 RVA: 0x00133618 File Offset: 0x00131818
+	// Token: 0x0600302E RID: 12334 RVA: 0x00133B70 File Offset: 0x00131D70
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void hitTheTarget(ItemActionMelee.InventoryDataMelee _actionData, WorldRayHitInfo hitInfo, float damageScale)
 	{
@@ -273,30 +273,30 @@ public class ItemActionMelee : ItemActionAttack
 		GameUtils.HarvestOnAttack(_actionData, this.ToolBonuses);
 	}
 
-	// Token: 0x0400250D RID: 9485
+	// Token: 0x04002515 RID: 9493
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float rayCastDelay;
 
-	// Token: 0x020005C1 RID: 1473
+	// Token: 0x020005C0 RID: 1472
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public class InventoryDataMelee : ItemActionAttackData
 	{
-		// Token: 0x0600301B RID: 12315 RVA: 0x0012BE18 File Offset: 0x0012A018
+		// Token: 0x06003030 RID: 12336 RVA: 0x0012C2B0 File Offset: 0x0012A4B0
 		public InventoryDataMelee(ItemInventoryData _invData, int _indexInEntityOfAction)
 			: base(_invData, _indexInEntityOfAction)
 		{
 		}
 
-		// Token: 0x0400250E RID: 9486
+		// Token: 0x04002516 RID: 9494
 		public bool bAttackStarted;
 
-		// Token: 0x0400250F RID: 9487
+		// Token: 0x04002517 RID: 9495
 		public Ray ray;
 
-		// Token: 0x04002510 RID: 9488
+		// Token: 0x04002518 RID: 9496
 		public bool bHarvesting;
 
-		// Token: 0x04002511 RID: 9489
+		// Token: 0x04002519 RID: 9497
 		public bool bFirstHitInARow;
 	}
 }

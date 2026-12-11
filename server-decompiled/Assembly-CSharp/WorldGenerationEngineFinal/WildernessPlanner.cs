@@ -5,22 +5,22 @@ using UnityEngine;
 
 namespace WorldGenerationEngineFinal
 {
-	// Token: 0x0200179A RID: 6042
+	// Token: 0x020017AA RID: 6058
 	public class WildernessPlanner
 	{
-		// Token: 0x0600BB7D RID: 47997 RVA: 0x0045523B File Offset: 0x0045343B
+		// Token: 0x0600BBE3 RID: 48099 RVA: 0x004582C3 File Offset: 0x004564C3
 		public WildernessPlanner(WorldBuilder _worldBuilder)
 		{
 			this.worldBuilder = _worldBuilder;
 		}
 
-		// Token: 0x0600BB7E RID: 47998 RVA: 0x00455255 File Offset: 0x00453455
+		// Token: 0x0600BBE4 RID: 48100 RVA: 0x004582DD File Offset: 0x004564DD
 		public void AddPathInfo(Vector2i _startPos, float _pathRadius)
 		{
 			this.WildernessPathInfos.Add(new WildernessPlanner.WildernessPathInfo(new Vector2i(_startPos), _pathRadius));
 		}
 
-		// Token: 0x0600BB7F RID: 47999 RVA: 0x00455274 File Offset: 0x00453474
+		// Token: 0x0600BBE5 RID: 48101 RVA: 0x004582FC File Offset: 0x004564FC
 		public void Plan(DynamicProperties thisWorldProperties, int worldSeed)
 		{
 			MicroStopwatch microStopwatch = new MicroStopwatch(true);
@@ -75,7 +75,7 @@ namespace WorldGenerationEngineFinal
 			}));
 		}
 
-		// Token: 0x0600BB80 RID: 48000 RVA: 0x00455465 File Offset: 0x00453665
+		// Token: 0x0600BBE6 RID: 48102 RVA: 0x004584ED File Offset: 0x004566ED
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static int GetLowBiasedRandom(GameRandom rnd, int max)
 		{
@@ -83,7 +83,7 @@ namespace WorldGenerationEngineFinal
 			return (int)(randomFloat * randomFloat * (float)max);
 		}
 
-		// Token: 0x0600BB81 RID: 48001 RVA: 0x00455474 File Offset: 0x00453674
+		// Token: 0x0600BBE7 RID: 48103 RVA: 0x004584FC File Offset: 0x004566FC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<StreetTile> GetUnusedWildernessTiles(BiomeType _biome)
 		{
@@ -92,7 +92,7 @@ namespace WorldGenerationEngineFinal
 				select st).ToList<StreetTile>();
 		}
 
-		// Token: 0x0600BB82 RID: 48002 RVA: 0x004554B4 File Offset: 0x004536B4
+		// Token: 0x0600BBE8 RID: 48104 RVA: 0x0045853C File Offset: 0x0045673C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void GetUnusedWildernessTiles(List<StreetTile> _list, List<StreetTile> _resultList)
 		{
@@ -104,7 +104,7 @@ namespace WorldGenerationEngineFinal
 			_resultList.AddRange(orderedEnumerable);
 		}
 
-		// Token: 0x0600BB83 RID: 48003 RVA: 0x0045550C File Offset: 0x0045370C
+		// Token: 0x0600BBE9 RID: 48105 RVA: 0x00458594 File Offset: 0x00456794
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int distanceFromClosestTownship(StreetTile st)
 		{
@@ -120,7 +120,7 @@ namespace WorldGenerationEngineFinal
 			return num;
 		}
 
-		// Token: 0x0600BB84 RID: 48004 RVA: 0x0045558C File Offset: 0x0045378C
+		// Token: 0x0600BBEA RID: 48106 RVA: 0x00458614 File Offset: 0x00456814
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static float distanceSqr(Vector2 pointA, Vector2 pointB)
 		{
@@ -128,40 +128,40 @@ namespace WorldGenerationEngineFinal
 			return vector.x * vector.x + vector.y * vector.y;
 		}
 
-		// Token: 0x04008C02 RID: 35842
+		// Token: 0x04008C64 RID: 35940
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int cWildernessSpawnTries = 20;
 
-		// Token: 0x04008C03 RID: 35843
+		// Token: 0x04008C65 RID: 35941
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly WorldBuilder worldBuilder;
 
-		// Token: 0x04008C04 RID: 35844
+		// Token: 0x04008C66 RID: 35942
 		public readonly List<WildernessPlanner.WildernessPathInfo> WildernessPathInfos = new List<WildernessPlanner.WildernessPathInfo>();
 
-		// Token: 0x0200179B RID: 6043
+		// Token: 0x020017AB RID: 6059
 		public class WildernessPathInfo
 		{
-			// Token: 0x0600BB86 RID: 48006 RVA: 0x004555C5 File Offset: 0x004537C5
+			// Token: 0x0600BBEC RID: 48108 RVA: 0x0045864D File Offset: 0x0045684D
 			public WildernessPathInfo(Vector2i _startPos, float _pathRadius)
 			{
 				this.Position = _startPos;
 				this.PathRadius = _pathRadius;
 			}
 
-			// Token: 0x04008C05 RID: 35845
+			// Token: 0x04008C67 RID: 35943
 			public Vector2i Position;
 
-			// Token: 0x04008C06 RID: 35846
+			// Token: 0x04008C68 RID: 35944
 			public float PathRadius;
 
-			// Token: 0x04008C07 RID: 35847
+			// Token: 0x04008C69 RID: 35945
 			public Path Path;
 
-			// Token: 0x04008C08 RID: 35848
+			// Token: 0x04008C6A RID: 35946
 			public float highwayDistance;
 
-			// Token: 0x04008C09 RID: 35849
+			// Token: 0x04008C6B RID: 35947
 			public Vector2 highwayPoint;
 		}
 	}

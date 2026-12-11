@@ -1,16 +1,16 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020012A2 RID: 4770
+// Token: 0x020012A7 RID: 4775
 public class MovementInput
 {
-	// Token: 0x0600974C RID: 38732 RVA: 0x003906F9 File Offset: 0x0038E8F9
+	// Token: 0x06009781 RID: 38785 RVA: 0x003929B5 File Offset: 0x00390BB5
 	public bool IsMoving()
 	{
 		return Mathf.Abs(this.moveStrafe) > 0.05f || Mathf.Abs(this.moveForward) > 0.05f;
 	}
 
-	// Token: 0x0600974D RID: 38733 RVA: 0x00390724 File Offset: 0x0038E924
+	// Token: 0x06009782 RID: 38786 RVA: 0x003929E0 File Offset: 0x00390BE0
 	public void Clear()
 	{
 		this.moveStrafe = 0f;
@@ -24,7 +24,7 @@ public class MovementInput
 		this.downToggle = false;
 	}
 
-	// Token: 0x0600974E RID: 38734 RVA: 0x00390780 File Offset: 0x0038E980
+	// Token: 0x06009783 RID: 38787 RVA: 0x00392A3C File Offset: 0x00390C3C
 	public void Copy(MovementInput _other)
 	{
 		_other.moveStrafe = this.moveStrafe;
@@ -42,54 +42,54 @@ public class MovementInput
 		_other.bCameraPositionLocked = this.bCameraPositionLocked;
 	}
 
-	// Token: 0x0600974F RID: 38735 RVA: 0x0039082C File Offset: 0x0038EA2C
+	// Token: 0x06009784 RID: 38788 RVA: 0x00392AE8 File Offset: 0x00390CE8
 	public bool Equals(MovementInput _other)
 	{
 		return this.moveStrafe == _other.moveStrafe && this.moveForward == _other.moveForward && this.rotation.Equals(_other.rotation) && this.cameraRotation.Equals(_other.cameraRotation) && this.jump == _other.jump && this.sneak == _other.sneak && this.down == _other.down && this.downToggle == _other.downToggle && this.useItemOnBackAction == _other.useItemOnBackAction && this.running == _other.running;
 	}
 
-	// Token: 0x0400714B RID: 29003
+	// Token: 0x0400716D RID: 29037
 	public float moveStrafe;
 
-	// Token: 0x0400714C RID: 29004
+	// Token: 0x0400716E RID: 29038
 	public float moveForward;
 
-	// Token: 0x0400714D RID: 29005
+	// Token: 0x0400716F RID: 29039
 	public Vector3 rotation;
 
-	// Token: 0x0400714E RID: 29006
+	// Token: 0x04007170 RID: 29040
 	public Vector3 cameraRotation;
 
-	// Token: 0x0400714F RID: 29007
+	// Token: 0x04007171 RID: 29041
 	public float cameraDistance;
 
-	// Token: 0x04007150 RID: 29008
+	// Token: 0x04007172 RID: 29042
 	public bool running;
 
-	// Token: 0x04007151 RID: 29009
+	// Token: 0x04007173 RID: 29043
 	public bool jump;
 
-	// Token: 0x04007152 RID: 29010
+	// Token: 0x04007174 RID: 29044
 	public bool sneak;
 
-	// Token: 0x04007153 RID: 29011
+	// Token: 0x04007175 RID: 29045
 	public bool useItemOnBackAction;
 
-	// Token: 0x04007154 RID: 29012
+	// Token: 0x04007176 RID: 29046
 	public bool down;
 
-	// Token: 0x04007155 RID: 29013
+	// Token: 0x04007177 RID: 29047
 	public bool downToggle;
 
-	// Token: 0x04007156 RID: 29014
+	// Token: 0x04007178 RID: 29048
 	public bool bDetachedCameraMove;
 
-	// Token: 0x04007157 RID: 29015
+	// Token: 0x04007179 RID: 29049
 	public bool bCameraChange;
 
-	// Token: 0x04007158 RID: 29016
+	// Token: 0x0400717A RID: 29050
 	public bool bCameraPositionLocked;
 
-	// Token: 0x04007159 RID: 29017
+	// Token: 0x0400717B RID: 29051
 	public bool lastInputController;
 }

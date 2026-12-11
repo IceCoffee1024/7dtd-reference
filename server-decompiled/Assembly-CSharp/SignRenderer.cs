@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Token: 0x02000AD3 RID: 2771
+// Token: 0x02000AD5 RID: 2773
 public class SignRenderer : MonoBehaviour
 {
 	// Token: 0x17000913 RID: 2323
-	// (get) Token: 0x06005286 RID: 21126 RVA: 0x001F9F0F File Offset: 0x001F810F
+	// (get) Token: 0x060052A9 RID: 21161 RVA: 0x001FAA17 File Offset: 0x001F8C17
 	public Renderer Renderer
 	{
 		get
@@ -16,7 +16,7 @@ public class SignRenderer : MonoBehaviour
 	}
 
 	// Token: 0x17000914 RID: 2324
-	// (get) Token: 0x06005287 RID: 21127 RVA: 0x001F9F17 File Offset: 0x001F8117
+	// (get) Token: 0x060052AA RID: 21162 RVA: 0x001FAA1F File Offset: 0x001F8C1F
 	public bool IsDecal
 	{
 		get
@@ -25,7 +25,7 @@ public class SignRenderer : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06005288 RID: 21128 RVA: 0x001F9F1F File Offset: 0x001F811F
+	// Token: 0x060052AB RID: 21163 RVA: 0x001FAA27 File Offset: 0x001F8C27
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnEnable()
 	{
@@ -35,7 +35,7 @@ public class SignRenderer : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06005289 RID: 21129 RVA: 0x001F9F40 File Offset: 0x001F8140
+	// Token: 0x060052AC RID: 21164 RVA: 0x001FAA48 File Offset: 0x001F8C48
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDisable()
 	{
@@ -45,7 +45,7 @@ public class SignRenderer : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600528A RID: 21130 RVA: 0x001F9F5C File Offset: 0x001F815C
+	// Token: 0x060052AD RID: 21165 RVA: 0x001FAA64 File Offset: 0x001F8C64
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool InitializeAlphaBlendDecal()
 	{
@@ -73,7 +73,7 @@ public class SignRenderer : MonoBehaviour
 		return true;
 	}
 
-	// Token: 0x0600528B RID: 21131 RVA: 0x001FA003 File Offset: 0x001F8203
+	// Token: 0x060052AE RID: 21166 RVA: 0x001FAB0B File Offset: 0x001F8D0B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TeardownDecalIfNeeded()
 	{
@@ -81,7 +81,7 @@ public class SignRenderer : MonoBehaviour
 		this.RemoveDecalCommandBuffer();
 	}
 
-	// Token: 0x0600528C RID: 21132 RVA: 0x001FA018 File Offset: 0x001F8218
+	// Token: 0x060052AF RID: 21167 RVA: 0x001FAB20 File Offset: 0x001F8D20
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BuildDecalCommandBuffer()
 	{
@@ -101,7 +101,7 @@ public class SignRenderer : MonoBehaviour
 		this.targetCamera.AddCommandBuffer(CameraEvent.BeforeLighting, this.decalCommandBuffer);
 	}
 
-	// Token: 0x0600528D RID: 21133 RVA: 0x001FA0D0 File Offset: 0x001F82D0
+	// Token: 0x060052B0 RID: 21168 RVA: 0x001FABD8 File Offset: 0x001F8DD8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RemoveDecalCommandBuffer()
 	{
@@ -117,7 +117,7 @@ public class SignRenderer : MonoBehaviour
 		this.decalCommandBuffer = null;
 	}
 
-	// Token: 0x0600528E RID: 21134 RVA: 0x001FA11D File Offset: 0x001F831D
+	// Token: 0x060052B1 RID: 21169 RVA: 0x001FAC25 File Offset: 0x001F8E25
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetRenderingOn()
 	{
@@ -127,7 +127,7 @@ public class SignRenderer : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600528F RID: 21135 RVA: 0x001FA13C File Offset: 0x001F833C
+	// Token: 0x060052B2 RID: 21170 RVA: 0x001FAC44 File Offset: 0x001F8E44
 	public void SetRenderParameters(MaterialPropertyBlock mpb, SignCanvas.SignBlendMode blendMode = SignCanvas.SignBlendMode.Cutout, Camera alphaBlendCamera = null)
 	{
 		this.renderer.SetPropertyBlock(mpb);
@@ -152,47 +152,47 @@ public class SignRenderer : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0400402B RID: 16427
+	// Token: 0x0400403F RID: 16447
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MeshRenderer renderer;
 
-	// Token: 0x0400402C RID: 16428
+	// Token: 0x04004040 RID: 16448
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Camera targetCamera;
 
-	// Token: 0x0400402D RID: 16429
+	// Token: 0x04004041 RID: 16449
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public SignCanvas.SignBlendMode signBlendMode;
 
-	// Token: 0x0400402E RID: 16430
+	// Token: 0x04004042 RID: 16450
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public CommandBuffer decalCommandBuffer;
 
-	// Token: 0x0400402F RID: 16431
+	// Token: 0x04004043 RID: 16451
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Material signMaterial;
 
-	// Token: 0x04004030 RID: 16432
+	// Token: 0x04004044 RID: 16452
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isDecal;
 
-	// Token: 0x04004031 RID: 16433
+	// Token: 0x04004045 RID: 16453
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const string cAlphaBlendedSignMaterialPath = "@:Entities/Crafting/Materials/sign_decal.mat";
 
-	// Token: 0x04004032 RID: 16434
+	// Token: 0x04004046 RID: 16454
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const CameraEvent cTargetEvent = CameraEvent.BeforeLighting;
 
-	// Token: 0x04004033 RID: 16435
+	// Token: 0x04004047 RID: 16455
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Camera alphaBlendCamera;

@@ -2,30 +2,30 @@
 
 namespace Platform
 {
-	// Token: 0x02001BC7 RID: 7111
+	// Token: 0x02001BD9 RID: 7129
 	public enum EUserAuthenticationResult
 	{
-		// Token: 0x0400A244 RID: 41540
+		// Token: 0x0400A2B0 RID: 41648
 		Ok,
-		// Token: 0x0400A245 RID: 41541
+		// Token: 0x0400A2B1 RID: 41649
 		UserNotConnectedToPlatform,
-		// Token: 0x0400A246 RID: 41542
+		// Token: 0x0400A2B2 RID: 41650
 		NoLicenseOrExpired,
-		// Token: 0x0400A247 RID: 41543
+		// Token: 0x0400A2B3 RID: 41651
 		PlatformBanned,
-		// Token: 0x0400A248 RID: 41544
+		// Token: 0x0400A2B4 RID: 41652
 		LoggedInElseWhere,
-		// Token: 0x0400A249 RID: 41545
+		// Token: 0x0400A2B5 RID: 41653
 		PlatformBanCheckTimedOut,
-		// Token: 0x0400A24A RID: 41546
+		// Token: 0x0400A2B6 RID: 41654
 		AuthTicketCanceled,
-		// Token: 0x0400A24B RID: 41547
+		// Token: 0x0400A2B7 RID: 41655
 		AuthTicketInvalidAlreadyUsed,
-		// Token: 0x0400A24C RID: 41548
+		// Token: 0x0400A2B8 RID: 41656
 		AuthTicketInvalid,
-		// Token: 0x0400A24D RID: 41549
+		// Token: 0x0400A2B9 RID: 41657
 		PublisherIssuedBan,
-		// Token: 0x0400A24E RID: 41550
+		// Token: 0x0400A2BA RID: 41658
 		EosTicketFailed = 50
 	}
 }

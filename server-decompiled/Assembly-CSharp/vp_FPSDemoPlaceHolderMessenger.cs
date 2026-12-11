@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020015D5 RID: 5589
+// Token: 0x020015DA RID: 5594
 public class vp_FPSDemoPlaceHolderMessenger : MonoBehaviour
 {
-	// Token: 0x0600AE5A RID: 44634 RVA: 0x00411162 File Offset: 0x0040F362
+	// Token: 0x0600AE93 RID: 44691 RVA: 0x00413942 File Offset: 0x00411B42
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
@@ -15,7 +15,7 @@ public class vp_FPSDemoPlaceHolderMessenger : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AE5B RID: 44635 RVA: 0x00411190 File Offset: 0x0040F390
+	// Token: 0x0600AE94 RID: 44692 RVA: 0x00413970 File Offset: 0x00411B70
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -56,17 +56,17 @@ public class vp_FPSDemoPlaceHolderMessenger : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0400819B RID: 33179
+	// Token: 0x040081BF RID: 33215
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public vp_FPPlayerEventHandler Player;
 
-	// Token: 0x0400819C RID: 33180
+	// Token: 0x040081C0 RID: 33216
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool m_WasSwingingMaceIn3rdPersonLastFrame;
 
-	// Token: 0x0400819D RID: 33181
+	// Token: 0x040081C1 RID: 33217
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool m_WasClimbingIn3rdPersonLastFrame;

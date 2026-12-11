@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020007D0 RID: 2000
+// Token: 0x020007D1 RID: 2001
 [Preserve]
 public class NetPackageDecoResetWorldChunk : NetPackage
 {
-	// Token: 0x17000649 RID: 1609
-	// (get) Token: 0x06003B3F RID: 15167 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x17000648 RID: 1608
+	// (get) Token: 0x06003B5E RID: 15198 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -15,7 +15,7 @@ public class NetPackageDecoResetWorldChunk : NetPackage
 		}
 	}
 
-	// Token: 0x06003B40 RID: 15168 RVA: 0x0017F06C File Offset: 0x0017D26C
+	// Token: 0x06003B5F RID: 15199 RVA: 0x0017F918 File Offset: 0x0017DB18
 	public NetPackageDecoResetWorldChunk Setup(long _chunkKey)
 	{
 		using (PooledBinaryWriter pooledBinaryWriter = MemoryPools.poolBinaryWriter.AllocSync(false))
@@ -26,21 +26,21 @@ public class NetPackageDecoResetWorldChunk : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003B41 RID: 15169 RVA: 0x0017F0B8 File Offset: 0x0017D2B8
+	// Token: 0x06003B60 RID: 15200 RVA: 0x0017F964 File Offset: 0x0017DB64
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public ~NetPackageDecoResetWorldChunk()
 	{
 		MemoryPools.poolMemoryStream.FreeSync(this.ms);
 	}
 
-	// Token: 0x06003B42 RID: 15170 RVA: 0x0017F0F0 File Offset: 0x0017D2F0
+	// Token: 0x06003B61 RID: 15201 RVA: 0x0017F99C File Offset: 0x0017DB9C
 	public override void read(PooledBinaryReader _br)
 	{
 		int num = _br.ReadInt32();
 		StreamUtils.StreamCopy(_br.BaseStream, this.ms, num, null, true);
 	}
 
-	// Token: 0x06003B43 RID: 15171 RVA: 0x0017F118 File Offset: 0x0017D318
+	// Token: 0x06003B62 RID: 15202 RVA: 0x0017F9C4 File Offset: 0x0017DBC4
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -48,7 +48,7 @@ public class NetPackageDecoResetWorldChunk : NetPackage
 		this.ms.WriteTo(_bw.BaseStream);
 	}
 
-	// Token: 0x06003B44 RID: 15172 RVA: 0x0017F144 File Offset: 0x0017D344
+	// Token: 0x06003B63 RID: 15203 RVA: 0x0017F9F0 File Offset: 0x0017DBF0
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		using (PooledBinaryReader pooledBinaryReader = MemoryPools.poolBinaryReader.AllocSync(false))
@@ -64,7 +64,7 @@ public class NetPackageDecoResetWorldChunk : NetPackage
 		}
 	}
 
-	// Token: 0x04003051 RID: 12369
+	// Token: 0x04003063 RID: 12387
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PooledExpandableMemoryStream ms = MemoryPools.poolMemoryStream.AllocSync(true);
 }

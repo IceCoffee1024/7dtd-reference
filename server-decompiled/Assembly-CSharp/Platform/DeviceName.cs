@@ -2,10 +2,10 @@
 
 namespace Platform
 {
-	// Token: 0x02001BA6 RID: 7078
+	// Token: 0x02001BB8 RID: 7096
 	public static class DeviceName
 	{
-		// Token: 0x0600D3B8 RID: 54200 RVA: 0x004CD898 File Offset: 0x004CBA98
+		// Token: 0x0600D428 RID: 54312 RVA: 0x004D0C88 File Offset: 0x004CEE88
 		public static string GetDeviceName(this DeviceFlag _deviceId)
 		{
 			if (_deviceId <= DeviceFlag.XBoxSeriesS)
@@ -43,22 +43,22 @@ namespace Platform
 			return string.Empty;
 		}
 
-		// Token: 0x0400A1DD RID: 41437
+		// Token: 0x0400A248 RID: 41544
 		public const string StandaloneWindows = "Windows";
 
-		// Token: 0x0400A1DE RID: 41438
+		// Token: 0x0400A249 RID: 41545
 		public const string StandaloneLinux = "Linux";
 
-		// Token: 0x0400A1DF RID: 41439
+		// Token: 0x0400A24A RID: 41546
 		public const string StandaloneOSX = "OSX";
 
-		// Token: 0x0400A1E0 RID: 41440
+		// Token: 0x0400A24B RID: 41547
 		public const string PS5 = "PS5";
 
-		// Token: 0x0400A1E1 RID: 41441
+		// Token: 0x0400A24C RID: 41548
 		public const string XBoxSeriesS = "XBoxSeriesS";
 
-		// Token: 0x0400A1E2 RID: 41442
+		// Token: 0x0400A24D RID: 41549
 		public const string XBoxSeriesX = "XBoxSeriesX";
 	}
 }

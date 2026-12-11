@@ -3,12 +3,12 @@ using InControl;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200112F RID: 4399
+// Token: 0x02001132 RID: 4402
 [XuiXmlAttributeConvertersClass]
 [global::UnityEngine.Scripting.Preserve]
 public static class ParsingConverters
 {
-	// Token: 0x06008B12 RID: 35602 RVA: 0x003514C0 File Offset: 0x0034F6C0
+	// Token: 0x06008B3B RID: 35643 RVA: 0x00352F28 File Offset: 0x00351128
 	[XuiXmlAttributeConverter]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool parseColor(string _inputValue, out Color _outputValue)
@@ -32,7 +32,7 @@ public static class ParsingConverters
 		return true;
 	}
 
-	// Token: 0x06008B13 RID: 35603 RVA: 0x00351514 File Offset: 0x0034F714
+	// Token: 0x06008B3C RID: 35644 RVA: 0x00352F7C File Offset: 0x0035117C
 	[XuiXmlAttributeConverter]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool parseColor32(string _inputValue, out Color32 _outputValue)
@@ -56,7 +56,7 @@ public static class ParsingConverters
 		return true;
 	}
 
-	// Token: 0x06008B14 RID: 35604 RVA: 0x0035156D File Offset: 0x0034F76D
+	// Token: 0x06008B3D RID: 35645 RVA: 0x00352FD5 File Offset: 0x003511D5
 	[XuiXmlAttributeConverter]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool parseStringList(string _inputValue, out string[] _outputValue)
@@ -65,7 +65,7 @@ public static class ParsingConverters
 		return true;
 	}
 
-	// Token: 0x06008B15 RID: 35605 RVA: 0x0035159E File Offset: 0x0034F79E
+	// Token: 0x06008B3E RID: 35646 RVA: 0x00353006 File Offset: 0x00351206
 	[XuiXmlAttributeConverter]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool parseInputAction(string _value, out PlayerAction _outputValue)
@@ -79,7 +79,7 @@ public static class ParsingConverters
 		return _outputValue != null;
 	}
 
-	// Token: 0x06008B16 RID: 35606 RVA: 0x003515CE File Offset: 0x0034F7CE
+	// Token: 0x06008B3F RID: 35647 RVA: 0x00353036 File Offset: 0x00351236
 	[XuiXmlAttributeConverter]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool parseColorToColor32(Color _inputValue, out Color32 _outputValue)
@@ -88,7 +88,7 @@ public static class ParsingConverters
 		return true;
 	}
 
-	// Token: 0x06008B17 RID: 35607 RVA: 0x003515DD File Offset: 0x0034F7DD
+	// Token: 0x06008B40 RID: 35648 RVA: 0x00353045 File Offset: 0x00351245
 	[XuiXmlAttributeConverter]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool parseColor32ToColor(Color32 _inputValue, out Color _outputValue)
@@ -97,7 +97,7 @@ public static class ParsingConverters
 		return true;
 	}
 
-	// Token: 0x06008B18 RID: 35608 RVA: 0x003515EC File Offset: 0x0034F7EC
+	// Token: 0x06008B41 RID: 35649 RVA: 0x00353054 File Offset: 0x00351254
 	[XuiXmlAttributeConverter]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool parseDoubleToFloat(double _inputValue, out float _outputValue)

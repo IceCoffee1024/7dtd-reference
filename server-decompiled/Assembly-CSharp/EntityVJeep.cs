@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020004FA RID: 1274
+// Token: 0x020004F9 RID: 1273
 [Preserve]
 public class EntityVJeep : EntityDriveable
 {
-	// Token: 0x06002972 RID: 10610 RVA: 0x00104F7D File Offset: 0x0010317D
+	// Token: 0x06002983 RID: 10627 RVA: 0x001050FD File Offset: 0x001032FD
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void UpdateWheelsSteering()
 	{

@@ -5,10 +5,10 @@ using UnityEngine;
 
 namespace Platform.Shared
 {
-	// Token: 0x02001D0C RID: 7436
+	// Token: 0x02001D20 RID: 7456
 	public class LocalServerDetect : IServerListInterface
 	{
-		// Token: 0x0600DC3C RID: 56380 RVA: 0x004E9E70 File Offset: 0x004E8070
+		// Token: 0x0600DCC2 RID: 56514 RVA: 0x004ED990 File Offset: 0x004EBB90
 		public LocalServerDetect()
 		{
 			if (GameManager.IsDedicatedServer)
@@ -22,8 +22,8 @@ namespace Platform.Shared
 			};
 		}
 
-		// Token: 0x17001BF5 RID: 7157
-		// (get) Token: 0x0600DC3D RID: 56381 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x17001C0E RID: 7182
+		// (get) Token: 0x0600DCC3 RID: 56515 RVA: 0x00010C96 File Offset: 0x0000EE96
 		public bool IsPrefiltered
 		{
 			get
@@ -32,7 +32,7 @@ namespace Platform.Shared
 			}
 		}
 
-		// Token: 0x0600DC3E RID: 56382 RVA: 0x004E9E91 File Offset: 0x004E8091
+		// Token: 0x0600DCC4 RID: 56516 RVA: 0x004ED9B1 File Offset: 0x004EBBB1
 		public void Init(IPlatform _owner)
 		{
 			if (GameManager.IsDedicatedServer || this.initDone)
@@ -42,14 +42,14 @@ namespace Platform.Shared
 			this.owner = _owner;
 		}
 
-		// Token: 0x0600DC3F RID: 56383 RVA: 0x004E9EAA File Offset: 0x004E80AA
+		// Token: 0x0600DCC5 RID: 56517 RVA: 0x004ED9CA File Offset: 0x004EBBCA
 		public void RegisterGameServerFoundCallback(GameServerFoundCallback _serverFound, MaxResultsReachedCallback _maxResultsCallback, ServerSearchErrorCallback _errorCallback)
 		{
 			this.gameServerFoundCallback = _serverFound;
 		}
 
-		// Token: 0x17001BF6 RID: 7158
-		// (get) Token: 0x0600DC40 RID: 56384 RVA: 0x004E9EB3 File Offset: 0x004E80B3
+		// Token: 0x17001C0F RID: 7183
+		// (get) Token: 0x0600DCC6 RID: 56518 RVA: 0x004ED9D3 File Offset: 0x004EBBD3
 		public bool IsRefreshing
 		{
 			get
@@ -58,7 +58,7 @@ namespace Platform.Shared
 			}
 		}
 
-		// Token: 0x0600DC41 RID: 56385 RVA: 0x004E9EBB File Offset: 0x004E80BB
+		// Token: 0x0600DCC7 RID: 56519 RVA: 0x004ED9DB File Offset: 0x004EBBDB
 		public void StartSearch(IList<IServerListInterface.ServerFilter> _activeFilters)
 		{
 			this.isRefreshing = true;
@@ -68,26 +68,26 @@ namespace Platform.Shared
 			}
 		}
 
-		// Token: 0x0600DC42 RID: 56386 RVA: 0x004E9EDD File Offset: 0x004E80DD
+		// Token: 0x0600DCC8 RID: 56520 RVA: 0x004ED9FD File Offset: 0x004EBBFD
 		public void StopSearch()
 		{
 			this.isRefreshing = false;
 			this.detectCoroutine = null;
 		}
 
-		// Token: 0x0600DC43 RID: 56387 RVA: 0x004E9EED File Offset: 0x004E80ED
+		// Token: 0x0600DCC9 RID: 56521 RVA: 0x004EDA0D File Offset: 0x004EBC0D
 		public void Disconnect()
 		{
 			this.isRefreshing = false;
 		}
 
-		// Token: 0x0600DC44 RID: 56388 RVA: 0x000882A0 File Offset: 0x000864A0
+		// Token: 0x0600DCCA RID: 56522 RVA: 0x000883A8 File Offset: 0x000865A8
 		public void GetSingleServerDetails(GameServerInfo _serverInfo, EServerRelationType _relation, GameServerFoundCallback _callback)
 		{
 			throw new NotImplementedException();
 		}
 
-		// Token: 0x0600DC45 RID: 56389 RVA: 0x004E9EF6 File Offset: 0x004E80F6
+		// Token: 0x0600DCCB RID: 56523 RVA: 0x004EDA16 File Offset: 0x004EBC16
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator detectLocalServers()
 		{
@@ -108,7 +108,7 @@ namespace Platform.Shared
 			yield break;
 		}
 
-		// Token: 0x0600DC46 RID: 56390 RVA: 0x004E9F05 File Offset: 0x004E8105
+		// Token: 0x0600DCCC RID: 56524 RVA: 0x004EDA25 File Offset: 0x004EBC25
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void callback(bool _success, string _message, GameServerInfo _gsi)
 		{
@@ -125,27 +125,27 @@ namespace Platform.Shared
 			gameServerFoundCallback(this.owner, _gsi, EServerRelationType.LAN);
 		}
 
-		// Token: 0x0400A6CB RID: 42699
+		// Token: 0x0400A747 RID: 42823
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool initDone;
 
-		// Token: 0x0400A6CC RID: 42700
+		// Token: 0x0400A748 RID: 42824
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IPlatform owner;
 
-		// Token: 0x0400A6CD RID: 42701
+		// Token: 0x0400A749 RID: 42825
 		[PublicizedFrom(EAccessModifier.Private)]
 		public GameServerFoundCallback gameServerFoundCallback;
 
-		// Token: 0x0400A6CE RID: 42702
+		// Token: 0x0400A74A RID: 42826
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly WaitForSeconds refreshInterval = new WaitForSeconds(3f);
 
-		// Token: 0x0400A6CF RID: 42703
+		// Token: 0x0400A74B RID: 42827
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool isRefreshing;
 
-		// Token: 0x0400A6D0 RID: 42704
+		// Token: 0x0400A74C RID: 42828
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Coroutine detectCoroutine;
 	}

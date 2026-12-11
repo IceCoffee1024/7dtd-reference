@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FC1 RID: 4033
+// Token: 0x02000FC3 RID: 4035
 [Preserve]
 public class XUiC_PartList : XUiC_ItemStackGrid
 {
-	// Token: 0x06007EBD RID: 32445 RVA: 0x00302D50 File Offset: 0x00300F50
+	// Token: 0x06007EE3 RID: 32483 RVA: 0x003045B4 File Offset: 0x003027B4
 	public override void Init()
 	{
 		base.Init();
@@ -16,19 +16,19 @@ public class XUiC_PartList : XUiC_ItemStackGrid
 		}
 	}
 
-	// Token: 0x06007EBE RID: 32446 RVA: 0x000200DA File Offset: 0x0001E2DA
+	// Token: 0x06007EE4 RID: 32484 RVA: 0x0001FF22 File Offset: 0x0001E122
 	public override ItemStack[] GetSlots()
 	{
 		return null;
 	}
 
-	// Token: 0x06007EBF RID: 32447 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06007EE5 RID: 32485 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void UpdateBackend(ItemStack[] stackList)
 	{
 	}
 
-	// Token: 0x06007EC0 RID: 32448 RVA: 0x00302D90 File Offset: 0x00300F90
+	// Token: 0x06007EE6 RID: 32486 RVA: 0x003045F4 File Offset: 0x003027F4
 	public void SetPart(ItemValue part, int index)
 	{
 		XUiC_ItemStack xuiC_ItemStack = this.itemControllers[index];
@@ -47,7 +47,7 @@ public class XUiC_PartList : XUiC_ItemStackGrid
 		this.itemControllers[index].ViewComponent.EventOnHover = false;
 	}
 
-	// Token: 0x06007EC1 RID: 32449 RVA: 0x00302E08 File Offset: 0x00301008
+	// Token: 0x06007EE7 RID: 32487 RVA: 0x0030466C File Offset: 0x0030286C
 	public void SetAmmoSlot(ItemValue ammo, int count)
 	{
 		int num = 5;
@@ -63,14 +63,14 @@ public class XUiC_PartList : XUiC_ItemStackGrid
 		this.itemControllers[num].GreyedOut = false;
 	}
 
-	// Token: 0x06007EC2 RID: 32450 RVA: 0x00302E73 File Offset: 0x00301073
+	// Token: 0x06007EE8 RID: 32488 RVA: 0x003046D7 File Offset: 0x003028D7
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public void SetMainItem(ItemStack itemStack)
 	{
 		this.itemClass = itemStack.itemValue.ItemClass;
 	}
 
-	// Token: 0x04005E04 RID: 24068
+	// Token: 0x04005E19 RID: 24089
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemClass itemClass;
 }

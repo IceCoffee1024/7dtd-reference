@@ -11,16 +11,16 @@ using Unity.XGamingRuntime;
 
 namespace Platform.XBL
 {
-	// Token: 0x02001C5F RID: 7263
+	// Token: 0x02001C71 RID: 7281
 	public class SaveGameProviderGameCore : IPlatformSaveGameProvider, IPlatformSaveGameIOProvider
 	{
-		// Token: 0x0600D75A RID: 55130 RVA: 0x004D45D8 File Offset: 0x004D27D8
+		// Token: 0x0600D7D1 RID: 55249 RVA: 0x004D7C78 File Offset: 0x004D5E78
 		public SaveGameProviderGameCore(long maxStorageSizeBytes = 1073741824L)
 		{
 			this.m_maxStorageSizeBytes = maxStorageSizeBytes;
 		}
 
-		// Token: 0x0600D75B RID: 55131 RVA: 0x004D45F2 File Offset: 0x004D27F2
+		// Token: 0x0600D7D2 RID: 55250 RVA: 0x004D7C92 File Offset: 0x004D5E92
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnUserHandleReady(XUserHandle userHandle)
 		{
@@ -40,7 +40,7 @@ namespace Platform.XBL
 			this.InitializeSaveStorageProvider();
 		}
 
-		// Token: 0x0600D75C RID: 55132 RVA: 0x004D4634 File Offset: 0x004D2834
+		// Token: 0x0600D7D3 RID: 55251 RVA: 0x004D7CD4 File Offset: 0x004D5ED4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void InitializeSaveStorageProvider()
 		{
@@ -50,7 +50,7 @@ namespace Platform.XBL
 			this.m_saveStorageProvider.InitializeAsync(this.m_owner, this.m_maxStorageSizeBytes, this.m_taskScheduler, new OnGameSaveProviderStatusChanged(this.OnGameSaveProviderStatusChanged));
 		}
 
-		// Token: 0x0600D75D RID: 55133 RVA: 0x004D4698 File Offset: 0x004D2898
+		// Token: 0x0600D7D4 RID: 55252 RVA: 0x004D7D38 File Offset: 0x004D5F38
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnGameSaveProviderStatusChanged(ESaveGameProviderStatus status)
 		{
@@ -74,7 +74,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D75E RID: 55134 RVA: 0x004D4714 File Offset: 0x004D2914
+		// Token: 0x0600D7D5 RID: 55253 RVA: 0x004D7DB4 File Offset: 0x004D5FB4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnGameSaveProviderReady()
 		{
@@ -82,7 +82,7 @@ namespace Platform.XBL
 			this.ResumeIO();
 		}
 
-		// Token: 0x0600D75F RID: 55135 RVA: 0x004D4740 File Offset: 0x004D2940
+		// Token: 0x0600D7D6 RID: 55254 RVA: 0x004D7DE0 File Offset: 0x004D5FE0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnApplicationStateChanged(ApplicationState newstate)
 		{
@@ -99,14 +99,14 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D760 RID: 55136 RVA: 0x004D4772 File Offset: 0x004D2972
+		// Token: 0x0600D7D7 RID: 55255 RVA: 0x004D7E12 File Offset: 0x004D6012
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnSuspend()
 		{
 			this.PauseIO();
 		}
 
-		// Token: 0x0600D761 RID: 55137 RVA: 0x004D477C File Offset: 0x004D297C
+		// Token: 0x0600D7D8 RID: 55256 RVA: 0x004D7E1C File Offset: 0x004D601C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnResume()
 		{
@@ -130,7 +130,7 @@ namespace Platform.XBL
 			this.InitializeSaveStorageProvider();
 		}
 
-		// Token: 0x0600D762 RID: 55138 RVA: 0x004D47E0 File Offset: 0x004D29E0
+		// Token: 0x0600D7D9 RID: 55257 RVA: 0x004D7E80 File Offset: 0x004D6080
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void PauseIO()
 		{
@@ -151,7 +151,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D763 RID: 55139 RVA: 0x004D4839 File Offset: 0x004D2A39
+		// Token: 0x0600D7DA RID: 55258 RVA: 0x004D7ED9 File Offset: 0x004D60D9
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void ResumeIO()
 		{
@@ -163,7 +163,7 @@ namespace Platform.XBL
 			this.m_paused = false;
 		}
 
-		// Token: 0x0600D764 RID: 55140 RVA: 0x004D4855 File Offset: 0x004D2A55
+		// Token: 0x0600D7DB RID: 55259 RVA: 0x004D7EF5 File Offset: 0x004D60F5
 		[PublicizedFrom(EAccessModifier.Private)]
 		public SaveGameProviderGameCore.OperationScope CreateOperationScope(string debugIdentifier)
 		{
@@ -177,7 +177,7 @@ namespace Platform.XBL
 			return new SaveGameProviderGameCore.OperationScope(this);
 		}
 
-		// Token: 0x0600D765 RID: 55141 RVA: 0x004D4876 File Offset: 0x004D2A76
+		// Token: 0x0600D7DC RID: 55260 RVA: 0x004D7F16 File Offset: 0x004D6116
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void GetSaveContainerAndRelativePath(SaveDataManagedPath path, out SaveContainer saveContainer, out string relativePath)
 		{
@@ -185,28 +185,28 @@ namespace Platform.XBL
 			relativePath = path.PathRelativeToRoot;
 		}
 
-		// Token: 0x0600D766 RID: 55142 RVA: 0x004D4888 File Offset: 0x004D2A88
+		// Token: 0x0600D7DD RID: 55261 RVA: 0x004D7F28 File Offset: 0x004D6128
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void LogInfo(string text)
 		{
 			Log.Out("[XBL: SaveGameProvider] " + text);
 		}
 
-		// Token: 0x0600D767 RID: 55143 RVA: 0x004D489A File Offset: 0x004D2A9A
+		// Token: 0x0600D7DE RID: 55262 RVA: 0x004D7F3A File Offset: 0x004D613A
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void LogWarning(string text)
 		{
 			Log.Warning("[XBL: SaveGameProvider] " + text);
 		}
 
-		// Token: 0x0600D768 RID: 55144 RVA: 0x004D48AC File Offset: 0x004D2AAC
+		// Token: 0x0600D7DF RID: 55263 RVA: 0x004D7F4C File Offset: 0x004D614C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void LogError(string text)
 		{
 			Log.Error("[XBL: SaveGameProvider] " + text);
 		}
 
-		// Token: 0x0600D769 RID: 55145 RVA: 0x004D4888 File Offset: 0x004D2A88
+		// Token: 0x0600D7E0 RID: 55264 RVA: 0x004D7F28 File Offset: 0x004D6128
 		[Conditional("DEBUG_SAVE_DATA_MANAGER")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void LogTrace(string text)
@@ -214,18 +214,18 @@ namespace Platform.XBL
 			Log.Out("[XBL: SaveGameProvider] " + text);
 		}
 
-		// Token: 0x17001B56 RID: 6998
-		// (get) Token: 0x0600D76A RID: 55146 RVA: 0x004D48BE File Offset: 0x004D2ABE
-		// (set) Token: 0x0600D76B RID: 55147 RVA: 0x004D48C6 File Offset: 0x004D2AC6
+		// Token: 0x17001B6E RID: 7022
+		// (get) Token: 0x0600D7E1 RID: 55265 RVA: 0x004D7F5E File Offset: 0x004D615E
+		// (set) Token: 0x0600D7E2 RID: 55266 RVA: 0x004D7F66 File Offset: 0x004D6166
 		public ESaveGameProviderStatus Status
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x17001B57 RID: 6999
-		// (get) Token: 0x0600D76C RID: 55148 RVA: 0x004D48CF File Offset: 0x004D2ACF
-		// (set) Token: 0x0600D76D RID: 55149 RVA: 0x004D48D7 File Offset: 0x004D2AD7
+		// Token: 0x17001B6F RID: 7023
+		// (get) Token: 0x0600D7E3 RID: 55267 RVA: 0x004D7F6F File Offset: 0x004D616F
+		// (set) Token: 0x0600D7E4 RID: 55268 RVA: 0x004D7F77 File Offset: 0x004D6177
 		public IPlatformSaveGameIOProvider Cache
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
@@ -233,8 +233,8 @@ namespace Platform.XBL
 		}
 
 		// Token: 0x1400012A RID: 298
-		// (add) Token: 0x0600D76E RID: 55150 RVA: 0x004D48E0 File Offset: 0x004D2AE0
-		// (remove) Token: 0x0600D76F RID: 55151 RVA: 0x004D4940 File Offset: 0x004D2B40
+		// (add) Token: 0x0600D7E5 RID: 55269 RVA: 0x004D7F80 File Offset: 0x004D6180
+		// (remove) Token: 0x0600D7E6 RID: 55270 RVA: 0x004D7FE0 File Offset: 0x004D61E0
 		public event Action Initialized
 		{
 			add
@@ -259,7 +259,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D770 RID: 55152 RVA: 0x004D4994 File Offset: 0x004D2B94
+		// Token: 0x0600D7E7 RID: 55271 RVA: 0x004D8034 File Offset: 0x004D6234
 		public void Init(IPlatform _owner)
 		{
 			this.PauseIO();
@@ -272,7 +272,7 @@ namespace Platform.XBL
 			this.Cache = new SaveGameIOProviderFixedRoot(GameIO.GetNormalizedPath(GameIO.GetDeviceLocalUserGameDataDir()) + "Cache");
 		}
 
-		// Token: 0x0600D771 RID: 55153 RVA: 0x004D4A34 File Offset: 0x004D2C34
+		// Token: 0x0600D7E8 RID: 55272 RVA: 0x004D80D4 File Offset: 0x004D62D4
 		public void Destroy()
 		{
 			if (this.m_rootSaveContainer != null)
@@ -305,25 +305,25 @@ namespace Platform.XBL
 			this.m_taskScheduler = null;
 		}
 
-		// Token: 0x0600D772 RID: 55154 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x0600D7E9 RID: 55273 RVA: 0x00010C96 File Offset: 0x0000EE96
 		public bool ShouldBackup()
 		{
 			return false;
 		}
 
-		// Token: 0x0600D773 RID: 55155 RVA: 0x004D4ADE File Offset: 0x004D2CDE
+		// Token: 0x0600D7EA RID: 55274 RVA: 0x004D817E File Offset: 0x004D637E
 		public bool ShouldCommit()
 		{
 			return !this.m_paused;
 		}
 
-		// Token: 0x0600D774 RID: 55156 RVA: 0x004D4AE9 File Offset: 0x004D2CE9
+		// Token: 0x0600D7EB RID: 55275 RVA: 0x004D8189 File Offset: 0x004D6389
 		public double GetCommitProgress()
 		{
 			return 1.0;
 		}
 
-		// Token: 0x0600D775 RID: 55157 RVA: 0x004D4AF4 File Offset: 0x004D2CF4
+		// Token: 0x0600D7EC RID: 55276 RVA: 0x004D8194 File Offset: 0x004D6394
 		public void Flush(bool waitForFlush)
 		{
 			ISaveStorageProvider saveStorageProvider = this.m_saveStorageProvider;
@@ -334,13 +334,13 @@ namespace Platform.XBL
 			saveStorageProvider.Flush(waitForFlush);
 		}
 
-		// Token: 0x0600D776 RID: 55158 RVA: 0x00020119 File Offset: 0x0001E319
+		// Token: 0x0600D7ED RID: 55277 RVA: 0x0001FF61 File Offset: 0x0001E161
 		public bool ShouldLimitSize()
 		{
 			return true;
 		}
 
-		// Token: 0x0600D777 RID: 55159 RVA: 0x004D4B08 File Offset: 0x004D2D08
+		// Token: 0x0600D7EE RID: 55278 RVA: 0x004D81A8 File Offset: 0x004D63A8
 		public void UpdateSizes()
 		{
 			using (this.CreateOperationScope("UpdateSizes"))
@@ -349,7 +349,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D778 RID: 55160 RVA: 0x004D4B54 File Offset: 0x004D2D54
+		// Token: 0x0600D7EF RID: 55279 RVA: 0x004D81F4 File Offset: 0x004D63F4
 		public SaveDataSizes GetSizes()
 		{
 			SaveDataSizes sizes;
@@ -360,7 +360,7 @@ namespace Platform.XBL
 			return sizes;
 		}
 
-		// Token: 0x0600D779 RID: 55161 RVA: 0x004D4BA0 File Offset: 0x004D2DA0
+		// Token: 0x0600D7F0 RID: 55280 RVA: 0x004D8240 File Offset: 0x004D6440
 		public void ManagedFileRead(SaveDataManagedPath path, Stream dest)
 		{
 			using (this.CreateOperationScope("ManagedFileRead"))
@@ -372,7 +372,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D77A RID: 55162 RVA: 0x004D4BF4 File Offset: 0x004D2DF4
+		// Token: 0x0600D7F1 RID: 55281 RVA: 0x004D8294 File Offset: 0x004D6494
 		public void ManagedFileWrite(SaveDataManagedPath path, Stream src)
 		{
 			using (this.CreateOperationScope("ManagedFileWrite"))
@@ -384,7 +384,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D77B RID: 55163 RVA: 0x004D4C48 File Offset: 0x004D2E48
+		// Token: 0x0600D7F2 RID: 55282 RVA: 0x004D82E8 File Offset: 0x004D64E8
 		public void ManagedFileCopy(SaveDataManagedPath sourceFileName, SaveDataManagedPath destFileName, bool overwrite = false)
 		{
 			using (this.CreateOperationScope("ManagedFileCopy"))
@@ -408,7 +408,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D77C RID: 55164 RVA: 0x004D4D00 File Offset: 0x004D2F00
+		// Token: 0x0600D7F3 RID: 55283 RVA: 0x004D83A0 File Offset: 0x004D65A0
 		public void ManagedFileDelete(SaveDataManagedPath path)
 		{
 			using (this.CreateOperationScope("ManagedFileDelete"))
@@ -420,7 +420,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D77D RID: 55165 RVA: 0x004D4D50 File Offset: 0x004D2F50
+		// Token: 0x0600D7F4 RID: 55284 RVA: 0x004D83F0 File Offset: 0x004D65F0
 		public bool ManagedFileExists(SaveDataManagedPath path)
 		{
 			bool flag;
@@ -434,7 +434,7 @@ namespace Platform.XBL
 			return flag;
 		}
 
-		// Token: 0x0600D77E RID: 55166 RVA: 0x004D4DA4 File Offset: 0x004D2FA4
+		// Token: 0x0600D7F5 RID: 55285 RVA: 0x004D8444 File Offset: 0x004D6644
 		public DateTime ManagedFileGetLastWriteTimeUtc(SaveDataManagedPath path)
 		{
 			DateTime lastWriteTimeUtc;
@@ -448,7 +448,7 @@ namespace Platform.XBL
 			return lastWriteTimeUtc;
 		}
 
-		// Token: 0x0600D77F RID: 55167 RVA: 0x004D4DF8 File Offset: 0x004D2FF8
+		// Token: 0x0600D7F6 RID: 55286 RVA: 0x004D8498 File Offset: 0x004D6698
 		public void ManagedFileMove(SaveDataManagedPath sourceFileName, SaveDataManagedPath destFileName)
 		{
 			using (this.CreateOperationScope("ManagedFileMove"))
@@ -475,7 +475,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D780 RID: 55168 RVA: 0x004D4E90 File Offset: 0x004D3090
+		// Token: 0x0600D7F7 RID: 55287 RVA: 0x004D8530 File Offset: 0x004D6730
 		public SdDirectoryInfo ManagedDirectoryCreateDirectory(SaveDataManagedPath path)
 		{
 			SdDirectoryInfo sdDirectoryInfo;
@@ -490,7 +490,7 @@ namespace Platform.XBL
 			return sdDirectoryInfo;
 		}
 
-		// Token: 0x0600D781 RID: 55169 RVA: 0x004D4EF0 File Offset: 0x004D30F0
+		// Token: 0x0600D7F8 RID: 55288 RVA: 0x004D8590 File Offset: 0x004D6790
 		public DateTime ManagedDirectoryGetLastWriteTimeUtc(SaveDataManagedPath path)
 		{
 			DateTime lastWriteTimeUtc;
@@ -504,7 +504,7 @@ namespace Platform.XBL
 			return lastWriteTimeUtc;
 		}
 
-		// Token: 0x0600D782 RID: 55170 RVA: 0x004D4F44 File Offset: 0x004D3144
+		// Token: 0x0600D7F9 RID: 55289 RVA: 0x004D85E4 File Offset: 0x004D67E4
 		public bool ManagedDirectoryExists(SaveDataManagedPath path)
 		{
 			bool flag;
@@ -518,7 +518,7 @@ namespace Platform.XBL
 			return flag;
 		}
 
-		// Token: 0x0600D783 RID: 55171 RVA: 0x004D4F98 File Offset: 0x004D3198
+		// Token: 0x0600D7FA RID: 55290 RVA: 0x004D8638 File Offset: 0x004D6838
 		public IEnumerable<SaveDataManagedPath> ManagedDirectoryEnumerateDirectories(SaveDataManagedPath path, string searchPattern, SearchOption searchOption)
 		{
 			IEnumerable<SaveDataManagedPath> enumerable;
@@ -529,7 +529,7 @@ namespace Platform.XBL
 			return enumerable;
 		}
 
-		// Token: 0x0600D784 RID: 55172 RVA: 0x004D4FE4 File Offset: 0x004D31E4
+		// Token: 0x0600D7FB RID: 55291 RVA: 0x004D8684 File Offset: 0x004D6884
 		public IEnumerable<SaveDataManagedPath> ManagedDirectoryEnumerateFiles(SaveDataManagedPath path, string searchPattern, SearchOption searchOption)
 		{
 			IEnumerable<SaveDataManagedPath> enumerable;
@@ -540,7 +540,7 @@ namespace Platform.XBL
 			return enumerable;
 		}
 
-		// Token: 0x0600D785 RID: 55173 RVA: 0x004D5030 File Offset: 0x004D3230
+		// Token: 0x0600D7FC RID: 55292 RVA: 0x004D86D0 File Offset: 0x004D68D0
 		public IEnumerable<SaveDataManagedPath> ManagedDirectoryEnumerateFileSystemEntries(SaveDataManagedPath path, string searchPattern, SearchOption searchOption)
 		{
 			IEnumerable<SaveDataManagedPath> enumerable;
@@ -551,7 +551,7 @@ namespace Platform.XBL
 			return enumerable;
 		}
 
-		// Token: 0x0600D786 RID: 55174 RVA: 0x004D507C File Offset: 0x004D327C
+		// Token: 0x0600D7FD RID: 55293 RVA: 0x004D871C File Offset: 0x004D691C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerable<SaveDataManagedPath> ManagedDirectoryEnumerateInternal(SaveDataManagedPath path, string searchPattern, SearchOption searchOption, bool includeDirectories, bool includeFiles)
 		{
@@ -562,7 +562,7 @@ namespace Platform.XBL
 			return SaveGameProviderHelper.GetManagedPathsFromBaseAndSubPaths(path, text, enumerable);
 		}
 
-		// Token: 0x0600D787 RID: 55175 RVA: 0x004D50B0 File Offset: 0x004D32B0
+		// Token: 0x0600D7FE RID: 55294 RVA: 0x004D8750 File Offset: 0x004D6950
 		public void ManagedDirectoryDelete(SaveDataManagedPath path, bool recursive)
 		{
 			using (this.CreateOperationScope("ManagedDirectoryDelete"))
@@ -574,7 +574,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D788 RID: 55176 RVA: 0x004D5104 File Offset: 0x004D3304
+		// Token: 0x0600D7FF RID: 55295 RVA: 0x004D87A4 File Offset: 0x004D69A4
 		public long ManagedFileInfoLength(SaveDataManagedPath path)
 		{
 			long num;
@@ -588,7 +588,7 @@ namespace Platform.XBL
 			return num;
 		}
 
-		// Token: 0x0600D789 RID: 55177 RVA: 0x004D5158 File Offset: 0x004D3358
+		// Token: 0x0600D800 RID: 55296 RVA: 0x004D87F8 File Offset: 0x004D69F8
 		public IEnumerable<SdDirectoryInfo> ManagedDirectoryInfoEnumerateDirectories(SaveDataManagedPath path, string searchPattern, SearchOption searchOption)
 		{
 			IEnumerable<SdDirectoryInfo> enumerable;
@@ -600,7 +600,7 @@ namespace Platform.XBL
 			return enumerable;
 		}
 
-		// Token: 0x0600D78A RID: 55178 RVA: 0x004D51C8 File Offset: 0x004D33C8
+		// Token: 0x0600D801 RID: 55297 RVA: 0x004D8868 File Offset: 0x004D6A68
 		public IEnumerable<SdFileInfo> ManagedDirectoryInfoEnumerateFiles(SaveDataManagedPath path, string searchPattern, SearchOption searchOption)
 		{
 			IEnumerable<SdFileInfo> enumerable;
@@ -612,7 +612,7 @@ namespace Platform.XBL
 			return enumerable;
 		}
 
-		// Token: 0x0600D78B RID: 55179 RVA: 0x004D5238 File Offset: 0x004D3438
+		// Token: 0x0600D802 RID: 55298 RVA: 0x004D88D8 File Offset: 0x004D6AD8
 		public IEnumerable<SdFileSystemInfo> ManagedDirectoryInfoEnumerateFileSystemInfos(SaveDataManagedPath path, string searchPattern, SearchOption searchOption)
 		{
 			IEnumerable<SdFileSystemInfo> enumerable;
@@ -634,72 +634,72 @@ namespace Platform.XBL
 			return enumerable;
 		}
 
-		// Token: 0x0400A3A9 RID: 41897
+		// Token: 0x0400A418 RID: 42008
 		[PublicizedFrom(EAccessModifier.Private)]
 		public SingleThreadTaskScheduler m_taskScheduler;
 
-		// Token: 0x0400A3AA RID: 41898
+		// Token: 0x0400A419 RID: 42009
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Action m_initializedDelegate;
 
-		// Token: 0x0400A3AB RID: 41899
+		// Token: 0x0400A41A RID: 42010
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly object m_initializedDelegateLock = new object();
 
-		// Token: 0x0400A3AC RID: 41900
+		// Token: 0x0400A41B RID: 42011
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IPlatform m_owner;
 
-		// Token: 0x0400A3AD RID: 41901
+		// Token: 0x0400A41C RID: 42012
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IApplicationStateController m_appState;
 
-		// Token: 0x0400A3AE RID: 41902
+		// Token: 0x0400A41D RID: 42013
 		[PublicizedFrom(EAccessModifier.Private)]
 		public User m_userClient;
 
-		// Token: 0x0400A3AF RID: 41903
+		// Token: 0x0400A41E RID: 42014
 		[PublicizedFrom(EAccessModifier.Private)]
 		public long m_maxStorageSizeBytes;
 
-		// Token: 0x0400A3B0 RID: 41904
+		// Token: 0x0400A41F RID: 42015
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ISaveStorageProvider m_saveStorageProvider;
 
-		// Token: 0x0400A3B1 RID: 41905
+		// Token: 0x0400A420 RID: 42016
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool m_suspended;
 
-		// Token: 0x0400A3B2 RID: 41906
+		// Token: 0x0400A421 RID: 42017
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool m_paused;
 
-		// Token: 0x0400A3B3 RID: 41907
+		// Token: 0x0400A422 RID: 42018
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int m_operations;
 
-		// Token: 0x0400A3B4 RID: 41908
+		// Token: 0x0400A423 RID: 42019
 		[PublicizedFrom(EAccessModifier.Private)]
 		public SaveContainer m_rootSaveContainer;
 
-		// Token: 0x02001C60 RID: 7264
+		// Token: 0x02001C72 RID: 7282
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly struct OperationScope : IDisposable
 		{
-			// Token: 0x0600D78C RID: 55180 RVA: 0x004D52BC File Offset: 0x004D34BC
+			// Token: 0x0600D803 RID: 55299 RVA: 0x004D895C File Offset: 0x004D6B5C
 			public OperationScope(SaveGameProviderGameCore provider)
 			{
 				this.m_provider = provider;
 				Interlocked.Increment(ref this.m_provider.m_operations);
 			}
 
-			// Token: 0x0600D78D RID: 55181 RVA: 0x004D52D6 File Offset: 0x004D34D6
+			// Token: 0x0600D804 RID: 55300 RVA: 0x004D8976 File Offset: 0x004D6B76
 			public void Dispose()
 			{
 				Interlocked.Decrement(ref this.m_provider.m_operations);
 			}
 
-			// Token: 0x0400A3B7 RID: 41911
+			// Token: 0x0400A426 RID: 42022
 			[PublicizedFrom(EAccessModifier.Private)]
 			public readonly SaveGameProviderGameCore m_provider;
 		}

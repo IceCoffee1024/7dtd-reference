@@ -6,12 +6,12 @@ using Utf8Json;
 
 namespace Webserver.WebAPI.APIs.GameData
 {
-	// Token: 0x02001B47 RID: 6983
+	// Token: 0x02001B59 RID: 7001
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public class EntityClass : AbsRestApi
 	{
-		// Token: 0x0600D1C3 RID: 53699 RVA: 0x004BFBA0 File Offset: 0x004BDDA0
+		// Token: 0x0600D233 RID: 53811 RVA: 0x004C2F00 File Offset: 0x004C1100
 		public EntityClass(Web _parent)
 			: base(null)
 		{
@@ -51,7 +51,7 @@ namespace Webserver.WebAPI.APIs.GameData
 			this.allClassesSerialized = jsonWriter.ToUtf8ByteArray();
 		}
 
-		// Token: 0x0600D1C4 RID: 53700 RVA: 0x004BFCC0 File Offset: 0x004BDEC0
+		// Token: 0x0600D234 RID: 53812 RVA: 0x004C3020 File Offset: 0x004C1220
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void HandleRestGet(RequestContext _context)
 		{
@@ -61,29 +61,29 @@ namespace Webserver.WebAPI.APIs.GameData
 			AbsRestApi.SendEnvelopedResult(_context, ref jsonWriter, HttpStatusCode.OK, null, null, null);
 		}
 
-		// Token: 0x0600D1C5 RID: 53701 RVA: 0x004BCF21 File Offset: 0x004BB121
+		// Token: 0x0600D235 RID: 53813 RVA: 0x004C0281 File Offset: 0x004BE481
 		public override int DefaultPermissionLevel()
 		{
 			return 2000;
 		}
 
-		// Token: 0x04009F13 RID: 40723
+		// Token: 0x04009F7E RID: 40830
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyName = JsonWriter.GetEncodedPropertyNameWithBeginObject("name");
 
-		// Token: 0x04009F14 RID: 40724
+		// Token: 0x04009F7F RID: 40831
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyId = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("id");
 
-		// Token: 0x04009F15 RID: 40725
+		// Token: 0x04009F80 RID: 40832
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyCommandIndex = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("commandId");
 
-		// Token: 0x04009F16 RID: 40726
+		// Token: 0x04009F81 RID: 40833
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyManualSpawnType = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("manualSpawnType");
 
-		// Token: 0x04009F17 RID: 40727
+		// Token: 0x04009F82 RID: 40834
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly byte[] allClassesSerialized;
 	}

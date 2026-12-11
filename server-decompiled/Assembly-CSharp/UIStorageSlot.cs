@@ -5,8 +5,8 @@ using UnityEngine;
 [AddComponentMenu("NGUI/Examples/UI Storage Slot")]
 public class UIStorageSlot : UIItemSlot
 {
-	// Token: 0x1700001A RID: 26
-	// (get) Token: 0x06000170 RID: 368 RVA: 0x0000F371 File Offset: 0x0000D571
+	// Token: 0x17000019 RID: 25
+	// (get) Token: 0x0600016F RID: 367 RVA: 0x0000F1A5 File Offset: 0x0000D3A5
 	public override InvGameItem observedItem
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -20,7 +20,7 @@ public class UIStorageSlot : UIItemSlot
 		}
 	}
 
-	// Token: 0x06000171 RID: 369 RVA: 0x0000F394 File Offset: 0x0000D594
+	// Token: 0x06000170 RID: 368 RVA: 0x0000F1C8 File Offset: 0x0000D3C8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override InvGameItem Replace(InvGameItem item)
 	{

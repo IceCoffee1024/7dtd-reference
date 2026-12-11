@@ -4,10 +4,10 @@ using UnityEngine;
 
 namespace Assets.DuckType.Jiggle
 {
-	// Token: 0x02001DC1 RID: 7617
+	// Token: 0x02001DE7 RID: 7655
 	public class Jiggle : MonoBehaviour
 	{
-		// Token: 0x0600E0D8 RID: 57560 RVA: 0x00501898 File Offset: 0x004FFA98
+		// Token: 0x0600E1B9 RID: 57785 RVA: 0x00506490 File Offset: 0x00504690
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnDrawGizmos()
 		{
@@ -28,7 +28,7 @@ namespace Assets.DuckType.Jiggle
 			}
 		}
 
-		// Token: 0x0600E0D9 RID: 57561 RVA: 0x00501960 File Offset: 0x004FFB60
+		// Token: 0x0600E1BA RID: 57786 RVA: 0x00506558 File Offset: 0x00504758
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnDrawGizmosSelected()
 		{
@@ -70,7 +70,7 @@ namespace Assets.DuckType.Jiggle
 			}
 		}
 
-		// Token: 0x0600E0DA RID: 57562 RVA: 0x00501B28 File Offset: 0x004FFD28
+		// Token: 0x0600E1BB RID: 57787 RVA: 0x00506720 File Offset: 0x00504920
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Start()
 		{
@@ -80,28 +80,28 @@ namespace Assets.DuckType.Jiggle
 			this.m_LastCenterOfMassWorld = base.transform.localToWorldMatrix.MultiplyPoint3x4(this.CenterOfMass);
 		}
 
-		// Token: 0x0600E0DB RID: 57563 RVA: 0x00501B7D File Offset: 0x004FFD7D
+		// Token: 0x0600E1BC RID: 57788 RVA: 0x00506775 File Offset: 0x00504975
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void LateUpdate()
 		{
 			JiggleScheduler.Update(this);
 		}
 
-		// Token: 0x0600E0DC RID: 57564 RVA: 0x00501B85 File Offset: 0x004FFD85
+		// Token: 0x0600E1BD RID: 57789 RVA: 0x0050677D File Offset: 0x0050497D
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnEnable()
 		{
 			JiggleScheduler.Register(this);
 		}
 
-		// Token: 0x0600E0DD RID: 57565 RVA: 0x00501B8D File Offset: 0x004FFD8D
+		// Token: 0x0600E1BE RID: 57790 RVA: 0x00506785 File Offset: 0x00504985
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnDisable()
 		{
 			JiggleScheduler.Deregister(this);
 		}
 
-		// Token: 0x0600E0DE RID: 57566 RVA: 0x00501B98 File Offset: 0x004FFD98
+		// Token: 0x0600E1BF RID: 57791 RVA: 0x00506790 File Offset: 0x00504990
 		public void ScheduledUpdate(float deltaTime)
 		{
 			Quaternion quaternion;
@@ -179,7 +179,7 @@ namespace Assets.DuckType.Jiggle
 			this.m_LastWorldRotation = base.transform.rotation;
 		}
 
-		// Token: 0x0600E0DF RID: 57567 RVA: 0x00501FD0 File Offset: 0x005001D0
+		// Token: 0x0600E1C0 RID: 57792 RVA: 0x00506BC8 File Offset: 0x00504DC8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Vector3 GetHingeNormalWorld()
 		{
@@ -187,7 +187,7 @@ namespace Assets.DuckType.Jiggle
 			return this.GetRestRotationWorld() * vector;
 		}
 
-		// Token: 0x0600E0E0 RID: 57568 RVA: 0x00502054 File Offset: 0x00500254
+		// Token: 0x0600E1C1 RID: 57793 RVA: 0x00506C4C File Offset: 0x00504E4C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Quaternion GetRestRotationWorld()
 		{
@@ -202,7 +202,7 @@ namespace Assets.DuckType.Jiggle
 			return base.transform.parent.rotation * this.m_RestLocalRotation;
 		}
 
-		// Token: 0x0600E0E1 RID: 57569 RVA: 0x005020AC File Offset: 0x005002AC
+		// Token: 0x0600E1C2 RID: 57794 RVA: 0x00506CA4 File Offset: 0x00504EA4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Vector3 GetNoiseVector(Vector3 pos, float scale, float phase)
 		{
@@ -210,7 +210,7 @@ namespace Assets.DuckType.Jiggle
 			return new Vector3(Mathf.PerlinNoise(pos.x, pos.y + phase) - 0.5f, Mathf.PerlinNoise(pos.y, pos.z + phase) - 0.5f, Mathf.PerlinNoise(pos.z, pos.x + phase) - 0.5f);
 		}
 
-		// Token: 0x0600E0E2 RID: 57570 RVA: 0x00502114 File Offset: 0x00500314
+		// Token: 0x0600E1C3 RID: 57795 RVA: 0x00506D0C File Offset: 0x00504F0C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Quaternion GetClosestRotationFromTo(Vector3 from, Vector3 to)
 		{
@@ -218,7 +218,7 @@ namespace Assets.DuckType.Jiggle
 			return base.transform.rotation.FromToRotation(quaternion);
 		}
 
-		// Token: 0x0600E0E3 RID: 57571 RVA: 0x0050214C File Offset: 0x0050034C
+		// Token: 0x0600E1C4 RID: 57796 RVA: 0x00506D44 File Offset: 0x00504F44
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void DrawGizmosArc(Vector3 center, Vector3 startPoint, Vector3 normal, float degrees)
 		{
@@ -232,7 +232,7 @@ namespace Assets.DuckType.Jiggle
 			}
 		}
 
-		// Token: 0x0600E0E4 RID: 57572 RVA: 0x005021A4 File Offset: 0x005003A4
+		// Token: 0x0600E1C5 RID: 57797 RVA: 0x00506D9C File Offset: 0x00504F9C
 		public string DebugString()
 		{
 			return string.Format("{0} - enabled: {1}, m_Initialized: {2}, m_RestLocalRotation: {3}, UseCenterOfMass: {4}, CenterOfMass: {5}, Hinge: {6}, HingeAngle: {7}, UseAngleLimit: {8}, AngleLimit: {9}", new object[]
@@ -250,114 +250,114 @@ namespace Assets.DuckType.Jiggle
 			});
 		}
 
-		// Token: 0x0400AA56 RID: 43606
+		// Token: 0x0400AAF6 RID: 43766
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public const float TORQUE_FACTOR = 0.001f;
 
-		// Token: 0x0400AA57 RID: 43607
+		// Token: 0x0400AAF7 RID: 43767
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public bool m_Initialised;
 
-		// Token: 0x0400AA58 RID: 43608
+		// Token: 0x0400AAF8 RID: 43768
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public Quaternion m_RestLocalRotation;
 
-		// Token: 0x0400AA59 RID: 43609
+		// Token: 0x0400AAF9 RID: 43769
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public Quaternion m_LastWorldRotation;
 
-		// Token: 0x0400AA5A RID: 43610
+		// Token: 0x0400AAFA RID: 43770
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public Quaternion m_Torque = Quaternion.identity;
 
-		// Token: 0x0400AA5B RID: 43611
+		// Token: 0x0400AAFB RID: 43771
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public Vector3 m_LastCenterOfMassWorld;
 
-		// Token: 0x0400AA5C RID: 43612
+		// Token: 0x0400AAFC RID: 43772
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public float m_NoisePhase;
 
-		// Token: 0x0400AA5D RID: 43613
+		// Token: 0x0400AAFD RID: 43773
 		public bool UpdateWithPhysics;
 
-		// Token: 0x0400AA5E RID: 43614
+		// Token: 0x0400AAFE RID: 43774
 		public bool UseCenterOfMass = true;
 
-		// Token: 0x0400AA5F RID: 43615
+		// Token: 0x0400AAFF RID: 43775
 		public Vector3 CenterOfMass = new Vector3(1f, 0f, 0f);
 
-		// Token: 0x0400AA60 RID: 43616
+		// Token: 0x0400AB00 RID: 43776
 		public float CenterOfMassInertia = 1f;
 
-		// Token: 0x0400AA61 RID: 43617
+		// Token: 0x0400AB01 RID: 43777
 		public bool AddWind;
 
-		// Token: 0x0400AA62 RID: 43618
+		// Token: 0x0400AB02 RID: 43778
 		public Vector3 WindDirection = new Vector3(1f, 0f, 0f);
 
-		// Token: 0x0400AA63 RID: 43619
+		// Token: 0x0400AB03 RID: 43779
 		public float WindStrength = 1f;
 
-		// Token: 0x0400AA64 RID: 43620
+		// Token: 0x0400AB04 RID: 43780
 		public bool AddNoise;
 
-		// Token: 0x0400AA65 RID: 43621
+		// Token: 0x0400AB05 RID: 43781
 		public float NoiseStrength = 1f;
 
-		// Token: 0x0400AA66 RID: 43622
+		// Token: 0x0400AB06 RID: 43782
 		public float NoiseScale = 1f;
 
-		// Token: 0x0400AA67 RID: 43623
+		// Token: 0x0400AB07 RID: 43783
 		public float NoiseSpeed = 1f;
 
-		// Token: 0x0400AA68 RID: 43624
+		// Token: 0x0400AB08 RID: 43784
 		public float RotationInertia = 1f;
 
-		// Token: 0x0400AA69 RID: 43625
+		// Token: 0x0400AB09 RID: 43785
 		public float Gravity;
 
-		// Token: 0x0400AA6A RID: 43626
+		// Token: 0x0400AB0A RID: 43786
 		public float SpringStrength = 0.4f;
 
-		// Token: 0x0400AA6B RID: 43627
+		// Token: 0x0400AB0B RID: 43787
 		public float Dampening = 0.4f;
 
-		// Token: 0x0400AA6C RID: 43628
+		// Token: 0x0400AB0C RID: 43788
 		public bool BlendToOriginalRotation;
 
-		// Token: 0x0400AA6D RID: 43629
+		// Token: 0x0400AB0D RID: 43789
 		public bool Hinge;
 
-		// Token: 0x0400AA6E RID: 43630
+		// Token: 0x0400AB0E RID: 43790
 		public float HingeAngle;
 
-		// Token: 0x0400AA6F RID: 43631
+		// Token: 0x0400AB0F RID: 43791
 		public bool UseAngleLimit;
 
-		// Token: 0x0400AA70 RID: 43632
+		// Token: 0x0400AB10 RID: 43792
 		public float AngleLimit = 180f;
 
-		// Token: 0x0400AA71 RID: 43633
+		// Token: 0x0400AB11 RID: 43793
 		public bool UseSoftLimit;
 
-		// Token: 0x0400AA72 RID: 43634
+		// Token: 0x0400AB12 RID: 43794
 		public float SoftLimitInfluence = 0.5f;
 
-		// Token: 0x0400AA73 RID: 43635
+		// Token: 0x0400AB13 RID: 43795
 		public float SoftLimitStrength = 0.5f;
 
-		// Token: 0x0400AA74 RID: 43636
+		// Token: 0x0400AB14 RID: 43796
 		public bool ShowViewportGizmos = true;
 
-		// Token: 0x0400AA75 RID: 43637
+		// Token: 0x0400AB15 RID: 43797
 		public float GizmoScale = 0.1f;
 	}
 }

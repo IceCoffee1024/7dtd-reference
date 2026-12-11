@@ -6,17 +6,17 @@ using UnityEngine.Scripting;
 
 namespace DynamicMusic
 {
-	// Token: 0x02001ABD RID: 6845
+	// Token: 0x02001ACF RID: 6863
 	[Preserve]
 	public abstract class LayeredSection<T> : Section, ISection, IPlayable, IFadeable, ICleanable where T : ILayerMixer, new()
 	{
-		// Token: 0x0600CEFF RID: 52991 RVA: 0x004B2092 File Offset: 0x004B0292
+		// Token: 0x0600CF6F RID: 53103 RVA: 0x004B53CA File Offset: 0x004B35CA
 		public LayeredSection()
 		{
 			this.Mixer = new T();
 		}
 
-		// Token: 0x0600CF00 RID: 52992 RVA: 0x004B20A8 File Offset: 0x004B02A8
+		// Token: 0x0600CF70 RID: 53104 RVA: 0x004B53E0 File Offset: 0x004B35E0
 		public override void Init()
 		{
 			base.Init();
@@ -24,7 +24,7 @@ namespace DynamicMusic
 			this.IsReady = (base.IsInitialized = true);
 		}
 
-		// Token: 0x0600CF01 RID: 52993 RVA: 0x004B20D4 File Offset: 0x004B02D4
+		// Token: 0x0600CF71 RID: 53105 RVA: 0x004B540C File Offset: 0x004B360C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual void Reset()
 		{
@@ -36,7 +36,7 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x0600CF02 RID: 52994 RVA: 0x004B2111 File Offset: 0x004B0311
+		// Token: 0x0600CF72 RID: 53106 RVA: 0x004B5449 File Offset: 0x004B3649
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override IEnumerator PlayCoroutine()
 		{
@@ -49,7 +49,7 @@ namespace DynamicMusic
 			yield break;
 		}
 
-		// Token: 0x0600CF03 RID: 52995 RVA: 0x004B2120 File Offset: 0x004B0320
+		// Token: 0x0600CF73 RID: 53107 RVA: 0x004B5458 File Offset: 0x004B3658
 		public override IEnumerator PreloadRoutine()
 		{
 			Log.Out("Preloading LayeredSection {0} : Type: {1}", new object[]
@@ -62,7 +62,7 @@ namespace DynamicMusic
 			yield break;
 		}
 
-		// Token: 0x0600CF04 RID: 52996 RVA: 0x004B212F File Offset: 0x004B032F
+		// Token: 0x0600CF74 RID: 53108 RVA: 0x004B5467 File Offset: 0x004B3667
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public IEnumerator LoadContentCoroutine()
 		{
@@ -95,7 +95,7 @@ namespace DynamicMusic
 			yield break;
 		}
 
-		// Token: 0x0600CF05 RID: 52997 RVA: 0x004B2140 File Offset: 0x004B0340
+		// Token: 0x0600CF75 RID: 53109 RVA: 0x004B5478 File Offset: 0x004B3678
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual void FillStream(float[] data)
 		{
@@ -111,22 +111,22 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x04009D00 RID: 40192
+		// Token: 0x04009D6B RID: 40299
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly ProfilerMarker s_FillStreamMarker = new ProfilerMarker("DynamicMusic.LayeredSection.FillStream");
 
-		// Token: 0x04009D01 RID: 40193
+		// Token: 0x04009D6C RID: 40300
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly ProfilerMarker s_LoadContentMarker = new ProfilerMarker("DynamicMusic.LayeredSection.LoadContentCoroutine");
 
-		// Token: 0x04009D02 RID: 40194
+		// Token: 0x04009D6D RID: 40301
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public T Mixer;
 
-		// Token: 0x04009D03 RID: 40195
+		// Token: 0x04009D6E RID: 40302
 		public int cursor;
 
-		// Token: 0x04009D04 RID: 40196
+		// Token: 0x04009D6F RID: 40303
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool preloaded;
 	}

@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02001631 RID: 5681
+// Token: 0x02001636 RID: 5686
 [Preserve]
 public class vp_FPWeapon : vp_Weapon
 {
-	// Token: 0x170014D6 RID: 5334
-	// (get) Token: 0x0600B164 RID: 45412 RVA: 0x00422BB7 File Offset: 0x00420DB7
+	// Token: 0x170014DC RID: 5340
+	// (get) Token: 0x0600B19D RID: 45469 RVA: 0x00425397 File Offset: 0x00423597
 	public CameraMatrixOverride CameraMatrixOverride
 	{
 		get
@@ -17,8 +17,8 @@ public class vp_FPWeapon : vp_Weapon
 		}
 	}
 
-	// Token: 0x170014D7 RID: 5335
-	// (get) Token: 0x0600B165 RID: 45413 RVA: 0x00422BBF File Offset: 0x00420DBF
+	// Token: 0x170014DD RID: 5341
+	// (get) Token: 0x0600B19E RID: 45470 RVA: 0x0042539F File Offset: 0x0042359F
 	public GameObject WeaponModel
 	{
 		get
@@ -27,8 +27,8 @@ public class vp_FPWeapon : vp_Weapon
 		}
 	}
 
-	// Token: 0x170014D8 RID: 5336
-	// (get) Token: 0x0600B166 RID: 45414 RVA: 0x00422BC7 File Offset: 0x00420DC7
+	// Token: 0x170014DE RID: 5342
+	// (get) Token: 0x0600B19F RID: 45471 RVA: 0x004253A7 File Offset: 0x004235A7
 	public Vector3 DefaultPosition
 	{
 		get
@@ -37,8 +37,8 @@ public class vp_FPWeapon : vp_Weapon
 		}
 	}
 
-	// Token: 0x170014D9 RID: 5337
-	// (get) Token: 0x0600B167 RID: 45415 RVA: 0x00422BE3 File Offset: 0x00420DE3
+	// Token: 0x170014DF RID: 5343
+	// (get) Token: 0x0600B1A0 RID: 45472 RVA: 0x004253C3 File Offset: 0x004235C3
 	public Vector3 DefaultRotation
 	{
 		get
@@ -47,9 +47,9 @@ public class vp_FPWeapon : vp_Weapon
 		}
 	}
 
-	// Token: 0x170014DA RID: 5338
-	// (get) Token: 0x0600B168 RID: 45416 RVA: 0x00422BFF File Offset: 0x00420DFF
-	// (set) Token: 0x0600B169 RID: 45417 RVA: 0x00422C07 File Offset: 0x00420E07
+	// Token: 0x170014E0 RID: 5344
+	// (get) Token: 0x0600B1A1 RID: 45473 RVA: 0x004253DF File Offset: 0x004235DF
+	// (set) Token: 0x0600B1A2 RID: 45474 RVA: 0x004253E7 File Offset: 0x004235E7
 	public bool DrawRetractionDebugLine
 	{
 		get
@@ -62,8 +62,8 @@ public class vp_FPWeapon : vp_Weapon
 		}
 	}
 
-	// Token: 0x170014DB RID: 5339
-	// (get) Token: 0x0600B16A RID: 45418 RVA: 0x00422C10 File Offset: 0x00420E10
+	// Token: 0x170014E1 RID: 5345
+	// (get) Token: 0x0600B1A3 RID: 45475 RVA: 0x004253F0 File Offset: 0x004235F0
 	public vp_FPPlayerEventHandler FPPlayer
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -77,7 +77,7 @@ public class vp_FPWeapon : vp_Weapon
 		}
 	}
 
-	// Token: 0x0600B16B RID: 45419 RVA: 0x00422C48 File Offset: 0x00420E48
+	// Token: 0x0600B1A4 RID: 45476 RVA: 0x00425428 File Offset: 0x00423628
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Awake()
 	{
@@ -112,7 +112,7 @@ public class vp_FPWeapon : vp_Weapon
 		}
 	}
 
-	// Token: 0x0600B16C RID: 45420 RVA: 0x00422D60 File Offset: 0x00420F60
+	// Token: 0x0600B1A5 RID: 45477 RVA: 0x00425540 File Offset: 0x00423740
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Start()
 	{
@@ -159,7 +159,7 @@ public class vp_FPWeapon : vp_Weapon
 		this.Refresh();
 	}
 
-	// Token: 0x0600B16D RID: 45421 RVA: 0x00423054 File Offset: 0x00421254
+	// Token: 0x0600B1A6 RID: 45478 RVA: 0x00425834 File Offset: 0x00423A34
 	public virtual void InstantiateWeaponModel()
 	{
 		if (this.WeaponPrefab != null)
@@ -181,7 +181,7 @@ public class vp_FPWeapon : vp_Weapon
 		base.CacheRenderers();
 	}
 
-	// Token: 0x0600B16E RID: 45422 RVA: 0x00423128 File Offset: 0x00421328
+	// Token: 0x0600B1A7 RID: 45479 RVA: 0x00425908 File Offset: 0x00423B08
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Init()
 	{
@@ -189,7 +189,7 @@ public class vp_FPWeapon : vp_Weapon
 		this.ScheduleAmbientAnimation();
 	}
 
-	// Token: 0x0600B16F RID: 45423 RVA: 0x00423136 File Offset: 0x00421336
+	// Token: 0x0600B1A8 RID: 45480 RVA: 0x00425916 File Offset: 0x00423B16
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Update()
 	{
@@ -200,7 +200,7 @@ public class vp_FPWeapon : vp_Weapon
 		}
 	}
 
-	// Token: 0x0600B170 RID: 45424 RVA: 0x00423150 File Offset: 0x00421350
+	// Token: 0x0600B1A9 RID: 45481 RVA: 0x00425930 File Offset: 0x00423B30
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void FixedUpdate()
 	{
@@ -218,63 +218,63 @@ public class vp_FPWeapon : vp_Weapon
 		}
 	}
 
-	// Token: 0x0600B171 RID: 45425 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600B1AA RID: 45482 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void LateUpdate()
 	{
 	}
 
-	// Token: 0x0600B172 RID: 45426 RVA: 0x004231A0 File Offset: 0x004213A0
+	// Token: 0x0600B1AB RID: 45483 RVA: 0x00425980 File Offset: 0x00423B80
 	public virtual void AddForce(Vector3 force)
 	{
 		this.m_PositionSpring.AddForce(force);
 	}
 
-	// Token: 0x0600B173 RID: 45427 RVA: 0x004231AE File Offset: 0x004213AE
+	// Token: 0x0600B1AC RID: 45484 RVA: 0x0042598E File Offset: 0x00423B8E
 	public virtual void AddForce(float x, float y, float z)
 	{
 		this.AddForce(new Vector3(x, y, z));
 	}
 
-	// Token: 0x0600B174 RID: 45428 RVA: 0x004231BE File Offset: 0x004213BE
+	// Token: 0x0600B1AD RID: 45485 RVA: 0x0042599E File Offset: 0x00423B9E
 	public virtual void AddForce(Vector3 positional, Vector3 angular)
 	{
 		this.m_PositionSpring.AddForce(positional);
 		this.m_RotationSpring.AddForce(angular);
 	}
 
-	// Token: 0x0600B175 RID: 45429 RVA: 0x004231D8 File Offset: 0x004213D8
+	// Token: 0x0600B1AE RID: 45486 RVA: 0x004259B8 File Offset: 0x00423BB8
 	public virtual void AddForce(float xPos, float yPos, float zPos, float xRot, float yRot, float zRot)
 	{
 		this.AddForce(new Vector3(xPos, yPos, zPos), new Vector3(xRot, yRot, zRot));
 	}
 
-	// Token: 0x0600B176 RID: 45430 RVA: 0x004231F3 File Offset: 0x004213F3
+	// Token: 0x0600B1AF RID: 45487 RVA: 0x004259D3 File Offset: 0x00423BD3
 	public virtual void AddSoftForce(Vector3 force, int frames)
 	{
 		this.m_PositionSpring.AddSoftForce(force, (float)frames);
 	}
 
-	// Token: 0x0600B177 RID: 45431 RVA: 0x00423203 File Offset: 0x00421403
+	// Token: 0x0600B1B0 RID: 45488 RVA: 0x004259E3 File Offset: 0x00423BE3
 	public virtual void AddSoftForce(float x, float y, float z, int frames)
 	{
 		this.AddSoftForce(new Vector3(x, y, z), frames);
 	}
 
-	// Token: 0x0600B178 RID: 45432 RVA: 0x00423215 File Offset: 0x00421415
+	// Token: 0x0600B1B1 RID: 45489 RVA: 0x004259F5 File Offset: 0x00423BF5
 	public virtual void AddSoftForce(Vector3 positional, Vector3 angular, int frames)
 	{
 		this.m_PositionSpring.AddSoftForce(positional, (float)frames);
 		this.m_RotationSpring.AddSoftForce(angular, (float)frames);
 	}
 
-	// Token: 0x0600B179 RID: 45433 RVA: 0x00423233 File Offset: 0x00421433
+	// Token: 0x0600B1B2 RID: 45490 RVA: 0x00425A13 File Offset: 0x00423C13
 	public virtual void AddSoftForce(float xPos, float yPos, float zPos, float xRot, float yRot, float zRot, int frames)
 	{
 		this.AddSoftForce(new Vector3(xPos, yPos, zPos), new Vector3(xRot, yRot, zRot), frames);
 	}
 
-	// Token: 0x0600B17A RID: 45434 RVA: 0x00423250 File Offset: 0x00421450
+	// Token: 0x0600B1B3 RID: 45491 RVA: 0x00425A30 File Offset: 0x00423C30
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void UpdateInput()
 	{
@@ -288,7 +288,7 @@ public class vp_FPWeapon : vp_Weapon
 		this.m_LookInput = Vector3.Max(this.m_LookInput, Vector3.one * -this.RotationMaxInputVelocity);
 	}
 
-	// Token: 0x0600B17B RID: 45435 RVA: 0x00423318 File Offset: 0x00421518
+	// Token: 0x0600B1B4 RID: 45492 RVA: 0x00425AF8 File Offset: 0x00423CF8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void UpdateZoom()
 	{
@@ -308,13 +308,13 @@ public class vp_FPWeapon : vp_Weapon
 		}
 	}
 
-	// Token: 0x0600B17C RID: 45436 RVA: 0x004233A2 File Offset: 0x004215A2
+	// Token: 0x0600B1B5 RID: 45493 RVA: 0x00425B82 File Offset: 0x00423D82
 	public virtual void Zoom()
 	{
 		this.m_FinalZoomTime = Time.time + this.RenderingZoomDamping;
 	}
 
-	// Token: 0x0600B17D RID: 45437 RVA: 0x004233B6 File Offset: 0x004215B6
+	// Token: 0x0600B1B6 RID: 45494 RVA: 0x00425B96 File Offset: 0x00423D96
 	public virtual void SnapZoom()
 	{
 		if (this.m_CameraMatrixOverride != null)
@@ -323,7 +323,7 @@ public class vp_FPWeapon : vp_Weapon
 		}
 	}
 
-	// Token: 0x0600B17E RID: 45438 RVA: 0x004233D8 File Offset: 0x004215D8
+	// Token: 0x0600B1B7 RID: 45495 RVA: 0x00425BB8 File Offset: 0x00423DB8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void UpdateShakes()
 	{
@@ -334,7 +334,7 @@ public class vp_FPWeapon : vp_Weapon
 		}
 	}
 
-	// Token: 0x0600B17F RID: 45439 RVA: 0x0042342C File Offset: 0x0042162C
+	// Token: 0x0600B1B8 RID: 45496 RVA: 0x00425C0C File Offset: 0x00423E0C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void UpdateRetraction(bool firstIteration = true)
 	{
@@ -358,7 +358,7 @@ public class vp_FPWeapon : vp_Weapon
 		}
 	}
 
-	// Token: 0x0600B180 RID: 45440 RVA: 0x004235A0 File Offset: 0x004217A0
+	// Token: 0x0600B1B9 RID: 45497 RVA: 0x00425D80 File Offset: 0x00423F80
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void UpdateBob()
 	{
@@ -386,7 +386,7 @@ public class vp_FPWeapon : vp_Weapon
 		this.m_LastBobSpeed = this.m_BobSpeed;
 	}
 
-	// Token: 0x0600B181 RID: 45441 RVA: 0x0042381C File Offset: 0x00421A1C
+	// Token: 0x0600B1BA RID: 45498 RVA: 0x00425FFC File Offset: 0x004241FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void UpdateEarthQuake()
 	{
@@ -406,7 +406,7 @@ public class vp_FPWeapon : vp_Weapon
 		this.AddForce(new Vector3(0f, 0f, -vector.z * 0.015f), new Vector3(vector.y * 2f, -vector.x, vector.x * 2f));
 	}
 
-	// Token: 0x0600B182 RID: 45442 RVA: 0x004238B8 File Offset: 0x00421AB8
+	// Token: 0x0600B1BB RID: 45499 RVA: 0x00426098 File Offset: 0x00424298
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void UpdateSprings()
 	{
@@ -418,7 +418,7 @@ public class vp_FPWeapon : vp_Weapon
 		this.m_RotationSpring2.FixedUpdate();
 	}
 
-	// Token: 0x0600B183 RID: 45443 RVA: 0x00423908 File Offset: 0x00421B08
+	// Token: 0x0600B1BC RID: 45500 RVA: 0x004260E8 File Offset: 0x004242E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateLookDown()
 	{
@@ -466,7 +466,7 @@ public class vp_FPWeapon : vp_Weapon
 		this.m_WeaponGroupTransform.localEulerAngles -= vp_MathUtility.NaNSafeVector3(new Vector3(Mathf.DeltaAngle(this.m_RotationSpring.State.x, this.m_CurrentRotRestState.x), Mathf.DeltaAngle(this.m_RotationSpring.State.y, this.m_CurrentRotRestState.y), Mathf.DeltaAngle(this.m_RotationSpring.State.z, this.m_CurrentRotRestState.z)) * (this.m_LookDownPitch * this.LookDownRotationSpringPower), default(Vector3));
 	}
 
-	// Token: 0x0600B184 RID: 45444 RVA: 0x00423D80 File Offset: 0x00421F80
+	// Token: 0x0600B1BD RID: 45501 RVA: 0x00426560 File Offset: 0x00424760
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void UpdateStep()
 	{
@@ -493,7 +493,7 @@ public class vp_FPWeapon : vp_Weapon
 		this.m_BobWasElevating = flag;
 	}
 
-	// Token: 0x0600B185 RID: 45445 RVA: 0x00423F0C File Offset: 0x0042210C
+	// Token: 0x0600B1BE RID: 45502 RVA: 0x004266EC File Offset: 0x004248EC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void UpdateSwaying()
 	{
@@ -530,7 +530,7 @@ public class vp_FPWeapon : vp_Weapon
 		this.m_RotationSpring.AddForce(new Vector3(-Mathf.Abs(vector.x * (this.RotationStrafeSway.x * 0.16f)), -(vector.x * (this.RotationStrafeSway.y * 0.16f)), vector.x * (this.RotationStrafeSway.z * 0.16f)));
 	}
 
-	// Token: 0x0600B186 RID: 45446 RVA: 0x004242B8 File Offset: 0x004224B8
+	// Token: 0x0600B1BF RID: 45503 RVA: 0x00426A98 File Offset: 0x00424C98
 	public virtual void ResetSprings(float positionReset, float rotationReset, float positionPauseTime = 0f, float rotationPauseTime = 0f)
 	{
 		this.m_PositionSpring.State = Vector3.Lerp(this.m_PositionSpring.State, this.m_PositionSpring.RestState, positionReset);
@@ -555,14 +555,14 @@ public class vp_FPWeapon : vp_Weapon
 		}
 	}
 
-	// Token: 0x0600B187 RID: 45447 RVA: 0x004243B5 File Offset: 0x004225B5
+	// Token: 0x0600B1C0 RID: 45504 RVA: 0x00426B95 File Offset: 0x00424D95
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Vector3 SmoothStep(Vector3 from, Vector3 to, float amount)
 	{
 		return new Vector3(Mathf.SmoothStep(from.x, to.x, amount), Mathf.SmoothStep(from.y, to.y, amount), Mathf.SmoothStep(from.z, to.z, amount));
 	}
 
-	// Token: 0x0600B188 RID: 45448 RVA: 0x004243F4 File Offset: 0x004225F4
+	// Token: 0x0600B1C1 RID: 45505 RVA: 0x00426BD4 File Offset: 0x00424DD4
 	public override void Refresh()
 	{
 		if (!Application.isPlaying)
@@ -620,7 +620,7 @@ public class vp_FPWeapon : vp_Weapon
 		}
 	}
 
-	// Token: 0x0600B189 RID: 45449 RVA: 0x004246FF File Offset: 0x004228FF
+	// Token: 0x0600B1C2 RID: 45506 RVA: 0x00426EDF File Offset: 0x004250DF
 	public override void Activate()
 	{
 		base.Activate();
@@ -632,7 +632,7 @@ public class vp_FPWeapon : vp_Weapon
 		this.SetPivotVisible(false);
 	}
 
-	// Token: 0x0600B18A RID: 45450 RVA: 0x0042473B File Offset: 0x0042293B
+	// Token: 0x0600B1C3 RID: 45507 RVA: 0x00426F1B File Offset: 0x0042511B
 	public override void Deactivate()
 	{
 		this.m_Wielded = false;
@@ -642,7 +642,7 @@ public class vp_FPWeapon : vp_Weapon
 		}
 	}
 
-	// Token: 0x0600B18B RID: 45451 RVA: 0x0042476C File Offset: 0x0042296C
+	// Token: 0x0600B1C4 RID: 45508 RVA: 0x00426F4C File Offset: 0x0042514C
 	public virtual void SnapPivot()
 	{
 		if (this.m_PositionSpring != null)
@@ -668,7 +668,7 @@ public class vp_FPWeapon : vp_Weapon
 		base.Transform.localEulerAngles = this.RotationPivot;
 	}
 
-	// Token: 0x0600B18C RID: 45452 RVA: 0x00424859 File Offset: 0x00422A59
+	// Token: 0x0600B1C5 RID: 45509 RVA: 0x00427039 File Offset: 0x00425239
 	public virtual void SetPivotVisible(bool visible)
 	{
 		if (this.m_Pivot == null)
@@ -678,7 +678,7 @@ public class vp_FPWeapon : vp_Weapon
 		vp_Utility.Activate(this.m_Pivot.gameObject, visible);
 	}
 
-	// Token: 0x0600B18D RID: 45453 RVA: 0x0042487B File Offset: 0x00422A7B
+	// Token: 0x0600B1C6 RID: 45510 RVA: 0x0042705B File Offset: 0x0042525B
 	public virtual void SnapToExit()
 	{
 		this.RotationOffset = this.RotationExitOffset;
@@ -687,7 +687,7 @@ public class vp_FPWeapon : vp_Weapon
 		this.SnapPivot();
 	}
 
-	// Token: 0x0600B18E RID: 45454 RVA: 0x004248A4 File Offset: 0x00422AA4
+	// Token: 0x0600B1C7 RID: 45511 RVA: 0x00427084 File Offset: 0x00425284
 	public override void SnapSprings()
 	{
 		base.SnapSprings();
@@ -723,7 +723,7 @@ public class vp_FPWeapon : vp_Weapon
 		}
 	}
 
-	// Token: 0x0600B18F RID: 45455 RVA: 0x004249F4 File Offset: 0x00422BF4
+	// Token: 0x0600B1C8 RID: 45512 RVA: 0x004271D4 File Offset: 0x004253D4
 	public override void StopSprings()
 	{
 		if (this.m_PositionSpring != null)
@@ -744,7 +744,7 @@ public class vp_FPWeapon : vp_Weapon
 		}
 	}
 
-	// Token: 0x0600B190 RID: 45456 RVA: 0x00424A54 File Offset: 0x00422C54
+	// Token: 0x0600B1C9 RID: 45513 RVA: 0x00427234 File Offset: 0x00425434
 	public override void Wield(bool isWielding = true)
 	{
 		if (isWielding)
@@ -772,7 +772,7 @@ public class vp_FPWeapon : vp_Weapon
 		}
 	}
 
-	// Token: 0x0600B191 RID: 45457 RVA: 0x00424B7C File Offset: 0x00422D7C
+	// Token: 0x0600B1CA RID: 45514 RVA: 0x0042735C File Offset: 0x0042555C
 	public virtual void ScheduleAmbientAnimation()
 	{
 		if (this.AnimationAmbient.Count == 0 || !vp_Utility.IsActive(base.gameObject))
@@ -793,7 +793,7 @@ public class vp_FPWeapon : vp_Weapon
 		}, this.m_AnimationAmbientTimer);
 	}
 
-	// Token: 0x0600B192 RID: 45458 RVA: 0x00424BD8 File Offset: 0x00422DD8
+	// Token: 0x0600B1CB RID: 45515 RVA: 0x004273B8 File Offset: 0x004255B8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnMessage_FallImpact(float impact)
 	{
@@ -807,36 +807,36 @@ public class vp_FPWeapon : vp_Weapon
 		}
 	}
 
-	// Token: 0x0600B193 RID: 45459 RVA: 0x00424C45 File Offset: 0x00422E45
+	// Token: 0x0600B1CC RID: 45516 RVA: 0x00427425 File Offset: 0x00425625
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnMessage_HeadImpact(float impact)
 	{
 		this.AddForce(Vector3.zero, Vector3.forward * (impact * 20f) * Time.timeScale);
 	}
 
-	// Token: 0x0600B194 RID: 45460 RVA: 0x00424C6D File Offset: 0x00422E6D
+	// Token: 0x0600B1CD RID: 45517 RVA: 0x0042744D File Offset: 0x0042564D
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnMessage_CameraGroundStomp(float impact)
 	{
 		this.AddForce(Vector3.zero, new Vector3(-0.25f, 0f, 0f) * impact);
 	}
 
-	// Token: 0x0600B195 RID: 45461 RVA: 0x00424C94 File Offset: 0x00422E94
+	// Token: 0x0600B1CE RID: 45518 RVA: 0x00427474 File Offset: 0x00425674
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnMessage_CameraBombShake(float impact)
 	{
 		this.AddForce(Vector3.zero, new Vector3(-0.3f, 0.1f, 0.5f) * impact);
 	}
 
-	// Token: 0x0600B196 RID: 45462 RVA: 0x00424CBB File Offset: 0x00422EBB
+	// Token: 0x0600B1CF RID: 45519 RVA: 0x0042749B File Offset: 0x0042569B
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnMessage_CameraToggle3rdPerson()
 	{
 		this.RefreshWeaponModel();
 	}
 
-	// Token: 0x170014DC RID: 5340
-	// (get) Token: 0x0600B197 RID: 45463 RVA: 0x00424CC4 File Offset: 0x00422EC4
+	// Token: 0x170014E2 RID: 5346
+	// (get) Token: 0x0600B1D0 RID: 45520 RVA: 0x004274A4 File Offset: 0x004256A4
 	public override Vector3 OnValue_AimDirection
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -854,306 +854,306 @@ public class vp_FPWeapon : vp_Weapon
 		}
 	}
 
-	// Token: 0x04008485 RID: 33925
+	// Token: 0x040084A9 RID: 33961
 	public GameObject WeaponPrefab;
 
-	// Token: 0x04008486 RID: 33926
+	// Token: 0x040084AA RID: 33962
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public CharacterController Controller;
 
-	// Token: 0x04008487 RID: 33927
+	// Token: 0x040084AB RID: 33963
 	public float RenderingZoomDamping = 0.5f;
 
-	// Token: 0x04008488 RID: 33928
+	// Token: 0x040084AC RID: 33964
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public float m_FinalZoomTime;
 
-	// Token: 0x04008489 RID: 33929
+	// Token: 0x040084AD RID: 33965
 	public float RenderingFieldOfView = 75f;
 
-	// Token: 0x0400848A RID: 33930
+	// Token: 0x040084AE RID: 33966
 	public float originalRenderingFieldOfView;
 
-	// Token: 0x0400848B RID: 33931
+	// Token: 0x040084AF RID: 33967
 	public Vector2 RenderingClippingPlanes = new Vector2(0.01f, 10f);
 
-	// Token: 0x0400848C RID: 33932
+	// Token: 0x040084B0 RID: 33968
 	public float RenderingZScale = 1f;
 
-	// Token: 0x0400848D RID: 33933
+	// Token: 0x040084B1 RID: 33969
 	public float PositionSpringStiffness = 0.01f;
 
-	// Token: 0x0400848E RID: 33934
+	// Token: 0x040084B2 RID: 33970
 	public float PositionSpringDamping = 0.25f;
 
-	// Token: 0x0400848F RID: 33935
+	// Token: 0x040084B3 RID: 33971
 	public float PositionFallRetract = 1f;
 
-	// Token: 0x04008490 RID: 33936
+	// Token: 0x040084B4 RID: 33972
 	public float PositionPivotSpringStiffness = 0.01f;
 
-	// Token: 0x04008491 RID: 33937
+	// Token: 0x040084B5 RID: 33973
 	public float PositionPivotSpringDamping = 0.25f;
 
-	// Token: 0x04008492 RID: 33938
+	// Token: 0x040084B6 RID: 33974
 	public float PositionKneeling = 0.06f;
 
-	// Token: 0x04008493 RID: 33939
+	// Token: 0x040084B7 RID: 33975
 	public int PositionKneelingSoftness = 1;
 
-	// Token: 0x04008494 RID: 33940
+	// Token: 0x040084B8 RID: 33976
 	public Vector3 PositionWalkSlide = new Vector3(0.5f, 0.75f, 0.5f);
 
-	// Token: 0x04008495 RID: 33941
+	// Token: 0x040084B9 RID: 33977
 	public Vector3 PositionPivot = Vector3.zero;
 
-	// Token: 0x04008496 RID: 33942
+	// Token: 0x040084BA RID: 33978
 	public Vector3 RotationPivot = Vector3.zero;
 
-	// Token: 0x04008497 RID: 33943
+	// Token: 0x040084BB RID: 33979
 	public float PositionInputVelocityScale = 1f;
 
-	// Token: 0x04008498 RID: 33944
-	public float PositionMaxInputVelocity = 25f;
-
-	// Token: 0x04008499 RID: 33945
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public vp_Spring m_PositionSpring;
-
-	// Token: 0x0400849A RID: 33946
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public vp_Spring m_PositionPivotSpring;
-
-	// Token: 0x0400849B RID: 33947
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public vp_Spring m_RotationPivotSpring;
-
-	// Token: 0x0400849C RID: 33948
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public CameraMatrixOverride m_CameraMatrixOverride;
-
-	// Token: 0x0400849D RID: 33949
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public GameObject m_WeaponGroup;
-
-	// Token: 0x0400849E RID: 33950
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public GameObject m_Pivot;
-
-	// Token: 0x0400849F RID: 33951
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public Transform m_WeaponGroupTransform;
-
-	// Token: 0x040084A0 RID: 33952
-	public float RotationSpringStiffness = 0.01f;
-
-	// Token: 0x040084A1 RID: 33953
-	public float RotationSpringDamping = 0.25f;
-
-	// Token: 0x040084A2 RID: 33954
-	public float RotationPivotSpringStiffness = 0.01f;
-
-	// Token: 0x040084A3 RID: 33955
-	public float RotationPivotSpringDamping = 0.25f;
-
-	// Token: 0x040084A4 RID: 33956
-	public float RotationKneeling;
-
-	// Token: 0x040084A5 RID: 33957
-	public int RotationKneelingSoftness = 1;
-
-	// Token: 0x040084A6 RID: 33958
-	public Vector3 RotationLookSway = new Vector3(1f, 0.7f, 0f);
-
-	// Token: 0x040084A7 RID: 33959
-	public Vector3 RotationStrafeSway = new Vector3(0.3f, 1f, 1.5f);
-
-	// Token: 0x040084A8 RID: 33960
-	public Vector3 RotationFallSway = new Vector3(1f, -0.5f, -3f);
-
-	// Token: 0x040084A9 RID: 33961
-	public float RotationSlopeSway = 0.5f;
-
-	// Token: 0x040084AA RID: 33962
-	public float RotationInputVelocityScale = 1f;
-
-	// Token: 0x040084AB RID: 33963
-	public float RotationMaxInputVelocity = 15f;
-
-	// Token: 0x040084AC RID: 33964
-	public Vector3 RotationFallSwayAbsoluteSpringLimit = new Vector3(0f, 0f, 3f);
-
-	// Token: 0x040084AD RID: 33965
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public vp_Spring m_RotationSpring;
-
-	// Token: 0x040084AE RID: 33966
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public Vector3 m_SwayVel = Vector3.zero;
-
-	// Token: 0x040084AF RID: 33967
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public Vector3 m_FallSway = Vector3.zero;
-
-	// Token: 0x040084B0 RID: 33968
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public Vector3 m_FallSwaySpringLimit = Vector3.zero;
-
-	// Token: 0x040084B1 RID: 33969
-	public float RetractionDistance;
-
-	// Token: 0x040084B2 RID: 33970
-	public Vector2 RetractionOffset = new Vector2(0f, 0f);
-
-	// Token: 0x040084B3 RID: 33971
-	public float RetractionRelaxSpeed = 0.25f;
-
-	// Token: 0x040084B4 RID: 33972
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public bool m_DrawRetractionDebugLine;
-
-	// Token: 0x040084B5 RID: 33973
-	public float ShakeSpeed = 0.05f;
-
-	// Token: 0x040084B6 RID: 33974
-	public Vector3 ShakeAmplitude = new Vector3(0.25f, 0f, 2f);
-
-	// Token: 0x040084B7 RID: 33975
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public Vector3 m_Shake = Vector3.zero;
-
-	// Token: 0x040084B8 RID: 33976
-	public Vector4 BobRate = new Vector4(0.9f, 0.45f, 0f, 0f);
-
-	// Token: 0x040084B9 RID: 33977
-	public Vector4 BobAmplitude = new Vector4(0.35f, 0.5f, 0f, 0f);
-
-	// Token: 0x040084BA RID: 33978
-	public float BobInputVelocityScale = 1f;
-
-	// Token: 0x040084BB RID: 33979
-	public float BobMaxInputVelocity = 100f;
-
 	// Token: 0x040084BC RID: 33980
-	public bool BobRequireGroundContact = true;
+	public float PositionMaxInputVelocity = 25f;
 
 	// Token: 0x040084BD RID: 33981
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public float m_LastBobSpeed;
+	public vp_Spring m_PositionSpring;
 
 	// Token: 0x040084BE RID: 33982
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public Vector4 m_CurrentBobAmp = Vector4.zero;
+	public vp_Spring m_PositionPivotSpring;
 
 	// Token: 0x040084BF RID: 33983
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public Vector4 m_CurrentBobVal = Vector4.zero;
+	public vp_Spring m_RotationPivotSpring;
 
 	// Token: 0x040084C0 RID: 33984
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public float m_BobSpeed;
+	public CameraMatrixOverride m_CameraMatrixOverride;
 
 	// Token: 0x040084C1 RID: 33985
-	public Vector3 StepPositionForce = new Vector3(0f, -0.0012f, -0.0012f);
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public GameObject m_WeaponGroup;
 
 	// Token: 0x040084C2 RID: 33986
-	public Vector3 StepRotationForce = new Vector3(0f, 0f, 0f);
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public GameObject m_Pivot;
 
 	// Token: 0x040084C3 RID: 33987
-	public int StepSoftness = 4;
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Transform m_WeaponGroupTransform;
 
 	// Token: 0x040084C4 RID: 33988
-	public float StepMinVelocity;
+	public float RotationSpringStiffness = 0.01f;
 
 	// Token: 0x040084C5 RID: 33989
-	public float StepPositionBalance;
+	public float RotationSpringDamping = 0.25f;
 
 	// Token: 0x040084C6 RID: 33990
-	public float StepRotationBalance;
+	public float RotationPivotSpringStiffness = 0.01f;
 
 	// Token: 0x040084C7 RID: 33991
-	public float StepForceScale = 1f;
+	public float RotationPivotSpringDamping = 0.25f;
 
 	// Token: 0x040084C8 RID: 33992
+	public float RotationKneeling;
+
+	// Token: 0x040084C9 RID: 33993
+	public int RotationKneelingSoftness = 1;
+
+	// Token: 0x040084CA RID: 33994
+	public Vector3 RotationLookSway = new Vector3(1f, 0.7f, 0f);
+
+	// Token: 0x040084CB RID: 33995
+	public Vector3 RotationStrafeSway = new Vector3(0.3f, 1f, 1.5f);
+
+	// Token: 0x040084CC RID: 33996
+	public Vector3 RotationFallSway = new Vector3(1f, -0.5f, -3f);
+
+	// Token: 0x040084CD RID: 33997
+	public float RotationSlopeSway = 0.5f;
+
+	// Token: 0x040084CE RID: 33998
+	public float RotationInputVelocityScale = 1f;
+
+	// Token: 0x040084CF RID: 33999
+	public float RotationMaxInputVelocity = 15f;
+
+	// Token: 0x040084D0 RID: 34000
+	public Vector3 RotationFallSwayAbsoluteSpringLimit = new Vector3(0f, 0f, 3f);
+
+	// Token: 0x040084D1 RID: 34001
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public vp_Spring m_RotationSpring;
+
+	// Token: 0x040084D2 RID: 34002
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Vector3 m_SwayVel = Vector3.zero;
+
+	// Token: 0x040084D3 RID: 34003
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Vector3 m_FallSway = Vector3.zero;
+
+	// Token: 0x040084D4 RID: 34004
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Vector3 m_FallSwaySpringLimit = Vector3.zero;
+
+	// Token: 0x040084D5 RID: 34005
+	public float RetractionDistance;
+
+	// Token: 0x040084D6 RID: 34006
+	public Vector2 RetractionOffset = new Vector2(0f, 0f);
+
+	// Token: 0x040084D7 RID: 34007
+	public float RetractionRelaxSpeed = 0.25f;
+
+	// Token: 0x040084D8 RID: 34008
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public bool m_DrawRetractionDebugLine;
+
+	// Token: 0x040084D9 RID: 34009
+	public float ShakeSpeed = 0.05f;
+
+	// Token: 0x040084DA RID: 34010
+	public Vector3 ShakeAmplitude = new Vector3(0.25f, 0f, 2f);
+
+	// Token: 0x040084DB RID: 34011
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Vector3 m_Shake = Vector3.zero;
+
+	// Token: 0x040084DC RID: 34012
+	public Vector4 BobRate = new Vector4(0.9f, 0.45f, 0f, 0f);
+
+	// Token: 0x040084DD RID: 34013
+	public Vector4 BobAmplitude = new Vector4(0.35f, 0.5f, 0f, 0f);
+
+	// Token: 0x040084DE RID: 34014
+	public float BobInputVelocityScale = 1f;
+
+	// Token: 0x040084DF RID: 34015
+	public float BobMaxInputVelocity = 100f;
+
+	// Token: 0x040084E0 RID: 34016
+	public bool BobRequireGroundContact = true;
+
+	// Token: 0x040084E1 RID: 34017
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public float m_LastBobSpeed;
+
+	// Token: 0x040084E2 RID: 34018
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Vector4 m_CurrentBobAmp = Vector4.zero;
+
+	// Token: 0x040084E3 RID: 34019
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Vector4 m_CurrentBobVal = Vector4.zero;
+
+	// Token: 0x040084E4 RID: 34020
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public float m_BobSpeed;
+
+	// Token: 0x040084E5 RID: 34021
+	public Vector3 StepPositionForce = new Vector3(0f, -0.0012f, -0.0012f);
+
+	// Token: 0x040084E6 RID: 34022
+	public Vector3 StepRotationForce = new Vector3(0f, 0f, 0f);
+
+	// Token: 0x040084E7 RID: 34023
+	public int StepSoftness = 4;
+
+	// Token: 0x040084E8 RID: 34024
+	public float StepMinVelocity;
+
+	// Token: 0x040084E9 RID: 34025
+	public float StepPositionBalance;
+
+	// Token: 0x040084EA RID: 34026
+	public float StepRotationBalance;
+
+	// Token: 0x040084EB RID: 34027
+	public float StepForceScale = 1f;
+
+	// Token: 0x040084EC RID: 34028
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public float m_LastUpBob;
 
-	// Token: 0x040084C9 RID: 33993
+	// Token: 0x040084ED RID: 34029
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public bool m_BobWasElevating;
 
-	// Token: 0x040084CA RID: 33994
+	// Token: 0x040084EE RID: 34030
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Vector3 m_PosStep = Vector3.zero;
 
-	// Token: 0x040084CB RID: 33995
+	// Token: 0x040084EF RID: 34031
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Vector3 m_RotStep = Vector3.zero;
 
-	// Token: 0x040084CC RID: 33996
+	// Token: 0x040084F0 RID: 34032
 	public bool LookDownActive;
 
-	// Token: 0x040084CD RID: 33997
+	// Token: 0x040084F1 RID: 34033
 	public float LookDownYawLimit = 60f;
 
-	// Token: 0x040084CE RID: 33998
+	// Token: 0x040084F2 RID: 34034
 	public Vector3 LookDownPositionOffsetMiddle = new Vector3(0.32f, -0.37f, 0.78f);
 
-	// Token: 0x040084CF RID: 33999
+	// Token: 0x040084F3 RID: 34035
 	public Vector3 LookDownPositionOffsetLeft = new Vector3(0.27f, -0.31f, 0.7f);
 
-	// Token: 0x040084D0 RID: 34000
+	// Token: 0x040084F4 RID: 34036
 	public Vector3 LookDownPositionOffsetRight = new Vector3(0.6f, -0.41f, 0.86f);
 
-	// Token: 0x040084D1 RID: 34001
+	// Token: 0x040084F5 RID: 34037
 	public float LookDownPositionSpringPower = 1f;
 
-	// Token: 0x040084D2 RID: 34002
+	// Token: 0x040084F6 RID: 34038
 	public Vector3 LookDownRotationOffsetMiddle = new Vector3(-3.9f, 2.24f, 4.69f);
 
-	// Token: 0x040084D3 RID: 34003
+	// Token: 0x040084F7 RID: 34039
 	public Vector3 LookDownRotationOffsetLeft = new Vector3(-7f, -10.5f, 15.6f);
 
-	// Token: 0x040084D4 RID: 34004
+	// Token: 0x040084F8 RID: 34040
 	public Vector3 LookDownRotationOffsetRight = new Vector3(-9.2f, -9.8f, 48.84f);
 
-	// Token: 0x040084D5 RID: 34005
+	// Token: 0x040084F9 RID: 34041
 	public float LookDownRotationSpringPower = 1f;
 
-	// Token: 0x040084D6 RID: 34006
+	// Token: 0x040084FA RID: 34042
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Vector3 m_CurrentPosRestState = Vector3.zero;
 
-	// Token: 0x040084D7 RID: 34007
+	// Token: 0x040084FB RID: 34043
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Vector3 m_CurrentRotRestState = Vector3.zero;
 
-	// Token: 0x040084D8 RID: 34008
+	// Token: 0x040084FC RID: 34044
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public AnimationCurve m_LookDownCurve = new AnimationCurve(new Keyframe[]
@@ -1163,66 +1163,66 @@ public class vp_FPWeapon : vp_Weapon
 		new Keyframe(1f, 1f)
 	});
 
-	// Token: 0x040084D9 RID: 34009
+	// Token: 0x040084FD RID: 34045
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public float m_LookDownPitch;
 
-	// Token: 0x040084DA RID: 34010
+	// Token: 0x040084FE RID: 34046
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public float m_LookDownYaw;
 
-	// Token: 0x040084DB RID: 34011
+	// Token: 0x040084FF RID: 34047
 	public AudioClip SoundWield;
 
-	// Token: 0x040084DC RID: 34012
+	// Token: 0x04008500 RID: 34048
 	public AudioClip SoundUnWield;
 
-	// Token: 0x040084DD RID: 34013
+	// Token: 0x04008501 RID: 34049
 	public AnimationClip AnimationWield;
 
-	// Token: 0x040084DE RID: 34014
+	// Token: 0x04008502 RID: 34050
 	public AnimationClip AnimationUnWield;
 
-	// Token: 0x040084DF RID: 34015
+	// Token: 0x04008503 RID: 34051
 	public List<global::UnityEngine.Object> AnimationAmbient = new List<global::UnityEngine.Object>();
 
-	// Token: 0x040084E0 RID: 34016
+	// Token: 0x04008504 RID: 34052
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public List<bool> m_AmbAnimPlayed = new List<bool>();
 
-	// Token: 0x040084E1 RID: 34017
+	// Token: 0x04008505 RID: 34053
 	public Vector2 AmbientInterval = new Vector2(2.5f, 7.5f);
 
-	// Token: 0x040084E2 RID: 34018
+	// Token: 0x04008506 RID: 34054
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public int m_CurrentAmbientAnimation;
 
-	// Token: 0x040084E3 RID: 34019
+	// Token: 0x04008507 RID: 34055
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_Timer.Handle m_AnimationAmbientTimer = new vp_Timer.Handle();
 
-	// Token: 0x040084E4 RID: 34020
+	// Token: 0x04008508 RID: 34056
 	public Vector3 PositionExitOffset = new Vector3(0f, -1f, 0f);
 
-	// Token: 0x040084E5 RID: 34021
+	// Token: 0x04008509 RID: 34057
 	public Vector3 RotationExitOffset = new Vector3(40f, 0f, 0f);
 
-	// Token: 0x040084E6 RID: 34022
+	// Token: 0x0400850A RID: 34058
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Vector2 m_LookInput = Vector2.zero;
 
-	// Token: 0x040084E7 RID: 34023
+	// Token: 0x0400850B RID: 34059
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public const float LOOKDOWNSPEED = 2f;
 
-	// Token: 0x040084E8 RID: 34024
+	// Token: 0x0400850C RID: 34060
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public vp_FPPlayerEventHandler m_FPPlayer;

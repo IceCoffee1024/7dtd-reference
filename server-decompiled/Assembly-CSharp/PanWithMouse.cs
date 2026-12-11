@@ -5,7 +5,7 @@ using UnityEngine;
 [AddComponentMenu("NGUI/Examples/Pan With Mouse")]
 public class PanWithMouse : MonoBehaviour
 {
-	// Token: 0x060001B9 RID: 441 RVA: 0x000103C3 File Offset: 0x0000E5C3
+	// Token: 0x060001B8 RID: 440 RVA: 0x000101F7 File Offset: 0x0000E3F7
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
@@ -13,7 +13,7 @@ public class PanWithMouse : MonoBehaviour
 		this.mStart = this.mTrans.localRotation;
 	}
 
-	// Token: 0x060001BA RID: 442 RVA: 0x000103E4 File Offset: 0x0000E5E4
+	// Token: 0x060001B9 RID: 441 RVA: 0x00010218 File Offset: 0x0000E418
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{

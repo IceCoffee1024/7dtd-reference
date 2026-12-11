@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02000BC9 RID: 3017
+// Token: 0x02000BCA RID: 3018
 public class SharedChunkObserverCache
 {
 	// Token: 0x1700099D RID: 2461
-	// (get) Token: 0x06005A9D RID: 23197 RVA: 0x0022FA58 File Offset: 0x0022DC58
+	// (get) Token: 0x06005ABD RID: 23229 RVA: 0x00230D50 File Offset: 0x0022EF50
 	public IThreadingSemantics ThreadingSemantics
 	{
 		get
@@ -15,7 +15,7 @@ public class SharedChunkObserverCache
 		}
 	}
 
-	// Token: 0x06005A9E RID: 23198 RVA: 0x0022FA60 File Offset: 0x0022DC60
+	// Token: 0x06005ABE RID: 23230 RVA: 0x00230D58 File Offset: 0x0022EF58
 	public SharedChunkObserverCache(ChunkManager _chunkManager, int _viewDim, IThreadingSemantics _threadingSemantics)
 	{
 		this.chunkManager = _chunkManager;
@@ -23,7 +23,7 @@ public class SharedChunkObserverCache
 		this.threadingSemantics = _threadingSemantics;
 	}
 
-	// Token: 0x06005A9F RID: 23199 RVA: 0x0022FA88 File Offset: 0x0022DC88
+	// Token: 0x06005ABF RID: 23231 RVA: 0x00230D80 File Offset: 0x0022EF80
 	public ISharedChunkObserver GetSharedObserverForChunk(Vector2i chunkPos)
 	{
 		return this.threadingSemantics.Synchronize<SharedChunkObserverCache.SharedChunkObserver>(delegate
@@ -46,7 +46,7 @@ public class SharedChunkObserverCache
 		});
 	}
 
-	// Token: 0x06005AA0 RID: 23200 RVA: 0x0022FAC0 File Offset: 0x0022DCC0
+	// Token: 0x06005AC0 RID: 23232 RVA: 0x00230DB8 File Offset: 0x0022EFB8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void removeChunkObserver(SharedChunkObserverCache.SharedChunkObserver observer)
 	{
@@ -60,27 +60,27 @@ public class SharedChunkObserverCache
 		this.chunkManager.RemoveChunkObserver(observer.chunkRef);
 	}
 
-	// Token: 0x04004675 RID: 18037
+	// Token: 0x04004686 RID: 18054
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IThreadingSemantics threadingSemantics;
 
-	// Token: 0x04004676 RID: 18038
+	// Token: 0x04004687 RID: 18055
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<Vector2i, SharedChunkObserverCache.SharedChunkObserver> observers = new Dictionary<Vector2i, SharedChunkObserverCache.SharedChunkObserver>();
 
-	// Token: 0x04004677 RID: 18039
+	// Token: 0x04004688 RID: 18056
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ChunkManager chunkManager;
 
-	// Token: 0x04004678 RID: 18040
+	// Token: 0x04004689 RID: 18057
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int viewDim;
 
-	// Token: 0x02000BCA RID: 3018
+	// Token: 0x02000BCB RID: 3019
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class SharedChunkObserver : ISharedChunkObserver, IDisposable
 	{
-		// Token: 0x06005AA1 RID: 23201 RVA: 0x0022FB0E File Offset: 0x0022DD0E
+		// Token: 0x06005AC1 RID: 23233 RVA: 0x00230E06 File Offset: 0x0022F006
 		public SharedChunkObserver(SharedChunkObserverCache _cache, ChunkManager.ChunkObserver _chunkRef, SharedChunkObserverCache.SharedChunkObserver.RemoveObserver _removeObserverDelegate, Vector2i _chunkPos)
 		{
 			this.cache = _cache;
@@ -90,7 +90,7 @@ public class SharedChunkObserverCache
 			this.refCount = 1;
 		}
 
-		// Token: 0x06005AA2 RID: 23202 RVA: 0x0022FB3A File Offset: 0x0022DD3A
+		// Token: 0x06005AC2 RID: 23234 RVA: 0x00230E32 File Offset: 0x0022F032
 		public void Reference()
 		{
 			if (this.cache.ThreadingSemantics.InterlockedAdd(ref this.refCount, 1) < 2)
@@ -99,7 +99,7 @@ public class SharedChunkObserverCache
 			}
 		}
 
-		// Token: 0x06005AA3 RID: 23203 RVA: 0x0022FB61 File Offset: 0x0022DD61
+		// Token: 0x06005AC3 RID: 23235 RVA: 0x00230E59 File Offset: 0x0022F059
 		public void Dispose()
 		{
 			if (this.cache.ThreadingSemantics.InterlockedAdd(ref this.refCount, -1) == 0)
@@ -109,7 +109,7 @@ public class SharedChunkObserverCache
 		}
 
 		// Token: 0x1700099E RID: 2462
-		// (get) Token: 0x06005AA4 RID: 23204 RVA: 0x0022FB88 File Offset: 0x0022DD88
+		// (get) Token: 0x06005AC4 RID: 23236 RVA: 0x00230E80 File Offset: 0x0022F080
 		public Vector2i ChunkPos
 		{
 			get
@@ -119,7 +119,7 @@ public class SharedChunkObserverCache
 		}
 
 		// Token: 0x1700099F RID: 2463
-		// (get) Token: 0x06005AA5 RID: 23205 RVA: 0x0022FB90 File Offset: 0x0022DD90
+		// (get) Token: 0x06005AC5 RID: 23237 RVA: 0x00230E88 File Offset: 0x0022F088
 		public SharedChunkObserverCache Owner
 		{
 			get
@@ -128,25 +128,25 @@ public class SharedChunkObserverCache
 			}
 		}
 
-		// Token: 0x04004679 RID: 18041
+		// Token: 0x0400468A RID: 18058
 		public Vector2i chunkPos;
 
-		// Token: 0x0400467A RID: 18042
+		// Token: 0x0400468B RID: 18059
 		public int refCount;
 
-		// Token: 0x0400467B RID: 18043
+		// Token: 0x0400468C RID: 18060
 		public ChunkManager.ChunkObserver chunkRef;
 
-		// Token: 0x0400467C RID: 18044
+		// Token: 0x0400468D RID: 18061
 		[PublicizedFrom(EAccessModifier.Private)]
 		public SharedChunkObserverCache cache;
 
-		// Token: 0x0400467D RID: 18045
+		// Token: 0x0400468E RID: 18062
 		[PublicizedFrom(EAccessModifier.Private)]
 		public SharedChunkObserverCache.SharedChunkObserver.RemoveObserver removeObserver;
 
-		// Token: 0x02000BCB RID: 3019
-		// (Invoke) Token: 0x06005AA7 RID: 23207
+		// Token: 0x02000BCC RID: 3020
+		// (Invoke) Token: 0x06005AC7 RID: 23239
 		public delegate void RemoveObserver(SharedChunkObserverCache.SharedChunkObserver observer);
 	}
 }

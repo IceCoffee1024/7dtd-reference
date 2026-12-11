@@ -4,16 +4,16 @@ using UnityEngine.Scripting;
 
 namespace Quests.Requirements
 {
-	// Token: 0x02001903 RID: 6403
+	// Token: 0x02001915 RID: 6421
 	[Preserve]
 	public class RequirementGroup : BaseRequirement
 	{
-		// Token: 0x170018DA RID: 6362
-		// (get) Token: 0x0600C538 RID: 50488 RVA: 0x0048882B File Offset: 0x00486A2B
-		// (set) Token: 0x0600C539 RID: 50489 RVA: 0x00488833 File Offset: 0x00486A33
+		// Token: 0x170018F0 RID: 6384
+		// (get) Token: 0x0600C5A8 RID: 50600 RVA: 0x0048BB0F File Offset: 0x00489D0F
+		// (set) Token: 0x0600C5A9 RID: 50601 RVA: 0x0048BB17 File Offset: 0x00489D17
 		public RequirementGroup.GroupOperator Operator { get; set; }
 
-		// Token: 0x0600C53A RID: 50490 RVA: 0x0048883C File Offset: 0x00486A3C
+		// Token: 0x0600C5AA RID: 50602 RVA: 0x0048BB20 File Offset: 0x00489D20
 		public override void SetupRequirement()
 		{
 			this.Operator = EnumUtils.Parse<RequirementGroup.GroupOperator>(base.Value, false);
@@ -36,7 +36,7 @@ namespace Quests.Requirements
 			}
 		}
 
-		// Token: 0x0600C53B RID: 50491 RVA: 0x004888E0 File Offset: 0x00486AE0
+		// Token: 0x0600C5AB RID: 50603 RVA: 0x0048BBC4 File Offset: 0x00489DC4
 		public override bool CheckRequirement()
 		{
 			if (!base.OwnerQuest.Active)
@@ -62,7 +62,7 @@ namespace Quests.Requirements
 			return flag;
 		}
 
-		// Token: 0x0600C53C RID: 50492 RVA: 0x0048894C File Offset: 0x00486B4C
+		// Token: 0x0600C5AC RID: 50604 RVA: 0x0048BC30 File Offset: 0x00489E30
 		public override BaseRequirement Clone()
 		{
 			RequirementGroup requirementGroup = new RequirementGroup();
@@ -76,15 +76,15 @@ namespace Quests.Requirements
 			return requirementGroup;
 		}
 
-		// Token: 0x04009575 RID: 38261
+		// Token: 0x040095E0 RID: 38368
 		public List<BaseRequirement> ChildRequirements = new List<BaseRequirement>();
 
-		// Token: 0x02001904 RID: 6404
+		// Token: 0x02001916 RID: 6422
 		public enum GroupOperator
 		{
-			// Token: 0x04009578 RID: 38264
+			// Token: 0x040095E3 RID: 38371
 			AND,
-			// Token: 0x04009579 RID: 38265
+			// Token: 0x040095E4 RID: 38372
 			OR
 		}
 	}

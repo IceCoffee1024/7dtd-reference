@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001440 RID: 5184
+// Token: 0x02001445 RID: 5189
 public class GameTimer
 {
-	// Token: 0x17001340 RID: 4928
-	// (get) Token: 0x0600A25C RID: 41564 RVA: 0x003CF40B File Offset: 0x003CD60B
+	// Token: 0x17001346 RID: 4934
+	// (get) Token: 0x0600A295 RID: 41621 RVA: 0x003D1A8F File Offset: 0x003CFC8F
 	public static GameTimer Instance
 	{
 		get
@@ -18,7 +18,7 @@ public class GameTimer
 		}
 	}
 
-	// Token: 0x0600A25D RID: 41565 RVA: 0x003CF428 File Offset: 0x003CD628
+	// Token: 0x0600A296 RID: 41622 RVA: 0x003D1AAC File Offset: 0x003CFCAC
 	public GameTimer(float _t)
 	{
 		this.ticksPerSecond = _t;
@@ -26,7 +26,7 @@ public class GameTimer
 		this.Reset(0UL);
 	}
 
-	// Token: 0x0600A25E RID: 41566 RVA: 0x003CF44A File Offset: 0x003CD64A
+	// Token: 0x0600A297 RID: 41623 RVA: 0x003D1ACE File Offset: 0x003CFCCE
 	public void Reset(ulong _ticks = 0UL)
 	{
 		this.elapsedPartialTicks = 0f;
@@ -37,7 +37,7 @@ public class GameTimer
 		this.ms.ResetAndRestart();
 	}
 
-	// Token: 0x0600A25F RID: 41567 RVA: 0x003CF488 File Offset: 0x003CD688
+	// Token: 0x0600A298 RID: 41624 RVA: 0x003D1B0C File Offset: 0x003CFD0C
 	public void updateTimer(bool _bServerIsStopped)
 	{
 		if (_bServerIsStopped)
@@ -56,35 +56,35 @@ public class GameTimer
 		this.ticksSincePlayfieldLoaded += (ulong)((long)this.elapsedTicks);
 	}
 
-	// Token: 0x04007A2C RID: 31276
+	// Token: 0x04007A50 RID: 31312
 	public ulong ticks;
 
-	// Token: 0x04007A2D RID: 31277
+	// Token: 0x04007A51 RID: 31313
 	public ulong ticksSincePlayfieldLoaded;
 
-	// Token: 0x04007A2E RID: 31278
+	// Token: 0x04007A52 RID: 31314
 	public int elapsedTicks;
 
-	// Token: 0x04007A2F RID: 31279
+	// Token: 0x04007A53 RID: 31315
 	public float elapsedPartialTicks;
 
-	// Token: 0x04007A30 RID: 31280
+	// Token: 0x04007A54 RID: 31316
 	[PublicizedFrom(EAccessModifier.Private)]
 	public double elapsedTicksD;
 
-	// Token: 0x04007A31 RID: 31281
+	// Token: 0x04007A55 RID: 31317
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float ticksPerSecond;
 
-	// Token: 0x04007A32 RID: 31282
+	// Token: 0x04007A56 RID: 31318
 	[PublicizedFrom(EAccessModifier.Private)]
 	public long lastMillis;
 
-	// Token: 0x04007A33 RID: 31283
+	// Token: 0x04007A57 RID: 31319
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static GameTimer m_Instance;
 
-	// Token: 0x04007A34 RID: 31284
+	// Token: 0x04007A58 RID: 31320
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MicroStopwatch ms;
 }

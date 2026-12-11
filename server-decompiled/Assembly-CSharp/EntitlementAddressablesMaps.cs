@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x020011C1 RID: 4545
+// Token: 0x020011C4 RID: 4548
 public static class EntitlementAddressablesMaps
 {
-	// Token: 0x04006B1D RID: 27421
+	// Token: 0x04006B35 RID: 27445
 	public static readonly StringSpanDictionary<EntitlementSetEnum> AddressablesStringMap = new StringSpanDictionary<EntitlementSetEnum>
 	{
 		{
@@ -60,7 +60,19 @@ public static class EntitlementAddressablesMaps
 			EntitlementSetEnum.StoryMaskCosmetics
 		},
 		{
-			"DLC/ChristmasCosmetics".ToLowerInvariant(),
+			"DLC/ChristmasCosmetics/ElfHat".ToLowerInvariant(),
+			EntitlementSetEnum.ChristmasCosmetics
+		},
+		{
+			"DLC/ChristmasCosmetics/ReindeerHat".ToLowerInvariant(),
+			EntitlementSetEnum.ChristmasCosmetics
+		},
+		{
+			"DLC/ChristmasCosmetics/SnowmanHat".ToLowerInvariant(),
+			EntitlementSetEnum.ChristmasCosmetics
+		},
+		{
+			"DLC/ChristmasCosmetics/TreeHat".ToLowerInvariant(),
 			EntitlementSetEnum.ChristmasCosmetics
 		},
 		{
@@ -133,6 +145,6 @@ public static class EntitlementAddressablesMaps
 		}
 	};
 
-	// Token: 0x04006B1E RID: 27422
+	// Token: 0x04006B36 RID: 27446
 	public static readonly Dictionary<object, EntitlementSetEnum> AddressablesKeyMap = new Dictionary<object, EntitlementSetEnum>();
 }

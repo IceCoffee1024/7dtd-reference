@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020011A8 RID: 4520
+// Token: 0x020011AB RID: 4523
 [PublicizedFrom(EAccessModifier.Internal)]
 public class XUiUpdateHelper : MonoBehaviour
 {
-	// Token: 0x06009088 RID: 37000 RVA: 0x00366396 File Offset: 0x00364596
+	// Token: 0x060090B1 RID: 37041 RVA: 0x00367EA6 File Offset: 0x003660A6
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LateUpdate()
 	{

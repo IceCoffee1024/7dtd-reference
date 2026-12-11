@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020003E3 RID: 995
+// Token: 0x020003E2 RID: 994
 public class DroneLightManager : MonoBehaviour
 {
-	// Token: 0x06001DFF RID: 7679 RVA: 0x000B67B0 File Offset: 0x000B49B0
+	// Token: 0x06001E09 RID: 7689 RVA: 0x000B68B4 File Offset: 0x000B4AB4
 	public void InitMaterials(string key)
 	{
 		DroneLightManager.LightEffect lightEffect = this.getLightEffect(key);
@@ -35,7 +35,7 @@ public class DroneLightManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06001E00 RID: 7680 RVA: 0x000B689C File Offset: 0x000B4A9C
+	// Token: 0x06001E0A RID: 7690 RVA: 0x000B69A0 File Offset: 0x000B4BA0
 	public void DisableMaterials(string key)
 	{
 		DroneLightManager.LightEffect lightEffect = this.getLightEffect(key);
@@ -66,7 +66,7 @@ public class DroneLightManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06001E01 RID: 7681 RVA: 0x000B6978 File Offset: 0x000B4B78
+	// Token: 0x06001E0B RID: 7691 RVA: 0x000B6A7C File Offset: 0x000B4C7C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public DroneLightManager.LightEffect getLightEffect(string key)
 	{
@@ -80,20 +80,20 @@ public class DroneLightManager : MonoBehaviour
 		return null;
 	}
 
-	// Token: 0x04001412 RID: 5138
+	// Token: 0x04001415 RID: 5141
 	public DroneLightManager.LightEffect[] LightEffects;
 
-	// Token: 0x020003E4 RID: 996
+	// Token: 0x020003E3 RID: 995
 	[Serializable]
 	public class LightEffect
 	{
-		// Token: 0x04001413 RID: 5139
+		// Token: 0x04001416 RID: 5142
 		public bool startsOn;
 
-		// Token: 0x04001414 RID: 5140
+		// Token: 0x04001417 RID: 5143
 		public Material material;
 
-		// Token: 0x04001415 RID: 5141
+		// Token: 0x04001418 RID: 5144
 		public GameObject[] linkedObjects;
 	}
 }

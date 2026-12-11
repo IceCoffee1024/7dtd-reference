@@ -5,7 +5,7 @@ using UnityEngine;
 // Token: 0x020000F0 RID: 240
 public class HazardDamageController : MonoBehaviour
 {
-	// Token: 0x06000621 RID: 1569 RVA: 0x0002B9CC File Offset: 0x00029BCC
+	// Token: 0x06000620 RID: 1568 RVA: 0x0002B814 File Offset: 0x00029A14
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -28,7 +28,7 @@ public class HazardDamageController : MonoBehaviour
 		this.CollidersThisFrame.Clear();
 	}
 
-	// Token: 0x06000622 RID: 1570 RVA: 0x0002BA4C File Offset: 0x00029C4C
+	// Token: 0x06000621 RID: 1569 RVA: 0x0002B894 File Offset: 0x00029A94
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnTriggerEnter(Collider other)
 	{
@@ -46,7 +46,7 @@ public class HazardDamageController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06000623 RID: 1571 RVA: 0x0002BA4C File Offset: 0x00029C4C
+	// Token: 0x06000622 RID: 1570 RVA: 0x0002B894 File Offset: 0x00029A94
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnTriggerStay(Collider other)
 	{
@@ -64,7 +64,7 @@ public class HazardDamageController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06000624 RID: 1572 RVA: 0x0002BA4C File Offset: 0x00029C4C
+	// Token: 0x06000623 RID: 1571 RVA: 0x0002B894 File Offset: 0x00029A94
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnTriggerExit(Collider other)
 	{
@@ -82,7 +82,7 @@ public class HazardDamageController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06000625 RID: 1573 RVA: 0x0002BA84 File Offset: 0x00029C84
+	// Token: 0x06000624 RID: 1572 RVA: 0x0002B8CC File Offset: 0x00029ACC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void touched(Collider collider)
 	{
@@ -112,7 +112,7 @@ public class HazardDamageController : MonoBehaviour
 				{
 					if (entityAlive.emodel != null && entityAlive.emodel.transform != null && !entityAlive.Buffs.HasBuff(this.buffActions[i]))
 					{
-						entityAlive.Buffs.AddBuff(this.buffActions[i], -1, true, false, -1f);
+						entityAlive.Buffs.AddBuff(this.buffActions[i], -1, true, false, -1f, null);
 					}
 				}
 			}

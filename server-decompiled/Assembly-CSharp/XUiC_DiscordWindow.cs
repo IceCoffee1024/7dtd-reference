@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x0200035B RID: 859
+// Token: 0x0200035A RID: 858
 [Preserve]
 public class XUiC_DiscordWindow : XUiController
 {
-	// Token: 0x060018B6 RID: 6326 RVA: 0x0008C03C File Offset: 0x0008A23C
+	// Token: 0x060018C0 RID: 6336 RVA: 0x0008C150 File Offset: 0x0008A350
 	public override void Init()
 	{
 		base.Init();
@@ -36,14 +36,14 @@ public class XUiC_DiscordWindow : XUiController
 		}
 	}
 
-	// Token: 0x060018B7 RID: 6327 RVA: 0x0008C10A File Offset: 0x0008A30A
+	// Token: 0x060018C1 RID: 6337 RVA: 0x0008C21E File Offset: 0x0008A41E
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
 		base.RefreshBindingsSelfAndChildren();
 	}
 
-	// Token: 0x060018B8 RID: 6328 RVA: 0x0008C11C File Offset: 0x0008A31C
+	// Token: 0x060018C2 RID: 6338 RVA: 0x0008C230 File Offset: 0x0008A430
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -129,6 +129,6 @@ public class XUiC_DiscordWindow : XUiController
 		return base.GetBindingValueInternal(ref _value, _bindingName);
 	}
 
-	// Token: 0x04000FD0 RID: 4048
+	// Token: 0x04000FD3 RID: 4051
 	public static string ID = "";
 }

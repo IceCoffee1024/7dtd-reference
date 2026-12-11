@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace Challenges
 {
-	// Token: 0x02001975 RID: 6517
+	// Token: 0x02001987 RID: 6535
 	[Preserve]
 	public class RequirementObjectiveGroupBlockUpgrade : BaseRequirementObjectiveGroup
 	{
-		// Token: 0x0600C8E8 RID: 51432 RVA: 0x0049701A File Offset: 0x0049521A
+		// Token: 0x0600C958 RID: 51544 RVA: 0x0049A2F6 File Offset: 0x004984F6
 		public RequirementObjectiveGroupBlockUpgrade(string itemID, string neededResourceID, int neededResourceCount)
 		{
 			this.ItemID = itemID;
@@ -16,7 +16,7 @@ namespace Challenges
 			this.NeededResourceCount = neededResourceCount;
 		}
 
-		// Token: 0x0600C8E9 RID: 51433 RVA: 0x00497054 File Offset: 0x00495254
+		// Token: 0x0600C959 RID: 51545 RVA: 0x0049A330 File Offset: 0x00498530
 		public override void CreateRequirements()
 		{
 			if (this.PhaseList == null)
@@ -66,7 +66,7 @@ namespace Challenges
 			this.PhaseList.Add(requirementGroupPhase);
 		}
 
-		// Token: 0x0600C8EA RID: 51434 RVA: 0x004971B8 File Offset: 0x004953B8
+		// Token: 0x0600C95A RID: 51546 RVA: 0x0049A494 File Offset: 0x00498694
 		[PublicizedFrom(EAccessModifier.Private)]
 		public RequirementGroupPhase AddIngredientGatheringReqs()
 		{
@@ -110,7 +110,7 @@ namespace Challenges
 			return requirementGroupPhase;
 		}
 
-		// Token: 0x0600C8EB RID: 51435 RVA: 0x00497308 File Offset: 0x00495508
+		// Token: 0x0600C95B RID: 51547 RVA: 0x0049A5E4 File Offset: 0x004987E4
 		public override bool HasPrerequisiteCondition()
 		{
 			EntityPlayerLocal player = this.Owner.Owner.Player;
@@ -120,21 +120,21 @@ namespace Challenges
 			return !playerInventory.HasItem(new ItemStack(ItemClass.GetItem(this.NeededResourceID, false), this.NeededResourceCount)) || (!playerInventory.HasItem(ItemClass.GetItem(this.ItemID, false)) && !this.CheckDragDropItem(uiforPlayer.xui.DragAndDropWindow.CurrentStack)) || holdingItem.Name != this.ItemID;
 		}
 
-		// Token: 0x0600C8EC RID: 51436 RVA: 0x004973C1 File Offset: 0x004955C1
+		// Token: 0x0600C95C RID: 51548 RVA: 0x0049A69D File Offset: 0x0049889D
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool CheckResourceDragDropItem(ItemStack stack)
 		{
 			return !stack.IsEmpty() && stack.itemValue.ItemClass.GetItemName() == this.NeededResourceID && stack.count >= this.NeededResourceCount;
 		}
 
-		// Token: 0x0600C8ED RID: 51437 RVA: 0x004973FD File Offset: 0x004955FD
+		// Token: 0x0600C95D RID: 51549 RVA: 0x0049A6D9 File Offset: 0x004988D9
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool CheckDragDropItem(ItemStack stack)
 		{
 			return !stack.IsEmpty() && stack.itemValue.ItemClass.GetItemName() == this.ItemID;
 		}
 
-		// Token: 0x0600C8EE RID: 51438 RVA: 0x00497424 File Offset: 0x00495624
+		// Token: 0x0600C95E RID: 51550 RVA: 0x0049A700 File Offset: 0x00498900
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override bool CheckPhaseStatus(int index)
 		{
@@ -171,22 +171,22 @@ namespace Challenges
 			return true;
 		}
 
-		// Token: 0x0600C8EF RID: 51439 RVA: 0x00497640 File Offset: 0x00495840
+		// Token: 0x0600C95F RID: 51551 RVA: 0x0049A91C File Offset: 0x00498B1C
 		public override BaseRequirementObjectiveGroup Clone()
 		{
 			return new RequirementObjectiveGroupBlockUpgrade(this.ItemID, this.NeededResourceID, this.NeededResourceCount);
 		}
 
-		// Token: 0x04009743 RID: 38723
+		// Token: 0x040097AE RID: 38830
 		public string ItemID = "";
 
-		// Token: 0x04009744 RID: 38724
+		// Token: 0x040097AF RID: 38831
 		public string NeededResourceID = "";
 
-		// Token: 0x04009745 RID: 38725
+		// Token: 0x040097B0 RID: 38832
 		public int NeededResourceCount = 1;
 
-		// Token: 0x04009746 RID: 38726
+		// Token: 0x040097B1 RID: 38833
 		public Recipe ResourceRecipe;
 	}
 }

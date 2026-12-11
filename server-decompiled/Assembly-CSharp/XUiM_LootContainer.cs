@@ -2,10 +2,10 @@
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
-// Token: 0x02001151 RID: 4433
+// Token: 0x02001154 RID: 4436
 public class XUiM_LootContainer : XUiModel
 {
-	// Token: 0x06008B95 RID: 35733 RVA: 0x00354D6C File Offset: 0x00352F6C
+	// Token: 0x06008BBE RID: 35774 RVA: 0x00356820 File Offset: 0x00354A20
 	public static bool AddItem(ItemStack _itemStack, XUi _xui)
 	{
 		if (!_itemStack.CanMoveTo(XUiC_ItemStack.StackLocationTypes.LootContainer, -1))
@@ -20,7 +20,7 @@ public class XUiM_LootContainer : XUiModel
 		return _itemStack.count > 0 && _xui.LootContainer.AddItem(_itemStack);
 	}
 
-	// Token: 0x06008B96 RID: 35734 RVA: 0x00354DAC File Offset: 0x00352FAC
+	// Token: 0x06008BBF RID: 35775 RVA: 0x00356860 File Offset: 0x00354A60
 	[return: TupleElementNames(new string[] { "_allMoved", "_anyMoved" })]
 	public static ValueTuple<bool, bool> StashItems(XUiController _srcWindow, XUiC_ItemStackGrid _srcGrid, IInventory _dstInventory, int _ignoreSlots, PackedBoolArray _ignoredSlots, XUiM_LootContainer.EItemMoveKind _moveKind, bool _startBottomRight)
 	{
@@ -98,24 +98,24 @@ public class XUiM_LootContainer : XUiModel
 		return new ValueTuple<bool, bool>(flag, flag2);
 	}
 
-	// Token: 0x0400678D RID: 26509
+	// Token: 0x040067A3 RID: 26531
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float lastStashTime;
 
-	// Token: 0x0400678E RID: 26510
+	// Token: 0x040067A4 RID: 26532
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float SecondClickMaxDelaySec = 2f;
 
-	// Token: 0x02001152 RID: 4434
+	// Token: 0x02001155 RID: 4437
 	public enum EItemMoveKind
 	{
-		// Token: 0x04006790 RID: 26512
+		// Token: 0x040067A6 RID: 26534
 		All,
-		// Token: 0x04006791 RID: 26513
+		// Token: 0x040067A7 RID: 26535
 		FillOnly,
-		// Token: 0x04006792 RID: 26514
+		// Token: 0x040067A8 RID: 26536
 		FillAndCreate,
-		// Token: 0x04006793 RID: 26515
+		// Token: 0x040067A9 RID: 26537
 		FillOnlyFirstCreateSecond
 	}
 }

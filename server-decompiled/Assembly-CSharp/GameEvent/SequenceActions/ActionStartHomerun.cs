@@ -5,11 +5,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A26 RID: 6694
+	// Token: 0x02001A38 RID: 6712
 	[Preserve]
 	public class ActionStartHomerun : ActionBaseTargetAction
 	{
-		// Token: 0x0600CC2D RID: 52269 RVA: 0x004A8470 File Offset: 0x004A6670
+		// Token: 0x0600CC9D RID: 52381 RVA: 0x004AB7A8 File Offset: 0x004A99A8
 		public override BaseAction.ActionCompleteStates PerformTargetAction(Entity target)
 		{
 			EntityPlayer entityPlayer = target as EntityPlayer;
@@ -21,7 +21,7 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CC2E RID: 52270 RVA: 0x004A84C4 File Offset: 0x004A66C4
+		// Token: 0x0600CC9E RID: 52382 RVA: 0x004AB7FC File Offset: 0x004A99FC
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -38,13 +38,13 @@ namespace GameEvent.SequenceActions
 			this.Properties.ParseString(ActionStartHomerun.PropDuration, ref this.gameTimeText);
 		}
 
-		// Token: 0x0600CC2F RID: 52271 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600CC9F RID: 52383 RVA: 0x000027FC File Offset: 0x000009FC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void HomeRunComplete()
 		{
 		}
 
-		// Token: 0x0600CC30 RID: 52272 RVA: 0x004A857E File Offset: 0x004A677E
+		// Token: 0x0600CCA0 RID: 52384 RVA: 0x004AB8B6 File Offset: 0x004A9AB6
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -57,19 +57,19 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009AB2 RID: 39602
+		// Token: 0x04009B1D RID: 39709
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<int> rewardLevels = new List<int>();
 
-		// Token: 0x04009AB3 RID: 39603
+		// Token: 0x04009B1E RID: 39710
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<string> rewardEvents = new List<string>();
 
-		// Token: 0x04009AB4 RID: 39604
+		// Token: 0x04009B1F RID: 39711
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string gameTimeText;
 
-		// Token: 0x04009AB5 RID: 39605
+		// Token: 0x04009B20 RID: 39712
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropDuration = "duration";
 	}

@@ -4,10 +4,10 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-// Token: 0x02000B12 RID: 2834
+// Token: 0x02000B14 RID: 2836
 public class StabilityCalculator
 {
-	// Token: 0x060053D0 RID: 21456 RVA: 0x00203494 File Offset: 0x00201694
+	// Token: 0x060053F3 RID: 21491 RVA: 0x00203FAC File Offset: 0x002021AC
 	public void Init(WorldBase _world)
 	{
 		this.bRunning = true;
@@ -19,7 +19,7 @@ public class StabilityCalculator
 		ThreadManager.StartCoroutine(this.ienumCoroutine);
 	}
 
-	// Token: 0x060053D1 RID: 21457 RVA: 0x002034EC File Offset: 0x002016EC
+	// Token: 0x060053F4 RID: 21492 RVA: 0x00204004 File Offset: 0x00202204
 	public void Cleanup()
 	{
 		this.bRunning = false;
@@ -31,7 +31,7 @@ public class StabilityCalculator
 		this.channelCalculator = null;
 	}
 
-	// Token: 0x060053D2 RID: 21458 RVA: 0x00203518 File Offset: 0x00201718
+	// Token: 0x060053F5 RID: 21493 RVA: 0x00204030 File Offset: 0x00202230
 	public void BlockRemovedAt(Vector3i _pos)
 	{
 		if (_pos.y >= 255)
@@ -78,7 +78,7 @@ public class StabilityCalculator
 		}
 	}
 
-	// Token: 0x060053D3 RID: 21459 RVA: 0x00203698 File Offset: 0x00201898
+	// Token: 0x060053F6 RID: 21494 RVA: 0x002041B0 File Offset: 0x002023B0
 	public void BlockPlacedAt(Vector3i _pos, bool _bForceFullStabe = false)
 	{
 		this.channelCalculator.BlockPlacedAt(_pos, _bForceFullStabe);
@@ -92,7 +92,7 @@ public class StabilityCalculator
 		}
 	}
 
-	// Token: 0x060053D4 RID: 21460 RVA: 0x002036D4 File Offset: 0x002018D4
+	// Token: 0x060053F7 RID: 21495 RVA: 0x002041EC File Offset: 0x002023EC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void physicsIsolation(Vector3i _pos)
 	{
@@ -136,7 +136,7 @@ public class StabilityCalculator
 		}
 	}
 
-	// Token: 0x060053D5 RID: 21461 RVA: 0x00203851 File Offset: 0x00201A51
+	// Token: 0x060053F8 RID: 21496 RVA: 0x00204369 File Offset: 0x00202569
 	public static float GetBlockStability(Vector3i _pos)
 	{
 		float blockStability = StabilityCalculator.GetBlockStability(_pos, BlockValue.Air);
@@ -146,7 +146,7 @@ public class StabilityCalculator
 		return blockStability;
 	}
 
-	// Token: 0x060053D6 RID: 21462 RVA: 0x0020387C File Offset: 0x00201A7C
+	// Token: 0x060053F9 RID: 21497 RVA: 0x00204394 File Offset: 0x00202594
 	public static float GetBlockStabilityIfPlaced(Vector3i _pos, BlockValue _bv)
 	{
 		MicroStopwatch microStopwatch = new MicroStopwatch();
@@ -221,7 +221,7 @@ public class StabilityCalculator
 		return num2;
 	}
 
-	// Token: 0x060053D7 RID: 21463 RVA: 0x00203AEC File Offset: 0x00201CEC
+	// Token: 0x060053FA RID: 21498 RVA: 0x00204604 File Offset: 0x00202804
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float GetBlockStability(Vector3i _pos, BlockValue _newBV)
 	{
@@ -351,7 +351,7 @@ public class StabilityCalculator
 		return 1f - num5;
 	}
 
-	// Token: 0x060053D8 RID: 21464 RVA: 0x00203E2C File Offset: 0x0020202C
+	// Token: 0x060053FB RID: 21499 RVA: 0x00204944 File Offset: 0x00202B44
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<Vector3i> CalcPhysicsStabilityToFall(Vector3i _pos, int maxBlocksToCheck, out float calculatedStability)
 	{
@@ -444,14 +444,14 @@ public class StabilityCalculator
 		return list;
 	}
 
-	// Token: 0x060053D9 RID: 21465 RVA: 0x0020411C File Offset: 0x0020231C
+	// Token: 0x060053FC RID: 21500 RVA: 0x00204C34 File Offset: 0x00202E34
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void addToFallingBlocks(IList<Vector3i> _list)
 	{
 		StabilityCalculator.world.AddFallingBlocks(_list);
 	}
 
-	// Token: 0x060053DA RID: 21466 RVA: 0x0020412C File Offset: 0x0020232C
+	// Token: 0x060053FD RID: 21501 RVA: 0x00204C44 File Offset: 0x00202E44
 	public void ClearChunkStabilityQueues(HashSetLong chunks)
 	{
 		this.resetTempPositions.Clear();
@@ -479,110 +479,110 @@ public class StabilityCalculator
 		this.resetTempPositions.Clear();
 	}
 
-	// Token: 0x040041AF RID: 16815
+	// Token: 0x040041C3 RID: 16835
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static WorldBase world;
 
-	// Token: 0x040041B0 RID: 16816
+	// Token: 0x040041C4 RID: 16836
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ChannelCalculator channelCalculator;
 
-	// Token: 0x040041B1 RID: 16817
+	// Token: 0x040041C5 RID: 16837
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bRunning;
 
-	// Token: 0x040041B2 RID: 16818
+	// Token: 0x040041C6 RID: 16838
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator ienumCoroutine;
 
-	// Token: 0x040041B3 RID: 16819
+	// Token: 0x040041C7 RID: 16839
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int maxIterations = 20;
 
-	// Token: 0x040041B4 RID: 16820
+	// Token: 0x040041C8 RID: 16840
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float updatePeriod = 0.1f;
 
-	// Token: 0x040041B5 RID: 16821
+	// Token: 0x040041C9 RID: 16841
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int isolatedBlockLimit = 1000;
 
-	// Token: 0x040041B6 RID: 16822
+	// Token: 0x040041CA RID: 16842
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int stabilityQueueLimit = 200;
 
-	// Token: 0x040041B7 RID: 16823
+	// Token: 0x040041CB RID: 16843
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int updateTimeLimit = 3000;
 
-	// Token: 0x040041B8 RID: 16824
+	// Token: 0x040041CC RID: 16844
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Queue<Vector3i> queueStabilityAvail;
 
-	// Token: 0x040041B9 RID: 16825
+	// Token: 0x040041CD RID: 16845
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Queue<Vector3i> queueStabilityEmpty;
 
-	// Token: 0x040041BA RID: 16826
+	// Token: 0x040041CE RID: 16846
 	[PublicizedFrom(EAccessModifier.Private)]
 	public HashSet<Vector3i> stab0Positions = new HashSet<Vector3i>();
 
-	// Token: 0x040041BB RID: 16827
+	// Token: 0x040041CF RID: 16847
 	[PublicizedFrom(EAccessModifier.Private)]
 	public HashSet<Vector3i> hashSetIsolation = new HashSet<Vector3i>();
 
-	// Token: 0x040041BC RID: 16828
+	// Token: 0x040041D0 RID: 16848
 	[PublicizedFrom(EAccessModifier.Private)]
 	public HashSet<Vector3i> hashSetProcessed = new HashSet<Vector3i>();
 
-	// Token: 0x040041BD RID: 16829
+	// Token: 0x040041D1 RID: 16849
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Queue<Vector3i> queueIsolation = new Queue<Vector3i>();
 
-	// Token: 0x040041BE RID: 16830
+	// Token: 0x040041D2 RID: 16850
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static HashSet<Vector3i> posChecked = new HashSet<Vector3i>();
 
-	// Token: 0x040041BF RID: 16831
+	// Token: 0x040041D3 RID: 16851
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<Vector3i> posToCheck = new List<Vector3i>(6);
 
-	// Token: 0x040041C0 RID: 16832
+	// Token: 0x040041D4 RID: 16852
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<Vector3i> posToCheckNext = new List<Vector3i>(6);
 
-	// Token: 0x040041C1 RID: 16833
+	// Token: 0x040041D5 RID: 16853
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Dictionary<Vector3i, int> posPlaced = new Dictionary<Vector3i, int>(256);
 
-	// Token: 0x040041C2 RID: 16834
+	// Token: 0x040041D6 RID: 16854
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cInfiniteSupport = 100000;
 
-	// Token: 0x040041C3 RID: 16835
+	// Token: 0x040041D7 RID: 16855
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cSupportScale = 1.01f;
 
-	// Token: 0x040041C4 RID: 16836
+	// Token: 0x040041D8 RID: 16856
 	[PublicizedFrom(EAccessModifier.Private)]
 	public HashSet<Vector3i> unstablePositions = new HashSet<Vector3i>();
 
-	// Token: 0x040041C5 RID: 16837
+	// Token: 0x040041D9 RID: 16857
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Queue<Vector3i> positionsToCheck = new Queue<Vector3i>();
 
-	// Token: 0x040041C6 RID: 16838
+	// Token: 0x040041DA RID: 16858
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Queue<Vector3i> uniqueUnstablePositions = new Queue<Vector3i>();
 
-	// Token: 0x040041C7 RID: 16839
+	// Token: 0x040041DB RID: 16859
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<Vector3i> resetTempPositions = new List<Vector3i>();
 
-	// Token: 0x02000B13 RID: 2835
+	// Token: 0x02000B15 RID: 2837
 	public class UpdatePhysics : IEnumerator<object>, IEnumerator, IDisposable
 	{
-		// Token: 0x060053DD RID: 21469 RVA: 0x002042CA File Offset: 0x002024CA
+		// Token: 0x06005400 RID: 21504 RVA: 0x00204DE2 File Offset: 0x00202FE2
 		public UpdatePhysics(StabilityCalculator _sp)
 		{
 			this.physicsCalculator = _sp;
@@ -590,7 +590,7 @@ public class StabilityCalculator
 		}
 
 		// Token: 0x17000934 RID: 2356
-		// (get) Token: 0x060053DE RID: 21470 RVA: 0x002042E4 File Offset: 0x002024E4
+		// (get) Token: 0x06005401 RID: 21505 RVA: 0x00204DFC File Offset: 0x00202FFC
 		public object System.Collections.Generic.IEnumerator<System.Object>.Current
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -601,7 +601,7 @@ public class StabilityCalculator
 		}
 
 		// Token: 0x17000935 RID: 2357
-		// (get) Token: 0x060053DF RID: 21471 RVA: 0x002042E4 File Offset: 0x002024E4
+		// (get) Token: 0x06005402 RID: 21506 RVA: 0x00204DFC File Offset: 0x00202FFC
 		public object System.Collections.IEnumerator.Current
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -611,7 +611,7 @@ public class StabilityCalculator
 			}
 		}
 
-		// Token: 0x060053E0 RID: 21472 RVA: 0x002042EC File Offset: 0x002024EC
+		// Token: 0x06005403 RID: 21507 RVA: 0x00204E04 File Offset: 0x00203004
 		public bool MoveNext()
 		{
 			int num = this.state;
@@ -660,35 +660,35 @@ public class StabilityCalculator
 			return true;
 		}
 
-		// Token: 0x060053E1 RID: 21473 RVA: 0x00204478 File Offset: 0x00202678
+		// Token: 0x06005404 RID: 21508 RVA: 0x00204F90 File Offset: 0x00203190
 		public void Dispose()
 		{
 			this.state = -1;
 		}
 
-		// Token: 0x060053E2 RID: 21474 RVA: 0x00006566 File Offset: 0x00004766
+		// Token: 0x06005405 RID: 21509 RVA: 0x00006566 File Offset: 0x00004766
 		public void Reset()
 		{
 			throw new NotSupportedException();
 		}
 
-		// Token: 0x040041C8 RID: 16840
+		// Token: 0x040041DC RID: 16860
 		[PublicizedFrom(EAccessModifier.Private)]
 		public MicroStopwatch sw;
 
-		// Token: 0x040041C9 RID: 16841
+		// Token: 0x040041DD RID: 16861
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Vector3i curPosition;
 
-		// Token: 0x040041CA RID: 16842
+		// Token: 0x040041DE RID: 16862
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int state;
 
-		// Token: 0x040041CB RID: 16843
+		// Token: 0x040041DF RID: 16863
 		[PublicizedFrom(EAccessModifier.Private)]
 		public object myEnumerator;
 
-		// Token: 0x040041CC RID: 16844
+		// Token: 0x040041E0 RID: 16864
 		[PublicizedFrom(EAccessModifier.Private)]
 		public StabilityCalculator physicsCalculator;
 	}

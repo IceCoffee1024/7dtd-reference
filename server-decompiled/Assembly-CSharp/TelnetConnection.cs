@@ -6,11 +6,11 @@ using System.Net.Sockets;
 using System.Text;
 using UnityEngine;
 
-// Token: 0x020002D4 RID: 724
+// Token: 0x020002D3 RID: 723
 public class TelnetConnection : ConsoleConnectionAbstract
 {
-	// Token: 0x17000243 RID: 579
-	// (get) Token: 0x060014B9 RID: 5305 RVA: 0x0007D733 File Offset: 0x0007B933
+	// Token: 0x17000242 RID: 578
+	// (get) Token: 0x060014C3 RID: 5315 RVA: 0x0007D813 File Offset: 0x0007BA13
 	public bool IsClosed
 	{
 		get
@@ -19,8 +19,8 @@ public class TelnetConnection : ConsoleConnectionAbstract
 		}
 	}
 
-	// Token: 0x17000244 RID: 580
-	// (get) Token: 0x060014BA RID: 5306 RVA: 0x0007D73D File Offset: 0x0007B93D
+	// Token: 0x17000243 RID: 579
+	// (get) Token: 0x060014C4 RID: 5316 RVA: 0x0007D81D File Offset: 0x0007BA1D
 	public bool IsAuthenticated
 	{
 		get
@@ -29,11 +29,11 @@ public class TelnetConnection : ConsoleConnectionAbstract
 		}
 	}
 
-	// Token: 0x17000245 RID: 581
-	// (get) Token: 0x060014BB RID: 5307 RVA: 0x0007D74F File Offset: 0x0007B94F
+	// Token: 0x17000244 RID: 580
+	// (get) Token: 0x060014C5 RID: 5317 RVA: 0x0007D82F File Offset: 0x0007BA2F
 	public int EndPointHash { get; }
 
-	// Token: 0x060014BC RID: 5308 RVA: 0x0007D758 File Offset: 0x0007B958
+	// Token: 0x060014C6 RID: 5318 RVA: 0x0007D838 File Offset: 0x0007BA38
 	public TelnetConnection(TelnetConsole _owner, TcpClient _client, int _addressHash, bool _authEnabled)
 	{
 		this.telnet = _owner;
@@ -57,7 +57,7 @@ public class TelnetConnection : ConsoleConnectionAbstract
 		this.LoginMessage();
 	}
 
-	// Token: 0x060014BD RID: 5309 RVA: 0x0007D86C File Offset: 0x0007BA6C
+	// Token: 0x060014C7 RID: 5319 RVA: 0x0007D94C File Offset: 0x0007BB4C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LoginMessage()
 	{
@@ -77,8 +77,8 @@ public class TelnetConnection : ConsoleConnectionAbstract
 		this.toClientQueue.Enqueue(string.Empty);
 	}
 
-	// Token: 0x17000246 RID: 582
-	// (get) Token: 0x060014BE RID: 5310 RVA: 0x0007D9F8 File Offset: 0x0007BBF8
+	// Token: 0x17000245 RID: 581
+	// (get) Token: 0x060014C8 RID: 5320 RVA: 0x0007DAD8 File Offset: 0x0007BCD8
 	public bool ConnectionUsable
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -88,7 +88,7 @@ public class TelnetConnection : ConsoleConnectionAbstract
 		}
 	}
 
-	// Token: 0x060014BF RID: 5311 RVA: 0x0007DA14 File Offset: 0x0007BC14
+	// Token: 0x060014C9 RID: 5321 RVA: 0x0007DAF4 File Offset: 0x0007BCF4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int HandlerThread(ThreadManager.ThreadInfo _tInfo)
 	{
@@ -114,16 +114,16 @@ public class TelnetConnection : ConsoleConnectionAbstract
 				Log.Warning(text + ((endPoint != null) ? endPoint.ToString() : null));
 				return -1;
 			}
+			Exception ex3 = ex;
 			string text2 = "IOException in TelnetClient_";
 			EndPoint endPoint2 = this.endpoint;
-			Log.Error(text2 + ((endPoint2 != null) ? endPoint2.ToString() : null) + ": " + ex.Message);
-			Log.Exception(ex);
+			Log.Exception(ex3, text2 + ((endPoint2 != null) ? endPoint2.ToString() : null) + ": " + ex.Message, "Telnet", new SdtdErrorCodes?(SdtdErrorCodes.NetworkIOError));
 			return -1;
 		}
 		return 25;
 	}
 
-	// Token: 0x060014C0 RID: 5312 RVA: 0x0007DAD8 File Offset: 0x0007BCD8
+	// Token: 0x060014CA RID: 5322 RVA: 0x0007DBC4 File Offset: 0x0007BDC4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool handleReading()
 	{
@@ -149,7 +149,7 @@ public class TelnetConnection : ConsoleConnectionAbstract
 		return true;
 	}
 
-	// Token: 0x060014C1 RID: 5313 RVA: 0x0007DB60 File Offset: 0x0007BD60
+	// Token: 0x060014CB RID: 5323 RVA: 0x0007DC4C File Offset: 0x0007BE4C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool submitInput()
 	{
@@ -175,7 +175,7 @@ public class TelnetConnection : ConsoleConnectionAbstract
 		return true;
 	}
 
-	// Token: 0x060014C2 RID: 5314 RVA: 0x0007DBD0 File Offset: 0x0007BDD0
+	// Token: 0x060014CC RID: 5324 RVA: 0x0007DCBC File Offset: 0x0007BEBC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void authenticate(string _line)
 	{
@@ -198,7 +198,7 @@ public class TelnetConnection : ConsoleConnectionAbstract
 		this.closeConnection = true;
 	}
 
-	// Token: 0x060014C3 RID: 5315 RVA: 0x0007DC70 File Offset: 0x0007BE70
+	// Token: 0x060014CD RID: 5325 RVA: 0x0007DD5C File Offset: 0x0007BF5C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void handleWriting()
 	{
@@ -224,14 +224,14 @@ public class TelnetConnection : ConsoleConnectionAbstract
 		}
 	}
 
-	// Token: 0x060014C4 RID: 5316 RVA: 0x0007DD27 File Offset: 0x0007BF27
+	// Token: 0x060014CE RID: 5326 RVA: 0x0007DE13 File Offset: 0x0007C013
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ThreadEnd(ThreadManager.ThreadInfo _threadInfo, bool _exitForException)
 	{
 		this.Close(false);
 	}
 
-	// Token: 0x060014C5 RID: 5317 RVA: 0x0007DD30 File Offset: 0x0007BF30
+	// Token: 0x060014CF RID: 5327 RVA: 0x0007DE1C File Offset: 0x0007C01C
 	public void Close(bool _kickedForLogins = false)
 	{
 		if (this.closed)
@@ -258,7 +258,7 @@ public class TelnetConnection : ConsoleConnectionAbstract
 		Log.Out(text2 + ((endPoint2 != null) ? endPoint2.ToString() : null));
 	}
 
-	// Token: 0x060014C6 RID: 5318 RVA: 0x0007DDD6 File Offset: 0x0007BFD6
+	// Token: 0x060014D0 RID: 5328 RVA: 0x0007DEC2 File Offset: 0x0007C0C2
 	public override void SendLine(string _line)
 	{
 		if (!this.closed && this.IsAuthenticated)
@@ -269,7 +269,7 @@ public class TelnetConnection : ConsoleConnectionAbstract
 		this.toClientQueue.Enqueue(null);
 	}
 
-	// Token: 0x060014C7 RID: 5319 RVA: 0x0007DE04 File Offset: 0x0007C004
+	// Token: 0x060014D1 RID: 5329 RVA: 0x0007DEF0 File Offset: 0x0007C0F0
 	public override void SendLines(List<string> _output)
 	{
 		for (int i = 0; i < _output.Count; i++)
@@ -278,7 +278,7 @@ public class TelnetConnection : ConsoleConnectionAbstract
 		}
 	}
 
-	// Token: 0x060014C8 RID: 5320 RVA: 0x0007DE2F File Offset: 0x0007C02F
+	// Token: 0x060014D2 RID: 5330 RVA: 0x0007DF1B File Offset: 0x0007C11B
 	public override void SendLog(string _formattedMessage, string _plainMessage, string _trace, LogType _type, DateTime _timestamp, long _uptime)
 	{
 		if (base.IsLogLevelEnabled(_type))
@@ -287,7 +287,7 @@ public class TelnetConnection : ConsoleConnectionAbstract
 		}
 	}
 
-	// Token: 0x060014C9 RID: 5321 RVA: 0x0007DE44 File Offset: 0x0007C044
+	// Token: 0x060014D3 RID: 5331 RVA: 0x0007DF30 File Offset: 0x0007C130
 	public override string GetDescription()
 	{
 		string text;
@@ -300,63 +300,63 @@ public class TelnetConnection : ConsoleConnectionAbstract
 		return text;
 	}
 
-	// Token: 0x04000DB7 RID: 3511
+	// Token: 0x04000DBA RID: 3514
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int MAX_CHARS_PER_CONVERSION = 64;
 
-	// Token: 0x04000DB8 RID: 3512
+	// Token: 0x04000DBB RID: 3515
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly BlockingQueue<string> toClientQueue = new BlockingQueue<string>();
 
-	// Token: 0x04000DB9 RID: 3513
+	// Token: 0x04000DBC RID: 3516
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly TelnetConsole telnet;
 
-	// Token: 0x04000DBA RID: 3514
+	// Token: 0x04000DBD RID: 3517
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool authenticated;
 
-	// Token: 0x04000DBB RID: 3515
+	// Token: 0x04000DBE RID: 3518
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly bool authEnabled;
 
-	// Token: 0x04000DBC RID: 3516
+	// Token: 0x04000DBF RID: 3519
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly TcpClient client;
 
-	// Token: 0x04000DBD RID: 3517
+	// Token: 0x04000DC0 RID: 3520
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly EndPoint endpoint;
 
-	// Token: 0x04000DBE RID: 3518
+	// Token: 0x04000DC1 RID: 3521
 	[PublicizedFrom(EAccessModifier.Private)]
 	public volatile bool closed;
 
-	// Token: 0x04000DBF RID: 3519
+	// Token: 0x04000DC2 RID: 3522
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string cachedDescription;
 
-	// Token: 0x04000DC0 RID: 3520
+	// Token: 0x04000DC3 RID: 3523
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly NetworkStream clientStream;
 
-	// Token: 0x04000DC1 RID: 3521
+	// Token: 0x04000DC4 RID: 3524
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly StreamReader reader;
 
-	// Token: 0x04000DC2 RID: 3522
+	// Token: 0x04000DC5 RID: 3525
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly StringBuilder readStringBuilder = new StringBuilder();
 
-	// Token: 0x04000DC3 RID: 3523
+	// Token: 0x04000DC6 RID: 3526
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly char[] charBuffer = new char[64];
 
-	// Token: 0x04000DC4 RID: 3524
+	// Token: 0x04000DC7 RID: 3527
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool closeConnection;
 
-	// Token: 0x04000DC5 RID: 3525
+	// Token: 0x04000DC8 RID: 3528
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly byte[] byteBuffer = new byte[256];
 }

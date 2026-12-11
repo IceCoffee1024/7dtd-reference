@@ -7,17 +7,17 @@ using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020005E2 RID: 1506
+// Token: 0x020005E1 RID: 1505
 [Preserve]
 public class ItemActionTextureBlock : ItemActionRanged
 {
-	// Token: 0x06003105 RID: 12549 RVA: 0x0013CCCE File Offset: 0x0013AECE
+	// Token: 0x0600311A RID: 12570 RVA: 0x0013D226 File Offset: 0x0013B426
 	public override ItemActionData CreateModifierData(ItemInventoryData _invData, int _indexInEntityOfAction)
 	{
 		return new ItemActionTextureBlock.ItemActionTextureBlockData(_invData, _indexInEntityOfAction, "Muzzle/Particle1");
 	}
 
-	// Token: 0x06003106 RID: 12550 RVA: 0x0013CCDC File Offset: 0x0013AEDC
+	// Token: 0x0600311B RID: 12571 RVA: 0x0013D234 File Offset: 0x0013B434
 	public override void ReadFrom(DynamicProperties _props)
 	{
 		base.ReadFrom(_props);
@@ -31,7 +31,7 @@ public class ItemActionTextureBlock : ItemActionRanged
 		}
 	}
 
-	// Token: 0x06003107 RID: 12551 RVA: 0x0013CD50 File Offset: 0x0013AF50
+	// Token: 0x0600311C RID: 12572 RVA: 0x0013D2A8 File Offset: 0x0013B4A8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override int getUserData(ItemActionData _actionData)
 	{
@@ -49,7 +49,7 @@ public class ItemActionTextureBlock : ItemActionRanged
 		return ((int)(color.r * 255f) & 255) | (((int)(color.g * 255f) << 8) & 65280) | (((int)(color.b * 255f) << 16) & 16711680);
 	}
 
-	// Token: 0x06003108 RID: 12552 RVA: 0x0013CDE0 File Offset: 0x0013AFE0
+	// Token: 0x0600311D RID: 12573 RVA: 0x0013D338 File Offset: 0x0013B538
 	public override void ItemActionEffects(GameManager _gameManager, ItemActionData _actionData, int _firingState, Vector3 _startPos, Vector3 _direction, int _userData = 0)
 	{
 		base.ItemActionEffects(_gameManager, _actionData, _firingState, _startPos, _direction, _userData);
@@ -67,7 +67,7 @@ public class ItemActionTextureBlock : ItemActionRanged
 		}
 	}
 
-	// Token: 0x06003109 RID: 12553 RVA: 0x0013CE85 File Offset: 0x0013B085
+	// Token: 0x0600311E RID: 12574 RVA: 0x0013D3DD File Offset: 0x0013B5DD
 	public override void StartHolding(ItemActionData _data)
 	{
 		base.StartHolding(_data);
@@ -75,13 +75,13 @@ public class ItemActionTextureBlock : ItemActionRanged
 		itemActionTextureBlockData.idx = itemActionTextureBlockData.invData.itemValue.Meta;
 	}
 
-	// Token: 0x0600310A RID: 12554 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x0600311F RID: 12575 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool ConsumeScrollWheel(ItemActionData _actionData, float _scrollWheelInput, PlayerActionsLocal _playerInput)
 	{
 		return false;
 	}
 
-	// Token: 0x0600310B RID: 12555 RVA: 0x0013CEAC File Offset: 0x0013B0AC
+	// Token: 0x06003120 RID: 12576 RVA: 0x0013D404 File Offset: 0x0013B604
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool checkAmmo(ItemActionData _actionData)
 	{
@@ -93,7 +93,7 @@ public class ItemActionTextureBlock : ItemActionRanged
 		return holdingEntity.bag.GetItemCount(this.currentMagazineItem, -1, -1, true) > 0 || holdingEntity.inventory.GetItemCount(this.currentMagazineItem, false, -1, -1, true) > 0;
 	}
 
-	// Token: 0x0600310C RID: 12556 RVA: 0x0013CF14 File Offset: 0x0013B114
+	// Token: 0x06003121 RID: 12577 RVA: 0x0013D46C File Offset: 0x0013B66C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool decreaseAmmo(ItemActionData _actionData)
 	{
@@ -123,13 +123,13 @@ public class ItemActionTextureBlock : ItemActionRanged
 		return false;
 	}
 
-	// Token: 0x0600310D RID: 12557 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06003122 RID: 12578 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void ConsumeAmmo(ItemActionData _actionData)
 	{
 	}
 
-	// Token: 0x0600310E RID: 12558 RVA: 0x0013CFBC File Offset: 0x0013B1BC
+	// Token: 0x06003123 RID: 12579 RVA: 0x0013D514 File Offset: 0x0013B714
 	public override void OnHoldingUpdate(ItemActionData _actionData)
 	{
 		base.OnHoldingUpdate(_actionData);
@@ -141,7 +141,7 @@ public class ItemActionTextureBlock : ItemActionRanged
 		}
 	}
 
-	// Token: 0x0600310F RID: 12559 RVA: 0x0013D02C File Offset: 0x0013B22C
+	// Token: 0x06003124 RID: 12580 RVA: 0x0013D584 File Offset: 0x0013B784
 	public override void ExecuteAction(ItemActionData _actionData, bool _bReleased)
 	{
 		ItemValue holdingItemItemValue = _actionData.invData.holdingEntity.inventory.holdingItemItemValue;
@@ -157,7 +157,7 @@ public class ItemActionTextureBlock : ItemActionRanged
 		base.ExecuteAction(_actionData, _bReleased);
 	}
 
-	// Token: 0x06003110 RID: 12560 RVA: 0x0013D0E2 File Offset: 0x0013B2E2
+	// Token: 0x06003125 RID: 12581 RVA: 0x0013D63A File Offset: 0x0013B83A
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override Vector3 fireShot(int _shotIdx, ItemActionRanged.ItemActionDataRanged _actionData, ref bool hitEntity)
 	{
@@ -166,21 +166,21 @@ public class ItemActionTextureBlock : ItemActionRanged
 		return Vector3.zero;
 	}
 
-	// Token: 0x06003111 RID: 12561 RVA: 0x0013D0FF File Offset: 0x0013B2FF
+	// Token: 0x06003126 RID: 12582 RVA: 0x0013D657 File Offset: 0x0013B857
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Vector3 ProjectVectorOnPlane(Vector3 planeNormal, Vector3 vector)
 	{
 		return vector - Vector3.Dot(vector, planeNormal) * planeNormal;
 	}
 
-	// Token: 0x06003112 RID: 12562 RVA: 0x0013D114 File Offset: 0x0013B314
+	// Token: 0x06003127 RID: 12583 RVA: 0x0013D66C File Offset: 0x0013B86C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool checkBlockCanBeChanged(World _world, Vector3i _blockPos, PersistentPlayerData lpRelative)
 	{
 		return _world.CanPlaceBlockAt(_blockPos, lpRelative, false);
 	}
 
-	// Token: 0x06003113 RID: 12563 RVA: 0x0013D120 File Offset: 0x0013B320
+	// Token: 0x06003128 RID: 12584 RVA: 0x0013D678 File Offset: 0x0013B878
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool checkBlockCanBePainted(World _world, Vector3i _blockPos, BlockValue _blockValue, PersistentPlayerData _lpRelative)
 	{
@@ -192,7 +192,7 @@ public class ItemActionTextureBlock : ItemActionRanged
 		return block.shape is BlockShapeNew && block.MeshIndex == 0 && this.checkBlockCanBeChanged(_world, _blockPos, _lpRelative);
 	}
 
-	// Token: 0x06003114 RID: 12564 RVA: 0x0013D164 File Offset: 0x0013B364
+	// Token: 0x06003129 RID: 12585 RVA: 0x0013D6BC File Offset: 0x0013B8BC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void getParentBlock(ref BlockValue _blockValue, ref Vector3i _blockPos, ChunkCluster _cc)
 	{
@@ -205,7 +205,7 @@ public class ItemActionTextureBlock : ItemActionRanged
 		}
 	}
 
-	// Token: 0x06003115 RID: 12565 RVA: 0x0013D1CC File Offset: 0x0013B3CC
+	// Token: 0x0600312A RID: 12586 RVA: 0x0013D724 File Offset: 0x0013B924
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int getCurrentPaintIdx(ChunkCluster _cc, Vector3i _blockPos, BlockFace _blockFace, BlockValue _blockValue, int _channel)
 	{
@@ -218,7 +218,7 @@ public class ItemActionTextureBlock : ItemActionRanged
 		return GameUtils.FindPaintIdForBlockFace(_blockValue, _blockFace, out text, _channel);
 	}
 
-	// Token: 0x06003116 RID: 12566 RVA: 0x0013D1F8 File Offset: 0x0013B3F8
+	// Token: 0x0600312B RID: 12587 RVA: 0x0013D750 File Offset: 0x0013B950
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemActionTextureBlock.EPaintResult paintFace(ChunkCluster _cc, int _entityId, ItemActionTextureBlock.ItemActionTextureBlockData _actionData, Vector3i _blockPos, BlockFace _blockFace, BlockValue _blockValue, ItemActionTextureBlock.ChannelMask _channelMask)
 	{
@@ -242,7 +242,7 @@ public class ItemActionTextureBlock : ItemActionRanged
 		return epaintResult;
 	}
 
-	// Token: 0x06003117 RID: 12567 RVA: 0x0013D260 File Offset: 0x0013B460
+	// Token: 0x0600312C RID: 12588 RVA: 0x0013D7B8 File Offset: 0x0013B9B8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemActionTextureBlock.EPaintResult paintBlock(World _world, ChunkCluster _cc, int _entityId, ItemActionTextureBlock.ItemActionTextureBlockData _actionData, Vector3i _blockPos, BlockFace _blockFace, BlockValue _blockValue, PersistentPlayerData _lpRelative, ItemActionTextureBlock.ChannelMask _channelMask)
 	{
@@ -284,7 +284,7 @@ public class ItemActionTextureBlock : ItemActionRanged
 		return ItemActionTextureBlock.EPaintResult.Painted;
 	}
 
-	// Token: 0x06003118 RID: 12568 RVA: 0x0013D324 File Offset: 0x0013B524
+	// Token: 0x0600312D RID: 12589 RVA: 0x0013D87C File Offset: 0x0013BA7C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void floodFill(World _world, ChunkCluster _cc, int _entityId, ItemActionTextureBlock.ItemActionTextureBlockData _actionData, PersistentPlayerData _lpRelative, int _sourcePaint, Vector3 _hitPosition, Vector3 _hitFaceNormal, Vector3 _dir1, Vector3 _dir2, int _channel)
 	{
@@ -350,7 +350,7 @@ public class ItemActionTextureBlock : ItemActionRanged
 		this.positionsToCheck.Clear();
 	}
 
-	// Token: 0x06003119 RID: 12569 RVA: 0x0013D5BB File Offset: 0x0013B7BB
+	// Token: 0x0600312E RID: 12590 RVA: 0x0013DB13 File Offset: 0x0013BD13
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator fireShotLater(int _shotIdx, ItemActionRanged.ItemActionDataRanged _actionData)
 	{
@@ -527,7 +527,7 @@ public class ItemActionTextureBlock : ItemActionRanged
 		yield break;
 	}
 
-	// Token: 0x0600311A RID: 12570 RVA: 0x0013D5D4 File Offset: 0x0013B7D4
+	// Token: 0x0600312F RID: 12591 RVA: 0x0013DB2C File Offset: 0x0013BD2C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int getHitBlockFace(ItemActionRanged.ItemActionDataRanged _actionData, out Vector3i blockPos, out BlockValue bv, out BlockFace blockFace, out WorldRayHitInfo hitInfo)
 	{
@@ -622,7 +622,7 @@ public class ItemActionTextureBlock : ItemActionRanged
 		return num;
 	}
 
-	// Token: 0x0600311B RID: 12571 RVA: 0x0013D85C File Offset: 0x0013BA5C
+	// Token: 0x06003130 RID: 12592 RVA: 0x0013DDB4 File Offset: 0x0013BFB4
 	public void CopyTextureFromWorld(ItemActionTextureBlock.ItemActionTextureBlockData _actionData)
 	{
 		if (!(_actionData.invData.holdingEntity is EntityPlayerLocal))
@@ -665,7 +665,7 @@ public class ItemActionTextureBlock : ItemActionRanged
 		GameManager.ShowTooltip(entityPlayerLocal, Localization.Get("ttPaintTextureIsLocked", false, null), false, false, 0f);
 	}
 
-	// Token: 0x0600311C RID: 12572 RVA: 0x0013D940 File Offset: 0x0013BB40
+	// Token: 0x06003131 RID: 12593 RVA: 0x0013DE98 File Offset: 0x0013C098
 	public void CopyBlockFromWorld(ItemActionRanged.ItemActionDataRanged _actionData)
 	{
 		if (!(_actionData.invData.holdingEntity is EntityPlayerLocal))
@@ -700,7 +700,7 @@ public class ItemActionTextureBlock : ItemActionRanged
 		_actionData.invData.holdingEntity.inventory.AddItem(itemStack);
 	}
 
-	// Token: 0x0600311D RID: 12573 RVA: 0x00139AC5 File Offset: 0x00137CC5
+	// Token: 0x06003132 RID: 12594 RVA: 0x0013A01D File Offset: 0x0013821D
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void onHoldingEntityFired(ItemActionData _actionData)
 	{
@@ -712,7 +712,7 @@ public class ItemActionTextureBlock : ItemActionRanged
 		_actionData.invData.holdingEntity.RightArmAnimationAttack = true;
 	}
 
-	// Token: 0x0600311E RID: 12574 RVA: 0x0013DA30 File Offset: 0x0013BC30
+	// Token: 0x06003133 RID: 12595 RVA: 0x0013DF88 File Offset: 0x0013C188
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void replacePaintInCurrentPrefab(Vector3i _blockPos, BlockFace _blockFace, int _searchPaintId, int _replacePaintId, int _channel)
 	{
@@ -763,7 +763,7 @@ public class ItemActionTextureBlock : ItemActionRanged
 		}
 	}
 
-	// Token: 0x0600311F RID: 12575 RVA: 0x0013DB98 File Offset: 0x0013BD98
+	// Token: 0x06003134 RID: 12596 RVA: 0x0013E0F0 File Offset: 0x0013C2F0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void replacePaintInCurrentSelection(Vector3i _blockPos, BlockFace _blockFace, int _searchPaintId, int _replacePaintId, int _channel)
 	{
@@ -810,19 +810,19 @@ public class ItemActionTextureBlock : ItemActionRanged
 		}
 	}
 
-	// Token: 0x06003120 RID: 12576 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06003135 RID: 12597 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override EnumCameraShake GetCameraShakeType(ItemActionData _actionData)
 	{
 		return EnumCameraShake.None;
 	}
 
-	// Token: 0x06003121 RID: 12577 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x06003136 RID: 12598 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool ShowAmmoInUI()
 	{
 		return true;
 	}
 
-	// Token: 0x06003122 RID: 12578 RVA: 0x0013DCF0 File Offset: 0x0013BEF0
+	// Token: 0x06003137 RID: 12599 RVA: 0x0013E248 File Offset: 0x0013C448
 	public override void SetupRadial(XUiC_Radial _xuiRadialWindow, EntityPlayerLocal _epl)
 	{
 		ItemActionTextureBlock.ItemActionTextureBlockData itemActionTextureBlockData = (ItemActionTextureBlock.ItemActionTextureBlockData)_epl.inventory.holdingItemData.actionData[1];
@@ -847,7 +847,7 @@ public class ItemActionTextureBlock : ItemActionRanged
 		_xuiRadialWindow.SetCommonData(UIUtils.ButtonIcon.FaceButtonNorth, new XUiC_Radial.CommandHandlerDelegate(this.handleRadialCommand), new XUiC_Radial.RadialContextHoldingSlotIndex(_epl.inventory.holdingItemIdx), -1, false, new XUiC_Radial.RadialStillValidDelegate(XUiC_Radial.RadialValidSameHoldingSlotIndex));
 	}
 
-	// Token: 0x06003123 RID: 12579 RVA: 0x0013DED0 File Offset: 0x0013C0D0
+	// Token: 0x06003138 RID: 12600 RVA: 0x0013E428 File Offset: 0x0013C628
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new void handleRadialCommand(XUiC_Radial _sender, int _commandIndex, XUiC_Radial.RadialContextAbs _context)
 	{
@@ -921,74 +921,74 @@ public class ItemActionTextureBlock : ItemActionRanged
 		}
 	}
 
-	// Token: 0x040025EA RID: 9706
+	// Token: 0x040025F2 RID: 9714
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ProfilerMarker s_MarkerGetHitBlockFace = new ProfilerMarker("ItemActionTextureBlock.getHitBlockFace");
 
-	// Token: 0x040025EB RID: 9707
+	// Token: 0x040025F3 RID: 9715
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ProfilerMarker s_MarkerAutoChannel = new ProfilerMarker("ItemActionTextureBlock.autoChannel");
 
-	// Token: 0x040025EC RID: 9708
+	// Token: 0x040025F4 RID: 9716
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float rayCastDelay;
 
-	// Token: 0x040025ED RID: 9709
+	// Token: 0x040025F5 RID: 9717
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bRemoveTexture;
 
-	// Token: 0x040025EE RID: 9710
+	// Token: 0x040025F6 RID: 9718
 	public int DefaultTextureID = 1;
 
-	// Token: 0x040025EF RID: 9711
+	// Token: 0x040025F7 RID: 9719
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<Vector3i, bool> visitedPositions = new Dictionary<Vector3i, bool>();
 
-	// Token: 0x040025F0 RID: 9712
+	// Token: 0x040025F8 RID: 9720
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<Vector2i, bool> visitedRays = new Dictionary<Vector2i, bool>();
 
-	// Token: 0x040025F1 RID: 9713
+	// Token: 0x040025F9 RID: 9721
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Stack<Vector2i> positionsToCheck = new Stack<Vector2i>();
 
-	// Token: 0x040025F2 RID: 9714
+	// Token: 0x040025FA RID: 9722
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly WorldRayHitInfo worldRayHitInfo = new WorldRayHitInfo();
 
-	// Token: 0x040025F3 RID: 9715
+	// Token: 0x040025FB RID: 9723
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemValue currentMagazineItem;
 
-	// Token: 0x020005E3 RID: 1507
+	// Token: 0x020005E2 RID: 1506
 	public enum EnumPaintMode
 	{
-		// Token: 0x040025F5 RID: 9717
+		// Token: 0x040025FD RID: 9725
 		Single,
-		// Token: 0x040025F6 RID: 9718
+		// Token: 0x040025FE RID: 9726
 		Multiple,
-		// Token: 0x040025F7 RID: 9719
+		// Token: 0x040025FF RID: 9727
 		Spray,
-		// Token: 0x040025F8 RID: 9720
+		// Token: 0x04002600 RID: 9728
 		Fill
 	}
 
-	// Token: 0x020005E4 RID: 1508
+	// Token: 0x020005E3 RID: 1507
 	public struct ChannelMask
 	{
-		// Token: 0x06003126 RID: 12582 RVA: 0x0013E139 File Offset: 0x0013C339
+		// Token: 0x0600313B RID: 12603 RVA: 0x0013E691 File Offset: 0x0013C891
 		public ChannelMask(int channel)
 		{
 			this.channelMask = 1 << channel;
 		}
 
-		// Token: 0x06003127 RID: 12583 RVA: 0x0013E147 File Offset: 0x0013C347
+		// Token: 0x0600313C RID: 12604 RVA: 0x0013E69F File Offset: 0x0013C89F
 		public bool IncludesChannel(int _channel)
 		{
 			return (this.channelMask & (1 << _channel)) != 0;
 		}
 
-		// Token: 0x06003128 RID: 12584 RVA: 0x0013E159 File Offset: 0x0013C359
+		// Token: 0x0600313D RID: 12605 RVA: 0x0013E6B1 File Offset: 0x0013C8B1
 		public void ToggleChannel(int _channel)
 		{
 			if (this.channelMask != 1 << _channel)
@@ -997,59 +997,59 @@ public class ItemActionTextureBlock : ItemActionRanged
 			}
 		}
 
-		// Token: 0x06003129 RID: 12585 RVA: 0x0013E139 File Offset: 0x0013C339
+		// Token: 0x0600313E RID: 12606 RVA: 0x0013E691 File Offset: 0x0013C891
 		public void SetExclusiveChannel(int _channel)
 		{
 			this.channelMask = 1 << _channel;
 		}
 
-		// Token: 0x040025F9 RID: 9721
+		// Token: 0x04002601 RID: 9729
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int channelMask;
 	}
 
-	// Token: 0x020005E5 RID: 1509
+	// Token: 0x020005E4 RID: 1508
 	public class ItemActionTextureBlockData : ItemActionRanged.ItemActionDataRanged
 	{
-		// Token: 0x0600312A RID: 12586 RVA: 0x0013E17C File Offset: 0x0013C37C
+		// Token: 0x0600313F RID: 12607 RVA: 0x0013E6D4 File Offset: 0x0013C8D4
 		public ItemActionTextureBlockData(ItemInventoryData _invData, int _indexInEntityOfAction, string _particleTransform)
 			: base(_invData, _indexInEntityOfAction)
 		{
 		}
 
-		// Token: 0x040025FA RID: 9722
+		// Token: 0x04002602 RID: 9730
 		public int idx = 1;
 
-		// Token: 0x040025FB RID: 9723
+		// Token: 0x04002603 RID: 9731
 		public bool bAutoChannel;
 
-		// Token: 0x040025FC RID: 9724
+		// Token: 0x04002604 RID: 9732
 		public ItemActionTextureBlock.ChannelMask channelMask = new ItemActionTextureBlock.ChannelMask(0);
 
-		// Token: 0x040025FD RID: 9725
+		// Token: 0x04002605 RID: 9733
 		public ItemActionTextureBlock.EnumPaintMode paintMode;
 
-		// Token: 0x040025FE RID: 9726
+		// Token: 0x04002606 RID: 9734
 		public bool bReplacePaintNextTime;
 
-		// Token: 0x040025FF RID: 9727
+		// Token: 0x04002607 RID: 9735
 		public bool bPaintAllSides;
 
-		// Token: 0x04002600 RID: 9728
+		// Token: 0x04002608 RID: 9736
 		public float lastTimeReplacePaintShown;
 	}
 
-	// Token: 0x020005E6 RID: 1510
+	// Token: 0x020005E5 RID: 1509
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum EPaintResult
 	{
-		// Token: 0x04002602 RID: 9730
+		// Token: 0x0400260A RID: 9738
 		CanNotPaint,
-		// Token: 0x04002603 RID: 9731
+		// Token: 0x0400260B RID: 9739
 		Painted,
-		// Token: 0x04002604 RID: 9732
+		// Token: 0x0400260C RID: 9740
 		SamePaint,
-		// Token: 0x04002605 RID: 9733
+		// Token: 0x0400260D RID: 9741
 		NoPaintAvailable
 	}
 }

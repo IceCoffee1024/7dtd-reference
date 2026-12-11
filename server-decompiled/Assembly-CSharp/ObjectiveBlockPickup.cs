@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000998 RID: 2456
+// Token: 0x02000999 RID: 2457
 [Preserve]
 public class ObjectiveBlockPickup : BaseObjective
 {
-	// Token: 0x170007B5 RID: 1973
-	// (get) Token: 0x06004745 RID: 18245 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170007B4 RID: 1972
+	// (get) Token: 0x06004764 RID: 18276 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override BaseObjective.ObjectiveValueTypes ObjectiveValueType
 	{
 		get
@@ -16,7 +16,7 @@ public class ObjectiveBlockPickup : BaseObjective
 		}
 	}
 
-	// Token: 0x06004746 RID: 18246 RVA: 0x001C1F74 File Offset: 0x001C0174
+	// Token: 0x06004765 RID: 18277 RVA: 0x001C295C File Offset: 0x001C0B5C
 	public override void SetupObjective()
 	{
 		this.keyword = Localization.Get("ObjectiveBlockPickup_keyword", false, null);
@@ -24,26 +24,26 @@ public class ObjectiveBlockPickup : BaseObjective
 		this.neededCount = Convert.ToInt32(this.Value);
 	}
 
-	// Token: 0x06004747 RID: 18247 RVA: 0x001C1FD8 File Offset: 0x001C01D8
+	// Token: 0x06004766 RID: 18278 RVA: 0x001C29C0 File Offset: 0x001C0BC0
 	public override void SetupDisplay()
 	{
 		base.Description = string.Format(this.keyword, this.localizedName);
 		this.StatusText = string.Format("{0}/{1}", base.CurrentValue, this.neededCount);
 	}
 
-	// Token: 0x06004748 RID: 18248 RVA: 0x001C2017 File Offset: 0x001C0217
+	// Token: 0x06004767 RID: 18279 RVA: 0x001C29FF File Offset: 0x001C0BFF
 	public override void AddHooks()
 	{
 		QuestEventManager.Current.BlockPickup += this.Current_BlockPickup;
 	}
 
-	// Token: 0x06004749 RID: 18249 RVA: 0x001C202F File Offset: 0x001C022F
+	// Token: 0x06004768 RID: 18280 RVA: 0x001C2A17 File Offset: 0x001C0C17
 	public override void RemoveHooks()
 	{
 		QuestEventManager.Current.BlockPickup -= this.Current_BlockPickup;
 	}
 
-	// Token: 0x0600474A RID: 18250 RVA: 0x001C2048 File Offset: 0x001C0248
+	// Token: 0x06004769 RID: 18281 RVA: 0x001C2A30 File Offset: 0x001C0C30
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Current_BlockPickup(string blockname, Vector3i blockPos)
 	{
@@ -72,7 +72,7 @@ public class ObjectiveBlockPickup : BaseObjective
 		}
 	}
 
-	// Token: 0x0600474B RID: 18251 RVA: 0x001C20F4 File Offset: 0x001C02F4
+	// Token: 0x0600476A RID: 18282 RVA: 0x001C2ADC File Offset: 0x001C0CDC
 	public override void Refresh()
 	{
 		if ((int)base.CurrentValue > this.neededCount)
@@ -90,7 +90,7 @@ public class ObjectiveBlockPickup : BaseObjective
 		}
 	}
 
-	// Token: 0x0600474C RID: 18252 RVA: 0x001C2154 File Offset: 0x001C0354
+	// Token: 0x0600476B RID: 18283 RVA: 0x001C2B3C File Offset: 0x001C0D3C
 	public override BaseObjective Clone()
 	{
 		ObjectiveBlockPickup objectiveBlockPickup = new ObjectiveBlockPickup();
@@ -98,7 +98,7 @@ public class ObjectiveBlockPickup : BaseObjective
 		return objectiveBlockPickup;
 	}
 
-	// Token: 0x0600474D RID: 18253 RVA: 0x001C216F File Offset: 0x001C036F
+	// Token: 0x0600476C RID: 18284 RVA: 0x001C2B57 File Offset: 0x001C0D57
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void InternalToParametersDictionary(ref Dictionary<string, object> parameters)
 	{
@@ -106,11 +106,11 @@ public class ObjectiveBlockPickup : BaseObjective
 		parameters.Add("count", this.neededCount);
 	}
 
-	// Token: 0x04003980 RID: 14720
+	// Token: 0x04003992 RID: 14738
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string localizedName = "";
 
-	// Token: 0x04003981 RID: 14721
+	// Token: 0x04003993 RID: 14739
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int neededCount;
 }

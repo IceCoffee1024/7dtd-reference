@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02001605 RID: 5637
+// Token: 0x0200160A RID: 5642
 [RequireComponent(typeof(AudioSource))]
 public class vp_RandomSpawner : MonoBehaviour
 {
-	// Token: 0x0600AF8C RID: 44940 RVA: 0x00417840 File Offset: 0x00415A40
+	// Token: 0x0600AFC5 RID: 44997 RVA: 0x0041A020 File Offset: 0x00418220
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Awake()
 	{
@@ -31,23 +31,23 @@ public class vp_RandomSpawner : MonoBehaviour
 		}
 	}
 
-	// Token: 0x040082D8 RID: 33496
+	// Token: 0x040082FC RID: 33532
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public AudioSource m_Audio;
 
-	// Token: 0x040082D9 RID: 33497
+	// Token: 0x040082FD RID: 33533
 	public AudioClip Sound;
 
-	// Token: 0x040082DA RID: 33498
+	// Token: 0x040082FE RID: 33534
 	public float SoundMinPitch = 0.8f;
 
-	// Token: 0x040082DB RID: 33499
+	// Token: 0x040082FF RID: 33535
 	public float SoundMaxPitch = 1.2f;
 
-	// Token: 0x040082DC RID: 33500
+	// Token: 0x04008300 RID: 33536
 	public bool RandomAngle = true;
 
-	// Token: 0x040082DD RID: 33501
+	// Token: 0x04008301 RID: 33537
 	public List<GameObject> SpawnObjects;
 }

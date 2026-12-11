@@ -2,11 +2,11 @@
 using System.Collections;
 using UnityEngine.Scripting;
 
-// Token: 0x02000D85 RID: 3461
+// Token: 0x02000D86 RID: 3462
 [Preserve]
 public class ItemActionEntryUse : BaseItemActionEntry
 {
-	// Token: 0x06006867 RID: 26727 RVA: 0x002974AC File Offset: 0x002956AC
+	// Token: 0x06006889 RID: 26761 RVA: 0x00298920 File Offset: 0x00296B20
 	public ItemActionEntryUse(XUiController _controller, ItemActionEntryUse.ConsumeType _consumeType)
 		: base(_controller, "OVERRIDDEN BELOW", "OVERRIDDEN BELOW", BaseItemActionEntry.GamepadShortCut.DPadLeft, "crafting/craft_click_craft", "ui/ui_denied")
 	{
@@ -44,7 +44,7 @@ public class ItemActionEntryUse : BaseItemActionEntry
 		this.RefreshEnabled();
 	}
 
-	// Token: 0x06006868 RID: 26728 RVA: 0x002975E8 File Offset: 0x002957E8
+	// Token: 0x0600688A RID: 26762 RVA: 0x00298A5C File Offset: 0x00296C5C
 	public override void OnDisabledActivate()
 	{
 		EntityPlayerLocal entityPlayer = base.ItemController.xui.playerUI.entityPlayer;
@@ -108,7 +108,7 @@ public class ItemActionEntryUse : BaseItemActionEntry
 		}
 	}
 
-	// Token: 0x06006869 RID: 26729 RVA: 0x002977F0 File Offset: 0x002959F0
+	// Token: 0x0600688B RID: 26763 RVA: 0x00298C64 File Offset: 0x00296E64
 	public override void RefreshEnabled()
 	{
 		this.state = ItemActionEntryUse.StateTypes.Normal;
@@ -208,7 +208,7 @@ public class ItemActionEntryUse : BaseItemActionEntry
 		base.Enabled = base.Enabled && !toolbelt.IsHandBusy();
 	}
 
-	// Token: 0x0600686A RID: 26730 RVA: 0x00297AF0 File Offset: 0x00295CF0
+	// Token: 0x0600688C RID: 26764 RVA: 0x00298F64 File Offset: 0x00297164
 	public override void OnActivated()
 	{
 		ItemActionEntryUse.<>c__DisplayClass6_0 CS$<>8__locals1 = new ItemActionEntryUse.<>c__DisplayClass6_0();
@@ -314,7 +314,7 @@ public class ItemActionEntryUse : BaseItemActionEntry
 		CS$<>8__locals1.<OnActivated>g__UseItemWithAnimation|1();
 	}
 
-	// Token: 0x0600686B RID: 26731 RVA: 0x00297EA1 File Offset: 0x002960A1
+	// Token: 0x0600688D RID: 26765 RVA: 0x00299315 File Offset: 0x00297515
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator SwitchBackCoroutine(Inventory _inventory)
 	{
@@ -329,49 +329,49 @@ public class ItemActionEntryUse : BaseItemActionEntry
 		yield break;
 	}
 
-	// Token: 0x0600686C RID: 26732 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600688E RID: 26766 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void OnTimerCompleted()
 	{
 	}
 
-	// Token: 0x04005072 RID: 20594
+	// Token: 0x04005085 RID: 20613
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly ItemActionEntryUse.ConsumeType consumeType;
 
-	// Token: 0x04005073 RID: 20595
+	// Token: 0x04005086 RID: 20614
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemActionEntryUse.StateTypes state;
 
-	// Token: 0x02000D86 RID: 3462
+	// Token: 0x02000D87 RID: 3463
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum StateTypes
 	{
-		// Token: 0x04005075 RID: 20597
+		// Token: 0x04005088 RID: 20616
 		Normal,
-		// Token: 0x04005076 RID: 20598
+		// Token: 0x04005089 RID: 20617
 		RecipeKnown,
-		// Token: 0x04005077 RID: 20599
+		// Token: 0x0400508A RID: 20618
 		SkillRequirementsNotMet,
-		// Token: 0x04005078 RID: 20600
+		// Token: 0x0400508B RID: 20619
 		SkillKnown
 	}
 
-	// Token: 0x02000D87 RID: 3463
+	// Token: 0x02000D88 RID: 3464
 	public enum ConsumeType
 	{
-		// Token: 0x0400507A RID: 20602
+		// Token: 0x0400508D RID: 20621
 		None,
-		// Token: 0x0400507B RID: 20603
+		// Token: 0x0400508E RID: 20622
 		Eat,
-		// Token: 0x0400507C RID: 20604
+		// Token: 0x0400508F RID: 20623
 		Drink,
-		// Token: 0x0400507D RID: 20605
+		// Token: 0x04005090 RID: 20624
 		Heal,
-		// Token: 0x0400507E RID: 20606
+		// Token: 0x04005091 RID: 20625
 		Read,
-		// Token: 0x0400507F RID: 20607
+		// Token: 0x04005092 RID: 20626
 		Quest,
-		// Token: 0x04005080 RID: 20608
+		// Token: 0x04005093 RID: 20627
 		Open
 	}
 }

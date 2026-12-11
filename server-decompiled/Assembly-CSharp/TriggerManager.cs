@@ -6,9 +6,9 @@ using UnityEngine;
 // Token: 0x020001CA RID: 458
 public class TriggerManager
 {
-	// Token: 0x17000106 RID: 262
-	// (get) Token: 0x06000DFF RID: 3583 RVA: 0x0005C7A7 File Offset: 0x0005A9A7
-	// (set) Token: 0x06000E00 RID: 3584 RVA: 0x0005C7AF File Offset: 0x0005A9AF
+	// Token: 0x17000105 RID: 261
+	// (get) Token: 0x06000E09 RID: 3593 RVA: 0x0005C82B File Offset: 0x0005AA2B
+	// (set) Token: 0x06000E0A RID: 3594 RVA: 0x0005C833 File Offset: 0x0005AA33
 	public bool ShowNavObjects
 	{
 		get
@@ -22,7 +22,7 @@ public class TriggerManager
 		}
 	}
 
-	// Token: 0x06000E01 RID: 3585 RVA: 0x0005C7C4 File Offset: 0x0005A9C4
+	// Token: 0x06000E0B RID: 3595 RVA: 0x0005C848 File Offset: 0x0005AA48
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleNavObjects(bool enabled)
 	{
@@ -39,7 +39,7 @@ public class TriggerManager
 		}
 	}
 
-	// Token: 0x06000E02 RID: 3586 RVA: 0x0005C828 File Offset: 0x0005AA28
+	// Token: 0x06000E0C RID: 3596 RVA: 0x0005C8AC File Offset: 0x0005AAAC
 	public void AddPrefabData(PrefabInstance instance, int entityID)
 	{
 		PrefabTriggerData prefabTriggerData;
@@ -60,7 +60,7 @@ public class TriggerManager
 		prefabTriggerData.AddPlayerInArea(entityID);
 	}
 
-	// Token: 0x06000E03 RID: 3587 RVA: 0x0005C888 File Offset: 0x0005AA88
+	// Token: 0x06000E0D RID: 3597 RVA: 0x0005C90C File Offset: 0x0005AB0C
 	public void RefreshTriggers(PrefabInstance instance, FastTags<TagGroup.Global> questTags)
 	{
 		PrefabTriggerData prefabTriggerData;
@@ -83,7 +83,7 @@ public class TriggerManager
 		prefabTriggerData.HandleNeedTriggers();
 	}
 
-	// Token: 0x06000E04 RID: 3588 RVA: 0x0005C8F0 File Offset: 0x0005AAF0
+	// Token: 0x06000E0E RID: 3598 RVA: 0x0005C974 File Offset: 0x0005AB74
 	public void Trigger(EntityPlayer player, PrefabInstance instance, byte trigger)
 	{
 		PrefabTriggerData prefabTriggerData;
@@ -93,7 +93,7 @@ public class TriggerManager
 		}
 	}
 
-	// Token: 0x06000E05 RID: 3589 RVA: 0x0005C915 File Offset: 0x0005AB15
+	// Token: 0x06000E0F RID: 3599 RVA: 0x0005C999 File Offset: 0x0005AB99
 	public void TriggerBlocks(EntityPlayer player, PrefabInstance instance, BlockTrigger trigger)
 	{
 		if (!trigger.HasAnyTriggers())
@@ -106,7 +106,7 @@ public class TriggerManager
 		}
 	}
 
-	// Token: 0x06000E06 RID: 3590 RVA: 0x0005C944 File Offset: 0x0005AB44
+	// Token: 0x06000E10 RID: 3600 RVA: 0x0005C9C8 File Offset: 0x0005ABC8
 	public void TriggerBlocks(EntityPlayer player, PrefabInstance instance, TriggerVolume trigger)
 	{
 		if (!trigger.HasAnyTriggers())
@@ -124,7 +124,7 @@ public class TriggerManager
 		}
 	}
 
-	// Token: 0x06000E07 RID: 3591 RVA: 0x0005C99E File Offset: 0x0005AB9E
+	// Token: 0x06000E11 RID: 3601 RVA: 0x0005CA22 File Offset: 0x0005AC22
 	public void RemovePlayer(PrefabInstance instance, int entityID)
 	{
 		if (this.PrefabDataDict.ContainsKey(instance))
@@ -133,7 +133,7 @@ public class TriggerManager
 		}
 	}
 
-	// Token: 0x06000E08 RID: 3592 RVA: 0x0005C9C0 File Offset: 0x0005ABC0
+	// Token: 0x06000E12 RID: 3602 RVA: 0x0005CA44 File Offset: 0x0005AC44
 	public void RemovePrefabData(PrefabInstance instance)
 	{
 		if (this.PrefabDataDict.ContainsKey(instance))
@@ -143,7 +143,7 @@ public class TriggerManager
 		}
 	}
 
-	// Token: 0x06000E09 RID: 3593 RVA: 0x0005C9F0 File Offset: 0x0005ABF0
+	// Token: 0x06000E13 RID: 3603 RVA: 0x0005CA74 File Offset: 0x0005AC74
 	public void Update()
 	{
 		float deltaTime = Time.deltaTime;
@@ -153,7 +153,7 @@ public class TriggerManager
 		}
 	}
 
-	// Token: 0x06000E0A RID: 3594 RVA: 0x0005CA30 File Offset: 0x0005AC30
+	// Token: 0x06000E14 RID: 3604 RVA: 0x0005CAB4 File Offset: 0x0005ACB4
 	public List<byte> GetTriggerLayers()
 	{
 		List<byte> list = new List<byte>();
@@ -177,7 +177,7 @@ public class TriggerManager
 		return list;
 	}
 
-	// Token: 0x06000E0B RID: 3595 RVA: 0x0005CB0C File Offset: 0x0005AD0C
+	// Token: 0x06000E15 RID: 3605 RVA: 0x0005CB90 File Offset: 0x0005AD90
 	public void AddToUpdateList(PrefabTriggerData prefabTriggerData)
 	{
 		if (!this.UpdateList.Contains(prefabTriggerData))
@@ -186,7 +186,7 @@ public class TriggerManager
 		}
 	}
 
-	// Token: 0x06000E0C RID: 3596 RVA: 0x0005CB28 File Offset: 0x0005AD28
+	// Token: 0x06000E16 RID: 3606 RVA: 0x0005CBAC File Offset: 0x0005ADAC
 	public void RemoveFromUpdateList(PrefabTriggerData prefabTriggerData)
 	{
 		if (this.UpdateList.Contains(prefabTriggerData))
@@ -195,7 +195,7 @@ public class TriggerManager
 		}
 	}
 
-	// Token: 0x06000E0D RID: 3597 RVA: 0x0005CB48 File Offset: 0x0005AD48
+	// Token: 0x06000E17 RID: 3607 RVA: 0x0005CBCC File Offset: 0x0005ADCC
 	public void RemoveFromUpdateList(PrefabInstance instance)
 	{
 		for (int i = this.UpdateList.Count - 1; i >= 0; i--)
@@ -207,7 +207,7 @@ public class TriggerManager
 		}
 	}
 
-	// Token: 0x06000E0E RID: 3598 RVA: 0x0005CB90 File Offset: 0x0005AD90
+	// Token: 0x06000E18 RID: 3608 RVA: 0x0005CC14 File Offset: 0x0005AE14
 	[PublicizedFrom(EAccessModifier.Private)]
 	public QuestGeneratorController getGeneratorController(Vector3i rootPos, Chunk chunk)
 	{
@@ -220,7 +220,7 @@ public class TriggerManager
 		return questGeneratorController;
 	}
 
-	// Token: 0x06000E0F RID: 3599 RVA: 0x0005CBC8 File Offset: 0x0005ADC8
+	// Token: 0x06000E19 RID: 3609 RVA: 0x0005CC4C File Offset: 0x0005AE4C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockSwitchController getSwitchController(Vector3i rootPos, Chunk chunk)
 	{
@@ -233,7 +233,7 @@ public class TriggerManager
 		return blockSwitchController;
 	}
 
-	// Token: 0x06000E10 RID: 3600 RVA: 0x0005CBFD File Offset: 0x0005ADFD
+	// Token: 0x06000E1A RID: 3610 RVA: 0x0005CC81 File Offset: 0x0005AE81
 	public IEnumerator CheckPowerState(BlockTrigger _triggered, FastTags<TagGroup.Global> questTag, Action<bool> callback)
 	{
 		bool flag = false;
@@ -329,14 +329,14 @@ public class TriggerManager
 		yield break;
 	}
 
-	// Token: 0x04000C04 RID: 3076
+	// Token: 0x04000C07 RID: 3079
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<PrefabInstance, PrefabTriggerData> PrefabDataDict = new Dictionary<PrefabInstance, PrefabTriggerData>();
 
-	// Token: 0x04000C05 RID: 3077
+	// Token: 0x04000C08 RID: 3080
 	public List<PrefabTriggerData> UpdateList = new List<PrefabTriggerData>();
 
-	// Token: 0x04000C06 RID: 3078
+	// Token: 0x04000C09 RID: 3081
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool showNavObjects;
 }

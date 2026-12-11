@@ -4,16 +4,16 @@ using System.Xml;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x020008F6 RID: 2294
+// Token: 0x020008F7 RID: 2295
 [Preserve]
 public class AllyStore
 {
 	// Token: 0x1400004C RID: 76
-	// (add) Token: 0x060041D2 RID: 16850 RVA: 0x0019DFB8 File Offset: 0x0019C1B8
-	// (remove) Token: 0x060041D3 RID: 16851 RVA: 0x0019DFF0 File Offset: 0x0019C1F0
+	// (add) Token: 0x060041F1 RID: 16881 RVA: 0x0019E8B4 File Offset: 0x0019CAB4
+	// (remove) Token: 0x060041F2 RID: 16882 RVA: 0x0019E8EC File Offset: 0x0019CAEC
 	public event AllyStore.AllyChangeEvent OnAllyChangeEvent;
 
-	// Token: 0x060041D4 RID: 16852 RVA: 0x0019E028 File Offset: 0x0019C228
+	// Token: 0x060041F3 RID: 16883 RVA: 0x0019E924 File Offset: 0x0019CB24
 	public void AllyUpdateRequest(PlatformUserIdentifierAbs _target, bool _addAlly)
 	{
 		PlatformUserIdentifierAbs internalLocalUserIdentifier = PlatformManager.InternalLocalUserIdentifier;
@@ -29,7 +29,7 @@ public class AllyStore
 		this.ProcessAllyRequest(internalLocalUserIdentifier, _target, _addAlly);
 	}
 
-	// Token: 0x060041D5 RID: 16853 RVA: 0x0019E070 File Offset: 0x0019C270
+	// Token: 0x060041F4 RID: 16884 RVA: 0x0019E96C File Offset: 0x0019CB6C
 	public void ProcessAllyRequest(PlatformUserIdentifierAbs _source, PlatformUserIdentifierAbs _target, bool _addAlly)
 	{
 		if (!SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -48,7 +48,7 @@ public class AllyStore
 		this.AllyUpdateResponse(_source, _target, allyStatus, allyEvent, allyEvent2);
 	}
 
-	// Token: 0x060041D6 RID: 16854 RVA: 0x0019E0DC File Offset: 0x0019C2DC
+	// Token: 0x060041F5 RID: 16885 RVA: 0x0019E9D8 File Offset: 0x0019CBD8
 	public void ApplyTransition(PlatformUserIdentifierAbs _source, PlatformUserIdentifierAbs _target, bool _addAlly)
 	{
 		if (_source == null || _target == null)
@@ -62,7 +62,7 @@ public class AllyStore
 		this.SetStatus(_source, _target, allyStatus);
 	}
 
-	// Token: 0x060041D7 RID: 16855 RVA: 0x0019E110 File Offset: 0x0019C310
+	// Token: 0x060041F6 RID: 16886 RVA: 0x0019EA0C File Offset: 0x0019CC0C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ComputeTransition(AllyStore.AllyStatus _oldStatus, bool addAlly, out AllyStore.AllyStatus _newStatus, out AllyStore.AllyEvent _eventSource, out AllyStore.AllyEvent _eventTarget)
 	{
@@ -117,7 +117,7 @@ public class AllyStore
 		}
 	}
 
-	// Token: 0x060041D8 RID: 16856 RVA: 0x0019E184 File Offset: 0x0019C384
+	// Token: 0x060041F7 RID: 16887 RVA: 0x0019EA80 File Offset: 0x0019CC80
 	public void AllyUpdateResponse(PlatformUserIdentifierAbs _source, PlatformUserIdentifierAbs _target, AllyStore.AllyStatus _newStatus, AllyStore.AllyEvent _allyEventSource, AllyStore.AllyEvent _allyEventTarget)
 	{
 		this.SetStatus(_source, _target, _newStatus);
@@ -134,13 +134,13 @@ public class AllyStore
 		onAllyChangeEvent2(_target, _source, _allyEventTarget);
 	}
 
-	// Token: 0x060041D9 RID: 16857 RVA: 0x0019E1B8 File Offset: 0x0019C3B8
+	// Token: 0x060041F8 RID: 16888 RVA: 0x0019EAB4 File Offset: 0x0019CCB4
 	public bool IsAlly(PlatformUserIdentifierAbs _source, PlatformUserIdentifierAbs _target)
 	{
 		return this.GetStatus(_source, _target) == AllyStore.AllyStatus.Allies;
 	}
 
-	// Token: 0x060041DA RID: 16858 RVA: 0x0019E1C5 File Offset: 0x0019C3C5
+	// Token: 0x060041F9 RID: 16889 RVA: 0x0019EAC1 File Offset: 0x0019CCC1
 	public IEnumerable<PlatformUserIdentifierAbs> EnumerateAllies(PlatformUserIdentifierAbs _id)
 	{
 		Dictionary<PlatformUserIdentifierAbs, AllyStore.AllyStatus> dictionary;
@@ -160,7 +160,7 @@ public class AllyStore
 		yield break;
 	}
 
-	// Token: 0x060041DB RID: 16859 RVA: 0x0019E1DC File Offset: 0x0019C3DC
+	// Token: 0x060041FA RID: 16890 RVA: 0x0019EAD8 File Offset: 0x0019CCD8
 	public bool HasAllies(PlatformUserIdentifierAbs _id)
 	{
 		Dictionary<PlatformUserIdentifierAbs, AllyStore.AllyStatus> dictionary;
@@ -178,7 +178,7 @@ public class AllyStore
 		return false;
 	}
 
-	// Token: 0x060041DC RID: 16860 RVA: 0x0019E24C File Offset: 0x0019C44C
+	// Token: 0x060041FB RID: 16891 RVA: 0x0019EB48 File Offset: 0x0019CD48
 	public AllyStore.AllyStatus GetStatus(PlatformUserIdentifierAbs _source, PlatformUserIdentifierAbs _target)
 	{
 		if (_source == null || _target == null)
@@ -198,7 +198,7 @@ public class AllyStore
 		return allyStatus;
 	}
 
-	// Token: 0x060041DD RID: 16861 RVA: 0x0019E284 File Offset: 0x0019C484
+	// Token: 0x060041FC RID: 16892 RVA: 0x0019EB80 File Offset: 0x0019CD80
 	public void SetStatus(PlatformUserIdentifierAbs _source, PlatformUserIdentifierAbs _target, AllyStore.AllyStatus _status)
 	{
 		if (_source == null || _target == null)
@@ -237,7 +237,7 @@ public class AllyStore
 		}
 	}
 
-	// Token: 0x060041DE RID: 16862 RVA: 0x0019E364 File Offset: 0x0019C564
+	// Token: 0x060041FD RID: 16893 RVA: 0x0019EC60 File Offset: 0x0019CE60
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ClearStatus(PlatformUserIdentifierAbs _source, PlatformUserIdentifierAbs _target)
 	{
@@ -253,13 +253,13 @@ public class AllyStore
 		}
 	}
 
-	// Token: 0x060041DF RID: 16863 RVA: 0x0019E3A1 File Offset: 0x0019C5A1
+	// Token: 0x060041FE RID: 16894 RVA: 0x0019EC9D File Offset: 0x0019CE9D
 	public void ClearAll()
 	{
 		this.relationships.Clear();
 	}
 
-	// Token: 0x060041E0 RID: 16864 RVA: 0x0019E3B0 File Offset: 0x0019C5B0
+	// Token: 0x060041FF RID: 16895 RVA: 0x0019ECAC File Offset: 0x0019CEAC
 	public void CopyFrom(AllyStore _other)
 	{
 		this.relationships.Clear();
@@ -276,7 +276,7 @@ public class AllyStore
 		}
 	}
 
-	// Token: 0x060041E1 RID: 16865 RVA: 0x0019E464 File Offset: 0x0019C664
+	// Token: 0x06004200 RID: 16896 RVA: 0x0019ED60 File Offset: 0x0019CF60
 	public void ReadXml(XmlElement _alliesElement, int _readVersion)
 	{
 		if (_readVersion == 0)
@@ -305,7 +305,7 @@ public class AllyStore
 		}
 	}
 
-	// Token: 0x060041E2 RID: 16866 RVA: 0x0019E540 File Offset: 0x0019C740
+	// Token: 0x06004201 RID: 16897 RVA: 0x0019EE3C File Offset: 0x0019D03C
 	public void WriteXml(XmlElement _root)
 	{
 		bool flag = false;
@@ -347,7 +347,7 @@ public class AllyStore
 		}
 	}
 
-	// Token: 0x060041E3 RID: 16867 RVA: 0x0019E6C8 File Offset: 0x0019C8C8
+	// Token: 0x06004202 RID: 16898 RVA: 0x0019EFC4 File Offset: 0x0019D1C4
 	public void Read(PooledBinaryReader _br)
 	{
 		this.relationships.Clear();
@@ -361,7 +361,7 @@ public class AllyStore
 		}
 	}
 
-	// Token: 0x060041E4 RID: 16868 RVA: 0x0019E718 File Offset: 0x0019C918
+	// Token: 0x06004203 RID: 16899 RVA: 0x0019F014 File Offset: 0x0019D214
 	public void Write(PooledBinaryWriter _bw)
 	{
 		int num = 0;
@@ -388,51 +388,51 @@ public class AllyStore
 		}
 	}
 
-	// Token: 0x040035A8 RID: 13736
+	// Token: 0x040035BA RID: 13754
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<PlatformUserIdentifierAbs, Dictionary<PlatformUserIdentifierAbs, AllyStore.AllyStatus>> relationships = new Dictionary<PlatformUserIdentifierAbs, Dictionary<PlatformUserIdentifierAbs, AllyStore.AllyStatus>>();
 
-	// Token: 0x020008F7 RID: 2295
+	// Token: 0x020008F8 RID: 2296
 	public enum AllyStatus : byte
 	{
-		// Token: 0x040035AA RID: 13738
+		// Token: 0x040035BC RID: 13756
 		NotAllied,
-		// Token: 0x040035AB RID: 13739
+		// Token: 0x040035BD RID: 13757
 		Allies,
-		// Token: 0x040035AC RID: 13740
+		// Token: 0x040035BE RID: 13758
 		OutgoingInvite,
-		// Token: 0x040035AD RID: 13741
+		// Token: 0x040035BF RID: 13759
 		IncomingInvite
 	}
 
-	// Token: 0x020008F8 RID: 2296
+	// Token: 0x020008F9 RID: 2297
 	public enum AllyEvent : byte
 	{
-		// Token: 0x040035AF RID: 13743
+		// Token: 0x040035C1 RID: 13761
 		None,
-		// Token: 0x040035B0 RID: 13744
+		// Token: 0x040035C2 RID: 13762
 		OutgoingSent,
-		// Token: 0x040035B1 RID: 13745
+		// Token: 0x040035C3 RID: 13763
 		OutgoingCanceled,
-		// Token: 0x040035B2 RID: 13746
+		// Token: 0x040035C4 RID: 13764
 		IncomingAccepted,
-		// Token: 0x040035B3 RID: 13747
+		// Token: 0x040035C5 RID: 13765
 		IncomingDeclined,
-		// Token: 0x040035B4 RID: 13748
+		// Token: 0x040035C6 RID: 13766
 		AllyRemoved,
-		// Token: 0x040035B5 RID: 13749
+		// Token: 0x040035C7 RID: 13767
 		OutgoingAccepted,
-		// Token: 0x040035B6 RID: 13750
+		// Token: 0x040035C8 RID: 13768
 		OutgoingDeclined,
-		// Token: 0x040035B7 RID: 13751
+		// Token: 0x040035C9 RID: 13769
 		IncomingReceived,
-		// Token: 0x040035B8 RID: 13752
+		// Token: 0x040035CA RID: 13770
 		IncomingCanceled,
-		// Token: 0x040035B9 RID: 13753
+		// Token: 0x040035CB RID: 13771
 		RemovedByAlly
 	}
 
-	// Token: 0x020008F9 RID: 2297
-	// (Invoke) Token: 0x060041E7 RID: 16871
+	// Token: 0x020008FA RID: 2298
+	// (Invoke) Token: 0x06004206 RID: 16902
 	public delegate void AllyChangeEvent(PlatformUserIdentifierAbs _source, PlatformUserIdentifierAbs _target, AllyStore.AllyEvent _allyEventSource);
 }

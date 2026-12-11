@@ -4,13 +4,13 @@ using System.Reflection;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E9A RID: 3738
+// Token: 0x02000E9C RID: 3740
 [Preserve]
 public class XUiC_ComboBoxList<TElement> : XUiC_ComboBox<TElement>
 {
-	// Token: 0x17000D6D RID: 3437
-	// (get) Token: 0x06007331 RID: 29489 RVA: 0x002C11BA File Offset: 0x002BF3BA
-	// (set) Token: 0x06007332 RID: 29490 RVA: 0x002C11C2 File Offset: 0x002BF3C2
+	// Token: 0x17000D6F RID: 3439
+	// (get) Token: 0x06007356 RID: 29526 RVA: 0x002C277A File Offset: 0x002C097A
+	// (set) Token: 0x06007357 RID: 29527 RVA: 0x002C2782 File Offset: 0x002C0982
 	[XuiXmlAttribute("localization_prefix", false)]
 	public string LocalizationPrefix
 	{
@@ -25,15 +25,15 @@ public class XUiC_ComboBoxList<TElement> : XUiC_ComboBox<TElement>
 		}
 	}
 
-	// Token: 0x17000D6E RID: 3438
-	// (get) Token: 0x06007333 RID: 29491 RVA: 0x002C11D1 File Offset: 0x002BF3D1
-	// (set) Token: 0x06007334 RID: 29492 RVA: 0x002C11D9 File Offset: 0x002BF3D9
+	// Token: 0x17000D70 RID: 3440
+	// (get) Token: 0x06007358 RID: 29528 RVA: 0x002C2791 File Offset: 0x002C0991
+	// (set) Token: 0x06007359 RID: 29529 RVA: 0x002C2799 File Offset: 0x002C0999
 	[XuiXmlAttribute("localization_key_caseinsensitive", false)]
 	public bool LocalizationKeyCaseInsensitive { get; set; }
 
-	// Token: 0x17000D6F RID: 3439
-	// (get) Token: 0x06007335 RID: 29493 RVA: 0x002C04F4 File Offset: 0x002BE6F4
-	// (set) Token: 0x06007336 RID: 29494 RVA: 0x002C11E4 File Offset: 0x002BF3E4
+	// Token: 0x17000D71 RID: 3441
+	// (get) Token: 0x0600735A RID: 29530 RVA: 0x002C1AB4 File Offset: 0x002BFCB4
+	// (set) Token: 0x0600735B RID: 29531 RVA: 0x002C27A4 File Offset: 0x002C09A4
 	public override TElement Value
 	{
 		get
@@ -58,9 +58,9 @@ public class XUiC_ComboBoxList<TElement> : XUiC_ComboBox<TElement>
 		}
 	}
 
-	// Token: 0x17000D70 RID: 3440
-	// (get) Token: 0x06007337 RID: 29495 RVA: 0x002C1238 File Offset: 0x002BF438
-	// (set) Token: 0x06007338 RID: 29496 RVA: 0x002C1288 File Offset: 0x002BF488
+	// Token: 0x17000D72 RID: 3442
+	// (get) Token: 0x0600735C RID: 29532 RVA: 0x002C27F8 File Offset: 0x002C09F8
+	// (set) Token: 0x0600735D RID: 29533 RVA: 0x002C2848 File Offset: 0x002C0A48
 	public override double RelativeValue
 	{
 		get
@@ -91,9 +91,9 @@ public class XUiC_ComboBoxList<TElement> : XUiC_ComboBox<TElement>
 		}
 	}
 
-	// Token: 0x17000D71 RID: 3441
-	// (get) Token: 0x06007339 RID: 29497 RVA: 0x002C12FC File Offset: 0x002BF4FC
-	// (set) Token: 0x0600733A RID: 29498 RVA: 0x002C1305 File Offset: 0x002BF505
+	// Token: 0x17000D73 RID: 3443
+	// (get) Token: 0x0600735E RID: 29534 RVA: 0x002C28BC File Offset: 0x002C0ABC
+	// (set) Token: 0x0600735F RID: 29535 RVA: 0x002C28C5 File Offset: 0x002C0AC5
 	public override long ValueGeneric
 	{
 		get
@@ -106,9 +106,9 @@ public class XUiC_ComboBoxList<TElement> : XUiC_ComboBox<TElement>
 		}
 	}
 
-	// Token: 0x17000D72 RID: 3442
-	// (get) Token: 0x0600733B RID: 29499 RVA: 0x002C130F File Offset: 0x002BF50F
-	// (set) Token: 0x0600733C RID: 29500 RVA: 0x002C1318 File Offset: 0x002BF518
+	// Token: 0x17000D74 RID: 3444
+	// (get) Token: 0x06007360 RID: 29536 RVA: 0x002C28CF File Offset: 0x002C0ACF
+	// (set) Token: 0x06007361 RID: 29537 RVA: 0x002C28D8 File Offset: 0x002C0AD8
 	public override long ValueMinGeneric
 	{
 		get
@@ -121,9 +121,9 @@ public class XUiC_ComboBoxList<TElement> : XUiC_ComboBox<TElement>
 		}
 	}
 
-	// Token: 0x17000D73 RID: 3443
-	// (get) Token: 0x0600733D RID: 29501 RVA: 0x002C1322 File Offset: 0x002BF522
-	// (set) Token: 0x0600733E RID: 29502 RVA: 0x002C132B File Offset: 0x002BF52B
+	// Token: 0x17000D75 RID: 3445
+	// (get) Token: 0x06007362 RID: 29538 RVA: 0x002C28E2 File Offset: 0x002C0AE2
+	// (set) Token: 0x06007363 RID: 29539 RVA: 0x002C28EB File Offset: 0x002C0AEB
 	public override long ValueMaxGeneric
 	{
 		get
@@ -136,8 +136,8 @@ public class XUiC_ComboBoxList<TElement> : XUiC_ComboBox<TElement>
 		}
 	}
 
-	// Token: 0x17000D74 RID: 3444
-	// (get) Token: 0x0600733F RID: 29503 RVA: 0x002C1335 File Offset: 0x002BF535
+	// Token: 0x17000D76 RID: 3446
+	// (get) Token: 0x06007364 RID: 29540 RVA: 0x002C28F5 File Offset: 0x002C0AF5
 	public override int IndexElementCount
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -147,8 +147,8 @@ public class XUiC_ComboBoxList<TElement> : XUiC_ComboBox<TElement>
 		}
 	}
 
-	// Token: 0x17000D75 RID: 3445
-	// (get) Token: 0x06007340 RID: 29504 RVA: 0x002C1346 File Offset: 0x002BF546
+	// Token: 0x17000D77 RID: 3447
+	// (get) Token: 0x06007365 RID: 29541 RVA: 0x002C2906 File Offset: 0x002C0B06
 	public override int IndexMarkerIndex
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -162,9 +162,9 @@ public class XUiC_ComboBoxList<TElement> : XUiC_ComboBox<TElement>
 		}
 	}
 
-	// Token: 0x17000D76 RID: 3446
-	// (get) Token: 0x06007341 RID: 29505 RVA: 0x002C136B File Offset: 0x002BF56B
-	// (set) Token: 0x06007342 RID: 29506 RVA: 0x002C1374 File Offset: 0x002BF574
+	// Token: 0x17000D78 RID: 3448
+	// (get) Token: 0x06007366 RID: 29542 RVA: 0x002C292B File Offset: 0x002C0B2B
+	// (set) Token: 0x06007367 RID: 29543 RVA: 0x002C2934 File Offset: 0x002C0B34
 	public int SelectedIndex
 	{
 		get
@@ -208,9 +208,9 @@ public class XUiC_ComboBoxList<TElement> : XUiC_ComboBox<TElement>
 		}
 	}
 
-	// Token: 0x17000D77 RID: 3447
-	// (get) Token: 0x06007343 RID: 29507 RVA: 0x002C1487 File Offset: 0x002BF687
-	// (set) Token: 0x06007344 RID: 29508 RVA: 0x002C149A File Offset: 0x002BF69A
+	// Token: 0x17000D79 RID: 3449
+	// (get) Token: 0x06007368 RID: 29544 RVA: 0x002C2A47 File Offset: 0x002C0C47
+	// (set) Token: 0x06007369 RID: 29545 RVA: 0x002C2A5A File Offset: 0x002C0C5A
 	[XuiXmlAttribute("index_min", false)]
 	public int MinIndex
 	{
@@ -237,9 +237,9 @@ public class XUiC_ComboBoxList<TElement> : XUiC_ComboBox<TElement>
 		}
 	}
 
-	// Token: 0x17000D78 RID: 3448
-	// (get) Token: 0x06007345 RID: 29509 RVA: 0x002C14D3 File Offset: 0x002BF6D3
-	// (set) Token: 0x06007346 RID: 29510 RVA: 0x002C1508 File Offset: 0x002BF708
+	// Token: 0x17000D7A RID: 3450
+	// (get) Token: 0x0600736A RID: 29546 RVA: 0x002C2A93 File Offset: 0x002C0C93
+	// (set) Token: 0x0600736B RID: 29547 RVA: 0x002C2AC8 File Offset: 0x002C0CC8
 	[XuiXmlAttribute("index_max", false)]
 	public int MaxIndex
 	{
@@ -266,7 +266,7 @@ public class XUiC_ComboBoxList<TElement> : XUiC_ComboBox<TElement>
 		}
 	}
 
-	// Token: 0x06007347 RID: 29511 RVA: 0x002C1558 File Offset: 0x002BF758
+	// Token: 0x0600736C RID: 29548 RVA: 0x002C2B18 File Offset: 0x002C0D18
 	public override void OnOpen()
 	{
 		if (this.Elements.Count > 0 && !this.useCustomValue)
@@ -295,7 +295,7 @@ public class XUiC_ComboBoxList<TElement> : XUiC_ComboBox<TElement>
 		base.OnOpen();
 	}
 
-	// Token: 0x06007348 RID: 29512 RVA: 0x002C1638 File Offset: 0x002BF838
+	// Token: 0x0600736D RID: 29549 RVA: 0x002C2BF8 File Offset: 0x002C0DF8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void UpdateLabel()
 	{
@@ -314,28 +314,28 @@ public class XUiC_ComboBoxList<TElement> : XUiC_ComboBox<TElement>
 		base.ValueText = ((!string.IsNullOrEmpty(this.LocalizationPrefix)) ? Localization.Get(this.LocalizationPrefix + text, this.LocalizationKeyCaseInsensitive, null) : text);
 	}
 
-	// Token: 0x06007349 RID: 29513 RVA: 0x002C16CB File Offset: 0x002BF8CB
+	// Token: 0x0600736E RID: 29550 RVA: 0x002C2C8B File Offset: 0x002C0E8B
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool isDifferentValue(TElement _oldVal, TElement _currentValue)
 	{
 		return (_oldVal != null || _currentValue != null) && (_oldVal == null || _currentValue == null || !_oldVal.Equals(_currentValue));
 	}
 
-	// Token: 0x0600734A RID: 29514 RVA: 0x002C1707 File Offset: 0x002BF907
+	// Token: 0x0600736F RID: 29551 RVA: 0x002C2CC7 File Offset: 0x002C0EC7
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void BackPressed()
 	{
 		this.ChangeIndex(this.reverseList ? 1 : (-1));
 	}
 
-	// Token: 0x0600734B RID: 29515 RVA: 0x002C171B File Offset: 0x002BF91B
+	// Token: 0x06007370 RID: 29552 RVA: 0x002C2CDB File Offset: 0x002C0EDB
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void ForwardPressed()
 	{
 		this.ChangeIndex(this.reverseList ? (-1) : 1);
 	}
 
-	// Token: 0x0600734C RID: 29516 RVA: 0x002C1730 File Offset: 0x002BF930
+	// Token: 0x06007371 RID: 29553 RVA: 0x002C2CF0 File Offset: 0x002C0EF0
 	public void ChangeIndex(int _direction)
 	{
 		int num = this.SelectedIndex + _direction;
@@ -358,7 +358,7 @@ public class XUiC_ComboBoxList<TElement> : XUiC_ComboBox<TElement>
 		this.SelectedIndex = num;
 	}
 
-	// Token: 0x0600734D RID: 29517 RVA: 0x002C17E9 File Offset: 0x002BF9E9
+	// Token: 0x06007372 RID: 29554 RVA: 0x002C2DA9 File Offset: 0x002C0FA9
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool isMax()
 	{
@@ -369,7 +369,7 @@ public class XUiC_ComboBoxList<TElement> : XUiC_ComboBox<TElement>
 		return this.isMinIndex();
 	}
 
-	// Token: 0x0600734E RID: 29518 RVA: 0x002C1800 File Offset: 0x002BFA00
+	// Token: 0x06007373 RID: 29555 RVA: 0x002C2DC0 File Offset: 0x002C0FC0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool isMin()
 	{
@@ -380,28 +380,28 @@ public class XUiC_ComboBoxList<TElement> : XUiC_ComboBox<TElement>
 		return this.isMaxIndex();
 	}
 
-	// Token: 0x0600734F RID: 29519 RVA: 0x002C1817 File Offset: 0x002BFA17
+	// Token: 0x06007374 RID: 29556 RVA: 0x002C2DD7 File Offset: 0x002C0FD7
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool isEmpty()
 	{
 		return this.Elements.Count == 0;
 	}
 
-	// Token: 0x06007350 RID: 29520 RVA: 0x002C1827 File Offset: 0x002BFA27
+	// Token: 0x06007375 RID: 29557 RVA: 0x002C2DE7 File Offset: 0x002C0FE7
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isMaxIndex()
 	{
 		return this.SelectedIndex == this.MaxIndex || this.SelectedIndex == this.Elements.Count - 1;
 	}
 
-	// Token: 0x06007351 RID: 29521 RVA: 0x002C184E File Offset: 0x002BFA4E
+	// Token: 0x06007376 RID: 29558 RVA: 0x002C2E0E File Offset: 0x002C100E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isMinIndex()
 	{
 		return this.SelectedIndex == this.MinIndex || this.SelectedIndex == 0;
 	}
 
-	// Token: 0x06007352 RID: 29522 RVA: 0x002C0A63 File Offset: 0x002BEC63
+	// Token: 0x06007377 RID: 29559 RVA: 0x002C2023 File Offset: 0x002C0223
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void incrementalChangeValue(double _value)
 	{
@@ -416,7 +416,7 @@ public class XUiC_ComboBoxList<TElement> : XUiC_ComboBox<TElement>
 		}
 	}
 
-	// Token: 0x06007353 RID: 29523 RVA: 0x002C186C File Offset: 0x002BFA6C
+	// Token: 0x06007378 RID: 29560 RVA: 0x002C2E2C File Offset: 0x002C102C
 	[XuiXmlAttribute("values", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void attributeValues(string _value)
@@ -445,8 +445,7 @@ public class XUiC_ComboBoxList<TElement> : XUiC_ComboBox<TElement>
 				}
 				catch (Exception ex)
 				{
-					Log.Error(string.Format("[XUi] Value \"{0}\" not supported for the ComboBox type {1}", text2, typeFromHandle));
-					Log.Exception(ex);
+					Log.Exception(ex, string.Format("[XUi] Value \"{0}\" not supported for the ComboBox type {1}", text2, typeFromHandle), "Engine.XUi", new SdtdErrorCodes?(SdtdErrorCodes.XUiComboBoxError));
 				}
 			}
 			return;
@@ -467,13 +466,12 @@ public class XUiC_ComboBoxList<TElement> : XUiC_ComboBox<TElement>
 			}
 			catch (Exception ex2)
 			{
-				Log.Error(string.Format("[XUi] Value \"{0}\" not supported for the ComboBox type {1}", text3, typeFromHandle));
-				Log.Exception(ex2);
+				Log.Exception(ex2, string.Format("[XUi] Value \"{0}\" not supported for the ComboBox type {1}", text3, typeFromHandle), "Engine.XUi", new SdtdErrorCodes?(SdtdErrorCodes.XUiComboBoxError));
 			}
 		}
 	}
 
-	// Token: 0x06007354 RID: 29524 RVA: 0x002C19E0 File Offset: 0x002BFBE0
+	// Token: 0x06007379 RID: 29561 RVA: 0x002C2FB4 File Offset: 0x002C11B4
 	[XuiXmlAttribute("reverse_list", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void attributeReverseList(string _value)
@@ -485,33 +483,33 @@ public class XUiC_ComboBoxList<TElement> : XUiC_ComboBox<TElement>
 		this.reverseList = StringParsers.ParseBool(_value, 0, -1, true);
 	}
 
-	// Token: 0x0400567B RID: 22139
+	// Token: 0x04005690 RID: 22160
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string localizationPrefix;
 
-	// Token: 0x0400567D RID: 22141
+	// Token: 0x04005692 RID: 22162
 	public readonly List<TElement> Elements = new List<TElement>();
 
-	// Token: 0x0400567E RID: 22142
+	// Token: 0x04005693 RID: 22163
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int currentIndex = int.MinValue;
 
-	// Token: 0x0400567F RID: 22143
+	// Token: 0x04005694 RID: 22164
 	public TElement CustomValue;
 
-	// Token: 0x04005680 RID: 22144
+	// Token: 0x04005695 RID: 22165
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool useCustomValue;
 
-	// Token: 0x04005681 RID: 22145
+	// Token: 0x04005696 RID: 22166
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int minIndex = int.MinValue;
 
-	// Token: 0x04005682 RID: 22146
+	// Token: 0x04005697 RID: 22167
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int maxIndex = int.MaxValue;
 
-	// Token: 0x04005683 RID: 22147
+	// Token: 0x04005698 RID: 22168
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool reverseList;
 }

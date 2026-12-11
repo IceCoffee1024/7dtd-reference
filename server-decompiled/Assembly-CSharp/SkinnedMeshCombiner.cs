@@ -2,17 +2,17 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x020012FD RID: 4861
+// Token: 0x02001302 RID: 4866
 public class SkinnedMeshCombiner : MonoBehaviour
 {
-	// Token: 0x06009980 RID: 39296 RVA: 0x003A522B File Offset: 0x003A342B
+	// Token: 0x060099B7 RID: 39351 RVA: 0x003A762B File Offset: 0x003A582B
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Start()
 	{
 		SkinnedMeshCombiner.CombineMeshes(base.transform);
 	}
 
-	// Token: 0x06009981 RID: 39297 RVA: 0x003A5238 File Offset: 0x003A3438
+	// Token: 0x060099B8 RID: 39352 RVA: 0x003A7638 File Offset: 0x003A5838
 	public static void CombineMeshes(Transform _transform)
 	{
 		List<Vector3> list = new List<Vector3>();

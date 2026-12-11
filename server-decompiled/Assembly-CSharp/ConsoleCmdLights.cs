@@ -5,32 +5,32 @@ using System.IO;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000237 RID: 567
+// Token: 0x02000236 RID: 566
 [Preserve]
 public class ConsoleCmdLights : ConsoleCmdAbstract
 {
-	// Token: 0x060010F4 RID: 4340 RVA: 0x0006BFF2 File Offset: 0x0006A1F2
+	// Token: 0x060010FE RID: 4350 RVA: 0x0006BFEA File Offset: 0x0006A1EA
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "lights" };
 	}
 
-	// Token: 0x060010F5 RID: 4341 RVA: 0x0006C002 File Offset: 0x0006A202
+	// Token: 0x060010FF RID: 4351 RVA: 0x0006BFFA File Offset: 0x0006A1FA
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Light debugging";
 	}
 
-	// Token: 0x060010F6 RID: 4342 RVA: 0x0006C009 File Offset: 0x0006A209
+	// Token: 0x06001100 RID: 4352 RVA: 0x0006C001 File Offset: 0x0006A201
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Light debugging:\nv - toggle viewer enable\noff - viewer lights off\non - viewer lights on\nclearreg - clear registered\ndisableall - \nenableall - \nlist - list all lights\nlistfile - list all lights to Lights.txt\nliste - list lights effecting the player position\nlodviewdistance <d> - set the light LOD view distance (0 uses defaults)";
 	}
 
-	// Token: 0x060010F7 RID: 4343 RVA: 0x0006C010 File Offset: 0x0006A210
+	// Token: 0x06001101 RID: 4353 RVA: 0x0006C008 File Offset: 0x0006A208
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count == 0)
@@ -249,7 +249,7 @@ public class ConsoleCmdLights : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x04000CC7 RID: 3271
+	// Token: 0x04000CCC RID: 3276
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Light[] allLights;
 }

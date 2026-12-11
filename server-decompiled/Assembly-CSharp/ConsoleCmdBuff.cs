@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x020001F0 RID: 496
+// Token: 0x020001EF RID: 495
 [Preserve]
 public class ConsoleCmdBuff : ConsoleCmdAbstract
 {
-	// Token: 0x1700013A RID: 314
-	// (get) Token: 0x06000F2F RID: 3887 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000139 RID: 313
+	// (get) Token: 0x06000F39 RID: 3897 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -17,8 +17,8 @@ public class ConsoleCmdBuff : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x1700013B RID: 315
-	// (get) Token: 0x06000F30 RID: 3888 RVA: 0x0006064B File Offset: 0x0005E84B
+	// Token: 0x1700013A RID: 314
+	// (get) Token: 0x06000F3A RID: 3898 RVA: 0x00060627 File Offset: 0x0005E827
 	public override DeviceFlag AllowedDeviceTypesClient
 	{
 		get
@@ -27,14 +27,14 @@ public class ConsoleCmdBuff : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06000F31 RID: 3889 RVA: 0x0006376B File Offset: 0x0006196B
+	// Token: 0x06000F3B RID: 3899 RVA: 0x00063747 File Offset: 0x00061947
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "buff" };
 	}
 
-	// Token: 0x06000F32 RID: 3890 RVA: 0x0006377C File Offset: 0x0006197C
+	// Token: 0x06000F3C RID: 3900 RVA: 0x00063758 File Offset: 0x00061958
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (!_senderInfo.IsLocalGame)
@@ -47,7 +47,7 @@ public class ConsoleCmdBuff : ConsoleCmdAbstract
 			EntityPlayer primaryPlayer = GameManager.Instance.World.GetPrimaryPlayer();
 			if (primaryPlayer != null)
 			{
-				EntityBuffs.BuffStatus buffStatus = primaryPlayer.Buffs.AddBuff(_params[0], -1, true, false, -1f);
+				EntityBuffs.BuffStatus buffStatus = primaryPlayer.Buffs.AddBuff(_params[0], -1, true, false, -1f, null);
 				if (buffStatus != EntityBuffs.BuffStatus.Added)
 				{
 					switch (buffStatus)
@@ -81,14 +81,14 @@ public class ConsoleCmdBuff : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06000F33 RID: 3891 RVA: 0x000638A3 File Offset: 0x00061AA3
+	// Token: 0x06000F3D RID: 3901 RVA: 0x00063880 File Offset: 0x00061A80
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Applies a buff to the local player";
 	}
 
-	// Token: 0x06000F34 RID: 3892 RVA: 0x000638AC File Offset: 0x00061AAC
+	// Token: 0x06000F3E RID: 3902 RVA: 0x00063888 File Offset: 0x00061A88
 	public static void PrintAvailableBuffNames()
 	{
 		SortedDictionary<string, BuffClass> sortedDictionary = new SortedDictionary<string, BuffClass>(BuffManager.Buffs, StringComparer.OrdinalIgnoreCase);

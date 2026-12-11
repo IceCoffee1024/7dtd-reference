@@ -5,24 +5,24 @@ using UnityEngine;
 
 namespace DynamicMusic
 {
-	// Token: 0x02001AA6 RID: 6822
+	// Token: 0x02001AB8 RID: 6840
 	public abstract class SingleClipPlayer : Section, ISection, IPlayable, IFadeable, ICleanable
 	{
-		// Token: 0x0600CE71 RID: 52849 RVA: 0x004B01E5 File Offset: 0x004AE3E5
+		// Token: 0x0600CEE1 RID: 52961 RVA: 0x004B351D File Offset: 0x004B171D
 		public override void Init()
 		{
 			base.Init();
 			this.LoadRoutine = GameManager.Instance.StartCoroutine(this.InitializationCoroutine());
 		}
 
-		// Token: 0x0600CE72 RID: 52850 RVA: 0x004B0203 File Offset: 0x004AE403
+		// Token: 0x0600CEE2 RID: 52962 RVA: 0x004B353B File Offset: 0x004B173B
 		[PublicizedFrom(EAccessModifier.Private)]
 		public SingleClip GetSingleClip()
 		{
 			return Content.AllContent.OfType<SingleClip>().First<SingleClip>((SingleClip c) => c.Section == base.Sect);
 		}
 
-		// Token: 0x0600CE73 RID: 52851 RVA: 0x004B0220 File Offset: 0x004AE420
+		// Token: 0x0600CEE3 RID: 52963 RVA: 0x004B3558 File Offset: 0x004B1758
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual IEnumerator InitializationCoroutine()
 		{
@@ -47,13 +47,13 @@ namespace DynamicMusic
 			yield break;
 		}
 
-		// Token: 0x0600CE74 RID: 52852 RVA: 0x004B022F File Offset: 0x004AE42F
+		// Token: 0x0600CEE4 RID: 52964 RVA: 0x004B3567 File Offset: 0x004B1767
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public SingleClipPlayer()
 		{
 		}
 
-		// Token: 0x04009CB6 RID: 40118
+		// Token: 0x04009D21 RID: 40225
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public SingleClip clip;
 	}

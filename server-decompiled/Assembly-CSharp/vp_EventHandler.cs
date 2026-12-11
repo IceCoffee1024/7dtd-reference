@@ -4,11 +4,11 @@ using System.Reflection;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200157B RID: 5499
+// Token: 0x02001580 RID: 5504
 [Preserve]
 public abstract class vp_EventHandler : MonoBehaviour
 {
-	// Token: 0x0600AC2E RID: 44078 RVA: 0x00404980 File Offset: 0x00402B80
+	// Token: 0x0600AC67 RID: 44135 RVA: 0x00407160 File Offset: 0x00405360
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Awake()
 	{
@@ -21,7 +21,7 @@ public abstract class vp_EventHandler : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AC2F RID: 44079 RVA: 0x004049DC File Offset: 0x00402BDC
+	// Token: 0x0600AC68 RID: 44136 RVA: 0x004071BC File Offset: 0x004053BC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void StoreHandlerEvents()
 	{
@@ -64,7 +64,7 @@ public abstract class vp_EventHandler : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AC30 RID: 44080 RVA: 0x00404B68 File Offset: 0x00402D68
+	// Token: 0x0600AC69 RID: 44137 RVA: 0x00407348 File Offset: 0x00405548
 	public List<FieldInfo> GetFields()
 	{
 		List<FieldInfo> list = new List<FieldInfo>();
@@ -90,7 +90,7 @@ public abstract class vp_EventHandler : MonoBehaviour
 		return list;
 	}
 
-	// Token: 0x0600AC31 RID: 44081 RVA: 0x00404C3C File Offset: 0x00402E3C
+	// Token: 0x0600AC6A RID: 44138 RVA: 0x0040741C File Offset: 0x0040561C
 	public void Register(object target)
 	{
 		if (target == null)
@@ -131,7 +131,7 @@ public abstract class vp_EventHandler : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AC32 RID: 44082 RVA: 0x00404D7C File Offset: 0x00402F7C
+	// Token: 0x0600AC6B RID: 44139 RVA: 0x0040755C File Offset: 0x0040575C
 	public void Unregister(object target)
 	{
 		if (target == null)
@@ -170,7 +170,7 @@ public abstract class vp_EventHandler : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AC33 RID: 44083 RVA: 0x00404E84 File Offset: 0x00403084
+	// Token: 0x0600AC6C RID: 44140 RVA: 0x00407664 File Offset: 0x00405864
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool CompareMethodSignatures(MethodInfo scriptMethod, Type handlerParameterType, Type handlerReturnType)
 	{
@@ -249,7 +249,7 @@ public abstract class vp_EventHandler : MonoBehaviour
 		return true;
 	}
 
-	// Token: 0x0600AC34 RID: 44084 RVA: 0x004050B8 File Offset: 0x004032B8
+	// Token: 0x0600AC6D RID: 44141 RVA: 0x00407898 File Offset: 0x00405A98
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public vp_EventHandler.ScriptMethods GetScriptMethods(object target)
 	{
@@ -262,48 +262,48 @@ public abstract class vp_EventHandler : MonoBehaviour
 		return scriptMethods;
 	}
 
-	// Token: 0x0600AC35 RID: 44085 RVA: 0x004050F7 File Offset: 0x004032F7
+	// Token: 0x0600AC6E RID: 44142 RVA: 0x004078D7 File Offset: 0x00405AD7
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public vp_EventHandler()
 	{
 	}
 
-	// Token: 0x04007FCA RID: 32714
+	// Token: 0x04007FEE RID: 32750
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public bool m_Initialized;
 
-	// Token: 0x04007FCB RID: 32715
+	// Token: 0x04007FEF RID: 32751
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Dictionary<string, vp_Event> m_HandlerEvents = new Dictionary<string, vp_Event>();
 
-	// Token: 0x04007FCC RID: 32716
+	// Token: 0x04007FF0 RID: 32752
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public List<object> m_PendingRegistrants = new List<object>();
 
-	// Token: 0x04007FCD RID: 32717
+	// Token: 0x04007FF1 RID: 32753
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public static Dictionary<Type, vp_EventHandler.ScriptMethods> m_StoredScriptTypes = new Dictionary<Type, vp_EventHandler.ScriptMethods>();
 
-	// Token: 0x04007FCE RID: 32718
+	// Token: 0x04007FF2 RID: 32754
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public static string[] m_SupportedPrefixes = new string[] { "OnMessage_", "CanStart_", "CanStop_", "OnStart_", "OnStop_", "OnAttempt_", "get_OnValue_", "set_OnValue_", "OnFailStart_", "OnFailStop_" };
 
-	// Token: 0x0200157C RID: 5500
+	// Token: 0x02001581 RID: 5505
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public class ScriptMethods
 	{
-		// Token: 0x0600AC37 RID: 44087 RVA: 0x0040518C File Offset: 0x0040338C
+		// Token: 0x0600AC70 RID: 44144 RVA: 0x0040796C File Offset: 0x00405B6C
 		public ScriptMethods(Type type)
 		{
 			this.Events = vp_EventHandler.ScriptMethods.GetMethods(type);
 		}
 
-		// Token: 0x0600AC38 RID: 44088 RVA: 0x004051AC File Offset: 0x004033AC
+		// Token: 0x0600AC71 RID: 44145 RVA: 0x0040798C File Offset: 0x00405B8C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static List<MethodInfo> GetMethods(Type type)
 		{
@@ -331,7 +331,7 @@ public abstract class vp_EventHandler : MonoBehaviour
 			return list;
 		}
 
-		// Token: 0x04007FCF RID: 32719
+		// Token: 0x04007FF3 RID: 32755
 		public List<MethodInfo> Events = new List<MethodInfo>();
 	}
 }

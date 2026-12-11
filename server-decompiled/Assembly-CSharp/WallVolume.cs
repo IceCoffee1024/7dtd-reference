@@ -3,10 +3,10 @@ using System.IO;
 using PrefabVolumes;
 using UnityEngine;
 
-// Token: 0x02000C04 RID: 3076
+// Token: 0x02000C05 RID: 3077
 public class WallVolume
 {
-	// Token: 0x06005C2D RID: 23597 RVA: 0x0023FB8F File Offset: 0x0023DD8F
+	// Token: 0x06005C4D RID: 23629 RVA: 0x00240ECB File Offset: 0x0023F0CB
 	public static WallVolume Create(PrefabWallVolume psv, Vector3i _boxMin, Vector3i _boxMax)
 	{
 		WallVolume wallVolume = new WallVolume();
@@ -15,7 +15,7 @@ public class WallVolume
 		return wallVolume;
 	}
 
-	// Token: 0x06005C2E RID: 23598 RVA: 0x0023FBA8 File Offset: 0x0023DDA8
+	// Token: 0x06005C4E RID: 23630 RVA: 0x00240EE4 File Offset: 0x0023F0E4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetMinMax(Vector3i _boxMin, Vector3i _boxMax)
 	{
@@ -25,7 +25,7 @@ public class WallVolume
 	}
 
 	// Token: 0x170009C0 RID: 2496
-	// (get) Token: 0x06005C2F RID: 23599 RVA: 0x0023FBEC File Offset: 0x0023DDEC
+	// (get) Token: 0x06005C4F RID: 23631 RVA: 0x00240F28 File Offset: 0x0023F128
 	public PrefabInstance PrefabInstance
 	{
 		get
@@ -34,7 +34,7 @@ public class WallVolume
 		}
 	}
 
-	// Token: 0x06005C30 RID: 23600 RVA: 0x0023FBF4 File Offset: 0x0023DDF4
+	// Token: 0x06005C50 RID: 23632 RVA: 0x00240F30 File Offset: 0x0023F130
 	public bool AddToPrefabInstance()
 	{
 		this.prefabInstance = GameManager.Instance.World.ChunkCache.ChunkProvider.GetDynamicPrefabDecorator().FindVolumeOwner(PrefabVolumeAbs.EVolumeType.Wall, this.BoxMin, this.BoxMax);
@@ -46,7 +46,7 @@ public class WallVolume
 		return false;
 	}
 
-	// Token: 0x06005C31 RID: 23601 RVA: 0x0023FC4C File Offset: 0x0023DE4C
+	// Token: 0x06005C51 RID: 23633 RVA: 0x00240F88 File Offset: 0x0023F188
 	public static WallVolume Read(BinaryReader _br)
 	{
 		WallVolume wallVolume = new WallVolume();
@@ -55,7 +55,7 @@ public class WallVolume
 		return wallVolume;
 	}
 
-	// Token: 0x06005C32 RID: 23602 RVA: 0x0023FC9C File Offset: 0x0023DE9C
+	// Token: 0x06005C52 RID: 23634 RVA: 0x00240FD8 File Offset: 0x0023F1D8
 	public void Write(BinaryWriter _bw)
 	{
 		_bw.Write(1);
@@ -67,23 +67,23 @@ public class WallVolume
 		_bw.Write(this.BoxMax.z);
 	}
 
-	// Token: 0x040047EB RID: 18411
+	// Token: 0x040047FC RID: 18428
 	public const int BinarySize = 25;
 
-	// Token: 0x040047EC RID: 18412
+	// Token: 0x040047FD RID: 18429
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const byte VERSION = 1;
 
-	// Token: 0x040047ED RID: 18413
+	// Token: 0x040047FE RID: 18430
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PrefabInstance prefabInstance;
 
-	// Token: 0x040047EE RID: 18414
+	// Token: 0x040047FF RID: 18431
 	public Vector3i BoxMin;
 
-	// Token: 0x040047EF RID: 18415
+	// Token: 0x04004800 RID: 18432
 	public Vector3i BoxMax;
 
-	// Token: 0x040047F0 RID: 18416
+	// Token: 0x04004801 RID: 18433
 	public Vector3 Center;
 }

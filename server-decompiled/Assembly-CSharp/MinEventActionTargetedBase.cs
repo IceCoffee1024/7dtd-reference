@@ -7,7 +7,7 @@ using UnityEngine;
 // Token: 0x02000716 RID: 1814
 public class MinEventActionTargetedBase : MinEventActionBase
 {
-	// Token: 0x0600374B RID: 14155 RVA: 0x0016BEC8 File Offset: 0x0016A0C8
+	// Token: 0x06003766 RID: 14182 RVA: 0x0016C5F0 File Offset: 0x0016A7F0
 	public override bool CanExecute(MinEventTypes _eventType, MinEventParams _params)
 	{
 		this.targets.Clear();
@@ -127,7 +127,7 @@ public class MinEventActionTargetedBase : MinEventActionBase
 		return this.targets.Count > 0;
 	}
 
-	// Token: 0x0600374C RID: 14156 RVA: 0x0016C384 File Offset: 0x0016A584
+	// Token: 0x06003767 RID: 14183 RVA: 0x0016CAAC File Offset: 0x0016ACAC
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -153,14 +153,14 @@ public class MinEventActionTargetedBase : MinEventActionBase
 		return flag;
 	}
 
-	// Token: 0x0600374D RID: 14157 RVA: 0x0016C413 File Offset: 0x0016A613
+	// Token: 0x06003768 RID: 14184 RVA: 0x0016CB3B File Offset: 0x0016AD3B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool singleTargetCheck(MinEventParams _tempParams)
 	{
 		return this.Requirements == null || this.Requirements.IsValid(_tempParams);
 	}
 
-	// Token: 0x0600374E RID: 14158 RVA: 0x0016C42C File Offset: 0x0016A62C
+	// Token: 0x06003769 RID: 14185 RVA: 0x0016CB54 File Offset: 0x0016AD54
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isValidTarget(EntityAlive _self, EntityAlive _other)
 	{
@@ -300,51 +300,51 @@ public class MinEventActionTargetedBase : MinEventActionBase
 		return false;
 	}
 
-	// Token: 0x04002C7E RID: 11390
+	// Token: 0x04002C8C RID: 11404
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static FastTags<TagGroup.Global> ally = FastTags<TagGroup.Global>.Parse("ally");
 
-	// Token: 0x04002C7F RID: 11391
+	// Token: 0x04002C8D RID: 11405
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static FastTags<TagGroup.Global> party = FastTags<TagGroup.Global>.Parse("party");
 
-	// Token: 0x04002C80 RID: 11392
+	// Token: 0x04002C8E RID: 11406
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static FastTags<TagGroup.Global> enemy = FastTags<TagGroup.Global>.Parse("enemy");
 
-	// Token: 0x04002C81 RID: 11393
+	// Token: 0x04002C8F RID: 11407
 	public MinEventActionTargetedBase.TargetTypes targetType;
 
-	// Token: 0x04002C82 RID: 11394
+	// Token: 0x04002C90 RID: 11408
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public FastTags<TagGroup.Global> targetTags = FastTags<TagGroup.Global>.none;
 
-	// Token: 0x04002C83 RID: 11395
+	// Token: 0x04002C91 RID: 11409
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public List<EntityAlive> targets = new List<EntityAlive>();
 
-	// Token: 0x04002C84 RID: 11396
+	// Token: 0x04002C92 RID: 11410
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float maxRange;
 
-	// Token: 0x04002C85 RID: 11397
+	// Token: 0x04002C93 RID: 11411
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<EntityAlive> entsInRange;
 
 	// Token: 0x02000717 RID: 1815
 	public enum TargetTypes
 	{
-		// Token: 0x04002C87 RID: 11399
+		// Token: 0x04002C95 RID: 11413
 		self,
-		// Token: 0x04002C88 RID: 11400
+		// Token: 0x04002C96 RID: 11414
 		other,
-		// Token: 0x04002C89 RID: 11401
+		// Token: 0x04002C97 RID: 11415
 		selfAOE,
-		// Token: 0x04002C8A RID: 11402
+		// Token: 0x04002C98 RID: 11416
 		otherAOE,
-		// Token: 0x04002C8B RID: 11403
+		// Token: 0x04002C99 RID: 11417
 		positionAOE,
-		// Token: 0x04002C8C RID: 11404
+		// Token: 0x04002C9A RID: 11418
 		selfOtherPlayers
 	}
 }

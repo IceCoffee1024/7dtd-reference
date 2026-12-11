@@ -6,11 +6,11 @@ using UnityEngine.Scripting;
 
 namespace DynamicMusic
 {
-	// Token: 0x02001AB7 RID: 6839
+	// Token: 0x02001AC9 RID: 6857
 	[Preserve]
 	public class Bloodmoon : LayeredSection<BloodmoonLayerMixer>
 	{
-		// Token: 0x0600CEE0 RID: 52960 RVA: 0x004B1DB0 File Offset: 0x004AFFB0
+		// Token: 0x0600CF50 RID: 53072 RVA: 0x004B50E8 File Offset: 0x004B32E8
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override IEnumerator PlayCoroutine()
 		{
@@ -22,7 +22,7 @@ namespace DynamicMusic
 			yield break;
 		}
 
-		// Token: 0x0600CEE1 RID: 52961 RVA: 0x004B1DC0 File Offset: 0x004AFFC0
+		// Token: 0x0600CF51 RID: 53073 RVA: 0x004B50F8 File Offset: 0x004B32F8
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void FillStream(float[] data)
 		{

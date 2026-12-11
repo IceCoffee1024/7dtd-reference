@@ -6,10 +6,10 @@ using Epic.OnlineServices.TitleStorage;
 
 namespace Platform.EOS
 {
-	// Token: 0x02001D64 RID: 7524
+	// Token: 0x02001D85 RID: 7557
 	public class RemoteFileStorage : IRemoteFileStorage
 	{
-		// Token: 0x0600DEC5 RID: 57029 RVA: 0x004F4000 File Offset: 0x004F2200
+		// Token: 0x0600DF97 RID: 57239 RVA: 0x004F8554 File Offset: 0x004F6754
 		public void Init(IPlatform _owner)
 		{
 			this.owner = _owner;
@@ -20,7 +20,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DEC6 RID: 57030 RVA: 0x004F4059 File Offset: 0x004F2259
+		// Token: 0x0600DF98 RID: 57240 RVA: 0x004F85AD File Offset: 0x004F67AD
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnUserLoggedIn(IPlatform _obj)
 		{
@@ -30,15 +30,15 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DEC7 RID: 57031 RVA: 0x004F4069 File Offset: 0x004F2269
+		// Token: 0x0600DF99 RID: 57241 RVA: 0x004F85BD File Offset: 0x004F67BD
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnClientApiInitialized()
 		{
 			this.titleStorageInterface = ((Api)this.owner.Api).PlatformInterface.GetTitleStorageInterface();
 		}
 
-		// Token: 0x17001C62 RID: 7266
-		// (get) Token: 0x0600DEC8 RID: 57032 RVA: 0x004F408C File Offset: 0x004F228C
+		// Token: 0x17001C84 RID: 7300
+		// (get) Token: 0x0600DF9A RID: 57242 RVA: 0x004F85E0 File Offset: 0x004F67E0
 		public bool IsReady
 		{
 			get
@@ -63,8 +63,8 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x17001C63 RID: 7267
-		// (get) Token: 0x0600DEC9 RID: 57033 RVA: 0x004F40F4 File Offset: 0x004F22F4
+		// Token: 0x17001C85 RID: 7301
+		// (get) Token: 0x0600DF9B RID: 57243 RVA: 0x004F8648 File Offset: 0x004F6848
 		public bool Unavailable
 		{
 			get
@@ -102,7 +102,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DECA RID: 57034 RVA: 0x004F4168 File Offset: 0x004F2368
+		// Token: 0x0600DF9C RID: 57244 RVA: 0x004F86BC File Offset: 0x004F68BC
 		public void GetFile(string _filename, IRemoteFileStorage.FileDownloadCompleteCallback _callback)
 		{
 			if (_callback == null)
@@ -149,7 +149,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DECB RID: 57035 RVA: 0x004F4274 File Offset: 0x004F2474
+		// Token: 0x0600DF9D RID: 57245 RVA: 0x004F87C8 File Offset: 0x004F69C8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void TryProcessNextRequest()
 		{
@@ -168,7 +168,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DECC RID: 57036 RVA: 0x004F42F4 File Offset: 0x004F24F4
+		// Token: 0x0600DF9E RID: 57246 RVA: 0x004F8848 File Offset: 0x004F6A48
 		public bool CancelGetFile(string fileName, string cancelReason)
 		{
 			object lockObject = this.requestsLock;
@@ -198,7 +198,7 @@ namespace Platform.EOS
 			return true;
 		}
 
-		// Token: 0x0600DECD RID: 57037 RVA: 0x004F43C0 File Offset: 0x004F25C0
+		// Token: 0x0600DF9F RID: 57247 RVA: 0x004F8914 File Offset: 0x004F6B14
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void getMetadata(RemoteFileStorage.RequestDetails _details)
 		{
@@ -214,7 +214,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DECE RID: 57038 RVA: 0x004F443C File Offset: 0x004F263C
+		// Token: 0x0600DFA0 RID: 57248 RVA: 0x004F8990 File Offset: 0x004F6B90
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void queryFileCallback(ref QueryFileCallbackInfo _callbackData)
 		{
@@ -250,7 +250,7 @@ namespace Platform.EOS
 			this.readFile(requestDetails);
 		}
 
-		// Token: 0x0600DECF RID: 57039 RVA: 0x004F4544 File Offset: 0x004F2744
+		// Token: 0x0600DFA1 RID: 57249 RVA: 0x004F8A98 File Offset: 0x004F6C98
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void readFile(RemoteFileStorage.RequestDetails _details)
 		{
@@ -268,7 +268,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DED0 RID: 57040 RVA: 0x004F45E8 File Offset: 0x004F27E8
+		// Token: 0x0600DFA2 RID: 57250 RVA: 0x004F8B3C File Offset: 0x004F6D3C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void fileTransferProgressCallback(ref FileTransferProgressCallbackInfo _callbackData)
 		{
@@ -276,7 +276,7 @@ namespace Platform.EOS
 			Log.Out(string.Format("[EOS] TransferProgress: {0}, {1} / {2}", _callbackData.Filename, _callbackData.BytesTransferred, _callbackData.TotalFileSizeBytes));
 		}
 
-		// Token: 0x0600DED1 RID: 57041 RVA: 0x004F4621 File Offset: 0x004F2821
+		// Token: 0x0600DFA3 RID: 57251 RVA: 0x004F8B75 File Offset: 0x004F6D75
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ReadResult readFileDataCallback(ref ReadFileDataCallbackInfo _callbackData)
 		{
@@ -284,7 +284,7 @@ namespace Platform.EOS
 			return ReadResult.RrContinueReading;
 		}
 
-		// Token: 0x0600DED2 RID: 57042 RVA: 0x004F4640 File Offset: 0x004F2840
+		// Token: 0x0600DFA4 RID: 57252 RVA: 0x004F8B94 File Offset: 0x004F6D94
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void readCompletedCallback(ref ReadFileCallbackInfo _callbackData)
 		{
@@ -332,7 +332,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DED3 RID: 57043 RVA: 0x004F4820 File Offset: 0x004F2A20
+		// Token: 0x0600DFA5 RID: 57253 RVA: 0x004F8D74 File Offset: 0x004F6F74
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void CompleteRequest(RemoteFileStorage.RequestDetails _details, IRemoteFileStorage.EFileDownloadResult _result, string _errorName, byte[] _data)
 		{
@@ -359,8 +359,8 @@ namespace Platform.EOS
 			_details.ExecuteCallback(_result, _errorName, _data);
 		}
 
-		// Token: 0x17001C64 RID: 7268
-		// (get) Token: 0x0600DED4 RID: 57044 RVA: 0x004F48E8 File Offset: 0x004F2AE8
+		// Token: 0x17001C86 RID: 7302
+		// (get) Token: 0x0600DFA6 RID: 57254 RVA: 0x004F8E3C File Offset: 0x004F703C
 		public string CacheFilePrefix
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -370,8 +370,8 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x17001C65 RID: 7269
-		// (get) Token: 0x0600DED5 RID: 57045 RVA: 0x004F48EF File Offset: 0x004F2AEF
+		// Token: 0x17001C87 RID: 7303
+		// (get) Token: 0x0600DFA7 RID: 57255 RVA: 0x004F8E43 File Offset: 0x004F7043
 		public string CacheFolder
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -381,7 +381,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DED6 RID: 57046 RVA: 0x004F4900 File Offset: 0x004F2B00
+		// Token: 0x0600DFA8 RID: 57256 RVA: 0x004F8E54 File Offset: 0x004F7054
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void clearCache()
 		{
@@ -398,7 +398,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DED7 RID: 57047 RVA: 0x004F4952 File Offset: 0x004F2B52
+		// Token: 0x0600DFA9 RID: 57257 RVA: 0x004F8EA6 File Offset: 0x004F70A6
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void cacheFile(string _filename, byte[] _data)
 		{
@@ -406,7 +406,7 @@ namespace Platform.EOS
 			SdFile.WriteAllBytes(this.CacheFolder + "/" + this.CacheFilePrefix + _filename, _data);
 		}
 
-		// Token: 0x0600DED8 RID: 57048 RVA: 0x004F4980 File Offset: 0x004F2B80
+		// Token: 0x0600DFAA RID: 57258 RVA: 0x004F8ED4 File Offset: 0x004F70D4
 		public void GetCachedFile(string _filename, IRemoteFileStorage.FileDownloadCompleteCallback _callback)
 		{
 			if (_callback == null)
@@ -429,47 +429,47 @@ namespace Platform.EOS
 			_callback(IRemoteFileStorage.EFileDownloadResult.Ok, null, array);
 		}
 
-		// Token: 0x0400A82F RID: 43055
+		// Token: 0x0400A8C5 RID: 43205
 		public const string CacheFolderName = "RfsCache";
 
-		// Token: 0x0400A830 RID: 43056
+		// Token: 0x0400A8C6 RID: 43206
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int MaxConcurrentReads = 16;
 
-		// Token: 0x0400A831 RID: 43057
+		// Token: 0x0400A8C7 RID: 43207
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IPlatform owner;
 
-		// Token: 0x0400A832 RID: 43058
+		// Token: 0x0400A8C8 RID: 43208
 		[PublicizedFrom(EAccessModifier.Private)]
 		public TitleStorageInterface titleStorageInterface;
 
-		// Token: 0x0400A833 RID: 43059
+		// Token: 0x0400A8C9 RID: 43209
 		[PublicizedFrom(EAccessModifier.Private)]
 		public object requestsLock = new object();
 
-		// Token: 0x0400A834 RID: 43060
+		// Token: 0x0400A8CA RID: 43210
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Dictionary<string, RemoteFileStorage.RequestDetails> requests = new Dictionary<string, RemoteFileStorage.RequestDetails>();
 
-		// Token: 0x0400A835 RID: 43061
+		// Token: 0x0400A8CB RID: 43211
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Queue<RemoteFileStorage.RequestDetails> requestQueue = new Queue<RemoteFileStorage.RequestDetails>();
 
-		// Token: 0x0400A836 RID: 43062
+		// Token: 0x0400A8CC RID: 43212
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int activeRequests;
 
-		// Token: 0x02001D65 RID: 7525
+		// Token: 0x02001D86 RID: 7558
 		[PublicizedFrom(EAccessModifier.Private)]
 		public class RequestDetails
 		{
-			// Token: 0x14000140 RID: 320
-			// (add) Token: 0x0600DEDA RID: 57050 RVA: 0x004F4A24 File Offset: 0x004F2C24
-			// (remove) Token: 0x0600DEDB RID: 57051 RVA: 0x004F4A5C File Offset: 0x004F2C5C
+			// Token: 0x14000143 RID: 323
+			// (add) Token: 0x0600DFAC RID: 57260 RVA: 0x004F8F78 File Offset: 0x004F7178
+			// (remove) Token: 0x0600DFAD RID: 57261 RVA: 0x004F8FB0 File Offset: 0x004F71B0
 			public event IRemoteFileStorage.FileDownloadCompleteCallback Callback;
 
-			// Token: 0x0600DEDC RID: 57052 RVA: 0x004F4A91 File Offset: 0x004F2C91
+			// Token: 0x0600DFAE RID: 57262 RVA: 0x004F8FE5 File Offset: 0x004F71E5
 			public RequestDetails(string _filename, ProductUserId _localUserId, IRemoteFileStorage.FileDownloadCompleteCallback _callback)
 			{
 				this.Filename = _filename;
@@ -477,7 +477,7 @@ namespace Platform.EOS
 				this.Callback = _callback;
 			}
 
-			// Token: 0x0600DEDD RID: 57053 RVA: 0x004F4AB9 File Offset: 0x004F2CB9
+			// Token: 0x0600DFAF RID: 57263 RVA: 0x004F900D File Offset: 0x004F720D
 			public void ExecuteCallback(IRemoteFileStorage.EFileDownloadResult _result, string _errorName, byte[] _data)
 			{
 				IRemoteFileStorage.FileDownloadCompleteCallback callback = this.Callback;
@@ -488,19 +488,19 @@ namespace Platform.EOS
 				callback(_result, _errorName, _data);
 			}
 
-			// Token: 0x0400A837 RID: 43063
+			// Token: 0x0400A8CD RID: 43213
 			public readonly string Filename;
 
-			// Token: 0x0400A838 RID: 43064
+			// Token: 0x0400A8CE RID: 43214
 			public readonly ProductUserId LocalUserId;
 
-			// Token: 0x0400A83A RID: 43066
+			// Token: 0x0400A8D0 RID: 43216
 			public readonly List<ArraySegment<byte>> Chunks = new List<ArraySegment<byte>>();
 
-			// Token: 0x0400A83B RID: 43067
+			// Token: 0x0400A8D1 RID: 43217
 			public TitleStorageFileTransferRequest Transfer;
 
-			// Token: 0x0400A83C RID: 43068
+			// Token: 0x0400A8D2 RID: 43218
 			public bool Cancelled;
 		}
 	}

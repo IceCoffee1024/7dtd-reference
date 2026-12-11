@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000847 RID: 2119
+// Token: 0x02000848 RID: 2120
 [Preserve]
 public class NetPackageQuestObjectiveUpdate : NetPackage
 {
-	// Token: 0x06003DAE RID: 15790 RVA: 0x00188B41 File Offset: 0x00186D41
+	// Token: 0x06003DCD RID: 15821 RVA: 0x001893ED File Offset: 0x001875ED
 	public NetPackageQuestObjectiveUpdate Setup(NetPackageQuestObjectiveUpdate.QuestObjectiveEventTypes _eventType, int _entityID, int _questCode)
 	{
 		this.senderEntityID = _entityID;
@@ -15,7 +15,7 @@ public class NetPackageQuestObjectiveUpdate : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003DAF RID: 15791 RVA: 0x00188B64 File Offset: 0x00186D64
+	// Token: 0x06003DCE RID: 15822 RVA: 0x00189410 File Offset: 0x00187610
 	public NetPackageQuestObjectiveUpdate Setup(NetPackageQuestObjectiveUpdate.QuestObjectiveEventTypes _eventType, int _entityID, int _questCode, Vector3i _blockPos)
 	{
 		this.senderEntityID = _entityID;
@@ -25,7 +25,7 @@ public class NetPackageQuestObjectiveUpdate : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003DB0 RID: 15792 RVA: 0x00188B84 File Offset: 0x00186D84
+	// Token: 0x06003DCF RID: 15823 RVA: 0x00189430 File Offset: 0x00187630
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.senderEntityID = _reader.ReadInt32();
@@ -34,7 +34,7 @@ public class NetPackageQuestObjectiveUpdate : NetPackage
 		this.blockPos = StreamUtils.ReadVector3i(_reader);
 	}
 
-	// Token: 0x06003DB1 RID: 15793 RVA: 0x00188BB6 File Offset: 0x00186DB6
+	// Token: 0x06003DD0 RID: 15824 RVA: 0x00189462 File Offset: 0x00187662
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -44,7 +44,7 @@ public class NetPackageQuestObjectiveUpdate : NetPackage
 		StreamUtils.Write(_writer, this.blockPos);
 	}
 
-	// Token: 0x06003DB2 RID: 15794 RVA: 0x00188BF0 File Offset: 0x00186DF0
+	// Token: 0x06003DD1 RID: 15825 RVA: 0x0018949C File Offset: 0x0018769C
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -126,7 +126,7 @@ public class NetPackageQuestObjectiveUpdate : NetPackage
 		}
 	}
 
-	// Token: 0x06003DB3 RID: 15795 RVA: 0x00188E10 File Offset: 0x00187010
+	// Token: 0x06003DD2 RID: 15826 RVA: 0x001896BC File Offset: 0x001878BC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandlePlayer(World _world, EntityPlayerLocal localPlayer)
 	{
@@ -167,30 +167,30 @@ public class NetPackageQuestObjectiveUpdate : NetPackage
 		}
 	}
 
-	// Token: 0x0400322A RID: 12842
+	// Token: 0x0400323C RID: 12860
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int senderEntityID;
 
-	// Token: 0x0400322B RID: 12843
+	// Token: 0x0400323D RID: 12861
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int questCode;
 
-	// Token: 0x0400322C RID: 12844
+	// Token: 0x0400323E RID: 12862
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i blockPos;
 
-	// Token: 0x0400322D RID: 12845
+	// Token: 0x0400323F RID: 12863
 	[PublicizedFrom(EAccessModifier.Private)]
 	public NetPackageQuestObjectiveUpdate.QuestObjectiveEventTypes eventType;
 
-	// Token: 0x02000848 RID: 2120
+	// Token: 0x02000849 RID: 2121
 	public enum QuestObjectiveEventTypes
 	{
-		// Token: 0x0400322F RID: 12847
+		// Token: 0x04003241 RID: 12865
 		TreasureRadiusBreak,
-		// Token: 0x04003230 RID: 12848
+		// Token: 0x04003242 RID: 12866
 		TreasureComplete,
-		// Token: 0x04003231 RID: 12849
+		// Token: 0x04003243 RID: 12867
 		BlockActivated
 	}
 }

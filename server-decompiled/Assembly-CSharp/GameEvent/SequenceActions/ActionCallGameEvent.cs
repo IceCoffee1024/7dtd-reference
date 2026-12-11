@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019CF RID: 6607
+	// Token: 0x020019E1 RID: 6625
 	[Preserve]
 	public class ActionCallGameEvent : BaseAction
 	{
-		// Token: 0x0600CAAA RID: 51882 RVA: 0x0049F1D0 File Offset: 0x0049D3D0
+		// Token: 0x0600CB1A RID: 51994 RVA: 0x004A24C8 File Offset: 0x004A06C8
 		public override BaseAction.ActionCompleteStates OnPerformAction()
 		{
 			GameEventActionSequence gameEventActionSequence = ((base.Owner.OwnerSequence != null) ? base.Owner.OwnerSequence : base.Owner);
@@ -30,7 +30,7 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CAAB RID: 51883 RVA: 0x0049F310 File Offset: 0x0049D510
+		// Token: 0x0600CB1B RID: 51995 RVA: 0x004A2608 File Offset: 0x004A0808
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -41,7 +41,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseString(ActionCallGameEvent.PropTargetGroup, ref this.targetGroup);
 		}
 
-		// Token: 0x0600CAAC RID: 51884 RVA: 0x0049F36A File Offset: 0x0049D56A
+		// Token: 0x0600CB1C RID: 51996 RVA: 0x004A2662 File Offset: 0x004A0862
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -52,19 +52,19 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x040098D6 RID: 39126
+		// Token: 0x04009941 RID: 39233
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public List<string> gameEventNames = new List<string>();
 
-		// Token: 0x040098D7 RID: 39127
+		// Token: 0x04009942 RID: 39234
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string targetGroup = "";
 
-		// Token: 0x040098D8 RID: 39128
+		// Token: 0x04009943 RID: 39235
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropGameEventNames = "game_events";
 
-		// Token: 0x040098D9 RID: 39129
+		// Token: 0x04009944 RID: 39236
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropTargetGroup = "target_group";
 	}

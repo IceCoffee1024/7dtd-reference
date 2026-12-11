@@ -3,10 +3,10 @@ using System.Collections;
 using System.Xml.Linq;
 using MusicUtils.Enums;
 
-// Token: 0x02000D3B RID: 3387
+// Token: 0x02000D3C RID: 3388
 public class NPCsFromXml
 {
-	// Token: 0x06006691 RID: 26257 RVA: 0x00289B95 File Offset: 0x00287D95
+	// Token: 0x060066B2 RID: 26290 RVA: 0x0028AF25 File Offset: 0x00289125
 	public static IEnumerator LoadNPCInfo(XmlFile xmlFile)
 	{
 		XElement root = xmlFile.XmlDoc.Root;
@@ -18,7 +18,7 @@ public class NPCsFromXml
 		yield break;
 	}
 
-	// Token: 0x06006692 RID: 26258 RVA: 0x00289BA4 File Offset: 0x00287DA4
+	// Token: 0x060066B3 RID: 26291 RVA: 0x0028AF34 File Offset: 0x00289134
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseNode(XElement root)
 	{
@@ -35,7 +35,7 @@ public class NPCsFromXml
 		}
 	}
 
-	// Token: 0x06006693 RID: 26259 RVA: 0x00289C40 File Offset: 0x00287E40
+	// Token: 0x060066B4 RID: 26292 RVA: 0x0028AFD0 File Offset: 0x002891D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseFactionInfo(XElement root)
 	{
@@ -60,7 +60,7 @@ public class NPCsFromXml
 		}
 	}
 
-	// Token: 0x06006694 RID: 26260 RVA: 0x00289D44 File Offset: 0x00287F44
+	// Token: 0x060066B5 RID: 26293 RVA: 0x0028B0D4 File Offset: 0x002892D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseFactionStandings(string factionName, XElement root)
 	{
@@ -113,7 +113,7 @@ public class NPCsFromXml
 		}
 	}
 
-	// Token: 0x06006695 RID: 26261 RVA: 0x00289F30 File Offset: 0x00288130
+	// Token: 0x060066B6 RID: 26294 RVA: 0x0028B2C0 File Offset: 0x002894C0
 	public static FactionManager.Relationship getRelationshipTier(float rel)
 	{
 		if (rel < 200f)
@@ -139,13 +139,13 @@ public class NPCsFromXml
 		return FactionManager.Relationship.Leader;
 	}
 
-	// Token: 0x06006696 RID: 26262 RVA: 0x00289F84 File Offset: 0x00288184
+	// Token: 0x060066B7 RID: 26295 RVA: 0x0028B314 File Offset: 0x00289514
 	public static float getRelationshipFromTier(string _rel)
 	{
 		return (float)EnumUtils.Parse<FactionManager.Relationship>(_rel, true);
 	}
 
-	// Token: 0x06006697 RID: 26263 RVA: 0x00289F90 File Offset: 0x00288190
+	// Token: 0x060066B8 RID: 26296 RVA: 0x0028B320 File Offset: 0x00289520
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseNPCInfo(XElement e)
 	{

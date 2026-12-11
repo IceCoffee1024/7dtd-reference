@@ -2,12 +2,12 @@
 
 namespace CoverClippingTool
 {
-	// Token: 0x020016A3 RID: 5795
+	// Token: 0x020016A8 RID: 5800
 	public enum DataSource
 	{
-		// Token: 0x040087BC RID: 34748
+		// Token: 0x040087E0 RID: 34784
 		Block,
-		// Token: 0x040087BD RID: 34749
+		// Token: 0x040087E1 RID: 34785
 		Shape
 	}
 }

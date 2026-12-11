@@ -4,16 +4,16 @@ using DynamicMusic.Legacy.ObjectModel;
 
 namespace DynamicMusic.Legacy
 {
-	// Token: 0x02001AF2 RID: 6898
+	// Token: 0x02001B04 RID: 6916
 	public static class LayerReserve
 	{
-		// Token: 0x0600CFCB RID: 53195 RVA: 0x004B357F File Offset: 0x004B177F
+		// Token: 0x0600D03B RID: 53307 RVA: 0x004B68B7 File Offset: 0x004B4AB7
 		public static void Tick()
 		{
 			LayerReserve.Load();
 		}
 
-		// Token: 0x0600CFCC RID: 53196 RVA: 0x004B3588 File Offset: 0x004B1788
+		// Token: 0x0600D03C RID: 53308 RVA: 0x004B68C0 File Offset: 0x004B4AC0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void Load()
 		{
@@ -40,7 +40,7 @@ namespace DynamicMusic.Legacy
 			LayerReserve.CurrentLoading = null;
 		}
 
-		// Token: 0x0600CFCD RID: 53197 RVA: 0x004B3607 File Offset: 0x004B1807
+		// Token: 0x0600D03D RID: 53309 RVA: 0x004B693F File Offset: 0x004B4B3F
 		public static void AddLoad(InstrumentID _id)
 		{
 			if (LayerReserve.toLoad == null)
@@ -50,11 +50,11 @@ namespace DynamicMusic.Legacy
 			LayerReserve.toLoad.Enqueue(_id);
 		}
 
-		// Token: 0x04009D53 RID: 40275
+		// Token: 0x04009DBE RID: 40382
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static Queue<InstrumentID> toLoad;
 
-		// Token: 0x04009D54 RID: 40276
+		// Token: 0x04009DBF RID: 40383
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static InstrumentID CurrentLoading;
 	}

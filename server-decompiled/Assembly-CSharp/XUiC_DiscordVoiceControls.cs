@@ -2,11 +2,11 @@
 using Discord.Sdk;
 using UnityEngine.Scripting;
 
-// Token: 0x02000359 RID: 857
+// Token: 0x02000358 RID: 856
 [Preserve]
 public class XUiC_DiscordVoiceControls : XUiController
 {
-	// Token: 0x060018A9 RID: 6313 RVA: 0x0008BDF8 File Offset: 0x00089FF8
+	// Token: 0x060018B3 RID: 6323 RVA: 0x0008BF0C File Offset: 0x0008A10C
 	public override void Init()
 	{
 		base.Init();
@@ -35,7 +35,7 @@ public class XUiC_DiscordVoiceControls : XUiController
 		}
 	}
 
-	// Token: 0x060018AA RID: 6314 RVA: 0x0008BF0D File Offset: 0x0008A10D
+	// Token: 0x060018B4 RID: 6324 RVA: 0x0008C021 File Offset: 0x0008A221
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onVoiceStateChanged(bool _self, ulong _userId)
 	{
@@ -46,35 +46,35 @@ public class XUiC_DiscordVoiceControls : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060018AB RID: 6315 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x060018B5 RID: 6325 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onSelfMuteStateChanged(bool _selfMute, bool _selfDeaf)
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060018AC RID: 6316 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x060018B6 RID: 6326 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onLobbyStateChanged(DiscordManager.LobbyInfo _lobby, bool _isReady, bool _isJoined)
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060018AD RID: 6317 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x060018B7 RID: 6327 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onCallChanged(DiscordManager.CallInfo _newCall)
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060018AE RID: 6318 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x060018B8 RID: 6328 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onCallStatusChanged(DiscordManager.CallInfo _call, Call.Status _callStatus)
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060018AF RID: 6319 RVA: 0x0008ABF1 File Offset: 0x00088DF1
+	// Token: 0x060018B9 RID: 6329 RVA: 0x0008AD05 File Offset: 0x00088F05
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -85,7 +85,7 @@ public class XUiC_DiscordVoiceControls : XUiController
 		}
 	}
 
-	// Token: 0x060018B0 RID: 6320 RVA: 0x0008BF1C File Offset: 0x0008A11C
+	// Token: 0x060018BA RID: 6330 RVA: 0x0008C030 File Offset: 0x0008A230
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{

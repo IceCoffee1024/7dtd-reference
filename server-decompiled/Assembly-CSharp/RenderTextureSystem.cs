@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020014C5 RID: 5317
+// Token: 0x020014CA RID: 5322
 public class RenderTextureSystem
 {
-	// Token: 0x0600A64E RID: 42574 RVA: 0x003DEF24 File Offset: 0x003DD124
+	// Token: 0x0600A687 RID: 42631 RVA: 0x003E16A0 File Offset: 0x003DF8A0
 	public void Create(string _name, GameObject _target, Vector3 _targetRelPos, Vector3 _lightSourceRelPos, Vector2i _renderTexSize, bool _isAA, bool _orthographic = false, float _orthoSize = 1f)
 	{
 		GameObject gameObject = GameObject.Find("3D RenderTextures");
@@ -67,7 +67,7 @@ public class RenderTextureSystem
 		light.cullingMask = 2048;
 	}
 
-	// Token: 0x0600A64F RID: 42575 RVA: 0x003DF240 File Offset: 0x003DD440
+	// Token: 0x0600A688 RID: 42632 RVA: 0x003E19BC File Offset: 0x003DFBBC
 	public void SetTarget(GameObject _target, Vector3 _targetRelPos, bool _orthographic, float _orthoSize = 1f)
 	{
 		if (this.TargetGO != null)
@@ -97,7 +97,7 @@ public class RenderTextureSystem
 		}
 	}
 
-	// Token: 0x0600A650 RID: 42576 RVA: 0x003DF3B0 File Offset: 0x003DD5B0
+	// Token: 0x0600A689 RID: 42633 RVA: 0x003E1B2C File Offset: 0x003DFD2C
 	public void SetTargetNoCopy(GameObject _target, Vector3 _targetRelPos, bool _orthographic, float _orthoSize = 1f)
 	{
 		if (this.TargetGO != null)
@@ -125,14 +125,14 @@ public class RenderTextureSystem
 		}
 	}
 
-	// Token: 0x0600A651 RID: 42577 RVA: 0x003DF4D1 File Offset: 0x003DD6D1
+	// Token: 0x0600A68A RID: 42634 RVA: 0x003E1C4D File Offset: 0x003DFE4D
 	public void SetOrtho(bool enabled, float _orthoSize)
 	{
 		this.cam.orthographic = enabled;
 		this.cam.orthographicSize = _orthoSize;
 	}
 
-	// Token: 0x0600A652 RID: 42578 RVA: 0x003DF4EC File Offset: 0x003DD6EC
+	// Token: 0x0600A68B RID: 42635 RVA: 0x003E1C68 File Offset: 0x003DFE68
 	public void RotateTarget(float _amount)
 	{
 		if (this.TargetGO != null)
@@ -142,7 +142,7 @@ public class RenderTextureSystem
 		}
 	}
 
-	// Token: 0x0600A653 RID: 42579 RVA: 0x003DF54C File Offset: 0x003DD74C
+	// Token: 0x0600A68C RID: 42636 RVA: 0x003E1CC8 File Offset: 0x003DFEC8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void recursiveLayerSetup(GameObject _go, int _layer)
 	{
@@ -156,7 +156,7 @@ public class RenderTextureSystem
 		}
 	}
 
-	// Token: 0x0600A654 RID: 42580 RVA: 0x003DF5C4 File Offset: 0x003DD7C4
+	// Token: 0x0600A68D RID: 42637 RVA: 0x003E1D40 File Offset: 0x003DFF40
 	public void Create(string _name, Camera _existingCamera, Vector2i _renderTexSize)
 	{
 		GameObject gameObject = GameObject.Find("3D RenderTextures");
@@ -172,13 +172,13 @@ public class RenderTextureSystem
 		_existingCamera.targetTexture = this.RenderTex;
 	}
 
-	// Token: 0x0600A655 RID: 42581 RVA: 0x003DF64C File Offset: 0x003DD84C
+	// Token: 0x0600A68E RID: 42638 RVA: 0x003E1DC8 File Offset: 0x003DFFC8
 	public void SetEnabled(bool _b)
 	{
 		this.ParentGO.SetActive(_b);
 	}
 
-	// Token: 0x0600A656 RID: 42582 RVA: 0x003DF65A File Offset: 0x003DD85A
+	// Token: 0x0600A68F RID: 42639 RVA: 0x003E1DD6 File Offset: 0x003DFFD6
 	public void Cleanup()
 	{
 		if (this.ParentGO != null)
@@ -191,26 +191,26 @@ public class RenderTextureSystem
 		}
 	}
 
-	// Token: 0x04007BDC RID: 31708
+	// Token: 0x04007C00 RID: 31744
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string cSceneParentName = "3D RenderTextures";
 
-	// Token: 0x04007BDD RID: 31709
+	// Token: 0x04007C01 RID: 31745
 	public GameObject ParentGO;
 
-	// Token: 0x04007BDE RID: 31710
+	// Token: 0x04007C02 RID: 31746
 	public GameObject CameraGO;
 
-	// Token: 0x04007BDF RID: 31711
+	// Token: 0x04007C03 RID: 31747
 	public GameObject TargetGO;
 
-	// Token: 0x04007BE0 RID: 31712
+	// Token: 0x04007C04 RID: 31748
 	public GameObject LightGO;
 
-	// Token: 0x04007BE1 RID: 31713
+	// Token: 0x04007C05 RID: 31749
 	public RenderTexture RenderTex;
 
-	// Token: 0x04007BE2 RID: 31714
+	// Token: 0x04007C06 RID: 31750
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Camera cam;
 }

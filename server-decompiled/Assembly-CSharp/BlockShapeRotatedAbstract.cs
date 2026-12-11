@@ -4,13 +4,13 @@ using UnityEngine;
 // Token: 0x020001B9 RID: 441
 public abstract class BlockShapeRotatedAbstract : BlockShape
 {
-	// Token: 0x06000D2E RID: 3374 RVA: 0x0005664C File Offset: 0x0005484C
+	// Token: 0x06000D38 RID: 3384 RVA: 0x000566D0 File Offset: 0x000548D0
 	public BlockShapeRotatedAbstract()
 	{
 		this.IsRotatable = true;
 	}
 
-	// Token: 0x06000D2F RID: 3375 RVA: 0x00056675 File Offset: 0x00054875
+	// Token: 0x06000D39 RID: 3385 RVA: 0x000566F9 File Offset: 0x000548F9
 	public override void Init(Block _block)
 	{
 		base.Init(_block);
@@ -19,7 +19,7 @@ public abstract class BlockShapeRotatedAbstract : BlockShape
 		this.createAABBVertices();
 	}
 
-	// Token: 0x06000D30 RID: 3376 RVA: 0x00056690 File Offset: 0x00054890
+	// Token: 0x06000D3A RID: 3386 RVA: 0x00056714 File Offset: 0x00054914
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void createBoundingBoxes()
 	{
@@ -40,7 +40,7 @@ public abstract class BlockShapeRotatedAbstract : BlockShape
 		}
 	}
 
-	// Token: 0x06000D31 RID: 3377 RVA: 0x00056700 File Offset: 0x00054900
+	// Token: 0x06000D3B RID: 3387 RVA: 0x00056784 File Offset: 0x00054984
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void createAABBVertices()
 	{
@@ -56,11 +56,11 @@ public abstract class BlockShapeRotatedAbstract : BlockShape
 		}
 	}
 
-	// Token: 0x06000D32 RID: 3378
+	// Token: 0x06000D3C RID: 3388
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public abstract void createVertices();
 
-	// Token: 0x06000D33 RID: 3379 RVA: 0x000567F0 File Offset: 0x000549F0
+	// Token: 0x06000D3D RID: 3389 RVA: 0x00056874 File Offset: 0x00054A74
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Vector3[] rotateVertices(Vector3[] _vertices, Vector3 _drawPos, BlockValue _blockValue)
 	{
@@ -75,25 +75,25 @@ public abstract class BlockShapeRotatedAbstract : BlockShape
 		return array;
 	}
 
-	// Token: 0x06000D34 RID: 3380 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06000D3E RID: 3390 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override int getFacesDrawnFullBitfield(BlockValue _blockValue)
 	{
 		return 0;
 	}
 
-	// Token: 0x06000D35 RID: 3381 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06000D3F RID: 3391 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool isRenderFace(BlockValue _blockValue, BlockFace _face, BlockValue _adjBlockValue)
 	{
 		return false;
 	}
 
-	// Token: 0x06000D36 RID: 3382 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x06000D40 RID: 3392 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsRenderDecoration()
 	{
 		return true;
 	}
 
-	// Token: 0x06000D37 RID: 3383 RVA: 0x00056868 File Offset: 0x00054A68
+	// Token: 0x06000D41 RID: 3393 RVA: 0x000568EC File Offset: 0x00054AEC
 	public override Bounds[] GetBounds(BlockValue _blockValue)
 	{
 		int rotation = (int)_blockValue.rotation;
@@ -135,7 +135,7 @@ public abstract class BlockShapeRotatedAbstract : BlockShape
 		return this.boundsArr;
 	}
 
-	// Token: 0x06000D38 RID: 3384 RVA: 0x00056A10 File Offset: 0x00054C10
+	// Token: 0x06000D42 RID: 3394 RVA: 0x00056A94 File Offset: 0x00054C94
 	public override BlockValue RotateY(bool _bLeft, BlockValue _blockValue, int _rotCount)
 	{
 		for (int i = 0; i < _rotCount; i++)
@@ -190,30 +190,30 @@ public abstract class BlockShapeRotatedAbstract : BlockShape
 		return _blockValue;
 	}
 
-	// Token: 0x06000D39 RID: 3385 RVA: 0x00056AD2 File Offset: 0x00054CD2
+	// Token: 0x06000D43 RID: 3395 RVA: 0x00056B56 File Offset: 0x00054D56
 	public override float GetStepHeight(BlockValue _blockValue, BlockFace crossingFace)
 	{
 		this.GetBounds(_blockValue);
 		return this.maxAABB_Y[(int)_blockValue.rotation];
 	}
 
-	// Token: 0x04000BAA RID: 2986
+	// Token: 0x04000BAD RID: 2989
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Vector3[] vertices;
 
-	// Token: 0x04000BAB RID: 2987
+	// Token: 0x04000BAE RID: 2990
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Vector3 vecInternalOffset = new Vector3(-0.5f, -0.5f, -0.5f);
 
-	// Token: 0x04000BAC RID: 2988
+	// Token: 0x04000BAF RID: 2991
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3[] aabbVertices;
 
-	// Token: 0x04000BAD RID: 2989
+	// Token: 0x04000BB0 RID: 2992
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Bounds[][] cachedBounds = new Bounds[32][];
 
-	// Token: 0x04000BAE RID: 2990
+	// Token: 0x04000BB1 RID: 2993
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float[] maxAABB_Y = new float[32];
 }

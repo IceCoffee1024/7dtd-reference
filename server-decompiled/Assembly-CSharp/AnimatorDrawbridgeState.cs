@@ -4,14 +4,14 @@ using UnityEngine;
 // Token: 0x0200009C RID: 156
 public class AnimatorDrawbridgeState : AnimatorDoorState
 {
-	// Token: 0x0600030A RID: 778 RVA: 0x00017407 File Offset: 0x00015607
+	// Token: 0x06000309 RID: 777 RVA: 0x0001724F File Offset: 0x0001544F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnEnable()
 	{
 		this.mask = LayerMask.GetMask(new string[] { "Physics", "CC Physics", "CC Local Physics" });
 	}
 
-	// Token: 0x0600030B RID: 779 RVA: 0x00017438 File Offset: 0x00015638
+	// Token: 0x0600030A RID: 778 RVA: 0x00017280 File Offset: 0x00015480
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool CheckForObstacles()
 	{
@@ -38,7 +38,7 @@ public class AnimatorDrawbridgeState : AnimatorDoorState
 		return false;
 	}
 
-	// Token: 0x0600030C RID: 780 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600030B RID: 779 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void PushPlayers(float _normalizedTime)
 	{

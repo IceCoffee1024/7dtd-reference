@@ -7,26 +7,26 @@ using UnityEngine;
 
 namespace Platform.Shared
 {
-	// Token: 0x02001D1A RID: 7450
+	// Token: 0x02001D2E RID: 7470
 	public class Utils : IUtils
 	{
-		// Token: 0x0600DCAC RID: 56492 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600DD32 RID: 56626 RVA: 0x000027FC File Offset: 0x000009FC
 		public virtual void Init(IPlatform _owner)
 		{
 		}
 
-		// Token: 0x0600DCAD RID: 56493 RVA: 0x004EAEC0 File Offset: 0x004E90C0
+		// Token: 0x0600DD33 RID: 56627 RVA: 0x004EE9E0 File Offset: 0x004ECBE0
 		public virtual bool OpenBrowser(string _url)
 		{
 			return Utils.OpenSystemBrowser(_url);
 		}
 
-		// Token: 0x0600DCAE RID: 56494 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600DD34 RID: 56628 RVA: 0x000027FC File Offset: 0x000009FC
 		public void ControllerDisconnected(InputDevice inputDevice)
 		{
 		}
 
-		// Token: 0x0600DCAF RID: 56495 RVA: 0x004EAEC8 File Offset: 0x004E90C8
+		// Token: 0x0600DD35 RID: 56629 RVA: 0x004EE9E8 File Offset: 0x004ECBE8
 		public virtual string GetPlatformLanguage()
 		{
 			if (this.platformLanguageCache == null)
@@ -61,50 +61,50 @@ namespace Platform.Shared
 			return this.platformLanguageCache;
 		}
 
-		// Token: 0x0600DCB0 RID: 56496 RVA: 0x004EAF3F File Offset: 0x004E913F
+		// Token: 0x0600DD36 RID: 56630 RVA: 0x004EEA5F File Offset: 0x004ECC5F
 		public virtual string GetAppLanguage()
 		{
 			return this.GetPlatformLanguage();
 		}
 
-		// Token: 0x0600DCB1 RID: 56497 RVA: 0x004EAF47 File Offset: 0x004E9147
+		// Token: 0x0600DD37 RID: 56631 RVA: 0x004EEA67 File Offset: 0x004ECC67
 		public virtual string GetCountry()
 		{
 			return "??";
 		}
 
-		// Token: 0x0600DCB2 RID: 56498 RVA: 0x004EAF4E File Offset: 0x004E914E
+		// Token: 0x0600DD38 RID: 56632 RVA: 0x004EEA6E File Offset: 0x004ECC6E
 		public virtual string GetStoreBranchName()
 		{
 			return "none";
 		}
 
-		// Token: 0x0600DCB3 RID: 56499 RVA: 0x004E98DF File Offset: 0x004E7ADF
+		// Token: 0x0600DD39 RID: 56633 RVA: 0x004ED3FF File Offset: 0x004EB5FF
 		public virtual void ClearTempFiles()
 		{
 			Utils.TryDeleteTempCacheContents();
 		}
 
-		// Token: 0x0600DCB4 RID: 56500 RVA: 0x004E98E6 File Offset: 0x004E7AE6
+		// Token: 0x0600DD3A RID: 56634 RVA: 0x004ED406 File Offset: 0x004EB606
 		public virtual string GetTempFileName(string prefix = "", string suffix = "")
 		{
 			return Utils.GetRandomTempCacheFileName(prefix, suffix);
 		}
 
-		// Token: 0x0600DCB5 RID: 56501 RVA: 0x004EAF58 File Offset: 0x004E9158
+		// Token: 0x0600DD3B RID: 56635 RVA: 0x004EEA78 File Offset: 0x004ECC78
 		public bool? IsFamilyShare()
 		{
 			return null;
 		}
 
-		// Token: 0x0600DCB6 RID: 56502 RVA: 0x004EAF6E File Offset: 0x004E916E
+		// Token: 0x0600DD3C RID: 56636 RVA: 0x004EEA8E File Offset: 0x004ECC8E
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void TryDeleteTempCacheContents()
 		{
 			Utils.TryDeleteTempDirectoryContentsExceptCrashes(PlatformApplicationManager.Application.temporaryCachePath);
 		}
 
-		// Token: 0x0600DCB7 RID: 56503 RVA: 0x004EAF80 File Offset: 0x004E9180
+		// Token: 0x0600DD3D RID: 56637 RVA: 0x004EEAA0 File Offset: 0x004ECCA0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void TryDeleteTempDirectoryContentsExceptCrashes(string path)
 		{
@@ -150,14 +150,14 @@ namespace Platform.Shared
 			}
 		}
 
-		// Token: 0x0600DCB8 RID: 56504 RVA: 0x004EB0A0 File Offset: 0x004E92A0
+		// Token: 0x0600DD3E RID: 56638 RVA: 0x004EEBC0 File Offset: 0x004ECDC0
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static string GetRandomTempCacheFileName(string prefix, string suffix)
 		{
 			return Utils.GetRandomFileName(PlatformApplicationManager.Application.temporaryCachePath, prefix, suffix);
 		}
 
-		// Token: 0x0600DCB9 RID: 56505 RVA: 0x004EB0B4 File Offset: 0x004E92B4
+		// Token: 0x0600DD3F RID: 56639 RVA: 0x004EEBD4 File Offset: 0x004ECDD4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static string GetRandomFileName(string parentDir, string prefix, string suffix)
 		{
@@ -176,7 +176,7 @@ namespace Platform.Shared
 			throw new IOException(string.Format("Failed to create a temporary file after {0} attempts.", 100));
 		}
 
-		// Token: 0x0600DCBA RID: 56506 RVA: 0x004EB130 File Offset: 0x004E9330
+		// Token: 0x0600DD40 RID: 56640 RVA: 0x004EEC50 File Offset: 0x004ECE50
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static string GetRandomName(string prefix, string suffix)
 		{
@@ -191,20 +191,20 @@ namespace Platform.Shared
 			return stringBuilder.ToString();
 		}
 
-		// Token: 0x0600DCBB RID: 56507 RVA: 0x0004E500 File Offset: 0x0004C700
+		// Token: 0x0600DD41 RID: 56641 RVA: 0x0004E578 File Offset: 0x0004C778
 		public virtual string GetCrossplayPlayerIcon(EPlayGroup _playGroup, bool _fetchGenericIcons, EPlatformIdentifier _nativePlatform)
 		{
 			return string.Empty;
 		}
 
-		// Token: 0x0400A711 RID: 42769
+		// Token: 0x0400A78D RID: 42893
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static int Seed = Environment.TickCount;
 
-		// Token: 0x0400A712 RID: 42770
+		// Token: 0x0400A78E RID: 42894
 		public static readonly ThreadLocal<global::System.Random> RandLocal = new ThreadLocal<global::System.Random>(() => new global::System.Random(Interlocked.Increment(ref Utils.Seed)));
 
-		// Token: 0x0400A713 RID: 42771
+		// Token: 0x0400A78F RID: 42895
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string platformLanguageCache;
 	}

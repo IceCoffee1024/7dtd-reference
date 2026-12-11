@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x020006BC RID: 1724
+// Token: 0x020006BB RID: 1723
 [Preserve]
 public class InSafeZone : TargetedCompareRequirementBase
 {
-	// Token: 0x06003601 RID: 13825 RVA: 0x001635C0 File Offset: 0x001617C0
+	// Token: 0x06003618 RID: 13848 RVA: 0x00163B98 File Offset: 0x00161D98
 	public override bool IsValid(MinEventParams _params)
 	{
 		if (!base.IsValid(_params))
@@ -25,7 +25,7 @@ public class InSafeZone : TargetedCompareRequirementBase
 		return !entityPlayer.TwitchSafe;
 	}
 
-	// Token: 0x06003602 RID: 13826 RVA: 0x00163601 File Offset: 0x00161801
+	// Token: 0x06003619 RID: 13849 RVA: 0x00163BD9 File Offset: 0x00161DD9
 	public override void GetInfoStrings(ref List<string> list)
 	{
 		list.Add(string.Format("Is {0} In Safe Zone", this.invert ? "NOT " : ""));

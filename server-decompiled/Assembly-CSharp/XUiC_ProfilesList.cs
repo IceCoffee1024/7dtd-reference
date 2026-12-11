@@ -2,18 +2,18 @@
 using UniLinq;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E4B RID: 3659
+// Token: 0x02000E4D RID: 3661
 [Preserve]
 public class XUiC_ProfilesList : XUiC_List<XUiC_ProfilesList.ListEntry>
 {
-	// Token: 0x06006FD3 RID: 28627 RVA: 0x002B5F72 File Offset: 0x002B4172
+	// Token: 0x06006FF8 RID: 28664 RVA: 0x002B751E File Offset: 0x002B571E
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.RebuildList(false);
 	}
 
-	// Token: 0x06006FD4 RID: 28628 RVA: 0x002B5F84 File Offset: 0x002B4184
+	// Token: 0x06006FF9 RID: 28665 RVA: 0x002B7530 File Offset: 0x002B5730
 	public override void RebuildList(bool _resetFilter = false)
 	{
 		this.allEntries.Clear();
@@ -35,7 +35,7 @@ public class XUiC_ProfilesList : XUiC_List<XUiC_ProfilesList.ListEntry>
 		this.SelectByName(ProfileSDF.CurrentProfileName());
 	}
 
-	// Token: 0x06006FD5 RID: 28629 RVA: 0x002B6080 File Offset: 0x002B4280
+	// Token: 0x06006FFA RID: 28666 RVA: 0x002B762C File Offset: 0x002B582C
 	public bool SelectByName(string _name)
 	{
 		if (!string.IsNullOrEmpty(_name))
@@ -52,18 +52,18 @@ public class XUiC_ProfilesList : XUiC_List<XUiC_ProfilesList.ListEntry>
 		return false;
 	}
 
-	// Token: 0x02000E4C RID: 3660
+	// Token: 0x02000E4E RID: 3662
 	[Preserve]
 	public class ListEntry : XUiListEntry<XUiC_ProfilesList.ListEntry>
 	{
-		// Token: 0x06006FD7 RID: 28631 RVA: 0x002B60D7 File Offset: 0x002B42D7
+		// Token: 0x06006FFC RID: 28668 RVA: 0x002B7683 File Offset: 0x002B5883
 		public ListEntry(string _name, bool _isArchetype)
 		{
 			this.Name = _name;
 			this.isArchetype = _isArchetype;
 		}
 
-		// Token: 0x06006FD8 RID: 28632 RVA: 0x002B60F0 File Offset: 0x002B42F0
+		// Token: 0x06006FFD RID: 28669 RVA: 0x002B769C File Offset: 0x002B589C
 		public override int CompareTo(XUiC_ProfilesList.ListEntry _otherEntry)
 		{
 			if (_otherEntry == null)
@@ -78,26 +78,26 @@ public class XUiC_ProfilesList : XUiC_List<XUiC_ProfilesList.ListEntry>
 			return string.Compare(this.Name, _otherEntry.Name, StringComparison.OrdinalIgnoreCase);
 		}
 
-		// Token: 0x06006FD9 RID: 28633 RVA: 0x002B612F File Offset: 0x002B432F
+		// Token: 0x06006FFE RID: 28670 RVA: 0x002B76DB File Offset: 0x002B58DB
 		public override bool MatchesSearch(string _searchString)
 		{
 			return this.Name.IndexOf(_searchString, StringComparison.OrdinalIgnoreCase) >= 0;
 		}
 
-		// Token: 0x040054E1 RID: 21729
+		// Token: 0x040054F6 RID: 21750
 		public readonly string Name;
 
-		// Token: 0x040054E2 RID: 21730
+		// Token: 0x040054F7 RID: 21751
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly bool isArchetype;
 	}
 
-	// Token: 0x02000E4D RID: 3661
+	// Token: 0x02000E4F RID: 3663
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public class EntryController : XUiC_List<XUiC_ProfilesList.ListEntry>.XUiC_ListEntry
 	{
-		// Token: 0x06006FDA RID: 28634 RVA: 0x002B6144 File Offset: 0x002B4344
+		// Token: 0x06006FFF RID: 28671 RVA: 0x002B76F0 File Offset: 0x002B58F0
 		[XuiXmlBinding("name")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingName()

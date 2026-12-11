@@ -4,11 +4,11 @@ using Discord.Sdk;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000355 RID: 853
+// Token: 0x02000354 RID: 852
 [Preserve]
 public class XUiC_DiscordPendingList : XUiC_List<XUiC_DiscordPendingList.PendingEntry>
 {
-	// Token: 0x06001895 RID: 6293 RVA: 0x0008B97C File Offset: 0x00089B7C
+	// Token: 0x0600189F RID: 6303 RVA: 0x0008BA90 File Offset: 0x00089C90
 	public override void Init()
 	{
 		base.Init();
@@ -17,7 +17,7 @@ public class XUiC_DiscordPendingList : XUiC_List<XUiC_DiscordPendingList.Pending
 		DiscordManager.Instance.ActivityInviteReceived += this.discordActivityInviteReceived;
 	}
 
-	// Token: 0x06001896 RID: 6294 RVA: 0x0008B9D4 File Offset: 0x00089BD4
+	// Token: 0x060018A0 RID: 6304 RVA: 0x0008BAE8 File Offset: 0x00089CE8
 	public override void Cleanup()
 	{
 		base.Cleanup();
@@ -26,7 +26,7 @@ public class XUiC_DiscordPendingList : XUiC_List<XUiC_DiscordPendingList.Pending
 		DiscordManager.Instance.ActivityInviteReceived -= this.discordActivityInviteReceived;
 	}
 
-	// Token: 0x06001897 RID: 6295 RVA: 0x0008BA29 File Offset: 0x00089C29
+	// Token: 0x060018A1 RID: 6305 RVA: 0x0008BB3D File Offset: 0x00089D3D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void discordStatusChanged(DiscordManager.EDiscordStatus _status)
 	{
@@ -36,21 +36,21 @@ public class XUiC_DiscordPendingList : XUiC_List<XUiC_DiscordPendingList.Pending
 		}
 	}
 
-	// Token: 0x06001898 RID: 6296 RVA: 0x0008BA35 File Offset: 0x00089C35
+	// Token: 0x060018A2 RID: 6306 RVA: 0x0008BB49 File Offset: 0x00089D49
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void discordActivityInviteReceived(DiscordManager.DiscordUser _user, bool _cleared, ActivityActionTypes _type)
 	{
 		this.UpdateList();
 	}
 
-	// Token: 0x06001899 RID: 6297 RVA: 0x0008BA35 File Offset: 0x00089C35
+	// Token: 0x060018A3 RID: 6307 RVA: 0x0008BB49 File Offset: 0x00089D49
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void discordRelationshipChanged(DiscordManager.DiscordUser _user)
 	{
 		this.UpdateList();
 	}
 
-	// Token: 0x0600189A RID: 6298 RVA: 0x0008BA40 File Offset: 0x00089C40
+	// Token: 0x060018A4 RID: 6308 RVA: 0x0008BB54 File Offset: 0x00089D54
 	public void UpdateList()
 	{
 		int page = base.Page;
@@ -58,7 +58,7 @@ public class XUiC_DiscordPendingList : XUiC_List<XUiC_DiscordPendingList.Pending
 		base.Page = page;
 	}
 
-	// Token: 0x0600189B RID: 6299 RVA: 0x0008BA64 File Offset: 0x00089C64
+	// Token: 0x060018A5 RID: 6309 RVA: 0x0008BB78 File Offset: 0x00089D78
 	public override void RebuildList(bool _resetFilter = false)
 	{
 		this.allEntries.Clear();
@@ -84,14 +84,14 @@ public class XUiC_DiscordPendingList : XUiC_List<XUiC_DiscordPendingList.Pending
 		base.RebuildList(_resetFilter);
 	}
 
-	// Token: 0x0600189C RID: 6300 RVA: 0x0008BB50 File Offset: 0x00089D50
+	// Token: 0x060018A6 RID: 6310 RVA: 0x0008BC64 File Offset: 0x00089E64
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
 		return base.GetBindingValueInternal(ref _value, _bindingName);
 	}
 
-	// Token: 0x0600189D RID: 6301 RVA: 0x0008BB5A File Offset: 0x00089D5A
+	// Token: 0x060018A7 RID: 6311 RVA: 0x0008BC6E File Offset: 0x00089E6E
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -101,22 +101,22 @@ public class XUiC_DiscordPendingList : XUiC_List<XUiC_DiscordPendingList.Pending
 		}
 	}
 
-	// Token: 0x04000FC4 RID: 4036
+	// Token: 0x04000FC7 RID: 4039
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly HashSet<DiscordManager.DiscordUser> users = new HashSet<DiscordManager.DiscordUser>();
 
-	// Token: 0x02000356 RID: 854
+	// Token: 0x02000355 RID: 853
 	[Preserve]
 	public class PendingEntry : XUiListEntry<XUiC_DiscordPendingList.PendingEntry>
 	{
-		// Token: 0x0600189F RID: 6303 RVA: 0x0008BB89 File Offset: 0x00089D89
+		// Token: 0x060018A9 RID: 6313 RVA: 0x0008BC9D File Offset: 0x00089E9D
 		public PendingEntry(DiscordManager.DiscordUser _discordUser, XUiC_DiscordPendingList.PendingEntry.EEntryType _type)
 		{
 			this.User = _discordUser;
 			this.EntryType = _type;
 		}
 
-		// Token: 0x060018A0 RID: 6304 RVA: 0x0008BBA0 File Offset: 0x00089DA0
+		// Token: 0x060018AA RID: 6314 RVA: 0x0008BCB4 File Offset: 0x00089EB4
 		public override int CompareTo(XUiC_DiscordPendingList.PendingEntry _otherEntry)
 		{
 			if (_otherEntry == null)
@@ -131,7 +131,7 @@ public class XUiC_DiscordPendingList : XUiC_List<XUiC_DiscordPendingList.Pending
 			return string.Compare(this.User.DisplayName, _otherEntry.User.DisplayName, StringComparison.OrdinalIgnoreCase);
 		}
 
-		// Token: 0x060018A1 RID: 6305 RVA: 0x0008BBF0 File Offset: 0x00089DF0
+		// Token: 0x060018AB RID: 6315 RVA: 0x0008BD04 File Offset: 0x00089F04
 		public override bool MatchesSearch(string _searchString)
 		{
 			if (string.IsNullOrEmpty(_searchString))
@@ -142,32 +142,32 @@ public class XUiC_DiscordPendingList : XUiC_List<XUiC_DiscordPendingList.Pending
 			return user != null && user.DisplayName.ContainsCaseInsensitive(_searchString);
 		}
 
-		// Token: 0x04000FC5 RID: 4037
+		// Token: 0x04000FC8 RID: 4040
 		public readonly XUiC_DiscordPendingList.PendingEntry.EEntryType EntryType;
 
-		// Token: 0x04000FC6 RID: 4038
+		// Token: 0x04000FC9 RID: 4041
 		public readonly DiscordManager.DiscordUser User;
 
-		// Token: 0x02000357 RID: 855
+		// Token: 0x02000356 RID: 854
 		public enum EEntryType
 		{
-			// Token: 0x04000FC8 RID: 4040
-			JoinRequest,
-			// Token: 0x04000FC9 RID: 4041
-			Invite,
-			// Token: 0x04000FCA RID: 4042
-			FriendRequestGame,
 			// Token: 0x04000FCB RID: 4043
+			JoinRequest,
+			// Token: 0x04000FCC RID: 4044
+			Invite,
+			// Token: 0x04000FCD RID: 4045
+			FriendRequestGame,
+			// Token: 0x04000FCE RID: 4046
 			FriendRequestDiscord
 		}
 	}
 
-	// Token: 0x02000358 RID: 856
+	// Token: 0x02000357 RID: 855
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public class DiscordPendingListEntryController : XUiC_List<XUiC_DiscordPendingList.PendingEntry>.XUiC_ListEntry
 	{
-		// Token: 0x060018A2 RID: 6306 RVA: 0x0008BC14 File Offset: 0x00089E14
+		// Token: 0x060018AC RID: 6316 RVA: 0x0008BD28 File Offset: 0x00089F28
 		public override void Init()
 		{
 			base.Init();
@@ -229,7 +229,7 @@ public class XUiC_DiscordPendingList : XUiC_List<XUiC_DiscordPendingList.Pending
 			}
 		}
 
-		// Token: 0x060018A3 RID: 6307 RVA: 0x0008BCBC File Offset: 0x00089EBC
+		// Token: 0x060018AD RID: 6317 RVA: 0x0008BDD0 File Offset: 0x00089FD0
 		public override void SetEntry(XUiC_DiscordPendingList.PendingEntry _data)
 		{
 			base.SetEntry(_data);
@@ -251,7 +251,7 @@ public class XUiC_DiscordPendingList : XUiC_List<XUiC_DiscordPendingList.Pending
 			xuiV_TextureBased.Texture = texture;
 		}
 
-		// Token: 0x060018A4 RID: 6308 RVA: 0x0008BCF1 File Offset: 0x00089EF1
+		// Token: 0x060018AE RID: 6318 RVA: 0x0008BE05 File Offset: 0x0008A005
 		[XuiXmlBinding("displayname")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingDisplayName()
@@ -270,7 +270,7 @@ public class XUiC_DiscordPendingList : XUiC_List<XUiC_DiscordPendingList.Pending
 			return text ?? "";
 		}
 
-		// Token: 0x060018A5 RID: 6309 RVA: 0x0008BD1A File Offset: 0x00089F1A
+		// Token: 0x060018AF RID: 6319 RVA: 0x0008BE2E File Offset: 0x0008A02E
 		[XuiXmlBinding("entry_type")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public XUiC_DiscordPendingList.PendingEntry.EEntryType bindingEntryType()
@@ -283,7 +283,7 @@ public class XUiC_DiscordPendingList : XUiC_List<XUiC_DiscordPendingList.Pending
 			return entryData.EntryType;
 		}
 
-		// Token: 0x04000FCC RID: 4044
+		// Token: 0x04000FCF RID: 4047
 		[PublicizedFrom(EAccessModifier.Private)]
 		public XUiV_Texture avatarTexture;
 	}

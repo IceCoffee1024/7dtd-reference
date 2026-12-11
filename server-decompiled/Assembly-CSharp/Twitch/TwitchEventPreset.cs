@@ -5,11 +5,11 @@ using UnityEngine;
 
 namespace Twitch
 {
-	// Token: 0x02001895 RID: 6293
+	// Token: 0x020018A5 RID: 6309
 	public class TwitchEventPreset
 	{
-		// Token: 0x1700185E RID: 6238
-		// (get) Token: 0x0600C1A5 RID: 49573 RVA: 0x004715CC File Offset: 0x0046F7CC
+		// Token: 0x17001874 RID: 6260
+		// (get) Token: 0x0600C20B RID: 49675 RVA: 0x004746DC File Offset: 0x004728DC
 		public bool HasCustomEvents
 		{
 			get
@@ -18,8 +18,8 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x1700185F RID: 6239
-		// (get) Token: 0x0600C1A6 RID: 49574 RVA: 0x0047164B File Offset: 0x0046F84B
+		// Token: 0x17001875 RID: 6261
+		// (get) Token: 0x0600C20C RID: 49676 RVA: 0x0047475B File Offset: 0x0047295B
 		public bool HasBitEvents
 		{
 			get
@@ -28,8 +28,8 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x17001860 RID: 6240
-		// (get) Token: 0x0600C1A7 RID: 49575 RVA: 0x0047165B File Offset: 0x0046F85B
+		// Token: 0x17001876 RID: 6262
+		// (get) Token: 0x0600C20D RID: 49677 RVA: 0x0047476B File Offset: 0x0047296B
 		public bool HasSubEvents
 		{
 			get
@@ -38,8 +38,8 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x17001861 RID: 6241
-		// (get) Token: 0x0600C1A8 RID: 49576 RVA: 0x0047166B File Offset: 0x0046F86B
+		// Token: 0x17001877 RID: 6263
+		// (get) Token: 0x0600C20E RID: 49678 RVA: 0x0047477B File Offset: 0x0047297B
 		public bool HasGiftSubEvents
 		{
 			get
@@ -48,8 +48,8 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x17001862 RID: 6242
-		// (get) Token: 0x0600C1A9 RID: 49577 RVA: 0x0047167B File Offset: 0x0046F87B
+		// Token: 0x17001878 RID: 6264
+		// (get) Token: 0x0600C20F RID: 49679 RVA: 0x0047478B File Offset: 0x0047298B
 		public bool HasRaidEvents
 		{
 			get
@@ -58,8 +58,8 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x17001863 RID: 6243
-		// (get) Token: 0x0600C1AA RID: 49578 RVA: 0x0047168B File Offset: 0x0046F88B
+		// Token: 0x17001879 RID: 6265
+		// (get) Token: 0x0600C210 RID: 49680 RVA: 0x0047479B File Offset: 0x0047299B
 		public bool HasCharityEvents
 		{
 			get
@@ -68,8 +68,8 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x17001864 RID: 6244
-		// (get) Token: 0x0600C1AB RID: 49579 RVA: 0x0047169B File Offset: 0x0046F89B
+		// Token: 0x1700187A RID: 6266
+		// (get) Token: 0x0600C211 RID: 49681 RVA: 0x004747AB File Offset: 0x004729AB
 		public bool HasChannelPointEvents
 		{
 			get
@@ -78,8 +78,8 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x17001865 RID: 6245
-		// (get) Token: 0x0600C1AC RID: 49580 RVA: 0x004716AB File Offset: 0x0046F8AB
+		// Token: 0x1700187B RID: 6267
+		// (get) Token: 0x0600C212 RID: 49682 RVA: 0x004747BB File Offset: 0x004729BB
 		public bool HasHypeTrainEvents
 		{
 			get
@@ -88,8 +88,8 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x17001866 RID: 6246
-		// (get) Token: 0x0600C1AD RID: 49581 RVA: 0x004716BB File Offset: 0x0046F8BB
+		// Token: 0x1700187C RID: 6268
+		// (get) Token: 0x0600C213 RID: 49683 RVA: 0x004747CB File Offset: 0x004729CB
 		public bool HasCreatorGoalEvents
 		{
 			get
@@ -98,55 +98,55 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C1AE RID: 49582 RVA: 0x004716CB File Offset: 0x0046F8CB
+		// Token: 0x0600C214 RID: 49684 RVA: 0x004747DB File Offset: 0x004729DB
 		public void AddBitEvent(TwitchEventEntry entry)
 		{
 			this.BitEvents.Add(entry);
 		}
 
-		// Token: 0x0600C1AF RID: 49583 RVA: 0x004716D9 File Offset: 0x0046F8D9
+		// Token: 0x0600C215 RID: 49685 RVA: 0x004747E9 File Offset: 0x004729E9
 		public void AddSubEvent(TwitchSubEventEntry entry)
 		{
 			this.SubEvents.Add(entry);
 		}
 
-		// Token: 0x0600C1B0 RID: 49584 RVA: 0x004716E7 File Offset: 0x0046F8E7
+		// Token: 0x0600C216 RID: 49686 RVA: 0x004747F7 File Offset: 0x004729F7
 		public void AddGiftSubEvent(TwitchSubEventEntry entry)
 		{
 			this.GiftSubEvents.Add(entry);
 		}
 
-		// Token: 0x0600C1B1 RID: 49585 RVA: 0x004716F5 File Offset: 0x0046F8F5
+		// Token: 0x0600C217 RID: 49687 RVA: 0x00474805 File Offset: 0x00472A05
 		public void AddRaidEvent(TwitchEventEntry entry)
 		{
 			this.RaidEvents.Add(entry);
 		}
 
-		// Token: 0x0600C1B2 RID: 49586 RVA: 0x00471703 File Offset: 0x0046F903
+		// Token: 0x0600C218 RID: 49688 RVA: 0x00474813 File Offset: 0x00472A13
 		public void AddCharityEvent(TwitchEventEntry entry)
 		{
 			this.CharityEvents.Add(entry);
 		}
 
-		// Token: 0x0600C1B3 RID: 49587 RVA: 0x00471711 File Offset: 0x0046F911
+		// Token: 0x0600C219 RID: 49689 RVA: 0x00474821 File Offset: 0x00472A21
 		public void AddChannelPointEvent(TwitchChannelPointEventEntry entry)
 		{
 			this.ChannelPointEvents.Add(entry);
 		}
 
-		// Token: 0x0600C1B4 RID: 49588 RVA: 0x0047171F File Offset: 0x0046F91F
+		// Token: 0x0600C21A RID: 49690 RVA: 0x0047482F File Offset: 0x00472A2F
 		public void AddHypeTrainEvent(TwitchHypeTrainEventEntry entry)
 		{
 			this.HypeTrainEvents.Add(entry);
 		}
 
-		// Token: 0x0600C1B5 RID: 49589 RVA: 0x0047172D File Offset: 0x0046F92D
+		// Token: 0x0600C21B RID: 49691 RVA: 0x0047483D File Offset: 0x00472A3D
 		public void AddCreatorGoalEvent(TwitchCreatorGoalEventEntry entry)
 		{
 			this.CreatorGoalEvents.Add(entry);
 		}
 
-		// Token: 0x0600C1B6 RID: 49590 RVA: 0x0047173C File Offset: 0x0046F93C
+		// Token: 0x0600C21C RID: 49692 RVA: 0x0047484C File Offset: 0x00472A4C
 		public TwitchSubEventEntry HandleSubEvent(int months, TwitchSubEventEntry.SubTierTypes tier)
 		{
 			for (int i = 0; i < this.SubEvents.Count; i++)
@@ -159,7 +159,7 @@ namespace Twitch
 			return null;
 		}
 
-		// Token: 0x0600C1B7 RID: 49591 RVA: 0x00471788 File Offset: 0x0046F988
+		// Token: 0x0600C21D RID: 49693 RVA: 0x00474898 File Offset: 0x00472A98
 		public TwitchSubEventEntry HandleGiftSubEvent(int giftCounts, TwitchSubEventEntry.SubTierTypes tier)
 		{
 			for (int i = 0; i < this.GiftSubEvents.Count; i++)
@@ -172,7 +172,7 @@ namespace Twitch
 			return null;
 		}
 
-		// Token: 0x0600C1B8 RID: 49592 RVA: 0x004717D4 File Offset: 0x0046F9D4
+		// Token: 0x0600C21E RID: 49694 RVA: 0x004748E4 File Offset: 0x00472AE4
 		public TwitchEventEntry HandleBitRedeem(int bitAmount)
 		{
 			for (int i = 0; i < this.BitEvents.Count; i++)
@@ -185,7 +185,7 @@ namespace Twitch
 			return null;
 		}
 
-		// Token: 0x0600C1B9 RID: 49593 RVA: 0x00471820 File Offset: 0x0046FA20
+		// Token: 0x0600C21F RID: 49695 RVA: 0x00474930 File Offset: 0x00472B30
 		public TwitchChannelPointEventEntry HandleChannelPointsRedeem(string title)
 		{
 			for (int i = 0; i < this.ChannelPointEvents.Count; i++)
@@ -198,7 +198,7 @@ namespace Twitch
 			return null;
 		}
 
-		// Token: 0x0600C1BA RID: 49594 RVA: 0x0047186C File Offset: 0x0046FA6C
+		// Token: 0x0600C220 RID: 49696 RVA: 0x0047497C File Offset: 0x00472B7C
 		public TwitchEventEntry HandleRaid(int viewerAmount)
 		{
 			for (int i = 0; i < this.RaidEvents.Count; i++)
@@ -211,7 +211,7 @@ namespace Twitch
 			return null;
 		}
 
-		// Token: 0x0600C1BB RID: 49595 RVA: 0x004718B8 File Offset: 0x0046FAB8
+		// Token: 0x0600C221 RID: 49697 RVA: 0x004749C8 File Offset: 0x00472BC8
 		public TwitchEventEntry HandleCharityRedeem(int charityAmount)
 		{
 			for (int i = 0; i < this.CharityEvents.Count; i++)
@@ -224,7 +224,7 @@ namespace Twitch
 			return null;
 		}
 
-		// Token: 0x0600C1BC RID: 49596 RVA: 0x00471904 File Offset: 0x0046FB04
+		// Token: 0x0600C222 RID: 49698 RVA: 0x00474A14 File Offset: 0x00472C14
 		public TwitchEventEntry HandleHypeTrainRedeem(int hypeTrainLevel)
 		{
 			for (int i = 0; i < this.HypeTrainEvents.Count; i++)
@@ -237,7 +237,7 @@ namespace Twitch
 			return null;
 		}
 
-		// Token: 0x0600C1BD RID: 49597 RVA: 0x00471950 File Offset: 0x0046FB50
+		// Token: 0x0600C223 RID: 49699 RVA: 0x00474A60 File Offset: 0x00472C60
 		public TwitchCreatorGoalEventEntry HandleCreatorGoalEvent(string goalType)
 		{
 			for (int i = 0; i < this.HypeTrainEvents.Count; i++)
@@ -250,7 +250,7 @@ namespace Twitch
 			return null;
 		}
 
-		// Token: 0x0600C1BE RID: 49598 RVA: 0x00471998 File Offset: 0x0046FB98
+		// Token: 0x0600C224 RID: 49700 RVA: 0x00474AA8 File Offset: 0x00472CA8
 		public void AddChannelPointRedemptions()
 		{
 			if (TwitchManager.Current.Authentication != null)
@@ -281,7 +281,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C1BF RID: 49599 RVA: 0x00471A64 File Offset: 0x0046FC64
+		// Token: 0x0600C225 RID: 49701 RVA: 0x00474B74 File Offset: 0x00472D74
 		public void RemoveChannelPointRedemptions(TwitchEventPreset newPreset = null)
 		{
 			for (int i = 0; i < this.ChannelPointEvents.Count; i++)
@@ -301,54 +301,54 @@ namespace Twitch
 			this.ChannelPointsSetup = false;
 		}
 
-		// Token: 0x04009166 RID: 37222
+		// Token: 0x040091CA RID: 37322
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<TwitchEventEntry> BitEvents = new List<TwitchEventEntry>();
 
-		// Token: 0x04009167 RID: 37223
+		// Token: 0x040091CB RID: 37323
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<TwitchSubEventEntry> SubEvents = new List<TwitchSubEventEntry>();
 
-		// Token: 0x04009168 RID: 37224
+		// Token: 0x040091CC RID: 37324
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<TwitchSubEventEntry> GiftSubEvents = new List<TwitchSubEventEntry>();
 
-		// Token: 0x04009169 RID: 37225
+		// Token: 0x040091CD RID: 37325
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<TwitchEventEntry> RaidEvents = new List<TwitchEventEntry>();
 
-		// Token: 0x0400916A RID: 37226
+		// Token: 0x040091CE RID: 37326
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<TwitchEventEntry> CharityEvents = new List<TwitchEventEntry>();
 
-		// Token: 0x0400916B RID: 37227
+		// Token: 0x040091CF RID: 37327
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<TwitchChannelPointEventEntry> ChannelPointEvents = new List<TwitchChannelPointEventEntry>();
 
-		// Token: 0x0400916C RID: 37228
+		// Token: 0x040091D0 RID: 37328
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<TwitchHypeTrainEventEntry> HypeTrainEvents = new List<TwitchHypeTrainEventEntry>();
 
-		// Token: 0x0400916D RID: 37229
+		// Token: 0x040091D1 RID: 37329
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<TwitchCreatorGoalEventEntry> CreatorGoalEvents = new List<TwitchCreatorGoalEventEntry>();
 
-		// Token: 0x0400916E RID: 37230
+		// Token: 0x040091D2 RID: 37330
 		public string Name;
 
-		// Token: 0x0400916F RID: 37231
+		// Token: 0x040091D3 RID: 37331
 		public bool IsDefault;
 
-		// Token: 0x04009170 RID: 37232
+		// Token: 0x040091D4 RID: 37332
 		public bool IsEmpty;
 
-		// Token: 0x04009171 RID: 37233
+		// Token: 0x040091D5 RID: 37333
 		public bool ChannelPointsSetup;
 
-		// Token: 0x04009172 RID: 37234
+		// Token: 0x040091D6 RID: 37334
 		public string Title;
 
-		// Token: 0x04009173 RID: 37235
+		// Token: 0x040091D7 RID: 37335
 		public string Description;
 	}
 }

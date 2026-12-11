@@ -6,16 +6,16 @@ using UnityEngine;
 
 namespace Platform.Steam
 {
-	// Token: 0x02001CF7 RID: 7415
+	// Token: 0x02001D0B RID: 7435
 	public class MasterServerAnnouncer : IMasterServerAnnouncer
 	{
-		// Token: 0x0600DB81 RID: 56193 RVA: 0x004E6ABD File Offset: 0x004E4CBD
+		// Token: 0x0600DC02 RID: 56322 RVA: 0x004EA40D File Offset: 0x004E860D
 		public void Init(IPlatform _owner)
 		{
 			this.owner = _owner;
 		}
 
-		// Token: 0x0600DB82 RID: 56194 RVA: 0x004E6AC8 File Offset: 0x004E4CC8
+		// Token: 0x0600DC03 RID: 56323 RVA: 0x004EA418 File Offset: 0x004E8618
 		public void Update()
 		{
 			if (!this.GameServerInitialized)
@@ -40,16 +40,16 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x17001BDC RID: 7132
-		// (get) Token: 0x0600DB83 RID: 56195 RVA: 0x004E6B5B File Offset: 0x004E4D5B
-		// (set) Token: 0x0600DB84 RID: 56196 RVA: 0x004E6B63 File Offset: 0x004E4D63
+		// Token: 0x17001BF5 RID: 7157
+		// (get) Token: 0x0600DC04 RID: 56324 RVA: 0x004EA4AB File Offset: 0x004E86AB
+		// (set) Token: 0x0600DC05 RID: 56325 RVA: 0x004EA4B3 File Offset: 0x004E86B3
 		public bool GameServerInitialized
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x0600DB85 RID: 56197 RVA: 0x004E6B6C File Offset: 0x004E4D6C
+		// Token: 0x0600DC06 RID: 56326 RVA: 0x004EA4BC File Offset: 0x004E86BC
 		public void AdvertiseServer(Action _onServerRegistered)
 		{
 			if (this.owner.User.UserStatus == EUserStatus.OfflineMode)
@@ -65,7 +65,7 @@ namespace Platform.Steam
 			ThreadManager.StartCoroutine(this.registerGameCoroutine);
 		}
 
-		// Token: 0x0600DB86 RID: 56198 RVA: 0x004E6BAC File Offset: 0x004E4DAC
+		// Token: 0x0600DC07 RID: 56327 RVA: 0x004EA4FC File Offset: 0x004E86FC
 		public void StopServer()
 		{
 			Log.Out("[Steamworks.NET] Stopping server");
@@ -99,7 +99,7 @@ namespace Platform.Steam
 			this.onServerRegistered = null;
 		}
 
-		// Token: 0x0600DB87 RID: 56199 RVA: 0x004E6CC5 File Offset: 0x004E4EC5
+		// Token: 0x0600DC08 RID: 56328 RVA: 0x004EA615 File Offset: 0x004E8815
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator RegisterGame()
 		{
@@ -175,7 +175,7 @@ namespace Platform.Steam
 			yield break;
 		}
 
-		// Token: 0x0600DB88 RID: 56200 RVA: 0x004E6CD4 File Offset: 0x004E4ED4
+		// Token: 0x0600DC09 RID: 56329 RVA: 0x004EA624 File Offset: 0x004E8824
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void SetGameServerInfo(GameServerInfo _gameServerInfo)
 		{
@@ -194,7 +194,7 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DB89 RID: 56201 RVA: 0x004E6DD8 File Offset: 0x004E4FD8
+		// Token: 0x0600DC0A RID: 56330 RVA: 0x004EA728 File Offset: 0x004E8928
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void updateSteamKeysString(GameServerInfo _gameServerInfo, GameInfoString _gameInfoString)
 		{
@@ -213,7 +213,7 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DB8A RID: 56202 RVA: 0x004E6E2C File Offset: 0x004E502C
+		// Token: 0x0600DC0B RID: 56331 RVA: 0x004EA77C File Offset: 0x004E897C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void updateSteamKeysInt(GameServerInfo _gameServerInfo, GameInfoInt _gameInfoInt)
 		{
@@ -232,7 +232,7 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DB8B RID: 56203 RVA: 0x004E6E88 File Offset: 0x004E5088
+		// Token: 0x0600DC0C RID: 56332 RVA: 0x004EA7D8 File Offset: 0x004E89D8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void updateSteamKeysBool(GameServerInfo _gameServerInfo, GameInfoBool _gameInfoBool)
 		{
@@ -251,7 +251,7 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DB8C RID: 56204 RVA: 0x004E6EE4 File Offset: 0x004E50E4
+		// Token: 0x0600DC0D RID: 56333 RVA: 0x004EA834 File Offset: 0x004E8A34
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void updateSteamKeys(GameServerInfo _gameServerInfo)
 		{
@@ -270,33 +270,33 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DB8D RID: 56205 RVA: 0x004E6F34 File Offset: 0x004E5134
+		// Token: 0x0600DC0E RID: 56334 RVA: 0x004EA884 File Offset: 0x004E8A84
 		public string GetServerPorts()
 		{
 			return GamePrefs.GetInt(EnumGamePrefs.ServerPort).ToString() + "/UDP, " + (GamePrefs.GetInt(EnumGamePrefs.ServerPort) + 1).ToString() + "/UDP";
 		}
 
-		// Token: 0x0400A659 RID: 42585
+		// Token: 0x0400A6CF RID: 42703
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IPlatform owner;
 
-		// Token: 0x0400A65A RID: 42586
+		// Token: 0x0400A6D0 RID: 42704
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly CountdownTimer updateTagsCountdown = new CountdownTimer(300f, false);
 
-		// Token: 0x0400A65B RID: 42587
+		// Token: 0x0400A6D1 RID: 42705
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator registerGameCoroutine;
 
-		// Token: 0x0400A65C RID: 42588
+		// Token: 0x0400A6D2 RID: 42706
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Action onServerRegistered;
 
-		// Token: 0x0400A65D RID: 42589
+		// Token: 0x0400A6D3 RID: 42707
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly MicroStopwatch tickDurationStopwatch = new MicroStopwatch(false);
 
-		// Token: 0x0400A65F RID: 42591
+		// Token: 0x0400A6D5 RID: 42709
 		[PublicizedFrom(EAccessModifier.Private)]
 		public CSteamID localGameServerId = CSteamID.Nil;
 	}

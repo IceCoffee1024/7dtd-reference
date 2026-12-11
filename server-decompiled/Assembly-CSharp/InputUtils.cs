@@ -4,10 +4,10 @@ using InControl;
 using Platform;
 using UnityEngine;
 
-// Token: 0x02000560 RID: 1376
+// Token: 0x0200055F RID: 1375
 public static class InputUtils
 {
-	// Token: 0x06002C9F RID: 11423 RVA: 0x0011BC58 File Offset: 0x00119E58
+	// Token: 0x06002CB0 RID: 11440 RVA: 0x0011BDE8 File Offset: 0x00119FE8
 	public static void EnableAllPlayerActions(bool _enable)
 	{
 		if (ActionSetManager.DebugLevel != ActionSetManager.EDebugLevel.Off)
@@ -60,8 +60,8 @@ public static class InputUtils
 		}
 	}
 
-	// Token: 0x170004B0 RID: 1200
-	// (get) Token: 0x06002CA0 RID: 11424 RVA: 0x0011BDEC File Offset: 0x00119FEC
+	// Token: 0x170004AF RID: 1199
+	// (get) Token: 0x06002CB1 RID: 11441 RVA: 0x0011BF7C File Offset: 0x0011A17C
 	public static bool IsMac
 	{
 		get
@@ -75,8 +75,8 @@ public static class InputUtils
 		}
 	}
 
-	// Token: 0x170004B1 RID: 1201
-	// (get) Token: 0x06002CA1 RID: 11425 RVA: 0x0011BE29 File Offset: 0x0011A029
+	// Token: 0x170004B0 RID: 1200
+	// (get) Token: 0x06002CB2 RID: 11442 RVA: 0x0011BFB9 File Offset: 0x0011A1B9
 	public static bool ControlKeyPressed
 	{
 		get
@@ -89,8 +89,8 @@ public static class InputUtils
 		}
 	}
 
-	// Token: 0x170004B2 RID: 1202
-	// (get) Token: 0x06002CA2 RID: 11426 RVA: 0x0011BE63 File Offset: 0x0011A063
+	// Token: 0x170004B1 RID: 1201
+	// (get) Token: 0x06002CB3 RID: 11443 RVA: 0x0011BFF3 File Offset: 0x0011A1F3
 	public static bool ShiftKeyPressed
 	{
 		get
@@ -99,8 +99,8 @@ public static class InputUtils
 		}
 	}
 
-	// Token: 0x170004B3 RID: 1203
-	// (get) Token: 0x06002CA3 RID: 11427 RVA: 0x0011BE7D File Offset: 0x0011A07D
+	// Token: 0x170004B2 RID: 1202
+	// (get) Token: 0x06002CB4 RID: 11444 RVA: 0x0011C00D File Offset: 0x0011A20D
 	public static bool AltKeyPressed
 	{
 		get
@@ -109,11 +109,11 @@ public static class InputUtils
 		}
 	}
 
-	// Token: 0x0400226A RID: 8810
+	// Token: 0x0400226F RID: 8815
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Dictionary<PlayerActionSet, bool> previousState = new Dictionary<PlayerActionSet, bool>();
 
-	// Token: 0x0400226B RID: 8811
+	// Token: 0x04002270 RID: 8816
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool? isMac;
 }

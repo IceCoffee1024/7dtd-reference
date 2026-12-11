@@ -3,10 +3,10 @@ using System.Collections.Generic;
 
 namespace Webserver
 {
-	// Token: 0x02001B19 RID: 6937
+	// Token: 0x02001B2B RID: 6955
 	public static class MimeType
 	{
-		// Token: 0x0600D0C6 RID: 53446 RVA: 0x004B7B24 File Offset: 0x004B5D24
+		// Token: 0x0600D136 RID: 53558 RVA: 0x004BAE5C File Offset: 0x004B905C
 		public static string GetMimeType(string _extension)
 		{
 			if (_extension == null)
@@ -25,7 +25,7 @@ namespace Webserver
 			return text;
 		}
 
-		// Token: 0x04009DFD RID: 40445
+		// Token: 0x04009E68 RID: 40552
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly IDictionary<string, string> mappings = new CaseInsensitiveStringDictionary<string>
 		{

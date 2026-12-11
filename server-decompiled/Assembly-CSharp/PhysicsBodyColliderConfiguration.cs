@@ -4,15 +4,15 @@ using System.Xml;
 using System.Xml.Linq;
 using UnityEngine;
 
-// Token: 0x0200090C RID: 2316
+// Token: 0x0200090D RID: 2317
 public class PhysicsBodyColliderConfiguration
 {
-	// Token: 0x06004266 RID: 16998 RVA: 0x001A1A50 File Offset: 0x0019FC50
+	// Token: 0x06004285 RID: 17029 RVA: 0x001A234C File Offset: 0x001A054C
 	public PhysicsBodyColliderConfiguration()
 	{
 	}
 
-	// Token: 0x06004267 RID: 16999 RVA: 0x001A1AB4 File Offset: 0x0019FCB4
+	// Token: 0x06004286 RID: 17030 RVA: 0x001A23B0 File Offset: 0x001A05B0
 	public PhysicsBodyColliderConfiguration(PhysicsBodyColliderConfiguration otherConfig)
 	{
 		this.Tag = otherConfig.Tag;
@@ -27,7 +27,7 @@ public class PhysicsBodyColliderConfiguration
 		this.EnabledFlags = otherConfig.EnabledFlags;
 	}
 
-	// Token: 0x06004268 RID: 17000 RVA: 0x001A1B90 File Offset: 0x0019FD90
+	// Token: 0x06004287 RID: 17031 RVA: 0x001A248C File Offset: 0x001A068C
 	public void Write(XmlElement _elem)
 	{
 		XmlElement xmlElement = _elem.AddXmlElement("collider");
@@ -63,7 +63,7 @@ public class PhysicsBodyColliderConfiguration
 		xmlElement.AddXmlKeyValueProperty("flags", text);
 	}
 
-	// Token: 0x06004269 RID: 17001 RVA: 0x001A1CCC File Offset: 0x0019FECC
+	// Token: 0x06004288 RID: 17032 RVA: 0x001A25C8 File Offset: 0x001A07C8
 	public static PhysicsBodyColliderConfiguration Read(XElement _e)
 	{
 		PhysicsBodyColliderConfiguration physicsBodyColliderConfiguration = new PhysicsBodyColliderConfiguration();
@@ -112,7 +112,7 @@ public class PhysicsBodyColliderConfiguration
 		return physicsBodyColliderConfiguration;
 	}
 
-	// Token: 0x0600426A RID: 17002 RVA: 0x001A1EBC File Offset: 0x001A00BC
+	// Token: 0x06004289 RID: 17033 RVA: 0x001A27B8 File Offset: 0x001A09B8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string vecToString(Vector3 vec)
 	{
@@ -126,7 +126,7 @@ public class PhysicsBodyColliderConfiguration
 		});
 	}
 
-	// Token: 0x0600426B RID: 17003 RVA: 0x001A1F10 File Offset: 0x001A0110
+	// Token: 0x0600428A RID: 17034 RVA: 0x001A280C File Offset: 0x001A0A0C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Vector3 vecFromString(string str)
 	{
@@ -142,33 +142,33 @@ public class PhysicsBodyColliderConfiguration
 		return new Vector3(StringParsers.ParseFloat(array[0], 0, -1, NumberStyles.Any), StringParsers.ParseFloat(array[0], 0, -1, NumberStyles.Any), StringParsers.ParseFloat(array[0], 0, -1, NumberStyles.Any));
 	}
 
-	// Token: 0x04003608 RID: 13832
+	// Token: 0x0400361A RID: 13850
 	public string Tag = "";
 
-	// Token: 0x04003609 RID: 13833
+	// Token: 0x0400361B RID: 13851
 	public int CollisionLayer;
 
-	// Token: 0x0400360A RID: 13834
+	// Token: 0x0400361C RID: 13852
 	public int RagdollLayer;
 
-	// Token: 0x0400360B RID: 13835
+	// Token: 0x0400361D RID: 13853
 	public Vector3 CollisionScale = Vector3.one;
 
-	// Token: 0x0400360C RID: 13836
+	// Token: 0x0400361E RID: 13854
 	public Vector3 RagdollScale = Vector3.one;
 
-	// Token: 0x0400360D RID: 13837
+	// Token: 0x0400361F RID: 13855
 	public Vector3 CollisionOffset = Vector3.zero;
 
-	// Token: 0x0400360E RID: 13838
+	// Token: 0x04003620 RID: 13856
 	public Vector3 RagdollOffset = Vector3.zero;
 
-	// Token: 0x0400360F RID: 13839
+	// Token: 0x04003621 RID: 13857
 	public string Path = "";
 
-	// Token: 0x04003610 RID: 13840
+	// Token: 0x04003622 RID: 13858
 	public EnumColliderType Type = EnumColliderType.Detail;
 
-	// Token: 0x04003611 RID: 13841
+	// Token: 0x04003623 RID: 13859
 	public EnumColliderEnabledFlags EnabledFlags = EnumColliderEnabledFlags.All;
 }

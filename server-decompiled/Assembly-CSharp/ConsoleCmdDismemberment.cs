@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000212 RID: 530
+// Token: 0x02000211 RID: 529
 [Preserve]
 public class ConsoleCmdDismemberment : ConsoleCmdAbstract
 {
-	// Token: 0x17000167 RID: 359
-	// (get) Token: 0x06001003 RID: 4099 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000166 RID: 358
+	// (get) Token: 0x0600100D RID: 4109 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -16,21 +16,21 @@ public class ConsoleCmdDismemberment : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001004 RID: 4100 RVA: 0x00066AAB File Offset: 0x00064CAB
+	// Token: 0x0600100E RID: 4110 RVA: 0x00066A87 File Offset: 0x00064C87
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "testDismemberment", "tds" };
 	}
 
-	// Token: 0x06001005 RID: 4101 RVA: 0x00066AC3 File Offset: 0x00064CC3
+	// Token: 0x0600100F RID: 4111 RVA: 0x00066A9F File Offset: 0x00064C9F
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Dismemberment testing toggle.";
 	}
 
-	// Token: 0x06001006 RID: 4102 RVA: 0x00066ACC File Offset: 0x00064CCC
+	// Token: 0x06001010 RID: 4112 RVA: 0x00066AA8 File Offset: 0x00064CA8
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count > 0 && _params[0].ContainsCaseInsensitive("debuglog"))

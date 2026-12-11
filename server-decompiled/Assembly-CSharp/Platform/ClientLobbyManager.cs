@@ -3,16 +3,16 @@ using System.Collections.Generic;
 
 namespace Platform
 {
-	// Token: 0x02001BA2 RID: 7074
+	// Token: 0x02001BB4 RID: 7092
 	public class ClientLobbyManager
 	{
-		// Token: 0x0600D3AC RID: 54188 RVA: 0x004CD42F File Offset: 0x004CB62F
+		// Token: 0x0600D41C RID: 54300 RVA: 0x004D081F File Offset: 0x004CEA1F
 		public ClientLobbyManager()
 		{
 			ConnectionManager.OnClientDisconnected += this.OnClientDisconnected;
 		}
 
-		// Token: 0x0600D3AD RID: 54189 RVA: 0x004CD460 File Offset: 0x004CB660
+		// Token: 0x0600D41D RID: 54301 RVA: 0x004D0850 File Offset: 0x004CEA50
 		public bool TryGetLobbyId(EPlatformIdentifier platform, out PlatformLobbyId lobbyId)
 		{
 			object obj = this.lockObj;
@@ -34,7 +34,7 @@ namespace Platform
 			return flag2;
 		}
 
-		// Token: 0x0600D3AE RID: 54190 RVA: 0x004CD4BC File Offset: 0x004CB6BC
+		// Token: 0x0600D41E RID: 54302 RVA: 0x004D08AC File Offset: 0x004CEAAC
 		public void RegisterLobbyClient(PlatformLobbyId platformLobbyId, ClientInfo client, bool overwrite = false)
 		{
 			if (!SingletonMonoBehaviour<ConnectionManager>.Instance.Clients.Contains(client))
@@ -77,7 +77,7 @@ namespace Platform
 			}
 		}
 
-		// Token: 0x0600D3AF RID: 54191 RVA: 0x004CD68C File Offset: 0x004CB88C
+		// Token: 0x0600D41F RID: 54303 RVA: 0x004D0A7C File Offset: 0x004CEC7C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnClientDisconnected(ClientInfo client)
 		{
@@ -97,20 +97,20 @@ namespace Platform
 			}
 		}
 
-		// Token: 0x0400A1CA RID: 41418
+		// Token: 0x0400A235 RID: 41525
 		[PublicizedFrom(EAccessModifier.Private)]
 		public object lockObj = new object();
 
-		// Token: 0x0400A1CB RID: 41419
+		// Token: 0x0400A236 RID: 41526
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Dictionary<EPlatformIdentifier, ClientLobbyManager.Lobby> lobbies = new Dictionary<EPlatformIdentifier, ClientLobbyManager.Lobby>();
 
-		// Token: 0x02001BA3 RID: 7075
+		// Token: 0x02001BB5 RID: 7093
 		[PublicizedFrom(EAccessModifier.Private)]
 		public class Lobby
 		{
-			// Token: 0x17001A98 RID: 6808
-			// (get) Token: 0x0600D3B0 RID: 54192 RVA: 0x004CD730 File Offset: 0x004CB930
+			// Token: 0x17001AAE RID: 6830
+			// (get) Token: 0x0600D420 RID: 54304 RVA: 0x004D0B20 File Offset: 0x004CED20
 			public PlatformLobbyId Id
 			{
 				get
@@ -119,8 +119,8 @@ namespace Platform
 				}
 			}
 
-			// Token: 0x17001A99 RID: 6809
-			// (get) Token: 0x0600D3B1 RID: 54193 RVA: 0x004CD738 File Offset: 0x004CB938
+			// Token: 0x17001AAF RID: 6831
+			// (get) Token: 0x0600D421 RID: 54305 RVA: 0x004D0B28 File Offset: 0x004CED28
 			public bool IsEmpty
 			{
 				get
@@ -129,8 +129,8 @@ namespace Platform
 				}
 			}
 
-			// Token: 0x17001A9A RID: 6810
-			// (get) Token: 0x0600D3B2 RID: 54194 RVA: 0x004CD748 File Offset: 0x004CB948
+			// Token: 0x17001AB0 RID: 6832
+			// (get) Token: 0x0600D422 RID: 54306 RVA: 0x004D0B38 File Offset: 0x004CED38
 			public IReadOnlyList<ClientInfo> Clients
 			{
 				get
@@ -139,19 +139,19 @@ namespace Platform
 				}
 			}
 
-			// Token: 0x0600D3B3 RID: 54195 RVA: 0x004CD750 File Offset: 0x004CB950
+			// Token: 0x0600D423 RID: 54307 RVA: 0x004D0B40 File Offset: 0x004CED40
 			public Lobby(PlatformLobbyId id)
 			{
 				this.id = id;
 			}
 
-			// Token: 0x0600D3B4 RID: 54196 RVA: 0x004CD76A File Offset: 0x004CB96A
+			// Token: 0x0600D424 RID: 54308 RVA: 0x004D0B5A File Offset: 0x004CED5A
 			public Lobby(EPlatformIdentifier platform, string lobbyId)
 			{
 				this.id = new PlatformLobbyId(platform, lobbyId);
 			}
 
-			// Token: 0x0600D3B5 RID: 54197 RVA: 0x004CD78C File Offset: 0x004CB98C
+			// Token: 0x0600D425 RID: 54309 RVA: 0x004D0B7C File Offset: 0x004CED7C
 			public void AddClient(ClientInfo client)
 			{
 				this.clients.Add(client);
@@ -164,7 +164,7 @@ namespace Platform
 				}));
 			}
 
-			// Token: 0x0600D3B6 RID: 54198 RVA: 0x004CD7F8 File Offset: 0x004CB9F8
+			// Token: 0x0600D426 RID: 54310 RVA: 0x004D0BE8 File Offset: 0x004CEDE8
 			public void RemoveClient(ClientInfo client)
 			{
 				if (this.clients.Remove(client))
@@ -181,11 +181,11 @@ namespace Platform
 				Log.Warning(string.Format("[ClientLobbyManager] remove member {0} from client lobby {1} : {2} failed. They are not a member", client.playerName, this.id.PlatformIdentifier, this.id.LobbyId));
 			}
 
-			// Token: 0x0400A1CC RID: 41420
+			// Token: 0x0400A237 RID: 41527
 			[PublicizedFrom(EAccessModifier.Private)]
 			public readonly PlatformLobbyId id;
 
-			// Token: 0x0400A1CD RID: 41421
+			// Token: 0x0400A238 RID: 41528
 			[PublicizedFrom(EAccessModifier.Private)]
 			public readonly List<ClientInfo> clients = new List<ClientInfo>();
 		}

@@ -2,11 +2,11 @@
 
 namespace Platform.XBL.Save.MasterFileTable.V03
 {
-	// Token: 0x02001CD0 RID: 7376
+	// Token: 0x02001CE4 RID: 7396
 	public sealed class ContainerData : IDisposable, IMigratable
 	{
-		// Token: 0x17001BA8 RID: 7080
-		// (get) Token: 0x0600DA38 RID: 55864 RVA: 0x00047076 File Offset: 0x00045276
+		// Token: 0x17001BC0 RID: 7104
+		// (get) Token: 0x0600DAB4 RID: 55988 RVA: 0x0004700E File Offset: 0x0004520E
 		public ushort Version
 		{
 			get
@@ -15,9 +15,9 @@ namespace Platform.XBL.Save.MasterFileTable.V03
 			}
 		}
 
-		// Token: 0x17001BA9 RID: 7081
-		// (get) Token: 0x0600DA39 RID: 55865 RVA: 0x004E1C46 File Offset: 0x004DFE46
-		// (set) Token: 0x0600DA3A RID: 55866 RVA: 0x004E1C4E File Offset: 0x004DFE4E
+		// Token: 0x17001BC1 RID: 7105
+		// (get) Token: 0x0600DAB5 RID: 55989 RVA: 0x004E5462 File Offset: 0x004E3662
+		// (set) Token: 0x0600DAB6 RID: 55990 RVA: 0x004E546A File Offset: 0x004E366A
 		public Node RootNode
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
@@ -27,7 +27,7 @@ namespace Platform.XBL.Save.MasterFileTable.V03
 			Attributes = NodeAttributes.Directory
 		};
 
-		// Token: 0x0600DA3B RID: 55867 RVA: 0x004E1C57 File Offset: 0x004DFE57
+		// Token: 0x0600DAB7 RID: 55991 RVA: 0x004E5473 File Offset: 0x004E3673
 		public void Write(PooledBinaryWriter writer)
 		{
 			this.RootNode.Attributes = NodeAttributes.Directory;
@@ -35,7 +35,7 @@ namespace Platform.XBL.Save.MasterFileTable.V03
 			this.RootNode.Write(writer);
 		}
 
-		// Token: 0x0600DA3C RID: 55868 RVA: 0x004E1C78 File Offset: 0x004DFE78
+		// Token: 0x0600DAB8 RID: 55992 RVA: 0x004E5494 File Offset: 0x004E3694
 		public void Read(PooledBinaryReader reader)
 		{
 			reader.ReadUInt16();
@@ -43,7 +43,7 @@ namespace Platform.XBL.Save.MasterFileTable.V03
 			this.RootNode.Attributes = NodeAttributes.Directory;
 		}
 
-		// Token: 0x0600DA3D RID: 55869 RVA: 0x004E1C99 File Offset: 0x004DFE99
+		// Token: 0x0600DAB9 RID: 55993 RVA: 0x004E54B5 File Offset: 0x004E36B5
 		public void Dispose()
 		{
 			Node rootNode = this.RootNode;
@@ -54,7 +54,7 @@ namespace Platform.XBL.Save.MasterFileTable.V03
 			this.RootNode = null;
 		}
 
-		// Token: 0x0400A5CA RID: 42442
+		// Token: 0x0400A63D RID: 42557
 		public const ushort VERSION = 3;
 	}
 }

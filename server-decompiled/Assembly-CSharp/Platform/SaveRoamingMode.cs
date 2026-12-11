@@ -2,14 +2,14 @@
 
 namespace Platform
 {
-	// Token: 0x02001C15 RID: 7189
+	// Token: 0x02001C27 RID: 7207
 	public enum SaveRoamingMode
 	{
-		// Token: 0x0400A2CF RID: 41679
+		// Token: 0x0400A33B RID: 41787
 		None,
-		// Token: 0x0400A2D0 RID: 41680
+		// Token: 0x0400A33C RID: 41788
 		Optional,
-		// Token: 0x0400A2D1 RID: 41681
+		// Token: 0x0400A33D RID: 41789
 		Forced
 	}
 }

@@ -7,10 +7,10 @@ using Webserver.SSE;
 
 namespace Webserver.UrlHandlers
 {
-	// Token: 0x02001B54 RID: 6996
+	// Token: 0x02001B66 RID: 7014
 	public class SseHandler : AbsHandler
 	{
-		// Token: 0x0600D208 RID: 53768 RVA: 0x004C1640 File Offset: 0x004BF840
+		// Token: 0x0600D278 RID: 53880 RVA: 0x004C49D4 File Offset: 0x004C2BD4
 		public SseHandler(string _moduleName = null)
 			: base(_moduleName, 0)
 		{
@@ -18,7 +18,7 @@ namespace Webserver.UrlHandlers
 			ReflectionHelpers.FindTypesImplementingBase(typeof(AbsEvent), new Action<Type>(this.apiFoundCallback), false);
 		}
 
-		// Token: 0x0600D209 RID: 53769 RVA: 0x004C169C File Offset: 0x004BF89C
+		// Token: 0x0600D279 RID: 53881 RVA: 0x004C4A30 File Offset: 0x004C2C30
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void apiFoundCallback(Type _type)
 		{
@@ -31,14 +31,14 @@ namespace Webserver.UrlHandlers
 			this.AddEvent(absEvent.Name, absEvent);
 		}
 
-		// Token: 0x0600D20A RID: 53770 RVA: 0x004C16DD File Offset: 0x004BF8DD
+		// Token: 0x0600D27A RID: 53882 RVA: 0x004C4A71 File Offset: 0x004C2C71
 		public override void SetBasePathAndParent(Web _parent, string _relativePath)
 		{
 			base.SetBasePathAndParent(_parent, _relativePath);
 			this.queueThead = ThreadManager.StartThread("SSE-Processing_" + this.urlBasePath, new ThreadManager.ThreadFunctionDelegate(this.QueueProcessThread), ThreadPriority.BelowNormal, null, true, false);
 		}
 
-		// Token: 0x0600D20B RID: 53771 RVA: 0x004C1717 File Offset: 0x004BF917
+		// Token: 0x0600D27B RID: 53883 RVA: 0x004C4AAB File Offset: 0x004C2CAB
 		public override void Shutdown()
 		{
 			base.Shutdown();
@@ -46,14 +46,14 @@ namespace Webserver.UrlHandlers
 			this.SignalSendQueue();
 		}
 
-		// Token: 0x0600D20C RID: 53772 RVA: 0x004C172C File Offset: 0x004BF92C
+		// Token: 0x0600D27C RID: 53884 RVA: 0x004C4AC0 File Offset: 0x004C2CC0
 		public void AddEvent(string _eventName, AbsEvent _eventInstance)
 		{
 			this.events.Add(_eventName, _eventInstance);
 			AdminWebModules.Instance.AddKnownModule(new AdminWebModules.WebModule("webevent." + _eventName, _eventInstance.DefaultPermissionLevel(), true));
 		}
 
-		// Token: 0x0600D20D RID: 53773 RVA: 0x004C175C File Offset: 0x004BF95C
+		// Token: 0x0600D27D RID: 53885 RVA: 0x004C4AF0 File Offset: 0x004C2CF0
 		public override void HandleRequest(RequestContext _context)
 		{
 			string text = _context.QueryParameters["events"];
@@ -70,8 +70,7 @@ namespace Webserver.UrlHandlers
 			}
 			catch (Exception ex)
 			{
-				Log.Error("[Web] [SSE] In SseHandler.HandleRequest(): Could not create client:");
-				Log.Exception(ex);
+				Log.Exception(ex, "[Web] [SSE] In SseHandler.HandleRequest(): Could not create client:", "WebServer", new SdtdErrorCodes?(SdtdErrorCodes.NetworkClientError));
 				_context.Response.StatusCode = 500;
 				return;
 			}
@@ -97,8 +96,7 @@ namespace Webserver.UrlHandlers
 						}
 						catch (Exception ex2)
 						{
-							Log.Error("[Web] [SSE] In SseHandler.HandleRequest(): Handler " + absEvent.Name + " threw an exception:");
-							Log.Exception(ex2);
+							Log.Exception(ex2, "[Web] [SSE] In SseHandler.HandleRequest(): Handler " + absEvent.Name + " threw an exception:", "WebServer", new SdtdErrorCodes?(SdtdErrorCodes.NetworkHandleRequestError));
 							_context.Response.StatusCode = 500;
 						}
 						num3++;
@@ -121,14 +119,14 @@ namespace Webserver.UrlHandlers
 			this.clients.Add(sseClient);
 		}
 
-		// Token: 0x0600D20E RID: 53774 RVA: 0x004C18F0 File Offset: 0x004BFAF0
+		// Token: 0x0600D27E RID: 53886 RVA: 0x004C4C98 File Offset: 0x004C2E98
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool IsAuthorizedForEvent(string _eventName, int _permissionLevel)
 		{
 			return AdminWebModules.Instance.ModuleAllowedWithLevel("webevent." + _eventName, _permissionLevel);
 		}
 
-		// Token: 0x0600D20F RID: 53775 RVA: 0x004C1908 File Offset: 0x004BFB08
+		// Token: 0x0600D27F RID: 53887 RVA: 0x004C4CB0 File Offset: 0x004C2EB0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void QueueProcessThread(ThreadManager.ThreadInfo _threadInfo)
 		{
@@ -148,8 +146,7 @@ namespace Webserver.UrlHandlers
 					}
 					catch (Exception ex)
 					{
-						Log.Error("[Web] [SSE] '" + text2 + "': Error processing send queue");
-						Log.Exception(ex);
+						Log.Exception(ex, "[Web] [SSE] '" + text2 + "': Error processing send queue", "WebServer", new SdtdErrorCodes?(SdtdErrorCodes.GenericError));
 					}
 				}
 				for (int i = this.clients.Count - 1; i >= 0; i--)
@@ -159,13 +156,13 @@ namespace Webserver.UrlHandlers
 			}
 		}
 
-		// Token: 0x0600D210 RID: 53776 RVA: 0x004C19EC File Offset: 0x004BFBEC
+		// Token: 0x0600D280 RID: 53888 RVA: 0x004C4DA0 File Offset: 0x004C2FA0
 		public void SignalSendQueue()
 		{
 			this.evSendRequest.Set();
 		}
 
-		// Token: 0x0600D211 RID: 53777 RVA: 0x004C19FC File Offset: 0x004BFBFC
+		// Token: 0x0600D281 RID: 53889 RVA: 0x004C4DB0 File Offset: 0x004C2FB0
 		public void ClientClosed(SseClient _client)
 		{
 			foreach (KeyValuePair<string, AbsEvent> keyValuePair in this.events)
@@ -181,38 +178,37 @@ namespace Webserver.UrlHandlers
 				}
 				catch (Exception ex)
 				{
-					Log.Error("[Web] [SSE] '" + text2 + "': Error closing client");
-					Log.Exception(ex);
+					Log.Exception(ex, "[Web] [SSE] '" + text2 + "': Error closing client", "WebServer", new SdtdErrorCodes?(SdtdErrorCodes.NetworkClientError));
 				}
 			}
 			this.clients.Remove(_client);
 		}
 
-		// Token: 0x04009F5F RID: 40799
+		// Token: 0x04009FCA RID: 40906
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Dictionary<string, AbsEvent> events = new CaseInsensitiveStringDictionary<AbsEvent>();
 
-		// Token: 0x04009F60 RID: 40800
+		// Token: 0x04009FCB RID: 40907
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ThreadManager.ThreadInfo queueThead;
 
-		// Token: 0x04009F61 RID: 40801
+		// Token: 0x04009FCC RID: 40908
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly AutoResetEvent evSendRequest = new AutoResetEvent(false);
 
-		// Token: 0x04009F62 RID: 40802
+		// Token: 0x04009FCD RID: 40909
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool shutdown;
 
-		// Token: 0x04009F63 RID: 40803
+		// Token: 0x04009FCE RID: 40910
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly Type[] ctorTypes = new Type[] { typeof(SseHandler) };
 
-		// Token: 0x04009F64 RID: 40804
+		// Token: 0x04009FCF RID: 40911
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly object[] ctorParams = new object[1];
 
-		// Token: 0x04009F65 RID: 40805
+		// Token: 0x04009FD0 RID: 40912
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly List<SseClient> clients = new List<SseClient>();
 	}

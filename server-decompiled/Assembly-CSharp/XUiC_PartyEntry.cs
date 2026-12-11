@@ -3,16 +3,16 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FC2 RID: 4034
+// Token: 0x02000FC4 RID: 4036
 [Preserve]
 public class XUiC_PartyEntry : XUiController
 {
-	// Token: 0x17000EF2 RID: 3826
-	// (get) Token: 0x06007EC4 RID: 32452 RVA: 0x00302E86 File Offset: 0x00301086
-	// (set) Token: 0x06007EC5 RID: 32453 RVA: 0x00302E8E File Offset: 0x0030108E
+	// Token: 0x17000EF5 RID: 3829
+	// (get) Token: 0x06007EEA RID: 32490 RVA: 0x003046EA File Offset: 0x003028EA
+	// (set) Token: 0x06007EEB RID: 32491 RVA: 0x003046F2 File Offset: 0x003028F2
 	public EntityPlayer Player { get; set; }
 
-	// Token: 0x06007EC6 RID: 32454 RVA: 0x00302E98 File Offset: 0x00301098
+	// Token: 0x06007EEC RID: 32492 RVA: 0x003046FC File Offset: 0x003028FC
 	public override void Init()
 	{
 		base.Init();
@@ -72,7 +72,7 @@ public class XUiC_PartyEntry : XUiController
 		}
 	}
 
-	// Token: 0x06007EC7 RID: 32455 RVA: 0x00303068 File Offset: 0x00301268
+	// Token: 0x06007EED RID: 32493 RVA: 0x003048CC File Offset: 0x00302ACC
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -143,7 +143,7 @@ public class XUiC_PartyEntry : XUiController
 		}
 	}
 
-	// Token: 0x06007EC8 RID: 32456 RVA: 0x003032D0 File Offset: 0x003014D0
+	// Token: 0x06007EEE RID: 32494 RVA: 0x00304B34 File Offset: 0x00302D34
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateVoiceState()
 	{
@@ -155,7 +155,7 @@ public class XUiC_PartyEntry : XUiController
 		}
 	}
 
-	// Token: 0x06007EC9 RID: 32457 RVA: 0x00303301 File Offset: 0x00301501
+	// Token: 0x06007EEF RID: 32495 RVA: 0x00304B65 File Offset: 0x00302D65
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public void SetPlayer(EntityPlayer player)
 	{
@@ -168,7 +168,7 @@ public class XUiC_PartyEntry : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007ECA RID: 32458 RVA: 0x00303328 File Offset: 0x00301528
+	// Token: 0x06007EF0 RID: 32496 RVA: 0x00304B8C File Offset: 0x00302D8C
 	public bool HasChanged()
 	{
 		EntityPlayer entityPlayer = this.xui.playerUI.entityPlayer;
@@ -182,7 +182,7 @@ public class XUiC_PartyEntry : XUiController
 		return flag;
 	}
 
-	// Token: 0x06007ECB RID: 32459 RVA: 0x003033F0 File Offset: 0x003015F0
+	// Token: 0x06007EF1 RID: 32497 RVA: 0x00304C54 File Offset: 0x00302E54
 	public void RefreshFill()
 	{
 		if (this.Player == null)
@@ -226,7 +226,7 @@ public class XUiC_PartyEntry : XUiController
 		}
 	}
 
-	// Token: 0x06007ECC RID: 32460 RVA: 0x003035A8 File Offset: 0x003017A8
+	// Token: 0x06007EF2 RID: 32498 RVA: 0x00304E0C File Offset: 0x0030300C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -516,13 +516,13 @@ public class XUiC_PartyEntry : XUiController
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x06007ECD RID: 32461 RVA: 0x00303D38 File Offset: 0x00301F38
+	// Token: 0x06007EF3 RID: 32499 RVA: 0x0030559C File Offset: 0x0030379C
 	public XUiC_PartyEntry()
 	{
 		this.oldTwitch = false;
 	}
 
-	// Token: 0x06007ECE RID: 32462 RVA: 0x00303E30 File Offset: 0x00302030
+	// Token: 0x06007EF4 RID: 32500 RVA: 0x00305694 File Offset: 0x00303894
 	public override bool ParseAttribute(string name, string value)
 	{
 		uint num = <PrivateImplementationDetails>.ComputeStringHash(name);
@@ -591,21 +591,21 @@ public class XUiC_PartyEntry : XUiController
 		return base.ParseAttribute(name, value);
 	}
 
-	// Token: 0x06007ECF RID: 32463 RVA: 0x0029A895 File Offset: 0x00298A95
+	// Token: 0x06007EF5 RID: 32501 RVA: 0x0029BD05 File Offset: 0x00299F05
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007ED0 RID: 32464 RVA: 0x00303F53 File Offset: 0x00302153
+	// Token: 0x06007EF6 RID: 32502 RVA: 0x003057B7 File Offset: 0x003039B7
 	public override void OnClose()
 	{
 		base.OnClose();
 		this.SetPlayer(null);
 	}
 
-	// Token: 0x06007ED1 RID: 32465 RVA: 0x00303F64 File Offset: 0x00302164
+	// Token: 0x06007EF7 RID: 32503 RVA: 0x003057C8 File Offset: 0x003039C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float ReturnRotation(EntityAlive _self, EntityAlive _other)
 	{
@@ -623,136 +623,136 @@ public class XUiC_PartyEntry : XUiController
 		return num;
 	}
 
-	// Token: 0x04005E05 RID: 24069
+	// Token: 0x04005E1A RID: 24090
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float ForcedRefreshTime = 0.5f;
 
-	// Token: 0x04005E06 RID: 24070
+	// Token: 0x04005E1B RID: 24091
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float lastHealthValue;
 
-	// Token: 0x04005E07 RID: 24071
+	// Token: 0x04005E1C RID: 24092
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float lastStaminaValue;
 
-	// Token: 0x04005E09 RID: 24073
+	// Token: 0x04005E1E RID: 24094
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite arrowContent;
 
-	// Token: 0x04005E0A RID: 24074
+	// Token: 0x04005E1F RID: 24095
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite[] barHealth;
 
-	// Token: 0x04005E0B RID: 24075
+	// Token: 0x04005E20 RID: 24096
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite[] barHealthModifiedMax;
 
-	// Token: 0x04005E0C RID: 24076
+	// Token: 0x04005E21 RID: 24097
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite[] barStamina;
 
-	// Token: 0x04005E0D RID: 24077
+	// Token: 0x04005E22 RID: 24098
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite[] barStaminaModifiedMax;
 
-	// Token: 0x04005E0E RID: 24078
+	// Token: 0x04005E23 RID: 24099
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float distance;
 
-	// Token: 0x04005E0F RID: 24079
+	// Token: 0x04005E24 RID: 24100
 	public string defaultHealthColor = "255,0,0,128";
 
-	// Token: 0x04005E10 RID: 24080
+	// Token: 0x04005E25 RID: 24101
 	public string twitchHealthColor = "100,65,165,128";
 
-	// Token: 0x04005E11 RID: 24081
+	// Token: 0x04005E26 RID: 24102
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite iconSprite1;
 
-	// Token: 0x04005E12 RID: 24082
+	// Token: 0x04005E27 RID: 24103
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite iconSprite2;
 
-	// Token: 0x04005E13 RID: 24083
+	// Token: 0x04005E28 RID: 24104
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color defaultIconColor;
 
-	// Token: 0x04005E14 RID: 24084
+	// Token: 0x04005E29 RID: 24105
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector2 iconSpriteSize;
 
-	// Token: 0x04005E15 RID: 24085
+	// Token: 0x04005E2A RID: 24106
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color iconBlinkColor = new Color32(byte.MaxValue, 180, 0, byte.MaxValue);
 
-	// Token: 0x04005E16 RID: 24086
+	// Token: 0x04005E2B RID: 24107
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float updateTime;
 
-	// Token: 0x04005E17 RID: 24087
+	// Token: 0x04005E2C RID: 24108
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float arrowRotation;
 
-	// Token: 0x04005E18 RID: 24088
+	// Token: 0x04005E2D RID: 24109
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float lastArrowRotation;
 
-	// Token: 0x04005E19 RID: 24089
+	// Token: 0x04005E2E RID: 24110
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IPartyVoice.EVoiceMemberState voiceState;
 
-	// Token: 0x04005E1A RID: 24090
+	// Token: 0x04005E2F RID: 24111
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float oldValue;
 
-	// Token: 0x04005E1B RID: 24091
+	// Token: 0x04005E30 RID: 24112
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool oldTwitch;
 
-	// Token: 0x04005E1C RID: 24092
+	// Token: 0x04005E31 RID: 24113
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool oldSafe;
 
-	// Token: 0x04005E1D RID: 24093
+	// Token: 0x04005E32 RID: 24114
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityPlayer.TwitchActionsStates oldTwitchActions;
 
-	// Token: 0x04005E1E RID: 24094
+	// Token: 0x04005E33 RID: 24115
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt healthcurrentFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x04005E1F RID: 24095
+	// Token: 0x04005E34 RID: 24116
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<int, int> healthcurrentWMaxFormatter = new CachedStringFormatter<int, int>((int _i, int _i2) => string.Format("{0}/{1}", _i, _i2));
 
-	// Token: 0x04005E20 RID: 24096
+	// Token: 0x04005E35 RID: 24117
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterFloat healthfillFormatter = new CachedStringFormatterFloat(null);
 
-	// Token: 0x04005E21 RID: 24097
+	// Token: 0x04005E36 RID: 24118
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<float> distanceFormatter = new CachedStringFormatter<float>(new Func<float, string>(ValueDisplayFormatters.Distance));
 
-	// Token: 0x04005E22 RID: 24098
+	// Token: 0x04005E37 RID: 24119
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor itemicontintcolorFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x04005E23 RID: 24099
+	// Token: 0x04005E38 RID: 24120
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor arrowcolorFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x04005E24 RID: 24100
+	// Token: 0x04005E39 RID: 24121
 	public string deathIcon = "ui_game_symbol_death";
 
-	// Token: 0x04005E25 RID: 24101
+	// Token: 0x04005E3A RID: 24122
 	public string leaderIcon = "server_favorite";
 
-	// Token: 0x04005E26 RID: 24102
+	// Token: 0x04005E3B RID: 24123
 	public string twitchActiveIcon = "ui_game_symbol_twitch_actions";
 
-	// Token: 0x04005E27 RID: 24103
+	// Token: 0x04005E3C RID: 24124
 	public string twitchDisabledIcon = "ui_game_symbol_twitch_action_disabled";
 
-	// Token: 0x04005E28 RID: 24104
+	// Token: 0x04005E3D RID: 24125
 	public string twitchSafeIcon = "ui_game_symbol_brick";
 }

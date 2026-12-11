@@ -3,16 +3,16 @@ using System.Collections.Generic;
 
 namespace Platform
 {
-	// Token: 0x02001BB2 RID: 7090
+	// Token: 0x02001BC4 RID: 7108
 	public static class EPlayGroupExtensions
 	{
-		// Token: 0x0600D3D1 RID: 54225 RVA: 0x004CE271 File Offset: 0x004CC471
+		// Token: 0x0600D442 RID: 54338 RVA: 0x004D16ED File Offset: 0x004CF8ED
 		public static bool IsCurrent(this EPlayGroup group)
 		{
 			return group == EPlayGroupExtensions.Current;
 		}
 
-		// Token: 0x0600D3D2 RID: 54226 RVA: 0x004CE27B File Offset: 0x004CC47B
+		// Token: 0x0600D443 RID: 54339 RVA: 0x004D16F7 File Offset: 0x004CF8F7
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static EPlayGroup GetCurrentPlayGroup()
 		{
@@ -27,7 +27,7 @@ namespace Platform
 			return EPlayGroup.Standalone;
 		}
 
-		// Token: 0x0600D3D3 RID: 54227 RVA: 0x004CE294 File Offset: 0x004CC494
+		// Token: 0x0600D444 RID: 54340 RVA: 0x004D1710 File Offset: 0x004CF910
 		public static EPlayGroup ToPlayGroup(this DeviceFlag device)
 		{
 			if (device <= DeviceFlag.XBoxSeriesS)
@@ -64,7 +64,7 @@ namespace Platform
 			throw new ArgumentOutOfRangeException("device", device, string.Format("Missing play group mapping for {0}.", device));
 		}
 
-		// Token: 0x0600D3D4 RID: 54228 RVA: 0x004CE30C File Offset: 0x004CC50C
+		// Token: 0x0600D445 RID: 54341 RVA: 0x004D1788 File Offset: 0x004CF988
 		public static EPlayGroup ToPlayGroup(this ClientInfo.EDeviceType deviceType)
 		{
 			EPlayGroup eplayGroup;
@@ -94,7 +94,7 @@ namespace Platform
 			return eplayGroup;
 		}
 
-		// Token: 0x0600D3D5 RID: 54229 RVA: 0x004CE373 File Offset: 0x004CC573
+		// Token: 0x0600D446 RID: 54342 RVA: 0x004D17EF File Offset: 0x004CF9EF
 		public static uint[] GetCurrentlyAllowedPlatformIds()
 		{
 			if (PermissionsManager.IsCrossplayAllowed())
@@ -104,10 +104,10 @@ namespace Platform
 			return EPlayGroupExtensions.s_playGroupToAllowedPlatformIds[EPlayGroupExtensions.Current];
 		}
 
-		// Token: 0x0400A20A RID: 41482
+		// Token: 0x0400A276 RID: 41590
 		public static readonly EPlayGroup Current = EPlayGroupExtensions.GetCurrentPlayGroup();
 
-		// Token: 0x0400A20B RID: 41483
+		// Token: 0x0400A277 RID: 41591
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly Dictionary<EPlayGroup, uint[]> s_playGroupToAllowedPlatformIds = new Dictionary<EPlayGroup, uint[]>
 		{

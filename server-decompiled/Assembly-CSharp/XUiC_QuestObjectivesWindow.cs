@@ -1,13 +1,13 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02001005 RID: 4101
+// Token: 0x02001007 RID: 4103
 [Preserve]
 public class XUiC_QuestObjectivesWindow : XUiController
 {
-	// Token: 0x17000F25 RID: 3877
-	// (get) Token: 0x060080D1 RID: 32977 RVA: 0x0030EF85 File Offset: 0x0030D185
-	// (set) Token: 0x060080D2 RID: 32978 RVA: 0x0030EF8D File Offset: 0x0030D18D
+	// Token: 0x17000F28 RID: 3880
+	// (get) Token: 0x060080F7 RID: 33015 RVA: 0x003107F1 File Offset: 0x0030E9F1
+	// (set) Token: 0x060080F8 RID: 33016 RVA: 0x003107F9 File Offset: 0x0030E9F9
 	public Quest CurrentQuest
 	{
 		get
@@ -22,14 +22,14 @@ public class XUiC_QuestObjectivesWindow : XUiController
 		}
 	}
 
-	// Token: 0x060080D3 RID: 32979 RVA: 0x0030EFB3 File Offset: 0x0030D1B3
+	// Token: 0x060080F9 RID: 33017 RVA: 0x0031081F File Offset: 0x0030EA1F
 	public override void Init()
 	{
 		base.Init();
 		this.objectiveList = base.GetChildByType<XUiC_QuestObjectiveList>();
 	}
 
-	// Token: 0x060080D4 RID: 32980 RVA: 0x0030EFC8 File Offset: 0x0030D1C8
+	// Token: 0x060080FA RID: 33018 RVA: 0x00310834 File Offset: 0x0030EA34
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -170,7 +170,7 @@ public class XUiC_QuestObjectivesWindow : XUiController
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x060080D5 RID: 32981 RVA: 0x0030F3C8 File Offset: 0x0030D5C8
+	// Token: 0x060080FB RID: 33019 RVA: 0x00310C34 File Offset: 0x0030EE34
 	public override bool ParseAttribute(string name, string value)
 	{
 		bool flag = base.ParseAttribute(name, value);
@@ -200,7 +200,7 @@ public class XUiC_QuestObjectivesWindow : XUiController
 		return flag;
 	}
 
-	// Token: 0x060080D6 RID: 32982 RVA: 0x0030F45A File Offset: 0x0030D65A
+	// Token: 0x060080FC RID: 33020 RVA: 0x00310CC6 File Offset: 0x0030EEC6
 	public void SetQuest(XUiC_QuestEntry questEntry)
 	{
 		this.entry = questEntry;
@@ -213,35 +213,35 @@ public class XUiC_QuestObjectivesWindow : XUiController
 		this.CurrentQuest = null;
 	}
 
-	// Token: 0x04005F8A RID: 24458
+	// Token: 0x04005F9F RID: 24479
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string defaultReqColor = "DECEA3";
 
-	// Token: 0x04005F8B RID: 24459
+	// Token: 0x04005FA0 RID: 24480
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string missingReqColor = "FF0000";
 
-	// Token: 0x04005F8C RID: 24460
+	// Token: 0x04005FA1 RID: 24481
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string questlimitedColor = "255,0,0,255";
 
-	// Token: 0x04005F8D RID: 24461
+	// Token: 0x04005FA2 RID: 24482
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string questlimitedcompleteColor = "255,255,255,255";
 
-	// Token: 0x04005F8E RID: 24462
+	// Token: 0x04005FA3 RID: 24483
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_QuestEntry entry;
 
-	// Token: 0x04005F8F RID: 24463
+	// Token: 0x04005FA4 RID: 24484
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_QuestObjectiveList objectiveList;
 
-	// Token: 0x04005F90 RID: 24464
+	// Token: 0x04005FA5 RID: 24485
 	[PublicizedFrom(EAccessModifier.Private)]
 	public QuestClass questClass;
 
-	// Token: 0x04005F91 RID: 24465
+	// Token: 0x04005FA6 RID: 24486
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Quest currentQuest;
 }

@@ -2,13 +2,13 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FFC RID: 4092
+// Token: 0x02000FFE RID: 4094
 [Preserve]
 public class XUiC_QuestEntry : XUiController
 {
-	// Token: 0x17000F1A RID: 3866
-	// (get) Token: 0x0600807F RID: 32895 RVA: 0x0030CFE9 File Offset: 0x0030B1E9
-	// (set) Token: 0x06008080 RID: 32896 RVA: 0x0030CFF4 File Offset: 0x0030B1F4
+	// Token: 0x17000F1D RID: 3869
+	// (get) Token: 0x060080A5 RID: 32933 RVA: 0x0030E855 File Offset: 0x0030CA55
+	// (set) Token: 0x060080A6 RID: 32934 RVA: 0x0030E860 File Offset: 0x0030CA60
 	public Quest Quest
 	{
 		get
@@ -25,22 +25,22 @@ public class XUiC_QuestEntry : XUiController
 		}
 	}
 
-	// Token: 0x17000F1B RID: 3867
-	// (get) Token: 0x06008081 RID: 32897 RVA: 0x0030D057 File Offset: 0x0030B257
-	// (set) Token: 0x06008082 RID: 32898 RVA: 0x0030D05F File Offset: 0x0030B25F
+	// Token: 0x17000F1E RID: 3870
+	// (get) Token: 0x060080A7 RID: 32935 RVA: 0x0030E8C3 File Offset: 0x0030CAC3
+	// (set) Token: 0x060080A8 RID: 32936 RVA: 0x0030E8CB File Offset: 0x0030CACB
 	public XUiC_QuestWindowGroup QuestUIHandler { get; set; }
 
-	// Token: 0x17000F1C RID: 3868
-	// (get) Token: 0x06008083 RID: 32899 RVA: 0x0030D068 File Offset: 0x0030B268
-	// (set) Token: 0x06008084 RID: 32900 RVA: 0x0030D070 File Offset: 0x0030B270
+	// Token: 0x17000F1F RID: 3871
+	// (get) Token: 0x060080A9 RID: 32937 RVA: 0x0030E8D4 File Offset: 0x0030CAD4
+	// (set) Token: 0x060080AA RID: 32938 RVA: 0x0030E8DC File Offset: 0x0030CADC
 	public bool Tracked { get; set; }
 
-	// Token: 0x17000F1D RID: 3869
-	// (get) Token: 0x06008085 RID: 32901 RVA: 0x0030D079 File Offset: 0x0030B279
-	// (set) Token: 0x06008086 RID: 32902 RVA: 0x0030D081 File Offset: 0x0030B281
+	// Token: 0x17000F20 RID: 3872
+	// (get) Token: 0x060080AB RID: 32939 RVA: 0x0030E8E5 File Offset: 0x0030CAE5
+	// (set) Token: 0x060080AC RID: 32940 RVA: 0x0030E8ED File Offset: 0x0030CAED
 	public SharedQuestEntry SharedQuestEntry { get; set; }
 
-	// Token: 0x06008087 RID: 32903 RVA: 0x0030D08C File Offset: 0x0030B28C
+	// Token: 0x060080AD RID: 32941 RVA: 0x0030E8F8 File Offset: 0x0030CAF8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -243,14 +243,14 @@ public class XUiC_QuestEntry : XUiController
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x06008088 RID: 32904 RVA: 0x002E23C8 File Offset: 0x002E05C8
+	// Token: 0x060080AE RID: 32942 RVA: 0x002E3ABC File Offset: 0x002E1CBC
 	public override void Init()
 	{
 		base.Init();
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06008089 RID: 32905 RVA: 0x0030D5ED File Offset: 0x0030B7ED
+	// Token: 0x060080AF RID: 32943 RVA: 0x0030EE59 File Offset: 0x0030D059
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnHovered(bool _isOver)
 	{
@@ -267,7 +267,7 @@ public class XUiC_QuestEntry : XUiController
 		}
 	}
 
-	// Token: 0x0600808A RID: 32906 RVA: 0x002C8B51 File Offset: 0x002C6D51
+	// Token: 0x060080B0 RID: 32944 RVA: 0x002CA121 File Offset: 0x002C8321
 	public override void Update(float _dt)
 	{
 		base.RefreshBindings();
@@ -275,13 +275,13 @@ public class XUiC_QuestEntry : XUiController
 		base.Update(_dt);
 	}
 
-	// Token: 0x0600808B RID: 32907 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x060080B1 RID: 32945 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	public void Refresh()
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x0600808C RID: 32908 RVA: 0x0030D61C File Offset: 0x0030B81C
+	// Token: 0x060080B2 RID: 32946 RVA: 0x0030EE88 File Offset: 0x0030D088
 	public override bool ParseAttribute(string name, string value)
 	{
 		uint num = <PrivateImplementationDetails>.ComputeStringHash(name);
@@ -404,77 +404,77 @@ public class XUiC_QuestEntry : XUiController
 		return base.ParseAttribute(name, value);
 	}
 
-	// Token: 0x04005F3C RID: 24380
+	// Token: 0x04005F51 RID: 24401
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string enabledColor;
 
-	// Token: 0x04005F3D RID: 24381
+	// Token: 0x04005F52 RID: 24402
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string disabledColor;
 
-	// Token: 0x04005F3E RID: 24382
+	// Token: 0x04005F53 RID: 24403
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string failedColor;
 
-	// Token: 0x04005F3F RID: 24383
+	// Token: 0x04005F54 RID: 24404
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string completeColor;
 
-	// Token: 0x04005F40 RID: 24384
+	// Token: 0x04005F55 RID: 24405
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string finishedColor;
 
-	// Token: 0x04005F41 RID: 24385
+	// Token: 0x04005F56 RID: 24406
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string sharedColor;
 
-	// Token: 0x04005F42 RID: 24386
+	// Token: 0x04005F57 RID: 24407
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string failedIcon;
 
-	// Token: 0x04005F43 RID: 24387
+	// Token: 0x04005F58 RID: 24408
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string completeIcon;
 
-	// Token: 0x04005F44 RID: 24388
+	// Token: 0x04005F59 RID: 24409
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string finishedIcon;
 
-	// Token: 0x04005F45 RID: 24389
+	// Token: 0x04005F5A RID: 24410
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string sharedIcon;
 
-	// Token: 0x04005F46 RID: 24390
+	// Token: 0x04005F5B RID: 24411
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string questlimitedIcon = "ui_game_symbol_quest_limited";
 
-	// Token: 0x04005F47 RID: 24391
+	// Token: 0x04005F5C RID: 24412
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string rowColor;
 
-	// Token: 0x04005F48 RID: 24392
+	// Token: 0x04005F5D RID: 24413
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string hoverColor;
 
-	// Token: 0x04005F49 RID: 24393
+	// Token: 0x04005F5E RID: 24414
 	public new bool Selected;
 
-	// Token: 0x04005F4A RID: 24394
+	// Token: 0x04005F5F RID: 24415
 	public bool IsHovered;
 
-	// Token: 0x04005F4B RID: 24395
+	// Token: 0x04005F60 RID: 24416
 	[PublicizedFrom(EAccessModifier.Private)]
 	public QuestClass questClass;
 
-	// Token: 0x04005F4C RID: 24396
+	// Token: 0x04005F61 RID: 24417
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Quest quest;
 
-	// Token: 0x04005F50 RID: 24400
+	// Token: 0x04005F65 RID: 24421
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<float, string> distanceFormatter = new CachedStringFormatter<float, string>((float _f, string _s) => _f.ToCultureInvariantString("0.0") + " " + _s);
 
-	// Token: 0x04005F51 RID: 24401
+	// Token: 0x04005F66 RID: 24422
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<string> zerodistanceFormatter = new CachedStringFormatter<string>((string _s) => "0 " + _s);
 }

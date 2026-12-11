@@ -2,17 +2,17 @@
 
 namespace GearVariants
 {
-	// Token: 0x02001746 RID: 5958
+	// Token: 0x02001756 RID: 5974
 	[Serializable]
 	public class BodyFit
 	{
-		// Token: 0x04008A8F RID: 35471
+		// Token: 0x04008AF1 RID: 35569
 		public string bodyKey = "";
 
-		// Token: 0x04008A90 RID: 35472
+		// Token: 0x04008AF2 RID: 35570
 		public string bodyGuid = "";
 
-		// Token: 0x04008A91 RID: 35473
+		// Token: 0x04008AF3 RID: 35571
 		public string variant = "";
 	}
 }

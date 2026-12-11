@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02000513 RID: 1299
+// Token: 0x02000512 RID: 1298
 public class ParticleLifetimeSwitch : MonoBehaviour
 {
-	// Token: 0x06002A58 RID: 10840 RVA: 0x0010BBF7 File Offset: 0x00109DF7
+	// Token: 0x06002A69 RID: 10857 RVA: 0x0010BD77 File Offset: 0x00109F77
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Start()
 	{
@@ -12,7 +12,7 @@ public class ParticleLifetimeSwitch : MonoBehaviour
 		this.particles = base.transform.GetComponent<ParticleSystem>();
 	}
 
-	// Token: 0x06002A59 RID: 10841 RVA: 0x0010BC1C File Offset: 0x00109E1C
+	// Token: 0x06002A6A RID: 10858 RVA: 0x0010BD9C File Offset: 0x00109F9C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Update()
 	{
@@ -46,30 +46,30 @@ public class ParticleLifetimeSwitch : MonoBehaviour
 		}
 	}
 
-	// Token: 0x04002063 RID: 8291
+	// Token: 0x04002068 RID: 8296
 	public float TurnOffDelayAfterEntityDies = 5f;
 
-	// Token: 0x04002064 RID: 8292
+	// Token: 0x04002069 RID: 8297
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Transform entityRoot;
 
-	// Token: 0x04002065 RID: 8293
+	// Token: 0x0400206A RID: 8298
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Entity entity;
 
-	// Token: 0x04002066 RID: 8294
+	// Token: 0x0400206B RID: 8299
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public ParticleSystem particles;
 
-	// Token: 0x04002067 RID: 8295
+	// Token: 0x0400206C RID: 8300
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float delay;
 
-	// Token: 0x04002068 RID: 8296
+	// Token: 0x0400206D RID: 8301
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool bFirstUpdate = true;

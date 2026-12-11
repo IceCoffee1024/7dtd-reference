@@ -4,10 +4,10 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Xml.Linq;
 
-// Token: 0x02000D53 RID: 3411
+// Token: 0x02000D54 RID: 3412
 public class TradersFromXml
 {
-	// Token: 0x0600671A RID: 26394 RVA: 0x0028DDFF File Offset: 0x0028BFFF
+	// Token: 0x0600673B RID: 26427 RVA: 0x0028F18F File Offset: 0x0028D38F
 	public static IEnumerator LoadTraderInfo(XmlFile xmlFile)
 	{
 		XElement root = xmlFile.XmlDoc.Root;
@@ -19,7 +19,7 @@ public class TradersFromXml
 		yield break;
 	}
 
-	// Token: 0x0600671B RID: 26395 RVA: 0x0028DE10 File Offset: 0x0028C010
+	// Token: 0x0600673C RID: 26428 RVA: 0x0028F1A0 File Offset: 0x0028D3A0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseNode(XElement e)
 	{
@@ -87,7 +87,7 @@ public class TradersFromXml
 		}
 	}
 
-	// Token: 0x0600671C RID: 26396 RVA: 0x0028E06C File Offset: 0x0028C26C
+	// Token: 0x0600673D RID: 26429 RVA: 0x0028F3FC File Offset: 0x0028D5FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseTraderInfo(XElement e)
 	{
@@ -181,7 +181,7 @@ public class TradersFromXml
 		}
 	}
 
-	// Token: 0x0600671D RID: 26397 RVA: 0x0028E464 File Offset: 0x0028C664
+	// Token: 0x0600673E RID: 26430 RVA: 0x0028F7F4 File Offset: 0x0028D9F4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseTraderItems(TraderInfo info, XElement e)
 	{
@@ -203,7 +203,7 @@ public class TradersFromXml
 		TradersFromXml.parseItemList(info.Id.ToString(), e.Elements("item"), info.traderItems, -1, -1);
 	}
 
-	// Token: 0x0600671E RID: 26398 RVA: 0x0028E4F0 File Offset: 0x0028C6F0
+	// Token: 0x0600673F RID: 26431 RVA: 0x0028F880 File Offset: 0x0028DA80
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseTierItems(TraderInfo info, XElement e)
 	{
@@ -232,7 +232,7 @@ public class TradersFromXml
 		throw new Exception("level range missing on tier items group.");
 	}
 
-	// Token: 0x0600671F RID: 26399 RVA: 0x0028E5E4 File Offset: 0x0028C7E4
+	// Token: 0x06006740 RID: 26432 RVA: 0x0028F974 File Offset: 0x0028DB74
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseTraderItemGroups(XElement e)
 	{
@@ -242,7 +242,7 @@ public class TradersFromXml
 		}
 	}
 
-	// Token: 0x06006720 RID: 26400 RVA: 0x0028E638 File Offset: 0x0028C838
+	// Token: 0x06006741 RID: 26433 RVA: 0x0028F9C8 File Offset: 0x0028DBC8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseTraderItemGroup(XElement e)
 	{
@@ -295,7 +295,7 @@ public class TradersFromXml
 		}
 	}
 
-	// Token: 0x06006721 RID: 26401 RVA: 0x0028E804 File Offset: 0x0028CA04
+	// Token: 0x06006742 RID: 26434 RVA: 0x0028FB94 File Offset: 0x0028DD94
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseTraderStageTemplates(XElement e)
 	{
@@ -305,7 +305,7 @@ public class TradersFromXml
 		}
 	}
 
-	// Token: 0x06006722 RID: 26402 RVA: 0x0028E858 File Offset: 0x0028CA58
+	// Token: 0x06006743 RID: 26435 RVA: 0x0028FBE8 File Offset: 0x0028DDE8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseTraderStageTemplate(XElement e)
 	{
@@ -340,7 +340,7 @@ public class TradersFromXml
 		}
 	}
 
-	// Token: 0x06006723 RID: 26403 RVA: 0x0028E9BC File Offset: 0x0028CBBC
+	// Token: 0x06006744 RID: 26436 RVA: 0x0028FD4C File Offset: 0x0028DF4C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void parseItemList(string _containerId, IEnumerable<XElement> _childNodes, List<TraderInfo.TraderItemEntry> _itemList, int minQualityBase, int maxQualityBase)
 	{

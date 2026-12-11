@@ -4,11 +4,11 @@ using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Token: 0x02000AE2 RID: 2786
+// Token: 0x02000AE4 RID: 2788
 public sealed class BakeScheduler
 {
 	// Token: 0x1700091B RID: 2331
-	// (get) Token: 0x060052DA RID: 21210 RVA: 0x001FD099 File Offset: 0x001FB299
+	// (get) Token: 0x060052FD RID: 21245 RVA: 0x001FDBA1 File Offset: 0x001FBDA1
 	public BakeScheduler.BakeJobState CurrentState
 	{
 		get
@@ -17,7 +17,7 @@ public sealed class BakeScheduler
 		}
 	}
 
-	// Token: 0x060052DB RID: 21211 RVA: 0x001FD0A8 File Offset: 0x001FB2A8
+	// Token: 0x060052FE RID: 21246 RVA: 0x001FDBB0 File Offset: 0x001FBDB0
 	public void Clear()
 	{
 		using (BakeScheduler.s_SignTextureManagerClear.Auto())
@@ -30,7 +30,7 @@ public sealed class BakeScheduler
 		}
 	}
 
-	// Token: 0x060052DC RID: 21212 RVA: 0x001FD120 File Offset: 0x001FB320
+	// Token: 0x060052FF RID: 21247 RVA: 0x001FDC28 File Offset: 0x001FBE28
 	public void ResetRequests(List<SignBakeRequest> newRequests)
 	{
 		using (BakeScheduler.s_SignTextureManagerResetRequests.Auto())
@@ -45,7 +45,7 @@ public sealed class BakeScheduler
 		}
 	}
 
-	// Token: 0x060052DD RID: 21213 RVA: 0x001FD19C File Offset: 0x001FB39C
+	// Token: 0x06005300 RID: 21248 RVA: 0x001FDCA4 File Offset: 0x001FBEA4
 	public bool TickOnce(int tileSize, Material material, CommandBuffer cmd, SignTextureStore store, SignPrioritizer prioritizer, bool showProgress = false)
 	{
 		bool flag;
@@ -148,55 +148,55 @@ public sealed class BakeScheduler
 		return flag;
 	}
 
-	// Token: 0x0400409B RID: 16539
+	// Token: 0x040040AF RID: 16559
 	public static readonly ProfilerMarker s_SignTextureManagerClear = new ProfilerMarker("SignTextureManager.BakeScheduler.Clear");
 
-	// Token: 0x0400409C RID: 16540
+	// Token: 0x040040B0 RID: 16560
 	public static readonly ProfilerMarker s_SignTextureManagerResetRequests = new ProfilerMarker("SignTextureManager.BakeScheduler.ResetRequests");
 
-	// Token: 0x0400409D RID: 16541
+	// Token: 0x040040B1 RID: 16561
 	public static readonly ProfilerMarker s_SignTextureManagerTickOnce = new ProfilerMarker("SignTextureManager.BakeScheduler.TickOnce");
 
-	// Token: 0x0400409E RID: 16542
+	// Token: 0x040040B2 RID: 16562
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ProfilerCounterValue<double> s_BakeJobProgress = new ProfilerCounterValue<double>(ProfilerCategory.Scripts, "STM Job Progress", ProfilerMarkerDataUnit.Percent, ProfilerCounterOptions.FlushOnEndOfFrame);
 
-	// Token: 0x0400409F RID: 16543
+	// Token: 0x040040B3 RID: 16563
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ProfilerCounterValue<int> s_PendingBakeJobs = new ProfilerCounterValue<int>(ProfilerCategory.Scripts, "STM Pending Jobs", ProfilerMarkerDataUnit.Count, ProfilerCounterOptions.FlushOnEndOfFrame);
 
-	// Token: 0x040040A0 RID: 16544
+	// Token: 0x040040B4 RID: 16564
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<SignBakeRequest> _requests = new List<SignBakeRequest>(256);
 
-	// Token: 0x040040A1 RID: 16545
+	// Token: 0x040040B5 RID: 16565
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int _index;
 
-	// Token: 0x040040A2 RID: 16546
+	// Token: 0x040040B6 RID: 16566
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BakeScheduler.BakeJob _current;
 
-	// Token: 0x02000AE3 RID: 2787
+	// Token: 0x02000AE5 RID: 2789
 	public enum BakeJobState
 	{
-		// Token: 0x040040A4 RID: 16548
+		// Token: 0x040040B8 RID: 16568
 		None,
-		// Token: 0x040040A5 RID: 16549
+		// Token: 0x040040B9 RID: 16569
 		Pending,
-		// Token: 0x040040A6 RID: 16550
+		// Token: 0x040040BA RID: 16570
 		InProgress,
-		// Token: 0x040040A7 RID: 16551
+		// Token: 0x040040BB RID: 16571
 		GeneratingMips,
-		// Token: 0x040040A8 RID: 16552
+		// Token: 0x040040BC RID: 16572
 		Complete
 	}
 
-	// Token: 0x02000AE4 RID: 2788
+	// Token: 0x02000AE6 RID: 2790
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct BakeJob
 	{
-		// Token: 0x060052E0 RID: 21216 RVA: 0x001FD64E File Offset: 0x001FB84E
+		// Token: 0x06005303 RID: 21251 RVA: 0x001FE156 File Offset: 0x001FC356
 		public void Begin(SignBakeRequest request, RenderTexture rt)
 		{
 			this.Request = request;
@@ -205,7 +205,7 @@ public sealed class BakeScheduler
 			this.State = BakeScheduler.BakeJobState.Pending;
 		}
 
-		// Token: 0x060052E1 RID: 21217 RVA: 0x001FD66C File Offset: 0x001FB86C
+		// Token: 0x06005304 RID: 21252 RVA: 0x001FE174 File Offset: 0x001FC374
 		public void End()
 		{
 			this.RT = null;
@@ -214,16 +214,16 @@ public sealed class BakeScheduler
 			this.Request = default(SignBakeRequest);
 		}
 
-		// Token: 0x040040A9 RID: 16553
+		// Token: 0x040040BD RID: 16573
 		public SignBakeRequest Request;
 
-		// Token: 0x040040AA RID: 16554
+		// Token: 0x040040BE RID: 16574
 		public RenderTexture RT;
 
-		// Token: 0x040040AB RID: 16555
+		// Token: 0x040040BF RID: 16575
 		public int Step;
 
-		// Token: 0x040040AC RID: 16556
+		// Token: 0x040040C0 RID: 16576
 		public BakeScheduler.BakeJobState State;
 	}
 }

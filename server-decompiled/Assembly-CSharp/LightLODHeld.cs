@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x0200127B RID: 4731
+// Token: 0x02001280 RID: 4736
 public class LightLODHeld : LightLOD
 {
-	// Token: 0x06009620 RID: 38432 RVA: 0x0038B9F5 File Offset: 0x00389BF5
+	// Token: 0x06009655 RID: 38485 RVA: 0x0038DCB1 File Offset: 0x0038BEB1
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Awake()
 	{
@@ -12,7 +12,7 @@ public class LightLODHeld : LightLOD
 		this.startPos = this.selfT.localPosition;
 	}
 
-	// Token: 0x06009621 RID: 38433 RVA: 0x0038BA10 File Offset: 0x00389C10
+	// Token: 0x06009656 RID: 38486 RVA: 0x0038DCCC File Offset: 0x0038BECC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LateUpdate()
 	{
@@ -95,60 +95,60 @@ public class LightLODHeld : LightLOD
 		selfT.position = vector;
 	}
 
-	// Token: 0x040070A5 RID: 28837
+	// Token: 0x040070C7 RID: 28871
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float cHeightCheckY = 0.5f;
 
-	// Token: 0x040070A6 RID: 28838
+	// Token: 0x040070C8 RID: 28872
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float cCastOffset = 0.02f;
 
-	// Token: 0x040070A7 RID: 28839
+	// Token: 0x040070C9 RID: 28873
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float cCastRadius = 0.15f;
 
-	// Token: 0x040070A8 RID: 28840
+	// Token: 0x040070CA RID: 28874
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float cClosestDist = 0.15f;
 
-	// Token: 0x040070A9 RID: 28841
+	// Token: 0x040070CB RID: 28875
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const int cMask = -554734606;
 
-	// Token: 0x040070AA RID: 28842
+	// Token: 0x040070CC RID: 28876
 	public float flickerRadius;
 
-	// Token: 0x040070AB RID: 28843
+	// Token: 0x040070CD RID: 28877
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 flickerOffset;
 
-	// Token: 0x040070AC RID: 28844
+	// Token: 0x040070CE RID: 28878
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 flickerTargetOffset;
 
-	// Token: 0x040070AD RID: 28845
+	// Token: 0x040070CF RID: 28879
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 startPos;
 
-	// Token: 0x040070AE RID: 28846
+	// Token: 0x040070D0 RID: 28880
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Transform rootT;
 
-	// Token: 0x040070AF RID: 28847
+	// Token: 0x040070D1 RID: 28881
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 parentStartPos;
 
-	// Token: 0x040070B0 RID: 28848
+	// Token: 0x040070D2 RID: 28882
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public EntityPlayerLocal player;

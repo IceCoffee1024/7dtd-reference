@@ -3,11 +3,11 @@ using Audio;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FDB RID: 4059
+// Token: 0x02000FDD RID: 4061
 [Preserve]
 public class XUiC_PowerSourceWindowGroup : XUiController
 {
-	// Token: 0x06007FB7 RID: 32695 RVA: 0x00309700 File Offset: 0x00307900
+	// Token: 0x06007FDD RID: 32733 RVA: 0x0030AF6C File Offset: 0x0030916C
 	public override void Init()
 	{
 		base.Init();
@@ -30,9 +30,9 @@ public class XUiC_PowerSourceWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x17000F11 RID: 3857
-	// (get) Token: 0x06007FB8 RID: 32696 RVA: 0x0030976D File Offset: 0x0030796D
-	// (set) Token: 0x06007FB9 RID: 32697 RVA: 0x00309775 File Offset: 0x00307975
+	// Token: 0x17000F14 RID: 3860
+	// (get) Token: 0x06007FDE RID: 32734 RVA: 0x0030AFD9 File Offset: 0x003091D9
+	// (set) Token: 0x06007FDF RID: 32735 RVA: 0x0030AFE1 File Offset: 0x003091E1
 	public TileEntityPowerSource TileEntity
 	{
 		get
@@ -47,7 +47,7 @@ public class XUiC_PowerSourceWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06007FBA RID: 32698 RVA: 0x003097A0 File Offset: 0x003079A0
+	// Token: 0x06007FE0 RID: 32736 RVA: 0x0030B00C File Offset: 0x0030920C
 	public void SetOn(bool isOn)
 	{
 		if (this.PowerSourceSlots != null && this.PowerSourceSlots.ViewComponent.IsVisible)
@@ -56,7 +56,7 @@ public class XUiC_PowerSourceWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06007FBB RID: 32699 RVA: 0x003097C8 File Offset: 0x003079C8
+	// Token: 0x06007FE1 RID: 32737 RVA: 0x0030B034 File Offset: 0x00309234
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -84,7 +84,7 @@ public class XUiC_PowerSourceWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06007FBC RID: 32700 RVA: 0x003098A8 File Offset: 0x00307AA8
+	// Token: 0x06007FE2 RID: 32738 RVA: 0x0030B114 File Offset: 0x00309314
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -115,7 +115,7 @@ public class XUiC_PowerSourceWindowGroup : XUiController
 		this.TileEntity.Destroyed += this.TileEntity_Destroyed;
 	}
 
-	// Token: 0x06007FBD RID: 32701 RVA: 0x003099A0 File Offset: 0x00307BA0
+	// Token: 0x06007FE3 RID: 32739 RVA: 0x0030B20C File Offset: 0x0030940C
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -125,7 +125,7 @@ public class XUiC_PowerSourceWindowGroup : XUiController
 		this.TileEntity.Destroyed -= this.TileEntity_Destroyed;
 	}
 
-	// Token: 0x06007FBE RID: 32702 RVA: 0x00309A0C File Offset: 0x00307C0C
+	// Token: 0x06007FE4 RID: 32740 RVA: 0x0030B278 File Offset: 0x00309478
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TileEntity_Destroyed(ITileEntity te)
 	{
@@ -143,30 +143,30 @@ public class XUiC_PowerSourceWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x04005EDC RID: 24284
+	// Token: 0x04005EF1 RID: 24305
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_WindowNonPagingHeader nonPagingHeader;
 
-	// Token: 0x04005EDD RID: 24285
+	// Token: 0x04005EF2 RID: 24306
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_PowerSourceStats GeneratorStats;
 
-	// Token: 0x04005EDE RID: 24286
+	// Token: 0x04005EF3 RID: 24307
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_PowerSourceSlots PowerSourceSlots;
 
-	// Token: 0x04005EDF RID: 24287
+	// Token: 0x04005EF4 RID: 24308
 	public static string ID = "powersource";
 
-	// Token: 0x04005EE0 RID: 24288
+	// Token: 0x04005EF5 RID: 24309
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool activeKeyDown;
 
-	// Token: 0x04005EE1 RID: 24289
+	// Token: 0x04005EF6 RID: 24310
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool wasReleased;
 
-	// Token: 0x04005EE2 RID: 24290
+	// Token: 0x04005EF7 RID: 24311
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TileEntityPowerSource tileEntity;
 }

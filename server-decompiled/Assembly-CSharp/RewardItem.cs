@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000A04 RID: 2564
+// Token: 0x02000A06 RID: 2566
 [Preserve]
 public class RewardItem : BaseReward
 {
-	// Token: 0x06004BE6 RID: 19430 RVA: 0x001D93F0 File Offset: 0x001D75F0
+	// Token: 0x06004C08 RID: 19464 RVA: 0x001D9F38 File Offset: 0x001D8138
 	public override void SetupReward()
 	{
 		ItemClass itemClass = ItemClass.GetItemClass(base.ID, false);
@@ -120,8 +120,8 @@ public class RewardItem : BaseReward
 		base.IconAtlas = "ItemIconAtlas";
 	}
 
-	// Token: 0x1700083D RID: 2109
-	// (get) Token: 0x06004BE7 RID: 19431 RVA: 0x001D96C5 File Offset: 0x001D78C5
+	// Token: 0x1700083C RID: 2108
+	// (get) Token: 0x06004C09 RID: 19465 RVA: 0x001DA20D File Offset: 0x001D840D
 	public ItemStack Item
 	{
 		get
@@ -134,7 +134,7 @@ public class RewardItem : BaseReward
 		}
 	}
 
-	// Token: 0x06004BE8 RID: 19432 RVA: 0x001D96E8 File Offset: 0x001D78E8
+	// Token: 0x06004C0A RID: 19466 RVA: 0x001DA230 File Offset: 0x001D8430
 	public override void Read(PooledBinaryReader _br)
 	{
 		base.Read(_br);
@@ -142,7 +142,7 @@ public class RewardItem : BaseReward
 		this.item.Read(_br);
 	}
 
-	// Token: 0x06004BE9 RID: 19433 RVA: 0x001D9709 File Offset: 0x001D7909
+	// Token: 0x06004C0B RID: 19467 RVA: 0x001DA251 File Offset: 0x001D8451
 	public override void Write(PooledBinaryWriter _bw)
 	{
 		base.Write(_bw);
@@ -153,7 +153,7 @@ public class RewardItem : BaseReward
 		this.item.Write(_bw);
 	}
 
-	// Token: 0x06004BEA RID: 19434 RVA: 0x001D9734 File Offset: 0x001D7934
+	// Token: 0x06004C0C RID: 19468 RVA: 0x001DA27C File Offset: 0x001D847C
 	public override void GiveReward(EntityPlayer player)
 	{
 		this.item = this.GetRewardItem();
@@ -164,7 +164,7 @@ public class RewardItem : BaseReward
 		}
 	}
 
-	// Token: 0x06004BEB RID: 19435 RVA: 0x001D9788 File Offset: 0x001D7988
+	// Token: 0x06004C0D RID: 19469 RVA: 0x001DA2D0 File Offset: 0x001D84D0
 	public override ItemStack GetRewardItem()
 	{
 		ItemStack itemStack = this.Item.Clone();
@@ -177,7 +177,7 @@ public class RewardItem : BaseReward
 		return itemStack;
 	}
 
-	// Token: 0x06004BEC RID: 19436 RVA: 0x001D9804 File Offset: 0x001D7A04
+	// Token: 0x06004C0E RID: 19470 RVA: 0x001DA34C File Offset: 0x001D854C
 	public void SetupItem()
 	{
 		ItemValue itemValue = ItemClass.GetItem(base.ID, false);
@@ -217,7 +217,7 @@ public class RewardItem : BaseReward
 		this.item = new ItemStack(itemValue2, num);
 	}
 
-	// Token: 0x06004BED RID: 19437 RVA: 0x001D9920 File Offset: 0x001D7B20
+	// Token: 0x06004C0F RID: 19471 RVA: 0x001DA468 File Offset: 0x001D8668
 	public override BaseReward Clone()
 	{
 		RewardItem rewardItem = new RewardItem();
@@ -229,13 +229,13 @@ public class RewardItem : BaseReward
 		return rewardItem;
 	}
 
-	// Token: 0x06004BEE RID: 19438 RVA: 0x001D9954 File Offset: 0x001D7B54
+	// Token: 0x06004C10 RID: 19472 RVA: 0x001DA49C File Offset: 0x001D869C
 	public override string GetRewardText()
 	{
 		return this.Item.count.ToString() + " x " + this.Item.itemValue.ItemClass.GetLocalizedItemName();
 	}
 
-	// Token: 0x04003BF4 RID: 15348
+	// Token: 0x04003C07 RID: 15367
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemStack item;
 }

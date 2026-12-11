@@ -4,17 +4,17 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020005DA RID: 1498
+// Token: 0x020005D9 RID: 1497
 [Preserve]
 public class ItemActionSpawnTurret : ItemAction
 {
-	// Token: 0x060030C8 RID: 12488 RVA: 0x0013A27E File Offset: 0x0013847E
+	// Token: 0x060030DD RID: 12509 RVA: 0x0013A7D6 File Offset: 0x001389D6
 	public override ItemActionData CreateModifierData(ItemInventoryData _invData, int _indexInEntityOfAction)
 	{
 		return new ItemActionSpawnTurret.ItemActionDataSpawnTurret(_invData, _indexInEntityOfAction);
 	}
 
-	// Token: 0x060030C9 RID: 12489 RVA: 0x0013A288 File Offset: 0x00138488
+	// Token: 0x060030DE RID: 12510 RVA: 0x0013A7E0 File Offset: 0x001389E0
 	public override void ReadFrom(DynamicProperties _props)
 	{
 		base.ReadFrom(_props);
@@ -47,7 +47,7 @@ public class ItemActionSpawnTurret : ItemAction
 		}
 	}
 
-	// Token: 0x060030CA RID: 12490 RVA: 0x0013A3F8 File Offset: 0x001385F8
+	// Token: 0x060030DF RID: 12511 RVA: 0x0013A950 File Offset: 0x00138B50
 	public override void StartHolding(ItemActionData _actionData)
 	{
 		ItemActionSpawnTurret.ItemActionDataSpawnTurret itemActionDataSpawnTurret = (ItemActionSpawnTurret.ItemActionDataSpawnTurret)_actionData;
@@ -66,7 +66,7 @@ public class ItemActionSpawnTurret : ItemAction
 		this.updatePreview(itemActionDataSpawnTurret);
 	}
 
-	// Token: 0x060030CB RID: 12491 RVA: 0x0013A47C File Offset: 0x0013867C
+	// Token: 0x060030E0 RID: 12512 RVA: 0x0013A9D4 File Offset: 0x00138BD4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setupPreview(ItemActionSpawnTurret.ItemActionDataSpawnTurret data)
 	{
@@ -83,7 +83,7 @@ public class ItemActionSpawnTurret : ItemAction
 		}
 	}
 
-	// Token: 0x060030CC RID: 12492 RVA: 0x0013A524 File Offset: 0x00138724
+	// Token: 0x060030E1 RID: 12513 RVA: 0x0013AA7C File Offset: 0x00138C7C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updatePreview(ItemActionSpawnTurret.ItemActionDataSpawnTurret data)
 	{
@@ -105,7 +105,7 @@ public class ItemActionSpawnTurret : ItemAction
 		data.TurretPreviewT.gameObject.SetActive(data.Placing);
 	}
 
-	// Token: 0x060030CD RID: 12493 RVA: 0x0013A66C File Offset: 0x0013886C
+	// Token: 0x060030E2 RID: 12514 RVA: 0x0013ABC4 File Offset: 0x00138DC4
 	public override void CancelAction(ItemActionData _actionData)
 	{
 		ItemActionSpawnTurret.ItemActionDataSpawnTurret itemActionDataSpawnTurret = (ItemActionSpawnTurret.ItemActionDataSpawnTurret)_actionData;
@@ -115,7 +115,7 @@ public class ItemActionSpawnTurret : ItemAction
 		}
 	}
 
-	// Token: 0x060030CE RID: 12494 RVA: 0x0013A6B0 File Offset: 0x001388B0
+	// Token: 0x060030E3 RID: 12515 RVA: 0x0013AC08 File Offset: 0x00138E08
 	public override void StopHolding(ItemActionData _actionData)
 	{
 		base.StopHolding(_actionData);
@@ -126,7 +126,7 @@ public class ItemActionSpawnTurret : ItemAction
 		}
 	}
 
-	// Token: 0x060030CF RID: 12495 RVA: 0x0013A6FC File Offset: 0x001388FC
+	// Token: 0x060030E4 RID: 12516 RVA: 0x0013AC54 File Offset: 0x00138E54
 	public override void OnHoldingUpdate(ItemActionData _actionData)
 	{
 		ItemActionSpawnTurret.ItemActionDataSpawnTurret itemActionDataSpawnTurret = (ItemActionSpawnTurret.ItemActionDataSpawnTurret)_actionData;
@@ -140,7 +140,7 @@ public class ItemActionSpawnTurret : ItemAction
 		}
 	}
 
-	// Token: 0x060030D0 RID: 12496 RVA: 0x0013A77C File Offset: 0x0013897C
+	// Token: 0x060030E5 RID: 12517 RVA: 0x0013ACD4 File Offset: 0x00138ED4
 	public override void ExecuteAction(ItemActionData _actionData, bool _bReleased)
 	{
 		ItemActionSpawnTurret.ItemActionDataSpawnTurret itemActionDataSpawnTurret = (ItemActionSpawnTurret.ItemActionDataSpawnTurret)_actionData;
@@ -264,13 +264,13 @@ public class ItemActionSpawnTurret : ItemAction
 		GameManager.ShowTooltip(GameManager.Instance.World.GetPrimaryPlayer(), "uiCannotAddTurret", false, false, 0f);
 	}
 
-	// Token: 0x060030D1 RID: 12497 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x060030E6 RID: 12518 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool AllowConcurrentActions()
 	{
 		return false;
 	}
 
-	// Token: 0x060030D2 RID: 12498 RVA: 0x0013ABE4 File Offset: 0x00138DE4
+	// Token: 0x060030E7 RID: 12519 RVA: 0x0013B13C File Offset: 0x0013933C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool CalcSpawnPosition(ItemActionSpawnTurret.ItemActionDataSpawnTurret _actionData, ref Vector3 position)
 	{
@@ -300,7 +300,7 @@ public class ItemActionSpawnTurret : ItemAction
 		return true;
 	}
 
-	// Token: 0x060030D3 RID: 12499 RVA: 0x0013AD00 File Offset: 0x00138F00
+	// Token: 0x060030E8 RID: 12520 RVA: 0x0013B258 File Offset: 0x00139458
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool CheckForSpace(Vector3 localPos, Vector3 dirN, float length, Vector3 axis1N, float axis1Length, Vector3 axis2N, float axis2Length)
 	{
@@ -324,14 +324,14 @@ public class ItemActionSpawnTurret : ItemAction
 		return true;
 	}
 
-	// Token: 0x060030D4 RID: 12500 RVA: 0x0013ADB8 File Offset: 0x00138FB8
+	// Token: 0x060030E9 RID: 12521 RVA: 0x0013B310 File Offset: 0x00139510
 	public void ClearPreview(ItemActionData _data)
 	{
 		ItemActionSpawnTurret.ItemActionDataSpawnTurret itemActionDataSpawnTurret = _data as ItemActionSpawnTurret.ItemActionDataSpawnTurret;
 		this.ClearPreview(itemActionDataSpawnTurret);
 	}
 
-	// Token: 0x060030D5 RID: 12501 RVA: 0x0013ADD3 File Offset: 0x00138FD3
+	// Token: 0x060030EA RID: 12522 RVA: 0x0013B32B File Offset: 0x0013952B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ClearPreview(ItemActionSpawnTurret.ItemActionDataSpawnTurret _actionData)
 	{
@@ -341,7 +341,7 @@ public class ItemActionSpawnTurret : ItemAction
 		}
 	}
 
-	// Token: 0x060030D6 RID: 12502 RVA: 0x0013ADF4 File Offset: 0x00138FF4
+	// Token: 0x060030EB RID: 12523 RVA: 0x0013B34C File Offset: 0x0013954C
 	public override void Cleanup(ItemActionData _data)
 	{
 		base.Cleanup(_data);
@@ -352,55 +352,55 @@ public class ItemActionSpawnTurret : ItemAction
 		}
 	}
 
-	// Token: 0x040025BD RID: 9661
+	// Token: 0x040025C5 RID: 9669
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cColliderMask = 28901376;
 
-	// Token: 0x040025BE RID: 9662
+	// Token: 0x040025C6 RID: 9670
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string entityToSpawn;
 
-	// Token: 0x040025BF RID: 9663
+	// Token: 0x040025C7 RID: 9671
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int entityClassId = -1;
 
-	// Token: 0x040025C0 RID: 9664
+	// Token: 0x040025C8 RID: 9672
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 turretSize;
 
-	// Token: 0x040025C1 RID: 9665
+	// Token: 0x040025C9 RID: 9673
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 previewSize;
 
-	// Token: 0x040025C2 RID: 9666
+	// Token: 0x040025CA RID: 9674
 	public bool canPlaceInAir;
 
-	// Token: 0x020005DB RID: 1499
+	// Token: 0x020005DA RID: 1498
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public class ItemActionDataSpawnTurret : ItemActionAttackData
 	{
-		// Token: 0x060030D7 RID: 12503 RVA: 0x0012BE18 File Offset: 0x0012A018
+		// Token: 0x060030EC RID: 12524 RVA: 0x0012C2B0 File Offset: 0x0012A4B0
 		public ItemActionDataSpawnTurret(ItemInventoryData _invData, int _indexInEntityOfAction)
 			: base(_invData, _indexInEntityOfAction)
 		{
 		}
 
-		// Token: 0x040025C3 RID: 9667
+		// Token: 0x040025CB RID: 9675
 		public Transform TurretPreviewT;
 
-		// Token: 0x040025C4 RID: 9668
+		// Token: 0x040025CC RID: 9676
 		public Renderer[] PreviewRenderers;
 
-		// Token: 0x040025C5 RID: 9669
+		// Token: 0x040025CD RID: 9677
 		public bool ValidPosition;
 
-		// Token: 0x040025C6 RID: 9670
+		// Token: 0x040025CE RID: 9678
 		public Vector3 Position;
 
-		// Token: 0x040025C7 RID: 9671
+		// Token: 0x040025CF RID: 9679
 		public bool Placing;
 
-		// Token: 0x040025C8 RID: 9672
+		// Token: 0x040025D0 RID: 9680
 		public bool CanPlaceInAir;
 	}
 }

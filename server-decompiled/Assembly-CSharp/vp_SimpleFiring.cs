@@ -1,17 +1,17 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001640 RID: 5696
+// Token: 0x02001645 RID: 5701
 public class vp_SimpleFiring : MonoBehaviour
 {
-	// Token: 0x0600B25D RID: 45661 RVA: 0x0042A01D File Offset: 0x0042821D
+	// Token: 0x0600B296 RID: 45718 RVA: 0x0042C7FD File Offset: 0x0042A9FD
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Awake()
 	{
 		this.m_Player = (vp_PlayerEventHandler)base.transform.root.GetComponentInChildren(typeof(vp_PlayerEventHandler));
 	}
 
-	// Token: 0x0600B25E RID: 45662 RVA: 0x0042A044 File Offset: 0x00428244
+	// Token: 0x0600B297 RID: 45719 RVA: 0x0042C824 File Offset: 0x0042AA24
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnEnable()
 	{
@@ -21,7 +21,7 @@ public class vp_SimpleFiring : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600B25F RID: 45663 RVA: 0x0042A060 File Offset: 0x00428260
+	// Token: 0x0600B298 RID: 45720 RVA: 0x0042C840 File Offset: 0x0042AA40
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnDisable()
 	{
@@ -31,7 +31,7 @@ public class vp_SimpleFiring : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600B260 RID: 45664 RVA: 0x0042A07C File Offset: 0x0042827C
+	// Token: 0x0600B299 RID: 45721 RVA: 0x0042C85C File Offset: 0x0042AA5C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Update()
 	{
@@ -41,7 +41,7 @@ public class vp_SimpleFiring : MonoBehaviour
 		}
 	}
 
-	// Token: 0x040085F4 RID: 34292
+	// Token: 0x04008618 RID: 34328
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_PlayerEventHandler m_Player;

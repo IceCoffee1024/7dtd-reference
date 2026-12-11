@@ -3,16 +3,16 @@ using System.Collections.Generic;
 
 namespace Challenges
 {
-	// Token: 0x02001974 RID: 6516
+	// Token: 0x02001986 RID: 6534
 	public class RequirementGroupPhase
 	{
-		// Token: 0x0600C8DE RID: 51422 RVA: 0x00496DD2 File Offset: 0x00494FD2
+		// Token: 0x0600C94E RID: 51534 RVA: 0x0049A0AE File Offset: 0x004982AE
 		public void AddChallengeObjective(BaseChallengeObjective obj)
 		{
 			this.RequirementObjectiveList.Add(obj);
 		}
 
-		// Token: 0x0600C8DF RID: 51423 RVA: 0x00496DE0 File Offset: 0x00494FE0
+		// Token: 0x0600C94F RID: 51535 RVA: 0x0049A0BC File Offset: 0x004982BC
 		public void AddHooks()
 		{
 			for (int i = 0; i < this.RequirementObjectiveList.Count; i++)
@@ -24,7 +24,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C8E0 RID: 51424 RVA: 0x00496E2C File Offset: 0x0049502C
+		// Token: 0x0600C950 RID: 51536 RVA: 0x0049A108 File Offset: 0x00498308
 		public bool HandleCheckStatus()
 		{
 			bool flag = false;
@@ -39,7 +39,7 @@ namespace Challenges
 			return flag;
 		}
 
-		// Token: 0x0600C8E1 RID: 51425 RVA: 0x00496E78 File Offset: 0x00495078
+		// Token: 0x0600C951 RID: 51537 RVA: 0x0049A154 File Offset: 0x00498354
 		public void HandleRemoveHooks()
 		{
 			for (int i = 0; i < this.RequirementObjectiveList.Count; i++)
@@ -48,7 +48,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C8E2 RID: 51426 RVA: 0x00496EAC File Offset: 0x004950AC
+		// Token: 0x0600C952 RID: 51538 RVA: 0x0049A188 File Offset: 0x00498388
 		public void ResetComplete()
 		{
 			this.IsComplete = false;
@@ -58,7 +58,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C8E3 RID: 51427 RVA: 0x00496EE8 File Offset: 0x004950E8
+		// Token: 0x0600C953 RID: 51539 RVA: 0x0049A1C4 File Offset: 0x004983C4
 		public virtual void UpdateStatus()
 		{
 			for (int i = 0; i < this.RequirementObjectiveList.Count; i++)
@@ -67,7 +67,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C8E4 RID: 51428 RVA: 0x00496F1C File Offset: 0x0049511C
+		// Token: 0x0600C954 RID: 51540 RVA: 0x0049A1F8 File Offset: 0x004983F8
 		public void Clone(RequirementGroupPhase phase)
 		{
 			for (int i = 0; i < phase.RequirementObjectiveList.Count; i++)
@@ -81,7 +81,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C8E5 RID: 51429 RVA: 0x00496F70 File Offset: 0x00495170
+		// Token: 0x0600C955 RID: 51541 RVA: 0x0049A24C File Offset: 0x0049844C
 		public RequirementGroupPhase Clone()
 		{
 			RequirementGroupPhase requirementGroupPhase = new RequirementGroupPhase();
@@ -97,7 +97,7 @@ namespace Challenges
 			return requirementGroupPhase;
 		}
 
-		// Token: 0x0600C8E6 RID: 51430 RVA: 0x00496FCC File Offset: 0x004951CC
+		// Token: 0x0600C956 RID: 51542 RVA: 0x0049A2A8 File Offset: 0x004984A8
 		public Recipe GetItemRecipe()
 		{
 			for (int i = 0; i < this.RequirementObjectiveList.Count; i++)
@@ -111,10 +111,10 @@ namespace Challenges
 			return null;
 		}
 
-		// Token: 0x04009741 RID: 38721
+		// Token: 0x040097AC RID: 38828
 		public List<BaseChallengeObjective> RequirementObjectiveList = new List<BaseChallengeObjective>();
 
-		// Token: 0x04009742 RID: 38722
+		// Token: 0x040097AD RID: 38829
 		public bool IsComplete;
 	}
 }

@@ -4,11 +4,11 @@ using MusicUtils.Enums;
 
 namespace DynamicMusic.Legacy
 {
-	// Token: 0x02001AF4 RID: 6900
+	// Token: 0x02001B06 RID: 6918
 	public class StreamerMaster
 	{
-		// Token: 0x17001A37 RID: 6711
-		// (get) Token: 0x0600CFDB RID: 53211 RVA: 0x004B3957 File Offset: 0x004B1B57
+		// Token: 0x17001A4D RID: 6733
+		// (get) Token: 0x0600D04B RID: 53323 RVA: 0x004B6C8F File Offset: 0x004B4E8F
 		public bool IsReplacementNecessary
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -18,13 +18,13 @@ namespace DynamicMusic.Legacy
 			}
 		}
 
-		// Token: 0x0600CFDC RID: 53212 RVA: 0x004B397D File Offset: 0x004B1B7D
+		// Token: 0x0600D04C RID: 53324 RVA: 0x004B6CB5 File Offset: 0x004B4EB5
 		public static StreamerMaster Create()
 		{
 			return new StreamerMaster();
 		}
 
-		// Token: 0x0600CFDD RID: 53213 RVA: 0x004B3984 File Offset: 0x004B1B84
+		// Token: 0x0600D04D RID: 53325 RVA: 0x004B6CBC File Offset: 0x004B4EBC
 		public static void Init(DynamicMusicManager _dynamicMusicManager)
 		{
 			_dynamicMusicManager.StreamerMaster = StreamerMaster.Create();
@@ -32,7 +32,7 @@ namespace DynamicMusic.Legacy
 			StreamerMaster.Streamers = new EnumDictionary<ThreatLevelLegacyType, Queue<ThreatLevelStreamer>>();
 		}
 
-		// Token: 0x0600CFDE RID: 53214 RVA: 0x004B39A8 File Offset: 0x004B1BA8
+		// Token: 0x0600D04E RID: 53326 RVA: 0x004B6CE0 File Offset: 0x004B4EE0
 		public void Tick()
 		{
 			LayerReserve.Tick();
@@ -59,7 +59,7 @@ namespace DynamicMusic.Legacy
 			}
 		}
 
-		// Token: 0x0600CFDF RID: 53215 RVA: 0x004B3A1C File Offset: 0x004B1C1C
+		// Token: 0x0600D04F RID: 53327 RVA: 0x004B6D54 File Offset: 0x004B4F54
 		public void Play()
 		{
 			if (StreamerMaster.currentStreamer != null)
@@ -68,7 +68,7 @@ namespace DynamicMusic.Legacy
 			}
 		}
 
-		// Token: 0x0600CFE0 RID: 53216 RVA: 0x004B3A2F File Offset: 0x004B1C2F
+		// Token: 0x0600D050 RID: 53328 RVA: 0x004B6D67 File Offset: 0x004B4F67
 		public void Pause()
 		{
 			if (StreamerMaster.currentStreamer != null)
@@ -77,7 +77,7 @@ namespace DynamicMusic.Legacy
 			}
 		}
 
-		// Token: 0x0600CFE1 RID: 53217 RVA: 0x004B3A42 File Offset: 0x004B1C42
+		// Token: 0x0600D051 RID: 53329 RVA: 0x004B6D7A File Offset: 0x004B4F7A
 		public void UnPause()
 		{
 			if (StreamerMaster.currentStreamer != null)
@@ -86,7 +86,7 @@ namespace DynamicMusic.Legacy
 			}
 		}
 
-		// Token: 0x0600CFE2 RID: 53218 RVA: 0x004B3A55 File Offset: 0x004B1C55
+		// Token: 0x0600D052 RID: 53330 RVA: 0x004B6D8D File Offset: 0x004B4F8D
 		public void Stop()
 		{
 			if (StreamerMaster.currentStreamer != null && (StreamerMaster.currentStreamer.IsPlaying || StreamerMaster.currentStreamer.IsPaused))
@@ -96,7 +96,7 @@ namespace DynamicMusic.Legacy
 			}
 		}
 
-		// Token: 0x0600CFE3 RID: 53219 RVA: 0x004B3A86 File Offset: 0x004B1C86
+		// Token: 0x0600D053 RID: 53331 RVA: 0x004B6DBE File Offset: 0x004B4FBE
 		public void Cleanup()
 		{
 			if (StreamerMaster.currentStreamer != null)
@@ -111,7 +111,7 @@ namespace DynamicMusic.Legacy
 			}
 		}
 
-		// Token: 0x0600CFE4 RID: 53220 RVA: 0x004B3AB8 File Offset: 0x004B1CB8
+		// Token: 0x0600D054 RID: 53332 RVA: 0x004B6DF0 File Offset: 0x004B4FF0
 		public void ReplaceCurrentStreamer()
 		{
 			if (StreamerMaster.currentStreamer != null)
@@ -137,15 +137,15 @@ namespace DynamicMusic.Legacy
 			queue.Enqueue(ThreatLevelStreamer.Create(ThreatLevelLegacyType.Exploration));
 		}
 
-		// Token: 0x04009D5F RID: 40287
+		// Token: 0x04009DCA RID: 40394
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static EnumDictionary<ThreatLevelLegacyType, Queue<ThreatLevelStreamer>> Streamers;
 
-		// Token: 0x04009D60 RID: 40288
+		// Token: 0x04009DCB RID: 40395
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DynamicMusicManager dynamicMusicManager;
 
-		// Token: 0x04009D61 RID: 40289
+		// Token: 0x04009DCC RID: 40396
 		public static ThreatLevelStreamer currentStreamer;
 	}
 }

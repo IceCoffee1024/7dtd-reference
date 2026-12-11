@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine.Rendering.PostProcessing;
 
-// Token: 0x0200139C RID: 5020
+// Token: 0x020013A1 RID: 5025
 public sealed class ScreenEffectsProxyRenderer : PostProcessEffectRendererProxy<ScreenEffectsProxy>
 {
-	// Token: 0x06009D90 RID: 40336 RVA: 0x003B8B78 File Offset: 0x003B6D78
+	// Token: 0x06009DC9 RID: 40393 RVA: 0x003BB0D4 File Offset: 0x003B92D4
 	public override void AddSubRenderersTo(List<PostProcessEffectRenderer> renderList)
 	{
 		foreach (ScreenEffects.ScreenEffect screenEffect in ScreenEffects.Instance.activeEffects)

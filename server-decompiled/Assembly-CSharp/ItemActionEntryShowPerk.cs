@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000D82 RID: 3458
+// Token: 0x02000D83 RID: 3459
 [Preserve]
 public class ItemActionEntryShowPerk : BaseItemActionEntry
 {
-	// Token: 0x0600685E RID: 26718 RVA: 0x00297120 File Offset: 0x00295320
+	// Token: 0x06006880 RID: 26752 RVA: 0x00298594 File Offset: 0x00296794
 	public ItemActionEntryShowPerk(XUiController _controller, RecipeUnlockData _unlockData)
 		: base(_controller, "OVERRIDDEN BELOW", "OVERRIDDEN BELOW", BaseItemActionEntry.GamepadShortCut.DPadUp, "crafting/craft_click_craft", "ui/ui_denied")
 	{
@@ -34,13 +34,13 @@ public class ItemActionEntryShowPerk : BaseItemActionEntry
 		}
 	}
 
-	// Token: 0x0600685F RID: 26719 RVA: 0x0029570E File Offset: 0x0029390E
+	// Token: 0x06006881 RID: 26753 RVA: 0x00296AFE File Offset: 0x00294CFE
 	public override void RefreshEnabled()
 	{
 		base.Enabled = true;
 	}
 
-	// Token: 0x06006860 RID: 26720 RVA: 0x002971E8 File Offset: 0x002953E8
+	// Token: 0x06006882 RID: 26754 RVA: 0x0029865C File Offset: 0x0029685C
 	public override void OnActivated()
 	{
 		XUi xui = base.ItemController.xui;
@@ -66,7 +66,7 @@ public class ItemActionEntryShowPerk : BaseItemActionEntry
 		}
 	}
 
-	// Token: 0x04005070 RID: 20592
+	// Token: 0x04005083 RID: 20611
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly RecipeUnlockData unlockData;
 }

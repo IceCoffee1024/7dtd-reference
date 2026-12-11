@@ -2,12 +2,12 @@
 using System.Runtime.CompilerServices;
 using UnityEngine.Scripting;
 
-// Token: 0x02000836 RID: 2102
+// Token: 0x02000837 RID: 2103
 [Preserve]
 public class NetPackagePlayerLogin : NetPackage
 {
-	// Token: 0x1700068D RID: 1677
-	// (get) Token: 0x06003D4D RID: 15693 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x1700068C RID: 1676
+	// (get) Token: 0x06003D6C RID: 15724 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedBeforeAuth
 	{
 		get
@@ -16,7 +16,7 @@ public class NetPackagePlayerLogin : NetPackage
 		}
 	}
 
-	// Token: 0x06003D4E RID: 15694 RVA: 0x00186C9A File Offset: 0x00184E9A
+	// Token: 0x06003D6D RID: 15725 RVA: 0x00187546 File Offset: 0x00185746
 	public NetPackagePlayerLogin Setup(string _playerName, [TupleElementNames(new string[] { "userId", "token" })] ValueTuple<PlatformUserIdentifierAbs, string> _platformUserAndToken, [TupleElementNames(new string[] { "userId", "token" })] ValueTuple<PlatformUserIdentifierAbs, string> _crossplatformUserAndToken, string _version, string _compVersion, ulong _discordUserId)
 	{
 		this.playerName = _playerName;
@@ -28,7 +28,7 @@ public class NetPackagePlayerLogin : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003D4F RID: 15695 RVA: 0x00186CCC File Offset: 0x00184ECC
+	// Token: 0x06003D6E RID: 15726 RVA: 0x00187578 File Offset: 0x00185778
 	public override void read(PooledBinaryReader _br)
 	{
 		Log.Out("NPPL.Read");
@@ -40,7 +40,7 @@ public class NetPackagePlayerLogin : NetPackage
 		this.discordUserId = _br.ReadUInt64();
 	}
 
-	// Token: 0x06003D50 RID: 15696 RVA: 0x00186D48 File Offset: 0x00184F48
+	// Token: 0x06003D6F RID: 15727 RVA: 0x001875F4 File Offset: 0x001857F4
 	public override void write(PooledBinaryWriter _bw)
 	{
 		Log.Out("NPPL.Write");
@@ -55,14 +55,14 @@ public class NetPackagePlayerLogin : NetPackage
 		_bw.Write(this.discordUserId);
 	}
 
-	// Token: 0x06003D51 RID: 15697 RVA: 0x00186DEE File Offset: 0x00184FEE
+	// Token: 0x06003D70 RID: 15728 RVA: 0x0018769A File Offset: 0x0018589A
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		_callbacks.PlayerLoginRPC(base.Sender, this.playerName, this.platformUserAndToken, this.crossplatformUserAndToken, this.compVersion, this.discordUserId);
 	}
 
-	// Token: 0x1700068E RID: 1678
-	// (get) Token: 0x06003D52 RID: 15698 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x1700068D RID: 1677
+	// (get) Token: 0x06003D71 RID: 15729 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -71,29 +71,29 @@ public class NetPackagePlayerLogin : NetPackage
 		}
 	}
 
-	// Token: 0x040031D1 RID: 12753
+	// Token: 0x040031E3 RID: 12771
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string playerName;
 
-	// Token: 0x040031D2 RID: 12754
+	// Token: 0x040031E4 RID: 12772
 	[TupleElementNames(new string[] { "userId", "token" })]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ValueTuple<PlatformUserIdentifierAbs, string> platformUserAndToken;
 
-	// Token: 0x040031D3 RID: 12755
+	// Token: 0x040031E5 RID: 12773
 	[TupleElementNames(new string[] { "userId", "token" })]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ValueTuple<PlatformUserIdentifierAbs, string> crossplatformUserAndToken;
 
-	// Token: 0x040031D4 RID: 12756
+	// Token: 0x040031E6 RID: 12774
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string version;
 
-	// Token: 0x040031D5 RID: 12757
+	// Token: 0x040031E7 RID: 12775
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string compVersion;
 
-	// Token: 0x040031D6 RID: 12758
+	// Token: 0x040031E8 RID: 12776
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ulong discordUserId;
 }

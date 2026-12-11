@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x0200086E RID: 2158
+// Token: 0x0200086F RID: 2159
 [Preserve]
 public class NetPackageEntityAttach : NetPackage
 {
-	// Token: 0x06003E73 RID: 15987 RVA: 0x0018C495 File Offset: 0x0018A695
+	// Token: 0x06003E92 RID: 16018 RVA: 0x0018CD59 File Offset: 0x0018AF59
 	public NetPackageEntityAttach Setup(NetPackageEntityAttach.AttachType _attachType, int _riderId, int _vehicleId, int _slot)
 	{
 		this.attachType = _attachType;
@@ -15,7 +15,7 @@ public class NetPackageEntityAttach : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003E74 RID: 15988 RVA: 0x0018C4B5 File Offset: 0x0018A6B5
+	// Token: 0x06003E93 RID: 16019 RVA: 0x0018CD79 File Offset: 0x0018AF79
 	public override void read(PooledBinaryReader _br)
 	{
 		this.attachType = (NetPackageEntityAttach.AttachType)_br.ReadByte();
@@ -24,7 +24,7 @@ public class NetPackageEntityAttach : NetPackage
 		this.slot = (int)_br.ReadInt16();
 	}
 
-	// Token: 0x06003E75 RID: 15989 RVA: 0x0018C4E7 File Offset: 0x0018A6E7
+	// Token: 0x06003E94 RID: 16020 RVA: 0x0018CDAB File Offset: 0x0018AFAB
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -34,7 +34,7 @@ public class NetPackageEntityAttach : NetPackage
 		_bw.Write((short)this.slot);
 	}
 
-	// Token: 0x06003E76 RID: 15990 RVA: 0x0018C524 File Offset: 0x0018A724
+	// Token: 0x06003E95 RID: 16021 RVA: 0x0018CDE8 File Offset: 0x0018AFE8
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -86,32 +86,32 @@ public class NetPackageEntityAttach : NetPackage
 		}
 	}
 
-	// Token: 0x040032B9 RID: 12985
+	// Token: 0x040032CB RID: 13003
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int riderId;
 
-	// Token: 0x040032BA RID: 12986
+	// Token: 0x040032CC RID: 13004
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int vehicleId;
 
-	// Token: 0x040032BB RID: 12987
+	// Token: 0x040032CD RID: 13005
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int slot;
 
-	// Token: 0x040032BC RID: 12988
+	// Token: 0x040032CE RID: 13006
 	[PublicizedFrom(EAccessModifier.Private)]
 	public NetPackageEntityAttach.AttachType attachType;
 
-	// Token: 0x0200086F RID: 2159
+	// Token: 0x02000870 RID: 2160
 	public enum AttachType : byte
 	{
-		// Token: 0x040032BE RID: 12990
+		// Token: 0x040032D0 RID: 13008
 		AttachServer,
-		// Token: 0x040032BF RID: 12991
+		// Token: 0x040032D1 RID: 13009
 		AttachClient,
-		// Token: 0x040032C0 RID: 12992
+		// Token: 0x040032D2 RID: 13010
 		DetachServer,
-		// Token: 0x040032C1 RID: 12993
+		// Token: 0x040032D3 RID: 13011
 		DetachClient
 	}
 }

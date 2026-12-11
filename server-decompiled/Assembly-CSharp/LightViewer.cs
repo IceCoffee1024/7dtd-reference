@@ -2,29 +2,29 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02001282 RID: 4738
+// Token: 0x02001287 RID: 4743
 public class LightViewer : MonoBehaviour
 {
-	// Token: 0x0600964D RID: 38477 RVA: 0x0038CA8E File Offset: 0x0038AC8E
+	// Token: 0x06009682 RID: 38530 RVA: 0x0038ED4A File Offset: 0x0038CF4A
 	public static void SetEnabled(bool _on)
 	{
 		LightViewer.IsEnabled = _on;
 		LightLOD.DebugViewDistance = (_on ? float.MaxValue : 0f);
 	}
 
-	// Token: 0x0600964E RID: 38478 RVA: 0x0038CAAA File Offset: 0x0038ACAA
+	// Token: 0x06009683 RID: 38531 RVA: 0x0038ED66 File Offset: 0x0038CF66
 	public void OnDestroy()
 	{
 		this.Disable();
 	}
 
-	// Token: 0x0600964F RID: 38479 RVA: 0x0038CAB2 File Offset: 0x0038ACB2
+	// Token: 0x06009684 RID: 38532 RVA: 0x0038ED6E File Offset: 0x0038CF6E
 	public void SetUpdateFrequency(float _updateFrequency)
 	{
 		this.updateFrequency = _updateFrequency;
 	}
 
-	// Token: 0x06009650 RID: 38480 RVA: 0x0038CABC File Offset: 0x0038ACBC
+	// Token: 0x06009685 RID: 38533 RVA: 0x0038ED78 File Offset: 0x0038CF78
 	public void Disable()
 	{
 		for (int i = 0; i < this.spheres.Count; i++)
@@ -36,7 +36,7 @@ public class LightViewer : MonoBehaviour
 		this.allLights = null;
 	}
 
-	// Token: 0x06009651 RID: 38481 RVA: 0x0038CB08 File Offset: 0x0038AD08
+	// Token: 0x06009686 RID: 38534 RVA: 0x0038EDC4 File Offset: 0x0038CFC4
 	public void TurnOnAllLights()
 	{
 		foreach (KeyValuePair<Light, bool> keyValuePair in this.lightsOn)
@@ -49,7 +49,7 @@ public class LightViewer : MonoBehaviour
 		this.lightsOn.Clear();
 	}
 
-	// Token: 0x06009652 RID: 38482 RVA: 0x0038CB84 File Offset: 0x0038AD84
+	// Token: 0x06009687 RID: 38535 RVA: 0x0038EE40 File Offset: 0x0038D040
 	public void TurnOffAllLights()
 	{
 		if (this.allLights == null)
@@ -67,7 +67,7 @@ public class LightViewer : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009653 RID: 38483 RVA: 0x0038CC04 File Offset: 0x0038AE04
+	// Token: 0x06009688 RID: 38536 RVA: 0x0038EEC0 File Offset: 0x0038D0C0
 	public void Update()
 	{
 		if (this.lightsOn.Count > 0)
@@ -200,83 +200,83 @@ public class LightViewer : MonoBehaviour
 		}
 	}
 
-	// Token: 0x040070CC RID: 28876
+	// Token: 0x040070EE RID: 28910
 	public static bool IsEnabled;
 
-	// Token: 0x040070CD RID: 28877
+	// Token: 0x040070EF RID: 28911
 	public static bool IsAllOff;
 
-	// Token: 0x040070CE RID: 28878
+	// Token: 0x040070F0 RID: 28912
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Light[] allLights;
 
-	// Token: 0x040070CF RID: 28879
+	// Token: 0x040070F1 RID: 28913
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Dictionary<Light, bool> lightsOn = new Dictionary<Light, bool>();
 
-	// Token: 0x040070D0 RID: 28880
+	// Token: 0x040070F2 RID: 28914
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public List<GameObject> spheres = new List<GameObject>();
 
-	// Token: 0x040070D1 RID: 28881
+	// Token: 0x040070F3 RID: 28915
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public GameObject sourceSphereClear;
 
-	// Token: 0x040070D2 RID: 28882
+	// Token: 0x040070F4 RID: 28916
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public GameObject sourceSphereInc;
 
-	// Token: 0x040070D3 RID: 28883
+	// Token: 0x040070F5 RID: 28917
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public GameObject sourceSphereInvInc;
 
-	// Token: 0x040070D4 RID: 28884
+	// Token: 0x040070F6 RID: 28918
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public GameObject sourceSphereColor;
 
-	// Token: 0x040070D5 RID: 28885
+	// Token: 0x040070F7 RID: 28919
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public GameObject sourceSphereInvColor;
 
-	// Token: 0x040070D6 RID: 28886
+	// Token: 0x040070F8 RID: 28920
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public GameObject sourceSphereNoShadowColor;
 
-	// Token: 0x040070D7 RID: 28887
+	// Token: 0x040070F9 RID: 28921
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public GameObject sourceSphereNoShadowInvColor;
 
-	// Token: 0x040070D8 RID: 28888
+	// Token: 0x040070FA RID: 28922
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float timeLastGathered;
 
-	// Token: 0x040070D9 RID: 28889
+	// Token: 0x040070FB RID: 28923
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float updateFrequency = 1f;
 
-	// Token: 0x040070DA RID: 28890
+	// Token: 0x040070FC RID: 28924
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 prevCameraPos;
 
-	// Token: 0x040070DB RID: 28891
+	// Token: 0x040070FD RID: 28925
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public List<Light> noShadowList;
 
-	// Token: 0x040070DC RID: 28892
+	// Token: 0x040070FE RID: 28926
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public List<Light> shadowList;

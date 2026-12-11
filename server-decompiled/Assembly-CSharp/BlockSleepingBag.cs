@@ -7,7 +7,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockSleepingBag : BlockSiblingRemove
 {
-	// Token: 0x0600093D RID: 2365 RVA: 0x0004044C File Offset: 0x0003E64C
+	// Token: 0x06000942 RID: 2370 RVA: 0x000403E4 File Offset: 0x0003E5E4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i rotationToAddVector(int _rotation)
 	{
@@ -26,7 +26,7 @@ public class BlockSleepingBag : BlockSiblingRemove
 		}
 	}
 
-	// Token: 0x0600093E RID: 2366 RVA: 0x0004049C File Offset: 0x0003E69C
+	// Token: 0x06000943 RID: 2371 RVA: 0x00040434 File Offset: 0x0003E634
 	public override bool CanPlaceBlockAt(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, bool _bOmitCollideCheck = false)
 	{
 		if (!base.CanPlaceBlockAt(_world, _blockPos, _blockValue, _bOmitCollideCheck))
@@ -49,7 +49,7 @@ public class BlockSleepingBag : BlockSiblingRemove
 		return !block3.isair && !block4.isair && block3.Block.blockMaterial.StabilitySupport && block4.Block.blockMaterial.StabilitySupport;
 	}
 
-	// Token: 0x0600093F RID: 2367 RVA: 0x00040580 File Offset: 0x0003E780
+	// Token: 0x06000944 RID: 2372 RVA: 0x00040518 File Offset: 0x0003E718
 	public override void PlaceBlock(WorldBase _world, BlockPlacement.Result _bpResult, EntityAlive _ea)
 	{
 		base.PlaceBlock(_world, _bpResult, _ea);
@@ -71,7 +71,7 @@ public class BlockSleepingBag : BlockSiblingRemove
 		}
 	}
 
-	// Token: 0x06000940 RID: 2368 RVA: 0x0004061C File Offset: 0x0003E81C
+	// Token: 0x06000945 RID: 2373 RVA: 0x000405B4 File Offset: 0x0003E7B4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PlatformUserIdentifierAbs GetOwningPlayer(Vector3i _blockPos, out bool _ownedByOtherPlayer)
 	{
@@ -87,7 +87,7 @@ public class BlockSleepingBag : BlockSiblingRemove
 		return null;
 	}
 
-	// Token: 0x06000941 RID: 2369 RVA: 0x000406A8 File Offset: 0x0003E8A8
+	// Token: 0x06000946 RID: 2374 RVA: 0x00040640 File Offset: 0x0003E840
 	public override string GetActivationText(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		bool flag;
@@ -99,7 +99,7 @@ public class BlockSleepingBag : BlockSiblingRemove
 		return string.Format(Localization.Get("sleepingBagOwnership", false, null), this.GetLocalizedBlockName(), GameUtils.SafeStringFormat(GameManager.Instance.GetPersistentPlayerList().GetPlayerData(owningPlayer).PlayerName.DisplayName));
 	}
 
-	// Token: 0x06000942 RID: 2370 RVA: 0x00040704 File Offset: 0x0003E904
+	// Token: 0x06000947 RID: 2375 RVA: 0x0004069C File Offset: 0x0003E89C
 	public override bool OnBlockActivated(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityPlayerLocal _player)
 	{
 		bool flag;

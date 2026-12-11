@@ -1,11 +1,11 @@
 ﻿using System;
 
-// Token: 0x02000AA8 RID: 2728
+// Token: 0x02000AAA RID: 2730
 public interface ISignRenderingDataUpdateListener
 {
-	// Token: 0x060051C9 RID: 20937
+	// Token: 0x060051EC RID: 20972
 	void HandleRenderingDataUpdate();
 
-	// Token: 0x060051CA RID: 20938
+	// Token: 0x060051ED RID: 20973
 	void HandleSignDataRemoved();
 }

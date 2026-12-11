@@ -7,13 +7,13 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockSwitch : BlockPowered
 {
-	// Token: 0x06000974 RID: 2420 RVA: 0x000417F8 File Offset: 0x0003F9F8
+	// Token: 0x06000979 RID: 2425 RVA: 0x00041790 File Offset: 0x0003F990
 	public BlockSwitch()
 	{
 		this.HasTileEntity = true;
 	}
 
-	// Token: 0x06000975 RID: 2421 RVA: 0x00041850 File Offset: 0x0003FA50
+	// Token: 0x0600097A RID: 2426 RVA: 0x000417E8 File Offset: 0x0003F9E8
 	public override string GetActivationText(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		PlayerActionsLocal playerInput = ((EntityPlayerLocal)_entityFocusing).playerInput;
@@ -25,7 +25,7 @@ public class BlockSwitch : BlockPowered
 		return string.Format(Localization.Get("useSwitchLightOn", false, null), text);
 	}
 
-	// Token: 0x06000976 RID: 2422 RVA: 0x000418C4 File Offset: 0x0003FAC4
+	// Token: 0x0600097B RID: 2427 RVA: 0x0004185C File Offset: 0x0003FA5C
 	public override bool OnBlockActivated(string _commandName, WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityPlayerLocal _player)
 	{
 		if (!(_commandName == "light"))
@@ -48,7 +48,7 @@ public class BlockSwitch : BlockPowered
 		}
 	}
 
-	// Token: 0x06000977 RID: 2423 RVA: 0x00041920 File Offset: 0x0003FB20
+	// Token: 0x0600097C RID: 2428 RVA: 0x000418B8 File Offset: 0x0003FAB8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool updateState(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, bool _bChangeState = false)
 	{
@@ -114,14 +114,14 @@ public class BlockSwitch : BlockPowered
 		return true;
 	}
 
-	// Token: 0x06000978 RID: 2424 RVA: 0x00041B2E File Offset: 0x0003FD2E
+	// Token: 0x0600097D RID: 2429 RVA: 0x00041AC6 File Offset: 0x0003FCC6
 	public override void OnBlockEntityTransformAfterActivated(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, BlockEntityData _ebcd)
 	{
 		base.OnBlockEntityTransformAfterActivated(_world, _blockPos, _blockValue, _ebcd);
 		this.updateState(_world, _blockPos, _blockValue, false);
 	}
 
-	// Token: 0x06000979 RID: 2425 RVA: 0x00041B48 File Offset: 0x0003FD48
+	// Token: 0x0600097E RID: 2430 RVA: 0x00041AE0 File Offset: 0x0003FCE0
 	public override void OnBlockValueChanged(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _oldBlockValue, BlockValue _newBlockValue)
 	{
 		base.OnBlockValueChanged(_world, _chunk, _blockPos, _oldBlockValue, _newBlockValue);
@@ -130,13 +130,13 @@ public class BlockSwitch : BlockPowered
 		this.updateAnimState(blockEntity, BlockSwitch.IsSwitchOn(_newBlockValue.meta), _newBlockValue);
 	}
 
-	// Token: 0x0600097A RID: 2426 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x0600097F RID: 2431 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool HasBlockActivationCommands(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		return true;
 	}
 
-	// Token: 0x0600097B RID: 2427 RVA: 0x00041B98 File Offset: 0x0003FD98
+	// Token: 0x06000980 RID: 2432 RVA: 0x00041B30 File Offset: 0x0003FD30
 	public override BlockActivationCommand[] GetBlockActivationCommands(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		bool flag = _world.IsMyLandProtectedBlock(_blockPos, _world.GetGameManager().GetPersistentLocalPlayer());
@@ -145,7 +145,7 @@ public class BlockSwitch : BlockPowered
 		return this.cmds;
 	}
 
-	// Token: 0x0600097C RID: 2428 RVA: 0x00041BF4 File Offset: 0x0003FDF4
+	// Token: 0x06000981 RID: 2433 RVA: 0x00041B8C File Offset: 0x0003FD8C
 	public override bool ActivateBlock(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, bool isOn, bool isPowered)
 	{
 		_blockValue.meta = (byte)(((int)_blockValue.meta & -3) | (isOn ? 2 : 0));
@@ -155,19 +155,19 @@ public class BlockSwitch : BlockPowered
 		return true;
 	}
 
-	// Token: 0x0600097D RID: 2429 RVA: 0x00041C50 File Offset: 0x0003FE50
+	// Token: 0x06000982 RID: 2434 RVA: 0x00041BE8 File Offset: 0x0003FDE8
 	public override TileEntityPowered CreateTileEntity(Chunk chunk)
 	{
 		return new TileEntityPoweredTrigger(chunk);
 	}
 
-	// Token: 0x0600097E RID: 2430 RVA: 0x0003AE93 File Offset: 0x00039093
+	// Token: 0x06000983 RID: 2435 RVA: 0x0003AE2B File Offset: 0x0003902B
 	public static bool IsSwitchOn(byte _metadata)
 	{
 		return (_metadata & 2) > 0;
 	}
 
-	// Token: 0x0600097F RID: 2431 RVA: 0x00041C58 File Offset: 0x0003FE58
+	// Token: 0x06000984 RID: 2436 RVA: 0x00041BF0 File Offset: 0x0003FDF0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateAnimState(BlockEntityData _ebcd, bool _bOpen, BlockValue _blockValue)
 	{
@@ -182,7 +182,7 @@ public class BlockSwitch : BlockPowered
 		}
 	}
 
-	// Token: 0x06000980 RID: 2432 RVA: 0x00041CAC File Offset: 0x0003FEAC
+	// Token: 0x06000985 RID: 2437 RVA: 0x00041C44 File Offset: 0x0003FE44
 	public override void ForceAnimationState(BlockValue _blockValue, BlockEntityData _ebcd)
 	{
 		Animator[] componentsInChildren;
@@ -204,7 +204,7 @@ public class BlockSwitch : BlockPowered
 		}
 	}
 
-	// Token: 0x040009C2 RID: 2498
+	// Token: 0x040009C4 RID: 2500
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new BlockActivationCommand[] cmds = new BlockActivationCommand[]
 	{

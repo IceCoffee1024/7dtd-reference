@@ -2,12 +2,12 @@
 using System.Collections.ObjectModel;
 using UnityEngine.Scripting;
 
-// Token: 0x0200078E RID: 1934
+// Token: 0x0200078F RID: 1935
 [Preserve]
 public class DuplicateUserIdAuthorizer : AuthorizerAbs
 {
-	// Token: 0x170005F2 RID: 1522
-	// (get) Token: 0x060039B3 RID: 14771 RVA: 0x001791E9 File Offset: 0x001773E9
+	// Token: 0x170005F1 RID: 1521
+	// (get) Token: 0x060039D2 RID: 14802 RVA: 0x00179A95 File Offset: 0x00177C95
 	public override int Order
 	{
 		get
@@ -16,8 +16,8 @@ public class DuplicateUserIdAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x170005F3 RID: 1523
-	// (get) Token: 0x060039B4 RID: 14772 RVA: 0x001791ED File Offset: 0x001773ED
+	// Token: 0x170005F2 RID: 1522
+	// (get) Token: 0x060039D3 RID: 14803 RVA: 0x00179A99 File Offset: 0x00177C99
 	public override string AuthorizerName
 	{
 		get
@@ -26,8 +26,8 @@ public class DuplicateUserIdAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x170005F4 RID: 1524
-	// (get) Token: 0x060039B5 RID: 14773 RVA: 0x000200DA File Offset: 0x0001E2DA
+	// Token: 0x170005F3 RID: 1523
+	// (get) Token: 0x060039D4 RID: 14804 RVA: 0x0001FF22 File Offset: 0x0001E122
 	public override string StateLocalizationKey
 	{
 		get
@@ -36,7 +36,7 @@ public class DuplicateUserIdAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x060039B6 RID: 14774 RVA: 0x001791F4 File Offset: 0x001773F4
+	// Token: 0x060039D5 RID: 14805 RVA: 0x00179AA0 File Offset: 0x00177CA0
 	public override ValueTuple<EAuthorizerSyncResult, GameUtils.KickPlayerData?> Authorize(ClientInfo _clientInfo)
 	{
 		ReadOnlyCollection<ClientInfo> list = SingletonMonoBehaviour<ConnectionManager>.Instance.Clients.List;

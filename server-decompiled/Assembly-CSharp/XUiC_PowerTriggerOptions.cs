@@ -5,13 +5,13 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FDC RID: 4060
+// Token: 0x02000FDE RID: 4062
 [Preserve]
 public class XUiC_PowerTriggerOptions : XUiController
 {
-	// Token: 0x17000F12 RID: 3858
-	// (get) Token: 0x06007FC1 RID: 32705 RVA: 0x00309A68 File Offset: 0x00307C68
-	// (set) Token: 0x06007FC2 RID: 32706 RVA: 0x00309A70 File Offset: 0x00307C70
+	// Token: 0x17000F15 RID: 3861
+	// (get) Token: 0x06007FE7 RID: 32743 RVA: 0x0030B2D4 File Offset: 0x003094D4
+	// (set) Token: 0x06007FE8 RID: 32744 RVA: 0x0030B2DC File Offset: 0x003094DC
 	public TileEntityPoweredTrigger TileEntity
 	{
 		get
@@ -24,16 +24,16 @@ public class XUiC_PowerTriggerOptions : XUiController
 		}
 	}
 
-	// Token: 0x17000F13 RID: 3859
-	// (get) Token: 0x06007FC3 RID: 32707 RVA: 0x00309A79 File Offset: 0x00307C79
-	// (set) Token: 0x06007FC4 RID: 32708 RVA: 0x00309A81 File Offset: 0x00307C81
+	// Token: 0x17000F16 RID: 3862
+	// (get) Token: 0x06007FE9 RID: 32745 RVA: 0x0030B2E5 File Offset: 0x003094E5
+	// (set) Token: 0x06007FEA RID: 32746 RVA: 0x0030B2ED File Offset: 0x003094ED
 	public XUiC_PowerTriggerWindowGroup Owner
 	{
 		get; [PublicizedFrom(EAccessModifier.Internal)]
 		set;
 	}
 
-	// Token: 0x06007FC5 RID: 32709 RVA: 0x00309A8C File Offset: 0x00307C8C
+	// Token: 0x06007FEB RID: 32747 RVA: 0x0030B2F8 File Offset: 0x003094F8
 	public override void Init()
 	{
 		base.Init();
@@ -99,7 +99,7 @@ public class XUiC_PowerTriggerOptions : XUiController
 		this.btnTargetAllies.ViewComponent.NavDownTarget = (this.btnTargetSelf.ViewComponent.NavDownTarget = (this.btnTargetStrangers.ViewComponent.NavDownTarget = (this.btnTargetZombies.ViewComponent.NavDownTarget = this.optionSelector1.ViewComponent)));
 	}
 
-	// Token: 0x06007FC6 RID: 32710 RVA: 0x00309F00 File Offset: 0x00308100
+	// Token: 0x06007FEC RID: 32748 RVA: 0x0030B76C File Offset: 0x0030996C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnTargetSelf_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -113,7 +113,7 @@ public class XUiC_PowerTriggerOptions : XUiController
 		this.TileEntity.TargetType &= -2;
 	}
 
-	// Token: 0x06007FC7 RID: 32711 RVA: 0x00309F5C File Offset: 0x0030815C
+	// Token: 0x06007FED RID: 32749 RVA: 0x0030B7C8 File Offset: 0x003099C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnTargetAllies_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -127,7 +127,7 @@ public class XUiC_PowerTriggerOptions : XUiController
 		this.TileEntity.TargetType &= -3;
 	}
 
-	// Token: 0x06007FC8 RID: 32712 RVA: 0x00309FB8 File Offset: 0x003081B8
+	// Token: 0x06007FEE RID: 32750 RVA: 0x0030B824 File Offset: 0x00309A24
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnTargetStrangers_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -141,7 +141,7 @@ public class XUiC_PowerTriggerOptions : XUiController
 		this.TileEntity.TargetType &= -5;
 	}
 
-	// Token: 0x06007FC9 RID: 32713 RVA: 0x0030A014 File Offset: 0x00308214
+	// Token: 0x06007FEF RID: 32751 RVA: 0x0030B880 File Offset: 0x00309A80
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnTargetZombies_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -155,14 +155,14 @@ public class XUiC_PowerTriggerOptions : XUiController
 		this.TileEntity.TargetType &= -9;
 	}
 
-	// Token: 0x06007FCA RID: 32714 RVA: 0x0030A06F File Offset: 0x0030826F
+	// Token: 0x06007FF0 RID: 32752 RVA: 0x0030B8DB File Offset: 0x00309ADB
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnOn_OnPress(XUiController _sender, int _mouseButton)
 	{
 		this.TileEntity.ResetTrigger();
 	}
 
-	// Token: 0x06007FCB RID: 32715 RVA: 0x0030A07C File Offset: 0x0030827C
+	// Token: 0x06007FF1 RID: 32753 RVA: 0x0030B8E8 File Offset: 0x00309AE8
 	public override void Update(float _dt)
 	{
 		if (GameManager.Instance == null && GameManager.Instance.World == null)
@@ -180,7 +180,7 @@ public class XUiC_PowerTriggerOptions : XUiController
 		base.Update(_dt);
 	}
 
-	// Token: 0x06007FCC RID: 32716 RVA: 0x0030A0F0 File Offset: 0x003082F0
+	// Token: 0x06007FF2 RID: 32754 RVA: 0x0030B95C File Offset: 0x00309B5C
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -192,7 +192,7 @@ public class XUiC_PowerTriggerOptions : XUiController
 		this.xui.CalloutWindow.EnableCallouts(XUiC_GamepadCalloutWindow.CalloutType.MenuShortcuts, 0f);
 	}
 
-	// Token: 0x06007FCD RID: 32717 RVA: 0x0030A154 File Offset: 0x00308354
+	// Token: 0x06007FF3 RID: 32755 RVA: 0x0030B9C0 File Offset: 0x00309BC0
 	public override void OnClose()
 	{
 		GameManager instance = GameManager.Instance;
@@ -207,7 +207,7 @@ public class XUiC_PowerTriggerOptions : XUiController
 		base.OnClose();
 	}
 
-	// Token: 0x06007FCE RID: 32718 RVA: 0x0030A1B4 File Offset: 0x003083B4
+	// Token: 0x06007FF4 RID: 32756 RVA: 0x0030BA20 File Offset: 0x00309C20
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetupSliders()
 	{
@@ -312,7 +312,7 @@ public class XUiC_PowerTriggerOptions : XUiController
 		}
 	}
 
-	// Token: 0x06007FCF RID: 32719 RVA: 0x0030A657 File Offset: 0x00308857
+	// Token: 0x06007FF5 RID: 32757 RVA: 0x0030BEC3 File Offset: 0x0030A0C3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OptionSelector1_OnSelectionChanged(XUiController _sender, int newSelectedIndex)
 	{
@@ -320,7 +320,7 @@ public class XUiC_PowerTriggerOptions : XUiController
 		this.TileEntity.ResetTrigger();
 	}
 
-	// Token: 0x06007FD0 RID: 32720 RVA: 0x0030A671 File Offset: 0x00308871
+	// Token: 0x06007FF6 RID: 32758 RVA: 0x0030BEDD File Offset: 0x0030A0DD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OptionSelector2_OnSelectionChanged(XUiController _sender, int newSelectedIndex)
 	{
@@ -328,91 +328,91 @@ public class XUiC_PowerTriggerOptions : XUiController
 		this.TileEntity.ResetTrigger();
 	}
 
-	// Token: 0x04005EE3 RID: 24291
+	// Token: 0x04005EF8 RID: 24312
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController windowIcon;
 
-	// Token: 0x04005EE4 RID: 24292
+	// Token: 0x04005EF9 RID: 24313
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController btnOn;
 
-	// Token: 0x04005EE5 RID: 24293
+	// Token: 0x04005EFA RID: 24314
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Button btnOn_Background;
 
-	// Token: 0x04005EE6 RID: 24294
+	// Token: 0x04005EFB RID: 24315
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label lblOnOff;
 
-	// Token: 0x04005EE7 RID: 24295
+	// Token: 0x04005EFC RID: 24316
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite sprOnOff;
 
-	// Token: 0x04005EE8 RID: 24296
+	// Token: 0x04005EFD RID: 24317
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController pnlTargeting;
 
-	// Token: 0x04005EE9 RID: 24297
+	// Token: 0x04005EFE RID: 24318
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string startTimeText;
 
-	// Token: 0x04005EEA RID: 24298
+	// Token: 0x04005EFF RID: 24319
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string endTimeText;
 
-	// Token: 0x04005EEB RID: 24299
+	// Token: 0x04005F00 RID: 24320
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color32 onColor = new Color32(250, byte.MaxValue, 163, byte.MaxValue);
 
-	// Token: 0x04005EEC RID: 24300
+	// Token: 0x04005F01 RID: 24321
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color32 offColor = Color.white;
 
-	// Token: 0x04005EED RID: 24301
+	// Token: 0x04005F02 RID: 24322
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController btnTargetSelf;
 
-	// Token: 0x04005EEE RID: 24302
+	// Token: 0x04005F03 RID: 24323
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController btnTargetAllies;
 
-	// Token: 0x04005EEF RID: 24303
+	// Token: 0x04005F04 RID: 24324
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController btnTargetStrangers;
 
-	// Token: 0x04005EF0 RID: 24304
+	// Token: 0x04005F05 RID: 24325
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController btnTargetZombies;
 
-	// Token: 0x04005EF1 RID: 24305
+	// Token: 0x04005F06 RID: 24326
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TileEntityPoweredTrigger tileEntity;
 
-	// Token: 0x04005EF3 RID: 24307
+	// Token: 0x04005F08 RID: 24328
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool lastOn;
 
-	// Token: 0x04005EF4 RID: 24308
+	// Token: 0x04005F09 RID: 24329
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_OptionsSelector optionSelector1;
 
-	// Token: 0x04005EF5 RID: 24309
+	// Token: 0x04005F0A RID: 24330
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_OptionsSelector optionSelector2;
 
-	// Token: 0x04005EF6 RID: 24310
+	// Token: 0x04005F0B RID: 24331
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_OptionsSelector optionSelector3;
 
-	// Token: 0x04005EF7 RID: 24311
+	// Token: 0x04005F0C RID: 24332
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<string> delayStrings = new List<string>();
 
-	// Token: 0x04005EF8 RID: 24312
+	// Token: 0x04005F0D RID: 24333
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<string> durationStrings = new List<string>();
 
-	// Token: 0x04005EF9 RID: 24313
+	// Token: 0x04005F0E RID: 24334
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float updateTime;
 }

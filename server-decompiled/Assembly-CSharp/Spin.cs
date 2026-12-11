@@ -5,7 +5,7 @@ using UnityEngine;
 [AddComponentMenu("NGUI/Examples/Spin")]
 public class Spin : MonoBehaviour
 {
-	// Token: 0x060001C3 RID: 451 RVA: 0x000107F1 File Offset: 0x0000E9F1
+	// Token: 0x060001C2 RID: 450 RVA: 0x00010625 File Offset: 0x0000E825
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
@@ -13,7 +13,7 @@ public class Spin : MonoBehaviour
 		this.mRb = base.GetComponent<Rigidbody>();
 	}
 
-	// Token: 0x060001C4 RID: 452 RVA: 0x0001080B File Offset: 0x0000EA0B
+	// Token: 0x060001C3 RID: 451 RVA: 0x0001063F File Offset: 0x0000E83F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -23,7 +23,7 @@ public class Spin : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060001C5 RID: 453 RVA: 0x00010835 File Offset: 0x0000EA35
+	// Token: 0x060001C4 RID: 452 RVA: 0x00010669 File Offset: 0x0000E869
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void FixedUpdate()
 	{
@@ -33,7 +33,7 @@ public class Spin : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060001C6 RID: 454 RVA: 0x00010850 File Offset: 0x0000EA50
+	// Token: 0x060001C5 RID: 453 RVA: 0x00010684 File Offset: 0x0000E884
 	public void ApplyDelta(float delta)
 	{
 		delta *= 360f;

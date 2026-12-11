@@ -4,16 +4,16 @@ using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
 
-// Token: 0x02001441 RID: 5185
+// Token: 0x02001446 RID: 5190
 public static class GCUtils
 {
-	// Token: 0x0600A260 RID: 41568 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600A299 RID: 41625 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void PreUnload()
 	{
 	}
 
-	// Token: 0x0600A261 RID: 41569 RVA: 0x003CF547 File Offset: 0x003CD747
+	// Token: 0x0600A29A RID: 41626 RVA: 0x003D1BCB File Offset: 0x003CFDCB
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void PostUnload()
 	{
@@ -21,13 +21,13 @@ public static class GCUtils
 		GC.Collect();
 	}
 
-	// Token: 0x0600A262 RID: 41570 RVA: 0x003CF553 File Offset: 0x003CD753
+	// Token: 0x0600A29B RID: 41627 RVA: 0x003D1BD7 File Offset: 0x003CFDD7
 	public static void UnloadAndCollectStart()
 	{
 		ThreadManager.StartCoroutine(GCUtils.UnloadAndCollectCo());
 	}
 
-	// Token: 0x0600A263 RID: 41571 RVA: 0x003CF560 File Offset: 0x003CD760
+	// Token: 0x0600A29C RID: 41628 RVA: 0x003D1BE4 File Offset: 0x003CFDE4
 	public static IEnumerator UnloadAndCollectCo()
 	{
 		Interlocked.Increment(ref GCUtils.m_working);
@@ -55,7 +55,7 @@ public static class GCUtils
 		yield break;
 	}
 
-	// Token: 0x0600A264 RID: 41572 RVA: 0x003CF568 File Offset: 0x003CD768
+	// Token: 0x0600A29D RID: 41629 RVA: 0x003D1BEC File Offset: 0x003CFDEC
 	public static IEnumerator WaitForIdle()
 	{
 		while (GCUtils.m_working > 0)
@@ -65,7 +65,7 @@ public static class GCUtils
 		yield break;
 	}
 
-	// Token: 0x04007A35 RID: 31285
+	// Token: 0x04007A59 RID: 31321
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int m_working;
 }

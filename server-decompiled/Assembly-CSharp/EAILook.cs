@@ -2,23 +2,23 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200044C RID: 1100
+// Token: 0x0200044B RID: 1099
 [Preserve]
 public class EAILook : EAIBase
 {
-	// Token: 0x06002167 RID: 8551 RVA: 0x000C99F5 File Offset: 0x000C7BF5
+	// Token: 0x06002171 RID: 8561 RVA: 0x000C9AE9 File Offset: 0x000C7CE9
 	public EAILook()
 	{
 		this.MutexBits = 1;
 	}
 
-	// Token: 0x06002168 RID: 8552 RVA: 0x000C9A04 File Offset: 0x000C7C04
+	// Token: 0x06002172 RID: 8562 RVA: 0x000C9AF8 File Offset: 0x000C7CF8
 	public override bool CanExecute()
 	{
 		return this.manager.lookTime > 0f && !this.theEntity.Jumping;
 	}
 
-	// Token: 0x06002169 RID: 8553 RVA: 0x000C9A28 File Offset: 0x000C7C28
+	// Token: 0x06002173 RID: 8563 RVA: 0x000C9B1C File Offset: 0x000C7D1C
 	public override void Start()
 	{
 		this.waitTicks = (int)(this.manager.lookTime * 20f);
@@ -29,7 +29,7 @@ public class EAILook : EAIBase
 		this.theEntity.moveHelper.Stop();
 	}
 
-	// Token: 0x0600216A RID: 8554 RVA: 0x000C9A8C File Offset: 0x000C7C8C
+	// Token: 0x06002174 RID: 8564 RVA: 0x000C9B80 File Offset: 0x000C7D80
 	public override bool Continue()
 	{
 		if (this.theEntity.bodyDamage.CurrentStun != EnumEntityStunType.None)
@@ -68,27 +68,27 @@ public class EAILook : EAIBase
 		return true;
 	}
 
-	// Token: 0x0600216B RID: 8555 RVA: 0x000C9BC7 File Offset: 0x000C7DC7
+	// Token: 0x06002175 RID: 8565 RVA: 0x000C9CBB File Offset: 0x000C7EBB
 	public override void Reset()
 	{
 		this.theEntity.SetLookPosition(Vector3.zero);
 	}
 
-	// Token: 0x0600216C RID: 8556 RVA: 0x000C9BD9 File Offset: 0x000C7DD9
+	// Token: 0x06002176 RID: 8566 RVA: 0x000C9CCD File Offset: 0x000C7ECD
 	public override string ToString()
 	{
 		return string.Format("{0}, wait {1}", base.ToString(), ((float)this.waitTicks / 20f).ToCultureInvariantString());
 	}
 
-	// Token: 0x04001709 RID: 5897
+	// Token: 0x0400170C RID: 5900
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int waitTicks;
 
-	// Token: 0x0400170A RID: 5898
+	// Token: 0x0400170D RID: 5901
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int lookAtTicks;
 
-	// Token: 0x0400170B RID: 5899
+	// Token: 0x0400170E RID: 5902
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int turnTicks;
 }

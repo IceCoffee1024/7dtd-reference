@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x02001329 RID: 4905
+// Token: 0x0200132E RID: 4910
 public class UpdateLightOnAllMaterials : UpdateLight
 {
-	// Token: 0x06009AC9 RID: 39625 RVA: 0x003AA80B File Offset: 0x003A8A0B
+	// Token: 0x06009B02 RID: 39682 RVA: 0x003ACD33 File Offset: 0x003AAF33
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnEnable()
 	{
@@ -14,7 +14,7 @@ public class UpdateLightOnAllMaterials : UpdateLight
 		}
 	}
 
-	// Token: 0x06009ACA RID: 39626 RVA: 0x003AA82C File Offset: 0x003A8A2C
+	// Token: 0x06009B03 RID: 39683 RVA: 0x003ACD54 File Offset: 0x003AAF54
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnDisable()
 	{

@@ -2,10 +2,10 @@
 
 namespace SharpEXR.ColorSpace
 {
-	// Token: 0x02001729 RID: 5929
+	// Token: 0x02001739 RID: 5945
 	public struct tMat3x3
 	{
-		// Token: 0x0600B940 RID: 47424 RVA: 0x004456F2 File Offset: 0x004438F2
+		// Token: 0x0600B9A6 RID: 47526 RVA: 0x0044877A File Offset: 0x0044697A
 		public void SetCol(int colIdx, tVec3 vec)
 		{
 			this[0, colIdx] = vec.X;
@@ -13,7 +13,7 @@ namespace SharpEXR.ColorSpace
 			this[2, colIdx] = vec.Z;
 		}
 
-		// Token: 0x0600B941 RID: 47425 RVA: 0x00445720 File Offset: 0x00443920
+		// Token: 0x0600B9A7 RID: 47527 RVA: 0x004487A8 File Offset: 0x004469A8
 		public bool Invert(out tMat3x3 result)
 		{
 			result = default(tMat3x3);
@@ -38,13 +38,13 @@ namespace SharpEXR.ColorSpace
 			return true;
 		}
 
-		// Token: 0x0600B942 RID: 47426 RVA: 0x00445918 File Offset: 0x00443B18
+		// Token: 0x0600B9A8 RID: 47528 RVA: 0x004489A0 File Offset: 0x00446BA0
 		public static tVec3 operator *(tMat3x3 mat, tVec3 vec)
 		{
 			return new tVec3(mat[0, 0] * vec.X + mat[0, 1] * vec.Y + mat[0, 2] * vec.Z, mat[1, 0] * vec.X + mat[1, 1] * vec.Y + mat[1, 2] * vec.Z, mat[2, 0] * vec.X + mat[2, 1] * vec.Y + mat[2, 2] * vec.Z);
 		}
 
-		// Token: 0x1700173D RID: 5949
+		// Token: 0x17001753 RID: 5971
 		public float this[int row, int col]
 		{
 			get
@@ -142,31 +142,31 @@ namespace SharpEXR.ColorSpace
 			}
 		}
 
-		// Token: 0x04008A33 RID: 35379
+		// Token: 0x04008A95 RID: 35477
 		public float M00;
 
-		// Token: 0x04008A34 RID: 35380
+		// Token: 0x04008A96 RID: 35478
 		public float M01;
 
-		// Token: 0x04008A35 RID: 35381
+		// Token: 0x04008A97 RID: 35479
 		public float M02;
 
-		// Token: 0x04008A36 RID: 35382
+		// Token: 0x04008A98 RID: 35480
 		public float M10;
 
-		// Token: 0x04008A37 RID: 35383
+		// Token: 0x04008A99 RID: 35481
 		public float M11;
 
-		// Token: 0x04008A38 RID: 35384
+		// Token: 0x04008A9A RID: 35482
 		public float M12;
 
-		// Token: 0x04008A39 RID: 35385
+		// Token: 0x04008A9B RID: 35483
 		public float M20;
 
-		// Token: 0x04008A3A RID: 35386
+		// Token: 0x04008A9C RID: 35484
 		public float M21;
 
-		// Token: 0x04008A3B RID: 35387
+		// Token: 0x04008A9D RID: 35485
 		public float M22;
 	}
 }

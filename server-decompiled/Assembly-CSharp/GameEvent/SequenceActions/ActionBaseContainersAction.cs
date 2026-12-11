@@ -4,12 +4,12 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A49 RID: 6729
+	// Token: 0x02001A5B RID: 6747
 	[Preserve]
 	public class ActionBaseContainersAction : BaseAction
 	{
-		// Token: 0x170019A3 RID: 6563
-		// (get) Token: 0x0600CCD9 RID: 52441 RVA: 0x004AAEDE File Offset: 0x004A90DE
+		// Token: 0x170019B9 RID: 6585
+		// (get) Token: 0x0600CD49 RID: 52553 RVA: 0x004AE216 File Offset: 0x004AC416
 		public string ModifiedName
 		{
 			[PublicizedFrom(EAccessModifier.Protected)]
@@ -19,20 +19,20 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CCDA RID: 52442 RVA: 0x004AAEEC File Offset: 0x004A90EC
+		// Token: 0x0600CD4A RID: 52554 RVA: 0x004AE224 File Offset: 0x004AC424
 		public override bool CanPerform(Entity target)
 		{
 			return base.CanPerform(target) && this.GetTileEntityList(target);
 		}
 
-		// Token: 0x0600CCDB RID: 52443 RVA: 0x004AAF00 File Offset: 0x004A9100
+		// Token: 0x0600CD4B RID: 52555 RVA: 0x004AE238 File Offset: 0x004AC438
 		public virtual bool CheckValidTileEntity(TileEntity te, out bool isEmpty)
 		{
 			isEmpty = true;
 			return true;
 		}
 
-		// Token: 0x0600CCDC RID: 52444 RVA: 0x004AAF08 File Offset: 0x004A9108
+		// Token: 0x0600CD4C RID: 52556 RVA: 0x004AE240 File Offset: 0x004AC440
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool GetTileEntityList(Entity target)
 		{
@@ -109,7 +109,7 @@ namespace GameEvent.SequenceActions
 			return flag;
 		}
 
-		// Token: 0x0600CCDD RID: 52445 RVA: 0x004AB0C4 File Offset: 0x004A92C4
+		// Token: 0x0600CD4D RID: 52557 RVA: 0x004AE3FC File Offset: 0x004AC5FC
 		public override BaseAction.ActionCompleteStates OnPerformAction()
 		{
 			World world = GameManager.Instance.World;
@@ -128,14 +128,14 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CCDE RID: 52446 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x0600CD4E RID: 52558 RVA: 0x00010C96 File Offset: 0x0000EE96
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual bool HandleContainerAction(List<TileEntity> tileEntityList)
 		{
 			return false;
 		}
 
-		// Token: 0x0600CCDF RID: 52447 RVA: 0x004AB12C File Offset: 0x004A932C
+		// Token: 0x0600CD4F RID: 52559 RVA: 0x004AE464 File Offset: 0x004AC664
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override string ParseTextElement(string element)
 		{
@@ -150,7 +150,7 @@ namespace GameEvent.SequenceActions
 			return base.Owner.ExtraData.Insert(12, "\n");
 		}
 
-		// Token: 0x0600CCE0 RID: 52448 RVA: 0x004AB180 File Offset: 0x004A9380
+		// Token: 0x0600CD50 RID: 52560 RVA: 0x004AE4B8 File Offset: 0x004AC6B8
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -164,66 +164,66 @@ namespace GameEvent.SequenceActions
 			this.maxDistance *= this.maxDistance;
 		}
 
-		// Token: 0x0600CCE1 RID: 52449 RVA: 0x000200DA File Offset: 0x0001E2DA
+		// Token: 0x0600CD51 RID: 52561 RVA: 0x0001FF22 File Offset: 0x0001E122
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
 			return null;
 		}
 
-		// Token: 0x04009B5C RID: 39772
+		// Token: 0x04009BC7 RID: 39879
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float maxDistance = 5f;
 
-		// Token: 0x04009B5D RID: 39773
+		// Token: 0x04009BC8 RID: 39880
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string newName = "";
 
-		// Token: 0x04009B5E RID: 39774
+		// Token: 0x04009BC9 RID: 39881
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool changeName;
 
-		// Token: 0x04009B5F RID: 39775
+		// Token: 0x04009BCA RID: 39882
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public List<TileEntity> tileEntityList = new List<TileEntity>();
 
-		// Token: 0x04009B60 RID: 39776
+		// Token: 0x04009BCB RID: 39883
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public ActionBaseContainersAction.ContainerActionStates ActionState;
 
-		// Token: 0x04009B61 RID: 39777
+		// Token: 0x04009BCC RID: 39884
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public ActionBaseContainersAction.TargetingTypes TargetingType;
 
-		// Token: 0x04009B62 RID: 39778
+		// Token: 0x04009BCD RID: 39885
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropMaxDistance = "max_distance";
 
-		// Token: 0x04009B63 RID: 39779
+		// Token: 0x04009BCE RID: 39886
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropNewName = "new_name";
 
-		// Token: 0x04009B64 RID: 39780
+		// Token: 0x04009BCF RID: 39887
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropTargetingType = "targeting_type";
 
-		// Token: 0x02001A4A RID: 6730
+		// Token: 0x02001A5C RID: 6748
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public enum ContainerActionStates
 		{
-			// Token: 0x04009B66 RID: 39782
+			// Token: 0x04009BD1 RID: 39889
 			FindContainers,
-			// Token: 0x04009B67 RID: 39783
+			// Token: 0x04009BD2 RID: 39890
 			Action
 		}
 
-		// Token: 0x02001A4B RID: 6731
+		// Token: 0x02001A5D RID: 6749
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public enum TargetingTypes
 		{
-			// Token: 0x04009B69 RID: 39785
+			// Token: 0x04009BD4 RID: 39892
 			SafeZone,
-			// Token: 0x04009B6A RID: 39786
+			// Token: 0x04009BD5 RID: 39893
 			Distance
 		}
 	}

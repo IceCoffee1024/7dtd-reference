@@ -5,11 +5,11 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F97 RID: 3991
+// Token: 0x02000F99 RID: 3993
 [Preserve]
 public class XUiC_LightEditor : XUiController
 {
-	// Token: 0x06007D34 RID: 32052 RVA: 0x002F6CC0 File Offset: 0x002F4EC0
+	// Token: 0x06007D5A RID: 32090 RVA: 0x002F84CC File Offset: 0x002F66CC
 	public static void Open(LocalPlayerUI _playerUi, TileEntityLight _te, Vector3i _blockPos, World _world, BlockLight _block)
 	{
 		XUiC_LightEditor childByType = _playerUi.xui.FindWindowGroupByName(XUiC_LightEditor.ID).GetChildByType<XUiC_LightEditor>();
@@ -56,7 +56,7 @@ public class XUiC_LightEditor : XUiController
 		childByType.CopyUIValues(out childByType.startValues);
 	}
 
-	// Token: 0x06007D35 RID: 32053 RVA: 0x002F6EA0 File Offset: 0x002F50A0
+	// Token: 0x06007D5B RID: 32091 RVA: 0x002F86AC File Offset: 0x002F68AC
 	public override void Init()
 	{
 		base.Init();
@@ -114,7 +114,7 @@ public class XUiC_LightEditor : XUiController
 		this.txtHex.OnChangeHandler += this.TxtHex_OnChangeHandler;
 	}
 
-	// Token: 0x06007D36 RID: 32054 RVA: 0x002F732C File Offset: 0x002F552C
+	// Token: 0x06007D5C RID: 32092 RVA: 0x002F8B38 File Offset: 0x002F6D38
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnPaste_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -143,7 +143,7 @@ public class XUiC_LightEditor : XUiController
 		}
 	}
 
-	// Token: 0x06007D37 RID: 32055 RVA: 0x002F74F5 File Offset: 0x002F56F5
+	// Token: 0x06007D5D RID: 32093 RVA: 0x002F8D01 File Offset: 0x002F6F01
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnCopy_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -153,7 +153,7 @@ public class XUiC_LightEditor : XUiController
 		this.btnPaste.ViewComponent.IsVisible = true;
 	}
 
-	// Token: 0x06007D38 RID: 32056 RVA: 0x002F752C File Offset: 0x002F572C
+	// Token: 0x06007D5E RID: 32094 RVA: 0x002F8D38 File Offset: 0x002F6F38
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CopyUIValues(out XUiC_LightEditor.LightValues values)
 	{
@@ -173,13 +173,13 @@ public class XUiC_LightEditor : XUiController
 		values.stateDelay = (float)this.cbxDelay.Value;
 	}
 
-	// Token: 0x06007D39 RID: 32057 RVA: 0x002F75FC File Offset: 0x002F57FC
+	// Token: 0x06007D5F RID: 32095 RVA: 0x002F8E08 File Offset: 0x002F7008
 	public void AssignRate(float _rate)
 	{
 		this.cbxRate.Value = (double)_rate;
 	}
 
-	// Token: 0x06007D3A RID: 32058 RVA: 0x002F760B File Offset: 0x002F580B
+	// Token: 0x06007D60 RID: 32096 RVA: 0x002F8E17 File Offset: 0x002F7017
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnOnOff_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -190,7 +190,7 @@ public class XUiC_LightEditor : XUiController
 		}
 	}
 
-	// Token: 0x06007D3B RID: 32059 RVA: 0x002F7648 File Offset: 0x002F5848
+	// Token: 0x06007D61 RID: 32097 RVA: 0x002F8E54 File Offset: 0x002F7054
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TxtHex_OnChangeHandler(XUiController _sender, string _text, bool _changeFromCode)
 	{
@@ -211,7 +211,7 @@ public class XUiC_LightEditor : XUiController
 		}
 	}
 
-	// Token: 0x06007D3C RID: 32060 RVA: 0x002F76E4 File Offset: 0x002F58E4
+	// Token: 0x06007D62 RID: 32098 RVA: 0x002F8EF0 File Offset: 0x002F70F0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TxtColorB_OnChangeHandler(XUiController _sender, string _text, bool _changeFromCode)
 	{
@@ -238,7 +238,7 @@ public class XUiC_LightEditor : XUiController
 		}
 	}
 
-	// Token: 0x06007D3D RID: 32061 RVA: 0x002F77C4 File Offset: 0x002F59C4
+	// Token: 0x06007D63 RID: 32099 RVA: 0x002F8FD0 File Offset: 0x002F71D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TxtColorG_OnChangeHandler(XUiController _sender, string _text, bool _changeFromCode)
 	{
@@ -265,7 +265,7 @@ public class XUiC_LightEditor : XUiController
 		}
 	}
 
-	// Token: 0x06007D3E RID: 32062 RVA: 0x002F78A4 File Offset: 0x002F5AA4
+	// Token: 0x06007D64 RID: 32100 RVA: 0x002F90B0 File Offset: 0x002F72B0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TxtColorR_OnChangeHandler(XUiController _sender, string _text, bool _changeFromCode)
 	{
@@ -292,69 +292,69 @@ public class XUiC_LightEditor : XUiController
 		}
 	}
 
-	// Token: 0x06007D3F RID: 32063 RVA: 0x002F7981 File Offset: 0x002F5B81
+	// Token: 0x06007D65 RID: 32101 RVA: 0x002F918D File Offset: 0x002F738D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CbxLightType_OnValueChanged(XUiController _sender, LightType _oldValue, LightType _newValue)
 	{
 		this.SetType(_newValue);
 	}
 
-	// Token: 0x06007D40 RID: 32064 RVA: 0x002F798A File Offset: 0x002F5B8A
+	// Token: 0x06007D66 RID: 32102 RVA: 0x002F9196 File Offset: 0x002F7396
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CbxColorPresetList_OnValueChanged(XUiController _sender, string _oldValue, string _newValue)
 	{
 		this.SetPreset(_newValue);
 	}
 
-	// Token: 0x06007D41 RID: 32065 RVA: 0x002F7993 File Offset: 0x002F5B93
+	// Token: 0x06007D67 RID: 32103 RVA: 0x002F919F File Offset: 0x002F739F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CbxRange_OnValueChanged(XUiController _sender, double _oldValue, double _newValue)
 	{
 		this.SetRange((float)_newValue);
 	}
 
-	// Token: 0x06007D42 RID: 32066 RVA: 0x002F799D File Offset: 0x002F5B9D
+	// Token: 0x06007D68 RID: 32104 RVA: 0x002F91A9 File Offset: 0x002F73A9
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CbxIntensity_OnValueChanged(XUiController _sender, double _oldValue, double _newValue)
 	{
 		this.SetIntensity((float)_newValue);
 	}
 
-	// Token: 0x06007D43 RID: 32067 RVA: 0x002F79A7 File Offset: 0x002F5BA7
+	// Token: 0x06007D69 RID: 32105 RVA: 0x002F91B3 File Offset: 0x002F73B3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CbxAngle_OnValueChanged(XUiController _sender, double _oldValue, double _newValue)
 	{
 		this.SetAngle((float)_newValue);
 	}
 
-	// Token: 0x06007D44 RID: 32068 RVA: 0x002F79B1 File Offset: 0x002F5BB1
+	// Token: 0x06007D6A RID: 32106 RVA: 0x002F91BD File Offset: 0x002F73BD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CbxRate_OnValueChanged(XUiController _sender, double _oldValue, double _newValue)
 	{
 		this.SetRate((float)_newValue);
 	}
 
-	// Token: 0x06007D45 RID: 32069 RVA: 0x002F79BB File Offset: 0x002F5BBB
+	// Token: 0x06007D6B RID: 32107 RVA: 0x002F91C7 File Offset: 0x002F73C7
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CbxLightState_OnValueChanged(XUiController _sender, LightStateType _oldValue, LightStateType _newValue)
 	{
 		this.SetState(_newValue);
 	}
 
-	// Token: 0x06007D46 RID: 32070 RVA: 0x002F79C4 File Offset: 0x002F5BC4
+	// Token: 0x06007D6C RID: 32108 RVA: 0x002F91D0 File Offset: 0x002F73D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CbxLightShadow_OnValueChanged(XUiController _sender, LightShadows _oldValue, LightShadows _newValue)
 	{
 		this.SetShadow(_newValue);
 	}
 
-	// Token: 0x06007D47 RID: 32071 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06007D6D RID: 32109 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CbxDelay_OnValueChanged(XUiController _sender, double _oldValue, double _newValue)
 	{
 	}
 
-	// Token: 0x06007D48 RID: 32072 RVA: 0x002F79D0 File Offset: 0x002F5BD0
+	// Token: 0x06007D6E RID: 32110 RVA: 0x002F91DC File Offset: 0x002F73DC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnRestore_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -383,14 +383,14 @@ public class XUiC_LightEditor : XUiController
 		this.SetLightFromValues(this.defaultValues);
 	}
 
-	// Token: 0x06007D49 RID: 32073 RVA: 0x002AC36D File Offset: 0x002AA56D
+	// Token: 0x06007D6F RID: 32111 RVA: 0x002AD889 File Offset: 0x002ABA89
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnCancel_OnPressed(XUiController _sender, int _mouseButton)
 	{
 		this.xui.playerUI.windowManager.Close(base.WindowGroup, false);
 	}
 
-	// Token: 0x06007D4A RID: 32074 RVA: 0x002F7B40 File Offset: 0x002F5D40
+	// Token: 0x06007D70 RID: 32112 RVA: 0x002F934C File Offset: 0x002F754C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnSave_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -434,7 +434,7 @@ public class XUiC_LightEditor : XUiController
 		this.xui.playerUI.windowManager.Close("lightProperties");
 	}
 
-	// Token: 0x06007D4B RID: 32075 RVA: 0x002F7CFE File Offset: 0x002F5EFE
+	// Token: 0x06007D71 RID: 32113 RVA: 0x002F950A File Offset: 0x002F770A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OpenLightType()
 	{
@@ -444,7 +444,7 @@ public class XUiC_LightEditor : XUiController
 		}
 	}
 
-	// Token: 0x06007D4C RID: 32076 RVA: 0x002F7D24 File Offset: 0x002F5F24
+	// Token: 0x06007D72 RID: 32114 RVA: 0x002F9530 File Offset: 0x002F7730
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OpenLightShadows()
 	{
@@ -454,7 +454,7 @@ public class XUiC_LightEditor : XUiController
 		}
 	}
 
-	// Token: 0x06007D4D RID: 32077 RVA: 0x002F7D4A File Offset: 0x002F5F4A
+	// Token: 0x06007D73 RID: 32115 RVA: 0x002F9556 File Offset: 0x002F7756
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OpenRange()
 	{
@@ -464,7 +464,7 @@ public class XUiC_LightEditor : XUiController
 		}
 	}
 
-	// Token: 0x06007D4E RID: 32078 RVA: 0x002F7D71 File Offset: 0x002F5F71
+	// Token: 0x06007D74 RID: 32116 RVA: 0x002F957D File Offset: 0x002F777D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OpenIntensity()
 	{
@@ -474,7 +474,7 @@ public class XUiC_LightEditor : XUiController
 		}
 	}
 
-	// Token: 0x06007D4F RID: 32079 RVA: 0x002F7D98 File Offset: 0x002F5F98
+	// Token: 0x06007D75 RID: 32117 RVA: 0x002F95A4 File Offset: 0x002F77A4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OpenSelectedColor()
 	{
@@ -484,7 +484,7 @@ public class XUiC_LightEditor : XUiController
 		}
 	}
 
-	// Token: 0x06007D50 RID: 32080 RVA: 0x002F7DBE File Offset: 0x002F5FBE
+	// Token: 0x06007D76 RID: 32118 RVA: 0x002F95CA File Offset: 0x002F77CA
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OpenAngle()
 	{
@@ -494,7 +494,7 @@ public class XUiC_LightEditor : XUiController
 		}
 	}
 
-	// Token: 0x06007D51 RID: 32081 RVA: 0x002F7DF4 File Offset: 0x002F5FF4
+	// Token: 0x06007D77 RID: 32119 RVA: 0x002F9600 File Offset: 0x002F7800
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OpenColorRGB()
 	{
@@ -507,7 +507,7 @@ public class XUiC_LightEditor : XUiController
 		}
 	}
 
-	// Token: 0x06007D52 RID: 32082 RVA: 0x002F7E65 File Offset: 0x002F6065
+	// Token: 0x06007D78 RID: 32120 RVA: 0x002F9671 File Offset: 0x002F7871
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OpenHex()
 	{
@@ -517,7 +517,7 @@ public class XUiC_LightEditor : XUiController
 		}
 	}
 
-	// Token: 0x06007D53 RID: 32083 RVA: 0x002F7E8C File Offset: 0x002F608C
+	// Token: 0x06007D79 RID: 32121 RVA: 0x002F9698 File Offset: 0x002F7898
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OpenState()
 	{
@@ -531,7 +531,7 @@ public class XUiC_LightEditor : XUiController
 		}
 	}
 
-	// Token: 0x06007D54 RID: 32084 RVA: 0x002F7EE4 File Offset: 0x002F60E4
+	// Token: 0x06007D7A RID: 32122 RVA: 0x002F96F0 File Offset: 0x002F78F0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OpenRate()
 	{
@@ -541,7 +541,7 @@ public class XUiC_LightEditor : XUiController
 		}
 	}
 
-	// Token: 0x06007D55 RID: 32085 RVA: 0x002F7F0B File Offset: 0x002F610B
+	// Token: 0x06007D7B RID: 32123 RVA: 0x002F9717 File Offset: 0x002F7917
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OpenDelay()
 	{
@@ -551,7 +551,7 @@ public class XUiC_LightEditor : XUiController
 		}
 	}
 
-	// Token: 0x06007D56 RID: 32086 RVA: 0x002F7F34 File Offset: 0x002F6134
+	// Token: 0x06007D7C RID: 32124 RVA: 0x002F9740 File Offset: 0x002F7940
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OpenAllValues()
 	{
@@ -572,21 +572,21 @@ public class XUiC_LightEditor : XUiController
 		this.OpenDelay();
 	}
 
-	// Token: 0x06007D57 RID: 32087 RVA: 0x002F7FB4 File Offset: 0x002F61B4
+	// Token: 0x06007D7D RID: 32125 RVA: 0x002F97C0 File Offset: 0x002F79C0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LoadDefaultValues()
 	{
 		Transform transform = DataLoader.LoadAsset<GameObject>(this.block.Properties.GetValue("Model"), false).transform.Find("MainLight");
 		if (!transform)
 		{
-			Log.Error("MainLight missing for {0}", new object[] { this.block.Properties.GetValue("Model") });
+			Log.Error("MainLight missing for " + this.block.Properties.GetValue("Model"));
 			return;
 		}
 		LightLOD component = transform.GetComponent<LightLOD>();
 		this.defaultValues = this.MakeValues(component);
 	}
 
-	// Token: 0x06007D58 RID: 32088 RVA: 0x002F8034 File Offset: 0x002F6234
+	// Token: 0x06007D7E RID: 32126 RVA: 0x002F983C File Offset: 0x002F7A3C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_LightEditor.LightValues MakeValues(LightLOD _lightLOD)
 	{
@@ -605,7 +605,7 @@ public class XUiC_LightEditor : XUiController
 		return lightValues;
 	}
 
-	// Token: 0x06007D59 RID: 32089 RVA: 0x002F80C4 File Offset: 0x002F62C4
+	// Token: 0x06007D7F RID: 32127 RVA: 0x002F98CC File Offset: 0x002F7ACC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetType(LightType _newType)
 	{
@@ -632,7 +632,7 @@ public class XUiC_LightEditor : XUiController
 		}
 	}
 
-	// Token: 0x06007D5A RID: 32090 RVA: 0x002F8150 File Offset: 0x002F6350
+	// Token: 0x06007D80 RID: 32128 RVA: 0x002F9958 File Offset: 0x002F7B58
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetPreset(string _newPreset)
 	{
@@ -648,7 +648,7 @@ public class XUiC_LightEditor : XUiController
 		}
 	}
 
-	// Token: 0x06007D5B RID: 32091 RVA: 0x002F81F8 File Offset: 0x002F63F8
+	// Token: 0x06007D81 RID: 32129 RVA: 0x002F9A00 File Offset: 0x002F7C00
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetRange(float _newRange)
 	{
@@ -662,7 +662,7 @@ public class XUiC_LightEditor : XUiController
 		}
 	}
 
-	// Token: 0x06007D5C RID: 32092 RVA: 0x002F8247 File Offset: 0x002F6447
+	// Token: 0x06007D82 RID: 32130 RVA: 0x002F9A4F File Offset: 0x002F7C4F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetIntensity(float _newIntensity)
 	{
@@ -672,7 +672,7 @@ public class XUiC_LightEditor : XUiController
 		}
 	}
 
-	// Token: 0x06007D5D RID: 32093 RVA: 0x002F8263 File Offset: 0x002F6463
+	// Token: 0x06007D83 RID: 32131 RVA: 0x002F9A6B File Offset: 0x002F7C6B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetAngle(float _newAngle)
 	{
@@ -682,7 +682,7 @@ public class XUiC_LightEditor : XUiController
 		}
 	}
 
-	// Token: 0x06007D5E RID: 32094 RVA: 0x002F827F File Offset: 0x002F647F
+	// Token: 0x06007D84 RID: 32132 RVA: 0x002F9A87 File Offset: 0x002F7C87
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetRate(float _newRate)
 	{
@@ -692,7 +692,7 @@ public class XUiC_LightEditor : XUiController
 		}
 	}
 
-	// Token: 0x06007D5F RID: 32095 RVA: 0x002F829C File Offset: 0x002F649C
+	// Token: 0x06007D85 RID: 32133 RVA: 0x002F9AA4 File Offset: 0x002F7CA4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetState(LightStateType _newState)
 	{
@@ -712,7 +712,7 @@ public class XUiC_LightEditor : XUiController
 		}
 	}
 
-	// Token: 0x06007D60 RID: 32096 RVA: 0x002F8330 File Offset: 0x002F6530
+	// Token: 0x06007D86 RID: 32134 RVA: 0x002F9B38 File Offset: 0x002F7D38
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetShadow(LightShadows _newShadow)
 	{
@@ -722,7 +722,7 @@ public class XUiC_LightEditor : XUiController
 		}
 	}
 
-	// Token: 0x06007D61 RID: 32097 RVA: 0x002F834C File Offset: 0x002F654C
+	// Token: 0x06007D87 RID: 32135 RVA: 0x002F9B54 File Offset: 0x002F7D54
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetDelay(float _newDelay)
 	{
@@ -732,7 +732,7 @@ public class XUiC_LightEditor : XUiController
 		}
 	}
 
-	// Token: 0x06007D62 RID: 32098 RVA: 0x002F836C File Offset: 0x002F656C
+	// Token: 0x06007D88 RID: 32136 RVA: 0x002F9B74 File Offset: 0x002F7D74
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetRGB(Color32 color)
 	{
@@ -741,7 +741,7 @@ public class XUiC_LightEditor : XUiController
 		this.txtColorB.Text = color.b.ToString();
 	}
 
-	// Token: 0x06007D63 RID: 32099 RVA: 0x002F83C0 File Offset: 0x002F65C0
+	// Token: 0x06007D89 RID: 32137 RVA: 0x002F9BC8 File Offset: 0x002F7DC8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetHex(Color32 color)
 	{
@@ -751,7 +751,7 @@ public class XUiC_LightEditor : XUiController
 		this.txtHex.Text = text + text2 + text3;
 	}
 
-	// Token: 0x06007D64 RID: 32100 RVA: 0x002F848C File Offset: 0x002F668C
+	// Token: 0x06007D8A RID: 32138 RVA: 0x002F9C94 File Offset: 0x002F7E94
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetLightFromValues(XUiC_LightEditor.LightValues values)
 	{
@@ -770,7 +770,7 @@ public class XUiC_LightEditor : XUiController
 		}
 	}
 
-	// Token: 0x06007D65 RID: 32101 RVA: 0x002F855E File Offset: 0x002F675E
+	// Token: 0x06007D8B RID: 32139 RVA: 0x002F9D66 File Offset: 0x002F7F66
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetEmissiveColor(Color _color)
 	{
@@ -780,7 +780,7 @@ public class XUiC_LightEditor : XUiController
 		}
 	}
 
-	// Token: 0x06007D66 RID: 32102 RVA: 0x002F857C File Offset: 0x002F677C
+	// Token: 0x06007D8C RID: 32140 RVA: 0x002F9D84 File Offset: 0x002F7F84
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ColorPicker_OnSelectedColorChanged(Color color)
 	{
@@ -794,7 +794,7 @@ public class XUiC_LightEditor : XUiController
 		this.SetEmissiveColor(color);
 	}
 
-	// Token: 0x06007D67 RID: 32103 RVA: 0x002F85FC File Offset: 0x002F67FC
+	// Token: 0x06007D8D RID: 32141 RVA: 0x002F9E04 File Offset: 0x002F8004
 	public override void OnClose()
 	{
 		Log.Out("CLOSE " + this.startValues.stateType.ToString());
@@ -806,14 +806,14 @@ public class XUiC_LightEditor : XUiController
 		}
 	}
 
-	// Token: 0x06007D68 RID: 32104 RVA: 0x002F8659 File Offset: 0x002F6859
+	// Token: 0x06007D8E RID: 32142 RVA: 0x002F9E61 File Offset: 0x002F8061
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.isOpen = true;
 	}
 
-	// Token: 0x04005CC9 RID: 23753
+	// Token: 0x04005CDE RID: 23774
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Dictionary<string, Color> ColorPresets = new Dictionary<string, Color>
 	{
@@ -879,197 +879,197 @@ public class XUiC_LightEditor : XUiController
 		}
 	};
 
-	// Token: 0x04005CCA RID: 23754
-	public static string ID = "";
-
-	// Token: 0x04005CCB RID: 23755
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiC_ComboBoxList<LightType> cbxLightType;
-
-	// Token: 0x04005CCC RID: 23756
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiC_ComboBoxList<string> cbxColorPresetList;
-
-	// Token: 0x04005CCD RID: 23757
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiC_ComboBoxEnum<LightShadows> cbxLightShadow;
-
-	// Token: 0x04005CCE RID: 23758
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiC_ComboBoxEnum<LightStateType> cbxLightState;
-
-	// Token: 0x04005CCF RID: 23759
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiC_ComboBoxFloat cbxRange;
-
-	// Token: 0x04005CD0 RID: 23760
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiC_ComboBoxFloat cbxIntensity;
-
-	// Token: 0x04005CD1 RID: 23761
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiC_ComboBoxFloat cbxAngle;
-
-	// Token: 0x04005CD2 RID: 23762
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiC_ComboBoxFloat cbxRate;
-
-	// Token: 0x04005CD3 RID: 23763
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiC_ComboBoxFloat cbxDelay;
-
-	// Token: 0x04005CD4 RID: 23764
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiC_ColorPicker colorPicker;
-
-	// Token: 0x04005CD5 RID: 23765
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiView panelAngle;
-
-	// Token: 0x04005CD6 RID: 23766
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiView panelRate;
-
-	// Token: 0x04005CD7 RID: 23767
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiView panelDelay;
-
-	// Token: 0x04005CD8 RID: 23768
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiC_SimpleButton btnOk;
-
-	// Token: 0x04005CD9 RID: 23769
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiC_SimpleButton btnCopy;
-
-	// Token: 0x04005CDA RID: 23770
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiC_SimpleButton btnPaste;
-
-	// Token: 0x04005CDB RID: 23771
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiC_SimpleButton btnCancel;
-
-	// Token: 0x04005CDC RID: 23772
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiC_SimpleButton btnRestore;
-
-	// Token: 0x04005CDD RID: 23773
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiC_SimpleButton btnOnOff;
-
-	// Token: 0x04005CDE RID: 23774
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiC_TextInput txtColorR;
-
 	// Token: 0x04005CDF RID: 23775
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiC_TextInput txtColorG;
+	public static string ID = "";
 
 	// Token: 0x04005CE0 RID: 23776
 	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiC_TextInput txtColorB;
+	public XUiC_ComboBoxList<LightType> cbxLightType;
 
 	// Token: 0x04005CE1 RID: 23777
 	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiC_TextInput txtHex;
+	public XUiC_ComboBoxList<string> cbxColorPresetList;
 
 	// Token: 0x04005CE2 RID: 23778
 	[PublicizedFrom(EAccessModifier.Private)]
-	public TileEntityLight tileEntityLight;
+	public XUiC_ComboBoxEnum<LightShadows> cbxLightShadow;
 
 	// Token: 0x04005CE3 RID: 23779
 	[PublicizedFrom(EAccessModifier.Private)]
-	public bool isOpen;
+	public XUiC_ComboBoxEnum<LightStateType> cbxLightState;
 
 	// Token: 0x04005CE4 RID: 23780
 	[PublicizedFrom(EAccessModifier.Private)]
-	public bool shouldChangePreset = true;
+	public XUiC_ComboBoxFloat cbxRange;
 
 	// Token: 0x04005CE5 RID: 23781
 	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiC_LightEditor.LightValues startValues;
+	public XUiC_ComboBoxFloat cbxIntensity;
 
 	// Token: 0x04005CE6 RID: 23782
 	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiC_LightEditor.LightValues defaultValues;
+	public XUiC_ComboBoxFloat cbxAngle;
 
 	// Token: 0x04005CE7 RID: 23783
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static bool hasCopiedValues;
+	public XUiC_ComboBoxFloat cbxRate;
 
 	// Token: 0x04005CE8 RID: 23784
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static XUiC_LightEditor.LightValues copyValues;
+	public XUiC_ComboBoxFloat cbxDelay;
 
 	// Token: 0x04005CE9 RID: 23785
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static string copyColorPreset;
+	public XUiC_ColorPicker colorPicker;
 
 	// Token: 0x04005CEA RID: 23786
 	[PublicizedFrom(EAccessModifier.Private)]
-	public WireFrameSphere rangeGizmo;
+	public XUiView panelAngle;
 
 	// Token: 0x04005CEB RID: 23787
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Vector3i blockPos;
+	public XUiView panelRate;
 
 	// Token: 0x04005CEC RID: 23788
 	[PublicizedFrom(EAccessModifier.Private)]
-	public World world;
+	public XUiView panelDelay;
 
 	// Token: 0x04005CED RID: 23789
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Chunk chunk;
+	public XUiC_SimpleButton btnOk;
 
 	// Token: 0x04005CEE RID: 23790
 	[PublicizedFrom(EAccessModifier.Private)]
-	public BlockLight block;
+	public XUiC_SimpleButton btnCopy;
 
 	// Token: 0x04005CEF RID: 23791
-	public LightLOD lightLOD;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public XUiC_SimpleButton btnPaste;
 
 	// Token: 0x04005CF0 RID: 23792
 	[PublicizedFrom(EAccessModifier.Private)]
+	public XUiC_SimpleButton btnCancel;
+
+	// Token: 0x04005CF1 RID: 23793
+	[PublicizedFrom(EAccessModifier.Private)]
+	public XUiC_SimpleButton btnRestore;
+
+	// Token: 0x04005CF2 RID: 23794
+	[PublicizedFrom(EAccessModifier.Private)]
+	public XUiC_SimpleButton btnOnOff;
+
+	// Token: 0x04005CF3 RID: 23795
+	[PublicizedFrom(EAccessModifier.Private)]
+	public XUiC_TextInput txtColorR;
+
+	// Token: 0x04005CF4 RID: 23796
+	[PublicizedFrom(EAccessModifier.Private)]
+	public XUiC_TextInput txtColorG;
+
+	// Token: 0x04005CF5 RID: 23797
+	[PublicizedFrom(EAccessModifier.Private)]
+	public XUiC_TextInput txtColorB;
+
+	// Token: 0x04005CF6 RID: 23798
+	[PublicizedFrom(EAccessModifier.Private)]
+	public XUiC_TextInput txtHex;
+
+	// Token: 0x04005CF7 RID: 23799
+	[PublicizedFrom(EAccessModifier.Private)]
+	public TileEntityLight tileEntityLight;
+
+	// Token: 0x04005CF8 RID: 23800
+	[PublicizedFrom(EAccessModifier.Private)]
+	public bool isOpen;
+
+	// Token: 0x04005CF9 RID: 23801
+	[PublicizedFrom(EAccessModifier.Private)]
+	public bool shouldChangePreset = true;
+
+	// Token: 0x04005CFA RID: 23802
+	[PublicizedFrom(EAccessModifier.Private)]
+	public XUiC_LightEditor.LightValues startValues;
+
+	// Token: 0x04005CFB RID: 23803
+	[PublicizedFrom(EAccessModifier.Private)]
+	public XUiC_LightEditor.LightValues defaultValues;
+
+	// Token: 0x04005CFC RID: 23804
+	[PublicizedFrom(EAccessModifier.Private)]
+	public static bool hasCopiedValues;
+
+	// Token: 0x04005CFD RID: 23805
+	[PublicizedFrom(EAccessModifier.Private)]
+	public static XUiC_LightEditor.LightValues copyValues;
+
+	// Token: 0x04005CFE RID: 23806
+	[PublicizedFrom(EAccessModifier.Private)]
+	public static string copyColorPreset;
+
+	// Token: 0x04005CFF RID: 23807
+	[PublicizedFrom(EAccessModifier.Private)]
+	public WireFrameSphere rangeGizmo;
+
+	// Token: 0x04005D00 RID: 23808
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Vector3i blockPos;
+
+	// Token: 0x04005D01 RID: 23809
+	[PublicizedFrom(EAccessModifier.Private)]
+	public World world;
+
+	// Token: 0x04005D02 RID: 23810
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Chunk chunk;
+
+	// Token: 0x04005D03 RID: 23811
+	[PublicizedFrom(EAccessModifier.Private)]
+	public BlockLight block;
+
+	// Token: 0x04005D04 RID: 23812
+	public LightLOD lightLOD;
+
+	// Token: 0x04005D05 RID: 23813
+	[PublicizedFrom(EAccessModifier.Private)]
 	public Light light;
 
-	// Token: 0x02000F98 RID: 3992
+	// Token: 0x02000F9A RID: 3994
 	public struct LightValues
 	{
-		// Token: 0x06007D6B RID: 32107 RVA: 0x002F8964 File Offset: 0x002F6B64
+		// Token: 0x06007D91 RID: 32145 RVA: 0x002FA16C File Offset: 0x002F836C
 		public bool IsEqual(XUiC_LightEditor.LightValues other)
 		{
 			return this.type == other.type && this.shadows == other.shadows && this.range == other.range && this.intensity == other.intensity && !(this.color != other.color) && this.spotAngle == other.spotAngle && !(this.emissiveColor != other.emissiveColor) && this.stateType == other.stateType && this.stateRate == other.stateRate && this.stateDelay == other.stateDelay;
 		}
 
-		// Token: 0x04005CF1 RID: 23793
+		// Token: 0x04005D06 RID: 23814
 		public LightType type;
 
-		// Token: 0x04005CF2 RID: 23794
+		// Token: 0x04005D07 RID: 23815
 		public LightShadows shadows;
 
-		// Token: 0x04005CF3 RID: 23795
+		// Token: 0x04005D08 RID: 23816
 		public float range;
 
-		// Token: 0x04005CF4 RID: 23796
+		// Token: 0x04005D09 RID: 23817
 		public float intensity;
 
-		// Token: 0x04005CF5 RID: 23797
+		// Token: 0x04005D0A RID: 23818
 		public Color color;
 
-		// Token: 0x04005CF6 RID: 23798
+		// Token: 0x04005D0B RID: 23819
 		public float spotAngle;
 
-		// Token: 0x04005CF7 RID: 23799
+		// Token: 0x04005D0C RID: 23820
 		public Color emissiveColor;
 
-		// Token: 0x04005CF8 RID: 23800
+		// Token: 0x04005D0D RID: 23821
 		public LightStateType stateType;
 
-		// Token: 0x04005CF9 RID: 23801
+		// Token: 0x04005D0E RID: 23822
 		public float stateRate;
 
-		// Token: 0x04005CFA RID: 23802
+		// Token: 0x04005D0F RID: 23823
 		public float stateDelay;
 	}
 }

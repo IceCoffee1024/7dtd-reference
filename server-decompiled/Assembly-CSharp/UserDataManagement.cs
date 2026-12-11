@@ -3,10 +3,10 @@ using System.IO;
 using Platform;
 using WorldGenerationEngineFinal;
 
-// Token: 0x02001517 RID: 5399
+// Token: 0x0200151C RID: 5404
 public static class UserDataManagement
 {
-	// Token: 0x0600A8E8 RID: 43240 RVA: 0x003EDF8C File Offset: 0x003EC18C
+	// Token: 0x0600A921 RID: 43297 RVA: 0x003F0700 File Offset: 0x003EE900
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static UserDataManagement.Result MoveWorld(SaveInfoProvider.WorldEntryInfo worldInfo, UserDataStorageType moveToStorageType)
 	{
@@ -38,14 +38,13 @@ public static class UserDataManagement
 		}
 		catch (Exception ex)
 		{
-			Log.Error("Could not move world: " + ex.Message);
-			Log.Exception(ex);
+			Log.Exception(ex, "Could not move world: " + ex.Message, "UserDataManagement", new SdtdErrorCodes?(SdtdErrorCodes.WorldMoveError));
 			return UserDataManagement.Result.Exception;
 		}
 		return UserDataManagement.Result.Success;
 	}
 
-	// Token: 0x0600A8E9 RID: 43241 RVA: 0x003EE074 File Offset: 0x003EC274
+	// Token: 0x0600A922 RID: 43298 RVA: 0x003F07F4 File Offset: 0x003EE9F4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static UserDataManagement.Result MoveSave(string sourceDir, string targetDir)
 	{
@@ -61,14 +60,13 @@ public static class UserDataManagement
 		}
 		catch (Exception ex)
 		{
-			Log.Error("Could not move save: " + ex.Message);
-			Log.Exception(ex);
+			Log.Exception(ex, "Could not move save: " + ex.Message, "UserDataManagement", new SdtdErrorCodes?(SdtdErrorCodes.SaveMoveError));
 			return UserDataManagement.Result.Exception;
 		}
 		return UserDataManagement.Result.Success;
 	}
 
-	// Token: 0x0600A8EA RID: 43242 RVA: 0x003EE110 File Offset: 0x003EC310
+	// Token: 0x0600A923 RID: 43299 RVA: 0x003F0898 File Offset: 0x003EEA98
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static UserDataManagement.Result CopySave(string sourceDir, string targetDir)
 	{
@@ -84,14 +82,13 @@ public static class UserDataManagement
 		}
 		catch (Exception ex)
 		{
-			Log.Error("Could not copy save: " + ex.Message);
-			Log.Exception(ex);
+			Log.Exception(ex, "Could not copy save: " + ex.Message, "UserDataManagement", new SdtdErrorCodes?(SdtdErrorCodes.SaveCopyError));
 			return UserDataManagement.Result.Exception;
 		}
 		return UserDataManagement.Result.Success;
 	}
 
-	// Token: 0x0600A8EB RID: 43243 RVA: 0x003EE1AC File Offset: 0x003EC3AC
+	// Token: 0x0600A924 RID: 43300 RVA: 0x003F093C File Offset: 0x003EEB3C
 	public static string GetSavePathTarget(SaveInfoProvider.SaveEntryInfo saveInfo, UserDataStorageType storageTarget)
 	{
 		SaveInfoProvider.WorldEntryInfo worldEntry = saveInfo.WorldEntry;
@@ -102,7 +99,7 @@ public static class UserDataManagement
 		return GameIO.GetSaveGameDir(worldEntry.Name, saveInfo.Name, storageTarget);
 	}
 
-	// Token: 0x0600A8EC RID: 43244 RVA: 0x003EE1F8 File Offset: 0x003EC3F8
+	// Token: 0x0600A925 RID: 43301 RVA: 0x003F0988 File Offset: 0x003EEB88
 	public static void SetSaveArchived(string saveDir, bool shouldArchive)
 	{
 		try
@@ -126,12 +123,11 @@ public static class UserDataManagement
 		}
 		catch (Exception ex)
 		{
-			Log.Error(string.Format("Failed to set archived to {0} for save at {1}", shouldArchive, saveDir));
-			Log.Exception(ex);
+			Log.Exception(ex, string.Format("Failed to set archived to {0} for save at {1}", shouldArchive, saveDir), "UserDataManagement", new SdtdErrorCodes?(SdtdErrorCodes.ArchiveSaveError));
 		}
 	}
 
-	// Token: 0x0600A8ED RID: 43245 RVA: 0x003EE29C File Offset: 0x003EC49C
+	// Token: 0x0600A926 RID: 43302 RVA: 0x003F0A34 File Offset: 0x003EEC34
 	public static void SetSaveDataLimit(string saveDir, long reservedBytes)
 	{
 		try
@@ -154,49 +150,48 @@ public static class UserDataManagement
 		}
 		catch (Exception ex)
 		{
-			Log.Error(string.Format("Failed to set data limit to {0} for save at {1}", reservedBytes, saveDir));
-			Log.Exception(ex);
+			Log.Exception(ex, string.Format("Failed to set data limit to {0} for save at {1}", reservedBytes, saveDir), "UserDataManagement", new SdtdErrorCodes?(SdtdErrorCodes.SaveDataLimitError));
 		}
 	}
 
-	// Token: 0x02001518 RID: 5400
+	// Token: 0x0200151D RID: 5405
 	public enum Result
 	{
-		// Token: 0x04007D66 RID: 32102
+		// Token: 0x04007D8A RID: 32138
 		Success,
-		// Token: 0x04007D67 RID: 32103
+		// Token: 0x04007D8B RID: 32139
 		TargetAlreadyExists,
-		// Token: 0x04007D68 RID: 32104
+		// Token: 0x04007D8C RID: 32140
 		Exception,
-		// Token: 0x04007D69 RID: 32105
+		// Token: 0x04007D8D RID: 32141
 		FailedToMoveSaves
 	}
 
-	// Token: 0x02001519 RID: 5401
+	// Token: 0x0200151E RID: 5406
 	public struct SaveMoveResultInfo
 	{
-		// Token: 0x04007D6A RID: 32106
+		// Token: 0x04007D8E RID: 32142
 		public UserDataManagement.Result Result;
 
-		// Token: 0x04007D6B RID: 32107
+		// Token: 0x04007D8F RID: 32143
 		public string NewSaveDir;
 	}
 
-	// Token: 0x0200151A RID: 5402
+	// Token: 0x0200151F RID: 5407
 	public struct SaveCopyResultInfo
 	{
-		// Token: 0x04007D6C RID: 32108
+		// Token: 0x04007D90 RID: 32144
 		public UserDataManagement.Result Result;
 
-		// Token: 0x04007D6D RID: 32109
+		// Token: 0x04007D91 RID: 32145
 		public string NewSaveDir;
 	}
 
-	// Token: 0x0200151B RID: 5403
+	// Token: 0x02001520 RID: 5408
 	public struct WorldMove
 	{
-		// Token: 0x170013FA RID: 5114
-		// (get) Token: 0x0600A8EE RID: 43246 RVA: 0x003EE354 File Offset: 0x003EC554
+		// Token: 0x17001400 RID: 5120
+		// (get) Token: 0x0600A927 RID: 43303 RVA: 0x003F0AF8 File Offset: 0x003EECF8
 		public bool IsReady
 		{
 			get
@@ -205,7 +200,7 @@ public static class UserDataManagement
 			}
 		}
 
-		// Token: 0x0600A8EF RID: 43247 RVA: 0x003EE35F File Offset: 0x003EC55F
+		// Token: 0x0600A928 RID: 43304 RVA: 0x003F0B03 File Offset: 0x003EED03
 		public WorldMove(SaveInfoProvider.WorldEntryInfo worldInfo, UserDataStorageType moveToStorageType)
 		{
 			if (!worldInfo.Moveable)
@@ -216,8 +211,8 @@ public static class UserDataManagement
 			this.moveToStorageType = moveToStorageType;
 		}
 
-		// Token: 0x170013FB RID: 5115
-		// (get) Token: 0x0600A8F0 RID: 43248 RVA: 0x003EE384 File Offset: 0x003EC584
+		// Token: 0x17001401 RID: 5121
+		// (get) Token: 0x0600A929 RID: 43305 RVA: 0x003F0B28 File Offset: 0x003EED28
 		public int CountOfAssociatedSavesInSameStorage
 		{
 			get
@@ -234,7 +229,7 @@ public static class UserDataManagement
 			}
 		}
 
-		// Token: 0x0600A8F1 RID: 43249 RVA: 0x003EE3FC File Offset: 0x003EC5FC
+		// Token: 0x0600A92A RID: 43306 RVA: 0x003F0BA0 File Offset: 0x003EEDA0
 		public UserDataManagement.Result PerformMove()
 		{
 			UserDataManagement.Result result = UserDataManagement.MoveWorld(this.worldInfo, this.moveToStorageType);
@@ -264,18 +259,18 @@ public static class UserDataManagement
 			return result;
 		}
 
-		// Token: 0x04007D6E RID: 32110
+		// Token: 0x04007D92 RID: 32146
 		public readonly SaveInfoProvider.WorldEntryInfo worldInfo;
 
-		// Token: 0x04007D6F RID: 32111
+		// Token: 0x04007D93 RID: 32147
 		public readonly UserDataStorageType moveToStorageType;
 	}
 
-	// Token: 0x0200151C RID: 5404
+	// Token: 0x02001521 RID: 5409
 	public struct GameSaveMove
 	{
-		// Token: 0x170013FC RID: 5116
-		// (get) Token: 0x0600A8F2 RID: 43250 RVA: 0x003EE4E8 File Offset: 0x003EC6E8
+		// Token: 0x17001402 RID: 5122
+		// (get) Token: 0x0600A92B RID: 43307 RVA: 0x003F0C8C File Offset: 0x003EEE8C
 		public bool IsReady
 		{
 			get
@@ -284,8 +279,8 @@ public static class UserDataManagement
 			}
 		}
 
-		// Token: 0x170013FD RID: 5117
-		// (get) Token: 0x0600A8F3 RID: 43251 RVA: 0x003EE4F3 File Offset: 0x003EC6F3
+		// Token: 0x17001403 RID: 5123
+		// (get) Token: 0x0600A92C RID: 43308 RVA: 0x003F0C97 File Offset: 0x003EEE97
 		public bool WorldRequiresMoving
 		{
 			get
@@ -294,13 +289,13 @@ public static class UserDataManagement
 			}
 		}
 
-		// Token: 0x0600A8F4 RID: 43252 RVA: 0x003EE506 File Offset: 0x003EC706
+		// Token: 0x0600A92D RID: 43309 RVA: 0x003F0CAA File Offset: 0x003EEEAA
 		public GameSaveMove(SaveInfoProvider.SaveEntryInfo saveInfo, UserDataStorageType moveToStorageType)
 		{
 			this = new UserDataManagement.GameSaveMove(saveInfo, saveInfo.Name, moveToStorageType);
 		}
 
-		// Token: 0x0600A8F5 RID: 43253 RVA: 0x003EE518 File Offset: 0x003EC718
+		// Token: 0x0600A92E RID: 43310 RVA: 0x003F0CBC File Offset: 0x003EEEBC
 		public GameSaveMove(SaveInfoProvider.SaveEntryInfo saveInfo, string targetName, UserDataStorageType moveToStorageType)
 		{
 			if (saveInfo.WorldEntry.Type == SaveInfoProvider.RemoteWorldsType && targetName != saveInfo.Name)
@@ -313,7 +308,7 @@ public static class UserDataManagement
 			this.moveToStorageType = moveToStorageType;
 		}
 
-		// Token: 0x0600A8F6 RID: 43254 RVA: 0x003EE578 File Offset: 0x003EC778
+		// Token: 0x0600A92F RID: 43311 RVA: 0x003F0D1C File Offset: 0x003EEF1C
 		public UserDataManagement.SaveMoveResultInfo PerformMove()
 		{
 			UserDataManagement.SaveMoveResultInfo saveMoveResultInfo;
@@ -342,24 +337,24 @@ public static class UserDataManagement
 			return saveMoveResultInfo;
 		}
 
-		// Token: 0x04007D70 RID: 32112
+		// Token: 0x04007D94 RID: 32148
 		public readonly SaveInfoProvider.SaveEntryInfo saveInfo;
 
-		// Token: 0x04007D71 RID: 32113
+		// Token: 0x04007D95 RID: 32149
 		public readonly SaveInfoProvider.WorldEntryInfo worldInfo;
 
-		// Token: 0x04007D72 RID: 32114
+		// Token: 0x04007D96 RID: 32150
 		public readonly string targetName;
 
-		// Token: 0x04007D73 RID: 32115
+		// Token: 0x04007D97 RID: 32151
 		public readonly UserDataStorageType moveToStorageType;
 	}
 
-	// Token: 0x0200151D RID: 5405
+	// Token: 0x02001522 RID: 5410
 	public struct GameSaveCopy
 	{
-		// Token: 0x170013FE RID: 5118
-		// (get) Token: 0x0600A8F7 RID: 43255 RVA: 0x003EE64B File Offset: 0x003EC84B
+		// Token: 0x17001404 RID: 5124
+		// (get) Token: 0x0600A930 RID: 43312 RVA: 0x003F0DEF File Offset: 0x003EEFEF
 		public bool IsReady
 		{
 			get
@@ -368,8 +363,8 @@ public static class UserDataManagement
 			}
 		}
 
-		// Token: 0x170013FF RID: 5119
-		// (get) Token: 0x0600A8F8 RID: 43256 RVA: 0x003EE656 File Offset: 0x003EC856
+		// Token: 0x17001405 RID: 5125
+		// (get) Token: 0x0600A931 RID: 43313 RVA: 0x003F0DFA File Offset: 0x003EEFFA
 		public bool WorldRequiresMoving
 		{
 			get
@@ -378,7 +373,7 @@ public static class UserDataManagement
 			}
 		}
 
-		// Token: 0x0600A8F9 RID: 43257 RVA: 0x003EE66C File Offset: 0x003EC86C
+		// Token: 0x0600A932 RID: 43314 RVA: 0x003F0E10 File Offset: 0x003EF010
 		public GameSaveCopy(SaveInfoProvider.SaveEntryInfo saveInfo, string targetName, UserDataStorageType moveToStorageType)
 		{
 			this.saveInfo = saveInfo;
@@ -391,7 +386,7 @@ public static class UserDataManagement
 			this.storageTarget = moveToStorageType;
 		}
 
-		// Token: 0x0600A8FA RID: 43258 RVA: 0x003EE6BC File Offset: 0x003EC8BC
+		// Token: 0x0600A933 RID: 43315 RVA: 0x003F0E60 File Offset: 0x003EF060
 		public UserDataManagement.SaveCopyResultInfo PerformCopy()
 		{
 			UserDataManagement.SaveCopyResultInfo saveCopyResultInfo;
@@ -420,16 +415,16 @@ public static class UserDataManagement
 			return saveCopyResultInfo;
 		}
 
-		// Token: 0x04007D74 RID: 32116
+		// Token: 0x04007D98 RID: 32152
 		public readonly SaveInfoProvider.SaveEntryInfo saveInfo;
 
-		// Token: 0x04007D75 RID: 32117
+		// Token: 0x04007D99 RID: 32153
 		public readonly SaveInfoProvider.WorldEntryInfo worldInfo;
 
-		// Token: 0x04007D76 RID: 32118
+		// Token: 0x04007D9A RID: 32154
 		public readonly string targetName;
 
-		// Token: 0x04007D77 RID: 32119
+		// Token: 0x04007D9B RID: 32155
 		public readonly UserDataStorageType storageTarget;
 	}
 }

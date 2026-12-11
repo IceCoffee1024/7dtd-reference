@@ -2,12 +2,12 @@
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000812 RID: 2066
+// Token: 0x02000813 RID: 2067
 [Preserve]
 public class NetPackageLobbyRegisterClient : NetPackage
 {
-	// Token: 0x17000673 RID: 1651
-	// (get) Token: 0x06003C93 RID: 15507 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000672 RID: 1650
+	// (get) Token: 0x06003CB2 RID: 15538 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -16,7 +16,7 @@ public class NetPackageLobbyRegisterClient : NetPackage
 		}
 	}
 
-	// Token: 0x06003C94 RID: 15508 RVA: 0x00183D6A File Offset: 0x00181F6A
+	// Token: 0x06003CB3 RID: 15539 RVA: 0x00184616 File Offset: 0x00182816
 	public NetPackageLobbyRegisterClient Setup(PlatformLobbyId lobbyId, bool overwriteExistingLobby)
 	{
 		this.lobbyId = lobbyId;
@@ -24,14 +24,14 @@ public class NetPackageLobbyRegisterClient : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003C95 RID: 15509 RVA: 0x00183D7B File Offset: 0x00181F7B
+	// Token: 0x06003CB4 RID: 15540 RVA: 0x00184627 File Offset: 0x00182827
 	public override void read(PooledBinaryReader _br)
 	{
 		this.lobbyId = PlatformLobbyId.Read(_br);
 		this.overwriteExistingLobby = _br.ReadBoolean();
 	}
 
-	// Token: 0x06003C96 RID: 15510 RVA: 0x00183D95 File Offset: 0x00181F95
+	// Token: 0x06003CB5 RID: 15541 RVA: 0x00184641 File Offset: 0x00182841
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -39,7 +39,7 @@ public class NetPackageLobbyRegisterClient : NetPackage
 		_bw.Write(this.overwriteExistingLobby);
 	}
 
-	// Token: 0x06003C97 RID: 15511 RVA: 0x00183DB8 File Offset: 0x00181FB8
+	// Token: 0x06003CB6 RID: 15542 RVA: 0x00184664 File Offset: 0x00182864
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (this.lobbyId.PlatformIdentifier == PlatformManager.NativePlatform.PlatformIdentifier)
@@ -54,11 +54,11 @@ public class NetPackageLobbyRegisterClient : NetPackage
 		PlatformManager.ClientLobbyManager.RegisterLobbyClient(this.lobbyId, base.Sender, this.overwriteExistingLobby);
 	}
 
-	// Token: 0x04003140 RID: 12608
+	// Token: 0x04003152 RID: 12626
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PlatformLobbyId lobbyId;
 
-	// Token: 0x04003141 RID: 12609
+	// Token: 0x04003153 RID: 12627
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool overwriteExistingLobby;
 }

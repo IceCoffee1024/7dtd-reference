@@ -2,11 +2,11 @@
 using System.Xml.Linq;
 using UnityEngine.Scripting;
 
-// Token: 0x020006B4 RID: 1716
+// Token: 0x020006B3 RID: 1715
 [Preserve]
 public class HasParticle : TargetedCompareRequirementBase
 {
-	// Token: 0x060035E4 RID: 13796 RVA: 0x00162F3C File Offset: 0x0016113C
+	// Token: 0x060035FB RID: 13819 RVA: 0x00163514 File Offset: 0x00161714
 	public override bool IsValid(MinEventParams _params)
 	{
 		if (!base.IsValid(_params))
@@ -20,7 +20,7 @@ public class HasParticle : TargetedCompareRequirementBase
 		return !_params.Self.HasParticle(this.particleName);
 	}
 
-	// Token: 0x060035E5 RID: 13797 RVA: 0x00162F78 File Offset: 0x00161178
+	// Token: 0x060035FC RID: 13820 RVA: 0x00163550 File Offset: 0x00161750
 	public override bool ParseXAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXAttribute(_attribute);
@@ -32,7 +32,7 @@ public class HasParticle : TargetedCompareRequirementBase
 		return flag;
 	}
 
-	// Token: 0x04002B72 RID: 11122
+	// Token: 0x04002B7C RID: 11132
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string particleName = "";
 }

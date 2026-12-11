@@ -4,11 +4,11 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using Platform;
 
-// Token: 0x020011C2 RID: 4546
+// Token: 0x020011C5 RID: 4549
 public class EntitlementManager
 {
-	// Token: 0x1700118F RID: 4495
-	// (get) Token: 0x060090E8 RID: 37096 RVA: 0x00368F7C File Offset: 0x0036717C
+	// Token: 0x17001193 RID: 4499
+	// (get) Token: 0x06009114 RID: 37140 RVA: 0x0036AB90 File Offset: 0x00368D90
 	public static EntitlementManager Instance
 	{
 		get
@@ -32,14 +32,14 @@ public class EntitlementManager
 		}
 	}
 
-	// Token: 0x060090E9 RID: 37097 RVA: 0x00368FDC File Offset: 0x003671DC
+	// Token: 0x06009115 RID: 37141 RVA: 0x0036ABF0 File Offset: 0x00368DF0
 	public bool HasEntitlement(object _addressableKey)
 	{
 		EntitlementSetEnum entitlementSet = this.GetEntitlementSet(_addressableKey);
 		return this.HasEntitlement(entitlementSet);
 	}
 
-	// Token: 0x060090EA RID: 37098 RVA: 0x00368FF8 File Offset: 0x003671F8
+	// Token: 0x06009116 RID: 37142 RVA: 0x0036AC0C File Offset: 0x00368E0C
 	public bool HasEntitlement(EntitlementSetEnum _set)
 	{
 		ValueTuple<bool, bool> valueTuple = this.CheckOverride(_set);
@@ -70,14 +70,14 @@ public class EntitlementManager
 		return false;
 	}
 
-	// Token: 0x060090EB RID: 37099 RVA: 0x00369098 File Offset: 0x00367298
+	// Token: 0x06009117 RID: 37143 RVA: 0x0036ACAC File Offset: 0x00368EAC
 	public bool IsAvailableOnPlatform(object _addressableKey)
 	{
 		EntitlementSetEnum setForAsset = this.GetSetForAsset(_addressableKey);
 		return this.IsAvailableOnPlatform(setForAsset);
 	}
 
-	// Token: 0x060090EC RID: 37100 RVA: 0x003690B4 File Offset: 0x003672B4
+	// Token: 0x06009118 RID: 37144 RVA: 0x0036ACC8 File Offset: 0x00368EC8
 	public bool IsAvailableOnPlatform(EntitlementSetEnum _set)
 	{
 		ValueTuple<bool, bool> valueTuple = this.CheckOverride(_set);
@@ -108,7 +108,7 @@ public class EntitlementManager
 		return false;
 	}
 
-	// Token: 0x060090ED RID: 37101 RVA: 0x00369154 File Offset: 0x00367354
+	// Token: 0x06009119 RID: 37145 RVA: 0x0036AD68 File Offset: 0x00368F68
 	public unsafe EntitlementSetEnum GetSetForAsset(object addressableKey)
 	{
 		string text = addressableKey as string;
@@ -150,14 +150,14 @@ public class EntitlementManager
 		}
 	}
 
-	// Token: 0x060090EE RID: 37102 RVA: 0x00369204 File Offset: 0x00367404
+	// Token: 0x0600911A RID: 37146 RVA: 0x0036AE18 File Offset: 0x00369018
 	public bool IsEntitlementPurchasable(object _addressableKey)
 	{
 		EntitlementSetEnum entitlementSet = this.GetEntitlementSet(_addressableKey);
 		return this.IsEntitlementPurchasable(entitlementSet);
 	}
 
-	// Token: 0x060090EF RID: 37103 RVA: 0x00369220 File Offset: 0x00367420
+	// Token: 0x0600911B RID: 37147 RVA: 0x0036AE34 File Offset: 0x00369034
 	public bool IsEntitlementPurchasable(EntitlementSetEnum _set)
 	{
 		if (_set == EntitlementSetEnum.None)
@@ -181,7 +181,7 @@ public class EntitlementManager
 		return false;
 	}
 
-	// Token: 0x060090F0 RID: 37104 RVA: 0x003692A0 File Offset: 0x003674A0
+	// Token: 0x0600911C RID: 37148 RVA: 0x0036AEB4 File Offset: 0x003690B4
 	public unsafe EntitlementSetEnum GetEntitlementSet(object addressableKey)
 	{
 		string text = addressableKey as string;
@@ -223,7 +223,7 @@ public class EntitlementManager
 		}
 	}
 
-	// Token: 0x060090F1 RID: 37105 RVA: 0x00369350 File Offset: 0x00367550
+	// Token: 0x0600911D RID: 37149 RVA: 0x0036AF64 File Offset: 0x00369164
 	public void OpenStore(EntitlementSetEnum _set, Action<EntitlementSetEnum> _onPurchased)
 	{
 		if (_set == EntitlementSetEnum.None)
@@ -246,7 +246,7 @@ public class EntitlementManager
 		}
 	}
 
-	// Token: 0x060090F2 RID: 37106 RVA: 0x003693CC File Offset: 0x003675CC
+	// Token: 0x0600911E RID: 37150 RVA: 0x0036AFE0 File Offset: 0x003691E0
 	public string GetEntitlementSetId(EntitlementSetEnum entitlementSet)
 	{
 		if (entitlementSet == EntitlementSetEnum.None)
@@ -268,7 +268,7 @@ public class EntitlementManager
 		return null;
 	}
 
-	// Token: 0x060090F3 RID: 37107 RVA: 0x00369450 File Offset: 0x00367650
+	// Token: 0x0600911F RID: 37151 RVA: 0x0036B064 File Offset: 0x00369264
 	public DateTime? GetAcquiredDate(EntitlementSetEnum entitlementSet)
 	{
 		if (entitlementSet == EntitlementSetEnum.None)
@@ -292,7 +292,7 @@ public class EntitlementManager
 		return null;
 	}
 
-	// Token: 0x060090F4 RID: 37108 RVA: 0x003694F8 File Offset: 0x003676F8
+	// Token: 0x06009120 RID: 37152 RVA: 0x0036B10C File Offset: 0x0036930C
 	public bool IsFetchingEntitlements()
 	{
 		object obj = EntitlementManager.lockObj;
@@ -306,22 +306,22 @@ public class EntitlementManager
 		return false;
 	}
 
-	// Token: 0x060090F5 RID: 37109 RVA: 0x00369564 File Offset: 0x00367764
+	// Token: 0x06009121 RID: 37153 RVA: 0x0036B178 File Offset: 0x00369378
 	[return: TupleElementNames(new string[] { "hasOverride", "overrideValue" })]
 	public ValueTuple<bool, bool> CheckOverride(EntitlementSetEnum _set)
 	{
 		return new ValueTuple<bool, bool>(false, false);
 	}
 
-	// Token: 0x04006B1F RID: 27423
+	// Token: 0x04006B37 RID: 27447
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly object lockObj = new object();
 
-	// Token: 0x04006B20 RID: 27424
+	// Token: 0x04006B38 RID: 27448
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static EntitlementManager _instance;
 
-	// Token: 0x04006B21 RID: 27425
+	// Token: 0x04006B39 RID: 27449
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IList<IEntitlementValidator> entitlementValidators = new List<IEntitlementValidator>();
 }

@@ -4,13 +4,13 @@ using Audio;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FB0 RID: 4016
+// Token: 0x02000FB2 RID: 4018
 [Preserve]
 public class XUiC_MapWaypointList : XUiController
 {
-	// Token: 0x17000EE5 RID: 3813
-	// (get) Token: 0x06007E2D RID: 32301 RVA: 0x002FF44B File Offset: 0x002FD64B
-	// (set) Token: 0x06007E2E RID: 32302 RVA: 0x002FF454 File Offset: 0x002FD654
+	// Token: 0x17000EE8 RID: 3816
+	// (get) Token: 0x06007E53 RID: 32339 RVA: 0x00300CAF File Offset: 0x002FEEAF
+	// (set) Token: 0x06007E54 RID: 32340 RVA: 0x00300CB8 File Offset: 0x002FEEB8
 	public Waypoint TrackedWaypoint
 	{
 		get
@@ -33,9 +33,9 @@ public class XUiC_MapWaypointList : XUiController
 		}
 	}
 
-	// Token: 0x17000EE6 RID: 3814
-	// (get) Token: 0x06007E2F RID: 32303 RVA: 0x002FF4C6 File Offset: 0x002FD6C6
-	// (set) Token: 0x06007E30 RID: 32304 RVA: 0x002FF4CE File Offset: 0x002FD6CE
+	// Token: 0x17000EE9 RID: 3817
+	// (get) Token: 0x06007E55 RID: 32341 RVA: 0x00300D2A File Offset: 0x002FEF2A
+	// (set) Token: 0x06007E56 RID: 32342 RVA: 0x00300D32 File Offset: 0x002FEF32
 	public Waypoint SelectedWaypoint
 	{
 		get
@@ -48,7 +48,7 @@ public class XUiC_MapWaypointList : XUiController
 		}
 	}
 
-	// Token: 0x06007E31 RID: 32305 RVA: 0x002FF4D8 File Offset: 0x002FD6D8
+	// Token: 0x06007E57 RID: 32343 RVA: 0x00300D3C File Offset: 0x002FEF3C
 	public override void Init()
 	{
 		base.Init();
@@ -83,7 +83,7 @@ public class XUiC_MapWaypointList : XUiController
 		this.xui.GetWindow("mapTrackingPopup").Controller.GetChildById("inviteEveryone").OnPress += this.onInviteEveryonePressed;
 	}
 
-	// Token: 0x06007E32 RID: 32306 RVA: 0x002FF6C0 File Offset: 0x002FD8C0
+	// Token: 0x06007E58 RID: 32344 RVA: 0x00300F24 File Offset: 0x002FF124
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -98,7 +98,7 @@ public class XUiC_MapWaypointList : XUiController
 		this.UpdateWaypointsList(null);
 	}
 
-	// Token: 0x06007E33 RID: 32307 RVA: 0x002FF714 File Offset: 0x002FD914
+	// Token: 0x06007E59 RID: 32345 RVA: 0x00300F78 File Offset: 0x002FF178
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void GetTrackedWaypoint()
 	{
@@ -123,7 +123,7 @@ public class XUiC_MapWaypointList : XUiController
 		}
 	}
 
-	// Token: 0x06007E34 RID: 32308 RVA: 0x002FF794 File Offset: 0x002FD994
+	// Token: 0x06007E5A RID: 32346 RVA: 0x00300FF8 File Offset: 0x002FF1F8
 	public void UpdateWaypointsList(Waypoint _selectThisWaypoint = null)
 	{
 		if (this.pager == null)
@@ -233,7 +233,7 @@ public class XUiC_MapWaypointList : XUiController
 		}
 	}
 
-	// Token: 0x06007E35 RID: 32309 RVA: 0x002FFBE4 File Offset: 0x002FDDE4
+	// Token: 0x06007E5B RID: 32347 RVA: 0x00301448 File Offset: 0x002FF648
 	public void SelectWaypoint(Waypoint _w)
 	{
 		EntityPlayerLocal entityPlayer = this.xui.playerUI.entityPlayer;
@@ -251,7 +251,7 @@ public class XUiC_MapWaypointList : XUiController
 		}
 	}
 
-	// Token: 0x06007E36 RID: 32310 RVA: 0x002FFC64 File Offset: 0x002FDE64
+	// Token: 0x06007E5C RID: 32348 RVA: 0x003014C8 File Offset: 0x002FF6C8
 	public void SelectWaypoint(NavObject _nav)
 	{
 		EntityPlayerLocal entityPlayer = this.xui.playerUI.entityPlayer;
@@ -269,7 +269,7 @@ public class XUiC_MapWaypointList : XUiController
 		}
 	}
 
-	// Token: 0x06007E37 RID: 32311 RVA: 0x002FFCF4 File Offset: 0x002FDEF4
+	// Token: 0x06007E5D RID: 32349 RVA: 0x00301558 File Offset: 0x002FF758
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onTrackWaypointPressed(XUiController _sender, int _mouseButton)
 	{
@@ -290,7 +290,7 @@ public class XUiC_MapWaypointList : XUiController
 		}
 	}
 
-	// Token: 0x06007E38 RID: 32312 RVA: 0x002FFD5A File Offset: 0x002FDF5A
+	// Token: 0x06007E5E RID: 32350 RVA: 0x003015BE File Offset: 0x002FF7BE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onInvitePressed(XUiController _sender, int _mouseButton)
 	{
@@ -300,7 +300,7 @@ public class XUiC_MapWaypointList : XUiController
 		}
 	}
 
-	// Token: 0x06007E39 RID: 32313 RVA: 0x002FFD7C File Offset: 0x002FDF7C
+	// Token: 0x06007E5F RID: 32351 RVA: 0x003015E0 File Offset: 0x002FF7E0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onShowOnMapPressed(XUiController _sender, int _mouseButton)
 	{
@@ -311,7 +311,7 @@ public class XUiC_MapWaypointList : XUiController
 		}
 	}
 
-	// Token: 0x06007E3A RID: 32314 RVA: 0x002FFDC0 File Offset: 0x002FDFC0
+	// Token: 0x06007E60 RID: 32352 RVA: 0x00301624 File Offset: 0x002FF824
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onWaypointRemovePressed(XUiController _sender, int _mouseButton)
 	{
@@ -333,13 +333,13 @@ public class XUiC_MapWaypointList : XUiController
 		Manager.PlayInsidePlayerHead("ui_denied", -1, 0f, false, false);
 	}
 
-	// Token: 0x06007E3B RID: 32315 RVA: 0x002FFE61 File Offset: 0x002FE061
+	// Token: 0x06007E61 RID: 32353 RVA: 0x003016C5 File Offset: 0x002FF8C5
 	public Waypoint GetSelectedWaypoint()
 	{
 		return this.SelectedWaypoint;
 	}
 
-	// Token: 0x06007E3C RID: 32316 RVA: 0x002FFE6C File Offset: 0x002FE06C
+	// Token: 0x06007E62 RID: 32354 RVA: 0x003016D0 File Offset: 0x002FF8D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onInviteFriendsPressed(XUiController _sender, int _mouseButton)
 	{
@@ -352,7 +352,7 @@ public class XUiC_MapWaypointList : XUiController
 		}
 	}
 
-	// Token: 0x06007E3D RID: 32317 RVA: 0x002FFEF0 File Offset: 0x002FE0F0
+	// Token: 0x06007E63 RID: 32355 RVA: 0x00301754 File Offset: 0x002FF954
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onInviteEveryonePressed(XUiController _sender, int _mouseButton)
 	{
@@ -365,21 +365,21 @@ public class XUiC_MapWaypointList : XUiController
 		}
 	}
 
-	// Token: 0x06007E3E RID: 32318 RVA: 0x002FFF71 File Offset: 0x002FE171
+	// Token: 0x06007E64 RID: 32356 RVA: 0x003017D5 File Offset: 0x002FF9D5
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void waypointFilerOnSubmitHandler(XUiController _sender, string _text)
 	{
 		this.UpdateWaypointsList(null);
 	}
 
-	// Token: 0x06007E3F RID: 32319 RVA: 0x002FFF71 File Offset: 0x002FE171
+	// Token: 0x06007E65 RID: 32357 RVA: 0x003017D5 File Offset: 0x002FF9D5
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void waypointFilterOnChangeHandler(XUiController _sender, string _text, bool _changeFromCode)
 	{
 		this.UpdateWaypointsList(null);
 	}
 
-	// Token: 0x06007E40 RID: 32320 RVA: 0x002FFF7A File Offset: 0x002FE17A
+	// Token: 0x06007E66 RID: 32358 RVA: 0x003017DE File Offset: 0x002FF9DE
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -390,70 +390,70 @@ public class XUiC_MapWaypointList : XUiController
 		}
 	}
 
-	// Token: 0x04005D9B RID: 23963
+	// Token: 0x04005DB0 RID: 23984
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Waypoint trackedWaypoint;
 
-	// Token: 0x04005D9C RID: 23964
+	// Token: 0x04005DB1 RID: 23985
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Waypoint selectedWaypoint;
 
-	// Token: 0x04005D9D RID: 23965
+	// Token: 0x04005DB2 RID: 23986
 	public XUiC_MapWaypointListEntry SelectedWaypointEntry;
 
-	// Token: 0x04005D9E RID: 23966
+	// Token: 0x04005DB3 RID: 23987
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int cCountWaypointsPerPage = 8;
 
-	// Token: 0x04005D9F RID: 23967
+	// Token: 0x04005DB4 RID: 23988
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Grid list;
 
-	// Token: 0x04005DA0 RID: 23968
+	// Token: 0x04005DB5 RID: 23989
 	public XUiC_Paging pager;
 
-	// Token: 0x04005DA1 RID: 23969
+	// Token: 0x04005DB6 RID: 23990
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int currentPage;
 
-	// Token: 0x04005DA2 RID: 23970
+	// Token: 0x04005DB7 RID: 23991
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput txtInputFilter;
 
-	// Token: 0x04005DA3 RID: 23971
+	// Token: 0x04005DB8 RID: 23992
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController trackBtn;
 
-	// Token: 0x04005DA4 RID: 23972
+	// Token: 0x04005DB9 RID: 23993
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController showOnMapBtn;
 
-	// Token: 0x04005DA5 RID: 23973
+	// Token: 0x04005DBA RID: 23994
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController waypointRemoveBtn;
 
-	// Token: 0x04005DA6 RID: 23974
+	// Token: 0x04005DBB RID: 23995
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController inviteBtn;
 
-	// Token: 0x04005DA7 RID: 23975
+	// Token: 0x04005DBC RID: 23996
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string filterString;
 
-	// Token: 0x04005DA8 RID: 23976
+	// Token: 0x04005DBD RID: 23997
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool updateWaypointsNextUpdate;
 
-	// Token: 0x02000FB1 RID: 4017
+	// Token: 0x02000FB3 RID: 4019
 	public class WaypointSorter : IComparer<Waypoint>
 	{
-		// Token: 0x06007E43 RID: 32323 RVA: 0x002FFFD6 File Offset: 0x002FE1D6
+		// Token: 0x06007E69 RID: 32361 RVA: 0x0030183A File Offset: 0x002FFA3A
 		public WaypointSorter(EntityPlayerLocal _localPlayer)
 		{
 			this.localPlayerPos = _localPlayer.GetPosition();
 		}
 
-		// Token: 0x06007E44 RID: 32324 RVA: 0x002FFFEC File Offset: 0x002FE1EC
+		// Token: 0x06007E6A RID: 32362 RVA: 0x00301850 File Offset: 0x002FFA50
 		public int Compare(Waypoint _w1, Waypoint _w2)
 		{
 			float sqrMagnitude = (_w1.pos.ToVector3() - this.localPlayerPos).sqrMagnitude;
@@ -469,7 +469,7 @@ public class XUiC_MapWaypointList : XUiController
 			return 0;
 		}
 
-		// Token: 0x04005DA9 RID: 23977
+		// Token: 0x04005DBE RID: 23998
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Vector3 localPlayerPos;
 	}

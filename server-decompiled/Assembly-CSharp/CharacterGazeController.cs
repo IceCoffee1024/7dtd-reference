@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02000A5D RID: 2653
+// Token: 0x02000A5F RID: 2655
 public class CharacterGazeController : MonoBehaviour
 {
-	// Token: 0x170008B2 RID: 2226
-	// (get) Token: 0x06004FBB RID: 20411 RVA: 0x001E5654 File Offset: 0x001E3854
+	// Token: 0x170008B1 RID: 2225
+	// (get) Token: 0x06004FDD RID: 20445 RVA: 0x001E61DC File Offset: 0x001E43DC
 	public Transform LookAtTarget
 	{
 		get
@@ -22,9 +22,9 @@ public class CharacterGazeController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x170008B3 RID: 2227
-	// (get) Token: 0x06004FBC RID: 20412 RVA: 0x001E56B3 File Offset: 0x001E38B3
-	// (set) Token: 0x06004FBD RID: 20413 RVA: 0x001E56BB File Offset: 0x001E38BB
+	// Token: 0x170008B2 RID: 2226
+	// (get) Token: 0x06004FDE RID: 20446 RVA: 0x001E623B File Offset: 0x001E443B
+	// (set) Token: 0x06004FDF RID: 20447 RVA: 0x001E6243 File Offset: 0x001E4443
 	public Transform LookAtTransformOverride
 	{
 		get
@@ -37,8 +37,8 @@ public class CharacterGazeController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x170008B4 RID: 2228
-	// (get) Token: 0x06004FBE RID: 20414 RVA: 0x001E56C4 File Offset: 0x001E38C4
+	// Token: 0x170008B3 RID: 2227
+	// (get) Token: 0x06004FE0 RID: 20448 RVA: 0x001E624C File Offset: 0x001E444C
 	public GameRandom Random
 	{
 		get
@@ -51,7 +51,7 @@ public class CharacterGazeController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06004FBF RID: 20415 RVA: 0x001E56F4 File Offset: 0x001E38F4
+	// Token: 0x06004FE1 RID: 20449 RVA: 0x001E627C File Offset: 0x001E447C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
@@ -67,14 +67,14 @@ public class CharacterGazeController : MonoBehaviour
 		this.gazeTimer = Time.realtimeSinceStartup + this.Random.RandomRange(0.25f, 2f);
 	}
 
-	// Token: 0x06004FC0 RID: 20416 RVA: 0x001E5791 File Offset: 0x001E3991
+	// Token: 0x06004FE2 RID: 20450 RVA: 0x001E6319 File Offset: 0x001E4519
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnEnable()
 	{
 		CharacterGazeController.instances.Add(this);
 	}
 
-	// Token: 0x06004FC1 RID: 20417 RVA: 0x001E579E File Offset: 0x001E399E
+	// Token: 0x06004FE3 RID: 20451 RVA: 0x001E6326 File Offset: 0x001E4526
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDisable()
 	{
@@ -84,7 +84,7 @@ public class CharacterGazeController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06004FC2 RID: 20418 RVA: 0x001E57B9 File Offset: 0x001E39B9
+	// Token: 0x06004FE4 RID: 20452 RVA: 0x001E6341 File Offset: 0x001E4541
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDestroy()
 	{
@@ -98,7 +98,7 @@ public class CharacterGazeController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06004FC3 RID: 20419 RVA: 0x001E57F4 File Offset: 0x001E39F4
+	// Token: 0x06004FE5 RID: 20453 RVA: 0x001E637C File Offset: 0x001E457C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LateUpdate()
 	{
@@ -115,7 +115,7 @@ public class CharacterGazeController : MonoBehaviour
 		this.UpdateEyeGaze();
 	}
 
-	// Token: 0x06004FC4 RID: 20420 RVA: 0x001E5848 File Offset: 0x001E3A48
+	// Token: 0x06004FE6 RID: 20454 RVA: 0x001E63D0 File Offset: 0x001E45D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateLookAtTarget()
 	{
@@ -222,14 +222,14 @@ public class CharacterGazeController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06004FC5 RID: 20421 RVA: 0x001E5B73 File Offset: 0x001E3D73
+	// Token: 0x06004FE7 RID: 20455 RVA: 0x001E66FB File Offset: 0x001E48FB
 	public void SnapNextUpdate()
 	{
 		this.shouldSnapHeadNextUpdate = true;
 		this.shouldSnapEyesNextUpdate = true;
 	}
 
-	// Token: 0x06004FC6 RID: 20422 RVA: 0x001E5B84 File Offset: 0x001E3D84
+	// Token: 0x06004FE8 RID: 20456 RVA: 0x001E670C File Offset: 0x001E490C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateHeadRotation()
 	{
@@ -270,7 +270,7 @@ public class CharacterGazeController : MonoBehaviour
 		this.headTransform.rotation = this.currentHeadRotation * this.neckTransform.rotation;
 	}
 
-	// Token: 0x06004FC7 RID: 20423 RVA: 0x001E5D60 File Offset: 0x001E3F60
+	// Token: 0x06004FE9 RID: 20457 RVA: 0x001E68E8 File Offset: 0x001E4AE8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateEyeGaze()
 	{
@@ -307,88 +307,88 @@ public class CharacterGazeController : MonoBehaviour
 		this.LookAtTarget.localPosition = localPosition;
 	}
 
-	// Token: 0x06004FC8 RID: 20424 RVA: 0x001E5F8E File Offset: 0x001E418E
+	// Token: 0x06004FEA RID: 20458 RVA: 0x001E6B16 File Offset: 0x001E4D16
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static void Cleanup()
 	{
 		CharacterGazeController.instances.Clear();
 	}
 
-	// Token: 0x04003D66 RID: 15718
+	// Token: 0x04003D79 RID: 15737
 	public static List<CharacterGazeController> instances = new List<CharacterGazeController>();
 
-	// Token: 0x04003D67 RID: 15719
+	// Token: 0x04003D7A RID: 15738
 	public Transform leftEyeTransform;
 
-	// Token: 0x04003D68 RID: 15720
+	// Token: 0x04003D7B RID: 15739
 	public Transform rightEyeTransform;
 
-	// Token: 0x04003D69 RID: 15721
+	// Token: 0x04003D7C RID: 15740
 	public Vector3 leftEyeLocalPosition;
 
-	// Token: 0x04003D6A RID: 15722
+	// Token: 0x04003D7D RID: 15741
 	public Vector3 rightEyeLocalPosition;
 
-	// Token: 0x04003D6B RID: 15723
+	// Token: 0x04003D7E RID: 15742
 	public Transform rootTransform;
 
-	// Token: 0x04003D6C RID: 15724
+	// Token: 0x04003D7F RID: 15743
 	public Transform neckTransform;
 
-	// Token: 0x04003D6D RID: 15725
+	// Token: 0x04003D80 RID: 15744
 	public Transform headTransform;
 
-	// Token: 0x04003D6E RID: 15726
+	// Token: 0x04003D81 RID: 15745
 	[Range(0f, 100f)]
 	public float eyeRotationSpeed = 30f;
 
-	// Token: 0x04003D6F RID: 15727
+	// Token: 0x04003D82 RID: 15746
 	[Range(0f, 100f)]
 	public float headRotationSpeed = 7f;
 
-	// Token: 0x04003D70 RID: 15728
+	// Token: 0x04003D83 RID: 15747
 	[Range(0f, 50f)]
 	public float twitchSpeed = 25f;
 
-	// Token: 0x04003D71 RID: 15729
+	// Token: 0x04003D84 RID: 15748
 	public float eyeLookAtTargetAngle = 35f;
 
-	// Token: 0x04003D72 RID: 15730
+	// Token: 0x04003D85 RID: 15749
 	public float headLookAtTargetAngle = 75f;
 
-	// Token: 0x04003D73 RID: 15731
+	// Token: 0x04003D86 RID: 15750
 	[Range(0f, 20f)]
 	public float maxLookAtDistance = 5f;
 
-	// Token: 0x04003D74 RID: 15732
+	// Token: 0x04003D87 RID: 15751
 	public SkinnedMeshRenderer eyeSkinnedMeshRenderer;
 
-	// Token: 0x04003D75 RID: 15733
+	// Token: 0x04003D88 RID: 15752
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Material eyeMaterial;
 
-	// Token: 0x04003D76 RID: 15734
+	// Token: 0x04003D89 RID: 15753
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Transform lookAtTransformOverride;
 
-	// Token: 0x04003D77 RID: 15735
+	// Token: 0x04003D8A RID: 15754
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool lookAtCamera;
 
-	// Token: 0x04003D78 RID: 15736
+	// Token: 0x04003D8B RID: 15755
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Transform lookAtTarget;
 
-	// Token: 0x04003D79 RID: 15737
+	// Token: 0x04003D8C RID: 15756
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public GameRandom random;
 
-	// Token: 0x04003D7A RID: 15738
+	// Token: 0x04003D8D RID: 15757
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public List<Vector3> lookatOffsets = new List<Vector3>
@@ -407,52 +407,52 @@ public class CharacterGazeController : MonoBehaviour
 		new Vector3(0f, 0f, 2f)
 	};
 
-	// Token: 0x04003D7B RID: 15739
+	// Token: 0x04003D8E RID: 15758
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public EntityAlive entityAlive;
 
-	// Token: 0x04003D7C RID: 15740
+	// Token: 0x04003D8F RID: 15759
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Quaternion currentLeftEyeRotation;
 
-	// Token: 0x04003D7D RID: 15741
+	// Token: 0x04003D90 RID: 15760
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Quaternion currentRightEyeRotation;
 
-	// Token: 0x04003D7E RID: 15742
+	// Token: 0x04003D91 RID: 15761
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Quaternion currentHeadRotation;
 
-	// Token: 0x04003D7F RID: 15743
+	// Token: 0x04003D92 RID: 15762
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float gazeTimer;
 
-	// Token: 0x04003D80 RID: 15744
+	// Token: 0x04003D93 RID: 15763
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int lookatOffsetIndex;
 
-	// Token: 0x04003D81 RID: 15745
+	// Token: 0x04003D94 RID: 15764
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool shouldSnapHeadNextUpdate;
 
-	// Token: 0x04003D82 RID: 15746
+	// Token: 0x04003D95 RID: 15765
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool shouldSnapEyesNextUpdate;
 
-	// Token: 0x04003D83 RID: 15747
+	// Token: 0x04003D96 RID: 15766
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool isDead;
 
-	// Token: 0x04003D84 RID: 15748
+	// Token: 0x04003D97 RID: 15767
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 lookAtTargetDefaultPosition = new Vector3(0f, 1.7f, 10f);

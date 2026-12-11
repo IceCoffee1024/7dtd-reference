@@ -2,42 +2,42 @@
 
 namespace Platform
 {
-	// Token: 0x02001BBB RID: 7099
+	// Token: 0x02001BCD RID: 7117
 	public interface IApplicationStateController
 	{
 		// Token: 0x1400011B RID: 283
-		// (add) Token: 0x0600D44A RID: 54346
-		// (remove) Token: 0x0600D44B RID: 54347
+		// (add) Token: 0x0600D4BB RID: 54459
+		// (remove) Token: 0x0600D4BC RID: 54460
 		event IApplicationStateController.ApplicationStateChanged OnApplicationStateChanged;
 
 		// Token: 0x1400011C RID: 284
-		// (add) Token: 0x0600D44C RID: 54348
-		// (remove) Token: 0x0600D44D RID: 54349
+		// (add) Token: 0x0600D4BD RID: 54461
+		// (remove) Token: 0x0600D4BE RID: 54462
 		event IApplicationStateController.NetworkStateChanged OnNetworkStateChanged;
 
-		// Token: 0x17001AC3 RID: 6851
-		// (get) Token: 0x0600D44E RID: 54350
+		// Token: 0x17001AD9 RID: 6873
+		// (get) Token: 0x0600D4BF RID: 54463
 		bool NetworkConnectionState { get; }
 
-		// Token: 0x17001AC4 RID: 6852
-		// (get) Token: 0x0600D44F RID: 54351
+		// Token: 0x17001ADA RID: 6874
+		// (get) Token: 0x0600D4C0 RID: 54464
 		ApplicationState CurrentApplicationState { get; }
 
-		// Token: 0x0600D450 RID: 54352
+		// Token: 0x0600D4C1 RID: 54465
 		void Init(IPlatform owner);
 
-		// Token: 0x0600D451 RID: 54353
+		// Token: 0x0600D4C2 RID: 54466
 		void Destroy();
 
-		// Token: 0x0600D452 RID: 54354
+		// Token: 0x0600D4C3 RID: 54467
 		void Update();
 
-		// Token: 0x02001BBC RID: 7100
-		// (Invoke) Token: 0x0600D454 RID: 54356
+		// Token: 0x02001BCE RID: 7118
+		// (Invoke) Token: 0x0600D4C5 RID: 54469
 		public delegate void ApplicationStateChanged(ApplicationState newState);
 
-		// Token: 0x02001BBD RID: 7101
-		// (Invoke) Token: 0x0600D458 RID: 54360
+		// Token: 0x02001BCF RID: 7119
+		// (Invoke) Token: 0x0600D4C9 RID: 54473
 		public delegate void NetworkStateChanged(bool connectionState);
 	}
 }

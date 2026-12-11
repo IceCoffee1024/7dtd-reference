@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02001366 RID: 4966
+// Token: 0x0200136B RID: 4971
 [ExecuteInEditMode]
 public class DebugDrawNormals : MonoBehaviour
 {
-	// Token: 0x06009C33 RID: 39987 RVA: 0x003B0568 File Offset: 0x003AE768
+	// Token: 0x06009C6C RID: 40044 RVA: 0x003B2ACC File Offset: 0x003B0CCC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -36,7 +36,7 @@ public class DebugDrawNormals : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009C34 RID: 39988 RVA: 0x003B05E4 File Offset: 0x003AE7E4
+	// Token: 0x06009C6D RID: 40045 RVA: 0x003B2B48 File Offset: 0x003B0D48
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Draw(MeshFilter mf)
 	{
@@ -81,7 +81,7 @@ public class DebugDrawNormals : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009C35 RID: 39989 RVA: 0x003B081C File Offset: 0x003AEA1C
+	// Token: 0x06009C6E RID: 40046 RVA: 0x003B2D80 File Offset: 0x003B0F80
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDisable()
 	{
@@ -91,7 +91,7 @@ public class DebugDrawNormals : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009C36 RID: 39990 RVA: 0x003B0831 File Offset: 0x003AEA31
+	// Token: 0x06009C6F RID: 40047 RVA: 0x003B2D95 File Offset: 0x003B0F95
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetDie()
 	{
@@ -99,43 +99,43 @@ public class DebugDrawNormals : MonoBehaviour
 		this.die = true;
 	}
 
-	// Token: 0x040075C4 RID: 30148
+	// Token: 0x040075E8 RID: 30184
 	public float VertexNormalScale = 0.05f;
 
-	// Token: 0x040075C5 RID: 30149
+	// Token: 0x040075E9 RID: 30185
 	public float TriangleNormalScale = 0.05f;
 
-	// Token: 0x040075C6 RID: 30150
+	// Token: 0x040075EA RID: 30186
 	public int MeshCount;
 
-	// Token: 0x040075C7 RID: 30151
+	// Token: 0x040075EB RID: 30187
 	public int TriangleCount;
 
-	// Token: 0x040075C8 RID: 30152
+	// Token: 0x040075EC RID: 30188
 	public int VertCount;
 
-	// Token: 0x040075C9 RID: 30153
+	// Token: 0x040075ED RID: 30189
 	public bool Record;
 
-	// Token: 0x040075CA RID: 30154
+	// Token: 0x040075EE RID: 30190
 	public List<DebugDrawNormals.Data> list = new List<DebugDrawNormals.Data>();
 
-	// Token: 0x040075CB RID: 30155
+	// Token: 0x040075EF RID: 30191
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool die;
 
-	// Token: 0x02001367 RID: 4967
+	// Token: 0x0200136C RID: 4972
 	[Serializable]
 	public class Data
 	{
-		// Token: 0x040075CC RID: 30156
+		// Token: 0x040075F0 RID: 30192
 		public List<Vector3> verts = new List<Vector3>();
 
-		// Token: 0x040075CD RID: 30157
+		// Token: 0x040075F1 RID: 30193
 		public List<Vector3> normals = new List<Vector3>();
 
-		// Token: 0x040075CE RID: 30158
+		// Token: 0x040075F2 RID: 30194
 		public List<int> indices = new List<int>();
 	}
 }

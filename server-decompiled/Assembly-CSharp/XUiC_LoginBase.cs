@@ -3,12 +3,12 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E2A RID: 3626
+// Token: 0x02000E2C RID: 3628
 [Preserve]
 public class XUiC_LoginBase : XUiController
 {
-	// Token: 0x17000C69 RID: 3177
-	// (get) Token: 0x06006E82 RID: 28290 RVA: 0x002B1210 File Offset: 0x002AF410
+	// Token: 0x17000C6B RID: 3179
+	// (get) Token: 0x06006EA7 RID: 28327 RVA: 0x002B27BC File Offset: 0x002B09BC
 	public virtual string MsgTitleKey
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -18,8 +18,8 @@ public class XUiC_LoginBase : XUiController
 		}
 	}
 
-	// Token: 0x17000C6A RID: 3178
-	// (get) Token: 0x06006E83 RID: 28291 RVA: 0x002B1217 File Offset: 0x002AF417
+	// Token: 0x17000C6C RID: 3180
+	// (get) Token: 0x06006EA8 RID: 28328 RVA: 0x002B27C3 File Offset: 0x002B09C3
 	[XuiXmlBinding("title")]
 	public string MsgTitle
 	{
@@ -34,8 +34,8 @@ public class XUiC_LoginBase : XUiController
 		}
 	}
 
-	// Token: 0x17000C6B RID: 3179
-	// (get) Token: 0x06006E84 RID: 28292 RVA: 0x002B1244 File Offset: 0x002AF444
+	// Token: 0x17000C6D RID: 3181
+	// (get) Token: 0x06006EA9 RID: 28329 RVA: 0x002B27F0 File Offset: 0x002B09F0
 	[XuiXmlBinding("caption")]
 	public string MsgCaption
 	{
@@ -50,8 +50,8 @@ public class XUiC_LoginBase : XUiController
 		}
 	}
 
-	// Token: 0x17000C6C RID: 3180
-	// (get) Token: 0x06006E85 RID: 28293 RVA: 0x002B1270 File Offset: 0x002AF470
+	// Token: 0x17000C6E RID: 3182
+	// (get) Token: 0x06006EAA RID: 28330 RVA: 0x002B281C File Offset: 0x002B0A1C
 	[XuiXmlBinding("reason")]
 	public string MsgReason
 	{
@@ -66,14 +66,14 @@ public class XUiC_LoginBase : XUiController
 		}
 	}
 
-	// Token: 0x06006E86 RID: 28294 RVA: 0x002B12BD File Offset: 0x002AF4BD
+	// Token: 0x06006EAB RID: 28331 RVA: 0x002B2869 File Offset: 0x002B0A69
 	public override void Init()
 	{
 		base.Init();
 		XUiC_LoginBase.ID = base.WindowGroup.Id;
 	}
 
-	// Token: 0x06006E87 RID: 28295 RVA: 0x002B12D8 File Offset: 0x002AF4D8
+	// Token: 0x06006EAC RID: 28332 RVA: 0x002B2884 File Offset: 0x002B0A84
 	[XuiBindEvent("OnPress", "btnRetry")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnRetry_OnPressed(XUiController _sender, int _mouseButton)
@@ -91,7 +91,7 @@ public class XUiC_LoginBase : XUiController
 		PlatformManager.MultiPlatform.User.Login(new LoginUserCallback(this.updateState));
 	}
 
-	// Token: 0x06006E88 RID: 28296 RVA: 0x002B137C File Offset: 0x002AF57C
+	// Token: 0x06006EAD RID: 28333 RVA: 0x002B2928 File Offset: 0x002B0B28
 	[XuiBindEvent("OnPress", "btnOffline")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnOffline_OnPressed(XUiController _sender, int _mouseButton)
@@ -108,7 +108,7 @@ public class XUiC_LoginBase : XUiController
 		PlatformManager.MultiPlatform.User.PlayOffline(new LoginUserCallback(this.updateState));
 	}
 
-	// Token: 0x06006E89 RID: 28297 RVA: 0x0007EBCB File Offset: 0x0007CDCB
+	// Token: 0x06006EAE RID: 28334 RVA: 0x0007ECBF File Offset: 0x0007CEBF
 	[XuiBindEvent("OnPress", "btnExit")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnExit_OnPressed(XUiController _sender, int _mouseButton)
@@ -116,7 +116,7 @@ public class XUiC_LoginBase : XUiController
 		Application.Quit();
 	}
 
-	// Token: 0x06006E8A RID: 28298 RVA: 0x002B13F4 File Offset: 0x002AF5F4
+	// Token: 0x06006EAF RID: 28335 RVA: 0x002B29A0 File Offset: 0x002B0BA0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateState(IPlatform _platform, EApiStatusReason _statusReason, string _statusReasonAdditionalText)
 	{
@@ -144,7 +144,7 @@ public class XUiC_LoginBase : XUiController
 		base.RefreshBindings();
 	}
 
-	// Token: 0x06006E8B RID: 28299 RVA: 0x002B14E9 File Offset: 0x002AF6E9
+	// Token: 0x06006EB0 RID: 28336 RVA: 0x002B2A95 File Offset: 0x002B0C95
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void Open(XUi _xuiInstance, IPlatform _platform, EApiStatusReason _statusReason, string _statusReasonAdditionalText, Action _onLoginComplete)
 	{
@@ -153,7 +153,7 @@ public class XUiC_LoginBase : XUiController
 		childByType.updateState(_platform, _statusReason, _statusReasonAdditionalText);
 	}
 
-	// Token: 0x06006E8C RID: 28300 RVA: 0x002B150C File Offset: 0x002AF70C
+	// Token: 0x06006EB1 RID: 28337 RVA: 0x002B2AB8 File Offset: 0x002B0CB8
 	public static void Login(XUi _xuiInstance, Action _onLoginComplete)
 	{
 		_xuiInstance.playerUI.nguiWindowManager.SetLabelText(EnumNGUIWindow.Loading, Localization.Get("xuiSteamLoginProgressSignIn", false, null) + "...", false);
@@ -173,42 +173,42 @@ public class XUiC_LoginBase : XUiController
 		});
 	}
 
-	// Token: 0x04005447 RID: 21575
+	// Token: 0x0400545C RID: 21596
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string ID = "";
 
-	// Token: 0x04005448 RID: 21576
+	// Token: 0x0400545D RID: 21597
 	[XuiBindComponent("btnRetry", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnRetry;
 
-	// Token: 0x04005449 RID: 21577
+	// Token: 0x0400545E RID: 21598
 	[XuiBindComponent("btnOffline", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnOffline;
 
-	// Token: 0x0400544A RID: 21578
+	// Token: 0x0400545F RID: 21599
 	[XuiBindComponent("btnExit", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnExit;
 
-	// Token: 0x0400544B RID: 21579
+	// Token: 0x04005460 RID: 21600
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IPlatform offendingPlatform;
 
-	// Token: 0x0400544C RID: 21580
+	// Token: 0x04005461 RID: 21601
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EApiStatusReason statusReason;
 
-	// Token: 0x0400544D RID: 21581
+	// Token: 0x04005462 RID: 21602
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string statusReasonAdditionalText;
 
-	// Token: 0x0400544E RID: 21582
+	// Token: 0x04005463 RID: 21603
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool wantOffline;
 
-	// Token: 0x0400544F RID: 21583
+	// Token: 0x04005464 RID: 21604
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Action onLoginComplete;
 }

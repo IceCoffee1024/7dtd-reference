@@ -2,13 +2,13 @@
 using SandboxOptions;
 using UnityEngine.Scripting;
 
-// Token: 0x02000DF8 RID: 3576
+// Token: 0x02000DF9 RID: 3577
 [Preserve]
 public class XUiC_ServerBrowserGamePrefSelectorComboSandboxOption : XUiC_ServerBrowserGamePrefSelectorCombo
 {
-	// Token: 0x17000C1E RID: 3102
-	// (get) Token: 0x06006CBB RID: 27835 RVA: 0x002A9974 File Offset: 0x002A7B74
-	// (set) Token: 0x06006CBC RID: 27836 RVA: 0x002A997C File Offset: 0x002A7B7C
+	// Token: 0x17000C20 RID: 3104
+	// (get) Token: 0x06006CDD RID: 27869 RVA: 0x002AAE90 File Offset: 0x002A9090
+	// (set) Token: 0x06006CDE RID: 27870 RVA: 0x002AAE98 File Offset: 0x002A9098
 	[XuiXmlAttribute("sandboxoption", false)]
 	public global::SandboxOptions.SandboxOptions SandboxOption
 	{
@@ -18,7 +18,7 @@ public class XUiC_ServerBrowserGamePrefSelectorComboSandboxOption : XUiC_ServerB
 		set;
 	}
 
-	// Token: 0x06006CBD RID: 27837 RVA: 0x002A9988 File Offset: 0x002A7B88
+	// Token: 0x06006CDF RID: 27871 RVA: 0x002AAEA4 File Offset: 0x002A90A4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void setupOptions()
 	{

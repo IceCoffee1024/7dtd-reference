@@ -1,20 +1,20 @@
 ﻿using System;
 
-// Token: 0x020013A8 RID: 5032
+// Token: 0x020013AD RID: 5037
 public enum SpectrumWeatherType
 {
-	// Token: 0x040077C4 RID: 30660
+	// Token: 0x040077E8 RID: 30696
 	Biome,
-	// Token: 0x040077C5 RID: 30661
+	// Token: 0x040077E9 RID: 30697
 	Snowy,
-	// Token: 0x040077C6 RID: 30662
+	// Token: 0x040077EA RID: 30698
 	Stormy,
-	// Token: 0x040077C7 RID: 30663
+	// Token: 0x040077EB RID: 30699
 	Rainy,
-	// Token: 0x040077C8 RID: 30664
+	// Token: 0x040077EC RID: 30700
 	Foggy,
-	// Token: 0x040077C9 RID: 30665
+	// Token: 0x040077ED RID: 30701
 	BloodMoon,
-	// Token: 0x040077CA RID: 30666
+	// Token: 0x040077EE RID: 30702
 	None
 }

@@ -2,30 +2,30 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020005B1 RID: 1457
+// Token: 0x020005B0 RID: 1456
 [Preserve]
 public class ItemActionDisconnectPower : ItemAction
 {
-	// Token: 0x06002FC0 RID: 12224 RVA: 0x001306D9 File Offset: 0x0012E8D9
+	// Token: 0x06002FD3 RID: 12243 RVA: 0x00130B71 File Offset: 0x0012ED71
 	public override ItemActionData CreateModifierData(ItemInventoryData _invData, int _indexInEntityOfAction)
 	{
 		return new ItemActionDisconnectPower.MyInventoryData(_invData, _indexInEntityOfAction);
 	}
 
-	// Token: 0x06002FC1 RID: 12225 RVA: 0x001306E2 File Offset: 0x0012E8E2
+	// Token: 0x06002FD4 RID: 12244 RVA: 0x00130B7A File Offset: 0x0012ED7A
 	public override void ReadFrom(DynamicProperties _props)
 	{
 		base.ReadFrom(_props);
 	}
 
-	// Token: 0x06002FC2 RID: 12226 RVA: 0x001306EB File Offset: 0x0012E8EB
+	// Token: 0x06002FD5 RID: 12245 RVA: 0x00130B83 File Offset: 0x0012ED83
 	public override void StopHolding(ItemActionData _data)
 	{
 		base.StopHolding(_data);
 		((ItemActionDisconnectPower.MyInventoryData)_data).StartDisconnect = false;
 	}
 
-	// Token: 0x06002FC3 RID: 12227 RVA: 0x00130700 File Offset: 0x0012E900
+	// Token: 0x06002FD6 RID: 12246 RVA: 0x00130B98 File Offset: 0x0012ED98
 	public override void ExecuteAction(ItemActionData _actionData, bool _bReleased)
 	{
 		if (!_bReleased)
@@ -40,14 +40,14 @@ public class ItemActionDisconnectPower : ItemAction
 		((ItemActionDisconnectPower.MyInventoryData)_actionData).StartDisconnect = true;
 	}
 
-	// Token: 0x06002FC4 RID: 12228 RVA: 0x00130734 File Offset: 0x0012E934
+	// Token: 0x06002FD7 RID: 12247 RVA: 0x00130BCC File Offset: 0x0012EDCC
 	public override bool IsActionRunning(ItemActionData _actionData)
 	{
 		ItemActionDisconnectPower.MyInventoryData myInventoryData = (ItemActionDisconnectPower.MyInventoryData)_actionData;
 		return myInventoryData.StartDisconnect && Time.time - myInventoryData.lastUseTime < 2f * AnimationDelayData.AnimationDelay[myInventoryData.invData.item.HoldType.Value].RayCast;
 	}
 
-	// Token: 0x06002FC5 RID: 12229 RVA: 0x0013078C File Offset: 0x0012E98C
+	// Token: 0x06002FD8 RID: 12248 RVA: 0x00130C24 File Offset: 0x0012EE24
 	public override void OnHoldingUpdate(ItemActionData _actionData)
 	{
 		ItemActionDisconnectPower.MyInventoryData myInventoryData = (ItemActionDisconnectPower.MyInventoryData)_actionData;
@@ -94,7 +94,7 @@ public class ItemActionDisconnectPower : ItemAction
 		poweredBlock.RemoveParentWithWiringTool(_actionData.invData.holdingEntity.entityId);
 	}
 
-	// Token: 0x06002FC6 RID: 12230 RVA: 0x00130A00 File Offset: 0x0012EC00
+	// Token: 0x06002FD9 RID: 12249 RVA: 0x00130E98 File Offset: 0x0012F098
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IPowered GetPoweredBlock(ItemInventoryData data)
 	{
@@ -138,17 +138,17 @@ public class ItemActionDisconnectPower : ItemAction
 		return tileEntity as IPowered;
 	}
 
-	// Token: 0x020005B2 RID: 1458
+	// Token: 0x020005B1 RID: 1457
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class MyInventoryData : ItemActionAttackData
 	{
-		// Token: 0x06002FC8 RID: 12232 RVA: 0x0012BE18 File Offset: 0x0012A018
+		// Token: 0x06002FDB RID: 12251 RVA: 0x0012C2B0 File Offset: 0x0012A4B0
 		public MyInventoryData(ItemInventoryData _invData, int _indexInEntityOfAction)
 			: base(_invData, _indexInEntityOfAction)
 		{
 		}
 
-		// Token: 0x040024E5 RID: 9445
+		// Token: 0x040024ED RID: 9453
 		public bool StartDisconnect;
 	}
 }

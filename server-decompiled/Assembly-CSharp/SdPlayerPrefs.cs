@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x02000A1F RID: 2591
+// Token: 0x02000A21 RID: 2593
 public static class SdPlayerPrefs
 {
-	// Token: 0x06004D4C RID: 19788 RVA: 0x001DCD2C File Offset: 0x001DAF2C
+	// Token: 0x06004D6E RID: 19822 RVA: 0x001DD874 File Offset: 0x001DBA74
 	public static float GetFloat(string key)
 	{
 		float @float;
@@ -18,7 +18,7 @@ public static class SdPlayerPrefs
 		return @float;
 	}
 
-	// Token: 0x06004D4D RID: 19789 RVA: 0x001DCD70 File Offset: 0x001DAF70
+	// Token: 0x06004D6F RID: 19823 RVA: 0x001DD8B8 File Offset: 0x001DBAB8
 	public static float GetFloat(string key, float defaultValue)
 	{
 		float @float;
@@ -33,7 +33,7 @@ public static class SdPlayerPrefs
 		return @float;
 	}
 
-	// Token: 0x06004D4E RID: 19790 RVA: 0x001DCDBC File Offset: 0x001DAFBC
+	// Token: 0x06004D70 RID: 19824 RVA: 0x001DD904 File Offset: 0x001DBB04
 	public static void SetFloat(string key, float value)
 	{
 		try
@@ -46,7 +46,7 @@ public static class SdPlayerPrefs
 		}
 	}
 
-	// Token: 0x06004D4F RID: 19791 RVA: 0x001DCE08 File Offset: 0x001DB008
+	// Token: 0x06004D71 RID: 19825 RVA: 0x001DD950 File Offset: 0x001DBB50
 	public static int GetInt(string key)
 	{
 		int @int;
@@ -61,7 +61,7 @@ public static class SdPlayerPrefs
 		return @int;
 	}
 
-	// Token: 0x06004D50 RID: 19792 RVA: 0x001DCE4C File Offset: 0x001DB04C
+	// Token: 0x06004D72 RID: 19826 RVA: 0x001DD994 File Offset: 0x001DBB94
 	public static int GetInt(string key, int defaultValue)
 	{
 		int @int;
@@ -76,7 +76,7 @@ public static class SdPlayerPrefs
 		return @int;
 	}
 
-	// Token: 0x06004D51 RID: 19793 RVA: 0x001DCE98 File Offset: 0x001DB098
+	// Token: 0x06004D73 RID: 19827 RVA: 0x001DD9E0 File Offset: 0x001DBBE0
 	public static void SetInt(string key, int value)
 	{
 		try
@@ -89,7 +89,7 @@ public static class SdPlayerPrefs
 		}
 	}
 
-	// Token: 0x06004D52 RID: 19794 RVA: 0x001DCEE4 File Offset: 0x001DB0E4
+	// Token: 0x06004D74 RID: 19828 RVA: 0x001DDA2C File Offset: 0x001DBC2C
 	public static string GetString(string key)
 	{
 		string @string;
@@ -104,7 +104,7 @@ public static class SdPlayerPrefs
 		return @string;
 	}
 
-	// Token: 0x06004D53 RID: 19795 RVA: 0x001DCF28 File Offset: 0x001DB128
+	// Token: 0x06004D75 RID: 19829 RVA: 0x001DDA70 File Offset: 0x001DBC70
 	public static string GetString(string key, string defaultValue)
 	{
 		string @string;
@@ -119,7 +119,7 @@ public static class SdPlayerPrefs
 		return @string;
 	}
 
-	// Token: 0x06004D54 RID: 19796 RVA: 0x001DCF88 File Offset: 0x001DB188
+	// Token: 0x06004D76 RID: 19830 RVA: 0x001DDAD0 File Offset: 0x001DBCD0
 	public static void SetString(string key, string value)
 	{
 		try
@@ -132,7 +132,7 @@ public static class SdPlayerPrefs
 		}
 	}
 
-	// Token: 0x06004D55 RID: 19797 RVA: 0x001DCFE8 File Offset: 0x001DB1E8
+	// Token: 0x06004D77 RID: 19831 RVA: 0x001DDB30 File Offset: 0x001DBD30
 	public static bool HasKey(string key)
 	{
 		bool flag;
@@ -147,7 +147,7 @@ public static class SdPlayerPrefs
 		return flag;
 	}
 
-	// Token: 0x06004D56 RID: 19798 RVA: 0x001DD02C File Offset: 0x001DB22C
+	// Token: 0x06004D78 RID: 19832 RVA: 0x001DDB74 File Offset: 0x001DBD74
 	public static void DeleteKey(string key)
 	{
 		try
@@ -160,13 +160,13 @@ public static class SdPlayerPrefs
 		}
 	}
 
-	// Token: 0x06004D57 RID: 19799 RVA: 0x001DD070 File Offset: 0x001DB270
+	// Token: 0x06004D79 RID: 19833 RVA: 0x001DDBB8 File Offset: 0x001DBDB8
 	public static void DeleteAll()
 	{
 		SaveDataUtils.SaveDataPrefs.DeleteAll();
 	}
 
-	// Token: 0x06004D58 RID: 19800 RVA: 0x001DD07C File Offset: 0x001DB27C
+	// Token: 0x06004D7A RID: 19834 RVA: 0x001DDBC4 File Offset: 0x001DBDC4
 	public static void Save()
 	{
 		SaveDataUtils.SaveDataPrefs.Save();
@@ -178,15 +178,15 @@ public static class SdPlayerPrefs
 		store.Save();
 	}
 
-	// Token: 0x06004D59 RID: 19801 RVA: 0x001DD097 File Offset: 0x001DB297
+	// Token: 0x06004D7B RID: 19835 RVA: 0x001DDBDF File Offset: 0x001DBDDF
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static void Load()
 	{
 		SaveDataUtils.SaveDataPrefs.Load();
 	}
 
-	// Token: 0x17000863 RID: 2147
-	// (get) Token: 0x06004D5A RID: 19802 RVA: 0x001DD0A3 File Offset: 0x001DB2A3
+	// Token: 0x17000862 RID: 2146
+	// (get) Token: 0x06004D7C RID: 19836 RVA: 0x001DDBEB File Offset: 0x001DBDEB
 	public static bool CanLoad
 	{
 		[PublicizedFrom(EAccessModifier.Internal)]

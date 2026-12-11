@@ -6,12 +6,12 @@ using UniLinq;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000374 RID: 884
+// Token: 0x02000373 RID: 883
 [Preserve]
 public class DynamicMeshDebugConsoleCmd : ConsoleCmdAbstract
 {
-	// Token: 0x17000308 RID: 776
-	// (get) Token: 0x060019E0 RID: 6624 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x17000307 RID: 775
+	// (get) Token: 0x060019EA RID: 6634 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -20,7 +20,7 @@ public class DynamicMeshDebugConsoleCmd : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x060019E1 RID: 6625 RVA: 0x00094CBC File Offset: 0x00092EBC
+	// Token: 0x060019EB RID: 6635 RVA: 0x00094DD0 File Offset: 0x00092FD0
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params == null || _params.Count == 0)
@@ -196,7 +196,7 @@ public class DynamicMeshDebugConsoleCmd : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x060019E2 RID: 6626 RVA: 0x0008C3EF File Offset: 0x0008A5EF
+	// Token: 0x060019EC RID: 6636 RVA: 0x0008C503 File Offset: 0x0008A703
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string GetParam(List<string> _params, int index)
 	{
@@ -211,7 +211,7 @@ public class DynamicMeshDebugConsoleCmd : ConsoleCmdAbstract
 		return _params[index];
 	}
 
-	// Token: 0x060019E3 RID: 6627 RVA: 0x000953D0 File Offset: 0x000935D0
+	// Token: 0x060019ED RID: 6637 RVA: 0x000954E4 File Offset: 0x000936E4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int GetParamAsInt(List<string> _params, int index)
 	{
@@ -228,7 +228,7 @@ public class DynamicMeshDebugConsoleCmd : ConsoleCmdAbstract
 		return num;
 	}
 
-	// Token: 0x060019E4 RID: 6628 RVA: 0x00095403 File Offset: 0x00093603
+	// Token: 0x060019EE RID: 6638 RVA: 0x00095517 File Offset: 0x00093717
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
@@ -239,18 +239,18 @@ public class DynamicMeshDebugConsoleCmd : ConsoleCmdAbstract
 		};
 	}
 
-	// Token: 0x060019E5 RID: 6629 RVA: 0x0009541B File Offset: 0x0009361B
+	// Token: 0x060019EF RID: 6639 RVA: 0x0009552F File Offset: 0x0009372F
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return DynamicMeshDebugConsoleCmd.info;
 	}
 
-	// Token: 0x0400106D RID: 4205
+	// Token: 0x04001070 RID: 4208
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string info = "Dynamic mesh debug";
 
-	// Token: 0x0400106E RID: 4206
+	// Token: 0x04001071 RID: 4209
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool GC_ENABLED = true;
 }

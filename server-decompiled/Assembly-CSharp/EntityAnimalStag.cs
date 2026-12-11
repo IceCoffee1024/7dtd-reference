@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200048A RID: 1162
+// Token: 0x02000489 RID: 1161
 [Preserve]
 public class EntityAnimalStag : EntityAnimal
 {
-	// Token: 0x060023EF RID: 9199 RVA: 0x000DA028 File Offset: 0x000D8228
+	// Token: 0x060023F9 RID: 9209 RVA: 0x000DA104 File Offset: 0x000D8304
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Awake()
 	{

@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x020009A1 RID: 2465
+// Token: 0x020009A2 RID: 2466
 [Preserve]
 public class ObjectiveExchangeItemFrom : BaseObjective
 {
-	// Token: 0x170007BE RID: 1982
-	// (get) Token: 0x060047A5 RID: 18341 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170007BD RID: 1981
+	// (get) Token: 0x060047C4 RID: 18372 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override BaseObjective.ObjectiveValueTypes ObjectiveValueType
 	{
 		get
@@ -16,7 +16,7 @@ public class ObjectiveExchangeItemFrom : BaseObjective
 		}
 	}
 
-	// Token: 0x060047A6 RID: 18342 RVA: 0x001C36B8 File Offset: 0x001C18B8
+	// Token: 0x060047C5 RID: 18373 RVA: 0x001C40E0 File Offset: 0x001C22E0
 	public override void SetupObjective()
 	{
 		this.keyword = Localization.Get("ObjectiveExchangeItemFrom_keyword", false, null);
@@ -25,26 +25,26 @@ public class ObjectiveExchangeItemFrom : BaseObjective
 		this.exchangeCount = Convert.ToInt32(this.Value);
 	}
 
-	// Token: 0x060047A7 RID: 18343 RVA: 0x001C370C File Offset: 0x001C190C
+	// Token: 0x060047C6 RID: 18374 RVA: 0x001C4134 File Offset: 0x001C2334
 	public override void SetupDisplay()
 	{
 		base.Description = string.Format(this.keyword, this.expectedItemClass.GetLocalizedItemName());
 		this.StatusText = string.Format("{0}/{1}", base.CurrentValue, this.exchangeCount);
 	}
 
-	// Token: 0x060047A8 RID: 18344 RVA: 0x001C375B File Offset: 0x001C195B
+	// Token: 0x060047C7 RID: 18375 RVA: 0x001C4183 File Offset: 0x001C2383
 	public override void AddHooks()
 	{
 		QuestEventManager.Current.ExchangeFromItem += this.Current_ExchangeItem;
 	}
 
-	// Token: 0x060047A9 RID: 18345 RVA: 0x001C3773 File Offset: 0x001C1973
+	// Token: 0x060047C8 RID: 18376 RVA: 0x001C419B File Offset: 0x001C239B
 	public override void RemoveHooks()
 	{
 		QuestEventManager.Current.ExchangeFromItem -= this.Current_ExchangeItem;
 	}
 
-	// Token: 0x060047AA RID: 18346 RVA: 0x001C378C File Offset: 0x001C198C
+	// Token: 0x060047C9 RID: 18377 RVA: 0x001C41B4 File Offset: 0x001C23B4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Current_ExchangeItem(ItemStack itemStack)
 	{
@@ -59,7 +59,7 @@ public class ObjectiveExchangeItemFrom : BaseObjective
 		}
 	}
 
-	// Token: 0x060047AB RID: 18347 RVA: 0x001C37E2 File Offset: 0x001C19E2
+	// Token: 0x060047CA RID: 18378 RVA: 0x001C420A File Offset: 0x001C240A
 	public override void Refresh()
 	{
 		if (base.Complete)
@@ -73,7 +73,7 @@ public class ObjectiveExchangeItemFrom : BaseObjective
 		}
 	}
 
-	// Token: 0x060047AC RID: 18348 RVA: 0x001C381C File Offset: 0x001C1A1C
+	// Token: 0x060047CB RID: 18379 RVA: 0x001C4244 File Offset: 0x001C2444
 	public override BaseObjective Clone()
 	{
 		ObjectiveExchangeItemFrom objectiveExchangeItemFrom = new ObjectiveExchangeItemFrom();
@@ -81,7 +81,7 @@ public class ObjectiveExchangeItemFrom : BaseObjective
 		return objectiveExchangeItemFrom;
 	}
 
-	// Token: 0x060047AD RID: 18349 RVA: 0x001C3837 File Offset: 0x001C1A37
+	// Token: 0x060047CC RID: 18380 RVA: 0x001C425F File Offset: 0x001C245F
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void InternalToParametersDictionary(ref Dictionary<string, object> parameters)
 	{
@@ -89,15 +89,15 @@ public class ObjectiveExchangeItemFrom : BaseObjective
 		parameters.Add("count", this.exchangeCount);
 	}
 
-	// Token: 0x0400399F RID: 14751
+	// Token: 0x040039B1 RID: 14769
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemValue expectedItem = ItemValue.None;
 
-	// Token: 0x040039A0 RID: 14752
+	// Token: 0x040039B2 RID: 14770
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemClass expectedItemClass;
 
-	// Token: 0x040039A1 RID: 14753
+	// Token: 0x040039B3 RID: 14771
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int exchangeCount;
 }

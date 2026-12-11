@@ -1,13 +1,13 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020010A7 RID: 4263
+// Token: 0x020010A9 RID: 4265
 [Preserve]
 public class XUiC_TipWindow : XUiController
 {
-	// Token: 0x17000FE6 RID: 4070
-	// (get) Token: 0x060086FC RID: 34556 RVA: 0x0033910C File Offset: 0x0033730C
-	// (set) Token: 0x060086FD RID: 34557 RVA: 0x00339114 File Offset: 0x00337314
+	// Token: 0x17000FE9 RID: 4073
+	// (get) Token: 0x06008722 RID: 34594 RVA: 0x0033AA4C File Offset: 0x00338C4C
+	// (set) Token: 0x06008723 RID: 34595 RVA: 0x0033AA54 File Offset: 0x00338C54
 	public string TipText
 	{
 		get
@@ -21,9 +21,9 @@ public class XUiC_TipWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000FE7 RID: 4071
-	// (get) Token: 0x060086FE RID: 34558 RVA: 0x00339124 File Offset: 0x00337324
-	// (set) Token: 0x060086FF RID: 34559 RVA: 0x0033912C File Offset: 0x0033732C
+	// Token: 0x17000FEA RID: 4074
+	// (get) Token: 0x06008724 RID: 34596 RVA: 0x0033AA64 File Offset: 0x00338C64
+	// (set) Token: 0x06008725 RID: 34597 RVA: 0x0033AA6C File Offset: 0x00338C6C
 	public string TipTitle
 	{
 		get
@@ -37,12 +37,12 @@ public class XUiC_TipWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000FE8 RID: 4072
-	// (get) Token: 0x06008700 RID: 34560 RVA: 0x0033913C File Offset: 0x0033733C
-	// (set) Token: 0x06008701 RID: 34561 RVA: 0x00339144 File Offset: 0x00337344
+	// Token: 0x17000FEB RID: 4075
+	// (get) Token: 0x06008726 RID: 34598 RVA: 0x0033AA7C File Offset: 0x00338C7C
+	// (set) Token: 0x06008727 RID: 34599 RVA: 0x0033AA84 File Offset: 0x00338C84
 	public ToolTipEvent CloseEvent { get; set; }
 
-	// Token: 0x06008702 RID: 34562 RVA: 0x0033914D File Offset: 0x0033734D
+	// Token: 0x06008728 RID: 34600 RVA: 0x0033AA8D File Offset: 0x00338C8D
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -59,21 +59,21 @@ public class XUiC_TipWindow : XUiController
 		return true;
 	}
 
-	// Token: 0x06008703 RID: 34563 RVA: 0x00339187 File Offset: 0x00337387
+	// Token: 0x06008729 RID: 34601 RVA: 0x0033AAC7 File Offset: 0x00338CC7
 	public override void Init()
 	{
 		base.Init();
 		((XUiV_Button)base.GetChildById("clickable").ViewComponent).Controller.OnPress += this.closeButton_OnPress;
 	}
 
-	// Token: 0x06008704 RID: 34564 RVA: 0x002AC36D File Offset: 0x002AA56D
+	// Token: 0x0600872A RID: 34602 RVA: 0x002AD889 File Offset: 0x002ABA89
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void closeButton_OnPress(XUiController _sender, int _mouseButton)
 	{
 		this.xui.playerUI.windowManager.Close(base.WindowGroup, false);
 	}
 
-	// Token: 0x06008705 RID: 34565 RVA: 0x0008ABF1 File Offset: 0x00088DF1
+	// Token: 0x0600872B RID: 34603 RVA: 0x0008AD05 File Offset: 0x00088F05
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -84,7 +84,7 @@ public class XUiC_TipWindow : XUiController
 		}
 	}
 
-	// Token: 0x06008706 RID: 34566 RVA: 0x003391BC File Offset: 0x003373BC
+	// Token: 0x0600872C RID: 34604 RVA: 0x0033AAFC File Offset: 0x00338CFC
 	public static void ShowTip(string _tip, string _title, EntityPlayerLocal _localPlayer, ToolTipEvent _closeEvent)
 	{
 		LocalPlayerUI uiforPlayer = LocalPlayerUI.GetUIForPlayer(_localPlayer);
@@ -100,7 +100,7 @@ public class XUiC_TipWindow : XUiController
 		}
 	}
 
-	// Token: 0x06008707 RID: 34567 RVA: 0x0033925F File Offset: 0x0033745F
+	// Token: 0x0600872D RID: 34605 RVA: 0x0033AB9F File Offset: 0x00338D9F
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -111,15 +111,15 @@ public class XUiC_TipWindow : XUiController
 		}
 	}
 
-	// Token: 0x0400645E RID: 25694
+	// Token: 0x04006473 RID: 25715
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string tipText = "";
 
-	// Token: 0x0400645F RID: 25695
+	// Token: 0x04006474 RID: 25716
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string tipTitle = "";
 
-	// Token: 0x04006460 RID: 25696
+	// Token: 0x04006475 RID: 25717
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string nextTip = "";
 }

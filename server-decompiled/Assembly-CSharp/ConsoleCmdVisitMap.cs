@@ -4,33 +4,33 @@ using System.Text;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020002C1 RID: 705
+// Token: 0x020002C0 RID: 704
 [Preserve]
 public class ConsoleCmdVisitMap : ConsoleCmdAbstract
 {
-	// Token: 0x0600142B RID: 5163 RVA: 0x0007A5CA File Offset: 0x000787CA
+	// Token: 0x06001435 RID: 5173 RVA: 0x0007A652 File Offset: 0x00078852
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Visit an given area of the map. Optionally run the density check on each visited chunk.";
 	}
 
-	// Token: 0x0600142C RID: 5164 RVA: 0x0007A5D1 File Offset: 0x000787D1
+	// Token: 0x06001436 RID: 5174 RVA: 0x0007A659 File Offset: 0x00078859
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "\r\n\t\t\t|Usage:\r\n\t\t\t|  1. visitmap <x1> <z1> <x2> <z2> [check]\r\n\t\t\t|  2. visitmap full [check]\r\n\t\t\t|  3. visitmap stop\r\n\t\t\t|1. Start visiting the map in the rectangle specified with the two edges defined by\r\n\t\t\t|   coordinate pairs x1/z1 and x2/z2. If the parameter \"check\" is added each visited\r\n\t\t\t|   chunk will be checked for density issues.\r\n\t\t\t|2. Start visiting the full map. If the parameter \"check\" is added each visited\r\n\t\t\t|   chunk will be checked for density issues.\r\n\t\t\t|3. Stop the current visitmap run.\r\n\t\t\t".Unindent(true);
 	}
 
-	// Token: 0x0600142D RID: 5165 RVA: 0x0007A5DE File Offset: 0x000787DE
+	// Token: 0x06001437 RID: 5175 RVA: 0x0007A666 File Offset: 0x00078866
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "visitmap" };
 	}
 
-	// Token: 0x17000230 RID: 560
-	// (get) Token: 0x0600142E RID: 5166 RVA: 0x0007A5EE File Offset: 0x000787EE
+	// Token: 0x1700022F RID: 559
+	// (get) Token: 0x06001438 RID: 5176 RVA: 0x0007A676 File Offset: 0x00078876
 	public bool IsRunning
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -40,7 +40,7 @@ public class ConsoleCmdVisitMap : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x0600142F RID: 5167 RVA: 0x0007A608 File Offset: 0x00078808
+	// Token: 0x06001439 RID: 5177 RVA: 0x0007A690 File Offset: 0x00078890
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count != 1 && _params.Count != 2 && _params.Count != 4 && _params.Count != 5)
@@ -114,7 +114,7 @@ public class ConsoleCmdVisitMap : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001430 RID: 5168 RVA: 0x0007A7DC File Offset: 0x000789DC
+	// Token: 0x0600143A RID: 5178 RVA: 0x0007A864 File Offset: 0x00078A64
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void visit(Vector3i _start, Vector3i _end, bool _checkDensities)
 	{
@@ -136,7 +136,7 @@ public class ConsoleCmdVisitMap : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output(string.Format("Started visiting the map between {0} and {1}", this.mapVisitor.WorldPosStart, this.mapVisitor.WorldPosEnd));
 	}
 
-	// Token: 0x06001431 RID: 5169 RVA: 0x0007A8C4 File Offset: 0x00078AC4
+	// Token: 0x0600143B RID: 5179 RVA: 0x0007A94C File Offset: 0x00078B4C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void stop()
 	{
@@ -151,14 +151,14 @@ public class ConsoleCmdVisitMap : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("VisitMap stopped.");
 	}
 
-	// Token: 0x06001432 RID: 5170 RVA: 0x0007A911 File Offset: 0x00078B11
+	// Token: 0x0600143C RID: 5180 RVA: 0x0007A999 File Offset: 0x00078B99
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CheckDensities(Chunk _chunk, int _done, int _total, float _elapsed)
 	{
 		this.densityMismatches.AddRange(_chunk.CheckDensities(false));
 	}
 
-	// Token: 0x06001433 RID: 5171 RVA: 0x0007A928 File Offset: 0x00078B28
+	// Token: 0x0600143D RID: 5181 RVA: 0x0007A9B0 File Offset: 0x00078BB0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LogChunk(Chunk _chunk, int _done, int _total, float _elapsed)
 	{
@@ -176,14 +176,14 @@ public class ConsoleCmdVisitMap : ConsoleCmdAbstract
 		});
 	}
 
-	// Token: 0x06001434 RID: 5172 RVA: 0x0007A992 File Offset: 0x00078B92
+	// Token: 0x0600143E RID: 5182 RVA: 0x0007AA1A File Offset: 0x00078C1A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RenderMinimap(Chunk _chunk, int _done, int _total, float _elapsed)
 	{
 		_chunk.GetMapColors();
 	}
 
-	// Token: 0x06001435 RID: 5173 RVA: 0x0007A99C File Offset: 0x00078B9C
+	// Token: 0x0600143F RID: 5183 RVA: 0x0007AA24 File Offset: 0x00078C24
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDone(int _chunks, float _duration)
 	{
@@ -197,7 +197,7 @@ public class ConsoleCmdVisitMap : ConsoleCmdAbstract
 		this.mapVisitor = null;
 	}
 
-	// Token: 0x06001436 RID: 5174 RVA: 0x0007A9F0 File Offset: 0x00078BF0
+	// Token: 0x06001440 RID: 5184 RVA: 0x0007AA78 File Offset: 0x00078C78
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void writeDensityMismatchFile()
 	{
@@ -235,11 +235,11 @@ public class ConsoleCmdVisitMap : ConsoleCmdAbstract
 		this.densityMismatches = null;
 	}
 
-	// Token: 0x04000D97 RID: 3479
+	// Token: 0x04000D9A RID: 3482
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MapVisitor mapVisitor;
 
-	// Token: 0x04000D98 RID: 3480
+	// Token: 0x04000D9B RID: 3483
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<Chunk.DensityMismatchInformation> densityMismatches;
 }

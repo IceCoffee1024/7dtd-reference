@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FED RID: 4077
+// Token: 0x02000FEF RID: 4079
 [Preserve]
 public class XUiC_PrefabList : XUiController
 {
-	// Token: 0x0600801F RID: 32799 RVA: 0x0030B468 File Offset: 0x00309668
+	// Token: 0x06008045 RID: 32837 RVA: 0x0030CCD4 File Offset: 0x0030AED4
 	public override void Init()
 	{
 		base.Init();
@@ -75,7 +75,7 @@ public class XUiC_PrefabList : XUiController
 		this.groupList.SelectedEntryIndex = 0;
 	}
 
-	// Token: 0x06008020 RID: 32800 RVA: 0x0030B7D8 File Offset: 0x003099D8
+	// Token: 0x06008046 RID: 32838 RVA: 0x0030D044 File Offset: 0x0030B244
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void GroupListSelectionChanged(XUiC_List<XUiC_PrefabGroupList.PrefabGroupEntry> _list, XUiC_PrefabGroupList.PrefabGroupEntry _previousEntry, XUiC_PrefabGroupList.PrefabGroupEntry _newEntry)
 	{
@@ -91,14 +91,14 @@ public class XUiC_PrefabList : XUiController
 		}
 	}
 
-	// Token: 0x06008021 RID: 32801 RVA: 0x0030B817 File Offset: 0x00309A17
+	// Token: 0x06008047 RID: 32839 RVA: 0x0030D083 File Offset: 0x0030B283
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void FileListOnPageNumberChanged(XUiC_List<XUiC_PrefabFileList.PrefabFileEntry> _list, int _pageNumber)
 	{
 		this.fileList.SelectedEntryIndex = this.fileList.Page * this.fileList.PageLength;
 	}
 
-	// Token: 0x06008022 RID: 32802 RVA: 0x0030B83B File Offset: 0x00309A3B
+	// Token: 0x06008048 RID: 32840 RVA: 0x0030D0A7 File Offset: 0x0030B2A7
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void FileList_SelectionChanged(XUiC_List<XUiC_PrefabFileList.PrefabFileEntry> _list, XUiC_PrefabFileList.PrefabFileEntry _previousEntry, XUiC_PrefabFileList.PrefabFileEntry _newEntry)
 	{
@@ -107,7 +107,7 @@ public class XUiC_PrefabList : XUiController
 		this.updatePreview(_newEntry);
 	}
 
-	// Token: 0x06008023 RID: 32803 RVA: 0x0030B864 File Offset: 0x00309A64
+	// Token: 0x06008049 RID: 32841 RVA: 0x0030D0D0 File Offset: 0x0030B2D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updatePreview(XUiC_PrefabFileList.PrefabFileEntry _newEntry)
 	{
@@ -135,7 +135,7 @@ public class XUiC_PrefabList : XUiController
 		this.prefabPreview.IsVisible = false;
 	}
 
-	// Token: 0x06008024 RID: 32804 RVA: 0x0030B91C File Offset: 0x00309B1C
+	// Token: 0x0600804A RID: 32842 RVA: 0x0030D188 File Offset: 0x0030B388
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void FileList_OnEntryDoubleClicked(XUiC_List<XUiC_PrefabFileList.PrefabFileEntry> _list, XUiC_PrefabFileList.PrefabFileEntry _entry)
 	{
@@ -145,7 +145,7 @@ public class XUiC_PrefabList : XUiController
 		}
 	}
 
-	// Token: 0x06008025 RID: 32805 RVA: 0x0030B932 File Offset: 0x00309B32
+	// Token: 0x0600804B RID: 32843 RVA: 0x0030D19E File Offset: 0x0030B39E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnLoad_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -155,7 +155,7 @@ public class XUiC_PrefabList : XUiController
 		}
 	}
 
-	// Token: 0x06008026 RID: 32806 RVA: 0x0030B95C File Offset: 0x00309B5C
+	// Token: 0x0600804C RID: 32844 RVA: 0x0030D1C8 File Offset: 0x0030B3C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void loadPrefab(XUiC_SaveDirtyPrefab.ESelectedAction _action)
 	{
@@ -179,7 +179,7 @@ public class XUiC_PrefabList : XUiController
 		PrefabEditModeManager.Instance.LoadVoxelPrefab(location, false, false);
 	}
 
-	// Token: 0x06008027 RID: 32807 RVA: 0x0030BA0C File Offset: 0x00309C0C
+	// Token: 0x0600804D RID: 32845 RVA: 0x0030D278 File Offset: 0x0030B478
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnPropertiesOnOnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -193,21 +193,21 @@ public class XUiC_PrefabList : XUiController
 		XUiC_PrefabPropertiesEditor.Show(this.xui, XUiC_PrefabPropertiesEditor.EPropertiesFrom.FileBrowserSelection, location);
 	}
 
-	// Token: 0x06008028 RID: 32808 RVA: 0x0030BA5D File Offset: 0x00309C5D
+	// Token: 0x0600804E RID: 32846 RVA: 0x0030D2C9 File Offset: 0x0030B4C9
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnSave_OnPressed(XUiController _sender, int _mouseButton)
 	{
 		XUiC_SaveDirtyPrefab.Show(this.xui, new Action<XUiC_SaveDirtyPrefab.ESelectedAction>(this.savePrefab), XUiC_SaveDirtyPrefab.EMode.ForceSave);
 	}
 
-	// Token: 0x06008029 RID: 32809 RVA: 0x0030BA77 File Offset: 0x00309C77
+	// Token: 0x0600804F RID: 32847 RVA: 0x0030D2E3 File Offset: 0x0030B4E3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void savePrefab(XUiC_SaveDirtyPrefab.ESelectedAction _action)
 	{
 		this.xui.playerUI.windowManager.Open(XUiC_InGameMenuWindow.ID, true);
 	}
 
-	// Token: 0x0600802A RID: 32810 RVA: 0x0030BA94 File Offset: 0x00309C94
+	// Token: 0x06008050 RID: 32848 RVA: 0x0030D300 File Offset: 0x0030B500
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnLoadIntoPrefabOnOnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -220,7 +220,7 @@ public class XUiC_PrefabList : XUiController
 		this.xui.playerUI.windowManager.Close(XUiC_InGameMenuWindow.ID);
 	}
 
-	// Token: 0x0600802B RID: 32811 RVA: 0x0030BB08 File Offset: 0x00309D08
+	// Token: 0x06008051 RID: 32849 RVA: 0x0030D374 File Offset: 0x0030B574
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnApplyLoadedPrefabOnOnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -231,14 +231,14 @@ public class XUiC_PrefabList : XUiController
 		GameManager.Instance.World.m_ChunkManager.RemoveAllChunksOnAllClients();
 	}
 
-	// Token: 0x0600802C RID: 32812 RVA: 0x000882A0 File Offset: 0x000864A0
+	// Token: 0x06008052 RID: 32850 RVA: 0x000883A8 File Offset: 0x000865A8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnCleanOtherPrefabsOnOnPressed(XUiController _sender, int _mouseButton)
 	{
 		throw new NotImplementedException();
 	}
 
-	// Token: 0x0600802D RID: 32813 RVA: 0x0030BB78 File Offset: 0x00309D78
+	// Token: 0x06008053 RID: 32851 RVA: 0x0030D3E4 File Offset: 0x0030B5E4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnLoadIntoClipboardOnOnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -250,14 +250,14 @@ public class XUiC_PrefabList : XUiController
 		this.xui.playerUI.windowManager.Close(XUiC_InGameMenuWindow.ID);
 	}
 
-	// Token: 0x0600802E RID: 32814 RVA: 0x0030BBD7 File Offset: 0x00309DD7
+	// Token: 0x06008054 RID: 32852 RVA: 0x0030D443 File Offset: 0x0030B643
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnNewOnOnPressed(XUiController _sender, int _mouseButton)
 	{
 		XUiC_SaveDirtyPrefab.Show(this.xui, new Action<XUiC_SaveDirtyPrefab.ESelectedAction>(this.newPrefab), XUiC_SaveDirtyPrefab.EMode.AskSaveIfDirty);
 	}
 
-	// Token: 0x0600802F RID: 32815 RVA: 0x0030BBF1 File Offset: 0x00309DF1
+	// Token: 0x06008055 RID: 32853 RVA: 0x0030D45D File Offset: 0x0030B65D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void newPrefab(XUiC_SaveDirtyPrefab.ESelectedAction _action)
 	{
@@ -269,7 +269,7 @@ public class XUiC_PrefabList : XUiController
 		this.xui.playerUI.windowManager.Open(XUiC_CreatePoi.ID, true);
 	}
 
-	// Token: 0x06008030 RID: 32816 RVA: 0x0030BC30 File Offset: 0x00309E30
+	// Token: 0x06008056 RID: 32854 RVA: 0x0030D49C File Offset: 0x0030B69C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnWorldPlacePrefabOnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -334,7 +334,7 @@ public class XUiC_PrefabList : XUiController
 		this.xui.playerUI.windowManager.Close(XUiC_InGameMenuWindow.ID);
 	}
 
-	// Token: 0x06008031 RID: 32817 RVA: 0x0030BE04 File Offset: 0x0030A004
+	// Token: 0x06008057 RID: 32855 RVA: 0x0030D670 File Offset: 0x0030B870
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnWorldReplacePrefabOnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -361,14 +361,14 @@ public class XUiC_PrefabList : XUiController
 		}
 	}
 
-	// Token: 0x06008032 RID: 32818 RVA: 0x0030BEC8 File Offset: 0x0030A0C8
+	// Token: 0x06008058 RID: 32856 RVA: 0x0030D734 File Offset: 0x0030B934
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnWorldDeletePrefabOnPressed(XUiController _sender, int _mouseButton)
 	{
 		GameManager.Instance.GetDynamicPrefabDecorator().RemoveActivePrefab(GameManager.Instance.World);
 	}
 
-	// Token: 0x06008033 RID: 32819 RVA: 0x0030BEE4 File Offset: 0x0030A0E4
+	// Token: 0x06008059 RID: 32857 RVA: 0x0030D750 File Offset: 0x0030B950
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnWorldApplyPrefabChangesOnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -383,7 +383,7 @@ public class XUiC_PrefabList : XUiController
 		prefabInstance.UpdateImposterView();
 	}
 
-	// Token: 0x06008034 RID: 32820 RVA: 0x0030BF3C File Offset: 0x0030A13C
+	// Token: 0x0600805A RID: 32858 RVA: 0x0030D7A8 File Offset: 0x0030B9A8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnWorldRevertPrefabChangesOnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -398,7 +398,7 @@ public class XUiC_PrefabList : XUiController
 		prefabInstance.UpdateImposterView();
 	}
 
-	// Token: 0x06008035 RID: 32821 RVA: 0x0030BF9C File Offset: 0x0030A19C
+	// Token: 0x0600805B RID: 32859 RVA: 0x0030D808 File Offset: 0x0030BA08
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -424,7 +424,7 @@ public class XUiC_PrefabList : XUiController
 		base.RefreshBindings();
 	}
 
-	// Token: 0x06008036 RID: 32822 RVA: 0x0030C040 File Offset: 0x0030A240
+	// Token: 0x0600805C RID: 32860 RVA: 0x0030D8AC File Offset: 0x0030BAAC
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -442,62 +442,62 @@ public class XUiC_PrefabList : XUiController
 		this.btnWorldRevertPrefabChanges.Enabled = prefabInstance != null && !prefabInstance.IsBBInSyncWithPrefab() && prefabInstance.bPrefabCopiedIntoWorld;
 	}
 
-	// Token: 0x04005F14 RID: 24340
+	// Token: 0x04005F29 RID: 24361
 	public static string ID = "";
 
-	// Token: 0x04005F15 RID: 24341
+	// Token: 0x04005F2A RID: 24362
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_PrefabGroupList groupList;
 
-	// Token: 0x04005F16 RID: 24342
+	// Token: 0x04005F2B RID: 24363
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_PrefabFileList fileList;
 
-	// Token: 0x04005F17 RID: 24343
+	// Token: 0x04005F2C RID: 24364
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Texture prefabPreview;
 
-	// Token: 0x04005F18 RID: 24344
+	// Token: 0x04005F2D RID: 24365
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label noPreviewLabel;
 
-	// Token: 0x04005F19 RID: 24345
+	// Token: 0x04005F2E RID: 24366
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SimpleButton btnLoad;
 
-	// Token: 0x04005F1A RID: 24346
+	// Token: 0x04005F2F RID: 24367
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SimpleButton btnProperties;
 
-	// Token: 0x04005F1B RID: 24347
+	// Token: 0x04005F30 RID: 24368
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SimpleButton btnSave;
 
-	// Token: 0x04005F1C RID: 24348
+	// Token: 0x04005F31 RID: 24369
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SimpleButton btnLoadIntoPrefab;
 
-	// Token: 0x04005F1D RID: 24349
+	// Token: 0x04005F32 RID: 24370
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SimpleButton btnApplyLoadedPrefab;
 
-	// Token: 0x04005F1E RID: 24350
+	// Token: 0x04005F33 RID: 24371
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SimpleButton btnWorldPlacePrefab;
 
-	// Token: 0x04005F1F RID: 24351
+	// Token: 0x04005F34 RID: 24372
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SimpleButton btnWorldReplacePrefab;
 
-	// Token: 0x04005F20 RID: 24352
+	// Token: 0x04005F35 RID: 24373
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SimpleButton btnWorldDeletePrefab;
 
-	// Token: 0x04005F21 RID: 24353
+	// Token: 0x04005F36 RID: 24374
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SimpleButton btnWorldApplyPrefabChanges;
 
-	// Token: 0x04005F22 RID: 24354
+	// Token: 0x04005F37 RID: 24375
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SimpleButton btnWorldRevertPrefabChanges;
 }

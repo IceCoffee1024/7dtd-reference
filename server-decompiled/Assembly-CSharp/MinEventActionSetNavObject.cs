@@ -2,11 +2,11 @@
 using System.Xml.Linq;
 using UnityEngine.Scripting;
 
-// Token: 0x020006FC RID: 1788
+// Token: 0x020006FB RID: 1787
 [Preserve]
 public class MinEventActionSetNavObject : MinEventActionTargetedBase
 {
-	// Token: 0x060036F5 RID: 14069 RVA: 0x0016A318 File Offset: 0x00168518
+	// Token: 0x0600370D RID: 14093 RVA: 0x0016A914 File Offset: 0x00168B14
 	public override void Execute(MinEventParams _params)
 	{
 		if (this.navObjectName == "")
@@ -27,7 +27,7 @@ public class MinEventActionSetNavObject : MinEventActionTargetedBase
 		}
 	}
 
-	// Token: 0x060036F6 RID: 14070 RVA: 0x0016A3B4 File Offset: 0x001685B4
+	// Token: 0x0600370E RID: 14094 RVA: 0x0016A9B0 File Offset: 0x00168BB0
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -63,23 +63,23 @@ public class MinEventActionSetNavObject : MinEventActionTargetedBase
 		return flag;
 	}
 
-	// Token: 0x04002C2B RID: 11307
+	// Token: 0x04002C36 RID: 11318
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string navObjectName = "";
 
-	// Token: 0x04002C2C RID: 11308
+	// Token: 0x04002C37 RID: 11319
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string overrideSprite = "";
 
-	// Token: 0x04002C2D RID: 11309
+	// Token: 0x04002C38 RID: 11320
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string overrideText = "";
 
-	// Token: 0x04002C2E RID: 11310
+	// Token: 0x04002C39 RID: 11321
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string cvarToText = "";
 
-	// Token: 0x04002C2F RID: 11311
+	// Token: 0x04002C3A RID: 11322
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isAdd = true;
 }

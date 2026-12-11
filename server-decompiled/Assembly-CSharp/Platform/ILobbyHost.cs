@@ -2,19 +2,19 @@
 
 namespace Platform
 {
-	// Token: 0x02001BCC RID: 7116
+	// Token: 0x02001BDE RID: 7134
 	public interface ILobbyHost
 	{
-		// Token: 0x17001AC8 RID: 6856
-		// (get) Token: 0x0600D491 RID: 54417
+		// Token: 0x17001ADE RID: 6878
+		// (get) Token: 0x0600D502 RID: 54530
 		string LobbyId { get; }
 
-		// Token: 0x17001AC9 RID: 6857
-		// (get) Token: 0x0600D492 RID: 54418
+		// Token: 0x17001ADF RID: 6879
+		// (get) Token: 0x0600D503 RID: 54531
 		bool IsInLobby { get; }
 
-		// Token: 0x17001ACA RID: 6858
-		// (get) Token: 0x0600D493 RID: 54419 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x17001AE0 RID: 6880
+		// (get) Token: 0x0600D504 RID: 54532 RVA: 0x00010C96 File Offset: 0x0000EE96
 		bool AllowClientLobby
 		{
 			get
@@ -23,22 +23,22 @@ namespace Platform
 			}
 		}
 
-		// Token: 0x0600D494 RID: 54420
+		// Token: 0x0600D505 RID: 54533
 		void Init(IPlatform _owner);
 
-		// Token: 0x0600D495 RID: 54421
+		// Token: 0x0600D506 RID: 54534
 		void UpdateLobby(GameServerInfo _gameServerInfo);
 
-		// Token: 0x0600D496 RID: 54422
+		// Token: 0x0600D507 RID: 54535
 		void JoinLobby(string _lobbyId, Action<LobbyHostJoinResult> _onComplete);
 
-		// Token: 0x0600D497 RID: 54423
+		// Token: 0x0600D508 RID: 54536
 		void ExitLobby();
 
-		// Token: 0x0600D498 RID: 54424
+		// Token: 0x0600D509 RID: 54537
 		void UpdateGameTimePlayers(ulong _time, int _players);
 
-		// Token: 0x0600D499 RID: 54425 RVA: 0x004CED58 File Offset: 0x004CCF58
+		// Token: 0x0600D50A RID: 54538 RVA: 0x004D21D4 File Offset: 0x004D03D4
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static void NotifyJoinedSession(string sessionId, bool overwriteHostLobby)
 		{

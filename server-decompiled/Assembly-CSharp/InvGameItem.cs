@@ -6,8 +6,8 @@ using UnityEngine;
 [Serializable]
 public class InvGameItem
 {
-	// Token: 0x1700001D RID: 29
-	// (get) Token: 0x06000189 RID: 393 RVA: 0x0000F85D File Offset: 0x0000DA5D
+	// Token: 0x1700001C RID: 28
+	// (get) Token: 0x06000188 RID: 392 RVA: 0x0000F691 File Offset: 0x0000D891
 	public int baseItemID
 	{
 		get
@@ -16,8 +16,8 @@ public class InvGameItem
 		}
 	}
 
-	// Token: 0x1700001E RID: 30
-	// (get) Token: 0x0600018A RID: 394 RVA: 0x0000F865 File Offset: 0x0000DA65
+	// Token: 0x1700001D RID: 29
+	// (get) Token: 0x06000189 RID: 393 RVA: 0x0000F699 File Offset: 0x0000D899
 	public InvBaseItem baseItem
 	{
 		get
@@ -30,8 +30,8 @@ public class InvGameItem
 		}
 	}
 
-	// Token: 0x1700001F RID: 31
-	// (get) Token: 0x0600018B RID: 395 RVA: 0x0000F886 File Offset: 0x0000DA86
+	// Token: 0x1700001E RID: 30
+	// (get) Token: 0x0600018A RID: 394 RVA: 0x0000F6BA File Offset: 0x0000D8BA
 	public string name
 	{
 		get
@@ -44,8 +44,8 @@ public class InvGameItem
 		}
 	}
 
-	// Token: 0x17000020 RID: 32
-	// (get) Token: 0x0600018C RID: 396 RVA: 0x0000F8B8 File Offset: 0x0000DAB8
+	// Token: 0x1700001F RID: 31
+	// (get) Token: 0x0600018B RID: 395 RVA: 0x0000F6EC File Offset: 0x0000D8EC
 	public float statMultiplier
 	{
 		get
@@ -95,8 +95,8 @@ public class InvGameItem
 		}
 	}
 
-	// Token: 0x17000021 RID: 33
-	// (get) Token: 0x0600018D RID: 397 RVA: 0x0000F988 File Offset: 0x0000DB88
+	// Token: 0x17000020 RID: 32
+	// (get) Token: 0x0600018C RID: 396 RVA: 0x0000F7BC File Offset: 0x0000D9BC
 	public Color color
 	{
 		get
@@ -145,20 +145,20 @@ public class InvGameItem
 		}
 	}
 
-	// Token: 0x0600018E RID: 398 RVA: 0x0000FAA8 File Offset: 0x0000DCA8
+	// Token: 0x0600018D RID: 397 RVA: 0x0000F8DC File Offset: 0x0000DADC
 	public InvGameItem(int id)
 	{
 		this.mBaseItemID = id;
 	}
 
-	// Token: 0x0600018F RID: 399 RVA: 0x0000FAC5 File Offset: 0x0000DCC5
+	// Token: 0x0600018E RID: 398 RVA: 0x0000F8F9 File Offset: 0x0000DAF9
 	public InvGameItem(int id, InvBaseItem bi)
 	{
 		this.mBaseItemID = id;
 		this.mBaseItem = bi;
 	}
 
-	// Token: 0x06000190 RID: 400 RVA: 0x0000FAEC File Offset: 0x0000DCEC
+	// Token: 0x0600018F RID: 399 RVA: 0x0000F920 File Offset: 0x0000DB20
 	public List<InvStat> CalculateStats()
 	{
 		List<InvStat> list = new List<InvStat>();

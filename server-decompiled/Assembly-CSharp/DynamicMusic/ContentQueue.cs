@@ -6,12 +6,12 @@ using UnityEngine.Scripting;
 
 namespace DynamicMusic
 {
-	// Token: 0x02001A9F RID: 6815
+	// Token: 0x02001AB1 RID: 6833
 	[Preserve]
 	public class ContentQueue
 	{
-		// Token: 0x170019D7 RID: 6615
-		// (get) Token: 0x0600CE4D RID: 52813 RVA: 0x00020119 File Offset: 0x0001E319
+		// Token: 0x170019ED RID: 6637
+		// (get) Token: 0x0600CEBD RID: 52925 RVA: 0x0001FF61 File Offset: 0x0001E161
 		[Preserve]
 		public bool IsReady
 		{
@@ -21,7 +21,7 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x0600CE4E RID: 52814 RVA: 0x004AFE10 File Offset: 0x004AE010
+		// Token: 0x0600CEBE RID: 52926 RVA: 0x004B3148 File Offset: 0x004B1348
 		public ContentQueue(SectionType _section, LayerType _layer)
 		{
 			this.section = _section;
@@ -31,7 +31,7 @@ namespace DynamicMusic
 				select e).Count<LayeredContent>();
 		}
 
-		// Token: 0x0600CE4F RID: 52815 RVA: 0x004AFE64 File Offset: 0x004AE064
+		// Token: 0x0600CEBF RID: 52927 RVA: 0x004B319C File Offset: 0x004B139C
 		public LayeredContent Next()
 		{
 			if (this.queue.Count < this.count / 2)
@@ -44,29 +44,29 @@ namespace DynamicMusic
 			return this.queue.Dequeue();
 		}
 
-		// Token: 0x0600CE50 RID: 52816 RVA: 0x004AFEEB File Offset: 0x004AE0EB
+		// Token: 0x0600CEC0 RID: 52928 RVA: 0x004B3223 File Offset: 0x004B1423
 		public void Clear()
 		{
 			this.queue.Clear();
 		}
 
-		// Token: 0x04009CA2 RID: 40098
+		// Token: 0x04009D0D RID: 40205
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static GameRandom rng = GameRandomManager.Instance.CreateGameRandom();
 
-		// Token: 0x04009CA3 RID: 40099
+		// Token: 0x04009D0E RID: 40206
 		[PublicizedFrom(EAccessModifier.Private)]
 		public SectionType section;
 
-		// Token: 0x04009CA4 RID: 40100
+		// Token: 0x04009D0F RID: 40207
 		[PublicizedFrom(EAccessModifier.Private)]
 		public LayerType layer;
 
-		// Token: 0x04009CA5 RID: 40101
+		// Token: 0x04009D10 RID: 40208
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int count;
 
-		// Token: 0x04009CA6 RID: 40102
+		// Token: 0x04009D11 RID: 40209
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Queue<LayeredContent> queue = new Queue<LayeredContent>();
 	}

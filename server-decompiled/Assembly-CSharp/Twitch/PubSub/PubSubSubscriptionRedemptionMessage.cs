@@ -3,70 +3,70 @@ using Newtonsoft.Json;
 
 namespace Twitch.PubSub
 {
-	// Token: 0x020018E4 RID: 6372
+	// Token: 0x020018F4 RID: 6388
 	public class PubSubSubscriptionRedemptionMessage : BasePubSubMessage
 	{
-		// Token: 0x170018B3 RID: 6323
-		// (get) Token: 0x0600C40F RID: 50191 RVA: 0x00481385 File Offset: 0x0047F585
-		// (set) Token: 0x0600C410 RID: 50192 RVA: 0x0048138D File Offset: 0x0047F58D
+		// Token: 0x170018C9 RID: 6345
+		// (get) Token: 0x0600C475 RID: 50293 RVA: 0x00484495 File Offset: 0x00482695
+		// (set) Token: 0x0600C476 RID: 50294 RVA: 0x0048449D File Offset: 0x0048269D
 		public int benefit_end_month { get; set; }
 
-		// Token: 0x170018B4 RID: 6324
-		// (get) Token: 0x0600C411 RID: 50193 RVA: 0x00481396 File Offset: 0x0047F596
-		// (set) Token: 0x0600C412 RID: 50194 RVA: 0x0048139E File Offset: 0x0047F59E
+		// Token: 0x170018CA RID: 6346
+		// (get) Token: 0x0600C477 RID: 50295 RVA: 0x004844A6 File Offset: 0x004826A6
+		// (set) Token: 0x0600C478 RID: 50296 RVA: 0x004844AE File Offset: 0x004826AE
 		public string user_name { get; set; }
 
-		// Token: 0x170018B5 RID: 6325
-		// (get) Token: 0x0600C413 RID: 50195 RVA: 0x004813A7 File Offset: 0x0047F5A7
-		// (set) Token: 0x0600C414 RID: 50196 RVA: 0x004813AF File Offset: 0x0047F5AF
+		// Token: 0x170018CB RID: 6347
+		// (get) Token: 0x0600C479 RID: 50297 RVA: 0x004844B7 File Offset: 0x004826B7
+		// (set) Token: 0x0600C47A RID: 50298 RVA: 0x004844BF File Offset: 0x004826BF
 		public string channel_name { get; set; }
 
-		// Token: 0x170018B6 RID: 6326
-		// (get) Token: 0x0600C415 RID: 50197 RVA: 0x004813B8 File Offset: 0x0047F5B8
-		// (set) Token: 0x0600C416 RID: 50198 RVA: 0x004813C0 File Offset: 0x0047F5C0
+		// Token: 0x170018CC RID: 6348
+		// (get) Token: 0x0600C47B RID: 50299 RVA: 0x004844C8 File Offset: 0x004826C8
+		// (set) Token: 0x0600C47C RID: 50300 RVA: 0x004844D0 File Offset: 0x004826D0
 		public string user_id { get; set; }
 
-		// Token: 0x170018B7 RID: 6327
-		// (get) Token: 0x0600C417 RID: 50199 RVA: 0x004813C9 File Offset: 0x0047F5C9
-		// (set) Token: 0x0600C418 RID: 50200 RVA: 0x004813D1 File Offset: 0x0047F5D1
+		// Token: 0x170018CD RID: 6349
+		// (get) Token: 0x0600C47D RID: 50301 RVA: 0x004844D9 File Offset: 0x004826D9
+		// (set) Token: 0x0600C47E RID: 50302 RVA: 0x004844E1 File Offset: 0x004826E1
 		public string channel_id { get; set; }
 
-		// Token: 0x170018B8 RID: 6328
-		// (get) Token: 0x0600C419 RID: 50201 RVA: 0x004813DA File Offset: 0x0047F5DA
-		// (set) Token: 0x0600C41A RID: 50202 RVA: 0x004813E2 File Offset: 0x0047F5E2
+		// Token: 0x170018CE RID: 6350
+		// (get) Token: 0x0600C47F RID: 50303 RVA: 0x004844EA File Offset: 0x004826EA
+		// (set) Token: 0x0600C480 RID: 50304 RVA: 0x004844F2 File Offset: 0x004826F2
 		public string sub_plan { get; set; }
 
-		// Token: 0x170018B9 RID: 6329
-		// (get) Token: 0x0600C41B RID: 50203 RVA: 0x004813EB File Offset: 0x0047F5EB
-		// (set) Token: 0x0600C41C RID: 50204 RVA: 0x004813F3 File Offset: 0x0047F5F3
+		// Token: 0x170018CF RID: 6351
+		// (get) Token: 0x0600C481 RID: 50305 RVA: 0x004844FB File Offset: 0x004826FB
+		// (set) Token: 0x0600C482 RID: 50306 RVA: 0x00484503 File Offset: 0x00482703
 		public string sub_plan_name { get; set; }
 
-		// Token: 0x170018BA RID: 6330
-		// (get) Token: 0x0600C41D RID: 50205 RVA: 0x004813FC File Offset: 0x0047F5FC
-		// (set) Token: 0x0600C41E RID: 50206 RVA: 0x00481404 File Offset: 0x0047F604
+		// Token: 0x170018D0 RID: 6352
+		// (get) Token: 0x0600C483 RID: 50307 RVA: 0x0048450C File Offset: 0x0048270C
+		// (set) Token: 0x0600C484 RID: 50308 RVA: 0x00484514 File Offset: 0x00482714
 		public int months { get; set; }
 
-		// Token: 0x170018BB RID: 6331
-		// (get) Token: 0x0600C41F RID: 50207 RVA: 0x0048140D File Offset: 0x0047F60D
-		// (set) Token: 0x0600C420 RID: 50208 RVA: 0x00481415 File Offset: 0x0047F615
+		// Token: 0x170018D1 RID: 6353
+		// (get) Token: 0x0600C485 RID: 50309 RVA: 0x0048451D File Offset: 0x0048271D
+		// (set) Token: 0x0600C486 RID: 50310 RVA: 0x00484525 File Offset: 0x00482725
 		public int cumulative_months { get; set; }
 
-		// Token: 0x170018BC RID: 6332
-		// (get) Token: 0x0600C421 RID: 50209 RVA: 0x0048141E File Offset: 0x0047F61E
-		// (set) Token: 0x0600C422 RID: 50210 RVA: 0x00481426 File Offset: 0x0047F626
+		// Token: 0x170018D2 RID: 6354
+		// (get) Token: 0x0600C487 RID: 50311 RVA: 0x0048452E File Offset: 0x0048272E
+		// (set) Token: 0x0600C488 RID: 50312 RVA: 0x00484536 File Offset: 0x00482736
 		public string context { get; set; }
 
-		// Token: 0x170018BD RID: 6333
-		// (get) Token: 0x0600C423 RID: 50211 RVA: 0x0048142F File Offset: 0x0047F62F
-		// (set) Token: 0x0600C424 RID: 50212 RVA: 0x00481437 File Offset: 0x0047F637
+		// Token: 0x170018D3 RID: 6355
+		// (get) Token: 0x0600C489 RID: 50313 RVA: 0x0048453F File Offset: 0x0048273F
+		// (set) Token: 0x0600C48A RID: 50314 RVA: 0x00484547 File Offset: 0x00482747
 		public bool is_gift { get; set; }
 
-		// Token: 0x170018BE RID: 6334
-		// (get) Token: 0x0600C425 RID: 50213 RVA: 0x00481440 File Offset: 0x0047F640
-		// (set) Token: 0x0600C426 RID: 50214 RVA: 0x00481448 File Offset: 0x0047F648
+		// Token: 0x170018D4 RID: 6356
+		// (get) Token: 0x0600C48B RID: 50315 RVA: 0x00484550 File Offset: 0x00482750
+		// (set) Token: 0x0600C48C RID: 50316 RVA: 0x00484558 File Offset: 0x00482758
 		public int multi_month_duration { get; set; }
 
-		// Token: 0x0600C427 RID: 50215 RVA: 0x00481451 File Offset: 0x0047F651
+		// Token: 0x0600C48D RID: 50317 RVA: 0x00484561 File Offset: 0x00482761
 		public static PubSubSubscriptionRedemptionMessage Deserialize(string message)
 		{
 			return JsonConvert.DeserializeObject<PubSubSubscriptionRedemptionMessage>(message);

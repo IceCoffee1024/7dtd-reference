@@ -11,20 +11,30 @@ using PrefabVolumes;
 using Twitch;
 using UnityEngine;
 
-// Token: 0x02000C08 RID: 3080
+// Token: 0x02000C09 RID: 3081
 public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 {
 	// Token: 0x14000084 RID: 132
-	// (add) Token: 0x06005C34 RID: 23604 RVA: 0x0023FD18 File Offset: 0x0023DF18
-	// (remove) Token: 0x06005C35 RID: 23605 RVA: 0x0023FD50 File Offset: 0x0023DF50
+	// (add) Token: 0x06005C54 RID: 23636 RVA: 0x00241054 File Offset: 0x0023F254
+	// (remove) Token: 0x06005C55 RID: 23637 RVA: 0x0024108C File Offset: 0x0023F28C
 	public event World.OnEntityLoadedDelegate EntityLoadedDelegates;
 
 	// Token: 0x14000085 RID: 133
-	// (add) Token: 0x06005C36 RID: 23606 RVA: 0x0023FD88 File Offset: 0x0023DF88
-	// (remove) Token: 0x06005C37 RID: 23607 RVA: 0x0023FDC0 File Offset: 0x0023DFC0
+	// (add) Token: 0x06005C56 RID: 23638 RVA: 0x002410C4 File Offset: 0x0023F2C4
+	// (remove) Token: 0x06005C57 RID: 23639 RVA: 0x002410FC File Offset: 0x0023F2FC
 	public event World.OnEntityUnloadedDelegate EntityUnloadedDelegates;
 
-	// Token: 0x06005C39 RID: 23609 RVA: 0x0023FFB4 File Offset: 0x0023E1B4
+	// Token: 0x170009C1 RID: 2497
+	// (get) Token: 0x06005C58 RID: 23640 RVA: 0x00241131 File Offset: 0x0023F331
+	public WorldState WorldState
+	{
+		get
+		{
+			return this.worldState;
+		}
+	}
+
+	// Token: 0x06005C5A RID: 23642 RVA: 0x002412F8 File Offset: 0x0023F4F8
 	public virtual void Init(IGameManager _gameManager, WorldBiomes _biomes)
 	{
 		this.gameManager = _gameManager;
@@ -43,9 +53,10 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		this.BiomeAtmosphereEffects.Init(this);
 	}
 
-	// Token: 0x06005C3A RID: 23610 RVA: 0x0024003E File Offset: 0x0023E23E
+	// Token: 0x06005C5B RID: 23643 RVA: 0x00241382 File Offset: 0x0023F582
 	public IEnumerator LoadWorld(string _levelName, PathAbstractions.AbstractedLocation _worldLocation, bool _fixedSizeCC = false)
 	{
+		bool isFirstTimeStart = false;
 		Log.Out(string.Format("World.Load: {0} {1}", _levelName, _worldLocation));
 		GamePrefs.Set(EnumGamePrefs.GameWorld, _levelName);
 		World.IsSplatMapAvailable = GameManager.IsSplatMapAvailable();
@@ -74,6 +85,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 					this.Seed = GamePrefs.GetString(EnumGamePrefs.GameName).GetHashCode();
 					this.worldState.SetFrom(this, this.worldState.providerId);
 					this.worldState.worldTime = 7000UL;
+					isFirstTimeStart = true;
 					this.worldState.saveDataLimit = SaveDataLimit.GetLimitFromPref();
 					this.worldState.Save(text);
 				}
@@ -143,35 +155,35 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 				{
 					pooledBinaryReader3.SetBaseStream(this.worldState.sleeperVolumeState);
 					this.ReadSleeperVolumes(this.worldState.sleeperVolumesSaveVersion, pooledBinaryReader3);
-					goto IL_046D;
+					goto IL_047B;
 				}
 			}
 			this.nextSleeperVolumeId = 0;
 			this.sleeperVolumeMap.Clear();
 			this.sleeperVolumes.Clear();
-			IL_046D:
+			IL_047B:
 			if (this.worldState.triggerVolumeState != null)
 			{
 				using (PooledBinaryReader pooledBinaryReader4 = MemoryPools.poolBinaryReader.AllocSync(false))
 				{
 					pooledBinaryReader4.SetBaseStream(this.worldState.triggerVolumeState);
 					this.ReadTriggerVolumes(this.worldState.triggerVolumesSaveVersion, pooledBinaryReader4);
-					goto IL_04C5;
+					goto IL_04D3;
 				}
 			}
 			this.triggerVolumes.Clear();
-			IL_04C5:
+			IL_04D3:
 			if (this.worldState.wallVolumeState != null)
 			{
 				using (PooledBinaryReader pooledBinaryReader5 = MemoryPools.poolBinaryReader.AllocSync(false))
 				{
 					pooledBinaryReader5.SetBaseStream(this.worldState.wallVolumeState);
 					this.ReadWallVolumes(this.worldState.wallVolumesSaveVersion, pooledBinaryReader5);
-					goto IL_051D;
+					goto IL_052B;
 				}
 			}
 			this.wallVolumes.Clear();
-			IL_051D:
+			IL_052B:
 			SleeperVolume.WorldInit();
 			if (this.worldState.weatherManagerState != null)
 			{
@@ -268,10 +280,11 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 				}
 			}
 		}
+		this.worldState.firstTimeStart = isFirstTimeStart;
 		yield break;
 	}
 
-	// Token: 0x06005C3B RID: 23611 RVA: 0x00240064 File Offset: 0x0023E264
+	// Token: 0x06005C5C RID: 23644 RVA: 0x002413A8 File Offset: 0x0023F5A8
 	public void Save()
 	{
 		ChunkCluster chunkCache = this.ChunkCache;
@@ -294,20 +307,20 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		SaveDataUtils.SaveDataManager.CommitAsync();
 	}
 
-	// Token: 0x06005C3C RID: 23612 RVA: 0x00240111 File Offset: 0x0023E311
+	// Token: 0x06005C5D RID: 23645 RVA: 0x00241455 File Offset: 0x0023F655
 	public void SaveDecorations()
 	{
 		DecoManager.Instance.Save();
 	}
 
-	// Token: 0x06005C3D RID: 23613 RVA: 0x0024011D File Offset: 0x0023E31D
+	// Token: 0x06005C5E RID: 23646 RVA: 0x00241461 File Offset: 0x0023F661
 	public void SaveWorldState()
 	{
 		this.worldState.SetFrom(this, this.ChunkCache.ChunkProvider.GetProviderId());
 		this.worldState.Save(GameIO.GetSaveGameDir() + "/main.ttw");
 	}
 
-	// Token: 0x06005C3E RID: 23614 RVA: 0x00240158 File Offset: 0x0023E358
+	// Token: 0x06005C5F RID: 23647 RVA: 0x0024149C File Offset: 0x0023F69C
 	public virtual void UnloadWorld(bool _bUnloadRespawnableEntities)
 	{
 		Log.Out("World.Unload");
@@ -323,6 +336,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 			chunkCache.Cleanup();
 		}
 		this.ChunkCache = null;
+		TraderDoorController.OnWorldUnloaded();
 		this.UnloadEntities(this.Entities.list, true);
 		EntityFactory.Cleanup();
 		if (BlockToolSelection.Instance != null)
@@ -342,7 +356,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005C3F RID: 23615 RVA: 0x00240244 File Offset: 0x0023E444
+	// Token: 0x06005C60 RID: 23648 RVA: 0x0024158C File Offset: 0x0023F78C
 	public virtual void Cleanup()
 	{
 		Log.Out("World.Cleanup");
@@ -427,7 +441,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005C40 RID: 23616 RVA: 0x00240430 File Offset: 0x0023E630
+	// Token: 0x06005C61 RID: 23649 RVA: 0x00241778 File Offset: 0x0023F978
 	public void ClearCaches()
 	{
 		this.m_ChunkManager.FreePools();
@@ -439,8 +453,8 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x170009C1 RID: 2497
-	// (get) Token: 0x06005C41 RID: 23617 RVA: 0x00240462 File Offset: 0x0023E662
+	// Token: 0x170009C2 RID: 2498
+	// (get) Token: 0x06005C62 RID: 23650 RVA: 0x002417AA File Offset: 0x0023F9AA
 	public string Guid
 	{
 		get
@@ -453,13 +467,13 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005C42 RID: 23618 RVA: 0x00240479 File Offset: 0x0023E679
+	// Token: 0x06005C63 RID: 23651 RVA: 0x002417C1 File Offset: 0x0023F9C1
 	public long GetNextChunkToProvide()
 	{
 		return this.m_ChunkManager.GetNextChunkToProvide();
 	}
 
-	// Token: 0x06005C43 RID: 23619 RVA: 0x00240486 File Offset: 0x0023E686
+	// Token: 0x06005C64 RID: 23652 RVA: 0x002417CE File Offset: 0x0023F9CE
 	public virtual IEnumerator CreateChunkCluster(EnumChunkProviderId _chunkProviderId, string _clusterName, PathAbstractions.AbstractedLocation _worldLocation, bool _bFixedSize, Action<ChunkCluster> _resultHandler)
 	{
 		ChunkCluster cc = new ChunkCluster(this, _clusterName);
@@ -472,7 +486,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		yield break;
 	}
 
-	// Token: 0x06005C44 RID: 23620 RVA: 0x002404BA File Offset: 0x0023E6BA
+	// Token: 0x06005C65 RID: 23653 RVA: 0x00241802 File Offset: 0x0023FA02
 	public override void AddLocalPlayer(EntityPlayerLocal _localPlayer)
 	{
 		if (!this.m_LocalPlayerEntities.Contains(_localPlayer))
@@ -485,32 +499,32 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005C45 RID: 23621 RVA: 0x002404E9 File Offset: 0x0023E6E9
+	// Token: 0x06005C66 RID: 23654 RVA: 0x00241831 File Offset: 0x0023FA31
 	public override void RemoveLocalPlayer(EntityPlayerLocal _localPlayer)
 	{
 		this.m_LocalPlayerEntities.Remove(_localPlayer);
 	}
 
-	// Token: 0x06005C46 RID: 23622 RVA: 0x002404F8 File Offset: 0x0023E6F8
+	// Token: 0x06005C67 RID: 23655 RVA: 0x00241840 File Offset: 0x0023FA40
 	public override List<EntityPlayerLocal> GetLocalPlayers()
 	{
 		return this.m_LocalPlayerEntities;
 	}
 
-	// Token: 0x06005C47 RID: 23623 RVA: 0x00240500 File Offset: 0x0023E700
+	// Token: 0x06005C68 RID: 23656 RVA: 0x00241848 File Offset: 0x0023FA48
 	public override bool IsLocalPlayer(int _playerId)
 	{
 		Entity entity = this.GetEntity(_playerId);
 		return entity != null && entity is EntityPlayerLocal;
 	}
 
-	// Token: 0x06005C48 RID: 23624 RVA: 0x00240529 File Offset: 0x0023E729
+	// Token: 0x06005C69 RID: 23657 RVA: 0x00241871 File Offset: 0x0023FA71
 	public override EntityPlayerLocal GetLocalPlayerFromID(int _playerId)
 	{
 		return this.GetEntity(_playerId) as EntityPlayerLocal;
 	}
 
-	// Token: 0x06005C49 RID: 23625 RVA: 0x00240538 File Offset: 0x0023E738
+	// Token: 0x06005C6A RID: 23658 RVA: 0x00241880 File Offset: 0x0023FA80
 	public override EntityPlayerLocal GetClosestLocalPlayer(Vector3 _position)
 	{
 		EntityPlayerLocal entityPlayerLocal = this.GetPrimaryPlayer();
@@ -530,25 +544,25 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return entityPlayerLocal;
 	}
 
-	// Token: 0x06005C4A RID: 23626 RVA: 0x002405AD File Offset: 0x0023E7AD
+	// Token: 0x06005C6B RID: 23659 RVA: 0x002418F5 File Offset: 0x0023FAF5
 	public override Vector3 GetVectorToClosestLocalPlayer(Vector3 _position)
 	{
 		return this.GetClosestLocalPlayer(_position).GetPosition() - _position;
 	}
 
-	// Token: 0x06005C4B RID: 23627 RVA: 0x002405C4 File Offset: 0x0023E7C4
+	// Token: 0x06005C6C RID: 23660 RVA: 0x0024190C File Offset: 0x0023FB0C
 	public override float GetSquaredDistanceToClosestLocalPlayer(Vector3 _position)
 	{
 		return this.GetVectorToClosestLocalPlayer(_position).sqrMagnitude;
 	}
 
-	// Token: 0x06005C4C RID: 23628 RVA: 0x002405E0 File Offset: 0x0023E7E0
+	// Token: 0x06005C6D RID: 23661 RVA: 0x00241928 File Offset: 0x0023FB28
 	public override float GetDistanceToClosestLocalPlayer(Vector3 _position)
 	{
 		return this.GetVectorToClosestLocalPlayer(_position).magnitude;
 	}
 
-	// Token: 0x06005C4D RID: 23629 RVA: 0x002405FC File Offset: 0x0023E7FC
+	// Token: 0x06005C6E RID: 23662 RVA: 0x00241944 File Offset: 0x0023FB44
 	public void SetLocalPlayer(EntityPlayerLocal _thePlayer)
 	{
 		this.m_LocalPlayerEntity = _thePlayer;
@@ -557,13 +571,13 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		OcclusionManager.Instance.SetSourceDepthCamera(_thePlayer.playerCamera);
 	}
 
-	// Token: 0x06005C4E RID: 23630 RVA: 0x00240629 File Offset: 0x0023E829
+	// Token: 0x06005C6F RID: 23663 RVA: 0x00241971 File Offset: 0x0023FB71
 	public override EntityPlayerLocal GetPrimaryPlayer()
 	{
 		return this.m_LocalPlayerEntity;
 	}
 
-	// Token: 0x06005C4F RID: 23631 RVA: 0x00240631 File Offset: 0x0023E831
+	// Token: 0x06005C70 RID: 23664 RVA: 0x00241979 File Offset: 0x0023FB79
 	public int GetPrimaryPlayerId()
 	{
 		if (!(this.m_LocalPlayerEntity != null))
@@ -573,13 +587,13 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return this.m_LocalPlayerEntity.entityId;
 	}
 
-	// Token: 0x06005C50 RID: 23632 RVA: 0x0024064E File Offset: 0x0023E84E
+	// Token: 0x06005C71 RID: 23665 RVA: 0x00241996 File Offset: 0x0023FB96
 	public override List<EntityPlayer> GetPlayers()
 	{
 		return this.Players.list;
 	}
 
-	// Token: 0x06005C51 RID: 23633 RVA: 0x0024065C File Offset: 0x0023E85C
+	// Token: 0x06005C72 RID: 23666 RVA: 0x002419A4 File Offset: 0x0023FBA4
 	public void GetSunAndBlockColors(Vector3i _worldBlockPos, out byte sunLight, out byte blockLight)
 	{
 		sunLight = 0;
@@ -595,7 +609,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005C52 RID: 23634 RVA: 0x002406B8 File Offset: 0x0023E8B8
+	// Token: 0x06005C73 RID: 23667 RVA: 0x00241A00 File Offset: 0x0023FC00
 	public override float GetLightBrightness(Vector3i blockPos)
 	{
 		IChunk chunkFromWorldPos = base.GetChunkFromWorldPos(blockPos);
@@ -613,7 +627,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return 0.65f;
 	}
 
-	// Token: 0x06005C53 RID: 23635 RVA: 0x00240714 File Offset: 0x0023E914
+	// Token: 0x06005C74 RID: 23668 RVA: 0x00241A5C File Offset: 0x0023FC5C
 	public override int GetBlockLightValue(Vector3i blockPos)
 	{
 		ChunkCluster chunkCache = this.ChunkCache;
@@ -632,7 +646,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return 0;
 	}
 
-	// Token: 0x06005C54 RID: 23636 RVA: 0x00240770 File Offset: 0x0023E970
+	// Token: 0x06005C75 RID: 23669 RVA: 0x00241AB8 File Offset: 0x0023FCB8
 	public override sbyte GetDensity(int _x, int _y, int _z)
 	{
 		ChunkCluster chunkCache = this.ChunkCache;
@@ -648,7 +662,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return MarchingCubes.DensityAir;
 	}
 
-	// Token: 0x06005C55 RID: 23637 RVA: 0x002407B8 File Offset: 0x0023E9B8
+	// Token: 0x06005C76 RID: 23670 RVA: 0x00241B00 File Offset: 0x0023FD00
 	public void SetDensity(Vector3i _pos, sbyte _density, bool _bFoceDensity = false)
 	{
 		ChunkCluster chunkCache = this.ChunkCache;
@@ -659,7 +673,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		chunkCache.SetDensity(_pos, _density, _bFoceDensity);
 	}
 
-	// Token: 0x06005C56 RID: 23638 RVA: 0x002407DC File Offset: 0x0023E9DC
+	// Token: 0x06005C77 RID: 23671 RVA: 0x00241B24 File Offset: 0x0023FD24
 	public long GetTexture(int _x, int _y, int _z, int channel = 0)
 	{
 		Chunk chunk = (Chunk)this.ChunkCache.GetChunkFromWorldPos(_x, _y, _z);
@@ -670,7 +684,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return 0L;
 	}
 
-	// Token: 0x06005C57 RID: 23639 RVA: 0x00240820 File Offset: 0x0023EA20
+	// Token: 0x06005C78 RID: 23672 RVA: 0x00241B68 File Offset: 0x0023FD68
 	public TextureFullArray GetTextureFullArray(int _x, int _y, int _z)
 	{
 		Chunk chunk = (Chunk)this.ChunkCache.GetChunkFromWorldPos(_x, _y, _z);
@@ -681,13 +695,13 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return new TextureFullArray(0L);
 	}
 
-	// Token: 0x06005C58 RID: 23640 RVA: 0x00240865 File Offset: 0x0023EA65
+	// Token: 0x06005C79 RID: 23673 RVA: 0x00241BAD File Offset: 0x0023FDAD
 	public void SetTexture(int _x, int _y, int _z, long _tex, int channel = 0)
 	{
 		this.ChunkCache.SetTextureFull(new Vector3i(_x, _y, _z), _tex, channel);
 	}
 
-	// Token: 0x06005C59 RID: 23641 RVA: 0x00240880 File Offset: 0x0023EA80
+	// Token: 0x06005C7A RID: 23674 RVA: 0x00241BC8 File Offset: 0x0023FDC8
 	public override byte GetStability(int worldX, int worldY, int worldZ)
 	{
 		IChunk chunkSync = this.GetChunkSync(World.toChunkXZ(worldX), World.toChunkXZ(worldZ));
@@ -698,13 +712,13 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return 0;
 	}
 
-	// Token: 0x06005C5A RID: 23642 RVA: 0x002408BD File Offset: 0x0023EABD
+	// Token: 0x06005C7B RID: 23675 RVA: 0x00241C05 File Offset: 0x0023FE05
 	public override byte GetStability(Vector3i _pos)
 	{
 		return this.GetStability(_pos.x, _pos.y, _pos.z);
 	}
 
-	// Token: 0x06005C5B RID: 23643 RVA: 0x002408D8 File Offset: 0x0023EAD8
+	// Token: 0x06005C7C RID: 23676 RVA: 0x00241C20 File Offset: 0x0023FE20
 	public override void SetStability(int worldX, int worldY, int worldZ, byte stab)
 	{
 		IChunk chunkSync = this.GetChunkSync(World.toChunkXZ(worldX), World.toChunkXZ(worldZ));
@@ -714,13 +728,13 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005C5C RID: 23644 RVA: 0x00240915 File Offset: 0x0023EB15
+	// Token: 0x06005C7D RID: 23677 RVA: 0x00241C5D File Offset: 0x0023FE5D
 	public override void SetStability(Vector3i _pos, byte stab)
 	{
 		this.SetStability(_pos.x, _pos.y, _pos.z, stab);
 	}
 
-	// Token: 0x06005C5D RID: 23645 RVA: 0x00240930 File Offset: 0x0023EB30
+	// Token: 0x06005C7E RID: 23678 RVA: 0x00241C78 File Offset: 0x0023FE78
 	public override byte GetHeight(int worldX, int worldZ)
 	{
 		IChunk chunkSync = this.GetChunkSync(World.toChunkXZ(worldX), World.toChunkXZ(worldZ));
@@ -731,7 +745,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return 0;
 	}
 
-	// Token: 0x06005C5E RID: 23646 RVA: 0x00240968 File Offset: 0x0023EB68
+	// Token: 0x06005C7F RID: 23679 RVA: 0x00241CB0 File Offset: 0x0023FEB0
 	public byte GetTerrainHeight(int worldX, int worldZ)
 	{
 		Chunk chunk = (Chunk)this.GetChunkSync(World.toChunkXZ(worldX), World.toChunkXZ(worldZ));
@@ -742,7 +756,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return 0;
 	}
 
-	// Token: 0x06005C5F RID: 23647 RVA: 0x002409A4 File Offset: 0x0023EBA4
+	// Token: 0x06005C80 RID: 23680 RVA: 0x00241CEC File Offset: 0x0023FEEC
 	public float GetHeightAt(float worldX, float worldZ)
 	{
 		IChunkProvider chunkProvider = this.ChunkCache.ChunkProvider;
@@ -754,7 +768,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return 0f;
 	}
 
-	// Token: 0x06005C60 RID: 23648 RVA: 0x002409E0 File Offset: 0x0023EBE0
+	// Token: 0x06005C81 RID: 23681 RVA: 0x00241D28 File Offset: 0x0023FF28
 	public bool GetWaterAt(float worldX, float worldZ)
 	{
 		ChunkProviderGenerateWorldFromRaw chunkProviderGenerateWorldFromRaw = this.ChunkCache.ChunkProvider as ChunkProviderGenerateWorldFromRaw;
@@ -780,7 +794,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return poiForColor != null && poiForColor.m_BlockValue.type == 240;
 	}
 
-	// Token: 0x06005C61 RID: 23649 RVA: 0x00240A5C File Offset: 0x0023EC5C
+	// Token: 0x06005C82 RID: 23682 RVA: 0x00241DA4 File Offset: 0x0023FFA4
 	public override bool IsWater(int _x, int _y, int _z)
 	{
 		if (_y < 256)
@@ -797,19 +811,19 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return false;
 	}
 
-	// Token: 0x06005C62 RID: 23650 RVA: 0x00240A9E File Offset: 0x0023EC9E
+	// Token: 0x06005C83 RID: 23683 RVA: 0x00241DE6 File Offset: 0x0023FFE6
 	public override bool IsWater(Vector3i _pos)
 	{
 		return this.IsWater(_pos.x, _pos.y, _pos.z);
 	}
 
-	// Token: 0x06005C63 RID: 23651 RVA: 0x00240AB8 File Offset: 0x0023ECB8
+	// Token: 0x06005C84 RID: 23684 RVA: 0x00241E00 File Offset: 0x00240000
 	public override bool IsWater(Vector3 _pos)
 	{
 		return this.IsWater(World.worldToBlockPos(_pos));
 	}
 
-	// Token: 0x06005C64 RID: 23652 RVA: 0x00240AC8 File Offset: 0x0023ECC8
+	// Token: 0x06005C85 RID: 23685 RVA: 0x00241E10 File Offset: 0x00240010
 	public override bool IsAir(int _x, int _y, int _z)
 	{
 		if (_y < 256)
@@ -826,7 +840,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return true;
 	}
 
-	// Token: 0x06005C65 RID: 23653 RVA: 0x00240B0C File Offset: 0x0023ED0C
+	// Token: 0x06005C86 RID: 23686 RVA: 0x00241E54 File Offset: 0x00240054
 	public bool CheckForLevelNearbyHeights(float worldX, float worldZ, int distance)
 	{
 		IChunkProvider chunkProvider = this.ChunkCache.ChunkProvider;
@@ -877,7 +891,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return false;
 	}
 
-	// Token: 0x06005C66 RID: 23654 RVA: 0x00240BEC File Offset: 0x0023EDEC
+	// Token: 0x06005C87 RID: 23687 RVA: 0x00241F34 File Offset: 0x00240134
 	public bool FindRandomSpawnPointNearRandomPlayer(int maxLightValue, out int x, out int y, out int z)
 	{
 		if (this.Players.list.Count == 0)
@@ -898,13 +912,13 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return this.FindRandomSpawnPointNearPlayer(entity, maxLightValue, out x, out y, out z, 32);
 	}
 
-	// Token: 0x06005C67 RID: 23655 RVA: 0x00240C7C File Offset: 0x0023EE7C
+	// Token: 0x06005C88 RID: 23688 RVA: 0x00241FC4 File Offset: 0x002401C4
 	public bool FindRandomSpawnPointNearPlayer(Entity _entityPlayer, int maxLightValue, out int x, out int y, out int z, int maxDistance)
 	{
 		return this.FindRandomSpawnPointNearPosition(_entityPlayer.GetPosition(), maxLightValue, out x, out y, out z, new Vector3((float)maxDistance, (float)maxDistance, (float)maxDistance), true, false);
 	}
 
-	// Token: 0x06005C68 RID: 23656 RVA: 0x00240CAC File Offset: 0x0023EEAC
+	// Token: 0x06005C89 RID: 23689 RVA: 0x00241FF4 File Offset: 0x002401F4
 	public bool FindRandomSpawnPointNearPositionUnderground(Vector3 _pos, int maxLightValue, out int x, out int y, out int z, Vector3 maxDistance)
 	{
 		x = (y = (z = 0));
@@ -934,7 +948,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return false;
 	}
 
-	// Token: 0x06005C69 RID: 23657 RVA: 0x00240DE8 File Offset: 0x0023EFE8
+	// Token: 0x06005C8A RID: 23690 RVA: 0x00242130 File Offset: 0x00240330
 	public bool FindRandomSpawnPointNearPosition(Vector3 _pos, int maxLightValue, out int x, out int y, out int z, Vector3 maxDistance, bool _bOnGround, bool _bIgnoreCanMobsSpawnOn = false)
 	{
 		x = (y = (z = 0));
@@ -969,7 +983,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return false;
 	}
 
-	// Token: 0x06005C6A RID: 23658 RVA: 0x00240F64 File Offset: 0x0023F164
+	// Token: 0x06005C8B RID: 23691 RVA: 0x002422AC File Offset: 0x002404AC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isPositionInRangeOfBedrolls(Vector3 _position)
 	{
@@ -990,7 +1004,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return false;
 	}
 
-	// Token: 0x06005C6B RID: 23659 RVA: 0x00240FF0 File Offset: 0x0023F1F0
+	// Token: 0x06005C8C RID: 23692 RVA: 0x00242338 File Offset: 0x00240538
 	public bool GetRandomSpawnPositionMinMaxToRandomPlayer(int _minRange, int _maxRange, bool _bConsiderBedrolls, out EntityPlayer _player, out Vector3 _position)
 	{
 		_position = Vector3.zero;
@@ -1059,13 +1073,13 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return false;
 	}
 
-	// Token: 0x06005C6C RID: 23660 RVA: 0x00241234 File Offset: 0x0023F434
+	// Token: 0x06005C8D RID: 23693 RVA: 0x0024257C File Offset: 0x0024077C
 	public bool GetMobRandomSpawnPosWithWater(Vector3 _targetPos, int _minRange, int _maxRange, int _minPlayerRange, bool _checkBedrolls, out Vector3 _position)
 	{
 		return this.GetRandomSpawnPositionMinMaxToPosition(_targetPos, _minRange, _maxRange, _minPlayerRange, _checkBedrolls, out _position, -1, true, 20, false, EnumLandClaimOwner.None, false) || this.GetRandomSpawnPositionMinMaxToPosition(_targetPos, _minRange, _maxRange, _minPlayerRange, _checkBedrolls, out _position, -1, false, 20, false, EnumLandClaimOwner.None, false);
 	}
 
-	// Token: 0x06005C6D RID: 23661 RVA: 0x00241278 File Offset: 0x0023F478
+	// Token: 0x06005C8E RID: 23694 RVA: 0x002425C0 File Offset: 0x002407C0
 	public bool GetRandomSpawnPositionMinMaxToPosition(Vector3 _targetPos, int _minRange, int _maxRange, int _minPlayerRange, bool _checkBedrolls, out Vector3 _position, int _forPlayerEntityId = -1, bool _checkWater = true, int _retryCount = 50, bool _checkLandClaim = false, EnumLandClaimOwner _maxLandClaimType = EnumLandClaimOwner.None, bool _useSquareRadius = false)
 	{
 		_position = Vector3.zero;
@@ -1138,7 +1152,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return false;
 	}
 
-	// Token: 0x06005C6E RID: 23662 RVA: 0x0024150C File Offset: 0x0023F70C
+	// Token: 0x06005C8F RID: 23695 RVA: 0x00242854 File Offset: 0x00240A54
 	public bool GetRandomSpawnPositionInAreaMinMaxToPlayers(Rect _area, int _minDistance, int UNUSED_maxDistance, bool _checkBedrolls, out Vector3 _position, out Chunk _chunk)
 	{
 		_position = Vector3.zero;
@@ -1187,7 +1201,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return false;
 	}
 
-	// Token: 0x06005C6F RID: 23663 RVA: 0x002416EC File Offset: 0x0023F8EC
+	// Token: 0x06005C90 RID: 23696 RVA: 0x00242A34 File Offset: 0x00240C34
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isPositionFarFromPlayers(Vector3 _position, int _minDistance)
 	{
@@ -1202,7 +1216,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return true;
 	}
 
-	// Token: 0x06005C70 RID: 23664 RVA: 0x00241738 File Offset: 0x0023F938
+	// Token: 0x06005C91 RID: 23697 RVA: 0x00242A80 File Offset: 0x00240C80
 	public Vector3 FindSupportingBlockPos(Vector3 pos)
 	{
 		Vector3i vector3i = World.worldToBlockPos(pos);
@@ -1252,7 +1266,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return pos;
 	}
 
-	// Token: 0x06005C71 RID: 23665 RVA: 0x002418E4 File Offset: 0x0023FAE4
+	// Token: 0x06005C92 RID: 23698 RVA: 0x00242C2C File Offset: 0x00240E2C
 	public float GetTerrainOffset(Vector3i _blockPos)
 	{
 		float num = 0f;
@@ -1265,14 +1279,14 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return num;
 	}
 
-	// Token: 0x06005C72 RID: 23666 RVA: 0x00241940 File Offset: 0x0023FB40
+	// Token: 0x06005C93 RID: 23699 RVA: 0x00242C88 File Offset: 0x00240E88
 	public bool IsInPlayfield(Chunk _c)
 	{
 		ChunkCluster chunkCache = this.ChunkCache;
 		return !chunkCache.IsFixedSize || this.IsEditor() || (_c.X > chunkCache.ChunkMinPos.x && _c.Z > chunkCache.ChunkMinPos.y && _c.X < chunkCache.ChunkMaxPos.x && _c.Z < chunkCache.ChunkMaxPos.y);
 	}
 
-	// Token: 0x06005C73 RID: 23667 RVA: 0x002419B8 File Offset: 0x0023FBB8
+	// Token: 0x06005C94 RID: 23700 RVA: 0x00242D00 File Offset: 0x00240F00
 	public override BlockValue GetBlock(int x, int y, int z)
 	{
 		ChunkCluster chunkCache = this.ChunkCache;
@@ -1283,13 +1297,13 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return chunkCache.GetBlock(x, y, z);
 	}
 
-	// Token: 0x06005C74 RID: 23668 RVA: 0x002419DE File Offset: 0x0023FBDE
+	// Token: 0x06005C95 RID: 23701 RVA: 0x00242D26 File Offset: 0x00240F26
 	public WaterValue GetWater(int _x, int _y, int _z)
 	{
 		return this.GetWater(new Vector3i(_x, _y, _z));
 	}
 
-	// Token: 0x06005C75 RID: 23669 RVA: 0x002419F0 File Offset: 0x0023FBF0
+	// Token: 0x06005C96 RID: 23702 RVA: 0x00242D38 File Offset: 0x00240F38
 	public WaterValue GetWater(Vector3i _pos)
 	{
 		ChunkCluster chunkCache = this.ChunkCache;
@@ -1300,7 +1314,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return chunkCache.GetWater(_pos);
 	}
 
-	// Token: 0x06005C76 RID: 23670 RVA: 0x00241A14 File Offset: 0x0023FC14
+	// Token: 0x06005C97 RID: 23703 RVA: 0x00242D5C File Offset: 0x00240F5C
 	public float GetWaterPercent(Vector3i _pos)
 	{
 		ChunkCluster chunkCache = this.ChunkCache;
@@ -1311,7 +1325,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return chunkCache.GetWater(_pos).GetMassPercent();
 	}
 
-	// Token: 0x06005C77 RID: 23671 RVA: 0x00241A40 File Offset: 0x0023FC40
+	// Token: 0x06005C98 RID: 23704 RVA: 0x00242D88 File Offset: 0x00240F88
 	public override PropValue GetProp(int chunkX, int chunkZ, int propId)
 	{
 		ChunkCluster chunkCache = this.ChunkCache;
@@ -1322,7 +1336,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return chunkCache.GetProp(chunkX, chunkZ, propId);
 	}
 
-	// Token: 0x06005C78 RID: 23672 RVA: 0x00241A68 File Offset: 0x0023FC68
+	// Token: 0x06005C99 RID: 23705 RVA: 0x00242DB0 File Offset: 0x00240FB0
 	public override PropValue GetProp(long chunkKey, int propId)
 	{
 		ChunkCluster chunkCache = this.ChunkCache;
@@ -1333,7 +1347,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return chunkCache.GetProp(chunkKey, propId);
 	}
 
-	// Token: 0x06005C79 RID: 23673 RVA: 0x00241A8D File Offset: 0x0023FC8D
+	// Token: 0x06005C9A RID: 23706 RVA: 0x00242DD5 File Offset: 0x00240FD5
 	public void HandleWaterLevelChanged(Vector3i _pos, float _waterPercent)
 	{
 		GameLightManager instance = GameLightManager.Instance;
@@ -1344,13 +1358,13 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		instance.HandleWaterLevelChanged();
 	}
 
-	// Token: 0x06005C7A RID: 23674 RVA: 0x00241A9E File Offset: 0x0023FC9E
+	// Token: 0x06005C9B RID: 23707 RVA: 0x00242DE6 File Offset: 0x00240FE6
 	public BiomeDefinition GetBiome(string _name)
 	{
 		return this.Biomes.GetBiome(_name);
 	}
 
-	// Token: 0x06005C7B RID: 23675 RVA: 0x00241AAC File Offset: 0x0023FCAC
+	// Token: 0x06005C9C RID: 23708 RVA: 0x00242DF4 File Offset: 0x00240FF4
 	public BiomeDefinition GetBiome(int _x, int _z)
 	{
 		Chunk chunk = (Chunk)base.GetChunkFromWorldPos(_x, _z);
@@ -1362,7 +1376,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return null;
 	}
 
-	// Token: 0x06005C7C RID: 23676 RVA: 0x00241AEC File Offset: 0x0023FCEC
+	// Token: 0x06005C9D RID: 23709 RVA: 0x00242E34 File Offset: 0x00241034
 	public BiomeDefinition GetBiomeInWorld(int _x, int _z)
 	{
 		ChunkCluster chunkCache = this.ChunkCache;
@@ -1378,7 +1392,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return null;
 	}
 
-	// Token: 0x06005C7D RID: 23677 RVA: 0x00241B24 File Offset: 0x0023FD24
+	// Token: 0x06005C9E RID: 23710 RVA: 0x00242E6C File Offset: 0x0024106C
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public override IChunk GetChunkSync(int chunkX, int chunkZ)
 	{
@@ -1390,7 +1404,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return chunkCache.GetChunkSync(chunkX, chunkZ);
 	}
 
-	// Token: 0x06005C7E RID: 23678 RVA: 0x00241B48 File Offset: 0x0023FD48
+	// Token: 0x06005C9F RID: 23711 RVA: 0x00242E90 File Offset: 0x00241090
 	public override IChunk GetChunkSync(long _key)
 	{
 		ChunkCluster chunkCache = this.ChunkCache;
@@ -1401,13 +1415,13 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return chunkCache.GetChunkSync(_key);
 	}
 
-	// Token: 0x06005C7F RID: 23679 RVA: 0x00241B68 File Offset: 0x0023FD68
+	// Token: 0x06005CA0 RID: 23712 RVA: 0x00242EB0 File Offset: 0x002410B0
 	public bool IsChunkAreaLoaded(Vector3 _position)
 	{
 		return this.IsChunkAreaLoaded(Utils.Fastfloor(_position.x), 0, Utils.Fastfloor(_position.z));
 	}
 
-	// Token: 0x06005C80 RID: 23680 RVA: 0x00241B88 File Offset: 0x0023FD88
+	// Token: 0x06005CA1 RID: 23713 RVA: 0x00242ED0 File Offset: 0x002410D0
 	public bool IsChunkAreaLoaded(int _blockPosX, int _, int _blockPosZ)
 	{
 		int num = World.toChunkXZ(_blockPosX - 8);
@@ -1427,13 +1441,13 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return true;
 	}
 
-	// Token: 0x06005C81 RID: 23681 RVA: 0x00241BE1 File Offset: 0x0023FDE1
+	// Token: 0x06005CA2 RID: 23714 RVA: 0x00242F29 File Offset: 0x00241129
 	public bool IsChunkAreaCollidersLoaded(Vector3 _position)
 	{
 		return this.IsChunkAreaCollidersLoaded(Utils.Fastfloor(_position.x), Utils.Fastfloor(_position.z));
 	}
 
-	// Token: 0x06005C82 RID: 23682 RVA: 0x00241C00 File Offset: 0x0023FE00
+	// Token: 0x06005CA3 RID: 23715 RVA: 0x00242F48 File Offset: 0x00241148
 	public bool IsChunkAreaCollidersLoaded(int _blockPosX, int _blockPosZ)
 	{
 		int num = World.toChunkXZ(_blockPosX - 8);
@@ -1454,61 +1468,61 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return true;
 	}
 
-	// Token: 0x06005C83 RID: 23683 RVA: 0x0020ED67 File Offset: 0x0020CF67
+	// Token: 0x06005CA4 RID: 23716 RVA: 0x0020F967 File Offset: 0x0020DB67
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static int toChunkXZ(int _v)
 	{
 		return _v >> 4;
 	}
 
-	// Token: 0x06005C84 RID: 23684 RVA: 0x00241C6D File Offset: 0x0023FE6D
+	// Token: 0x06005CA5 RID: 23717 RVA: 0x00242FB5 File Offset: 0x002411B5
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector2i toChunkXZ(Vector2i _v)
 	{
 		return new Vector2i(_v.x >> 4, _v.y >> 4);
 	}
 
-	// Token: 0x06005C85 RID: 23685 RVA: 0x00241C84 File Offset: 0x0023FE84
+	// Token: 0x06005CA6 RID: 23718 RVA: 0x00242FCC File Offset: 0x002411CC
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector2i toChunkXZ(Vector3 _v)
 	{
 		return new Vector2i(Utils.Fastfloor(_v.x) >> 4, Utils.Fastfloor(_v.z) >> 4);
 	}
 
-	// Token: 0x06005C86 RID: 23686 RVA: 0x00241CA5 File Offset: 0x0023FEA5
+	// Token: 0x06005CA7 RID: 23719 RVA: 0x00242FED File Offset: 0x002411ED
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector2i toChunkXZ(Vector3i _v)
 	{
 		return new Vector2i(_v.x >> 4, _v.z >> 4);
 	}
 
-	// Token: 0x06005C87 RID: 23687 RVA: 0x00241CBC File Offset: 0x0023FEBC
+	// Token: 0x06005CA8 RID: 23720 RVA: 0x00243004 File Offset: 0x00241204
 	public static Vector3i toChunkXYZCube(Vector3 _v)
 	{
 		return new Vector3i(Utils.Fastfloor(_v.x) >> 4, Utils.Fastfloor(_v.y) >> 4, Utils.Fastfloor(_v.z) >> 4);
 	}
 
-	// Token: 0x06005C88 RID: 23688 RVA: 0x00241CEA File Offset: 0x0023FEEA
+	// Token: 0x06005CA9 RID: 23721 RVA: 0x00243032 File Offset: 0x00241232
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector3i toChunkXYZ(Vector3i _v)
 	{
 		return new Vector3i(_v.x >> 4, _v.y >> 8, _v.z >> 4);
 	}
 
-	// Token: 0x06005C89 RID: 23689 RVA: 0x00241D09 File Offset: 0x0023FF09
+	// Token: 0x06005CAA RID: 23722 RVA: 0x00243051 File Offset: 0x00241251
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static int toChunkY(int _v)
 	{
 		return _v >> 8;
 	}
 
-	// Token: 0x06005C8A RID: 23690 RVA: 0x00241D0E File Offset: 0x0023FF0E
+	// Token: 0x06005CAB RID: 23723 RVA: 0x00243056 File Offset: 0x00241256
 	public static Vector3 toChunkXyzWorldPos(Vector3i _v)
 	{
 		return new Vector3((float)(_v.x & -16), (float)(_v.y & -256), (float)(_v.z & -16));
 	}
 
-	// Token: 0x06005C8B RID: 23691 RVA: 0x00241D36 File Offset: 0x0023FF36
+	// Token: 0x06005CAC RID: 23724 RVA: 0x0024307E File Offset: 0x0024127E
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector3i toBlock(Vector3i _p)
 	{
@@ -1518,28 +1532,28 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return _p;
 	}
 
-	// Token: 0x06005C8C RID: 23692 RVA: 0x00241D6C File Offset: 0x0023FF6C
+	// Token: 0x06005CAD RID: 23725 RVA: 0x002430B4 File Offset: 0x002412B4
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector3i toBlock(int _x, int _y, int _z)
 	{
 		return new Vector3i(_x & 15, _y & 255, _z & 15);
 	}
 
-	// Token: 0x06005C8D RID: 23693 RVA: 0x0020ED61 File Offset: 0x0020CF61
+	// Token: 0x06005CAE RID: 23726 RVA: 0x0020F961 File Offset: 0x0020DB61
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static int toBlockXZ(int _v)
 	{
 		return _v & 15;
 	}
 
-	// Token: 0x06005C8E RID: 23694 RVA: 0x00241D82 File Offset: 0x0023FF82
+	// Token: 0x06005CAF RID: 23727 RVA: 0x002430CA File Offset: 0x002412CA
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static int toBlockY(int _v)
 	{
 		return _v & 255;
 	}
 
-	// Token: 0x06005C8F RID: 23695 RVA: 0x00241D8C File Offset: 0x0023FF8C
+	// Token: 0x06005CB0 RID: 23728 RVA: 0x002430D4 File Offset: 0x002412D4
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector3 blockToTransformPos(WorldBase _world, BlockValueRef _bvRef)
 	{
@@ -1561,14 +1575,14 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return vector;
 	}
 
-	// Token: 0x06005C90 RID: 23696 RVA: 0x00241DE0 File Offset: 0x0023FFE0
+	// Token: 0x06005CB1 RID: 23729 RVA: 0x00243128 File Offset: 0x00241328
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector3 blockToTransformPos(Vector3i _blockPos)
 	{
 		return new Vector3((float)_blockPos.x + 0.5f, (float)_blockPos.y, (float)_blockPos.z + 0.5f);
 	}
 
-	// Token: 0x06005C91 RID: 23697 RVA: 0x00241E08 File Offset: 0x00240008
+	// Token: 0x06005CB2 RID: 23730 RVA: 0x00243150 File Offset: 0x00241350
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector3 blockToTransformPos(WorldBase _world, PropRef _propRef)
 	{
@@ -1577,39 +1591,39 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return chunkSync.GetWorldPos().ToVector3CenterXZ() + prop.transform.position;
 	}
 
-	// Token: 0x06005C92 RID: 23698 RVA: 0x00241E46 File Offset: 0x00240046
+	// Token: 0x06005CB3 RID: 23731 RVA: 0x0024318E File Offset: 0x0024138E
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector3i worldToBlockPos(Vector3 _worldPos)
 	{
 		return new Vector3i(Utils.Fastfloor(_worldPos.x), Utils.Fastfloor(_worldPos.y), Utils.Fastfloor(_worldPos.z));
 	}
 
-	// Token: 0x06005C93 RID: 23699 RVA: 0x00241E6E File Offset: 0x0024006E
+	// Token: 0x06005CB4 RID: 23732 RVA: 0x002431B6 File Offset: 0x002413B6
 	public override void SetBlocksRPC(List<BlockChangeInfo> _blockChangeInfo)
 	{
 		this.gameManager.SetBlocksRPC(_blockChangeInfo, null);
 	}
 
-	// Token: 0x06005C94 RID: 23700 RVA: 0x00241E7D File Offset: 0x0024007D
+	// Token: 0x06005CB5 RID: 23733 RVA: 0x002431C5 File Offset: 0x002413C5
 	public BlockValue SetBlock(Vector3i _blockPos, BlockValue _blockValue, bool bNotify, bool updateLight)
 	{
 		return this.ChunkCache.SetBlock(_blockPos, _blockValue, bNotify, updateLight);
 	}
 
-	// Token: 0x06005C95 RID: 23701 RVA: 0x00241E94 File Offset: 0x00240094
+	// Token: 0x06005CB6 RID: 23734 RVA: 0x002431DC File Offset: 0x002413DC
 	public override void SetPropsRPC(List<PropChangeInfo> _changes)
 	{
 		this.gameManager.SetPropsRPC(_changes, null);
 	}
 
-	// Token: 0x06005C96 RID: 23702 RVA: 0x00241EA3 File Offset: 0x002400A3
+	// Token: 0x06005CB7 RID: 23735 RVA: 0x002431EB File Offset: 0x002413EB
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public bool IsDaytime()
 	{
 		return !this.IsDark();
 	}
 
-	// Token: 0x06005C97 RID: 23703 RVA: 0x00241EB0 File Offset: 0x002400B0
+	// Token: 0x06005CB8 RID: 23736 RVA: 0x002431F8 File Offset: 0x002413F8
 	public bool IsDark()
 	{
 		if (SkyManager.isAllTimeDay)
@@ -1624,7 +1638,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return num < (float)this.DawnHour || num > (float)this.DuskHour;
 	}
 
-	// Token: 0x06005C98 RID: 23704 RVA: 0x00241EFC File Offset: 0x002400FC
+	// Token: 0x06005CB9 RID: 23737 RVA: 0x00243244 File Offset: 0x00241444
 	public override TileEntity GetTileEntity(Vector3i _pos)
 	{
 		ChunkCluster chunkCache = this.ChunkCache;
@@ -1641,7 +1655,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return chunk.GetTileEntity(vector3i);
 	}
 
-	// Token: 0x06005C99 RID: 23705 RVA: 0x00241F58 File Offset: 0x00240158
+	// Token: 0x06005CBA RID: 23738 RVA: 0x002432A0 File Offset: 0x002414A0
 	public void RemoveTileEntity(TileEntity _te)
 	{
 		Chunk chunk = _te.GetChunk();
@@ -1653,7 +1667,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		Log.Error("RemoveTileEntity: chunk not found!");
 	}
 
-	// Token: 0x06005C9A RID: 23706 RVA: 0x00241F84 File Offset: 0x00240184
+	// Token: 0x06005CBB RID: 23739 RVA: 0x002432CC File Offset: 0x002414CC
 	public BlockTrigger GetBlockTrigger(Vector3i _pos)
 	{
 		ChunkCluster chunkCache = this.ChunkCache;
@@ -1670,7 +1684,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return chunk.GetBlockTrigger(vector3i);
 	}
 
-	// Token: 0x06005C9B RID: 23707 RVA: 0x00241FE0 File Offset: 0x002401E0
+	// Token: 0x06005CBC RID: 23740 RVA: 0x00243328 File Offset: 0x00241528
 	public void OnUpdateTick(float _partialTicks, ArraySegment<long> _activeChunks)
 	{
 		this.updateChunkAddedRemovedCallbacks();
@@ -1734,7 +1748,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		this.TickSleeperVolumes();
 	}
 
-	// Token: 0x06005C9C RID: 23708 RVA: 0x00242206 File Offset: 0x00240406
+	// Token: 0x06005CBD RID: 23741 RVA: 0x0024354E File Offset: 0x0024174E
 	public bool UncullPOI(PrefabInstance _pi)
 	{
 		if (_pi.AddChunksToUncull(this, this.chunksToUncull))
@@ -1749,7 +1763,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return false;
 	}
 
-	// Token: 0x06005C9D RID: 23709 RVA: 0x00242246 File Offset: 0x00240446
+	// Token: 0x06005CBE RID: 23742 RVA: 0x0024358E File Offset: 0x0024178E
 	public void UncullChunk(Chunk _c)
 	{
 		if (_c.IsInternalBlocksCulled)
@@ -1758,7 +1772,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005C9E RID: 23710 RVA: 0x0024225C File Offset: 0x0024045C
+	// Token: 0x06005CBF RID: 23743 RVA: 0x002435A4 File Offset: 0x002417A4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void checkPOIUnculling()
 	{
@@ -1788,7 +1802,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005C9F RID: 23711 RVA: 0x00242328 File Offset: 0x00240528
+	// Token: 0x06005CC0 RID: 23744 RVA: 0x00243670 File Offset: 0x00241870
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateChunksToUncull()
 	{
@@ -1842,7 +1856,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005CA0 RID: 23712 RVA: 0x00242528 File Offset: 0x00240728
+	// Token: 0x06005CC1 RID: 23745 RVA: 0x00243870 File Offset: 0x00241A70
 	public Vector3[] GetRandomSpawnPointPositions(int _count)
 	{
 		Vector3[] array = new Vector3[_count];
@@ -1877,7 +1891,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return array;
 	}
 
-	// Token: 0x06005CA1 RID: 23713 RVA: 0x002425CC File Offset: 0x002407CC
+	// Token: 0x06005CC2 RID: 23746 RVA: 0x00243914 File Offset: 0x00241B14
 	public Vector3 ClipBoundsMove(Entity _entity, Bounds _aabb, Vector3 move, Vector3 expandDir, float stepHeight)
 	{
 		if (stepHeight > 0f)
@@ -2049,7 +2063,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return move;
 	}
 
-	// Token: 0x06005CA2 RID: 23714 RVA: 0x00242BA8 File Offset: 0x00240DA8
+	// Token: 0x06005CC3 RID: 23747 RVA: 0x00243EF0 File Offset: 0x002420F0
 	public List<Bounds> GetCollidingBounds(Entity _entity, Bounds _aabb, List<Bounds> collidingBoundingBoxes)
 	{
 		int num = Utils.Fastfloor(_aabb.min.x - 0.5f);
@@ -2190,7 +2204,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return collidingBoundingBoxes;
 	}
 
-	// Token: 0x06005CA3 RID: 23715 RVA: 0x00242FA0 File Offset: 0x002411A0
+	// Token: 0x06005CC4 RID: 23748 RVA: 0x002442E8 File Offset: 0x002424E8
 	public List<Entity> GetEntitiesInBounds(Entity _excludeEntity, Bounds _aabbOfEntity)
 	{
 		this.entitiesWithinAABBExcludingEntity.Clear();
@@ -2212,7 +2226,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return this.entitiesWithinAABBExcludingEntity;
 	}
 
-	// Token: 0x06005CA4 RID: 23716 RVA: 0x00243074 File Offset: 0x00241274
+	// Token: 0x06005CC5 RID: 23749 RVA: 0x002443BC File Offset: 0x002425BC
 	public List<Entity> GetEntitiesInBounds(Entity _excludeEntity, Bounds _aabbOfEntity, bool _isAlive)
 	{
 		this.entitiesWithinAABBExcludingEntity.Clear();
@@ -2234,7 +2248,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return this.entitiesWithinAABBExcludingEntity;
 	}
 
-	// Token: 0x06005CA5 RID: 23717 RVA: 0x00243148 File Offset: 0x00241348
+	// Token: 0x06005CC6 RID: 23750 RVA: 0x00244490 File Offset: 0x00242690
 	public List<EntityAlive> GetLivingEntitiesInBounds(EntityAlive _excludeEntity, Bounds _aabbOfEntity)
 	{
 		this.livingEntitiesWithinAABBExcludingEntity.Clear();
@@ -2256,7 +2270,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return this.livingEntitiesWithinAABBExcludingEntity;
 	}
 
-	// Token: 0x06005CA6 RID: 23718 RVA: 0x0024321C File Offset: 0x0024141C
+	// Token: 0x06005CC7 RID: 23751 RVA: 0x00244564 File Offset: 0x00242764
 	public void GetEntitiesInBounds(FastTags<TagGroup.Global> _tags, Bounds _bb, List<Entity> _list)
 	{
 		int num = Utils.Fastfloor((_bb.min.x - 5f) / 16f);
@@ -2276,7 +2290,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005CA7 RID: 23719 RVA: 0x002432DC File Offset: 0x002414DC
+	// Token: 0x06005CC8 RID: 23752 RVA: 0x00244624 File Offset: 0x00242824
 	public List<Entity> GetEntitiesInBounds(Type _class, Bounds _bb, List<Entity> _list)
 	{
 		int num = Utils.Fastfloor((_bb.min.x - 5f) / 16f);
@@ -2297,7 +2311,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return _list;
 	}
 
-	// Token: 0x06005CA8 RID: 23720 RVA: 0x0024339C File Offset: 0x0024159C
+	// Token: 0x06005CC9 RID: 23753 RVA: 0x002446E4 File Offset: 0x002428E4
 	public void GetEntitiesAround(EntityFlags _mask, Vector3 _pos, float _radius, List<Entity> _list)
 	{
 		int num = Utils.Fastfloor((_pos.x - _radius) / 16f);
@@ -2317,7 +2331,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005CA9 RID: 23721 RVA: 0x00243434 File Offset: 0x00241634
+	// Token: 0x06005CCA RID: 23754 RVA: 0x0024477C File Offset: 0x0024297C
 	public void GetEntitiesAround(EntityFlags _flags, EntityFlags _mask, Vector3 _pos, float _radius, List<Entity> _list)
 	{
 		_flags &= _mask;
@@ -2338,7 +2352,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005CAA RID: 23722 RVA: 0x002434D8 File Offset: 0x002416D8
+	// Token: 0x06005CCB RID: 23755 RVA: 0x00244820 File Offset: 0x00242A20
 	public int GetEntityAliveCount(EntityFlags _flags, EntityFlags _mask)
 	{
 		int num = 0;
@@ -2353,7 +2367,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return num;
 	}
 
-	// Token: 0x06005CAB RID: 23723 RVA: 0x0024351C File Offset: 0x0024171C
+	// Token: 0x06005CCC RID: 23756 RVA: 0x00244864 File Offset: 0x00242A64
 	public void GetPlayersAround(Vector3 _pos, float _radius, List<EntityPlayer> _list)
 	{
 		float num = _radius * _radius;
@@ -2367,7 +2381,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005CAC RID: 23724 RVA: 0x0024357C File Offset: 0x0024177C
+	// Token: 0x06005CCD RID: 23757 RVA: 0x002448C4 File Offset: 0x00242AC4
 	public void SetEntitiesVisibleNearToLocalPlayer()
 	{
 		EntityPlayerLocal primaryPlayer = this.GetPrimaryPlayer();
@@ -2387,7 +2401,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005CAD RID: 23725 RVA: 0x00243610 File Offset: 0x00241810
+	// Token: 0x06005CCE RID: 23758 RVA: 0x00244958 File Offset: 0x00242B58
 	public void TickEntities(float _partialTicks)
 	{
 		int frameCount = Time.frameCount;
@@ -2430,19 +2444,19 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		this.tickEntitySliceCount = (this.tickEntityList.Count - num3) / num2 + 1;
 	}
 
-	// Token: 0x06005CAE RID: 23726 RVA: 0x00243729 File Offset: 0x00241929
+	// Token: 0x06005CCF RID: 23759 RVA: 0x00244A71 File Offset: 0x00242C71
 	public void TickEntitiesFlush()
 	{
 		this.TickEntitiesSlice(this.tickEntityList.Count);
 	}
 
-	// Token: 0x06005CAF RID: 23727 RVA: 0x0024373C File Offset: 0x0024193C
+	// Token: 0x06005CD0 RID: 23760 RVA: 0x00244A84 File Offset: 0x00242C84
 	public void TickEntitiesSlice()
 	{
 		this.TickEntitiesSlice(this.tickEntitySliceCount);
 	}
 
-	// Token: 0x06005CB0 RID: 23728 RVA: 0x0024374C File Offset: 0x0024194C
+	// Token: 0x06005CD1 RID: 23761 RVA: 0x00244A94 File Offset: 0x00242C94
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TickEntitiesSlice(int count)
 	{
@@ -2458,7 +2472,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		this.tickEntityIndex = num;
 	}
 
-	// Token: 0x06005CB1 RID: 23729 RVA: 0x002437AC File Offset: 0x002419AC
+	// Token: 0x06005CD2 RID: 23762 RVA: 0x00244AF4 File Offset: 0x00242CF4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TickEntity(Entity e, float _partialTicks)
 	{
@@ -2526,7 +2540,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005CB2 RID: 23730 RVA: 0x00243944 File Offset: 0x00241B44
+	// Token: 0x06005CD3 RID: 23763 RVA: 0x00244C8C File Offset: 0x00242E8C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TickEntityRemove(Entity e)
 	{
@@ -2537,7 +2551,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005CB3 RID: 23731 RVA: 0x00243974 File Offset: 0x00241B74
+	// Token: 0x06005CD4 RID: 23764 RVA: 0x00244CBC File Offset: 0x00242EBC
 	public void EntityActivityUpdate()
 	{
 		List<EntityPlayer> list = this.Players.list;
@@ -2607,7 +2621,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005CB4 RID: 23732 RVA: 0x00243C24 File Offset: 0x00241E24
+	// Token: 0x06005CD5 RID: 23765 RVA: 0x00244F6C File Offset: 0x0024316C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void addToChunk(Entity e)
 	{
@@ -2621,7 +2635,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005CB5 RID: 23733 RVA: 0x00243C58 File Offset: 0x00241E58
+	// Token: 0x06005CD6 RID: 23766 RVA: 0x00244FA0 File Offset: 0x002431A0
 	public override void UnloadEntities(List<Entity> _entityList, bool _forceUnload = false)
 	{
 		for (int i = _entityList.Count - 1; i >= 0; i--)
@@ -2634,7 +2648,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005CB6 RID: 23734 RVA: 0x00243CB0 File Offset: 0x00241EB0
+	// Token: 0x06005CD7 RID: 23767 RVA: 0x00244FF8 File Offset: 0x002431F8
 	public override Entity RemoveEntity(int _entityId, EnumRemoveEntityReason _reason)
 	{
 		Entity entity = this.GetEntity(_entityId);
@@ -2646,7 +2660,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return entity;
 	}
 
-	// Token: 0x06005CB7 RID: 23735 RVA: 0x00243CE0 File Offset: 0x00241EE0
+	// Token: 0x06005CD8 RID: 23768 RVA: 0x00245028 File Offset: 0x00243228
 	public void unloadEntity(Entity _e, EnumRemoveEntityReason _reason)
 	{
 		EnumRemoveEntityReason unloadReason = _e.unloadReason;
@@ -2745,7 +2759,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		LightManager.EntityRemovedFromWorld(_e, this);
 	}
 
-	// Token: 0x06005CB8 RID: 23736 RVA: 0x00243F50 File Offset: 0x00242150
+	// Token: 0x06005CD9 RID: 23769 RVA: 0x00245298 File Offset: 0x00243498
 	public override Entity GetEntity(int _entityId)
 	{
 		EntityAsyncManager entityAsyncManager = this.entityAsyncManager;
@@ -2758,7 +2772,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return entity;
 	}
 
-	// Token: 0x06005CB9 RID: 23737 RVA: 0x00243F84 File Offset: 0x00242184
+	// Token: 0x06005CDA RID: 23770 RVA: 0x002452CC File Offset: 0x002434CC
 	public override void ChangeClientEntityIdToServer(int _clientEntityId, int _serverEntityId)
 	{
 		Entity entity = this.GetEntity(_clientEntityId);
@@ -2771,7 +2785,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005CBA RID: 23738 RVA: 0x00243FCC File Offset: 0x002421CC
+	// Token: 0x06005CDB RID: 23771 RVA: 0x00245314 File Offset: 0x00243514
 	public void SpawnEntityInWorld(Entity _entity)
 	{
 		if (_entity == null)
@@ -2855,7 +2869,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005CBB RID: 23739 RVA: 0x002441BC File Offset: 0x002423BC
+	// Token: 0x06005CDC RID: 23772 RVA: 0x00245504 File Offset: 0x00243704
 	public void AddEntityToMap(Entity _entity)
 	{
 		if (_entity == null)
@@ -2912,7 +2926,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005CBC RID: 23740 RVA: 0x0024433C File Offset: 0x0024253C
+	// Token: 0x06005CDD RID: 23773 RVA: 0x00245684 File Offset: 0x00243884
 	public void RemoveEntityFromMap(Entity _entity, EnumRemoveEntityReason _reason)
 	{
 		if (_entity == null)
@@ -2988,7 +3002,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005CBD RID: 23741 RVA: 0x00244454 File Offset: 0x00242654
+	// Token: 0x06005CDE RID: 23774 RVA: 0x0024579C File Offset: 0x0024399C
 	public void RefreshEntitiesOnMap()
 	{
 		foreach (Entity entity in this.Entities.list)
@@ -2998,7 +3012,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005CBE RID: 23742 RVA: 0x002444B4 File Offset: 0x002426B4
+	// Token: 0x06005CDF RID: 23775 RVA: 0x002457FC File Offset: 0x002439FC
 	public void LockAreaMasterChunksAround(Vector3i _blockPos, ulong _worldTimeToLock)
 	{
 		for (int i = -2; i <= 2; i++)
@@ -3019,7 +3033,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005CBF RID: 23743 RVA: 0x0024456C File Offset: 0x0024276C
+	// Token: 0x06005CE0 RID: 23776 RVA: 0x002458B4 File Offset: 0x00243AB4
 	public bool IsWaterInBounds(Bounds _aabb)
 	{
 		Vector3 min = _aabb.min;
@@ -3046,7 +3060,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return false;
 	}
 
-	// Token: 0x06005CC0 RID: 23744 RVA: 0x00244628 File Offset: 0x00242828
+	// Token: 0x06005CE1 RID: 23777 RVA: 0x00245970 File Offset: 0x00243B70
 	public bool IsMaterialInBounds(Bounds _aabb, MaterialBlock _material)
 	{
 		int num = Utils.Fastfloor(_aabb.min.x);
@@ -3071,7 +3085,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return false;
 	}
 
-	// Token: 0x06005CC1 RID: 23745 RVA: 0x00244704 File Offset: 0x00242904
+	// Token: 0x06005CE2 RID: 23778 RVA: 0x00245A4C File Offset: 0x00243C4C
 	public void ClearFallingBlocksForChunks(HashSetLong chunks)
 	{
 		this.resetTempPositions.Clear();
@@ -3116,7 +3130,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005CC2 RID: 23746 RVA: 0x00244870 File Offset: 0x00242A70
+	// Token: 0x06005CE3 RID: 23779 RVA: 0x00245BB8 File Offset: 0x00243DB8
 	public override void AddFallingBlocks(IList<Vector3i> _list)
 	{
 		for (int i = 0; i < _list.Count; i++)
@@ -3125,7 +3139,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005CC3 RID: 23747 RVA: 0x0024489C File Offset: 0x00242A9C
+	// Token: 0x06005CE4 RID: 23780 RVA: 0x00245BE4 File Offset: 0x00243DE4
 	public void AddFallingBlock(Vector3i _blockPos, bool includeOversized = false)
 	{
 		if (!this.fallingBlockSet.Contains(_blockPos))
@@ -3140,7 +3154,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005CC4 RID: 23748 RVA: 0x0024490C File Offset: 0x00242B0C
+	// Token: 0x06005CE5 RID: 23781 RVA: 0x00245C54 File Offset: 0x00243E54
 	public void LetBlocksFall()
 	{
 		if (this.fallingBlocks.Count == 0)
@@ -3209,7 +3223,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		this.processedBlocks.Clear();
 	}
 
-	// Token: 0x06005CC5 RID: 23749 RVA: 0x00244B88 File Offset: 0x00242D88
+	// Token: 0x06005CE6 RID: 23782 RVA: 0x00245ED0 File Offset: 0x002440D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void GroupFallingBlocks()
 	{
@@ -3280,7 +3294,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005CC6 RID: 23750 RVA: 0x00244F64 File Offset: 0x00243164
+	// Token: 0x06005CE7 RID: 23783 RVA: 0x002462AC File Offset: 0x002444AC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CreateFallingBlockGroup(List<Vector3i> groupBlocks)
 	{
@@ -3303,7 +3317,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005CC7 RID: 23751 RVA: 0x002450A0 File Offset: 0x002432A0
+	// Token: 0x06005CE8 RID: 23784 RVA: 0x002463E8 File Offset: 0x002445E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockValue[] GetBlockValues(List<Vector3i> groupBlocks)
 	{
@@ -3315,7 +3329,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return array;
 	}
 
-	// Token: 0x06005CC8 RID: 23752 RVA: 0x002450E0 File Offset: 0x002432E0
+	// Token: 0x06005CE9 RID: 23785 RVA: 0x00246428 File Offset: 0x00244628
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TextureFullArray[] GetBlockTextureFullArrays(List<Vector3i> groupBlocks)
 	{
@@ -3327,31 +3341,31 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return array;
 	}
 
-	// Token: 0x06005CC9 RID: 23753 RVA: 0x0024513C File Offset: 0x0024333C
+	// Token: 0x06005CEA RID: 23786 RVA: 0x00246484 File Offset: 0x00244684
 	public override IGameManager GetGameManager()
 	{
 		return this.gameManager;
 	}
 
-	// Token: 0x06005CCA RID: 23754 RVA: 0x00245144 File Offset: 0x00243344
+	// Token: 0x06005CEB RID: 23787 RVA: 0x0024648C File Offset: 0x0024468C
 	public override Manager GetAudioManager()
 	{
 		return this.audioManager;
 	}
 
-	// Token: 0x06005CCB RID: 23755 RVA: 0x0024514C File Offset: 0x0024334C
+	// Token: 0x06005CEC RID: 23788 RVA: 0x00246494 File Offset: 0x00244694
 	public override AIDirector GetAIDirector()
 	{
 		return this.aiDirector;
 	}
 
-	// Token: 0x06005CCC RID: 23756 RVA: 0x00245154 File Offset: 0x00243354
+	// Token: 0x06005CED RID: 23789 RVA: 0x0024649C File Offset: 0x0024469C
 	public override bool IsRemote()
 	{
 		return !SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer;
 	}
 
-	// Token: 0x06005CCD RID: 23757 RVA: 0x00245164 File Offset: 0x00243364
+	// Token: 0x06005CEE RID: 23790 RVA: 0x002464AC File Offset: 0x002446AC
 	public EntityPlayer GetClosestPlayer(float _x, float _y, float _z, int _notFromThisTeam, double _maxDistance)
 	{
 		float num = -1f;
@@ -3372,13 +3386,13 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return entityPlayer;
 	}
 
-	// Token: 0x06005CCE RID: 23758 RVA: 0x002451FE File Offset: 0x002433FE
+	// Token: 0x06005CEF RID: 23791 RVA: 0x00246546 File Offset: 0x00244746
 	public EntityPlayer GetClosestPlayer(Entity _entity, float _distMax, bool _isDead)
 	{
 		return this.GetClosestPlayer(_entity.position, _distMax, _isDead);
 	}
 
-	// Token: 0x06005CCF RID: 23759 RVA: 0x00245210 File Offset: 0x00243410
+	// Token: 0x06005CF0 RID: 23792 RVA: 0x00246558 File Offset: 0x00244758
 	public EntityPlayer GetClosestPlayer(Vector3 _pos, float _distMax, bool _isDead)
 	{
 		if (_distMax < 0f)
@@ -3404,7 +3418,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return entityPlayer;
 	}
 
-	// Token: 0x06005CD0 RID: 23760 RVA: 0x00245298 File Offset: 0x00243498
+	// Token: 0x06005CF1 RID: 23793 RVA: 0x002465E0 File Offset: 0x002447E0
 	public EntityPlayer GetClosestPlayerSeen(EntityAlive _entity, float _distMax, float lightMin)
 	{
 		Vector3 position = _entity.position;
@@ -3431,7 +3445,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return entityPlayer;
 	}
 
-	// Token: 0x06005CD1 RID: 23761 RVA: 0x00245344 File Offset: 0x00243544
+	// Token: 0x06005CF2 RID: 23794 RVA: 0x0024668C File Offset: 0x0024488C
 	public bool IsPlayerAliveAndNear(Vector3 _pos, float _distMax)
 	{
 		float num = _distMax * _distMax;
@@ -3446,37 +3460,37 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return false;
 	}
 
-	// Token: 0x06005CD2 RID: 23762 RVA: 0x002453AE File Offset: 0x002435AE
+	// Token: 0x06005CF3 RID: 23795 RVA: 0x002466F6 File Offset: 0x002448F6
 	public override WorldBlockTicker GetWBT()
 	{
 		return this.worldBlockTicker;
 	}
 
-	// Token: 0x06005CD3 RID: 23763 RVA: 0x002453B6 File Offset: 0x002435B6
+	// Token: 0x06005CF4 RID: 23796 RVA: 0x002466FE File Offset: 0x002448FE
 	public override bool IsOpenSkyAbove(int _x, int _y, int _z)
 	{
 		return this.ChunkCache == null || ((Chunk)this.GetChunkSync(_x >> 4, _z >> 4)).IsOpenSkyAbove(_x & 15, _y, _z & 15);
 	}
 
-	// Token: 0x06005CD4 RID: 23764 RVA: 0x0005AAD6 File Offset: 0x00058CD6
+	// Token: 0x06005CF5 RID: 23797 RVA: 0x0005AB5A File Offset: 0x00058D5A
 	public override bool IsEditor()
 	{
 		return GameManager.Instance.IsEditMode();
 	}
 
-	// Token: 0x06005CD5 RID: 23765 RVA: 0x002453E1 File Offset: 0x002435E1
+	// Token: 0x06005CF6 RID: 23798 RVA: 0x00246729 File Offset: 0x00244929
 	public int GetGameMode()
 	{
 		return GameStats.GetInt(EnumGameStats.GameModeId);
 	}
 
-	// Token: 0x06005CD6 RID: 23766 RVA: 0x002453E9 File Offset: 0x002435E9
+	// Token: 0x06005CF7 RID: 23799 RVA: 0x00246731 File Offset: 0x00244931
 	public SpawnManagerDynamic GetDynamiceSpawnManager()
 	{
 		return this.dynamicSpawnManager;
 	}
 
-	// Token: 0x06005CD7 RID: 23767 RVA: 0x002453F4 File Offset: 0x002435F4
+	// Token: 0x06005CF8 RID: 23800 RVA: 0x0024673C File Offset: 0x0024493C
 	public override bool CanPlaceLandProtectionBlockAt(Vector3i blockPos, PersistentPlayerData lpRelative)
 	{
 		if (GameStats.GetInt(EnumGameStats.GameModeId) != 1)
@@ -3522,7 +3536,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return true;
 	}
 
-	// Token: 0x06005CD8 RID: 23768 RVA: 0x0024552C File Offset: 0x0024372C
+	// Token: 0x06005CF9 RID: 23801 RVA: 0x00246874 File Offset: 0x00244A74
 	public bool IsEmptyPosition(Vector3i blockPos)
 	{
 		if (this.IsWithinTraderArea(blockPos))
@@ -3562,13 +3576,13 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return true;
 	}
 
-	// Token: 0x06005CD9 RID: 23769 RVA: 0x00245626 File Offset: 0x00243826
+	// Token: 0x06005CFA RID: 23802 RVA: 0x0024696E File Offset: 0x00244B6E
 	public override bool CanPickupBlockAt(Vector3i blockPos, PersistentPlayerData lpRelative)
 	{
 		return (World.SandboxUseTraderArea != TraderAreaStates.Default || !this.IsWithinTraderArea(blockPos)) && this.CanPlaceBlockAt(blockPos, lpRelative, false);
 	}
 
-	// Token: 0x06005CDA RID: 23770 RVA: 0x00245644 File Offset: 0x00243844
+	// Token: 0x06005CFB RID: 23803 RVA: 0x0024698C File Offset: 0x00244B8C
 	public override bool CanPlaceBlockAt(Vector3i blockPos, PersistentPlayerData lpRelative, bool traderAllowed = false)
 	{
 		if (!traderAllowed && World.SandboxUseTraderArea == TraderAreaStates.Default && this.IsWithinTraderArea(blockPos))
@@ -3612,7 +3626,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return true;
 	}
 
-	// Token: 0x06005CDB RID: 23771 RVA: 0x00245760 File Offset: 0x00243960
+	// Token: 0x06005CFC RID: 23804 RVA: 0x00246AA8 File Offset: 0x00244CA8
 	public override float GetLandProtectionHardnessModifier(Vector3i blockPos, EntityAlive lpRelative, PersistentPlayerData ppData)
 	{
 		if (GameStats.GetInt(EnumGameStats.GameModeId) != 1)
@@ -3673,7 +3687,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return num7;
 	}
 
-	// Token: 0x06005CDC RID: 23772 RVA: 0x002458E4 File Offset: 0x00243AE4
+	// Token: 0x06005CFD RID: 23805 RVA: 0x00246C2C File Offset: 0x00244E2C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float GetLandProtectionHardnessModifier(Chunk chunk, Vector3i blockPos, PersistentPlayerData lpRelative, int halfClaimSize)
 	{
@@ -3715,13 +3729,13 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return num;
 	}
 
-	// Token: 0x06005CDD RID: 23773 RVA: 0x00245A32 File Offset: 0x00243C32
+	// Token: 0x06005CFE RID: 23806 RVA: 0x00246D7A File Offset: 0x00244F7A
 	public override bool IsMyLandProtectedBlock(Vector3i worldBlockPos, PersistentPlayerData lpRelative)
 	{
 		return this.IsMyLandProtectedBlock(worldBlockPos, lpRelative, World.SandboxUseTraderArea == TraderAreaStates.Claimable);
 	}
 
-	// Token: 0x06005CDE RID: 23774 RVA: 0x00245A44 File Offset: 0x00243C44
+	// Token: 0x06005CFF RID: 23807 RVA: 0x00246D8C File Offset: 0x00244F8C
 	public override bool IsMyLandProtectedBlock(Vector3i worldBlockPos, PersistentPlayerData lpRelative, bool traderAllowed = false)
 	{
 		if (GameStats.GetInt(EnumGameStats.GameModeId) != 1)
@@ -3761,7 +3775,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return false;
 	}
 
-	// Token: 0x06005CDF RID: 23775 RVA: 0x00245B44 File Offset: 0x00243D44
+	// Token: 0x06005D00 RID: 23808 RVA: 0x00246E8C File Offset: 0x0024508C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsLandProtectedBlock(Chunk chunk, Vector3i blockPos, PersistentPlayerData lpRelative, int claimSize, int deadZone, bool forKeystone)
 	{
@@ -3807,7 +3821,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return false;
 	}
 
-	// Token: 0x06005CE0 RID: 23776 RVA: 0x00245C4C File Offset: 0x00243E4C
+	// Token: 0x06005D01 RID: 23809 RVA: 0x00246F94 File Offset: 0x00245194
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsMyLandClaimInChunk(Chunk chunk, Vector3i blockPos, PersistentPlayerData lpRelative, int claimSize, int deadZone, bool forKeystone)
 	{
@@ -3853,7 +3867,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return false;
 	}
 
-	// Token: 0x06005CE1 RID: 23777 RVA: 0x00245D68 File Offset: 0x00243F68
+	// Token: 0x06005D02 RID: 23810 RVA: 0x002470B0 File Offset: 0x002452B0
 	public override EnumLandClaimOwner GetLandClaimOwner(Vector3i worldBlockPos, PersistentPlayerData lpRelative)
 	{
 		if (GameStats.GetInt(EnumGameStats.GameModeId) != 1)
@@ -3894,7 +3908,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return EnumLandClaimOwner.None;
 	}
 
-	// Token: 0x06005CE2 RID: 23778 RVA: 0x00245E68 File Offset: 0x00244068
+	// Token: 0x06005D03 RID: 23811 RVA: 0x002471B0 File Offset: 0x002453B0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EnumLandClaimOwner GetLandClaimOwner(Chunk chunk, Vector3i blockPos, PersistentPlayerData lpRelative, int claimSize, int deadZone, bool forKeystone)
 	{
@@ -3937,7 +3951,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return EnumLandClaimOwner.None;
 	}
 
-	// Token: 0x06005CE3 RID: 23779 RVA: 0x00245F48 File Offset: 0x00244148
+	// Token: 0x06005D04 RID: 23812 RVA: 0x00247290 File Offset: 0x00245490
 	public bool GetLandClaimOwnerInParty(EntityPlayer player, PersistentPlayerData lpRelative)
 	{
 		if (GameStats.GetInt(EnumGameStats.GameModeId) != 1)
@@ -3978,7 +3992,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return false;
 	}
 
-	// Token: 0x06005CE4 RID: 23780 RVA: 0x0024604C File Offset: 0x0024424C
+	// Token: 0x06005D05 RID: 23813 RVA: 0x00247394 File Offset: 0x00245594
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool GetLandClaimOwnerInParty(Chunk chunk, EntityPlayer player, Vector3i blockPos, PersistentPlayerData lpRelative, int claimSize, int deadZone)
 	{
@@ -4028,14 +4042,14 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return false;
 	}
 
-	// Token: 0x06005CE5 RID: 23781 RVA: 0x0024619C File Offset: 0x0024439C
+	// Token: 0x06005D06 RID: 23814 RVA: 0x002474E4 File Offset: 0x002456E4
 	public bool IsLandProtectionValidForPlayer(PersistentPlayerData ppData)
 	{
 		double num = (double)GameStats.GetInt(EnumGameStats.LandClaimExpiryTime) * 24.0;
 		return ppData.OfflineHours <= num;
 	}
 
-	// Token: 0x06005CE6 RID: 23782 RVA: 0x002461C8 File Offset: 0x002443C8
+	// Token: 0x06005D07 RID: 23815 RVA: 0x00247510 File Offset: 0x00245710
 	public float GetLandProtectionHardnessModifierForPlayer(PersistentPlayerData ppData)
 	{
 		float num = (float)GameStats.GetInt(EnumGameStats.LandClaimOnlineDurabilityModifier);
@@ -4074,7 +4088,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return Mathf.Max(1f, (float)((1.0 - num6) * (1.0 - num6)) * num4);
 	}
 
-	// Token: 0x06005CE7 RID: 23783 RVA: 0x002462D4 File Offset: 0x002444D4
+	// Token: 0x06005D08 RID: 23816 RVA: 0x0024761C File Offset: 0x0024581C
 	public float GetDecorationOffsetY(Vector3i _blockPos)
 	{
 		sbyte density = base.GetDensity(_blockPos);
@@ -4082,7 +4096,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return MarchingCubes.GetDecorationOffsetY(density, density2);
 	}
 
-	// Token: 0x06005CE8 RID: 23784 RVA: 0x00246300 File Offset: 0x00244500
+	// Token: 0x06005D09 RID: 23817 RVA: 0x00247648 File Offset: 0x00245848
 	public EnumDecoAllowed GetDecoAllowedAt(int _x, int _z)
 	{
 		Chunk chunk = (Chunk)base.GetChunkFromWorldPos(_x, _z);
@@ -4093,7 +4107,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return EnumDecoAllowed.Nothing;
 	}
 
-	// Token: 0x06005CE9 RID: 23785 RVA: 0x00246338 File Offset: 0x00244538
+	// Token: 0x06005D0A RID: 23818 RVA: 0x00247680 File Offset: 0x00245880
 	public void SetDecoAllowedAt(int _x, int _z, EnumDecoAllowed _decoAllowed)
 	{
 		Chunk chunk = (Chunk)base.GetChunkFromWorldPos(_x, _z);
@@ -4103,7 +4117,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005CEA RID: 23786 RVA: 0x0024636C File Offset: 0x0024456C
+	// Token: 0x06005D0B RID: 23819 RVA: 0x002476B4 File Offset: 0x002458B4
 	public Vector3 GetTerrainNormalAt(int _x, int _z)
 	{
 		Chunk chunk = (Chunk)base.GetChunkFromWorldPos(_x, _z);
@@ -4114,13 +4128,13 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return Vector3.zero;
 	}
 
-	// Token: 0x06005CEB RID: 23787 RVA: 0x002463A2 File Offset: 0x002445A2
+	// Token: 0x06005D0C RID: 23820 RVA: 0x002476EA File Offset: 0x002458EA
 	public bool GetWorldExtent(out Vector3i _minSize, out Vector3i _maxSize)
 	{
 		return this.ChunkCache.ChunkProvider.GetWorldExtent(out _minSize, out _maxSize);
 	}
 
-	// Token: 0x06005CEC RID: 23788 RVA: 0x002463B8 File Offset: 0x002445B8
+	// Token: 0x06005D0D RID: 23821 RVA: 0x00247700 File Offset: 0x00245900
 	public virtual bool IsPositionAvailable(Vector3 _position)
 	{
 		ChunkCluster chunkCache = this.ChunkCache;
@@ -4141,7 +4155,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return true;
 	}
 
-	// Token: 0x06005CED RID: 23789 RVA: 0x0024641C File Offset: 0x0024461C
+	// Token: 0x06005D0E RID: 23822 RVA: 0x00247764 File Offset: 0x00245964
 	public bool GetBiomeIntensity(Vector3i _position, out BiomeIntensity _biomeIntensity)
 	{
 		Chunk chunk = (Chunk)base.GetChunkFromWorldPos(_position);
@@ -4154,7 +4168,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return false;
 	}
 
-	// Token: 0x06005CEE RID: 23790 RVA: 0x00246474 File Offset: 0x00244674
+	// Token: 0x06005D0F RID: 23823 RVA: 0x002477BC File Offset: 0x002459BC
 	public bool CanMobsSpawnAtPos(Vector3 _pos)
 	{
 		Vector3i vector3i = World.worldToBlockPos(_pos);
@@ -4162,7 +4176,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return chunk != null && chunk.CanMobsSpawnAtPos(World.toBlockXZ(vector3i.x), World.toBlockY(vector3i.y), World.toBlockXZ(vector3i.z), false, true);
 	}
 
-	// Token: 0x06005CEF RID: 23791 RVA: 0x002464C4 File Offset: 0x002446C4
+	// Token: 0x06005D10 RID: 23824 RVA: 0x0024780C File Offset: 0x00245A0C
 	public bool CanSleeperSpawnAtPos(Vector3 _pos, bool _checkBelow)
 	{
 		Vector3i vector3i = World.worldToBlockPos(_pos);
@@ -4170,7 +4184,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return chunk != null && chunk.CanSleeperSpawnAtPos(World.toBlockXZ(vector3i.x), World.toBlockY(vector3i.y), World.toBlockXZ(vector3i.z), _checkBelow);
 	}
 
-	// Token: 0x06005CF0 RID: 23792 RVA: 0x00246514 File Offset: 0x00244714
+	// Token: 0x06005D11 RID: 23825 RVA: 0x0024785C File Offset: 0x00245A5C
 	public bool CanPlayersSpawnAtPos(Vector3 _pos, bool _bAllowToSpawnOnAirPos = false)
 	{
 		Vector3i vector3i = World.worldToBlockPos(_pos);
@@ -4178,7 +4192,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return chunk != null && chunk.CanPlayersSpawnAtPos(World.toBlockXZ(vector3i.x), World.toBlockY(vector3i.y), World.toBlockXZ(vector3i.z), _bAllowToSpawnOnAirPos);
 	}
 
-	// Token: 0x06005CF1 RID: 23793 RVA: 0x00246564 File Offset: 0x00244764
+	// Token: 0x06005D12 RID: 23826 RVA: 0x002478AC File Offset: 0x00245AAC
 	public void CheckEntityCollisionWithBlocks(Entity _entity)
 	{
 		if (!_entity.CanCollideWithBlocks())
@@ -4196,7 +4210,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005CF2 RID: 23794 RVA: 0x0024659C File Offset: 0x0024479C
+	// Token: 0x06005D13 RID: 23827 RVA: 0x002478E4 File Offset: 0x00245AE4
 	public void OnChunkAdded(Chunk _c)
 	{
 		List<long> list = this.newlyLoadedChunksThisUpdate;
@@ -4206,7 +4220,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005CF3 RID: 23795 RVA: 0x002465E8 File Offset: 0x002447E8
+	// Token: 0x06005D14 RID: 23828 RVA: 0x00247930 File Offset: 0x00245B30
 	public void OnChunkBeforeRemove(Chunk _c)
 	{
 		List<long> list = this.newlyLoadedChunksThisUpdate;
@@ -4221,7 +4235,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		GameManager.Instance.prefabLODManager.TriggerUpdate();
 	}
 
-	// Token: 0x06005CF4 RID: 23796 RVA: 0x00246658 File Offset: 0x00244858
+	// Token: 0x06005D15 RID: 23829 RVA: 0x002479A0 File Offset: 0x00245BA0
 	public void OnChunkBeforeSave(Chunk _c)
 	{
 		if (this.worldBlockTicker != null)
@@ -4230,7 +4244,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005CF5 RID: 23797 RVA: 0x00246670 File Offset: 0x00244870
+	// Token: 0x06005D16 RID: 23830 RVA: 0x002479B8 File Offset: 0x00245BB8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateChunkAddedRemovedCallbacks()
 	{
@@ -4259,19 +4273,19 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005CF6 RID: 23798 RVA: 0x00246728 File Offset: 0x00244928
+	// Token: 0x06005D17 RID: 23831 RVA: 0x00247A70 File Offset: 0x00245C70
 	public override ulong GetWorldTime()
 	{
 		return this.worldTime;
 	}
 
-	// Token: 0x06005CF7 RID: 23799 RVA: 0x00246730 File Offset: 0x00244930
+	// Token: 0x06005D18 RID: 23832 RVA: 0x00247A78 File Offset: 0x00245C78
 	public override WorldCreationData GetWorldCreationData()
 	{
 		return this.wcd;
 	}
 
-	// Token: 0x06005CF8 RID: 23800 RVA: 0x00246738 File Offset: 0x00244938
+	// Token: 0x06005D19 RID: 23833 RVA: 0x00247A80 File Offset: 0x00245C80
 	public bool IsEntityInRange(int _entityId, int _refEntity, int _range)
 	{
 		Entity entity;
@@ -4279,14 +4293,14 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return _entityId == _refEntity || (this.Entities.dict.TryGetValue(_entityId, out entity) && this.Entities.dict.TryGetValue(_refEntity, out entity2) && entity.GetDistanceSq(entity2) <= (float)(_range * _range));
 	}
 
-	// Token: 0x06005CF9 RID: 23801 RVA: 0x00246788 File Offset: 0x00244988
+	// Token: 0x06005D1A RID: 23834 RVA: 0x00247AD0 File Offset: 0x00245CD0
 	public bool IsEntityInRange(int _entityId, Vector3 _position, int _range)
 	{
 		Entity entity;
 		return this.Entities.dict.TryGetValue(_entityId, out entity) && entity.GetDistanceSq(_position) <= (float)(_range * _range);
 	}
 
-	// Token: 0x06005CFA RID: 23802 RVA: 0x002467BC File Offset: 0x002449BC
+	// Token: 0x06005D1B RID: 23835 RVA: 0x00247B04 File Offset: 0x00245D04
 	public bool IsPositionInBounds(Vector3 position)
 	{
 		Vector3i vector3i;
@@ -4308,7 +4322,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return boundsInt.Contains(Vector3Int.RoundToInt(position));
 	}
 
-	// Token: 0x06005CFB RID: 23803 RVA: 0x00246888 File Offset: 0x00244A88
+	// Token: 0x06005D1C RID: 23836 RVA: 0x00247BD0 File Offset: 0x00245DD0
 	public float InBoundsForPlayersPercent(Vector3 _pos)
 	{
 		Vector3i vector3i;
@@ -4344,7 +4358,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return Utils.FastMin(num, num2);
 	}
 
-	// Token: 0x06005CFC RID: 23804 RVA: 0x00246998 File Offset: 0x00244B98
+	// Token: 0x06005D1D RID: 23837 RVA: 0x00247CE0 File Offset: 0x00245EE0
 	public bool AdjustBoundsForPlayers(ref Vector3 _pos, float _padPercent)
 	{
 		Vector3i vector3i;
@@ -4387,7 +4401,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return flag;
 	}
 
-	// Token: 0x06005CFD RID: 23805 RVA: 0x00246A90 File Offset: 0x00244C90
+	// Token: 0x06005D1E RID: 23838 RVA: 0x00247DD8 File Offset: 0x00245FD8
 	public bool IsPositionRadiated(Vector3 position)
 	{
 		IChunkProvider chunkProvider = this.ChunkCache.ChunkProvider;
@@ -4395,13 +4409,13 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return chunkProvider != null && (biomeProvider = chunkProvider.GetBiomeProvider()) != null && biomeProvider.GetRadiationAt((int)position.x, (int)position.z) > 0f;
 	}
 
-	// Token: 0x06005CFE RID: 23806 RVA: 0x00246AD3 File Offset: 0x00244CD3
+	// Token: 0x06005D1F RID: 23839 RVA: 0x00247E1B File Offset: 0x0024601B
 	public bool IsPositionWithinPOI(Vector3 position, int offset)
 	{
 		return this.ChunkCache.ChunkProvider.GetDynamicPrefabDecorator().GetPrefabFromWorldPosInsideWithOffset((int)position.x, (int)position.z, offset) != null;
 	}
 
-	// Token: 0x06005CFF RID: 23807 RVA: 0x00246AFC File Offset: 0x00244CFC
+	// Token: 0x06005D20 RID: 23840 RVA: 0x00247E44 File Offset: 0x00246044
 	public PrefabInstance GetPOIAtPosition(Vector3 _position, FastTags<TagGroup.Poi>? _excludeTags = null, FastTags<TagGroup.Poi>? _requiredTags = null)
 	{
 		DynamicPrefabDecorator dynamicPrefabDecorator = this.ChunkCache.ChunkProvider.GetDynamicPrefabDecorator();
@@ -4412,7 +4426,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return dynamicPrefabDecorator.GetPrefabAtPosition(_position, _excludeTags, _requiredTags);
 	}
 
-	// Token: 0x06005D00 RID: 23808 RVA: 0x00246B28 File Offset: 0x00244D28
+	// Token: 0x06005D21 RID: 23841 RVA: 0x00247E70 File Offset: 0x00246070
 	public void GetPOIsAtXZ(int _xMin, int _xMax, int _zMin, int _zMax, List<PrefabInstance> _list)
 	{
 		DynamicPrefabDecorator dynamicPrefabDecorator = this.ChunkCache.ChunkProvider.GetDynamicPrefabDecorator();
@@ -4422,7 +4436,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005D01 RID: 23809 RVA: 0x00246B58 File Offset: 0x00244D58
+	// Token: 0x06005D22 RID: 23842 RVA: 0x00247EA0 File Offset: 0x002460A0
 	public Vector3 ClampToValidWorldPos(Vector3 position)
 	{
 		Vector3i vector3i;
@@ -4444,7 +4458,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return new Vector3(num, num2, num3);
 	}
 
-	// Token: 0x06005D02 RID: 23810 RVA: 0x00246C4C File Offset: 0x00244E4C
+	// Token: 0x06005D23 RID: 23843 RVA: 0x00247F94 File Offset: 0x00246194
 	public Vector3 ClampToValidWorldPosForMap(Vector2 position)
 	{
 		Vector3i vector3i;
@@ -4455,7 +4469,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return new Vector2(num, num2);
 	}
 
-	// Token: 0x06005D03 RID: 23811 RVA: 0x00246CA2 File Offset: 0x00244EA2
+	// Token: 0x06005D24 RID: 23844 RVA: 0x00247FEA File Offset: 0x002461EA
 	public void ObjectOnMapAdd(MapObject _mo)
 	{
 		if (this.objectsOnMap != null)
@@ -4464,7 +4478,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005D04 RID: 23812 RVA: 0x00246CB8 File Offset: 0x00244EB8
+	// Token: 0x06005D25 RID: 23845 RVA: 0x00248000 File Offset: 0x00246200
 	public void ObjectOnMapRemove(EnumMapObjectType _type, int _key)
 	{
 		if (this.objectsOnMap != null)
@@ -4473,7 +4487,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005D05 RID: 23813 RVA: 0x00246CCF File Offset: 0x00244ECF
+	// Token: 0x06005D26 RID: 23846 RVA: 0x00248017 File Offset: 0x00246217
 	public void ObjectOnMapRemove(EnumMapObjectType _type, Vector3 _position)
 	{
 		if (this.objectsOnMap != null)
@@ -4482,7 +4496,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005D06 RID: 23814 RVA: 0x00246CE6 File Offset: 0x00244EE6
+	// Token: 0x06005D27 RID: 23847 RVA: 0x0024802E File Offset: 0x0024622E
 	public void ObjectOnMapRemove(EnumMapObjectType _type)
 	{
 		if (this.objectsOnMap != null)
@@ -4491,7 +4505,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005D07 RID: 23815 RVA: 0x00246CFC File Offset: 0x00244EFC
+	// Token: 0x06005D28 RID: 23848 RVA: 0x00248044 File Offset: 0x00246244
 	public List<MapObject> GetObjectOnMapList(EnumMapObjectType _type)
 	{
 		if (this.objectsOnMap != null)
@@ -4501,7 +4515,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return new List<MapObject>();
 	}
 
-	// Token: 0x06005D08 RID: 23816 RVA: 0x00246D18 File Offset: 0x00244F18
+	// Token: 0x06005D29 RID: 23849 RVA: 0x00248060 File Offset: 0x00246260
 	public void DebugAddSpawnedEntity(Entity entity)
 	{
 		if (this.GetPrimaryPlayer() == null || !(entity is EntityAlive))
@@ -4521,13 +4535,13 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005D09 RID: 23817 RVA: 0x00246DBC File Offset: 0x00244FBC
+	// Token: 0x06005D2A RID: 23850 RVA: 0x00248104 File Offset: 0x00246304
 	public static void SetWorldAreas(List<TraderArea> _traders)
 	{
 		World.traderAreas = _traders;
 	}
 
-	// Token: 0x06005D0A RID: 23818 RVA: 0x00246DC4 File Offset: 0x00244FC4
+	// Token: 0x06005D2B RID: 23851 RVA: 0x0024810C File Offset: 0x0024630C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetupTraders()
 	{
@@ -4546,8 +4560,8 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x170009C2 RID: 2498
-	// (get) Token: 0x06005D0B RID: 23819 RVA: 0x00246E20 File Offset: 0x00245020
+	// Token: 0x170009C3 RID: 2499
+	// (get) Token: 0x06005D2C RID: 23852 RVA: 0x00248168 File Offset: 0x00246368
 	public List<TraderArea> TraderAreas
 	{
 		get
@@ -4561,13 +4575,13 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005D0C RID: 23820 RVA: 0x00246E49 File Offset: 0x00245049
+	// Token: 0x06005D2D RID: 23853 RVA: 0x00248191 File Offset: 0x00246391
 	public bool IsWithinTraderArea(Vector3i _worldBlockPos)
 	{
 		return this.GetTraderAreaAt(_worldBlockPos) != null;
 	}
 
-	// Token: 0x06005D0D RID: 23821 RVA: 0x00246E58 File Offset: 0x00245058
+	// Token: 0x06005D2E RID: 23854 RVA: 0x002481A0 File Offset: 0x002463A0
 	public bool IsWithinTraderPlacingProtection(Vector3i _worldBlockPos)
 	{
 		if (World.SandboxUseTraderArea != TraderAreaStates.Default)
@@ -4578,7 +4592,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return dynamicPrefabDecorator != null && dynamicPrefabDecorator.GetTraderAtPosition(_worldBlockPos, 2) != null;
 	}
 
-	// Token: 0x06005D0E RID: 23822 RVA: 0x00246E90 File Offset: 0x00245090
+	// Token: 0x06005D2F RID: 23855 RVA: 0x002481D8 File Offset: 0x002463D8
 	public bool IsWithinTraderPlacingProtection(Bounds _bounds)
 	{
 		if (World.SandboxUseTraderArea != TraderAreaStates.Default)
@@ -4596,7 +4610,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return false;
 	}
 
-	// Token: 0x06005D0F RID: 23823 RVA: 0x00246EEC File Offset: 0x002450EC
+	// Token: 0x06005D30 RID: 23856 RVA: 0x00248234 File Offset: 0x00246434
 	public bool IsWithinTraderArea(Vector3i _minPos, Vector3i _maxPos)
 	{
 		if (World.SandboxUseTraderArea == TraderAreaStates.Claimable)
@@ -4607,7 +4621,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return dynamicPrefabDecorator != null && dynamicPrefabDecorator.IsWithinTraderArea(_minPos, _maxPos);
 	}
 
-	// Token: 0x06005D10 RID: 23824 RVA: 0x00246F24 File Offset: 0x00245124
+	// Token: 0x06005D31 RID: 23857 RVA: 0x0024826C File Offset: 0x0024646C
 	public TraderArea GetTraderAreaAt(Vector3i _pos)
 	{
 		DynamicPrefabDecorator dynamicPrefabDecorator = this.ChunkCache.ChunkProvider.GetDynamicPrefabDecorator();
@@ -4618,7 +4632,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return null;
 	}
 
-	// Token: 0x06005D11 RID: 23825 RVA: 0x00246F50 File Offset: 0x00245150
+	// Token: 0x06005D32 RID: 23858 RVA: 0x00248298 File Offset: 0x00246498
 	public TraderArea GetTraderAreaOuterAt(Vector3i _pos, int offset)
 	{
 		DynamicPrefabDecorator dynamicPrefabDecorator = this.ChunkCache.ChunkProvider.GetDynamicPrefabDecorator();
@@ -4629,7 +4643,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return null;
 	}
 
-	// Token: 0x06005D12 RID: 23826 RVA: 0x00246F7C File Offset: 0x0024517C
+	// Token: 0x06005D33 RID: 23859 RVA: 0x002482C4 File Offset: 0x002464C4
 	public override int AddSleeperVolume(SleeperVolume _sleeperVolume)
 	{
 		Dictionary<int, SleeperVolume> dictionary = this.sleeperVolumes;
@@ -4653,7 +4667,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return num2;
 	}
 
-	// Token: 0x06005D13 RID: 23827 RVA: 0x00247010 File Offset: 0x00245210
+	// Token: 0x06005D34 RID: 23860 RVA: 0x00248358 File Offset: 0x00246558
 	public override int FindSleeperVolume(Vector3i mins, Vector3i maxs)
 	{
 		Dictionary<int, SleeperVolume> dictionary = this.sleeperVolumes;
@@ -4673,7 +4687,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return num2;
 	}
 
-	// Token: 0x06005D14 RID: 23828 RVA: 0x00247068 File Offset: 0x00245268
+	// Token: 0x06005D35 RID: 23861 RVA: 0x002483B0 File Offset: 0x002465B0
 	public override SleeperVolume GetSleeperVolume(int index)
 	{
 		Dictionary<int, SleeperVolume> dictionary = this.sleeperVolumes;
@@ -4690,7 +4704,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return sleeperVolume2;
 	}
 
-	// Token: 0x06005D15 RID: 23829 RVA: 0x002470CC File Offset: 0x002452CC
+	// Token: 0x06005D36 RID: 23862 RVA: 0x00248414 File Offset: 0x00246614
 	public void GetAllSleeperVolumes(List<ValueTuple<int, SleeperVolume>> _volumes)
 	{
 		Dictionary<int, SleeperVolume> dictionary = this.sleeperVolumes;
@@ -4708,7 +4722,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005D16 RID: 23830 RVA: 0x00247160 File Offset: 0x00245360
+	// Token: 0x06005D37 RID: 23863 RVA: 0x002484A8 File Offset: 0x002466A8
 	public void CheckSleeperVolumeTouching(EntityPlayer _player)
 	{
 		if (!GameStats.GetBool(EnumGameStats.IsSpawnEnemies))
@@ -4736,7 +4750,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005D17 RID: 23831 RVA: 0x00247200 File Offset: 0x00245400
+	// Token: 0x06005D38 RID: 23864 RVA: 0x00248548 File Offset: 0x00246748
 	public void CheckSleeperVolumeNoise(Vector3 position)
 	{
 		if (!GameStats.GetBool(EnumGameStats.IsSpawnEnemies))
@@ -4764,7 +4778,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005D18 RID: 23832 RVA: 0x002472AC File Offset: 0x002454AC
+	// Token: 0x06005D39 RID: 23865 RVA: 0x002485F4 File Offset: 0x002467F4
 	public void WriteSleeperVolumes(PooledBinaryWriter _bw)
 	{
 		Dictionary<int, SleeperVolume> dictionary = this.sleeperVolumes;
@@ -4785,7 +4799,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005D19 RID: 23833 RVA: 0x0024735C File Offset: 0x0024555C
+	// Token: 0x06005D3A RID: 23866 RVA: 0x002486A4 File Offset: 0x002468A4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ReadSleeperVolumes(int _version, PooledBinaryReader _br)
 	{
@@ -4800,13 +4814,13 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 				VolumeKey volumeKey = new VolumeKey(sleeperVolume);
 				if (this.sleeperVolumeMap.ContainsKey(volumeKey))
 				{
-					Log.Error("ReadSleeperVolumes #{0} dup key ({1}) ({2}) {3}", new object[]
+					Log.Error(string.Format("ReadSleeperVolumes #{0} dup key ({1}) ({2}) {3}", new object[]
 					{
 						i,
 						volumeKey.boxMin,
 						volumeKey.boxMax,
 						volumeKey.GetHashCode()
-					});
+					}));
 				}
 				else
 				{
@@ -4824,13 +4838,13 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 			VolumeKey volumeKey2 = new VolumeKey(sleeperVolume2);
 			if (this.sleeperVolumeMap.ContainsKey(volumeKey2))
 			{
-				Log.Error("ReadSleeperVolumes #{0} dup key ({1}) ({2}) {3}", new object[]
+				Log.Error(string.Format("ReadSleeperVolumes #{0} dup key ({1}) ({2}) {3}", new object[]
 				{
 					j,
 					volumeKey2.boxMin,
 					volumeKey2.boxMax,
 					volumeKey2.GetHashCode()
-				});
+				}));
 			}
 			else
 			{
@@ -4841,7 +4855,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		this.nextSleeperVolumeId = _br.ReadInt32();
 	}
 
-	// Token: 0x06005D1A RID: 23834 RVA: 0x002474E4 File Offset: 0x002456E4
+	// Token: 0x06005D3B RID: 23867 RVA: 0x00248834 File Offset: 0x00246A34
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetupSleeperVolumes()
 	{
@@ -4851,7 +4865,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005D1B RID: 23835 RVA: 0x0024753C File Offset: 0x0024573C
+	// Token: 0x06005D3C RID: 23868 RVA: 0x0024888C File Offset: 0x00246A8C
 	public void NotifySleeperVolumesEntityDied(EntityAlive entity)
 	{
 		Dictionary<int, SleeperVolume> dictionary = this.sleeperVolumes;
@@ -4864,7 +4878,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005D1C RID: 23836 RVA: 0x002475BC File Offset: 0x002457BC
+	// Token: 0x06005D3D RID: 23869 RVA: 0x0024890C File Offset: 0x00246B0C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TickSleeperVolumes()
 	{
@@ -4879,7 +4893,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005D1D RID: 23837 RVA: 0x00247640 File Offset: 0x00245840
+	// Token: 0x06005D3E RID: 23870 RVA: 0x00248990 File Offset: 0x00246B90
 	public void RemoveSleeperVolumesFor(PrefabInstance _prefabInstance)
 	{
 		Dictionary<int, SleeperVolume> dictionary = this.sleeperVolumes;
@@ -4897,7 +4911,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005D1E RID: 23838 RVA: 0x002476E0 File Offset: 0x002458E0
+	// Token: 0x06005D3F RID: 23871 RVA: 0x00248A30 File Offset: 0x00246C30
 	public override int AddTriggerVolume(TriggerVolume _triggerVolume)
 	{
 		Dictionary<int, TriggerVolume> dictionary = this.triggerVolumes;
@@ -4921,7 +4935,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return num2;
 	}
 
-	// Token: 0x06005D1F RID: 23839 RVA: 0x00247774 File Offset: 0x00245974
+	// Token: 0x06005D40 RID: 23872 RVA: 0x00248AC4 File Offset: 0x00246CC4
 	public override void ResetTriggerVolumes(long chunkKey)
 	{
 		Vector2i vector2i = WorldChunkCache.extractXZ(chunkKey);
@@ -4939,7 +4953,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005D20 RID: 23840 RVA: 0x0024781C File Offset: 0x00245A1C
+	// Token: 0x06005D41 RID: 23873 RVA: 0x00248B6C File Offset: 0x00246D6C
 	public override void ResetSleeperVolumes(long chunkKey)
 	{
 		Vector2i vector2i = WorldChunkCache.extractXZ(chunkKey);
@@ -4957,7 +4971,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005D21 RID: 23841 RVA: 0x002478C4 File Offset: 0x00245AC4
+	// Token: 0x06005D42 RID: 23874 RVA: 0x00248C14 File Offset: 0x00246E14
 	public void ResetSleeperVolumes()
 	{
 		Dictionary<int, SleeperVolume> dictionary = this.sleeperVolumes;
@@ -4970,7 +4984,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005D22 RID: 23842 RVA: 0x00247944 File Offset: 0x00245B44
+	// Token: 0x06005D43 RID: 23875 RVA: 0x00248C94 File Offset: 0x00246E94
 	public override int FindTriggerVolume(Vector3i mins, Vector3i maxs)
 	{
 		Dictionary<int, TriggerVolume> dictionary = this.triggerVolumes;
@@ -4990,7 +5004,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return num2;
 	}
 
-	// Token: 0x06005D23 RID: 23843 RVA: 0x0024799C File Offset: 0x00245B9C
+	// Token: 0x06005D44 RID: 23876 RVA: 0x00248CEC File Offset: 0x00246EEC
 	public override TriggerVolume GetTriggerVolume(int index)
 	{
 		Dictionary<int, TriggerVolume> dictionary = this.triggerVolumes;
@@ -5007,7 +5021,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return triggerVolume2;
 	}
 
-	// Token: 0x06005D24 RID: 23844 RVA: 0x00247A00 File Offset: 0x00245C00
+	// Token: 0x06005D45 RID: 23877 RVA: 0x00248D50 File Offset: 0x00246F50
 	public void CheckTriggerVolumeTrigger(EntityPlayer _player)
 	{
 		Vector3i blockPosition = _player.GetBlockPosition();
@@ -5031,7 +5045,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005D25 RID: 23845 RVA: 0x00247A94 File Offset: 0x00245C94
+	// Token: 0x06005D46 RID: 23878 RVA: 0x00248DE4 File Offset: 0x00246FE4
 	public void WriteTriggerVolumes(PooledBinaryWriter _bw)
 	{
 		Dictionary<int, TriggerVolume> dictionary = this.triggerVolumes;
@@ -5052,7 +5066,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005D26 RID: 23846 RVA: 0x00247B44 File Offset: 0x00245D44
+	// Token: 0x06005D47 RID: 23879 RVA: 0x00248E94 File Offset: 0x00247094
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ReadTriggerVolumes(int _version, PooledBinaryReader _br)
 	{
@@ -5067,13 +5081,13 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 				VolumeKey volumeKey = new VolumeKey(triggerVolume);
 				if (this.triggerVolumeMap.ContainsKey(volumeKey))
 				{
-					Log.Error("ReadTriggerVolumes #{0} dup key ({1}) ({2}) {3}", new object[]
+					Log.Error(string.Format("ReadTriggerVolumes #{0} dup key ({1}) ({2}) {3}", new object[]
 					{
 						i,
 						volumeKey.boxMin,
 						volumeKey.boxMax,
 						volumeKey.GetHashCode()
-					});
+					}));
 				}
 				else
 				{
@@ -5091,13 +5105,13 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 			VolumeKey volumeKey2 = new VolumeKey(triggerVolume2);
 			if (this.triggerVolumeMap.ContainsKey(volumeKey2))
 			{
-				Log.Error("ReadTriggerVolumes #{0} dup key ({1}) ({2}) {3}", new object[]
+				Log.Error(string.Format("ReadTriggerVolumes #{0} dup key ({1}) ({2}) {3}", new object[]
 				{
 					j,
 					volumeKey2.boxMin,
 					volumeKey2.boxMax,
 					volumeKey2.GetHashCode()
-				});
+				}));
 			}
 			else
 			{
@@ -5108,7 +5122,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		this.nextTriggerVolumeId = _br.ReadInt32();
 	}
 
-	// Token: 0x06005D27 RID: 23847 RVA: 0x00247CCC File Offset: 0x00245ECC
+	// Token: 0x06005D48 RID: 23880 RVA: 0x00249024 File Offset: 0x00247224
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetupTriggerVolumes()
 	{
@@ -5118,7 +5132,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005D28 RID: 23848 RVA: 0x00247D24 File Offset: 0x00245F24
+	// Token: 0x06005D49 RID: 23881 RVA: 0x0024907C File Offset: 0x0024727C
 	public void RemoveTriggerVolumesFor(PrefabInstance prefabInstance)
 	{
 		this.triggerManager.RemoveFromUpdateList(prefabInstance);
@@ -5136,7 +5150,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005D29 RID: 23849 RVA: 0x00247DC8 File Offset: 0x00245FC8
+	// Token: 0x06005D4A RID: 23882 RVA: 0x00249120 File Offset: 0x00247320
 	public override int AddWallVolume(WallVolume _wallVolume)
 	{
 		Dictionary<int, WallVolume> dictionary = this.wallVolumes;
@@ -5165,7 +5179,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return num2;
 	}
 
-	// Token: 0x06005D2A RID: 23850 RVA: 0x00247E94 File Offset: 0x00246094
+	// Token: 0x06005D4B RID: 23883 RVA: 0x002491EC File Offset: 0x002473EC
 	public void AddWallVolumeAt(int _index, WallVolume _wallVolume)
 	{
 		Dictionary<int, WallVolume> dictionary = this.wallVolumes;
@@ -5191,7 +5205,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005D2B RID: 23851 RVA: 0x00247F3C File Offset: 0x0024613C
+	// Token: 0x06005D4C RID: 23884 RVA: 0x00249294 File Offset: 0x00247494
 	public void RemoveWallVolumeAt(int _index)
 	{
 		Dictionary<int, WallVolume> dictionary = this.wallVolumes;
@@ -5214,7 +5228,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005D2C RID: 23852 RVA: 0x00247FE8 File Offset: 0x002461E8
+	// Token: 0x06005D4D RID: 23885 RVA: 0x00249340 File Offset: 0x00247540
 	public override int FindWallVolume(Vector3i mins, Vector3i maxs)
 	{
 		Dictionary<int, WallVolume> dictionary = this.wallVolumes;
@@ -5234,7 +5248,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return num2;
 	}
 
-	// Token: 0x06005D2D RID: 23853 RVA: 0x00248040 File Offset: 0x00246240
+	// Token: 0x06005D4E RID: 23886 RVA: 0x00249398 File Offset: 0x00247598
 	public override WallVolume GetWallVolume(int index)
 	{
 		Dictionary<int, WallVolume> dictionary = this.wallVolumes;
@@ -5251,7 +5265,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return wallVolume2;
 	}
 
-	// Token: 0x06005D2E RID: 23854 RVA: 0x002480A4 File Offset: 0x002462A4
+	// Token: 0x06005D4F RID: 23887 RVA: 0x002493FC File Offset: 0x002475FC
 	public override List<ValueTuple<int, WallVolume>> GetAllWallVolumes()
 	{
 		Dictionary<int, WallVolume> dictionary = this.wallVolumes;
@@ -5273,7 +5287,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return list2;
 	}
 
-	// Token: 0x06005D2F RID: 23855 RVA: 0x00248148 File Offset: 0x00246348
+	// Token: 0x06005D50 RID: 23888 RVA: 0x002494A0 File Offset: 0x002476A0
 	public override bool HasWallVolumes(List<int> _wallVolumeIds)
 	{
 		Dictionary<int, WallVolume> dictionary = this.wallVolumes;
@@ -5292,7 +5306,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return flag2;
 	}
 
-	// Token: 0x06005D30 RID: 23856 RVA: 0x002481D0 File Offset: 0x002463D0
+	// Token: 0x06005D51 RID: 23889 RVA: 0x00249528 File Offset: 0x00247728
 	public void WriteWallVolumes(PooledBinaryWriter _bw)
 	{
 		Dictionary<int, WallVolume> dictionary = this.wallVolumes;
@@ -5313,7 +5327,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005D31 RID: 23857 RVA: 0x00248280 File Offset: 0x00246480
+	// Token: 0x06005D52 RID: 23890 RVA: 0x002495D8 File Offset: 0x002477D8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ReadWallVolumes(int _version, PooledBinaryReader _br)
 	{
@@ -5328,13 +5342,13 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 				VolumeKey volumeKey = new VolumeKey(wallVolume);
 				if (this.wallVolumeMap.ContainsKey(volumeKey))
 				{
-					Log.Error("ReadWallVolumes #{0} dup key ({1}) ({2}) {3}", new object[]
+					Log.Error(string.Format("ReadWallVolumes #{0} dup key ({1}) ({2}) {3}", new object[]
 					{
 						i,
 						volumeKey.boxMin,
 						volumeKey.boxMax,
 						volumeKey.GetHashCode()
-					});
+					}));
 				}
 				else
 				{
@@ -5352,13 +5366,13 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 			VolumeKey volumeKey2 = new VolumeKey(wallVolume2);
 			if (this.wallVolumeMap.ContainsKey(volumeKey2))
 			{
-				Log.Error("ReadWallVolumes #{0} dup key ({1}) ({2}) {3}", new object[]
+				Log.Error(string.Format("ReadWallVolumes #{0} dup key ({1}) ({2}) {3}", new object[]
 				{
 					j,
 					volumeKey2.boxMin,
 					volumeKey2.boxMax,
 					volumeKey2.GetHashCode()
-				});
+				}));
 			}
 			else
 			{
@@ -5369,7 +5383,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		this.nextWallVolumeId = _br.ReadInt32();
 	}
 
-	// Token: 0x06005D32 RID: 23858 RVA: 0x00248408 File Offset: 0x00246608
+	// Token: 0x06005D53 RID: 23891 RVA: 0x00249768 File Offset: 0x00247968
 	public void SetWallVolumesForClient(List<ValueTuple<int, WallVolume>> wallVolumeData)
 	{
 		this.wallVolumes.Clear();
@@ -5383,7 +5397,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005D33 RID: 23859 RVA: 0x00248490 File Offset: 0x00246690
+	// Token: 0x06005D54 RID: 23892 RVA: 0x002497F0 File Offset: 0x002479F0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetupWallVolumes()
 	{
@@ -5393,7 +5407,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005D34 RID: 23860 RVA: 0x002484E8 File Offset: 0x002466E8
+	// Token: 0x06005D55 RID: 23893 RVA: 0x00249848 File Offset: 0x00247A48
 	public void RemoveWallVolumesFor(PrefabInstance prefabInstance)
 	{
 		Dictionary<int, WallVolume> dictionary = this.wallVolumes;
@@ -5415,13 +5429,13 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005D35 RID: 23861 RVA: 0x002485B8 File Offset: 0x002467B8
+	// Token: 0x06005D56 RID: 23894 RVA: 0x00249918 File Offset: 0x00247B18
 	public void AddBlockData(Vector3i v3i, object bd)
 	{
 		this.blockData.Add(v3i, bd);
 	}
 
-	// Token: 0x06005D36 RID: 23862 RVA: 0x002485C8 File Offset: 0x002467C8
+	// Token: 0x06005D57 RID: 23895 RVA: 0x00249928 File Offset: 0x00247B28
 	public object GetBlockData(Vector3i v3i)
 	{
 		object obj;
@@ -5432,31 +5446,31 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return obj;
 	}
 
-	// Token: 0x06005D37 RID: 23863 RVA: 0x002485E8 File Offset: 0x002467E8
+	// Token: 0x06005D58 RID: 23896 RVA: 0x00249948 File Offset: 0x00247B48
 	public void ClearBlockData(Vector3i v3i)
 	{
 		this.blockData.Remove(v3i);
 	}
 
-	// Token: 0x06005D38 RID: 23864 RVA: 0x002485F7 File Offset: 0x002467F7
+	// Token: 0x06005D59 RID: 23897 RVA: 0x00249957 File Offset: 0x00247B57
 	public void RebuildTerrain(HashSetLong _chunks, Vector3i _areaStart, Vector3i _areaSize, bool _bStopStabilityUpdate, bool _bRegenerateChunk, bool _bFillEmptyBlocks, bool _isReset = false)
 	{
 		this.ChunkCache.ChunkProvider.RebuildTerrain(_chunks, _areaStart, _areaSize, _bStopStabilityUpdate, _bRegenerateChunk, _bFillEmptyBlocks, _isReset);
 	}
 
-	// Token: 0x06005D39 RID: 23865 RVA: 0x00248614 File Offset: 0x00246814
+	// Token: 0x06005D5A RID: 23898 RVA: 0x00249974 File Offset: 0x00247B74
 	public override GameRandom GetGameRandom()
 	{
 		return this.rand;
 	}
 
-	// Token: 0x06005D3A RID: 23866 RVA: 0x0024861C File Offset: 0x0024681C
+	// Token: 0x06005D5B RID: 23899 RVA: 0x0024997C File Offset: 0x00247B7C
 	public float RandomRange(float _min, float _max)
 	{
 		return this.rand.RandomFloat * (_max - _min) + _min;
 	}
 
-	// Token: 0x06005D3B RID: 23867 RVA: 0x00248630 File Offset: 0x00246830
+	// Token: 0x06005D5C RID: 23900 RVA: 0x00249990 File Offset: 0x00247B90
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DuskDawnInit()
 	{
@@ -5465,7 +5479,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		this.DawnHour = valueTuple.Item2;
 	}
 
-	// Token: 0x06005D3C RID: 23868 RVA: 0x00248662 File Offset: 0x00246862
+	// Token: 0x06005D5D RID: 23901 RVA: 0x002499C2 File Offset: 0x00247BC2
 	public void SetTime(ulong _time)
 	{
 		this.worldTime = _time;
@@ -5475,7 +5489,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005D3D RID: 23869 RVA: 0x00248683 File Offset: 0x00246883
+	// Token: 0x06005D5E RID: 23902 RVA: 0x002499E3 File Offset: 0x00247BE3
 	public void SetTimeJump(ulong _time, bool _isSeek = false)
 	{
 		this.SetTime(_time);
@@ -5486,13 +5500,13 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005D3E RID: 23870 RVA: 0x002486AF File Offset: 0x002468AF
+	// Token: 0x06005D5F RID: 23903 RVA: 0x00249A0F File Offset: 0x00247C0F
 	public bool IsWorldEvent(World.WorldEvent _event)
 	{
 		return _event == World.WorldEvent.BloodMoon && this.isEventBloodMoon;
 	}
 
-	// Token: 0x06005D3F RID: 23871 RVA: 0x002486BC File Offset: 0x002468BC
+	// Token: 0x06005D60 RID: 23904 RVA: 0x00249A1C File Offset: 0x00247C1C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void WorldEventUpdateTime()
 	{
@@ -5541,13 +5555,13 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		}
 	}
 
-	// Token: 0x06005D40 RID: 23872 RVA: 0x002487EC File Offset: 0x002469EC
+	// Token: 0x06005D61 RID: 23905 RVA: 0x00249B4C File Offset: 0x00247D4C
 	public override void AddPendingDowngradeBlock(BlockValueRef _bvRef)
 	{
 		this.pendingUpgradeDowngradeBlocks.Add(_bvRef);
 	}
 
-	// Token: 0x06005D41 RID: 23873 RVA: 0x002487FB File Offset: 0x002469FB
+	// Token: 0x06005D62 RID: 23906 RVA: 0x00249B5B File Offset: 0x00247D5B
 	public override bool TryRetrieveAndRemovePendingDowngradeBlock(BlockValueRef _bvRef)
 	{
 		if (this.pendingUpgradeDowngradeBlocks.Contains(_bvRef))
@@ -5558,7 +5572,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return false;
 	}
 
-	// Token: 0x06005D42 RID: 23874 RVA: 0x0024881B File Offset: 0x00246A1B
+	// Token: 0x06005D63 RID: 23907 RVA: 0x00249B7B File Offset: 0x00247D7B
 	public IEnumerator ResetPOIS(List<PrefabInstance> prefabInstances, FastTags<TagGroup.Global> questTags, int entityID, int[] sharedWith, QuestClass questClass)
 	{
 		long playerChunkKey = 0L;
@@ -5617,7 +5631,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		yield break;
 	}
 
-	// Token: 0x06005D43 RID: 23875 RVA: 0x00248848 File Offset: 0x00246A48
+	// Token: 0x06005D64 RID: 23908 RVA: 0x00249BA8 File Offset: 0x00247DA8
 	public bool IsRandomWorld()
 	{
 		bool flag = false;
@@ -5628,218 +5642,218 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		return flag;
 	}
 
-	// Token: 0x04004800 RID: 18432
+	// Token: 0x04004811 RID: 18449
 	public const int cCollisionBlocks = 5;
 
-	// Token: 0x04004803 RID: 18435
+	// Token: 0x04004814 RID: 18452
 	public ulong worldTime;
 
-	// Token: 0x04004804 RID: 18436
+	// Token: 0x04004815 RID: 18453
 	public int DawnHour;
 
-	// Token: 0x04004805 RID: 18437
+	// Token: 0x04004816 RID: 18454
 	public int DuskHour;
 
-	// Token: 0x04004806 RID: 18438
+	// Token: 0x04004817 RID: 18455
 	public float Gravity = 0.08f;
 
-	// Token: 0x04004807 RID: 18439
+	// Token: 0x04004818 RID: 18456
 	public DictionaryList<int, Entity> Entities = new DictionaryList<int, Entity>();
 
-	// Token: 0x04004808 RID: 18440
+	// Token: 0x04004819 RID: 18457
 	public DictionaryList<int, EntityPlayer> Players = new DictionaryList<int, EntityPlayer>();
 
-	// Token: 0x04004809 RID: 18441
+	// Token: 0x0400481A RID: 18458
 	public List<EntityAlive> EntityAlives = new List<EntityAlive>();
 
-	// Token: 0x0400480A RID: 18442
+	// Token: 0x0400481B RID: 18459
 	public EntityAsyncManager entityAsyncManager;
 
-	// Token: 0x0400480B RID: 18443
+	// Token: 0x0400481C RID: 18460
 	public NetEntityDistribution entityDistributer;
 
-	// Token: 0x0400480C RID: 18444
+	// Token: 0x0400481D RID: 18461
 	public NetEntityPackageQueue netEntityPackageQueue;
 
-	// Token: 0x0400480D RID: 18445
+	// Token: 0x0400481E RID: 18462
 	public AIDirector aiDirector;
 
-	// Token: 0x0400480E RID: 18446
+	// Token: 0x0400481F RID: 18463
 	public Manager audioManager;
 
-	// Token: 0x0400480F RID: 18447
+	// Token: 0x04004820 RID: 18464
 	public Conductor dmsConductor;
 
-	// Token: 0x04004810 RID: 18448
+	// Token: 0x04004821 RID: 18465
 	public IGameManager gameManager;
 
-	// Token: 0x04004811 RID: 18449
+	// Token: 0x04004822 RID: 18466
 	public int Seed;
 
-	// Token: 0x04004812 RID: 18450
+	// Token: 0x04004823 RID: 18467
 	public WorldBiomes Biomes;
 
-	// Token: 0x04004813 RID: 18451
+	// Token: 0x04004824 RID: 18468
 	public SpawnManagerBiomes biomeSpawnManager;
 
-	// Token: 0x04004814 RID: 18452
+	// Token: 0x04004825 RID: 18469
 	public BiomeIntensity LocalPlayerBiomeIntensityStandingOn = BiomeIntensity.Default;
 
-	// Token: 0x04004815 RID: 18453
-	public WorldCreationData wcd;
-
-	// Token: 0x04004816 RID: 18454
-	[PublicizedFrom(EAccessModifier.Private)]
-	public WorldState worldState;
-
-	// Token: 0x04004817 RID: 18455
-	public ChunkManager m_ChunkManager;
-
-	// Token: 0x04004818 RID: 18456
-	public SharedChunkObserverCache m_SharedChunkObserverCache;
-
-	// Token: 0x04004819 RID: 18457
-	public readonly PrefabCache m_PrefabCache = new PrefabCache();
-
-	// Token: 0x0400481A RID: 18458
-	public EventPrefabsClient m_EventPrefabsClient;
-
-	// Token: 0x0400481B RID: 18459
-	public WorldEnvironment m_WorldEnvironment;
-
-	// Token: 0x0400481C RID: 18460
-	public BiomeAtmosphereEffects BiomeAtmosphereEffects;
-
-	// Token: 0x0400481D RID: 18461
-	public FlatAreaManager FlatAreaManager;
-
-	// Token: 0x0400481E RID: 18462
-	public static bool IsSplatMapAvailable;
-
-	// Token: 0x0400481F RID: 18463
-	public List<SSpawnedEntity> Last4Spawned = new List<SSpawnedEntity>();
-
-	// Token: 0x04004820 RID: 18464
-	public int playerEntityUpdateCount;
-
-	// Token: 0x04004821 RID: 18465
-	public int clientLastEntityId;
-
-	// Token: 0x04004822 RID: 18466
-	public Transform EntitiesTransform;
-
-	// Token: 0x04004823 RID: 18467
-	[PublicizedFrom(EAccessModifier.Private)]
-	public GameRandom rand;
-
-	// Token: 0x04004824 RID: 18468
-	[PublicizedFrom(EAccessModifier.Private)]
-	public bool isUnityTerrainConfigured;
-
-	// Token: 0x04004825 RID: 18469
-	[PublicizedFrom(EAccessModifier.Private)]
-	public List<EntityPlayerLocal> m_LocalPlayerEntities = new List<EntityPlayerLocal>();
-
 	// Token: 0x04004826 RID: 18470
-	[PublicizedFrom(EAccessModifier.Private)]
-	public EntityPlayerLocal m_LocalPlayerEntity;
+	public WorldCreationData wcd;
 
 	// Token: 0x04004827 RID: 18471
 	[PublicizedFrom(EAccessModifier.Private)]
-	public List<Entity> entitiesWithinAABBExcludingEntity = new List<Entity>();
+	public WorldState worldState;
 
 	// Token: 0x04004828 RID: 18472
-	[PublicizedFrom(EAccessModifier.Private)]
-	public List<EntityAlive> livingEntitiesWithinAABBExcludingEntity = new List<EntityAlive>();
+	public ChunkManager m_ChunkManager;
 
 	// Token: 0x04004829 RID: 18473
-	[PublicizedFrom(EAccessModifier.Private)]
-	public MapObjectManager objectsOnMap;
+	public SharedChunkObserverCache m_SharedChunkObserverCache;
 
 	// Token: 0x0400482A RID: 18474
-	[PublicizedFrom(EAccessModifier.Private)]
-	public SpawnManagerDynamic dynamicSpawnManager;
+	public readonly PrefabCache m_PrefabCache = new PrefabCache();
 
 	// Token: 0x0400482B RID: 18475
-	[PublicizedFrom(EAccessModifier.Private)]
-	public WorldBlockTicker worldBlockTicker;
+	public EventPrefabsClient m_EventPrefabsClient;
 
 	// Token: 0x0400482C RID: 18476
-	public const int SleeperVolumeWorldStateSaveVersion = 1;
+	public WorldEnvironment m_WorldEnvironment;
 
 	// Token: 0x0400482D RID: 18477
-	[PublicizedFrom(EAccessModifier.Private)]
-	public int nextSleeperVolumeId;
+	public BiomeAtmosphereEffects BiomeAtmosphereEffects;
 
 	// Token: 0x0400482E RID: 18478
-	[PublicizedFrom(EAccessModifier.Private)]
-	public Dictionary<int, SleeperVolume> sleeperVolumes = new Dictionary<int, SleeperVolume>();
+	public FlatAreaManager FlatAreaManager;
 
 	// Token: 0x0400482F RID: 18479
-	[PublicizedFrom(EAccessModifier.Private)]
-	public Dictionary<VolumeKey, int> sleeperVolumeMap = new Dictionary<VolumeKey, int>();
+	public static bool IsSplatMapAvailable;
 
 	// Token: 0x04004830 RID: 18480
-	public const int TriggerVolumeWorldStateSaveVersion = 1;
+	public List<SSpawnedEntity> Last4Spawned = new List<SSpawnedEntity>();
 
 	// Token: 0x04004831 RID: 18481
-	[PublicizedFrom(EAccessModifier.Private)]
-	public int nextTriggerVolumeId;
+	public int playerEntityUpdateCount;
 
 	// Token: 0x04004832 RID: 18482
-	[PublicizedFrom(EAccessModifier.Private)]
-	public Dictionary<int, TriggerVolume> triggerVolumes = new Dictionary<int, TriggerVolume>();
+	public int clientLastEntityId;
 
 	// Token: 0x04004833 RID: 18483
-	[PublicizedFrom(EAccessModifier.Private)]
-	public Dictionary<VolumeKey, int> triggerVolumeMap = new Dictionary<VolumeKey, int>();
+	public Transform EntitiesTransform;
 
 	// Token: 0x04004834 RID: 18484
-	public const int WallVolumeWorldStateSaveVersion = 1;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public GameRandom rand;
 
 	// Token: 0x04004835 RID: 18485
 	[PublicizedFrom(EAccessModifier.Private)]
-	public int nextWallVolumeId;
+	public bool isUnityTerrainConfigured;
 
 	// Token: 0x04004836 RID: 18486
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Dictionary<int, WallVolume> wallVolumes = new Dictionary<int, WallVolume>();
+	public List<EntityPlayerLocal> m_LocalPlayerEntities = new List<EntityPlayerLocal>();
 
 	// Token: 0x04004837 RID: 18487
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Dictionary<VolumeKey, int> wallVolumeMap = new Dictionary<VolumeKey, int>();
+	public EntityPlayerLocal m_LocalPlayerEntity;
 
 	// Token: 0x04004838 RID: 18488
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Dictionary<Vector3i, object> blockData = new Dictionary<Vector3i, object>();
+	public List<Entity> entitiesWithinAABBExcludingEntity = new List<Entity>();
 
 	// Token: 0x04004839 RID: 18489
 	[PublicizedFrom(EAccessModifier.Private)]
-	public List<long> newlyLoadedChunksThisUpdate = new List<long>();
+	public List<EntityAlive> livingEntitiesWithinAABBExcludingEntity = new List<EntityAlive>();
 
 	// Token: 0x0400483A RID: 18490
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Dictionary<long, ulong> areaMasterChunksToLock = new Dictionary<long, ulong>();
+	public MapObjectManager objectsOnMap;
 
 	// Token: 0x0400483B RID: 18491
-	public TriggerManager triggerManager;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public SpawnManagerDynamic dynamicSpawnManager;
 
 	// Token: 0x0400483C RID: 18492
-	public static bool BiomeProgressionEnabled = true;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public WorldBlockTicker worldBlockTicker;
 
 	// Token: 0x0400483D RID: 18493
-	public static bool TemperatureSurvival = true;
+	public const int SleeperVolumeWorldStateSaveVersion = 1;
 
 	// Token: 0x0400483E RID: 18494
-	public static bool MapEnabled = true;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public int nextSleeperVolumeId;
 
 	// Token: 0x0400483F RID: 18495
-	public static int BloodMoonWarningHour = 8;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Dictionary<int, SleeperVolume> sleeperVolumes = new Dictionary<int, SleeperVolume>();
 
 	// Token: 0x04004840 RID: 18496
-	public static float StormFrequency = 1f;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Dictionary<VolumeKey, int> sleeperVolumeMap = new Dictionary<VolumeKey, int>();
 
 	// Token: 0x04004841 RID: 18497
+	public const int TriggerVolumeWorldStateSaveVersion = 1;
+
+	// Token: 0x04004842 RID: 18498
+	[PublicizedFrom(EAccessModifier.Private)]
+	public int nextTriggerVolumeId;
+
+	// Token: 0x04004843 RID: 18499
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Dictionary<int, TriggerVolume> triggerVolumes = new Dictionary<int, TriggerVolume>();
+
+	// Token: 0x04004844 RID: 18500
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Dictionary<VolumeKey, int> triggerVolumeMap = new Dictionary<VolumeKey, int>();
+
+	// Token: 0x04004845 RID: 18501
+	public const int WallVolumeWorldStateSaveVersion = 1;
+
+	// Token: 0x04004846 RID: 18502
+	[PublicizedFrom(EAccessModifier.Private)]
+	public int nextWallVolumeId;
+
+	// Token: 0x04004847 RID: 18503
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Dictionary<int, WallVolume> wallVolumes = new Dictionary<int, WallVolume>();
+
+	// Token: 0x04004848 RID: 18504
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Dictionary<VolumeKey, int> wallVolumeMap = new Dictionary<VolumeKey, int>();
+
+	// Token: 0x04004849 RID: 18505
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Dictionary<Vector3i, object> blockData = new Dictionary<Vector3i, object>();
+
+	// Token: 0x0400484A RID: 18506
+	[PublicizedFrom(EAccessModifier.Private)]
+	public List<long> newlyLoadedChunksThisUpdate = new List<long>();
+
+	// Token: 0x0400484B RID: 18507
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Dictionary<long, ulong> areaMasterChunksToLock = new Dictionary<long, ulong>();
+
+	// Token: 0x0400484C RID: 18508
+	public TriggerManager triggerManager;
+
+	// Token: 0x0400484D RID: 18509
+	public static bool BiomeProgressionEnabled = true;
+
+	// Token: 0x0400484E RID: 18510
+	public static bool TemperatureSurvival = true;
+
+	// Token: 0x0400484F RID: 18511
+	public static bool MapEnabled = true;
+
+	// Token: 0x04004850 RID: 18512
+	public static int BloodMoonWarningHour = 8;
+
+	// Token: 0x04004851 RID: 18513
+	public static float StormFrequency = 1f;
+
+	// Token: 0x04004852 RID: 18514
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int[][] supportOrder = new int[][]
 	{
@@ -5853,7 +5867,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		new int[] { 6, 0, 7, 5, 1, 2, 4, 3 }
 	};
 
-	// Token: 0x04004842 RID: 18498
+	// Token: 0x04004853 RID: 18515
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int[] supportOffsets = new int[]
 	{
@@ -5861,158 +5875,158 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 		-1, -1, -1, 0, -1, 1
 	};
 
-	// Token: 0x04004843 RID: 18499
+	// Token: 0x04004854 RID: 18516
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MicroStopwatch msUnculling = new MicroStopwatch();
 
-	// Token: 0x04004844 RID: 18500
+	// Token: 0x04004855 RID: 18517
 	[PublicizedFrom(EAccessModifier.Private)]
 	public HashSetList<Chunk> chunksToUncull = new HashSetList<Chunk>();
 
-	// Token: 0x04004845 RID: 18501
+	// Token: 0x04004856 RID: 18518
 	[PublicizedFrom(EAccessModifier.Private)]
 	public HashSetList<Chunk> chunksToRegenerate = new HashSetList<Chunk>();
 
-	// Token: 0x04004846 RID: 18502
+	// Token: 0x04004857 RID: 18519
 	[PublicizedFrom(EAccessModifier.Private)]
 	public World.ClipBlock[] _clipBlocks = new World.ClipBlock[32];
 
-	// Token: 0x04004847 RID: 18503
+	// Token: 0x04004858 RID: 18520
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Bounds[] _clipBounds = new Bounds[16];
 
-	// Token: 0x04004848 RID: 18504
+	// Token: 0x04004859 RID: 18521
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cCollCacheSize = 50;
 
-	// Token: 0x04004849 RID: 18505
+	// Token: 0x0400485A RID: 18522
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockValue[,,] collBlockCache = new BlockValue[50, 50, 50];
 
-	// Token: 0x0400484A RID: 18506
+	// Token: 0x0400485B RID: 18523
 	[PublicizedFrom(EAccessModifier.Private)]
 	public sbyte[,,] collDensityCache = new sbyte[50, 50, 50];
 
-	// Token: 0x0400484B RID: 18507
+	// Token: 0x0400485C RID: 18524
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int tickEntityFrameCount;
 
-	// Token: 0x0400484C RID: 18508
+	// Token: 0x0400485D RID: 18525
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float tickEntityFrameCountAverage = 1f;
 
-	// Token: 0x0400484D RID: 18509
+	// Token: 0x0400485E RID: 18526
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<Entity> tickEntityList = new List<Entity>();
 
-	// Token: 0x0400484E RID: 18510
+	// Token: 0x0400485F RID: 18527
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float tickEntityPartialTicks;
 
-	// Token: 0x0400484F RID: 18511
+	// Token: 0x04004860 RID: 18528
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int tickEntityIndex;
 
-	// Token: 0x04004850 RID: 18512
+	// Token: 0x04004861 RID: 18529
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int tickEntitySliceCount;
 
-	// Token: 0x04004851 RID: 18513
+	// Token: 0x04004862 RID: 18530
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Queue<Vector3i> fallingBlocks = new Queue<Vector3i>();
 
-	// Token: 0x04004852 RID: 18514
+	// Token: 0x04004863 RID: 18531
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public HashSet<Vector3i> fallingBlockSet = new HashSet<Vector3i>();
 
-	// Token: 0x04004853 RID: 18515
+	// Token: 0x04004864 RID: 18532
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Queue<List<Vector3i>> fallingGroups = new Queue<List<Vector3i>>();
 
-	// Token: 0x04004854 RID: 18516
+	// Token: 0x04004865 RID: 18533
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public HashSet<Vector3i> groupedBlocks = new HashSet<Vector3i>();
 
-	// Token: 0x04004855 RID: 18517
+	// Token: 0x04004866 RID: 18534
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public HashSet<Vector3i> processedBlocks = new HashSet<Vector3i>();
 
-	// Token: 0x04004856 RID: 18518
+	// Token: 0x04004867 RID: 18535
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<Vector3i> resetTempPositions = new List<Vector3i>();
 
-	// Token: 0x04004857 RID: 18519
+	// Token: 0x04004868 RID: 18536
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<List<Vector3i>> resetTempGroups = new List<List<Vector3i>>();
 
-	// Token: 0x04004858 RID: 18520
+	// Token: 0x04004869 RID: 18537
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<Chunk> m_lpChunkList = new List<Chunk>();
 
-	// Token: 0x04004859 RID: 18521
+	// Token: 0x0400486A RID: 18538
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cWorldNavExtent = 2900;
 
-	// Token: 0x0400485A RID: 18522
+	// Token: 0x0400486B RID: 18539
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cWorldRWGBorder = 90;
 
-	// Token: 0x0400485B RID: 18523
+	// Token: 0x0400486C RID: 18540
 	public const float cEdgeHard = 50f;
 
-	// Token: 0x0400485C RID: 18524
+	// Token: 0x0400486D RID: 18541
 	public const float cEdgeSoft = 80f;
 
-	// Token: 0x0400485D RID: 18525
+	// Token: 0x0400486E RID: 18542
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cEdgeMinWorldSize = 1024;
 
-	// Token: 0x0400485E RID: 18526
+	// Token: 0x0400486F RID: 18543
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<TraderArea> traderAreas;
 
-	// Token: 0x0400485F RID: 18527
+	// Token: 0x04004870 RID: 18544
 	public static TraderAreaStates SandboxUseTraderArea = TraderAreaStates.Default;
 
-	// Token: 0x04004860 RID: 18528
+	// Token: 0x04004871 RID: 18545
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cTraderPlacingProtection = 2;
 
-	// Token: 0x04004861 RID: 18529
+	// Token: 0x04004872 RID: 18546
 	public bool isEventBloodMoon;
 
-	// Token: 0x04004862 RID: 18530
+	// Token: 0x04004873 RID: 18547
 	public ulong eventWorldTime;
 
-	// Token: 0x04004863 RID: 18531
+	// Token: 0x04004874 RID: 18548
 	public int WorldDay;
 
-	// Token: 0x04004864 RID: 18532
+	// Token: 0x04004875 RID: 18549
 	public int WorldHour;
 
-	// Token: 0x04004865 RID: 18533
+	// Token: 0x04004876 RID: 18550
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public HashSet<BlockValueRef> pendingUpgradeDowngradeBlocks = new HashSet<BlockValueRef>();
 
-	// Token: 0x02000C09 RID: 3081
-	// (Invoke) Token: 0x06005D46 RID: 23878
+	// Token: 0x02000C0A RID: 3082
+	// (Invoke) Token: 0x06005D67 RID: 23911
 	public delegate void OnEntityLoadedDelegate(Entity _entity);
 
-	// Token: 0x02000C0A RID: 3082
-	// (Invoke) Token: 0x06005D4A RID: 23882
+	// Token: 0x02000C0B RID: 3083
+	// (Invoke) Token: 0x06005D6B RID: 23915
 	public delegate void OnEntityUnloadedDelegate(Entity _entity, EnumRemoveEntityReason _reason);
 
-	// Token: 0x02000C0B RID: 3083
+	// Token: 0x02000C0C RID: 3084
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class ClipBlock
 	{
-		// Token: 0x06005D4D RID: 23885 RVA: 0x00248987 File Offset: 0x00246B87
+		// Token: 0x06005D6E RID: 23918 RVA: 0x00249CE7 File Offset: 0x00247EE7
 		public static void ResetStorage()
 		{
 			World.ClipBlock._storageIndex = 0;
 		}
 
-		// Token: 0x06005D4E RID: 23886 RVA: 0x00248990 File Offset: 0x00246B90
+		// Token: 0x06005D6F RID: 23919 RVA: 0x00249CF0 File Offset: 0x00247EF0
 		public static World.ClipBlock New(BlockValue _value, Block _block, float _yDistort, Vector3 _blockPos, Bounds _bounds)
 		{
 			World.ClipBlock clipBlock = World.ClipBlock._storage[World.ClipBlock._storageIndex];
@@ -6026,7 +6040,7 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 			return clipBlock;
 		}
 
-		// Token: 0x06005D4F RID: 23887 RVA: 0x002489D8 File Offset: 0x00246BD8
+		// Token: 0x06005D70 RID: 23920 RVA: 0x00249D38 File Offset: 0x00247F38
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Init(BlockValue _value, Block _block, float _yDistort, Vector3 _blockPos, Bounds _bounds)
 		{
@@ -6040,53 +6054,53 @@ public class World : WorldBase, IBlockAccess, IChunkAccess, IChunkCallback
 			this.bmaxs = bounds.max;
 		}
 
-		// Token: 0x04004866 RID: 18534
+		// Token: 0x04004877 RID: 18551
 		public const int kMaxBlocks = 32;
 
-		// Token: 0x04004867 RID: 18535
+		// Token: 0x04004878 RID: 18552
 		public BlockValue value;
 
-		// Token: 0x04004868 RID: 18536
+		// Token: 0x04004879 RID: 18553
 		public Vector3 pos;
 
-		// Token: 0x04004869 RID: 18537
+		// Token: 0x0400487A RID: 18554
 		public Block block;
 
-		// Token: 0x0400486A RID: 18538
+		// Token: 0x0400487B RID: 18555
 		public Vector3 bmins;
 
-		// Token: 0x0400486B RID: 18539
+		// Token: 0x0400487C RID: 18556
 		public Vector3 bmaxs;
 
-		// Token: 0x0400486C RID: 18540
+		// Token: 0x0400487D RID: 18557
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static int _storageIndex = 0;
 
-		// Token: 0x0400486D RID: 18541
+		// Token: 0x0400487E RID: 18558
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static World.ClipBlock[] _storage = new World.ClipBlock[32];
 	}
 
-	// Token: 0x02000C0C RID: 3084
+	// Token: 0x02000C0D RID: 3085
 	public struct GroupBounds
 	{
-		// Token: 0x06005D52 RID: 23890 RVA: 0x00248A64 File Offset: 0x00246C64
+		// Token: 0x06005D73 RID: 23923 RVA: 0x00249DC4 File Offset: 0x00247FC4
 		public bool IsWithinSize(int maxSize)
 		{
 			return this.max.x - this.min.x + 1 <= maxSize && this.max.y - this.min.y + 1 <= maxSize && this.max.z - this.min.z + 1 <= maxSize;
 		}
 
-		// Token: 0x0400486E RID: 18542
+		// Token: 0x0400487F RID: 18559
 		public Vector3i min;
 
-		// Token: 0x0400486F RID: 18543
+		// Token: 0x04004880 RID: 18560
 		public Vector3i max;
 	}
 
-	// Token: 0x02000C0D RID: 3085
+	// Token: 0x02000C0E RID: 3086
 	public enum WorldEvent
 	{
-		// Token: 0x04004871 RID: 18545
+		// Token: 0x04004882 RID: 18562
 		BloodMoon
 	}
 }

@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x0200050C RID: 1292
+// Token: 0x0200050B RID: 1291
 public class CollisionCallForward : MonoBehaviour
 {
-	// Token: 0x06002A18 RID: 10776 RVA: 0x00108A4B File Offset: 0x00106C4B
+	// Token: 0x06002A29 RID: 10793 RVA: 0x00108BCB File Offset: 0x00106DCB
 	public void OnCollisionEnter(Collision collision)
 	{
 		if (this.Entity != null)
@@ -13,7 +13,7 @@ public class CollisionCallForward : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002A19 RID: 10777 RVA: 0x00108A6E File Offset: 0x00106C6E
+	// Token: 0x06002A2A RID: 10794 RVA: 0x00108BEE File Offset: 0x00106DEE
 	public void OnCollisionStay(Collision collision)
 	{
 		if (this.Entity != null)
@@ -22,7 +22,7 @@ public class CollisionCallForward : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002A1A RID: 10778 RVA: 0x00108A94 File Offset: 0x00106C94
+	// Token: 0x06002A2B RID: 10795 RVA: 0x00108C14 File Offset: 0x00106E14
 	public static Entity FindEntity(Transform _t)
 	{
 		Entity component = _t.GetComponent<Entity>();
@@ -38,6 +38,6 @@ public class CollisionCallForward : MonoBehaviour
 		return null;
 	}
 
-	// Token: 0x04002008 RID: 8200
+	// Token: 0x0400200D RID: 8205
 	public Entity Entity;
 }

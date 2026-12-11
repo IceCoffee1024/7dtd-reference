@@ -5,11 +5,11 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F58 RID: 3928
+// Token: 0x02000F5A RID: 3930
 [Preserve]
 public class XUiC_GamepadCalloutWindow : XUiController
 {
-	// Token: 0x06007AA2 RID: 31394 RVA: 0x002E697C File Offset: 0x002E4B7C
+	// Token: 0x06007AC7 RID: 31431 RVA: 0x002E8070 File Offset: 0x002E6270
 	public override void Init()
 	{
 		base.Init();
@@ -30,14 +30,14 @@ public class XUiC_GamepadCalloutWindow : XUiController
 		base.registerForInputStyleChanges();
 	}
 
-	// Token: 0x06007AA3 RID: 31395 RVA: 0x002E6A17 File Offset: 0x002E4C17
+	// Token: 0x06007AC8 RID: 31432 RVA: 0x002E810B File Offset: 0x002E630B
 	public override void Cleanup()
 	{
 		base.Cleanup();
 		this.xui.CalloutWindow = null;
 	}
 
-	// Token: 0x06007AA4 RID: 31396 RVA: 0x002E6A2C File Offset: 0x002E4C2C
+	// Token: 0x06007AC9 RID: 31433 RVA: 0x002E8120 File Offset: 0x002E6320
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void inputStyleChanged(PlayerInputManager.InputStyle _oldStyle, PlayerInputManager.InputStyle _newStyle)
 	{
@@ -49,7 +49,7 @@ public class XUiC_GamepadCalloutWindow : XUiController
 		this.HideCallouts(base.CurrentInputStyle == PlayerInputManager.InputStyle.Keyboard);
 	}
 
-	// Token: 0x06007AA5 RID: 31397 RVA: 0x002E6A78 File Offset: 0x002E4C78
+	// Token: 0x06007ACA RID: 31434 RVA: 0x002E816C File Offset: 0x002E636C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitWorldCallouts()
 	{
@@ -64,7 +64,7 @@ public class XUiC_GamepadCalloutWindow : XUiController
 		this.AddCallout(UIUtils.ButtonIcon.FaceButtonEast, "igcoReload", XUiC_GamepadCalloutWindow.CalloutType.World);
 	}
 
-	// Token: 0x06007AA6 RID: 31398 RVA: 0x002E6B08 File Offset: 0x002E4D08
+	// Token: 0x06007ACB RID: 31435 RVA: 0x002E81FC File Offset: 0x002E63FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitContextMenuCallouts()
 	{
@@ -74,7 +74,7 @@ public class XUiC_GamepadCalloutWindow : XUiController
 		this.xui.CalloutWindow.AddCallout(UIUtils.ButtonIcon.RightTrigger, "igcoCategoryRight", XUiC_GamepadCalloutWindow.CalloutType.MenuCategory);
 	}
 
-	// Token: 0x06007AA7 RID: 31399 RVA: 0x002E6B60 File Offset: 0x002E4D60
+	// Token: 0x06007ACC RID: 31436 RVA: 0x002E8254 File Offset: 0x002E6454
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitRWGCallouts()
 	{
@@ -84,14 +84,14 @@ public class XUiC_GamepadCalloutWindow : XUiController
 		this.xui.CalloutWindow.AddCallout(UIUtils.ButtonIcon.LeftTrigger, "igco_rwgCameraSpeed", XUiC_GamepadCalloutWindow.CalloutType.RWGCamera);
 	}
 
-	// Token: 0x06007AA8 RID: 31400 RVA: 0x002E6BD0 File Offset: 0x002E4DD0
+	// Token: 0x06007ACD RID: 31437 RVA: 0x002E82C4 File Offset: 0x002E64C4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitCharacterPreviewCallouts()
 	{
 		this.xui.CalloutWindow.AddCallout(UIUtils.ButtonIcon.RightStickLeftRight, "igco_rwgRotateCharacterPreview", XUiC_GamepadCalloutWindow.CalloutType.CharacterPreview);
 	}
 
-	// Token: 0x06007AA9 RID: 31401 RVA: 0x002E6BEB File Offset: 0x002E4DEB
+	// Token: 0x06007ACE RID: 31438 RVA: 0x002E82DF File Offset: 0x002E64DF
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitCameraZoomCallouts()
 	{
@@ -99,7 +99,7 @@ public class XUiC_GamepadCalloutWindow : XUiController
 		this.xui.CalloutWindow.AddCallout(UIUtils.ButtonIcon.LeftTrigger, "igcoZoomOutCamera", XUiC_GamepadCalloutWindow.CalloutType.CameraZoom);
 	}
 
-	// Token: 0x06007AAA RID: 31402 RVA: 0x002E6C20 File Offset: 0x002E4E20
+	// Token: 0x06007ACF RID: 31439 RVA: 0x002E8314 File Offset: 0x002E6514
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -126,7 +126,7 @@ public class XUiC_GamepadCalloutWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007AAB RID: 31403 RVA: 0x002E6CDC File Offset: 0x002E4EDC
+	// Token: 0x06007AD0 RID: 31440 RVA: 0x002E83D0 File Offset: 0x002E65D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ResetFreeCallouts()
 	{
@@ -140,7 +140,7 @@ public class XUiC_GamepadCalloutWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007AAC RID: 31404 RVA: 0x002E6D2C File Offset: 0x002E4F2C
+	// Token: 0x06007AD1 RID: 31441 RVA: 0x002E8420 File Offset: 0x002E6620
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ShowCallouts()
 	{
@@ -159,7 +159,7 @@ public class XUiC_GamepadCalloutWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007AAD RID: 31405 RVA: 0x002E6D74 File Offset: 0x002E4F74
+	// Token: 0x06007AD2 RID: 31442 RVA: 0x002E8468 File Offset: 0x002E6668
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ShowCallouts(XUiC_GamepadCalloutWindow.CalloutType _type, bool _visible, ref int _currentOffset)
 	{
@@ -183,7 +183,7 @@ public class XUiC_GamepadCalloutWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007AAE RID: 31406 RVA: 0x002E6E00 File Offset: 0x002E5000
+	// Token: 0x06007AD3 RID: 31443 RVA: 0x002E84F4 File Offset: 0x002E66F4
 	public void AddCallout(UIUtils.ButtonIcon _button, string _action, XUiC_GamepadCalloutWindow.CalloutType _type)
 	{
 		if (this.ContainsCallout(_button, _action))
@@ -200,7 +200,7 @@ public class XUiC_GamepadCalloutWindow : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007AAF RID: 31407 RVA: 0x002E6E48 File Offset: 0x002E5048
+	// Token: 0x06007AD4 RID: 31444 RVA: 0x002E853C File Offset: 0x002E673C
 	public void RemoveCallout(UIUtils.ButtonIcon _button, string _action, XUiC_GamepadCalloutWindow.CalloutType _type)
 	{
 		XUiC_GamepadCalloutWindow.Callout callout = null;
@@ -218,7 +218,7 @@ public class XUiC_GamepadCalloutWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007AB0 RID: 31408 RVA: 0x002E6ED4 File Offset: 0x002E50D4
+	// Token: 0x06007AD5 RID: 31445 RVA: 0x002E85C8 File Offset: 0x002E67C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ShowCallout(UIUtils.ButtonIcon _button, XUiC_GamepadCalloutWindow.CalloutType _type, bool _visible)
 	{
@@ -234,7 +234,7 @@ public class XUiC_GamepadCalloutWindow : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007AB1 RID: 31409 RVA: 0x002E6F44 File Offset: 0x002E5144
+	// Token: 0x06007AD6 RID: 31446 RVA: 0x002E8638 File Offset: 0x002E6838
 	public bool ContainsCallout(UIUtils.ButtonIcon _button, string _action)
 	{
 		foreach (XUiC_GamepadCalloutWindow.Callout callout in this.callouts)
@@ -247,7 +247,7 @@ public class XUiC_GamepadCalloutWindow : XUiController
 		return false;
 	}
 
-	// Token: 0x06007AB2 RID: 31410 RVA: 0x002E6FB8 File Offset: 0x002E51B8
+	// Token: 0x06007AD7 RID: 31447 RVA: 0x002E86AC File Offset: 0x002E68AC
 	public void ClearCallouts(XUiC_GamepadCalloutWindow.CalloutType _type)
 	{
 		List<XUiC_GamepadCalloutWindow.Callout> list;
@@ -266,7 +266,7 @@ public class XUiC_GamepadCalloutWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007AB3 RID: 31411 RVA: 0x002E7020 File Offset: 0x002E5220
+	// Token: 0x06007AD8 RID: 31448 RVA: 0x002E8714 File Offset: 0x002E6914
 	public void SetCalloutsEnabled(XUiC_GamepadCalloutWindow.CalloutType _type, bool _enabled)
 	{
 		XUiC_GamepadCalloutWindow.VisibilityData visibilityData = this.typeVisible[(int)_type];
@@ -281,7 +281,7 @@ public class XUiC_GamepadCalloutWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007AB4 RID: 31412 RVA: 0x002E7060 File Offset: 0x002E5260
+	// Token: 0x06007AD9 RID: 31449 RVA: 0x002E8754 File Offset: 0x002E6954
 	public void EnableCallouts(XUiC_GamepadCalloutWindow.CalloutType _type, float _duration = 0f)
 	{
 		this.SetCalloutsEnabled(_type, true);
@@ -290,13 +290,13 @@ public class XUiC_GamepadCalloutWindow : XUiController
 		visibilityData.duration = _duration;
 	}
 
-	// Token: 0x06007AB5 RID: 31413 RVA: 0x002E7083 File Offset: 0x002E5283
+	// Token: 0x06007ADA RID: 31450 RVA: 0x002E8777 File Offset: 0x002E6977
 	public void DisableCallouts(XUiC_GamepadCalloutWindow.CalloutType _type)
 	{
 		this.SetCalloutsEnabled(_type, false);
 	}
 
-	// Token: 0x06007AB6 RID: 31414 RVA: 0x002E7090 File Offset: 0x002E5290
+	// Token: 0x06007ADB RID: 31451 RVA: 0x002E8784 File Offset: 0x002E6984
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateVisibility(float _dt)
 	{
@@ -314,7 +314,7 @@ public class XUiC_GamepadCalloutWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007AB7 RID: 31415 RVA: 0x002E70F0 File Offset: 0x002E52F0
+	// Token: 0x06007ADC RID: 31452 RVA: 0x002E87E4 File Offset: 0x002E69E4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_GamepadCalloutWindow.Callout GetCallout(XUiC_GamepadCalloutWindow.CalloutType _type)
 	{
@@ -346,7 +346,7 @@ public class XUiC_GamepadCalloutWindow : XUiController
 		return callout;
 	}
 
-	// Token: 0x06007AB8 RID: 31416 RVA: 0x002E71A0 File Offset: 0x002E53A0
+	// Token: 0x06007ADD RID: 31453 RVA: 0x002E8894 File Offset: 0x002E6A94
 	public void UpdateCalloutsForItemStack(GameObject _stackObject, ItemStack _itemStack, bool _isHovered, bool _canSwap = true, bool _canRemove = true, bool _canPlaceOne = true)
 	{
 		XUiC_DragAndDropWindow dragAndDropWindow = this.xui.DragAndDropWindow;
@@ -421,109 +421,109 @@ public class XUiC_GamepadCalloutWindow : XUiController
 		this.ShowCallout(UIUtils.ButtonIcon.FaceButtonSouth, XUiC_GamepadCalloutWindow.CalloutType.Menu, true);
 	}
 
-	// Token: 0x06007AB9 RID: 31417 RVA: 0x002E7325 File Offset: 0x002E5525
+	// Token: 0x06007ADE RID: 31454 RVA: 0x002E8A19 File Offset: 0x002E6C19
 	public void HideCallouts(bool _hideCallouts)
 	{
 		this.hideCallouts = _hideCallouts;
 		this.ShowCallouts();
 	}
 
-	// Token: 0x04005AEB RID: 23275
+	// Token: 0x04005B00 RID: 23296
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int Y_OFFSET = 5;
 
-	// Token: 0x04005AEC RID: 23276
+	// Token: 0x04005B01 RID: 23297
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int X_OFFSET = 0;
 
-	// Token: 0x04005AED RID: 23277
+	// Token: 0x04005B02 RID: 23298
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PlayerInputManager.InputStyle controllerStyle;
 
-	// Token: 0x04005AEE RID: 23278
+	// Token: 0x04005B03 RID: 23299
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<XUiC_GamepadCalloutWindow.Callout> callouts = new List<XUiC_GamepadCalloutWindow.Callout>();
 
-	// Token: 0x04005AEF RID: 23279
+	// Token: 0x04005B04 RID: 23300
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<XUiC_GamepadCalloutWindow.CalloutType, List<XUiC_GamepadCalloutWindow.Callout>> calloutGroups = new EnumDictionary<XUiC_GamepadCalloutWindow.CalloutType, List<XUiC_GamepadCalloutWindow.Callout>>();
 
-	// Token: 0x04005AF0 RID: 23280
+	// Token: 0x04005B05 RID: 23301
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_GamepadCalloutWindow.VisibilityData[] typeVisible = new XUiC_GamepadCalloutWindow.VisibilityData[17];
 
-	// Token: 0x04005AF1 RID: 23281
+	// Token: 0x04005B06 RID: 23302
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool localActionsEnabled;
 
-	// Token: 0x04005AF2 RID: 23282
+	// Token: 0x04005B07 RID: 23303
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameObject stackObject;
 
-	// Token: 0x04005AF3 RID: 23283
+	// Token: 0x04005B08 RID: 23304
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hideCallouts = true;
 
-	// Token: 0x02000F59 RID: 3929
+	// Token: 0x02000F5B RID: 3931
 	public enum CalloutType
 	{
-		// Token: 0x04005AF5 RID: 23285
+		// Token: 0x04005B0A RID: 23306
 		Menu,
-		// Token: 0x04005AF6 RID: 23286
+		// Token: 0x04005B0B RID: 23307
 		MenuLoot,
-		// Token: 0x04005AF7 RID: 23287
+		// Token: 0x04005B0C RID: 23308
 		MenuHoverItem,
-		// Token: 0x04005AF8 RID: 23288
+		// Token: 0x04005B0D RID: 23309
 		MenuHoverAir,
-		// Token: 0x04005AF9 RID: 23289
+		// Token: 0x04005B0E RID: 23310
 		SelectedOption,
-		// Token: 0x04005AFA RID: 23290
+		// Token: 0x04005B0F RID: 23311
 		MenuCategory,
-		// Token: 0x04005AFB RID: 23291
+		// Token: 0x04005B10 RID: 23312
 		MenuPaging,
-		// Token: 0x04005AFC RID: 23292
+		// Token: 0x04005B11 RID: 23313
 		MenuComboBox,
-		// Token: 0x04005AFD RID: 23293
+		// Token: 0x04005B12 RID: 23314
 		MenuShortcuts,
-		// Token: 0x04005AFE RID: 23294
+		// Token: 0x04005B13 RID: 23315
 		World,
-		// Token: 0x04005AFF RID: 23295
+		// Token: 0x04005B14 RID: 23316
 		Tabs,
-		// Token: 0x04005B00 RID: 23296
+		// Token: 0x04005B15 RID: 23317
 		ColorPicker,
-		// Token: 0x04005B01 RID: 23297
+		// Token: 0x04005B16 RID: 23318
 		CharacterEditor,
-		// Token: 0x04005B02 RID: 23298
+		// Token: 0x04005B17 RID: 23319
 		RWGEditor,
-		// Token: 0x04005B03 RID: 23299
+		// Token: 0x04005B18 RID: 23320
 		RWGCamera,
-		// Token: 0x04005B04 RID: 23300
+		// Token: 0x04005B19 RID: 23321
 		CharacterPreview,
-		// Token: 0x04005B05 RID: 23301
+		// Token: 0x04005B1A RID: 23322
 		CameraZoom,
-		// Token: 0x04005B06 RID: 23302
+		// Token: 0x04005B1B RID: 23323
 		Count
 	}
 
-	// Token: 0x02000F5A RID: 3930
+	// Token: 0x02000F5C RID: 3932
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class VisibilityData
 	{
-		// Token: 0x04005B07 RID: 23303
+		// Token: 0x04005B1C RID: 23324
 		public bool isVisible;
 
-		// Token: 0x04005B08 RID: 23304
+		// Token: 0x04005B1D RID: 23325
 		public float duration;
 
-		// Token: 0x04005B09 RID: 23305
+		// Token: 0x04005B1E RID: 23326
 		public float activeDuration;
 	}
 
-	// Token: 0x02000F5B RID: 3931
+	// Token: 0x02000F5D RID: 3933
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class Callout : MonoBehaviour
 	{
-		// Token: 0x06007ABC RID: 31420 RVA: 0x002E7368 File Offset: 0x002E5568
+		// Token: 0x06007AE1 RID: 31457 RVA: 0x002E8A5C File Offset: 0x002E6C5C
 		public void Awake()
 		{
 			this.bIsVisible = true;
@@ -554,7 +554,7 @@ public class XUiC_GamepadCalloutWindow : XUiController
 			this.actionLabel.effectDistance = new Vector2(1.5f, 1.5f);
 		}
 
-		// Token: 0x06007ABD RID: 31421 RVA: 0x002E74C8 File Offset: 0x002E56C8
+		// Token: 0x06007AE2 RID: 31458 RVA: 0x002E8BBC File Offset: 0x002E6DBC
 		public void SetupCallout(UIUtils.ButtonIcon _icon, string _action)
 		{
 			if (this.iconSprite != null && this.actionLabel != null)
@@ -566,7 +566,7 @@ public class XUiC_GamepadCalloutWindow : XUiController
 			}
 		}
 
-		// Token: 0x06007ABE RID: 31422 RVA: 0x002E7523 File Offset: 0x002E5723
+		// Token: 0x06007AE3 RID: 31459 RVA: 0x002E8C17 File Offset: 0x002E6E17
 		public void SetAtlas(INGUIAtlas _atlas)
 		{
 			if (this.iconSprite != null)
@@ -577,7 +577,7 @@ public class XUiC_GamepadCalloutWindow : XUiController
 			this.atlasToSet = _atlas;
 		}
 
-		// Token: 0x06007ABF RID: 31423 RVA: 0x002E7547 File Offset: 0x002E5747
+		// Token: 0x06007AE4 RID: 31460 RVA: 0x002E8C3B File Offset: 0x002E6E3B
 		public void FreeCallout()
 		{
 			this.isFree = true;
@@ -585,7 +585,7 @@ public class XUiC_GamepadCalloutWindow : XUiController
 			this.action = "";
 		}
 
-		// Token: 0x06007AC0 RID: 31424 RVA: 0x002E7563 File Offset: 0x002E5763
+		// Token: 0x06007AE5 RID: 31461 RVA: 0x002E8C57 File Offset: 0x002E6E57
 		public void RefreshIcon()
 		{
 			if (!this.isFree && this.icon != UIUtils.ButtonIcon.Count && this.iconSprite != null)
@@ -594,31 +594,31 @@ public class XUiC_GamepadCalloutWindow : XUiController
 			}
 		}
 
-		// Token: 0x04005B0A RID: 23306
+		// Token: 0x04005B1F RID: 23327
 		public UIUtils.ButtonIcon icon;
 
-		// Token: 0x04005B0B RID: 23307
+		// Token: 0x04005B20 RID: 23328
 		public string action;
 
-		// Token: 0x04005B0C RID: 23308
+		// Token: 0x04005B21 RID: 23329
 		public static NGUIFont calloutFont;
 
-		// Token: 0x04005B0D RID: 23309
+		// Token: 0x04005B22 RID: 23330
 		public UISprite iconSprite;
 
-		// Token: 0x04005B0E RID: 23310
+		// Token: 0x04005B23 RID: 23331
 		public UILabel actionLabel;
 
-		// Token: 0x04005B0F RID: 23311
+		// Token: 0x04005B24 RID: 23332
 		public XUiC_GamepadCalloutWindow.CalloutType type;
 
-		// Token: 0x04005B10 RID: 23312
+		// Token: 0x04005B25 RID: 23333
 		public bool bIsVisible = true;
 
-		// Token: 0x04005B11 RID: 23313
+		// Token: 0x04005B26 RID: 23334
 		public bool isFree = true;
 
-		// Token: 0x04005B12 RID: 23314
+		// Token: 0x04005B27 RID: 23335
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public INGUIAtlas atlasToSet;

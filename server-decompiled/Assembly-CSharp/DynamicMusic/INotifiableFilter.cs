@@ -2,7 +2,7 @@
 
 namespace DynamicMusic
 {
-	// Token: 0x02001AD7 RID: 6871
+	// Token: 0x02001AE9 RID: 6889
 	public interface INotifiableFilter<T> : INotifiable, IFilter<T>
 	{
 	}

@@ -3,36 +3,36 @@ using MusicUtils.Enums;
 
 namespace DynamicMusic
 {
-	// Token: 0x02001A83 RID: 6787
+	// Token: 0x02001A95 RID: 6805
 	public abstract class AbstractMusicTimeTracker : AbstractFilter, IFilter<SectionType>
 	{
-		// Token: 0x0600CD97 RID: 52631 RVA: 0x004ADCFB File Offset: 0x004ABEFB
+		// Token: 0x0600CE07 RID: 52743 RVA: 0x004B1033 File Offset: 0x004AF233
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public AbstractMusicTimeTracker()
 		{
 		}
 
-		// Token: 0x04009C46 RID: 40006
+		// Token: 0x04009CB1 RID: 40113
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float dailyAllottedPlayTime;
 
-		// Token: 0x04009C47 RID: 40007
+		// Token: 0x04009CB2 RID: 40114
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float dailyPlayTimeUsed;
 
-		// Token: 0x04009C48 RID: 40008
+		// Token: 0x04009CB3 RID: 40115
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float musicStartTime;
 
-		// Token: 0x04009C49 RID: 40009
+		// Token: 0x04009CB4 RID: 40116
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool IsMusicPlaying;
 
-		// Token: 0x04009C4A RID: 40010
+		// Token: 0x04009CB5 RID: 40117
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float pauseDuration;
 
-		// Token: 0x04009C4B RID: 40011
+		// Token: 0x04009CB6 RID: 40118
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float pauseStartTime;
 	}

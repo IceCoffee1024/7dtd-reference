@@ -4,42 +4,42 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000EA7 RID: 3751
+// Token: 0x02000EA9 RID: 3753
 [Preserve]
 public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 {
 	// Token: 0x140000AD RID: 173
-	// (add) Token: 0x060073B8 RID: 29624 RVA: 0x002C2344 File Offset: 0x002C0544
-	// (remove) Token: 0x060073B9 RID: 29625 RVA: 0x002C237C File Offset: 0x002C057C
+	// (add) Token: 0x060073DD RID: 29661 RVA: 0x002C3918 File Offset: 0x002C1B18
+	// (remove) Token: 0x060073DE RID: 29662 RVA: 0x002C3950 File Offset: 0x002C1B50
 	public event XUiEvent_ListSelectionChangedEventHandler<T> SelectionChanged;
 
 	// Token: 0x140000AE RID: 174
-	// (add) Token: 0x060073BA RID: 29626 RVA: 0x002C23B4 File Offset: 0x002C05B4
-	// (remove) Token: 0x060073BB RID: 29627 RVA: 0x002C23EC File Offset: 0x002C05EC
+	// (add) Token: 0x060073DF RID: 29663 RVA: 0x002C3988 File Offset: 0x002C1B88
+	// (remove) Token: 0x060073E0 RID: 29664 RVA: 0x002C39C0 File Offset: 0x002C1BC0
 	public event XUiEvent_ListPageNumberChangedEventHandler<T> PageNumberChanged;
 
 	// Token: 0x140000AF RID: 175
-	// (add) Token: 0x060073BC RID: 29628 RVA: 0x002C2424 File Offset: 0x002C0624
-	// (remove) Token: 0x060073BD RID: 29629 RVA: 0x002C245C File Offset: 0x002C065C
+	// (add) Token: 0x060073E1 RID: 29665 RVA: 0x002C39F8 File Offset: 0x002C1BF8
+	// (remove) Token: 0x060073E2 RID: 29666 RVA: 0x002C3A30 File Offset: 0x002C1C30
 	public event XUiEvent_ListEntryClickedEventHandler<T> ListEntryClicked;
 
 	// Token: 0x140000B0 RID: 176
-	// (add) Token: 0x060073BE RID: 29630 RVA: 0x002C2494 File Offset: 0x002C0694
-	// (remove) Token: 0x060073BF RID: 29631 RVA: 0x002C24CC File Offset: 0x002C06CC
+	// (add) Token: 0x060073E3 RID: 29667 RVA: 0x002C3A68 File Offset: 0x002C1C68
+	// (remove) Token: 0x060073E4 RID: 29668 RVA: 0x002C3AA0 File Offset: 0x002C1CA0
 	public event XUiEvent_ListEntryDoubleClickedEventHandler<T> ListEntryDoubleClicked;
 
 	// Token: 0x140000B1 RID: 177
-	// (add) Token: 0x060073C0 RID: 29632 RVA: 0x002C2504 File Offset: 0x002C0704
-	// (remove) Token: 0x060073C1 RID: 29633 RVA: 0x002C253C File Offset: 0x002C073C
+	// (add) Token: 0x060073E5 RID: 29669 RVA: 0x002C3AD8 File Offset: 0x002C1CD8
+	// (remove) Token: 0x060073E6 RID: 29670 RVA: 0x002C3B10 File Offset: 0x002C1D10
 	public event XUiEvent_ListEntryHoveredEventHandler<T> ListEntryHovered;
 
 	// Token: 0x140000B2 RID: 178
-	// (add) Token: 0x060073C2 RID: 29634 RVA: 0x002C2574 File Offset: 0x002C0774
-	// (remove) Token: 0x060073C3 RID: 29635 RVA: 0x002C25AC File Offset: 0x002C07AC
+	// (add) Token: 0x060073E7 RID: 29671 RVA: 0x002C3B48 File Offset: 0x002C1D48
+	// (remove) Token: 0x060073E8 RID: 29672 RVA: 0x002C3B80 File Offset: 0x002C1D80
 	public event XUiEvent_PageContentsChangedEventHandler<T> PageContentsChanged;
 
-	// Token: 0x17000D8D RID: 3469
-	// (get) Token: 0x060073C4 RID: 29636 RVA: 0x002C25E1 File Offset: 0x002C07E1
+	// Token: 0x17000D8F RID: 3471
+	// (get) Token: 0x060073E9 RID: 29673 RVA: 0x002C3BB5 File Offset: 0x002C1DB5
 	public int PageLength
 	{
 		get
@@ -57,9 +57,9 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		}
 	}
 
-	// Token: 0x17000D8E RID: 3470
-	// (get) Token: 0x060073C5 RID: 29637 RVA: 0x002C2601 File Offset: 0x002C0801
-	// (set) Token: 0x060073C6 RID: 29638 RVA: 0x002C260C File Offset: 0x002C080C
+	// Token: 0x17000D90 RID: 3472
+	// (get) Token: 0x060073EA RID: 29674 RVA: 0x002C3BD5 File Offset: 0x002C1DD5
+	// (set) Token: 0x060073EB RID: 29675 RVA: 0x002C3BE0 File Offset: 0x002C1DE0
 	public int Page
 	{
 		get
@@ -87,8 +87,8 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		}
 	}
 
-	// Token: 0x17000D8F RID: 3471
-	// (get) Token: 0x060073C7 RID: 29639 RVA: 0x002C2675 File Offset: 0x002C0875
+	// Token: 0x17000D91 RID: 3473
+	// (get) Token: 0x060073EC RID: 29676 RVA: 0x002C3C49 File Offset: 0x002C1E49
 	public int LastPage
 	{
 		get
@@ -97,9 +97,9 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		}
 	}
 
-	// Token: 0x17000D90 RID: 3472
-	// (get) Token: 0x060073C8 RID: 29640 RVA: 0x002C2698 File Offset: 0x002C0898
-	// (set) Token: 0x060073C9 RID: 29641 RVA: 0x002C26A0 File Offset: 0x002C08A0
+	// Token: 0x17000D92 RID: 3474
+	// (get) Token: 0x060073ED RID: 29677 RVA: 0x002C3C6C File Offset: 0x002C1E6C
+	// (set) Token: 0x060073EE RID: 29678 RVA: 0x002C3C74 File Offset: 0x002C1E74
 	public XUiC_List<T>.XUiC_ListEntry SelectedEntry
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -148,8 +148,8 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		}
 	}
 
-	// Token: 0x17000D91 RID: 3473
-	// (get) Token: 0x060073CA RID: 29642 RVA: 0x002C2774 File Offset: 0x002C0974
+	// Token: 0x17000D93 RID: 3475
+	// (get) Token: 0x060073EF RID: 29679 RVA: 0x002C3D48 File Offset: 0x002C1F48
 	public T SelectedEntryData
 	{
 		get
@@ -163,9 +163,9 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		}
 	}
 
-	// Token: 0x17000D92 RID: 3474
-	// (get) Token: 0x060073CB RID: 29643 RVA: 0x002C279A File Offset: 0x002C099A
-	// (set) Token: 0x060073CC RID: 29644 RVA: 0x002C27A4 File Offset: 0x002C09A4
+	// Token: 0x17000D94 RID: 3476
+	// (get) Token: 0x060073F0 RID: 29680 RVA: 0x002C3D6E File Offset: 0x002C1F6E
+	// (set) Token: 0x060073F1 RID: 29681 RVA: 0x002C3D78 File Offset: 0x002C1F78
 	public int SelectedEntryIndex
 	{
 		get
@@ -192,9 +192,9 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		}
 	}
 
-	// Token: 0x17000D93 RID: 3475
-	// (get) Token: 0x060073CD RID: 29645 RVA: 0x002C2807 File Offset: 0x002C0A07
-	// (set) Token: 0x060073CE RID: 29646 RVA: 0x002C280F File Offset: 0x002C0A0F
+	// Token: 0x17000D95 RID: 3477
+	// (get) Token: 0x060073F2 RID: 29682 RVA: 0x002C3DDB File Offset: 0x002C1FDB
+	// (set) Token: 0x060073F3 RID: 29683 RVA: 0x002C3DE3 File Offset: 0x002C1FE3
 	[XuiXmlAttribute("page_size_override", false)]
 	public int PageSizeOverride
 	{
@@ -217,9 +217,9 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		}
 	}
 
-	// Token: 0x17000D94 RID: 3476
-	// (get) Token: 0x060073CF RID: 29647 RVA: 0x002C2838 File Offset: 0x002C0A38
-	// (set) Token: 0x060073D0 RID: 29648 RVA: 0x002C2840 File Offset: 0x002C0A40
+	// Token: 0x17000D96 RID: 3478
+	// (get) Token: 0x060073F4 RID: 29684 RVA: 0x002C3E0C File Offset: 0x002C200C
+	// (set) Token: 0x060073F5 RID: 29685 RVA: 0x002C3E14 File Offset: 0x002C2014
 	[XuiXmlAttribute("paging_step_size", false)]
 	public XUiC_List<T>.EPagingStepSize PagingStepSize
 	{
@@ -238,9 +238,9 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		}
 	}
 
-	// Token: 0x17000D95 RID: 3477
-	// (get) Token: 0x060073D1 RID: 29649 RVA: 0x002C285A File Offset: 0x002C0A5A
-	// (set) Token: 0x060073D2 RID: 29650 RVA: 0x002C2862 File Offset: 0x002C0A62
+	// Token: 0x17000D97 RID: 3479
+	// (get) Token: 0x060073F6 RID: 29686 RVA: 0x002C3E2E File Offset: 0x002C202E
+	// (set) Token: 0x060073F7 RID: 29687 RVA: 0x002C3E36 File Offset: 0x002C2036
 	[XuiXmlAttribute("paging_overscroll", false)]
 	public Vector2i PagingOverscroll
 	{
@@ -259,9 +259,9 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		}
 	}
 
-	// Token: 0x17000D96 RID: 3478
-	// (get) Token: 0x060073D3 RID: 29651 RVA: 0x002C2881 File Offset: 0x002C0A81
-	// (set) Token: 0x060073D4 RID: 29652 RVA: 0x002C288C File Offset: 0x002C0A8C
+	// Token: 0x17000D98 RID: 3480
+	// (get) Token: 0x060073F8 RID: 29688 RVA: 0x002C3E55 File Offset: 0x002C2055
+	// (set) Token: 0x060073F9 RID: 29689 RVA: 0x002C3E60 File Offset: 0x002C2060
 	public int CurrentBaseIndex
 	{
 		get
@@ -301,8 +301,8 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		}
 	}
 
-	// Token: 0x17000D97 RID: 3479
-	// (get) Token: 0x060073D5 RID: 29653 RVA: 0x002C2932 File Offset: 0x002C0B32
+	// Token: 0x17000D99 RID: 3481
+	// (get) Token: 0x060073FA RID: 29690 RVA: 0x002C3F06 File Offset: 0x002C2106
 	[XuiXmlBinding("current_min_index")]
 	public int CurrentPageMinIndex
 	{
@@ -312,8 +312,8 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		}
 	}
 
-	// Token: 0x17000D98 RID: 3480
-	// (get) Token: 0x060073D6 RID: 29654 RVA: 0x002C2940 File Offset: 0x002C0B40
+	// Token: 0x17000D9A RID: 3482
+	// (get) Token: 0x060073FB RID: 29691 RVA: 0x002C3F14 File Offset: 0x002C2114
 	[XuiXmlBinding("current_max_index")]
 	public int CurrentPageMaxIndex
 	{
@@ -323,8 +323,8 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		}
 	}
 
-	// Token: 0x17000D99 RID: 3481
-	// (get) Token: 0x060073D7 RID: 29655 RVA: 0x002C295C File Offset: 0x002C0B5C
+	// Token: 0x17000D9B RID: 3483
+	// (get) Token: 0x060073FC RID: 29692 RVA: 0x002C3F30 File Offset: 0x002C2130
 	[XuiXmlBinding("hasselection")]
 	public bool HasSelection
 	{
@@ -334,8 +334,8 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		}
 	}
 
-	// Token: 0x17000D9A RID: 3482
-	// (get) Token: 0x060073D8 RID: 29656 RVA: 0x002C296C File Offset: 0x002C0B6C
+	// Token: 0x17000D9C RID: 3484
+	// (get) Token: 0x060073FD RID: 29693 RVA: 0x002C3F40 File Offset: 0x002C2140
 	[XuiXmlBinding("entrycountfiltered")]
 	public int EntryCount
 	{
@@ -345,14 +345,14 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		}
 	}
 
-	// Token: 0x060073D9 RID: 29657 RVA: 0x002C2979 File Offset: 0x002C0B79
+	// Token: 0x060073FE RID: 29694 RVA: 0x002C3F4D File Offset: 0x002C214D
 	public T GetEntry(int _index)
 	{
 		return this.filteredEntries[_index];
 	}
 
-	// Token: 0x17000D9B RID: 3483
-	// (get) Token: 0x060073DA RID: 29658 RVA: 0x002C2987 File Offset: 0x002C0B87
+	// Token: 0x17000D9D RID: 3485
+	// (get) Token: 0x060073FF RID: 29695 RVA: 0x002C3F5B File Offset: 0x002C215B
 	[XuiXmlBinding("entrycounttotal")]
 	public int UnfilteredEntryCount
 	{
@@ -362,31 +362,31 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		}
 	}
 
-	// Token: 0x17000D9C RID: 3484
-	// (get) Token: 0x060073DB RID: 29659 RVA: 0x002C2994 File Offset: 0x002C0B94
-	// (set) Token: 0x060073DC RID: 29660 RVA: 0x002C299C File Offset: 0x002C0B9C
+	// Token: 0x17000D9E RID: 3486
+	// (get) Token: 0x06007400 RID: 29696 RVA: 0x002C3F68 File Offset: 0x002C2168
+	// (set) Token: 0x06007401 RID: 29697 RVA: 0x002C3F70 File Offset: 0x002C2170
 	[XuiXmlAttribute("clear_selection_on_open", false)]
 	public bool ClearSelectionOnOpenClose { get; set; } = true;
 
-	// Token: 0x17000D9D RID: 3485
-	// (get) Token: 0x060073DD RID: 29661 RVA: 0x002C29A5 File Offset: 0x002C0BA5
-	// (set) Token: 0x060073DE RID: 29662 RVA: 0x002C29AD File Offset: 0x002C0BAD
+	// Token: 0x17000D9F RID: 3487
+	// (get) Token: 0x06007402 RID: 29698 RVA: 0x002C3F79 File Offset: 0x002C2179
+	// (set) Token: 0x06007403 RID: 29699 RVA: 0x002C3F81 File Offset: 0x002C2181
 	[XuiXmlAttribute("clear_searchtext_on_open", false)]
 	public bool ClearSearchTextOnOpenClose { get; set; }
 
-	// Token: 0x17000D9E RID: 3486
-	// (get) Token: 0x060073DF RID: 29663 RVA: 0x002C29B6 File Offset: 0x002C0BB6
-	// (set) Token: 0x060073E0 RID: 29664 RVA: 0x002C29BE File Offset: 0x002C0BBE
+	// Token: 0x17000DA0 RID: 3488
+	// (get) Token: 0x06007404 RID: 29700 RVA: 0x002C3F8A File Offset: 0x002C218A
+	// (set) Token: 0x06007405 RID: 29701 RVA: 0x002C3F92 File Offset: 0x002C2192
 	[XuiXmlAttribute("selectable", false)]
 	public bool SelectableEntries { get; set; } = true;
 
-	// Token: 0x17000D9F RID: 3487
-	// (get) Token: 0x060073E1 RID: 29665 RVA: 0x002C29C7 File Offset: 0x002C0BC7
-	// (set) Token: 0x060073E2 RID: 29666 RVA: 0x002C29CF File Offset: 0x002C0BCF
+	// Token: 0x17000DA1 RID: 3489
+	// (get) Token: 0x06007406 RID: 29702 RVA: 0x002C3F9B File Offset: 0x002C219B
+	// (set) Token: 0x06007407 RID: 29703 RVA: 0x002C3FA3 File Offset: 0x002C21A3
 	[XuiXmlAttribute("cursor_controllable", false)]
 	public bool CursorControllable { get; set; }
 
-	// Token: 0x060073E3 RID: 29667 RVA: 0x002C29D8 File Offset: 0x002C0BD8
+	// Token: 0x06007408 RID: 29704 RVA: 0x002C3FAC File Offset: 0x002C21AC
 	public override void Init()
 	{
 		base.Init();
@@ -421,7 +421,7 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		this.RebuildList(true);
 	}
 
-	// Token: 0x060073E4 RID: 29668 RVA: 0x002C2ABB File Offset: 0x002C0CBB
+	// Token: 0x06007409 RID: 29705 RVA: 0x002C408F File Offset: 0x002C228F
 	public virtual void RebuildList(bool _resetFilter = false)
 	{
 		this.ClearSelection();
@@ -433,7 +433,7 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		this.RefreshView(_resetFilter, true);
 	}
 
-	// Token: 0x060073E5 RID: 29669 RVA: 0x002C2ADC File Offset: 0x002C0CDC
+	// Token: 0x0600740A RID: 29706 RVA: 0x002C40B0 File Offset: 0x002C22B0
 	public virtual void RefreshView(bool _resetFilter = false, bool _resetPage = true)
 	{
 		if (_resetFilter)
@@ -475,7 +475,7 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		this.CurrentBaseIndex = this.PagingOverscroll.x;
 	}
 
-	// Token: 0x060073E6 RID: 29670 RVA: 0x002C2B80 File Offset: 0x002C0D80
+	// Token: 0x0600740B RID: 29707 RVA: 0x002C4154 File Offset: 0x002C2354
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiC_List<T>.XUiC_ListEntry IsVisible(T _value)
 	{
@@ -490,7 +490,7 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		return null;
 	}
 
-	// Token: 0x060073E7 RID: 29671 RVA: 0x002C2BC6 File Offset: 0x002C0DC6
+	// Token: 0x0600740C RID: 29708 RVA: 0x002C419A File Offset: 0x002C239A
 	[XuiBindEvent("OnPageChanged", "pager")]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void OnPageChanged()
@@ -498,7 +498,7 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		this.Page = this.pager.CurrentPageNumber;
 	}
 
-	// Token: 0x060073E8 RID: 29672 RVA: 0x002C2BD9 File Offset: 0x002C0DD9
+	// Token: 0x0600740D RID: 29709 RVA: 0x002C41AD File Offset: 0x002C23AD
 	[XuiBindEvent("OnScroll", null)]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void HandleOnScroll(XUiController _sender, float _delta)
@@ -506,7 +506,7 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		this.ChangePage((_delta > 0f) ? (-1) : 1);
 	}
 
-	// Token: 0x060073E9 RID: 29673 RVA: 0x002C2BF0 File Offset: 0x002C0DF0
+	// Token: 0x0600740E RID: 29710 RVA: 0x002C41C4 File Offset: 0x002C23C4
 	public void ChangePage(int _offset)
 	{
 		XUiC_List<T>.EPagingStepSize epagingStepSize = this.PagingStepSize;
@@ -522,7 +522,7 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		this.CurrentBaseIndex += _offset;
 	}
 
-	// Token: 0x060073EA RID: 29674 RVA: 0x002C2C30 File Offset: 0x002C0E30
+	// Token: 0x0600740F RID: 29711 RVA: 0x002C4204 File Offset: 0x002C2404
 	[XuiBindEvent("OnSubmitHandler", "searchBox")]
 	[XuiBindEvent("OnSubmitHandler", "searchBox2")]
 	[PublicizedFrom(EAccessModifier.Private)]
@@ -531,7 +531,7 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		this.OnSearchInputChanged(_sender, _text, false);
 	}
 
-	// Token: 0x060073EB RID: 29675 RVA: 0x002C2C3B File Offset: 0x002C0E3B
+	// Token: 0x06007410 RID: 29712 RVA: 0x002C420F File Offset: 0x002C240F
 	[XuiBindEvent("OnChangeHandler", "searchBox")]
 	[XuiBindEvent("OnChangeHandler", "searchBox2")]
 	[PublicizedFrom(EAccessModifier.Protected)]
@@ -541,13 +541,13 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060073EC RID: 29676 RVA: 0x002C2C4B File Offset: 0x002C0E4B
+	// Token: 0x06007411 RID: 29713 RVA: 0x002C421F File Offset: 0x002C241F
 	public IReadOnlyList<T> AllEntries()
 	{
 		return this.allEntries;
 	}
 
-	// Token: 0x060073ED RID: 29677 RVA: 0x002C2C54 File Offset: 0x002C0E54
+	// Token: 0x06007412 RID: 29714 RVA: 0x002C4228 File Offset: 0x002C2428
 	public T GetEntryByIndex(int _index)
 	{
 		if (_index < 0 || _index >= this.filteredEntries.Count)
@@ -557,7 +557,7 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		return this.filteredEntries[_index];
 	}
 
-	// Token: 0x060073EE RID: 29678 RVA: 0x002C2C8C File Offset: 0x002C0E8C
+	// Token: 0x06007413 RID: 29715 RVA: 0x002C4260 File Offset: 0x002C2460
 	public void GetCurrentPageEntries(List<T> _entries)
 	{
 		if (_entries == null)
@@ -575,7 +575,7 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		}
 	}
 
-	// Token: 0x060073EF RID: 29679 RVA: 0x002C2CE8 File Offset: 0x002C0EE8
+	// Token: 0x06007414 RID: 29716 RVA: 0x002C42BC File Offset: 0x002C24BC
 	public void SetFilter(string _filter)
 	{
 		if (this.searchBox != null)
@@ -593,7 +593,7 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		Log.Error("Can not set filter without search box");
 	}
 
-	// Token: 0x060073F0 RID: 29680 RVA: 0x002C2D38 File Offset: 0x002C0F38
+	// Token: 0x06007415 RID: 29717 RVA: 0x002C430C File Offset: 0x002C250C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void FilterResults(string _textMatch)
 	{
@@ -627,7 +627,7 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		this.filteredEntries.AddRange(this.allEntries);
 	}
 
-	// Token: 0x060073F1 RID: 29681 RVA: 0x002C2E14 File Offset: 0x002C1014
+	// Token: 0x06007416 RID: 29718 RVA: 0x002C43E8 File Offset: 0x002C25E8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnSelectionChanged(XUiC_List<T>.XUiC_ListEntry _previousEntry, XUiC_List<T>.XUiC_ListEntry _newEntry)
 	{
@@ -649,7 +649,7 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		this.ignoreSelectionChange = false;
 	}
 
-	// Token: 0x060073F2 RID: 29682 RVA: 0x002C2E84 File Offset: 0x002C1084
+	// Token: 0x06007417 RID: 29719 RVA: 0x002C4458 File Offset: 0x002C2658
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void goToPageOfCurrentlySelectedEntry()
 	{
@@ -671,7 +671,7 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		this.currentSelectedEntry = (flag ? t : default(T));
 	}
 
-	// Token: 0x060073F3 RID: 29683 RVA: 0x002C2EFC File Offset: 0x002C10FC
+	// Token: 0x06007418 RID: 29720 RVA: 0x002C44D0 File Offset: 0x002C26D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void forceEntryVisible(int _index)
 	{
@@ -696,7 +696,7 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		this.CurrentBaseIndex = _index;
 	}
 
-	// Token: 0x060073F4 RID: 29684 RVA: 0x002C2F5C File Offset: 0x002C115C
+	// Token: 0x06007419 RID: 29721 RVA: 0x002C4530 File Offset: 0x002C2730
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateCurrentPageContents()
 	{
@@ -711,7 +711,7 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 			XUiC_List<T>.XUiC_ListEntry xuiC_ListEntry = this.listEntryControllers[i];
 			if (xuiC_ListEntry == null)
 			{
-				Log.Error("listEntry is null! {0} items in listEntryControllers", new object[] { this.listEntryControllers.Length });
+				Log.Error(string.Format("listEntry is null! {0} items in listEntryControllers", this.listEntryControllers.Length));
 				return;
 			}
 			if (num >= 0 && num < this.filteredEntries.Count && i < this.PageLength)
@@ -733,7 +733,7 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		}
 	}
 
-	// Token: 0x060073F5 RID: 29685 RVA: 0x002C304C File Offset: 0x002C124C
+	// Token: 0x0600741A RID: 29722 RVA: 0x002C461C File Offset: 0x002C281C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updatePageLabel()
 	{
@@ -745,7 +745,7 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		this.pager.CurrentPageNumber = this.page;
 	}
 
-	// Token: 0x060073F6 RID: 29686 RVA: 0x002C307C File Offset: 0x002C127C
+	// Token: 0x0600741B RID: 29723 RVA: 0x002C464C File Offset: 0x002C284C
 	public override void Update(float _dt)
 	{
 		if (this.SelectableEntries && this.CursorControllable && this.columns > 0 && this.rows > 0 && PlatformManager.NativePlatform.Input.CurrentInputStyle == PlayerInputManager.InputStyle.Keyboard && !this.xui.playerUI.windowManager.IsInputActive())
@@ -792,7 +792,7 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		base.Update(_dt);
 	}
 
-	// Token: 0x060073F7 RID: 29687 RVA: 0x002C3210 File Offset: 0x002C1410
+	// Token: 0x0600741C RID: 29724 RVA: 0x002C47E0 File Offset: 0x002C29E0
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -816,7 +816,7 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060073F8 RID: 29688 RVA: 0x002C328C File Offset: 0x002C148C
+	// Token: 0x0600741D RID: 29725 RVA: 0x002C485C File Offset: 0x002C2A5C
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -837,13 +837,13 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		}
 	}
 
-	// Token: 0x060073F9 RID: 29689 RVA: 0x002C32E5 File Offset: 0x002C14E5
+	// Token: 0x0600741E RID: 29726 RVA: 0x002C48B5 File Offset: 0x002C2AB5
 	public void ClearSelection()
 	{
 		this.SelectedEntry = null;
 	}
 
-	// Token: 0x060073FA RID: 29690 RVA: 0x002C32EE File Offset: 0x002C14EE
+	// Token: 0x0600741F RID: 29727 RVA: 0x002C48BE File Offset: 0x002C2ABE
 	public void SelectCursorElementForSelectedEntry()
 	{
 		XUiC_List<T>.XUiC_ListEntry xuiC_ListEntry = this.SelectedEntry;
@@ -854,7 +854,7 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		xuiC_ListEntry.SelectCursorElement(true, false);
 	}
 
-	// Token: 0x060073FB RID: 29691 RVA: 0x002C3303 File Offset: 0x002C1503
+	// Token: 0x06007420 RID: 29728 RVA: 0x002C48D3 File Offset: 0x002C2AD3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnListEntryClicked(T _entry)
 	{
@@ -866,7 +866,7 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		listEntryClicked(this, _entry);
 	}
 
-	// Token: 0x060073FC RID: 29692 RVA: 0x002C3317 File Offset: 0x002C1517
+	// Token: 0x06007421 RID: 29729 RVA: 0x002C48E7 File Offset: 0x002C2AE7
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnListEntryDoubleClicked(T _entry)
 	{
@@ -878,7 +878,7 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		listEntryDoubleClicked(this, _entry);
 	}
 
-	// Token: 0x060073FD RID: 29693 RVA: 0x002C332B File Offset: 0x002C152B
+	// Token: 0x06007422 RID: 29730 RVA: 0x002C48FB File Offset: 0x002C2AFB
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnListEntryHovered(T _entry, bool _isOver)
 	{
@@ -890,108 +890,108 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 		listEntryHovered(this, _entry, _isOver);
 	}
 
-	// Token: 0x060073FE RID: 29694 RVA: 0x002C3340 File Offset: 0x002C1540
+	// Token: 0x06007423 RID: 29731 RVA: 0x002C4910 File Offset: 0x002C2B10
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiC_List()
 	{
 	}
 
-	// Token: 0x040056A2 RID: 22178
+	// Token: 0x040056B7 RID: 22199
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public List<T> filteredEntries = new List<T>();
 
-	// Token: 0x040056A3 RID: 22179
+	// Token: 0x040056B8 RID: 22200
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public T currentSelectedEntry;
 
-	// Token: 0x040056A4 RID: 22180
+	// Token: 0x040056B9 RID: 22201
 	[XuiBindComponent("list.", true)]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public readonly XUiC_List<T>.XUiC_ListEntry[] listEntryControllers;
 
-	// Token: 0x040056A5 RID: 22181
+	// Token: 0x040056BA RID: 22202
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiC_List<T>.XUiC_ListEntry selectedEntry;
 
-	// Token: 0x040056A6 RID: 22182
+	// Token: 0x040056BB RID: 22203
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int selectedEntryIndex = -1;
 
-	// Token: 0x040056A7 RID: 22183
+	// Token: 0x040056BC RID: 22204
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool updateSelectedItemByIndex;
 
-	// Token: 0x040056A8 RID: 22184
+	// Token: 0x040056BD RID: 22205
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int pageSizeOverride = -1;
 
-	// Token: 0x040056A9 RID: 22185
+	// Token: 0x040056BE RID: 22206
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_List<T>.EPagingStepSize pagingStepSize;
 
-	// Token: 0x040056AA RID: 22186
+	// Token: 0x040056BF RID: 22207
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector2i pagingOverscroll;
 
-	// Token: 0x040056AB RID: 22187
+	// Token: 0x040056C0 RID: 22208
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int minIndex;
 
-	// Token: 0x040056AC RID: 22188
+	// Token: 0x040056C1 RID: 22209
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int page;
 
-	// Token: 0x040056AD RID: 22189
+	// Token: 0x040056C2 RID: 22210
 	[XuiBindComponent("searchInput", false)]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public readonly XUiC_TextInput searchBox;
 
-	// Token: 0x040056AE RID: 22190
+	// Token: 0x040056C3 RID: 22211
 	[XuiBindComponent(false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_CaptionedTextBox searchBox2;
 
-	// Token: 0x040056AF RID: 22191
+	// Token: 0x040056C4 RID: 22212
 	[XuiBindComponent(false)]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public readonly XUiC_Paging pager;
 
-	// Token: 0x040056B0 RID: 22192
+	// Token: 0x040056C5 RID: 22213
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public readonly List<T> allEntries = new List<T>();
 
-	// Token: 0x040056B5 RID: 22197
+	// Token: 0x040056CA RID: 22218
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int columns;
 
-	// Token: 0x040056B6 RID: 22198
+	// Token: 0x040056CB RID: 22219
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int rows;
 
-	// Token: 0x040056B7 RID: 22199
+	// Token: 0x040056CC RID: 22220
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string previousMatch = "";
 
-	// Token: 0x040056B8 RID: 22200
+	// Token: 0x040056CD RID: 22221
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool ignoreSelectionChange;
 
-	// Token: 0x02000EA8 RID: 3752
+	// Token: 0x02000EAA RID: 3754
 	public enum EPagingStepSize
 	{
-		// Token: 0x040056BA RID: 22202
+		// Token: 0x040056CF RID: 22223
 		Page,
-		// Token: 0x040056BB RID: 22203
+		// Token: 0x040056D0 RID: 22224
 		SingleEntry
 	}
 
-	// Token: 0x02000EA9 RID: 3753
+	// Token: 0x02000EAB RID: 3755
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public class XUiC_ListEntry : XUiController
 	{
-		// Token: 0x17000DA0 RID: 3488
-		// (get) Token: 0x060073FF RID: 29695 RVA: 0x002C3390 File Offset: 0x002C1590
+		// Token: 0x17000DA2 RID: 3490
+		// (get) Token: 0x06007424 RID: 29732 RVA: 0x002C4960 File Offset: 0x002C2B60
 		[XuiXmlBinding("hasentry")]
 		public bool HasEntry
 		{
@@ -1002,8 +1002,8 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 			}
 		}
 
-		// Token: 0x17000DA1 RID: 3489
-		// (get) Token: 0x06007400 RID: 29696 RVA: 0x002C33A0 File Offset: 0x002C15A0
+		// Token: 0x17000DA3 RID: 3491
+		// (get) Token: 0x06007425 RID: 29733 RVA: 0x002C4970 File Offset: 0x002C2B70
 		[XuiXmlBinding("hovered")]
 		public bool IsHovered
 		{
@@ -1014,9 +1014,9 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 			}
 		}
 
-		// Token: 0x17000DA2 RID: 3490
-		// (get) Token: 0x06007401 RID: 29697 RVA: 0x002C33B2 File Offset: 0x002C15B2
-		// (set) Token: 0x06007402 RID: 29698 RVA: 0x002C33BC File Offset: 0x002C15BC
+		// Token: 0x17000DA4 RID: 3492
+		// (get) Token: 0x06007426 RID: 29734 RVA: 0x002C4982 File Offset: 0x002C2B82
+		// (set) Token: 0x06007427 RID: 29735 RVA: 0x002C498C File Offset: 0x002C2B8C
 		[XuiXmlBinding("isselected")]
 		public new bool Selected
 		{
@@ -1047,9 +1047,9 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 			}
 		}
 
-		// Token: 0x17000DA3 RID: 3491
-		// (get) Token: 0x06007403 RID: 29699 RVA: 0x002C342E File Offset: 0x002C162E
-		// (set) Token: 0x06007404 RID: 29700 RVA: 0x002C3436 File Offset: 0x002C1636
+		// Token: 0x17000DA5 RID: 3493
+		// (get) Token: 0x06007428 RID: 29736 RVA: 0x002C49FE File Offset: 0x002C2BFE
+		// (set) Token: 0x06007429 RID: 29737 RVA: 0x002C4A06 File Offset: 0x002C2C06
 		public bool ForceHovered
 		{
 			get
@@ -1067,7 +1067,7 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 			}
 		}
 
-		// Token: 0x06007405 RID: 29701 RVA: 0x002C3450 File Offset: 0x002C1650
+		// Token: 0x0600742A RID: 29738 RVA: 0x002C4A20 File Offset: 0x002C2C20
 		public override void Init()
 		{
 			base.Init();
@@ -1075,7 +1075,7 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 			this.IsDirty = true;
 		}
 
-		// Token: 0x06007406 RID: 29702 RVA: 0x002C3470 File Offset: 0x002C1670
+		// Token: 0x0600742B RID: 29739 RVA: 0x002C4A40 File Offset: 0x002C2C40
 		[XuiBindEvent("OnScroll", null)]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Event_OnScroll(XUiController _sender, float _delta)
@@ -1083,7 +1083,7 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 			this.list.HandleOnScroll(this, _delta);
 		}
 
-		// Token: 0x06007407 RID: 29703 RVA: 0x002C347F File Offset: 0x002C167F
+		// Token: 0x0600742C RID: 29740 RVA: 0x002C4A4F File Offset: 0x002C2C4F
 		[XuiBindEvent("OnPress", null)]
 		public void Event_OnPress(XUiController _sender, int _mouseButton)
 		{
@@ -1094,21 +1094,21 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 			this.list.OnListEntryClicked(this.entryData);
 		}
 
-		// Token: 0x06007408 RID: 29704 RVA: 0x002C34A1 File Offset: 0x002C16A1
+		// Token: 0x0600742D RID: 29741 RVA: 0x002C4A71 File Offset: 0x002C2C71
 		[XuiBindEvent("OnDoubleClick", null)]
 		public void Event_OnDoubleClick(XUiController _sender, int _mouseButton)
 		{
 			this.list.OnListEntryDoubleClicked(this.entryData);
 		}
 
-		// Token: 0x06007409 RID: 29705 RVA: 0x002C34B4 File Offset: 0x002C16B4
+		// Token: 0x0600742E RID: 29742 RVA: 0x002C4A84 File Offset: 0x002C2C84
 		[XuiBindEvent("OnHover", null)]
 		public void Event_OnHover(XUiController _sender, bool _isOver)
 		{
 			this.list.OnListEntryHovered(this.entryData, _isOver);
 		}
 
-		// Token: 0x0600740A RID: 29706 RVA: 0x002C34C8 File Offset: 0x002C16C8
+		// Token: 0x0600742F RID: 29743 RVA: 0x002C4A98 File Offset: 0x002C2C98
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void OnHovered(bool _isOver)
 		{
@@ -1117,7 +1117,7 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 			base.OnHovered(_isOver);
 		}
 
-		// Token: 0x0600740B RID: 29707 RVA: 0x002C34E0 File Offset: 0x002C16E0
+		// Token: 0x06007430 RID: 29744 RVA: 0x002C4AB0 File Offset: 0x002C2CB0
 		public override void Update(float _dt)
 		{
 			base.Update(_dt);
@@ -1132,7 +1132,7 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 			}
 		}
 
-		// Token: 0x0600740C RID: 29708 RVA: 0x002C353A File Offset: 0x002C173A
+		// Token: 0x06007431 RID: 29745 RVA: 0x002C4B0A File Offset: 0x002C2D0A
 		public virtual void SetEntry(T _data)
 		{
 			if (_data != this.entryData)
@@ -1143,30 +1143,30 @@ public abstract class XUiC_List<T> : XUiController where T : XUiListEntry<T>
 			this.IsDirty = true;
 		}
 
-		// Token: 0x0600740D RID: 29709 RVA: 0x002C356E File Offset: 0x002C176E
+		// Token: 0x06007432 RID: 29746 RVA: 0x002C4B3E File Offset: 0x002C2D3E
 		public T GetEntry()
 		{
 			return this.entryData;
 		}
 
-		// Token: 0x040056BC RID: 22204
+		// Token: 0x040056D1 RID: 22225
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool isHovered;
 
-		// Token: 0x040056BD RID: 22205
+		// Token: 0x040056D2 RID: 22226
 		[XuiBindParent(true)]
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public readonly XUiC_List<T> list;
 
-		// Token: 0x040056BE RID: 22206
+		// Token: 0x040056D3 RID: 22227
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public T entryData;
 
-		// Token: 0x040056BF RID: 22207
+		// Token: 0x040056D4 RID: 22228
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool selected;
 
-		// Token: 0x040056C0 RID: 22208
+		// Token: 0x040056D5 RID: 22229
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool forceHovered;
 	}

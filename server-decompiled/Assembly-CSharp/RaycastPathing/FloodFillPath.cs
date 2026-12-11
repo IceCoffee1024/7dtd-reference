@@ -5,29 +5,29 @@ using UnityEngine.Scripting;
 
 namespace RaycastPathing
 {
-	// Token: 0x02001928 RID: 6440
+	// Token: 0x0200193A RID: 6458
 	[Preserve]
 	public class FloodFillPath : RaycastPath
 	{
-		// Token: 0x0600C657 RID: 50775 RVA: 0x0048C729 File Offset: 0x0048A929
+		// Token: 0x0600C6C7 RID: 50887 RVA: 0x0048FA0D File Offset: 0x0048DC0D
 		public FloodFillPath(Vector3 start, Vector3 target)
 			: base(start, target)
 		{
 		}
 
-		// Token: 0x0600C658 RID: 50776 RVA: 0x0048C74C File Offset: 0x0048A94C
+		// Token: 0x0600C6C8 RID: 50888 RVA: 0x0048FA30 File Offset: 0x0048DC30
 		public bool IsPosOpen(Vector3 pos)
 		{
 			return this.open.Find((FloodFillNode n) => n.Position == pos) != null;
 		}
 
-		// Token: 0x0600C659 RID: 50777 RVA: 0x0048C780 File Offset: 0x0048A980
+		// Token: 0x0600C6C9 RID: 50889 RVA: 0x0048FA64 File Offset: 0x0048DC64
 		public bool IsPosClosed(Vector3 pos)
 		{
 			return this.closed.Find((FloodFillNode n) => n.Position == pos) != null;
 		}
 
-		// Token: 0x0600C65A RID: 50778 RVA: 0x0048C7B4 File Offset: 0x0048A9B4
+		// Token: 0x0600C6CA RID: 50890 RVA: 0x0048FA98 File Offset: 0x0048DC98
 		public FloodFillNode getLowestScore()
 		{
 			FloodFillNode floodFillNode = null;
@@ -46,7 +46,7 @@ namespace RaycastPathing
 			return floodFillNode;
 		}
 
-		// Token: 0x0600C65B RID: 50779 RVA: 0x0048C81C File Offset: 0x0048AA1C
+		// Token: 0x0600C6CB RID: 50891 RVA: 0x0048FB00 File Offset: 0x0048DD00
 		public override void DebugDraw()
 		{
 			for (int i = 0; i < this.closed.Count; i++)
@@ -60,10 +60,10 @@ namespace RaycastPathing
 			base.DebugDraw();
 		}
 
-		// Token: 0x040095E6 RID: 38374
+		// Token: 0x04009651 RID: 38481
 		public List<FloodFillNode> open = new List<FloodFillNode>();
 
-		// Token: 0x040095E7 RID: 38375
+		// Token: 0x04009652 RID: 38482
 		public List<FloodFillNode> closed = new List<FloodFillNode>();
 	}
 }

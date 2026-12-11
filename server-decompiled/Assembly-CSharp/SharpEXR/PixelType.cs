@@ -2,14 +2,14 @@
 
 namespace SharpEXR
 {
-	// Token: 0x02001723 RID: 5923
+	// Token: 0x02001733 RID: 5939
 	public enum PixelType
 	{
-		// Token: 0x04008A28 RID: 35368
+		// Token: 0x04008A8A RID: 35466
 		UInt,
-		// Token: 0x04008A29 RID: 35369
+		// Token: 0x04008A8B RID: 35467
 		Half,
-		// Token: 0x04008A2A RID: 35370
+		// Token: 0x04008A8C RID: 35468
 		Float
 	}
 }

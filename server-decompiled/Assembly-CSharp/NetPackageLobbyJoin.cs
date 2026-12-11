@@ -2,12 +2,12 @@
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000810 RID: 2064
+// Token: 0x02000811 RID: 2065
 [Preserve]
 public class NetPackageLobbyJoin : NetPackage
 {
-	// Token: 0x17000672 RID: 1650
-	// (get) Token: 0x06003C8A RID: 15498 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x17000671 RID: 1649
+	// (get) Token: 0x06003CA9 RID: 15529 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -16,27 +16,27 @@ public class NetPackageLobbyJoin : NetPackage
 		}
 	}
 
-	// Token: 0x06003C8B RID: 15499 RVA: 0x00183C32 File Offset: 0x00181E32
+	// Token: 0x06003CAA RID: 15530 RVA: 0x001844DE File Offset: 0x001826DE
 	public NetPackageLobbyJoin Setup(PlatformLobbyId lobbyId)
 	{
 		this.serverLobbyId = lobbyId;
 		return this;
 	}
 
-	// Token: 0x06003C8C RID: 15500 RVA: 0x00183C3C File Offset: 0x00181E3C
+	// Token: 0x06003CAB RID: 15531 RVA: 0x001844E8 File Offset: 0x001826E8
 	public override void read(PooledBinaryReader _br)
 	{
 		this.serverLobbyId = PlatformLobbyId.Read(_br);
 	}
 
-	// Token: 0x06003C8D RID: 15501 RVA: 0x00183C4A File Offset: 0x00181E4A
+	// Token: 0x06003CAC RID: 15532 RVA: 0x001844F6 File Offset: 0x001826F6
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
 		this.serverLobbyId.Write(_bw);
 	}
 
-	// Token: 0x06003C8E RID: 15502 RVA: 0x00183C60 File Offset: 0x00181E60
+	// Token: 0x06003CAD RID: 15533 RVA: 0x0018450C File Offset: 0x0018270C
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		ILobbyHost lobbyHost = PlatformManager.NativePlatform.LobbyHost;
@@ -65,7 +65,7 @@ public class NetPackageLobbyJoin : NetPackage
 		});
 	}
 
-	// Token: 0x0400313D RID: 12605
+	// Token: 0x0400314F RID: 12623
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PlatformLobbyId serverLobbyId;
 }

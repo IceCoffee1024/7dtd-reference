@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000835 RID: 2101
+// Token: 0x02000836 RID: 2102
 [Preserve]
 public class NetPackagePlayerLaserSight : NetPackage
 {
-	// Token: 0x06003D48 RID: 15688 RVA: 0x00186B37 File Offset: 0x00184D37
+	// Token: 0x06003D67 RID: 15719 RVA: 0x001873E3 File Offset: 0x001855E3
 	public NetPackagePlayerLaserSight Setup(int _entityId, bool _laserSightActive, Vector3 _laserSightPosition)
 	{
 		this.entityId = _entityId;
@@ -15,7 +15,7 @@ public class NetPackagePlayerLaserSight : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003D49 RID: 15689 RVA: 0x00186B4F File Offset: 0x00184D4F
+	// Token: 0x06003D68 RID: 15720 RVA: 0x001873FB File Offset: 0x001855FB
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.entityId = _reader.ReadInt32();
@@ -26,7 +26,7 @@ public class NetPackagePlayerLaserSight : NetPackage
 		}
 	}
 
-	// Token: 0x06003D4A RID: 15690 RVA: 0x00186B7D File Offset: 0x00184D7D
+	// Token: 0x06003D69 RID: 15721 RVA: 0x00187429 File Offset: 0x00185629
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -38,7 +38,7 @@ public class NetPackagePlayerLaserSight : NetPackage
 		}
 	}
 
-	// Token: 0x06003D4B RID: 15691 RVA: 0x00186BB4 File Offset: 0x00184DB4
+	// Token: 0x06003D6A RID: 15722 RVA: 0x00187460 File Offset: 0x00185660
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -61,13 +61,13 @@ public class NetPackagePlayerLaserSight : NetPackage
 		}
 	}
 
-	// Token: 0x040031CE RID: 12750
+	// Token: 0x040031E0 RID: 12768
 	public int entityId;
 
-	// Token: 0x040031CF RID: 12751
+	// Token: 0x040031E1 RID: 12769
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool laserSightActive;
 
-	// Token: 0x040031D0 RID: 12752
+	// Token: 0x040031E2 RID: 12770
 	public Vector3 laserSightPosition;
 }

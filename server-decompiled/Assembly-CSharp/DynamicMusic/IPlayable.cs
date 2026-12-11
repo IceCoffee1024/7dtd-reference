@@ -2,43 +2,43 @@
 
 namespace DynamicMusic
 {
-	// Token: 0x02001ADC RID: 6876
+	// Token: 0x02001AEE RID: 6894
 	public interface IPlayable
 	{
-		// Token: 0x17001A0B RID: 6667
-		// (get) Token: 0x0600CF5D RID: 53085
-		// (set) Token: 0x0600CF5C RID: 53084
+		// Token: 0x17001A21 RID: 6689
+		// (get) Token: 0x0600CFCD RID: 53197
+		// (set) Token: 0x0600CFCC RID: 53196
 		float Volume { get; set; }
 
-		// Token: 0x17001A0C RID: 6668
-		// (get) Token: 0x0600CF5E RID: 53086
+		// Token: 0x17001A22 RID: 6690
+		// (get) Token: 0x0600CFCE RID: 53198
 		bool IsDone { get; }
 
-		// Token: 0x17001A0D RID: 6669
-		// (get) Token: 0x0600CF5F RID: 53087
+		// Token: 0x17001A23 RID: 6691
+		// (get) Token: 0x0600CFCF RID: 53199
 		bool IsPaused { get; }
 
-		// Token: 0x17001A0E RID: 6670
-		// (get) Token: 0x0600CF60 RID: 53088
+		// Token: 0x17001A24 RID: 6692
+		// (get) Token: 0x0600CFD0 RID: 53200
 		bool IsPlaying { get; }
 
-		// Token: 0x17001A0F RID: 6671
-		// (get) Token: 0x0600CF61 RID: 53089
+		// Token: 0x17001A25 RID: 6693
+		// (get) Token: 0x0600CFD1 RID: 53201
 		bool IsReady { get; }
 
-		// Token: 0x0600CF62 RID: 53090
+		// Token: 0x0600CFD2 RID: 53202
 		void Init();
 
-		// Token: 0x0600CF63 RID: 53091
+		// Token: 0x0600CFD3 RID: 53203
 		void Play();
 
-		// Token: 0x0600CF64 RID: 53092
+		// Token: 0x0600CFD4 RID: 53204
 		void Pause();
 
-		// Token: 0x0600CF65 RID: 53093
+		// Token: 0x0600CFD5 RID: 53205
 		void UnPause();
 
-		// Token: 0x0600CF66 RID: 53094
+		// Token: 0x0600CFD6 RID: 53206
 		void Stop();
 	}
 }

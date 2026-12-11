@@ -3,11 +3,11 @@ using System.Threading.Tasks;
 using GUI_2;
 using UnityEngine.Scripting;
 
-// Token: 0x0200101C RID: 4124
+// Token: 0x0200101E RID: 4126
 [Preserve]
 public class XUiC_QuestWindowGroup : XUiController
 {
-	// Token: 0x06008197 RID: 33175 RVA: 0x00314CD4 File Offset: 0x00312ED4
+	// Token: 0x060081BD RID: 33213 RVA: 0x00316558 File Offset: 0x00314758
 	public override void Init()
 	{
 		base.Init();
@@ -28,7 +28,7 @@ public class XUiC_QuestWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06008198 RID: 33176 RVA: 0x00314D6D File Offset: 0x00312F6D
+	// Token: 0x060081BE RID: 33214 RVA: 0x003165F1 File Offset: 0x003147F1
 	public void SetQuest(XUiC_QuestEntry q)
 	{
 		this.objectivesWindow.SetQuest(q);
@@ -36,7 +36,7 @@ public class XUiC_QuestWindowGroup : XUiController
 		this.descriptionWindow.SetQuest(q);
 	}
 
-	// Token: 0x06008199 RID: 33177 RVA: 0x00314D94 File Offset: 0x00312F94
+	// Token: 0x060081BF RID: 33215 RVA: 0x00316618 File Offset: 0x00314818
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -58,7 +58,7 @@ public class XUiC_QuestWindowGroup : XUiController
 		this.AsyncUISelectionOnOpen();
 	}
 
-	// Token: 0x0600819A RID: 33178 RVA: 0x00314E50 File Offset: 0x00313050
+	// Token: 0x060081C0 RID: 33216 RVA: 0x003166D4 File Offset: 0x003148D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public async void AsyncUISelectionOnOpen()
 	{
@@ -82,7 +82,7 @@ public class XUiC_QuestWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x0600819B RID: 33179 RVA: 0x002D215D File Offset: 0x002D035D
+	// Token: 0x060081C1 RID: 33217 RVA: 0x002D3795 File Offset: 0x002D1995
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -90,7 +90,7 @@ public class XUiC_QuestWindowGroup : XUiController
 		this.xui.playerUI.windowManager.Close("windowpaging");
 	}
 
-	// Token: 0x0600819C RID: 33180 RVA: 0x00314E88 File Offset: 0x00313088
+	// Token: 0x060081C2 RID: 33218 RVA: 0x0031670C File Offset: 0x0031490C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -117,23 +117,23 @@ public class XUiC_QuestWindowGroup : XUiController
 		return true;
 	}
 
-	// Token: 0x04006034 RID: 24628
+	// Token: 0x04006049 RID: 24649
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_QuestList questList;
 
-	// Token: 0x04006035 RID: 24629
+	// Token: 0x0400604A RID: 24650
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_QuestSharedList sharedList;
 
-	// Token: 0x04006036 RID: 24630
+	// Token: 0x0400604B RID: 24651
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_QuestObjectivesWindow objectivesWindow;
 
-	// Token: 0x04006037 RID: 24631
+	// Token: 0x0400604C RID: 24652
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_QuestRewardsWindow rewardsWindow;
 
-	// Token: 0x04006038 RID: 24632
+	// Token: 0x0400604D RID: 24653
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_QuestDescriptionWindow descriptionWindow;
 }

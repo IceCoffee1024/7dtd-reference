@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001448 RID: 5192
+// Token: 0x0200144D RID: 5197
 public class GUIFPS : MonoBehaviour
 {
-	// Token: 0x17001345 RID: 4933
-	// (get) Token: 0x0600A288 RID: 41608 RVA: 0x003D00BB File Offset: 0x003CE2BB
-	// (set) Token: 0x0600A289 RID: 41609 RVA: 0x003D00C3 File Offset: 0x003CE2C3
+	// Token: 0x1700134B RID: 4939
+	// (get) Token: 0x0600A2C1 RID: 41665 RVA: 0x003D273F File Offset: 0x003D093F
+	// (set) Token: 0x0600A2C2 RID: 41666 RVA: 0x003D2747 File Offset: 0x003D0947
 	public bool Enabled
 	{
 		get
@@ -27,9 +27,9 @@ public class GUIFPS : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17001346 RID: 4934
-	// (get) Token: 0x0600A28A RID: 41610 RVA: 0x003D0100 File Offset: 0x003CE300
-	// (set) Token: 0x0600A28B RID: 41611 RVA: 0x003D0108 File Offset: 0x003CE308
+	// Token: 0x1700134C RID: 4940
+	// (get) Token: 0x0600A2C3 RID: 41667 RVA: 0x003D2784 File Offset: 0x003D0984
+	// (set) Token: 0x0600A2C4 RID: 41668 RVA: 0x003D278C File Offset: 0x003D098C
 	public bool ShowGraph
 	{
 		get
@@ -54,7 +54,7 @@ public class GUIFPS : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600A28C RID: 41612 RVA: 0x003D0161 File Offset: 0x003CE361
+	// Token: 0x0600A2C5 RID: 41669 RVA: 0x003D27E5 File Offset: 0x003D09E5
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Start()
 	{
@@ -62,14 +62,14 @@ public class GUIFPS : MonoBehaviour
 		GamePrefs.OnGamePrefChanged += this.OnGamePrefChanged;
 	}
 
-	// Token: 0x0600A28D RID: 41613 RVA: 0x003D0180 File Offset: 0x003CE380
+	// Token: 0x0600A2C6 RID: 41670 RVA: 0x003D2804 File Offset: 0x003D0A04
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDestroy()
 	{
 		GamePrefs.OnGamePrefChanged -= this.OnGamePrefChanged;
 	}
 
-	// Token: 0x0600A28E RID: 41614 RVA: 0x003D0193 File Offset: 0x003CE393
+	// Token: 0x0600A2C7 RID: 41671 RVA: 0x003D2817 File Offset: 0x003D0A17
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnGamePrefChanged(EnumGamePrefs _obj)
 	{
@@ -79,7 +79,7 @@ public class GUIFPS : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600A28F RID: 41615 RVA: 0x003D01A8 File Offset: 0x003CE3A8
+	// Token: 0x0600A2C8 RID: 41672 RVA: 0x003D282C File Offset: 0x003D0A2C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Update()
 	{
@@ -97,7 +97,7 @@ public class GUIFPS : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600A290 RID: 41616 RVA: 0x003D01FC File Offset: 0x003CE3FC
+	// Token: 0x0600A2C9 RID: 41673 RVA: 0x003D2880 File Offset: 0x003D0A80
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void OnGUI()
 	{
@@ -139,7 +139,7 @@ public class GUIFPS : MonoBehaviour
 		GUI.Box(new Rect(14f, (float)(Screen.height / 2 + 40), (float)this.boxAreaWidth, (float)this.boxAreaHeight), this.format, this.boxStyle);
 	}
 
-	// Token: 0x0600A291 RID: 41617 RVA: 0x003D032F File Offset: 0x003CE52F
+	// Token: 0x0600A2CA RID: 41674 RVA: 0x003D29B3 File Offset: 0x003D0BB3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnApplicationQuit()
 	{
@@ -149,7 +149,7 @@ public class GUIFPS : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600A292 RID: 41618 RVA: 0x003D034A File Offset: 0x003CE54A
+	// Token: 0x0600A2CB RID: 41675 RVA: 0x003D29CE File Offset: 0x003D0BCE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void initFpsGraph()
 	{
@@ -159,7 +159,7 @@ public class GUIFPS : MonoBehaviour
 		this.guiFpsGraphTexture.enabled = false;
 	}
 
-	// Token: 0x0600A293 RID: 41619 RVA: 0x003D0388 File Offset: 0x003CE588
+	// Token: 0x0600A2CC RID: 41676 RVA: 0x003D2A0C File Offset: 0x003D0C0C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Texture2D createGUITexture()
 	{
@@ -175,7 +175,7 @@ public class GUIFPS : MonoBehaviour
 		return texture2D;
 	}
 
-	// Token: 0x0600A294 RID: 41620 RVA: 0x003D03E4 File Offset: 0x003CE5E4
+	// Token: 0x0600A2CD RID: 41677 RVA: 0x003D2A68 File Offset: 0x003D0C68
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateFPSGraph()
 	{
@@ -237,82 +237,82 @@ public class GUIFPS : MonoBehaviour
 		this.curGraphXPos %= this.texture.width - 1;
 	}
 
-	// Token: 0x04007A48 RID: 31304
+	// Token: 0x04007A6C RID: 31340
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool bEnabled;
 
-	// Token: 0x04007A49 RID: 31305
+	// Token: 0x04007A6D RID: 31341
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public FPS fps = new FPS(0.5f);
 
-	// Token: 0x04007A4A RID: 31306
+	// Token: 0x04007A6E RID: 31342
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public string format;
 
-	// Token: 0x04007A4B RID: 31307
+	// Token: 0x04007A6F RID: 31343
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const int BaseTextSize = 13;
 
-	// Token: 0x04007A4C RID: 31308
+	// Token: 0x04007A70 RID: 31344
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool bShowGraph;
 
-	// Token: 0x04007A4D RID: 31309
+	// Token: 0x04007A71 RID: 31345
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Texture2D texture;
 
-	// Token: 0x04007A4E RID: 31310
+	// Token: 0x04007A72 RID: 31346
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int curGraphXPos;
 
-	// Token: 0x04007A4F RID: 31311
+	// Token: 0x04007A73 RID: 31347
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public UITexture guiFpsGraphTexture;
 
-	// Token: 0x04007A50 RID: 31312
+	// Token: 0x04007A74 RID: 31348
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public long lastTotalMemory;
 
-	// Token: 0x04007A51 RID: 31313
+	// Token: 0x04007A75 RID: 31349
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int gcSpikeCounter;
 
-	// Token: 0x04007A52 RID: 31314
+	// Token: 0x04007A76 RID: 31350
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float cBarHeight = 2500f;
 
-	// Token: 0x04007A53 RID: 31315
+	// Token: 0x04007A77 RID: 31351
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector2i lastResolution;
 
-	// Token: 0x04007A54 RID: 31316
+	// Token: 0x04007A78 RID: 31352
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public GUIStyle boxStyle;
 
-	// Token: 0x04007A55 RID: 31317
+	// Token: 0x04007A79 RID: 31353
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int boxAreaHeight;
 
-	// Token: 0x04007A56 RID: 31318
+	// Token: 0x04007A7A RID: 31354
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int boxAreaWidth;
 
-	// Token: 0x04007A57 RID: 31319
+	// Token: 0x04007A7B RID: 31355
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public GUIWindowManager windowManager;

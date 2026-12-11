@@ -5,10 +5,10 @@ using System.Text;
 using InControl;
 using UnityEngine;
 
-// Token: 0x020011B9 RID: 4537
+// Token: 0x020011BC RID: 4540
 public class ControllerDebugLabel : MonoBehaviour
 {
-	// Token: 0x060090AE RID: 37038 RVA: 0x00367608 File Offset: 0x00365808
+	// Token: 0x060090D7 RID: 37079 RVA: 0x00369118 File Offset: 0x00367318
 	public ControllerDebugLabel()
 	{
 		this.m_debugStringProviders = new SortedDictionary<string, Action<StringBuilder>>();
@@ -18,7 +18,7 @@ public class ControllerDebugLabel : MonoBehaviour
 		this.m_debugStringBuilderForControlsString = new StringBuilder(512);
 	}
 
-	// Token: 0x060090AF RID: 37039 RVA: 0x00367695 File Offset: 0x00365895
+	// Token: 0x060090D8 RID: 37080 RVA: 0x003691A5 File Offset: 0x003673A5
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnEnable()
 	{
@@ -27,7 +27,7 @@ public class ControllerDebugLabel : MonoBehaviour
 		this.AddDebugProvider("Devices", new Action<StringBuilder>(this.BuildDevicesString));
 	}
 
-	// Token: 0x060090B0 RID: 37040 RVA: 0x003676D1 File Offset: 0x003658D1
+	// Token: 0x060090D9 RID: 37081 RVA: 0x003691E1 File Offset: 0x003673E1
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDisable()
 	{
@@ -35,7 +35,7 @@ public class ControllerDebugLabel : MonoBehaviour
 		this.RemoveDebugProvider("Devices");
 	}
 
-	// Token: 0x060090B1 RID: 37041 RVA: 0x003676EC File Offset: 0x003658EC
+	// Token: 0x060090DA RID: 37082 RVA: 0x003691FC File Offset: 0x003673FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -86,7 +86,7 @@ public class ControllerDebugLabel : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060090B2 RID: 37042 RVA: 0x00367874 File Offset: 0x00365A74
+	// Token: 0x060090DB RID: 37083 RVA: 0x00369384 File Offset: 0x00367584
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateProviderNames()
 	{
@@ -94,7 +94,7 @@ public class ControllerDebugLabel : MonoBehaviour
 		this.m_debugStringProviderNames.AddRange(this.m_debugStringProviders.Keys);
 	}
 
-	// Token: 0x060090B3 RID: 37043 RVA: 0x00367897 File Offset: 0x00365A97
+	// Token: 0x060090DC RID: 37084 RVA: 0x003693A7 File Offset: 0x003675A7
 	public void AddDebugProvider(string providerName, Action<StringBuilder> provider)
 	{
 		bool flag = !this.m_debugStringProviders.ContainsKey(providerName);
@@ -105,7 +105,7 @@ public class ControllerDebugLabel : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060090B4 RID: 37044 RVA: 0x003678BD File Offset: 0x00365ABD
+	// Token: 0x060090DD RID: 37085 RVA: 0x003693CD File Offset: 0x003675CD
 	public void RemoveDebugProvider(string providerName)
 	{
 		if (this.m_debugStringProviders.Remove(providerName))
@@ -114,7 +114,7 @@ public class ControllerDebugLabel : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060090B5 RID: 37045 RVA: 0x003678D4 File Offset: 0x00365AD4
+	// Token: 0x060090DE RID: 37086 RVA: 0x003693E4 File Offset: 0x003675E4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BuildKeyCodeString(StringBuilder builder)
 	{
@@ -131,7 +131,7 @@ public class ControllerDebugLabel : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060090B6 RID: 37046 RVA: 0x00367924 File Offset: 0x00365B24
+	// Token: 0x060090DF RID: 37087 RVA: 0x00369434 File Offset: 0x00367634
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BuildDevicesString(StringBuilder builder)
 	{
@@ -155,7 +155,7 @@ public class ControllerDebugLabel : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060090B7 RID: 37047 RVA: 0x0036799C File Offset: 0x00365B9C
+	// Token: 0x060090E0 RID: 37088 RVA: 0x003694AC File Offset: 0x003676AC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BuildControlsString(StringBuilder builder, InputDevice device)
 	{
@@ -190,52 +190,52 @@ public class ControllerDebugLabel : MonoBehaviour
 		}
 	}
 
-	// Token: 0x04006AF8 RID: 27384
+	// Token: 0x04006B0E RID: 27406
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const string KEY_DEVICES = "Devices";
 
-	// Token: 0x04006AF9 RID: 27385
+	// Token: 0x04006B0F RID: 27407
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const string KEY_KEY_CODES = "Key Codes";
 
-	// Token: 0x04006AFA RID: 27386
+	// Token: 0x04006B10 RID: 27408
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly SortedDictionary<string, Action<StringBuilder>> m_debugStringProviders;
 
-	// Token: 0x04006AFB RID: 27387
+	// Token: 0x04006B11 RID: 27409
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly List<string> m_debugStringProviderNames;
 
-	// Token: 0x04006AFC RID: 27388
+	// Token: 0x04006B12 RID: 27410
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly StringBuilder m_debugStringBuilderMain;
 
-	// Token: 0x04006AFD RID: 27389
+	// Token: 0x04006B13 RID: 27411
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly StringBuilder m_debugStringBuilderForProvider;
 
-	// Token: 0x04006AFE RID: 27390
+	// Token: 0x04006B14 RID: 27412
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly StringBuilder m_debugStringBuilderForControlsString;
 
-	// Token: 0x04006AFF RID: 27391
+	// Token: 0x04006B15 RID: 27413
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public UILabel m_label;
 
-	// Token: 0x04006B00 RID: 27392
+	// Token: 0x04006B16 RID: 27414
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly KeyCode[] m_allKeyCodes = (KeyCode[])Enum.GetValues(typeof(KeyCode));
 
-	// Token: 0x04006B01 RID: 27393
+	// Token: 0x04006B17 RID: 27415
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly InputControlType[] m_allControls = (InputControlType[])Enum.GetValues(typeof(InputControlType));

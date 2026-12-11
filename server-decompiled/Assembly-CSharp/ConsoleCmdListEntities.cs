@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000238 RID: 568
+// Token: 0x02000237 RID: 567
 [Preserve]
 public class ConsoleCmdListEntities : ConsoleCmdAbstract
 {
-	// Token: 0x1700019D RID: 413
-	// (get) Token: 0x060010F9 RID: 4345 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x1700019C RID: 412
+	// (get) Token: 0x06001103 RID: 4355 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -17,8 +17,8 @@ public class ConsoleCmdListEntities : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x1700019E RID: 414
-	// (get) Token: 0x060010FA RID: 4346 RVA: 0x0006064B File Offset: 0x0005E84B
+	// Token: 0x1700019D RID: 413
+	// (get) Token: 0x06001104 RID: 4356 RVA: 0x00060627 File Offset: 0x0005E827
 	public override DeviceFlag AllowedDeviceTypes
 	{
 		get
@@ -27,8 +27,8 @@ public class ConsoleCmdListEntities : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x1700019F RID: 415
-	// (get) Token: 0x060010FB RID: 4347 RVA: 0x0006064B File Offset: 0x0005E84B
+	// Token: 0x1700019E RID: 414
+	// (get) Token: 0x06001105 RID: 4357 RVA: 0x00060627 File Offset: 0x0005E827
 	public override DeviceFlag AllowedDeviceTypesClient
 	{
 		get
@@ -37,14 +37,14 @@ public class ConsoleCmdListEntities : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x060010FC RID: 4348 RVA: 0x0006C678 File Offset: 0x0006A878
+	// Token: 0x06001106 RID: 4358 RVA: 0x0006C670 File Offset: 0x0006A870
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "listents", "le" };
 	}
 
-	// Token: 0x060010FD RID: 4349 RVA: 0x0006C690 File Offset: 0x0006A890
+	// Token: 0x06001107 RID: 4359 RVA: 0x0006C688 File Offset: 0x0006A888
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		int num = 0;
@@ -83,7 +83,7 @@ public class ConsoleCmdListEntities : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("Total of " + GameManager.Instance.World.Entities.Count.ToString() + " in the game");
 	}
 
-	// Token: 0x060010FE RID: 4350 RVA: 0x0006C842 File Offset: 0x0006AA42
+	// Token: 0x06001108 RID: 4360 RVA: 0x0006C83A File Offset: 0x0006AA3A
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{

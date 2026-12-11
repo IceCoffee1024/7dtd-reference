@@ -4,11 +4,11 @@ using GamePath;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200044B RID: 1099
+// Token: 0x0200044A RID: 1098
 [Preserve]
 public class EAILeap : EAIBase
 {
-	// Token: 0x0600215F RID: 8543 RVA: 0x000C971D File Offset: 0x000C791D
+	// Token: 0x06002169 RID: 8553 RVA: 0x000C9811 File Offset: 0x000C7A11
 	public override void Init(EntityAlive _theEntity)
 	{
 		base.Init(_theEntity);
@@ -16,14 +16,14 @@ public class EAILeap : EAIBase
 		this.executeDelay = 1f + base.RandomFloat;
 	}
 
-	// Token: 0x06002160 RID: 8544 RVA: 0x000C973F File Offset: 0x000C793F
+	// Token: 0x0600216A RID: 8554 RVA: 0x000C9833 File Offset: 0x000C7A33
 	public override void SetData(Dictionary<string, string> data)
 	{
 		base.SetData(data);
 		base.GetData(data, "legs", ref this.legCount);
 	}
 
-	// Token: 0x06002161 RID: 8545 RVA: 0x000C975C File Offset: 0x000C795C
+	// Token: 0x0600216B RID: 8555 RVA: 0x000C9850 File Offset: 0x000C7A50
 	public override bool CanExecute()
 	{
 		if (this.theEntity.IsDancing)
@@ -68,7 +68,7 @@ public class EAILeap : EAIBase
 		return !Physics.Raycast(position - Origin.position, this.leapV, out raycastHit, this.leapDist - 0.5f, 1082195968);
 	}
 
-	// Token: 0x06002162 RID: 8546 RVA: 0x000C98E8 File Offset: 0x000C7AE8
+	// Token: 0x0600216C RID: 8556 RVA: 0x000C99DC File Offset: 0x000C7BDC
 	public override void Start()
 	{
 		this.abortTime = 5f;
@@ -76,7 +76,7 @@ public class EAILeap : EAIBase
 		this.leapYaw = Mathf.Atan2(this.leapV.x, this.leapV.z) * 57.29578f;
 	}
 
-	// Token: 0x06002163 RID: 8547 RVA: 0x000C9938 File Offset: 0x000C7B38
+	// Token: 0x0600216D RID: 8557 RVA: 0x000C9A2C File Offset: 0x000C7C2C
 	public override bool Continue()
 	{
 		if (this.theEntity.bodyDamage.CurrentStun != EnumEntityStunType.None)
@@ -97,38 +97,38 @@ public class EAILeap : EAIBase
 		return true;
 	}
 
-	// Token: 0x06002164 RID: 8548 RVA: 0x000C99D2 File Offset: 0x000C7BD2
+	// Token: 0x0600216E RID: 8558 RVA: 0x000C9AC6 File Offset: 0x000C7CC6
 	public override void Update()
 	{
 		this.abortTime -= 0.05f;
 	}
 
-	// Token: 0x06002165 RID: 8549 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600216F RID: 8559 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void Reset()
 	{
 	}
 
-	// Token: 0x04001703 RID: 5891
+	// Token: 0x04001706 RID: 5894
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cCollisionMask = 1082195968;
 
-	// Token: 0x04001704 RID: 5892
+	// Token: 0x04001707 RID: 5895
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int legCount = 2;
 
-	// Token: 0x04001705 RID: 5893
+	// Token: 0x04001708 RID: 5896
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 leapV;
 
-	// Token: 0x04001706 RID: 5894
+	// Token: 0x04001709 RID: 5897
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float leapDist;
 
-	// Token: 0x04001707 RID: 5895
+	// Token: 0x0400170A RID: 5898
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float leapYaw;
 
-	// Token: 0x04001708 RID: 5896
+	// Token: 0x0400170B RID: 5899
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float abortTime;
 }

@@ -1,20 +1,20 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02000921 RID: 2337
+// Token: 0x02000922 RID: 2338
 public class PowerSolarPanel : PowerSource
 {
-	// Token: 0x17000745 RID: 1861
-	// (get) Token: 0x060042FE RID: 17150 RVA: 0x001A49F3 File Offset: 0x001A2BF3
-	// (set) Token: 0x060042FF RID: 17151 RVA: 0x001A49FB File Offset: 0x001A2BFB
+	// Token: 0x17000744 RID: 1860
+	// (get) Token: 0x0600431D RID: 17181 RVA: 0x001A5303 File Offset: 0x001A3503
+	// (set) Token: 0x0600431E RID: 17182 RVA: 0x001A530B File Offset: 0x001A350B
 	public bool HasLight
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x17000746 RID: 1862
-	// (get) Token: 0x06004300 RID: 17152 RVA: 0x00081CD4 File Offset: 0x0007FED4
+	// Token: 0x17000745 RID: 1861
+	// (get) Token: 0x0600431F RID: 17183 RVA: 0x00081DC8 File Offset: 0x0007FFC8
 	public override PowerItem.PowerItemTypes PowerItemType
 	{
 		get
@@ -23,8 +23,8 @@ public class PowerSolarPanel : PowerSource
 		}
 	}
 
-	// Token: 0x17000747 RID: 1863
-	// (get) Token: 0x06004301 RID: 17153 RVA: 0x001A4A04 File Offset: 0x001A2C04
+	// Token: 0x17000746 RID: 1862
+	// (get) Token: 0x06004320 RID: 17184 RVA: 0x001A5314 File Offset: 0x001A3514
 	public override string OnSound
 	{
 		get
@@ -33,8 +33,8 @@ public class PowerSolarPanel : PowerSource
 		}
 	}
 
-	// Token: 0x17000748 RID: 1864
-	// (get) Token: 0x06004302 RID: 17154 RVA: 0x001A4A0B File Offset: 0x001A2C0B
+	// Token: 0x17000747 RID: 1863
+	// (get) Token: 0x06004321 RID: 17185 RVA: 0x001A531B File Offset: 0x001A351B
 	public override string OffSound
 	{
 		get
@@ -43,7 +43,7 @@ public class PowerSolarPanel : PowerSource
 		}
 	}
 
-	// Token: 0x06004303 RID: 17155 RVA: 0x001A4A14 File Offset: 0x001A2C14
+	// Token: 0x06004322 RID: 17186 RVA: 0x001A5324 File Offset: 0x001A3524
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CheckLightLevel()
 	{
@@ -68,7 +68,7 @@ public class PowerSolarPanel : PowerSource
 		}
 	}
 
-	// Token: 0x06004304 RID: 17156 RVA: 0x001A4ABE File Offset: 0x001A2CBE
+	// Token: 0x06004323 RID: 17187 RVA: 0x001A53CE File Offset: 0x001A35CE
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void TickPowerGeneration()
 	{
@@ -78,7 +78,7 @@ public class PowerSolarPanel : PowerSource
 		}
 	}
 
-	// Token: 0x06004305 RID: 17157 RVA: 0x001A4AD4 File Offset: 0x001A2CD4
+	// Token: 0x06004324 RID: 17188 RVA: 0x001A53E4 File Offset: 0x001A35E4
 	public override void HandleSendPower()
 	{
 		if (base.IsOn)
@@ -127,14 +127,14 @@ public class PowerSolarPanel : PowerSource
 		}
 	}
 
-	// Token: 0x06004306 RID: 17158 RVA: 0x001A4BFD File Offset: 0x001A2DFD
+	// Token: 0x06004325 RID: 17189 RVA: 0x001A550D File Offset: 0x001A370D
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool ShouldClearPower()
 	{
 		return this.sunLight != 15 || !GameManager.Instance.World.IsDaytime();
 	}
 
-	// Token: 0x06004307 RID: 17159 RVA: 0x001A4C1D File Offset: 0x001A2E1D
+	// Token: 0x06004326 RID: 17190 RVA: 0x001A552D File Offset: 0x001A372D
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void RefreshPowerStats()
 	{
@@ -142,7 +142,7 @@ public class PowerSolarPanel : PowerSource
 		this.MaxPower = this.MaxOutput;
 	}
 
-	// Token: 0x06004308 RID: 17160 RVA: 0x001A4C31 File Offset: 0x001A2E31
+	// Token: 0x06004327 RID: 17191 RVA: 0x001A5541 File Offset: 0x001A3741
 	public override void read(PooledBinaryReader _br, byte _version)
 	{
 		base.read(_br, _version);
@@ -152,29 +152,29 @@ public class PowerSolarPanel : PowerSource
 		}
 	}
 
-	// Token: 0x06004309 RID: 17161 RVA: 0x001A4C54 File Offset: 0x001A2E54
+	// Token: 0x06004328 RID: 17192 RVA: 0x001A5564 File Offset: 0x001A3764
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
 		_bw.Write(this.sunLight);
 	}
 
-	// Token: 0x0400366C RID: 13932
+	// Token: 0x0400367E RID: 13950
 	public ushort InputFromSun;
 
-	// Token: 0x0400366D RID: 13933
+	// Token: 0x0400367F RID: 13951
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte sunLight;
 
-	// Token: 0x0400366E RID: 13934
+	// Token: 0x04003680 RID: 13952
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool lastHasLight;
 
-	// Token: 0x0400366F RID: 13935
+	// Token: 0x04003681 RID: 13953
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string runningSound = "solarpanel_idle";
 
-	// Token: 0x04003671 RID: 13937
+	// Token: 0x04003683 RID: 13955
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float lightUpdateTime;
 }

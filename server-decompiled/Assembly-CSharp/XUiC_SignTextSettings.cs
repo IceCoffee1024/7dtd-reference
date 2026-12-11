@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x0200105B RID: 4187
+// Token: 0x0200105D RID: 4189
 [Preserve]
 public class XUiC_SignTextSettings : XUiC_SignLayerSettings
 {
-	// Token: 0x0600846B RID: 33899 RVA: 0x00328A98 File Offset: 0x00326C98
+	// Token: 0x06008491 RID: 33937 RVA: 0x0032A3C0 File Offset: 0x003285C0
 	public override void Init()
 	{
 		base.Init();
@@ -41,7 +41,7 @@ public class XUiC_SignTextSettings : XUiC_SignLayerSettings
 		this.PopulateFontList();
 	}
 
-	// Token: 0x0600846C RID: 33900 RVA: 0x00328C5C File Offset: 0x00326E5C
+	// Token: 0x06008492 RID: 33938 RVA: 0x0032A584 File Offset: 0x00328784
 	public override void SetLayer(SignData.SignLayer layer)
 	{
 		this.currentLayer = layer as SignData.TextSignLayer;
@@ -73,7 +73,7 @@ public class XUiC_SignTextSettings : XUiC_SignLayerSettings
 		this.cbxDilate.Value = (double)this.currentLayer.dilate;
 	}
 
-	// Token: 0x0600846D RID: 33901 RVA: 0x00328E04 File Offset: 0x00327004
+	// Token: 0x06008493 RID: 33939 RVA: 0x0032A72C File Offset: 0x0032892C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnValueChangedGeneric(string _changeDescription)
 	{
@@ -98,7 +98,7 @@ public class XUiC_SignTextSettings : XUiC_SignLayerSettings
 		onLayerSettingsChanged();
 	}
 
-	// Token: 0x0600846E RID: 33902 RVA: 0x00328E9C File Offset: 0x0032709C
+	// Token: 0x06008494 RID: 33940 RVA: 0x0032A7C4 File Offset: 0x003289C4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TxtText_OnChangeHandler(XUiController _sender, string _text, bool _changeFromCode)
 	{
@@ -124,7 +124,7 @@ public class XUiC_SignTextSettings : XUiC_SignLayerSettings
 		onLayerSettingsChanged();
 	}
 
-	// Token: 0x0600846F RID: 33903 RVA: 0x00328EEC File Offset: 0x003270EC
+	// Token: 0x06008495 RID: 33941 RVA: 0x0032A814 File Offset: 0x00328A14
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CbxFont_OnValueChanged(XUiController _sender, string _oldValue, string _newValue)
 	{
@@ -147,7 +147,7 @@ public class XUiC_SignTextSettings : XUiC_SignLayerSettings
 		onLayerSettingsChanged();
 	}
 
-	// Token: 0x06008470 RID: 33904 RVA: 0x00328F64 File Offset: 0x00327164
+	// Token: 0x06008496 RID: 33942 RVA: 0x0032A88C File Offset: 0x00328A8C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PopulateFontList()
 	{
@@ -160,35 +160,35 @@ public class XUiC_SignTextSettings : XUiC_SignLayerSettings
 		this.cbxFont.MaxIndex = this.cbxFont.Elements.Count - 2;
 	}
 
-	// Token: 0x0400624D RID: 25165
+	// Token: 0x04006262 RID: 25186
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string UnknownFontString = Localization.Get("lblSignFontUnknown", false, null);
 
-	// Token: 0x0400624E RID: 25166
+	// Token: 0x04006263 RID: 25187
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput txtText;
 
-	// Token: 0x0400624F RID: 25167
+	// Token: 0x04006264 RID: 25188
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxList<string> cbxFont;
 
-	// Token: 0x04006250 RID: 25168
+	// Token: 0x04006265 RID: 25189
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxDirection;
 
-	// Token: 0x04006251 RID: 25169
+	// Token: 0x04006266 RID: 25190
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxSpacing;
 
-	// Token: 0x04006252 RID: 25170
+	// Token: 0x04006267 RID: 25191
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxSoftness;
 
-	// Token: 0x04006253 RID: 25171
+	// Token: 0x04006268 RID: 25192
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxDilate;
 
-	// Token: 0x04006254 RID: 25172
+	// Token: 0x04006269 RID: 25193
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SignData.TextSignLayer currentLayer;
 }

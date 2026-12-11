@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
-// Token: 0x02000A28 RID: 2600
+// Token: 0x02000A2A RID: 2602
 public static class SaveDataLimitUIHelper
 {
-	// Token: 0x17000865 RID: 2149
-	// (get) Token: 0x06004D6E RID: 19822 RVA: 0x001DD581 File Offset: 0x001DB781
+	// Token: 0x17000864 RID: 2148
+	// (get) Token: 0x06004D90 RID: 19856 RVA: 0x001DE0C9 File Offset: 0x001DC2C9
 	public static SaveDataLimitType CurrentValue
 	{
 		get
@@ -15,14 +15,14 @@ public static class SaveDataLimitUIHelper
 		}
 	}
 
-	// Token: 0x06004D6F RID: 19823 RVA: 0x001DD588 File Offset: 0x001DB788
+	// Token: 0x06004D91 RID: 19857 RVA: 0x001DE0D0 File Offset: 0x001DC2D0
 	public static XUiC_ComboBoxEnum<SaveDataLimitType> AddComboBox(XUiC_ComboBoxEnum<SaveDataLimitType> saveDataLimitComboBox)
 	{
 		SaveDataLimitUIHelper.AddComboBoxInternal(saveDataLimitComboBox);
 		return saveDataLimitComboBox;
 	}
 
-	// Token: 0x06004D70 RID: 19824 RVA: 0x001DD594 File Offset: 0x001DB794
+	// Token: 0x06004D92 RID: 19858 RVA: 0x001DE0DC File Offset: 0x001DC2DC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static SaveDataLimitType Load()
 	{
@@ -34,14 +34,14 @@ public static class SaveDataLimitUIHelper
 		return saveDataLimitType;
 	}
 
-	// Token: 0x06004D71 RID: 19825 RVA: 0x001DD5C4 File Offset: 0x001DB7C4
+	// Token: 0x06004D93 RID: 19859 RVA: 0x001DE10C File Offset: 0x001DC30C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void Save()
 	{
 		GamePrefs.Set(EnumGamePrefs.SaveDataLimitType, SaveDataLimitUIHelper.s_currentValue.ToStringCached<SaveDataLimitType>());
 	}
 
-	// Token: 0x06004D72 RID: 19826 RVA: 0x001DD5DC File Offset: 0x001DB7DC
+	// Token: 0x06004D94 RID: 19860 RVA: 0x001DE124 File Offset: 0x001DC324
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void AddComboBoxInternal(XUiC_ComboBoxEnum<SaveDataLimitType> saveDataLimitComboBox)
 	{
@@ -59,7 +59,7 @@ public static class SaveDataLimitUIHelper
 		saveDataLimitComboBox.OnValueChanged += SaveDataLimitUIHelper.SaveDataLimitComboBox_OnValueChanged;
 	}
 
-	// Token: 0x06004D73 RID: 19827 RVA: 0x001DD638 File Offset: 0x001DB838
+	// Token: 0x06004D95 RID: 19861 RVA: 0x001DE180 File Offset: 0x001DC380
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void SetCurrentValue(SaveDataLimitType limitType)
 	{
@@ -89,25 +89,25 @@ public static class SaveDataLimitUIHelper
 		onValueChanged();
 	}
 
-	// Token: 0x06004D74 RID: 19828 RVA: 0x001DD6D4 File Offset: 0x001DB8D4
+	// Token: 0x06004D96 RID: 19862 RVA: 0x001DE21C File Offset: 0x001DC41C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void SaveDataLimitComboBox_OnValueChanged(XUiController _sender, SaveDataLimitType _oldvalue, SaveDataLimitType _newvalue)
 	{
 		SaveDataLimitUIHelper.SetCurrentValue(_newvalue);
 	}
 
-	// Token: 0x04003C4C RID: 15436
+	// Token: 0x04003C5F RID: 15455
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ConditionalWeakTable<XUiC_ComboBoxEnum<SaveDataLimitType>, object> s_saveDataLimitComboBoxes = new ConditionalWeakTable<XUiC_ComboBoxEnum<SaveDataLimitType>, object>();
 
-	// Token: 0x04003C4D RID: 15437
+	// Token: 0x04003C60 RID: 15456
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly SaveDataLimitType s_defaultValue = (PlatformOptimizations.LimitedSaveData ? SaveDataLimitType.VeryLong : SaveDataLimitType.Unlimited);
 
-	// Token: 0x04003C4E RID: 15438
+	// Token: 0x04003C61 RID: 15457
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static SaveDataLimitType s_currentValue = SaveDataLimitUIHelper.Load();
 
-	// Token: 0x04003C4F RID: 15439
+	// Token: 0x04003C62 RID: 15458
 	public static Action OnValueChanged;
 }

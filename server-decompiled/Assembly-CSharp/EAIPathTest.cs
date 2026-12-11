@@ -3,11 +3,11 @@ using GamePath;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000451 RID: 1105
+// Token: 0x02000450 RID: 1104
 [Preserve]
 public class EAIPathTest : EAIBase
 {
-	// Token: 0x06002192 RID: 8594 RVA: 0x000CB69F File Offset: 0x000C989F
+	// Token: 0x0600219C RID: 8604 RVA: 0x000CB77B File Offset: 0x000C997B
 	public override void Init(EntityAlive _theEntity)
 	{
 		base.Init(_theEntity);
@@ -15,7 +15,7 @@ public class EAIPathTest : EAIBase
 		this.banditEntity = _theEntity as EntityBandit;
 	}
 
-	// Token: 0x06002193 RID: 8595 RVA: 0x000CB6BB File Offset: 0x000C98BB
+	// Token: 0x0600219D RID: 8605 RVA: 0x000CB797 File Offset: 0x000C9997
 	public void SetTargetMove(Vector3 _targetWorld, EntityAlive _targetYaw, bool _canBreakBlocks)
 	{
 		if (this.banditEntity != null)
@@ -28,7 +28,7 @@ public class EAIPathTest : EAIBase
 		}
 	}
 
-	// Token: 0x06002194 RID: 8596 RVA: 0x000CB6EE File Offset: 0x000C98EE
+	// Token: 0x0600219E RID: 8606 RVA: 0x000CB7CA File Offset: 0x000C99CA
 	public void CancelTargetMove()
 	{
 		this.targetWorldPosition = Vector3.zero;
@@ -36,19 +36,19 @@ public class EAIPathTest : EAIBase
 		this.cancel = true;
 	}
 
-	// Token: 0x06002195 RID: 8597 RVA: 0x000CB709 File Offset: 0x000C9909
+	// Token: 0x0600219F RID: 8607 RVA: 0x000CB7E5 File Offset: 0x000C99E5
 	public override bool CanExecute()
 	{
 		return this.newTarget;
 	}
 
-	// Token: 0x06002196 RID: 8598 RVA: 0x000CB711 File Offset: 0x000C9911
+	// Token: 0x060021A0 RID: 8608 RVA: 0x000CB7ED File Offset: 0x000C99ED
 	public override bool Continue()
 	{
 		return !this.cancel;
 	}
 
-	// Token: 0x06002197 RID: 8599 RVA: 0x000CB71C File Offset: 0x000C991C
+	// Token: 0x060021A1 RID: 8609 RVA: 0x000CB7F8 File Offset: 0x000C99F8
 	public override void Update()
 	{
 		base.Update();
@@ -83,27 +83,27 @@ public class EAIPathTest : EAIBase
 		}
 	}
 
-	// Token: 0x04001734 RID: 5940
+	// Token: 0x04001737 RID: 5943
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityBandit banditEntity;
 
-	// Token: 0x04001735 RID: 5941
+	// Token: 0x04001738 RID: 5944
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 targetWorldPosition;
 
-	// Token: 0x04001736 RID: 5942
+	// Token: 0x04001739 RID: 5945
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityAlive targetYaw;
 
-	// Token: 0x04001737 RID: 5943
+	// Token: 0x0400173A RID: 5946
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool newTarget;
 
-	// Token: 0x04001738 RID: 5944
+	// Token: 0x0400173B RID: 5947
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool cancel;
 
-	// Token: 0x04001739 RID: 5945
+	// Token: 0x0400173C RID: 5948
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool canBreakBlocks;
 }

@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x02001472 RID: 5234
+// Token: 0x02001477 RID: 5239
 public static class MemoryPooledArraySizes
 {
-	// Token: 0x04007AE0 RID: 31456
+	// Token: 0x04007B04 RID: 31492
 	public static readonly int[] poolElements = new int[]
 	{
 		64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768,

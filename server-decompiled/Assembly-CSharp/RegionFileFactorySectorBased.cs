@@ -1,21 +1,21 @@
 ﻿using System;
 
-// Token: 0x02000BC1 RID: 3009
+// Token: 0x02000BC2 RID: 3010
 public class RegionFileFactorySectorBased : IRegionFilePlatformFactory
 {
-	// Token: 0x06005A5D RID: 23133 RVA: 0x0022DCA7 File Offset: 0x0022BEA7
+	// Token: 0x06005A7D RID: 23165 RVA: 0x0022EFA7 File Offset: 0x0022D1A7
 	public RegionFileAccessAbstract CreateRegionFileAccess()
 	{
 		return new RegionFileAccessSectorBased();
 	}
 
-	// Token: 0x06005A5E RID: 23134 RVA: 0x0022DCAE File Offset: 0x0022BEAE
+	// Token: 0x06005A7E RID: 23166 RVA: 0x0022EFAE File Offset: 0x0022D1AE
 	public IRegionFileChunkSnapshotUtil CreateSnapshotUtil(RegionFileAccessAbstract regionFileAccess)
 	{
 		return new ChunkSnapshotUtil(regionFileAccess);
 	}
 
-	// Token: 0x06005A5F RID: 23135 RVA: 0x0022DCB6 File Offset: 0x0022BEB6
+	// Token: 0x06005A7F RID: 23167 RVA: 0x0022EFB6 File Offset: 0x0022D1B6
 	public IRegionFileDebugUtil CreateDebugUtil()
 	{
 		return new RegionFileDebugUtilSectorBased();

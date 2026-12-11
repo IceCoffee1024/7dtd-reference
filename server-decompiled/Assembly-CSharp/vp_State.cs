@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200156F RID: 5487
+// Token: 0x02001574 RID: 5492
 [Preserve]
 [Serializable]
 public class vp_State
 {
-	// Token: 0x0600ABD1 RID: 43985 RVA: 0x00402E23 File Offset: 0x00401023
+	// Token: 0x0600AC0A RID: 44042 RVA: 0x00405603 File Offset: 0x00403803
 	public vp_State(string typeName, string name = "Untitled", string path = null, TextAsset asset = null)
 	{
 		this.TypeName = typeName;
@@ -16,9 +16,9 @@ public class vp_State
 		this.TextAsset = asset;
 	}
 
-	// Token: 0x17001429 RID: 5161
-	// (get) Token: 0x0600ABD2 RID: 43986 RVA: 0x00402E41 File Offset: 0x00401041
-	// (set) Token: 0x0600ABD3 RID: 43987 RVA: 0x00402E49 File Offset: 0x00401049
+	// Token: 0x1700142F RID: 5167
+	// (get) Token: 0x0600AC0B RID: 44043 RVA: 0x00405621 File Offset: 0x00403821
+	// (set) Token: 0x0600AC0C RID: 44044 RVA: 0x00405629 File Offset: 0x00403829
 	public bool Enabled
 	{
 		get
@@ -41,8 +41,8 @@ public class vp_State
 		}
 	}
 
-	// Token: 0x1700142A RID: 5162
-	// (get) Token: 0x0600ABD4 RID: 43988 RVA: 0x00402E7C File Offset: 0x0040107C
+	// Token: 0x17001430 RID: 5168
+	// (get) Token: 0x0600AC0D RID: 44045 RVA: 0x0040565C File Offset: 0x0040385C
 	public bool Blocked
 	{
 		get
@@ -51,8 +51,8 @@ public class vp_State
 		}
 	}
 
-	// Token: 0x1700142B RID: 5163
-	// (get) Token: 0x0600ABD5 RID: 43989 RVA: 0x00402E8C File Offset: 0x0040108C
+	// Token: 0x17001431 RID: 5169
+	// (get) Token: 0x0600AC0E RID: 44046 RVA: 0x0040566C File Offset: 0x0040386C
 	public int BlockCount
 	{
 		get
@@ -61,8 +61,8 @@ public class vp_State
 		}
 	}
 
-	// Token: 0x1700142C RID: 5164
-	// (get) Token: 0x0600ABD6 RID: 43990 RVA: 0x00402E99 File Offset: 0x00401099
+	// Token: 0x17001432 RID: 5170
+	// (get) Token: 0x0600AC0F RID: 44047 RVA: 0x00405679 File Offset: 0x00403879
 	public List<vp_State> CurrentlyBlockedBy
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -76,7 +76,7 @@ public class vp_State
 		}
 	}
 
-	// Token: 0x0600ABD7 RID: 43991 RVA: 0x00402EB4 File Offset: 0x004010B4
+	// Token: 0x0600AC10 RID: 44048 RVA: 0x00405694 File Offset: 0x00403894
 	public void AddBlocker(vp_State blocker)
 	{
 		if (!this.CurrentlyBlockedBy.Contains(blocker))
@@ -85,7 +85,7 @@ public class vp_State
 		}
 	}
 
-	// Token: 0x0600ABD8 RID: 43992 RVA: 0x00402ED0 File Offset: 0x004010D0
+	// Token: 0x0600AC11 RID: 44049 RVA: 0x004056B0 File Offset: 0x004038B0
 	public void RemoveBlocker(vp_State blocker)
 	{
 		if (this.CurrentlyBlockedBy.Contains(blocker))
@@ -94,30 +94,30 @@ public class vp_State
 		}
 	}
 
-	// Token: 0x04007FA3 RID: 32675
+	// Token: 0x04007FC7 RID: 32711
 	public vp_StateManager StateManager;
 
-	// Token: 0x04007FA4 RID: 32676
+	// Token: 0x04007FC8 RID: 32712
 	public string TypeName;
 
-	// Token: 0x04007FA5 RID: 32677
+	// Token: 0x04007FC9 RID: 32713
 	public string Name;
 
-	// Token: 0x04007FA6 RID: 32678
+	// Token: 0x04007FCA RID: 32714
 	public TextAsset TextAsset;
 
-	// Token: 0x04007FA7 RID: 32679
+	// Token: 0x04007FCB RID: 32715
 	public vp_ComponentPreset Preset;
 
-	// Token: 0x04007FA8 RID: 32680
+	// Token: 0x04007FCC RID: 32716
 	public List<int> StatesToBlock;
 
-	// Token: 0x04007FA9 RID: 32681
+	// Token: 0x04007FCD RID: 32717
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public bool m_Enabled;
 
-	// Token: 0x04007FAA RID: 32682
+	// Token: 0x04007FCE RID: 32718
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public List<vp_State> m_CurrentlyBlockedBy;

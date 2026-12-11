@@ -2,16 +2,16 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000505 RID: 1285
+// Token: 0x02000504 RID: 1284
 [Preserve]
 public class PropEntityData
 {
-	// Token: 0x04001FF4 RID: 8180
+	// Token: 0x04001FF9 RID: 8185
 	public PropValue propValue;
 
-	// Token: 0x04001FF5 RID: 8181
+	// Token: 0x04001FFA RID: 8186
 	public Transform transform;
 
-	// Token: 0x04001FF6 RID: 8182
+	// Token: 0x04001FFB RID: 8187
 	public bool bHasTransform;
 }

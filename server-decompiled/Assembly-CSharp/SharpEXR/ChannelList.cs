@@ -4,21 +4,21 @@ using System.Collections.Generic;
 
 namespace SharpEXR
 {
-	// Token: 0x0200170D RID: 5901
+	// Token: 0x0200171D RID: 5917
 	public class ChannelList : IEnumerable<Channel>, IEnumerable
 	{
-		// Token: 0x1700171E RID: 5918
-		// (get) Token: 0x0600B838 RID: 47160 RVA: 0x004417F9 File Offset: 0x0043F9F9
-		// (set) Token: 0x0600B839 RID: 47161 RVA: 0x00441801 File Offset: 0x0043FA01
+		// Token: 0x17001734 RID: 5940
+		// (get) Token: 0x0600B89E RID: 47262 RVA: 0x00444881 File Offset: 0x00442A81
+		// (set) Token: 0x0600B89F RID: 47263 RVA: 0x00444889 File Offset: 0x00442A89
 		public List<Channel> Channels { get; set; }
 
-		// Token: 0x0600B83A RID: 47162 RVA: 0x0044180A File Offset: 0x0043FA0A
+		// Token: 0x0600B8A0 RID: 47264 RVA: 0x00444892 File Offset: 0x00442A92
 		public ChannelList()
 		{
 			this.Channels = new List<Channel>();
 		}
 
-		// Token: 0x0600B83B RID: 47163 RVA: 0x00441820 File Offset: 0x0043FA20
+		// Token: 0x0600B8A1 RID: 47265 RVA: 0x004448A8 File Offset: 0x00442AA8
 		public void Read(EXRFile file, IEXRReader reader, int size)
 		{
 			int num = 0;
@@ -54,7 +54,7 @@ namespace SharpEXR
 			}
 		}
 
-		// Token: 0x0600B83C RID: 47164 RVA: 0x004418D8 File Offset: 0x0043FAD8
+		// Token: 0x0600B8A2 RID: 47266 RVA: 0x00444960 File Offset: 0x00442B60
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool ReadChannel(EXRFile file, IEXRReader reader, out Channel channel, out int bytesRead)
 		{
@@ -71,20 +71,20 @@ namespace SharpEXR
 			return true;
 		}
 
-		// Token: 0x0600B83D RID: 47165 RVA: 0x00441956 File Offset: 0x0043FB56
+		// Token: 0x0600B8A3 RID: 47267 RVA: 0x004449DE File Offset: 0x00442BDE
 		public IEnumerator<Channel> GetEnumerator()
 		{
 			return this.Channels.GetEnumerator();
 		}
 
-		// Token: 0x0600B83E RID: 47166 RVA: 0x00441968 File Offset: 0x0043FB68
+		// Token: 0x0600B8A4 RID: 47268 RVA: 0x004449F0 File Offset: 0x00442BF0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator System.Collections.IEnumerable.GetEnumerator()
 		{
 			return this.GetEnumerator();
 		}
 
-		// Token: 0x1700171F RID: 5919
+		// Token: 0x17001735 RID: 5941
 		public Channel this[int index]
 		{
 			get

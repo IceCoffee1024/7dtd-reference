@@ -4,10 +4,10 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using WorldGenerationEngineFinal;
 
-// Token: 0x02000E6D RID: 3693
+// Token: 0x02000E6F RID: 3695
 public static class WorldPreviewTerrain
 {
-	// Token: 0x06007103 RID: 28931 RVA: 0x002BAADA File Offset: 0x002B8CDA
+	// Token: 0x06007128 RID: 28968 RVA: 0x002BC09A File Offset: 0x002BA29A
 	public static void Init(WorldBuilder _worldBuilder, Transform _parentTransform)
 	{
 		WorldPreviewTerrain.worldBuilder = _worldBuilder;
@@ -15,7 +15,7 @@ public static class WorldPreviewTerrain
 		WorldPreviewTerrain.terrainPreviewMaterial = Resources.Load("Materials/TerrainPreview", typeof(Material)) as Material;
 	}
 
-	// Token: 0x06007104 RID: 28932 RVA: 0x002BAB06 File Offset: 0x002B8D06
+	// Token: 0x06007129 RID: 28969 RVA: 0x002BC0C6 File Offset: 0x002BA2C6
 	public static void SetTexture(Texture2D _texture)
 	{
 		if (WorldPreviewTerrain.terrainPreviewMaterial)
@@ -24,7 +24,7 @@ public static class WorldPreviewTerrain
 		}
 	}
 
-	// Token: 0x06007105 RID: 28933 RVA: 0x002BAB20 File Offset: 0x002B8D20
+	// Token: 0x0600712A RID: 28970 RVA: 0x002BC0E0 File Offset: 0x002BA2E0
 	public static void GenerateTerrain()
 	{
 		MicroStopwatch microStopwatch = new MicroStopwatch(true);
@@ -86,7 +86,7 @@ public static class WorldPreviewTerrain
 		Log.Warning("GenerateTerrain in {0}", new object[] { (float)microStopwatch.ElapsedMilliseconds * 0.001f });
 	}
 
-	// Token: 0x06007106 RID: 28934 RVA: 0x002BACC8 File Offset: 0x002B8EC8
+	// Token: 0x0600712B RID: 28971 RVA: 0x002BC288 File Offset: 0x002BA488
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void destroyTerrain()
 	{
@@ -115,7 +115,7 @@ public static class WorldPreviewTerrain
 		WorldPreviewTerrain.objects = null;
 	}
 
-	// Token: 0x06007107 RID: 28935 RVA: 0x002BAD69 File Offset: 0x002B8F69
+	// Token: 0x0600712C RID: 28972 RVA: 0x002BC329 File Offset: 0x002BA529
 	public static void Cleanup()
 	{
 		WorldPreviewTerrain.destroyTerrain();
@@ -128,7 +128,7 @@ public static class WorldPreviewTerrain
 		GCUtils.UnloadAndCollectStart();
 	}
 
-	// Token: 0x06007108 RID: 28936 RVA: 0x002BAD94 File Offset: 0x002B8F94
+	// Token: 0x0600712D RID: 28973 RVA: 0x002BC354 File Offset: 0x002BA554
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void createMesh(GameObject _obj, Vector2i _terrainSectorIndex, int _metersPerDetailUnit)
 	{
@@ -186,7 +186,7 @@ public static class WorldPreviewTerrain
 		WorldPreviewTerrain.uvs.Clear();
 	}
 
-	// Token: 0x06007109 RID: 28937 RVA: 0x002BAFA8 File Offset: 0x002B91A8
+	// Token: 0x0600712E RID: 28974 RVA: 0x002BC568 File Offset: 0x002BA768
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void updateMesh(GameObject _obj, Vector2i _terrainSectorIndex, int _metersPerDetailUnit)
 	{
@@ -208,35 +208,35 @@ public static class WorldPreviewTerrain
 		sharedMesh.RecalculateNormals();
 	}
 
-	// Token: 0x0400558D RID: 21901
+	// Token: 0x040055A2 RID: 21922
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int TerrainSectorSize = 512;
 
-	// Token: 0x0400558E RID: 21902
+	// Token: 0x040055A3 RID: 21923
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static WorldBuilder worldBuilder;
 
-	// Token: 0x0400558F RID: 21903
+	// Token: 0x040055A4 RID: 21924
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Transform parentTransform;
 
-	// Token: 0x04005590 RID: 21904
+	// Token: 0x040055A5 RID: 21925
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Material terrainPreviewMaterial;
 
-	// Token: 0x04005591 RID: 21905
+	// Token: 0x040055A6 RID: 21926
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static GameObject[] objects;
 
-	// Token: 0x04005592 RID: 21906
+	// Token: 0x040055A7 RID: 21927
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly List<Vector3> vertices = new List<Vector3>();
 
-	// Token: 0x04005593 RID: 21907
+	// Token: 0x040055A8 RID: 21928
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly List<int> triangles = new List<int>();
 
-	// Token: 0x04005594 RID: 21908
+	// Token: 0x040055A9 RID: 21929
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly List<Vector2> uvs = new List<Vector2>();
 }

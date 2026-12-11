@@ -1,13 +1,13 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FD6 RID: 4054
+// Token: 0x02000FD8 RID: 4056
 [Preserve]
 public class XUiC_PowerRangedTrapOptions : XUiController
 {
-	// Token: 0x17000F08 RID: 3848
-	// (get) Token: 0x06007F78 RID: 32632 RVA: 0x00307EDC File Offset: 0x003060DC
-	// (set) Token: 0x06007F79 RID: 32633 RVA: 0x00307EE4 File Offset: 0x003060E4
+	// Token: 0x17000F0B RID: 3851
+	// (get) Token: 0x06007F9E RID: 32670 RVA: 0x00309748 File Offset: 0x00307948
+	// (set) Token: 0x06007F9F RID: 32671 RVA: 0x00309750 File Offset: 0x00307950
 	public TileEntityPoweredRangedTrap TileEntity
 	{
 		get
@@ -20,16 +20,16 @@ public class XUiC_PowerRangedTrapOptions : XUiController
 		}
 	}
 
-	// Token: 0x17000F09 RID: 3849
-	// (get) Token: 0x06007F7A RID: 32634 RVA: 0x00307EED File Offset: 0x003060ED
-	// (set) Token: 0x06007F7B RID: 32635 RVA: 0x00307EF5 File Offset: 0x003060F5
+	// Token: 0x17000F0C RID: 3852
+	// (get) Token: 0x06007FA0 RID: 32672 RVA: 0x00309759 File Offset: 0x00307959
+	// (set) Token: 0x06007FA1 RID: 32673 RVA: 0x00309761 File Offset: 0x00307961
 	public XUiC_PowerRangedTrapWindowGroup Owner
 	{
 		get; [PublicizedFrom(EAccessModifier.Internal)]
 		set;
 	}
 
-	// Token: 0x06007F7C RID: 32636 RVA: 0x00307F00 File Offset: 0x00306100
+	// Token: 0x06007FA2 RID: 32674 RVA: 0x0030976C File Offset: 0x0030796C
 	public override void Init()
 	{
 		base.Init();
@@ -57,7 +57,7 @@ public class XUiC_PowerRangedTrapOptions : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007F7D RID: 32637 RVA: 0x00307FEC File Offset: 0x003061EC
+	// Token: 0x06007FA3 RID: 32675 RVA: 0x00309858 File Offset: 0x00307A58
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnTargetSelf_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -71,7 +71,7 @@ public class XUiC_PowerRangedTrapOptions : XUiController
 		this.TileEntity.TargetType &= -2;
 	}
 
-	// Token: 0x06007F7E RID: 32638 RVA: 0x00308048 File Offset: 0x00306248
+	// Token: 0x06007FA4 RID: 32676 RVA: 0x003098B4 File Offset: 0x00307AB4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnTargetAllies_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -85,7 +85,7 @@ public class XUiC_PowerRangedTrapOptions : XUiController
 		this.TileEntity.TargetType &= -3;
 	}
 
-	// Token: 0x06007F7F RID: 32639 RVA: 0x003080A4 File Offset: 0x003062A4
+	// Token: 0x06007FA5 RID: 32677 RVA: 0x00309910 File Offset: 0x00307B10
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnTargetStrangers_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -99,7 +99,7 @@ public class XUiC_PowerRangedTrapOptions : XUiController
 		this.TileEntity.TargetType &= -5;
 	}
 
-	// Token: 0x06007F80 RID: 32640 RVA: 0x00308100 File Offset: 0x00306300
+	// Token: 0x06007FA6 RID: 32678 RVA: 0x0030996C File Offset: 0x00307B6C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnTargetZombies_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -113,7 +113,7 @@ public class XUiC_PowerRangedTrapOptions : XUiController
 		this.TileEntity.TargetType &= -9;
 	}
 
-	// Token: 0x06007F81 RID: 32641 RVA: 0x0030815B File Offset: 0x0030635B
+	// Token: 0x06007FA7 RID: 32679 RVA: 0x003099C7 File Offset: 0x00307BC7
 	public override void Update(float _dt)
 	{
 		if (GameManager.Instance == null && GameManager.Instance.World == null)
@@ -127,7 +127,7 @@ public class XUiC_PowerRangedTrapOptions : XUiController
 		base.Update(_dt);
 	}
 
-	// Token: 0x06007F82 RID: 32642 RVA: 0x00308187 File Offset: 0x00306387
+	// Token: 0x06007FA8 RID: 32680 RVA: 0x003099F3 File Offset: 0x00307BF3
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -136,7 +136,7 @@ public class XUiC_PowerRangedTrapOptions : XUiController
 		this.tileEntity.SetModified();
 	}
 
-	// Token: 0x06007F83 RID: 32643 RVA: 0x003081AC File Offset: 0x003063AC
+	// Token: 0x06007FA9 RID: 32681 RVA: 0x00309A18 File Offset: 0x00307C18
 	public override void OnClose()
 	{
 		GameManager instance = GameManager.Instance;
@@ -150,7 +150,7 @@ public class XUiC_PowerRangedTrapOptions : XUiController
 		base.OnClose();
 	}
 
-	// Token: 0x06007F84 RID: 32644 RVA: 0x003081FC File Offset: 0x003063FC
+	// Token: 0x06007FAA RID: 32682 RVA: 0x00309A68 File Offset: 0x00307C68
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetupTargeting()
 	{
@@ -183,7 +183,7 @@ public class XUiC_PowerRangedTrapOptions : XUiController
 		}
 	}
 
-	// Token: 0x06007F85 RID: 32645 RVA: 0x0030836C File Offset: 0x0030656C
+	// Token: 0x06007FAB RID: 32683 RVA: 0x00309BD8 File Offset: 0x00307DD8
 	public Vector3i GetBlockPos()
 	{
 		if (this.TileEntity != null)
@@ -193,35 +193,35 @@ public class XUiC_PowerRangedTrapOptions : XUiController
 		return Vector3i.zero;
 	}
 
-	// Token: 0x04005EA8 RID: 24232
+	// Token: 0x04005EBD RID: 24253
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController windowIcon;
 
-	// Token: 0x04005EA9 RID: 24233
+	// Token: 0x04005EBE RID: 24254
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController pnlTargeting;
 
-	// Token: 0x04005EAA RID: 24234
+	// Token: 0x04005EBF RID: 24255
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController btnTargetSelf;
 
-	// Token: 0x04005EAB RID: 24235
+	// Token: 0x04005EC0 RID: 24256
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController btnTargetAllies;
 
-	// Token: 0x04005EAC RID: 24236
+	// Token: 0x04005EC1 RID: 24257
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController btnTargetStrangers;
 
-	// Token: 0x04005EAD RID: 24237
+	// Token: 0x04005EC2 RID: 24258
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController btnTargetZombies;
 
-	// Token: 0x04005EAE RID: 24238
+	// Token: 0x04005EC3 RID: 24259
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TileEntityPoweredRangedTrap tileEntity;
 
-	// Token: 0x04005EB0 RID: 24240
+	// Token: 0x04005EC5 RID: 24261
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float updateTime;
 }

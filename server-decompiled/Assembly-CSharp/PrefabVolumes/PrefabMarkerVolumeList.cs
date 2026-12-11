@@ -6,17 +6,17 @@ using System.Text;
 
 namespace PrefabVolumes
 {
-	// Token: 0x02001915 RID: 6421
+	// Token: 0x02001927 RID: 6439
 	public class PrefabMarkerVolumeList : PrefabVolumeListAbs<PrefabMarkerVolumeList, Marker>
 	{
-		// Token: 0x0600C5BF RID: 50623 RVA: 0x0048AA95 File Offset: 0x00488C95
+		// Token: 0x0600C62F RID: 50735 RVA: 0x0048DD79 File Offset: 0x0048BF79
 		public PrefabMarkerVolumeList(Prefab _owner)
 			: base(_owner)
 		{
 		}
 
-		// Token: 0x170018EC RID: 6380
-		// (get) Token: 0x0600C5C0 RID: 50624 RVA: 0x00080BF2 File Offset: 0x0007EDF2
+		// Token: 0x17001902 RID: 6402
+		// (get) Token: 0x0600C630 RID: 50736 RVA: 0x00080CE6 File Offset: 0x0007EEE6
 		public override PrefabVolumeAbs.EVolumeType VolumeType
 		{
 			get
@@ -25,8 +25,8 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x170018ED RID: 6381
-		// (get) Token: 0x0600C5C1 RID: 50625 RVA: 0x0048AA9E File Offset: 0x00488C9E
+		// Token: 0x17001903 RID: 6403
+		// (get) Token: 0x0600C631 RID: 50737 RVA: 0x0048DD82 File Offset: 0x0048BF82
 		public override SelectionCategory SelectionCategory
 		{
 			[PublicizedFrom(EAccessModifier.Protected)]
@@ -36,7 +36,7 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x0600C5C2 RID: 50626 RVA: 0x0048AAAC File Offset: 0x00488CAC
+		// Token: 0x0600C632 RID: 50738 RVA: 0x0048DD90 File Offset: 0x0048BF90
 		public override void ReadFromProperties(DynamicProperties _properties)
 		{
 			this.List.Clear();
@@ -138,7 +138,7 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x0600C5C3 RID: 50627 RVA: 0x0048AE0C File Offset: 0x0048900C
+		// Token: 0x0600C633 RID: 50739 RVA: 0x0048E0F0 File Offset: 0x0048C2F0
 		public override void WriteToProperties(DynamicProperties _properties)
 		{
 			StringBuilder stringBuilder = new StringBuilder();
@@ -196,7 +196,7 @@ namespace PrefabVolumes
 			_properties.Values.Remove("POIMarkerPartSpawnChance");
 		}
 
-		// Token: 0x0600C5C4 RID: 50628 RVA: 0x0048B114 File Offset: 0x00489314
+		// Token: 0x0600C634 RID: 50740 RVA: 0x0048E3F8 File Offset: 0x0048C5F8
 		[return: TupleElementNames(new string[] { "volumeIndex", "volume", "box" })]
 		public override ValueTuple<int, PrefabVolumeAbs, SelectionBox> AddNewVolume(string _prefabInstanceName, Vector3i _bbPos, Vector3i _startPos, Vector3i _size)
 		{
@@ -209,7 +209,7 @@ namespace PrefabVolumes
 			return new ValueTuple<int, PrefabVolumeAbs, SelectionBox>(item2, item, selectionBox);
 		}
 
-		// Token: 0x0600C5C5 RID: 50629 RVA: 0x0048B164 File Offset: 0x00489364
+		// Token: 0x0600C635 RID: 50741 RVA: 0x0048E448 File Offset: 0x0048C648
 		public override void SetVolume(PrefabInstance _prefabInstance, int _index, Marker _volumeSettings)
 		{
 			base.SetVolume(_prefabInstance, _index, _volumeSettings);
@@ -240,7 +240,7 @@ namespace PrefabVolumes
 			selectionBox2.FacingDirection = (float)num;
 		}
 
-		// Token: 0x0600C5C6 RID: 50630 RVA: 0x0048B208 File Offset: 0x00489408
+		// Token: 0x0600C636 RID: 50742 RVA: 0x0048E4EC File Offset: 0x0048C6EC
 		public override SelectionBox AddSelectionBox(Marker _volume, string _name, Vector3i _pos)
 		{
 			SelectionBox selectionBox = base.AddSelectionBox(_volume, _name, _pos);

@@ -2,16 +2,16 @@
 using System.Collections;
 using System.Collections.Generic;
 
-// Token: 0x020014BB RID: 5307
+// Token: 0x020014C0 RID: 5312
 public class ReadOnlyDictionaryWrapper<TKey, TValueIn, TValueOut> : IReadOnlyDictionary<TKey, TValueOut>, IEnumerable<KeyValuePair<TKey, TValueOut>>, IEnumerable, IReadOnlyCollection<KeyValuePair<TKey, TValueOut>> where TValueIn : TValueOut
 {
-	// Token: 0x0600A60C RID: 42508 RVA: 0x003DDB50 File Offset: 0x003DBD50
+	// Token: 0x0600A645 RID: 42565 RVA: 0x003E0214 File Offset: 0x003DE414
 	public ReadOnlyDictionaryWrapper(IReadOnlyDictionary<TKey, TValueIn> dict)
 	{
 		this.m_dict = dict;
 	}
 
-	// Token: 0x0600A60D RID: 42509 RVA: 0x003DDB5F File Offset: 0x003DBD5F
+	// Token: 0x0600A646 RID: 42566 RVA: 0x003E0223 File Offset: 0x003DE423
 	public IEnumerator<KeyValuePair<TKey, TValueOut>> GetEnumerator()
 	{
 		foreach (KeyValuePair<TKey, TValueIn> keyValuePair in this.m_dict)
@@ -28,15 +28,15 @@ public class ReadOnlyDictionaryWrapper<TKey, TValueIn, TValueOut> : IReadOnlyDic
 		yield break;
 	}
 
-	// Token: 0x0600A60E RID: 42510 RVA: 0x003DDB6E File Offset: 0x003DBD6E
+	// Token: 0x0600A647 RID: 42567 RVA: 0x003E0232 File Offset: 0x003DE432
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator System.Collections.IEnumerable.GetEnumerator()
 	{
 		return this.m_dict.GetEnumerator();
 	}
 
-	// Token: 0x170013AE RID: 5038
-	// (get) Token: 0x0600A60F RID: 42511 RVA: 0x003DDB7B File Offset: 0x003DBD7B
+	// Token: 0x170013B4 RID: 5044
+	// (get) Token: 0x0600A648 RID: 42568 RVA: 0x003E023F File Offset: 0x003DE43F
 	public int Count
 	{
 		get
@@ -45,13 +45,13 @@ public class ReadOnlyDictionaryWrapper<TKey, TValueIn, TValueOut> : IReadOnlyDic
 		}
 	}
 
-	// Token: 0x0600A610 RID: 42512 RVA: 0x003DDB88 File Offset: 0x003DBD88
+	// Token: 0x0600A649 RID: 42569 RVA: 0x003E024C File Offset: 0x003DE44C
 	public bool ContainsKey(TKey key)
 	{
 		return this.m_dict.ContainsKey(key);
 	}
 
-	// Token: 0x0600A611 RID: 42513 RVA: 0x003DDB98 File Offset: 0x003DBD98
+	// Token: 0x0600A64A RID: 42570 RVA: 0x003E025C File Offset: 0x003DE45C
 	public bool TryGetValue(TKey key, out TValueOut value)
 	{
 		TValueIn tvalueIn;
@@ -60,7 +60,7 @@ public class ReadOnlyDictionaryWrapper<TKey, TValueIn, TValueOut> : IReadOnlyDic
 		return flag;
 	}
 
-	// Token: 0x170013AF RID: 5039
+	// Token: 0x170013B5 RID: 5045
 	public TValueOut this[TKey key]
 	{
 		get
@@ -69,8 +69,8 @@ public class ReadOnlyDictionaryWrapper<TKey, TValueIn, TValueOut> : IReadOnlyDic
 		}
 	}
 
-	// Token: 0x170013B0 RID: 5040
-	// (get) Token: 0x0600A613 RID: 42515 RVA: 0x003DDBDC File Offset: 0x003DBDDC
+	// Token: 0x170013B6 RID: 5046
+	// (get) Token: 0x0600A64C RID: 42572 RVA: 0x003E02A0 File Offset: 0x003DE4A0
 	public IEnumerable<TKey> Keys
 	{
 		get
@@ -79,8 +79,8 @@ public class ReadOnlyDictionaryWrapper<TKey, TValueIn, TValueOut> : IReadOnlyDic
 		}
 	}
 
-	// Token: 0x170013B1 RID: 5041
-	// (get) Token: 0x0600A614 RID: 42516 RVA: 0x003DDBE9 File Offset: 0x003DBDE9
+	// Token: 0x170013B7 RID: 5047
+	// (get) Token: 0x0600A64D RID: 42573 RVA: 0x003E02AD File Offset: 0x003DE4AD
 	public IEnumerable<TValueOut> Values
 	{
 		get
@@ -95,7 +95,7 @@ public class ReadOnlyDictionaryWrapper<TKey, TValueIn, TValueOut> : IReadOnlyDic
 		}
 	}
 
-	// Token: 0x04007BC9 RID: 31689
+	// Token: 0x04007BED RID: 31725
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly IReadOnlyDictionary<TKey, TValueIn> m_dict;
 }

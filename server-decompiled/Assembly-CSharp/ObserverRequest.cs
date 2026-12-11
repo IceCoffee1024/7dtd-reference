@@ -1,12 +1,12 @@
 ﻿using System;
 
-// Token: 0x02000393 RID: 915
+// Token: 0x02000392 RID: 914
 public enum ObserverRequest
 {
-	// Token: 0x04001181 RID: 4481
+	// Token: 0x04001184 RID: 4484
 	None,
-	// Token: 0x04001182 RID: 4482
+	// Token: 0x04001185 RID: 4485
 	Start,
-	// Token: 0x04001183 RID: 4483
+	// Token: 0x04001186 RID: 4486
 	Stop
 }

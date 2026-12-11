@@ -7,13 +7,13 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockPlantGrowing : BlockPlant
 {
-	// Token: 0x0600087E RID: 2174 RVA: 0x0003BF25 File Offset: 0x0003A125
+	// Token: 0x06000883 RID: 2179 RVA: 0x0003BEBD File Offset: 0x0003A0BD
 	public BlockPlantGrowing()
 	{
 		this.fertileLevel = 5;
 	}
 
-	// Token: 0x0600087F RID: 2175 RVA: 0x0003BF54 File Offset: 0x0003A154
+	// Token: 0x06000884 RID: 2180 RVA: 0x0003BEEC File Offset: 0x0003A0EC
 	public override void LateInit()
 	{
 		base.LateInit();
@@ -80,7 +80,7 @@ public class BlockPlantGrowing : BlockPlant
 		this.IsRandomlyTick = false;
 	}
 
-	// Token: 0x06000880 RID: 2176 RVA: 0x0003C220 File Offset: 0x0003A420
+	// Token: 0x06000885 RID: 2181 RVA: 0x0003C1B8 File Offset: 0x0003A3B8
 	public override bool CanPlaceBlockAt(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, bool _bOmitCollideCheck = false)
 	{
 		if (GameManager.Instance.IsEditMode())
@@ -104,13 +104,13 @@ public class BlockPlantGrowing : BlockPlant
 		return true;
 	}
 
-	// Token: 0x06000881 RID: 2177 RVA: 0x0003C280 File Offset: 0x0003A480
+	// Token: 0x06000886 RID: 2182 RVA: 0x0003C218 File Offset: 0x0003A418
 	public override bool CanGrowOn(WorldBase _world, Vector3i _blockPos, BlockValue _blockValueOfPlant)
 	{
 		return this.fertileLevel == 0 || _world.GetBlock(_blockPos).Block.blockMaterial.FertileLevel >= this.fertileLevel;
 	}
 
-	// Token: 0x06000882 RID: 2178 RVA: 0x0003C2BB File Offset: 0x0003A4BB
+	// Token: 0x06000887 RID: 2183 RVA: 0x0003C253 File Offset: 0x0003A453
 	public override void PlaceBlock(WorldBase _world, BlockPlacement.Result _result, EntityAlive _ea)
 	{
 		base.PlaceBlock(_world, _result, _ea);
@@ -120,7 +120,7 @@ public class BlockPlantGrowing : BlockPlant
 		}
 	}
 
-	// Token: 0x06000883 RID: 2179 RVA: 0x0003C2FC File Offset: 0x0003A4FC
+	// Token: 0x06000888 RID: 2184 RVA: 0x0003C294 File Offset: 0x0003A494
 	public override void OnBlockAdded(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue, PlatformUserIdentifierAbs _addedByPlayer)
 	{
 		base.OnBlockAdded(_world, _chunk, _blockPos, _blockValue, _addedByPlayer);
@@ -139,7 +139,7 @@ public class BlockPlantGrowing : BlockPlant
 		}
 	}
 
-	// Token: 0x06000884 RID: 2180 RVA: 0x0003C364 File Offset: 0x0003A564
+	// Token: 0x06000889 RID: 2185 RVA: 0x0003C2FC File Offset: 0x0003A4FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void addScheduledTick(WorldBase _world, Vector3i _blockPos)
 	{
@@ -165,13 +165,13 @@ public class BlockPlantGrowing : BlockPlant
 		_world.GetWBT().AddScheduledBlockUpdate(_blockPos, this.blockID, (ulong)((long)num6));
 	}
 
-	// Token: 0x06000885 RID: 2181 RVA: 0x0003C3F3 File Offset: 0x0003A5F3
+	// Token: 0x0600088A RID: 2186 RVA: 0x0003C38B File Offset: 0x0003A58B
 	public override ulong GetTickRate()
 	{
 		return (ulong)(this.growthRate * BlockPlantGrowing.CropGrowthModifier * 20f * 60f);
 	}
 
-	// Token: 0x06000886 RID: 2182 RVA: 0x0003C410 File Offset: 0x0003A610
+	// Token: 0x0600088B RID: 2187 RVA: 0x0003C3A8 File Offset: 0x0003A5A8
 	public override bool UpdateTick(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, bool _bRandomTick, ulong _ticksIfLoaded, GameRandom _rnd)
 	{
 		if (this.nextPlant.isair)
@@ -244,7 +244,7 @@ public class BlockPlantGrowing : BlockPlant
 		return true;
 	}
 
-	// Token: 0x06000887 RID: 2183 RVA: 0x0003C6A0 File Offset: 0x0003A8A0
+	// Token: 0x0600088C RID: 2188 RVA: 0x0003C638 File Offset: 0x0003A838
 	public BlockValue ForceNextGrowStage(World _world, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		BlockValue block = _world.GetBlock(_blockPos + Vector3i.up);
@@ -281,7 +281,7 @@ public class BlockPlantGrowing : BlockPlant
 		return _blockValue;
 	}
 
-	// Token: 0x06000888 RID: 2184 RVA: 0x0003C821 File Offset: 0x0003AA21
+	// Token: 0x0600088D RID: 2189 RVA: 0x0003C7B9 File Offset: 0x0003A9B9
 	public override void OnBlockRemoved(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		base.OnBlockRemoved(_world, _chunk, _blockPos, _blockValue);
@@ -291,82 +291,82 @@ public class BlockPlantGrowing : BlockPlant
 		}
 	}
 
-	// Token: 0x04000966 RID: 2406
+	// Token: 0x04000968 RID: 2408
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public const string PropPlantGrowing = "PlantGrowing";
 
-	// Token: 0x04000967 RID: 2407
+	// Token: 0x04000969 RID: 2409
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public const string PropNext = "Next";
 
-	// Token: 0x04000968 RID: 2408
+	// Token: 0x0400096A RID: 2410
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public const string PropGrowthRate = "GrowthRate";
 
-	// Token: 0x04000969 RID: 2409
+	// Token: 0x0400096B RID: 2411
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public const string PropGrowthDeviation = "GrowthDeviation";
 
-	// Token: 0x0400096A RID: 2410
+	// Token: 0x0400096C RID: 2412
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public const string PropFertileLevel = "FertileLevel";
 
-	// Token: 0x0400096B RID: 2411
+	// Token: 0x0400096D RID: 2413
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public const string PropGrowOnTop = "GrowOnTop";
 
-	// Token: 0x0400096C RID: 2412
+	// Token: 0x0400096E RID: 2414
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public const string PropIsGrowOnTopEnabled = "IsGrowOnTopEnabled";
 
-	// Token: 0x0400096D RID: 2413
+	// Token: 0x0400096F RID: 2415
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public const string PropLightLevelStay = "LightLevelStay";
 
-	// Token: 0x0400096E RID: 2414
+	// Token: 0x04000970 RID: 2416
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public const string PropLightLevelGrow = "LightLevelGrow";
 
-	// Token: 0x0400096F RID: 2415
+	// Token: 0x04000971 RID: 2417
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public const string PropIsRandom = "IsRandom";
 
-	// Token: 0x04000970 RID: 2416
+	// Token: 0x04000972 RID: 2418
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public const string PropGrowIfAnythinOnTop = "GrowIfAnythinOnTop";
 
-	// Token: 0x04000971 RID: 2417
+	// Token: 0x04000973 RID: 2419
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public BlockValue nextPlant;
 
-	// Token: 0x04000972 RID: 2418
+	// Token: 0x04000974 RID: 2420
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public BlockValue growOnTop;
 
-	// Token: 0x04000973 RID: 2419
+	// Token: 0x04000975 RID: 2421
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool bGrowOnTopEnabled;
 
-	// Token: 0x04000974 RID: 2420
+	// Token: 0x04000976 RID: 2422
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float growthRate;
 
-	// Token: 0x04000975 RID: 2421
+	// Token: 0x04000977 RID: 2423
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float growthDeviation = 0.25f;
 
-	// Token: 0x04000976 RID: 2422
+	// Token: 0x04000978 RID: 2424
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int lightLevelGrow = 8;
 
-	// Token: 0x04000977 RID: 2423
+	// Token: 0x04000979 RID: 2425
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool isPlantGrowingRandom = true;
 
-	// Token: 0x04000978 RID: 2424
+	// Token: 0x0400097A RID: 2426
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool isPlantGrowingIfAnythingOnTop = true;
 
-	// Token: 0x04000979 RID: 2425
+	// Token: 0x0400097B RID: 2427
 	public static float CropGrowthModifier = 1f;
 }

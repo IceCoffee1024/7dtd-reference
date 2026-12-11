@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x0200083E RID: 2110
+// Token: 0x0200083F RID: 2111
 [Preserve]
 public class NetPackagePOIMetadataRequest : NetPackage
 {
-	// Token: 0x17000694 RID: 1684
-	// (get) Token: 0x06003D7E RID: 15742 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000693 RID: 1683
+	// (get) Token: 0x06003D9D RID: 15773 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -15,24 +15,24 @@ public class NetPackagePOIMetadataRequest : NetPackage
 		}
 	}
 
-	// Token: 0x06003D7F RID: 15743 RVA: 0x0012B879 File Offset: 0x00129A79
+	// Token: 0x06003D9E RID: 15774 RVA: 0x0012BD11 File Offset: 0x00129F11
 	public NetPackagePOIMetadataRequest Setup()
 	{
 		return this;
 	}
 
-	// Token: 0x06003D80 RID: 15744 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06003D9F RID: 15775 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void read(PooledBinaryReader _br)
 	{
 	}
 
-	// Token: 0x06003D81 RID: 15745 RVA: 0x0017D267 File Offset: 0x0017B467
+	// Token: 0x06003DA0 RID: 15776 RVA: 0x0017DB13 File Offset: 0x0017BD13
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
 	}
 
-	// Token: 0x06003D82 RID: 15746 RVA: 0x0018778F File Offset: 0x0018598F
+	// Token: 0x06003DA1 RID: 15777 RVA: 0x0018803B File Offset: 0x0018623B
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		GameManager.Instance.GetDynamicPrefabDecorator().SendPOIMetadataToClient(base.Sender);

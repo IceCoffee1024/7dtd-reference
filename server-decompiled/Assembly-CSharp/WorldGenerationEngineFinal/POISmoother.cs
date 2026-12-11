@@ -3,16 +3,16 @@ using UnityEngine;
 
 namespace WorldGenerationEngineFinal
 {
-	// Token: 0x02001775 RID: 6005
+	// Token: 0x02001785 RID: 6021
 	public class POISmoother
 	{
-		// Token: 0x0600BA80 RID: 47744 RVA: 0x0044CF49 File Offset: 0x0044B149
+		// Token: 0x0600BAE6 RID: 47846 RVA: 0x0044FFC9 File Offset: 0x0044E1C9
 		public POISmoother(WorldBuilder _worldBuilder)
 		{
 			this.worldBuilder = _worldBuilder;
 		}
 
-		// Token: 0x0600BA81 RID: 47745 RVA: 0x0044CF58 File Offset: 0x0044B158
+		// Token: 0x0600BAE7 RID: 47847 RVA: 0x0044FFD8 File Offset: 0x0044E1D8
 		public void SmoothStreetTiles()
 		{
 			MicroStopwatch microStopwatch = new MicroStopwatch(true);
@@ -34,7 +34,7 @@ namespace WorldGenerationEngineFinal
 			Log.Out("POISmoother SmoothStreetTiles in {0}", new object[] { (float)microStopwatch.ElapsedMilliseconds * 0.001f });
 		}
 
-		// Token: 0x04008B37 RID: 35639
+		// Token: 0x04008B99 RID: 35737
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly WorldBuilder worldBuilder;
 	}

@@ -3,17 +3,17 @@ using Audio;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020005C9 RID: 1481
+// Token: 0x020005C8 RID: 1480
 [Preserve]
 public class ItemActionQuest : ItemAction
 {
-	// Token: 0x06003039 RID: 12345 RVA: 0x00134C8F File Offset: 0x00132E8F
+	// Token: 0x0600304E RID: 12366 RVA: 0x001351E7 File Offset: 0x001333E7
 	public override ItemActionData CreateModifierData(ItemInventoryData _invData, int _indexInEntityOfAction)
 	{
 		return new ItemActionQuest.MyInventoryData(_invData, _indexInEntityOfAction);
 	}
 
-	// Token: 0x0600303A RID: 12346 RVA: 0x00134C98 File Offset: 0x00132E98
+	// Token: 0x0600304F RID: 12367 RVA: 0x001351F0 File Offset: 0x001333F0
 	public override void ReadFrom(DynamicProperties _props)
 	{
 		base.ReadFrom(_props);
@@ -41,14 +41,14 @@ public class ItemActionQuest : ItemAction
 		this.Description = _props.Values["Description"];
 	}
 
-	// Token: 0x0600303B RID: 12347 RVA: 0x00134D4A File Offset: 0x00132F4A
+	// Token: 0x06003050 RID: 12368 RVA: 0x001352A2 File Offset: 0x001334A2
 	public override void StopHolding(ItemActionData _data)
 	{
 		base.StopHolding(_data);
 		((ItemActionQuest.MyInventoryData)_data).bQuestAccept = false;
 	}
 
-	// Token: 0x0600303C RID: 12348 RVA: 0x00134D60 File Offset: 0x00132F60
+	// Token: 0x06003051 RID: 12369 RVA: 0x001352B8 File Offset: 0x001334B8
 	public override void ExecuteAction(ItemActionData _actionData, bool _bReleased)
 	{
 		if (!_bReleased)
@@ -86,7 +86,7 @@ public class ItemActionQuest : ItemAction
 		}
 	}
 
-	// Token: 0x0600303D RID: 12349 RVA: 0x00134EB4 File Offset: 0x001330B4
+	// Token: 0x06003052 RID: 12370 RVA: 0x0013540C File Offset: 0x0013360C
 	public override bool ExecuteInstantAction(EntityAlive ent, ItemStack stack, bool isHeldItem, XUiC_ItemStack stackController)
 	{
 		if (this.soundStart != null)
@@ -122,14 +122,14 @@ public class ItemActionQuest : ItemAction
 		return true;
 	}
 
-	// Token: 0x0600303E RID: 12350 RVA: 0x00134FA4 File Offset: 0x001331A4
+	// Token: 0x06003053 RID: 12371 RVA: 0x001354FC File Offset: 0x001336FC
 	public override bool IsActionRunning(ItemActionData _actionData)
 	{
 		ItemActionQuest.MyInventoryData myInventoryData = (ItemActionQuest.MyInventoryData)_actionData;
 		return myInventoryData.bQuestAccept && Time.time - myInventoryData.lastUseTime < 2f * AnimationDelayData.AnimationDelay[myInventoryData.invData.item.HoldType.Value].RayCast;
 	}
 
-	// Token: 0x0600303F RID: 12351 RVA: 0x00134FFC File Offset: 0x001331FC
+	// Token: 0x06003054 RID: 12372 RVA: 0x00135554 File Offset: 0x00133754
 	public override void OnHoldingUpdate(ItemActionData _actionData)
 	{
 		ItemActionQuest.MyInventoryData myInventoryData = (ItemActionQuest.MyInventoryData)_actionData;
@@ -171,26 +171,26 @@ public class ItemActionQuest : ItemAction
 		}
 	}
 
-	// Token: 0x0400252C RID: 9516
+	// Token: 0x04002534 RID: 9524
 	public string QuestGiven;
 
-	// Token: 0x0400252D RID: 9517
+	// Token: 0x04002535 RID: 9525
 	public new string Title;
 
-	// Token: 0x0400252E RID: 9518
+	// Token: 0x04002536 RID: 9526
 	public new string Description;
 
-	// Token: 0x020005CA RID: 1482
+	// Token: 0x020005C9 RID: 1481
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class MyInventoryData : ItemActionAttackData
 	{
-		// Token: 0x06003041 RID: 12353 RVA: 0x0012BE18 File Offset: 0x0012A018
+		// Token: 0x06003056 RID: 12374 RVA: 0x0012C2B0 File Offset: 0x0012A4B0
 		public MyInventoryData(ItemInventoryData _invData, int _indexInEntityOfAction)
 			: base(_invData, _indexInEntityOfAction)
 		{
 		}
 
-		// Token: 0x0400252F RID: 9519
+		// Token: 0x04002537 RID: 9527
 		public bool bQuestAccept;
 	}
 }

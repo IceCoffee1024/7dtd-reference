@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F12 RID: 3858
+// Token: 0x02000F14 RID: 3860
 [Preserve]
 public class XUiC_CollectorFuelWindow : XUiController
 {
-	// Token: 0x06007847 RID: 30791 RVA: 0x002D8E47 File Offset: 0x002D7047
+	// Token: 0x0600786C RID: 30828 RVA: 0x002DA523 File Offset: 0x002D8723
 	public override void Init()
 	{
 		base.Init();
@@ -16,14 +16,14 @@ public class XUiC_CollectorFuelWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007848 RID: 30792 RVA: 0x002D8E6F File Offset: 0x002D706F
+	// Token: 0x0600786D RID: 30829 RVA: 0x002DA54B File Offset: 0x002D874B
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		base.RefreshBindings();
 	}
 
-	// Token: 0x06007849 RID: 30793 RVA: 0x002D8E7D File Offset: 0x002D707D
+	// Token: 0x0600786E RID: 30830 RVA: 0x002DA559 File Offset: 0x002D8759
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -35,7 +35,7 @@ public class XUiC_CollectorFuelWindow : XUiController
 		}
 	}
 
-	// Token: 0x0600784A RID: 30794 RVA: 0x002D8EB0 File Offset: 0x002D70B0
+	// Token: 0x0600786F RID: 30831 RVA: 0x002DA58C File Offset: 0x002D878C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -47,7 +47,7 @@ public class XUiC_CollectorFuelWindow : XUiController
 		return base.GetBindingValueInternal(ref _value, _bindingName);
 	}
 
-	// Token: 0x04005939 RID: 22841
+	// Token: 0x0400594E RID: 22862
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_CollectorFuelGrid fuelGrid;
 }

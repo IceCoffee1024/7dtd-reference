@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
-// Token: 0x02000AFD RID: 2813
+// Token: 0x02000AFF RID: 2815
 public class EntitySpawner
 {
 	// Token: 0x1700092F RID: 2351
-	// (get) Token: 0x0600536E RID: 21358 RVA: 0x00200E1B File Offset: 0x001FF01B
+	// (get) Token: 0x06005391 RID: 21393 RVA: 0x00201933 File Offset: 0x001FFB33
 	public int CurrentWave
 	{
 		get
@@ -16,7 +16,7 @@ public class EntitySpawner
 		}
 	}
 
-	// Token: 0x0600536F RID: 21359 RVA: 0x00200E23 File Offset: 0x001FF023
+	// Token: 0x06005392 RID: 21394 RVA: 0x0020193B File Offset: 0x001FFB3B
 	public static int ModifySpawnCountByGameDifficulty(int count)
 	{
 		if (!EntityFactory.EnemySpawnMode)
@@ -26,7 +26,7 @@ public class EntitySpawner
 		return count;
 	}
 
-	// Token: 0x06005370 RID: 21360 RVA: 0x00200E30 File Offset: 0x001FF030
+	// Token: 0x06005393 RID: 21395 RVA: 0x00201948 File Offset: 0x001FFB48
 	public EntitySpawner()
 	{
 		this.position = Vector3i.zero;
@@ -47,7 +47,7 @@ public class EntitySpawner
 		this.entityIdSpawned = plist;
 	}
 
-	// Token: 0x06005371 RID: 21361 RVA: 0x00200EE8 File Offset: 0x001FF0E8
+	// Token: 0x06005394 RID: 21396 RVA: 0x00201A00 File Offset: 0x001FFC00
 	public EntitySpawner(string _esClassname, Vector3i _position, Vector3i _size, int _triggerDiameter, ICollection<int> _entityIdsAlreadySpawned = null)
 		: this()
 	{
@@ -62,13 +62,13 @@ public class EntitySpawner
 		this.timeDelayBetweenSpawns = (EntitySpawnerClass.list.ContainsKey(this.entitySpawnerClassName) ? EntitySpawnerClass.list[this.entitySpawnerClassName].Day(0).delayBetweenSpawns : 0f);
 	}
 
-	// Token: 0x06005372 RID: 21362 RVA: 0x00200F63 File Offset: 0x001FF163
+	// Token: 0x06005395 RID: 21397 RVA: 0x00201A7B File Offset: 0x001FFC7B
 	public ICollection<int> GetEntityIdsSpaned()
 	{
 		return this.entityIdSpawned;
 	}
 
-	// Token: 0x06005373 RID: 21363 RVA: 0x00200F6C File Offset: 0x001FF16C
+	// Token: 0x06005396 RID: 21398 RVA: 0x00201A84 File Offset: 0x001FFC84
 	public void Write(BinaryWriter _bw)
 	{
 		_bw.Write(3);
@@ -91,7 +91,7 @@ public class EntitySpawner
 		_bw.Write(this.bCaveSpawn);
 	}
 
-	// Token: 0x06005374 RID: 21364 RVA: 0x00201074 File Offset: 0x001FF274
+	// Token: 0x06005397 RID: 21399 RVA: 0x00201B8C File Offset: 0x001FFD8C
 	public void Read(BinaryReader _br)
 	{
 		byte b = _br.ReadByte();
@@ -129,7 +129,7 @@ public class EntitySpawner
 		}
 	}
 
-	// Token: 0x06005375 RID: 21365 RVA: 0x002011B8 File Offset: 0x001FF3B8
+	// Token: 0x06005398 RID: 21400 RVA: 0x00201CD0 File Offset: 0x001FFED0
 	public void Spawn(World _world, int _day, bool _bSpawnEnemies)
 	{
 		if (!AIDirector.CanSpawn(1f))
@@ -197,13 +197,13 @@ public class EntitySpawner
 		}, null, null);
 	}
 
-	// Token: 0x06005376 RID: 21366 RVA: 0x0020121A File Offset: 0x001FF41A
+	// Token: 0x06005399 RID: 21401 RVA: 0x00201D32 File Offset: 0x001FFF32
 	public void ResetSpawner()
 	{
 		this.resetRuntimeVariables();
 	}
 
-	// Token: 0x06005377 RID: 21367 RVA: 0x00201222 File Offset: 0x001FF422
+	// Token: 0x0600539A RID: 21402 RVA: 0x00201D3A File Offset: 0x001FFF3A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void resetRuntimeVariables()
 	{
@@ -215,7 +215,7 @@ public class EntitySpawner
 		this.numberToSpawnThisWave = 0;
 	}
 
-	// Token: 0x06005378 RID: 21368 RVA: 0x0020125C File Offset: 0x001FF45C
+	// Token: 0x0600539B RID: 21403 RVA: 0x00201D74 File Offset: 0x001FFF74
 	public void SpawnManually(World _world, int _day, bool _bSpawnEnemyEntities, EntitySpawner.ES_CheckSpawnPrecondition _checkSpawnPrecondition, EntitySpawner.ES_GetSpawnPosition _getSpawnPosition, EntitySpawner.ES_ModifySpawnCount _checkSpawnCount, List<Entity> _spawned)
 	{
 		if (this.entitySpawnerClassName == null)
@@ -376,73 +376,73 @@ public class EntitySpawner
 		}
 	}
 
-	// Token: 0x0400413A RID: 16698
+	// Token: 0x0400414E RID: 16718
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cFileVersion = 3;
 
-	// Token: 0x0400413B RID: 16699
+	// Token: 0x0400414F RID: 16719
 	public Vector3i position;
 
-	// Token: 0x0400413C RID: 16700
+	// Token: 0x04004150 RID: 16720
 	public Vector3i size;
 
-	// Token: 0x0400413D RID: 16701
+	// Token: 0x04004151 RID: 16721
 	public int triggerDiameter;
 
-	// Token: 0x0400413E RID: 16702
+	// Token: 0x04004152 RID: 16722
 	public string entitySpawnerClassName;
 
-	// Token: 0x0400413F RID: 16703
+	// Token: 0x04004153 RID: 16723
 	public bool bCaveSpawn;
 
-	// Token: 0x04004140 RID: 16704
+	// Token: 0x04004154 RID: 16724
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int totalSpawnedThisWave;
 
-	// Token: 0x04004141 RID: 16705
+	// Token: 0x04004155 RID: 16725
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float timeDelayToNextWave;
 
-	// Token: 0x04004142 RID: 16706
+	// Token: 0x04004156 RID: 16726
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float timeDelayBetweenSpawns;
 
-	// Token: 0x04004143 RID: 16707
+	// Token: 0x04004157 RID: 16727
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public ulong worldTimeNextWave;
 
-	// Token: 0x04004144 RID: 16708
+	// Token: 0x04004158 RID: 16728
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public PList<int> entityIdSpawned;
 
-	// Token: 0x04004145 RID: 16709
+	// Token: 0x04004159 RID: 16729
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int currentWave;
 
-	// Token: 0x04004146 RID: 16710
+	// Token: 0x0400415A RID: 16730
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int lastDaySpawnCalled;
 
-	// Token: 0x04004147 RID: 16711
+	// Token: 0x0400415B RID: 16731
 	public int numberToSpawnThisWave;
 
-	// Token: 0x04004148 RID: 16712
+	// Token: 0x0400415C RID: 16732
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float lastTimeSpawnCalled;
 
-	// Token: 0x04004149 RID: 16713
+	// Token: 0x0400415D RID: 16733
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int lastClassId;
 
-	// Token: 0x02000AFE RID: 2814
-	// (Invoke) Token: 0x0600537A RID: 21370
+	// Token: 0x02000B00 RID: 2816
+	// (Invoke) Token: 0x0600539D RID: 21405
 	public delegate bool ES_CheckSpawnPrecondition(EntitySpawner _es, out EntityPlayer _outPlayerToAttack);
 
-	// Token: 0x02000AFF RID: 2815
-	// (Invoke) Token: 0x0600537E RID: 21374
+	// Token: 0x02000B01 RID: 2817
+	// (Invoke) Token: 0x060053A1 RID: 21409
 	public delegate bool ES_GetSpawnPosition(EntitySpawner _es, EntityPlayer _inPlayerToAttack, out EntityPlayer _outPlayerToAttack, out Vector3 _pos);
 
-	// Token: 0x02000B00 RID: 2816
-	// (Invoke) Token: 0x06005382 RID: 21378
+	// Token: 0x02000B02 RID: 2818
+	// (Invoke) Token: 0x060053A5 RID: 21413
 	public delegate int ES_ModifySpawnCount(EntitySpawner _es, int spawnCount);
 }

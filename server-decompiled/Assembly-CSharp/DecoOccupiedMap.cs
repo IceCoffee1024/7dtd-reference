@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
-// Token: 0x02000C39 RID: 3129
+// Token: 0x02000C3A RID: 3130
 public class DecoOccupiedMap
 {
-	// Token: 0x06005EDE RID: 24286 RVA: 0x00252FB8 File Offset: 0x002511B8
+	// Token: 0x06005EFF RID: 24319 RVA: 0x0025433C File Offset: 0x0025253C
 	public DecoOccupiedMap(int _worldWidth, int _worldHeight)
 	{
 		this.width = _worldWidth;
@@ -16,14 +16,14 @@ public class DecoOccupiedMap
 		this.occupiedMap = new EnumDecoOccupied[this.width * this.height];
 	}
 
-	// Token: 0x06005EDF RID: 24287 RVA: 0x0025300D File Offset: 0x0025120D
+	// Token: 0x06005F00 RID: 24320 RVA: 0x00254391 File Offset: 0x00252591
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public EnumDecoOccupied Get(int _offs)
 	{
 		return this.occupiedMap[_offs];
 	}
 
-	// Token: 0x06005EE0 RID: 24288 RVA: 0x00253018 File Offset: 0x00251218
+	// Token: 0x06005F01 RID: 24321 RVA: 0x0025439C File Offset: 0x0025259C
 	public EnumDecoOccupied Get(int _x, int _z)
 	{
 		int num = DecoManager.CheckPosition(this.width, this.height, _x, _z);
@@ -34,13 +34,13 @@ public class DecoOccupiedMap
 		return EnumDecoOccupied.NoneAllowed;
 	}
 
-	// Token: 0x06005EE1 RID: 24289 RVA: 0x00253047 File Offset: 0x00251247
+	// Token: 0x06005F02 RID: 24322 RVA: 0x002543CB File Offset: 0x002525CB
 	public void Set(int _offs, EnumDecoOccupied _v)
 	{
 		this.occupiedMap[_offs] = _v;
 	}
 
-	// Token: 0x06005EE2 RID: 24290 RVA: 0x00253054 File Offset: 0x00251254
+	// Token: 0x06005F03 RID: 24323 RVA: 0x002543D8 File Offset: 0x002525D8
 	public void Set(int _x, int _z, EnumDecoOccupied _v)
 	{
 		int num = DecoManager.CheckPosition(this.width, this.height, _x, _z);
@@ -50,7 +50,7 @@ public class DecoOccupiedMap
 		}
 	}
 
-	// Token: 0x06005EE3 RID: 24291 RVA: 0x00253084 File Offset: 0x00251284
+	// Token: 0x06005F04 RID: 24324 RVA: 0x00254408 File Offset: 0x00252608
 	public bool CheckArea(int _x, int _z, EnumDecoOccupied _v, int _rectSizeX, int _rectSizeZ)
 	{
 		int num = DecoManager.CheckPosition(this.width, this.height, _x, _z);
@@ -77,7 +77,7 @@ public class DecoOccupiedMap
 		return false;
 	}
 
-	// Token: 0x06005EE4 RID: 24292 RVA: 0x002530F0 File Offset: 0x002512F0
+	// Token: 0x06005F05 RID: 24325 RVA: 0x00254474 File Offset: 0x00252674
 	public void SetArea(int _x, int _z, EnumDecoOccupied _v, int _rectSizeX, int _rectSizeZ)
 	{
 		int num = _x + this.widthHalf + (_z + this.heightHalf) * this.width;
@@ -102,13 +102,13 @@ public class DecoOccupiedMap
 		}
 	}
 
-	// Token: 0x06005EE5 RID: 24293 RVA: 0x00253169 File Offset: 0x00251369
+	// Token: 0x06005F06 RID: 24326 RVA: 0x002544ED File Offset: 0x002526ED
 	public EnumDecoOccupied[] GetData()
 	{
 		return this.occupiedMap;
 	}
 
-	// Token: 0x06005EE6 RID: 24294 RVA: 0x00253174 File Offset: 0x00251374
+	// Token: 0x06005F07 RID: 24327 RVA: 0x002544F8 File Offset: 0x002526F8
 	public void SaveAsTexture(string path, bool includeFlatAreas = false, List<FlatArea> flatAreas = null)
 	{
 		Color32[] array = new Color32[this.occupiedMap.Length];
@@ -190,23 +190,23 @@ public class DecoOccupiedMap
 		global::UnityEngine.Object.Destroy(texture2D);
 	}
 
-	// Token: 0x040049F5 RID: 18933
+	// Token: 0x04004A08 RID: 18952
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EnumDecoOccupied[] occupiedMap;
 
-	// Token: 0x040049F6 RID: 18934
+	// Token: 0x04004A09 RID: 18953
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int width;
 
-	// Token: 0x040049F7 RID: 18935
+	// Token: 0x04004A0A RID: 18954
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int height;
 
-	// Token: 0x040049F8 RID: 18936
+	// Token: 0x04004A0B RID: 18955
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int widthHalf;
 
-	// Token: 0x040049F9 RID: 18937
+	// Token: 0x04004A0C RID: 18956
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int heightHalf;
 }

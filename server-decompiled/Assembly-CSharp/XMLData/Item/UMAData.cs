@@ -7,12 +7,12 @@ using XMLData.Parsers;
 
 namespace XMLData.Item
 {
-	// Token: 0x0200167E RID: 5758
+	// Token: 0x02001683 RID: 5763
 	public class UMAData : IXMLData
 	{
-		// Token: 0x170015D9 RID: 5593
-		// (get) Token: 0x0600B4AA RID: 46250 RVA: 0x004396E3 File Offset: 0x004378E3
-		// (set) Token: 0x0600B4AB RID: 46251 RVA: 0x004396EB File Offset: 0x004378EB
+		// Token: 0x170015DF RID: 5599
+		// (get) Token: 0x0600B4E3 RID: 46307 RVA: 0x0043BECF File Offset: 0x0043A0CF
+		// (set) Token: 0x0600B4E4 RID: 46308 RVA: 0x0043BED7 File Offset: 0x0043A0D7
 		public DataItem<string> Mesh
 		{
 			get
@@ -25,9 +25,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015DA RID: 5594
-		// (get) Token: 0x0600B4AC RID: 46252 RVA: 0x004396F4 File Offset: 0x004378F4
-		// (set) Token: 0x0600B4AD RID: 46253 RVA: 0x004396FC File Offset: 0x004378FC
+		// Token: 0x170015E0 RID: 5600
+		// (get) Token: 0x0600B4E5 RID: 46309 RVA: 0x0043BEE0 File Offset: 0x0043A0E0
+		// (set) Token: 0x0600B4E6 RID: 46310 RVA: 0x0043BEE8 File Offset: 0x0043A0E8
 		public DataItem<string> OverlayTints
 		{
 			get
@@ -40,9 +40,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015DB RID: 5595
-		// (get) Token: 0x0600B4AE RID: 46254 RVA: 0x00439705 File Offset: 0x00437905
-		// (set) Token: 0x0600B4AF RID: 46255 RVA: 0x0043970D File Offset: 0x0043790D
+		// Token: 0x170015E1 RID: 5601
+		// (get) Token: 0x0600B4E7 RID: 46311 RVA: 0x0043BEF1 File Offset: 0x0043A0F1
+		// (set) Token: 0x0600B4E8 RID: 46312 RVA: 0x0043BEF9 File Offset: 0x0043A0F9
 		public DataItem<string> Overlay
 		{
 			get
@@ -55,9 +55,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015DC RID: 5596
-		// (get) Token: 0x0600B4B0 RID: 46256 RVA: 0x00439716 File Offset: 0x00437916
-		// (set) Token: 0x0600B4B1 RID: 46257 RVA: 0x0043971E File Offset: 0x0043791E
+		// Token: 0x170015E2 RID: 5602
+		// (get) Token: 0x0600B4E9 RID: 46313 RVA: 0x0043BF02 File Offset: 0x0043A102
+		// (set) Token: 0x0600B4EA RID: 46314 RVA: 0x0043BF0A File Offset: 0x0043A10A
 		public DataItem<int> Layer
 		{
 			get
@@ -70,9 +70,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015DD RID: 5597
-		// (get) Token: 0x0600B4B2 RID: 46258 RVA: 0x00439727 File Offset: 0x00437927
-		// (set) Token: 0x0600B4B3 RID: 46259 RVA: 0x0043972F File Offset: 0x0043792F
+		// Token: 0x170015E3 RID: 5603
+		// (get) Token: 0x0600B4EB RID: 46315 RVA: 0x0043BF13 File Offset: 0x0043A113
+		// (set) Token: 0x0600B4EC RID: 46316 RVA: 0x0043BF1B File Offset: 0x0043A11B
 		public DataItem<string> UISlot
 		{
 			get
@@ -85,9 +85,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015DE RID: 5598
-		// (get) Token: 0x0600B4B4 RID: 46260 RVA: 0x00439738 File Offset: 0x00437938
-		// (set) Token: 0x0600B4B5 RID: 46261 RVA: 0x00439740 File Offset: 0x00437940
+		// Token: 0x170015E4 RID: 5604
+		// (get) Token: 0x0600B4ED RID: 46317 RVA: 0x0043BF24 File Offset: 0x0043A124
+		// (set) Token: 0x0600B4EE RID: 46318 RVA: 0x0043BF2C File Offset: 0x0043A12C
 		public DataItem<bool> ShowHair
 		{
 			get
@@ -100,40 +100,40 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x0600B4B6 RID: 46262 RVA: 0x0042E73B File Offset: 0x0042C93B
+		// Token: 0x0600B4EF RID: 46319 RVA: 0x00430F1B File Offset: 0x0042F11B
 		public List<IDataItem> GetDisplayValues(bool _recursive = true)
 		{
 			return new List<IDataItem>();
 		}
 
-		// Token: 0x0400877B RID: 34683
+		// Token: 0x0400879F RID: 34719
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pMesh;
 
-		// Token: 0x0400877C RID: 34684
+		// Token: 0x040087A0 RID: 34720
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pOverlayTints;
 
-		// Token: 0x0400877D RID: 34685
+		// Token: 0x040087A1 RID: 34721
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pOverlay;
 
-		// Token: 0x0400877E RID: 34686
+		// Token: 0x040087A2 RID: 34722
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<int> pLayer;
 
-		// Token: 0x0400877F RID: 34687
+		// Token: 0x040087A3 RID: 34723
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pUISlot;
 
-		// Token: 0x04008780 RID: 34688
+		// Token: 0x040087A4 RID: 34724
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<bool> pShowHair;
 
-		// Token: 0x0200167F RID: 5759
+		// Token: 0x02001684 RID: 5764
 		public static class Parser
 		{
-			// Token: 0x0600B4B8 RID: 46264 RVA: 0x0043974C File Offset: 0x0043794C
+			// Token: 0x0600B4F1 RID: 46321 RVA: 0x0043BF38 File Offset: 0x0043A138
 			public static UMAData Parse(PositionXmlElement _elem, Dictionary<PositionXmlElement, DataItem<ItemClass>> _updateLater)
 			{
 				string text = (_elem.HasAttribute("class") ? _elem.GetAttribute("class") : "UMAData");
@@ -337,7 +337,7 @@ namespace XMLData.Item
 				return umadata;
 			}
 
-			// Token: 0x04008781 RID: 34689
+			// Token: 0x040087A5 RID: 34725
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static Dictionary<string, Range<int>> knownAttributesMultiplicity = new Dictionary<string, Range<int>>
 			{

@@ -5,7 +5,7 @@ using System.Security.Cryptography;
 // Token: 0x0200076D RID: 1901
 public class AntiCheatEncryptionAuthServer
 {
-	// Token: 0x0600387D RID: 14461 RVA: 0x001724DF File Offset: 0x001706DF
+	// Token: 0x06003898 RID: 14488 RVA: 0x00172C57 File Offset: 0x00170E57
 	public void Start(AntiCheatEncryptionAuthServer.KeyExchangeCompleteDelegate completeDelegate, AntiCheatEncryptionAuthServer.KeyExchangeFailedDelegate failedDelegate)
 	{
 		this.OnExchangeCompleted = completeDelegate;
@@ -14,7 +14,7 @@ public class AntiCheatEncryptionAuthServer
 		ConnectionManager.OnClientDisconnected += this.OnClientDisconnected;
 	}
 
-	// Token: 0x0600387E RID: 14462 RVA: 0x0017250C File Offset: 0x0017070C
+	// Token: 0x06003899 RID: 14489 RVA: 0x00172C84 File Offset: 0x00170E84
 	public bool TryStartKeyExchange(ClientInfo clientInfo)
 	{
 		if (!AntiCheatEncryptionAuthServer.platformPublicKeys.ContainsKey(clientInfo.device))
@@ -27,7 +27,7 @@ public class AntiCheatEncryptionAuthServer
 		return true;
 	}
 
-	// Token: 0x0600387F RID: 14463 RVA: 0x00172570 File Offset: 0x00170770
+	// Token: 0x0600389A RID: 14490 RVA: 0x00172CE8 File Offset: 0x00170EE8
 	public void SendSharedKey(ClientInfo clientInfo, string exchangePublicKeyParamsXml, byte[] hash, byte[] signedHash)
 	{
 		string text;
@@ -72,7 +72,7 @@ public class AntiCheatEncryptionAuthServer
 		onExchangeFailed2(clientInfo, new GameUtils.KickPlayerData(GameUtils.EKickReason.EncryptionAgreementError, 0, default(DateTime), ""));
 	}
 
-	// Token: 0x06003880 RID: 14464 RVA: 0x001726F0 File Offset: 0x001708F0
+	// Token: 0x0600389B RID: 14491 RVA: 0x00172E68 File Offset: 0x00171068
 	public void CompleteKeyExchange(ClientInfo clientInfo, bool wasSuccessful)
 	{
 		IEncryptionModule encryptionModule;
@@ -112,20 +112,20 @@ public class AntiCheatEncryptionAuthServer
 		}
 	}
 
-	// Token: 0x06003881 RID: 14465 RVA: 0x001727CD File Offset: 0x001709CD
+	// Token: 0x0600389C RID: 14492 RVA: 0x00172F45 File Offset: 0x00171145
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnClientDisconnected(ClientInfo clientInfo)
 	{
 		this.CancelKeyExchange(clientInfo);
 	}
 
-	// Token: 0x06003882 RID: 14466 RVA: 0x001727D6 File Offset: 0x001709D6
+	// Token: 0x0600389D RID: 14493 RVA: 0x00172F4E File Offset: 0x0017114E
 	public void CancelKeyExchange(ClientInfo clientInfo)
 	{
 		this.pendingEncryptionModules.Remove(clientInfo);
 	}
 
-	// Token: 0x06003883 RID: 14467 RVA: 0x001727E5 File Offset: 0x001709E5
+	// Token: 0x0600389E RID: 14494 RVA: 0x00172F5D File Offset: 0x0017115D
 	public void Stop()
 	{
 		ConnectionManager.OnClientDisconnected -= this.OnClientDisconnected;
@@ -139,7 +139,7 @@ public class AntiCheatEncryptionAuthServer
 		this.OnExchangeFailed = null;
 	}
 
-	// Token: 0x04002E4E RID: 11854
+	// Token: 0x04002E5C RID: 11868
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Dictionary<ClientInfo.EDeviceType, string> platformPublicKeys = new Dictionary<ClientInfo.EDeviceType, string>
 	{
@@ -153,23 +153,23 @@ public class AntiCheatEncryptionAuthServer
 		}
 	};
 
-	// Token: 0x04002E4F RID: 11855
+	// Token: 0x04002E5D RID: 11869
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AntiCheatEncryptionAuthServer.KeyExchangeCompleteDelegate OnExchangeCompleted;
 
-	// Token: 0x04002E50 RID: 11856
+	// Token: 0x04002E5E RID: 11870
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AntiCheatEncryptionAuthServer.KeyExchangeFailedDelegate OnExchangeFailed;
 
-	// Token: 0x04002E51 RID: 11857
+	// Token: 0x04002E5F RID: 11871
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<ClientInfo, IEncryptionModule> pendingEncryptionModules;
 
 	// Token: 0x0200076E RID: 1902
-	// (Invoke) Token: 0x06003887 RID: 14471
+	// (Invoke) Token: 0x060038A2 RID: 14498
 	public delegate void KeyExchangeCompleteDelegate(ClientInfo clientInfo, IEncryptionModule encryptionModule);
 
 	// Token: 0x0200076F RID: 1903
-	// (Invoke) Token: 0x0600388B RID: 14475
+	// (Invoke) Token: 0x060038A6 RID: 14502
 	public delegate void KeyExchangeFailedDelegate(ClientInfo clientInfo, GameUtils.KickPlayerData reason);
 }

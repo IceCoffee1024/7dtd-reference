@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x020013B4 RID: 5044
+// Token: 0x020013B9 RID: 5049
 public class ArrayListMP<T> where T : new()
 {
-	// Token: 0x06009E99 RID: 40601 RVA: 0x003BFDCA File Offset: 0x003BDFCA
+	// Token: 0x06009ED2 RID: 40658 RVA: 0x003C2326 File Offset: 0x003C0526
 	public ArrayListMP(MemoryPooledArray<T> _pool, int _minSize = 0)
 	{
 		this.pool = _pool;
@@ -14,7 +14,7 @@ public class ArrayListMP<T> where T : new()
 		}
 	}
 
-	// Token: 0x06009E9A RID: 40602 RVA: 0x003BFDF8 File Offset: 0x003BDFF8
+	// Token: 0x06009ED3 RID: 40659 RVA: 0x003C2354 File Offset: 0x003C0554
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public ~ArrayListMP()
 	{
@@ -25,7 +25,7 @@ public class ArrayListMP<T> where T : new()
 		}
 	}
 
-	// Token: 0x06009E9B RID: 40603 RVA: 0x003BFE40 File Offset: 0x003BE040
+	// Token: 0x06009ED4 RID: 40660 RVA: 0x003C239C File Offset: 0x003C059C
 	public void Add(T _item)
 	{
 		if (this.Items == null)
@@ -42,7 +42,7 @@ public class ArrayListMP<T> where T : new()
 		items[count] = _item;
 	}
 
-	// Token: 0x170012EE RID: 4846
+	// Token: 0x170012F4 RID: 4852
 	public T this[int idx]
 	{
 		get
@@ -55,7 +55,7 @@ public class ArrayListMP<T> where T : new()
 		}
 	}
 
-	// Token: 0x06009E9E RID: 40606 RVA: 0x003BFEC8 File Offset: 0x003BE0C8
+	// Token: 0x06009ED7 RID: 40663 RVA: 0x003C2424 File Offset: 0x003C0624
 	public void Clear()
 	{
 		this.Count = 0;
@@ -66,7 +66,7 @@ public class ArrayListMP<T> where T : new()
 		}
 	}
 
-	// Token: 0x06009E9F RID: 40607 RVA: 0x003BFEF4 File Offset: 0x003BE0F4
+	// Token: 0x06009ED8 RID: 40664 RVA: 0x003C2450 File Offset: 0x003C0650
 	public T[] ToArray()
 	{
 		if (this.Items == null)
@@ -78,13 +78,13 @@ public class ArrayListMP<T> where T : new()
 		return array;
 	}
 
-	// Token: 0x06009EA0 RID: 40608 RVA: 0x003BFF2F File Offset: 0x003BE12F
+	// Token: 0x06009ED9 RID: 40665 RVA: 0x003C248B File Offset: 0x003C068B
 	public void AddRange(T[] _range)
 	{
 		this.AddRange(_range, 0, _range.Length);
 	}
 
-	// Token: 0x06009EA1 RID: 40609 RVA: 0x003BFF3C File Offset: 0x003BE13C
+	// Token: 0x06009EDA RID: 40666 RVA: 0x003C2498 File Offset: 0x003C0698
 	public void AddRange(T[] _range, int _offs, int _count)
 	{
 		if (_range == null || _range.Length == 0)
@@ -103,7 +103,7 @@ public class ArrayListMP<T> where T : new()
 		this.Count += _count;
 	}
 
-	// Token: 0x06009EA2 RID: 40610 RVA: 0x003BFFC0 File Offset: 0x003BE1C0
+	// Token: 0x06009EDB RID: 40667 RVA: 0x003C251C File Offset: 0x003C071C
 	public int Alloc(int _count)
 	{
 		if (this.Items == null)
@@ -119,7 +119,7 @@ public class ArrayListMP<T> where T : new()
 		return count;
 	}
 
-	// Token: 0x06009EA3 RID: 40611 RVA: 0x003C002E File Offset: 0x003BE22E
+	// Token: 0x06009EDC RID: 40668 RVA: 0x003C258A File Offset: 0x003C078A
 	public void Grow(int newSize)
 	{
 		if (this.Items == null)
@@ -133,12 +133,12 @@ public class ArrayListMP<T> where T : new()
 		}
 	}
 
-	// Token: 0x04007866 RID: 30822
+	// Token: 0x0400788A RID: 30858
 	public readonly MemoryPooledArray<T> pool;
 
-	// Token: 0x04007867 RID: 30823
+	// Token: 0x0400788B RID: 30859
 	public T[] Items;
 
-	// Token: 0x04007868 RID: 30824
+	// Token: 0x0400788C RID: 30860
 	public int Count;
 }

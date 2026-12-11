@@ -4,14 +4,14 @@ using System.IO;
 
 namespace Platform.Shared
 {
-	// Token: 0x02001D13 RID: 7443
+	// Token: 0x02001D27 RID: 7463
 	public abstract class SaveGameIOProvider : IPlatformSaveGameIOProvider
 	{
-		// Token: 0x0600DC6C RID: 56428
+		// Token: 0x0600DCF2 RID: 56562
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public abstract string GetPath(SaveDataManagedPath path);
 
-		// Token: 0x0600DC6D RID: 56429 RVA: 0x004EA4A0 File Offset: 0x004E86A0
+		// Token: 0x0600DCF3 RID: 56563 RVA: 0x004EDFC0 File Offset: 0x004EC1C0
 		public void ManagedFileRead(SaveDataManagedPath path, Stream dest)
 		{
 			using (FileStream fileStream = File.OpenRead(this.GetPath(path)))
@@ -20,7 +20,7 @@ namespace Platform.Shared
 			}
 		}
 
-		// Token: 0x0600DC6E RID: 56430 RVA: 0x004EA4E0 File Offset: 0x004E86E0
+		// Token: 0x0600DCF4 RID: 56564 RVA: 0x004EE000 File Offset: 0x004EC200
 		public void ManagedFileWrite(SaveDataManagedPath path, Stream src)
 		{
 			using (FileStream fileStream = File.Open(this.GetPath(path), FileMode.Create, FileAccess.Write, FileShare.Read))
@@ -29,88 +29,88 @@ namespace Platform.Shared
 			}
 		}
 
-		// Token: 0x0600DC6F RID: 56431 RVA: 0x004EA524 File Offset: 0x004E8724
+		// Token: 0x0600DCF5 RID: 56565 RVA: 0x004EE044 File Offset: 0x004EC244
 		public void ManagedFileCopy(SaveDataManagedPath sourceFileName, SaveDataManagedPath destFileName, bool overwrite = false)
 		{
 			File.Copy(this.GetPath(sourceFileName), this.GetPath(destFileName), overwrite);
 		}
 
-		// Token: 0x0600DC70 RID: 56432 RVA: 0x004EA53A File Offset: 0x004E873A
+		// Token: 0x0600DCF6 RID: 56566 RVA: 0x004EE05A File Offset: 0x004EC25A
 		public void ManagedFileDelete(SaveDataManagedPath path)
 		{
 			File.Delete(this.GetPath(path));
 		}
 
-		// Token: 0x0600DC71 RID: 56433 RVA: 0x004EA548 File Offset: 0x004E8748
+		// Token: 0x0600DCF7 RID: 56567 RVA: 0x004EE068 File Offset: 0x004EC268
 		public bool ManagedFileExists(SaveDataManagedPath path)
 		{
 			return File.Exists(this.GetPath(path));
 		}
 
-		// Token: 0x0600DC72 RID: 56434 RVA: 0x004EA556 File Offset: 0x004E8756
+		// Token: 0x0600DCF8 RID: 56568 RVA: 0x004EE076 File Offset: 0x004EC276
 		public DateTime ManagedFileGetLastWriteTimeUtc(SaveDataManagedPath path)
 		{
 			return File.GetLastWriteTimeUtc(this.GetPath(path));
 		}
 
-		// Token: 0x0600DC73 RID: 56435 RVA: 0x004EA564 File Offset: 0x004E8764
+		// Token: 0x0600DCF9 RID: 56569 RVA: 0x004EE084 File Offset: 0x004EC284
 		public void ManagedFileMove(SaveDataManagedPath sourceFileName, SaveDataManagedPath destFileName)
 		{
 			File.Move(this.GetPath(sourceFileName), this.GetPath(destFileName));
 		}
 
-		// Token: 0x0600DC74 RID: 56436 RVA: 0x004EA579 File Offset: 0x004E8779
+		// Token: 0x0600DCFA RID: 56570 RVA: 0x004EE099 File Offset: 0x004EC299
 		public SdDirectoryInfo ManagedDirectoryCreateDirectory(SaveDataManagedPath path)
 		{
 			return new SdDirectoryInfo(Directory.CreateDirectory(this.GetPath(path)));
 		}
 
-		// Token: 0x0600DC75 RID: 56437 RVA: 0x004EA58C File Offset: 0x004E878C
+		// Token: 0x0600DCFB RID: 56571 RVA: 0x004EE0AC File Offset: 0x004EC2AC
 		public DateTime ManagedDirectoryGetLastWriteTimeUtc(SaveDataManagedPath path)
 		{
 			return Directory.GetLastWriteTimeUtc(this.GetPath(path));
 		}
 
-		// Token: 0x0600DC76 RID: 56438 RVA: 0x004EA59A File Offset: 0x004E879A
+		// Token: 0x0600DCFC RID: 56572 RVA: 0x004EE0BA File Offset: 0x004EC2BA
 		public bool ManagedDirectoryExists(SaveDataManagedPath path)
 		{
 			return Directory.Exists(this.GetPath(path));
 		}
 
-		// Token: 0x0600DC77 RID: 56439 RVA: 0x004EA5A8 File Offset: 0x004E87A8
+		// Token: 0x0600DCFD RID: 56573 RVA: 0x004EE0C8 File Offset: 0x004EC2C8
 		public IEnumerable<SaveDataManagedPath> ManagedDirectoryEnumerateDirectories(SaveDataManagedPath path, string searchPattern, SearchOption searchOption)
 		{
 			string path2 = this.GetPath(path);
 			return SaveGameProviderHelper.GetManagedPathsFromBaseAndSubPaths(path, path2, Directory.EnumerateDirectories(path2, searchPattern, searchOption));
 		}
 
-		// Token: 0x0600DC78 RID: 56440 RVA: 0x004EA5CC File Offset: 0x004E87CC
+		// Token: 0x0600DCFE RID: 56574 RVA: 0x004EE0EC File Offset: 0x004EC2EC
 		public IEnumerable<SaveDataManagedPath> ManagedDirectoryEnumerateFiles(SaveDataManagedPath path, string searchPattern, SearchOption searchOption)
 		{
 			string path2 = this.GetPath(path);
 			return SaveGameProviderHelper.GetManagedPathsFromBaseAndSubPaths(path, path2, Directory.EnumerateFiles(path2, searchPattern, searchOption));
 		}
 
-		// Token: 0x0600DC79 RID: 56441 RVA: 0x004EA5F0 File Offset: 0x004E87F0
+		// Token: 0x0600DCFF RID: 56575 RVA: 0x004EE110 File Offset: 0x004EC310
 		public IEnumerable<SaveDataManagedPath> ManagedDirectoryEnumerateFileSystemEntries(SaveDataManagedPath path, string searchPattern, SearchOption searchOption)
 		{
 			string path2 = this.GetPath(path);
 			return SaveGameProviderHelper.GetManagedPathsFromBaseAndSubPaths(path, path2, Directory.EnumerateFileSystemEntries(path2, searchPattern, searchOption));
 		}
 
-		// Token: 0x0600DC7A RID: 56442 RVA: 0x004EA614 File Offset: 0x004E8814
+		// Token: 0x0600DD00 RID: 56576 RVA: 0x004EE134 File Offset: 0x004EC334
 		public void ManagedDirectoryDelete(SaveDataManagedPath path, bool recursive)
 		{
 			Directory.Delete(this.GetPath(path), recursive);
 		}
 
-		// Token: 0x0600DC7B RID: 56443 RVA: 0x004EA623 File Offset: 0x004E8823
+		// Token: 0x0600DD01 RID: 56577 RVA: 0x004EE143 File Offset: 0x004EC343
 		public long ManagedFileInfoLength(SaveDataManagedPath path)
 		{
 			return new FileInfo(this.GetPath(path)).Length;
 		}
 
-		// Token: 0x0600DC7C RID: 56444 RVA: 0x004EA636 File Offset: 0x004E8836
+		// Token: 0x0600DD02 RID: 56578 RVA: 0x004EE156 File Offset: 0x004EC356
 		public IEnumerable<SdDirectoryInfo> ManagedDirectoryInfoEnumerateDirectories(SaveDataManagedPath path, string searchPattern, SearchOption searchOption)
 		{
 			string basePath = this.GetPath(path);
@@ -126,7 +126,7 @@ namespace Platform.Shared
 			yield break;
 		}
 
-		// Token: 0x0600DC7D RID: 56445 RVA: 0x004EA65B File Offset: 0x004E885B
+		// Token: 0x0600DD03 RID: 56579 RVA: 0x004EE17B File Offset: 0x004EC37B
 		public IEnumerable<SdFileInfo> ManagedDirectoryInfoEnumerateFiles(SaveDataManagedPath path, string searchPattern, SearchOption searchOption)
 		{
 			string basePath = this.GetPath(path);
@@ -142,7 +142,7 @@ namespace Platform.Shared
 			yield break;
 		}
 
-		// Token: 0x0600DC7E RID: 56446 RVA: 0x004EA680 File Offset: 0x004E8880
+		// Token: 0x0600DD04 RID: 56580 RVA: 0x004EE1A0 File Offset: 0x004EC3A0
 		public IEnumerable<SdFileSystemInfo> ManagedDirectoryInfoEnumerateFileSystemInfos(SaveDataManagedPath path, string searchPattern, SearchOption searchOption)
 		{
 			string basePath = this.GetPath(path);
@@ -171,7 +171,7 @@ namespace Platform.Shared
 			yield break;
 		}
 
-		// Token: 0x0600DC7F RID: 56447 RVA: 0x0000640C File Offset: 0x0000460C
+		// Token: 0x0600DD05 RID: 56581 RVA: 0x0000640C File Offset: 0x0000460C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public SaveGameIOProvider()
 		{

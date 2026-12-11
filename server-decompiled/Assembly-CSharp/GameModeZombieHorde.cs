@@ -2,29 +2,29 @@
 using System.Text;
 using UnityEngine.Scripting;
 
-// Token: 0x020011FC RID: 4604
+// Token: 0x02001201 RID: 4609
 [Preserve]
 public class GameModeZombieHorde : GameModeAbstract
 {
-	// Token: 0x060092F3 RID: 37619 RVA: 0x00376EF3 File Offset: 0x003750F3
+	// Token: 0x06009328 RID: 37672 RVA: 0x00378F9B File Offset: 0x0037719B
 	public override string GetName()
 	{
 		return "gmZombieHorde";
 	}
 
-	// Token: 0x060092F4 RID: 37620 RVA: 0x00376EFA File Offset: 0x003750FA
+	// Token: 0x06009329 RID: 37673 RVA: 0x00378FA2 File Offset: 0x003771A2
 	public override string GetDescription()
 	{
 		return "gmZombieHordeDesc";
 	}
 
-	// Token: 0x060092F5 RID: 37621 RVA: 0x000809D4 File Offset: 0x0007EBD4
+	// Token: 0x0600932A RID: 37674 RVA: 0x00080AC8 File Offset: 0x0007ECC8
 	public override int GetID()
 	{
 		return 4;
 	}
 
-	// Token: 0x060092F6 RID: 37622 RVA: 0x00376F04 File Offset: 0x00375104
+	// Token: 0x0600932B RID: 37675 RVA: 0x00378FAC File Offset: 0x003771AC
 	public override GameMode.ModeGamePref[] GetSupportedGamePrefsInfo()
 	{
 		return new GameMode.ModeGamePref[]
@@ -50,13 +50,13 @@ public class GameModeZombieHorde : GameModeAbstract
 		};
 	}
 
-	// Token: 0x060092F7 RID: 37623 RVA: 0x000809D4 File Offset: 0x0007EBD4
+	// Token: 0x0600932C RID: 37676 RVA: 0x00080AC8 File Offset: 0x0007ECC8
 	public override int GetRoundCount()
 	{
 		return 4;
 	}
 
-	// Token: 0x060092F8 RID: 37624 RVA: 0x003770B8 File Offset: 0x003752B8
+	// Token: 0x0600932D RID: 37677 RVA: 0x00379160 File Offset: 0x00377360
 	public override void Init()
 	{
 		base.Init();
@@ -76,7 +76,7 @@ public class GameModeZombieHorde : GameModeAbstract
 		GameStats.Set(EnumGameStats.EnemySpawnMode, GamePrefs.GetBool(EnumGamePrefs.EnemySpawnMode));
 	}
 
-	// Token: 0x060092F9 RID: 37625 RVA: 0x0037716C File Offset: 0x0037536C
+	// Token: 0x0600932E RID: 37678 RVA: 0x00379214 File Offset: 0x00377414
 	public override void StartRound(int _idx)
 	{
 		switch (_idx)
@@ -108,12 +108,12 @@ public class GameModeZombieHorde : GameModeAbstract
 		}
 	}
 
-	// Token: 0x060092FA RID: 37626 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600932F RID: 37679 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void EndRound(int _idx)
 	{
 	}
 
-	// Token: 0x060092FB RID: 37627 RVA: 0x00377210 File Offset: 0x00375410
+	// Token: 0x06009330 RID: 37680 RVA: 0x003792B8 File Offset: 0x003774B8
 	public override string GetAdditionalGameInfo(World _world)
 	{
 		if (GameStats.GetBool(EnumGameStats.TimeLimitActive) || GameStats.GetBool(EnumGameStats.DayLimitActive) || GameStats.GetBool(EnumGameStats.FragLimitActive))
@@ -145,6 +145,6 @@ public class GameModeZombieHorde : GameModeAbstract
 		return string.Empty;
 	}
 
-	// Token: 0x04006C79 RID: 27769
+	// Token: 0x04006C97 RID: 27799
 	public static readonly string TypeName = typeof(GameModeZombieHorde).Name;
 }

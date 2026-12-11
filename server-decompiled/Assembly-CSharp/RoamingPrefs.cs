@@ -2,19 +2,19 @@
 using System.IO;
 using Platform;
 
-// Token: 0x02000A23 RID: 2595
+// Token: 0x02000A25 RID: 2597
 public static class RoamingPrefs
 {
-	// Token: 0x17000864 RID: 2148
-	// (get) Token: 0x06004D5F RID: 19807 RVA: 0x001DD198 File Offset: 0x001DB398
-	// (set) Token: 0x06004D60 RID: 19808 RVA: 0x001DD19F File Offset: 0x001DB39F
+	// Token: 0x17000863 RID: 2147
+	// (get) Token: 0x06004D81 RID: 19841 RVA: 0x001DDCE0 File Offset: 0x001DBEE0
+	// (set) Token: 0x06004D82 RID: 19842 RVA: 0x001DDCE7 File Offset: 0x001DBEE7
 	public static PrefVersionStore Store
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x06004D61 RID: 19809 RVA: 0x001DD1A8 File Offset: 0x001DB3A8
+	// Token: 0x06004D83 RID: 19843 RVA: 0x001DDCF0 File Offset: 0x001DBEF0
 	public static void Init()
 	{
 		if (!PlatformManager.MultiPlatform.UserDataRoaming.IsSupported || !PlatformManager.MultiPlatform.UserDataRoaming.IsRoamingOptional)
@@ -41,13 +41,13 @@ public static class RoamingPrefs
 		Log.Out("[RoamingPrefs] initialized");
 	}
 
-	// Token: 0x06004D62 RID: 19810 RVA: 0x001DD2C8 File Offset: 0x001DB4C8
+	// Token: 0x06004D84 RID: 19844 RVA: 0x001DDE10 File Offset: 0x001DC010
 	public static void Destroy()
 	{
 		RoamingPrefs.Store = null;
 	}
 
-	// Token: 0x04003C3D RID: 15421
+	// Token: 0x04003C50 RID: 15440
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly EnumGamePrefs[] s_gamePrefs = new EnumGamePrefs[]
 	{

@@ -1,14 +1,14 @@
 ﻿using System;
 
-// Token: 0x02000C3E RID: 3134
+// Token: 0x02000C3F RID: 3135
 public enum EnumDecoAllowedSlope : byte
 {
-	// Token: 0x04004A07 RID: 18951
+	// Token: 0x04004A1A RID: 18970
 	Flat,
-	// Token: 0x04004A08 RID: 18952
+	// Token: 0x04004A1B RID: 18971
 	Sloped,
-	// Token: 0x04004A09 RID: 18953
+	// Token: 0x04004A1C RID: 18972
 	Steep,
-	// Token: 0x04004A0A RID: 18954
+	// Token: 0x04004A1D RID: 18973
 	Unused
 }

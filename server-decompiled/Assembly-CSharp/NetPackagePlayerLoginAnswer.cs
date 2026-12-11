@@ -4,12 +4,12 @@ using System.Text;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000837 RID: 2103
+// Token: 0x02000838 RID: 2104
 [Preserve]
 public class NetPackagePlayerLoginAnswer : NetPackage
 {
-	// Token: 0x1700068F RID: 1679
-	// (get) Token: 0x06003D54 RID: 15700 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x1700068E RID: 1678
+	// (get) Token: 0x06003D73 RID: 15731 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool FlushQueue
 	{
 		get
@@ -18,7 +18,7 @@ public class NetPackagePlayerLoginAnswer : NetPackage
 		}
 	}
 
-	// Token: 0x06003D55 RID: 15701 RVA: 0x00186E1A File Offset: 0x0018501A
+	// Token: 0x06003D74 RID: 15732 RVA: 0x001876C6 File Offset: 0x001858C6
 	public NetPackagePlayerLoginAnswer Setup(bool _bAllowed, string _data, PlatformLobbyId _platformLobbyId, [TupleElementNames(new string[] { "userId", "token" })] ValueTuple<PlatformUserIdentifierAbs, string> _platformUserAndToken, [TupleElementNames(new string[] { "userId", "token" })] ValueTuple<PlatformUserIdentifierAbs, string> _crossplatformUserAndToken)
 	{
 		this.bAllowed = _bAllowed;
@@ -30,7 +30,7 @@ public class NetPackagePlayerLoginAnswer : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003D56 RID: 15702 RVA: 0x00186E48 File Offset: 0x00185048
+	// Token: 0x06003D75 RID: 15733 RVA: 0x001876F4 File Offset: 0x001858F4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RecalcLength()
 	{
@@ -38,7 +38,7 @@ public class NetPackagePlayerLoginAnswer : NetPackage
 		this.length = 1 + this.data.GetBinaryWriterLength(utf) + this.platformLobbyId.GetWriteLength(utf) + this.platformUserAndToken.Item1.GetToStreamLength(utf, true) + (this.platformUserAndToken.Item2 ?? "").GetBinaryWriterLength(utf) + this.crossplatformUserAndToken.Item1.GetToStreamLength(utf, true) + (this.crossplatformUserAndToken.Item2 ?? "").GetBinaryWriterLength(utf);
 	}
 
-	// Token: 0x06003D57 RID: 15703 RVA: 0x00186ED8 File Offset: 0x001850D8
+	// Token: 0x06003D76 RID: 15734 RVA: 0x00187784 File Offset: 0x00185984
 	public override void read(PooledBinaryReader _br)
 	{
 		this.bAllowed = _br.ReadBoolean();
@@ -49,7 +49,7 @@ public class NetPackagePlayerLoginAnswer : NetPackage
 		this.RecalcLength();
 	}
 
-	// Token: 0x06003D58 RID: 15704 RVA: 0x00186F44 File Offset: 0x00185144
+	// Token: 0x06003D77 RID: 15735 RVA: 0x001877F0 File Offset: 0x001859F0
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -62,7 +62,7 @@ public class NetPackagePlayerLoginAnswer : NetPackage
 		_bw.Write(this.crossplatformUserAndToken.Item2 ?? "");
 	}
 
-	// Token: 0x06003D59 RID: 15705 RVA: 0x00186FD4 File Offset: 0x001851D4
+	// Token: 0x06003D78 RID: 15736 RVA: 0x00187880 File Offset: 0x00185A80
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (this.bAllowed)
@@ -73,8 +73,8 @@ public class NetPackagePlayerLoginAnswer : NetPackage
 		SingletonMonoBehaviour<ConnectionManager>.Instance.PlayerDenied(this.data);
 	}
 
-	// Token: 0x17000690 RID: 1680
-	// (get) Token: 0x06003D5A RID: 15706 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x1700068F RID: 1679
+	// (get) Token: 0x06003D79 RID: 15737 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -83,29 +83,29 @@ public class NetPackagePlayerLoginAnswer : NetPackage
 		}
 	}
 
-	// Token: 0x040031D7 RID: 12759
+	// Token: 0x040031E9 RID: 12777
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bAllowed;
 
-	// Token: 0x040031D8 RID: 12760
+	// Token: 0x040031EA RID: 12778
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string data;
 
-	// Token: 0x040031D9 RID: 12761
+	// Token: 0x040031EB RID: 12779
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PlatformLobbyId platformLobbyId;
 
-	// Token: 0x040031DA RID: 12762
+	// Token: 0x040031EC RID: 12780
 	[TupleElementNames(new string[] { "userId", "token" })]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ValueTuple<PlatformUserIdentifierAbs, string> platformUserAndToken;
 
-	// Token: 0x040031DB RID: 12763
+	// Token: 0x040031ED RID: 12781
 	[TupleElementNames(new string[] { "userId", "token" })]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ValueTuple<PlatformUserIdentifierAbs, string> crossplatformUserAndToken;
 
-	// Token: 0x040031DC RID: 12764
+	// Token: 0x040031EE RID: 12782
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int length;
 }

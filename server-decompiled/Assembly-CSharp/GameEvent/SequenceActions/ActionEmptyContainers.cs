@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A4C RID: 6732
+	// Token: 0x02001A5E RID: 6750
 	[Preserve]
 	public class ActionEmptyContainers : ActionBaseContainersAction
 	{
-		// Token: 0x0600CCE4 RID: 52452 RVA: 0x004AB238 File Offset: 0x004A9438
+		// Token: 0x0600CD54 RID: 52564 RVA: 0x004AE570 File Offset: 0x004AC770
 		public override bool CheckValidTileEntity(TileEntity te, out bool isEmpty)
 		{
 			TileEntityType tileEntityType = te.GetTileEntityType();
@@ -79,7 +79,7 @@ namespace GameEvent.SequenceActions
 			return false;
 		}
 
-		// Token: 0x0600CCE5 RID: 52453 RVA: 0x004AB358 File Offset: 0x004A9558
+		// Token: 0x0600CD55 RID: 52565 RVA: 0x004AE690 File Offset: 0x004AC890
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override bool HandleContainerAction(List<TileEntity> tileEntityList)
 		{
@@ -178,7 +178,7 @@ namespace GameEvent.SequenceActions
 			return flag;
 		}
 
-		// Token: 0x0600CCE6 RID: 52454 RVA: 0x004AB59C File Offset: 0x004A979C
+		// Token: 0x0600CD56 RID: 52566 RVA: 0x004AE8D4 File Offset: 0x004ACAD4
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -188,7 +188,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseBool(ActionEmptyContainers.PropIncludeTools, ref this.includeTools);
 		}
 
-		// Token: 0x0600CCE7 RID: 52455 RVA: 0x004AB5F4 File Offset: 0x004A97F4
+		// Token: 0x0600CD57 RID: 52567 RVA: 0x004AE92C File Offset: 0x004ACB2C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -206,35 +206,35 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009B6B RID: 39787
+		// Token: 0x04009BD6 RID: 39894
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool includeInputs;
 
-		// Token: 0x04009B6C RID: 39788
+		// Token: 0x04009BD7 RID: 39895
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool includeOutputs;
 
-		// Token: 0x04009B6D RID: 39789
+		// Token: 0x04009BD8 RID: 39896
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool includeFuel;
 
-		// Token: 0x04009B6E RID: 39790
+		// Token: 0x04009BD9 RID: 39897
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool includeTools;
 
-		// Token: 0x04009B6F RID: 39791
+		// Token: 0x04009BDA RID: 39898
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropIncludeInputs = "include_inputs";
 
-		// Token: 0x04009B70 RID: 39792
+		// Token: 0x04009BDB RID: 39899
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropIncludeOutputs = "include_outputs";
 
-		// Token: 0x04009B71 RID: 39793
+		// Token: 0x04009BDC RID: 39900
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropIncludeFuel = "include_fuel";
 
-		// Token: 0x04009B72 RID: 39794
+		// Token: 0x04009BDD RID: 39901
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropIncludeTools = "include_tools";
 	}

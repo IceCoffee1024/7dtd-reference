@@ -4,12 +4,12 @@ using System.Globalization;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020002B7 RID: 695
+// Token: 0x020002B6 RID: 694
 [Preserve]
 public class ConsoleCmdThirsty : ConsoleCmdAbstract
 {
-	// Token: 0x1700021E RID: 542
-	// (get) Token: 0x060013EB RID: 5099 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x1700021D RID: 541
+	// (get) Token: 0x060013F6 RID: 5110 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -18,14 +18,14 @@ public class ConsoleCmdThirsty : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x060013EC RID: 5100 RVA: 0x00079C44 File Offset: 0x00077E44
+	// Token: 0x060013F7 RID: 5111 RVA: 0x00079D34 File Offset: 0x00077F34
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "thirsty" };
 	}
 
-	// Token: 0x060013ED RID: 5101 RVA: 0x00079C54 File Offset: 0x00077E54
+	// Token: 0x060013F8 RID: 5112 RVA: 0x00079D44 File Offset: 0x00077F44
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		EntityPlayer primaryPlayer = GameManager.Instance.World.GetPrimaryPlayer();
@@ -40,7 +40,7 @@ public class ConsoleCmdThirsty : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x060013EE RID: 5102 RVA: 0x00079CCB File Offset: 0x00077ECB
+	// Token: 0x060013F9 RID: 5113 RVA: 0x00079DBB File Offset: 0x00077FBB
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{

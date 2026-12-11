@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A4E RID: 6734
+	// Token: 0x02001A60 RID: 6752
 	[Preserve]
 	public class ActionReplaceItemsContainers : ActionBaseContainersAction
 	{
-		// Token: 0x0600CCEE RID: 52462 RVA: 0x004AB77C File Offset: 0x004A997C
+		// Token: 0x0600CD5E RID: 52574 RVA: 0x004AEAB4 File Offset: 0x004ACCB4
 		public override bool CheckValidTileEntity(TileEntity te, out bool isEmpty)
 		{
 			isEmpty = true;
@@ -47,7 +47,7 @@ namespace GameEvent.SequenceActions
 			return false;
 		}
 
-		// Token: 0x0600CCEF RID: 52463 RVA: 0x004AB890 File Offset: 0x004A9A90
+		// Token: 0x0600CD5F RID: 52575 RVA: 0x004AEBC8 File Offset: 0x004ACDC8
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override bool HandleContainerAction(List<TileEntity> tileEntityList)
 		{
@@ -118,7 +118,7 @@ namespace GameEvent.SequenceActions
 			return flag;
 		}
 
-		// Token: 0x0600CCF0 RID: 52464 RVA: 0x004ABAE0 File Offset: 0x004A9CE0
+		// Token: 0x0600CD60 RID: 52576 RVA: 0x004AEE18 File Offset: 0x004AD018
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -128,7 +128,7 @@ namespace GameEvent.SequenceActions
 			this.fastItemTags = FastTags<TagGroup.Global>.Parse(this.itemTags);
 		}
 
-		// Token: 0x0600CCF1 RID: 52465 RVA: 0x004ABB38 File Offset: 0x004A9D38
+		// Token: 0x0600CD61 RID: 52577 RVA: 0x004AEE70 File Offset: 0x004AD070
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -145,29 +145,29 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009B73 RID: 39795
+		// Token: 0x04009BDE RID: 39902
 		public string ReplacedByItem = "";
 
-		// Token: 0x04009B74 RID: 39796
+		// Token: 0x04009BDF RID: 39903
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool includeOutputs;
 
-		// Token: 0x04009B75 RID: 39797
+		// Token: 0x04009BE0 RID: 39904
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string itemTags = "";
 
-		// Token: 0x04009B76 RID: 39798
+		// Token: 0x04009BE1 RID: 39905
 		public static string PropReplacedByItem = "replaced_by_item";
 
-		// Token: 0x04009B77 RID: 39799
+		// Token: 0x04009BE2 RID: 39906
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropIncludeOutputs = "include_outputs";
 
-		// Token: 0x04009B78 RID: 39800
+		// Token: 0x04009BE3 RID: 39907
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropItemTag = "items_tags";
 
-		// Token: 0x04009B79 RID: 39801
+		// Token: 0x04009BE4 RID: 39908
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public FastTags<TagGroup.Global> fastItemTags = FastTags<TagGroup.Global>.none;
 	}

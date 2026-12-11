@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Xml.Linq;
 
-// Token: 0x02000671 RID: 1649
+// Token: 0x02000670 RID: 1648
 public class TargetedCompareRequirementBase : RequirementBase
 {
-	// Token: 0x06003527 RID: 13607 RVA: 0x00160340 File Offset: 0x0015E540
+	// Token: 0x0600353E RID: 13630 RVA: 0x00160918 File Offset: 0x0015EB18
 	public override bool IsValid(MinEventParams _params)
 	{
 		if (!base.IsValid(_params))
@@ -33,7 +33,7 @@ public class TargetedCompareRequirementBase : RequirementBase
 		return this.target != null;
 	}
 
-	// Token: 0x06003528 RID: 13608 RVA: 0x001603D0 File Offset: 0x0015E5D0
+	// Token: 0x0600353F RID: 13631 RVA: 0x001609A8 File Offset: 0x0015EBA8
 	public override bool ParseXAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXAttribute(_attribute);
@@ -45,23 +45,23 @@ public class TargetedCompareRequirementBase : RequirementBase
 		return flag;
 	}
 
-	// Token: 0x04002B31 RID: 11057
+	// Token: 0x04002B3B RID: 11067
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public TargetedCompareRequirementBase.TargetTypes targetType;
 
-	// Token: 0x04002B32 RID: 11058
+	// Token: 0x04002B3C RID: 11068
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public EntityAlive target;
 
-	// Token: 0x02000672 RID: 1650
+	// Token: 0x02000671 RID: 1649
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public enum TargetTypes
 	{
-		// Token: 0x04002B34 RID: 11060
+		// Token: 0x04002B3E RID: 11070
 		self,
-		// Token: 0x04002B35 RID: 11061
+		// Token: 0x04002B3F RID: 11071
 		other,
-		// Token: 0x04002B36 RID: 11062
+		// Token: 0x04002B40 RID: 11072
 		instigator
 	}
 }

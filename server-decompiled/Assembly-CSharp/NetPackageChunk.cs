@@ -3,12 +3,12 @@ using System.IO;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020007C3 RID: 1987
+// Token: 0x020007C4 RID: 1988
 [Preserve]
 public class NetPackageChunk : NetPackage
 {
-	// Token: 0x17000639 RID: 1593
-	// (get) Token: 0x06003AF1 RID: 15089 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000638 RID: 1592
+	// (get) Token: 0x06003B10 RID: 15120 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override int Channel
 	{
 		get
@@ -17,8 +17,8 @@ public class NetPackageChunk : NetPackage
 		}
 	}
 
-	// Token: 0x1700063A RID: 1594
-	// (get) Token: 0x06003AF2 RID: 15090 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000639 RID: 1593
+	// (get) Token: 0x06003B11 RID: 15121 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool Compress
 	{
 		get
@@ -27,8 +27,8 @@ public class NetPackageChunk : NetPackage
 		}
 	}
 
-	// Token: 0x1700063B RID: 1595
-	// (get) Token: 0x06003AF3 RID: 15091 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x1700063A RID: 1594
+	// (get) Token: 0x06003B12 RID: 15122 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -37,7 +37,7 @@ public class NetPackageChunk : NetPackage
 		}
 	}
 
-	// Token: 0x06003AF4 RID: 15092 RVA: 0x0017DBDC File Offset: 0x0017BDDC
+	// Token: 0x06003B13 RID: 15123 RVA: 0x0017E488 File Offset: 0x0017C688
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public ~NetPackageChunk()
 	{
@@ -53,7 +53,7 @@ public class NetPackageChunk : NetPackage
 		}
 	}
 
-	// Token: 0x06003AF5 RID: 15093 RVA: 0x0017DC40 File Offset: 0x0017BE40
+	// Token: 0x06003B14 RID: 15124 RVA: 0x0017E4EC File Offset: 0x0017C6EC
 	public NetPackageChunk Setup(Chunk _chunk, bool _bOverwriteExisting = false)
 	{
 		this.chunk = _chunk;
@@ -67,7 +67,7 @@ public class NetPackageChunk : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003AF6 RID: 15094 RVA: 0x0017DCB0 File Offset: 0x0017BEB0
+	// Token: 0x06003B15 RID: 15125 RVA: 0x0017E55C File Offset: 0x0017C75C
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.bOverwriteExisting = _reader.ReadBoolean();
@@ -93,7 +93,7 @@ public class NetPackageChunk : NetPackage
 		}
 	}
 
-	// Token: 0x06003AF7 RID: 15095 RVA: 0x0017DD7C File Offset: 0x0017BF7C
+	// Token: 0x06003B16 RID: 15126 RVA: 0x0017E628 File Offset: 0x0017C828
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -112,7 +112,7 @@ public class NetPackageChunk : NetPackage
 		this.chunk = null;
 	}
 
-	// Token: 0x06003AF8 RID: 15096 RVA: 0x0017DE2C File Offset: 0x0017C02C
+	// Token: 0x06003B17 RID: 15127 RVA: 0x0017E6D8 File Offset: 0x0017C8D8
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -162,35 +162,35 @@ public class NetPackageChunk : NetPackage
 		}
 	}
 
-	// Token: 0x0400300C RID: 12300
+	// Token: 0x0400301E RID: 12318
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Chunk chunk;
 
-	// Token: 0x0400300D RID: 12301
+	// Token: 0x0400301F RID: 12319
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PooledMemoryStream serializedData;
 
-	// Token: 0x0400300E RID: 12302
+	// Token: 0x04003020 RID: 12320
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bOverwriteExisting;
 
-	// Token: 0x0400300F RID: 12303
+	// Token: 0x04003021 RID: 12321
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int dataLen;
 
-	// Token: 0x04003010 RID: 12304
+	// Token: 0x04003022 RID: 12322
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte[] data;
 
-	// Token: 0x04003011 RID: 12305
+	// Token: 0x04003023 RID: 12323
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int chunkX;
 
-	// Token: 0x04003012 RID: 12306
+	// Token: 0x04003024 RID: 12324
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int chunkY;
 
-	// Token: 0x04003013 RID: 12307
+	// Token: 0x04003025 RID: 12325
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int chunkZ;
 }

@@ -3,10 +3,10 @@ using XMLData.Exceptions;
 
 namespace XMLData.Parsers
 {
-	// Token: 0x02001684 RID: 5764
+	// Token: 0x02001689 RID: 5769
 	public static class floatParser
 	{
-		// Token: 0x0600B4C3 RID: 46275 RVA: 0x0043A0E4 File Offset: 0x004382E4
+		// Token: 0x0600B4FC RID: 46332 RVA: 0x0043C8D0 File Offset: 0x0043AAD0
 		public static float Parse(string _value)
 		{
 			float num;
@@ -17,7 +17,7 @@ namespace XMLData.Parsers
 			throw new InvalidValueException("Expected float value, found \"" + _value + "\"", -1);
 		}
 
-		// Token: 0x0600B4C4 RID: 46276 RVA: 0x0043A113 File Offset: 0x00438313
+		// Token: 0x0600B4FD RID: 46333 RVA: 0x0043C8FF File Offset: 0x0043AAFF
 		public static string Unparse(float _value)
 		{
 			return _value.ToCultureInvariantString();

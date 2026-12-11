@@ -4,10 +4,10 @@ using System.Xml.Linq;
 using UnityEngine;
 using XMLData;
 
-// Token: 0x02000D19 RID: 3353
+// Token: 0x02000D1A RID: 3354
 public class ColorMappingsFromXml : MonoBehaviour
 {
-	// Token: 0x060065D2 RID: 26066 RVA: 0x00281566 File Offset: 0x0027F766
+	// Token: 0x060065F3 RID: 26099 RVA: 0x002828DE File Offset: 0x00280ADE
 	public static IEnumerator Load(XmlFile _xmlFile)
 	{
 		XElement root = _xmlFile.XmlDoc.Root;

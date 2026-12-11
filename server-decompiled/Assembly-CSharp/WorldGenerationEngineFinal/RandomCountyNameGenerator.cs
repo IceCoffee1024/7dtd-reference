@@ -3,10 +3,10 @@ using System.Collections.Generic;
 
 namespace WorldGenerationEngineFinal
 {
-	// Token: 0x0200177C RID: 6012
+	// Token: 0x0200178C RID: 6028
 	public static class RandomCountyNameGenerator
 	{
-		// Token: 0x0600BAA2 RID: 47778 RVA: 0x0044DE7C File Offset: 0x0044C07C
+		// Token: 0x0600BB08 RID: 47880 RVA: 0x00450F10 File Offset: 0x0044F110
 		public static string GetName(int _seed)
 		{
 			string[] array = RandomCountyNameGenerator.constenants.Split(',', StringSplitOptions.None);
@@ -49,15 +49,15 @@ namespace WorldGenerationEngineFinal
 			return text2;
 		}
 
-		// Token: 0x04008B57 RID: 35671
+		// Token: 0x04008BB9 RID: 35769
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static string constenants = "b,c,d,f,g,h,j,k,l,m,n,p,r,s,t,v,w,x,y,z";
 
-		// Token: 0x04008B58 RID: 35672
+		// Token: 0x04008BBA RID: 35770
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static string vowels = "a,e,i,o,u";
 
-		// Token: 0x04008B59 RID: 35673
+		// Token: 0x04008BBB RID: 35771
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static string[] prefixes = new string[]
 		{
@@ -65,7 +65,7 @@ namespace WorldGenerationEngineFinal
 			"West", ""
 		};
 
-		// Token: 0x04008B5A RID: 35674
+		// Token: 0x04008BBC RID: 35772
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static string[] suffixes = new string[] { " County", " Territory", " Valley", " Mountains" };
 	}

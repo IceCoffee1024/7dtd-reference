@@ -3,31 +3,31 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Threading;
 
-// Token: 0x02000C25 RID: 3109
+// Token: 0x02000C26 RID: 3110
 public class WorldChunkCache : IChunkAccess
 {
-	// Token: 0x06005E20 RID: 24096 RVA: 0x0004DB5E File Offset: 0x0004BD5E
+	// Token: 0x06005E41 RID: 24129 RVA: 0x0004DBD6 File Offset: 0x0004BDD6
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static long MakeChunkKey(int x, int y)
 	{
 		return (((long)y & 16777215L) << 24) | ((long)x & 16777215L);
 	}
 
-	// Token: 0x06005E21 RID: 24097 RVA: 0x0024C486 File Offset: 0x0024A686
+	// Token: 0x06005E42 RID: 24130 RVA: 0x0024D806 File Offset: 0x0024BA06
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static int extractX(long key)
 	{
 		return (int)((int)key << 8) >> 8;
 	}
 
-	// Token: 0x06005E22 RID: 24098 RVA: 0x0024C48E File Offset: 0x0024A68E
+	// Token: 0x06005E43 RID: 24131 RVA: 0x0024D80E File Offset: 0x0024BA0E
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static int extractZ(long key)
 	{
 		return (int)(key >> 16) >> 8;
 	}
 
-	// Token: 0x06005E23 RID: 24099 RVA: 0x0024C498 File Offset: 0x0024A698
+	// Token: 0x06005E44 RID: 24132 RVA: 0x0024D818 File Offset: 0x0024BA18
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector2i extractXZ(long key)
 	{
@@ -37,14 +37,14 @@ public class WorldChunkCache : IChunkAccess
 		return vector2i;
 	}
 
-	// Token: 0x06005E24 RID: 24100 RVA: 0x0024C4C0 File Offset: 0x0024A6C0
+	// Token: 0x06005E45 RID: 24133 RVA: 0x0024D840 File Offset: 0x0024BA40
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public Chunk GetChunkSync(int _x, int _y)
 	{
 		return this.GetChunkSync(WorldChunkCache.MakeChunkKey(_x, _y));
 	}
 
-	// Token: 0x06005E25 RID: 24101 RVA: 0x0024C4D0 File Offset: 0x0024A6D0
+	// Token: 0x06005E46 RID: 24134 RVA: 0x0024D850 File Offset: 0x0024BA50
 	public virtual Chunk GetChunkSync(long _key)
 	{
 		this.sync.EnterReadLock();
@@ -54,75 +54,75 @@ public class WorldChunkCache : IChunkAccess
 		return chunk;
 	}
 
-	// Token: 0x06005E26 RID: 24102 RVA: 0x0024C512 File Offset: 0x0024A712
+	// Token: 0x06005E47 RID: 24135 RVA: 0x0024D892 File Offset: 0x0024BA92
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IChunk IChunkAccess.GetChunkSync(int chunkX, int chunkZ)
 	{
 		return this.GetChunkSync(chunkX, chunkZ);
 	}
 
-	// Token: 0x06005E27 RID: 24103 RVA: 0x0024C51C File Offset: 0x0024A71C
+	// Token: 0x06005E48 RID: 24136 RVA: 0x0024D89C File Offset: 0x0024BA9C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IChunk IChunkAccess.GetChunkSync(long chunkKey)
 	{
 		return this.GetChunkSync(chunkKey);
 	}
 
-	// Token: 0x06005E28 RID: 24104 RVA: 0x001B24CC File Offset: 0x001B06CC
+	// Token: 0x06005E49 RID: 24137 RVA: 0x001B2E4C File Offset: 0x001B104C
 	public IChunk GetChunkSync(int chunkX, int chunkY, int chunkZ)
 	{
 		return IChunkAccess.DefaultGetChunkSync(this, chunkX, chunkY, chunkZ);
 	}
 
-	// Token: 0x06005E29 RID: 24105 RVA: 0x001B24D7 File Offset: 0x001B06D7
+	// Token: 0x06005E4A RID: 24138 RVA: 0x001B2E57 File Offset: 0x001B1057
 	public IChunk GetChunkSync(Vector2i chunkPos)
 	{
 		return IChunkAccess.DefaultGetChunkSync(this, chunkPos);
 	}
 
-	// Token: 0x06005E2A RID: 24106 RVA: 0x001B24E0 File Offset: 0x001B06E0
+	// Token: 0x06005E4B RID: 24139 RVA: 0x001B2E60 File Offset: 0x001B1060
 	public IChunk GetChunkSync(PropRef propRef)
 	{
 		return IChunkAccess.DefaultGetChunkSync(this, propRef);
 	}
 
-	// Token: 0x06005E2B RID: 24107 RVA: 0x001B24E9 File Offset: 0x001B06E9
+	// Token: 0x06005E4C RID: 24140 RVA: 0x001B2E69 File Offset: 0x001B1069
 	public IChunk GetChunkSync(BlockValueRef bvRef)
 	{
 		return IChunkAccess.DefaultGetChunkSync(this, bvRef);
 	}
 
-	// Token: 0x06005E2C RID: 24108 RVA: 0x001B24F2 File Offset: 0x001B06F2
+	// Token: 0x06005E4D RID: 24141 RVA: 0x001B2E72 File Offset: 0x001B1072
 	public IChunk GetChunkFromWorldPos(int x, int z)
 	{
 		return IChunkAccess.DefaultGetChunkFromWorldPos(this, x, z);
 	}
 
-	// Token: 0x06005E2D RID: 24109 RVA: 0x001B24FC File Offset: 0x001B06FC
+	// Token: 0x06005E4E RID: 24142 RVA: 0x001B2E7C File Offset: 0x001B107C
 	public IChunk GetChunkFromWorldPos(int x, int y, int z)
 	{
 		return IChunkAccess.DefaultGetChunkFromWorldPos(this, x, y, z);
 	}
 
-	// Token: 0x06005E2E RID: 24110 RVA: 0x001B2507 File Offset: 0x001B0707
+	// Token: 0x06005E4F RID: 24143 RVA: 0x001B2E87 File Offset: 0x001B1087
 	public IChunk GetChunkFromWorldPos(Vector3i blockPos)
 	{
 		return IChunkAccess.DefaultGetChunkFromWorldPos(this, blockPos);
 	}
 
-	// Token: 0x06005E2F RID: 24111 RVA: 0x001B2510 File Offset: 0x001B0710
+	// Token: 0x06005E50 RID: 24144 RVA: 0x001B2E90 File Offset: 0x001B1090
 	public bool GetChunkFromWorldPos(int x, int z, ref IChunk chunk)
 	{
 		return IChunkAccess.DefaultGetChunkFromWorldPos(this, x, z, ref chunk);
 	}
 
-	// Token: 0x06005E30 RID: 24112 RVA: 0x001B251B File Offset: 0x001B071B
+	// Token: 0x06005E51 RID: 24145 RVA: 0x001B2E9B File Offset: 0x001B109B
 	public bool GetChunkFromWorldPos(Vector3i blockPos, ref IChunk chunk)
 	{
 		return IChunkAccess.DefaultGetChunkFromWorldPos(this, blockPos, ref chunk);
 	}
 
-	// Token: 0x06005E31 RID: 24113 RVA: 0x0024C528 File Offset: 0x0024A728
+	// Token: 0x06005E52 RID: 24146 RVA: 0x0024D8A8 File Offset: 0x0024BAA8
 	public virtual void RemoveChunkSync(long _key)
 	{
 		this.sync.EnterWriteLock();
@@ -144,7 +144,7 @@ public class WorldChunkCache : IChunkAccess
 		}
 	}
 
-	// Token: 0x06005E32 RID: 24114 RVA: 0x0024C5CC File Offset: 0x0024A7CC
+	// Token: 0x06005E53 RID: 24147 RVA: 0x0024D94C File Offset: 0x0024BB4C
 	public void NotifyOnChunkBeforeSave(Chunk _c)
 	{
 		for (int i = 0; i < this.chunkCallbacks.Count; i++)
@@ -153,7 +153,7 @@ public class WorldChunkCache : IChunkAccess
 		}
 	}
 
-	// Token: 0x06005E33 RID: 24115 RVA: 0x0024C604 File Offset: 0x0024A804
+	// Token: 0x06005E54 RID: 24148 RVA: 0x0024D984 File Offset: 0x0024BB84
 	public virtual bool AddChunkSync(Chunk _chunk, bool _bOmitCallbacks = false)
 	{
 		this.ChunkMinPos.x = Utils.FastMin(this.ChunkMinPos.x, _chunk.X);
@@ -181,7 +181,7 @@ public class WorldChunkCache : IChunkAccess
 		return true;
 	}
 
-	// Token: 0x06005E34 RID: 24116 RVA: 0x0024C730 File Offset: 0x0024A930
+	// Token: 0x06005E55 RID: 24149 RVA: 0x0024DAB0 File Offset: 0x0024BCB0
 	public List<Chunk> GetChunkArrayCopySync()
 	{
 		this.sync.EnterReadLock();
@@ -195,13 +195,13 @@ public class WorldChunkCache : IChunkAccess
 		return this.chunkArrayCopy;
 	}
 
-	// Token: 0x06005E35 RID: 24117 RVA: 0x0024C79D File Offset: 0x0024A99D
+	// Token: 0x06005E56 RID: 24150 RVA: 0x0024DB1D File Offset: 0x0024BD1D
 	public LinkedList<Chunk> GetChunkArray()
 	{
 		return this.chunks.list;
 	}
 
-	// Token: 0x06005E36 RID: 24118 RVA: 0x0024C7AC File Offset: 0x0024A9AC
+	// Token: 0x06005E57 RID: 24151 RVA: 0x0024DB2C File Offset: 0x0024BD2C
 	public HashSetLong GetChunkKeysCopySync()
 	{
 		if (this.isChunkKeysDirty)
@@ -218,19 +218,19 @@ public class WorldChunkCache : IChunkAccess
 		return this.chunkKeysCopy;
 	}
 
-	// Token: 0x06005E37 RID: 24119 RVA: 0x0024C840 File Offset: 0x0024AA40
+	// Token: 0x06005E58 RID: 24152 RVA: 0x0024DBC0 File Offset: 0x0024BDC0
 	public int Count()
 	{
 		return this.chunks.list.Count;
 	}
 
-	// Token: 0x06005E38 RID: 24120 RVA: 0x0024C852 File Offset: 0x0024AA52
+	// Token: 0x06005E59 RID: 24153 RVA: 0x0024DBD2 File Offset: 0x0024BDD2
 	public ReaderWriterLockSlim GetSyncRoot()
 	{
 		return this.sync;
 	}
 
-	// Token: 0x06005E39 RID: 24121 RVA: 0x0024C85A File Offset: 0x0024AA5A
+	// Token: 0x06005E5A RID: 24154 RVA: 0x0024DBDA File Offset: 0x0024BDDA
 	public virtual bool ContainsChunkSync(long key)
 	{
 		this.sync.EnterReadLock();
@@ -239,24 +239,24 @@ public class WorldChunkCache : IChunkAccess
 		return flag;
 	}
 
-	// Token: 0x06005E3A RID: 24122 RVA: 0x0024C883 File Offset: 0x0024AA83
+	// Token: 0x06005E5B RID: 24155 RVA: 0x0024DC03 File Offset: 0x0024BE03
 	public void AddChunkCallback(IChunkCallback _callback)
 	{
 		this.chunkCallbacks.Add(_callback);
 	}
 
-	// Token: 0x06005E3B RID: 24123 RVA: 0x0024C891 File Offset: 0x0024AA91
+	// Token: 0x06005E5C RID: 24156 RVA: 0x0024DC11 File Offset: 0x0024BE11
 	public void RemoveChunkCallback(IChunkCallback _callback)
 	{
 		this.chunkCallbacks.Remove(_callback);
 	}
 
-	// Token: 0x06005E3C RID: 24124 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06005E5D RID: 24157 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void Update()
 	{
 	}
 
-	// Token: 0x06005E3D RID: 24125 RVA: 0x0024C8A0 File Offset: 0x0024AAA0
+	// Token: 0x06005E5E RID: 24158 RVA: 0x0024DC20 File Offset: 0x0024BE20
 	public virtual void Clear()
 	{
 		this.sync.EnterWriteLock();
@@ -270,7 +270,7 @@ public class WorldChunkCache : IChunkAccess
 		MemoryPools.PoolChunks.FreeSync(list);
 	}
 
-	// Token: 0x06005E3E RID: 24126 RVA: 0x0024C908 File Offset: 0x0024AB08
+	// Token: 0x06005E5F RID: 24159 RVA: 0x0024DC88 File Offset: 0x0024BE88
 	public void GetNeighborChunkKeys(long _chunkKey, bool _includeDiagonals, ref long[] _neighbours)
 	{
 		if (_includeDiagonals && _neighbours.Length != 8)
@@ -296,7 +296,7 @@ public class WorldChunkCache : IChunkAccess
 		}
 	}
 
-	// Token: 0x06005E3F RID: 24127 RVA: 0x0024C9BC File Offset: 0x0024ABBC
+	// Token: 0x06005E60 RID: 24160 RVA: 0x0024DD3C File Offset: 0x0024BF3C
 	public bool GetNeighborChunks(Chunk _chunk, Chunk[] neighbours)
 	{
 		this.sync.EnterReadLock();
@@ -348,7 +348,7 @@ public class WorldChunkCache : IChunkAccess
 		return false;
 	}
 
-	// Token: 0x06005E40 RID: 24128 RVA: 0x0024CA9C File Offset: 0x0024AC9C
+	// Token: 0x06005E61 RID: 24161 RVA: 0x0024DE1C File Offset: 0x0024C01C
 	public bool HasNeighborChunks(Chunk _chunk)
 	{
 		this.sync.EnterReadLock();
@@ -359,7 +359,7 @@ public class WorldChunkCache : IChunkAccess
 		return flag;
 	}
 
-	// Token: 0x06005E41 RID: 24129 RVA: 0x0024CB3C File Offset: 0x0024AD3C
+	// Token: 0x06005E62 RID: 24162 RVA: 0x0024DEBC File Offset: 0x0024C0BC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Chunk GetChunk(int _x, int _y)
 	{
@@ -369,42 +369,42 @@ public class WorldChunkCache : IChunkAccess
 		return chunk;
 	}
 
-	// Token: 0x0400490C RID: 18700
+	// Token: 0x0400491E RID: 18718
 	public const long InvalidChunk = 9223372036854775807L;
 
-	// Token: 0x0400490D RID: 18701
+	// Token: 0x0400491F RID: 18719
 	public Vector2i ChunkMinPos = Vector2i.zero;
 
-	// Token: 0x0400490E RID: 18702
+	// Token: 0x04004920 RID: 18720
 	public Vector2i ChunkMaxPos = Vector2i.zero;
 
-	// Token: 0x0400490F RID: 18703
+	// Token: 0x04004921 RID: 18721
 	public DictionaryLinkedList<long, Chunk> chunks = new DictionaryLinkedList<long, Chunk>();
 
-	// Token: 0x04004910 RID: 18704
+	// Token: 0x04004922 RID: 18722
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<IChunkCallback> chunkCallbacks = new List<IChunkCallback>();
 
-	// Token: 0x04004911 RID: 18705
+	// Token: 0x04004923 RID: 18723
 	public HashSetLong chunkKeys = new HashSetLong();
 
-	// Token: 0x04004912 RID: 18706
+	// Token: 0x04004924 RID: 18724
 	[PublicizedFrom(EAccessModifier.Private)]
 	public volatile bool isChunkKeysDirty = true;
 
-	// Token: 0x04004913 RID: 18707
+	// Token: 0x04004925 RID: 18725
 	[PublicizedFrom(EAccessModifier.Private)]
 	public HashSetLong chunkKeysCopy = new HashSetLong();
 
-	// Token: 0x04004914 RID: 18708
+	// Token: 0x04004926 RID: 18726
 	[PublicizedFrom(EAccessModifier.Private)]
 	public volatile bool isChunkArrayDirty = true;
 
-	// Token: 0x04004915 RID: 18709
+	// Token: 0x04004927 RID: 18727
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<Chunk> chunkArrayCopy = new List<Chunk>();
 
-	// Token: 0x04004916 RID: 18710
+	// Token: 0x04004928 RID: 18728
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly ReaderWriterLockSlim sync = new ReaderWriterLockSlim();
 }

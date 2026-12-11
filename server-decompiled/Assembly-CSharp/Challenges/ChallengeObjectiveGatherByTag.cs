@@ -4,12 +4,12 @@ using UnityEngine.Scripting;
 
 namespace Challenges
 {
-	// Token: 0x0200195F RID: 6495
+	// Token: 0x02001971 RID: 6513
 	[Preserve]
 	public class ChallengeObjectiveGatherByTag : ChallengeBaseTrackedItemObjective
 	{
-		// Token: 0x17001955 RID: 6485
-		// (get) Token: 0x0600C807 RID: 51207 RVA: 0x00493A51 File Offset: 0x00491C51
+		// Token: 0x1700196B RID: 6507
+		// (get) Token: 0x0600C877 RID: 51319 RVA: 0x00496D2D File Offset: 0x00494F2D
 		public override ChallengeObjectiveType ObjectiveType
 		{
 			get
@@ -18,8 +18,8 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x17001956 RID: 6486
-		// (get) Token: 0x0600C808 RID: 51208 RVA: 0x00493A55 File Offset: 0x00491C55
+		// Token: 0x1700196C RID: 6508
+		// (get) Token: 0x0600C878 RID: 51320 RVA: 0x00496D31 File Offset: 0x00494F31
 		public override string DescriptionText
 		{
 			get
@@ -28,13 +28,13 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C809 RID: 51209 RVA: 0x00493A7F File Offset: 0x00491C7F
+		// Token: 0x0600C879 RID: 51321 RVA: 0x00496D5B File Offset: 0x00494F5B
 		public override void Init()
 		{
 			this.gatherTags = FastTags<TagGroup.Global>.Parse(this.gatherTag);
 		}
 
-		// Token: 0x0600C80A RID: 51210 RVA: 0x00493A94 File Offset: 0x00491C94
+		// Token: 0x0600C87A RID: 51322 RVA: 0x00496D70 File Offset: 0x00494F70
 		public override void HandleAddHooks()
 		{
 			EntityPlayerLocal player = this.Owner.Owner.Player;
@@ -55,7 +55,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C80B RID: 51211 RVA: 0x00493B9C File Offset: 0x00491D9C
+		// Token: 0x0600C87B RID: 51323 RVA: 0x00496E78 File Offset: 0x00495078
 		public override void HandleTrackingStarted()
 		{
 			base.HandleTrackingStarted();
@@ -67,7 +67,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C80C RID: 51212 RVA: 0x00493779 File Offset: 0x00491979
+		// Token: 0x0600C87C RID: 51324 RVA: 0x00496A55 File Offset: 0x00494C55
 		public override void HandleTrackingEnded()
 		{
 			base.HandleTrackingEnded();
@@ -78,7 +78,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C80D RID: 51213 RVA: 0x00493BE9 File Offset: 0x00491DE9
+		// Token: 0x0600C87D RID: 51325 RVA: 0x00496EC5 File Offset: 0x004950C5
 		public override bool CheckObjectiveComplete(bool handleComplete = true)
 		{
 			if (this.CheckForNeededItem())
@@ -95,7 +95,7 @@ namespace Challenges
 			return base.CheckObjectiveComplete(handleComplete);
 		}
 
-		// Token: 0x0600C80E RID: 51214 RVA: 0x00493C28 File Offset: 0x00491E28
+		// Token: 0x0600C87E RID: 51326 RVA: 0x00496F04 File Offset: 0x00495104
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void ItemsChangedInternal()
 		{
@@ -121,7 +121,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C80F RID: 51215 RVA: 0x0049384D File Offset: 0x00491A4D
+		// Token: 0x0600C87F RID: 51327 RVA: 0x00496B29 File Offset: 0x00494D29
 		public override void UpdateStatus()
 		{
 			base.UpdateStatus();
@@ -139,7 +139,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C810 RID: 51216 RVA: 0x00493C94 File Offset: 0x00491E94
+		// Token: 0x0600C880 RID: 51328 RVA: 0x00496F70 File Offset: 0x00495170
 		public override void HandleRemoveHooks()
 		{
 			EntityPlayerLocal player = this.Owner.Owner.Player;
@@ -159,7 +159,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C811 RID: 51217 RVA: 0x00493D40 File Offset: 0x00491F40
+		// Token: 0x0600C881 RID: 51329 RVA: 0x0049701C File Offset: 0x0049521C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void HandleUpdatingCurrent()
 		{
@@ -177,7 +177,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C812 RID: 51218 RVA: 0x00493DC0 File Offset: 0x00491FC0
+		// Token: 0x0600C882 RID: 51330 RVA: 0x0049709C File Offset: 0x0049529C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool CheckForNeededItem()
 		{
@@ -185,7 +185,7 @@ namespace Challenges
 			return playerInventory.Backpack.GetItemCount(this.gatherTags, -1, -1, true) + playerInventory.Toolbelt.GetItemCount(this.gatherTags, -1, -1, true) >= this.MaxCount;
 		}
 
-		// Token: 0x0600C813 RID: 51219 RVA: 0x00493E24 File Offset: 0x00492024
+		// Token: 0x0600C883 RID: 51331 RVA: 0x00497100 File Offset: 0x00495300
 		public override void ParseElement(XElement e)
 		{
 			base.ParseElement(e);
@@ -204,7 +204,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C814 RID: 51220 RVA: 0x00493EB8 File Offset: 0x004920B8
+		// Token: 0x0600C884 RID: 51332 RVA: 0x00497194 File Offset: 0x00495394
 		public override BaseChallengeObjective Clone()
 		{
 			return new ChallengeObjectiveGatherByTag
@@ -216,19 +216,19 @@ namespace Challenges
 			};
 		}
 
-		// Token: 0x040096ED RID: 38637
+		// Token: 0x04009758 RID: 38744
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string gatherTag = "";
 
-		// Token: 0x040096EE RID: 38638
+		// Token: 0x04009759 RID: 38745
 		[PublicizedFrom(EAccessModifier.Private)]
 		public FastTags<TagGroup.Global> gatherTags;
 
-		// Token: 0x040096EF RID: 38639
+		// Token: 0x0400975A RID: 38746
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string targetName = "";
 
-		// Token: 0x040096F0 RID: 38640
+		// Token: 0x0400975B RID: 38747
 		public BaseRequirementObjectiveGroup Parent;
 	}
 }

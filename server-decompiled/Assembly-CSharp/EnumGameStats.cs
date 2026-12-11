@@ -1,170 +1,170 @@
 ﻿using System;
 
-// Token: 0x02001229 RID: 4649
+// Token: 0x0200122E RID: 4654
 public enum EnumGameStats
 {
-	// Token: 0x04006E95 RID: 28309
-	GameState,
-	// Token: 0x04006E96 RID: 28310
-	GameModeId,
-	// Token: 0x04006E97 RID: 28311
-	TimeLimitActive,
-	// Token: 0x04006E98 RID: 28312
-	TimeLimitThisRound,
-	// Token: 0x04006E99 RID: 28313
-	DayLimitActive,
-	// Token: 0x04006E9A RID: 28314
-	DayLimitThisRound,
-	// Token: 0x04006E9B RID: 28315
-	FragLimitActive,
-	// Token: 0x04006E9C RID: 28316
-	FragLimitThisRound,
-	// Token: 0x04006E9D RID: 28317
-	ShowWindow,
-	// Token: 0x04006E9E RID: 28318
-	LoadScene,
-	// Token: 0x04006E9F RID: 28319
-	CurrentRoundIx,
-	// Token: 0x04006EA0 RID: 28320
-	TimeOfDayIncPerSec,
-	// Token: 0x04006EA1 RID: 28321
-	EnemyCount,
-	// Token: 0x04006EA2 RID: 28322
-	AnimalCount,
-	// Token: 0x04006EA3 RID: 28323
-	ShowAllPlayersOnMap,
-	// Token: 0x04006EA4 RID: 28324
-	ShowFriendPlayerOnMap,
-	// Token: 0x04006EA5 RID: 28325
-	ShowSpawnWindow,
-	// Token: 0x04006EA6 RID: 28326
-	UNUSED_ShowZombieCounter,
-	// Token: 0x04006EA7 RID: 28327
-	IsCreativeMenuEnabled,
-	// Token: 0x04006EA8 RID: 28328
-	IsTeleportEnabled,
-	// Token: 0x04006EA9 RID: 28329
-	IsFlyingEnabled,
-	// Token: 0x04006EAA RID: 28330
-	IsPlayerDamageEnabled,
-	// Token: 0x04006EAB RID: 28331
-	IsPlayerCollisionEnabled,
-	// Token: 0x04006EAC RID: 28332
-	PlayerKillingMode,
-	// Token: 0x04006EAD RID: 28333
-	IsSpawnEnemies,
-	// Token: 0x04006EAE RID: 28334
-	IsSpawnNearOtherPlayer,
-	// Token: 0x04006EAF RID: 28335
-	IsSaveSupplyCrates,
-	// Token: 0x04006EB0 RID: 28336
-	IsResetMapOnRestart,
-	// Token: 0x04006EB1 RID: 28337
-	ScoreZombieKillMultiplier,
-	// Token: 0x04006EB2 RID: 28338
-	ScorePlayerKillMultiplier,
 	// Token: 0x04006EB3 RID: 28339
-	ScoreDiedMultiplier,
+	GameState,
 	// Token: 0x04006EB4 RID: 28340
-	IsVersionCheckDone,
+	GameModeId,
 	// Token: 0x04006EB5 RID: 28341
-	ZombieHordeMeter,
+	TimeLimitActive,
 	// Token: 0x04006EB6 RID: 28342
-	DropOnDeath,
+	TimeLimitThisRound,
 	// Token: 0x04006EB7 RID: 28343
-	DropOnQuit,
+	DayLimitActive,
 	// Token: 0x04006EB8 RID: 28344
-	DeathPenalty,
+	DayLimitThisRound,
 	// Token: 0x04006EB9 RID: 28345
-	LootTimer,
+	FragLimitActive,
 	// Token: 0x04006EBA RID: 28346
-	GameDifficulty,
+	FragLimitThisRound,
 	// Token: 0x04006EBB RID: 28347
-	UNUSED_GameDifficultyBonus,
+	ShowWindow,
 	// Token: 0x04006EBC RID: 28348
-	BloodMoonEnemyCount,
+	LoadScene,
 	// Token: 0x04006EBD RID: 28349
-	EnemySpawnMode,
+	CurrentRoundIx,
 	// Token: 0x04006EBE RID: 28350
-	EnemyDifficulty,
+	TimeOfDayIncPerSec,
 	// Token: 0x04006EBF RID: 28351
-	DayLightLength,
+	EnemyCount,
 	// Token: 0x04006EC0 RID: 28352
-	LandClaimCount,
+	AnimalCount,
 	// Token: 0x04006EC1 RID: 28353
-	LandClaimSize,
+	ShowAllPlayersOnMap,
 	// Token: 0x04006EC2 RID: 28354
-	LandClaimDeadZone,
+	ShowFriendPlayerOnMap,
 	// Token: 0x04006EC3 RID: 28355
-	LandClaimExpiryTime,
+	ShowSpawnWindow,
 	// Token: 0x04006EC4 RID: 28356
-	LandClaimDecayMode,
+	UNUSED_ShowZombieCounter,
 	// Token: 0x04006EC5 RID: 28357
-	LandClaimOnlineDurabilityModifier,
+	IsCreativeMenuEnabled,
 	// Token: 0x04006EC6 RID: 28358
-	LandClaimOfflineDurabilityModifier,
+	IsTeleportEnabled,
 	// Token: 0x04006EC7 RID: 28359
-	LandClaimOfflineDelay,
+	IsFlyingEnabled,
 	// Token: 0x04006EC8 RID: 28360
-	AirDropFrequency,
+	IsPlayerDamageEnabled,
 	// Token: 0x04006EC9 RID: 28361
-	GlobalMessageToShow,
+	IsPlayerCollisionEnabled,
 	// Token: 0x04006ECA RID: 28362
-	AirDropMarker,
+	PlayerKillingMode,
 	// Token: 0x04006ECB RID: 28363
-	PartySharedKillRange,
+	IsSpawnEnemies,
 	// Token: 0x04006ECC RID: 28364
-	ChunkStabilityEnabled,
+	IsSpawnNearOtherPlayer,
 	// Token: 0x04006ECD RID: 28365
-	AutoParty,
+	IsSaveSupplyCrates,
 	// Token: 0x04006ECE RID: 28366
-	OptionsPOICulling,
+	IsResetMapOnRestart,
 	// Token: 0x04006ECF RID: 28367
-	BloodMoonDay,
+	ScoreZombieKillMultiplier,
 	// Token: 0x04006ED0 RID: 28368
-	BlockDamagePlayer,
+	ScorePlayerKillMultiplier,
 	// Token: 0x04006ED1 RID: 28369
-	XPMultiplier,
+	ScoreDiedMultiplier,
 	// Token: 0x04006ED2 RID: 28370
-	BloodMoonWarning,
+	IsVersionCheckDone,
 	// Token: 0x04006ED3 RID: 28371
-	AllowedViewDistance,
+	ZombieHordeMeter,
 	// Token: 0x04006ED4 RID: 28372
-	BedrollExpiryTime,
+	DropOnDeath,
 	// Token: 0x04006ED5 RID: 28373
-	TwitchBloodMoonAllowed,
+	DropOnQuit,
 	// Token: 0x04006ED6 RID: 28374
-	QuestProgressionDailyLimit,
+	DeathPenalty,
 	// Token: 0x04006ED7 RID: 28375
-	BiomeProgression,
+	LootTimer,
 	// Token: 0x04006ED8 RID: 28376
-	StormFreq,
+	GameDifficulty,
 	// Token: 0x04006ED9 RID: 28377
-	CameraRestrictionMode,
+	UNUSED_GameDifficultyBonus,
 	// Token: 0x04006EDA RID: 28378
-	JarRefund,
+	BloodMoonEnemyCount,
 	// Token: 0x04006EDB RID: 28379
-	SandboxPreset,
+	EnemySpawnMode,
 	// Token: 0x04006EDC RID: 28380
-	SandboxCode,
+	EnemyDifficulty,
 	// Token: 0x04006EDD RID: 28381
-	DayNightLength,
+	DayLightLength,
 	// Token: 0x04006EDE RID: 28382
-	BlockDamageAI,
+	LandClaimCount,
 	// Token: 0x04006EDF RID: 28383
-	BlockDamageAIBM,
+	LandClaimSize,
 	// Token: 0x04006EE0 RID: 28384
-	LootAbundance,
+	LandClaimDeadZone,
 	// Token: 0x04006EE1 RID: 28385
-	LootRespawnDays,
+	LandClaimExpiryTime,
 	// Token: 0x04006EE2 RID: 28386
-	GlobalGSModifier,
+	LandClaimDecayMode,
 	// Token: 0x04006EE3 RID: 28387
-	BiomeGSModifier,
+	LandClaimOnlineDurabilityModifier,
 	// Token: 0x04006EE4 RID: 28388
-	GlobalLSModifier,
+	LandClaimOfflineDurabilityModifier,
 	// Token: 0x04006EE5 RID: 28389
-	BiomeLSModifier,
+	LandClaimOfflineDelay,
 	// Token: 0x04006EE6 RID: 28390
+	AirDropFrequency,
+	// Token: 0x04006EE7 RID: 28391
+	GlobalMessageToShow,
+	// Token: 0x04006EE8 RID: 28392
+	AirDropMarker,
+	// Token: 0x04006EE9 RID: 28393
+	PartySharedKillRange,
+	// Token: 0x04006EEA RID: 28394
+	ChunkStabilityEnabled,
+	// Token: 0x04006EEB RID: 28395
+	AutoParty,
+	// Token: 0x04006EEC RID: 28396
+	OptionsPOICulling,
+	// Token: 0x04006EED RID: 28397
+	BloodMoonDay,
+	// Token: 0x04006EEE RID: 28398
+	BlockDamagePlayer,
+	// Token: 0x04006EEF RID: 28399
+	XPMultiplier,
+	// Token: 0x04006EF0 RID: 28400
+	BloodMoonWarning,
+	// Token: 0x04006EF1 RID: 28401
+	AllowedViewDistance,
+	// Token: 0x04006EF2 RID: 28402
+	BedrollExpiryTime,
+	// Token: 0x04006EF3 RID: 28403
+	TwitchBloodMoonAllowed,
+	// Token: 0x04006EF4 RID: 28404
+	QuestProgressionDailyLimit,
+	// Token: 0x04006EF5 RID: 28405
+	BiomeProgression,
+	// Token: 0x04006EF6 RID: 28406
+	StormFreq,
+	// Token: 0x04006EF7 RID: 28407
+	CameraRestrictionMode,
+	// Token: 0x04006EF8 RID: 28408
+	JarRefund,
+	// Token: 0x04006EF9 RID: 28409
+	SandboxPreset,
+	// Token: 0x04006EFA RID: 28410
+	SandboxCode,
+	// Token: 0x04006EFB RID: 28411
+	DayNightLength,
+	// Token: 0x04006EFC RID: 28412
+	BlockDamageAI,
+	// Token: 0x04006EFD RID: 28413
+	BlockDamageAIBM,
+	// Token: 0x04006EFE RID: 28414
+	LootAbundance,
+	// Token: 0x04006EFF RID: 28415
+	LootRespawnDays,
+	// Token: 0x04006F00 RID: 28416
+	GlobalGSModifier,
+	// Token: 0x04006F01 RID: 28417
+	BiomeGSModifier,
+	// Token: 0x04006F02 RID: 28418
+	GlobalLSModifier,
+	// Token: 0x04006F03 RID: 28419
+	BiomeLSModifier,
+	// Token: 0x04006F04 RID: 28420
 	Last
 }

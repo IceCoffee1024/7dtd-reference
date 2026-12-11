@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x02000BEA RID: 3050
+// Token: 0x02000BEB RID: 3051
 public class TileArea<T> : ITileArea<T> where T : class
 {
-	// Token: 0x06005B4F RID: 23375 RVA: 0x00234A70 File Offset: 0x00232C70
+	// Token: 0x06005B6F RID: 23407 RVA: 0x00235D64 File Offset: 0x00233F64
 	public TileArea(TileAreaConfig _config, T[,] _data = null)
 	{
 		this.config = _config;
@@ -24,7 +24,7 @@ public class TileArea<T> : ITileArea<T> where T : class
 	}
 
 	// Token: 0x170009A8 RID: 2472
-	// (get) Token: 0x06005B50 RID: 23376 RVA: 0x00234AFC File Offset: 0x00232CFC
+	// (get) Token: 0x06005B70 RID: 23408 RVA: 0x00235DF0 File Offset: 0x00233FF0
 	public TileAreaConfig Config
 	{
 		get
@@ -33,7 +33,7 @@ public class TileArea<T> : ITileArea<T> where T : class
 		}
 	}
 
-	// Token: 0x06005B51 RID: 23377 RVA: 0x00234B04 File Offset: 0x00232D04
+	// Token: 0x06005B71 RID: 23409 RVA: 0x00235DF8 File Offset: 0x00233FF8
 	public void Remove(uint _key)
 	{
 		this.Data.Remove(_key);
@@ -79,9 +79,9 @@ public class TileArea<T> : ITileArea<T> where T : class
 		}
 	}
 
-	// Token: 0x0400471A RID: 18202
+	// Token: 0x0400472B RID: 18219
 	public TileAreaConfig config;
 
-	// Token: 0x0400471B RID: 18203
+	// Token: 0x0400472C RID: 18220
 	public Dictionary<uint, T> Data = new Dictionary<uint, T>();
 }

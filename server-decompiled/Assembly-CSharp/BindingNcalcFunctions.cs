@@ -7,12 +7,12 @@ using NCalc;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02001123 RID: 4387
+// Token: 0x02001126 RID: 4390
 [XuiBindingNcalcFunction]
 [Preserve]
 public static class BindingNcalcFunctions
 {
-	// Token: 0x06008AB4 RID: 35508 RVA: 0x0034F8B7 File Offset: 0x0034DAB7
+	// Token: 0x06008ADD RID: 35549 RVA: 0x003512C7 File Offset: 0x0034F4C7
 	[XuiBindingNcalcFunction("<ERROR>", 1, null)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void localization(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -20,7 +20,7 @@ public static class BindingNcalcFunctions
 		_args.Result = Localization.Get(_evaluatedArguments[0].ToString(), false, null);
 	}
 
-	// Token: 0x06008AB5 RID: 35509 RVA: 0x0034F8D0 File Offset: 0x0034DAD0
+	// Token: 0x06008ADE RID: 35550 RVA: 0x003512E0 File Offset: 0x0034F4E0
 	[XuiBindingNcalcFunction(1f, 1, null)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void cvar(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -42,7 +42,7 @@ public static class BindingNcalcFunctions
 		_args.Result = primaryPlayer.GetCVar(text);
 	}
 
-	// Token: 0x06008AB6 RID: 35510 RVA: 0x0034F940 File Offset: 0x0034DB40
+	// Token: 0x06008ADF RID: 35551 RVA: 0x00351350 File Offset: 0x0034F550
 	[XuiBindingNcalcFunction(0, 1, null)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void gamepref(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -66,7 +66,7 @@ public static class BindingNcalcFunctions
 		_args.Result = GamePrefs.GetObject(enumGamePrefs);
 	}
 
-	// Token: 0x06008AB7 RID: 35511 RVA: 0x0034F9BC File Offset: 0x0034DBBC
+	// Token: 0x06008AE0 RID: 35552 RVA: 0x003513CC File Offset: 0x0034F5CC
 	[XuiBindingNcalcFunction(0, 1, null)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void gamestat(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -90,7 +90,7 @@ public static class BindingNcalcFunctions
 		_args.Result = GameStats.GetObject(enumGameStats);
 	}
 
-	// Token: 0x06008AB8 RID: 35512 RVA: 0x0034FA38 File Offset: 0x0034DC38
+	// Token: 0x06008AE1 RID: 35553 RVA: 0x00351448 File Offset: 0x0034F648
 	[XuiBindingNcalcFunction(0, 1, null)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void serverinfoint(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -120,7 +120,7 @@ public static class BindingNcalcFunctions
 		_args.Result = gameServerInfo.GetValue(gameInfoInt);
 	}
 
-	// Token: 0x06008AB9 RID: 35513 RVA: 0x0034FAF4 File Offset: 0x0034DCF4
+	// Token: 0x06008AE2 RID: 35554 RVA: 0x00351504 File Offset: 0x0034F704
 	[XuiBindingNcalcFunction(false, 1, null)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void serverinfobool(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -150,7 +150,7 @@ public static class BindingNcalcFunctions
 		_args.Result = gameServerInfo.GetValue(gameInfoBool);
 	}
 
-	// Token: 0x06008ABA RID: 35514 RVA: 0x0034FBB0 File Offset: 0x0034DDB0
+	// Token: 0x06008AE3 RID: 35555 RVA: 0x003515C0 File Offset: 0x0034F7C0
 	[XuiBindingNcalcFunction("", 1, null)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void serverinfostring(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -180,7 +180,7 @@ public static class BindingNcalcFunctions
 		_args.Result = gameServerInfo.GetValue(gameInfoString);
 	}
 
-	// Token: 0x06008ABB RID: 35515 RVA: 0x0034FC68 File Offset: 0x0034DE68
+	// Token: 0x06008AE4 RID: 35556 RVA: 0x00351678 File Offset: 0x0034F878
 	[XuiBindingNcalcFunction(null, 2, "dictvalue")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void dictValue(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -206,7 +206,7 @@ public static class BindingNcalcFunctions
 		_args.Result = dictionary[obj];
 	}
 
-	// Token: 0x06008ABC RID: 35516 RVA: 0x0034FCDC File Offset: 0x0034DEDC
+	// Token: 0x06008AE5 RID: 35557 RVA: 0x003516EC File Offset: 0x0034F8EC
 	[XuiBindingNcalcFunction("", -1, null)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void format(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -232,7 +232,7 @@ public static class BindingNcalcFunctions
 		_args.Result = text;
 	}
 
-	// Token: 0x06008ABD RID: 35517 RVA: 0x0034FD8A File Offset: 0x0034DF8A
+	// Token: 0x06008AE6 RID: 35558 RVA: 0x0035179A File Offset: 0x0034F99A
 	[XuiBindingNcalcFunction(0, 1, null)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void length(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -240,7 +240,7 @@ public static class BindingNcalcFunctions
 		_args.Result = _evaluatedArguments[0].ToString().Length;
 	}
 
-	// Token: 0x06008ABE RID: 35518 RVA: 0x0034FDA4 File Offset: 0x0034DFA4
+	// Token: 0x06008AE7 RID: 35559 RVA: 0x003517B4 File Offset: 0x0034F9B4
 	[XuiBindingNcalcFunction(0, 1, "int")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void toInt(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -255,7 +255,7 @@ public static class BindingNcalcFunctions
 		}
 	}
 
-	// Token: 0x06008ABF RID: 35519 RVA: 0x0034FDF4 File Offset: 0x0034DFF4
+	// Token: 0x06008AE8 RID: 35560 RVA: 0x00351804 File Offset: 0x0034FA04
 	[XuiBindingNcalcFunction(0, 1, "roundtoint")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void roundToInt(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -268,7 +268,7 @@ public static class BindingNcalcFunctions
 		_args.Result = Mathf.RoundToInt(num);
 	}
 
-	// Token: 0x06008AC0 RID: 35520 RVA: 0x0034FE2C File Offset: 0x0034E02C
+	// Token: 0x06008AE9 RID: 35561 RVA: 0x0035183C File Offset: 0x0034FA3C
 	[XuiBindingNcalcFunction(0.0, 1, "float")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void toFloat(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -283,7 +283,7 @@ public static class BindingNcalcFunctions
 		}
 	}
 
-	// Token: 0x06008AC1 RID: 35521 RVA: 0x0034FE7C File Offset: 0x0034E07C
+	// Token: 0x06008AEA RID: 35562 RVA: 0x0035188C File Offset: 0x0034FA8C
 	[XuiBindingNcalcFunction("", 1, "str")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void toString(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -292,7 +292,7 @@ public static class BindingNcalcFunctions
 		_args.Result = ((obj != null) ? obj.ToString() : null) ?? "";
 	}
 
-	// Token: 0x06008AC2 RID: 35522 RVA: 0x0034FE9C File Offset: 0x0034E09C
+	// Token: 0x06008AEB RID: 35563 RVA: 0x003518AC File Offset: 0x0034FAAC
 	[XuiBindingNcalcFunction("", 2, "itos")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void intToString(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -305,7 +305,7 @@ public static class BindingNcalcFunctions
 		_args.Result = num.ToString(_evaluatedArguments[1].ToString());
 	}
 
-	// Token: 0x06008AC3 RID: 35523 RVA: 0x0034FED8 File Offset: 0x0034E0D8
+	// Token: 0x06008AEC RID: 35564 RVA: 0x003518E8 File Offset: 0x0034FAE8
 	[XuiBindingNcalcFunction("", 2, "ftos")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void floatToString(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -318,7 +318,7 @@ public static class BindingNcalcFunctions
 		_args.Result = num.ToString(_evaluatedArguments[1].ToString());
 	}
 
-	// Token: 0x06008AC4 RID: 35524 RVA: 0x0034FF14 File Offset: 0x0034E114
+	// Token: 0x06008AED RID: 35565 RVA: 0x00351924 File Offset: 0x0034FB24
 	[XuiBindingNcalcFunction(false, 1, "bound")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void isBound(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -326,7 +326,7 @@ public static class BindingNcalcFunctions
 		throw new NotImplementedException();
 	}
 
-	// Token: 0x06008AC5 RID: 35525 RVA: 0x0034FF26 File Offset: 0x0034E126
+	// Token: 0x06008AEE RID: 35566 RVA: 0x00351936 File Offset: 0x0034FB36
 	[XuiBindingNcalcFunction("", 1, null)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void always(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -335,7 +335,7 @@ public static class BindingNcalcFunctions
 		_args.Result = _evaluatedArguments[0];
 	}
 
-	// Token: 0x06008AC6 RID: 35526 RVA: 0x0034FF38 File Offset: 0x0034E138
+	// Token: 0x06008AEF RID: 35567 RVA: 0x00351948 File Offset: 0x0034FB48
 	[XuiBindingNcalcFunction(false, 1, "defined")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void isDefined(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -344,7 +344,7 @@ public static class BindingNcalcFunctions
 		_args.Result = (_bindingInstance.FindParameter(_evaluatedArguments[0].ToString(), out obj) ? BindingNcalcFunctions.boxedTrue : BindingNcalcFunctions.boxedFalse);
 	}
 
-	// Token: 0x06008AC7 RID: 35527 RVA: 0x0034FF6C File Offset: 0x0034E16C
+	// Token: 0x06008AF0 RID: 35568 RVA: 0x0035197C File Offset: 0x0034FB7C
 	[XuiBindingNcalcFunction(0, 2, "c_i")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void color32_i(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -368,7 +368,7 @@ public static class BindingNcalcFunctions
 		}
 	}
 
-	// Token: 0x06008AC8 RID: 35528 RVA: 0x0034FFFC File Offset: 0x0034E1FC
+	// Token: 0x06008AF1 RID: 35569 RVA: 0x00351A0C File Offset: 0x0034FC0C
 	[XuiBindingNcalcFunction(0, 1, "c_r")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void color32_r(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -383,7 +383,7 @@ public static class BindingNcalcFunctions
 		}
 	}
 
-	// Token: 0x06008AC9 RID: 35529 RVA: 0x00350050 File Offset: 0x0034E250
+	// Token: 0x06008AF2 RID: 35570 RVA: 0x00351A60 File Offset: 0x0034FC60
 	[XuiBindingNcalcFunction(0, 1, "c_g")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void color32_g(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -398,7 +398,7 @@ public static class BindingNcalcFunctions
 		}
 	}
 
-	// Token: 0x06008ACA RID: 35530 RVA: 0x003500A4 File Offset: 0x0034E2A4
+	// Token: 0x06008AF3 RID: 35571 RVA: 0x00351AB4 File Offset: 0x0034FCB4
 	[XuiBindingNcalcFunction(0, 1, "c_b")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void color32_b(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -413,7 +413,7 @@ public static class BindingNcalcFunctions
 		}
 	}
 
-	// Token: 0x06008ACB RID: 35531 RVA: 0x003500F8 File Offset: 0x0034E2F8
+	// Token: 0x06008AF4 RID: 35572 RVA: 0x00351B08 File Offset: 0x0034FD08
 	[XuiBindingNcalcFunction(0, 1, "c_a")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void color32_a(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -428,7 +428,7 @@ public static class BindingNcalcFunctions
 		}
 	}
 
-	// Token: 0x06008ACC RID: 35532 RVA: 0x0035014C File Offset: 0x0034E34C
+	// Token: 0x06008AF5 RID: 35573 RVA: 0x00351B5C File Offset: 0x0034FD5C
 	[XuiBindingNcalcFunction(null, 4, "color")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void color32(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -456,7 +456,7 @@ public static class BindingNcalcFunctions
 		_args.Result = new Color32(b, b2, b3, b4);
 	}
 
-	// Token: 0x06008ACD RID: 35533 RVA: 0x003501CC File Offset: 0x0034E3CC
+	// Token: 0x06008AF6 RID: 35574 RVA: 0x00351BDC File Offset: 0x0034FDDC
 	[XuiBindingNcalcFunction(0, 2, "v2i_i")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void v2i_i(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -480,7 +480,7 @@ public static class BindingNcalcFunctions
 		}
 	}
 
-	// Token: 0x06008ACE RID: 35534 RVA: 0x0035025C File Offset: 0x0034E45C
+	// Token: 0x06008AF7 RID: 35575 RVA: 0x00351C6C File Offset: 0x0034FE6C
 	[XuiBindingNcalcFunction(0, 1, "v2i_x")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void v2i_x(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -495,7 +495,7 @@ public static class BindingNcalcFunctions
 		}
 	}
 
-	// Token: 0x06008ACF RID: 35535 RVA: 0x003502B0 File Offset: 0x0034E4B0
+	// Token: 0x06008AF8 RID: 35576 RVA: 0x00351CC0 File Offset: 0x0034FEC0
 	[XuiBindingNcalcFunction(0, 1, "v2i_y")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void v2i_y(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -510,7 +510,7 @@ public static class BindingNcalcFunctions
 		}
 	}
 
-	// Token: 0x06008AD0 RID: 35536 RVA: 0x00350304 File Offset: 0x0034E504
+	// Token: 0x06008AF9 RID: 35577 RVA: 0x00351D14 File Offset: 0x0034FF14
 	[XuiBindingNcalcFunction(null, 2, "v2i")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void vector2i(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -528,7 +528,7 @@ public static class BindingNcalcFunctions
 		_args.Result = new Vector2i(num, num2);
 	}
 
-	// Token: 0x06008AD1 RID: 35537 RVA: 0x00350354 File Offset: 0x0034E554
+	// Token: 0x06008AFA RID: 35578 RVA: 0x00351D64 File Offset: 0x0034FF64
 	[XuiBindingNcalcFunction(0, 2, "v3i_i")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void v3i_i(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -552,7 +552,7 @@ public static class BindingNcalcFunctions
 		}
 	}
 
-	// Token: 0x06008AD2 RID: 35538 RVA: 0x003503E4 File Offset: 0x0034E5E4
+	// Token: 0x06008AFB RID: 35579 RVA: 0x00351DF4 File Offset: 0x0034FFF4
 	[XuiBindingNcalcFunction(0, 1, "v3i_x")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void v3i_x(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -567,7 +567,7 @@ public static class BindingNcalcFunctions
 		}
 	}
 
-	// Token: 0x06008AD3 RID: 35539 RVA: 0x00350438 File Offset: 0x0034E638
+	// Token: 0x06008AFC RID: 35580 RVA: 0x00351E48 File Offset: 0x00350048
 	[XuiBindingNcalcFunction(0, 1, "v3i_y")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void v3i_y(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -582,7 +582,7 @@ public static class BindingNcalcFunctions
 		}
 	}
 
-	// Token: 0x06008AD4 RID: 35540 RVA: 0x0035048C File Offset: 0x0034E68C
+	// Token: 0x06008AFD RID: 35581 RVA: 0x00351E9C File Offset: 0x0035009C
 	[XuiBindingNcalcFunction(0, 1, "v3i_z")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void v3i_z(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -597,7 +597,7 @@ public static class BindingNcalcFunctions
 		}
 	}
 
-	// Token: 0x06008AD5 RID: 35541 RVA: 0x003504E0 File Offset: 0x0034E6E0
+	// Token: 0x06008AFE RID: 35582 RVA: 0x00351EF0 File Offset: 0x003500F0
 	[XuiBindingNcalcFunction(null, 3, "v3i")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void vector3i(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -620,7 +620,7 @@ public static class BindingNcalcFunctions
 		_args.Result = new Vector3i(num, num2, num3);
 	}
 
-	// Token: 0x06008AD6 RID: 35542 RVA: 0x00350548 File Offset: 0x0034E748
+	// Token: 0x06008AFF RID: 35583 RVA: 0x00351F58 File Offset: 0x00350158
 	[XuiBindingNcalcFunction(null, 2, "v2")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void vector2(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -638,7 +638,7 @@ public static class BindingNcalcFunctions
 		_args.Result = new Vector2(num, num2);
 	}
 
-	// Token: 0x06008AD7 RID: 35543 RVA: 0x00350598 File Offset: 0x0034E798
+	// Token: 0x06008B00 RID: 35584 RVA: 0x00351FA8 File Offset: 0x003501A8
 	[XuiBindingNcalcFunction(null, 3, "v3")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void vector3(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments)
@@ -661,7 +661,7 @@ public static class BindingNcalcFunctions
 		_args.Result = new Vector3(num, num2, num3);
 	}
 
-	// Token: 0x06008AD8 RID: 35544 RVA: 0x00350600 File Offset: 0x0034E800
+	// Token: 0x06008B01 RID: 35585 RVA: 0x00352010 File Offset: 0x00350210
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool tryArgAsByteClamped(IBindingNcalc _bindingInstance, object[] _evaluatedArguments, int _argIndex, string _argName, out byte _value, [CallerMemberName] string _funcName = null)
 	{
@@ -681,7 +681,7 @@ public static class BindingNcalcFunctions
 		return flag;
 	}
 
-	// Token: 0x06008AD9 RID: 35545 RVA: 0x00350664 File Offset: 0x0034E864
+	// Token: 0x06008B02 RID: 35586 RVA: 0x00352074 File Offset: 0x00350274
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool tryArgAsInt(IBindingNcalc _bindingInstance, object[] _evaluatedArguments, int _argIndex, string _argName, out int _value, [CallerMemberName] string _funcName = null)
 	{
@@ -701,7 +701,7 @@ public static class BindingNcalcFunctions
 		return flag;
 	}
 
-	// Token: 0x06008ADA RID: 35546 RVA: 0x003506BC File Offset: 0x0034E8BC
+	// Token: 0x06008B03 RID: 35587 RVA: 0x003520CC File Offset: 0x003502CC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool tryArgAsFloat(IBindingNcalc _bindingInstance, object[] _evaluatedArguments, int _argIndex, string _argName, out float _value, [CallerMemberName] string _funcName = null)
 	{
@@ -721,9 +721,24 @@ public static class BindingNcalcFunctions
 		return flag;
 	}
 
-	// Token: 0x06008ADB RID: 35547 RVA: 0x00350718 File Offset: 0x0034E918
+	// Token: 0x06008B04 RID: 35588 RVA: 0x00352128 File Offset: 0x00350328
 	public static void LogFunctionError(IBindingNcalc _bindingInstance, string _message, Exception _e = null, [CallerMemberName] string _funcName = null)
 	{
+		if (_e != null)
+		{
+			Log.Exception(_e, string.Concat(new string[]
+			{
+				"[XUi] Binding expression calling function '",
+				_funcName,
+				"': ",
+				_message,
+				" Binding expression: '",
+				_bindingInstance.SourceText,
+				"' --- hierarchy: ",
+				_bindingInstance.TargetElement.GetXuiHierarchy()
+			}), "Engine.XUi", new SdtdErrorCodes?(SdtdErrorCodes.XUiBindingError));
+			return;
+		}
 		Log.Error(string.Concat(new string[]
 		{
 			"[XUi] Binding expression calling function '",
@@ -735,13 +750,9 @@ public static class BindingNcalcFunctions
 			"' --- hierarchy: ",
 			_bindingInstance.TargetElement.GetXuiHierarchy()
 		}));
-		if (_e != null)
-		{
-			Log.Exception(_e);
-		}
 	}
 
-	// Token: 0x06008ADC RID: 35548 RVA: 0x00350780 File Offset: 0x0034E980
+	// Token: 0x06008B05 RID: 35589 RVA: 0x003521E8 File Offset: 0x003503E8
 	public static void EvaluateFunc(IBindingNcalc _bindingInstance, string _name, FunctionArgs _args)
 	{
 		BindingNcalcFunctions.FunctionDefinition functionDefinition;
@@ -789,7 +800,7 @@ public static class BindingNcalcFunctions
 		BindingNcalcFunctions.ReturnObjectArray(array);
 	}
 
-	// Token: 0x06008ADD RID: 35549 RVA: 0x0035089D File Offset: 0x0034EA9D
+	// Token: 0x06008B06 RID: 35590 RVA: 0x00352305 File Offset: 0x00350505
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static object[] GetObjectArray(int _length)
 	{
@@ -804,7 +815,7 @@ public static class BindingNcalcFunctions
 		return BindingNcalcFunctions.objectArrays.Pop();
 	}
 
-	// Token: 0x06008ADE RID: 35550 RVA: 0x003508C8 File Offset: 0x0034EAC8
+	// Token: 0x06008B07 RID: 35591 RVA: 0x00352330 File Offset: 0x00350530
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ReturnObjectArray(object[] _arr)
 	{
@@ -814,7 +825,7 @@ public static class BindingNcalcFunctions
 		}
 	}
 
-	// Token: 0x06008ADF RID: 35551 RVA: 0x003508E0 File Offset: 0x0034EAE0
+	// Token: 0x06008B08 RID: 35592 RVA: 0x00352348 File Offset: 0x00350548
 	public static void RegisterNcalcFunctions()
 	{
 		if (BindingNcalcFunctions.ncalcFunctions.Count > 0)
@@ -828,7 +839,7 @@ public static class BindingNcalcFunctions
 		ReflectionHelpers.FindTypesWithAttribute<XuiBindingNcalcFunctionAttribute>(new Action<Type, bool, XuiBindingNcalcFunctionAttribute>(BindingNcalcFunctions.<RegisterNcalcFunctions>g__TypeFoundCallback|50_0), true);
 	}
 
-	// Token: 0x06008AE1 RID: 35553 RVA: 0x00350957 File Offset: 0x0034EB57
+	// Token: 0x06008B0A RID: 35594 RVA: 0x003523BF File Offset: 0x003505BF
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static void <RegisterNcalcFunctions>g__TypeFoundCallback|50_0(Type _type, bool _hasMultiple, XuiBindingNcalcFunctionAttribute _classAttribute)
@@ -836,7 +847,7 @@ public static class BindingNcalcFunctions
 		ReflectionHelpers.GetMethodsWithAttribute<XuiBindingNcalcFunctionAttribute>(_type, new Action<MethodInfo, bool, XuiBindingNcalcFunctionAttribute>(BindingNcalcFunctions.<RegisterNcalcFunctions>g__MethodFoundCallback|50_1), true, true, true);
 	}
 
-	// Token: 0x06008AE2 RID: 35554 RVA: 0x00350970 File Offset: 0x0034EB70
+	// Token: 0x06008B0B RID: 35595 RVA: 0x003523D8 File Offset: 0x003505D8
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static void <RegisterNcalcFunctions>g__MethodFoundCallback|50_1(MethodInfo _method, bool _hasMultiple, XuiBindingNcalcFunctionAttribute _methodAttribute)
@@ -871,35 +882,35 @@ public static class BindingNcalcFunctions
 		BindingNcalcFunctions.ncalcFunctions[text] = new BindingNcalcFunctions.FunctionDefinition(customNcalcFunctionDelegate, _methodAttribute.ExpectedArgumentCount, _methodAttribute.ErrorResult);
 	}
 
-	// Token: 0x04006739 RID: 26425
+	// Token: 0x0400674F RID: 26447
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly object boxedFalse = false;
 
-	// Token: 0x0400673A RID: 26426
+	// Token: 0x04006750 RID: 26448
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly object boxedTrue = true;
 
-	// Token: 0x0400673B RID: 26427
+	// Token: 0x04006751 RID: 26449
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int ObjectArrayLengthCached = 20;
 
-	// Token: 0x0400673C RID: 26428
+	// Token: 0x04006752 RID: 26450
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Stack<object[]> objectArrays = new Stack<object[]>();
 
-	// Token: 0x0400673D RID: 26429
+	// Token: 0x04006753 RID: 26451
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Dictionary<string, BindingNcalcFunctions.FunctionDefinition> ncalcFunctions = new Dictionary<string, BindingNcalcFunctions.FunctionDefinition>();
 
-	// Token: 0x02001124 RID: 4388
-	// (Invoke) Token: 0x06008AE4 RID: 35556
+	// Token: 0x02001127 RID: 4391
+	// (Invoke) Token: 0x06008B0D RID: 35597
 	public delegate void CustomNcalcFunctionDelegate(IBindingNcalc _bindingInstance, FunctionArgs _args, object[] _evaluatedArguments);
 
-	// Token: 0x02001125 RID: 4389
+	// Token: 0x02001128 RID: 4392
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class FunctionDefinition
 	{
-		// Token: 0x06008AE7 RID: 35559 RVA: 0x00350A67 File Offset: 0x0034EC67
+		// Token: 0x06008B10 RID: 35600 RVA: 0x003524CF File Offset: 0x003506CF
 		public FunctionDefinition(BindingNcalcFunctions.CustomNcalcFunctionDelegate _delegate, int _expectedArgumentCount, object _errorResult)
 		{
 			this.Delegate = _delegate;
@@ -907,13 +918,13 @@ public static class BindingNcalcFunctions
 			this.ErrorResult = _errorResult;
 		}
 
-		// Token: 0x0400673E RID: 26430
+		// Token: 0x04006754 RID: 26452
 		public readonly BindingNcalcFunctions.CustomNcalcFunctionDelegate Delegate;
 
-		// Token: 0x0400673F RID: 26431
+		// Token: 0x04006755 RID: 26453
 		public readonly int ExpectedArgumentCount;
 
-		// Token: 0x04006740 RID: 26432
+		// Token: 0x04006756 RID: 26454
 		public readonly object ErrorResult;
 	}
 }

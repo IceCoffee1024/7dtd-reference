@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02000939 RID: 2361
+// Token: 0x0200093A RID: 2362
 public class PrefabDataInstance
 {
-	// Token: 0x17000764 RID: 1892
-	// (get) Token: 0x060043DB RID: 17371 RVA: 0x001AA0BA File Offset: 0x001A82BA
+	// Token: 0x17000763 RID: 1891
+	// (get) Token: 0x060043FA RID: 17402 RVA: 0x001AA9EA File Offset: 0x001A8BEA
 	public Vector3i boundingBoxSize
 	{
 		get
@@ -14,8 +14,8 @@ public class PrefabDataInstance
 		}
 	}
 
-	// Token: 0x17000765 RID: 1893
-	// (get) Token: 0x060043DC RID: 17372 RVA: 0x001AA0C8 File Offset: 0x001A82C8
+	// Token: 0x17000764 RID: 1892
+	// (get) Token: 0x060043FB RID: 17403 RVA: 0x001AA9F8 File Offset: 0x001A8BF8
 	public Vector2i CenterXZ
 	{
 		get
@@ -27,8 +27,8 @@ public class PrefabDataInstance
 		}
 	}
 
-	// Token: 0x17000766 RID: 1894
-	// (get) Token: 0x060043DD RID: 17373 RVA: 0x001AA120 File Offset: 0x001A8320
+	// Token: 0x17000765 RID: 1893
+	// (get) Token: 0x060043FC RID: 17404 RVA: 0x001AAA50 File Offset: 0x001A8C50
 	public Vector2 CenterXZV2
 	{
 		get
@@ -40,8 +40,8 @@ public class PrefabDataInstance
 		}
 	}
 
-	// Token: 0x17000767 RID: 1895
-	// (get) Token: 0x060043DE RID: 17374 RVA: 0x001AA184 File Offset: 0x001A8384
+	// Token: 0x17000766 RID: 1894
+	// (get) Token: 0x060043FD RID: 17405 RVA: 0x001AAAB4 File Offset: 0x001A8CB4
 	public PathAbstractions.AbstractedLocation location
 	{
 		get
@@ -50,7 +50,7 @@ public class PrefabDataInstance
 		}
 	}
 
-	// Token: 0x060043DF RID: 17375 RVA: 0x001AA191 File Offset: 0x001A8391
+	// Token: 0x060043FE RID: 17406 RVA: 0x001AAAC1 File Offset: 0x001A8CC1
 	public PrefabDataInstance(int _id, Vector3i _position, byte _rotation, PrefabData _prefabData)
 	{
 		this.id = _id;
@@ -60,22 +60,22 @@ public class PrefabDataInstance
 		this.previewColor = PrefabDataInstance.previewColorDefault;
 	}
 
-	// Token: 0x0400370E RID: 14094
+	// Token: 0x04003720 RID: 14112
 	public int id;
 
-	// Token: 0x0400370F RID: 14095
+	// Token: 0x04003721 RID: 14113
 	public PrefabData prefab;
 
-	// Token: 0x04003710 RID: 14096
+	// Token: 0x04003722 RID: 14114
 	public Vector3i boundingBoxPosition;
 
-	// Token: 0x04003711 RID: 14097
+	// Token: 0x04003723 RID: 14115
 	public byte rotation;
 
-	// Token: 0x04003712 RID: 14098
+	// Token: 0x04003724 RID: 14116
 	public Color32 previewColor;
 
-	// Token: 0x04003713 RID: 14099
+	// Token: 0x04003725 RID: 14117
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Color32 previewColorDefault = new Color32(byte.MaxValue, byte.MaxValue, byte.MaxValue, byte.MaxValue);
 }

@@ -1,12 +1,12 @@
 ﻿using System;
 
-// Token: 0x02000A0F RID: 2575
+// Token: 0x02000A11 RID: 2577
 public enum SaveDataWriteMode
 {
-	// Token: 0x04003C0D RID: 15373
+	// Token: 0x04003C20 RID: 15392
 	None,
-	// Token: 0x04003C0E RID: 15374
+	// Token: 0x04003C21 RID: 15393
 	Immediate,
-	// Token: 0x04003C0F RID: 15375
+	// Token: 0x04003C22 RID: 15394
 	Deferred
 }

@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x0200118A RID: 4490
+// Token: 0x0200118D RID: 4493
 public class XUiV_TextList : XUiV_LabelBase
 {
-	// Token: 0x1700113B RID: 4411
-	// (get) Token: 0x06008F00 RID: 36608 RVA: 0x0035F8E3 File Offset: 0x0035DAE3
-	// (set) Token: 0x06008F01 RID: 36609 RVA: 0x0035F8F0 File Offset: 0x0035DAF0
+	// Token: 0x1700113E RID: 4414
+	// (get) Token: 0x06008F29 RID: 36649 RVA: 0x003613BB File Offset: 0x0035F5BB
+	// (set) Token: 0x06008F2A RID: 36650 RVA: 0x003613C8 File Offset: 0x0035F5C8
 	public float ScrollValue
 	{
 		get
@@ -19,9 +19,9 @@ public class XUiV_TextList : XUiV_LabelBase
 		}
 	}
 
-	// Token: 0x1700113C RID: 4412
-	// (get) Token: 0x06008F02 RID: 36610 RVA: 0x0035F8FE File Offset: 0x0035DAFE
-	// (set) Token: 0x06008F03 RID: 36611 RVA: 0x0035F906 File Offset: 0x0035DB06
+	// Token: 0x1700113F RID: 4415
+	// (get) Token: 0x06008F2B RID: 36651 RVA: 0x003613D6 File Offset: 0x0035F5D6
+	// (set) Token: 0x06008F2C RID: 36652 RVA: 0x003613DE File Offset: 0x0035F5DE
 	[XuiXmlAttribute("max_paragraphs", false)]
 	public int ParagraphHistory
 	{
@@ -40,9 +40,9 @@ public class XUiV_TextList : XUiV_LabelBase
 		}
 	}
 
-	// Token: 0x1700113D RID: 4413
-	// (get) Token: 0x06008F04 RID: 36612 RVA: 0x0035F91F File Offset: 0x0035DB1F
-	// (set) Token: 0x06008F05 RID: 36613 RVA: 0x0035F927 File Offset: 0x0035DB27
+	// Token: 0x17001140 RID: 4416
+	// (get) Token: 0x06008F2D RID: 36653 RVA: 0x003613F7 File Offset: 0x0035F5F7
+	// (set) Token: 0x06008F2E RID: 36654 RVA: 0x003613FF File Offset: 0x0035F5FF
 	[XuiXmlAttribute("list_style", false)]
 	public UITextList.Style ListStyle
 	{
@@ -61,9 +61,9 @@ public class XUiV_TextList : XUiV_LabelBase
 		}
 	}
 
-	// Token: 0x1700113E RID: 4414
-	// (get) Token: 0x06008F06 RID: 36614 RVA: 0x0035F940 File Offset: 0x0035DB40
-	// (set) Token: 0x06008F07 RID: 36615 RVA: 0x0035F948 File Offset: 0x0035DB48
+	// Token: 0x17001141 RID: 4417
+	// (get) Token: 0x06008F2F RID: 36655 RVA: 0x00361418 File Offset: 0x0035F618
+	// (set) Token: 0x06008F30 RID: 36656 RVA: 0x00361420 File Offset: 0x0035F620
 	[XuiXmlAttribute("prefix_first_line", false)]
 	public string FirstLinePrefix
 	{
@@ -82,13 +82,13 @@ public class XUiV_TextList : XUiV_LabelBase
 		}
 	}
 
-	// Token: 0x06008F08 RID: 36616 RVA: 0x0035F966 File Offset: 0x0035DB66
+	// Token: 0x06008F31 RID: 36657 RVA: 0x0036143E File Offset: 0x0035F63E
 	public XUiV_TextList(XUi _xui, string _id)
 		: base(_xui, _id)
 	{
 	}
 
-	// Token: 0x06008F09 RID: 36617 RVA: 0x0035F978 File Offset: 0x0035DB78
+	// Token: 0x06008F32 RID: 36658 RVA: 0x00361450 File Offset: 0x0035F650
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void createComponents(GameObject _go)
 	{
@@ -96,7 +96,7 @@ public class XUiV_TextList : XUiV_LabelBase
 		_go.AddComponent<UITextList>();
 	}
 
-	// Token: 0x06008F0A RID: 36618 RVA: 0x0035F988 File Offset: 0x0035DB88
+	// Token: 0x06008F33 RID: 36659 RVA: 0x00361460 File Offset: 0x0035F660
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void captureComponents()
 	{
@@ -104,7 +104,7 @@ public class XUiV_TextList : XUiV_LabelBase
 		this.textList = this.uiTransform.GetComponent<UITextList>();
 	}
 
-	// Token: 0x06008F0B RID: 36619 RVA: 0x0035F9A1 File Offset: 0x0035DBA1
+	// Token: 0x06008F34 RID: 36660 RVA: 0x00361479 File Offset: 0x0035F679
 	public override void InitView()
 	{
 		base.EventOnDrag = true;
@@ -112,7 +112,7 @@ public class XUiV_TextList : XUiV_LabelBase
 		base.InitView();
 	}
 
-	// Token: 0x06008F0C RID: 36620 RVA: 0x0035F9B8 File Offset: 0x0035DBB8
+	// Token: 0x06008F35 RID: 36661 RVA: 0x00361490 File Offset: 0x0035F690
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void updateData()
 	{
@@ -123,14 +123,14 @@ public class XUiV_TextList : XUiV_LabelBase
 		base.updateData();
 	}
 
-	// Token: 0x06008F0D RID: 36621 RVA: 0x0035FA19 File Offset: 0x0035DC19
+	// Token: 0x06008F36 RID: 36662 RVA: 0x003614F1 File Offset: 0x0035F6F1
 	public override void Cleanup()
 	{
 		this.textList.Clear();
 		base.Cleanup();
 	}
 
-	// Token: 0x06008F0E RID: 36622 RVA: 0x0035FA2C File Offset: 0x0035DC2C
+	// Token: 0x06008F37 RID: 36663 RVA: 0x00361504 File Offset: 0x0035F704
 	public void AddLine(string _line)
 	{
 		if (!string.IsNullOrEmpty(this.firstLinePrefix))
@@ -141,19 +141,19 @@ public class XUiV_TextList : XUiV_LabelBase
 		this.textList.Add(_line);
 	}
 
-	// Token: 0x040068F2 RID: 26866
+	// Token: 0x04006908 RID: 26888
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public UITextList textList;
 
-	// Token: 0x040068F3 RID: 26867
+	// Token: 0x04006909 RID: 26889
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public UITextList.Style listStyle;
 
-	// Token: 0x040068F4 RID: 26868
+	// Token: 0x0400690A RID: 26890
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string firstLinePrefix;
 
-	// Token: 0x040068F5 RID: 26869
+	// Token: 0x0400690B RID: 26891
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int paragraphHistory = 50;
 }

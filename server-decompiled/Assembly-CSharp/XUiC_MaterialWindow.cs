@@ -2,13 +2,13 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FBA RID: 4026
+// Token: 0x02000FBC RID: 4028
 [Preserve]
 public class XUiC_MaterialWindow : XUiController
 {
-	// Token: 0x17000EEE RID: 3822
-	// (get) Token: 0x06007E81 RID: 32385 RVA: 0x003013F2 File Offset: 0x002FF5F2
-	// (set) Token: 0x06007E82 RID: 32386 RVA: 0x003013FA File Offset: 0x002FF5FA
+	// Token: 0x17000EF1 RID: 3825
+	// (get) Token: 0x06007EA7 RID: 32423 RVA: 0x00302C56 File Offset: 0x00300E56
+	// (set) Token: 0x06007EA8 RID: 32424 RVA: 0x00302C5E File Offset: 0x00300E5E
 	public int Page
 	{
 		get
@@ -31,7 +31,7 @@ public class XUiC_MaterialWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007E83 RID: 32387 RVA: 0x00301434 File Offset: 0x002FF634
+	// Token: 0x06007EA9 RID: 32425 RVA: 0x00302C98 File Offset: 0x00300E98
 	public override void Init()
 	{
 		base.Init();
@@ -66,7 +66,7 @@ public class XUiC_MaterialWindow : XUiController
 		this.lblTotal = Localization.Get("lblTotalItems", false, null);
 	}
 
-	// Token: 0x06007E84 RID: 32388 RVA: 0x0030157E File Offset: 0x002FF77E
+	// Token: 0x06007EAA RID: 32426 RVA: 0x00302DE2 File Offset: 0x00300FE2
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleOnChangedHandler(XUiController _sender, string _text, bool _changeFromCode)
 	{
@@ -75,7 +75,7 @@ public class XUiC_MaterialWindow : XUiController
 		this.materialGrid.SetMaterials(this.currentItems, this.CurrentPaintId);
 	}
 
-	// Token: 0x06007E85 RID: 32389 RVA: 0x003015AF File Offset: 0x002FF7AF
+	// Token: 0x06007EAB RID: 32427 RVA: 0x00302E13 File Offset: 0x00301013
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleOnScroll(XUiController _sender, float _delta)
 	{
@@ -101,7 +101,7 @@ public class XUiC_MaterialWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007E86 RID: 32390 RVA: 0x003015DC File Offset: 0x002FF7DC
+	// Token: 0x06007EAC RID: 32428 RVA: 0x00302E40 File Offset: 0x00301040
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void GetMaterialData(string _name)
 	{
@@ -115,7 +115,7 @@ public class XUiC_MaterialWindow : XUiController
 		this.FilterByName(_name);
 	}
 
-	// Token: 0x06007E87 RID: 32391 RVA: 0x00301614 File Offset: 0x002FF814
+	// Token: 0x06007EAD RID: 32429 RVA: 0x00302E78 File Offset: 0x00301078
 	public void FilterByName(string _name)
 	{
 		bool flag = GameStats.GetBool(EnumGameStats.IsCreativeMenuEnabled) && GamePrefs.GetBool(EnumGamePrefs.CreativeMenuEnabled);
@@ -147,8 +147,8 @@ public class XUiC_MaterialWindow : XUiController
 		this.resultCount.Text = string.Format(this.lblTotal, this.currentItems.Count.ToString());
 	}
 
-	// Token: 0x17000EEF RID: 3823
-	// (get) Token: 0x06007E88 RID: 32392 RVA: 0x003016F8 File Offset: 0x002FF8F8
+	// Token: 0x17000EF2 RID: 3826
+	// (get) Token: 0x06007EAE RID: 32430 RVA: 0x00302F5C File Offset: 0x0030115C
 	public int CurrentPaintId
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -162,7 +162,7 @@ public class XUiC_MaterialWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007E89 RID: 32393 RVA: 0x00301788 File Offset: 0x002FF988
+	// Token: 0x06007EAF RID: 32431 RVA: 0x00302FEC File Offset: 0x003011EC
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -181,7 +181,7 @@ public class XUiC_MaterialWindow : XUiController
 		this.windowGroup.Controller.GetChildByType<XUiC_WindowNonPagingHeader>().SetHeader(Localization.Get("xuiMaterials", false, null).ToUpper());
 	}
 
-	// Token: 0x06007E8A RID: 32394 RVA: 0x00301860 File Offset: 0x002FFA60
+	// Token: 0x06007EB0 RID: 32432 RVA: 0x003030C4 File Offset: 0x003012C4
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -201,7 +201,7 @@ public class XUiC_MaterialWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007E8B RID: 32395 RVA: 0x00301930 File Offset: 0x002FFB30
+	// Token: 0x06007EB1 RID: 32433 RVA: 0x00303194 File Offset: 0x00301394
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -219,43 +219,43 @@ public class XUiC_MaterialWindow : XUiController
 		}
 	}
 
-	// Token: 0x04005DDE RID: 24030
+	// Token: 0x04005DF3 RID: 24051
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label resultCount;
 
-	// Token: 0x04005DDF RID: 24031
+	// Token: 0x04005DF4 RID: 24052
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_MaterialStackGrid materialGrid;
 
-	// Token: 0x04005DE0 RID: 24032
+	// Token: 0x04005DF5 RID: 24053
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_Paging pager;
 
-	// Token: 0x04005DE1 RID: 24033
+	// Token: 0x04005DF6 RID: 24054
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int page;
 
-	// Token: 0x04005DE2 RID: 24034
+	// Token: 0x04005DF7 RID: 24055
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int length;
 
-	// Token: 0x04005DE3 RID: 24035
+	// Token: 0x04005DF8 RID: 24056
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput txtInput;
 
-	// Token: 0x04005DE4 RID: 24036
+	// Token: 0x04005DF9 RID: 24057
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string lblPaintEyeDropper;
 
-	// Token: 0x04005DE5 RID: 24037
+	// Token: 0x04005DFA RID: 24058
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string lblCopyBlock;
 
-	// Token: 0x04005DE6 RID: 24038
+	// Token: 0x04005DFB RID: 24059
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string lblTotal;
 
-	// Token: 0x04005DE7 RID: 24039
+	// Token: 0x04005DFC RID: 24060
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<BlockTextureData> currentItems = new List<BlockTextureData>();
 }

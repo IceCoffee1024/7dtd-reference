@@ -2,13 +2,13 @@
 using GUI_2;
 using UnityEngine.Scripting;
 
-// Token: 0x0200108D RID: 4237
+// Token: 0x0200108F RID: 4239
 [Preserve]
 public class XUiC_SkillWindowGroup : XUiController
 {
-	// Token: 0x17000FDB RID: 4059
-	// (get) Token: 0x06008648 RID: 34376 RVA: 0x00335C0E File Offset: 0x00333E0E
-	// (set) Token: 0x06008649 RID: 34377 RVA: 0x00335C16 File Offset: 0x00333E16
+	// Token: 0x17000FDE RID: 4062
+	// (get) Token: 0x0600866E RID: 34414 RVA: 0x0033754E File Offset: 0x0033574E
+	// (set) Token: 0x0600866F RID: 34415 RVA: 0x00337556 File Offset: 0x00335756
 	public ProgressionValue CurrentSkill
 	{
 		get
@@ -21,7 +21,7 @@ public class XUiC_SkillWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x0600864A RID: 34378 RVA: 0x00335C20 File Offset: 0x00333E20
+	// Token: 0x06008670 RID: 34416 RVA: 0x00337560 File Offset: 0x00335760
 	public override void Init()
 	{
 		base.Init();
@@ -41,7 +41,7 @@ public class XUiC_SkillWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x0600864B RID: 34379 RVA: 0x00335CCA File Offset: 0x00333ECA
+	// Token: 0x06008671 RID: 34417 RVA: 0x0033760A File Offset: 0x0033580A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CategoryList_CategoryChanged(XUiC_CategoryEntry _categoryEntry)
 	{
@@ -51,7 +51,7 @@ public class XUiC_SkillWindowGroup : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x0600864C RID: 34380 RVA: 0x00335CFA File Offset: 0x00333EFA
+	// Token: 0x06008672 RID: 34418 RVA: 0x0033763A File Offset: 0x0033583A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CategoryList_CategoryClickChanged(XUiC_CategoryEntry _categoryEntry)
 	{
@@ -62,14 +62,14 @@ public class XUiC_SkillWindowGroup : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x0600864D RID: 34381 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x06008673 RID: 34419 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void XUiC_SkillEntry_OnPress(XUiController _sender, int _mouseButton)
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x0600864E RID: 34382 RVA: 0x00335D3A File Offset: 0x00333F3A
+	// Token: 0x06008674 RID: 34420 RVA: 0x0033767A File Offset: 0x0033587A
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -77,7 +77,7 @@ public class XUiC_SkillWindowGroup : XUiController
 		this.xui.CalloutWindow.DisableCallouts(XUiC_GamepadCalloutWindow.CalloutType.Menu);
 	}
 
-	// Token: 0x0600864F RID: 34383 RVA: 0x00335D70 File Offset: 0x00333F70
+	// Token: 0x06008675 RID: 34421 RVA: 0x003376B0 File Offset: 0x003358B0
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -116,7 +116,7 @@ public class XUiC_SkillWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06008650 RID: 34384 RVA: 0x00335E98 File Offset: 0x00334098
+	// Token: 0x06008676 RID: 34422 RVA: 0x003377D8 File Offset: 0x003359D8
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -159,39 +159,39 @@ public class XUiC_SkillWindowGroup : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x040063E7 RID: 25575
+	// Token: 0x040063FC RID: 25596
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SkillEntry[] skillEntries;
 
-	// Token: 0x040063E8 RID: 25576
+	// Token: 0x040063FD RID: 25597
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SkillList skillList;
 
-	// Token: 0x040063E9 RID: 25577
+	// Token: 0x040063FE RID: 25598
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_CategoryList categoryList;
 
-	// Token: 0x040063EA RID: 25578
+	// Token: 0x040063FF RID: 25599
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SkillAttributeInfoWindow skillAttributeInfoWindow;
 
-	// Token: 0x040063EB RID: 25579
+	// Token: 0x04006400 RID: 25600
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SkillSkillInfoWindow skillSkillInfoWindow;
 
-	// Token: 0x040063EC RID: 25580
+	// Token: 0x04006401 RID: 25601
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SkillPerkInfoWindow skillPerkInfoWindow;
 
-	// Token: 0x040063ED RID: 25581
+	// Token: 0x04006402 RID: 25602
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SkillBookInfoWindow skillBookInfoWindow;
 
-	// Token: 0x040063EE RID: 25582
+	// Token: 0x04006403 RID: 25603
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SkillCraftingInfoWindow skillCraftingInfoWindow;
 
-	// Token: 0x040063EF RID: 25583
+	// Token: 0x04006404 RID: 25604
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ProgressionValue currentSkill;
 }

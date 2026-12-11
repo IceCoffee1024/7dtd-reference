@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x0200058B RID: 1419
+// Token: 0x0200058A RID: 1418
 public class TypedMetadataValue
 {
-	// Token: 0x06002E94 RID: 11924 RVA: 0x001274C8 File Offset: 0x001256C8
+	// Token: 0x06002EA7 RID: 11943 RVA: 0x00127938 File Offset: 0x00125B38
 	public static TypedMetadataValue.TypeTag StringToTag(string str)
 	{
 		TypedMetadataValue.TypeTag typeTag;
@@ -32,13 +32,13 @@ public class TypedMetadataValue
 		return typeTag;
 	}
 
-	// Token: 0x06002E95 RID: 11925 RVA: 0x0012750D File Offset: 0x0012570D
+	// Token: 0x06002EA8 RID: 11944 RVA: 0x0012797D File Offset: 0x00125B7D
 	public TypedMetadataValue.TypeTag GetTypeTag()
 	{
 		return this.typeTag;
 	}
 
-	// Token: 0x06002E96 RID: 11926 RVA: 0x00127515 File Offset: 0x00125715
+	// Token: 0x06002EA9 RID: 11945 RVA: 0x00127985 File Offset: 0x00125B85
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TypedMetadataValue(object val, TypedMetadataValue.TypeTag tag)
 	{
@@ -46,7 +46,7 @@ public class TypedMetadataValue
 		this.value = val;
 	}
 
-	// Token: 0x06002E97 RID: 11927 RVA: 0x0012752B File Offset: 0x0012572B
+	// Token: 0x06002EAA RID: 11946 RVA: 0x0012799B File Offset: 0x00125B9B
 	public static bool TryCreate(object val, TypedMetadataValue.TypeTag tag, out TypedMetadataValue result)
 	{
 		if (!TypedMetadataValue.ValueMatchesTag(val, tag))
@@ -58,13 +58,13 @@ public class TypedMetadataValue
 		return true;
 	}
 
-	// Token: 0x06002E98 RID: 11928 RVA: 0x00127545 File Offset: 0x00125745
+	// Token: 0x06002EAB RID: 11947 RVA: 0x001279B5 File Offset: 0x00125BB5
 	public object GetValue()
 	{
 		return this.value;
 	}
 
-	// Token: 0x06002E99 RID: 11929 RVA: 0x0012754D File Offset: 0x0012574D
+	// Token: 0x06002EAC RID: 11948 RVA: 0x001279BD File Offset: 0x00125BBD
 	public bool SetValue(object val)
 	{
 		if (TypedMetadataValue.ValueMatchesTag(val, this.typeTag))
@@ -75,7 +75,7 @@ public class TypedMetadataValue
 		return false;
 	}
 
-	// Token: 0x06002E9A RID: 11930 RVA: 0x00127567 File Offset: 0x00125767
+	// Token: 0x06002EAD RID: 11949 RVA: 0x001279D7 File Offset: 0x00125BD7
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool ValueMatchesTag(object val, TypedMetadataValue.TypeTag tag)
 	{
@@ -96,7 +96,7 @@ public class TypedMetadataValue
 		}
 	}
 
-	// Token: 0x06002E9B RID: 11931 RVA: 0x001275A4 File Offset: 0x001257A4
+	// Token: 0x06002EAE RID: 11950 RVA: 0x00127A14 File Offset: 0x00125C14
 	public static void Write(TypedMetadataValue tmv, PooledBinaryWriter writer)
 	{
 		if (tmv == null)
@@ -120,7 +120,7 @@ public class TypedMetadataValue
 		}
 	}
 
-	// Token: 0x06002E9C RID: 11932 RVA: 0x00127614 File Offset: 0x00125814
+	// Token: 0x06002EAF RID: 11951 RVA: 0x00127A84 File Offset: 0x00125C84
 	public static TypedMetadataValue Read(PooledBinaryReader reader)
 	{
 		object obj = null;
@@ -140,44 +140,44 @@ public class TypedMetadataValue
 		return new TypedMetadataValue(obj, typeTag);
 	}
 
-	// Token: 0x06002E9D RID: 11933 RVA: 0x0012766C File Offset: 0x0012586C
+	// Token: 0x06002EB0 RID: 11952 RVA: 0x00127ADC File Offset: 0x00125CDC
 	public override bool Equals(object other)
 	{
 		TypedMetadataValue typedMetadataValue = other as TypedMetadataValue;
 		return typedMetadataValue != null && this.typeTag == typedMetadataValue.typeTag && this.value.Equals(typedMetadataValue.value);
 	}
 
-	// Token: 0x06002E9E RID: 11934 RVA: 0x000111D7 File Offset: 0x0000F3D7
+	// Token: 0x06002EB1 RID: 11953 RVA: 0x0001100B File Offset: 0x0000F20B
 	public override int GetHashCode()
 	{
 		return base.GetHashCode();
 	}
 
-	// Token: 0x06002E9F RID: 11935 RVA: 0x001276A4 File Offset: 0x001258A4
+	// Token: 0x06002EB2 RID: 11954 RVA: 0x00127B14 File Offset: 0x00125D14
 	public TypedMetadataValue Clone()
 	{
 		TypedMetadataValue.TypeTag typeTag = this.typeTag;
 		return new TypedMetadataValue(this.value, this.typeTag);
 	}
 
-	// Token: 0x040023FB RID: 9211
+	// Token: 0x04002403 RID: 9219
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly TypedMetadataValue.TypeTag typeTag;
 
-	// Token: 0x040023FC RID: 9212
+	// Token: 0x04002404 RID: 9220
 	[PublicizedFrom(EAccessModifier.Private)]
 	public object value;
 
-	// Token: 0x0200058C RID: 1420
+	// Token: 0x0200058B RID: 1419
 	public enum TypeTag
 	{
-		// Token: 0x040023FE RID: 9214
+		// Token: 0x04002406 RID: 9222
 		None,
-		// Token: 0x040023FF RID: 9215
+		// Token: 0x04002407 RID: 9223
 		Float,
-		// Token: 0x04002400 RID: 9216
+		// Token: 0x04002408 RID: 9224
 		Integer,
-		// Token: 0x04002401 RID: 9217
+		// Token: 0x04002409 RID: 9225
 		String
 	}
 }

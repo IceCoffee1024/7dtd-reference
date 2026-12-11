@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02001597 RID: 5527
+// Token: 0x0200159C RID: 5532
 [Preserve]
 public abstract class vp_StateEventHandler : vp_EventHandler
 {
-	// Token: 0x0600ACA1 RID: 44193 RVA: 0x004060F0 File Offset: 0x004042F0
+	// Token: 0x0600ACDA RID: 44250 RVA: 0x004088D0 File Offset: 0x00406AD0
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Awake()
@@ -22,7 +22,7 @@ public abstract class vp_StateEventHandler : vp_EventHandler
 		}
 	}
 
-	// Token: 0x0600ACA2 RID: 44194 RVA: 0x00406154 File Offset: 0x00404354
+	// Token: 0x0600ACDB RID: 44251 RVA: 0x00408934 File Offset: 0x00406B34
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void BindStateToActivity(vp_Activity a)
@@ -31,7 +31,7 @@ public abstract class vp_StateEventHandler : vp_EventHandler
 		this.BindStateToActivityOnStop(a);
 	}
 
-	// Token: 0x0600ACA3 RID: 44195 RVA: 0x00406164 File Offset: 0x00404364
+	// Token: 0x0600ACDC RID: 44252 RVA: 0x00408944 File Offset: 0x00406B44
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void BindStateToActivityOnStart(vp_Activity a)
@@ -50,7 +50,7 @@ public abstract class vp_StateEventHandler : vp_EventHandler
 		}));
 	}
 
-	// Token: 0x0600ACA4 RID: 44196 RVA: 0x004061B8 File Offset: 0x004043B8
+	// Token: 0x0600ACDD RID: 44253 RVA: 0x00408998 File Offset: 0x00406B98
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void BindStateToActivityOnStop(vp_Activity a)
@@ -69,7 +69,7 @@ public abstract class vp_StateEventHandler : vp_EventHandler
 		}));
 	}
 
-	// Token: 0x0600ACA5 RID: 44197 RVA: 0x0040620C File Offset: 0x0040440C
+	// Token: 0x0600ACDE RID: 44254 RVA: 0x004089EC File Offset: 0x00406BEC
 	[Preserve]
 	public void RefreshActivityStates()
 	{
@@ -85,7 +85,7 @@ public abstract class vp_StateEventHandler : vp_EventHandler
 		}
 	}
 
-	// Token: 0x0600ACA6 RID: 44198 RVA: 0x004062D4 File Offset: 0x004044D4
+	// Token: 0x0600ACDF RID: 44255 RVA: 0x00408AB4 File Offset: 0x00406CB4
 	[Preserve]
 	public void ResetActivityStates()
 	{
@@ -95,7 +95,7 @@ public abstract class vp_StateEventHandler : vp_EventHandler
 		}
 	}
 
-	// Token: 0x0600ACA7 RID: 44199 RVA: 0x00406324 File Offset: 0x00404524
+	// Token: 0x0600ACE0 RID: 44256 RVA: 0x00408B04 File Offset: 0x00406D04
 	[Preserve]
 	public void SetState(string state, bool setActive = true, bool recursive = true, bool includeDisabled = false)
 	{
@@ -105,7 +105,7 @@ public abstract class vp_StateEventHandler : vp_EventHandler
 		}
 	}
 
-	// Token: 0x0600ACA8 RID: 44200 RVA: 0x0040637C File Offset: 0x0040457C
+	// Token: 0x0600ACE1 RID: 44257 RVA: 0x00408B5C File Offset: 0x00406D5C
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool ActivityInitialized(vp_Activity a)
@@ -123,13 +123,13 @@ public abstract class vp_StateEventHandler : vp_EventHandler
 		return true;
 	}
 
-	// Token: 0x0600ACA9 RID: 44201 RVA: 0x004063E0 File Offset: 0x004045E0
+	// Token: 0x0600ACE2 RID: 44258 RVA: 0x00408BC0 File Offset: 0x00406DC0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public vp_StateEventHandler()
 	{
 	}
 
-	// Token: 0x04007FDF RID: 32735
+	// Token: 0x04008003 RID: 32771
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public List<vp_Component> m_StateTargets = new List<vp_Component>();

@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000698 RID: 1688
+// Token: 0x02000697 RID: 1687
 [Preserve]
 public class IsAlive : TargetedCompareRequirementBase
 {
-	// Token: 0x0600358E RID: 13710 RVA: 0x00161D6B File Offset: 0x0015FF6B
+	// Token: 0x060035A5 RID: 13733 RVA: 0x00162343 File Offset: 0x00160543
 	public override bool IsValid(MinEventParams _params)
 	{
 		if (!base.IsValid(_params))
@@ -24,7 +24,7 @@ public class IsAlive : TargetedCompareRequirementBase
 		return this.target.IsAlive();
 	}
 
-	// Token: 0x0600358F RID: 13711 RVA: 0x00161DAA File Offset: 0x0015FFAA
+	// Token: 0x060035A6 RID: 13734 RVA: 0x00162382 File Offset: 0x00160582
 	public override void GetInfoStrings(ref List<string> list)
 	{
 		list.Add(string.Format("Entity {0}Alive", this.invert ? "NOT " : ""));

@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02000635 RID: 1589
+// Token: 0x02000634 RID: 1588
 public class MapObject
 {
-	// Token: 0x06003377 RID: 13175 RVA: 0x0014DC70 File Offset: 0x0014BE70
+	// Token: 0x0600338E RID: 13198 RVA: 0x0014E234 File Offset: 0x0014C434
 	public MapObject(EnumMapObjectType _type, Vector3 _position, long _key, Entity _entity, bool _bSelectable)
 	{
 		this.type = _type;
@@ -14,7 +14,7 @@ public class MapObject
 		this.entity = _entity;
 	}
 
-	// Token: 0x06003378 RID: 13176 RVA: 0x0014DCA0 File Offset: 0x0014BEA0
+	// Token: 0x0600338F RID: 13199 RVA: 0x0014E264 File Offset: 0x0014C464
 	public MapObject(MapObject _other)
 	{
 		this.type = _other.type;
@@ -24,7 +24,7 @@ public class MapObject
 		this.entity = _other.entity;
 	}
 
-	// Token: 0x06003379 RID: 13177 RVA: 0x0014DCEF File Offset: 0x0014BEEF
+	// Token: 0x06003390 RID: 13200 RVA: 0x0014E2B3 File Offset: 0x0014C4B3
 	public virtual Vector3 GetPosition()
 	{
 		if (this.type == EnumMapObjectType.Entity && this.entity != null)
@@ -34,7 +34,7 @@ public class MapObject
 		return this.position;
 	}
 
-	// Token: 0x0600337A RID: 13178 RVA: 0x0014DD19 File Offset: 0x0014BF19
+	// Token: 0x06003391 RID: 13201 RVA: 0x0014E2DD File Offset: 0x0014C4DD
 	public virtual void SetPosition(Vector3 _pos)
 	{
 		if (this.type == EnumMapObjectType.Entity)
@@ -44,7 +44,7 @@ public class MapObject
 		this.position = _pos;
 	}
 
-	// Token: 0x0600337B RID: 13179 RVA: 0x0014DD38 File Offset: 0x0014BF38
+	// Token: 0x06003392 RID: 13202 RVA: 0x0014E2FC File Offset: 0x0014C4FC
 	public virtual Vector3 GetRotation()
 	{
 		if (this.type != EnumMapObjectType.Entity || !(this.entity != null))
@@ -58,55 +58,55 @@ public class MapObject
 		return this.entity.rotation;
 	}
 
-	// Token: 0x0600337C RID: 13180 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x06003393 RID: 13203 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public virtual bool IsTracked()
 	{
 		return true;
 	}
 
-	// Token: 0x0600337D RID: 13181 RVA: 0x0014DD90 File Offset: 0x0014BF90
+	// Token: 0x06003394 RID: 13204 RVA: 0x0014E354 File Offset: 0x0014C554
 	public virtual bool IsMapIconEnabled()
 	{
 		return this.type != EnumMapObjectType.Entity || !(this.entity != null) || this.entity.IsDrawMapIcon();
 	}
 
-	// Token: 0x0600337E RID: 13182 RVA: 0x0014DDB5 File Offset: 0x0014BFB5
+	// Token: 0x06003395 RID: 13205 RVA: 0x0014E379 File Offset: 0x0014C579
 	public virtual float GetMaxCompassDistance()
 	{
 		return 1024f;
 	}
 
-	// Token: 0x0600337F RID: 13183 RVA: 0x0003D372 File Offset: 0x0003B572
+	// Token: 0x06003396 RID: 13206 RVA: 0x0003D30A File Offset: 0x0003B50A
 	public virtual float GetMinCompassDistance()
 	{
 		return 0f;
 	}
 
-	// Token: 0x06003380 RID: 13184 RVA: 0x0014DDBC File Offset: 0x0014BFBC
+	// Token: 0x06003397 RID: 13207 RVA: 0x0014E380 File Offset: 0x0014C580
 	public virtual float GetMaxCompassIconScale()
 	{
 		return 1.25f;
 	}
 
-	// Token: 0x06003381 RID: 13185 RVA: 0x0014DDC3 File Offset: 0x0014BFC3
+	// Token: 0x06003398 RID: 13208 RVA: 0x0014E387 File Offset: 0x0014C587
 	public virtual float GetMinCompassIconScale()
 	{
 		return 0.5f;
 	}
 
-	// Token: 0x06003382 RID: 13186 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06003399 RID: 13209 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public virtual bool IsCompassIconClamped()
 	{
 		return false;
 	}
 
-	// Token: 0x06003383 RID: 13187 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x0600339A RID: 13210 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public virtual bool NearbyCompassBlink()
 	{
 		return false;
 	}
 
-	// Token: 0x06003384 RID: 13188 RVA: 0x0014DDCA File Offset: 0x0014BFCA
+	// Token: 0x0600339B RID: 13211 RVA: 0x0014E38E File Offset: 0x0014C58E
 	public virtual Vector3 GetMapIconScale()
 	{
 		if (this.type == EnumMapObjectType.Entity && this.entity != null)
@@ -116,7 +116,7 @@ public class MapObject
 		return Vector3.one;
 	}
 
-	// Token: 0x06003385 RID: 13189 RVA: 0x0014DDF3 File Offset: 0x0014BFF3
+	// Token: 0x0600339C RID: 13212 RVA: 0x0014E3B7 File Offset: 0x0014C5B7
 	public virtual string GetMapIcon()
 	{
 		if (this.type == EnumMapObjectType.Entity && this.entity != null)
@@ -126,7 +126,7 @@ public class MapObject
 		return "";
 	}
 
-	// Token: 0x06003386 RID: 13190 RVA: 0x0014DE1C File Offset: 0x0014C01C
+	// Token: 0x0600339D RID: 13213 RVA: 0x0014E3E0 File Offset: 0x0014C5E0
 	public virtual string GetCompassIcon()
 	{
 		if (this.type == EnumMapObjectType.Entity && this.entity != null)
@@ -136,7 +136,7 @@ public class MapObject
 		return null;
 	}
 
-	// Token: 0x06003387 RID: 13191 RVA: 0x0014DE41 File Offset: 0x0014C041
+	// Token: 0x0600339E RID: 13214 RVA: 0x0014E405 File Offset: 0x0014C605
 	public virtual string GetCompassUpIcon()
 	{
 		if (this.type == EnumMapObjectType.Entity && this.entity != null)
@@ -146,7 +146,7 @@ public class MapObject
 		return "";
 	}
 
-	// Token: 0x06003388 RID: 13192 RVA: 0x0014DE6A File Offset: 0x0014C06A
+	// Token: 0x0600339F RID: 13215 RVA: 0x0014E42E File Offset: 0x0014C62E
 	public virtual string GetCompassDownIcon()
 	{
 		if (this.type == EnumMapObjectType.Entity && this.entity != null)
@@ -156,19 +156,19 @@ public class MapObject
 		return "";
 	}
 
-	// Token: 0x06003389 RID: 13193 RVA: 0x0014DE93 File Offset: 0x0014C093
+	// Token: 0x060033A0 RID: 13216 RVA: 0x0014E457 File Offset: 0x0014C657
 	public virtual bool UseUpDownCompassIcons()
 	{
 		return this.type == EnumMapObjectType.Entity && this.entity != null && this.entity.GetCompassDownIcon() != null;
 	}
 
-	// Token: 0x0600338A RID: 13194 RVA: 0x0014DEBB File Offset: 0x0014C0BB
+	// Token: 0x060033A1 RID: 13217 RVA: 0x0014E47F File Offset: 0x0014C67F
 	public virtual bool IsMapIconBlinking()
 	{
 		return this.type == EnumMapObjectType.Entity && this.entity != null && this.entity.IsMapIconBlinking();
 	}
 
-	// Token: 0x0600338B RID: 13195 RVA: 0x0014DEE0 File Offset: 0x0014C0E0
+	// Token: 0x060033A2 RID: 13218 RVA: 0x0014E4A4 File Offset: 0x0014C6A4
 	public virtual Color GetMapIconColor()
 	{
 		if (this.type != EnumMapObjectType.Entity || !(this.entity != null))
@@ -184,13 +184,13 @@ public class MapObject
 		return this.entity.GetMapIconColor();
 	}
 
-	// Token: 0x0600338C RID: 13196 RVA: 0x0014DF86 File Offset: 0x0014C186
+	// Token: 0x060033A3 RID: 13219 RVA: 0x0014E54A File Offset: 0x0014C74A
 	public virtual bool CanMapIconBeSelected()
 	{
 		return this.type == EnumMapObjectType.Entity && this.entity != null && this.entity.CanMapIconBeSelected();
 	}
 
-	// Token: 0x0600338D RID: 13197 RVA: 0x0014DFAC File Offset: 0x0014C1AC
+	// Token: 0x060033A4 RID: 13220 RVA: 0x0014E570 File Offset: 0x0014C770
 	public virtual bool IsOnCompass()
 	{
 		if (this.type == EnumMapObjectType.Entity && this.entity != null)
@@ -204,7 +204,7 @@ public class MapObject
 		return false;
 	}
 
-	// Token: 0x0600338E RID: 13198 RVA: 0x0014E01C File Offset: 0x0014C21C
+	// Token: 0x060033A5 RID: 13221 RVA: 0x0014E5E0 File Offset: 0x0014C7E0
 	public virtual int GetLayerForMapIcon()
 	{
 		if (this.type == EnumMapObjectType.Entity && this.entity != null)
@@ -214,7 +214,7 @@ public class MapObject
 		return 2;
 	}
 
-	// Token: 0x0600338F RID: 13199 RVA: 0x0014E044 File Offset: 0x0014C244
+	// Token: 0x060033A6 RID: 13222 RVA: 0x0014E608 File Offset: 0x0014C808
 	public virtual string GetName()
 	{
 		if (this.type == EnumMapObjectType.Entity && this.entity is EntityAlive)
@@ -233,44 +233,44 @@ public class MapObject
 		return null;
 	}
 
-	// Token: 0x06003390 RID: 13200 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x060033A7 RID: 13223 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public virtual bool IsShowName()
 	{
 		return true;
 	}
 
-	// Token: 0x06003391 RID: 13201 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x060033A8 RID: 13224 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public virtual bool IsCenterOnLeftBottomCorner()
 	{
 		return false;
 	}
 
-	// Token: 0x06003392 RID: 13202 RVA: 0x0014E0D0 File Offset: 0x0014C2D0
+	// Token: 0x060033A9 RID: 13225 RVA: 0x0014E694 File Offset: 0x0014C894
 	public virtual float GetCompassIconScale(float _distance)
 	{
 		float num = 1f - _distance / this.GetMaxCompassDistance();
 		return Mathf.Lerp(this.GetMinCompassIconScale(), this.GetMaxCompassIconScale(), num);
 	}
 
-	// Token: 0x06003393 RID: 13203 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060033AA RID: 13226 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void RefreshData()
 	{
 	}
 
-	// Token: 0x0400290A RID: 10506
+	// Token: 0x04002913 RID: 10515
 	public EnumMapObjectType type;
 
-	// Token: 0x0400290B RID: 10507
+	// Token: 0x04002914 RID: 10516
 	public long key;
 
-	// Token: 0x0400290C RID: 10508
+	// Token: 0x04002915 RID: 10517
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Vector3 position;
 
-	// Token: 0x0400290D RID: 10509
+	// Token: 0x04002916 RID: 10518
 	public bool bSelectable;
 
-	// Token: 0x0400290E RID: 10510
+	// Token: 0x04002917 RID: 10519
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Entity entity;
 }

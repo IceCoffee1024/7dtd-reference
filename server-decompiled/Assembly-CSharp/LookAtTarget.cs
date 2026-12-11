@@ -5,14 +5,14 @@ using UnityEngine;
 [AddComponentMenu("NGUI/Examples/Look At Target")]
 public class LookAtTarget : MonoBehaviour
 {
-	// Token: 0x060001B4 RID: 436 RVA: 0x000102F0 File Offset: 0x0000E4F0
+	// Token: 0x060001B3 RID: 435 RVA: 0x00010124 File Offset: 0x0000E324
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
 		this.mTrans = base.transform;
 	}
 
-	// Token: 0x060001B5 RID: 437 RVA: 0x00010300 File Offset: 0x0000E500
+	// Token: 0x060001B4 RID: 436 RVA: 0x00010134 File Offset: 0x0000E334
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LateUpdate()
 	{

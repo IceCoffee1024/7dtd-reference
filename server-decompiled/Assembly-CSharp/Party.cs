@@ -4,11 +4,11 @@ using Audio;
 using Twitch;
 using UnityEngine;
 
-// Token: 0x020008DB RID: 2267
+// Token: 0x020008DC RID: 2268
 public class Party
 {
-	// Token: 0x170006EE RID: 1774
-	// (get) Token: 0x060040DD RID: 16605 RVA: 0x00197CB8 File Offset: 0x00195EB8
+	// Token: 0x170006ED RID: 1773
+	// (get) Token: 0x060040FC RID: 16636 RVA: 0x001985B4 File Offset: 0x001967B4
 	public EntityPlayer Leader
 	{
 		get
@@ -21,8 +21,8 @@ public class Party
 		}
 	}
 
-	// Token: 0x170006EF RID: 1775
-	// (get) Token: 0x060040DE RID: 16606 RVA: 0x00197CE0 File Offset: 0x00195EE0
+	// Token: 0x170006EE RID: 1774
+	// (get) Token: 0x060040FD RID: 16637 RVA: 0x001985DC File Offset: 0x001967DC
 	public int GameStage
 	{
 		get
@@ -37,8 +37,8 @@ public class Party
 		}
 	}
 
-	// Token: 0x170006F0 RID: 1776
-	// (get) Token: 0x060040DF RID: 16607 RVA: 0x00197D28 File Offset: 0x00195F28
+	// Token: 0x170006EF RID: 1775
+	// (get) Token: 0x060040FE RID: 16638 RVA: 0x00198624 File Offset: 0x00196824
 	public int HighestGameStage
 	{
 		get
@@ -53,8 +53,8 @@ public class Party
 		}
 	}
 
-	// Token: 0x170006F1 RID: 1777
-	// (get) Token: 0x060040E0 RID: 16608 RVA: 0x00197D68 File Offset: 0x00195F68
+	// Token: 0x170006F0 RID: 1776
+	// (get) Token: 0x060040FF RID: 16639 RVA: 0x00198664 File Offset: 0x00196864
 	public bool HasTwitchMember
 	{
 		get
@@ -70,8 +70,8 @@ public class Party
 		}
 	}
 
-	// Token: 0x170006F2 RID: 1778
-	// (get) Token: 0x060040E1 RID: 16609 RVA: 0x00197DA4 File Offset: 0x00195FA4
+	// Token: 0x170006F1 RID: 1777
+	// (get) Token: 0x06004100 RID: 16640 RVA: 0x001986A0 File Offset: 0x001968A0
 	public TwitchVoteLockTypes HasTwitchVoteLock
 	{
 		get
@@ -87,7 +87,7 @@ public class Party
 		}
 	}
 
-	// Token: 0x060040E2 RID: 16610 RVA: 0x00197DF0 File Offset: 0x00195FF0
+	// Token: 0x06004101 RID: 16641 RVA: 0x001986EC File Offset: 0x001968EC
 	public int GetHighestLootStage(float containerMod, float containerBonus)
 	{
 		int num = 0;
@@ -100,21 +100,21 @@ public class Party
 	}
 
 	// Token: 0x14000049 RID: 73
-	// (add) Token: 0x060040E3 RID: 16611 RVA: 0x00197E34 File Offset: 0x00196034
-	// (remove) Token: 0x060040E4 RID: 16612 RVA: 0x00197E6C File Offset: 0x0019606C
+	// (add) Token: 0x06004102 RID: 16642 RVA: 0x00198730 File Offset: 0x00196930
+	// (remove) Token: 0x06004103 RID: 16643 RVA: 0x00198768 File Offset: 0x00196968
 	public event OnPartyMembersChanged PartyMemberAdded;
 
 	// Token: 0x1400004A RID: 74
-	// (add) Token: 0x060040E5 RID: 16613 RVA: 0x00197EA4 File Offset: 0x001960A4
-	// (remove) Token: 0x060040E6 RID: 16614 RVA: 0x00197EDC File Offset: 0x001960DC
+	// (add) Token: 0x06004104 RID: 16644 RVA: 0x001987A0 File Offset: 0x001969A0
+	// (remove) Token: 0x06004105 RID: 16645 RVA: 0x001987D8 File Offset: 0x001969D8
 	public event OnPartyMembersChanged PartyMemberRemoved;
 
 	// Token: 0x1400004B RID: 75
-	// (add) Token: 0x060040E7 RID: 16615 RVA: 0x00197F14 File Offset: 0x00196114
-	// (remove) Token: 0x060040E8 RID: 16616 RVA: 0x00197F4C File Offset: 0x0019614C
+	// (add) Token: 0x06004106 RID: 16646 RVA: 0x00198810 File Offset: 0x00196A10
+	// (remove) Token: 0x06004107 RID: 16647 RVA: 0x00198848 File Offset: 0x00196A48
 	public event OnPartyChanged PartyLeaderChanged;
 
-	// Token: 0x060040E9 RID: 16617 RVA: 0x00197F84 File Offset: 0x00196184
+	// Token: 0x06004108 RID: 16648 RVA: 0x00198880 File Offset: 0x00196A80
 	public bool AddPlayer(EntityPlayer player)
 	{
 		if (this.MemberList.Contains(player))
@@ -155,7 +155,7 @@ public class Party
 		return true;
 	}
 
-	// Token: 0x060040EA RID: 16618 RVA: 0x001980C8 File Offset: 0x001962C8
+	// Token: 0x06004109 RID: 16649 RVA: 0x001989C4 File Offset: 0x00196BC4
 	public bool KickPlayer(EntityPlayer player)
 	{
 		if (!this.MemberList.Contains(player))
@@ -180,7 +180,7 @@ public class Party
 		return true;
 	}
 
-	// Token: 0x060040EB RID: 16619 RVA: 0x00198148 File Offset: 0x00196348
+	// Token: 0x0600410A RID: 16650 RVA: 0x00198A44 File Offset: 0x00196C44
 	public bool RemovePlayer(EntityPlayer player)
 	{
 		if (!this.MemberList.Contains(player))
@@ -209,13 +209,13 @@ public class Party
 		return true;
 	}
 
-	// Token: 0x060040EC RID: 16620 RVA: 0x001981FC File Offset: 0x001963FC
+	// Token: 0x0600410B RID: 16651 RVA: 0x00198AF8 File Offset: 0x00196CF8
 	public bool ContainsMember(EntityPlayer player)
 	{
 		return this.MemberList != null && this.MemberList.Contains(player);
 	}
 
-	// Token: 0x060040ED RID: 16621 RVA: 0x00198214 File Offset: 0x00196414
+	// Token: 0x0600410C RID: 16652 RVA: 0x00198B10 File Offset: 0x00196D10
 	public bool ContainsMember(int entityID)
 	{
 		if (this.MemberList == null)
@@ -232,7 +232,7 @@ public class Party
 		return false;
 	}
 
-	// Token: 0x060040EE RID: 16622 RVA: 0x00198258 File Offset: 0x00196458
+	// Token: 0x0600410D RID: 16653 RVA: 0x00198B54 File Offset: 0x00196D54
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public int MemberCountInRange(EntityPlayer player)
 	{
@@ -248,7 +248,7 @@ public class Party
 		return num;
 	}
 
-	// Token: 0x060040EF RID: 16623 RVA: 0x001982C0 File Offset: 0x001964C0
+	// Token: 0x0600410E RID: 16654 RVA: 0x00198BBC File Offset: 0x00196DBC
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public int MemberCountNotInRange(EntityPlayer player)
 	{
@@ -264,7 +264,7 @@ public class Party
 		return num;
 	}
 
-	// Token: 0x060040F0 RID: 16624 RVA: 0x00198324 File Offset: 0x00196524
+	// Token: 0x0600410F RID: 16655 RVA: 0x00198C20 File Offset: 0x00196E20
 	public int MemberCountNotWithin(EntityPlayer player, Rect poiRect)
 	{
 		int num = 0;
@@ -284,14 +284,14 @@ public class Party
 		return num;
 	}
 
-	// Token: 0x060040F1 RID: 16625 RVA: 0x0019838C File Offset: 0x0019658C
+	// Token: 0x06004110 RID: 16656 RVA: 0x00198C88 File Offset: 0x00196E88
 	public int GetPartyXP(EntityPlayer player, int startingXP)
 	{
 		int num = this.MemberCountInRange(player);
 		return (int)((float)startingXP * (1f - 0.1f * (float)num));
 	}
 
-	// Token: 0x060040F2 RID: 16626 RVA: 0x001983B4 File Offset: 0x001965B4
+	// Token: 0x06004111 RID: 16657 RVA: 0x00198CB0 File Offset: 0x00196EB0
 	public bool IsLocalParty()
 	{
 		for (int i = 0; i < this.MemberList.Count; i++)
@@ -304,7 +304,7 @@ public class Party
 		return false;
 	}
 
-	// Token: 0x060040F3 RID: 16627 RVA: 0x001983F0 File Offset: 0x001965F0
+	// Token: 0x06004112 RID: 16658 RVA: 0x00198CEC File Offset: 0x00196EEC
 	public int[] GetMemberIdArray()
 	{
 		int[] array = new int[this.MemberList.Count];
@@ -315,7 +315,7 @@ public class Party
 		return array;
 	}
 
-	// Token: 0x060040F4 RID: 16628 RVA: 0x0019843C File Offset: 0x0019663C
+	// Token: 0x06004113 RID: 16659 RVA: 0x00198D38 File Offset: 0x00196F38
 	public List<int> GetMemberIdList(EntityPlayer exclude)
 	{
 		List<int> list = null;
@@ -333,7 +333,7 @@ public class Party
 		return list;
 	}
 
-	// Token: 0x060040F5 RID: 16629 RVA: 0x00198498 File Offset: 0x00196698
+	// Token: 0x06004114 RID: 16660 RVA: 0x00198D94 File Offset: 0x00196F94
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public void UpdateMemberList(World world, int[] partyMembers)
 	{
@@ -434,7 +434,7 @@ public class Party
 		}
 	}
 
-	// Token: 0x060040F6 RID: 16630 RVA: 0x001988A4 File Offset: 0x00196AA4
+	// Token: 0x06004115 RID: 16661 RVA: 0x001991A0 File Offset: 0x001973A0
 	public void Disband()
 	{
 		for (int i = 0; i < this.MemberList.Count; i++)
@@ -444,7 +444,7 @@ public class Party
 		PartyManager.Current.RemoveParty(this);
 	}
 
-	// Token: 0x060040F7 RID: 16631 RVA: 0x001988E4 File Offset: 0x00196AE4
+	// Token: 0x06004116 RID: 16662 RVA: 0x001991E0 File Offset: 0x001973E0
 	public static void ServerHandleAcceptInvite(EntityPlayer invitedBy, EntityPlayer invitedEntity)
 	{
 		if (invitedBy.Party == null)
@@ -474,14 +474,14 @@ public class Party
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendPackage(NetPackageManager.GetPackage<NetPackagePartyData>().Setup(invitedBy.Party, invitedEntity.entityId, NetPackagePartyData.PartyActions.AcceptInvite, false), false, -1, -1, -1, null, 192, false);
 	}
 
-	// Token: 0x060040F8 RID: 16632 RVA: 0x001989E4 File Offset: 0x00196BE4
+	// Token: 0x06004117 RID: 16663 RVA: 0x001992E0 File Offset: 0x001974E0
 	public static void ServerHandleChangeLead(EntityPlayer newHost)
 	{
 		newHost.Party.SetLeader(newHost);
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendPackage(NetPackageManager.GetPackage<NetPackagePartyData>().Setup(newHost.Party, newHost.entityId, NetPackagePartyData.PartyActions.ChangeLead, false), false, -1, -1, -1, null, 192, false);
 	}
 
-	// Token: 0x060040F9 RID: 16633 RVA: 0x00198A34 File Offset: 0x00196C34
+	// Token: 0x06004118 RID: 16664 RVA: 0x00199330 File Offset: 0x00197530
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetLeader(EntityPlayer newHost)
 	{
@@ -496,7 +496,7 @@ public class Party
 		}
 	}
 
-	// Token: 0x060040FA RID: 16634 RVA: 0x00198A90 File Offset: 0x00196C90
+	// Token: 0x06004119 RID: 16665 RVA: 0x0019938C File Offset: 0x0019758C
 	public static void ServerHandleKickParty(int entityID)
 	{
 		EntityPlayer entityPlayer = GameManager.Instance.World.GetEntity(entityID) as EntityPlayer;
@@ -533,7 +533,7 @@ public class Party
 		}
 	}
 
-	// Token: 0x060040FB RID: 16635 RVA: 0x00198BAC File Offset: 0x00196DAC
+	// Token: 0x0600411A RID: 16666 RVA: 0x001994A8 File Offset: 0x001976A8
 	public static void ServerHandleLeaveParty(EntityPlayer player, int entityID)
 	{
 		if (player.Party != null)
@@ -573,7 +573,7 @@ public class Party
 		}
 	}
 
-	// Token: 0x060040FC RID: 16636 RVA: 0x00198CC8 File Offset: 0x00196EC8
+	// Token: 0x0600411B RID: 16667 RVA: 0x001995C4 File Offset: 0x001977C4
 	public static void ServerHandleDisconnectParty(EntityPlayer player)
 	{
 		if (player.Party != null)
@@ -609,14 +609,14 @@ public class Party
 		}
 	}
 
-	// Token: 0x060040FD RID: 16637 RVA: 0x00198DD1 File Offset: 0x00196FD1
+	// Token: 0x0600411C RID: 16668 RVA: 0x001996CD File Offset: 0x001978CD
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public bool IsFull()
 	{
 		return this.MemberList.Count == 8;
 	}
 
-	// Token: 0x060040FE RID: 16638 RVA: 0x00198DE4 File Offset: 0x00196FE4
+	// Token: 0x0600411D RID: 16669 RVA: 0x001996E0 File Offset: 0x001978E0
 	public static void ServerHandleAutoJoinParty(EntityPlayer joiningEntity)
 	{
 		Party party = PartyManager.Current.GetParty(1);
@@ -630,7 +630,7 @@ public class Party
 		}
 	}
 
-	// Token: 0x060040FF RID: 16639 RVA: 0x00198E44 File Offset: 0x00197044
+	// Token: 0x0600411E RID: 16670 RVA: 0x00199740 File Offset: 0x00197940
 	public static void ServerHandleSetVoiceLoby(EntityPlayer player, string voiceLobbyId)
 	{
 		if (player.Party != null)
@@ -645,7 +645,7 @@ public class Party
 		}
 	}
 
-	// Token: 0x06004100 RID: 16640 RVA: 0x00198ECC File Offset: 0x001970CC
+	// Token: 0x0600411F RID: 16671 RVA: 0x001997C8 File Offset: 0x001979C8
 	public void ClearAllNavObjectColors()
 	{
 		for (int i = 0; i < this.MemberList.Count; i++)
@@ -657,7 +657,7 @@ public class Party
 		}
 	}
 
-	// Token: 0x06004101 RID: 16641 RVA: 0x00198F1C File Offset: 0x0019711C
+	// Token: 0x06004120 RID: 16672 RVA: 0x00199818 File Offset: 0x00197A18
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public EntityPlayer GetMemberAtIndex(int index, EntityPlayer excludePlayer)
 	{
@@ -676,19 +676,19 @@ public class Party
 		return null;
 	}
 
-	// Token: 0x040034FE RID: 13566
+	// Token: 0x04003510 RID: 13584
 	public int LeaderIndex;
 
-	// Token: 0x040034FF RID: 13567
+	// Token: 0x04003511 RID: 13585
 	public int PartyID = -1;
 
-	// Token: 0x04003500 RID: 13568
+	// Token: 0x04003512 RID: 13586
 	public string VoiceLobbyId;
 
-	// Token: 0x04003501 RID: 13569
+	// Token: 0x04003513 RID: 13587
 	public List<EntityPlayer> MemberList = new List<EntityPlayer>();
 
-	// Token: 0x04003505 RID: 13573
+	// Token: 0x04003517 RID: 13591
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<EntityPlayer> changedPlayers = new List<EntityPlayer>();
 }

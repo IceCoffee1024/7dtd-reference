@@ -5,7 +5,7 @@ using UnityEngine;
 [ExecuteInEditMode]
 public class DangerRoomEnvironmentSim : MonoBehaviour
 {
-	// Token: 0x06000103 RID: 259 RVA: 0x0000BABC File Offset: 0x00009CBC
+	// Token: 0x06000102 RID: 258 RVA: 0x0000B8F0 File Offset: 0x00009AF0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{

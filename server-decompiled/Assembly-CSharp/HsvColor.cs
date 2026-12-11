@@ -1,11 +1,11 @@
 ﻿using System;
 
-// Token: 0x0200144F RID: 5199
+// Token: 0x02001454 RID: 5204
 public struct HsvColor
 {
-	// Token: 0x17001347 RID: 4935
-	// (get) Token: 0x0600A2D1 RID: 41681 RVA: 0x003D27A0 File Offset: 0x003D09A0
-	// (set) Token: 0x0600A2D2 RID: 41682 RVA: 0x003D27AF File Offset: 0x003D09AF
+	// Token: 0x1700134D RID: 4941
+	// (get) Token: 0x0600A30A RID: 41738 RVA: 0x003D4E24 File Offset: 0x003D3024
+	// (set) Token: 0x0600A30B RID: 41739 RVA: 0x003D4E33 File Offset: 0x003D3033
 	public float normalizedH
 	{
 		get
@@ -18,9 +18,9 @@ public struct HsvColor
 		}
 	}
 
-	// Token: 0x17001348 RID: 4936
-	// (get) Token: 0x0600A2D3 RID: 41683 RVA: 0x003D27C3 File Offset: 0x003D09C3
-	// (set) Token: 0x0600A2D4 RID: 41684 RVA: 0x003D27CC File Offset: 0x003D09CC
+	// Token: 0x1700134E RID: 4942
+	// (get) Token: 0x0600A30C RID: 41740 RVA: 0x003D4E47 File Offset: 0x003D3047
+	// (set) Token: 0x0600A30D RID: 41741 RVA: 0x003D4E50 File Offset: 0x003D3050
 	public float normalizedS
 	{
 		get
@@ -33,9 +33,9 @@ public struct HsvColor
 		}
 	}
 
-	// Token: 0x17001349 RID: 4937
-	// (get) Token: 0x0600A2D5 RID: 41685 RVA: 0x003D27D6 File Offset: 0x003D09D6
-	// (set) Token: 0x0600A2D6 RID: 41686 RVA: 0x003D27DF File Offset: 0x003D09DF
+	// Token: 0x1700134F RID: 4943
+	// (get) Token: 0x0600A30E RID: 41742 RVA: 0x003D4E5A File Offset: 0x003D305A
+	// (set) Token: 0x0600A30F RID: 41743 RVA: 0x003D4E63 File Offset: 0x003D3063
 	public float normalizedV
 	{
 		get
@@ -48,7 +48,7 @@ public struct HsvColor
 		}
 	}
 
-	// Token: 0x0600A2D7 RID: 41687 RVA: 0x003D27E9 File Offset: 0x003D09E9
+	// Token: 0x0600A310 RID: 41744 RVA: 0x003D4E6D File Offset: 0x003D306D
 	public HsvColor(double h, double s, double v)
 	{
 		this.H = h;
@@ -56,7 +56,7 @@ public struct HsvColor
 		this.V = v;
 	}
 
-	// Token: 0x0600A2D8 RID: 41688 RVA: 0x003D2800 File Offset: 0x003D0A00
+	// Token: 0x0600A311 RID: 41745 RVA: 0x003D4E84 File Offset: 0x003D3084
 	public override string ToString()
 	{
 		return string.Concat(new string[]
@@ -71,12 +71,12 @@ public struct HsvColor
 		});
 	}
 
-	// Token: 0x04007A68 RID: 31336
+	// Token: 0x04007A8C RID: 31372
 	public double H;
 
-	// Token: 0x04007A69 RID: 31337
+	// Token: 0x04007A8D RID: 31373
 	public double S;
 
-	// Token: 0x04007A6A RID: 31338
+	// Token: 0x04007A8E RID: 31374
 	public double V;
 }

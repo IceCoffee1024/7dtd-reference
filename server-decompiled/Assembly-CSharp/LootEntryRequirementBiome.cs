@@ -2,11 +2,11 @@
 using System.Xml.Linq;
 using UnityEngine.Scripting;
 
-// Token: 0x0200062E RID: 1582
+// Token: 0x0200062D RID: 1581
 [Preserve]
 public class LootEntryRequirementBiome : BaseLootEntryRequirement
 {
-	// Token: 0x06003361 RID: 13153 RVA: 0x0014D9AC File Offset: 0x0014BBAC
+	// Token: 0x06003378 RID: 13176 RVA: 0x0014DF70 File Offset: 0x0014C170
 	public override void Init(XElement e)
 	{
 		base.Init(e);
@@ -19,13 +19,13 @@ public class LootEntryRequirementBiome : BaseLootEntryRequirement
 		this.biomes = new string[0];
 	}
 
-	// Token: 0x06003362 RID: 13154 RVA: 0x0014D9F6 File Offset: 0x0014BBF6
+	// Token: 0x06003379 RID: 13177 RVA: 0x0014DFBA File Offset: 0x0014C1BA
 	public override bool CheckRequirement(EntityPlayer player)
 	{
 		return this.biomes.ContainsCaseInsensitive(player.biomeStandingOn.m_sBiomeName);
 	}
 
-	// Token: 0x040028EC RID: 10476
+	// Token: 0x040028F5 RID: 10485
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string[] biomes;
 }

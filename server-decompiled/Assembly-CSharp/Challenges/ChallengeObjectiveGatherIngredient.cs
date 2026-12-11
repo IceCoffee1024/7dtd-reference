@@ -3,12 +3,12 @@ using UnityEngine.Scripting;
 
 namespace Challenges
 {
-	// Token: 0x02001960 RID: 6496
+	// Token: 0x02001972 RID: 6514
 	[Preserve]
 	public class ChallengeObjectiveGatherIngredient : ChallengeBaseTrackedItemObjective
 	{
-		// Token: 0x17001957 RID: 6487
-		// (get) Token: 0x0600C816 RID: 51222 RVA: 0x000816F5 File Offset: 0x0007F8F5
+		// Token: 0x1700196D RID: 6509
+		// (get) Token: 0x0600C886 RID: 51334 RVA: 0x000817E9 File Offset: 0x0007F9E9
 		public override ChallengeObjectiveType ObjectiveType
 		{
 			get
@@ -17,8 +17,8 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x17001958 RID: 6488
-		// (get) Token: 0x0600C817 RID: 51223 RVA: 0x00493601 File Offset: 0x00491801
+		// Token: 0x1700196E RID: 6510
+		// (get) Token: 0x0600C887 RID: 51335 RVA: 0x004968DD File Offset: 0x00494ADD
 		public override string DescriptionText
 		{
 			get
@@ -27,8 +27,8 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x17001959 RID: 6489
-		// (get) Token: 0x0600C818 RID: 51224 RVA: 0x00493F10 File Offset: 0x00492110
+		// Token: 0x1700196F RID: 6511
+		// (get) Token: 0x0600C888 RID: 51336 RVA: 0x004971EC File Offset: 0x004953EC
 		public override string StatusText
 		{
 			get
@@ -42,14 +42,14 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C819 RID: 51225 RVA: 0x00493F6B File Offset: 0x0049216B
+		// Token: 0x0600C889 RID: 51337 RVA: 0x00497247 File Offset: 0x00495447
 		public override void Init()
 		{
 			this.expectedItem = this.itemRecipe.ingredients[this.IngredientIndex].itemValue;
 			this.expectedItemClass = this.expectedItem.ItemClass;
 		}
 
-		// Token: 0x0600C81A RID: 51226 RVA: 0x00493FA0 File Offset: 0x004921A0
+		// Token: 0x0600C88A RID: 51338 RVA: 0x0049727C File Offset: 0x0049547C
 		public override void HandleAddHooks()
 		{
 			EntityPlayerLocal player = this.Owner.Owner.Player;
@@ -69,7 +69,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C81B RID: 51227 RVA: 0x0049408F File Offset: 0x0049228F
+		// Token: 0x0600C88B RID: 51339 RVA: 0x0049736B File Offset: 0x0049556B
 		public override bool CheckObjectiveComplete(bool handleComplete = true)
 		{
 			if (this.CheckForNeededItem())
@@ -86,7 +86,7 @@ namespace Challenges
 			return base.CheckObjectiveComplete(handleComplete);
 		}
 
-		// Token: 0x0600C81C RID: 51228 RVA: 0x004940CC File Offset: 0x004922CC
+		// Token: 0x0600C88C RID: 51340 RVA: 0x004973A8 File Offset: 0x004955A8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void ItemsChangedInternal()
 		{
@@ -105,7 +105,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C81D RID: 51229 RVA: 0x0049384D File Offset: 0x00491A4D
+		// Token: 0x0600C88D RID: 51341 RVA: 0x00496B29 File Offset: 0x00494D29
 		public override void UpdateStatus()
 		{
 			base.UpdateStatus();
@@ -123,7 +123,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C81E RID: 51230 RVA: 0x0049410C File Offset: 0x0049230C
+		// Token: 0x0600C88E RID: 51342 RVA: 0x004973E8 File Offset: 0x004955E8
 		public override void HandleRemoveHooks()
 		{
 			EntityPlayerLocal player = this.Owner.Owner.Player;
@@ -143,7 +143,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C81F RID: 51231 RVA: 0x004941B0 File Offset: 0x004923B0
+		// Token: 0x0600C88F RID: 51343 RVA: 0x0049748C File Offset: 0x0049568C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void HandleUpdatingCurrent()
 		{
@@ -189,7 +189,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C820 RID: 51232 RVA: 0x00494380 File Offset: 0x00492580
+		// Token: 0x0600C890 RID: 51344 RVA: 0x0049765C File Offset: 0x0049585C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool CheckForNeededItem()
 		{
@@ -216,7 +216,7 @@ namespace Challenges
 			return num >= this.IngredientCount * Math.Max(0, this.NeededCount - (this.currentNeededCount + num2));
 		}
 
-		// Token: 0x0600C821 RID: 51233 RVA: 0x004944B4 File Offset: 0x004926B4
+		// Token: 0x0600C891 RID: 51345 RVA: 0x00497790 File Offset: 0x00495990
 		public override BaseChallengeObjective Clone()
 		{
 			return new ChallengeObjectiveGatherIngredient
@@ -229,22 +229,22 @@ namespace Challenges
 			};
 		}
 
-		// Token: 0x040096F1 RID: 38641
+		// Token: 0x0400975C RID: 38748
 		public Recipe itemRecipe;
 
-		// Token: 0x040096F2 RID: 38642
+		// Token: 0x0400975D RID: 38749
 		public int IngredientIndex = -1;
 
-		// Token: 0x040096F3 RID: 38643
+		// Token: 0x0400975E RID: 38750
 		public int IngredientCount = -1;
 
-		// Token: 0x040096F4 RID: 38644
+		// Token: 0x0400975F RID: 38751
 		public int NeededCount;
 
-		// Token: 0x040096F5 RID: 38645
+		// Token: 0x04009760 RID: 38752
 		public int currentNeededCount;
 
-		// Token: 0x040096F6 RID: 38646
+		// Token: 0x04009761 RID: 38753
 		public BaseRequirementObjectiveGroup Parent;
 	}
 }

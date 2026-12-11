@@ -3,19 +3,19 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E95 RID: 3733
+// Token: 0x02000E97 RID: 3735
 [Preserve]
 public class XUiC_ComboBoxEnum<TEnum> : XUiC_ComboBox<TEnum> where TEnum : struct, IConvertible
 {
-	// Token: 0x17000D4C RID: 3404
-	// (get) Token: 0x060072CA RID: 29386 RVA: 0x002C0350 File Offset: 0x002BE550
-	// (set) Token: 0x060072CB RID: 29387 RVA: 0x002C0358 File Offset: 0x002BE558
+	// Token: 0x17000D4E RID: 3406
+	// (get) Token: 0x060072EF RID: 29423 RVA: 0x002C1910 File Offset: 0x002BFB10
+	// (set) Token: 0x060072F0 RID: 29424 RVA: 0x002C1918 File Offset: 0x002BFB18
 	[XuiXmlAttribute("localization_prefix", false)]
 	public string LocalizationPrefix { get; set; }
 
-	// Token: 0x17000D4D RID: 3405
-	// (get) Token: 0x060072CC RID: 29388 RVA: 0x002C0364 File Offset: 0x002BE564
-	// (set) Token: 0x060072CD RID: 29389 RVA: 0x002C0394 File Offset: 0x002BE594
+	// Token: 0x17000D4F RID: 3407
+	// (get) Token: 0x060072F1 RID: 29425 RVA: 0x002C1924 File Offset: 0x002BFB24
+	// (set) Token: 0x060072F2 RID: 29426 RVA: 0x002C1954 File Offset: 0x002BFB54
 	public TEnum? Min
 	{
 		get
@@ -38,9 +38,9 @@ public class XUiC_ComboBoxEnum<TEnum> : XUiC_ComboBox<TEnum> where TEnum : struc
 		}
 	}
 
-	// Token: 0x17000D4E RID: 3406
-	// (get) Token: 0x060072CE RID: 29390 RVA: 0x002C042C File Offset: 0x002BE62C
-	// (set) Token: 0x060072CF RID: 29391 RVA: 0x002C045C File Offset: 0x002BE65C
+	// Token: 0x17000D50 RID: 3408
+	// (get) Token: 0x060072F3 RID: 29427 RVA: 0x002C19EC File Offset: 0x002BFBEC
+	// (set) Token: 0x060072F4 RID: 29428 RVA: 0x002C1A1C File Offset: 0x002BFC1C
 	public TEnum? Max
 	{
 		get
@@ -63,9 +63,9 @@ public class XUiC_ComboBoxEnum<TEnum> : XUiC_ComboBox<TEnum> where TEnum : struc
 		}
 	}
 
-	// Token: 0x17000D4F RID: 3407
-	// (get) Token: 0x060072D0 RID: 29392 RVA: 0x002C04F4 File Offset: 0x002BE6F4
-	// (set) Token: 0x060072D1 RID: 29393 RVA: 0x002C04FC File Offset: 0x002BE6FC
+	// Token: 0x17000D51 RID: 3409
+	// (get) Token: 0x060072F5 RID: 29429 RVA: 0x002C1AB4 File Offset: 0x002BFCB4
+	// (set) Token: 0x060072F6 RID: 29430 RVA: 0x002C1ABC File Offset: 0x002BFCBC
 	public override TEnum Value
 	{
 		get
@@ -92,8 +92,8 @@ public class XUiC_ComboBoxEnum<TEnum> : XUiC_ComboBox<TEnum> where TEnum : struc
 		}
 	}
 
-	// Token: 0x17000D50 RID: 3408
-	// (get) Token: 0x060072D2 RID: 29394 RVA: 0x002C0595 File Offset: 0x002BE795
+	// Token: 0x17000D52 RID: 3410
+	// (get) Token: 0x060072F7 RID: 29431 RVA: 0x002C1B55 File Offset: 0x002BFD55
 	public int MinIndex
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -107,8 +107,8 @@ public class XUiC_ComboBoxEnum<TEnum> : XUiC_ComboBox<TEnum> where TEnum : struc
 		}
 	}
 
-	// Token: 0x17000D51 RID: 3409
-	// (get) Token: 0x060072D3 RID: 29395 RVA: 0x002C05BC File Offset: 0x002BE7BC
+	// Token: 0x17000D53 RID: 3411
+	// (get) Token: 0x060072F8 RID: 29432 RVA: 0x002C1B7C File Offset: 0x002BFD7C
 	public int MaxIndex
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -122,9 +122,9 @@ public class XUiC_ComboBoxEnum<TEnum> : XUiC_ComboBox<TEnum> where TEnum : struc
 		}
 	}
 
-	// Token: 0x17000D52 RID: 3410
-	// (get) Token: 0x060072D4 RID: 29396 RVA: 0x002C05EF File Offset: 0x002BE7EF
-	// (set) Token: 0x060072D5 RID: 29397 RVA: 0x002C0628 File Offset: 0x002BE828
+	// Token: 0x17000D54 RID: 3412
+	// (get) Token: 0x060072F9 RID: 29433 RVA: 0x002C1BAF File Offset: 0x002BFDAF
+	// (set) Token: 0x060072FA RID: 29434 RVA: 0x002C1BE8 File Offset: 0x002BFDE8
 	public override double RelativeValue
 	{
 		get
@@ -154,9 +154,9 @@ public class XUiC_ComboBoxEnum<TEnum> : XUiC_ComboBox<TEnum> where TEnum : struc
 		}
 	}
 
-	// Token: 0x17000D53 RID: 3411
-	// (get) Token: 0x060072D6 RID: 29398 RVA: 0x002C06A1 File Offset: 0x002BE8A1
-	// (set) Token: 0x060072D7 RID: 29399 RVA: 0x002C06B0 File Offset: 0x002BE8B0
+	// Token: 0x17000D55 RID: 3413
+	// (get) Token: 0x060072FB RID: 29435 RVA: 0x002C1C61 File Offset: 0x002BFE61
+	// (set) Token: 0x060072FC RID: 29436 RVA: 0x002C1C70 File Offset: 0x002BFE70
 	public override long ValueGeneric
 	{
 		get
@@ -173,9 +173,9 @@ public class XUiC_ComboBoxEnum<TEnum> : XUiC_ComboBox<TEnum> where TEnum : struc
 		}
 	}
 
-	// Token: 0x17000D54 RID: 3412
-	// (get) Token: 0x060072D8 RID: 29400 RVA: 0x002C06D0 File Offset: 0x002BE8D0
-	// (set) Token: 0x060072D9 RID: 29401 RVA: 0x002C06F4 File Offset: 0x002BE8F4
+	// Token: 0x17000D56 RID: 3414
+	// (get) Token: 0x060072FD RID: 29437 RVA: 0x002C1C90 File Offset: 0x002BFE90
+	// (set) Token: 0x060072FE RID: 29438 RVA: 0x002C1CB4 File Offset: 0x002BFEB4
 	public override long ValueMinGeneric
 	{
 		get
@@ -192,9 +192,9 @@ public class XUiC_ComboBoxEnum<TEnum> : XUiC_ComboBox<TEnum> where TEnum : struc
 		}
 	}
 
-	// Token: 0x17000D55 RID: 3413
-	// (get) Token: 0x060072DA RID: 29402 RVA: 0x002C0718 File Offset: 0x002BE918
-	// (set) Token: 0x060072DB RID: 29403 RVA: 0x002C073C File Offset: 0x002BE93C
+	// Token: 0x17000D57 RID: 3415
+	// (get) Token: 0x060072FF RID: 29439 RVA: 0x002C1CD8 File Offset: 0x002BFED8
+	// (set) Token: 0x06007300 RID: 29440 RVA: 0x002C1CFC File Offset: 0x002BFEFC
 	public override long ValueMaxGeneric
 	{
 		get
@@ -211,8 +211,8 @@ public class XUiC_ComboBoxEnum<TEnum> : XUiC_ComboBox<TEnum> where TEnum : struc
 		}
 	}
 
-	// Token: 0x17000D56 RID: 3414
-	// (get) Token: 0x060072DC RID: 29404 RVA: 0x002C0760 File Offset: 0x002BE960
+	// Token: 0x17000D58 RID: 3416
+	// (get) Token: 0x06007301 RID: 29441 RVA: 0x002C1D20 File Offset: 0x002BFF20
 	public override int IndexElementCount
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -222,8 +222,8 @@ public class XUiC_ComboBoxEnum<TEnum> : XUiC_ComboBox<TEnum> where TEnum : struc
 		}
 	}
 
-	// Token: 0x17000D57 RID: 3415
-	// (get) Token: 0x060072DD RID: 29405 RVA: 0x002C076D File Offset: 0x002BE96D
+	// Token: 0x17000D59 RID: 3417
+	// (get) Token: 0x06007302 RID: 29442 RVA: 0x002C1D2D File Offset: 0x002BFF2D
 	public override int IndexMarkerIndex
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -233,7 +233,7 @@ public class XUiC_ComboBoxEnum<TEnum> : XUiC_ComboBox<TEnum> where TEnum : struc
 		}
 	}
 
-	// Token: 0x060072DE RID: 29406 RVA: 0x002C0780 File Offset: 0x002BE980
+	// Token: 0x06007303 RID: 29443 RVA: 0x002C1D40 File Offset: 0x002BFF40
 	public override void Init()
 	{
 		base.Init();
@@ -247,7 +247,7 @@ public class XUiC_ComboBoxEnum<TEnum> : XUiC_ComboBox<TEnum> where TEnum : struc
 		}
 	}
 
-	// Token: 0x060072DF RID: 29407 RVA: 0x002C07D0 File Offset: 0x002BE9D0
+	// Token: 0x06007304 RID: 29444 RVA: 0x002C1D90 File Offset: 0x002BFF90
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void UpdateLabel()
 	{
@@ -259,28 +259,28 @@ public class XUiC_ComboBoxEnum<TEnum> : XUiC_ComboBox<TEnum> where TEnum : struc
 		base.ValueText = ((!string.IsNullOrEmpty(this.LocalizationPrefix)) ? Localization.Get(this.LocalizationPrefix + this.currentValue.ToStringCached<TEnum>(), false, null) : this.currentValue.ToStringCached<TEnum>());
 	}
 
-	// Token: 0x060072E0 RID: 29408 RVA: 0x002C083A File Offset: 0x002BEA3A
+	// Token: 0x06007305 RID: 29445 RVA: 0x002C1DFA File Offset: 0x002BFFFA
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool isDifferentValue(TEnum _oldVal, TEnum _currentValue)
 	{
 		return _oldVal.Ordinal<TEnum>() != _currentValue.Ordinal<TEnum>();
 	}
 
-	// Token: 0x060072E1 RID: 29409 RVA: 0x002C084D File Offset: 0x002BEA4D
+	// Token: 0x06007306 RID: 29446 RVA: 0x002C1E0D File Offset: 0x002C000D
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void BackPressed()
 	{
 		this.changeIndex(-1);
 	}
 
-	// Token: 0x060072E2 RID: 29410 RVA: 0x002C0856 File Offset: 0x002BEA56
+	// Token: 0x06007307 RID: 29447 RVA: 0x002C1E16 File Offset: 0x002C0016
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void ForwardPressed()
 	{
 		this.changeIndex(1);
 	}
 
-	// Token: 0x060072E3 RID: 29411 RVA: 0x002C0860 File Offset: 0x002BEA60
+	// Token: 0x06007308 RID: 29448 RVA: 0x002C1E20 File Offset: 0x002C0020
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void changeIndex(int _direction)
 	{
@@ -311,28 +311,28 @@ public class XUiC_ComboBoxEnum<TEnum> : XUiC_ComboBox<TEnum> where TEnum : struc
 		this.Value = this.Elements[num2];
 	}
 
-	// Token: 0x060072E4 RID: 29412 RVA: 0x002C0908 File Offset: 0x002BEB08
+	// Token: 0x06007309 RID: 29449 RVA: 0x002C1EC8 File Offset: 0x002C00C8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool isMax()
 	{
 		return this.currentValue.Ordinal<TEnum>() == this.Max.Value.Ordinal<TEnum>();
 	}
 
-	// Token: 0x060072E5 RID: 29413 RVA: 0x002C0938 File Offset: 0x002BEB38
+	// Token: 0x0600730A RID: 29450 RVA: 0x002C1EF8 File Offset: 0x002C00F8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool isMin()
 	{
 		return this.currentValue.Ordinal<TEnum>() == this.Min.Value.Ordinal<TEnum>();
 	}
 
-	// Token: 0x060072E6 RID: 29414 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x0600730B RID: 29451 RVA: 0x00010C96 File Offset: 0x0000EE96
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool isEmpty()
 	{
 		return false;
 	}
 
-	// Token: 0x060072E7 RID: 29415 RVA: 0x002C0968 File Offset: 0x002BEB68
+	// Token: 0x0600730C RID: 29452 RVA: 0x002C1F28 File Offset: 0x002C0128
 	[XuiXmlAttribute("values", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void attributeValues(string _value)
@@ -367,7 +367,7 @@ public class XUiC_ComboBoxEnum<TEnum> : XUiC_ComboBox<TEnum> where TEnum : struc
 		}
 	}
 
-	// Token: 0x060072E8 RID: 29416 RVA: 0x002C0A21 File Offset: 0x002BEC21
+	// Token: 0x0600730D RID: 29453 RVA: 0x002C1FE1 File Offset: 0x002C01E1
 	[XuiXmlAttribute("value_min", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void attributeValueMin(string _value)
@@ -378,7 +378,7 @@ public class XUiC_ComboBoxEnum<TEnum> : XUiC_ComboBox<TEnum> where TEnum : struc
 		}
 	}
 
-	// Token: 0x060072E9 RID: 29417 RVA: 0x002C0A42 File Offset: 0x002BEC42
+	// Token: 0x0600730E RID: 29454 RVA: 0x002C2002 File Offset: 0x002C0202
 	[XuiXmlAttribute("value_max", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void attributeValueMax(string _value)
@@ -389,7 +389,7 @@ public class XUiC_ComboBoxEnum<TEnum> : XUiC_ComboBox<TEnum> where TEnum : struc
 		}
 	}
 
-	// Token: 0x060072EA RID: 29418 RVA: 0x002C0A63 File Offset: 0x002BEC63
+	// Token: 0x0600730F RID: 29455 RVA: 0x002C2023 File Offset: 0x002C0223
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void incrementalChangeValue(double _value)
 	{
@@ -404,14 +404,14 @@ public class XUiC_ComboBoxEnum<TEnum> : XUiC_ComboBox<TEnum> where TEnum : struc
 		}
 	}
 
-	// Token: 0x0400566F RID: 22127
+	// Token: 0x04005684 RID: 22148
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TEnum? min;
 
-	// Token: 0x04005670 RID: 22128
+	// Token: 0x04005685 RID: 22149
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TEnum? max;
 
-	// Token: 0x04005671 RID: 22129
+	// Token: 0x04005686 RID: 22150
 	public readonly List<TEnum> Elements = new List<TEnum>();
 }

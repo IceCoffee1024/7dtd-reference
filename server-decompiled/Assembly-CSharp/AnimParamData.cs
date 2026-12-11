@@ -4,7 +4,7 @@ using System.IO;
 // Token: 0x020000CC RID: 204
 public struct AnimParamData
 {
-	// Token: 0x060004B6 RID: 1206 RVA: 0x00020F7F File Offset: 0x0001F17F
+	// Token: 0x060004B5 RID: 1205 RVA: 0x00020DC7 File Offset: 0x0001EFC7
 	public AnimParamData(int _nameHash, AnimParamData.ValueTypes _valueType, bool _value)
 	{
 		this.NameHash = _nameHash;
@@ -13,7 +13,7 @@ public struct AnimParamData
 		this.IntValue = (_value ? 1 : 0);
 	}
 
-	// Token: 0x060004B7 RID: 1207 RVA: 0x00020FA7 File Offset: 0x0001F1A7
+	// Token: 0x060004B6 RID: 1206 RVA: 0x00020DEF File Offset: 0x0001EFEF
 	public AnimParamData(int _nameHash, AnimParamData.ValueTypes _valueType, float _value)
 	{
 		this.NameHash = _nameHash;
@@ -22,7 +22,7 @@ public struct AnimParamData
 		this.IntValue = 0;
 	}
 
-	// Token: 0x060004B8 RID: 1208 RVA: 0x00020FC5 File Offset: 0x0001F1C5
+	// Token: 0x060004B7 RID: 1207 RVA: 0x00020E0D File Offset: 0x0001F00D
 	public AnimParamData(int _nameHash, AnimParamData.ValueTypes _valueType, int _value)
 	{
 		this.NameHash = _nameHash;
@@ -31,7 +31,7 @@ public struct AnimParamData
 		this.IntValue = _value;
 	}
 
-	// Token: 0x060004B9 RID: 1209 RVA: 0x00020FE8 File Offset: 0x0001F1E8
+	// Token: 0x060004B8 RID: 1208 RVA: 0x00020E30 File Offset: 0x0001F030
 	public static AnimParamData CreateFromBinary(BinaryReader _br)
 	{
 		int num = _br.ReadInt32();
@@ -55,7 +55,7 @@ public struct AnimParamData
 		}
 	}
 
-	// Token: 0x060004BA RID: 1210 RVA: 0x00021064 File Offset: 0x0001F264
+	// Token: 0x060004B9 RID: 1209 RVA: 0x00020EAC File Offset: 0x0001F0AC
 	public void Write(BinaryWriter _bw)
 	{
 		_bw.Write(this.NameHash);
@@ -78,7 +78,7 @@ public struct AnimParamData
 		}
 	}
 
-	// Token: 0x060004BB RID: 1211 RVA: 0x000210D4 File Offset: 0x0001F2D4
+	// Token: 0x060004BA RID: 1210 RVA: 0x00020F1C File Offset: 0x0001F11C
 	public string ToString(AvatarController _controller)
 	{
 		string parameterName = _controller.GetParameterName(this.NameHash);

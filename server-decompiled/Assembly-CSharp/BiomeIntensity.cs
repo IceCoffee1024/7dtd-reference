@@ -1,12 +1,12 @@
 ﻿using System;
 using System.IO;
 
-// Token: 0x02000C5E RID: 3166
+// Token: 0x02000C5F RID: 3167
 public struct BiomeIntensity : IEquatable<BiomeIntensity>
 {
-	// Token: 0x170009E1 RID: 2529
-	// (get) Token: 0x06005FB5 RID: 24501 RVA: 0x0026076B File Offset: 0x0025E96B
-	// (set) Token: 0x06005FB6 RID: 24502 RVA: 0x0026077D File Offset: 0x0025E97D
+	// Token: 0x170009E2 RID: 2530
+	// (get) Token: 0x06005FD6 RID: 24534 RVA: 0x00261AEF File Offset: 0x0025FCEF
+	// (set) Token: 0x06005FD7 RID: 24535 RVA: 0x00261B01 File Offset: 0x0025FD01
 	public float intensity0
 	{
 		get
@@ -19,9 +19,9 @@ public struct BiomeIntensity : IEquatable<BiomeIntensity>
 		}
 	}
 
-	// Token: 0x170009E2 RID: 2530
-	// (get) Token: 0x06005FB7 RID: 24503 RVA: 0x0026079E File Offset: 0x0025E99E
-	// (set) Token: 0x06005FB8 RID: 24504 RVA: 0x002607B2 File Offset: 0x0025E9B2
+	// Token: 0x170009E3 RID: 2531
+	// (get) Token: 0x06005FD8 RID: 24536 RVA: 0x00261B22 File Offset: 0x0025FD22
+	// (set) Token: 0x06005FD9 RID: 24537 RVA: 0x00261B36 File Offset: 0x0025FD36
 	public float intensity1
 	{
 		get
@@ -34,9 +34,9 @@ public struct BiomeIntensity : IEquatable<BiomeIntensity>
 		}
 	}
 
-	// Token: 0x170009E3 RID: 2531
-	// (get) Token: 0x06005FB9 RID: 24505 RVA: 0x002607D5 File Offset: 0x0025E9D5
-	// (set) Token: 0x06005FBA RID: 24506 RVA: 0x002607E7 File Offset: 0x0025E9E7
+	// Token: 0x170009E4 RID: 2532
+	// (get) Token: 0x06005FDA RID: 24538 RVA: 0x00261B59 File Offset: 0x0025FD59
+	// (set) Token: 0x06005FDB RID: 24539 RVA: 0x00261B6B File Offset: 0x0025FD6B
 	public float intensity2
 	{
 		get
@@ -49,9 +49,9 @@ public struct BiomeIntensity : IEquatable<BiomeIntensity>
 		}
 	}
 
-	// Token: 0x170009E4 RID: 2532
-	// (get) Token: 0x06005FBB RID: 24507 RVA: 0x00260808 File Offset: 0x0025EA08
-	// (set) Token: 0x06005FBC RID: 24508 RVA: 0x0026081C File Offset: 0x0025EA1C
+	// Token: 0x170009E5 RID: 2533
+	// (get) Token: 0x06005FDC RID: 24540 RVA: 0x00261B8C File Offset: 0x0025FD8C
+	// (set) Token: 0x06005FDD RID: 24541 RVA: 0x00261BA0 File Offset: 0x0025FDA0
 	public float intensity3
 	{
 		get
@@ -64,7 +64,7 @@ public struct BiomeIntensity : IEquatable<BiomeIntensity>
 		}
 	}
 
-	// Token: 0x06005FBD RID: 24509 RVA: 0x0026083F File Offset: 0x0025EA3F
+	// Token: 0x06005FDE RID: 24542 RVA: 0x00261BC3 File Offset: 0x0025FDC3
 	public BiomeIntensity(byte _singleBiomeId)
 	{
 		this.biomeId0 = _singleBiomeId;
@@ -75,7 +75,7 @@ public struct BiomeIntensity : IEquatable<BiomeIntensity>
 		this.intensity2and3 = 0;
 	}
 
-	// Token: 0x06005FBE RID: 24510 RVA: 0x0026086C File Offset: 0x0025EA6C
+	// Token: 0x06005FDF RID: 24543 RVA: 0x00261BF0 File Offset: 0x0025FDF0
 	public BiomeIntensity(byte[] _chunkBiomeIntensityArray, int _offs)
 	{
 		this.biomeId0 = _chunkBiomeIntensityArray[_offs];
@@ -86,7 +86,7 @@ public struct BiomeIntensity : IEquatable<BiomeIntensity>
 		this.intensity2and3 = _chunkBiomeIntensityArray[_offs + 5];
 	}
 
-	// Token: 0x06005FBF RID: 24511 RVA: 0x002608BC File Offset: 0x0025EABC
+	// Token: 0x06005FE0 RID: 24544 RVA: 0x00261C40 File Offset: 0x0025FE40
 	public static BiomeIntensity FromArray(int[] _unsortedBiomeIdArray)
 	{
 		int num = 0;
@@ -154,7 +154,7 @@ public struct BiomeIntensity : IEquatable<BiomeIntensity>
 		return biomeIntensity;
 	}
 
-	// Token: 0x06005FC0 RID: 24512 RVA: 0x002609FC File Offset: 0x0025EBFC
+	// Token: 0x06005FE1 RID: 24545 RVA: 0x00261D80 File Offset: 0x0025FF80
 	public void ToArray(byte[] _array, int offs)
 	{
 		_array[offs] = this.biomeId0;
@@ -165,7 +165,7 @@ public struct BiomeIntensity : IEquatable<BiomeIntensity>
 		_array[5 + offs] = this.intensity2and3;
 	}
 
-	// Token: 0x06005FC1 RID: 24513 RVA: 0x00260A4C File Offset: 0x0025EC4C
+	// Token: 0x06005FE2 RID: 24546 RVA: 0x00261DD0 File Offset: 0x0025FFD0
 	public void Write(BinaryWriter _bw)
 	{
 		_bw.Write(this.biomeId0);
@@ -178,7 +178,7 @@ public struct BiomeIntensity : IEquatable<BiomeIntensity>
 		_bw.Write((byte)(this.intensity3 * 255f));
 	}
 
-	// Token: 0x06005FC2 RID: 24514 RVA: 0x00260AD8 File Offset: 0x0025ECD8
+	// Token: 0x06005FE3 RID: 24547 RVA: 0x00261E5C File Offset: 0x0026005C
 	public void Read(BinaryReader _br)
 	{
 		this.biomeId0 = _br.ReadByte();
@@ -191,25 +191,25 @@ public struct BiomeIntensity : IEquatable<BiomeIntensity>
 		this.intensity3 = (float)_br.ReadByte() / 255f;
 	}
 
-	// Token: 0x06005FC3 RID: 24515 RVA: 0x00260B64 File Offset: 0x0025ED64
+	// Token: 0x06005FE4 RID: 24548 RVA: 0x00261EE8 File Offset: 0x002600E8
 	public bool Equals(BiomeIntensity other)
 	{
 		return this.biomeId0 == other.biomeId0 && this.biomeId1 == other.biomeId1 && this.biomeId2 == other.biomeId2 && this.biomeId3 == other.biomeId3 && this.intensity0and1 == other.intensity0and1 && this.intensity2and3 == other.intensity2and3;
 	}
 
-	// Token: 0x06005FC4 RID: 24516 RVA: 0x00260BC7 File Offset: 0x0025EDC7
+	// Token: 0x06005FE5 RID: 24549 RVA: 0x00261F4B File Offset: 0x0026014B
 	public override bool Equals(object obj)
 	{
 		return obj != null && obj is BiomeIntensity && this.Equals((BiomeIntensity)obj);
 	}
 
-	// Token: 0x06005FC5 RID: 24517 RVA: 0x00260BE4 File Offset: 0x0025EDE4
+	// Token: 0x06005FE6 RID: 24550 RVA: 0x00261F68 File Offset: 0x00260168
 	public override int GetHashCode()
 	{
 		return (((((((((this.biomeId0.GetHashCode() * 397) ^ this.biomeId1.GetHashCode()) * 397) ^ this.biomeId2.GetHashCode()) * 397) ^ this.biomeId3.GetHashCode()) * 397) ^ this.intensity0and1.GetHashCode()) * 397) ^ this.intensity2and3.GetHashCode();
 	}
 
-	// Token: 0x06005FC6 RID: 24518 RVA: 0x00260C58 File Offset: 0x0025EE58
+	// Token: 0x06005FE7 RID: 24551 RVA: 0x00261FDC File Offset: 0x002601DC
 	public override string ToString()
 	{
 		return string.Format("[b0={0} b1={1} i0={2} i1={3}]", new object[]
@@ -221,27 +221,27 @@ public struct BiomeIntensity : IEquatable<BiomeIntensity>
 		});
 	}
 
-	// Token: 0x04004B4C RID: 19276
+	// Token: 0x04004B5F RID: 19295
 	public const int cDataSize = 6;
 
-	// Token: 0x04004B4D RID: 19277
+	// Token: 0x04004B60 RID: 19296
 	public static BiomeIntensity Default = new BiomeIntensity(0);
 
-	// Token: 0x04004B4E RID: 19278
+	// Token: 0x04004B61 RID: 19297
 	public byte biomeId0;
 
-	// Token: 0x04004B4F RID: 19279
+	// Token: 0x04004B62 RID: 19298
 	public byte biomeId1;
 
-	// Token: 0x04004B50 RID: 19280
+	// Token: 0x04004B63 RID: 19299
 	public byte biomeId2;
 
-	// Token: 0x04004B51 RID: 19281
+	// Token: 0x04004B64 RID: 19300
 	public byte biomeId3;
 
-	// Token: 0x04004B52 RID: 19282
+	// Token: 0x04004B65 RID: 19301
 	public byte intensity0and1;
 
-	// Token: 0x04004B53 RID: 19283
+	// Token: 0x04004B66 RID: 19302
 	public byte intensity2and3;
 }

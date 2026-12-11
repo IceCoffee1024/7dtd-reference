@@ -1,45 +1,45 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x0200044A RID: 1098
+// Token: 0x02000449 RID: 1097
 public class EAIItemTask : EAIBase
 {
-	// Token: 0x06002158 RID: 8536 RVA: 0x000C96E3 File Offset: 0x000C78E3
+	// Token: 0x06002162 RID: 8546 RVA: 0x000C97D7 File Offset: 0x000C79D7
 	public override void Init(EntityAlive _theEntity)
 	{
 		base.Init(_theEntity);
 	}
 
-	// Token: 0x06002159 RID: 8537 RVA: 0x000C96EC File Offset: 0x000C78EC
+	// Token: 0x06002163 RID: 8547 RVA: 0x000C97E0 File Offset: 0x000C79E0
 	public override void SetData(Dictionary<string, string> data)
 	{
 		base.SetData(data);
 	}
 
-	// Token: 0x0600215A RID: 8538 RVA: 0x000C96F5 File Offset: 0x000C78F5
+	// Token: 0x06002164 RID: 8548 RVA: 0x000C97E9 File Offset: 0x000C79E9
 	public override bool CanExecute()
 	{
 		return !string.IsNullOrEmpty(this.ItemKey);
 	}
 
-	// Token: 0x0600215B RID: 8539 RVA: 0x000C9705 File Offset: 0x000C7905
+	// Token: 0x06002165 RID: 8549 RVA: 0x000C97F9 File Offset: 0x000C79F9
 	public override bool Continue()
 	{
 		return base.Continue();
 	}
 
-	// Token: 0x0600215C RID: 8540 RVA: 0x000C970D File Offset: 0x000C790D
+	// Token: 0x06002166 RID: 8550 RVA: 0x000C9801 File Offset: 0x000C7A01
 	public override void Update()
 	{
 		base.Update();
 	}
 
-	// Token: 0x0600215D RID: 8541 RVA: 0x000C9715 File Offset: 0x000C7915
+	// Token: 0x06002167 RID: 8551 RVA: 0x000C9809 File Offset: 0x000C7A09
 	public override void Reset()
 	{
 		base.Reset();
 	}
 
-	// Token: 0x04001702 RID: 5890
+	// Token: 0x04001705 RID: 5893
 	public string ItemKey;
 }

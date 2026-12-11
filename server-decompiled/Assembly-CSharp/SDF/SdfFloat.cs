@@ -3,10 +3,10 @@ using System.IO;
 
 namespace SDF
 {
-	// Token: 0x020016DF RID: 5855
+	// Token: 0x020016EF RID: 5871
 	public class SdfFloat : SdfTag
 	{
-		// Token: 0x0600B792 RID: 46994 RVA: 0x0043F7A4 File Offset: 0x0043D9A4
+		// Token: 0x0600B7F8 RID: 47096 RVA: 0x0044282C File Offset: 0x00440A2C
 		public SdfFloat(string _name, float _value)
 		{
 			base.TagType = SdfTagType.Float;
@@ -14,7 +14,7 @@ namespace SDF
 			base.Value = _value;
 		}
 
-		// Token: 0x0600B793 RID: 46995 RVA: 0x0043F7C6 File Offset: 0x0043D9C6
+		// Token: 0x0600B7F9 RID: 47097 RVA: 0x0044284E File Offset: 0x00440A4E
 		public override void WritePayload(BinaryWriter bw)
 		{
 			bw.Write((float)base.Value);

@@ -17,27 +17,27 @@ using UnityEngine;
 [JsonObject(MemberSerialization.OptIn)]
 public class Mod
 {
-	// Token: 0x17000599 RID: 1433
-	// (get) Token: 0x060037A9 RID: 14249 RVA: 0x0016EF91 File Offset: 0x0016D191
-	// (set) Token: 0x060037AA RID: 14250 RVA: 0x0016EF99 File Offset: 0x0016D199
+	// Token: 0x17000598 RID: 1432
+	// (get) Token: 0x060037C4 RID: 14276 RVA: 0x0016F6B5 File Offset: 0x0016D8B5
+	// (set) Token: 0x060037C5 RID: 14277 RVA: 0x0016F6BD File Offset: 0x0016D8BD
 	public Mod.EModLoadState LoadState
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x1700059A RID: 1434
-	// (get) Token: 0x060037AB RID: 14251 RVA: 0x0016EFA2 File Offset: 0x0016D1A2
-	// (set) Token: 0x060037AC RID: 14252 RVA: 0x0016EFAA File Offset: 0x0016D1AA
+	// Token: 0x17000599 RID: 1433
+	// (get) Token: 0x060037C6 RID: 14278 RVA: 0x0016F6C6 File Offset: 0x0016D8C6
+	// (set) Token: 0x060037C7 RID: 14279 RVA: 0x0016F6CE File Offset: 0x0016D8CE
 	public string Path
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x1700059B RID: 1435
-	// (get) Token: 0x060037AD RID: 14253 RVA: 0x0016EFB3 File Offset: 0x0016D1B3
-	// (set) Token: 0x060037AE RID: 14254 RVA: 0x0016EFBB File Offset: 0x0016D1BB
+	// Token: 0x1700059A RID: 1434
+	// (get) Token: 0x060037C8 RID: 14280 RVA: 0x0016F6D7 File Offset: 0x0016D8D7
+	// (set) Token: 0x060037C9 RID: 14281 RVA: 0x0016F6DF File Offset: 0x0016D8DF
 	public string FolderName
 	{
 		[UsedImplicitly]
@@ -46,9 +46,9 @@ public class Mod
 		set;
 	}
 
-	// Token: 0x1700059C RID: 1436
-	// (get) Token: 0x060037AF RID: 14255 RVA: 0x0016EFC4 File Offset: 0x0016D1C4
-	// (set) Token: 0x060037B0 RID: 14256 RVA: 0x0016EFCC File Offset: 0x0016D1CC
+	// Token: 0x1700059B RID: 1435
+	// (get) Token: 0x060037CA RID: 14282 RVA: 0x0016F6E8 File Offset: 0x0016D8E8
+	// (set) Token: 0x060037CB RID: 14283 RVA: 0x0016F6F0 File Offset: 0x0016D8F0
 	[JsonProperty]
 	[JsonConverter(typeof(TruncateStringSerializerConverter))]
 	public string Name
@@ -57,9 +57,9 @@ public class Mod
 		set;
 	}
 
-	// Token: 0x1700059D RID: 1437
-	// (get) Token: 0x060037B1 RID: 14257 RVA: 0x0016EFD5 File Offset: 0x0016D1D5
-	// (set) Token: 0x060037B2 RID: 14258 RVA: 0x0016EFDD File Offset: 0x0016D1DD
+	// Token: 0x1700059C RID: 1436
+	// (get) Token: 0x060037CC RID: 14284 RVA: 0x0016F6F9 File Offset: 0x0016D8F9
+	// (set) Token: 0x060037CD RID: 14285 RVA: 0x0016F701 File Offset: 0x0016D901
 	[JsonProperty]
 	[JsonConverter(typeof(TruncateStringSerializerConverter))]
 	public string DisplayName
@@ -70,9 +70,9 @@ public class Mod
 		set;
 	}
 
-	// Token: 0x1700059E RID: 1438
-	// (get) Token: 0x060037B3 RID: 14259 RVA: 0x0016EFE6 File Offset: 0x0016D1E6
-	// (set) Token: 0x060037B4 RID: 14260 RVA: 0x0016EFEE File Offset: 0x0016D1EE
+	// Token: 0x1700059D RID: 1437
+	// (get) Token: 0x060037CE RID: 14286 RVA: 0x0016F70A File Offset: 0x0016D90A
+	// (set) Token: 0x060037CF RID: 14287 RVA: 0x0016F712 File Offset: 0x0016D912
 	[DefaultValue("")]
 	[JsonProperty(NullValueHandling = NullValueHandling.Ignore, DefaultValueHandling = DefaultValueHandling.Ignore)]
 	[JsonConverter(typeof(TruncateStringSerializerConverter))]
@@ -84,9 +84,9 @@ public class Mod
 		set;
 	}
 
-	// Token: 0x1700059F RID: 1439
-	// (get) Token: 0x060037B5 RID: 14261 RVA: 0x0016EFF7 File Offset: 0x0016D1F7
-	// (set) Token: 0x060037B6 RID: 14262 RVA: 0x0016EFFF File Offset: 0x0016D1FF
+	// Token: 0x1700059E RID: 1438
+	// (get) Token: 0x060037D0 RID: 14288 RVA: 0x0016F71B File Offset: 0x0016D91B
+	// (set) Token: 0x060037D1 RID: 14289 RVA: 0x0016F723 File Offset: 0x0016D923
 	public string Author
 	{
 		[UsedImplicitly]
@@ -95,27 +95,29 @@ public class Mod
 		set;
 	}
 
-	// Token: 0x170005A0 RID: 1440
-	// (get) Token: 0x060037B7 RID: 14263 RVA: 0x0016F008 File Offset: 0x0016D208
-	// (set) Token: 0x060037B8 RID: 14264 RVA: 0x0016F010 File Offset: 0x0016D210
+	// Token: 0x1700059F RID: 1439
+	// (get) Token: 0x060037D2 RID: 14290 RVA: 0x0016F72C File Offset: 0x0016D92C
+	// (set) Token: 0x060037D3 RID: 14291 RVA: 0x0016F734 File Offset: 0x0016D934
 	public Version Version
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x170005A1 RID: 1441
-	// (get) Token: 0x060037B9 RID: 14265 RVA: 0x0016F019 File Offset: 0x0016D219
-	// (set) Token: 0x060037BA RID: 14266 RVA: 0x0016F021 File Offset: 0x0016D221
+	// Token: 0x170005A0 RID: 1440
+	// (get) Token: 0x060037D4 RID: 14292 RVA: 0x0016F73D File Offset: 0x0016D93D
+	// (set) Token: 0x060037D5 RID: 14293 RVA: 0x0016F745 File Offset: 0x0016D945
 	public string VersionString
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x170005A2 RID: 1442
-	// (get) Token: 0x060037BB RID: 14267 RVA: 0x0016F02A File Offset: 0x0016D22A
-	// (set) Token: 0x060037BC RID: 14268 RVA: 0x0016F032 File Offset: 0x0016D232
+	// Token: 0x170005A1 RID: 1441
+	// (get) Token: 0x060037D6 RID: 14294 RVA: 0x0016F74E File Offset: 0x0016D94E
+	// (set) Token: 0x060037D7 RID: 14295 RVA: 0x0016F756 File Offset: 0x0016D956
+	[JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+	[JsonConverter(typeof(TruncateStringSerializerConverter))]
 	public string Website
 	{
 		[UsedImplicitly]
@@ -124,41 +126,41 @@ public class Mod
 		set;
 	}
 
-	// Token: 0x170005A3 RID: 1443
-	// (get) Token: 0x060037BD RID: 14269 RVA: 0x0016F03B File Offset: 0x0016D23B
-	// (set) Token: 0x060037BE RID: 14270 RVA: 0x0016F043 File Offset: 0x0016D243
+	// Token: 0x170005A2 RID: 1442
+	// (get) Token: 0x060037D8 RID: 14296 RVA: 0x0016F75F File Offset: 0x0016D95F
+	// (set) Token: 0x060037D9 RID: 14297 RVA: 0x0016F767 File Offset: 0x0016D967
 	public bool SkipLoadingWithAntiCheat
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x170005A4 RID: 1444
-	// (get) Token: 0x060037BF RID: 14271 RVA: 0x0016F04C File Offset: 0x0016D24C
-	// (set) Token: 0x060037C0 RID: 14272 RVA: 0x0016F054 File Offset: 0x0016D254
+	// Token: 0x170005A3 RID: 1443
+	// (get) Token: 0x060037DA RID: 14298 RVA: 0x0016F770 File Offset: 0x0016D970
+	// (set) Token: 0x060037DB RID: 14299 RVA: 0x0016F778 File Offset: 0x0016D978
 	public bool AntiCheatCompatible
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x170005A5 RID: 1445
-	// (get) Token: 0x060037C1 RID: 14273 RVA: 0x0016F05D File Offset: 0x0016D25D
-	// (set) Token: 0x060037C2 RID: 14274 RVA: 0x0016F065 File Offset: 0x0016D265
+	// Token: 0x170005A4 RID: 1444
+	// (get) Token: 0x060037DC RID: 14300 RVA: 0x0016F781 File Offset: 0x0016D981
+	// (set) Token: 0x060037DD RID: 14301 RVA: 0x0016F789 File Offset: 0x0016D989
 	public bool GameConfigMod
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x060037C3 RID: 14275 RVA: 0x0016F06E File Offset: 0x0016D26E
+	// Token: 0x060037DE RID: 14302 RVA: 0x0016F792 File Offset: 0x0016D992
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Mod()
 	{
 		this.AllAssemblies = new ReadOnlyCollection<Assembly>(this.allAssemblies);
 	}
 
-	// Token: 0x060037C4 RID: 14276 RVA: 0x0016F094 File Offset: 0x0016D294
+	// Token: 0x060037DF RID: 14303 RVA: 0x0016F7B8 File Offset: 0x0016D9B8
 	public bool LoadMod()
 	{
 		this.LoadState = Mod.EModLoadState.Failed;
@@ -187,7 +189,7 @@ public class Mod
 		return this.LoadState == Mod.EModLoadState.Success;
 	}
 
-	// Token: 0x060037C5 RID: 14277 RVA: 0x0016F148 File Offset: 0x0016D348
+	// Token: 0x060037E0 RID: 14304 RVA: 0x0016F86C File Offset: 0x0016DA6C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Mod.EModLoadState LoadAssemblies()
 	{
@@ -225,8 +227,7 @@ public class Mod
 				}
 				catch (Exception ex)
 				{
-					Log.Error("[MODS]     Failed loading DLL " + text);
-					Log.Exception(ex);
+					Log.Exception(ex, "     Failed loading DLL " + text, "MODS", new SdtdErrorCodes?(SdtdErrorCodes.AssemblyLoadError));
 					return Mod.EModLoadState.FailedLoadingAssembly;
 				}
 			}
@@ -234,7 +235,7 @@ public class Mod
 		return Mod.EModLoadState.Success;
 	}
 
-	// Token: 0x060037C6 RID: 14278 RVA: 0x0016F238 File Offset: 0x0016D438
+	// Token: 0x060037E1 RID: 14305 RVA: 0x0016F964 File Offset: 0x0016DB64
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Assembly loadAssembly(string _path)
 	{
@@ -249,7 +250,7 @@ public class Mod
 		return Assembly.LoadFrom(_path);
 	}
 
-	// Token: 0x060037C7 RID: 14279 RVA: 0x0016F274 File Offset: 0x0016D474
+	// Token: 0x060037E2 RID: 14306 RVA: 0x0016F9A0 File Offset: 0x0016DBA0
 	public bool InitModCode()
 	{
 		if (this.allAssemblies.Count > 0)
@@ -274,8 +275,7 @@ public class Mod
 							}
 							catch (Exception ex)
 							{
-								Log.Error("[MODS]     Failed initializing ModAPI instance on mod '" + this.Name + "' in assembly " + ReflectionHelpers.GetAssemblyNameWithLocation(assembly, null));
-								Log.Exception(ex);
+								Log.Exception(ex, "     Failed initializing ModAPI instance on mod '" + this.Name + " in assembly " + ReflectionHelpers.GetAssemblyNameWithLocation(assembly, null), "MODS", new SdtdErrorCodes?(SdtdErrorCodes.ModInitializationError));
 							}
 							flag = true;
 						}
@@ -287,8 +287,7 @@ public class Mod
 				}
 				catch (Exception ex2)
 				{
-					Log.Error("[MODS]     Failed creating ModAPI instance from assembly " + ReflectionHelpers.GetAssemblyNameWithLocation(assembly, null));
-					Log.Exception(ex2);
+					Log.Exception(ex2, "     Failed creating ModAPI instance from assembly " + ReflectionHelpers.GetAssemblyNameWithLocation(assembly, null), "MODS", new SdtdErrorCodes?(SdtdErrorCodes.ModInitializationError));
 					return false;
 				}
 			}
@@ -302,13 +301,13 @@ public class Mod
 		return true;
 	}
 
-	// Token: 0x060037C8 RID: 14280 RVA: 0x0016F44C File Offset: 0x0016D64C
+	// Token: 0x060037E3 RID: 14307 RVA: 0x0016FB8C File Offset: 0x0016DD8C
 	public bool ContainsAssembly(Assembly _assembly)
 	{
 		return this.allAssemblies.Contains(_assembly);
 	}
 
-	// Token: 0x060037C9 RID: 14281 RVA: 0x0016F45C File Offset: 0x0016D65C
+	// Token: 0x060037E4 RID: 14308 RVA: 0x0016FB9C File Offset: 0x0016DD9C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DetectContents()
 	{
@@ -329,7 +328,7 @@ public class Mod
 		}
 	}
 
-	// Token: 0x060037CA RID: 14282 RVA: 0x0016F4D0 File Offset: 0x0016D6D0
+	// Token: 0x060037E5 RID: 14309 RVA: 0x0016FC10 File Offset: 0x0016DE10
 	public static Mod LoadDefinitionFromFolder(string _path)
 	{
 		string text = _path + "/ModInfo.xml";
@@ -355,7 +354,7 @@ public class Mod
 		return mod;
 	}
 
-	// Token: 0x060037CB RID: 14283 RVA: 0x0016F588 File Offset: 0x0016D788
+	// Token: 0x060037E6 RID: 14310 RVA: 0x0016FCC8 File Offset: 0x0016DEC8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Mod parseModInfoV2(string _modPath, string _folderName, XElement _xmlRoot)
 	{
@@ -422,7 +421,7 @@ public class Mod
 		};
 	}
 
-	// Token: 0x060037CC RID: 14284 RVA: 0x0016F718 File Offset: 0x0016D918
+	// Token: 0x060037E7 RID: 14311 RVA: 0x0016FE58 File Offset: 0x0016E058
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string getElementAttributeValue(string _folderName, XElement _xmlParent, string _elementName, bool _logNonExisting = true)
 	{
@@ -444,7 +443,7 @@ public class Mod
 		return xattribute.Value;
 	}
 
-	// Token: 0x060037CD RID: 14285 RVA: 0x0016F7C7 File Offset: 0x0016D9C7
+	// Token: 0x060037E8 RID: 14312 RVA: 0x0016FF07 File Offset: 0x0016E107
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Mod parseModInfoV1(string _modPath, string _folderName, string _modInfoFilename, XmlFile _xml)
 	{
@@ -452,39 +451,39 @@ public class Mod
 		return null;
 	}
 
-	// Token: 0x060037CE RID: 14286 RVA: 0x0016F7DF File Offset: 0x0016D9DF
+	// Token: 0x060037E9 RID: 14313 RVA: 0x0016FF1F File Offset: 0x0016E11F
 	public override string ToString()
 	{
 		return this.DisplayName;
 	}
 
-	// Token: 0x04002D66 RID: 11622
+	// Token: 0x04002D74 RID: 11636
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<Assembly> allAssemblies = new List<Assembly>();
 
-	// Token: 0x04002D67 RID: 11623
+	// Token: 0x04002D75 RID: 11637
 	public readonly ReadOnlyCollection<Assembly> AllAssemblies;
 
-	// Token: 0x04002D69 RID: 11625
+	// Token: 0x04002D77 RID: 11639
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Regex nameValidationRegex = new Regex("^[0-9a-zA-Z_\\-]+$", RegexOptions.Compiled);
 
 	// Token: 0x02000732 RID: 1842
 	public enum EModLoadState
 	{
-		// Token: 0x04002D6B RID: 11627
+		// Token: 0x04002D79 RID: 11641
 		LoadNotRequested,
-		// Token: 0x04002D6C RID: 11628
+		// Token: 0x04002D7A RID: 11642
 		Success,
-		// Token: 0x04002D6D RID: 11629
+		// Token: 0x04002D7B RID: 11643
 		NotAntiCheatCompatible,
-		// Token: 0x04002D6E RID: 11630
+		// Token: 0x04002D7C RID: 11644
 		SkippedDueToAntiCheat,
-		// Token: 0x04002D6F RID: 11631
+		// Token: 0x04002D7D RID: 11645
 		DuplicateModName,
-		// Token: 0x04002D70 RID: 11632
+		// Token: 0x04002D7E RID: 11646
 		FailedLoadingAssembly,
-		// Token: 0x04002D71 RID: 11633
+		// Token: 0x04002D7F RID: 11647
 		Failed
 	}
 }

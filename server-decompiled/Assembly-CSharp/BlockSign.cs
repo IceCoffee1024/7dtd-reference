@@ -6,7 +6,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockSign : Block
 {
-	// Token: 0x06000932 RID: 2354 RVA: 0x00040024 File Offset: 0x0003E224
+	// Token: 0x06000937 RID: 2359 RVA: 0x0003FFBC File Offset: 0x0003E1BC
 	public override void Init()
 	{
 		base.Init();
@@ -22,7 +22,7 @@ public class BlockSign : Block
 		this.CanDecorateOnSlopes = false;
 	}
 
-	// Token: 0x06000933 RID: 2355 RVA: 0x00040088 File Offset: 0x0003E288
+	// Token: 0x06000938 RID: 2360 RVA: 0x00040020 File Offset: 0x0003E220
 	public override void OnBlockAdded(WorldBase world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue, PlatformUserIdentifierAbs _addedByPlayer)
 	{
 		if ((_blockValue.meta & 1) == 0)
@@ -36,7 +36,7 @@ public class BlockSign : Block
 		}
 	}
 
-	// Token: 0x06000934 RID: 2356 RVA: 0x00040104 File Offset: 0x0003E304
+	// Token: 0x06000939 RID: 2361 RVA: 0x0004009C File Offset: 0x0003E29C
 	public override void OnBlockRemoved(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		if (_chunk == null)
@@ -77,7 +77,7 @@ public class BlockSign : Block
 		}
 	}
 
-	// Token: 0x06000935 RID: 2357 RVA: 0x0004020C File Offset: 0x0003E40C
+	// Token: 0x0600093A RID: 2362 RVA: 0x000401A4 File Offset: 0x0003E3A4
 	public override void RenderDecorations(Vector3i _worldPos, BlockValue _blockValue, Vector3 _drawPos, Vector3[] _vertices, LightingAround _lightingAround, TextureFullArray _textureFullArray, VoxelMesh[] _meshes, INeighborBlockCache _nBlocks)
 	{
 		if ((_blockValue.meta & 1) == 0)
@@ -86,7 +86,7 @@ public class BlockSign : Block
 		}
 	}
 
-	// Token: 0x040009A8 RID: 2472
+	// Token: 0x040009AA RID: 2474
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int upwardsCount;
 }

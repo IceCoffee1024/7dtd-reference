@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x0200162B RID: 5675
+// Token: 0x02001630 RID: 5680
 public class vp_FPInventory : vp_Inventory
 {
-	// Token: 0x170014C9 RID: 5321
-	// (get) Token: 0x0600B11F RID: 45343 RVA: 0x00421624 File Offset: 0x0041F824
+	// Token: 0x170014CF RID: 5327
+	// (get) Token: 0x0600B158 RID: 45400 RVA: 0x00423E04 File Offset: 0x00422004
 	public Dictionary<vp_Weapon, vp_ItemIdentifier> WeaponIdentifiers
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -28,8 +28,8 @@ public class vp_FPInventory : vp_Inventory
 		}
 	}
 
-	// Token: 0x170014CA RID: 5322
-	// (get) Token: 0x0600B120 RID: 45344 RVA: 0x004216AC File Offset: 0x0041F8AC
+	// Token: 0x170014D0 RID: 5328
+	// (get) Token: 0x0600B159 RID: 45401 RVA: 0x00423E8C File Offset: 0x0042208C
 	public Dictionary<vp_UnitType, List<vp_Weapon>> WeaponsByUnit
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -69,8 +69,8 @@ public class vp_FPInventory : vp_Inventory
 		}
 	}
 
-	// Token: 0x170014CB RID: 5323
-	// (get) Token: 0x0600B121 RID: 45345 RVA: 0x004217B4 File Offset: 0x0041F9B4
+	// Token: 0x170014D1 RID: 5329
+	// (get) Token: 0x0600B15A RID: 45402 RVA: 0x00423F94 File Offset: 0x00422194
 	public virtual vp_ItemInstance CurrentWeaponInstance
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -95,8 +95,8 @@ public class vp_FPInventory : vp_Inventory
 		}
 	}
 
-	// Token: 0x170014CC RID: 5324
-	// (get) Token: 0x0600B122 RID: 45346 RVA: 0x0042182D File Offset: 0x0041FA2D
+	// Token: 0x170014D2 RID: 5330
+	// (get) Token: 0x0600B15B RID: 45403 RVA: 0x0042400D File Offset: 0x0042220D
 	public vp_PlayerEventHandler Player
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -110,8 +110,8 @@ public class vp_FPInventory : vp_Inventory
 		}
 	}
 
-	// Token: 0x170014CD RID: 5325
-	// (get) Token: 0x0600B123 RID: 45347 RVA: 0x00421854 File Offset: 0x0041FA54
+	// Token: 0x170014D3 RID: 5331
+	// (get) Token: 0x0600B15C RID: 45404 RVA: 0x00424034 File Offset: 0x00422234
 	public vp_WeaponHandler WeaponHandler
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -125,8 +125,8 @@ public class vp_FPInventory : vp_Inventory
 		}
 	}
 
-	// Token: 0x170014CE RID: 5326
-	// (get) Token: 0x0600B124 RID: 45348 RVA: 0x0042187B File Offset: 0x0041FA7B
+	// Token: 0x170014D4 RID: 5332
+	// (get) Token: 0x0600B15D RID: 45405 RVA: 0x0042405B File Offset: 0x0042225B
 	public vp_ItemIdentifier CurrentWeaponIdentifier
 	{
 		get
@@ -139,7 +139,7 @@ public class vp_FPInventory : vp_Inventory
 		}
 	}
 
-	// Token: 0x0600B125 RID: 45349 RVA: 0x00421898 File Offset: 0x0041FA98
+	// Token: 0x0600B15E RID: 45406 RVA: 0x00424078 File Offset: 0x00422278
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual vp_ItemIdentifier GetWeaponIdentifier(vp_Weapon weapon)
 	{
@@ -171,7 +171,7 @@ public class vp_FPInventory : vp_Inventory
 		return this.m_WeaponIdentifierResult;
 	}
 
-	// Token: 0x0600B126 RID: 45350 RVA: 0x00421924 File Offset: 0x0041FB24
+	// Token: 0x0600B15F RID: 45407 RVA: 0x00424104 File Offset: 0x00422304
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Awake()
 	{
@@ -183,7 +183,7 @@ public class vp_FPInventory : vp_Inventory
 		}
 	}
 
-	// Token: 0x0600B127 RID: 45351 RVA: 0x0042197F File Offset: 0x0041FB7F
+	// Token: 0x0600B160 RID: 45408 RVA: 0x0042415F File Offset: 0x0042235F
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnEnable()
 	{
@@ -195,7 +195,7 @@ public class vp_FPInventory : vp_Inventory
 		this.UnwieldMissingWeapon();
 	}
 
-	// Token: 0x0600B128 RID: 45352 RVA: 0x004219A7 File Offset: 0x0041FBA7
+	// Token: 0x0600B161 RID: 45409 RVA: 0x00424187 File Offset: 0x00422387
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnDisable()
 	{
@@ -206,7 +206,7 @@ public class vp_FPInventory : vp_Inventory
 		}
 	}
 
-	// Token: 0x0600B129 RID: 45353 RVA: 0x004219CC File Offset: 0x0041FBCC
+	// Token: 0x0600B162 RID: 45410 RVA: 0x004241AC File Offset: 0x004223AC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual bool MissingIdentifierError(int weaponIndex = 0)
 	{
@@ -230,7 +230,7 @@ public class vp_FPInventory : vp_Inventory
 		return false;
 	}
 
-	// Token: 0x0600B12A RID: 45354 RVA: 0x00421A48 File Offset: 0x0041FC48
+	// Token: 0x0600B163 RID: 45411 RVA: 0x00424228 File Offset: 0x00422428
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void DoAddItem(vp_ItemType type, int id)
 	{
@@ -239,7 +239,7 @@ public class vp_FPInventory : vp_Inventory
 		this.TryWieldNewItem(type, flag);
 	}
 
-	// Token: 0x0600B12B RID: 45355 RVA: 0x00421A7F File Offset: 0x0041FC7F
+	// Token: 0x0600B164 RID: 45412 RVA: 0x0042425F File Offset: 0x0042245F
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void DoRemoveItem(vp_ItemInstance item)
 	{
@@ -247,7 +247,7 @@ public class vp_FPInventory : vp_Inventory
 		base.DoRemoveItem(item);
 	}
 
-	// Token: 0x0600B12C RID: 45356 RVA: 0x00421A90 File Offset: 0x0041FC90
+	// Token: 0x0600B165 RID: 45413 RVA: 0x00424270 File Offset: 0x00422470
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void DoAddUnitBank(vp_UnitBankType unitBankType, int id, int unitsLoaded)
 	{
@@ -256,7 +256,7 @@ public class vp_FPInventory : vp_Inventory
 		this.TryWieldNewItem(unitBankType, flag);
 	}
 
-	// Token: 0x0600B12D RID: 45357 RVA: 0x00421AC8 File Offset: 0x0041FCC8
+	// Token: 0x0600B166 RID: 45414 RVA: 0x004242A8 File Offset: 0x004224A8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void TryWieldNewItem(vp_ItemType type, bool alreadyHaveIt)
 	{
@@ -306,7 +306,7 @@ public class vp_FPInventory : vp_Inventory
 		}
 	}
 
-	// Token: 0x0600B12E RID: 45358 RVA: 0x00421C45 File Offset: 0x0041FE45
+	// Token: 0x0600B167 RID: 45415 RVA: 0x00424425 File Offset: 0x00422625
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void DoRemoveUnitBank(vp_UnitBankInstance bank)
 	{
@@ -314,7 +314,7 @@ public class vp_FPInventory : vp_Inventory
 		base.DoRemoveUnitBank(bank);
 	}
 
-	// Token: 0x0600B12F RID: 45359 RVA: 0x00421C58 File Offset: 0x0041FE58
+	// Token: 0x0600B168 RID: 45416 RVA: 0x00424438 File Offset: 0x00422638
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual vp_Weapon GetWeaponOfItemInstance(vp_ItemInstance itemInstance)
 	{
@@ -349,7 +349,7 @@ public class vp_FPInventory : vp_Inventory
 		return null;
 	}
 
-	// Token: 0x0600B130 RID: 45360 RVA: 0x00421D70 File Offset: 0x0041FF70
+	// Token: 0x0600B169 RID: 45417 RVA: 0x00424550 File Offset: 0x00422750
 	public override bool DoAddUnits(vp_UnitBankInstance bank, int amount)
 	{
 		if (bank == null)
@@ -379,7 +379,7 @@ public class vp_FPInventory : vp_Inventory
 		return flag;
 	}
 
-	// Token: 0x0600B131 RID: 45361 RVA: 0x00421E20 File Offset: 0x00420020
+	// Token: 0x0600B16A RID: 45418 RVA: 0x00424600 File Offset: 0x00422800
 	public override bool DoRemoveUnits(vp_UnitBankInstance bank, int amount)
 	{
 		bool flag = base.DoRemoveUnits(bank, amount);
@@ -393,13 +393,13 @@ public class vp_FPInventory : vp_Inventory
 		return flag;
 	}
 
-	// Token: 0x0600B132 RID: 45362 RVA: 0x00421E49 File Offset: 0x00420049
+	// Token: 0x0600B16B RID: 45419 RVA: 0x00424629 File Offset: 0x00422829
 	public vp_UnitBankInstance GetUnitBankInstanceOfWeapon(vp_Weapon weapon)
 	{
 		return this.GetItemInstanceOfWeapon(weapon) as vp_UnitBankInstance;
 	}
 
-	// Token: 0x0600B133 RID: 45363 RVA: 0x00421E58 File Offset: 0x00420058
+	// Token: 0x0600B16C RID: 45420 RVA: 0x00424638 File Offset: 0x00422838
 	public vp_ItemInstance GetItemInstanceOfWeapon(vp_Weapon weapon)
 	{
 		vp_ItemIdentifier weaponIdentifier = this.GetWeaponIdentifier(weapon);
@@ -410,7 +410,7 @@ public class vp_FPInventory : vp_Inventory
 		return this.GetItem(weaponIdentifier.Type);
 	}
 
-	// Token: 0x0600B134 RID: 45364 RVA: 0x00421E84 File Offset: 0x00420084
+	// Token: 0x0600B16D RID: 45421 RVA: 0x00424664 File Offset: 0x00422864
 	public int GetAmmoInWeapon(vp_Weapon weapon)
 	{
 		vp_UnitBankInstance unitBankInstanceOfWeapon = this.GetUnitBankInstanceOfWeapon(weapon);
@@ -421,7 +421,7 @@ public class vp_FPInventory : vp_Inventory
 		return unitBankInstanceOfWeapon.Count;
 	}
 
-	// Token: 0x0600B135 RID: 45365 RVA: 0x00421EA4 File Offset: 0x004200A4
+	// Token: 0x0600B16E RID: 45422 RVA: 0x00424684 File Offset: 0x00422884
 	public int GetExtraAmmoForWeapon(vp_Weapon weapon)
 	{
 		vp_UnitBankInstance unitBankInstanceOfWeapon = this.GetUnitBankInstanceOfWeapon(weapon);
@@ -432,19 +432,19 @@ public class vp_FPInventory : vp_Inventory
 		return this.GetUnitCount(unitBankInstanceOfWeapon.UnitType);
 	}
 
-	// Token: 0x0600B136 RID: 45366 RVA: 0x00421ECA File Offset: 0x004200CA
+	// Token: 0x0600B16F RID: 45423 RVA: 0x004246AA File Offset: 0x004228AA
 	public int GetAmmoInCurrentWeapon()
 	{
 		return this.OnValue_CurrentWeaponAmmoCount;
 	}
 
-	// Token: 0x0600B137 RID: 45367 RVA: 0x00421ED2 File Offset: 0x004200D2
+	// Token: 0x0600B170 RID: 45424 RVA: 0x004246B2 File Offset: 0x004228B2
 	public int GetExtraAmmoForCurrentWeapon()
 	{
 		return this.OnValue_CurrentWeaponClipCount;
 	}
 
-	// Token: 0x0600B138 RID: 45368 RVA: 0x00421EDC File Offset: 0x004200DC
+	// Token: 0x0600B171 RID: 45425 RVA: 0x004246BC File Offset: 0x004228BC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void UnwieldMissingWeapon()
 	{
@@ -467,7 +467,7 @@ public class vp_FPInventory : vp_Inventory
 		this.Player.SetWeapon.TryStart<int>(0);
 	}
 
-	// Token: 0x0600B139 RID: 45369 RVA: 0x00421F60 File Offset: 0x00420160
+	// Token: 0x0600B172 RID: 45426 RVA: 0x00424740 File Offset: 0x00422940
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool TryWieldByUnit(vp_UnitType unitType)
 	{
@@ -486,7 +486,7 @@ public class vp_FPInventory : vp_Inventory
 		return false;
 	}
 
-	// Token: 0x0600B13A RID: 45370 RVA: 0x00421FF0 File Offset: 0x004201F0
+	// Token: 0x0600B173 RID: 45427 RVA: 0x004247D0 File Offset: 0x004229D0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void TryWield(vp_ItemInstance item)
 	{
@@ -513,7 +513,7 @@ public class vp_FPInventory : vp_Inventory
 		}
 	}
 
-	// Token: 0x0600B13B RID: 45371 RVA: 0x004220A4 File Offset: 0x004202A4
+	// Token: 0x0600B174 RID: 45428 RVA: 0x00424884 File Offset: 0x00422A84
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Unwield(vp_ItemInstance item)
 	{
@@ -549,14 +549,14 @@ public class vp_FPInventory : vp_Inventory
 		vp_Timer.In(1f, new vp_Timer.Callback(this.UnwieldMissingWeapon), null);
 	}
 
-	// Token: 0x0600B13C RID: 45372 RVA: 0x0042216E File Offset: 0x0042036E
+	// Token: 0x0600B175 RID: 45429 RVA: 0x0042494E File Offset: 0x00422B4E
 	public override void Refresh()
 	{
 		base.Refresh();
 		this.UnwieldMissingWeapon();
 	}
 
-	// Token: 0x0600B13D RID: 45373 RVA: 0x0042217C File Offset: 0x0042037C
+	// Token: 0x0600B176 RID: 45430 RVA: 0x0042495C File Offset: 0x00422B5C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual bool CanStart_SetWeapon()
 	{
@@ -599,7 +599,7 @@ public class vp_FPInventory : vp_Inventory
 		return flag;
 	}
 
-	// Token: 0x0600B13E RID: 45374 RVA: 0x004222C4 File Offset: 0x004204C4
+	// Token: 0x0600B177 RID: 45431 RVA: 0x00424AA4 File Offset: 0x00422CA4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual bool OnAttempt_DepleteAmmo()
 	{
@@ -614,7 +614,7 @@ public class vp_FPInventory : vp_Inventory
 		return this.TryDeduct(this.CurrentWeaponIdentifier.Type as vp_UnitBankType, this.CurrentWeaponIdentifier.ID, 1);
 	}
 
-	// Token: 0x0600B13F RID: 45375 RVA: 0x0042232E File Offset: 0x0042052E
+	// Token: 0x0600B178 RID: 45432 RVA: 0x00424B0E File Offset: 0x00422D0E
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual bool OnAttempt_RefillCurrentWeapon()
 	{
@@ -625,7 +625,7 @@ public class vp_FPInventory : vp_Inventory
 		return this.TryReload(this.CurrentWeaponIdentifier.Type as vp_UnitBankType, this.CurrentWeaponIdentifier.ID);
 	}
 
-	// Token: 0x0600B140 RID: 45376 RVA: 0x00422367 File Offset: 0x00420567
+	// Token: 0x0600B179 RID: 45433 RVA: 0x00424B47 File Offset: 0x00422D47
 	public override void Reset()
 	{
 		this.m_PreviouslyOwnedItems.Clear();
@@ -637,9 +637,9 @@ public class vp_FPInventory : vp_Inventory
 		base.Reset();
 	}
 
-	// Token: 0x170014CF RID: 5327
-	// (get) Token: 0x0600B141 RID: 45377 RVA: 0x00422390 File Offset: 0x00420590
-	// (set) Token: 0x0600B142 RID: 45378 RVA: 0x004223B4 File Offset: 0x004205B4
+	// Token: 0x170014D5 RID: 5333
+	// (get) Token: 0x0600B17A RID: 45434 RVA: 0x00424B70 File Offset: 0x00422D70
+	// (set) Token: 0x0600B17B RID: 45435 RVA: 0x00424B94 File Offset: 0x00422D94
 	public virtual int OnValue_CurrentWeaponAmmoCount
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -664,8 +664,8 @@ public class vp_FPInventory : vp_Inventory
 		}
 	}
 
-	// Token: 0x170014D0 RID: 5328
-	// (get) Token: 0x0600B143 RID: 45379 RVA: 0x004223DC File Offset: 0x004205DC
+	// Token: 0x170014D6 RID: 5334
+	// (get) Token: 0x0600B17C RID: 45436 RVA: 0x00424BBC File Offset: 0x00422DBC
 	public virtual int OnValue_CurrentWeaponMaxAmmoCount
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -680,8 +680,8 @@ public class vp_FPInventory : vp_Inventory
 		}
 	}
 
-	// Token: 0x170014D1 RID: 5329
-	// (get) Token: 0x0600B144 RID: 45380 RVA: 0x00422400 File Offset: 0x00420600
+	// Token: 0x170014D7 RID: 5335
+	// (get) Token: 0x0600B17D RID: 45437 RVA: 0x00424BE0 File Offset: 0x00422DE0
 	public virtual int OnValue_CurrentWeaponClipCount
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -696,7 +696,7 @@ public class vp_FPInventory : vp_Inventory
 		}
 	}
 
-	// Token: 0x0600B145 RID: 45381 RVA: 0x0042242C File Offset: 0x0042062C
+	// Token: 0x0600B17E RID: 45438 RVA: 0x00424C0C File Offset: 0x00422E0C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual int OnMessage_GetItemCount(string itemTypeObjectName)
 	{
@@ -713,7 +713,7 @@ public class vp_FPInventory : vp_Inventory
 		return this.GetItemCount(item.Type);
 	}
 
-	// Token: 0x0600B146 RID: 45382 RVA: 0x00422474 File Offset: 0x00420674
+	// Token: 0x0600B17F RID: 45439 RVA: 0x00424C54 File Offset: 0x00422E54
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual bool OnAttempt_AddItem(object args)
 	{
@@ -731,7 +731,7 @@ public class vp_FPInventory : vp_Inventory
 		return this.TryGiveItems(vp_ItemType, num);
 	}
 
-	// Token: 0x0600B147 RID: 45383 RVA: 0x004224CC File Offset: 0x004206CC
+	// Token: 0x0600B180 RID: 45440 RVA: 0x00424CAC File Offset: 0x00422EAC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual bool OnAttempt_RemoveItem(object args)
 	{
@@ -749,8 +749,8 @@ public class vp_FPInventory : vp_Inventory
 		return this.TryRemoveItems(vp_ItemType, num);
 	}
 
-	// Token: 0x170014D2 RID: 5330
-	// (get) Token: 0x0600B148 RID: 45384 RVA: 0x00422524 File Offset: 0x00420724
+	// Token: 0x170014D8 RID: 5336
+	// (get) Token: 0x0600B181 RID: 45441 RVA: 0x00424D04 File Offset: 0x00422F04
 	public virtual Texture2D OnValue_CurrentAmmoIcon
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -777,98 +777,98 @@ public class vp_FPInventory : vp_Inventory
 		}
 	}
 
-	// Token: 0x0600B149 RID: 45385 RVA: 0x00422587 File Offset: 0x00420787
+	// Token: 0x0600B182 RID: 45442 RVA: 0x00424D67 File Offset: 0x00422F67
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnStop_SetWeapon()
 	{
 		this.m_CurrentWeaponInstance = null;
 	}
 
-	// Token: 0x04008456 RID: 33878
+	// Token: 0x0400847A RID: 33914
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Dictionary<vp_ItemType, object> m_PreviouslyOwnedItems = new Dictionary<vp_ItemType, object>();
 
-	// Token: 0x04008457 RID: 33879
+	// Token: 0x0400847B RID: 33915
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_ItemIdentifier m_WeaponIdentifierResult;
 
-	// Token: 0x04008458 RID: 33880
+	// Token: 0x0400847C RID: 33916
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public string m_MissingHandlerError = "Error (vp_FPInventory) this component must be on the same transform as a vp_PlayerEventHandler + vp_WeaponHandler.";
 
-	// Token: 0x04008459 RID: 33881
+	// Token: 0x0400847D RID: 33917
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Dictionary<vp_UnitBankInstance, vp_Weapon> m_UnitBankWeapons;
 
-	// Token: 0x0400845A RID: 33882
+	// Token: 0x0400847E RID: 33918
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Dictionary<vp_ItemInstance, vp_Weapon> m_ItemWeapons;
 
-	// Token: 0x0400845B RID: 33883
+	// Token: 0x0400847F RID: 33919
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Dictionary<vp_Weapon, vp_ItemIdentifier> m_WeaponIdentifiers;
 
-	// Token: 0x0400845C RID: 33884
+	// Token: 0x04008480 RID: 33920
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Dictionary<vp_UnitType, List<vp_Weapon>> m_WeaponsByUnit;
 
-	// Token: 0x0400845D RID: 33885
+	// Token: 0x04008481 RID: 33921
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_ItemInstance m_CurrentWeaponInstance;
 
-	// Token: 0x0400845E RID: 33886
+	// Token: 0x04008482 RID: 33922
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public vp_PlayerEventHandler m_Player;
 
-	// Token: 0x0400845F RID: 33887
+	// Token: 0x04008483 RID: 33923
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public vp_WeaponHandler m_WeaponHandler;
 
-	// Token: 0x04008460 RID: 33888
+	// Token: 0x04008484 RID: 33924
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public vp_FPInventory.AutoWieldSection m_AutoWield;
 
-	// Token: 0x04008461 RID: 33889
+	// Token: 0x04008485 RID: 33925
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public vp_FPInventory.MiscSection m_Misc;
 
-	// Token: 0x0200162C RID: 5676
+	// Token: 0x02001631 RID: 5681
 	[Serializable]
 	public class AutoWieldSection
 	{
-		// Token: 0x04008462 RID: 33890
+		// Token: 0x04008486 RID: 33926
 		public bool Always;
 
-		// Token: 0x04008463 RID: 33891
+		// Token: 0x04008487 RID: 33927
 		public bool IfUnarmed = true;
 
-		// Token: 0x04008464 RID: 33892
+		// Token: 0x04008488 RID: 33928
 		public bool IfOutOfAmmo = true;
 
-		// Token: 0x04008465 RID: 33893
+		// Token: 0x04008489 RID: 33929
 		public bool IfNotPresent = true;
 
-		// Token: 0x04008466 RID: 33894
+		// Token: 0x0400848A RID: 33930
 		public bool FirstTimeOnly = true;
 	}
 
-	// Token: 0x0200162D RID: 5677
+	// Token: 0x02001632 RID: 5682
 	[Serializable]
 	public class MiscSection
 	{
-		// Token: 0x04008467 RID: 33895
+		// Token: 0x0400848B RID: 33931
 		public bool ResetOnRespawn = true;
 	}
 }

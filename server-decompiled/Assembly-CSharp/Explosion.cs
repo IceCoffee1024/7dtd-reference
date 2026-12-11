@@ -4,10 +4,10 @@ using System.Diagnostics;
 using Twitch;
 using UnityEngine;
 
-// Token: 0x0200054D RID: 1357
+// Token: 0x0200054C RID: 1356
 public class Explosion
 {
-	// Token: 0x06002C48 RID: 11336 RVA: 0x00118790 File Offset: 0x00116990
+	// Token: 0x06002C59 RID: 11353 RVA: 0x0011891C File Offset: 0x00116B1C
 	public Explosion(World _world, Vector3 _worldPos, Vector3i _blockPos, ExplosionData _explosionData, int _entityId)
 	{
 		this.world = _world;
@@ -19,7 +19,7 @@ public class Explosion
 		this.ChangedBlockPositions = new Dictionary<Vector3i, BlockChangeInfo>();
 	}
 
-	// Token: 0x06002C49 RID: 11337 RVA: 0x001187E0 File Offset: 0x001169E0
+	// Token: 0x06002C5A RID: 11354 RVA: 0x0011896C File Offset: 0x00116B6C
 	public void AttackBlocks(int _entityThatCausedExplosion, ItemValue _itemValueExplosionSource)
 	{
 		ChunkCluster chunkCache = this.world.ChunkCache;
@@ -201,7 +201,7 @@ public class Explosion
 		}
 	}
 
-	// Token: 0x06002C4A RID: 11338 RVA: 0x00118E34 File Offset: 0x00117034
+	// Token: 0x06002C5B RID: 11355 RVA: 0x00118FC0 File Offset: 0x001171C0
 	public void AttackEntites(int _entityThatCausedExplosion, ItemValue _itemValueExplosionSource, EnumDamageTypes damageType)
 	{
 		EntityAlive entityAlive = this.world.GetEntity(_entityThatCausedExplosion) as EntityAlive;
@@ -368,7 +368,7 @@ public class Explosion
 							num8 = EffectManager.GetValue(PassiveEffects.BuffProcChance, null, num8, entityAlive, null, FastTags<TagGroup.Global>.Parse(buff.Name), true, true, true, true, true, 1, true, false);
 							if (entity.rand.RandomFloat <= num8)
 							{
-								entity.Buffs.AddBuff(this.explosionData.BuffActions[k], _entityThatCausedExplosion, true, false, -1f);
+								entity.Buffs.AddBuff(this.explosionData.BuffActions[k], _entityThatCausedExplosion, true, false, -1f, null);
 							}
 						}
 					}
@@ -412,7 +412,7 @@ public class Explosion
 		Explosion.hitEntities.Clear();
 	}
 
-	// Token: 0x06002C4B RID: 11339 RVA: 0x001195C4 File Offset: 0x001177C4
+	// Token: 0x06002C5C RID: 11356 RVA: 0x00119754 File Offset: 0x00117954
 	[Conditional("DEBUG_EXPLOSION_LOG")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void log(string format, params object[] args)
@@ -421,77 +421,77 @@ public class Explosion
 		Log.Warning(format, args);
 	}
 
-	// Token: 0x04002208 RID: 8712
-	public Dictionary<Vector3i, BlockChangeInfo> ChangedBlockPositions;
-
-	// Token: 0x04002209 RID: 8713
-	[PublicizedFrom(EAccessModifier.Private)]
-	public World world;
-
-	// Token: 0x0400220A RID: 8714
-	[PublicizedFrom(EAccessModifier.Private)]
-	public Vector3 worldPos;
-
-	// Token: 0x0400220B RID: 8715
-	[PublicizedFrom(EAccessModifier.Private)]
-	public Vector3i blockPos;
-
-	// Token: 0x0400220C RID: 8716
-	[PublicizedFrom(EAccessModifier.Private)]
-	public int entityId;
-
 	// Token: 0x0400220D RID: 8717
-	[PublicizedFrom(EAccessModifier.Private)]
-	public ExplosionData explosionData;
+	public Dictionary<Vector3i, BlockChangeInfo> ChangedBlockPositions;
 
 	// Token: 0x0400220E RID: 8718
 	[PublicizedFrom(EAccessModifier.Private)]
-	public HashSet<Vector3i> damagedBlockPositions;
+	public World world;
 
 	// Token: 0x0400220F RID: 8719
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static FastTags<TagGroup.Global> explosionTag = FastTags<TagGroup.Global>.Parse("explosion");
+	public Vector3 worldPos;
 
 	// Token: 0x04002210 RID: 8720
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const float cDisintegrationEpicenterPercent = 0.67f;
+	public Vector3i blockPos;
 
 	// Token: 0x04002211 RID: 8721
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const float cMinZombiesForDisintegration = 4f;
+	public int entityId;
 
 	// Token: 0x04002212 RID: 8722
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const float cMinZombiesForDisintegrationPercent = 0.8f;
+	public ExplosionData explosionData;
 
 	// Token: 0x04002213 RID: 8723
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const float cStepDistance = 0.51f;
+	public HashSet<Vector3i> damagedBlockPositions;
 
 	// Token: 0x04002214 RID: 8724
 	[PublicizedFrom(EAccessModifier.Private)]
+	public static FastTags<TagGroup.Global> explosionTag = FastTags<TagGroup.Global>.Parse("explosion");
+
+	// Token: 0x04002215 RID: 8725
+	[PublicizedFrom(EAccessModifier.Private)]
+	public const float cDisintegrationEpicenterPercent = 0.67f;
+
+	// Token: 0x04002216 RID: 8726
+	[PublicizedFrom(EAccessModifier.Private)]
+	public const float cMinZombiesForDisintegration = 4f;
+
+	// Token: 0x04002217 RID: 8727
+	[PublicizedFrom(EAccessModifier.Private)]
+	public const float cMinZombiesForDisintegrationPercent = 0.8f;
+
+	// Token: 0x04002218 RID: 8728
+	[PublicizedFrom(EAccessModifier.Private)]
+	public const float cStepDistance = 0.51f;
+
+	// Token: 0x04002219 RID: 8729
+	[PublicizedFrom(EAccessModifier.Private)]
 	public static Dictionary<int, Explosion.DamageRecord> hitEntities = new Dictionary<int, Explosion.DamageRecord>();
 
-	// Token: 0x0200054E RID: 1358
+	// Token: 0x0200054D RID: 1357
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct DamageRecord
 	{
-		// Token: 0x04002215 RID: 8725
+		// Token: 0x0400221A RID: 8730
 		public EntityAlive entity;
 
-		// Token: 0x04002216 RID: 8726
+		// Token: 0x0400221B RID: 8731
 		public float damage;
 
-		// Token: 0x04002217 RID: 8727
+		// Token: 0x0400221C RID: 8732
 		public Vector3 dir;
 
-		// Token: 0x04002218 RID: 8728
+		// Token: 0x0400221D RID: 8733
 		public Transform hitTransform;
 
-		// Token: 0x04002219 RID: 8729
+		// Token: 0x0400221E RID: 8734
 		public EnumBodyPartHit mainPart;
 
-		// Token: 0x0400221A RID: 8730
+		// Token: 0x0400221F RID: 8735
 		public EnumBodyPartHit parts;
 	}
 }

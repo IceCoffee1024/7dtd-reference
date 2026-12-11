@@ -1,14 +1,14 @@
 ﻿using System;
 
-// Token: 0x02000909 RID: 2313
+// Token: 0x0200090A RID: 2314
 public enum EnumColliderMode
 {
-	// Token: 0x040035FA RID: 13818
+	// Token: 0x0400360C RID: 13836
 	Disabled,
-	// Token: 0x040035FB RID: 13819
+	// Token: 0x0400360D RID: 13837
 	Collision,
-	// Token: 0x040035FC RID: 13820
+	// Token: 0x0400360E RID: 13838
 	Ragdoll,
-	// Token: 0x040035FD RID: 13821
+	// Token: 0x0400360F RID: 13839
 	RagdollDead
 }

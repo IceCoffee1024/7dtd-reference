@@ -5,17 +5,17 @@ using System.Text;
 using InControl;
 using UnityEngine;
 
-// Token: 0x0200124F RID: 4687
+// Token: 0x02001254 RID: 4692
 public class GUIWindowScreenshotText : GUIWindow
 {
-	// Token: 0x06009546 RID: 38214 RVA: 0x00387C38 File Offset: 0x00385E38
+	// Token: 0x0600957B RID: 38267 RVA: 0x00389EE0 File Offset: 0x003880E0
 	public GUIWindowScreenshotText()
 		: base(GUIWindowScreenshotText.ID)
 	{
 		this.alwaysUsesMouseCursor = true;
 	}
 
-	// Token: 0x06009547 RID: 38215 RVA: 0x00387C4C File Offset: 0x00385E4C
+	// Token: 0x0600957C RID: 38268 RVA: 0x00389EF4 File Offset: 0x003880F4
 	public override void OnGUI()
 	{
 		base.OnGUI();
@@ -182,14 +182,14 @@ public class GUIWindowScreenshotText : GUIWindow
 		GUI.matrix = matrix4x;
 	}
 
-	// Token: 0x06009548 RID: 38216 RVA: 0x00388374 File Offset: 0x00386574
+	// Token: 0x0600957D RID: 38269 RVA: 0x0038A61C File Offset: 0x0038881C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CloseWindow()
 	{
 		this.windowManager.Close(this, false);
 	}
 
-	// Token: 0x06009549 RID: 38217 RVA: 0x00388383 File Offset: 0x00386583
+	// Token: 0x0600957E RID: 38270 RVA: 0x0038A62B File Offset: 0x0038882B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DoScreenshot()
 	{
@@ -197,7 +197,7 @@ public class GUIWindowScreenshotText : GUIWindow
 		ThreadManager.StartCoroutine(this.screenshotCo(null));
 	}
 
-	// Token: 0x0600954A RID: 38218 RVA: 0x00388399 File Offset: 0x00386599
+	// Token: 0x0600957F RID: 38271 RVA: 0x0038A641 File Offset: 0x00388841
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator screenshotCo(string _filename)
 	{
@@ -206,7 +206,7 @@ public class GUIWindowScreenshotText : GUIWindow
 		yield return ThreadManager.CoroutineWrapperWithExceptionCallback(GameUtils.TakeScreenshotEnum(GameUtils.EScreenshotMode.Both, _filename, 0f, false, 0, 0, false), delegate(Exception _exception)
 		{
 			saved = false;
-			Log.Exception(_exception);
+			Log.Exception(_exception, "Failed to take screenshot", "Game.GUI", new SdtdErrorCodes?(SdtdErrorCodes.IOError));
 		});
 		if (saved && this.savePerks)
 		{
@@ -217,7 +217,7 @@ public class GUIWindowScreenshotText : GUIWindow
 		yield break;
 	}
 
-	// Token: 0x0600954B RID: 38219 RVA: 0x003883B0 File Offset: 0x003865B0
+	// Token: 0x06009580 RID: 38272 RVA: 0x0038A658 File Offset: 0x00388858
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void StoreAdditionalStats()
 	{
@@ -229,7 +229,7 @@ public class GUIWindowScreenshotText : GUIWindow
 		}
 	}
 
-	// Token: 0x0600954C RID: 38220 RVA: 0x00388400 File Offset: 0x00386600
+	// Token: 0x06009581 RID: 38273 RVA: 0x0038A6A8 File Offset: 0x003888A8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void StorePlayerStats(string _filenameBase)
 	{
@@ -244,7 +244,7 @@ public class GUIWindowScreenshotText : GUIWindow
 		SdFile.WriteAllText(_filenameBase, stringBuilder.ToString());
 	}
 
-	// Token: 0x0600954D RID: 38221 RVA: 0x0038847C File Offset: 0x0038667C
+	// Token: 0x06009582 RID: 38274 RVA: 0x0038A724 File Offset: 0x00388924
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void writePlayerSkills(StringBuilder _sb, EntityPlayerLocal _epl)
 	{
@@ -308,7 +308,7 @@ public class GUIWindowScreenshotText : GUIWindow
 		_sb.AppendLine();
 	}
 
-	// Token: 0x0600954E RID: 38222 RVA: 0x0038872C File Offset: 0x0038692C
+	// Token: 0x06009583 RID: 38275 RVA: 0x0038A9D4 File Offset: 0x00388BD4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void writePlayerBuffs(StringBuilder _sb, EntityPlayerLocal _epl)
 	{
@@ -333,7 +333,7 @@ public class GUIWindowScreenshotText : GUIWindow
 		_sb.AppendLine();
 	}
 
-	// Token: 0x0600954F RID: 38223 RVA: 0x00388850 File Offset: 0x00386A50
+	// Token: 0x06009584 RID: 38276 RVA: 0x0038AAF8 File Offset: 0x00388CF8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void writePlayerCVars(StringBuilder _sb, EntityPlayerLocal _epl)
 	{
@@ -354,7 +354,7 @@ public class GUIWindowScreenshotText : GUIWindow
 		_sb.AppendLine();
 	}
 
-	// Token: 0x06009550 RID: 38224 RVA: 0x003888F0 File Offset: 0x00386AF0
+	// Token: 0x06009585 RID: 38277 RVA: 0x0038AB98 File Offset: 0x00388D98
 	public override void OnOpen()
 	{
 		this.confirmed = false;
@@ -368,7 +368,7 @@ public class GUIWindowScreenshotText : GUIWindow
 		InputManager.Enabled = false;
 	}
 
-	// Token: 0x06009551 RID: 38225 RVA: 0x00388930 File Offset: 0x00386B30
+	// Token: 0x06009586 RID: 38278 RVA: 0x0038ABD8 File Offset: 0x00388DD8
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -376,7 +376,7 @@ public class GUIWindowScreenshotText : GUIWindow
 		InputManager.Enabled = true;
 	}
 
-	// Token: 0x06009552 RID: 38226 RVA: 0x00388948 File Offset: 0x00386B48
+	// Token: 0x06009587 RID: 38279 RVA: 0x0038ABF0 File Offset: 0x00388DF0
 	public static void Open(LocalPlayerUI _playerUi, bool _savePerks)
 	{
 		GUIWindowScreenshotText window = _playerUi.windowManager.GetWindow<GUIWindowScreenshotText>(GUIWindowScreenshotText.ID);
@@ -388,54 +388,54 @@ public class GUIWindowScreenshotText : GUIWindow
 		_playerUi.windowManager.Open(window, false);
 	}
 
-	// Token: 0x04006FD3 RID: 28627
+	// Token: 0x04006FF5 RID: 28661
 	public static readonly string ID = "GUIWindowScreenshotText";
 
-	// Token: 0x04006FD4 RID: 28628
+	// Token: 0x04006FF6 RID: 28662
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int PosX = 20;
 
-	// Token: 0x04006FD5 RID: 28629
+	// Token: 0x04006FF7 RID: 28663
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int PosY = 70;
 
-	// Token: 0x04006FD6 RID: 28630
+	// Token: 0x04006FF8 RID: 28664
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int Width = 700;
 
-	// Token: 0x04006FD7 RID: 28631
+	// Token: 0x04006FF9 RID: 28665
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bFirstTime;
 
-	// Token: 0x04006FD8 RID: 28632
+	// Token: 0x04006FFA RID: 28666
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string noteInput;
 
-	// Token: 0x04006FD9 RID: 28633
+	// Token: 0x04006FFB RID: 28667
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool savePerks;
 
-	// Token: 0x04006FDA RID: 28634
+	// Token: 0x04006FFC RID: 28668
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool confirmed;
 
-	// Token: 0x04006FDB RID: 28635
+	// Token: 0x04006FFD RID: 28669
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector2i lastResolution;
 
-	// Token: 0x04006FDC RID: 28636
+	// Token: 0x04006FFE RID: 28670
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GUIStyle labelStyle;
 
-	// Token: 0x04006FDD RID: 28637
+	// Token: 0x04006FFF RID: 28671
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int lineHeight;
 
-	// Token: 0x04006FDE RID: 28638
+	// Token: 0x04007000 RID: 28672
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int inputAreaHeight;
 
-	// Token: 0x04006FDF RID: 28639
+	// Token: 0x04007001 RID: 28673
 	[PublicizedFrom(EAccessModifier.Private)]
 	public NGuiWdwDebugPanels nGuiWdwDebugPanels;
 }

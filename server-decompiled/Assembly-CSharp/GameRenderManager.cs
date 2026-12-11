@@ -8,10 +8,10 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.PostProcessing;
 
-// Token: 0x02001372 RID: 4978
+// Token: 0x02001377 RID: 4983
 public class GameRenderManager
 {
-	// Token: 0x06009CAE RID: 40110 RVA: 0x003B2AF5 File Offset: 0x003B0CF5
+	// Token: 0x06009CE7 RID: 40167 RVA: 0x003B5059 File Offset: 0x003B3259
 	public static GameRenderManager Create(EntityPlayerLocal player)
 	{
 		GameRenderManager gameRenderManager = new GameRenderManager();
@@ -20,7 +20,7 @@ public class GameRenderManager
 		return gameRenderManager;
 	}
 
-	// Token: 0x06009CAF RID: 40111 RVA: 0x003B2B0C File Offset: 0x003B0D0C
+	// Token: 0x06009CE8 RID: 40168 RVA: 0x003B5070 File Offset: 0x003B3270
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Init()
 	{
@@ -31,7 +31,7 @@ public class GameRenderManager
 		this.DynamicResolutionInit();
 	}
 
-	// Token: 0x06009CB0 RID: 40112 RVA: 0x003B2B58 File Offset: 0x003B0D58
+	// Token: 0x06009CE9 RID: 40169 RVA: 0x003B50BC File Offset: 0x003B32BC
 	public void Destroy()
 	{
 		this.lightManager.Destroy();
@@ -41,7 +41,7 @@ public class GameRenderManager
 		this.DynamicResolutionDestroyRT();
 	}
 
-	// Token: 0x06009CB1 RID: 40113 RVA: 0x003B2B84 File Offset: 0x003B0D84
+	// Token: 0x06009CEA RID: 40170 RVA: 0x003B50E8 File Offset: 0x003B32E8
 	public void FrameUpdate()
 	{
 		this.lightManager.FrameUpdate();
@@ -49,16 +49,16 @@ public class GameRenderManager
 		this.DynamicResolutionUpdate();
 	}
 
-	// Token: 0x06009CB2 RID: 40114 RVA: 0x003B2BA2 File Offset: 0x003B0DA2
+	// Token: 0x06009CEB RID: 40171 RVA: 0x003B5106 File Offset: 0x003B3306
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PostProcessInit()
 	{
 		Camera playerCamera = this.player.playerCamera;
 	}
 
-	// Token: 0x170012CE RID: 4814
-	// (get) Token: 0x06009CB3 RID: 40115 RVA: 0x003B2BB0 File Offset: 0x003B0DB0
-	// (set) Token: 0x06009CB4 RID: 40116 RVA: 0x003B2BB7 File Offset: 0x003B0DB7
+	// Token: 0x170012D4 RID: 4820
+	// (get) Token: 0x06009CEC RID: 40172 RVA: 0x003B5114 File Offset: 0x003B3314
+	// (set) Token: 0x06009CED RID: 40173 RVA: 0x003B511B File Offset: 0x003B331B
 	public static int TextureMipmapLimit
 	{
 		get
@@ -71,7 +71,7 @@ public class GameRenderManager
 		}
 	}
 
-	// Token: 0x06009CB5 RID: 40117 RVA: 0x003B2BC0 File Offset: 0x003B0DC0
+	// Token: 0x06009CEE RID: 40174 RVA: 0x003B5124 File Offset: 0x003B3324
 	public static void ApplyCameraOptions(EntityPlayerLocal player)
 	{
 		if (GameManager.Instance.World == null)
@@ -90,7 +90,7 @@ public class GameRenderManager
 		}
 	}
 
-	// Token: 0x06009CB6 RID: 40118 RVA: 0x003B2C20 File Offset: 0x003B0E20
+	// Token: 0x06009CEF RID: 40175 RVA: 0x003B5184 File Offset: 0x003B3384
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ApplyCameraOptions()
 	{
@@ -286,7 +286,7 @@ public class GameRenderManager
 		this.reflectionManager.ApplyCameraOptions(playerCamera);
 	}
 
-	// Token: 0x06009CB7 RID: 40119 RVA: 0x003B30A8 File Offset: 0x003B12A8
+	// Token: 0x06009CF0 RID: 40176 RVA: 0x003B560C File Offset: 0x003B380C
 	public void SetAntialiasing(int aaQuality, float sharpness, PostProcessLayer mainLayer)
 	{
 		if (aaQuality == 0)
@@ -328,7 +328,7 @@ public class GameRenderManager
 		this.UpscalingSetQuality(-1);
 	}
 
-	// Token: 0x06009CB8 RID: 40120 RVA: 0x003B3180 File Offset: 0x003B1380
+	// Token: 0x06009CF1 RID: 40177 RVA: 0x003B56E4 File Offset: 0x003B38E4
 	public void DynamicResolutionInit()
 	{
 		this.DynamicResolutionDestroyRT();
@@ -351,7 +351,7 @@ public class GameRenderManager
 		this.DynamicResolutionAllocRTs();
 	}
 
-	// Token: 0x06009CB9 RID: 40121 RVA: 0x003B31E4 File Offset: 0x003B13E4
+	// Token: 0x06009CF2 RID: 40178 RVA: 0x003B5748 File Offset: 0x003B3948
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void AddFinalCameraToPlayer()
 	{
@@ -365,7 +365,7 @@ public class GameRenderManager
 		gameObject.AddComponent<LocalPlayerFinalCamera>().entityPlayerLocal = this.player;
 	}
 
-	// Token: 0x06009CBA RID: 40122 RVA: 0x003B3250 File Offset: 0x003B1450
+	// Token: 0x06009CF3 RID: 40179 RVA: 0x003B57B4 File Offset: 0x003B39B4
 	public void DynamicResolutionUpdate()
 	{
 		if (GameManager.Instance.World == null)
@@ -439,7 +439,7 @@ public class GameRenderManager
 		this.dynamicRT = renderTexture;
 	}
 
-	// Token: 0x06009CBB RID: 40123 RVA: 0x003B3408 File Offset: 0x003B1608
+	// Token: 0x06009CF4 RID: 40180 RVA: 0x003B596C File Offset: 0x003B3B6C
 	public bool DynamicResolutionUpdateGraph(ref float value)
 	{
 		if (this.dynamicRT != null)
@@ -454,7 +454,7 @@ public class GameRenderManager
 		return false;
 	}
 
-	// Token: 0x06009CBC RID: 40124 RVA: 0x003B3444 File Offset: 0x003B1644
+	// Token: 0x06009CF5 RID: 40181 RVA: 0x003B59A8 File Offset: 0x003B3BA8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DynamicResolutionAllocRTs()
 	{
@@ -478,7 +478,7 @@ public class GameRenderManager
 		this.dynamicUpdateDelay = 18f;
 	}
 
-	// Token: 0x06009CBD RID: 40125 RVA: 0x003B34EC File Offset: 0x003B16EC
+	// Token: 0x06009CF6 RID: 40182 RVA: 0x003B5A50 File Offset: 0x003B3C50
 	public RenderTexture DynamicResolutionAllocRT(float scale)
 	{
 		int num = (int)((float)Screen.width * scale);
@@ -489,7 +489,7 @@ public class GameRenderManager
 		return renderTexture;
 	}
 
-	// Token: 0x06009CBE RID: 40126 RVA: 0x003B3564 File Offset: 0x003B1764
+	// Token: 0x06009CF7 RID: 40183 RVA: 0x003B5AC8 File Offset: 0x003B3CC8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DynamicResolutionDestroyRT()
 	{
@@ -510,7 +510,7 @@ public class GameRenderManager
 		this.dynamicRT = null;
 	}
 
-	// Token: 0x06009CBF RID: 40127 RVA: 0x003B35E8 File Offset: 0x003B17E8
+	// Token: 0x06009CF8 RID: 40184 RVA: 0x003B5B4C File Offset: 0x003B3D4C
 	public void SetDynamicResolution(float scale, float fpsMin, float fpsMax)
 	{
 		GameRenderManager.dynamicIsEnabled = scale >= 0f;
@@ -550,19 +550,19 @@ public class GameRenderManager
 		this.DynamicResolutionInit();
 	}
 
-	// Token: 0x06009CC0 RID: 40128 RVA: 0x003B36D4 File Offset: 0x003B18D4
+	// Token: 0x06009CF9 RID: 40185 RVA: 0x003B5C38 File Offset: 0x003B3E38
 	public RenderTexture GetDynamicRenderTexture()
 	{
 		return this.dynamicRT;
 	}
 
-	// Token: 0x06009CC1 RID: 40129 RVA: 0x003B36DC File Offset: 0x003B18DC
+	// Token: 0x06009CFA RID: 40186 RVA: 0x003B5C40 File Offset: 0x003B3E40
 	public void DynamicResolutionRender()
 	{
 		Graphics.Blit(this.GetDynamicRenderTexture(), null);
 	}
 
-	// Token: 0x06009CC2 RID: 40130 RVA: 0x003B36EC File Offset: 0x003B18EC
+	// Token: 0x06009CFB RID: 40187 RVA: 0x003B5C50 File Offset: 0x003B3E50
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpscalingSetQuality(int _quality)
 	{
@@ -631,7 +631,7 @@ public class GameRenderManager
 		dlss.qualityMode = dlss_Quality;
 	}
 
-	// Token: 0x06009CC3 RID: 40131 RVA: 0x003B37E4 File Offset: 0x003B19E4
+	// Token: 0x06009CFC RID: 40188 RVA: 0x003B5D48 File Offset: 0x003B3F48
 	public void UpscalingPreCull()
 	{
 		if (!this.upscalingEnabled)
@@ -654,7 +654,7 @@ public class GameRenderManager
 		}
 	}
 
-	// Token: 0x06009CC4 RID: 40132 RVA: 0x003B3898 File Offset: 0x003B1A98
+	// Token: 0x06009CFD RID: 40189 RVA: 0x003B5DFC File Offset: 0x003B3FFC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateMipmaps(float _renderToScreenRatio, float biasStrength = 1f)
 	{
@@ -672,7 +672,7 @@ public class GameRenderManager
 		}
 	}
 
-	// Token: 0x06009CC5 RID: 40133 RVA: 0x003B3904 File Offset: 0x003B1B04
+	// Token: 0x06009CFE RID: 40190 RVA: 0x003B5E68 File Offset: 0x003B4068
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetMipmapBias(float _bias)
 	{
@@ -688,135 +688,135 @@ public class GameRenderManager
 		}
 	}
 
-	// Token: 0x06009CC6 RID: 40134 RVA: 0x003B3969 File Offset: 0x003B1B69
+	// Token: 0x06009CFF RID: 40191 RVA: 0x003B5ECD File Offset: 0x003B40CD
 	public void OnGUI()
 	{
 		this.graphManager.Draw();
 	}
 
-	// Token: 0x06009CC7 RID: 40135 RVA: 0x003B3976 File Offset: 0x003B1B76
+	// Token: 0x06009D00 RID: 40192 RVA: 0x003B5EDA File Offset: 0x003B40DA
 	public bool FPSUpdateGraph(ref float value)
 	{
 		value = 1f / (Time.deltaTime + 0.001f);
 		return true;
 	}
 
-	// Token: 0x06009CC8 RID: 40136 RVA: 0x003B398C File Offset: 0x003B1B8C
+	// Token: 0x06009D01 RID: 40193 RVA: 0x003B5EF0 File Offset: 0x003B40F0
 	public bool SPFUpdateGraph(ref float value)
 	{
 		value = (Time.deltaTime + 0.0001f) * 1000f;
 		return true;
 	}
 
-	// Token: 0x0400761D RID: 30237
+	// Token: 0x04007641 RID: 30273
 	public GameGraphManager graphManager;
 
-	// Token: 0x0400761E RID: 30238
+	// Token: 0x04007642 RID: 30274
 	public GameLightManager lightManager;
 
-	// Token: 0x0400761F RID: 30239
+	// Token: 0x04007643 RID: 30275
 	public ReflectionManager reflectionManager;
 
-	// Token: 0x04007620 RID: 30240
+	// Token: 0x04007644 RID: 30276
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityPlayerLocal player;
 
-	// Token: 0x04007621 RID: 30241
+	// Token: 0x04007645 RID: 30277
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PostProcessLayer layer;
 
-	// Token: 0x04007622 RID: 30242
+	// Token: 0x04007646 RID: 30278
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cDynamicUpdateDelay = 18f;
 
-	// Token: 0x04007623 RID: 30243
+	// Token: 0x04007647 RID: 30279
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cDynamicChangeSeconds = 5f;
 
-	// Token: 0x04007624 RID: 30244
+	// Token: 0x04007648 RID: 30280
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cDynamicFPSMin = 30f;
 
-	// Token: 0x04007625 RID: 30245
+	// Token: 0x04007649 RID: 30281
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cDynamicFPSMax = 64f;
 
-	// Token: 0x04007626 RID: 30246
+	// Token: 0x0400764A RID: 30282
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cDynamicFPSVSyncMin = 30f;
 
-	// Token: 0x04007627 RID: 30247
+	// Token: 0x0400764B RID: 30283
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cDynamicFPSVSyncMax = 55f;
 
-	// Token: 0x04007628 RID: 30248
+	// Token: 0x0400764C RID: 30284
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cDynamicScaleMin = 0.4f;
 
-	// Token: 0x04007629 RID: 30249
+	// Token: 0x0400764D RID: 30285
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cDynamicScaleThreshold = 0.049f;
 
-	// Token: 0x0400762A RID: 30250
+	// Token: 0x0400764E RID: 30286
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cDynamicRTCount = 4;
 
-	// Token: 0x0400762B RID: 30251
+	// Token: 0x0400764F RID: 30287
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly float[] dynamicScales = new float[] { 1f, 0.75f, 0.62f, 0.5f, 0f };
 
-	// Token: 0x0400762C RID: 30252
+	// Token: 0x04007650 RID: 30288
 	public static bool dynamicIsEnabled;
 
-	// Token: 0x0400762D RID: 30253
+	// Token: 0x04007651 RID: 30289
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float dynamicUpdateDelay;
 
-	// Token: 0x0400762E RID: 30254
+	// Token: 0x04007652 RID: 30290
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float dynamicFPSTargetMin;
 
-	// Token: 0x0400762F RID: 30255
+	// Token: 0x04007653 RID: 30291
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float dynamicFPSTargetMax = 64f;
 
-	// Token: 0x04007630 RID: 30256
+	// Token: 0x04007654 RID: 30292
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float dynamicFPS = 60f;
 
-	// Token: 0x04007631 RID: 30257
+	// Token: 0x04007655 RID: 30293
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float dynamicScale;
 
-	// Token: 0x04007632 RID: 30258
+	// Token: 0x04007656 RID: 30294
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float dynamicScaleTarget;
 
-	// Token: 0x04007633 RID: 30259
+	// Token: 0x04007657 RID: 30295
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float dynamicScaleOverride;
 
-	// Token: 0x04007634 RID: 30260
+	// Token: 0x04007658 RID: 30296
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int dynamicScreenW;
 
-	// Token: 0x04007635 RID: 30261
+	// Token: 0x04007659 RID: 30297
 	[PublicizedFrom(EAccessModifier.Private)]
 	public RenderTexture dynamicRT;
 
-	// Token: 0x04007636 RID: 30262
+	// Token: 0x0400765A RID: 30298
 	[PublicizedFrom(EAccessModifier.Private)]
 	public RenderTexture[] dynamicRTs;
 
-	// Token: 0x04007637 RID: 30263
+	// Token: 0x0400765B RID: 30299
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool upscalingEnabled;
 
-	// Token: 0x04007638 RID: 30264
+	// Token: 0x0400765C RID: 30300
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float mipmapDelay;
 
-	// Token: 0x04007639 RID: 30265
+	// Token: 0x0400765D RID: 30301
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ulong mipmapTextureMem;
 }

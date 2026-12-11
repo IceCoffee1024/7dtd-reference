@@ -4,12 +4,12 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FC7 RID: 4039
+// Token: 0x02000FC9 RID: 4041
 [Preserve]
 public class XUiC_PlayersListEntry : XUiController
 {
-	// Token: 0x17000EF3 RID: 3827
-	// (set) Token: 0x06007EF3 RID: 32499 RVA: 0x003056D9 File Offset: 0x003038D9
+	// Token: 0x17000EF6 RID: 3830
+	// (set) Token: 0x06007F19 RID: 32537 RVA: 0x00306F45 File Offset: 0x00305145
 	public bool ShowOnMapEnabled
 	{
 		set
@@ -20,8 +20,8 @@ public class XUiC_PlayersListEntry : XUiController
 		}
 	}
 
-	// Token: 0x17000EF4 RID: 3828
-	// (set) Token: 0x06007EF4 RID: 32500 RVA: 0x00305704 File Offset: 0x00303904
+	// Token: 0x17000EF7 RID: 3831
+	// (set) Token: 0x06007F1A RID: 32538 RVA: 0x00306F70 File Offset: 0x00305170
 	public bool IsOffline
 	{
 		set
@@ -46,9 +46,9 @@ public class XUiC_PlayersListEntry : XUiController
 		}
 	}
 
-	// Token: 0x17000EF5 RID: 3829
-	// (get) Token: 0x06007EF5 RID: 32501 RVA: 0x003057D5 File Offset: 0x003039D5
-	// (set) Token: 0x06007EF6 RID: 32502 RVA: 0x003057DD File Offset: 0x003039DD
+	// Token: 0x17000EF8 RID: 3832
+	// (get) Token: 0x06007F1B RID: 32539 RVA: 0x00307041 File Offset: 0x00305241
+	// (set) Token: 0x06007F1C RID: 32540 RVA: 0x00307049 File Offset: 0x00305249
 	public bool IsLocalPlayer
 	{
 		get
@@ -62,8 +62,8 @@ public class XUiC_PlayersListEntry : XUiController
 		}
 	}
 
-	// Token: 0x17000EF6 RID: 3830
-	// (get) Token: 0x06007EF7 RID: 32503 RVA: 0x003057EC File Offset: 0x003039EC
+	// Token: 0x17000EF9 RID: 3833
+	// (get) Token: 0x06007F1D RID: 32541 RVA: 0x00307058 File Offset: 0x00305258
 	public AllyStore.AllyStatus AllyStatus
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -77,9 +77,9 @@ public class XUiC_PlayersListEntry : XUiController
 		}
 	}
 
-	// Token: 0x17000EF7 RID: 3831
-	// (get) Token: 0x06007EF8 RID: 32504 RVA: 0x00305818 File Offset: 0x00303A18
-	// (set) Token: 0x06007EF9 RID: 32505 RVA: 0x00305820 File Offset: 0x00303A20
+	// Token: 0x17000EFA RID: 3834
+	// (get) Token: 0x06007F1E RID: 32542 RVA: 0x00307084 File Offset: 0x00305284
+	// (set) Token: 0x06007F1F RID: 32543 RVA: 0x0030708C File Offset: 0x0030528C
 	public XUiC_PlayersListEntry.EnumPartyStatus PartyStatus
 	{
 		get
@@ -93,8 +93,8 @@ public class XUiC_PlayersListEntry : XUiController
 		}
 	}
 
-	// Token: 0x17000EF8 RID: 3832
-	// (set) Token: 0x06007EFA RID: 32506 RVA: 0x0030582F File Offset: 0x00303A2F
+	// Token: 0x17000EFB RID: 3835
+	// (set) Token: 0x06007F20 RID: 32544 RVA: 0x0030709B File Offset: 0x0030529B
 	public bool IsAlternating
 	{
 		set
@@ -106,8 +106,8 @@ public class XUiC_PlayersListEntry : XUiController
 		}
 	}
 
-	// Token: 0x17000EF9 RID: 3833
-	// (get) Token: 0x06007EFB RID: 32507 RVA: 0x00305845 File Offset: 0x00303A45
+	// Token: 0x17000EFC RID: 3836
+	// (get) Token: 0x06007F21 RID: 32545 RVA: 0x003070B1 File Offset: 0x003052B1
 	public static string SentKeyword
 	{
 		get
@@ -120,8 +120,8 @@ public class XUiC_PlayersListEntry : XUiController
 		}
 	}
 
-	// Token: 0x17000EFA RID: 3834
-	// (get) Token: 0x06007EFC RID: 32508 RVA: 0x0030586E File Offset: 0x00303A6E
+	// Token: 0x17000EFD RID: 3837
+	// (get) Token: 0x06007F22 RID: 32546 RVA: 0x003070DA File Offset: 0x003052DA
 	public static string ReceivedKeyword
 	{
 		get
@@ -134,8 +134,8 @@ public class XUiC_PlayersListEntry : XUiController
 		}
 	}
 
-	// Token: 0x17000EFB RID: 3835
-	// (get) Token: 0x06007EFD RID: 32509 RVA: 0x00305897 File Offset: 0x00303A97
+	// Token: 0x17000EFE RID: 3838
+	// (get) Token: 0x06007F23 RID: 32547 RVA: 0x00307103 File Offset: 0x00305303
 	public static string NAKeyword
 	{
 		get
@@ -148,7 +148,7 @@ public class XUiC_PlayersListEntry : XUiController
 		}
 	}
 
-	// Token: 0x06007EFE RID: 32510 RVA: 0x003058C0 File Offset: 0x00303AC0
+	// Token: 0x06007F24 RID: 32548 RVA: 0x0030712C File Offset: 0x0030532C
 	public override void Init()
 	{
 		base.Init();
@@ -184,7 +184,7 @@ public class XUiC_PlayersListEntry : XUiController
 		PlatformUserManager.BlockedStateChanged += this.playerBlockStateChanged;
 	}
 
-	// Token: 0x06007EFF RID: 32511 RVA: 0x00305BE6 File Offset: 0x00303DE6
+	// Token: 0x06007F25 RID: 32549 RVA: 0x00307452 File Offset: 0x00305652
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Shutdown()
 	{
@@ -192,7 +192,7 @@ public class XUiC_PlayersListEntry : XUiController
 		PlatformUserManager.BlockedStateChanged -= this.playerBlockStateChanged;
 	}
 
-	// Token: 0x06007F00 RID: 32512 RVA: 0x00305C10 File Offset: 0x00303E10
+	// Token: 0x06007F26 RID: 32550 RVA: 0x0030747C File Offset: 0x0030567C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void oniconAllyIconPress(XUiController _sender, int _mouseButton)
 	{
@@ -215,7 +215,7 @@ public class XUiC_PlayersListEntry : XUiController
 		}
 	}
 
-	// Token: 0x06007F01 RID: 32513 RVA: 0x00305CB5 File Offset: 0x00303EB5
+	// Token: 0x06007F27 RID: 32551 RVA: 0x00307521 File Offset: 0x00305721
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RemoveAlly_ItemClicked(XUiC_PopupMenuItem.Entry entry)
 	{
@@ -225,7 +225,7 @@ public class XUiC_PlayersListEntry : XUiController
 		}
 	}
 
-	// Token: 0x06007F02 RID: 32514 RVA: 0x00305CD0 File Offset: 0x00303ED0
+	// Token: 0x06007F28 RID: 32552 RVA: 0x0030753C File Offset: 0x0030573C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void oniconPartyIconPress(XUiController _sender, int _mouseButton)
 	{
@@ -293,7 +293,7 @@ public class XUiC_PlayersListEntry : XUiController
 		}
 	}
 
-	// Token: 0x06007F03 RID: 32515 RVA: 0x00305FD4 File Offset: 0x003041D4
+	// Token: 0x06007F29 RID: 32553 RVA: 0x00307840 File Offset: 0x00305A40
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LeaveParty_ItemClicked(XUiC_PopupMenuItem.Entry entry)
 	{
@@ -307,7 +307,7 @@ public class XUiC_PlayersListEntry : XUiController
 		Party.ServerHandleLeaveParty(entityPlayer, this.EntityId);
 	}
 
-	// Token: 0x06007F04 RID: 32516 RVA: 0x00306044 File Offset: 0x00304244
+	// Token: 0x06007F2A RID: 32554 RVA: 0x003078B0 File Offset: 0x00305AB0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void MakeLeader_ItemClicked(XUiC_PopupMenuItem.Entry entry)
 	{
@@ -320,7 +320,7 @@ public class XUiC_PlayersListEntry : XUiController
 		Party.ServerHandleChangeLead(GameManager.Instance.World.GetEntity(this.EntityId) as EntityPlayer);
 	}
 
-	// Token: 0x06007F05 RID: 32517 RVA: 0x003060B4 File Offset: 0x003042B4
+	// Token: 0x06007F2B RID: 32555 RVA: 0x00307920 File Offset: 0x00305B20
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void KickParty_ItemClicked(XUiC_PopupMenuItem.Entry entry)
 	{
@@ -333,7 +333,7 @@ public class XUiC_PlayersListEntry : XUiController
 		Party.ServerHandleKickParty(this.EntityId);
 	}
 
-	// Token: 0x06007F06 RID: 32518 RVA: 0x0030610E File Offset: 0x0030430E
+	// Token: 0x06007F2C RID: 32556 RVA: 0x0030797A File Offset: 0x00305B7A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onReportPlayerPress(XUiController _sender, int _mouseButton)
 	{
@@ -343,7 +343,7 @@ public class XUiC_PlayersListEntry : XUiController
 		}
 	}
 
-	// Token: 0x06007F07 RID: 32519 RVA: 0x0030613C File Offset: 0x0030433C
+	// Token: 0x06007F2D RID: 32557 RVA: 0x003079A8 File Offset: 0x00305BA8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateInviteStatus()
 	{
@@ -381,7 +381,7 @@ public class XUiC_PlayersListEntry : XUiController
 		}
 	}
 
-	// Token: 0x06007F08 RID: 32520 RVA: 0x00306210 File Offset: 0x00304410
+	// Token: 0x06007F2E RID: 32558 RVA: 0x00307A7C File Offset: 0x00305C7C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updatePartyStatus()
 	{
@@ -468,14 +468,14 @@ public class XUiC_PlayersListEntry : XUiController
 		}
 	}
 
-	// Token: 0x06007F09 RID: 32521 RVA: 0x003064B4 File Offset: 0x003046B4
+	// Token: 0x06007F2F RID: 32559 RVA: 0x00307D20 File Offset: 0x00305F20
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onShowOnMapPress(XUiController _sender, int _mouseButton)
 	{
 		this.PlayersList.ShowOnMap(this.EntityId);
 	}
 
-	// Token: 0x06007F0A RID: 32522 RVA: 0x003064C8 File Offset: 0x003046C8
+	// Token: 0x06007F30 RID: 32560 RVA: 0x00307D34 File Offset: 0x00305F34
 	public override bool ParseAttribute(string name, string value)
 	{
 		if (name == "disabled_color")
@@ -491,21 +491,21 @@ public class XUiC_PlayersListEntry : XUiController
 		return true;
 	}
 
-	// Token: 0x06007F0B RID: 32523 RVA: 0x00306515 File Offset: 0x00304715
+	// Token: 0x06007F31 RID: 32561 RVA: 0x00307D81 File Offset: 0x00305F81
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void textChatButtonOnPress(XUiController _sender, int _mouseButton)
 	{
 		this.blockButtonPressed(EBlockType.TextChat);
 	}
 
-	// Token: 0x06007F0C RID: 32524 RVA: 0x0030651E File Offset: 0x0030471E
+	// Token: 0x06007F32 RID: 32562 RVA: 0x00307D8A File Offset: 0x00305F8A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void voiceChatButtonOnPress(XUiController _sender, int _mouseButton)
 	{
 		this.blockButtonPressed(EBlockType.VoiceChat);
 	}
 
-	// Token: 0x06007F0D RID: 32525 RVA: 0x00306528 File Offset: 0x00304728
+	// Token: 0x06007F33 RID: 32563 RVA: 0x00307D94 File Offset: 0x00305F94
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void blockButtonPressed(EBlockType _blockType)
 	{
@@ -517,7 +517,7 @@ public class XUiC_PlayersListEntry : XUiController
 		platformUserBlockedData.Locally = !platformUserBlockedData.Locally;
 	}
 
-	// Token: 0x06007F0E RID: 32526 RVA: 0x00306568 File Offset: 0x00304768
+	// Token: 0x06007F34 RID: 32564 RVA: 0x00307DD4 File Offset: 0x00305FD4
 	public void playerBlockStateChanged(IPlatformUserData _pud, EBlockType _blockType, EUserBlockState _blockState)
 	{
 		if (this.PlayerData == null || !object.Equals(_pud.PrimaryId, this.PlayerData.PrimaryId))
@@ -539,7 +539,7 @@ public class XUiC_PlayersListEntry : XUiController
 		}
 	}
 
-	// Token: 0x06007F0F RID: 32527 RVA: 0x00306614 File Offset: 0x00304814
+	// Token: 0x06007F35 RID: 32565 RVA: 0x00307E80 File Offset: 0x00306080
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateBlockButton(EUserBlockState _blockState, XUiV_Button _button, string _typeLocalizationKey)
 	{
@@ -581,161 +581,161 @@ public class XUiC_PlayersListEntry : XUiController
 		_button.ToolTip = string.Format(text, text3);
 	}
 
-	// Token: 0x04005E3C RID: 24124
+	// Token: 0x04005E51 RID: 24145
 	public XUiC_PlayersList PlayersList;
 
-	// Token: 0x04005E3D RID: 24125
+	// Token: 0x04005E52 RID: 24146
 	public int EntityId;
 
-	// Token: 0x04005E3E RID: 24126
+	// Token: 0x04005E53 RID: 24147
 	public PersistentPlayerData PlayerData;
 
-	// Token: 0x04005E3F RID: 24127
+	// Token: 0x04005E54 RID: 24148
 	public XUiC_PlayerName PlayerName;
 
-	// Token: 0x04005E40 RID: 24128
+	// Token: 0x04005E55 RID: 24149
 	public XUiV_Label ZombieKillsText;
 
-	// Token: 0x04005E41 RID: 24129
+	// Token: 0x04005E56 RID: 24150
 	public XUiV_Label PlayerKillsText;
 
-	// Token: 0x04005E42 RID: 24130
+	// Token: 0x04005E57 RID: 24151
 	public XUiV_Label DeathsText;
 
-	// Token: 0x04005E43 RID: 24131
+	// Token: 0x04005E58 RID: 24152
 	public XUiV_Label LevelText;
 
-	// Token: 0x04005E44 RID: 24132
+	// Token: 0x04005E59 RID: 24153
 	public XUiV_Label PingText;
 
-	// Token: 0x04005E45 RID: 24133
+	// Token: 0x04005E5A RID: 24154
 	public XUiV_Label GamestageText;
 
-	// Token: 0x04005E46 RID: 24134
+	// Token: 0x04005E5B RID: 24155
 	public XUiV_Sprite AdminSprite;
 
-	// Token: 0x04005E47 RID: 24135
+	// Token: 0x04005E5C RID: 24156
 	public XUiV_Sprite TwitchSprite;
 
-	// Token: 0x04005E48 RID: 24136
+	// Token: 0x04005E5D RID: 24157
 	public XUiV_Sprite TwitchDisabledSprite;
 
-	// Token: 0x04005E49 RID: 24137
+	// Token: 0x04005E5E RID: 24158
 	public XUiV_Label labelPartyIcon;
 
-	// Token: 0x04005E4A RID: 24138
+	// Token: 0x04005E5F RID: 24159
 	public XUiV_Label labelAllyIcon;
 
-	// Token: 0x04005E4B RID: 24139
+	// Token: 0x04005E60 RID: 24160
 	public XUiV_Label labelShowOnMap;
 
-	// Token: 0x04005E4C RID: 24140
+	// Token: 0x04005E61 RID: 24161
 	public bool IsFriend;
 
-	// Token: 0x04005E4D RID: 24141
+	// Token: 0x04005E62 RID: 24162
 	public XUiV_Button buttonShowOnMap;
 
-	// Token: 0x04005E4E RID: 24142
+	// Token: 0x04005E63 RID: 24163
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isOffline;
 
-	// Token: 0x04005E4F RID: 24143
+	// Token: 0x04005E64 RID: 24164
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool m_isLocalPlayer;
 
-	// Token: 0x04005E50 RID: 24144
+	// Token: 0x04005E65 RID: 24165
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_PlayersListEntry.EnumPartyStatus m_partyStatus;
 
-	// Token: 0x04005E51 RID: 24145
+	// Token: 0x04005E66 RID: 24166
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite rowBG;
 
-	// Token: 0x04005E52 RID: 24146
+	// Token: 0x04005E67 RID: 24167
 	public XUiV_Button Voice;
 
-	// Token: 0x04005E53 RID: 24147
+	// Token: 0x04005E68 RID: 24168
 	public XUiV_Button Chat;
 
-	// Token: 0x04005E54 RID: 24148
+	// Token: 0x04005E69 RID: 24169
 	public XUiV_Label DistanceToFriend;
 
-	// Token: 0x04005E55 RID: 24149
+	// Token: 0x04005E6A RID: 24170
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Button buttonPartyIcon;
 
-	// Token: 0x04005E56 RID: 24150
+	// Token: 0x04005E6B RID: 24171
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Button buttonAllyIcon;
 
-	// Token: 0x04005E57 RID: 24151
+	// Token: 0x04005E6C RID: 24172
 	public XUiV_Button buttonReportPlayer;
 
-	// Token: 0x04005E58 RID: 24152
+	// Token: 0x04005E6D RID: 24173
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color enabledColor;
 
-	// Token: 0x04005E59 RID: 24153
+	// Token: 0x04005E6E RID: 24174
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color disabledColor;
 
-	// Token: 0x04005E5A RID: 24154
+	// Token: 0x04005E6F RID: 24175
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color alternatingColor;
 
-	// Token: 0x04005E5B RID: 24155
+	// Token: 0x04005E70 RID: 24176
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string sentKeyword = "";
 
-	// Token: 0x04005E5C RID: 24156
+	// Token: 0x04005E71 RID: 24177
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string receivedKeyword = "";
 
-	// Token: 0x04005E5D RID: 24157
+	// Token: 0x04005E72 RID: 24178
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string naKeyword = "";
 
-	// Token: 0x04005E5E RID: 24158
+	// Token: 0x04005E73 RID: 24179
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float lastTime;
 
-	// Token: 0x02000FC8 RID: 4040
+	// Token: 0x02000FCA RID: 4042
 	public enum EnumTrackStatus
 	{
-		// Token: 0x04005E60 RID: 24160
+		// Token: 0x04005E75 RID: 24181
 		Hidden,
-		// Token: 0x04005E61 RID: 24161
+		// Token: 0x04005E76 RID: 24182
 		NotTracked,
-		// Token: 0x04005E62 RID: 24162
+		// Token: 0x04005E77 RID: 24183
 		Tracked
 	}
 
-	// Token: 0x02000FC9 RID: 4041
+	// Token: 0x02000FCB RID: 4043
 	public enum EnumPartyStatus
 	{
-		// Token: 0x04005E64 RID: 24164
+		// Token: 0x04005E79 RID: 24185
 		LocalPlayer_InParty,
-		// Token: 0x04005E65 RID: 24165
+		// Token: 0x04005E7A RID: 24186
 		LocalPlayer_InPartyAsLead,
-		// Token: 0x04005E66 RID: 24166
+		// Token: 0x04005E7B RID: 24187
 		LocalPlayer_NoParty,
-		// Token: 0x04005E67 RID: 24167
+		// Token: 0x04005E7C RID: 24188
 		LocalPlayer_Received,
-		// Token: 0x04005E68 RID: 24168
+		// Token: 0x04005E7D RID: 24189
 		OtherPlayer_InParty,
-		// Token: 0x04005E69 RID: 24169
+		// Token: 0x04005E7E RID: 24190
 		OtherPlayer_InPartyIsLead,
-		// Token: 0x04005E6A RID: 24170
+		// Token: 0x04005E7F RID: 24191
 		OtherPlayer_InPartyAsLead,
-		// Token: 0x04005E6B RID: 24171
+		// Token: 0x04005E80 RID: 24192
 		OtherPlayer_NoParty,
-		// Token: 0x04005E6C RID: 24172
+		// Token: 0x04005E81 RID: 24193
 		OtherPlayer_NoPartyAsLead,
-		// Token: 0x04005E6D RID: 24173
+		// Token: 0x04005E82 RID: 24194
 		OtherPlayer_PartyFullAsLead,
-		// Token: 0x04005E6E RID: 24174
+		// Token: 0x04005E83 RID: 24195
 		OtherPlayer_Sent,
-		// Token: 0x04005E6F RID: 24175
+		// Token: 0x04005E84 RID: 24196
 		Offline
 	}
 }

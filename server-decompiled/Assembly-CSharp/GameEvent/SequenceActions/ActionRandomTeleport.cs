@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019FB RID: 6651
+	// Token: 0x02001A0D RID: 6669
 	[Preserve]
 	public class ActionRandomTeleport : ActionBaseTeleport
 	{
-		// Token: 0x0600CB57 RID: 52055 RVA: 0x004A44CC File Offset: 0x004A26CC
+		// Token: 0x0600CBC7 RID: 52167 RVA: 0x004A77DC File Offset: 0x004A59DC
 		public override BaseAction.ActionCompleteStates PerformTargetAction(Entity target)
 		{
 			EntityPlayer entityPlayer = target as EntityPlayer;
@@ -33,7 +33,7 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.InCompleteRefund;
 		}
 
-		// Token: 0x0600CB58 RID: 52056 RVA: 0x004A4571 File Offset: 0x004A2771
+		// Token: 0x0600CBC8 RID: 52168 RVA: 0x004A7881 File Offset: 0x004A5A81
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -42,7 +42,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseInt(ActionRandomTeleport.PropMaxTries, ref this.maxTries);
 		}
 
-		// Token: 0x0600CB59 RID: 52057 RVA: 0x004A45B0 File Offset: 0x004A27B0
+		// Token: 0x0600CBC9 RID: 52169 RVA: 0x004A78C0 File Offset: 0x004A5AC0
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -56,31 +56,31 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x040099EC RID: 39404
+		// Token: 0x04009A57 RID: 39511
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float minDistance = 100f;
 
-		// Token: 0x040099ED RID: 39405
+		// Token: 0x04009A58 RID: 39512
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float maxDistance = 200f;
 
-		// Token: 0x040099EE RID: 39406
+		// Token: 0x04009A59 RID: 39513
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public int maxTries = 20;
 
-		// Token: 0x040099EF RID: 39407
+		// Token: 0x04009A5A RID: 39514
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropMinDistance = "min_distance";
 
-		// Token: 0x040099F0 RID: 39408
+		// Token: 0x04009A5B RID: 39515
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropMaxDistance = "max_distance";
 
-		// Token: 0x040099F1 RID: 39409
+		// Token: 0x04009A5C RID: 39516
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropMaxTries = "max_tries";
 
-		// Token: 0x040099F2 RID: 39410
+		// Token: 0x04009A5D RID: 39517
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Vector3i position;
 	}

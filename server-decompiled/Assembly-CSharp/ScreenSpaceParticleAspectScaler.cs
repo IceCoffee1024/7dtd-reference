@@ -4,7 +4,7 @@ using UnityEngine;
 // Token: 0x02000077 RID: 119
 public class ScreenSpaceParticleAspectScaler : MonoBehaviour
 {
-	// Token: 0x06000241 RID: 577 RVA: 0x00012CA4 File Offset: 0x00010EA4
+	// Token: 0x06000240 RID: 576 RVA: 0x00012AD8 File Offset: 0x00010CD8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{

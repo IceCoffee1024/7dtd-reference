@@ -1,16 +1,16 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02000BF4 RID: 3060
+// Token: 0x02000BF5 RID: 3061
 public class UnityDistantTerrainTest
 {
-	// Token: 0x06005B86 RID: 23430 RVA: 0x0023745A File Offset: 0x0023565A
+	// Token: 0x06005BA6 RID: 23462 RVA: 0x0023874E File Offset: 0x0023694E
 	public static void Create()
 	{
 		UnityDistantTerrainTest.Instance = new UnityDistantTerrainTest();
 	}
 
-	// Token: 0x06005B87 RID: 23431 RVA: 0x00237468 File Offset: 0x00235668
+	// Token: 0x06005BA7 RID: 23463 RVA: 0x0023875C File Offset: 0x0023695C
 	public void LoadTerrain()
 	{
 		if (!this.parentObj)
@@ -46,7 +46,7 @@ public class UnityDistantTerrainTest
 		this.unityTerrain.Init(this.parentObj, config, num, this.TerrainMaterial, this.WaterMaterial, this.WaterChunks16x16Width, this.WaterChunks16x16, tileArea, null, null, null);
 	}
 
-	// Token: 0x06005B88 RID: 23432 RVA: 0x00237608 File Offset: 0x00235808
+	// Token: 0x06005BA8 RID: 23464 RVA: 0x002388FC File Offset: 0x00236AFC
 	public ITileArea<float[,]> LoadTerrainHeightTiles(TileAreaConfig _config, IBackedArray<ushort> _rawHeightMap, int _heightMapWidth, int _heightMapHeight, int _sliceAtPix)
 	{
 		if (PlatformOptimizations.FileBackedTerrainTiles)
@@ -58,7 +58,7 @@ public class UnityDistantTerrainTest
 		return new TileArea<float[,]>(_config, array);
 	}
 
-	// Token: 0x06005B89 RID: 23433 RVA: 0x00237645 File Offset: 0x00235845
+	// Token: 0x06005BA9 RID: 23465 RVA: 0x00238939 File Offset: 0x00236B39
 	public void FrameUpdate(EntityPlayerLocal _player)
 	{
 		if (this.unityTerrain != null)
@@ -67,7 +67,7 @@ public class UnityDistantTerrainTest
 		}
 	}
 
-	// Token: 0x06005B8A RID: 23434 RVA: 0x0023765B File Offset: 0x0023585B
+	// Token: 0x06005BAA RID: 23466 RVA: 0x0023894F File Offset: 0x00236B4F
 	public void OnChunkVisible(int _chunkX, int _chunkZ, bool _visible)
 	{
 		if (this.unityTerrain != null)
@@ -76,7 +76,7 @@ public class UnityDistantTerrainTest
 		}
 	}
 
-	// Token: 0x06005B8B RID: 23435 RVA: 0x00237673 File Offset: 0x00235873
+	// Token: 0x06005BAB RID: 23467 RVA: 0x00238967 File Offset: 0x00236B67
 	public void Cleanup()
 	{
 		if (this.unityTerrain != null)
@@ -87,40 +87,40 @@ public class UnityDistantTerrainTest
 		global::UnityEngine.Object.Destroy(this.parentObj);
 	}
 
-	// Token: 0x04004769 RID: 18281
+	// Token: 0x0400477A RID: 18298
 	public const string cGameObjectName = "DistantUnityTerrain";
 
-	// Token: 0x0400476A RID: 18282
+	// Token: 0x0400477B RID: 18299
 	public static UnityDistantTerrainTest Instance;
 
-	// Token: 0x0400476B RID: 18283
+	// Token: 0x0400477C RID: 18300
 	public UnityDistantTerrain unityTerrain;
 
-	// Token: 0x0400476C RID: 18284
+	// Token: 0x0400477D RID: 18301
 	public IBackedArray<ushort> HeightMap;
 
-	// Token: 0x0400476D RID: 18285
+	// Token: 0x0400477E RID: 18302
 	public int hmWidth = 6144;
 
-	// Token: 0x0400476E RID: 18286
+	// Token: 0x0400477F RID: 18303
 	public int hmHeight = 6144;
 
-	// Token: 0x0400476F RID: 18287
+	// Token: 0x04004780 RID: 18304
 	public Material TerrainMaterial;
 
-	// Token: 0x04004770 RID: 18288
+	// Token: 0x04004781 RID: 18305
 	public Material WaterMaterial;
 
-	// Token: 0x04004771 RID: 18289
+	// Token: 0x04004782 RID: 18306
 	public int WaterChunks16x16Width;
 
-	// Token: 0x04004772 RID: 18290
+	// Token: 0x04004783 RID: 18307
 	public byte[] WaterChunks16x16;
 
-	// Token: 0x04004773 RID: 18291
+	// Token: 0x04004784 RID: 18308
 	public GameObject parentObj;
 
-	// Token: 0x04004774 RID: 18292
+	// Token: 0x04004785 RID: 18309
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cTileSize = 512;
 }

@@ -2,15 +2,15 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02001629 RID: 5673
+// Token: 0x0200162E RID: 5678
 public class vp_FPInteractManager : MonoBehaviour
 {
-	// Token: 0x170014C6 RID: 5318
-	// (get) Token: 0x0600B10B RID: 45323 RVA: 0x004210AD File Offset: 0x0041F2AD
-	// (set) Token: 0x0600B10C RID: 45324 RVA: 0x004210B5 File Offset: 0x0041F2B5
+	// Token: 0x170014CC RID: 5324
+	// (get) Token: 0x0600B144 RID: 45380 RVA: 0x0042388D File Offset: 0x00421A8D
+	// (set) Token: 0x0600B145 RID: 45381 RVA: 0x00423895 File Offset: 0x00421A95
 	public float CrosshairTimeoutTimer { get; set; }
 
-	// Token: 0x0600B10D RID: 45325 RVA: 0x004210BE File Offset: 0x0041F2BE
+	// Token: 0x0600B146 RID: 45382 RVA: 0x0042389E File Offset: 0x00421A9E
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Awake()
 	{
@@ -18,7 +18,7 @@ public class vp_FPInteractManager : MonoBehaviour
 		this.m_Camera = base.GetComponentInChildren<vp_FPCamera>();
 	}
 
-	// Token: 0x0600B10E RID: 45326 RVA: 0x004210D8 File Offset: 0x0041F2D8
+	// Token: 0x0600B147 RID: 45383 RVA: 0x004238B8 File Offset: 0x00421AB8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnEnable()
 	{
@@ -28,7 +28,7 @@ public class vp_FPInteractManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600B10F RID: 45327 RVA: 0x004210F4 File Offset: 0x0041F2F4
+	// Token: 0x0600B148 RID: 45384 RVA: 0x004238D4 File Offset: 0x00421AD4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnDisable()
 	{
@@ -38,13 +38,13 @@ public class vp_FPInteractManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600B110 RID: 45328 RVA: 0x00421110 File Offset: 0x0041F310
+	// Token: 0x0600B149 RID: 45385 RVA: 0x004238F0 File Offset: 0x00421AF0
 	public virtual void OnStart_Dead()
 	{
 		this.ShouldFinishInteraction();
 	}
 
-	// Token: 0x0600B111 RID: 45329 RVA: 0x0042111C File Offset: 0x0041F31C
+	// Token: 0x0600B14A RID: 45386 RVA: 0x004238FC File Offset: 0x00421AFC
 	public virtual void LateUpdate()
 	{
 		if (this.m_Player.Dead.Active)
@@ -58,7 +58,7 @@ public class vp_FPInteractManager : MonoBehaviour
 		this.InteractCrosshair();
 	}
 
-	// Token: 0x0600B112 RID: 45330 RVA: 0x00421188 File Offset: 0x0041F388
+	// Token: 0x0600B14B RID: 45387 RVA: 0x00423968 File Offset: 0x00421B68
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual bool CanStart_Interact()
 	{
@@ -88,7 +88,7 @@ public class vp_FPInteractManager : MonoBehaviour
 		return true;
 	}
 
-	// Token: 0x0600B113 RID: 45331 RVA: 0x004211EC File Offset: 0x0041F3EC
+	// Token: 0x0600B14C RID: 45388 RVA: 0x004239CC File Offset: 0x00421BCC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual bool ShouldFinishInteraction()
 	{
@@ -103,7 +103,7 @@ public class vp_FPInteractManager : MonoBehaviour
 		return false;
 	}
 
-	// Token: 0x0600B114 RID: 45332 RVA: 0x00421258 File Offset: 0x0041F458
+	// Token: 0x0600B14D RID: 45389 RVA: 0x00423A38 File Offset: 0x00421C38
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void InteractCrosshair()
 	{
@@ -148,7 +148,7 @@ public class vp_FPInteractManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600B115 RID: 45333 RVA: 0x004213B4 File Offset: 0x0041F5B4
+	// Token: 0x0600B14E RID: 45390 RVA: 0x00423B94 File Offset: 0x00421D94
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual bool FindInteractable(out vp_Interactable interactable)
 	{
@@ -169,7 +169,7 @@ public class vp_FPInteractManager : MonoBehaviour
 		return false;
 	}
 
-	// Token: 0x0600B116 RID: 45334 RVA: 0x004214A0 File Offset: 0x0041F6A0
+	// Token: 0x0600B14F RID: 45391 RVA: 0x00423C80 File Offset: 0x00421E80
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void ResetCrosshair(bool reset = true)
 	{
@@ -185,7 +185,7 @@ public class vp_FPInteractManager : MonoBehaviour
 		this.m_CurrentCrosshairInteractable = null;
 	}
 
-	// Token: 0x0600B117 RID: 45335 RVA: 0x00421510 File Offset: 0x0041F710
+	// Token: 0x0600B150 RID: 45392 RVA: 0x00423CF0 File Offset: 0x00421EF0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnControllerColliderHit(ControllerColliderHit hit)
 	{
@@ -210,9 +210,9 @@ public class vp_FPInteractManager : MonoBehaviour
 		hit.gameObject.SendMessage("TryInteract", this.m_Player, SendMessageOptions.DontRequireReceiver);
 	}
 
-	// Token: 0x170014C7 RID: 5319
-	// (get) Token: 0x0600B118 RID: 45336 RVA: 0x0042159B File Offset: 0x0041F79B
-	// (set) Token: 0x0600B119 RID: 45337 RVA: 0x004215A3 File Offset: 0x0041F7A3
+	// Token: 0x170014CD RID: 5325
+	// (get) Token: 0x0600B151 RID: 45393 RVA: 0x00423D7B File Offset: 0x00421F7B
+	// (set) Token: 0x0600B152 RID: 45394 RVA: 0x00423D83 File Offset: 0x00421F83
 	public virtual vp_Interactable OnValue_Interactable
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -227,9 +227,9 @@ public class vp_FPInteractManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x170014C8 RID: 5320
-	// (get) Token: 0x0600B11A RID: 45338 RVA: 0x004215AC File Offset: 0x0041F7AC
-	// (set) Token: 0x0600B11B RID: 45339 RVA: 0x004215B4 File Offset: 0x0041F7B4
+	// Token: 0x170014CE RID: 5326
+	// (get) Token: 0x0600B153 RID: 45395 RVA: 0x00423D8C File Offset: 0x00421F8C
+	// (set) Token: 0x0600B154 RID: 45396 RVA: 0x00423D94 File Offset: 0x00421F94
 	public virtual bool OnValue_CanInteract
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -244,56 +244,56 @@ public class vp_FPInteractManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x04008447 RID: 33863
+	// Token: 0x0400846B RID: 33899
 	public float InteractDistance = 2f;
 
-	// Token: 0x04008448 RID: 33864
+	// Token: 0x0400846C RID: 33900
 	public float InteractDistance3rdPerson = 3f;
 
-	// Token: 0x04008449 RID: 33865
+	// Token: 0x0400846D RID: 33901
 	public float MaxInteractDistance = 25f;
 
-	// Token: 0x0400844B RID: 33867
+	// Token: 0x0400846F RID: 33903
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_FPPlayerEventHandler m_Player;
 
-	// Token: 0x0400844C RID: 33868
+	// Token: 0x04008470 RID: 33904
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_FPCamera m_Camera;
 
-	// Token: 0x0400844D RID: 33869
+	// Token: 0x04008471 RID: 33905
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_Interactable m_CurrentInteractable;
 
-	// Token: 0x0400844E RID: 33870
+	// Token: 0x04008472 RID: 33906
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Texture m_OriginalCrosshair;
 
-	// Token: 0x0400844F RID: 33871
+	// Token: 0x04008473 RID: 33907
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_Interactable m_LastInteractable;
 
-	// Token: 0x04008450 RID: 33872
+	// Token: 0x04008474 RID: 33908
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Dictionary<Collider, vp_Interactable> m_Interactables = new Dictionary<Collider, vp_Interactable>();
 
-	// Token: 0x04008451 RID: 33873
+	// Token: 0x04008475 RID: 33909
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_Interactable m_CurrentCrosshairInteractable;
 
-	// Token: 0x04008452 RID: 33874
+	// Token: 0x04008476 RID: 33910
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_Timer.Handle m_ShowTextTimer = new vp_Timer.Handle();
 
-	// Token: 0x04008453 RID: 33875
+	// Token: 0x04008477 RID: 33911
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public bool m_CanInteract;

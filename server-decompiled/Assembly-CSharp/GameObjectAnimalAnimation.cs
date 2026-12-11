@@ -6,7 +6,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class GameObjectAnimalAnimation : AvatarController
 {
-	// Token: 0x060005C9 RID: 1481 RVA: 0x000298C4 File Offset: 0x00027AC4
+	// Token: 0x060005C8 RID: 1480 RVA: 0x0002970C File Offset: 0x0002790C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Awake()
 	{
@@ -29,19 +29,19 @@ public class GameObjectAnimalAnimation : AvatarController
 		this.attack2AS = this.anim["Attack2"];
 	}
 
-	// Token: 0x060005CA RID: 1482 RVA: 0x00029989 File Offset: 0x00027B89
+	// Token: 0x060005C9 RID: 1481 RVA: 0x000297D1 File Offset: 0x000279D1
 	public void SetAlwaysWalk(bool _b)
 	{
 		this.bAlwaysWalk = _b;
 	}
 
-	// Token: 0x060005CB RID: 1483 RVA: 0x00029992 File Offset: 0x00027B92
+	// Token: 0x060005CA RID: 1482 RVA: 0x000297DA File Offset: 0x000279DA
 	public override bool IsAnimationAttackPlaying()
 	{
 		return (this.attack1AS != null && this.attack1AS.enabled) || (this.attack2AS != null && this.attack2AS.enabled);
 	}
 
-	// Token: 0x060005CC RID: 1484 RVA: 0x000299CC File Offset: 0x00027BCC
+	// Token: 0x060005CB RID: 1483 RVA: 0x00029814 File Offset: 0x00027A14
 	public override void StartAnimationAttack()
 	{
 		this.state = GameObjectAnimalAnimation.State.Attack;
@@ -64,7 +64,7 @@ public class GameObjectAnimalAnimation : AvatarController
 		}
 	}
 
-	// Token: 0x060005CD RID: 1485 RVA: 0x00029A48 File Offset: 0x00027C48
+	// Token: 0x060005CC RID: 1484 RVA: 0x00029890 File Offset: 0x00027A90
 	public override void StartAnimationHit(EnumBodyPartHit _bodyPart, int _dir, int _hitDamage, bool _criticalHit, int _movementState, float _random, float _duration)
 	{
 		if (this.isDead)
@@ -78,7 +78,7 @@ public class GameObjectAnimalAnimation : AvatarController
 		}
 	}
 
-	// Token: 0x060005CE RID: 1486 RVA: 0x00029A84 File Offset: 0x00027C84
+	// Token: 0x060005CD RID: 1485 RVA: 0x000298CC File Offset: 0x00027ACC
 	public override void StartAnimationJumping()
 	{
 		if (!this.entity.IsSwimming() && this.anim["Jump"] != null)
@@ -88,7 +88,7 @@ public class GameObjectAnimalAnimation : AvatarController
 		}
 	}
 
-	// Token: 0x060005CF RID: 1487 RVA: 0x00029AD4 File Offset: 0x00027CD4
+	// Token: 0x060005CE RID: 1486 RVA: 0x0002991C File Offset: 0x00027B1C
 	public override void SetVisible(bool _b)
 	{
 		if (this.m_bVisible != _b || !this.visInit)
@@ -107,7 +107,7 @@ public class GameObjectAnimalAnimation : AvatarController
 		}
 	}
 
-	// Token: 0x060005D0 RID: 1488 RVA: 0x00029B30 File Offset: 0x00027D30
+	// Token: 0x060005CF RID: 1487 RVA: 0x00029978 File Offset: 0x00027B78
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Update()
 	{
@@ -225,7 +225,7 @@ public class GameObjectAnimalAnimation : AvatarController
 		}
 	}
 
-	// Token: 0x060005D1 RID: 1489 RVA: 0x00029FA1 File Offset: 0x000281A1
+	// Token: 0x060005D0 RID: 1488 RVA: 0x00029DE9 File Offset: 0x00027FE9
 	public override Transform GetActiveModelRoot()
 	{
 		return this.figureT;

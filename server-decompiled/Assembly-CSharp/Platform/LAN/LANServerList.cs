@@ -7,11 +7,11 @@ using UnityEngine;
 
 namespace Platform.LAN
 {
-	// Token: 0x02001D36 RID: 7478
+	// Token: 0x02001D4A RID: 7498
 	public class LANServerList : IServerListInterface
 	{
-		// Token: 0x17001C4D RID: 7245
-		// (get) Token: 0x0600DD99 RID: 56729 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x17001C66 RID: 7270
+		// (get) Token: 0x0600DE21 RID: 56865 RVA: 0x00010C96 File Offset: 0x0000EE96
 		public bool IsPrefiltered
 		{
 			get
@@ -20,8 +20,8 @@ namespace Platform.LAN
 			}
 		}
 
-		// Token: 0x17001C4E RID: 7246
-		// (get) Token: 0x0600DD9A RID: 56730 RVA: 0x004ECA4B File Offset: 0x004EAC4B
+		// Token: 0x17001C67 RID: 7271
+		// (get) Token: 0x0600DE22 RID: 56866 RVA: 0x004F058B File Offset: 0x004EE78B
 		public bool IsRefreshing
 		{
 			get
@@ -30,25 +30,25 @@ namespace Platform.LAN
 			}
 		}
 
-		// Token: 0x0600DD9B RID: 56731 RVA: 0x004ECA53 File Offset: 0x004EAC53
+		// Token: 0x0600DE23 RID: 56867 RVA: 0x004F0593 File Offset: 0x004EE793
 		public void Init(IPlatform _owner)
 		{
 			this.owner = _owner;
 		}
 
-		// Token: 0x0600DD9C RID: 56732 RVA: 0x004ECA5C File Offset: 0x004EAC5C
+		// Token: 0x0600DE24 RID: 56868 RVA: 0x004F059C File Offset: 0x004EE79C
 		public void RegisterGameServerFoundCallback(GameServerFoundCallback _serverFound, MaxResultsReachedCallback _maxResultsCallback, ServerSearchErrorCallback _sessionSearchErrorCallback)
 		{
 			this.serverFoundCallback = _serverFound;
 		}
 
-		// Token: 0x0600DD9D RID: 56733 RVA: 0x000882A0 File Offset: 0x000864A0
+		// Token: 0x0600DE25 RID: 56869 RVA: 0x000883A8 File Offset: 0x000865A8
 		public void GetSingleServerDetails(GameServerInfo _serverInfo, EServerRelationType _relation, GameServerFoundCallback _callback)
 		{
 			throw new NotImplementedException();
 		}
 
-		// Token: 0x0600DD9E RID: 56734 RVA: 0x004ECA68 File Offset: 0x004EAC68
+		// Token: 0x0600DE26 RID: 56870 RVA: 0x004F05A8 File Offset: 0x004EE7A8
 		public void StartSearch(IList<IServerListInterface.ServerFilter> _activeFilters)
 		{
 			try
@@ -63,12 +63,11 @@ namespace Platform.LAN
 			}
 			catch (Exception ex)
 			{
-				Log.Error("[LANServerList] Could not start LAN server search");
-				Log.Exception(ex);
+				Log.Exception(ex, "[LANServerList] Could not start LAN server search", "LANServerList", new SdtdErrorCodes?(SdtdErrorCodes.NetworkingError));
 			}
 		}
 
-		// Token: 0x0600DD9F RID: 56735 RVA: 0x004ECAF8 File Offset: 0x004EACF8
+		// Token: 0x0600DE27 RID: 56871 RVA: 0x004F0640 File Offset: 0x004EE840
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator LANServerInfoRequestCoroutine()
 		{
@@ -92,7 +91,7 @@ namespace Platform.LAN
 			yield break;
 		}
 
-		// Token: 0x0600DDA0 RID: 56736 RVA: 0x004ECB07 File Offset: 0x004EAD07
+		// Token: 0x0600DE28 RID: 56872 RVA: 0x004F064F File Offset: 0x004EE84F
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator LANServerInfoReceiveCoroutine()
 		{
@@ -125,7 +124,7 @@ namespace Platform.LAN
 			yield break;
 		}
 
-		// Token: 0x0600DDA1 RID: 56737 RVA: 0x004ECB18 File Offset: 0x004EAD18
+		// Token: 0x0600DE29 RID: 56873 RVA: 0x004F0660 File Offset: 0x004EE860
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnServerFound(IPEndPoint endpoint)
 		{
@@ -140,7 +139,7 @@ namespace Platform.LAN
 			ServerInformationTcpClient.RequestRules(gameServerInfo, false, new ServerInformationTcpClient.RulesRequestDone(this.OnRulesRequestDone));
 		}
 
-		// Token: 0x0600DDA2 RID: 56738 RVA: 0x004ECB7C File Offset: 0x004EAD7C
+		// Token: 0x0600DE2A RID: 56874 RVA: 0x004F06C4 File Offset: 0x004EE8C4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnRulesRequestDone(bool _success, string _message, GameServerInfo _gsi)
 		{
@@ -149,14 +148,14 @@ namespace Platform.LAN
 			this.serverFoundCallback(this.owner, _gsi, EServerRelationType.LAN);
 		}
 
-		// Token: 0x0600DDA3 RID: 56739 RVA: 0x004ECBB1 File Offset: 0x004EADB1
+		// Token: 0x0600DE2B RID: 56875 RVA: 0x004F06F9 File Offset: 0x004EE8F9
 		public void StopSearch()
 		{
 			this.isPaused = true;
 			this.cacheControl.Clear();
 		}
 
-		// Token: 0x0600DDA4 RID: 56740 RVA: 0x004ECBC8 File Offset: 0x004EADC8
+		// Token: 0x0600DE2C RID: 56876 RVA: 0x004F0710 File Offset: 0x004EE910
 		public void Disconnect()
 		{
 			this.StopSearch();
@@ -178,63 +177,63 @@ namespace Platform.LAN
 			this.udpClient = null;
 		}
 
-		// Token: 0x0400A74E RID: 42830
+		// Token: 0x0400A7CA RID: 42954
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int serverBroadcastIntervalSeconds = 5;
 
-		// Token: 0x0400A74F RID: 42831
+		// Token: 0x0400A7CB RID: 42955
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly TimeSpan rulesRefreshInterval = new TimeSpan(0, 2, 0);
 
-		// Token: 0x0400A750 RID: 42832
+		// Token: 0x0400A7CC RID: 42956
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly TimeSpan knownServerTimeout = new TimeSpan(0, 1, 0);
 
-		// Token: 0x0400A751 RID: 42833
+		// Token: 0x0400A7CD RID: 42957
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IPlatform owner;
 
-		// Token: 0x0400A752 RID: 42834
+		// Token: 0x0400A7CE RID: 42958
 		[PublicizedFrom(EAccessModifier.Private)]
 		public GameServerFoundCallback serverFoundCallback;
 
-		// Token: 0x0400A753 RID: 42835
+		// Token: 0x0400A7CF RID: 42959
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly IPAddress multicastGroupIp;
 
-		// Token: 0x0400A754 RID: 42836
+		// Token: 0x0400A7D0 RID: 42960
 		[PublicizedFrom(EAccessModifier.Private)]
 		public UdpClient udpClient;
 
-		// Token: 0x0400A755 RID: 42837
+		// Token: 0x0400A7D1 RID: 42961
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool shouldRefresh;
 
-		// Token: 0x0400A756 RID: 42838
+		// Token: 0x0400A7D2 RID: 42962
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool isPaused;
 
-		// Token: 0x0400A757 RID: 42839
+		// Token: 0x0400A7D3 RID: 42963
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Coroutine requestCoroutine;
 
-		// Token: 0x0400A758 RID: 42840
+		// Token: 0x0400A7D4 RID: 42964
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Coroutine receiveCoroutine;
 
-		// Token: 0x0400A759 RID: 42841
+		// Token: 0x0400A7D5 RID: 42965
 		[PublicizedFrom(EAccessModifier.Private)]
 		public UdpClientSendHandler sendHandler;
 
-		// Token: 0x0400A75A RID: 42842
+		// Token: 0x0400A7D6 RID: 42966
 		[PublicizedFrom(EAccessModifier.Private)]
 		public UdpClientReceiveHandler receiveHandler;
 
-		// Token: 0x0400A75B RID: 42843
+		// Token: 0x0400A7D7 RID: 42967
 		[PublicizedFrom(EAccessModifier.Private)]
 		public LANServerCacheControl cacheControl = new LANServerCacheControl(LANServerList.rulesRefreshInterval, LANServerList.knownServerTimeout);
 
-		// Token: 0x0400A75C RID: 42844
+		// Token: 0x0400A7D8 RID: 42968
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static byte[] emptyMessage = new byte[0];
 	}

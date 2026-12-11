@@ -2,22 +2,22 @@
 
 namespace Twitch
 {
-	// Token: 0x02001888 RID: 6280
+	// Token: 0x02001898 RID: 6296
 	public class BaseTwitchEventEntry
 	{
-		// Token: 0x0600C181 RID: 49537 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x0600C1E7 RID: 49639 RVA: 0x00010C96 File Offset: 0x0000EE96
 		public virtual bool IsValid(int amount = -1, string name = "", TwitchSubEventEntry.SubTierTypes subTier = TwitchSubEventEntry.SubTierTypes.Any)
 		{
 			return false;
 		}
 
-		// Token: 0x0600C182 RID: 49538 RVA: 0x00470D66 File Offset: 0x0046EF66
+		// Token: 0x0600C1E8 RID: 49640 RVA: 0x00473E76 File Offset: 0x00472076
 		public virtual string Description(TwitchEventActionEntry entry)
 		{
 			return string.Format("{0}({1})", this.EventTitle, entry.Count);
 		}
 
-		// Token: 0x0600C183 RID: 49539 RVA: 0x00470D84 File Offset: 0x0046EF84
+		// Token: 0x0600C1E9 RID: 49641 RVA: 0x00473E94 File Offset: 0x00472094
 		public virtual void HandleInstant(string username, TwitchManager tm)
 		{
 			if (this.PimpPotAdd > 0)
@@ -45,7 +45,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C184 RID: 49540 RVA: 0x00470E3C File Offset: 0x0046F03C
+		// Token: 0x0600C1EA RID: 49642 RVA: 0x00473F4C File Offset: 0x0047214C
 		public virtual bool HandleEvent(string username, TwitchManager tm)
 		{
 			if (this.EventName == "")
@@ -87,63 +87,63 @@ namespace Twitch
 			return false;
 		}
 
-		// Token: 0x04009126 RID: 37158
+		// Token: 0x0400918A RID: 37258
 		public string EventName = "";
 
-		// Token: 0x04009127 RID: 37159
+		// Token: 0x0400918B RID: 37259
 		public string EventTitle = "";
 
-		// Token: 0x04009128 RID: 37160
+		// Token: 0x0400918C RID: 37260
 		public bool SafeAllowed = true;
 
-		// Token: 0x04009129 RID: 37161
+		// Token: 0x0400918D RID: 37261
 		public bool StartingCooldownAllowed;
 
-		// Token: 0x0400912A RID: 37162
+		// Token: 0x0400918E RID: 37262
 		public bool CooldownAllowed = true;
 
-		// Token: 0x0400912B RID: 37163
+		// Token: 0x0400918F RID: 37263
 		public bool VoteEventAllowed = true;
 
-		// Token: 0x0400912C RID: 37164
+		// Token: 0x04009190 RID: 37264
 		public bool RewardsBitPot;
 
-		// Token: 0x0400912D RID: 37165
+		// Token: 0x04009191 RID: 37265
 		public int PPAmount;
 
-		// Token: 0x0400912E RID: 37166
+		// Token: 0x04009192 RID: 37266
 		public int SPAmount;
 
-		// Token: 0x0400912F RID: 37167
+		// Token: 0x04009193 RID: 37267
 		public int PimpPotAdd;
 
-		// Token: 0x04009130 RID: 37168
+		// Token: 0x04009194 RID: 37268
 		public int BitPotAdd;
 
-		// Token: 0x04009131 RID: 37169
+		// Token: 0x04009195 RID: 37269
 		public int CooldownAdd;
 
-		// Token: 0x04009132 RID: 37170
+		// Token: 0x04009196 RID: 37270
 		public BaseTwitchEventEntry.EventTypes EventType;
 
-		// Token: 0x02001889 RID: 6281
+		// Token: 0x02001899 RID: 6297
 		public enum EventTypes
 		{
-			// Token: 0x04009134 RID: 37172
+			// Token: 0x04009198 RID: 37272
 			Bits,
-			// Token: 0x04009135 RID: 37173
+			// Token: 0x04009199 RID: 37273
 			Subs,
-			// Token: 0x04009136 RID: 37174
+			// Token: 0x0400919A RID: 37274
 			GiftSubs,
-			// Token: 0x04009137 RID: 37175
+			// Token: 0x0400919B RID: 37275
 			Raid,
-			// Token: 0x04009138 RID: 37176
+			// Token: 0x0400919C RID: 37276
 			Charity,
-			// Token: 0x04009139 RID: 37177
+			// Token: 0x0400919D RID: 37277
 			ChannelPoints,
-			// Token: 0x0400913A RID: 37178
+			// Token: 0x0400919E RID: 37278
 			HypeTrain,
-			// Token: 0x0400913B RID: 37179
+			// Token: 0x0400919F RID: 37279
 			CreatorGoal
 		}
 	}

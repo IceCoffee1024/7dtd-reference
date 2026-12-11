@@ -1,21 +1,21 @@
 ﻿using System;
 
-// Token: 0x0200148A RID: 5258
+// Token: 0x0200148F RID: 5263
 public class DictionaryChangedEventArgs<TKey, TValue> : EventArgs
 {
-	// Token: 0x1700137E RID: 4990
-	// (get) Token: 0x0600A464 RID: 42084 RVA: 0x003D7FC7 File Offset: 0x003D61C7
+	// Token: 0x17001384 RID: 4996
+	// (get) Token: 0x0600A49D RID: 42141 RVA: 0x003DA653 File Offset: 0x003D8853
 	public TKey Key { get; }
 
-	// Token: 0x1700137F RID: 4991
-	// (get) Token: 0x0600A465 RID: 42085 RVA: 0x003D7FCF File Offset: 0x003D61CF
+	// Token: 0x17001385 RID: 4997
+	// (get) Token: 0x0600A49E RID: 42142 RVA: 0x003DA65B File Offset: 0x003D885B
 	public TValue Value { get; }
 
-	// Token: 0x17001380 RID: 4992
-	// (get) Token: 0x0600A466 RID: 42086 RVA: 0x003D7FD7 File Offset: 0x003D61D7
+	// Token: 0x17001386 RID: 4998
+	// (get) Token: 0x0600A49F RID: 42143 RVA: 0x003DA663 File Offset: 0x003D8863
 	public ObservableDictionary<TKey, TValue>.EChangeType Action { get; }
 
-	// Token: 0x0600A467 RID: 42087 RVA: 0x003D7FDF File Offset: 0x003D61DF
+	// Token: 0x0600A4A0 RID: 42144 RVA: 0x003DA66B File Offset: 0x003D886B
 	public DictionaryChangedEventArgs(TKey key, TValue value, ObservableDictionary<TKey, TValue>.EChangeType action)
 	{
 		this.Key = key;

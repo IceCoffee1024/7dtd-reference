@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x02001332 RID: 4914
+// Token: 0x02001337 RID: 4919
 public class WorkBatch<T>
 {
-	// Token: 0x06009AFC RID: 39676 RVA: 0x003ABFF0 File Offset: 0x003AA1F0
+	// Token: 0x06009B35 RID: 39733 RVA: 0x003AE518 File Offset: 0x003AC718
 	public WorkBatch()
 	{
 		this.queuingList = new List<T>();
@@ -12,7 +12,7 @@ public class WorkBatch<T>
 		this.sync = new object();
 	}
 
-	// Token: 0x06009AFD RID: 39677 RVA: 0x003AC01C File Offset: 0x003AA21C
+	// Token: 0x06009B36 RID: 39734 RVA: 0x003AE544 File Offset: 0x003AC744
 	public int Count()
 	{
 		int num = this.workingList.Count;
@@ -24,7 +24,7 @@ public class WorkBatch<T>
 		return num;
 	}
 
-	// Token: 0x06009AFE RID: 39678 RVA: 0x003AC074 File Offset: 0x003AA274
+	// Token: 0x06009B37 RID: 39735 RVA: 0x003AE59C File Offset: 0x003AC79C
 	public void Clear()
 	{
 		object obj = this.sync;
@@ -35,7 +35,7 @@ public class WorkBatch<T>
 		this.workingList.Clear();
 	}
 
-	// Token: 0x06009AFF RID: 39679 RVA: 0x003AC0C4 File Offset: 0x003AA2C4
+	// Token: 0x06009B38 RID: 39736 RVA: 0x003AE5EC File Offset: 0x003AC7EC
 	public void DoWork(Action<T> _action)
 	{
 		this.FlipLists();
@@ -43,7 +43,7 @@ public class WorkBatch<T>
 		this.workingList.Clear();
 	}
 
-	// Token: 0x06009B00 RID: 39680 RVA: 0x003AC0E4 File Offset: 0x003AA2E4
+	// Token: 0x06009B39 RID: 39737 RVA: 0x003AE60C File Offset: 0x003AC80C
 	public void Add(T _item)
 	{
 		object obj = this.sync;
@@ -53,7 +53,7 @@ public class WorkBatch<T>
 		}
 	}
 
-	// Token: 0x06009B01 RID: 39681 RVA: 0x003AC12C File Offset: 0x003AA32C
+	// Token: 0x06009B3A RID: 39738 RVA: 0x003AE654 File Offset: 0x003AC854
 	public bool Remove(T _item)
 	{
 		object obj = this.sync;
@@ -65,7 +65,7 @@ public class WorkBatch<T>
 		return flag2;
 	}
 
-	// Token: 0x06009B02 RID: 39682 RVA: 0x003AC174 File Offset: 0x003AA374
+	// Token: 0x06009B3B RID: 39739 RVA: 0x003AE69C File Offset: 0x003AC89C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void FlipLists()
 	{
@@ -78,15 +78,15 @@ public class WorkBatch<T>
 		}
 	}
 
-	// Token: 0x040074D5 RID: 29909
+	// Token: 0x040074F9 RID: 29945
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<T> queuingList;
 
-	// Token: 0x040074D6 RID: 29910
+	// Token: 0x040074FA RID: 29946
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<T> workingList;
 
-	// Token: 0x040074D7 RID: 29911
+	// Token: 0x040074FB RID: 29947
 	[PublicizedFrom(EAccessModifier.Private)]
 	public object sync;
 }

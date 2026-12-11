@@ -1,17 +1,17 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001222 RID: 4642
+// Token: 0x02001227 RID: 4647
 [Serializable]
 public class PlayerDetails
 {
-	// Token: 0x04006E5C RID: 28252
+	// Token: 0x04006E7A RID: 28282
 	public string displayName;
 
-	// Token: 0x04006E5D RID: 28253
+	// Token: 0x04006E7B RID: 28283
 	[HideInInspector]
 	public string userEmail;
 
-	// Token: 0x04006E5E RID: 28254
+	// Token: 0x04006E7C RID: 28284
 	public string userId;
 }

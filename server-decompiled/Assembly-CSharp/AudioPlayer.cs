@@ -5,7 +5,7 @@ using UnityEngine;
 // Token: 0x020000B8 RID: 184
 public class AudioPlayer : MonoBehaviour
 {
-	// Token: 0x06000385 RID: 901 RVA: 0x00019F04 File Offset: 0x00018104
+	// Token: 0x06000384 RID: 900 RVA: 0x00019D4C File Offset: 0x00017F4C
 	public void Play()
 	{
 		if (!this.refEntity)
@@ -52,7 +52,7 @@ public class AudioPlayer : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06000386 RID: 902 RVA: 0x0001A00D File Offset: 0x0001820D
+	// Token: 0x06000385 RID: 901 RVA: 0x00019E55 File Offset: 0x00018055
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PlayAtPos(Vector3 _pos)
 	{
@@ -62,7 +62,7 @@ public class AudioPlayer : MonoBehaviour
 		this.queuedForPlaying = false;
 	}
 
-	// Token: 0x06000387 RID: 903 RVA: 0x0001A048 File Offset: 0x00018248
+	// Token: 0x06000386 RID: 902 RVA: 0x00019E90 File Offset: 0x00018090
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -81,7 +81,7 @@ public class AudioPlayer : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06000388 RID: 904 RVA: 0x0001A0B4 File Offset: 0x000182B4
+	// Token: 0x06000387 RID: 903 RVA: 0x00019EFC File Offset: 0x000180FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void StopAudio()
 	{
@@ -99,7 +99,7 @@ public class AudioPlayer : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06000389 RID: 905 RVA: 0x0001A106 File Offset: 0x00018306
+	// Token: 0x06000388 RID: 904 RVA: 0x00019F4E File Offset: 0x0001814E
 	public void OnEnable()
 	{
 		if (!this.playOnDemand)
@@ -108,13 +108,13 @@ public class AudioPlayer : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600038A RID: 906 RVA: 0x0001A117 File Offset: 0x00018317
+	// Token: 0x06000389 RID: 905 RVA: 0x00019F5F File Offset: 0x0001815F
 	public void OnDisable()
 	{
 		this.StopAudio();
 	}
 
-	// Token: 0x0600038B RID: 907 RVA: 0x0001A117 File Offset: 0x00018317
+	// Token: 0x0600038A RID: 906 RVA: 0x00019F5F File Offset: 0x0001815F
 	public void OnDestroy()
 	{
 		this.StopAudio();

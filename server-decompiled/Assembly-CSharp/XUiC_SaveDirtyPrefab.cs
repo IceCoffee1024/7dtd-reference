@@ -3,11 +3,11 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02001039 RID: 4153
+// Token: 0x0200103B RID: 4155
 [Preserve]
 public class XUiC_SaveDirtyPrefab : XUiController
 {
-	// Token: 0x060082BE RID: 33470 RVA: 0x0031C8FC File Offset: 0x0031AAFC
+	// Token: 0x060082E4 RID: 33508 RVA: 0x0031E224 File Offset: 0x0031C424
 	public override void Init()
 	{
 		base.Init();
@@ -19,7 +19,7 @@ public class XUiC_SaveDirtyPrefab : XUiController
 		this.txtSaveName.OnChangeHandler += this.TxtSaveNameOnOnChangeHandler;
 	}
 
-	// Token: 0x060082BF RID: 33471 RVA: 0x0031C9B0 File Offset: 0x0031ABB0
+	// Token: 0x060082E5 RID: 33509 RVA: 0x0031E2D8 File Offset: 0x0031C4D8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TxtSaveNameOnOnChangeHandler(XUiController _sender, string _text, bool _changeFromCode)
 	{
@@ -36,28 +36,28 @@ public class XUiC_SaveDirtyPrefab : XUiController
 		base.RefreshBindings();
 	}
 
-	// Token: 0x060082C0 RID: 33472 RVA: 0x0031CA23 File Offset: 0x0031AC23
+	// Token: 0x060082E6 RID: 33510 RVA: 0x0031E34B File Offset: 0x0031C54B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnSave_OnPressed(XUiController _sender, int _mouseButton)
 	{
 		this.CloseWith(XUiC_SaveDirtyPrefab.ESelectedAction.Save);
 	}
 
-	// Token: 0x060082C1 RID: 33473 RVA: 0x0031CA2C File Offset: 0x0031AC2C
+	// Token: 0x060082E7 RID: 33511 RVA: 0x0031E354 File Offset: 0x0031C554
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnCancel_OnPressed(XUiController _sender, int _mouseButton)
 	{
 		this.CloseWith(XUiC_SaveDirtyPrefab.ESelectedAction.Cancel);
 	}
 
-	// Token: 0x060082C2 RID: 33474 RVA: 0x0031CA35 File Offset: 0x0031AC35
+	// Token: 0x060082E8 RID: 33512 RVA: 0x0031E35D File Offset: 0x0031C55D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnDontSave_OnPressed(XUiController _sender, int _mouseButton)
 	{
 		this.CloseWith(XUiC_SaveDirtyPrefab.ESelectedAction.DontSave);
 	}
 
-	// Token: 0x060082C3 RID: 33475 RVA: 0x0031CA40 File Offset: 0x0031AC40
+	// Token: 0x060082E9 RID: 33513 RVA: 0x0031E368 File Offset: 0x0031C568
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CloseWith(XUiC_SaveDirtyPrefab.ESelectedAction _action)
 	{
@@ -82,7 +82,7 @@ public class XUiC_SaveDirtyPrefab : XUiController
 		ThreadManager.StartCoroutine(this.delayCallback(_action));
 	}
 
-	// Token: 0x060082C4 RID: 33476 RVA: 0x0031CB1B File Offset: 0x0031AD1B
+	// Token: 0x060082EA RID: 33514 RVA: 0x0031E443 File Offset: 0x0031C643
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator delayCallback(XUiC_SaveDirtyPrefab.ESelectedAction _action)
 	{
@@ -95,7 +95,7 @@ public class XUiC_SaveDirtyPrefab : XUiController
 		yield break;
 	}
 
-	// Token: 0x060082C5 RID: 33477 RVA: 0x0031CB31 File Offset: 0x0031AD31
+	// Token: 0x060082EB RID: 33515 RVA: 0x0031E459 File Offset: 0x0031C659
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -104,7 +104,7 @@ public class XUiC_SaveDirtyPrefab : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060082C6 RID: 33478 RVA: 0x0008ABF1 File Offset: 0x00088DF1
+	// Token: 0x060082EC RID: 33516 RVA: 0x0008AD05 File Offset: 0x00088F05
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -115,7 +115,7 @@ public class XUiC_SaveDirtyPrefab : XUiController
 		}
 	}
 
-	// Token: 0x060082C7 RID: 33479 RVA: 0x0031CB60 File Offset: 0x0031AD60
+	// Token: 0x060082ED RID: 33517 RVA: 0x0031E488 File Offset: 0x0031C688
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -148,7 +148,7 @@ public class XUiC_SaveDirtyPrefab : XUiController
 		return true;
 	}
 
-	// Token: 0x060082C8 RID: 33480 RVA: 0x0031CC20 File Offset: 0x0031AE20
+	// Token: 0x060082EE RID: 33518 RVA: 0x0031E548 File Offset: 0x0031C748
 	public static void Show(XUi _xui, Action<XUiC_SaveDirtyPrefab.ESelectedAction> _onCloseAction, XUiC_SaveDirtyPrefab.EMode _mode = XUiC_SaveDirtyPrefab.EMode.AskSaveIfDirty)
 	{
 		PathAbstractions.AbstractedLocation loadedPrefab = PrefabEditModeManager.Instance.LoadedPrefab;
@@ -193,46 +193,46 @@ public class XUiC_SaveDirtyPrefab : XUiController
 		_xui.playerUI.windowManager.Open(XUiC_SaveDirtyPrefab.ID, true, true);
 	}
 
-	// Token: 0x040060EE RID: 24814
+	// Token: 0x04006103 RID: 24835
 	public static string ID = "";
 
-	// Token: 0x040060EF RID: 24815
+	// Token: 0x04006104 RID: 24836
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput txtSaveName;
 
-	// Token: 0x040060F0 RID: 24816
+	// Token: 0x04006105 RID: 24837
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool nameRequired;
 
-	// Token: 0x040060F1 RID: 24817
+	// Token: 0x04006106 RID: 24838
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool nameInvalid;
 
-	// Token: 0x040060F2 RID: 24818
+	// Token: 0x04006107 RID: 24839
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool nameExists;
 
-	// Token: 0x040060F3 RID: 24819
+	// Token: 0x04006108 RID: 24840
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Action<XUiC_SaveDirtyPrefab.ESelectedAction> onCloseAction;
 
-	// Token: 0x0200103A RID: 4154
+	// Token: 0x0200103C RID: 4156
 	public enum EMode
 	{
-		// Token: 0x040060F5 RID: 24821
+		// Token: 0x0400610A RID: 24842
 		AskSaveIfDirty,
-		// Token: 0x040060F6 RID: 24822
+		// Token: 0x0400610B RID: 24843
 		ForceSave
 	}
 
-	// Token: 0x0200103B RID: 4155
+	// Token: 0x0200103D RID: 4157
 	public enum ESelectedAction
 	{
-		// Token: 0x040060F8 RID: 24824
+		// Token: 0x0400610D RID: 24845
 		Save,
-		// Token: 0x040060F9 RID: 24825
+		// Token: 0x0400610E RID: 24846
 		Cancel,
-		// Token: 0x040060FA RID: 24826
+		// Token: 0x0400610F RID: 24847
 		DontSave
 	}
 }

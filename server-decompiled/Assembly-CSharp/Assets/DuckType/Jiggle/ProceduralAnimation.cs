@@ -3,18 +3,18 @@ using UnityEngine;
 
 namespace Assets.DuckType.Jiggle
 {
-	// Token: 0x02001DC4 RID: 7620
+	// Token: 0x02001DEA RID: 7658
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public class ProceduralAnimation : MonoBehaviour
 	{
-		// Token: 0x0600E0F1 RID: 57585 RVA: 0x0050252B File Offset: 0x0050072B
+		// Token: 0x0600E1D2 RID: 57810 RVA: 0x00507123 File Offset: 0x00505323
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Awake()
 		{
 			this.m_RestPos = base.transform.position;
 		}
 
-		// Token: 0x0600E0F2 RID: 57586 RVA: 0x00502540 File Offset: 0x00500740
+		// Token: 0x0600E1D3 RID: 57811 RVA: 0x00507138 File Offset: 0x00505338
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Update()
 		{
@@ -27,7 +27,7 @@ namespace Assets.DuckType.Jiggle
 			base.transform.rotation = Quaternion.Euler(this.RotateX ? (Mathf.Sin(Time.time * 6f) * 30f * this.RotationMultiplier) : base.transform.eulerAngles.x, this.RotateY ? (Mathf.Sin(Time.time * 6f) * 30f * this.RotationMultiplier) : base.transform.eulerAngles.y, base.transform.eulerAngles.z);
 		}
 
-		// Token: 0x0600E0F3 RID: 57587 RVA: 0x00502674 File Offset: 0x00500874
+		// Token: 0x0600E1D4 RID: 57812 RVA: 0x0050726C File Offset: 0x0050546C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float GetSineValue(bool bounce, float mult)
 		{
@@ -39,36 +39,36 @@ namespace Assets.DuckType.Jiggle
 			return Mathf.Abs(num);
 		}
 
-		// Token: 0x0400AA7D RID: 43645
+		// Token: 0x0400AB1D RID: 43805
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public Vector3 m_RestPos;
 
-		// Token: 0x0400AA7E RID: 43646
+		// Token: 0x0400AB1E RID: 43806
 		public bool MoveAlongX;
 
-		// Token: 0x0400AA7F RID: 43647
+		// Token: 0x0400AB1F RID: 43807
 		public bool ForwardAndBackward;
 
-		// Token: 0x0400AA80 RID: 43648
+		// Token: 0x0400AB20 RID: 43808
 		public bool UpAndDown;
 
-		// Token: 0x0400AA81 RID: 43649
+		// Token: 0x0400AB21 RID: 43809
 		public bool SideToSide;
 
-		// Token: 0x0400AA82 RID: 43650
+		// Token: 0x0400AB22 RID: 43810
 		public bool Bounce;
 
-		// Token: 0x0400AA83 RID: 43651
+		// Token: 0x0400AB23 RID: 43811
 		public float TranslationMultiplier = 1f;
 
-		// Token: 0x0400AA84 RID: 43652
+		// Token: 0x0400AB24 RID: 43812
 		public bool RotateX;
 
-		// Token: 0x0400AA85 RID: 43653
+		// Token: 0x0400AB25 RID: 43813
 		public bool RotateY;
 
-		// Token: 0x0400AA86 RID: 43654
+		// Token: 0x0400AB26 RID: 43814
 		public float RotationMultiplier = 1f;
 	}
 }

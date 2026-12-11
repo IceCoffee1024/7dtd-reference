@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x020015E4 RID: 5604
+// Token: 0x020015E9 RID: 5609
 [RequireComponent(typeof(AudioSource))]
 public class vp_HitscanBullet : MonoBehaviour
 {
-	// Token: 0x0600AED3 RID: 44755 RVA: 0x0041348D File Offset: 0x0041168D
+	// Token: 0x0600AF0C RID: 44812 RVA: 0x00415C6D File Offset: 0x00413E6D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Awake()
 	{
@@ -15,7 +15,7 @@ public class vp_HitscanBullet : MonoBehaviour
 		this.m_Audio = base.GetComponent<AudioSource>();
 	}
 
-	// Token: 0x0600AED4 RID: 44756 RVA: 0x004134B3 File Offset: 0x004116B3
+	// Token: 0x0600AF0D RID: 44813 RVA: 0x00415C93 File Offset: 0x00413E93
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
@@ -23,7 +23,7 @@ public class vp_HitscanBullet : MonoBehaviour
 		this.DoHit();
 	}
 
-	// Token: 0x0600AED5 RID: 44757 RVA: 0x004134C2 File Offset: 0x004116C2
+	// Token: 0x0600AF0E RID: 44814 RVA: 0x00415CA2 File Offset: 0x00413EA2
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnEnable()
 	{
@@ -34,7 +34,7 @@ public class vp_HitscanBullet : MonoBehaviour
 		this.DoHit();
 	}
 
-	// Token: 0x0600AED6 RID: 44758 RVA: 0x004134D4 File Offset: 0x004116D4
+	// Token: 0x0600AF0F RID: 44815 RVA: 0x00415CB4 File Offset: 0x00413EB4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DoHit()
 	{
@@ -115,7 +115,7 @@ public class vp_HitscanBullet : MonoBehaviour
 		vp_Timer.In(1f, new vp_Timer.Callback(this.TryDestroy), null);
 	}
 
-	// Token: 0x0600AED7 RID: 44759 RVA: 0x00413850 File Offset: 0x00411A50
+	// Token: 0x0600AF10 RID: 44816 RVA: 0x00416030 File Offset: 0x00414230
 	public void SetSource(Transform source)
 	{
 		this.m_Source = source;
@@ -125,14 +125,14 @@ public class vp_HitscanBullet : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AED8 RID: 44760 RVA: 0x00413881 File Offset: 0x00411A81
+	// Token: 0x0600AF11 RID: 44817 RVA: 0x00416061 File Offset: 0x00414261
 	[Obsolete("Please use 'SetSource' instead.")]
 	public void SetSender(Transform sender)
 	{
 		this.SetSource(sender);
 	}
 
-	// Token: 0x0600AED9 RID: 44761 RVA: 0x0041388C File Offset: 0x00411A8C
+	// Token: 0x0600AF12 RID: 44818 RVA: 0x0041606C File Offset: 0x0041426C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TryDestroy()
 	{
@@ -149,66 +149,66 @@ public class vp_HitscanBullet : MonoBehaviour
 		vp_Timer.In(1f, new vp_Timer.Callback(this.TryDestroy), null);
 	}
 
-	// Token: 0x0400820E RID: 33294
+	// Token: 0x04008232 RID: 33330
 	public bool IgnoreLocalPlayer = true;
 
-	// Token: 0x0400820F RID: 33295
+	// Token: 0x04008233 RID: 33331
 	public float Range = 100f;
 
-	// Token: 0x04008210 RID: 33296
+	// Token: 0x04008234 RID: 33332
 	public float Force = 100f;
 
-	// Token: 0x04008211 RID: 33297
+	// Token: 0x04008235 RID: 33333
 	public float Damage = 1f;
 
-	// Token: 0x04008212 RID: 33298
+	// Token: 0x04008236 RID: 33334
 	public string DamageMethodName = "Damage";
 
-	// Token: 0x04008213 RID: 33299
+	// Token: 0x04008237 RID: 33335
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Transform m_Source;
 
-	// Token: 0x04008214 RID: 33300
+	// Token: 0x04008238 RID: 33336
 	public float m_SparkFactor = 0.5f;
 
-	// Token: 0x04008215 RID: 33301
+	// Token: 0x04008239 RID: 33337
 	public GameObject m_ImpactPrefab;
 
-	// Token: 0x04008216 RID: 33302
+	// Token: 0x0400823A RID: 33338
 	public GameObject m_DustPrefab;
 
-	// Token: 0x04008217 RID: 33303
+	// Token: 0x0400823B RID: 33339
 	public GameObject m_SparkPrefab;
 
-	// Token: 0x04008218 RID: 33304
+	// Token: 0x0400823C RID: 33340
 	public GameObject m_DebrisPrefab;
 
-	// Token: 0x04008219 RID: 33305
+	// Token: 0x0400823D RID: 33341
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public AudioSource m_Audio;
 
-	// Token: 0x0400821A RID: 33306
+	// Token: 0x0400823E RID: 33342
 	public List<AudioClip> m_ImpactSounds = new List<AudioClip>();
 
-	// Token: 0x0400821B RID: 33307
+	// Token: 0x0400823F RID: 33343
 	public Vector2 SoundImpactPitch = new Vector2(1f, 1.5f);
 
-	// Token: 0x0400821C RID: 33308
+	// Token: 0x04008240 RID: 33344
 	public int[] NoDecalOnTheseLayers;
 
-	// Token: 0x0400821D RID: 33309
+	// Token: 0x04008241 RID: 33345
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Transform m_Transform;
 
-	// Token: 0x0400821E RID: 33310
+	// Token: 0x04008242 RID: 33346
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Renderer m_Renderer;
 
-	// Token: 0x0400821F RID: 33311
+	// Token: 0x04008243 RID: 33347
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public bool m_Initialized;

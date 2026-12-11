@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace UAI
 {
-	// Token: 0x020017DD RID: 6109
+	// Token: 0x020017ED RID: 6125
 	[Preserve]
 	public class UAITaskFleeFromTarget : UAITaskBase
 	{
-		// Token: 0x0600BCD8 RID: 48344 RVA: 0x0045E804 File Offset: 0x0045CA04
+		// Token: 0x0600BD3E RID: 48446 RVA: 0x00461898 File Offset: 0x0045FA98
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void initializeParameters()
 		{
@@ -19,7 +19,7 @@ namespace UAI
 			}
 		}
 
-		// Token: 0x0600BCD9 RID: 48345 RVA: 0x0045E840 File Offset: 0x0045CA40
+		// Token: 0x0600BD3F RID: 48447 RVA: 0x004618D4 File Offset: 0x0045FAD4
 		public override void Start(Context _context)
 		{
 			base.Start(_context);
@@ -33,7 +33,7 @@ namespace UAI
 			_context.ActionData.Failed = true;
 		}
 
-		// Token: 0x0600BCDA RID: 48346 RVA: 0x0045E8BE File Offset: 0x0045CABE
+		// Token: 0x0600BD40 RID: 48448 RVA: 0x00461952 File Offset: 0x0045FB52
 		public override void Update(Context _context)
 		{
 			base.Update(_context);
@@ -44,7 +44,7 @@ namespace UAI
 			}
 		}
 
-		// Token: 0x04008D6D RID: 36205
+		// Token: 0x04008DCF RID: 36303
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float maxFleeDistance;
 	}

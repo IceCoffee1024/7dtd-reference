@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020009A4 RID: 2468
+// Token: 0x020009A5 RID: 2469
 [Preserve]
 public class ObjectiveFetchAnyContainer : ObjectiveBaseFetchContainer
 {
-	// Token: 0x170007C0 RID: 1984
-	// (get) Token: 0x060047BF RID: 18367 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170007BF RID: 1983
+	// (get) Token: 0x060047DE RID: 18398 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override BaseObjective.ObjectiveValueTypes ObjectiveValueType
 	{
 		get
@@ -15,7 +15,7 @@ public class ObjectiveFetchAnyContainer : ObjectiveBaseFetchContainer
 		}
 	}
 
-	// Token: 0x060047C0 RID: 18368 RVA: 0x001C3D9F File Offset: 0x001C1F9F
+	// Token: 0x060047DF RID: 18399 RVA: 0x001C47C7 File Offset: 0x001C29C7
 	public override void SetupObjective()
 	{
 		this.keyword = Localization.Get("ObjectiveFetch_keyword", false, null);
@@ -26,26 +26,26 @@ public class ObjectiveFetchAnyContainer : ObjectiveBaseFetchContainer
 		this.itemCount = Convert.ToInt32(this.Value);
 	}
 
-	// Token: 0x060047C1 RID: 18369 RVA: 0x001C3DD4 File Offset: 0x001C1FD4
+	// Token: 0x060047E0 RID: 18400 RVA: 0x001C47FC File Offset: 0x001C29FC
 	public override void SetupDisplay()
 	{
 		base.Description = string.Format(this.keyword, this.expectedItemClass.GetLocalizedItemName());
 		this.StatusText = string.Format("{0}/{1}", this.currentCount, this.itemCount);
 	}
 
-	// Token: 0x060047C2 RID: 18370 RVA: 0x001C1B99 File Offset: 0x001BFD99
+	// Token: 0x060047E1 RID: 18401 RVA: 0x001C2581 File Offset: 0x001C0781
 	public override void SetupQuestTag()
 	{
 		base.OwnerQuest.AddQuestTag(QuestEventManager.fetchTag);
 	}
 
-	// Token: 0x060047C3 RID: 18371 RVA: 0x001C3E23 File Offset: 0x001C2023
+	// Token: 0x060047E2 RID: 18402 RVA: 0x001C484B File Offset: 0x001C2A4B
 	public override void HandleFailed()
 	{
 		base.HandleFailed();
 	}
 
-	// Token: 0x060047C4 RID: 18372 RVA: 0x001C3E2C File Offset: 0x001C202C
+	// Token: 0x060047E3 RID: 18403 RVA: 0x001C4854 File Offset: 0x001C2A54
 	public override void AddHooks()
 	{
 		base.CurrentValue = 0;
@@ -58,14 +58,14 @@ public class ObjectiveFetchAnyContainer : ObjectiveBaseFetchContainer
 		QuestEventManager.Current.ContainerClosed += this.Current_ContainerClosed;
 	}
 
-	// Token: 0x060047C5 RID: 18373 RVA: 0x001C3ED9 File Offset: 0x001C20D9
+	// Token: 0x060047E4 RID: 18404 RVA: 0x001C4901 File Offset: 0x001C2B01
 	public override void RemoveObjectives()
 	{
 		QuestEventManager.Current.ContainerOpened -= this.Current_ContainerOpened;
 		QuestEventManager.Current.ContainerClosed -= this.Current_ContainerClosed;
 	}
 
-	// Token: 0x060047C6 RID: 18374 RVA: 0x001C3F08 File Offset: 0x001C2108
+	// Token: 0x060047E5 RID: 18405 RVA: 0x001C4930 File Offset: 0x001C2B30
 	public override void RemoveHooks()
 	{
 		QuestEventManager.Current.RemoveObjectiveToBeUpdated(this);
@@ -77,7 +77,7 @@ public class ObjectiveFetchAnyContainer : ObjectiveBaseFetchContainer
 		}
 	}
 
-	// Token: 0x060047C7 RID: 18375 RVA: 0x001C3F74 File Offset: 0x001C2174
+	// Token: 0x060047E6 RID: 18406 RVA: 0x001C499C File Offset: 0x001C2B9C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Backpack_OnBackpackItemsChangedInternal()
 	{
@@ -89,7 +89,7 @@ public class ObjectiveFetchAnyContainer : ObjectiveBaseFetchContainer
 		this.Refresh();
 	}
 
-	// Token: 0x060047C8 RID: 18376 RVA: 0x001C3FB4 File Offset: 0x001C21B4
+	// Token: 0x060047E7 RID: 18407 RVA: 0x001C49DC File Offset: 0x001C2BDC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Toolbelt_OnToolbeltItemsChangedInternal()
 	{
@@ -101,7 +101,7 @@ public class ObjectiveFetchAnyContainer : ObjectiveBaseFetchContainer
 		this.Refresh();
 	}
 
-	// Token: 0x060047C9 RID: 18377 RVA: 0x001C3FF4 File Offset: 0x001C21F4
+	// Token: 0x060047E8 RID: 18408 RVA: 0x001C4A1C File Offset: 0x001C2C1C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Current_ContainerOpened(Vector3i containerLocation, TEFeatureStorage tileEntity, bool firstTimeTouched)
 	{
@@ -115,7 +115,7 @@ public class ObjectiveFetchAnyContainer : ObjectiveBaseFetchContainer
 		}
 	}
 
-	// Token: 0x060047CA RID: 18378 RVA: 0x001C4058 File Offset: 0x001C2258
+	// Token: 0x060047E9 RID: 18409 RVA: 0x001C4A80 File Offset: 0x001C2C80
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Current_ContainerClosed(Vector3i containerLocation, TEFeatureStorage tileEntity)
 	{
@@ -126,7 +126,7 @@ public class ObjectiveFetchAnyContainer : ObjectiveBaseFetchContainer
 		}
 	}
 
-	// Token: 0x060047CB RID: 18379 RVA: 0x001C4098 File Offset: 0x001C2298
+	// Token: 0x060047EA RID: 18410 RVA: 0x001C4AC0 File Offset: 0x001C2CC0
 	public override void Refresh()
 	{
 		if (base.Complete)
@@ -148,7 +148,7 @@ public class ObjectiveFetchAnyContainer : ObjectiveBaseFetchContainer
 		}
 	}
 
-	// Token: 0x060047CC RID: 18380 RVA: 0x001C4100 File Offset: 0x001C2300
+	// Token: 0x060047EB RID: 18411 RVA: 0x001C4B28 File Offset: 0x001C2D28
 	public override BaseObjective Clone()
 	{
 		ObjectiveFetchAnyContainer objectiveFetchAnyContainer = new ObjectiveFetchAnyContainer();
@@ -156,7 +156,7 @@ public class ObjectiveFetchAnyContainer : ObjectiveBaseFetchContainer
 		return objectiveFetchAnyContainer;
 	}
 
-	// Token: 0x060047CD RID: 18381 RVA: 0x001C411B File Offset: 0x001C231B
+	// Token: 0x060047EC RID: 18412 RVA: 0x001C4B43 File Offset: 0x001C2D43
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void CopyValues(BaseObjective objective)
 	{
@@ -164,7 +164,7 @@ public class ObjectiveFetchAnyContainer : ObjectiveBaseFetchContainer
 		((ObjectiveFetchAnyContainer)objective).defaultContainer = this.defaultContainer;
 	}
 
-	// Token: 0x040039A7 RID: 14759
+	// Token: 0x040039B9 RID: 14777
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int itemCount;
 }

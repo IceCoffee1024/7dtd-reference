@@ -3,28 +3,28 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Threading;
 
-// Token: 0x02001507 RID: 5383
+// Token: 0x0200150C RID: 5388
 public class TQueue<T> : ICollection, IEnumerable
 {
-	// Token: 0x0600A891 RID: 43153 RVA: 0x003EBFAF File Offset: 0x003EA1AF
+	// Token: 0x0600A8CA RID: 43210 RVA: 0x003EE723 File Offset: 0x003EC923
 	public TQueue()
 	{
 		this.m_Queue = new Queue<T>();
 	}
 
-	// Token: 0x0600A892 RID: 43154 RVA: 0x003EBFD8 File Offset: 0x003EA1D8
+	// Token: 0x0600A8CB RID: 43211 RVA: 0x003EE74C File Offset: 0x003EC94C
 	public TQueue(int capacity)
 	{
 		this.m_Queue = new Queue<T>(capacity);
 	}
 
-	// Token: 0x0600A893 RID: 43155 RVA: 0x003EC002 File Offset: 0x003EA202
+	// Token: 0x0600A8CC RID: 43212 RVA: 0x003EE776 File Offset: 0x003EC976
 	public TQueue(IEnumerable<T> collection)
 	{
 		this.m_Queue = new Queue<T>(collection);
 	}
 
-	// Token: 0x0600A894 RID: 43156 RVA: 0x003EC02C File Offset: 0x003EA22C
+	// Token: 0x0600A8CD RID: 43213 RVA: 0x003EE7A0 File Offset: 0x003EC9A0
 	public IEnumerator<T> GetEnumerator()
 	{
 		this.LockQ.EnterReadLock();
@@ -46,7 +46,7 @@ public class TQueue<T> : ICollection, IEnumerable
 		yield break;
 	}
 
-	// Token: 0x0600A895 RID: 43157 RVA: 0x003EC03B File Offset: 0x003EA23B
+	// Token: 0x0600A8CE RID: 43214 RVA: 0x003EE7AF File Offset: 0x003EC9AF
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator System.Collections.IEnumerable.GetEnumerator()
 	{
@@ -69,7 +69,7 @@ public class TQueue<T> : ICollection, IEnumerable
 		yield break;
 	}
 
-	// Token: 0x0600A896 RID: 43158 RVA: 0x003EC04C File Offset: 0x003EA24C
+	// Token: 0x0600A8CF RID: 43215 RVA: 0x003EE7C0 File Offset: 0x003EC9C0
 	public void CopyTo(Array array, int index)
 	{
 		this.LockQ.EnterReadLock();
@@ -83,7 +83,7 @@ public class TQueue<T> : ICollection, IEnumerable
 		}
 	}
 
-	// Token: 0x0600A897 RID: 43159 RVA: 0x003EC094 File Offset: 0x003EA294
+	// Token: 0x0600A8D0 RID: 43216 RVA: 0x003EE808 File Offset: 0x003ECA08
 	public void CopyTo(T[] array, int index)
 	{
 		this.LockQ.EnterReadLock();
@@ -97,8 +97,8 @@ public class TQueue<T> : ICollection, IEnumerable
 		}
 	}
 
-	// Token: 0x170013F1 RID: 5105
-	// (get) Token: 0x0600A898 RID: 43160 RVA: 0x003EC0D8 File Offset: 0x003EA2D8
+	// Token: 0x170013F7 RID: 5111
+	// (get) Token: 0x0600A8D1 RID: 43217 RVA: 0x003EE84C File Offset: 0x003ECA4C
 	public int Count
 	{
 		get
@@ -117,8 +117,8 @@ public class TQueue<T> : ICollection, IEnumerable
 		}
 	}
 
-	// Token: 0x170013F2 RID: 5106
-	// (get) Token: 0x0600A899 RID: 43161 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170013F8 RID: 5112
+	// (get) Token: 0x0600A8D2 RID: 43218 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public bool IsSynchronized
 	{
 		get
@@ -127,8 +127,8 @@ public class TQueue<T> : ICollection, IEnumerable
 		}
 	}
 
-	// Token: 0x170013F3 RID: 5107
-	// (get) Token: 0x0600A89A RID: 43162 RVA: 0x003EC11C File Offset: 0x003EA31C
+	// Token: 0x170013F9 RID: 5113
+	// (get) Token: 0x0600A8D3 RID: 43219 RVA: 0x003EE890 File Offset: 0x003ECA90
 	public object SyncRoot
 	{
 		get
@@ -137,7 +137,7 @@ public class TQueue<T> : ICollection, IEnumerable
 		}
 	}
 
-	// Token: 0x0600A89B RID: 43163 RVA: 0x003EC124 File Offset: 0x003EA324
+	// Token: 0x0600A8D4 RID: 43220 RVA: 0x003EE898 File Offset: 0x003ECA98
 	public void Enqueue(T item)
 	{
 		this.LockQ.EnterWriteLock();
@@ -151,7 +151,7 @@ public class TQueue<T> : ICollection, IEnumerable
 		}
 	}
 
-	// Token: 0x0600A89C RID: 43164 RVA: 0x003EC168 File Offset: 0x003EA368
+	// Token: 0x0600A8D5 RID: 43221 RVA: 0x003EE8DC File Offset: 0x003ECADC
 	public T Dequeue()
 	{
 		this.LockQ.EnterWriteLock();
@@ -167,7 +167,7 @@ public class TQueue<T> : ICollection, IEnumerable
 		return t;
 	}
 
-	// Token: 0x0600A89D RID: 43165 RVA: 0x003EC1AC File Offset: 0x003EA3AC
+	// Token: 0x0600A8D6 RID: 43222 RVA: 0x003EE920 File Offset: 0x003ECB20
 	public void EnqueueAll(IEnumerable<T> ItemsToQueue)
 	{
 		this.LockQ.EnterWriteLock();
@@ -184,7 +184,7 @@ public class TQueue<T> : ICollection, IEnumerable
 		}
 	}
 
-	// Token: 0x0600A89E RID: 43166 RVA: 0x003EC21C File Offset: 0x003EA41C
+	// Token: 0x0600A8D7 RID: 43223 RVA: 0x003EE990 File Offset: 0x003ECB90
 	public void EnqueueAll(TList<T> ItemsToQueue)
 	{
 		this.LockQ.EnterWriteLock();
@@ -202,7 +202,7 @@ public class TQueue<T> : ICollection, IEnumerable
 		}
 	}
 
-	// Token: 0x0600A89F RID: 43167 RVA: 0x003EC298 File Offset: 0x003EA498
+	// Token: 0x0600A8D8 RID: 43224 RVA: 0x003EEA0C File Offset: 0x003ECC0C
 	public TList<T> DequeueAll()
 	{
 		this.LockQ.EnterWriteLock();
@@ -223,7 +223,7 @@ public class TQueue<T> : ICollection, IEnumerable
 		return tlist2;
 	}
 
-	// Token: 0x0600A8A0 RID: 43168 RVA: 0x003EC2F8 File Offset: 0x003EA4F8
+	// Token: 0x0600A8D9 RID: 43225 RVA: 0x003EEA6C File Offset: 0x003ECC6C
 	public void Clear()
 	{
 		this.LockQ.EnterWriteLock();
@@ -237,7 +237,7 @@ public class TQueue<T> : ICollection, IEnumerable
 		}
 	}
 
-	// Token: 0x0600A8A1 RID: 43169 RVA: 0x003EC33C File Offset: 0x003EA53C
+	// Token: 0x0600A8DA RID: 43226 RVA: 0x003EEAB0 File Offset: 0x003ECCB0
 	public bool Contains(T item)
 	{
 		this.LockQ.EnterReadLock();
@@ -253,7 +253,7 @@ public class TQueue<T> : ICollection, IEnumerable
 		return flag;
 	}
 
-	// Token: 0x0600A8A2 RID: 43170 RVA: 0x003EC380 File Offset: 0x003EA580
+	// Token: 0x0600A8DB RID: 43227 RVA: 0x003EEAF4 File Offset: 0x003ECCF4
 	public T Peek()
 	{
 		this.LockQ.EnterReadLock();
@@ -269,7 +269,7 @@ public class TQueue<T> : ICollection, IEnumerable
 		return t;
 	}
 
-	// Token: 0x0600A8A3 RID: 43171 RVA: 0x003EC3C4 File Offset: 0x003EA5C4
+	// Token: 0x0600A8DC RID: 43228 RVA: 0x003EEB38 File Offset: 0x003ECD38
 	public T[] ToArray()
 	{
 		this.LockQ.EnterReadLock();
@@ -285,7 +285,7 @@ public class TQueue<T> : ICollection, IEnumerable
 		return array;
 	}
 
-	// Token: 0x0600A8A4 RID: 43172 RVA: 0x003EC408 File Offset: 0x003EA608
+	// Token: 0x0600A8DD RID: 43229 RVA: 0x003EEB7C File Offset: 0x003ECD7C
 	public void TrimExcess()
 	{
 		this.LockQ.EnterWriteLock();
@@ -299,15 +299,15 @@ public class TQueue<T> : ICollection, IEnumerable
 		}
 	}
 
-	// Token: 0x04007CF6 RID: 31990
+	// Token: 0x04007D1A RID: 32026
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Queue<T> m_Queue;
 
-	// Token: 0x04007CF7 RID: 31991
+	// Token: 0x04007D1B RID: 32027
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly ReaderWriterLockSlim LockQ = new ReaderWriterLockSlim();
 
-	// Token: 0x04007CF8 RID: 31992
+	// Token: 0x04007D1C RID: 32028
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly object objSyncRoot = new object();
 }

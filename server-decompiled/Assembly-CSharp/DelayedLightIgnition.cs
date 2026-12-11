@@ -4,20 +4,20 @@ using UnityEngine;
 // Token: 0x02000076 RID: 118
 public class DelayedLightIgnition : MonoBehaviour
 {
-	// Token: 0x0600023D RID: 573 RVA: 0x00012C12 File Offset: 0x00010E12
+	// Token: 0x0600023C RID: 572 RVA: 0x00012A46 File Offset: 0x00010C46
 	public void Awake()
 	{
 		this.myLight = base.GetComponent<Light>();
 	}
 
-	// Token: 0x0600023E RID: 574 RVA: 0x00012C20 File Offset: 0x00010E20
+	// Token: 0x0600023D RID: 573 RVA: 0x00012A54 File Offset: 0x00010C54
 	public void Start()
 	{
 		this.myLight.enabled = false;
 		this.timer = this.delay;
 	}
 
-	// Token: 0x0600023F RID: 575 RVA: 0x00012C3C File Offset: 0x00010E3C
+	// Token: 0x0600023E RID: 574 RVA: 0x00012A70 File Offset: 0x00010C70
 	public void Update()
 	{
 		if (this.myLight != null && !this.myLight.enabled)

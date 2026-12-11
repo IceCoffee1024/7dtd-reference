@@ -2,10 +2,10 @@
 using System.IO;
 using UnityEngine;
 
-// Token: 0x02000AF2 RID: 2802
+// Token: 0x02000AF4 RID: 2804
 public class ProgressionValue
 {
-	// Token: 0x0600533D RID: 21309 RVA: 0x001FF7DC File Offset: 0x001FD9DC
+	// Token: 0x06005360 RID: 21344 RVA: 0x00200308 File Offset: 0x001FE508
 	public float GetCalculatedLevel(EntityAlive _ea)
 	{
 		if (this.calculatedFrame == Time.frameCount)
@@ -46,19 +46,19 @@ public class ProgressionValue
 		return num;
 	}
 
-	// Token: 0x0600533E RID: 21310 RVA: 0x0000640C File Offset: 0x0000460C
+	// Token: 0x06005361 RID: 21345 RVA: 0x0000640C File Offset: 0x0000460C
 	public ProgressionValue()
 	{
 	}
 
-	// Token: 0x0600533F RID: 21311 RVA: 0x001FF893 File Offset: 0x001FDA93
+	// Token: 0x06005362 RID: 21346 RVA: 0x002003BF File Offset: 0x001FE5BF
 	public ProgressionValue(string _name)
 	{
 		this.name = _name;
 	}
 
 	// Token: 0x17000928 RID: 2344
-	// (get) Token: 0x06005340 RID: 21312 RVA: 0x001FF8A2 File Offset: 0x001FDAA2
+	// (get) Token: 0x06005363 RID: 21347 RVA: 0x002003CE File Offset: 0x001FE5CE
 	public string Name
 	{
 		get
@@ -68,22 +68,22 @@ public class ProgressionValue
 	}
 
 	// Token: 0x17000929 RID: 2345
-	// (get) Token: 0x06005341 RID: 21313 RVA: 0x001FF8AC File Offset: 0x001FDAAC
+	// (get) Token: 0x06005364 RID: 21348 RVA: 0x002003D6 File Offset: 0x001FE5D6
 	public ProgressionClass ProgressionClass
 	{
 		get
 		{
 			if (this.cachedProgressionClass == null && !Progression.ProgressionClasses.TryGetValue(this.name, out this.cachedProgressionClass))
 			{
-				Log.Error("ProgressionValue ProgressionClasses missing {0}", new object[] { this.name });
+				Log.Error("ProgressionValue ProgressionClasses missing " + this.name);
 			}
 			return this.cachedProgressionClass;
 		}
 	}
 
 	// Token: 0x1700092A RID: 2346
-	// (get) Token: 0x06005342 RID: 21314 RVA: 0x001FF8F8 File Offset: 0x001FDAF8
-	// (set) Token: 0x06005343 RID: 21315 RVA: 0x001FF922 File Offset: 0x001FDB22
+	// (get) Token: 0x06005365 RID: 21349 RVA: 0x00200413 File Offset: 0x001FE613
+	// (set) Token: 0x06005366 RID: 21350 RVA: 0x0020043D File Offset: 0x001FE63D
 	public int CostForNextLevel
 	{
 		get
@@ -104,8 +104,8 @@ public class ProgressionValue
 	}
 
 	// Token: 0x1700092B RID: 2347
-	// (get) Token: 0x06005344 RID: 21316 RVA: 0x001FF93C File Offset: 0x001FDB3C
-	// (set) Token: 0x06005345 RID: 21317 RVA: 0x001FF96F File Offset: 0x001FDB6F
+	// (get) Token: 0x06005367 RID: 21351 RVA: 0x00200454 File Offset: 0x001FE654
+	// (set) Token: 0x06005368 RID: 21352 RVA: 0x00200487 File Offset: 0x001FE687
 	public int Level
 	{
 		get
@@ -138,26 +138,26 @@ public class ProgressionValue
 		}
 	}
 
-	// Token: 0x06005346 RID: 21318 RVA: 0x001FF9AE File Offset: 0x001FDBAE
+	// Token: 0x06005369 RID: 21353 RVA: 0x002004C6 File Offset: 0x001FE6C6
 	public int CalculatedLevel(EntityAlive _ea)
 	{
 		return (int)this.GetCalculatedLevel(_ea);
 	}
 
-	// Token: 0x06005347 RID: 21319 RVA: 0x001FF9B8 File Offset: 0x001FDBB8
+	// Token: 0x0600536A RID: 21354 RVA: 0x002004D0 File Offset: 0x001FE6D0
 	public int CalculatedMaxLevel(EntityAlive _ea)
 	{
 		return ProgressionClass.GetCalculatedMaxLevel(_ea, this);
 	}
 
-	// Token: 0x06005348 RID: 21320 RVA: 0x001FF9C1 File Offset: 0x001FDBC1
+	// Token: 0x0600536B RID: 21355 RVA: 0x002004D9 File Offset: 0x001FE6D9
 	public bool IsLocked(EntityAlive _ea)
 	{
 		return ProgressionClass.GetCalculatedMaxLevel(_ea, this) == 0;
 	}
 
 	// Token: 0x1700092C RID: 2348
-	// (get) Token: 0x06005349 RID: 21321 RVA: 0x001FF9CD File Offset: 0x001FDBCD
+	// (get) Token: 0x0600536C RID: 21356 RVA: 0x002004E5 File Offset: 0x001FE6E5
 	public float PercToNextLevel
 	{
 		get
@@ -166,19 +166,19 @@ public class ProgressionValue
 		}
 	}
 
-	// Token: 0x0600534A RID: 21322 RVA: 0x001FF9F1 File Offset: 0x001FDBF1
+	// Token: 0x0600536D RID: 21357 RVA: 0x00200509 File Offset: 0x001FE709
 	public void ClearProgressionClassLink()
 	{
 		this.cachedProgressionClass = null;
 	}
 
-	// Token: 0x0600534B RID: 21323 RVA: 0x001FF9FA File Offset: 0x001FDBFA
+	// Token: 0x0600536E RID: 21358 RVA: 0x00200512 File Offset: 0x001FE712
 	public bool CanPurchase(EntityAlive _ea, int _level)
 	{
 		return _level <= this.ProgressionClass.MaxLevel;
 	}
 
-	// Token: 0x0600534C RID: 21324 RVA: 0x001FFA0D File Offset: 0x001FDC0D
+	// Token: 0x0600536F RID: 21359 RVA: 0x00200525 File Offset: 0x001FE725
 	public void CopyFrom(ProgressionValue _pv)
 	{
 		this.name = _pv.name;
@@ -186,7 +186,7 @@ public class ProgressionValue
 		this.costForNextLevel = _pv.costForNextLevel;
 	}
 
-	// Token: 0x0600534D RID: 21325 RVA: 0x001FFA33 File Offset: 0x001FDC33
+	// Token: 0x06005370 RID: 21360 RVA: 0x0020054B File Offset: 0x001FE74B
 	public void Read(BinaryReader _reader)
 	{
 		_reader.ReadByte();
@@ -195,7 +195,7 @@ public class ProgressionValue
 		this.costForNextLevel = _reader.ReadInt32();
 	}
 
-	// Token: 0x0600534E RID: 21326 RVA: 0x001FFA60 File Offset: 0x001FDC60
+	// Token: 0x06005371 RID: 21361 RVA: 0x00200578 File Offset: 0x001FE778
 	public void Write(BinaryWriter _writer, bool _IsNetwork)
 	{
 		_writer.Write(1);
@@ -204,31 +204,31 @@ public class ProgressionValue
 		_writer.Write(this.costForNextLevel);
 	}
 
-	// Token: 0x04004119 RID: 16665
+	// Token: 0x0400412D RID: 16685
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const byte Version = 1;
 
-	// Token: 0x0400411A RID: 16666
+	// Token: 0x0400412E RID: 16686
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string name;
 
-	// Token: 0x0400411B RID: 16667
+	// Token: 0x0400412F RID: 16687
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int level;
 
-	// Token: 0x0400411C RID: 16668
+	// Token: 0x04004130 RID: 16688
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int costForNextLevel;
 
-	// Token: 0x0400411D RID: 16669
+	// Token: 0x04004131 RID: 16689
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int calculatedFrame;
 
-	// Token: 0x0400411E RID: 16670
+	// Token: 0x04004132 RID: 16690
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float calculatedLevel;
 
-	// Token: 0x0400411F RID: 16671
+	// Token: 0x04004133 RID: 16691
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ProgressionClass cachedProgressionClass;
 }

@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x02000B2F RID: 2863
+// Token: 0x02000B31 RID: 2865
 public class ChunkCacheNeighborBlocks : INeighborBlockCache
 {
-	// Token: 0x060055C1 RID: 21953 RVA: 0x0020F318 File Offset: 0x0020D518
+	// Token: 0x060055E6 RID: 21990 RVA: 0x0020FF18 File Offset: 0x0020E118
 	public ChunkCacheNeighborBlocks(ChunkCacheNeighborChunks _nChunks)
 	{
 		IChunk[] array = new Chunk[9];
@@ -17,7 +17,7 @@ public class ChunkCacheNeighborBlocks : INeighborBlockCache
 		this.nChunks = _nChunks;
 	}
 
-	// Token: 0x060055C2 RID: 21954 RVA: 0x0020F374 File Offset: 0x0020D574
+	// Token: 0x060055E7 RID: 21991 RVA: 0x0020FF74 File Offset: 0x0020E174
 	public void Init(int _bX, int _bZ)
 	{
 		IChunk chunk = this.nChunks[0, 0];
@@ -40,7 +40,7 @@ public class ChunkCacheNeighborBlocks : INeighborBlockCache
 		this.chunks[8] = ((_bX < 15) ? ((_bZ < 15) ? chunk : this.nChunks[0, 1]) : ((_bZ < 15) ? this.nChunks[1, 0] : this.nChunks[1, 1]));
 	}
 
-	// Token: 0x060055C3 RID: 21955 RVA: 0x0020F570 File Offset: 0x0020D770
+	// Token: 0x060055E8 RID: 21992 RVA: 0x00210170 File Offset: 0x0020E370
 	public void Clear()
 	{
 		this.centerBX = int.MaxValue;
@@ -50,19 +50,19 @@ public class ChunkCacheNeighborBlocks : INeighborBlockCache
 		Array.Clear(this.chunks, 0, this.chunks.Length);
 	}
 
-	// Token: 0x060055C4 RID: 21956 RVA: 0x0020F5BD File Offset: 0x0020D7BD
+	// Token: 0x060055E9 RID: 21993 RVA: 0x002101BD File Offset: 0x0020E3BD
 	public IChunk GetChunk(int x, int z)
 	{
 		return this.chunks[x + 1 + (z + 1) * 3];
 	}
 
-	// Token: 0x060055C5 RID: 21957 RVA: 0x0020F5CF File Offset: 0x0020D7CF
+	// Token: 0x060055EA RID: 21994 RVA: 0x002101CF File Offset: 0x0020E3CF
 	public IChunk GetNeighborChunk(int x, int z)
 	{
 		return this.nChunks[x, z];
 	}
 
-	// Token: 0x060055C6 RID: 21958 RVA: 0x0020F5E0 File Offset: 0x0020D7E0
+	// Token: 0x060055EB RID: 21995 RVA: 0x002101E0 File Offset: 0x0020E3E0
 	public bool IsBlockInCache(int relx, int absy, int relz)
 	{
 		if (absy < 0 || absy > 255)
@@ -73,13 +73,13 @@ public class ChunkCacheNeighborBlocks : INeighborBlockCache
 		return num <= 8 && this.chunks[num] != null;
 	}
 
-	// Token: 0x060055C7 RID: 21959 RVA: 0x0020F616 File Offset: 0x0020D816
+	// Token: 0x060055EC RID: 21996 RVA: 0x00210216 File Offset: 0x0020E416
 	public Vector3i GetChunkPos(int relx, int absy, int relz)
 	{
 		return new Vector3i((this.centerBX + relx) & 15, absy, (this.centerBZ + relz) & 15);
 	}
 
-	// Token: 0x060055C8 RID: 21960 RVA: 0x0020F634 File Offset: 0x0020D834
+	// Token: 0x060055ED RID: 21997 RVA: 0x00210234 File Offset: 0x0020E434
 	public BlockValue Get(int absy)
 	{
 		if (absy < 0)
@@ -116,7 +116,7 @@ public class ChunkCacheNeighborBlocks : INeighborBlockCache
 		return blockValue2;
 	}
 
-	// Token: 0x060055C9 RID: 21961 RVA: 0x0020F700 File Offset: 0x0020D900
+	// Token: 0x060055EE RID: 21998 RVA: 0x00210300 File Offset: 0x0020E500
 	public BlockValue Get(int relx, int absy, int relz)
 	{
 		int num = relx + 1 + (relz + 1) * 3;
@@ -162,7 +162,7 @@ public class ChunkCacheNeighborBlocks : INeighborBlockCache
 		return blockValue2;
 	}
 
-	// Token: 0x060055CA RID: 21962 RVA: 0x0020F810 File Offset: 0x0020DA10
+	// Token: 0x060055EF RID: 21999 RVA: 0x00210410 File Offset: 0x0020E610
 	public byte GetStab(int relx, int absy, int relz)
 	{
 		byte b = 0;
@@ -187,7 +187,7 @@ public class ChunkCacheNeighborBlocks : INeighborBlockCache
 		return b;
 	}
 
-	// Token: 0x060055CB RID: 21963 RVA: 0x0020F8BC File Offset: 0x0020DABC
+	// Token: 0x060055F0 RID: 22000 RVA: 0x002104BC File Offset: 0x0020E6BC
 	public bool IsWater(int relx, int absy, int relz)
 	{
 		int num = relx + 1 + (relz + 1) * 3;
@@ -217,7 +217,7 @@ public class ChunkCacheNeighborBlocks : INeighborBlockCache
 		return flag;
 	}
 
-	// Token: 0x060055CC RID: 21964 RVA: 0x0020F974 File Offset: 0x0020DB74
+	// Token: 0x060055F1 RID: 22001 RVA: 0x00210574 File Offset: 0x0020E774
 	public bool IsAir(int relx, int absy, int relz)
 	{
 		int num = relx + 1 + (relz + 1) * 3;
@@ -250,37 +250,37 @@ public class ChunkCacheNeighborBlocks : INeighborBlockCache
 		return flag;
 	}
 
-	// Token: 0x060055CD RID: 21965 RVA: 0x0020FA54 File Offset: 0x0020DC54
+	// Token: 0x060055F2 RID: 22002 RVA: 0x00210654 File Offset: 0x0020E854
 	public override string ToString()
 	{
 		return string.Format("BlockCache -- Chunk Pos ({0}, {1}) -- Block Pos ({2}, {3})", new object[] { this.curChunkX, this.curChunkZ, this.centerBX, this.centerBZ });
 	}
 
-	// Token: 0x040042AD RID: 17069
+	// Token: 0x040042C1 RID: 17089
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IChunk[] chunks;
 
-	// Token: 0x040042AE RID: 17070
+	// Token: 0x040042C2 RID: 17090
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ChunkCacheNeighborChunks nChunks;
 
-	// Token: 0x040042AF RID: 17071
+	// Token: 0x040042C3 RID: 17091
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int centerBX;
 
-	// Token: 0x040042B0 RID: 17072
+	// Token: 0x040042C4 RID: 17092
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int centerBZ;
 
-	// Token: 0x040042B1 RID: 17073
+	// Token: 0x040042C5 RID: 17093
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int curChunkX;
 
-	// Token: 0x040042B2 RID: 17074
+	// Token: 0x040042C6 RID: 17094
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int curChunkZ;
 
-	// Token: 0x040042B3 RID: 17075
+	// Token: 0x040042C7 RID: 17095
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool firstException;
 }

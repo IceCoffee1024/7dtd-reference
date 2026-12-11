@@ -5,12 +5,12 @@ using System.Runtime.CompilerServices;
 using Audio;
 using UnityEngine;
 
-// Token: 0x020003CE RID: 974
+// Token: 0x020003CD RID: 973
 public class AutoTurretFireController : MonoBehaviour
 {
-	// Token: 0x1700037E RID: 894
-	// (get) Token: 0x06001D30 RID: 7472 RVA: 0x000AF7F1 File Offset: 0x000AD9F1
-	// (set) Token: 0x06001D31 RID: 7473 RVA: 0x000AF803 File Offset: 0x000ADA03
+	// Token: 0x1700037D RID: 893
+	// (get) Token: 0x06001D3A RID: 7482 RVA: 0x000AF8F5 File Offset: 0x000ADAF5
+	// (set) Token: 0x06001D3B RID: 7483 RVA: 0x000AF907 File Offset: 0x000ADB07
 	public Vector3 BlockPosition
 	{
 		get
@@ -23,9 +23,9 @@ public class AutoTurretFireController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x1700037F RID: 895
-	// (get) Token: 0x06001D32 RID: 7474 RVA: 0x000AF80C File Offset: 0x000ADA0C
-	// (set) Token: 0x06001D33 RID: 7475 RVA: 0x000AF819 File Offset: 0x000ADA19
+	// Token: 0x1700037E RID: 894
+	// (get) Token: 0x06001D3C RID: 7484 RVA: 0x000AF910 File Offset: 0x000ADB10
+	// (set) Token: 0x06001D3D RID: 7485 RVA: 0x000AF91D File Offset: 0x000ADB1D
 	public float CenteredYaw
 	{
 		get
@@ -38,9 +38,9 @@ public class AutoTurretFireController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17000380 RID: 896
-	// (get) Token: 0x06001D34 RID: 7476 RVA: 0x000AF827 File Offset: 0x000ADA27
-	// (set) Token: 0x06001D35 RID: 7477 RVA: 0x000AF834 File Offset: 0x000ADA34
+	// Token: 0x1700037F RID: 895
+	// (get) Token: 0x06001D3E RID: 7486 RVA: 0x000AF92B File Offset: 0x000ADB2B
+	// (set) Token: 0x06001D3F RID: 7487 RVA: 0x000AF938 File Offset: 0x000ADB38
 	public float CenteredPitch
 	{
 		get
@@ -53,8 +53,8 @@ public class AutoTurretFireController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17000381 RID: 897
-	// (get) Token: 0x06001D36 RID: 7478 RVA: 0x000AF842 File Offset: 0x000ADA42
+	// Token: 0x17000380 RID: 896
+	// (get) Token: 0x06001D40 RID: 7488 RVA: 0x000AF946 File Offset: 0x000ADB46
 	public float MaxDistance
 	{
 		get
@@ -63,7 +63,7 @@ public class AutoTurretFireController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06001D37 RID: 7479 RVA: 0x000AF84C File Offset: 0x000ADA4C
+	// Token: 0x06001D41 RID: 7489 RVA: 0x000AF950 File Offset: 0x000ADB50
 	public void Init(DynamicProperties _properties, AutoTurretController _atc)
 	{
 		this.atc = _atc;
@@ -216,14 +216,14 @@ public class AutoTurretFireController : MonoBehaviour
 		this.Laser.gameObject.SetActive(false);
 	}
 
-	// Token: 0x06001D38 RID: 7480 RVA: 0x000AFE6B File Offset: 0x000AE06B
+	// Token: 0x06001D42 RID: 7490 RVA: 0x000AFF6F File Offset: 0x000AE16F
 	public void OnDestroy()
 	{
 		this.OnPoweredOff();
 	}
 
-	// Token: 0x17000382 RID: 898
-	// (get) Token: 0x06001D39 RID: 7481 RVA: 0x000AFE73 File Offset: 0x000AE073
+	// Token: 0x17000381 RID: 897
+	// (get) Token: 0x06001D43 RID: 7491 RVA: 0x000AFF77 File Offset: 0x000AE177
 	public bool hasTarget
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -233,7 +233,7 @@ public class AutoTurretFireController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06001D3A RID: 7482 RVA: 0x000AFE84 File Offset: 0x000AE084
+	// Token: 0x06001D44 RID: 7492 RVA: 0x000AFF88 File Offset: 0x000AE188
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -429,7 +429,7 @@ public class AutoTurretFireController : MonoBehaviour
 		this.dispatchSoundCommandsThrottle(Time.deltaTime);
 	}
 
-	// Token: 0x06001D3B RID: 7483 RVA: 0x000B03E0 File Offset: 0x000AE5E0
+	// Token: 0x06001D45 RID: 7493 RVA: 0x000B04E4 File Offset: 0x000AE6E4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void findTarget()
 	{
@@ -496,7 +496,7 @@ public class AutoTurretFireController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06001D3C RID: 7484 RVA: 0x000B0648 File Offset: 0x000AE848
+	// Token: 0x06001D46 RID: 7494 RVA: 0x000B074C File Offset: 0x000AE94C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool shouldIgnoreTarget(Entity _target)
 	{
@@ -567,7 +567,7 @@ public class AutoTurretFireController : MonoBehaviour
 		return _target is EntityTurret || _target is EntityDrone || (_target is EntityNPC && !this.TileEntity.TargetStrangers) || (_target is EntityEnemy && !this.TileEntity.TargetZombies) || (_target is EntityAnimal && !_target.EntityClass.bIsEnemyEntity);
 	}
 
-	// Token: 0x06001D3D RID: 7485 RVA: 0x000B083C File Offset: 0x000AEA3C
+	// Token: 0x06001D47 RID: 7495 RVA: 0x000B0940 File Offset: 0x000AEB40
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool canHitEntity(ref float _yaw, ref float _pitch, out Vector3 targetPos)
 	{
@@ -593,7 +593,7 @@ public class AutoTurretFireController : MonoBehaviour
 		return false;
 	}
 
-	// Token: 0x06001D3E RID: 7486 RVA: 0x000B0930 File Offset: 0x000AEB30
+	// Token: 0x06001D48 RID: 7496 RVA: 0x000B0A34 File Offset: 0x000AEC34
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool trackTarget(Entity _target, ref float _yaw, ref float _pitch, out Vector3 _targetPos)
 	{
@@ -636,7 +636,7 @@ public class AutoTurretFireController : MonoBehaviour
 		return true;
 	}
 
-	// Token: 0x06001D3F RID: 7487 RVA: 0x000B0AE4 File Offset: 0x000AECE4
+	// Token: 0x06001D49 RID: 7497 RVA: 0x000B0BE8 File Offset: 0x000AEDE8
 	public void PlayerFire(bool buttonPressed)
 	{
 		if (this.state == AutoTurretFireController.TurretState.Awake)
@@ -662,7 +662,7 @@ public class AutoTurretFireController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06001D40 RID: 7488 RVA: 0x000B0B6C File Offset: 0x000AED6C
+	// Token: 0x06001D4A RID: 7498 RVA: 0x000B0C70 File Offset: 0x000AEE70
 	public void Fire()
 	{
 		ItemClass itemClass = null;
@@ -720,14 +720,14 @@ public class AutoTurretFireController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06001D41 RID: 7489 RVA: 0x000B0E28 File Offset: 0x000AF028
+	// Token: 0x06001D4B RID: 7499 RVA: 0x000B0F2C File Offset: 0x000AF12C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float GetRange(ItemValue _itemValue)
 	{
 		return EffectManager.GetValue(PassiveEffects.MaxRange, _itemValue, this.maxDistance, null, null, FastTags<TagGroup.Global>.none, true, true, true, true, true, 1, true, false);
 	}
 
-	// Token: 0x06001D42 RID: 7490 RVA: 0x000B0E54 File Offset: 0x000AF054
+	// Token: 0x06001D4C RID: 7500 RVA: 0x000B0F58 File Offset: 0x000AF158
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector2 getSpread(ItemValue _itemValue)
 	{
@@ -736,14 +736,14 @@ public class AutoTurretFireController : MonoBehaviour
 		return new Vector2(value, value2);
 	}
 
-	// Token: 0x06001D43 RID: 7491 RVA: 0x000B0EB8 File Offset: 0x000AF0B8
+	// Token: 0x06001D4D RID: 7501 RVA: 0x000B0FBC File Offset: 0x000AF1BC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float GetDamageEntity(ItemValue _itemValue)
 	{
 		return EffectManager.GetValue(PassiveEffects.EntityDamage, _itemValue, (float)this.entityDamage, null, null, FastTags<TagGroup.Global>.none, true, true, true, true, true, 1, true, false);
 	}
 
-	// Token: 0x06001D44 RID: 7492 RVA: 0x000B0EE4 File Offset: 0x000AF0E4
+	// Token: 0x06001D4E RID: 7502 RVA: 0x000B0FE8 File Offset: 0x000AF1E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float GetDamageBlock(ItemValue _itemValue, BlockValue _blockValue)
 	{
@@ -753,7 +753,7 @@ public class AutoTurretFireController : MonoBehaviour
 		return Utils.FastMin((float)_blockValue.Block.blockMaterial.MaxIncomingDamage, value);
 	}
 
-	// Token: 0x06001D45 RID: 7493 RVA: 0x000B0F3E File Offset: 0x000AF13E
+	// Token: 0x06001D4F RID: 7503 RVA: 0x000B1042 File Offset: 0x000AF242
 	public void OnPoweredOff()
 	{
 		this.broadcastStop(this.targetingSound);
@@ -762,21 +762,21 @@ public class AutoTurretFireController : MonoBehaviour
 		this.dispatchSoundCommands();
 	}
 
-	// Token: 0x06001D46 RID: 7494 RVA: 0x000B0F6A File Offset: 0x000AF16A
+	// Token: 0x06001D50 RID: 7504 RVA: 0x000B106E File Offset: 0x000AF26E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void broadcastPlay(string name)
 	{
 		this.broadcastSoundAction(name, true);
 	}
 
-	// Token: 0x06001D47 RID: 7495 RVA: 0x000B0F74 File Offset: 0x000AF174
+	// Token: 0x06001D51 RID: 7505 RVA: 0x000B1078 File Offset: 0x000AF278
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void broadcastStop(string name)
 	{
 		this.broadcastSoundAction(name, false);
 	}
 
-	// Token: 0x06001D48 RID: 7496 RVA: 0x000B0F7E File Offset: 0x000AF17E
+	// Token: 0x06001D52 RID: 7506 RVA: 0x000B1082 File Offset: 0x000AF282
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void broadcastSoundAction(string name, bool play)
 	{
@@ -786,7 +786,7 @@ public class AutoTurretFireController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06001D49 RID: 7497 RVA: 0x000B0F98 File Offset: 0x000AF198
+	// Token: 0x06001D53 RID: 7507 RVA: 0x000B109C File Offset: 0x000AF29C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void dispatchSoundCommands()
 	{
@@ -804,7 +804,7 @@ public class AutoTurretFireController : MonoBehaviour
 		this.soundCommandDictionary.Clear();
 	}
 
-	// Token: 0x06001D4A RID: 7498 RVA: 0x000B1024 File Offset: 0x000AF224
+	// Token: 0x06001D54 RID: 7508 RVA: 0x000B1128 File Offset: 0x000AF328
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void dispatchSoundCommandsThrottle(float deltaTime)
 	{
@@ -816,7 +816,7 @@ public class AutoTurretFireController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06001D4C RID: 7500 RVA: 0x000B1100 File Offset: 0x000AF300
+	// Token: 0x06001D56 RID: 7510 RVA: 0x000B1204 File Offset: 0x000AF404
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 <Fire>g__fireSingleDirectionBullet|73_0(GameRandom _random, ItemValue _ammo, Ray ray, Vector3 _turretLookDirection, Vector2 _localSpread, float range, int penCount, int blockPenFactor)
@@ -887,291 +887,291 @@ public class AutoTurretFireController : MonoBehaviour
 		return ray.direction;
 	}
 
-	// Token: 0x04001316 RID: 4886
+	// Token: 0x04001319 RID: 4889
 	public bool IsOn;
 
-	// Token: 0x04001317 RID: 4887
+	// Token: 0x0400131A RID: 4890
 	public Transform Cone;
 
-	// Token: 0x04001318 RID: 4888
+	// Token: 0x0400131B RID: 4891
 	public Transform Laser;
 
-	// Token: 0x04001319 RID: 4889
-	public Transform Muzzle;
-
-	// Token: 0x0400131A RID: 4890
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Vector3 blockPos;
-
-	// Token: 0x0400131B RID: 4891
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public const float baseConeYaw = 22.5f;
-
 	// Token: 0x0400131C RID: 4892
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public const float baseConePitch = 22.5f;
+	public Transform Muzzle;
 
 	// Token: 0x0400131D RID: 4893
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const float baseConeDistance = 5.25f;
+	public Vector3 blockPos;
 
 	// Token: 0x0400131E RID: 4894
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float fireRateMax = 0.25f;
+	public const float baseConeYaw = 22.5f;
 
 	// Token: 0x0400131F RID: 4895
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float findTargetDelayMax = 0.5f;
+	public const float baseConePitch = 22.5f;
 
 	// Token: 0x04001320 RID: 4896
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float maxDistance;
+	public const float baseConeDistance = 5.25f;
 
 	// Token: 0x04001321 RID: 4897
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public int entityDamage;
+	public float fireRateMax = 0.25f;
 
 	// Token: 0x04001322 RID: 4898
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public int blockDamage;
+	public float findTargetDelayMax = 0.5f;
 
 	// Token: 0x04001323 RID: 4899
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public int rayCount;
+	public float maxDistance;
 
 	// Token: 0x04001324 RID: 4900
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public int raySpread;
+	public int entityDamage;
 
 	// Token: 0x04001325 RID: 4901
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float wakeUpTime;
+	public int blockDamage;
 
 	// Token: 0x04001326 RID: 4902
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float wakeUpTimeMax = 0.6522f;
+	public int rayCount;
 
 	// Token: 0x04001327 RID: 4903
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float fallAsleepTime;
+	public int raySpread;
 
 	// Token: 0x04001328 RID: 4904
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float fallAsleepTimeMax = 10f;
+	public float wakeUpTime;
 
 	// Token: 0x04001329 RID: 4905
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public int burstRoundCount;
+	public float wakeUpTimeMax = 0.6522f;
 
 	// Token: 0x0400132A RID: 4906
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public int burstRoundCountMax = 20;
+	public float fallAsleepTime;
 
 	// Token: 0x0400132B RID: 4907
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float burstFireRate;
+	public float fallAsleepTimeMax = 10f;
 
 	// Token: 0x0400132C RID: 4908
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float burstFireRateMax = 0.1f;
+	public int burstRoundCount;
 
 	// Token: 0x0400132D RID: 4909
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float coolOffTime;
+	public int burstRoundCountMax = 20;
 
 	// Token: 0x0400132E RID: 4910
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float coolOffTimeMax = 2f;
+	public float burstFireRate;
 
 	// Token: 0x0400132F RID: 4911
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float overshootTime;
+	public float burstFireRateMax = 0.1f;
 
 	// Token: 0x04001330 RID: 4912
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float overshootTimeMax = 0.5f;
+	public float coolOffTime;
 
 	// Token: 0x04001331 RID: 4913
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float retargetSoundTime;
+	public float coolOffTimeMax = 2f;
 
 	// Token: 0x04001332 RID: 4914
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float retargetSoundTimeMax = 0.874f;
+	public float overshootTime;
 
 	// Token: 0x04001333 RID: 4915
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Bounds targetingBounds;
+	public float overshootTimeMax = 0.5f;
 
 	// Token: 0x04001334 RID: 4916
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public AutoTurretFireController.TurretState state;
+	public float retargetSoundTime;
 
 	// Token: 0x04001335 RID: 4917
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public string fireSound;
+	public float retargetSoundTimeMax = 0.874f;
 
 	// Token: 0x04001336 RID: 4918
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public string wakeUpSound;
+	public Bounds targetingBounds;
 
 	// Token: 0x04001337 RID: 4919
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public string overheatSound;
+	public AutoTurretFireController.TurretState state;
 
 	// Token: 0x04001338 RID: 4920
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public string targetingSound;
+	public string fireSound;
 
 	// Token: 0x04001339 RID: 4921
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public string idleSound;
+	public string wakeUpSound;
 
 	// Token: 0x0400133A RID: 4922
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public string muzzleFireParticle;
+	public string overheatSound;
 
 	// Token: 0x0400133B RID: 4923
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public string muzzleSmokeParticle;
+	public string targetingSound;
 
 	// Token: 0x0400133C RID: 4924
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public string ammoItemName;
+	public string idleSound;
 
 	// Token: 0x0400133D RID: 4925
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public DamageMultiplier damageMultiplier;
+	public string muzzleFireParticle;
 
 	// Token: 0x0400133E RID: 4926
-	public List<string> buffActions;
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public string muzzleSmokeParticle;
 
 	// Token: 0x0400133F RID: 4927
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Vector2 yawRange;
+	public string ammoItemName;
 
 	// Token: 0x04001340 RID: 4928
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Vector2 pitchRange;
+	public DamageMultiplier damageMultiplier;
 
 	// Token: 0x04001341 RID: 4929
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Vector2 spread;
+	public List<string> buffActions;
 
 	// Token: 0x04001342 RID: 4930
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float fireRate = -1f;
+	public Vector2 yawRange;
 
 	// Token: 0x04001343 RID: 4931
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float findTargetDelay;
+	public Vector2 pitchRange;
 
 	// Token: 0x04001344 RID: 4932
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public EntityAlive currentEntityTarget;
+	public Vector2 spread;
 
 	// Token: 0x04001345 RID: 4933
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public AutoTurretController atc;
+	public float fireRate = -1f;
 
 	// Token: 0x04001346 RID: 4934
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public AutoTurretFireController.TurretEntitySorter sorter;
+	public float findTargetDelay;
 
 	// Token: 0x04001347 RID: 4935
-	public TileEntityPoweredRangedTrap TileEntity;
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public EntityAlive currentEntityTarget;
 
 	// Token: 0x04001348 RID: 4936
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public CollisionParticleController waterCollisionParticles = new CollisionParticleController();
+	public AutoTurretController atc;
 
 	// Token: 0x04001349 RID: 4937
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const float cTimeBetweenSoundDispatch = 1f;
+	public AutoTurretFireController.TurretEntitySorter sorter;
 
 	// Token: 0x0400134A RID: 4938
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float timeSinceDispatchSounds;
+	public TileEntityPoweredRangedTrap TileEntity;
 
 	// Token: 0x0400134B RID: 4939
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Dictionary<string, bool> soundCommandDictionary = new Dictionary<string, bool>();
+	public CollisionParticleController waterCollisionParticles = new CollisionParticleController();
 
 	// Token: 0x0400134C RID: 4940
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
+	public const float cTimeBetweenSoundDispatch = 1f;
+
+	// Token: 0x0400134D RID: 4941
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float timeSinceDispatchSounds;
+
+	// Token: 0x0400134E RID: 4942
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Dictionary<string, bool> soundCommandDictionary = new Dictionary<string, bool>();
+
+	// Token: 0x0400134F RID: 4943
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
 	public List<string> soundsPlayOrder = new List<string>();
 
-	// Token: 0x020003CF RID: 975
+	// Token: 0x020003CE RID: 974
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum TurretState
 	{
-		// Token: 0x0400134E RID: 4942
+		// Token: 0x04001351 RID: 4945
 		Asleep,
-		// Token: 0x0400134F RID: 4943
+		// Token: 0x04001352 RID: 4946
 		Awake,
-		// Token: 0x04001350 RID: 4944
+		// Token: 0x04001353 RID: 4947
 		Overheated
 	}
 
-	// Token: 0x020003D0 RID: 976
+	// Token: 0x020003CF RID: 975
 	public class TurretEntitySorter : IComparer<Entity>
 	{
-		// Token: 0x06001D4D RID: 7501 RVA: 0x000B1456 File Offset: 0x000AF656
+		// Token: 0x06001D57 RID: 7511 RVA: 0x000B155A File Offset: 0x000AF75A
 		public TurretEntitySorter(Vector3 _self)
 		{
 			this.self = _self;
 		}
 
-		// Token: 0x06001D4E RID: 7502 RVA: 0x000B1468 File Offset: 0x000AF668
+		// Token: 0x06001D58 RID: 7512 RVA: 0x000B156C File Offset: 0x000AF76C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int isNearer(Entity _e, Entity _other)
 		{
@@ -1188,20 +1188,20 @@ public class AutoTurretFireController : MonoBehaviour
 			return 0;
 		}
 
-		// Token: 0x06001D4F RID: 7503 RVA: 0x000B14A8 File Offset: 0x000AF6A8
+		// Token: 0x06001D59 RID: 7513 RVA: 0x000B15AC File Offset: 0x000AF7AC
 		public int Compare(Entity _obj1, Entity _obj2)
 		{
 			return this.isNearer(_obj1, _obj2);
 		}
 
-		// Token: 0x06001D50 RID: 7504 RVA: 0x000B14B4 File Offset: 0x000AF6B4
+		// Token: 0x06001D5A RID: 7514 RVA: 0x000B15B8 File Offset: 0x000AF7B8
 		public float DistanceSqr(Vector3 pointA, Vector3 pointB)
 		{
 			Vector3 vector = pointA - pointB;
 			return vector.x * vector.x + vector.y * vector.y + vector.z * vector.z;
 		}
 
-		// Token: 0x04001351 RID: 4945
+		// Token: 0x04001354 RID: 4948
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Vector3 self;
 	}

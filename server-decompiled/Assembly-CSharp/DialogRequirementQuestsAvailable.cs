@@ -2,12 +2,12 @@
 using SandboxOptions;
 using UnityEngine.Scripting;
 
-// Token: 0x020002FD RID: 765
+// Token: 0x020002FC RID: 764
 [Preserve]
 public class DialogRequirementQuestsAvailable : BaseDialogRequirement
 {
-	// Token: 0x1700026B RID: 619
-	// (get) Token: 0x060015B2 RID: 5554 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x1700026A RID: 618
+	// (get) Token: 0x060015BC RID: 5564 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override BaseDialogRequirement.RequirementTypes RequirementType
 	{
 		get
@@ -16,13 +16,13 @@ public class DialogRequirementQuestsAvailable : BaseDialogRequirement
 		}
 	}
 
-	// Token: 0x060015B3 RID: 5555 RVA: 0x000321FF File Offset: 0x000303FF
+	// Token: 0x060015BD RID: 5565 RVA: 0x00032197 File Offset: 0x00030397
 	public override string GetRequiredDescription(EntityPlayer player)
 	{
 		return "";
 	}
 
-	// Token: 0x060015B4 RID: 5556 RVA: 0x000817B0 File Offset: 0x0007F9B0
+	// Token: 0x060015BE RID: 5566 RVA: 0x000818A4 File Offset: 0x0007FAA4
 	public override bool CheckRequirement(EntityPlayer player, EntityNPC talkingTo)
 	{
 		LocalPlayerUI uiforPlayer = LocalPlayerUI.GetUIForPlayer(GameManager.Instance.World.GetPrimaryPlayer());
@@ -47,7 +47,7 @@ public class DialogRequirementQuestsAvailable : BaseDialogRequirement
 		return flag;
 	}
 
-	// Token: 0x04000E9F RID: 3743
+	// Token: 0x04000EA2 RID: 3746
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static FastTags<TagGroup.Global> introtag = FastTags<TagGroup.Global>.Parse("introquest");
 }

@@ -3,41 +3,41 @@ using System.Collections;
 using System.Globalization;
 using UnityEngine;
 
-// Token: 0x02000976 RID: 2422
+// Token: 0x02000977 RID: 2423
 public abstract class BaseQuestAction
 {
-	// Token: 0x17000791 RID: 1937
-	// (get) Token: 0x06004638 RID: 17976 RVA: 0x001BF4AB File Offset: 0x001BD6AB
-	// (set) Token: 0x06004639 RID: 17977 RVA: 0x001BF4B3 File Offset: 0x001BD6B3
+	// Token: 0x17000790 RID: 1936
+	// (get) Token: 0x06004657 RID: 18007 RVA: 0x001BFE93 File Offset: 0x001BE093
+	// (set) Token: 0x06004658 RID: 18008 RVA: 0x001BFE9B File Offset: 0x001BE09B
 	public Quest OwnerQuest { get; set; }
 
-	// Token: 0x17000792 RID: 1938
-	// (get) Token: 0x0600463A RID: 17978 RVA: 0x001BF4BC File Offset: 0x001BD6BC
-	// (set) Token: 0x0600463B RID: 17979 RVA: 0x001BF4C4 File Offset: 0x001BD6C4
+	// Token: 0x17000791 RID: 1937
+	// (get) Token: 0x06004659 RID: 18009 RVA: 0x001BFEA4 File Offset: 0x001BE0A4
+	// (set) Token: 0x0600465A RID: 18010 RVA: 0x001BFEAC File Offset: 0x001BE0AC
 	public QuestClass Owner { get; set; }
 
-	// Token: 0x17000793 RID: 1939
-	// (get) Token: 0x0600463C RID: 17980 RVA: 0x001BF4CD File Offset: 0x001BD6CD
-	// (set) Token: 0x0600463D RID: 17981 RVA: 0x001BF4D5 File Offset: 0x001BD6D5
+	// Token: 0x17000792 RID: 1938
+	// (get) Token: 0x0600465B RID: 18011 RVA: 0x001BFEB5 File Offset: 0x001BE0B5
+	// (set) Token: 0x0600465C RID: 18012 RVA: 0x001BFEBD File Offset: 0x001BE0BD
 	public int Phase { get; set; }
 
-	// Token: 0x17000794 RID: 1940
-	// (get) Token: 0x0600463E RID: 17982 RVA: 0x001BF4DE File Offset: 0x001BD6DE
-	// (set) Token: 0x0600463F RID: 17983 RVA: 0x001BF4E6 File Offset: 0x001BD6E6
+	// Token: 0x17000793 RID: 1939
+	// (get) Token: 0x0600465D RID: 18013 RVA: 0x001BFEC6 File Offset: 0x001BE0C6
+	// (set) Token: 0x0600465E RID: 18014 RVA: 0x001BFECE File Offset: 0x001BE0CE
 	public float Delay { get; set; }
 
-	// Token: 0x17000795 RID: 1941
-	// (get) Token: 0x06004640 RID: 17984 RVA: 0x001BF4EF File Offset: 0x001BD6EF
-	// (set) Token: 0x06004641 RID: 17985 RVA: 0x001BF4F7 File Offset: 0x001BD6F7
+	// Token: 0x17000794 RID: 1940
+	// (get) Token: 0x0600465F RID: 18015 RVA: 0x001BFED7 File Offset: 0x001BE0D7
+	// (set) Token: 0x06004660 RID: 18016 RVA: 0x001BFEDF File Offset: 0x001BE0DF
 	public bool OnComplete { get; set; }
 
-	// Token: 0x06004642 RID: 17986 RVA: 0x001BF500 File Offset: 0x001BD700
+	// Token: 0x06004661 RID: 18017 RVA: 0x001BFEE8 File Offset: 0x001BE0E8
 	public BaseQuestAction()
 	{
 		this.Phase = 1;
 	}
 
-	// Token: 0x06004643 RID: 17987 RVA: 0x001BF50F File Offset: 0x001BD70F
+	// Token: 0x06004662 RID: 18018 RVA: 0x001BFEF7 File Offset: 0x001BE0F7
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void CopyValues(BaseQuestAction action)
 	{
@@ -48,17 +48,17 @@ public abstract class BaseQuestAction
 		action.OnComplete = this.OnComplete;
 	}
 
-	// Token: 0x06004644 RID: 17988 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06004663 RID: 18019 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void SetupAction()
 	{
 	}
 
-	// Token: 0x06004645 RID: 17989 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06004664 RID: 18020 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void PerformAction(Quest ownerQuest)
 	{
 	}
 
-	// Token: 0x06004646 RID: 17990 RVA: 0x001BF54D File Offset: 0x001BD74D
+	// Token: 0x06004665 RID: 18021 RVA: 0x001BFF35 File Offset: 0x001BE135
 	public void HandlePerformAction()
 	{
 		if (this.Delay == 0f)
@@ -69,7 +69,7 @@ public abstract class BaseQuestAction
 		GameManager.Instance.StartCoroutine(this.PerformActionLater());
 	}
 
-	// Token: 0x06004647 RID: 17991 RVA: 0x001BF57A File Offset: 0x001BD77A
+	// Token: 0x06004666 RID: 18022 RVA: 0x001BFF62 File Offset: 0x001BE162
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public IEnumerator PerformActionLater()
 	{
@@ -81,20 +81,20 @@ public abstract class BaseQuestAction
 		yield break;
 	}
 
-	// Token: 0x06004648 RID: 17992 RVA: 0x001BF589 File Offset: 0x001BD789
+	// Token: 0x06004667 RID: 18023 RVA: 0x001BFF71 File Offset: 0x001BE171
 	public virtual void HandleVariables()
 	{
 		this.ID = this.OwnerQuest.ParseVariable(this.ID);
 		this.Value = this.OwnerQuest.ParseVariable(this.Value);
 	}
 
-	// Token: 0x06004649 RID: 17993 RVA: 0x000200DA File Offset: 0x0001E2DA
+	// Token: 0x06004668 RID: 18024 RVA: 0x0001FF22 File Offset: 0x0001E122
 	public virtual BaseQuestAction Clone()
 	{
 		return null;
 	}
 
-	// Token: 0x0600464A RID: 17994 RVA: 0x001BF5BC File Offset: 0x001BD7BC
+	// Token: 0x06004669 RID: 18025 RVA: 0x001BFFA4 File Offset: 0x001BE1A4
 	public virtual void ParseProperties(DynamicProperties properties)
 	{
 		this.Properties = properties;
@@ -125,27 +125,27 @@ public abstract class BaseQuestAction
 		}
 	}
 
-	// Token: 0x040038DA RID: 14554
+	// Token: 0x040038EC RID: 14572
 	public static string PropID = "id";
 
-	// Token: 0x040038DB RID: 14555
+	// Token: 0x040038ED RID: 14573
 	public static string PropValue = "value";
 
-	// Token: 0x040038DC RID: 14556
+	// Token: 0x040038EE RID: 14574
 	public static string PropPhase = "phase";
 
-	// Token: 0x040038DD RID: 14557
+	// Token: 0x040038EF RID: 14575
 	public static string PropDelay = "delay";
 
-	// Token: 0x040038DE RID: 14558
+	// Token: 0x040038F0 RID: 14576
 	public static string PropOnComplete = "on_complete";
 
-	// Token: 0x040038DF RID: 14559
+	// Token: 0x040038F1 RID: 14577
 	public string ID;
 
-	// Token: 0x040038E0 RID: 14560
+	// Token: 0x040038F2 RID: 14578
 	public string Value;
 
-	// Token: 0x040038E6 RID: 14566
+	// Token: 0x040038F8 RID: 14584
 	public DynamicProperties Properties;
 }

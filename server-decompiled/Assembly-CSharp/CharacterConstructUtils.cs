@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using GearVariants;
+using SDCS;
 using UnityEngine;
 using UnityEngine.Animations;
 using UnityEngine.Animations.Rigging;
@@ -15,6 +16,13 @@ public static class CharacterConstructUtils
 	{
 		GameObject gameObject = global::UnityEngine.Object.Instantiate<GameObject>(sourceObj, parentObj.transform);
 		gameObject.name = sourceObj.name;
+		SkinToneTable skinToneTable = DataLoader.LoadAsset<SkinToneTable>(CharacterConstructUtils.skinToneTableLoc, false);
+		if (skinToneTable == null)
+		{
+			Log.Warning("CharacterConstructUtils::skin tone table not found at " + CharacterConstructUtils.skinToneTableLoc);
+		}
+		Color color = default(Color);
+		bool flag = skinToneTable != null && CharacterConstructUtils.archetype != null && skinToneTable.TryGetTone(CharacterConstructUtils.archetype, out color);
 		gameObject.GetComponentsInChildren<SkinnedMeshRenderer>(CharacterConstructUtils.tempSMRs);
 		foreach (SkinnedMeshRenderer skinnedMeshRenderer in CharacterConstructUtils.tempSMRs)
 		{
@@ -23,28 +31,14 @@ public static class CharacterConstructUtils
 			skinnedMeshRenderer.rootBone = CharacterConstructUtils.Find<string, Transform>(boneCatalog, skinnedMeshRenderer.rootBone.name);
 			skinnedMeshRenderer.updateWhenOffscreen = true;
 			Material[] sharedMaterials = skinnedMeshRenderer.sharedMaterials;
-			for (int i = 0; i < sharedMaterials.Length; i++)
+			if (flag)
 			{
-				if (sharedMaterials[i] && sharedMaterials[i].HasColor("_Tint"))
+				for (int i = 0; i < sharedMaterials.Length; i++)
 				{
-					string name2 = sharedMaterials[i].name;
-					Material material = null;
-					if (name2.Contains("_Body"))
-					{
-						material = DataLoader.LoadAsset<Material>(CharacterConstructUtils.baseBodyMatLoc, false);
-					}
-					else if (name2.Contains("_Head"))
-					{
-						material = DataLoader.LoadAsset<Material>(CharacterConstructUtils.baseHeadMatLoc, false);
-					}
-					else if (name2.Contains("_Hand"))
-					{
-						material = DataLoader.LoadAsset<Material>(CharacterConstructUtils.baseHandsMatLoc, false);
-					}
-					if (material != null && material.HasColor("_Tint"))
+					if (sharedMaterials[i] && skinToneTable.IsTintable(sharedMaterials[i]))
 					{
 						sharedMaterials[i] = new Material(sharedMaterials[i]);
-						sharedMaterials[i].SetColor("_Tint", material.GetColor("_Tint"));
+						sharedMaterials[i].SetColor(SkinToneTable.TintPropertyId, color);
 					}
 				}
 			}
@@ -65,7 +59,7 @@ public static class CharacterConstructUtils
 		return gameObject;
 	}
 
-	// Token: 0x060000D1 RID: 209 RVA: 0x00009788 File Offset: 0x00007988
+	// Token: 0x060000D1 RID: 209 RVA: 0x0000973C File Offset: 0x0000793C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static HashSet<string> CollectRequiredNamesForSlot(Transform root, Transform slotSubRoot)
 	{
@@ -151,7 +145,7 @@ public static class CharacterConstructUtils
 		return CharacterConstructUtils.BuildAllowedWithAncestors(root, hashSet);
 	}
 
-	// Token: 0x060000D2 RID: 210 RVA: 0x00009A2C File Offset: 0x00007C2C
+	// Token: 0x060000D2 RID: 210 RVA: 0x000099E0 File Offset: 0x00007BE0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Dictionary<string, Transform> MapSourceByName(Transform sourceOrigin)
 	{
@@ -161,7 +155,7 @@ public static class CharacterConstructUtils
 		return CS$<>8__locals1.map;
 	}
 
-	// Token: 0x060000D3 RID: 211 RVA: 0x00009A58 File Offset: 0x00007C58
+	// Token: 0x060000D3 RID: 211 RVA: 0x00009A0C File Offset: 0x00007C0C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static HashSet<string> BuildAllowedWithAncestors(Transform sourceOrigin, HashSet<string> allowedBones)
 	{
@@ -187,7 +181,7 @@ public static class CharacterConstructUtils
 		return hashSet;
 	}
 
-	// Token: 0x060000D4 RID: 212 RVA: 0x00009AF4 File Offset: 0x00007CF4
+	// Token: 0x060000D4 RID: 212 RVA: 0x00009AA8 File Offset: 0x00007CA8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void AddRequiredChildren(Transform sourceT, Transform targetT, SDCSUtils.TransformCatalog catalog, HashSet<string> allowedBones, AuxBoneTracker auxBoneTracker = null)
 	{
@@ -231,7 +225,7 @@ public static class CharacterConstructUtils
 		}
 	}
 
-	// Token: 0x060000D5 RID: 213 RVA: 0x00009C40 File Offset: 0x00007E40
+	// Token: 0x060000D5 RID: 213 RVA: 0x00009BF4 File Offset: 0x00007DF4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void SetupRigConstraints(RigBuilder rigBuilder, Transform sourceRootT, Transform targetRootT, SDCSUtils.TransformCatalog catalog, HashSet<string> allowedBones)
 	{
@@ -273,7 +267,7 @@ public static class CharacterConstructUtils
 		}
 	}
 
-	// Token: 0x060000D6 RID: 214 RVA: 0x00009E38 File Offset: 0x00008038
+	// Token: 0x060000D6 RID: 214 RVA: 0x00009DEC File Offset: 0x00007FEC
 	public static void MatchRigs(Transform source, Transform target, SDCSUtils.TransformCatalog catalog, HashSet<string> allowedBones)
 	{
 		Transform transform = source.Find("Origin");
@@ -290,7 +284,7 @@ public static class CharacterConstructUtils
 		CharacterConstructUtils.AddRequiredChildren(transform, transform2, catalog, allowedBones, auxBoneTracker);
 	}
 
-	// Token: 0x060000D7 RID: 215 RVA: 0x00009EA4 File Offset: 0x000080A4
+	// Token: 0x060000D7 RID: 215 RVA: 0x00009E58 File Offset: 0x00008058
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void TransferCharacterJoint(Transform source, GameObject newBone, SDCSUtils.TransformCatalog transformCatalog)
 	{
@@ -303,7 +297,7 @@ public static class CharacterConstructUtils
 		}
 	}
 
-	// Token: 0x060000D8 RID: 216 RVA: 0x00009EFC File Offset: 0x000080FC
+	// Token: 0x060000D8 RID: 216 RVA: 0x00009EB0 File Offset: 0x000080B0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Transform[] TranslateTransforms(Transform[] transforms, SDCSUtils.TransformCatalog transformCatalog)
 	{
@@ -322,7 +316,7 @@ public static class CharacterConstructUtils
 		return transforms;
 	}
 
-	// Token: 0x060000D9 RID: 217 RVA: 0x00009F40 File Offset: 0x00008140
+	// Token: 0x060000D9 RID: 217 RVA: 0x00009EF4 File Offset: 0x000080F4
 	public static TValue Find<TKey, TValue>(Dictionary<TKey, TValue> source, TKey key)
 	{
 		TValue tvalue;
@@ -331,7 +325,7 @@ public static class CharacterConstructUtils
 	}
 
 	// Token: 0x1700000A RID: 10
-	// (get) Token: 0x060000DA RID: 218 RVA: 0x00009F58 File Offset: 0x00008158
+	// (get) Token: 0x060000DA RID: 218 RVA: 0x00009F0C File Offset: 0x0000810C
 	public static string baseBodyLoc
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -349,7 +343,7 @@ public static class CharacterConstructUtils
 	}
 
 	// Token: 0x1700000B RID: 11
-	// (get) Token: 0x060000DB RID: 219 RVA: 0x00009F98 File Offset: 0x00008198
+	// (get) Token: 0x060000DB RID: 219 RVA: 0x00009F4C File Offset: 0x0000814C
 	public static string baseHeadLoc
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -373,7 +367,7 @@ public static class CharacterConstructUtils
 	}
 
 	// Token: 0x1700000C RID: 12
-	// (get) Token: 0x060000DC RID: 220 RVA: 0x0000A040 File Offset: 0x00008240
+	// (get) Token: 0x060000DC RID: 220 RVA: 0x00009FF4 File Offset: 0x000081F4
 	public static string baseHairLoc
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -393,7 +387,7 @@ public static class CharacterConstructUtils
 	}
 
 	// Token: 0x1700000D RID: 13
-	// (get) Token: 0x060000DD RID: 221 RVA: 0x0000A0B0 File Offset: 0x000082B0
+	// (get) Token: 0x060000DD RID: 221 RVA: 0x0000A064 File Offset: 0x00008264
 	public static string baseMustacheLoc
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -413,7 +407,7 @@ public static class CharacterConstructUtils
 	}
 
 	// Token: 0x1700000E RID: 14
-	// (get) Token: 0x060000DE RID: 222 RVA: 0x0000A120 File Offset: 0x00008320
+	// (get) Token: 0x060000DE RID: 222 RVA: 0x0000A0D4 File Offset: 0x000082D4
 	public static string baseChopsLoc
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -433,7 +427,7 @@ public static class CharacterConstructUtils
 	}
 
 	// Token: 0x1700000F RID: 15
-	// (get) Token: 0x060000DF RID: 223 RVA: 0x0000A190 File Offset: 0x00008390
+	// (get) Token: 0x060000DF RID: 223 RVA: 0x0000A144 File Offset: 0x00008344
 	public static string baseBeardLoc
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -453,7 +447,7 @@ public static class CharacterConstructUtils
 	}
 
 	// Token: 0x17000010 RID: 16
-	// (get) Token: 0x060000E0 RID: 224 RVA: 0x0000A1FE File Offset: 0x000083FE
+	// (get) Token: 0x060000E0 RID: 224 RVA: 0x0000A1B2 File Offset: 0x000083B2
 	public static string baseHairColorLoc
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -464,7 +458,7 @@ public static class CharacterConstructUtils
 	}
 
 	// Token: 0x17000011 RID: 17
-	// (get) Token: 0x060000E1 RID: 225 RVA: 0x0000A205 File Offset: 0x00008405
+	// (get) Token: 0x060000E1 RID: 225 RVA: 0x0000A1B9 File Offset: 0x000083B9
 	public static string baseEyeColorMatLoc
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -475,31 +469,7 @@ public static class CharacterConstructUtils
 	}
 
 	// Token: 0x17000012 RID: 18
-	// (get) Token: 0x060000E2 RID: 226 RVA: 0x0000A220 File Offset: 0x00008420
-	public static string baseBodyMatLoc
-	{
-		[PublicizedFrom(EAccessModifier.Private)]
-		get
-		{
-			return string.Concat(new string[]
-			{
-				"@:Entities/Player/",
-				CharacterConstructUtils.archetype.Sex,
-				"/Heads/",
-				CharacterConstructUtils.archetype.Race,
-				"/",
-				CharacterConstructUtils.archetype.Variant.ToString("00"),
-				"/Materials/player",
-				CharacterConstructUtils.archetype.Sex,
-				CharacterConstructUtils.archetype.Race,
-				CharacterConstructUtils.archetype.Variant.ToString("00"),
-				"_Body.mat"
-			});
-		}
-	}
-
-	// Token: 0x17000013 RID: 19
-	// (get) Token: 0x060000E3 RID: 227 RVA: 0x0000A2C8 File Offset: 0x000084C8
+	// (get) Token: 0x060000E2 RID: 226 RVA: 0x0000A1D4 File Offset: 0x000083D4
 	public static string baseHeadMatLoc
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -522,32 +492,19 @@ public static class CharacterConstructUtils
 		}
 	}
 
-	// Token: 0x17000014 RID: 20
-	// (get) Token: 0x060000E4 RID: 228 RVA: 0x0000A370 File Offset: 0x00008570
-	public static string baseHandsMatLoc
+	// Token: 0x17000013 RID: 19
+	// (get) Token: 0x060000E3 RID: 227 RVA: 0x0000A279 File Offset: 0x00008479
+	public static string skinToneTableLoc
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
 		get
 		{
-			return string.Concat(new string[]
-			{
-				"@:Entities/Player/",
-				CharacterConstructUtils.archetype.Sex,
-				"/Heads/",
-				CharacterConstructUtils.archetype.Race,
-				"/",
-				CharacterConstructUtils.archetype.Variant.ToString("00"),
-				"/Materials/player",
-				CharacterConstructUtils.archetype.Sex,
-				CharacterConstructUtils.archetype.Race,
-				CharacterConstructUtils.archetype.Variant.ToString("00"),
-				"_Hand.mat"
-			});
+			return "@:Entities/Player/Common/SkinToneTable.asset";
 		}
 	}
 
-	// Token: 0x17000015 RID: 21
-	// (get) Token: 0x060000E5 RID: 229 RVA: 0x0000A415 File Offset: 0x00008615
+	// Token: 0x17000014 RID: 20
+	// (get) Token: 0x060000E4 RID: 228 RVA: 0x0000A280 File Offset: 0x00008480
 	public static string baseRigPrefab
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -557,8 +514,8 @@ public static class CharacterConstructUtils
 		}
 	}
 
-	// Token: 0x17000016 RID: 22
-	// (get) Token: 0x060000E6 RID: 230 RVA: 0x0000A41C File Offset: 0x0000861C
+	// Token: 0x17000015 RID: 21
+	// (get) Token: 0x060000E5 RID: 229 RVA: 0x0000A287 File Offset: 0x00008487
 	public static RuntimeAnimatorController UIAnimController
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -568,7 +525,7 @@ public static class CharacterConstructUtils
 		}
 	}
 
-	// Token: 0x060000E7 RID: 231 RVA: 0x0000A458 File Offset: 0x00008658
+	// Token: 0x060000E6 RID: 230 RVA: 0x0000A2C0 File Offset: 0x000084C0
 	public static void CreateViz(Archetype _archetype, ref GameObject baseRigUI, ref SDCSUtils.TransformCatalog boneCatalogUI)
 	{
 		CharacterConstructUtils.DestroyViz(baseRigUI, false);
@@ -592,7 +549,7 @@ public static class CharacterConstructUtils
 		}
 	}
 
-	// Token: 0x060000E8 RID: 232 RVA: 0x0000A544 File Offset: 0x00008744
+	// Token: 0x060000E7 RID: 231 RVA: 0x0000A3AC File Offset: 0x000085AC
 	public static void DestroyViz(GameObject _baseRigUI, bool _keepRig = false)
 	{
 		if (_baseRigUI)
@@ -624,7 +581,7 @@ public static class CharacterConstructUtils
 		}
 	}
 
-	// Token: 0x060000E9 RID: 233 RVA: 0x0000A61C File Offset: 0x0000881C
+	// Token: 0x060000E8 RID: 232 RVA: 0x0000A484 File Offset: 0x00008684
 	public static void SetVisible(GameObject _baseRigUI, bool _visible)
 	{
 		if (_baseRigUI)
@@ -645,7 +602,7 @@ public static class CharacterConstructUtils
 		}
 	}
 
-	// Token: 0x060000EA RID: 234 RVA: 0x0000A6B8 File Offset: 0x000088B8
+	// Token: 0x060000E9 RID: 233 RVA: 0x0000A520 File Offset: 0x00008720
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void setupRig(ref GameObject _rigObj, ref SDCSUtils.TransformCatalog _boneCatalog, string prefabLocation, Transform parent, RuntimeAnimatorController animController)
 	{
@@ -677,7 +634,7 @@ public static class CharacterConstructUtils
 		}
 	}
 
-	// Token: 0x060000EB RID: 235 RVA: 0x0000A790 File Offset: 0x00008990
+	// Token: 0x060000EA RID: 234 RVA: 0x0000A5F8 File Offset: 0x000087F8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void cleanupEquipment(GameObject _rigObj, SDCSUtils.TransformCatalog _boneCatalog)
 	{
@@ -704,7 +661,7 @@ public static class CharacterConstructUtils
 		CharacterConstructUtils.SanitizeRig(_rigObj, _boneCatalog);
 	}
 
-	// Token: 0x060000EC RID: 236 RVA: 0x0000A834 File Offset: 0x00008A34
+	// Token: 0x060000EB RID: 235 RVA: 0x0000A69C File Offset: 0x0000889C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void SanitizeRig(GameObject _rigObj, SDCSUtils.TransformCatalog _boneCatalog)
 	{
@@ -739,7 +696,7 @@ public static class CharacterConstructUtils
 		}
 	}
 
-	// Token: 0x060000ED RID: 237 RVA: 0x0000A990 File Offset: 0x00008B90
+	// Token: 0x060000EC RID: 236 RVA: 0x0000A7F8 File Offset: 0x000089F8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void setupBase(GameObject _rig, SDCSUtils.TransformCatalog _boneCatalog, string[] baseParts)
 	{
@@ -804,7 +761,7 @@ public static class CharacterConstructUtils
 		}
 	}
 
-	// Token: 0x060000EE RID: 238 RVA: 0x0000AC60 File Offset: 0x00008E60
+	// Token: 0x060000ED RID: 237 RVA: 0x0000AAC8 File Offset: 0x00008CC8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void setupEquipment(GameObject _rig, SDCSUtils.TransformCatalog _boneCatalog, List<SDCSUtils.SlotData> slotData, bool _ignoreDlcEntitlements)
 	{
@@ -866,7 +823,7 @@ public static class CharacterConstructUtils
 		CharacterConstructUtils.setupEquipmentCommon(_rig, _boneCatalog, list);
 	}
 
-	// Token: 0x060000EF RID: 239 RVA: 0x0000AE34 File Offset: 0x00009034
+	// Token: 0x060000EE RID: 238 RVA: 0x0000AC9C File Offset: 0x00008E9C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Transform setupEquipmentSlot(GameObject _rig, SDCSUtils.TransformCatalog _boneCatalog, SDCSUtils.SlotData wornItem, List<Transform> allGears, bool _ignoreDlcEntitlements)
 	{
@@ -926,7 +883,7 @@ public static class CharacterConstructUtils
 		return clothingPartWithName;
 	}
 
-	// Token: 0x060000F0 RID: 240 RVA: 0x0000AFF8 File Offset: 0x000091F8
+	// Token: 0x060000EF RID: 239 RVA: 0x0000AE60 File Offset: 0x00009060
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string getPartNameWithVariant(string partName, string sourceGearPath, string targetBodyPath)
 	{
@@ -950,7 +907,7 @@ public static class CharacterConstructUtils
 		return partName + "_" + text;
 	}
 
-	// Token: 0x060000F1 RID: 241 RVA: 0x0000B068 File Offset: 0x00009268
+	// Token: 0x060000F0 RID: 240 RVA: 0x0000AED0 File Offset: 0x000090D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void setupEquipmentCommon(GameObject _rigObj, SDCSUtils.TransformCatalog _boneCatalog, List<Transform> allGears)
 	{
@@ -979,7 +936,7 @@ public static class CharacterConstructUtils
 		orAddComponent.enabled = true;
 	}
 
-	// Token: 0x060000F2 RID: 242 RVA: 0x0000B17C File Offset: 0x0000937C
+	// Token: 0x060000F1 RID: 241 RVA: 0x0000AFE4 File Offset: 0x000091E4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void setupHairObjects(GameObject _rig, SDCSUtils.TransformCatalog _boneCatalog, string hairName, string mustacheName, string chopsName, string beardName)
 	{
@@ -1037,7 +994,7 @@ public static class CharacterConstructUtils
 		}
 	}
 
-	// Token: 0x060000F3 RID: 243 RVA: 0x0000B334 File Offset: 0x00009534
+	// Token: 0x060000F2 RID: 242 RVA: 0x0000B19C File Offset: 0x0000939C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ApplySwatchToGameObject(GameObject targetGameObject, HairColorSwatch hairSwatch)
 	{
@@ -1067,7 +1024,7 @@ public static class CharacterConstructUtils
 		Debug.LogWarning("No target GameObject selected.");
 	}
 
-	// Token: 0x060000F4 RID: 244 RVA: 0x0000B3DC File Offset: 0x000095DC
+	// Token: 0x060000F3 RID: 243 RVA: 0x0000B244 File Offset: 0x00009444
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void setupHair(GameObject _rig, SDCSUtils.TransformCatalog _boneCatalog, string path, string hairName)
 	{
@@ -1090,7 +1047,7 @@ public static class CharacterConstructUtils
 		global::UnityEngine.Object.Destroy(gameObject);
 	}
 
-	// Token: 0x060000F5 RID: 245 RVA: 0x0000B48C File Offset: 0x0000968C
+	// Token: 0x060000F4 RID: 244 RVA: 0x0000B2F4 File Offset: 0x000094F4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string GetPathForSlotData(SDCSUtils.SlotData _slotData, bool _headgearShortHairMask = false)
 	{
@@ -1137,7 +1094,7 @@ public static class CharacterConstructUtils
 		return CharacterConstructUtils.parseSexedLocation(_slotData.PrefabName, CharacterConstructUtils.archetype.Sex);
 	}
 
-	// Token: 0x060000F6 RID: 246 RVA: 0x0000B5C0 File Offset: 0x000097C0
+	// Token: 0x060000F5 RID: 245 RVA: 0x0000B428 File Offset: 0x00009628
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static GameObject setupHeadgearMorph(GameObject _rig, SDCSUtils.TransformCatalog _boneCatalog, SDCSUtils.SlotData _slotData, bool _ignoreDlcEntitlements)
 	{
@@ -1162,13 +1119,12 @@ public static class CharacterConstructUtils
 		{
 			gameObject.gameObject.SetActive(true);
 		}
-		DataLoader.LoadAsset<Material>(CharacterConstructUtils.baseBodyMatLoc, false);
 		GameObject gameObject2 = CharacterConstructUtils.Stitch(gameObject.gameObject, _rig, _boneCatalog, null);
 		global::UnityEngine.Object.Destroy(gameObject);
 		return gameObject2;
 	}
 
-	// Token: 0x060000F7 RID: 247 RVA: 0x0000B688 File Offset: 0x00009888
+	// Token: 0x060000F6 RID: 246 RVA: 0x0000B4E4 File Offset: 0x000096E4
 	public static bool BasePartsExist(Archetype _archetype)
 	{
 		CharacterConstructUtils.archetype = _archetype;
@@ -1182,11 +1138,6 @@ public static class CharacterConstructUtils
 			Log.Error("base head not found at " + CharacterConstructUtils.baseHeadLoc);
 			return false;
 		}
-		if (!DataLoader.LoadAsset<Material>(CharacterConstructUtils.baseBodyMatLoc, false))
-		{
-			Log.Error("body material not found at " + CharacterConstructUtils.baseBodyMatLoc);
-			return false;
-		}
 		if (!DataLoader.LoadAsset<Material>(CharacterConstructUtils.baseHeadMatLoc, false))
 		{
 			Log.Error("head material not found at " + CharacterConstructUtils.baseHeadMatLoc);
@@ -1195,7 +1146,7 @@ public static class CharacterConstructUtils
 		return true;
 	}
 
-	// Token: 0x060000F8 RID: 248 RVA: 0x0000B73C File Offset: 0x0000993C
+	// Token: 0x060000F7 RID: 247 RVA: 0x0000B570 File Offset: 0x00009770
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<Transform> findStartsWith(Transform parent, string key)
 	{
@@ -1211,7 +1162,7 @@ public static class CharacterConstructUtils
 		return list;
 	}
 
-	// Token: 0x060000F9 RID: 249 RVA: 0x0000B7A8 File Offset: 0x000099A8
+	// Token: 0x060000F8 RID: 248 RVA: 0x0000B5DC File Offset: 0x000097DC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static GameObject getBodyPartContainingName(Transform parent, string name)
 	{
@@ -1226,7 +1177,7 @@ public static class CharacterConstructUtils
 		return null;
 	}
 
-	// Token: 0x060000FA RID: 250 RVA: 0x0000B81C File Offset: 0x00009A1C
+	// Token: 0x060000F9 RID: 249 RVA: 0x0000B650 File Offset: 0x00009850
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Transform getClothingPartWithName(GameObject clothingPrefab, string partName)
 	{
@@ -1241,14 +1192,14 @@ public static class CharacterConstructUtils
 		return null;
 	}
 
-	// Token: 0x060000FB RID: 251 RVA: 0x0000B890 File Offset: 0x00009A90
+	// Token: 0x060000FA RID: 250 RVA: 0x0000B6C4 File Offset: 0x000098C4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string parseSexedLocation(string sexedLocation, string sex)
 	{
 		return sexedLocation.Replace("{sex}", sex);
 	}
 
-	// Token: 0x060000FD RID: 253 RVA: 0x0000B950 File Offset: 0x00009B50
+	// Token: 0x060000FC RID: 252 RVA: 0x0000B784 File Offset: 0x00009984
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static void <MapSourceByName>g__Recurse|9_0(Transform t, ref CharacterConstructUtils.<>c__DisplayClass9_0 A_1)

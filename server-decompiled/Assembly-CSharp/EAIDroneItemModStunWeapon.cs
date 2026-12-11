@@ -2,22 +2,22 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x0200043F RID: 1087
+// Token: 0x0200043E RID: 1086
 public class EAIDroneItemModStunWeapon : EAIDroneItemTask
 {
-	// Token: 0x0600212C RID: 8492 RVA: 0x000C85F0 File Offset: 0x000C67F0
+	// Token: 0x06002136 RID: 8502 RVA: 0x000C86E4 File Offset: 0x000C68E4
 	public override void Init(EntityAlive _theEntity)
 	{
 		base.Init(_theEntity);
 	}
 
-	// Token: 0x0600212D RID: 8493 RVA: 0x000C85F9 File Offset: 0x000C67F9
+	// Token: 0x06002137 RID: 8503 RVA: 0x000C86ED File Offset: 0x000C68ED
 	public override void SetData(Dictionary<string, string> data)
 	{
 		base.SetData(data);
 	}
 
-	// Token: 0x0600212E RID: 8494 RVA: 0x000C892C File Offset: 0x000C6B2C
+	// Token: 0x06002138 RID: 8504 RVA: 0x000C8A20 File Offset: 0x000C6C20
 	public override bool CanExecute()
 	{
 		if (!base.CanExecute())
@@ -72,7 +72,7 @@ public class EAIDroneItemModStunWeapon : EAIDroneItemTask
 		return false;
 	}
 
-	// Token: 0x0600212F RID: 8495 RVA: 0x000C8A64 File Offset: 0x000C6C64
+	// Token: 0x06002139 RID: 8505 RVA: 0x000C8B58 File Offset: 0x000C6D58
 	public override bool Continue()
 	{
 		if (!this.drone)
@@ -132,34 +132,34 @@ public class EAIDroneItemModStunWeapon : EAIDroneItemTask
 		return true;
 	}
 
-	// Token: 0x06002130 RID: 8496 RVA: 0x000C88E9 File Offset: 0x000C6AE9
+	// Token: 0x0600213A RID: 8506 RVA: 0x000C89DD File Offset: 0x000C6BDD
 	public override void Update()
 	{
 		base.Update();
 	}
 
-	// Token: 0x06002131 RID: 8497 RVA: 0x000C88F1 File Offset: 0x000C6AF1
+	// Token: 0x0600213B RID: 8507 RVA: 0x000C89E5 File Offset: 0x000C6BE5
 	public override void Reset()
 	{
 		base.Reset();
 		this.OnAttackExit();
 	}
 
-	// Token: 0x06002132 RID: 8498 RVA: 0x000C88FF File Offset: 0x000C6AFF
+	// Token: 0x0600213C RID: 8508 RVA: 0x000C89F3 File Offset: 0x000C6BF3
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnAttackEnter()
 	{
 		base.OnAttackEnter();
 	}
 
-	// Token: 0x06002133 RID: 8499 RVA: 0x000C8907 File Offset: 0x000C6B07
+	// Token: 0x0600213D RID: 8509 RVA: 0x000C89FB File Offset: 0x000C6BFB
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnAttackAction()
 	{
 		base.OnAttackAction();
 	}
 
-	// Token: 0x06002134 RID: 8500 RVA: 0x000C890F File Offset: 0x000C6B0F
+	// Token: 0x0600213E RID: 8510 RVA: 0x000C8A03 File Offset: 0x000C6C03
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnAttackExit()
 	{

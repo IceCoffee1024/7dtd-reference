@@ -3,12 +3,12 @@ using UnityEngine.Scripting;
 
 namespace RaycastPathing
 {
-	// Token: 0x0200192C RID: 6444
+	// Token: 0x0200193E RID: 6462
 	[Preserve]
 	public class FloodFillNodeScore
 	{
-		// Token: 0x17001926 RID: 6438
-		// (get) Token: 0x0600C667 RID: 50791 RVA: 0x0048C90C File Offset: 0x0048AB0C
+		// Token: 0x1700193C RID: 6460
+		// (get) Token: 0x0600C6D7 RID: 50903 RVA: 0x0048FBF0 File Offset: 0x0048DDF0
 		public float F
 		{
 			get
@@ -17,10 +17,10 @@ namespace RaycastPathing
 			}
 		}
 
-		// Token: 0x040095EB RID: 38379
+		// Token: 0x04009656 RID: 38486
 		public float G;
 
-		// Token: 0x040095EC RID: 38380
+		// Token: 0x04009657 RID: 38487
 		public float H;
 	}
 }

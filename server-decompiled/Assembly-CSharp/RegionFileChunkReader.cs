@@ -2,10 +2,10 @@
 using System.IO;
 using Noemax.GZip;
 
-// Token: 0x02000BAE RID: 2990
+// Token: 0x02000BAF RID: 2991
 public class RegionFileChunkReader
 {
-	// Token: 0x060059E3 RID: 23011 RVA: 0x00228D40 File Offset: 0x00226F40
+	// Token: 0x06005A03 RID: 23043 RVA: 0x0022A01C File Offset: 0x0022821C
 	public RegionFileChunkReader(RegionFileAccessAbstract regionFileAccess)
 	{
 		this.regionFileAccess = regionFileAccess;
@@ -14,7 +14,7 @@ public class RegionFileChunkReader
 		this.loadChunkReader.SetBaseStream(this.loadChunkMemoryStream);
 	}
 
-	// Token: 0x060059E4 RID: 23012 RVA: 0x00228DA4 File Offset: 0x00226FA4
+	// Token: 0x06005A04 RID: 23044 RVA: 0x0022A080 File Offset: 0x00228280
 	public PooledBinaryReader readIntoLoadStream(string _dir, int chunkX, int chunkZ, string ext, out uint version)
 	{
 		Stream inputStream = this.regionFileAccess.GetInputStream(_dir, chunkX, chunkZ, ext);
@@ -54,7 +54,7 @@ public class RegionFileChunkReader
 		return this.loadChunkReader;
 	}
 
-	// Token: 0x060059E5 RID: 23013 RVA: 0x00228EE0 File Offset: 0x002270E0
+	// Token: 0x06005A05 RID: 23045 RVA: 0x0022A1BC File Offset: 0x002283BC
 	public void WriteBackup(string dir, int chunkX, int chunkZ)
 	{
 		using (Stream stream = SdFile.OpenWrite(string.Concat(new string[]
@@ -85,31 +85,31 @@ public class RegionFileChunkReader
 		}
 	}
 
-	// Token: 0x040045DE RID: 17886
+	// Token: 0x040045EF RID: 17903
 	[PublicizedFrom(EAccessModifier.Private)]
 	public RegionFileAccessAbstract regionFileAccess;
 
-	// Token: 0x040045DF RID: 17887
+	// Token: 0x040045F0 RID: 17904
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Stream innerLoadStream;
 
-	// Token: 0x040045E0 RID: 17888
+	// Token: 0x040045F1 RID: 17905
 	[PublicizedFrom(EAccessModifier.Private)]
 	public DeflateInputStream zipLoadStream;
 
-	// Token: 0x040045E1 RID: 17889
+	// Token: 0x040045F2 RID: 17906
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MemoryStream loadChunkMemoryStream;
 
-	// Token: 0x040045E2 RID: 17890
+	// Token: 0x040045F3 RID: 17907
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PooledBinaryReader loadChunkReader;
 
-	// Token: 0x040045E3 RID: 17891
+	// Token: 0x040045F4 RID: 17908
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte[] loadBuffer = new byte[4096];
 
-	// Token: 0x040045E4 RID: 17892
+	// Token: 0x040045F5 RID: 17909
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte[] magicBytes = new byte[4];
 }

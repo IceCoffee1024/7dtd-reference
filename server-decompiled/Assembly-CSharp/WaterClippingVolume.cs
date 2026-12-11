@@ -1,17 +1,17 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x0200152A RID: 5418
+// Token: 0x0200152F RID: 5423
 public class WaterClippingVolume
 {
-	// Token: 0x0600A9F6 RID: 43510 RVA: 0x003F41B4 File Offset: 0x003F23B4
+	// Token: 0x0600AA2F RID: 43567 RVA: 0x003F6968 File Offset: 0x003F4B68
 	public void Prepare(Plane waterClipPlane)
 	{
 		this.waterClipPlane = waterClipPlane;
 		this.isSliced = WaterClippingUtils.GetCubePlaneIntersectionEdgeLoop(waterClipPlane, ref this.intersectionPoints, out this.count);
 	}
 
-	// Token: 0x0600A9F7 RID: 43511 RVA: 0x003F41D8 File Offset: 0x003F23D8
+	// Token: 0x0600AA30 RID: 43568 RVA: 0x003F698C File Offset: 0x003F4B8C
 	public void ApplyClipping(ref Vector3 vertLocalPos)
 	{
 		if (!this.isSliced)
@@ -29,19 +29,19 @@ public class WaterClippingVolume
 		}
 	}
 
-	// Token: 0x04007DCA RID: 32202
+	// Token: 0x04007DEE RID: 32238
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Plane waterClipPlane;
 
-	// Token: 0x04007DCB RID: 32203
+	// Token: 0x04007DEF RID: 32239
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3[] intersectionPoints = new Vector3[6];
 
-	// Token: 0x04007DCC RID: 32204
+	// Token: 0x04007DF0 RID: 32240
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int count = -1;
 
-	// Token: 0x04007DCD RID: 32205
+	// Token: 0x04007DF1 RID: 32241
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isSliced;
 }

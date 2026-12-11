@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A17 RID: 6679
+	// Token: 0x02001A29 RID: 6697
 	[Preserve]
 	public class ActionSetItemSlots : ActionBaseClientAction
 	{
-		// Token: 0x0600CBE6 RID: 52198 RVA: 0x004A7188 File Offset: 0x004A5388
+		// Token: 0x0600CC56 RID: 52310 RVA: 0x004AA4C0 File Offset: 0x004A86C0
 		public override void OnClientPerform(Entity target)
 		{
 			if (this.Items == null || (this.ItemLocation != ActionSetItemSlots.ItemLocations.Equipment && this.SlotNumbers == null))
@@ -65,7 +65,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CBE7 RID: 52199 RVA: 0x004A7334 File Offset: 0x004A5534
+		// Token: 0x0600CC57 RID: 52311 RVA: 0x004AA66C File Offset: 0x004A886C
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -102,7 +102,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CBE8 RID: 52200 RVA: 0x004A7458 File Offset: 0x004A5658
+		// Token: 0x0600CC58 RID: 52312 RVA: 0x004AA790 File Offset: 0x004A8990
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -116,40 +116,40 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009A73 RID: 39539
+		// Token: 0x04009ADE RID: 39646
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public ActionSetItemSlots.ItemLocations ItemLocation;
 
-		// Token: 0x04009A74 RID: 39540
+		// Token: 0x04009ADF RID: 39647
 		public string[] Items;
 
-		// Token: 0x04009A75 RID: 39541
+		// Token: 0x04009AE0 RID: 39648
 		public string[] ItemCounts;
 
-		// Token: 0x04009A76 RID: 39542
+		// Token: 0x04009AE1 RID: 39649
 		public string[] SlotNumbers;
 
-		// Token: 0x04009A77 RID: 39543
+		// Token: 0x04009AE2 RID: 39650
 		public static string PropItemLocation = "items_location";
 
-		// Token: 0x04009A78 RID: 39544
+		// Token: 0x04009AE3 RID: 39651
 		public static string PropItems = "items";
 
-		// Token: 0x04009A79 RID: 39545
+		// Token: 0x04009AE4 RID: 39652
 		public static string PropItemCounts = "item_counts";
 
-		// Token: 0x04009A7A RID: 39546
+		// Token: 0x04009AE5 RID: 39653
 		public static string PropSlotNumbers = "slot_numbers";
 
-		// Token: 0x02001A18 RID: 6680
+		// Token: 0x02001A2A RID: 6698
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public enum ItemLocations
 		{
-			// Token: 0x04009A7C RID: 39548
+			// Token: 0x04009AE7 RID: 39655
 			Toolbelt,
-			// Token: 0x04009A7D RID: 39549
+			// Token: 0x04009AE8 RID: 39656
 			Backpack,
-			// Token: 0x04009A7E RID: 39550
+			// Token: 0x04009AE9 RID: 39657
 			Equipment
 		}
 	}

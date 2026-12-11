@@ -8,10 +8,10 @@ using UnityEngine;
 
 namespace Platform.XBL
 {
-	// Token: 0x02001C65 RID: 7269
+	// Token: 0x02001C77 RID: 7287
 	public class SocialManagerXbl
 	{
-		// Token: 0x0600D7A2 RID: 55202 RVA: 0x004D5610 File Offset: 0x004D3810
+		// Token: 0x0600D819 RID: 55321 RVA: 0x004D8CB0 File Offset: 0x004D6EB0
 		public SocialManagerXbl(XUserHandle user)
 		{
 			int num = SDK.XBL.XblSocialManagerAddLocalUser(user, XblSocialManagerExtraDetailLevel.NoExtraDetail);
@@ -23,7 +23,7 @@ namespace Platform.XBL
 			this.localUser = user;
 		}
 
-		// Token: 0x0600D7A3 RID: 55203 RVA: 0x004D5654 File Offset: 0x004D3854
+		// Token: 0x0600D81A RID: 55322 RVA: 0x004D8CF4 File Offset: 0x004D6EF4
 		public bool TryCreateUserGroup(XblPresenceFilter presenceFilter, XblRelationshipFilter relationshipFilter, SocialManagerXbl.UserGroupMembersChanged callback, out XblSocialManagerUserGroupHandle handle)
 		{
 			if (this.localUser == null)
@@ -54,7 +54,7 @@ namespace Platform.XBL
 			return true;
 		}
 
-		// Token: 0x0600D7A4 RID: 55204 RVA: 0x004D5708 File Offset: 0x004D3908
+		// Token: 0x0600D81B RID: 55323 RVA: 0x004D8DA8 File Offset: 0x004D6FA8
 		public void DestroyUserGroup(XblSocialManagerUserGroupHandle handle)
 		{
 			this.userGroups.Remove(handle);
@@ -70,7 +70,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D7A5 RID: 55205 RVA: 0x004D5764 File Offset: 0x004D3964
+		// Token: 0x0600D81C RID: 55324 RVA: 0x004D8E04 File Offset: 0x004D7004
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator UpdateSocialManagerCoroutine()
 		{
@@ -116,7 +116,7 @@ namespace Platform.XBL
 			yield break;
 		}
 
-		// Token: 0x0600D7A6 RID: 55206 RVA: 0x004D5774 File Offset: 0x004D3974
+		// Token: 0x0600D81D RID: 55325 RVA: 0x004D8E14 File Offset: 0x004D7014
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static bool IsUpdateRequired(XblSocialManagerEvent[] socialEvents)
 		{
@@ -135,34 +135,34 @@ namespace Platform.XBL
 			return false;
 		}
 
-		// Token: 0x0400A3C6 RID: 41926
+		// Token: 0x0400A435 RID: 42037
 		[PublicizedFrom(EAccessModifier.Private)]
 		public XUserHandle localUser;
 
-		// Token: 0x0400A3C7 RID: 41927
+		// Token: 0x0400A436 RID: 42038
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Coroutine updateCoroutine;
 
-		// Token: 0x0400A3C8 RID: 41928
+		// Token: 0x0400A437 RID: 42039
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Dictionary<XblSocialManagerUserGroupHandle, SocialManagerXbl.UserGroup> userGroups = new Dictionary<XblSocialManagerUserGroupHandle, SocialManagerXbl.UserGroup>();
 
-		// Token: 0x02001C66 RID: 7270
-		// (Invoke) Token: 0x0600D7A8 RID: 55208
+		// Token: 0x02001C78 RID: 7288
+		// (Invoke) Token: 0x0600D81F RID: 55327
 		public delegate void UserGroupMembersChanged(ulong[] members);
 
-		// Token: 0x02001C67 RID: 7271
+		// Token: 0x02001C79 RID: 7289
 		[PublicizedFrom(EAccessModifier.Private)]
 		public class UserGroup
 		{
-			// Token: 0x0600D7AB RID: 55211 RVA: 0x004D57CB File Offset: 0x004D39CB
+			// Token: 0x0600D822 RID: 55330 RVA: 0x004D8E6B File Offset: 0x004D706B
 			public UserGroup(XblSocialManagerUserGroupHandle handle, SocialManagerXbl.UserGroupMembersChanged membersChangedCallback)
 			{
 				this.handle = handle;
 				this.membersChangedCallback = membersChangedCallback;
 			}
 
-			// Token: 0x0600D7AC RID: 55212 RVA: 0x004D57E4 File Offset: 0x004D39E4
+			// Token: 0x0600D823 RID: 55331 RVA: 0x004D8E84 File Offset: 0x004D7084
 			public void NotifyChanged()
 			{
 				if (!this.isLoaded)
@@ -188,16 +188,16 @@ namespace Platform.XBL
 				this.membersChangedCallback(array2);
 			}
 
-			// Token: 0x0400A3C9 RID: 41929
+			// Token: 0x0400A438 RID: 42040
 			public readonly XblSocialManagerUserGroupHandle handle;
 
-			// Token: 0x0400A3CA RID: 41930
+			// Token: 0x0400A439 RID: 42041
 			public readonly SocialManagerXbl.UserGroupMembersChanged membersChangedCallback;
 
-			// Token: 0x0400A3CB RID: 41931
+			// Token: 0x0400A43A RID: 42042
 			public bool isLoaded;
 
-			// Token: 0x0400A3CC RID: 41932
+			// Token: 0x0400A43B RID: 42043
 			[PublicizedFrom(EAccessModifier.Private)]
 			public ulong[] membersCache;
 		}

@@ -7,7 +7,7 @@ using UnityEngine.Networking;
 [RequireComponent(typeof(UITexture))]
 public class DownloadTexture : MonoBehaviour
 {
-	// Token: 0x06000199 RID: 409 RVA: 0x0000FEBC File Offset: 0x0000E0BC
+	// Token: 0x06000198 RID: 408 RVA: 0x0000FCF0 File Offset: 0x0000DEF0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator Start()
 	{
@@ -27,7 +27,7 @@ public class DownloadTexture : MonoBehaviour
 		yield break;
 	}
 
-	// Token: 0x0600019A RID: 410 RVA: 0x0000FECB File Offset: 0x0000E0CB
+	// Token: 0x06000199 RID: 409 RVA: 0x0000FCFF File Offset: 0x0000DEFF
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDestroy()
 	{

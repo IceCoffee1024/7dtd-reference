@@ -3,10 +3,10 @@ using System.Collections;
 using System.Globalization;
 using System.Xml.Linq;
 
-// Token: 0x02000AF3 RID: 2803
+// Token: 0x02000AF5 RID: 2805
 public class ProgressionFromXml
 {
-	// Token: 0x0600534F RID: 21327 RVA: 0x001FFA8E File Offset: 0x001FDC8E
+	// Token: 0x06005372 RID: 21362 RVA: 0x002005A6 File Offset: 0x001FE7A6
 	public static IEnumerator Load(XmlFile _xmlFile)
 	{
 		XElement root = _xmlFile.XmlDoc.Root;
@@ -62,7 +62,7 @@ public class ProgressionFromXml
 		yield break;
 	}
 
-	// Token: 0x06005350 RID: 21328 RVA: 0x001FFAA0 File Offset: 0x001FDCA0
+	// Token: 0x06005373 RID: 21363 RVA: 0x002005B8 File Offset: 0x001FE7B8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void clearProgressionValueLinks()
 	{
@@ -90,7 +90,7 @@ public class ProgressionFromXml
 		}
 	}
 
-	// Token: 0x06005351 RID: 21329 RVA: 0x001FFB38 File Offset: 0x001FDD38
+	// Token: 0x06005374 RID: 21364 RVA: 0x00200650 File Offset: 0x001FE850
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void parseLevelNode(XElement element)
 	{
@@ -142,7 +142,7 @@ public class ProgressionFromXml
 		Progression.MaxLevel = 200;
 	}
 
-	// Token: 0x06005352 RID: 21330 RVA: 0x001FFCA0 File Offset: 0x001FDEA0
+	// Token: 0x06005375 RID: 21365 RVA: 0x002007B8 File Offset: 0x001FE9B8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void parseProgressionItems(XElement element)
 	{
@@ -218,7 +218,7 @@ public class ProgressionFromXml
 		}
 	}
 
-	// Token: 0x06005353 RID: 21331 RVA: 0x001FFF2C File Offset: 0x001FE12C
+	// Token: 0x06005376 RID: 21366 RVA: 0x00200A44 File Offset: 0x001FEC44
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void parseProgressionItem(XElement childElement, int max_level, int min_level, int base_cost, float cost_multiplier_per_level, float max_level_ratio_to_parent, ref float order)
 	{

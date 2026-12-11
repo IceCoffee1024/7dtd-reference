@@ -3,16 +3,16 @@ using System.Collections.Generic;
 
 namespace CoverClippingTool
 {
-	// Token: 0x020016A9 RID: 5801
+	// Token: 0x020016AE RID: 5806
 	public class ShapeData
 	{
-		// Token: 0x0600B548 RID: 46408 RVA: 0x0043C384 File Offset: 0x0043A584
+		// Token: 0x0600B581 RID: 46465 RVA: 0x0043EB70 File Offset: 0x0043CD70
 		public ShapeData(string name)
 		{
 			this.Name = name;
 		}
 
-		// Token: 0x0600B549 RID: 46409 RVA: 0x0043C3B4 File Offset: 0x0043A5B4
+		// Token: 0x0600B582 RID: 46466 RVA: 0x0043EBA0 File Offset: 0x0043CDA0
 		public ShapeData Clone(string name)
 		{
 			ShapeData shapeData = new ShapeData(name);
@@ -27,16 +27,16 @@ namespace CoverClippingTool
 			return shapeData;
 		}
 
-		// Token: 0x040087CE RID: 34766
+		// Token: 0x040087F2 RID: 34802
 		public readonly string Name;
 
-		// Token: 0x040087CF RID: 34767
+		// Token: 0x040087F3 RID: 34803
 		public ShapeData Extends;
 
-		// Token: 0x040087D0 RID: 34768
+		// Token: 0x040087F4 RID: 34804
 		public Dictionary<string, PropertyValue> Properties = new Dictionary<string, PropertyValue>(StringComparer.OrdinalIgnoreCase);
 
-		// Token: 0x040087D1 RID: 34769
+		// Token: 0x040087F5 RID: 34805
 		public Dictionary<string, ArrayValue> Arrays = new Dictionary<string, ArrayValue>(StringComparer.OrdinalIgnoreCase);
 	}
 }

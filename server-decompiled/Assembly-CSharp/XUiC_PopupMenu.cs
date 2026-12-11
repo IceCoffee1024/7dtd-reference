@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000D64 RID: 3428
+// Token: 0x02000D65 RID: 3429
 [Preserve]
 public class XUiC_PopupMenu : XUiController
 {
-	// Token: 0x17000B18 RID: 2840
-	// (get) Token: 0x060067B8 RID: 26552 RVA: 0x00293178 File Offset: 0x00291378
-	// (set) Token: 0x060067B9 RID: 26553 RVA: 0x00293180 File Offset: 0x00291380
+	// Token: 0x17000B19 RID: 2841
+	// (get) Token: 0x060067D9 RID: 26585 RVA: 0x00294508 File Offset: 0x00292708
+	// (set) Token: 0x060067DA RID: 26586 RVA: 0x00294510 File Offset: 0x00292710
 	[XuiXmlAttribute("menu_min_width", false)]
 	public int MenuMinWidth
 	{
@@ -19,9 +19,9 @@ public class XUiC_PopupMenu : XUiController
 		set;
 	} = 100;
 
-	// Token: 0x17000B19 RID: 2841
-	// (get) Token: 0x060067BA RID: 26554 RVA: 0x00293189 File Offset: 0x00291389
-	// (set) Token: 0x060067BB RID: 26555 RVA: 0x00293191 File Offset: 0x00291391
+	// Token: 0x17000B1A RID: 2842
+	// (get) Token: 0x060067DB RID: 26587 RVA: 0x00294519 File Offset: 0x00292719
+	// (set) Token: 0x060067DC RID: 26588 RVA: 0x00294521 File Offset: 0x00292721
 	[XuiXmlAttribute("element_padding_over_label", false)]
 	public int MaxWidthPadding
 	{
@@ -31,14 +31,14 @@ public class XUiC_PopupMenu : XUiController
 		set;
 	} = 60;
 
-	// Token: 0x17000B1A RID: 2842
-	// (get) Token: 0x060067BC RID: 26556 RVA: 0x0029319A File Offset: 0x0029139A
-	// (set) Token: 0x060067BD RID: 26557 RVA: 0x002931A2 File Offset: 0x002913A2
+	// Token: 0x17000B1B RID: 2843
+	// (get) Token: 0x060067DD RID: 26589 RVA: 0x0029452A File Offset: 0x0029272A
+	// (set) Token: 0x060067DE RID: 26590 RVA: 0x00294532 File Offset: 0x00292732
 	[XuiXmlAttribute("slider_min_width", false)]
 	public int SliderMinWidth { get; set; } = 250;
 
-	// Token: 0x17000B1B RID: 2843
-	// (get) Token: 0x060067BE RID: 26558 RVA: 0x002931AB File Offset: 0x002913AB
+	// Token: 0x17000B1C RID: 2844
+	// (get) Token: 0x060067DF RID: 26591 RVA: 0x0029453B File Offset: 0x0029273B
 	[XuiXmlBinding("grid_width")]
 	public int GridSizeX
 	{
@@ -49,8 +49,8 @@ public class XUiC_PopupMenu : XUiController
 		}
 	}
 
-	// Token: 0x17000B1C RID: 2844
-	// (get) Token: 0x060067BF RID: 26559 RVA: 0x002931B8 File Offset: 0x002913B8
+	// Token: 0x17000B1D RID: 2845
+	// (get) Token: 0x060067E0 RID: 26592 RVA: 0x00294548 File Offset: 0x00292748
 	[XuiXmlBinding("grid_height")]
 	public int GridSizeY
 	{
@@ -61,8 +61,8 @@ public class XUiC_PopupMenu : XUiController
 		}
 	}
 
-	// Token: 0x17000B1D RID: 2845
-	// (get) Token: 0x060067C0 RID: 26560 RVA: 0x002931C5 File Offset: 0x002913C5
+	// Token: 0x17000B1E RID: 2846
+	// (get) Token: 0x060067E1 RID: 26593 RVA: 0x00294555 File Offset: 0x00292755
 	[XuiXmlBinding("title")]
 	public string Title
 	{
@@ -73,21 +73,21 @@ public class XUiC_PopupMenu : XUiController
 		}
 	}
 
-	// Token: 0x060067C1 RID: 26561 RVA: 0x002931D6 File Offset: 0x002913D6
+	// Token: 0x060067E2 RID: 26594 RVA: 0x00294566 File Offset: 0x00292766
 	public override void Init()
 	{
 		base.Init();
 		this.xui.PopupMenuWindow = this;
 	}
 
-	// Token: 0x060067C2 RID: 26562 RVA: 0x002931EA File Offset: 0x002913EA
+	// Token: 0x060067E3 RID: 26595 RVA: 0x0029457A File Offset: 0x0029277A
 	public override void Cleanup()
 	{
 		base.Cleanup();
 		this.xui.PopupMenuWindow = null;
 	}
 
-	// Token: 0x060067C3 RID: 26563 RVA: 0x002931FE File Offset: 0x002913FE
+	// Token: 0x060067E4 RID: 26596 RVA: 0x0029458E File Offset: 0x0029278E
 	public XUiC_PopupMenu Setup(Vector2i _offsetPosition, string _title = "")
 	{
 		this.clearItems();
@@ -99,7 +99,7 @@ public class XUiC_PopupMenu : XUiController
 		return this;
 	}
 
-	// Token: 0x060067C4 RID: 26564 RVA: 0x00293234 File Offset: 0x00291434
+	// Token: 0x060067E5 RID: 26597 RVA: 0x002945C4 File Offset: 0x002927C4
 	public XUiC_PopupMenu AddItem(XUiC_PopupMenuItem.Entry _newMenuItems)
 	{
 		this.menuItems.Add(_newMenuItems);
@@ -107,7 +107,7 @@ public class XUiC_PopupMenu : XUiController
 		return this;
 	}
 
-	// Token: 0x060067C5 RID: 26565 RVA: 0x0029324C File Offset: 0x0029144C
+	// Token: 0x060067E6 RID: 26598 RVA: 0x002945DC File Offset: 0x002927DC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void clearItems()
 	{
@@ -120,7 +120,7 @@ public class XUiC_PopupMenu : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060067C6 RID: 26566 RVA: 0x0029328A File Offset: 0x0029148A
+	// Token: 0x060067E7 RID: 26599 RVA: 0x0029461A File Offset: 0x0029281A
 	public XUiC_PopupMenu Show()
 	{
 		this.xui.playerUI.windowManager.Open(this.windowGroup, false);
@@ -128,14 +128,14 @@ public class XUiC_PopupMenu : XUiController
 		return this;
 	}
 
-	// Token: 0x060067C7 RID: 26567 RVA: 0x002932B0 File Offset: 0x002914B0
+	// Token: 0x060067E8 RID: 26600 RVA: 0x00294640 File Offset: 0x00292840
 	public void Close()
 	{
 		this.xui.playerUI.windowManager.Close(this.windowGroup, false);
 		this.clearItems();
 	}
 
-	// Token: 0x060067C8 RID: 26568 RVA: 0x002932D4 File Offset: 0x002914D4
+	// Token: 0x060067E9 RID: 26601 RVA: 0x00294664 File Offset: 0x00292864
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -188,7 +188,7 @@ public class XUiC_PopupMenu : XUiController
 		}
 	}
 
-	// Token: 0x060067C9 RID: 26569 RVA: 0x002934A4 File Offset: 0x002916A4
+	// Token: 0x060067EA RID: 26602 RVA: 0x00294834 File Offset: 0x00292A34
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void limitPositionToScreenBounds()
 	{
@@ -219,40 +219,40 @@ public class XUiC_PopupMenu : XUiController
 		base.ViewComponent.TryUpdatePosition();
 	}
 
-	// Token: 0x04005018 RID: 20504
+	// Token: 0x0400502B RID: 20523
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<XUiC_PopupMenuItem.Entry> menuItems = new List<XUiC_PopupMenuItem.Entry>();
 
-	// Token: 0x04005019 RID: 20505
+	// Token: 0x0400502C RID: 20524
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector2i xuiPosition;
 
-	// Token: 0x0400501A RID: 20506
+	// Token: 0x0400502D RID: 20525
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector2i offset;
 
-	// Token: 0x0400501B RID: 20507
+	// Token: 0x0400502E RID: 20526
 	public bool IsOver;
 
-	// Token: 0x0400501C RID: 20508
+	// Token: 0x0400502F RID: 20527
 	[XuiBindComponent("list", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_Grid gridView;
 
-	// Token: 0x0400501D RID: 20509
+	// Token: 0x04005030 RID: 20528
 	[XuiBindComponent(true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_PopupMenuItem[] popupMenuItems;
 
-	// Token: 0x04005021 RID: 20513
+	// Token: 0x04005034 RID: 20532
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string title;
 
-	// Token: 0x04005022 RID: 20514
+	// Token: 0x04005035 RID: 20533
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector2i gridSize = Vector2i.one;
 
-	// Token: 0x04005023 RID: 20515
+	// Token: 0x04005036 RID: 20534
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool justOpened;
 }

@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020006DD RID: 1757
+// Token: 0x020006DC RID: 1756
 [Preserve]
 public class MinEventActionRemoveBuff : MinEventActionBuffModifierBase
 {
-	// Token: 0x06003679 RID: 13945 RVA: 0x001674AC File Offset: 0x001656AC
+	// Token: 0x06003691 RID: 13969 RVA: 0x00167A51 File Offset: 0x00165C51
 	public override void Execute(MinEventParams _params)
 	{
 		base.Remove(_params);

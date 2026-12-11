@@ -5,7 +5,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockPlacementDrawBridge : BlockPlacementTowardsPlacer
 {
-	// Token: 0x06000640 RID: 1600 RVA: 0x0002C6B4 File Offset: 0x0002A8B4
+	// Token: 0x06000645 RID: 1605 RVA: 0x0002C644 File Offset: 0x0002A844
 	public override byte LimitRotation(BlockPlacement.EnumRotationMode _mode, ref int _localRot, HitInfoDetails _hitInfo, bool _bAdd, BlockValue _bv, byte _rotation)
 	{
 		if (_mode != BlockPlacement.EnumRotationMode.Auto)

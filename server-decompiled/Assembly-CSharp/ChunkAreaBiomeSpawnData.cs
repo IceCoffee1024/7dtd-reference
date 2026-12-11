@@ -4,10 +4,10 @@ using System.IO;
 using System.Text;
 using UnityEngine;
 
-// Token: 0x02000B25 RID: 2853
+// Token: 0x02000B27 RID: 2855
 public class ChunkAreaBiomeSpawnData
 {
-	// Token: 0x0600553F RID: 21823 RVA: 0x0020C570 File Offset: 0x0020A770
+	// Token: 0x06005564 RID: 21860 RVA: 0x0020D170 File Offset: 0x0020B370
 	public ChunkAreaBiomeSpawnData(Chunk _chunk, byte _biomeId, ChunkCustomData _ccd)
 	{
 		this.biomeId = _biomeId;
@@ -25,7 +25,7 @@ public class ChunkAreaBiomeSpawnData
 		}
 	}
 
-	// Token: 0x06005540 RID: 21824 RVA: 0x0020C638 File Offset: 0x0020A838
+	// Token: 0x06005565 RID: 21861 RVA: 0x0020D238 File Offset: 0x0020B438
 	public bool IsSpawnNeeded(WorldBiomes _worldBiomes, ulong _worldTime)
 	{
 		BiomeDefinition biome = _worldBiomes.GetBiome(this.biomeId);
@@ -54,14 +54,14 @@ public class ChunkAreaBiomeSpawnData
 		return false;
 	}
 
-	// Token: 0x06005541 RID: 21825 RVA: 0x0020C6C4 File Offset: 0x0020A8C4
+	// Token: 0x06005566 RID: 21862 RVA: 0x0020D2C4 File Offset: 0x0020B4C4
 	public bool CanSpawn(int _idHash)
 	{
 		ChunkAreaBiomeSpawnData.CountsAndTime countsAndTime;
 		return this.entitesSpawned.TryGetValue(_idHash, out countsAndTime) && countsAndTime.count < countsAndTime.maxCount;
 	}
 
-	// Token: 0x06005542 RID: 21826 RVA: 0x0020C6F4 File Offset: 0x0020A8F4
+	// Token: 0x06005567 RID: 21863 RVA: 0x0020D2F4 File Offset: 0x0020B4F4
 	public void SetCounts(int _idHash, int _count, int _maxCount)
 	{
 		ChunkAreaBiomeSpawnData.CountsAndTime countsAndTime;
@@ -71,7 +71,7 @@ public class ChunkAreaBiomeSpawnData
 		this.entitesSpawned[_idHash] = countsAndTime;
 	}
 
-	// Token: 0x06005543 RID: 21827 RVA: 0x0020C730 File Offset: 0x0020A930
+	// Token: 0x06005568 RID: 21864 RVA: 0x0020D330 File Offset: 0x0020B530
 	public void IncCount(int _idHash)
 	{
 		ChunkAreaBiomeSpawnData.CountsAndTime countsAndTime;
@@ -87,7 +87,7 @@ public class ChunkAreaBiomeSpawnData
 		this.chunk.isModified = true;
 	}
 
-	// Token: 0x06005544 RID: 21828 RVA: 0x0020C77C File Offset: 0x0020A97C
+	// Token: 0x06005569 RID: 21865 RVA: 0x0020D37C File Offset: 0x0020B57C
 	public void DecCount(int _idHash, bool _killed)
 	{
 		ChunkAreaBiomeSpawnData.CountsAndTime countsAndTime;
@@ -103,7 +103,7 @@ public class ChunkAreaBiomeSpawnData
 		}
 	}
 
-	// Token: 0x06005545 RID: 21829 RVA: 0x0020C7E0 File Offset: 0x0020A9E0
+	// Token: 0x0600556A RID: 21866 RVA: 0x0020D3E0 File Offset: 0x0020B5E0
 	public void DecMaxCount(int _idHash)
 	{
 		ChunkAreaBiomeSpawnData.CountsAndTime countsAndTime;
@@ -115,7 +115,7 @@ public class ChunkAreaBiomeSpawnData
 		}
 	}
 
-	// Token: 0x06005546 RID: 21830 RVA: 0x0020C82C File Offset: 0x0020AA2C
+	// Token: 0x0600556B RID: 21867 RVA: 0x0020D42C File Offset: 0x0020B62C
 	public ulong GetDelayWorldTime(int _idHash)
 	{
 		ChunkAreaBiomeSpawnData.CountsAndTime countsAndTime;
@@ -123,7 +123,7 @@ public class ChunkAreaBiomeSpawnData
 		return countsAndTime.delayWorldTime;
 	}
 
-	// Token: 0x06005547 RID: 21831 RVA: 0x0020C850 File Offset: 0x0020AA50
+	// Token: 0x0600556C RID: 21868 RVA: 0x0020D450 File Offset: 0x0020B650
 	public void ResetRespawn(int _idHash, World _world, int _maxCount)
 	{
 		BiomeDefinition biome = _world.Biomes.GetBiome(this.biomeId);
@@ -195,7 +195,7 @@ public class ChunkAreaBiomeSpawnData
 		this.chunk.isModified = true;
 	}
 
-	// Token: 0x06005548 RID: 21832 RVA: 0x0020C9E0 File Offset: 0x0020ABE0
+	// Token: 0x0600556D RID: 21869 RVA: 0x0020D5E0 File Offset: 0x0020B7E0
 	public bool DelayAllEnemySpawningUntil(ulong _worldTime, WorldBiomes _worldBiomes)
 	{
 		bool flag = false;
@@ -250,7 +250,7 @@ public class ChunkAreaBiomeSpawnData
 		return flag;
 	}
 
-	// Token: 0x06005549 RID: 21833 RVA: 0x0020CB84 File Offset: 0x0020AD84
+	// Token: 0x0600556E RID: 21870 RVA: 0x0020D784 File Offset: 0x0020B984
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void read(BinaryReader _br)
 	{
@@ -278,7 +278,7 @@ public class ChunkAreaBiomeSpawnData
 		}
 	}
 
-	// Token: 0x0600554A RID: 21834 RVA: 0x0020CC18 File Offset: 0x0020AE18
+	// Token: 0x0600556F RID: 21871 RVA: 0x0020D818 File Offset: 0x0020BA18
 	public void BeforeWrite()
 	{
 		using (PooledExpandableMemoryStream pooledExpandableMemoryStream = MemoryPools.poolMemoryStream.AllocSync(true))
@@ -292,7 +292,7 @@ public class ChunkAreaBiomeSpawnData
 		}
 	}
 
-	// Token: 0x0600554B RID: 21835 RVA: 0x0020CC90 File Offset: 0x0020AE90
+	// Token: 0x06005570 RID: 21872 RVA: 0x0020D890 File Offset: 0x0020BA90
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void write(BinaryWriter _bw)
 	{
@@ -312,7 +312,7 @@ public class ChunkAreaBiomeSpawnData
 		}
 	}
 
-	// Token: 0x0600554C RID: 21836 RVA: 0x0020CD50 File Offset: 0x0020AF50
+	// Token: 0x06005571 RID: 21873 RVA: 0x0020D950 File Offset: 0x0020BB50
 	public override string ToString()
 	{
 		World world = GameManager.Instance.World;
@@ -357,65 +357,65 @@ public class ChunkAreaBiomeSpawnData
 		});
 	}
 
-	// Token: 0x04004273 RID: 17011
+	// Token: 0x04004287 RID: 17031
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cCurrentSaveVersion = 2;
 
-	// Token: 0x04004274 RID: 17012
+	// Token: 0x04004288 RID: 17032
 	public byte biomeId;
 
-	// Token: 0x04004275 RID: 17013
+	// Token: 0x04004289 RID: 17033
 	public Rect area;
 
-	// Token: 0x04004276 RID: 17014
+	// Token: 0x0400428A RID: 17034
 	public Chunk chunk;
 
-	// Token: 0x04004277 RID: 17015
+	// Token: 0x0400428B RID: 17035
 	public bool checkedPOITags;
 
-	// Token: 0x04004278 RID: 17016
+	// Token: 0x0400428C RID: 17036
 	public FastTags<TagGroup.Poi> poiTags;
 
-	// Token: 0x04004279 RID: 17017
+	// Token: 0x0400428D RID: 17037
 	public int groupsEnabledFlags;
 
-	// Token: 0x0400427A RID: 17018
+	// Token: 0x0400428E RID: 17038
 	public static int RespawnDayDelayIndexEnemies;
 
-	// Token: 0x0400427B RID: 17019
+	// Token: 0x0400428F RID: 17039
 	public static int RespawnDayDelayIndexAnimals;
 
-	// Token: 0x0400427C RID: 17020
+	// Token: 0x04004290 RID: 17040
 	public static int RespawnDayEnemyCountOverride;
 
-	// Token: 0x0400427D RID: 17021
+	// Token: 0x04004291 RID: 17041
 	public static int RespawnDayAnimalCountOverride;
 
-	// Token: 0x0400427E RID: 17022
+	// Token: 0x04004292 RID: 17042
 	public static int RespawnNightDelayIndexEnemies;
 
-	// Token: 0x0400427F RID: 17023
+	// Token: 0x04004293 RID: 17043
 	public static int RespawnNightDelayIndexAnimals;
 
-	// Token: 0x04004280 RID: 17024
+	// Token: 0x04004294 RID: 17044
 	public static int RespawnNightEnemyCountOverride;
 
-	// Token: 0x04004281 RID: 17025
+	// Token: 0x04004295 RID: 17045
 	public static int RespawnNightAnimalCountOverride;
 
-	// Token: 0x04004282 RID: 17026
+	// Token: 0x04004296 RID: 17046
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ChunkCustomData ccd;
 
-	// Token: 0x04004283 RID: 17027
+	// Token: 0x04004297 RID: 17047
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<int, ChunkAreaBiomeSpawnData.CountsAndTime> entitesSpawned = new Dictionary<int, ChunkAreaBiomeSpawnData.CountsAndTime>();
 
-	// Token: 0x02000B26 RID: 2854
+	// Token: 0x02000B28 RID: 2856
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct CountsAndTime
 	{
-		// Token: 0x0600554D RID: 21837 RVA: 0x0020CEF8 File Offset: 0x0020B0F8
+		// Token: 0x06005572 RID: 21874 RVA: 0x0020DAF8 File Offset: 0x0020BCF8
 		public CountsAndTime(int _count, int _maxCount, ulong _delayWorldTime)
 		{
 			this.count = _count;
@@ -423,19 +423,19 @@ public class ChunkAreaBiomeSpawnData
 			this.delayWorldTime = _delayWorldTime;
 		}
 
-		// Token: 0x0600554E RID: 21838 RVA: 0x0020CF0F File Offset: 0x0020B10F
+		// Token: 0x06005573 RID: 21875 RVA: 0x0020DB0F File Offset: 0x0020BD0F
 		public override string ToString()
 		{
 			return string.Format("cnt {0}, maxCnt {1}, wtime {2}", this.count, this.maxCount, this.delayWorldTime);
 		}
 
-		// Token: 0x04004284 RID: 17028
+		// Token: 0x04004298 RID: 17048
 		public int count;
 
-		// Token: 0x04004285 RID: 17029
+		// Token: 0x04004299 RID: 17049
 		public int maxCount;
 
-		// Token: 0x04004286 RID: 17030
+		// Token: 0x0400429A RID: 17050
 		public ulong delayWorldTime;
 	}
 }

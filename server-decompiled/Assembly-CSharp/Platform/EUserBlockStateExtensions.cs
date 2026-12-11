@@ -2,10 +2,10 @@
 
 namespace Platform
 {
-	// Token: 0x02001C4F RID: 7247
+	// Token: 0x02001C61 RID: 7265
 	public static class EUserBlockStateExtensions
 	{
-		// Token: 0x0600D722 RID: 55074 RVA: 0x004D3708 File Offset: 0x004D1908
+		// Token: 0x0600D799 RID: 55193 RVA: 0x004D6DA8 File Offset: 0x004D4FA8
 		public static bool IsBlocked(this EUserBlockState blockState)
 		{
 			bool flag;

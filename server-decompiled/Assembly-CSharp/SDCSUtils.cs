@@ -3,14 +3,15 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using GearVariants;
+using SDCS;
 using UnityEngine;
 using UnityEngine.Animations;
 using UnityEngine.Animations.Rigging;
 
-// Token: 0x02000A6B RID: 2667
+// Token: 0x02000A6D RID: 2669
 public static class SDCSUtils
 {
-	// Token: 0x06004FFA RID: 20474 RVA: 0x001E78E4 File Offset: 0x001E5AE4
+	// Token: 0x0600501C RID: 20508 RVA: 0x001E846C File Offset: 0x001E666C
 	public static GameObject Stitch(GameObject sourceObj, GameObject parentObj, SDCSUtils.TransformCatalog boneCatalog, EModelSDCS emodel = null, bool isFPV = false, bool isUI = false, Material eyeMat = null, bool isGear = false)
 	{
 		GameObject gameObject = global::UnityEngine.Object.Instantiate<GameObject>(sourceObj, parentObj.transform);
@@ -18,59 +19,46 @@ public static class SDCSUtils
 		gameObject.GetComponentsInChildren<SkinnedMeshRenderer>(SDCSUtils.tempSMRs);
 		gameObject.GetComponentsInChildren<Cloth>(SDCSUtils.tempCloths);
 		bool flag = gameObject.name.StartsWith("body");
+		SkinToneTable skinToneTable = DataLoader.LoadAsset<SkinToneTable>(SDCSUtils.skinToneTableLoc, SDCSUtils.tmpIgnoreDlcEntitlements);
+		if (skinToneTable == null)
+		{
+			Log.Warning("SDCSUtils::skin tone table not found at " + SDCSUtils.skinToneTableLoc);
+		}
+		Color color = default(Color);
+		bool flag2 = skinToneTable != null && SDCSUtils.tmpArchetype != null && skinToneTable.TryGetTone(SDCSUtils.tmpArchetype, out color);
 		foreach (SkinnedMeshRenderer skinnedMeshRenderer in SDCSUtils.tempSMRs)
 		{
 			skinnedMeshRenderer.bones = SDCSUtils.TranslateTransforms(skinnedMeshRenderer.bones, boneCatalog);
 			skinnedMeshRenderer.rootBone = SDCSUtils.Find<string, Transform>(boneCatalog, skinnedMeshRenderer.rootBone.name);
 			skinnedMeshRenderer.updateWhenOffscreen = true;
 			Material[] sharedMaterials = skinnedMeshRenderer.sharedMaterials;
-			for (int i = 0; i < sharedMaterials.Length; i++)
-			{
-				if (sharedMaterials[i] && sharedMaterials[i].HasColor("_Tint"))
-				{
-					string name = sharedMaterials[i].name;
-					Material material = null;
-					if (name.Contains("_Body"))
-					{
-						material = DataLoader.LoadAsset<Material>(SDCSUtils.baseBodyMatLoc, false);
-					}
-					else if (name.Contains("_Head"))
-					{
-						material = DataLoader.LoadAsset<Material>(SDCSUtils.baseHeadMatLoc, false);
-					}
-					else if (name.Contains("_Hand"))
-					{
-						material = DataLoader.LoadAsset<Material>(SDCSUtils.baseHandsMatLoc, false);
-					}
-					if (material != null && material.HasColor("_Tint"))
-					{
-						sharedMaterials[i] = new Material(sharedMaterials[i]);
-						sharedMaterials[i].SetColor("_Tint", material.GetColor("_Tint"));
-					}
-				}
-			}
 			if (skinnedMeshRenderer.gameObject.name == "eyes" && eyeMat)
 			{
 				sharedMaterials[0] = eyeMat;
 			}
-			for (int j = 0; j < sharedMaterials.Length; j++)
+			for (int i = 0; i < sharedMaterials.Length; i++)
 			{
-				sharedMaterials[j] = new Material(sharedMaterials[j]);
+				sharedMaterials[i] = new Material(sharedMaterials[i]);
+				if (flag2 && skinToneTable.IsTintable(sharedMaterials[i]))
+				{
+					sharedMaterials[i].SetColor(SkinToneTable.TintPropertyId, color);
+				}
 			}
 			skinnedMeshRenderer.sharedMaterials = sharedMaterials;
 			if (flag && isGear && emodel && !isUI && isFPV)
 			{
 				List<int> list = null;
-				for (int k = 0; k < sharedMaterials.Length; k++)
+				for (int j = 0; j < sharedMaterials.Length; j++)
 				{
-					if (sharedMaterials[k].HasFloat("_ClipFPV"))
+					if (sharedMaterials[j].HasFloat("_ClipFPV"))
 					{
-						sharedMaterials[k].SetFloat("_ClipFPV", 1f);
+						sharedMaterials[j].SetFloat("_ClipFPV", 1f);
+						sharedMaterials[j].EnableKeyword("_CLIPFPV_ON");
 						if (list == null)
 						{
 							list = new List<int>(sharedMaterials.Length);
 						}
-						list.Add(k);
+						list.Add(j);
 					}
 				}
 				if (list != null && list.Count > 0)
@@ -89,7 +77,7 @@ public static class SDCSUtils
 		return gameObject;
 	}
 
-	// Token: 0x06004FFB RID: 20475 RVA: 0x001E7BF0 File Offset: 0x001E5DF0
+	// Token: 0x0600501D RID: 20509 RVA: 0x001E8720 File Offset: 0x001E6920
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void RemoveFPViewObstructingGearPolygons(SkinnedMeshRenderer smr, params int[] submeshIndices)
 	{
@@ -160,7 +148,7 @@ public static class SDCSUtils
 		}
 	}
 
-	// Token: 0x06004FFC RID: 20476 RVA: 0x001E7DC4 File Offset: 0x001E5FC4
+	// Token: 0x0600501E RID: 20510 RVA: 0x001E88F4 File Offset: 0x001E6AF4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static HashSet<string> CollectRequiredNamesForSlot(Transform root, Transform slotSubRoot)
 	{
@@ -246,7 +234,7 @@ public static class SDCSUtils
 		return SDCSUtils.BuildAllowedWithAncestors(root, hashSet);
 	}
 
-	// Token: 0x06004FFD RID: 20477 RVA: 0x001E8068 File Offset: 0x001E6268
+	// Token: 0x0600501F RID: 20511 RVA: 0x001E8B98 File Offset: 0x001E6D98
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Dictionary<string, Transform> MapSourceByName(Transform sourceOrigin)
 	{
@@ -256,7 +244,7 @@ public static class SDCSUtils
 		return CS$<>8__locals1.map;
 	}
 
-	// Token: 0x06004FFE RID: 20478 RVA: 0x001E8094 File Offset: 0x001E6294
+	// Token: 0x06005020 RID: 20512 RVA: 0x001E8BC4 File Offset: 0x001E6DC4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static HashSet<string> BuildAllowedWithAncestors(Transform sourceOrigin, HashSet<string> allowedBones)
 	{
@@ -282,7 +270,7 @@ public static class SDCSUtils
 		return hashSet;
 	}
 
-	// Token: 0x06004FFF RID: 20479 RVA: 0x001E8130 File Offset: 0x001E6330
+	// Token: 0x06005021 RID: 20513 RVA: 0x001E8C60 File Offset: 0x001E6E60
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void AddRequiredChildren(Transform sourceT, Transform targetT, SDCSUtils.TransformCatalog catalog, HashSet<string> allowedBones, AuxBoneTracker auxBoneTracker = null)
 	{
@@ -326,7 +314,7 @@ public static class SDCSUtils
 		}
 	}
 
-	// Token: 0x06005000 RID: 20480 RVA: 0x001E827C File Offset: 0x001E647C
+	// Token: 0x06005022 RID: 20514 RVA: 0x001E8DAC File Offset: 0x001E6FAC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void SetupRigConstraints(RigBuilder rigBuilder, Transform sourceRootT, Transform targetRootT, SDCSUtils.TransformCatalog catalog, HashSet<string> allowedBones)
 	{
@@ -368,7 +356,7 @@ public static class SDCSUtils
 		}
 	}
 
-	// Token: 0x06005001 RID: 20481 RVA: 0x001E8474 File Offset: 0x001E6674
+	// Token: 0x06005023 RID: 20515 RVA: 0x001E8FA4 File Offset: 0x001E71A4
 	public static void MatchRigs(Transform source, Transform target, SDCSUtils.TransformCatalog catalog, HashSet<string> allowedBones)
 	{
 		Transform transform = source.Find("Origin");
@@ -385,7 +373,7 @@ public static class SDCSUtils
 		SDCSUtils.AddRequiredChildren(transform, transform2, catalog, allowedBones, auxBoneTracker);
 	}
 
-	// Token: 0x06005002 RID: 20482 RVA: 0x001E84E0 File Offset: 0x001E66E0
+	// Token: 0x06005024 RID: 20516 RVA: 0x001E9010 File Offset: 0x001E7210
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void TransferCharacterJoint(Transform source, GameObject newBone, SDCSUtils.TransformCatalog transformCatalog)
 	{
@@ -398,7 +386,7 @@ public static class SDCSUtils
 		}
 	}
 
-	// Token: 0x06005003 RID: 20483 RVA: 0x001E8538 File Offset: 0x001E6738
+	// Token: 0x06005025 RID: 20517 RVA: 0x001E9068 File Offset: 0x001E7268
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Transform[] TranslateTransforms(Transform[] transforms, SDCSUtils.TransformCatalog transformCatalog)
 	{
@@ -417,7 +405,7 @@ public static class SDCSUtils
 		return transforms;
 	}
 
-	// Token: 0x06005004 RID: 20484 RVA: 0x001E857C File Offset: 0x001E677C
+	// Token: 0x06005026 RID: 20518 RVA: 0x001E90AC File Offset: 0x001E72AC
 	public static TValue Find<TKey, TValue>(Dictionary<TKey, TValue> source, TKey key)
 	{
 		TValue tvalue;
@@ -425,8 +413,8 @@ public static class SDCSUtils
 		return tvalue;
 	}
 
-	// Token: 0x170008B6 RID: 2230
-	// (get) Token: 0x06005005 RID: 20485 RVA: 0x001E8594 File Offset: 0x001E6794
+	// Token: 0x170008B5 RID: 2229
+	// (get) Token: 0x06005027 RID: 20519 RVA: 0x001E90C4 File Offset: 0x001E72C4
 	public static string baseBodyLoc
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -443,8 +431,8 @@ public static class SDCSUtils
 		}
 	}
 
-	// Token: 0x170008B7 RID: 2231
-	// (get) Token: 0x06005006 RID: 20486 RVA: 0x001E85D4 File Offset: 0x001E67D4
+	// Token: 0x170008B6 RID: 2230
+	// (get) Token: 0x06005028 RID: 20520 RVA: 0x001E9104 File Offset: 0x001E7304
 	public static string baseHeadLoc
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -467,8 +455,8 @@ public static class SDCSUtils
 		}
 	}
 
-	// Token: 0x170008B8 RID: 2232
-	// (get) Token: 0x06005007 RID: 20487 RVA: 0x001E867C File Offset: 0x001E687C
+	// Token: 0x170008B7 RID: 2231
+	// (get) Token: 0x06005029 RID: 20521 RVA: 0x001E91AC File Offset: 0x001E73AC
 	public static string baseHairLoc
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -487,8 +475,8 @@ public static class SDCSUtils
 		}
 	}
 
-	// Token: 0x170008B9 RID: 2233
-	// (get) Token: 0x06005008 RID: 20488 RVA: 0x001E86EC File Offset: 0x001E68EC
+	// Token: 0x170008B8 RID: 2232
+	// (get) Token: 0x0600502A RID: 20522 RVA: 0x001E921C File Offset: 0x001E741C
 	public static string baseMustacheLoc
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -507,8 +495,8 @@ public static class SDCSUtils
 		}
 	}
 
-	// Token: 0x170008BA RID: 2234
-	// (get) Token: 0x06005009 RID: 20489 RVA: 0x001E875C File Offset: 0x001E695C
+	// Token: 0x170008B9 RID: 2233
+	// (get) Token: 0x0600502B RID: 20523 RVA: 0x001E928C File Offset: 0x001E748C
 	public static string baseChopsLoc
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -527,8 +515,8 @@ public static class SDCSUtils
 		}
 	}
 
-	// Token: 0x170008BB RID: 2235
-	// (get) Token: 0x0600500A RID: 20490 RVA: 0x001E87CC File Offset: 0x001E69CC
+	// Token: 0x170008BA RID: 2234
+	// (get) Token: 0x0600502C RID: 20524 RVA: 0x001E92FC File Offset: 0x001E74FC
 	public static string baseBeardLoc
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -547,8 +535,8 @@ public static class SDCSUtils
 		}
 	}
 
-	// Token: 0x170008BC RID: 2236
-	// (get) Token: 0x0600500B RID: 20491 RVA: 0x0000A1FE File Offset: 0x000083FE
+	// Token: 0x170008BB RID: 2235
+	// (get) Token: 0x0600502D RID: 20525 RVA: 0x0000A1B2 File Offset: 0x000083B2
 	public static string baseHairColorLoc
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -558,8 +546,8 @@ public static class SDCSUtils
 		}
 	}
 
-	// Token: 0x170008BD RID: 2237
-	// (get) Token: 0x0600500C RID: 20492 RVA: 0x001E883A File Offset: 0x001E6A3A
+	// Token: 0x170008BC RID: 2236
+	// (get) Token: 0x0600502E RID: 20526 RVA: 0x001E936A File Offset: 0x001E756A
 	public static string baseEyeColorMatLoc
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -569,8 +557,8 @@ public static class SDCSUtils
 		}
 	}
 
-	// Token: 0x170008BE RID: 2238
-	// (get) Token: 0x0600500D RID: 20493 RVA: 0x001E8858 File Offset: 0x001E6A58
+	// Token: 0x170008BD RID: 2237
+	// (get) Token: 0x0600502F RID: 20527 RVA: 0x001E9388 File Offset: 0x001E7588
 	public static string baseBodyMatLoc
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -593,8 +581,8 @@ public static class SDCSUtils
 		}
 	}
 
-	// Token: 0x170008BF RID: 2239
-	// (get) Token: 0x0600500E RID: 20494 RVA: 0x001E8900 File Offset: 0x001E6B00
+	// Token: 0x170008BE RID: 2238
+	// (get) Token: 0x06005030 RID: 20528 RVA: 0x001E9430 File Offset: 0x001E7630
 	public static string baseHeadMatLoc
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -617,8 +605,8 @@ public static class SDCSUtils
 		}
 	}
 
-	// Token: 0x170008C0 RID: 2240
-	// (get) Token: 0x0600500F RID: 20495 RVA: 0x001E89A8 File Offset: 0x001E6BA8
+	// Token: 0x170008BF RID: 2239
+	// (get) Token: 0x06005031 RID: 20529 RVA: 0x001E94D8 File Offset: 0x001E76D8
 	public static string baseHandsMatLoc
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -641,8 +629,19 @@ public static class SDCSUtils
 		}
 	}
 
+	// Token: 0x170008C0 RID: 2240
+	// (get) Token: 0x06005032 RID: 20530 RVA: 0x0000A279 File Offset: 0x00008479
+	public static string skinToneTableLoc
+	{
+		[PublicizedFrom(EAccessModifier.Private)]
+		get
+		{
+			return "@:Entities/Player/Common/SkinToneTable.asset";
+		}
+	}
+
 	// Token: 0x170008C1 RID: 2241
-	// (get) Token: 0x06005010 RID: 20496 RVA: 0x0000A415 File Offset: 0x00008615
+	// (get) Token: 0x06005033 RID: 20531 RVA: 0x0000A280 File Offset: 0x00008480
 	public static string baseRigPrefab
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -653,7 +652,7 @@ public static class SDCSUtils
 	}
 
 	// Token: 0x170008C2 RID: 2242
-	// (get) Token: 0x06005011 RID: 20497 RVA: 0x001E8A4D File Offset: 0x001E6C4D
+	// (get) Token: 0x06005034 RID: 20532 RVA: 0x001E957D File Offset: 0x001E777D
 	public static string baseRigFPPrefab
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -664,7 +663,7 @@ public static class SDCSUtils
 	}
 
 	// Token: 0x170008C3 RID: 2243
-	// (get) Token: 0x06005012 RID: 20498 RVA: 0x001E8A54 File Offset: 0x001E6C54
+	// (get) Token: 0x06005035 RID: 20533 RVA: 0x001E9584 File Offset: 0x001E7784
 	public static RuntimeAnimatorController UIAnimController
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -675,7 +674,7 @@ public static class SDCSUtils
 	}
 
 	// Token: 0x170008C4 RID: 2244
-	// (get) Token: 0x06005013 RID: 20499 RVA: 0x001E8A8D File Offset: 0x001E6C8D
+	// (get) Token: 0x06005036 RID: 20534 RVA: 0x001E95BD File Offset: 0x001E77BD
 	public static RuntimeAnimatorController TPAnimController
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -686,7 +685,7 @@ public static class SDCSUtils
 	}
 
 	// Token: 0x170008C5 RID: 2245
-	// (get) Token: 0x06005014 RID: 20500 RVA: 0x001E8AC6 File Offset: 0x001E6CC6
+	// (get) Token: 0x06005037 RID: 20535 RVA: 0x001E95F6 File Offset: 0x001E77F6
 	public static RuntimeAnimatorController FPAnimController
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -696,7 +695,7 @@ public static class SDCSUtils
 		}
 	}
 
-	// Token: 0x06005015 RID: 20501 RVA: 0x001E8AD4 File Offset: 0x001E6CD4
+	// Token: 0x06005038 RID: 20536 RVA: 0x001E9604 File Offset: 0x001E7804
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static SDCSUtils.AssetRefs RemoveAssetOwnerForRig(GameObject rig)
 	{
@@ -710,7 +709,7 @@ public static class SDCSUtils
 		return assetRefs;
 	}
 
-	// Token: 0x06005016 RID: 20502 RVA: 0x001E8B04 File Offset: 0x001E6D04
+	// Token: 0x06005039 RID: 20537 RVA: 0x001E9634 File Offset: 0x001E7834
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static SDCSUtils.AssetRefs GetAssetOwnerForRig(GameObject rig)
 	{
@@ -724,7 +723,7 @@ public static class SDCSUtils
 		return assetRefs;
 	}
 
-	// Token: 0x06005017 RID: 20503 RVA: 0x001E8B3C File Offset: 0x001E6D3C
+	// Token: 0x0600503A RID: 20538 RVA: 0x001E966C File Offset: 0x001E786C
 	public static void CreateVizTP(Archetype _archetype, ref GameObject baseRig, ref SDCSUtils.TransformCatalog boneCatalog, EntityAlive entity, bool isFPV)
 	{
 		SDCSUtils.AssetRefs assetRefs = SDCSUtils.RemoveAssetOwnerForRig(baseRig);
@@ -745,7 +744,7 @@ public static class SDCSUtils
 		assetRefs.ReleaseAssets();
 	}
 
-	// Token: 0x06005018 RID: 20504 RVA: 0x001E8BC8 File Offset: 0x001E6DC8
+	// Token: 0x0600503B RID: 20539 RVA: 0x001E96F8 File Offset: 0x001E78F8
 	public static void CreateVizFP(Archetype _archetype, ref GameObject baseRigFP, ref SDCSUtils.TransformCatalog boneCatalogFP, EntityAlive entity, bool isFPV)
 	{
 		SDCSUtils.AssetRefs assetRefs = SDCSUtils.RemoveAssetOwnerForRig(baseRigFP);
@@ -797,7 +796,7 @@ public static class SDCSUtils
 		SDCSUtils.tempCloths.Clear();
 	}
 
-	// Token: 0x06005019 RID: 20505 RVA: 0x001E8DA0 File Offset: 0x001E6FA0
+	// Token: 0x0600503C RID: 20540 RVA: 0x001E98D0 File Offset: 0x001E7AD0
 	public static void CreateVizUI(Archetype _archetype, ref GameObject baseRigUI, ref SDCSUtils.TransformCatalog boneCatalogUI, EntityAlive entity, bool useTempCosmetics)
 	{
 		SDCSUtils.AssetRefs assetRefs = SDCSUtils.RemoveAssetOwnerForRig(baseRigUI);
@@ -828,7 +827,7 @@ public static class SDCSUtils
 		SDCSUtils.fixCloths(baseRigUI);
 	}
 
-	// Token: 0x0600501A RID: 20506 RVA: 0x001E8EA4 File Offset: 0x001E70A4
+	// Token: 0x0600503D RID: 20541 RVA: 0x001E99D4 File Offset: 0x001E7BD4
 	public static void CreateVizUI(Archetype _archetype, ref GameObject baseRigUI, ref SDCSUtils.TransformCatalog boneCatalogUI)
 	{
 		SDCSUtils.AssetRefs assetRefs = SDCSUtils.RemoveAssetOwnerForRig(baseRigUI);
@@ -859,7 +858,7 @@ public static class SDCSUtils
 		SDCSUtils.fixCloths(baseRigUI);
 	}
 
-	// Token: 0x0600501B RID: 20507 RVA: 0x001E8FC4 File Offset: 0x001E71C4
+	// Token: 0x0600503E RID: 20542 RVA: 0x001E9AF4 File Offset: 0x001E7CF4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void DestroyViz(GameObject _baseRig, bool _keepRig = false)
 	{
@@ -895,7 +894,7 @@ public static class SDCSUtils
 		}
 	}
 
-	// Token: 0x0600501C RID: 20508 RVA: 0x001E90AC File Offset: 0x001E72AC
+	// Token: 0x0600503F RID: 20543 RVA: 0x001E9BDC File Offset: 0x001E7DDC
 	public static void UnloadViz(GameObject _baseRig)
 	{
 		if (_baseRig == null)
@@ -907,7 +906,7 @@ public static class SDCSUtils
 		assetRefs.ReleaseAssets();
 	}
 
-	// Token: 0x0600501D RID: 20509 RVA: 0x001E90CC File Offset: 0x001E72CC
+	// Token: 0x06005040 RID: 20544 RVA: 0x001E9BFC File Offset: 0x001E7DFC
 	public static void SetVisible(GameObject _baseRigUI, bool _visible)
 	{
 		if (_baseRigUI)
@@ -928,7 +927,7 @@ public static class SDCSUtils
 		}
 	}
 
-	// Token: 0x0600501E RID: 20510 RVA: 0x001E9168 File Offset: 0x001E7368
+	// Token: 0x06005041 RID: 20545 RVA: 0x001E9C98 File Offset: 0x001E7E98
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void setupRig(ref GameObject _rigObj, ref SDCSUtils.TransformCatalog _boneCatalog, string prefabLocation, Transform parent, RuntimeAnimatorController animController)
 	{
@@ -960,7 +959,7 @@ public static class SDCSUtils
 		}
 	}
 
-	// Token: 0x0600501F RID: 20511 RVA: 0x001E9240 File Offset: 0x001E7440
+	// Token: 0x06005042 RID: 20546 RVA: 0x001E9D70 File Offset: 0x001E7F70
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void cleanupEquipment(GameObject _rigObj, SDCSUtils.TransformCatalog _boneCatalog)
 	{
@@ -987,7 +986,7 @@ public static class SDCSUtils
 		SDCSUtils.SanitizeRig(_rigObj, _boneCatalog);
 	}
 
-	// Token: 0x06005020 RID: 20512 RVA: 0x001E92E4 File Offset: 0x001E74E4
+	// Token: 0x06005043 RID: 20547 RVA: 0x001E9E14 File Offset: 0x001E8014
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void SanitizeRig(GameObject _rigObj, SDCSUtils.TransformCatalog _boneCatalog)
 	{
@@ -1022,7 +1021,7 @@ public static class SDCSUtils
 		}
 	}
 
-	// Token: 0x06005021 RID: 20513 RVA: 0x001E9440 File Offset: 0x001E7640
+	// Token: 0x06005044 RID: 20548 RVA: 0x001E9F70 File Offset: 0x001E8170
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void setupBase(GameObject _rig, SDCSUtils.TransformCatalog _boneCatalog, string[] baseParts, bool isFPV)
 	{
@@ -1090,7 +1089,7 @@ public static class SDCSUtils
 		}
 	}
 
-	// Token: 0x06005022 RID: 20514 RVA: 0x001E9718 File Offset: 0x001E7918
+	// Token: 0x06005045 RID: 20549 RVA: 0x001EA248 File Offset: 0x001E8448
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void setupEquipment(GameObject _rig, SDCSUtils.TransformCatalog _boneCatalog, string[] ignoredParts, bool isUI, List<SDCSUtils.SlotData> slotData, bool _ignoreDlcEntitlements)
 	{
@@ -1152,7 +1151,7 @@ public static class SDCSUtils
 		SDCSUtils.setupEquipmentCommon(_rig, _boneCatalog, list);
 	}
 
-	// Token: 0x06005023 RID: 20515 RVA: 0x001E98FC File Offset: 0x001E7AFC
+	// Token: 0x06005046 RID: 20550 RVA: 0x001EA42C File Offset: 0x001E862C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void setupEquipment(GameObject _rig, SDCSUtils.TransformCatalog _boneCatalog, string[] ignoredParts, EntityAlive entity, bool isUI, bool _ignoreDlcEntitlements, bool useTempCosmetics = false)
 	{
@@ -1260,7 +1259,7 @@ public static class SDCSUtils
 		SDCSUtils.setupEquipmentCommon(_rig, _boneCatalog, list);
 	}
 
-	// Token: 0x06005024 RID: 20516 RVA: 0x001E9C3C File Offset: 0x001E7E3C
+	// Token: 0x06005047 RID: 20551 RVA: 0x001EA76C File Offset: 0x001E896C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Transform setupEquipmentSlot(GameObject _rig, SDCSUtils.TransformCatalog _boneCatalog, string[] ignoredParts, SDCSUtils.SlotData wornItem, List<Transform> allGears, bool _ignoreDlcEntitlements)
 	{
@@ -1323,7 +1322,7 @@ public static class SDCSUtils
 		return clothingPartWithName;
 	}
 
-	// Token: 0x06005025 RID: 20517 RVA: 0x001E9E38 File Offset: 0x001E8038
+	// Token: 0x06005048 RID: 20552 RVA: 0x001EA968 File Offset: 0x001E8B68
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string getPartNameWithVariant(string partName, string sourceGearPath, string targetBodyPath)
 	{
@@ -1343,7 +1342,7 @@ public static class SDCSUtils
 		return GearFitNaming.MeshName(partName, text);
 	}
 
-	// Token: 0x06005026 RID: 20518 RVA: 0x001E9E98 File Offset: 0x001E8098
+	// Token: 0x06005049 RID: 20553 RVA: 0x001EA9C8 File Offset: 0x001E8BC8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Transform RemapBone(Transform t, SDCSUtils.TransformCatalog boneCatalog)
 	{
@@ -1359,7 +1358,7 @@ public static class SDCSUtils
 		return transform;
 	}
 
-	// Token: 0x06005027 RID: 20519 RVA: 0x001E9ECC File Offset: 0x001E80CC
+	// Token: 0x0600504A RID: 20554 RVA: 0x001EA9FC File Offset: 0x001E8BFC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int RemapBoneListAndCount(List<Transform> list, SDCSUtils.TransformCatalog boneCatalog)
 	{
@@ -1384,7 +1383,7 @@ public static class SDCSUtils
 		return num;
 	}
 
-	// Token: 0x06005028 RID: 20520 RVA: 0x001E9F30 File Offset: 0x001E8130
+	// Token: 0x0600504B RID: 20555 RVA: 0x001EAA60 File Offset: 0x001E8C60
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void SetupDynamicBones(GameObject rigObj, SDCSUtils.TransformCatalog boneCatalog)
 	{
@@ -1413,7 +1412,7 @@ public static class SDCSUtils
 		SDCSUtils.tempDynamicBones.Clear();
 	}
 
-	// Token: 0x06005029 RID: 20521 RVA: 0x001EA008 File Offset: 0x001E8208
+	// Token: 0x0600504C RID: 20556 RVA: 0x001EAB38 File Offset: 0x001E8D38
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int RemapColliderList(List<DynamicBoneColliderBase> list, SDCSUtils.TransformCatalog boneCatalog)
 	{
@@ -1442,7 +1441,7 @@ public static class SDCSUtils
 		return num;
 	}
 
-	// Token: 0x0600502A RID: 20522 RVA: 0x001EA094 File Offset: 0x001E8294
+	// Token: 0x0600504D RID: 20557 RVA: 0x001EABC4 File Offset: 0x001E8DC4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void setupEquipmentCommon(GameObject _rigObj, SDCSUtils.TransformCatalog _boneCatalog, List<Transform> allGears)
 	{
@@ -1472,7 +1471,7 @@ public static class SDCSUtils
 		SDCSUtils.SetupDynamicBones(_rigObj, _boneCatalog);
 	}
 
-	// Token: 0x0600502B RID: 20523 RVA: 0x001EA1AC File Offset: 0x001E83AC
+	// Token: 0x0600504E RID: 20558 RVA: 0x001EACDC File Offset: 0x001E8EDC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void setupHairObjects(GameObject _rig, SDCSUtils.TransformCatalog _boneCatalog, string[] ignoredParts, EntityAlive entity, bool isUI)
 	{
@@ -1495,7 +1494,7 @@ public static class SDCSUtils
 		}
 	}
 
-	// Token: 0x0600502C RID: 20524 RVA: 0x001EA238 File Offset: 0x001E8438
+	// Token: 0x0600504F RID: 20559 RVA: 0x001EAD68 File Offset: 0x001E8F68
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void setupHairObjects(GameObject _rig, SDCSUtils.TransformCatalog _boneCatalog, EModelSDCS _emodel, bool _isFPV, string[] ignoredParts, bool isUI, string hairName, string mustacheName, string chopsName, string beardName)
 	{
@@ -1594,7 +1593,7 @@ public static class SDCSUtils
 		}
 	}
 
-	// Token: 0x0600502D RID: 20525 RVA: 0x001EA4C4 File Offset: 0x001E86C4
+	// Token: 0x06005050 RID: 20560 RVA: 0x001EAFF4 File Offset: 0x001E91F4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ApplySwatchToGameObject(GameObject targetGameObject, HairColorSwatch hairSwatch)
 	{
@@ -1624,7 +1623,7 @@ public static class SDCSUtils
 		Debug.LogWarning("No target GameObject selected.");
 	}
 
-	// Token: 0x0600502E RID: 20526 RVA: 0x001EA56C File Offset: 0x001E876C
+	// Token: 0x06005051 RID: 20561 RVA: 0x001EB09C File Offset: 0x001E929C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void setupHair(GameObject _rig, SDCSUtils.TransformCatalog _boneCatalog, EModelSDCS _emodel, bool _isFPV, string[] ignoredParts, bool isUI, string path, string hairName)
 	{
@@ -1647,7 +1646,7 @@ public static class SDCSUtils
 		global::UnityEngine.Object.Destroy(gameObject);
 	}
 
-	// Token: 0x0600502F RID: 20527 RVA: 0x001EA608 File Offset: 0x001E8808
+	// Token: 0x06005052 RID: 20562 RVA: 0x001EB138 File Offset: 0x001E9338
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string GetPathForSlotData(SDCSUtils.SlotData _slotData, bool _headgearShortHairMask = false)
 	{
@@ -1708,7 +1707,7 @@ public static class SDCSUtils
 		}
 	}
 
-	// Token: 0x06005030 RID: 20528 RVA: 0x001EA778 File Offset: 0x001E8978
+	// Token: 0x06005053 RID: 20563 RVA: 0x001EB2A8 File Offset: 0x001E94A8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static GameObject setupHeadgearMorph(GameObject _rig, SDCSUtils.TransformCatalog _boneCatalog, EModelSDCS _emodel, bool _isFPV, bool isUI, SDCSUtils.SlotData _slotData, bool _ignoreDlcEntitlements)
 	{
@@ -1751,7 +1750,7 @@ public static class SDCSUtils
 		return gameObject;
 	}
 
-	// Token: 0x06005031 RID: 20529 RVA: 0x001EA8B4 File Offset: 0x001E8AB4
+	// Token: 0x06005054 RID: 20564 RVA: 0x001EB3E4 File Offset: 0x001E95E4
 	public static bool BasePartsExist(Archetype _archetype)
 	{
 		SDCSUtils.tmpArchetype = _archetype;
@@ -1765,11 +1764,6 @@ public static class SDCSUtils
 			Log.Error("base head not found at " + SDCSUtils.baseHeadLoc);
 			return false;
 		}
-		if (!DataLoader.LoadAsset<Material>(SDCSUtils.baseBodyMatLoc, false))
-		{
-			Log.Error("body material not found at " + SDCSUtils.baseBodyMatLoc);
-			return false;
-		}
 		if (!DataLoader.LoadAsset<Material>(SDCSUtils.baseHeadMatLoc, false))
 		{
 			Log.Error("head material not found at " + SDCSUtils.baseHeadMatLoc);
@@ -1778,7 +1772,7 @@ public static class SDCSUtils
 		return true;
 	}
 
-	// Token: 0x06005032 RID: 20530 RVA: 0x001EA968 File Offset: 0x001E8B68
+	// Token: 0x06005055 RID: 20565 RVA: 0x001EB470 File Offset: 0x001E9670
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<Transform> findStartsWith(Transform parent, string key)
 	{
@@ -1794,7 +1788,7 @@ public static class SDCSUtils
 		return list;
 	}
 
-	// Token: 0x06005033 RID: 20531 RVA: 0x001EA9D4 File Offset: 0x001E8BD4
+	// Token: 0x06005056 RID: 20566 RVA: 0x001EB4DC File Offset: 0x001E96DC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static GameObject getBodyPartContainingName(Transform parent, string name)
 	{
@@ -1809,7 +1803,7 @@ public static class SDCSUtils
 		return null;
 	}
 
-	// Token: 0x06005034 RID: 20532 RVA: 0x001EAA48 File Offset: 0x001E8C48
+	// Token: 0x06005057 RID: 20567 RVA: 0x001EB550 File Offset: 0x001E9750
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Transform getClothingPartWithName(GameObject clothingPrefab, string partName)
 	{
@@ -1824,18 +1818,18 @@ public static class SDCSUtils
 		return null;
 	}
 
-	// Token: 0x06005035 RID: 20533 RVA: 0x0000B890 File Offset: 0x00009A90
+	// Token: 0x06005058 RID: 20568 RVA: 0x0000B6C4 File Offset: 0x000098C4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string parseSexedLocation(string sexedLocation, string sex)
 	{
 		return sexedLocation.Replace("{sex}", sex);
 	}
 
-	// Token: 0x06005036 RID: 20534 RVA: 0x001EAABC File Offset: 0x001E8CBC
+	// Token: 0x06005059 RID: 20569 RVA: 0x001EB5C4 File Offset: 0x001E97C4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void fixCloths(GameObject root)
 	{
-		SDCSUtils.<>c__DisplayClass109_0 CS$<>8__locals1 = new SDCSUtils.<>c__DisplayClass109_0();
+		SDCSUtils.<>c__DisplayClass112_0 CS$<>8__locals1 = new SDCSUtils.<>c__DisplayClass112_0();
 		CS$<>8__locals1.cloths = root.GetComponentsInChildren<Cloth>();
 		if (CS$<>8__locals1.cloths.Length == 0)
 		{
@@ -1849,7 +1843,7 @@ public static class SDCSUtils
 		ThreadManager.StartCoroutine(CS$<>8__locals1.<fixCloths>g__EnableClothLater|0());
 	}
 
-	// Token: 0x06005038 RID: 20536 RVA: 0x001EAC28 File Offset: 0x001E8E28
+	// Token: 0x0600505B RID: 20571 RVA: 0x001EB730 File Offset: 0x001E9930
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static void <MapSourceByName>g__Recurse|11_0(Transform t, ref SDCSUtils.<>c__DisplayClass11_0 A_1)
@@ -1861,162 +1855,166 @@ public static class SDCSUtils
 		}
 	}
 
-	// Token: 0x04003DBF RID: 15807
+	// Token: 0x04003DD2 RID: 15826
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly List<Cloth> tempCloths = new List<Cloth>();
 
-	// Token: 0x04003DC0 RID: 15808
+	// Token: 0x04003DD3 RID: 15827
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly List<Material> tempMats = new List<Material>();
 
-	// Token: 0x04003DC1 RID: 15809
+	// Token: 0x04003DD4 RID: 15828
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly List<SkinnedMeshRenderer> tempSMRs = new List<SkinnedMeshRenderer>();
 
-	// Token: 0x04003DC2 RID: 15810
+	// Token: 0x04003DD5 RID: 15829
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly List<DynamicBone> tempDynamicBones = new List<DynamicBone>();
 
-	// Token: 0x04003DC3 RID: 15811
+	// Token: 0x04003DD6 RID: 15830
 	public static readonly string[] shortHairNames = new string[] { "buzzcut", "cornrows", "flattop_fro", "mohawk", "small_fro" };
 
-	// Token: 0x04003DC4 RID: 15812
+	// Token: 0x04003DD7 RID: 15831
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly List<SkinnedMeshRenderer> _smrBuf = new List<SkinnedMeshRenderer>(64);
 
-	// Token: 0x04003DC5 RID: 15813
+	// Token: 0x04003DD8 RID: 15832
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly List<HingeJoint> _hingeBuf = new List<HingeJoint>(32);
 
-	// Token: 0x04003DC6 RID: 15814
+	// Token: 0x04003DD9 RID: 15833
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly List<BlendConstraint> _bcBuf = new List<BlendConstraint>(32);
 
-	// Token: 0x04003DC7 RID: 15815
+	// Token: 0x04003DDA RID: 15834
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string ORIGIN = "Origin";
 
-	// Token: 0x04003DC8 RID: 15816
+	// Token: 0x04003DDB RID: 15835
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string RIGCON = "RigConstraints";
 
-	// Token: 0x04003DC9 RID: 15817
+	// Token: 0x04003DDC RID: 15836
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string IKRIG = "IKRig";
 
-	// Token: 0x04003DCA RID: 15818
+	// Token: 0x04003DDD RID: 15837
 	public const string HEAD = "head";
 
-	// Token: 0x04003DCB RID: 15819
+	// Token: 0x04003DDE RID: 15838
 	public const string EYES = "eyes";
 
-	// Token: 0x04003DCC RID: 15820
+	// Token: 0x04003DDF RID: 15839
 	public const string BEARD = "beard";
 
-	// Token: 0x04003DCD RID: 15821
+	// Token: 0x04003DE0 RID: 15840
 	public const string HAIR = "hair";
 
-	// Token: 0x04003DCE RID: 15822
+	// Token: 0x04003DE1 RID: 15841
 	public const string BODY = "body";
 
-	// Token: 0x04003DCF RID: 15823
+	// Token: 0x04003DE2 RID: 15842
 	public const string HANDS = "hands";
 
-	// Token: 0x04003DD0 RID: 15824
+	// Token: 0x04003DE3 RID: 15843
 	public const string FEET = "feet";
 
-	// Token: 0x04003DD1 RID: 15825
+	// Token: 0x04003DE4 RID: 15844
 	public const string HELMET = "helmet";
 
-	// Token: 0x04003DD2 RID: 15826
+	// Token: 0x04003DE5 RID: 15845
 	public const string TORSO = "torso";
 
-	// Token: 0x04003DD3 RID: 15827
+	// Token: 0x04003DE6 RID: 15846
 	public const string GLOVES = "gloves";
 
-	// Token: 0x04003DD4 RID: 15828
+	// Token: 0x04003DE7 RID: 15847
 	public const string BOOTS = "boots";
 
-	// Token: 0x04003DD5 RID: 15829
+	// Token: 0x04003DE8 RID: 15848
 	public const string SEX_MARKER = "{sex}";
 
-	// Token: 0x04003DD6 RID: 15830
+	// Token: 0x04003DE9 RID: 15849
 	public const string RACE_MARKER = "{race}";
 
-	// Token: 0x04003DD7 RID: 15831
+	// Token: 0x04003DEA RID: 15850
 	public const string VARIANT_MARKER = "{variant}";
 
-	// Token: 0x04003DD8 RID: 15832
+	// Token: 0x04003DEB RID: 15851
 	public const string HAIR_MARKER = "{hair}";
 
-	// Token: 0x04003DD9 RID: 15833
+	// Token: 0x04003DEC RID: 15852
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Archetype tmpArchetype;
 
-	// Token: 0x04003DDA RID: 15834
+	// Token: 0x04003DED RID: 15853
+	[PublicizedFrom(EAccessModifier.Private)]
+	public static bool tmpIgnoreDlcEntitlements;
+
+	// Token: 0x04003DEE RID: 15854
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string[] baseParts = new string[] { "head", "body", "hands", "feet" };
 
-	// Token: 0x04003DDB RID: 15835
+	// Token: 0x04003DEF RID: 15855
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string[] ignoredParts = new string[0];
 
-	// Token: 0x04003DDC RID: 15836
+	// Token: 0x04003DF0 RID: 15856
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string[] basePartsFP = new string[] { "body", "hands" };
 
-	// Token: 0x04003DDD RID: 15837
+	// Token: 0x04003DF1 RID: 15857
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string[] ignoredPartsFP = new string[] { "head", "helmet", "feet", "boots" };
 
-	// Token: 0x04003DDE RID: 15838
+	// Token: 0x04003DF2 RID: 15858
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Dictionary<int, SDCSUtils.AssetRefs> rigOwnedAssets = new Dictionary<int, SDCSUtils.AssetRefs>();
 
-	// Token: 0x04003DDF RID: 15839
+	// Token: 0x04003DF3 RID: 15859
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static SDCSUtils.AssetRefs tmpAssetsOwner;
 
-	// Token: 0x02000A6C RID: 2668
+	// Token: 0x02000A6E RID: 2670
 	public class SlotData
 	{
-		// Token: 0x04003DE0 RID: 15840
+		// Token: 0x04003DF4 RID: 15860
 		public string PrefabName;
 
-		// Token: 0x04003DE1 RID: 15841
+		// Token: 0x04003DF5 RID: 15861
 		public string PartName;
 
-		// Token: 0x04003DE2 RID: 15842
+		// Token: 0x04003DF6 RID: 15862
 		public string BaseToTurnOff;
 
-		// Token: 0x04003DE3 RID: 15843
+		// Token: 0x04003DF7 RID: 15863
 		public SDCSUtils.SlotData.HairMaskTypes HairMaskType;
 
-		// Token: 0x04003DE4 RID: 15844
+		// Token: 0x04003DF8 RID: 15864
 		public SDCSUtils.SlotData.HairMaskTypes FacialHairMaskType;
 
-		// Token: 0x02000A6D RID: 2669
+		// Token: 0x02000A6F RID: 2671
 		public enum HairMaskTypes
 		{
-			// Token: 0x04003DE6 RID: 15846
+			// Token: 0x04003DFA RID: 15866
 			Full,
-			// Token: 0x04003DE7 RID: 15847
+			// Token: 0x04003DFB RID: 15867
 			Hat,
-			// Token: 0x04003DE8 RID: 15848
+			// Token: 0x04003DFC RID: 15868
 			None
 		}
 	}
 
-	// Token: 0x02000A6E RID: 2670
+	// Token: 0x02000A70 RID: 2672
 	public class TransformCatalog : Dictionary<string, Transform>
 	{
-		// Token: 0x0600503A RID: 20538 RVA: 0x001EAC65 File Offset: 0x001E8E65
+		// Token: 0x0600505D RID: 20573 RVA: 0x001EB76D File Offset: 0x001E996D
 		public TransformCatalog(Transform _transform)
 		{
 			this.AddRecursive(_transform);
 		}
 
-		// Token: 0x0600503B RID: 20539 RVA: 0x001EAC74 File Offset: 0x001E8E74
+		// Token: 0x0600505E RID: 20574 RVA: 0x001EB77C File Offset: 0x001E997C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void AddRecursive(Transform _transform)
 		{
@@ -2037,10 +2035,10 @@ public static class SDCSUtils
 		}
 	}
 
-	// Token: 0x02000A6F RID: 2671
+	// Token: 0x02000A71 RID: 2673
 	public static class SlotAllowedBonesCache
 	{
-		// Token: 0x0600503C RID: 20540 RVA: 0x001EACEC File Offset: 0x001E8EEC
+		// Token: 0x0600505F RID: 20575 RVA: 0x001EB7F4 File Offset: 0x001E99F4
 		public static void Set(Transform slotRoot, HashSet<string> allowedBones)
 		{
 			if (!slotRoot || allowedBones == null)
@@ -2050,14 +2048,14 @@ public static class SDCSUtils
 			SDCSUtils.SlotAllowedBonesCache._map[slotRoot.GetInstanceID()] = allowedBones;
 		}
 
-		// Token: 0x0600503D RID: 20541 RVA: 0x001EAD0B File Offset: 0x001E8F0B
+		// Token: 0x06005060 RID: 20576 RVA: 0x001EB813 File Offset: 0x001E9A13
 		public static bool TryGet(Transform slotRoot, out HashSet<string> allowedBones)
 		{
 			allowedBones = null;
 			return slotRoot && SDCSUtils.SlotAllowedBonesCache._map.TryGetValue(slotRoot.GetInstanceID(), out allowedBones);
 		}
 
-		// Token: 0x0600503E RID: 20542 RVA: 0x001EAD2B File Offset: 0x001E8F2B
+		// Token: 0x06005061 RID: 20577 RVA: 0x001EB833 File Offset: 0x001E9A33
 		public static void Remove(Transform slotRoot)
 		{
 			if (!slotRoot)
@@ -2067,26 +2065,26 @@ public static class SDCSUtils
 			SDCSUtils.SlotAllowedBonesCache._map.Remove(slotRoot.GetInstanceID());
 		}
 
-		// Token: 0x0600503F RID: 20543 RVA: 0x001EAD47 File Offset: 0x001E8F47
+		// Token: 0x06005062 RID: 20578 RVA: 0x001EB84F File Offset: 0x001E9A4F
 		public static void Clear()
 		{
 			SDCSUtils.SlotAllowedBonesCache._map.Clear();
 		}
 
-		// Token: 0x04003DE9 RID: 15849
+		// Token: 0x04003DFD RID: 15869
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly Dictionary<int, HashSet<string>> _map = new Dictionary<int, HashSet<string>>();
 	}
 
-	// Token: 0x02000A70 RID: 2672
+	// Token: 0x02000A72 RID: 2674
 	public class AssetRefs
 	{
-		// Token: 0x06005041 RID: 20545 RVA: 0x001EAD5F File Offset: 0x001E8F5F
+		// Token: 0x06005064 RID: 20580 RVA: 0x001EB867 File Offset: 0x001E9A67
 		public AssetRefs()
 		{
 		}
 
-		// Token: 0x06005042 RID: 20546 RVA: 0x001EAD74 File Offset: 0x001E8F74
+		// Token: 0x06005065 RID: 20581 RVA: 0x001EB87C File Offset: 0x001E9A7C
 		public AssetRefs(SDCSUtils.AssetRefs other)
 		{
 			foreach (LoadManager.IAssetHandle assetHandle in other.trackedAssetHandles)
@@ -2095,13 +2093,13 @@ public static class SDCSUtils
 			}
 		}
 
-		// Token: 0x06005043 RID: 20547 RVA: 0x001EADE4 File Offset: 0x001E8FE4
+		// Token: 0x06005066 RID: 20582 RVA: 0x001EB8EC File Offset: 0x001E9AEC
 		public void AddAssetHandle(LoadManager.IAssetHandle handle)
 		{
 			this.trackedAssetHandles.Add(handle);
 		}
 
-		// Token: 0x06005044 RID: 20548 RVA: 0x001EADF4 File Offset: 0x001E8FF4
+		// Token: 0x06005067 RID: 20583 RVA: 0x001EB8FC File Offset: 0x001E9AFC
 		public void ReleaseAssets()
 		{
 			foreach (LoadManager.IAssetHandle assetHandle in this.trackedAssetHandles)
@@ -2111,7 +2109,7 @@ public static class SDCSUtils
 			this.trackedAssetHandles.Clear();
 		}
 
-		// Token: 0x06005045 RID: 20549 RVA: 0x001EAE50 File Offset: 0x001E9050
+		// Token: 0x06005068 RID: 20584 RVA: 0x001EB958 File Offset: 0x001E9B58
 		public void LogAssets()
 		{
 			foreach (LoadManager.IAssetHandle assetHandle in this.trackedAssetHandles)
@@ -2120,7 +2118,7 @@ public static class SDCSUtils
 			}
 		}
 
-		// Token: 0x04003DEA RID: 15850
+		// Token: 0x04003DFE RID: 15870
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<LoadManager.IAssetHandle> trackedAssetHandles = new List<LoadManager.IAssetHandle>();
 	}

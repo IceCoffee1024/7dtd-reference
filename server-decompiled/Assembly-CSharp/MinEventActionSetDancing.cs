@@ -2,11 +2,11 @@
 using System.Xml.Linq;
 using UnityEngine.Scripting;
 
-// Token: 0x020006FE RID: 1790
+// Token: 0x020006FD RID: 1789
 [Preserve]
 public class MinEventActionSetDancing : MinEventActionTargetedBase
 {
-	// Token: 0x060036FB RID: 14075 RVA: 0x0016A57C File Offset: 0x0016877C
+	// Token: 0x06003713 RID: 14099 RVA: 0x0016AB78 File Offset: 0x00168D78
 	public override void Execute(MinEventParams _params)
 	{
 		for (int i = 0; i < this.targets.Count; i++)
@@ -15,7 +15,7 @@ public class MinEventActionSetDancing : MinEventActionTargetedBase
 		}
 	}
 
-	// Token: 0x060036FC RID: 14076 RVA: 0x0016A5B6 File Offset: 0x001687B6
+	// Token: 0x06003714 RID: 14100 RVA: 0x0016ABB2 File Offset: 0x00168DB2
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -26,7 +26,7 @@ public class MinEventActionSetDancing : MinEventActionTargetedBase
 		return flag;
 	}
 
-	// Token: 0x04002C32 RID: 11314
+	// Token: 0x04002C3D RID: 11325
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool enabled;
 }

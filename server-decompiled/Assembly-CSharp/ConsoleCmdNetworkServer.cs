@@ -2,19 +2,19 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000250 RID: 592
+// Token: 0x0200024F RID: 591
 [Preserve]
 public class ConsoleCmdNetworkServer : ConsoleCmdAbstract
 {
-	// Token: 0x0600118F RID: 4495 RVA: 0x0006F2C2 File Offset: 0x0006D4C2
+	// Token: 0x0600119A RID: 4506 RVA: 0x0006F38A File Offset: 0x0006D58A
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "networkserver", "nets" };
 	}
 
-	// Token: 0x170001BD RID: 445
-	// (get) Token: 0x06001190 RID: 4496 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170001BC RID: 444
+	// (get) Token: 0x0600119B RID: 4507 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedInMainMenu
 	{
 		get
@@ -23,21 +23,21 @@ public class ConsoleCmdNetworkServer : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001191 RID: 4497 RVA: 0x0006F2DA File Offset: 0x0006D4DA
+	// Token: 0x0600119C RID: 4508 RVA: 0x0006F3A2 File Offset: 0x0006D5A2
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Server side network commands";
 	}
 
-	// Token: 0x06001192 RID: 4498 RVA: 0x0006F2E1 File Offset: 0x0006D4E1
+	// Token: 0x0600119D RID: 4509 RVA: 0x0006F3A9 File Offset: 0x0006D5A9
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Commands:\nlatencysim <min> <max> - sets simulation in millisecs (0 min disables)\npacketlosssim <chance> - sets simulation in percent (0 - 50)";
 	}
 
-	// Token: 0x06001193 RID: 4499 RVA: 0x0006F2E8 File Offset: 0x0006D4E8
+	// Token: 0x0600119E RID: 4510 RVA: 0x0006F3B0 File Offset: 0x0006D5B0
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count == 0)

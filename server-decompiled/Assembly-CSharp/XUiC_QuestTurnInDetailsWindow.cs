@@ -1,13 +1,13 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02001016 RID: 4118
+// Token: 0x02001018 RID: 4120
 [Preserve]
 public class XUiC_QuestTurnInDetailsWindow : XUiController
 {
-	// Token: 0x17000F40 RID: 3904
-	// (get) Token: 0x06008163 RID: 33123 RVA: 0x00312B6B File Offset: 0x00310D6B
-	// (set) Token: 0x06008164 RID: 33124 RVA: 0x00312B73 File Offset: 0x00310D73
+	// Token: 0x17000F43 RID: 3907
+	// (get) Token: 0x06008189 RID: 33161 RVA: 0x003143D7 File Offset: 0x003125D7
+	// (set) Token: 0x0600818A RID: 33162 RVA: 0x003143DF File Offset: 0x003125DF
 	public Quest CurrentQuest
 	{
 		get
@@ -22,21 +22,21 @@ public class XUiC_QuestTurnInDetailsWindow : XUiController
 		}
 	}
 
-	// Token: 0x06008165 RID: 33125 RVA: 0x00312B9E File Offset: 0x00310D9E
+	// Token: 0x0600818B RID: 33163 RVA: 0x0031440A File Offset: 0x0031260A
 	public override void Init()
 	{
 		base.Init();
 		this.xuiQuestDescriptionLabel = Localization.Get("xuiDescriptionLabel", false, null);
 	}
 
-	// Token: 0x06008166 RID: 33126 RVA: 0x00312BB8 File Offset: 0x00310DB8
+	// Token: 0x0600818C RID: 33164 RVA: 0x00314424 File Offset: 0x00312624
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.CurrentQuest = this.xui.Dialog.QuestTurnIn;
 	}
 
-	// Token: 0x06008167 RID: 33127 RVA: 0x00312BD8 File Offset: 0x00310DD8
+	// Token: 0x0600818D RID: 33165 RVA: 0x00314444 File Offset: 0x00312644
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -154,22 +154,22 @@ public class XUiC_QuestTurnInDetailsWindow : XUiController
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x04006001 RID: 24577
+	// Token: 0x04006016 RID: 24598
 	[PublicizedFrom(EAccessModifier.Private)]
 	public QuestClass questClass;
 
-	// Token: 0x04006002 RID: 24578
+	// Token: 0x04006017 RID: 24599
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string xuiQuestDescriptionLabel;
 
-	// Token: 0x04006003 RID: 24579
+	// Token: 0x04006018 RID: 24600
 	public EntityNPC NPC;
 
-	// Token: 0x04006004 RID: 24580
+	// Token: 0x04006019 RID: 24601
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Quest currentQuest;
 
-	// Token: 0x04006005 RID: 24581
+	// Token: 0x0400601A RID: 24602
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<string, string> questtitleFormatter = new CachedStringFormatter<string, string>((string _s, string _s1) => string.Format("{0} : {1}", _s, _s1));
 }

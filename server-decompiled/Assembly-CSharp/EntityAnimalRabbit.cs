@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000488 RID: 1160
+// Token: 0x02000487 RID: 1159
 [Preserve]
 public class EntityAnimalRabbit : EntityAnimal
 {
-	// Token: 0x060023EA RID: 9194 RVA: 0x000D9F6C File Offset: 0x000D816C
+	// Token: 0x060023F4 RID: 9204 RVA: 0x000DA048 File Offset: 0x000D8248
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Awake()
 	{
@@ -24,7 +24,7 @@ public class EntityAnimalRabbit : EntityAnimal
 		}
 	}
 
-	// Token: 0x060023EB RID: 9195 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x060023F5 RID: 9205 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool IsAttackValid()
 	{
 		return false;

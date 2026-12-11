@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020007A5 RID: 1957
+// Token: 0x020007A6 RID: 1958
 [Preserve]
 public class NetPackageMetrics
 {
-	// Token: 0x1700061D RID: 1565
-	// (get) Token: 0x06003A3E RID: 14910 RVA: 0x0017B3C8 File Offset: 0x001795C8
+	// Token: 0x1700061C RID: 1564
+	// (get) Token: 0x06003A5D RID: 14941 RVA: 0x0017BC74 File Offset: 0x00179E74
 	public static NetPackageMetrics Instance
 	{
 		get
@@ -17,7 +17,7 @@ public class NetPackageMetrics
 		}
 	}
 
-	// Token: 0x06003A3F RID: 14911 RVA: 0x0017B3D0 File Offset: 0x001795D0
+	// Token: 0x06003A5E RID: 14942 RVA: 0x0017BC7C File Offset: 0x00179E7C
 	public NetPackageMetrics()
 	{
 		NetPackageMetrics._instance = this;
@@ -29,7 +29,7 @@ public class NetPackageMetrics
 		this.packagesSent = new Dictionary<string, List<PackagesSentInfoEntry>>();
 	}
 
-	// Token: 0x06003A40 RID: 14912 RVA: 0x0017B45C File Offset: 0x0017965C
+	// Token: 0x06003A5F RID: 14943 RVA: 0x0017BD08 File Offset: 0x00179F08
 	public void ResetStats()
 	{
 		SingletonMonoBehaviour<ConnectionManager>.Instance.ResetNetworkStatistics();
@@ -42,7 +42,7 @@ public class NetPackageMetrics
 		Log.Out("Network stats reset");
 	}
 
-	// Token: 0x06003A41 RID: 14913 RVA: 0x0017B4BA File Offset: 0x001796BA
+	// Token: 0x06003A60 RID: 14944 RVA: 0x0017BD66 File Offset: 0x00179F66
 	public void SetUpdateLength(float length)
 	{
 		Log.Out("Setting network stat length to " + length.ToString() + " seconds");
@@ -50,13 +50,13 @@ public class NetPackageMetrics
 		this.lastUpdateTime = Time.time;
 	}
 
-	// Token: 0x06003A42 RID: 14914 RVA: 0x0017B4E9 File Offset: 0x001796E9
+	// Token: 0x06003A61 RID: 14945 RVA: 0x0017BD95 File Offset: 0x00179F95
 	public void RestartTimer()
 	{
 		this.lastUpdateTime = Time.time;
 	}
 
-	// Token: 0x06003A43 RID: 14915 RVA: 0x0017B4F6 File Offset: 0x001796F6
+	// Token: 0x06003A62 RID: 14946 RVA: 0x0017BDA2 File Offset: 0x00179FA2
 	public void RecordForPeriod(float length)
 	{
 		this.active = true;
@@ -68,7 +68,7 @@ public class NetPackageMetrics
 		this.playerCount = global::UnityEngine.Object.FindObjectsOfType<EntityPlayer>().Length;
 	}
 
-	// Token: 0x06003A44 RID: 14916 RVA: 0x0017B536 File Offset: 0x00179736
+	// Token: 0x06003A63 RID: 14947 RVA: 0x0017BDE2 File Offset: 0x00179FE2
 	public void CopyToClipboard()
 	{
 		TextEditor textEditor = new TextEditor();
@@ -77,7 +77,7 @@ public class NetPackageMetrics
 		textEditor.Copy();
 	}
 
-	// Token: 0x06003A45 RID: 14917 RVA: 0x0017B554 File Offset: 0x00179754
+	// Token: 0x06003A64 RID: 14948 RVA: 0x0017BE00 File Offset: 0x0017A000
 	public void CopyToCSV(bool includeDetails = false)
 	{
 		TextEditor textEditor = new TextEditor();
@@ -86,7 +86,7 @@ public class NetPackageMetrics
 		textEditor.Copy();
 	}
 
-	// Token: 0x06003A46 RID: 14918 RVA: 0x0017B574 File Offset: 0x00179774
+	// Token: 0x06003A65 RID: 14949 RVA: 0x0017BE20 File Offset: 0x0017A020
 	public void RegisterReceivedPackage(string packageType, int length)
 	{
 		if (!this.active)
@@ -107,7 +107,7 @@ public class NetPackageMetrics
 		this.receivedNetPackageSizes[packageType].Add(length);
 	}
 
-	// Token: 0x06003A47 RID: 14919 RVA: 0x0017B5E4 File Offset: 0x001797E4
+	// Token: 0x06003A66 RID: 14950 RVA: 0x0017BE90 File Offset: 0x0017A090
 	public void RegisterSentPackage(string packageType, int length)
 	{
 		if (!this.active)
@@ -128,7 +128,7 @@ public class NetPackageMetrics
 		this.sentNetPackageSizes[packageType].Add(length);
 	}
 
-	// Token: 0x06003A48 RID: 14920 RVA: 0x0017B654 File Offset: 0x00179854
+	// Token: 0x06003A67 RID: 14951 RVA: 0x0017BF00 File Offset: 0x0017A100
 	public void RegisterPackagesSent(List<NetPackageInfo> packages, int count, long uncompressedSize, long compressedSize, float timeStamp, string client)
 	{
 		if (!this.active)
@@ -152,7 +152,7 @@ public class NetPackageMetrics
 		this.packagesSent[client].Add(packagesSentInfoEntry);
 	}
 
-	// Token: 0x06003A49 RID: 14921 RVA: 0x0017B6F0 File Offset: 0x001798F0
+	// Token: 0x06003A68 RID: 14952 RVA: 0x0017BF9C File Offset: 0x0017A19C
 	public string ProduceCSV(bool includeDetails = false)
 	{
 		string text = "";
@@ -286,7 +286,7 @@ public class NetPackageMetrics
 		return text;
 	}
 
-	// Token: 0x06003A4A RID: 14922 RVA: 0x0017BCF0 File Offset: 0x00179EF0
+	// Token: 0x06003A69 RID: 14953 RVA: 0x0017C59C File Offset: 0x0017A79C
 	public void Update()
 	{
 		if (!this.active)
@@ -367,7 +367,7 @@ public class NetPackageMetrics
 		}
 	}
 
-	// Token: 0x06003A4B RID: 14923 RVA: 0x0017C0C0 File Offset: 0x0017A2C0
+	// Token: 0x06003A6A RID: 14954 RVA: 0x0017C96C File Offset: 0x0017AB6C
 	public void OutputPackageSentDetails(string client, float timestamp)
 	{
 		List<PackagesSentInfoEntry> list;
@@ -395,7 +395,7 @@ public class NetPackageMetrics
 		}
 	}
 
-	// Token: 0x06003A4C RID: 14924 RVA: 0x0017C170 File Offset: 0x0017A370
+	// Token: 0x06003A6B RID: 14955 RVA: 0x0017CA1C File Offset: 0x0017AC1C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string GetOutputPacakageSentDetails(PackagesSentInfoEntry entry)
 	{
@@ -414,67 +414,67 @@ public class NetPackageMetrics
 		return text;
 	}
 
-	// Token: 0x06003A4D RID: 14925 RVA: 0x0017C1FC File Offset: 0x0017A3FC
+	// Token: 0x06003A6C RID: 14956 RVA: 0x0017CAA8 File Offset: 0x0017ACA8
 	public void AppendClientCSV(string csv)
 	{
 		this.clientCSV = this.clientCSV + "\n\n" + csv;
 	}
 
-	// Token: 0x04002FA5 RID: 12197
+	// Token: 0x04002FB7 RID: 12215
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static NetPackageMetrics _instance;
 
-	// Token: 0x04002FA6 RID: 12198
+	// Token: 0x04002FB8 RID: 12216
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float updateLength = 5f;
 
-	// Token: 0x04002FA7 RID: 12199
+	// Token: 0x04002FB9 RID: 12217
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float lastUpdateTime;
 
-	// Token: 0x04002FA8 RID: 12200
+	// Token: 0x04002FBA RID: 12218
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string lastStatsOutput = "";
 
-	// Token: 0x04002FA9 RID: 12201
+	// Token: 0x04002FBB RID: 12219
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<string, int> receivedNetPackageCounts;
 
-	// Token: 0x04002FAA RID: 12202
+	// Token: 0x04002FBC RID: 12220
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<string, List<int>> receivedNetPackageSizes;
 
-	// Token: 0x04002FAB RID: 12203
+	// Token: 0x04002FBD RID: 12221
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<string, int> sentNetPackageCounts;
 
-	// Token: 0x04002FAC RID: 12204
+	// Token: 0x04002FBE RID: 12222
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<string, List<int>> sentNetPackageSizes;
 
-	// Token: 0x04002FAD RID: 12205
+	// Token: 0x04002FBF RID: 12223
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int playerCount;
 
-	// Token: 0x04002FAE RID: 12206
+	// Token: 0x04002FC0 RID: 12224
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int entityAliveCount;
 
-	// Token: 0x04002FAF RID: 12207
+	// Token: 0x04002FC1 RID: 12225
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool active;
 
-	// Token: 0x04002FB0 RID: 12208
+	// Token: 0x04002FC2 RID: 12226
 	public string clientCSV = "";
 
-	// Token: 0x04002FB1 RID: 12209
+	// Token: 0x04002FC3 RID: 12227
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int tick;
 
-	// Token: 0x04002FB2 RID: 12210
+	// Token: 0x04002FC4 RID: 12228
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<string, List<PackagesSentInfoEntry>> packagesSent;
 
-	// Token: 0x04002FB3 RID: 12211
+	// Token: 0x04002FC5 RID: 12229
 	public bool includeRelPosRot = true;
 }

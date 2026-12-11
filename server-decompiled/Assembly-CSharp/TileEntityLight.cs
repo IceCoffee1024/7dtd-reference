@@ -1,22 +1,22 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02000C8A RID: 3210
+// Token: 0x02000C8B RID: 3211
 public class TileEntityLight : TileEntity
 {
-	// Token: 0x0600614C RID: 24908 RVA: 0x0026AE14 File Offset: 0x00269014
+	// Token: 0x0600616D RID: 24941 RVA: 0x0026C194 File Offset: 0x0026A394
 	public TileEntityLight(Chunk _chunk)
 		: base(_chunk)
 	{
 	}
 
-	// Token: 0x0600614D RID: 24909 RVA: 0x0026AE71 File Offset: 0x00269071
+	// Token: 0x0600616E RID: 24942 RVA: 0x0026C1F1 File Offset: 0x0026A3F1
 	public override TileEntityType GetTileEntityType()
 	{
 		return TileEntityType.Light;
 	}
 
-	// Token: 0x0600614E RID: 24910 RVA: 0x0026AE78 File Offset: 0x00269078
+	// Token: 0x0600616F RID: 24943 RVA: 0x0026C1F8 File Offset: 0x0026A3F8
 	public override TileEntity Clone()
 	{
 		return new TileEntityLight(this.chunk)
@@ -34,7 +34,7 @@ public class TileEntityLight : TileEntity
 		};
 	}
 
-	// Token: 0x0600614F RID: 24911 RVA: 0x0026AF08 File Offset: 0x00269108
+	// Token: 0x06006170 RID: 24944 RVA: 0x0026C288 File Offset: 0x0026A488
 	public override void CopyFrom(TileEntity _other)
 	{
 		TileEntityLight tileEntityLight = (TileEntityLight)_other;
@@ -50,7 +50,7 @@ public class TileEntityLight : TileEntity
 		this.Delay = tileEntityLight.Delay;
 	}
 
-	// Token: 0x06006150 RID: 24912 RVA: 0x0026AF94 File Offset: 0x00269194
+	// Token: 0x06006171 RID: 24945 RVA: 0x0026C314 File Offset: 0x0026A514
 	public override void read(PooledBinaryReader _br, StreamModeRead _eStreamMode)
 	{
 		base.read(_br, _eStreamMode);
@@ -90,7 +90,7 @@ public class TileEntityLight : TileEntity
 		}
 	}
 
-	// Token: 0x06006151 RID: 24913 RVA: 0x0026B048 File Offset: 0x00269248
+	// Token: 0x06006172 RID: 24946 RVA: 0x0026C3C8 File Offset: 0x0026A5C8
 	public override void write(PooledBinaryWriter _bw, StreamModeWrite _eStreamMode)
 	{
 		base.write(_bw, _eStreamMode);
@@ -109,34 +109,34 @@ public class TileEntityLight : TileEntity
 		_bw.Write(this.Delay);
 	}
 
-	// Token: 0x04004C6E RID: 19566
+	// Token: 0x04004C81 RID: 19585
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new const int Version = 18;
 
-	// Token: 0x04004C6F RID: 19567
+	// Token: 0x04004C82 RID: 19586
 	public LightType LightType = LightType.Point;
 
-	// Token: 0x04004C70 RID: 19568
+	// Token: 0x04004C83 RID: 19587
 	public LightShadows LightShadows;
 
-	// Token: 0x04004C71 RID: 19569
+	// Token: 0x04004C84 RID: 19588
 	public float LightIntensity = 1f;
 
-	// Token: 0x04004C72 RID: 19570
+	// Token: 0x04004C85 RID: 19589
 	public float LightRange = 10f;
 
-	// Token: 0x04004C73 RID: 19571
+	// Token: 0x04004C86 RID: 19590
 	public float LightAngle = 45f;
 
-	// Token: 0x04004C74 RID: 19572
+	// Token: 0x04004C87 RID: 19591
 	public Color LightColor = Color.white;
 
-	// Token: 0x04004C75 RID: 19573
+	// Token: 0x04004C88 RID: 19592
 	public LightStateType LightState;
 
-	// Token: 0x04004C76 RID: 19574
+	// Token: 0x04004C89 RID: 19593
 	public float Rate = 1f;
 
-	// Token: 0x04004C77 RID: 19575
+	// Token: 0x04004C8A RID: 19594
 	public float Delay = 1f;
 }

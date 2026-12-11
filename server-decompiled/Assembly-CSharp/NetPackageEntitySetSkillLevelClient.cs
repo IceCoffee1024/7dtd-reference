@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020007E0 RID: 2016
+// Token: 0x020007E1 RID: 2017
 [Preserve]
 public class NetPackageEntitySetSkillLevelClient : NetPackage
 {
-	// Token: 0x17000654 RID: 1620
-	// (get) Token: 0x06003B8F RID: 15247 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x17000653 RID: 1619
+	// (get) Token: 0x06003BAE RID: 15278 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -15,7 +15,7 @@ public class NetPackageEntitySetSkillLevelClient : NetPackage
 		}
 	}
 
-	// Token: 0x06003B90 RID: 15248 RVA: 0x001800CB File Offset: 0x0017E2CB
+	// Token: 0x06003BAF RID: 15279 RVA: 0x00180977 File Offset: 0x0017EB77
 	public NetPackageEntitySetSkillLevelClient Setup(int _entityId, string _skill, int _level)
 	{
 		this.entityId = _entityId;
@@ -24,7 +24,7 @@ public class NetPackageEntitySetSkillLevelClient : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003B91 RID: 15249 RVA: 0x001800E3 File Offset: 0x0017E2E3
+	// Token: 0x06003BB0 RID: 15280 RVA: 0x0018098F File Offset: 0x0017EB8F
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.entityId = _reader.ReadInt32();
@@ -32,7 +32,7 @@ public class NetPackageEntitySetSkillLevelClient : NetPackage
 		this.level = _reader.ReadInt32();
 	}
 
-	// Token: 0x06003B92 RID: 15250 RVA: 0x00180109 File Offset: 0x0017E309
+	// Token: 0x06003BB1 RID: 15281 RVA: 0x001809B5 File Offset: 0x0017EBB5
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -41,7 +41,7 @@ public class NetPackageEntitySetSkillLevelClient : NetPackage
 		_writer.Write(this.level);
 	}
 
-	// Token: 0x06003B93 RID: 15251 RVA: 0x00180138 File Offset: 0x0017E338
+	// Token: 0x06003BB2 RID: 15282 RVA: 0x001809E4 File Offset: 0x0017EBE4
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -55,15 +55,15 @@ public class NetPackageEntitySetSkillLevelClient : NetPackage
 		}
 	}
 
-	// Token: 0x04003086 RID: 12422
+	// Token: 0x04003098 RID: 12440
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int entityId;
 
-	// Token: 0x04003087 RID: 12423
+	// Token: 0x04003099 RID: 12441
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string skill;
 
-	// Token: 0x04003088 RID: 12424
+	// Token: 0x0400309A RID: 12442
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int level;
 }

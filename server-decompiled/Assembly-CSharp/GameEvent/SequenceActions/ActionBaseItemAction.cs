@@ -5,11 +5,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019C5 RID: 6597
+	// Token: 0x020019D7 RID: 6615
 	[Preserve]
 	public class ActionBaseItemAction : ActionBaseClientAction
 	{
-		// Token: 0x0600CA78 RID: 51832 RVA: 0x0049D71C File Offset: 0x0049B91C
+		// Token: 0x0600CAE8 RID: 51944 RVA: 0x004A0A14 File Offset: 0x0049EC14
 		public override void OnClientPerform(Entity target)
 		{
 			EntityPlayer entityPlayer = target as EntityPlayer;
@@ -117,40 +117,40 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CA79 RID: 51833 RVA: 0x00020119 File Offset: 0x0001E319
+		// Token: 0x0600CAE9 RID: 51945 RVA: 0x0001FF61 File Offset: 0x0001E161
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual bool CheckEquipmentReplace(Equipment equipment, int slot)
 		{
 			return true;
 		}
 
-		// Token: 0x0600CA7A RID: 51834 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600CAEA RID: 51946 RVA: 0x000027FC File Offset: 0x000009FC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual void OnClientActionStarted(EntityPlayer player)
 		{
 		}
 
-		// Token: 0x0600CA7B RID: 51835 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600CAEB RID: 51947 RVA: 0x000027FC File Offset: 0x000009FC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual void OnClientActionEnded(EntityPlayer player)
 		{
 		}
 
-		// Token: 0x0600CA7C RID: 51836 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x0600CAEC RID: 51948 RVA: 0x00010C96 File Offset: 0x0000EE96
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual bool HandleItemStackChange(ref ItemStack stack, EntityPlayer player)
 		{
 			return false;
 		}
 
-		// Token: 0x0600CA7D RID: 51837 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x0600CAED RID: 51949 RVA: 0x00010C96 File Offset: 0x0000EE96
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual bool HandleItemValueChange(ref ItemValue itemValue, EntityPlayer player)
 		{
 			return false;
 		}
 
-		// Token: 0x0600CA7E RID: 51838 RVA: 0x0049D9D0 File Offset: 0x0049BBD0
+		// Token: 0x0600CAEE RID: 51950 RVA: 0x004A0CC8 File Offset: 0x0049EEC8
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public void AddStack(EntityPlayerLocal player, ItemStack stack)
 		{
@@ -160,7 +160,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CA7F RID: 51839 RVA: 0x0049DA08 File Offset: 0x0049BC08
+		// Token: 0x0600CAEF RID: 51951 RVA: 0x004A0D00 File Offset: 0x0049EF00
 		public override BaseAction Clone()
 		{
 			ActionBaseItemAction actionBaseItemAction = (ActionBaseItemAction)base.Clone();
@@ -172,7 +172,7 @@ namespace GameEvent.SequenceActions
 			return actionBaseItemAction;
 		}
 
-		// Token: 0x0600CA80 RID: 51840 RVA: 0x0049DA64 File Offset: 0x0049BC64
+		// Token: 0x0600CAF0 RID: 51952 RVA: 0x004A0D5C File Offset: 0x0049EF5C
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -195,71 +195,71 @@ namespace GameEvent.SequenceActions
 			properties.ParseEnum<ActionBaseItemAction.CountTypes>(ActionBaseItemAction.PropCountType, ref this.countType);
 		}
 
-		// Token: 0x0400987B RID: 39035
+		// Token: 0x040098E6 RID: 39142
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public List<ActionBaseItemAction.ItemLocations> itemLocations = new List<ActionBaseItemAction.ItemLocations>();
 
-		// Token: 0x0400987C RID: 39036
+		// Token: 0x040098E7 RID: 39143
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string itemTags = "";
 
-		// Token: 0x0400987D RID: 39037
+		// Token: 0x040098E8 RID: 39144
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public FastTags<TagGroup.Global> fastItemTags = FastTags<TagGroup.Global>.none;
 
-		// Token: 0x0400987E RID: 39038
+		// Token: 0x040098E9 RID: 39145
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public ActionBaseItemAction.CountTypes countType;
 
-		// Token: 0x0400987F RID: 39039
+		// Token: 0x040098EA RID: 39146
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool isFinished;
 
-		// Token: 0x04009880 RID: 39040
+		// Token: 0x040098EB RID: 39147
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public int count = -1;
 
-		// Token: 0x04009881 RID: 39041
+		// Token: 0x040098EC RID: 39148
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string countText = "";
 
-		// Token: 0x04009882 RID: 39042
+		// Token: 0x040098ED RID: 39149
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropItemLocation = "items_location";
 
-		// Token: 0x04009883 RID: 39043
+		// Token: 0x040098EE RID: 39150
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropItemTag = "items_tags";
 
-		// Token: 0x04009884 RID: 39044
+		// Token: 0x040098EF RID: 39151
 		public static string PropFullCount = "count";
 
-		// Token: 0x04009885 RID: 39045
+		// Token: 0x040098F0 RID: 39152
 		public static string PropCountType = "count_type";
 
-		// Token: 0x020019C6 RID: 6598
+		// Token: 0x020019D8 RID: 6616
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public enum ItemLocations
 		{
-			// Token: 0x04009887 RID: 39047
+			// Token: 0x040098F2 RID: 39154
 			Toolbelt,
-			// Token: 0x04009888 RID: 39048
+			// Token: 0x040098F3 RID: 39155
 			Backpack,
-			// Token: 0x04009889 RID: 39049
+			// Token: 0x040098F4 RID: 39156
 			Equipment,
-			// Token: 0x0400988A RID: 39050
+			// Token: 0x040098F5 RID: 39157
 			BiomeBadge,
-			// Token: 0x0400988B RID: 39051
+			// Token: 0x040098F6 RID: 39158
 			Held
 		}
 
-		// Token: 0x020019C7 RID: 6599
+		// Token: 0x020019D9 RID: 6617
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public enum CountTypes
 		{
-			// Token: 0x0400988D RID: 39053
+			// Token: 0x040098F8 RID: 39160
 			Items,
-			// Token: 0x0400988E RID: 39054
+			// Token: 0x040098F9 RID: 39161
 			Slots
 		}
 	}

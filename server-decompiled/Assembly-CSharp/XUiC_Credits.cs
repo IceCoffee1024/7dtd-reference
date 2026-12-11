@@ -5,13 +5,13 @@ using System.Xml.Linq;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E17 RID: 3607
+// Token: 0x02000E19 RID: 3609
 [Preserve]
 public class XUiC_Credits : XUiController
 {
-	// Token: 0x17000C4A RID: 3146
-	// (get) Token: 0x06006DAF RID: 28079 RVA: 0x002AD391 File Offset: 0x002AB591
-	// (set) Token: 0x06006DB0 RID: 28080 RVA: 0x002AD399 File Offset: 0x002AB599
+	// Token: 0x17000C4C RID: 3148
+	// (get) Token: 0x06006DD4 RID: 28116 RVA: 0x002AE8E9 File Offset: 0x002ACAE9
+	// (set) Token: 0x06006DD5 RID: 28117 RVA: 0x002AE8F1 File Offset: 0x002ACAF1
 	[XuiXmlAttribute("file", false)]
 	public string CreditsFile
 	{
@@ -21,7 +21,7 @@ public class XUiC_Credits : XUiController
 		set;
 	}
 
-	// Token: 0x06006DB1 RID: 28081 RVA: 0x002AD3A4 File Offset: 0x002AB5A4
+	// Token: 0x06006DD6 RID: 28118 RVA: 0x002AE8FC File Offset: 0x002ACAFC
 	public override void Init()
 	{
 		base.Init();
@@ -33,7 +33,7 @@ public class XUiC_Credits : XUiController
 		this.getTemplates("creditTemplates", this.creditTemplates, ref this.defaultCreditTemplate);
 	}
 
-	// Token: 0x06006DB2 RID: 28082 RVA: 0x002AD430 File Offset: 0x002AB630
+	// Token: 0x06006DD7 RID: 28119 RVA: 0x002AE988 File Offset: 0x002ACB88
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void getTemplates(string _parentRectName, Dictionary<string, GameObject> _templatesDict, ref string _defaultTemplateField)
 	{
@@ -54,7 +54,7 @@ public class XUiC_Credits : XUiController
 		}
 	}
 
-	// Token: 0x06006DB3 RID: 28083 RVA: 0x0008AA1B File Offset: 0x00088C1B
+	// Token: 0x06006DD8 RID: 28120 RVA: 0x0008AB2F File Offset: 0x00088D2F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnBack_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -62,7 +62,7 @@ public class XUiC_Credits : XUiController
 		this.xui.playerUI.windowManager.Open(XUiC_MainMenu.ID, true);
 	}
 
-	// Token: 0x06006DB4 RID: 28084 RVA: 0x002AD494 File Offset: 0x002AB694
+	// Token: 0x06006DD9 RID: 28121 RVA: 0x002AE9EC File Offset: 0x002ACBEC
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -91,7 +91,7 @@ public class XUiC_Credits : XUiController
 		this.creditsPanel.ClipOffset = Vector2.zero;
 	}
 
-	// Token: 0x06006DB5 RID: 28085 RVA: 0x002AD59C File Offset: 0x002AB79C
+	// Token: 0x06006DDA RID: 28122 RVA: 0x002AEAF4 File Offset: 0x002ACCF4
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -105,7 +105,7 @@ public class XUiC_Credits : XUiController
 		this.creditsPanel.ClipOffset = vector;
 	}
 
-	// Token: 0x06006DB6 RID: 28086 RVA: 0x002AD620 File Offset: 0x002AB820
+	// Token: 0x06006DDB RID: 28123 RVA: 0x002AEB78 File Offset: 0x002ACD78
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XmlFile loadXml()
 	{
@@ -121,7 +121,7 @@ public class XUiC_Credits : XUiController
 		return null;
 	}
 
-	// Token: 0x06006DB7 RID: 28087 RVA: 0x002AD66E File Offset: 0x002AB86E
+	// Token: 0x06006DDC RID: 28124 RVA: 0x002AEBC6 File Offset: 0x002ACDC6
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameObject getTemplate(string _name, string _defaultTemplateName, Dictionary<string, GameObject> _templatesDict)
 	{
@@ -132,7 +132,7 @@ public class XUiC_Credits : XUiController
 		return _templatesDict[_name];
 	}
 
-	// Token: 0x06006DB8 RID: 28088 RVA: 0x002AD684 File Offset: 0x002AB884
+	// Token: 0x06006DDD RID: 28125 RVA: 0x002AEBDC File Offset: 0x002ACDDC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void loadCredits()
 	{
@@ -204,57 +204,57 @@ public class XUiC_Credits : XUiController
 		component2.Reposition();
 	}
 
-	// Token: 0x040053CD RID: 21453
+	// Token: 0x040053E2 RID: 21474
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int ScrollSpeed = 50;
 
-	// Token: 0x040053CE RID: 21454
+	// Token: 0x040053E3 RID: 21475
 	public static string ID = "";
 
-	// Token: 0x040053CF RID: 21455
+	// Token: 0x040053E4 RID: 21476
 	[XuiBindComponent("btnBack", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnBack;
 
-	// Token: 0x040053D0 RID: 21456
+	// Token: 0x040053E5 RID: 21477
 	[XuiBindComponent("creditsGrid", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiView creditsGrid;
 
-	// Token: 0x040053D1 RID: 21457
+	// Token: 0x040053E6 RID: 21478
 	[XuiBindComponent(true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_Panel creditsPanel;
 
-	// Token: 0x040053D2 RID: 21458
+	// Token: 0x040053E7 RID: 21479
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Transform creditsGridTrans;
 
-	// Token: 0x040053D3 RID: 21459
+	// Token: 0x040053E8 RID: 21480
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector2i initialPosition;
 
-	// Token: 0x040053D5 RID: 21461
+	// Token: 0x040053EA RID: 21482
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string defaultCategoryTemplate;
 
-	// Token: 0x040053D6 RID: 21462
+	// Token: 0x040053EB RID: 21483
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string defaultCreditTemplate;
 
-	// Token: 0x040053D7 RID: 21463
+	// Token: 0x040053EC RID: 21484
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<string, GameObject> categoryTemplates = new CaseInsensitiveStringDictionary<GameObject>();
 
-	// Token: 0x040053D8 RID: 21464
+	// Token: 0x040053ED RID: 21485
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<string, GameObject> creditTemplates = new CaseInsensitiveStringDictionary<GameObject>();
 
-	// Token: 0x040053D9 RID: 21465
+	// Token: 0x040053EE RID: 21486
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool firstUpdate;
 
-	// Token: 0x040053DA RID: 21466
+	// Token: 0x040053EF RID: 21487
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool loaded;
 }

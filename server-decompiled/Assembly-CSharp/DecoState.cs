@@ -1,12 +1,12 @@
 ﻿using System;
 
-// Token: 0x02000C38 RID: 3128
+// Token: 0x02000C39 RID: 3129
 public enum DecoState
 {
-	// Token: 0x040049F2 RID: 18930
+	// Token: 0x04004A05 RID: 18949
 	GeneratedActive,
-	// Token: 0x040049F3 RID: 18931
+	// Token: 0x04004A06 RID: 18950
 	GeneratedInactive,
-	// Token: 0x040049F4 RID: 18932
+	// Token: 0x04004A07 RID: 18951
 	Dynamic
 }

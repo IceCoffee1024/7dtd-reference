@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001194 RID: 4500
+// Token: 0x02001197 RID: 4503
 public class XUiV_Window : XUiView
 {
-	// Token: 0x17001159 RID: 4441
-	// (get) Token: 0x06008F7E RID: 36734 RVA: 0x000200DA File Offset: 0x0001E2DA
+	// Token: 0x1700115C RID: 4444
+	// (get) Token: 0x06008FA7 RID: 36775 RVA: 0x0001FF22 File Offset: 0x0001E122
 	public override UIRect UiRect
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -15,9 +15,9 @@ public class XUiV_Window : XUiView
 		}
 	}
 
-	// Token: 0x1700115A RID: 4442
-	// (get) Token: 0x06008F7F RID: 36735 RVA: 0x00360B0B File Offset: 0x0035ED0B
-	// (set) Token: 0x06008F80 RID: 36736 RVA: 0x00360B13 File Offset: 0x0035ED13
+	// Token: 0x1700115D RID: 4445
+	// (get) Token: 0x06008FA8 RID: 36776 RVA: 0x003625EB File Offset: 0x003607EB
+	// (set) Token: 0x06008FA9 RID: 36777 RVA: 0x003625F3 File Offset: 0x003607F3
 	[XuiXmlAttribute("anchor", false)]
 	public string Anchor
 	{
@@ -34,9 +34,9 @@ public class XUiV_Window : XUiView
 		}
 	}
 
-	// Token: 0x1700115B RID: 4443
-	// (get) Token: 0x06008F81 RID: 36737 RVA: 0x00360B22 File Offset: 0x0035ED22
-	// (set) Token: 0x06008F82 RID: 36738 RVA: 0x00360B2A File Offset: 0x0035ED2A
+	// Token: 0x1700115E RID: 4446
+	// (get) Token: 0x06008FAA RID: 36778 RVA: 0x00362602 File Offset: 0x00360802
+	// (set) Token: 0x06008FAB RID: 36779 RVA: 0x0036260A File Offset: 0x0036080A
 	[XuiXmlAttribute("cursor_area", false)]
 	public bool IsCursorArea
 	{
@@ -44,9 +44,9 @@ public class XUiV_Window : XUiView
 		set;
 	}
 
-	// Token: 0x1700115C RID: 4444
-	// (get) Token: 0x06008F83 RID: 36739 RVA: 0x00360B33 File Offset: 0x0035ED33
-	// (set) Token: 0x06008F84 RID: 36740 RVA: 0x00360B3B File Offset: 0x0035ED3B
+	// Token: 0x1700115F RID: 4447
+	// (get) Token: 0x06008FAC RID: 36780 RVA: 0x00362613 File Offset: 0x00360813
+	// (set) Token: 0x06008FAD RID: 36781 RVA: 0x0036261B File Offset: 0x0036081B
 	[XuiXmlAttribute("lock_navigation", false)]
 	public bool LockNavigation
 	{
@@ -54,17 +54,17 @@ public class XUiV_Window : XUiView
 		set;
 	}
 
-	// Token: 0x1700115D RID: 4445
-	// (get) Token: 0x06008F85 RID: 36741 RVA: 0x00360B44 File Offset: 0x0035ED44
-	// (set) Token: 0x06008F86 RID: 36742 RVA: 0x00360B4C File Offset: 0x0035ED4C
+	// Token: 0x17001160 RID: 4448
+	// (get) Token: 0x06008FAE RID: 36782 RVA: 0x00362624 File Offset: 0x00360824
+	// (set) Token: 0x06008FAF RID: 36783 RVA: 0x0036262C File Offset: 0x0036082C
 	public bool IsOpen
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x1700115E RID: 4446
-	// (get) Token: 0x06008F87 RID: 36743 RVA: 0x00360B55 File Offset: 0x0035ED55
+	// Token: 0x17001161 RID: 4449
+	// (get) Token: 0x06008FB0 RID: 36784 RVA: 0x00362635 File Offset: 0x00360835
 	public bool IsInStackPanel
 	{
 		get
@@ -73,8 +73,8 @@ public class XUiV_Window : XUiView
 		}
 	}
 
-	// Token: 0x1700115F RID: 4447
-	// (get) Token: 0x06008F88 RID: 36744 RVA: 0x00360B60 File Offset: 0x0035ED60
+	// Token: 0x17001162 RID: 4450
+	// (get) Token: 0x06008FB1 RID: 36785 RVA: 0x00362640 File Offset: 0x00360840
 	public override Vector3[] WorldCorners
 	{
 		get
@@ -83,21 +83,21 @@ public class XUiV_Window : XUiView
 		}
 	}
 
-	// Token: 0x06008F89 RID: 36745 RVA: 0x00360B6D File Offset: 0x0035ED6D
+	// Token: 0x06008FB2 RID: 36786 RVA: 0x0036264D File Offset: 0x0036084D
 	public XUiV_Window(XUi _xui, string _id)
 		: base(_xui, _id)
 	{
 		this.xui.AddWindow(this);
 	}
 
-	// Token: 0x06008F8A RID: 36746 RVA: 0x0035E2D0 File Offset: 0x0035C4D0
+	// Token: 0x06008FB3 RID: 36787 RVA: 0x0035FDA8 File Offset: 0x0035DFA8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void createComponents(GameObject _go)
 	{
 		_go.AddComponent<UIPanel>();
 	}
 
-	// Token: 0x06008F8B RID: 36747 RVA: 0x00360BA0 File Offset: 0x0035EDA0
+	// Token: 0x06008FB4 RID: 36788 RVA: 0x00362680 File Offset: 0x00360880
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void captureComponents()
 	{
@@ -105,7 +105,7 @@ public class XUiV_Window : XUiView
 		this.panel = this.uiTransform.gameObject.GetComponent<UIPanel>();
 	}
 
-	// Token: 0x06008F8C RID: 36748 RVA: 0x00360BC0 File Offset: 0x0035EDC0
+	// Token: 0x06008FB5 RID: 36789 RVA: 0x003626A0 File Offset: 0x003608A0
 	public override void InitView()
 	{
 		base.InitView();
@@ -115,7 +115,7 @@ public class XUiV_Window : XUiView
 		this.panel.alpha = 0f;
 	}
 
-	// Token: 0x06008F8D RID: 36749 RVA: 0x00360C13 File Offset: 0x0035EE13
+	// Token: 0x06008FB6 RID: 36790 RVA: 0x003626F3 File Offset: 0x003608F3
 	public override void Cleanup()
 	{
 		base.Cleanup();
@@ -126,7 +126,7 @@ public class XUiV_Window : XUiView
 		this.xui.RemoveWindow(this);
 	}
 
-	// Token: 0x06008F8E RID: 36750 RVA: 0x00360C48 File Offset: 0x0035EE48
+	// Token: 0x06008FB7 RID: 36791 RVA: 0x00362728 File Offset: 0x00360928
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void setRootNode()
 	{
@@ -155,8 +155,8 @@ public class XUiV_Window : XUiView
 		this.uiTransform.localEulerAngles = new Vector3(0f, 0f, this.rotation);
 	}
 
-	// Token: 0x17001160 RID: 4448
-	// (get) Token: 0x06008F8F RID: 36751 RVA: 0x00360D5A File Offset: 0x0035EF5A
+	// Token: 0x17001163 RID: 4451
+	// (get) Token: 0x06008FB8 RID: 36792 RVA: 0x0036283A File Offset: 0x00360A3A
 	public float PanelAlpha
 	{
 		get
@@ -165,9 +165,9 @@ public class XUiV_Window : XUiView
 		}
 	}
 
-	// Token: 0x17001161 RID: 4449
-	// (get) Token: 0x06008F90 RID: 36752 RVA: 0x00360D67 File Offset: 0x0035EF67
-	// (set) Token: 0x06008F91 RID: 36753 RVA: 0x00360D6F File Offset: 0x0035EF6F
+	// Token: 0x17001164 RID: 4452
+	// (get) Token: 0x06008FB9 RID: 36793 RVA: 0x00362847 File Offset: 0x00360A47
+	// (set) Token: 0x06008FBA RID: 36794 RVA: 0x0036284F File Offset: 0x00360A4F
 	[XuiXmlAttribute("fade_window", false)]
 	public bool Fade
 	{
@@ -182,9 +182,9 @@ public class XUiV_Window : XUiView
 		}
 	}
 
-	// Token: 0x17001162 RID: 4450
-	// (get) Token: 0x06008F92 RID: 36754 RVA: 0x00360D7E File Offset: 0x0035EF7E
-	// (set) Token: 0x06008F93 RID: 36755 RVA: 0x00360D86 File Offset: 0x0035EF86
+	// Token: 0x17001165 RID: 4453
+	// (get) Token: 0x06008FBB RID: 36795 RVA: 0x0036285E File Offset: 0x00360A5E
+	// (set) Token: 0x06008FBC RID: 36796 RVA: 0x00362866 File Offset: 0x00360A66
 	[XuiXmlAttribute("fade_time", false)]
 	public float FadeInTime
 	{
@@ -199,9 +199,9 @@ public class XUiV_Window : XUiView
 		}
 	}
 
-	// Token: 0x17001163 RID: 4451
-	// (get) Token: 0x06008F94 RID: 36756 RVA: 0x00360D95 File Offset: 0x0035EF95
-	// (set) Token: 0x06008F95 RID: 36757 RVA: 0x00360D9D File Offset: 0x0035EF9D
+	// Token: 0x17001166 RID: 4454
+	// (get) Token: 0x06008FBD RID: 36797 RVA: 0x00362875 File Offset: 0x00360A75
+	// (set) Token: 0x06008FBE RID: 36798 RVA: 0x0036287D File Offset: 0x00360A7D
 	[XuiXmlAttribute("fade_delay", false)]
 	public float DelayToFadeTime
 	{
@@ -216,7 +216,7 @@ public class XUiV_Window : XUiView
 		}
 	}
 
-	// Token: 0x06008F96 RID: 36758 RVA: 0x00360DAC File Offset: 0x0035EFAC
+	// Token: 0x06008FBF RID: 36799 RVA: 0x0036288C File Offset: 0x00360A8C
 	public override void Update(float _dt)
 	{
 		if ((double)Time.timeScale < 0.01 || !this.fade)
@@ -243,7 +243,7 @@ public class XUiV_Window : XUiView
 		base.Update(_dt);
 	}
 
-	// Token: 0x06008F97 RID: 36759 RVA: 0x00360EAA File Offset: 0x0035F0AA
+	// Token: 0x06008FC0 RID: 36800 RVA: 0x0036298A File Offset: 0x00360B8A
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void updateData()
 	{
@@ -252,7 +252,7 @@ public class XUiV_Window : XUiView
 		this.panel.SetDirty();
 	}
 
-	// Token: 0x06008F98 RID: 36760 RVA: 0x00360EC4 File Offset: 0x0035F0C4
+	// Token: 0x06008FC1 RID: 36801 RVA: 0x003629A4 File Offset: 0x00360BA4
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -279,7 +279,7 @@ public class XUiV_Window : XUiView
 		this.IsOpen = true;
 	}
 
-	// Token: 0x06008F99 RID: 36761 RVA: 0x00360F80 File Offset: 0x0035F180
+	// Token: 0x06008FC2 RID: 36802 RVA: 0x00362A60 File Offset: 0x00360C60
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void applyNavigationChanges()
 	{
@@ -292,7 +292,7 @@ public class XUiV_Window : XUiView
 		}
 	}
 
-	// Token: 0x06008F9A RID: 36762 RVA: 0x00360FD0 File Offset: 0x0035F1D0
+	// Token: 0x06008FC3 RID: 36803 RVA: 0x00362AB0 File Offset: 0x00360CB0
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -311,7 +311,7 @@ public class XUiV_Window : XUiView
 		this.previousNavigationLockView = null;
 	}
 
-	// Token: 0x06008F9B RID: 36763 RVA: 0x00361074 File Offset: 0x0035F274
+	// Token: 0x06008FC4 RID: 36804 RVA: 0x00362B54 File Offset: 0x00360D54
 	public void ForceVisible(float _alpha = -1f)
 	{
 		this.delayTimer = this.delayToFadeTime + 1f;
@@ -323,7 +323,7 @@ public class XUiV_Window : XUiView
 		this.panel.alpha = this.targetAlpha;
 	}
 
-	// Token: 0x06008F9C RID: 36764 RVA: 0x003610C5 File Offset: 0x0035F2C5
+	// Token: 0x06008FC5 RID: 36805 RVA: 0x00362BA5 File Offset: 0x00360DA5
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateVisibility(XUiController _sender, bool _visibleSelf, bool _visibleInScene)
 	{
@@ -339,7 +339,7 @@ public class XUiV_Window : XUiView
 		this.xui.RemoveWindowFromSoftCursorBounds(this);
 	}
 
-	// Token: 0x06008F9D RID: 36765 RVA: 0x003610EC File Offset: 0x0035F2EC
+	// Token: 0x06008FC6 RID: 36806 RVA: 0x00362BCC File Offset: 0x00360DCC
 	[XuiXmlAttribute("panel", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void attributePanel(string _value)
@@ -363,55 +363,55 @@ public class XUiV_Window : XUiView
 		}
 	}
 
-	// Token: 0x0400691E RID: 26910
+	// Token: 0x04006934 RID: 26932
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string anchor;
 
-	// Token: 0x0400691F RID: 26911
+	// Token: 0x04006935 RID: 26933
 	[PublicizedFrom(EAccessModifier.Private)]
 	public UIPanel panel;
 
-	// Token: 0x04006921 RID: 26913
+	// Token: 0x04006937 RID: 26935
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiView previousNavigationTarget;
 
-	// Token: 0x04006922 RID: 26914
+	// Token: 0x04006938 RID: 26936
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiView previousNavigationLockView;
 
-	// Token: 0x04006924 RID: 26916
+	// Token: 0x0400693A RID: 26938
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 oldTransformPosition;
 
-	// Token: 0x04006926 RID: 26918
+	// Token: 0x0400693C RID: 26940
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUi.StackPanel stackPanel;
 
-	// Token: 0x04006927 RID: 26919
+	// Token: 0x0400693D RID: 26941
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float targetAlpha;
 
-	// Token: 0x04006928 RID: 26920
+	// Token: 0x0400693E RID: 26942
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool fade = true;
 
-	// Token: 0x04006929 RID: 26921
+	// Token: 0x0400693F RID: 26943
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int frameClosed;
 
-	// Token: 0x0400692A RID: 26922
+	// Token: 0x04006940 RID: 26944
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float fadeInTime = 0.05f;
 
-	// Token: 0x0400692B RID: 26923
+	// Token: 0x04006941 RID: 26945
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float fadeTimer;
 
-	// Token: 0x0400692C RID: 26924
+	// Token: 0x04006942 RID: 26946
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float delayToFadeTime = 0.1f;
 
-	// Token: 0x0400692D RID: 26925
+	// Token: 0x04006943 RID: 26947
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float delayTimer;
 }

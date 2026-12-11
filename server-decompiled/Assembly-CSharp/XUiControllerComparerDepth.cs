@@ -1,16 +1,16 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x02001144 RID: 4420
+// Token: 0x02001147 RID: 4423
 public class XUiControllerComparerDepth : IComparer<XUiController>
 {
-	// Token: 0x06008B63 RID: 35683 RVA: 0x0000640C File Offset: 0x0000460C
+	// Token: 0x06008B8C RID: 35724 RVA: 0x0000640C File Offset: 0x0000460C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiControllerComparerDepth()
 	{
 	}
 
-	// Token: 0x06008B64 RID: 35684 RVA: 0x003529CC File Offset: 0x00350BCC
+	// Token: 0x06008B8D RID: 35725 RVA: 0x0035443C File Offset: 0x0035263C
 	public int Compare(XUiController _x, XUiController _y)
 	{
 		if (_x == _y)
@@ -28,8 +28,8 @@ public class XUiControllerComparerDepth : IComparer<XUiController>
 		return _x.ViewComponent.Depth.CompareTo(_y.ViewComponent.Depth);
 	}
 
-	// Token: 0x17001050 RID: 4176
-	// (get) Token: 0x06008B65 RID: 35685 RVA: 0x00352A07 File Offset: 0x00350C07
+	// Token: 0x17001053 RID: 4179
+	// (get) Token: 0x06008B8E RID: 35726 RVA: 0x00354477 File Offset: 0x00352677
 	public static XUiControllerComparerDepth Instance
 	{
 		get
@@ -43,7 +43,7 @@ public class XUiControllerComparerDepth : IComparer<XUiController>
 		}
 	}
 
-	// Token: 0x04006777 RID: 26487
+	// Token: 0x0400678D RID: 26509
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static XUiControllerComparerDepth instance;
 }

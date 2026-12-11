@@ -3,19 +3,19 @@ using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Token: 0x02000CF8 RID: 3320
+// Token: 0x02000CF9 RID: 3321
 public class WaterDebugRendererLayer : IMemoryPoolableObject
 {
-	// Token: 0x17000AAA RID: 2730
-	// (get) Token: 0x0600650D RID: 25869 RVA: 0x0027C002 File Offset: 0x0027A202
-	// (set) Token: 0x0600650E RID: 25870 RVA: 0x0027C00A File Offset: 0x0027A20A
+	// Token: 0x17000AAB RID: 2731
+	// (get) Token: 0x0600652E RID: 25902 RVA: 0x0027D37A File Offset: 0x0027B57A
+	// (set) Token: 0x0600652F RID: 25903 RVA: 0x0027D382 File Offset: 0x0027B582
 	public bool IsInitialized
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x0600650F RID: 25871 RVA: 0x0027C014 File Offset: 0x0027A214
+	// Token: 0x06006530 RID: 25904 RVA: 0x0027D38C File Offset: 0x0027B58C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitializeData()
 	{
@@ -27,7 +27,7 @@ public class WaterDebugRendererLayer : IMemoryPoolableObject
 		this.IsInitialized = true;
 	}
 
-	// Token: 0x06006510 RID: 25872 RVA: 0x0027C080 File Offset: 0x0027A280
+	// Token: 0x06006531 RID: 25905 RVA: 0x0027D3F8 File Offset: 0x0027B5F8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RegenerateTransforms()
 	{
@@ -50,7 +50,7 @@ public class WaterDebugRendererLayer : IMemoryPoolableObject
 		this.transformsHaveChanged = true;
 	}
 
-	// Token: 0x06006511 RID: 25873 RVA: 0x0027C1B4 File Offset: 0x0027A3B4
+	// Token: 0x06006532 RID: 25906 RVA: 0x0027D52C File Offset: 0x0027B72C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnOriginChanged(Vector3 _origin)
 	{
@@ -60,7 +60,7 @@ public class WaterDebugRendererLayer : IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x06006512 RID: 25874 RVA: 0x0027C1C4 File Offset: 0x0027A3C4
+	// Token: 0x06006533 RID: 25907 RVA: 0x0027D53C File Offset: 0x0027B73C
 	public void SetLayerOrigin(Vector3 _origin)
 	{
 		this.layerOrigin = _origin;
@@ -70,14 +70,14 @@ public class WaterDebugRendererLayer : IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x06006513 RID: 25875 RVA: 0x0027C1DB File Offset: 0x0027A3DB
+	// Token: 0x06006534 RID: 25908 RVA: 0x0027D553 File Offset: 0x0027B753
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int CoordToIndex(int _x, int _y, int _z)
 	{
 		return _x + 16 * _y + 256 * _z;
 	}
 
-	// Token: 0x06006514 RID: 25876 RVA: 0x0027C1EC File Offset: 0x0027A3EC
+	// Token: 0x06006535 RID: 25909 RVA: 0x0027D564 File Offset: 0x0027B764
 	public void SetWater(int _x, int _y, int _z, float mass)
 	{
 		float num = mass / 19500f;
@@ -104,7 +104,7 @@ public class WaterDebugRendererLayer : IMemoryPoolableObject
 		this.massesHaveChanged = true;
 	}
 
-	// Token: 0x06006515 RID: 25877 RVA: 0x0027C2B4 File Offset: 0x0027A4B4
+	// Token: 0x06006536 RID: 25910 RVA: 0x0027D62C File Offset: 0x0027B82C
 	public void Draw()
 	{
 		if (this.totalWater == 0)
@@ -145,7 +145,7 @@ public class WaterDebugRendererLayer : IMemoryPoolableObject
 		Graphics.DrawMeshInstancedProcedural(WaterDebugAssets.CubeMesh, 0, WaterDebugAssets.DebugMaterial, this.bounds, 4096, this.materialProperties, ShadowCastingMode.On, true, 0, null, LightProbeUsage.BlendProbes, null);
 	}
 
-	// Token: 0x06006516 RID: 25878 RVA: 0x0027C3FC File Offset: 0x0027A5FC
+	// Token: 0x06006537 RID: 25911 RVA: 0x0027D774 File Offset: 0x0027B974
 	public void Reset()
 	{
 		if (this.IsInitialized)
@@ -160,7 +160,7 @@ public class WaterDebugRendererLayer : IMemoryPoolableObject
 		this.massesHaveChanged = false;
 	}
 
-	// Token: 0x06006517 RID: 25879 RVA: 0x0027C45C File Offset: 0x0027A65C
+	// Token: 0x06006538 RID: 25912 RVA: 0x0027D7D4 File Offset: 0x0027B9D4
 	public void Cleanup()
 	{
 		if (this.transformsBuffer != null)
@@ -180,79 +180,79 @@ public class WaterDebugRendererLayer : IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x04004EDA RID: 20186
+	// Token: 0x04004EED RID: 20205
 	public const int dimX = 16;
 
-	// Token: 0x04004EDB RID: 20187
+	// Token: 0x04004EEE RID: 20206
 	public const int dimY = 16;
 
-	// Token: 0x04004EDC RID: 20188
+	// Token: 0x04004EEF RID: 20207
 	public const int dimZ = 16;
 
-	// Token: 0x04004EDD RID: 20189
+	// Token: 0x04004EF0 RID: 20208
 	public const int elementsPerLayer = 4096;
 
-	// Token: 0x04004EDE RID: 20190
+	// Token: 0x04004EF1 RID: 20209
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float SCALE_CUTOFF = 0.01f;
 
-	// Token: 0x04004EDF RID: 20191
+	// Token: 0x04004EF2 RID: 20210
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float RENDER_SCALE = 0.9f;
 
-	// Token: 0x04004EE0 RID: 20192
+	// Token: 0x04004EF3 RID: 20211
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly float4 waterColor = new float4(0f, 0f, 1f, 1f);
 
-	// Token: 0x04004EE1 RID: 20193
+	// Token: 0x04004EF4 RID: 20212
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly float4 overfullColor = new float4(1f, 0f, 1f, 1f);
 
-	// Token: 0x04004EE2 RID: 20194
+	// Token: 0x04004EF5 RID: 20213
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MaterialPropertyBlock materialProperties;
 
-	// Token: 0x04004EE3 RID: 20195
+	// Token: 0x04004EF6 RID: 20214
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 layerOrigin;
 
-	// Token: 0x04004EE4 RID: 20196
+	// Token: 0x04004EF7 RID: 20215
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Bounds bounds;
 
-	// Token: 0x04004EE5 RID: 20197
+	// Token: 0x04004EF8 RID: 20216
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Matrix4x4[] transforms;
 
-	// Token: 0x04004EE6 RID: 20198
+	// Token: 0x04004EF9 RID: 20217
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float4[] colors;
 
-	// Token: 0x04004EE7 RID: 20199
+	// Token: 0x04004EFA RID: 20218
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool transformsHaveChanged;
 
-	// Token: 0x04004EE8 RID: 20200
+	// Token: 0x04004EFB RID: 20219
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float[] normalizedMass;
 
-	// Token: 0x04004EE9 RID: 20201
+	// Token: 0x04004EFC RID: 20220
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool massesHaveChanged;
 
-	// Token: 0x04004EEA RID: 20202
+	// Token: 0x04004EFD RID: 20221
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ComputeBuffer transformsBuffer;
 
-	// Token: 0x04004EEB RID: 20203
+	// Token: 0x04004EFE RID: 20222
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ComputeBuffer massBuffer;
 
-	// Token: 0x04004EEC RID: 20204
+	// Token: 0x04004EFF RID: 20223
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ComputeBuffer colorBuffer;
 
-	// Token: 0x04004EEE RID: 20206
+	// Token: 0x04004F01 RID: 20225
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int totalWater;
 }

@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A1C RID: 6684
+	// Token: 0x02001A2E RID: 6702
 	[Preserve]
 	public class ActionSetupBossGroup : BaseAction
 	{
-		// Token: 0x0600CBFA RID: 52218 RVA: 0x004A76D8 File Offset: 0x004A58D8
+		// Token: 0x0600CC6A RID: 52330 RVA: 0x004AAA10 File Offset: 0x004A8C10
 		public override BaseAction.ActionCompleteStates OnPerformAction()
 		{
 			List<Entity> entityGroup = base.Owner.GetEntityGroup(this.bossGroupName);
@@ -31,7 +31,7 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CBFB RID: 52219 RVA: 0x004A778C File Offset: 0x004A598C
+		// Token: 0x0600CC6B RID: 52331 RVA: 0x004AAAC4 File Offset: 0x004A8CC4
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -41,7 +41,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseEnum<BossGroup.BossGroupTypes>(ActionSetupBossGroup.PropGroupType, ref this.bossGroupType);
 		}
 
-		// Token: 0x0600CBFC RID: 52220 RVA: 0x004A77E4 File Offset: 0x004A59E4
+		// Token: 0x0600CC6C RID: 52332 RVA: 0x004AAB1C File Offset: 0x004A8D1C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -54,35 +54,35 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009A89 RID: 39561
+		// Token: 0x04009AF4 RID: 39668
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string minionGroupName = "";
 
-		// Token: 0x04009A8A RID: 39562
+		// Token: 0x04009AF5 RID: 39669
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string bossGroupName = "";
 
-		// Token: 0x04009A8B RID: 39563
+		// Token: 0x04009AF6 RID: 39670
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string bossIcon1 = "";
 
-		// Token: 0x04009A8C RID: 39564
+		// Token: 0x04009AF7 RID: 39671
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public BossGroup.BossGroupTypes bossGroupType;
 
-		// Token: 0x04009A8D RID: 39565
+		// Token: 0x04009AF8 RID: 39672
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropMinionGroupName = "minion_group_name";
 
-		// Token: 0x04009A8E RID: 39566
+		// Token: 0x04009AF9 RID: 39673
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropBossGroupName = "boss_group_name";
 
-		// Token: 0x04009A8F RID: 39567
+		// Token: 0x04009AFA RID: 39674
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropBossIcon1 = "boss_icon1";
 
-		// Token: 0x04009A90 RID: 39568
+		// Token: 0x04009AFB RID: 39675
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropGroupType = "group_type";
 	}

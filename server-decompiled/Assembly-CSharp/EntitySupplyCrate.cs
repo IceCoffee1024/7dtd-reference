@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020004E1 RID: 1249
+// Token: 0x020004E0 RID: 1248
 [Preserve]
 public class EntitySupplyCrate : EntityAlive
 {
-	// Token: 0x17000474 RID: 1140
-	// (get) Token: 0x0600284B RID: 10315 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x17000473 RID: 1139
+	// (get) Token: 0x06002856 RID: 10326 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool IsValidAimAssistSnapTarget
 	{
 		get
@@ -17,7 +17,7 @@ public class EntitySupplyCrate : EntityAlive
 		}
 	}
 
-	// Token: 0x0600284C RID: 10316 RVA: 0x000FABED File Offset: 0x000F8DED
+	// Token: 0x06002857 RID: 10327 RVA: 0x000FAB8D File Offset: 0x000F8D8D
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Awake()
 	{
@@ -25,7 +25,7 @@ public class EntitySupplyCrate : EntityAlive
 		this.hasAI = false;
 	}
 
-	// Token: 0x0600284D RID: 10317 RVA: 0x000FABFC File Offset: 0x000F8DFC
+	// Token: 0x06002858 RID: 10328 RVA: 0x000FAB9C File Offset: 0x000F8D9C
 	public override void PostInit()
 	{
 		base.PostInit();
@@ -47,14 +47,14 @@ public class EntitySupplyCrate : EntityAlive
 		}
 	}
 
-	// Token: 0x0600284E RID: 10318 RVA: 0x000FAC6B File Offset: 0x000F8E6B
+	// Token: 0x06002859 RID: 10329 RVA: 0x000FAC0B File Offset: 0x000F8E0B
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void InitLocalActivationCommands(Action<EntityActivationCommand> _addCallback)
 	{
 		_addCallback(new EntityActivationCommand("search", "search", null, null));
 	}
 
-	// Token: 0x0600284F RID: 10319 RVA: 0x000FAC84 File Offset: 0x000F8E84
+	// Token: 0x0600285A RID: 10330 RVA: 0x000FAC24 File Offset: 0x000F8E24
 	public override bool AllowActivationCommand(ReadOnlySpan<char> _commandName, EntityPlayerLocal _playerFocusing)
 	{
 		if (base.CommandIs(_commandName, "search"))
@@ -64,7 +64,7 @@ public class EntitySupplyCrate : EntityAlive
 		return base.AllowActivationCommand(_commandName, _playerFocusing);
 	}
 
-	// Token: 0x06002850 RID: 10320 RVA: 0x000FACB0 File Offset: 0x000F8EB0
+	// Token: 0x0600285B RID: 10331 RVA: 0x000FAC50 File Offset: 0x000F8E50
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnEntityActivated(EntityActivationCommand _command, EntityPlayerLocal _playerFocusing)
 	{
@@ -74,7 +74,7 @@ public class EntitySupplyCrate : EntityAlive
 		}
 	}
 
-	// Token: 0x06002851 RID: 10321 RVA: 0x000FACD8 File Offset: 0x000F8ED8
+	// Token: 0x0600285C RID: 10332 RVA: 0x000FAC78 File Offset: 0x000F8E78
 	public override string GetActivationText()
 	{
 		if (this.bag == null)
@@ -111,7 +111,7 @@ public class EntitySupplyCrate : EntityAlive
 		return string.Format(Localization.Get("lootTooltipTouched", false, null), text, text2);
 	}
 
-	// Token: 0x06002852 RID: 10322 RVA: 0x000FADB4 File Offset: 0x000F8FB4
+	// Token: 0x0600285D RID: 10333 RVA: 0x000FAD54 File Offset: 0x000F8F54
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void HandleNavObject()
 	{
@@ -130,7 +130,7 @@ public class EntitySupplyCrate : EntityAlive
 		}
 	}
 
-	// Token: 0x06002853 RID: 10323 RVA: 0x000FAEA1 File Offset: 0x000F90A1
+	// Token: 0x0600285E RID: 10334 RVA: 0x000FAE41 File Offset: 0x000F9041
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Start()
 	{
@@ -138,7 +138,7 @@ public class EntitySupplyCrate : EntityAlive
 		this.startRotY = this.rotation.y;
 	}
 
-	// Token: 0x06002854 RID: 10324 RVA: 0x000FAEBA File Offset: 0x000F90BA
+	// Token: 0x0600285F RID: 10335 RVA: 0x000FAE5A File Offset: 0x000F905A
 	public override void OnEntityUnload()
 	{
 		base.OnEntityUnload();
@@ -148,25 +148,25 @@ public class EntitySupplyCrate : EntityAlive
 		}
 	}
 
-	// Token: 0x06002855 RID: 10325 RVA: 0x000FAEF6 File Offset: 0x000F90F6
+	// Token: 0x06002860 RID: 10336 RVA: 0x000FAE96 File Offset: 0x000F9096
 	public override EnumMapObjectType GetMapObjectType()
 	{
 		return EnumMapObjectType.SupplyDrop;
 	}
 
-	// Token: 0x06002856 RID: 10326 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06002861 RID: 10337 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void SetMotionMultiplier(float _motionMultiplier)
 	{
 	}
 
-	// Token: 0x06002857 RID: 10327 RVA: 0x000FAEFA File Offset: 0x000F90FA
+	// Token: 0x06002862 RID: 10338 RVA: 0x000FAE9A File Offset: 0x000F909A
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void fallHitGround(float _v, Vector3 _fallMotion)
 	{
 		base.fallHitGround(Mathf.Min(_v, 5f), new Vector3(_fallMotion.x, Mathf.Max(-0.75f, _fallMotion.y), _fallMotion.z));
 	}
 
-	// Token: 0x06002858 RID: 10328 RVA: 0x000FAF30 File Offset: 0x000F9130
+	// Token: 0x06002863 RID: 10339 RVA: 0x000FAED0 File Offset: 0x000F90D0
 	public override void MoveEntityHeaded(Vector3 _direction, bool _isDirAbsolute)
 	{
 		base.MoveEntityHeaded(_direction, _isDirAbsolute);
@@ -180,13 +180,13 @@ public class EntitySupplyCrate : EntityAlive
 		}
 	}
 
-	// Token: 0x06002859 RID: 10329 RVA: 0x000FAF9E File Offset: 0x000F919E
+	// Token: 0x06002864 RID: 10340 RVA: 0x000FAF3E File Offset: 0x000F913E
 	public bool RequiresChunkObserver()
 	{
 		return !this.onGround || this.isSmokeOn;
 	}
 
-	// Token: 0x0600285A RID: 10330 RVA: 0x000FAFB0 File Offset: 0x000F91B0
+	// Token: 0x06002865 RID: 10341 RVA: 0x000FAF50 File Offset: 0x000F9150
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ValidateResources()
 	{
@@ -200,7 +200,7 @@ public class EntitySupplyCrate : EntityAlive
 		}
 	}
 
-	// Token: 0x0600285B RID: 10331 RVA: 0x000FB008 File Offset: 0x000F9208
+	// Token: 0x06002866 RID: 10342 RVA: 0x000FAFA8 File Offset: 0x000F91A8
 	public override void OnUpdateEntity()
 	{
 		base.OnUpdateEntity();
@@ -238,13 +238,13 @@ public class EntitySupplyCrate : EntityAlive
 		this.wasOnGround = this.onGround;
 	}
 
-	// Token: 0x0600285C RID: 10332 RVA: 0x000FB148 File Offset: 0x000F9348
+	// Token: 0x06002867 RID: 10343 RVA: 0x000FB0E8 File Offset: 0x000F92E8
 	public override bool CanUpdateEntity()
 	{
 		return this.isEntityRemote || base.CanUpdateEntity();
 	}
 
-	// Token: 0x0600285D RID: 10333 RVA: 0x000FB15C File Offset: 0x000F935C
+	// Token: 0x06002868 RID: 10344 RVA: 0x000FB0FC File Offset: 0x000F92FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Update()
 	{
@@ -261,7 +261,7 @@ public class EntitySupplyCrate : EntityAlive
 		}
 	}
 
-	// Token: 0x0600285E RID: 10334 RVA: 0x000FB1DC File Offset: 0x000F93DC
+	// Token: 0x06002869 RID: 10345 RVA: 0x000FB17C File Offset: 0x000F937C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void StopSmokeAndLights()
 	{
@@ -285,40 +285,40 @@ public class EntitySupplyCrate : EntityAlive
 		}
 	}
 
-	// Token: 0x0600285F RID: 10335 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x0600286A RID: 10346 RVA: 0x00010C96 File Offset: 0x0000EE96
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool isRadiationSensitive()
 	{
 		return false;
 	}
 
-	// Token: 0x06002860 RID: 10336 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x0600286B RID: 10347 RVA: 0x00010C96 File Offset: 0x0000EE96
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool canDespawn()
 	{
 		return false;
 	}
 
-	// Token: 0x06002861 RID: 10337 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x0600286C RID: 10348 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsSavedToFile()
 	{
 		return true;
 	}
 
-	// Token: 0x06002862 RID: 10338 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x0600286D RID: 10349 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool CanCollideWithBlocks()
 	{
 		return false;
 	}
 
-	// Token: 0x06002863 RID: 10339 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x0600286E RID: 10350 RVA: 0x00010C96 File Offset: 0x0000EE96
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool isGameMessageOnDeath()
 	{
 		return false;
 	}
 
-	// Token: 0x06002864 RID: 10340 RVA: 0x000FB290 File Offset: 0x000F9490
+	// Token: 0x0600286F RID: 10351 RVA: 0x000FB230 File Offset: 0x000F9430
 	public override void OnEntityDeath()
 	{
 		base.OnEntityDeath();
@@ -330,19 +330,19 @@ public class EntitySupplyCrate : EntityAlive
 		}
 	}
 
-	// Token: 0x06002865 RID: 10341 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06002870 RID: 10352 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool CanBePushed()
 	{
 		return false;
 	}
 
-	// Token: 0x06002866 RID: 10342 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06002871 RID: 10353 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool CanCollideWith(Entity _other)
 	{
 		return false;
 	}
 
-	// Token: 0x06002867 RID: 10343 RVA: 0x000FB2FB File Offset: 0x000F94FB
+	// Token: 0x06002872 RID: 10354 RVA: 0x000FB29B File Offset: 0x000F949B
 	public override void Read(byte _version, PooledBinaryReader _br, StreamModeRead _eStreamMode)
 	{
 		base.Read(_version, _br, _eStreamMode);
@@ -354,7 +354,7 @@ public class EntitySupplyCrate : EntityAlive
 		}
 	}
 
-	// Token: 0x06002868 RID: 10344 RVA: 0x000FB32F File Offset: 0x000F952F
+	// Token: 0x06002873 RID: 10355 RVA: 0x000FB2CF File Offset: 0x000F94CF
 	public override void Write(PooledBinaryWriter _bw, StreamModeWrite _eStreamMode)
 	{
 		base.Write(_bw, _eStreamMode);
@@ -363,44 +363,44 @@ public class EntitySupplyCrate : EntityAlive
 		_bw.Write(this.showParachuteInTicks);
 	}
 
-	// Token: 0x04001E5E RID: 7774
+	// Token: 0x04001E61 RID: 7777
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float startRotY;
 
-	// Token: 0x04001E5F RID: 7775
+	// Token: 0x04001E62 RID: 7778
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public new bool wasOnGround;
 
-	// Token: 0x04001E60 RID: 7776
+	// Token: 0x04001E63 RID: 7779
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int showParachuteInTicks;
 
-	// Token: 0x04001E61 RID: 7777
+	// Token: 0x04001E64 RID: 7780
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int closeParachuteInTicks;
 
-	// Token: 0x04001E62 RID: 7778
+	// Token: 0x04001E65 RID: 7781
 	public bool isSmokeOn = true;
 
-	// Token: 0x04001E63 RID: 7779
+	// Token: 0x04001E66 RID: 7782
 	public float smokeTimeAfterLanding = 240f;
 
-	// Token: 0x04001E64 RID: 7780
+	// Token: 0x04001E67 RID: 7783
 	public float smokeTimeOnGround;
 
-	// Token: 0x04001E65 RID: 7781
+	// Token: 0x04001E68 RID: 7784
 	public float smokeTimer;
 
-	// Token: 0x04001E66 RID: 7782
+	// Token: 0x04001E69 RID: 7785
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Transform crateT;
 
-	// Token: 0x04001E67 RID: 7783
+	// Token: 0x04001E6A RID: 7786
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Transform parachuteT;

@@ -2,19 +2,19 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x0200023D RID: 573
+// Token: 0x0200023C RID: 572
 [Preserve]
 public class ConsoleCmdListThreads : ConsoleCmdAbstract
 {
-	// Token: 0x06001115 RID: 4373 RVA: 0x0006CD0D File Offset: 0x0006AF0D
+	// Token: 0x0600111F RID: 4383 RVA: 0x0006CD05 File Offset: 0x0006AF05
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "listthreads", "lt" };
 	}
 
-	// Token: 0x170001A4 RID: 420
-	// (get) Token: 0x06001116 RID: 4374 RVA: 0x00061906 File Offset: 0x0005FB06
+	// Token: 0x170001A3 RID: 419
+	// (get) Token: 0x06001120 RID: 4384 RVA: 0x000618E2 File Offset: 0x0005FAE2
 	public override int DefaultPermissionLevel
 	{
 		get
@@ -23,8 +23,8 @@ public class ConsoleCmdListThreads : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x170001A5 RID: 421
-	// (get) Token: 0x06001117 RID: 4375 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170001A4 RID: 420
+	// (get) Token: 0x06001121 RID: 4385 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedInMainMenu
 	{
 		get
@@ -33,7 +33,7 @@ public class ConsoleCmdListThreads : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001118 RID: 4376 RVA: 0x0006CD28 File Offset: 0x0006AF28
+	// Token: 0x06001122 RID: 4386 RVA: 0x0006CD20 File Offset: 0x0006AF20
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("Threads:");
@@ -47,7 +47,7 @@ public class ConsoleCmdListThreads : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001119 RID: 4377 RVA: 0x0006CDAC File Offset: 0x0006AFAC
+	// Token: 0x06001123 RID: 4387 RVA: 0x0006CDA4 File Offset: 0x0006AFA4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{

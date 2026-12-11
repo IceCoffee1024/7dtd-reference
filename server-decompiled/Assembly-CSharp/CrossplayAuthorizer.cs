@@ -2,12 +2,12 @@
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000797 RID: 1943
+// Token: 0x02000798 RID: 1944
 [Preserve]
 public class CrossplayAuthorizer : AuthorizerAbs
 {
-	// Token: 0x17000610 RID: 1552
-	// (get) Token: 0x060039ED RID: 14829 RVA: 0x00179BE4 File Offset: 0x00177DE4
+	// Token: 0x1700060F RID: 1551
+	// (get) Token: 0x06003A0C RID: 14860 RVA: 0x0017A490 File Offset: 0x00178690
 	public override int Order
 	{
 		get
@@ -16,8 +16,8 @@ public class CrossplayAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x17000611 RID: 1553
-	// (get) Token: 0x060039EE RID: 14830 RVA: 0x00179BEB File Offset: 0x00177DEB
+	// Token: 0x17000610 RID: 1552
+	// (get) Token: 0x06003A0D RID: 14861 RVA: 0x0017A497 File Offset: 0x00178697
 	public override string AuthorizerName
 	{
 		get
@@ -26,8 +26,8 @@ public class CrossplayAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x17000612 RID: 1554
-	// (get) Token: 0x060039EF RID: 14831 RVA: 0x000200DA File Offset: 0x0001E2DA
+	// Token: 0x17000611 RID: 1553
+	// (get) Token: 0x06003A0E RID: 14862 RVA: 0x0001FF22 File Offset: 0x0001E122
 	public override string StateLocalizationKey
 	{
 		get
@@ -36,7 +36,7 @@ public class CrossplayAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x060039F0 RID: 14832 RVA: 0x00179BF4 File Offset: 0x00177DF4
+	// Token: 0x06003A0F RID: 14863 RVA: 0x0017A4A0 File Offset: 0x001786A0
 	public override ValueTuple<EAuthorizerSyncResult, GameUtils.KickPlayerData?> Authorize(ClientInfo _clientInfo)
 	{
 		bool @bool = GamePrefs.GetBool(EnumGamePrefs.ServerAllowCrossplay);

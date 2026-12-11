@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000816 RID: 2070
+// Token: 0x02000817 RID: 2071
 [Preserve]
 public class NetPackageLockTarget : NetPackage, IMemoryPoolableObject
 {
-	// Token: 0x06003CB0 RID: 15536 RVA: 0x00184388 File Offset: 0x00182588
+	// Token: 0x06003CCF RID: 15567 RVA: 0x00184C34 File Offset: 0x00182E34
 	public NetPackageLockTarget Setup(PooledExpandableMemoryStream _payload)
 	{
 		this.payload = MemoryPools.poolMemoryStream.AllocSync(true);
@@ -13,7 +13,7 @@ public class NetPackageLockTarget : NetPackage, IMemoryPoolableObject
 		return this;
 	}
 
-	// Token: 0x06003CB1 RID: 15537 RVA: 0x001843A8 File Offset: 0x001825A8
+	// Token: 0x06003CD0 RID: 15568 RVA: 0x00184C54 File Offset: 0x00182E54
 	public override void read(PooledBinaryReader _br)
 	{
 		this.payload = MemoryPools.poolMemoryStream.AllocSync(true);
@@ -21,7 +21,7 @@ public class NetPackageLockTarget : NetPackage, IMemoryPoolableObject
 		StreamUtils.StreamCopy(_br.BaseStream, this.payload, num, null, true);
 	}
 
-	// Token: 0x06003CB2 RID: 15538 RVA: 0x001843E1 File Offset: 0x001825E1
+	// Token: 0x06003CD1 RID: 15569 RVA: 0x00184C8D File Offset: 0x00182E8D
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -29,7 +29,7 @@ public class NetPackageLockTarget : NetPackage, IMemoryPoolableObject
 		this.payload.WriteTo(_bw.BaseStream);
 	}
 
-	// Token: 0x06003CB3 RID: 15539 RVA: 0x00184410 File Offset: 0x00182610
+	// Token: 0x06003CD2 RID: 15570 RVA: 0x00184CBC File Offset: 0x00182EBC
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		using (PooledBinaryReader pooledBinaryReader = MemoryPools.poolBinaryReader.AllocSync(false))
@@ -51,7 +51,7 @@ public class NetPackageLockTarget : NetPackage, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x06003CB4 RID: 15540 RVA: 0x001844B4 File Offset: 0x001826B4
+	// Token: 0x06003CD3 RID: 15571 RVA: 0x00184D60 File Offset: 0x00182F60
 	public void Reset()
 	{
 		if (this.payload != null)
@@ -61,13 +61,13 @@ public class NetPackageLockTarget : NetPackage, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x06003CB5 RID: 15541 RVA: 0x001844D5 File Offset: 0x001826D5
+	// Token: 0x06003CD4 RID: 15572 RVA: 0x00184D81 File Offset: 0x00182F81
 	public void Cleanup()
 	{
 		this.Reset();
 	}
 
-	// Token: 0x04003154 RID: 12628
+	// Token: 0x04003166 RID: 12646
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PooledExpandableMemoryStream payload;
 }

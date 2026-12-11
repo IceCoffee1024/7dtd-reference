@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 
-// Token: 0x02000550 RID: 1360
+// Token: 0x0200054F RID: 1359
 public struct ExplosionData
 {
-	// Token: 0x06002C51 RID: 11345 RVA: 0x00119728 File Offset: 0x00117928
+	// Token: 0x06002C62 RID: 11362 RVA: 0x001198B8 File Offset: 0x00117AB8
 	public ExplosionData(byte[] _explosionDataAsArr)
 	{
 		this.ParticleIndex = 0;
@@ -28,7 +28,7 @@ public struct ExplosionData
 		}
 	}
 
-	// Token: 0x06002C52 RID: 11346 RVA: 0x001197DC File Offset: 0x001179DC
+	// Token: 0x06002C63 RID: 11363 RVA: 0x0011996C File Offset: 0x00117B6C
 	public ExplosionData(DynamicProperties _properties, MinEffectController _effects = null)
 	{
 		this.ParticleIndex = 0;
@@ -124,7 +124,7 @@ public struct ExplosionData
 		}
 	}
 
-	// Token: 0x06002C53 RID: 11347 RVA: 0x00119B04 File Offset: 0x00117D04
+	// Token: 0x06002C64 RID: 11364 RVA: 0x00119C94 File Offset: 0x00117E94
 	public byte[] ToByteArray()
 	{
 		MemoryStream memoryStream = new MemoryStream();
@@ -136,7 +136,7 @@ public struct ExplosionData
 		return memoryStream.ToArray();
 	}
 
-	// Token: 0x06002C54 RID: 11348 RVA: 0x00119B54 File Offset: 0x00117D54
+	// Token: 0x06002C65 RID: 11365 RVA: 0x00119CE4 File Offset: 0x00117EE4
 	public void Read(PooledBinaryReader _br)
 	{
 		this.ParticleIndex = (int)_br.ReadInt16();
@@ -164,7 +164,7 @@ public struct ExplosionData
 		this.BuffActions = null;
 	}
 
-	// Token: 0x06002C55 RID: 11349 RVA: 0x00119C3C File Offset: 0x00117E3C
+	// Token: 0x06002C66 RID: 11366 RVA: 0x00119DCC File Offset: 0x00117FCC
 	public void Write(PooledBinaryWriter _bw)
 	{
 		_bw.Write((short)this.ParticleIndex);
@@ -190,78 +190,78 @@ public struct ExplosionData
 		_bw.Write(0);
 	}
 
-	// Token: 0x0400221D RID: 8733
+	// Token: 0x04002222 RID: 8738
 	public const string PropExplosion = "Explosion";
 
-	// Token: 0x0400221E RID: 8734
+	// Token: 0x04002223 RID: 8739
 	public const string PropParticleIndex = "ParticleIndex";
 
-	// Token: 0x0400221F RID: 8735
+	// Token: 0x04002224 RID: 8740
 	public const string PropDuration = "Duration";
 
-	// Token: 0x04002220 RID: 8736
+	// Token: 0x04002225 RID: 8741
 	public const string PropRadiusBlocks = "RadiusBlocks";
 
-	// Token: 0x04002221 RID: 8737
+	// Token: 0x04002226 RID: 8742
 	public const string PropRadiusEntities = "RadiusEntities";
 
-	// Token: 0x04002222 RID: 8738
+	// Token: 0x04002227 RID: 8743
 	public const string PropBlockDamage = "BlockDamage";
 
-	// Token: 0x04002223 RID: 8739
+	// Token: 0x04002228 RID: 8744
 	public const string PropEntityDamage = "EntityDamage";
 
-	// Token: 0x04002224 RID: 8740
+	// Token: 0x04002229 RID: 8745
 	public const string PropBlockTags = "BlockTags";
 
-	// Token: 0x04002225 RID: 8741
+	// Token: 0x0400222A RID: 8746
 	public const string PropBlastPower = "BlastPower";
 
-	// Token: 0x04002226 RID: 8742
+	// Token: 0x0400222B RID: 8747
 	public const string PropBuff = "Buff";
 
-	// Token: 0x04002227 RID: 8743
+	// Token: 0x0400222C RID: 8748
 	public const string PropIgnoreHeatMap = "IgnoreHeatMap";
 
-	// Token: 0x04002228 RID: 8744
+	// Token: 0x0400222D RID: 8749
 	public const string PropDamageType = "DamageType";
 
-	// Token: 0x04002229 RID: 8745
+	// Token: 0x0400222E RID: 8750
 	public const int cMaxBlastPower = 100;
 
-	// Token: 0x0400222A RID: 8746
+	// Token: 0x0400222F RID: 8751
 	public int ParticleIndex;
 
-	// Token: 0x0400222B RID: 8747
+	// Token: 0x04002230 RID: 8752
 	public float Duration;
 
-	// Token: 0x0400222C RID: 8748
+	// Token: 0x04002231 RID: 8753
 	public float BlockRadius;
 
-	// Token: 0x0400222D RID: 8749
+	// Token: 0x04002232 RID: 8754
 	public int EntityRadius;
 
-	// Token: 0x0400222E RID: 8750
+	// Token: 0x04002233 RID: 8755
 	public int BlastPower;
 
-	// Token: 0x0400222F RID: 8751
+	// Token: 0x04002234 RID: 8756
 	public float EntityDamage;
 
-	// Token: 0x04002230 RID: 8752
+	// Token: 0x04002235 RID: 8757
 	public float BlockDamage;
 
-	// Token: 0x04002231 RID: 8753
+	// Token: 0x04002236 RID: 8758
 	public string BlockTags;
 
-	// Token: 0x04002232 RID: 8754
+	// Token: 0x04002237 RID: 8759
 	public bool IgnoreHeatMap;
 
-	// Token: 0x04002233 RID: 8755
+	// Token: 0x04002238 RID: 8760
 	public EnumDamageTypes DamageType;
 
-	// Token: 0x04002234 RID: 8756
+	// Token: 0x04002239 RID: 8761
 	public DamageMultiplier damageMultiplier;
 
-	// Token: 0x04002235 RID: 8757
+	// Token: 0x0400223A RID: 8762
 	public List<string> BuffActions;
 }

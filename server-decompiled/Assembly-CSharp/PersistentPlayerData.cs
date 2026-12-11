@@ -6,12 +6,12 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000902 RID: 2306
+// Token: 0x02000903 RID: 2307
 [Preserve]
 public class PersistentPlayerData
 {
-	// Token: 0x17000719 RID: 1817
-	// (get) Token: 0x06004213 RID: 16915 RVA: 0x0019EF28 File Offset: 0x0019D128
+	// Token: 0x17000718 RID: 1816
+	// (get) Token: 0x06004232 RID: 16946 RVA: 0x0019F824 File Offset: 0x0019DA24
 	public PlatformUserIdentifierAbs PrimaryId
 	{
 		get
@@ -20,8 +20,8 @@ public class PersistentPlayerData
 		}
 	}
 
-	// Token: 0x1700071A RID: 1818
-	// (get) Token: 0x06004214 RID: 16916 RVA: 0x0019EF35 File Offset: 0x0019D135
+	// Token: 0x17000719 RID: 1817
+	// (get) Token: 0x06004233 RID: 16947 RVA: 0x0019F831 File Offset: 0x0019DA31
 	public IPlatformUserData PlatformData
 	{
 		get
@@ -30,8 +30,8 @@ public class PersistentPlayerData
 		}
 	}
 
-	// Token: 0x1700071B RID: 1819
-	// (get) Token: 0x06004215 RID: 16917 RVA: 0x0019EF42 File Offset: 0x0019D142
+	// Token: 0x1700071A RID: 1818
+	// (get) Token: 0x06004234 RID: 16948 RVA: 0x0019F83E File Offset: 0x0019DA3E
 	public PlatformUserIdentifierAbs NativeId
 	{
 		get
@@ -40,8 +40,8 @@ public class PersistentPlayerData
 		}
 	}
 
-	// Token: 0x1700071C RID: 1820
-	// (get) Token: 0x06004216 RID: 16918 RVA: 0x0019EF4F File Offset: 0x0019D14F
+	// Token: 0x1700071B RID: 1819
+	// (get) Token: 0x06004235 RID: 16949 RVA: 0x0019F84B File Offset: 0x0019DA4B
 	public EPlayGroup PlayGroup
 	{
 		get
@@ -50,22 +50,22 @@ public class PersistentPlayerData
 		}
 	}
 
-	// Token: 0x06004217 RID: 16919 RVA: 0x0019EF5C File Offset: 0x0019D15C
+	// Token: 0x06004236 RID: 16950 RVA: 0x0019F858 File Offset: 0x0019DA58
 	public PersistentPlayerData(PlatformUserIdentifierAbs _primaryId, PlatformUserIdentifierAbs _nativeId, AuthoredText _playerName, EPlayGroup _playGroup)
 	{
 		this.PlayerData = new PlayerData(_primaryId, _nativeId, _playerName, _playGroup);
 		this.PlayerName = new PersistentPlayerName(_playerName);
 	}
 
-	// Token: 0x06004218 RID: 16920 RVA: 0x0019EFD7 File Offset: 0x0019D1D7
+	// Token: 0x06004237 RID: 16951 RVA: 0x0019F8D3 File Offset: 0x0019DAD3
 	public void Update(PlatformUserIdentifierAbs _nativeId, AuthoredText _playerName, EPlayGroup _playGroup)
 	{
 		this.PlayerData = new PlayerData(this.PrimaryId, _nativeId, _playerName, _playGroup);
 		this.PlayerName.Update(_playerName);
 	}
 
-	// Token: 0x1700071D RID: 1821
-	// (get) Token: 0x06004219 RID: 16921 RVA: 0x0019EFF9 File Offset: 0x0019D1F9
+	// Token: 0x1700071C RID: 1820
+	// (get) Token: 0x06004238 RID: 16952 RVA: 0x0019F8F5 File Offset: 0x0019DAF5
 	public Vector3i MostRecentBackpackPosition
 	{
 		get
@@ -79,7 +79,7 @@ public class PersistentPlayerData
 		}
 	}
 
-	// Token: 0x0600421A RID: 16922 RVA: 0x0019F034 File Offset: 0x0019D234
+	// Token: 0x06004239 RID: 16953 RVA: 0x0019F930 File Offset: 0x0019DB30
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RefreshSortedBackpacksList()
 	{
@@ -96,7 +96,7 @@ public class PersistentPlayerData
 		this.sortedBackpacksDirty = false;
 	}
 
-	// Token: 0x0600421B RID: 16923 RVA: 0x0019F0D8 File Offset: 0x0019D2D8
+	// Token: 0x0600423A RID: 16954 RVA: 0x0019F9D4 File Offset: 0x0019DBD4
 	public void AddDroppedBackpack(int backpackEntityId, Vector3i pos, uint timestamp)
 	{
 		this.backpacksByID[backpackEntityId] = new PersistentPlayerData.ProtectedBackpack(backpackEntityId, pos, timestamp);
@@ -120,7 +120,7 @@ public class PersistentPlayerData
 		}
 	}
 
-	// Token: 0x0600421C RID: 16924 RVA: 0x0019F198 File Offset: 0x0019D398
+	// Token: 0x0600423B RID: 16955 RVA: 0x0019FA94 File Offset: 0x0019DC94
 	public bool TryUpdateBackpackPosition(int entityID, Vector3i pos)
 	{
 		PersistentPlayerData.ProtectedBackpack protectedBackpack;
@@ -132,7 +132,7 @@ public class PersistentPlayerData
 		return true;
 	}
 
-	// Token: 0x0600421D RID: 16925 RVA: 0x0019F1D1 File Offset: 0x0019D3D1
+	// Token: 0x0600423C RID: 16956 RVA: 0x0019FACD File Offset: 0x0019DCCD
 	public bool TryRemoveDroppedBackpack(int entityID)
 	{
 		if (this.backpacksByID.Remove(entityID))
@@ -144,7 +144,7 @@ public class PersistentPlayerData
 		return false;
 	}
 
-	// Token: 0x0600421E RID: 16926 RVA: 0x0019F1F4 File Offset: 0x0019D3F4
+	// Token: 0x0600423D RID: 16957 RVA: 0x0019FAF0 File Offset: 0x0019DCF0
 	public void ProcessBackpacks(Action<PersistentPlayerData.ProtectedBackpack> action)
 	{
 		foreach (PersistentPlayerData.ProtectedBackpack protectedBackpack in this.backpacksByID.Values)
@@ -153,7 +153,7 @@ public class PersistentPlayerData
 		}
 	}
 
-	// Token: 0x0600421F RID: 16927 RVA: 0x0019F24C File Offset: 0x0019D44C
+	// Token: 0x0600423E RID: 16958 RVA: 0x0019FB48 File Offset: 0x0019DD48
 	public void RemoveBackpacks(Predicate<PersistentPlayerData.ProtectedBackpack> shouldRemove)
 	{
 		this.RefreshSortedBackpacksList();
@@ -166,7 +166,7 @@ public class PersistentPlayerData
 		}
 	}
 
-	// Token: 0x06004220 RID: 16928 RVA: 0x0019F2A1 File Offset: 0x0019D4A1
+	// Token: 0x0600423F RID: 16959 RVA: 0x0019FB9D File Offset: 0x0019DD9D
 	public void ClearDroppedBackpacks()
 	{
 		this.backpacksByID.Clear();
@@ -174,7 +174,7 @@ public class PersistentPlayerData
 		this.sortedBackpacksDirty = true;
 	}
 
-	// Token: 0x06004221 RID: 16929 RVA: 0x0019F2C0 File Offset: 0x0019D4C0
+	// Token: 0x06004240 RID: 16960 RVA: 0x0019FBBC File Offset: 0x0019DDBC
 	public List<Vector3i> GetDroppedBackpackPositions()
 	{
 		List<Vector3i> list = new List<Vector3i>();
@@ -185,7 +185,7 @@ public class PersistentPlayerData
 		return list;
 	}
 
-	// Token: 0x06004222 RID: 16930 RVA: 0x0019F320 File Offset: 0x0019D520
+	// Token: 0x06004241 RID: 16961 RVA: 0x0019FC1C File Offset: 0x0019DE1C
 	public void AddVendingMachinePosition(Vector3i pos)
 	{
 		if (!this.OwnedVendingMachinePositions.Contains(pos))
@@ -194,14 +194,14 @@ public class PersistentPlayerData
 		}
 	}
 
-	// Token: 0x06004223 RID: 16931 RVA: 0x0019F33C File Offset: 0x0019D53C
+	// Token: 0x06004242 RID: 16962 RVA: 0x0019FC38 File Offset: 0x0019DE38
 	public bool TryRemoveVendingMachinePosition(Vector3i pos)
 	{
 		return this.OwnedVendingMachinePositions.Remove(pos);
 	}
 
-	// Token: 0x1700071E RID: 1822
-	// (get) Token: 0x06004224 RID: 16932 RVA: 0x0019F34A File Offset: 0x0019D54A
+	// Token: 0x1700071D RID: 1821
+	// (get) Token: 0x06004243 RID: 16963 RVA: 0x0019FC46 File Offset: 0x0019DE46
 	public bool HasBedrollPos
 	{
 		get
@@ -210,8 +210,8 @@ public class PersistentPlayerData
 		}
 	}
 
-	// Token: 0x1700071F RID: 1823
-	// (get) Token: 0x06004225 RID: 16933 RVA: 0x0019F364 File Offset: 0x0019D564
+	// Token: 0x1700071E RID: 1822
+	// (get) Token: 0x06004244 RID: 16964 RVA: 0x0019FC60 File Offset: 0x0019DE60
 	public double OfflineHours
 	{
 		get
@@ -224,8 +224,8 @@ public class PersistentPlayerData
 		}
 	}
 
-	// Token: 0x17000720 RID: 1824
-	// (get) Token: 0x06004226 RID: 16934 RVA: 0x0019F39C File Offset: 0x0019D59C
+	// Token: 0x1700071F RID: 1823
+	// (get) Token: 0x06004245 RID: 16965 RVA: 0x0019FC98 File Offset: 0x0019DE98
 	public double OfflineMinutes
 	{
 		get
@@ -238,19 +238,19 @@ public class PersistentPlayerData
 		}
 	}
 
-	// Token: 0x06004227 RID: 16935 RVA: 0x0019F3D4 File Offset: 0x0019D5D4
+	// Token: 0x06004246 RID: 16966 RVA: 0x0019FCD0 File Offset: 0x0019DED0
 	public bool IsAlly(PlatformUserIdentifierAbs other)
 	{
 		return GameManager.Instance.persistentPlayers.Allies.IsAlly(this.PrimaryId, other);
 	}
 
-	// Token: 0x06004228 RID: 16936 RVA: 0x0019F3F1 File Offset: 0x0019D5F1
+	// Token: 0x06004247 RID: 16967 RVA: 0x0019FCED File Offset: 0x0019DEED
 	public bool IsAlly(PersistentPlayerData other)
 	{
 		return GameManager.Instance.persistentPlayers.Allies.IsAlly(this.PrimaryId, (other != null) ? other.PrimaryId : null);
 	}
 
-	// Token: 0x06004229 RID: 16937 RVA: 0x0019F419 File Offset: 0x0019D619
+	// Token: 0x06004248 RID: 16968 RVA: 0x0019FD15 File Offset: 0x0019DF15
 	public void AddLandProtectionBlock(Vector3i pos)
 	{
 		if (this.LPBlocks == null)
@@ -260,7 +260,7 @@ public class PersistentPlayerData
 		this.LPBlocks.Add(pos);
 	}
 
-	// Token: 0x0600422A RID: 16938 RVA: 0x0019F43A File Offset: 0x0019D63A
+	// Token: 0x06004249 RID: 16969 RVA: 0x0019FD36 File Offset: 0x0019DF36
 	public List<Vector3i> GetLandProtectionBlocks()
 	{
 		if (this.LPBlocks == null)
@@ -270,7 +270,7 @@ public class PersistentPlayerData
 		return this.LPBlocks;
 	}
 
-	// Token: 0x0600422B RID: 16939 RVA: 0x0019F455 File Offset: 0x0019D655
+	// Token: 0x0600424A RID: 16970 RVA: 0x0019FD51 File Offset: 0x0019DF51
 	public bool GetLandProtectionBlock(out Vector3i _blockPos)
 	{
 		_blockPos = Vector3i.zero;
@@ -282,13 +282,13 @@ public class PersistentPlayerData
 		return false;
 	}
 
-	// Token: 0x0600422C RID: 16940 RVA: 0x0019F48D File Offset: 0x0019D68D
+	// Token: 0x0600424B RID: 16971 RVA: 0x0019FD89 File Offset: 0x0019DF89
 	public void RemoveLandProtectionBlock(Vector3i pos)
 	{
 		this.LPBlocks.Remove(pos);
 	}
 
-	// Token: 0x0600422D RID: 16941 RVA: 0x0019F49C File Offset: 0x0019D69C
+	// Token: 0x0600424C RID: 16972 RVA: 0x0019FD98 File Offset: 0x0019DF98
 	public void ClearBedroll()
 	{
 		Entity entity = GameManager.Instance.World.GetEntity(this.EntityId);
@@ -303,7 +303,7 @@ public class PersistentPlayerData
 		}
 	}
 
-	// Token: 0x0600422E RID: 16942 RVA: 0x0019F524 File Offset: 0x0019D724
+	// Token: 0x0600424D RID: 16973 RVA: 0x0019FE20 File Offset: 0x0019E020
 	public void ShowBedrollOnMap()
 	{
 		if (GameManager.Instance.IsEditMode())
@@ -324,7 +324,7 @@ public class PersistentPlayerData
 		}
 	}
 
-	// Token: 0x0600422F RID: 16943 RVA: 0x0019F59C File Offset: 0x0019D79C
+	// Token: 0x0600424E RID: 16974 RVA: 0x0019FE98 File Offset: 0x0019E098
 	public void AddQuestPosition(int questCode, Quest.PositionDataTypes positionDataType, Vector3 position)
 	{
 		Vector3i vector3i = World.worldToBlockPos(position);
@@ -344,7 +344,7 @@ public class PersistentPlayerData
 		this.questPositionsChanged = true;
 	}
 
-	// Token: 0x06004230 RID: 16944 RVA: 0x0019F634 File Offset: 0x0019D834
+	// Token: 0x0600424F RID: 16975 RVA: 0x0019FF30 File Offset: 0x0019E130
 	public void RemovePositionsForQuest(int questCode)
 	{
 		List<QuestPositionData> list = new List<QuestPositionData>();
@@ -362,7 +362,7 @@ public class PersistentPlayerData
 		this.questPositionsChanged = true;
 	}
 
-	// Token: 0x06004231 RID: 16945 RVA: 0x0019F6E0 File Offset: 0x0019D8E0
+	// Token: 0x06004250 RID: 16976 RVA: 0x0019FFDC File Offset: 0x0019E1DC
 	public void UpdatePositionFromEntity()
 	{
 		if (this.EntityId == -1)
@@ -377,7 +377,7 @@ public class PersistentPlayerData
 		this.Position = new Vector3i(entity.position);
 	}
 
-	// Token: 0x06004232 RID: 16946 RVA: 0x0019F728 File Offset: 0x0019D928
+	// Token: 0x06004251 RID: 16977 RVA: 0x001A0024 File Offset: 0x0019E224
 	public void Write(PooledBinaryWriter stream)
 	{
 		this.UpdatePositionFromEntity();
@@ -429,7 +429,7 @@ public class PersistentPlayerData
 		}
 	}
 
-	// Token: 0x06004233 RID: 16947 RVA: 0x0019F9C8 File Offset: 0x0019DBC8
+	// Token: 0x06004252 RID: 16978 RVA: 0x001A02C4 File Offset: 0x0019E4C4
 	public static PersistentPlayerData Read(PooledBinaryReader stream)
 	{
 		PlatformUserIdentifierAbs platformUserIdentifierAbs = PlatformUserIdentifierAbs.FromStream(stream, false, true);
@@ -476,7 +476,7 @@ public class PersistentPlayerData
 		return persistentPlayerData;
 	}
 
-	// Token: 0x06004234 RID: 16948 RVA: 0x0019FB90 File Offset: 0x0019DD90
+	// Token: 0x06004253 RID: 16979 RVA: 0x001A048C File Offset: 0x0019E68C
 	public void Write(XmlElement _root)
 	{
 		XmlElement xmlElement = _root.AddXmlElement("player");
@@ -539,7 +539,7 @@ public class PersistentPlayerData
 		}
 	}
 
-	// Token: 0x06004235 RID: 16949 RVA: 0x001A0004 File Offset: 0x0019E204
+	// Token: 0x06004254 RID: 16980 RVA: 0x001A0900 File Offset: 0x0019EB00
 	public static PersistentPlayerData ReadXML(XmlElement root, int readVersion, out HashSet<PlatformUserIdentifierAbs> legacyACL)
 	{
 		legacyACL = null;
@@ -750,63 +750,63 @@ public class PersistentPlayerData
 		return persistentPlayerData;
 	}
 
-	// Token: 0x040035D8 RID: 13784
+	// Token: 0x040035EA RID: 13802
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int MaxTrackedBackpacks = 3;
 
-	// Token: 0x040035D9 RID: 13785
+	// Token: 0x040035EB RID: 13803
 	public PlayerData PlayerData;
 
-	// Token: 0x040035DA RID: 13786
+	// Token: 0x040035EC RID: 13804
 	public readonly PersistentPlayerName PlayerName;
 
-	// Token: 0x040035DB RID: 13787
+	// Token: 0x040035ED RID: 13805
 	public DateTime LastLogin;
 
-	// Token: 0x040035DC RID: 13788
+	// Token: 0x040035EE RID: 13806
 	public int EntityId = -1;
 
-	// Token: 0x040035DD RID: 13789
+	// Token: 0x040035EF RID: 13807
 	public List<Vector3i> LPBlocks;
 
-	// Token: 0x040035DE RID: 13790
+	// Token: 0x040035F0 RID: 13808
 	public const int cBedrollUnsetY = 2147483647;
 
-	// Token: 0x040035DF RID: 13791
+	// Token: 0x040035F1 RID: 13809
 	public Vector3i BedrollPos = new Vector3i(0, int.MaxValue, 0);
 
-	// Token: 0x040035E0 RID: 13792
+	// Token: 0x040035F2 RID: 13810
 	public Vector3i Position;
 
-	// Token: 0x040035E1 RID: 13793
+	// Token: 0x040035F3 RID: 13811
 	public List<QuestPositionData> QuestPositions = new List<QuestPositionData>();
 
-	// Token: 0x040035E2 RID: 13794
+	// Token: 0x040035F4 RID: 13812
 	public bool questPositionsChanged;
 
-	// Token: 0x040035E3 RID: 13795
+	// Token: 0x040035F5 RID: 13813
 	public List<Vector3i> OwnedVendingMachinePositions = new List<Vector3i>();
 
-	// Token: 0x040035E4 RID: 13796
+	// Token: 0x040035F6 RID: 13814
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<int, PersistentPlayerData.ProtectedBackpack> backpacksByID = new Dictionary<int, PersistentPlayerData.ProtectedBackpack>();
 
-	// Token: 0x040035E5 RID: 13797
+	// Token: 0x040035F7 RID: 13815
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool sortedBackpacksDirty = true;
 
-	// Token: 0x040035E6 RID: 13798
+	// Token: 0x040035F8 RID: 13816
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<PersistentPlayerData.ProtectedBackpack> backpacksSortedByTimestamp = new List<PersistentPlayerData.ProtectedBackpack>();
 
-	// Token: 0x02000903 RID: 2307
-	// (Invoke) Token: 0x06004237 RID: 16951
+	// Token: 0x02000904 RID: 2308
+	// (Invoke) Token: 0x06004256 RID: 16982
 	public delegate void PlayerEventHandler(PersistentPlayerData ppData, PersistentPlayerData otherPlayer, EnumPersistentPlayerDataReason reason);
 
-	// Token: 0x02000904 RID: 2308
+	// Token: 0x02000905 RID: 2309
 	public struct ProtectedBackpack
 	{
-		// Token: 0x0600423A RID: 16954 RVA: 0x001A07E0 File Offset: 0x0019E9E0
+		// Token: 0x06004259 RID: 16985 RVA: 0x001A10DC File Offset: 0x0019F2DC
 		public ProtectedBackpack(int entityID, Vector3i position, uint timestamp)
 		{
 			this.EntityID = entityID;
@@ -814,13 +814,13 @@ public class PersistentPlayerData
 			this.Timestamp = timestamp;
 		}
 
-		// Token: 0x040035E7 RID: 13799
+		// Token: 0x040035F9 RID: 13817
 		public readonly int EntityID;
 
-		// Token: 0x040035E8 RID: 13800
+		// Token: 0x040035FA RID: 13818
 		public readonly Vector3i Position;
 
-		// Token: 0x040035E9 RID: 13801
+		// Token: 0x040035FB RID: 13819
 		public readonly uint Timestamp;
 	}
 }

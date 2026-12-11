@@ -6,21 +6,21 @@ using UnityEngine.Scripting;
 
 namespace Challenges
 {
-	// Token: 0x0200194C RID: 6476
+	// Token: 0x0200195E RID: 6494
 	[Preserve]
 	public class ChallengeClass
 	{
-		// Token: 0x17001933 RID: 6451
-		// (get) Token: 0x0600C73C RID: 51004 RVA: 0x00490959 File Offset: 0x0048EB59
-		// (set) Token: 0x0600C73D RID: 51005 RVA: 0x00490961 File Offset: 0x0048EB61
+		// Token: 0x17001949 RID: 6473
+		// (get) Token: 0x0600C7AC RID: 51116 RVA: 0x00493C35 File Offset: 0x00491E35
+		// (set) Token: 0x0600C7AD RID: 51117 RVA: 0x00493C3D File Offset: 0x00491E3D
 		public int OrderIndex
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x17001934 RID: 6452
-		// (get) Token: 0x0600C73E RID: 51006 RVA: 0x0049096A File Offset: 0x0048EB6A
+		// Token: 0x1700194A RID: 6474
+		// (get) Token: 0x0600C7AE RID: 51118 RVA: 0x00493C46 File Offset: 0x00491E46
 		public bool HasNavType
 		{
 			get
@@ -29,14 +29,14 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C73F RID: 51007 RVA: 0x00490978 File Offset: 0x0048EB78
+		// Token: 0x0600C7AF RID: 51119 RVA: 0x00493C54 File Offset: 0x00491E54
 		public ChallengeClass(string name)
 		{
 			this.Name = name;
 			this.OrderIndex = ChallengeClass.nextIndex++;
 		}
 
-		// Token: 0x0600C740 RID: 51008 RVA: 0x004909D4 File Offset: 0x0048EBD4
+		// Token: 0x0600C7B0 RID: 51120 RVA: 0x00493CB0 File Offset: 0x00491EB0
 		public static ChallengeClass NewClass(string id)
 		{
 			if (ChallengeClass.s_Challenges.ContainsKey(id))
@@ -48,13 +48,13 @@ namespace Challenges
 			return challengeClass;
 		}
 
-		// Token: 0x0600C741 RID: 51009 RVA: 0x00490A09 File Offset: 0x0048EC09
+		// Token: 0x0600C7B1 RID: 51121 RVA: 0x00493CE5 File Offset: 0x00491EE5
 		public static void Cleanup()
 		{
 			ChallengeClass.s_Challenges.Clear();
 		}
 
-		// Token: 0x0600C742 RID: 51010 RVA: 0x00490A18 File Offset: 0x0048EC18
+		// Token: 0x0600C7B2 RID: 51122 RVA: 0x00493CF4 File Offset: 0x00491EF4
 		public static void InitChallenges()
 		{
 			foreach (string text in ChallengeClass.s_Challenges.Keys)
@@ -63,7 +63,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C743 RID: 51011 RVA: 0x00490A78 File Offset: 0x0048EC78
+		// Token: 0x0600C7B3 RID: 51123 RVA: 0x00493D54 File Offset: 0x00491F54
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Init()
 		{
@@ -77,13 +77,13 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C744 RID: 51012 RVA: 0x00490AC6 File Offset: 0x0048ECC6
+		// Token: 0x0600C7B4 RID: 51124 RVA: 0x00493DA2 File Offset: 0x00491FA2
 		public bool HasEventsOrPassives()
 		{
 			return this.Effects != null;
 		}
 
-		// Token: 0x0600C745 RID: 51013 RVA: 0x00490AD1 File Offset: 0x0048ECD1
+		// Token: 0x0600C7B5 RID: 51125 RVA: 0x00493DAD File Offset: 0x00491FAD
 		public void ModifyValue(EntityAlive _ea, PassiveEffects _effect, ref float _base_value, ref float _perc_value, FastTags<TagGroup.Global> _tags = default(FastTags<TagGroup.Global>))
 		{
 			if (this.Effects == null)
@@ -93,7 +93,7 @@ namespace Challenges
 			this.Effects.ModifyValue(_ea, _effect, ref _base_value, ref _perc_value, 0f, _tags, 1);
 		}
 
-		// Token: 0x0600C746 RID: 51014 RVA: 0x00490AF4 File Offset: 0x0048ECF4
+		// Token: 0x0600C7B6 RID: 51126 RVA: 0x00493DD0 File Offset: 0x00491FD0
 		public static ChallengeClass GetChallenge(string name)
 		{
 			if (ChallengeClass.s_Challenges.ContainsKey(name))
@@ -103,7 +103,7 @@ namespace Challenges
 			return null;
 		}
 
-		// Token: 0x0600C747 RID: 51015 RVA: 0x00490B10 File Offset: 0x0048ED10
+		// Token: 0x0600C7B7 RID: 51127 RVA: 0x00493DEC File Offset: 0x00491FEC
 		public Challenge CreateChallenge(ChallengeJournal ownerJournal)
 		{
 			Challenge challenge = new Challenge();
@@ -124,7 +124,7 @@ namespace Challenges
 			return challenge;
 		}
 
-		// Token: 0x0600C748 RID: 51016 RVA: 0x00490BA5 File Offset: 0x0048EDA5
+		// Token: 0x0600C7B8 RID: 51128 RVA: 0x00493E81 File Offset: 0x00492081
 		public string GetNextChallengeName()
 		{
 			if (this.NextChallenge != null)
@@ -134,14 +134,14 @@ namespace Challenges
 			return "";
 		}
 
-		// Token: 0x0600C749 RID: 51017 RVA: 0x00490BC0 File Offset: 0x0048EDC0
+		// Token: 0x0600C7B9 RID: 51129 RVA: 0x00493E9C File Offset: 0x0049209C
 		public void AddObjective(BaseChallengeObjective objective)
 		{
 			this.ObjectiveList.Add(objective);
 			objective.OwnerClass = this;
 		}
 
-		// Token: 0x0600C74A RID: 51018 RVA: 0x00490BD8 File Offset: 0x0048EDD8
+		// Token: 0x0600C7BA RID: 51130 RVA: 0x00493EB4 File Offset: 0x004920B4
 		public bool ResetObjectives(Challenge challenge)
 		{
 			int count = challenge.ObjectiveList.Count;
@@ -183,7 +183,7 @@ namespace Challenges
 			return true;
 		}
 
-		// Token: 0x0600C74B RID: 51019 RVA: 0x00490D1C File Offset: 0x0048EF1C
+		// Token: 0x0600C7BB RID: 51131 RVA: 0x00493FF8 File Offset: 0x004921F8
 		public string GetHint(bool isPreReq)
 		{
 			if (this.ChallengeHint == null)
@@ -213,7 +213,7 @@ namespace Challenges
 			return Localization.Get(this.ChallengeHint, false, null);
 		}
 
-		// Token: 0x0600C74C RID: 51020 RVA: 0x00490DC0 File Offset: 0x0048EFC0
+		// Token: 0x0600C7BC RID: 51132 RVA: 0x0049409C File Offset: 0x0049229C
 		public string GetDescription()
 		{
 			if (PlatformManager.NativePlatform.Input.CurrentInputStyle != PlayerInputManager.InputStyle.Keyboard)
@@ -227,7 +227,7 @@ namespace Challenges
 			return Localization.Get(this.Description, false, null);
 		}
 
-		// Token: 0x0600C74D RID: 51021 RVA: 0x00490E0F File Offset: 0x0048F00F
+		// Token: 0x0600C7BD RID: 51133 RVA: 0x004940EB File Offset: 0x004922EB
 		public void FireEvent(MinEventTypes _eventType, MinEventParams _params)
 		{
 			if (this.Effects != null)
@@ -236,7 +236,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C74E RID: 51022 RVA: 0x00490E28 File Offset: 0x0048F028
+		// Token: 0x0600C7BE RID: 51134 RVA: 0x00494104 File Offset: 0x00492304
 		public void ParseElement(XElement e)
 		{
 			if (e.HasAttribute("icon"))
@@ -332,7 +332,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C74F RID: 51023 RVA: 0x00491168 File Offset: 0x0048F368
+		// Token: 0x0600C7BF RID: 51135 RVA: 0x00494444 File Offset: 0x00492644
 		public ChallengeClass.UINavTypes GetNavType()
 		{
 			for (int i = 0; i < this.ObjectiveList.Count; i++)
@@ -346,7 +346,7 @@ namespace Challenges
 			return ChallengeClass.UINavTypes.None;
 		}
 
-		// Token: 0x0600C750 RID: 51024 RVA: 0x004911A8 File Offset: 0x0048F3A8
+		// Token: 0x0600C7C0 RID: 51136 RVA: 0x00494484 File Offset: 0x00492684
 		public bool HandleResourceRequirement()
 		{
 			if (ItemActionAttack.BlockDamagePercent == 0f)
@@ -390,88 +390,88 @@ namespace Challenges
 			return true;
 		}
 
-		// Token: 0x0400966D RID: 38509
+		// Token: 0x040096D8 RID: 38616
 		public static Dictionary<string, ChallengeClass> s_Challenges = new CaseInsensitiveStringDictionary<ChallengeClass>();
 
-		// Token: 0x0400966E RID: 38510
+		// Token: 0x040096D9 RID: 38617
 		public string Name;
 
-		// Token: 0x0400966F RID: 38511
+		// Token: 0x040096DA RID: 38618
 		public string Title;
 
-		// Token: 0x04009670 RID: 38512
+		// Token: 0x040096DB RID: 38619
 		public string Icon;
 
-		// Token: 0x04009671 RID: 38513
+		// Token: 0x040096DC RID: 38620
 		public ChallengeGroup ChallengeGroup;
 
-		// Token: 0x04009672 RID: 38514
+		// Token: 0x040096DD RID: 38621
 		public string ShortDescription;
 
-		// Token: 0x04009673 RID: 38515
+		// Token: 0x040096DE RID: 38622
 		public string Description;
 
-		// Token: 0x04009674 RID: 38516
+		// Token: 0x040096DF RID: 38623
 		public string PreReqChallengeHint;
 
-		// Token: 0x04009675 RID: 38517
+		// Token: 0x040096E0 RID: 38624
 		public string ChallengeHint;
 
-		// Token: 0x04009676 RID: 38518
+		// Token: 0x040096E1 RID: 38625
 		public string RewardEvent;
 
-		// Token: 0x04009677 RID: 38519
+		// Token: 0x040096E2 RID: 38626
 		public string RewardText = "";
 
-		// Token: 0x04009678 RID: 38520
+		// Token: 0x040096E3 RID: 38627
 		public string TagName = string.Empty;
 
-		// Token: 0x04009679 RID: 38521
+		// Token: 0x040096E4 RID: 38628
 		public FastTags<TagGroup.Global> Tags = FastTags<TagGroup.Global>.none;
 
-		// Token: 0x0400967A RID: 38522
+		// Token: 0x040096E5 RID: 38629
 		public List<BaseChallengeObjective> ObjectiveList = new List<BaseChallengeObjective>();
 
-		// Token: 0x0400967B RID: 38523
+		// Token: 0x040096E6 RID: 38630
 		public ChallengeClass NextChallenge;
 
-		// Token: 0x0400967C RID: 38524
+		// Token: 0x040096E7 RID: 38631
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static int nextIndex = 0;
 
-		// Token: 0x0400967E RID: 38526
+		// Token: 0x040096E9 RID: 38633
 		public bool RedeemAlways;
 
-		// Token: 0x0400967F RID: 38527
+		// Token: 0x040096EA RID: 38634
 		public bool NeedsConstantUIUpdate;
 
-		// Token: 0x04009680 RID: 38528
+		// Token: 0x040096EB RID: 38635
 		public MinEffectController Effects;
 
-		// Token: 0x04009681 RID: 38529
+		// Token: 0x040096EC RID: 38636
 		public List<ChallengeClass.ResourceRequiredTypes> RequiredResourceTypeList;
 
-		// Token: 0x0200194D RID: 6477
+		// Token: 0x0200195F RID: 6495
 		public enum UINavTypes
 		{
-			// Token: 0x04009683 RID: 38531
+			// Token: 0x040096EE RID: 38638
 			None,
-			// Token: 0x04009684 RID: 38532
+			// Token: 0x040096EF RID: 38639
 			Crafting,
-			// Token: 0x04009685 RID: 38533
+			// Token: 0x040096F0 RID: 38640
 			TwitchActions
 		}
 
-		// Token: 0x0200194E RID: 6478
+		// Token: 0x02001960 RID: 6496
 		public enum ResourceRequiredTypes
 		{
-			// Token: 0x04009687 RID: 38535
+			// Token: 0x040096F2 RID: 38642
 			Resource,
-			// Token: 0x04009688 RID: 38536
+			// Token: 0x040096F3 RID: 38643
 			Ore,
-			// Token: 0x04009689 RID: 38537
+			// Token: 0x040096F4 RID: 38644
 			Seed,
-			// Token: 0x0400968A RID: 38538
+			// Token: 0x040096F5 RID: 38645
 			Crop
 		}
 	}

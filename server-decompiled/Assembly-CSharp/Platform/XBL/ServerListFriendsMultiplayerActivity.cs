@@ -5,11 +5,11 @@ using Unity.XGamingRuntime;
 
 namespace Platform.XBL
 {
-	// Token: 0x02001C63 RID: 7267
+	// Token: 0x02001C75 RID: 7285
 	public class ServerListFriendsMultiplayerActivity : IServerListInterface
 	{
-		// Token: 0x17001B58 RID: 7000
-		// (get) Token: 0x0600D794 RID: 55188 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x17001B70 RID: 7024
+		// (get) Token: 0x0600D80B RID: 55307 RVA: 0x00010C96 File Offset: 0x0000EE96
 		public bool IsPrefiltered
 		{
 			get
@@ -18,8 +18,8 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x17001B59 RID: 7001
-		// (get) Token: 0x0600D795 RID: 55189 RVA: 0x004D5342 File Offset: 0x004D3542
+		// Token: 0x17001B71 RID: 7025
+		// (get) Token: 0x0600D80C RID: 55308 RVA: 0x004D89E2 File Offset: 0x004D6BE2
 		public bool IsRefreshing
 		{
 			get
@@ -28,7 +28,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D796 RID: 55190 RVA: 0x004D5360 File Offset: 0x004D3560
+		// Token: 0x0600D80D RID: 55309 RVA: 0x004D8A00 File Offset: 0x004D6C00
 		public void Init(IPlatform _owner)
 		{
 			this.user = (User)_owner.User;
@@ -41,7 +41,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D797 RID: 55191 RVA: 0x004D539D File Offset: 0x004D359D
+		// Token: 0x0600D80E RID: 55310 RVA: 0x004D8A3D File Offset: 0x004D6C3D
 		public void RegisterGameServerFoundCallback(GameServerFoundCallback _serverFound, MaxResultsReachedCallback _maxResultsCallback, ServerSearchErrorCallback _sessionSearchErrorCallback)
 		{
 			if (this.serverLookup == null)
@@ -51,7 +51,7 @@ namespace Platform.XBL
 			this.gameServerFoundCallback = _serverFound;
 		}
 
-		// Token: 0x0600D798 RID: 55192 RVA: 0x004D53B0 File Offset: 0x004D35B0
+		// Token: 0x0600D80F RID: 55311 RVA: 0x004D8A50 File Offset: 0x004D6C50
 		public void StartSearch(IList<IServerListInterface.ServerFilter> _activeFilters)
 		{
 			if (this.serverLookup == null)
@@ -69,7 +69,7 @@ namespace Platform.XBL
 			this.isLoadingFriendsList = true;
 		}
 
-		// Token: 0x0600D799 RID: 55193 RVA: 0x004D540B File Offset: 0x004D360B
+		// Token: 0x0600D810 RID: 55312 RVA: 0x004D8AAB File Offset: 0x004D6CAB
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnlineFriendsListUpdated(ulong[] _users)
 		{
@@ -82,7 +82,7 @@ namespace Platform.XBL
 			this.user.MultiplayerActivityQueryManager.GetActivityAsync(_users, new MultiplayerActivityQueryManager.OnGetActivityComplete(this.OnActivitiesRetrieved));
 		}
 
-		// Token: 0x0600D79A RID: 55194 RVA: 0x004D5448 File Offset: 0x004D3648
+		// Token: 0x0600D811 RID: 55313 RVA: 0x004D8AE8 File Offset: 0x004D6CE8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnActivitiesRetrieved(ulong[] _searchedXuids, List<XblMultiplayerActivityInfo> _results)
 		{
@@ -118,7 +118,7 @@ namespace Platform.XBL
 			}, null);
 		}
 
-		// Token: 0x0600D79B RID: 55195 RVA: 0x004D54E8 File Offset: 0x004D36E8
+		// Token: 0x0600D812 RID: 55314 RVA: 0x004D8B88 File Offset: 0x004D6D88
 		public void OnServerFound(IPlatform _sourcePlatform, GameServerInfo _info, EServerRelationType _source)
 		{
 			if (_info == null)
@@ -134,7 +134,7 @@ namespace Platform.XBL
 			Interlocked.Decrement(ref this.sessionSearchCount);
 		}
 
-		// Token: 0x0600D79C RID: 55196 RVA: 0x004D5515 File Offset: 0x004D3715
+		// Token: 0x0600D813 RID: 55315 RVA: 0x004D8BB5 File Offset: 0x004D6DB5
 		public void StopSearch()
 		{
 			if (this.userGroupHandle != null)
@@ -144,44 +144,44 @@ namespace Platform.XBL
 			this.userGroupHandle = null;
 		}
 
-		// Token: 0x0600D79D RID: 55197 RVA: 0x004D5542 File Offset: 0x004D3742
+		// Token: 0x0600D814 RID: 55316 RVA: 0x004D8BE2 File Offset: 0x004D6DE2
 		public void Disconnect()
 		{
 			this.StopSearch();
 			this.gameServerFoundCallback = null;
 		}
 
-		// Token: 0x0600D79E RID: 55198 RVA: 0x000882A0 File Offset: 0x000864A0
+		// Token: 0x0600D815 RID: 55317 RVA: 0x000883A8 File Offset: 0x000865A8
 		public void GetSingleServerDetails(GameServerInfo _serverInfo, EServerRelationType _relation, GameServerFoundCallback _callback)
 		{
 			throw new NotImplementedException();
 		}
 
-		// Token: 0x0400A3BD RID: 41917
+		// Token: 0x0400A42C RID: 42028
 		[PublicizedFrom(EAccessModifier.Private)]
 		public GameServerFoundCallback gameServerFoundCallback;
 
-		// Token: 0x0400A3BE RID: 41918
+		// Token: 0x0400A42D RID: 42029
 		[PublicizedFrom(EAccessModifier.Private)]
 		public User user;
 
-		// Token: 0x0400A3BF RID: 41919
+		// Token: 0x0400A42E RID: 42030
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IServerListInterface serverLookup;
 
-		// Token: 0x0400A3C0 RID: 41920
+		// Token: 0x0400A42F RID: 42031
 		[PublicizedFrom(EAccessModifier.Private)]
 		public XblSocialManagerUserGroupHandle userGroupHandle;
 
-		// Token: 0x0400A3C1 RID: 41921
+		// Token: 0x0400A430 RID: 42032
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool isLoadingFriendsList;
 
-		// Token: 0x0400A3C2 RID: 41922
+		// Token: 0x0400A431 RID: 42033
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int activitySearchCount;
 
-		// Token: 0x0400A3C3 RID: 41923
+		// Token: 0x0400A432 RID: 42034
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int sessionSearchCount;
 	}

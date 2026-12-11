@@ -2,12 +2,12 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020007FC RID: 2044
+// Token: 0x020007FD RID: 2045
 [Preserve]
 public class NetPackageEntityVelocity : NetPackageEntityTargeted
 {
-	// Token: 0x17000665 RID: 1637
-	// (get) Token: 0x06003C25 RID: 15397 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x17000664 RID: 1636
+	// (get) Token: 0x06003C44 RID: 15428 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -16,7 +16,7 @@ public class NetPackageEntityVelocity : NetPackageEntityTargeted
 		}
 	}
 
-	// Token: 0x06003C26 RID: 15398 RVA: 0x00182118 File Offset: 0x00180318
+	// Token: 0x06003C45 RID: 15429 RVA: 0x001829C4 File Offset: 0x00180BC4
 	public NetPackageEntityVelocity Setup(int _entityId, Vector3 _motion, bool _bAdd)
 	{
 		base.Setup(_entityId);
@@ -49,7 +49,7 @@ public class NetPackageEntityVelocity : NetPackageEntityTargeted
 		return this;
 	}
 
-	// Token: 0x06003C27 RID: 15399 RVA: 0x001821D1 File Offset: 0x001803D1
+	// Token: 0x06003C46 RID: 15430 RVA: 0x00182A7D File Offset: 0x00180C7D
 	public override void read(PooledBinaryReader _reader)
 	{
 		base.read(_reader);
@@ -57,7 +57,7 @@ public class NetPackageEntityVelocity : NetPackageEntityTargeted
 		this.motion = new Vector3(_reader.ReadSingle(), _reader.ReadSingle(), _reader.ReadSingle());
 	}
 
-	// Token: 0x06003C28 RID: 15400 RVA: 0x00182204 File Offset: 0x00180404
+	// Token: 0x06003C47 RID: 15431 RVA: 0x00182AB0 File Offset: 0x00180CB0
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -67,7 +67,7 @@ public class NetPackageEntityVelocity : NetPackageEntityTargeted
 		_writer.Write(this.motion.z);
 	}
 
-	// Token: 0x06003C29 RID: 15401 RVA: 0x00182258 File Offset: 0x00180458
+	// Token: 0x06003C48 RID: 15432 RVA: 0x00182B04 File Offset: 0x00180D04
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -88,15 +88,15 @@ public class NetPackageEntityVelocity : NetPackageEntityTargeted
 		entity.AddVelocity(this.motion);
 	}
 
-	// Token: 0x040030DD RID: 12509
+	// Token: 0x040030EF RID: 12527
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float max = 8f;
 
-	// Token: 0x040030DE RID: 12510
+	// Token: 0x040030F0 RID: 12528
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 motion;
 
-	// Token: 0x040030DF RID: 12511
+	// Token: 0x040030F1 RID: 12529
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bAdd;
 }

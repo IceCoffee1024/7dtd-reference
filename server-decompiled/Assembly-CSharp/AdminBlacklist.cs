@@ -6,19 +6,19 @@ using System.Xml;
 // Token: 0x02000088 RID: 136
 public class AdminBlacklist : AdminSectionAbs
 {
-	// Token: 0x0600029E RID: 670 RVA: 0x000149C1 File Offset: 0x00012BC1
+	// Token: 0x0600029D RID: 669 RVA: 0x000147F5 File Offset: 0x000129F5
 	public AdminBlacklist(AdminTools _parent)
 		: base(_parent, "blacklist")
 	{
 	}
 
-	// Token: 0x0600029F RID: 671 RVA: 0x000149DA File Offset: 0x00012BDA
+	// Token: 0x0600029E RID: 670 RVA: 0x0001480E File Offset: 0x00012A0E
 	public override void Clear()
 	{
 		this.bannedUsers.Clear();
 	}
 
-	// Token: 0x060002A0 RID: 672 RVA: 0x000149E8 File Offset: 0x00012BE8
+	// Token: 0x0600029F RID: 671 RVA: 0x0001481C File Offset: 0x00012A1C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void ParseElement(XmlElement _childElement)
 	{
@@ -29,7 +29,7 @@ public class AdminBlacklist : AdminSectionAbs
 		}
 	}
 
-	// Token: 0x060002A1 RID: 673 RVA: 0x00014A14 File Offset: 0x00012C14
+	// Token: 0x060002A0 RID: 672 RVA: 0x00014848 File Offset: 0x00012A48
 	public override void Save(XmlElement _root)
 	{
 		XmlElement xmlElement = _root.AddXmlElement("blacklist");
@@ -40,7 +40,7 @@ public class AdminBlacklist : AdminSectionAbs
 		}
 	}
 
-	// Token: 0x060002A2 RID: 674 RVA: 0x00014A88 File Offset: 0x00012C88
+	// Token: 0x060002A1 RID: 673 RVA: 0x000148BC File Offset: 0x00012ABC
 	public void AddBan(string _name, PlatformUserIdentifierAbs _identifier, DateTime _banUntil, string _banReason)
 	{
 		AdminTools parent = this.Parent;
@@ -56,7 +56,7 @@ public class AdminBlacklist : AdminSectionAbs
 		}
 	}
 
-	// Token: 0x060002A3 RID: 675 RVA: 0x00014B08 File Offset: 0x00012D08
+	// Token: 0x060002A2 RID: 674 RVA: 0x0001493C File Offset: 0x00012B3C
 	public bool RemoveBan(PlatformUserIdentifierAbs _identifier)
 	{
 		AdminTools parent = this.Parent;
@@ -73,7 +73,7 @@ public class AdminBlacklist : AdminSectionAbs
 		return flag3;
 	}
 
-	// Token: 0x060002A4 RID: 676 RVA: 0x00014B60 File Offset: 0x00012D60
+	// Token: 0x060002A3 RID: 675 RVA: 0x00014994 File Offset: 0x00012B94
 	public bool IsBanned(PlatformUserIdentifierAbs _identifier, out DateTime _bannedUntil, out string _reason)
 	{
 		AdminTools parent = this.Parent;
@@ -97,7 +97,7 @@ public class AdminBlacklist : AdminSectionAbs
 		return flag2;
 	}
 
-	// Token: 0x060002A5 RID: 677 RVA: 0x00014BF4 File Offset: 0x00012DF4
+	// Token: 0x060002A4 RID: 676 RVA: 0x00014A28 File Offset: 0x00012C28
 	public List<AdminBlacklist.BannedUser> GetBanned()
 	{
 		AdminTools parent = this.Parent;
@@ -116,7 +116,7 @@ public class AdminBlacklist : AdminSectionAbs
 	// Token: 0x02000089 RID: 137
 	public readonly struct BannedUser
 	{
-		// Token: 0x060002A6 RID: 678 RVA: 0x00014C64 File Offset: 0x00012E64
+		// Token: 0x060002A5 RID: 677 RVA: 0x00014A98 File Offset: 0x00012C98
 		public BannedUser(string _name, PlatformUserIdentifierAbs _userIdentifier, DateTime _banUntil, string _banReason)
 		{
 			this.Name = _name;
@@ -125,7 +125,7 @@ public class AdminBlacklist : AdminSectionAbs
 			this.BanReason = _banReason ?? string.Empty;
 		}
 
-		// Token: 0x060002A7 RID: 679 RVA: 0x00014C8C File Offset: 0x00012E8C
+		// Token: 0x060002A6 RID: 678 RVA: 0x00014AC0 File Offset: 0x00012CC0
 		public void ToXml(XmlElement _parent)
 		{
 			XmlElement xmlElement = _parent.AddXmlElement("blacklisted");
@@ -138,7 +138,7 @@ public class AdminBlacklist : AdminSectionAbs
 			xmlElement.SetAttrib("reason", this.BanReason);
 		}
 
-		// Token: 0x060002A8 RID: 680 RVA: 0x00014CFC File Offset: 0x00012EFC
+		// Token: 0x060002A7 RID: 679 RVA: 0x00014B30 File Offset: 0x00012D30
 		public static bool TryParse(XmlElement _element, out AdminBlacklist.BannedUser _result)
 		{
 			_result = default(AdminBlacklist.BannedUser);

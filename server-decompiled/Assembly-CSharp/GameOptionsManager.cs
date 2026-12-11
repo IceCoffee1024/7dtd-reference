@@ -5,42 +5,42 @@ using Platform;
 using UnityEngine;
 using UnityStandardAssets.ImageEffects;
 
-// Token: 0x020011FF RID: 4607
+// Token: 0x02001204 RID: 4612
 public static class GameOptionsManager
 {
 	// Token: 0x140000F3 RID: 243
-	// (add) Token: 0x0600930E RID: 37646 RVA: 0x00377754 File Offset: 0x00375954
-	// (remove) Token: 0x0600930F RID: 37647 RVA: 0x00377788 File Offset: 0x00375988
+	// (add) Token: 0x06009343 RID: 37699 RVA: 0x003797FC File Offset: 0x003779FC
+	// (remove) Token: 0x06009344 RID: 37700 RVA: 0x00379830 File Offset: 0x00377A30
 	public static event Action<int, int> ResolutionChanged;
 
 	// Token: 0x140000F4 RID: 244
-	// (add) Token: 0x06009310 RID: 37648 RVA: 0x003777BC File Offset: 0x003759BC
-	// (remove) Token: 0x06009311 RID: 37649 RVA: 0x003777F0 File Offset: 0x003759F0
+	// (add) Token: 0x06009345 RID: 37701 RVA: 0x00379864 File Offset: 0x00377A64
+	// (remove) Token: 0x06009346 RID: 37702 RVA: 0x00379898 File Offset: 0x00377A98
 	public static event Action<int> TextureQualityChanged;
 
 	// Token: 0x140000F5 RID: 245
-	// (add) Token: 0x06009312 RID: 37650 RVA: 0x00377824 File Offset: 0x00375A24
-	// (remove) Token: 0x06009313 RID: 37651 RVA: 0x00377858 File Offset: 0x00375A58
+	// (add) Token: 0x06009347 RID: 37703 RVA: 0x003798CC File Offset: 0x00377ACC
+	// (remove) Token: 0x06009348 RID: 37704 RVA: 0x00379900 File Offset: 0x00377B00
 	public static event Action<int> TextureFilterChanged;
 
 	// Token: 0x140000F6 RID: 246
-	// (add) Token: 0x06009314 RID: 37652 RVA: 0x0037788C File Offset: 0x00375A8C
-	// (remove) Token: 0x06009315 RID: 37653 RVA: 0x003778C0 File Offset: 0x00375AC0
+	// (add) Token: 0x06009349 RID: 37705 RVA: 0x00379934 File Offset: 0x00377B34
+	// (remove) Token: 0x0600934A RID: 37706 RVA: 0x00379968 File Offset: 0x00377B68
 	public static event Action<int> ShadowDistanceChanged;
 
 	// Token: 0x140000F7 RID: 247
-	// (add) Token: 0x06009316 RID: 37654 RVA: 0x003778F4 File Offset: 0x00375AF4
-	// (remove) Token: 0x06009317 RID: 37655 RVA: 0x00377928 File Offset: 0x00375B28
+	// (add) Token: 0x0600934B RID: 37707 RVA: 0x0037999C File Offset: 0x00377B9C
+	// (remove) Token: 0x0600934C RID: 37708 RVA: 0x003799D0 File Offset: 0x00377BD0
 	public static event Action OnGameOptionsApplied;
 
-	// Token: 0x06009318 RID: 37656 RVA: 0x0037795C File Offset: 0x00375B5C
+	// Token: 0x0600934D RID: 37709 RVA: 0x00379A04 File Offset: 0x00377C04
 	[PublicizedFrom(EAccessModifier.Private)]
 	static GameOptionsManager()
 	{
 		GameOptionsManager.initQualityPresets();
 	}
 
-	// Token: 0x06009319 RID: 37657 RVA: 0x00377A37 File Offset: 0x00375C37
+	// Token: 0x0600934E RID: 37710 RVA: 0x00379ADF File Offset: 0x00377CDF
 	public static void ValidateGamePrefs()
 	{
 		GamePrefs.OnGamePrefChanged += GameOptionsManager.OnGamePrefChanged;
@@ -51,7 +51,7 @@ public static class GameOptionsManager
 		GameOptionsManager.ValidateShadowDistance();
 	}
 
-	// Token: 0x0600931A RID: 37658 RVA: 0x00377A64 File Offset: 0x00375C64
+	// Token: 0x0600934F RID: 37711 RVA: 0x00379B0C File Offset: 0x00377D0C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void OnGamePrefChanged(EnumGamePrefs _pref)
 	{
@@ -116,7 +116,7 @@ public static class GameOptionsManager
 		}
 	}
 
-	// Token: 0x0600931B RID: 37659 RVA: 0x00377B00 File Offset: 0x00375D00
+	// Token: 0x06009350 RID: 37712 RVA: 0x00379BA8 File Offset: 0x00377DA8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ValidateFoV()
 	{
@@ -132,7 +132,7 @@ public static class GameOptionsManager
 		}
 	}
 
-	// Token: 0x0600931C RID: 37660 RVA: 0x00377B40 File Offset: 0x00375D40
+	// Token: 0x06009351 RID: 37713 RVA: 0x00379BE8 File Offset: 0x00377DE8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ValidateFoV3P()
 	{
@@ -148,7 +148,7 @@ public static class GameOptionsManager
 		}
 	}
 
-	// Token: 0x0600931D RID: 37661 RVA: 0x00377B87 File Offset: 0x00375D87
+	// Token: 0x06009352 RID: 37714 RVA: 0x00379C2F File Offset: 0x00377E2F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ValidateTreeDistance()
 	{
@@ -158,7 +158,7 @@ public static class GameOptionsManager
 		}
 	}
 
-	// Token: 0x0600931E RID: 37662 RVA: 0x00377BA4 File Offset: 0x00375DA4
+	// Token: 0x06009353 RID: 37715 RVA: 0x00379C4C File Offset: 0x00377E4C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ValidateHudSize()
 	{
@@ -174,7 +174,7 @@ public static class GameOptionsManager
 		}
 	}
 
-	// Token: 0x0600931F RID: 37663 RVA: 0x00377BF5 File Offset: 0x00375DF5
+	// Token: 0x06009354 RID: 37716 RVA: 0x00379C9D File Offset: 0x00377E9D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void UpdateMumblePositionalAudioState()
 	{
@@ -186,7 +186,7 @@ public static class GameOptionsManager
 		MumblePositionalAudio.Destroy();
 	}
 
-	// Token: 0x06009320 RID: 37664 RVA: 0x00377C10 File Offset: 0x00375E10
+	// Token: 0x06009355 RID: 37717 RVA: 0x00379CB8 File Offset: 0x00377EB8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ValidateShadowDistance()
 	{
@@ -197,7 +197,7 @@ public static class GameOptionsManager
 		}
 	}
 
-	// Token: 0x06009321 RID: 37665 RVA: 0x00377C38 File Offset: 0x00375E38
+	// Token: 0x06009356 RID: 37718 RVA: 0x00379CE0 File Offset: 0x00377EE0
 	public static void ApplyAllOptions(LocalPlayerUI _playerUi)
 	{
 		QualitySettings.antiAliasing = 0;
@@ -224,7 +224,7 @@ public static class GameOptionsManager
 		onGameOptionsApplied();
 	}
 
-	// Token: 0x06009322 RID: 37666 RVA: 0x00377CF8 File Offset: 0x00375EF8
+	// Token: 0x06009357 RID: 37719 RVA: 0x00379DA0 File Offset: 0x00377FA0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ApplyScreenResolution()
 	{
@@ -245,7 +245,7 @@ public static class GameOptionsManager
 		GameOptionsManager.SetResolution(item, item2, item3);
 	}
 
-	// Token: 0x06009323 RID: 37667 RVA: 0x00377DA4 File Offset: 0x00375FA4
+	// Token: 0x06009358 RID: 37720 RVA: 0x00379E4C File Offset: 0x0037804C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ApplyShadowQuality()
 	{
@@ -312,7 +312,7 @@ public static class GameOptionsManager
 		}
 	}
 
-	// Token: 0x06009324 RID: 37668 RVA: 0x00377EFC File Offset: 0x003760FC
+	// Token: 0x06009359 RID: 37721 RVA: 0x00379FA4 File Offset: 0x003781A4
 	public static float GetLODBias()
 	{
 		int @int = GamePrefs.GetInt(EnumGamePrefs.OptionsGfxObjQuality);
@@ -333,7 +333,7 @@ public static class GameOptionsManager
 		}
 	}
 
-	// Token: 0x06009325 RID: 37669 RVA: 0x00377F54 File Offset: 0x00376154
+	// Token: 0x0600935A RID: 37722 RVA: 0x00379FFC File Offset: 0x003781FC
 	public static void CheckResolution()
 	{
 		if (GameOptionsManager.screenExclusiveCheckDelay > 0 && --GameOptionsManager.screenExclusiveCheckDelay == 0)
@@ -351,7 +351,7 @@ public static class GameOptionsManager
 		}
 	}
 
-	// Token: 0x06009326 RID: 37670 RVA: 0x00377FD4 File Offset: 0x003761D4
+	// Token: 0x0600935B RID: 37723 RVA: 0x0037A07C File Offset: 0x0037827C
 	public static void SetResolution(int _width, int _height, FullScreenMode _fullscreen = FullScreenMode.Windowed)
 	{
 		if (Screen.width == _width && Screen.height == _height && Screen.fullScreenMode == _fullscreen)
@@ -379,7 +379,7 @@ public static class GameOptionsManager
 		}
 	}
 
-	// Token: 0x06009327 RID: 37671 RVA: 0x003780D8 File Offset: 0x003762D8
+	// Token: 0x0600935C RID: 37724 RVA: 0x0037A180 File Offset: 0x00378380
 	public static int GetTextureQuality(int _overrideValue = -1)
 	{
 		if (_overrideValue != -1)
@@ -394,13 +394,13 @@ public static class GameOptionsManager
 		return Utils.FastMax(num, GameOptionsManager.CalcTextureQualityMin());
 	}
 
-	// Token: 0x06009328 RID: 37672 RVA: 0x0037810D File Offset: 0x0037630D
+	// Token: 0x0600935D RID: 37725 RVA: 0x0037A1B5 File Offset: 0x003783B5
 	public static int CalcTextureQualityMin()
 	{
 		return GameOptionsPlatforms.CalcTextureQualityMin();
 	}
 
-	// Token: 0x06009329 RID: 37673 RVA: 0x00378114 File Offset: 0x00376314
+	// Token: 0x0600935E RID: 37726 RVA: 0x0037A1BC File Offset: 0x003783BC
 	public static void ApplyTextureQuality(int _overrideValue = -1)
 	{
 		int textureQuality = GameOptionsManager.GetTextureQuality(_overrideValue);
@@ -431,13 +431,13 @@ public static class GameOptionsManager
 		Log.Out("Texture quality is set to " + GameRenderManager.TextureMipmapLimit.ToString());
 	}
 
-	// Token: 0x0600932A RID: 37674 RVA: 0x003781A9 File Offset: 0x003763A9
+	// Token: 0x0600935F RID: 37727 RVA: 0x0037A251 File Offset: 0x00378451
 	public static int GetTextureFilter()
 	{
 		return GameOptionsPlatforms.ApplyTextureFilterLimit(GamePrefs.GetInt(EnumGamePrefs.OptionsGfxTexFilter));
 	}
 
-	// Token: 0x0600932B RID: 37675 RVA: 0x003781BC File Offset: 0x003763BC
+	// Token: 0x06009360 RID: 37728 RVA: 0x0037A264 File Offset: 0x00378464
 	public static void ApplyTextureFilter()
 	{
 		int textureFilter = GameOptionsManager.GetTextureFilter();
@@ -453,7 +453,7 @@ public static class GameOptionsManager
 		});
 	}
 
-	// Token: 0x0600932C RID: 37676 RVA: 0x0037821C File Offset: 0x0037641C
+	// Token: 0x06009361 RID: 37729 RVA: 0x0037A2C4 File Offset: 0x003784C4
 	public static void ApplyCameraOptions(EntityPlayerLocal _playerLocal = null)
 	{
 		bool flag = false;
@@ -490,7 +490,7 @@ public static class GameOptionsManager
 		}
 	}
 
-	// Token: 0x0600932D RID: 37677 RVA: 0x003782DC File Offset: 0x003764DC
+	// Token: 0x06009362 RID: 37730 RVA: 0x0037A384 File Offset: 0x00378584
 	public static void ApplyTerrainOptions()
 	{
 		int @int = GamePrefs.GetInt(EnumGamePrefs.OptionsGfxTerrainQuality);
@@ -520,7 +520,7 @@ public static class GameOptionsManager
 		Log.Out("ApplyTerrainOptions {0}", new object[] { @int });
 	}
 
-	// Token: 0x0600932E RID: 37678 RVA: 0x00378370 File Offset: 0x00376570
+	// Token: 0x06009363 RID: 37731 RVA: 0x0037A418 File Offset: 0x00378618
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void initQualityPresets()
 	{
@@ -595,7 +595,7 @@ public static class GameOptionsManager
 		GameOptionsManager.QualityPresets[EnumGamePrefs.OptionsGfxFSRPreset] = new List<object> { null, null, null, null, null, null, 0, null, 2 };
 	}
 
-	// Token: 0x0600932F RID: 37679 RVA: 0x00378F44 File Offset: 0x00377144
+	// Token: 0x06009364 RID: 37732 RVA: 0x0037AFEC File Offset: 0x003791EC
 	public static void SetGraphicsQuality()
 	{
 		int @int = GamePrefs.GetInt(EnumGamePrefs.OptionsGfxQualityPreset);
@@ -630,7 +630,7 @@ public static class GameOptionsManager
 		}
 	}
 
-	// Token: 0x06009330 RID: 37680 RVA: 0x0037902C File Offset: 0x0037722C
+	// Token: 0x06009365 RID: 37733 RVA: 0x0037B0D4 File Offset: 0x003792D4
 	public static double GetUiSizeLimit(double _aspectRation)
 	{
 		int num = 0;
@@ -641,14 +641,14 @@ public static class GameOptionsManager
 		return GameOptionsManager.uiScaleLimits[num].Item2;
 	}
 
-	// Token: 0x06009331 RID: 37681 RVA: 0x00379064 File Offset: 0x00377264
+	// Token: 0x06009366 RID: 37734 RVA: 0x0037B10C File Offset: 0x0037930C
 	public static double GetUiSizeLimit()
 	{
 		Vector2i currentScreenSize = GameOptionsManager.CurrentScreenSize;
 		return GameOptionsManager.GetUiSizeLimit((double)currentScreenSize.x / (double)currentScreenSize.y);
 	}
 
-	// Token: 0x06009332 RID: 37682 RVA: 0x0037908C File Offset: 0x0037728C
+	// Token: 0x06009367 RID: 37735 RVA: 0x0037B134 File Offset: 0x00379334
 	public static float GetActiveUiScale()
 	{
 		float num = (float)GameOptionsManager.GetUiSizeLimit();
@@ -656,8 +656,8 @@ public static class GameOptionsManager
 		return Utils.FastMin(num, @float);
 	}
 
-	// Token: 0x170011C1 RID: 4545
-	// (get) Token: 0x06009333 RID: 37683 RVA: 0x003790B0 File Offset: 0x003772B0
+	// Token: 0x170011C5 RID: 4549
+	// (get) Token: 0x06009368 RID: 37736 RVA: 0x0037B158 File Offset: 0x00379358
 	public static Vector2i CurrentScreenSize
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -667,26 +667,26 @@ public static class GameOptionsManager
 		}
 	}
 
-	// Token: 0x04006C85 RID: 27781
+	// Token: 0x04006CA3 RID: 27811
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int screenWidth;
 
-	// Token: 0x04006C86 RID: 27782
+	// Token: 0x04006CA4 RID: 27812
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int screenHeight;
 
-	// Token: 0x04006C87 RID: 27783
+	// Token: 0x04006CA5 RID: 27813
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int screenExclusiveCheckDelay;
 
-	// Token: 0x04006C88 RID: 27784
+	// Token: 0x04006CA6 RID: 27814
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cScreenExclusiveFrameWait = 10;
 
-	// Token: 0x04006C8A RID: 27786
+	// Token: 0x04006CA8 RID: 27816
 	public static readonly EnumDictionary<EnumGamePrefs, List<object>> QualityPresets = new EnumDictionary<EnumGamePrefs, List<object>>();
 
-	// Token: 0x04006C8B RID: 27787
+	// Token: 0x04006CA9 RID: 27817
 	[TupleElementNames(new string[] { "aspectLimit", "scaleLimit" })]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ValueTuple<double, double>[] uiScaleLimits = new ValueTuple<double, double>[]

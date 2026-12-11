@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x020006A6 RID: 1702
+// Token: 0x020006A5 RID: 1701
 [Preserve]
 public class TimeOfDay : TargetedCompareRequirementBase
 {
-	// Token: 0x060035BB RID: 13755 RVA: 0x001625C8 File Offset: 0x001607C8
+	// Token: 0x060035D2 RID: 13778 RVA: 0x00162BA0 File Offset: 0x00160DA0
 	public override bool IsValid(MinEventParams _params)
 	{
 		if (!base.IsValid(_params))
@@ -26,17 +26,17 @@ public class TimeOfDay : TargetedCompareRequirementBase
 		return RequirementBase.compareValues(num, this.operation, this.timeValue);
 	}
 
-	// Token: 0x060035BC RID: 13756 RVA: 0x0016265E File Offset: 0x0016085E
+	// Token: 0x060035D3 RID: 13779 RVA: 0x00162C36 File Offset: 0x00160E36
 	public override void GetInfoStrings(ref List<string> list)
 	{
 		list.Add(string.Format("time of day {0}{1} {2}", this.invert ? "NOT " : "", this.operation.ToStringCached<RequirementBase.OperationTypes>(), this.value.ToCultureInvariantString()));
 	}
 
-	// Token: 0x04002B6B RID: 11115
+	// Token: 0x04002B75 RID: 11125
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isSetup;
 
-	// Token: 0x04002B6C RID: 11116
+	// Token: 0x04002B76 RID: 11126
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ulong timeValue;
 }

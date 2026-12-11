@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x0200045F RID: 1119
+// Token: 0x0200045E RID: 1118
 [Preserve]
 public class EAITaskList
 {
-	// Token: 0x060021E6 RID: 8678 RVA: 0x000CD898 File Offset: 0x000CBA98
+	// Token: 0x060021F0 RID: 8688 RVA: 0x000CD974 File Offset: 0x000CBB74
 	public EAITaskList(EAIManager _manager)
 	{
 		this.allTasks = new List<EAITaskEntry>();
@@ -14,13 +14,13 @@ public class EAITaskList
 		this.executeDelayScale = 0.85f + _manager.random.RandomFloat * 0.25f;
 	}
 
-	// Token: 0x060021E7 RID: 8679 RVA: 0x000CD8E9 File Offset: 0x000CBAE9
+	// Token: 0x060021F1 RID: 8689 RVA: 0x000CD9C5 File Offset: 0x000CBBC5
 	public void AddTask(int _priority, EAIBase _eai)
 	{
 		this.allTasks.Add(new EAITaskEntry(_priority, _eai));
 	}
 
-	// Token: 0x060021E8 RID: 8680 RVA: 0x000CD900 File Offset: 0x000CBB00
+	// Token: 0x060021F2 RID: 8690 RVA: 0x000CD9DC File Offset: 0x000CBBDC
 	public void AddTaskList(EAITaskList _taskList)
 	{
 		for (int i = 0; i < _taskList.Tasks.Count; i++)
@@ -29,7 +29,7 @@ public class EAITaskList
 		}
 	}
 
-	// Token: 0x060021E9 RID: 8681 RVA: 0x000CD93A File Offset: 0x000CBB3A
+	// Token: 0x060021F3 RID: 8691 RVA: 0x000CDA16 File Offset: 0x000CBC16
 	public void RemoveTask(EAITaskEntry _entry)
 	{
 		this.allTasks.Remove(_entry);
@@ -39,8 +39,8 @@ public class EAITaskList
 		}
 	}
 
-	// Token: 0x170003DC RID: 988
-	// (get) Token: 0x060021EA RID: 8682 RVA: 0x000CD964 File Offset: 0x000CBB64
+	// Token: 0x170003DB RID: 987
+	// (get) Token: 0x060021F4 RID: 8692 RVA: 0x000CDA40 File Offset: 0x000CBC40
 	public List<EAITaskEntry> Tasks
 	{
 		get
@@ -49,13 +49,13 @@ public class EAITaskList
 		}
 	}
 
-	// Token: 0x060021EB RID: 8683 RVA: 0x000CD96C File Offset: 0x000CBB6C
+	// Token: 0x060021F5 RID: 8693 RVA: 0x000CDA48 File Offset: 0x000CBC48
 	public List<EAITaskEntry> GetExecutingTasks()
 	{
 		return this.executingTasks;
 	}
 
-	// Token: 0x060021EC RID: 8684 RVA: 0x000CD974 File Offset: 0x000CBB74
+	// Token: 0x060021F6 RID: 8694 RVA: 0x000CDA50 File Offset: 0x000CBC50
 	public T GetTask<T>() where T : class
 	{
 		for (int i = 0; i < this.allTasks.Count; i++)
@@ -69,7 +69,7 @@ public class EAITaskList
 		return default(T);
 	}
 
-	// Token: 0x060021ED RID: 8685 RVA: 0x000CD9C8 File Offset: 0x000CBBC8
+	// Token: 0x060021F7 RID: 8695 RVA: 0x000CDAA4 File Offset: 0x000CBCA4
 	public void OnUpdateTasks()
 	{
 		this.startedTasks.Clear();
@@ -123,7 +123,7 @@ public class EAITaskList
 		}
 	}
 
-	// Token: 0x060021EE RID: 8686 RVA: 0x000CDB50 File Offset: 0x000CBD50
+	// Token: 0x060021F8 RID: 8696 RVA: 0x000CDC2C File Offset: 0x000CBE2C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isBestTask(EAITaskEntry _task)
 	{
@@ -150,14 +150,14 @@ public class EAITaskList
 		return true;
 	}
 
-	// Token: 0x060021EF RID: 8687 RVA: 0x000CDBAC File Offset: 0x000CBDAC
+	// Token: 0x060021F9 RID: 8697 RVA: 0x000CDC88 File Offset: 0x000CBE88
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool areTasksCompatible(EAITaskEntry _task, EAITaskEntry _other)
 	{
 		return (_task.action.MutexBits & _other.action.MutexBits) == 0;
 	}
 
-	// Token: 0x060021F0 RID: 8688 RVA: 0x000CDBC8 File Offset: 0x000CBDC8
+	// Token: 0x060021FA RID: 8698 RVA: 0x000CDCA4 File Offset: 0x000CBEA4
 	public void StopAllTasks()
 	{
 		this.allTasks.Clear();
@@ -165,19 +165,19 @@ public class EAITaskList
 		this.startedTasks.Clear();
 	}
 
-	// Token: 0x0400177F RID: 6015
+	// Token: 0x04001782 RID: 6018
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<EAITaskEntry> allTasks;
 
-	// Token: 0x04001780 RID: 6016
+	// Token: 0x04001783 RID: 6019
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<EAITaskEntry> executingTasks;
 
-	// Token: 0x04001781 RID: 6017
+	// Token: 0x04001784 RID: 6020
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<EAITaskEntry> startedTasks = new List<EAITaskEntry>();
 
-	// Token: 0x04001782 RID: 6018
+	// Token: 0x04001785 RID: 6021
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float executeDelayScale;
 }

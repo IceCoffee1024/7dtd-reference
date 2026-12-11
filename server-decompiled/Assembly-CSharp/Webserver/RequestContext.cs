@@ -4,11 +4,11 @@ using SpaceWizards.HttpListener;
 
 namespace Webserver
 {
-	// Token: 0x02001B1C RID: 6940
+	// Token: 0x02001B2E RID: 6958
 	public class RequestContext
 	{
-		// Token: 0x17001A5C RID: 6748
-		// (get) Token: 0x0600D0D1 RID: 53457 RVA: 0x004BA554 File Offset: 0x004B8754
+		// Token: 0x17001A72 RID: 6770
+		// (get) Token: 0x0600D141 RID: 53569 RVA: 0x004BD88C File Offset: 0x004BBA8C
 		public NameValueCollection QueryParameters
 		{
 			get
@@ -22,7 +22,7 @@ namespace Webserver
 			}
 		}
 
-		// Token: 0x0600D0D2 RID: 53458 RVA: 0x004BA580 File Offset: 0x004B8780
+		// Token: 0x0600D142 RID: 53570 RVA: 0x004BD8B8 File Offset: 0x004BBAB8
 		public RequestContext(string _requestPath, HttpListenerRequest _request, HttpListenerResponse _response, WebConnection _connection, int _permissionLevel)
 		{
 			this.RequestPath = _requestPath;
@@ -78,26 +78,26 @@ namespace Webserver
 			this.Method = erequestMethod;
 		}
 
-		// Token: 0x04009E05 RID: 40453
+		// Token: 0x04009E70 RID: 40560
 		public string RequestPath;
 
-		// Token: 0x04009E06 RID: 40454
+		// Token: 0x04009E71 RID: 40561
 		public readonly ERequestMethod Method;
 
-		// Token: 0x04009E07 RID: 40455
+		// Token: 0x04009E72 RID: 40562
 		public readonly HttpListenerRequest Request;
 
-		// Token: 0x04009E08 RID: 40456
+		// Token: 0x04009E73 RID: 40563
 		[PublicizedFrom(EAccessModifier.Private)]
 		public NameValueCollection queryParameters;
 
-		// Token: 0x04009E09 RID: 40457
+		// Token: 0x04009E74 RID: 40564
 		public readonly HttpListenerResponse Response;
 
-		// Token: 0x04009E0A RID: 40458
+		// Token: 0x04009E75 RID: 40565
 		public readonly WebConnection Connection;
 
-		// Token: 0x04009E0B RID: 40459
+		// Token: 0x04009E76 RID: 40566
 		public readonly int PermissionLevel;
 	}
 }

@@ -1,10 +1,10 @@
 ﻿using System;
 using Audio;
 
-// Token: 0x02000918 RID: 2328
+// Token: 0x02000919 RID: 2329
 public class PowerConsumer : PowerItem
 {
-	// Token: 0x060042AD RID: 17069 RVA: 0x001A3524 File Offset: 0x001A1724
+	// Token: 0x060042CC RID: 17100 RVA: 0x001A3E20 File Offset: 0x001A2020
 	public override void HandlePowerUpdate(bool isOn)
 	{
 		bool flag = this.isPowered && isOn;
@@ -27,7 +27,7 @@ public class PowerConsumer : PowerItem
 		}
 	}
 
-	// Token: 0x060042AE RID: 17070 RVA: 0x001A35AC File Offset: 0x001A17AC
+	// Token: 0x060042CD RID: 17101 RVA: 0x001A3EA8 File Offset: 0x001A20A8
 	public override void SetValuesFromBlock()
 	{
 		base.SetValuesFromBlock();
@@ -46,22 +46,22 @@ public class PowerConsumer : PowerItem
 		}
 	}
 
-	// Token: 0x060042AF RID: 17071 RVA: 0x001A3667 File Offset: 0x001A1867
+	// Token: 0x060042CE RID: 17102 RVA: 0x001A3F63 File Offset: 0x001A2163
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void IsPoweredChanged(bool newPowered)
 	{
 		Manager.BroadcastPlay(this.Position.ToVector3(), newPowered ? this.StartSound : this.EndSound, 0f);
 	}
 
-	// Token: 0x04003637 RID: 13879
+	// Token: 0x04003649 RID: 13897
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string StartSound = "";
 
-	// Token: 0x04003638 RID: 13880
+	// Token: 0x0400364A RID: 13898
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string EndSound = "";
 
-	// Token: 0x04003639 RID: 13881
+	// Token: 0x0400364B RID: 13899
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool lastActivate;
 }

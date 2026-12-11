@@ -1,15 +1,15 @@
 ﻿using System;
 
-// Token: 0x020002B6 RID: 694
+// Token: 0x020002B5 RID: 693
 public abstract class ConsoleCmdTestSystemAbs : ConsoleCmdAbstract
 {
-	// Token: 0x060013E5 RID: 5093 RVA: 0x00079B24 File Offset: 0x00077D24
+	// Token: 0x060013F0 RID: 5104 RVA: 0x00079C00 File Offset: 0x00077E00
 	public static void AssertAreApproximatelyEqual(long expected, long actual, long tolerance, string message)
 	{
 		Math.Abs(expected - actual);
 	}
 
-	// Token: 0x060013E6 RID: 5094 RVA: 0x00079B30 File Offset: 0x00077D30
+	// Token: 0x060013F1 RID: 5105 RVA: 0x00079C0C File Offset: 0x00077E0C
 	public static void AssertArraysAreEqual<T>(T[] expected, T[] actual, string message)
 	{
 		for (int i = 0; i < expected.Length; i++)
@@ -17,7 +17,7 @@ public abstract class ConsoleCmdTestSystemAbs : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x060013E7 RID: 5095 RVA: 0x00079B4C File Offset: 0x00077D4C
+	// Token: 0x060013F2 RID: 5106 RVA: 0x00079C28 File Offset: 0x00077E28
 	public static bool AssertException(Action action)
 	{
 		bool flag;
@@ -34,7 +34,7 @@ public abstract class ConsoleCmdTestSystemAbs : ConsoleCmdAbstract
 		return flag;
 	}
 
-	// Token: 0x060013E8 RID: 5096 RVA: 0x00079B8C File Offset: 0x00077D8C
+	// Token: 0x060013F3 RID: 5107 RVA: 0x00079C68 File Offset: 0x00077E68
 	public static bool ExecutesWithoutExceptions(params Action[] testCases)
 	{
 		bool flag = true;
@@ -45,7 +45,7 @@ public abstract class ConsoleCmdTestSystemAbs : ConsoleCmdAbstract
 		return flag;
 	}
 
-	// Token: 0x060013E9 RID: 5097 RVA: 0x00079BBC File Offset: 0x00077DBC
+	// Token: 0x060013F4 RID: 5108 RVA: 0x00079C98 File Offset: 0x00077E98
 	public static bool ExecutesWithoutException(Action testCase)
 	{
 		bool flag = true;
@@ -56,7 +56,7 @@ public abstract class ConsoleCmdTestSystemAbs : ConsoleCmdAbstract
 		}
 		catch (Exception ex)
 		{
-			Log.Exception(ex);
+			Log.Exception(ex, "Executed with Exception", "Tests", new SdtdErrorCodes?(SdtdErrorCodes.UnitTestError));
 			flag = false;
 		}
 		finally
@@ -66,15 +66,15 @@ public abstract class ConsoleCmdTestSystemAbs : ConsoleCmdAbstract
 		return flag;
 	}
 
-	// Token: 0x060013EA RID: 5098 RVA: 0x00060633 File Offset: 0x0005E833
+	// Token: 0x060013F5 RID: 5109 RVA: 0x0006060F File Offset: 0x0005E80F
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public ConsoleCmdTestSystemAbs()
 	{
 	}
 
-	// Token: 0x04000D93 RID: 3475
+	// Token: 0x04000D98 RID: 3480
 	public const string SuccessString = "<color=green>Success</color>";
 
-	// Token: 0x04000D94 RID: 3476
+	// Token: 0x04000D99 RID: 3481
 	public const string FailureString = "<color=red>Failure</color>";
 }

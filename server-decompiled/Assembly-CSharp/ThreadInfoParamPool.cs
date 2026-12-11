@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x02000C51 RID: 3153
+// Token: 0x02000C52 RID: 3154
 public class ThreadInfoParamPool
 {
-	// Token: 0x170009D8 RID: 2520
-	// (get) Token: 0x06005F69 RID: 24425 RVA: 0x0025EBEC File Offset: 0x0025CDEC
+	// Token: 0x170009D9 RID: 2521
+	// (get) Token: 0x06005F8A RID: 24458 RVA: 0x0025FF70 File Offset: 0x0025E170
 	public int Count
 	{
 		get
@@ -20,8 +20,8 @@ public class ThreadInfoParamPool
 		}
 	}
 
-	// Token: 0x170009D9 RID: 2521
-	// (get) Token: 0x06005F6A RID: 24426 RVA: 0x0025EC34 File Offset: 0x0025CE34
+	// Token: 0x170009DA RID: 2522
+	// (get) Token: 0x06005F8B RID: 24459 RVA: 0x0025FFB8 File Offset: 0x0025E1B8
 	public int CountBig
 	{
 		get
@@ -36,7 +36,7 @@ public class ThreadInfoParamPool
 		}
 	}
 
-	// Token: 0x06005F6B RID: 24427 RVA: 0x0025EC7C File Offset: 0x0025CE7C
+	// Token: 0x06005F8C RID: 24460 RVA: 0x00260000 File Offset: 0x0025E200
 	public ThreadInfoParamPool(int initialCapacity, int initialCapacityBig, int initialCount)
 	{
 		this._poolLock = new object();
@@ -49,7 +49,7 @@ public class ThreadInfoParamPool
 		}
 	}
 
-	// Token: 0x06005F6C RID: 24428 RVA: 0x0025ECE0 File Offset: 0x0025CEE0
+	// Token: 0x06005F8D RID: 24461 RVA: 0x00260064 File Offset: 0x0025E264
 	public ThreadInfoParam GetObject(DistantChunkMap _CMap, int _ResLevel, int _OutId)
 	{
 		object poolLock = this._poolLock;
@@ -71,7 +71,7 @@ public class ThreadInfoParamPool
 		return threadInfoParam;
 	}
 
-	// Token: 0x06005F6D RID: 24429 RVA: 0x0025ED70 File Offset: 0x0025CF70
+	// Token: 0x06005F8E RID: 24462 RVA: 0x002600F4 File Offset: 0x0025E2F4
 	public ThreadInfoParam GetObjectBig(DistantChunkMap _CMap, int _ResLevel, int _OutId)
 	{
 		object poolLock = this._poolLock;
@@ -93,7 +93,7 @@ public class ThreadInfoParamPool
 		return threadInfoParam;
 	}
 
-	// Token: 0x06005F6E RID: 24430 RVA: 0x0025EE00 File Offset: 0x0025D000
+	// Token: 0x06005F8F RID: 24463 RVA: 0x00260184 File Offset: 0x0025E384
 	public void ReturnObject(ThreadInfoParam item, ThreadContainerPool TmpThContPool = null)
 	{
 		if (item == null)
@@ -123,15 +123,15 @@ public class ThreadInfoParamPool
 		}
 	}
 
-	// Token: 0x04004B0B RID: 19211
+	// Token: 0x04004B1E RID: 19230
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<ThreadInfoParam> pool;
 
-	// Token: 0x04004B0C RID: 19212
+	// Token: 0x04004B1F RID: 19231
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<ThreadInfoParam> poolBig;
 
-	// Token: 0x04004B0D RID: 19213
+	// Token: 0x04004B20 RID: 19232
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly object _poolLock;
 }

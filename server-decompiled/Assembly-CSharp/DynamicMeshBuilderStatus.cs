@@ -1,26 +1,26 @@
 ﻿using System;
 
-// Token: 0x0200039F RID: 927
+// Token: 0x0200039E RID: 926
 public enum DynamicMeshBuilderStatus
 {
-	// Token: 0x040011C1 RID: 4545
-	Ready,
-	// Token: 0x040011C2 RID: 4546
-	StartingExport,
-	// Token: 0x040011C3 RID: 4547
-	StartingGeneration,
 	// Token: 0x040011C4 RID: 4548
-	StartingRegionRegen,
+	Ready,
 	// Token: 0x040011C5 RID: 4549
-	StartingPreview,
+	StartingExport,
 	// Token: 0x040011C6 RID: 4550
-	Running,
+	StartingGeneration,
 	// Token: 0x040011C7 RID: 4551
-	Complete,
+	StartingRegionRegen,
 	// Token: 0x040011C8 RID: 4552
-	PreviewComplete,
+	StartingPreview,
 	// Token: 0x040011C9 RID: 4553
-	Stopped,
+	Running,
 	// Token: 0x040011CA RID: 4554
+	Complete,
+	// Token: 0x040011CB RID: 4555
+	PreviewComplete,
+	// Token: 0x040011CC RID: 4556
+	Stopped,
+	// Token: 0x040011CD RID: 4557
 	Error
 }

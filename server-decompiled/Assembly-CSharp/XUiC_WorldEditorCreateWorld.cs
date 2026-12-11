@@ -2,12 +2,12 @@
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E68 RID: 3688
+// Token: 0x02000E6A RID: 3690
 [Preserve]
 public class XUiC_WorldEditorCreateWorld : XUiController
 {
-	// Token: 0x17000CDE RID: 3294
-	// (get) Token: 0x060070CF RID: 28879 RVA: 0x002B9DF3 File Offset: 0x002B7FF3
+	// Token: 0x17000CE0 RID: 3296
+	// (get) Token: 0x060070F4 RID: 28916 RVA: 0x002BB3B3 File Offset: 0x002B95B3
 	[XuiXmlBinding("minworldsize")]
 	public int MinWorldSize
 	{
@@ -18,8 +18,8 @@ public class XUiC_WorldEditorCreateWorld : XUiController
 		}
 	}
 
-	// Token: 0x17000CDF RID: 3295
-	// (get) Token: 0x060070D0 RID: 28880 RVA: 0x002B9DFA File Offset: 0x002B7FFA
+	// Token: 0x17000CE1 RID: 3297
+	// (get) Token: 0x060070F5 RID: 28917 RVA: 0x002BB3BA File Offset: 0x002B95BA
 	[XuiXmlBinding("maxworldsize")]
 	public int MaxWorldSize
 	{
@@ -30,8 +30,8 @@ public class XUiC_WorldEditorCreateWorld : XUiController
 		}
 	}
 
-	// Token: 0x17000CE0 RID: 3296
-	// (get) Token: 0x060070D1 RID: 28881 RVA: 0x002B9E01 File Offset: 0x002B8001
+	// Token: 0x17000CE2 RID: 3298
+	// (get) Token: 0x060070F6 RID: 28918 RVA: 0x002BB3C1 File Offset: 0x002B95C1
 	[XuiXmlBinding("iscustomsize")]
 	public bool IsCustomSize
 	{
@@ -43,8 +43,8 @@ public class XUiC_WorldEditorCreateWorld : XUiController
 		}
 	}
 
-	// Token: 0x17000CE1 RID: 3297
-	// (get) Token: 0x060070D2 RID: 28882 RVA: 0x002B9E18 File Offset: 0x002B8018
+	// Token: 0x17000CE3 RID: 3299
+	// (get) Token: 0x060070F7 RID: 28919 RVA: 0x002BB3D8 File Offset: 0x002B95D8
 	public int NewWorldSize
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -71,8 +71,8 @@ public class XUiC_WorldEditorCreateWorld : XUiController
 		}
 	}
 
-	// Token: 0x17000CE2 RID: 3298
-	// (get) Token: 0x060070D3 RID: 28883 RVA: 0x002B9E60 File Offset: 0x002B8060
+	// Token: 0x17000CE4 RID: 3300
+	// (get) Token: 0x060070F8 RID: 28920 RVA: 0x002BB420 File Offset: 0x002B9620
 	[XuiXmlBinding("customsizevalid")]
 	public bool CustomSizeValid
 	{
@@ -84,8 +84,8 @@ public class XUiC_WorldEditorCreateWorld : XUiController
 		}
 	}
 
-	// Token: 0x17000CE3 RID: 3299
-	// (get) Token: 0x060070D4 RID: 28884 RVA: 0x002B9EA8 File Offset: 0x002B80A8
+	// Token: 0x17000CE5 RID: 3301
+	// (get) Token: 0x060070F9 RID: 28921 RVA: 0x002BB468 File Offset: 0x002B9668
 	[XuiXmlBinding("customnamevalid")]
 	public bool CustomNameValid
 	{
@@ -96,8 +96,8 @@ public class XUiC_WorldEditorCreateWorld : XUiController
 		}
 	}
 
-	// Token: 0x17000CE4 RID: 3300
-	// (get) Token: 0x060070D5 RID: 28885 RVA: 0x002B9EFE File Offset: 0x002B80FE
+	// Token: 0x17000CE6 RID: 3302
+	// (get) Token: 0x060070FA RID: 28922 RVA: 0x002BB4BE File Offset: 0x002B96BE
 	[XuiXmlBinding("startable")]
 	public bool Startable
 	{
@@ -108,7 +108,7 @@ public class XUiC_WorldEditorCreateWorld : XUiController
 		}
 	}
 
-	// Token: 0x060070D6 RID: 28886 RVA: 0x002B9F1A File Offset: 0x002B811A
+	// Token: 0x060070FB RID: 28923 RVA: 0x002BB4DA File Offset: 0x002B96DA
 	public override void Init()
 	{
 		base.Init();
@@ -118,7 +118,7 @@ public class XUiC_WorldEditorCreateWorld : XUiController
 		};
 	}
 
-	// Token: 0x060070D7 RID: 28887 RVA: 0x002B9F40 File Offset: 0x002B8140
+	// Token: 0x060070FC RID: 28924 RVA: 0x002BB500 File Offset: 0x002B9700
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -143,14 +143,14 @@ public class XUiC_WorldEditorCreateWorld : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060070D8 RID: 28888 RVA: 0x002B9FCB File Offset: 0x002B81CB
+	// Token: 0x060070FD RID: 28925 RVA: 0x002BB58B File Offset: 0x002B978B
 	public override void OnClose()
 	{
 		base.OnClose();
 		this.owner = null;
 	}
 
-	// Token: 0x060070D9 RID: 28889 RVA: 0x002B9FDC File Offset: 0x002B81DC
+	// Token: 0x060070FE RID: 28926 RVA: 0x002BB59C File Offset: 0x002B979C
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -168,7 +168,7 @@ public class XUiC_WorldEditorCreateWorld : XUiController
 		}
 	}
 
-	// Token: 0x060070DA RID: 28890 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x060070FF RID: 28927 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	[XuiBindEvent("OnChangeHandler", "txtName")]
 	[XuiBindEvent("OnChangeHandler", "txtSize")]
 	[PublicizedFrom(EAccessModifier.Private)]
@@ -177,7 +177,7 @@ public class XUiC_WorldEditorCreateWorld : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060070DB RID: 28891 RVA: 0x002BA06C File Offset: 0x002B826C
+	// Token: 0x06007100 RID: 28928 RVA: 0x002BB62C File Offset: 0x002B982C
 	[XuiBindEvent("OnValueChanged", "cmbSize")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CmbSize_OnValueChanged(XUiController _sender, int _oldValue, int _newValue)
@@ -189,7 +189,7 @@ public class XUiC_WorldEditorCreateWorld : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060070DC RID: 28892 RVA: 0x00089949 File Offset: 0x00087B49
+	// Token: 0x06007101 RID: 28929 RVA: 0x00089A5D File Offset: 0x00087C5D
 	[XuiBindEvent("OnPress", "btnCancel")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnCancel_OnPressed(XUiController _sender, int _mouseButton)
@@ -197,7 +197,7 @@ public class XUiC_WorldEditorCreateWorld : XUiController
 		this.xui.playerUI.windowManager.Close(this.windowGroup, false);
 	}
 
-	// Token: 0x060070DD RID: 28893 RVA: 0x002BA098 File Offset: 0x002B8298
+	// Token: 0x06007102 RID: 28930 RVA: 0x002BB658 File Offset: 0x002B9858
 	[XuiBindEvent("OnPress", "btnConfirm")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnConfirm_OnPressed(XUiController _sender, int _mouseButton)
@@ -228,7 +228,7 @@ public class XUiC_WorldEditorCreateWorld : XUiController
 		xuiC_WorldEditor.StartEditor();
 	}
 
-	// Token: 0x060070DE RID: 28894 RVA: 0x002BA1A4 File Offset: 0x002B83A4
+	// Token: 0x06007103 RID: 28931 RVA: 0x002BB764 File Offset: 0x002B9964
 	public static void Open(XUiC_WorldEditor _owner)
 	{
 		XUiC_WorldEditorCreateWorld childByType = _owner.xui.GetChildByType<XUiC_WorldEditorCreateWorld>();
@@ -236,31 +236,31 @@ public class XUiC_WorldEditorCreateWorld : XUiController
 		_owner.xui.playerUI.windowManager.Open(childByType.windowGroup, false);
 	}
 
-	// Token: 0x04005571 RID: 21873
+	// Token: 0x04005586 RID: 21894
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_WorldEditor owner;
 
-	// Token: 0x04005572 RID: 21874
+	// Token: 0x04005587 RID: 21895
 	[XuiBindComponent("btnConfirm", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnConfirm;
 
-	// Token: 0x04005573 RID: 21875
+	// Token: 0x04005588 RID: 21896
 	[XuiBindComponent("btnCancel", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnCancel;
 
-	// Token: 0x04005574 RID: 21876
+	// Token: 0x04005589 RID: 21897
 	[XuiBindComponent("txtName", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_TextInput txtName;
 
-	// Token: 0x04005575 RID: 21877
+	// Token: 0x0400558A RID: 21898
 	[XuiBindComponent("txtSize", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_TextInput txtSize;
 
-	// Token: 0x04005576 RID: 21878
+	// Token: 0x0400558B RID: 21899
 	[XuiBindComponent("cmbSize", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxList<int> cmbSize;

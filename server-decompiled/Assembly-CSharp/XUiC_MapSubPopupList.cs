@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FAE RID: 4014
+// Token: 0x02000FB0 RID: 4016
 [Preserve]
 public class XUiC_MapSubPopupList : XUiController
 {
-	// Token: 0x06007E26 RID: 32294 RVA: 0x002FF294 File Offset: 0x002FD494
+	// Token: 0x06007E4C RID: 32332 RVA: 0x00300AF8 File Offset: 0x002FECF8
 	public override void Init()
 	{
 		base.Init();
@@ -21,7 +21,7 @@ public class XUiC_MapSubPopupList : XUiController
 		}
 	}
 
-	// Token: 0x06007E27 RID: 32295 RVA: 0x002FF300 File Offset: 0x002FD500
+	// Token: 0x06007E4D RID: 32333 RVA: 0x00300B64 File Offset: 0x002FED64
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public void ResetList()
 	{
@@ -36,7 +36,7 @@ public class XUiC_MapSubPopupList : XUiController
 		this.children[0].SelectCursorElement(true, false);
 	}
 
-	// Token: 0x04005D99 RID: 23961
+	// Token: 0x04005DAE RID: 23982
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string[] sprites = new string[]
 	{

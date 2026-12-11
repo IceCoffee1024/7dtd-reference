@@ -3,11 +3,11 @@ using Audio;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020005E8 RID: 1512
+// Token: 0x020005E7 RID: 1511
 [Preserve]
 public class ItemActionThrowAway : ItemAction
 {
-	// Token: 0x06003131 RID: 12593 RVA: 0x0013E78C File Offset: 0x0013C98C
+	// Token: 0x06003146 RID: 12614 RVA: 0x0013ECE4 File Offset: 0x0013CEE4
 	public ItemActionThrowAway()
 	{
 		Texture2D texture2D = new Texture2D(1, 1);
@@ -17,7 +17,7 @@ public class ItemActionThrowAway : ItemAction
 		this.progressBarStyle.normal.background = texture2D;
 	}
 
-	// Token: 0x06003132 RID: 12594 RVA: 0x0013E7EC File Offset: 0x0013C9EC
+	// Token: 0x06003147 RID: 12615 RVA: 0x0013ED44 File Offset: 0x0013CF44
 	public override void ReadFrom(DynamicProperties _props)
 	{
 		base.ReadFrom(_props);
@@ -29,13 +29,13 @@ public class ItemActionThrowAway : ItemAction
 		_props.ParseFloat("Max_strain_time", ref this.maxStrainTime);
 	}
 
-	// Token: 0x06003133 RID: 12595 RVA: 0x0013E854 File Offset: 0x0013CA54
+	// Token: 0x06003148 RID: 12616 RVA: 0x0013EDAC File Offset: 0x0013CFAC
 	public override ItemActionData CreateModifierData(ItemInventoryData _invData, int _indexInEntityOfAction)
 	{
 		return new ItemActionThrowAway.MyInventoryData(_invData, _indexInEntityOfAction);
 	}
 
-	// Token: 0x06003134 RID: 12596 RVA: 0x0013E860 File Offset: 0x0013CA60
+	// Token: 0x06003149 RID: 12617 RVA: 0x0013EDB8 File Offset: 0x0013CFB8
 	public override void OnScreenOverlay(ItemActionData _actionData)
 	{
 		ItemActionThrowAway.MyInventoryData myInventoryData = (ItemActionThrowAway.MyInventoryData)_actionData;
@@ -53,14 +53,14 @@ public class ItemActionThrowAway : ItemAction
 		}
 	}
 
-	// Token: 0x06003135 RID: 12597 RVA: 0x0013E8EA File Offset: 0x0013CAEA
+	// Token: 0x0600314A RID: 12618 RVA: 0x0013EE42 File Offset: 0x0013D042
 	public override void StartHolding(ItemActionData _data)
 	{
 		this.originalType = _data.invData.holdingEntity.inventory.holdingItemItemValue.type;
 		base.StartHolding(_data);
 	}
 
-	// Token: 0x06003136 RID: 12598 RVA: 0x0013E914 File Offset: 0x0013CB14
+	// Token: 0x0600314B RID: 12619 RVA: 0x0013EE6C File Offset: 0x0013D06C
 	public override void StopHolding(ItemActionData _actionData)
 	{
 		base.StopHolding(_actionData);
@@ -75,7 +75,7 @@ public class ItemActionThrowAway : ItemAction
 		myInventoryData.m_LastThrowTime = -1f;
 	}
 
-	// Token: 0x06003137 RID: 12599 RVA: 0x0013E970 File Offset: 0x0013CB70
+	// Token: 0x0600314C RID: 12620 RVA: 0x0013EEC8 File Offset: 0x0013D0C8
 	public override void CancelAction(ItemActionData _actionData)
 	{
 		ItemActionThrowAway.MyInventoryData myInventoryData = (ItemActionThrowAway.MyInventoryData)_actionData;
@@ -87,13 +87,13 @@ public class ItemActionThrowAway : ItemAction
 		}
 	}
 
-	// Token: 0x06003138 RID: 12600 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x0600314D RID: 12621 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool AllowConcurrentActions()
 	{
 		return false;
 	}
 
-	// Token: 0x06003139 RID: 12601 RVA: 0x0013E9A4 File Offset: 0x0013CBA4
+	// Token: 0x0600314E RID: 12622 RVA: 0x0013EEFC File Offset: 0x0013D0FC
 	public override void ExecuteAction(ItemActionData _actionData, bool _bReleased)
 	{
 		ItemActionThrowAway.MyInventoryData myInventoryData = (ItemActionThrowAway.MyInventoryData)_actionData;
@@ -144,14 +144,14 @@ public class ItemActionThrowAway : ItemAction
 		}
 	}
 
-	// Token: 0x0600313A RID: 12602 RVA: 0x0013EB38 File Offset: 0x0013CD38
+	// Token: 0x0600314F RID: 12623 RVA: 0x0013F090 File Offset: 0x0013D290
 	public override bool IsActionRunning(ItemActionData _actionData)
 	{
 		ItemActionThrowAway.MyInventoryData myInventoryData = (ItemActionThrowAway.MyInventoryData)_actionData;
 		return myInventoryData.m_bActivated || (myInventoryData.m_LastThrowTime > 0f && Time.time - myInventoryData.m_LastThrowTime < 2f * AnimationDelayData.AnimationDelay[myInventoryData.invData.item.HoldType.Value].RayCast);
 	}
 
-	// Token: 0x0600313B RID: 12603 RVA: 0x0013EB9C File Offset: 0x0013CD9C
+	// Token: 0x06003150 RID: 12624 RVA: 0x0013F0F4 File Offset: 0x0013D2F4
 	public override void OnHoldingUpdate(ItemActionData _actionData)
 	{
 		ItemActionThrowAway.MyInventoryData myInventoryData = (ItemActionThrowAway.MyInventoryData)_actionData;
@@ -194,7 +194,7 @@ public class ItemActionThrowAway : ItemAction
 		}
 	}
 
-	// Token: 0x0600313C RID: 12604 RVA: 0x0013ECE0 File Offset: 0x0013CEE0
+	// Token: 0x06003151 RID: 12625 RVA: 0x0013F238 File Offset: 0x0013D438
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void throwAway(ItemActionThrowAway.MyInventoryData _actionData)
 	{
@@ -236,58 +236,58 @@ public class ItemActionThrowAway : ItemAction
 		}
 	}
 
-	// Token: 0x0400260A RID: 9738
+	// Token: 0x04002612 RID: 9746
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public const float SHORT_CLICK_TIME = 0.2f;
 
-	// Token: 0x0400260B RID: 9739
+	// Token: 0x04002613 RID: 9747
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float defaultThrowStrength;
 
-	// Token: 0x0400260C RID: 9740
+	// Token: 0x04002614 RID: 9748
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float maxThrowStrength;
 
-	// Token: 0x0400260D RID: 9741
+	// Token: 0x04002615 RID: 9749
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float maxStrainTime;
 
-	// Token: 0x0400260E RID: 9742
+	// Token: 0x04002616 RID: 9750
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GUIStyle progressBarStyle;
 
-	// Token: 0x0400260F RID: 9743
+	// Token: 0x04002617 RID: 9751
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int originalType;
 
-	// Token: 0x020005E9 RID: 1513
+	// Token: 0x020005E8 RID: 1512
 	public class MyInventoryData : ItemActionData
 	{
-		// Token: 0x0600313D RID: 12605 RVA: 0x0013EE7F File Offset: 0x0013D07F
+		// Token: 0x06003152 RID: 12626 RVA: 0x0013F3D7 File Offset: 0x0013D5D7
 		public MyInventoryData(ItemInventoryData _invData, int _indexInEntityOfAction)
 			: base(_invData, _indexInEntityOfAction)
 		{
 		}
 
-		// Token: 0x04002610 RID: 9744
+		// Token: 0x04002618 RID: 9752
 		public float m_ActivateTime;
 
-		// Token: 0x04002611 RID: 9745
+		// Token: 0x04002619 RID: 9753
 		public bool m_bActivated;
 
-		// Token: 0x04002612 RID: 9746
+		// Token: 0x0400261A RID: 9754
 		public bool m_bReleased;
 
-		// Token: 0x04002613 RID: 9747
+		// Token: 0x0400261B RID: 9755
 		public float m_LastThrowTime;
 
-		// Token: 0x04002614 RID: 9748
+		// Token: 0x0400261C RID: 9756
 		public float m_ThrowStrength;
 
-		// Token: 0x04002615 RID: 9749
+		// Token: 0x0400261D RID: 9757
 		public bool m_bCanceled;
 
-		// Token: 0x04002616 RID: 9750
+		// Token: 0x0400261E RID: 9758
 		public bool isCooldown;
 	}
 }

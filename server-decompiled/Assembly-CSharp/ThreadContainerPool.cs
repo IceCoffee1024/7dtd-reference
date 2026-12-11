@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x02000C55 RID: 3157
+// Token: 0x02000C56 RID: 3158
 public class ThreadContainerPool
 {
-	// Token: 0x170009DB RID: 2523
-	// (get) Token: 0x06005F83 RID: 24451 RVA: 0x0025F438 File Offset: 0x0025D638
+	// Token: 0x170009DC RID: 2524
+	// (get) Token: 0x06005FA4 RID: 24484 RVA: 0x002607BC File Offset: 0x0025E9BC
 	public int Count
 	{
 		get
@@ -20,7 +20,7 @@ public class ThreadContainerPool
 		}
 	}
 
-	// Token: 0x06005F84 RID: 24452 RVA: 0x0025F480 File Offset: 0x0025D680
+	// Token: 0x06005FA5 RID: 24485 RVA: 0x00260804 File Offset: 0x0025EA04
 	public ThreadContainerPool(int initialCapacity, int initialCount)
 	{
 		this._poolLock = new object();
@@ -31,7 +31,7 @@ public class ThreadContainerPool
 		}
 	}
 
-	// Token: 0x06005F85 RID: 24453 RVA: 0x0025F4C8 File Offset: 0x0025D6C8
+	// Token: 0x06005FA6 RID: 24486 RVA: 0x0026084C File Offset: 0x0025EA4C
 	public ThreadContainer GetObject(DistantTerrain _TerExt, DistantChunk _DChunk, DistantChunkBasicMesh _BMesh, bool _WasReset)
 	{
 		object poolLock = this._poolLock;
@@ -53,7 +53,7 @@ public class ThreadContainerPool
 		return threadContainer;
 	}
 
-	// Token: 0x06005F86 RID: 24454 RVA: 0x0025F55C File Offset: 0x0025D75C
+	// Token: 0x06005FA7 RID: 24487 RVA: 0x002608E0 File Offset: 0x0025EAE0
 	public void ReturnObject(ThreadContainer item, bool IsClearItem)
 	{
 		if (item == null)
@@ -72,11 +72,11 @@ public class ThreadContainerPool
 		}
 	}
 
-	// Token: 0x04004B1A RID: 19226
+	// Token: 0x04004B2D RID: 19245
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<ThreadContainer> pool;
 
-	// Token: 0x04004B1B RID: 19227
+	// Token: 0x04004B2E RID: 19246
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly object _poolLock;
 }

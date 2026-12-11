@@ -2,10 +2,10 @@
 
 namespace SharpEXR.AttributeTypes
 {
-	// Token: 0x0200172B RID: 5931
+	// Token: 0x0200173B RID: 5947
 	public struct Box2F
 	{
-		// Token: 0x0600B947 RID: 47431 RVA: 0x00445D1B File Offset: 0x00443F1B
+		// Token: 0x0600B9AD RID: 47533 RVA: 0x00448DA3 File Offset: 0x00446FA3
 		public Box2F(float xMin, float yMin, float xMax, float yMax)
 		{
 			this.XMin = xMin;
@@ -14,7 +14,7 @@ namespace SharpEXR.AttributeTypes
 			this.YMax = yMax;
 		}
 
-		// Token: 0x0600B948 RID: 47432 RVA: 0x00445D3C File Offset: 0x00443F3C
+		// Token: 0x0600B9AE RID: 47534 RVA: 0x00448DC4 File Offset: 0x00446FC4
 		public override string ToString()
 		{
 			return string.Format("{0}: ({1}, {2})-({3}, {4})", new object[]
@@ -27,8 +27,8 @@ namespace SharpEXR.AttributeTypes
 			});
 		}
 
-		// Token: 0x1700173E RID: 5950
-		// (get) Token: 0x0600B949 RID: 47433 RVA: 0x00445DA9 File Offset: 0x00443FA9
+		// Token: 0x17001754 RID: 5972
+		// (get) Token: 0x0600B9AF RID: 47535 RVA: 0x00448E31 File Offset: 0x00447031
 		public float Width
 		{
 			get
@@ -37,8 +37,8 @@ namespace SharpEXR.AttributeTypes
 			}
 		}
 
-		// Token: 0x1700173F RID: 5951
-		// (get) Token: 0x0600B94A RID: 47434 RVA: 0x00445DBE File Offset: 0x00443FBE
+		// Token: 0x17001755 RID: 5973
+		// (get) Token: 0x0600B9B0 RID: 47536 RVA: 0x00448E46 File Offset: 0x00447046
 		public float Height
 		{
 			get
@@ -47,16 +47,16 @@ namespace SharpEXR.AttributeTypes
 			}
 		}
 
-		// Token: 0x04008A3C RID: 35388
+		// Token: 0x04008A9E RID: 35486
 		public readonly float XMin;
 
-		// Token: 0x04008A3D RID: 35389
+		// Token: 0x04008A9F RID: 35487
 		public readonly float YMin;
 
-		// Token: 0x04008A3E RID: 35390
+		// Token: 0x04008AA0 RID: 35488
 		public readonly float XMax;
 
-		// Token: 0x04008A3F RID: 35391
+		// Token: 0x04008AA1 RID: 35489
 		public readonly float YMax;
 	}
 }

@@ -1,11 +1,11 @@
 ﻿using System;
 
-// Token: 0x02001474 RID: 5236
+// Token: 0x02001479 RID: 5241
 public interface IMemoryPoolableObject
 {
-	// Token: 0x0600A3F0 RID: 41968
+	// Token: 0x0600A429 RID: 42025
 	void Reset();
 
-	// Token: 0x0600A3F1 RID: 41969
+	// Token: 0x0600A42A RID: 42026
 	void Cleanup();
 }

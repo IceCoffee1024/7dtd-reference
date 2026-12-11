@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using PrefabVolumes;
 
-// Token: 0x02000961 RID: 2401
+// Token: 0x02000962 RID: 2402
 public class PrefabInstanceClientManager
 {
-	// Token: 0x1700078B RID: 1931
-	// (get) Token: 0x060045C6 RID: 17862 RVA: 0x001BBD80 File Offset: 0x001B9F80
+	// Token: 0x1700078A RID: 1930
+	// (get) Token: 0x060045E5 RID: 17893 RVA: 0x001BC734 File Offset: 0x001BA934
 	public static PrefabInstanceClientManager Instance
 	{
 		get
@@ -20,7 +20,7 @@ public class PrefabInstanceClientManager
 		}
 	}
 
-	// Token: 0x060045C7 RID: 17863 RVA: 0x001BBD98 File Offset: 0x001B9F98
+	// Token: 0x060045E6 RID: 17894 RVA: 0x001BC74C File Offset: 0x001BA94C
 	public void Cleanup()
 	{
 		this.clientPrefabs.Clear();
@@ -35,7 +35,7 @@ public class PrefabInstanceClientManager
 		GameManager.Instance.OnClientSpawned -= this.sendAllPrefabs;
 	}
 
-	// Token: 0x060045C8 RID: 17864 RVA: 0x001BBE20 File Offset: 0x001BA020
+	// Token: 0x060045E7 RID: 17895 RVA: 0x001BC7D4 File Offset: 0x001BA9D4
 	public void StartAsServer()
 	{
 		DynamicPrefabDecorator dynamicPrefabDecorator = GameManager.Instance.GetDynamicPrefabDecorator();
@@ -46,13 +46,13 @@ public class PrefabInstanceClientManager
 		GameManager.Instance.OnClientSpawned += this.sendAllPrefabs;
 	}
 
-	// Token: 0x060045C9 RID: 17865 RVA: 0x001BBE98 File Offset: 0x001BA098
+	// Token: 0x060045E8 RID: 17896 RVA: 0x001BC84C File Offset: 0x001BAA4C
 	public void StartAsClient()
 	{
 		this.clientPrefabs.Clear();
 	}
 
-	// Token: 0x060045CA RID: 17866 RVA: 0x001BBEA8 File Offset: 0x001BA0A8
+	// Token: 0x060045E9 RID: 17897 RVA: 0x001BC85C File Offset: 0x001BAA5C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void sendAllPrefabs(ClientInfo _toClient)
 	{
@@ -71,14 +71,14 @@ public class PrefabInstanceClientManager
 		}
 	}
 
-	// Token: 0x060045CB RID: 17867 RVA: 0x001BBF78 File Offset: 0x001BA178
+	// Token: 0x060045EA RID: 17898 RVA: 0x001BC92C File Offset: 0x001BAB2C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void prefabLoadedServer(PrefabInstance _prefabInstance)
 	{
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendPackage(NetPackageManager.GetPackage<NetPackageEditorPrefabInstance>().Setup(NetPackageEditorPrefabInstance.EChangeType.Added, _prefabInstance), false, -1, -1, -1, null, 192, false);
 	}
 
-	// Token: 0x060045CC RID: 17868 RVA: 0x001BBFB0 File Offset: 0x001BA1B0
+	// Token: 0x060045EB RID: 17899 RVA: 0x001BC964 File Offset: 0x001BAB64
 	public void PrefabLoadedClient(int _prefabInstanceId, Vector3i _boundingBoxPosition, Vector3i _boundingBoxSize, string _prefabInstanceName, Vector3i _prefabSize, string _prefabFilename, int _prefabLocalRotation, int _yOffset)
 	{
 		PathAbstractions.AbstractedLocation location = PathAbstractions.PrefabsSearchPaths.GetLocation(_prefabFilename, null, null);
@@ -102,14 +102,14 @@ public class PrefabInstanceClientManager
 		}
 	}
 
-	// Token: 0x060045CD RID: 17869 RVA: 0x001BC054 File Offset: 0x001BA254
+	// Token: 0x060045EC RID: 17900 RVA: 0x001BCA08 File Offset: 0x001BAC08
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void prefabChangedServer(PrefabInstance _prefabInstance)
 	{
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendPackage(NetPackageManager.GetPackage<NetPackageEditorPrefabInstance>().Setup(NetPackageEditorPrefabInstance.EChangeType.Changed, _prefabInstance), false, -1, -1, -1, null, 192, false);
 	}
 
-	// Token: 0x060045CE RID: 17870 RVA: 0x001BC08C File Offset: 0x001BA28C
+	// Token: 0x060045ED RID: 17901 RVA: 0x001BCA40 File Offset: 0x001BAC40
 	public void PrefabChangedClient(int _prefabInstanceId, Vector3i _boundingBoxPosition, Vector3i _boundingBoxSize, string _prefabInstanceName, Vector3i _prefabSize, string _prefabFilename, int _prefabLocalRotation, int _yOffset)
 	{
 		PrefabInstance prefabInstance = this.GetPrefabInstance(_prefabInstanceId);
@@ -133,14 +133,14 @@ public class PrefabInstanceClientManager
 		}
 	}
 
-	// Token: 0x060045CF RID: 17871 RVA: 0x001BC144 File Offset: 0x001BA344
+	// Token: 0x060045EE RID: 17902 RVA: 0x001BCAF8 File Offset: 0x001BACF8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void prefabRemovedServer(PrefabInstance _prefabInstance)
 	{
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendPackage(NetPackageManager.GetPackage<NetPackageEditorPrefabInstance>().Setup(NetPackageEditorPrefabInstance.EChangeType.Removed, _prefabInstance), false, -1, -1, -1, null, 192, false);
 	}
 
-	// Token: 0x060045D0 RID: 17872 RVA: 0x001BC17C File Offset: 0x001BA37C
+	// Token: 0x060045EF RID: 17903 RVA: 0x001BCB30 File Offset: 0x001BAD30
 	public void PrefabRemovedClient(int _prefabInstanceId)
 	{
 		for (int i = 0; i < this.clientPrefabs.Count; i++)
@@ -162,7 +162,7 @@ public class PrefabInstanceClientManager
 		}
 	}
 
-	// Token: 0x060045D1 RID: 17873 RVA: 0x001BC20C File Offset: 0x001BA40C
+	// Token: 0x060045F0 RID: 17904 RVA: 0x001BCBC0 File Offset: 0x001BADC0
 	public PrefabInstance GetPrefabInstance(int _prefabId)
 	{
 		if (!SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -183,15 +183,15 @@ public class PrefabInstanceClientManager
 		return GameManager.Instance.GetDynamicPrefabDecorator().GetPrefab(_prefabId);
 	}
 
-	// Token: 0x04003862 RID: 14434
+	// Token: 0x04003874 RID: 14452
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static PrefabInstanceClientManager instance;
 
-	// Token: 0x04003863 RID: 14435
+	// Token: 0x04003875 RID: 14453
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<PrefabInstance> clientPrefabs = new List<PrefabInstance>();
 
-	// Token: 0x04003864 RID: 14436
+	// Token: 0x04003876 RID: 14454
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<PrefabInstance> dynamicPrefabBuffer = new List<PrefabInstance>();
 }

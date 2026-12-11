@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x02000C1A RID: 3098
+// Token: 0x02000C1B RID: 3099
 public class BiomeBlockDecoration
 {
-	// Token: 0x06005DEA RID: 24042 RVA: 0x0024A264 File Offset: 0x00248464
+	// Token: 0x06005E0B RID: 24075 RVA: 0x0024B5E4 File Offset: 0x002497E4
 	public BiomeBlockDecoration(string _name, float _prob, float _clusprob, bool _instantiateReferences, int _randomRotateMax, int _checkResource = 2147483647)
 	{
 		string[] array = _name.Split(',', StringSplitOptions.None);
@@ -31,7 +31,7 @@ public class BiomeBlockDecoration
 		this.checkResourceOffsetY = _checkResource;
 	}
 
-	// Token: 0x06005DEB RID: 24043 RVA: 0x0024A338 File Offset: 0x00248538
+	// Token: 0x06005E0C RID: 24076 RVA: 0x0024B6B8 File Offset: 0x002498B8
 	public static byte GetRandomRotation(float _rnd, int _randomRotateMax)
 	{
 		byte b = (byte)(_rnd * (float)_randomRotateMax + 0.5f);
@@ -42,18 +42,18 @@ public class BiomeBlockDecoration
 		return b;
 	}
 
-	// Token: 0x040048DF RID: 18655
+	// Token: 0x040048F1 RID: 18673
 	public BlockValue[] blockValues;
 
-	// Token: 0x040048E0 RID: 18656
+	// Token: 0x040048F2 RID: 18674
 	public float prob;
 
-	// Token: 0x040048E1 RID: 18657
+	// Token: 0x040048F3 RID: 18675
 	public float clusterProb;
 
-	// Token: 0x040048E2 RID: 18658
+	// Token: 0x040048F4 RID: 18676
 	public int randomRotateMax;
 
-	// Token: 0x040048E3 RID: 18659
+	// Token: 0x040048F5 RID: 18677
 	public int checkResourceOffsetY;
 }

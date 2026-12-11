@@ -6,7 +6,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class AvatarAnimalController : AvatarController
 {
-	// Token: 0x060003B2 RID: 946 RVA: 0x0001B1C4 File Offset: 0x000193C4
+	// Token: 0x060003B1 RID: 945 RVA: 0x0001B00C File Offset: 0x0001920C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Awake()
 	{
@@ -18,7 +18,7 @@ public class AvatarAnimalController : AvatarController
 		}
 	}
 
-	// Token: 0x060003B3 RID: 947 RVA: 0x0001B210 File Offset: 0x00019410
+	// Token: 0x060003B2 RID: 946 RVA: 0x0001B058 File Offset: 0x00019258
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void assignBodyParts()
 	{
@@ -35,7 +35,7 @@ public class AvatarAnimalController : AvatarController
 		this.limbScale = (this.head.position - transform.position).magnitude * 1.32f / this.head.lossyScale.x;
 	}
 
-	// Token: 0x060003B4 RID: 948 RVA: 0x0001B2E8 File Offset: 0x000194E8
+	// Token: 0x060003B3 RID: 947 RVA: 0x0001B130 File Offset: 0x00019330
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Transform SpawnLimbGore(Transform limbT, bool isLeft, string path, bool restoreState)
 	{
@@ -96,7 +96,7 @@ public class AvatarAnimalController : AvatarController
 		return transform;
 	}
 
-	// Token: 0x060003B5 RID: 949 RVA: 0x0001B500 File Offset: 0x00019700
+	// Token: 0x060003B4 RID: 948 RVA: 0x0001B348 File Offset: 0x00019548
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Transform SpawnLimbGore(Transform parent, string path, bool restoreState)
 	{
@@ -126,7 +126,7 @@ public class AvatarAnimalController : AvatarController
 		return null;
 	}
 
-	// Token: 0x060003B6 RID: 950 RVA: 0x0001B5B4 File Offset: 0x000197B4
+	// Token: 0x060003B5 RID: 949 RVA: 0x0001B3FC File Offset: 0x000195FC
 	public override void RemoveLimb(BodyDamage _bodyDamage, bool restoreState)
 	{
 		EnumBodyPartHit bodyPartHit = _bodyDamage.bodyPartHit;
@@ -192,7 +192,7 @@ public class AvatarAnimalController : AvatarController
 		}
 	}
 
-	// Token: 0x060003B7 RID: 951 RVA: 0x0001B78C File Offset: 0x0001998C
+	// Token: 0x060003B6 RID: 950 RVA: 0x0001B5D4 File Offset: 0x000197D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void MakeDismemberedPart(uint bodyDamageFlag, EnumDamageTypes damageType, Transform partT, bool isLeft, bool restoreState)
 	{
@@ -207,7 +207,7 @@ public class AvatarAnimalController : AvatarController
 		}
 	}
 
-	// Token: 0x060003B8 RID: 952 RVA: 0x0001B7C0 File Offset: 0x000199C0
+	// Token: 0x060003B7 RID: 951 RVA: 0x0001B608 File Offset: 0x00019808
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ProcDismemberedPart(Transform t, Transform partT, DismemberedPartData part)
 	{
@@ -226,7 +226,7 @@ public class AvatarAnimalController : AvatarController
 		DismembermentManager.SpawnParticleEffect(new ParticleEffect("blood_impact", t.position + Origin.position, Quaternion.identity, 1f, Color.white), -1);
 	}
 
-	// Token: 0x060003B9 RID: 953 RVA: 0x0001B854 File Offset: 0x00019A54
+	// Token: 0x060003B8 RID: 952 RVA: 0x0001B69C File Offset: 0x0001989C
 	public override void SwitchModelAndView(string _modelName, bool _bFPV, bool _bMale)
 	{
 		if (!this.bipedT)
@@ -251,20 +251,20 @@ public class AvatarAnimalController : AvatarController
 		this._setBool(AvatarController.isAliveHash, this.entity.IsAlive(), true);
 	}
 
-	// Token: 0x060003BA RID: 954 RVA: 0x0001B936 File Offset: 0x00019B36
+	// Token: 0x060003B9 RID: 953 RVA: 0x0001B77E File Offset: 0x0001997E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Transform FindTransform(string _name)
 	{
 		return this.bipedT.FindInChildren(_name);
 	}
 
-	// Token: 0x060003BB RID: 955 RVA: 0x0001B944 File Offset: 0x00019B44
+	// Token: 0x060003BA RID: 954 RVA: 0x0001B78C File Offset: 0x0001998C
 	public override Transform GetRightHandTransform()
 	{
 		return this.rightHandT;
 	}
 
-	// Token: 0x060003BC RID: 956 RVA: 0x0001B94C File Offset: 0x00019B4C
+	// Token: 0x060003BB RID: 955 RVA: 0x0001B794 File Offset: 0x00019994
 	public override AvatarController.ActionState GetActionState()
 	{
 		if (this.attackPlayingTime > 0f)
@@ -287,13 +287,13 @@ public class AvatarAnimalController : AvatarController
 		return AvatarController.ActionState.None;
 	}
 
-	// Token: 0x060003BD RID: 957 RVA: 0x0001B9A0 File Offset: 0x00019BA0
+	// Token: 0x060003BC RID: 956 RVA: 0x0001B7E8 File Offset: 0x000199E8
 	public override bool IsActionActive()
 	{
 		return this.GetActionState() > AvatarController.ActionState.None;
 	}
 
-	// Token: 0x060003BE RID: 958 RVA: 0x0001B9AB File Offset: 0x00019BAB
+	// Token: 0x060003BD RID: 957 RVA: 0x0001B7F3 File Offset: 0x000199F3
 	public override void StartAction(int _animType)
 	{
 		if (_animType < 3000)
@@ -307,13 +307,13 @@ public class AvatarAnimalController : AvatarController
 		this.actionTimeActive = 0.2f;
 	}
 
-	// Token: 0x060003BF RID: 959 RVA: 0x0001B9EB File Offset: 0x00019BEB
+	// Token: 0x060003BE RID: 958 RVA: 0x0001B833 File Offset: 0x00019A33
 	public override bool IsAnimationAttackPlaying()
 	{
 		return this.attackPlayingTime > 0f || (!this.anim.IsInTransition(0) && this.baseStateInfo.tagHash == AvatarController.attackHash);
 	}
 
-	// Token: 0x060003C0 RID: 960 RVA: 0x0001BA1E File Offset: 0x00019C1E
+	// Token: 0x060003BF RID: 959 RVA: 0x0001B866 File Offset: 0x00019A66
 	public override void StartAnimationAttack()
 	{
 		if (!this.entity.isEntityRemote)
@@ -324,25 +324,25 @@ public class AvatarAnimalController : AvatarController
 		this._setTrigger(AvatarController.attackTriggerHash, true);
 	}
 
-	// Token: 0x060003C1 RID: 961 RVA: 0x0001BA4F File Offset: 0x00019C4F
+	// Token: 0x060003C0 RID: 960 RVA: 0x0001B897 File Offset: 0x00019A97
 	public override bool IsAnimationSpecialAttackPlaying()
 	{
 		return this.IsAnimationAttackPlaying();
 	}
 
-	// Token: 0x060003C2 RID: 962 RVA: 0x0001BA4F File Offset: 0x00019C4F
+	// Token: 0x060003C1 RID: 961 RVA: 0x0001B897 File Offset: 0x00019A97
 	public override bool IsAnimationSpecialAttack2Playing()
 	{
 		return this.IsAnimationAttackPlaying();
 	}
 
-	// Token: 0x060003C3 RID: 963 RVA: 0x0001BA4F File Offset: 0x00019C4F
+	// Token: 0x060003C2 RID: 962 RVA: 0x0001B897 File Offset: 0x00019A97
 	public override bool IsAnimationRagingPlaying()
 	{
 		return this.IsAnimationAttackPlaying();
 	}
 
-	// Token: 0x060003C4 RID: 964 RVA: 0x0001BA57 File Offset: 0x00019C57
+	// Token: 0x060003C3 RID: 963 RVA: 0x0001B89F File Offset: 0x00019A9F
 	public override void SetAlive()
 	{
 		this._setBool(AvatarController.isAliveHash, true, true);
@@ -350,7 +350,7 @@ public class AvatarAnimalController : AvatarController
 		this._setTrigger(AvatarController.triggerAliveHash, true);
 	}
 
-	// Token: 0x060003C5 RID: 965 RVA: 0x0001BA80 File Offset: 0x00019C80
+	// Token: 0x060003C4 RID: 964 RVA: 0x0001B8C8 File Offset: 0x00019AC8
 	public override void SetVisible(bool _b)
 	{
 		if (this.m_bVisible != _b || !this.visInit)
@@ -369,7 +369,7 @@ public class AvatarAnimalController : AvatarController
 		}
 	}
 
-	// Token: 0x060003C6 RID: 966 RVA: 0x0001BADC File Offset: 0x00019CDC
+	// Token: 0x060003C5 RID: 965 RVA: 0x0001B924 File Offset: 0x00019B24
 	public override void StartAnimationHit(EnumBodyPartHit _bodyPart, int _dir, int _hitDamage, bool _criticalHit, int _movementState, float _random, float _duration)
 	{
 		if (!base.CheckHit(_duration))
@@ -388,7 +388,7 @@ public class AvatarAnimalController : AvatarController
 		this._setTrigger(AvatarController.painTriggerHash, true);
 	}
 
-	// Token: 0x060003C7 RID: 967 RVA: 0x0001BB7C File Offset: 0x00019D7C
+	// Token: 0x060003C6 RID: 966 RVA: 0x0001B9C4 File Offset: 0x00019BC4
 	public override bool IsAnimationHitRunning()
 	{
 		if (this.hitLayerIndex < 0)
@@ -399,7 +399,7 @@ public class AvatarAnimalController : AvatarController
 		return (currentAnimatorStateInfo.tagHash == AvatarController.hitHash && currentAnimatorStateInfo.normalizedTime < 0.55f) || this.anim.IsInTransition(this.hitLayerIndex);
 	}
 
-	// Token: 0x060003C8 RID: 968 RVA: 0x0001BBD8 File Offset: 0x00019DD8
+	// Token: 0x060003C7 RID: 967 RVA: 0x0001BA20 File Offset: 0x00019C20
 	public override void StartAnimationJump(AnimJumpMode jumpMode)
 	{
 		this.idleTime = 0f;
@@ -418,7 +418,7 @@ public class AvatarAnimalController : AvatarController
 		}
 	}
 
-	// Token: 0x060003C9 RID: 969 RVA: 0x0001BC3B File Offset: 0x00019E3B
+	// Token: 0x060003C8 RID: 968 RVA: 0x0001BA83 File Offset: 0x00019C83
 	public override void StartEating()
 	{
 		if (!this.isEating)
@@ -428,7 +428,7 @@ public class AvatarAnimalController : AvatarController
 		}
 	}
 
-	// Token: 0x060003CA RID: 970 RVA: 0x0001BC58 File Offset: 0x00019E58
+	// Token: 0x060003C9 RID: 969 RVA: 0x0001BAA0 File Offset: 0x00019CA0
 	public override void StopEating()
 	{
 		if (this.isEating)
@@ -438,13 +438,13 @@ public class AvatarAnimalController : AvatarController
 		}
 	}
 
-	// Token: 0x060003CB RID: 971 RVA: 0x0001BC75 File Offset: 0x00019E75
+	// Token: 0x060003CA RID: 970 RVA: 0x0001BABD File Offset: 0x00019CBD
 	public override void SetSwim(bool _enable)
 	{
 		this._setBool(AvatarController.isSwimHash, _enable, true);
 	}
 
-	// Token: 0x060003CC RID: 972 RVA: 0x0001BC84 File Offset: 0x00019E84
+	// Token: 0x060003CB RID: 971 RVA: 0x0001BACC File Offset: 0x00019CCC
 	public override void StartDeathAnimation(EnumBodyPartHit _bodyPart, int _movementState, float _random)
 	{
 		this.isInDeathAnim = true;
@@ -457,7 +457,7 @@ public class AvatarAnimalController : AvatarController
 		this._setTrigger(AvatarController.deathTriggerHash, true);
 	}
 
-	// Token: 0x060003CD RID: 973 RVA: 0x0001BCF9 File Offset: 0x00019EF9
+	// Token: 0x060003CC RID: 972 RVA: 0x0001BB41 File Offset: 0x00019D41
 	public override Transform GetActiveModelRoot()
 	{
 		if (!this.modelT)
@@ -467,7 +467,7 @@ public class AvatarAnimalController : AvatarController
 		return this.modelT;
 	}
 
-	// Token: 0x060003CE RID: 974 RVA: 0x0001BD18 File Offset: 0x00019F18
+	// Token: 0x060003CD RID: 973 RVA: 0x0001BB60 File Offset: 0x00019D60
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Update()
 	{
@@ -483,7 +483,7 @@ public class AvatarAnimalController : AvatarController
 		}
 	}
 
-	// Token: 0x060003CF RID: 975 RVA: 0x0001BD78 File Offset: 0x00019F78
+	// Token: 0x060003CE RID: 974 RVA: 0x0001BBC0 File Offset: 0x00019DC0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void LateUpdate()
 	{
@@ -543,7 +543,7 @@ public class AvatarAnimalController : AvatarController
 		this.idleTime += Time.deltaTime;
 	}
 
-	// Token: 0x060003D0 RID: 976 RVA: 0x0001BF85 File Offset: 0x0001A185
+	// Token: 0x060003CF RID: 975 RVA: 0x0001BDCD File Offset: 0x00019FCD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateLayerStateInfo()
 	{

@@ -2,10 +2,10 @@
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-// Token: 0x020014EF RID: 5359
+// Token: 0x020014F4 RID: 5364
 public readonly ref struct StringSpan
 {
-	// Token: 0x0600A7A8 RID: 42920 RVA: 0x003E78D3 File Offset: 0x003E5AD3
+	// Token: 0x0600A7E1 RID: 42977 RVA: 0x003EA04F File Offset: 0x003E824F
 	[PublicizedFrom(EAccessModifier.Private)]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public StringSpan(ReadOnlySpan<char> span)
@@ -13,8 +13,8 @@ public readonly ref struct StringSpan
 		this.m_span = span;
 	}
 
-	// Token: 0x170013DA RID: 5082
-	// (get) Token: 0x0600A7A9 RID: 42921 RVA: 0x003E78DC File Offset: 0x003E5ADC
+	// Token: 0x170013E0 RID: 5088
+	// (get) Token: 0x0600A7E2 RID: 42978 RVA: 0x003EA058 File Offset: 0x003E8258
 	public int Length
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -24,20 +24,20 @@ public readonly ref struct StringSpan
 		}
 	}
 
-	// Token: 0x0600A7AA RID: 42922 RVA: 0x003E78E9 File Offset: 0x003E5AE9
+	// Token: 0x0600A7E3 RID: 42979 RVA: 0x003EA065 File Offset: 0x003E8265
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public ReadOnlySpan<char> AsSpan()
 	{
 		return this.m_span;
 	}
 
-	// Token: 0x0600A7AB RID: 42923 RVA: 0x003E78F1 File Offset: 0x003E5AF1
+	// Token: 0x0600A7E4 RID: 42980 RVA: 0x003EA06D File Offset: 0x003E826D
 	public override string ToString()
 	{
 		return new string(this.m_span);
 	}
 
-	// Token: 0x170013DB RID: 5083
+	// Token: 0x170013E1 RID: 5089
 	public ref char this[int index]
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -47,28 +47,28 @@ public readonly ref struct StringSpan
 		}
 	}
 
-	// Token: 0x0600A7AD RID: 42925 RVA: 0x003E790C File Offset: 0x003E5B0C
+	// Token: 0x0600A7E6 RID: 42982 RVA: 0x003EA088 File Offset: 0x003E8288
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public StringSpan Slice(int start)
 	{
 		return this.m_span.Slice(start);
 	}
 
-	// Token: 0x0600A7AE RID: 42926 RVA: 0x003E791F File Offset: 0x003E5B1F
+	// Token: 0x0600A7E7 RID: 42983 RVA: 0x003EA09B File Offset: 0x003E829B
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public StringSpan Slice(int start, int length)
 	{
 		return this.m_span.Slice(start, length);
 	}
 
-	// Token: 0x0600A7AF RID: 42927 RVA: 0x003E7933 File Offset: 0x003E5B33
+	// Token: 0x0600A7E8 RID: 42984 RVA: 0x003EA0AF File Offset: 0x003E82AF
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public bool Equals(StringSpan other, StringComparison comparisonType = StringComparison.Ordinal)
 	{
 		return this.m_span == other.m_span || this.m_span.Equals(other.AsSpan(), comparisonType);
 	}
 
-	// Token: 0x0600A7B0 RID: 42928 RVA: 0x003E795D File Offset: 0x003E5B5D
+	// Token: 0x0600A7E9 RID: 42985 RVA: 0x003EA0D9 File Offset: 0x003E82D9
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public int CompareTo(StringSpan other, StringComparison comparisonType = StringComparison.Ordinal)
 	{
@@ -79,116 +79,116 @@ public readonly ref struct StringSpan
 		return 0;
 	}
 
-	// Token: 0x0600A7B1 RID: 42929 RVA: 0x003E7987 File Offset: 0x003E5B87
+	// Token: 0x0600A7EA RID: 42986 RVA: 0x003EA103 File Offset: 0x003E8303
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public bool Contains(char value)
 	{
 		return this.IndexOf(value) >= 0;
 	}
 
-	// Token: 0x0600A7B2 RID: 42930 RVA: 0x003E7996 File Offset: 0x003E5B96
+	// Token: 0x0600A7EB RID: 42987 RVA: 0x003EA112 File Offset: 0x003E8312
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public bool Contains(char value, StringComparison comparisonType)
 	{
 		return this.IndexOf(value, comparisonType) >= 0;
 	}
 
-	// Token: 0x0600A7B3 RID: 42931 RVA: 0x003E79A6 File Offset: 0x003E5BA6
+	// Token: 0x0600A7EC RID: 42988 RVA: 0x003EA122 File Offset: 0x003E8322
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public bool Contains(string value)
 	{
 		return this.IndexOf(value, StringComparison.Ordinal) >= 0;
 	}
 
-	// Token: 0x0600A7B4 RID: 42932 RVA: 0x003E79BB File Offset: 0x003E5BBB
+	// Token: 0x0600A7ED RID: 42989 RVA: 0x003EA137 File Offset: 0x003E8337
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public bool Contains(string value, StringComparison comparisonType)
 	{
 		return this.IndexOf(value, comparisonType) >= 0;
 	}
 
-	// Token: 0x0600A7B5 RID: 42933 RVA: 0x003E79D0 File Offset: 0x003E5BD0
+	// Token: 0x0600A7EE RID: 42990 RVA: 0x003EA14C File Offset: 0x003E834C
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public int IndexOf(char value)
 	{
 		return this.m_span.IndexOf(value);
 	}
 
-	// Token: 0x0600A7B6 RID: 42934 RVA: 0x003E79DE File Offset: 0x003E5BDE
+	// Token: 0x0600A7EF RID: 42991 RVA: 0x003EA15A File Offset: 0x003E835A
 	public int IndexOf(char value, StringComparison comparisonType)
 	{
 		return this.m_span.IndexOf(MemoryMarshal.CreateReadOnlySpan<char>(ref value, 1), comparisonType);
 	}
 
-	// Token: 0x0600A7B7 RID: 42935 RVA: 0x003E79F4 File Offset: 0x003E5BF4
+	// Token: 0x0600A7F0 RID: 42992 RVA: 0x003EA170 File Offset: 0x003E8370
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public int IndexOf(StringSpan value)
 	{
 		return this.m_span.IndexOf<char>(value.AsSpan());
 	}
 
-	// Token: 0x0600A7B8 RID: 42936 RVA: 0x003E7A08 File Offset: 0x003E5C08
+	// Token: 0x0600A7F1 RID: 42993 RVA: 0x003EA184 File Offset: 0x003E8384
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public int IndexOf(StringSpan value, StringComparison comparisonType)
 	{
 		return this.m_span.IndexOf(value.AsSpan(), comparisonType);
 	}
 
-	// Token: 0x0600A7B9 RID: 42937 RVA: 0x003E7A1D File Offset: 0x003E5C1D
+	// Token: 0x0600A7F2 RID: 42994 RVA: 0x003EA199 File Offset: 0x003E8399
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public int LastIndexOf(char value)
 	{
 		return this.m_span.LastIndexOf(value);
 	}
 
-	// Token: 0x0600A7BA RID: 42938 RVA: 0x003E7A2B File Offset: 0x003E5C2B
+	// Token: 0x0600A7F3 RID: 42995 RVA: 0x003EA1A7 File Offset: 0x003E83A7
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public int LastIndexOf(StringSpan value)
 	{
 		return this.m_span.LastIndexOf<char>(value.AsSpan());
 	}
 
-	// Token: 0x0600A7BB RID: 42939 RVA: 0x003E7A3F File Offset: 0x003E5C3F
+	// Token: 0x0600A7F4 RID: 42996 RVA: 0x003EA1BB File Offset: 0x003E83BB
 	public int IndexOfAny(StringSpan value)
 	{
 		return this.m_span.IndexOfAny<char>(value.AsSpan());
 	}
 
-	// Token: 0x0600A7BC RID: 42940 RVA: 0x003E7A53 File Offset: 0x003E5C53
+	// Token: 0x0600A7F5 RID: 42997 RVA: 0x003EA1CF File Offset: 0x003E83CF
 	public int LastIndexOfAny(StringSpan value)
 	{
 		return this.m_span.LastIndexOfAny<char>(value.AsSpan());
 	}
 
-	// Token: 0x0600A7BD RID: 42941 RVA: 0x003E7A67 File Offset: 0x003E5C67
+	// Token: 0x0600A7F6 RID: 42998 RVA: 0x003EA1E3 File Offset: 0x003E83E3
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public StringSpan.WhitespaceSplitEnumerator GetSplitEnumerator(StringSplitOptions options = StringSplitOptions.None)
 	{
 		return new StringSpan.WhitespaceSplitEnumerator(this.m_span, options);
 	}
 
-	// Token: 0x0600A7BE RID: 42942 RVA: 0x003E7A75 File Offset: 0x003E5C75
+	// Token: 0x0600A7F7 RID: 42999 RVA: 0x003EA1F1 File Offset: 0x003E83F1
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public StringSpan.CharSplitEnumerator GetSplitEnumerator(char separator, StringSplitOptions options = StringSplitOptions.None)
 	{
 		return new StringSpan.CharSplitEnumerator(this.m_span, separator, options);
 	}
 
-	// Token: 0x0600A7BF RID: 42943 RVA: 0x003E7A84 File Offset: 0x003E5C84
+	// Token: 0x0600A7F8 RID: 43000 RVA: 0x003EA200 File Offset: 0x003E8400
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public StringSpan.StringSplitEnumerator GetSplitEnumerator(ReadOnlySpan<char> separator, StringSplitOptions options = StringSplitOptions.None)
 	{
 		return new StringSpan.StringSplitEnumerator(this.m_span, separator, options);
 	}
 
-	// Token: 0x0600A7C0 RID: 42944 RVA: 0x003E7A93 File Offset: 0x003E5C93
+	// Token: 0x0600A7F9 RID: 43001 RVA: 0x003EA20F File Offset: 0x003E840F
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public StringSpan.SeparatorSplitAnyEnumerator GetSplitAnyEnumerator(string[] separator, StringSplitOptions options = StringSplitOptions.None)
 	{
 		return new StringSpan.SeparatorSplitAnyEnumerator(this.m_span, options, separator);
 	}
 
-	// Token: 0x0600A7C1 RID: 42945 RVA: 0x003E7AA4 File Offset: 0x003E5CA4
+	// Token: 0x0600A7FA RID: 43002 RVA: 0x003EA220 File Offset: 0x003E8420
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public StringSpan Substring(int startIndex)
 	{
@@ -196,7 +196,7 @@ public readonly ref struct StringSpan
 		return stringSpan.Slice(startIndex, stringSpan.Length - startIndex);
 	}
 
-	// Token: 0x0600A7C2 RID: 42946 RVA: 0x003E7ACC File Offset: 0x003E5CCC
+	// Token: 0x0600A7FB RID: 43003 RVA: 0x003EA248 File Offset: 0x003E8448
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public StringSpan Substring(int startIndex, int length)
 	{
@@ -204,7 +204,7 @@ public readonly ref struct StringSpan
 		return stringSpan.Slice(startIndex, startIndex + length - startIndex);
 	}
 
-	// Token: 0x0600A7C3 RID: 42947 RVA: 0x003E7AF0 File Offset: 0x003E5CF0
+	// Token: 0x0600A7FC RID: 43004 RVA: 0x003EA26C File Offset: 0x003E846C
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public unsafe StringSpan Trim()
 	{
@@ -225,68 +225,68 @@ public readonly ref struct StringSpan
 		return this.Slice(num, num2 - num + 1);
 	}
 
-	// Token: 0x0600A7C4 RID: 42948 RVA: 0x003E7B59 File Offset: 0x003E5D59
+	// Token: 0x0600A7FD RID: 43005 RVA: 0x003EA2D5 File Offset: 0x003E84D5
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static implicit operator StringSpan(string str)
 	{
 		return new StringSpan(str);
 	}
 
-	// Token: 0x0600A7C5 RID: 42949 RVA: 0x003E7B66 File Offset: 0x003E5D66
+	// Token: 0x0600A7FE RID: 43006 RVA: 0x003EA2E2 File Offset: 0x003E84E2
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static implicit operator StringSpan(ReadOnlySpan<char> span)
 	{
 		return new StringSpan(span);
 	}
 
-	// Token: 0x0600A7C6 RID: 42950 RVA: 0x003E78F1 File Offset: 0x003E5AF1
+	// Token: 0x0600A7FF RID: 43007 RVA: 0x003EA06D File Offset: 0x003E826D
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static explicit operator string(StringSpan span)
 	{
 		return new string(span.m_span);
 	}
 
-	// Token: 0x0600A7C7 RID: 42951 RVA: 0x003E78E9 File Offset: 0x003E5AE9
+	// Token: 0x0600A800 RID: 43008 RVA: 0x003EA065 File Offset: 0x003E8265
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static explicit operator ReadOnlySpan<char>(StringSpan span)
 	{
 		return span.m_span;
 	}
 
-	// Token: 0x0600A7C8 RID: 42952 RVA: 0x003E7B6E File Offset: 0x003E5D6E
+	// Token: 0x0600A801 RID: 43009 RVA: 0x003EA2EA File Offset: 0x003E84EA
 	public override bool Equals(object obj)
 	{
 		throw new NotSupportedException("StringSpan.Equals(object) is not supported. Use another method or the operator == instead.");
 	}
 
-	// Token: 0x0600A7C9 RID: 42953 RVA: 0x003E7B7A File Offset: 0x003E5D7A
+	// Token: 0x0600A802 RID: 43010 RVA: 0x003EA2F6 File Offset: 0x003E84F6
 	public override int GetHashCode()
 	{
 		return SpanUtils.GetHashCode<char>(this.m_span);
 	}
 
-	// Token: 0x0600A7CA RID: 42954 RVA: 0x003E7B87 File Offset: 0x003E5D87
+	// Token: 0x0600A803 RID: 43011 RVA: 0x003EA303 File Offset: 0x003E8503
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator ==(StringSpan left, StringSpan right)
 	{
 		return left.Equals(right, StringComparison.Ordinal);
 	}
 
-	// Token: 0x0600A7CB RID: 42955 RVA: 0x003E7B92 File Offset: 0x003E5D92
+	// Token: 0x0600A804 RID: 43012 RVA: 0x003EA30E File Offset: 0x003E850E
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator !=(StringSpan left, StringSpan right)
 	{
 		return !(left == right);
 	}
 
-	// Token: 0x04007C8A RID: 31882
+	// Token: 0x04007CAE RID: 31918
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly ReadOnlySpan<char> m_span;
 
-	// Token: 0x020014F0 RID: 5360
+	// Token: 0x020014F5 RID: 5365
 	public ref struct CharSplitEnumerator
 	{
-		// Token: 0x0600A7CC RID: 42956 RVA: 0x003E7B9E File Offset: 0x003E5D9E
+		// Token: 0x0600A805 RID: 43013 RVA: 0x003EA31A File Offset: 0x003E851A
 		public CharSplitEnumerator(ReadOnlySpan<char> span, char separator, StringSplitOptions options = StringSplitOptions.None)
 		{
 			this.m_remainder = span;
@@ -296,14 +296,14 @@ public readonly ref struct StringSpan
 			this.m_done = false;
 		}
 
-		// Token: 0x0600A7CD RID: 42957 RVA: 0x003E7BD8 File Offset: 0x003E5DD8
+		// Token: 0x0600A806 RID: 43014 RVA: 0x003EA354 File Offset: 0x003E8554
 		public StringSpan.CharSplitEnumerator GetEnumerator()
 		{
 			return this;
 		}
 
-		// Token: 0x170013DC RID: 5084
-		// (get) Token: 0x0600A7CE RID: 42958 RVA: 0x003E7BE0 File Offset: 0x003E5DE0
+		// Token: 0x170013E2 RID: 5090
+		// (get) Token: 0x0600A807 RID: 43015 RVA: 0x003EA35C File Offset: 0x003E855C
 		public StringSpan Current
 		{
 			get
@@ -312,7 +312,7 @@ public readonly ref struct StringSpan
 			}
 		}
 
-		// Token: 0x0600A7CF RID: 42959 RVA: 0x003E7BE8 File Offset: 0x003E5DE8
+		// Token: 0x0600A808 RID: 43016 RVA: 0x003EA364 File Offset: 0x003E8564
 		public bool MoveNext()
 		{
 			while (this.MoveToNextInternal())
@@ -325,7 +325,7 @@ public readonly ref struct StringSpan
 			return false;
 		}
 
-		// Token: 0x0600A7D0 RID: 42960 RVA: 0x003E7C0C File Offset: 0x003E5E0C
+		// Token: 0x0600A809 RID: 43017 RVA: 0x003EA388 File Offset: 0x003E8588
 		[PublicizedFrom(EAccessModifier.Private)]
 		public unsafe bool MoveToNextInternal()
 		{
@@ -351,31 +351,31 @@ public readonly ref struct StringSpan
 			return true;
 		}
 
-		// Token: 0x04007C8B RID: 31883
+		// Token: 0x04007CAF RID: 31919
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ReadOnlySpan<char> m_remainder;
 
-		// Token: 0x04007C8C RID: 31884
+		// Token: 0x04007CB0 RID: 31920
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly char m_separator;
 
-		// Token: 0x04007C8D RID: 31885
+		// Token: 0x04007CB1 RID: 31921
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly bool m_removeEmptyEntries;
 
-		// Token: 0x04007C8E RID: 31886
+		// Token: 0x04007CB2 RID: 31922
 		[PublicizedFrom(EAccessModifier.Private)]
 		public StringSpan m_current;
 
-		// Token: 0x04007C8F RID: 31887
+		// Token: 0x04007CB3 RID: 31923
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool m_done;
 	}
 
-	// Token: 0x020014F1 RID: 5361
+	// Token: 0x020014F6 RID: 5366
 	public ref struct StringSplitEnumerator
 	{
-		// Token: 0x0600A7D1 RID: 42961 RVA: 0x003E7CB2 File Offset: 0x003E5EB2
+		// Token: 0x0600A80A RID: 43018 RVA: 0x003EA42E File Offset: 0x003E862E
 		public StringSplitEnumerator(ReadOnlySpan<char> span, ReadOnlySpan<char> separator, StringSplitOptions options = StringSplitOptions.None)
 		{
 			this.m_remainder = span;
@@ -385,14 +385,14 @@ public readonly ref struct StringSpan
 			this.m_done = false;
 		}
 
-		// Token: 0x0600A7D2 RID: 42962 RVA: 0x003E7CEC File Offset: 0x003E5EEC
+		// Token: 0x0600A80B RID: 43019 RVA: 0x003EA468 File Offset: 0x003E8668
 		public StringSpan.StringSplitEnumerator GetEnumerator()
 		{
 			return this;
 		}
 
-		// Token: 0x170013DD RID: 5085
-		// (get) Token: 0x0600A7D3 RID: 42963 RVA: 0x003E7CF4 File Offset: 0x003E5EF4
+		// Token: 0x170013E3 RID: 5091
+		// (get) Token: 0x0600A80C RID: 43020 RVA: 0x003EA470 File Offset: 0x003E8670
 		public StringSpan Current
 		{
 			get
@@ -401,7 +401,7 @@ public readonly ref struct StringSpan
 			}
 		}
 
-		// Token: 0x0600A7D4 RID: 42964 RVA: 0x003E7CFC File Offset: 0x003E5EFC
+		// Token: 0x0600A80D RID: 43021 RVA: 0x003EA478 File Offset: 0x003E8678
 		public bool MoveNext()
 		{
 			while (this.MoveToNextInternal())
@@ -414,7 +414,7 @@ public readonly ref struct StringSpan
 			return false;
 		}
 
-		// Token: 0x0600A7D5 RID: 42965 RVA: 0x003E7D20 File Offset: 0x003E5F20
+		// Token: 0x0600A80E RID: 43022 RVA: 0x003EA49C File Offset: 0x003E869C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool MoveToNextInternal()
 		{
@@ -448,31 +448,31 @@ public readonly ref struct StringSpan
 			return true;
 		}
 
-		// Token: 0x04007C90 RID: 31888
+		// Token: 0x04007CB4 RID: 31924
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ReadOnlySpan<char> m_remainder;
 
-		// Token: 0x04007C91 RID: 31889
+		// Token: 0x04007CB5 RID: 31925
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly ReadOnlySpan<char> m_separator;
 
-		// Token: 0x04007C92 RID: 31890
+		// Token: 0x04007CB6 RID: 31926
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly bool m_removeEmptyEntries;
 
-		// Token: 0x04007C93 RID: 31891
+		// Token: 0x04007CB7 RID: 31927
 		[PublicizedFrom(EAccessModifier.Private)]
 		public StringSpan m_current;
 
-		// Token: 0x04007C94 RID: 31892
+		// Token: 0x04007CB8 RID: 31928
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool m_done;
 	}
 
-	// Token: 0x020014F2 RID: 5362
+	// Token: 0x020014F7 RID: 5367
 	public ref struct WhitespaceSplitEnumerator
 	{
-		// Token: 0x0600A7D6 RID: 42966 RVA: 0x003E7E24 File Offset: 0x003E6024
+		// Token: 0x0600A80F RID: 43023 RVA: 0x003EA5A0 File Offset: 0x003E87A0
 		public WhitespaceSplitEnumerator(ReadOnlySpan<char> text, StringSplitOptions options = StringSplitOptions.None)
 		{
 			this.m_remainder = text;
@@ -481,14 +481,14 @@ public readonly ref struct StringSpan
 			this.m_done = false;
 		}
 
-		// Token: 0x0600A7D7 RID: 42967 RVA: 0x003E7E5C File Offset: 0x003E605C
+		// Token: 0x0600A810 RID: 43024 RVA: 0x003EA5D8 File Offset: 0x003E87D8
 		public StringSpan.WhitespaceSplitEnumerator GetEnumerator()
 		{
 			return this;
 		}
 
-		// Token: 0x170013DE RID: 5086
-		// (get) Token: 0x0600A7D8 RID: 42968 RVA: 0x003E7E64 File Offset: 0x003E6064
+		// Token: 0x170013E4 RID: 5092
+		// (get) Token: 0x0600A811 RID: 43025 RVA: 0x003EA5E0 File Offset: 0x003E87E0
 		public StringSpan Current
 		{
 			get
@@ -497,7 +497,7 @@ public readonly ref struct StringSpan
 			}
 		}
 
-		// Token: 0x0600A7D9 RID: 42969 RVA: 0x003E7E6C File Offset: 0x003E606C
+		// Token: 0x0600A812 RID: 43026 RVA: 0x003EA5E8 File Offset: 0x003E87E8
 		public bool MoveNext()
 		{
 			while (this.MoveToNextInternal())
@@ -510,7 +510,7 @@ public readonly ref struct StringSpan
 			return false;
 		}
 
-		// Token: 0x0600A7DA RID: 42970 RVA: 0x003E7E90 File Offset: 0x003E6090
+		// Token: 0x0600A813 RID: 43027 RVA: 0x003EA60C File Offset: 0x003E880C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public unsafe bool MoveToNextInternal()
 		{
@@ -536,27 +536,27 @@ public readonly ref struct StringSpan
 			return true;
 		}
 
-		// Token: 0x04007C95 RID: 31893
+		// Token: 0x04007CB9 RID: 31929
 		[PublicizedFrom(EAccessModifier.Private)]
 		public StringSpan m_remainder;
 
-		// Token: 0x04007C96 RID: 31894
+		// Token: 0x04007CBA RID: 31930
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly bool m_removeEmptyEntries;
 
-		// Token: 0x04007C97 RID: 31895
+		// Token: 0x04007CBB RID: 31931
 		[PublicizedFrom(EAccessModifier.Private)]
 		public StringSpan m_current;
 
-		// Token: 0x04007C98 RID: 31896
+		// Token: 0x04007CBC RID: 31932
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool m_done;
 	}
 
-	// Token: 0x020014F3 RID: 5363
+	// Token: 0x020014F8 RID: 5368
 	public ref struct SeparatorSplitAnyEnumerator
 	{
-		// Token: 0x0600A7DB RID: 42971 RVA: 0x003E7F2C File Offset: 0x003E612C
+		// Token: 0x0600A814 RID: 43028 RVA: 0x003EA6A8 File Offset: 0x003E88A8
 		public SeparatorSplitAnyEnumerator(ReadOnlySpan<char> text, StringSplitOptions options = StringSplitOptions.None, params string[] separators)
 		{
 			this.m_remainder = text;
@@ -582,14 +582,14 @@ public readonly ref struct StringSpan
 			this.m_done = false;
 		}
 
-		// Token: 0x0600A7DC RID: 42972 RVA: 0x003E7FA7 File Offset: 0x003E61A7
+		// Token: 0x0600A815 RID: 43029 RVA: 0x003EA723 File Offset: 0x003E8923
 		public StringSpan.SeparatorSplitAnyEnumerator GetEnumerator()
 		{
 			return this;
 		}
 
-		// Token: 0x170013DF RID: 5087
-		// (get) Token: 0x0600A7DD RID: 42973 RVA: 0x003E7FAF File Offset: 0x003E61AF
+		// Token: 0x170013E5 RID: 5093
+		// (get) Token: 0x0600A816 RID: 43030 RVA: 0x003EA72B File Offset: 0x003E892B
 		public StringSpan Current
 		{
 			get
@@ -598,7 +598,7 @@ public readonly ref struct StringSpan
 			}
 		}
 
-		// Token: 0x0600A7DE RID: 42974 RVA: 0x003E7FB7 File Offset: 0x003E61B7
+		// Token: 0x0600A817 RID: 43031 RVA: 0x003EA733 File Offset: 0x003E8933
 		public bool MoveNext()
 		{
 			while (this.MoveToNextInternal())
@@ -611,7 +611,7 @@ public readonly ref struct StringSpan
 			return false;
 		}
 
-		// Token: 0x0600A7DF RID: 42975 RVA: 0x003E7FDC File Offset: 0x003E61DC
+		// Token: 0x0600A818 RID: 43032 RVA: 0x003EA758 File Offset: 0x003E8958
 		[PublicizedFrom(EAccessModifier.Private)]
 		public unsafe bool MoveToNextInternal()
 		{
@@ -640,23 +640,23 @@ public readonly ref struct StringSpan
 			return true;
 		}
 
-		// Token: 0x04007C99 RID: 31897
+		// Token: 0x04007CBD RID: 31933
 		[PublicizedFrom(EAccessModifier.Private)]
 		public StringSpan m_remainder;
 
-		// Token: 0x04007C9A RID: 31898
+		// Token: 0x04007CBE RID: 31934
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly bool m_removeEmptyEntries;
 
-		// Token: 0x04007C9B RID: 31899
+		// Token: 0x04007CBF RID: 31935
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly string[] m_separators;
 
-		// Token: 0x04007C9C RID: 31900
+		// Token: 0x04007CC0 RID: 31936
 		[PublicizedFrom(EAccessModifier.Private)]
 		public StringSpan m_current;
 
-		// Token: 0x04007C9D RID: 31901
+		// Token: 0x04007CC1 RID: 31937
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool m_done;
 	}

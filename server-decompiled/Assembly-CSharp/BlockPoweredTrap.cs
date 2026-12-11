@@ -7,7 +7,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockPoweredTrap : BlockPowered
 {
-	// Token: 0x060008BD RID: 2237 RVA: 0x0003D7E0 File Offset: 0x0003B9E0
+	// Token: 0x060008C2 RID: 2242 RVA: 0x0003D778 File Offset: 0x0003B978
 	public override void Init()
 	{
 		base.Init();
@@ -27,7 +27,7 @@ public class BlockPoweredTrap : BlockPowered
 		this.damageReceived = 0;
 	}
 
-	// Token: 0x060008BE RID: 2238 RVA: 0x0003D874 File Offset: 0x0003BA74
+	// Token: 0x060008C3 RID: 2243 RVA: 0x0003D80C File Offset: 0x0003BA0C
 	public override void GetCollisionAABB(BlockValue _blockValue, int _x, int _y, int _z, float _distortedY, List<Bounds> _result)
 	{
 		base.GetCollisionAABB(_blockValue, _x, _y, _z, _distortedY, _result);
@@ -40,7 +40,7 @@ public class BlockPoweredTrap : BlockPowered
 		}
 	}
 
-	// Token: 0x060008BF RID: 2239 RVA: 0x000355A7 File Offset: 0x000337A7
+	// Token: 0x060008C4 RID: 2244 RVA: 0x0003553F File Offset: 0x0003373F
 	public override IList<Bounds> GetClipBoundsList(BlockValue _blockValue, Vector3 _blockPos)
 	{
 		Block.staticList_IntersectRayWithBlockList.Clear();
@@ -48,7 +48,7 @@ public class BlockPoweredTrap : BlockPowered
 		return Block.staticList_IntersectRayWithBlockList;
 	}
 
-	// Token: 0x060008C0 RID: 2240 RVA: 0x0003D8EC File Offset: 0x0003BAEC
+	// Token: 0x060008C5 RID: 2245 RVA: 0x0003D884 File Offset: 0x0003BA84
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool updateTrapState(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, bool _bSwitchTrap = false)
 	{
@@ -87,7 +87,7 @@ public class BlockPoweredTrap : BlockPowered
 		return true;
 	}
 
-	// Token: 0x060008C1 RID: 2241 RVA: 0x0003D9CA File Offset: 0x0003BBCA
+	// Token: 0x060008C6 RID: 2246 RVA: 0x0003D962 File Offset: 0x0003BB62
 	public override void OnBlockValueChanged(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _oldBlockValue, BlockValue _newBlockValue)
 	{
 		base.OnBlockValueChanged(_world, _chunk, _blockPos, _oldBlockValue, _newBlockValue);
@@ -99,13 +99,13 @@ public class BlockPoweredTrap : BlockPowered
 		((World)_world).ChunkCache.GetBlockEntity(_blockPos);
 	}
 
-	// Token: 0x060008C2 RID: 2242 RVA: 0x0003AE93 File Offset: 0x00039093
+	// Token: 0x060008C7 RID: 2247 RVA: 0x0003AE2B File Offset: 0x0003902B
 	public static bool IsOn(byte _metadata)
 	{
 		return (_metadata & 2) > 0;
 	}
 
-	// Token: 0x060008C3 RID: 2243 RVA: 0x0003DA04 File Offset: 0x0003BC04
+	// Token: 0x060008C8 RID: 2248 RVA: 0x0003D99C File Offset: 0x0003BB9C
 	public override void OnBlockEntityTransformAfterActivated(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, BlockEntityData _ebcd)
 	{
 		base.OnBlockEntityTransformAfterActivated(_world, _blockPos, _blockValue, _ebcd);
@@ -145,7 +145,7 @@ public class BlockPoweredTrap : BlockPowered
 		}
 	}
 
-	// Token: 0x060008C4 RID: 2244 RVA: 0x0003DAE8 File Offset: 0x0003BCE8
+	// Token: 0x060008C9 RID: 2249 RVA: 0x0003DA80 File Offset: 0x0003BC80
 	public override void OnBlockAdded(WorldBase world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue, PlatformUserIdentifierAbs _addedByPlayer)
 	{
 		base.OnBlockAdded(world, _chunk, _blockPos, _blockValue, _addedByPlayer);
@@ -176,7 +176,7 @@ public class BlockPoweredTrap : BlockPowered
 		});
 	}
 
-	// Token: 0x060008C5 RID: 2245 RVA: 0x0003DB88 File Offset: 0x0003BD88
+	// Token: 0x060008CA RID: 2250 RVA: 0x0003DB20 File Offset: 0x0003BD20
 	public override bool ActivateBlock(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, bool isOn, bool isPowered)
 	{
 		if (_blockValue.ischild)
@@ -189,31 +189,31 @@ public class BlockPoweredTrap : BlockPowered
 		return true;
 	}
 
-	// Token: 0x060008C6 RID: 2246 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x060008CB RID: 2251 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public virtual bool ActivateTrap(BlockEntityData blockEntity, bool isOn)
 	{
 		return false;
 	}
 
-	// Token: 0x060008C7 RID: 2247 RVA: 0x0003DBD4 File Offset: 0x0003BDD4
+	// Token: 0x060008CC RID: 2252 RVA: 0x0003DB6C File Offset: 0x0003BD6C
 	public override TileEntityPowered CreateTileEntity(Chunk chunk)
 	{
 		return new TileEntityPoweredMeleeTrap(chunk);
 	}
 
-	// Token: 0x04000987 RID: 2439
+	// Token: 0x04000989 RID: 2441
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public new static string PropDamage = "Damage";
 
-	// Token: 0x04000988 RID: 2440
+	// Token: 0x0400098A RID: 2442
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static string PropDamageReceived = "Damage_received";
 
-	// Token: 0x04000989 RID: 2441
+	// Token: 0x0400098B RID: 2443
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int damage;
 
-	// Token: 0x0400098A RID: 2442
+	// Token: 0x0400098C RID: 2444
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int damageReceived;
 }

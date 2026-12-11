@@ -4,10 +4,10 @@ using Steamworks;
 
 namespace Platform.Steam
 {
-	// Token: 0x02001CF0 RID: 7408
+	// Token: 0x02001D04 RID: 7428
 	public class LobbyListInternet : LobbyListAbs
 	{
-		// Token: 0x0600DB40 RID: 56128 RVA: 0x004E5AFD File Offset: 0x004E3CFD
+		// Token: 0x0600DBBE RID: 56254 RVA: 0x004E9401 File Offset: 0x004E7601
 		public override void Init(IPlatform _owner)
 		{
 			this.owner = _owner;
@@ -20,7 +20,7 @@ namespace Platform.Steam
 			};
 		}
 
-		// Token: 0x0600DB41 RID: 56129 RVA: 0x004E5B1D File Offset: 0x004E3D1D
+		// Token: 0x0600DBBF RID: 56255 RVA: 0x004E9421 File Offset: 0x004E7621
 		public override void StopSearch()
 		{
 			if (this.m_RequestLobbies != null && this.m_RequestLobbies.IsActive())
@@ -30,7 +30,7 @@ namespace Platform.Steam
 			this.isRefreshing = false;
 		}
 
-		// Token: 0x0600DB42 RID: 56130 RVA: 0x004E5B48 File Offset: 0x004E3D48
+		// Token: 0x0600DBC0 RID: 56256 RVA: 0x004E944C File Offset: 0x004E764C
 		public override void StartSearch(IList<IServerListInterface.ServerFilter> _activeFilters)
 		{
 			if (this.gameServerFoundCallback == null)
@@ -43,7 +43,7 @@ namespace Platform.Steam
 			this.isRefreshing = true;
 		}
 
-		// Token: 0x0600DB43 RID: 56131 RVA: 0x004E5B90 File Offset: 0x004E3D90
+		// Token: 0x0600DBC1 RID: 56257 RVA: 0x004E9494 File Offset: 0x004E7694
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void RequestLobbies_CallResult(LobbyMatchList_t _val, bool _ioFailure)
 		{
@@ -63,7 +63,7 @@ namespace Platform.Steam
 			ThreadManager.StartCoroutine(base.restartRefreshCo(3f));
 		}
 
-		// Token: 0x0400A639 RID: 42553
+		// Token: 0x0400A6AD RID: 42669
 		[PublicizedFrom(EAccessModifier.Private)]
 		public CallResult<LobbyMatchList_t> m_RequestLobbies;
 	}

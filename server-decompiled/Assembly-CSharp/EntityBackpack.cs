@@ -5,11 +5,11 @@ using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200048D RID: 1165
+// Token: 0x0200048C RID: 1164
 [Preserve]
 public class EntityBackpack : EntityContainerAbs
 {
-	// Token: 0x06002404 RID: 9220 RVA: 0x000DA35A File Offset: 0x000D855A
+	// Token: 0x0600240E RID: 9230 RVA: 0x000DA436 File Offset: 0x000D8636
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Awake()
 	{
@@ -17,7 +17,7 @@ public class EntityBackpack : EntityContainerAbs
 		base.Awake();
 	}
 
-	// Token: 0x06002405 RID: 9221 RVA: 0x000DA372 File Offset: 0x000D8572
+	// Token: 0x0600240F RID: 9231 RVA: 0x000DA44E File Offset: 0x000D864E
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Start()
 	{
@@ -25,7 +25,7 @@ public class EntityBackpack : EntityContainerAbs
 		base.Start();
 	}
 
-	// Token: 0x06002406 RID: 9222 RVA: 0x000DA38C File Offset: 0x000D858C
+	// Token: 0x06002410 RID: 9232 RVA: 0x000DA468 File Offset: 0x000D8668
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Update()
 	{
@@ -40,7 +40,7 @@ public class EntityBackpack : EntityContainerAbs
 		}
 	}
 
-	// Token: 0x06002407 RID: 9223 RVA: 0x000DA418 File Offset: 0x000D8618
+	// Token: 0x06002411 RID: 9233 RVA: 0x000DA4F4 File Offset: 0x000D86F4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void updatePosition()
 	{
@@ -64,7 +64,7 @@ public class EntityBackpack : EntityContainerAbs
 		}
 	}
 
-	// Token: 0x06002408 RID: 9224 RVA: 0x000DA53C File Offset: 0x000D873C
+	// Token: 0x06002412 RID: 9234 RVA: 0x000DA618 File Offset: 0x000D8818
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void updateMarkers()
 	{
@@ -84,7 +84,7 @@ public class EntityBackpack : EntityContainerAbs
 		}
 	}
 
-	// Token: 0x06002409 RID: 9225 RVA: 0x000DA5D4 File Offset: 0x000D87D4
+	// Token: 0x06002413 RID: 9235 RVA: 0x000DA6B0 File Offset: 0x000D88B0
 	public override string GetActivationText()
 	{
 		if (this.bag == null)
@@ -112,7 +112,7 @@ public class EntityBackpack : EntityContainerAbs
 		return string.Format(Localization.Get("lootTooltipTouched", false, null), text, this.LocalizedEntityName);
 	}
 
-	// Token: 0x0600240A RID: 9226 RVA: 0x000DA664 File Offset: 0x000D8864
+	// Token: 0x06002414 RID: 9236 RVA: 0x000DA740 File Offset: 0x000D8940
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void onBackpackRemoved(string reason)
 	{
@@ -150,7 +150,7 @@ public class EntityBackpack : EntityContainerAbs
 		}
 	}
 
-	// Token: 0x0600240B RID: 9227 RVA: 0x000DA7D0 File Offset: 0x000D89D0
+	// Token: 0x06002415 RID: 9237 RVA: 0x000DA8AC File Offset: 0x000D8AAC
 	public override void OnEntityUnload()
 	{
 		this.LogBackpack("OnEntityUnload markedForUnload {0}, IsDead {1}, IsDespawned {2}", new object[]
@@ -162,7 +162,7 @@ public class EntityBackpack : EntityContainerAbs
 		base.OnEntityUnload();
 	}
 
-	// Token: 0x0600240C RID: 9228 RVA: 0x000DA81E File Offset: 0x000D8A1E
+	// Token: 0x06002416 RID: 9238 RVA: 0x000DA8FA File Offset: 0x000D8AFA
 	public override void Write(PooledBinaryWriter _bw, StreamModeWrite _eStreamMode)
 	{
 		this.LogBackpack("Write", Array.Empty<object>());
@@ -171,7 +171,7 @@ public class EntityBackpack : EntityContainerAbs
 		this.bag.Write(_bw, _eStreamMode);
 	}
 
-	// Token: 0x0600240D RID: 9229 RVA: 0x000DA851 File Offset: 0x000D8A51
+	// Token: 0x06002417 RID: 9239 RVA: 0x000DA92D File Offset: 0x000D8B2D
 	public override void Read(byte _version, PooledBinaryReader _br, StreamModeRead _eStreamMode)
 	{
 		base.Read(_version, _br, _eStreamMode);
@@ -183,13 +183,13 @@ public class EntityBackpack : EntityContainerAbs
 		this.LogBackpack("Read", Array.Empty<object>());
 	}
 
-	// Token: 0x0600240E RID: 9230 RVA: 0x000BDA8D File Offset: 0x000BBC8D
+	// Token: 0x06002418 RID: 9240 RVA: 0x000BDB81 File Offset: 0x000BBD81
 	public override string GetLootList()
 	{
 		return this.lootList;
 	}
 
-	// Token: 0x0600240F RID: 9231 RVA: 0x000DA88C File Offset: 0x000D8A8C
+	// Token: 0x06002419 RID: 9241 RVA: 0x000DA968 File Offset: 0x000D8B68
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void HandleNavObject()
 	{
@@ -211,7 +211,7 @@ public class EntityBackpack : EntityContainerAbs
 		}
 	}
 
-	// Token: 0x06002410 RID: 9232 RVA: 0x000DA944 File Offset: 0x000D8B44
+	// Token: 0x0600241A RID: 9242 RVA: 0x000DAA20 File Offset: 0x000D8C20
 	[Conditional("DEBUG_ENTITYBACKPACK")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LogBackpack(string format, params object[] args)
@@ -263,10 +263,10 @@ public class EntityBackpack : EntityContainerAbs
 		Log.Out(format, args);
 	}
 
-	// Token: 0x04001999 RID: 6553
+	// Token: 0x0400199C RID: 6556
 	public int RefPlayerId = -1;
 
-	// Token: 0x0400199A RID: 6554
+	// Token: 0x0400199D RID: 6557
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int safetyCounter;

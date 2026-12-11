@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x020007F5 RID: 2037
+// Token: 0x020007F6 RID: 2038
 [Preserve]
 public class NetPackageEntitySpawn : NetPackageEntityTargeted
 {
-	// Token: 0x17000662 RID: 1634
-	// (get) Token: 0x06003C01 RID: 15361 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x17000661 RID: 1633
+	// (get) Token: 0x06003C20 RID: 15392 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -16,7 +16,7 @@ public class NetPackageEntitySpawn : NetPackageEntityTargeted
 		}
 	}
 
-	// Token: 0x06003C02 RID: 15362 RVA: 0x001819B5 File Offset: 0x0017FBB5
+	// Token: 0x06003C21 RID: 15393 RVA: 0x00182261 File Offset: 0x00180461
 	public NetPackageEntitySpawn Setup(EntityCreationData _es)
 	{
 		base.Setup(_es.id);
@@ -24,7 +24,7 @@ public class NetPackageEntitySpawn : NetPackageEntityTargeted
 		return this;
 	}
 
-	// Token: 0x06003C03 RID: 15363 RVA: 0x001819CB File Offset: 0x0017FBCB
+	// Token: 0x06003C22 RID: 15394 RVA: 0x00182277 File Offset: 0x00180477
 	public override void read(PooledBinaryReader _reader)
 	{
 		base.read(_reader);
@@ -32,14 +32,14 @@ public class NetPackageEntitySpawn : NetPackageEntityTargeted
 		this.es.read(_reader, StreamModeRead.FromServer);
 	}
 
-	// Token: 0x06003C04 RID: 15364 RVA: 0x001819EC File Offset: 0x0017FBEC
+	// Token: 0x06003C23 RID: 15395 RVA: 0x00182298 File Offset: 0x00180498
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
 		this.es.write(_writer, StreamModeWrite.ToClient);
 	}
 
-	// Token: 0x06003C05 RID: 15365 RVA: 0x00181A04 File Offset: 0x0017FC04
+	// Token: 0x06003C24 RID: 15396 RVA: 0x001822B0 File Offset: 0x001804B0
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -64,6 +64,6 @@ public class NetPackageEntitySpawn : NetPackageEntityTargeted
 		});
 	}
 
-	// Token: 0x040030CD RID: 12493
+	// Token: 0x040030DF RID: 12511
 	public EntityCreationData es;
 }

@@ -5,10 +5,10 @@ using InControl;
 using Platform;
 using UnityEngine;
 
-// Token: 0x020011AA RID: 4522
+// Token: 0x020011AD RID: 4525
 public static class XUiUtils
 {
-	// Token: 0x0600908E RID: 37006 RVA: 0x00366420 File Offset: 0x00364620
+	// Token: 0x060090B7 RID: 37047 RVA: 0x00367F30 File Offset: 0x00366130
 	public static string GetBindingXuiMarkupString(this PlayerAction _action, XUiUtils.EmptyBindingStyle _emptyStyle = XUiUtils.EmptyBindingStyle.EmptyString, XUiUtils.DisplayStyle _displayStyle = XUiUtils.DisplayStyle.Plain, string _customDisplayStyle = null)
 	{
 		if (_action == null)
@@ -25,7 +25,7 @@ public static class XUiUtils
 		return string.Concat(new string[] { "[action:", name, ":", name2, text, text2, "]" });
 	}
 
-	// Token: 0x0600908F RID: 37007 RVA: 0x003664D8 File Offset: 0x003646D8
+	// Token: 0x060090B8 RID: 37048 RVA: 0x00367FE8 File Offset: 0x003661E8
 	public static bool ParseActionsMarkup(XUi _xui, string _input, out string _parsed, string _defaultCustomFormat = null, XUiUtils.ForceLabelInputStyle _forceInputStyle = XUiUtils.ForceLabelInputStyle.Off)
 	{
 		bool flag = false;
@@ -152,7 +152,7 @@ public static class XUiUtils
 		goto IL_0337;
 	}
 
-	// Token: 0x06009090 RID: 37008 RVA: 0x00366831 File Offset: 0x00364A31
+	// Token: 0x060090B9 RID: 37049 RVA: 0x00368341 File Offset: 0x00366541
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static PlayerInputManager.InputStyle GetInputStyleFromForcedStyle(XUiUtils.ForceLabelInputStyle _forceStyle)
 	{
@@ -167,7 +167,7 @@ public static class XUiUtils
 		return PlatformManager.NativePlatform.Input.CurrentControllerInputStyle;
 	}
 
-	// Token: 0x06009091 RID: 37009 RVA: 0x00366860 File Offset: 0x00364A60
+	// Token: 0x060090BA RID: 37050 RVA: 0x00368370 File Offset: 0x00366570
 	public static string GetXuiHierarchy(XUiController _current)
 	{
 		StringBuilder stringBuilder = new StringBuilder();
@@ -175,7 +175,7 @@ public static class XUiUtils
 		return stringBuilder.ToString();
 	}
 
-	// Token: 0x06009092 RID: 37010 RVA: 0x00366880 File Offset: 0x00364A80
+	// Token: 0x060090BB RID: 37051 RVA: 0x00368390 File Offset: 0x00366590
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void getXuiHierarchyRec(XUiController _current, StringBuilder _sb)
 	{
@@ -207,13 +207,13 @@ public static class XUiUtils
 		_sb.Append(")");
 	}
 
-	// Token: 0x06009093 RID: 37011 RVA: 0x00366930 File Offset: 0x00364B30
+	// Token: 0x060090BC RID: 37052 RVA: 0x00368440 File Offset: 0x00366640
 	public static string ToXuiColorString(this Color32 _color)
 	{
 		return string.Format("{0},{1},{2},{3}", new object[] { _color.r, _color.g, _color.b, _color.a });
 	}
 
-	// Token: 0x06009094 RID: 37012 RVA: 0x00366988 File Offset: 0x00364B88
+	// Token: 0x060090BD RID: 37053 RVA: 0x00368498 File Offset: 0x00366698
 	public static XUiView FindHierarchyClosestView(XUiController _startController, string _name)
 	{
 		XUiController controller = _startController.WindowGroup.Controller;
@@ -237,7 +237,7 @@ public static class XUiUtils
 		return null;
 	}
 
-	// Token: 0x06009095 RID: 37013 RVA: 0x003669C8 File Offset: 0x00364BC8
+	// Token: 0x060090BE RID: 37054 RVA: 0x003684D8 File Offset: 0x003666D8
 	public static bool HotkeysAllowedFor(XUiView _view, bool _ignoreViewLock = false)
 	{
 		XUi xui = _view.xui;
@@ -246,7 +246,7 @@ public static class XUiUtils
 		return _view.IsVisible && !GUIWindowConsole.IsOpen() && windowManager.IsKeyShortcutsAllowed() && (_ignoreViewLock || cursorController.IsWithinNavigationLockView(_view)) && !XUiC_FullScreenCollider.IsBlocked(_view);
 	}
 
-	// Token: 0x06009096 RID: 37014 RVA: 0x00366A28 File Offset: 0x00364C28
+	// Token: 0x060090BF RID: 37055 RVA: 0x00368538 File Offset: 0x00366738
 	public static void ApplyFillPaddedSprite(UISprite _uiSprite, string _origSpriteName)
 	{
 		INGUIAtlas atlas = _uiSprite.atlas;
@@ -257,7 +257,7 @@ public static class XUiUtils
 		XUiUtils.modifyAtlas(_uiSprite, atlas, _origSpriteName);
 	}
 
-	// Token: 0x06009097 RID: 37015 RVA: 0x00366A48 File Offset: 0x00364C48
+	// Token: 0x060090C0 RID: 37056 RVA: 0x00368558 File Offset: 0x00366758
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void modifyAtlas(UISprite _uiSprite, INGUIAtlas _atlas, string _origSpriteName)
 	{
@@ -290,7 +290,7 @@ public static class XUiUtils
 		_uiSprite.spriteName = filledSpriteName;
 	}
 
-	// Token: 0x06009098 RID: 37016 RVA: 0x00366B48 File Offset: 0x00364D48
+	// Token: 0x060090C1 RID: 37057 RVA: 0x00368658 File Offset: 0x00366858
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void setAtlasSpriteList(INGUIAtlas _atlas, List<UISpriteData> _list)
 	{
@@ -310,40 +310,40 @@ public static class XUiUtils
 		throw new Exception();
 	}
 
-	// Token: 0x020011AB RID: 4523
+	// Token: 0x020011AE RID: 4526
 	public enum EmptyBindingStyle
 	{
-		// Token: 0x040069CB RID: 27083
+		// Token: 0x040069E1 RID: 27105
 		EmptyString,
-		// Token: 0x040069CC RID: 27084
+		// Token: 0x040069E2 RID: 27106
 		NullString,
-		// Token: 0x040069CD RID: 27085
+		// Token: 0x040069E3 RID: 27107
 		LocalizedUnbound,
-		// Token: 0x040069CE RID: 27086
+		// Token: 0x040069E4 RID: 27108
 		LocalizedNone
 	}
 
-	// Token: 0x020011AC RID: 4524
+	// Token: 0x020011AF RID: 4527
 	public enum DisplayStyle
 	{
-		// Token: 0x040069D0 RID: 27088
+		// Token: 0x040069E6 RID: 27110
 		Plain,
-		// Token: 0x040069D1 RID: 27089
+		// Token: 0x040069E7 RID: 27111
 		KeyboardWithAngleBrackets,
-		// Token: 0x040069D2 RID: 27090
+		// Token: 0x040069E8 RID: 27112
 		KeyboardWithParentheses,
-		// Token: 0x040069D3 RID: 27091
+		// Token: 0x040069E9 RID: 27113
 		KeyboardWithBrackets
 	}
 
-	// Token: 0x020011AD RID: 4525
+	// Token: 0x020011B0 RID: 4528
 	public enum ForceLabelInputStyle
 	{
-		// Token: 0x040069D5 RID: 27093
+		// Token: 0x040069EB RID: 27115
 		Off,
-		// Token: 0x040069D6 RID: 27094
+		// Token: 0x040069EC RID: 27116
 		Keyboard,
-		// Token: 0x040069D7 RID: 27095
+		// Token: 0x040069ED RID: 27117
 		Controller
 	}
 }

@@ -4,14 +4,14 @@ using UnityEngine;
 // Token: 0x02000095 RID: 149
 public class AnimationParameters : MonoBehaviour
 {
-	// Token: 0x060002F1 RID: 753 RVA: 0x00016934 File Offset: 0x00014B34
+	// Token: 0x060002F0 RID: 752 RVA: 0x0001677C File Offset: 0x0001497C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
 		this.anim = base.GetComponent<Animator>();
 	}
 
-	// Token: 0x060002F2 RID: 754 RVA: 0x00016944 File Offset: 0x00014B44
+	// Token: 0x060002F1 RID: 753 RVA: 0x0001678C File Offset: 0x0001498C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void FixedUpdate()
 	{

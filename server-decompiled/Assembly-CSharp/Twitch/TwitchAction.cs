@@ -6,22 +6,22 @@ using UnityEngine;
 
 namespace Twitch
 {
-	// Token: 0x02001851 RID: 6225
+	// Token: 0x02001861 RID: 6241
 	public class TwitchAction
 	{
-		// Token: 0x0600C066 RID: 49254 RVA: 0x0046C061 File Offset: 0x0046A261
+		// Token: 0x0600C0CC RID: 49356 RVA: 0x0046F171 File Offset: 0x0046D371
 		public bool HasModifiedPrice()
 		{
 			return this.DefaultCost != this.ModifiedCost;
 		}
 
-		// Token: 0x0600C067 RID: 49255 RVA: 0x0046C074 File Offset: 0x0046A274
+		// Token: 0x0600C0CD RID: 49357 RVA: 0x0046F184 File Offset: 0x0046D384
 		public bool HasExtraConditions()
 		{
 			return ((!this.SingleDayUse && !this.RandomDaily) || this.AllowedDay != -1) && !this.OnCooldown && this.OnlyUsableByType == TwitchAction.OnlyUsableTypes.Everyone;
 		}
 
-		// Token: 0x0600C068 RID: 49256 RVA: 0x0046C0A4 File Offset: 0x0046A2A4
+		// Token: 0x0600C0CE RID: 49358 RVA: 0x0046F1B4 File Offset: 0x0046D3B4
 		public static int GetAdjustedBitPriceCeil(int price)
 		{
 			int num = TwitchAction.bitPrices.Find((int p) => p >= price);
@@ -32,25 +32,25 @@ namespace Twitch
 			return num;
 		}
 
-		// Token: 0x0600C069 RID: 49257 RVA: 0x0046C0F0 File Offset: 0x0046A2F0
+		// Token: 0x0600C0CF RID: 49359 RVA: 0x0046F200 File Offset: 0x0046D400
 		public static int GetAdjustedBitPriceFloor(int price)
 		{
 			return TwitchAction.bitPrices.FindLast((int p) => p <= price);
 		}
 
-		// Token: 0x0600C06A RID: 49258 RVA: 0x0046C120 File Offset: 0x0046A320
+		// Token: 0x0600C0D0 RID: 49360 RVA: 0x0046F230 File Offset: 0x0046D430
 		public static int GetAdjustedBitPriceFloorNoZero(int price)
 		{
 			return Mathf.Max(TwitchAction.GetAdjustedBitPriceFloor(price), TwitchAction.bitPrices[0]);
 		}
 
-		// Token: 0x0600C06B RID: 49259 RVA: 0x0046C138 File Offset: 0x0046A338
+		// Token: 0x0600C0D1 RID: 49361 RVA: 0x0046F248 File Offset: 0x0046D448
 		public int GetModifiedDiscountCost()
 		{
 			return TwitchAction.GetAdjustedBitPriceFloorNoZero((int)((float)this.ModifiedCost * TwitchManager.Current.BitPriceMultiplier));
 		}
 
-		// Token: 0x0600C06C RID: 49260 RVA: 0x0046C154 File Offset: 0x0046A354
+		// Token: 0x0600C0D2 RID: 49362 RVA: 0x0046F264 File Offset: 0x0046D464
 		public void DecreaseCost()
 		{
 			if (this.PointType == TwitchAction.PointTypes.Bits)
@@ -64,7 +64,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C06D RID: 49261 RVA: 0x0046C1C0 File Offset: 0x0046A3C0
+		// Token: 0x0600C0D3 RID: 49363 RVA: 0x0046F2D0 File Offset: 0x0046D4D0
 		public void IncreaseCost()
 		{
 			if (this.PointType == TwitchAction.PointTypes.Bits)
@@ -78,7 +78,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C06E RID: 49262 RVA: 0x0046C22E File Offset: 0x0046A42E
+		// Token: 0x0600C0D4 RID: 49364 RVA: 0x0046F33E File Offset: 0x0046D53E
 		public void ResetToDefaultCost()
 		{
 			if (this.PointType == TwitchAction.PointTypes.Bits)
@@ -89,8 +89,8 @@ namespace Twitch
 			this.ModifiedCost = this.DefaultCost;
 		}
 
-		// Token: 0x170017FE RID: 6142
-		// (get) Token: 0x0600C06F RID: 49263 RVA: 0x0046C257 File Offset: 0x0046A457
+		// Token: 0x17001814 RID: 6164
+		// (get) Token: 0x0600C0D5 RID: 49365 RVA: 0x0046F367 File Offset: 0x0046D567
 		public bool CanUse
 		{
 			get
@@ -99,8 +99,8 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x170017FF RID: 6143
-		// (get) Token: 0x0600C070 RID: 49264 RVA: 0x0046C269 File Offset: 0x0046A469
+		// Token: 0x17001815 RID: 6165
+		// (get) Token: 0x0600C0D6 RID: 49366 RVA: 0x0046F379 File Offset: 0x0046D579
 		public bool RandomDaily
 		{
 			get
@@ -109,8 +109,8 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x17001800 RID: 6144
-		// (get) Token: 0x0600C071 RID: 49265 RVA: 0x0046C27B File Offset: 0x0046A47B
+		// Token: 0x17001816 RID: 6166
+		// (get) Token: 0x0600C0D7 RID: 49367 RVA: 0x0046F38B File Offset: 0x0046D58B
 		public bool SpecialOnly
 		{
 			get
@@ -119,7 +119,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C072 RID: 49266 RVA: 0x0046C288 File Offset: 0x0046A488
+		// Token: 0x0600C0D8 RID: 49368 RVA: 0x0046F398 File Offset: 0x0046D598
 		public bool CheckUsable(TwitchIRCClient.TwitchChatMessage message)
 		{
 			switch (this.OnlyUsableByType)
@@ -139,7 +139,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C073 RID: 49267 RVA: 0x0046C2EC File Offset: 0x0046A4EC
+		// Token: 0x0600C0D9 RID: 49369 RVA: 0x0046F3FC File Offset: 0x0046D5FC
 		public void Init()
 		{
 			if (this.CategoryNames.Count > 0)
@@ -153,37 +153,37 @@ namespace Twitch
 			this.OnInit();
 		}
 
-		// Token: 0x0600C074 RID: 49268 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600C0DA RID: 49370 RVA: 0x000027FC File Offset: 0x000009FC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual void OnInit()
 		{
 		}
 
-		// Token: 0x0600C075 RID: 49269 RVA: 0x0046C349 File Offset: 0x0046A549
+		// Token: 0x0600C0DB RID: 49371 RVA: 0x0046F459 File Offset: 0x0046D659
 		public virtual TwitchActionEntry SetupActionEntry()
 		{
 			return new TwitchActionEntry();
 		}
 
-		// Token: 0x0600C076 RID: 49270 RVA: 0x0046C350 File Offset: 0x0046A550
+		// Token: 0x0600C0DC RID: 49372 RVA: 0x0046F460 File Offset: 0x0046D660
 		public bool IsInPreset(TwitchActionPreset preset)
 		{
 			return ((!preset.IsEmpty && this.PresetNames != null && this.PresetNames.Contains(preset.Name)) || preset.AddedActions.Contains(this.Name)) && !preset.RemovedActions.Contains(this.Name);
 		}
 
-		// Token: 0x0600C077 RID: 49271 RVA: 0x0046C3A9 File Offset: 0x0046A5A9
+		// Token: 0x0600C0DD RID: 49373 RVA: 0x0046F4B9 File Offset: 0x0046D6B9
 		public bool IsInPresetForList(TwitchActionPreset preset)
 		{
 			return (!preset.IsEmpty && this.PresetNames != null && this.PresetNames.Contains(preset.Name)) || preset.AddedActions.Contains(this.Name);
 		}
 
-		// Token: 0x0600C078 RID: 49272 RVA: 0x0046C3E1 File Offset: 0x0046A5E1
+		// Token: 0x0600C0DE RID: 49374 RVA: 0x0046F4F1 File Offset: 0x0046D6F1
 		public bool IsInPresetDefault(TwitchActionPreset preset)
 		{
 			return !preset.IsEmpty && this.PresetNames != null && this.PresetNames.Contains(preset.Name);
 		}
 
-		// Token: 0x0600C079 RID: 49273 RVA: 0x0046C408 File Offset: 0x0046A608
+		// Token: 0x0600C0DF RID: 49375 RVA: 0x0046F518 File Offset: 0x0046D718
 		public bool CanPerformAction(EntityPlayer target, TwitchActionEntry entry)
 		{
 			if (entry.Target == null)
@@ -193,7 +193,7 @@ namespace Twitch
 			return this.OnPerformAction(target, entry);
 		}
 
-		// Token: 0x0600C07A RID: 49274 RVA: 0x0046C42C File Offset: 0x0046A62C
+		// Token: 0x0600C0E0 RID: 49376 RVA: 0x0046F53C File Offset: 0x0046D73C
 		public void SetQueued()
 		{
 			this.lastUse = Time.time;
@@ -228,7 +228,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C07B RID: 49275 RVA: 0x0046C548 File Offset: 0x0046A748
+		// Token: 0x0600C0E1 RID: 49377 RVA: 0x0046F658 File Offset: 0x0046D858
 		public virtual bool ParseProperties(DynamicProperties properties)
 		{
 			this.Properties = properties;
@@ -367,7 +367,7 @@ namespace Twitch
 			return true;
 		}
 
-		// Token: 0x0600C07C RID: 49276 RVA: 0x0046CB20 File Offset: 0x0046AD20
+		// Token: 0x0600C0E2 RID: 49378 RVA: 0x0046FC30 File Offset: 0x0046DE30
 		public bool UpdateCost(float bitPriceModifier = 1f)
 		{
 			int currentCost = this.CurrentCost;
@@ -389,7 +389,7 @@ namespace Twitch
 			return currentCost != this.CurrentCost;
 		}
 
-		// Token: 0x0600C07D RID: 49277 RVA: 0x0046CB8D File Offset: 0x0046AD8D
+		// Token: 0x0600C0E3 RID: 49379 RVA: 0x0046FC9D File Offset: 0x0046DE9D
 		public void AddRequirement(BaseTwitchRequirement requirement)
 		{
 			if (this.TwitchRequirements == null)
@@ -401,7 +401,7 @@ namespace Twitch
 			this.TwitchRequirements.Add(requirement);
 		}
 
-		// Token: 0x0600C07E RID: 49278 RVA: 0x0046CBBC File Offset: 0x0046ADBC
+		// Token: 0x0600C0E4 RID: 49380 RVA: 0x0046FCCC File Offset: 0x0046DECC
 		public bool CheckAllowed()
 		{
 			if (this.TwitchRequirements != null)
@@ -419,7 +419,7 @@ namespace Twitch
 			return true;
 		}
 
-		// Token: 0x0600C07F RID: 49279 RVA: 0x0046CC14 File Offset: 0x0046AE14
+		// Token: 0x0600C0E5 RID: 49381 RVA: 0x0046FD24 File Offset: 0x0046DF24
 		public virtual bool IsReady(TwitchManager twitchManager)
 		{
 			if (this.TwitchRequirements != null)
@@ -606,20 +606,20 @@ namespace Twitch
 			return twitchManager.CurrentUnityTime - this.lastUse >= this.ModifiedCooldown && flag;
 		}
 
-		// Token: 0x0600C080 RID: 49280 RVA: 0x0046CFBB File Offset: 0x0046B1BB
+		// Token: 0x0600C0E6 RID: 49382 RVA: 0x004700CB File Offset: 0x0046E2CB
 		public void UpdateModifiedCooldown(float modifier)
 		{
 			this.ModifiedCooldown = modifier * this.Cooldown;
 		}
 
-		// Token: 0x0600C081 RID: 49281 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x0600C0E7 RID: 49383 RVA: 0x00010C96 File Offset: 0x0000EE96
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual bool OnPerformAction(EntityPlayer Target, TwitchActionEntry entry)
 		{
 			return false;
 		}
 
-		// Token: 0x0600C082 RID: 49282 RVA: 0x0046CFCB File Offset: 0x0046B1CB
+		// Token: 0x0600C0E8 RID: 49384 RVA: 0x004700DB File Offset: 0x0046E2DB
 		public void AddCooldownAddition(TwitchActionCooldownAddition newCooldown)
 		{
 			if (this.CooldownAdditions == null)
@@ -629,7 +629,7 @@ namespace Twitch
 			this.CooldownAdditions.Add(newCooldown);
 		}
 
-		// Token: 0x0600C083 RID: 49283 RVA: 0x0046CFEC File Offset: 0x0046B1EC
+		// Token: 0x0600C0E9 RID: 49385 RVA: 0x004700FC File Offset: 0x0046E2FC
 		public void ResetCooldown(float currentUnityTime)
 		{
 			this.lastUse = currentUnityTime - this.ModifiedCooldown;
@@ -637,7 +637,7 @@ namespace Twitch
 			this.tempCooldownSet = 0f;
 		}
 
-		// Token: 0x0600C084 RID: 49284 RVA: 0x0046D012 File Offset: 0x0046B212
+		// Token: 0x0600C0EA RID: 49386 RVA: 0x00470122 File Offset: 0x0046E322
 		public void SetCooldown(float currentUnityTime, float newCooldownTime)
 		{
 			this.lastUse = currentUnityTime - this.ModifiedCooldown;
@@ -645,293 +645,293 @@ namespace Twitch
 			this.tempCooldownSet = currentUnityTime;
 		}
 
-		// Token: 0x0400901D RID: 36893
+		// Token: 0x04009081 RID: 36993
 		public string Name = "";
 
-		// Token: 0x0400901E RID: 36894
+		// Token: 0x04009082 RID: 36994
 		public string Title = "";
 
-		// Token: 0x0400901F RID: 36895
+		// Token: 0x04009083 RID: 36995
 		public string BaseCommand = "";
 
-		// Token: 0x04009020 RID: 36896
+		// Token: 0x04009084 RID: 36996
 		public string Command = "";
 
-		// Token: 0x04009021 RID: 36897
+		// Token: 0x04009085 RID: 36997
 		public string EventName = "";
 
-		// Token: 0x04009022 RID: 36898
+		// Token: 0x04009086 RID: 36998
 		public List<string> CategoryNames = new List<string>();
 
-		// Token: 0x04009023 RID: 36899
+		// Token: 0x04009087 RID: 36999
 		public int DefaultCost = 5;
 
-		// Token: 0x04009024 RID: 36900
+		// Token: 0x04009088 RID: 37000
 		public int ModifiedCost = 5;
 
-		// Token: 0x04009025 RID: 36901
+		// Token: 0x04009089 RID: 37001
 		public int CurrentCost = 5;
 
-		// Token: 0x04009026 RID: 36902
+		// Token: 0x0400908A RID: 37002
 		public int StartGameStage;
 
-		// Token: 0x04009027 RID: 36903
+		// Token: 0x0400908B RID: 37003
 		public string Description;
 
-		// Token: 0x04009028 RID: 36904
+		// Token: 0x0400908C RID: 37004
 		public float OriginalCooldown;
 
-		// Token: 0x04009029 RID: 36905
+		// Token: 0x0400908D RID: 37005
 		public float Cooldown;
 
-		// Token: 0x0400902A RID: 36906
+		// Token: 0x0400908E RID: 37006
 		public bool IsPositive;
 
-		// Token: 0x0400902B RID: 36907
+		// Token: 0x0400908F RID: 37007
 		public bool AddsToCooldown;
 
-		// Token: 0x0400902C RID: 36908
+		// Token: 0x04009090 RID: 37008
 		public int CooldownAddAmount = -1;
 
-		// Token: 0x0400902D RID: 36909
+		// Token: 0x04009091 RID: 37009
 		public bool CooldownBlocked;
 
-		// Token: 0x0400902E RID: 36910
+		// Token: 0x04009092 RID: 37010
 		public bool WaitingBlocked;
 
-		// Token: 0x0400902F RID: 36911
+		// Token: 0x04009093 RID: 37011
 		public bool OnCooldown;
 
-		// Token: 0x04009030 RID: 36912
+		// Token: 0x04009094 RID: 37012
 		public bool Enabled = true;
 
-		// Token: 0x04009031 RID: 36913
+		// Token: 0x04009095 RID: 37013
 		public bool SingleDayUse;
 
-		// Token: 0x04009032 RID: 36914
+		// Token: 0x04009096 RID: 37014
 		public bool DelayNotify;
 
-		// Token: 0x04009033 RID: 36915
+		// Token: 0x04009097 RID: 37015
 		public bool TwitchNotify = true;
 
-		// Token: 0x04009034 RID: 36916
+		// Token: 0x04009098 RID: 37016
 		public bool PlayBitSound = true;
 
-		// Token: 0x04009035 RID: 36917
+		// Token: 0x04009099 RID: 37017
 		public string RandomGroup = "";
 
-		// Token: 0x04009036 RID: 36918
+		// Token: 0x0400909A RID: 37018
 		public string Replaces = "";
 
-		// Token: 0x04009037 RID: 36919
+		// Token: 0x0400909B RID: 37019
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float lastUse;
 
-		// Token: 0x04009038 RID: 36920
+		// Token: 0x0400909C RID: 37020
 		public int AllowedDay = -1;
 
-		// Token: 0x04009039 RID: 36921
+		// Token: 0x0400909D RID: 37021
 		public int groupIndex;
 
-		// Token: 0x0400903A RID: 36922
+		// Token: 0x0400909E RID: 37022
 		public float tempCooldownSet;
 
-		// Token: 0x0400903B RID: 36923
+		// Token: 0x0400909F RID: 37023
 		public float tempCooldown;
 
-		// Token: 0x0400903C RID: 36924
+		// Token: 0x040090A0 RID: 37024
 		public bool IgnoreCooldown;
 
-		// Token: 0x0400903D RID: 36925
+		// Token: 0x040090A1 RID: 37025
 		public bool IgnoreDiscount;
 
-		// Token: 0x0400903E RID: 36926
+		// Token: 0x040090A2 RID: 37026
 		public float ModifiedCooldown;
 
-		// Token: 0x0400903F RID: 36927
+		// Token: 0x040090A3 RID: 37027
 		public List<TwitchActionCooldownAddition> CooldownAdditions;
 
-		// Token: 0x04009040 RID: 36928
+		// Token: 0x040090A4 RID: 37028
 		public bool ShowInActionList = true;
 
-		// Token: 0x04009041 RID: 36929
+		// Token: 0x040090A5 RID: 37029
 		public List<TwitchAction.SpecialRequirements> SpecialRequirementList;
 
-		// Token: 0x04009042 RID: 36930
+		// Token: 0x040090A6 RID: 37030
 		public List<BaseTwitchRequirement> TwitchRequirements;
 
-		// Token: 0x04009043 RID: 36931
+		// Token: 0x040090A7 RID: 37031
 		public bool HideOnDisable;
 
-		// Token: 0x04009044 RID: 36932
+		// Token: 0x040090A8 RID: 37032
 		public TwitchAction.OnlyUsableTypes OnlyUsableByType;
 
-		// Token: 0x04009045 RID: 36933
+		// Token: 0x040090A9 RID: 37033
 		public string[] OnlyUsableBy;
 
-		// Token: 0x04009046 RID: 36934
+		// Token: 0x040090AA RID: 37034
 		public bool OriginalEnabled = true;
 
-		// Token: 0x04009047 RID: 36935
+		// Token: 0x040090AB RID: 37035
 		public TwitchAction.PointTypes PointType;
 
-		// Token: 0x04009048 RID: 36936
+		// Token: 0x040090AC RID: 37036
 		public TwitchActionManager.ActionCategory MainCategory;
 
-		// Token: 0x04009049 RID: 36937
+		// Token: 0x040090AD RID: 37037
 		public TwitchActionManager.ActionCategory DisplayCategory;
 
-		// Token: 0x0400904A RID: 36938
+		// Token: 0x040090AE RID: 37038
 		public List<string> PresetNames;
 
-		// Token: 0x0400904B RID: 36939
+		// Token: 0x040090AF RID: 37039
 		public bool OnlyShowInPreset;
 
-		// Token: 0x0400904C RID: 36940
+		// Token: 0x040090B0 RID: 37040
 		public float VoteCooldownAddition;
 
-		// Token: 0x0400904D RID: 36941
+		// Token: 0x040090B1 RID: 37041
 		public bool StreamerOnly;
 
-		// Token: 0x0400904E RID: 36942
+		// Token: 0x040090B2 RID: 37042
 		public TwitchAction.RespawnCountTypes RespawnCountType;
 
-		// Token: 0x0400904F RID: 36943
+		// Token: 0x040090B3 RID: 37043
 		public int MinRespawnCount = -1;
 
-		// Token: 0x04009050 RID: 36944
+		// Token: 0x040090B4 RID: 37044
 		public int MaxRespawnCount = -1;
 
-		// Token: 0x04009051 RID: 36945
+		// Token: 0x040090B5 RID: 37045
 		public int RespawnThreshold;
 
-		// Token: 0x04009052 RID: 36946
+		// Token: 0x040090B6 RID: 37046
 		public DynamicProperties Properties;
 
-		// Token: 0x04009053 RID: 36947
+		// Token: 0x040090B7 RID: 37047
 		public static string PropCommand = "command";
 
-		// Token: 0x04009054 RID: 36948
+		// Token: 0x040090B8 RID: 37048
 		public static string PropCommandKey = "command_key";
 
-		// Token: 0x04009055 RID: 36949
+		// Token: 0x040090B9 RID: 37049
 		public static string PropTitle = "title";
 
-		// Token: 0x04009056 RID: 36950
+		// Token: 0x040090BA RID: 37050
 		public static string PropTitleKey = "title_key";
 
-		// Token: 0x04009057 RID: 36951
+		// Token: 0x040090BB RID: 37051
 		public static string PropCategory = "category";
 
-		// Token: 0x04009058 RID: 36952
+		// Token: 0x040090BC RID: 37052
 		public static string PropDisplayCategory = "display_category";
 
-		// Token: 0x04009059 RID: 36953
+		// Token: 0x040090BD RID: 37053
 		public static string PropEventName = "event_name";
 
-		// Token: 0x0400905A RID: 36954
+		// Token: 0x040090BE RID: 37054
 		public static string PropDefaultCost = "default_cost";
 
-		// Token: 0x0400905B RID: 36955
+		// Token: 0x040090BF RID: 37055
 		public static string PropDescription = "description";
 
-		// Token: 0x0400905C RID: 36956
+		// Token: 0x040090C0 RID: 37056
 		public static string PropDescriptionKey = "description_key";
 
-		// Token: 0x0400905D RID: 36957
+		// Token: 0x040090C1 RID: 37057
 		public static string PropStartGameStage = "start_gamestage";
 
-		// Token: 0x0400905E RID: 36958
+		// Token: 0x040090C2 RID: 37058
 		public static string PropCooldown = "cooldown";
 
-		// Token: 0x0400905F RID: 36959
+		// Token: 0x040090C3 RID: 37059
 		public static string PropIsPositive = "is_positive";
 
-		// Token: 0x04009060 RID: 36960
+		// Token: 0x040090C4 RID: 37060
 		public static string PropSpecialOnly = "special_only";
 
-		// Token: 0x04009061 RID: 36961
+		// Token: 0x040090C5 RID: 37061
 		public static string PropAddCooldown = "add_cooldown";
 
-		// Token: 0x04009062 RID: 36962
+		// Token: 0x040090C6 RID: 37062
 		public static string PropCooldownAddAmount = "cooldown_add_amount";
 
-		// Token: 0x04009063 RID: 36963
+		// Token: 0x040090C7 RID: 37063
 		public static string PropCooldownBlocked = "cooldown_blocked";
 
-		// Token: 0x04009064 RID: 36964
+		// Token: 0x040090C8 RID: 37064
 		public static string PropWaitingBlocked = "waiting_blocked";
 
-		// Token: 0x04009065 RID: 36965
+		// Token: 0x040090C9 RID: 37065
 		public static string PropEnabled = "enabled";
 
-		// Token: 0x04009066 RID: 36966
+		// Token: 0x040090CA RID: 37066
 		public static string PropSingleDayUse = "single_day";
 
-		// Token: 0x04009067 RID: 36967
+		// Token: 0x040090CB RID: 37067
 		public static string PropRandomGroup = "random_group";
 
-		// Token: 0x04009068 RID: 36968
+		// Token: 0x040090CC RID: 37068
 		public static string PropReplaces = "replaces";
 
-		// Token: 0x04009069 RID: 36969
+		// Token: 0x040090CD RID: 37069
 		public static string PropShowInActionList = "show_in_action_list";
 
-		// Token: 0x0400906A RID: 36970
+		// Token: 0x040090CE RID: 37070
 		public static string PropPlayBitSound = "play_bit_sound";
 
-		// Token: 0x0400906B RID: 36971
+		// Token: 0x040090CF RID: 37071
 		public static string PropSpecialRequirement = "special_requirement";
 
-		// Token: 0x0400906C RID: 36972
+		// Token: 0x040090D0 RID: 37072
 		public static string PropTwitchNotify = "twitch_notify";
 
-		// Token: 0x0400906D RID: 36973
+		// Token: 0x040090D1 RID: 37073
 		public static string PropDelayNotify = "delay_notify";
 
-		// Token: 0x0400906E RID: 36974
+		// Token: 0x040090D2 RID: 37074
 		public static string PropHideOnDisable = "hide_on_disable";
 
-		// Token: 0x0400906F RID: 36975
+		// Token: 0x040090D3 RID: 37075
 		public static string PropOnlyUsableByType = "only_usable_type";
 
-		// Token: 0x04009070 RID: 36976
+		// Token: 0x040090D4 RID: 37076
 		public static string PropOnlyUsableBy = "only_usable_by";
 
-		// Token: 0x04009071 RID: 36977
+		// Token: 0x040090D5 RID: 37077
 		public static string PropIgnoreCooldown = "ignore_cooldown";
 
-		// Token: 0x04009072 RID: 36978
+		// Token: 0x040090D6 RID: 37078
 		public static string PropIgnoreDiscount = "ignore_discount";
 
-		// Token: 0x04009073 RID: 36979
+		// Token: 0x040090D7 RID: 37079
 		public static string PropPointTypes = "point_type";
 
-		// Token: 0x04009074 RID: 36980
+		// Token: 0x040090D8 RID: 37080
 		public static string PropPresets = "presets";
 
-		// Token: 0x04009075 RID: 36981
+		// Token: 0x040090D9 RID: 37081
 		public static string PropOnlyShowInPreset = "only_show_in_preset";
 
-		// Token: 0x04009076 RID: 36982
+		// Token: 0x040090DA RID: 37082
 		public static string PropVoteCooldownAddition = "vote_cooldown_add";
 
-		// Token: 0x04009077 RID: 36983
+		// Token: 0x040090DB RID: 37083
 		public static string PropStreamerOnly = "streamer_only";
 
-		// Token: 0x04009078 RID: 36984
+		// Token: 0x040090DC RID: 37084
 		public static string PropMinRespawnCount = "min_respawn_count";
 
-		// Token: 0x04009079 RID: 36985
+		// Token: 0x040090DD RID: 37085
 		public static string PropMaxRespawnCount = "max_respawn_count";
 
-		// Token: 0x0400907A RID: 36986
+		// Token: 0x040090DE RID: 37086
 		public static string PropRespawnCountType = "respawn_count_type";
 
-		// Token: 0x0400907B RID: 36987
+		// Token: 0x040090DF RID: 37087
 		public static string PropRespawnThreshold = "respawn_threshold";
 
-		// Token: 0x0400907C RID: 36988
+		// Token: 0x040090E0 RID: 37088
 		public static HashSet<string> ExtendsExcludes = new HashSet<string>
 		{
 			TwitchAction.PropShowInActionList,
@@ -941,7 +941,7 @@ namespace Twitch
 			TwitchAction.PropDescriptionKey
 		};
 
-		// Token: 0x0400907D RID: 36989
+		// Token: 0x040090E1 RID: 37089
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static List<int> bitPrices = new List<int>
 		{
@@ -956,93 +956,93 @@ namespace Twitch
 			8000, 8500, 9000, 9500, 10000
 		};
 
-		// Token: 0x02001852 RID: 6226
+		// Token: 0x02001862 RID: 6242
 		public enum SpecialRequirements
 		{
-			// Token: 0x0400907F RID: 36991
+			// Token: 0x040090E3 RID: 37091
 			None,
-			// Token: 0x04009080 RID: 36992
+			// Token: 0x040090E4 RID: 37092
 			HasSpawnedEntities,
-			// Token: 0x04009081 RID: 36993
+			// Token: 0x040090E5 RID: 37093
 			NoSpawnedEntities,
-			// Token: 0x04009082 RID: 36994
+			// Token: 0x040090E6 RID: 37094
 			Bloodmoon,
-			// Token: 0x04009083 RID: 36995
+			// Token: 0x040090E7 RID: 37095
 			NotBloodmoon,
-			// Token: 0x04009084 RID: 36996
+			// Token: 0x040090E8 RID: 37096
 			NotBloodmoonDay,
-			// Token: 0x04009085 RID: 36997
+			// Token: 0x040090E9 RID: 37097
 			EarlyDay,
-			// Token: 0x04009086 RID: 36998
+			// Token: 0x040090EA RID: 37098
 			Daytime,
-			// Token: 0x04009087 RID: 36999
+			// Token: 0x040090EB RID: 37099
 			Night,
-			// Token: 0x04009088 RID: 37000
+			// Token: 0x040090EC RID: 37100
 			NotAllDaySetting,
-			// Token: 0x04009089 RID: 37001
+			// Token: 0x040090ED RID: 37101
 			IsCooldown,
-			// Token: 0x0400908A RID: 37002
+			// Token: 0x040090EE RID: 37102
 			InLandClaim,
-			// Token: 0x0400908B RID: 37003
+			// Token: 0x040090EF RID: 37103
 			NotInLandClaim,
-			// Token: 0x0400908C RID: 37004
+			// Token: 0x040090F0 RID: 37104
 			Safe,
-			// Token: 0x0400908D RID: 37005
+			// Token: 0x040090F1 RID: 37105
 			NotSafe,
-			// Token: 0x0400908E RID: 37006
+			// Token: 0x040090F2 RID: 37106
 			NoFullProgression,
-			// Token: 0x0400908F RID: 37007
+			// Token: 0x040090F3 RID: 37107
 			NotOnVehicle,
-			// Token: 0x04009090 RID: 37008
+			// Token: 0x040090F4 RID: 37108
 			NotInTrader,
-			// Token: 0x04009091 RID: 37009
+			// Token: 0x040090F5 RID: 37109
 			Encumbrance,
-			// Token: 0x04009092 RID: 37010
+			// Token: 0x040090F6 RID: 37110
 			WeatherGracePeriod,
-			// Token: 0x04009093 RID: 37011
+			// Token: 0x040090F7 RID: 37111
 			NotOnQuest,
-			// Token: 0x04009094 RID: 37012
+			// Token: 0x040090F8 RID: 37112
 			OnQuest
 		}
 
-		// Token: 0x02001853 RID: 6227
+		// Token: 0x02001863 RID: 6243
 		public enum OnlyUsableTypes
 		{
-			// Token: 0x04009096 RID: 37014
+			// Token: 0x040090FA RID: 37114
 			Everyone,
-			// Token: 0x04009097 RID: 37015
+			// Token: 0x040090FB RID: 37115
 			Broadcaster,
-			// Token: 0x04009098 RID: 37016
+			// Token: 0x040090FC RID: 37116
 			Mods,
-			// Token: 0x04009099 RID: 37017
+			// Token: 0x040090FD RID: 37117
 			VIPs,
-			// Token: 0x0400909A RID: 37018
+			// Token: 0x040090FE RID: 37118
 			Subs,
-			// Token: 0x0400909B RID: 37019
+			// Token: 0x040090FF RID: 37119
 			Name
 		}
 
-		// Token: 0x02001854 RID: 6228
+		// Token: 0x02001864 RID: 6244
 		public enum PointTypes
 		{
-			// Token: 0x0400909D RID: 37021
+			// Token: 0x04009101 RID: 37121
 			PP,
-			// Token: 0x0400909E RID: 37022
+			// Token: 0x04009102 RID: 37122
 			SP,
-			// Token: 0x0400909F RID: 37023
+			// Token: 0x04009103 RID: 37123
 			Bits
 		}
 
-		// Token: 0x02001855 RID: 6229
+		// Token: 0x02001865 RID: 6245
 		public enum RespawnCountTypes
 		{
-			// Token: 0x040090A1 RID: 37025
+			// Token: 0x04009105 RID: 37125
 			None,
-			// Token: 0x040090A2 RID: 37026
+			// Token: 0x04009106 RID: 37126
 			Both,
-			// Token: 0x040090A3 RID: 37027
+			// Token: 0x04009107 RID: 37127
 			BlocksOnly,
-			// Token: 0x040090A4 RID: 37028
+			// Token: 0x04009108 RID: 37128
 			SpawnsOnly
 		}
 	}

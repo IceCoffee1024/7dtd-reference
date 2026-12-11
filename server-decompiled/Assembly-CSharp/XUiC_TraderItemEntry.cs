@@ -2,23 +2,23 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020010AC RID: 4268
+// Token: 0x020010AE RID: 4270
 [Preserve]
 public class XUiC_TraderItemEntry : XUiC_SelectableEntry
 {
-	// Token: 0x17000FEC RID: 4076
-	// (get) Token: 0x06008733 RID: 34611 RVA: 0x0033A3C6 File Offset: 0x003385C6
-	// (set) Token: 0x06008734 RID: 34612 RVA: 0x0033A3CE File Offset: 0x003385CE
+	// Token: 0x17000FEF RID: 4079
+	// (get) Token: 0x06008759 RID: 34649 RVA: 0x0033BD06 File Offset: 0x00339F06
+	// (set) Token: 0x0600875A RID: 34650 RVA: 0x0033BD0E File Offset: 0x00339F0E
 	public XUiC_TraderWindow TraderWindow { get; set; }
 
-	// Token: 0x17000FED RID: 4077
-	// (get) Token: 0x06008735 RID: 34613 RVA: 0x0033A3D7 File Offset: 0x003385D7
-	// (set) Token: 0x06008736 RID: 34614 RVA: 0x0033A3DF File Offset: 0x003385DF
+	// Token: 0x17000FF0 RID: 4080
+	// (get) Token: 0x0600875B RID: 34651 RVA: 0x0033BD17 File Offset: 0x00339F17
+	// (set) Token: 0x0600875C RID: 34652 RVA: 0x0033BD1F File Offset: 0x00339F1F
 	public XUiC_ItemInfoWindow InfoWindow { get; set; }
 
-	// Token: 0x17000FEE RID: 4078
-	// (get) Token: 0x06008737 RID: 34615 RVA: 0x0033A3E8 File Offset: 0x003385E8
-	// (set) Token: 0x06008738 RID: 34616 RVA: 0x0033A3F0 File Offset: 0x003385F0
+	// Token: 0x17000FF1 RID: 4081
+	// (get) Token: 0x0600875D RID: 34653 RVA: 0x0033BD28 File Offset: 0x00339F28
+	// (set) Token: 0x0600875E RID: 34654 RVA: 0x0033BD30 File Offset: 0x00339F30
 	public ItemStack Item
 	{
 		get
@@ -39,7 +39,7 @@ public class XUiC_TraderItemEntry : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x06008739 RID: 34617 RVA: 0x0033A47C File Offset: 0x0033867C
+	// Token: 0x0600875F RID: 34655 RVA: 0x0033BDBC File Offset: 0x00339FBC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void SelectedChanged(bool isSelected)
 	{
@@ -50,7 +50,7 @@ public class XUiC_TraderItemEntry : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x0600873A RID: 34618 RVA: 0x0033A4EC File Offset: 0x003386EC
+	// Token: 0x06008760 RID: 34656 RVA: 0x0033BE2C File Offset: 0x0033A02C
 	public override void Init()
 	{
 		base.Init();
@@ -65,7 +65,7 @@ public class XUiC_TraderItemEntry : XUiC_SelectableEntry
 		this.IsDirty = true;
 	}
 
-	// Token: 0x0600873B RID: 34619 RVA: 0x0033A54C File Offset: 0x0033874C
+	// Token: 0x06008761 RID: 34657 RVA: 0x0033BE8C File Offset: 0x0033A08C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnHovered(bool _isOver)
 	{
@@ -84,7 +84,7 @@ public class XUiC_TraderItemEntry : XUiC_SelectableEntry
 		base.OnHovered(_isOver);
 	}
 
-	// Token: 0x0600873C RID: 34620 RVA: 0x0033A5C4 File Offset: 0x003387C4
+	// Token: 0x06008762 RID: 34658 RVA: 0x0033BF04 File Offset: 0x0033A104
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -369,7 +369,7 @@ public class XUiC_TraderItemEntry : XUiC_SelectableEntry
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x0600873D RID: 34621 RVA: 0x0033AE78 File Offset: 0x00339078
+	// Token: 0x06008763 RID: 34659 RVA: 0x0033C7B8 File Offset: 0x0033A9B8
 	public void Refresh()
 	{
 		if (base.IsSelected)
@@ -380,62 +380,62 @@ public class XUiC_TraderItemEntry : XUiC_SelectableEntry
 		base.RefreshBindings();
 	}
 
-	// Token: 0x0400647D RID: 25725
+	// Token: 0x04006492 RID: 25746
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemStack item;
 
-	// Token: 0x0400647E RID: 25726
+	// Token: 0x04006493 RID: 25747
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemClass itemClass;
 
-	// Token: 0x0400647F RID: 25727
+	// Token: 0x04006494 RID: 25748
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isHovered;
 
-	// Token: 0x04006480 RID: 25728
+	// Token: 0x04006495 RID: 25749
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hasIngredients;
 
-	// Token: 0x04006481 RID: 25729
+	// Token: 0x04006496 RID: 25750
 	public int SlotIndex;
 
-	// Token: 0x04006482 RID: 25730
+	// Token: 0x04006497 RID: 25751
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite background;
 
-	// Token: 0x04006485 RID: 25733
+	// Token: 0x0400649A RID: 25754
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<string, int> itemNameFormatter = new CachedStringFormatter<string, int>((string _s, int _i) => string.Format("{0} ({1})", _s, _i));
 
-	// Token: 0x04006486 RID: 25734
+	// Token: 0x0400649B RID: 25755
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor itemicontintcolorFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x04006487 RID: 25735
+	// Token: 0x0400649C RID: 25756
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor durabilityColorFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x04006488 RID: 25736
+	// Token: 0x0400649D RID: 25757
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt durabilityValueFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x04006489 RID: 25737
+	// Token: 0x0400649E RID: 25758
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterFloat durabilityFillFormatter = new CachedStringFormatterFloat(null);
 
-	// Token: 0x0400648A RID: 25738
+	// Token: 0x0400649F RID: 25759
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterFloat removedDurabilityFillFormatter = new CachedStringFormatterFloat(null);
 
-	// Token: 0x0400648B RID: 25739
+	// Token: 0x040064A0 RID: 25760
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor stateColorFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x0400648C RID: 25740
+	// Token: 0x040064A1 RID: 25761
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt itemPriceFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x0400648D RID: 25741
+	// Token: 0x040064A2 RID: 25762
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor altitemtypeiconcolorFormatter = new CachedStringFormatterXuiRgbaColor();
 }

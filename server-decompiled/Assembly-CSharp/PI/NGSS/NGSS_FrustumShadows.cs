@@ -4,20 +4,20 @@ using UnityEngine.Rendering;
 
 namespace PI.NGSS
 {
-	// Token: 0x02001B8B RID: 7051
+	// Token: 0x02001B9D RID: 7069
 	[ImageEffectAllowedInSceneView]
 	[ExecuteInEditMode]
 	public class NGSS_FrustumShadows : MonoBehaviour
 	{
-		// Token: 0x0600D32E RID: 54062 RVA: 0x004C994E File Offset: 0x004C7B4E
+		// Token: 0x0600D39E RID: 54174 RVA: 0x004CCD3E File Offset: 0x004CAF3E
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool IsNotSupported()
 		{
 			return SystemInfo.graphicsDeviceType == GraphicsDeviceType.OpenGLES2;
 		}
 
-		// Token: 0x17001A88 RID: 6792
-		// (get) Token: 0x0600D32F RID: 54063 RVA: 0x004C9E70 File Offset: 0x004C8070
+		// Token: 0x17001A9E RID: 6814
+		// (get) Token: 0x0600D39F RID: 54175 RVA: 0x004CD260 File Offset: 0x004CB460
 		public Camera mCamera
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -40,9 +40,9 @@ namespace PI.NGSS
 			}
 		}
 
-		// Token: 0x17001A89 RID: 6793
-		// (get) Token: 0x0600D331 RID: 54065 RVA: 0x004C9EE0 File Offset: 0x004C80E0
-		// (set) Token: 0x0600D330 RID: 54064 RVA: 0x004C9ED6 File Offset: 0x004C80D6
+		// Token: 0x17001A9F RID: 6815
+		// (get) Token: 0x0600D3A1 RID: 54177 RVA: 0x004CD2D0 File Offset: 0x004CB4D0
+		// (set) Token: 0x0600D3A0 RID: 54176 RVA: 0x004CD2C6 File Offset: 0x004CB4C6
 		public Material mMaterial
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -70,7 +70,7 @@ namespace PI.NGSS
 			}
 		}
 
-		// Token: 0x0600D332 RID: 54066 RVA: 0x004C9F50 File Offset: 0x004C8150
+		// Token: 0x0600D3A2 RID: 54178 RVA: 0x004CD340 File Offset: 0x004CB540
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void AddCommandBuffers()
 		{
@@ -104,7 +104,7 @@ namespace PI.NGSS
 			}
 		}
 
-		// Token: 0x0600D333 RID: 54067 RVA: 0x004CA008 File Offset: 0x004C8208
+		// Token: 0x0600D3A3 RID: 54179 RVA: 0x004CD3F8 File Offset: 0x004CB5F8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void RemoveCommandBuffers()
 		{
@@ -117,7 +117,7 @@ namespace PI.NGSS
 			this._isInit = false;
 		}
 
-		// Token: 0x0600D334 RID: 54068 RVA: 0x004CA054 File Offset: 0x004C8254
+		// Token: 0x0600D3A4 RID: 54180 RVA: 0x004CD444 File Offset: 0x004CB644
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Init()
 		{
@@ -161,7 +161,7 @@ namespace PI.NGSS
 			this._isInit = true;
 		}
 
-		// Token: 0x0600D335 RID: 54069 RVA: 0x004CA283 File Offset: 0x004C8483
+		// Token: 0x0600D3A5 RID: 54181 RVA: 0x004CD673 File Offset: 0x004CB873
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnEnable()
 		{
@@ -174,7 +174,7 @@ namespace PI.NGSS
 			this.Init();
 		}
 
-		// Token: 0x0600D336 RID: 54070 RVA: 0x004CA2A6 File Offset: 0x004C84A6
+		// Token: 0x0600D3A6 RID: 54182 RVA: 0x004CD696 File Offset: 0x004CB896
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnDisable()
 		{
@@ -190,7 +190,7 @@ namespace PI.NGSS
 			}
 		}
 
-		// Token: 0x0600D337 RID: 54071 RVA: 0x004CA2E5 File Offset: 0x004C84E5
+		// Token: 0x0600D3A7 RID: 54183 RVA: 0x004CD6D5 File Offset: 0x004CB8D5
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnApplicationQuit()
 		{
@@ -200,7 +200,7 @@ namespace PI.NGSS
 			}
 		}
 
-		// Token: 0x0600D338 RID: 54072 RVA: 0x004CA2F8 File Offset: 0x004C84F8
+		// Token: 0x0600D3A8 RID: 54184 RVA: 0x004CD6E8 File Offset: 0x004CB8E8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnPreRender()
 		{
@@ -281,14 +281,14 @@ namespace PI.NGSS
 			this.mMaterial.SetFloat("RayScreenScale", this.m_rayScreenScale ? 1f : 0f);
 		}
 
-		// Token: 0x0600D339 RID: 54073 RVA: 0x004CA680 File Offset: 0x004C8880
+		// Token: 0x0600D3A9 RID: 54185 RVA: 0x004CDA70 File Offset: 0x004CBC70
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnPostRender()
 		{
 			Shader.SetGlobalFloat("NGSS_FRUSTUM_SHADOWS_ENABLED", 0f);
 		}
 
-		// Token: 0x0600D33A RID: 54074 RVA: 0x004CA691 File Offset: 0x004C8891
+		// Token: 0x0600D3AA RID: 54186 RVA: 0x004CDA81 File Offset: 0x004CBC81
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void BlitXR(CommandBuffer cmd, RenderTargetIdentifier src, RenderTargetIdentifier dest, Material mat, int pass)
 		{
@@ -297,8 +297,8 @@ namespace PI.NGSS
 			cmd.DrawMesh(this.FullScreenTriangle, Matrix4x4.identity, mat, pass);
 		}
 
-		// Token: 0x17001A8A RID: 6794
-		// (get) Token: 0x0600D33B RID: 54075 RVA: 0x004CA6C0 File Offset: 0x004C88C0
+		// Token: 0x17001AA0 RID: 6816
+		// (get) Token: 0x0600D3AB RID: 54187 RVA: 0x004CDAB0 File Offset: 0x004CBCB0
 		public Mesh FullScreenTriangle
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -324,140 +324,140 @@ namespace PI.NGSS
 			}
 		}
 
-		// Token: 0x0400A0E0 RID: 41184
+		// Token: 0x0400A14B RID: 41291
 		[Header("REFERENCES")]
 		public Light mainShadowsLight;
 
-		// Token: 0x0400A0E1 RID: 41185
+		// Token: 0x0400A14C RID: 41292
 		public Shader frustumShadowsShader;
 
-		// Token: 0x0400A0E2 RID: 41186
+		// Token: 0x0400A14D RID: 41293
 		[Header("SHADOWS SETTINGS")]
 		[Tooltip("Poisson Noise. Randomize samples to remove repeated patterns.")]
 		public bool m_dithering;
 
-		// Token: 0x0400A0E3 RID: 41187
+		// Token: 0x0400A14E RID: 41294
 		[Tooltip("If enabled a faster separable blur will be used.\nIf disabled a slower depth aware blur will be used.")]
 		public bool m_fastBlur = true;
 
-		// Token: 0x0400A0E4 RID: 41188
+		// Token: 0x0400A14F RID: 41295
 		[Tooltip("If enabled, backfaced lit fragments will be skipped increasing performance. Requires GBuffer normals.")]
 		public bool m_deferredBackfaceOptimization;
 
-		// Token: 0x0400A0E5 RID: 41189
+		// Token: 0x0400A150 RID: 41296
 		[Range(0f, 1f)]
 		[Tooltip("Set how backfaced lit fragments are shaded. Requires DeferredBackfaceOptimization to be enabled.")]
 		public float m_deferredBackfaceTranslucency;
 
-		// Token: 0x0400A0E6 RID: 41190
+		// Token: 0x0400A151 RID: 41297
 		[Tooltip("Tweak this value to remove soft-shadows leaking around edges.")]
 		[Range(0.01f, 1f)]
 		public float m_shadowsEdgeBlur = 0.25f;
 
-		// Token: 0x0400A0E7 RID: 41191
+		// Token: 0x0400A152 RID: 41298
 		[Tooltip("Overall softness of the shadows.")]
 		[Range(0.01f, 1f)]
 		public float m_shadowsBlur = 0.5f;
 
-		// Token: 0x0400A0E8 RID: 41192
+		// Token: 0x0400A153 RID: 41299
 		[Tooltip("Overall softness of the shadows. Higher values than 1 wont work well if FastBlur is enabled.")]
 		[Range(1f, 4f)]
 		public int m_shadowsBlurIterations = 1;
 
-		// Token: 0x0400A0E9 RID: 41193
+		// Token: 0x0400A154 RID: 41300
 		[Tooltip("Rising this value will make shadows more blurry but also lower in resolution.")]
 		[Range(1f, 4f)]
 		public int m_shadowsDownGrade = 1;
 
-		// Token: 0x0400A0EA RID: 41194
+		// Token: 0x0400A155 RID: 41301
 		[Tooltip("Tweak this value if your objects display backface shadows.")]
 		[Range(0f, 1f)]
 		public float m_shadowsBias = 0.05f;
 
-		// Token: 0x0400A0EB RID: 41195
+		// Token: 0x0400A156 RID: 41302
 		[Tooltip("The distance in metters from camera where shadows start to shown.")]
 		public float m_shadowsDistanceStart;
 
-		// Token: 0x0400A0EC RID: 41196
+		// Token: 0x0400A157 RID: 41303
 		[Header("RAY SETTINGS")]
 		[Tooltip("If enabled the ray length will be scaled at screen space instead of world space. Keep it enabled for an infinite view shadows coverage. Disable it for a ContactShadows like effect. Adjust the Ray Scale property accordingly.")]
 		public bool m_rayScreenScale = true;
 
-		// Token: 0x0400A0ED RID: 41197
+		// Token: 0x0400A158 RID: 41304
 		[Tooltip("Number of samplers between each step. The higher values produces less gaps between shadows but is more costly.")]
 		[Range(16f, 128f)]
 		public int m_raySamples = 64;
 
-		// Token: 0x0400A0EE RID: 41198
+		// Token: 0x0400A159 RID: 41305
 		[Tooltip("The higher the value, the larger the shadows ray will be.")]
 		[Range(0.01f, 1f)]
 		public float m_rayScale = 0.25f;
 
-		// Token: 0x0400A0EF RID: 41199
+		// Token: 0x0400A15A RID: 41306
 		[Tooltip("The higher the value, the ticker the shadows will look.")]
 		[Range(0f, 1f)]
 		public float m_rayThickness = 0.01f;
 
-		// Token: 0x0400A0F0 RID: 41200
+		// Token: 0x0400A15B RID: 41307
 		[Header("TEMPORAL SETTINGS")]
 		[Tooltip("Enable this option if you use temporal anti-aliasing in your project. Works better when Dithering is enabled.")]
 		public bool m_Temporal;
 
-		// Token: 0x0400A0F1 RID: 41201
+		// Token: 0x0400A15C RID: 41308
 		[Range(0f, 1f)]
 		public float m_JitterScale = 0.5f;
 
-		// Token: 0x0400A0F2 RID: 41202
+		// Token: 0x0400A15D RID: 41309
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int m_temporalJitter;
 
-		// Token: 0x0400A0F3 RID: 41203
+		// Token: 0x0400A15E RID: 41310
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int _iterations = 1;
 
-		// Token: 0x0400A0F4 RID: 41204
+		// Token: 0x0400A15F RID: 41311
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int _downGrade = 1;
 
-		// Token: 0x0400A0F5 RID: 41205
+		// Token: 0x0400A160 RID: 41312
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int _width;
 
-		// Token: 0x0400A0F6 RID: 41206
+		// Token: 0x0400A161 RID: 41313
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int _height;
 
-		// Token: 0x0400A0F7 RID: 41207
+		// Token: 0x0400A162 RID: 41314
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public RenderingPath _currentRenderingPath;
 
-		// Token: 0x0400A0F8 RID: 41208
+		// Token: 0x0400A163 RID: 41315
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public CommandBuffer computeShadowsCB;
 
-		// Token: 0x0400A0F9 RID: 41209
+		// Token: 0x0400A164 RID: 41316
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public bool _isInit;
 
-		// Token: 0x0400A0FA RID: 41210
+		// Token: 0x0400A165 RID: 41317
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public Camera _mCamera;
 
-		// Token: 0x0400A0FB RID: 41211
+		// Token: 0x0400A166 RID: 41318
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public Material _mMaterial;
 
-		// Token: 0x0400A0FC RID: 41212
+		// Token: 0x0400A167 RID: 41319
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public Mesh _fullScreenTriangle;

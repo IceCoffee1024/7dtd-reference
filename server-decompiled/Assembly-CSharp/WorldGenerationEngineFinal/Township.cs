@@ -5,24 +5,24 @@ using UnityEngine;
 
 namespace WorldGenerationEngineFinal
 {
-	// Token: 0x02001798 RID: 6040
+	// Token: 0x020017A8 RID: 6056
 	public class Township
 	{
-		// Token: 0x0600BB68 RID: 47976 RVA: 0x004549BC File Offset: 0x00452BBC
+		// Token: 0x0600BBCE RID: 48078 RVA: 0x00457A44 File Offset: 0x00455C44
 		public Township(WorldBuilder _worldBuilder, TownshipData _townshipData)
 		{
 			this.worldBuilder = _worldBuilder;
 			this.townshipData = _townshipData;
 		}
 
-		// Token: 0x0600BB69 RID: 47977 RVA: 0x00454A14 File Offset: 0x00452C14
+		// Token: 0x0600BBCF RID: 48079 RVA: 0x00457A9C File Offset: 0x00455C9C
 		public void Cleanup()
 		{
 			GameRandomManager.Instance.FreeGameRandom(this.rand);
 		}
 
-		// Token: 0x17001764 RID: 5988
-		// (get) Token: 0x0600BB6A RID: 47978 RVA: 0x00454A26 File Offset: 0x00452C26
+		// Token: 0x1700177A RID: 6010
+		// (get) Token: 0x0600BBD0 RID: 48080 RVA: 0x00457AAE File Offset: 0x00455CAE
 		public TownshipData Data
 		{
 			get
@@ -31,38 +31,38 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600BB6B RID: 47979 RVA: 0x00454A2E File Offset: 0x00452C2E
+		// Token: 0x0600BBD1 RID: 48081 RVA: 0x00457AB6 File Offset: 0x00455CB6
 		public string GetTypeName()
 		{
 			return this.townshipData.Name;
 		}
 
-		// Token: 0x0600BB6C RID: 47980 RVA: 0x00454A3B File Offset: 0x00452C3B
+		// Token: 0x0600BBD2 RID: 48082 RVA: 0x00457AC3 File Offset: 0x00455CC3
 		public bool IsBig()
 		{
 			return this.townshipData.Name == "citybig";
 		}
 
-		// Token: 0x0600BB6D RID: 47981 RVA: 0x00454A52 File Offset: 0x00452C52
+		// Token: 0x0600BBD3 RID: 48083 RVA: 0x00457ADA File Offset: 0x00455CDA
 		public bool IsRoadside()
 		{
 			return this.townshipData.Category == TownshipData.eCategory.Roadside;
 		}
 
-		// Token: 0x0600BB6E RID: 47982 RVA: 0x00454A62 File Offset: 0x00452C62
+		// Token: 0x0600BBD4 RID: 48084 RVA: 0x00457AEA File Offset: 0x00455CEA
 		public bool IsRural()
 		{
 			return this.townshipData.Category == TownshipData.eCategory.Rural;
 		}
 
-		// Token: 0x0600BB6F RID: 47983 RVA: 0x00454A72 File Offset: 0x00452C72
+		// Token: 0x0600BBD5 RID: 48085 RVA: 0x00457AFA File Offset: 0x00455CFA
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public bool IsWilderness()
 		{
 			return this.townshipData.Category == TownshipData.eCategory.Wilderness;
 		}
 
-		// Token: 0x0600BB70 RID: 47984 RVA: 0x00454A82 File Offset: 0x00452C82
+		// Token: 0x0600BBD6 RID: 48086 RVA: 0x00457B0A File Offset: 0x00455D0A
 		public void SortGatewaysClockwise()
 		{
 			this.Gateways.Sort(delegate(StreetTile _t1, StreetTile _t2)
@@ -73,7 +73,7 @@ namespace WorldGenerationEngineFinal
 			});
 		}
 
-		// Token: 0x0600BB71 RID: 47985 RVA: 0x00454A9C File Offset: 0x00452C9C
+		// Token: 0x0600BBD7 RID: 48087 RVA: 0x00457B24 File Offset: 0x00455D24
 		public void CleanupStreets()
 		{
 			if (this.Streets == null || this.Streets.Count == 0)
@@ -97,7 +97,7 @@ namespace WorldGenerationEngineFinal
 			this.BufferArea = new Rect(this.Area.xMin - 150f, this.Area.yMin - 150f, this.Area.width + 300f, this.Area.height + 300f);
 		}
 
-		// Token: 0x0600BB72 RID: 47986 RVA: 0x00454C08 File Offset: 0x00452E08
+		// Token: 0x0600BBD8 RID: 48088 RVA: 0x00457C90 File Offset: 0x00455E90
 		public void SpawnPrefabs()
 		{
 			foreach (StreetTile streetTile in this.Streets.Values)
@@ -114,7 +114,7 @@ namespace WorldGenerationEngineFinal
 			this.Prefabs.Clear();
 		}
 
-		// Token: 0x0600BB73 RID: 47987 RVA: 0x00454C7C File Offset: 0x00452E7C
+		// Token: 0x0600BBD9 RID: 48089 RVA: 0x00457D04 File Offset: 0x00455F04
 		public StreetTile CalcCenterStreetTile()
 		{
 			if (this.centerMostTile != null)
@@ -167,13 +167,13 @@ namespace WorldGenerationEngineFinal
 			return streetTile2;
 		}
 
-		// Token: 0x0600BB74 RID: 47988 RVA: 0x00454E48 File Offset: 0x00453048
+		// Token: 0x0600BBDA RID: 48090 RVA: 0x00457ED0 File Offset: 0x004560D0
 		public void AddToUsedPOIList(string name)
 		{
 			this.worldBuilder.PrefabManager.AddUsedPrefab(name);
 		}
 
-		// Token: 0x0600BB75 RID: 47989 RVA: 0x00454E5C File Offset: 0x0045305C
+		// Token: 0x0600BBDB RID: 48091 RVA: 0x00457EE4 File Offset: 0x004560E4
 		public List<Vector2i> GetUnusedTownExits(int _gatewayUnusedMax = 4)
 		{
 			this.list.Clear();
@@ -206,14 +206,14 @@ namespace WorldGenerationEngineFinal
 			return this.list;
 		}
 
-		// Token: 0x0600BB76 RID: 47990 RVA: 0x00454FA8 File Offset: 0x004531A8
+		// Token: 0x0600BBDC RID: 48092 RVA: 0x00458030 File Offset: 0x00456230
 		public void AddPrefab(PrefabDataInstance pdi)
 		{
 			this.Prefabs.Add(pdi);
 			this.worldBuilder.PrefabManager.AddUsedPrefabWorld(this.ID, pdi);
 		}
 
-		// Token: 0x0600BB77 RID: 47991 RVA: 0x00454FD0 File Offset: 0x004531D0
+		// Token: 0x0600BBDD RID: 48093 RVA: 0x00458058 File Offset: 0x00456258
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool[] GetNeighborExits(StreetTile current)
 		{
@@ -237,7 +237,7 @@ namespace WorldGenerationEngineFinal
 			return array;
 		}
 
-		// Token: 0x0600BB78 RID: 47992 RVA: 0x004550CC File Offset: 0x004532CC
+		// Token: 0x0600BBDE RID: 48094 RVA: 0x00458154 File Offset: 0x00456354
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int GetNeighborCount(Vector2i current)
 		{
@@ -253,70 +253,70 @@ namespace WorldGenerationEngineFinal
 			return num;
 		}
 
-		// Token: 0x0600BB79 RID: 47993 RVA: 0x00455128 File Offset: 0x00453328
+		// Token: 0x0600BBDF RID: 48095 RVA: 0x004581B0 File Offset: 0x004563B0
 		public override string ToString()
 		{
 			return string.Format("Township {0}, {1}, {2}", this.townshipData.Name, this.townshipData.Category, this.ID);
 		}
 
-		// Token: 0x04008BEC RID: 35820
+		// Token: 0x04008C4E RID: 35918
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int BUFFER_DISTANCE = 300;
 
-		// Token: 0x04008BED RID: 35821
+		// Token: 0x04008C4F RID: 35919
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly WorldBuilder worldBuilder;
 
-		// Token: 0x04008BEE RID: 35822
+		// Token: 0x04008C50 RID: 35920
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly TownshipData townshipData;
 
-		// Token: 0x04008BEF RID: 35823
+		// Token: 0x04008C51 RID: 35921
 		public int ID;
 
-		// Token: 0x04008BF0 RID: 35824
+		// Token: 0x04008C52 RID: 35922
 		public BiomeType BiomeType;
 
-		// Token: 0x04008BF1 RID: 35825
+		// Token: 0x04008C53 RID: 35923
 		public Rect Area;
 
-		// Token: 0x04008BF2 RID: 35826
+		// Token: 0x04008C54 RID: 35924
 		public Rect BufferArea;
 
-		// Token: 0x04008BF3 RID: 35827
+		// Token: 0x04008C55 RID: 35925
 		[PublicizedFrom(EAccessModifier.Private)]
 		public StreetTile commercialCap;
 
-		// Token: 0x04008BF4 RID: 35828
+		// Token: 0x04008C56 RID: 35926
 		[PublicizedFrom(EAccessModifier.Private)]
 		public StreetTile ruralCap;
 
-		// Token: 0x04008BF5 RID: 35829
+		// Token: 0x04008C57 RID: 35927
 		public Vector2i GridCenter;
 
-		// Token: 0x04008BF6 RID: 35830
+		// Token: 0x04008C58 RID: 35928
 		public int Height;
 
-		// Token: 0x04008BF7 RID: 35831
+		// Token: 0x04008C59 RID: 35929
 		[PublicizedFrom(EAccessModifier.Private)]
 		public StreetTile centerMostTile;
 
-		// Token: 0x04008BF8 RID: 35832
+		// Token: 0x04008C5A RID: 35930
 		public Dictionary<Vector2i, StreetTile> Streets = new Dictionary<Vector2i, StreetTile>();
 
-		// Token: 0x04008BF9 RID: 35833
+		// Token: 0x04008C5B RID: 35931
 		public List<PrefabDataInstance> Prefabs = new List<PrefabDataInstance>();
 
-		// Token: 0x04008BFA RID: 35834
+		// Token: 0x04008C5C RID: 35932
 		public List<StreetTile> Gateways = new List<StreetTile>();
 
-		// Token: 0x04008BFB RID: 35835
+		// Token: 0x04008C5D RID: 35933
 		public Dictionary<Township, int> TownshipConnectionCounts = new Dictionary<Township, int>();
 
-		// Token: 0x04008BFC RID: 35836
+		// Token: 0x04008C5E RID: 35934
 		public GameRandom rand;
 
-		// Token: 0x04008BFD RID: 35837
+		// Token: 0x04008C5F RID: 35935
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<Vector2i> list = new List<Vector2i>();
 	}

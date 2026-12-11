@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x0200065C RID: 1628
+// Token: 0x0200065B RID: 1627
 public class BuffManager
 {
-	// Token: 0x060034B6 RID: 13494 RVA: 0x0015D7B0 File Offset: 0x0015B9B0
+	// Token: 0x060034CD RID: 13517 RVA: 0x0015DD60 File Offset: 0x0015BF60
 	public static void Cleanup()
 	{
 		if (BuffManager.Buffs != null)
@@ -13,13 +13,13 @@ public class BuffManager
 		}
 	}
 
-	// Token: 0x060034B7 RID: 13495 RVA: 0x0015D7C9 File Offset: 0x0015B9C9
+	// Token: 0x060034CE RID: 13518 RVA: 0x0015DD79 File Offset: 0x0015BF79
 	public static void AddBuff(BuffClass _buffClass)
 	{
 		BuffManager.Buffs[_buffClass.Name] = _buffClass;
 	}
 
-	// Token: 0x060034B8 RID: 13496 RVA: 0x0015D7DC File Offset: 0x0015B9DC
+	// Token: 0x060034CF RID: 13519 RVA: 0x0015DD8C File Offset: 0x0015BF8C
 	public static BuffClass GetBuff(string _name)
 	{
 		BuffClass buffClass;
@@ -27,6 +27,6 @@ public class BuffManager
 		return buffClass;
 	}
 
-	// Token: 0x040029DD RID: 10717
+	// Token: 0x040029E6 RID: 10726
 	public static CaseInsensitiveStringDictionary<BuffClass> Buffs;
 }

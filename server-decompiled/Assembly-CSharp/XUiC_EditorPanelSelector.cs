@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F4B RID: 3915
+// Token: 0x02000F4D RID: 3917
 [Preserve]
 public class XUiC_EditorPanelSelector : XUiController
 {
-	// Token: 0x06007A29 RID: 31273 RVA: 0x002E3408 File Offset: 0x002E1608
+	// Token: 0x06007A4E RID: 31310 RVA: 0x002E4AFC File Offset: 0x002E2CFC
 	public override void Init()
 	{
 		base.Init();
@@ -18,14 +18,14 @@ public class XUiC_EditorPanelSelector : XUiController
 		}
 	}
 
-	// Token: 0x06007A2A RID: 31274 RVA: 0x002E3461 File Offset: 0x002E1661
+	// Token: 0x06007A4F RID: 31311 RVA: 0x002E4B55 File Offset: 0x002E2D55
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ButtonsOnCategoryClickChanged(XUiC_CategoryEntry _categoryEntry)
 	{
 		this.OpenSelectedWindow();
 	}
 
-	// Token: 0x06007A2B RID: 31275 RVA: 0x002E346C File Offset: 0x002E166C
+	// Token: 0x06007A50 RID: 31312 RVA: 0x002E4B60 File Offset: 0x002E2D60
 	public void OpenSelectedWindow()
 	{
 		if (this.buttons == null)
@@ -47,7 +47,7 @@ public class XUiC_EditorPanelSelector : XUiController
 		}
 	}
 
-	// Token: 0x06007A2C RID: 31276 RVA: 0x002E3524 File Offset: 0x002E1724
+	// Token: 0x06007A51 RID: 31313 RVA: 0x002E4C18 File Offset: 0x002E2E18
 	public void SetSelected(string _name)
 	{
 		XUiC_CategoryList xuiC_CategoryList = this.buttons;
@@ -58,7 +58,7 @@ public class XUiC_EditorPanelSelector : XUiController
 		xuiC_CategoryList.SetCategory(_name);
 	}
 
-	// Token: 0x06007A2D RID: 31277 RVA: 0x002E3537 File Offset: 0x002E1737
+	// Token: 0x06007A52 RID: 31314 RVA: 0x002E4C2B File Offset: 0x002E2E2B
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -69,7 +69,7 @@ public class XUiC_EditorPanelSelector : XUiController
 		this.OpenSelectedWindow();
 	}
 
-	// Token: 0x06007A2E RID: 31278 RVA: 0x002E3574 File Offset: 0x002E1774
+	// Token: 0x06007A53 RID: 31315 RVA: 0x002E4C68 File Offset: 0x002E2E68
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -82,7 +82,7 @@ public class XUiC_EditorPanelSelector : XUiController
 		}
 	}
 
-	// Token: 0x06007A2F RID: 31279 RVA: 0x0008ABF1 File Offset: 0x00088DF1
+	// Token: 0x06007A54 RID: 31316 RVA: 0x0008AD05 File Offset: 0x00088F05
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -93,7 +93,7 @@ public class XUiC_EditorPanelSelector : XUiController
 		}
 	}
 
-	// Token: 0x06007A30 RID: 31280 RVA: 0x002E35F0 File Offset: 0x002E17F0
+	// Token: 0x06007A55 RID: 31317 RVA: 0x002E4CE4 File Offset: 0x002E2EE4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -116,10 +116,10 @@ public class XUiC_EditorPanelSelector : XUiController
 		return base.GetBindingValueInternal(ref _value, _bindingName);
 	}
 
-	// Token: 0x04005A7D RID: 23165
+	// Token: 0x04005A92 RID: 23186
 	public static string ID = "";
 
-	// Token: 0x04005A7E RID: 23166
+	// Token: 0x04005A93 RID: 23187
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_CategoryList buttons;
 }

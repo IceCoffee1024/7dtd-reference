@@ -9,10 +9,10 @@ using System.Xml;
 using System.Xml.Linq;
 using System.Xml.XPath;
 
-// Token: 0x02001533 RID: 5427
+// Token: 0x02001538 RID: 5432
 public class XmlPatcher
 {
-	// Token: 0x0600AA4A RID: 43594 RVA: 0x003F5988 File Offset: 0x003F3B88
+	// Token: 0x0600AA83 RID: 43651 RVA: 0x003F814C File Offset: 0x003F634C
 	public static IEnumerator LoadAndPatchConfig(string _configName, Action<XmlFile> _callback)
 	{
 		if (!_configName.EndsWith(".xml", StringComparison.OrdinalIgnoreCase))
@@ -33,8 +33,7 @@ public class XmlPatcher
 		}
 		if (xmlLoadException != null)
 		{
-			Log.Error("XML loader: Loading base XML '" + xmlFile.Filename + "' failed:");
-			Log.Exception(xmlLoadException);
+			Log.Exception(xmlLoadException, "XML loader: Loading base XML '" + xmlFile.Filename + "' failed:", "XmlPatcher", new SdtdErrorCodes?(SdtdErrorCodes.XMLFailedToLoad));
 			yield break;
 		}
 		MicroStopwatch msw = new MicroStopwatch(true);
@@ -55,8 +54,7 @@ public class XmlPatcher
 				}
 				catch (Exception ex)
 				{
-					Log.Error(string.Concat(new string[] { "XML loader: Patching '", xmlFile.Filename, "' from mod '", mod.Name, "' failed:" }));
-					Log.Exception(ex);
+					Log.Exception(ex, string.Concat(new string[] { "XML loader: Patching '", xmlFile.Filename, "' from mod '", mod.Name, "' failed:" }), "XmlPatcher", new SdtdErrorCodes?(SdtdErrorCodes.XMLFailedToPatch));
 				}
 				if (msw.ElapsedMilliseconds > (long)Constants.cMaxLoadTimePerFrameMillis)
 				{
@@ -71,7 +69,7 @@ public class XmlPatcher
 		yield break;
 	}
 
-	// Token: 0x0600AA4B RID: 43595 RVA: 0x003F59A0 File Offset: 0x003F3BA0
+	// Token: 0x0600AA84 RID: 43652 RVA: 0x003F8164 File Offset: 0x003F6364
 	public static XmlFile ReadPatchXmlWithFixedModFolders(Mod _parentMod, string _file)
 	{
 		string text = SdFile.ReadAllText(_file, Encoding.UTF8);
@@ -83,13 +81,12 @@ public class XmlPatcher
 		}
 		catch (Exception ex)
 		{
-			Log.Error(string.Concat(new string[] { "XML loader: Loading XML patch file '", fileName, "' from mod '", _parentMod.Name, "' failed:" }));
-			Log.Exception(ex);
+			Log.Exception(ex, string.Concat(new string[] { "XML loader: Loading XML patch file '", fileName, "' from mod '", _parentMod.Name, "' failed:" }), "XmlPatcher", new SdtdErrorCodes?(SdtdErrorCodes.XMLFailedToLoad));
 		}
 		return null;
 	}
 
-	// Token: 0x0600AA4C RID: 43596 RVA: 0x003F5A44 File Offset: 0x003F3C44
+	// Token: 0x0600AA85 RID: 43653 RVA: 0x003F8210 File Offset: 0x003F6410
 	public static bool PatchXml(XmlFile _xmlFile, XElement _containerElement, XmlFile _patchFile, Mod _patchingMod)
 	{
 		if (_containerElement == null)
@@ -117,7 +114,7 @@ public class XmlPatcher
 		return flag;
 	}
 
-	// Token: 0x0600AA4D RID: 43597 RVA: 0x003F5AF4 File Offset: 0x003F3CF4
+	// Token: 0x0600AA86 RID: 43654 RVA: 0x003F82C0 File Offset: 0x003F64C0
 	public static IEnumerator ApplyConditionalXmlBlocks(string _xmlName, XmlFile _xmlFile, MicroStopwatch _timer, XmlPatcher.EEvaluator _evaluator, Action _errorCallback)
 	{
 		if (_timer != null)
@@ -164,7 +161,7 @@ public class XmlPatcher
 		yield break;
 	}
 
-	// Token: 0x0600AA4E RID: 43598 RVA: 0x003F5B18 File Offset: 0x003F3D18
+	// Token: 0x0600AA87 RID: 43655 RVA: 0x003F82E4 File Offset: 0x003F64E4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool singlePatch(XmlFile _targetFile, XElement _patchElement, XmlFile _patchFile, Mod _patchingMod)
 	{
@@ -209,14 +206,14 @@ public class XmlPatcher
 		return flag;
 	}
 
-	// Token: 0x0600AA4F RID: 43599 RVA: 0x003F5C84 File Offset: 0x003F3E84
+	// Token: 0x0600AA88 RID: 43656 RVA: 0x003F8450 File Offset: 0x003F6650
 	[PublicizedFrom(EAccessModifier.Private)]
 	static XmlPatcher()
 	{
 		ReflectionHelpers.FindTypesWithAttribute<XmlPatchMethodsClassAttribute>(new Action<Type, bool, XmlPatchMethodsClassAttribute>(XmlPatcher.<.cctor>g__TypeFoundCallback|9_0), true);
 	}
 
-	// Token: 0x0600AA50 RID: 43600 RVA: 0x003F5CA4 File Offset: 0x003F3EA4
+	// Token: 0x0600AA89 RID: 43657 RVA: 0x003F8470 File Offset: 0x003F6670
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void addXmlFilePatchMethod(string _patchName, string _methodName, bool _requiresXpath = true)
 	{
@@ -228,7 +225,7 @@ public class XmlPatcher
 		}
 	}
 
-	// Token: 0x0600AA51 RID: 43601 RVA: 0x003F5CF4 File Offset: 0x003F3EF4
+	// Token: 0x0600AA8A RID: 43658 RVA: 0x003F84C0 File Offset: 0x003F66C0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void addXmlFilePatchMethod(string _patchName, MethodInfo _method, bool _requiresXpath = true)
 	{
@@ -239,7 +236,7 @@ public class XmlPatcher
 		}
 	}
 
-	// Token: 0x0600AA52 RID: 43602 RVA: 0x003F5D34 File Offset: 0x003F3F34
+	// Token: 0x0600AA8B RID: 43659 RVA: 0x003F8500 File Offset: 0x003F6700
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void redeclarationLog(string _patchName, MethodInfo _newMethod)
 	{
@@ -259,7 +256,7 @@ public class XmlPatcher
 		}));
 	}
 
-	// Token: 0x0600AA54 RID: 43604 RVA: 0x003F5DC3 File Offset: 0x003F3FC3
+	// Token: 0x0600AA8D RID: 43661 RVA: 0x003F858F File Offset: 0x003F678F
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static void <.cctor>g__TypeFoundCallback|9_0(Type _type, bool _hasMultiple, XmlPatchMethodsClassAttribute _xmlPatchMethodsClassAttribute)
@@ -267,7 +264,7 @@ public class XmlPatcher
 		ReflectionHelpers.GetMethodsWithAttribute<XmlPatchMethodAttribute>(_type, new Action<MethodInfo, bool, XmlPatchMethodAttribute>(XmlPatcher.<.cctor>g__MethodFoundCallback|9_1), true, false, true);
 	}
 
-	// Token: 0x0600AA55 RID: 43605 RVA: 0x003F5DDC File Offset: 0x003F3FDC
+	// Token: 0x0600AA8E RID: 43662 RVA: 0x003F85A8 File Offset: 0x003F67A8
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static void <.cctor>g__MethodFoundCallback|9_1(MethodInfo _method, bool _hasMultiple, XmlPatchMethodAttribute _xmlPatchMethodAttribute)
@@ -297,36 +294,36 @@ public class XmlPatcher
 		}
 	}
 
-	// Token: 0x04007DE1 RID: 32225
+	// Token: 0x04007E05 RID: 32261
 	public static readonly Dictionary<string, XmlPatcher.PatchMethodDefinition> XpathPatchMethods = new CaseInsensitiveStringDictionary<XmlPatcher.PatchMethodDefinition>();
 
-	// Token: 0x02001534 RID: 5428
+	// Token: 0x02001539 RID: 5433
 	public enum EEvaluator
 	{
-		// Token: 0x04007DE3 RID: 32227
+		// Token: 0x04007E07 RID: 32263
 		Host,
-		// Token: 0x04007DE4 RID: 32228
+		// Token: 0x04007E08 RID: 32264
 		Client
 	}
 
-	// Token: 0x02001535 RID: 5429
+	// Token: 0x0200153A RID: 5434
 	public struct PatchMethodDefinition
 	{
-		// Token: 0x0600AA56 RID: 43606 RVA: 0x003F5E98 File Offset: 0x003F4098
+		// Token: 0x0600AA8F RID: 43663 RVA: 0x003F8664 File Offset: 0x003F6864
 		public PatchMethodDefinition(XmlPatcher.XpathDelegate _delegate, bool _requiresXpath)
 		{
 			this.Delegate = _delegate;
 			this.RequiresXpath = _requiresXpath;
 		}
 
-		// Token: 0x04007DE5 RID: 32229
+		// Token: 0x04007E09 RID: 32265
 		public readonly XmlPatcher.XpathDelegate Delegate;
 
-		// Token: 0x04007DE6 RID: 32230
+		// Token: 0x04007E0A RID: 32266
 		public readonly bool RequiresXpath;
 	}
 
-	// Token: 0x02001536 RID: 5430
-	// (Invoke) Token: 0x0600AA58 RID: 43608
+	// Token: 0x0200153B RID: 5435
+	// (Invoke) Token: 0x0600AA91 RID: 43665
 	public delegate int XpathDelegate(XmlFile _targetFile, string _xpath, XElement _patchSourceElement, XmlFile _patchFile, Mod _patchingMod);
 }

@@ -1,16 +1,16 @@
 ﻿using System;
 using System.Text;
 
-// Token: 0x02001558 RID: 5464
+// Token: 0x0200155D RID: 5469
 public interface IMetric
 {
-	// Token: 0x17001413 RID: 5139
-	// (get) Token: 0x0600AB12 RID: 43794
+	// Token: 0x17001419 RID: 5145
+	// (get) Token: 0x0600AB4B RID: 43851
 	string Header { get; }
 
-	// Token: 0x0600AB13 RID: 43795
+	// Token: 0x0600AB4C RID: 43852
 	void AppendLastValue(StringBuilder builder);
 
-	// Token: 0x0600AB14 RID: 43796
+	// Token: 0x0600AB4D RID: 43853
 	void Cleanup();
 }

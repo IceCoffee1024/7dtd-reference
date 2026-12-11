@@ -7,7 +7,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class ConsoleCmdLogEnvironment : ConsoleCmdAbstract
 {
-	// Token: 0x0600111B RID: 4379 RVA: 0x0006CDB3 File Offset: 0x0006AFB3
+	// Token: 0x0600112B RID: 4395 RVA: 0x0006CEB1 File Offset: 0x0006B0B1
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
@@ -15,7 +15,7 @@ public class ConsoleCmdLogEnvironment : ConsoleCmdAbstract
 	}
 
 	// Token: 0x170001A6 RID: 422
-	// (get) Token: 0x0600111C RID: 4380 RVA: 0x00020119 File Offset: 0x0001E319
+	// (get) Token: 0x0600112C RID: 4396 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedInMainMenu
 	{
 		get
@@ -24,21 +24,21 @@ public class ConsoleCmdLogEnvironment : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x0600111D RID: 4381 RVA: 0x0006CDC3 File Offset: 0x0006AFC3
+	// Token: 0x0600112D RID: 4397 RVA: 0x0006CEC1 File Offset: 0x0006B0C1
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Log the process environment variables";
 	}
 
-	// Token: 0x0600111E RID: 4382 RVA: 0x000321FF File Offset: 0x000303FF
+	// Token: 0x0600112E RID: 4398 RVA: 0x00032197 File Offset: 0x00030397
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "";
 	}
 
-	// Token: 0x0600111F RID: 4383 RVA: 0x0006CDCC File Offset: 0x0006AFCC
+	// Token: 0x0600112F RID: 4399 RVA: 0x0006CEC8 File Offset: 0x0006B0C8
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		foreach (object obj in Environment.GetEnvironmentVariables())

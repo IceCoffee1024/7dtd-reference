@@ -1,45 +1,45 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000983 RID: 2435
+// Token: 0x02000984 RID: 2436
 [Preserve]
 public class BaseQuestCriteria
 {
-	// Token: 0x06004691 RID: 18065 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060046B0 RID: 18096 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void HandleVariables()
 	{
 	}
 
-	// Token: 0x06004692 RID: 18066 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x060046B1 RID: 18097 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public virtual bool CheckForQuestGiver(EntityNPC entity)
 	{
 		return true;
 	}
 
-	// Token: 0x06004693 RID: 18067 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x060046B2 RID: 18098 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public virtual bool CheckForPlayer(EntityPlayer player)
 	{
 		return true;
 	}
 
-	// Token: 0x04003904 RID: 14596
+	// Token: 0x04003916 RID: 14614
 	public string ID;
 
-	// Token: 0x04003905 RID: 14597
+	// Token: 0x04003917 RID: 14615
 	public string Value;
 
-	// Token: 0x04003906 RID: 14598
+	// Token: 0x04003918 RID: 14616
 	public QuestClass OwnerQuestClass;
 
-	// Token: 0x04003907 RID: 14599
+	// Token: 0x04003919 RID: 14617
 	public BaseQuestCriteria.CriteriaTypes CriteriaType;
 
-	// Token: 0x02000984 RID: 2436
+	// Token: 0x02000985 RID: 2437
 	public enum CriteriaTypes
 	{
-		// Token: 0x04003909 RID: 14601
+		// Token: 0x0400391B RID: 14619
 		QuestGiver,
-		// Token: 0x0400390A RID: 14602
+		// Token: 0x0400391C RID: 14620
 		Player
 	}
 }

@@ -2,19 +2,19 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x0200021B RID: 539
+// Token: 0x0200021A RID: 538
 [Preserve]
 public class ConsoleCmdForceEventDate : ConsoleCmdAbstract
 {
-	// Token: 0x0600103E RID: 4158 RVA: 0x00067588 File Offset: 0x00065788
+	// Token: 0x06001048 RID: 4168 RVA: 0x00067564 File Offset: 0x00065764
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "ForceEventDate" };
 	}
 
-	// Token: 0x17000178 RID: 376
-	// (get) Token: 0x0600103F RID: 4159 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000177 RID: 375
+	// (get) Token: 0x06001049 RID: 4169 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedInMainMenu
 	{
 		get
@@ -23,8 +23,8 @@ public class ConsoleCmdForceEventDate : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x17000179 RID: 377
-	// (get) Token: 0x06001040 RID: 4160 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000178 RID: 376
+	// (get) Token: 0x0600104A RID: 4170 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -33,14 +33,14 @@ public class ConsoleCmdForceEventDate : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001041 RID: 4161 RVA: 0x00067598 File Offset: 0x00065798
+	// Token: 0x0600104B RID: 4171 RVA: 0x00067574 File Offset: 0x00065774
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Specify date for testing event dates";
 	}
 
-	// Token: 0x06001042 RID: 4162 RVA: 0x000675A0 File Offset: 0x000657A0
+	// Token: 0x0600104C RID: 4172 RVA: 0x0006757C File Offset: 0x0006577C
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count < 1)

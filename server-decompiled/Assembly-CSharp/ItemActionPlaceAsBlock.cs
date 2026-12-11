@@ -4,11 +4,11 @@ using Audio;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020005C6 RID: 1478
+// Token: 0x020005C5 RID: 1477
 [Preserve]
 public class ItemActionPlaceAsBlock : ItemAction
 {
-	// Token: 0x0600302A RID: 12330 RVA: 0x001345EC File Offset: 0x001327EC
+	// Token: 0x0600303F RID: 12351 RVA: 0x00134B44 File Offset: 0x00132D44
 	public override void ReadFrom(DynamicProperties _props)
 	{
 		base.ReadFrom(_props);
@@ -30,7 +30,7 @@ public class ItemActionPlaceAsBlock : ItemAction
 		this.changeItemTo = null;
 	}
 
-	// Token: 0x0600302B RID: 12331 RVA: 0x0013469C File Offset: 0x0013289C
+	// Token: 0x06003040 RID: 12352 RVA: 0x00134BF4 File Offset: 0x00132DF4
 	public override void ExecuteAction(ItemActionData _actionData, bool _bReleased)
 	{
 		if (!_bReleased)
@@ -135,7 +135,7 @@ public class ItemActionPlaceAsBlock : ItemAction
 		(invData.holdingEntity as EntityPlayerLocal).DropTimeDelay = 0.5f;
 	}
 
-	// Token: 0x0600302C RID: 12332 RVA: 0x00134ACF File Offset: 0x00132CCF
+	// Token: 0x06003041 RID: 12353 RVA: 0x00135027 File Offset: 0x00133227
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public IEnumerator decInventoryLater(ItemInventoryData data, int index)
 	{
@@ -151,23 +151,23 @@ public class ItemActionPlaceAsBlock : ItemAction
 		yield break;
 	}
 
-	// Token: 0x0600302D RID: 12333 RVA: 0x00132DA5 File Offset: 0x00130FA5
+	// Token: 0x06003042 RID: 12354 RVA: 0x001332FD File Offset: 0x001314FD
 	public override RenderCubeType GetFocusType(ItemActionData _actionData)
 	{
 		return RenderCubeType.FullBlockBothSides;
 	}
 
-	// Token: 0x0600302E RID: 12334 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06003043 RID: 12355 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool IsFocusBlockInside()
 	{
 		return false;
 	}
 
-	// Token: 0x0400251F RID: 9503
+	// Token: 0x04002527 RID: 9511
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public BlockValue blockToPlace;
 
-	// Token: 0x04002520 RID: 9504
+	// Token: 0x04002528 RID: 9512
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string changeItemTo;
 }

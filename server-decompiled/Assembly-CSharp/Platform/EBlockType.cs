@@ -2,14 +2,14 @@
 
 namespace Platform
 {
-	// Token: 0x02001C12 RID: 7186
+	// Token: 0x02001C24 RID: 7204
 	public enum EBlockType
 	{
-		// Token: 0x0400A2C7 RID: 41671
+		// Token: 0x0400A333 RID: 41779
 		TextChat,
-		// Token: 0x0400A2C8 RID: 41672
+		// Token: 0x0400A334 RID: 41780
 		VoiceChat,
-		// Token: 0x0400A2C9 RID: 41673
+		// Token: 0x0400A335 RID: 41781
 		Play
 	}
 }

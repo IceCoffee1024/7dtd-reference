@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02001032 RID: 4146
+// Token: 0x02001034 RID: 4148
 [Preserve]
 public class XUiC_RecipeTrackerIngredientsList : XUiController
 {
-	// Token: 0x17000F5B RID: 3931
-	// (get) Token: 0x0600827E RID: 33406 RVA: 0x0031B5A5 File Offset: 0x003197A5
-	// (set) Token: 0x0600827F RID: 33407 RVA: 0x0031B5AD File Offset: 0x003197AD
+	// Token: 0x17000F5E RID: 3934
+	// (get) Token: 0x060082A4 RID: 33444 RVA: 0x0031CECD File Offset: 0x0031B0CD
+	// (set) Token: 0x060082A5 RID: 33445 RVA: 0x0031CED5 File Offset: 0x0031B0D5
 	public Recipe Recipe
 	{
 		get
@@ -26,9 +26,9 @@ public class XUiC_RecipeTrackerIngredientsList : XUiController
 		}
 	}
 
-	// Token: 0x17000F5C RID: 3932
-	// (get) Token: 0x06008280 RID: 33408 RVA: 0x0031B5DC File Offset: 0x003197DC
-	// (set) Token: 0x06008281 RID: 33409 RVA: 0x0031B5E4 File Offset: 0x003197E4
+	// Token: 0x17000F5F RID: 3935
+	// (get) Token: 0x060082A6 RID: 33446 RVA: 0x0031CF04 File Offset: 0x0031B104
+	// (set) Token: 0x060082A7 RID: 33447 RVA: 0x0031CF0C File Offset: 0x0031B10C
 	public int Count
 	{
 		get
@@ -42,7 +42,7 @@ public class XUiC_RecipeTrackerIngredientsList : XUiController
 		}
 	}
 
-	// Token: 0x06008282 RID: 33410 RVA: 0x0031B5F4 File Offset: 0x003197F4
+	// Token: 0x060082A8 RID: 33448 RVA: 0x0031CF1C File Offset: 0x0031B11C
 	public override void Init()
 	{
 		base.Init();
@@ -57,7 +57,7 @@ public class XUiC_RecipeTrackerIngredientsList : XUiController
 		}
 	}
 
-	// Token: 0x06008283 RID: 33411 RVA: 0x0031B639 File Offset: 0x00319839
+	// Token: 0x060082A9 RID: 33449 RVA: 0x0031CF61 File Offset: 0x0031B161
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -65,7 +65,7 @@ public class XUiC_RecipeTrackerIngredientsList : XUiController
 		this.xui.PlayerInventory.OnToolbeltItemsChanged += this.PlayerInventory_OnToolbeltItemsChanged;
 	}
 
-	// Token: 0x06008284 RID: 33412 RVA: 0x0031B679 File Offset: 0x00319879
+	// Token: 0x060082AA RID: 33450 RVA: 0x0031CFA1 File Offset: 0x0031B1A1
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -73,21 +73,21 @@ public class XUiC_RecipeTrackerIngredientsList : XUiController
 		this.xui.PlayerInventory.OnToolbeltItemsChanged -= this.PlayerInventory_OnToolbeltItemsChanged;
 	}
 
-	// Token: 0x06008285 RID: 33413 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x060082AB RID: 33451 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PlayerInventory_OnToolbeltItemsChanged()
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06008286 RID: 33414 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x060082AC RID: 33452 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PlayerInventory_OnBackpackItemsChanged()
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06008287 RID: 33415 RVA: 0x0031B6BC File Offset: 0x003198BC
+	// Token: 0x060082AD RID: 33453 RVA: 0x0031CFE4 File Offset: 0x0031B1E4
 	public override void Update(float _dt)
 	{
 		if (this.IsDirty)
@@ -155,7 +155,7 @@ public class XUiC_RecipeTrackerIngredientsList : XUiController
 		base.Update(_dt);
 	}
 
-	// Token: 0x06008288 RID: 33416 RVA: 0x0031B90C File Offset: 0x00319B0C
+	// Token: 0x060082AE RID: 33454 RVA: 0x0031D234 File Offset: 0x0031B434
 	public int GetActiveIngredientCount()
 	{
 		if (this.recipe == null)
@@ -187,7 +187,7 @@ public class XUiC_RecipeTrackerIngredientsList : XUiController
 		return num2;
 	}
 
-	// Token: 0x06008289 RID: 33417 RVA: 0x0031BA14 File Offset: 0x00319C14
+	// Token: 0x060082AF RID: 33455 RVA: 0x0031D33C File Offset: 0x0031B53C
 	public override bool ParseAttribute(string name, string value)
 	{
 		if (name == "complete_icon")
@@ -217,57 +217,57 @@ public class XUiC_RecipeTrackerIngredientsList : XUiController
 		return true;
 	}
 
-	// Token: 0x040060C1 RID: 24769
+	// Token: 0x040060D6 RID: 24790
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Recipe recipe;
 
-	// Token: 0x040060C2 RID: 24770
+	// Token: 0x040060D7 RID: 24791
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int selectedCraftingTier;
 
-	// Token: 0x040060C3 RID: 24771
+	// Token: 0x040060D8 RID: 24792
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int count = 1;
 
-	// Token: 0x040060C4 RID: 24772
+	// Token: 0x040060D9 RID: 24793
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<XUiC_RecipeTrackerIngredientEntry> ingredientEntries = new List<XUiC_RecipeTrackerIngredientEntry>();
 
-	// Token: 0x040060C5 RID: 24773
+	// Token: 0x040060DA RID: 24794
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool firstSetup;
 
-	// Token: 0x040060C6 RID: 24774
+	// Token: 0x040060DB RID: 24795
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool lastComplete;
 
-	// Token: 0x040060C7 RID: 24775
+	// Token: 0x040060DC RID: 24796
 	public string completeIconName = "";
 
-	// Token: 0x040060C8 RID: 24776
+	// Token: 0x040060DD RID: 24797
 	public string incompleteIconName = "";
 
-	// Token: 0x040060C9 RID: 24777
+	// Token: 0x040060DE RID: 24798
 	public string completeHexColor = "FF00FF00";
 
-	// Token: 0x040060CA RID: 24778
+	// Token: 0x040060DF RID: 24799
 	public string incompleteHexColor = "FFB400";
 
-	// Token: 0x040060CB RID: 24779
+	// Token: 0x040060E0 RID: 24800
 	public string warningHexColor = "FFFF00FF";
 
-	// Token: 0x040060CC RID: 24780
+	// Token: 0x040060E1 RID: 24801
 	public string inactiveHexColor = "888888FF";
 
-	// Token: 0x040060CD RID: 24781
+	// Token: 0x040060E2 RID: 24802
 	public string activeHexColor = "FFFFFFFF";
 
-	// Token: 0x040060CE RID: 24782
+	// Token: 0x040060E3 RID: 24803
 	public string completeColor = "0,255,0,255";
 
-	// Token: 0x040060CF RID: 24783
+	// Token: 0x040060E4 RID: 24804
 	public string incompleteColor = "255, 180, 0, 255";
 
-	// Token: 0x040060D0 RID: 24784
+	// Token: 0x040060E5 RID: 24805
 	public string warningColor = "255,255,0,255";
 }

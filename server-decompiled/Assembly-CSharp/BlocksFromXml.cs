@@ -6,10 +6,10 @@ using System.Linq;
 using System.Xml.Linq;
 using UnityEngine;
 
-// Token: 0x02000D10 RID: 3344
+// Token: 0x02000D11 RID: 3345
 public class BlocksFromXml
 {
-	// Token: 0x06006599 RID: 26009 RVA: 0x0027EF4C File Offset: 0x0027D14C
+	// Token: 0x060065BA RID: 26042 RVA: 0x002802C4 File Offset: 0x0027E4C4
 	public static IEnumerator CreateBlocks(XmlFile _xmlFile, bool _fillLookupTable, bool _bEditMode = false)
 	{
 		XElement root = _xmlFile.XmlDoc.Root;
@@ -64,7 +64,7 @@ public class BlocksFromXml
 		yield break;
 	}
 
-	// Token: 0x0600659A RID: 26010 RVA: 0x0027EF64 File Offset: 0x0027D164
+	// Token: 0x060065BB RID: 26043 RVA: 0x002802DC File Offset: 0x0027E4DC
 	public static void ParseBlock(bool _bEditMode, XElement elementBlock)
 	{
 		DynamicProperties dynamicProperties = BlocksFromXml.ParseProperties(elementBlock);
@@ -79,7 +79,7 @@ public class BlocksFromXml
 		BlocksFromXml.InitBlock(block);
 	}
 
-	// Token: 0x0600659B RID: 26011 RVA: 0x0027EFA8 File Offset: 0x0027D1A8
+	// Token: 0x060065BC RID: 26044 RVA: 0x00280320 File Offset: 0x0027E520
 	public static void ParseExtendedBlock(XElement elementBlock, out string extendedBlockName, out string excludedPropertiesList)
 	{
 		IEnumerable<XElement> enumerable = from e in elementBlock.Elements(XNames.property)
@@ -96,7 +96,7 @@ public class BlocksFromXml
 		excludedPropertiesList = null;
 	}
 
-	// Token: 0x0600659C RID: 26012 RVA: 0x0027F018 File Offset: 0x0027D218
+	// Token: 0x060065BD RID: 26045 RVA: 0x00280390 File Offset: 0x0027E590
 	public static DynamicProperties ParseProperties(XElement elementBlock)
 	{
 		string text;
@@ -107,7 +107,7 @@ public class BlocksFromXml
 		return dynamicProperties;
 	}
 
-	// Token: 0x0600659D RID: 26013 RVA: 0x0027F040 File Offset: 0x0027D240
+	// Token: 0x060065BE RID: 26046 RVA: 0x002803B8 File Offset: 0x0027E5B8
 	public static DynamicProperties CreateProperties(string extendedBlockName = null, string excludedPropertiesList = null)
 	{
 		DynamicProperties dynamicProperties = new DynamicProperties();
@@ -131,7 +131,7 @@ public class BlocksFromXml
 		return dynamicProperties;
 	}
 
-	// Token: 0x0600659E RID: 26014 RVA: 0x0027F0CC File Offset: 0x0027D2CC
+	// Token: 0x060065BF RID: 26047 RVA: 0x00280444 File Offset: 0x0027E644
 	public static void LoadProperties(DynamicProperties properties, XElement elementBlock)
 	{
 		foreach (XElement xelement in elementBlock.Elements(XNames.property))
@@ -144,7 +144,7 @@ public class BlocksFromXml
 		}
 	}
 
-	// Token: 0x0600659F RID: 26015 RVA: 0x0027F160 File Offset: 0x0027D360
+	// Token: 0x060065C0 RID: 26048 RVA: 0x002804D8 File Offset: 0x0027E6D8
 	public static Block CreateBlock(bool _bEditMode, string blockName, DynamicProperties properties)
 	{
 		Block block;
@@ -416,7 +416,7 @@ public class BlocksFromXml
 		return block;
 	}
 
-	// Token: 0x060065A0 RID: 26016 RVA: 0x0027FAA4 File Offset: 0x0027DCA4
+	// Token: 0x060065C1 RID: 26049 RVA: 0x00280E1C File Offset: 0x0027F01C
 	public static void ParseItemDrops(Block block, XElement elementBlock, out bool dropExtendsOff)
 	{
 		dropExtendsOff = false;
@@ -457,7 +457,7 @@ public class BlocksFromXml
 		}
 	}
 
-	// Token: 0x060065A1 RID: 26017 RVA: 0x0027FC00 File Offset: 0x0027DE00
+	// Token: 0x060065C2 RID: 26050 RVA: 0x00280F78 File Offset: 0x0027F178
 	public static void LoadExtendedItemDrops(Block block)
 	{
 		if (block.Properties.Values.ContainsKey("Extends"))
@@ -467,14 +467,14 @@ public class BlocksFromXml
 		}
 	}
 
-	// Token: 0x060065A2 RID: 26018 RVA: 0x0027FC47 File Offset: 0x0027DE47
+	// Token: 0x060065C3 RID: 26051 RVA: 0x00280FBF File Offset: 0x0027F1BF
 	public static void InitBlock(Block block)
 	{
 		block.shape.Init(block);
 		block.Init();
 	}
 
-	// Token: 0x060065A3 RID: 26019 RVA: 0x0027FC5C File Offset: 0x0027DE5C
+	// Token: 0x060065C4 RID: 26052 RVA: 0x00280FD4 File Offset: 0x0027F1D4
 	public static bool FindExternalModels(XmlFile _xmlFile, string _meshName, Dictionary<string, string> _referencedModels)
 	{
 		try
@@ -530,7 +530,7 @@ public class BlocksFromXml
 		return true;
 	}
 
-	// Token: 0x060065A4 RID: 26020 RVA: 0x0027FED0 File Offset: 0x0027E0D0
+	// Token: 0x060065C5 RID: 26053 RVA: 0x00281248 File Offset: 0x0027F448
 	public static HashSet<int> GetTextureIdsForMesh(XmlFile _xmlFile, string _meshName)
 	{
 		HashSet<int> hashSet = new HashSet<int>();

@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FD2 RID: 4050
+// Token: 0x02000FD4 RID: 4052
 [Preserve]
 public class XUiC_PowerCameraWindowGroup : XUiController
 {
-	// Token: 0x06007F50 RID: 32592 RVA: 0x00307318 File Offset: 0x00305518
+	// Token: 0x06007F76 RID: 32630 RVA: 0x00308B84 File Offset: 0x00306D84
 	public override void Init()
 	{
 		base.Init();
@@ -22,9 +22,9 @@ public class XUiC_PowerCameraWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x17000F03 RID: 3843
-	// (get) Token: 0x06007F51 RID: 32593 RVA: 0x00307357 File Offset: 0x00305557
-	// (set) Token: 0x06007F52 RID: 32594 RVA: 0x0030735F File Offset: 0x0030555F
+	// Token: 0x17000F06 RID: 3846
+	// (get) Token: 0x06007F77 RID: 32631 RVA: 0x00308BC3 File Offset: 0x00306DC3
+	// (set) Token: 0x06007F78 RID: 32632 RVA: 0x00308BCB File Offset: 0x00306DCB
 	public TileEntityPowered TileEntity
 	{
 		get
@@ -38,7 +38,7 @@ public class XUiC_PowerCameraWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06007F53 RID: 32595 RVA: 0x0030737C File Offset: 0x0030557C
+	// Token: 0x06007F79 RID: 32633 RVA: 0x00308BE8 File Offset: 0x00306DE8
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -66,7 +66,7 @@ public class XUiC_PowerCameraWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06007F54 RID: 32596 RVA: 0x0030745C File Offset: 0x0030565C
+	// Token: 0x06007F7A RID: 32634 RVA: 0x00308CC8 File Offset: 0x00306EC8
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -80,7 +80,7 @@ public class XUiC_PowerCameraWindowGroup : XUiController
 		this.xui.playerUI.CursorController.Locked = true;
 	}
 
-	// Token: 0x06007F55 RID: 32597 RVA: 0x003074DC File Offset: 0x003056DC
+	// Token: 0x06007F7B RID: 32635 RVA: 0x00308D48 File Offset: 0x00306F48
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -113,29 +113,29 @@ public class XUiC_PowerCameraWindowGroup : XUiController
 		this.xui.playerUI.CursorController.Locked = false;
 	}
 
-	// Token: 0x04005E90 RID: 24208
+	// Token: 0x04005EA5 RID: 24229
 	public bool UseEdgeDetection = true;
 
-	// Token: 0x04005E91 RID: 24209
+	// Token: 0x04005EA6 RID: 24230
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_WindowNonPagingHeader nonPagingHeader;
 
-	// Token: 0x04005E92 RID: 24210
+	// Token: 0x04005EA7 RID: 24231
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_CameraWindow cameraWindow;
 
-	// Token: 0x04005E93 RID: 24211
+	// Token: 0x04005EA8 RID: 24232
 	public static string ID = "powercamera";
 
-	// Token: 0x04005E94 RID: 24212
+	// Token: 0x04005EA9 RID: 24233
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool activeKeyDown;
 
-	// Token: 0x04005E95 RID: 24213
+	// Token: 0x04005EAA RID: 24234
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool wasReleased;
 
-	// Token: 0x04005E96 RID: 24214
+	// Token: 0x04005EAB RID: 24235
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TileEntityPowered tileEntity;
 }

@@ -16,15 +16,16 @@ using SandboxOptions;
 using Services;
 using Services.Analytics;
 using Services.Analytics.Events;
+using Services.Analytics.GameLog;
 using Twitch;
 using Unity.Collections;
 using UnityEngine;
 using Webserver;
 
-// Token: 0x020011CF RID: 4559
+// Token: 0x020011D4 RID: 4564
 public class GameManager : MonoBehaviour, IGameManager
 {
-	// Token: 0x06009137 RID: 37175 RVA: 0x00369AB8 File Offset: 0x00367CB8
+	// Token: 0x0600916A RID: 37226 RVA: 0x0036B93C File Offset: 0x00369B3C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator waitForGameStart()
 	{
@@ -58,7 +59,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		yield break;
 	}
 
-	// Token: 0x06009138 RID: 37176 RVA: 0x00369AC8 File Offset: 0x00367CC8
+	// Token: 0x0600916B RID: 37227 RVA: 0x0036B94C File Offset: 0x00369B4C
 	public void ShowBackground(bool show)
 	{
 		if (this.bShowBackground == show)
@@ -80,13 +81,13 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x06009139 RID: 37177 RVA: 0x00369B3B File Offset: 0x00367D3B
+	// Token: 0x0600916C RID: 37228 RVA: 0x0036B9BF File Offset: 0x00369BBF
 	public bool ShowBackground()
 	{
 		return this.bShowBackground;
 	}
 
-	// Token: 0x0600913A RID: 37178 RVA: 0x00369B44 File Offset: 0x00367D44
+	// Token: 0x0600916D RID: 37229 RVA: 0x0036B9C8 File Offset: 0x00369BC8
 	public void IncreaseBackgroundColor()
 	{
 		switch (this.currentBackgroundColorChannel)
@@ -111,7 +112,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x0600913B RID: 37179 RVA: 0x00369C18 File Offset: 0x00367E18
+	// Token: 0x0600916E RID: 37230 RVA: 0x0036BA9C File Offset: 0x00369C9C
 	public void DecreaseBackgroundColor()
 	{
 		switch (this.currentBackgroundColorChannel)
@@ -136,7 +137,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x0600913C RID: 37180 RVA: 0x00369CEC File Offset: 0x00367EEC
+	// Token: 0x0600916F RID: 37231 RVA: 0x0036BB70 File Offset: 0x00369D70
 	public void BackgroundColorNext()
 	{
 		this.currentBackgroundColorChannel++;
@@ -146,7 +147,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x0600913D RID: 37181 RVA: 0x00369D0C File Offset: 0x00367F0C
+	// Token: 0x06009170 RID: 37232 RVA: 0x0036BB90 File Offset: 0x00369D90
 	public void BackgroundColorPrev()
 	{
 		this.currentBackgroundColorChannel--;
@@ -156,8 +157,8 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x17001195 RID: 4501
-	// (get) Token: 0x0600913E RID: 37182 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17001199 RID: 4505
+	// (get) Token: 0x06009171 RID: 37233 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public static bool IsDedicatedServer
 	{
 		get
@@ -166,7 +167,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x0600913F RID: 37183 RVA: 0x00369D2C File Offset: 0x00367F2C
+	// Token: 0x06009172 RID: 37234 RVA: 0x0036BBB0 File Offset: 0x00369DB0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnUserDetailsUpdated(IPlatformUserData userData, string name)
 	{
@@ -176,17 +177,17 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x17001196 RID: 4502
-	// (get) Token: 0x06009140 RID: 37184 RVA: 0x00369D43 File Offset: 0x00367F43
-	// (set) Token: 0x06009141 RID: 37185 RVA: 0x00369D4B File Offset: 0x00367F4B
+	// Token: 0x1700119A RID: 4506
+	// (get) Token: 0x06009173 RID: 37235 RVA: 0x0036BBC7 File Offset: 0x00369DC7
+	// (set) Token: 0x06009174 RID: 37236 RVA: 0x0036BBCF File Offset: 0x00369DCF
 	public bool GameIsFocused
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x17001197 RID: 4503
-	// (get) Token: 0x06009142 RID: 37186 RVA: 0x00369D54 File Offset: 0x00367F54
+	// Token: 0x1700119B RID: 4507
+	// (get) Token: 0x06009175 RID: 37237 RVA: 0x0036BBD8 File Offset: 0x00369DD8
 	public bool IsMouseCursorVisible
 	{
 		get
@@ -196,21 +197,21 @@ public class GameManager : MonoBehaviour, IGameManager
 	}
 
 	// Token: 0x140000F0 RID: 240
-	// (add) Token: 0x06009143 RID: 37187 RVA: 0x00369D70 File Offset: 0x00367F70
-	// (remove) Token: 0x06009144 RID: 37188 RVA: 0x00369DA8 File Offset: 0x00367FA8
+	// (add) Token: 0x06009176 RID: 37238 RVA: 0x0036BBF4 File Offset: 0x00369DF4
+	// (remove) Token: 0x06009177 RID: 37239 RVA: 0x0036BC2C File Offset: 0x00369E2C
 	public event GameManager.OnWorldChangedEvent OnWorldChanged;
 
 	// Token: 0x140000F1 RID: 241
-	// (add) Token: 0x06009145 RID: 37189 RVA: 0x00369DE0 File Offset: 0x00367FE0
-	// (remove) Token: 0x06009146 RID: 37190 RVA: 0x00369E18 File Offset: 0x00368018
+	// (add) Token: 0x06009178 RID: 37240 RVA: 0x0036BC64 File Offset: 0x00369E64
+	// (remove) Token: 0x06009179 RID: 37241 RVA: 0x0036BC9C File Offset: 0x00369E9C
 	public event GameManager.OnLocalPlayerChangedEvent OnLocalPlayerChanged;
 
 	// Token: 0x140000F2 RID: 242
-	// (add) Token: 0x06009147 RID: 37191 RVA: 0x00369E50 File Offset: 0x00368050
-	// (remove) Token: 0x06009148 RID: 37192 RVA: 0x00369E88 File Offset: 0x00368088
+	// (add) Token: 0x0600917A RID: 37242 RVA: 0x0036BCD4 File Offset: 0x00369ED4
+	// (remove) Token: 0x0600917B RID: 37243 RVA: 0x0036BD0C File Offset: 0x00369F0C
 	public event Action<ClientInfo> OnClientSpawned;
 
-	// Token: 0x06009149 RID: 37193 RVA: 0x00369EBD File Offset: 0x003680BD
+	// Token: 0x0600917C RID: 37244 RVA: 0x0036BD41 File Offset: 0x00369F41
 	public void ApplyAllOptions()
 	{
 		if (this.windowManager != null)
@@ -219,7 +220,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x0600914A RID: 37194 RVA: 0x00369EE0 File Offset: 0x003680E0
+	// Token: 0x0600917D RID: 37245 RVA: 0x0036BD64 File Offset: 0x00369F64
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Awake()
 	{
@@ -233,7 +234,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		Log.Out("Awake IsFocused: " + Application.isFocused.ToString());
 		Log.Out("Awake");
 		ThreadManager.SetMonoBehaviour(this);
-		Utils.InitStatic();
+		global::Utils.InitStatic();
 		LoadManager.Init();
 		if (Application.isEditor)
 		{
@@ -383,8 +384,7 @@ public class GameManager : MonoBehaviour, IGameManager
 			}
 			catch (Exception ex2)
 			{
-				Log.Error("Could not start network console:");
-				Log.Exception(ex2);
+				Log.Exception(ex2, "Could not start network console:", "Game", new SdtdErrorCodes?(SdtdErrorCodes.NetworkServerError));
 			}
 		}
 		WebServer.Init();
@@ -445,11 +445,11 @@ public class GameManager : MonoBehaviour, IGameManager
 		Log.Out("Awake done in " + microStopwatch.ElapsedMilliseconds.ToString() + " ms");
 	}
 
-	// Token: 0x0600914B RID: 37195 RVA: 0x0036A478 File Offset: 0x00368678
+	// Token: 0x0600917E RID: 37246 RVA: 0x0036C308 File Offset: 0x0036A508
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitMultiSourceUiAtlases(GameObject _parent)
 	{
-		GameManager.<>c__DisplayClass127_0 CS$<>8__locals1 = new GameManager.<>c__DisplayClass127_0();
+		GameManager.<>c__DisplayClass128_0 CS$<>8__locals1 = new GameManager.<>c__DisplayClass128_0();
 		CS$<>8__locals1.atlasesGo = new GameObject("UIAtlases");
 		CS$<>8__locals1.atlasesGo.transform.parent = _parent.transform;
 		Shader shader = Shader.Find("Unlit/Transparent Colored");
@@ -461,10 +461,10 @@ public class GameManager : MonoBehaviour, IGameManager
 		ModManager.RegisterAtlasManager(multiSourceAtlasManager2, false, shader2, null);
 		Resources.Load<UIAtlas>("GUI/Prefabs/SymbolAtlas");
 		Resources.Load<UIAtlas>("GUI/Prefabs/ControllerArtAtlas");
-		GameManager.<>c__DisplayClass127_0 CS$<>8__locals2 = CS$<>8__locals1;
+		GameManager.<>c__DisplayClass128_0 CS$<>8__locals2 = CS$<>8__locals1;
 		INGUIAtlas[] array = Resources.FindObjectsOfTypeAll<UIAtlas>();
 		CS$<>8__locals2.<InitMultiSourceUiAtlases>g__addLoadedAtlases|1(array);
-		GameManager.<>c__DisplayClass127_0 CS$<>8__locals3 = CS$<>8__locals1;
+		GameManager.<>c__DisplayClass128_0 CS$<>8__locals3 = CS$<>8__locals1;
 		array = Resources.FindObjectsOfTypeAll<NGUIAtlas>();
 		CS$<>8__locals3.<InitMultiSourceUiAtlases>g__addLoadedAtlases|1(array);
 		CS$<>8__locals1.mipFilter = GameOptionsPlatforms.GetItemIconFilterString();
@@ -481,7 +481,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x0600914C RID: 37196 RVA: 0x0036A5E8 File Offset: 0x003687E8
+	// Token: 0x0600917F RID: 37247 RVA: 0x0036C478 File Offset: 0x0036A678
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void AddGreyscaleItemIconAtlas(INGUIAtlas _atlas, bool _isLoadingInGame)
 	{
@@ -502,7 +502,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		atlasManager.AddAtlas(inguiatlas, gameObject, _isLoadingInGame);
 	}
 
-	// Token: 0x0600914D RID: 37197 RVA: 0x0036A65F File Offset: 0x0036885F
+	// Token: 0x06009180 RID: 37248 RVA: 0x0036C4EF File Offset: 0x0036A6EF
 	public void AddWindows(GUIWindowManager _guiWindowManager)
 	{
 		if (_guiWindowManager == this.windowManager)
@@ -514,7 +514,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		_guiWindowManager.CloseAllOpenModalWindows(null, false);
 	}
 
-	// Token: 0x0600914E RID: 37198 RVA: 0x0036A69A File Offset: 0x0036889A
+	// Token: 0x06009181 RID: 37249 RVA: 0x0036C52A File Offset: 0x0036A72A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator loadStaticData()
 	{
@@ -532,16 +532,16 @@ public class GameManager : MonoBehaviour, IGameManager
 		yield break;
 	}
 
-	// Token: 0x17001198 RID: 4504
-	// (get) Token: 0x0600914F RID: 37199 RVA: 0x0036A6A9 File Offset: 0x003688A9
-	// (set) Token: 0x06009150 RID: 37200 RVA: 0x0036A6B1 File Offset: 0x003688B1
+	// Token: 0x1700119C RID: 4508
+	// (get) Token: 0x06009182 RID: 37250 RVA: 0x0036C539 File Offset: 0x0036A739
+	// (set) Token: 0x06009183 RID: 37251 RVA: 0x0036C541 File Offset: 0x0036A741
 	public bool IsStartingGame
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x06009151 RID: 37201 RVA: 0x0036A6BC File Offset: 0x003688BC
+	// Token: 0x06009184 RID: 37252 RVA: 0x0036C54C File Offset: 0x0036A74C
 	public void StartGame(bool _offline)
 	{
 		Time.timeScale = 1f;
@@ -555,7 +555,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		base.StartCoroutine(this.startGameCo(_offline));
 	}
 
-	// Token: 0x06009152 RID: 37202 RVA: 0x0036A721 File Offset: 0x00368921
+	// Token: 0x06009185 RID: 37253 RVA: 0x0036C5B1 File Offset: 0x0036A7B1
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator startGameCo(bool _offline)
 	{
@@ -667,7 +667,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		yield break;
 	}
 
-	// Token: 0x06009153 RID: 37203 RVA: 0x0036A738 File Offset: 0x00368938
+	// Token: 0x06009186 RID: 37254 RVA: 0x0036C5C8 File Offset: 0x0036A7C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ResetUnprotectedChunksOnLoad(EnumResetUnprotectedChunksGroupingMode _resetChunksMode)
 	{
@@ -699,7 +699,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x06009154 RID: 37204 RVA: 0x0036A798 File Offset: 0x00368998
+	// Token: 0x06009187 RID: 37255 RVA: 0x0036C628 File Offset: 0x0036A828
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateTimeOfDay()
 	{
@@ -719,7 +719,7 @@ public class GameManager : MonoBehaviour, IGameManager
 			{
 				float num = 1000f / (float)@int;
 				this.msPassedSinceLastUpdate += (int)(Time.deltaTime * 1000f);
-				if ((float)this.msPassedSinceLastUpdate <= Utils.FastMax(num, 50f))
+				if ((float)this.msPassedSinceLastUpdate <= global::Utils.FastMax(num, 50f))
 				{
 					return;
 				}
@@ -754,7 +754,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x06009155 RID: 37205 RVA: 0x0036A97C File Offset: 0x00368B7C
+	// Token: 0x06009188 RID: 37256 RVA: 0x0036C80C File Offset: 0x0036AA0C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateSendClientPlayerPositionToServer()
 	{
@@ -806,10 +806,10 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 		Vector3i vector3i = NetEntityDistributionEntry.EncodePos(entityAlive.position);
 		Vector3i vector3i2 = vector3i - entityAlive.serverPos;
-		bool flag = Utils.FastAbs((float)vector3i2.x) >= 2f || Utils.FastAbs((float)vector3i2.y) >= 2f || Utils.FastAbs((float)vector3i2.z) >= 2f || entityAlive.emodel.IsRagdollActive;
+		bool flag = global::Utils.FastAbs((float)vector3i2.x) >= 2f || global::Utils.FastAbs((float)vector3i2.y) >= 2f || global::Utils.FastAbs((float)vector3i2.z) >= 2f || entityAlive.emodel.IsRagdollActive;
 		Vector3i vector3i3 = NetEntityDistributionEntry.EncodeRot(entityAlive.rotation);
 		Vector3i vector3i4 = vector3i3 - entityAlive.serverRot;
-		bool flag2 = Utils.FastAbs((float)vector3i4.x) >= 1f || Utils.FastAbs((float)vector3i4.y) >= 1f || Utils.FastAbs((float)vector3i4.z) >= 1f || entityAlive.emodel.IsRagdollActive;
+		bool flag2 = global::Utils.FastAbs((float)vector3i4.x) >= 1f || global::Utils.FastAbs((float)vector3i4.y) >= 1f || global::Utils.FastAbs((float)vector3i4.z) >= 1f || entityAlive.emodel.IsRagdollActive;
 		if (flag || flag2)
 		{
 			if (vector3i2.x < -256 || vector3i2.x >= 256 || vector3i2.y < -256 || vector3i2.y >= 256 || vector3i2.z < -256 || vector3i2.z >= 256)
@@ -871,21 +871,21 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x06009156 RID: 37206 RVA: 0x0036ADC3 File Offset: 0x00368FC3
+	// Token: 0x06009189 RID: 37257 RVA: 0x0036CC53 File Offset: 0x0036AE53
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void FixedUpdate()
 	{
 		GameManager.fixedUpdateCount++;
 	}
 
-	// Token: 0x06009157 RID: 37207 RVA: 0x0036ADD1 File Offset: 0x00368FD1
+	// Token: 0x0600918A RID: 37258 RVA: 0x0036CC61 File Offset: 0x0036AE61
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Update()
 	{
 		this.gmUpdate();
 	}
 
-	// Token: 0x06009158 RID: 37208 RVA: 0x0036ADDC File Offset: 0x00368FDC
+	// Token: 0x0600918B RID: 37259 RVA: 0x0036CC6C File Offset: 0x0036AE6C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void gmUpdate()
 	{
@@ -1198,7 +1198,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		GameObjectPool.Instance.FrameUpdate();
 	}
 
-	// Token: 0x06009159 RID: 37209 RVA: 0x0036B660 File Offset: 0x00369860
+	// Token: 0x0600918C RID: 37260 RVA: 0x0036D4F0 File Offset: 0x0036B6F0
 	public void LateUpdate()
 	{
 		ThreadManager.LateUpdate();
@@ -1211,7 +1211,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		MeshDataManager.Instance.LateUpdate();
 	}
 
-	// Token: 0x0600915A RID: 37210 RVA: 0x0036B6AC File Offset: 0x003698AC
+	// Token: 0x0600918D RID: 37261 RVA: 0x0036D53C File Offset: 0x0036B73C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool UpdateTick()
 	{
@@ -1281,7 +1281,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		return true;
 	}
 
-	// Token: 0x0600915B RID: 37211 RVA: 0x0036B884 File Offset: 0x00369A84
+	// Token: 0x0600918E RID: 37262 RVA: 0x0036D714 File Offset: 0x0036B914
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnNetworkStateChanged(bool connectionState)
 	{
@@ -1291,7 +1291,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x0600915C RID: 37212 RVA: 0x0036B890 File Offset: 0x00369A90
+	// Token: 0x0600918F RID: 37263 RVA: 0x0036D720 File Offset: 0x0036B920
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnApplicationResume()
 	{
@@ -1304,7 +1304,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		ThreadManager.StartCoroutine(PlatformApplicationManager.CheckRestartCoroutine(false));
 	}
 
-	// Token: 0x0600915D RID: 37213 RVA: 0x0036B8B4 File Offset: 0x00369AB4
+	// Token: 0x06009190 RID: 37264 RVA: 0x0036D744 File Offset: 0x0036B944
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateMultiplayerServices()
 	{
@@ -1342,7 +1342,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x0600915E RID: 37214 RVA: 0x0036B954 File Offset: 0x00369B54
+	// Token: 0x06009191 RID: 37265 RVA: 0x0036D7E4 File Offset: 0x0036B9E4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string GetLocalizationKey(GameManager.EMultiShutReason _reason)
 	{
@@ -1367,14 +1367,14 @@ public class GameManager : MonoBehaviour, IGameManager
 		return text;
 	}
 
-	// Token: 0x0600915F RID: 37215 RVA: 0x0036B9C0 File Offset: 0x00369BC0
+	// Token: 0x06009192 RID: 37266 RVA: 0x0036D850 File Offset: 0x0036BA50
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ShutdownMultiplayerServices(GameManager.EMultiShutReason _reason)
 	{
 		ThreadManager.StartCoroutine(this.ShutdownMultiplayerServicesCoroutine(_reason));
 	}
 
-	// Token: 0x06009160 RID: 37216 RVA: 0x0036B9CF File Offset: 0x00369BCF
+	// Token: 0x06009193 RID: 37267 RVA: 0x0036D85F File Offset: 0x0036BA5F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator ShutdownMultiplayerServicesCoroutine(GameManager.EMultiShutReason _reason)
 	{
@@ -1498,7 +1498,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		yield break;
 	}
 
-	// Token: 0x06009161 RID: 37217 RVA: 0x0036B9E5 File Offset: 0x00369BE5
+	// Token: 0x06009194 RID: 37268 RVA: 0x0036D875 File Offset: 0x0036BA75
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnShutdownMultiplayerServicesMessageBoxClosed()
 	{
@@ -1508,7 +1508,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x06009162 RID: 37218 RVA: 0x0036B9F6 File Offset: 0x00369BF6
+	// Token: 0x06009195 RID: 37269 RVA: 0x0036D886 File Offset: 0x0036BA86
 	public void CreateStabilityViewer()
 	{
 		if (this.stabilityViewer == null)
@@ -1517,7 +1517,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x06009163 RID: 37219 RVA: 0x0036BA0B File Offset: 0x00369C0B
+	// Token: 0x06009196 RID: 37270 RVA: 0x0036D89B File Offset: 0x0036BA9B
 	public void ClearStabilityViewer()
 	{
 		if (this.stabilityViewer != null)
@@ -1528,7 +1528,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x06009164 RID: 37220 RVA: 0x0036BA34 File Offset: 0x00369C34
+	// Token: 0x06009197 RID: 37271 RVA: 0x0036D8C4 File Offset: 0x0036BAC4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setLocalPlayerEntity(EntityPlayerLocal _playerEntity)
 	{
@@ -1587,7 +1587,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		instance.SessionStarted(_playerEntity);
 	}
 
-	// Token: 0x06009165 RID: 37221 RVA: 0x0036BC69 File Offset: 0x00369E69
+	// Token: 0x06009198 RID: 37272 RVA: 0x0036DAF9 File Offset: 0x0036BCF9
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator StartAsServer(bool _offline)
 	{
@@ -1674,7 +1674,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		yield return null;
 		if (!GameManager.IsDedicatedServer)
 		{
-			GameManager.<>c__DisplayClass167_1 CS$<>8__locals2 = new GameManager.<>c__DisplayClass167_1();
+			GameManager.<>c__DisplayClass168_1 CS$<>8__locals2 = new GameManager.<>c__DisplayClass168_1();
 			CS$<>8__locals2.persistentPlayerId = this.getPersistentPlayerID(null).CombinedString;
 			if (GamePrefs.GetBool(EnumGamePrefs.SkipSpawnButton) || this.IsEditMode())
 			{
@@ -1764,7 +1764,7 @@ public class GameManager : MonoBehaviour, IGameManager
 			}
 			this.m_World.SpawnEntityInWorld(entityPlayerLocal);
 			this.myEntityPlayerLocal.Respawn(playerDataFile.bLoaded ? RespawnType.LoadedGame : RespawnType.NewGame);
-			this.myEntityPlayerLocal.ChunkObserver = this.m_World.m_ChunkManager.AddChunkObserver(this.myEntityPlayerLocal.GetPosition(), true, Utils.FastMin(12, GameUtils.GetViewDistance()), -1);
+			this.myEntityPlayerLocal.ChunkObserver = this.m_World.m_ChunkManager.AddChunkObserver(this.myEntityPlayerLocal.GetPosition(), true, global::Utils.FastMin(12, GameUtils.GetViewDistance()), -1);
 			IMapChunkDatabase.TryCreateOrLoad(this.myEntityPlayerLocal.entityId, out this.myEntityPlayerLocal.ChunkObserver.mapDatabase, () => new IMapChunkDatabase.DirectoryPlayerId(GameIO.GetPlayerDataDir(), CS$<>8__locals2.persistentPlayerId));
 			LocalPlayerUI uiforPlayer = LocalPlayerUI.GetUIForPlayer(entityPlayerLocal);
 			uiforPlayer.xui.SetDataConnections();
@@ -1839,7 +1839,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		yield break;
 	}
 
-	// Token: 0x06009166 RID: 37222 RVA: 0x0036BC7F File Offset: 0x00369E7F
+	// Token: 0x06009199 RID: 37273 RVA: 0x0036DB0F File Offset: 0x0036BD0F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator LogPlayerJoinServerEventAnalyticsCoroutine()
 	{
@@ -1848,7 +1848,18 @@ public class GameManager : MonoBehaviour, IGameManager
 			yield break;
 		}
 		string joinTs = DateTime.UtcNow.ToString("O");
-		yield return new WaitForSeconds(2.5f);
+		if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
+		{
+			yield return new WaitForSeconds(2.5f);
+		}
+		else
+		{
+			yield return new WaitUntil(() => this.clientReceivedWorldTimeFromServer || !SingletonMonoBehaviour<ConnectionManager>.Instance.IsConnected);
+			if (!this.clientReceivedWorldTimeFromServer)
+			{
+				yield break;
+			}
+		}
 		PlayerJoinServerEventData playerJoinServerEventData = new PlayerJoinServerEventData();
 		playerJoinServerEventData.ServerId = Helper.GetServerId();
 		playerJoinServerEventData.SaveId = Helper.GetSaveId();
@@ -1888,13 +1899,27 @@ public class GameManager : MonoBehaviour, IGameManager
 			playerJoinServerEventData2.CharacterLevel = new int?(this.myEntityPlayerLocal.Progression.Level);
 			playerJoinServerEventData2.TotalDeaths = new int?(playerDataFile.deaths);
 			playerJoinServerEventData2.GameStagesJson = dictionary2;
+			playerJoinServerEventData2.CharacterGender = (this.myEntityPlayerLocal.IsMale ? Helper.GenderType.Male.ToStringCached<Helper.GenderType>() : Helper.GenderType.Female.ToStringCached<Helper.GenderType>());
+			PlayerJoinServerEventData playerJoinServerEventData3 = playerJoinServerEventData2;
+			PlayerProfile playerProfile = this.myEntityPlayerLocal.playerProfile;
+			string text5;
+			if (!(((playerProfile != null) ? playerProfile.ProfileArchetype : null) == "BaseMale"))
+			{
+				PlayerProfile playerProfile2 = this.myEntityPlayerLocal.playerProfile;
+				text5 = ((playerProfile2 != null) ? playerProfile2.ProfileArchetype : null);
+			}
+			else
+			{
+				text5 = (this.myEntityPlayerLocal.IsMale ? "BaseMale" : "BaseFemale");
+			}
+			playerJoinServerEventData3.ModelName = text5;
 		}
 		this._analyticsService.LogEvent(playerJoinServerEventData2);
 		SingletonMonoBehaviour<ConnectionManager>.Instance.LastJoinSource = "Unknown";
 		yield break;
 	}
 
-	// Token: 0x06009167 RID: 37223 RVA: 0x0036BC90 File Offset: 0x00369E90
+	// Token: 0x0600919A RID: 37274 RVA: 0x0036DB20 File Offset: 0x0036BD20
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LogServerStartEventAnalytics(bool isOffline)
 	{
@@ -2003,6 +2028,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		{
 			ServerId = Helper.GetServerId(),
 			SaveId = this.World.Guid,
+			FirstTimeServerStart = this.World.WorldState.firstTimeStart,
 			ServerStartTimestamp = DateTime.UtcNow.ToString("o"),
 			ServerType = (GameManager.IsDedicatedServer ? "Dedicated" : (isOffline ? "Offline" : "Listen")),
 			SandboxSeed = GameStats.GetString(EnumGameStats.SandboxCode),
@@ -2020,7 +2046,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x06009168 RID: 37224 RVA: 0x0036C03C File Offset: 0x0036A23C
+	// Token: 0x0600919B RID: 37275 RVA: 0x0036DEE4 File Offset: 0x0036C0E4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void StartAsClient()
 	{
@@ -2028,6 +2054,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		this.worldCreated = false;
 		this.chunkClusterLoaded = false;
 		this.worldInitInfoReceived = false;
+		this.clientReceivedWorldTimeFromServer = false;
 		GamePrefs.Set(EnumGamePrefs.GameMode, string.Empty);
 		GamePrefs.Set(EnumGamePrefs.GameWorld, string.Empty);
 		WorldStaticData.WaitForConfigsFromServer();
@@ -2049,19 +2076,19 @@ public class GameManager : MonoBehaviour, IGameManager
 		BlockLimitTracker.Init();
 	}
 
-	// Token: 0x06009169 RID: 37225 RVA: 0x0036C0FF File Offset: 0x0036A2FF
+	// Token: 0x0600919C RID: 37276 RVA: 0x0036DFAE File Offset: 0x0036C1AE
 	public bool IsSafeToConnect()
 	{
 		return SingletonMonoBehaviour<ConnectionManager>.Instance.CurrentMode == ProtocolManager.NetworkType.None;
 	}
 
-	// Token: 0x0600916A RID: 37226 RVA: 0x0036C110 File Offset: 0x0036A310
+	// Token: 0x0600919D RID: 37277 RVA: 0x0036DFC0 File Offset: 0x0036C1C0
 	public bool IsSafeToDisconnect()
 	{
 		return SingletonMonoBehaviour<ConnectionManager>.Instance.CurrentMode == ProtocolManager.NetworkType.None || ((!PrefabEditModeManager.Instance.IsActive() || !PrefabEditModeManager.Instance.NeedsSaving) && (this.gameStateManager.IsGameStarted() && !this.IsStartingGame) && !this.isDisconnectingLater);
 	}
 
-	// Token: 0x0600916B RID: 37227 RVA: 0x0036C168 File Offset: 0x0036A368
+	// Token: 0x0600919E RID: 37278 RVA: 0x0036E018 File Offset: 0x0036C218
 	public void Disconnect()
 	{
 		Log.Out("Disconnect");
@@ -2123,7 +2150,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x0600916C RID: 37228 RVA: 0x0036C306 File Offset: 0x0036A506
+	// Token: 0x0600919F RID: 37279 RVA: 0x0036E1B6 File Offset: 0x0036C3B6
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public IEnumerator disconnectLater()
 	{
@@ -2135,7 +2162,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		yield break;
 	}
 
-	// Token: 0x0600916D RID: 37229 RVA: 0x0036C318 File Offset: 0x0036A518
+	// Token: 0x060091A0 RID: 37280 RVA: 0x0036E1C8 File Offset: 0x0036C3C8
 	public void SaveAndCleanupWorld()
 	{
 		Log.Out("SaveAndCleanupWorld");
@@ -2392,7 +2419,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		GameManager.bPlayRecordedSession = false;
 	}
 
-	// Token: 0x0600916E RID: 37230 RVA: 0x0036CA14 File Offset: 0x0036AC14
+	// Token: 0x060091A1 RID: 37281 RVA: 0x0036E8C4 File Offset: 0x0036CAC4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ShutdownMultiplayerServicesNow()
 	{
@@ -2422,7 +2449,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		gameplayNotifier.EndOnlineMultiplayer();
 	}
 
-	// Token: 0x0600916F RID: 37231 RVA: 0x0036CA9B File Offset: 0x0036AC9B
+	// Token: 0x060091A2 RID: 37282 RVA: 0x0036E94B File Offset: 0x0036CB4B
 	public void SaveWorld()
 	{
 		if (this.m_World != null)
@@ -2431,7 +2458,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x06009170 RID: 37232 RVA: 0x0036CAB0 File Offset: 0x0036ACB0
+	// Token: 0x060091A3 RID: 37283 RVA: 0x0036E960 File Offset: 0x0036CB60
 	public void SaveLocalPlayerData()
 	{
 		if (this.m_World == null)
@@ -2453,7 +2480,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x06009171 RID: 37233 RVA: 0x0036CB40 File Offset: 0x0036AD40
+	// Token: 0x060091A4 RID: 37284 RVA: 0x0036E9F0 File Offset: 0x0036CBF0
 	public void Cleanup()
 	{
 		Log.Out("Cleanup");
@@ -2478,8 +2505,8 @@ public class GameManager : MonoBehaviour, IGameManager
 		GC.Collect();
 	}
 
-	// Token: 0x17001199 RID: 4505
-	// (get) Token: 0x06009172 RID: 37234 RVA: 0x0036CBD9 File Offset: 0x0036ADD9
+	// Token: 0x1700119D RID: 4509
+	// (get) Token: 0x060091A5 RID: 37285 RVA: 0x0036EA89 File Offset: 0x0036CC89
 	public bool IsQuitting
 	{
 		get
@@ -2488,7 +2515,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x06009173 RID: 37235 RVA: 0x0036CBE4 File Offset: 0x0036ADE4
+	// Token: 0x060091A6 RID: 37286 RVA: 0x0036EA94 File Offset: 0x0036CC94
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool OnApplicationQuit()
 	{
@@ -2525,7 +2552,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		return true;
 	}
 
-	// Token: 0x06009174 RID: 37236 RVA: 0x0036CC88 File Offset: 0x0036AE88
+	// Token: 0x060091A7 RID: 37287 RVA: 0x0036EB38 File Offset: 0x0036CD38
 	public void OnApplicationFocus(bool _focus)
 	{
 		if (!GameManager.IsDedicatedServer)
@@ -2563,7 +2590,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x06009175 RID: 37237 RVA: 0x0036CDE4 File Offset: 0x0036AFE4
+	// Token: 0x060091A8 RID: 37288 RVA: 0x0036EC94 File Offset: 0x0036CE94
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isAnyModalWindowOpen()
 	{
@@ -2578,7 +2605,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		return false;
 	}
 
-	// Token: 0x06009176 RID: 37238 RVA: 0x0036CE20 File Offset: 0x0036B020
+	// Token: 0x060091A9 RID: 37289 RVA: 0x0036ECD0 File Offset: 0x0036CED0
 	public bool isAnyCursorWindowOpen(LocalPlayerUI _ui = null)
 	{
 		if (_ui == null)
@@ -2599,7 +2626,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		return false;
 	}
 
-	// Token: 0x06009177 RID: 37239 RVA: 0x0036CE94 File Offset: 0x0036B094
+	// Token: 0x060091AA RID: 37290 RVA: 0x0036ED44 File Offset: 0x0036CF44
 	public void SetCursorEnabledOverride(bool _bOverrideOn, bool _bOverrideState)
 	{
 		if (this.bCursorVisibleOverride != _bOverrideOn)
@@ -2609,13 +2636,13 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x06009178 RID: 37240 RVA: 0x0036CEAD File Offset: 0x0036B0AD
+	// Token: 0x060091AB RID: 37291 RVA: 0x0036ED5D File Offset: 0x0036CF5D
 	public bool GetCursorEnabledOverride()
 	{
 		return this.bCursorVisibleOverride;
 	}
 
-	// Token: 0x06009179 RID: 37241 RVA: 0x0036CEB5 File Offset: 0x0036B0B5
+	// Token: 0x060091AC RID: 37292 RVA: 0x0036ED65 File Offset: 0x0036CF65
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setCursorEnabled(bool _e)
 	{
@@ -2631,7 +2658,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		SoftCursor.SetCursorVisible(this.bCursorVisible);
 	}
 
-	// Token: 0x0600917A RID: 37242 RVA: 0x0036CEF0 File Offset: 0x0036B0F0
+	// Token: 0x060091AD RID: 37293 RVA: 0x0036EDA0 File Offset: 0x0036CFA0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator ApplicationQuitCo(float _delay)
 	{
@@ -2644,8 +2671,7 @@ public class GameManager : MonoBehaviour, IGameManager
 			}
 			catch (Exception ex)
 			{
-				Log.Error("Disconnecting failed:");
-				Log.Exception(ex);
+				Log.Exception(ex, "Disconnecting failed:", "Game", new SdtdErrorCodes?(SdtdErrorCodes.DisconnectError));
 			}
 			yield return new WaitForSeconds(_delay);
 		}
@@ -2670,21 +2696,21 @@ public class GameManager : MonoBehaviour, IGameManager
 		yield break;
 	}
 
-	// Token: 0x0600917B RID: 37243 RVA: 0x0036CF08 File Offset: 0x0036B108
+	// Token: 0x060091AE RID: 37294 RVA: 0x0036EDB8 File Offset: 0x0036CFB8
 	public void ShowMessagePlayerDenied(GameUtils.KickPlayerData _kickData)
 	{
 		Log.Out("[NET] Kicked from server: " + _kickData.ToString());
 		XUiC_MessageBoxWindowGroup.ShowOk(this.windowManager.playerUI.xui, Localization.Get("auth_messageTitle", false, null), _kickData.LocalizedMessage(), "", null, true, true, false);
 	}
 
-	// Token: 0x0600917C RID: 37244 RVA: 0x0036CF62 File Offset: 0x0036B162
+	// Token: 0x060091AF RID: 37295 RVA: 0x0036EE12 File Offset: 0x0036D012
 	public void ShowMessageServerAuthFailed(string _message)
 	{
 		Log.Out("Client failed to authorize server: " + _message);
 		XUiC_MessageBoxWindowGroup.ShowOk(this.windowManager.playerUI.xui, Localization.Get("auth_serverAuthFailedTitle", false, null), _message, "", null, true, true, false);
 	}
 
-	// Token: 0x0600917D RID: 37245 RVA: 0x0036CFA0 File Offset: 0x0036B1A0
+	// Token: 0x060091B0 RID: 37296 RVA: 0x0036EE50 File Offset: 0x0036D050
 	public void PlayerLoginRPC(ClientInfo _cInfo, string _playerName, [TupleElementNames(new string[] { "userId", "token" })] ValueTuple<PlatformUserIdentifierAbs, string> _platformUserAndToken, [TupleElementNames(new string[] { "userId", "token" })] ValueTuple<PlatformUserIdentifierAbs, string> _crossplatformUserAndToken, string _compatibilityVersion, ulong _discordUserId)
 	{
 		Log.Out("PlayerLogin: " + _playerName + "/" + _compatibilityVersion);
@@ -2692,7 +2718,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		AuthorizationManager.Instance.Authorize(_cInfo, _playerName, _platformUserAndToken, _crossplatformUserAndToken, _compatibilityVersion, _discordUserId);
 	}
 
-	// Token: 0x0600917E RID: 37246 RVA: 0x0036CFEC File Offset: 0x0036B1EC
+	// Token: 0x060091B1 RID: 37297 RVA: 0x0036EE9C File Offset: 0x0036D09C
 	public IEnumerator RequestToEnterGame(ClientInfo _cInfo)
 	{
 		ModEvents.SPlayerJoinedGameData splayerJoinedGameData = new ModEvents.SPlayerJoinedGameData(_cInfo);
@@ -2741,7 +2767,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		yield break;
 	}
 
-	// Token: 0x0600917F RID: 37247 RVA: 0x0036D004 File Offset: 0x0036B204
+	// Token: 0x060091B2 RID: 37298 RVA: 0x0036EEB4 File Offset: 0x0036D0B4
 	public void WorldInfo(string _gameMode, string _levelName, string _gameName, string _guid, PersistentPlayerList _playerList, ulong _ticks, bool _fixedSizeCC, bool _firstTimeJoin, Dictionary<string, uint> _worldFileHashes, long _worldDataSize)
 	{
 		Log.Out("Received game GUID: " + _guid);
@@ -2752,7 +2778,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		base.StartCoroutine(this.worldInfoCo(_levelName, _gameName, _fixedSizeCC, _firstTimeJoin, _worldFileHashes, _worldDataSize));
 	}
 
-	// Token: 0x06009180 RID: 37248 RVA: 0x0036D058 File Offset: 0x0036B258
+	// Token: 0x060091B3 RID: 37299 RVA: 0x0036EF08 File Offset: 0x0036D108
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator worldInfoCo(string _levelName, string _gameName, bool _fixedSizeCC, bool _firstTimeJoin, Dictionary<string, uint> _worldFileHashes, long _worldDataSize)
 	{
@@ -2870,8 +2896,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 		catch (Exception ex)
 		{
-			Log.Error("Exception creating local save dir: " + dataDir + " - GUID len: " + GamePrefs.GetString(EnumGamePrefs.GameGuidClient).Length.ToString());
-			Log.Exception(ex);
+			Log.Exception(ex, "Exception creating local save dir: " + dataDir + " - GUID len: " + GamePrefs.GetString(EnumGamePrefs.GameGuidClient).Length.ToString(), "Game", new SdtdErrorCodes?(SdtdErrorCodes.DirectoryError));
 			throw;
 		}
 		string text2 = Path.Combine(dataDir, "hosts.txt");
@@ -2967,7 +2992,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		yield break;
 	}
 
-	// Token: 0x06009181 RID: 37249 RVA: 0x0036D094 File Offset: 0x0036B294
+	// Token: 0x060091B4 RID: 37300 RVA: 0x0036EF44 File Offset: 0x0036D144
 	public void DoSpawn()
 	{
 		if (GamePrefs.GetBool(EnumGamePrefs.SkipSpawnButton))
@@ -2979,19 +3004,19 @@ public class GameManager : MonoBehaviour, IGameManager
 		XUiC_SpawnSelectionWindow.Open(LocalPlayerUI.primaryUI, false, true, this.firstTimeJoin);
 	}
 
-	// Token: 0x06009182 RID: 37250 RVA: 0x0036D0E1 File Offset: 0x0036B2E1
+	// Token: 0x060091B5 RID: 37301 RVA: 0x0036EF91 File Offset: 0x0036D191
 	public void RequestToSpawn(int _nearEntityId = -1)
 	{
-		SingletonMonoBehaviour<ConnectionManager>.Instance.SendToServer(NetPackageManager.GetPackage<NetPackageRequestToSpawnPlayer>().Setup(Utils.FastMin(12, GamePrefs.GetInt(EnumGamePrefs.OptionsGfxViewDistance)), PlayerProfile.LoadLocalProfile(), _nearEntityId), false);
+		SingletonMonoBehaviour<ConnectionManager>.Instance.SendToServer(NetPackageManager.GetPackage<NetPackageRequestToSpawnPlayer>().Setup(global::Utils.FastMin(12, GamePrefs.GetInt(EnumGamePrefs.OptionsGfxViewDistance)), PlayerProfile.LoadLocalProfile(), _nearEntityId), false);
 	}
 
-	// Token: 0x06009183 RID: 37251 RVA: 0x0036D10B File Offset: 0x0036B30B
+	// Token: 0x060091B6 RID: 37302 RVA: 0x0036EFBB File Offset: 0x0036D1BB
 	public void ChunkClusterInfo(string _name, bool _bInifiniteTerrain, Vector2i _cMin, Vector2i _cMax, Vector3 _pos)
 	{
 		base.StartCoroutine(this.chunkClusterInfoCo(_name, _bInifiniteTerrain, _cMin, _cMax, _pos));
 	}
 
-	// Token: 0x06009184 RID: 37252 RVA: 0x0036D121 File Offset: 0x0036B321
+	// Token: 0x060091B7 RID: 37303 RVA: 0x0036EFD1 File Offset: 0x0036D1D1
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator chunkClusterInfoCo(string _name, bool _bInifiniteTerrain, Vector2i _cMin, Vector2i _cMax, Vector3 _pos)
 	{
@@ -3021,7 +3046,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		yield break;
 	}
 
-	// Token: 0x06009185 RID: 37253 RVA: 0x0036D150 File Offset: 0x0036B350
+	// Token: 0x060091B8 RID: 37304 RVA: 0x0036F000 File Offset: 0x0036D200
 	public void RequestToSpawnPlayer(ClientInfo _cInfo, int _chunkViewDim, PlayerProfile _playerProfile, int _nearEntityId)
 	{
 		int num = GamePrefs.GetInt(EnumGamePrefs.ServerMaxAllowedViewDistance);
@@ -3195,7 +3220,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		ModEvents.PlayerSpawning.Invoke(ref splayerSpawningData);
 	}
 
-	// Token: 0x06009186 RID: 37254 RVA: 0x0036D708 File Offset: 0x0036B908
+	// Token: 0x060091B9 RID: 37305 RVA: 0x0036F5B8 File Offset: 0x0036D7B8
 	public void PersistentPlayerLogin(PersistentPlayerData ppData)
 	{
 		if (this.persistentPlayers == null)
@@ -3214,7 +3239,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		this.persistentPlayers.DispatchPlayerEvent(ppData, null, EnumPersistentPlayerDataReason.Login);
 	}
 
-	// Token: 0x06009187 RID: 37255 RVA: 0x0036D778 File Offset: 0x0036B978
+	// Token: 0x060091BA RID: 37306 RVA: 0x0036F628 File Offset: 0x0036D828
 	public void HandlePersistentPlayerDisconnected(int _entityId)
 	{
 		PersistentPlayerData playerDataFromEntityID = this.persistentPlayers.GetPlayerDataFromEntityID(_entityId);
@@ -3225,7 +3250,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x06009188 RID: 37256 RVA: 0x0036D7B4 File Offset: 0x0036B9B4
+	// Token: 0x060091BB RID: 37307 RVA: 0x0036F664 File Offset: 0x0036D864
 	public void PlayerId(int _playerId, int _teamNumber, PlayerDataFile _playerDataFile, int _chunkViewDim)
 	{
 		Log.Out(string.Format("PlayerId({0}, {1})", _playerId, _teamNumber));
@@ -3281,7 +3306,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		base.StartCoroutine(this.LogPlayerJoinServerEventAnalyticsCoroutine());
 	}
 
-	// Token: 0x06009189 RID: 37257 RVA: 0x0036D9C8 File Offset: 0x0036BBC8
+	// Token: 0x060091BC RID: 37308 RVA: 0x0036F878 File Offset: 0x0036DA78
 	public void PlayerSpawnedInWorld(ClientInfo _cInfo, RespawnType _respawnReason, Vector3i _pos, int _entityId)
 	{
 		if (_entityId == -1)
@@ -3332,7 +3357,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x0600918A RID: 37258 RVA: 0x0036DB08 File Offset: 0x0036BD08
+	// Token: 0x060091BD RID: 37309 RVA: 0x0036F9B8 File Offset: 0x0036DBB8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleFirstSpawnInteractions(PlayerInteraction _interaction)
 	{
@@ -3372,7 +3397,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x0600918B RID: 37259 RVA: 0x0036DC50 File Offset: 0x0036BE50
+	// Token: 0x060091BE RID: 37310 RVA: 0x0036FB00 File Offset: 0x0036DD00
 	public void PlayerDisconnected(ClientInfo _cInfo)
 	{
 		if (_cInfo.entityId != -1)
@@ -3404,7 +3429,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		SingletonMonoBehaviour<ConnectionManager>.Instance.DisconnectClient(_cInfo, false, true);
 	}
 
-	// Token: 0x0600918C RID: 37260 RVA: 0x0036DD30 File Offset: 0x0036BF30
+	// Token: 0x060091BF RID: 37311 RVA: 0x0036FBE0 File Offset: 0x0036DDE0
 	public void SavePlayerData(ClientInfo _cInfo, PlayerDataFile _playerDataFile)
 	{
 		_cInfo.latestPlayerData = _playerDataFile;
@@ -3437,14 +3462,14 @@ public class GameManager : MonoBehaviour, IGameManager
 		ModEvents.SavePlayerData.Invoke(ref ssavePlayerDataData);
 	}
 
-	// Token: 0x0600918D RID: 37261 RVA: 0x0036DE64 File Offset: 0x0036C064
+	// Token: 0x060091C0 RID: 37312 RVA: 0x0036FD14 File Offset: 0x0036DF14
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PlatformUserIdentifierAbs getPersistentPlayerID(ClientInfo _cInfo)
 	{
 		return ((_cInfo != null) ? _cInfo.InternalId : null) ?? PlatformManager.InternalLocalUserIdentifier;
 	}
 
-	// Token: 0x0600918E RID: 37262 RVA: 0x0036DE7B File Offset: 0x0036C07B
+	// Token: 0x060091C1 RID: 37313 RVA: 0x0036FD2B File Offset: 0x0036DF2B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PersistentPlayerData getPersistentPlayerData(ClientInfo _cInfo)
 	{
@@ -3456,19 +3481,19 @@ public class GameManager : MonoBehaviour, IGameManager
 		return persistentPlayerList.GetPlayerData(this.getPersistentPlayerID(_cInfo));
 	}
 
-	// Token: 0x0600918F RID: 37263 RVA: 0x0036DE95 File Offset: 0x0036C095
+	// Token: 0x060091C2 RID: 37314 RVA: 0x0036FD45 File Offset: 0x0036DF45
 	public PersistentPlayerList GetPersistentPlayerList()
 	{
 		return this.persistentPlayers;
 	}
 
-	// Token: 0x06009190 RID: 37264 RVA: 0x0036DE9D File Offset: 0x0036C09D
+	// Token: 0x060091C3 RID: 37315 RVA: 0x0036FD4D File Offset: 0x0036DF4D
 	public PersistentPlayerData GetPersistentLocalPlayer()
 	{
 		return this.persistentLocalPlayer;
 	}
 
-	// Token: 0x06009191 RID: 37265 RVA: 0x0036DEA5 File Offset: 0x0036C0A5
+	// Token: 0x060091C4 RID: 37316 RVA: 0x0036FD55 File Offset: 0x0036DF55
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator createWorld(string _levelName, PathAbstractions.AbstractedLocation _worldLocation, string _sGameName, bool _fixedSizeCC = false)
 	{
@@ -3584,8 +3609,8 @@ public class GameManager : MonoBehaviour, IGameManager
 		yield break;
 	}
 
-	// Token: 0x1700119A RID: 4506
-	// (get) Token: 0x06009192 RID: 37266 RVA: 0x0036DED1 File Offset: 0x0036C0D1
+	// Token: 0x1700119E RID: 4510
+	// (get) Token: 0x060091C5 RID: 37317 RVA: 0x0036FD81 File Offset: 0x0036DF81
 	public World World
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -3595,25 +3620,25 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x06009193 RID: 37267 RVA: 0x0036DED9 File Offset: 0x0036C0D9
+	// Token: 0x060091C6 RID: 37318 RVA: 0x0036FD89 File Offset: 0x0036DF89
 	public SpawnPointList GetSpawnPointList()
 	{
 		return this.m_World.ChunkCache.ChunkProvider.GetSpawnPointList();
 	}
 
-	// Token: 0x06009194 RID: 37268 RVA: 0x0036DEF0 File Offset: 0x0036C0F0
+	// Token: 0x060091C7 RID: 37319 RVA: 0x0036FDA0 File Offset: 0x0036DFA0
 	public ChunkManager.ChunkObserver AddChunkObserver(Vector3 _initialPosition, bool _bBuildVisualMeshAround, int _viewDim, int _entityIdToSendChunksTo)
 	{
 		return this.m_World.m_ChunkManager.AddChunkObserver(_initialPosition, _bBuildVisualMeshAround, _viewDim, _entityIdToSendChunksTo);
 	}
 
-	// Token: 0x06009195 RID: 37269 RVA: 0x0036DF07 File Offset: 0x0036C107
+	// Token: 0x060091C8 RID: 37320 RVA: 0x0036FDB7 File Offset: 0x0036DFB7
 	public void RemoveChunkObserver(ChunkManager.ChunkObserver _observer)
 	{
 		this.m_World.m_ChunkManager.RemoveChunkObserver(_observer);
 	}
 
-	// Token: 0x06009196 RID: 37270 RVA: 0x0036DF1C File Offset: 0x0036C11C
+	// Token: 0x060091C9 RID: 37321 RVA: 0x0036FDCC File Offset: 0x0036DFCC
 	public void ExplosionServer(Vector3 _worldPos, Vector3i _blockPos, Quaternion _rotation, ExplosionData _explosionData, int _entityId, float _delay, bool _bRemoveBlockAtExplPosition, ItemValue _itemValueExplosionSource = null)
 	{
 		if (_bRemoveBlockAtExplPosition)
@@ -3633,7 +3658,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		base.StartCoroutine(this.explodeLater(_worldPos, _blockPos, _rotation, _explosionData, _entityId, _itemValueExplosionSource, _delay));
 	}
 
-	// Token: 0x06009197 RID: 37271 RVA: 0x0036DFA4 File Offset: 0x0036C1A4
+	// Token: 0x060091CA RID: 37322 RVA: 0x0036FE54 File Offset: 0x0036E054
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public IEnumerator explodeLater(Vector3 _position, Vector3i _blockPos, Quaternion _rotation, ExplosionData _explosionData, int _entityId, ItemValue _itemValueExplosionSource, float _delayInSec)
 	{
@@ -3642,7 +3667,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		yield break;
 	}
 
-	// Token: 0x06009198 RID: 37272 RVA: 0x0036DFF4 File Offset: 0x0036C1F4
+	// Token: 0x060091CB RID: 37323 RVA: 0x0036FEA4 File Offset: 0x0036E0A4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void explode(Vector3 _worldPos, Vector3i _blockPos, Quaternion _rotation, ExplosionData _explosionData, int _entityId, ItemValue _itemValueExplosionSource)
 	{
@@ -3706,7 +3731,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		this.tempExplPositions.Clear();
 	}
 
-	// Token: 0x06009199 RID: 37273 RVA: 0x0036E258 File Offset: 0x0036C458
+	// Token: 0x060091CC RID: 37324 RVA: 0x00370108 File Offset: 0x0036E308
 	public GameObject ExplosionClient(Vector3 _center, Quaternion _rotation, int _index, int _blastPower, float _blastRadius, float _blockDamage, int _entityId, List<BlockChangeInfo> _explosionChanges)
 	{
 		if (this.m_World == null)
@@ -3727,7 +3752,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		return gameObject;
 	}
 
-	// Token: 0x0600919A RID: 37274 RVA: 0x0036E2DC File Offset: 0x0036C4DC
+	// Token: 0x060091CD RID: 37325 RVA: 0x0037018C File Offset: 0x0036E38C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ExplodeGroupFrameUpdate()
 	{
@@ -3742,7 +3767,7 @@ public class GameManager : MonoBehaviour, IGameManager
 			if (num2 <= 0)
 			{
 				float num3 = 20f + Mathf.Pow((float)explodeGroup.fallings.Count, 0.73f);
-				float num4 = Utils.FastMax(1f, (float)explodeGroup.fallings.Count / num3);
+				float num4 = global::Utils.FastMax(1f, (float)explodeGroup.fallings.Count / num3);
 				float num5 = 1f;
 				for (int j = 0; j < explodeGroup.fallings.Count; j++)
 				{
@@ -3775,7 +3800,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x0600919B RID: 37275 RVA: 0x0036E56C File Offset: 0x0036C76C
+	// Token: 0x060091CE RID: 37326 RVA: 0x0037041C File Offset: 0x0036E61C
 	public void ChangeBlocks(PlatformUserIdentifierAbs persistentPlayerId, List<BlockChangeInfo> _blocksToChange)
 	{
 		if (this.m_World == null)
@@ -3999,7 +4024,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x0600919C RID: 37276 RVA: 0x0036EB78 File Offset: 0x0036CD78
+	// Token: 0x060091CF RID: 37327 RVA: 0x00370A28 File Offset: 0x0036EC28
 	public void ChangeProps(PlatformUserIdentifierAbs persistentPlayerId, List<PropChangeInfo> propsToChange)
 	{
 		if (this.m_World == null)
@@ -4041,7 +4066,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x0600919D RID: 37277 RVA: 0x0036ECF8 File Offset: 0x0036CEF8
+	// Token: 0x060091D0 RID: 37328 RVA: 0x00370BA8 File Offset: 0x0036EDA8
 	public void SetBlocksRPC(List<BlockChangeInfo> _changes, PlatformUserIdentifierAbs _persistentPlayerId = null)
 	{
 		this.ChangeBlocks(_persistentPlayerId, _changes);
@@ -4054,7 +4079,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendToServer(netPackageSetBlock, false);
 	}
 
-	// Token: 0x0600919E RID: 37278 RVA: 0x0036ED50 File Offset: 0x0036CF50
+	// Token: 0x060091D1 RID: 37329 RVA: 0x00370C00 File Offset: 0x0036EE00
 	public void SetPropsRPC(List<PropChangeInfo> _changes, PlatformUserIdentifierAbs _persistentPlayerId = null)
 	{
 		this.ChangeProps(_persistentPlayerId, _changes);
@@ -4067,19 +4092,19 @@ public class GameManager : MonoBehaviour, IGameManager
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendToServer(netPackageSetProp, false);
 	}
 
-	// Token: 0x0600919F RID: 37279 RVA: 0x0036EDA8 File Offset: 0x0036CFA8
+	// Token: 0x060091D2 RID: 37330 RVA: 0x00370C58 File Offset: 0x0036EE58
 	public void SetBlocksOnClients(int _exceptThisEntityId, NetPackageSetBlock package)
 	{
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendPackage(package, false, -1, _exceptThisEntityId, -1, null, 192, false);
 	}
 
-	// Token: 0x060091A0 RID: 37280 RVA: 0x0036EDD4 File Offset: 0x0036CFD4
+	// Token: 0x060091D3 RID: 37331 RVA: 0x00370C84 File Offset: 0x0036EE84
 	public void SetPropsOnClients(int _exceptThisEntityId, NetPackageSetProp package)
 	{
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendPackage(package, false, -1, _exceptThisEntityId, -1, null, 192, false);
 	}
 
-	// Token: 0x060091A1 RID: 37281 RVA: 0x0036EE00 File Offset: 0x0036D000
+	// Token: 0x060091D4 RID: 37332 RVA: 0x00370CB0 File Offset: 0x0036EEB0
 	public void SetWaterRPC(NetPackageWaterSet package)
 	{
 		if (this.m_World != null)
@@ -4099,7 +4124,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendToServer(package, false);
 	}
 
-	// Token: 0x060091A2 RID: 37282 RVA: 0x0036EE78 File Offset: 0x0036D078
+	// Token: 0x060091D5 RID: 37333 RVA: 0x00370D28 File Offset: 0x0036EF28
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateBlockParticles()
 	{
@@ -4119,7 +4144,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x060091A3 RID: 37283 RVA: 0x0036EF48 File Offset: 0x0036D148
+	// Token: 0x060091D6 RID: 37334 RVA: 0x00370DF8 File Offset: 0x0036EFF8
 	public void SpawnBlockParticleEffect(Vector3i _blockPos, ParticleEffect _pe)
 	{
 		List<GameManager.BlockParticleCreationData> list = this.blockParticlesToSpawn;
@@ -4129,19 +4154,19 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x060091A4 RID: 37284 RVA: 0x0036EF94 File Offset: 0x0036D194
+	// Token: 0x060091D7 RID: 37335 RVA: 0x00370E44 File Offset: 0x0036F044
 	public bool HasBlockParticleEffect(Vector3i _blockPos)
 	{
 		return this.m_BlockParticles.ContainsKey(_blockPos);
 	}
 
-	// Token: 0x060091A5 RID: 37285 RVA: 0x0036EFA2 File Offset: 0x0036D1A2
+	// Token: 0x060091D8 RID: 37336 RVA: 0x00370E52 File Offset: 0x0036F052
 	public Transform GetBlockParticleEffect(Vector3i _blockPos)
 	{
 		return this.m_BlockParticles[_blockPos];
 	}
 
-	// Token: 0x060091A6 RID: 37286 RVA: 0x0036EFB0 File Offset: 0x0036D1B0
+	// Token: 0x060091D9 RID: 37337 RVA: 0x00370E60 File Offset: 0x0036F060
 	public void RemoveBlockParticleEffect(Vector3i _blockPos)
 	{
 		List<GameManager.BlockParticleCreationData> list = this.blockParticlesToSpawn;
@@ -4169,7 +4194,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x060091A7 RID: 37287 RVA: 0x0036F064 File Offset: 0x0036D264
+	// Token: 0x060091DA RID: 37338 RVA: 0x00370F14 File Offset: 0x0036F114
 	public void SpawnParticleEffectServer(ParticleEffect _pe, int _entityId, bool _forceCreation = false, bool _worldSpawn = false)
 	{
 		if (this.m_World == null)
@@ -4185,26 +4210,26 @@ public class GameManager : MonoBehaviour, IGameManager
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendPackage(NetPackageManager.GetPackage<NetPackageParticleEffect>().Setup(_pe, _entityId, _forceCreation, _worldSpawn), false, -1, _entityId, -1, null, 192, false);
 	}
 
-	// Token: 0x060091A8 RID: 37288 RVA: 0x0036F0D8 File Offset: 0x0036D2D8
+	// Token: 0x060091DB RID: 37339 RVA: 0x00370F88 File Offset: 0x0036F188
 	public Transform SpawnParticleEffectClientForceCreation(ParticleEffect _pe, int _entityThatCausedIt, bool _worldSpawn)
 	{
 		return ParticleEffect.SpawnParticleEffect(_pe, _entityThatCausedIt, true, _worldSpawn);
 	}
 
-	// Token: 0x060091A9 RID: 37289 RVA: 0x0036F0E3 File Offset: 0x0036D2E3
+	// Token: 0x060091DC RID: 37340 RVA: 0x00370F93 File Offset: 0x0036F193
 	public void SpawnParticleEffectClient(ParticleEffect _pe, int _entityThatCausedIt, bool _forceCreation = false, bool _worldSpawn = false)
 	{
 		ParticleEffect.SpawnParticleEffect(_pe, _entityThatCausedIt, _forceCreation, _worldSpawn);
 	}
 
-	// Token: 0x060091AA RID: 37290 RVA: 0x0036F0F0 File Offset: 0x0036D2F0
+	// Token: 0x060091DD RID: 37341 RVA: 0x00370FA0 File Offset: 0x0036F1A0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PhysicsInit()
 	{
 		Physics.ContactEvent += this.PhysicsContactEvent;
 	}
 
-	// Token: 0x060091AB RID: 37291 RVA: 0x0036F104 File Offset: 0x0036D304
+	// Token: 0x060091DE RID: 37342 RVA: 0x00370FB4 File Offset: 0x0036F1B4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PhysicsContactEvent(PhysicsScene scene, NativeArray<ContactPairHeader>.ReadOnly pairHeaders)
 	{
@@ -4228,14 +4253,14 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x060091AC RID: 37292 RVA: 0x0036F167 File Offset: 0x0036D367
+	// Token: 0x060091DF RID: 37343 RVA: 0x00371017 File Offset: 0x0036F217
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public bool IsEditMode()
 	{
 		return this.isEditMode;
 	}
 
-	// Token: 0x060091AD RID: 37293 RVA: 0x0036F170 File Offset: 0x0036D370
+	// Token: 0x060091E0 RID: 37344 RVA: 0x00371020 File Offset: 0x0036F220
 	public void GameMessage(EnumGameMessages _type, EntityAlive _mainEntity, EntityAlive _otherEntity)
 	{
 		if (_mainEntity == null)
@@ -4277,7 +4302,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x060091AE RID: 37294 RVA: 0x0036F208 File Offset: 0x0036D408
+	// Token: 0x060091E1 RID: 37345 RVA: 0x003710B8 File Offset: 0x0036F2B8
 	public void GameMessageServer(ClientInfo _cInfo, EnumGameMessages _type, int _mainEntityId, int _secondaryEntityId)
 	{
 		if (!SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -4307,7 +4332,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		this.FinishGameMessageServer(_cInfo, _type, _mainEntityId, _secondaryEntityId, text);
 	}
 
-	// Token: 0x060091AF RID: 37295 RVA: 0x0036F290 File Offset: 0x0036D490
+	// Token: 0x060091E2 RID: 37346 RVA: 0x00371140 File Offset: 0x0036F340
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void FinishGameMessageServer(ClientInfo _cInfo, EnumGameMessages _type, int _mainEntityId, int _secondaryEntityId, string _mainName)
 	{
@@ -4326,7 +4351,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		Log.Out("GameMessage handled by mod '{0}': {1}", new object[] { item2.Name, text2 });
 	}
 
-	// Token: 0x060091B0 RID: 37296 RVA: 0x0036F340 File Offset: 0x0036D540
+	// Token: 0x060091E3 RID: 37347 RVA: 0x003711F0 File Offset: 0x0036F3F0
 	public string DisplayGameMessage(EnumGameMessages _type, int _mainEntity, int _secondaryEntity = -1, bool _log = true)
 	{
 		string text = null;
@@ -4420,7 +4445,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		return text;
 	}
 
-	// Token: 0x060091B1 RID: 37297 RVA: 0x0036F51C File Offset: 0x0036D71C
+	// Token: 0x060091E4 RID: 37348 RVA: 0x003713CC File Offset: 0x0036F5CC
 	public void ChatMessageServer(ClientInfo _cInfo, EChatType _chatType, int _senderEntityId, string _msg, List<int> _recipientEntityIds, EMessageSender _msgSender, GeneratedTextManager.BbCodeSupportMode _bbMode = GeneratedTextManager.BbCodeSupportMode.Supported)
 	{
 		if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -4447,7 +4472,7 @@ public class GameManager : MonoBehaviour, IGameManager
 						text2 = ((authoredName != null) ? authoredName.Text : null);
 					}
 				}
-				text = Utils.EscapeBbCodes(text2, false, false);
+				text = global::Utils.EscapeBbCodes(text2, false, false);
 			}
 			ModEvents.SChatMessageData schatMessageData = new ModEvents.SChatMessageData(_cInfo, _chatType, _senderEntityId, _msg, text, _recipientEntityIds);
 			ValueTuple<ModEvents.EModEventResult, Mod> valueTuple = ModEvents.ChatMessage.Invoke(ref schatMessageData);
@@ -4499,7 +4524,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x060091B2 RID: 37298 RVA: 0x0036F714 File Offset: 0x0036D914
+	// Token: 0x060091E5 RID: 37349 RVA: 0x003715C4 File Offset: 0x0036F7C4
 	public void ChatMessageClient(EChatType _chatType, int _senderEntityId, string _msg, List<int> _recipientEntityIds, EMessageSender _msgSender, GeneratedTextManager.BbCodeSupportMode _bbMode)
 	{
 		if (GameManager.IsDedicatedServer)
@@ -4515,13 +4540,13 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x060091B3 RID: 37299 RVA: 0x0036F7A4 File Offset: 0x0036D9A4
+	// Token: 0x060091E6 RID: 37350 RVA: 0x00371654 File Offset: 0x0036F854
 	public void RemoveChunk(long _chunkKey)
 	{
 		this.m_World.m_ChunkManager.RemoveChunk(_chunkKey);
 	}
 
-	// Token: 0x060091B4 RID: 37300 RVA: 0x0036F7B7 File Offset: 0x0036D9B7
+	// Token: 0x060091E7 RID: 37351 RVA: 0x00371667 File Offset: 0x0036F867
 	public IBlockTool GetActiveBlockTool()
 	{
 		if (this.activeBlockTool == null)
@@ -4531,13 +4556,13 @@ public class GameManager : MonoBehaviour, IGameManager
 		return this.activeBlockTool;
 	}
 
-	// Token: 0x060091B5 RID: 37301 RVA: 0x0036F7CE File Offset: 0x0036D9CE
+	// Token: 0x060091E8 RID: 37352 RVA: 0x0037167E File Offset: 0x0036F87E
 	public void SetActiveBlockTool(IBlockTool _tool)
 	{
 		this.activeBlockTool = _tool;
 	}
 
-	// Token: 0x060091B6 RID: 37302 RVA: 0x0036F7D8 File Offset: 0x0036D9D8
+	// Token: 0x060091E9 RID: 37353 RVA: 0x00371688 File Offset: 0x0036F888
 	public DynamicPrefabDecorator GetDynamicPrefabDecorator()
 	{
 		if (this.m_World == null)
@@ -4552,7 +4577,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		return chunkCache.ChunkProvider.GetDynamicPrefabDecorator();
 	}
 
-	// Token: 0x060091B7 RID: 37303 RVA: 0x0036F80C File Offset: 0x0036DA0C
+	// Token: 0x060091EA RID: 37354 RVA: 0x003716BC File Offset: 0x0036F8BC
 	public void SimpleRPC(int _entityId, SimpleRPCType _rpcType, bool _bExeLocal, bool _bOnlyLocal)
 	{
 		if (_bExeLocal)
@@ -4586,13 +4611,13 @@ public class GameManager : MonoBehaviour, IGameManager
 		this.m_World.entityDistributer.SendPacketToTrackedPlayers(_entityId, _entityId, netPackage, false);
 	}
 
-	// Token: 0x060091B8 RID: 37304 RVA: 0x0036F8B8 File Offset: 0x0036DAB8
+	// Token: 0x060091EB RID: 37355 RVA: 0x00371768 File Offset: 0x0036F968
 	public void ItemDropServer(ItemStack _itemStack, Vector3 _dropPos, Vector3 _randomPosAdd, int _entityId = -1, float _lifetime = 60f, bool _bDropPosIsRelativeToHead = false)
 	{
 		this.ItemDropServer(_itemStack, _dropPos, _randomPosAdd, Vector3.zero, _entityId, _lifetime, _bDropPosIsRelativeToHead, 0);
 	}
 
-	// Token: 0x060091B9 RID: 37305 RVA: 0x0036F8DC File Offset: 0x0036DADC
+	// Token: 0x060091EC RID: 37356 RVA: 0x0037178C File Offset: 0x0036F98C
 	public void ItemDropServer(ItemStack _itemStack, Vector3 _dropPos, Vector3 _randomPosAdd, Vector3 _initialMotion, int _entityId = -1, float _lifetime = 60f, bool _bDropPosIsRelativeToHead = false, int _clientEntityId = 0)
 	{
 		if (this.m_World == null)
@@ -4694,7 +4719,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x060091BA RID: 37306 RVA: 0x0036FBB3 File Offset: 0x0036DDB3
+	// Token: 0x060091ED RID: 37357 RVA: 0x00371A63 File Offset: 0x0036FC63
 	public void AddExpServer(int _entityId, string UNUSED_skill, int _experience)
 	{
 		if (!SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -4703,7 +4728,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x060091BB RID: 37307 RVA: 0x0036FBD8 File Offset: 0x0036DDD8
+	// Token: 0x060091EE RID: 37358 RVA: 0x00371A88 File Offset: 0x0036FC88
 	public void AddScoreServer(int _entityId, int _zombieKills, int _playerKills, int _otherTeamnumber, int _conditions)
 	{
 		if (!SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -4724,7 +4749,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		entityAlive.AddScore(0, _zombieKills, _playerKills, _otherTeamnumber, _conditions);
 	}
 
-	// Token: 0x060091BC RID: 37308 RVA: 0x0036FC74 File Offset: 0x0036DE74
+	// Token: 0x060091EF RID: 37359 RVA: 0x00371B24 File Offset: 0x0036FD24
 	public void AwardKill(EntityAlive killer, EntityAlive killedEntity)
 	{
 		if (killer.isEntityRemote)
@@ -4735,7 +4760,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		QuestEventManager.Current.EntityKilled(killer, killedEntity);
 	}
 
-	// Token: 0x060091BD RID: 37309 RVA: 0x0036FCD0 File Offset: 0x0036DED0
+	// Token: 0x060091F0 RID: 37360 RVA: 0x00371B80 File Offset: 0x0036FD80
 	public void ItemReloadServer(int _entityId)
 	{
 		if (this.m_World == null)
@@ -4751,7 +4776,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendPackage(NetPackageManager.GetPackage<NetPackageItemReload>().Setup(_entityId), false, -1, _entityId, -1, null, 192, false);
 	}
 
-	// Token: 0x060091BE RID: 37310 RVA: 0x0036FD38 File Offset: 0x0036DF38
+	// Token: 0x060091F1 RID: 37361 RVA: 0x00371BE8 File Offset: 0x0036FDE8
 	public void ItemReloadClient(int _entityId)
 	{
 		if (this.m_World == null)
@@ -4765,7 +4790,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x060091BF RID: 37311 RVA: 0x0036FD9C File Offset: 0x0036DF9C
+	// Token: 0x060091F2 RID: 37362 RVA: 0x00371C4C File Offset: 0x0036FE4C
 	public void ItemActionEffectsServer(int _entityId, int _slotIdx, int _itemActionIdx, int _firingState, Vector3 _startPos, Vector3 _direction, int _userData = 0)
 	{
 		if (this.m_World == null)
@@ -4787,7 +4812,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendPackage(NetPackageManager.GetPackage<NetPackageItemActionEffects>().Setup(_entityId, _slotIdx, _itemActionIdx, (ItemActionFiringState)_firingState, _startPos, _direction, _userData), false, -1, num, _entityId, null, 192, false);
 	}
 
-	// Token: 0x060091C0 RID: 37312 RVA: 0x0036FE54 File Offset: 0x0036E054
+	// Token: 0x060091F3 RID: 37363 RVA: 0x00371D04 File Offset: 0x0036FF04
 	public void ItemActionEffectsClient(int _entityId, int _slotIdx, int _itemActionIdx, int _firingState, Vector3 _startPos, Vector3 _direction, int _userData = 0)
 	{
 		if (this.m_World == null)
@@ -4818,7 +4843,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		itemAction2.ItemActionEffects(this, itemInventoryData.actionData[_itemActionIdx], _firingState, _startPos, _direction, _userData);
 	}
 
-	// Token: 0x060091C1 RID: 37313 RVA: 0x0036FEDE File Offset: 0x0036E0DE
+	// Token: 0x060091F4 RID: 37364 RVA: 0x00371D8E File Offset: 0x0036FF8E
 	public void SetWorldTime(ulong _worldTime)
 	{
 		if (this.m_World == null)
@@ -4832,7 +4857,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		this.m_World.SetTime(_worldTime);
 	}
 
-	// Token: 0x060091C2 RID: 37314 RVA: 0x0036FF10 File Offset: 0x0036E110
+	// Token: 0x060091F5 RID: 37365 RVA: 0x00371DC0 File Offset: 0x0036FFC0
 	public void AddVelocityToEntityServer(int _entityId, Vector3 _velToAdd)
 	{
 		if (!SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -4847,7 +4872,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x060091C3 RID: 37315 RVA: 0x0036FF60 File Offset: 0x0036E160
+	// Token: 0x060091F6 RID: 37366 RVA: 0x00371E10 File Offset: 0x00370010
 	public void PickupBlockServer(Vector3i _blockPos, BlockValue _blockValue, int _playerId, PlatformUserIdentifierAbs persistentPlayerId = null)
 	{
 		if (!SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -4874,7 +4899,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}, persistentPlayerId);
 	}
 
-	// Token: 0x060091C4 RID: 37316 RVA: 0x00370044 File Offset: 0x0036E244
+	// Token: 0x060091F7 RID: 37367 RVA: 0x00371EF4 File Offset: 0x003700F4
 	public void PickupBlockClient(Vector3i _blockPos, BlockValue _blockValue, int _playerId)
 	{
 		if (this.m_World.GetBlock(_blockPos).type != _blockValue.type)
@@ -4894,13 +4919,13 @@ public class GameManager : MonoBehaviour, IGameManager
 		this.ItemDropServer(itemStack, _blockPos.ToVector3() + Vector3.one * 0.5f, Vector3.zero, _playerId, 60f, false);
 	}
 
-	// Token: 0x060091C5 RID: 37317 RVA: 0x00370140 File Offset: 0x0036E340
+	// Token: 0x060091F8 RID: 37368 RVA: 0x00371FF0 File Offset: 0x003701F0
 	public void PlaySoundAtPositionServer(Vector3 _pos, string _audioClipName, AudioRolloffMode _mode, int _distance, float _volumeScale = 1f)
 	{
 		this.PlaySoundAtPositionServer(_pos, _audioClipName, _mode, _distance, this.m_World.GetPrimaryPlayerId(), _volumeScale);
 	}
 
-	// Token: 0x060091C6 RID: 37318 RVA: 0x0037015C File Offset: 0x0036E35C
+	// Token: 0x060091F9 RID: 37369 RVA: 0x0037200C File Offset: 0x0037020C
 	public void PlaySoundAtPositionServer(Vector3 _pos, string _audioClipName, AudioRolloffMode _mode, int _distance, int _entityId, float _volumeScale = 1f)
 	{
 		if (this.m_World == null)
@@ -4923,7 +4948,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendPackage(NetPackageManager.GetPackage<NetPackageSoundAtPosition>().Setup(_pos, _audioClipName, _mode, _distance, _entityId, _volumeScale), false, -1, _entityId, -1, null, 192, false);
 	}
 
-	// Token: 0x060091C7 RID: 37319 RVA: 0x0037020F File Offset: 0x0036E40F
+	// Token: 0x060091FA RID: 37370 RVA: 0x003720BF File Offset: 0x003702BF
 	public void PlaySoundAtPositionClient(Vector3 _pos, string _audioClipName, AudioRolloffMode _mode, int _distance, float _volumeScale)
 	{
 		if (this.m_World == null)
@@ -4937,7 +4962,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x060091C8 RID: 37320 RVA: 0x00370248 File Offset: 0x0036E448
+	// Token: 0x060091FB RID: 37371 RVA: 0x003720F8 File Offset: 0x003702F8
 	public void WaypointInviteServer(Waypoint _waypoint, EnumWaypointInviteMode _inviteMode, int _inviterEntityId)
 	{
 		if (!SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -4996,7 +5021,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x060091C9 RID: 37321 RVA: 0x00370414 File Offset: 0x0036E614
+	// Token: 0x060091FC RID: 37372 RVA: 0x003722C4 File Offset: 0x003704C4
 	public void RemovePartyInvitesFromAllPlayers(EntityPlayer _player)
 	{
 		for (int i = 0; i < this.m_World.Players.list.Count; i++)
@@ -5009,7 +5034,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x060091CA RID: 37322 RVA: 0x00370470 File Offset: 0x0036E670
+	// Token: 0x060091FD RID: 37373 RVA: 0x00372320 File Offset: 0x00370520
 	public void WaypointInviteClient(Waypoint _waypoint, EnumWaypointInviteMode _inviteMode, int _inviterEntityId, EntityPlayerLocal _player = null)
 	{
 		if (_player == null)
@@ -5054,7 +5079,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}, true, false, GeneratedTextManager.TextFilteringMode.Filter, GeneratedTextManager.BbCodeSupportMode.SupportedAndAddEscapes);
 	}
 
-	// Token: 0x060091CB RID: 37323 RVA: 0x003705E8 File Offset: 0x0036E7E8
+	// Token: 0x060091FE RID: 37374 RVA: 0x00372498 File Offset: 0x00370698
 	public void QuestShareServer(NetPackageSharedQuest.SharedQuestData sqd)
 	{
 		if (!SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -5070,7 +5095,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendPackage(NetPackageManager.GetPackage<NetPackageSharedQuest>().Setup(sqd), false, sqd.sharedWithEntityID, -1, -1, null, 192, false);
 	}
 
-	// Token: 0x060091CC RID: 37324 RVA: 0x00370664 File Offset: 0x0036E864
+	// Token: 0x060091FF RID: 37375 RVA: 0x00372514 File Offset: 0x00370714
 	public void QuestShareClient(NetPackageSharedQuest.SharedQuestData sqd, EntityPlayerLocal _player = null)
 	{
 		if (_player == null)
@@ -5106,7 +5131,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		_player.AddSharedQuestEntry(new NetPackageSharedQuest.SharedQuestData(sqd));
 	}
 
-	// Token: 0x060091CD RID: 37325 RVA: 0x00370774 File Offset: 0x0036E974
+	// Token: 0x06009200 RID: 37376 RVA: 0x00372624 File Offset: 0x00370824
 	public void SharedKillServer(int _entityID, int _killerID, float _xpModifier = 1f)
 	{
 		if (!SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -5151,7 +5176,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x060091CE RID: 37326 RVA: 0x00370930 File Offset: 0x0036EB30
+	// Token: 0x06009201 RID: 37377 RVA: 0x003727E0 File Offset: 0x003709E0
 	public void SharedKillClient(int _entityTypeID, int _xp, EntityPlayerLocal _player = null, int _entityID = -1, int _killerID = -1)
 	{
 		if (_player == null)
@@ -5172,7 +5197,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		QuestEventManager.Current.EntityKilled(_player, (_entityID == -1) ? null : (this.m_World.GetEntity(_entityID) as EntityAlive));
 	}
 
-	// Token: 0x060091CF RID: 37327 RVA: 0x003709E5 File Offset: 0x0036EBE5
+	// Token: 0x06009202 RID: 37378 RVA: 0x00372895 File Offset: 0x00370A95
 	public IEnumerator ShowExitingGameUICoroutine()
 	{
 		bool flag = this.windowManager.IsWindowOpen(XUiC_ExitingGame.ID);
@@ -5186,7 +5211,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		yield break;
 	}
 
-	// Token: 0x060091D0 RID: 37328 RVA: 0x003709F4 File Offset: 0x0036EBF4
+	// Token: 0x06009203 RID: 37379 RVA: 0x003728A4 File Offset: 0x00370AA4
 	public static void ShowTooltipMP(EntityPlayer _player, string _text, string _alertSound = "")
 	{
 		if (_player is EntityPlayerLocal)
@@ -5197,19 +5222,19 @@ public class GameManager : MonoBehaviour, IGameManager
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendPackage(NetPackageManager.GetPackage<NetPackageShowToolbeltMessage>().Setup(_text, _alertSound), false, _player.entityId, -1, -1, null, 192, false);
 	}
 
-	// Token: 0x060091D1 RID: 37329 RVA: 0x00370A52 File Offset: 0x0036EC52
+	// Token: 0x06009204 RID: 37380 RVA: 0x00372902 File Offset: 0x00370B02
 	public static void ShowTooltip(EntityPlayerLocal _player, string _text, bool _showImmediately = false, bool _pinTooltip = false, float _timeout = 0f)
 	{
 		GameManager.ShowTooltip(_player, _text, null, null, null, _showImmediately, _pinTooltip, _timeout);
 	}
 
-	// Token: 0x060091D2 RID: 37330 RVA: 0x00370A62 File Offset: 0x0036EC62
+	// Token: 0x06009205 RID: 37381 RVA: 0x00372912 File Offset: 0x00370B12
 	public static void ShowTooltip(EntityPlayerLocal _player, string _text, string _arg, string _alertSound = null, ToolTipEvent _handler = null, bool _showImmediately = false, bool _pinTooltip = false, float _timeout = 0f)
 	{
 		GameManager.ShowTooltip(_player, _text, new string[] { _arg }, _alertSound, _handler, _showImmediately, false, _timeout);
 	}
 
-	// Token: 0x060091D3 RID: 37331 RVA: 0x00370A7D File Offset: 0x0036EC7D
+	// Token: 0x06009206 RID: 37382 RVA: 0x0037292D File Offset: 0x00370B2D
 	public static void ShowTooltip(EntityPlayerLocal _player, string _text, string[] _args, string _alertSound = null, ToolTipEvent _handler = null, bool _showImmediately = false, bool _pinTooltip = false, float _timeout = 0f)
 	{
 		if (GameManager.IsDedicatedServer || _player == null)
@@ -5219,7 +5244,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		XUiC_PopupToolTip.QueueTooltip(LocalPlayerUI.GetUIForPlayer(_player).nguiWindowManager.WindowManager.playerUI.xui, _text, _args, _alertSound, _handler, _showImmediately, _pinTooltip, _timeout);
 	}
 
-	// Token: 0x060091D4 RID: 37332 RVA: 0x00370ABA File Offset: 0x0036ECBA
+	// Token: 0x06009207 RID: 37383 RVA: 0x0037296A File Offset: 0x00370B6A
 	public static void RemovePinnedTooltip(EntityPlayerLocal _player, string _key)
 	{
 		if (GameManager.IsDedicatedServer || _player == null)
@@ -5229,7 +5254,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		XUiC_PopupToolTip.RemovePinnedTooltip(LocalPlayerUI.GetUIForPlayer(_player).nguiWindowManager.WindowManager.playerUI.xui, _key);
 	}
 
-	// Token: 0x060091D5 RID: 37333 RVA: 0x00370AED File Offset: 0x0036ECED
+	// Token: 0x06009208 RID: 37384 RVA: 0x0037299D File Offset: 0x00370B9D
 	public void ClearTooltips(NGUIWindowManager _nguiWindowManager)
 	{
 		if (GameManager.IsDedicatedServer)
@@ -5239,7 +5264,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		XUiC_PopupToolTip.ClearTooltips(_nguiWindowManager.WindowManager.playerUI.xui);
 	}
 
-	// Token: 0x060091D6 RID: 37334 RVA: 0x00370B0C File Offset: 0x0036ED0C
+	// Token: 0x06009209 RID: 37385 RVA: 0x003729BC File Offset: 0x00370BBC
 	public void ClearCurrentTooltip(NGUIWindowManager _nguiWindowManager)
 	{
 		if (GameManager.IsDedicatedServer)
@@ -5249,7 +5274,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		XUiC_PopupToolTip.ClearCurrentTooltip(_nguiWindowManager.WindowManager.playerUI.xui);
 	}
 
-	// Token: 0x060091D7 RID: 37335 RVA: 0x00370B2B File Offset: 0x0036ED2B
+	// Token: 0x0600920A RID: 37386 RVA: 0x003729DB File Offset: 0x00370BDB
 	public void SetToolTipPause(NGUIWindowManager _nguiWindowManager, bool _isPaused)
 	{
 		if (GameManager.IsDedicatedServer)
@@ -5259,25 +5284,25 @@ public class GameManager : MonoBehaviour, IGameManager
 		XUiC_PopupToolTip.SetToolTipPause(_nguiWindowManager.WindowManager.playerUI.xui, _isPaused);
 	}
 
-	// Token: 0x060091D8 RID: 37336 RVA: 0x00370B4B File Offset: 0x0036ED4B
+	// Token: 0x0600920B RID: 37387 RVA: 0x003729FB File Offset: 0x00370BFB
 	public static void ShowSubtitle(XUi _xui, string speaker, string content, float duration, bool centerAlign = false)
 	{
 		XUiC_SubtitlesDisplay.DisplaySubtitle(_xui, speaker, content, duration, centerAlign);
 	}
 
-	// Token: 0x060091D9 RID: 37337 RVA: 0x00370B58 File Offset: 0x0036ED58
+	// Token: 0x0600920C RID: 37388 RVA: 0x00372A08 File Offset: 0x00370C08
 	public static void PlayVideo(string id, bool skippable, XUiC_VideoPlayer.DelegateOnVideoFinished callback = null)
 	{
 		XUiC_VideoPlayer.PlayVideo(LocalPlayerUI.primaryUI.xui, VideoManager.GetVideoData(id), skippable, callback);
 	}
 
-	// Token: 0x060091DA RID: 37338 RVA: 0x00370B71 File Offset: 0x0036ED71
+	// Token: 0x0600920D RID: 37389 RVA: 0x00372A21 File Offset: 0x00370C21
 	public static bool IsVideoPlaying()
 	{
 		return XUiC_VideoPlayer.IsVideoPlaying;
 	}
 
-	// Token: 0x060091DB RID: 37339 RVA: 0x00370B78 File Offset: 0x0036ED78
+	// Token: 0x0600920E RID: 37390 RVA: 0x00372A28 File Offset: 0x00370C28
 	public void CheckDestroyTileEntity(ITileEntity _te, Vector3i _blockPos)
 	{
 		TEFeatureStorage tefeatureStorage = _te as TEFeatureStorage;
@@ -5294,7 +5319,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		block.Block.DamageBlock(this.m_World, _blockPos, block, block.Block.MaxDamage, -1, null, false, false);
 	}
 
-	// Token: 0x060091DC RID: 37340 RVA: 0x00370BDC File Offset: 0x0036EDDC
+	// Token: 0x0600920F RID: 37391 RVA: 0x00372A8C File Offset: 0x00370C8C
 	public void DropContentOfLootContainerServer(BlockValue _bvOld, Vector3i _worldPos, TEFeatureStorage _teOld = null)
 	{
 		if (!SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -5326,7 +5351,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		tefeatureStorage3.SetEmpty();
 	}
 
-	// Token: 0x060091DD RID: 37341 RVA: 0x00370CFC File Offset: 0x0036EEFC
+	// Token: 0x06009210 RID: 37392 RVA: 0x00372BAC File Offset: 0x00370DAC
 	public void DropContentInLootContainerServer(int _droppedByID, string _containerEntity, Vector3 _pos, ItemStack[] _items, bool _skipIfEmpty = false, Vector3? increment = null)
 	{
 		List<EntityLootContainer> list = new List<EntityLootContainer>();
@@ -5365,13 +5390,13 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x060091DE RID: 37342 RVA: 0x00370E27 File Offset: 0x0036F027
+	// Token: 0x06009211 RID: 37393 RVA: 0x00372CD7 File Offset: 0x00370ED7
 	public GameStateManager GetGameStateManager()
 	{
 		return this.gameStateManager;
 	}
 
-	// Token: 0x060091DF RID: 37343 RVA: 0x00370E30 File Offset: 0x0036F030
+	// Token: 0x06009212 RID: 37394 RVA: 0x00372CE0 File Offset: 0x00370EE0
 	public void IdMappingReceived(string _name, byte[] _data)
 	{
 		Log.Out("Received mapping data for: " + _name);
@@ -5390,13 +5415,13 @@ public class GameManager : MonoBehaviour, IGameManager
 		ItemClass.nameIdMapping.LoadFromArray(_data);
 	}
 
-	// Token: 0x060091E0 RID: 37344 RVA: 0x00370EB3 File Offset: 0x0036F0B3
+	// Token: 0x06009213 RID: 37395 RVA: 0x00372D63 File Offset: 0x00370F63
 	public void SetSpawnPointList(SpawnPointList _startPoints)
 	{
 		base.StartCoroutine(this.setSpawnPointListCo(_startPoints));
 	}
 
-	// Token: 0x060091E1 RID: 37345 RVA: 0x00370EC3 File Offset: 0x0036F0C3
+	// Token: 0x06009214 RID: 37396 RVA: 0x00372D73 File Offset: 0x00370F73
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator setSpawnPointListCo(SpawnPointList _startPoints)
 	{
@@ -5412,7 +5437,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		yield break;
 	}
 
-	// Token: 0x060091E2 RID: 37346 RVA: 0x00370EDC File Offset: 0x0036F0DC
+	// Token: 0x06009215 RID: 37397 RVA: 0x00372D8C File Offset: 0x00370F8C
 	public void RequestToSpawnEntityServer(EntityCreationData _ecd)
 	{
 		if (!SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -5427,7 +5452,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x060091E3 RID: 37347 RVA: 0x00370F58 File Offset: 0x0036F158
+	// Token: 0x06009216 RID: 37398 RVA: 0x00372E08 File Offset: 0x00371008
 	public Entity SpawnEntityServer(EntityCreationData _ecd)
 	{
 		if (_ecd.entityClass == "fallingTree".GetHashCode())
@@ -5458,20 +5483,20 @@ public class GameManager : MonoBehaviour, IGameManager
 		return entity;
 	}
 
-	// Token: 0x060091E4 RID: 37348 RVA: 0x00371084 File Offset: 0x0036F284
+	// Token: 0x06009217 RID: 37399 RVA: 0x00372F34 File Offset: 0x00371134
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LocalPlayerInventoryChanged()
 	{
 		this.countdownSendPlayerInventoryToServer.ResetAndRestart();
 	}
 
-	// Token: 0x060091E5 RID: 37349 RVA: 0x00371091 File Offset: 0x0036F291
+	// Token: 0x06009218 RID: 37400 RVA: 0x00372F41 File Offset: 0x00371141
 	public void TriggerSendOfLocalPlayerDataFile(float _sendItInSeconds)
 	{
 		this.countdownSendPlayerDataFileToServer.SetPassedIn(_sendItInSeconds);
 	}
 
-	// Token: 0x060091E6 RID: 37350 RVA: 0x003710A0 File Offset: 0x0036F2A0
+	// Token: 0x06009219 RID: 37401 RVA: 0x00372F50 File Offset: 0x00371150
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void doSendLocalInventory(EntityPlayerLocal _player)
 	{
@@ -5486,7 +5511,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		this.sendDragAndDropItem = false;
 	}
 
-	// Token: 0x060091E7 RID: 37351 RVA: 0x00371118 File Offset: 0x0036F318
+	// Token: 0x0600921A RID: 37402 RVA: 0x00372FC8 File Offset: 0x003711C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void doSendLocalPlayerData(EntityPlayerLocal _player)
 	{
@@ -5502,7 +5527,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		this.sendDragAndDropItem = false;
 	}
 
-	// Token: 0x060091E8 RID: 37352 RVA: 0x0037116C File Offset: 0x0036F36C
+	// Token: 0x0600921B RID: 37403 RVA: 0x0037301C File Offset: 0x0037121C
 	public void SetPauseWindowEffects(bool _bOn)
 	{
 		if (_bOn && !GameModeSurvivalSP.TypeName.Equals(GamePrefs.GetString(EnumGamePrefs.GameMode)))
@@ -5517,7 +5542,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x060091E9 RID: 37353 RVA: 0x003711E4 File Offset: 0x0036F3E4
+	// Token: 0x0600921C RID: 37404 RVA: 0x00373094 File Offset: 0x00371294
 	public static bool ReportUnusedAssets(bool bStart = false)
 	{
 		if (bStart)
@@ -5593,19 +5618,19 @@ public class GameManager : MonoBehaviour, IGameManager
 		return true;
 	}
 
-	// Token: 0x060091EA RID: 37354 RVA: 0x003713B1 File Offset: 0x0036F5B1
+	// Token: 0x0600921D RID: 37405 RVA: 0x00373261 File Offset: 0x00371461
 	public bool IsPaused()
 	{
 		return this.gamePaused;
 	}
 
-	// Token: 0x060091EB RID: 37355 RVA: 0x003713B9 File Offset: 0x0036F5B9
+	// Token: 0x0600921E RID: 37406 RVA: 0x00373269 File Offset: 0x00371469
 	public void Pause(bool _bOn)
 	{
 		this.requestedPauseState = new bool?(_bOn);
 	}
 
-	// Token: 0x060091EC RID: 37356 RVA: 0x003713C8 File Offset: 0x0036F5C8
+	// Token: 0x0600921F RID: 37407 RVA: 0x00373278 File Offset: 0x00371478
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updatePauseState()
 	{
@@ -5664,12 +5689,12 @@ public class GameManager : MonoBehaviour, IGameManager
 		this.gamePaused = flag;
 	}
 
-	// Token: 0x060091ED RID: 37357 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06009220 RID: 37408 RVA: 0x000027FC File Offset: 0x000009FC
 	public void AddLMPPersistentPlayerData(EntityPlayerLocal _playerEntity)
 	{
 	}
 
-	// Token: 0x060091EE RID: 37358 RVA: 0x003714F8 File Offset: 0x0036F6F8
+	// Token: 0x06009221 RID: 37409 RVA: 0x003733A8 File Offset: 0x003715A8
 	public void SetBlockTextureServer(BlockValueRef _bvRef, BlockFace _blockFace, int _idx, int _playerIdThatChanged, byte _channel = 255)
 	{
 		this.SetBlockTextureClient(_bvRef, _blockFace, _idx, _channel);
@@ -5682,7 +5707,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendToServer(netPackageSetBlockTexture, false);
 	}
 
-	// Token: 0x060091EF RID: 37359 RVA: 0x0037156C File Offset: 0x0036F76C
+	// Token: 0x06009222 RID: 37410 RVA: 0x0037341C File Offset: 0x0037161C
 	public void SetBlockTextureClient(BlockValueRef _bvRef, BlockFace _blockFace, int _idx, byte _channel)
 	{
 		int num;
@@ -5717,7 +5742,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x060091F0 RID: 37360 RVA: 0x00371614 File Offset: 0x0036F814
+	// Token: 0x06009223 RID: 37411 RVA: 0x003734C4 File Offset: 0x003716C4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void handleGlobalActions()
 	{
@@ -5808,32 +5833,32 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x060091F1 RID: 37361 RVA: 0x00371798 File Offset: 0x0036F998
+	// Token: 0x06009224 RID: 37412 RVA: 0x00373648 File Offset: 0x00371848
 	public static bool IsSplatMapAvailable()
 	{
 		string @string = GamePrefs.GetString(EnumGamePrefs.GameWorld);
 		return !(@string == "Empty") && !(@string == "Playtesting");
 	}
 
-	// Token: 0x1700119B RID: 4507
-	// (get) Token: 0x060091F2 RID: 37362 RVA: 0x003717CA File Offset: 0x0036F9CA
-	// (set) Token: 0x060091F3 RID: 37363 RVA: 0x003717D1 File Offset: 0x0036F9D1
+	// Token: 0x1700119F RID: 4511
+	// (get) Token: 0x06009225 RID: 37413 RVA: 0x0037367A File Offset: 0x0037187A
+	// (set) Token: 0x06009226 RID: 37414 RVA: 0x00373681 File Offset: 0x00371881
 	public static bool UpdatingRemoteResources
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x1700119C RID: 4508
-	// (get) Token: 0x060091F4 RID: 37364 RVA: 0x003717D9 File Offset: 0x0036F9D9
-	// (set) Token: 0x060091F5 RID: 37365 RVA: 0x003717E0 File Offset: 0x0036F9E0
+	// Token: 0x170011A0 RID: 4512
+	// (get) Token: 0x06009227 RID: 37415 RVA: 0x00373689 File Offset: 0x00371889
+	// (set) Token: 0x06009228 RID: 37416 RVA: 0x00373690 File Offset: 0x00371890
 	public static bool RemoteResourcesLoaded
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x060091F6 RID: 37366 RVA: 0x003717E8 File Offset: 0x0036F9E8
+	// Token: 0x06009229 RID: 37417 RVA: 0x00373698 File Offset: 0x00371898
 	public static void LoadRemoteResources(GameManager.RemoteResourcesCompleteHandler _callback = null)
 	{
 		if (GameManager.UpdatingRemoteResources)
@@ -5855,7 +5880,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		GameManager.RemoteResourcesLoaded = true;
 	}
 
-	// Token: 0x060091F7 RID: 37367 RVA: 0x00371862 File Offset: 0x0036FA62
+	// Token: 0x0600922A RID: 37418 RVA: 0x00373712 File Offset: 0x00371912
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator UpdateRemoteResourcesRoutine(GameManager.RemoteResourcesCompleteHandler _callback)
 	{
@@ -5884,7 +5909,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		storage.GetFile(eulaFileName, new IRemoteFileStorage.FileDownloadCompleteCallback(this.EulaProviderCallback));
 		while (this.retrievingEula)
 		{
-			if (Time.time - getFileStart > 5f)
+			if (Time.time - getFileStart > GameManager.fileDownloadTimeout)
 			{
 				Log.Warning("Waiting for EULA retrieve timed out.");
 				if (!storage.CancelGetFile(eulaFileName, "Timed Out"))
@@ -5901,7 +5926,7 @@ public class GameManager : MonoBehaviour, IGameManager
 			storage.GetFile("backtraceconfig.xml", new IRemoteFileStorage.FileDownloadCompleteCallback(this.BacktraceConfigProviderCallback));
 			while (this.retrievingBacktraceConfig)
 			{
-				if (Time.time - getFileStart > 5f)
+				if (Time.time - getFileStart > GameManager.fileDownloadTimeout)
 				{
 					Log.Warning("Waiting for Backtrace Config timed out.");
 					if (!storage.CancelGetFile("backtraceconfig.xml", "Timed Out"))
@@ -5912,6 +5937,21 @@ public class GameManager : MonoBehaviour, IGameManager
 				yield return null;
 			}
 		}
+		this.retrievingGamelogConfig = true;
+		getFileStart = Time.time;
+		storage.GetFile("gamelogconfig.xml", new IRemoteFileStorage.FileDownloadCompleteCallback(this.GamelogConfigProviderCallback));
+		while (this.retrievingGamelogConfig)
+		{
+			if (Time.time - getFileStart > GameManager.fileDownloadTimeout)
+			{
+				Log.Warning("Waiting for Gamelog Config timed out.");
+				if (!storage.CancelGetFile("gamelogconfig.xml", "Timed Out"))
+				{
+					Log.Warning("Gamelog Config CancelGetFile call failed.");
+				}
+			}
+			yield return null;
+		}
 		GameManager.UpdatingRemoteResources = false;
 		GameManager.RemoteResourcesLoaded = true;
 		if (_callback != null)
@@ -5921,7 +5961,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		yield break;
 	}
 
-	// Token: 0x060091F8 RID: 37368 RVA: 0x00371878 File Offset: 0x0036FA78
+	// Token: 0x0600922B RID: 37419 RVA: 0x00373728 File Offset: 0x00371928
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void EulaProviderCallback(IRemoteFileStorage.EFileDownloadResult _result, string _errorDetails, byte[] _data)
 	{
@@ -5945,7 +5985,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x060091F9 RID: 37369 RVA: 0x003718D8 File Offset: 0x0036FAD8
+	// Token: 0x0600922C RID: 37420 RVA: 0x00373788 File Offset: 0x00371988
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool LoadEulaXML(byte[] _data, out string contents)
 	{
@@ -5957,7 +5997,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 		catch (Exception ex)
 		{
-			Log.Error("Failed loading EULA XML: {0}", new object[] { ex.Message });
+			Log.Error("Failed loading EULA XML: " + ex.Message);
 			return false;
 		}
 		XElement root = xmlFile.XmlDoc.Root;
@@ -5974,13 +6014,13 @@ public class GameManager : MonoBehaviour, IGameManager
 		return true;
 	}
 
-	// Token: 0x060091FA RID: 37370 RVA: 0x00371978 File Offset: 0x0036FB78
+	// Token: 0x0600922D RID: 37421 RVA: 0x00373824 File Offset: 0x00371A24
 	public static bool HasAcceptedLatestEula()
 	{
 		return GamePrefs.GetInt(EnumGamePrefs.EulaVersionAccepted) >= GamePrefs.GetInt(EnumGamePrefs.EulaLatestVersion);
 	}
 
-	// Token: 0x060091FB RID: 37371 RVA: 0x00371994 File Offset: 0x0036FB94
+	// Token: 0x0600922E RID: 37422 RVA: 0x00373840 File Offset: 0x00371A40
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BacktraceConfigProviderCallback(IRemoteFileStorage.EFileDownloadResult _result, string _errorDetails, byte[] _data)
 	{
@@ -6003,18 +6043,38 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 		catch (Exception ex)
 		{
-			Log.Error("Failed loading Backtrace config XML: {0}", new object[] { ex.Message });
+			Log.Error("Failed loading Backtrace config XML: " + ex.Message);
 		}
 	}
 
-	// Token: 0x060091FC RID: 37372 RVA: 0x00371A1C File Offset: 0x0036FC1C
+	// Token: 0x0600922F RID: 37423 RVA: 0x003738C4 File Offset: 0x00371AC4
+	[PublicizedFrom(EAccessModifier.Private)]
+	public void GamelogConfigProviderCallback(IRemoteFileStorage.EFileDownloadResult result, string errorDetails, byte[] data)
+	{
+		this.retrievingGamelogConfig = false;
+		if (result != IRemoteFileStorage.EFileDownloadResult.Ok)
+		{
+			Log.Warning("Retrieving Gamelog config file failed: " + result.ToStringCached<IRemoteFileStorage.EFileDownloadResult>() + " (" + errorDetails);
+			return;
+		}
+		try
+		{
+			global::Services.Analytics.GameLog.Utils.UpdateConfig(new XmlFile(data, true));
+		}
+		catch (Exception ex)
+		{
+			Log.Exception(ex, "Failed loading Gamelog config XML", "RemoteFileStorage", new SdtdErrorCodes?(SdtdErrorCodes.XMLFailedToLoad));
+		}
+	}
+
+	// Token: 0x06009230 RID: 37424 RVA: 0x00373934 File Offset: 0x00371B34
 	public bool IsGoreCensored()
 	{
 		return GameManager.DebugCensorship;
 	}
 
-	// Token: 0x1700119D RID: 4509
-	// (get) Token: 0x060091FD RID: 37373 RVA: 0x00371A28 File Offset: 0x0036FC28
+	// Token: 0x170011A1 RID: 4513
+	// (get) Token: 0x06009231 RID: 37425 RVA: 0x00373940 File Offset: 0x00371B40
 	public int persistentPlayerCount
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -6024,7 +6084,7 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x060091FE RID: 37374 RVA: 0x00371A38 File Offset: 0x0036FC38
+	// Token: 0x06009232 RID: 37426 RVA: 0x00373950 File Offset: 0x00371B50
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CalculatePersistentPlayerCount(string worldName, string saveName, UserDataStorageType storage)
 	{
@@ -6054,20 +6114,20 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x060091FF RID: 37375 RVA: 0x00371AE0 File Offset: 0x0036FCE0
+	// Token: 0x06009233 RID: 37427 RVA: 0x003739F8 File Offset: 0x00371BF8
 	public void OnResolutionChanged(int width, int height)
 	{
 		this.RefreshRefreshRate();
 	}
 
-	// Token: 0x06009200 RID: 37376 RVA: 0x00371AE8 File Offset: 0x0036FCE8
+	// Token: 0x06009234 RID: 37428 RVA: 0x00373A00 File Offset: 0x00371C00
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RefreshRefreshRate()
 	{
 		this.currentRefreshRate = (int)PlatformApplicationManager.Application.GetCurrentRefreshRate().value;
 	}
 
-	// Token: 0x06009201 RID: 37377 RVA: 0x00371B10 File Offset: 0x0036FD10
+	// Token: 0x06009235 RID: 37429 RVA: 0x00373A28 File Offset: 0x00371C28
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateFPSCap()
 	{
@@ -6095,614 +6155,627 @@ public class GameManager : MonoBehaviour, IGameManager
 		}
 	}
 
-	// Token: 0x06009202 RID: 37378 RVA: 0x00371B6D File Offset: 0x0036FD6D
+	// Token: 0x06009236 RID: 37430 RVA: 0x00373A85 File Offset: 0x00371C85
 	public void OnAnalyticsSessionRefreshed()
 	{
 		base.StartCoroutine(Helper.LoginEventAnalyticCoroutine(false));
 	}
 
-	// Token: 0x04006B54 RID: 27476
+	// Token: 0x04006B6F RID: 27503
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const int cMinSpawnDistanceFromTrader = 250;
 
-	// Token: 0x04006B55 RID: 27477
+	// Token: 0x04006B70 RID: 27504
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const int cMaxSpawnDistanceFromTrader = 750;
 
-	// Token: 0x04006B56 RID: 27478
+	// Token: 0x04006B71 RID: 27505
 	public static int frameCount;
 
-	// Token: 0x04006B57 RID: 27479
+	// Token: 0x04006B72 RID: 27506
 	public static float frameTime;
 
-	// Token: 0x04006B58 RID: 27480
+	// Token: 0x04006B73 RID: 27507
 	public static int fixedUpdateCount;
 
-	// Token: 0x04006B59 RID: 27481
+	// Token: 0x04006B74 RID: 27508
 	public AudioSource UIAudioSource;
 
-	// Token: 0x04006B5A RID: 27482
+	// Token: 0x04006B75 RID: 27509
 	public AudioClip BackgroundMusicClip;
 
-	// Token: 0x04006B5B RID: 27483
+	// Token: 0x04006B76 RID: 27510
 	public AudioClip CreditsSongClip;
 
-	// Token: 0x04006B5C RID: 27484
+	// Token: 0x04006B77 RID: 27511
 	public bool DebugAILines;
 
-	// Token: 0x04006B5D RID: 27485
+	// Token: 0x04006B78 RID: 27512
 	public bool DebugAIAim;
 
-	// Token: 0x04006B5E RID: 27486
-	public StabilityViewer stabilityViewer;
-
-	// Token: 0x04006B5F RID: 27487
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public BiomeParticleManager biomeParticleManager;
-
-	// Token: 0x04006B60 RID: 27488
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public int cameraCullMask;
-
-	// Token: 0x04006B61 RID: 27489
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public bool bShowBackground = true;
-
-	// Token: 0x04006B62 RID: 27490
-	public static bool enableNetworkdPrioritization = true;
-
-	// Token: 0x04006B63 RID: 27491
-	public static bool unreliableNetPackets = true;
-
-	// Token: 0x04006B64 RID: 27492
-	public static ServerDateTimeResult ServerClockSync;
-
-	// Token: 0x04006B65 RID: 27493
-	public NetPackageMetrics netpackageMetrics;
-
-	// Token: 0x04006B66 RID: 27494
-	public bool showOpenerMovieOnLoad;
-
-	// Token: 0x04006B67 RID: 27495
-	public bool GameHasStarted;
-
-	// Token: 0x04006B68 RID: 27496
-	public RuntimeAnimatorController FirstPersonWeaponAnimatorController;
-
-	// Token: 0x04006B69 RID: 27497
-	public RuntimeAnimatorController ThirdPersonWeaponAnimatorController;
-
-	// Token: 0x04006B6A RID: 27498
-	public Color backgroundColor = Color.white;
-
-	// Token: 0x04006B6B RID: 27499
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public int currentBackgroundColorChannel;
-
-	// Token: 0x04006B6C RID: 27500
-	public static bool bPhysicsActive;
-
-	// Token: 0x04006B6D RID: 27501
-	public static bool bTickingActive;
-
-	// Token: 0x04006B6E RID: 27502
-	public static bool bSavingActive = true;
-
-	// Token: 0x04006B6F RID: 27503
-	public static bool bShowDecorBlocks = true;
-
-	// Token: 0x04006B70 RID: 27504
-	public static bool bShowLootBlocks = true;
-
-	// Token: 0x04006B71 RID: 27505
-	public static bool bShowPaintables = true;
-
-	// Token: 0x04006B72 RID: 27506
-	public static bool bShowUnpaintables = true;
-
-	// Token: 0x04006B73 RID: 27507
-	public static bool bShowTerrain = true;
-
-	// Token: 0x04006B74 RID: 27508
-	public static bool bVolumeBlocksEditing;
-
-	// Token: 0x04006B75 RID: 27509
-	public static bool bHideMainMenuNextTime;
-
-	// Token: 0x04006B76 RID: 27510
-	public static bool bRecordNextSession;
-
-	// Token: 0x04006B77 RID: 27511
-	public static bool bPlayRecordedSession;
-
-	// Token: 0x04006B78 RID: 27512
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static bool isDedicatedChecked = false;
-
 	// Token: 0x04006B79 RID: 27513
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static bool isDedicated = false;
+	public StabilityViewer stabilityViewer;
 
 	// Token: 0x04006B7A RID: 27514
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public World m_World;
+	public BiomeParticleManager biomeParticleManager;
 
 	// Token: 0x04006B7B RID: 27515
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public AssetLoaderManager assetLoaders = new AssetLoaderManager();
+	public int cameraCullMask;
 
 	// Token: 0x04006B7C RID: 27516
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool worldCreated;
+	public bool bShowBackground = true;
 
 	// Token: 0x04006B7D RID: 27517
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public bool chunkClusterLoaded;
+	public static bool enableNetworkdPrioritization = true;
 
 	// Token: 0x04006B7E RID: 27518
-	public bool worldInitInfoReceived;
+	public static bool unreliableNetPackets = true;
 
 	// Token: 0x04006B7F RID: 27519
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public int myPlayerId = -1;
+	public static ServerDateTimeResult ServerClockSync;
 
 	// Token: 0x04006B80 RID: 27520
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public EntityPlayerLocal myEntityPlayerLocal;
+	public NetPackageMetrics netpackageMetrics;
 
 	// Token: 0x04006B81 RID: 27521
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public IMapChunkDatabase fowDatabaseForLocalPlayer;
+	public bool showOpenerMovieOnLoad;
 
 	// Token: 0x04006B82 RID: 27522
-	public FPS fps = new FPS(5f);
+	public bool GameHasStarted;
 
 	// Token: 0x04006B83 RID: 27523
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public GameObject m_SoundsGameObject;
+	public RuntimeAnimatorController FirstPersonWeaponAnimatorController;
 
 	// Token: 0x04006B84 RID: 27524
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float lastTimeWorldTickTimeSentToClients;
+	public RuntimeAnimatorController ThirdPersonWeaponAnimatorController;
 
 	// Token: 0x04006B85 RID: 27525
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float lastTimeGameStateCheckedAndSynced;
+	public Color backgroundColor = Color.white;
 
 	// Token: 0x04006B86 RID: 27526
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float lastTimeDecoSaved;
+	public int currentBackgroundColorChannel;
 
 	// Token: 0x04006B87 RID: 27527
-	public AdminTools adminTools;
+	public static bool bPhysicsActive;
 
 	// Token: 0x04006B88 RID: 27528
-	public PersistentPlayerList persistentPlayers;
+	public static bool bTickingActive;
 
 	// Token: 0x04006B89 RID: 27529
-	public PersistentPlayerData persistentLocalPlayer;
+	public static bool bSavingActive = true;
 
 	// Token: 0x04006B8A RID: 27530
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public GUIWindowManager windowManager;
+	public static bool bShowDecorBlocks = true;
 
 	// Token: 0x04006B8B RID: 27531
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public NGUIWindowManager nguiWindowManager;
+	public static bool bShowLootBlocks = true;
 
 	// Token: 0x04006B8C RID: 27532
-	public LootManager lootManager;
+	public static bool bShowPaintables = true;
 
 	// Token: 0x04006B8D RID: 27533
-	public TraderManager traderManager;
+	public static bool bShowUnpaintables = true;
 
 	// Token: 0x04006B8E RID: 27534
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public int lastDisplayedValueOfTeamTickets;
+	public static bool bShowTerrain = true;
 
 	// Token: 0x04006B8F RID: 27535
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Dictionary<Vector3i, GameObject> m_PositionSoundMap = new Dictionary<Vector3i, GameObject>();
+	public static bool bVolumeBlocksEditing;
 
 	// Token: 0x04006B90 RID: 27536
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public List<GameObject> tileEntitiesMusicToRemove = new List<GameObject>();
+	public static bool bHideMainMenuNextTime;
 
 	// Token: 0x04006B91 RID: 27537
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public int msPassedSinceLastUpdate;
+	public static bool bRecordNextSession;
 
 	// Token: 0x04006B92 RID: 27538
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public IBlockTool activeBlockTool;
+	public static bool bPlayRecordedSession;
 
 	// Token: 0x04006B93 RID: 27539
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public IBlockTool blockSelectionTool;
+	public static bool isDedicatedChecked = false;
 
 	// Token: 0x04006B94 RID: 27540
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool isEditMode;
+	public static bool isDedicated = false;
+
+	// Token: 0x04006B95 RID: 27541
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public World m_World;
 
 	// Token: 0x04006B96 RID: 27542
-	public bool bCursorVisible = true;
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public AssetLoaderManager assetLoaders = new AssetLoaderManager();
 
 	// Token: 0x04006B97 RID: 27543
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool bCursorVisibleOverride;
+	public bool worldCreated;
 
 	// Token: 0x04006B98 RID: 27544
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool bCursorVisibleOverrideState;
+	public bool chunkClusterLoaded;
 
 	// Token: 0x04006B99 RID: 27545
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public DictionarySave<Vector3i, Transform> m_BlockParticles = new DictionarySave<Vector3i, Transform>();
+	public bool worldInitInfoReceived;
 
 	// Token: 0x04006B9A RID: 27546
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public CountdownTimer countdownSendPlayerDataFileToServer = new CountdownTimer(30f, true);
+	public bool clientReceivedWorldTimeFromServer;
 
 	// Token: 0x04006B9B RID: 27547
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public CountdownTimer countdownSaveLocalPlayerDataFile = new CountdownTimer(30f, true);
+	public int myPlayerId = -1;
 
 	// Token: 0x04006B9C RID: 27548
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float unloadAssetsDuration;
+	public EntityPlayerLocal myEntityPlayerLocal;
 
 	// Token: 0x04006B9D RID: 27549
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool isUnloadAssetsReady;
+	public IMapChunkDatabase fowDatabaseForLocalPlayer;
 
 	// Token: 0x04006B9E RID: 27550
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public readonly MicroStopwatch stopwatchUnloadAssets = new MicroStopwatch(false);
+	public FPS fps = new FPS(5f);
 
 	// Token: 0x04006B9F RID: 27551
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public CountdownTimer countdownSendPlayerInventoryToServer = new CountdownTimer(0.1f, false);
+	public GameObject m_SoundsGameObject;
 
 	// Token: 0x04006BA0 RID: 27552
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool sendPlayerToolbelt;
+	public float lastTimeWorldTickTimeSentToClients;
 
 	// Token: 0x04006BA1 RID: 27553
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool sendPlayerBag;
+	public float lastTimeGameStateCheckedAndSynced;
 
 	// Token: 0x04006BA2 RID: 27554
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool sendPlayerEquipment;
+	public float lastTimeDecoSaved;
 
 	// Token: 0x04006BA3 RID: 27555
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public bool sendDragAndDropItem;
+	public AdminTools adminTools;
 
 	// Token: 0x04006BA4 RID: 27556
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public GameRandomManager gameRandomManager;
+	public PersistentPlayerList persistentPlayers;
 
 	// Token: 0x04006BA5 RID: 27557
-	public GameStateManager gameStateManager;
+	public PersistentPlayerData persistentLocalPlayer;
 
 	// Token: 0x04006BA6 RID: 27558
-	public PrefabLODManager prefabLODManager;
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public GUIWindowManager windowManager;
 
 	// Token: 0x04006BA7 RID: 27559
-	[PublicizedFrom(EAccessModifier.Private)]
+	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public RespawnType clientRespawnType;
+	public NGUIWindowManager nguiWindowManager;
 
 	// Token: 0x04006BA8 RID: 27560
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float fpsCountdownTimer = 30f;
+	public LootManager lootManager;
 
 	// Token: 0x04006BA9 RID: 27561
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float gcCountdownTimer = 120f;
+	public TraderManager traderManager;
 
 	// Token: 0x04006BAA RID: 27562
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float wsCountdownTimer = 30f;
+	public int lastDisplayedValueOfTeamTickets;
 
 	// Token: 0x04006BAB RID: 27563
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float playerPositionsCountdownTimer = 10f;
+	public Dictionary<Vector3i, GameObject> m_PositionSoundMap = new Dictionary<Vector3i, GameObject>();
 
 	// Token: 0x04006BAC RID: 27564
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public MicroStopwatch swCopyChunks = new MicroStopwatch();
+	public List<GameObject> tileEntitiesMusicToRemove = new List<GameObject>();
 
 	// Token: 0x04006BAD RID: 27565
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public MicroStopwatch swUpdateTime = new MicroStopwatch();
+	public int msPassedSinceLastUpdate;
 
 	// Token: 0x04006BAE RID: 27566
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public int lastStatsPlayerCount;
+	public IBlockTool activeBlockTool;
 
 	// Token: 0x04006BAF RID: 27567
-	public static long MaxMemoryConsumption;
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public IBlockTool blockSelectionTool;
 
 	// Token: 0x04006BB0 RID: 27568
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public List<GameManager.BlockParticleCreationData> blockParticlesToSpawn = new List<GameManager.BlockParticleCreationData>();
+	public bool isEditMode;
 
-	// Token: 0x04006BB1 RID: 27569
-	public static GameManager Instance;
+	// Token: 0x04006BB2 RID: 27570
+	public bool bCursorVisible = true;
+
+	// Token: 0x04006BB3 RID: 27571
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool bCursorVisibleOverride;
+
+	// Token: 0x04006BB4 RID: 27572
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool bCursorVisibleOverrideState;
 
 	// Token: 0x04006BB5 RID: 27573
-	public TriggerEffectManager triggerEffectManager;
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public DictionarySave<Vector3i, Transform> m_BlockParticles = new DictionarySave<Vector3i, Transform>();
 
 	// Token: 0x04006BB6 RID: 27574
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public int lastPlayerCount;
+	public CountdownTimer countdownSendPlayerDataFileToServer = new CountdownTimer(30f, true);
 
 	// Token: 0x04006BB7 RID: 27575
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public int currentRefreshRate = 60;
+	public CountdownTimer countdownSaveLocalPlayerDataFile = new CountdownTimer(30f, true);
 
 	// Token: 0x04006BB8 RID: 27576
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public IAnalyticsService _analyticsService;
+	public float unloadAssetsDuration;
 
 	// Token: 0x04006BB9 RID: 27577
-	public bool bStaticDataLoadSync;
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool isUnloadAssetsReady;
 
 	// Token: 0x04006BBA RID: 27578
-	public bool bStaticDataLoaded;
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public readonly MicroStopwatch stopwatchUnloadAssets = new MicroStopwatch(false);
 
 	// Token: 0x04006BBB RID: 27579
-	public string CurrentLoadAction;
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public CountdownTimer countdownSendPlayerInventoryToServer = new CountdownTimer(0.1f, false);
+
+	// Token: 0x04006BBC RID: 27580
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool sendPlayerToolbelt;
 
 	// Token: 0x04006BBD RID: 27581
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public int lastTimeAbsPosSentToServer;
+	public bool sendPlayerBag;
 
 	// Token: 0x04006BBE RID: 27582
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool bLastWasAttached;
+	public bool sendPlayerEquipment;
 
 	// Token: 0x04006BBF RID: 27583
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float lastTime;
+	public bool sendDragAndDropItem;
 
 	// Token: 0x04006BC0 RID: 27584
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float timeToClearAllPools = -1f;
+	public GameRandomManager gameRandomManager;
 
 	// Token: 0x04006BC1 RID: 27585
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float activityCheck;
+	public GameStateManager gameStateManager;
 
 	// Token: 0x04006BC2 RID: 27586
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public bool shuttingDownMultiplayerServices;
+	public PrefabLODManager prefabLODManager;
 
 	// Token: 0x04006BC3 RID: 27587
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public int testing;
+	public RespawnType clientRespawnType;
 
 	// Token: 0x04006BC4 RID: 27588
-	public bool canSpawnPlayer;
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float fpsCountdownTimer = 30f;
 
 	// Token: 0x04006BC5 RID: 27589
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool isDisconnectingLater;
+	public float gcCountdownTimer = 120f;
 
 	// Token: 0x04006BC6 RID: 27590
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool allowQuit;
+	public float wsCountdownTimer = 30f;
 
 	// Token: 0x04006BC7 RID: 27591
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool isQuitting;
+	public float playerPositionsCountdownTimer = 10f;
 
 	// Token: 0x04006BC8 RID: 27592
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool firstTimeJoin;
+	public MicroStopwatch swCopyChunks = new MicroStopwatch();
 
 	// Token: 0x04006BC9 RID: 27593
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public List<BlockChangeInfo> tempExplPositions = new List<BlockChangeInfo>();
+	public MicroStopwatch swUpdateTime = new MicroStopwatch();
 
 	// Token: 0x04006BCA RID: 27594
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public List<GameManager.ExplodeGroup> explodeFallingGroups = new List<GameManager.ExplodeGroup>();
+	public int lastStatsPlayerCount;
 
 	// Token: 0x04006BCB RID: 27595
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public readonly List<ChunkCluster> ccChanged = new List<ChunkCluster>();
+	public static long MaxMemoryConsumption;
 
 	// Token: 0x04006BCC RID: 27596
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static List<string> materialsBefore = null;
+	public List<GameManager.BlockParticleCreationData> blockParticlesToSpawn = new List<GameManager.BlockParticleCreationData>();
 
 	// Token: 0x04006BCD RID: 27597
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static float unusedAssetsTimer = 0f;
+	public static GameManager Instance;
 
-	// Token: 0x04006BCE RID: 27598
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static bool runningAssetsUnused = false;
+	// Token: 0x04006BD1 RID: 27601
+	public TriggerEffectManager triggerEffectManager;
 
-	// Token: 0x04006BCF RID: 27599
+	// Token: 0x04006BD2 RID: 27602
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool? requestedPauseState;
-
-	// Token: 0x04006BD0 RID: 27600
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public bool gamePaused;
+	public int lastPlayerCount;
 
 	// Token: 0x04006BD3 RID: 27603
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool retrievingEula;
+	public int currentRefreshRate = 60;
 
 	// Token: 0x04006BD4 RID: 27604
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool retrievingBacktraceConfig;
+	public IAnalyticsService _analyticsService;
 
 	// Token: 0x04006BD5 RID: 27605
-	public static bool DebugCensorship;
+	public bool bStaticDataLoadSync;
 
 	// Token: 0x04006BD6 RID: 27606
+	public bool bStaticDataLoaded;
+
+	// Token: 0x04006BD7 RID: 27607
+	public string CurrentLoadAction;
+
+	// Token: 0x04006BD9 RID: 27609
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public int lastTimeAbsPosSentToServer;
+
+	// Token: 0x04006BDA RID: 27610
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool bLastWasAttached;
+
+	// Token: 0x04006BDB RID: 27611
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float lastTime;
+
+	// Token: 0x04006BDC RID: 27612
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float timeToClearAllPools = -1f;
+
+	// Token: 0x04006BDD RID: 27613
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float activityCheck;
+
+	// Token: 0x04006BDE RID: 27614
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool shuttingDownMultiplayerServices;
+
+	// Token: 0x04006BDF RID: 27615
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public int testing;
+
+	// Token: 0x04006BE0 RID: 27616
+	public bool canSpawnPlayer;
+
+	// Token: 0x04006BE1 RID: 27617
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool isDisconnectingLater;
+
+	// Token: 0x04006BE2 RID: 27618
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool allowQuit;
+
+	// Token: 0x04006BE3 RID: 27619
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool isQuitting;
+
+	// Token: 0x04006BE4 RID: 27620
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool firstTimeJoin;
+
+	// Token: 0x04006BE5 RID: 27621
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public List<BlockChangeInfo> tempExplPositions = new List<BlockChangeInfo>();
+
+	// Token: 0x04006BE6 RID: 27622
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public List<GameManager.ExplodeGroup> explodeFallingGroups = new List<GameManager.ExplodeGroup>();
+
+	// Token: 0x04006BE7 RID: 27623
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public readonly List<ChunkCluster> ccChanged = new List<ChunkCluster>();
+
+	// Token: 0x04006BE8 RID: 27624
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static List<string> materialsBefore = null;
+
+	// Token: 0x04006BE9 RID: 27625
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static float unusedAssetsTimer = 0f;
+
+	// Token: 0x04006BEA RID: 27626
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static bool runningAssetsUnused = false;
+
+	// Token: 0x04006BEB RID: 27627
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool? requestedPauseState;
+
+	// Token: 0x04006BEC RID: 27628
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool gamePaused;
+
+	// Token: 0x04006BEF RID: 27631
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool retrievingEula;
+
+	// Token: 0x04006BF0 RID: 27632
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool retrievingBacktraceConfig;
+
+	// Token: 0x04006BF1 RID: 27633
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool retrievingGamelogConfig;
+
+	// Token: 0x04006BF2 RID: 27634
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static readonly float fileDownloadTimeout = 5f;
+
+	// Token: 0x04006BF3 RID: 27635
+	public static bool DebugCensorship;
+
+	// Token: 0x04006BF4 RID: 27636
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public List<string> persistentPlayerIds;
 
-	// Token: 0x020011D0 RID: 4560
+	// Token: 0x020011D5 RID: 4565
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct BlockParticleCreationData
 	{
-		// Token: 0x0600920B RID: 37387 RVA: 0x00371D5D File Offset: 0x0036FF5D
+		// Token: 0x06009240 RID: 37440 RVA: 0x00373C99 File Offset: 0x00371E99
 		public BlockParticleCreationData(Vector3i _blockPos, ParticleEffect _particleEffect)
 		{
 			this.blockPos = _blockPos;
 			this.particleEffect = _particleEffect;
 		}
 
-		// Token: 0x04006BD7 RID: 27607
+		// Token: 0x04006BF5 RID: 27637
 		public Vector3i blockPos;
 
-		// Token: 0x04006BD8 RID: 27608
+		// Token: 0x04006BF6 RID: 27638
 		public ParticleEffect particleEffect;
 	}
 
-	// Token: 0x020011D1 RID: 4561
-	// (Invoke) Token: 0x0600920D RID: 37389
+	// Token: 0x020011D6 RID: 4566
+	// (Invoke) Token: 0x06009242 RID: 37442
 	public delegate void OnWorldChangedEvent(World _world);
 
-	// Token: 0x020011D2 RID: 4562
-	// (Invoke) Token: 0x06009211 RID: 37393
+	// Token: 0x020011D7 RID: 4567
+	// (Invoke) Token: 0x06009246 RID: 37446
 	public delegate void OnLocalPlayerChangedEvent(EntityPlayerLocal _localPlayer);
 
-	// Token: 0x020011D3 RID: 4563
+	// Token: 0x020011D8 RID: 4568
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum EMultiShutReason
 	{
-		// Token: 0x04006BDA RID: 27610
+		// Token: 0x04006BF8 RID: 27640
 		AppNoNetwork,
-		// Token: 0x04006BDB RID: 27611
+		// Token: 0x04006BF9 RID: 27641
 		AppSuspended,
-		// Token: 0x04006BDC RID: 27612
+		// Token: 0x04006BFA RID: 27642
 		PermMissingMultiplayer,
-		// Token: 0x04006BDD RID: 27613
+		// Token: 0x04006BFB RID: 27643
 		PermMissingCrossplay
 	}
 
-	// Token: 0x020011D4 RID: 4564
+	// Token: 0x020011D9 RID: 4569
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class ExplodeGroup
 	{
-		// Token: 0x04006BDE RID: 27614
+		// Token: 0x04006BFC RID: 27644
 		public Vector3 pos;
 
-		// Token: 0x04006BDF RID: 27615
+		// Token: 0x04006BFD RID: 27645
 		public float radius;
 
-		// Token: 0x04006BE0 RID: 27616
+		// Token: 0x04006BFE RID: 27646
 		public int delay;
 
-		// Token: 0x04006BE1 RID: 27617
+		// Token: 0x04006BFF RID: 27647
 		public List<GameManager.ExplodeGroup.Falling> fallings = new List<GameManager.ExplodeGroup.Falling>();
 
-		// Token: 0x020011D5 RID: 4565
+		// Token: 0x020011DA RID: 4570
 		public struct Falling
 		{
-			// Token: 0x04006BE2 RID: 27618
+			// Token: 0x04006C00 RID: 27648
 			public Vector3i pos;
 
-			// Token: 0x04006BE3 RID: 27619
+			// Token: 0x04006C01 RID: 27649
 			public BlockValue bv;
 		}
 	}
 
-	// Token: 0x020011D6 RID: 4566
+	// Token: 0x020011DB RID: 4571
 	public class EntityItemLifetimeComparer : IComparer<EntityItem>
 	{
-		// Token: 0x06009215 RID: 37397 RVA: 0x00371D80 File Offset: 0x0036FF80
+		// Token: 0x0600924A RID: 37450 RVA: 0x00373CBC File Offset: 0x00371EBC
 		public int Compare(EntityItem _obj1, EntityItem _obj2)
 		{
 			return (int)(_obj2.lifetime - _obj1.lifetime);
 		}
 	}
 
-	// Token: 0x020011D7 RID: 4567
-	// (Invoke) Token: 0x06009218 RID: 37400
+	// Token: 0x020011DC RID: 4572
+	// (Invoke) Token: 0x0600924D RID: 37453
 	public delegate void RemoteResourcesCompleteHandler();
 }

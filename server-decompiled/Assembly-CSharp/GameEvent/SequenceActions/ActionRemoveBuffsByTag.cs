@@ -3,18 +3,18 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A02 RID: 6658
+	// Token: 0x02001A14 RID: 6676
 	[Preserve]
 	public class ActionRemoveBuffsByTag : ActionBaseTargetAction
 	{
-		// Token: 0x0600CB7D RID: 52093 RVA: 0x004A4B77 File Offset: 0x004A2D77
+		// Token: 0x0600CBED RID: 52205 RVA: 0x004A7E87 File Offset: 0x004A6087
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void OnInit()
 		{
 			this.tags = FastTags<TagGroup.Global>.Parse(this.buffTag);
 		}
 
-		// Token: 0x0600CB7E RID: 52094 RVA: 0x004A4B8C File Offset: 0x004A2D8C
+		// Token: 0x0600CBEE RID: 52206 RVA: 0x004A7E9C File Offset: 0x004A609C
 		public override BaseAction.ActionCompleteStates PerformTargetAction(Entity target)
 		{
 			EntityAlive entityAlive = target as EntityAlive;
@@ -25,7 +25,7 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CB7F RID: 52095 RVA: 0x004A4BBB File Offset: 0x004A2DBB
+		// Token: 0x0600CBEF RID: 52207 RVA: 0x004A7ECB File Offset: 0x004A60CB
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -35,7 +35,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CB80 RID: 52096 RVA: 0x004A4BEC File Offset: 0x004A2DEC
+		// Token: 0x0600CBF0 RID: 52208 RVA: 0x004A7EFC File Offset: 0x004A60FC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -47,15 +47,15 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x040099FE RID: 39422
+		// Token: 0x04009A69 RID: 39529
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string buffTag = "";
 
-		// Token: 0x040099FF RID: 39423
+		// Token: 0x04009A6A RID: 39530
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public FastTags<TagGroup.Global> tags;
 
-		// Token: 0x04009A00 RID: 39424
+		// Token: 0x04009A6B RID: 39531
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropBuffTags = "buff_tag";
 	}

@@ -2,11 +2,11 @@
 using System.Xml.Linq;
 using UnityEngine.Scripting;
 
-// Token: 0x020006A0 RID: 1696
+// Token: 0x0200069F RID: 1695
 [Preserve]
 public class PlayerItemCountByTags : TargetedCompareRequirementBase
 {
-	// Token: 0x060035A7 RID: 13735 RVA: 0x00162220 File Offset: 0x00160420
+	// Token: 0x060035BE RID: 13758 RVA: 0x001627F8 File Offset: 0x001609F8
 	public override bool IsValid(MinEventParams _params)
 	{
 		if (!base.IsValid(_params))
@@ -22,7 +22,7 @@ public class PlayerItemCountByTags : TargetedCompareRequirementBase
 		return RequirementBase.compareValues((float)num, this.operation, this.value);
 	}
 
-	// Token: 0x060035A8 RID: 13736 RVA: 0x001622A0 File Offset: 0x001604A0
+	// Token: 0x060035BF RID: 13759 RVA: 0x00162878 File Offset: 0x00160A78
 	public override bool ParseXAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXAttribute(_attribute);
@@ -34,7 +34,7 @@ public class PlayerItemCountByTags : TargetedCompareRequirementBase
 		return flag;
 	}
 
-	// Token: 0x04002B68 RID: 11112
+	// Token: 0x04002B72 RID: 11122
 	[PublicizedFrom(EAccessModifier.Private)]
 	public FastTags<TagGroup.Global> itemTags;
 }

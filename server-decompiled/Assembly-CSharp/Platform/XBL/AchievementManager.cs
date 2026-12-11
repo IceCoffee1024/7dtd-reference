@@ -5,10 +5,10 @@ using UnityEngine;
 
 namespace Platform.XBL
 {
-	// Token: 0x02001C8D RID: 7309
+	// Token: 0x02001CA1 RID: 7329
 	public class AchievementManager : IAchievementManager
 	{
-		// Token: 0x0600D891 RID: 55441 RVA: 0x004D903C File Offset: 0x004D723C
+		// Token: 0x0600D90D RID: 55565 RVA: 0x004DC830 File Offset: 0x004DAA30
 		[PublicizedFrom(EAccessModifier.Private)]
 		static AchievementManager()
 		{
@@ -24,7 +24,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D892 RID: 55442 RVA: 0x004D9078 File Offset: 0x004D7278
+		// Token: 0x0600D90E RID: 55566 RVA: 0x004DC86C File Offset: 0x004DAA6C
 		public void Init(IPlatform _owner)
 		{
 			_owner.User.UserLoggedIn += delegate(IPlatform _sender)
@@ -33,7 +33,7 @@ namespace Platform.XBL
 			};
 		}
 
-		// Token: 0x0600D893 RID: 55443 RVA: 0x004D90B5 File Offset: 0x004D72B5
+		// Token: 0x0600D90F RID: 55567 RVA: 0x004DC8A9 File Offset: 0x004DAAA9
 		public void ShowAchievementsUi()
 		{
 			SDK.XGameUiShowAchievementsAsync(this.xblUser.UserHandle, 1745806870U, delegate(int _hresult)
@@ -42,13 +42,13 @@ namespace Platform.XBL
 			});
 		}
 
-		// Token: 0x0600D894 RID: 55444 RVA: 0x004D90EC File Offset: 0x004D72EC
+		// Token: 0x0600D910 RID: 55568 RVA: 0x004DC8E0 File Offset: 0x004DAAE0
 		public bool IsAchievementStatSupported(EnumAchievementDataStat _stat)
 		{
 			return _stat != EnumAchievementDataStat.HighestPlayerLevel;
 		}
 
-		// Token: 0x0600D895 RID: 55445 RVA: 0x004D9108 File Offset: 0x004D7308
+		// Token: 0x0600D911 RID: 55569 RVA: 0x004DC8FC File Offset: 0x004DAAFC
 		public void SetAchievementStat(EnumAchievementDataStat _stat, int _value)
 		{
 			if (!_stat.IsSupported())
@@ -89,7 +89,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D896 RID: 55446 RVA: 0x004D9274 File Offset: 0x004D7474
+		// Token: 0x0600D912 RID: 55570 RVA: 0x004DCA68 File Offset: 0x004DAC68
 		public void SetAchievementStat(EnumAchievementDataStat _stat, float _value)
 		{
 			if (!_stat.IsSupported())
@@ -130,12 +130,12 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D897 RID: 55447 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600D913 RID: 55571 RVA: 0x000027FC File Offset: 0x000009FC
 		public void ResetStats(bool _andAchievements)
 		{
 		}
 
-		// Token: 0x0600D898 RID: 55448 RVA: 0x004D93E4 File Offset: 0x004D75E4
+		// Token: 0x0600D914 RID: 55572 RVA: 0x004DCBD8 File Offset: 0x004DADD8
 		public void UnlockAllAchievements()
 		{
 			for (int i = 0; i < 19; i++)
@@ -158,48 +158,48 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D899 RID: 55449 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600D915 RID: 55573 RVA: 0x000027FC File Offset: 0x000009FC
 		public void Destroy()
 		{
 		}
 
-		// Token: 0x0400A4C7 RID: 42183
+		// Token: 0x0400A53A RID: 42298
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int suppressRepeatedNotSentWarningsTime = 30;
 
-		// Token: 0x0400A4C8 RID: 42184
+		// Token: 0x0400A53B RID: 42299
 		[PublicizedFrom(EAccessModifier.Private)]
 		public User xblUser;
 
-		// Token: 0x0400A4C9 RID: 42185
+		// Token: 0x0400A53C RID: 42300
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly AchievementManager.EDebugLevel debug = AchievementManager.EDebugLevel.Off;
 
-		// Token: 0x0400A4CA RID: 42186
+		// Token: 0x0400A53D RID: 42301
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Dictionary<EnumAchievementDataStat, AchievementManager.StatCacheEntry> sentStatsCache = new EnumDictionary<EnumAchievementDataStat, AchievementManager.StatCacheEntry>();
 
-		// Token: 0x0400A4CB RID: 42187
+		// Token: 0x0400A53E RID: 42302
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float lastAchievementsDisabledWarningTime;
 
-		// Token: 0x02001C8E RID: 7310
+		// Token: 0x02001CA2 RID: 7330
 		[PublicizedFrom(EAccessModifier.Private)]
 		public enum EDebugLevel
 		{
-			// Token: 0x0400A4CD RID: 42189
+			// Token: 0x0400A540 RID: 42304
 			Off,
-			// Token: 0x0400A4CE RID: 42190
+			// Token: 0x0400A541 RID: 42305
 			Normal,
-			// Token: 0x0400A4CF RID: 42191
+			// Token: 0x0400A542 RID: 42306
 			Verbose
 		}
 
-		// Token: 0x02001C8F RID: 7311
+		// Token: 0x02001CA3 RID: 7331
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly struct StatCacheEntry
 		{
-			// Token: 0x0600D89B RID: 55451 RVA: 0x004D9472 File Offset: 0x004D7672
+			// Token: 0x0600D917 RID: 55575 RVA: 0x004DCC66 File Offset: 0x004DAE66
 			public StatCacheEntry(int _iValue, float _fValue, float _lastSendTime)
 			{
 				this.iValue = _iValue;
@@ -207,13 +207,13 @@ namespace Platform.XBL
 				this.lastSendTime = _lastSendTime;
 			}
 
-			// Token: 0x0400A4D0 RID: 42192
+			// Token: 0x0400A543 RID: 42307
 			public readonly int iValue;
 
-			// Token: 0x0400A4D1 RID: 42193
+			// Token: 0x0400A544 RID: 42308
 			public readonly float fValue;
 
-			// Token: 0x0400A4D2 RID: 42194
+			// Token: 0x0400A545 RID: 42309
 			public readonly float lastSendTime;
 		}
 	}

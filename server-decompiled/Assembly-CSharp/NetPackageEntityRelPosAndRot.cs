@@ -2,12 +2,12 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020007F1 RID: 2033
+// Token: 0x020007F2 RID: 2034
 [Preserve]
 public class NetPackageEntityRelPosAndRot : NetPackageEntityRotation
 {
-	// Token: 0x1700065F RID: 1631
-	// (get) Token: 0x06003BEA RID: 15338 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x1700065E RID: 1630
+	// (get) Token: 0x06003C09 RID: 15369 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool ReliableDelivery
 	{
 		get
@@ -16,7 +16,7 @@ public class NetPackageEntityRelPosAndRot : NetPackageEntityRotation
 		}
 	}
 
-	// Token: 0x06003BEB RID: 15339 RVA: 0x00181450 File Offset: 0x0017F650
+	// Token: 0x06003C0A RID: 15370 RVA: 0x00181CFC File Offset: 0x0017FEFC
 	public NetPackageEntityRelPosAndRot Setup(int _entityId, Vector3i _deltaPos, Vector3i _absRot, Quaternion _qrot, bool _onGround, bool _bUseQRot, int _updateSteps)
 	{
 		base.Setup(_entityId, _absRot, _qrot, _bUseQRot);
@@ -26,7 +26,7 @@ public class NetPackageEntityRelPosAndRot : NetPackageEntityRotation
 		return this;
 	}
 
-	// Token: 0x06003BEC RID: 15340 RVA: 0x00181478 File Offset: 0x0017F678
+	// Token: 0x06003C0B RID: 15371 RVA: 0x00181D24 File Offset: 0x0017FF24
 	public override void read(PooledBinaryReader _reader)
 	{
 		base.read(_reader);
@@ -35,7 +35,7 @@ public class NetPackageEntityRelPosAndRot : NetPackageEntityRotation
 		this.updateSteps = _reader.ReadInt16();
 	}
 
-	// Token: 0x06003BED RID: 15341 RVA: 0x001814B8 File Offset: 0x0017F6B8
+	// Token: 0x06003C0C RID: 15372 RVA: 0x00181D64 File Offset: 0x0017FF64
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -46,7 +46,7 @@ public class NetPackageEntityRelPosAndRot : NetPackageEntityRotation
 		_writer.Write(this.updateSteps);
 	}
 
-	// Token: 0x06003BEE RID: 15342 RVA: 0x0018151C File Offset: 0x0017F71C
+	// Token: 0x06003C0D RID: 15373 RVA: 0x00181DC8 File Offset: 0x0017FFC8
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -81,15 +81,15 @@ public class NetPackageEntityRelPosAndRot : NetPackageEntityRotation
 		entity.onGround = this.onGround;
 	}
 
-	// Token: 0x040030C3 RID: 12483
+	// Token: 0x040030D5 RID: 12501
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i dPos;
 
-	// Token: 0x040030C4 RID: 12484
+	// Token: 0x040030D6 RID: 12502
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool onGround;
 
-	// Token: 0x040030C5 RID: 12485
+	// Token: 0x040030D7 RID: 12503
 	[PublicizedFrom(EAccessModifier.Private)]
 	public short updateSteps;
 }

@@ -2,64 +2,64 @@
 
 namespace Challenges
 {
-	// Token: 0x02001953 RID: 6483
+	// Token: 0x02001965 RID: 6501
 	public enum ChallengeObjectiveType : byte
 	{
-		// Token: 0x040096A4 RID: 38564
+		// Token: 0x0400970F RID: 38671
 		Invalid,
-		// Token: 0x040096A5 RID: 38565
+		// Token: 0x04009710 RID: 38672
 		BlockPlace,
-		// Token: 0x040096A6 RID: 38566
+		// Token: 0x04009711 RID: 38673
 		BlockUpgrade,
-		// Token: 0x040096A7 RID: 38567
+		// Token: 0x04009712 RID: 38674
 		Bloodmoon,
-		// Token: 0x040096A8 RID: 38568
+		// Token: 0x04009713 RID: 38675
 		Craft,
-		// Token: 0x040096A9 RID: 38569
+		// Token: 0x04009714 RID: 38676
 		CureDebuff,
-		// Token: 0x040096AA RID: 38570
+		// Token: 0x04009715 RID: 38677
 		EnterBiome,
-		// Token: 0x040096AB RID: 38571
+		// Token: 0x04009716 RID: 38678
 		Gather,
-		// Token: 0x040096AC RID: 38572
+		// Token: 0x04009717 RID: 38679
 		GatherIngredient,
-		// Token: 0x040096AD RID: 38573
+		// Token: 0x04009718 RID: 38680
 		Harvest,
-		// Token: 0x040096AE RID: 38574
+		// Token: 0x04009719 RID: 38681
 		Hold,
-		// Token: 0x040096AF RID: 38575
+		// Token: 0x0400971A RID: 38682
 		Kill,
-		// Token: 0x040096B0 RID: 38576
+		// Token: 0x0400971B RID: 38683
 		QuestComplete,
-		// Token: 0x040096B1 RID: 38577
+		// Token: 0x0400971C RID: 38684
 		Scrap,
-		// Token: 0x040096B2 RID: 38578
+		// Token: 0x0400971D RID: 38685
 		Survive,
-		// Token: 0x040096B3 RID: 38579
+		// Token: 0x0400971E RID: 38686
 		Trader,
-		// Token: 0x040096B4 RID: 38580
+		// Token: 0x0400971F RID: 38687
 		Wear,
-		// Token: 0x040096B5 RID: 38581
+		// Token: 0x04009720 RID: 38688
 		Use,
-		// Token: 0x040096B6 RID: 38582
+		// Token: 0x04009721 RID: 38689
 		ChallengeComplete,
-		// Token: 0x040096B7 RID: 38583
+		// Token: 0x04009722 RID: 38690
 		WindowOpen,
-		// Token: 0x040096B8 RID: 38584
+		// Token: 0x04009723 RID: 38691
 		MeetTrader,
-		// Token: 0x040096B9 RID: 38585
+		// Token: 0x04009724 RID: 38692
 		KillByTag,
-		// Token: 0x040096BA RID: 38586
+		// Token: 0x04009725 RID: 38693
 		ChallengeStatAwarded,
-		// Token: 0x040096BB RID: 38587
+		// Token: 0x04009726 RID: 38694
 		SpendSkillPoint,
-		// Token: 0x040096BC RID: 38588
+		// Token: 0x04009727 RID: 38695
 		Twitch,
-		// Token: 0x040096BD RID: 38589
+		// Token: 0x04009728 RID: 38696
 		Time,
-		// Token: 0x040096BE RID: 38590
+		// Token: 0x04009729 RID: 38697
 		GatherByTag,
-		// Token: 0x040096BF RID: 38591
+		// Token: 0x0400972A RID: 38698
 		LootContainer
 	}
 }

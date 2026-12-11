@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02000B40 RID: 2880
+// Token: 0x02000B41 RID: 2881
 public class ChunkGameObjectLayer : IMemoryPoolableObject
 {
-	// Token: 0x06005670 RID: 22128 RVA: 0x002139B4 File Offset: 0x00211BB4
+	// Token: 0x0600568F RID: 22159 RVA: 0x002142C4 File Offset: 0x002124C4
 	public ChunkGameObjectLayer()
 	{
 		int num = MeshDescription.meshes.Length;
@@ -30,7 +30,7 @@ public class ChunkGameObjectLayer : IMemoryPoolableObject
 		this.m_ParentGO.SetActive(false);
 	}
 
-	// Token: 0x06005671 RID: 22129 RVA: 0x00213AAC File Offset: 0x00211CAC
+	// Token: 0x06005690 RID: 22160 RVA: 0x002143BC File Offset: 0x002125BC
 	public void Init(int _chunkLayerIdx, IReadOnlyDictionary<string, int> _layerMappingTable, Transform _chunkT, bool _bStatic)
 	{
 		for (int i = 0; i < MeshDescription.meshes.Length; i++)
@@ -62,7 +62,7 @@ public class ChunkGameObjectLayer : IMemoryPoolableObject
 		this.m_ParentGO.transform.SetParent(_chunkT, false);
 	}
 
-	// Token: 0x06005672 RID: 22130 RVA: 0x00213BA0 File Offset: 0x00211DA0
+	// Token: 0x06005691 RID: 22161 RVA: 0x002144B0 File Offset: 0x002126B0
 	public void Reset()
 	{
 		foreach (MeshFilter meshFilter2 in this.m_MeshFilter)
@@ -91,7 +91,7 @@ public class ChunkGameObjectLayer : IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x06005673 RID: 22131 RVA: 0x00213C34 File Offset: 0x00211E34
+	// Token: 0x06005692 RID: 22162 RVA: 0x00214544 File Offset: 0x00212744
 	public void Cleanup()
 	{
 		Span<MeshFilter> span = this.m_MeshFilter.AsSpan<MeshFilter>();
@@ -145,24 +145,24 @@ public class ChunkGameObjectLayer : IMemoryPoolableObject
 		GameUtils.NullThenDestroy<GameObject>(ref this.m_ParentGO);
 	}
 
-	// Token: 0x04004301 RID: 17153
+	// Token: 0x04004310 RID: 17168
 	public GameObject m_ParentGO;
 
-	// Token: 0x04004302 RID: 17154
+	// Token: 0x04004311 RID: 17169
 	public MeshFilter[] m_MeshFilter;
 
-	// Token: 0x04004303 RID: 17155
+	// Token: 0x04004312 RID: 17170
 	public MeshRenderer[] m_MeshRenderer;
 
-	// Token: 0x04004304 RID: 17156
+	// Token: 0x04004313 RID: 17171
 	public MeshCollider[] m_MeshCollider;
 
-	// Token: 0x04004305 RID: 17157
+	// Token: 0x04004314 RID: 17172
 	public GameObject[] m_MeshesGO;
 
-	// Token: 0x04004306 RID: 17158
+	// Token: 0x04004315 RID: 17173
 	public bool isGrassCastShadows;
 
-	// Token: 0x04004307 RID: 17159
+	// Token: 0x04004316 RID: 17174
 	public static int InstanceCount;
 }

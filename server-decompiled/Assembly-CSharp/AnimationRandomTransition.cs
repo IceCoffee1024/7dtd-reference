@@ -4,7 +4,7 @@ using UnityEngine;
 // Token: 0x02000096 RID: 150
 public class AnimationRandomTransition : StateMachineBehaviour
 {
-	// Token: 0x060002F4 RID: 756 RVA: 0x00016ABC File Offset: 0x00014CBC
+	// Token: 0x060002F3 RID: 755 RVA: 0x00016904 File Offset: 0x00014B04
 	public override void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
 	{
 		if (this.numberOfAnimations > 0)

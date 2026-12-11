@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x02000B18 RID: 2840
+// Token: 0x02000B1A RID: 2842
 public sealed class BlockChangeInfo
 {
-	// Token: 0x060053FB RID: 21499 RVA: 0x0020523D File Offset: 0x0020343D
+	// Token: 0x0600541E RID: 21534 RVA: 0x00205D55 File Offset: 0x00203F55
 	public BlockChangeInfo()
 	{
 		this.blockValueRef = BlockValueRef.None;
@@ -12,7 +12,7 @@ public sealed class BlockChangeInfo
 		this.changedByEntityId = -1;
 	}
 
-	// Token: 0x060053FC RID: 21500 RVA: 0x00205274 File Offset: 0x00203474
+	// Token: 0x0600541F RID: 21535 RVA: 0x00205D8C File Offset: 0x00203F8C
 	public BlockChangeInfo(BlockValueRef _bvRef, BlockValue _blockValue)
 	{
 		this.blockValueRef = _bvRef;
@@ -21,35 +21,35 @@ public sealed class BlockChangeInfo
 		this.bUpdateLight = false;
 	}
 
-	// Token: 0x060053FD RID: 21501 RVA: 0x0020529F File Offset: 0x0020349F
+	// Token: 0x06005420 RID: 21536 RVA: 0x00205DB7 File Offset: 0x00203FB7
 	public BlockChangeInfo(BlockValueRef _bvRef, BlockValue _blockValue, bool _updateLight, bool _bOnlyDamage = false)
 		: this(_bvRef, _blockValue, _updateLight)
 	{
 		this.bChangeDamage = _bOnlyDamage;
 	}
 
-	// Token: 0x060053FE RID: 21502 RVA: 0x002052B2 File Offset: 0x002034B2
+	// Token: 0x06005421 RID: 21537 RVA: 0x00205DCA File Offset: 0x00203FCA
 	public BlockChangeInfo(BlockValueRef _bvRef, BlockValue _blockValue, int _changedEntityId)
 		: this(_bvRef, _blockValue)
 	{
 		this.changedByEntityId = _changedEntityId;
 	}
 
-	// Token: 0x060053FF RID: 21503 RVA: 0x002052C3 File Offset: 0x002034C3
+	// Token: 0x06005422 RID: 21538 RVA: 0x00205DDB File Offset: 0x00203FDB
 	public BlockChangeInfo(BlockValueRef _bvRef, BlockValue _blockValue, bool _updateLight)
 		: this(_bvRef, _blockValue)
 	{
 		this.bUpdateLight = _updateLight;
 	}
 
-	// Token: 0x06005400 RID: 21504 RVA: 0x002052D4 File Offset: 0x002034D4
+	// Token: 0x06005423 RID: 21539 RVA: 0x00205DEC File Offset: 0x00203FEC
 	public BlockChangeInfo(BlockValueRef _bvRef, BlockValue _blockValue, bool _updateLight, int _changingEntityId)
 		: this(_bvRef, _blockValue, _updateLight)
 	{
 		this.changedByEntityId = _changingEntityId;
 	}
 
-	// Token: 0x06005401 RID: 21505 RVA: 0x002052E7 File Offset: 0x002034E7
+	// Token: 0x06005424 RID: 21540 RVA: 0x00205DFF File Offset: 0x00203FFF
 	public BlockChangeInfo(BlockValueRef _bvRef, sbyte _density, bool _bForceDensityChange = false)
 	{
 		this.blockValueRef = _bvRef;
@@ -59,7 +59,7 @@ public sealed class BlockChangeInfo
 		this.changedByEntityId = -1;
 	}
 
-	// Token: 0x06005402 RID: 21506 RVA: 0x00205319 File Offset: 0x00203519
+	// Token: 0x06005425 RID: 21541 RVA: 0x00205E31 File Offset: 0x00204031
 	public BlockChangeInfo(BlockValueRef _bvRef, BlockValue _blockValue, sbyte _density)
 	{
 		this.blockValueRef = _bvRef;
@@ -71,14 +71,14 @@ public sealed class BlockChangeInfo
 		this.changedByEntityId = -1;
 	}
 
-	// Token: 0x06005403 RID: 21507 RVA: 0x00205359 File Offset: 0x00203559
+	// Token: 0x06005426 RID: 21542 RVA: 0x00205E71 File Offset: 0x00204071
 	public BlockChangeInfo(BlockValueRef _bvRef, BlockValue _blockValue, sbyte _density, int _changedByEntityId)
 		: this(_bvRef, _blockValue, _density)
 	{
 		this.changedByEntityId = _changedByEntityId;
 	}
 
-	// Token: 0x06005404 RID: 21508 RVA: 0x0020536C File Offset: 0x0020356C
+	// Token: 0x06005427 RID: 21543 RVA: 0x00205E84 File Offset: 0x00204084
 	public BlockChangeInfo(BlockValueRef _bvRef, BlockValue _blockValue, sbyte _density, TextureFullArray _tex)
 		: this(_bvRef, _blockValue, _density)
 	{
@@ -87,7 +87,7 @@ public sealed class BlockChangeInfo
 		this.changedByEntityId = -1;
 	}
 
-	// Token: 0x06005405 RID: 21509 RVA: 0x00205390 File Offset: 0x00203590
+	// Token: 0x06005428 RID: 21544 RVA: 0x00205EA8 File Offset: 0x002040A8
 	public void Read(PooledBinaryReader _br)
 	{
 		this.blockValueRef = BlockValueRef.Read(_br);
@@ -113,7 +113,7 @@ public sealed class BlockChangeInfo
 		}
 	}
 
-	// Token: 0x06005406 RID: 21510 RVA: 0x00205444 File Offset: 0x00203644
+	// Token: 0x06005429 RID: 21545 RVA: 0x00205F5C File Offset: 0x0020415C
 	public void Write(PooledBinaryWriter _bw)
 	{
 		this.blockValueRef.Write(_bw);
@@ -140,61 +140,61 @@ public sealed class BlockChangeInfo
 		}
 	}
 
-	// Token: 0x040041DE RID: 16862
+	// Token: 0x040041F2 RID: 16882
 	public static BlockChangeInfo Empty = new BlockChangeInfo
 	{
 		blockValueRef = BlockValueRef.None
 	};
 
-	// Token: 0x040041DF RID: 16863
+	// Token: 0x040041F3 RID: 16883
 	public BlockValueRef blockValueRef;
 
-	// Token: 0x040041E0 RID: 16864
+	// Token: 0x040041F4 RID: 16884
 	public bool bChangeBlockValue;
 
-	// Token: 0x040041E1 RID: 16865
+	// Token: 0x040041F5 RID: 16885
 	public bool bChangeDamage;
 
-	// Token: 0x040041E2 RID: 16866
+	// Token: 0x040041F6 RID: 16886
 	public BlockValue blockValue;
 
-	// Token: 0x040041E3 RID: 16867
+	// Token: 0x040041F7 RID: 16887
 	public bool bChangeDensity;
 
-	// Token: 0x040041E4 RID: 16868
+	// Token: 0x040041F8 RID: 16888
 	public bool bForceDensity;
 
-	// Token: 0x040041E5 RID: 16869
+	// Token: 0x040041F9 RID: 16889
 	public sbyte density;
 
-	// Token: 0x040041E6 RID: 16870
+	// Token: 0x040041FA RID: 16890
 	public bool bUpdateLight;
 
-	// Token: 0x040041E7 RID: 16871
+	// Token: 0x040041FB RID: 16891
 	public bool bChangeTexture;
 
-	// Token: 0x040041E8 RID: 16872
+	// Token: 0x040041FC RID: 16892
 	public TextureFullArray textureFull;
 
-	// Token: 0x040041E9 RID: 16873
+	// Token: 0x040041FD RID: 16893
 	public int changedByEntityId = -1;
 
-	// Token: 0x02000B19 RID: 2841
+	// Token: 0x02000B1B RID: 2843
 	[Flags]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum Flags : byte
 	{
-		// Token: 0x040041EB RID: 16875
+		// Token: 0x040041FF RID: 16895
 		ChangeBlockValue = 1,
-		// Token: 0x040041EC RID: 16876
+		// Token: 0x04004200 RID: 16896
 		ChangeDamage = 2,
-		// Token: 0x040041ED RID: 16877
+		// Token: 0x04004201 RID: 16897
 		ChangeDensity = 4,
-		// Token: 0x040041EE RID: 16878
+		// Token: 0x04004202 RID: 16898
 		ForceDensity = 8,
-		// Token: 0x040041EF RID: 16879
+		// Token: 0x04004203 RID: 16899
 		UpdateLight = 16,
-		// Token: 0x040041F0 RID: 16880
+		// Token: 0x04004204 RID: 16900
 		ChangeTexture = 32
 	}
 }

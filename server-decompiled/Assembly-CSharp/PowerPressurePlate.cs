@@ -1,11 +1,11 @@
 ﻿using System;
 using Audio;
 
-// Token: 0x02000929 RID: 2345
+// Token: 0x0200092A RID: 2346
 public class PowerPressurePlate : PowerTrigger
 {
-	// Token: 0x17000756 RID: 1878
-	// (get) Token: 0x06004346 RID: 17222 RVA: 0x000816AE File Offset: 0x0007F8AE
+	// Token: 0x17000755 RID: 1877
+	// (get) Token: 0x06004365 RID: 17253 RVA: 0x000817A2 File Offset: 0x0007F9A2
 	public override PowerItem.PowerItemTypes PowerItemType
 	{
 		get
@@ -14,9 +14,9 @@ public class PowerPressurePlate : PowerTrigger
 		}
 	}
 
-	// Token: 0x17000757 RID: 1879
-	// (get) Token: 0x06004347 RID: 17223 RVA: 0x001A5D0E File Offset: 0x001A3F0E
-	// (set) Token: 0x06004348 RID: 17224 RVA: 0x001A5D16 File Offset: 0x001A3F16
+	// Token: 0x17000756 RID: 1878
+	// (get) Token: 0x06004366 RID: 17254 RVA: 0x001A661E File Offset: 0x001A481E
+	// (set) Token: 0x06004367 RID: 17255 RVA: 0x001A6626 File Offset: 0x001A4826
 	public bool Pressed
 	{
 		get
@@ -34,7 +34,7 @@ public class PowerPressurePlate : PowerTrigger
 		}
 	}
 
-	// Token: 0x06004349 RID: 17225 RVA: 0x001A5D58 File Offset: 0x001A3F58
+	// Token: 0x06004368 RID: 17256 RVA: 0x001A6668 File Offset: 0x001A4868
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void CheckForActiveChange()
 	{
@@ -52,7 +52,7 @@ public class PowerPressurePlate : PowerTrigger
 		}
 	}
 
-	// Token: 0x0600434A RID: 17226 RVA: 0x001A5DC0 File Offset: 0x001A3FC0
+	// Token: 0x06004369 RID: 17257 RVA: 0x001A66D0 File Offset: 0x001A48D0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void HandleSoundDisable()
 	{
@@ -61,11 +61,11 @@ public class PowerPressurePlate : PowerTrigger
 		this.pressed = false;
 	}
 
-	// Token: 0x040036B5 RID: 14005
+	// Token: 0x040036C7 RID: 14023
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool pressed;
 
-	// Token: 0x040036B6 RID: 14006
+	// Token: 0x040036C8 RID: 14024
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool lastPressed;
 }

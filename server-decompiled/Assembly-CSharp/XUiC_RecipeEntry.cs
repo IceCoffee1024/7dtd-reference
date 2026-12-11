@@ -2,13 +2,13 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02001029 RID: 4137
+// Token: 0x0200102B RID: 4139
 [Preserve]
 public class XUiC_RecipeEntry : XUiC_SelectableEntry
 {
-	// Token: 0x17000F48 RID: 3912
-	// (get) Token: 0x060081FC RID: 33276 RVA: 0x00317BFC File Offset: 0x00315DFC
-	// (set) Token: 0x060081FD RID: 33277 RVA: 0x00317C04 File Offset: 0x00315E04
+	// Token: 0x17000F4B RID: 3915
+	// (get) Token: 0x06008222 RID: 33314 RVA: 0x00319480 File Offset: 0x00317680
+	// (set) Token: 0x06008223 RID: 33315 RVA: 0x00319488 File Offset: 0x00317688
 	public bool HasIngredients
 	{
 		get
@@ -22,18 +22,18 @@ public class XUiC_RecipeEntry : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x17000F49 RID: 3913
-	// (get) Token: 0x060081FE RID: 33278 RVA: 0x00317C13 File Offset: 0x00315E13
-	// (set) Token: 0x060081FF RID: 33279 RVA: 0x00317C1B File Offset: 0x00315E1B
+	// Token: 0x17000F4C RID: 3916
+	// (get) Token: 0x06008224 RID: 33316 RVA: 0x00319497 File Offset: 0x00317697
+	// (set) Token: 0x06008225 RID: 33317 RVA: 0x0031949F File Offset: 0x0031769F
 	public bool IsCurrentWorkstation
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x17000F4A RID: 3914
-	// (get) Token: 0x06008200 RID: 33280 RVA: 0x00317C24 File Offset: 0x00315E24
-	// (set) Token: 0x06008201 RID: 33281 RVA: 0x00317C2C File Offset: 0x00315E2C
+	// Token: 0x17000F4D RID: 3917
+	// (get) Token: 0x06008226 RID: 33318 RVA: 0x003194A8 File Offset: 0x003176A8
+	// (set) Token: 0x06008227 RID: 33319 RVA: 0x003194B0 File Offset: 0x003176B0
 	public Recipe Recipe
 	{
 		get
@@ -63,7 +63,7 @@ public class XUiC_RecipeEntry : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x06008202 RID: 33282 RVA: 0x00317CD4 File Offset: 0x00315ED4
+	// Token: 0x06008228 RID: 33320 RVA: 0x00319558 File Offset: 0x00317758
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void SelectedChanged(bool isSelected)
 	{
@@ -74,7 +74,7 @@ public class XUiC_RecipeEntry : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x06008203 RID: 33283 RVA: 0x00317D41 File Offset: 0x00315F41
+	// Token: 0x06008229 RID: 33321 RVA: 0x003195C5 File Offset: 0x003177C5
 	public void SetRecipeAndHasIngredients(Recipe recipe, bool hasIngredients)
 	{
 		this.Recipe = recipe;
@@ -87,7 +87,7 @@ public class XUiC_RecipeEntry : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x06008204 RID: 33284 RVA: 0x00317D84 File Offset: 0x00315F84
+	// Token: 0x0600822A RID: 33322 RVA: 0x00319608 File Offset: 0x00317808
 	public override void Init()
 	{
 		base.Init();
@@ -118,7 +118,7 @@ public class XUiC_RecipeEntry : XUiC_SelectableEntry
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06008205 RID: 33285 RVA: 0x00317E6C File Offset: 0x0031606C
+	// Token: 0x0600822B RID: 33323 RVA: 0x003196F0 File Offset: 0x003178F0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnHovered(bool _isOver)
 	{
@@ -137,7 +137,7 @@ public class XUiC_RecipeEntry : XUiC_SelectableEntry
 		base.OnHovered(_isOver);
 	}
 
-	// Token: 0x06008206 RID: 33286 RVA: 0x00317EE4 File Offset: 0x003160E4
+	// Token: 0x0600822C RID: 33324 RVA: 0x00319768 File Offset: 0x00317968
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -392,61 +392,61 @@ public class XUiC_RecipeEntry : XUiC_SelectableEntry
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x06008207 RID: 33287 RVA: 0x002E274B File Offset: 0x002E094B
+	// Token: 0x0600822D RID: 33325 RVA: 0x002E3E3F File Offset: 0x002E203F
 	public void Refresh()
 	{
 		this.IsDirty = true;
 		base.RefreshBindings();
 	}
 
-	// Token: 0x04006072 RID: 24690
+	// Token: 0x04006087 RID: 24711
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Recipe recipe;
 
-	// Token: 0x04006073 RID: 24691
+	// Token: 0x04006088 RID: 24712
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isHovered;
 
-	// Token: 0x04006074 RID: 24692
+	// Token: 0x04006089 RID: 24713
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hasIngredients;
 
-	// Token: 0x04006075 RID: 24693
+	// Token: 0x0400608A RID: 24714
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label lblName;
 
-	// Token: 0x04006076 RID: 24694
+	// Token: 0x0400608B RID: 24715
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite icoRecipe;
 
-	// Token: 0x04006077 RID: 24695
+	// Token: 0x0400608C RID: 24716
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite icoFavorite;
 
-	// Token: 0x04006078 RID: 24696
+	// Token: 0x0400608D RID: 24717
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite icoBook;
 
-	// Token: 0x04006079 RID: 24697
+	// Token: 0x0400608E RID: 24718
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite background;
 
-	// Token: 0x0400607A RID: 24698
+	// Token: 0x0400608F RID: 24719
 	public XUiC_RecipeList RecipeList;
 
-	// Token: 0x0400607C RID: 24700
+	// Token: 0x04006091 RID: 24721
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor recipeicontintcolorFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x0400607D RID: 24701
+	// Token: 0x04006092 RID: 24722
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor hasingredientsstatecolorFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x0400607E RID: 24702
+	// Token: 0x04006093 RID: 24723
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor unlockstatecolorFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x0400607F RID: 24703
+	// Token: 0x04006094 RID: 24724
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor altitemtypeiconcolorFormatter = new CachedStringFormatterXuiRgbaColor();
 }

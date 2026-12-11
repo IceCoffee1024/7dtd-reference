@@ -4,18 +4,18 @@ using UnityEngine.Scripting;
 
 namespace UAI
 {
-	// Token: 0x020017DA RID: 6106
+	// Token: 0x020017EA RID: 6122
 	[Preserve]
 	public class UAITaskAttackTargetBlock : UAITaskBase
 	{
-		// Token: 0x0600BCC7 RID: 48327 RVA: 0x0045E42B File Offset: 0x0045C62B
+		// Token: 0x0600BD2D RID: 48429 RVA: 0x004614BF File Offset: 0x0045F6BF
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void initializeParameters()
 		{
 			base.initializeParameters();
 		}
 
-		// Token: 0x0600BCC8 RID: 48328 RVA: 0x0045E434 File Offset: 0x0045C634
+		// Token: 0x0600BD2E RID: 48430 RVA: 0x004614C8 File Offset: 0x0045F6C8
 		public override void Start(Context _context)
 		{
 			base.Start(_context);
@@ -36,7 +36,7 @@ namespace UAI
 			}
 		}
 
-		// Token: 0x0600BCC9 RID: 48329 RVA: 0x0045E4F0 File Offset: 0x0045C6F0
+		// Token: 0x0600BD2F RID: 48431 RVA: 0x00461584 File Offset: 0x0045F784
 		public override void Update(Context _context)
 		{
 			base.Update(_context);
@@ -67,7 +67,7 @@ namespace UAI
 			}
 		}
 
-		// Token: 0x04008D68 RID: 36200
+		// Token: 0x04008DCA RID: 36298
 		public int attackTimeout;
 	}
 }

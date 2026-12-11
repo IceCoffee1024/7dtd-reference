@@ -3,12 +3,12 @@ using UnityEngine.Scripting;
 
 namespace Platform.XBL
 {
-	// Token: 0x02001C74 RID: 7284
+	// Token: 0x02001C88 RID: 7304
 	[Preserve]
 	[UserIdentifierFactory(EPlatformIdentifier.XBL)]
 	public class UserIdentifierFactory : AbsUserIdentifierFactory
 	{
-		// Token: 0x0600D819 RID: 55321 RVA: 0x004D7308 File Offset: 0x004D5508
+		// Token: 0x0600D895 RID: 55445 RVA: 0x004DAAE8 File Offset: 0x004D8CE8
 		public override PlatformUserIdentifierAbs FromId(string _userId)
 		{
 			return new UserIdentifierXbl(_userId);

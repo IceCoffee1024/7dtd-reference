@@ -2,19 +2,19 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000289 RID: 649
+// Token: 0x02000288 RID: 648
 [Preserve]
 public class ConsoleCmdSetGamePref : ConsoleCmdAbstract
 {
-	// Token: 0x060012E6 RID: 4838 RVA: 0x00075633 File Offset: 0x00073833
+	// Token: 0x060012F1 RID: 4849 RVA: 0x000756FB File Offset: 0x000738FB
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "setgamepref", "sg" };
 	}
 
-	// Token: 0x170001F3 RID: 499
-	// (get) Token: 0x060012E7 RID: 4839 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170001F2 RID: 498
+	// (get) Token: 0x060012F2 RID: 4850 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedInMainMenu
 	{
 		get
@@ -23,7 +23,7 @@ public class ConsoleCmdSetGamePref : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x060012E8 RID: 4840 RVA: 0x0007564C File Offset: 0x0007384C
+	// Token: 0x060012F3 RID: 4851 RVA: 0x00075714 File Offset: 0x00073914
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count != 2)
@@ -55,7 +55,7 @@ public class ConsoleCmdSetGamePref : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output(enumGamePrefs.ToStringCached<EnumGamePrefs>() + " set to " + ((obj != null) ? obj.ToString() : null));
 	}
 
-	// Token: 0x060012E9 RID: 4841 RVA: 0x0007571C File Offset: 0x0007391C
+	// Token: 0x060012F4 RID: 4852 RVA: 0x000757E4 File Offset: 0x000739E4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{

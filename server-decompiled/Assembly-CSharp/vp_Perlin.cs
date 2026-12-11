@@ -1,23 +1,23 @@
 ﻿using System;
 
-// Token: 0x020015AB RID: 5547
+// Token: 0x020015B0 RID: 5552
 public class vp_Perlin
 {
-	// Token: 0x0600AD03 RID: 44291 RVA: 0x00407C69 File Offset: 0x00405E69
+	// Token: 0x0600AD3C RID: 44348 RVA: 0x0040A449 File Offset: 0x00408649
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float s_curve(float t)
 	{
 		return t * t * (3f - 2f * t);
 	}
 
-	// Token: 0x0600AD04 RID: 44292 RVA: 0x003FB4B7 File Offset: 0x003F96B7
+	// Token: 0x0600AD3D RID: 44349 RVA: 0x003FDC97 File Offset: 0x003FBE97
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float lerp(float t, float a, float b)
 	{
 		return a + t * (b - a);
 	}
 
-	// Token: 0x0600AD05 RID: 44293 RVA: 0x00407C7C File Offset: 0x00405E7C
+	// Token: 0x0600AD3E RID: 44350 RVA: 0x0040A45C File Offset: 0x0040865C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setup(float value, out int b0, out int b1, out float r0, out float r1)
 	{
@@ -28,21 +28,21 @@ public class vp_Perlin
 		r1 = r0 - 1f;
 	}
 
-	// Token: 0x0600AD06 RID: 44294 RVA: 0x00407CBB File Offset: 0x00405EBB
+	// Token: 0x0600AD3F RID: 44351 RVA: 0x0040A49B File Offset: 0x0040869B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float at2(float rx, float ry, float x, float y)
 	{
 		return rx * x + ry * y;
 	}
 
-	// Token: 0x0600AD07 RID: 44295 RVA: 0x00407CC5 File Offset: 0x00405EC5
+	// Token: 0x0600AD40 RID: 44352 RVA: 0x0040A4A5 File Offset: 0x004086A5
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float at3(float rx, float ry, float rz, float x, float y, float z)
 	{
 		return rx * x + ry * y + rz * z;
 	}
 
-	// Token: 0x0600AD08 RID: 44296 RVA: 0x00407CD8 File Offset: 0x00405ED8
+	// Token: 0x0600AD41 RID: 44353 RVA: 0x0040A4B8 File Offset: 0x004086B8
 	public float Noise(float arg)
 	{
 		int num;
@@ -56,7 +56,7 @@ public class vp_Perlin
 		return this.lerp(num5, num6, num7);
 	}
 
-	// Token: 0x0600AD09 RID: 44297 RVA: 0x00407D30 File Offset: 0x00405F30
+	// Token: 0x0600AD42 RID: 44354 RVA: 0x0040A510 File Offset: 0x00408710
 	public float Noise(float x, float y)
 	{
 		int num;
@@ -86,7 +86,7 @@ public class vp_Perlin
 		return this.lerp(num16, num19, num20);
 	}
 
-	// Token: 0x0600AD0A RID: 44298 RVA: 0x00407E80 File Offset: 0x00406080
+	// Token: 0x0600AD43 RID: 44355 RVA: 0x0040A660 File Offset: 0x00408860
 	public float Noise(float x, float y, float z)
 	{
 		int num;
@@ -130,7 +130,7 @@ public class vp_Perlin
 		return this.lerp(num21, num26, num27);
 	}
 
-	// Token: 0x0600AD0B RID: 44299 RVA: 0x00408188 File Offset: 0x00406388
+	// Token: 0x0600AD44 RID: 44356 RVA: 0x0040A968 File Offset: 0x00408B68
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void normalize2(ref float x, ref float y)
 	{
@@ -139,7 +139,7 @@ public class vp_Perlin
 		y /= num;
 	}
 
-	// Token: 0x0600AD0C RID: 44300 RVA: 0x004081B4 File Offset: 0x004063B4
+	// Token: 0x0600AD45 RID: 44357 RVA: 0x0040A994 File Offset: 0x00408B94
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void normalize3(ref float x, ref float y, ref float z)
 	{
@@ -149,7 +149,7 @@ public class vp_Perlin
 		z /= num;
 	}
 
-	// Token: 0x0600AD0D RID: 44301 RVA: 0x004081EC File Offset: 0x004063EC
+	// Token: 0x0600AD46 RID: 44358 RVA: 0x0040A9CC File Offset: 0x00408BCC
 	public vp_Perlin()
 	{
 		Random random = new Random();
@@ -191,31 +191,31 @@ public class vp_Perlin
 		}
 	}
 
-	// Token: 0x04008000 RID: 32768
+	// Token: 0x04008024 RID: 32804
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int B = 256;
 
-	// Token: 0x04008001 RID: 32769
+	// Token: 0x04008025 RID: 32805
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int BM = 255;
 
-	// Token: 0x04008002 RID: 32770
+	// Token: 0x04008026 RID: 32806
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int N = 4096;
 
-	// Token: 0x04008003 RID: 32771
+	// Token: 0x04008027 RID: 32807
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int[] p = new int[514];
 
-	// Token: 0x04008004 RID: 32772
+	// Token: 0x04008028 RID: 32808
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float[,] g3 = new float[514, 3];
 
-	// Token: 0x04008005 RID: 32773
+	// Token: 0x04008029 RID: 32809
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float[,] g2 = new float[514, 2];
 
-	// Token: 0x04008006 RID: 32774
+	// Token: 0x0400802A RID: 32810
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float[] g1 = new float[514];
 }

@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Token: 0x0200135E RID: 4958
+// Token: 0x02001363 RID: 4963
 public class CameraMatrixOverride : MonoBehaviour
 {
-	// Token: 0x06009C16 RID: 39958 RVA: 0x003AF758 File Offset: 0x003AD958
+	// Token: 0x06009C4F RID: 40015 RVA: 0x003B1CBC File Offset: 0x003AFEBC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnEnable()
 	{
@@ -19,7 +19,7 @@ public class CameraMatrixOverride : MonoBehaviour
 		this.originalNearClip = this.referenceCamera.nearClipPlane;
 	}
 
-	// Token: 0x06009C17 RID: 39959 RVA: 0x003AF7A4 File Offset: 0x003AD9A4
+	// Token: 0x06009C50 RID: 40016 RVA: 0x003B1D08 File Offset: 0x003AFF08
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDisable()
 	{
@@ -31,7 +31,7 @@ public class CameraMatrixOverride : MonoBehaviour
 		this.RestoreChildSettings();
 	}
 
-	// Token: 0x06009C18 RID: 39960 RVA: 0x003AF7CC File Offset: 0x003AD9CC
+	// Token: 0x06009C51 RID: 40017 RVA: 0x003B1D30 File Offset: 0x003AFF30
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateRendererList()
 	{
@@ -103,7 +103,7 @@ public class CameraMatrixOverride : MonoBehaviour
 		this.renderersToRestore.Clear();
 	}
 
-	// Token: 0x06009C19 RID: 39961 RVA: 0x003AFA9C File Offset: 0x003ADC9C
+	// Token: 0x06009C52 RID: 40018 RVA: 0x003B2000 File Offset: 0x003B0200
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LateUpdate()
 	{
@@ -113,7 +113,7 @@ public class CameraMatrixOverride : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009C1A RID: 39962 RVA: 0x003AFAB1 File Offset: 0x003ADCB1
+	// Token: 0x06009C53 RID: 40019 RVA: 0x003B2015 File Offset: 0x003B0215
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnPreCull()
 	{
@@ -123,7 +123,7 @@ public class CameraMatrixOverride : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009C1B RID: 39963 RVA: 0x003AFAC8 File Offset: 0x003ADCC8
+	// Token: 0x06009C54 RID: 40020 RVA: 0x003B202C File Offset: 0x003B022C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnPreRender()
 	{
@@ -182,7 +182,7 @@ public class CameraMatrixOverride : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009C1C RID: 39964 RVA: 0x003AFCF4 File Offset: 0x003ADEF4
+	// Token: 0x06009C55 RID: 40021 RVA: 0x003B2258 File Offset: 0x003B0458
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RestoreChildSettings()
 	{
@@ -205,7 +205,7 @@ public class CameraMatrixOverride : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009C1D RID: 39965 RVA: 0x003AFD8C File Offset: 0x003ADF8C
+	// Token: 0x06009C56 RID: 40022 RVA: 0x003B22F0 File Offset: 0x003B04F0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnPostRender()
 	{
@@ -219,123 +219,123 @@ public class CameraMatrixOverride : MonoBehaviour
 		}
 	}
 
-	// Token: 0x04007593 RID: 30099
+	// Token: 0x040075B7 RID: 30135
 	[Tooltip("The overridden FoV to use when rendering any child Renderers in the hierarchy beneath the Camera this script is attached to.")]
 	public float fov = 45f;
 
-	// Token: 0x04007594 RID: 30100
+	// Token: 0x040075B8 RID: 30136
 	[Range(0.01f, 1f)]
 	[Tooltip("The overridden near-clip distance to use when this script is enabled. Note this applies to the Camera as a whole, rather than specifically targeting child Renderers.")]
 	public float nearClipOverride = 0.01f;
 
-	// Token: 0x04007595 RID: 30101
+	// Token: 0x040075B9 RID: 30137
 	[Range(1E-45f, 8f)]
 	[Tooltip("A value of 1 results in normal rendering behaviour. Higher values effectively squash the depth of child Renderers towards the camera; this reduces the likelihood of clipping into environment geometry, but can distort certain screen effects such as reflections. A value of 2 seems to provide a good balance between reducing clipping and minimising distortion of screen effects.")]
 	public float nearClipFactor = 2f;
 
-	// Token: 0x04007596 RID: 30102
+	// Token: 0x040075BA RID: 30138
 	[Tooltip("An assortment of parameters left over from earlier prototyping. They remain exposed for debug purposes if ever required; otherwise it is not recommended to change them away from their default values.")]
 	public CameraMatrixOverride.AdvancedSettings advancedSettings = new CameraMatrixOverride.AdvancedSettings();
 
-	// Token: 0x04007597 RID: 30103
+	// Token: 0x040075BB RID: 30139
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Camera referenceCamera;
 
-	// Token: 0x04007598 RID: 30104
+	// Token: 0x040075BC RID: 30140
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Dictionary<Renderer, CameraMatrixOverride.RendererSettings> rendererSettingsMap = new Dictionary<Renderer, CameraMatrixOverride.RendererSettings>();
 
-	// Token: 0x04007599 RID: 30105
+	// Token: 0x040075BD RID: 30141
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public List<Renderer> overriddenRenderers = new List<Renderer>();
 
-	// Token: 0x0400759A RID: 30106
+	// Token: 0x040075BE RID: 30142
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public HashSet<Renderer> renderersToRestore = new HashSet<Renderer>();
 
-	// Token: 0x0400759B RID: 30107
+	// Token: 0x040075BF RID: 30143
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float originalNearClip = 0.0751f;
 
-	// Token: 0x0200135F RID: 4959
+	// Token: 0x02001364 RID: 4964
 	public enum ProjectionMode
 	{
-		// Token: 0x0400759D RID: 30109
+		// Token: 0x040075C1 RID: 30145
 		Custom,
-		// Token: 0x0400759E RID: 30110
+		// Token: 0x040075C2 RID: 30146
 		Reference,
-		// Token: 0x0400759F RID: 30111
+		// Token: 0x040075C3 RID: 30147
 		ReferenceNonJittered
 	}
 
-	// Token: 0x02001360 RID: 4960
+	// Token: 0x02001365 RID: 4965
 	public enum UpdateTiming
 	{
-		// Token: 0x040075A1 RID: 30113
+		// Token: 0x040075C5 RID: 30149
 		LateUpdate,
-		// Token: 0x040075A2 RID: 30114
+		// Token: 0x040075C6 RID: 30150
 		OnPreCull,
-		// Token: 0x040075A3 RID: 30115
+		// Token: 0x040075C7 RID: 30151
 		OnPreRender,
-		// Token: 0x040075A4 RID: 30116
+		// Token: 0x040075C8 RID: 30152
 		None
 	}
 
-	// Token: 0x02001361 RID: 4961
+	// Token: 0x02001366 RID: 4966
 	[Serializable]
 	public class AdvancedSettings
 	{
-		// Token: 0x040075A5 RID: 30117
+		// Token: 0x040075C9 RID: 30153
 		public bool enableNearClipOverride = true;
 
-		// Token: 0x040075A6 RID: 30118
+		// Token: 0x040075CA RID: 30154
 		public bool enableChildShadows;
 
-		// Token: 0x040075A7 RID: 30119
+		// Token: 0x040075CB RID: 30155
 		public bool enableBoundsPadding = true;
 
-		// Token: 0x040075A8 RID: 30120
+		// Token: 0x040075CC RID: 30156
 		public CameraMatrixOverride.ProjectionMode projectionMode;
 
-		// Token: 0x040075A9 RID: 30121
+		// Token: 0x040075CD RID: 30157
 		public CameraMatrixOverride.UpdateTiming updateTiming = CameraMatrixOverride.UpdateTiming.OnPreCull;
 
-		// Token: 0x040075AA RID: 30122
+		// Token: 0x040075CE RID: 30158
 		[Range(1E-45f, 2f)]
 		public float depthScaleFactor = 1f;
 
-		// Token: 0x040075AB RID: 30123
+		// Token: 0x040075CF RID: 30159
 		public float farClipFactor = 1f;
 
-		// Token: 0x040075AC RID: 30124
+		// Token: 0x040075D0 RID: 30160
 		public float jitterFactor = 1f;
 
-		// Token: 0x040075AD RID: 30125
+		// Token: 0x040075D1 RID: 30161
 		public float boundsPadding = 1f;
 	}
 
-	// Token: 0x02001362 RID: 4962
+	// Token: 0x02001367 RID: 4967
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class RendererSettings
 	{
-		// Token: 0x040075AE RID: 30126
+		// Token: 0x040075D2 RID: 30162
 		public ShadowCastingMode originalShadowCastingMode;
 
-		// Token: 0x040075AF RID: 30127
+		// Token: 0x040075D3 RID: 30163
 		public MaterialPropertyBlock originalProperties;
 
-		// Token: 0x040075B0 RID: 30128
+		// Token: 0x040075D4 RID: 30164
 		public MaterialPropertyBlock overriddenProperties;
 
-		// Token: 0x040075B1 RID: 30129
+		// Token: 0x040075D5 RID: 30165
 		public bool boundsDirty;
 
-		// Token: 0x040075B2 RID: 30130
+		// Token: 0x040075D6 RID: 30166
 		public bool shadowModeDirty;
 	}
 }

@@ -2,17 +2,17 @@
 
 namespace Twitch
 {
-	// Token: 0x0200182C RID: 6188
+	// Token: 0x0200183C RID: 6204
 	[Serializable]
 	public class ExtensionBitAction : ExtensionAction
 	{
-		// Token: 0x04008F3E RID: 36670
+		// Token: 0x04008FA2 RID: 36770
 		public string txn_id;
 
-		// Token: 0x04008F3F RID: 36671
+		// Token: 0x04008FA3 RID: 36771
 		public long time_created;
 
-		// Token: 0x04008F40 RID: 36672
+		// Token: 0x04008FA4 RID: 36772
 		public int cost;
 	}
 }

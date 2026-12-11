@@ -5,10 +5,10 @@ using System.IO;
 using System.Text;
 using UnityEngine;
 
-// Token: 0x020012B0 RID: 4784
+// Token: 0x020012B5 RID: 4789
 public static class DynamicUIAtlasTools
 {
-	// Token: 0x060097A7 RID: 38823 RVA: 0x00392238 File Offset: 0x00390438
+	// Token: 0x060097DC RID: 38876 RVA: 0x00394504 File Offset: 0x00392704
 	public static void Prebake(int _elementWidth, int _elementHeight, int _paddingSize, Dictionary<string, Texture2D> _textures, string _outputfile)
 	{
 		Stopwatch stopwatch = new Stopwatch();
@@ -60,7 +60,7 @@ public static class DynamicUIAtlasTools
 		}));
 	}
 
-	// Token: 0x060097A8 RID: 38824 RVA: 0x003924AC File Offset: 0x003906AC
+	// Token: 0x060097DD RID: 38877 RVA: 0x00394778 File Offset: 0x00392978
 	public static void AddSprites(int _elementWidth, int _elementHeight, int _paddingSize, Dictionary<string, Texture2D> _textures, ref Texture2D _tex, List<UISpriteData> _spriteList)
 	{
 		int count = _spriteList.Count;
@@ -158,7 +158,7 @@ public static class DynamicUIAtlasTools
 		}
 	}
 
-	// Token: 0x060097A9 RID: 38825 RVA: 0x00392890 File Offset: 0x00390A90
+	// Token: 0x060097DE RID: 38878 RVA: 0x00394B5C File Offset: 0x00392D5C
 	public static int GetMaxElementsWithSize(int _atlasWidthMax, int _atlasHeightMax, int _elementWidth, int _elementHeight, int _paddingSize)
 	{
 		int num = _atlasWidthMax / (_elementWidth + _paddingSize);
@@ -166,7 +166,7 @@ public static class DynamicUIAtlasTools
 		return num * num2;
 	}
 
-	// Token: 0x060097AA RID: 38826 RVA: 0x003928AC File Offset: 0x00390AAC
+	// Token: 0x060097DF RID: 38879 RVA: 0x00394B78 File Offset: 0x00392D78
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Vector2i findMinimumAtlasSize(int _elementWidth, int _elementHeight, int _paddingSize, int _elementCount, Vector2i _startSize)
 	{
@@ -191,7 +191,7 @@ public static class DynamicUIAtlasTools
 		return vector2i;
 	}
 
-	// Token: 0x060097AB RID: 38827 RVA: 0x0039291C File Offset: 0x00390B1C
+	// Token: 0x060097E0 RID: 38880 RVA: 0x00394BE8 File Offset: 0x00392DE8
 	public static bool ReadPrebakedAtlasDescriptor(string _resourceName, out List<UISpriteData> _sprites, out int _elementWidth, out int _elementHeight, out int _paddingSize)
 	{
 		DataLoader.DataPathIdentifier dataPathIdentifier = DataLoader.ParseDataPathIdentifier(_resourceName + ".txt");
@@ -202,7 +202,7 @@ public static class DynamicUIAtlasTools
 		_paddingSize = 1;
 		if (textAsset == null)
 		{
-			Log.Error("Could not open prebaked atlas from {0} (missing sprite list)", new object[] { _resourceName });
+			Log.Error("Could not open prebaked atlas from " + _resourceName + " (missing sprite list)");
 			return false;
 		}
 		_sprites = new List<UISpriteData>();
@@ -217,22 +217,22 @@ public static class DynamicUIAtlasTools
 					string[] array = text.Split('\t', StringSplitOptions.None);
 					if (array.Length < 2)
 					{
-						Log.Error("Prebaked atlas from {0}: Invalid descriptor at line 1: {1}", new object[] { _resourceName, text });
+						Log.Error("Prebaked atlas from " + _resourceName + ": Invalid descriptor at line 1: " + text);
 						return false;
 					}
 					if (!int.TryParse(array[0], out _elementWidth))
 					{
-						Log.Error("Prebaked atlas from {0}: Invalid descriptor value at line 1 parameter 1: {1}", new object[] { _resourceName, text });
+						Log.Error("Prebaked atlas from " + _resourceName + ": Invalid descriptor value at line 1 parameter 1: " + text);
 						return false;
 					}
 					if (!int.TryParse(array[1], out _elementHeight))
 					{
-						Log.Error("Prebaked atlas from {0}: Invalid descriptor value at line 1 parameter 2: {1}", new object[] { _resourceName, text });
+						Log.Error("Prebaked atlas from " + _resourceName + ": Invalid descriptor value at line 1 parameter 2: " + text);
 						return false;
 					}
 					if (array.Length > 2 && !int.TryParse(array[2], out _paddingSize))
 					{
-						Log.Error("Prebaked atlas from {0}: Invalid descriptor value at line 1 parameter 3: {1}", new object[] { _resourceName, text });
+						Log.Error("Prebaked atlas from " + _resourceName + ": Invalid descriptor value at line 1 parameter 3: " + text);
 						return false;
 					}
 				}
@@ -242,20 +242,20 @@ public static class DynamicUIAtlasTools
 					string[] array = text.Split('\t', StringSplitOptions.None);
 					if (array.Length != 3)
 					{
-						Log.Error("Prebaked atlas from {0}: Invalid descriptor at line {2}: {1}", new object[] { _resourceName, text, num });
+						Log.Error(string.Format("Prebaked atlas from {0}: Invalid descriptor at line {1}: {2}", _resourceName, num, text));
 						return false;
 					}
 					string text2 = array[0];
 					int num2;
 					if (!int.TryParse(array[1], out num2))
 					{
-						Log.Error("Prebaked atlas from {0}: Invalid descriptor value at line {2} parameter 2: {1}", new object[] { _resourceName, text, num });
+						Log.Error(string.Format("Prebaked atlas from {0}: Invalid descriptor value at line {1} parameter 2: {2}", _resourceName, num, text));
 						return false;
 					}
 					int num3;
 					if (!int.TryParse(array[2], out num3))
 					{
-						Log.Error("Prebaked atlas from {0}: Invalid descriptor value at line {2} parameter 3: {1}", new object[] { _resourceName, text, num });
+						Log.Error(string.Format("Prebaked atlas from {0}: Invalid descriptor value at line {1} parameter 3: {2}", _resourceName, num, text));
 						return false;
 					}
 					UISpriteData uispriteData = new UISpriteData();
@@ -272,19 +272,19 @@ public static class DynamicUIAtlasTools
 		return true;
 	}
 
-	// Token: 0x060097AC RID: 38828 RVA: 0x00392B94 File Offset: 0x00390D94
+	// Token: 0x060097E1 RID: 38881 RVA: 0x00394E38 File Offset: 0x00393038
 	public static bool ReadPrebakedAtlasTexture(string _resourceName, out Texture2D _tex)
 	{
 		_tex = DataLoader.LoadAsset<Texture2D>(_resourceName + ".png", false);
 		if (_tex == null)
 		{
-			Log.Error("Could not open prebaked atlas from {0} (missing texture)", new object[] { _resourceName });
+			Log.Error("Could not open prebaked atlas from " + _resourceName + " (missing texture)");
 			return false;
 		}
 		return true;
 	}
 
-	// Token: 0x060097AD RID: 38829 RVA: 0x00392BCA File Offset: 0x00390DCA
+	// Token: 0x060097E2 RID: 38882 RVA: 0x00394E6F File Offset: 0x0039306F
 	public static void UnloadTex(string _resourceName, Texture2D _tex)
 	{
 		DataLoader.UnloadAsset(_resourceName, _tex);

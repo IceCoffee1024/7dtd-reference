@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019F9 RID: 6649
+	// Token: 0x02001A0B RID: 6667
 	[Preserve]
 	public class ActionRageZombies : ActionBaseTargetAction
 	{
-		// Token: 0x0600CB4F RID: 52047 RVA: 0x004A4310 File Offset: 0x004A2510
+		// Token: 0x0600CBBF RID: 52159 RVA: 0x004A7620 File Offset: 0x004A5820
 		public override BaseAction.ActionCompleteStates PerformTargetAction(Entity target)
 		{
 			EntityAlive entityAlive = target as EntityAlive;
@@ -32,7 +32,7 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CB50 RID: 52048 RVA: 0x004A439F File Offset: 0x004A259F
+		// Token: 0x0600CBC0 RID: 52160 RVA: 0x004A76AF File Offset: 0x004A58AF
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -40,7 +40,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseString(ActionRageZombies.PropSpeedPercent, ref this.speedPercentText);
 		}
 
-		// Token: 0x0600CB51 RID: 52049 RVA: 0x004A43CA File Offset: 0x004A25CA
+		// Token: 0x0600CBC1 RID: 52161 RVA: 0x004A76DA File Offset: 0x004A58DA
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -52,19 +52,19 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x040099E8 RID: 39400
+		// Token: 0x04009A53 RID: 39507
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string rageTimeText;
 
-		// Token: 0x040099E9 RID: 39401
+		// Token: 0x04009A54 RID: 39508
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string speedPercentText;
 
-		// Token: 0x040099EA RID: 39402
+		// Token: 0x04009A55 RID: 39509
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropTime = "time";
 
-		// Token: 0x040099EB RID: 39403
+		// Token: 0x04009A56 RID: 39510
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropSpeedPercent = "speed_percent";
 	}

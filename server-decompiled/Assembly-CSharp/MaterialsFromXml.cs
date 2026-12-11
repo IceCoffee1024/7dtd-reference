@@ -4,10 +4,10 @@ using System.Collections.Generic;
 using System.Xml.Linq;
 using UnityEngine;
 
-// Token: 0x02000D31 RID: 3377
+// Token: 0x02000D32 RID: 3378
 public class MaterialsFromXml
 {
-	// Token: 0x06006662 RID: 26210 RVA: 0x002871DC File Offset: 0x002853DC
+	// Token: 0x06006683 RID: 26243 RVA: 0x0028856C File Offset: 0x0028676C
 	public static IEnumerator CreateMaterials(XmlFile _xmlFile)
 	{
 		XElement root = _xmlFile.XmlDoc.Root;

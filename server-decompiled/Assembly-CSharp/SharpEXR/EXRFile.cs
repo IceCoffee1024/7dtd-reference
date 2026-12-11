@@ -5,46 +5,46 @@ using SharpEXR.AttributeTypes;
 
 namespace SharpEXR
 {
-	// Token: 0x02001710 RID: 5904
+	// Token: 0x02001720 RID: 5920
 	public class EXRFile
 	{
-		// Token: 0x17001724 RID: 5924
-		// (get) Token: 0x0600B84D RID: 47181 RVA: 0x00442908 File Offset: 0x00440B08
-		// (set) Token: 0x0600B84E RID: 47182 RVA: 0x00442910 File Offset: 0x00440B10
+		// Token: 0x1700173A RID: 5946
+		// (get) Token: 0x0600B8B3 RID: 47283 RVA: 0x00445990 File Offset: 0x00443B90
+		// (set) Token: 0x0600B8B4 RID: 47284 RVA: 0x00445998 File Offset: 0x00443B98
 		public EXRVersion Version
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001725 RID: 5925
-		// (get) Token: 0x0600B84F RID: 47183 RVA: 0x00442919 File Offset: 0x00440B19
-		// (set) Token: 0x0600B850 RID: 47184 RVA: 0x00442921 File Offset: 0x00440B21
+		// Token: 0x1700173B RID: 5947
+		// (get) Token: 0x0600B8B5 RID: 47285 RVA: 0x004459A1 File Offset: 0x00443BA1
+		// (set) Token: 0x0600B8B6 RID: 47286 RVA: 0x004459A9 File Offset: 0x00443BA9
 		public List<EXRHeader> Headers
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001726 RID: 5926
-		// (get) Token: 0x0600B851 RID: 47185 RVA: 0x0044292A File Offset: 0x00440B2A
-		// (set) Token: 0x0600B852 RID: 47186 RVA: 0x00442932 File Offset: 0x00440B32
+		// Token: 0x1700173C RID: 5948
+		// (get) Token: 0x0600B8B7 RID: 47287 RVA: 0x004459B2 File Offset: 0x00443BB2
+		// (set) Token: 0x0600B8B8 RID: 47288 RVA: 0x004459BA File Offset: 0x00443BBA
 		public List<OffsetTable> OffsetTables
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001727 RID: 5927
-		// (get) Token: 0x0600B853 RID: 47187 RVA: 0x0044293B File Offset: 0x00440B3B
-		// (set) Token: 0x0600B854 RID: 47188 RVA: 0x00442943 File Offset: 0x00440B43
+		// Token: 0x1700173D RID: 5949
+		// (get) Token: 0x0600B8B9 RID: 47289 RVA: 0x004459C3 File Offset: 0x00443BC3
+		// (set) Token: 0x0600B8BA RID: 47290 RVA: 0x004459CB File Offset: 0x00443BCB
 		public List<EXRPart> Parts
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x0600B856 RID: 47190 RVA: 0x0044294C File Offset: 0x00440B4C
+		// Token: 0x0600B8BC RID: 47292 RVA: 0x004459D4 File Offset: 0x00443BD4
 		public void Read(IEXRReader reader)
 		{
 			if (reader.ReadInt32() != 20000630)
@@ -100,7 +100,7 @@ namespace SharpEXR
 			}
 		}
 
-		// Token: 0x0600B857 RID: 47191 RVA: 0x00442AD4 File Offset: 0x00440CD4
+		// Token: 0x0600B8BD RID: 47293 RVA: 0x00445B5C File Offset: 0x00443D5C
 		public static int GetScanLinesPerBlock(EXRCompression compression)
 		{
 			switch (compression)
@@ -117,7 +117,7 @@ namespace SharpEXR
 			}
 		}
 
-		// Token: 0x0600B858 RID: 47192 RVA: 0x00442AFC File Offset: 0x00440CFC
+		// Token: 0x0600B8BE RID: 47294 RVA: 0x00445B84 File Offset: 0x00443D84
 		public static int GetBytesPerPixel(ImageDestFormat format)
 		{
 			switch (format)
@@ -151,7 +151,7 @@ namespace SharpEXR
 			}
 		}
 
-		// Token: 0x0600B859 RID: 47193 RVA: 0x00442B78 File Offset: 0x00440D78
+		// Token: 0x0600B8BF RID: 47295 RVA: 0x00445C00 File Offset: 0x00443E00
 		public static int GetBitsPerPixel(ImageDestFormat format)
 		{
 			switch (format)
@@ -182,7 +182,7 @@ namespace SharpEXR
 			}
 		}
 
-		// Token: 0x0600B85A RID: 47194 RVA: 0x00442BEC File Offset: 0x00440DEC
+		// Token: 0x0600B8C0 RID: 47296 RVA: 0x00445C74 File Offset: 0x00443E74
 		public static EXRFile FromFile(string file)
 		{
 			EXRReader exrreader = new EXRReader(new FileStream(file, FileMode.Open, FileAccess.Read), false);
@@ -191,7 +191,7 @@ namespace SharpEXR
 			return exrfile;
 		}
 
-		// Token: 0x0600B85B RID: 47195 RVA: 0x00442C14 File Offset: 0x00440E14
+		// Token: 0x0600B8C1 RID: 47297 RVA: 0x00445C9C File Offset: 0x00443E9C
 		public static EXRFile FromStream(Stream stream)
 		{
 			EXRReader exrreader = new EXRReader(new BinaryReader(stream));
@@ -200,7 +200,7 @@ namespace SharpEXR
 			return exrfile;
 		}
 
-		// Token: 0x0600B85C RID: 47196 RVA: 0x00442C3C File Offset: 0x00440E3C
+		// Token: 0x0600B8C2 RID: 47298 RVA: 0x00445CC4 File Offset: 0x00443EC4
 		public static EXRFile FromReader(IEXRReader reader)
 		{
 			EXRFile exrfile = new EXRFile();

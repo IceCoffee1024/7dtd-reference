@@ -5,7 +5,7 @@ using System.Text;
 // Token: 0x02000064 RID: 100
 public static class PlatformUserIdentifierExtensions
 {
-	// Token: 0x060001F8 RID: 504 RVA: 0x000111E8 File Offset: 0x0000F3E8
+	// Token: 0x060001F7 RID: 503 RVA: 0x0001101C File Offset: 0x0000F21C
 	public static void ToStream(this PlatformUserIdentifierAbs _instance, Stream _targetStream, bool _inclCustomData = false)
 	{
 		if (_targetStream == null)
@@ -24,7 +24,7 @@ public static class PlatformUserIdentifierExtensions
 		}
 	}
 
-	// Token: 0x060001F9 RID: 505 RVA: 0x0001123C File Offset: 0x0000F43C
+	// Token: 0x060001F8 RID: 504 RVA: 0x00011070 File Offset: 0x0000F270
 	public static void ToStream(this PlatformUserIdentifierAbs _instance, BinaryWriter _writer, bool _inclCustomData = false)
 	{
 		if (_writer == null)
@@ -46,7 +46,7 @@ public static class PlatformUserIdentifierExtensions
 		}
 	}
 
-	// Token: 0x060001FA RID: 506 RVA: 0x00011288 File Offset: 0x0000F488
+	// Token: 0x060001F9 RID: 505 RVA: 0x000110BC File Offset: 0x0000F2BC
 	public static int GetToStreamLength(this PlatformUserIdentifierAbs _instance, Encoding encoding, bool _inclCustomData = false)
 	{
 		if (_instance == null)

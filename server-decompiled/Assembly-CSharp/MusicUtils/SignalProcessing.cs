@@ -3,11 +3,11 @@ using System.Collections.Generic;
 
 namespace MusicUtils
 {
-	// Token: 0x02001A6E RID: 6766
+	// Token: 0x02001A80 RID: 6784
 	public static class SignalProcessing
 	{
-		// Token: 0x170019AF RID: 6575
-		// (get) Token: 0x0600CD73 RID: 52595 RVA: 0x004AD7C7 File Offset: 0x004AB9C7
+		// Token: 0x170019C5 RID: 6597
+		// (get) Token: 0x0600CDE3 RID: 52707 RVA: 0x004B0AFF File Offset: 0x004AECFF
 		public static float SuspenseRange
 		{
 			get
@@ -16,8 +16,8 @@ namespace MusicUtils
 			}
 		}
 
-		// Token: 0x170019B0 RID: 6576
-		// (get) Token: 0x0600CD74 RID: 52596 RVA: 0x004AD7D4 File Offset: 0x004AB9D4
+		// Token: 0x170019C6 RID: 6598
+		// (get) Token: 0x0600CDE4 RID: 52708 RVA: 0x004B0B0C File Offset: 0x004AED0C
 		public static float SuspenseThreshold
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -27,8 +27,8 @@ namespace MusicUtils
 			}
 		}
 
-		// Token: 0x170019B1 RID: 6577
-		// (get) Token: 0x0600CD75 RID: 52597 RVA: 0x0014DDC3 File Offset: 0x0014BFC3
+		// Token: 0x170019C7 RID: 6599
+		// (get) Token: 0x0600CDE5 RID: 52709 RVA: 0x0014E387 File Offset: 0x0014C587
 		public static float CombatReadyThreshold
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -38,51 +38,51 @@ namespace MusicUtils
 			}
 		}
 
-		// Token: 0x04009BEA RID: 39914
+		// Token: 0x04009C55 RID: 40021
 		public const float cSilentVolume = -80f;
 
-		// Token: 0x04009BEB RID: 39915
+		// Token: 0x04009C56 RID: 40022
 		public const float cMaxLPFCutoff = 22000f;
 
-		// Token: 0x04009BEC RID: 39916
+		// Token: 0x04009C57 RID: 40023
 		public const float cPauseLowPassFilterCutoff = 500f;
 
-		// Token: 0x04009BED RID: 39917
+		// Token: 0x04009C58 RID: 40024
 		public const double cdBFullScaleBase = 1.12246204831;
 
-		// Token: 0x04009BEE RID: 39918
+		// Token: 0x04009C59 RID: 40025
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string cExplorationLowPassCutoff = "ExpLPFCutOff";
 
-		// Token: 0x04009BEF RID: 39919
+		// Token: 0x04009C5A RID: 40026
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string cExplorationReverbDryLevel = "ExpReverbDryLevel";
 
-		// Token: 0x04009BF0 RID: 39920
+		// Token: 0x04009C5B RID: 40027
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string cExplorationReverbRoom = "ExpReverbRoom";
 
-		// Token: 0x04009BF1 RID: 39921
+		// Token: 0x04009C5C RID: 40028
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string cExplorationReverbRoomHF = "ExpReverbRoomHF";
 
-		// Token: 0x04009BF2 RID: 39922
+		// Token: 0x04009C5D RID: 40029
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string cExplorationDecayHFRatio = "DecayHFRatio";
 
-		// Token: 0x04009BF3 RID: 39923
+		// Token: 0x04009C5E RID: 40030
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string cExplorationReflectDelay = "ExpReflectDelay";
 
-		// Token: 0x04009BF4 RID: 39924
+		// Token: 0x04009C5F RID: 40031
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string cExplorationHFReference = "ExpHFReference";
 
-		// Token: 0x04009BF5 RID: 39925
+		// Token: 0x04009C60 RID: 40032
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string cExplorationReverbRoomLF = "ExpReverbRoomLF";
 
-		// Token: 0x04009BF6 RID: 39926
+		// Token: 0x04009C61 RID: 40033
 		public static readonly Dictionary<string, Curve> DspCurves = new Dictionary<string, Curve>
 		{
 			{

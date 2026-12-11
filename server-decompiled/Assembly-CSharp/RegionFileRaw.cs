@@ -5,10 +5,10 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
 
-// Token: 0x02000BC3 RID: 3011
+// Token: 0x02000BC4 RID: 3012
 public class RegionFileRaw : RegionFile
 {
-	// Token: 0x06005A65 RID: 23141 RVA: 0x0022DCCC File Offset: 0x0022BECC
+	// Token: 0x06005A85 RID: 23173 RVA: 0x0022EFCC File Offset: 0x0022D1CC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public RegionFileRaw(string fullFilePath, int rX, int rZ, int paddingBytes, int version)
 		: base(fullFilePath, rX, rZ)
@@ -17,7 +17,7 @@ public class RegionFileRaw : RegionFile
 		this.version = version;
 	}
 
-	// Token: 0x06005A66 RID: 23142 RVA: 0x0022DD1C File Offset: 0x0022BF1C
+	// Token: 0x06005A86 RID: 23174 RVA: 0x0022F01C File Offset: 0x0022D21C
 	public static RegionFileRaw Load(string fullFilePath, int rX, int rZ)
 	{
 		RegionFileRaw regionFileRaw2;
@@ -42,7 +42,7 @@ public class RegionFileRaw : RegionFile
 		return regionFileRaw2;
 	}
 
-	// Token: 0x06005A67 RID: 23143 RVA: 0x0022DDDC File Offset: 0x0022BFDC
+	// Token: 0x06005A87 RID: 23175 RVA: 0x0022F0DC File Offset: 0x0022D2DC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitUsedSectors()
 	{
@@ -65,7 +65,7 @@ public class RegionFileRaw : RegionFile
 		}
 	}
 
-	// Token: 0x06005A68 RID: 23144 RVA: 0x0022DE5C File Offset: 0x0022C05C
+	// Token: 0x06005A88 RID: 23176 RVA: 0x0022F15C File Offset: 0x0022D35C
 	public static RegionFileRaw New(string fullFilePath, int rX, int rZ, int paddingBytes)
 	{
 		RegionFileRaw regionFileRaw2;
@@ -87,7 +87,7 @@ public class RegionFileRaw : RegionFile
 		return regionFileRaw2;
 	}
 
-	// Token: 0x06005A69 RID: 23145 RVA: 0x0022DF1C File Offset: 0x0022C11C
+	// Token: 0x06005A89 RID: 23177 RVA: 0x0022F21C File Offset: 0x0022D41C
 	public override void ReadData(int cX, int cZ, Stream targetStream)
 	{
 		lock (this)
@@ -112,7 +112,7 @@ public class RegionFileRaw : RegionFile
 		}
 	}
 
-	// Token: 0x06005A6A RID: 23146 RVA: 0x0022E018 File Offset: 0x0022C218
+	// Token: 0x06005A8A RID: 23178 RVA: 0x0022F318 File Offset: 0x0022D518
 	public override void WriteData(int cX, int cZ, int dataLength, byte compression, byte[] data, bool saveHeaderToFile)
 	{
 		lock (this)
@@ -166,7 +166,7 @@ public class RegionFileRaw : RegionFile
 		}
 	}
 
-	// Token: 0x06005A6B RID: 23147 RVA: 0x0022E248 File Offset: 0x0022C448
+	// Token: 0x06005A8B RID: 23179 RVA: 0x0022F548 File Offset: 0x0022D748
 	public override void SaveHeaderData()
 	{
 		lock (this)
@@ -180,7 +180,7 @@ public class RegionFileRaw : RegionFile
 		}
 	}
 
-	// Token: 0x06005A6C RID: 23148 RVA: 0x0022E2D8 File Offset: 0x0022C4D8
+	// Token: 0x06005A8C RID: 23180 RVA: 0x0022F5D8 File Offset: 0x0022D7D8
 	public override bool HasChunk(int cX, int cZ)
 	{
 		int num;
@@ -189,7 +189,7 @@ public class RegionFileRaw : RegionFile
 		return num > 0 && num2 > 0;
 	}
 
-	// Token: 0x06005A6D RID: 23149 RVA: 0x0022E2FC File Offset: 0x0022C4FC
+	// Token: 0x06005A8D RID: 23181 RVA: 0x0022F5FC File Offset: 0x0022D7FC
 	public override void RemoveChunk(int cX, int cZ)
 	{
 		lock (this)
@@ -205,7 +205,7 @@ public class RegionFileRaw : RegionFile
 		}
 	}
 
-	// Token: 0x06005A6E RID: 23150 RVA: 0x0022E35C File Offset: 0x0022C55C
+	// Token: 0x06005A8E RID: 23182 RVA: 0x0022F65C File Offset: 0x0022D85C
 	public override int ChunkCount()
 	{
 		int num2;
@@ -227,7 +227,7 @@ public class RegionFileRaw : RegionFile
 		return num2;
 	}
 
-	// Token: 0x06005A6F RID: 23151 RVA: 0x0022E3E0 File Offset: 0x0022C5E0
+	// Token: 0x06005A8F RID: 23183 RVA: 0x0022F6E0 File Offset: 0x0022D8E0
 	public override int GetChunkByteCount(int cX, int cZ)
 	{
 		int num;
@@ -236,7 +236,7 @@ public class RegionFileRaw : RegionFile
 		return num2;
 	}
 
-	// Token: 0x06005A70 RID: 23152 RVA: 0x0022E3FC File Offset: 0x0022C5FC
+	// Token: 0x06005A90 RID: 23184 RVA: 0x0022F6FC File Offset: 0x0022D8FC
 	public override void GetTimestampInfo(int cX, int cZ, out uint timeStamp)
 	{
 		lock (this)
@@ -246,14 +246,14 @@ public class RegionFileRaw : RegionFile
 		}
 	}
 
-	// Token: 0x06005A71 RID: 23153 RVA: 0x0022E448 File Offset: 0x0022C648
+	// Token: 0x06005A91 RID: 23185 RVA: 0x0022F748 File Offset: 0x0022D948
 	public override void SetTimestampInfo(int cX, int cZ, uint timeStamp)
 	{
 		long offsetFromXz = this.GetOffsetFromXz(cX, cZ);
 		this.timestampHeader[(int)(checked((IntPtr)offsetFromXz))] = timeStamp;
 	}
 
-	// Token: 0x06005A72 RID: 23154 RVA: 0x0022E468 File Offset: 0x0022C668
+	// Token: 0x06005A92 RID: 23186 RVA: 0x0022F768 File Offset: 0x0022D968
 	public override void OptimizeLayout()
 	{
 		lock (this)
@@ -292,7 +292,7 @@ public class RegionFileRaw : RegionFile
 		}
 	}
 
-	// Token: 0x06005A73 RID: 23155 RVA: 0x0022E5EC File Offset: 0x0022C7EC
+	// Token: 0x06005A93 RID: 23187 RVA: 0x0022F8EC File Offset: 0x0022DAEC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void GetLocationInfo(int cX, int cZ, out int offset, out int length)
 	{
@@ -307,7 +307,7 @@ public class RegionFileRaw : RegionFile
 		}
 	}
 
-	// Token: 0x06005A74 RID: 23156 RVA: 0x0022E648 File Offset: 0x0022C848
+	// Token: 0x06005A94 RID: 23188 RVA: 0x0022F948 File Offset: 0x0022DB48
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetLocationInfo(int cX, int cZ, int offset, int length)
 	{
@@ -326,7 +326,7 @@ public class RegionFileRaw : RegionFile
 		}
 	}
 
-	// Token: 0x06005A75 RID: 23157 RVA: 0x0022E6B4 File Offset: 0x0022C8B4
+	// Token: 0x06005A95 RID: 23189 RVA: 0x0022F9B4 File Offset: 0x0022DBB4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public long GetOffsetFromXz(int _cX, int _cZ)
 	{
@@ -343,7 +343,7 @@ public class RegionFileRaw : RegionFile
 		return (long)(num + num2 * 8);
 	}
 
-	// Token: 0x06005A76 RID: 23158 RVA: 0x0022E6E0 File Offset: 0x0022C8E0
+	// Token: 0x06005A96 RID: 23190 RVA: 0x0022F9E0 File Offset: 0x0022DBE0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int FindBestFreeSpace(int requiredLength)
 	{
@@ -380,7 +380,7 @@ public class RegionFileRaw : RegionFile
 		return num6;
 	}
 
-	// Token: 0x06005A77 RID: 23159 RVA: 0x0022E7AC File Offset: 0x0022C9AC
+	// Token: 0x06005A97 RID: 23191 RVA: 0x0022FAAC File Offset: 0x0022DCAC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void WriteBytes<[IsUnmanaged] T>(Stream stream, T[] buf, int offset, int length) where T : struct, ValueType
 	{
@@ -388,7 +388,7 @@ public class RegionFileRaw : RegionFile
 		stream.Write(readOnlySpan);
 	}
 
-	// Token: 0x06005A78 RID: 23160 RVA: 0x0022E7D4 File Offset: 0x0022C9D4
+	// Token: 0x06005A98 RID: 23192 RVA: 0x0022FAD4 File Offset: 0x0022DCD4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ReadBytes<[IsUnmanaged] T>(Stream stream, T[] buf, int offset, int length) where T : struct, ValueType
 	{
@@ -406,61 +406,61 @@ public class RegionFileRaw : RegionFile
 		}
 	}
 
-	// Token: 0x04004655 RID: 18005
+	// Token: 0x04004666 RID: 18022
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int CurrentVersion = 1;
 
-	// Token: 0x04004656 RID: 18006
+	// Token: 0x04004667 RID: 18023
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static readonly byte[] FileHeaderMagicBytes = Encoding.ASCII.GetBytes("7rr");
 
-	// Token: 0x04004657 RID: 18007
+	// Token: 0x04004668 RID: 18024
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public const int FileHeaderMagicBytesLength = 3;
 
-	// Token: 0x04004658 RID: 18008
+	// Token: 0x04004669 RID: 18025
 	public const int ChunksPerRegionPerDimension = 8;
 
-	// Token: 0x04004659 RID: 18009
+	// Token: 0x0400466A RID: 18026
 	public const int ChunksPerRegion = 64;
 
-	// Token: 0x0400465A RID: 18010
+	// Token: 0x0400466B RID: 18027
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int fileHeaderLength = 11;
 
-	// Token: 0x0400465B RID: 18011
+	// Token: 0x0400466C RID: 18028
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int locationHeaderLength = 128;
 
-	// Token: 0x0400465C RID: 18012
+	// Token: 0x0400466D RID: 18029
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int timestampHeaderLength = 64;
 
-	// Token: 0x0400465D RID: 18013
+	// Token: 0x0400466E RID: 18030
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int sectorsStartOffset = 779;
 
-	// Token: 0x0400465E RID: 18014
+	// Token: 0x0400466F RID: 18031
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int reservedBytesPerEntry = 4;
 
-	// Token: 0x0400465F RID: 18015
+	// Token: 0x04004670 RID: 18032
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly int[] locationHeader = new int[128];
 
-	// Token: 0x04004660 RID: 18016
+	// Token: 0x04004671 RID: 18033
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly uint[] timestampHeader = new uint[64];
 
-	// Token: 0x04004661 RID: 18017
+	// Token: 0x04004672 RID: 18034
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly int paddingBytes;
 
-	// Token: 0x04004662 RID: 18018
+	// Token: 0x04004673 RID: 18035
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly int version;
 
-	// Token: 0x04004663 RID: 18019
+	// Token: 0x04004674 RID: 18036
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SortedDictionary<int, int> usedSectors = new SortedDictionary<int, int>();
 }

@@ -3,39 +3,39 @@ using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02001058 RID: 4184
+// Token: 0x0200105A RID: 4186
 [Preserve]
 public class XUiC_SignLayer : XUiC_SignGridEntry
 {
-	// Token: 0x17000F8E RID: 3982
-	// (get) Token: 0x0600843F RID: 33855 RVA: 0x00327DD7 File Offset: 0x00325FD7
-	// (set) Token: 0x06008440 RID: 33856 RVA: 0x00327DDF File Offset: 0x00325FDF
+	// Token: 0x17000F91 RID: 3985
+	// (get) Token: 0x06008465 RID: 33893 RVA: 0x003296FF File Offset: 0x003278FF
+	// (set) Token: 0x06008466 RID: 33894 RVA: 0x00329707 File Offset: 0x00327907
 	public GlobalSignId signId
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x17000F8F RID: 3983
-	// (get) Token: 0x06008441 RID: 33857 RVA: 0x00327DE8 File Offset: 0x00325FE8
-	// (set) Token: 0x06008442 RID: 33858 RVA: 0x00327DF0 File Offset: 0x00325FF0
+	// Token: 0x17000F92 RID: 3986
+	// (get) Token: 0x06008467 RID: 33895 RVA: 0x00329710 File Offset: 0x00327910
+	// (set) Token: 0x06008468 RID: 33896 RVA: 0x00329718 File Offset: 0x00327918
 	public SignData.SignLayer layer
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x17000F90 RID: 3984
-	// (get) Token: 0x06008443 RID: 33859 RVA: 0x00327DF9 File Offset: 0x00325FF9
-	// (set) Token: 0x06008444 RID: 33860 RVA: 0x00327E01 File Offset: 0x00326001
+	// Token: 0x17000F93 RID: 3987
+	// (get) Token: 0x06008469 RID: 33897 RVA: 0x00329721 File Offset: 0x00327921
+	// (set) Token: 0x0600846A RID: 33898 RVA: 0x00329729 File Offset: 0x00327929
 	public int index
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x17000F91 RID: 3985
-	// (get) Token: 0x06008445 RID: 33861 RVA: 0x00327E0C File Offset: 0x0032600C
+	// Token: 0x17000F94 RID: 3988
+	// (get) Token: 0x0600846B RID: 33899 RVA: 0x00329734 File Offset: 0x00327934
 	public override bool IsSelectable
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -46,8 +46,8 @@ public class XUiC_SignLayer : XUiC_SignGridEntry
 		}
 	}
 
-	// Token: 0x17000F92 RID: 3986
-	// (get) Token: 0x06008446 RID: 33862 RVA: 0x00327E38 File Offset: 0x00326038
+	// Token: 0x17000F95 RID: 3989
+	// (get) Token: 0x0600846C RID: 33900 RVA: 0x00329760 File Offset: 0x00327960
 	public override Color32 BackgroundColor
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -61,8 +61,8 @@ public class XUiC_SignLayer : XUiC_SignGridEntry
 		}
 	}
 
-	// Token: 0x17000F93 RID: 3987
-	// (get) Token: 0x06008447 RID: 33863 RVA: 0x00327E66 File Offset: 0x00326066
+	// Token: 0x17000F96 RID: 3990
+	// (get) Token: 0x0600846D RID: 33901 RVA: 0x0032978E File Offset: 0x0032798E
 	public bool LayerValid
 	{
 		get
@@ -71,17 +71,17 @@ public class XUiC_SignLayer : XUiC_SignGridEntry
 		}
 	}
 
-	// Token: 0x17000F94 RID: 3988
-	// (get) Token: 0x06008448 RID: 33864 RVA: 0x00327E6E File Offset: 0x0032606E
-	// (set) Token: 0x06008449 RID: 33865 RVA: 0x00327E76 File Offset: 0x00326076
+	// Token: 0x17000F97 RID: 3991
+	// (get) Token: 0x0600846E RID: 33902 RVA: 0x00329796 File Offset: 0x00327996
+	// (set) Token: 0x0600846F RID: 33903 RVA: 0x0032979E File Offset: 0x0032799E
 	public bool IsPlaceholder
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x17000F95 RID: 3989
-	// (get) Token: 0x0600844A RID: 33866 RVA: 0x00327E7F File Offset: 0x0032607F
+	// Token: 0x17000F98 RID: 3992
+	// (get) Token: 0x06008470 RID: 33904 RVA: 0x003297A7 File Offset: 0x003279A7
 	public float LeftInsertX
 	{
 		get
@@ -90,8 +90,8 @@ public class XUiC_SignLayer : XUiC_SignGridEntry
 		}
 	}
 
-	// Token: 0x17000F96 RID: 3990
-	// (get) Token: 0x0600844B RID: 33867 RVA: 0x00327E9B File Offset: 0x0032609B
+	// Token: 0x17000F99 RID: 3993
+	// (get) Token: 0x06008471 RID: 33905 RVA: 0x003297C3 File Offset: 0x003279C3
 	public float RightInsertX
 	{
 		get
@@ -100,7 +100,7 @@ public class XUiC_SignLayer : XUiC_SignGridEntry
 		}
 	}
 
-	// Token: 0x0600844C RID: 33868 RVA: 0x00327EB8 File Offset: 0x003260B8
+	// Token: 0x06008472 RID: 33906 RVA: 0x003297E0 File Offset: 0x003279E0
 	public override void Init()
 	{
 		base.Init();
@@ -117,14 +117,14 @@ public class XUiC_SignLayer : XUiC_SignGridEntry
 		this.leftInsertPoint = base.GetChildById("leftInsertPoint");
 	}
 
-	// Token: 0x0600844D RID: 33869 RVA: 0x00327F8E File Offset: 0x0032618E
+	// Token: 0x06008473 RID: 33907 RVA: 0x003298B6 File Offset: 0x00327AB6
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RefreshLayerValidity()
 	{
 		this.layerValid = this.<RefreshLayerValidity>g__IsLayerValid|36_0(this.layer);
 	}
 
-	// Token: 0x0600844E RID: 33870 RVA: 0x00327FA4 File Offset: 0x003261A4
+	// Token: 0x06008474 RID: 33908 RVA: 0x003298CC File Offset: 0x00327ACC
 	public void SetAsPlaceholder(GlobalSignId signId, int index)
 	{
 		this.IsPlaceholder = true;
@@ -137,7 +137,7 @@ public class XUiC_SignLayer : XUiC_SignGridEntry
 		base.RefreshBindings();
 	}
 
-	// Token: 0x0600844F RID: 33871 RVA: 0x00328010 File Offset: 0x00326210
+	// Token: 0x06008475 RID: 33909 RVA: 0x00329938 File Offset: 0x00327B38
 	public void SetLayer(GlobalSignId signId, SignData.SignLayer layer, int index)
 	{
 		this.IsPlaceholder = false;
@@ -151,7 +151,7 @@ public class XUiC_SignLayer : XUiC_SignGridEntry
 		this.RefreshLayerValidity();
 	}
 
-	// Token: 0x06008450 RID: 33872 RVA: 0x00328070 File Offset: 0x00326270
+	// Token: 0x06008476 RID: 33910 RVA: 0x00329998 File Offset: 0x00327B98
 	public void RefreshTooltip()
 	{
 		if (!this.signId.IsValid)
@@ -167,7 +167,7 @@ public class XUiC_SignLayer : XUiC_SignGridEntry
 		this.viewComponent.ToolTip = this.layer.name;
 	}
 
-	// Token: 0x06008451 RID: 33873 RVA: 0x003280FD File Offset: 0x003262FD
+	// Token: 0x06008477 RID: 33911 RVA: 0x00329A25 File Offset: 0x00327C25
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void HandleClick()
 	{
@@ -183,7 +183,7 @@ public class XUiC_SignLayer : XUiC_SignGridEntry
 		onClicked(this);
 	}
 
-	// Token: 0x06008452 RID: 33874 RVA: 0x00328119 File Offset: 0x00326319
+	// Token: 0x06008478 RID: 33912 RVA: 0x00329A41 File Offset: 0x00327C41
 	public override void OnCursorSelected(bool _isActualElement)
 	{
 		base.OnCursorSelected(_isActualElement);
@@ -195,7 +195,7 @@ public class XUiC_SignLayer : XUiC_SignGridEntry
 		onBecameCursorSelected(this);
 	}
 
-	// Token: 0x06008453 RID: 33875 RVA: 0x00328134 File Offset: 0x00326334
+	// Token: 0x06008479 RID: 33913 RVA: 0x00329A5C File Offset: 0x00327C5C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnWillRender(Material mat)
 	{
@@ -220,14 +220,14 @@ public class XUiC_SignLayer : XUiC_SignGridEntry
 		}
 	}
 
-	// Token: 0x06008454 RID: 33876 RVA: 0x003281CC File Offset: 0x003263CC
+	// Token: 0x0600847A RID: 33914 RVA: 0x00329AF4 File Offset: 0x00327CF4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetItemNameText(string name)
 	{
 		this.viewComponent.ToolTip = name;
 	}
 
-	// Token: 0x06008455 RID: 33877 RVA: 0x003281DC File Offset: 0x003263DC
+	// Token: 0x0600847B RID: 33915 RVA: 0x00329B04 File Offset: 0x00327D04
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -281,7 +281,7 @@ public class XUiC_SignLayer : XUiC_SignGridEntry
 		}
 	}
 
-	// Token: 0x06008456 RID: 33878 RVA: 0x00328309 File Offset: 0x00326509
+	// Token: 0x0600847C RID: 33916 RVA: 0x00329C31 File Offset: 0x00327E31
 	public override bool ParseAttribute(string name, string value)
 	{
 		if (base.ParseAttribute(name, value))
@@ -296,7 +296,7 @@ public class XUiC_SignLayer : XUiC_SignGridEntry
 		return false;
 	}
 
-	// Token: 0x06008458 RID: 33880 RVA: 0x00328348 File Offset: 0x00326548
+	// Token: 0x0600847E RID: 33918 RVA: 0x00329C70 File Offset: 0x00327E70
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool <RefreshLayerValidity>g__IsLayerValid|36_0(SignData.SignLayer layer)
@@ -305,37 +305,37 @@ public class XUiC_SignLayer : XUiC_SignGridEntry
 		return layer != null && this.editorWindow.signComplexityInfo.IsValid && this.editorWindow.signComplexityInfo.TryGetLayerComplexityInfo(layer, out layerComplexityInfo) && layerComplexityInfo.MaxCompStackIndex <= 7 && layerComplexityInfo.MaxUVStackIndex <= 7;
 	}
 
-	// Token: 0x04006234 RID: 25140
+	// Token: 0x04006249 RID: 25161
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Texture signMaterial;
 
-	// Token: 0x04006235 RID: 25141
+	// Token: 0x0400624A RID: 25162
 	public Action<XUiC_SignLayer> OnBecameCursorSelected;
 
-	// Token: 0x04006236 RID: 25142
+	// Token: 0x0400624B RID: 25163
 	public Action<XUiC_SignLayer> OnClicked;
 
-	// Token: 0x0400623A RID: 25146
+	// Token: 0x0400624F RID: 25167
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Color32 multiSelectColor;
 
-	// Token: 0x0400623B RID: 25147
+	// Token: 0x04006250 RID: 25168
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SignLayerGrid parentGrind;
 
-	// Token: 0x0400623C RID: 25148
+	// Token: 0x04006251 RID: 25169
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SignEditorWindow editorWindow;
 
-	// Token: 0x0400623D RID: 25149
+	// Token: 0x04006252 RID: 25170
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool layerValid = true;
 
-	// Token: 0x0400623F RID: 25151
+	// Token: 0x04006254 RID: 25172
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController leftInsertPoint;
 
-	// Token: 0x04006240 RID: 25152
+	// Token: 0x04006255 RID: 25173
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController rightInsertPoint;
 }

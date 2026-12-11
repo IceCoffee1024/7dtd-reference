@@ -1,24 +1,24 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x0200106B RID: 4203
+// Token: 0x0200106D RID: 4205
 [Preserve]
 public class XUiC_SignLayerType : XUiC_SignGridEntry
 {
-	// Token: 0x060084F9 RID: 34041 RVA: 0x0032BFCC File Offset: 0x0032A1CC
+	// Token: 0x0600851F RID: 34079 RVA: 0x0032D8F4 File Offset: 0x0032BAF4
 	public override void Init()
 	{
 		base.Init();
 	}
 
-	// Token: 0x060084FA RID: 34042 RVA: 0x0032BFD4 File Offset: 0x0032A1D4
+	// Token: 0x06008520 RID: 34080 RVA: 0x0032D8FC File Offset: 0x0032BAFC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x060084FB RID: 34043 RVA: 0x0032BFE3 File Offset: 0x0032A1E3
+	// Token: 0x06008521 RID: 34081 RVA: 0x0032D90B File Offset: 0x0032BB0B
 	public override bool ParseAttribute(string name, string value)
 	{
 		return base.ParseAttribute(name, value);

@@ -2,12 +2,12 @@
 using System.Globalization;
 using UnityEngine.Scripting;
 
-// Token: 0x02000300 RID: 768
+// Token: 0x020002FF RID: 767
 [Preserve]
 public class DialogRequirementQuestTier : BaseDialogRequirement
 {
-	// Token: 0x1700026D RID: 621
-	// (get) Token: 0x060015BB RID: 5563 RVA: 0x00047076 File Offset: 0x00045276
+	// Token: 0x1700026C RID: 620
+	// (get) Token: 0x060015C5 RID: 5573 RVA: 0x0004700E File Offset: 0x0004520E
 	public override BaseDialogRequirement.RequirementTypes RequirementType
 	{
 		get
@@ -16,13 +16,13 @@ public class DialogRequirementQuestTier : BaseDialogRequirement
 		}
 	}
 
-	// Token: 0x060015BC RID: 5564 RVA: 0x000321FF File Offset: 0x000303FF
+	// Token: 0x060015C6 RID: 5574 RVA: 0x00032197 File Offset: 0x00030397
 	public override string GetRequiredDescription(EntityPlayer player)
 	{
 		return "";
 	}
 
-	// Token: 0x060015BD RID: 5565 RVA: 0x00081B58 File Offset: 0x0007FD58
+	// Token: 0x060015C7 RID: 5575 RVA: 0x00081C4C File Offset: 0x0007FE4C
 	public override bool CheckRequirement(EntityPlayer player, EntityNPC talkingTo)
 	{
 		EntityTrader entityTrader = talkingTo as EntityTrader;

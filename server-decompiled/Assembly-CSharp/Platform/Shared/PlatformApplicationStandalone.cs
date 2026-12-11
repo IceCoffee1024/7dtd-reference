@@ -5,11 +5,11 @@ using UnityEngine;
 
 namespace Platform.Shared
 {
-	// Token: 0x02001D0E RID: 7438
+	// Token: 0x02001D22 RID: 7458
 	public class PlatformApplicationStandalone : IPlatformApplication
 	{
-		// Token: 0x17001BF9 RID: 7161
-		// (get) Token: 0x0600DC4F RID: 56399 RVA: 0x004EA048 File Offset: 0x004E8248
+		// Token: 0x17001C12 RID: 7186
+		// (get) Token: 0x0600DCD5 RID: 56533 RVA: 0x004EDB68 File Offset: 0x004EBD68
 		public Resolution[] SupportedResolutions
 		{
 			get
@@ -51,8 +51,8 @@ namespace Platform.Shared
 			}
 		}
 
-		// Token: 0x17001BFA RID: 7162
-		// (get) Token: 0x0600DC50 RID: 56400 RVA: 0x004EA110 File Offset: 0x004E8310
+		// Token: 0x17001C13 RID: 7187
+		// (get) Token: 0x0600DCD6 RID: 56534 RVA: 0x004EDC30 File Offset: 0x004EBE30
 		[TupleElementNames(new string[] { "width", "height", "fullScreenMode" })]
 		public ValueTuple<int, int, FullScreenMode> ScreenOptions
 		{
@@ -76,7 +76,7 @@ namespace Platform.Shared
 			}
 		}
 
-		// Token: 0x0600DC51 RID: 56401 RVA: 0x004EA19C File Offset: 0x004E839C
+		// Token: 0x0600DCD7 RID: 56535 RVA: 0x004EDCBC File Offset: 0x004EBEBC
 		public void SetResolution(int width, int height, FullScreenMode fullscreen)
 		{
 			if (width < 640 || height < 480 || width <= height)
@@ -94,8 +94,8 @@ namespace Platform.Shared
 			Screen.SetResolution(width, height, fullscreen);
 		}
 
-		// Token: 0x17001BFB RID: 7163
-		// (get) Token: 0x0600DC52 RID: 56402 RVA: 0x004EA1FB File Offset: 0x004E83FB
+		// Token: 0x17001C14 RID: 7188
+		// (get) Token: 0x0600DCD8 RID: 56536 RVA: 0x004EDD1B File Offset: 0x004EBF1B
 		public string temporaryCachePath
 		{
 			get
@@ -104,37 +104,37 @@ namespace Platform.Shared
 			}
 		}
 
-		// Token: 0x0600DC53 RID: 56403 RVA: 0x000882A0 File Offset: 0x000864A0
+		// Token: 0x0600DCD9 RID: 56537 RVA: 0x000883A8 File Offset: 0x000865A8
 		public void RestartProcess(params string[] argv)
 		{
 			throw new NotImplementedException();
 		}
 
-		// Token: 0x0400A6D4 RID: 42708
+		// Token: 0x0400A750 RID: 42832
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string prefResolutionWidth = "Screenmanager Resolution Width";
 
-		// Token: 0x0400A6D5 RID: 42709
+		// Token: 0x0400A751 RID: 42833
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string prefResolutionHeight = "Screenmanager Resolution Height";
 
-		// Token: 0x0400A6D6 RID: 42710
+		// Token: 0x0400A752 RID: 42834
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string prefFullscreen = "Screenmanager Fullscreen mode";
 
-		// Token: 0x0400A6D7 RID: 42711
+		// Token: 0x0400A753 RID: 42835
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int minResWidth = 640;
 
-		// Token: 0x0400A6D8 RID: 42712
+		// Token: 0x0400A754 RID: 42836
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int minResHeight = 480;
 
-		// Token: 0x0400A6D9 RID: 42713
+		// Token: 0x0400A755 RID: 42837
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Resolution[] lastResolutions;
 
-		// Token: 0x0400A6DA RID: 42714
+		// Token: 0x0400A756 RID: 42838
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Resolution[] supportedResolutions;
 	}

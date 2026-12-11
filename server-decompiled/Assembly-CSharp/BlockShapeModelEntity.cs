@@ -10,14 +10,14 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockShapeModelEntity : BlockShapeInvisible
 {
-	// Token: 0x06000CD5 RID: 3285 RVA: 0x00050CF6 File Offset: 0x0004EEF6
+	// Token: 0x06000CDF RID: 3295 RVA: 0x00050D6E File Offset: 0x0004EF6E
 	public BlockShapeModelEntity()
 	{
 		this.IsRotatable = true;
 		this.IsNotifyOnLoadUnload = true;
 	}
 
-	// Token: 0x06000CD6 RID: 3286 RVA: 0x00050D18 File Offset: 0x0004EF18
+	// Token: 0x06000CE0 RID: 3296 RVA: 0x00050D90 File Offset: 0x0004EF90
 	public override void Init(Block _block)
 	{
 		base.Init(_block);
@@ -65,7 +65,7 @@ public class BlockShapeModelEntity : BlockShapeInvisible
 		GameObjectPool.Instance.AddPooledObject(this.modelName, new GameObjectPool.LoadCallback(this.PoolLoadCallback), new GameObjectPool.CreateCallback(this.PoolCreateOnceToAllCallBack), new GameObjectPool.CreateCallback(this.PoolCreateCallBack));
 	}
 
-	// Token: 0x06000CD7 RID: 3287 RVA: 0x00050F0F File Offset: 0x0004F10F
+	// Token: 0x06000CE1 RID: 3297 RVA: 0x00050F87 File Offset: 0x0004F187
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Transform PoolLoadCallback()
 	{
@@ -77,7 +77,7 @@ public class BlockShapeModelEntity : BlockShapeInvisible
 		return prefab;
 	}
 
-	// Token: 0x06000CD8 RID: 3288 RVA: 0x00050F48 File Offset: 0x0004F148
+	// Token: 0x06000CE2 RID: 3298 RVA: 0x00050FC0 File Offset: 0x0004F1C0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PoolCreateOnceToAllCallBack(GameObject obj)
 	{
@@ -105,7 +105,7 @@ public class BlockShapeModelEntity : BlockShapeInvisible
 		}
 	}
 
-	// Token: 0x06000CD9 RID: 3289 RVA: 0x00051108 File Offset: 0x0004F308
+	// Token: 0x06000CE3 RID: 3299 RVA: 0x00051180 File Offset: 0x0004F380
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PoolCreateCallBack(GameObject obj)
 	{
@@ -211,18 +211,14 @@ public class BlockShapeModelEntity : BlockShapeInvisible
 		}
 	}
 
-	// Token: 0x06000CDA RID: 3290 RVA: 0x0005134C File Offset: 0x0004F54C
+	// Token: 0x06000CE4 RID: 3300 RVA: 0x000513C4 File Offset: 0x0004F5C4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Transform getPrefab()
 	{
 		Transform transform = DataLoader.LoadAsset<Transform>(this.modelNameWithPath, false);
 		if (transform == null)
 		{
-			Log.Error("Model '{0}' not found on block with name {1}", new object[]
-			{
-				this.modelNameWithPath,
-				this.block.GetBlockName()
-			});
+			Log.Error("Model '" + this.modelNameWithPath + "' not found on block with name " + this.block.GetBlockName());
 			transform = DataLoader.LoadAsset<Transform>("@:Entities/Misc/block_missingPrefab.prefab", false);
 			if (transform == null)
 			{
@@ -232,16 +228,19 @@ public class BlockShapeModelEntity : BlockShapeInvisible
 		string filenameFromPathWithoutExtension = GameIO.GetFilenameFromPathWithoutExtension(this.modelNameWithPath);
 		if (transform.name != filenameFromPathWithoutExtension)
 		{
-			Log.Error("Model has a wrong name '{0}'. Maybe check upper/lower case mismatch on block with name {1}?", new object[]
+			Log.Error(string.Concat(new string[]
 			{
+				"Model has a wrong name '",
 				filenameFromPathWithoutExtension,
-				this.block.GetBlockName()
-			});
+				"'. Maybe check upper/lower case mismatch on block with name ",
+				this.block.GetBlockName(),
+				"?"
+			}));
 		}
 		return transform;
 	}
 
-	// Token: 0x06000CDB RID: 3291 RVA: 0x000513EC File Offset: 0x0004F5EC
+	// Token: 0x06000CE5 RID: 3301 RVA: 0x00051478 File Offset: 0x0004F678
 	public Transform CloneModel(BlockValue _blockValue, Transform _parent)
 	{
 		Transform transform = global::UnityEngine.Object.Instantiate<Transform>(this.getPrefab());
@@ -258,7 +257,7 @@ public class BlockShapeModelEntity : BlockShapeInvisible
 		return transform;
 	}
 
-	// Token: 0x06000CDC RID: 3292 RVA: 0x0005146C File Offset: 0x0004F66C
+	// Token: 0x06000CE6 RID: 3302 RVA: 0x000514F8 File Offset: 0x0004F6F8
 	public static Vector3 GetOffsetForMultiblock(Vector3 modelOffset, Vector3i multiBlockSize)
 	{
 		Vector3 vector = modelOffset;
@@ -277,7 +276,7 @@ public class BlockShapeModelEntity : BlockShapeInvisible
 		return vector;
 	}
 
-	// Token: 0x06000CDD RID: 3293 RVA: 0x000514D4 File Offset: 0x0004F6D4
+	// Token: 0x06000CE7 RID: 3303 RVA: 0x00051560 File Offset: 0x0004F760
 	public Vector3 GetRotatedOffset(Block block, Quaternion rot)
 	{
 		Vector3 vector = rot * this.modelOffset;
@@ -300,13 +299,13 @@ public class BlockShapeModelEntity : BlockShapeInvisible
 		return vector;
 	}
 
-	// Token: 0x06000CDE RID: 3294 RVA: 0x00051569 File Offset: 0x0004F769
+	// Token: 0x06000CE8 RID: 3304 RVA: 0x000515F5 File Offset: 0x0004F7F5
 	public override Quaternion GetRotation(BlockValue _blockValue)
 	{
 		return BlockShapeNew.GetRotationStatic((int)_blockValue.rotation);
 	}
 
-	// Token: 0x06000CDF RID: 3295 RVA: 0x00051578 File Offset: 0x0004F778
+	// Token: 0x06000CE9 RID: 3305 RVA: 0x00051604 File Offset: 0x0004F804
 	public override Bounds[] GetBounds(BlockValue _blockValue)
 	{
 		if (!this.isCustomBounds)
@@ -321,7 +320,7 @@ public class BlockShapeModelEntity : BlockShapeInvisible
 		return this.boundsArr;
 	}
 
-	// Token: 0x06000CE0 RID: 3296 RVA: 0x000516E4 File Offset: 0x0004F8E4
+	// Token: 0x06000CEA RID: 3306 RVA: 0x00051770 File Offset: 0x0004F970
 	public override BlockValue RotateY(bool _bLeft, BlockValue _blockValue, int _rotCount)
 	{
 		if (_bLeft)
@@ -341,7 +340,7 @@ public class BlockShapeModelEntity : BlockShapeInvisible
 		return _blockValue;
 	}
 
-	// Token: 0x06000CE1 RID: 3297 RVA: 0x0005173B File Offset: 0x0004F93B
+	// Token: 0x06000CEB RID: 3307 RVA: 0x000517C7 File Offset: 0x0004F9C7
 	public override byte Rotate(bool _bLeft, int _rotation)
 	{
 		_rotation += (_bLeft ? (-1) : 1);
@@ -356,7 +355,7 @@ public class BlockShapeModelEntity : BlockShapeInvisible
 		return (byte)_rotation;
 	}
 
-	// Token: 0x06000CE2 RID: 3298 RVA: 0x0005175C File Offset: 0x0004F95C
+	// Token: 0x06000CEC RID: 3308 RVA: 0x000517E8 File Offset: 0x0004F9E8
 	public override BlockValue MirrorY(bool _bAlongX, BlockValue _blockValue)
 	{
 		if (!_bAlongX)
@@ -446,7 +445,7 @@ public class BlockShapeModelEntity : BlockShapeInvisible
 		return _blockValue;
 	}
 
-	// Token: 0x06000CE3 RID: 3299 RVA: 0x0005190C File Offset: 0x0004FB0C
+	// Token: 0x06000CED RID: 3309 RVA: 0x00051998 File Offset: 0x0004FB98
 	public override void OnBlockValueChanged(WorldBase _world, Vector3i _blockPos, BlockValue _oldBlockValue, BlockValue _newBlockValue)
 	{
 		base.OnBlockValueChanged(_world, _blockPos, _oldBlockValue, _newBlockValue);
@@ -486,7 +485,7 @@ public class BlockShapeModelEntity : BlockShapeInvisible
 		}
 	}
 
-	// Token: 0x06000CE4 RID: 3300 RVA: 0x000519E8 File Offset: 0x0004FBE8
+	// Token: 0x06000CEE RID: 3310 RVA: 0x00051A74 File Offset: 0x0004FC74
 	public override void OnBlockAdded(WorldBase world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		base.OnBlockAdded(world, _chunk, _blockPos, _blockValue);
@@ -497,7 +496,7 @@ public class BlockShapeModelEntity : BlockShapeInvisible
 		this.registerSleepers(_blockPos, _blockValue);
 	}
 
-	// Token: 0x06000CE5 RID: 3301 RVA: 0x00051A20 File Offset: 0x0004FC20
+	// Token: 0x06000CEF RID: 3311 RVA: 0x00051AAC File Offset: 0x0004FCAC
 	public override void OnBlockRemoved(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		base.OnBlockRemoved(_world, _chunk, _blockPos, _blockValue);
@@ -509,7 +508,7 @@ public class BlockShapeModelEntity : BlockShapeInvisible
 		}
 	}
 
-	// Token: 0x06000CE6 RID: 3302 RVA: 0x00051A5C File Offset: 0x0004FC5C
+	// Token: 0x06000CF0 RID: 3312 RVA: 0x00051AE8 File Offset: 0x0004FCE8
 	public override void OnBlockLoaded(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		base.OnBlockLoaded(_world, _blockPos, _blockValue);
@@ -530,7 +529,7 @@ public class BlockShapeModelEntity : BlockShapeInvisible
 		this.registerSleepers(_blockPos, _blockValue);
 	}
 
-	// Token: 0x06000CE7 RID: 3303 RVA: 0x00051AAC File Offset: 0x0004FCAC
+	// Token: 0x06000CF1 RID: 3313 RVA: 0x00051B38 File Offset: 0x0004FD38
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void registerSleepers(Vector3i _blockPos, BlockValue _blockValue)
 	{
@@ -544,7 +543,7 @@ public class BlockShapeModelEntity : BlockShapeInvisible
 		}
 	}
 
-	// Token: 0x06000CE8 RID: 3304 RVA: 0x00051B14 File Offset: 0x0004FD14
+	// Token: 0x06000CF2 RID: 3314 RVA: 0x00051BA0 File Offset: 0x0004FDA0
 	public override void OnBlockEntityTransformBeforeActivated(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, BlockEntityData _ebcd)
 	{
 		base.OnBlockEntityTransformBeforeActivated(_world, _blockPos, _blockValue, _ebcd);
@@ -572,13 +571,13 @@ public class BlockShapeModelEntity : BlockShapeInvisible
 		}
 	}
 
-	// Token: 0x06000CE9 RID: 3305 RVA: 0x00051BD0 File Offset: 0x0004FDD0
+	// Token: 0x06000CF3 RID: 3315 RVA: 0x00051C5C File Offset: 0x0004FE5C
 	public override bool UseRepairDamageState(BlockValue _blockValue)
 	{
 		return this.damageStates.Count > 1 && this.GetDamageStateIndex(_blockValue) == this.damageStates.Count - 1;
 	}
 
-	// Token: 0x06000CEA RID: 3306 RVA: 0x00051BFC File Offset: 0x0004FDFC
+	// Token: 0x06000CF4 RID: 3316 RVA: 0x00051C88 File Offset: 0x0004FE88
 	public void UpdateDamageState(BlockValue _oldBlockValue, BlockValue _newBlockValue, BlockEntityData _data, bool bPlayEffects = true)
 	{
 		int damageStateIndex = this.GetDamageStateIndex(_oldBlockValue);
@@ -635,7 +634,7 @@ public class BlockShapeModelEntity : BlockShapeInvisible
 		}
 	}
 
-	// Token: 0x06000CEB RID: 3307 RVA: 0x00051D54 File Offset: 0x0004FF54
+	// Token: 0x06000CF5 RID: 3317 RVA: 0x00051DE0 File Offset: 0x0004FFE0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int GetDamageStateIndex(BlockValue _blockValue)
 	{
@@ -651,26 +650,26 @@ public class BlockShapeModelEntity : BlockShapeInvisible
 		return num2;
 	}
 
-	// Token: 0x06000CEC RID: 3308 RVA: 0x00051DA9 File Offset: 0x0004FFA9
+	// Token: 0x06000CF6 RID: 3318 RVA: 0x00051E35 File Offset: 0x00050035
 	public float GetNextDamageStateDownHealth(BlockValue _blockValue)
 	{
 		return this.damageStates[Utils.FastMin(this.GetDamageStateCount() - 1, this.GetDamageStateIndex(_blockValue) + 1)].health;
 	}
 
-	// Token: 0x06000CED RID: 3309 RVA: 0x00051DD1 File Offset: 0x0004FFD1
+	// Token: 0x06000CF7 RID: 3319 RVA: 0x00051E5D File Offset: 0x0005005D
 	public float GetNextDamageStateUpHealth(BlockValue _blockValue)
 	{
 		return this.damageStates[Utils.FastMax(0, this.GetDamageStateIndex(_blockValue) - 1)].health;
 	}
 
-	// Token: 0x06000CEE RID: 3310 RVA: 0x00051DF2 File Offset: 0x0004FFF2
+	// Token: 0x06000CF8 RID: 3320 RVA: 0x00051E7E File Offset: 0x0005007E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int GetDamageStateCount()
 	{
 		return this.damageStates.Count;
 	}
 
-	// Token: 0x06000CEF RID: 3311 RVA: 0x00051DFF File Offset: 0x0004FFFF
+	// Token: 0x06000CF9 RID: 3321 RVA: 0x00051E8B File Offset: 0x0005008B
 	public bool IsObstructionForDamageState(BlockValue _blockValue)
 	{
 		if (this.damageStates.Count > 0)
@@ -682,7 +681,7 @@ public class BlockShapeModelEntity : BlockShapeInvisible
 		return true;
 	}
 
-	// Token: 0x06000CF0 RID: 3312 RVA: 0x00051E38 File Offset: 0x00050038
+	// Token: 0x06000CFA RID: 3322 RVA: 0x00051EC4 File Offset: 0x000500C4
 	public override float GetStepHeight(BlockValue _blockValue, BlockFace crossingFace)
 	{
 		if (this.isCustomBounds && _blockValue.Block.IsCollideMovement)
@@ -692,7 +691,7 @@ public class BlockShapeModelEntity : BlockShapeInvisible
 		return base.GetStepHeight(_blockValue, crossingFace);
 	}
 
-	// Token: 0x06000CF1 RID: 3313 RVA: 0x00051E70 File Offset: 0x00050070
+	// Token: 0x06000CFB RID: 3323 RVA: 0x00051EFC File Offset: 0x000500FC
 	public override void CalculateCollisionHash(IncrementalHash calcHash)
 	{
 		int num = 1;
@@ -707,40 +706,40 @@ public class BlockShapeModelEntity : BlockShapeInvisible
 		}
 	}
 
-	// Token: 0x04000B66 RID: 2918
+	// Token: 0x04000B69 RID: 2921
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string PropDamagedMesh = "MeshDamage";
 
-	// Token: 0x04000B67 RID: 2919
+	// Token: 0x04000B6A RID: 2922
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string cMissingPrefabEntityPath = "@:Entities/Misc/block_missingPrefab.prefab";
 
-	// Token: 0x04000B68 RID: 2920
+	// Token: 0x04000B6B RID: 2923
 	public string modelName;
 
-	// Token: 0x04000B69 RID: 2921
+	// Token: 0x04000B6C RID: 2924
 	public Vector3 modelOffset;
 
-	// Token: 0x04000B6A RID: 2922
+	// Token: 0x04000B6D RID: 2925
 	public int censorMode;
 
-	// Token: 0x04000B6B RID: 2923
+	// Token: 0x04000B6E RID: 2926
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string modelNameWithPath;
 
-	// Token: 0x04000B6C RID: 2924
+	// Token: 0x04000B6F RID: 2927
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float LODCullScale = 1f;
 
-	// Token: 0x04000B6D RID: 2925
+	// Token: 0x04000B70 RID: 2928
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new Bounds bounds;
 
-	// Token: 0x04000B6E RID: 2926
+	// Token: 0x04000B71 RID: 2929
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isCustomBounds;
 
-	// Token: 0x04000B6F RID: 2927
+	// Token: 0x04000B72 RID: 2930
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<BlockShapeModelEntity.DamageState> damageStates;
 
@@ -748,10 +747,10 @@ public class BlockShapeModelEntity : BlockShapeInvisible
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct DamageState
 	{
-		// Token: 0x04000B70 RID: 2928
+		// Token: 0x04000B73 RID: 2931
 		public string objName;
 
-		// Token: 0x04000B71 RID: 2929
+		// Token: 0x04000B74 RID: 2932
 		public float health;
 	}
 }

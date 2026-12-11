@@ -1,12 +1,12 @@
 ﻿using System;
 
-// Token: 0x0200114A RID: 4426
+// Token: 0x0200114D RID: 4429
 public interface IXUiElement
 {
-	// Token: 0x17001051 RID: 4177
-	// (get) Token: 0x06008B6F RID: 35695
+	// Token: 0x17001054 RID: 4180
+	// (get) Token: 0x06008B98 RID: 35736
 	XUiController Controller { get; }
 
-	// Token: 0x06008B70 RID: 35696
+	// Token: 0x06008B99 RID: 35737
 	string GetXuiHierarchy();
 }

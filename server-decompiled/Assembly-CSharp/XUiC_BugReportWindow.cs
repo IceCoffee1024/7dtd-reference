@@ -6,12 +6,12 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E0E RID: 3598
+// Token: 0x02000E0F RID: 3599
 [Preserve]
 public class XUiC_BugReportWindow : XUiController
 {
-	// Token: 0x17000C3C RID: 3132
-	// (get) Token: 0x06006D67 RID: 28007 RVA: 0x002ABFFD File Offset: 0x002AA1FD
+	// Token: 0x17000C3E RID: 3134
+	// (get) Token: 0x06006D89 RID: 28041 RVA: 0x002AD519 File Offset: 0x002AB719
 	[XuiXmlBinding("intimeout")]
 	public bool InTimeout
 	{
@@ -22,9 +22,9 @@ public class XUiC_BugReportWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000C3D RID: 3133
-	// (get) Token: 0x06006D68 RID: 28008 RVA: 0x002AC01F File Offset: 0x002AA21F
-	// (set) Token: 0x06006D69 RID: 28009 RVA: 0x002AC041 File Offset: 0x002AA241
+	// Token: 0x17000C3F RID: 3135
+	// (get) Token: 0x06006D8A RID: 28042 RVA: 0x002AD53B File Offset: 0x002AB73B
+	// (set) Token: 0x06006D8B RID: 28043 RVA: 0x002AD55D File Offset: 0x002AB75D
 	[XuiXmlBinding("description")]
 	public string Description
 	{
@@ -42,8 +42,8 @@ public class XUiC_BugReportWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000C3E RID: 3134
-	// (get) Token: 0x06006D6A RID: 28010 RVA: 0x002AC05F File Offset: 0x002AA25F
+	// Token: 0x17000C40 RID: 3136
+	// (get) Token: 0x06006D8C RID: 28044 RVA: 0x002AD57B File Offset: 0x002AB77B
 	[XuiXmlBinding("attach_saves_enabled")]
 	public bool AttachSavesEnabled
 	{
@@ -54,8 +54,8 @@ public class XUiC_BugReportWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000C3F RID: 3135
-	// (get) Token: 0x06006D6B RID: 28011 RVA: 0x002AC066 File Offset: 0x002AA266
+	// Token: 0x17000C41 RID: 3137
+	// (get) Token: 0x06006D8D RID: 28045 RVA: 0x002AD582 File Offset: 0x002AB782
 	[XuiXmlBinding("game_running")]
 	public bool GameRunningBinding
 	{
@@ -66,8 +66,8 @@ public class XUiC_BugReportWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000C40 RID: 3136
-	// (get) Token: 0x06006D6C RID: 28012 RVA: 0x002AC06D File Offset: 0x002AA26D
+	// Token: 0x17000C42 RID: 3138
+	// (get) Token: 0x06006D8E RID: 28046 RVA: 0x002AD589 File Offset: 0x002AB789
 	public static bool GameRunning
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -77,7 +77,7 @@ public class XUiC_BugReportWindow : XUiController
 		}
 	}
 
-	// Token: 0x06006D6D RID: 28013 RVA: 0x002AC07E File Offset: 0x002AA27E
+	// Token: 0x06006D8F RID: 28047 RVA: 0x002AD59A File Offset: 0x002AB79A
 	public override void Init()
 	{
 		base.Init();
@@ -85,7 +85,7 @@ public class XUiC_BugReportWindow : XUiController
 		this.saveSelectWindow.GetChildByType<XUiC_BugReportSavesList>().SelectionChanged += this.List_SelectionChanged;
 	}
 
-	// Token: 0x06006D6E RID: 28014 RVA: 0x002AC0AE File Offset: 0x002AA2AE
+	// Token: 0x06006D90 RID: 28048 RVA: 0x002AD5CA File Offset: 0x002AB7CA
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void List_SelectionChanged(XUiC_List<XUiC_BugReportSavesList.ListEntry> _list, XUiC_BugReportSavesList.ListEntry _previousEntry, XUiC_BugReportSavesList.ListEntry _newEntry)
 	{
@@ -93,7 +93,7 @@ public class XUiC_BugReportWindow : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06006D6F RID: 28015 RVA: 0x002AC0CC File Offset: 0x002AA2CC
+	// Token: 0x06006D91 RID: 28049 RVA: 0x002AD5E8 File Offset: 0x002AB7E8
 	[XuiBindEvent("OnValueChanged", "comboAttachSave")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ComboAttachSave_OnValueChanged(XUiController _sender, bool _oldValue, bool _newValue)
@@ -114,7 +114,7 @@ public class XUiC_BugReportWindow : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06006D70 RID: 28016 RVA: 0x002AC118 File Offset: 0x002AA318
+	// Token: 0x06006D92 RID: 28050 RVA: 0x002AD634 File Offset: 0x002AB834
 	public static void Open()
 	{
 		LocalPlayerUI primaryUI = LocalPlayerUI.primaryUI;
@@ -122,7 +122,7 @@ public class XUiC_BugReportWindow : XUiController
 		primaryUI.windowManager.Open(childByType.windowGroup, XUiC_BugReportWindow.GameRunning);
 	}
 
-	// Token: 0x06006D71 RID: 28017 RVA: 0x002AC14C File Offset: 0x002AA34C
+	// Token: 0x06006D93 RID: 28051 RVA: 0x002AD668 File Offset: 0x002AB868
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -138,7 +138,7 @@ public class XUiC_BugReportWindow : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06006D72 RID: 28018 RVA: 0x002AC1A9 File Offset: 0x002AA3A9
+	// Token: 0x06006D94 RID: 28052 RVA: 0x002AD6C5 File Offset: 0x002AB8C5
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -149,7 +149,7 @@ public class XUiC_BugReportWindow : XUiController
 		}
 	}
 
-	// Token: 0x06006D73 RID: 28019 RVA: 0x002AC1CC File Offset: 0x002AA3CC
+	// Token: 0x06006D95 RID: 28053 RVA: 0x002AD6E8 File Offset: 0x002AB8E8
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -168,7 +168,7 @@ public class XUiC_BugReportWindow : XUiController
 		base.handleDirtyUpdateDefault();
 	}
 
-	// Token: 0x06006D74 RID: 28020 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x06006D96 RID: 28054 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	[XuiBindEvent("OnChangeHandler", "txtDescription")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TxtDescriptionOnChanged(XUiController _sender, string _text, bool _changeFromCode)
@@ -176,7 +176,7 @@ public class XUiC_BugReportWindow : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06006D75 RID: 28021 RVA: 0x002AC2C8 File Offset: 0x002AA4C8
+	// Token: 0x06006D97 RID: 28055 RVA: 0x002AD7E4 File Offset: 0x002AB9E4
 	[XuiBindEvent("OnPress", "btnSubmit")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnSubmitOnPressed(XUiController _sender, int _mouseButton)
@@ -189,7 +189,7 @@ public class XUiC_BugReportWindow : XUiController
 		ThreadManager.StartCoroutine(this.submitRoutine());
 	}
 
-	// Token: 0x06006D76 RID: 28022 RVA: 0x002AC2F3 File Offset: 0x002AA4F3
+	// Token: 0x06006D98 RID: 28056 RVA: 0x002AD80F File Offset: 0x002ABA0F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator submitRoutine()
 	{
@@ -264,7 +264,10 @@ public class XUiC_BugReportWindow : XUiController
 				yield return null;
 				num = i;
 			}
-			yield return ThreadManager.CoroutineWrapperWithExceptionCallback(GameUtils.TakeScreenshotEnum(GameUtils.EScreenshotMode.File, PlatformApplicationManager.Application.temporaryCachePath + "/" + Application.productName, 0f, false, 0, 0, false), new Action<Exception>(Log.Exception));
+			yield return ThreadManager.CoroutineWrapperWithExceptionCallback(GameUtils.TakeScreenshotEnum(GameUtils.EScreenshotMode.File, PlatformApplicationManager.Application.temporaryCachePath + "/" + Application.productName, 0f, false, 0, 0, false), delegate(Exception exception)
+			{
+				Log.Exception(exception, "Failed to take screenshot", "Engine.XUi", new SdtdErrorCodes?(SdtdErrorCodes.FileWriteError));
+			});
 			GameManager.Instance.Pause(true);
 			yield return null;
 			base.ViewComponent.IsVisible = true;
@@ -273,11 +276,11 @@ public class XUiC_BugReportWindow : XUiController
 		yield return null;
 		XUiC_ProgressWindow.Open(this.xui.playerUI, Localization.Get("xuiBugReportUploading", false, null), null, false, true, true);
 		yield return new WaitForSecondsRealtime(0.5f);
-		BacktraceUtils.SendBugReport(this.Description, worldName, saveName, worldDir, saveDir, this.comboAttachSave.Value, screenshotPath, new Action<BacktraceResult>(this.<submitRoutine>g__BugReportCallBack|29_0));
+		BacktraceUtils.SendBugReport(this.Description, worldName, saveName, worldDir, saveDir, this.comboAttachSave.Value, screenshotPath, new Action<BacktraceResult>(this.<submitRoutine>g__BugReportCallBack|29_1));
 		yield break;
 	}
 
-	// Token: 0x06006D77 RID: 28023 RVA: 0x002AC304 File Offset: 0x002AA504
+	// Token: 0x06006D99 RID: 28057 RVA: 0x002AD820 File Offset: 0x002ABA20
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void handlePostSubmissionClose()
 	{
@@ -286,7 +289,7 @@ public class XUiC_BugReportWindow : XUiController
 		XUiC_MessageBoxWindowGroup.ShowOk(this.xui, Localization.Get("xuiBugReportHeader", false, null), Localization.Get("xuiBugReportSubmitted", false, null), "", null, false, XUiC_BugReportWindow.GameRunning, false);
 	}
 
-	// Token: 0x06006D78 RID: 28024 RVA: 0x002AC36D File Offset: 0x002AA56D
+	// Token: 0x06006D9A RID: 28058 RVA: 0x002AD889 File Offset: 0x002ABA89
 	[XuiBindEvent("OnPress", "btnCancel")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnCancelOnPressed(XUiController _sender, int _mouseButton)
@@ -294,54 +297,54 @@ public class XUiC_BugReportWindow : XUiController
 		this.xui.playerUI.windowManager.Close(base.WindowGroup, false);
 	}
 
-	// Token: 0x06006D7B RID: 28027 RVA: 0x002AC397 File Offset: 0x002AA597
+	// Token: 0x06006D9D RID: 28061 RVA: 0x002AD8B3 File Offset: 0x002ABAB3
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
-	public void <submitRoutine>g__BugReportCallBack|29_0(BacktraceResult _result)
+	public void <submitRoutine>g__BugReportCallBack|29_1(BacktraceResult _result)
 	{
 		Log.Out("Bug Report Send callback: {0}", new object[] { (_result == null) ? "null" : _result.message });
 		this.handlePostSubmissionClose();
 	}
 
-	// Token: 0x040053AA RID: 21418
+	// Token: 0x040053BD RID: 21437
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float lastSubmissionTime = -1f;
 
-	// Token: 0x040053AB RID: 21419
+	// Token: 0x040053BE RID: 21438
 	[XuiBindComponent("txtDescription", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_TextInput txtDescription;
 
-	// Token: 0x040053AC RID: 21420
+	// Token: 0x040053BF RID: 21439
 	[XuiBindComponent("btnSubmit", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnSubmit;
 
-	// Token: 0x040053AD RID: 21421
+	// Token: 0x040053C0 RID: 21440
 	[XuiBindComponent("btnCancel", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnCancel;
 
-	// Token: 0x040053AE RID: 21422
+	// Token: 0x040053C1 RID: 21441
 	[XuiBindComponent("comboAttachScreenshot", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxBool comboAttachScreenshot;
 
-	// Token: 0x040053AF RID: 21423
+	// Token: 0x040053C2 RID: 21442
 	[XuiBindComponent("comboAttachSave", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxBool comboAttachSave;
 
-	// Token: 0x040053B0 RID: 21424
+	// Token: 0x040053C3 RID: 21443
 	[XuiBindComponent(true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_BugReportSaveSelect saveSelectWindow;
 
-	// Token: 0x040053B1 RID: 21425
+	// Token: 0x040053C4 RID: 21444
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SaveInfoProvider.SaveEntryInfo selectedSaveInfo;
 
-	// Token: 0x040053B2 RID: 21426
+	// Token: 0x040053C5 RID: 21445
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool uploading;
 }

@@ -4,11 +4,11 @@ using UnityEngine;
 
 namespace Twitch
 {
-	// Token: 0x020018C1 RID: 6337
+	// Token: 0x020018D1 RID: 6353
 	public class TwitchVote
 	{
-		// Token: 0x17001889 RID: 6281
-		// (get) Token: 0x0600C354 RID: 50004 RVA: 0x0047E65C File Offset: 0x0047C85C
+		// Token: 0x1700189F RID: 6303
+		// (get) Token: 0x0600C3BA RID: 50106 RVA: 0x0048176C File Offset: 0x0047F96C
 		public string VoteDescription
 		{
 			get
@@ -28,8 +28,8 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x1700188A RID: 6282
-		// (get) Token: 0x0600C355 RID: 50005 RVA: 0x0047E6C8 File Offset: 0x0047C8C8
+		// Token: 0x170018A0 RID: 6304
+		// (get) Token: 0x0600C3BB RID: 50107 RVA: 0x004817D8 File Offset: 0x0047F9D8
 		public string VoteHeight
 		{
 			get
@@ -43,13 +43,13 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C356 RID: 50006 RVA: 0x0047E6EE File Offset: 0x0047C8EE
+		// Token: 0x0600C3BC RID: 50108 RVA: 0x004817FE File Offset: 0x0047F9FE
 		public bool IsInPreset(TwitchVotePreset preset)
 		{
 			return (this.PresetNames == null && !preset.IsEmpty) || (this.PresetNames != null && this.PresetNames.Contains(preset.Name));
 		}
 
-		// Token: 0x0600C357 RID: 50007 RVA: 0x0047E720 File Offset: 0x0047C920
+		// Token: 0x0600C3BD RID: 50109 RVA: 0x00481830 File Offset: 0x0047FA30
 		public bool CanUse(int hour, int gamestage, EntityPlayer player)
 		{
 			if ((this.StartGameStage != -1 && this.StartGameStage > gamestage) || (this.EndGameStage != -1 && this.EndGameStage < gamestage) || hour < this.AllowedStartHour || hour > this.AllowedEndHour || (this.MaxTimesPerDay != -1 && this.MaxTimesPerDay <= this.CurrentDayCount))
@@ -76,7 +76,7 @@ namespace Twitch
 			return true;
 		}
 
-		// Token: 0x0600C358 RID: 50008 RVA: 0x0047E800 File Offset: 0x0047CA00
+		// Token: 0x0600C3BE RID: 50110 RVA: 0x00481910 File Offset: 0x0047FB10
 		public virtual void ParseProperties(DynamicProperties properties)
 		{
 			this.Properties = properties;
@@ -168,7 +168,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C359 RID: 50009 RVA: 0x0047EBB2 File Offset: 0x0047CDB2
+		// Token: 0x0600C3BF RID: 50111 RVA: 0x00481CC2 File Offset: 0x0047FEC2
 		public void AddCooldownAddition(TwitchActionCooldownAddition newCooldown)
 		{
 			if (this.CooldownAdditions == null)
@@ -178,7 +178,7 @@ namespace Twitch
 			this.CooldownAdditions.Add(newCooldown);
 		}
 
-		// Token: 0x0600C35A RID: 50010 RVA: 0x0047EBD3 File Offset: 0x0047CDD3
+		// Token: 0x0600C3C0 RID: 50112 RVA: 0x00481CE3 File Offset: 0x0047FEE3
 		public void AddRequirement(BaseTwitchRequirement requirement)
 		{
 			if (this.TwitchRequirements == null)
@@ -188,7 +188,7 @@ namespace Twitch
 			this.TwitchRequirements.Add(requirement);
 		}
 
-		// Token: 0x0600C35B RID: 50011 RVA: 0x0047EBF4 File Offset: 0x0047CDF4
+		// Token: 0x0600C3C1 RID: 50113 RVA: 0x00481D04 File Offset: 0x0047FF04
 		public void HandleVoteComplete()
 		{
 			if (this.CooldownAdditions != null)
@@ -213,191 +213,191 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0400932C RID: 37676
+		// Token: 0x04009390 RID: 37776
 		public static string PropTitleVarKey = "title_var_key";
 
-		// Token: 0x0400932D RID: 37677
+		// Token: 0x04009391 RID: 37777
 		public static string PropDisplayVarKey = "display_var_key";
 
-		// Token: 0x0400932E RID: 37678
+		// Token: 0x04009392 RID: 37778
 		public static string PropTitle = "title";
 
-		// Token: 0x0400932F RID: 37679
+		// Token: 0x04009393 RID: 37779
 		public static string PropTitleKey = "title_key";
 
-		// Token: 0x04009330 RID: 37680
+		// Token: 0x04009394 RID: 37780
 		public static string PropDescription = "description";
 
-		// Token: 0x04009331 RID: 37681
+		// Token: 0x04009395 RID: 37781
 		public static string PropDescriptionKey = "description_key";
 
-		// Token: 0x04009332 RID: 37682
+		// Token: 0x04009396 RID: 37782
 		public static string PropDisplay = "display";
 
-		// Token: 0x04009333 RID: 37683
+		// Token: 0x04009397 RID: 37783
 		public static string PropDisplayKey = "display_key";
 
-		// Token: 0x04009334 RID: 37684
+		// Token: 0x04009398 RID: 37784
 		public static string PropEventName = "event_name";
 
-		// Token: 0x04009335 RID: 37685
+		// Token: 0x04009399 RID: 37785
 		public static string PropVoteType = "vote_type";
 
-		// Token: 0x04009336 RID: 37686
+		// Token: 0x0400939A RID: 37786
 		public static string PropGroup = "group";
 
-		// Token: 0x04009337 RID: 37687
+		// Token: 0x0400939B RID: 37787
 		public static string PropTitleFormatKey = "title_format_key";
 
-		// Token: 0x04009338 RID: 37688
+		// Token: 0x0400939C RID: 37788
 		public static string PropDescriptionFormatKey = "description_format_key";
 
-		// Token: 0x04009339 RID: 37689
+		// Token: 0x0400939D RID: 37789
 		public static string PropDisplayFormatKey = "display_format_key";
 
-		// Token: 0x0400933A RID: 37690
+		// Token: 0x0400939E RID: 37790
 		public static string PropStartGameStage = "start_gamestage";
 
-		// Token: 0x0400933B RID: 37691
+		// Token: 0x0400939F RID: 37791
 		public static string PropEndGameStage = "end_gamestage";
 
-		// Token: 0x0400933C RID: 37692
+		// Token: 0x040093A0 RID: 37792
 		public static string PropAllowedStartHour = "allowed_start_hour";
 
-		// Token: 0x0400933D RID: 37693
+		// Token: 0x040093A1 RID: 37793
 		public static string PropAllowedEndHour = "allowed_end_hour";
 
-		// Token: 0x0400933E RID: 37694
+		// Token: 0x040093A2 RID: 37794
 		public static string PropDisplayType = "display_type";
 
-		// Token: 0x0400933F RID: 37695
+		// Token: 0x040093A3 RID: 37795
 		public static string PropTitleColor = "title_color";
 
-		// Token: 0x04009340 RID: 37696
+		// Token: 0x040093A4 RID: 37796
 		public static string PropVoteLine1 = "line1_desc";
 
-		// Token: 0x04009341 RID: 37697
+		// Token: 0x040093A5 RID: 37797
 		public static string PropVoteLine1Key = "line1_desc_key";
 
-		// Token: 0x04009342 RID: 37698
+		// Token: 0x040093A6 RID: 37798
 		public static string PropVoteLine2 = "line2_desc";
 
-		// Token: 0x04009343 RID: 37699
+		// Token: 0x040093A7 RID: 37799
 		public static string PropVoteLine2Key = "line2_desc_key";
 
-		// Token: 0x04009344 RID: 37700
+		// Token: 0x040093A8 RID: 37800
 		public static string PropEnabled = "enabled";
 
-		// Token: 0x04009345 RID: 37701
+		// Token: 0x040093A9 RID: 37801
 		public static string PropMaxTimesPerDay = "max_times_per_day";
 
-		// Token: 0x04009346 RID: 37702
+		// Token: 0x040093AA RID: 37802
 		public static string PropVoteTip = "vote_tip";
 
-		// Token: 0x04009347 RID: 37703
+		// Token: 0x040093AB RID: 37803
 		public static string PropVoteTipKey = "vote_tip_key";
 
-		// Token: 0x04009348 RID: 37704
+		// Token: 0x040093AC RID: 37804
 		public static string PropPresets = "presets";
 
-		// Token: 0x04009349 RID: 37705
+		// Token: 0x040093AD RID: 37805
 		public static HashSet<string> ExtendsExcludes = new HashSet<string>
 		{
 			TwitchVote.PropStartGameStage,
 			TwitchVote.PropEndGameStage
 		};
 
-		// Token: 0x0400934A RID: 37706
+		// Token: 0x040093AE RID: 37806
 		public string VoteName;
 
-		// Token: 0x0400934B RID: 37707
+		// Token: 0x040093AF RID: 37807
 		public string Title;
 
-		// Token: 0x0400934C RID: 37708
+		// Token: 0x040093B0 RID: 37808
 		public string Description;
 
-		// Token: 0x0400934D RID: 37709
+		// Token: 0x040093B1 RID: 37809
 		public string Display = "";
 
-		// Token: 0x0400934E RID: 37710
+		// Token: 0x040093B2 RID: 37810
 		public string GameEvent;
 
-		// Token: 0x0400934F RID: 37711
+		// Token: 0x040093B3 RID: 37811
 		public string[] VoteTypes;
 
-		// Token: 0x04009350 RID: 37712
+		// Token: 0x040093B4 RID: 37812
 		public TwitchVoteType MainVoteType;
 
-		// Token: 0x04009351 RID: 37713
+		// Token: 0x040093B5 RID: 37813
 		public string Group = "";
 
-		// Token: 0x04009352 RID: 37714
+		// Token: 0x040093B6 RID: 37814
 		public bool Enabled = true;
 
-		// Token: 0x04009353 RID: 37715
+		// Token: 0x040093B7 RID: 37815
 		public bool OriginalEnabled;
 
-		// Token: 0x04009354 RID: 37716
+		// Token: 0x040093B8 RID: 37816
 		public string TitleColor = "";
 
-		// Token: 0x04009355 RID: 37717
+		// Token: 0x040093B9 RID: 37817
 		public int StartGameStage = -1;
 
-		// Token: 0x04009356 RID: 37718
+		// Token: 0x040093BA RID: 37818
 		public int EndGameStage = -1;
 
-		// Token: 0x04009357 RID: 37719
+		// Token: 0x040093BB RID: 37819
 		public int AllowedStartHour;
 
-		// Token: 0x04009358 RID: 37720
+		// Token: 0x040093BC RID: 37820
 		public int AllowedEndHour = 24;
 
-		// Token: 0x04009359 RID: 37721
+		// Token: 0x040093BD RID: 37821
 		public string VoteLine1 = "";
 
-		// Token: 0x0400935A RID: 37722
+		// Token: 0x040093BE RID: 37822
 		public string VoteLine2 = "";
 
-		// Token: 0x0400935B RID: 37723
+		// Token: 0x040093BF RID: 37823
 		public int MaxTimesPerDay = -1;
 
-		// Token: 0x0400935C RID: 37724
+		// Token: 0x040093C0 RID: 37824
 		public int CurrentDayCount;
 
-		// Token: 0x0400935D RID: 37725
+		// Token: 0x040093C1 RID: 37825
 		public float tempCooldownSet;
 
-		// Token: 0x0400935E RID: 37726
+		// Token: 0x040093C2 RID: 37826
 		public float tempCooldown;
 
-		// Token: 0x0400935F RID: 37727
+		// Token: 0x040093C3 RID: 37827
 		public string VoteTip = "";
 
-		// Token: 0x04009360 RID: 37728
+		// Token: 0x040093C4 RID: 37828
 		public DynamicProperties Properties;
 
-		// Token: 0x04009361 RID: 37729
+		// Token: 0x040093C5 RID: 37829
 		public List<TwitchActionCooldownAddition> CooldownAdditions;
 
-		// Token: 0x04009362 RID: 37730
+		// Token: 0x040093C6 RID: 37830
 		public List<BaseTwitchRequirement> TwitchRequirements;
 
-		// Token: 0x04009363 RID: 37731
+		// Token: 0x040093C7 RID: 37831
 		public TwitchVote.VoteDisplayTypes DisplayType = TwitchVote.VoteDisplayTypes.GoodBad;
 
-		// Token: 0x04009364 RID: 37732
+		// Token: 0x040093C8 RID: 37832
 		public List<string> PresetNames;
 
-		// Token: 0x020018C2 RID: 6338
+		// Token: 0x020018D2 RID: 6354
 		public enum VoteDisplayTypes
 		{
-			// Token: 0x04009366 RID: 37734
+			// Token: 0x040093CA RID: 37834
 			Single,
-			// Token: 0x04009367 RID: 37735
+			// Token: 0x040093CB RID: 37835
 			GoodBad,
-			// Token: 0x04009368 RID: 37736
+			// Token: 0x040093CC RID: 37836
 			Special,
-			// Token: 0x04009369 RID: 37737
+			// Token: 0x040093CD RID: 37837
 			HordeBuffed
 		}
 	}

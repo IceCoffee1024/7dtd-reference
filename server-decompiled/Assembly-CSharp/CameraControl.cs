@@ -2,10 +2,10 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// Token: 0x0200135D RID: 4957
+// Token: 0x02001362 RID: 4962
 public class CameraControl : MonoBehaviour
 {
-	// Token: 0x06009C13 RID: 39955 RVA: 0x003AF4BC File Offset: 0x003AD6BC
+	// Token: 0x06009C4C RID: 40012 RVA: 0x003B1A20 File Offset: 0x003AFC20
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
@@ -15,7 +15,7 @@ public class CameraControl : MonoBehaviour
 		this.cameraLight.enabled = false;
 	}
 
-	// Token: 0x06009C14 RID: 39956 RVA: 0x003AF50C File Offset: 0x003AD70C
+	// Token: 0x06009C4D RID: 40013 RVA: 0x003B1A70 File Offset: 0x003AFC70
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -75,39 +75,39 @@ public class CameraControl : MonoBehaviour
 		base.transform.localRotation = this.originalRotation * quaternion * quaternion2;
 	}
 
-	// Token: 0x0400758A RID: 30090
+	// Token: 0x040075AE RID: 30126
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Quaternion originalRotation;
 
-	// Token: 0x0400758B RID: 30091
+	// Token: 0x040075AF RID: 30127
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Light cameraLight;
 
-	// Token: 0x0400758C RID: 30092
+	// Token: 0x040075B0 RID: 30128
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float rotationX;
 
-	// Token: 0x0400758D RID: 30093
+	// Token: 0x040075B1 RID: 30129
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float rotationY;
 
-	// Token: 0x0400758E RID: 30094
+	// Token: 0x040075B2 RID: 30130
 	public float sensitivityX = 2f;
 
-	// Token: 0x0400758F RID: 30095
+	// Token: 0x040075B3 RID: 30131
 	public float sensitivityY = 2f;
 
-	// Token: 0x04007590 RID: 30096
+	// Token: 0x040075B4 RID: 30132
 	public float speed = 0.1f;
 
-	// Token: 0x04007591 RID: 30097
+	// Token: 0x040075B5 RID: 30133
 	public GameObject textObject;
 
-	// Token: 0x04007592 RID: 30098
+	// Token: 0x040075B6 RID: 30134
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool bPaused;

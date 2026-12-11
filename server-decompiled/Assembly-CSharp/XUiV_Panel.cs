@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001184 RID: 4484
+// Token: 0x02001187 RID: 4487
 public class XUiV_Panel : XUiView
 {
-	// Token: 0x17001108 RID: 4360
-	// (get) Token: 0x06008E69 RID: 36457 RVA: 0x0035E191 File Offset: 0x0035C391
+	// Token: 0x1700110B RID: 4363
+	// (get) Token: 0x06008E92 RID: 36498 RVA: 0x0035FC69 File Offset: 0x0035DE69
 	public override UIRect UiRect
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -15,9 +15,9 @@ public class XUiV_Panel : XUiView
 		}
 	}
 
-	// Token: 0x17001109 RID: 4361
-	// (get) Token: 0x06008E6A RID: 36458 RVA: 0x0035E199 File Offset: 0x0035C399
-	// (set) Token: 0x06008E6B RID: 36459 RVA: 0x0035E1A1 File Offset: 0x0035C3A1
+	// Token: 0x1700110C RID: 4364
+	// (get) Token: 0x06008E93 RID: 36499 RVA: 0x0035FC71 File Offset: 0x0035DE71
+	// (set) Token: 0x06008E94 RID: 36500 RVA: 0x0035FC79 File Offset: 0x0035DE79
 	[XuiXmlAttribute("clipping", false)]
 	public UIDrawCall.Clipping Clipping
 	{
@@ -36,9 +36,9 @@ public class XUiV_Panel : XUiView
 		}
 	}
 
-	// Token: 0x1700110A RID: 4362
-	// (get) Token: 0x06008E6C RID: 36460 RVA: 0x0035E1BA File Offset: 0x0035C3BA
-	// (set) Token: 0x06008E6D RID: 36461 RVA: 0x0035E1C2 File Offset: 0x0035C3C2
+	// Token: 0x1700110D RID: 4365
+	// (get) Token: 0x06008E95 RID: 36501 RVA: 0x0035FC92 File Offset: 0x0035DE92
+	// (set) Token: 0x06008E96 RID: 36502 RVA: 0x0035FC9A File Offset: 0x0035DE9A
 	[XuiXmlAttribute("clippingsize", false)]
 	public Vector2 ClippingSize
 	{
@@ -57,9 +57,9 @@ public class XUiV_Panel : XUiView
 		}
 	}
 
-	// Token: 0x1700110B RID: 4363
-	// (get) Token: 0x06008E6E RID: 36462 RVA: 0x0035E1E0 File Offset: 0x0035C3E0
-	// (set) Token: 0x06008E6F RID: 36463 RVA: 0x0035E1E8 File Offset: 0x0035C3E8
+	// Token: 0x1700110E RID: 4366
+	// (get) Token: 0x06008E97 RID: 36503 RVA: 0x0035FCB8 File Offset: 0x0035DEB8
+	// (set) Token: 0x06008E98 RID: 36504 RVA: 0x0035FCC0 File Offset: 0x0035DEC0
 	[XuiXmlAttribute("clippingcenter", false)]
 	public Vector2 ClippingCenter
 	{
@@ -78,9 +78,9 @@ public class XUiV_Panel : XUiView
 		}
 	}
 
-	// Token: 0x1700110C RID: 4364
-	// (get) Token: 0x06008E70 RID: 36464 RVA: 0x0035E206 File Offset: 0x0035C406
-	// (set) Token: 0x06008E71 RID: 36465 RVA: 0x0035E20E File Offset: 0x0035C40E
+	// Token: 0x1700110F RID: 4367
+	// (get) Token: 0x06008E99 RID: 36505 RVA: 0x0035FCDE File Offset: 0x0035DEDE
+	// (set) Token: 0x06008E9A RID: 36506 RVA: 0x0035FCE6 File Offset: 0x0035DEE6
 	[XuiXmlAttribute("clippingsoftness", false)]
 	public Vector2 ClippingSoftness
 	{
@@ -99,9 +99,9 @@ public class XUiV_Panel : XUiView
 		}
 	}
 
-	// Token: 0x1700110D RID: 4365
-	// (get) Token: 0x06008E72 RID: 36466 RVA: 0x0035E22C File Offset: 0x0035C42C
-	// (set) Token: 0x06008E73 RID: 36467 RVA: 0x0035E234 File Offset: 0x0035C434
+	// Token: 0x17001110 RID: 4368
+	// (get) Token: 0x06008E9B RID: 36507 RVA: 0x0035FD04 File Offset: 0x0035DF04
+	// (set) Token: 0x06008E9C RID: 36508 RVA: 0x0035FD0C File Offset: 0x0035DF0C
 	[XuiXmlAttribute("clippingoffset", false)]
 	public Vector2 ClipOffset
 	{
@@ -120,9 +120,9 @@ public class XUiV_Panel : XUiView
 		}
 	}
 
-	// Token: 0x1700110E RID: 4366
-	// (get) Token: 0x06008E74 RID: 36468 RVA: 0x0035E252 File Offset: 0x0035C452
-	// (set) Token: 0x06008E75 RID: 36469 RVA: 0x0035E25F File Offset: 0x0035C45F
+	// Token: 0x17001111 RID: 4369
+	// (get) Token: 0x06008E9D RID: 36509 RVA: 0x0035FD2A File Offset: 0x0035DF2A
+	// (set) Token: 0x06008E9E RID: 36510 RVA: 0x0035FD37 File Offset: 0x0035DF37
 	public bool StaticWidgets
 	{
 		get
@@ -135,8 +135,8 @@ public class XUiV_Panel : XUiView
 		}
 	}
 
-	// Token: 0x1700110F RID: 4367
-	// (get) Token: 0x06008E76 RID: 36470 RVA: 0x0035E26D File Offset: 0x0035C46D
+	// Token: 0x17001112 RID: 4370
+	// (get) Token: 0x06008E9F RID: 36511 RVA: 0x0035FD45 File Offset: 0x0035DF45
 	public override Vector3[] WorldCorners
 	{
 		get
@@ -145,20 +145,20 @@ public class XUiV_Panel : XUiView
 		}
 	}
 
-	// Token: 0x06008E77 RID: 36471 RVA: 0x0035E27C File Offset: 0x0035C47C
+	// Token: 0x06008EA0 RID: 36512 RVA: 0x0035FD54 File Offset: 0x0035DF54
 	public XUiV_Panel(XUi _xui, string _id)
 		: base(_xui, _id)
 	{
 	}
 
-	// Token: 0x06008E78 RID: 36472 RVA: 0x0035E2D0 File Offset: 0x0035C4D0
+	// Token: 0x06008EA1 RID: 36513 RVA: 0x0035FDA8 File Offset: 0x0035DFA8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void createComponents(GameObject _go)
 	{
 		_go.AddComponent<UIPanel>();
 	}
 
-	// Token: 0x06008E79 RID: 36473 RVA: 0x0035E2D9 File Offset: 0x0035C4D9
+	// Token: 0x06008EA2 RID: 36514 RVA: 0x0035FDB1 File Offset: 0x0035DFB1
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void captureComponents()
 	{
@@ -166,7 +166,7 @@ public class XUiV_Panel : XUiView
 		this.panel = this.uiTransform.gameObject.GetComponent<UIPanel>();
 	}
 
-	// Token: 0x06008E7A RID: 36474 RVA: 0x0035E2F7 File Offset: 0x0035C4F7
+	// Token: 0x06008EA3 RID: 36515 RVA: 0x0035FDCF File Offset: 0x0035DFCF
 	public override void InitView()
 	{
 		base.InitView();
@@ -175,7 +175,7 @@ public class XUiV_Panel : XUiView
 		base.SetDirty();
 	}
 
-	// Token: 0x06008E7B RID: 36475 RVA: 0x0035E31C File Offset: 0x0035C51C
+	// Token: 0x06008EA4 RID: 36516 RVA: 0x0035FDF4 File Offset: 0x0035DFF4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void updateData()
 	{
@@ -184,8 +184,8 @@ public class XUiV_Panel : XUiView
 		this.refreshBoxCollider();
 	}
 
-	// Token: 0x17001110 RID: 4368
-	// (get) Token: 0x06008E7C RID: 36476 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17001113 RID: 4371
+	// (get) Token: 0x06008EA5 RID: 36517 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public virtual bool updateClippingOffset
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -195,7 +195,7 @@ public class XUiV_Panel : XUiView
 		}
 	}
 
-	// Token: 0x06008E7D RID: 36477 RVA: 0x0035E330 File Offset: 0x0035C530
+	// Token: 0x06008EA6 RID: 36518 RVA: 0x0035FE08 File Offset: 0x0035E008
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateClipping()
 	{
@@ -236,27 +236,27 @@ public class XUiV_Panel : XUiView
 		}
 	}
 
-	// Token: 0x040068BA RID: 26810
+	// Token: 0x040068D0 RID: 26832
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public UIPanel panel;
 
-	// Token: 0x040068BB RID: 26811
+	// Token: 0x040068D1 RID: 26833
 	[PublicizedFrom(EAccessModifier.Private)]
 	public UIDrawCall.Clipping clipping;
 
-	// Token: 0x040068BC RID: 26812
+	// Token: 0x040068D2 RID: 26834
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector2 clippingOffset = new Vector2(-10000f, -10000f);
 
-	// Token: 0x040068BD RID: 26813
+	// Token: 0x040068D3 RID: 26835
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector2 clippingSize = new Vector2(-10000f, -10000f);
 
-	// Token: 0x040068BE RID: 26814
+	// Token: 0x040068D4 RID: 26836
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector2 clippingCenter = new Vector2(-10000f, -10000f);
 
-	// Token: 0x040068BF RID: 26815
+	// Token: 0x040068D5 RID: 26837
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector2 clippingSoftness;
 }

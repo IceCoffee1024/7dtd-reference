@@ -4,10 +4,10 @@ using System.Collections.Generic;
 using System.Xml;
 using System.Xml.Linq;
 
-// Token: 0x02000D43 RID: 3395
+// Token: 0x02000D44 RID: 3396
 public class RecipesFromXml
 {
-	// Token: 0x060066C5 RID: 26309 RVA: 0x0028B8C8 File Offset: 0x00289AC8
+	// Token: 0x060066E6 RID: 26342 RVA: 0x0028CC58 File Offset: 0x0028AE58
 	public static bool SaveRecipes(string _filename)
 	{
 		XmlDocument xmlDocument = new XmlDocument();
@@ -45,7 +45,7 @@ public class RecipesFromXml
 		return true;
 	}
 
-	// Token: 0x060066C6 RID: 26310 RVA: 0x0028BA84 File Offset: 0x00289C84
+	// Token: 0x060066E7 RID: 26343 RVA: 0x0028CE14 File Offset: 0x0028B014
 	public static IEnumerator LoadRecipies(XmlFile _xmlFile)
 	{
 		XElement root = _xmlFile.XmlDoc.Root;

@@ -5,10 +5,10 @@ using System.Xml.Linq;
 using Quests.Requirements;
 using UnityEngine;
 
-// Token: 0x02000D41 RID: 3393
+// Token: 0x02000D42 RID: 3394
 public class QuestsFromXml
 {
-	// Token: 0x060066B0 RID: 26288 RVA: 0x0028A430 File Offset: 0x00288630
+	// Token: 0x060066D1 RID: 26321 RVA: 0x0028B7C0 File Offset: 0x002899C0
 	public static IEnumerator CreateQuests(XmlFile xmlFile)
 	{
 		QuestClass.s_Quests.Clear();
@@ -22,7 +22,7 @@ public class QuestsFromXml
 		yield break;
 	}
 
-	// Token: 0x060066B1 RID: 26289 RVA: 0x0028A440 File Offset: 0x00288640
+	// Token: 0x060066D2 RID: 26322 RVA: 0x0028B7D0 File Offset: 0x002899D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseNode(XElement root)
 	{
@@ -61,7 +61,7 @@ public class QuestsFromXml
 		}
 	}
 
-	// Token: 0x060066B2 RID: 26290 RVA: 0x0028A580 File Offset: 0x00288780
+	// Token: 0x060066D3 RID: 26323 RVA: 0x0028B910 File Offset: 0x00289B10
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseQuest(XElement e)
 	{
@@ -143,7 +143,7 @@ public class QuestsFromXml
 		questClass.Init();
 	}
 
-	// Token: 0x060066B3 RID: 26291 RVA: 0x0028A80C File Offset: 0x00288A0C
+	// Token: 0x060066D4 RID: 26324 RVA: 0x0028BB9C File Offset: 0x00289D9C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static BaseQuestAction ParseAction(QuestClass questClass, XElement e)
 	{
@@ -191,7 +191,7 @@ public class QuestsFromXml
 		return baseQuestAction;
 	}
 
-	// Token: 0x060066B4 RID: 26292 RVA: 0x0028A974 File Offset: 0x00288B74
+	// Token: 0x060066D5 RID: 26325 RVA: 0x0028BD04 File Offset: 0x00289F04
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseEvent(QuestClass questClass, XElement e)
 	{
@@ -238,7 +238,7 @@ public class QuestsFromXml
 		questClass.AddEvent(questEvent);
 	}
 
-	// Token: 0x060066B5 RID: 26293 RVA: 0x0028AAD8 File Offset: 0x00288CD8
+	// Token: 0x060066D6 RID: 26326 RVA: 0x0028BE68 File Offset: 0x0028A068
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static BaseRequirement ParseRequirement(QuestClass questClass, XElement e)
 	{
@@ -280,7 +280,7 @@ public class QuestsFromXml
 		return baseRequirement;
 	}
 
-	// Token: 0x060066B6 RID: 26294 RVA: 0x0028AC40 File Offset: 0x00288E40
+	// Token: 0x060066D7 RID: 26327 RVA: 0x0028BFD0 File Offset: 0x0028A1D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseObjective(QuestClass quest, XElement e)
 	{
@@ -342,7 +342,7 @@ public class QuestsFromXml
 		}
 	}
 
-	// Token: 0x060066B7 RID: 26295 RVA: 0x0028AE18 File Offset: 0x00289018
+	// Token: 0x060066D8 RID: 26328 RVA: 0x0028C1A8 File Offset: 0x0028A3A8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseObjectiveModifier(QuestClass quest, BaseObjective objective, XElement e)
 	{
@@ -376,7 +376,7 @@ public class QuestsFromXml
 		}
 	}
 
-	// Token: 0x060066B8 RID: 26296 RVA: 0x0028AF00 File Offset: 0x00289100
+	// Token: 0x060066D9 RID: 26329 RVA: 0x0028C290 File Offset: 0x0028A490
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseReward(QuestClass quest, QuestTierReward tierReward, XElement e)
 	{
@@ -468,7 +468,7 @@ public class QuestsFromXml
 		baseReward.SetupGlobalRewardSettings();
 	}
 
-	// Token: 0x060066B9 RID: 26297 RVA: 0x0028B198 File Offset: 0x00289398
+	// Token: 0x060066DA RID: 26330 RVA: 0x0028C528 File Offset: 0x0028A728
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseCriteria(QuestClass quest, BaseQuestCriteria.CriteriaTypes criteriaType, XElement e)
 	{
@@ -499,7 +499,7 @@ public class QuestsFromXml
 		}
 	}
 
-	// Token: 0x060066BA RID: 26298 RVA: 0x0028B27C File Offset: 0x0028947C
+	// Token: 0x060066DB RID: 26331 RVA: 0x0028C60C File Offset: 0x0028A80C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseQuestList(XElement e)
 	{
@@ -550,7 +550,7 @@ public class QuestsFromXml
 		}
 	}
 
-	// Token: 0x060066BB RID: 26299 RVA: 0x0028B468 File Offset: 0x00289668
+	// Token: 0x060066DC RID: 26332 RVA: 0x0028C7F8 File Offset: 0x0028A9F8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseQuestItems(XElement e)
 	{
@@ -583,7 +583,7 @@ public class QuestsFromXml
 			}
 			else
 			{
-				Log.Error("ID '{0}' too high. Increase max_count on <quest_items> or change the id", new object[] { num.ToString() });
+				Log.Error("ID '" + num.ToString() + "' too high. Increase max_count on <quest_items> or change the id");
 			}
 			if (!xelement.HasAttribute("name"))
 			{
@@ -617,7 +617,7 @@ public class QuestsFromXml
 		}
 	}
 
-	// Token: 0x060066BC RID: 26300 RVA: 0x0028B6E0 File Offset: 0x002898E0
+	// Token: 0x060066DD RID: 26333 RVA: 0x0028CA70 File Offset: 0x0028AC70
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseQuestTierRewards(XElement e)
 	{
@@ -638,7 +638,7 @@ public class QuestsFromXml
 		}
 	}
 
-	// Token: 0x060066BD RID: 26301 RVA: 0x0028B7C8 File Offset: 0x002899C8
+	// Token: 0x060066DE RID: 26334 RVA: 0x0028CB58 File Offset: 0x0028AD58
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseQuestVariable(QuestClass owner, XElement e)
 	{

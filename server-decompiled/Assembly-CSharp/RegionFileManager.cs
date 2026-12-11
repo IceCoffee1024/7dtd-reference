@@ -6,11 +6,11 @@ using System.Threading;
 using Unity.Profiling;
 using UnityEngine;
 
-// Token: 0x02000BBA RID: 3002
+// Token: 0x02000BBB RID: 3003
 public class RegionFileManager : WorldChunkCache
 {
 	// Token: 0x17000998 RID: 2456
-	// (get) Token: 0x06005A07 RID: 23047 RVA: 0x00229542 File Offset: 0x00227742
+	// (get) Token: 0x06005A27 RID: 23079 RVA: 0x0022A842 File Offset: 0x00228A42
 	public long MaxBytes
 	{
 		get
@@ -20,19 +20,19 @@ public class RegionFileManager : WorldChunkCache
 	}
 
 	// Token: 0x17000999 RID: 2457
-	// (get) Token: 0x06005A08 RID: 23048 RVA: 0x0022954A File Offset: 0x0022774A
+	// (get) Token: 0x06005A28 RID: 23080 RVA: 0x0022A84A File Offset: 0x00228A4A
 	public SaveDataSlot SaveDataSlot { get; }
 
 	// Token: 0x1700099A RID: 2458
-	// (get) Token: 0x06005A09 RID: 23049 RVA: 0x00229552 File Offset: 0x00227752
-	// (set) Token: 0x06005A0A RID: 23050 RVA: 0x0022955A File Offset: 0x0022775A
+	// (get) Token: 0x06005A29 RID: 23081 RVA: 0x0022A852 File Offset: 0x00228A52
+	// (set) Token: 0x06005A2A RID: 23082 RVA: 0x0022A85A File Offset: 0x00228A5A
 	public IReadOnlyCollection<LongSetGroups.Group> ChunkGroups
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x06005A0B RID: 23051 RVA: 0x00229564 File Offset: 0x00227764
+	// Token: 0x06005A2B RID: 23083 RVA: 0x0022A864 File Offset: 0x00228A64
 	public RegionFileManager(string _loadDirectory, string _saveDirectory, int _maxChunksInCache, bool _bSaveOnChunkDrop)
 	{
 		RegionFileManager.platformFactory = RegionFilePlatform.CreateFactory();
@@ -78,7 +78,7 @@ public class RegionFileManager : WorldChunkCache
 		this.taskInfoThreadSaveChunks = ThreadManager.StartThread("SaveChunks " + text, null, new ThreadManager.ThreadFunctionLoopDelegate(this.thread_SaveChunks), null, null, null, true, false);
 	}
 
-	// Token: 0x06005A0C RID: 23052 RVA: 0x00229828 File Offset: 0x00227A28
+	// Token: 0x06005A2C RID: 23084 RVA: 0x0022AB28 File Offset: 0x00228D28
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LoadResetRequests()
 	{
@@ -101,7 +101,7 @@ public class RegionFileManager : WorldChunkCache
 		}
 	}
 
-	// Token: 0x06005A0D RID: 23053 RVA: 0x002298B0 File Offset: 0x00227AB0
+	// Token: 0x06005A2D RID: 23085 RVA: 0x0022ABB0 File Offset: 0x00228DB0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SaveResetRequests()
 	{
@@ -128,7 +128,7 @@ public class RegionFileManager : WorldChunkCache
 		}
 	}
 
-	// Token: 0x06005A0E RID: 23054 RVA: 0x0022996C File Offset: 0x00227B6C
+	// Token: 0x06005A2E RID: 23086 RVA: 0x0022AC6C File Offset: 0x00228E6C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnGamePrefChanged(EnumGamePrefs pref)
 	{
@@ -175,7 +175,7 @@ public class RegionFileManager : WorldChunkCache
 		}
 	}
 
-	// Token: 0x06005A0F RID: 23055 RVA: 0x00229AE4 File Offset: 0x00227CE4
+	// Token: 0x06005A2F RID: 23087 RVA: 0x0022ADE4 File Offset: 0x00228FE4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetChunkTimestamp(long chunkKey, uint timeStamp)
 	{
@@ -192,7 +192,7 @@ public class RegionFileManager : WorldChunkCache
 		}
 	}
 
-	// Token: 0x06005A10 RID: 23056 RVA: 0x00229B38 File Offset: 0x00227D38
+	// Token: 0x06005A30 RID: 23088 RVA: 0x0022AE38 File Offset: 0x00229038
 	[PublicizedFrom(EAccessModifier.Private)]
 	public uint GetChunkTimestamp(long chunkKey)
 	{
@@ -211,7 +211,7 @@ public class RegionFileManager : WorldChunkCache
 		return 0U;
 	}
 
-	// Token: 0x06005A11 RID: 23057 RVA: 0x00229B90 File Offset: 0x00227D90
+	// Token: 0x06005A31 RID: 23089 RVA: 0x0022AE90 File Offset: 0x00229090
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateGroupTimestamps()
 	{
@@ -238,7 +238,7 @@ public class RegionFileManager : WorldChunkCache
 		}
 	}
 
-	// Token: 0x06005A12 RID: 23058 RVA: 0x00229CAC File Offset: 0x00227EAC
+	// Token: 0x06005A32 RID: 23090 RVA: 0x0022AFAC File Offset: 0x002291AC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ChunkProtectionLevel GetChunkProtectionLevelWithGrouping(long chunkKey)
 	{
@@ -256,19 +256,19 @@ public class RegionFileManager : WorldChunkCache
 		return ChunkProtectionLevel.None;
 	}
 
-	// Token: 0x06005A13 RID: 23059 RVA: 0x00229CEE File Offset: 0x00227EEE
+	// Token: 0x06005A33 RID: 23091 RVA: 0x0022AFEE File Offset: 0x002291EE
 	public ChunkProtectionLevel GetChunkProtectionLevelForWorldPos(Vector3i worldPos)
 	{
 		return this.GetChunkProtectionLevel(World.toChunkXZ(worldPos.x), World.toChunkXZ(worldPos.z));
 	}
 
-	// Token: 0x06005A14 RID: 23060 RVA: 0x00229D0C File Offset: 0x00227F0C
+	// Token: 0x06005A34 RID: 23092 RVA: 0x0022B00C File Offset: 0x0022920C
 	public ChunkProtectionLevel GetChunkProtectionLevel(int chunkX, int chunkZ)
 	{
 		return this.GetChunkProtectionLevel(WorldChunkCache.MakeChunkKey(chunkX, chunkZ));
 	}
 
-	// Token: 0x06005A15 RID: 23061 RVA: 0x00229D1C File Offset: 0x00227F1C
+	// Token: 0x06005A35 RID: 23093 RVA: 0x0022B01C File Offset: 0x0022921C
 	public ChunkProtectionLevel GetChunkProtectionLevel(long chunkKey)
 	{
 		object obj = this.saveLock;
@@ -296,7 +296,7 @@ public class RegionFileManager : WorldChunkCache
 		return chunkProtectionLevel2;
 	}
 
-	// Token: 0x06005A16 RID: 23062 RVA: 0x00229DA8 File Offset: 0x00227FA8
+	// Token: 0x06005A36 RID: 23094 RVA: 0x0022B0A8 File Offset: 0x002292A8
 	public void RebuildChunkGroupsFromPOIs()
 	{
 		using (RegionFileManager.s_ComputeChunkGroups.Auto())
@@ -335,7 +335,7 @@ public class RegionFileManager : WorldChunkCache
 		}
 	}
 
-	// Token: 0x06005A17 RID: 23063 RVA: 0x00229F80 File Offset: 0x00228180
+	// Token: 0x06005A37 RID: 23095 RVA: 0x0022B280 File Offset: 0x00229480
 	public void AddGroupedChunks(ICollection<long> chunksToGroup)
 	{
 		using (RegionFileManager.s_AddGroupedChunks.Auto())
@@ -351,7 +351,7 @@ public class RegionFileManager : WorldChunkCache
 		}
 	}
 
-	// Token: 0x06005A18 RID: 23064 RVA: 0x0022A008 File Offset: 0x00228208
+	// Token: 0x06005A38 RID: 23096 RVA: 0x0022B308 File Offset: 0x00229508
 	public void RemoveGroupedChunks(HashSetLong chunks)
 	{
 		using (RegionFileManager.s_RemoveGroupedChunks.Auto())
@@ -367,14 +367,14 @@ public class RegionFileManager : WorldChunkCache
 		}
 	}
 
-	// Token: 0x06005A19 RID: 23065 RVA: 0x0022A08C File Offset: 0x0022828C
+	// Token: 0x06005A39 RID: 23097 RVA: 0x0022B38C File Offset: 0x0022958C
 	public override void Update()
 	{
 		base.Update();
 		this.ProcessPendingPersistentDataRemovals();
 	}
 
-	// Token: 0x06005A1A RID: 23066 RVA: 0x0022A09C File Offset: 0x0022829C
+	// Token: 0x06005A3A RID: 23098 RVA: 0x0022B39C File Offset: 0x0022959C
 	public void Cleanup()
 	{
 		this.startSavingTask();
@@ -407,13 +407,13 @@ public class RegionFileManager : WorldChunkCache
 		this.snapshotUtil.Cleanup();
 	}
 
-	// Token: 0x06005A1B RID: 23067 RVA: 0x0022A1BC File Offset: 0x002283BC
+	// Token: 0x06005A3B RID: 23099 RVA: 0x0022B4BC File Offset: 0x002296BC
 	public void SetCacheSize(int _cacheSize)
 	{
 		this.maxChunksInCache = _cacheSize;
 	}
 
-	// Token: 0x06005A1C RID: 23068 RVA: 0x0022A1C8 File Offset: 0x002283C8
+	// Token: 0x06005A3C RID: 23100 RVA: 0x0022B4C8 File Offset: 0x002296C8
 	public void RequestChunkReset(long _chunkKey)
 	{
 		Dictionary<long, uint> dictionary = this.chunksInSaveDir;
@@ -442,7 +442,7 @@ public class RegionFileManager : WorldChunkCache
 		}
 	}
 
-	// Token: 0x06005A1D RID: 23069 RVA: 0x0022A280 File Offset: 0x00228480
+	// Token: 0x06005A3D RID: 23101 RVA: 0x0022B580 File Offset: 0x00229780
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CullExpiredChunks()
 	{
@@ -526,7 +526,7 @@ public class RegionFileManager : WorldChunkCache
 		}
 	}
 
-	// Token: 0x06005A1E RID: 23070 RVA: 0x0022A4E4 File Offset: 0x002286E4
+	// Token: 0x06005A3E RID: 23102 RVA: 0x0022B7E4 File Offset: 0x002299E4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void MakeRoomForChunk(long chunkSizeInBytes, long chunkKey)
 	{
@@ -638,7 +638,7 @@ public class RegionFileManager : WorldChunkCache
 		}
 	}
 
-	// Token: 0x06005A1F RID: 23071 RVA: 0x0022A938 File Offset: 0x00228B38
+	// Token: 0x06005A3F RID: 23103 RVA: 0x0022BC38 File Offset: 0x00229E38
 	public bool MakeRoom(long requiredBytesToClear)
 	{
 		if (requiredBytesToClear <= 0L)
@@ -736,7 +736,7 @@ public class RegionFileManager : WorldChunkCache
 		return true;
 	}
 
-	// Token: 0x06005A20 RID: 23072 RVA: 0x0022AD58 File Offset: 0x00228F58
+	// Token: 0x06005A40 RID: 23104 RVA: 0x0022C058 File Offset: 0x0022A258
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int GetChunkByteCount(long cullingCandidate)
 	{
@@ -745,14 +745,14 @@ public class RegionFileManager : WorldChunkCache
 		return this.GetChunkByteCount(num, num2);
 	}
 
-	// Token: 0x06005A21 RID: 23073 RVA: 0x0022AD7B File Offset: 0x00228F7B
+	// Token: 0x06005A41 RID: 23105 RVA: 0x0022C07B File Offset: 0x0022A27B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int GetChunkByteCount(int chunkX, int chunkZ)
 	{
 		return this.regionFileAccess.GetChunkByteCount(this.saveDirectory, chunkX, chunkZ);
 	}
 
-	// Token: 0x06005A22 RID: 23074 RVA: 0x0022AD90 File Offset: 0x00228F90
+	// Token: 0x06005A42 RID: 23106 RVA: 0x0022C090 File Offset: 0x0022A290
 	public void MainThreadCacheProtectedPositions()
 	{
 		if (!ThreadManager.IsMainThread())
@@ -817,7 +817,7 @@ public class RegionFileManager : WorldChunkCache
 		}
 	}
 
-	// Token: 0x06005A23 RID: 23075 RVA: 0x0022B17C File Offset: 0x0022937C
+	// Token: 0x06005A43 RID: 23107 RVA: 0x0022C47C File Offset: 0x0022A67C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateChunkProtectionLevels(EnumResetUnprotectedChunksGroupingMode _groupingMode = EnumResetUnprotectedChunksGroupingMode.GroupedPOIs)
 	{
@@ -892,7 +892,7 @@ public class RegionFileManager : WorldChunkCache
 		}
 	}
 
-	// Token: 0x06005A24 RID: 23076 RVA: 0x0022B440 File Offset: 0x00229640
+	// Token: 0x06005A44 RID: 23108 RVA: 0x0022C740 File Offset: 0x0022A940
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool DoSaveChunks()
 	{
@@ -1015,7 +1015,7 @@ public class RegionFileManager : WorldChunkCache
 		return true;
 	}
 
-	// Token: 0x06005A25 RID: 23077 RVA: 0x0022B87C File Offset: 0x00229A7C
+	// Token: 0x06005A45 RID: 23109 RVA: 0x0022CB7C File Offset: 0x0022AD7C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void AssertSafeToCallMultiBlockManager(string _context)
 	{
@@ -1025,7 +1025,7 @@ public class RegionFileManager : WorldChunkCache
 		}
 	}
 
-	// Token: 0x06005A26 RID: 23078 RVA: 0x0022B89C File Offset: 0x00229A9C
+	// Token: 0x06005A46 RID: 23110 RVA: 0x0022CB9C File Offset: 0x0022AD9C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int thread_SaveChunks(ThreadManager.ThreadInfo _taskInfo)
 	{
@@ -1052,7 +1052,7 @@ public class RegionFileManager : WorldChunkCache
 		return -1;
 	}
 
-	// Token: 0x06005A27 RID: 23079 RVA: 0x0022B90C File Offset: 0x00229B0C
+	// Token: 0x06005A47 RID: 23111 RVA: 0x0022CC0C File Offset: 0x0022AE0C
 	public override Chunk GetChunkSync(long _key)
 	{
 		Chunk chunk = null;
@@ -1139,7 +1139,7 @@ public class RegionFileManager : WorldChunkCache
 		return chunk;
 	}
 
-	// Token: 0x06005A28 RID: 23080 RVA: 0x0022BAE4 File Offset: 0x00229CE4
+	// Token: 0x06005A48 RID: 23112 RVA: 0x0022CDE4 File Offset: 0x0022AFE4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void cacheChunk(Chunk _chunk)
 	{
@@ -1186,14 +1186,14 @@ public class RegionFileManager : WorldChunkCache
 		MemoryPools.PoolChunks.FreeSync(_chunk);
 	}
 
-	// Token: 0x06005A29 RID: 23081 RVA: 0x0022BC38 File Offset: 0x00229E38
+	// Token: 0x06005A49 RID: 23113 RVA: 0x0022CF38 File Offset: 0x0022B138
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void startSavingTask()
 	{
 		this.saveThreadWaitHandle.Set();
 	}
 
-	// Token: 0x06005A2A RID: 23082 RVA: 0x0022BC46 File Offset: 0x00229E46
+	// Token: 0x06005A4A RID: 23114 RVA: 0x0022CF46 File Offset: 0x0022B146
 	public override bool AddChunkSync(Chunk _chunk, bool _bOmitCallbacks = false)
 	{
 		if (!GameManager.bSavingActive || _chunk.NeedsDecoration)
@@ -1208,7 +1208,7 @@ public class RegionFileManager : WorldChunkCache
 		return true;
 	}
 
-	// Token: 0x06005A2B RID: 23083 RVA: 0x0022BC7C File Offset: 0x00229E7C
+	// Token: 0x06005A4B RID: 23115 RVA: 0x0022CF7C File Offset: 0x0022B17C
 	public override bool ContainsChunkSync(long key)
 	{
 		if (base.ContainsChunkSync(key))
@@ -1230,7 +1230,7 @@ public class RegionFileManager : WorldChunkCache
 		return this.isChunkInSaveDir(key) || this.isChunkInLoadDir(key);
 	}
 
-	// Token: 0x06005A2C RID: 23084 RVA: 0x0022BCF4 File Offset: 0x00229EF4
+	// Token: 0x06005A4C RID: 23116 RVA: 0x0022CFF4 File Offset: 0x0022B1F4
 	public bool IsChunkSavedAndDormant(long key)
 	{
 		Dictionary<long, uint> dictionary = this.chunksInSaveDir;
@@ -1265,7 +1265,7 @@ public class RegionFileManager : WorldChunkCache
 		return flag2;
 	}
 
-	// Token: 0x06005A2D RID: 23085 RVA: 0x0022BD9C File Offset: 0x00229F9C
+	// Token: 0x06005A4D RID: 23117 RVA: 0x0022D09C File Offset: 0x0022B29C
 	public override void RemoveChunkSync(long key)
 	{
 		if (base.ContainsChunkSync(key))
@@ -1279,7 +1279,7 @@ public class RegionFileManager : WorldChunkCache
 		}
 	}
 
-	// Token: 0x06005A2E RID: 23086 RVA: 0x0022BDF4 File Offset: 0x00229FF4
+	// Token: 0x06005A4E RID: 23118 RVA: 0x0022D0F4 File Offset: 0x0022B2F4
 	public int MakePersistent(ChunkCluster _mainCache, bool _bSaveEvenIfUnchanged)
 	{
 		List<Chunk> list = new List<Chunk>();
@@ -1342,7 +1342,7 @@ public class RegionFileManager : WorldChunkCache
 		return list.Count;
 	}
 
-	// Token: 0x06005A2F RID: 23087 RVA: 0x0022BF78 File Offset: 0x0022A178
+	// Token: 0x06005A4F RID: 23119 RVA: 0x0022D278 File Offset: 0x0022B478
 	public void WaitSaveDone()
 	{
 		MicroStopwatch microStopwatch = new MicroStopwatch();
@@ -1374,14 +1374,14 @@ public class RegionFileManager : WorldChunkCache
 		}));
 	}
 
-	// Token: 0x06005A30 RID: 23088 RVA: 0x0022C068 File Offset: 0x0022A268
+	// Token: 0x06005A50 RID: 23120 RVA: 0x0022D368 File Offset: 0x0022B568
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isChunkInLoadDir(long _key)
 	{
 		return this.chunksInLoadDir.Contains(_key);
 	}
 
-	// Token: 0x06005A31 RID: 23089 RVA: 0x0022C078 File Offset: 0x0022A278
+	// Token: 0x06005A51 RID: 23121 RVA: 0x0022D378 File Offset: 0x0022B578
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isChunkInSaveDir(long _key)
 	{
@@ -1394,7 +1394,7 @@ public class RegionFileManager : WorldChunkCache
 		return flag2;
 	}
 
-	// Token: 0x06005A32 RID: 23090 RVA: 0x0022C0C0 File Offset: 0x0022A2C0
+	// Token: 0x06005A52 RID: 23122 RVA: 0x0022D3C0 File Offset: 0x0022B5C0
 	public virtual void SaveChunkSnapshot(Chunk _chunk, bool _saveIfUnchanged)
 	{
 		if (this.saveDirectory == null)
@@ -1417,7 +1417,7 @@ public class RegionFileManager : WorldChunkCache
 		this.startSavingTask();
 	}
 
-	// Token: 0x06005A33 RID: 23091 RVA: 0x0022C148 File Offset: 0x0022A348
+	// Token: 0x06005A53 RID: 23123 RVA: 0x0022D448 File Offset: 0x0022B648
 	public long[] GetAllChunkKeys()
 	{
 		HashSetLong hashSetLong = new HashSetLong();
@@ -1438,7 +1438,7 @@ public class RegionFileManager : WorldChunkCache
 		return array;
 	}
 
-	// Token: 0x06005A34 RID: 23092 RVA: 0x0022C230 File Offset: 0x0022A430
+	// Token: 0x06005A54 RID: 23124 RVA: 0x0022D530 File Offset: 0x0022B730
 	public HashSetLong GetUniqueChunkKeys(ChunkProtectionLevel excludedProtectionLevels)
 	{
 		HashSetLong hashSetLong = new HashSetLong();
@@ -1465,19 +1465,19 @@ public class RegionFileManager : WorldChunkCache
 		return hashSetLong;
 	}
 
-	// Token: 0x06005A35 RID: 23093 RVA: 0x0022C330 File Offset: 0x0022A530
+	// Token: 0x06005A55 RID: 23125 RVA: 0x0022D630 File Offset: 0x0022B830
 	public override void Clear()
 	{
 		base.Clear();
 	}
 
-	// Token: 0x06005A36 RID: 23094 RVA: 0x0022C338 File Offset: 0x0022A538
+	// Token: 0x06005A56 RID: 23126 RVA: 0x0022D638 File Offset: 0x0022B838
 	public void ClearCaches()
 	{
 		this.regionFileAccess.ClearCache();
 	}
 
-	// Token: 0x06005A37 RID: 23095 RVA: 0x0022C348 File Offset: 0x0022A548
+	// Token: 0x06005A57 RID: 23127 RVA: 0x0022D648 File Offset: 0x0022B848
 	public void RemoveChunks(ICollection<long> _chunks, bool _resetDecos = true, bool _optimizeFileLayouts = true)
 	{
 		if (_chunks.Count == 0)
@@ -1519,7 +1519,7 @@ public class RegionFileManager : WorldChunkCache
 		}
 	}
 
-	// Token: 0x06005A38 RID: 23096 RVA: 0x0022C494 File Offset: 0x0022A694
+	// Token: 0x06005A58 RID: 23128 RVA: 0x0022D794 File Offset: 0x0022B994
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ProcessChunkDeletionPackages()
 	{
@@ -1536,7 +1536,7 @@ public class RegionFileManager : WorldChunkCache
 		}
 	}
 
-	// Token: 0x06005A39 RID: 23097 RVA: 0x0022C554 File Offset: 0x0022A754
+	// Token: 0x06005A59 RID: 23129 RVA: 0x0022D854 File Offset: 0x0022BA54
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RemovePersistentDataForChunks(ICollection<long> _chunks)
 	{
@@ -1648,7 +1648,7 @@ public class RegionFileManager : WorldChunkCache
 		}
 	}
 
-	// Token: 0x06005A3A RID: 23098 RVA: 0x0022C9A8 File Offset: 0x0022ABA8
+	// Token: 0x06005A5A RID: 23130 RVA: 0x0022DCA8 File Offset: 0x0022BEA8
 	public void CheckPersistentData()
 	{
 		using (RegionFileManager.s_CheckPersistentData.Auto())
@@ -1705,7 +1705,7 @@ public class RegionFileManager : WorldChunkCache
 		}
 	}
 
-	// Token: 0x06005A3B RID: 23099 RVA: 0x0022CC90 File Offset: 0x0022AE90
+	// Token: 0x06005A5B RID: 23131 RVA: 0x0022DF90 File Offset: 0x0022C190
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ProcessPendingPersistentDataRemovals()
 	{
@@ -1726,7 +1726,7 @@ public class RegionFileManager : WorldChunkCache
 		}
 	}
 
-	// Token: 0x06005A3C RID: 23100 RVA: 0x0022CD24 File Offset: 0x0022AF24
+	// Token: 0x06005A5C RID: 23132 RVA: 0x0022E024 File Offset: 0x0022C224
 	public HashSetLong ResetAllChunks(ChunkProtectionLevel excludedProtectionLevels, EnumResetUnprotectedChunksGroupingMode _groupingMode = EnumResetUnprotectedChunksGroupingMode.GroupedPOIs)
 	{
 		object obj = this.saveLock;
@@ -1745,7 +1745,7 @@ public class RegionFileManager : WorldChunkCache
 		return hashSetLong;
 	}
 
-	// Token: 0x06005A3D RID: 23101 RVA: 0x0022CDA8 File Offset: 0x0022AFA8
+	// Token: 0x06005A5D RID: 23133 RVA: 0x0022E0A8 File Offset: 0x0022C2A8
 	public HashSetLong ResetRegion(int _regionX, int _regionZ, ChunkProtectionLevel excludedProtectionLevels, EnumResetUnprotectedChunksGroupingMode _groupingMode = EnumResetUnprotectedChunksGroupingMode.GroupedPOIs)
 	{
 		object obj = this.saveLock;
@@ -1779,7 +1779,7 @@ public class RegionFileManager : WorldChunkCache
 		return hashSetLong2;
 	}
 
-	// Token: 0x06005A3E RID: 23102 RVA: 0x0022CEC8 File Offset: 0x0022B0C8
+	// Token: 0x06005A5E RID: 23134 RVA: 0x0022E1C8 File Offset: 0x0022C3C8
 	public bool TryResetChunks(ICollection<long> _chunks, ChunkProtectionLevel _excludedProtectionLevels, out ChunkProtectionLevel _protectionLevels)
 	{
 		if (_chunks.Count == 0)
@@ -1811,7 +1811,7 @@ public class RegionFileManager : WorldChunkCache
 		return flag3;
 	}
 
-	// Token: 0x06005A3F RID: 23103 RVA: 0x0022CF98 File Offset: 0x0022B198
+	// Token: 0x06005A5F RID: 23135 RVA: 0x0022E298 File Offset: 0x0022C498
 	public void IterateChunkExpiryTimes(Action<long, ulong> action)
 	{
 		if (this.maxChunkAge < 0L)
@@ -1833,7 +1833,7 @@ public class RegionFileManager : WorldChunkCache
 		}
 	}
 
-	// Token: 0x06005A40 RID: 23104 RVA: 0x0022D054 File Offset: 0x0022B254
+	// Token: 0x06005A60 RID: 23136 RVA: 0x0022E354 File Offset: 0x0022C554
 	public void SaveChunkAgeDebugTexture(float rangeInDays)
 	{
 		float num = rangeInDays * 24f * 60f;
@@ -1889,7 +1889,7 @@ public class RegionFileManager : WorldChunkCache
 		global::UnityEngine.Object.Destroy(texture2D);
 	}
 
-	// Token: 0x06005A44 RID: 23108 RVA: 0x0022D3B3 File Offset: 0x0022B5B3
+	// Token: 0x06005A64 RID: 23140 RVA: 0x0022E6B3 File Offset: 0x0022C8B3
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void <CullExpiredChunks>g__UpdateResetRequest|88_0(long chunkKey, ChunkProtectionLevel protectionLevel)
@@ -1900,7 +1900,7 @@ public class RegionFileManager : WorldChunkCache
 		}
 	}
 
-	// Token: 0x06005A46 RID: 23110 RVA: 0x0022D3E4 File Offset: 0x0022B5E4
+	// Token: 0x06005A66 RID: 23142 RVA: 0x0022E6E4 File Offset: 0x0022C8E4
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public unsafe void <UpdateChunkProtectionLevels>g__EvaluateSingleChunkProtectionLevels|96_0()
@@ -1965,7 +1965,7 @@ public class RegionFileManager : WorldChunkCache
 		}
 	}
 
-	// Token: 0x06005A47 RID: 23111 RVA: 0x0022D758 File Offset: 0x0022B958
+	// Token: 0x06005A67 RID: 23143 RVA: 0x0022EA58 File Offset: 0x0022CC58
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void <UpdateChunkProtectionLevels>g__ProcessProtectedPositionList|96_1(List<Vector3i> centerPositions, int halfSize, ChunkProtectionLevel innerProtectionLevel, int margin, ChunkProtectionLevel marginProtectionLevel)
@@ -1976,7 +1976,7 @@ public class RegionFileManager : WorldChunkCache
 		}
 	}
 
-	// Token: 0x06005A48 RID: 23112 RVA: 0x0022D7AC File Offset: 0x0022B9AC
+	// Token: 0x06005A68 RID: 23144 RVA: 0x0022EAAC File Offset: 0x0022CCAC
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void <UpdateChunkProtectionLevels>g__AddChunksInWorldArea|96_2(Vector3i centerPos, int halfSize, ChunkProtectionLevel innerProtectionLevel, int margin, ChunkProtectionLevel marginProtectionLevel)
@@ -1996,7 +1996,7 @@ public class RegionFileManager : WorldChunkCache
 		}
 	}
 
-	// Token: 0x06005A49 RID: 23113 RVA: 0x0022D854 File Offset: 0x0022BA54
+	// Token: 0x06005A69 RID: 23145 RVA: 0x0022EB54 File Offset: 0x0022CD54
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void <UpdateChunkProtectionLevels>g__AddProtectionLevel|96_3(long chunkKey, ChunkProtectionLevel protectionLevel)
@@ -2027,7 +2027,7 @@ public class RegionFileManager : WorldChunkCache
 		}
 	}
 
-	// Token: 0x06005A4B RID: 23115 RVA: 0x0022D8DC File Offset: 0x0022BADC
+	// Token: 0x06005A6B RID: 23147 RVA: 0x0022EBDC File Offset: 0x0022CDDC
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void <RemoveChunks>g__RemoveChunk|118_0(long _key, bool _resetDecos)
@@ -2057,7 +2057,7 @@ public class RegionFileManager : WorldChunkCache
 		}
 	}
 
-	// Token: 0x06005A4E RID: 23118 RVA: 0x0022DA79 File Offset: 0x0022BC79
+	// Token: 0x06005A6E RID: 23150 RVA: 0x0022ED79 File Offset: 0x0022CF79
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static int <SaveChunkAgeDebugTexture>g__OrdinalProtectionLevel|127_0(ChunkProtectionLevel level)
@@ -2069,257 +2069,257 @@ public class RegionFileManager : WorldChunkCache
 		return 0;
 	}
 
-	// Token: 0x04004604 RID: 17924
+	// Token: 0x04004615 RID: 17941
 	public const int cProtectedLandClaimChunkMargin = 1;
 
-	// Token: 0x04004605 RID: 17925
+	// Token: 0x04004616 RID: 17942
 	public const int cProtectedBedrollChunkMargin = 1;
 
-	// Token: 0x04004606 RID: 17926
+	// Token: 0x04004617 RID: 17943
 	public const int cProtectedOfflinePlayerChunkMargin = 1;
 
-	// Token: 0x04004607 RID: 17927
+	// Token: 0x04004618 RID: 17944
 	public const int cProtectedDroppedBackpackChunkMargin = 1;
 
-	// Token: 0x04004608 RID: 17928
+	// Token: 0x04004619 RID: 17945
 	public const int cProtectedVehicleChunkMargin = 1;
 
-	// Token: 0x04004609 RID: 17929
+	// Token: 0x0400461A RID: 17946
 	public const int cProtectedQuestObjectiveMargin = 1;
 
-	// Token: 0x0400460A RID: 17930
-	public const int cProtectedSupplyCrateMargin = 1;
-
-	// Token: 0x0400460B RID: 17931
-	[PublicizedFrom(EAccessModifier.Private)]
-	public static readonly ProfilerMarker s_CullExpiredChunks = new ProfilerMarker("RegionFileManager.CullExpiredChunks");
-
-	// Token: 0x0400460C RID: 17932
-	[PublicizedFrom(EAccessModifier.Private)]
-	public static readonly ProfilerMarker s_RemoveChunk = new ProfilerMarker("RegionFileManager.RemoveChunk");
-
-	// Token: 0x0400460D RID: 17933
-	[PublicizedFrom(EAccessModifier.Private)]
-	public static readonly ProfilerMarker s_UpdateProtectionLevels = new ProfilerMarker("RegionFileManager.UpdateProtectionLevels");
-
-	// Token: 0x0400460E RID: 17934
-	[PublicizedFrom(EAccessModifier.Private)]
-	public static readonly ProfilerMarker s_SortCullingCandidates = new ProfilerMarker("RegionFileManager.SortCullingCandidates");
-
-	// Token: 0x0400460F RID: 17935
-	[PublicizedFrom(EAccessModifier.Private)]
-	public static readonly ProfilerMarker s_CollectBestCandidates = new ProfilerMarker("RegionFileManager.CollectBestCandidates");
-
-	// Token: 0x04004610 RID: 17936
-	[PublicizedFrom(EAccessModifier.Private)]
-	public static readonly ProfilerMarker s_ForceCullChunks = new ProfilerMarker("RegionFileManager.ForceCullChunks");
-
-	// Token: 0x04004611 RID: 17937
-	[PublicizedFrom(EAccessModifier.Private)]
-	public static readonly ProfilerMarker s_ComputeChunkGroups = new ProfilerMarker("RegionFileManager.ComputeChunkGroups");
-
-	// Token: 0x04004612 RID: 17938
-	[PublicizedFrom(EAccessModifier.Private)]
-	public static readonly ProfilerMarker s_AddGroupedChunks = new ProfilerMarker("RegionFileManager.AddGroupedChunks");
-
-	// Token: 0x04004613 RID: 17939
-	[PublicizedFrom(EAccessModifier.Private)]
-	public static readonly ProfilerMarker s_RemoveGroupedChunks = new ProfilerMarker("RegionFileManager.RemoveGroupedChunks");
-
-	// Token: 0x04004614 RID: 17940
-	[PublicizedFrom(EAccessModifier.Private)]
-	public static readonly ProfilerMarker s_UpdateGroupTimestamps = new ProfilerMarker("RegionFileManager.UpdateGrouptimestamps");
-
-	// Token: 0x04004615 RID: 17941
-	[PublicizedFrom(EAccessModifier.Private)]
-	public static readonly ProfilerMarker s_ProcessPersistentDataRemovals = new ProfilerMarker("RegionFileManager.ProcessPendingPersistentDataRemovals");
-
-	// Token: 0x04004616 RID: 17942
-	[PublicizedFrom(EAccessModifier.Private)]
-	public static readonly ProfilerMarker s_CheckPersistentData = new ProfilerMarker("RegionFileManager.CheckPersistentData");
-
-	// Token: 0x04004617 RID: 17943
-	[PublicizedFrom(EAccessModifier.Private)]
-	public static readonly ProfilerCounterValue<long> s_RegionDataSize = new ProfilerCounterValue<long>(ProfilerCategory.Scripts, "Saved Region Data Size", ProfilerMarkerDataUnit.Bytes, ProfilerCounterOptions.FlushOnEndOfFrame);
-
-	// Token: 0x04004618 RID: 17944
-	[PublicizedFrom(EAccessModifier.Private)]
-	public static readonly ProfilerCounterValue<int> s_ProtectedChunkCount = new ProfilerCounterValue<int>(ProfilerCategory.Scripts, "Protected Chunks", ProfilerMarkerDataUnit.Count, ProfilerCounterOptions.FlushOnEndOfFrame);
-
-	// Token: 0x04004619 RID: 17945
-	public const string pendingResetsFileName = "PendingResets.7pr";
-
-	// Token: 0x0400461A RID: 17946
-	public const string cChunkFileExt = ".ttc";
-
 	// Token: 0x0400461B RID: 17947
-	[PublicizedFrom(EAccessModifier.Private)]
-	public const int cMaxChunksToCull = 10000;
+	public const int cProtectedSupplyCrateMargin = 1;
 
 	// Token: 0x0400461C RID: 17948
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const int cMinimumByteAllowance = 20971520;
+	public static readonly ProfilerMarker s_CullExpiredChunks = new ProfilerMarker("RegionFileManager.CullExpiredChunks");
 
 	// Token: 0x0400461D RID: 17949
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const long cHeadroomBytes = 5242880L;
+	public static readonly ProfilerMarker s_RemoveChunk = new ProfilerMarker("RegionFileManager.RemoveChunk");
 
 	// Token: 0x0400461E RID: 17950
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static IRegionFilePlatformFactory platformFactory = RegionFilePlatform.CreateFactory();
+	public static readonly ProfilerMarker s_UpdateProtectionLevels = new ProfilerMarker("RegionFileManager.UpdateProtectionLevels");
 
 	// Token: 0x0400461F RID: 17951
-	public static readonly IRegionFileDebugUtil DebugUtil = RegionFileManager.platformFactory.CreateDebugUtil();
+	[PublicizedFrom(EAccessModifier.Private)]
+	public static readonly ProfilerMarker s_SortCullingCandidates = new ProfilerMarker("RegionFileManager.SortCullingCandidates");
 
 	// Token: 0x04004620 RID: 17952
 	[PublicizedFrom(EAccessModifier.Private)]
-	public RegionFileAccessAbstract regionFileAccess;
+	public static readonly ProfilerMarker s_CollectBestCandidates = new ProfilerMarker("RegionFileManager.CollectBestCandidates");
 
 	// Token: 0x04004621 RID: 17953
 	[PublicizedFrom(EAccessModifier.Private)]
-	public string saveDirectory;
+	public static readonly ProfilerMarker s_ForceCullChunks = new ProfilerMarker("RegionFileManager.ForceCullChunks");
 
 	// Token: 0x04004622 RID: 17954
 	[PublicizedFrom(EAccessModifier.Private)]
-	public string loadDirectory;
+	public static readonly ProfilerMarker s_ComputeChunkGroups = new ProfilerMarker("RegionFileManager.ComputeChunkGroups");
 
 	// Token: 0x04004623 RID: 17955
 	[PublicizedFrom(EAccessModifier.Private)]
-	public int maxChunksInCache;
+	public static readonly ProfilerMarker s_AddGroupedChunks = new ProfilerMarker("RegionFileManager.AddGroupedChunks");
 
 	// Token: 0x04004624 RID: 17956
 	[PublicizedFrom(EAccessModifier.Private)]
-	public long maxChunkAge = -1L;
+	public static readonly ProfilerMarker s_RemoveGroupedChunks = new ProfilerMarker("RegionFileManager.RemoveGroupedChunks");
 
 	// Token: 0x04004625 RID: 17957
 	[PublicizedFrom(EAccessModifier.Private)]
-	public long maxBytes = -1L;
+	public static readonly ProfilerMarker s_UpdateGroupTimestamps = new ProfilerMarker("RegionFileManager.UpdateGrouptimestamps");
 
 	// Token: 0x04004626 RID: 17958
 	[PublicizedFrom(EAccessModifier.Private)]
-	public List<long> chunksInLocalCache = new List<long>();
+	public static readonly ProfilerMarker s_ProcessPersistentDataRemovals = new ProfilerMarker("RegionFileManager.ProcessPendingPersistentDataRemovals");
 
 	// Token: 0x04004627 RID: 17959
 	[PublicizedFrom(EAccessModifier.Private)]
-	public HashSetLong chunksInLoadDir = new HashSetLong();
+	public static readonly ProfilerMarker s_CheckPersistentData = new ProfilerMarker("RegionFileManager.CheckPersistentData");
 
 	// Token: 0x04004628 RID: 17960
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Dictionary<long, uint> chunksInSaveDir;
+	public static readonly ProfilerCounterValue<long> s_RegionDataSize = new ProfilerCounterValue<long>(ProfilerCategory.Scripts, "Saved Region Data Size", ProfilerMarkerDataUnit.Bytes, ProfilerCounterOptions.FlushOnEndOfFrame);
 
 	// Token: 0x04004629 RID: 17961
 	[PublicizedFrom(EAccessModifier.Private)]
-	public volatile bool cullChunklessDataPending;
+	public static readonly ProfilerCounterValue<int> s_ProtectedChunkCount = new ProfilerCounterValue<int>(ProfilerCategory.Scripts, "Protected Chunks", ProfilerMarkerDataUnit.Count, ProfilerCounterOptions.FlushOnEndOfFrame);
 
 	// Token: 0x0400462A RID: 17962
-	[PublicizedFrom(EAccessModifier.Private)]
-	public List<long> expiredChunks = new List<long>(10000);
+	public const string pendingResetsFileName = "PendingResets.7pr";
 
 	// Token: 0x0400462B RID: 17963
-	[PublicizedFrom(EAccessModifier.Private)]
-	public List<long> resetRequestedChunks = new List<long>();
+	public const string cChunkFileExt = ".ttc";
 
 	// Token: 0x0400462C RID: 17964
 	[PublicizedFrom(EAccessModifier.Private)]
-	public HashSet<long> persistentDataRemovalsRequestedChunks = new HashSet<long>();
+	public const int cMaxChunksToCull = 10000;
 
 	// Token: 0x0400462D RID: 17965
 	[PublicizedFrom(EAccessModifier.Private)]
-	public bool protectionLevelsDirty = true;
+	public const int cMinimumByteAllowance = 20971520;
 
 	// Token: 0x0400462E RID: 17966
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Dictionary<long, ChunkProtectionLevel> chunkProtectionLevels = new Dictionary<long, ChunkProtectionLevel>();
+	public const long cHeadroomBytes = 5242880L;
 
 	// Token: 0x0400462F RID: 17967
 	[PublicizedFrom(EAccessModifier.Private)]
-	public List<KeyValuePair<long, ulong>> sortedCullingCandidates = new List<KeyValuePair<long, ulong>>();
+	public static IRegionFilePlatformFactory platformFactory = RegionFilePlatform.CreateFactory();
 
 	// Token: 0x04004630 RID: 17968
-	[PublicizedFrom(EAccessModifier.Private)]
-	public Dictionary<int, HashSetLong> chunksByTraderID = new Dictionary<int, HashSetLong>();
+	public static readonly IRegionFileDebugUtil DebugUtil = RegionFileManager.platformFactory.CreateDebugUtil();
 
 	// Token: 0x04004631 RID: 17969
 	[PublicizedFrom(EAccessModifier.Private)]
-	public LongSetGroups chunkGroups = new LongSetGroups();
+	public RegionFileAccessAbstract regionFileAccess;
 
 	// Token: 0x04004632 RID: 17970
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Dictionary<LongSetGroups.Group, uint> groupTimestamps = new Dictionary<LongSetGroups.Group, uint>();
+	public string saveDirectory;
 
 	// Token: 0x04004633 RID: 17971
 	[PublicizedFrom(EAccessModifier.Private)]
-	public bool groupTimestampsDirty;
+	public string loadDirectory;
 
 	// Token: 0x04004634 RID: 17972
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Dictionary<LongSetGroups.Group, ChunkProtectionLevel> groupProtectionLevels = new Dictionary<LongSetGroups.Group, ChunkProtectionLevel>();
+	public int maxChunksInCache;
 
 	// Token: 0x04004635 RID: 17973
 	[PublicizedFrom(EAccessModifier.Private)]
-	public HashSet<LongSetGroups.Group> processedChunkGroups = new HashSet<LongSetGroups.Group>();
+	public long maxChunkAge = -1L;
 
 	// Token: 0x04004636 RID: 17974
 	[PublicizedFrom(EAccessModifier.Private)]
-	public List<NetPackageDeleteChunkData> pendingChunkDeletionPackages = new List<NetPackageDeleteChunkData>();
+	public long maxBytes = -1L;
 
 	// Token: 0x04004637 RID: 17975
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Dictionary<long, Chunk> chunksToSave = new Dictionary<long, Chunk>();
+	public List<long> chunksInLocalCache = new List<long>();
 
 	// Token: 0x04004638 RID: 17976
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Dictionary<long, IRegionFileChunkSnapshot> chunkMemoryStreamsToSave = new Dictionary<long, IRegionFileChunkSnapshot>();
+	public HashSetLong chunksInLoadDir = new HashSetLong();
 
 	// Token: 0x04004639 RID: 17977
 	[PublicizedFrom(EAccessModifier.Private)]
-	public IRegionFileChunkSnapshotUtil snapshotUtil;
+	public Dictionary<long, uint> chunksInSaveDir;
+
+	// Token: 0x0400463A RID: 17978
+	[PublicizedFrom(EAccessModifier.Private)]
+	public volatile bool cullChunklessDataPending;
 
 	// Token: 0x0400463B RID: 17979
 	[PublicizedFrom(EAccessModifier.Private)]
-	public List<Chunk> chunksToUnloadLater = new List<Chunk>();
+	public List<long> expiredChunks = new List<long>(10000);
 
 	// Token: 0x0400463C RID: 17980
 	[PublicizedFrom(EAccessModifier.Private)]
-	public AutoResetEvent saveThreadWaitHandle = new AutoResetEvent(false);
+	public List<long> resetRequestedChunks = new List<long>();
 
 	// Token: 0x0400463D RID: 17981
 	[PublicizedFrom(EAccessModifier.Private)]
-	public bool bSaveOnChunkDrop;
+	public HashSet<long> persistentDataRemovalsRequestedChunks = new HashSet<long>();
 
 	// Token: 0x0400463E RID: 17982
 	[PublicizedFrom(EAccessModifier.Private)]
-	public long chunkKeyCurrentlySaved = long.MaxValue;
+	public bool protectionLevelsDirty = true;
 
 	// Token: 0x0400463F RID: 17983
 	[PublicizedFrom(EAccessModifier.Private)]
-	public ThreadManager.ThreadInfo taskInfoThreadSaveChunks;
+	public Dictionary<long, ChunkProtectionLevel> chunkProtectionLevels = new Dictionary<long, ChunkProtectionLevel>();
+
+	// Token: 0x04004640 RID: 17984
+	[PublicizedFrom(EAccessModifier.Private)]
+	public List<KeyValuePair<long, ulong>> sortedCullingCandidates = new List<KeyValuePair<long, ulong>>();
 
 	// Token: 0x04004641 RID: 17985
 	[PublicizedFrom(EAccessModifier.Private)]
-	public List<PrefabInstance> dynamicPrefabsBuffer = new List<PrefabInstance>();
+	public Dictionary<int, HashSetLong> chunksByTraderID = new Dictionary<int, HashSetLong>();
 
 	// Token: 0x04004642 RID: 17986
 	[PublicizedFrom(EAccessModifier.Private)]
-	public volatile bool bSaveRunning = true;
+	public LongSetGroups chunkGroups = new LongSetGroups();
 
 	// Token: 0x04004643 RID: 17987
 	[PublicizedFrom(EAccessModifier.Private)]
-	public readonly RegionFileManager.ProtectedPositionCache ppdPositionCache = new RegionFileManager.ProtectedPositionCache();
+	public Dictionary<LongSetGroups.Group, uint> groupTimestamps = new Dictionary<LongSetGroups.Group, uint>();
 
 	// Token: 0x04004644 RID: 17988
 	[PublicizedFrom(EAccessModifier.Private)]
-	public int thread_SaveChunks_SleepCount;
+	public bool groupTimestampsDirty;
 
 	// Token: 0x04004645 RID: 17989
 	[PublicizedFrom(EAccessModifier.Private)]
+	public Dictionary<LongSetGroups.Group, ChunkProtectionLevel> groupProtectionLevels = new Dictionary<LongSetGroups.Group, ChunkProtectionLevel>();
+
+	// Token: 0x04004646 RID: 17990
+	[PublicizedFrom(EAccessModifier.Private)]
+	public HashSet<LongSetGroups.Group> processedChunkGroups = new HashSet<LongSetGroups.Group>();
+
+	// Token: 0x04004647 RID: 17991
+	[PublicizedFrom(EAccessModifier.Private)]
+	public List<NetPackageDeleteChunkData> pendingChunkDeletionPackages = new List<NetPackageDeleteChunkData>();
+
+	// Token: 0x04004648 RID: 17992
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Dictionary<long, Chunk> chunksToSave = new Dictionary<long, Chunk>();
+
+	// Token: 0x04004649 RID: 17993
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Dictionary<long, IRegionFileChunkSnapshot> chunkMemoryStreamsToSave = new Dictionary<long, IRegionFileChunkSnapshot>();
+
+	// Token: 0x0400464A RID: 17994
+	[PublicizedFrom(EAccessModifier.Private)]
+	public IRegionFileChunkSnapshotUtil snapshotUtil;
+
+	// Token: 0x0400464C RID: 17996
+	[PublicizedFrom(EAccessModifier.Private)]
+	public List<Chunk> chunksToUnloadLater = new List<Chunk>();
+
+	// Token: 0x0400464D RID: 17997
+	[PublicizedFrom(EAccessModifier.Private)]
+	public AutoResetEvent saveThreadWaitHandle = new AutoResetEvent(false);
+
+	// Token: 0x0400464E RID: 17998
+	[PublicizedFrom(EAccessModifier.Private)]
+	public bool bSaveOnChunkDrop;
+
+	// Token: 0x0400464F RID: 17999
+	[PublicizedFrom(EAccessModifier.Private)]
+	public long chunkKeyCurrentlySaved = long.MaxValue;
+
+	// Token: 0x04004650 RID: 18000
+	[PublicizedFrom(EAccessModifier.Private)]
+	public ThreadManager.ThreadInfo taskInfoThreadSaveChunks;
+
+	// Token: 0x04004652 RID: 18002
+	[PublicizedFrom(EAccessModifier.Private)]
+	public List<PrefabInstance> dynamicPrefabsBuffer = new List<PrefabInstance>();
+
+	// Token: 0x04004653 RID: 18003
+	[PublicizedFrom(EAccessModifier.Private)]
+	public volatile bool bSaveRunning = true;
+
+	// Token: 0x04004654 RID: 18004
+	[PublicizedFrom(EAccessModifier.Private)]
+	public readonly RegionFileManager.ProtectedPositionCache ppdPositionCache = new RegionFileManager.ProtectedPositionCache();
+
+	// Token: 0x04004655 RID: 18005
+	[PublicizedFrom(EAccessModifier.Private)]
+	public int thread_SaveChunks_SleepCount;
+
+	// Token: 0x04004656 RID: 18006
+	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly object saveLock = new object();
 
-	// Token: 0x02000BBB RID: 3003
+	// Token: 0x02000BBC RID: 3004
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class ProtectedPositionCache
 	{
-		// Token: 0x06005A4F RID: 23119 RVA: 0x0022DAA0 File Offset: 0x0022BCA0
+		// Token: 0x06005A6F RID: 23151 RVA: 0x0022EDA0 File Offset: 0x0022CFA0
 		public void ClearAll()
 		{
 			this.bedrolls.Clear();
@@ -2333,31 +2333,31 @@ public class RegionFileManager : WorldChunkCache
 			this.supplyCrates.Clear();
 		}
 
-		// Token: 0x04004646 RID: 17990
+		// Token: 0x04004657 RID: 18007
 		public readonly List<Vector3i> bedrolls = new List<Vector3i>();
 
-		// Token: 0x04004647 RID: 17991
+		// Token: 0x04004658 RID: 18008
 		public readonly List<Vector3i> lpBlocks = new List<Vector3i>();
 
-		// Token: 0x04004648 RID: 17992
+		// Token: 0x04004659 RID: 18009
 		public readonly List<Vector3i> offlinePlayers = new List<Vector3i>();
 
-		// Token: 0x04004649 RID: 17993
+		// Token: 0x0400465A RID: 18010
 		public readonly List<Vector3i> backpacks = new List<Vector3i>();
 
-		// Token: 0x0400464A RID: 17994
+		// Token: 0x0400465B RID: 18011
 		public readonly List<Vector3i> quests = new List<Vector3i>();
 
-		// Token: 0x0400464B RID: 17995
+		// Token: 0x0400465C RID: 18012
 		public readonly List<Vector3i> vendingMachines = new List<Vector3i>();
 
-		// Token: 0x0400464C RID: 17996
+		// Token: 0x0400465D RID: 18013
 		public readonly List<Vector3i> vehicles = new List<Vector3i>();
 
-		// Token: 0x0400464D RID: 17997
+		// Token: 0x0400465E RID: 18014
 		public readonly List<Vector3i> drones = new List<Vector3i>();
 
-		// Token: 0x0400464E RID: 17998
+		// Token: 0x0400465F RID: 18015
 		public readonly List<Vector3i> supplyCrates = new List<Vector3i>();
 	}
 }

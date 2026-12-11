@@ -6,7 +6,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockPlacementPineLeaves : BlockPlacement
 {
-	// Token: 0x06000642 RID: 1602 RVA: 0x0002C6FC File Offset: 0x0002A8FC
+	// Token: 0x06000647 RID: 1607 RVA: 0x0002C68C File Offset: 0x0002A88C
 	public override BlockPlacement.Result OnPlaceBlock(BlockPlacement.EnumPlacement _placement, BlockPlacement.EnumRotationMode _mode, int _localRot, WorldBase _world, BlockValue _blockValue, PropTransform _propTransform, HitInfoDetails _hitInfo, Vector3 _entityPos)
 	{
 		if (_mode != BlockPlacement.EnumRotationMode.Auto)

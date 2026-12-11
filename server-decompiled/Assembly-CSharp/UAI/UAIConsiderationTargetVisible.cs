@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace UAI
 {
-	// Token: 0x020017D9 RID: 6105
+	// Token: 0x020017E9 RID: 6121
 	[Preserve]
 	public class UAIConsiderationTargetVisible : UAIConsiderationBase
 	{
-		// Token: 0x0600BCC5 RID: 48325 RVA: 0x0045E3C4 File Offset: 0x0045C5C4
+		// Token: 0x0600BD2B RID: 48427 RVA: 0x00461458 File Offset: 0x0045F658
 		public override float GetScore(Context _context, object target)
 		{
 			EntityAlive entityAlive = UAIUtils.ConvertToEntityAlive(target);

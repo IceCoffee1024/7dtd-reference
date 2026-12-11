@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000819 RID: 2073
+// Token: 0x0200081A RID: 2074
 [Preserve]
 public class NetPackageMinEventFire : NetPackage
 {
-	// Token: 0x06003CC5 RID: 15557 RVA: 0x00184793 File Offset: 0x00182993
+	// Token: 0x06003CE4 RID: 15588 RVA: 0x0018503F File Offset: 0x0018323F
 	public NetPackageMinEventFire Setup(int _selfEntityID, int _otherEntityID, MinEventTypes _eventType, ItemValue _itemValue)
 	{
 		this.selfEntityID = _selfEntityID;
@@ -16,7 +16,7 @@ public class NetPackageMinEventFire : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003CC6 RID: 15558 RVA: 0x001847BA File Offset: 0x001829BA
+	// Token: 0x06003CE5 RID: 15589 RVA: 0x00185066 File Offset: 0x00183266
 	public NetPackageMinEventFire Setup(int _selfEntityID, int _otherEntityID, MinEventTypes _eventType, BlockValue _blockValue)
 	{
 		this.selfEntityID = _selfEntityID;
@@ -27,7 +27,7 @@ public class NetPackageMinEventFire : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003CC7 RID: 15559 RVA: 0x001847E4 File Offset: 0x001829E4
+	// Token: 0x06003CE6 RID: 15590 RVA: 0x00185090 File Offset: 0x00183290
 	public override void read(PooledBinaryReader _br)
 	{
 		this.selfEntityID = _br.ReadInt32();
@@ -45,7 +45,7 @@ public class NetPackageMinEventFire : NetPackage
 		this.itemValue = ItemValue.None;
 	}
 
-	// Token: 0x06003CC8 RID: 15560 RVA: 0x00184868 File Offset: 0x00182A68
+	// Token: 0x06003CE7 RID: 15591 RVA: 0x00185114 File Offset: 0x00183314
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -61,7 +61,7 @@ public class NetPackageMinEventFire : NetPackage
 		_bw.Write(this.blockValue.rawData);
 	}
 
-	// Token: 0x06003CC9 RID: 15561 RVA: 0x001848D4 File Offset: 0x00182AD4
+	// Token: 0x06003CE8 RID: 15592 RVA: 0x00185180 File Offset: 0x00183380
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -79,8 +79,8 @@ public class NetPackageMinEventFire : NetPackage
 		}
 	}
 
-	// Token: 0x1700067E RID: 1662
-	// (get) Token: 0x06003CCA RID: 15562 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x1700067D RID: 1661
+	// (get) Token: 0x06003CE9 RID: 15593 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -89,36 +89,36 @@ public class NetPackageMinEventFire : NetPackage
 		}
 	}
 
-	// Token: 0x0400315A RID: 12634
+	// Token: 0x0400316C RID: 12652
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int selfEntityID;
 
-	// Token: 0x0400315B RID: 12635
+	// Token: 0x0400316D RID: 12653
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int otherEntityID;
 
-	// Token: 0x0400315C RID: 12636
+	// Token: 0x0400316E RID: 12654
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MinEventTypes eventType;
 
-	// Token: 0x0400315D RID: 12637
+	// Token: 0x0400316F RID: 12655
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemValue itemValue;
 
-	// Token: 0x0400315E RID: 12638
+	// Token: 0x04003170 RID: 12656
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockValue blockValue;
 
-	// Token: 0x0400315F RID: 12639
+	// Token: 0x04003171 RID: 12657
 	[PublicizedFrom(EAccessModifier.Private)]
 	public NetPackageMinEventFire.EventPackageTypes eventPackageType;
 
-	// Token: 0x0200081A RID: 2074
+	// Token: 0x0200081B RID: 2075
 	public enum EventPackageTypes
 	{
-		// Token: 0x04003161 RID: 12641
+		// Token: 0x04003173 RID: 12659
 		ItemEvent,
-		// Token: 0x04003162 RID: 12642
+		// Token: 0x04003174 RID: 12660
 		BlockEvent
 	}
 }

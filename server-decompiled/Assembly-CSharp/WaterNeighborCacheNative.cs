@@ -2,10 +2,10 @@
 using Unity.Collections.LowLevel.Unsafe;
 using Unity.Mathematics;
 
-// Token: 0x02000CE6 RID: 3302
+// Token: 0x02000CE7 RID: 3303
 public struct WaterNeighborCacheNative
 {
-	// Token: 0x060064BF RID: 25791 RVA: 0x0027A0E0 File Offset: 0x002782E0
+	// Token: 0x060064E0 RID: 25824 RVA: 0x0027B458 File Offset: 0x00279658
 	public static WaterNeighborCacheNative InitializeCache(UnsafeParallelHashMap<ChunkKey, WaterDataHandle> _handles)
 	{
 		return new WaterNeighborCacheNative
@@ -14,14 +14,14 @@ public struct WaterNeighborCacheNative
 		};
 	}
 
-	// Token: 0x060064C0 RID: 25792 RVA: 0x0027A0FE File Offset: 0x002782FE
+	// Token: 0x060064E1 RID: 25825 RVA: 0x0027B476 File Offset: 0x00279676
 	public void SetChunk(ChunkKey _chunk)
 	{
 		this.chunkKey = _chunk;
 		this.center = this.waterDataHandles[_chunk];
 	}
 
-	// Token: 0x060064C1 RID: 25793 RVA: 0x0027A119 File Offset: 0x00278319
+	// Token: 0x060064E2 RID: 25826 RVA: 0x0027B491 File Offset: 0x00279691
 	public void SetVoxel(int _x, int _y, int _z)
 	{
 		this.voxelX = _x;
@@ -29,7 +29,7 @@ public struct WaterNeighborCacheNative
 		this.voxelZ = _z;
 	}
 
-	// Token: 0x060064C2 RID: 25794 RVA: 0x0027A130 File Offset: 0x00278330
+	// Token: 0x060064E3 RID: 25827 RVA: 0x0027B4A8 File Offset: 0x002796A8
 	public bool TryGetNeighbor(int2 _xzOffset, out ChunkKey _chunkKey, out WaterDataHandle _dataHandle, out int _x, out int _y, out int _z)
 	{
 		_x = this.voxelX + _xzOffset.x;
@@ -57,34 +57,34 @@ public struct WaterNeighborCacheNative
 		return false;
 	}
 
-	// Token: 0x04004E96 RID: 20118
+	// Token: 0x04004EA9 RID: 20137
 	public static readonly int2 X_NEG = new int2(-1, 0);
 
-	// Token: 0x04004E97 RID: 20119
+	// Token: 0x04004EAA RID: 20138
 	public static readonly int2 X_POS = new int2(1, 0);
 
-	// Token: 0x04004E98 RID: 20120
+	// Token: 0x04004EAB RID: 20139
 	public static readonly int2 Z_NEG = new int2(0, -1);
 
-	// Token: 0x04004E99 RID: 20121
+	// Token: 0x04004EAC RID: 20140
 	public static readonly int2 Z_POS = new int2(0, 1);
 
-	// Token: 0x04004E9A RID: 20122
+	// Token: 0x04004EAD RID: 20141
 	[PublicizedFrom(EAccessModifier.Private)]
 	public UnsafeParallelHashMap<ChunkKey, WaterDataHandle> waterDataHandles;
 
-	// Token: 0x04004E9B RID: 20123
+	// Token: 0x04004EAE RID: 20142
 	public ChunkKey chunkKey;
 
-	// Token: 0x04004E9C RID: 20124
+	// Token: 0x04004EAF RID: 20143
 	public int voxelX;
 
-	// Token: 0x04004E9D RID: 20125
+	// Token: 0x04004EB0 RID: 20144
 	public int voxelY;
 
-	// Token: 0x04004E9E RID: 20126
+	// Token: 0x04004EB1 RID: 20145
 	public int voxelZ;
 
-	// Token: 0x04004E9F RID: 20127
+	// Token: 0x04004EB2 RID: 20146
 	public WaterDataHandle center;
 }

@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02000573 RID: 1395
+// Token: 0x02000572 RID: 1394
 public class BackgroundMusicMono : SingletonMonoBehaviour<BackgroundMusicMono>
 {
-	// Token: 0x06002CE7 RID: 11495 RVA: 0x0012004C File Offset: 0x0011E24C
+	// Token: 0x06002CF8 RID: 11512 RVA: 0x001201DC File Offset: 0x0011E3DC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Start()
 	{
@@ -25,7 +25,7 @@ public class BackgroundMusicMono : SingletonMonoBehaviour<BackgroundMusicMono>
 		this.Play(BackgroundMusicMono.MusicTrack.BackgroundMusic);
 	}
 
-	// Token: 0x06002CE8 RID: 11496 RVA: 0x001200D8 File Offset: 0x0011E2D8
+	// Token: 0x06002CF9 RID: 11513 RVA: 0x00120268 File Offset: 0x0011E468
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Update()
 	{
@@ -44,7 +44,7 @@ public class BackgroundMusicMono : SingletonMonoBehaviour<BackgroundMusicMono>
 		this.activeTracks.RemoveWhere((BackgroundMusicMono.MusicTrack activeTrack) => !this.UpdateTrack(activeTrack));
 	}
 
-	// Token: 0x06002CE9 RID: 11497 RVA: 0x00120144 File Offset: 0x0011E344
+	// Token: 0x06002CFA RID: 11514 RVA: 0x001202D4 File Offset: 0x0011E4D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void AddMusicTrack(BackgroundMusicMono.MusicTrack musicTrack, AudioClip audioClip)
 	{
@@ -60,7 +60,7 @@ public class BackgroundMusicMono : SingletonMonoBehaviour<BackgroundMusicMono>
 		this.musicTrackStates.Add(musicTrack, new BackgroundMusicMono.MusicTrackState(audioSource));
 	}
 
-	// Token: 0x06002CEA RID: 11498 RVA: 0x001201A3 File Offset: 0x0011E3A3
+	// Token: 0x06002CFB RID: 11515 RVA: 0x00120333 File Offset: 0x0011E533
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Play(BackgroundMusicMono.MusicTrack musicTrack)
 	{
@@ -72,7 +72,7 @@ public class BackgroundMusicMono : SingletonMonoBehaviour<BackgroundMusicMono>
 		this.activeTracks.Add(musicTrack);
 	}
 
-	// Token: 0x06002CEB RID: 11499 RVA: 0x001201C4 File Offset: 0x0011E3C4
+	// Token: 0x06002CFC RID: 11516 RVA: 0x00120354 File Offset: 0x0011E554
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool UpdateTrack(BackgroundMusicMono.MusicTrack activeTrack)
 	{
@@ -110,57 +110,57 @@ public class BackgroundMusicMono : SingletonMonoBehaviour<BackgroundMusicMono>
 		return flag;
 	}
 
-	// Token: 0x04002360 RID: 9056
+	// Token: 0x04002365 RID: 9061
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float secondsToFadeOut = 3f;
 
-	// Token: 0x04002361 RID: 9057
+	// Token: 0x04002366 RID: 9062
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float secondsToFadeIn = 3f;
 
-	// Token: 0x04002362 RID: 9058
+	// Token: 0x04002367 RID: 9063
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly EnumDictionary<BackgroundMusicMono.MusicTrack, BackgroundMusicMono.MusicTrackState> musicTrackStates = new EnumDictionary<BackgroundMusicMono.MusicTrack, BackgroundMusicMono.MusicTrackState>();
 
-	// Token: 0x04002363 RID: 9059
+	// Token: 0x04002368 RID: 9064
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly HashSet<BackgroundMusicMono.MusicTrack> activeTracks = new HashSet<BackgroundMusicMono.MusicTrack>();
 
-	// Token: 0x04002364 RID: 9060
+	// Token: 0x04002369 RID: 9065
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public BackgroundMusicMono.MusicTrack currentlyPlaying;
 
-	// Token: 0x02000574 RID: 1396
+	// Token: 0x02000573 RID: 1395
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum MusicTrack
 	{
-		// Token: 0x04002366 RID: 9062
+		// Token: 0x0400236B RID: 9067
 		None,
-		// Token: 0x04002367 RID: 9063
+		// Token: 0x0400236C RID: 9068
 		BackgroundMusic,
-		// Token: 0x04002368 RID: 9064
+		// Token: 0x0400236D RID: 9069
 		CreditsSong
 	}
 
-	// Token: 0x02000575 RID: 1397
+	// Token: 0x02000574 RID: 1396
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class MusicTrackState
 	{
-		// Token: 0x06002CEE RID: 11502 RVA: 0x0012029A File Offset: 0x0011E49A
+		// Token: 0x06002CFF RID: 11519 RVA: 0x0012042A File Offset: 0x0011E62A
 		public MusicTrackState(AudioSource audioSource)
 		{
 			this.AudioSource = audioSource;
 		}
 
-		// Token: 0x04002369 RID: 9065
+		// Token: 0x0400236E RID: 9070
 		public readonly AudioSource AudioSource;
 
-		// Token: 0x0400236A RID: 9066
+		// Token: 0x0400236F RID: 9071
 		public float CurrentVolume;
 	}
 }

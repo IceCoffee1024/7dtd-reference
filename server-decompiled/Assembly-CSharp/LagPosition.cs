@@ -4,13 +4,13 @@ using UnityEngine;
 // Token: 0x0200004F RID: 79
 public class LagPosition : MonoBehaviour
 {
-	// Token: 0x060001A5 RID: 421 RVA: 0x00010076 File Offset: 0x0000E276
+	// Token: 0x060001A4 RID: 420 RVA: 0x0000FEAA File Offset: 0x0000E0AA
 	public void OnRepositionEnd()
 	{
 		this.Interpolate(1000f);
 	}
 
-	// Token: 0x060001A6 RID: 422 RVA: 0x00010084 File Offset: 0x0000E284
+	// Token: 0x060001A5 RID: 421 RVA: 0x0000FEB8 File Offset: 0x0000E0B8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Interpolate(float delta)
 	{
@@ -25,14 +25,14 @@ public class LagPosition : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060001A7 RID: 423 RVA: 0x00010170 File Offset: 0x0000E370
+	// Token: 0x060001A6 RID: 422 RVA: 0x0000FFA4 File Offset: 0x0000E1A4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Awake()
 	{
 		this.mTrans = base.transform;
 	}
 
-	// Token: 0x060001A8 RID: 424 RVA: 0x0001017E File Offset: 0x0000E37E
+	// Token: 0x060001A7 RID: 423 RVA: 0x0000FFB2 File Offset: 0x0000E1B2
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnEnable()
 	{
@@ -42,7 +42,7 @@ public class LagPosition : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060001A9 RID: 425 RVA: 0x0001018E File Offset: 0x0000E38E
+	// Token: 0x060001A8 RID: 424 RVA: 0x0000FFC2 File Offset: 0x0000E1C2
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
@@ -50,14 +50,14 @@ public class LagPosition : MonoBehaviour
 		this.ResetPosition();
 	}
 
-	// Token: 0x060001AA RID: 426 RVA: 0x0001019D File Offset: 0x0000E39D
+	// Token: 0x060001A9 RID: 425 RVA: 0x0000FFD1 File Offset: 0x0000E1D1
 	public void ResetPosition()
 	{
 		this.mAbsolute = this.mTrans.position;
 		this.mRelative = this.mTrans.localPosition;
 	}
 
-	// Token: 0x060001AB RID: 427 RVA: 0x000101C1 File Offset: 0x0000E3C1
+	// Token: 0x060001AA RID: 426 RVA: 0x0000FFF5 File Offset: 0x0000E1F5
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{

@@ -1,11 +1,11 @@
 ﻿using System;
 using InControl;
 
-// Token: 0x0200056A RID: 1386
+// Token: 0x02000569 RID: 1385
 public class PlayerActionsGlobal : PlayerActionsBase
 {
-	// Token: 0x170004BA RID: 1210
-	// (get) Token: 0x06002CC2 RID: 11458 RVA: 0x0011C5B2 File Offset: 0x0011A7B2
+	// Token: 0x170004B9 RID: 1209
+	// (get) Token: 0x06002CD3 RID: 11475 RVA: 0x0011C742 File Offset: 0x0011A942
 	public static PlayerActionsGlobal Instance
 	{
 		get
@@ -14,7 +14,7 @@ public class PlayerActionsGlobal : PlayerActionsBase
 		}
 	}
 
-	// Token: 0x06002CC3 RID: 11459 RVA: 0x0011C5B9 File Offset: 0x0011A7B9
+	// Token: 0x06002CD4 RID: 11476 RVA: 0x0011C749 File Offset: 0x0011A949
 	public static void Init()
 	{
 		if (PlayerActionsGlobal.m_Instance == null)
@@ -23,14 +23,14 @@ public class PlayerActionsGlobal : PlayerActionsBase
 		}
 	}
 
-	// Token: 0x06002CC4 RID: 11460 RVA: 0x0011C5CC File Offset: 0x0011A7CC
+	// Token: 0x06002CD5 RID: 11477 RVA: 0x0011C75C File Offset: 0x0011A95C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PlayerActionsGlobal()
 	{
 		base.Name = "global";
 	}
 
-	// Token: 0x06002CC5 RID: 11461 RVA: 0x0011C5E0 File Offset: 0x0011A7E0
+	// Token: 0x06002CD6 RID: 11478 RVA: 0x0011C770 File Offset: 0x0011A970
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void CreateActions()
 	{
@@ -55,7 +55,7 @@ public class PlayerActionsGlobal : PlayerActionsBase
 		this.BackgroundedScreenshot = base.CreatePlayerAction("BackgroundedScreenshot");
 	}
 
-	// Token: 0x06002CC6 RID: 11462 RVA: 0x0011C7B8 File Offset: 0x0011A9B8
+	// Token: 0x06002CD7 RID: 11479 RVA: 0x0011C948 File Offset: 0x0011AB48
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void CreateDefaultKeyboardBindings()
 	{
@@ -78,43 +78,43 @@ public class PlayerActionsGlobal : PlayerActionsBase
 		}
 	}
 
-	// Token: 0x06002CC7 RID: 11463 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06002CD8 RID: 11480 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void CreateDefaultJoystickBindings()
 	{
 	}
 
-	// Token: 0x0400229F RID: 8863
+	// Token: 0x040022A4 RID: 8868
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static PlayerActionsGlobal m_Instance;
 
-	// Token: 0x040022A0 RID: 8864
+	// Token: 0x040022A5 RID: 8869
 	public PlayerAction Console;
 
-	// Token: 0x040022A1 RID: 8865
+	// Token: 0x040022A6 RID: 8870
 	public PlayerAction ShowDebugData;
 
-	// Token: 0x040022A2 RID: 8866
+	// Token: 0x040022A7 RID: 8871
 	public PlayerAction Fullscreen;
 
-	// Token: 0x040022A3 RID: 8867
+	// Token: 0x040022A8 RID: 8872
 	public PlayerAction DebugSpawn;
 
-	// Token: 0x040022A4 RID: 8868
+	// Token: 0x040022A9 RID: 8873
 	public PlayerAction DebugGameEvent;
 
-	// Token: 0x040022A5 RID: 8869
+	// Token: 0x040022AA RID: 8874
 	public PlayerAction SwitchHUD;
 
-	// Token: 0x040022A6 RID: 8870
+	// Token: 0x040022AB RID: 8875
 	public PlayerAction ShowFPS;
 
-	// Token: 0x040022A7 RID: 8871
+	// Token: 0x040022AC RID: 8876
 	public PlayerAction Screenshot;
 
-	// Token: 0x040022A8 RID: 8872
+	// Token: 0x040022AD RID: 8877
 	public PlayerAction DebugScreenshot;
 
-	// Token: 0x040022A9 RID: 8873
+	// Token: 0x040022AE RID: 8878
 	public PlayerAction BackgroundedScreenshot;
 }

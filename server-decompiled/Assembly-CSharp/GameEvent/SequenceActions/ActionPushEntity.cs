@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019F6 RID: 6646
+	// Token: 0x02001A08 RID: 6664
 	[Preserve]
 	public class ActionPushEntity : ActionBaseTargetAction
 	{
-		// Token: 0x0600CB44 RID: 52036 RVA: 0x004A3FA4 File Offset: 0x004A21A4
+		// Token: 0x0600CBB4 RID: 52148 RVA: 0x004A72B4 File Offset: 0x004A54B4
 		public override BaseAction.ActionCompleteStates PerformTargetAction(Entity target)
 		{
 			EntityAlive entityAlive = target as EntityAlive;
@@ -46,7 +46,7 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CB45 RID: 52037 RVA: 0x004A40A8 File Offset: 0x004A22A8
+		// Token: 0x0600CBB5 RID: 52149 RVA: 0x004A73B8 File Offset: 0x004A55B8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool CheckValidPosition(ref Vector3 newPoint, EntityAlive target)
 		{
@@ -69,7 +69,7 @@ namespace GameEvent.SequenceActions
 			return true;
 		}
 
-		// Token: 0x0600CB46 RID: 52038 RVA: 0x004A41D8 File Offset: 0x004A23D8
+		// Token: 0x0600CBB6 RID: 52150 RVA: 0x004A74E8 File Offset: 0x004A56E8
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -77,7 +77,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseFloat(ActionPushEntity.PropForce, ref this.force);
 		}
 
-		// Token: 0x0600CB47 RID: 52039 RVA: 0x004A4203 File Offset: 0x004A2403
+		// Token: 0x0600CBB7 RID: 52151 RVA: 0x004A7513 File Offset: 0x004A5713
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -89,34 +89,34 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x040099DC RID: 39388
+		// Token: 0x04009A47 RID: 39495
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public ActionPushEntity.Direction direction;
 
-		// Token: 0x040099DD RID: 39389
+		// Token: 0x04009A48 RID: 39496
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float force = 2f;
 
-		// Token: 0x040099DE RID: 39390
+		// Token: 0x04009A49 RID: 39497
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropDirection = "direction";
 
-		// Token: 0x040099DF RID: 39391
+		// Token: 0x04009A4A RID: 39498
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropForce = "distance";
 
-		// Token: 0x020019F7 RID: 6647
+		// Token: 0x02001A09 RID: 6665
 		public enum Direction
 		{
-			// Token: 0x040099E1 RID: 39393
+			// Token: 0x04009A4C RID: 39500
 			Random,
-			// Token: 0x040099E2 RID: 39394
+			// Token: 0x04009A4D RID: 39501
 			Forward,
-			// Token: 0x040099E3 RID: 39395
+			// Token: 0x04009A4E RID: 39502
 			Backward,
-			// Token: 0x040099E4 RID: 39396
+			// Token: 0x04009A4F RID: 39503
 			Left,
-			// Token: 0x040099E5 RID: 39397
+			// Token: 0x04009A50 RID: 39504
 			Right
 		}
 	}

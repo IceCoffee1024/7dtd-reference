@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Xml;
 using UnityEngine;
 
-// Token: 0x02000545 RID: 1349
+// Token: 0x02000544 RID: 1348
 public class CameraPerspectives
 {
-	// Token: 0x06002C18 RID: 11288 RVA: 0x001178B8 File Offset: 0x00115AB8
+	// Token: 0x06002C29 RID: 11305 RVA: 0x00117A44 File Offset: 0x00115C44
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string GetFullFilePath()
 	{
@@ -21,7 +21,7 @@ public class CameraPerspectives
 		return null;
 	}
 
-	// Token: 0x06002C19 RID: 11289 RVA: 0x001178F3 File Offset: 0x00115AF3
+	// Token: 0x06002C2A RID: 11306 RVA: 0x00117A7F File Offset: 0x00115C7F
 	public CameraPerspectives(bool _load = true)
 	{
 		if (_load)
@@ -30,7 +30,7 @@ public class CameraPerspectives
 		}
 	}
 
-	// Token: 0x06002C1A RID: 11290 RVA: 0x00117918 File Offset: 0x00115B18
+	// Token: 0x06002C2B RID: 11307 RVA: 0x00117AA4 File Offset: 0x00115CA4
 	public bool Load()
 	{
 		this.Perspectives.Clear();
@@ -69,7 +69,7 @@ public class CameraPerspectives
 		return true;
 	}
 
-	// Token: 0x06002C1B RID: 11291 RVA: 0x00117A44 File Offset: 0x00115C44
+	// Token: 0x06002C2C RID: 11308 RVA: 0x00117BD0 File Offset: 0x00115DD0
 	public void Save()
 	{
 		XmlDocument xmlDocument = new XmlDocument();
@@ -82,13 +82,13 @@ public class CameraPerspectives
 		xmlDocument.SdSave(CameraPerspectives.GetFullFilePath());
 	}
 
-	// Token: 0x040021DD RID: 8669
+	// Token: 0x040021E2 RID: 8674
 	public readonly SortedDictionary<string, CameraPerspectives.Perspective> Perspectives = new SortedDictionary<string, CameraPerspectives.Perspective>(StringComparer.OrdinalIgnoreCase);
 
-	// Token: 0x02000546 RID: 1350
+	// Token: 0x02000545 RID: 1349
 	public class Perspective : IEquatable<CameraPerspectives.Perspective>
 	{
-		// Token: 0x06002C1C RID: 11292 RVA: 0x00117AC0 File Offset: 0x00115CC0
+		// Token: 0x06002C2D RID: 11309 RVA: 0x00117C4C File Offset: 0x00115E4C
 		public Perspective(string _name, Vector3 _position, Vector3 _direction, string _comment)
 		{
 			this.Name = _name;
@@ -97,7 +97,7 @@ public class CameraPerspectives
 			this.Comment = _comment;
 		}
 
-		// Token: 0x06002C1D RID: 11293 RVA: 0x00117AE8 File Offset: 0x00115CE8
+		// Token: 0x06002C2E RID: 11310 RVA: 0x00117C74 File Offset: 0x00115E74
 		public Perspective(string _name, EntityPlayerLocal _player, string _comment = null)
 		{
 			this.Name = _name;
@@ -115,7 +115,7 @@ public class CameraPerspectives
 			this.Comment = _comment;
 		}
 
-		// Token: 0x06002C1E RID: 11294 RVA: 0x00117B74 File Offset: 0x00115D74
+		// Token: 0x06002C2F RID: 11311 RVA: 0x00117D00 File Offset: 0x00115F00
 		public void ToPlayer(EntityPlayerLocal _player)
 		{
 			if (_player.movementInput.bDetachedCameraMove)
@@ -129,25 +129,25 @@ public class CameraPerspectives
 			_player.TeleportToPosition(this.Position, false, new Vector3?(this.Direction));
 		}
 
-		// Token: 0x06002C1F RID: 11295 RVA: 0x00117BE4 File Offset: 0x00115DE4
+		// Token: 0x06002C30 RID: 11312 RVA: 0x00117D70 File Offset: 0x00115F70
 		public bool Equals(CameraPerspectives.Perspective _other)
 		{
 			return _other != null && (this == _other || (this.Position.Equals(_other.Position) && this.Direction.Equals(_other.Direction)));
 		}
 
-		// Token: 0x06002C20 RID: 11296 RVA: 0x00117C28 File Offset: 0x00115E28
+		// Token: 0x06002C31 RID: 11313 RVA: 0x00117DB4 File Offset: 0x00115FB4
 		public override bool Equals(object _obj)
 		{
 			return _obj != null && (this == _obj || (!(_obj.GetType() != base.GetType()) && this.Equals((CameraPerspectives.Perspective)_obj)));
 		}
 
-		// Token: 0x06002C21 RID: 11297 RVA: 0x00117C58 File Offset: 0x00115E58
+		// Token: 0x06002C32 RID: 11314 RVA: 0x00117DE4 File Offset: 0x00115FE4
 		public override int GetHashCode()
 		{
 			return (this.Position.GetHashCode() * 397) ^ this.Direction.GetHashCode();
 		}
 
-		// Token: 0x06002C22 RID: 11298 RVA: 0x00117C94 File Offset: 0x00115E94
+		// Token: 0x06002C33 RID: 11315 RVA: 0x00117E20 File Offset: 0x00116020
 		public void ToXml(XmlElement _parent)
 		{
 			XmlElement xmlElement = _parent.AddXmlElement("position").SetAttrib("name", this.Name).SetAttrib("position", this.Position.ToString())
@@ -158,7 +158,7 @@ public class CameraPerspectives
 			}
 		}
 
-		// Token: 0x06002C23 RID: 11299 RVA: 0x00117D18 File Offset: 0x00115F18
+		// Token: 0x06002C34 RID: 11316 RVA: 0x00117EA4 File Offset: 0x001160A4
 		public static CameraPerspectives.Perspective FromXml(XmlElement _lineItem)
 		{
 			if (!_lineItem.HasAttribute("name"))
@@ -187,16 +187,16 @@ public class CameraPerspectives
 			return new CameraPerspectives.Perspective(attribute, vector, vector2, text);
 		}
 
-		// Token: 0x040021DE RID: 8670
+		// Token: 0x040021E3 RID: 8675
 		public readonly string Name;
 
-		// Token: 0x040021DF RID: 8671
+		// Token: 0x040021E4 RID: 8676
 		public readonly Vector3 Position;
 
-		// Token: 0x040021E0 RID: 8672
+		// Token: 0x040021E5 RID: 8677
 		public readonly Vector3 Direction;
 
-		// Token: 0x040021E1 RID: 8673
+		// Token: 0x040021E6 RID: 8678
 		public readonly string Comment;
 	}
 }

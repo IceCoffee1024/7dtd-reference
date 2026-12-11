@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x0200160B RID: 5643
+// Token: 0x02001610 RID: 5648
 public class vp_KillZone : MonoBehaviour
 {
-	// Token: 0x0600AFAB RID: 44971 RVA: 0x00418194 File Offset: 0x00416394
+	// Token: 0x0600AFE4 RID: 45028 RVA: 0x0041A974 File Offset: 0x00418B74
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnTriggerEnter(Collider col)
 	{
@@ -29,12 +29,12 @@ public class vp_KillZone : MonoBehaviour
 		this.m_TargetDamageHandler.Damage(new vp_DamageInfo(this.m_TargetDamageHandler.CurrentHealth, this.m_TargetDamageHandler.Transform));
 	}
 
-	// Token: 0x040082FF RID: 33535
+	// Token: 0x04008323 RID: 33571
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public vp_DamageHandler m_TargetDamageHandler;
 
-	// Token: 0x04008300 RID: 33536
+	// Token: 0x04008324 RID: 33572
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public vp_Respawner m_TargetRespawner;

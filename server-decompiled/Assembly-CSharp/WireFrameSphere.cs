@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02000D05 RID: 3333
+// Token: 0x02000D06 RID: 3334
 [RequireComponent(typeof(LineRenderer))]
 public class WireFrameSphere : MonoBehaviour
 {
-	// Token: 0x06006562 RID: 25954 RVA: 0x0027D758 File Offset: 0x0027B958
+	// Token: 0x06006583 RID: 25987 RVA: 0x0027EAD0 File Offset: 0x0027CCD0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
@@ -17,7 +17,7 @@ public class WireFrameSphere : MonoBehaviour
 		this.player = global::UnityEngine.Object.FindAnyObjectByType<LocalPlayerCamera>();
 	}
 
-	// Token: 0x06006563 RID: 25955 RVA: 0x0027D7AC File Offset: 0x0027B9AC
+	// Token: 0x06006584 RID: 25988 RVA: 0x0027EB24 File Offset: 0x0027CD24
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -37,7 +37,7 @@ public class WireFrameSphere : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06006564 RID: 25956 RVA: 0x0027D890 File Offset: 0x0027BA90
+	// Token: 0x06006585 RID: 25989 RVA: 0x0027EC08 File Offset: 0x0027CE08
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<Vector3> RenderCircleOnPlane(bool xyPlane)
 	{
@@ -54,49 +54,49 @@ public class WireFrameSphere : MonoBehaviour
 		return list;
 	}
 
-	// Token: 0x06006565 RID: 25957 RVA: 0x00148FD3 File Offset: 0x001471D3
+	// Token: 0x06006586 RID: 25990 RVA: 0x00149533 File Offset: 0x00147733
 	public void KillWF()
 	{
 		global::UnityEngine.Object.Destroy(base.gameObject);
 	}
 
-	// Token: 0x04004F1D RID: 20253
+	// Token: 0x04004F30 RID: 20272
 	public Vector3 center;
 
-	// Token: 0x04004F1E RID: 20254
+	// Token: 0x04004F31 RID: 20273
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float TAU = 6.2831855f;
 
-	// Token: 0x04004F1F RID: 20255
+	// Token: 0x04004F32 RID: 20274
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float radius = 1f;
 
-	// Token: 0x04004F20 RID: 20256
+	// Token: 0x04004F33 RID: 20275
 	public float newRadius = 1f;
 
-	// Token: 0x04004F21 RID: 20257
+	// Token: 0x04004F34 RID: 20276
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public LineRenderer lr;
 
-	// Token: 0x04004F22 RID: 20258
+	// Token: 0x04004F35 RID: 20277
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public List<Vector3> positions;
 
-	// Token: 0x04004F23 RID: 20259
+	// Token: 0x04004F36 RID: 20278
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int numOfVertices = 100;
 
-	// Token: 0x04004F24 RID: 20260
+	// Token: 0x04004F37 RID: 20279
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float angle;
 
-	// Token: 0x04004F25 RID: 20261
+	// Token: 0x04004F38 RID: 20280
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public LocalPlayerCamera player;

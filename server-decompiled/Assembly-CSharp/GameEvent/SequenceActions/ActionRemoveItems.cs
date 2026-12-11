@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A01 RID: 6657
+	// Token: 0x02001A13 RID: 6675
 	[Preserve]
 	public class ActionRemoveItems : ActionBaseItemAction
 	{
-		// Token: 0x0600CB79 RID: 52089 RVA: 0x004A4A10 File Offset: 0x004A2C10
+		// Token: 0x0600CBE9 RID: 52201 RVA: 0x004A7D20 File Offset: 0x004A5F20
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override bool HandleItemStackChange(ref ItemStack stack, EntityPlayer player)
 		{
@@ -50,7 +50,7 @@ namespace GameEvent.SequenceActions
 			return true;
 		}
 
-		// Token: 0x0600CB7A RID: 52090 RVA: 0x004A4AFC File Offset: 0x004A2CFC
+		// Token: 0x0600CBEA RID: 52202 RVA: 0x004A7E0C File Offset: 0x004A600C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override bool HandleItemValueChange(ref ItemValue itemValue, EntityPlayer player)
 		{
@@ -70,7 +70,7 @@ namespace GameEvent.SequenceActions
 			return false;
 		}
 
-		// Token: 0x0600CB7B RID: 52091 RVA: 0x004A4B68 File Offset: 0x004A2D68
+		// Token: 0x0600CBEB RID: 52203 RVA: 0x004A7E78 File Offset: 0x004A6078
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{

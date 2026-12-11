@@ -5,11 +5,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A31 RID: 6705
+	// Token: 0x02001A43 RID: 6723
 	[Preserve]
 	public class ActionUnloadItems : ActionBaseItemAction
 	{
-		// Token: 0x0600CC52 RID: 52306 RVA: 0x004A8E8C File Offset: 0x004A708C
+		// Token: 0x0600CCC2 RID: 52418 RVA: 0x004AC1C4 File Offset: 0x004AA3C4
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override bool HandleItemStackChange(ref ItemStack stack, EntityPlayer player)
 		{
@@ -32,7 +32,7 @@ namespace GameEvent.SequenceActions
 			return false;
 		}
 
-		// Token: 0x0600CC53 RID: 52307 RVA: 0x004A8F44 File Offset: 0x004A7144
+		// Token: 0x0600CCC3 RID: 52419 RVA: 0x004AC27C File Offset: 0x004AA47C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void OnClientActionEnded(EntityPlayer player)
 		{
@@ -57,14 +57,14 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CC54 RID: 52308 RVA: 0x004A9007 File Offset: 0x004A7207
+		// Token: 0x0600CCC4 RID: 52420 RVA: 0x004AC33F File Offset: 0x004AA53F
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
 			return new ActionUnloadItems();
 		}
 
-		// Token: 0x04009AE8 RID: 39656
+		// Token: 0x04009B53 RID: 39763
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<ItemStack> ItemStacks = new List<ItemStack>();
 	}

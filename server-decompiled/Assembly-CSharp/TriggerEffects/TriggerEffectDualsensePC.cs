@@ -3,12 +3,12 @@ using UnityEngine;
 
 namespace TriggerEffects
 {
-	// Token: 0x020016DA RID: 5850
+	// Token: 0x020016EA RID: 5866
 	public static class TriggerEffectDualsensePC
 	{
-		// Token: 0x170016ED RID: 5869
-		// (get) Token: 0x0600B76C RID: 46956 RVA: 0x0043EB9D File Offset: 0x0043CD9D
-		// (set) Token: 0x0600B76D RID: 46957 RVA: 0x0043EBA4 File Offset: 0x0043CDA4
+		// Token: 0x17001703 RID: 5891
+		// (get) Token: 0x0600B7D2 RID: 47058 RVA: 0x00441C1B File Offset: 0x0043FE1B
+		// (set) Token: 0x0600B7D3 RID: 47059 RVA: 0x00441C22 File Offset: 0x0043FE22
 		public static TriggerEffectDualsensePC.APIState _apiState
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -17,7 +17,7 @@ namespace TriggerEffects
 			set;
 		}
 
-		// Token: 0x0600B76E RID: 46958 RVA: 0x0043EBAC File Offset: 0x0043CDAC
+		// Token: 0x0600B7D4 RID: 47060 RVA: 0x00441C2A File Offset: 0x0043FE2A
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void SetTriggerEffectVibration(int userID, TriggerEffectManager.GamepadTrigger trigger, byte position, byte amplitude, byte frequency)
 		{
@@ -27,7 +27,7 @@ namespace TriggerEffects
 			}
 		}
 
-		// Token: 0x0600B76F RID: 46959 RVA: 0x0043EBD2 File Offset: 0x0043CDD2
+		// Token: 0x0600B7D5 RID: 47061 RVA: 0x00441C50 File Offset: 0x0043FE50
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void ResetControllerIdentification()
 		{
@@ -40,7 +40,7 @@ namespace TriggerEffects
 			}
 		}
 
-		// Token: 0x0600B770 RID: 46960 RVA: 0x0043EC08 File Offset: 0x0043CE08
+		// Token: 0x0600B7D6 RID: 47062 RVA: 0x00441C88 File Offset: 0x0043FE88
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void SetControllerIdentification()
 		{
@@ -53,7 +53,7 @@ namespace TriggerEffects
 			}
 		}
 
-		// Token: 0x0600B771 RID: 46961 RVA: 0x0043EC66 File Offset: 0x0043CE66
+		// Token: 0x0600B7D7 RID: 47063 RVA: 0x00441CE6 File Offset: 0x0043FEE6
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void SetLightbar(int userId, byte colorR, byte colorG, byte colorB)
 		{
@@ -63,7 +63,7 @@ namespace TriggerEffects
 			}
 		}
 
-		// Token: 0x0600B772 RID: 46962 RVA: 0x0043EC8A File Offset: 0x0043CE8A
+		// Token: 0x0600B7D8 RID: 47064 RVA: 0x00441D0A File Offset: 0x0043FF0A
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void SetWeaponEffect(int userID, TriggerEffectManager.GamepadTrigger trigger, byte startPosition, byte endPosition, byte strength)
 		{
@@ -73,7 +73,7 @@ namespace TriggerEffects
 			}
 		}
 
-		// Token: 0x0600B773 RID: 46963 RVA: 0x0043ECB0 File Offset: 0x0043CEB0
+		// Token: 0x0600B7D9 RID: 47065 RVA: 0x00441D30 File Offset: 0x0043FF30
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void SetTriggerEffectVibrationMultiplePosition(int userID, TriggerEffectManager.GamepadTrigger trigger, byte[] amplitudes, byte frequency)
 		{
@@ -83,7 +83,7 @@ namespace TriggerEffects
 			}
 		}
 
-		// Token: 0x0600B774 RID: 46964 RVA: 0x0043ECD8 File Offset: 0x0043CED8
+		// Token: 0x0600B7DA RID: 47066 RVA: 0x00441D58 File Offset: 0x0043FF58
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void LibShutdown()
 		{
@@ -115,7 +115,7 @@ namespace TriggerEffects
 			}
 		}
 
-		// Token: 0x0600B775 RID: 46965 RVA: 0x0043ED8C File Offset: 0x0043CF8C
+		// Token: 0x0600B7DB RID: 47067 RVA: 0x00441E0C File Offset: 0x0044000C
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void InitTriggerEffectManager(ref bool[] controllersConnected)
 		{
@@ -159,7 +159,7 @@ namespace TriggerEffects
 			}
 		}
 
-		// Token: 0x0600B776 RID: 46966 RVA: 0x0043EE60 File Offset: 0x0043D060
+		// Token: 0x0600B7DC RID: 47068 RVA: 0x00441EE0 File Offset: 0x004400E0
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void PCTriggerUpdate(bool stateChanged, TriggerEffectManager.TriggerEffectDS currentEffectLeft, TriggerEffectManager.TriggerEffectDS currentEffectRight)
 		{
@@ -189,7 +189,7 @@ namespace TriggerEffects
 			}
 		}
 
-		// Token: 0x0600B777 RID: 46967 RVA: 0x0043EF24 File Offset: 0x0043D124
+		// Token: 0x0600B7DD RID: 47069 RVA: 0x00441FA4 File Offset: 0x004401A4
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void PCConnectedUpdate(ref bool[] controllersConnected, TriggerEffectManager.TriggerEffectDS currentEffectLeft, TriggerEffectManager.TriggerEffectDS currentEffectRight)
 		{
@@ -221,7 +221,7 @@ namespace TriggerEffects
 			}
 		}
 
-		// Token: 0x0600B778 RID: 46968 RVA: 0x0043EFD4 File Offset: 0x0043D1D4
+		// Token: 0x0600B7DE RID: 47070 RVA: 0x00442054 File Offset: 0x00440254
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static bool ApplyEffectDualsenseOnPC(int userId, TriggerEffectManager.GamepadTrigger trigger, TriggerEffectManager.TriggerEffectDS effect)
 		{
@@ -261,7 +261,7 @@ namespace TriggerEffects
 			return flag;
 		}
 
-		// Token: 0x0600B779 RID: 46969 RVA: 0x0043F100 File Offset: 0x0043D300
+		// Token: 0x0600B7DF RID: 47071 RVA: 0x00442180 File Offset: 0x00440380
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void ApplyImmediate(TriggerEffectManager.GamepadTrigger trigger, TriggerEffectManager.ControllerTriggerEffect currentEffect)
 		{
@@ -274,7 +274,7 @@ namespace TriggerEffects
 			}
 		}
 
-		// Token: 0x0600B77A RID: 46970 RVA: 0x0043F140 File Offset: 0x0043D340
+		// Token: 0x0600B7E0 RID: 47072 RVA: 0x004421C0 File Offset: 0x004403C0
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void DualsensePCSetEffectToOff()
 		{
@@ -295,7 +295,7 @@ namespace TriggerEffects
 			}
 		}
 
-		// Token: 0x0600B77B RID: 46971 RVA: 0x0043F1C4 File Offset: 0x0043D3C4
+		// Token: 0x0600B7E1 RID: 47073 RVA: 0x00442244 File Offset: 0x00440444
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void EnableVibration()
 		{
@@ -308,7 +308,7 @@ namespace TriggerEffects
 			}
 		}
 
-		// Token: 0x0600B77C RID: 46972 RVA: 0x0043F1FC File Offset: 0x0043D3FC
+		// Token: 0x0600B7E2 RID: 47074 RVA: 0x0044227C File Offset: 0x0044047C
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void SetDualSenseVibration(byte _smallMotor, byte _largeMotor)
 		{
@@ -321,14 +321,14 @@ namespace TriggerEffects
 			}
 		}
 
-		// Token: 0x020016DB RID: 5851
+		// Token: 0x020016EB RID: 5867
 		public enum APIState
 		{
-			// Token: 0x0400892E RID: 35118
+			// Token: 0x04008990 RID: 35216
 			UnInit,
-			// Token: 0x0400892F RID: 35119
+			// Token: 0x04008991 RID: 35217
 			OK,
-			// Token: 0x04008930 RID: 35120
+			// Token: 0x04008992 RID: 35218
 			Error
 		}
 	}

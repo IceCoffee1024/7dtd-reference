@@ -9,10 +9,10 @@ using UnityEngine;
 
 namespace Platform.EOS
 {
-	// Token: 0x02001D47 RID: 7495
+	// Token: 0x02001D68 RID: 7528
 	public class Api : IPlatformApi
 	{
-		// Token: 0x0600DE1E RID: 56862 RVA: 0x004EF914 File Offset: 0x004EDB14
+		// Token: 0x0600DEF0 RID: 57072 RVA: 0x004F3E5C File Offset: 0x004F205C
 		[PublicizedFrom(EAccessModifier.Private)]
 		static Api()
 		{
@@ -28,13 +28,13 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DE1F RID: 56863 RVA: 0x004EF94F File Offset: 0x004EDB4F
+		// Token: 0x0600DEF1 RID: 57073 RVA: 0x004F3E97 File Offset: 0x004F2097
 		public void Init(IPlatform _owner)
 		{
 			this.owner = _owner;
 		}
 
-		// Token: 0x0600DE20 RID: 56864 RVA: 0x004EF958 File Offset: 0x004EDB58
+		// Token: 0x0600DEF2 RID: 57074 RVA: 0x004F3EA0 File Offset: 0x004F20A0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnApplicationStateChanged(ApplicationState _applicationState)
 		{
@@ -62,18 +62,18 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x17001C55 RID: 7253
-		// (get) Token: 0x0600DE21 RID: 56865 RVA: 0x004EF9D4 File Offset: 0x004EDBD4
-		// (set) Token: 0x0600DE22 RID: 56866 RVA: 0x004EF9DC File Offset: 0x004EDBDC
+		// Token: 0x17001C77 RID: 7287
+		// (get) Token: 0x0600DEF3 RID: 57075 RVA: 0x004F3F1C File Offset: 0x004F211C
+		// (set) Token: 0x0600DEF4 RID: 57076 RVA: 0x004F3F24 File Offset: 0x004F2124
 		public EApiStatus ClientApiStatus
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		} = EApiStatus.Uninitialized;
 
-		// Token: 0x1400013F RID: 319
-		// (add) Token: 0x0600DE23 RID: 56867 RVA: 0x004EF9E8 File Offset: 0x004EDBE8
-		// (remove) Token: 0x0600DE24 RID: 56868 RVA: 0x004EFA44 File Offset: 0x004EDC44
+		// Token: 0x14000142 RID: 322
+		// (add) Token: 0x0600DEF5 RID: 57077 RVA: 0x004F3F30 File Offset: 0x004F2130
+		// (remove) Token: 0x0600DEF6 RID: 57078 RVA: 0x004F3F8C File Offset: 0x004F218C
 		public event Action ClientApiInitialized
 		{
 			add
@@ -96,7 +96,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DE25 RID: 56869 RVA: 0x004EFA90 File Offset: 0x004EDC90
+		// Token: 0x0600DEF7 RID: 57079 RVA: 0x004F3FD8 File Offset: 0x004F21D8
 		public bool InitClientApis()
 		{
 			if (this.ClientApiStatus == EApiStatus.Ok)
@@ -108,18 +108,18 @@ namespace Platform.EOS
 			return this.ClientApiStatus == EApiStatus.Ok;
 		}
 
-		// Token: 0x0600DE26 RID: 56870 RVA: 0x004EFAD1 File Offset: 0x004EDCD1
+		// Token: 0x0600DEF8 RID: 57080 RVA: 0x004F4019 File Offset: 0x004F2219
 		public bool InitServerApis()
 		{
 			return this.InitClientApis();
 		}
 
-		// Token: 0x0600DE27 RID: 56871 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600DEF9 RID: 57081 RVA: 0x000027FC File Offset: 0x000009FC
 		public void ServerApiLoaded()
 		{
 		}
 
-		// Token: 0x0600DE28 RID: 56872 RVA: 0x004EFADC File Offset: 0x004EDCDC
+		// Token: 0x0600DEFA RID: 57082 RVA: 0x004F4024 File Offset: 0x004F2224
 		public void Update()
 		{
 			if (this.ClientApiStatus != EApiStatus.Ok)
@@ -139,7 +139,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DE29 RID: 56873 RVA: 0x004EFB68 File Offset: 0x004EDD68
+		// Token: 0x0600DEFB RID: 57083 RVA: 0x004F40B0 File Offset: 0x004F22B0
 		public void Destroy()
 		{
 			if (this.ClientApiStatus != EApiStatus.Ok)
@@ -160,13 +160,13 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DE2A RID: 56874 RVA: 0x00041024 File Offset: 0x0003F224
+		// Token: 0x0600DEFC RID: 57084 RVA: 0x00040FBC File Offset: 0x0003F1BC
 		public float GetScreenBoundsValueFromSystem()
 		{
 			return 1f;
 		}
 
-		// Token: 0x0600DE2B RID: 56875 RVA: 0x004EFBF4 File Offset: 0x004EDDF4
+		// Token: 0x0600DEFD RID: 57085 RVA: 0x004F413C File Offset: 0x004F233C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void initPlatform(EosCreds _creds, bool _serverMode)
 		{
@@ -188,8 +188,7 @@ namespace Platform.EOS
 			catch (DllNotFoundException ex)
 			{
 				this.ClientApiStatus = EApiStatus.PermanentError;
-				Log.Error("[EOS] Native library or one of its dependencies not found (e.g. no Microsoft Visual C Redistributables 2022)");
-				Log.Exception(ex);
+				Log.Exception(ex, "Native library or one of its dependencies not found (e.g. no Microsoft Visual C Redistributables 2022)", "EOS", new SdtdErrorCodes?(SdtdErrorCodes.DLLNotFound));
 				Application.Quit(1);
 			}
 			Log.Out(string.Format("[EOS] Initialize: {0}", result));
@@ -278,7 +277,7 @@ namespace Platform.EOS
 			action();
 		}
 
-		// Token: 0x0600DE2C RID: 56876 RVA: 0x004EFF1C File Offset: 0x004EE11C
+		// Token: 0x0600DEFE RID: 57086 RVA: 0x004F4470 File Offset: 0x004F2670
 		[PublicizedFrom(EAccessModifier.Private)]
 		public PlatformInterface createPlatformInterface(EosCreds _creds, bool _serverMode)
 		{
@@ -317,7 +316,7 @@ namespace Platform.EOS
 			return platformInterface;
 		}
 
-		// Token: 0x0600DE2D RID: 56877 RVA: 0x004F0090 File Offset: 0x004EE290
+		// Token: 0x0600DEFF RID: 57087 RVA: 0x004F45E4 File Offset: 0x004F27E4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void logCallback(ref LogMessage _message)
 		{
@@ -380,58 +379,58 @@ namespace Platform.EOS
 			throw new ArgumentOutOfRangeException();
 		}
 
-		// Token: 0x0400A7A7 RID: 42919
+		// Token: 0x0400A83D RID: 43069
 		public static readonly Api.EDebugLevel DebugLevel = Api.EDebugLevel.Off;
 
-		// Token: 0x0400A7A8 RID: 42920
+		// Token: 0x0400A83E RID: 43070
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IPlatform owner;
 
-		// Token: 0x0400A7A9 RID: 42921
+		// Token: 0x0400A83F RID: 43071
 		public PlatformInterface PlatformInterface;
 
-		// Token: 0x0400A7AA RID: 42922
+		// Token: 0x0400A840 RID: 43072
 		public ConnectInterface ConnectInterface;
 
-		// Token: 0x0400A7AB RID: 42923
+		// Token: 0x0400A841 RID: 43073
 		public SanctionsInterface SanctionsInterface;
 
-		// Token: 0x0400A7AC RID: 42924
+		// Token: 0x0400A842 RID: 43074
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly MicroStopwatch tickDurationStopwatch = new MicroStopwatch(false);
 
-		// Token: 0x0400A7AD RID: 42925
+		// Token: 0x0400A843 RID: 43075
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public readonly SanctionsCheck eosSanctionsCheck = new SanctionsCheck();
 
-		// Token: 0x0400A7AF RID: 42927
+		// Token: 0x0400A845 RID: 43077
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Action clientApiInitialized;
 
-		// Token: 0x0400A7B0 RID: 42928
+		// Token: 0x0400A846 RID: 43078
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int httpWarningLimit = 50;
 
-		// Token: 0x0400A7B1 RID: 42929
+		// Token: 0x0400A847 RID: 43079
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const float httpWarningTimeout = 600f;
 
-		// Token: 0x0400A7B2 RID: 42930
+		// Token: 0x0400A848 RID: 43080
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int httpWarningCount;
 
-		// Token: 0x0400A7B3 RID: 42931
+		// Token: 0x0400A849 RID: 43081
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float httpNextTime;
 
-		// Token: 0x02001D48 RID: 7496
+		// Token: 0x02001D69 RID: 7529
 		public enum EDebugLevel
 		{
-			// Token: 0x0400A7B5 RID: 42933
+			// Token: 0x0400A84B RID: 43083
 			Off,
-			// Token: 0x0400A7B6 RID: 42934
+			// Token: 0x0400A84C RID: 43084
 			Normal,
-			// Token: 0x0400A7B7 RID: 42935
+			// Token: 0x0400A84D RID: 43085
 			Verbose
 		}
 	}

@@ -7,12 +7,12 @@ using System.Text;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x0200025B RID: 603
+// Token: 0x0200025A RID: 602
 [Preserve]
 public class ConsoleCmdPermissionsAllowed : ConsoleCmdAbstract
 {
-	// Token: 0x170001C9 RID: 457
-	// (get) Token: 0x060011CE RID: 4558 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170001C8 RID: 456
+	// (get) Token: 0x060011D9 RID: 4569 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -21,8 +21,8 @@ public class ConsoleCmdPermissionsAllowed : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x170001CA RID: 458
-	// (get) Token: 0x060011CF RID: 4559 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170001C9 RID: 457
+	// (get) Token: 0x060011DA RID: 4570 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedInMainMenu
 	{
 		get
@@ -31,21 +31,21 @@ public class ConsoleCmdPermissionsAllowed : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x060011D0 RID: 4560 RVA: 0x0006FE5B File Offset: 0x0006E05B
+	// Token: 0x060011DB RID: 4571 RVA: 0x0006FF23 File Offset: 0x0006E123
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "permissionsallowed", "pallowed", "pa" };
 	}
 
-	// Token: 0x060011D1 RID: 4561 RVA: 0x0006FE7B File Offset: 0x0006E07B
+	// Token: 0x060011DC RID: 4572 RVA: 0x0006FF43 File Offset: 0x0006E143
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Apply a mask to permissions for testing purposes (respects the existing conditions though).";
 	}
 
-	// Token: 0x060011D2 RID: 4562 RVA: 0x0006FE84 File Offset: 0x0006E084
+	// Token: 0x060011DD RID: 4573 RVA: 0x0006FF4C File Offset: 0x0006E14C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
@@ -59,7 +59,7 @@ public class ConsoleCmdPermissionsAllowed : ConsoleCmdAbstract
 		});
 	}
 
-	// Token: 0x060011D3 RID: 4563 RVA: 0x0006FEF0 File Offset: 0x0006E0F0
+	// Token: 0x060011DE RID: 4574 RVA: 0x0006FFB8 File Offset: 0x0006E1B8
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		string[] array = _params.ToArray();
@@ -173,7 +173,7 @@ public class ConsoleCmdPermissionsAllowed : ConsoleCmdAbstract
 		Log.Warning(this.GetHelp());
 	}
 
-	// Token: 0x060011D4 RID: 4564 RVA: 0x00070098 File Offset: 0x0006E298
+	// Token: 0x060011DF RID: 4575 RVA: 0x00070160 File Offset: 0x0006E360
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool ExecuteInfo(ReadOnlySpan<string> parameters)
 	{
@@ -200,21 +200,21 @@ public class ConsoleCmdPermissionsAllowed : ConsoleCmdAbstract
 		return true;
 	}
 
-	// Token: 0x060011D5 RID: 4565 RVA: 0x000701B0 File Offset: 0x0006E3B0
+	// Token: 0x060011E0 RID: 4576 RVA: 0x00070278 File Offset: 0x0006E478
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static EUserPerms MaskModifierGrant(EUserPerms previous, EUserPerms input)
 	{
 		return previous | input;
 	}
 
-	// Token: 0x060011D6 RID: 4566 RVA: 0x000701B5 File Offset: 0x0006E3B5
+	// Token: 0x060011E1 RID: 4577 RVA: 0x0007027D File Offset: 0x0006E47D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static EUserPerms MaskModifierRevoke(EUserPerms previous, EUserPerms input)
 	{
 		return previous & ~input;
 	}
 
-	// Token: 0x060011D7 RID: 4567 RVA: 0x000701BB File Offset: 0x0006E3BB
+	// Token: 0x060011E2 RID: 4578 RVA: 0x00070283 File Offset: 0x0006E483
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static ConsoleCmdPermissionsAllowed.ExecuteSubCommand CreateExecuteMaskModifier(ConsoleCmdPermissionsAllowed.MaskModifier modifier)
 	{
@@ -223,7 +223,7 @@ public class ConsoleCmdPermissionsAllowed : ConsoleCmdAbstract
 		return new ConsoleCmdPermissionsAllowed.ExecuteSubCommand(CS$<>8__locals1.<CreateExecuteMaskModifier>g__ExecuteMaskModifier|0);
 	}
 
-	// Token: 0x060011D8 RID: 4568 RVA: 0x000701D4 File Offset: 0x0006E3D4
+	// Token: 0x060011E3 RID: 4579 RVA: 0x0007029C File Offset: 0x0006E49C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public unsafe bool ExecuteResolve(ReadOnlySpan<string> parameters)
 	{
@@ -246,7 +246,7 @@ public class ConsoleCmdPermissionsAllowed : ConsoleCmdAbstract
 		return true;
 	}
 
-	// Token: 0x060011D9 RID: 4569 RVA: 0x0007022E File Offset: 0x0006E42E
+	// Token: 0x060011E4 RID: 4580 RVA: 0x000702F6 File Offset: 0x0006E4F6
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator ResolveCoroutine(EUserPerms permissionsToResolve, bool shouldPrompt)
 	{
@@ -270,7 +270,7 @@ public class ConsoleCmdPermissionsAllowed : ConsoleCmdAbstract
 		yield break;
 	}
 
-	// Token: 0x060011DA RID: 4570 RVA: 0x0007024C File Offset: 0x0006E44C
+	// Token: 0x060011E5 RID: 4581 RVA: 0x00070314 File Offset: 0x0006E514
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool TryParseBoolean(string input, out bool result)
 	{
@@ -369,7 +369,7 @@ public class ConsoleCmdPermissionsAllowed : ConsoleCmdAbstract
 		return false;
 	}
 
-	// Token: 0x060011DB RID: 4571 RVA: 0x00070370 File Offset: 0x0006E570
+	// Token: 0x060011E6 RID: 4582 RVA: 0x00070438 File Offset: 0x0006E638
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool TryParsePermission(string input, out EUserPerms result)
 	{
@@ -402,25 +402,25 @@ public class ConsoleCmdPermissionsAllowed : ConsoleCmdAbstract
 		return true;
 	}
 
-	// Token: 0x04000CF4 RID: 3316
+	// Token: 0x04000CF9 RID: 3321
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool m_resolveCoroutineRunning;
 
-	// Token: 0x04000CF5 RID: 3317
+	// Token: 0x04000CFA RID: 3322
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ConsoleCmdPermissionsAllowed.ExecuteSubCommand ExecuteGrant = ConsoleCmdPermissionsAllowed.CreateExecuteMaskModifier(new ConsoleCmdPermissionsAllowed.MaskModifier(ConsoleCmdPermissionsAllowed.MaskModifierGrant));
 
-	// Token: 0x04000CF6 RID: 3318
+	// Token: 0x04000CFB RID: 3323
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ConsoleCmdPermissionsAllowed.ExecuteSubCommand ExecuteRevoke = ConsoleCmdPermissionsAllowed.CreateExecuteMaskModifier(new ConsoleCmdPermissionsAllowed.MaskModifier(ConsoleCmdPermissionsAllowed.MaskModifierRevoke));
 
-	// Token: 0x0200025C RID: 604
-	// (Invoke) Token: 0x060011DF RID: 4575
+	// Token: 0x0200025B RID: 603
+	// (Invoke) Token: 0x060011EA RID: 4586
 	[PublicizedFrom(EAccessModifier.Private)]
 	public delegate bool ExecuteSubCommand(ReadOnlySpan<string> parameters);
 
-	// Token: 0x0200025D RID: 605
-	// (Invoke) Token: 0x060011E3 RID: 4579
+	// Token: 0x0200025C RID: 604
+	// (Invoke) Token: 0x060011EE RID: 4590
 	[PublicizedFrom(EAccessModifier.Private)]
 	public delegate EUserPerms MaskModifier(EUserPerms previous, EUserPerms input);
 }

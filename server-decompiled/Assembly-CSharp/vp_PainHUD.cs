@@ -2,17 +2,17 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x0200164B RID: 5707
+// Token: 0x02001650 RID: 5712
 public class vp_PainHUD : MonoBehaviour
 {
-	// Token: 0x0600B2DD RID: 45789 RVA: 0x0042BFB9 File Offset: 0x0042A1B9
+	// Token: 0x0600B316 RID: 45846 RVA: 0x0042E799 File Offset: 0x0042C999
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Awake()
 	{
 		this.m_Player = base.transform.GetComponent<vp_FPPlayerEventHandler>();
 	}
 
-	// Token: 0x0600B2DE RID: 45790 RVA: 0x0042BFCC File Offset: 0x0042A1CC
+	// Token: 0x0600B317 RID: 45847 RVA: 0x0042E7AC File Offset: 0x0042C9AC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnEnable()
 	{
@@ -22,7 +22,7 @@ public class vp_PainHUD : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600B2DF RID: 45791 RVA: 0x0042BFE8 File Offset: 0x0042A1E8
+	// Token: 0x0600B318 RID: 45848 RVA: 0x0042E7C8 File Offset: 0x0042C9C8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnDisable()
 	{
@@ -32,7 +32,7 @@ public class vp_PainHUD : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600B2E0 RID: 45792 RVA: 0x0042C004 File Offset: 0x0042A204
+	// Token: 0x0600B319 RID: 45849 RVA: 0x0042E7E4 File Offset: 0x0042C9E4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnGUI()
 	{
@@ -41,7 +41,7 @@ public class vp_PainHUD : MonoBehaviour
 		this.UpdateDeathTexture();
 	}
 
-	// Token: 0x0600B2E1 RID: 45793 RVA: 0x0042C018 File Offset: 0x0042A218
+	// Token: 0x0600B31A RID: 45850 RVA: 0x0042E7F8 File Offset: 0x0042C9F8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdatePainFlash()
 	{
@@ -59,7 +59,7 @@ public class vp_PainHUD : MonoBehaviour
 		GUI.color = Color.white;
 	}
 
-	// Token: 0x0600B2E2 RID: 45794 RVA: 0x0042C0B4 File Offset: 0x0042A2B4
+	// Token: 0x0600B31B RID: 45851 RVA: 0x0042E894 File Offset: 0x0042CA94
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateInflictorArrows()
 	{
@@ -94,7 +94,7 @@ public class vp_PainHUD : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600B2E3 RID: 45795 RVA: 0x0042C272 File Offset: 0x0042A472
+	// Token: 0x0600B31C RID: 45852 RVA: 0x0042EA52 File Offset: 0x0042CC52
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateDeathTexture()
 	{
@@ -110,7 +110,7 @@ public class vp_PainHUD : MonoBehaviour
 		GUI.DrawTexture(this.m_SplatRect, this.DeathTexture);
 	}
 
-	// Token: 0x0600B2E4 RID: 45796 RVA: 0x0042C2B4 File Offset: 0x0042A4B4
+	// Token: 0x0600B31D RID: 45853 RVA: 0x0042EA94 File Offset: 0x0042CC94
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnMessage_HUDDamageFlash(vp_DamageInfo damageInfo)
 	{
@@ -139,7 +139,7 @@ public class vp_PainHUD : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600B2E5 RID: 45797 RVA: 0x0042C39C File Offset: 0x0042A59C
+	// Token: 0x0600B31E RID: 45854 RVA: 0x0042EB7C File Offset: 0x0042CD7C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnStart_Dead()
 	{
@@ -161,7 +161,7 @@ public class vp_PainHUD : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600B2E6 RID: 45798 RVA: 0x0042C4C8 File Offset: 0x0042A6C8
+	// Token: 0x0600B31F RID: 45855 RVA: 0x0042ECA8 File Offset: 0x0042CEA8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnStop_Dead()
 	{
@@ -172,86 +172,86 @@ public class vp_PainHUD : MonoBehaviour
 		}
 	}
 
-	// Token: 0x04008645 RID: 34373
+	// Token: 0x04008669 RID: 34409
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public List<vp_PainHUD.Inflictor> m_Inflictors = new List<vp_PainHUD.Inflictor>();
 
-	// Token: 0x04008646 RID: 34374
+	// Token: 0x0400866A RID: 34410
 	public Texture PainTexture;
 
-	// Token: 0x04008647 RID: 34375
+	// Token: 0x0400866B RID: 34411
 	public Texture DeathTexture;
 
-	// Token: 0x04008648 RID: 34376
+	// Token: 0x0400866C RID: 34412
 	public Texture ArrowTexture;
 
-	// Token: 0x04008649 RID: 34377
+	// Token: 0x0400866D RID: 34413
 	public float PainIntensity = 0.2f;
 
-	// Token: 0x0400864A RID: 34378
+	// Token: 0x0400866E RID: 34414
 	[Range(0.01f, 0.5f)]
 	public float ArrowScale = 0.083f;
 
-	// Token: 0x0400864B RID: 34379
+	// Token: 0x0400866F RID: 34415
 	public float ArrowAngleOffset = -135f;
 
-	// Token: 0x0400864C RID: 34380
+	// Token: 0x04008670 RID: 34416
 	public float ArrowVisibleDuration = 1.5f;
 
-	// Token: 0x0400864D RID: 34381
+	// Token: 0x04008671 RID: 34417
 	public float ArrowShakeDuration = 0.125f;
 
-	// Token: 0x0400864E RID: 34382
+	// Token: 0x04008672 RID: 34418
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public float m_LastInflictorTime;
 
-	// Token: 0x0400864F RID: 34383
+	// Token: 0x04008673 RID: 34419
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Color m_PainColor = new Color(0.8f, 0f, 0f, 0f);
 
-	// Token: 0x04008650 RID: 34384
+	// Token: 0x04008674 RID: 34420
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Color m_ArrowColor = new Color(0.8f, 0f, 0f, 0f);
 
-	// Token: 0x04008651 RID: 34385
+	// Token: 0x04008675 RID: 34421
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Color m_FlashInvisibleColor = new Color(1f, 0f, 0f, 0f);
 
-	// Token: 0x04008652 RID: 34386
+	// Token: 0x04008676 RID: 34422
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Color m_SplatColor = Color.white;
 
-	// Token: 0x04008653 RID: 34387
+	// Token: 0x04008677 RID: 34423
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Rect m_SplatRect;
 
-	// Token: 0x04008654 RID: 34388
+	// Token: 0x04008678 RID: 34424
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public vp_FPPlayerEventHandler m_Player;
 
-	// Token: 0x0200164C RID: 5708
+	// Token: 0x02001651 RID: 5713
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public class Inflictor
 	{
-		// Token: 0x0600B2E8 RID: 45800 RVA: 0x0042C5D1 File Offset: 0x0042A7D1
+		// Token: 0x0600B321 RID: 45857 RVA: 0x0042EDB1 File Offset: 0x0042CFB1
 		public Inflictor(Transform transform, float damageTime)
 		{
 			this.Transform = transform;
 			this.DamageTime = damageTime;
 		}
 
-		// Token: 0x04008655 RID: 34389
+		// Token: 0x04008679 RID: 34425
 		public Transform Transform;
 
-		// Token: 0x04008656 RID: 34390
+		// Token: 0x0400867A RID: 34426
 		public float DamageTime;
 	}
 }

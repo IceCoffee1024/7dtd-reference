@@ -6,7 +6,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockSiblingRemove : Block
 {
-	// Token: 0x0600092F RID: 2351 RVA: 0x0003FDD0 File Offset: 0x0003DFD0
+	// Token: 0x06000934 RID: 2356 RVA: 0x0003FD68 File Offset: 0x0003DF68
 	public override void Init()
 	{
 		base.Init();
@@ -16,7 +16,7 @@ public class BlockSiblingRemove : Block
 		}
 	}
 
-	// Token: 0x06000930 RID: 2352 RVA: 0x0003FE24 File Offset: 0x0003E024
+	// Token: 0x06000935 RID: 2357 RVA: 0x0003FDBC File Offset: 0x0003DFBC
 	public override void OnBlockRemoved(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		base.OnBlockRemoved(_world, _chunk, _blockPos, _blockValue);
@@ -63,7 +63,7 @@ public class BlockSiblingRemove : Block
 		}
 	}
 
-	// Token: 0x040009A7 RID: 2471
+	// Token: 0x040009A9 RID: 2473
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Vector3i siblingDirection = Vector3i.zero;
 }

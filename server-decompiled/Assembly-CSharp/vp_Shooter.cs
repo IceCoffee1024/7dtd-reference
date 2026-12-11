@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020015E5 RID: 5605
+// Token: 0x020015EA RID: 5610
 [RequireComponent(typeof(AudioSource))]
 public class vp_Shooter : vp_Component
 {
-	// Token: 0x1700146A RID: 5226
-	// (get) Token: 0x0600AEDB RID: 44763 RVA: 0x00413951 File Offset: 0x00411B51
+	// Token: 0x17001470 RID: 5232
+	// (get) Token: 0x0600AF14 RID: 44820 RVA: 0x00416131 File Offset: 0x00414331
 	public GameObject ProjectileSpawnPoint
 	{
 		get
@@ -15,8 +15,8 @@ public class vp_Shooter : vp_Component
 		}
 	}
 
-	// Token: 0x1700146B RID: 5227
-	// (get) Token: 0x0600AEDC RID: 44764 RVA: 0x0041395C File Offset: 0x00411B5C
+	// Token: 0x17001471 RID: 5233
+	// (get) Token: 0x0600AF15 RID: 44821 RVA: 0x0041613C File Offset: 0x0041433C
 	public GameObject MuzzleFlash
 	{
 		get
@@ -31,7 +31,7 @@ public class vp_Shooter : vp_Component
 		}
 	}
 
-	// Token: 0x0600AEDD RID: 44765 RVA: 0x00413A10 File Offset: 0x00411C10
+	// Token: 0x0600AF16 RID: 44822 RVA: 0x004161F0 File Offset: 0x004143F0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Awake()
 	{
@@ -58,7 +58,7 @@ public class vp_Shooter : vp_Component
 		this.ProjectileSpawnDelay = Mathf.Min(this.ProjectileSpawnDelay, this.ProjectileFiringRate - 0.1f);
 	}
 
-	// Token: 0x0600AEDE RID: 44766 RVA: 0x00413AED File Offset: 0x00411CED
+	// Token: 0x0600AF17 RID: 44823 RVA: 0x004162CD File Offset: 0x004144CD
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Start()
 	{
@@ -69,20 +69,20 @@ public class vp_Shooter : vp_Component
 		this.Refresh();
 	}
 
-	// Token: 0x0600AEDF RID: 44767 RVA: 0x00413B1D File Offset: 0x00411D1D
+	// Token: 0x0600AF18 RID: 44824 RVA: 0x004162FD File Offset: 0x004144FD
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void LateUpdate()
 	{
 		this.FirePosition = this.m_ProjectileSpawnPoint.transform.position;
 	}
 
-	// Token: 0x0600AEE0 RID: 44768 RVA: 0x00413B35 File Offset: 0x00411D35
+	// Token: 0x0600AF19 RID: 44825 RVA: 0x00416315 File Offset: 0x00414515
 	public virtual bool CanFire()
 	{
 		return Time.time >= this.m_NextAllowedFireTime;
 	}
 
-	// Token: 0x0600AEE1 RID: 44769 RVA: 0x00413B47 File Offset: 0x00411D47
+	// Token: 0x0600AF1A RID: 44826 RVA: 0x00416327 File Offset: 0x00414527
 	public virtual bool TryFire()
 	{
 		if (Time.time < this.m_NextAllowedFireTime)
@@ -93,7 +93,7 @@ public class vp_Shooter : vp_Component
 		return true;
 	}
 
-	// Token: 0x0600AEE2 RID: 44770 RVA: 0x00413B60 File Offset: 0x00411D60
+	// Token: 0x0600AF1B RID: 44827 RVA: 0x00416340 File Offset: 0x00414540
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Fire()
 	{
@@ -133,7 +133,7 @@ public class vp_Shooter : vp_Component
 		vp_Timer.In(this.MuzzleFlashDelay, new vp_Timer.Callback(this.ShowMuzzleFlash), null);
 	}
 
-	// Token: 0x0600AEE3 RID: 44771 RVA: 0x00413C38 File Offset: 0x00411E38
+	// Token: 0x0600AF1C RID: 44828 RVA: 0x00416418 File Offset: 0x00414618
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void PlayFireSound()
 	{
@@ -146,7 +146,7 @@ public class vp_Shooter : vp_Component
 		base.Audio.Play();
 	}
 
-	// Token: 0x0600AEE4 RID: 44772 RVA: 0x00413C9C File Offset: 0x00411E9C
+	// Token: 0x0600AF1D RID: 44829 RVA: 0x0041647C File Offset: 0x0041467C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void SpawnProjectiles()
 	{
@@ -170,7 +170,7 @@ public class vp_Shooter : vp_Component
 		}
 	}
 
-	// Token: 0x0600AEE5 RID: 44773 RVA: 0x00413D8C File Offset: 0x00411F8C
+	// Token: 0x0600AF1E RID: 44830 RVA: 0x0041656C File Offset: 0x0041476C
 	public void SetSpread(int seed, Transform target)
 	{
 		global::UnityEngine.Random.InitState(seed);
@@ -178,7 +178,7 @@ public class vp_Shooter : vp_Component
 		target.Rotate(0f, global::UnityEngine.Random.Range(-this.ProjectileSpread, this.ProjectileSpread), 0f);
 	}
 
-	// Token: 0x0600AEE6 RID: 44774 RVA: 0x00413DE0 File Offset: 0x00411FE0
+	// Token: 0x0600AF1F RID: 44831 RVA: 0x004165C0 File Offset: 0x004147C0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void ShowMuzzleFlash()
 	{
@@ -194,7 +194,7 @@ public class vp_Shooter : vp_Component
 		this.MuzzleFlash.SendMessage("Shoot", SendMessageOptions.DontRequireReceiver);
 	}
 
-	// Token: 0x0600AEE7 RID: 44775 RVA: 0x00413E6C File Offset: 0x0041206C
+	// Token: 0x0600AF20 RID: 44832 RVA: 0x0041664C File Offset: 0x0041484C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void EjectShell()
 	{
@@ -226,19 +226,19 @@ public class vp_Shooter : vp_Component
 		}
 	}
 
-	// Token: 0x0600AEE8 RID: 44776 RVA: 0x0041401B File Offset: 0x0041221B
+	// Token: 0x0600AF21 RID: 44833 RVA: 0x004167FB File Offset: 0x004149FB
 	public virtual void DisableFiring(float seconds = 10000000f)
 	{
 		this.m_NextAllowedFireTime = Time.time + seconds;
 	}
 
-	// Token: 0x0600AEE9 RID: 44777 RVA: 0x0041402A File Offset: 0x0041222A
+	// Token: 0x0600AF22 RID: 44834 RVA: 0x0041680A File Offset: 0x00414A0A
 	public virtual void EnableFiring()
 	{
 		this.m_NextAllowedFireTime = Time.time;
 	}
 
-	// Token: 0x0600AEEA RID: 44778 RVA: 0x00414038 File Offset: 0x00412238
+	// Token: 0x0600AF23 RID: 44835 RVA: 0x00416818 File Offset: 0x00414A18
 	public override void Refresh()
 	{
 		if (this.MuzzleFlash != null)
@@ -285,7 +285,7 @@ public class vp_Shooter : vp_Component
 		}
 	}
 
-	// Token: 0x0600AEEB RID: 44779 RVA: 0x0041420E File Offset: 0x0041240E
+	// Token: 0x0600AF24 RID: 44836 RVA: 0x004169EE File Offset: 0x00414BEE
 	public override void Activate()
 	{
 		base.Activate();
@@ -295,7 +295,7 @@ public class vp_Shooter : vp_Component
 		}
 	}
 
-	// Token: 0x0600AEEC RID: 44780 RVA: 0x00414230 File Offset: 0x00412430
+	// Token: 0x0600AF25 RID: 44837 RVA: 0x00416A10 File Offset: 0x00414C10
 	public override void Deactivate()
 	{
 		base.Deactivate();
@@ -305,7 +305,7 @@ public class vp_Shooter : vp_Component
 		}
 	}
 
-	// Token: 0x0600AEED RID: 44781 RVA: 0x00414254 File Offset: 0x00412454
+	// Token: 0x0600AF26 RID: 44838 RVA: 0x00416A34 File Offset: 0x00414C34
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void DrawProjectileDebugInfo(int projectileIndex)
 	{
@@ -320,144 +320,144 @@ public class vp_Shooter : vp_Component
 		}
 	}
 
-	// Token: 0x04008220 RID: 33312
+	// Token: 0x04008244 RID: 33348
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public CharacterController m_CharacterController;
 
-	// Token: 0x04008221 RID: 33313
+	// Token: 0x04008245 RID: 33349
 	public GameObject m_ProjectileSpawnPoint;
 
-	// Token: 0x04008222 RID: 33314
+	// Token: 0x04008246 RID: 33350
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public GameObject m_ProjectileDefaultSpawnpoint;
 
-	// Token: 0x04008223 RID: 33315
+	// Token: 0x04008247 RID: 33351
 	public GameObject ProjectilePrefab;
 
-	// Token: 0x04008224 RID: 33316
+	// Token: 0x04008248 RID: 33352
 	public float ProjectileScale = 1f;
 
-	// Token: 0x04008225 RID: 33317
+	// Token: 0x04008249 RID: 33353
 	public float ProjectileFiringRate = 0.3f;
 
-	// Token: 0x04008226 RID: 33318
+	// Token: 0x0400824A RID: 33354
 	public float ProjectileSpawnDelay;
 
-	// Token: 0x04008227 RID: 33319
+	// Token: 0x0400824B RID: 33355
 	public int ProjectileCount = 1;
 
-	// Token: 0x04008228 RID: 33320
+	// Token: 0x0400824C RID: 33356
 	public float ProjectileSpread;
 
-	// Token: 0x04008229 RID: 33321
+	// Token: 0x0400824D RID: 33357
 	public bool ProjectileSourceIsRoot = true;
 
-	// Token: 0x0400822A RID: 33322
+	// Token: 0x0400824E RID: 33358
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public float m_NextAllowedFireTime;
 
-	// Token: 0x0400822B RID: 33323
+	// Token: 0x0400824F RID: 33359
 	public Vector3 MuzzleFlashPosition = Vector3.zero;
 
-	// Token: 0x0400822C RID: 33324
+	// Token: 0x04008250 RID: 33360
 	public Vector3 MuzzleFlashScale = Vector3.one;
 
-	// Token: 0x0400822D RID: 33325
+	// Token: 0x04008251 RID: 33361
 	public float MuzzleFlashFadeSpeed = 0.075f;
 
-	// Token: 0x0400822E RID: 33326
+	// Token: 0x04008252 RID: 33362
 	public GameObject MuzzleFlashPrefab;
 
-	// Token: 0x0400822F RID: 33327
+	// Token: 0x04008253 RID: 33363
 	public float MuzzleFlashDelay;
 
-	// Token: 0x04008230 RID: 33328
+	// Token: 0x04008254 RID: 33364
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public GameObject m_MuzzleFlash;
 
-	// Token: 0x04008231 RID: 33329
+	// Token: 0x04008255 RID: 33365
 	public Transform m_MuzzleFlashSpawnPoint;
 
-	// Token: 0x04008232 RID: 33330
+	// Token: 0x04008256 RID: 33366
 	public GameObject ShellPrefab;
 
-	// Token: 0x04008233 RID: 33331
+	// Token: 0x04008257 RID: 33367
 	public float ShellScale = 1f;
 
-	// Token: 0x04008234 RID: 33332
+	// Token: 0x04008258 RID: 33368
 	public Vector3 ShellEjectDirection = new Vector3(1f, 1f, 1f);
 
-	// Token: 0x04008235 RID: 33333
+	// Token: 0x04008259 RID: 33369
 	public Vector3 ShellEjectPosition = new Vector3(1f, 0f, 1f);
 
-	// Token: 0x04008236 RID: 33334
+	// Token: 0x0400825A RID: 33370
 	public float ShellEjectVelocity = 0.2f;
 
-	// Token: 0x04008237 RID: 33335
+	// Token: 0x0400825B RID: 33371
 	public float ShellEjectDelay;
 
-	// Token: 0x04008238 RID: 33336
+	// Token: 0x0400825C RID: 33372
 	public float ShellEjectSpin;
 
-	// Token: 0x04008239 RID: 33337
+	// Token: 0x0400825D RID: 33373
 	public Transform m_ShellEjectSpawnPoint;
 
-	// Token: 0x0400823A RID: 33338
+	// Token: 0x0400825E RID: 33374
 	public AudioClip SoundFire;
 
-	// Token: 0x0400823B RID: 33339
+	// Token: 0x0400825F RID: 33375
 	public float SoundFireDelay;
 
-	// Token: 0x0400823C RID: 33340
+	// Token: 0x04008260 RID: 33376
 	public Vector2 SoundFirePitch = new Vector2(1f, 1f);
 
-	// Token: 0x0400823D RID: 33341
+	// Token: 0x04008261 RID: 33377
 	public vp_Shooter.NetworkFunc m_SendFireEventToNetworkFunc;
 
-	// Token: 0x0400823E RID: 33342
+	// Token: 0x04008262 RID: 33378
 	public vp_Shooter.FirePositionFunc GetFirePosition;
 
-	// Token: 0x0400823F RID: 33343
+	// Token: 0x04008263 RID: 33379
 	public vp_Shooter.FireRotationFunc GetFireRotation;
 
-	// Token: 0x04008240 RID: 33344
+	// Token: 0x04008264 RID: 33380
 	public vp_Shooter.FireSeedFunc GetFireSeed;
 
-	// Token: 0x04008241 RID: 33345
+	// Token: 0x04008265 RID: 33381
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Vector3 m_CurrentFirePosition = Vector3.zero;
 
-	// Token: 0x04008242 RID: 33346
+	// Token: 0x04008266 RID: 33382
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Quaternion m_CurrentFireRotation = Quaternion.identity;
 
-	// Token: 0x04008243 RID: 33347
+	// Token: 0x04008267 RID: 33383
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public int m_CurrentFireSeed;
 
-	// Token: 0x04008244 RID: 33348
+	// Token: 0x04008268 RID: 33384
 	public Vector3 FirePosition = Vector3.zero;
 
-	// Token: 0x020015E6 RID: 5606
-	// (Invoke) Token: 0x0600AEF3 RID: 44787
+	// Token: 0x020015EB RID: 5611
+	// (Invoke) Token: 0x0600AF2C RID: 44844
 	public delegate void NetworkFunc();
 
-	// Token: 0x020015E7 RID: 5607
-	// (Invoke) Token: 0x0600AEF7 RID: 44791
+	// Token: 0x020015EC RID: 5612
+	// (Invoke) Token: 0x0600AF30 RID: 44848
 	public delegate Vector3 FirePositionFunc();
 
-	// Token: 0x020015E8 RID: 5608
-	// (Invoke) Token: 0x0600AEFB RID: 44795
+	// Token: 0x020015ED RID: 5613
+	// (Invoke) Token: 0x0600AF34 RID: 44852
 	public delegate Quaternion FireRotationFunc();
 
-	// Token: 0x020015E9 RID: 5609
-	// (Invoke) Token: 0x0600AEFF RID: 44799
+	// Token: 0x020015EE RID: 5614
+	// (Invoke) Token: 0x0600AF38 RID: 44856
 	public delegate int FireSeedFunc();
 }

@@ -1,18 +1,18 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x0200079A RID: 1946
+// Token: 0x0200079B RID: 1947
 [Preserve]
 public class AuthFinalizer : AuthorizerAbs
 {
-	// Token: 0x06003A06 RID: 14854 RVA: 0x00179E86 File Offset: 0x00178086
+	// Token: 0x06003A25 RID: 14885 RVA: 0x0017A732 File Offset: 0x00178932
 	public AuthFinalizer()
 	{
 		AuthFinalizer.Instance = this;
 	}
 
-	// Token: 0x1700061A RID: 1562
-	// (get) Token: 0x06003A07 RID: 14855 RVA: 0x00179E94 File Offset: 0x00178094
+	// Token: 0x17000619 RID: 1561
+	// (get) Token: 0x06003A26 RID: 14886 RVA: 0x0017A740 File Offset: 0x00178940
 	public override int Order
 	{
 		get
@@ -21,8 +21,8 @@ public class AuthFinalizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x1700061B RID: 1563
-	// (get) Token: 0x06003A08 RID: 14856 RVA: 0x00179E9B File Offset: 0x0017809B
+	// Token: 0x1700061A RID: 1562
+	// (get) Token: 0x06003A27 RID: 14887 RVA: 0x0017A747 File Offset: 0x00178947
 	public override string AuthorizerName
 	{
 		get
@@ -31,8 +31,8 @@ public class AuthFinalizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x1700061C RID: 1564
-	// (get) Token: 0x06003A09 RID: 14857 RVA: 0x000200DA File Offset: 0x0001E2DA
+	// Token: 0x1700061B RID: 1563
+	// (get) Token: 0x06003A28 RID: 14888 RVA: 0x0001FF22 File Offset: 0x0001E122
 	public override string StateLocalizationKey
 	{
 		get
@@ -41,19 +41,19 @@ public class AuthFinalizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x06003A0A RID: 14858 RVA: 0x00179EA4 File Offset: 0x001780A4
+	// Token: 0x06003A29 RID: 14889 RVA: 0x0017A750 File Offset: 0x00178950
 	public override ValueTuple<EAuthorizerSyncResult, GameUtils.KickPlayerData?> Authorize(ClientInfo _clientInfo)
 	{
 		_clientInfo.SendPackage(NetPackageManager.GetPackage<NetPackageAuthConfirmation>().Setup());
 		return new ValueTuple<EAuthorizerSyncResult, GameUtils.KickPlayerData?>(EAuthorizerSyncResult.WaitAsync, null);
 	}
 
-	// Token: 0x06003A0B RID: 14859 RVA: 0x00179774 File Offset: 0x00177974
+	// Token: 0x06003A2A RID: 14890 RVA: 0x0017A020 File Offset: 0x00178220
 	public void ReplyReceived(ClientInfo _cInfo)
 	{
 		this.authResponsesHandler.AuthorizationAccepted(this, _cInfo);
 	}
 
-	// Token: 0x04002F74 RID: 12148
+	// Token: 0x04002F86 RID: 12166
 	public static AuthFinalizer Instance;
 }

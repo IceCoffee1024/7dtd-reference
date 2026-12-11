@@ -2,7 +2,7 @@
 
 namespace Platform
 {
-	// Token: 0x02001BEB RID: 7147
+	// Token: 0x02001BFD RID: 7165
 	public interface IPlatformNetworkClient : INetworkClient
 	{
 	}

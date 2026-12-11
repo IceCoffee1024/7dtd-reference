@@ -1,13 +1,13 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FD8 RID: 4056
+// Token: 0x02000FDA RID: 4058
 [Preserve]
 public class XUiC_PowerSourceSlots : XUiC_ItemStackGrid
 {
-	// Token: 0x17000F0B RID: 3851
-	// (get) Token: 0x06007F90 RID: 32656 RVA: 0x00308776 File Offset: 0x00306976
-	// (set) Token: 0x06007F91 RID: 32657 RVA: 0x0030877E File Offset: 0x0030697E
+	// Token: 0x17000F0E RID: 3854
+	// (get) Token: 0x06007FB6 RID: 32694 RVA: 0x00309FE2 File Offset: 0x003081E2
+	// (set) Token: 0x06007FB7 RID: 32695 RVA: 0x00309FEA File Offset: 0x003081EA
 	public TileEntityPowerSource TileEntity
 	{
 		get
@@ -21,7 +21,7 @@ public class XUiC_PowerSourceSlots : XUiC_ItemStackGrid
 		}
 	}
 
-	// Token: 0x06007F92 RID: 32658 RVA: 0x00308798 File Offset: 0x00306998
+	// Token: 0x06007FB8 RID: 32696 RVA: 0x0030A004 File Offset: 0x00308204
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetRequirements()
 	{
@@ -36,8 +36,8 @@ public class XUiC_PowerSourceSlots : XUiC_ItemStackGrid
 		}
 	}
 
-	// Token: 0x17000F0C RID: 3852
-	// (get) Token: 0x06007F93 RID: 32659 RVA: 0x00060491 File Offset: 0x0005E691
+	// Token: 0x17000F0F RID: 3855
+	// (get) Token: 0x06007FB9 RID: 32697 RVA: 0x0006046D File Offset: 0x0005E66D
 	public override XUiC_ItemStack.StackLocationTypes StackLocation
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -47,25 +47,25 @@ public class XUiC_PowerSourceSlots : XUiC_ItemStackGrid
 		}
 	}
 
-	// Token: 0x17000F0D RID: 3853
-	// (get) Token: 0x06007F94 RID: 32660 RVA: 0x003087E1 File Offset: 0x003069E1
-	// (set) Token: 0x06007F95 RID: 32661 RVA: 0x003087E9 File Offset: 0x003069E9
+	// Token: 0x17000F10 RID: 3856
+	// (get) Token: 0x06007FBA RID: 32698 RVA: 0x0030A04D File Offset: 0x0030824D
+	// (set) Token: 0x06007FBB RID: 32699 RVA: 0x0030A055 File Offset: 0x00308255
 	public XUiC_PowerSourceWindowGroup Owner { get; set; }
 
-	// Token: 0x06007F96 RID: 32662 RVA: 0x00307B2B File Offset: 0x00305D2B
+	// Token: 0x06007FBC RID: 32700 RVA: 0x00309397 File Offset: 0x00307597
 	public virtual void SetSlots(ItemStack[] stacks)
 	{
 		this.items = stacks;
 		base.SetStacks(stacks);
 	}
 
-	// Token: 0x06007F97 RID: 32663 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x06007FBD RID: 32701 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public virtual bool HasRequirement(Recipe recipe)
 	{
 		return true;
 	}
 
-	// Token: 0x06007F98 RID: 32664 RVA: 0x003087F4 File Offset: 0x003069F4
+	// Token: 0x06007FBE RID: 32702 RVA: 0x0030A060 File Offset: 0x00308260
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -80,7 +80,7 @@ public class XUiC_PowerSourceSlots : XUiC_ItemStackGrid
 		XUiC_PowerSourceSlots.Current = this;
 	}
 
-	// Token: 0x06007F99 RID: 32665 RVA: 0x00308854 File Offset: 0x00306A54
+	// Token: 0x06007FBF RID: 32703 RVA: 0x0030A0C0 File Offset: 0x003082C0
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -93,7 +93,7 @@ public class XUiC_PowerSourceSlots : XUiC_ItemStackGrid
 		XUiC_PowerSourceSlots.Current = (this.xui.CurrentPowerSourceSlots = null);
 	}
 
-	// Token: 0x06007F9A RID: 32666 RVA: 0x003088B0 File Offset: 0x00306AB0
+	// Token: 0x06007FC0 RID: 32704 RVA: 0x0030A11C File Offset: 0x0030831C
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public void SetOn(bool isOn)
 	{
@@ -107,7 +107,7 @@ public class XUiC_PowerSourceSlots : XUiC_ItemStackGrid
 		}
 	}
 
-	// Token: 0x06007F9B RID: 32667 RVA: 0x003088E8 File Offset: 0x00306AE8
+	// Token: 0x06007FC1 RID: 32705 RVA: 0x0030A154 File Offset: 0x00308354
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void UpdateBackend(ItemStack[] stackList)
 	{
@@ -117,7 +117,7 @@ public class XUiC_PowerSourceSlots : XUiC_ItemStackGrid
 		this.windowGroup.Controller.SetAllChildrenDirty();
 	}
 
-	// Token: 0x06007F9C RID: 32668 RVA: 0x00308918 File Offset: 0x00306B18
+	// Token: 0x06007FC2 RID: 32706 RVA: 0x0030A184 File Offset: 0x00308384
 	public override void Update(float _dt)
 	{
 		if (GameManager.Instance == null && GameManager.Instance.World == null)
@@ -136,13 +136,13 @@ public class XUiC_PowerSourceSlots : XUiC_ItemStackGrid
 		base.RefreshBindings();
 	}
 
-	// Token: 0x06007F9D RID: 32669 RVA: 0x00308973 File Offset: 0x00306B73
+	// Token: 0x06007FC3 RID: 32707 RVA: 0x0030A1DF File Offset: 0x003083DF
 	public void Refresh()
 	{
 		this.SetSlots(this.tileEntity.ItemSlots);
 	}
 
-	// Token: 0x06007F9E RID: 32670 RVA: 0x00308986 File Offset: 0x00306B86
+	// Token: 0x06007FC4 RID: 32708 RVA: 0x0030A1F2 File Offset: 0x003083F2
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public bool TryAddItemToSlot(ItemClass itemClass, ItemStack itemStack)
 	{
@@ -158,10 +158,10 @@ public class XUiC_PowerSourceSlots : XUiC_ItemStackGrid
 		return flag;
 	}
 
-	// Token: 0x04005EB9 RID: 24249
+	// Token: 0x04005ECE RID: 24270
 	public static XUiC_PowerSourceSlots Current;
 
-	// Token: 0x04005EBA RID: 24250
+	// Token: 0x04005ECF RID: 24271
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TileEntityPowerSource tileEntity;
 }

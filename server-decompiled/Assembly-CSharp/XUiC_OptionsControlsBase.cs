@@ -6,16 +6,16 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000DBF RID: 3519
+// Token: 0x02000DC0 RID: 3520
 [global::UnityEngine.Scripting.Preserve]
 public abstract class XUiC_OptionsControlsBase : XUiC_OptionsDialogBase
 {
 	// Token: 0x14000094 RID: 148
-	// (add) Token: 0x06006AB6 RID: 27318 RVA: 0x002A0354 File Offset: 0x0029E554
-	// (remove) Token: 0x06006AB7 RID: 27319 RVA: 0x002A0388 File Offset: 0x0029E588
+	// (add) Token: 0x06006AD8 RID: 27352 RVA: 0x002A17C4 File Offset: 0x0029F9C4
+	// (remove) Token: 0x06006AD9 RID: 27353 RVA: 0x002A17F8 File Offset: 0x0029F9F8
 	public static event Action OnSettingsChanged;
 
-	// Token: 0x06006AB8 RID: 27320 RVA: 0x002A03BC File Offset: 0x0029E5BC
+	// Token: 0x06006ADA RID: 27354 RVA: 0x002A182C File Offset: 0x0029FA2C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void doResetToDefaultsInternal()
 	{
@@ -26,11 +26,11 @@ public abstract class XUiC_OptionsControlsBase : XUiC_OptionsDialogBase
 		}
 	}
 
-	// Token: 0x06006AB9 RID: 27321
+	// Token: 0x06006ADB RID: 27355
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public abstract void createControlsEntries();
 
-	// Token: 0x06006ABA RID: 27322 RVA: 0x002A03F6 File Offset: 0x0029E5F6
+	// Token: 0x06006ADC RID: 27356 RVA: 0x002A1866 File Offset: 0x0029FA66
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void afterChangesSaved()
 	{
@@ -46,7 +46,7 @@ public abstract class XUiC_OptionsControlsBase : XUiC_OptionsDialogBase
 		onSettingsChanged();
 	}
 
-	// Token: 0x06006ABB RID: 27323 RVA: 0x002A0420 File Offset: 0x0029E620
+	// Token: 0x06006ADD RID: 27357 RVA: 0x002A1890 File Offset: 0x0029FA90
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void storeCurrentBindings()
 	{
@@ -57,7 +57,7 @@ public abstract class XUiC_OptionsControlsBase : XUiC_OptionsDialogBase
 		}
 	}
 
-	// Token: 0x06006ABC RID: 27324 RVA: 0x002A048C File Offset: 0x0029E68C
+	// Token: 0x06006ADE RID: 27358 RVA: 0x002A18FC File Offset: 0x0029FAFC
 	public override void OnOpen()
 	{
 		if (!this.initialized)
@@ -69,7 +69,7 @@ public abstract class XUiC_OptionsControlsBase : XUiC_OptionsDialogBase
 		base.OnOpen();
 	}
 
-	// Token: 0x06006ABD RID: 27325 RVA: 0x002A04B5 File Offset: 0x0029E6B5
+	// Token: 0x06006ADF RID: 27359 RVA: 0x002A1925 File Offset: 0x0029FB25
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator storeBindingsLater()
 	{
@@ -79,34 +79,34 @@ public abstract class XUiC_OptionsControlsBase : XUiC_OptionsDialogBase
 		yield break;
 	}
 
-	// Token: 0x06006ABE RID: 27326 RVA: 0x002A04C4 File Offset: 0x0029E6C4
+	// Token: 0x06006AE0 RID: 27360 RVA: 0x002A1934 File Offset: 0x0029FB34
 	public override void OnClose()
 	{
 		base.OnClose();
 		PlatformManager.NativePlatform.Input.LoadActionSetsFromStrings(this.actionBindingsOnOpen);
 	}
 
-	// Token: 0x06006ABF RID: 27327 RVA: 0x002A04E1 File Offset: 0x0029E6E1
+	// Token: 0x06006AE1 RID: 27361 RVA: 0x002A1951 File Offset: 0x0029FB51
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiC_OptionsControlsBase()
 	{
 	}
 
-	// Token: 0x040051B5 RID: 20917
+	// Token: 0x040051C8 RID: 20936
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool initialized;
 
-	// Token: 0x040051B6 RID: 20918
+	// Token: 0x040051C9 RID: 20937
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public readonly List<string> actionBindingsOnOpen = new List<string>();
 
-	// Token: 0x02000DC0 RID: 3520
+	// Token: 0x02000DC1 RID: 3521
 	[global::UnityEngine.Scripting.Preserve]
 	public class XUiC_BindingEntry : XUiController
 	{
-		// Token: 0x17000BA9 RID: 2985
-		// (get) Token: 0x06006AC0 RID: 27328 RVA: 0x002A04F4 File Offset: 0x0029E6F4
-		// (set) Token: 0x06006AC1 RID: 27329 RVA: 0x002A04FC File Offset: 0x0029E6FC
+		// Token: 0x17000BAB RID: 2987
+		// (get) Token: 0x06006AE2 RID: 27362 RVA: 0x002A1964 File Offset: 0x0029FB64
+		// (set) Token: 0x06006AE3 RID: 27363 RVA: 0x002A196C File Offset: 0x0029FB6C
 		public PlayerAction Action
 		{
 			get
@@ -133,9 +133,9 @@ public abstract class XUiC_OptionsControlsBase : XUiC_OptionsDialogBase
 			}
 		}
 
-		// Token: 0x17000BAA RID: 2986
-		// (get) Token: 0x06006AC2 RID: 27330 RVA: 0x002A0576 File Offset: 0x0029E776
-		// (set) Token: 0x06006AC3 RID: 27331 RVA: 0x002A057E File Offset: 0x0029E77E
+		// Token: 0x17000BAC RID: 2988
+		// (get) Token: 0x06006AE4 RID: 27364 RVA: 0x002A19E6 File Offset: 0x0029FBE6
+		// (set) Token: 0x06006AE5 RID: 27365 RVA: 0x002A19EE File Offset: 0x0029FBEE
 		[XuiXmlAttribute("for_controller", false)]
 		public bool IsControllerBinding
 		{
@@ -154,8 +154,8 @@ public abstract class XUiC_OptionsControlsBase : XUiC_OptionsDialogBase
 			}
 		}
 
-		// Token: 0x17000BAB RID: 2987
-		// (get) Token: 0x06006AC4 RID: 27332 RVA: 0x002A0598 File Offset: 0x0029E798
+		// Token: 0x17000BAD RID: 2989
+		// (get) Token: 0x06006AE6 RID: 27366 RVA: 0x002A1A08 File Offset: 0x0029FC08
 		[XuiXmlBinding("has_action")]
 		public bool HasAction
 		{
@@ -165,8 +165,8 @@ public abstract class XUiC_OptionsControlsBase : XUiC_OptionsDialogBase
 			}
 		}
 
-		// Token: 0x17000BAC RID: 2988
-		// (get) Token: 0x06006AC5 RID: 27333 RVA: 0x002A05A3 File Offset: 0x0029E7A3
+		// Token: 0x17000BAE RID: 2990
+		// (get) Token: 0x06006AE7 RID: 27367 RVA: 0x002A1A13 File Offset: 0x0029FC13
 		[XuiXmlBinding("allow_rebind")]
 		public bool AllowRebind
 		{
@@ -177,8 +177,8 @@ public abstract class XUiC_OptionsControlsBase : XUiC_OptionsDialogBase
 			}
 		}
 
-		// Token: 0x17000BAD RID: 2989
-		// (get) Token: 0x06006AC6 RID: 27334 RVA: 0x002A05B6 File Offset: 0x0029E7B6
+		// Token: 0x17000BAF RID: 2991
+		// (get) Token: 0x06006AE8 RID: 27368 RVA: 0x002A1A26 File Offset: 0x0029FC26
 		[XuiXmlBinding("action_label")]
 		public string ActionLabel
 		{
@@ -189,8 +189,8 @@ public abstract class XUiC_OptionsControlsBase : XUiC_OptionsDialogBase
 			}
 		}
 
-		// Token: 0x17000BAE RID: 2990
-		// (get) Token: 0x06006AC7 RID: 27335 RVA: 0x002A05D3 File Offset: 0x0029E7D3
+		// Token: 0x17000BB0 RID: 2992
+		// (get) Token: 0x06006AE9 RID: 27369 RVA: 0x002A1A43 File Offset: 0x0029FC43
 		[XuiXmlBinding("action_description")]
 		public string ActionDescription
 		{
@@ -201,8 +201,8 @@ public abstract class XUiC_OptionsControlsBase : XUiC_OptionsDialogBase
 			}
 		}
 
-		// Token: 0x17000BAF RID: 2991
-		// (get) Token: 0x06006AC8 RID: 27336 RVA: 0x002A05F0 File Offset: 0x0029E7F0
+		// Token: 0x17000BB1 RID: 2993
+		// (get) Token: 0x06006AEA RID: 27370 RVA: 0x002A1A60 File Offset: 0x0029FC60
 		[XuiXmlBinding("action_binding")]
 		public string ActionBinding
 		{
@@ -212,21 +212,21 @@ public abstract class XUiC_OptionsControlsBase : XUiC_OptionsDialogBase
 			}
 		}
 
-		// Token: 0x06006AC9 RID: 27337 RVA: 0x002A0601 File Offset: 0x0029E801
+		// Token: 0x06006AEB RID: 27371 RVA: 0x002A1A71 File Offset: 0x0029FC71
 		public override void Init()
 		{
 			base.Init();
 			base.registerForInputStyleChanges();
 		}
 
-		// Token: 0x06006ACA RID: 27338 RVA: 0x002A060F File Offset: 0x0029E80F
+		// Token: 0x06006AEC RID: 27372 RVA: 0x002A1A7F File Offset: 0x0029FC7F
 		public override void OnOpen()
 		{
 			base.OnOpen();
 			this.frameOpened = Time.frameCount;
 		}
 
-		// Token: 0x06006ACB RID: 27339 RVA: 0x002A0624 File Offset: 0x0029E824
+		// Token: 0x06006AED RID: 27373 RVA: 0x002A1A94 File Offset: 0x0029FC94
 		public override void Update(float _dt)
 		{
 			base.Update(_dt);
@@ -238,7 +238,7 @@ public abstract class XUiC_OptionsControlsBase : XUiC_OptionsDialogBase
 			}
 		}
 
-		// Token: 0x06006ACC RID: 27340 RVA: 0x002A0677 File Offset: 0x0029E877
+		// Token: 0x06006AEE RID: 27374 RVA: 0x002A1AE7 File Offset: 0x0029FCE7
 		public override void Cleanup()
 		{
 			base.Cleanup();
@@ -248,7 +248,7 @@ public abstract class XUiC_OptionsControlsBase : XUiC_OptionsDialogBase
 			}
 		}
 
-		// Token: 0x06006ACD RID: 27341 RVA: 0x002A069E File Offset: 0x0029E89E
+		// Token: 0x06006AEF RID: 27375 RVA: 0x002A1B0E File Offset: 0x0029FD0E
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void inputStyleChanged(PlayerInputManager.InputStyle _oldStyle, PlayerInputManager.InputStyle _newStyle)
 		{
@@ -256,7 +256,7 @@ public abstract class XUiC_OptionsControlsBase : XUiC_OptionsDialogBase
 			this.IsDirty = true;
 		}
 
-		// Token: 0x06006ACE RID: 27342 RVA: 0x002A06AF File Offset: 0x0029E8AF
+		// Token: 0x06006AF0 RID: 27376 RVA: 0x002A1B1F File Offset: 0x0029FD1F
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void actionBindingsChanged()
 		{
@@ -268,7 +268,7 @@ public abstract class XUiC_OptionsControlsBase : XUiC_OptionsDialogBase
 			this.parentControls.SetChanged();
 		}
 
-		// Token: 0x06006ACF RID: 27343 RVA: 0x002A06D3 File Offset: 0x0029E8D3
+		// Token: 0x06006AF1 RID: 27377 RVA: 0x002A1B43 File Offset: 0x0029FD43
 		public void ResetToDefault()
 		{
 			PlayerAction playerAction = this.action;
@@ -279,7 +279,7 @@ public abstract class XUiC_OptionsControlsBase : XUiC_OptionsDialogBase
 			playerAction.ResetBindings();
 		}
 
-		// Token: 0x06006AD0 RID: 27344 RVA: 0x002A06E5 File Offset: 0x0029E8E5
+		// Token: 0x06006AF2 RID: 27378 RVA: 0x002A1B55 File Offset: 0x0029FD55
 		[XuiBindEvent("OnPress", "button")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void newBindingClick(XUiController _sender, int _mouseButton)
@@ -291,7 +291,7 @@ public abstract class XUiC_OptionsControlsBase : XUiC_OptionsDialogBase
 			XUiC_OptionsControlsNewBinding.GetNewBinding(this.xui, this.action, this.isControllerBinding);
 		}
 
-		// Token: 0x06006AD1 RID: 27345 RVA: 0x002A0714 File Offset: 0x0029E914
+		// Token: 0x06006AF3 RID: 27379 RVA: 0x002A1B84 File Offset: 0x0029FD84
 		[XuiBindEvent("OnPress", "unbind")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void unbindButtonClick(XUiController _sender, int _mouseButton)
@@ -303,37 +303,37 @@ public abstract class XUiC_OptionsControlsBase : XUiC_OptionsDialogBase
 			this.action.UnbindBindingsOfType(this.isControllerBinding);
 		}
 
-		// Token: 0x040051B7 RID: 20919
+		// Token: 0x040051CA RID: 20938
 		[XuiBindParent(true)]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly XUiC_OptionsDialogBase parentControls;
 
-		// Token: 0x040051B8 RID: 20920
+		// Token: 0x040051CB RID: 20939
 		[PublicizedFrom(EAccessModifier.Private)]
 		public PlayerAction action;
 
-		// Token: 0x040051B9 RID: 20921
+		// Token: 0x040051CC RID: 20940
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool isControllerBinding;
 
-		// Token: 0x040051BA RID: 20922
+		// Token: 0x040051CD RID: 20941
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int frameOpened;
 
-		// Token: 0x040051BB RID: 20923
+		// Token: 0x040051CE RID: 20942
 		[PublicizedFrom(EAccessModifier.Private)]
 		public PlayerActionData.ActionUserData actionData;
 
-		// Token: 0x040051BC RID: 20924
+		// Token: 0x040051CF RID: 20943
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingString;
 
-		// Token: 0x040051BD RID: 20925
+		// Token: 0x040051D0 RID: 20944
 		[XuiBindComponent("unbind", true)]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly XUiC_Button unbind;
 
-		// Token: 0x040051BE RID: 20926
+		// Token: 0x040051D1 RID: 20945
 		[XuiBindComponent("background", true)]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly XUiC_Button button;

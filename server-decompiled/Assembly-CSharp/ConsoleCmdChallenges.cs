@@ -4,25 +4,25 @@ using Challenges;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x020001F6 RID: 502
+// Token: 0x020001F5 RID: 501
 [Preserve]
 public class ConsoleCmdChallenges : ConsoleCmdAbstract
 {
-	// Token: 0x06000F5C RID: 3932 RVA: 0x00063EB1 File Offset: 0x000620B1
+	// Token: 0x06000F66 RID: 3942 RVA: 0x00063E8D File Offset: 0x0006208D
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "challenges" };
 	}
 
-	// Token: 0x06000F5D RID: 3933 RVA: 0x00063EC1 File Offset: 0x000620C1
+	// Token: 0x06000F67 RID: 3943 RVA: 0x00063E9D File Offset: 0x0006209D
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Complete certain challenges";
 	}
 
-	// Token: 0x06000F5E RID: 3934 RVA: 0x00063EC8 File Offset: 0x000620C8
+	// Token: 0x06000F68 RID: 3944 RVA: 0x00063EA4 File Offset: 0x000620A4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
@@ -33,8 +33,8 @@ public class ConsoleCmdChallenges : ConsoleCmdAbstract
 		}).Unindent(true);
 	}
 
-	// Token: 0x17000146 RID: 326
-	// (get) Token: 0x06000F5F RID: 3935 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000145 RID: 325
+	// (get) Token: 0x06000F69 RID: 3945 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -43,8 +43,8 @@ public class ConsoleCmdChallenges : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x17000147 RID: 327
-	// (get) Token: 0x06000F60 RID: 3936 RVA: 0x0006064B File Offset: 0x0005E84B
+	// Token: 0x17000146 RID: 326
+	// (get) Token: 0x06000F6A RID: 3946 RVA: 0x00060627 File Offset: 0x0005E827
 	public override DeviceFlag AllowedDeviceTypesClient
 	{
 		get
@@ -53,7 +53,7 @@ public class ConsoleCmdChallenges : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06000F61 RID: 3937 RVA: 0x00063F6C File Offset: 0x0006216C
+	// Token: 0x06000F6B RID: 3947 RVA: 0x00063F48 File Offset: 0x00062148
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (GameManager.IsDedicatedServer)
@@ -85,7 +85,7 @@ public class ConsoleCmdChallenges : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("Unknown subcommand '" + text + "'");
 	}
 
-	// Token: 0x06000F62 RID: 3938 RVA: 0x00064044 File Offset: 0x00062244
+	// Token: 0x06000F6C RID: 3948 RVA: 0x00064020 File Offset: 0x00062220
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void executeListGroups(List<string> _params)
 	{
@@ -112,7 +112,7 @@ public class ConsoleCmdChallenges : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06000F63 RID: 3939 RVA: 0x00064130 File Offset: 0x00062330
+	// Token: 0x06000F6D RID: 3949 RVA: 0x0006410C File Offset: 0x0006230C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void executeList(List<string> _params)
 	{
@@ -148,7 +148,7 @@ public class ConsoleCmdChallenges : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06000F64 RID: 3940 RVA: 0x0006423C File Offset: 0x0006243C
+	// Token: 0x06000F6E RID: 3950 RVA: 0x00064218 File Offset: 0x00062418
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void executeComplete(List<string> _params)
 	{

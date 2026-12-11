@@ -9,12 +9,12 @@ using Services.Analytics;
 using Services.Analytics.Events;
 using UnityEngine.Scripting;
 
-// Token: 0x02001087 RID: 4231
+// Token: 0x02001089 RID: 4233
 [Preserve]
 public class XUiC_SkillPerkLevel : XUiController
 {
-	// Token: 0x17000FD3 RID: 4051
-	// (set) Token: 0x06008614 RID: 34324 RVA: 0x00333ABE File Offset: 0x00331CBE
+	// Token: 0x17000FD6 RID: 4054
+	// (set) Token: 0x0600863A RID: 34362 RVA: 0x003353E6 File Offset: 0x003335E6
 	public int ListIndex
 	{
 		set
@@ -27,9 +27,9 @@ public class XUiC_SkillPerkLevel : XUiController
 		}
 	}
 
-	// Token: 0x17000FD4 RID: 4052
-	// (get) Token: 0x06008615 RID: 34325 RVA: 0x00333AD7 File Offset: 0x00331CD7
-	// (set) Token: 0x06008616 RID: 34326 RVA: 0x00333ADF File Offset: 0x00331CDF
+	// Token: 0x17000FD7 RID: 4055
+	// (get) Token: 0x0600863B RID: 34363 RVA: 0x003353FF File Offset: 0x003335FF
+	// (set) Token: 0x0600863C RID: 34364 RVA: 0x00335407 File Offset: 0x00333607
 	public int Level
 	{
 		get
@@ -46,8 +46,8 @@ public class XUiC_SkillPerkLevel : XUiController
 		}
 	}
 
-	// Token: 0x17000FD5 RID: 4053
-	// (set) Token: 0x06008617 RID: 34327 RVA: 0x00333AF8 File Offset: 0x00331CF8
+	// Token: 0x17000FD8 RID: 4056
+	// (set) Token: 0x0600863D RID: 34365 RVA: 0x00335420 File Offset: 0x00333620
 	public int MaxEntriesWithoutPaging
 	{
 		set
@@ -60,8 +60,8 @@ public class XUiC_SkillPerkLevel : XUiController
 		}
 	}
 
-	// Token: 0x17000FD6 RID: 4054
-	// (set) Token: 0x06008618 RID: 34328 RVA: 0x00333B11 File Offset: 0x00331D11
+	// Token: 0x17000FD9 RID: 4057
+	// (set) Token: 0x0600863E RID: 34366 RVA: 0x00335439 File Offset: 0x00333639
 	public int HiddenEntriesWithPaging
 	{
 		set
@@ -74,8 +74,8 @@ public class XUiC_SkillPerkLevel : XUiController
 		}
 	}
 
-	// Token: 0x17000FD7 RID: 4055
-	// (get) Token: 0x06008619 RID: 34329 RVA: 0x00333B2A File Offset: 0x00331D2A
+	// Token: 0x17000FDA RID: 4058
+	// (get) Token: 0x0600863F RID: 34367 RVA: 0x00335452 File Offset: 0x00333652
 	public XUiV_Button BtnBuy
 	{
 		get
@@ -84,8 +84,8 @@ public class XUiC_SkillPerkLevel : XUiController
 		}
 	}
 
-	// Token: 0x17000FD8 RID: 4056
-	// (get) Token: 0x0600861A RID: 34330 RVA: 0x00332FE3 File Offset: 0x003311E3
+	// Token: 0x17000FDB RID: 4059
+	// (get) Token: 0x06008640 RID: 34368 RVA: 0x0033490B File Offset: 0x00332B0B
 	public ProgressionValue CurrentSkill
 	{
 		get
@@ -98,7 +98,7 @@ public class XUiC_SkillPerkLevel : XUiController
 		}
 	}
 
-	// Token: 0x0600861B RID: 34331 RVA: 0x00333B32 File Offset: 0x00331D32
+	// Token: 0x06008641 RID: 34369 RVA: 0x0033545A File Offset: 0x0033365A
 	public override void Init()
 	{
 		base.Init();
@@ -106,7 +106,7 @@ public class XUiC_SkillPerkLevel : XUiController
 		this.btnBuy.Controller.OnPress += this.btnBuy_OnPress;
 	}
 
-	// Token: 0x0600861C RID: 34332 RVA: 0x00333B74 File Offset: 0x00331D74
+	// Token: 0x06008642 RID: 34370 RVA: 0x0033549C File Offset: 0x0033369C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnBuy_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -159,7 +159,7 @@ public class XUiC_SkillPerkLevel : XUiController
 				Amount = num2,
 				BalanceBefore = skillPoints,
 				BalanceAfter = entityPlayer.Progression.SkillPoints,
-				TotalSpent = entityPlayer.Progression.GetAllTimeSkillPoint(),
+				TotalSpent = entityPlayer.Progression.GetAllTimeSkillPointSpent(),
 				SPSource = null,
 				SPTarget = "perk_purchase",
 				SPTargetDetail = this.CurrentSkill.Name,
@@ -174,6 +174,7 @@ public class XUiC_SkillPerkLevel : XUiController
 				SaveId = Helper.GetSaveId(),
 				ProgressionEventTS = DateTime.UtcNow.ToString("O"),
 				ElapsedTime = (int)(entityPlayer.totalTimePlayed * 60f),
+				InGameDays = GameUtils.WorldTimeToDays(GameManager.Instance.World.worldTime),
 				PlayerLevel = entityPlayer.Progression.Level,
 				PerkSection = this.CurrentSkill.ProgressionClass.Parent.ParentName,
 				PerkSubSection = (this.CurrentSkill.ProgressionClass.ParentName.Equals("skillgeneralperks") ? null : this.CurrentSkill.ProgressionClass.ParentName),
@@ -189,7 +190,7 @@ public class XUiC_SkillPerkLevel : XUiController
 		entityPlayer.bPlayerStatsChanged = true;
 	}
 
-	// Token: 0x0600861D RID: 34333 RVA: 0x00333F64 File Offset: 0x00332164
+	// Token: 0x06008643 RID: 34371 RVA: 0x003358A4 File Offset: 0x00333AA4
 	public override bool ParseAttribute(string _name, string _value)
 	{
 		uint num = <PrivateImplementationDetails>.ComputeStringHash(_name);
@@ -258,7 +259,7 @@ public class XUiC_SkillPerkLevel : XUiController
 		return base.ParseAttribute(_name, _value);
 	}
 
-	// Token: 0x0600861E RID: 34334 RVA: 0x00334088 File Offset: 0x00332288
+	// Token: 0x06008644 RID: 34372 RVA: 0x003359C8 File Offset: 0x00333BC8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -496,7 +497,7 @@ public class XUiC_SkillPerkLevel : XUiController
 		return base.GetBindingValueInternal(ref _value, _bindingName);
 	}
 
-	// Token: 0x0600861F RID: 34335 RVA: 0x0032E850 File Offset: 0x0032CA50
+	// Token: 0x06008645 RID: 34373 RVA: 0x00330178 File Offset: 0x0032E378
 	public override void Update(float _dt)
 	{
 		if (this.IsDirty)
@@ -507,82 +508,82 @@ public class XUiC_SkillPerkLevel : XUiController
 		base.Update(_dt);
 	}
 
-	// Token: 0x040063A6 RID: 25510
+	// Token: 0x040063BB RID: 25531
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string color_bg_bought;
 
-	// Token: 0x040063A7 RID: 25511
+	// Token: 0x040063BC RID: 25532
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string color_bg_available;
 
-	// Token: 0x040063A8 RID: 25512
+	// Token: 0x040063BD RID: 25533
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string color_bg_locked;
 
-	// Token: 0x040063A9 RID: 25513
+	// Token: 0x040063BE RID: 25534
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string color_lbl_available;
 
-	// Token: 0x040063AA RID: 25514
+	// Token: 0x040063BF RID: 25535
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string color_lbl_locked;
 
-	// Token: 0x040063AB RID: 25515
+	// Token: 0x040063C0 RID: 25536
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string color_lbl_nerfed;
 
-	// Token: 0x040063AC RID: 25516
+	// Token: 0x040063C1 RID: 25537
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string color_lbl_buffed;
 
-	// Token: 0x040063AD RID: 25517
+	// Token: 0x040063C2 RID: 25538
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int listIndex;
 
-	// Token: 0x040063AE RID: 25518
+	// Token: 0x040063C3 RID: 25539
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int level;
 
-	// Token: 0x040063AF RID: 25519
+	// Token: 0x040063C4 RID: 25540
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int maxEntriesWithoutPaging = 5;
 
-	// Token: 0x040063B0 RID: 25520
+	// Token: 0x040063C5 RID: 25541
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int hiddenEntriesWithPaging = 2;
 
-	// Token: 0x040063B1 RID: 25521
+	// Token: 0x040063C6 RID: 25542
 	public XUiV_Button btnBuy;
 
-	// Token: 0x040063B2 RID: 25522
+	// Token: 0x040063C7 RID: 25543
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<int> groupPointCostFormatter = new CachedStringFormatter<int>((int _i) => string.Format("{0}: {1} {2}", Localization.Get("xuiSkillBuy", false, null), _i, (_i != 1) ? Localization.Get("xuiSkillPoints", false, null) : Localization.Get("xuiSkillPoint", false, null)));
 
-	// Token: 0x040063B3 RID: 25523
+	// Token: 0x040063C8 RID: 25544
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<string, float> attributeMultiplicationFormatter = new CachedStringFormatter<string, float>((string _s, float _f) => string.Format("{0}: {1}%", _s, (_f < 0f) ? _f.ToCultureInvariantString("0.#") : ("+" + _f.ToCultureInvariantString("0.#"))));
 
-	// Token: 0x040063B4 RID: 25524
+	// Token: 0x040063C9 RID: 25545
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<string, float> attributeDivisionFormatter = new CachedStringFormatter<string, float>((string _s, float _f) => string.Format("{0}: {1}%", _s, _f.ToCultureInvariantString("0.#")));
 
-	// Token: 0x040063B5 RID: 25525
+	// Token: 0x040063CA RID: 25546
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<string, float, bool> attributeAdditionFormatter = new CachedStringFormatter<string, float, bool>((string _s, float _f, bool _b) => string.Format("{0}: +{1}", _s, _f.ToCultureInvariantString("0.#") + (_b ? "%" : "")));
 
-	// Token: 0x040063B6 RID: 25526
+	// Token: 0x040063CB RID: 25547
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<string, float, bool> attributeSubtractionFormatter = new CachedStringFormatter<string, float, bool>((string _s, float _f, bool _b) => string.Format("{0}: {1}", _s, _f.ToCultureInvariantString("0.#") + (_b ? "%" : "")));
 
-	// Token: 0x040063B7 RID: 25527
+	// Token: 0x040063CC RID: 25548
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<string, float> attributeSetValueFormatter = new CachedStringFormatter<string, float>((string _s, float _f) => string.Format("{0}: {1}", _s, _f.ToCultureInvariantString("0.#")));
 
-	// Token: 0x040063B8 RID: 25528
+	// Token: 0x040063CD RID: 25549
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<string, string> attributeLockedFormatter = new CachedStringFormatter<string, string>((string _s1, string _s2) => string.Format("{0}: {1}", _s1, _s2));
 
-	// Token: 0x040063B9 RID: 25529
+	// Token: 0x040063CE RID: 25550
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly StringBuilder effectsStringBuilder = new StringBuilder();
 }

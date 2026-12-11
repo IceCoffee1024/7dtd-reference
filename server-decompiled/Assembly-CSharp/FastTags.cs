@@ -6,8 +6,8 @@ using UnityEngine;
 // Token: 0x0200072B RID: 1835
 public readonly struct FastTags<TTagGroup> where TTagGroup : TagGroup.TagsGroupAbs, new()
 {
-	// Token: 0x17000597 RID: 1431
-	// (get) Token: 0x0600377E RID: 14206 RVA: 0x0016D82C File Offset: 0x0016BA2C
+	// Token: 0x17000596 RID: 1430
+	// (get) Token: 0x06003799 RID: 14233 RVA: 0x0016DF54 File Offset: 0x0016C154
 	public static FastTags<TTagGroup> all
 	{
 		get
@@ -16,7 +16,7 @@ public readonly struct FastTags<TTagGroup> where TTagGroup : TagGroup.TagsGroupA
 		}
 	}
 
-	// Token: 0x0600377F RID: 14207 RVA: 0x0016D833 File Offset: 0x0016BA33
+	// Token: 0x0600379A RID: 14234 RVA: 0x0016DF5B File Offset: 0x0016C15B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public FastTags(ulong[] _bits)
 	{
@@ -24,7 +24,7 @@ public readonly struct FastTags<TTagGroup> where TTagGroup : TagGroup.TagsGroupA
 		this.bits = _bits;
 	}
 
-	// Token: 0x06003780 RID: 14208 RVA: 0x0016D843 File Offset: 0x0016BA43
+	// Token: 0x0600379B RID: 14235 RVA: 0x0016DF6B File Offset: 0x0016C16B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public FastTags(int _singleBit)
 	{
@@ -32,7 +32,7 @@ public readonly struct FastTags<TTagGroup> where TTagGroup : TagGroup.TagsGroupA
 		this.bits = null;
 	}
 
-	// Token: 0x06003781 RID: 14209 RVA: 0x0016D854 File Offset: 0x0016BA54
+	// Token: 0x0600379C RID: 14236 RVA: 0x0016DF7C File Offset: 0x0016C17C
 	public FastTags(FastTags<TTagGroup> _ft)
 	{
 		if (_ft.bits != null)
@@ -47,7 +47,7 @@ public readonly struct FastTags<TTagGroup> where TTagGroup : TagGroup.TagsGroupA
 		this.singleBit = _ft.singleBit;
 	}
 
-	// Token: 0x06003782 RID: 14210 RVA: 0x0016D8A4 File Offset: 0x0016BAA4
+	// Token: 0x0600379D RID: 14237 RVA: 0x0016DFCC File Offset: 0x0016C1CC
 	public static FastTags<TTagGroup> Parse(string _str)
 	{
 		FastTags<TTagGroup> fastTags;
@@ -79,7 +79,7 @@ public readonly struct FastTags<TTagGroup> where TTagGroup : TagGroup.TagsGroupA
 		return fastTags;
 	}
 
-	// Token: 0x06003783 RID: 14211 RVA: 0x0016D994 File Offset: 0x0016BB94
+	// Token: 0x0600379E RID: 14238 RVA: 0x0016E0BC File Offset: 0x0016C2BC
 	public static int GetBit(string _tag)
 	{
 		_tag = _tag.Trim();
@@ -104,7 +104,7 @@ public readonly struct FastTags<TTagGroup> where TTagGroup : TagGroup.TagsGroupA
 		return num;
 	}
 
-	// Token: 0x06003784 RID: 14212 RVA: 0x0016DA18 File Offset: 0x0016BC18
+	// Token: 0x0600379F RID: 14239 RVA: 0x0016E140 File Offset: 0x0016C340
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void SetBit(int _bit, ulong[] _extended)
 	{
@@ -112,19 +112,19 @@ public readonly struct FastTags<TTagGroup> where TTagGroup : TagGroup.TagsGroupA
 		_extended[num] |= 1UL << _bit;
 	}
 
-	// Token: 0x06003785 RID: 14213 RVA: 0x0016DA3B File Offset: 0x0016BC3B
+	// Token: 0x060037A0 RID: 14240 RVA: 0x0016E163 File Offset: 0x0016C363
 	public static FastTags<TTagGroup> GetTag(string _tag)
 	{
 		return new FastTags<TTagGroup>(FastTags<TTagGroup>.GetBit(_tag));
 	}
 
-	// Token: 0x06003786 RID: 14214 RVA: 0x0016DA48 File Offset: 0x0016BC48
+	// Token: 0x060037A1 RID: 14241 RVA: 0x0016E170 File Offset: 0x0016C370
 	public static FastTags<TTagGroup> CombineTags(FastTags<TTagGroup> _tags1, FastTags<TTagGroup> _tags2)
 	{
 		return _tags1 | _tags2;
 	}
 
-	// Token: 0x06003787 RID: 14215 RVA: 0x0016DA54 File Offset: 0x0016BC54
+	// Token: 0x060037A2 RID: 14242 RVA: 0x0016E17C File Offset: 0x0016C37C
 	public static FastTags<TTagGroup> CombineTags(FastTags<TTagGroup> _tags1, FastTags<TTagGroup> _tags2, FastTags<TTagGroup> _tags3)
 	{
 		ulong[] array = _tags1.bits;
@@ -169,7 +169,7 @@ public readonly struct FastTags<TTagGroup> where TTagGroup : TagGroup.TagsGroupA
 		return new FastTags<TTagGroup>(array4);
 	}
 
-	// Token: 0x06003788 RID: 14216 RVA: 0x0016DBC4 File Offset: 0x0016BDC4
+	// Token: 0x060037A3 RID: 14243 RVA: 0x0016E2EC File Offset: 0x0016C4EC
 	public static FastTags<TTagGroup> CombineTags(FastTags<TTagGroup> _tags1, FastTags<TTagGroup> _tags2, FastTags<TTagGroup> _tags3, FastTags<TTagGroup> _tags4)
 	{
 		ulong[] array = _tags1.bits;
@@ -226,7 +226,7 @@ public readonly struct FastTags<TTagGroup> where TTagGroup : TagGroup.TagsGroupA
 		return new FastTags<TTagGroup>(array5);
 	}
 
-	// Token: 0x06003789 RID: 14217 RVA: 0x0016DDA4 File Offset: 0x0016BFA4
+	// Token: 0x060037A4 RID: 14244 RVA: 0x0016E4CC File Offset: 0x0016C6CC
 	public static void CombineTags(FastTags<TTagGroup> _tags1, FastTags<TTagGroup> _tags2, FastTags<TTagGroup> _tags3, FastTags<TTagGroup> _tags4, ref FastTags<TTagGroup> _outTag)
 	{
 		ulong[] array = _tags1.bits;
@@ -295,7 +295,7 @@ public readonly struct FastTags<TTagGroup> where TTagGroup : TagGroup.TagsGroupA
 		_outTag = new FastTags<TTagGroup>(array5);
 	}
 
-	// Token: 0x0600378A RID: 14218 RVA: 0x0016DFC4 File Offset: 0x0016C1C4
+	// Token: 0x060037A5 RID: 14245 RVA: 0x0016E6EC File Offset: 0x0016C8EC
 	public List<string> GetTagNames()
 	{
 		List<string> list = new List<string>();
@@ -328,7 +328,7 @@ public readonly struct FastTags<TTagGroup> where TTagGroup : TagGroup.TagsGroupA
 		return list;
 	}
 
-	// Token: 0x0600378B RID: 14219 RVA: 0x0016E068 File Offset: 0x0016C268
+	// Token: 0x060037A6 RID: 14246 RVA: 0x0016E790 File Offset: 0x0016C990
 	public bool Test_AnySet(FastTags<TTagGroup> _other)
 	{
 		if (_other.IsEmpty)
@@ -357,7 +357,7 @@ public readonly struct FastTags<TTagGroup> where TTagGroup : TagGroup.TagsGroupA
 		return false;
 	}
 
-	// Token: 0x0600378C RID: 14220 RVA: 0x0016E0F8 File Offset: 0x0016C2F8
+	// Token: 0x060037A7 RID: 14247 RVA: 0x0016E820 File Offset: 0x0016CA20
 	public bool Test_AllSet(FastTags<TTagGroup> _other)
 	{
 		if (_other.singleBit > 0)
@@ -401,7 +401,7 @@ public readonly struct FastTags<TTagGroup> where TTagGroup : TagGroup.TagsGroupA
 		}
 	}
 
-	// Token: 0x0600378D RID: 14221 RVA: 0x0016E1BC File Offset: 0x0016C3BC
+	// Token: 0x060037A8 RID: 14248 RVA: 0x0016E8E4 File Offset: 0x0016CAE4
 	public bool Test_Bit(int _bitNum)
 	{
 		if (this.IsEmpty)
@@ -420,7 +420,7 @@ public readonly struct FastTags<TTagGroup> where TTagGroup : TagGroup.TagsGroupA
 		return num < this.bits.Length && (this.bits[num] & (1UL << _bitNum)) > 0UL;
 	}
 
-	// Token: 0x0600378E RID: 14222 RVA: 0x0016E218 File Offset: 0x0016C418
+	// Token: 0x060037A9 RID: 14249 RVA: 0x0016E940 File Offset: 0x0016CB40
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool Test_IsOnlyBit(int _bitNum)
 	{
@@ -456,7 +456,7 @@ public readonly struct FastTags<TTagGroup> where TTagGroup : TagGroup.TagsGroupA
 		return true;
 	}
 
-	// Token: 0x0600378F RID: 14223 RVA: 0x0016E298 File Offset: 0x0016C498
+	// Token: 0x060037AA RID: 14250 RVA: 0x0016E9C0 File Offset: 0x0016CBC0
 	public bool Equals(FastTags<TTagGroup> _other)
 	{
 		if (this.singleBit > 0 && _other.singleBit > 0)
@@ -506,7 +506,7 @@ public readonly struct FastTags<TTagGroup> where TTagGroup : TagGroup.TagsGroupA
 		return true;
 	}
 
-	// Token: 0x06003790 RID: 14224 RVA: 0x0016E380 File Offset: 0x0016C580
+	// Token: 0x060037AB RID: 14251 RVA: 0x0016EAA8 File Offset: 0x0016CCA8
 	public FastTags<TTagGroup> Remove(FastTags<TTagGroup> _tagsToRemove)
 	{
 		if (_tagsToRemove.singleBit > 0)
@@ -550,7 +550,7 @@ public readonly struct FastTags<TTagGroup> where TTagGroup : TagGroup.TagsGroupA
 		return this;
 	}
 
-	// Token: 0x06003791 RID: 14225 RVA: 0x0016E49C File Offset: 0x0016C69C
+	// Token: 0x060037AC RID: 14252 RVA: 0x0016EBC4 File Offset: 0x0016CDC4
 	public static FastTags<TTagGroup>operator |(FastTags<TTagGroup> _a, FastTags<TTagGroup> _b)
 	{
 		if (_b.singleBit > 0)
@@ -621,7 +621,7 @@ public readonly struct FastTags<TTagGroup> where TTagGroup : TagGroup.TagsGroupA
 		}
 	}
 
-	// Token: 0x06003792 RID: 14226 RVA: 0x0016E63C File Offset: 0x0016C83C
+	// Token: 0x060037AD RID: 14253 RVA: 0x0016ED64 File Offset: 0x0016CF64
 	public static FastTags<TTagGroup>operator &(FastTags<TTagGroup> _a, FastTags<TTagGroup> _b)
 	{
 		if (_b.singleBit > 0)
@@ -660,8 +660,8 @@ public readonly struct FastTags<TTagGroup> where TTagGroup : TagGroup.TagsGroupA
 		}
 	}
 
-	// Token: 0x17000598 RID: 1432
-	// (get) Token: 0x06003793 RID: 14227 RVA: 0x0016E6DC File Offset: 0x0016C8DC
+	// Token: 0x17000597 RID: 1431
+	// (get) Token: 0x060037AE RID: 14254 RVA: 0x0016EE04 File Offset: 0x0016D004
 	public bool IsEmpty
 	{
 		get
@@ -686,7 +686,7 @@ public readonly struct FastTags<TTagGroup> where TTagGroup : TagGroup.TagsGroupA
 		}
 	}
 
-	// Token: 0x06003794 RID: 14228 RVA: 0x0016E71C File Offset: 0x0016C91C
+	// Token: 0x060037AF RID: 14255 RVA: 0x0016EE44 File Offset: 0x0016D044
 	public override string ToString()
 	{
 		string text = string.Empty;
@@ -702,46 +702,46 @@ public readonly struct FastTags<TTagGroup> where TTagGroup : TagGroup.TagsGroupA
 		return text;
 	}
 
-	// Token: 0x04002CC0 RID: 11456
+	// Token: 0x04002CCE RID: 11470
 	public static readonly FastTags<TTagGroup> none = new FastTags<TTagGroup>(null);
 
-	// Token: 0x04002CC1 RID: 11457
+	// Token: 0x04002CCF RID: 11471
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static FastTags<TTagGroup> allInternal = new FastTags<TTagGroup>(new ulong[] { ulong.MaxValue, ulong.MaxValue, ulong.MaxValue, ulong.MaxValue, ulong.MaxValue, ulong.MaxValue });
 
-	// Token: 0x04002CC2 RID: 11458
+	// Token: 0x04002CD0 RID: 11472
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cNumBitsPerField = 64;
 
-	// Token: 0x04002CC3 RID: 11459
+	// Token: 0x04002CD1 RID: 11473
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cFieldShift = 6;
 
-	// Token: 0x04002CC4 RID: 11460
+	// Token: 0x04002CD2 RID: 11474
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly CaseInsensitiveStringDictionary<int> tags = new CaseInsensitiveStringDictionary<int>();
 
-	// Token: 0x04002CC5 RID: 11461
+	// Token: 0x04002CD3 RID: 11475
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Dictionary<int, string> bitTags = new Dictionary<int, string>();
 
-	// Token: 0x04002CC6 RID: 11462
+	// Token: 0x04002CD4 RID: 11476
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int next;
 
-	// Token: 0x04002CC7 RID: 11463
+	// Token: 0x04002CD5 RID: 11477
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly int singleBit;
 
-	// Token: 0x04002CC8 RID: 11464
+	// Token: 0x04002CD6 RID: 11478
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly ulong[] bits;
 
-	// Token: 0x04002CC9 RID: 11465
+	// Token: 0x04002CD7 RID: 11479
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly List<ulong> maskList = new List<ulong>();
 
-	// Token: 0x04002CCA RID: 11466
+	// Token: 0x04002CD8 RID: 11480
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly char[] tagSeparator = new char[] { ',' };
 }

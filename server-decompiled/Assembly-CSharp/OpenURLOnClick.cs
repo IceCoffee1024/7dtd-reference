@@ -4,7 +4,7 @@ using UnityEngine;
 // Token: 0x02000053 RID: 83
 public class OpenURLOnClick : MonoBehaviour
 {
-	// Token: 0x060001B7 RID: 439 RVA: 0x0001038C File Offset: 0x0000E58C
+	// Token: 0x060001B6 RID: 438 RVA: 0x000101C0 File Offset: 0x0000E3C0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnClick()
 	{

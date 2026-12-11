@@ -2,17 +2,17 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020005ED RID: 1517
+// Token: 0x020005EC RID: 1516
 [Preserve]
 public class ItemActionVomit : ItemActionLauncher
 {
-	// Token: 0x06003166 RID: 12646 RVA: 0x0014001E File Offset: 0x0013E21E
+	// Token: 0x0600317B RID: 12667 RVA: 0x00140576 File Offset: 0x0013E776
 	public override ItemActionData CreateModifierData(ItemInventoryData _invData, int _indexInEntityOfAction)
 	{
 		return new ItemActionVomit.ItemActionDataVomit(_invData, _indexInEntityOfAction);
 	}
 
-	// Token: 0x06003167 RID: 12647 RVA: 0x00140028 File Offset: 0x0013E228
+	// Token: 0x0600317C RID: 12668 RVA: 0x00140580 File Offset: 0x0013E780
 	public override void ReadFrom(DynamicProperties _props)
 	{
 		base.ReadFrom(_props);
@@ -24,7 +24,7 @@ public class ItemActionVomit : ItemActionLauncher
 		_props.ParseString("Sound_warning", ref this.soundWarning);
 	}
 
-	// Token: 0x06003168 RID: 12648 RVA: 0x00140092 File Offset: 0x0013E292
+	// Token: 0x0600317D RID: 12669 RVA: 0x001405EA File Offset: 0x0013E7EA
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void resetAttack(ItemActionVomit.ItemActionDataVomit _actionData)
 	{
@@ -34,7 +34,7 @@ public class ItemActionVomit : ItemActionLauncher
 		_actionData.isActive = false;
 	}
 
-	// Token: 0x06003169 RID: 12649 RVA: 0x001400B4 File Offset: 0x0013E2B4
+	// Token: 0x0600317E RID: 12670 RVA: 0x0014060C File Offset: 0x0013E80C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override int GetActionEffectsValues(ItemActionData _actionData, out Vector3 _startPos, out Vector3 _direction)
 	{
@@ -69,7 +69,7 @@ public class ItemActionVomit : ItemActionLauncher
 		return 0;
 	}
 
-	// Token: 0x0600316A RID: 12650 RVA: 0x001401DC File Offset: 0x0013E3DC
+	// Token: 0x0600317F RID: 12671 RVA: 0x00140734 File Offset: 0x0013E934
 	public override void ItemActionEffects(GameManager _gameManager, ItemActionData _actionData, int _firingState, Vector3 _startPos, Vector3 _direction, int _userData = 0)
 	{
 		ItemActionVomit.ItemActionDataVomit itemActionDataVomit = (ItemActionVomit.ItemActionDataVomit)_actionData;
@@ -96,7 +96,7 @@ public class ItemActionVomit : ItemActionLauncher
 		base.ItemActionEffects(_gameManager, _actionData, _firingState, _startPos, _direction, _userData);
 	}
 
-	// Token: 0x0600316B RID: 12651 RVA: 0x001402BC File Offset: 0x0013E4BC
+	// Token: 0x06003180 RID: 12672 RVA: 0x00140814 File Offset: 0x0013EA14
 	public override void ExecuteAction(ItemActionData _actionData, bool _bReleased)
 	{
 		ItemActionVomit.ItemActionDataVomit itemActionDataVomit = (ItemActionVomit.ItemActionDataVomit)_actionData;
@@ -146,54 +146,54 @@ public class ItemActionVomit : ItemActionLauncher
 		base.ExecuteAction(_actionData, _bReleased);
 	}
 
-	// Token: 0x0600316C RID: 12652 RVA: 0x001403FD File Offset: 0x0013E5FD
+	// Token: 0x06003181 RID: 12673 RVA: 0x00140955 File Offset: 0x0013EB55
 	public override bool IsActionRunning(ItemActionData _actionData)
 	{
 		return ((ItemActionVomit.ItemActionDataVomit)_actionData).isActive;
 	}
 
-	// Token: 0x0400262B RID: 9771
+	// Token: 0x04002633 RID: 9779
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cRadius = -1f;
 
-	// Token: 0x0400262C RID: 9772
+	// Token: 0x04002634 RID: 9780
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int animType;
 
-	// Token: 0x0400262D RID: 9773
+	// Token: 0x04002635 RID: 9781
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float warningDelay;
 
-	// Token: 0x0400262E RID: 9774
+	// Token: 0x04002636 RID: 9782
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int warningMax;
 
-	// Token: 0x0400262F RID: 9775
+	// Token: 0x04002637 RID: 9783
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string soundWarning;
 
-	// Token: 0x020005EE RID: 1518
+	// Token: 0x020005ED RID: 1517
 	public class ItemActionDataVomit : ItemActionLauncher.ItemActionDataLauncher
 	{
-		// Token: 0x0600316E RID: 12654 RVA: 0x0012C46D File Offset: 0x0012A66D
+		// Token: 0x06003183 RID: 12675 RVA: 0x0012C905 File Offset: 0x0012AB05
 		public ItemActionDataVomit(ItemInventoryData _invData, int _indexInEntityOfAction)
 			: base(_invData, _indexInEntityOfAction)
 		{
 		}
 
-		// Token: 0x04002630 RID: 9776
+		// Token: 0x04002638 RID: 9784
 		public float warningTime;
 
-		// Token: 0x04002631 RID: 9777
+		// Token: 0x04002639 RID: 9785
 		public int numWarningsPlayed;
 
-		// Token: 0x04002632 RID: 9778
+		// Token: 0x0400263A RID: 9786
 		public int numVomits;
 
-		// Token: 0x04002633 RID: 9779
+		// Token: 0x0400263B RID: 9787
 		public bool bAttackStarted;
 
-		// Token: 0x04002634 RID: 9780
+		// Token: 0x0400263C RID: 9788
 		public bool isActive;
 	}
 }

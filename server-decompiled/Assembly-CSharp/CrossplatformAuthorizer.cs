@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000795 RID: 1941
+// Token: 0x02000796 RID: 1942
 [Preserve]
 public class CrossplatformAuthorizer : AuthorizerAbs
 {
-	// Token: 0x17000608 RID: 1544
-	// (get) Token: 0x060039DC RID: 14812 RVA: 0x00179883 File Offset: 0x00177A83
+	// Token: 0x17000607 RID: 1543
+	// (get) Token: 0x060039FB RID: 14843 RVA: 0x0017A12F File Offset: 0x0017832F
 	public override int Order
 	{
 		get
@@ -17,8 +17,8 @@ public class CrossplatformAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x17000609 RID: 1545
-	// (get) Token: 0x060039DD RID: 14813 RVA: 0x0017988A File Offset: 0x00177A8A
+	// Token: 0x17000608 RID: 1544
+	// (get) Token: 0x060039FC RID: 14844 RVA: 0x0017A136 File Offset: 0x00178336
 	public override string AuthorizerName
 	{
 		get
@@ -27,8 +27,8 @@ public class CrossplatformAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x1700060A RID: 1546
-	// (get) Token: 0x060039DE RID: 14814 RVA: 0x00179891 File Offset: 0x00177A91
+	// Token: 0x17000609 RID: 1545
+	// (get) Token: 0x060039FD RID: 14845 RVA: 0x0017A13D File Offset: 0x0017833D
 	public override string StateLocalizationKey
 	{
 		get
@@ -37,8 +37,8 @@ public class CrossplatformAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x1700060B RID: 1547
-	// (get) Token: 0x060039DF RID: 14815 RVA: 0x00179898 File Offset: 0x00177A98
+	// Token: 0x1700060A RID: 1546
+	// (get) Token: 0x060039FE RID: 14846 RVA: 0x0017A144 File Offset: 0x00178344
 	public override bool AuthorizerActive
 	{
 		get
@@ -48,7 +48,7 @@ public class CrossplatformAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x060039E0 RID: 14816 RVA: 0x001798B0 File Offset: 0x00177AB0
+	// Token: 0x060039FF RID: 14847 RVA: 0x0017A15C File Offset: 0x0017835C
 	public override void ServerStart()
 	{
 		base.ServerStart();
@@ -65,7 +65,7 @@ public class CrossplatformAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x060039E1 RID: 14817 RVA: 0x00179938 File Offset: 0x00177B38
+	// Token: 0x06003A00 RID: 14848 RVA: 0x0017A1E4 File Offset: 0x001783E4
 	public override void ServerStop()
 	{
 		base.ServerStop();
@@ -82,7 +82,7 @@ public class CrossplatformAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x060039E2 RID: 14818 RVA: 0x001799A8 File Offset: 0x00177BA8
+	// Token: 0x06003A01 RID: 14849 RVA: 0x0017A254 File Offset: 0x00178454
 	public override ValueTuple<EAuthorizerSyncResult, GameUtils.KickPlayerData?> Authorize(ClientInfo _clientInfo)
 	{
 		if (_clientInfo.CrossplatformId == null)
@@ -123,21 +123,21 @@ public class CrossplatformAuthorizer : AuthorizerAbs
 		return new ValueTuple<EAuthorizerSyncResult, GameUtils.KickPlayerData?>(EAuthorizerSyncResult.WaitAsync, null);
 	}
 
-	// Token: 0x060039E3 RID: 14819 RVA: 0x00179774 File Offset: 0x00177974
+	// Token: 0x06003A02 RID: 14850 RVA: 0x0017A020 File Offset: 0x00178220
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void authPlayerSteamSuccessfulCallback(ClientInfo _clientInfo)
 	{
 		this.authResponsesHandler.AuthorizationAccepted(this, _clientInfo);
 	}
 
-	// Token: 0x060039E4 RID: 14820 RVA: 0x00179783 File Offset: 0x00177983
+	// Token: 0x06003A03 RID: 14851 RVA: 0x0017A02F File Offset: 0x0017822F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void kickPlayerCallback(ClientInfo _cInfo, GameUtils.KickPlayerData _kickData)
 	{
 		this.authResponsesHandler.AuthorizationDenied(this, _cInfo, _kickData);
 	}
 
-	// Token: 0x060039E5 RID: 14821 RVA: 0x00179AB3 File Offset: 0x00177CB3
+	// Token: 0x06003A04 RID: 14852 RVA: 0x0017A35F File Offset: 0x0017855F
 	public override void Disconnect(ClientInfo _clientInfo)
 	{
 		if (_clientInfo != null)

@@ -7,12 +7,12 @@ using System.Threading;
 using Platform;
 using UnityEngine;
 
-// Token: 0x02000B1E RID: 2846
+// Token: 0x02000B20 RID: 2848
 public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 {
 	// Token: 0x1700093E RID: 2366
-	// (get) Token: 0x0600543E RID: 21566 RVA: 0x00205849 File Offset: 0x00203A49
-	// (set) Token: 0x0600543F RID: 21567 RVA: 0x00205851 File Offset: 0x00203A51
+	// (get) Token: 0x06005461 RID: 21601 RVA: 0x00206361 File Offset: 0x00204561
+	// (set) Token: 0x06005462 RID: 21602 RVA: 0x00206369 File Offset: 0x00204569
 	public bool StopStabilityCalculation
 	{
 		get
@@ -41,36 +41,36 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x06005440 RID: 21568 RVA: 0x00205889 File Offset: 0x00203A89
+	// Token: 0x06005463 RID: 21603 RVA: 0x002063A1 File Offset: 0x002045A1
 	public void AssignWaterSimHandle(WaterSimulationNative.ChunkHandle handle)
 	{
 		this.waterSimHandle = handle;
 	}
 
-	// Token: 0x06005441 RID: 21569 RVA: 0x00205892 File Offset: 0x00203A92
+	// Token: 0x06005464 RID: 21604 RVA: 0x002063AA File Offset: 0x002045AA
 	public void ResetWaterSimHandle()
 	{
 		this.waterSimHandle.Reset();
 	}
 
-	// Token: 0x06005442 RID: 21570 RVA: 0x0020589F File Offset: 0x00203A9F
+	// Token: 0x06005465 RID: 21605 RVA: 0x002063B7 File Offset: 0x002045B7
 	public void AssignWaterDebugRenderer(WaterDebugManager.RendererHandle handle)
 	{
 		this.waterDebugHandle = handle;
 	}
 
-	// Token: 0x06005443 RID: 21571 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06005466 RID: 21606 RVA: 0x000027FC File Offset: 0x000009FC
 	public void ResetWaterDebugHandle()
 	{
 	}
 
-	// Token: 0x06005444 RID: 21572 RVA: 0x002058A8 File Offset: 0x00203AA8
+	// Token: 0x06005467 RID: 21607 RVA: 0x002063C0 File Offset: 0x002045C0
 	public byte[] GetTopSoil()
 	{
 		return this.m_bTopSoilBroken;
 	}
 
-	// Token: 0x06005445 RID: 21573 RVA: 0x002058B0 File Offset: 0x00203AB0
+	// Token: 0x06005468 RID: 21608 RVA: 0x002063C8 File Offset: 0x002045C8
 	public void SetTopSoil(IList<byte> soil)
 	{
 		for (int i = 0; i < this.m_bTopSoilBroken.Length; i++)
@@ -79,7 +79,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x06005446 RID: 21574 RVA: 0x002058E0 File Offset: 0x00203AE0
+	// Token: 0x06005469 RID: 21609 RVA: 0x002063F8 File Offset: 0x002045F8
 	public Chunk()
 	{
 		this.m_X = 0;
@@ -120,7 +120,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		Chunk.InstanceCount++;
 	}
 
-	// Token: 0x06005447 RID: 21575 RVA: 0x00205BA3 File Offset: 0x00203DA3
+	// Token: 0x0600546A RID: 21610 RVA: 0x002066BB File Offset: 0x002048BB
 	public Chunk(int _x, int _z)
 		: this()
 	{
@@ -133,20 +133,20 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		this.NeedsDecoration = false;
 	}
 
-	// Token: 0x06005448 RID: 21576 RVA: 0x00205BE0 File Offset: 0x00203DE0
+	// Token: 0x0600546B RID: 21611 RVA: 0x002066F8 File Offset: 0x002048F8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public ~Chunk()
 	{
 		Chunk.InstanceCount--;
 	}
 
-	// Token: 0x06005449 RID: 21577 RVA: 0x00205C14 File Offset: 0x00203E14
+	// Token: 0x0600546C RID: 21612 RVA: 0x0020672C File Offset: 0x0020492C
 	public void ResetLights(byte _lightValue = 0)
 	{
 		this.chnLight.Clear((long)((ulong)_lightValue));
 	}
 
-	// Token: 0x0600544A RID: 21578 RVA: 0x00205C24 File Offset: 0x00203E24
+	// Token: 0x0600546D RID: 21613 RVA: 0x0020673C File Offset: 0x0020493C
 	public void Reset()
 	{
 		if (this.InProgressSaving)
@@ -225,15 +225,15 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		this.waterSimHandle.Reset();
 	}
 
-	// Token: 0x0600544B RID: 21579 RVA: 0x00205892 File Offset: 0x00203A92
+	// Token: 0x0600546E RID: 21614 RVA: 0x002063AA File Offset: 0x002045AA
 	public void Cleanup()
 	{
 		this.waterSimHandle.Reset();
 	}
 
 	// Token: 0x1700093F RID: 2367
-	// (get) Token: 0x0600544C RID: 21580 RVA: 0x00205F3C File Offset: 0x0020413C
-	// (set) Token: 0x0600544D RID: 21581 RVA: 0x00205F44 File Offset: 0x00204144
+	// (get) Token: 0x0600546F RID: 21615 RVA: 0x00206A54 File Offset: 0x00204C54
+	// (set) Token: 0x06005470 RID: 21616 RVA: 0x00206A5C File Offset: 0x00204C5C
 	public int X
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -250,7 +250,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 	}
 
 	// Token: 0x17000940 RID: 2368
-	// (get) Token: 0x0600544E RID: 21582 RVA: 0x00205F5A File Offset: 0x0020415A
+	// (get) Token: 0x06005471 RID: 21617 RVA: 0x00206A72 File Offset: 0x00204C72
 	public int Y
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -261,8 +261,8 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 	}
 
 	// Token: 0x17000941 RID: 2369
-	// (get) Token: 0x0600544F RID: 21583 RVA: 0x00205F62 File Offset: 0x00204162
-	// (set) Token: 0x06005450 RID: 21584 RVA: 0x00205F6A File Offset: 0x0020416A
+	// (get) Token: 0x06005472 RID: 21618 RVA: 0x00206A7A File Offset: 0x00204C7A
+	// (set) Token: 0x06005473 RID: 21619 RVA: 0x00206A82 File Offset: 0x00204C82
 	public int Z
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -279,8 +279,8 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 	}
 
 	// Token: 0x17000942 RID: 2370
-	// (get) Token: 0x06005451 RID: 21585 RVA: 0x00205F80 File Offset: 0x00204180
-	// (set) Token: 0x06005452 RID: 21586 RVA: 0x00205F99 File Offset: 0x00204199
+	// (get) Token: 0x06005474 RID: 21620 RVA: 0x00206A98 File Offset: 0x00204C98
+	// (set) Token: 0x06005475 RID: 21621 RVA: 0x00206AB1 File Offset: 0x00204CB1
 	public Vector3i ChunkPos
 	{
 		get
@@ -297,7 +297,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 	}
 
 	// Token: 0x17000943 RID: 2371
-	// (get) Token: 0x06005453 RID: 21587 RVA: 0x00205FC0 File Offset: 0x002041C0
+	// (get) Token: 0x06005476 RID: 21622 RVA: 0x00206AD8 File Offset: 0x00204CD8
 	public long Key
 	{
 		get
@@ -307,7 +307,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 	}
 
 	// Token: 0x17000944 RID: 2372
-	// (get) Token: 0x06005454 RID: 21588 RVA: 0x00205FD4 File Offset: 0x002041D4
+	// (get) Token: 0x06005477 RID: 21623 RVA: 0x00206AEC File Offset: 0x00204CEC
 	public bool IsLocked
 	{
 		get
@@ -317,7 +317,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 	}
 
 	// Token: 0x17000945 RID: 2373
-	// (get) Token: 0x06005455 RID: 21589 RVA: 0x00206034 File Offset: 0x00204234
+	// (get) Token: 0x06005478 RID: 21624 RVA: 0x00206B4C File Offset: 0x00204D4C
 	public bool IsLockedExceptUnloading
 	{
 		get
@@ -327,7 +327,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 	}
 
 	// Token: 0x17000946 RID: 2374
-	// (get) Token: 0x06005456 RID: 21590 RVA: 0x00206087 File Offset: 0x00204287
+	// (get) Token: 0x06005479 RID: 21625 RVA: 0x00206B9F File Offset: 0x00204D9F
 	public bool IsInitialized
 	{
 		get
@@ -336,15 +336,15 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x06005457 RID: 21591 RVA: 0x002060AA File Offset: 0x002042AA
+	// Token: 0x0600547A RID: 21626 RVA: 0x00206BC2 File Offset: 0x00204DC2
 	public bool GetAvailable()
 	{
 		return this.IsCollisionMeshGenerated;
 	}
 
 	// Token: 0x17000947 RID: 2375
-	// (get) Token: 0x06005458 RID: 21592 RVA: 0x002060B4 File Offset: 0x002042B4
-	// (set) Token: 0x06005459 RID: 21593 RVA: 0x002060F8 File Offset: 0x002042F8
+	// (get) Token: 0x0600547B RID: 21627 RVA: 0x00206BCC File Offset: 0x00204DCC
+	// (set) Token: 0x0600547C RID: 21628 RVA: 0x00206C10 File Offset: 0x00204E10
 	public bool NeedsRegeneration
 	{
 		get
@@ -380,7 +380,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x0600545A RID: 21594 RVA: 0x002061A4 File Offset: 0x002043A4
+	// Token: 0x0600547D RID: 21629 RVA: 0x00206CBC File Offset: 0x00204EBC
 	public void ClearNeedsRegenerationAt(int _idx)
 	{
 		lock (this)
@@ -391,7 +391,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 	}
 
 	// Token: 0x17000948 RID: 2376
-	// (get) Token: 0x0600545B RID: 21595 RVA: 0x00206200 File Offset: 0x00204400
+	// (get) Token: 0x0600547E RID: 21630 RVA: 0x00206D18 File Offset: 0x00204F18
 	public bool NeedsCopying
 	{
 		get
@@ -401,8 +401,8 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 	}
 
 	// Token: 0x17000949 RID: 2377
-	// (get) Token: 0x0600545C RID: 21596 RVA: 0x00206208 File Offset: 0x00204408
-	// (set) Token: 0x0600545D RID: 21597 RVA: 0x00206248 File Offset: 0x00204448
+	// (get) Token: 0x0600547F RID: 21631 RVA: 0x00206D20 File Offset: 0x00204F20
+	// (set) Token: 0x06005480 RID: 21632 RVA: 0x00206D60 File Offset: 0x00204F60
 	public int NeedsRegenerationAt
 	{
 		get
@@ -424,7 +424,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x0600545E RID: 21598 RVA: 0x00206298 File Offset: 0x00204498
+	// Token: 0x06005481 RID: 21633 RVA: 0x00206DB0 File Offset: 0x00204FB0
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public void NeedsRegenerationOrBits(int _v)
 	{
@@ -435,7 +435,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 	}
 
 	// Token: 0x1700094A RID: 2378
-	// (get) Token: 0x0600545F RID: 21599 RVA: 0x002062E0 File Offset: 0x002044E0
+	// (get) Token: 0x06005482 RID: 21634 RVA: 0x00206DF8 File Offset: 0x00204FF8
 	public bool NeedsSaving
 	{
 		get
@@ -444,20 +444,20 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x06005460 RID: 21600 RVA: 0x00206312 File Offset: 0x00204512
+	// Token: 0x06005483 RID: 21635 RVA: 0x00206E2A File Offset: 0x0020502A
 	public void load(PooledBinaryReader stream, uint _version)
 	{
 		this.read(stream, _version, false);
 		this.isModified = false;
 	}
 
-	// Token: 0x06005461 RID: 21601 RVA: 0x00206324 File Offset: 0x00204524
+	// Token: 0x06005484 RID: 21636 RVA: 0x00206E3C File Offset: 0x0020503C
 	public void read(PooledBinaryReader stream, uint _version)
 	{
 		this.read(stream, _version, true);
 	}
 
-	// Token: 0x06005462 RID: 21602 RVA: 0x00206330 File Offset: 0x00204530
+	// Token: 0x06005485 RID: 21637 RVA: 0x00206E48 File Offset: 0x00205048
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void read(PooledBinaryReader _br, uint _version, bool _bNetworkRead)
 	{
@@ -598,7 +598,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 				int num7 = _br.ReadInt32();
 				if (num7 < 0)
 				{
-					Log.Error("chunk sleeper volumeId invalid {0}", new object[] { num7 });
+					Log.Error(string.Format("chunk sleeper volumeId invalid {0}", num7));
 				}
 				else
 				{
@@ -615,7 +615,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 				int num10 = _br.ReadInt32();
 				if (num10 < 0)
 				{
-					Log.Error("chunk trigger volumeId invalid {0}", new object[] { num10 });
+					Log.Error(string.Format("chunk trigger volumeId invalid {0}", num10));
 				}
 				else
 				{
@@ -632,7 +632,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 				int num13 = _br.ReadInt32();
 				if (num13 < 0)
 				{
-					Log.Error("chunk wall volumeId invalid {0}", new object[] { num13 });
+					Log.Error(string.Format("chunk wall volumeId invalid {0}", num13));
 				}
 				else
 				{
@@ -715,7 +715,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		this.StopStabilityCalculation = false;
 	}
 
-	// Token: 0x06005463 RID: 21603 RVA: 0x00206A90 File Offset: 0x00204C90
+	// Token: 0x06005486 RID: 21638 RVA: 0x0020759C File Offset: 0x0020579C
 	public void save(PooledBinaryWriter stream)
 	{
 		this.saveBlockIds();
@@ -724,7 +724,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		this.SavedInWorldTicks = GameTimer.Instance.ticks;
 	}
 
-	// Token: 0x06005464 RID: 21604 RVA: 0x00206AB8 File Offset: 0x00204CB8
+	// Token: 0x06005487 RID: 21639 RVA: 0x002075C4 File Offset: 0x002057C4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void saveBlockIds()
 	{
@@ -752,13 +752,13 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x06005465 RID: 21605 RVA: 0x00206B4C File Offset: 0x00204D4C
+	// Token: 0x06005488 RID: 21640 RVA: 0x00207658 File Offset: 0x00205858
 	public void write(PooledBinaryWriter stream)
 	{
 		this.write(stream, true);
 	}
 
-	// Token: 0x06005466 RID: 21606 RVA: 0x00206B58 File Offset: 0x00204D58
+	// Token: 0x06005489 RID: 21641 RVA: 0x00207664 File Offset: 0x00205864
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void write(PooledBinaryWriter _bw, bool _bNetworkWrite)
 	{
@@ -931,7 +931,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		MemoryPools.poolByte.Free(array);
 	}
 
-	// Token: 0x06005467 RID: 21607 RVA: 0x00207164 File Offset: 0x00205364
+	// Token: 0x0600548A RID: 21642 RVA: 0x00207C70 File Offset: 0x00205E70
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void recalcIndexedBlocks()
 	{
@@ -946,13 +946,13 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x06005468 RID: 21608 RVA: 0x002071A2 File Offset: 0x002053A2
+	// Token: 0x0600548B RID: 21643 RVA: 0x00207CAE File Offset: 0x00205EAE
 	public void AddEntityStub(EntityCreationData _ecd)
 	{
 		this.entityStubs.Add(_ecd);
 	}
 
-	// Token: 0x06005469 RID: 21609 RVA: 0x002071B0 File Offset: 0x002053B0
+	// Token: 0x0600548C RID: 21644 RVA: 0x00207CBC File Offset: 0x00205EBC
 	public BlockEntityData GetBlockEntity(Vector3i _worldPos)
 	{
 		BlockEntityData blockEntityData;
@@ -960,7 +960,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return blockEntityData;
 	}
 
-	// Token: 0x0600546A RID: 21610 RVA: 0x002071D8 File Offset: 0x002053D8
+	// Token: 0x0600548D RID: 21645 RVA: 0x00207CE4 File Offset: 0x00205EE4
 	public BlockEntityData GetBlockEntity(Transform _transform)
 	{
 		for (int i = 0; i < this.blockEntityStubs.list.Count; i++)
@@ -973,7 +973,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return null;
 	}
 
-	// Token: 0x0600546B RID: 21611 RVA: 0x00207234 File Offset: 0x00205434
+	// Token: 0x0600548E RID: 21646 RVA: 0x00207D40 File Offset: 0x00205F40
 	public void AddEntityBlockStub(BlockEntityData _ecd)
 	{
 		ulong num = GameUtils.Vector3iToUInt64(_ecd.pos);
@@ -985,7 +985,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		this.blockEntityStubs.Set(num, _ecd);
 	}
 
-	// Token: 0x0600546C RID: 21612 RVA: 0x0020727C File Offset: 0x0020547C
+	// Token: 0x0600548F RID: 21647 RVA: 0x00207D88 File Offset: 0x00205F88
 	public void RemoveEntityBlockStub(Vector3i _pos)
 	{
 		ulong num = GameUtils.Vector3iToUInt64(_pos);
@@ -1001,7 +1001,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		Log.Warning(text + vector3i.ToString() + " not found!");
 	}
 
-	// Token: 0x0600546D RID: 21613 RVA: 0x002072E4 File Offset: 0x002054E4
+	// Token: 0x06005490 RID: 21648 RVA: 0x00207DF0 File Offset: 0x00205FF0
 	public int EnableEntityBlocks(bool _on, string _name)
 	{
 		_name = _name.ToLower();
@@ -1022,7 +1022,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return num;
 	}
 
-	// Token: 0x0600546E RID: 21614 RVA: 0x00207370 File Offset: 0x00205570
+	// Token: 0x06005491 RID: 21649 RVA: 0x00207E7C File Offset: 0x0020607C
 	public void AddInsideDevicePosition(int _blockX, int _blockY, int _blockZ, BlockValue _bv)
 	{
 		Vector3b vector3b = new Vector3b(_blockX, _blockY, _blockZ);
@@ -1031,7 +1031,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		this.IsInternalBlocksCulled = true;
 	}
 
-	// Token: 0x0600546F RID: 21615 RVA: 0x002073B4 File Offset: 0x002055B4
+	// Token: 0x06005492 RID: 21650 RVA: 0x00207EC0 File Offset: 0x002060C0
 	public int EnableInsideBlockEntities(bool _bOn)
 	{
 		int num = 0;
@@ -1048,7 +1048,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return num;
 	}
 
-	// Token: 0x06005470 RID: 21616 RVA: 0x0020744C File Offset: 0x0020564C
+	// Token: 0x06005493 RID: 21651 RVA: 0x00207F58 File Offset: 0x00206158
 	public void ResetStability()
 	{
 		this.chnStability.Clear(-1L);
@@ -1074,7 +1074,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x06005471 RID: 21617 RVA: 0x002074D0 File Offset: 0x002056D0
+	// Token: 0x06005494 RID: 21652 RVA: 0x00207FDC File Offset: 0x002061DC
 	public void ResetStabilityToBottomMost()
 	{
 		this.chnStability.Clear(-1L);
@@ -1114,7 +1114,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x06005472 RID: 21618 RVA: 0x00207588 File Offset: 0x00205788
+	// Token: 0x06005495 RID: 21653 RVA: 0x00208094 File Offset: 0x00206294
 	public void RefreshSunlight()
 	{
 		this.chnLight.SetHalf(false, 15);
@@ -1172,20 +1172,20 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		this.isModified = true;
 	}
 
-	// Token: 0x06005473 RID: 21619 RVA: 0x00207670 File Offset: 0x00205870
+	// Token: 0x06005496 RID: 21654 RVA: 0x0020817C File Offset: 0x0020637C
 	public void SetFullSunlight()
 	{
 		this.chnLight.SetHalf(false, 15);
 	}
 
-	// Token: 0x06005474 RID: 21620 RVA: 0x00207680 File Offset: 0x00205880
+	// Token: 0x06005497 RID: 21655 RVA: 0x0020818C File Offset: 0x0020638C
 	public void CopyLightsFrom(Chunk _other)
 	{
 		this.chnLight.CopyFrom(_other.chnLight);
 		this.isModified = true;
 	}
 
-	// Token: 0x06005475 RID: 21621 RVA: 0x0020769C File Offset: 0x0020589C
+	// Token: 0x06005498 RID: 21656 RVA: 0x002081A8 File Offset: 0x002063A8
 	public bool CanMobsSpawnAtPos(int _x, int _y, int _z, bool _ignoreCanMobsSpawnOn = false, bool _checkWater = true)
 	{
 		if (_y < 2 || _y > 251)
@@ -1220,7 +1220,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return false;
 	}
 
-	// Token: 0x06005476 RID: 21622 RVA: 0x00207764 File Offset: 0x00205964
+	// Token: 0x06005499 RID: 21657 RVA: 0x00208270 File Offset: 0x00206470
 	public bool CanSleeperSpawnAtPos(int _x, int _y, int _z, bool _checkBelow)
 	{
 		if (_checkBelow && !this.GetBlockNoDamage(_x, _y - 1, _z).Block.IsCollideMovement)
@@ -1231,7 +1231,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return !block.IsCollideMovement && !block.shape.IsSolidSpace;
 	}
 
-	// Token: 0x06005477 RID: 21623 RVA: 0x002077BC File Offset: 0x002059BC
+	// Token: 0x0600549A RID: 21658 RVA: 0x002082C8 File Offset: 0x002064C8
 	public bool CanPlayersSpawnAtPos(int _x, int _y, int _z, bool _allowOnAirPos = false)
 	{
 		if (_y < 2 || _y > 251)
@@ -1248,13 +1248,13 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return ((_allowOnAirPos && block.blockID == 0) || block.IsCollideMovement) && (!block2.IsCollideMovement || !block2.shape.IsSolidSpace) && !this.IsWater(_x, _y, _z) && (!block3.IsCollideMovement || !block3.shape.IsSolidSpace);
 	}
 
-	// Token: 0x06005478 RID: 21624 RVA: 0x00207868 File Offset: 0x00205A68
+	// Token: 0x0600549B RID: 21659 RVA: 0x00208374 File Offset: 0x00206574
 	public bool IsPositionOnTerrain(int _x, int _y, int _z)
 	{
 		return _y >= 1 && this.GetBlockNoDamage(_x, _y - 1, _z).Block.shape.IsTerrain();
 	}
 
-	// Token: 0x06005479 RID: 21625 RVA: 0x00207898 File Offset: 0x00205A98
+	// Token: 0x0600549C RID: 21660 RVA: 0x002083A4 File Offset: 0x002065A4
 	public bool FindRandomTopSoilPoint(World _world, out int x, out int y, out int z, int numTrys)
 	{
 		x = 0;
@@ -1276,7 +1276,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return false;
 	}
 
-	// Token: 0x0600547A RID: 21626 RVA: 0x00207924 File Offset: 0x00205B24
+	// Token: 0x0600549D RID: 21661 RVA: 0x00208430 File Offset: 0x00206630
 	public bool FindRandomCavePoint(World _world, out int x, out int y, out int z, int numTrys, int relMinY)
 	{
 		x = 0;
@@ -1303,7 +1303,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return false;
 	}
 
-	// Token: 0x0600547B RID: 21627 RVA: 0x002079C8 File Offset: 0x00205BC8
+	// Token: 0x0600549E RID: 21662 RVA: 0x002084D4 File Offset: 0x002066D4
 	public bool FindSpawnPointAtXZ(int x, int z, out int y, int _maxLightV, int _darknessV, int startY, int endY, bool _bIgnoreCanMobsSpawnOn = false)
 	{
 		endY = Utils.FastClamp(endY, 1, 255);
@@ -1324,13 +1324,13 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return false;
 	}
 
-	// Token: 0x0600547C RID: 21628 RVA: 0x00207A2F File Offset: 0x00205C2F
+	// Token: 0x0600549F RID: 21663 RVA: 0x0020853B File Offset: 0x0020673B
 	public float GetLightBrightness(int x, int y, int z, int _ss)
 	{
 		return (float)this.GetLightValue(x, y, z, _ss) / 15f;
 	}
 
-	// Token: 0x0600547D RID: 21629 RVA: 0x00207A44 File Offset: 0x00205C44
+	// Token: 0x060054A0 RID: 21664 RVA: 0x00208550 File Offset: 0x00206750
 	public int GetLightValue(int x, int y, int z, int _darknessValue)
 	{
 		int num = (int)this.GetLight(x, y, z, Chunk.LIGHT_TYPE.SUN);
@@ -1347,7 +1347,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return light;
 	}
 
-	// Token: 0x0600547E RID: 21630 RVA: 0x00207A7C File Offset: 0x00205C7C
+	// Token: 0x060054A1 RID: 21665 RVA: 0x00208588 File Offset: 0x00206788
 	public byte GetLight(int x, int y, int z, Chunk.LIGHT_TYPE type)
 	{
 		x &= 15;
@@ -1360,7 +1360,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return (byte)(@byte >> 4);
 	}
 
-	// Token: 0x0600547F RID: 21631 RVA: 0x00207AB4 File Offset: 0x00205CB4
+	// Token: 0x060054A2 RID: 21666 RVA: 0x002085C0 File Offset: 0x002067C0
 	public void SetLight(int x, int y, int z, byte intensity, Chunk.LIGHT_TYPE type)
 	{
 		x &= 15;
@@ -1383,19 +1383,19 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		this.isModified = true;
 	}
 
-	// Token: 0x06005480 RID: 21632 RVA: 0x00207B20 File Offset: 0x00205D20
+	// Token: 0x060054A3 RID: 21667 RVA: 0x0020862C File Offset: 0x0020682C
 	public void CheckSameLight()
 	{
 		this.chnLight.CheckSameValue();
 	}
 
-	// Token: 0x06005481 RID: 21633 RVA: 0x00207B2D File Offset: 0x00205D2D
+	// Token: 0x060054A4 RID: 21668 RVA: 0x00208639 File Offset: 0x00206839
 	public void CheckSameStability()
 	{
 		this.chnStability.CheckSameValue();
 	}
 
-	// Token: 0x06005482 RID: 21634 RVA: 0x00207B3C File Offset: 0x00205D3C
+	// Token: 0x060054A5 RID: 21669 RVA: 0x00208648 File Offset: 0x00206848
 	public static bool IsNeighbourChunksDecorated(Chunk[] _neighbours)
 	{
 		foreach (Chunk chunk in _neighbours)
@@ -1408,7 +1408,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return true;
 	}
 
-	// Token: 0x06005483 RID: 21635 RVA: 0x00207B6C File Offset: 0x00205D6C
+	// Token: 0x060054A6 RID: 21670 RVA: 0x00208678 File Offset: 0x00206878
 	public static bool IsNeighbourChunksLit(Chunk[] _neighbours)
 	{
 		foreach (Chunk chunk in _neighbours)
@@ -1421,41 +1421,41 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return true;
 	}
 
-	// Token: 0x06005484 RID: 21636 RVA: 0x00207B9B File Offset: 0x00205D9B
+	// Token: 0x060054A7 RID: 21671 RVA: 0x002086A7 File Offset: 0x002068A7
 	public Vector3i GetWorldPos()
 	{
 		return new Vector3i(this.m_X << 4, this.m_Y << 8, this.m_Z << 4);
 	}
 
-	// Token: 0x06005485 RID: 21637 RVA: 0x00207BBA File Offset: 0x00205DBA
+	// Token: 0x060054A8 RID: 21672 RVA: 0x002086C6 File Offset: 0x002068C6
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public int GetBlockWorldPosX(int _x)
 	{
 		return (this.m_X << 4) + _x;
 	}
 
-	// Token: 0x06005486 RID: 21638 RVA: 0x00207BC6 File Offset: 0x00205DC6
+	// Token: 0x060054A9 RID: 21673 RVA: 0x002086D2 File Offset: 0x002068D2
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public int GetBlockWorldPosZ(int _z)
 	{
 		return (this.m_Z << 4) + _z;
 	}
 
-	// Token: 0x06005487 RID: 21639 RVA: 0x00207BD2 File Offset: 0x00205DD2
+	// Token: 0x060054AA RID: 21674 RVA: 0x002086DE File Offset: 0x002068DE
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public byte GetHeight(int _x, int _z)
 	{
 		return this.m_HeightMap[_x + _z * 16];
 	}
 
-	// Token: 0x06005488 RID: 21640 RVA: 0x00207BE1 File Offset: 0x00205DE1
+	// Token: 0x060054AB RID: 21675 RVA: 0x002086ED File Offset: 0x002068ED
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public void SetHeight(int _x, int _z, byte _h)
 	{
 		this.m_HeightMap[_x + _z * 16] = _h;
 	}
 
-	// Token: 0x06005489 RID: 21641 RVA: 0x00207BF4 File Offset: 0x00205DF4
+	// Token: 0x060054AC RID: 21676 RVA: 0x00208700 File Offset: 0x00206900
 	public byte GetMaxHeight()
 	{
 		byte b = 0;
@@ -1470,20 +1470,20 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return b;
 	}
 
-	// Token: 0x0600548A RID: 21642 RVA: 0x00207C28 File Offset: 0x00205E28
+	// Token: 0x060054AD RID: 21677 RVA: 0x00208734 File Offset: 0x00206934
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public byte GetTerrainHeight(int _x, int _z)
 	{
 		return this.m_TerrainHeight[_x + _z * 16];
 	}
 
-	// Token: 0x0600548B RID: 21643 RVA: 0x00207C37 File Offset: 0x00205E37
+	// Token: 0x060054AE RID: 21678 RVA: 0x00208743 File Offset: 0x00206943
 	public void SetTerrainHeight(int _x, int _z, byte _h)
 	{
 		this.m_TerrainHeight[_x + _z * 16] = _h;
 	}
 
-	// Token: 0x0600548C RID: 21644 RVA: 0x00207C48 File Offset: 0x00205E48
+	// Token: 0x060054AF RID: 21679 RVA: 0x00208754 File Offset: 0x00206954
 	public byte GetTopMostTerrainHeight()
 	{
 		byte b = 0;
@@ -1497,7 +1497,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return b;
 	}
 
-	// Token: 0x0600548D RID: 21645 RVA: 0x00207C80 File Offset: 0x00205E80
+	// Token: 0x060054B0 RID: 21680 RVA: 0x0020878C File Offset: 0x0020698C
 	public bool IsTopSoil(int _x, int _z)
 	{
 		int num = (_x + _z * 16) / 8;
@@ -1505,7 +1505,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return ((int)this.m_bTopSoilBroken[num] & (1 << num2)) == 0;
 	}
 
-	// Token: 0x0600548E RID: 21646 RVA: 0x00207CB4 File Offset: 0x00205EB4
+	// Token: 0x060054B1 RID: 21681 RVA: 0x002087C0 File Offset: 0x002069C0
 	public void SetTopSoilBroken(int _x, int _z)
 	{
 		int num = (_x + _z * 16) / 8;
@@ -1515,7 +1515,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		this.m_bTopSoilBroken[num] = (byte)num3;
 	}
 
-	// Token: 0x0600548F RID: 21647 RVA: 0x00207CF0 File Offset: 0x00205EF0
+	// Token: 0x060054B2 RID: 21682 RVA: 0x002087FC File Offset: 0x002069FC
 	public BlockValue GetBlock(int _x, int _y, int _z)
 	{
 		if (this.IsInternalBlocksCulled && this.isInside(_x, _y, _z))
@@ -1555,19 +1555,19 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return blockValue;
 	}
 
-	// Token: 0x06005490 RID: 21648 RVA: 0x001B3814 File Offset: 0x001B1A14
+	// Token: 0x060054B3 RID: 21683 RVA: 0x001B4190 File Offset: 0x001B2390
 	public BlockValue GetBlock(Vector3i pos)
 	{
 		return IBlockAccess.DefaultGetBlock(this, pos);
 	}
 
-	// Token: 0x06005491 RID: 21649 RVA: 0x001B381D File Offset: 0x001B1A1D
+	// Token: 0x060054B4 RID: 21684 RVA: 0x001B4199 File Offset: 0x001B2399
 	public BlockValue GetBlock(BlockValueRef bvRef)
 	{
 		return IBlockAccess.DefaultGetBlock(this, bvRef);
 	}
 
-	// Token: 0x06005492 RID: 21650 RVA: 0x00207DF4 File Offset: 0x00205FF4
+	// Token: 0x060054B5 RID: 21685 RVA: 0x00208900 File Offset: 0x00206B00
 	public BlockValue GetBlockNoDamage(int _x, int _y, int _z)
 	{
 		BlockValue blockValue = BlockValue.Air;
@@ -1598,7 +1598,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return blockValue;
 	}
 
-	// Token: 0x06005493 RID: 21651 RVA: 0x00207EA8 File Offset: 0x002060A8
+	// Token: 0x060054B6 RID: 21686 RVA: 0x002089B4 File Offset: 0x00206BB4
 	public void GetBlockColumn(int _x, int _y, int _z, BlockValue[] _blocks)
 	{
 		try
@@ -1635,7 +1635,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x06005494 RID: 21652 RVA: 0x00207F8C File Offset: 0x0020618C
+	// Token: 0x060054B7 RID: 21687 RVA: 0x00208A98 File Offset: 0x00206C98
 	public int GetBlockId(int _x, int _y, int _z)
 	{
 		ChunkBlockLayer chunkBlockLayer = this.m_BlockLayers[_y >> 2];
@@ -1646,7 +1646,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return 0;
 	}
 
-	// Token: 0x06005495 RID: 21653 RVA: 0x00207FB4 File Offset: 0x002061B4
+	// Token: 0x060054B8 RID: 21688 RVA: 0x00208AC0 File Offset: 0x00206CC0
 	public void CopyMeshDataFrom(Chunk _other)
 	{
 		for (int i = 0; i < this.m_BlockLayers.Length; i++)
@@ -1672,21 +1672,21 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		this.chnDamage.CopyFrom(_other.chnDamage);
 	}
 
-	// Token: 0x06005496 RID: 21654 RVA: 0x00208059 File Offset: 0x00206259
+	// Token: 0x060054B9 RID: 21689 RVA: 0x00208B65 File Offset: 0x00206D65
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public byte GetBiomeId(int _x, int _z)
 	{
 		return this.m_Biomes[_x + _z * 16];
 	}
 
-	// Token: 0x06005497 RID: 21655 RVA: 0x00208068 File Offset: 0x00206268
+	// Token: 0x060054BA RID: 21690 RVA: 0x00208B74 File Offset: 0x00206D74
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public void SetBiomeId(int _x, int _z, byte _biomeId)
 	{
 		this.m_Biomes[_x + _z * 16] = _biomeId;
 	}
 
-	// Token: 0x06005498 RID: 21656 RVA: 0x00208078 File Offset: 0x00206278
+	// Token: 0x060054BB RID: 21691 RVA: 0x00208B84 File Offset: 0x00206D84
 	public void FillBiomeId(byte _biomeId)
 	{
 		for (int i = 0; i < this.m_Biomes.Length; i++)
@@ -1695,7 +1695,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x06005499 RID: 21657 RVA: 0x002080A1 File Offset: 0x002062A1
+	// Token: 0x060054BC RID: 21692 RVA: 0x00208BAD File Offset: 0x00206DAD
 	public BiomeIntensity GetBiomeIntensity(int _x, int _z)
 	{
 		if (this.m_BiomeIntensities == null)
@@ -1705,7 +1705,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return new BiomeIntensity(this.m_BiomeIntensities, (_x + _z * 16) * 6);
 	}
 
-	// Token: 0x0600549A RID: 21658 RVA: 0x002080C4 File Offset: 0x002062C4
+	// Token: 0x060054BD RID: 21693 RVA: 0x00208BD0 File Offset: 0x00206DD0
 	public void CalcBiomeIntensity(Chunk[] _neighbours)
 	{
 		int[] array = new int[50];
@@ -1768,7 +1768,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x0600549B RID: 21659 RVA: 0x002081E0 File Offset: 0x002063E0
+	// Token: 0x060054BE RID: 21694 RVA: 0x00208CEC File Offset: 0x00206EEC
 	public void CalcDominantBiome()
 	{
 		int[] array = new int[50];
@@ -1787,7 +1787,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x0600549C RID: 21660 RVA: 0x00208240 File Offset: 0x00206440
+	// Token: 0x060054BF RID: 21695 RVA: 0x00208D4C File Offset: 0x00206F4C
 	public void ResetBiomeIntensity(BiomeIntensity _v)
 	{
 		for (int i = 0; i < this.m_BiomeIntensities.Length; i += 6)
@@ -1796,41 +1796,41 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x0600549D RID: 21661 RVA: 0x0020826E File Offset: 0x0020646E
+	// Token: 0x060054C0 RID: 21696 RVA: 0x00208D7A File Offset: 0x00206F7A
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public byte GetStability(int _x, int _y, int _z)
 	{
 		return (byte)this.chnStability.Get(_x, _y, _z);
 	}
 
-	// Token: 0x0600549E RID: 21662 RVA: 0x0020827F File Offset: 0x0020647F
+	// Token: 0x060054C1 RID: 21697 RVA: 0x00208D8B File Offset: 0x00206F8B
 	public void SetStability(int _x, int _y, int _z, byte _v)
 	{
 		this.chnStability.Set(_x, _y, _z, (long)((ulong)_v));
 	}
 
-	// Token: 0x0600549F RID: 21663 RVA: 0x00208292 File Offset: 0x00206492
+	// Token: 0x060054C2 RID: 21698 RVA: 0x00208D9E File Offset: 0x00206F9E
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public void SetDensity(int _x, int _y, int _z, sbyte _density)
 	{
 		this.chnDensity.Set(_x, _y, _z, (long)((ulong)((byte)_density)));
 	}
 
-	// Token: 0x060054A0 RID: 21664 RVA: 0x002082A6 File Offset: 0x002064A6
+	// Token: 0x060054C3 RID: 21699 RVA: 0x00208DB2 File Offset: 0x00206FB2
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public sbyte GetDensity(int _x, int _y, int _z)
 	{
 		return (sbyte)this.chnDensity.Get(_x, _y, _z);
 	}
 
-	// Token: 0x060054A1 RID: 21665 RVA: 0x002082B7 File Offset: 0x002064B7
+	// Token: 0x060054C4 RID: 21700 RVA: 0x00208DC3 File Offset: 0x00206FC3
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public bool HasSameDensityValue(int _y)
 	{
 		return this.chnDensity.HasSameValue(_y);
 	}
 
-	// Token: 0x060054A2 RID: 21666 RVA: 0x002082C5 File Offset: 0x002064C5
+	// Token: 0x060054C5 RID: 21701 RVA: 0x00208DD1 File Offset: 0x00206FD1
 	public sbyte GetSameDensityValue(int _y)
 	{
 		if (_y < 0)
@@ -1844,26 +1844,26 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return (sbyte)this.chnDensity.GetSameValue(_y);
 	}
 
-	// Token: 0x060054A3 RID: 21667 RVA: 0x002082EC File Offset: 0x002064EC
+	// Token: 0x060054C6 RID: 21702 RVA: 0x00208DF8 File Offset: 0x00206FF8
 	public void CheckSameDensity()
 	{
 		this.chnDensity.CheckSameValue();
 	}
 
-	// Token: 0x060054A4 RID: 21668 RVA: 0x002082FC File Offset: 0x002064FC
+	// Token: 0x060054C7 RID: 21703 RVA: 0x00208E08 File Offset: 0x00207008
 	public bool IsOnlyTerrain(int _y)
 	{
 		int num = _y >> 2;
 		return this.IsOnlyTerrainLayer(num);
 	}
 
-	// Token: 0x060054A5 RID: 21669 RVA: 0x00208314 File Offset: 0x00206514
+	// Token: 0x060054C8 RID: 21704 RVA: 0x00208E20 File Offset: 0x00207020
 	public bool IsOnlyTerrainLayer(int _idx)
 	{
 		return _idx < 0 || _idx >= this.m_BlockLayers.Length || (this.m_BlockLayers[_idx] != null && this.m_BlockLayers[_idx].IsOnlyTerrain());
 	}
 
-	// Token: 0x060054A6 RID: 21670 RVA: 0x00208340 File Offset: 0x00206540
+	// Token: 0x060054C9 RID: 21705 RVA: 0x00208E4C File Offset: 0x0020704C
 	public void CheckOnlyTerrain()
 	{
 		for (int i = 0; i < this.m_BlockLayers.Length; i++)
@@ -1876,7 +1876,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x060054A7 RID: 21671 RVA: 0x00208372 File Offset: 0x00206572
+	// Token: 0x060054CA RID: 21706 RVA: 0x00208E7E File Offset: 0x0020707E
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public long GetTextureFull(int _x, int _y, int _z, int channel = 0)
 	{
@@ -1887,7 +1887,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return 0L;
 	}
 
-	// Token: 0x060054A8 RID: 21672 RVA: 0x00208390 File Offset: 0x00206590
+	// Token: 0x060054CB RID: 21707 RVA: 0x00208E9C File Offset: 0x0020709C
 	public TextureFullArray GetTextureFullArray(int _x, int _y, int _z, bool applyIgnore = true)
 	{
 		TextureFullArray textureFullArray;
@@ -1898,14 +1898,14 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return textureFullArray;
 	}
 
-	// Token: 0x060054A9 RID: 21673 RVA: 0x002083D1 File Offset: 0x002065D1
+	// Token: 0x060054CC RID: 21708 RVA: 0x00208EDD File Offset: 0x002070DD
 	public void SetTextureFull(int _x, int _y, int _z, long _texturefull, int channel = 0)
 	{
 		this.chnTextures[channel].Set(_x, _y, _z, _texturefull);
 		this.isModified = true;
 	}
 
-	// Token: 0x060054AA RID: 21674 RVA: 0x002083F0 File Offset: 0x002065F0
+	// Token: 0x060054CD RID: 21709 RVA: 0x00208EFC File Offset: 0x002070FC
 	public TextureFullArray GetSetTextureFullArray(int _x, int _y, int _z, TextureFullArray _texturefullArray)
 	{
 		TextureFullArray textureFullArray;
@@ -1917,13 +1917,13 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return textureFullArray;
 	}
 
-	// Token: 0x060054AB RID: 21675 RVA: 0x00208431 File Offset: 0x00206631
+	// Token: 0x060054CE RID: 21710 RVA: 0x00208F3D File Offset: 0x0020713D
 	public int GetBlockFaceTexture(int _x, int _y, int _z, BlockFace _face, int channel)
 	{
 		return (int)((this.chnTextures[channel].Get(_x, _y, _z) >> (int)(_face * (BlockFace)8)) & 255L);
 	}
 
-	// Token: 0x060054AC RID: 21676 RVA: 0x00208454 File Offset: 0x00206654
+	// Token: 0x060054CF RID: 21711 RVA: 0x00208F60 File Offset: 0x00207160
 	public long SetBlockFaceTexture(int _x, int _y, int _z, BlockFace _face, int _texture, int channel = 0)
 	{
 		long num2;
@@ -1936,65 +1936,65 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return num;
 	}
 
-	// Token: 0x060054AD RID: 21677 RVA: 0x002084B2 File Offset: 0x002066B2
+	// Token: 0x060054D0 RID: 21712 RVA: 0x00208FBE File Offset: 0x002071BE
 	public static int Value64FullToIndex(long _valueFull, BlockFace _blockFace)
 	{
 		return (int)((_valueFull >> (int)(_blockFace * (BlockFace)8)) & 255L);
 	}
 
-	// Token: 0x060054AE RID: 21678 RVA: 0x002084C4 File Offset: 0x002066C4
+	// Token: 0x060054D1 RID: 21713 RVA: 0x00208FD0 File Offset: 0x002071D0
 	public static long TextureIdxToTextureFullValue64(int _idx)
 	{
 		long num = (long)_idx;
 		return ((num & 255L) << 40) | ((num & 255L) << 32) | ((num & 255L) << 24) | ((num & 255L) << 16) | ((num & 255L) << 8) | (num & 255L);
 	}
 
-	// Token: 0x060054AF RID: 21679 RVA: 0x00208517 File Offset: 0x00206717
+	// Token: 0x060054D2 RID: 21714 RVA: 0x00209023 File Offset: 0x00207223
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public void SetDamage(int _x, int _y, int _z, int _damage)
 	{
 		this.chnDamage.Set(_x, _y, _z, (long)_damage);
 	}
 
-	// Token: 0x060054B0 RID: 21680 RVA: 0x0020852A File Offset: 0x0020672A
+	// Token: 0x060054D3 RID: 21715 RVA: 0x00209036 File Offset: 0x00207236
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public int GetDamage(int _x, int _y, int _z)
 	{
 		return (int)this.chnDamage.Get(_x, _y, _z);
 	}
 
-	// Token: 0x060054B1 RID: 21681 RVA: 0x0020853C File Offset: 0x0020673C
+	// Token: 0x060054D4 RID: 21716 RVA: 0x00209048 File Offset: 0x00207248
 	public bool IsAir(int _x, int _y, int _z)
 	{
 		return !this.IsWater(_x, _y, _z) && this.GetBlockNoDamage(_x, _y, _z).isair;
 	}
 
-	// Token: 0x060054B2 RID: 21682 RVA: 0x00208567 File Offset: 0x00206767
+	// Token: 0x060054D5 RID: 21717 RVA: 0x00209073 File Offset: 0x00207273
 	public void ClearWater()
 	{
 		this.chnWater.Clear(0L);
 	}
 
-	// Token: 0x060054B3 RID: 21683 RVA: 0x00208578 File Offset: 0x00206778
+	// Token: 0x060054D6 RID: 21718 RVA: 0x00209084 File Offset: 0x00207284
 	public bool IsWater(int _x, int _y, int _z)
 	{
 		return this.GetWater(_x, _y, _z).HasMass();
 	}
 
-	// Token: 0x060054B4 RID: 21684 RVA: 0x00208596 File Offset: 0x00206796
+	// Token: 0x060054D7 RID: 21719 RVA: 0x002090A2 File Offset: 0x002072A2
 	public WaterValue GetWater(int _x, int _y, int _z)
 	{
 		return WaterValue.FromRawData(this.chnWater.Get(_x, _y, _z));
 	}
 
-	// Token: 0x060054B5 RID: 21685 RVA: 0x002085AB File Offset: 0x002067AB
+	// Token: 0x060054D8 RID: 21720 RVA: 0x002090B7 File Offset: 0x002072B7
 	public void SetWater(int _x, int _y, int _z, WaterValue _data)
 	{
 		this.SetWaterRaw(_x, _y, _z, _data);
 		this.waterSimHandle.WakeNeighbours(_x, _y, _z);
 	}
 
-	// Token: 0x060054B6 RID: 21686 RVA: 0x002085C8 File Offset: 0x002067C8
+	// Token: 0x060054D9 RID: 21721 RVA: 0x002090D4 File Offset: 0x002072D4
 	public void SetWaterRaw(int _x, int _y, int _z, WaterValue _data)
 	{
 		if (!WaterUtils.CanWaterFlowThrough(this.GetBlockNoDamage(_x, _y, _z)))
@@ -2016,7 +2016,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x060054B7 RID: 21687 RVA: 0x00208654 File Offset: 0x00206854
+	// Token: 0x060054DA RID: 21722 RVA: 0x00209160 File Offset: 0x00207360
 	public void SetWaterSimUpdate(int _x, int _y, int _z, WaterValue _data, out WaterValue _lastData)
 	{
 		if (!WaterUtils.CanWaterFlowThrough(this.GetBlockNoDamage(_x, _y, _z)))
@@ -2044,7 +2044,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x060054B8 RID: 21688 RVA: 0x0020871C File Offset: 0x0020691C
+	// Token: 0x060054DB RID: 21723 RVA: 0x00209228 File Offset: 0x00207428
 	public bool IsEmpty()
 	{
 		if (this.bEmptyDirty)
@@ -2067,20 +2067,20 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return this.bEmpty;
 	}
 
-	// Token: 0x060054B9 RID: 21689 RVA: 0x00208784 File Offset: 0x00206984
+	// Token: 0x060054DC RID: 21724 RVA: 0x00209290 File Offset: 0x00207490
 	public bool IsEmpty(int _y)
 	{
 		int num = _y >> 2;
 		return this.IsEmptyLayer(num);
 	}
 
-	// Token: 0x060054BA RID: 21690 RVA: 0x0020879C File Offset: 0x0020699C
+	// Token: 0x060054DD RID: 21725 RVA: 0x002092A8 File Offset: 0x002074A8
 	public bool IsEmptyLayer(int _idx)
 	{
 		return (ulong)_idx >= (ulong)((long)this.m_BlockLayers.Length) || (this.m_BlockLayers[_idx] == null && this.chnWater.IsDefaultLayer(_idx));
 	}
 
-	// Token: 0x060054BB RID: 21691 RVA: 0x002087C8 File Offset: 0x002069C8
+	// Token: 0x060054DE RID: 21726 RVA: 0x002092D4 File Offset: 0x002074D4
 	public int RecalcHeights()
 	{
 		int num = 0;
@@ -2105,7 +2105,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return num;
 	}
 
-	// Token: 0x060054BC RID: 21692 RVA: 0x00208870 File Offset: 0x00206A70
+	// Token: 0x060054DF RID: 21727 RVA: 0x0020937C File Offset: 0x0020757C
 	public byte RecalcHeightAt(int _x, int _yMaxStart, int _z)
 	{
 		int num = ChunkBlockLayerLegacy.CalcOffset(_x, _z);
@@ -2121,7 +2121,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return 0;
 	}
 
-	// Token: 0x060054BD RID: 21693 RVA: 0x002088D4 File Offset: 0x00206AD4
+	// Token: 0x060054E0 RID: 21728 RVA: 0x002093E0 File Offset: 0x002075E0
 	public BlockValue SetBlock(WorldBase _world, int x, int y, int z, BlockValue _blockValue, bool _notifyAddChange = true, bool _notifyRemove = true, bool _fromReset = false, bool _poiOwned = false, int _changedByEntityId = -1)
 	{
 		Vector3i vector3i = new Vector3i((this.m_X << 4) + x, y, (this.m_Z << 4) + z);
@@ -2192,7 +2192,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return blockValue;
 	}
 
-	// Token: 0x060054BE RID: 21694 RVA: 0x00208A94 File Offset: 0x00206C94
+	// Token: 0x060054E1 RID: 21729 RVA: 0x002095A0 File Offset: 0x002077A0
 	public BlockValue SetBlockRaw(int _x, int _y, int _z, BlockValue _blockValue)
 	{
 		if (_y >= 255)
@@ -2325,7 +2325,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return blockValue2;
 	}
 
-	// Token: 0x060054BF RID: 21695 RVA: 0x00208EBC File Offset: 0x002070BC
+	// Token: 0x060054E2 RID: 21730 RVA: 0x002099C8 File Offset: 0x00207BC8
 	public bool FillBlockRaw(int _heightIncl, BlockValue _blockValue)
 	{
 		if (_heightIncl >= 255)
@@ -2426,7 +2426,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return true;
 	}
 
-	// Token: 0x060054C0 RID: 21696 RVA: 0x0020913C File Offset: 0x0020733C
+	// Token: 0x060054E3 RID: 21731 RVA: 0x00209C48 File Offset: 0x00207E48
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsInChunk(Vector3 position)
 	{
@@ -2446,7 +2446,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return false;
 	}
 
-	// Token: 0x060054C1 RID: 21697 RVA: 0x00209190 File Offset: 0x00207390
+	// Token: 0x060054E4 RID: 21732 RVA: 0x00209C9C File Offset: 0x00207E9C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PropValue AddProp(Vector3 position, Quaternion rotation, Vector3 scale, BlockValue blockValue)
 	{
@@ -2477,7 +2477,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return propValue;
 	}
 
-	// Token: 0x060054C2 RID: 21698 RVA: 0x00209248 File Offset: 0x00207448
+	// Token: 0x060054E5 RID: 21733 RVA: 0x00209D54 File Offset: 0x00207F54
 	public PropValue GetProp(int chunkX, int chunkZ, int propId)
 	{
 		if (chunkX != this.X || chunkZ != this.Z)
@@ -2492,25 +2492,25 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return propValue;
 	}
 
-	// Token: 0x060054C3 RID: 21699 RVA: 0x00209284 File Offset: 0x00207484
+	// Token: 0x060054E6 RID: 21734 RVA: 0x00209D90 File Offset: 0x00207F90
 	public PropValue GetProp(long chunkKey, int propId)
 	{
 		return this.GetProp(WorldChunkCache.extractX(chunkKey), WorldChunkCache.extractZ(chunkKey), propId);
 	}
 
-	// Token: 0x060054C4 RID: 21700 RVA: 0x001B39A9 File Offset: 0x001B1BA9
+	// Token: 0x060054E7 RID: 21735 RVA: 0x001B4325 File Offset: 0x001B2525
 	public PropValue GetProp(Vector2i chunkPos, int propId)
 	{
 		return IBlockAccess.DefaultGetProp(this, chunkPos, propId);
 	}
 
-	// Token: 0x060054C5 RID: 21701 RVA: 0x001B39B3 File Offset: 0x001B1BB3
+	// Token: 0x060054E8 RID: 21736 RVA: 0x001B432F File Offset: 0x001B252F
 	public PropValue GetProp(PropRef propRef)
 	{
 		return IBlockAccess.DefaultGetProp(this, propRef);
 	}
 
-	// Token: 0x060054C6 RID: 21702 RVA: 0x0020929C File Offset: 0x0020749C
+	// Token: 0x060054E9 RID: 21737 RVA: 0x00209DA8 File Offset: 0x00207FA8
 	public PropValue SetProp(int? propId = null, Vector3? position = null, Quaternion? rotation = null, Vector3? scale = null, BlockValue? blockValue = null)
 	{
 		if (propId == null)
@@ -2588,13 +2588,13 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x060054C7 RID: 21703 RVA: 0x002094E3 File Offset: 0x002076E3
+	// Token: 0x060054EA RID: 21738 RVA: 0x00209FEF File Offset: 0x002081EF
 	public DictionaryKeyList<Vector3i, int> GetTickedBlocks()
 	{
 		return this.tickedBlocks;
 	}
 
-	// Token: 0x060054C8 RID: 21704 RVA: 0x002094EC File Offset: 0x002076EC
+	// Token: 0x060054EB RID: 21739 RVA: 0x00209FF8 File Offset: 0x002081F8
 	public void RemoveTileEntityAt<T>(World world, Vector3i _posInChunk)
 	{
 		TileEntity tileEntity;
@@ -2608,27 +2608,27 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		this.isModified = true;
 	}
 
-	// Token: 0x060054C9 RID: 21705 RVA: 0x0020953F File Offset: 0x0020773F
+	// Token: 0x060054EC RID: 21740 RVA: 0x0020A04B File Offset: 0x0020824B
 	public void RemoveAllTileEntities()
 	{
 		this.isModified = this.tileEntities.Count > 0;
 		this.tileEntities.Clear();
 	}
 
-	// Token: 0x060054CA RID: 21706 RVA: 0x00209560 File Offset: 0x00207760
+	// Token: 0x060054ED RID: 21741 RVA: 0x0020A06C File Offset: 0x0020826C
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public byte GetHeight(int _blockOffset)
 	{
 		return this.m_HeightMap[_blockOffset];
 	}
 
-	// Token: 0x060054CB RID: 21707 RVA: 0x0020956A File Offset: 0x0020776A
+	// Token: 0x060054EE RID: 21742 RVA: 0x0020A076 File Offset: 0x00208276
 	public void AddTileEntity(TileEntity _te)
 	{
 		this.tileEntities.Set(_te.localChunkPos, _te);
 	}
 
-	// Token: 0x060054CC RID: 21708 RVA: 0x00209580 File Offset: 0x00207780
+	// Token: 0x060054EF RID: 21743 RVA: 0x0020A08C File Offset: 0x0020828C
 	public void RemoveTileEntity(World world, TileEntity _te)
 	{
 		TileEntity tileEntity;
@@ -2642,7 +2642,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x060054CD RID: 21709 RVA: 0x002095D8 File Offset: 0x002077D8
+	// Token: 0x060054F0 RID: 21744 RVA: 0x0020A0E4 File Offset: 0x002082E4
 	public TileEntity GetTileEntity(Vector3i _blockPosInChunk)
 	{
 		TileEntity tileEntity;
@@ -2653,13 +2653,13 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return tileEntity;
 	}
 
-	// Token: 0x060054CE RID: 21710 RVA: 0x002095FD File Offset: 0x002077FD
+	// Token: 0x060054F1 RID: 21745 RVA: 0x0020A109 File Offset: 0x00208309
 	public DictionaryList<Vector3i, TileEntity> GetTileEntities()
 	{
 		return this.tileEntities;
 	}
 
-	// Token: 0x060054CF RID: 21711 RVA: 0x00209605 File Offset: 0x00207805
+	// Token: 0x060054F2 RID: 21746 RVA: 0x0020A111 File Offset: 0x00208311
 	public void AddSleeperVolumeId(int id)
 	{
 		if (!this.sleeperVolumes.Contains(id))
@@ -2673,13 +2673,13 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x060054D0 RID: 21712 RVA: 0x0020963E File Offset: 0x0020783E
+	// Token: 0x060054F3 RID: 21747 RVA: 0x0020A14A File Offset: 0x0020834A
 	public List<int> GetSleeperVolumes()
 	{
 		return this.sleeperVolumes;
 	}
 
-	// Token: 0x060054D1 RID: 21713 RVA: 0x00209646 File Offset: 0x00207846
+	// Token: 0x060054F4 RID: 21748 RVA: 0x0020A152 File Offset: 0x00208352
 	public void AddTriggerVolumeId(int id)
 	{
 		if (!this.triggerVolumes.Contains(id))
@@ -2693,13 +2693,13 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x060054D2 RID: 21714 RVA: 0x0020967F File Offset: 0x0020787F
+	// Token: 0x060054F5 RID: 21749 RVA: 0x0020A18B File Offset: 0x0020838B
 	public List<int> GetTriggerVolumes()
 	{
 		return this.triggerVolumes;
 	}
 
-	// Token: 0x060054D3 RID: 21715 RVA: 0x00209687 File Offset: 0x00207887
+	// Token: 0x060054F6 RID: 21750 RVA: 0x0020A193 File Offset: 0x00208393
 	public void AddWallVolumeId(int id)
 	{
 		if (!this.wallVolumes.Contains(id))
@@ -2713,13 +2713,13 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x060054D4 RID: 21716 RVA: 0x002096C0 File Offset: 0x002078C0
+	// Token: 0x060054F7 RID: 21751 RVA: 0x0020A1CC File Offset: 0x002083CC
 	public List<int> GetWallVolumes()
 	{
 		return this.wallVolumes;
 	}
 
-	// Token: 0x060054D5 RID: 21717 RVA: 0x002096C8 File Offset: 0x002078C8
+	// Token: 0x060054F8 RID: 21752 RVA: 0x0020A1D4 File Offset: 0x002083D4
 	public int GetTickRefCount(int _layerIdx)
 	{
 		if (this.m_BlockLayers[_layerIdx] == null)
@@ -2729,20 +2729,20 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return this.m_BlockLayers[_layerIdx].GetTickRefCount();
 	}
 
-	// Token: 0x060054D6 RID: 21718 RVA: 0x002096E3 File Offset: 0x002078E3
+	// Token: 0x060054F9 RID: 21753 RVA: 0x0020A1EF File Offset: 0x002083EF
 	public DictionaryList<Vector3i, BlockTrigger> GetBlockTriggers()
 	{
 		return this.triggerData;
 	}
 
-	// Token: 0x060054D7 RID: 21719 RVA: 0x002096EB File Offset: 0x002078EB
+	// Token: 0x060054FA RID: 21754 RVA: 0x0020A1F7 File Offset: 0x002083F7
 	public void AddBlockTrigger(BlockTrigger _td)
 	{
 		this.triggerData.Set(_td.LocalChunkPos, _td);
 		this.isModified = true;
 	}
 
-	// Token: 0x060054D8 RID: 21720 RVA: 0x00209708 File Offset: 0x00207908
+	// Token: 0x060054FB RID: 21755 RVA: 0x0020A214 File Offset: 0x00208414
 	public void RemoveBlockTrigger(BlockTrigger _td)
 	{
 		BlockTrigger blockTrigger;
@@ -2753,7 +2753,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x060054D9 RID: 21721 RVA: 0x0020974B File Offset: 0x0020794B
+	// Token: 0x060054FC RID: 21756 RVA: 0x0020A257 File Offset: 0x00208457
 	public void RemoveBlockTrigger(Vector3i _blockPos)
 	{
 		if (this.triggerData.dict.ContainsKey(_blockPos))
@@ -2763,7 +2763,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x060054DA RID: 21722 RVA: 0x00209774 File Offset: 0x00207974
+	// Token: 0x060054FD RID: 21757 RVA: 0x0020A280 File Offset: 0x00208480
 	public BlockTrigger GetBlockTrigger(Vector3i _blockPosInChunk)
 	{
 		BlockTrigger blockTrigger;
@@ -2771,7 +2771,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return blockTrigger;
 	}
 
-	// Token: 0x060054DB RID: 21723 RVA: 0x00209798 File Offset: 0x00207998
+	// Token: 0x060054FE RID: 21758 RVA: 0x0020A2A4 File Offset: 0x002084A4
 	public void UpdateTick(World _world, bool _bSpawnEnemies)
 	{
 		this.ProfilerBegin("TeTick");
@@ -2783,7 +2783,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 	}
 
 	// Token: 0x1700094B RID: 2379
-	// (get) Token: 0x060054DC RID: 21724 RVA: 0x002097E8 File Offset: 0x002079E8
+	// (get) Token: 0x060054FF RID: 21759 RVA: 0x0020A2F4 File Offset: 0x002084F4
 	public bool NeedsTicking
 	{
 		get
@@ -2792,13 +2792,13 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x060054DD RID: 21725 RVA: 0x00209808 File Offset: 0x00207A08
+	// Token: 0x06005500 RID: 21760 RVA: 0x0020A314 File Offset: 0x00208514
 	public bool IsOpenSkyAbove(int _x, int _y, int _z)
 	{
 		return _y >= (int)this.GetHeight(_x, _z);
 	}
 
-	// Token: 0x060054DE RID: 21726 RVA: 0x00209818 File Offset: 0x00207A18
+	// Token: 0x06005501 RID: 21761 RVA: 0x0020A324 File Offset: 0x00208524
 	public void GetLivingEntitiesInBounds(EntityAlive _excludeEntity, Bounds _aabb, List<EntityAlive> _entityOutputList)
 	{
 		int num = Utils.Fastfloor((double)(_aabb.min.y - 5f) / 16.0);
@@ -2825,7 +2825,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x060054DF RID: 21727 RVA: 0x002098FC File Offset: 0x00207AFC
+	// Token: 0x06005502 RID: 21762 RVA: 0x0020A408 File Offset: 0x00208608
 	public void GetEntitiesInBounds(Entity _excludeEntity, Bounds _aabb, List<Entity> _entityOutputList, bool isAlive)
 	{
 		int num = Utils.Fastfloor((double)(_aabb.min.y - 5f) / 16.0);
@@ -2852,7 +2852,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x060054E0 RID: 21728 RVA: 0x002099D0 File Offset: 0x00207BD0
+	// Token: 0x06005503 RID: 21763 RVA: 0x0020A4DC File Offset: 0x002086DC
 	public void GetEntitiesInBounds(FastTags<TagGroup.Global> _tags, Bounds _bb, List<Entity> _list)
 	{
 		int num = Utils.Fastfloor((double)(_bb.min.y - 5f) / 16.0);
@@ -2887,7 +2887,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x060054E1 RID: 21729 RVA: 0x00209A98 File Offset: 0x00207C98
+	// Token: 0x06005504 RID: 21764 RVA: 0x0020A5A4 File Offset: 0x002087A4
 	public void GetEntitiesInBounds(Type _class, Bounds _bb, List<Entity> _list)
 	{
 		int num = Utils.Fastfloor((double)(_bb.min.y - 5f) / 16.0);
@@ -2922,7 +2922,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x060054E2 RID: 21730 RVA: 0x00209B68 File Offset: 0x00207D68
+	// Token: 0x06005505 RID: 21765 RVA: 0x0020A674 File Offset: 0x00208874
 	public void GetEntitiesAround(EntityFlags _mask, Vector3 _pos, float _radius, List<Entity> _list)
 	{
 		int num = Utils.Fastfloor((double)(_pos.y - _radius) / 16.0);
@@ -2958,7 +2958,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x060054E3 RID: 21731 RVA: 0x00209C30 File Offset: 0x00207E30
+	// Token: 0x06005506 RID: 21766 RVA: 0x0020A73C File Offset: 0x0020893C
 	public void GetEntitiesAround(EntityFlags _flags, EntityFlags _mask, Vector3 _pos, float _radius, List<Entity> _list)
 	{
 		int num = Utils.Fastfloor((double)(_pos.y - _radius) / 16.0);
@@ -2994,7 +2994,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x060054E4 RID: 21732 RVA: 0x00209CFC File Offset: 0x00207EFC
+	// Token: 0x06005507 RID: 21767 RVA: 0x0020A808 File Offset: 0x00208A08
 	public void RemoveEntityFromChunk(Entity _entity)
 	{
 		int y = _entity.chunkPosAddedEntityTo.y;
@@ -3012,7 +3012,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		this.hasEntities = flag;
 	}
 
-	// Token: 0x060054E5 RID: 21733 RVA: 0x00209D58 File Offset: 0x00207F58
+	// Token: 0x06005508 RID: 21768 RVA: 0x0020A864 File Offset: 0x00208A64
 	public void AddEntityToChunk(Entity _entity)
 	{
 		this.hasEntities = true;
@@ -3048,7 +3048,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		this.entityLists[num3].Add(_entity);
 	}
 
-	// Token: 0x060054E6 RID: 21734 RVA: 0x00209E80 File Offset: 0x00208080
+	// Token: 0x06005509 RID: 21769 RVA: 0x0020A98C File Offset: 0x00208B8C
 	public void AdJustEntityTracking(Entity _entity)
 	{
 		if (!_entity.addedToChunk)
@@ -3073,19 +3073,19 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x060054E7 RID: 21735 RVA: 0x00209F08 File Offset: 0x00208108
+	// Token: 0x0600550A RID: 21770 RVA: 0x0020AA14 File Offset: 0x00208C14
 	public Bounds GetAABB()
 	{
 		return this.boundingBox;
 	}
 
-	// Token: 0x060054E8 RID: 21736 RVA: 0x00209F10 File Offset: 0x00208110
+	// Token: 0x0600550B RID: 21771 RVA: 0x0020AA1C File Offset: 0x00208C1C
 	public static Bounds CalculateAABB(int _chunkX, int _chunkY, int _chunkZ)
 	{
 		return BoundsUtils.BoundsForMinMax((float)(_chunkX * 16), (float)(_chunkY * 256), (float)(_chunkZ * 16), (float)(_chunkX * 16 + 16), (float)(_chunkY * 256 + 256), (float)(_chunkZ * 16 + 16));
 	}
 
-	// Token: 0x060054E9 RID: 21737 RVA: 0x00209F48 File Offset: 0x00208148
+	// Token: 0x0600550C RID: 21772 RVA: 0x0020AA54 File Offset: 0x00208C54
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateBounds()
 	{
@@ -3098,13 +3098,13 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		this.worldPosIMax.z = this.worldPosIMin.z + 15;
 	}
 
-	// Token: 0x060054EA RID: 21738 RVA: 0x00209FF9 File Offset: 0x002081F9
+	// Token: 0x0600550D RID: 21773 RVA: 0x0020AB05 File Offset: 0x00208D05
 	public int GetTris()
 	{
 		return this.totalTris;
 	}
 
-	// Token: 0x060054EB RID: 21739 RVA: 0x0020A004 File Offset: 0x00208204
+	// Token: 0x0600550E RID: 21774 RVA: 0x0020AB10 File Offset: 0x00208D10
 	public int GetTrisInMesh(int _idx)
 	{
 		int num = 0;
@@ -3115,7 +3115,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return num;
 	}
 
-	// Token: 0x060054EC RID: 21740 RVA: 0x0020A038 File Offset: 0x00208238
+	// Token: 0x0600550F RID: 21775 RVA: 0x0020AB44 File Offset: 0x00208D44
 	public int GetSizeOfMesh(int _idx)
 	{
 		int num = 0;
@@ -3126,7 +3126,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return num;
 	}
 
-	// Token: 0x060054ED RID: 21741 RVA: 0x0020A06C File Offset: 0x0020826C
+	// Token: 0x06005510 RID: 21776 RVA: 0x0020AB78 File Offset: 0x00208D78
 	public int GetUsedMem()
 	{
 		this.TotalMemory = 0;
@@ -3154,7 +3154,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return this.TotalMemory;
 	}
 
-	// Token: 0x060054EE RID: 21742 RVA: 0x0020A200 File Offset: 0x00208400
+	// Token: 0x06005511 RID: 21777 RVA: 0x0020AD0C File Offset: 0x00208F0C
 	public void GetTextureChannelMemory(out int[] texMem)
 	{
 		texMem = new int[1];
@@ -3164,7 +3164,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x060054EF RID: 21743 RVA: 0x0020A234 File Offset: 0x00208434
+	// Token: 0x06005512 RID: 21778 RVA: 0x0020AD40 File Offset: 0x00208F40
 	public void OnLoadedFromCache()
 	{
 		this.NeedsRegeneration = true;
@@ -3191,7 +3191,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x060054F0 RID: 21744 RVA: 0x0020A308 File Offset: 0x00208508
+	// Token: 0x06005513 RID: 21779 RVA: 0x0020AE14 File Offset: 0x00209014
 	public void OnLoad(World _world)
 	{
 		if (!_world.IsRemote())
@@ -3223,7 +3223,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x060054F1 RID: 21745 RVA: 0x0020A3EC File Offset: 0x002085EC
+	// Token: 0x06005514 RID: 21780 RVA: 0x0020AEF8 File Offset: 0x002090F8
 	public void OnUnload(WorldBase _world)
 	{
 		this.ProfilerBegin("Chunk OnUnload");
@@ -3285,7 +3285,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		this.ProfilerEnd();
 	}
 
-	// Token: 0x060054F2 RID: 21746 RVA: 0x0020A5D4 File Offset: 0x002087D4
+	// Token: 0x06005515 RID: 21781 RVA: 0x0020B0E0 File Offset: 0x002092E0
 	public void SpawnEntityAsync(World _world, EntityCreationData _ecd, Action<Entity> _onEntityCreated = null)
 	{
 		if (this.InProgressUnloading)
@@ -3306,7 +3306,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		this.pendingEntityCreateOps.Add(entityCreateHandle);
 	}
 
-	// Token: 0x060054F3 RID: 21747 RVA: 0x0020A657 File Offset: 0x00208857
+	// Token: 0x06005516 RID: 21782 RVA: 0x0020B163 File Offset: 0x00209363
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SpawnBiomeParticles(Transform _parentForEntityBlocks)
 	{
@@ -3317,7 +3317,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x060054F4 RID: 21748 RVA: 0x0020A678 File Offset: 0x00208878
+	// Token: 0x06005517 RID: 21783 RVA: 0x0020B184 File Offset: 0x00209384
 	public void OnDisplay(World _world, Transform _entityBlocksParentT, ChunkCluster _chunkCluster)
 	{
 		this.ProfilerBegin("Chunk OnDisplay");
@@ -3328,7 +3328,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		this.ProfilerEnd();
 	}
 
-	// Token: 0x060054F5 RID: 21749 RVA: 0x0020A6DC File Offset: 0x002088DC
+	// Token: 0x06005518 RID: 21784 RVA: 0x0020B1E8 File Offset: 0x002093E8
 	public void OnDisplayBlockEntities(World _world, Transform _entityBlocksParentT, ChunkCluster _chunkCluster)
 	{
 		this.ProfilerBegin("Chunk OnDisplayBlockEntities");
@@ -3546,7 +3546,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		this.ProfilerEnd();
 	}
 
-	// Token: 0x060054F6 RID: 21750 RVA: 0x0020AE84 File Offset: 0x00209084
+	// Token: 0x06005519 RID: 21785 RVA: 0x0020B990 File Offset: 0x00209B90
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector3i ToLocalPosition(Vector3i _pos)
 	{
@@ -3556,7 +3556,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return _pos;
 	}
 
-	// Token: 0x060054F7 RID: 21751 RVA: 0x0020AEB4 File Offset: 0x002090B4
+	// Token: 0x0600551A RID: 21786 RVA: 0x0020B9C0 File Offset: 0x00209BC0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void removeBlockEntitesMarkedForRemoval()
 	{
@@ -3613,14 +3613,14 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		this.propEntitiesToRemove.Clear();
 	}
 
-	// Token: 0x060054F8 RID: 21752 RVA: 0x0020B070 File Offset: 0x00209270
+	// Token: 0x0600551B RID: 21787 RVA: 0x0020BB7C File Offset: 0x00209D7C
 	public void OnHide()
 	{
 		this.RemoveBlockEntityTransforms();
 		AstarManager.AddBoundsToUpdate(this.boundingBox);
 	}
 
-	// Token: 0x060054F9 RID: 21753 RVA: 0x0020B084 File Offset: 0x00209284
+	// Token: 0x0600551C RID: 21788 RVA: 0x0020BB90 File Offset: 0x00209D90
 	public void RemoveBlockEntityTransforms()
 	{
 		this.ProfilerBegin("RemoveBlockEntityTransforms");
@@ -3641,7 +3641,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		this.ProfilerEnd();
 	}
 
-	// Token: 0x060054FA RID: 21754 RVA: 0x0020B108 File Offset: 0x00209308
+	// Token: 0x0600551D RID: 21789 RVA: 0x0020BC14 File Offset: 0x00209E14
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void poolBlockEntityTransform(BlockEntityData _bed)
 	{
@@ -3651,21 +3651,18 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 		if (_bed.transform)
 		{
+			TraderDoorController.RemoveTraderDoorController(_bed.transform);
 			GameObjectPool.Instance.PoolObject(_bed.transform.gameObject);
 		}
 		else
 		{
-			Log.Error("BlockEntity {0} at pos {1} null transform!", new object[]
-			{
-				_bed.ToString(),
-				_bed.pos
-			});
+			Log.Error(string.Format("BlockEntity {0} at pos {1} null transform!", _bed.ToString(), _bed.pos));
 		}
 		_bed.bHasTransform = false;
 		_bed.transform = null;
 	}
 
-	// Token: 0x060054FB RID: 21755 RVA: 0x0020B180 File Offset: 0x00209380
+	// Token: 0x0600551E RID: 21790 RVA: 0x0020BC90 File Offset: 0x00209E90
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetBlockEntityRendering(BlockEntityData _bed, bool _bOn)
 	{
@@ -3695,7 +3692,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		this.ProfilerEnd();
 	}
 
-	// Token: 0x060054FC RID: 21756 RVA: 0x0020B24C File Offset: 0x0020944C
+	// Token: 0x0600551F RID: 21791 RVA: 0x0020BD5C File Offset: 0x00209F5C
 	public static void ToTerrain(Chunk _chunk, Chunk _terrainChunk)
 	{
 		for (int i = 0; i < 16; i++)
@@ -3723,7 +3720,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		_terrainChunk.NeedsLightCalculation = false;
 	}
 
-	// Token: 0x060054FD RID: 21757 RVA: 0x0020B304 File Offset: 0x00209504
+	// Token: 0x06005520 RID: 21792 RVA: 0x0020BE14 File Offset: 0x0020A014
 	public void AddMeshLayer(VoxelMeshLayer _vml)
 	{
 		for (int i = 0; i < MeshDescription.meshes.Length; i++)
@@ -3756,7 +3753,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x060054FE RID: 21758 RVA: 0x0020B414 File Offset: 0x00209614
+	// Token: 0x06005521 RID: 21793 RVA: 0x0020BF24 File Offset: 0x0020A124
 	public bool HasMeshLayer()
 	{
 		Queue<int> layerIndexQueue = this.m_layerIndexQueue;
@@ -3768,7 +3765,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return flag2;
 	}
 
-	// Token: 0x060054FF RID: 21759 RVA: 0x0020B460 File Offset: 0x00209660
+	// Token: 0x06005522 RID: 21794 RVA: 0x0020BF70 File Offset: 0x0020A170
 	public VoxelMeshLayer GetMeshLayer()
 	{
 		Queue<int> layerIndexQueue = this.m_layerIndexQueue;
@@ -3791,7 +3788,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return voxelMeshLayer2;
 	}
 
-	// Token: 0x06005500 RID: 21760 RVA: 0x0020B4DC File Offset: 0x002096DC
+	// Token: 0x06005523 RID: 21795 RVA: 0x0020BFEC File Offset: 0x0020A1EC
 	public EnumDecoAllowed GetDecoAllowedAt(int x, int z)
 	{
 		EnumDecoAllowed enumDecoAllowed = EnumDecoAllowed.Everything;
@@ -3810,25 +3807,25 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return enumDecoAllowed;
 	}
 
-	// Token: 0x06005501 RID: 21761 RVA: 0x0020B53B File Offset: 0x0020973B
+	// Token: 0x06005524 RID: 21796 RVA: 0x0020C04B File Offset: 0x0020A24B
 	public EnumDecoAllowedSlope GetDecoAllowedSlopeAt(int x, int z)
 	{
 		return this.GetDecoAllowedAt(x, z).GetSlope();
 	}
 
-	// Token: 0x06005502 RID: 21762 RVA: 0x0020B54A File Offset: 0x0020974A
+	// Token: 0x06005525 RID: 21797 RVA: 0x0020C05A File Offset: 0x0020A25A
 	public EnumDecoAllowedSize GetDecoAllowedSizeAt(int x, int z)
 	{
 		return this.GetDecoAllowedAt(x, z).GetSize();
 	}
 
-	// Token: 0x06005503 RID: 21763 RVA: 0x0020B559 File Offset: 0x00209759
+	// Token: 0x06005526 RID: 21798 RVA: 0x0020C069 File Offset: 0x0020A269
 	public bool GetDecoAllowedStreetOnlyAt(int x, int z)
 	{
 		return this.GetDecoAllowedAt(x, z).GetStreetOnly();
 	}
 
-	// Token: 0x06005504 RID: 21764 RVA: 0x0020B568 File Offset: 0x00209768
+	// Token: 0x06005527 RID: 21799 RVA: 0x0020C078 File Offset: 0x0020A278
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void EnsureDecoBiomeArray()
 	{
@@ -3838,7 +3835,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x06005505 RID: 21765 RVA: 0x0020B584 File Offset: 0x00209784
+	// Token: 0x06005528 RID: 21800 RVA: 0x0020C094 File Offset: 0x0020A294
 	public void SetDecoAllowedAt(int x, int z, EnumDecoAllowed _newVal)
 	{
 		this.EnsureDecoBiomeArray();
@@ -3861,7 +3858,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		this.m_DecoBiomeArray[num] = _newVal;
 	}
 
-	// Token: 0x06005506 RID: 21766 RVA: 0x0020B5FC File Offset: 0x002097FC
+	// Token: 0x06005529 RID: 21801 RVA: 0x0020C10C File Offset: 0x0020A30C
 	public void SetDecoAllowedSlopeAt(int x, int z, EnumDecoAllowedSlope _newVal)
 	{
 		this.EnsureDecoBiomeArray();
@@ -3869,7 +3866,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		this.SetDecoAllowedAt(x, z, this.m_DecoBiomeArray[num].WithSlope(_newVal));
 	}
 
-	// Token: 0x06005507 RID: 21767 RVA: 0x0020B62C File Offset: 0x0020982C
+	// Token: 0x0600552A RID: 21802 RVA: 0x0020C13C File Offset: 0x0020A33C
 	public void SetDecoAllowedSizeAt(int x, int z, EnumDecoAllowedSize _newVal)
 	{
 		this.EnsureDecoBiomeArray();
@@ -3877,7 +3874,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		this.SetDecoAllowedAt(x, z, this.m_DecoBiomeArray[num].WithSize(_newVal));
 	}
 
-	// Token: 0x06005508 RID: 21768 RVA: 0x0020B65C File Offset: 0x0020985C
+	// Token: 0x0600552B RID: 21803 RVA: 0x0020C16C File Offset: 0x0020A36C
 	public void SetDecoAllowedStreetOnlyAt(int x, int z, bool _newVal)
 	{
 		this.EnsureDecoBiomeArray();
@@ -3885,7 +3882,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		this.SetDecoAllowedAt(x, z, this.m_DecoBiomeArray[num].WithStreetOnly(_newVal));
 	}
 
-	// Token: 0x06005509 RID: 21769 RVA: 0x0020B68C File Offset: 0x0020988C
+	// Token: 0x0600552C RID: 21804 RVA: 0x0020C19C File Offset: 0x0020A39C
 	public Vector3 GetTerrainNormal(int _x, int _z)
 	{
 		int num = _x + _z * 16;
@@ -3896,14 +3893,14 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return vector;
 	}
 
-	// Token: 0x0600550A RID: 21770 RVA: 0x0020B6E8 File Offset: 0x002098E8
+	// Token: 0x0600552D RID: 21805 RVA: 0x0020C1F8 File Offset: 0x0020A3F8
 	public float GetTerrainNormalY(int _x, int _z)
 	{
 		int num = _x + _z * 16;
 		return (float)((sbyte)this.m_NormalY[num]) / 127f;
 	}
 
-	// Token: 0x0600550B RID: 21771 RVA: 0x0020B70C File Offset: 0x0020990C
+	// Token: 0x0600552E RID: 21806 RVA: 0x0020C21C File Offset: 0x0020A41C
 	public void SetTerrainNormal(int x, int z, Vector3 _v)
 	{
 		int num = x + z * 16;
@@ -3912,25 +3909,25 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		this.m_NormalZ[num] = (byte)Utils.FastClamp(_v.z * 127f, -128f, 127f);
 	}
 
-	// Token: 0x0600550C RID: 21772 RVA: 0x0020B78C File Offset: 0x0020998C
+	// Token: 0x0600552F RID: 21807 RVA: 0x0020C29C File Offset: 0x0020A49C
 	public Vector3i ToWorldPos()
 	{
 		return new Vector3i(this.m_X * 16, this.m_Y * 256, this.m_Z * 16);
 	}
 
-	// Token: 0x0600550D RID: 21773 RVA: 0x0020B7B1 File Offset: 0x002099B1
+	// Token: 0x06005530 RID: 21808 RVA: 0x0020C2C1 File Offset: 0x0020A4C1
 	public Vector3i ToWorldPos(int _x, int _y, int _z)
 	{
 		return new Vector3i(this.m_X * 16 + _x, this.m_Y * 256 + _y, this.m_Z * 16 + _z);
 	}
 
-	// Token: 0x0600550E RID: 21774 RVA: 0x0020B7DC File Offset: 0x002099DC
+	// Token: 0x06005531 RID: 21809 RVA: 0x0020C2EC File Offset: 0x0020A4EC
 	public Vector3i ToWorldPos(Vector3i _pos)
 	{
 		return new Vector3i(this.m_X * 16, this.m_Y * 256, this.m_Z * 16) + _pos;
 	}
 
-	// Token: 0x0600550F RID: 21775 RVA: 0x0020B808 File Offset: 0x00209A08
+	// Token: 0x06005532 RID: 21810 RVA: 0x0020C318 File Offset: 0x0020A518
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateFullMap()
 	{
@@ -3969,7 +3966,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		ModEvents.CalcChunkColorsDone.Invoke(ref scalcChunkColorsDoneData);
 	}
 
-	// Token: 0x06005510 RID: 21776 RVA: 0x0020B988 File Offset: 0x00209B88
+	// Token: 0x06005533 RID: 21811 RVA: 0x0020C498 File Offset: 0x0020A698
 	public ushort[] GetMapColors()
 	{
 		if (this.mapColors == null || this.bMapDirty)
@@ -3979,32 +3976,32 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return this.mapColors;
 	}
 
-	// Token: 0x06005511 RID: 21777 RVA: 0x0020B9A6 File Offset: 0x00209BA6
+	// Token: 0x06005534 RID: 21812 RVA: 0x0020C4B6 File Offset: 0x0020A6B6
 	public void OnDecorated()
 	{
 		this.CheckSameDensity();
 		this.CheckOnlyTerrain();
 	}
 
-	// Token: 0x06005512 RID: 21778 RVA: 0x0020B9B4 File Offset: 0x00209BB4
+	// Token: 0x06005535 RID: 21813 RVA: 0x0020C4C4 File Offset: 0x0020A6C4
 	public bool IsAreaMaster()
 	{
 		return this.m_X % 5 == 0 && this.m_Z % 5 == 0;
 	}
 
-	// Token: 0x06005513 RID: 21779 RVA: 0x0020B9D0 File Offset: 0x00209BD0
+	// Token: 0x06005536 RID: 21814 RVA: 0x0020C4E0 File Offset: 0x0020A6E0
 	public bool IsAreaMasterCornerChunksLoaded(ChunkCluster _cc)
 	{
 		return _cc.GetChunkSync(this.m_X - 2, this.m_Z) != null && _cc.GetChunkSync(this.m_X, this.m_Z + 2) != null && _cc.GetChunkSync(this.m_X + 2, this.m_Z + 2) != null && _cc.GetChunkSync(this.m_X - 2, this.m_Z - 2) != null;
 	}
 
-	// Token: 0x06005514 RID: 21780 RVA: 0x0020BA3C File Offset: 0x00209C3C
+	// Token: 0x06005537 RID: 21815 RVA: 0x0020C54C File Offset: 0x0020A74C
 	public static Vector3i ToAreaMasterChunkPos(Vector3i _worldBlockPos)
 	{
 		return new Vector3i(World.toChunkXZ(_worldBlockPos.x) / 5 * 5, World.toChunkY(_worldBlockPos.y), World.toChunkXZ(_worldBlockPos.z) / 5 * 5);
 	}
 
-	// Token: 0x06005515 RID: 21781 RVA: 0x0020BA6C File Offset: 0x00209C6C
+	// Token: 0x06005538 RID: 21816 RVA: 0x0020C57C File Offset: 0x0020A77C
 	public bool IsAreaMasterDominantBiomeInitialized(ChunkCluster _cc)
 	{
 		if (this.AreaMasterDominantBiome != 255)
@@ -4046,7 +4043,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return true;
 	}
 
-	// Token: 0x06005516 RID: 21782 RVA: 0x0020BB3C File Offset: 0x00209D3C
+	// Token: 0x06005539 RID: 21817 RVA: 0x0020C64C File Offset: 0x0020A84C
 	public ChunkAreaBiomeSpawnData GetChunkBiomeSpawnData()
 	{
 		if (this.AreaMasterDominantBiome == 255)
@@ -4066,7 +4063,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return this.biomeSpawnData;
 	}
 
-	// Token: 0x06005517 RID: 21783 RVA: 0x0020BBB8 File Offset: 0x00209DB8
+	// Token: 0x0600553A RID: 21818 RVA: 0x0020C6C8 File Offset: 0x0020A8C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void removeExpiredCustomChunkDataEntries(ulong _worldTime)
 	{
@@ -4092,7 +4089,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x06005518 RID: 21784 RVA: 0x0020BC58 File Offset: 0x00209E58
+	// Token: 0x0600553B RID: 21819 RVA: 0x0020C768 File Offset: 0x0020A968
 	public bool IsTraderArea(int _x, int _z)
 	{
 		Vector3i vector3i = this.worldPosIMin;
@@ -4101,43 +4098,43 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return GameManager.Instance.World.IsWithinTraderArea(vector3i);
 	}
 
-	// Token: 0x06005519 RID: 21785 RVA: 0x0020BC94 File Offset: 0x00209E94
+	// Token: 0x0600553C RID: 21820 RVA: 0x0020C7A4 File Offset: 0x0020A9A4
 	public override int GetHashCode()
 	{
 		return 31 * this.m_X + this.m_Z;
 	}
 
-	// Token: 0x0600551A RID: 21786 RVA: 0x0020BCA6 File Offset: 0x00209EA6
+	// Token: 0x0600553D RID: 21821 RVA: 0x0020C7B6 File Offset: 0x0020A9B6
 	public void EnterReadLock()
 	{
 		this.sync.EnterReadLock();
 	}
 
-	// Token: 0x0600551B RID: 21787 RVA: 0x0020BCB3 File Offset: 0x00209EB3
+	// Token: 0x0600553E RID: 21822 RVA: 0x0020C7C3 File Offset: 0x0020A9C3
 	public void EnterWriteLock()
 	{
 		this.sync.EnterWriteLock();
 	}
 
-	// Token: 0x0600551C RID: 21788 RVA: 0x0020BCC0 File Offset: 0x00209EC0
+	// Token: 0x0600553F RID: 21823 RVA: 0x0020C7D0 File Offset: 0x0020A9D0
 	public void ExitReadLock()
 	{
 		this.sync.ExitReadLock();
 	}
 
-	// Token: 0x0600551D RID: 21789 RVA: 0x0020BCCD File Offset: 0x00209ECD
+	// Token: 0x06005540 RID: 21824 RVA: 0x0020C7DD File Offset: 0x0020A9DD
 	public void ExitWriteLock()
 	{
 		this.sync.ExitWriteLock();
 	}
 
-	// Token: 0x0600551E RID: 21790 RVA: 0x0020BCDA File Offset: 0x00209EDA
+	// Token: 0x06005541 RID: 21825 RVA: 0x0020C7EA File Offset: 0x0020A9EA
 	public override bool Equals(object obj)
 	{
 		return base.Equals(obj) && obj.GetHashCode() == this.GetHashCode();
 	}
 
-	// Token: 0x0600551F RID: 21791 RVA: 0x0020BCF5 File Offset: 0x00209EF5
+	// Token: 0x06005542 RID: 21826 RVA: 0x0020C805 File Offset: 0x0020AA05
 	public override string ToString()
 	{
 		if (this.cachedToString == null)
@@ -4147,7 +4144,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return this.cachedToString;
 	}
 
-	// Token: 0x06005520 RID: 21792 RVA: 0x0020BD2C File Offset: 0x00209F2C
+	// Token: 0x06005543 RID: 21827 RVA: 0x0020C83C File Offset: 0x0020AA3C
 	public List<Chunk.DensityMismatchInformation> CheckDensities(bool _logAllMismatches = false)
 	{
 		Vector3i vector3i = new Vector3i(0, 0, 0);
@@ -4191,7 +4188,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return list;
 	}
 
-	// Token: 0x06005521 RID: 21793 RVA: 0x0020BE6C File Offset: 0x0020A06C
+	// Token: 0x06005544 RID: 21828 RVA: 0x0020C97C File Offset: 0x0020AB7C
 	public bool RepairDensities()
 	{
 		Vector3i vector3i = new Vector3i(0, 0, 0);
@@ -4224,7 +4221,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return flag;
 	}
 
-	// Token: 0x06005522 RID: 21794 RVA: 0x0020BF3C File Offset: 0x0020A13C
+	// Token: 0x06005545 RID: 21829 RVA: 0x0020CA4C File Offset: 0x0020AC4C
 	public void LoopOverAllBlocks(ChunkBlockLayer.LoopBlocksDelegate _delegate, bool _bIncludeChilds = false, bool _bIncludeAirBlocks = false)
 	{
 		for (int i = 0; i < this.m_BlockLayers.Length; i++)
@@ -4237,7 +4234,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x06005523 RID: 21795 RVA: 0x0020BF75 File Offset: 0x0020A175
+	// Token: 0x06005546 RID: 21830 RVA: 0x0020CA85 File Offset: 0x0020AC85
 	public IEnumerator LoopOverAllBlocksCoroutine(ChunkBlockLayer.LoopBlocksDelegate _delegate, bool _bIncludeChilds = false, bool _bIncludeAirBlocks = false)
 	{
 		int num;
@@ -4254,7 +4251,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		yield break;
 	}
 
-	// Token: 0x06005524 RID: 21796 RVA: 0x0020BF9C File Offset: 0x0020A19C
+	// Token: 0x06005547 RID: 21831 RVA: 0x0020CAAC File Offset: 0x0020ACAC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isInside(int _x, int _y, int _z)
 	{
@@ -4262,7 +4259,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return this.insideDevicesHashSet.Contains(vector3b.GetHashCode());
 	}
 
-	// Token: 0x06005525 RID: 21797 RVA: 0x0020BFCC File Offset: 0x0020A1CC
+	// Token: 0x06005548 RID: 21832 RVA: 0x0020CADC File Offset: 0x0020ACDC
 	public BlockFaceFlag RestoreCulledBlocks(World _world)
 	{
 		BlockFaceFlag blockFaceFlag = BlockFaceFlag.None;
@@ -4290,7 +4287,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return blockFaceFlag;
 	}
 
-	// Token: 0x06005526 RID: 21798 RVA: 0x0020C044 File Offset: 0x0020A244
+	// Token: 0x06005549 RID: 21833 RVA: 0x0020CB54 File Offset: 0x0020AD54
 	public bool HasFallingBlocks()
 	{
 		foreach (List<Entity> list in this.entityLists)
@@ -4306,7 +4303,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return false;
 	}
 
-	// Token: 0x06005527 RID: 21799 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600554A RID: 21834 RVA: 0x000027FC File Offset: 0x000009FC
 	[Conditional("DEBUG_CHUNK_PROFILE")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -4314,7 +4311,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 	{
 	}
 
-	// Token: 0x06005528 RID: 21800 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600554B RID: 21835 RVA: 0x000027FC File Offset: 0x000009FC
 	[Conditional("DEBUG_CHUNK_PROFILE")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -4322,7 +4319,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 	{
 	}
 
-	// Token: 0x06005529 RID: 21801 RVA: 0x0020C09A File Offset: 0x0020A29A
+	// Token: 0x0600554C RID: 21836 RVA: 0x0020CBAA File Offset: 0x0020ADAA
 	[Conditional("DEBUG_CHUNK_RWCHECK")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RWCheck(PooledBinaryReader stream)
@@ -4333,7 +4330,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x0600552A RID: 21802 RVA: 0x0020C0B3 File Offset: 0x0020A2B3
+	// Token: 0x0600554D RID: 21837 RVA: 0x0020CBC3 File Offset: 0x0020ADC3
 	[Conditional("DEBUG_CHUNK_RWCHECK")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RWCheck(PooledBinaryWriter stream)
@@ -4341,7 +4338,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		stream.Write(1431655765);
 	}
 
-	// Token: 0x0600552B RID: 21803 RVA: 0x0020C0C0 File Offset: 0x0020A2C0
+	// Token: 0x0600554E RID: 21838 RVA: 0x0020CBD0 File Offset: 0x0020ADD0
 	[Conditional("DEBUG_CHUNK_TRIGGERLOG")]
 	public void LogTrigger(string _format = "", params object[] _args)
 	{
@@ -4349,7 +4346,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		Log.Warning(_format, _args);
 	}
 
-	// Token: 0x0600552C RID: 21804 RVA: 0x0020C0EC File Offset: 0x0020A2EC
+	// Token: 0x0600554F RID: 21839 RVA: 0x0020CBFC File Offset: 0x0020ADFC
 	[Conditional("DEBUG_CHUNK_CHUNK")]
 	public static void LogChunk(long _key, string _format = "", params object[] _args)
 	{
@@ -4368,7 +4365,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x0600552D RID: 21805 RVA: 0x0020C150 File Offset: 0x0020A350
+	// Token: 0x06005550 RID: 21840 RVA: 0x0020CC60 File Offset: 0x0020AE60
 	[Conditional("DEBUG_CHUNK_ENTITY")]
 	public void LogEntity(string _format = "", params object[] _args)
 	{
@@ -4379,38 +4376,41 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x0600552E RID: 21806 RVA: 0x0020C1A0 File Offset: 0x0020A3A0
+	// Token: 0x06005551 RID: 21841 RVA: 0x0020CCB0 File Offset: 0x0020AEB0
 	public void LogChunkState()
 	{
 		Log.Out(string.Concat(new string[]
 		{
-			string.Format("[FELLTHROUGHWORLD] Chunk {0} State\n", this.Key),
+			string.Format("Chunk {0} ({1}, {2}) State\n", this.Key, this.X, this.Z),
 			string.Format("  Displayed: {0}\n", this.IsDisplayed),
+			string.Format("  DisplayState: {0}\n", this.displayState),
 			string.Format("  IsCollisionMeshGenerated: {0}\n", this.IsCollisionMeshGenerated),
 			string.Format("  NeedsDecoration: {0}\n", this.NeedsDecoration),
 			string.Format("  NeedsLightDecoration: {0}\n", this.NeedsLightDecoration),
 			string.Format("  NeedsLightCalculation: {0}\n", this.NeedsLightCalculation),
-			string.Format("  NeedsRegeneration: {0} {1}\n", this.NeedsRegeneration, this.FormatRegenerationLayers(this.m_NeedsRegenerationAtY)),
-			string.Format("  NeedsCopying: {0} (layers: {1})", this.NeedsCopying, this.m_layerIndexQueue.Count)
+			string.Format("  NeedsRegeneration: {0} {1}\n", this.NeedsRegeneration, this.GetNeedsRegenerationDebugString()),
+			"  NeedsCopying: ",
+			this.GetNeedsCopyingDebugString(),
+			")"
 		}));
 	}
 
-	// Token: 0x0600552F RID: 21807 RVA: 0x0020C2A8 File Offset: 0x0020A4A8
-	[PublicizedFrom(EAccessModifier.Private)]
-	public string FormatRegenerationLayers(int mask)
+	// Token: 0x06005552 RID: 21842 RVA: 0x0020CDD0 File Offset: 0x0020AFD0
+	public string GetNeedsRegenerationDebugString()
 	{
-		if (mask == 0)
+		int needsRegenerationAtY = this.m_NeedsRegenerationAtY;
+		if (needsRegenerationAtY == 0)
 		{
 			return "(none)";
 		}
-		if (mask == 65535)
+		if (needsRegenerationAtY == 65535)
 		{
 			return "(all layers)";
 		}
 		List<int> list = new List<int>();
 		for (int i = 0; i < 16; i++)
 		{
-			if ((mask & (1 << i)) != 0)
+			if ((needsRegenerationAtY & (1 << i)) != 0)
 			{
 				list.Add(i);
 			}
@@ -4418,395 +4418,431 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 		return "(Y layers: " + string.Join<int>(", ", list) + ")";
 	}
 
-	// Token: 0x040041F5 RID: 16885
-	public const uint CurrentSaveVersion = 47U;
+	// Token: 0x06005553 RID: 21843 RVA: 0x0020CE3C File Offset: 0x0020B03C
+	public string GetNeedsCopyingDebugString()
+	{
+		Queue<int> layerIndexQueue = this.m_layerIndexQueue;
+		string text;
+		lock (layerIndexQueue)
+		{
+			text = string.Format("{0} {1}", this.NeedsCopying, this.<GetNeedsCopyingDebugString>g__FormatCopyLayers|360_0());
+		}
+		return text;
+	}
 
-	// Token: 0x040041F6 RID: 16886
-	public const uint SupportedSaveVersion = 32U;
-
-	// Token: 0x040041F7 RID: 16887
-	public const int cAreaMasterSizeChunks = 5;
-
-	// Token: 0x040041F8 RID: 16888
-	public const int cAreaMasterSizeBlocks = 80;
-
-	// Token: 0x040041F9 RID: 16889
-	public const int cTextureChannelCount = 1;
-
-	// Token: 0x040041FA RID: 16890
+	// Token: 0x06005555 RID: 21845 RVA: 0x0020CEC4 File Offset: 0x0020B0C4
+	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
-	public ChunkBlockLayer[] m_BlockLayers;
-
-	// Token: 0x040041FB RID: 16891
-	[PublicizedFrom(EAccessModifier.Private)]
-	public ChunkBlockChannel chnStability;
-
-	// Token: 0x040041FC RID: 16892
-	[PublicizedFrom(EAccessModifier.Private)]
-	public ChunkBlockChannel chnDensity;
-
-	// Token: 0x040041FD RID: 16893
-	[PublicizedFrom(EAccessModifier.Private)]
-	public ChunkBlockChannel chnLight;
-
-	// Token: 0x040041FE RID: 16894
-	[PublicizedFrom(EAccessModifier.Private)]
-	public ChunkBlockChannel chnDamage;
-
-	// Token: 0x040041FF RID: 16895
-	[PublicizedFrom(EAccessModifier.Private)]
-	public ChunkBlockChannel[] chnTextures;
-
-	// Token: 0x04004200 RID: 16896
-	[PublicizedFrom(EAccessModifier.Private)]
-	public ChunkBlockChannel chnWater;
-
-	// Token: 0x04004201 RID: 16897
-	[PublicizedFrom(EAccessModifier.Private)]
-	public int m_X;
-
-	// Token: 0x04004202 RID: 16898
-	[PublicizedFrom(EAccessModifier.Private)]
-	public int m_Y;
-
-	// Token: 0x04004203 RID: 16899
-	[PublicizedFrom(EAccessModifier.Private)]
-	public int m_Z;
-
-	// Token: 0x04004204 RID: 16900
-	public Vector3i worldPosIMin;
-
-	// Token: 0x04004205 RID: 16901
-	public Vector3i worldPosIMax;
-
-	// Token: 0x04004206 RID: 16902
-	[PublicizedFrom(EAccessModifier.Private)]
-	public const double cEntityListHeight = 16.0;
-
-	// Token: 0x04004207 RID: 16903
-	[PublicizedFrom(EAccessModifier.Private)]
-	public const int cEntityListCount = 16;
-
-	// Token: 0x04004208 RID: 16904
-	public List<Entity>[] entityLists = new List<Entity>[16];
+	public string <GetNeedsCopyingDebugString>g__FormatCopyLayers|360_0()
+	{
+		List<int> list = new List<int>();
+		for (int i = 0; i < this.m_meshLayers.Length; i++)
+		{
+			if (this.m_meshLayers[i] != null)
+			{
+				list.Add(i);
+			}
+		}
+		if (list.Count == 0)
+		{
+			return "(none)";
+		}
+		if (list.Count == this.m_meshLayers.Length)
+		{
+			return "(all layers)";
+		}
+		return "(Y layers: " + string.Join<int>(", ", list) + ")";
+	}
 
 	// Token: 0x04004209 RID: 16905
-	[PublicizedFrom(EAccessModifier.Private)]
-	public DictionaryList<Vector3i, TileEntity> tileEntities = new DictionaryList<Vector3i, TileEntity>();
+	public const uint CurrentSaveVersion = 47U;
 
 	// Token: 0x0400420A RID: 16906
-	[PublicizedFrom(EAccessModifier.Private)]
-	public List<int> sleeperVolumes = new List<int>();
+	public const uint SupportedSaveVersion = 32U;
 
 	// Token: 0x0400420B RID: 16907
-	[PublicizedFrom(EAccessModifier.Private)]
-	public List<int> triggerVolumes = new List<int>();
+	public const int cAreaMasterSizeChunks = 5;
 
 	// Token: 0x0400420C RID: 16908
-	[PublicizedFrom(EAccessModifier.Private)]
-	public List<int> wallVolumes = new List<int>();
+	public const int cAreaMasterSizeBlocks = 80;
 
 	// Token: 0x0400420D RID: 16909
-	[PublicizedFrom(EAccessModifier.Private)]
-	public byte[] m_HeightMap;
+	public const int cTextureChannelCount = 1;
 
 	// Token: 0x0400420E RID: 16910
 	[PublicizedFrom(EAccessModifier.Private)]
-	public byte[] m_bTopSoilBroken;
+	public ChunkBlockLayer[] m_BlockLayers;
 
 	// Token: 0x0400420F RID: 16911
 	[PublicizedFrom(EAccessModifier.Private)]
-	public byte[] m_Biomes;
+	public ChunkBlockChannel chnStability;
 
 	// Token: 0x04004210 RID: 16912
 	[PublicizedFrom(EAccessModifier.Private)]
-	public byte[] m_BiomeIntensities;
+	public ChunkBlockChannel chnDensity;
 
 	// Token: 0x04004211 RID: 16913
-	public byte DominantBiome;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public ChunkBlockChannel chnLight;
 
 	// Token: 0x04004212 RID: 16914
-	public byte AreaMasterDominantBiome = byte.MaxValue;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public ChunkBlockChannel chnDamage;
 
 	// Token: 0x04004213 RID: 16915
 	[PublicizedFrom(EAccessModifier.Private)]
-	public byte[] m_NormalX;
+	public ChunkBlockChannel[] chnTextures;
 
 	// Token: 0x04004214 RID: 16916
 	[PublicizedFrom(EAccessModifier.Private)]
-	public byte[] m_NormalY;
+	public ChunkBlockChannel chnWater;
 
 	// Token: 0x04004215 RID: 16917
 	[PublicizedFrom(EAccessModifier.Private)]
-	public byte[] m_NormalZ;
+	public int m_X;
 
 	// Token: 0x04004216 RID: 16918
 	[PublicizedFrom(EAccessModifier.Private)]
-	public byte[] m_TerrainHeight;
+	public int m_Y;
 
 	// Token: 0x04004217 RID: 16919
 	[PublicizedFrom(EAccessModifier.Private)]
-	public List<EntityCreationData> entityStubs = new List<EntityCreationData>();
+	public int m_Z;
 
 	// Token: 0x04004218 RID: 16920
-	[PublicizedFrom(EAccessModifier.Private)]
-	public HashSet<EntityAsyncManager.EntityCreateHandle> pendingEntityCreateOps = new HashSet<EntityAsyncManager.EntityCreateHandle>();
+	public Vector3i worldPosIMin;
 
 	// Token: 0x04004219 RID: 16921
-	public DictionaryKeyValueList<string, ChunkCustomData> ChunkCustomData = new DictionaryKeyValueList<string, ChunkCustomData>();
+	public Vector3i worldPosIMax;
 
 	// Token: 0x0400421A RID: 16922
-	public ulong SavedInWorldTicks;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public const double cEntityListHeight = 16.0;
 
 	// Token: 0x0400421B RID: 16923
-	public ulong LastTimeRandomTicked;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public const int cEntityListCount = 16;
 
 	// Token: 0x0400421C RID: 16924
-	[PublicizedFrom(EAccessModifier.Private)]
-	public List<Vector3b> insideDevices = new List<Vector3b>();
+	public List<Entity>[] entityLists = new List<Entity>[16];
 
 	// Token: 0x0400421D RID: 16925
 	[PublicizedFrom(EAccessModifier.Private)]
-	public HashSet<int> insideDevicesHashSet = new HashSet<int>();
+	public DictionaryList<Vector3i, TileEntity> tileEntities = new DictionaryList<Vector3i, TileEntity>();
 
 	// Token: 0x0400421E RID: 16926
 	[PublicizedFrom(EAccessModifier.Private)]
-	public DictionaryList<Vector3i, BlockTrigger> triggerData = new DictionaryList<Vector3i, BlockTrigger>();
+	public List<int> sleeperVolumes = new List<int>();
 
 	// Token: 0x0400421F RID: 16927
 	[PublicizedFrom(EAccessModifier.Private)]
-	public readonly LinkedDictionary<int, PropValue> props = new LinkedDictionary<int, PropValue>();
+	public List<int> triggerVolumes = new List<int>();
 
 	// Token: 0x04004220 RID: 16928
 	[PublicizedFrom(EAccessModifier.Private)]
-	public readonly Dictionary<int, PropEntityData> propEntities = new Dictionary<int, PropEntityData>();
+	public List<int> wallVolumes = new List<int>();
 
 	// Token: 0x04004221 RID: 16929
 	[PublicizedFrom(EAccessModifier.Private)]
-	public readonly List<PropEntityData> propEntitiesToRemove = new List<PropEntityData>();
+	public byte[] m_HeightMap;
 
 	// Token: 0x04004222 RID: 16930
 	[PublicizedFrom(EAccessModifier.Private)]
-	public int propIdNext;
+	public byte[] m_bTopSoilBroken;
 
 	// Token: 0x04004223 RID: 16931
 	[PublicizedFrom(EAccessModifier.Private)]
-	public DictionaryList<ulong, BlockEntityData> blockEntityStubs = new DictionaryList<ulong, BlockEntityData>();
+	public byte[] m_Biomes;
 
 	// Token: 0x04004224 RID: 16932
 	[PublicizedFrom(EAccessModifier.Private)]
-	public List<BlockEntityData> blockEntityStubsToRemove = new List<BlockEntityData>();
+	public byte[] m_BiomeIntensities;
 
 	// Token: 0x04004225 RID: 16933
-	[PublicizedFrom(EAccessModifier.Private)]
-	public ChunkAreaBiomeSpawnData biomeSpawnData;
+	public byte DominantBiome;
 
 	// Token: 0x04004226 RID: 16934
-	[PublicizedFrom(EAccessModifier.Private)]
-	public Queue<int> m_layerIndexQueue = new Queue<int>();
+	public byte AreaMasterDominantBiome = byte.MaxValue;
 
 	// Token: 0x04004227 RID: 16935
 	[PublicizedFrom(EAccessModifier.Private)]
-	public VoxelMeshLayer[] m_meshLayers = new VoxelMeshLayer[16];
+	public byte[] m_NormalX;
 
 	// Token: 0x04004228 RID: 16936
-	public volatile bool hasEntities;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public byte[] m_NormalY;
 
 	// Token: 0x04004229 RID: 16937
-	public bool isModified;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public byte[] m_NormalZ;
 
 	// Token: 0x0400422A RID: 16938
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Bounds boundingBox;
+	public byte[] m_TerrainHeight;
 
 	// Token: 0x0400422B RID: 16939
-	public DictionarySave<string, List<Vector3i>> IndexedBlocks = new DictionarySave<string, List<Vector3i>>();
+	[PublicizedFrom(EAccessModifier.Private)]
+	public List<EntityCreationData> entityStubs = new List<EntityCreationData>();
 
 	// Token: 0x0400422C RID: 16940
 	[PublicizedFrom(EAccessModifier.Private)]
-	public volatile int m_NeedsRegenerationAtY;
+	public HashSet<EntityAsyncManager.EntityCreateHandle> pendingEntityCreateOps = new HashSet<EntityAsyncManager.EntityCreateHandle>();
 
 	// Token: 0x0400422D RID: 16941
-	[PublicizedFrom(EAccessModifier.Private)]
-	public EnumDecoAllowed[] m_DecoBiomeArray;
+	public DictionaryKeyValueList<string, ChunkCustomData> ChunkCustomData = new DictionaryKeyValueList<string, ChunkCustomData>();
 
 	// Token: 0x0400422E RID: 16942
-	[PublicizedFrom(EAccessModifier.Private)]
-	public ushort[] mapColors;
+	public ulong SavedInWorldTicks;
 
 	// Token: 0x0400422F RID: 16943
-	[PublicizedFrom(EAccessModifier.Private)]
-	public bool bMapDirty;
+	public ulong LastTimeRandomTicked;
 
 	// Token: 0x04004230 RID: 16944
 	[PublicizedFrom(EAccessModifier.Private)]
-	public bool bEmpty;
+	public List<Vector3b> insideDevices = new List<Vector3b>();
 
 	// Token: 0x04004231 RID: 16945
 	[PublicizedFrom(EAccessModifier.Private)]
-	public bool bEmptyDirty = true;
+	public HashSet<int> insideDevicesHashSet = new HashSet<int>();
 
 	// Token: 0x04004232 RID: 16946
 	[PublicizedFrom(EAccessModifier.Private)]
-	public DictionaryKeyList<Vector3i, int> tickedBlocks = new DictionaryKeyList<Vector3i, int>();
+	public DictionaryList<Vector3i, BlockTrigger> triggerData = new DictionaryList<Vector3i, BlockTrigger>();
 
 	// Token: 0x04004233 RID: 16947
-	public bool IsInternalBlocksCulled;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public readonly LinkedDictionary<int, PropValue> props = new LinkedDictionary<int, PropValue>();
 
 	// Token: 0x04004234 RID: 16948
 	[PublicizedFrom(EAccessModifier.Private)]
-	public bool stopStabilityCalculation;
+	public readonly Dictionary<int, PropEntityData> propEntities = new Dictionary<int, PropEntityData>();
 
 	// Token: 0x04004235 RID: 16949
-	public OcclusionManager.OccludeeZone occludeeZone;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public readonly List<PropEntityData> propEntitiesToRemove = new List<PropEntityData>();
 
 	// Token: 0x04004236 RID: 16950
-	public readonly ReaderWriterLockSlim sync = new ReaderWriterLockSlim();
+	[PublicizedFrom(EAccessModifier.Private)]
+	public int propIdNext;
 
 	// Token: 0x04004237 RID: 16951
 	[PublicizedFrom(EAccessModifier.Private)]
-	public WaterSimulationNative.ChunkHandle waterSimHandle;
+	public DictionaryList<ulong, BlockEntityData> blockEntityStubs = new DictionaryList<ulong, BlockEntityData>();
 
 	// Token: 0x04004238 RID: 16952
-	public static int InstanceCount;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public List<BlockEntityData> blockEntityStubsToRemove = new List<BlockEntityData>();
 
 	// Token: 0x04004239 RID: 16953
-	public int TotalMemory;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public ChunkAreaBiomeSpawnData biomeSpawnData;
 
 	// Token: 0x0400423A RID: 16954
 	[PublicizedFrom(EAccessModifier.Private)]
-	public int totalTris;
+	public Queue<int> m_layerIndexQueue = new Queue<int>();
 
 	// Token: 0x0400423B RID: 16955
 	[PublicizedFrom(EAccessModifier.Private)]
-	public int[][] trisInMesh = new int[16][];
+	public VoxelMeshLayer[] m_meshLayers = new VoxelMeshLayer[16];
 
 	// Token: 0x0400423C RID: 16956
-	[PublicizedFrom(EAccessModifier.Private)]
-	public int[][] sizeOfMesh = new int[16][];
+	public volatile bool hasEntities;
 
 	// Token: 0x0400423D RID: 16957
-	[PublicizedFrom(EAccessModifier.Private)]
-	public WaterDebugManager.RendererHandle waterDebugHandle;
+	public bool isModified;
 
 	// Token: 0x0400423E RID: 16958
-	public volatile bool InProgressCopying;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Bounds boundingBox;
 
 	// Token: 0x0400423F RID: 16959
-	public volatile bool InProgressDecorating;
+	public DictionarySave<string, List<Vector3i>> IndexedBlocks = new DictionarySave<string, List<Vector3i>>();
 
 	// Token: 0x04004240 RID: 16960
-	public volatile bool InProgressLighting;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public volatile int m_NeedsRegenerationAtY;
 
 	// Token: 0x04004241 RID: 16961
-	public volatile bool InProgressRegeneration;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public EnumDecoAllowed[] m_DecoBiomeArray;
 
 	// Token: 0x04004242 RID: 16962
-	public volatile bool InProgressUnloading;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public ushort[] mapColors;
 
 	// Token: 0x04004243 RID: 16963
-	public volatile bool InProgressSaving;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public bool bMapDirty;
 
 	// Token: 0x04004244 RID: 16964
-	public volatile bool InProgressNetworking;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public bool bEmpty;
 
 	// Token: 0x04004245 RID: 16965
-	public volatile bool InProgressWaterSim;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public bool bEmptyDirty = true;
 
 	// Token: 0x04004246 RID: 16966
-	public volatile bool IsDisplayed;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public DictionaryKeyList<Vector3i, int> tickedBlocks = new DictionaryKeyList<Vector3i, int>();
 
 	// Token: 0x04004247 RID: 16967
-	public volatile bool IsCollisionMeshGenerated;
+	public bool IsInternalBlocksCulled;
 
 	// Token: 0x04004248 RID: 16968
-	public volatile bool NeedsOnlyCollisionMesh;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public bool stopStabilityCalculation;
 
 	// Token: 0x04004249 RID: 16969
-	public int NeedsRegenerationDebug;
+	public OcclusionManager.OccludeeZone occludeeZone;
 
 	// Token: 0x0400424A RID: 16970
-	public volatile bool NeedsDecoration;
+	public readonly ReaderWriterLockSlim sync = new ReaderWriterLockSlim();
 
 	// Token: 0x0400424B RID: 16971
-	public volatile bool NeedsLightDecoration;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public WaterSimulationNative.ChunkHandle waterSimHandle;
 
 	// Token: 0x0400424C RID: 16972
-	public volatile bool NeedsLightCalculation;
+	public static int InstanceCount;
 
 	// Token: 0x0400424D RID: 16973
-	[PublicizedFrom(EAccessModifier.Private)]
-	public static BlockValue bvPOIFiller;
+	public int TotalMemory;
 
 	// Token: 0x0400424E RID: 16974
-	public static bool IgnorePaintTextures = false;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public int totalTris;
 
 	// Token: 0x0400424F RID: 16975
 	[PublicizedFrom(EAccessModifier.Private)]
-	public bool spawnedBiomeParticles;
+	public int[][] trisInMesh = new int[16][];
 
 	// Token: 0x04004250 RID: 16976
 	[PublicizedFrom(EAccessModifier.Private)]
-	public List<GameObject> biomeParticles;
+	public int[][] sizeOfMesh = new int[16][];
 
 	// Token: 0x04004251 RID: 16977
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static readonly List<Transform> occlusionTs = new List<Transform>(200);
+	public WaterDebugManager.RendererHandle waterDebugHandle;
 
 	// Token: 0x04004252 RID: 16978
-	public Chunk.DisplayState displayState;
+	public volatile bool InProgressCopying;
 
 	// Token: 0x04004253 RID: 16979
+	public volatile bool InProgressDecorating;
+
+	// Token: 0x04004254 RID: 16980
+	public volatile bool InProgressLighting;
+
+	// Token: 0x04004255 RID: 16981
+	public volatile bool InProgressRegeneration;
+
+	// Token: 0x04004256 RID: 16982
+	public volatile bool InProgressUnloading;
+
+	// Token: 0x04004257 RID: 16983
+	public volatile bool InProgressSaving;
+
+	// Token: 0x04004258 RID: 16984
+	public volatile bool InProgressNetworking;
+
+	// Token: 0x04004259 RID: 16985
+	public volatile bool InProgressWaterSim;
+
+	// Token: 0x0400425A RID: 16986
+	public volatile bool IsDisplayed;
+
+	// Token: 0x0400425B RID: 16987
+	public volatile bool IsCollisionMeshGenerated;
+
+	// Token: 0x0400425C RID: 16988
+	public volatile bool NeedsOnlyCollisionMesh;
+
+	// Token: 0x0400425D RID: 16989
+	public int NeedsRegenerationDebug;
+
+	// Token: 0x0400425E RID: 16990
+	public volatile bool NeedsDecoration;
+
+	// Token: 0x0400425F RID: 16991
+	public volatile bool NeedsLightDecoration;
+
+	// Token: 0x04004260 RID: 16992
+	public volatile bool NeedsLightCalculation;
+
+	// Token: 0x04004261 RID: 16993
+	[PublicizedFrom(EAccessModifier.Private)]
+	public static BlockValue bvPOIFiller;
+
+	// Token: 0x04004262 RID: 16994
+	public static bool IgnorePaintTextures = false;
+
+	// Token: 0x04004263 RID: 16995
+	[PublicizedFrom(EAccessModifier.Private)]
+	public bool spawnedBiomeParticles;
+
+	// Token: 0x04004264 RID: 16996
+	[PublicizedFrom(EAccessModifier.Private)]
+	public List<GameObject> biomeParticles;
+
+	// Token: 0x04004265 RID: 16997
+	[PublicizedFrom(EAccessModifier.Private)]
+	public static readonly List<Transform> occlusionTs = new List<Transform>(200);
+
+	// Token: 0x04004266 RID: 16998
+	public Chunk.DisplayState displayState;
+
+	// Token: 0x04004267 RID: 16999
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int blockEntitiesIndex;
 
-	// Token: 0x04004254 RID: 16980
+	// Token: 0x04004268 RID: 17000
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<MeshRenderer> tempMeshRenderers = new List<MeshRenderer>();
 
-	// Token: 0x04004255 RID: 16981
+	// Token: 0x04004269 RID: 17001
 	public int MeshLayerCount;
 
-	// Token: 0x04004256 RID: 16982
+	// Token: 0x0400426A RID: 17002
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int[] biomeCnt = new int[50];
 
-	// Token: 0x04004257 RID: 16983
+	// Token: 0x0400426B RID: 17003
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string cachedToString;
 
-	// Token: 0x04004258 RID: 16984
+	// Token: 0x0400426C RID: 17004
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int dbChunkX = 136;
 
-	// Token: 0x04004259 RID: 16985
+	// Token: 0x0400426D RID: 17005
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int dbChunkZ = 25;
 
-	// Token: 0x02000B1F RID: 2847
+	// Token: 0x02000B21 RID: 2849
 	public enum LIGHT_TYPE
 	{
-		// Token: 0x0400425B RID: 16987
+		// Token: 0x0400426F RID: 17007
 		BLOCK,
-		// Token: 0x0400425C RID: 16988
+		// Token: 0x04004270 RID: 17008
 		SUN
 	}
 
-	// Token: 0x02000B20 RID: 2848
+	// Token: 0x02000B22 RID: 2850
 	public enum DisplayState
 	{
-		// Token: 0x0400425E RID: 16990
+		// Token: 0x04004272 RID: 17010
 		Start,
-		// Token: 0x0400425F RID: 16991
+		// Token: 0x04004273 RID: 17011
 		BlockEntities,
-		// Token: 0x04004260 RID: 16992
+		// Token: 0x04004274 RID: 17012
 		Done
 	}
 
-	// Token: 0x02000B21 RID: 2849
+	// Token: 0x02000B23 RID: 2851
 	public struct DensityMismatchInformation
 	{
-		// Token: 0x06005531 RID: 21809 RVA: 0x0020C337 File Offset: 0x0020A537
+		// Token: 0x06005556 RID: 21846 RVA: 0x0020CF39 File Offset: 0x0020B139
 		public DensityMismatchInformation(int _x, int _y, int _z, sbyte _density, int _bvType, bool _isTerrain)
 		{
 			this.x = _x;
@@ -4817,7 +4853,7 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 			this.isTerrain = _isTerrain;
 		}
 
-		// Token: 0x06005532 RID: 21810 RVA: 0x0020C368 File Offset: 0x0020A568
+		// Token: 0x06005557 RID: 21847 RVA: 0x0020CF68 File Offset: 0x0020B168
 		public string ToJsonString()
 		{
 			return string.Format("{{\"x\":{0}, \"y\":{1}, \"z\":{2}, \"density\":{3}, \"bvtype\":{4}, \"terrain\":{5}}}", new object[]
@@ -4831,28 +4867,28 @@ public class Chunk : IChunk, IBlockAccess, IMemoryPoolableObject
 			});
 		}
 
-		// Token: 0x06005533 RID: 21811 RVA: 0x0020C3E0 File Offset: 0x0020A5E0
+		// Token: 0x06005558 RID: 21848 RVA: 0x0020CFE0 File Offset: 0x0020B1E0
 		public override string ToString()
 		{
 			return string.Format("DENSITYMISMATCH;{0};{1};{2};{3};{4};{5}", new object[] { this.x, this.y, this.z, this.density, this.isTerrain, this.bvType });
 		}
 
-		// Token: 0x04004261 RID: 16993
+		// Token: 0x04004275 RID: 17013
 		public int x;
 
-		// Token: 0x04004262 RID: 16994
+		// Token: 0x04004276 RID: 17014
 		public int y;
 
-		// Token: 0x04004263 RID: 16995
+		// Token: 0x04004277 RID: 17015
 		public int z;
 
-		// Token: 0x04004264 RID: 16996
+		// Token: 0x04004278 RID: 17016
 		public sbyte density;
 
-		// Token: 0x04004265 RID: 16997
+		// Token: 0x04004279 RID: 17017
 		public int bvType;
 
-		// Token: 0x04004266 RID: 16998
+		// Token: 0x0400427A RID: 17018
 		public bool isTerrain;
 	}
 }

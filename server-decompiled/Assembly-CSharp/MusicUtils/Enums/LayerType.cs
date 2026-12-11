@@ -2,20 +2,20 @@
 
 namespace MusicUtils.Enums
 {
-	// Token: 0x02001A77 RID: 6775
+	// Token: 0x02001A89 RID: 6793
 	public enum LayerType : byte
 	{
-		// Token: 0x04009C0F RID: 39951
+		// Token: 0x04009C7A RID: 40058
 		Primary,
-		// Token: 0x04009C10 RID: 39952
+		// Token: 0x04009C7B RID: 40059
 		PrimaryPairable1,
-		// Token: 0x04009C11 RID: 39953
+		// Token: 0x04009C7C RID: 40060
 		PrimarySupporting,
-		// Token: 0x04009C12 RID: 39954
+		// Token: 0x04009C7D RID: 40061
 		Secondary,
-		// Token: 0x04009C13 RID: 39955
+		// Token: 0x04009C7E RID: 40062
 		LongEffects,
-		// Token: 0x04009C14 RID: 39956
+		// Token: 0x04009C7F RID: 40063
 		ShortEffects
 	}
 }

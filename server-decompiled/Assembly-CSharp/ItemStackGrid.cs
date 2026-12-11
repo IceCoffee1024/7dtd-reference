@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x02000586 RID: 1414
+// Token: 0x02000585 RID: 1413
 public class ItemStackGrid
 {
-	// Token: 0x06002DF3 RID: 11763 RVA: 0x001244E8 File Offset: 0x001226E8
+	// Token: 0x06002E06 RID: 11782 RVA: 0x00124958 File Offset: 0x00122B58
 	public ItemStackGrid.Address GetAddress()
 	{
 		if (this.holder == null)
@@ -15,30 +15,30 @@ public class ItemStackGrid
 	}
 
 	// Token: 0x14000038 RID: 56
-	// (add) Token: 0x06002DF4 RID: 11764 RVA: 0x00124524 File Offset: 0x00122724
-	// (remove) Token: 0x06002DF5 RID: 11765 RVA: 0x0012455C File Offset: 0x0012275C
+	// (add) Token: 0x06002E07 RID: 11783 RVA: 0x00124994 File Offset: 0x00122B94
+	// (remove) Token: 0x06002E08 RID: 11784 RVA: 0x001249CC File Offset: 0x00122BCC
 	public event Action<int> SlotChanged;
 
-	// Token: 0x170004F6 RID: 1270
-	// (get) Token: 0x06002DF6 RID: 11766 RVA: 0x00124591 File Offset: 0x00122791
-	// (set) Token: 0x06002DF7 RID: 11767 RVA: 0x00124599 File Offset: 0x00122799
+	// Token: 0x170004F5 RID: 1269
+	// (get) Token: 0x06002E09 RID: 11785 RVA: 0x00124A01 File Offset: 0x00122C01
+	// (set) Token: 0x06002E0A RID: 11786 RVA: 0x00124A09 File Offset: 0x00122C09
 	public Vector2i ContainerSize
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x170004F7 RID: 1271
-	// (get) Token: 0x06002DF8 RID: 11768 RVA: 0x001245A2 File Offset: 0x001227A2
-	// (set) Token: 0x06002DF9 RID: 11769 RVA: 0x001245AA File Offset: 0x001227AA
+	// Token: 0x170004F6 RID: 1270
+	// (get) Token: 0x06002E0B RID: 11787 RVA: 0x00124A12 File Offset: 0x00122C12
+	// (set) Token: 0x06002E0C RID: 11788 RVA: 0x00124A1A File Offset: 0x00122C1A
 	public XUiC_ItemStack.StackLocationTypes StackLocation
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x170004F8 RID: 1272
-	// (get) Token: 0x06002DFA RID: 11770 RVA: 0x001245B3 File Offset: 0x001227B3
+	// Token: 0x170004F7 RID: 1271
+	// (get) Token: 0x06002E0D RID: 11789 RVA: 0x00124A23 File Offset: 0x00122C23
 	public int Length
 	{
 		get
@@ -47,7 +47,7 @@ public class ItemStackGrid
 		}
 	}
 
-	// Token: 0x170004F9 RID: 1273
+	// Token: 0x170004F8 RID: 1272
 	public ItemStack this[int _index]
 	{
 		get
@@ -60,8 +60,8 @@ public class ItemStackGrid
 		}
 	}
 
-	// Token: 0x170004FA RID: 1274
-	// (get) Token: 0x06002DFD RID: 11773 RVA: 0x001245D1 File Offset: 0x001227D1
+	// Token: 0x170004F9 RID: 1273
+	// (get) Token: 0x06002E10 RID: 11792 RVA: 0x00124A41 File Offset: 0x00122C41
 	public PackedBoolArray SlotLocks
 	{
 		get
@@ -70,8 +70,8 @@ public class ItemStackGrid
 		}
 	}
 
-	// Token: 0x170004FB RID: 1275
-	// (get) Token: 0x06002DFE RID: 11774 RVA: 0x001245D9 File Offset: 0x001227D9
+	// Token: 0x170004FA RID: 1274
+	// (get) Token: 0x06002E11 RID: 11793 RVA: 0x00124A49 File Offset: 0x00122C49
 	public PreferenceTracker Preferences
 	{
 		get
@@ -80,8 +80,8 @@ public class ItemStackGrid
 		}
 	}
 
-	// Token: 0x170004FC RID: 1276
-	// (get) Token: 0x06002DFF RID: 11775 RVA: 0x001245E1 File Offset: 0x001227E1
+	// Token: 0x170004FB RID: 1275
+	// (get) Token: 0x06002E12 RID: 11794 RVA: 0x00124A51 File Offset: 0x00122C51
 	public bool Touched
 	{
 		get
@@ -90,9 +90,9 @@ public class ItemStackGrid
 		}
 	}
 
-	// Token: 0x170004FD RID: 1277
-	// (get) Token: 0x06002E00 RID: 11776 RVA: 0x001245ED File Offset: 0x001227ED
-	// (set) Token: 0x06002E01 RID: 11777 RVA: 0x001245F5 File Offset: 0x001227F5
+	// Token: 0x170004FC RID: 1276
+	// (get) Token: 0x06002E13 RID: 11795 RVA: 0x00124A5D File Offset: 0x00122C5D
+	// (set) Token: 0x06002E14 RID: 11796 RVA: 0x00124A65 File Offset: 0x00122C65
 	public ulong WorldTimeTouched
 	{
 		get
@@ -105,9 +105,9 @@ public class ItemStackGrid
 		}
 	}
 
-	// Token: 0x170004FE RID: 1278
-	// (get) Token: 0x06002E02 RID: 11778 RVA: 0x001245FE File Offset: 0x001227FE
-	// (set) Token: 0x06002E03 RID: 11779 RVA: 0x00124606 File Offset: 0x00122806
+	// Token: 0x170004FD RID: 1277
+	// (get) Token: 0x06002E15 RID: 11797 RVA: 0x00124A6E File Offset: 0x00122C6E
+	// (set) Token: 0x06002E16 RID: 11798 RVA: 0x00124A76 File Offset: 0x00122C76
 	public bool PlayerOwned
 	{
 		get
@@ -120,13 +120,13 @@ public class ItemStackGrid
 		}
 	}
 
-	// Token: 0x06002E04 RID: 11780 RVA: 0x0012460F File Offset: 0x0012280F
+	// Token: 0x06002E17 RID: 11799 RVA: 0x00124A7F File Offset: 0x00122C7F
 	public static ItemStackGrid Create(Vector2i _containerSize, XUiC_ItemStack.StackLocationTypes _stackLocation, bool _hasLocks, bool _hasPreferences, IItemStackGridHolder _holder)
 	{
 		return new ItemStackGrid(_containerSize, _stackLocation, _hasLocks, _hasPreferences, _holder);
 	}
 
-	// Token: 0x06002E05 RID: 11781 RVA: 0x0012461C File Offset: 0x0012281C
+	// Token: 0x06002E18 RID: 11800 RVA: 0x00124A8C File Offset: 0x00122C8C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemStackGrid(Vector2i _containerSize, XUiC_ItemStack.StackLocationTypes _stackLocation, bool _hasLocks, bool _hasPreferences, IItemStackGridHolder _holder)
 	{
@@ -144,14 +144,14 @@ public class ItemStackGrid
 		this.worldTimeTouched = 0UL;
 	}
 
-	// Token: 0x06002E06 RID: 11782 RVA: 0x001246A7 File Offset: 0x001228A7
+	// Token: 0x06002E19 RID: 11801 RVA: 0x00124B17 File Offset: 0x00122D17
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemStackGrid()
 	{
 		this.items = Array.Empty<ItemStack>();
 	}
 
-	// Token: 0x06002E07 RID: 11783 RVA: 0x001246BA File Offset: 0x001228BA
+	// Token: 0x06002E1A RID: 11802 RVA: 0x00124B2A File Offset: 0x00122D2A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemStack CreateSlot(int _slotIndex)
 	{
@@ -160,7 +160,7 @@ public class ItemStackGrid
 		return itemStack;
 	}
 
-	// Token: 0x06002E08 RID: 11784 RVA: 0x001246C9 File Offset: 0x001228C9
+	// Token: 0x06002E1B RID: 11803 RVA: 0x00124B39 File Offset: 0x00122D39
 	public void OnSlotChanged(int _slotIndex)
 	{
 		if (!this.suppressChanged)
@@ -174,13 +174,13 @@ public class ItemStackGrid
 		}
 	}
 
-	// Token: 0x06002E09 RID: 11785 RVA: 0x001246E4 File Offset: 0x001228E4
+	// Token: 0x06002E1C RID: 11804 RVA: 0x00124B54 File Offset: 0x00122D54
 	public void Touch()
 	{
 		this.worldTimeTouched = GameManager.Instance.World.GetWorldTime();
 	}
 
-	// Token: 0x06002E0A RID: 11786 RVA: 0x001246FC File Offset: 0x001228FC
+	// Token: 0x06002E1D RID: 11805 RVA: 0x00124B6C File Offset: 0x00122D6C
 	public void CopyFrom(ItemStackGrid _other, bool _resize = true)
 	{
 		if (_resize)
@@ -213,7 +213,7 @@ public class ItemStackGrid
 		}
 	}
 
-	// Token: 0x06002E0B RID: 11787 RVA: 0x001247F8 File Offset: 0x001229F8
+	// Token: 0x06002E1E RID: 11806 RVA: 0x00124C68 File Offset: 0x00122E68
 	public List<ItemStack> Resize(Vector2i _containerSize)
 	{
 		int num = _containerSize.x * _containerSize.y;
@@ -256,7 +256,7 @@ public class ItemStackGrid
 		return list;
 	}
 
-	// Token: 0x06002E0C RID: 11788 RVA: 0x001248C8 File Offset: 0x00122AC8
+	// Token: 0x06002E1F RID: 11807 RVA: 0x00124D38 File Offset: 0x00122F38
 	public bool Reset()
 	{
 		if (this.PlayerOwned)
@@ -268,7 +268,7 @@ public class ItemStackGrid
 		return true;
 	}
 
-	// Token: 0x06002E0D RID: 11789 RVA: 0x001248E3 File Offset: 0x00122AE3
+	// Token: 0x06002E20 RID: 11808 RVA: 0x00124D53 File Offset: 0x00122F53
 	public void Clear()
 	{
 		this.ClearItems();
@@ -285,7 +285,7 @@ public class ItemStackGrid
 		preferenceTracker.Clear();
 	}
 
-	// Token: 0x06002E0E RID: 11790 RVA: 0x0012490C File Offset: 0x00122B0C
+	// Token: 0x06002E21 RID: 11809 RVA: 0x00124D7C File Offset: 0x00122F7C
 	public void SetSlotLocks(PackedBoolArray _slotLocks)
 	{
 		if (_slotLocks == null)
@@ -307,19 +307,19 @@ public class ItemStackGrid
 		this.slotLocks = _slotLocks;
 	}
 
-	// Token: 0x06002E0F RID: 11791 RVA: 0x0012497D File Offset: 0x00122B7D
+	// Token: 0x06002E22 RID: 11810 RVA: 0x00124DED File Offset: 0x00122FED
 	public void SetPreferences(PreferenceTracker _preferences)
 	{
 		this.preferences = _preferences;
 	}
 
-	// Token: 0x06002E10 RID: 11792 RVA: 0x00124986 File Offset: 0x00122B86
+	// Token: 0x06002E23 RID: 11811 RVA: 0x00124DF6 File Offset: 0x00122FF6
 	public bool IsLocked(int _index)
 	{
 		return this.slotLocks != null && this.slotLocks[_index];
 	}
 
-	// Token: 0x06002E11 RID: 11793 RVA: 0x001249A0 File Offset: 0x00122BA0
+	// Token: 0x06002E24 RID: 11812 RVA: 0x00124E10 File Offset: 0x00123010
 	public bool IsSlotLocked(int _index)
 	{
 		PackedBoolArray packedBoolArray = this.slotLocks;
@@ -327,7 +327,7 @@ public class ItemStackGrid
 		return !((_index >= num.GetValueOrDefault()) & (num != null)) && this.slotLocks != null && this.slotLocks[_index];
 	}
 
-	// Token: 0x06002E12 RID: 11794 RVA: 0x001249FC File Offset: 0x00122BFC
+	// Token: 0x06002E25 RID: 11813 RVA: 0x00124E6C File Offset: 0x0012306C
 	public void SetLocked(int _index, bool _value)
 	{
 		if (this.slotLocks == null || this.slotLocks[_index] == _value)
@@ -343,7 +343,7 @@ public class ItemStackGrid
 		slotChanged(_index);
 	}
 
-	// Token: 0x06002E13 RID: 11795 RVA: 0x00124A34 File Offset: 0x00122C34
+	// Token: 0x06002E26 RID: 11814 RVA: 0x00124EA4 File Offset: 0x001230A4
 	public static ItemStackGrid Read(PooledBinaryReader _br, StreamModeRead _eStreamMode)
 	{
 		ItemStackGrid itemStackGrid = new ItemStackGrid();
@@ -351,7 +351,7 @@ public class ItemStackGrid
 		return itemStackGrid;
 	}
 
-	// Token: 0x06002E14 RID: 11796 RVA: 0x00124A44 File Offset: 0x00122C44
+	// Token: 0x06002E27 RID: 11815 RVA: 0x00124EB4 File Offset: 0x001230B4
 	public void ReadInto(PooledBinaryReader _br, StreamModeRead _eStreamMode)
 	{
 		ushort num = _br.ReadUInt16();
@@ -399,7 +399,7 @@ public class ItemStackGrid
 		}
 	}
 
-	// Token: 0x06002E15 RID: 11797 RVA: 0x00124B64 File Offset: 0x00122D64
+	// Token: 0x06002E28 RID: 11816 RVA: 0x00124FD4 File Offset: 0x001231D4
 	public void Write(PooledBinaryWriter _bw, StreamModeWrite _eStreamMode)
 	{
 		_bw.Write(2);
@@ -425,19 +425,19 @@ public class ItemStackGrid
 		_bw.Write(this.playerOwned);
 	}
 
-	// Token: 0x06002E16 RID: 11798 RVA: 0x001245BD File Offset: 0x001227BD
+	// Token: 0x06002E29 RID: 11817 RVA: 0x00124A2D File Offset: 0x00122C2D
 	public ItemStack GetItem(int _index)
 	{
 		return this.items[_index];
 	}
 
-	// Token: 0x06002E17 RID: 11799 RVA: 0x00124C0C File Offset: 0x00122E0C
+	// Token: 0x06002E2A RID: 11818 RVA: 0x0012507C File Offset: 0x0012327C
 	public ItemStack GetItemClone(int _index)
 	{
 		return this.items[_index].Clone();
 	}
 
-	// Token: 0x06002E18 RID: 11800 RVA: 0x00124C1B File Offset: 0x00122E1B
+	// Token: 0x06002E2B RID: 11819 RVA: 0x0012508B File Offset: 0x0012328B
 	public void SetItem(int _index, ItemStack _stack)
 	{
 		if (_stack == null || _stack.count <= 0)
@@ -448,7 +448,7 @@ public class ItemStackGrid
 		this.items[_index].Set(_stack.itemValue.Clone(), _stack.count);
 	}
 
-	// Token: 0x06002E19 RID: 11801 RVA: 0x00124C58 File Offset: 0x00122E58
+	// Token: 0x06002E2C RID: 11820 RVA: 0x001250C8 File Offset: 0x001232C8
 	public void SetItems(ItemStack[] _items, bool _fireSlotChanged = true)
 	{
 		if (_items == null || _items.Length != this.Length)
@@ -478,7 +478,7 @@ public class ItemStackGrid
 		this.suppressChanged = false;
 	}
 
-	// Token: 0x06002E1A RID: 11802 RVA: 0x00124D14 File Offset: 0x00122F14
+	// Token: 0x06002E2D RID: 11821 RVA: 0x00125184 File Offset: 0x00123384
 	public int AddItem(ItemStack _itemStack, int _maxIndex = -1)
 	{
 		for (int i = 0; i < this.items.Length; i++)
@@ -502,7 +502,7 @@ public class ItemStackGrid
 		return -1;
 	}
 
-	// Token: 0x06002E1B RID: 11803 RVA: 0x00124DC4 File Offset: 0x00122FC4
+	// Token: 0x06002E2E RID: 11822 RVA: 0x00125234 File Offset: 0x00123434
 	public int ChangeCount(int _index, int _delta)
 	{
 		if (_delta == 0)
@@ -539,7 +539,7 @@ public class ItemStackGrid
 		return num;
 	}
 
-	// Token: 0x06002E1C RID: 11804 RVA: 0x00124E3C File Offset: 0x0012303C
+	// Token: 0x06002E2F RID: 11823 RVA: 0x001252AC File Offset: 0x001234AC
 	public IList<ItemStack> CopyItemsFrom(ItemStackGrid _source)
 	{
 		int num = Utils.FastMin(this.items.Length, _source.items.Length);
@@ -563,7 +563,7 @@ public class ItemStackGrid
 		return list;
 	}
 
-	// Token: 0x06002E1D RID: 11805 RVA: 0x00124EBC File Offset: 0x001230BC
+	// Token: 0x06002E30 RID: 11824 RVA: 0x0012532C File Offset: 0x0012352C
 	public ItemStack[] CloneItems()
 	{
 		ItemStack[] array = new ItemStack[this.items.Length];
@@ -574,7 +574,7 @@ public class ItemStackGrid
 		return array;
 	}
 
-	// Token: 0x06002E1E RID: 11806 RVA: 0x00124EFC File Offset: 0x001230FC
+	// Token: 0x06002E31 RID: 11825 RVA: 0x0012536C File Offset: 0x0012356C
 	public void ClearItems()
 	{
 		for (int i = 0; i < this.items.Length; i++)
@@ -583,7 +583,7 @@ public class ItemStackGrid
 		}
 	}
 
-	// Token: 0x06002E1F RID: 11807 RVA: 0x00124F29 File Offset: 0x00123129
+	// Token: 0x06002E32 RID: 11826 RVA: 0x00125399 File Offset: 0x00123599
 	public void Compact()
 	{
 		this.suppressChanged = true;
@@ -592,7 +592,7 @@ public class ItemStackGrid
 		this.NotifyUnlockedSlotsChanged();
 	}
 
-	// Token: 0x06002E20 RID: 11808 RVA: 0x00124F48 File Offset: 0x00123148
+	// Token: 0x06002E33 RID: 11827 RVA: 0x001253B8 File Offset: 0x001235B8
 	public void Sort()
 	{
 		this.suppressChanged = true;
@@ -619,7 +619,7 @@ public class ItemStackGrid
 		this.NotifyUnlockedSlotsChanged();
 	}
 
-	// Token: 0x06002E21 RID: 11809 RVA: 0x00124FE0 File Offset: 0x001231E0
+	// Token: 0x06002E34 RID: 11828 RVA: 0x00125450 File Offset: 0x00123650
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void NotifyUnlockedSlotsChanged()
 	{
@@ -636,7 +636,7 @@ public class ItemStackGrid
 		}
 	}
 
-	// Token: 0x06002E22 RID: 11810 RVA: 0x0012501C File Offset: 0x0012321C
+	// Token: 0x06002E35 RID: 11829 RVA: 0x0012548C File Offset: 0x0012368C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CompactSlots()
 	{
@@ -686,7 +686,7 @@ public class ItemStackGrid
 		}
 	}
 
-	// Token: 0x06002E23 RID: 11811 RVA: 0x00125174 File Offset: 0x00123374
+	// Token: 0x06002E36 RID: 11830 RVA: 0x001255E4 File Offset: 0x001237E4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int CompareForSort(ItemStack _a, ItemStack _b)
 	{
@@ -727,49 +727,49 @@ public class ItemStackGrid
 		return num;
 	}
 
-	// Token: 0x040023D4 RID: 9172
+	// Token: 0x040023DC RID: 9180
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly IItemStackGridHolder holder;
 
-	// Token: 0x040023D5 RID: 9173
+	// Token: 0x040023DD RID: 9181
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const ushort Version = 2;
 
-	// Token: 0x040023D6 RID: 9174
+	// Token: 0x040023DE RID: 9182
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemStack[] items;
 
-	// Token: 0x040023D7 RID: 9175
+	// Token: 0x040023DF RID: 9183
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PackedBoolArray slotLocks;
 
-	// Token: 0x040023D8 RID: 9176
+	// Token: 0x040023E0 RID: 9184
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PreferenceTracker preferences;
 
-	// Token: 0x040023D9 RID: 9177
+	// Token: 0x040023E1 RID: 9185
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ulong worldTimeTouched;
 
-	// Token: 0x040023DA RID: 9178
+	// Token: 0x040023E2 RID: 9186
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool suppressChanged;
 
-	// Token: 0x040023DB RID: 9179
+	// Token: 0x040023E3 RID: 9187
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool playerOwned;
 
-	// Token: 0x02000587 RID: 1415
+	// Token: 0x02000586 RID: 1414
 	public readonly struct Address
 	{
-		// Token: 0x06002E24 RID: 11812 RVA: 0x0012526F File Offset: 0x0012346F
+		// Token: 0x06002E37 RID: 11831 RVA: 0x001256DF File Offset: 0x001238DF
 		public Address(WorldAddress _holderAddress, byte _key)
 		{
 			this.HolderAddress = _holderAddress;
 			this.Key = _key;
 		}
 
-		// Token: 0x06002E25 RID: 11813 RVA: 0x0012527F File Offset: 0x0012347F
+		// Token: 0x06002E38 RID: 11832 RVA: 0x001256EF File Offset: 0x001238EF
 		public ItemStackGrid Resolve()
 		{
 			IItemStackGridHolder itemStackGridHolder = this.HolderAddress.Resolve<IItemStackGridHolder>();
@@ -780,23 +780,23 @@ public class ItemStackGrid
 			return itemStackGridHolder.GetItemStackGrid(this.Key);
 		}
 
-		// Token: 0x06002E26 RID: 11814 RVA: 0x0012529D File Offset: 0x0012349D
+		// Token: 0x06002E39 RID: 11833 RVA: 0x0012570D File Offset: 0x0012390D
 		public void Write(PooledBinaryWriter _bw)
 		{
 			this.HolderAddress.Write(_bw);
 			_bw.Write(this.Key);
 		}
 
-		// Token: 0x06002E27 RID: 11815 RVA: 0x001252B7 File Offset: 0x001234B7
+		// Token: 0x06002E3A RID: 11834 RVA: 0x00125727 File Offset: 0x00123927
 		public static ItemStackGrid.Address Read(PooledBinaryReader _br)
 		{
 			return new ItemStackGrid.Address(WorldAddress.Read(_br), _br.ReadByte());
 		}
 
-		// Token: 0x040023DF RID: 9183
+		// Token: 0x040023E7 RID: 9191
 		public readonly WorldAddress HolderAddress;
 
-		// Token: 0x040023E0 RID: 9184
+		// Token: 0x040023E8 RID: 9192
 		public readonly byte Key;
 	}
 }

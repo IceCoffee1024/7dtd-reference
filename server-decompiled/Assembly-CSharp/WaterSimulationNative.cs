@@ -8,29 +8,29 @@ using Unity.Jobs;
 using Unity.Jobs.LowLevel.Unsafe;
 using UnityEngine;
 
-// Token: 0x02000CE9 RID: 3305
+// Token: 0x02000CEA RID: 3306
 public class WaterSimulationNative
 {
-	// Token: 0x17000A9F RID: 2719
-	// (get) Token: 0x060064CE RID: 25806 RVA: 0x0027AC2E File Offset: 0x00278E2E
-	// (set) Token: 0x060064CF RID: 25807 RVA: 0x0027AC35 File Offset: 0x00278E35
+	// Token: 0x17000AA0 RID: 2720
+	// (get) Token: 0x060064EF RID: 25839 RVA: 0x0027BFA6 File Offset: 0x0027A1A6
+	// (set) Token: 0x060064F0 RID: 25840 RVA: 0x0027BFAD File Offset: 0x0027A1AD
 	public static WaterSimulationNative Instance
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	} = new WaterSimulationNative();
 
-	// Token: 0x17000AA0 RID: 2720
-	// (get) Token: 0x060064D0 RID: 25808 RVA: 0x0027AC3D File Offset: 0x00278E3D
-	// (set) Token: 0x060064D1 RID: 25809 RVA: 0x0027AC45 File Offset: 0x00278E45
+	// Token: 0x17000AA1 RID: 2721
+	// (get) Token: 0x060064F1 RID: 25841 RVA: 0x0027BFB5 File Offset: 0x0027A1B5
+	// (set) Token: 0x060064F2 RID: 25842 RVA: 0x0027BFBD File Offset: 0x0027A1BD
 	public bool IsInitialized
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x17000AA1 RID: 2721
-	// (get) Token: 0x060064D2 RID: 25810 RVA: 0x0027AC4E File Offset: 0x00278E4E
+	// Token: 0x17000AA2 RID: 2722
+	// (get) Token: 0x060064F3 RID: 25843 RVA: 0x0027BFC6 File Offset: 0x0027A1C6
 	public bool IsPaused
 	{
 		get
@@ -39,7 +39,7 @@ public class WaterSimulationNative
 		}
 	}
 
-	// Token: 0x060064D3 RID: 25811 RVA: 0x0027AC58 File Offset: 0x00278E58
+	// Token: 0x060064F4 RID: 25844 RVA: 0x0027BFD0 File Offset: 0x0027A1D0
 	public void Init(ChunkCluster _cc)
 	{
 		this.changeApplier = new WaterSimulationApplyChanges(_cc);
@@ -63,7 +63,7 @@ public class WaterSimulationNative
 		this.isPaused = false;
 	}
 
-	// Token: 0x060064D4 RID: 25812 RVA: 0x0027AD10 File Offset: 0x00278F10
+	// Token: 0x060064F5 RID: 25845 RVA: 0x0027C088 File Offset: 0x0027A288
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsChunkInWorldBounds(Chunk _c)
 	{
@@ -73,7 +73,7 @@ public class WaterSimulationNative
 		return _c.X * 16 >= vector3i.x && _c.X * 16 < vector3i2.x && _c.Z * 16 >= vector3i.z && _c.Z * 16 < vector3i2.z;
 	}
 
-	// Token: 0x060064D5 RID: 25813 RVA: 0x0027AD78 File Offset: 0x00278F78
+	// Token: 0x060064F6 RID: 25846 RVA: 0x0027C0F0 File Offset: 0x0027A2F0
 	public void InitializeChunk(Chunk _c)
 	{
 		if (!this.IsInitialized)
@@ -105,7 +105,7 @@ public class WaterSimulationNative
 		_c.AssignWaterSimHandle(new WaterSimulationNative.ChunkHandle(this, _c));
 	}
 
-	// Token: 0x060064D6 RID: 25814 RVA: 0x0027AE0C File Offset: 0x0027900C
+	// Token: 0x060064F7 RID: 25847 RVA: 0x0027C184 File Offset: 0x0027A384
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CopyInitializedChunksToNative()
 	{
@@ -133,7 +133,7 @@ public class WaterSimulationNative
 		}
 	}
 
-	// Token: 0x060064D7 RID: 25815 RVA: 0x0027AEA0 File Offset: 0x002790A0
+	// Token: 0x060064F8 RID: 25848 RVA: 0x0027C218 File Offset: 0x0027A418
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ProcessPendingRemoves()
 	{
@@ -151,13 +151,13 @@ public class WaterSimulationNative
 		}
 	}
 
-	// Token: 0x060064D8 RID: 25816 RVA: 0x0027AF01 File Offset: 0x00279101
+	// Token: 0x060064F9 RID: 25849 RVA: 0x0027C279 File Offset: 0x0027A479
 	public void SetPaused(bool _isPaused)
 	{
 		this.isPaused = _isPaused;
 	}
 
-	// Token: 0x060064D9 RID: 25817 RVA: 0x0027AF0A File Offset: 0x0027910A
+	// Token: 0x060064FA RID: 25850 RVA: 0x0027C282 File Offset: 0x0027A482
 	public void Step()
 	{
 		if (!this.isPaused)
@@ -170,7 +170,7 @@ public class WaterSimulationNative
 		this.isPaused = true;
 	}
 
-	// Token: 0x060064DA RID: 25818 RVA: 0x0027AF30 File Offset: 0x00279130
+	// Token: 0x060064FB RID: 25851 RVA: 0x0027C2A8 File Offset: 0x0027A4A8
 	public unsafe void Update()
 	{
 		if (!this.IsInitialized)
@@ -261,7 +261,7 @@ public class WaterSimulationNative
 		WaterStatsProfiler.SampleTick(waterStats);
 	}
 
-	// Token: 0x060064DB RID: 25819 RVA: 0x0027B220 File Offset: 0x00279420
+	// Token: 0x060064FC RID: 25852 RVA: 0x0027C598 File Offset: 0x0027A798
 	public void Clear()
 	{
 		if (!this.IsInitialized)
@@ -284,7 +284,7 @@ public class WaterSimulationNative
 		this.modifiedChunks.Clear();
 	}
 
-	// Token: 0x060064DC RID: 25820 RVA: 0x0027B2E0 File Offset: 0x002794E0
+	// Token: 0x060064FD RID: 25853 RVA: 0x0027C658 File Offset: 0x0027A858
 	public void Cleanup()
 	{
 		WaterSimulationApplyChanges waterSimulationApplyChanges = this.changeApplier;
@@ -324,7 +324,7 @@ public class WaterSimulationNative
 		this.IsInitialized = false;
 	}
 
-	// Token: 0x060064DD RID: 25821 RVA: 0x0027B3D8 File Offset: 0x002795D8
+	// Token: 0x060064FE RID: 25854 RVA: 0x0027C750 File Offset: 0x0027A950
 	public string GetMemoryStats()
 	{
 		int count = this.usedHandles.Count;
@@ -359,7 +359,7 @@ public class WaterSimulationNative
 		});
 	}
 
-	// Token: 0x060064DE RID: 25822 RVA: 0x0027B5A0 File Offset: 0x002797A0
+	// Token: 0x060064FF RID: 25855 RVA: 0x0027C918 File Offset: 0x0027AB18
 	public string GetMemoryStatsDetailed()
 	{
 		StringBuilder stringBuilder = new StringBuilder();
@@ -371,64 +371,64 @@ public class WaterSimulationNative
 		return stringBuilder.ToString();
 	}
 
-	// Token: 0x04004EAD RID: 20141
+	// Token: 0x04004EC0 RID: 20160
 	public bool ShouldEnable = true;
 
-	// Token: 0x04004EAF RID: 20143
+	// Token: 0x04004EC2 RID: 20162
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isPaused;
 
-	// Token: 0x04004EB0 RID: 20144
+	// Token: 0x04004EC3 RID: 20163
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<ChunkKey, NativeSafeHandle<WaterDataHandle>> usedHandles = new Dictionary<ChunkKey, NativeSafeHandle<WaterDataHandle>>();
 
-	// Token: 0x04004EB1 RID: 20145
+	// Token: 0x04004EC4 RID: 20164
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ConcurrentQueue<NativeSafeHandle<WaterDataHandle>> freeHandles = new ConcurrentQueue<NativeSafeHandle<WaterDataHandle>>();
 
-	// Token: 0x04004EB2 RID: 20146
+	// Token: 0x04004EC5 RID: 20165
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ConcurrentQueue<WaterSimulationNative.HandleInitRequest> newInitializedHandles = new ConcurrentQueue<WaterSimulationNative.HandleInitRequest>();
 
-	// Token: 0x04004EB3 RID: 20147
+	// Token: 0x04004EC6 RID: 20166
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ConcurrentQueue<ChunkKey> handlesToRemove = new ConcurrentQueue<ChunkKey>();
 
-	// Token: 0x04004EB4 RID: 20148
+	// Token: 0x04004EC7 RID: 20167
 	[PublicizedFrom(EAccessModifier.Private)]
 	public UnsafeParallelHashSet<ChunkKey> activeHandles;
 
-	// Token: 0x04004EB5 RID: 20149
+	// Token: 0x04004EC8 RID: 20168
 	[PublicizedFrom(EAccessModifier.Private)]
 	public UnsafeParallelHashMap<ChunkKey, WaterDataHandle> waterDataHandles;
 
-	// Token: 0x04004EB6 RID: 20150
+	// Token: 0x04004EC9 RID: 20169
 	[PublicizedFrom(EAccessModifier.Private)]
 	public UnsafeParallelHashSet<ChunkKey> modifiedChunks;
 
-	// Token: 0x04004EB7 RID: 20151
+	// Token: 0x04004ECA RID: 20170
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GroundWaterHeightMap groundWaterHeightMap;
 
-	// Token: 0x04004EB8 RID: 20152
+	// Token: 0x04004ECB RID: 20171
 	public WaterSimulationApplyChanges changeApplier;
 
-	// Token: 0x02000CEA RID: 3306
+	// Token: 0x02000CEB RID: 3307
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct HandleInitRequest
 	{
-		// Token: 0x04004EB9 RID: 20153
+		// Token: 0x04004ECC RID: 20172
 		public ChunkKey chunkKey;
 
-		// Token: 0x04004EBA RID: 20154
+		// Token: 0x04004ECD RID: 20173
 		public NativeSafeHandle<WaterDataHandle> safeHandle;
 	}
 
-	// Token: 0x02000CEB RID: 3307
+	// Token: 0x02000CEC RID: 3308
 	public struct ChunkHandle
 	{
-		// Token: 0x17000AA2 RID: 2722
-		// (get) Token: 0x060064E1 RID: 25825 RVA: 0x0027B693 File Offset: 0x00279893
+		// Token: 0x17000AA3 RID: 2723
+		// (get) Token: 0x06006502 RID: 25858 RVA: 0x0027CA0B File Offset: 0x0027AC0B
 		public bool IsValid
 		{
 			get
@@ -437,14 +437,14 @@ public class WaterSimulationNative
 			}
 		}
 
-		// Token: 0x060064E2 RID: 25826 RVA: 0x0027B69E File Offset: 0x0027989E
+		// Token: 0x06006503 RID: 25859 RVA: 0x0027CA16 File Offset: 0x0027AC16
 		public ChunkHandle(WaterSimulationNative _sim, Chunk _chunk)
 		{
 			this.sim = _sim;
 			this.chunkKey = new ChunkKey(_chunk);
 		}
 
-		// Token: 0x060064E3 RID: 25827 RVA: 0x0027B6B4 File Offset: 0x002798B4
+		// Token: 0x06006504 RID: 25860 RVA: 0x0027CA2C File Offset: 0x0027AC2C
 		public void SetWaterMass(int _x, int _y, int _z, int _mass)
 		{
 			if (!this.IsValid)
@@ -460,7 +460,7 @@ public class WaterSimulationNative
 			}
 		}
 
-		// Token: 0x060064E4 RID: 25828 RVA: 0x0027B710 File Offset: 0x00279910
+		// Token: 0x06006505 RID: 25861 RVA: 0x0027CA88 File Offset: 0x0027AC88
 		public void SetVoxelSolid(int _x, int _y, int _z, BlockFaceFlag _flags)
 		{
 			if (!this.IsValid)
@@ -478,7 +478,7 @@ public class WaterSimulationNative
 			}
 		}
 
-		// Token: 0x060064E5 RID: 25829 RVA: 0x0027B75C File Offset: 0x0027995C
+		// Token: 0x06006506 RID: 25862 RVA: 0x0027CAD4 File Offset: 0x0027ACD4
 		public void WakeNeighbours(int _x, int _y, int _z)
 		{
 			if (!this.IsValid)
@@ -493,7 +493,7 @@ public class WaterSimulationNative
 			this.sim.modifiedChunks.Add(this.chunkKey);
 		}
 
-		// Token: 0x060064E6 RID: 25830 RVA: 0x0027B7AD File Offset: 0x002799AD
+		// Token: 0x06006507 RID: 25863 RVA: 0x0027CB25 File Offset: 0x0027AD25
 		public void Reset()
 		{
 			if (this.IsValid && this.sim.IsInitialized)
@@ -504,11 +504,11 @@ public class WaterSimulationNative
 			this.chunkKey = default(ChunkKey);
 		}
 
-		// Token: 0x04004EBB RID: 20155
+		// Token: 0x04004ECE RID: 20174
 		[PublicizedFrom(EAccessModifier.Private)]
 		public WaterSimulationNative sim;
 
-		// Token: 0x04004EBC RID: 20156
+		// Token: 0x04004ECF RID: 20175
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ChunkKey chunkKey;
 	}

@@ -9,12 +9,12 @@ using XMLData.Parsers;
 
 namespace ModInfo
 {
-	// Token: 0x02001652 RID: 5714
+	// Token: 0x02001657 RID: 5719
 	public class ModInfo : IXMLData
 	{
-		// Token: 0x17001533 RID: 5427
-		// (get) Token: 0x0600B308 RID: 45832 RVA: 0x0042D5C4 File Offset: 0x0042B7C4
-		// (set) Token: 0x0600B309 RID: 45833 RVA: 0x0042D5CC File Offset: 0x0042B7CC
+		// Token: 0x17001539 RID: 5433
+		// (get) Token: 0x0600B341 RID: 45889 RVA: 0x0042FDA4 File Offset: 0x0042DFA4
+		// (set) Token: 0x0600B342 RID: 45890 RVA: 0x0042FDAC File Offset: 0x0042DFAC
 		public DataItem<string> Name
 		{
 			get
@@ -27,9 +27,9 @@ namespace ModInfo
 			}
 		}
 
-		// Token: 0x17001534 RID: 5428
-		// (get) Token: 0x0600B30A RID: 45834 RVA: 0x0042D5D5 File Offset: 0x0042B7D5
-		// (set) Token: 0x0600B30B RID: 45835 RVA: 0x0042D5DD File Offset: 0x0042B7DD
+		// Token: 0x1700153A RID: 5434
+		// (get) Token: 0x0600B343 RID: 45891 RVA: 0x0042FDB5 File Offset: 0x0042DFB5
+		// (set) Token: 0x0600B344 RID: 45892 RVA: 0x0042FDBD File Offset: 0x0042DFBD
 		public DataItem<string> Description
 		{
 			get
@@ -42,9 +42,9 @@ namespace ModInfo
 			}
 		}
 
-		// Token: 0x17001535 RID: 5429
-		// (get) Token: 0x0600B30C RID: 45836 RVA: 0x0042D5E6 File Offset: 0x0042B7E6
-		// (set) Token: 0x0600B30D RID: 45837 RVA: 0x0042D5EE File Offset: 0x0042B7EE
+		// Token: 0x1700153B RID: 5435
+		// (get) Token: 0x0600B345 RID: 45893 RVA: 0x0042FDC6 File Offset: 0x0042DFC6
+		// (set) Token: 0x0600B346 RID: 45894 RVA: 0x0042FDCE File Offset: 0x0042DFCE
 		public DataItem<string> Author
 		{
 			get
@@ -57,9 +57,9 @@ namespace ModInfo
 			}
 		}
 
-		// Token: 0x17001536 RID: 5430
-		// (get) Token: 0x0600B30E RID: 45838 RVA: 0x0042D5F7 File Offset: 0x0042B7F7
-		// (set) Token: 0x0600B30F RID: 45839 RVA: 0x0042D5FF File Offset: 0x0042B7FF
+		// Token: 0x1700153C RID: 5436
+		// (get) Token: 0x0600B347 RID: 45895 RVA: 0x0042FDD7 File Offset: 0x0042DFD7
+		// (set) Token: 0x0600B348 RID: 45896 RVA: 0x0042FDDF File Offset: 0x0042DFDF
 		public DataItem<string> Version
 		{
 			get
@@ -72,9 +72,9 @@ namespace ModInfo
 			}
 		}
 
-		// Token: 0x17001537 RID: 5431
-		// (get) Token: 0x0600B310 RID: 45840 RVA: 0x0042D608 File Offset: 0x0042B808
-		// (set) Token: 0x0600B311 RID: 45841 RVA: 0x0042D610 File Offset: 0x0042B810
+		// Token: 0x1700153D RID: 5437
+		// (get) Token: 0x0600B349 RID: 45897 RVA: 0x0042FDE8 File Offset: 0x0042DFE8
+		// (set) Token: 0x0600B34A RID: 45898 RVA: 0x0042FDF0 File Offset: 0x0042DFF0
 		public DataItem<string> Website
 		{
 			get
@@ -87,30 +87,30 @@ namespace ModInfo
 			}
 		}
 
-		// Token: 0x04008687 RID: 34439
+		// Token: 0x040086AB RID: 34475
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pName;
 
-		// Token: 0x04008688 RID: 34440
+		// Token: 0x040086AC RID: 34476
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pDescription;
 
-		// Token: 0x04008689 RID: 34441
+		// Token: 0x040086AD RID: 34477
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pAuthor;
 
-		// Token: 0x0400868A RID: 34442
+		// Token: 0x040086AE RID: 34478
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pVersion;
 
-		// Token: 0x0400868B RID: 34443
+		// Token: 0x040086AF RID: 34479
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pWebsite;
 
-		// Token: 0x02001653 RID: 5715
+		// Token: 0x02001658 RID: 5720
 		public static class Parser
 		{
-			// Token: 0x0600B313 RID: 45843 RVA: 0x0042D61C File Offset: 0x0042B81C
+			// Token: 0x0600B34C RID: 45900 RVA: 0x0042FDFC File Offset: 0x0042DFFC
 			public static ModInfo Parse(XElement _elem, Dictionary<PositionXmlElement, DataItem<ModInfo>> _updateLater)
 			{
 				ModInfo modInfo = new ModInfo();
@@ -177,7 +177,7 @@ namespace ModInfo
 				return modInfo;
 			}
 
-			// Token: 0x0600B314 RID: 45844 RVA: 0x0042D83C File Offset: 0x0042BA3C
+			// Token: 0x0600B34D RID: 45901 RVA: 0x0043001C File Offset: 0x0042E21C
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static void ParseFieldAttributeName(ModInfo _entry, Dictionary<string, int> _foundAttributes, XElement _elem)
 			{
@@ -208,7 +208,7 @@ namespace ModInfo
 				}
 			}
 
-			// Token: 0x0600B315 RID: 45845 RVA: 0x0042D8E8 File Offset: 0x0042BAE8
+			// Token: 0x0600B34E RID: 45902 RVA: 0x004300C8 File Offset: 0x0042E2C8
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static void ParseFieldAttributeDescription(ModInfo _entry, Dictionary<string, int> _foundAttributes, XElement _elem)
 			{
@@ -239,7 +239,7 @@ namespace ModInfo
 				}
 			}
 
-			// Token: 0x0600B316 RID: 45846 RVA: 0x0042D994 File Offset: 0x0042BB94
+			// Token: 0x0600B34F RID: 45903 RVA: 0x00430174 File Offset: 0x0042E374
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static void ParseFieldAttributeAuthor(ModInfo _entry, Dictionary<string, int> _foundAttributes, XElement _elem)
 			{
@@ -270,7 +270,7 @@ namespace ModInfo
 				}
 			}
 
-			// Token: 0x0600B317 RID: 45847 RVA: 0x0042DA40 File Offset: 0x0042BC40
+			// Token: 0x0600B350 RID: 45904 RVA: 0x00430220 File Offset: 0x0042E420
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static void ParseFieldAttributeVersion(ModInfo _entry, Dictionary<string, int> _foundAttributes, XElement _elem)
 			{
@@ -301,7 +301,7 @@ namespace ModInfo
 				}
 			}
 
-			// Token: 0x0600B318 RID: 45848 RVA: 0x0042DAEC File Offset: 0x0042BCEC
+			// Token: 0x0600B351 RID: 45905 RVA: 0x004302CC File Offset: 0x0042E4CC
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static void ParseFieldAttributeWebsite(ModInfo _entry, Dictionary<string, int> _foundAttributes, XElement _elem)
 			{
@@ -332,7 +332,7 @@ namespace ModInfo
 				}
 			}
 
-			// Token: 0x0400868C RID: 34444
+			// Token: 0x040086B0 RID: 34480
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static readonly Dictionary<string, Range<int>> knownAttributesMultiplicity = new Dictionary<string, Range<int>>
 			{

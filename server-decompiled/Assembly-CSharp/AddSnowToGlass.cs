@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x0200135A RID: 4954
+// Token: 0x0200135F RID: 4959
 public class AddSnowToGlass : MonoBehaviour
 {
-	// Token: 0x06009C0E RID: 39950 RVA: 0x003AF334 File Offset: 0x003AD534
+	// Token: 0x06009C47 RID: 40007 RVA: 0x003B1898 File Offset: 0x003AFA98
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
@@ -48,9 +48,9 @@ public class AddSnowToGlass : MonoBehaviour
 		}
 	}
 
-	// Token: 0x04007583 RID: 30083
+	// Token: 0x040075A7 RID: 30119
 	public Material glassMaterial;
 
-	// Token: 0x04007584 RID: 30084
+	// Token: 0x040075A8 RID: 30120
 	public Material snowMaterial;
 }

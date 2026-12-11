@@ -2,11 +2,11 @@
 using System.Collections;
 using UnityEngine;
 
-// Token: 0x020008DD RID: 2269
+// Token: 0x020008DE RID: 2270
 public class PartyQuests
 {
-	// Token: 0x170006F5 RID: 1781
-	// (get) Token: 0x0600410C RID: 16652 RVA: 0x001990DA File Offset: 0x001972DA
+	// Token: 0x170006F4 RID: 1780
+	// (get) Token: 0x0600412B RID: 16683 RVA: 0x001999D6 File Offset: 0x00197BD6
 	public static PartyQuests Instance
 	{
 		get
@@ -20,14 +20,14 @@ public class PartyQuests
 		}
 	}
 
-	// Token: 0x0600410D RID: 16653 RVA: 0x001990F0 File Offset: 0x001972F0
+	// Token: 0x0600412C RID: 16684 RVA: 0x001999EC File Offset: 0x00197BEC
 	public static void EnforeInstance()
 	{
 		PartyQuests partyQuests = PartyQuests.Instance;
 	}
 
-	// Token: 0x170006F6 RID: 1782
-	// (get) Token: 0x0600410E RID: 16654 RVA: 0x001990F8 File Offset: 0x001972F8
+	// Token: 0x170006F5 RID: 1781
+	// (get) Token: 0x0600412D RID: 16685 RVA: 0x001999F4 File Offset: 0x00197BF4
 	public static bool AutoShare
 	{
 		get
@@ -36,8 +36,8 @@ public class PartyQuests
 		}
 	}
 
-	// Token: 0x170006F7 RID: 1783
-	// (get) Token: 0x0600410F RID: 16655 RVA: 0x00199104 File Offset: 0x00197304
+	// Token: 0x170006F6 RID: 1782
+	// (get) Token: 0x0600412E RID: 16686 RVA: 0x00199A00 File Offset: 0x00197C00
 	public static bool AutoAccept
 	{
 		get
@@ -46,7 +46,7 @@ public class PartyQuests
 		}
 	}
 
-	// Token: 0x06004110 RID: 16656 RVA: 0x00199110 File Offset: 0x00197310
+	// Token: 0x0600412F RID: 16687 RVA: 0x00199A0C File Offset: 0x00197C0C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PartyQuests()
 	{
@@ -60,7 +60,7 @@ public class PartyQuests
 		Log.Out("[PartyQuests] Initialized");
 	}
 
-	// Token: 0x06004111 RID: 16657 RVA: 0x0019916A File Offset: 0x0019736A
+	// Token: 0x06004130 RID: 16688 RVA: 0x00199A66 File Offset: 0x00197C66
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void localPlayerChangedEvent(EntityPlayerLocal _newLocalPlayer)
 	{
@@ -72,7 +72,7 @@ public class PartyQuests
 		this.gameStarted(_newLocalPlayer);
 	}
 
-	// Token: 0x06004112 RID: 16658 RVA: 0x00199184 File Offset: 0x00197384
+	// Token: 0x06004131 RID: 16689 RVA: 0x00199A80 File Offset: 0x00197C80
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void gameStarted(EntityPlayerLocal _newLocalPlayer)
 	{
@@ -83,7 +83,7 @@ public class PartyQuests
 		Log.Out(string.Format("[PartyQuests] Player registered: {0}", _newLocalPlayer));
 	}
 
-	// Token: 0x06004113 RID: 16659 RVA: 0x001991F0 File Offset: 0x001973F0
+	// Token: 0x06004132 RID: 16690 RVA: 0x00199AEC File Offset: 0x00197CEC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void gameEnded()
 	{
@@ -97,7 +97,7 @@ public class PartyQuests
 		Log.Out("[PartyQuests] Player unregistered");
 	}
 
-	// Token: 0x06004114 RID: 16660 RVA: 0x00199261 File Offset: 0x00197461
+	// Token: 0x06004133 RID: 16691 RVA: 0x00199B5D File Offset: 0x00197D5D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void playerJoinedParty(Party _affectedParty, EntityPlayer _player)
 	{
@@ -107,7 +107,7 @@ public class PartyQuests
 		}
 	}
 
-	// Token: 0x06004115 RID: 16661 RVA: 0x00199276 File Offset: 0x00197476
+	// Token: 0x06004134 RID: 16692 RVA: 0x00199B72 File Offset: 0x00197D72
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator shareQuestsLater()
 	{
@@ -116,7 +116,7 @@ public class PartyQuests
 		yield break;
 	}
 
-	// Token: 0x06004116 RID: 16662 RVA: 0x00199285 File Offset: 0x00197485
+	// Token: 0x06004135 RID: 16693 RVA: 0x00199B81 File Offset: 0x00197D81
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void newQuestAccepted(Quest _q)
 	{
@@ -127,7 +127,7 @@ public class PartyQuests
 		}
 	}
 
-	// Token: 0x06004117 RID: 16663 RVA: 0x001992AE File Offset: 0x001974AE
+	// Token: 0x06004136 RID: 16694 RVA: 0x00199BAA File Offset: 0x00197DAA
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator shareQuestLater(Quest _q)
 	{
@@ -136,7 +136,7 @@ public class PartyQuests
 		yield break;
 	}
 
-	// Token: 0x06004118 RID: 16664 RVA: 0x001992C4 File Offset: 0x001974C4
+	// Token: 0x06004137 RID: 16695 RVA: 0x00199BC0 File Offset: 0x00197DC0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void sharedQuestReceived(SharedQuestEntry _entry)
 	{
@@ -154,7 +154,7 @@ public class PartyQuests
 		}
 	}
 
-	// Token: 0x06004119 RID: 16665 RVA: 0x0019932C File Offset: 0x0019752C
+	// Token: 0x06004138 RID: 16696 RVA: 0x00199C28 File Offset: 0x00197E28
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void logQuest(string _prefix, Quest _q)
 	{
@@ -168,7 +168,7 @@ public class PartyQuests
 		}));
 	}
 
-	// Token: 0x0600411A RID: 16666 RVA: 0x00199388 File Offset: 0x00197588
+	// Token: 0x06004139 RID: 16697 RVA: 0x00199C84 File Offset: 0x00197E84
 	public static void ShareAllQuestsWithParty(EntityPlayerLocal _localPlayer)
 	{
 		if (_localPlayer == null)
@@ -185,7 +185,7 @@ public class PartyQuests
 		}
 	}
 
-	// Token: 0x0600411B RID: 16667 RVA: 0x00199400 File Offset: 0x00197600
+	// Token: 0x0600413A RID: 16698 RVA: 0x00199CFC File Offset: 0x00197EFC
 	public static void ShareQuestWithParty(Quest _selectedQuest, EntityPlayerLocal _localPlayer, bool _showTooltips)
 	{
 		if (_selectedQuest == null)
@@ -241,7 +241,7 @@ public class PartyQuests
 		}
 	}
 
-	// Token: 0x0600411C RID: 16668 RVA: 0x00199580 File Offset: 0x00197780
+	// Token: 0x0600413B RID: 16699 RVA: 0x00199E7C File Offset: 0x0019807C
 	public static void AcceptSharedQuest(SharedQuestEntry _sharedQuest, EntityPlayerLocal _localPlayer)
 	{
 		if (_sharedQuest == null)
@@ -265,15 +265,15 @@ public class PartyQuests
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendToServer(netPackageSharedQuest, false);
 	}
 
-	// Token: 0x0400350A RID: 13578
+	// Token: 0x0400351C RID: 13596
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static PartyQuests instance;
 
-	// Token: 0x0400350B RID: 13579
+	// Token: 0x0400351D RID: 13597
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityPlayerLocal localPlayer;
 
-	// Token: 0x0400350C RID: 13580
+	// Token: 0x0400351E RID: 13598
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly WaitForSeconds sendQuestsDelay = new WaitForSeconds(0.5f);
 }

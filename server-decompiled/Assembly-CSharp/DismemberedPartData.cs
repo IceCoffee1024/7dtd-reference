@@ -4,37 +4,37 @@ using UnityEngine;
 // Token: 0x020000E3 RID: 227
 public class DismemberedPartData
 {
-	// Token: 0x1700005E RID: 94
-	// (get) Token: 0x060005B9 RID: 1465 RVA: 0x000295EA File Offset: 0x000277EA
-	// (set) Token: 0x060005BA RID: 1466 RVA: 0x000295F2 File Offset: 0x000277F2
+	// Token: 0x1700005D RID: 93
+	// (get) Token: 0x060005B8 RID: 1464 RVA: 0x00029432 File Offset: 0x00027632
+	// (set) Token: 0x060005B9 RID: 1465 RVA: 0x0002943A File Offset: 0x0002763A
 	public Vector3 rot
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x1700005F RID: 95
-	// (get) Token: 0x060005BB RID: 1467 RVA: 0x000295FB File Offset: 0x000277FB
-	// (set) Token: 0x060005BC RID: 1468 RVA: 0x00029603 File Offset: 0x00027803
+	// Token: 0x1700005E RID: 94
+	// (get) Token: 0x060005BA RID: 1466 RVA: 0x00029443 File Offset: 0x00027643
+	// (set) Token: 0x060005BB RID: 1467 RVA: 0x0002944B File Offset: 0x0002764B
 	public bool hasRotOffset
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x060005BD RID: 1469 RVA: 0x0002960C File Offset: 0x0002780C
+	// Token: 0x060005BC RID: 1468 RVA: 0x00029454 File Offset: 0x00027654
 	public void SetRot(Vector3 _rot)
 	{
 		this.hasRotOffset = true;
 		this.rot = _rot;
 	}
 
-	// Token: 0x17000060 RID: 96
-	// (get) Token: 0x060005BE RID: 1470 RVA: 0x0002961C File Offset: 0x0002781C
-	// (set) Token: 0x060005BF RID: 1471 RVA: 0x00029624 File Offset: 0x00027824
+	// Token: 0x1700005F RID: 95
+	// (get) Token: 0x060005BD RID: 1469 RVA: 0x00029464 File Offset: 0x00027664
+	// (set) Token: 0x060005BE RID: 1470 RVA: 0x0002946C File Offset: 0x0002766C
 	public bool Invalid { get; set; }
 
-	// Token: 0x060005C0 RID: 1472 RVA: 0x0002962D File Offset: 0x0002782D
+	// Token: 0x060005BF RID: 1471 RVA: 0x00029475 File Offset: 0x00027675
 	public string Log()
 	{
 		return string.Format(" property: {0} prefabPath: {1} target: {2} damageTag {3}", new object[] { this.propertyKey, this.prefabPath, this.targetBone, this.damageTypeKey });

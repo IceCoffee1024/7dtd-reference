@@ -3,11 +3,11 @@ using Steamworks;
 
 namespace Platform.Steam
 {
-	// Token: 0x02001CF9 RID: 7417
+	// Token: 0x02001D0D RID: 7437
 	public class MultiplayerInvitationDialogSteam : IMultiplayerInvitationDialog
 	{
-		// Token: 0x17001BDF RID: 7135
-		// (get) Token: 0x0600DB95 RID: 56213 RVA: 0x004E7327 File Offset: 0x004E5527
+		// Token: 0x17001BF8 RID: 7160
+		// (get) Token: 0x0600DC16 RID: 56342 RVA: 0x004EAC77 File Offset: 0x004E8E77
 		public bool CanShow
 		{
 			get
@@ -16,13 +16,13 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DB96 RID: 56214 RVA: 0x004E733E File Offset: 0x004E553E
+		// Token: 0x0600DC17 RID: 56343 RVA: 0x004EAC8E File Offset: 0x004E8E8E
 		public void Init(IPlatform owner)
 		{
 			this.lobbyHost = (LobbyHost)owner.LobbyHost;
 		}
 
-		// Token: 0x0600DB97 RID: 56215 RVA: 0x004E7354 File Offset: 0x004E5554
+		// Token: 0x0600DC18 RID: 56344 RVA: 0x004EACA4 File Offset: 0x004E8EA4
 		public void ShowInviteDialog()
 		{
 			if (this.lobbyHost == null)
@@ -46,7 +46,7 @@ namespace Platform.Steam
 			Log.Error("[Steam] Cannot open invite dialog, could not parse Steam lobby id: " + lobbyId);
 		}
 
-		// Token: 0x0400A664 RID: 42596
+		// Token: 0x0400A6DA RID: 42714
 		[PublicizedFrom(EAccessModifier.Private)]
 		public LobbyHost lobbyHost;
 	}

@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Runtime.CompilerServices;
 
-// Token: 0x02001447 RID: 5191
+// Token: 0x0200144C RID: 5196
 public class GridCompressedData<[IsUnmanaged] T> where T : struct, ValueType, IEquatable<T>
 {
-	// Token: 0x0600A27B RID: 41595 RVA: 0x003CFB6C File Offset: 0x003CDD6C
+	// Token: 0x0600A2B4 RID: 41652 RVA: 0x003D21F0 File Offset: 0x003D03F0
 	public GridCompressedData(int _width, int _height, int _cellSizeX, int _cellSizeY)
 	{
 		if (_width % _cellSizeX != 0)
@@ -26,7 +26,7 @@ public class GridCompressedData<[IsUnmanaged] T> where T : struct, ValueType, IE
 		this.sameValues = new T[num];
 	}
 
-	// Token: 0x0600A27C RID: 41596 RVA: 0x003CFC24 File Offset: 0x003CDE24
+	// Token: 0x0600A2B5 RID: 41653 RVA: 0x003D22A8 File Offset: 0x003D04A8
 	public void SetValue(int _x, int _y, T value)
 	{
 		int num = _x / this.cellSizeX + _y / this.cellSizeY * this.widthCells;
@@ -45,7 +45,7 @@ public class GridCompressedData<[IsUnmanaged] T> where T : struct, ValueType, IE
 		array[num2] = value;
 	}
 
-	// Token: 0x0600A27D RID: 41597 RVA: 0x003CFCBC File Offset: 0x003CDEBC
+	// Token: 0x0600A2B6 RID: 41654 RVA: 0x003D2340 File Offset: 0x003D0540
 	public void SetValue(int _cellIndex, int _cellX, int _cellY, T _value)
 	{
 		T[] array = this.cells[_cellIndex];
@@ -63,14 +63,14 @@ public class GridCompressedData<[IsUnmanaged] T> where T : struct, ValueType, IE
 		array[num] = _value;
 	}
 
-	// Token: 0x0600A27E RID: 41598 RVA: 0x003CFD37 File Offset: 0x003CDF37
+	// Token: 0x0600A2B7 RID: 41655 RVA: 0x003D23BB File Offset: 0x003D05BB
 	public void SetSameValue(int _cellIndex, T _value)
 	{
 		this.sameValues[_cellIndex] = _value;
 		this.cells[_cellIndex] = null;
 	}
 
-	// Token: 0x0600A27F RID: 41599 RVA: 0x003CFD50 File Offset: 0x003CDF50
+	// Token: 0x0600A2B8 RID: 41656 RVA: 0x003D23D4 File Offset: 0x003D05D4
 	public void Fill(T _value)
 	{
 		for (int i = 0; i < this.cells.Length; i++)
@@ -80,7 +80,7 @@ public class GridCompressedData<[IsUnmanaged] T> where T : struct, ValueType, IE
 		}
 	}
 
-	// Token: 0x0600A280 RID: 41600 RVA: 0x003CFD88 File Offset: 0x003CDF88
+	// Token: 0x0600A2B9 RID: 41657 RVA: 0x003D240C File Offset: 0x003D060C
 	public T GetValue(int _x, int _y)
 	{
 		int num = _x / this.cellSizeX + _y / this.cellSizeY * this.widthCells;
@@ -93,13 +93,13 @@ public class GridCompressedData<[IsUnmanaged] T> where T : struct, ValueType, IE
 		return array[num2];
 	}
 
-	// Token: 0x0600A281 RID: 41601 RVA: 0x003CFDE7 File Offset: 0x003CDFE7
+	// Token: 0x0600A2BA RID: 41658 RVA: 0x003D246B File Offset: 0x003D066B
 	public T GetValue(int _offs)
 	{
 		return this.GetValue(_offs % this.width, _offs / this.width);
 	}
 
-	// Token: 0x0600A282 RID: 41602 RVA: 0x003CFE00 File Offset: 0x003CE000
+	// Token: 0x0600A2BB RID: 41659 RVA: 0x003D2484 File Offset: 0x003D0684
 	public void CheckSameValue(int _cellIndex)
 	{
 		T[] array = this.cells[_cellIndex];
@@ -110,7 +110,7 @@ public class GridCompressedData<[IsUnmanaged] T> where T : struct, ValueType, IE
 		}
 	}
 
-	// Token: 0x0600A283 RID: 41603 RVA: 0x003CFE44 File Offset: 0x003CE044
+	// Token: 0x0600A2BC RID: 41660 RVA: 0x003D24C8 File Offset: 0x003D06C8
 	public void CheckSameValues()
 	{
 		for (int i = 0; i < this.sameValues.Length; i++)
@@ -119,7 +119,7 @@ public class GridCompressedData<[IsUnmanaged] T> where T : struct, ValueType, IE
 		}
 	}
 
-	// Token: 0x0600A284 RID: 41604 RVA: 0x003CFE6C File Offset: 0x003CE06C
+	// Token: 0x0600A2BD RID: 41661 RVA: 0x003D24F0 File Offset: 0x003D06F0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool CheckSameValue(T[] _cell)
 	{
@@ -134,7 +134,7 @@ public class GridCompressedData<[IsUnmanaged] T> where T : struct, ValueType, IE
 		return true;
 	}
 
-	// Token: 0x0600A285 RID: 41605 RVA: 0x003CFEA8 File Offset: 0x003CE0A8
+	// Token: 0x0600A2BE RID: 41662 RVA: 0x003D252C File Offset: 0x003D072C
 	public T[] ToArray()
 	{
 		T[] array = new T[this.widthCells * this.cellSizeX * this.heightCells * this.cellSizeY];
@@ -167,7 +167,7 @@ public class GridCompressedData<[IsUnmanaged] T> where T : struct, ValueType, IE
 		return array;
 	}
 
-	// Token: 0x0600A286 RID: 41606 RVA: 0x003CFFA4 File Offset: 0x003CE1A4
+	// Token: 0x0600A2BF RID: 41663 RVA: 0x003D2628 File Offset: 0x003D0828
 	public void FromArray(T[] _pixs)
 	{
 		if (_pixs.Length != this.width * this.height)
@@ -196,35 +196,35 @@ public class GridCompressedData<[IsUnmanaged] T> where T : struct, ValueType, IE
 		}
 	}
 
-	// Token: 0x0600A287 RID: 41607 RVA: 0x003D00A0 File Offset: 0x003CE2A0
+	// Token: 0x0600A2C0 RID: 41664 RVA: 0x003D2724 File Offset: 0x003D0924
 	public int EstimateOwnedBytes()
 	{
 		return 0 + MemoryTracker.GetSize<T>(this.sameValues) + MemoryTracker.GetSize<T>(this.cells);
 	}
 
-	// Token: 0x04007A40 RID: 31296
+	// Token: 0x04007A64 RID: 31332
 	[PublicizedFrom(EAccessModifier.Private)]
 	public T[][] cells;
 
-	// Token: 0x04007A41 RID: 31297
+	// Token: 0x04007A65 RID: 31333
 	[PublicizedFrom(EAccessModifier.Private)]
 	public T[] sameValues;
 
-	// Token: 0x04007A42 RID: 31298
+	// Token: 0x04007A66 RID: 31334
 	public int cellSizeX;
 
-	// Token: 0x04007A43 RID: 31299
+	// Token: 0x04007A67 RID: 31335
 	public int cellSizeY;
 
-	// Token: 0x04007A44 RID: 31300
+	// Token: 0x04007A68 RID: 31336
 	public int widthCells;
 
-	// Token: 0x04007A45 RID: 31301
+	// Token: 0x04007A69 RID: 31337
 	public int heightCells;
 
-	// Token: 0x04007A46 RID: 31302
+	// Token: 0x04007A6A RID: 31338
 	public int width;
 
-	// Token: 0x04007A47 RID: 31303
+	// Token: 0x04007A6B RID: 31339
 	public int height;
 }

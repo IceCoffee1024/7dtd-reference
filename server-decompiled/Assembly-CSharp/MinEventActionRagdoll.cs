@@ -4,11 +4,11 @@ using System.Xml.Linq;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020006E6 RID: 1766
+// Token: 0x020006E5 RID: 1765
 [Preserve]
 public class MinEventActionRagdoll : MinEventActionTargetedBase
 {
-	// Token: 0x06003697 RID: 13975 RVA: 0x00167C70 File Offset: 0x00165E70
+	// Token: 0x060036AF RID: 13999 RVA: 0x00168214 File Offset: 0x00166414
 	public override void Execute(MinEventParams _params)
 	{
 		DamageResponse damageResponse = DamageResponse.New(false);
@@ -52,7 +52,7 @@ public class MinEventActionRagdoll : MinEventActionTargetedBase
 		}
 	}
 
-	// Token: 0x06003698 RID: 13976 RVA: 0x00167DF4 File Offset: 0x00165FF4
+	// Token: 0x060036B0 RID: 14000 RVA: 0x00168398 File Offset: 0x00166598
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -91,27 +91,27 @@ public class MinEventActionRagdoll : MinEventActionTargetedBase
 		return flag;
 	}
 
-	// Token: 0x04002BE3 RID: 11235
+	// Token: 0x04002BEE RID: 11246
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float duration = 2.5f;
 
-	// Token: 0x04002BE4 RID: 11236
+	// Token: 0x04002BEF RID: 11247
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool cvarRef;
 
-	// Token: 0x04002BE5 RID: 11237
+	// Token: 0x04002BF0 RID: 11248
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string refCvarName = string.Empty;
 
-	// Token: 0x04002BE6 RID: 11238
+	// Token: 0x04002BF1 RID: 11249
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float force;
 
-	// Token: 0x04002BE7 RID: 11239
+	// Token: 0x04002BF2 RID: 11250
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float scaleY;
 
-	// Token: 0x04002BE8 RID: 11240
+	// Token: 0x04002BF3 RID: 11251
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float massScale;
 }

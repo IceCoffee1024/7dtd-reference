@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019BB RID: 6587
+	// Token: 0x020019CD RID: 6605
 	[Preserve]
 	public class ActionAddPartyToGroup : BaseAction
 	{
-		// Token: 0x0600CA4A RID: 51786 RVA: 0x0049CCB8 File Offset: 0x0049AEB8
+		// Token: 0x0600CABA RID: 51898 RVA: 0x0049FFA0 File Offset: 0x0049E1A0
 		public override BaseAction.ActionCompleteStates OnPerformAction()
 		{
 			EntityPlayer entityPlayer = base.Owner.Target as EntityPlayer;
@@ -43,7 +43,7 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CA4B RID: 51787 RVA: 0x0049CD90 File Offset: 0x0049AF90
+		// Token: 0x0600CABB RID: 51899 RVA: 0x004A0078 File Offset: 0x0049E278
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -53,7 +53,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseBool(ActionAddPartyToGroup.PropExcludeTwitchActive, ref this.excludeTwitchActive);
 		}
 
-		// Token: 0x0600CA4C RID: 51788 RVA: 0x0049CDE8 File Offset: 0x0049AFE8
+		// Token: 0x0600CABC RID: 51900 RVA: 0x004A00D0 File Offset: 0x0049E2D0
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -66,35 +66,35 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009853 RID: 38995
+		// Token: 0x040098BE RID: 39102
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string groupName = "";
 
-		// Token: 0x04009854 RID: 38996
+		// Token: 0x040098BF RID: 39103
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool twitchNegative = true;
 
-		// Token: 0x04009855 RID: 38997
+		// Token: 0x040098C0 RID: 39104
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool excludeTarget;
 
-		// Token: 0x04009856 RID: 38998
+		// Token: 0x040098C1 RID: 39105
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool excludeTwitchActive;
 
-		// Token: 0x04009857 RID: 38999
+		// Token: 0x040098C2 RID: 39106
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropGroupName = "group_name";
 
-		// Token: 0x04009858 RID: 39000
+		// Token: 0x040098C3 RID: 39107
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropTwitchNegative = "twitch_negative";
 
-		// Token: 0x04009859 RID: 39001
+		// Token: 0x040098C4 RID: 39108
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropExcludeTarget = "exclude_target";
 
-		// Token: 0x0400985A RID: 39002
+		// Token: 0x040098C5 RID: 39109
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropExcludeTwitchActive = "exclude_twitch_active";
 	}

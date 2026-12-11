@@ -1,14 +1,14 @@
 ﻿using System;
 
-// Token: 0x02000AEA RID: 2794
+// Token: 0x02000AEC RID: 2796
 public enum ProgressionCurrencyType : byte
 {
-	// Token: 0x040040E6 RID: 16614
+	// Token: 0x040040FA RID: 16634
 	None,
-	// Token: 0x040040E7 RID: 16615
+	// Token: 0x040040FB RID: 16635
 	XP,
-	// Token: 0x040040E8 RID: 16616
+	// Token: 0x040040FC RID: 16636
 	SP,
-	// Token: 0x040040E9 RID: 16617
+	// Token: 0x040040FD RID: 16637
 	CP
 }

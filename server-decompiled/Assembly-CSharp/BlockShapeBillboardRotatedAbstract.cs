@@ -3,7 +3,7 @@
 // Token: 0x020001A6 RID: 422
 public abstract class BlockShapeBillboardRotatedAbstract : BlockShapeRotatedAbstract
 {
-	// Token: 0x06000CB1 RID: 3249 RVA: 0x0004FDFB File Offset: 0x0004DFFB
+	// Token: 0x06000CBB RID: 3259 RVA: 0x0004FE73 File Offset: 0x0004E073
 	public BlockShapeBillboardRotatedAbstract()
 	{
 		this.IsSolidCube = false;
@@ -12,32 +12,32 @@ public abstract class BlockShapeBillboardRotatedAbstract : BlockShapeRotatedAbst
 		this.LightOpacity = 0;
 	}
 
-	// Token: 0x06000CB2 RID: 3250 RVA: 0x0004FE1F File Offset: 0x0004E01F
+	// Token: 0x06000CBC RID: 3260 RVA: 0x0004FE97 File Offset: 0x0004E097
 	public override void Init(Block _block)
 	{
 		base.Init(_block);
 		_block.IsDecoration = true;
 	}
 
-	// Token: 0x06000CB3 RID: 3251 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x06000CBD RID: 3261 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsRenderDecoration()
 	{
 		return true;
 	}
 
-	// Token: 0x06000CB4 RID: 3252 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06000CBE RID: 3262 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool isRenderFace(BlockValue _blockValue, BlockFace _face, BlockValue _adjBlockValue)
 	{
 		return false;
 	}
 
-	// Token: 0x06000CB5 RID: 3253 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06000CBF RID: 3263 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override int getFacesDrawnFullBitfield(BlockValue _blockValue)
 	{
 		return 0;
 	}
 
-	// Token: 0x06000CB6 RID: 3254 RVA: 0x0004FE30 File Offset: 0x0004E030
+	// Token: 0x06000CC0 RID: 3264 RVA: 0x0004FEA8 File Offset: 0x0004E0A8
 	public override BlockValue RotateY(bool _bLeft, BlockValue _blockValue, int _rotCount)
 	{
 		for (int i = 0; i < _rotCount; i++)

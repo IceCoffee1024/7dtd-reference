@@ -5,19 +5,19 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockLadder : Block
 {
-	// Token: 0x060007C2 RID: 1986 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x060007C7 RID: 1991 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsElevator()
 	{
 		return true;
 	}
 
-	// Token: 0x060007C3 RID: 1987 RVA: 0x00036DA8 File Offset: 0x00034FA8
+	// Token: 0x060007C8 RID: 1992 RVA: 0x00036D40 File Offset: 0x00034F40
 	public override bool IsElevator(int rotation)
 	{
 		return BlockLadder.climbableRotations[rotation] > 0;
 	}
 
-	// Token: 0x04000918 RID: 2328
+	// Token: 0x0400091A RID: 2330
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static byte[] climbableRotations = new byte[]
 	{

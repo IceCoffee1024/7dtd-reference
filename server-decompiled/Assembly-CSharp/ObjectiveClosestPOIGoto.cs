@@ -3,42 +3,42 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200099E RID: 2462
+// Token: 0x0200099F RID: 2463
 [Preserve]
 public class ObjectiveClosestPOIGoto : ObjectiveGoto
 {
-	// Token: 0x06004781 RID: 18305 RVA: 0x001C2CA3 File Offset: 0x001C0EA3
+	// Token: 0x060047A0 RID: 18336 RVA: 0x001C368B File Offset: 0x001C188B
 	public override void SetupObjective()
 	{
 		this.keyword = Localization.Get("ObjectiveRallyPointHeadTo", false, null);
 	}
 
-	// Token: 0x06004782 RID: 18306 RVA: 0x001C2CB7 File Offset: 0x001C0EB7
+	// Token: 0x060047A1 RID: 18337 RVA: 0x001C369F File Offset: 0x001C189F
 	public override void SetupDisplay()
 	{
 		base.Description = this.keyword;
 	}
 
-	// Token: 0x06004783 RID: 18307 RVA: 0x001C2CC5 File Offset: 0x001C0EC5
+	// Token: 0x060047A2 RID: 18338 RVA: 0x001C36AD File Offset: 0x001C18AD
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void SetupIcon()
 	{
 		this.icon = "ui_game_symbol_quest";
 	}
 
-	// Token: 0x06004784 RID: 18308 RVA: 0x001C2CD2 File Offset: 0x001C0ED2
+	// Token: 0x060047A3 RID: 18339 RVA: 0x001C36BA File Offset: 0x001C18BA
 	public override bool SetupPosition(EntityNPC ownerNPC = null, EntityPlayer player = null, List<Vector2> usedPOILocations = null, int entityIDforQuests = 1)
 	{
 		return this.GetPosition(ownerNPC, player, usedPOILocations, -1) != Vector3.zero;
 	}
 
-	// Token: 0x06004785 RID: 18309 RVA: 0x001C2CE8 File Offset: 0x001C0EE8
+	// Token: 0x060047A4 RID: 18340 RVA: 0x001C36D0 File Offset: 0x001C18D0
 	public override void SetPosition(Vector3 position, Vector3 size)
 	{
 		base.FinalizePoint(position, size);
 	}
 
-	// Token: 0x06004786 RID: 18310 RVA: 0x001C2CF4 File Offset: 0x001C0EF4
+	// Token: 0x060047A5 RID: 18341 RVA: 0x001C36DC File Offset: 0x001C18DC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override Vector3 GetPosition(EntityNPC ownerNPC = null, EntityPlayer entityPlayer = null, List<Vector2> usedPOILocations = null, int entityIDforQuests = -1)
 	{
@@ -90,7 +90,7 @@ public class ObjectiveClosestPOIGoto : ObjectiveGoto
 		return Vector3.zero;
 	}
 
-	// Token: 0x06004787 RID: 18311 RVA: 0x001C2FC7 File Offset: 0x001C11C7
+	// Token: 0x060047A6 RID: 18342 RVA: 0x001C39AF File Offset: 0x001C1BAF
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void UpdateState_WaitingForServer()
 	{
@@ -100,7 +100,7 @@ public class ObjectiveClosestPOIGoto : ObjectiveGoto
 		}
 	}
 
-	// Token: 0x06004788 RID: 18312 RVA: 0x001C2FD8 File Offset: 0x001C11D8
+	// Token: 0x060047A7 RID: 18343 RVA: 0x001C39C0 File Offset: 0x001C1BC0
 	public override BaseObjective Clone()
 	{
 		ObjectiveClosestPOIGoto objectiveClosestPOIGoto = new ObjectiveClosestPOIGoto();

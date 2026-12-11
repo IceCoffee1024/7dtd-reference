@@ -1,40 +1,40 @@
 ﻿using System;
 
-// Token: 0x02001040 RID: 4160
+// Token: 0x02001042 RID: 4162
 public class InGameService
 {
-	// Token: 0x17000F68 RID: 3944
-	// (get) Token: 0x060082EA RID: 33514 RVA: 0x0031D593 File Offset: 0x0031B793
-	// (set) Token: 0x060082EB RID: 33515 RVA: 0x0031D59B File Offset: 0x0031B79B
+	// Token: 0x17000F6B RID: 3947
+	// (get) Token: 0x06008310 RID: 33552 RVA: 0x0031EEBB File Offset: 0x0031D0BB
+	// (set) Token: 0x06008311 RID: 33553 RVA: 0x0031EEC3 File Offset: 0x0031D0C3
 	public InGameService.InGameServiceTypes ServiceType { get; set; }
 
-	// Token: 0x17000F69 RID: 3945
-	// (get) Token: 0x060082EC RID: 33516 RVA: 0x0031D5A4 File Offset: 0x0031B7A4
-	// (set) Token: 0x060082ED RID: 33517 RVA: 0x0031D5AC File Offset: 0x0031B7AC
+	// Token: 0x17000F6C RID: 3948
+	// (get) Token: 0x06008312 RID: 33554 RVA: 0x0031EECC File Offset: 0x0031D0CC
+	// (set) Token: 0x06008313 RID: 33555 RVA: 0x0031EED4 File Offset: 0x0031D0D4
 	public string Name { get; set; }
 
-	// Token: 0x17000F6A RID: 3946
-	// (get) Token: 0x060082EE RID: 33518 RVA: 0x0031D5B5 File Offset: 0x0031B7B5
-	// (set) Token: 0x060082EF RID: 33519 RVA: 0x0031D5BD File Offset: 0x0031B7BD
+	// Token: 0x17000F6D RID: 3949
+	// (get) Token: 0x06008314 RID: 33556 RVA: 0x0031EEDD File Offset: 0x0031D0DD
+	// (set) Token: 0x06008315 RID: 33557 RVA: 0x0031EEE5 File Offset: 0x0031D0E5
 	public string Description { get; set; }
 
-	// Token: 0x17000F6B RID: 3947
-	// (get) Token: 0x060082F0 RID: 33520 RVA: 0x0031D5C6 File Offset: 0x0031B7C6
-	// (set) Token: 0x060082F1 RID: 33521 RVA: 0x0031D5CE File Offset: 0x0031B7CE
+	// Token: 0x17000F6E RID: 3950
+	// (get) Token: 0x06008316 RID: 33558 RVA: 0x0031EEEE File Offset: 0x0031D0EE
+	// (set) Token: 0x06008317 RID: 33559 RVA: 0x0031EEF6 File Offset: 0x0031D0F6
 	public string Icon { get; set; }
 
-	// Token: 0x17000F6C RID: 3948
-	// (get) Token: 0x060082F2 RID: 33522 RVA: 0x0031D5D7 File Offset: 0x0031B7D7
-	// (set) Token: 0x060082F3 RID: 33523 RVA: 0x0031D5DF File Offset: 0x0031B7DF
+	// Token: 0x17000F6F RID: 3951
+	// (get) Token: 0x06008318 RID: 33560 RVA: 0x0031EEFF File Offset: 0x0031D0FF
+	// (set) Token: 0x06008319 RID: 33561 RVA: 0x0031EF07 File Offset: 0x0031D107
 	public int Price { get; set; }
 
-	// Token: 0x04006117 RID: 24855
+	// Token: 0x0400612C RID: 24876
 	public Action<bool> VisibleChangedHandler;
 
-	// Token: 0x02001041 RID: 4161
+	// Token: 0x02001043 RID: 4163
 	public enum InGameServiceTypes
 	{
-		// Token: 0x04006119 RID: 24857
+		// Token: 0x0400612E RID: 24878
 		VendingRent
 	}
 }

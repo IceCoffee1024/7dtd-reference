@@ -5,10 +5,10 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
 
-// Token: 0x02000A4F RID: 2639
+// Token: 0x02000A51 RID: 2641
 public sealed class SaveDataPrefsFile : ISaveDataPrefs
 {
-	// Token: 0x06004F13 RID: 20243 RVA: 0x001E3300 File Offset: 0x001E1500
+	// Token: 0x06004F35 RID: 20277 RVA: 0x001E3E78 File Offset: 0x001E2078
 	public SaveDataPrefsFile(string filePath)
 	{
 		foreach (PrefType prefType in EnumUtils.Values<PrefType>())
@@ -23,7 +23,7 @@ public sealed class SaveDataPrefsFile : ISaveDataPrefs
 		this.Load();
 	}
 
-	// Token: 0x06004F14 RID: 20244 RVA: 0x001E3398 File Offset: 0x001E1598
+	// Token: 0x06004F36 RID: 20278 RVA: 0x001E3F10 File Offset: 0x001E2110
 	[PublicizedFrom(EAccessModifier.Private)]
 	public unsafe static void Escape(TextWriter writer, ReadOnlySpan<char> raw, bool ignoreSeparator)
 	{
@@ -60,7 +60,7 @@ public sealed class SaveDataPrefsFile : ISaveDataPrefs
 		}
 	}
 
-	// Token: 0x06004F15 RID: 20245 RVA: 0x001E343C File Offset: 0x001E163C
+	// Token: 0x06004F37 RID: 20279 RVA: 0x001E3FB4 File Offset: 0x001E21B4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public unsafe static void Unescape(StringBuilder builder, ReadOnlySpan<char> escaped)
 	{
@@ -98,7 +98,7 @@ public sealed class SaveDataPrefsFile : ISaveDataPrefs
 		}
 	}
 
-	// Token: 0x06004F16 RID: 20246 RVA: 0x001E34DC File Offset: 0x001E16DC
+	// Token: 0x06004F38 RID: 20280 RVA: 0x001E4054 File Offset: 0x001E2254
 	[PublicizedFrom(EAccessModifier.Private)]
 	public unsafe static int IndexOfFirstUnescapedSeparator(ReadOnlySpan<char> search)
 	{
@@ -125,7 +125,7 @@ public sealed class SaveDataPrefsFile : ISaveDataPrefs
 		return -1;
 	}
 
-	// Token: 0x06004F17 RID: 20247 RVA: 0x001E352C File Offset: 0x001E172C
+	// Token: 0x06004F39 RID: 20281 RVA: 0x001E40A4 File Offset: 0x001E22A4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SaveInternal()
 	{
@@ -171,14 +171,13 @@ public sealed class SaveDataPrefsFile : ISaveDataPrefs
 				}
 				catch (IOException ex)
 				{
-					Log.Error("[SaveDataPrefsFile] Failed to Save: " + ex.Message);
-					Log.Exception(ex);
+					Log.Exception(ex, "[SaveDataPrefsFile] Failed to Save: " + ex.Message, "Engine.SaveData", new SdtdErrorCodes?(SdtdErrorCodes.FileWriteError));
 				}
 			}
 		}
 	}
 
-	// Token: 0x06004F18 RID: 20248 RVA: 0x001E36F0 File Offset: 0x001E18F0
+	// Token: 0x06004F3A RID: 20282 RVA: 0x001E4270 File Offset: 0x001E2470
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LoadInternal()
 	{
@@ -240,8 +239,7 @@ public sealed class SaveDataPrefsFile : ISaveDataPrefs
 				}
 				catch (IOException ex)
 				{
-					Log.Error("[SaveDataPrefsFile] Failed to Load: " + ex.Message);
-					Log.Exception(ex);
+					Log.Exception(ex, "[SaveDataPrefsFile] Failed to Load: " + ex.Message, "Engine.SaveData", new SdtdErrorCodes?(SdtdErrorCodes.FileReadError));
 					return;
 				}
 			}
@@ -249,7 +247,7 @@ public sealed class SaveDataPrefsFile : ISaveDataPrefs
 		}
 	}
 
-	// Token: 0x06004F19 RID: 20249 RVA: 0x001E3900 File Offset: 0x001E1B00
+	// Token: 0x06004F3B RID: 20283 RVA: 0x001E4488 File Offset: 0x001E2688
 	public float GetFloat(string key, float defaultValue)
 	{
 		object storageLock = this.m_storageLock;
@@ -263,7 +261,7 @@ public sealed class SaveDataPrefsFile : ISaveDataPrefs
 		return num;
 	}
 
-	// Token: 0x06004F1A RID: 20250 RVA: 0x001E395C File Offset: 0x001E1B5C
+	// Token: 0x06004F3C RID: 20284 RVA: 0x001E44E4 File Offset: 0x001E26E4
 	public void SetFloat(string key, float value)
 	{
 		object storageLock = this.m_storageLock;
@@ -288,7 +286,7 @@ public sealed class SaveDataPrefsFile : ISaveDataPrefs
 		}
 	}
 
-	// Token: 0x06004F1B RID: 20251 RVA: 0x001E39E4 File Offset: 0x001E1BE4
+	// Token: 0x06004F3D RID: 20285 RVA: 0x001E456C File Offset: 0x001E276C
 	public int GetInt(string key, int defaultValue)
 	{
 		object storageLock = this.m_storageLock;
@@ -302,7 +300,7 @@ public sealed class SaveDataPrefsFile : ISaveDataPrefs
 		return num;
 	}
 
-	// Token: 0x06004F1C RID: 20252 RVA: 0x001E3A40 File Offset: 0x001E1C40
+	// Token: 0x06004F3E RID: 20286 RVA: 0x001E45C8 File Offset: 0x001E27C8
 	public void SetInt(string key, int value)
 	{
 		object storageLock = this.m_storageLock;
@@ -327,7 +325,7 @@ public sealed class SaveDataPrefsFile : ISaveDataPrefs
 		}
 	}
 
-	// Token: 0x06004F1D RID: 20253 RVA: 0x001E3AC8 File Offset: 0x001E1CC8
+	// Token: 0x06004F3F RID: 20287 RVA: 0x001E4650 File Offset: 0x001E2850
 	public string GetString(string key, string defaultValue)
 	{
 		object storageLock = this.m_storageLock;
@@ -341,7 +339,7 @@ public sealed class SaveDataPrefsFile : ISaveDataPrefs
 		return text;
 	}
 
-	// Token: 0x06004F1E RID: 20254 RVA: 0x001E3B24 File Offset: 0x001E1D24
+	// Token: 0x06004F40 RID: 20288 RVA: 0x001E46AC File Offset: 0x001E28AC
 	public void SetString(string key, string value)
 	{
 		object storageLock = this.m_storageLock;
@@ -366,7 +364,7 @@ public sealed class SaveDataPrefsFile : ISaveDataPrefs
 		}
 	}
 
-	// Token: 0x06004F1F RID: 20255 RVA: 0x001E3BB0 File Offset: 0x001E1DB0
+	// Token: 0x06004F41 RID: 20289 RVA: 0x001E4738 File Offset: 0x001E2938
 	public bool HasKey(string key)
 	{
 		object storageLock = this.m_storageLock;
@@ -378,7 +376,7 @@ public sealed class SaveDataPrefsFile : ISaveDataPrefs
 		return flag2;
 	}
 
-	// Token: 0x06004F20 RID: 20256 RVA: 0x001E3BF8 File Offset: 0x001E1DF8
+	// Token: 0x06004F42 RID: 20290 RVA: 0x001E4780 File Offset: 0x001E2980
 	public void DeleteKey(string key)
 	{
 		object storageLock = this.m_storageLock;
@@ -388,7 +386,7 @@ public sealed class SaveDataPrefsFile : ISaveDataPrefs
 		}
 	}
 
-	// Token: 0x06004F21 RID: 20257 RVA: 0x001E3C40 File Offset: 0x001E1E40
+	// Token: 0x06004F43 RID: 20291 RVA: 0x001E47C8 File Offset: 0x001E29C8
 	public void DeleteAll()
 	{
 		object storageLock = this.m_storageLock;
@@ -398,20 +396,20 @@ public sealed class SaveDataPrefsFile : ISaveDataPrefs
 		}
 	}
 
-	// Token: 0x06004F22 RID: 20258 RVA: 0x001E3C88 File Offset: 0x001E1E88
+	// Token: 0x06004F44 RID: 20292 RVA: 0x001E4810 File Offset: 0x001E2A10
 	public void Save()
 	{
 		this.SaveInternal();
 	}
 
-	// Token: 0x06004F23 RID: 20259 RVA: 0x001E3C90 File Offset: 0x001E1E90
+	// Token: 0x06004F45 RID: 20293 RVA: 0x001E4818 File Offset: 0x001E2A18
 	public void Load()
 	{
 		this.LoadInternal();
 	}
 
-	// Token: 0x1700089B RID: 2203
-	// (get) Token: 0x06004F24 RID: 20260 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x1700089A RID: 2202
+	// (get) Token: 0x06004F46 RID: 20294 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public bool CanLoad
 	{
 		get
@@ -420,7 +418,7 @@ public sealed class SaveDataPrefsFile : ISaveDataPrefs
 		}
 	}
 
-	// Token: 0x04003D27 RID: 15655
+	// Token: 0x04003D3A RID: 15674
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Dictionary<char, char> EscapeMapping = new Dictionary<char, char>
 	{
@@ -431,11 +429,11 @@ public sealed class SaveDataPrefsFile : ISaveDataPrefs
 		{ '\\', '\\' }
 	};
 
-	// Token: 0x04003D28 RID: 15656
+	// Token: 0x04003D3B RID: 15675
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Dictionary<char, char> UnescapeMapping = SaveDataPrefsFile.EscapeMapping.ToDictionary<KeyValuePair<char, char>, char, char>((KeyValuePair<char, char> pair) => pair.Value, (KeyValuePair<char, char> pair) => pair.Key);
 
-	// Token: 0x04003D29 RID: 15657
+	// Token: 0x04003D3C RID: 15676
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Dictionary<PrefType, char> PrefTypeMapping = new Dictionary<PrefType, char>
 	{
@@ -453,62 +451,62 @@ public sealed class SaveDataPrefsFile : ISaveDataPrefs
 		}
 	};
 
-	// Token: 0x04003D2A RID: 15658
+	// Token: 0x04003D3D RID: 15677
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Dictionary<char, PrefType> PrefTypeUnmapping = SaveDataPrefsFile.PrefTypeMapping.ToDictionary<KeyValuePair<PrefType, char>, char, PrefType>((KeyValuePair<PrefType, char> kv) => kv.Value, (KeyValuePair<PrefType, char> kv) => kv.Key);
 
-	// Token: 0x04003D2B RID: 15659
+	// Token: 0x04003D3E RID: 15678
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const char KeyValueSeparator = '=';
 
-	// Token: 0x04003D2C RID: 15660
+	// Token: 0x04003D3F RID: 15679
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const char EscapePrefix = '\\';
 
-	// Token: 0x04003D2D RID: 15661
+	// Token: 0x04003D40 RID: 15680
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const char PrefTypeSeparator = ':';
 
-	// Token: 0x04003D2E RID: 15662
+	// Token: 0x04003D41 RID: 15681
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly string m_storageFilePath;
 
-	// Token: 0x04003D2F RID: 15663
+	// Token: 0x04003D42 RID: 15682
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<string, SaveDataPrefsFile.Pref> m_storage;
 
-	// Token: 0x04003D30 RID: 15664
+	// Token: 0x04003D43 RID: 15683
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly object m_storageLock = new object();
 
-	// Token: 0x04003D31 RID: 15665
+	// Token: 0x04003D44 RID: 15684
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool m_dirty;
 
-	// Token: 0x02000A50 RID: 2640
+	// Token: 0x02000A52 RID: 2642
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class Pref
 	{
-		// Token: 0x06004F26 RID: 20262 RVA: 0x001E3D63 File Offset: 0x001E1F63
+		// Token: 0x06004F48 RID: 20296 RVA: 0x001E48EB File Offset: 0x001E2AEB
 		public Pref(float value)
 		{
 			this.Set(value);
 		}
 
-		// Token: 0x06004F27 RID: 20263 RVA: 0x001E3D72 File Offset: 0x001E1F72
+		// Token: 0x06004F49 RID: 20297 RVA: 0x001E48FA File Offset: 0x001E2AFA
 		public Pref(int value)
 		{
 			this.Set(value);
 		}
 
-		// Token: 0x06004F28 RID: 20264 RVA: 0x001E3D81 File Offset: 0x001E1F81
+		// Token: 0x06004F4A RID: 20298 RVA: 0x001E4909 File Offset: 0x001E2B09
 		public Pref(string value)
 		{
 			this.Set(value);
 		}
 
-		// Token: 0x1700089C RID: 2204
-		// (get) Token: 0x06004F29 RID: 20265 RVA: 0x001E3D90 File Offset: 0x001E1F90
+		// Token: 0x1700089B RID: 2203
+		// (get) Token: 0x06004F4B RID: 20299 RVA: 0x001E4918 File Offset: 0x001E2B18
 		public PrefType Type
 		{
 			get
@@ -517,7 +515,7 @@ public sealed class SaveDataPrefsFile : ISaveDataPrefs
 			}
 		}
 
-		// Token: 0x06004F2A RID: 20266 RVA: 0x001E3D98 File Offset: 0x001E1F98
+		// Token: 0x06004F4C RID: 20300 RVA: 0x001E4920 File Offset: 0x001E2B20
 		public bool TryGet(out float value)
 		{
 			if (this.m_type != PrefType.Float)
@@ -529,7 +527,7 @@ public sealed class SaveDataPrefsFile : ISaveDataPrefs
 			return true;
 		}
 
-		// Token: 0x06004F2B RID: 20267 RVA: 0x001E3DB9 File Offset: 0x001E1FB9
+		// Token: 0x06004F4D RID: 20301 RVA: 0x001E4941 File Offset: 0x001E2B41
 		public bool TryGet(out int value)
 		{
 			if (this.m_type != PrefType.Int)
@@ -541,7 +539,7 @@ public sealed class SaveDataPrefsFile : ISaveDataPrefs
 			return true;
 		}
 
-		// Token: 0x06004F2C RID: 20268 RVA: 0x001E3DD7 File Offset: 0x001E1FD7
+		// Token: 0x06004F4E RID: 20302 RVA: 0x001E495F File Offset: 0x001E2B5F
 		public bool TryGet(out string value)
 		{
 			if (this.m_type != PrefType.String)
@@ -553,7 +551,7 @@ public sealed class SaveDataPrefsFile : ISaveDataPrefs
 			return true;
 		}
 
-		// Token: 0x06004F2D RID: 20269 RVA: 0x001E3DF5 File Offset: 0x001E1FF5
+		// Token: 0x06004F4F RID: 20303 RVA: 0x001E497D File Offset: 0x001E2B7D
 		public void Set(float value)
 		{
 			this.m_type = PrefType.Float;
@@ -561,7 +559,7 @@ public sealed class SaveDataPrefsFile : ISaveDataPrefs
 			this.m_refs.String = null;
 		}
 
-		// Token: 0x06004F2E RID: 20270 RVA: 0x001E3E16 File Offset: 0x001E2016
+		// Token: 0x06004F50 RID: 20304 RVA: 0x001E499E File Offset: 0x001E2B9E
 		public void Set(int value)
 		{
 			this.m_type = PrefType.Int;
@@ -569,7 +567,7 @@ public sealed class SaveDataPrefsFile : ISaveDataPrefs
 			this.m_refs.String = null;
 		}
 
-		// Token: 0x06004F2F RID: 20271 RVA: 0x001E3E37 File Offset: 0x001E2037
+		// Token: 0x06004F51 RID: 20305 RVA: 0x001E49BF File Offset: 0x001E2BBF
 		public void Set(string value)
 		{
 			this.m_type = PrefType.String;
@@ -577,7 +575,7 @@ public sealed class SaveDataPrefsFile : ISaveDataPrefs
 			this.m_values.Int = 0;
 		}
 
-		// Token: 0x06004F30 RID: 20272 RVA: 0x001E3E58 File Offset: 0x001E2058
+		// Token: 0x06004F52 RID: 20306 RVA: 0x001E49E0 File Offset: 0x001E2BE0
 		public bool TryToString(out string stringRepresentation)
 		{
 			char c;
@@ -605,7 +603,7 @@ public sealed class SaveDataPrefsFile : ISaveDataPrefs
 			}
 		}
 
-		// Token: 0x06004F31 RID: 20273 RVA: 0x001E3F58 File Offset: 0x001E2158
+		// Token: 0x06004F53 RID: 20307 RVA: 0x001E4AE0 File Offset: 0x001E2CE0
 		public unsafe static bool TryParse(ReadOnlySpan<char> stringRepresentation, out SaveDataPrefsFile.Pref pref)
 		{
 			if (stringRepresentation.Length < 2 || *stringRepresentation[1] != 58)
@@ -655,38 +653,38 @@ public sealed class SaveDataPrefsFile : ISaveDataPrefs
 			}
 		}
 
-		// Token: 0x04003D32 RID: 15666
+		// Token: 0x04003D45 RID: 15685
 		[PublicizedFrom(EAccessModifier.Private)]
 		public PrefType m_type;
 
-		// Token: 0x04003D33 RID: 15667
+		// Token: 0x04003D46 RID: 15686
 		[PublicizedFrom(EAccessModifier.Private)]
 		public SaveDataPrefsFile.Pref.PrefValues m_values;
 
-		// Token: 0x04003D34 RID: 15668
+		// Token: 0x04003D47 RID: 15687
 		[PublicizedFrom(EAccessModifier.Private)]
 		public SaveDataPrefsFile.Pref.PrefRefs m_refs;
 
-		// Token: 0x02000A51 RID: 2641
+		// Token: 0x02000A53 RID: 2643
 		[PublicizedFrom(EAccessModifier.Private)]
 		[StructLayout(LayoutKind.Explicit)]
 		public struct PrefValues
 		{
-			// Token: 0x04003D35 RID: 15669
+			// Token: 0x04003D48 RID: 15688
 			[FieldOffset(0)]
 			public float Float;
 
-			// Token: 0x04003D36 RID: 15670
+			// Token: 0x04003D49 RID: 15689
 			[FieldOffset(0)]
 			public int Int;
 		}
 
-		// Token: 0x02000A52 RID: 2642
+		// Token: 0x02000A54 RID: 2644
 		[PublicizedFrom(EAccessModifier.Private)]
 		[StructLayout(LayoutKind.Explicit)]
 		public struct PrefRefs
 		{
-			// Token: 0x04003D37 RID: 15671
+			// Token: 0x04003D4A RID: 15690
 			[FieldOffset(0)]
 			public string String;
 		}

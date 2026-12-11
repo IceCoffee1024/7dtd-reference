@@ -4,11 +4,11 @@ using Audio;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020005A2 RID: 1442
+// Token: 0x020005A1 RID: 1441
 [Preserve]
 public class ItemActionCatapult : ItemActionLauncher
 {
-	// Token: 0x06002F62 RID: 12130 RVA: 0x0012BE78 File Offset: 0x0012A078
+	// Token: 0x06002F75 RID: 12149 RVA: 0x0012C310 File Offset: 0x0012A510
 	public ItemActionCatapult()
 	{
 		Texture2D texture2D = new Texture2D(1, 1);
@@ -18,7 +18,7 @@ public class ItemActionCatapult : ItemActionLauncher
 		this.progressBarStyle.normal.background = texture2D;
 	}
 
-	// Token: 0x06002F63 RID: 12131 RVA: 0x0012BED8 File Offset: 0x0012A0D8
+	// Token: 0x06002F76 RID: 12150 RVA: 0x0012C370 File Offset: 0x0012A570
 	public override void ReadFrom(DynamicProperties _props)
 	{
 		base.ReadFrom(_props);
@@ -32,7 +32,7 @@ public class ItemActionCatapult : ItemActionLauncher
 		}
 	}
 
-	// Token: 0x06002F64 RID: 12132 RVA: 0x0012BF3C File Offset: 0x0012A13C
+	// Token: 0x06002F77 RID: 12151 RVA: 0x0012C3D4 File Offset: 0x0012A5D4
 	public override void OnModificationsChanged(ItemActionData _data)
 	{
 		base.OnModificationsChanged(_data);
@@ -47,13 +47,13 @@ public class ItemActionCatapult : ItemActionLauncher
 		((ItemActionCatapult.ItemActionDataCatapult)_data).m_MaxStrainTime = 60f / EffectManager.GetValue(PassiveEffects.RoundsPerMinute, _data.invData.itemValue, ((ItemActionCatapult.ItemActionDataCatapult)_data).m_MaxStrainTime, _data.invData.holdingEntity, null, default(FastTags<TagGroup.Global>), true, true, true, true, true, 1, true, false);
 	}
 
-	// Token: 0x06002F65 RID: 12133 RVA: 0x0012C026 File Offset: 0x0012A226
+	// Token: 0x06002F78 RID: 12152 RVA: 0x0012C4BE File Offset: 0x0012A6BE
 	public override ItemActionData CreateModifierData(ItemInventoryData _invData, int _indexInEntityOfAction)
 	{
 		return new ItemActionCatapult.ItemActionDataCatapult(_invData, _indexInEntityOfAction);
 	}
 
-	// Token: 0x06002F66 RID: 12134 RVA: 0x0012C030 File Offset: 0x0012A230
+	// Token: 0x06002F79 RID: 12153 RVA: 0x0012C4C8 File Offset: 0x0012A6C8
 	public override void OnScreenOverlay(ItemActionData _actionData)
 	{
 		ItemActionCatapult.ItemActionDataCatapult itemActionDataCatapult = (ItemActionCatapult.ItemActionDataCatapult)_actionData;
@@ -71,7 +71,7 @@ public class ItemActionCatapult : ItemActionLauncher
 		}
 	}
 
-	// Token: 0x06002F67 RID: 12135 RVA: 0x0012C09C File Offset: 0x0012A29C
+	// Token: 0x06002F7A RID: 12154 RVA: 0x0012C534 File Offset: 0x0012A734
 	public override void ExecuteAction(ItemActionData _actionData, bool _bReleased)
 	{
 		ItemActionCatapult.ItemActionDataCatapult itemActionDataCatapult = (ItemActionCatapult.ItemActionDataCatapult)_actionData;
@@ -132,7 +132,7 @@ public class ItemActionCatapult : ItemActionLauncher
 		base.ExecuteAction(_actionData, true);
 	}
 
-	// Token: 0x06002F68 RID: 12136 RVA: 0x0012C274 File Offset: 0x0012A474
+	// Token: 0x06002F7B RID: 12155 RVA: 0x0012C70C File Offset: 0x0012A90C
 	public override void OnHoldingUpdate(ItemActionData _actionData)
 	{
 		base.OnHoldingUpdate(_actionData);
@@ -147,7 +147,7 @@ public class ItemActionCatapult : ItemActionLauncher
 		}
 	}
 
-	// Token: 0x06002F69 RID: 12137 RVA: 0x0012C2B4 File Offset: 0x0012A4B4
+	// Token: 0x06002F7C RID: 12156 RVA: 0x0012C74C File Offset: 0x0012A94C
 	public override void StopHolding(ItemActionData _data)
 	{
 		base.StopHolding(_data);
@@ -161,7 +161,7 @@ public class ItemActionCatapult : ItemActionLauncher
 		}
 	}
 
-	// Token: 0x06002F6A RID: 12138 RVA: 0x0012C308 File Offset: 0x0012A508
+	// Token: 0x06002F7D RID: 12157 RVA: 0x0012C7A0 File Offset: 0x0012A9A0
 	public override void CancelAction(ItemActionData _actionData)
 	{
 		ItemActionCatapult.ItemActionDataCatapult itemActionDataCatapult = (ItemActionCatapult.ItemActionDataCatapult)_actionData;
@@ -184,7 +184,7 @@ public class ItemActionCatapult : ItemActionLauncher
 		}
 	}
 
-	// Token: 0x06002F6B RID: 12139 RVA: 0x0012C3C4 File Offset: 0x0012A5C4
+	// Token: 0x06002F7E RID: 12158 RVA: 0x0012C85C File Offset: 0x0012AA5C
 	public override void ReloadGun(ItemActionData _actionData)
 	{
 		ItemActionCatapult.ItemActionDataCatapult itemActionDataCatapult = (ItemActionCatapult.ItemActionDataCatapult)_actionData;
@@ -199,7 +199,7 @@ public class ItemActionCatapult : ItemActionLauncher
 		}
 	}
 
-	// Token: 0x06002F6C RID: 12140 RVA: 0x0012C41C File Offset: 0x0012A61C
+	// Token: 0x06002F7F RID: 12159 RVA: 0x0012C8B4 File Offset: 0x0012AAB4
 	public float GetStrainPercent(ItemActionData _actionData)
 	{
 		ItemActionLauncher.ItemActionDataLauncher itemActionDataLauncher = _actionData as ItemActionLauncher.ItemActionDataLauncher;
@@ -210,7 +210,7 @@ public class ItemActionCatapult : ItemActionLauncher
 		return 0f;
 	}
 
-	// Token: 0x06002F6D RID: 12141 RVA: 0x0012C440 File Offset: 0x0012A640
+	// Token: 0x06002F80 RID: 12160 RVA: 0x0012C8D8 File Offset: 0x0012AAD8
 	public override bool CanReload(ItemActionData _actionData)
 	{
 		ItemActionCatapult.ItemActionDataCatapult itemActionDataCatapult = (ItemActionCatapult.ItemActionDataCatapult)_actionData;
@@ -221,38 +221,38 @@ public class ItemActionCatapult : ItemActionLauncher
 		return base.CanReload(_actionData);
 	}
 
-	// Token: 0x04002494 RID: 9364
+	// Token: 0x0400249C RID: 9372
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GUIStyle progressBarStyle;
 
-	// Token: 0x04002495 RID: 9365
+	// Token: 0x0400249D RID: 9373
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string soundDraw;
 
-	// Token: 0x04002496 RID: 9366
+	// Token: 0x0400249E RID: 9374
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string soundCancel;
 
-	// Token: 0x020005A3 RID: 1443
+	// Token: 0x020005A2 RID: 1442
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public class ItemActionDataCatapult : ItemActionLauncher.ItemActionDataLauncher
 	{
-		// Token: 0x06002F6E RID: 12142 RVA: 0x0012C46D File Offset: 0x0012A66D
+		// Token: 0x06002F81 RID: 12161 RVA: 0x0012C905 File Offset: 0x0012AB05
 		public ItemActionDataCatapult(ItemInventoryData _invData, int _indexInEntityOfAction)
 			: base(_invData, _indexInEntityOfAction)
 		{
 		}
 
-		// Token: 0x04002497 RID: 9367
+		// Token: 0x0400249F RID: 9375
 		public bool m_bActivated;
 
-		// Token: 0x04002498 RID: 9368
+		// Token: 0x040024A0 RID: 9376
 		public bool m_bCanceled;
 
-		// Token: 0x04002499 RID: 9369
+		// Token: 0x040024A1 RID: 9377
 		public float m_ActivateTime;
 
-		// Token: 0x0400249A RID: 9370
+		// Token: 0x040024A2 RID: 9378
 		public float m_MaxStrainTime;
 	}
 }

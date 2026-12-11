@@ -1,20 +1,20 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000988 RID: 2440
+// Token: 0x02000989 RID: 2441
 [Preserve]
 public class RestorePowerQuestData : BaseQuestData
 {
-	// Token: 0x1700079C RID: 1948
-	// (get) Token: 0x060046A3 RID: 18083 RVA: 0x001C0575 File Offset: 0x001BE775
-	// (set) Token: 0x060046A4 RID: 18084 RVA: 0x001C057D File Offset: 0x001BE77D
+	// Token: 0x1700079B RID: 1947
+	// (get) Token: 0x060046C2 RID: 18114 RVA: 0x001C0F5D File Offset: 0x001BF15D
+	// (set) Token: 0x060046C3 RID: 18115 RVA: 0x001C0F65 File Offset: 0x001BF165
 	public Vector3i PrefabPosition
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x060046A5 RID: 18085 RVA: 0x001C0586 File Offset: 0x001BE786
+	// Token: 0x060046C4 RID: 18116 RVA: 0x001C0F6E File Offset: 0x001BF16E
 	public RestorePowerQuestData(int _questCode, int _entityID, Vector3i _position, string _completeEvent)
 	{
 		this.CompleteEvent = _completeEvent;
@@ -23,20 +23,20 @@ public class RestorePowerQuestData : BaseQuestData
 		this.PrefabPosition = _position;
 	}
 
-	// Token: 0x060046A6 RID: 18086 RVA: 0x001C05BB File Offset: 0x001BE7BB
+	// Token: 0x060046C5 RID: 18117 RVA: 0x001C0FA3 File Offset: 0x001BF1A3
 	public void UpdatePosition(Vector3i _pos)
 	{
 		this.PrefabPosition = _pos;
 	}
 
-	// Token: 0x060046A7 RID: 18087 RVA: 0x001C05C4 File Offset: 0x001BE7C4
+	// Token: 0x060046C6 RID: 18118 RVA: 0x001C0FAC File Offset: 0x001BF1AC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void RemoveFromDictionary()
 	{
 		QuestEventManager.Current.BlockActivateQuestDictionary.Remove(this.questCode);
 	}
 
-	// Token: 0x060046A8 RID: 18088 RVA: 0x001C05DC File Offset: 0x001BE7DC
+	// Token: 0x060046C7 RID: 18119 RVA: 0x001C0FC4 File Offset: 0x001BF1C4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnRemove(EntityPlayer player)
 	{
@@ -46,6 +46,6 @@ public class RestorePowerQuestData : BaseQuestData
 		}
 	}
 
-	// Token: 0x0400390E RID: 14606
+	// Token: 0x04003920 RID: 14624
 	public string CompleteEvent = "";
 }

@@ -3,11 +3,11 @@ using Audio;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000D7E RID: 3454
+// Token: 0x02000D7F RID: 3455
 [Preserve]
 public class ItemActionEntrySell : BaseItemActionEntry
 {
-	// Token: 0x06006854 RID: 26708 RVA: 0x00296674 File Offset: 0x00294874
+	// Token: 0x06006876 RID: 26742 RVA: 0x00297AE8 File Offset: 0x00295CE8
 	public ItemActionEntrySell(XUiController _controller)
 		: base(_controller, "OVERRIDDEN BELOW", "OVERRIDDEN BELOW", BaseItemActionEntry.GamepadShortCut.None, "", "ui/ui_denied")
 	{
@@ -33,7 +33,7 @@ public class ItemActionEntrySell : BaseItemActionEntry
 		base.IconName = "ui_game_symbol_coin";
 	}
 
-	// Token: 0x06006855 RID: 26709 RVA: 0x00296740 File Offset: 0x00294940
+	// Token: 0x06006877 RID: 26743 RVA: 0x00297BB4 File Offset: 0x00295DB4
 	public override void RefreshEnabled()
 	{
 		IItemStackController itemStackController = (IItemStackController)base.ItemController;
@@ -71,7 +71,7 @@ public class ItemActionEntrySell : BaseItemActionEntry
 		base.Enabled = this.state == ItemActionEntrySell.StateTypes.Normal;
 	}
 
-	// Token: 0x06006856 RID: 26710 RVA: 0x00296894 File Offset: 0x00294A94
+	// Token: 0x06006878 RID: 26744 RVA: 0x00297D08 File Offset: 0x00295F08
 	public override void OnDisabledActivate()
 	{
 		EntityPlayerLocal entityPlayer = base.ItemController.xui.playerUI.entityPlayer;
@@ -95,7 +95,7 @@ public class ItemActionEntrySell : BaseItemActionEntry
 		Manager.PlayInsidePlayerHead("ui_denied", -1, 0f, false, false);
 	}
 
-	// Token: 0x06006857 RID: 26711 RVA: 0x00296940 File Offset: 0x00294B40
+	// Token: 0x06006879 RID: 26745 RVA: 0x00297DB4 File Offset: 0x00295FB4
 	public override void OnActivated()
 	{
 		TraderData traderData = base.ItemController.xui.Trader.TraderData;
@@ -261,29 +261,29 @@ public class ItemActionEntrySell : BaseItemActionEntry
 		}
 	}
 
-	// Token: 0x04005066 RID: 20582
+	// Token: 0x04005079 RID: 20601
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly bool isOwner;
 
-	// Token: 0x04005067 RID: 20583
+	// Token: 0x0400507A RID: 20602
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemActionEntrySell.StateTypes state;
 
-	// Token: 0x02000D7F RID: 3455
+	// Token: 0x02000D80 RID: 3456
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum StateTypes
 	{
-		// Token: 0x04005069 RID: 20585
+		// Token: 0x0400507C RID: 20604
 		Normal,
-		// Token: 0x0400506A RID: 20586
+		// Token: 0x0400507D RID: 20605
 		ItemNotSellable,
-		// Token: 0x0400506B RID: 20587
+		// Token: 0x0400507E RID: 20606
 		ItemNotSellableVending,
-		// Token: 0x0400506C RID: 20588
+		// Token: 0x0400507F RID: 20607
 		PriceTooLow,
-		// Token: 0x0400506D RID: 20589
+		// Token: 0x04005080 RID: 20608
 		NotEnoughItems,
-		// Token: 0x0400506E RID: 20590
+		// Token: 0x04005081 RID: 20609
 		NotBundleSize
 	}
 }

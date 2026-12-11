@@ -5,13 +5,13 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockRallyMarker : Block
 {
-	// Token: 0x0600091A RID: 2330 RVA: 0x0003F640 File Offset: 0x0003D840
+	// Token: 0x0600091F RID: 2335 RVA: 0x0003F5D8 File Offset: 0x0003D7D8
 	public BlockRallyMarker()
 	{
 		this.StabilityIgnore = true;
 	}
 
-	// Token: 0x0600091B RID: 2331 RVA: 0x0003F680 File Offset: 0x0003D880
+	// Token: 0x06000920 RID: 2336 RVA: 0x0003F618 File Offset: 0x0003D818
 	public override string GetActivationText(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		PlayerActionsLocal playerInput = ((EntityPlayerLocal)_entityFocusing).playerInput;
@@ -25,7 +25,7 @@ public class BlockRallyMarker : Block
 		return string.Empty;
 	}
 
-	// Token: 0x0600091C RID: 2332 RVA: 0x0003F72C File Offset: 0x0003D92C
+	// Token: 0x06000921 RID: 2337 RVA: 0x0003F6C4 File Offset: 0x0003D8C4
 	public override bool OnBlockActivated(string _commandName, WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityPlayerLocal _player)
 	{
 		if (_commandName == "activate")
@@ -40,20 +40,20 @@ public class BlockRallyMarker : Block
 		return false;
 	}
 
-	// Token: 0x0600091D RID: 2333 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x06000922 RID: 2338 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool HasBlockActivationCommands(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		return true;
 	}
 
-	// Token: 0x0600091E RID: 2334 RVA: 0x0003F786 File Offset: 0x0003D986
+	// Token: 0x06000923 RID: 2339 RVA: 0x0003F71E File Offset: 0x0003D91E
 	public override BlockActivationCommand[] GetBlockActivationCommands(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		this.cmds[0].enabled = true;
 		return this.cmds;
 	}
 
-	// Token: 0x0600091F RID: 2335 RVA: 0x0003F7A0 File Offset: 0x0003D9A0
+	// Token: 0x06000924 RID: 2340 RVA: 0x0003F738 File Offset: 0x0003D938
 	public override void OnBlockLoaded(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		base.OnBlockLoaded(_world, _blockPos, _blockValue);
@@ -77,14 +77,14 @@ public class BlockRallyMarker : Block
 		});
 	}
 
-	// Token: 0x06000920 RID: 2336 RVA: 0x0003F7F2 File Offset: 0x0003D9F2
+	// Token: 0x06000925 RID: 2341 RVA: 0x0003F78A File Offset: 0x0003D98A
 	public override void OnBlockEntityTransformAfterActivated(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, BlockEntityData _ebcd)
 	{
 		base.OnBlockEntityTransformAfterActivated(_world, _blockPos, _blockValue, _ebcd);
 		_world.IsEditor();
 	}
 
-	// Token: 0x040009A4 RID: 2468
+	// Token: 0x040009A6 RID: 2470
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new BlockActivationCommand[] cmds = new BlockActivationCommand[]
 	{

@@ -6,12 +6,12 @@ using UnityEngine;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A34 RID: 6708
+	// Token: 0x02001A46 RID: 6726
 	public class BaseAction
 	{
-		// Token: 0x1700199B RID: 6555
-		// (get) Token: 0x0600CC61 RID: 52321 RVA: 0x004A924F File Offset: 0x004A744F
-		// (set) Token: 0x0600CC62 RID: 52322 RVA: 0x004A9258 File Offset: 0x004A7458
+		// Token: 0x170019B1 RID: 6577
+		// (get) Token: 0x0600CCD1 RID: 52433 RVA: 0x004AC587 File Offset: 0x004AA787
+		// (set) Token: 0x0600CCD2 RID: 52434 RVA: 0x004AC590 File Offset: 0x004AA790
 		public GameEventActionSequence Owner
 		{
 			get
@@ -31,7 +31,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CC63 RID: 52323 RVA: 0x004A929C File Offset: 0x004A749C
+		// Token: 0x0600CCD3 RID: 52435 RVA: 0x004AC5D4 File Offset: 0x004AA7D4
 		public static BaseAction FindKey(string key)
 		{
 			BaseAction baseAction = null;
@@ -42,7 +42,7 @@ namespace GameEvent.SequenceActions
 			return baseAction;
 		}
 
-		// Token: 0x0600CC64 RID: 52324 RVA: 0x004A92C0 File Offset: 0x004A74C0
+		// Token: 0x0600CCD4 RID: 52436 RVA: 0x004AC5F8 File Offset: 0x004AA7F8
 		public virtual void SetActionKeyData(int _actionIndex, BaseAction _parent, string prefix = "")
 		{
 			if (_parent != null)
@@ -56,14 +56,14 @@ namespace GameEvent.SequenceActions
 			BaseAction.sLookupByKey[this.actionKey] = this;
 		}
 
-		// Token: 0x0600CC65 RID: 52325 RVA: 0x004A9313 File Offset: 0x004A7513
+		// Token: 0x0600CCD5 RID: 52437 RVA: 0x004AC64B File Offset: 0x004AA84B
 		public string GetActionKey()
 		{
 			return this.actionKey;
 		}
 
-		// Token: 0x1700199C RID: 6556
-		// (get) Token: 0x0600CC66 RID: 52326 RVA: 0x00020119 File Offset: 0x0001E319
+		// Token: 0x170019B2 RID: 6578
+		// (get) Token: 0x0600CCD6 RID: 52438 RVA: 0x0001FF61 File Offset: 0x0001E161
 		public virtual bool UseRequirements
 		{
 			get
@@ -72,37 +72,37 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CC67 RID: 52327 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600CCD7 RID: 52439 RVA: 0x000027FC File Offset: 0x000009FC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual void OnInit()
 		{
 		}
 
-		// Token: 0x0600CC68 RID: 52328 RVA: 0x004A931B File Offset: 0x004A751B
+		// Token: 0x0600CCD8 RID: 52440 RVA: 0x004AC653 File Offset: 0x004AA853
 		public void Init()
 		{
 			this.OnInit();
 			this.IsComplete = false;
 		}
 
-		// Token: 0x0600CC69 RID: 52329 RVA: 0x00020119 File Offset: 0x0001E319
+		// Token: 0x0600CCD9 RID: 52441 RVA: 0x0001FF61 File Offset: 0x0001E161
 		public virtual bool CanPerform(Entity target)
 		{
 			return true;
 		}
 
-		// Token: 0x0600CC6A RID: 52330 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600CCDA RID: 52442 RVA: 0x000027FC File Offset: 0x000009FC
 		public virtual void OnClientPerform(Entity target)
 		{
 		}
 
-		// Token: 0x0600CC6B RID: 52331 RVA: 0x00020119 File Offset: 0x0001E319
+		// Token: 0x0600CCDB RID: 52443 RVA: 0x0001FF61 File Offset: 0x0001E161
 		public virtual BaseAction.ActionCompleteStates OnPerformAction()
 		{
 			return BaseAction.ActionCompleteStates.InCompleteRefund;
 		}
 
-		// Token: 0x0600CC6C RID: 52332 RVA: 0x004A932C File Offset: 0x004A752C
+		// Token: 0x0600CCDC RID: 52444 RVA: 0x004AC664 File Offset: 0x004AA864
 		public BaseAction.ActionCompleteStates PerformAction()
 		{
 			if (this.UseRequirements && this.Requirements != null)
@@ -119,20 +119,20 @@ namespace GameEvent.SequenceActions
 			return this.OnPerformAction();
 		}
 
-		// Token: 0x0600CC6D RID: 52333 RVA: 0x004A939C File Offset: 0x004A759C
+		// Token: 0x0600CCDD RID: 52445 RVA: 0x004AC6D4 File Offset: 0x004AA8D4
 		public void Reset()
 		{
 			this.IsComplete = false;
 			this.OnReset();
 		}
 
-		// Token: 0x0600CC6E RID: 52334 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600CCDE RID: 52446 RVA: 0x000027FC File Offset: 0x000009FC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual void OnReset()
 		{
 		}
 
-		// Token: 0x0600CC6F RID: 52335 RVA: 0x004A93AC File Offset: 0x004A75AC
+		// Token: 0x0600CCDF RID: 52447 RVA: 0x004AC6E4 File Offset: 0x004AA8E4
 		public virtual void ParseProperties(DynamicProperties properties)
 		{
 			this.Properties = properties;
@@ -143,7 +143,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseBool(BaseAction.PropIgnoreRefund, ref this.IgnoreRefund);
 		}
 
-		// Token: 0x0600CC70 RID: 52336 RVA: 0x004A9410 File Offset: 0x004A7610
+		// Token: 0x0600CCE0 RID: 52448 RVA: 0x004AC748 File Offset: 0x004AA948
 		public virtual void HandleTemplateInit(GameEventActionSequence seq)
 		{
 			seq.HandleVariablesForProperties(this.Properties);
@@ -167,7 +167,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CC71 RID: 52337 RVA: 0x004A94C5 File Offset: 0x004A76C5
+		// Token: 0x0600CCE1 RID: 52449 RVA: 0x004AC7FD File Offset: 0x004AA9FD
 		public void AddRequirement(BaseRequirement req)
 		{
 			if (this.Requirements == null)
@@ -178,7 +178,7 @@ namespace GameEvent.SequenceActions
 			this.Requirements.Add(req);
 		}
 
-		// Token: 0x0600CC72 RID: 52338 RVA: 0x004A94F4 File Offset: 0x004A76F4
+		// Token: 0x0600CCE2 RID: 52450 RVA: 0x004AC82C File Offset: 0x004AAA2C
 		public virtual BaseAction Clone()
 		{
 			BaseAction baseAction = this.CloneChildSettings();
@@ -203,14 +203,14 @@ namespace GameEvent.SequenceActions
 			return baseAction;
 		}
 
-		// Token: 0x0600CC73 RID: 52339 RVA: 0x000200DA File Offset: 0x0001E2DA
+		// Token: 0x0600CCE3 RID: 52451 RVA: 0x0001FF22 File Offset: 0x0001E122
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual BaseAction CloneChildSettings()
 		{
 			return null;
 		}
 
-		// Token: 0x0600CC74 RID: 52340 RVA: 0x004A95A6 File Offset: 0x004A77A6
+		// Token: 0x0600CCE4 RID: 52452 RVA: 0x004AC8DE File Offset: 0x004AAADE
 		public IEnumerator TeleportEntity(Entity entity, Vector3 position, float teleportDelay)
 		{
 			yield return new WaitForSeconds(teleportDelay);
@@ -239,14 +239,14 @@ namespace GameEvent.SequenceActions
 			yield break;
 		}
 
-		// Token: 0x0600CC75 RID: 52341 RVA: 0x000149AE File Offset: 0x00012BAE
+		// Token: 0x0600CCE5 RID: 52453 RVA: 0x000147E2 File Offset: 0x000129E2
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual string ParseTextElement(string element)
 		{
 			return element;
 		}
 
-		// Token: 0x0600CC76 RID: 52342 RVA: 0x004A95C4 File Offset: 0x004A77C4
+		// Token: 0x0600CCE6 RID: 52454 RVA: 0x004AC8FC File Offset: 0x004AAAFC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string GetTextWithElements(string text)
 		{
@@ -281,7 +281,7 @@ namespace GameEvent.SequenceActions
 			return text;
 		}
 
-		// Token: 0x0600CC77 RID: 52343 RVA: 0x004A969C File Offset: 0x004A789C
+		// Token: 0x0600CCE7 RID: 52455 RVA: 0x004AC9D4 File Offset: 0x004AABD4
 		public virtual BaseAction HandleAssignFrom(GameEventActionSequence newSeq, GameEventActionSequence oldSeq)
 		{
 			BaseAction baseAction = this.Clone();
@@ -307,65 +307,65 @@ namespace GameEvent.SequenceActions
 			return baseAction;
 		}
 
-		// Token: 0x04009AF1 RID: 39665
+		// Token: 0x04009B5C RID: 39772
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static Dictionary<string, BaseAction> sLookupByKey = new Dictionary<string, BaseAction>();
 
-		// Token: 0x04009AF2 RID: 39666
+		// Token: 0x04009B5D RID: 39773
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public GameEventActionSequence owner;
 
-		// Token: 0x04009AF3 RID: 39667
+		// Token: 0x04009B5E RID: 39774
 		public int Phase;
 
-		// Token: 0x04009AF4 RID: 39668
+		// Token: 0x04009B5F RID: 39775
 		public int PhaseOnComplete = -1;
 
-		// Token: 0x04009AF5 RID: 39669
+		// Token: 0x04009B60 RID: 39776
 		public int PhaseOnDenied = -1;
 
-		// Token: 0x04009AF6 RID: 39670
+		// Token: 0x04009B61 RID: 39777
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string actionKey = "";
 
-		// Token: 0x04009AF7 RID: 39671
+		// Token: 0x04009B62 RID: 39778
 		public bool IgnoreRefund;
 
-		// Token: 0x04009AF8 RID: 39672
+		// Token: 0x04009B63 RID: 39779
 		public bool IsComplete;
 
-		// Token: 0x04009AF9 RID: 39673
+		// Token: 0x04009B64 RID: 39780
 		public DynamicProperties Properties;
 
-		// Token: 0x04009AFA RID: 39674
+		// Token: 0x04009B65 RID: 39781
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropPhase = "phase";
 
-		// Token: 0x04009AFB RID: 39675
+		// Token: 0x04009B66 RID: 39782
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropPhaseOnComplete = "phase_on_complete";
 
-		// Token: 0x04009AFC RID: 39676
+		// Token: 0x04009B67 RID: 39783
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropPhaseOnDenied = "phase_on_denied";
 
-		// Token: 0x04009AFD RID: 39677
+		// Token: 0x04009B68 RID: 39784
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropIgnoreRefund = "ignore_refund";
 
-		// Token: 0x04009AFE RID: 39678
+		// Token: 0x04009B69 RID: 39785
 		public List<BaseRequirement> Requirements;
 
-		// Token: 0x02001A35 RID: 6709
+		// Token: 0x02001A47 RID: 6727
 		public enum ActionCompleteStates
 		{
-			// Token: 0x04009B00 RID: 39680
+			// Token: 0x04009B6B RID: 39787
 			InComplete,
-			// Token: 0x04009B01 RID: 39681
+			// Token: 0x04009B6C RID: 39788
 			InCompleteRefund,
-			// Token: 0x04009B02 RID: 39682
+			// Token: 0x04009B6D RID: 39789
 			RequirementsNotMet,
-			// Token: 0x04009B03 RID: 39683
+			// Token: 0x04009B6E RID: 39790
 			Complete
 		}
 	}

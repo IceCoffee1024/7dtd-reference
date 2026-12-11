@@ -6,11 +6,11 @@ using InControl;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020005EF RID: 1519
+// Token: 0x020005EE RID: 1518
 [global::UnityEngine.Scripting.Preserve]
 public class ItemActionZoom : ItemAction
 {
-	// Token: 0x0600316F RID: 12655 RVA: 0x00140414 File Offset: 0x0013E614
+	// Token: 0x06003184 RID: 12676 RVA: 0x0014096C File Offset: 0x0013EB6C
 	public override void ReadFrom(DynamicProperties _props)
 	{
 		base.ReadFrom(_props);
@@ -30,13 +30,13 @@ public class ItemActionZoom : ItemAction
 		this.zoomTriggerEffectPullXb = string.Empty;
 	}
 
-	// Token: 0x06003170 RID: 12656 RVA: 0x00140491 File Offset: 0x0013E691
+	// Token: 0x06003185 RID: 12677 RVA: 0x001409E9 File Offset: 0x0013EBE9
 	public override ItemActionData CreateModifierData(ItemInventoryData _invData, int _indexInEntityOfAction)
 	{
 		return new ItemActionZoom.ItemActionDataZoom(_invData, _indexInEntityOfAction);
 	}
 
-	// Token: 0x06003171 RID: 12657 RVA: 0x0014049C File Offset: 0x0013E69C
+	// Token: 0x06003186 RID: 12678 RVA: 0x001409F4 File Offset: 0x0013EBF4
 	public override void OnModificationsChanged(ItemActionData _data)
 	{
 		ItemActionZoom.ItemActionDataZoom itemActionDataZoom = (ItemActionZoom.ItemActionDataZoom)_data;
@@ -131,7 +131,7 @@ public class ItemActionZoom : ItemAction
 		}
 	}
 
-	// Token: 0x06003172 RID: 12658 RVA: 0x00140998 File Offset: 0x0013EB98
+	// Token: 0x06003187 RID: 12679 RVA: 0x00140EF0 File Offset: 0x0013F0F0
 	public override void StartHolding(ItemActionData _data)
 	{
 		base.StartHolding(_data);
@@ -141,7 +141,7 @@ public class ItemActionZoom : ItemAction
 		}
 	}
 
-	// Token: 0x06003173 RID: 12659 RVA: 0x001409EC File Offset: 0x0013EBEC
+	// Token: 0x06003188 RID: 12680 RVA: 0x00140F44 File Offset: 0x0013F144
 	public override void StopHolding(ItemActionData _data)
 	{
 		base.StopHolding(_data);
@@ -157,7 +157,7 @@ public class ItemActionZoom : ItemAction
 		}
 	}
 
-	// Token: 0x06003174 RID: 12660 RVA: 0x00140A64 File Offset: 0x0013EC64
+	// Token: 0x06003189 RID: 12681 RVA: 0x00140FBC File Offset: 0x0013F1BC
 	public override void OnScreenOverlay(ItemActionData _actionData)
 	{
 		ItemActionZoom.ItemActionDataZoom itemActionDataZoom = (ItemActionZoom.ItemActionDataZoom)_actionData;
@@ -199,7 +199,7 @@ public class ItemActionZoom : ItemAction
 		}
 	}
 
-	// Token: 0x06003175 RID: 12661 RVA: 0x00140C98 File Offset: 0x0013EE98
+	// Token: 0x0600318A RID: 12682 RVA: 0x001411F0 File Offset: 0x0013F3F0
 	public override bool ConsumeScrollWheel(ItemActionData _actionData, float _scrollWheelInput, PlayerActionsLocal _playerInput)
 	{
 		if (!_actionData.invData.holdingEntity.AimingGun)
@@ -219,7 +219,7 @@ public class ItemActionZoom : ItemAction
 		return true;
 	}
 
-	// Token: 0x06003176 RID: 12662 RVA: 0x00140D24 File Offset: 0x0013EF24
+	// Token: 0x0600318B RID: 12683 RVA: 0x0014127C File Offset: 0x0013F47C
 	public override bool ConsumeCameraFunction(ItemActionData _actionData)
 	{
 		if (!_actionData.invData.holdingEntity.AimingGun)
@@ -247,7 +247,7 @@ public class ItemActionZoom : ItemAction
 		return false;
 	}
 
-	// Token: 0x06003177 RID: 12663 RVA: 0x00140DD4 File Offset: 0x0013EFD4
+	// Token: 0x0600318C RID: 12684 RVA: 0x0014132C File Offset: 0x0013F52C
 	public override void ExecuteAction(ItemActionData _actionData, bool _bReleased)
 	{
 		ItemActionZoom.ItemActionDataZoom itemActionDataZoom = (ItemActionZoom.ItemActionDataZoom)_actionData;
@@ -286,7 +286,7 @@ public class ItemActionZoom : ItemAction
 		}
 	}
 
-	// Token: 0x06003178 RID: 12664 RVA: 0x00140F01 File Offset: 0x0013F101
+	// Token: 0x0600318D RID: 12685 RVA: 0x00141459 File Offset: 0x0013F659
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator startEndZoomLater(ItemActionZoom.ItemActionDataZoom _actionData)
 	{
@@ -295,7 +295,7 @@ public class ItemActionZoom : ItemAction
 		yield break;
 	}
 
-	// Token: 0x06003179 RID: 12665 RVA: 0x00140F10 File Offset: 0x0013F110
+	// Token: 0x0600318E RID: 12686 RVA: 0x00141468 File Offset: 0x0013F668
 	public override void AimingSet(ItemActionData _actionData, bool _isAiming, bool _wasAiming)
 	{
 		ItemActionZoom.ItemActionDataZoom itemActionDataZoom = (ItemActionZoom.ItemActionDataZoom)_actionData;
@@ -310,7 +310,7 @@ public class ItemActionZoom : ItemAction
 		}
 	}
 
-	// Token: 0x0600317A RID: 12666 RVA: 0x00140F50 File Offset: 0x0013F150
+	// Token: 0x0600318F RID: 12687 RVA: 0x001414A8 File Offset: 0x0013F6A8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void startEndZoom(ItemActionZoom.ItemActionDataZoom _actionData, bool _isAiming)
 	{
@@ -340,14 +340,14 @@ public class ItemActionZoom : ItemAction
 		}
 	}
 
-	// Token: 0x0600317B RID: 12667 RVA: 0x0014104C File Offset: 0x0013F24C
+	// Token: 0x06003190 RID: 12688 RVA: 0x001415A4 File Offset: 0x0013F7A4
 	public override bool IsActionRunning(ItemActionData _actionData)
 	{
 		ItemActionZoom.ItemActionDataZoom itemActionDataZoom = (ItemActionZoom.ItemActionDataZoom)_actionData;
 		return itemActionDataZoom.bZoomInProgress && Time.time - itemActionDataZoom.timeZoomStarted < 0.3f;
 	}
 
-	// Token: 0x0600317C RID: 12668 RVA: 0x00141080 File Offset: 0x0013F280
+	// Token: 0x06003191 RID: 12689 RVA: 0x001415D8 File Offset: 0x0013F7D8
 	public override void OnHoldingUpdate(ItemActionData _actionData)
 	{
 		ItemActionZoom.ItemActionDataZoom itemActionDataZoom = (ItemActionZoom.ItemActionDataZoom)_actionData;
@@ -393,19 +393,19 @@ public class ItemActionZoom : ItemAction
 		}
 	}
 
-	// Token: 0x0600317D RID: 12669 RVA: 0x001411D4 File Offset: 0x0013F3D4
+	// Token: 0x06003192 RID: 12690 RVA: 0x0014172C File Offset: 0x0013F92C
 	public override bool IsHUDDisabled(ItemActionData _data)
 	{
 		return base.ZoomOverlay != null && !_data.invData.holdingEntity.isEntityRemote && _data.invData.holdingEntity.AimingGun && !((ItemActionZoom.ItemActionDataZoom)_data).bZoomInProgress;
 	}
 
-	// Token: 0x0600317E RID: 12670 RVA: 0x00141223 File Offset: 0x0013F423
+	// Token: 0x06003193 RID: 12691 RVA: 0x0014177B File Offset: 0x0013F97B
 	public override void GetIronSights(ItemActionData _actionData, out float _fov)
 	{
 		_fov = ((base.ZoomOverlay == null) ? ((ItemActionZoom.ItemActionDataZoom)_actionData).CurrentZoom : 0f);
 	}
 
-	// Token: 0x0600317F RID: 12671 RVA: 0x00141247 File Offset: 0x0013F447
+	// Token: 0x06003194 RID: 12692 RVA: 0x0014179F File Offset: 0x0013F99F
 	public override EnumCameraShake GetCameraShakeType(ItemActionData _actionData)
 	{
 		if (base.ZoomOverlay != null && _actionData.invData.holdingEntity.AimingGun)
@@ -419,44 +419,44 @@ public class ItemActionZoom : ItemAction
 		return EnumCameraShake.Small;
 	}
 
-	// Token: 0x06003180 RID: 12672 RVA: 0x00141280 File Offset: 0x0013F480
+	// Token: 0x06003195 RID: 12693 RVA: 0x001417D8 File Offset: 0x0013F9D8
 	public override TriggerEffectManager.ControllerTriggerEffect GetControllerTriggerEffectPull()
 	{
 		return TriggerEffectManager.GetTriggerEffect(new ValueTuple<string, string>(this.zoomTriggerEffectPullDualsense, this.zoomTriggerEffectPullXb));
 	}
 
-	// Token: 0x06003181 RID: 12673 RVA: 0x00141298 File Offset: 0x0013F498
+	// Token: 0x06003196 RID: 12694 RVA: 0x001417F0 File Offset: 0x0013F9F0
 	public override TriggerEffectManager.ControllerTriggerEffect GetControllerTriggerEffectShoot()
 	{
 		return TriggerEffectManager.GetTriggerEffect(new ValueTuple<string, string>(this.zoomTriggerEffectShootDualsense, this.zoomTriggerEffectShootXb));
 	}
 
-	// Token: 0x06003182 RID: 12674 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x06003197 RID: 12695 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowConcurrentActions()
 	{
 		return true;
 	}
 
-	// Token: 0x04002635 RID: 9781
+	// Token: 0x0400263D RID: 9789
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string zoomTriggerEffectPullDualsense;
 
-	// Token: 0x04002636 RID: 9782
+	// Token: 0x0400263E RID: 9790
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string zoomTriggerEffectShootDualsense;
 
-	// Token: 0x04002637 RID: 9783
+	// Token: 0x0400263F RID: 9791
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string zoomTriggerEffectPullXb;
 
-	// Token: 0x04002638 RID: 9784
+	// Token: 0x04002640 RID: 9792
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string zoomTriggerEffectShootXb;
 
-	// Token: 0x020005F0 RID: 1520
+	// Token: 0x020005EF RID: 1519
 	public class ItemActionDataZoom : ItemActionData
 	{
-		// Token: 0x06003184 RID: 12676 RVA: 0x001412B0 File Offset: 0x0013F4B0
+		// Token: 0x06003199 RID: 12697 RVA: 0x00141808 File Offset: 0x0013FA08
 		public ItemActionDataZoom(ItemInventoryData _invData, int _indexInEntityOfAction)
 			: base(_invData, _indexInEntityOfAction)
 		{
@@ -465,7 +465,7 @@ public class ItemActionZoom : ItemAction
 				this.Scope = _invData.model.FindInChilds("Attachments", false);
 				if (this.Scope == null)
 				{
-					Log.Error("Transform 'Attachments' not found in weapon prefab for {0}.", new object[] { _invData.model.name });
+					Log.Error("Transform 'Attachments' not found in weapon prefab for " + _invData.model.name + ".");
 				}
 				else
 				{
@@ -476,49 +476,49 @@ public class ItemActionZoom : ItemAction
 			this.layerBeforeSwitch = -1;
 		}
 
-		// Token: 0x04002639 RID: 9785
+		// Token: 0x04002641 RID: 9793
 		public float CurrentZoom;
 
-		// Token: 0x0400263A RID: 9786
+		// Token: 0x04002642 RID: 9794
 		public Transform Scope;
 
-		// Token: 0x0400263B RID: 9787
+		// Token: 0x04002643 RID: 9795
 		public bool bZoomInProgress;
 
-		// Token: 0x0400263C RID: 9788
+		// Token: 0x04002644 RID: 9796
 		public float timeZoomStarted;
 
-		// Token: 0x0400263D RID: 9789
+		// Token: 0x04002645 RID: 9797
 		public int layerBeforeSwitch;
 
-		// Token: 0x0400263E RID: 9790
+		// Token: 0x04002646 RID: 9798
 		public bool HasScope;
 
-		// Token: 0x0400263F RID: 9791
+		// Token: 0x04002647 RID: 9799
 		public Vector3 SightsCameraOffset;
 
-		// Token: 0x04002640 RID: 9792
+		// Token: 0x04002648 RID: 9800
 		public Vector3 ScopeCameraOffset;
 
-		// Token: 0x04002641 RID: 9793
+		// Token: 0x04002649 RID: 9801
 		public Texture2D ZoomOverlay;
 
-		// Token: 0x04002642 RID: 9794
+		// Token: 0x0400264A RID: 9802
 		public string ZoomOverlayName;
 
-		// Token: 0x04002643 RID: 9795
+		// Token: 0x0400264B RID: 9803
 		public int MaxZoomIn;
 
-		// Token: 0x04002644 RID: 9796
+		// Token: 0x0400264C RID: 9804
 		public int MaxZoomOut;
 
-		// Token: 0x04002645 RID: 9797
+		// Token: 0x0400264D RID: 9805
 		public int BaseFOV;
 
-		// Token: 0x04002646 RID: 9798
+		// Token: 0x0400264E RID: 9806
 		public Coroutine aimingCoroutine;
 
-		// Token: 0x04002647 RID: 9799
+		// Token: 0x0400264F RID: 9807
 		public bool aimingValue;
 	}
 }

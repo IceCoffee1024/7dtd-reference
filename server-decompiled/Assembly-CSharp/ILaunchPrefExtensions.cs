@@ -1,29 +1,29 @@
 ﻿using System;
 using System.Globalization;
 
-// Token: 0x02001275 RID: 4725
+// Token: 0x0200127A RID: 4730
 public static class ILaunchPrefExtensions
 {
-	// Token: 0x060095F2 RID: 38386 RVA: 0x0038A8C5 File Offset: 0x00388AC5
+	// Token: 0x06009627 RID: 38439 RVA: 0x0038CB81 File Offset: 0x0038AD81
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string CreateCommandLineArgument(ILaunchPref pref, string value)
 	{
 		return "-" + pref.Name + "=" + value;
 	}
 
-	// Token: 0x060095F3 RID: 38387 RVA: 0x0038A8DD File Offset: 0x00388ADD
+	// Token: 0x06009628 RID: 38440 RVA: 0x0038CB99 File Offset: 0x0038AD99
 	public static string ToCommandLine(this ILaunchPref<string> pref, string value)
 	{
 		return ILaunchPrefExtensions.CreateCommandLineArgument(pref, value);
 	}
 
-	// Token: 0x060095F4 RID: 38388 RVA: 0x0038A8E6 File Offset: 0x00388AE6
+	// Token: 0x06009629 RID: 38441 RVA: 0x0038CBA2 File Offset: 0x0038ADA2
 	public static string ToCommandLine(this ILaunchPref<long> pref, long value)
 	{
 		return ILaunchPrefExtensions.CreateCommandLineArgument(pref, value.ToString(CultureInfo.InvariantCulture));
 	}
 
-	// Token: 0x060095F5 RID: 38389 RVA: 0x0038A8FA File Offset: 0x00388AFA
+	// Token: 0x0600962A RID: 38442 RVA: 0x0038CBB6 File Offset: 0x0038ADB6
 	public static string ToCommandLine(this ILaunchPref<bool> pref, bool value)
 	{
 		return ILaunchPrefExtensions.CreateCommandLineArgument(pref, value.ToString(CultureInfo.InvariantCulture));

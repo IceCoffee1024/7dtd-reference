@@ -4,11 +4,11 @@ using System.Xml.Linq;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020006BD RID: 1725
+// Token: 0x020006BC RID: 1724
 [Preserve]
 public class HasAttachedPrefab : TargetedCompareRequirementBase
 {
-	// Token: 0x06003604 RID: 13828 RVA: 0x00163628 File Offset: 0x00161828
+	// Token: 0x0600361B RID: 13851 RVA: 0x00163C00 File Offset: 0x00161E00
 	public override bool IsValid(MinEventParams _params)
 	{
 		if (!base.IsValid(_params))
@@ -36,13 +36,13 @@ public class HasAttachedPrefab : TargetedCompareRequirementBase
 		return this.invert;
 	}
 
-	// Token: 0x06003605 RID: 13829 RVA: 0x001636BF File Offset: 0x001618BF
+	// Token: 0x0600361C RID: 13852 RVA: 0x00163C97 File Offset: 0x00161E97
 	public override void GetInfoStrings(ref List<string> list)
 	{
 		list.Add(string.Format("Does {0}Have Attached Prefab", this.invert ? "NOT " : ""));
 	}
 
-	// Token: 0x06003606 RID: 13830 RVA: 0x001636E8 File Offset: 0x001618E8
+	// Token: 0x0600361D RID: 13853 RVA: 0x00163CC0 File Offset: 0x00161EC0
 	public override bool ParseXAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXAttribute(_attribute);
@@ -67,11 +67,11 @@ public class HasAttachedPrefab : TargetedCompareRequirementBase
 		return flag;
 	}
 
-	// Token: 0x04002B79 RID: 11129
+	// Token: 0x04002B83 RID: 11139
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string prefabName;
 
-	// Token: 0x04002B7A RID: 11130
+	// Token: 0x04002B84 RID: 11140
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string parent_transform_path;
 }

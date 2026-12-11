@@ -4,17 +4,17 @@ using System.IO;
 using Unity.Profiling;
 using UnityEngine;
 
-// Token: 0x02000BA9 RID: 2985
+// Token: 0x02000BAA RID: 2986
 public abstract class RegionFileAccessMultipleChunks : RegionFileAccessAbstract
 {
-	// Token: 0x060059C6 RID: 22982 RVA: 0x00228466 File Offset: 0x00226666
+	// Token: 0x060059E6 RID: 23014 RVA: 0x00229742 File Offset: 0x00227942
 	public RegionFileAccessMultipleChunks()
 	{
 		this.writeStream = new ChunkMemoryStreamWriter();
 		this.readStream = new ChunkMemoryStreamReader();
 	}
 
-	// Token: 0x060059C7 RID: 22983 RVA: 0x0022849C File Offset: 0x0022669C
+	// Token: 0x060059E7 RID: 23015 RVA: 0x00229778 File Offset: 0x00227978
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void ReadDirectory(string _dir, Action<long, string, uint> _chunkAndTimeStampHandler, int chunksPerRegionPerDimension)
 	{
@@ -62,7 +62,7 @@ public abstract class RegionFileAccessMultipleChunks : RegionFileAccessAbstract
 		}
 	}
 
-	// Token: 0x060059C8 RID: 22984 RVA: 0x002285C8 File Offset: 0x002267C8
+	// Token: 0x060059E8 RID: 23016 RVA: 0x002298A4 File Offset: 0x00227AA4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public RegionFile GetRFC(int _regionX, int _regionZ, string _dir, string _ext)
 	{
@@ -94,22 +94,22 @@ public abstract class RegionFileAccessMultipleChunks : RegionFileAccessAbstract
 		return regionFile2;
 	}
 
-	// Token: 0x060059C9 RID: 22985
+	// Token: 0x060059E9 RID: 23017
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public abstract RegionFile OpenRegionFile(string _dir, int _regionX, int _regionZ, string _ext);
 
-	// Token: 0x060059CA RID: 22986
+	// Token: 0x060059EA RID: 23018
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public abstract void GetRegionCoords(int _chunkX, int _chunkZ, out int _regionX, out int _regionZ);
 
-	// Token: 0x060059CB RID: 22987 RVA: 0x00228678 File Offset: 0x00226878
+	// Token: 0x060059EB RID: 23019 RVA: 0x00229954 File Offset: 0x00227B54
 	public override Stream GetOutputStream(string _dir, int _chunkX, int _chunkZ, string _ext)
 	{
 		this.writeStream.Init(this, _dir, _chunkX, _chunkZ, _ext);
 		return this.writeStream;
 	}
 
-	// Token: 0x060059CC RID: 22988 RVA: 0x00228694 File Offset: 0x00226894
+	// Token: 0x060059EC RID: 23020 RVA: 0x00229970 File Offset: 0x00227B70
 	public override Stream GetInputStream(string _dir, int _chunkX, int _chunkZ, string _ext)
 	{
 		int num;
@@ -125,7 +125,7 @@ public abstract class RegionFileAccessMultipleChunks : RegionFileAccessAbstract
 		return this.readStream;
 	}
 
-	// Token: 0x060059CD RID: 22989 RVA: 0x002286E8 File Offset: 0x002268E8
+	// Token: 0x060059ED RID: 23021 RVA: 0x002299C4 File Offset: 0x00227BC4
 	public void Write(string _dir, int _chunkX, int _chunkZ, string _ext, byte[] _buf, int _bufLength)
 	{
 		int num;
@@ -134,14 +134,14 @@ public abstract class RegionFileAccessMultipleChunks : RegionFileAccessAbstract
 		this.GetRFC(num, num2, _dir, _ext).WriteData(_chunkX, _chunkZ, _bufLength, 0, _buf, true);
 	}
 
-	// Token: 0x060059CE RID: 22990 RVA: 0x00228719 File Offset: 0x00226919
+	// Token: 0x060059EE RID: 23022 RVA: 0x002299F5 File Offset: 0x00227BF5
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int MediumIntByteArrayToInt(byte[] bytes)
 	{
 		return (int)bytes[0] | ((int)bytes[1] << 8) | ((int)bytes[2] << 16);
 	}
 
-	// Token: 0x060059CF RID: 22991 RVA: 0x0022872C File Offset: 0x0022692C
+	// Token: 0x060059EF RID: 23023 RVA: 0x00229A08 File Offset: 0x00227C08
 	public override void Remove(string _dir, int _chunkX, int _chunkZ)
 	{
 		int num;
@@ -170,7 +170,7 @@ public abstract class RegionFileAccessMultipleChunks : RegionFileAccessAbstract
 		}
 	}
 
-	// Token: 0x060059D0 RID: 22992 RVA: 0x002287FC File Offset: 0x002269FC
+	// Token: 0x060059F0 RID: 23024 RVA: 0x00229AD8 File Offset: 0x00227CD8
 	public override void OptimizeLayouts()
 	{
 		foreach (RegionFile regionFile in this.regionsWithRemovedChunks)
@@ -195,14 +195,14 @@ public abstract class RegionFileAccessMultipleChunks : RegionFileAccessAbstract
 		this.regionsWithRemovedChunks.Clear();
 	}
 
-	// Token: 0x060059D1 RID: 22993 RVA: 0x002288B4 File Offset: 0x00226AB4
+	// Token: 0x060059F1 RID: 23025 RVA: 0x00229B90 File Offset: 0x00227D90
 	public override void Close()
 	{
 		this.OptimizeLayouts();
 		this.ClearCache();
 	}
 
-	// Token: 0x060059D2 RID: 22994 RVA: 0x002288C4 File Offset: 0x00226AC4
+	// Token: 0x060059F2 RID: 23026 RVA: 0x00229BA0 File Offset: 0x00227DA0
 	public override void ClearCache()
 	{
 		Dictionary<string, RegionFileAccessMultipleChunks.Region> dictionary = this.regionTable;
@@ -225,7 +225,7 @@ public abstract class RegionFileAccessMultipleChunks : RegionFileAccessAbstract
 		}
 	}
 
-	// Token: 0x060059D3 RID: 22995 RVA: 0x002289E0 File Offset: 0x00226BE0
+	// Token: 0x060059F3 RID: 23027 RVA: 0x00229CBC File Offset: 0x00227EBC
 	public override void RemoveRegionFromCache(int _regionX, int _regionZ, string _dir)
 	{
 		Dictionary<string, RegionFileAccessMultipleChunks.Region> dictionary = this.regionTable;
@@ -250,7 +250,7 @@ public abstract class RegionFileAccessMultipleChunks : RegionFileAccessAbstract
 		}
 	}
 
-	// Token: 0x060059D4 RID: 22996 RVA: 0x00228A9C File Offset: 0x00226C9C
+	// Token: 0x060059F4 RID: 23028 RVA: 0x00229D78 File Offset: 0x00227F78
 	public override int GetChunkByteCount(string _dir, int _chunkX, int _chunkZ)
 	{
 		int num;
@@ -278,7 +278,7 @@ public abstract class RegionFileAccessMultipleChunks : RegionFileAccessAbstract
 		return num3;
 	}
 
-	// Token: 0x060059D5 RID: 22997 RVA: 0x00228B60 File Offset: 0x00226D60
+	// Token: 0x060059F5 RID: 23029 RVA: 0x00229E3C File Offset: 0x0022803C
 	public override long GetTotalByteCount(string _dir)
 	{
 		long num = 0L;
@@ -299,38 +299,38 @@ public abstract class RegionFileAccessMultipleChunks : RegionFileAccessAbstract
 		return num;
 	}
 
-	// Token: 0x040045D9 RID: 17881
+	// Token: 0x040045EA RID: 17898
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<string, RegionFileAccessMultipleChunks.Region> regionTable = new Dictionary<string, RegionFileAccessMultipleChunks.Region>();
 
-	// Token: 0x040045DA RID: 17882
+	// Token: 0x040045EB RID: 17899
 	[PublicizedFrom(EAccessModifier.Private)]
 	public HashSet<RegionFile> regionsWithRemovedChunks = new HashSet<RegionFile>();
 
-	// Token: 0x040045DB RID: 17883
+	// Token: 0x040045EC RID: 17900
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ChunkMemoryStreamWriter writeStream;
 
-	// Token: 0x040045DC RID: 17884
+	// Token: 0x040045ED RID: 17901
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ChunkMemoryStreamReader readStream;
 
-	// Token: 0x040045DD RID: 17885
+	// Token: 0x040045EE RID: 17902
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ProfilerMarker s_OptimizeLayoutsMarker = new ProfilerMarker("RegionFileAccess.OptimizeLayout");
 
-	// Token: 0x02000BAA RID: 2986
+	// Token: 0x02000BAB RID: 2987
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class Region : Dictionary<Vector2, RegionFileAccessMultipleChunks.RegionExtensions>
 	{
-		// Token: 0x060059D7 RID: 22999 RVA: 0x00228C6D File Offset: 0x00226E6D
+		// Token: 0x060059F7 RID: 23031 RVA: 0x00229F49 File Offset: 0x00228149
 		public Region()
 			: base(Vector2EqualityComparer.Instance)
 		{
 		}
 	}
 
-	// Token: 0x02000BAB RID: 2987
+	// Token: 0x02000BAC RID: 2988
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class RegionExtensions : Dictionary<string, RegionFile>
 	{

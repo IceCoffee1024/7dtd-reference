@@ -1,16 +1,16 @@
 ﻿using System;
 using InControl;
 
-// Token: 0x0200056E RID: 1390
+// Token: 0x0200056D RID: 1389
 public class PlayerActionsPermanent : PlayerActionsBase
 {
-	// Token: 0x06002CDC RID: 11484 RVA: 0x0011F028 File Offset: 0x0011D228
+	// Token: 0x06002CED RID: 11501 RVA: 0x0011F1B8 File Offset: 0x0011D3B8
 	public PlayerActionsPermanent()
 	{
 		base.Name = "permanent";
 	}
 
-	// Token: 0x06002CDD RID: 11485 RVA: 0x0011F03C File Offset: 0x0011D23C
+	// Token: 0x06002CEE RID: 11502 RVA: 0x0011F1CC File Offset: 0x0011D3CC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void CreateActions()
 	{
@@ -63,7 +63,7 @@ public class PlayerActionsPermanent : PlayerActionsBase
 		this.CameraZoom = base.CreateOneAxisPlayerAction(this.CameraZoomOut, this.CameraZoomIn);
 	}
 
-	// Token: 0x06002CDE RID: 11486 RVA: 0x0011F4B8 File Offset: 0x0011D6B8
+	// Token: 0x06002CEF RID: 11503 RVA: 0x0011F648 File Offset: 0x0011D848
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void CreateDefaultJoystickBindings()
 	{
@@ -87,7 +87,7 @@ public class PlayerActionsPermanent : PlayerActionsBase
 		this.ControllerRebindableActions.Add(this.Creative);
 	}
 
-	// Token: 0x06002CDF RID: 11487 RVA: 0x0011F5CC File Offset: 0x0011D7CC
+	// Token: 0x06002CF0 RID: 11504 RVA: 0x0011F75C File Offset: 0x0011D95C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void CreateDefaultKeyboardBindings()
 	{
@@ -116,72 +116,72 @@ public class PlayerActionsPermanent : PlayerActionsBase
 		this.CameraZoomOut.AddDefaultBinding(Mouse.NegativeScrollWheel);
 	}
 
-	// Token: 0x04002329 RID: 9001
+	// Token: 0x0400232E RID: 9006
 	public PlayerAction Reload;
 
-	// Token: 0x0400232A RID: 9002
+	// Token: 0x0400232F RID: 9007
 	public PlayerAction Activate;
 
-	// Token: 0x0400232B RID: 9003
+	// Token: 0x04002330 RID: 9008
 	public PlayerAction ToggleFlashlight;
 
-	// Token: 0x0400232C RID: 9004
+	// Token: 0x04002331 RID: 9009
 	public PlayerAction Inventory;
 
-	// Token: 0x0400232D RID: 9005
+	// Token: 0x04002332 RID: 9010
 	public PlayerAction Skills;
 
-	// Token: 0x0400232E RID: 9006
+	// Token: 0x04002333 RID: 9011
 	public PlayerAction Quests;
 
-	// Token: 0x0400232F RID: 9007
+	// Token: 0x04002334 RID: 9012
 	public PlayerAction Challenges;
 
-	// Token: 0x04002330 RID: 9008
+	// Token: 0x04002335 RID: 9013
 	public PlayerAction Character;
 
-	// Token: 0x04002331 RID: 9009
+	// Token: 0x04002336 RID: 9014
 	public PlayerAction Map;
 
-	// Token: 0x04002332 RID: 9010
+	// Token: 0x04002337 RID: 9015
 	public PlayerAction Creative;
 
-	// Token: 0x04002333 RID: 9011
+	// Token: 0x04002338 RID: 9016
 	public PlayerAction Scoreboard;
 
-	// Token: 0x04002334 RID: 9012
+	// Token: 0x04002339 RID: 9017
 	public PlayerAction DebugControllerLeft;
 
-	// Token: 0x04002335 RID: 9013
+	// Token: 0x0400233A RID: 9018
 	public PlayerAction DebugControllerRight;
 
-	// Token: 0x04002336 RID: 9014
+	// Token: 0x0400233B RID: 9019
 	public PlayerAction Chat;
 
-	// Token: 0x04002337 RID: 9015
+	// Token: 0x0400233C RID: 9020
 	public PlayerAction PushToTalk;
 
-	// Token: 0x04002338 RID: 9016
+	// Token: 0x0400233D RID: 9021
 	public PlayerAction Cancel;
 
-	// Token: 0x04002339 RID: 9017
+	// Token: 0x0400233E RID: 9022
 	public PlayerAction Swap;
 
-	// Token: 0x0400233A RID: 9018
+	// Token: 0x0400233F RID: 9023
 	public PlayerAction PageTipsForward;
 
-	// Token: 0x0400233B RID: 9019
+	// Token: 0x04002340 RID: 9024
 	public PlayerAction PageTipsBack;
 
-	// Token: 0x0400233C RID: 9020
+	// Token: 0x04002341 RID: 9025
 	public PlayerAction QuickMenu;
 
-	// Token: 0x0400233D RID: 9021
+	// Token: 0x04002342 RID: 9026
 	public PlayerAction CameraZoomIn;
 
-	// Token: 0x0400233E RID: 9022
+	// Token: 0x04002343 RID: 9027
 	public PlayerAction CameraZoomOut;
 
-	// Token: 0x0400233F RID: 9023
+	// Token: 0x04002344 RID: 9028
 	public PlayerOneAxisAction CameraZoom;
 }

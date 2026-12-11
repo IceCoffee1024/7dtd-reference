@@ -4,12 +4,12 @@ using System.Reflection;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02001579 RID: 5497
+// Token: 0x0200157E RID: 5502
 [Preserve]
 public abstract class vp_Event
 {
-	// Token: 0x17001432 RID: 5170
-	// (get) Token: 0x0600AC14 RID: 44052 RVA: 0x00403C6F File Offset: 0x00401E6F
+	// Token: 0x17001438 RID: 5176
+	// (get) Token: 0x0600AC4D RID: 44109 RVA: 0x0040644F File Offset: 0x0040464F
 	public string EventName
 	{
 		get
@@ -18,8 +18,8 @@ public abstract class vp_Event
 		}
 	}
 
-	// Token: 0x17001433 RID: 5171
-	// (get) Token: 0x0600AC15 RID: 44053 RVA: 0x00403C77 File Offset: 0x00401E77
+	// Token: 0x17001439 RID: 5177
+	// (get) Token: 0x0600AC4E RID: 44110 RVA: 0x00406457 File Offset: 0x00404657
 	[Preserve]
 	public Type ArgumentType
 	{
@@ -29,8 +29,8 @@ public abstract class vp_Event
 		}
 	}
 
-	// Token: 0x17001434 RID: 5172
-	// (get) Token: 0x0600AC16 RID: 44054 RVA: 0x00403C7F File Offset: 0x00401E7F
+	// Token: 0x1700143A RID: 5178
+	// (get) Token: 0x0600AC4F RID: 44111 RVA: 0x0040645F File Offset: 0x0040465F
 	[Preserve]
 	public Type ReturnType
 	{
@@ -40,20 +40,20 @@ public abstract class vp_Event
 		}
 	}
 
-	// Token: 0x0600AC17 RID: 44055
+	// Token: 0x0600AC50 RID: 44112
 	[Preserve]
 	public abstract void Register(object target, string method, int variant);
 
-	// Token: 0x0600AC18 RID: 44056
+	// Token: 0x0600AC51 RID: 44113
 	[Preserve]
 	public abstract void Unregister(object target);
 
-	// Token: 0x0600AC19 RID: 44057
+	// Token: 0x0600AC52 RID: 44114
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public abstract void InitFields();
 
-	// Token: 0x0600AC1A RID: 44058 RVA: 0x00403C87 File Offset: 0x00401E87
+	// Token: 0x0600AC53 RID: 44115 RVA: 0x00406467 File Offset: 0x00404667
 	[Preserve]
 	public vp_Event(string name = "")
 	{
@@ -62,7 +62,7 @@ public abstract class vp_Event
 		this.m_Name = name;
 	}
 
-	// Token: 0x0600AC1B RID: 44059 RVA: 0x00403CB0 File Offset: 0x00401EB0
+	// Token: 0x0600AC54 RID: 44116 RVA: 0x00406490 File Offset: 0x00404690
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void StoreInvokerFieldNames()
@@ -74,7 +74,7 @@ public abstract class vp_Event
 		}
 	}
 
-	// Token: 0x0600AC1C RID: 44060 RVA: 0x00403CF8 File Offset: 0x00401EF8
+	// Token: 0x0600AC55 RID: 44117 RVA: 0x004064D8 File Offset: 0x004046D8
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Type MakeGenericType(Type type)
@@ -86,7 +86,7 @@ public abstract class vp_Event
 		return type.MakeGenericType(new Type[] { this.m_ArgumentType, this.m_ReturnType, this.m_ArgumentType, this.m_ReturnType });
 	}
 
-	// Token: 0x0600AC1D RID: 44061 RVA: 0x00403D6C File Offset: 0x00401F6C
+	// Token: 0x0600AC56 RID: 44118 RVA: 0x0040654C File Offset: 0x0040474C
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void SetFieldToExternalMethod(object target, FieldInfo field, string method, Type type)
@@ -109,7 +109,7 @@ public abstract class vp_Event
 		field.SetValue(this, @delegate);
 	}
 
-	// Token: 0x0600AC1E RID: 44062 RVA: 0x00403DE4 File Offset: 0x00401FE4
+	// Token: 0x0600AC57 RID: 44119 RVA: 0x004065C4 File Offset: 0x004047C4
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void AddExternalMethodToField(object target, FieldInfo field, string method, Type type)
@@ -132,7 +132,7 @@ public abstract class vp_Event
 		field.SetValue(this, @delegate);
 	}
 
-	// Token: 0x0600AC1F RID: 44063 RVA: 0x00403E70 File Offset: 0x00402070
+	// Token: 0x0600AC58 RID: 44120 RVA: 0x00406650 File Offset: 0x00404850
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void SetFieldToLocalMethod(FieldInfo field, MethodInfo method, Type type)
@@ -157,7 +157,7 @@ public abstract class vp_Event
 		field.SetValue(this, @delegate);
 	}
 
-	// Token: 0x0600AC20 RID: 44064 RVA: 0x00403EE4 File Offset: 0x004020E4
+	// Token: 0x0600AC59 RID: 44121 RVA: 0x004066C4 File Offset: 0x004048C4
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void RemoveExternalMethodFromField(object target, FieldInfo field)
@@ -190,7 +190,7 @@ public abstract class vp_Event
 		}
 	}
 
-	// Token: 0x0600AC21 RID: 44065 RVA: 0x00403FAC File Offset: 0x004021AC
+	// Token: 0x0600AC5A RID: 44122 RVA: 0x0040678C File Offset: 0x0040498C
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public MethodInfo GetStaticGenericMethod(Type e, string name, Type parameterType, Type returnType)
@@ -217,8 +217,8 @@ public abstract class vp_Event
 		return null;
 	}
 
-	// Token: 0x17001435 RID: 5173
-	// (get) Token: 0x0600AC22 RID: 44066 RVA: 0x004040BA File Offset: 0x004022BA
+	// Token: 0x1700143B RID: 5179
+	// (get) Token: 0x0600AC5B RID: 44123 RVA: 0x0040689A File Offset: 0x00404A9A
 	[Preserve]
 	public Type GetArgumentType
 	{
@@ -233,8 +233,8 @@ public abstract class vp_Event
 		}
 	}
 
-	// Token: 0x17001436 RID: 5174
-	// (get) Token: 0x0600AC23 RID: 44067 RVA: 0x004040E4 File Offset: 0x004022E4
+	// Token: 0x1700143C RID: 5180
+	// (get) Token: 0x0600AC5C RID: 44124 RVA: 0x004068C4 File Offset: 0x00404AC4
 	[Preserve]
 	public Type GetGenericReturnType
 	{
@@ -253,7 +253,7 @@ public abstract class vp_Event
 		}
 	}
 
-	// Token: 0x0600AC24 RID: 44068 RVA: 0x00404134 File Offset: 0x00402334
+	// Token: 0x0600AC5D RID: 44125 RVA: 0x00406914 File Offset: 0x00404B14
 	[Preserve]
 	public Type GetParameterType(int index)
 	{
@@ -283,7 +283,7 @@ public abstract class vp_Event
 		return this.m_ArgumentType;
 	}
 
-	// Token: 0x0600AC25 RID: 44069 RVA: 0x00404200 File Offset: 0x00402400
+	// Token: 0x0600AC5E RID: 44126 RVA: 0x004069E0 File Offset: 0x00404BE0
 	[Preserve]
 	public Type GetReturnType(int index)
 	{
@@ -315,47 +315,47 @@ public abstract class vp_Event
 		return returnType;
 	}
 
-	// Token: 0x0600AC26 RID: 44070 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600AC5F RID: 44127 RVA: 0x000027FC File Offset: 0x000009FC
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Refresh()
 	{
 	}
 
-	// Token: 0x04007FC2 RID: 32706
+	// Token: 0x04007FE6 RID: 32742
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string m_Name;
 
-	// Token: 0x04007FC3 RID: 32707
+	// Token: 0x04007FE7 RID: 32743
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Type m_ArgumentType;
 
-	// Token: 0x04007FC4 RID: 32708
+	// Token: 0x04007FE8 RID: 32744
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Type m_ReturnType;
 
-	// Token: 0x04007FC5 RID: 32709
+	// Token: 0x04007FE9 RID: 32745
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public FieldInfo[] m_Fields;
 
-	// Token: 0x04007FC6 RID: 32710
+	// Token: 0x04007FEA RID: 32746
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Type[] m_DelegateTypes;
 
-	// Token: 0x04007FC7 RID: 32711
+	// Token: 0x04007FEB RID: 32747
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public MethodInfo[] m_DefaultMethods;
 
-	// Token: 0x04007FC8 RID: 32712
+	// Token: 0x04007FEC RID: 32748
 	[Preserve]
 	public string[] InvokerFieldNames;
 
-	// Token: 0x04007FC9 RID: 32713
+	// Token: 0x04007FED RID: 32749
 	[Preserve]
 	public Dictionary<string, int> Prefixes;
 }

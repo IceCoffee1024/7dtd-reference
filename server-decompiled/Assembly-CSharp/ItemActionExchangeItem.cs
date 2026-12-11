@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020005B8 RID: 1464
+// Token: 0x020005B7 RID: 1463
 [Preserve]
 public class ItemActionExchangeItem : ItemAction
 {
-	// Token: 0x06002FE4 RID: 12260 RVA: 0x00131AAC File Offset: 0x0012FCAC
+	// Token: 0x06002FF7 RID: 12279 RVA: 0x00131F84 File Offset: 0x00130184
 	public override void ReadFrom(DynamicProperties _props)
 	{
 		base.ReadFrom(_props);
@@ -38,7 +38,7 @@ public class ItemActionExchangeItem : ItemAction
 		}
 	}
 
-	// Token: 0x06002FE5 RID: 12261 RVA: 0x00131BC4 File Offset: 0x0012FDC4
+	// Token: 0x06002FF8 RID: 12280 RVA: 0x0013209C File Offset: 0x0013029C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isFocusingBlock(WorldRayHitInfo _hitInfo)
 	{
@@ -53,7 +53,7 @@ public class ItemActionExchangeItem : ItemAction
 		return false;
 	}
 
-	// Token: 0x06002FE6 RID: 12262 RVA: 0x00131C10 File Offset: 0x0012FE10
+	// Token: 0x06002FF9 RID: 12281 RVA: 0x001320E8 File Offset: 0x001302E8
 	public override void ExecuteAction(ItemActionData _actionData, bool _bReleased)
 	{
 		if (!_bReleased)
@@ -84,20 +84,20 @@ public class ItemActionExchangeItem : ItemAction
 		}
 	}
 
-	// Token: 0x06002FE7 RID: 12263 RVA: 0x0012BD98 File Offset: 0x00129F98
+	// Token: 0x06002FFA RID: 12282 RVA: 0x0012C230 File Offset: 0x0012A430
 	public override bool IsActionRunning(ItemActionData _actionData)
 	{
 		return _actionData.lastUseTime != 0f && Time.time - _actionData.lastUseTime < this.Delay;
 	}
 
-	// Token: 0x06002FE8 RID: 12264 RVA: 0x0012C5CA File Offset: 0x0012A7CA
+	// Token: 0x06002FFB RID: 12283 RVA: 0x0012CA62 File Offset: 0x0012AC62
 	public override void StopHolding(ItemActionData _data)
 	{
 		base.StopHolding(_data);
 		_data.lastUseTime = 0f;
 	}
 
-	// Token: 0x06002FE9 RID: 12265 RVA: 0x00131D0C File Offset: 0x0012FF0C
+	// Token: 0x06002FFC RID: 12284 RVA: 0x001321E4 File Offset: 0x001303E4
 	public override void OnHoldingUpdate(ItemActionData _actionData)
 	{
 		if (_actionData.lastUseTime == 0f || this.IsActionRunning(_actionData))
@@ -120,27 +120,27 @@ public class ItemActionExchangeItem : ItemAction
 		}
 	}
 
-	// Token: 0x040024F7 RID: 9463
+	// Token: 0x040024FF RID: 9471
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string changeItemToItem;
 
-	// Token: 0x040024F8 RID: 9464
+	// Token: 0x04002500 RID: 9472
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string changeBlockTo;
 
-	// Token: 0x040024F9 RID: 9465
+	// Token: 0x04002501 RID: 9473
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string doBlockAction;
 
-	// Token: 0x040024FA RID: 9466
+	// Token: 0x04002502 RID: 9474
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public BlockValue hitLiquidBlock;
 
-	// Token: 0x040024FB RID: 9467
+	// Token: 0x04002503 RID: 9475
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Vector3i hitLiquidPos;
 
-	// Token: 0x040024FC RID: 9468
+	// Token: 0x04002504 RID: 9476
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public List<BlockValue> focusedBlocks = new List<BlockValue>();
 }

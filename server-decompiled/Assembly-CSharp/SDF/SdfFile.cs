@@ -4,17 +4,17 @@ using System.IO;
 
 namespace SDF
 {
-	// Token: 0x020016DC RID: 5852
+	// Token: 0x020016EC RID: 5868
 	public class SdfFile
 	{
-		// Token: 0x0600B77D RID: 46973 RVA: 0x0043F236 File Offset: 0x0043D436
+		// Token: 0x0600B7E3 RID: 47075 RVA: 0x004422B6 File Offset: 0x004404B6
 		public SdfFile(string path)
 		{
 			this.data = new SdfData();
 			this.filePath = path;
 		}
 
-		// Token: 0x0600B77E RID: 46974 RVA: 0x0043F250 File Offset: 0x0043D450
+		// Token: 0x0600B7E4 RID: 47076 RVA: 0x004422D0 File Offset: 0x004404D0
 		public void Load()
 		{
 			try
@@ -34,7 +34,7 @@ namespace SDF
 			}
 		}
 
-		// Token: 0x0600B77F RID: 46975 RVA: 0x0043F2D8 File Offset: 0x0043D4D8
+		// Token: 0x0600B7E5 RID: 47077 RVA: 0x00442358 File Offset: 0x00440558
 		public void Save()
 		{
 			try
@@ -53,32 +53,31 @@ namespace SDF
 			}
 			catch (Exception ex)
 			{
-				Log.Error("Error opening SDF file:");
-				Log.Exception(ex);
+				Log.Exception(ex, "Error opening SDF file:", "SDF", new SdtdErrorCodes?(SdtdErrorCodes.FileWriteError));
 			}
 		}
 
-		// Token: 0x0600B780 RID: 46976 RVA: 0x0043F370 File Offset: 0x0043D570
+		// Token: 0x0600B7E6 RID: 47078 RVA: 0x004423F8 File Offset: 0x004405F8
 		public void Set(string name, int val)
 		{
 			this.data.Add(new SdfInt(name, val));
 			this.valuesChanged = true;
 		}
 
-		// Token: 0x0600B781 RID: 46977 RVA: 0x0043F38C File Offset: 0x0043D58C
+		// Token: 0x0600B7E7 RID: 47079 RVA: 0x00442414 File Offset: 0x00440614
 		public void Set(string name, float val)
 		{
 			this.data.Add(new SdfFloat(name, val));
 			this.valuesChanged = true;
 		}
 
-		// Token: 0x0600B782 RID: 46978 RVA: 0x0043F3A8 File Offset: 0x0043D5A8
+		// Token: 0x0600B7E8 RID: 47080 RVA: 0x00442430 File Offset: 0x00440630
 		public void Set(string name, string val)
 		{
 			this.Set(name, val, false);
 		}
 
-		// Token: 0x0600B783 RID: 46979 RVA: 0x0043F3B3 File Offset: 0x0043D5B3
+		// Token: 0x0600B7E9 RID: 47081 RVA: 0x0044243B File Offset: 0x0044063B
 		public void Set(string name, string val, bool isBinary)
 		{
 			if (!isBinary)
@@ -92,38 +91,38 @@ namespace SDF
 			this.valuesChanged = true;
 		}
 
-		// Token: 0x0600B784 RID: 46980 RVA: 0x0043F3E7 File Offset: 0x0043D5E7
+		// Token: 0x0600B7EA RID: 47082 RVA: 0x0044246F File Offset: 0x0044066F
 		public void Set(string name, byte[] byteArray)
 		{
 			this.data.Add(new SdfByteArray(name, byteArray));
 		}
 
-		// Token: 0x0600B785 RID: 46981 RVA: 0x0043F3FC File Offset: 0x0043D5FC
+		// Token: 0x0600B7EB RID: 47083 RVA: 0x00442484 File Offset: 0x00440684
 		public void Set(string name, bool val)
 		{
 			this.data.Add(new SdfBool(name, val));
 			this.valuesChanged = true;
 		}
 
-		// Token: 0x0600B786 RID: 46982 RVA: 0x0043F418 File Offset: 0x0043D618
+		// Token: 0x0600B7EC RID: 47084 RVA: 0x004424A0 File Offset: 0x004406A0
 		public float? GetFloat(string name)
 		{
 			return this.data.GetFloat(name);
 		}
 
-		// Token: 0x0600B787 RID: 46983 RVA: 0x0043F426 File Offset: 0x0043D626
+		// Token: 0x0600B7ED RID: 47085 RVA: 0x004424AE File Offset: 0x004406AE
 		public int? GetInt(string name)
 		{
 			return this.data.GetInt(name);
 		}
 
-		// Token: 0x0600B788 RID: 46984 RVA: 0x0043F434 File Offset: 0x0043D634
+		// Token: 0x0600B7EE RID: 47086 RVA: 0x004424BC File Offset: 0x004406BC
 		public string GetString(string name)
 		{
 			return this.GetString(name, false);
 		}
 
-		// Token: 0x0600B789 RID: 46985 RVA: 0x0043F43E File Offset: 0x0043D63E
+		// Token: 0x0600B7EF RID: 47087 RVA: 0x004424C6 File Offset: 0x004406C6
 		public string GetString(string name, bool isBinary)
 		{
 			if (!isBinary)
@@ -133,26 +132,26 @@ namespace SDF
 			return Utils.FromBase64(this.data.GetString(name));
 		}
 
-		// Token: 0x0600B78A RID: 46986 RVA: 0x0043F461 File Offset: 0x0043D661
+		// Token: 0x0600B7F0 RID: 47088 RVA: 0x004424E9 File Offset: 0x004406E9
 		public byte[] GetByteArray(string name)
 		{
 			return this.data.GetByteArray(name);
 		}
 
-		// Token: 0x0600B78B RID: 46987 RVA: 0x0043F46F File Offset: 0x0043D66F
+		// Token: 0x0600B7F1 RID: 47089 RVA: 0x004424F7 File Offset: 0x004406F7
 		public bool? GetBool(string name)
 		{
 			return this.data.GetBool(name);
 		}
 
-		// Token: 0x0600B78C RID: 46988 RVA: 0x0043F47D File Offset: 0x0043D67D
+		// Token: 0x0600B7F2 RID: 47090 RVA: 0x00442505 File Offset: 0x00440705
 		public void Remove(string name)
 		{
 			this.data.Remove(name);
 			this.valuesChanged = true;
 		}
 
-		// Token: 0x0600B78D RID: 46989 RVA: 0x0043F494 File Offset: 0x0043D694
+		// Token: 0x0600B7F3 RID: 47091 RVA: 0x0044251C File Offset: 0x0044071C
 		public string[] GetKeys()
 		{
 			string[] array = new string[this.data.Nodes.Count];
@@ -160,7 +159,7 @@ namespace SDF
 			return array;
 		}
 
-		// Token: 0x0600B78E RID: 46990 RVA: 0x0043F4CC File Offset: 0x0043D6CC
+		// Token: 0x0600B7F4 RID: 47092 RVA: 0x00442554 File Offset: 0x00440754
 		public string[] GetStoredGamePrefs()
 		{
 			string[] array = new string[this.data.Nodes.Count];
@@ -168,7 +167,7 @@ namespace SDF
 			return array;
 		}
 
-		// Token: 0x0600B78F RID: 46991 RVA: 0x0043F504 File Offset: 0x0043D704
+		// Token: 0x0600B7F5 RID: 47093 RVA: 0x0044258C File Offset: 0x0044078C
 		public void CopyFrom(SdfFile other)
 		{
 			foreach (KeyValuePair<string, SdfTag> keyValuePair in other.data.Nodes)
@@ -183,15 +182,15 @@ namespace SDF
 			this.valuesChanged = true;
 		}
 
-		// Token: 0x04008931 RID: 35121
+		// Token: 0x04008993 RID: 35219
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly SdfData data;
 
-		// Token: 0x04008932 RID: 35122
+		// Token: 0x04008994 RID: 35220
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly string filePath;
 
-		// Token: 0x04008933 RID: 35123
+		// Token: 0x04008995 RID: 35221
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool valuesChanged;
 	}

@@ -3,11 +3,11 @@ using System.Globalization;
 using System.Xml.Linq;
 using UnityEngine.Scripting;
 
-// Token: 0x02000709 RID: 1801
+// Token: 0x02000708 RID: 1800
 [Preserve]
 public class MinEventActionAddHealth : MinEventActionTargetedBase
 {
-	// Token: 0x0600371B RID: 14107 RVA: 0x0016AF98 File Offset: 0x00169198
+	// Token: 0x06003733 RID: 14131 RVA: 0x0016B594 File Offset: 0x00169794
 	public override void Execute(MinEventParams _params)
 	{
 		if (this.targets == null)
@@ -29,7 +29,7 @@ public class MinEventActionAddHealth : MinEventActionTargetedBase
 		}
 	}
 
-	// Token: 0x0600371C RID: 14108 RVA: 0x0016B02C File Offset: 0x0016922C
+	// Token: 0x06003734 RID: 14132 RVA: 0x0016B628 File Offset: 0x00169828
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -56,19 +56,19 @@ public class MinEventActionAddHealth : MinEventActionTargetedBase
 		return flag;
 	}
 
-	// Token: 0x04002C46 RID: 11334
+	// Token: 0x04002C51 RID: 11345
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool cvarRef;
 
-	// Token: 0x04002C47 RID: 11335
+	// Token: 0x04002C52 RID: 11346
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string refCvarName = "";
 
-	// Token: 0x04002C48 RID: 11336
+	// Token: 0x04002C53 RID: 11347
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int health;
 
-	// Token: 0x04002C49 RID: 11337
+	// Token: 0x04002C54 RID: 11348
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool showSplatter = true;
 }

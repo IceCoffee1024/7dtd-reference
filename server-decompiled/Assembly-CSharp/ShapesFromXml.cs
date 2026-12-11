@@ -6,11 +6,11 @@ using System.Linq;
 using System.Xml.Linq;
 using UnityEngine;
 
-// Token: 0x02000D47 RID: 3399
+// Token: 0x02000D48 RID: 3400
 public static class ShapesFromXml
 {
-	// Token: 0x17000AED RID: 2797
-	// (get) Token: 0x060066D9 RID: 26329 RVA: 0x0028C318 File Offset: 0x0028A518
+	// Token: 0x17000AEE RID: 2798
+	// (get) Token: 0x060066FA RID: 26362 RVA: 0x0028D6A8 File Offset: 0x0028B8A8
 	public static ShapesFromXml.EDebugLevel DebugLevel
 	{
 		get
@@ -19,7 +19,7 @@ public static class ShapesFromXml
 		}
 	}
 
-	// Token: 0x060066DA RID: 26330 RVA: 0x0028C320 File Offset: 0x0028A520
+	// Token: 0x060066FB RID: 26363 RVA: 0x0028D6B0 File Offset: 0x0028B8B0
 	[PublicizedFrom(EAccessModifier.Private)]
 	static ShapesFromXml()
 	{
@@ -42,7 +42,7 @@ public static class ShapesFromXml
 		}
 	}
 
-	// Token: 0x060066DB RID: 26331 RVA: 0x0028C3B7 File Offset: 0x0028A5B7
+	// Token: 0x060066FC RID: 26364 RVA: 0x0028D747 File Offset: 0x0028B947
 	public static IEnumerator LoadShapes(XmlFile _xmlFile)
 	{
 		ShapesFromXml.shapes = new CaseInsensitiveStringDictionary<XElement>();
@@ -72,14 +72,14 @@ public static class ShapesFromXml
 		yield break;
 	}
 
-	// Token: 0x060066DC RID: 26332 RVA: 0x0028C3C6 File Offset: 0x0028A5C6
+	// Token: 0x060066FD RID: 26365 RVA: 0x0028D756 File Offset: 0x0028B956
 	public static void Cleanup()
 	{
 		ShapesFromXml.shapes.Clear();
 		ShapesFromXml.shapes = null;
 	}
 
-	// Token: 0x060066DD RID: 26333 RVA: 0x0028C3D8 File Offset: 0x0028A5D8
+	// Token: 0x060066FE RID: 26366 RVA: 0x0028D768 File Offset: 0x0028B968
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseCategories(XElement _parentElement)
 	{
@@ -92,7 +92,7 @@ public static class ShapesFromXml
 		}
 	}
 
-	// Token: 0x060066DE RID: 26334 RVA: 0x0028C460 File Offset: 0x0028A660
+	// Token: 0x060066FF RID: 26367 RVA: 0x0028D7F0 File Offset: 0x0028B9F0
 	public static IEnumerator CreateShapeVariants(bool _bEditMode, XElement _elementBlock)
 	{
 		string blockBaseName = _elementBlock.GetAttribute(XNames.name);
@@ -140,7 +140,7 @@ public static class ShapesFromXml
 		yield break;
 	}
 
-	// Token: 0x060066DF RID: 26335 RVA: 0x0028C478 File Offset: 0x0028A678
+	// Token: 0x06006700 RID: 26368 RVA: 0x0028D808 File Offset: 0x0028BA08
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void CreateMaterialHelper(bool _bEditMode, string _blockBaseName, List<string> _shapeNames, bool _hideHelperInCreative)
 	{
@@ -165,7 +165,7 @@ public static class ShapesFromXml
 		BlocksFromXml.InitBlock(block);
 	}
 
-	// Token: 0x060066E0 RID: 26336 RVA: 0x0028C580 File Offset: 0x0028A780
+	// Token: 0x06006701 RID: 26369 RVA: 0x0028D910 File Offset: 0x0028BB10
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void CreateShapeMaterialCombination(bool _bEditMode, XElement _elementBlock, string _blockBaseName, KeyValuePair<string, XElement> _shapeKvp)
 	{
@@ -234,7 +234,7 @@ public static class ShapesFromXml
 		BlocksFromXml.InitBlock(block);
 	}
 
-	// Token: 0x060066E1 RID: 26337 RVA: 0x0028C77C File Offset: 0x0028A97C
+	// Token: 0x06006702 RID: 26370 RVA: 0x0028DB0C File Offset: 0x0028BD0C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void SetMaxDamage(DynamicProperties _properties, string _blockBaseName, string _shapeName)
 	{
@@ -266,7 +266,7 @@ public static class ShapesFromXml
 		_properties.SetValue(Block.PropResourceScale, num.ToCultureInvariantString());
 	}
 
-	// Token: 0x060066E2 RID: 26338 RVA: 0x0028C890 File Offset: 0x0028AA90
+	// Token: 0x06006703 RID: 26371 RVA: 0x0028DC20 File Offset: 0x0028BE20
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void FixCustomIcon(DynamicProperties _properties, string _blockBaseName, string _shapeName)
 	{
@@ -283,7 +283,7 @@ public static class ShapesFromXml
 		_properties.SetValue(Block.PropCustomIcon, "shape" + @string);
 	}
 
-	// Token: 0x060066E3 RID: 26339 RVA: 0x0028C90C File Offset: 0x0028AB0C
+	// Token: 0x06006704 RID: 26372 RVA: 0x0028DC9C File Offset: 0x0028BE9C
 	public static void SetProperty(XElement _element, string _propertyName, XName _attribName, string _value)
 	{
 		XElement xelement = (from e in _element.Elements(XNames.property)
@@ -297,7 +297,7 @@ public static class ShapesFromXml
 		xelement.SetAttributeValue(_attribName, _value);
 	}
 
-	// Token: 0x060066E4 RID: 26340 RVA: 0x0028C978 File Offset: 0x0028AB78
+	// Token: 0x06006705 RID: 26373 RVA: 0x0028DD08 File Offset: 0x0028BF08
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ScaleProperty(DynamicProperties _properties, string _className, string _propertyName, float _scale)
 	{
@@ -316,7 +316,7 @@ public static class ShapesFromXml
 		}
 	}
 
-	// Token: 0x060066E5 RID: 26341 RVA: 0x0028C9BC File Offset: 0x0028ABBC
+	// Token: 0x06006706 RID: 26374 RVA: 0x0028DD4C File Offset: 0x0028BF4C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void FixImposterExchangeId(DynamicProperties _properties, string _blockBaseName, string _shapeName, int channel)
 	{
@@ -335,7 +335,7 @@ public static class ShapesFromXml
 		_properties.SetParam1(imposterExchange, id.ToString());
 	}
 
-	// Token: 0x060066E6 RID: 26342 RVA: 0x0028CA70 File Offset: 0x0028AC70
+	// Token: 0x06006707 RID: 26375 RVA: 0x0028DE00 File Offset: 0x0028C000
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void FixTextureId(DynamicProperties _properties, string _blockBaseName, string _shapeName, int channel)
 	{
@@ -364,7 +364,7 @@ public static class ShapesFromXml
 		_properties.SetValue(texture, text);
 	}
 
-	// Token: 0x060066E7 RID: 26343 RVA: 0x0028CB4E File Offset: 0x0028AD4E
+	// Token: 0x06006708 RID: 26376 RVA: 0x0028DEDE File Offset: 0x0028C0DE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string AppendShapeName(string _innerText, string _blockBaseName, string _shapeName)
 	{
@@ -379,35 +379,35 @@ public static class ShapesFromXml
 		return _innerText;
 	}
 
-	// Token: 0x060066E8 RID: 26344 RVA: 0x0028CB7E File Offset: 0x0028AD7E
+	// Token: 0x06006709 RID: 26377 RVA: 0x0028DF0E File Offset: 0x0028C10E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string PrependBlockBaseName(string _innerText, string _blockBaseName)
 	{
 		return _blockBaseName + ":" + _innerText;
 	}
 
-	// Token: 0x04004FB6 RID: 20406
+	// Token: 0x04004FC9 RID: 20425
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static ShapesFromXml.EDebugLevel debug = ShapesFromXml.EDebugLevel.Off;
 
-	// Token: 0x04004FB7 RID: 20407
+	// Token: 0x04004FCA RID: 20426
 	public static readonly ShapesFromXml.TextureLabels[] TextureLabelsByChannel = new ShapesFromXml.TextureLabels[1];
 
-	// Token: 0x04004FB8 RID: 20408
+	// Token: 0x04004FCB RID: 20427
 	public static readonly string VariantHelperName = "VariantHelper";
 
-	// Token: 0x04004FB9 RID: 20409
+	// Token: 0x04004FCC RID: 20428
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Dictionary<string, XElement> shapes;
 
-	// Token: 0x04004FBA RID: 20410
+	// Token: 0x04004FCD RID: 20429
 	public static readonly Dictionary<string, ShapesFromXml.ShapeCategory> shapeCategories = new CaseInsensitiveStringDictionary<ShapesFromXml.ShapeCategory>();
 
-	// Token: 0x02000D48 RID: 3400
+	// Token: 0x02000D49 RID: 3401
 	public class ShapeCategory : IComparable<ShapesFromXml.ShapeCategory>, IEquatable<ShapesFromXml.ShapeCategory>, IComparable
 	{
-		// Token: 0x17000AEE RID: 2798
-		// (get) Token: 0x060066E9 RID: 26345 RVA: 0x0028CB8C File Offset: 0x0028AD8C
+		// Token: 0x17000AEF RID: 2799
+		// (get) Token: 0x0600670A RID: 26378 RVA: 0x0028DF1C File Offset: 0x0028C11C
 		public string LocalizedName
 		{
 			get
@@ -416,7 +416,7 @@ public static class ShapesFromXml
 			}
 		}
 
-		// Token: 0x060066EA RID: 26346 RVA: 0x0028CB9B File Offset: 0x0028AD9B
+		// Token: 0x0600670B RID: 26379 RVA: 0x0028DF2B File Offset: 0x0028C12B
 		public ShapeCategory(string _name, string _icon, int _order)
 		{
 			this.Name = _name;
@@ -425,25 +425,25 @@ public static class ShapesFromXml
 			this.localizationName = "shapeCategory" + this.Name;
 		}
 
-		// Token: 0x060066EB RID: 26347 RVA: 0x0028CBD0 File Offset: 0x0028ADD0
+		// Token: 0x0600670C RID: 26380 RVA: 0x0028DF60 File Offset: 0x0028C160
 		public bool Equals(ShapesFromXml.ShapeCategory _other)
 		{
 			return _other != null && (this == _other || (this.Name == _other.Name && this.Icon == _other.Icon && this.Order == _other.Order));
 		}
 
-		// Token: 0x060066EC RID: 26348 RVA: 0x0028CC1E File Offset: 0x0028AE1E
+		// Token: 0x0600670D RID: 26381 RVA: 0x0028DFAE File Offset: 0x0028C1AE
 		public override bool Equals(object _obj)
 		{
 			return _obj != null && (this == _obj || (!(_obj.GetType() != base.GetType()) && this.Equals((ShapesFromXml.ShapeCategory)_obj)));
 		}
 
-		// Token: 0x060066ED RID: 26349 RVA: 0x0028CC4C File Offset: 0x0028AE4C
+		// Token: 0x0600670E RID: 26382 RVA: 0x0028DFDC File Offset: 0x0028C1DC
 		public override int GetHashCode()
 		{
 			return (((((this.Name != null) ? this.Name.GetHashCode() : 0) * 397) ^ ((this.Icon != null) ? this.Icon.GetHashCode() : 0)) * 397) ^ this.Order;
 		}
 
-		// Token: 0x060066EE RID: 26350 RVA: 0x0028CC9C File Offset: 0x0028AE9C
+		// Token: 0x0600670F RID: 26383 RVA: 0x0028E02C File Offset: 0x0028C22C
 		public int CompareTo(ShapesFromXml.ShapeCategory _other)
 		{
 			if (this == _other)
@@ -457,7 +457,7 @@ public static class ShapesFromXml
 			return this.Order.CompareTo(_other.Order);
 		}
 
-		// Token: 0x060066EF RID: 26351 RVA: 0x0028CCC8 File Offset: 0x0028AEC8
+		// Token: 0x06006710 RID: 26384 RVA: 0x0028E058 File Offset: 0x0028C258
 		public int CompareTo(object _obj)
 		{
 			if (_obj == null)
@@ -476,35 +476,35 @@ public static class ShapesFromXml
 			return this.CompareTo(shapeCategory);
 		}
 
-		// Token: 0x04004FBB RID: 20411
+		// Token: 0x04004FCE RID: 20430
 		public readonly string Name;
 
-		// Token: 0x04004FBC RID: 20412
+		// Token: 0x04004FCF RID: 20431
 		public readonly string Icon;
 
-		// Token: 0x04004FBD RID: 20413
+		// Token: 0x04004FD0 RID: 20432
 		public readonly int Order;
 
-		// Token: 0x04004FBE RID: 20414
+		// Token: 0x04004FD1 RID: 20433
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly string localizationName;
 	}
 
-	// Token: 0x02000D49 RID: 3401
+	// Token: 0x02000D4A RID: 3402
 	public enum EDebugLevel
 	{
-		// Token: 0x04004FC0 RID: 20416
+		// Token: 0x04004FD3 RID: 20435
 		Off,
-		// Token: 0x04004FC1 RID: 20417
+		// Token: 0x04004FD4 RID: 20436
 		Normal,
-		// Token: 0x04004FC2 RID: 20418
+		// Token: 0x04004FD5 RID: 20437
 		Verbose
 	}
 
-	// Token: 0x02000D4A RID: 3402
+	// Token: 0x02000D4B RID: 3403
 	public struct TextureLabels
 	{
-		// Token: 0x060066F0 RID: 26352 RVA: 0x0028CCFC File Offset: 0x0028AEFC
+		// Token: 0x06006711 RID: 26385 RVA: 0x0028E08C File Offset: 0x0028C28C
 		public TextureLabels(string suffix)
 		{
 			this.Texture = "Texture" + suffix;
@@ -513,16 +513,16 @@ public static class ShapesFromXml
 			this.UseGlobalUV = "UseGlobalUV" + suffix;
 		}
 
-		// Token: 0x04004FC3 RID: 20419
+		// Token: 0x04004FD6 RID: 20438
 		public readonly string Texture;
 
-		// Token: 0x04004FC4 RID: 20420
+		// Token: 0x04004FD7 RID: 20439
 		public readonly string ImposterExchange;
 
-		// Token: 0x04004FC5 RID: 20421
+		// Token: 0x04004FD8 RID: 20440
 		public readonly string ShapeAltTexture;
 
-		// Token: 0x04004FC6 RID: 20422
+		// Token: 0x04004FD9 RID: 20441
 		public readonly string UseGlobalUV;
 	}
 }

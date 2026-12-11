@@ -3,10 +3,10 @@ using System.Collections.Generic;
 
 namespace Webserver.LiveData
 {
-	// Token: 0x02001B63 RID: 7011
+	// Token: 0x02001B75 RID: 7029
 	public abstract class EntityFilterList<T> where T : Entity
 	{
-		// Token: 0x0600D25C RID: 53852 RVA: 0x004C3544 File Offset: 0x004C1744
+		// Token: 0x0600D2CC RID: 53964 RVA: 0x004C68EC File Offset: 0x004C4AEC
 		public void Get(List<T> _list)
 		{
 			_list.Clear();
@@ -25,11 +25,11 @@ namespace Webserver.LiveData
 			}
 			catch (Exception ex)
 			{
-				Log.Exception(ex);
+				Log.Exception(ex, string.Format("Failed to get entities of type {0}", typeof(T)), "WebServer", new SdtdErrorCodes?(SdtdErrorCodes.GenericError));
 			}
 		}
 
-		// Token: 0x0600D25D RID: 53853 RVA: 0x004C35BC File Offset: 0x004C17BC
+		// Token: 0x0600D2CD RID: 53965 RVA: 0x004C6988 File Offset: 0x004C4B88
 		public int GetCount()
 		{
 			int num = 0;
@@ -47,16 +47,16 @@ namespace Webserver.LiveData
 			}
 			catch (Exception ex)
 			{
-				Log.Exception(ex);
+				Log.Exception(ex, string.Format("Failed to get entity count of type {0}", typeof(T)), "WebServer", new SdtdErrorCodes?(SdtdErrorCodes.GenericError));
 			}
 			return num;
 		}
 
-		// Token: 0x0600D25E RID: 53854
+		// Token: 0x0600D2CE RID: 53966
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public abstract T predicate(Entity _e);
 
-		// Token: 0x0600D25F RID: 53855 RVA: 0x0000640C File Offset: 0x0000460C
+		// Token: 0x0600D2CF RID: 53967 RVA: 0x0000640C File Offset: 0x0000460C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public EntityFilterList()
 		{

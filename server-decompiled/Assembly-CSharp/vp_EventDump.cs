@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine.Scripting;
 
-// Token: 0x0200157A RID: 5498
+// Token: 0x0200157F RID: 5503
 [Preserve]
 public class vp_EventDump
 {
-	// Token: 0x0600AC27 RID: 44071 RVA: 0x004042CC File Offset: 0x004024CC
+	// Token: 0x0600AC60 RID: 44128 RVA: 0x00406AAC File Offset: 0x00404CAC
 	public static string Dump(vp_EventHandler handler, string[] eventTypes)
 	{
 		string text = "";
@@ -42,7 +42,7 @@ public class vp_EventDump
 		return text;
 	}
 
-	// Token: 0x0600AC28 RID: 44072 RVA: 0x004043CC File Offset: 0x004025CC
+	// Token: 0x0600AC61 RID: 44129 RVA: 0x00406BAC File Offset: 0x00404DAC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string DumpEventsOfType(string type, string caption, vp_EventHandler handler)
 	{
@@ -86,7 +86,7 @@ public class vp_EventDump
 		return text;
 	}
 
-	// Token: 0x0600AC29 RID: 44073 RVA: 0x004045D4 File Offset: 0x004027D4
+	// Token: 0x0600AC62 RID: 44130 RVA: 0x00406DB4 File Offset: 0x00404FB4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string DumpEventListeners(object e, string[] invokers)
 	{
@@ -198,7 +198,7 @@ public class vp_EventDump
 		return text;
 	}
 
-	// Token: 0x0600AC2A RID: 44074 RVA: 0x0040480C File Offset: 0x00402A0C
+	// Token: 0x0600AC63 RID: 44131 RVA: 0x00406FEC File Offset: 0x004051EC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string[] GetMethodNames(Delegate[] list)
 	{
@@ -244,7 +244,7 @@ public class vp_EventDump
 		return array;
 	}
 
-	// Token: 0x0600AC2B RID: 44075 RVA: 0x004048D4 File Offset: 0x00402AD4
+	// Token: 0x0600AC64 RID: 44132 RVA: 0x004070B4 File Offset: 0x004052B4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Delegate[] RemoveDelegatesFromList(Delegate[] list)
 	{
@@ -259,7 +259,7 @@ public class vp_EventDump
 		return list2.ToArray();
 	}
 
-	// Token: 0x0600AC2C RID: 44076 RVA: 0x00404930 File Offset: 0x00402B30
+	// Token: 0x0600AC65 RID: 44133 RVA: 0x00407110 File Offset: 0x00405310
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string DumpDelegateNames(string[] array)
 	{

@@ -1,22 +1,22 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020013F2 RID: 5106
+// Token: 0x020013F7 RID: 5111
 public class CustomController : MonoBehaviour
 {
-	// Token: 0x0600A012 RID: 40978 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600A04B RID: 41035 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Start()
 	{
 	}
 
-	// Token: 0x0600A013 RID: 40979 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600A04C RID: 41036 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Update()
 	{
 	}
 
-	// Token: 0x0600A014 RID: 40980 RVA: 0x003C6468 File Offset: 0x003C4668
+	// Token: 0x0600A04D RID: 41037 RVA: 0x003C89B8 File Offset: 0x003C6BB8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool CollidesWithX(Vector3 position, float movement, out float newVelocity)
 	{
@@ -31,7 +31,7 @@ public class CustomController : MonoBehaviour
 		return false;
 	}
 
-	// Token: 0x0600A015 RID: 40981 RVA: 0x003C64E4 File Offset: 0x003C46E4
+	// Token: 0x0600A04E RID: 41038 RVA: 0x003C8A34 File Offset: 0x003C6C34
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool CollidesWithY(Vector3 position, float movement, out float newVelocity)
 	{
@@ -68,25 +68,25 @@ public class CustomController : MonoBehaviour
 		return false;
 	}
 
-	// Token: 0x0400793A RID: 31034
+	// Token: 0x0400795E RID: 31070
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float m_BoxWidth = 0.5f;
 
-	// Token: 0x0400793B RID: 31035
+	// Token: 0x0400795F RID: 31071
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 m_Velocity;
 
-	// Token: 0x0400793C RID: 31036
+	// Token: 0x04007960 RID: 31072
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 m_Forward;
 
-	// Token: 0x0400793D RID: 31037
+	// Token: 0x04007961 RID: 31073
 	public float Speed = 0.1f;
 
-	// Token: 0x0400793E RID: 31038
+	// Token: 0x04007962 RID: 31074
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public World m_WorldData;

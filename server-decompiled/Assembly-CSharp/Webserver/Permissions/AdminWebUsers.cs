@@ -6,11 +6,11 @@ using System.Xml;
 
 namespace Webserver.Permissions
 {
-	// Token: 0x02001B5F RID: 7007
+	// Token: 0x02001B71 RID: 7025
 	public class AdminWebUsers : AdminSectionAbs
 	{
-		// Token: 0x17001A7C RID: 6780
-		// (get) Token: 0x0600D247 RID: 53831 RVA: 0x004C3052 File Offset: 0x004C1252
+		// Token: 0x17001A92 RID: 6802
+		// (get) Token: 0x0600D2B7 RID: 53943 RVA: 0x004C63FA File Offset: 0x004C45FA
 		public static AdminWebUsers Instance
 		{
 			get
@@ -19,19 +19,19 @@ namespace Webserver.Permissions
 			}
 		}
 
-		// Token: 0x0600D248 RID: 53832 RVA: 0x004C3063 File Offset: 0x004C1263
+		// Token: 0x0600D2B8 RID: 53944 RVA: 0x004C640B File Offset: 0x004C460B
 		public AdminWebUsers(AdminTools _parent)
 			: base(_parent, "webusers")
 		{
 		}
 
-		// Token: 0x0600D249 RID: 53833 RVA: 0x004C307C File Offset: 0x004C127C
+		// Token: 0x0600D2B9 RID: 53945 RVA: 0x004C6424 File Offset: 0x004C4624
 		public override void Clear()
 		{
 			this.users.Clear();
 		}
 
-		// Token: 0x0600D24A RID: 53834 RVA: 0x004C308C File Offset: 0x004C128C
+		// Token: 0x0600D2BA RID: 53946 RVA: 0x004C6434 File Offset: 0x004C4634
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void ParseElement(XmlElement _childElement)
 		{
@@ -42,7 +42,7 @@ namespace Webserver.Permissions
 			}
 		}
 
-		// Token: 0x0600D24B RID: 53835 RVA: 0x004C30B8 File Offset: 0x004C12B8
+		// Token: 0x0600D2BB RID: 53947 RVA: 0x004C6460 File Offset: 0x004C4660
 		public override void Save(XmlElement _root)
 		{
 			XmlElement xmlElement = _root.AddXmlElement(this.SectionTypeName);
@@ -56,7 +56,7 @@ namespace Webserver.Permissions
 			}
 		}
 
-		// Token: 0x0600D24C RID: 53836 RVA: 0x004C3128 File Offset: 0x004C1328
+		// Token: 0x0600D2BC RID: 53948 RVA: 0x004C64D0 File Offset: 0x004C46D0
 		public void AddUser(string _name, string _password, PlatformUserIdentifierAbs _userIdentifier, PlatformUserIdentifierAbs _crossPlatformIdentifier)
 		{
 			AdminTools parent = this.Parent;
@@ -68,7 +68,7 @@ namespace Webserver.Permissions
 			}
 		}
 
-		// Token: 0x0600D24D RID: 53837 RVA: 0x004C3188 File Offset: 0x004C1388
+		// Token: 0x0600D2BD RID: 53949 RVA: 0x004C6530 File Offset: 0x004C4730
 		public bool RemoveUser(string _name)
 		{
 			AdminTools parent = this.Parent;
@@ -85,7 +85,7 @@ namespace Webserver.Permissions
 			return flag3;
 		}
 
-		// Token: 0x0600D24E RID: 53838 RVA: 0x004C31E0 File Offset: 0x004C13E0
+		// Token: 0x0600D2BE RID: 53950 RVA: 0x004C6588 File Offset: 0x004C4788
 		public Dictionary<string, AdminWebUsers.WebUser> GetUsers()
 		{
 			AdminTools parent = this.Parent;
@@ -97,7 +97,7 @@ namespace Webserver.Permissions
 			return dictionary;
 		}
 
-		// Token: 0x0600D24F RID: 53839 RVA: 0x004C3224 File Offset: 0x004C1424
+		// Token: 0x0600D2BF RID: 53951 RVA: 0x004C65CC File Offset: 0x004C47CC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static byte[] Hash(string _input)
 		{
@@ -109,7 +109,7 @@ namespace Webserver.Permissions
 			return array;
 		}
 
-		// Token: 0x0600D250 RID: 53840 RVA: 0x004C3268 File Offset: 0x004C1468
+		// Token: 0x0600D2C0 RID: 53952 RVA: 0x004C6610 File Offset: 0x004C4810
 		public bool TryGetUser(string _name, string _password, out AdminWebUsers.WebUser _result)
 		{
 			AdminTools parent = this.Parent;
@@ -129,7 +129,7 @@ namespace Webserver.Permissions
 			return flag2;
 		}
 
-		// Token: 0x0600D251 RID: 53841 RVA: 0x004C32C8 File Offset: 0x004C14C8
+		// Token: 0x0600D2C1 RID: 53953 RVA: 0x004C6670 File Offset: 0x004C4870
 		public bool HasUser(PlatformUserIdentifierAbs _platformUser, PlatformUserIdentifierAbs _crossPlatformUser, out AdminWebUsers.WebUser _result)
 		{
 			AdminTools parent = this.Parent;
@@ -154,14 +154,14 @@ namespace Webserver.Permissions
 			return flag2;
 		}
 
-		// Token: 0x04009F98 RID: 40856
+		// Token: 0x0400A003 RID: 40963
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Dictionary<string, AdminWebUsers.WebUser> users = new CaseInsensitiveStringDictionary<AdminWebUsers.WebUser>();
 
-		// Token: 0x02001B60 RID: 7008
+		// Token: 0x02001B72 RID: 7026
 		public readonly struct WebUser
 		{
-			// Token: 0x0600D252 RID: 53842 RVA: 0x004C3380 File Offset: 0x004C1580
+			// Token: 0x0600D2C2 RID: 53954 RVA: 0x004C6728 File Offset: 0x004C4928
 			public WebUser(string _name, byte[] _passwordHash, PlatformUserIdentifierAbs _platformUser, PlatformUserIdentifierAbs _crossPlatformUser)
 			{
 				this.Name = _name;
@@ -170,7 +170,7 @@ namespace Webserver.Permissions
 				this.CrossPlatformUser = _crossPlatformUser;
 			}
 
-			// Token: 0x0600D253 RID: 53843 RVA: 0x004C339F File Offset: 0x004C159F
+			// Token: 0x0600D2C3 RID: 53955 RVA: 0x004C6747 File Offset: 0x004C4947
 			public WebUser(string _name, string _password, PlatformUserIdentifierAbs _platformUser, PlatformUserIdentifierAbs _crossPlatformUser)
 			{
 				this.Name = _name;
@@ -179,7 +179,7 @@ namespace Webserver.Permissions
 				this.CrossPlatformUser = _crossPlatformUser;
 			}
 
-			// Token: 0x0600D254 RID: 53844 RVA: 0x004C33C4 File Offset: 0x004C15C4
+			// Token: 0x0600D2C4 RID: 53956 RVA: 0x004C676C File Offset: 0x004C496C
 			public void ToXml(XmlElement _parent)
 			{
 				XmlElement xmlElement = _parent.AddXmlElement("user");
@@ -193,7 +193,7 @@ namespace Webserver.Permissions
 				crossPlatformUser.ToXml(xmlElement, "cross");
 			}
 
-			// Token: 0x0600D255 RID: 53845 RVA: 0x004C342C File Offset: 0x004C162C
+			// Token: 0x0600D2C5 RID: 53957 RVA: 0x004C67D4 File Offset: 0x004C49D4
 			public static bool TryParse(XmlElement _element, out AdminWebUsers.WebUser _result)
 			{
 				_result = default(AdminWebUsers.WebUser);
@@ -221,22 +221,22 @@ namespace Webserver.Permissions
 				return true;
 			}
 
-			// Token: 0x0600D256 RID: 53846 RVA: 0x004C34D5 File Offset: 0x004C16D5
+			// Token: 0x0600D2C6 RID: 53958 RVA: 0x004C687D File Offset: 0x004C4A7D
 			public bool ValidatePassword(string _password)
 			{
 				return Utils.ArrayEquals(AdminWebUsers.Hash(_password), this.PasswordHash);
 			}
 
-			// Token: 0x04009F99 RID: 40857
+			// Token: 0x0400A004 RID: 40964
 			public readonly string Name;
 
-			// Token: 0x04009F9A RID: 40858
+			// Token: 0x0400A005 RID: 40965
 			public readonly byte[] PasswordHash;
 
-			// Token: 0x04009F9B RID: 40859
+			// Token: 0x0400A006 RID: 40966
 			public readonly PlatformUserIdentifierAbs PlatformUser;
 
-			// Token: 0x04009F9C RID: 40860
+			// Token: 0x0400A007 RID: 40967
 			public readonly PlatformUserIdentifierAbs CrossPlatformUser;
 		}
 	}

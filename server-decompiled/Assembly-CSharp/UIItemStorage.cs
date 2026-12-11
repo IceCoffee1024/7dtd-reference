@@ -6,8 +6,8 @@ using UnityEngine;
 [AddComponentMenu("NGUI/Examples/UI Item Storage")]
 public class UIItemStorage : MonoBehaviour
 {
-	// Token: 0x17000019 RID: 25
-	// (get) Token: 0x0600016B RID: 363 RVA: 0x0000F15F File Offset: 0x0000D35F
+	// Token: 0x17000018 RID: 24
+	// (get) Token: 0x0600016A RID: 362 RVA: 0x0000EF93 File Offset: 0x0000D193
 	public List<InvGameItem> items
 	{
 		get
@@ -20,7 +20,7 @@ public class UIItemStorage : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600016C RID: 364 RVA: 0x0000F188 File Offset: 0x0000D388
+	// Token: 0x0600016B RID: 363 RVA: 0x0000EFBC File Offset: 0x0000D1BC
 	public InvGameItem GetItem(int slot)
 	{
 		if (slot >= this.items.Count)
@@ -30,7 +30,7 @@ public class UIItemStorage : MonoBehaviour
 		return this.mItems[slot];
 	}
 
-	// Token: 0x0600016D RID: 365 RVA: 0x0000F1A6 File Offset: 0x0000D3A6
+	// Token: 0x0600016C RID: 364 RVA: 0x0000EFDA File Offset: 0x0000D1DA
 	public InvGameItem Replace(int slot, InvGameItem item)
 	{
 		if (slot < this.maxItemCount)
@@ -42,7 +42,7 @@ public class UIItemStorage : MonoBehaviour
 		return item;
 	}
 
-	// Token: 0x0600016E RID: 366 RVA: 0x0000F1CC File Offset: 0x0000D3CC
+	// Token: 0x0600016D RID: 365 RVA: 0x0000F000 File Offset: 0x0000D200
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{

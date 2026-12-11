@@ -1,18 +1,18 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F24 RID: 3876
+// Token: 0x02000F26 RID: 3878
 [Preserve]
 public class XUiC_Counter : XUiController
 {
 	// Token: 0x140000CF RID: 207
-	// (add) Token: 0x060078DC RID: 30940 RVA: 0x002DCFA0 File Offset: 0x002DB1A0
-	// (remove) Token: 0x060078DD RID: 30941 RVA: 0x002DCFD8 File Offset: 0x002DB1D8
+	// (add) Token: 0x06007901 RID: 30977 RVA: 0x002DE694 File Offset: 0x002DC894
+	// (remove) Token: 0x06007902 RID: 30978 RVA: 0x002DE6CC File Offset: 0x002DC8CC
 	public event XUiEvent_OnCountChanged OnCountChanged;
 
-	// Token: 0x17000E45 RID: 3653
-	// (get) Token: 0x060078DE RID: 30942 RVA: 0x002DD00D File Offset: 0x002DB20D
-	// (set) Token: 0x060078DF RID: 30943 RVA: 0x002DD015 File Offset: 0x002DB215
+	// Token: 0x17000E47 RID: 3655
+	// (get) Token: 0x06007903 RID: 30979 RVA: 0x002DE701 File Offset: 0x002DC901
+	// (set) Token: 0x06007904 RID: 30980 RVA: 0x002DE709 File Offset: 0x002DC909
 	public int Count
 	{
 		get
@@ -26,7 +26,7 @@ public class XUiC_Counter : XUiController
 		}
 	}
 
-	// Token: 0x060078E0 RID: 30944 RVA: 0x002DD028 File Offset: 0x002DB228
+	// Token: 0x06007905 RID: 30981 RVA: 0x002DE71C File Offset: 0x002DC91C
 	public override void Init()
 	{
 		base.Init();
@@ -57,7 +57,7 @@ public class XUiC_Counter : XUiController
 		this.textInput.OnInputSelectedHandler += this.TextInput_HandleInputDeselected;
 	}
 
-	// Token: 0x060078E1 RID: 30945 RVA: 0x002DD13C File Offset: 0x002DB33C
+	// Token: 0x06007906 RID: 30982 RVA: 0x002DE830 File Offset: 0x002DCA30
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void HandleCountChangedEvent()
 	{
@@ -70,7 +70,7 @@ public class XUiC_Counter : XUiController
 		}
 	}
 
-	// Token: 0x060078E2 RID: 30946 RVA: 0x002DD178 File Offset: 0x002DB378
+	// Token: 0x06007907 RID: 30983 RVA: 0x002DE86C File Offset: 0x002DCA6C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void TextInput_OnChangeHandler(XUiController _sender, string _text, bool _changeFromCode)
 	{
@@ -95,7 +95,7 @@ public class XUiC_Counter : XUiController
 		this.HandleCountChangedEvent();
 	}
 
-	// Token: 0x060078E3 RID: 30947 RVA: 0x002DD214 File Offset: 0x002DB414
+	// Token: 0x06007908 RID: 30984 RVA: 0x002DE908 File Offset: 0x002DCB08
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void HandleMaxCountOnPress(XUiController _sender, int _mouseButton)
 	{
@@ -103,7 +103,7 @@ public class XUiC_Counter : XUiController
 		this.HandleCountChangedEvent();
 	}
 
-	// Token: 0x060078E4 RID: 30948 RVA: 0x002DD228 File Offset: 0x002DB428
+	// Token: 0x06007909 RID: 30985 RVA: 0x002DE91C File Offset: 0x002DCB1C
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -117,7 +117,7 @@ public class XUiC_Counter : XUiController
 		}
 	}
 
-	// Token: 0x060078E5 RID: 30949 RVA: 0x002DD2D5 File Offset: 0x002DB4D5
+	// Token: 0x0600790A RID: 30986 RVA: 0x002DE9C9 File Offset: 0x002DCBC9
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void HandleCountDownOnPress(XUiController _sender, int _mouseButton)
 	{
@@ -130,7 +130,7 @@ public class XUiC_Counter : XUiController
 		this.ForceTextRefresh();
 	}
 
-	// Token: 0x060078E6 RID: 30950 RVA: 0x002DD305 File Offset: 0x002DB505
+	// Token: 0x0600790B RID: 30987 RVA: 0x002DE9F9 File Offset: 0x002DCBF9
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void HandleCountUpOnPress(XUiController _sender, int _mouseButton)
 	{
@@ -143,7 +143,7 @@ public class XUiC_Counter : XUiController
 		}
 	}
 
-	// Token: 0x060078E7 RID: 30951 RVA: 0x002DD33A File Offset: 0x002DB53A
+	// Token: 0x0600790C RID: 30988 RVA: 0x002DEA2E File Offset: 0x002DCC2E
 	public void SetToMaxCount()
 	{
 		this.Count = this.MaxCount;
@@ -152,7 +152,7 @@ public class XUiC_Counter : XUiController
 		this.ForceTextRefresh();
 	}
 
-	// Token: 0x060078E8 RID: 30952 RVA: 0x002DD35A File Offset: 0x002DB55A
+	// Token: 0x0600790D RID: 30989 RVA: 0x002DEA4E File Offset: 0x002DCC4E
 	public void SetCount(int count)
 	{
 		if (this.Count != count)
@@ -162,7 +162,7 @@ public class XUiC_Counter : XUiController
 		}
 	}
 
-	// Token: 0x060078E9 RID: 30953 RVA: 0x002DD374 File Offset: 0x002DB574
+	// Token: 0x0600790E RID: 30990 RVA: 0x002DEA68 File Offset: 0x002DCC68
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleStepClamping()
 	{
@@ -176,13 +176,13 @@ public class XUiC_Counter : XUiController
 		}
 	}
 
-	// Token: 0x060078EA RID: 30954 RVA: 0x002DD3AC File Offset: 0x002DB5AC
+	// Token: 0x0600790F RID: 30991 RVA: 0x002DEAA0 File Offset: 0x002DCCA0
 	public void ForceTextRefresh()
 	{
 		((XUiV_Label)this.counter.ViewComponent).Text = (this.textInput.Text = this.count.ToString());
 	}
 
-	// Token: 0x060078EB RID: 30955 RVA: 0x002DD3E7 File Offset: 0x002DB5E7
+	// Token: 0x06007910 RID: 30992 RVA: 0x002DEADB File Offset: 0x002DCCDB
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void TextInput_HandleInputDeselected(XUiController _sender, bool _selected)
 	{
@@ -192,37 +192,37 @@ public class XUiC_Counter : XUiController
 		}
 	}
 
-	// Token: 0x04005997 RID: 22935
+	// Token: 0x040059AC RID: 22956
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiController countUp;
 
-	// Token: 0x04005998 RID: 22936
+	// Token: 0x040059AD RID: 22957
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiController countDown;
 
-	// Token: 0x04005999 RID: 22937
+	// Token: 0x040059AE RID: 22958
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiController countMax;
 
-	// Token: 0x0400599A RID: 22938
+	// Token: 0x040059AF RID: 22959
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiController counter;
 
-	// Token: 0x0400599B RID: 22939
+	// Token: 0x040059B0 RID: 22960
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiC_TextInput textInput;
 
-	// Token: 0x0400599C RID: 22940
+	// Token: 0x040059B1 RID: 22961
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int count = 1;
 
-	// Token: 0x0400599D RID: 22941
+	// Token: 0x040059B2 RID: 22962
 	public int MaxCount = 1;
 
-	// Token: 0x0400599E RID: 22942
+	// Token: 0x040059B3 RID: 22963
 	public int Step = 1;
 
-	// Token: 0x0400599F RID: 22943
+	// Token: 0x040059B4 RID: 22964
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiEvent_InputOnChangedEventHandler textInputChangedDelegate;
 }

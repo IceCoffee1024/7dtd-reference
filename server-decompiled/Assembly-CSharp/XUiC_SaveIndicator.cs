@@ -2,11 +2,11 @@
 using System.Diagnostics;
 using UnityEngine.Scripting;
 
-// Token: 0x0200103D RID: 4157
+// Token: 0x0200103F RID: 4159
 [Preserve]
 public class XUiC_SaveIndicator : XUiController
 {
-	// Token: 0x060082D1 RID: 33489 RVA: 0x0031CDD4 File Offset: 0x0031AFD4
+	// Token: 0x060082F7 RID: 33527 RVA: 0x0031E6FC File Offset: 0x0031C8FC
 	public override void Init()
 	{
 		base.Init();
@@ -17,7 +17,7 @@ public class XUiC_SaveIndicator : XUiController
 		this.xui.SaveIndicator = this;
 	}
 
-	// Token: 0x060082D2 RID: 33490 RVA: 0x0031CE38 File Offset: 0x0031B038
+	// Token: 0x060082F8 RID: 33528 RVA: 0x0031E760 File Offset: 0x0031C960
 	public override void Cleanup()
 	{
 		base.Cleanup();
@@ -30,14 +30,14 @@ public class XUiC_SaveIndicator : XUiController
 		this.xui.SaveIndicator = null;
 	}
 
-	// Token: 0x060082D3 RID: 33491 RVA: 0x0031CE94 File Offset: 0x0031B094
+	// Token: 0x060082F9 RID: 33529 RVA: 0x0031E7BC File Offset: 0x0031C9BC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnCommitStarted()
 	{
 		this.m_commitInProgress = true;
 	}
 
-	// Token: 0x060082D4 RID: 33492 RVA: 0x0031CE9D File Offset: 0x0031B09D
+	// Token: 0x060082FA RID: 33530 RVA: 0x0031E7C5 File Offset: 0x0031C9C5
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnCommitFinished()
 	{
@@ -45,7 +45,7 @@ public class XUiC_SaveIndicator : XUiController
 		this.m_commitInProgress = false;
 	}
 
-	// Token: 0x060082D5 RID: 33493 RVA: 0x0031CEB4 File Offset: 0x0031B0B4
+	// Token: 0x060082FB RID: 33531 RVA: 0x0031E7DC File Offset: 0x0031C9DC
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -57,7 +57,7 @@ public class XUiC_SaveIndicator : XUiController
 		base.RefreshBindings();
 	}
 
-	// Token: 0x060082D6 RID: 33494 RVA: 0x0031CF21 File Offset: 0x0031B121
+	// Token: 0x060082FC RID: 33532 RVA: 0x0031E849 File Offset: 0x0031CA49
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -69,23 +69,23 @@ public class XUiC_SaveIndicator : XUiController
 		return base.GetBindingValueInternal(ref _value, _bindingName);
 	}
 
-	// Token: 0x040060FF RID: 24831
+	// Token: 0x04006114 RID: 24852
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly TimeSpan TailDuration = TimeSpan.FromSeconds(2.0);
 
-	// Token: 0x04006100 RID: 24832
+	// Token: 0x04006115 RID: 24853
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ISaveDataManager m_saveDataManager;
 
-	// Token: 0x04006101 RID: 24833
+	// Token: 0x04006116 RID: 24854
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Stopwatch m_tailTimer;
 
-	// Token: 0x04006102 RID: 24834
+	// Token: 0x04006117 RID: 24855
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool m_commitInProgress;
 
-	// Token: 0x04006103 RID: 24835
+	// Token: 0x04006118 RID: 24856
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool shouldShow;
 }

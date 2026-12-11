@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using AssetManagement;
 using UnityEngine;
 
-// Token: 0x02000610 RID: 1552
+// Token: 0x0200060F RID: 1551
 public class ThrownWeaponMoveScript : MonoBehaviour
 {
-	// Token: 0x06003291 RID: 12945 RVA: 0x00148830 File Offset: 0x00146A30
+	// Token: 0x060032A6 RID: 12966 RVA: 0x00148D90 File Offset: 0x00146F90
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Awake()
 	{
@@ -16,7 +16,7 @@ public class ThrownWeaponMoveScript : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06003292 RID: 12946 RVA: 0x0014884C File Offset: 0x00146A4C
+	// Token: 0x060032A7 RID: 12967 RVA: 0x00148DAC File Offset: 0x00146FAC
 	public void Fire(Vector3 _idealStartPosition, Vector3 _flyDirection, Entity _firingEntity, int _hmOverride = 0, float _velocity = -1f)
 	{
 		this.flyDirection = _flyDirection.normalized;
@@ -57,7 +57,7 @@ public class ThrownWeaponMoveScript : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06003293 RID: 12947 RVA: 0x00148A1C File Offset: 0x00146C1C
+	// Token: 0x060032A8 RID: 12968 RVA: 0x00148F7C File Offset: 0x0014717C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void FixedUpdate()
 	{
@@ -108,7 +108,7 @@ public class ThrownWeaponMoveScript : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06003294 RID: 12948 RVA: 0x00148BC0 File Offset: 0x00146DC0
+	// Token: 0x060032A9 RID: 12969 RVA: 0x00149120 File Offset: 0x00147320
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void checkCollision(Vector3 _amountToMove)
 	{
@@ -177,13 +177,13 @@ public class ThrownWeaponMoveScript : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06003295 RID: 12949 RVA: 0x00148FD3 File Offset: 0x001471D3
+	// Token: 0x060032AA RID: 12970 RVA: 0x00149533 File Offset: 0x00147733
 	public void DropStuckProjectile()
 	{
 		global::UnityEngine.Object.Destroy(base.gameObject);
 	}
 
-	// Token: 0x06003296 RID: 12950 RVA: 0x00148FE0 File Offset: 0x001471E0
+	// Token: 0x060032AB RID: 12971 RVA: 0x00149540 File Offset: 0x00147740
 	public void OnDestroy()
 	{
 		this.assetHandle.Destroy();
@@ -210,7 +210,7 @@ public class ThrownWeaponMoveScript : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06003297 RID: 12951 RVA: 0x001491D4 File Offset: 0x001473D4
+	// Token: 0x060032AC RID: 12972 RVA: 0x00149734 File Offset: 0x00147934
 	public bool TryCollect(EntityPlayerLocal _player)
 	{
 		if (!this.itemWeapon.IsSticky)
@@ -228,102 +228,102 @@ public class ThrownWeaponMoveScript : MonoBehaviour
 		return false;
 	}
 
-	// Token: 0x06003298 RID: 12952 RVA: 0x0014924E File Offset: 0x0014744E
+	// Token: 0x060032AD RID: 12973 RVA: 0x001497AE File Offset: 0x001479AE
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public List<string> getBuffActions()
 	{
 		return this.itemActionThrownWeapon.BuffActions;
 	}
 
-	// Token: 0x040027F3 RID: 10227
+	// Token: 0x040027FB RID: 10235
 	public const int InvalidID = -1;
 
-	// Token: 0x040027F4 RID: 10228
+	// Token: 0x040027FC RID: 10236
 	public int ProjectileID = -1;
 
-	// Token: 0x040027F5 RID: 10229
+	// Token: 0x040027FD RID: 10237
 	public int ProjectileOwnerID;
 
-	// Token: 0x040027F6 RID: 10230
+	// Token: 0x040027FE RID: 10238
 	public InstanceHandle<GameObject> assetHandle;
 
-	// Token: 0x040027F7 RID: 10231
+	// Token: 0x040027FF RID: 10239
 	public ItemActionThrownWeapon itemActionThrownWeapon;
 
-	// Token: 0x040027F8 RID: 10232
+	// Token: 0x04002800 RID: 10240
 	public ItemClass itemWeapon;
 
-	// Token: 0x040027F9 RID: 10233
+	// Token: 0x04002801 RID: 10241
 	public ItemValue itemValueWeapon;
 
-	// Token: 0x040027FA RID: 10234
-	public ItemActionThrowAway.MyInventoryData actionData;
-
-	// Token: 0x040027FB RID: 10235
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public static GameManager gameManager;
-
-	// Token: 0x040027FC RID: 10236
-	public Vector3 flyDirection;
-
-	// Token: 0x040027FD RID: 10237
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public Vector3 idealPosition;
-
-	// Token: 0x040027FE RID: 10238
-	public Vector3 velocity;
-
-	// Token: 0x040027FF RID: 10239
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float timeShotStarted;
-
-	// Token: 0x04002800 RID: 10240
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public bool bArmed;
-
-	// Token: 0x04002801 RID: 10241
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public Entity firingEntity;
-
 	// Token: 0x04002802 RID: 10242
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public Vector3 previousPosition;
+	public ItemActionThrowAway.MyInventoryData actionData;
 
 	// Token: 0x04002803 RID: 10243
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public Vector3 gravity;
+	public static GameManager gameManager;
 
 	// Token: 0x04002804 RID: 10244
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public bool bOnIdealPos;
+	public Vector3 flyDirection;
 
 	// Token: 0x04002805 RID: 10245
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public int hmOverride;
+	public Vector3 idealPosition;
 
 	// Token: 0x04002806 RID: 10246
+	public Vector3 velocity;
+
+	// Token: 0x04002807 RID: 10247
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public float timeShotStarted;
+
+	// Token: 0x04002808 RID: 10248
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public bool bArmed;
+
+	// Token: 0x04002809 RID: 10249
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Entity firingEntity;
+
+	// Token: 0x0400280A RID: 10250
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Vector3 previousPosition;
+
+	// Token: 0x0400280B RID: 10251
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Vector3 gravity;
+
+	// Token: 0x0400280C RID: 10252
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public bool bOnIdealPos;
+
+	// Token: 0x0400280D RID: 10253
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public int hmOverride;
+
+	// Token: 0x0400280E RID: 10254
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public NavObject NavObject;
 
-	// Token: 0x04002807 RID: 10247
+	// Token: 0x0400280F RID: 10255
 	public Vector3 FinalPosition;
 
-	// Token: 0x04002808 RID: 10248
+	// Token: 0x04002810 RID: 10256
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public CollisionParticleController waterCollisionParticles = new CollisionParticleController();
 
-	// Token: 0x04002809 RID: 10249
+	// Token: 0x04002811 RID: 10257
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public EntityAlive stuckInEntity;

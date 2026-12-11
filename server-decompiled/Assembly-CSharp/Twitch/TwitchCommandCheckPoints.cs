@@ -3,11 +3,11 @@ using System.Collections.Generic;
 
 namespace Twitch
 {
-	// Token: 0x0200186F RID: 6255
+	// Token: 0x0200187F RID: 6271
 	public class TwitchCommandCheckPoints : BaseTwitchCommand
 	{
-		// Token: 0x1700181A RID: 6170
-		// (get) Token: 0x0600C0F9 RID: 49401 RVA: 0x0046F3B9 File Offset: 0x0046D5B9
+		// Token: 0x17001830 RID: 6192
+		// (get) Token: 0x0600C15F RID: 49503 RVA: 0x004724C9 File Offset: 0x004706C9
 		public override string[] CommandText
 		{
 			get
@@ -16,8 +16,8 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x1700181B RID: 6171
-		// (get) Token: 0x0600C0FA RID: 49402 RVA: 0x0046F3D1 File Offset: 0x0046D5D1
+		// Token: 0x17001831 RID: 6193
+		// (get) Token: 0x0600C160 RID: 49504 RVA: 0x004724E1 File Offset: 0x004706E1
 		public override string[] LocalizedCommandNames
 		{
 			get
@@ -30,7 +30,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C0FB RID: 49403 RVA: 0x0046F3F8 File Offset: 0x0046D5F8
+		// Token: 0x0600C161 RID: 49505 RVA: 0x00472508 File Offset: 0x00470708
 		public override void Execute(ViewerEntry entry, TwitchIRCClient.TwitchChatMessage message)
 		{
 			string[] array = message.Message.Split(' ', StringSplitOptions.None);
@@ -63,7 +63,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C0FC RID: 49404 RVA: 0x0046F4A0 File Offset: 0x0046D6A0
+		// Token: 0x0600C162 RID: 49506 RVA: 0x004725B0 File Offset: 0x004707B0
 		public override void ExecuteConsole(List<string> arguments)
 		{
 			if (arguments.Count != 2)

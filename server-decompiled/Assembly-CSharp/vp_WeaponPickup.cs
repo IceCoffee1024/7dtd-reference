@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x0200161D RID: 5661
+// Token: 0x02001622 RID: 5666
 public class vp_WeaponPickup : vp_Pickup
 {
-	// Token: 0x0600B001 RID: 45057 RVA: 0x0041A628 File Offset: 0x00418828
+	// Token: 0x0600B03A RID: 45114 RVA: 0x0041CE08 File Offset: 0x0041B008
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool TryGive(vp_FPPlayerEventHandler player)
 	{
@@ -23,6 +23,6 @@ public class vp_WeaponPickup : vp_Pickup
 		return true;
 	}
 
-	// Token: 0x04008376 RID: 33654
+	// Token: 0x0400839A RID: 33690
 	public int AmmoIncluded;
 }

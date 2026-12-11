@@ -9,30 +9,30 @@ using UnityEngine.Scripting;
 
 namespace DynamicMusic
 {
-	// Token: 0x02001A86 RID: 6790
+	// Token: 0x02001A98 RID: 6808
 	[Preserve]
 	public abstract class LayeredContent : Content
 	{
-		// Token: 0x170019BB RID: 6587
-		// (get) Token: 0x0600CDB4 RID: 52660 RVA: 0x004ADE5D File Offset: 0x004AC05D
-		// (set) Token: 0x0600CDB5 RID: 52661 RVA: 0x004ADE65 File Offset: 0x004AC065
+		// Token: 0x170019D1 RID: 6609
+		// (get) Token: 0x0600CE24 RID: 52772 RVA: 0x004B1195 File Offset: 0x004AF395
+		// (set) Token: 0x0600CE25 RID: 52773 RVA: 0x004B119D File Offset: 0x004AF39D
 		public LayerType Layer
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x0600CDB6 RID: 52662 RVA: 0x004ADE6E File Offset: 0x004AC06E
+		// Token: 0x0600CE26 RID: 52774 RVA: 0x004B11A6 File Offset: 0x004AF3A6
 		public LayeredContent()
 		{
 			this.clips = new EnumDictionary<PlacementType, IClipAdapter>();
 		}
 
-		// Token: 0x0600CDB7 RID: 52663
+		// Token: 0x0600CE27 RID: 52775
 		public abstract float GetSample(PlacementType _placement, int _idx, params float[] _params);
 
-		// Token: 0x170019BC RID: 6588
-		// (get) Token: 0x0600CDB8 RID: 52664 RVA: 0x004ADE84 File Offset: 0x004AC084
+		// Token: 0x170019D2 RID: 6610
+		// (get) Token: 0x0600CE28 RID: 52776 RVA: 0x004B11BC File Offset: 0x004AF3BC
 		public override bool IsLoaded
 		{
 			get
@@ -51,7 +51,7 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x0600CDB9 RID: 52665 RVA: 0x004ADEE4 File Offset: 0x004AC0E4
+		// Token: 0x0600CE29 RID: 52777 RVA: 0x004B121C File Offset: 0x004AF41C
 		public override IEnumerator Load()
 		{
 			foreach (IClipAdapter clipAdapter in this.clips.Values)
@@ -63,7 +63,7 @@ namespace DynamicMusic
 			yield break;
 		}
 
-		// Token: 0x0600CDBA RID: 52666 RVA: 0x004ADEF4 File Offset: 0x004AC0F4
+		// Token: 0x0600CE2A RID: 52778 RVA: 0x004B122C File Offset: 0x004AF42C
 		public void LoadImmediate()
 		{
 			foreach (IClipAdapter clipAdapter in this.clips.Values)
@@ -72,7 +72,7 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x0600CDBB RID: 52667 RVA: 0x004ADF4C File Offset: 0x004AC14C
+		// Token: 0x0600CE2B RID: 52779 RVA: 0x004B1284 File Offset: 0x004AF484
 		public override void Unload()
 		{
 			foreach (IClipAdapter clipAdapter in this.clips.Values)
@@ -81,7 +81,7 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x0600CDBC RID: 52668 RVA: 0x004ADFA4 File Offset: 0x004AC1A4
+		// Token: 0x0600CE2C RID: 52780 RVA: 0x004B12DC File Offset: 0x004AF4DC
 		public override void ParseFromXml(XElement _xmlNode)
 		{
 			base.ParseFromXml(_xmlNode);
@@ -89,7 +89,7 @@ namespace DynamicMusic
 			this.Layer = EnumUtils.Parse<LayerType>(_xmlNode.Parent.GetAttribute("name"), false);
 		}
 
-		// Token: 0x0600CDBD RID: 52669 RVA: 0x004AE000 File Offset: 0x004AC200
+		// Token: 0x0600CE2D RID: 52781 RVA: 0x004B1338 File Offset: 0x004AF538
 		public void SetData(string _clipAdapterType, int _num, SectionType _section, LayerType _layer, bool loopOnly = false)
 		{
 			base.Name = _num.ToString("000") + DMSConstants.SectionAbbrvs[_section] + DMSConstants.LayerAbbrvs[_layer];
@@ -103,7 +103,7 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x0600CDBE RID: 52670 RVA: 0x004AE074 File Offset: 0x004AC274
+		// Token: 0x0600CE2E RID: 52782 RVA: 0x004B13AC File Offset: 0x004AF5AC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void AddClipAdapter(string _clipAdapterType, int _num, SectionType _section, LayerType _layer, PlacementType _placement)
 		{
@@ -112,14 +112,14 @@ namespace DynamicMusic
 			this.clips.Add(_placement, clipAdapter);
 		}
 
-		// Token: 0x0600CDBF RID: 52671 RVA: 0x004AE0A7 File Offset: 0x004AC2A7
+		// Token: 0x0600CE2F RID: 52783 RVA: 0x004B13DF File Offset: 0x004AF5DF
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static IClipAdapter CreateClipAdapter(string _type)
 		{
 			return (IClipAdapter)Activator.CreateInstance(ReflectionHelpers.GetTypeWithPrefix("DynamicMusic.", _type));
 		}
 
-		// Token: 0x0600CDC0 RID: 52672 RVA: 0x004AE0C0 File Offset: 0x004AC2C0
+		// Token: 0x0600CE30 RID: 52784 RVA: 0x004B13F8 File Offset: 0x004AF5F8
 		public static T Get<T>(SectionType _section, LayerType _layer) where T : LayeredContent
 		{
 			(from e in Content.AllContent.OfType<T>()
@@ -135,7 +135,7 @@ namespace DynamicMusic
 			return default(T);
 		}
 
-		// Token: 0x0600CDC1 RID: 52673 RVA: 0x004AE148 File Offset: 0x004AC348
+		// Token: 0x0600CE31 RID: 52785 RVA: 0x004B1480 File Offset: 0x004AF680
 		public static void ReadyQueuesImmediate()
 		{
 			LayeredContent.queueFor.Clear();
@@ -162,7 +162,7 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x0600CDC2 RID: 52674 RVA: 0x004AE278 File Offset: 0x004AC478
+		// Token: 0x0600CE32 RID: 52786 RVA: 0x004B15B0 File Offset: 0x004AF7B0
 		public static void ClearQueues()
 		{
 			foreach (ContentQueue contentQueue in LayeredContent.queueFor.Values)
@@ -172,11 +172,11 @@ namespace DynamicMusic
 			LayeredContent.queueFor.Clear();
 		}
 
-		// Token: 0x04009C58 RID: 40024
+		// Token: 0x04009CC3 RID: 40131
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static Dictionary<Tuple<SectionType, LayerType>, ContentQueue> queueFor = new Dictionary<Tuple<SectionType, LayerType>, ContentQueue>();
 
-		// Token: 0x04009C59 RID: 40025
+		// Token: 0x04009CC4 RID: 40132
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public EnumDictionary<PlacementType, IClipAdapter> clips;
 	}

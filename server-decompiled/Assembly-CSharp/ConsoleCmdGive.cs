@@ -3,25 +3,25 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000226 RID: 550
+// Token: 0x02000225 RID: 549
 [Preserve]
 public class ConsoleCmdGive : ConsoleCmdAbstract
 {
-	// Token: 0x0600108D RID: 4237 RVA: 0x00069808 File Offset: 0x00067A08
+	// Token: 0x06001097 RID: 4247 RVA: 0x00069800 File Offset: 0x00067A00
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "give an item to a player (entity id or name)";
 	}
 
-	// Token: 0x0600108E RID: 4238 RVA: 0x0006980F File Offset: 0x00067A0F
+	// Token: 0x06001098 RID: 4248 RVA: 0x00069807 File Offset: 0x00067A07
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Give an item to a player by dropping it in front of that player\nUsage:\n   give <name / entity id> <item name> <amount>\n   give <name / entity id> <item name> <amount> <quality>\nEither pass the full name of a player or his entity id (given by e.g. \"lpi\").\nItem name has to be the exact name of an item as listed by \"listitems\".\nAmount is the number of instances of this item to drop (as a single stack).\nQuality is the quality of the dropped items for items that have a quality.";
 	}
 
-	// Token: 0x0600108F RID: 4239 RVA: 0x00069816 File Offset: 0x00067A16
+	// Token: 0x06001099 RID: 4249 RVA: 0x0006980E File Offset: 0x00067A0E
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
@@ -32,7 +32,7 @@ public class ConsoleCmdGive : ConsoleCmdAbstract
 		};
 	}
 
-	// Token: 0x06001090 RID: 4240 RVA: 0x00069830 File Offset: 0x00067A30
+	// Token: 0x0600109A RID: 4250 RVA: 0x00069828 File Offset: 0x00067A28
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count != 3 && _params.Count != 4)

@@ -7,11 +7,11 @@ using Webserver.Permissions;
 
 namespace Webserver.WebAPI.APIs.Permissions
 {
-	// Token: 0x02001B44 RID: 6980
+	// Token: 0x02001B56 RID: 6998
 	[Preserve]
 	public class WebModules : AbsRestApi
 	{
-		// Token: 0x0600D1A6 RID: 53670 RVA: 0x004BF1DC File Offset: 0x004BD3DC
+		// Token: 0x0600D216 RID: 53782 RVA: 0x004C253C File Offset: 0x004C073C
 		[PublicizedFrom(EAccessModifier.Private)]
 		static WebModules()
 		{
@@ -22,8 +22,8 @@ namespace Webserver.WebAPI.APIs.Permissions
 			}
 		}
 
-		// Token: 0x17001A6C RID: 6764
-		// (get) Token: 0x0600D1A7 RID: 53671 RVA: 0x004BF256 File Offset: 0x004BD456
+		// Token: 0x17001A82 RID: 6786
+		// (get) Token: 0x0600D217 RID: 53783 RVA: 0x004C25B6 File Offset: 0x004C07B6
 		public static AdminWebModules ModulesInstance
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -33,7 +33,7 @@ namespace Webserver.WebAPI.APIs.Permissions
 			}
 		}
 
-		// Token: 0x0600D1A8 RID: 53672 RVA: 0x004BF260 File Offset: 0x004BD460
+		// Token: 0x0600D218 RID: 53784 RVA: 0x004C25C0 File Offset: 0x004C07C0
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void HandleRestGet(RequestContext _context)
 		{
@@ -61,7 +61,7 @@ namespace Webserver.WebAPI.APIs.Permissions
 			AbsRestApi.SendEnvelopedResult(_context, ref jsonWriter, HttpStatusCode.BadRequest, null, null, null);
 		}
 
-		// Token: 0x0600D1A9 RID: 53673 RVA: 0x004BF318 File Offset: 0x004BD518
+		// Token: 0x0600D219 RID: 53785 RVA: 0x004C2678 File Offset: 0x004C0878
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void writeModuleJson(ref JsonWriter _writer, AdminWebModules.WebModule _module)
 		{
@@ -102,7 +102,7 @@ namespace Webserver.WebAPI.APIs.Permissions
 			_writer.WriteEndObject();
 		}
 
-		// Token: 0x0600D1AA RID: 53674 RVA: 0x004BF3EC File Offset: 0x004BD5EC
+		// Token: 0x0600D21A RID: 53786 RVA: 0x004C274C File Offset: 0x004C094C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void HandleRestPost(RequestContext _context, IDictionary<string, object> _jsonInput, byte[] _jsonInputData)
 		{
@@ -190,7 +190,7 @@ namespace Webserver.WebAPI.APIs.Permissions
 			AbsRestApi.SendEmptyResponse(_context, HttpStatusCode.Created, null, null, null);
 		}
 
-		// Token: 0x0600D1AB RID: 53675 RVA: 0x004BF5E8 File Offset: 0x004BD7E8
+		// Token: 0x0600D21B RID: 53787 RVA: 0x004C2948 File Offset: 0x004C0B48
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void HandleRestDelete(RequestContext _context)
 		{
@@ -198,8 +198,8 @@ namespace Webserver.WebAPI.APIs.Permissions
 			AbsRestApi.SendEmptyResponse(_context, WebModules.ModulesInstance.RemoveModule(requestPath) ? HttpStatusCode.NoContent : HttpStatusCode.NotFound, null, null, null);
 		}
 
-		// Token: 0x17001A6D RID: 6765
-		// (get) Token: 0x0600D1AC RID: 53676 RVA: 0x00020119 File Offset: 0x0001E319
+		// Token: 0x17001A83 RID: 6787
+		// (get) Token: 0x0600D21C RID: 53788 RVA: 0x0001FF61 File Offset: 0x0001E161
 		public override bool AllowPostWithId
 		{
 			[PublicizedFrom(EAccessModifier.Protected)]
@@ -209,51 +209,51 @@ namespace Webserver.WebAPI.APIs.Permissions
 			}
 		}
 
-		// Token: 0x0600D1AD RID: 53677 RVA: 0x004BE501 File Offset: 0x004BC701
+		// Token: 0x0600D21D RID: 53789 RVA: 0x004C1861 File Offset: 0x004BFA61
 		public override int[] DefaultMethodPermissionLevels()
 		{
 			return new int[] { -2147483647, int.MinValue, int.MinValue, -2147483647, int.MinValue };
 		}
 
-		// Token: 0x0600D1AE RID: 53678 RVA: 0x004B75A4 File Offset: 0x004B57A4
+		// Token: 0x0600D21E RID: 53790 RVA: 0x004BA8DC File Offset: 0x004B8ADC
 		public WebModules()
 			: base(null)
 		{
 		}
 
-		// Token: 0x04009EFB RID: 40699
+		// Token: 0x04009F66 RID: 40806
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string propertyModule = "module";
 
-		// Token: 0x04009EFC RID: 40700
+		// Token: 0x04009F67 RID: 40807
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string propertyPermissionLevelGlobal = "permissionLevelGlobal";
 
-		// Token: 0x04009EFD RID: 40701
+		// Token: 0x04009F68 RID: 40808
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string propertyPermissionLevelPerMethod = "permissionLevelPerMethod";
 
-		// Token: 0x04009EFE RID: 40702
+		// Token: 0x04009F69 RID: 40809
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string propertyIsDefault = "isDefault";
 
-		// Token: 0x04009EFF RID: 40703
+		// Token: 0x04009F6A RID: 40810
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyModule = JsonWriter.GetEncodedPropertyNameWithBeginObject("module");
 
-		// Token: 0x04009F00 RID: 40704
+		// Token: 0x04009F6B RID: 40811
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyPermissionLevelGlobal = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("permissionLevelGlobal");
 
-		// Token: 0x04009F01 RID: 40705
+		// Token: 0x04009F6C RID: 40812
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyPermissionLevelPerMethod = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("permissionLevelPerMethod");
 
-		// Token: 0x04009F02 RID: 40706
+		// Token: 0x04009F6D RID: 40813
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyIsDefault = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("isDefault");
 
-		// Token: 0x04009F03 RID: 40707
+		// Token: 0x04009F6E RID: 40814
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[][] jsonMethodNameKeys = new byte[7][];
 	}

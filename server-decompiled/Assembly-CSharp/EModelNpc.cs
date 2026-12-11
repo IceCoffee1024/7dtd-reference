@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200051E RID: 1310
+// Token: 0x0200051D RID: 1309
 [Preserve]
 public class EModelNpc : EModelBase
 {
-	// Token: 0x06002AD5 RID: 10965 RVA: 0x0010FFA8 File Offset: 0x0010E1A8
+	// Token: 0x06002AE6 RID: 10982 RVA: 0x00110128 File Offset: 0x0010E328
 	public override void Init(World _world, Entity _entity, EModelInstanceAssets _assets)
 	{
 		this.entity = _entity;
@@ -46,7 +46,7 @@ public class EModelNpc : EModelBase
 		base.LookAtInit();
 	}
 
-	// Token: 0x06002AD6 RID: 10966 RVA: 0x001100D8 File Offset: 0x0010E2D8
+	// Token: 0x06002AE7 RID: 10983 RVA: 0x00110258 File Offset: 0x0010E458
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setupColliders(Transform bodyRoot)
 	{
@@ -58,7 +58,7 @@ public class EModelNpc : EModelBase
 		transform.tag = "E_BP_BipedRoot";
 	}
 
-	// Token: 0x06002AD7 RID: 10967 RVA: 0x00110114 File Offset: 0x0010E314
+	// Token: 0x06002AE8 RID: 10984 RVA: 0x00110294 File Offset: 0x0010E494
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void createAvatarController(EntityClass _ec)
 	{

@@ -2,7 +2,7 @@
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-// Token: 0x02000B1C RID: 2844
+// Token: 0x02000B1E RID: 2846
 public struct TextureFullArray : IEquatable<TextureFullArray>
 {
 	// Token: 0x1700093B RID: 2363
@@ -26,14 +26,14 @@ public struct TextureFullArray : IEquatable<TextureFullArray>
 		}
 	}
 
-	// Token: 0x06005432 RID: 21554 RVA: 0x002056A7 File Offset: 0x002038A7
+	// Token: 0x06005455 RID: 21589 RVA: 0x002061BF File Offset: 0x002043BF
 	public TextureFullArray(long _fillValue)
 	{
 		this.Fill(_fillValue);
 	}
 
 	// Token: 0x1700093C RID: 2364
-	// (get) Token: 0x06005433 RID: 21555 RVA: 0x002056B0 File Offset: 0x002038B0
+	// (get) Token: 0x06005456 RID: 21590 RVA: 0x002061C8 File Offset: 0x002043C8
 	public static TextureFullArray Default
 	{
 		get
@@ -42,7 +42,7 @@ public struct TextureFullArray : IEquatable<TextureFullArray>
 		}
 	}
 
-	// Token: 0x06005434 RID: 21556 RVA: 0x002056B8 File Offset: 0x002038B8
+	// Token: 0x06005457 RID: 21591 RVA: 0x002061D0 File Offset: 0x002043D0
 	public unsafe void Fill(long _fillValue)
 	{
 		for (int i = 0; i < 1; i++)
@@ -52,7 +52,7 @@ public struct TextureFullArray : IEquatable<TextureFullArray>
 	}
 
 	// Token: 0x1700093D RID: 2365
-	// (get) Token: 0x06005435 RID: 21557 RVA: 0x002056E3 File Offset: 0x002038E3
+	// (get) Token: 0x06005458 RID: 21592 RVA: 0x002061FB File Offset: 0x002043FB
 	public bool IsDefault
 	{
 		get
@@ -61,7 +61,7 @@ public struct TextureFullArray : IEquatable<TextureFullArray>
 		}
 	}
 
-	// Token: 0x06005436 RID: 21558 RVA: 0x002056F0 File Offset: 0x002038F0
+	// Token: 0x06005459 RID: 21593 RVA: 0x00206208 File Offset: 0x00204408
 	public unsafe void Read(PooledBinaryReader _br, int count = 1)
 	{
 		int i;
@@ -80,7 +80,7 @@ public struct TextureFullArray : IEquatable<TextureFullArray>
 		}
 	}
 
-	// Token: 0x06005437 RID: 21559 RVA: 0x00205750 File Offset: 0x00203950
+	// Token: 0x0600545A RID: 21594 RVA: 0x00206268 File Offset: 0x00204468
 	public unsafe void Write(PooledBinaryWriter _bw)
 	{
 		for (int i = 0; i < 1; i++)
@@ -89,7 +89,7 @@ public struct TextureFullArray : IEquatable<TextureFullArray>
 		}
 	}
 
-	// Token: 0x06005438 RID: 21560 RVA: 0x00205780 File Offset: 0x00203980
+	// Token: 0x0600545B RID: 21595 RVA: 0x00206298 File Offset: 0x00204498
 	public unsafe bool Equals(TextureFullArray other)
 	{
 		for (int i = 0; i < 1; i++)
@@ -102,7 +102,7 @@ public struct TextureFullArray : IEquatable<TextureFullArray>
 		return true;
 	}
 
-	// Token: 0x06005439 RID: 21561 RVA: 0x002057C4 File Offset: 0x002039C4
+	// Token: 0x0600545C RID: 21596 RVA: 0x002062DC File Offset: 0x002044DC
 	public override bool Equals(object obj)
 	{
 		if (obj is TextureFullArray)
@@ -113,7 +113,7 @@ public struct TextureFullArray : IEquatable<TextureFullArray>
 		return false;
 	}
 
-	// Token: 0x0600543A RID: 21562 RVA: 0x002057EC File Offset: 0x002039EC
+	// Token: 0x0600545D RID: 21597 RVA: 0x00206304 File Offset: 0x00204504
 	public override int GetHashCode()
 	{
 		int num = 17;
@@ -124,33 +124,33 @@ public struct TextureFullArray : IEquatable<TextureFullArray>
 		return num;
 	}
 
-	// Token: 0x0600543B RID: 21563 RVA: 0x00205824 File Offset: 0x00203A24
+	// Token: 0x0600545E RID: 21598 RVA: 0x0020633C File Offset: 0x0020453C
 	public static bool operator ==(TextureFullArray left, TextureFullArray right)
 	{
 		return left.Equals(right);
 	}
 
-	// Token: 0x0600543C RID: 21564 RVA: 0x0020582E File Offset: 0x00203A2E
+	// Token: 0x0600545F RID: 21599 RVA: 0x00206346 File Offset: 0x00204546
 	public static bool operator !=(TextureFullArray left, TextureFullArray right)
 	{
 		return !left.Equals(right);
 	}
 
-	// Token: 0x040041F2 RID: 16882
+	// Token: 0x04004206 RID: 16902
 	[FixedBuffer(typeof(long), 1)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TextureFullArray.<values>e__FixedBuffer values;
 
-	// Token: 0x040041F3 RID: 16883
+	// Token: 0x04004207 RID: 16903
 	public static readonly TextureFullArray _default = new TextureFullArray(0L);
 
-	// Token: 0x02000B1D RID: 2845
+	// Token: 0x02000B1F RID: 2847
 	[CompilerGenerated]
 	[UnsafeValueType]
 	[StructLayout(LayoutKind.Sequential, Size = 8)]
 	public struct <values>e__FixedBuffer
 	{
-		// Token: 0x040041F4 RID: 16884
+		// Token: 0x04004208 RID: 16904
 		public long FixedElementField;
 	}
 }

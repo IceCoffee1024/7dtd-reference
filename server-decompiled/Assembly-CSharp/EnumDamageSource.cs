@@ -1,10 +1,10 @@
 ﻿using System;
 
-// Token: 0x02000548 RID: 1352
+// Token: 0x02000547 RID: 1351
 public enum EnumDamageSource
 {
-	// Token: 0x040021E4 RID: 8676
+	// Token: 0x040021E9 RID: 8681
 	External,
-	// Token: 0x040021E5 RID: 8677
+	// Token: 0x040021EA RID: 8682
 	Internal
 }

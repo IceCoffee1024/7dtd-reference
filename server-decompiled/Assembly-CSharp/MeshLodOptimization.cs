@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x0200137F RID: 4991
+// Token: 0x02001384 RID: 4996
 public static class MeshLodOptimization
 {
-	// Token: 0x06009D0F RID: 40207 RVA: 0x003B5B7C File Offset: 0x003B3D7C
+	// Token: 0x06009D48 RID: 40264 RVA: 0x003B80E0 File Offset: 0x003B62E0
 	public static void Apply(ref Transform prefab)
 	{
 		if (prefab.GetComponentInChildren<Tree>())
@@ -29,7 +29,7 @@ public static class MeshLodOptimization
 		MeshLodOptimization.processed.Add(instanceID);
 	}
 
-	// Token: 0x06009D10 RID: 40208 RVA: 0x003B5BE8 File Offset: 0x003B3DE8
+	// Token: 0x06009D49 RID: 40265 RVA: 0x003B814C File Offset: 0x003B634C
 	public static void RemoveLod1(Transform prefab)
 	{
 		MeshLodOptimization.lodGroupBuffer.Clear();
@@ -72,22 +72,22 @@ public static class MeshLodOptimization
 		}
 	}
 
-	// Token: 0x04007685 RID: 30341
+	// Token: 0x040076A9 RID: 30377
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static MeshLodOptimization.EditorCloneCache editorCache;
 
-	// Token: 0x04007686 RID: 30342
+	// Token: 0x040076AA RID: 30378
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static HashSet<int> processed = new HashSet<int>();
 
-	// Token: 0x04007687 RID: 30343
+	// Token: 0x040076AB RID: 30379
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<LODGroup> lodGroupBuffer = new List<LODGroup>();
 
-	// Token: 0x02001380 RID: 4992
+	// Token: 0x02001385 RID: 4997
 	public class EditorCloneCache
 	{
-		// Token: 0x06009D12 RID: 40210 RVA: 0x003B5D20 File Offset: 0x003B3F20
+		// Token: 0x06009D4B RID: 40267 RVA: 0x003B8284 File Offset: 0x003B6484
 		public EditorCloneCache()
 		{
 			this.cloneParent = new GameObject("LodCullingCache");
@@ -102,7 +102,7 @@ public static class MeshLodOptimization
 			};
 		}
 
-		// Token: 0x06009D13 RID: 40211 RVA: 0x003B5D70 File Offset: 0x003B3F70
+		// Token: 0x06009D4C RID: 40268 RVA: 0x003B82D4 File Offset: 0x003B64D4
 		public Transform CacheClone(int id, Transform prefab)
 		{
 			Transform transform;
@@ -117,11 +117,11 @@ public static class MeshLodOptimization
 			return transform;
 		}
 
-		// Token: 0x04007688 RID: 30344
+		// Token: 0x040076AC RID: 30380
 		[PublicizedFrom(EAccessModifier.Private)]
 		public GameObject cloneParent;
 
-		// Token: 0x04007689 RID: 30345
+		// Token: 0x040076AD RID: 30381
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Dictionary<int, Transform> clones = new Dictionary<int, Transform>();
 	}

@@ -4,11 +4,11 @@ using Audio;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000452 RID: 1106
+// Token: 0x02000451 RID: 1105
 [Preserve]
 public class EAIRangedAttackTarget : EAIBase
 {
-	// Token: 0x06002199 RID: 8601 RVA: 0x000CB88C File Offset: 0x000C9A8C
+	// Token: 0x060021A3 RID: 8611 RVA: 0x000CB968 File Offset: 0x000C9B68
 	public override void Init(EntityAlive _theEntity)
 	{
 		base.Init(_theEntity);
@@ -17,7 +17,7 @@ public class EAIRangedAttackTarget : EAIBase
 		this.attackDuration = 20f;
 	}
 
-	// Token: 0x0600219A RID: 8602 RVA: 0x000CB8B4 File Offset: 0x000C9AB4
+	// Token: 0x060021A4 RID: 8612 RVA: 0x000CB990 File Offset: 0x000C9B90
 	public override void SetData(Dictionary<string, string> data)
 	{
 		base.SetData(data);
@@ -33,7 +33,7 @@ public class EAIRangedAttackTarget : EAIBase
 		data.TryGetValue("sndRelease", out this.soundReleaseName);
 	}
 
-	// Token: 0x0600219B RID: 8603 RVA: 0x000CB97C File Offset: 0x000C9B7C
+	// Token: 0x060021A5 RID: 8613 RVA: 0x000CBA58 File Offset: 0x000C9C58
 	public override bool CanExecute()
 	{
 		if (this.theEntity.IsDancing)
@@ -53,7 +53,7 @@ public class EAIRangedAttackTarget : EAIBase
 		return this.entityTarget && !this.entityTarget.IsDead() && !this.theEntity.bodyDamage.IsAnyLegMissing && (this.startAnimType < 0 || !this.theEntity.bodyDamage.IsAnyArmOrLegMissing) && this.InRange() && this.theEntity.CanSee(this.entityTarget);
 	}
 
-	// Token: 0x0600219C RID: 8604 RVA: 0x000CBA44 File Offset: 0x000C9C44
+	// Token: 0x060021A6 RID: 8614 RVA: 0x000CBB20 File Offset: 0x000C9D20
 	public override void Start()
 	{
 		this.theEntity.emodel.avatarController.hitWeightMax = 0.5f;
@@ -72,13 +72,13 @@ public class EAIRangedAttackTarget : EAIBase
 		}
 	}
 
-	// Token: 0x0600219D RID: 8605 RVA: 0x000CBAE4 File Offset: 0x000C9CE4
+	// Token: 0x060021A7 RID: 8615 RVA: 0x000CBBC0 File Offset: 0x000C9DC0
 	public override bool Continue()
 	{
 		return this.entityTarget && !this.entityTarget.IsDead() && this.elapsedTime < this.attackDuration && this.theEntity.bodyDamage.CurrentStun == EnumEntityStunType.None && !this.theEntity.Electrocuted && (this.startAnimType < 0 || !this.theEntity.bodyDamage.IsAnyArmOrLegMissing) && this.theEntity.painHitsFelt - this.painHitsFelt < 1f;
 	}
 
-	// Token: 0x0600219E RID: 8606 RVA: 0x000CBB74 File Offset: 0x000C9D74
+	// Token: 0x060021A8 RID: 8616 RVA: 0x000CBC50 File Offset: 0x000C9E50
 	public override void Update()
 	{
 		this.elapsedTime += 0.05f;
@@ -122,7 +122,7 @@ public class EAIRangedAttackTarget : EAIBase
 		}
 	}
 
-	// Token: 0x0600219F RID: 8607 RVA: 0x000CBCBC File Offset: 0x000C9EBC
+	// Token: 0x060021A9 RID: 8617 RVA: 0x000CBD98 File Offset: 0x000C9F98
 	public override void Reset()
 	{
 		this.theEntity.ShowHoldingItem(false);
@@ -134,7 +134,7 @@ public class EAIRangedAttackTarget : EAIBase
 		this.cooldown = this.baseCooldown + this.baseCooldown * 0.5f * base.RandomFloat;
 	}
 
-	// Token: 0x060021A0 RID: 8608 RVA: 0x000CBD4C File Offset: 0x000C9F4C
+	// Token: 0x060021AA RID: 8618 RVA: 0x000CBE28 File Offset: 0x000CA028
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool InRange()
 	{
@@ -150,7 +150,7 @@ public class EAIRangedAttackTarget : EAIBase
 		return distanceSq >= this.minRange * this.minRange && distanceSq <= this.maxRange * this.maxRange;
 	}
 
-	// Token: 0x060021A1 RID: 8609 RVA: 0x000CBDD0 File Offset: 0x000C9FD0
+	// Token: 0x060021AB RID: 8619 RVA: 0x000CBEAC File Offset: 0x000CA0AC
 	public override string ToString()
 	{
 		bool flag = this.entityTarget && this.InRange();
@@ -163,81 +163,81 @@ public class EAIRangedAttackTarget : EAIBase
 		});
 	}
 
-	// Token: 0x0400173A RID: 5946
+	// Token: 0x0400173D RID: 5949
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int itemActionType;
 
-	// Token: 0x0400173B RID: 5947
+	// Token: 0x0400173E RID: 5950
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int startAnimType = -1;
 
-	// Token: 0x0400173C RID: 5948
+	// Token: 0x0400173F RID: 5951
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float releaseDelay = 0.5f;
 
-	// Token: 0x0400173D RID: 5949
+	// Token: 0x04001740 RID: 5952
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float baseCooldown;
 
-	// Token: 0x0400173E RID: 5950
+	// Token: 0x04001741 RID: 5953
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float cooldown;
 
-	// Token: 0x0400173F RID: 5951
+	// Token: 0x04001742 RID: 5954
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityAlive entityTarget;
 
-	// Token: 0x04001740 RID: 5952
+	// Token: 0x04001743 RID: 5955
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float attackDuration;
 
-	// Token: 0x04001741 RID: 5953
+	// Token: 0x04001744 RID: 5956
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float elapsedTime;
 
-	// Token: 0x04001742 RID: 5954
+	// Token: 0x04001745 RID: 5957
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float minRange = 4f;
 
-	// Token: 0x04001743 RID: 5955
+	// Token: 0x04001746 RID: 5958
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float maxRange = 25f;
 
-	// Token: 0x04001744 RID: 5956
+	// Token: 0x04001747 RID: 5959
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float unreachableRange;
 
-	// Token: 0x04001745 RID: 5957
+	// Token: 0x04001748 RID: 5960
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string soundStartName;
 
-	// Token: 0x04001746 RID: 5958
+	// Token: 0x04001749 RID: 5961
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string soundReleaseName;
 
-	// Token: 0x04001747 RID: 5959
+	// Token: 0x0400174A RID: 5962
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EAIRangedAttackTarget.State state;
 
-	// Token: 0x04001748 RID: 5960
+	// Token: 0x0400174B RID: 5963
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float stateTime;
 
-	// Token: 0x04001749 RID: 5961
+	// Token: 0x0400174C RID: 5964
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float painHitsFelt;
 
-	// Token: 0x02000453 RID: 1107
+	// Token: 0x02000452 RID: 1106
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum State
 	{
-		// Token: 0x0400174B RID: 5963
-		StartAnim,
-		// Token: 0x0400174C RID: 5964
-		ReleaseAnim,
-		// Token: 0x0400174D RID: 5965
-		Attack,
 		// Token: 0x0400174E RID: 5966
+		StartAnim,
+		// Token: 0x0400174F RID: 5967
+		ReleaseAnim,
+		// Token: 0x04001750 RID: 5968
+		Attack,
+		// Token: 0x04001751 RID: 5969
 		Release
 	}
 }

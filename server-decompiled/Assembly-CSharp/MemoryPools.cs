@@ -4,10 +4,10 @@ using System.Text;
 using GamePath;
 using UnityEngine;
 
-// Token: 0x02000B74 RID: 2932
+// Token: 0x02000B75 RID: 2933
 public class MemoryPools
 {
-	// Token: 0x0600585B RID: 22619 RVA: 0x0021E924 File Offset: 0x0021CB24
+	// Token: 0x0600587B RID: 22651 RVA: 0x0021FB74 File Offset: 0x0021DD74
 	public static void InitStatic(bool _usePools)
 	{
 		_usePools = true;
@@ -19,7 +19,7 @@ public class MemoryPools
 		MemoryPools.poolCBC = new MemoryPooledObject<CBCLayer>(_usePools ? 50000 : 0);
 	}
 
-	// Token: 0x0600585C RID: 22620 RVA: 0x0021E9B0 File Offset: 0x0021CBB0
+	// Token: 0x0600587C RID: 22652 RVA: 0x0021FC00 File Offset: 0x0021DE00
 	public static void Cleanup()
 	{
 		MemoryPools.PoolChunks.Cleanup();
@@ -46,7 +46,7 @@ public class MemoryPools
 		}
 	}
 
-	// Token: 0x0600585D RID: 22621 RVA: 0x0021EAA0 File Offset: 0x0021CCA0
+	// Token: 0x0600587D RID: 22653 RVA: 0x0021FCF0 File Offset: 0x0021DEF0
 	public static string GetDebugInfo()
 	{
 		return string.Format("Chunks:{0}/{1} CBL:{2}/{3} CBC:{4}/{5} CGL:{6}/{7} VML:{8}/{9} MS:{10}/{11}", new object[]
@@ -66,7 +66,7 @@ public class MemoryPools
 		});
 	}
 
-	// Token: 0x0600585E RID: 22622 RVA: 0x0021EB7C File Offset: 0x0021CD7C
+	// Token: 0x0600587E RID: 22654 RVA: 0x0021FDCC File Offset: 0x0021DFCC
 	public static string GetDebugInfoEx()
 	{
 		int count = MemoryPools.poolVector2.GetCount();
@@ -100,7 +100,7 @@ public class MemoryPools
 		});
 	}
 
-	// Token: 0x0600585F RID: 22623 RVA: 0x0021ED98 File Offset: 0x0021CF98
+	// Token: 0x0600587F RID: 22655 RVA: 0x0021FFE8 File Offset: 0x0021E1E8
 	public static string GetDebugInfoArrays()
 	{
 		StringBuilder stringBuilder = new StringBuilder();
@@ -123,7 +123,7 @@ public class MemoryPools
 		return stringBuilder.ToString();
 	}
 
-	// Token: 0x06005860 RID: 22624 RVA: 0x0021EE40 File Offset: 0x0021D040
+	// Token: 0x06005880 RID: 22656 RVA: 0x00220090 File Offset: 0x0021E290
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void AppendDebugInfoArray<T>(StringBuilder _builder, MemoryPooledArray<T> _pool) where T : new()
 	{
@@ -147,69 +147,69 @@ public class MemoryPools
 		_builder.AppendLine(MetricConversion.ToShortestBytesString(num * num2));
 	}
 
-	// Token: 0x04004467 RID: 17511
+	// Token: 0x04004478 RID: 17528
 	public const int VMLPoolSize = 1000;
 
-	// Token: 0x04004468 RID: 17512
+	// Token: 0x04004479 RID: 17529
 	public static MemoryPooledObject<Chunk> PoolChunks = new MemoryPooledObject<Chunk>(0);
 
-	// Token: 0x04004469 RID: 17513
+	// Token: 0x0400447A RID: 17530
 	public static MemoryPooledObject<ChunkBlockLayer> poolCBL = new MemoryPooledObject<ChunkBlockLayer>(0);
 
-	// Token: 0x0400446A RID: 17514
+	// Token: 0x0400447B RID: 17531
 	public static MemoryPooledObject<VoxelMeshLayer> poolVML = new MemoryPooledObject<VoxelMeshLayer>(0);
 
-	// Token: 0x0400446B RID: 17515
+	// Token: 0x0400447C RID: 17532
 	public static MemoryPooledObject<ChunkGameObjectLayer> poolCGOL = new MemoryPooledObject<ChunkGameObjectLayer>(0);
 
-	// Token: 0x0400446C RID: 17516
+	// Token: 0x0400447D RID: 17533
 	public static MemoryPooledObject<PooledMemoryStream> poolMS = new MemoryPooledObject<PooledMemoryStream>(40);
 
-	// Token: 0x0400446D RID: 17517
+	// Token: 0x0400447E RID: 17534
 	public static MemoryPooledObject<CBCLayer> poolCBC = new MemoryPooledObject<CBCLayer>(0);
 
-	// Token: 0x0400446E RID: 17518
+	// Token: 0x0400447F RID: 17535
 	public static MemoryPooledArray<Vector3> poolVector3 = new MemoryPooledArray<Vector3>();
 
-	// Token: 0x0400446F RID: 17519
+	// Token: 0x04004480 RID: 17536
 	public static MemoryPooledArray<Vector4> poolVector4 = new MemoryPooledArray<Vector4>();
 
-	// Token: 0x04004470 RID: 17520
+	// Token: 0x04004481 RID: 17537
 	public static MemoryPooledArray<Vector2> poolVector2 = new MemoryPooledArray<Vector2>();
 
-	// Token: 0x04004471 RID: 17521
+	// Token: 0x04004482 RID: 17538
 	public static MemoryPooledArray<int> poolInt = new MemoryPooledArray<int>();
 
-	// Token: 0x04004472 RID: 17522
+	// Token: 0x04004483 RID: 17539
 	public static MemoryPooledArray<ushort> poolUInt16 = new MemoryPooledArray<ushort>();
 
-	// Token: 0x04004473 RID: 17523
+	// Token: 0x04004484 RID: 17540
 	public static MemoryPooledArray<float> poolFloat = new MemoryPooledArray<float>();
 
-	// Token: 0x04004474 RID: 17524
+	// Token: 0x04004485 RID: 17541
 	public static MemoryPooledArray<Color> poolColor = new MemoryPooledArray<Color>();
 
-	// Token: 0x04004475 RID: 17525
+	// Token: 0x04004486 RID: 17542
 	public static MemoryPooledArray<byte> poolByte = new MemoryPooledArray<byte>();
 
-	// Token: 0x04004476 RID: 17526
+	// Token: 0x04004487 RID: 17543
 	public static MemoryPooledObject<PooledExpandableMemoryStream> poolMemoryStream = new MemoryPooledObject<PooledExpandableMemoryStream>(100);
 
-	// Token: 0x04004477 RID: 17527
+	// Token: 0x04004488 RID: 17544
 	public static MemoryPooledObject<PooledBinaryReader> poolBinaryReader = new MemoryPooledObject<PooledBinaryReader>(100);
 
-	// Token: 0x04004478 RID: 17528
+	// Token: 0x04004489 RID: 17545
 	public static MemoryPooledObject<PooledBinaryWriter> poolBinaryWriter = new MemoryPooledObject<PooledBinaryWriter>(100);
 
-	// Token: 0x04004479 RID: 17529
+	// Token: 0x0400448A RID: 17546
 	public static MemoryPooledObject<NameIdMapping> poolNameIdMapping = new MemoryPooledObject<NameIdMapping>(10);
 
-	// Token: 0x0400447A RID: 17530
+	// Token: 0x0400448B RID: 17547
 	public static List<byte[]> poolCBLUpper24BitArrCache = new List<byte[]>();
 
-	// Token: 0x0400447B RID: 17531
+	// Token: 0x0400448C RID: 17548
 	public static List<byte[]> poolCBLLower8BitArrCache = new List<byte[]>();
 
-	// Token: 0x0400447C RID: 17532
+	// Token: 0x0400448D RID: 17549
 	public static DynamicObjectPool<PathPoint> s_pool = new DynamicObjectPool<PathPoint>(64);
 }

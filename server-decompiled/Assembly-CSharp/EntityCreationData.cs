@@ -4,16 +4,16 @@ using System.Xml;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200049B RID: 1179
+// Token: 0x0200049A RID: 1178
 [Preserve]
 public class EntityCreationData
 {
-	// Token: 0x06002448 RID: 9288 RVA: 0x000DD84C File Offset: 0x000DBA4C
+	// Token: 0x06002452 RID: 9298 RVA: 0x000DD928 File Offset: 0x000DBB28
 	public EntityCreationData()
 	{
 	}
 
-	// Token: 0x06002449 RID: 9289 RVA: 0x000DD8F4 File Offset: 0x000DBAF4
+	// Token: 0x06002453 RID: 9299 RVA: 0x000DD9D0 File Offset: 0x000DBBD0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityCreationData(EntityCreationData _other)
 	{
@@ -58,13 +58,13 @@ public class EntityCreationData
 		this.requestKey = _other.requestKey;
 	}
 
-	// Token: 0x0600244A RID: 9290 RVA: 0x000DDB90 File Offset: 0x000DBD90
+	// Token: 0x06002454 RID: 9300 RVA: 0x000DDC6C File Offset: 0x000DBE6C
 	public EntityCreationData(XmlElement _entityElement)
 	{
 		this.readXml(_entityElement);
 	}
 
-	// Token: 0x0600244B RID: 9291 RVA: 0x000DDC3C File Offset: 0x000DBE3C
+	// Token: 0x06002455 RID: 9301 RVA: 0x000DDD18 File Offset: 0x000DBF18
 	public void ApplyToEntity(Entity _e)
 	{
 		EntityAlive entityAlive = _e as EntityAlive;
@@ -145,15 +145,12 @@ public class EntityCreationData
 			}
 			catch (Exception ex)
 			{
-				Log.Exception(ex);
-				string text = "Error loading entity ";
-				Entity e2 = _e;
-				Log.Error(text + ((e2 != null) ? e2.ToString() : null));
+				Log.Exception(ex, string.Format("Error loading entity {0}", _e), "Entity", new SdtdErrorCodes?(SdtdErrorCodes.EntityLoadError));
 			}
 		}
 	}
 
-	// Token: 0x0600244C RID: 9292 RVA: 0x000DDEE8 File Offset: 0x000DC0E8
+	// Token: 0x06002456 RID: 9302 RVA: 0x000DDFC0 File Offset: 0x000DC1C0
 	public EntityCreationData(Entity _e, StreamModeWrite _eStreamMode = StreamModeWrite.ToClient)
 	{
 		this.entityClass = _e.entityClass;
@@ -246,13 +243,13 @@ public class EntityCreationData
 		this.readFileVersion = 38;
 	}
 
-	// Token: 0x0600244D RID: 9293 RVA: 0x000DE35C File Offset: 0x000DC55C
+	// Token: 0x06002457 RID: 9303 RVA: 0x000DE434 File Offset: 0x000DC634
 	public EntityCreationData Clone()
 	{
 		return new EntityCreationData(this);
 	}
 
-	// Token: 0x0600244E RID: 9294 RVA: 0x000DE364 File Offset: 0x000DC564
+	// Token: 0x06002458 RID: 9304 RVA: 0x000DE43C File Offset: 0x000DC63C
 	public void read(PooledBinaryReader _br, StreamModeRead _eStreamMode)
 	{
 		this.readStreamMode = _eStreamMode;
@@ -486,7 +483,7 @@ public class EntityCreationData
 		}
 	}
 
-	// Token: 0x0600244F RID: 9295 RVA: 0x000DE968 File Offset: 0x000DCB68
+	// Token: 0x06002459 RID: 9305 RVA: 0x000DEA40 File Offset: 0x000DCC40
 	public void write(PooledBinaryWriter _bw, StreamModeWrite _eStreamMode)
 	{
 		_bw.Write(38);
@@ -600,7 +597,7 @@ public class EntityCreationData
 		_bw.Write(this.requestKey.ToByteArray());
 	}
 
-	// Token: 0x06002450 RID: 9296 RVA: 0x000DED8C File Offset: 0x000DCF8C
+	// Token: 0x0600245A RID: 9306 RVA: 0x000DEE64 File Offset: 0x000DD064
 	public void readXml(XmlElement _entityElement)
 	{
 		if (!_entityElement.HasAttribute("type"))
@@ -621,7 +618,7 @@ public class EntityCreationData
 		this.id = -1;
 	}
 
-	// Token: 0x06002451 RID: 9297 RVA: 0x000DEE30 File Offset: 0x000DD030
+	// Token: 0x0600245B RID: 9307 RVA: 0x000DEF08 File Offset: 0x000DD108
 	public void writeXml(StreamWriter _sw)
 	{
 		_sw.WriteLine(string.Concat(new string[]
@@ -644,7 +641,7 @@ public class EntityCreationData
 		}));
 	}
 
-	// Token: 0x06002452 RID: 9298 RVA: 0x000DEF20 File Offset: 0x000DD120
+	// Token: 0x0600245C RID: 9308 RVA: 0x000DEFF8 File Offset: 0x000DD1F8
 	public override string ToString()
 	{
 		return string.Concat(new string[]
@@ -659,145 +656,145 @@ public class EntityCreationData
 		});
 	}
 
-	// Token: 0x04001AF1 RID: 6897
+	// Token: 0x04001AF4 RID: 6900
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int FileVersion = 38;
 
-	// Token: 0x04001AF2 RID: 6898
+	// Token: 0x04001AF5 RID: 6901
 	public int entityClass;
 
-	// Token: 0x04001AF3 RID: 6899
+	// Token: 0x04001AF6 RID: 6902
 	public Vector3 pos;
 
-	// Token: 0x04001AF4 RID: 6900
+	// Token: 0x04001AF7 RID: 6903
 	public Vector3 rot;
 
-	// Token: 0x04001AF5 RID: 6901
+	// Token: 0x04001AF8 RID: 6904
 	public int id;
 
-	// Token: 0x04001AF6 RID: 6902
+	// Token: 0x04001AF9 RID: 6905
 	public bool onGround;
 
-	// Token: 0x04001AF7 RID: 6903
+	// Token: 0x04001AFA RID: 6906
 	public EntityStats stats;
 
-	// Token: 0x04001AF8 RID: 6904
+	// Token: 0x04001AFB RID: 6907
 	public int deathTime;
 
-	// Token: 0x04001AF9 RID: 6905
+	// Token: 0x04001AFC RID: 6908
 	public float lifetime = float.MaxValue;
 
-	// Token: 0x04001AFA RID: 6906
+	// Token: 0x04001AFD RID: 6909
 	public int belongsPlayerId = -1;
 
-	// Token: 0x04001AFB RID: 6907
+	// Token: 0x04001AFE RID: 6910
 	public int clientEntityId;
 
-	// Token: 0x04001AFC RID: 6908
+	// Token: 0x04001AFF RID: 6911
 	public ItemValue holdingItem = ItemValue.None;
 
-	// Token: 0x04001AFD RID: 6909
+	// Token: 0x04001B00 RID: 6912
 	public int teamNumber;
 
-	// Token: 0x04001AFE RID: 6910
+	// Token: 0x04001B01 RID: 6913
 	public string entityName = "";
 
-	// Token: 0x04001AFF RID: 6911
+	// Token: 0x04001B02 RID: 6914
 	public string skinTexture = "";
 
-	// Token: 0x04001B00 RID: 6912
+	// Token: 0x04001B03 RID: 6915
 	public MemoryStream bagData;
 
-	// Token: 0x04001B01 RID: 6913
+	// Token: 0x04001B04 RID: 6916
 	public TraderData traderData;
 
-	// Token: 0x04001B02 RID: 6914
+	// Token: 0x04001B05 RID: 6917
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i homePosition;
 
-	// Token: 0x04001B03 RID: 6915
+	// Token: 0x04001B06 RID: 6918
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int homeRange = -1;
 
-	// Token: 0x04001B04 RID: 6916
+	// Token: 0x04001B07 RID: 6919
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EnumSpawnerSource spawnerSource;
 
-	// Token: 0x04001B05 RID: 6917
+	// Token: 0x04001B08 RID: 6920
 	public ItemStack itemStack = ItemStack.Empty;
 
-	// Token: 0x04001B06 RID: 6918
+	// Token: 0x04001B09 RID: 6921
 	public BlockValue[] blockValues;
 
-	// Token: 0x04001B07 RID: 6919
+	// Token: 0x04001B0A RID: 6922
 	public Vector3i[] blockPositions;
 
-	// Token: 0x04001B08 RID: 6920
+	// Token: 0x04001B0B RID: 6923
 	public TextureFullArray[] textureFullArrays;
 
-	// Token: 0x04001B09 RID: 6921
+	// Token: 0x04001B0C RID: 6924
 	public Vector3i blockPos;
 
-	// Token: 0x04001B0A RID: 6922
+	// Token: 0x04001B0D RID: 6925
 	public Vector3 fallTreeDir;
 
-	// Token: 0x04001B0B RID: 6923
+	// Token: 0x04001B0E RID: 6926
 	public int subType;
 
-	// Token: 0x04001B0C RID: 6924
+	// Token: 0x04001B0F RID: 6927
 	public byte sleeperPose = byte.MaxValue;
 
-	// Token: 0x04001B0D RID: 6925
+	// Token: 0x04001B10 RID: 6928
 	public PlayerProfile playerProfile;
 
-	// Token: 0x04001B0E RID: 6926
+	// Token: 0x04001B11 RID: 6929
 	public BodyDamage bodyDamage;
 
-	// Token: 0x04001B0F RID: 6927
+	// Token: 0x04001B12 RID: 6930
 	public bool isSleeper;
 
-	// Token: 0x04001B10 RID: 6928
+	// Token: 0x04001B13 RID: 6931
 	public bool isSleeperPassive;
 
-	// Token: 0x04001B11 RID: 6929
+	// Token: 0x04001B14 RID: 6932
 	public string spawnByName = "";
 
-	// Token: 0x04001B12 RID: 6930
+	// Token: 0x04001B15 RID: 6933
 	public int spawnById = -1;
 
-	// Token: 0x04001B13 RID: 6931
+	// Token: 0x04001B16 RID: 6934
 	public bool spawnByAllowShare;
 
-	// Token: 0x04001B14 RID: 6932
+	// Token: 0x04001B17 RID: 6935
 	public EModelBase.HeadStates headState;
 
-	// Token: 0x04001B15 RID: 6933
+	// Token: 0x04001B18 RID: 6936
 	public float overrideSize = 1f;
 
-	// Token: 0x04001B16 RID: 6934
+	// Token: 0x04001B19 RID: 6937
 	public float overrideHeadSize = 1f;
 
-	// Token: 0x04001B17 RID: 6935
+	// Token: 0x04001B1A RID: 6938
 	public bool isDancing;
 
-	// Token: 0x04001B18 RID: 6936
+	// Token: 0x04001B1B RID: 6939
 	public int orderState = -1;
 
-	// Token: 0x04001B19 RID: 6937
+	// Token: 0x04001B1C RID: 6940
 	public float stressAmount;
 
-	// Token: 0x04001B1A RID: 6938
+	// Token: 0x04001B1D RID: 6941
 	public int requestedBy = -1;
 
-	// Token: 0x04001B1B RID: 6939
+	// Token: 0x04001B1E RID: 6942
 	public Guid requestKey;
 
-	// Token: 0x04001B1C RID: 6940
+	// Token: 0x04001B1F RID: 6943
 	public byte readFileVersion;
 
-	// Token: 0x04001B1D RID: 6941
+	// Token: 0x04001B20 RID: 6944
 	public StreamModeRead readStreamMode;
 
-	// Token: 0x04001B1E RID: 6942
+	// Token: 0x04001B21 RID: 6945
 	public MemoryStream entityData = new MemoryStream(0);
 }

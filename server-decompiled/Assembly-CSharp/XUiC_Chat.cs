@@ -6,11 +6,11 @@ using JetBrains.Annotations;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F01 RID: 3841
+// Token: 0x02000F03 RID: 3843
 [Preserve]
 public class XUiC_Chat : XUiController
 {
-	// Token: 0x060077EB RID: 30699 RVA: 0x002D5EA0 File Offset: 0x002D40A0
+	// Token: 0x06007810 RID: 30736 RVA: 0x002D757C File Offset: 0x002D577C
 	public override void Init()
 	{
 		XUiC_Chat.ID = this.windowGroup.Id;
@@ -23,7 +23,7 @@ public class XUiC_Chat : XUiController
 		this.registerRegularChatMessageHandlers();
 	}
 
-	// Token: 0x060077EC RID: 30700 RVA: 0x002D5F1C File Offset: 0x002D411C
+	// Token: 0x06007811 RID: 30737 RVA: 0x002D75F8 File Offset: 0x002D57F8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void registerRegularChatMessageHandlers()
 	{
@@ -36,14 +36,14 @@ public class XUiC_Chat : XUiController
 		this.allTargets.Add(new XUiC_Chat.ChatTarget(EChatType.Party, null, (XUiC_Chat.ChatTarget _, XUi _) => this.entityIdsParty.Count > 1, true));
 	}
 
-	// Token: 0x060077ED RID: 30701 RVA: 0x002AC36D File Offset: 0x002AA56D
+	// Token: 0x06007812 RID: 30738 RVA: 0x002AD889 File Offset: 0x002ABA89
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TextInput_OnInputAbortedHandler(XUiController _sender)
 	{
 		this.xui.playerUI.windowManager.Close(base.WindowGroup, false);
 	}
 
-	// Token: 0x060077EE RID: 30702 RVA: 0x002D6024 File Offset: 0x002D4224
+	// Token: 0x06007813 RID: 30739 RVA: 0x002D7700 File Offset: 0x002D5900
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TextInput_OnSubmitHandler(XUiController _sender, string _text)
 	{
@@ -56,7 +56,7 @@ public class XUiC_Chat : XUiController
 		this.xui.playerUI.windowManager.Close(base.WindowGroup, false);
 	}
 
-	// Token: 0x060077EF RID: 30703 RVA: 0x002D6090 File Offset: 0x002D4290
+	// Token: 0x06007814 RID: 30740 RVA: 0x002D776C File Offset: 0x002D596C
 	public override void OnOpen()
 	{
 		this.cbxTarget.Enabled = PermissionsManager.IsCommunicationAllowed();
@@ -65,7 +65,7 @@ public class XUiC_Chat : XUiController
 		base.OnOpen();
 	}
 
-	// Token: 0x060077F0 RID: 30704 RVA: 0x002D60C0 File Offset: 0x002D42C0
+	// Token: 0x06007815 RID: 30741 RVA: 0x002D779C File Offset: 0x002D599C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateTargets()
 	{
@@ -119,7 +119,7 @@ public class XUiC_Chat : XUiController
 		}
 	}
 
-	// Token: 0x060077F1 RID: 30705 RVA: 0x002D6308 File Offset: 0x002D4508
+	// Token: 0x06007816 RID: 30742 RVA: 0x002D79E4 File Offset: 0x002D5BE4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int enforceTarget(EChatType _chatType, string _targetId)
 	{
@@ -137,7 +137,7 @@ public class XUiC_Chat : XUiController
 		return this.cbxTarget.Elements.FindIndex((XUiC_Chat.ChatTarget _target) => _target.ChatType == _chatType && _targetId == _target.TargetId);
 	}
 
-	// Token: 0x060077F2 RID: 30706 RVA: 0x002D639C File Offset: 0x002D459C
+	// Token: 0x06007817 RID: 30743 RVA: 0x002D7A78 File Offset: 0x002D5C78
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void findOrAddTarget(EChatType _chatType, string _targetId)
 	{
@@ -149,14 +149,14 @@ public class XUiC_Chat : XUiController
 		}
 	}
 
-	// Token: 0x060077F3 RID: 30707 RVA: 0x002D63CF File Offset: 0x002D45CF
+	// Token: 0x06007818 RID: 30744 RVA: 0x002D7AAB File Offset: 0x002D5CAB
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
 		this.UpdateInput();
 	}
 
-	// Token: 0x060077F4 RID: 30708 RVA: 0x002D63E0 File Offset: 0x002D45E0
+	// Token: 0x06007819 RID: 30745 RVA: 0x002D7ABC File Offset: 0x002D5CBC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateInput()
 	{
@@ -181,7 +181,7 @@ public class XUiC_Chat : XUiController
 		}
 	}
 
-	// Token: 0x060077F5 RID: 30709 RVA: 0x002D6497 File Offset: 0x002D4697
+	// Token: 0x0600781A RID: 30746 RVA: 0x002D7B73 File Offset: 0x002D5D73
 	public override bool ParseAttribute(string _name, string _value)
 	{
 		if (_name == "keep_whisper_targets_for_minutes")
@@ -192,7 +192,7 @@ public class XUiC_Chat : XUiController
 		return base.ParseAttribute(_name, _value);
 	}
 
-	// Token: 0x060077F6 RID: 30710 RVA: 0x002D64C0 File Offset: 0x002D46C0
+	// Token: 0x0600781B RID: 30747 RVA: 0x002D7B9C File Offset: 0x002D5D9C
 	public static void RegisterCustomMessagingHandler(EChatType _chatType, XUiC_Chat.IsValidTarget _isValidTargetDelegate, XUiC_Chat.GetTargetDisplayName _getTargetDisplayNameDelegate, XUiC_Chat.SendMessage _sendMessageDelegate)
 	{
 		if (_chatType >= (EChatType)XUiC_Chat.messagingHandlers.Length)
@@ -203,7 +203,7 @@ public class XUiC_Chat : XUiController
 		XUiC_Chat.messagingHandlers[(int)_chatType] = new XUiC_Chat.ChatMessagingHandler(_isValidTargetDelegate, _getTargetDisplayNameDelegate, _sendMessageDelegate);
 	}
 
-	// Token: 0x060077F7 RID: 30711 RVA: 0x002D6500 File Offset: 0x002D4700
+	// Token: 0x0600781C RID: 30748 RVA: 0x002D7BDC File Offset: 0x002D5DDC
 	public static void SetChatTarget(XUi _xuiInstance, EChatType _chatType, string _targetId)
 	{
 		XUiC_Chat windowByType = _xuiInstance.GetWindowByType<XUiC_Chat>();
@@ -224,7 +224,7 @@ public class XUiC_Chat : XUiController
 		windowByType.findOrAddTarget(_chatType, _targetId);
 	}
 
-	// Token: 0x060077F8 RID: 30712 RVA: 0x002D656C File Offset: 0x002D476C
+	// Token: 0x0600781D RID: 30749 RVA: 0x002D7C48 File Offset: 0x002D5E48
 	public static bool GetChatTargetTooltip(XUi _xuiInstance, EChatType _chatType, string _targetId, out string _targetTooltip)
 	{
 		_targetTooltip = null;
@@ -246,7 +246,7 @@ public class XUiC_Chat : XUiController
 		return true;
 	}
 
-	// Token: 0x060077F9 RID: 30713 RVA: 0x002D65EC File Offset: 0x002D47EC
+	// Token: 0x0600781E RID: 30750 RVA: 0x002D7CC8 File Offset: 0x002D5EC8
 	public static void EnforceTargetExists(XUi _xuiInstance, EChatType _chatType, string _targetId)
 	{
 		XUiC_Chat windowByType = _xuiInstance.GetWindowByType<XUiC_Chat>();
@@ -267,7 +267,7 @@ public class XUiC_Chat : XUiController
 		windowByType.enforceTarget(_chatType, _targetId);
 	}
 
-	// Token: 0x060077FE RID: 30718 RVA: 0x002D66C8 File Offset: 0x002D48C8
+	// Token: 0x06007823 RID: 30755 RVA: 0x002D7DA4 File Offset: 0x002D5FA4
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void <registerRegularChatMessageHandlers>g__SendMessageRegular|9_2(EChatType _chatType, string _targetId, string _message)
@@ -307,7 +307,7 @@ public class XUiC_Chat : XUiController
 		GameManager.Instance.ChatMessageServer(null, _chatType, this.xui.playerUI.entityPlayer.entityId, _message, list2, EMessageSender.SenderIdAsPlayer, GeneratedTextManager.BbCodeSupportMode.Supported);
 	}
 
-	// Token: 0x060077FF RID: 30719 RVA: 0x002D6778 File Offset: 0x002D4978
+	// Token: 0x06007824 RID: 30756 RVA: 0x002D7E54 File Offset: 0x002D6054
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static string <registerRegularChatMessageHandlers>g__GetTargetDisplayNameRegular|9_3(EChatType _chatType, string _targetId)
@@ -329,7 +329,7 @@ public class XUiC_Chat : XUiController
 		return string.Format(Localization.Get("xuiChatTargetWhisper", false, null), entityPlayer.PlayerDisplayName);
 	}
 
-	// Token: 0x06007800 RID: 30720 RVA: 0x002D6810 File Offset: 0x002D4A10
+	// Token: 0x06007825 RID: 30757 RVA: 0x002D7EEC File Offset: 0x002D60EC
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static bool <registerRegularChatMessageHandlers>g__IsValidTargetRegular|9_4(EChatType _chatType, string _targetId)
@@ -347,43 +347,43 @@ public class XUiC_Chat : XUiController
 		return GameManager.Instance.World.Players.dict.TryGetValue(num, out entityPlayer) && num != GameManager.Instance.World.GetPrimaryPlayer().entityId;
 	}
 
-	// Token: 0x040058E6 RID: 22758
+	// Token: 0x040058FB RID: 22779
 	public static string ID = "";
 
-	// Token: 0x040058E7 RID: 22759
+	// Token: 0x040058FC RID: 22780
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxList<XUiC_Chat.ChatTarget> cbxTarget;
 
-	// Token: 0x040058E8 RID: 22760
+	// Token: 0x040058FD RID: 22781
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput txtInput;
 
-	// Token: 0x040058E9 RID: 22761
+	// Token: 0x040058FE RID: 22782
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<int> entityIdsFriends = new List<int>();
 
-	// Token: 0x040058EA RID: 22762
+	// Token: 0x040058FF RID: 22783
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<int> entityIdsParty = new List<int>();
 
-	// Token: 0x040058EB RID: 22763
+	// Token: 0x04005900 RID: 22784
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<XUiC_Chat.ChatTarget> allTargets = new List<XUiC_Chat.ChatTarget>();
 
-	// Token: 0x040058EC RID: 22764
+	// Token: 0x04005901 RID: 22785
 	[PublicizedFrom(EAccessModifier.Private)]
 	public uint keepWhisperTargetsForMinutes = 15U;
 
-	// Token: 0x040058ED RID: 22765
+	// Token: 0x04005902 RID: 22786
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly XUiC_Chat.ChatMessagingHandler[] messagingHandlers = new XUiC_Chat.ChatMessagingHandler[(int)(EnumUtils.MaxValue<EChatType>() + 1)];
 
-	// Token: 0x02000F02 RID: 3842
+	// Token: 0x02000F04 RID: 3844
 	[UsedImplicitly]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class ChatTarget : IComparable<XUiC_Chat.ChatTarget>
 	{
-		// Token: 0x06007801 RID: 30721 RVA: 0x002D687C File Offset: 0x002D4A7C
+		// Token: 0x06007826 RID: 30758 RVA: 0x002D7F58 File Offset: 0x002D6158
 		public ChatTarget(EChatType _chatType, string _targetId = null, Func<XUiC_Chat.ChatTarget, XUi, bool> _validCondition = null, bool _keepForever = false)
 		{
 			this.ChatType = _chatType;
@@ -399,21 +399,21 @@ public class XUiC_Chat : XUiController
 			this.lastUsed = DateTime.Now;
 		}
 
-		// Token: 0x06007802 RID: 30722 RVA: 0x002D68FA File Offset: 0x002D4AFA
+		// Token: 0x06007827 RID: 30759 RVA: 0x002D7FD6 File Offset: 0x002D61D6
 		public override string ToString()
 		{
 			return this.displayText;
 		}
 
-		// Token: 0x06007803 RID: 30723 RVA: 0x002D6902 File Offset: 0x002D4B02
+		// Token: 0x06007828 RID: 30760 RVA: 0x002D7FDE File Offset: 0x002D61DE
 		public void Send(string _message)
 		{
 			this.messageHandler.SendMessageDelegate(this.ChatType, this.TargetId, _message);
 			this.lastUsed = DateTime.Now;
 		}
 
-		// Token: 0x17000E33 RID: 3635
-		// (get) Token: 0x06007804 RID: 30724 RVA: 0x002D692C File Offset: 0x002D4B2C
+		// Token: 0x17000E35 RID: 3637
+		// (get) Token: 0x06007829 RID: 30761 RVA: 0x002D8008 File Offset: 0x002D6208
 		public TimeSpan Age
 		{
 			get
@@ -422,7 +422,7 @@ public class XUiC_Chat : XUiController
 			}
 		}
 
-		// Token: 0x06007805 RID: 30725 RVA: 0x002D693E File Offset: 0x002D4B3E
+		// Token: 0x0600782A RID: 30762 RVA: 0x002D801A File Offset: 0x002D621A
 		public bool IsValid(XUi _xuiInstance)
 		{
 			Func<XUiC_Chat.ChatTarget, XUi, bool> validCondition = this.ValidCondition;
@@ -434,7 +434,7 @@ public class XUiC_Chat : XUiController
 			return validCondition(this, _xuiInstance);
 		}
 
-		// Token: 0x06007806 RID: 30726 RVA: 0x002D6974 File Offset: 0x002D4B74
+		// Token: 0x0600782B RID: 30763 RVA: 0x002D8050 File Offset: 0x002D6250
 		public int CompareTo(XUiC_Chat.ChatTarget _other)
 		{
 			if (this == _other)
@@ -461,49 +461,49 @@ public class XUiC_Chat : XUiController
 			return this.Age.CompareTo(_other.Age);
 		}
 
-		// Token: 0x040058EE RID: 22766
+		// Token: 0x04005903 RID: 22787
 		public readonly EChatType ChatType;
 
-		// Token: 0x040058EF RID: 22767
+		// Token: 0x04005904 RID: 22788
 		public readonly string TargetId;
 
-		// Token: 0x040058F0 RID: 22768
+		// Token: 0x04005905 RID: 22789
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly XUiC_Chat.ChatMessagingHandler messageHandler;
 
-		// Token: 0x040058F1 RID: 22769
+		// Token: 0x04005906 RID: 22790
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly string displayText;
 
-		// Token: 0x040058F2 RID: 22770
+		// Token: 0x04005907 RID: 22791
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DateTime lastUsed;
 
-		// Token: 0x040058F3 RID: 22771
+		// Token: 0x04005908 RID: 22792
 		public readonly bool KeepForever;
 
-		// Token: 0x040058F4 RID: 22772
+		// Token: 0x04005909 RID: 22793
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Func<XUiC_Chat.ChatTarget, XUi, bool> ValidCondition;
 	}
 
-	// Token: 0x02000F03 RID: 3843
-	// (Invoke) Token: 0x06007808 RID: 30728
+	// Token: 0x02000F05 RID: 3845
+	// (Invoke) Token: 0x0600782D RID: 30765
 	public delegate bool IsValidTarget(EChatType _chatType, string _targetId);
 
-	// Token: 0x02000F04 RID: 3844
-	// (Invoke) Token: 0x0600780C RID: 30732
+	// Token: 0x02000F06 RID: 3846
+	// (Invoke) Token: 0x06007831 RID: 30769
 	public delegate string GetTargetDisplayName(EChatType _chatType, string _targetId);
 
-	// Token: 0x02000F05 RID: 3845
-	// (Invoke) Token: 0x06007810 RID: 30736
+	// Token: 0x02000F07 RID: 3847
+	// (Invoke) Token: 0x06007835 RID: 30773
 	public delegate void SendMessage(EChatType _chatType, string _targetId, string _message);
 
-	// Token: 0x02000F06 RID: 3846
+	// Token: 0x02000F08 RID: 3848
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class ChatMessagingHandler
 	{
-		// Token: 0x06007813 RID: 30739 RVA: 0x002D69E7 File Offset: 0x002D4BE7
+		// Token: 0x06007838 RID: 30776 RVA: 0x002D80C3 File Offset: 0x002D62C3
 		public ChatMessagingHandler(XUiC_Chat.IsValidTarget _isValidTargetDelegate, XUiC_Chat.GetTargetDisplayName _getTargetDisplayNameDelegate, XUiC_Chat.SendMessage _sendMessageDelegate)
 		{
 			this.IsValidTargetDelegate = _isValidTargetDelegate;
@@ -511,13 +511,13 @@ public class XUiC_Chat : XUiController
 			this.SendMessageDelegate = _sendMessageDelegate;
 		}
 
-		// Token: 0x040058F5 RID: 22773
+		// Token: 0x0400590A RID: 22794
 		public readonly XUiC_Chat.IsValidTarget IsValidTargetDelegate;
 
-		// Token: 0x040058F6 RID: 22774
+		// Token: 0x0400590B RID: 22795
 		public readonly XUiC_Chat.GetTargetDisplayName GetTargetDisplayNameDelegate;
 
-		// Token: 0x040058F7 RID: 22775
+		// Token: 0x0400590C RID: 22796
 		public readonly XUiC_Chat.SendMessage SendMessageDelegate;
 	}
 }

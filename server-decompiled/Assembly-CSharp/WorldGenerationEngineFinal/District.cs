@@ -4,15 +4,15 @@ using UnityEngine;
 
 namespace WorldGenerationEngineFinal
 {
-	// Token: 0x02001752 RID: 5970
+	// Token: 0x02001762 RID: 5986
 	public class District
 	{
-		// Token: 0x0600B9C7 RID: 47559 RVA: 0x00447E0B File Offset: 0x0044600B
+		// Token: 0x0600BA2D RID: 47661 RVA: 0x0044AE93 File Offset: 0x00449093
 		public District()
 		{
 		}
 
-		// Token: 0x0600B9C8 RID: 47560 RVA: 0x00447E2C File Offset: 0x0044602C
+		// Token: 0x0600BA2E RID: 47662 RVA: 0x0044AEB4 File Offset: 0x004490B4
 		public District(District _other)
 		{
 			this.name = _other.name;
@@ -25,7 +25,7 @@ namespace WorldGenerationEngineFinal
 			this.Init();
 		}
 
-		// Token: 0x0600B9C9 RID: 47561 RVA: 0x00447EB0 File Offset: 0x004460B0
+		// Token: 0x0600BA2F RID: 47663 RVA: 0x0044AF38 File Offset: 0x00449138
 		public void Init()
 		{
 			this.type = District.Type.None;
@@ -63,52 +63,52 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x04008ABB RID: 35515
+		// Token: 0x04008B1D RID: 35613
 		public string name;
 
-		// Token: 0x04008ABC RID: 35516
+		// Token: 0x04008B1E RID: 35614
 		public string prefabName;
 
-		// Token: 0x04008ABD RID: 35517
+		// Token: 0x04008B1F RID: 35615
 		public District.Type type;
 
-		// Token: 0x04008ABE RID: 35518
+		// Token: 0x04008B20 RID: 35616
 		public FastTags<TagGroup.Poi> tag;
 
-		// Token: 0x04008ABF RID: 35519
+		// Token: 0x04008B21 RID: 35617
 		public FastTags<TagGroup.Poi> townships;
 
-		// Token: 0x04008AC0 RID: 35520
+		// Token: 0x04008B22 RID: 35618
 		public float weight = 0.5f;
 
-		// Token: 0x04008AC1 RID: 35521
+		// Token: 0x04008B23 RID: 35619
 		public float spawnOrder;
 
-		// Token: 0x04008AC2 RID: 35522
+		// Token: 0x04008B24 RID: 35620
 		public Color preview_color;
 
-		// Token: 0x04008AC3 RID: 35523
+		// Token: 0x04008B25 RID: 35621
 		public bool spawnCustomSizePrefabs;
 
-		// Token: 0x04008AC4 RID: 35524
+		// Token: 0x04008B26 RID: 35622
 		public List<string> avoidedNeighborDistricts = new List<string>();
 
-		// Token: 0x02001753 RID: 5971
+		// Token: 0x02001763 RID: 5987
 		public enum Type
 		{
-			// Token: 0x04008AC6 RID: 35526
+			// Token: 0x04008B28 RID: 35624
 			None,
-			// Token: 0x04008AC7 RID: 35527
+			// Token: 0x04008B29 RID: 35625
 			Commercial,
-			// Token: 0x04008AC8 RID: 35528
+			// Token: 0x04008B2A RID: 35626
 			Downtown,
-			// Token: 0x04008AC9 RID: 35529
+			// Token: 0x04008B2B RID: 35627
 			Gateway,
-			// Token: 0x04008ACA RID: 35530
+			// Token: 0x04008B2C RID: 35628
 			Industrial,
-			// Token: 0x04008ACB RID: 35531
+			// Token: 0x04008B2D RID: 35629
 			Residential,
-			// Token: 0x04008ACC RID: 35532
+			// Token: 0x04008B2E RID: 35630
 			Rural
 		}
 	}

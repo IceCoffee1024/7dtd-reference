@@ -7,8 +7,8 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockMine : Block
 {
-	// Token: 0x17000095 RID: 149
-	// (get) Token: 0x06000829 RID: 2089 RVA: 0x0003A2F8 File Offset: 0x000384F8
+	// Token: 0x17000094 RID: 148
+	// (get) Token: 0x0600082E RID: 2094 RVA: 0x0003A290 File Offset: 0x00038490
 	public ExplosionData Explosion
 	{
 		get
@@ -17,7 +17,7 @@ public class BlockMine : Block
 		}
 	}
 
-	// Token: 0x0600082A RID: 2090 RVA: 0x0003A300 File Offset: 0x00038500
+	// Token: 0x0600082F RID: 2095 RVA: 0x0003A298 File Offset: 0x00038498
 	public override void Init()
 	{
 		base.Init();
@@ -34,7 +34,7 @@ public class BlockMine : Block
 		base.Properties.ParseBool(BlockMine.PropNoImmunity, ref this.NoImmunity);
 	}
 
-	// Token: 0x0600082B RID: 2091 RVA: 0x0003A3BC File Offset: 0x000385BC
+	// Token: 0x06000830 RID: 2096 RVA: 0x0003A354 File Offset: 0x00038554
 	public override void OnEntityWalking(WorldBase _world, int _x, int _y, int _z, BlockValue _blockValue, Entity entity)
 	{
 		if (this.NoImmunity || EffectManager.GetValue(PassiveEffects.LandMineImmunity, null, 0f, entity as EntityAlive, null, default(FastTags<TagGroup.Global>), true, true, true, true, true, 1, true, false) == 0f)
@@ -57,7 +57,7 @@ public class BlockMine : Block
 		}
 	}
 
-	// Token: 0x0600082C RID: 2092 RVA: 0x0003A4E4 File Offset: 0x000386E4
+	// Token: 0x06000831 RID: 2097 RVA: 0x0003A47C File Offset: 0x0003867C
 	public override int OnBlockDamaged(WorldBase _world, BlockValueRef _bvRef, BlockValue _blockValue, int _damagePoints, int _entityIdThatDamaged, ItemActionAttack.AttackHitInfo _attackHitInfo, bool _bUseHarvestTool, bool _bBypassMaxDamage, int _recDepth = 0)
 	{
 		if (_damagePoints >= 0)
@@ -75,7 +75,7 @@ public class BlockMine : Block
 		return _blockValue.damage;
 	}
 
-	// Token: 0x0600082D RID: 2093 RVA: 0x0003A552 File Offset: 0x00038752
+	// Token: 0x06000832 RID: 2098 RVA: 0x0003A4EA File Offset: 0x000386EA
 	public override Block.DestroyedResult OnBlockDestroyedByExplosion(WorldBase _world, BlockValueRef _bvRef, BlockValue _blockValue, int _playerIdx)
 	{
 		if (_world.GetGameRandom().RandomFloat < 0.33f)
@@ -86,7 +86,7 @@ public class BlockMine : Block
 		return Block.DestroyedResult.Keep;
 	}
 
-	// Token: 0x0600082E RID: 2094 RVA: 0x0003A574 File Offset: 0x00038774
+	// Token: 0x06000833 RID: 2099 RVA: 0x0003A50C File Offset: 0x0003870C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void explode(WorldBase _world, BlockValueRef _bvRef, int _entityId)
 	{
@@ -94,20 +94,20 @@ public class BlockMine : Block
 		_world.GetGameManager().ExplosionServer(vector, World.worldToBlockPos(vector), Quaternion.identity, this.explosion, -1, 0.1f, true, null);
 	}
 
-	// Token: 0x0600082F RID: 2095 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06000834 RID: 2100 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool IsMovementBlocked(IBlockAccess _world, Vector3i _blockPos, BlockValue blockDef, BlockFace face)
 	{
 		return false;
 	}
 
-	// Token: 0x06000830 RID: 2096 RVA: 0x0003A5AF File Offset: 0x000387AF
+	// Token: 0x06000835 RID: 2101 RVA: 0x0003A547 File Offset: 0x00038747
 	public override bool UpdateTick(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, bool _bRandomTick, ulong _ticksIfLoaded, GameRandom _rnd)
 	{
 		this.explode(_world, _blockPos, -1);
 		return true;
 	}
 
-	// Token: 0x06000831 RID: 2097 RVA: 0x0003A5C0 File Offset: 0x000387C0
+	// Token: 0x06000836 RID: 2102 RVA: 0x0003A558 File Offset: 0x00038758
 	public void TriggerMine(Entity _entity, WorldBase _world, Vector3i _blockPos, bool useTrigger)
 	{
 		if (useTrigger)
@@ -130,35 +130,35 @@ public class BlockMine : Block
 		this.explode(_world, _blockPos, -1);
 	}
 
-	// Token: 0x04000947 RID: 2375
+	// Token: 0x04000949 RID: 2377
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static string PropTriggerDelay = "TriggerDelay";
 
-	// Token: 0x04000948 RID: 2376
+	// Token: 0x0400094A RID: 2378
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static string PropTriggerSound = "TriggerSound";
 
-	// Token: 0x04000949 RID: 2377
+	// Token: 0x0400094B RID: 2379
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static string PropNoImmunity = "NoImmunity";
 
-	// Token: 0x0400094A RID: 2378
+	// Token: 0x0400094C RID: 2380
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public ExplosionData explosion;
 
-	// Token: 0x0400094B RID: 2379
+	// Token: 0x0400094D RID: 2381
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float TriggerDelay = 0.6f;
 
-	// Token: 0x0400094C RID: 2380
+	// Token: 0x0400094E RID: 2382
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string TriggerSound = "landmine_trigger";
 
-	// Token: 0x0400094D RID: 2381
+	// Token: 0x0400094F RID: 2383
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float BaseEntityDamage;
 
-	// Token: 0x0400094E RID: 2382
+	// Token: 0x04000950 RID: 2384
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool NoImmunity;
 }

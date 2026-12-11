@@ -2,16 +2,16 @@
 
 namespace SharpEXR
 {
-	// Token: 0x02001722 RID: 5922
+	// Token: 0x02001732 RID: 5938
 	public enum PartType
 	{
-		// Token: 0x04008A23 RID: 35363
+		// Token: 0x04008A85 RID: 35461
 		ScanLine,
-		// Token: 0x04008A24 RID: 35364
+		// Token: 0x04008A86 RID: 35462
 		Tiled,
-		// Token: 0x04008A25 RID: 35365
+		// Token: 0x04008A87 RID: 35463
 		DeepScanLine,
-		// Token: 0x04008A26 RID: 35366
+		// Token: 0x04008A88 RID: 35464
 		DeepTile
 	}
 }

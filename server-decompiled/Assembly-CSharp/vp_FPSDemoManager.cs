@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020015D4 RID: 5588
+// Token: 0x020015D9 RID: 5593
 public class vp_FPSDemoManager : vp_DemoManager
 {
-	// Token: 0x17001457 RID: 5207
-	// (get) Token: 0x0600AE49 RID: 44617 RVA: 0x00410A88 File Offset: 0x0040EC88
+	// Token: 0x1700145D RID: 5213
+	// (get) Token: 0x0600AE82 RID: 44674 RVA: 0x00413268 File Offset: 0x00411468
 	public vp_Shooter CurrentShooter
 	{
 		get
@@ -18,9 +18,9 @@ public class vp_FPSDemoManager : vp_DemoManager
 		}
 	}
 
-	// Token: 0x17001458 RID: 5208
-	// (get) Token: 0x0600AE4A RID: 44618 RVA: 0x00410AE8 File Offset: 0x0040ECE8
-	// (set) Token: 0x0600AE4B RID: 44619 RVA: 0x00410B24 File Offset: 0x0040ED24
+	// Token: 0x1700145E RID: 5214
+	// (get) Token: 0x0600AE83 RID: 44675 RVA: 0x004132C8 File Offset: 0x004114C8
+	// (set) Token: 0x0600AE84 RID: 44676 RVA: 0x00413304 File Offset: 0x00411504
 	public bool DrawCrosshair
 	{
 		get
@@ -38,7 +38,7 @@ public class vp_FPSDemoManager : vp_DemoManager
 		}
 	}
 
-	// Token: 0x0600AE4C RID: 44620 RVA: 0x00410B5C File Offset: 0x0040ED5C
+	// Token: 0x0600AE85 RID: 44677 RVA: 0x0041333C File Offset: 0x0041153C
 	public vp_FPSDemoManager(GameObject player)
 	{
 		this.Player = player;
@@ -54,14 +54,14 @@ public class vp_FPSDemoManager : vp_DemoManager
 		}
 	}
 
-	// Token: 0x0600AE4D RID: 44621 RVA: 0x00410C24 File Offset: 0x0040EE24
+	// Token: 0x0600AE86 RID: 44678 RVA: 0x00413404 File Offset: 0x00411604
 	public void Teleport(Vector3 pos, Vector2 startAngle)
 	{
 		this.Controller.SetPosition(pos);
 		this.Camera.SetRotation(startAngle);
 	}
 
-	// Token: 0x0600AE4E RID: 44622 RVA: 0x00410C40 File Offset: 0x0040EE40
+	// Token: 0x0600AE87 RID: 44679 RVA: 0x00413420 File Offset: 0x00411620
 	public void SmoothLookAt(Vector3 lookPoint)
 	{
 		this.m_CurrentLookPoint = Vector3.SmoothDamp(this.m_CurrentLookPoint, lookPoint, ref this.m_LookVelocity, this.LookDamping);
@@ -69,7 +69,7 @@ public class vp_FPSDemoManager : vp_DemoManager
 		this.Camera.Angle = new Vector2(this.Camera.transform.eulerAngles.x, this.Camera.transform.eulerAngles.y);
 	}
 
-	// Token: 0x0600AE4F RID: 44623 RVA: 0x00410CBC File Offset: 0x0040EEBC
+	// Token: 0x0600AE88 RID: 44680 RVA: 0x0041349C File Offset: 0x0041169C
 	public void SnapLookAt(Vector3 lookPoint)
 	{
 		this.m_CurrentLookPoint = lookPoint;
@@ -77,7 +77,7 @@ public class vp_FPSDemoManager : vp_DemoManager
 		this.Camera.Angle = new Vector2(this.Camera.transform.eulerAngles.x, this.Camera.transform.eulerAngles.y);
 	}
 
-	// Token: 0x0600AE50 RID: 44624 RVA: 0x00410D20 File Offset: 0x0040EF20
+	// Token: 0x0600AE89 RID: 44681 RVA: 0x00413500 File Offset: 0x00411700
 	public void FreezePlayer(Vector3 pos, Vector2 startAngle, bool freezeCamera)
 	{
 		this.m_UnFreezePosition = this.Controller.transform.position;
@@ -91,13 +91,13 @@ public class vp_FPSDemoManager : vp_DemoManager
 		}
 	}
 
-	// Token: 0x0600AE51 RID: 44625 RVA: 0x00410D92 File Offset: 0x0040EF92
+	// Token: 0x0600AE8A RID: 44682 RVA: 0x00413572 File Offset: 0x00411772
 	public void FreezePlayer(Vector3 pos, Vector2 startAngle)
 	{
 		this.FreezePlayer(pos, startAngle, false);
 	}
 
-	// Token: 0x0600AE52 RID: 44626 RVA: 0x00410DA0 File Offset: 0x0040EFA0
+	// Token: 0x0600AE8B RID: 44683 RVA: 0x00413580 File Offset: 0x00411780
 	public void UnFreezePlayer()
 	{
 		this.Controller.transform.position = this.m_UnFreezePosition;
@@ -108,7 +108,7 @@ public class vp_FPSDemoManager : vp_DemoManager
 		this.Input.Refresh();
 	}
 
-	// Token: 0x0600AE53 RID: 44627 RVA: 0x00410E14 File Offset: 0x0040F014
+	// Token: 0x0600AE8C RID: 44684 RVA: 0x004135F4 File Offset: 0x004117F4
 	public void LockControls()
 	{
 		this.Input.AllowGameplayInput = false;
@@ -119,7 +119,7 @@ public class vp_FPSDemoManager : vp_DemoManager
 		}
 	}
 
-	// Token: 0x0600AE54 RID: 44628 RVA: 0x00410E70 File Offset: 0x0040F070
+	// Token: 0x0600AE8D RID: 44685 RVA: 0x00413650 File Offset: 0x00411850
 	public void SetWeaponPreset(TextAsset weaponPreset, TextAsset shooterPreset = null, bool smoothFade = true)
 	{
 		if (this.WeaponHandler.CurrentWeapon == null)
@@ -141,7 +141,7 @@ public class vp_FPSDemoManager : vp_DemoManager
 		this.CurrentShooter.Refresh();
 	}
 
-	// Token: 0x0600AE55 RID: 44629 RVA: 0x00410F24 File Offset: 0x0040F124
+	// Token: 0x0600AE8E RID: 44686 RVA: 0x00413704 File Offset: 0x00411904
 	public void RefreshDefaultState()
 	{
 		if (this.Controller != null)
@@ -166,7 +166,7 @@ public class vp_FPSDemoManager : vp_DemoManager
 		}
 	}
 
-	// Token: 0x0600AE56 RID: 44630 RVA: 0x00410FB8 File Offset: 0x0040F1B8
+	// Token: 0x0600AE8F RID: 44687 RVA: 0x00413798 File Offset: 0x00411998
 	public void ResetState()
 	{
 		if (this.Controller != null)
@@ -191,7 +191,7 @@ public class vp_FPSDemoManager : vp_DemoManager
 		}
 	}
 
-	// Token: 0x0600AE57 RID: 44631 RVA: 0x0041104C File Offset: 0x0040F24C
+	// Token: 0x0600AE90 RID: 44688 RVA: 0x0041382C File Offset: 0x00411A2C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Reset()
 	{
@@ -221,56 +221,56 @@ public class vp_FPSDemoManager : vp_DemoManager
 		}
 	}
 
-	// Token: 0x0600AE58 RID: 44632 RVA: 0x00411127 File Offset: 0x0040F327
+	// Token: 0x0600AE91 RID: 44689 RVA: 0x00413907 File Offset: 0x00411B07
 	public void ForceCameraShake(float speed, Vector3 amplitude)
 	{
 		this.Camera.ShakeSpeed = speed;
 		this.Camera.ShakeAmplitude = amplitude;
 	}
 
-	// Token: 0x0600AE59 RID: 44633 RVA: 0x00411141 File Offset: 0x0040F341
+	// Token: 0x0600AE92 RID: 44690 RVA: 0x00413921 File Offset: 0x00411B21
 	public void ForceCameraShake()
 	{
 		this.ForceCameraShake(0.0727273f, new Vector3(-10f, 10f, 0f));
 	}
 
-	// Token: 0x0400818F RID: 33167
+	// Token: 0x040081B3 RID: 33203
 	public GameObject Player;
 
-	// Token: 0x04008190 RID: 33168
+	// Token: 0x040081B4 RID: 33204
 	public vp_FPController Controller;
 
-	// Token: 0x04008191 RID: 33169
+	// Token: 0x040081B5 RID: 33205
 	public vp_FPCamera Camera;
 
-	// Token: 0x04008192 RID: 33170
+	// Token: 0x040081B6 RID: 33206
 	public vp_WeaponHandler WeaponHandler;
 
-	// Token: 0x04008193 RID: 33171
+	// Token: 0x040081B7 RID: 33207
 	public vp_FPInput Input;
 
-	// Token: 0x04008194 RID: 33172
+	// Token: 0x040081B8 RID: 33208
 	public vp_FPEarthquake Earthquake;
 
-	// Token: 0x04008195 RID: 33173
+	// Token: 0x040081B9 RID: 33209
 	public vp_FPPlayerEventHandler PlayerEventHandler;
 
-	// Token: 0x04008196 RID: 33174
+	// Token: 0x040081BA RID: 33210
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 m_UnFreezePosition = Vector3.zero;
 
-	// Token: 0x04008197 RID: 33175
+	// Token: 0x040081BB RID: 33211
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 m_CurrentLookPoint = Vector3.zero;
 
-	// Token: 0x04008198 RID: 33176
+	// Token: 0x040081BC RID: 33212
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 m_LookVelocity = Vector3.zero;
 
-	// Token: 0x04008199 RID: 33177
+	// Token: 0x040081BD RID: 33213
 	public float LookDamping = 0.3f;
 
-	// Token: 0x0400819A RID: 33178
+	// Token: 0x040081BE RID: 33214
 	[PublicizedFrom(EAccessModifier.Private)]
 	public vp_Shooter m_CurrentShooter;
 }

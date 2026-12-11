@@ -2,11 +2,11 @@
 using Audio;
 using UnityEngine;
 
-// Token: 0x02000924 RID: 2340
+// Token: 0x02000925 RID: 2341
 public class PowerTrigger : PowerConsumer
 {
-	// Token: 0x17000751 RID: 1873
-	// (get) Token: 0x0600432E RID: 17198 RVA: 0x00047076 File Offset: 0x00045276
+	// Token: 0x17000750 RID: 1872
+	// (get) Token: 0x0600434D RID: 17229 RVA: 0x0004700E File Offset: 0x0004520E
 	public override PowerItem.PowerItemTypes PowerItemType
 	{
 		get
@@ -15,9 +15,9 @@ public class PowerTrigger : PowerConsumer
 		}
 	}
 
-	// Token: 0x17000752 RID: 1874
-	// (get) Token: 0x0600432F RID: 17199 RVA: 0x001A5454 File Offset: 0x001A3654
-	// (set) Token: 0x06004330 RID: 17200 RVA: 0x001A545C File Offset: 0x001A365C
+	// Token: 0x17000751 RID: 1873
+	// (get) Token: 0x0600434E RID: 17230 RVA: 0x001A5D64 File Offset: 0x001A3F64
+	// (set) Token: 0x0600434F RID: 17231 RVA: 0x001A5D6C File Offset: 0x001A3F6C
 	public PowerTrigger.TriggerPowerDelayTypes TriggerPowerDelay
 	{
 		get
@@ -30,9 +30,9 @@ public class PowerTrigger : PowerConsumer
 		}
 	}
 
-	// Token: 0x17000753 RID: 1875
-	// (get) Token: 0x06004331 RID: 17201 RVA: 0x001A5465 File Offset: 0x001A3665
-	// (set) Token: 0x06004332 RID: 17202 RVA: 0x001A546D File Offset: 0x001A366D
+	// Token: 0x17000752 RID: 1874
+	// (get) Token: 0x06004350 RID: 17232 RVA: 0x001A5D75 File Offset: 0x001A3F75
+	// (set) Token: 0x06004351 RID: 17233 RVA: 0x001A5D7D File Offset: 0x001A3F7D
 	public PowerTrigger.TriggerPowerDurationTypes TriggerPowerDuration
 	{
 		get
@@ -45,8 +45,8 @@ public class PowerTrigger : PowerConsumer
 		}
 	}
 
-	// Token: 0x17000754 RID: 1876
-	// (get) Token: 0x06004333 RID: 17203 RVA: 0x001A5476 File Offset: 0x001A3676
+	// Token: 0x17000753 RID: 1875
+	// (get) Token: 0x06004352 RID: 17234 RVA: 0x001A5D86 File Offset: 0x001A3F86
 	public virtual bool IsActive
 	{
 		get
@@ -59,9 +59,9 @@ public class PowerTrigger : PowerConsumer
 		}
 	}
 
-	// Token: 0x17000755 RID: 1877
-	// (get) Token: 0x06004334 RID: 17204 RVA: 0x001A51BD File Offset: 0x001A33BD
-	// (set) Token: 0x06004335 RID: 17205 RVA: 0x001A5498 File Offset: 0x001A3698
+	// Token: 0x17000754 RID: 1876
+	// (get) Token: 0x06004353 RID: 17235 RVA: 0x001A5ACD File Offset: 0x001A3CCD
+	// (set) Token: 0x06004354 RID: 17236 RVA: 0x001A5DA8 File Offset: 0x001A3FA8
 	public virtual bool IsTriggered
 	{
 		get
@@ -139,7 +139,7 @@ public class PowerTrigger : PowerConsumer
 		}
 	}
 
-	// Token: 0x06004336 RID: 17206 RVA: 0x001A5634 File Offset: 0x001A3834
+	// Token: 0x06004355 RID: 17237 RVA: 0x001A5F44 File Offset: 0x001A4144
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void SetupDurationTime()
 	{
@@ -211,13 +211,13 @@ public class PowerTrigger : PowerConsumer
 		}
 	}
 
-	// Token: 0x06004338 RID: 17208 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x06004357 RID: 17239 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool PowerChildren()
 	{
 		return true;
 	}
 
-	// Token: 0x06004339 RID: 17209 RVA: 0x001A57C8 File Offset: 0x001A39C8
+	// Token: 0x06004358 RID: 17240 RVA: 0x001A60D8 File Offset: 0x001A42D8
 	public override void HandlePowerReceived(ref ushort power)
 	{
 		ushort num = (ushort)Mathf.Min((int)this.RequiredPower, (int)power);
@@ -258,7 +258,7 @@ public class PowerTrigger : PowerConsumer
 		}
 	}
 
-	// Token: 0x0600433A RID: 17210 RVA: 0x001A58D7 File Offset: 0x001A3AD7
+	// Token: 0x06004359 RID: 17241 RVA: 0x001A61E7 File Offset: 0x001A43E7
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void CheckForActiveChange()
 	{
@@ -271,7 +271,7 @@ public class PowerTrigger : PowerConsumer
 		}
 	}
 
-	// Token: 0x0600433B RID: 17211 RVA: 0x001A5914 File Offset: 0x001A3B14
+	// Token: 0x0600435A RID: 17242 RVA: 0x001A6224 File Offset: 0x001A4424
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void HandleSingleUseDisable()
 	{
@@ -283,13 +283,13 @@ public class PowerTrigger : PowerConsumer
 		}
 	}
 
-	// Token: 0x0600433C RID: 17212 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600435B RID: 17243 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void HandleSoundDisable()
 	{
 	}
 
-	// Token: 0x0600433D RID: 17213 RVA: 0x001A5948 File Offset: 0x001A3B48
+	// Token: 0x0600435C RID: 17244 RVA: 0x001A6258 File Offset: 0x001A4458
 	public override void HandlePowerUpdate(bool parentIsOn)
 	{
 		if (this.TileEntity != null)
@@ -314,7 +314,7 @@ public class PowerTrigger : PowerConsumer
 		this.HandleSingleUseDisable();
 	}
 
-	// Token: 0x0600433E RID: 17214 RVA: 0x001A5A14 File Offset: 0x001A3C14
+	// Token: 0x0600435D RID: 17245 RVA: 0x001A6324 File Offset: 0x001A4524
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void HandleParentTriggering(PowerTrigger child)
 	{
@@ -331,13 +331,13 @@ public class PowerTrigger : PowerConsumer
 		child.SetTriggeredByParent(false);
 	}
 
-	// Token: 0x0600433F RID: 17215 RVA: 0x001A5A76 File Offset: 0x001A3C76
+	// Token: 0x0600435E RID: 17246 RVA: 0x001A6386 File Offset: 0x001A4586
 	public void SetTriggeredByParent(bool triggered)
 	{
 		this.parentTriggered = triggered;
 	}
 
-	// Token: 0x06004340 RID: 17216 RVA: 0x001A5A80 File Offset: 0x001A3C80
+	// Token: 0x0600435F RID: 17247 RVA: 0x001A6390 File Offset: 0x001A4590
 	public virtual void CachedUpdateCall()
 	{
 		PowerTrigger.TriggerTypes triggerType = this.TriggerType;
@@ -374,7 +374,7 @@ public class PowerTrigger : PowerConsumer
 		}
 	}
 
-	// Token: 0x06004341 RID: 17217 RVA: 0x001A5B60 File Offset: 0x001A3D60
+	// Token: 0x06004360 RID: 17248 RVA: 0x001A6470 File Offset: 0x001A4670
 	public override void read(PooledBinaryReader _br, byte _version)
 	{
 		base.read(_br, _version);
@@ -400,7 +400,7 @@ public class PowerTrigger : PowerConsumer
 		}
 	}
 
-	// Token: 0x06004342 RID: 17218 RVA: 0x001A5BF0 File Offset: 0x001A3DF0
+	// Token: 0x06004361 RID: 17249 RVA: 0x001A6500 File Offset: 0x001A4700
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -426,7 +426,7 @@ public class PowerTrigger : PowerConsumer
 		}
 	}
 
-	// Token: 0x06004343 RID: 17219 RVA: 0x001A5C84 File Offset: 0x001A3E84
+	// Token: 0x06004362 RID: 17250 RVA: 0x001A6594 File Offset: 0x001A4794
 	public virtual void HandleDisconnectChildren()
 	{
 		this.HandlePowerUpdate(false);
@@ -436,14 +436,14 @@ public class PowerTrigger : PowerConsumer
 		}
 	}
 
-	// Token: 0x06004344 RID: 17220 RVA: 0x001A5CC0 File Offset: 0x001A3EC0
+	// Token: 0x06004363 RID: 17251 RVA: 0x001A65D0 File Offset: 0x001A47D0
 	public override void HandleDisconnect()
 	{
 		this.parentTriggered = (this.isActive = false);
 		base.HandleDisconnect();
 	}
 
-	// Token: 0x06004345 RID: 17221 RVA: 0x001A5CE3 File Offset: 0x001A3EE3
+	// Token: 0x06004364 RID: 17252 RVA: 0x001A65F3 File Offset: 0x001A47F3
 	public void ResetTrigger()
 	{
 		this.delayStartTime = -1f;
@@ -453,141 +453,141 @@ public class PowerTrigger : PowerConsumer
 		base.SendHasLocalChangesToRoot();
 	}
 
-	// Token: 0x04003681 RID: 13953
+	// Token: 0x04003693 RID: 13971
 	public PowerTrigger.TriggerTypes TriggerType;
 
-	// Token: 0x04003682 RID: 13954
+	// Token: 0x04003694 RID: 13972
 	public byte Parameter;
 
-	// Token: 0x04003683 RID: 13955
+	// Token: 0x04003695 RID: 13973
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public PowerTrigger.TriggerPowerDelayTypes triggerPowerDelay;
 
-	// Token: 0x04003684 RID: 13956
+	// Token: 0x04003696 RID: 13974
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public PowerTrigger.TriggerPowerDurationTypes triggerPowerDuration = PowerTrigger.TriggerPowerDurationTypes.Triggered;
 
-	// Token: 0x04003685 RID: 13957
+	// Token: 0x04003697 RID: 13975
 	public PowerTrigger.TargetTypes TargetType = PowerTrigger.TargetTypes.Self | PowerTrigger.TargetTypes.Allies;
 
-	// Token: 0x04003686 RID: 13958
+	// Token: 0x04003698 RID: 13976
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float delayStartTime = -1f;
 
-	// Token: 0x04003687 RID: 13959
+	// Token: 0x04003699 RID: 13977
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float powerTime;
 
-	// Token: 0x04003688 RID: 13960
+	// Token: 0x0400369A RID: 13978
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float lastPowerTime = -1f;
 
-	// Token: 0x04003689 RID: 13961
+	// Token: 0x0400369B RID: 13979
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool lastTriggered;
 
-	// Token: 0x0400368A RID: 13962
+	// Token: 0x0400369C RID: 13980
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool isTriggered;
 
-	// Token: 0x0400368B RID: 13963
+	// Token: 0x0400369D RID: 13981
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool parentTriggered;
 
-	// Token: 0x0400368C RID: 13964
+	// Token: 0x0400369E RID: 13982
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool isActive;
 
-	// Token: 0x02000925 RID: 2341
+	// Token: 0x02000926 RID: 2342
 	public enum TriggerTypes
 	{
-		// Token: 0x0400368E RID: 13966
+		// Token: 0x040036A0 RID: 13984
 		Switch,
-		// Token: 0x0400368F RID: 13967
+		// Token: 0x040036A1 RID: 13985
 		PressurePlate,
-		// Token: 0x04003690 RID: 13968
+		// Token: 0x040036A2 RID: 13986
 		TimerRelay,
-		// Token: 0x04003691 RID: 13969
+		// Token: 0x040036A3 RID: 13987
 		Motion,
-		// Token: 0x04003692 RID: 13970
+		// Token: 0x040036A4 RID: 13988
 		TripWire
 	}
 
-	// Token: 0x02000926 RID: 2342
+	// Token: 0x02000927 RID: 2343
 	public enum TriggerPowerDelayTypes
 	{
-		// Token: 0x04003694 RID: 13972
+		// Token: 0x040036A6 RID: 13990
 		Instant,
-		// Token: 0x04003695 RID: 13973
+		// Token: 0x040036A7 RID: 13991
 		OneSecond,
-		// Token: 0x04003696 RID: 13974
+		// Token: 0x040036A8 RID: 13992
 		TwoSecond,
-		// Token: 0x04003697 RID: 13975
+		// Token: 0x040036A9 RID: 13993
 		ThreeSecond,
-		// Token: 0x04003698 RID: 13976
+		// Token: 0x040036AA RID: 13994
 		FourSecond,
-		// Token: 0x04003699 RID: 13977
+		// Token: 0x040036AB RID: 13995
 		FiveSecond
 	}
 
-	// Token: 0x02000927 RID: 2343
+	// Token: 0x02000928 RID: 2344
 	public enum TriggerPowerDurationTypes
 	{
-		// Token: 0x0400369B RID: 13979
-		Always,
-		// Token: 0x0400369C RID: 13980
-		Triggered,
-		// Token: 0x0400369D RID: 13981
-		OneSecond,
-		// Token: 0x0400369E RID: 13982
-		TwoSecond,
-		// Token: 0x0400369F RID: 13983
-		ThreeSecond,
-		// Token: 0x040036A0 RID: 13984
-		FourSecond,
-		// Token: 0x040036A1 RID: 13985
-		FiveSecond,
-		// Token: 0x040036A2 RID: 13986
-		SixSecond,
-		// Token: 0x040036A3 RID: 13987
-		SevenSecond,
-		// Token: 0x040036A4 RID: 13988
-		EightSecond,
-		// Token: 0x040036A5 RID: 13989
-		NineSecond,
-		// Token: 0x040036A6 RID: 13990
-		TenSecond,
-		// Token: 0x040036A7 RID: 13991
-		FifteenSecond,
-		// Token: 0x040036A8 RID: 13992
-		ThirtySecond,
-		// Token: 0x040036A9 RID: 13993
-		FourtyFiveSecond,
-		// Token: 0x040036AA RID: 13994
-		OneMinute,
-		// Token: 0x040036AB RID: 13995
-		FiveMinute,
-		// Token: 0x040036AC RID: 13996
-		TenMinute,
 		// Token: 0x040036AD RID: 13997
-		ThirtyMinute,
+		Always,
 		// Token: 0x040036AE RID: 13998
+		Triggered,
+		// Token: 0x040036AF RID: 13999
+		OneSecond,
+		// Token: 0x040036B0 RID: 14000
+		TwoSecond,
+		// Token: 0x040036B1 RID: 14001
+		ThreeSecond,
+		// Token: 0x040036B2 RID: 14002
+		FourSecond,
+		// Token: 0x040036B3 RID: 14003
+		FiveSecond,
+		// Token: 0x040036B4 RID: 14004
+		SixSecond,
+		// Token: 0x040036B5 RID: 14005
+		SevenSecond,
+		// Token: 0x040036B6 RID: 14006
+		EightSecond,
+		// Token: 0x040036B7 RID: 14007
+		NineSecond,
+		// Token: 0x040036B8 RID: 14008
+		TenSecond,
+		// Token: 0x040036B9 RID: 14009
+		FifteenSecond,
+		// Token: 0x040036BA RID: 14010
+		ThirtySecond,
+		// Token: 0x040036BB RID: 14011
+		FourtyFiveSecond,
+		// Token: 0x040036BC RID: 14012
+		OneMinute,
+		// Token: 0x040036BD RID: 14013
+		FiveMinute,
+		// Token: 0x040036BE RID: 14014
+		TenMinute,
+		// Token: 0x040036BF RID: 14015
+		ThirtyMinute,
+		// Token: 0x040036C0 RID: 14016
 		SixtyMinute
 	}
 
-	// Token: 0x02000928 RID: 2344
+	// Token: 0x02000929 RID: 2345
 	[Flags]
 	public enum TargetTypes
 	{
-		// Token: 0x040036B0 RID: 14000
+		// Token: 0x040036C2 RID: 14018
 		None = 0,
-		// Token: 0x040036B1 RID: 14001
+		// Token: 0x040036C3 RID: 14019
 		Self = 1,
-		// Token: 0x040036B2 RID: 14002
+		// Token: 0x040036C4 RID: 14020
 		Allies = 2,
-		// Token: 0x040036B3 RID: 14003
+		// Token: 0x040036C5 RID: 14021
 		Strangers = 4,
-		// Token: 0x040036B4 RID: 14004
+		// Token: 0x040036C6 RID: 14022
 		Zombies = 8
 	}
 }

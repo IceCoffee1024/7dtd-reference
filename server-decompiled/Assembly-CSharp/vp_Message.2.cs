@@ -3,25 +3,25 @@ using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine.Scripting;
 
-// Token: 0x02001593 RID: 5523
+// Token: 0x02001598 RID: 5528
 [Preserve]
 public class vp_Message<V> : vp_Message
 {
-	// Token: 0x0600AC8F RID: 44175 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600ACC8 RID: 44232 RVA: 0x000027FC File Offset: 0x000009FC
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static void Empty<T>(T value)
 	{
 	}
 
-	// Token: 0x0600AC90 RID: 44176 RVA: 0x00405EDC File Offset: 0x004040DC
+	// Token: 0x0600ACC9 RID: 44233 RVA: 0x004086BC File Offset: 0x004068BC
 	[Preserve]
 	public vp_Message(string name)
 		: base(name)
 	{
 	}
 
-	// Token: 0x0600AC91 RID: 44177 RVA: 0x00405EE8 File Offset: 0x004040E8
+	// Token: 0x0600ACCA RID: 44234 RVA: 0x004086C8 File Offset: 0x004068C8
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void InitFields()
@@ -38,7 +38,7 @@ public class vp_Message<V> : vp_Message
 		}
 	}
 
-	// Token: 0x0600AC92 RID: 44178 RVA: 0x00405FC0 File Offset: 0x004041C0
+	// Token: 0x0600ACCB RID: 44235 RVA: 0x004087A0 File Offset: 0x004069A0
 	[Preserve]
 	public override void Register(object t, string m, int v)
 	{
@@ -50,7 +50,7 @@ public class vp_Message<V> : vp_Message
 		base.Refresh();
 	}
 
-	// Token: 0x0600AC93 RID: 44179 RVA: 0x00405EC5 File Offset: 0x004040C5
+	// Token: 0x0600ACCC RID: 44236 RVA: 0x004086A5 File Offset: 0x004068A5
 	[Preserve]
 	public override void Unregister(object t)
 	{
@@ -58,12 +58,12 @@ public class vp_Message<V> : vp_Message
 		base.Refresh();
 	}
 
-	// Token: 0x04007FDD RID: 32733
+	// Token: 0x04008001 RID: 32769
 	[Preserve]
 	public new vp_Message<V>.Sender<V> Send;
 
-	// Token: 0x02001594 RID: 5524
-	// (Invoke) Token: 0x0600AC95 RID: 44181
+	// Token: 0x02001599 RID: 5529
+	// (Invoke) Token: 0x0600ACCE RID: 44238
 	[Preserve]
 	public delegate void Sender<T>(T value);
 }

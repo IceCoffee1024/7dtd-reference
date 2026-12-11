@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02001371 RID: 4977
+// Token: 0x02001376 RID: 4982
 public class GameLightManager
 {
-	// Token: 0x06009C9E RID: 40094 RVA: 0x003B248B File Offset: 0x003B068B
+	// Token: 0x06009CD7 RID: 40151 RVA: 0x003B49EF File Offset: 0x003B2BEF
 	public static GameLightManager Create(EntityPlayerLocal player)
 	{
 		GameLightManager gameLightManager = new GameLightManager();
@@ -14,7 +14,7 @@ public class GameLightManager
 		return gameLightManager;
 	}
 
-	// Token: 0x06009C9F RID: 40095 RVA: 0x003B249F File Offset: 0x003B069F
+	// Token: 0x06009CD8 RID: 40152 RVA: 0x003B4A03 File Offset: 0x003B2C03
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Init()
 	{
@@ -22,7 +22,7 @@ public class GameLightManager
 		this.UpdateLightInit();
 	}
 
-	// Token: 0x06009CA0 RID: 40096 RVA: 0x003B24AD File Offset: 0x003B06AD
+	// Token: 0x06009CD9 RID: 40153 RVA: 0x003B4A11 File Offset: 0x003B2C11
 	public void Destroy()
 	{
 		this.lights.Clear();
@@ -32,7 +32,7 @@ public class GameLightManager
 		GameLightManager.Instance = null;
 	}
 
-	// Token: 0x06009CA1 RID: 40097 RVA: 0x003B24DC File Offset: 0x003B06DC
+	// Token: 0x06009CDA RID: 40154 RVA: 0x003B4A40 File Offset: 0x003B2C40
 	public void FrameUpdate()
 	{
 		if (GameManager.IsDedicatedServer)
@@ -112,7 +112,7 @@ public class GameLightManager
 		this.UpdateLightFrameUpdate();
 	}
 
-	// Token: 0x06009CA2 RID: 40098 RVA: 0x003B26BC File Offset: 0x003B08BC
+	// Token: 0x06009CDB RID: 40155 RVA: 0x003B4C20 File Offset: 0x003B2E20
 	public void AddLight(LightLOD lightLOD)
 	{
 		this.lights.Add(lightLOD);
@@ -124,7 +124,7 @@ public class GameLightManager
 		}
 	}
 
-	// Token: 0x06009CA3 RID: 40099 RVA: 0x003B26F3 File Offset: 0x003B08F3
+	// Token: 0x06009CDC RID: 40156 RVA: 0x003B4C57 File Offset: 0x003B2E57
 	public void RemoveLight(LightLOD lightLOD)
 	{
 		if (this.isUpdating)
@@ -141,7 +141,7 @@ public class GameLightManager
 		}
 	}
 
-	// Token: 0x06009CA4 RID: 40100 RVA: 0x003B2724 File Offset: 0x003B0924
+	// Token: 0x06009CDD RID: 40157 RVA: 0x003B4C88 File Offset: 0x003B2E88
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RemoveLightFromLists(LightLOD lightLOD)
 	{
@@ -159,7 +159,7 @@ public class GameLightManager
 		this.priorityLights.Remove(lightLOD);
 	}
 
-	// Token: 0x06009CA5 RID: 40101 RVA: 0x003B277D File Offset: 0x003B097D
+	// Token: 0x06009CDE RID: 40158 RVA: 0x003B4CE1 File Offset: 0x003B2EE1
 	public void MakeLightAPriority(LightLOD lightLOD)
 	{
 		if (lightLOD.priority <= 0f)
@@ -169,19 +169,19 @@ public class GameLightManager
 		}
 	}
 
-	// Token: 0x06009CA6 RID: 40102 RVA: 0x003B27A3 File Offset: 0x003B09A3
+	// Token: 0x06009CDF RID: 40159 RVA: 0x003B4D07 File Offset: 0x003B2F07
 	public Vector3 CameraPos()
 	{
 		return this.player.cameraTransform.position;
 	}
 
-	// Token: 0x06009CA7 RID: 40103 RVA: 0x003B27B5 File Offset: 0x003B09B5
+	// Token: 0x06009CE0 RID: 40160 RVA: 0x003B4D19 File Offset: 0x003B2F19
 	public void HandleWaterLevelChanged()
 	{
 		this.isWaterLevelChanged = true;
 	}
 
-	// Token: 0x06009CA8 RID: 40104 RVA: 0x003B27C0 File Offset: 0x003B09C0
+	// Token: 0x06009CE1 RID: 40161 RVA: 0x003B4D24 File Offset: 0x003B2F24
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateLightInit()
 	{
@@ -195,7 +195,7 @@ public class GameLightManager
 		}
 	}
 
-	// Token: 0x06009CA9 RID: 40105 RVA: 0x003B2814 File Offset: 0x003B0A14
+	// Token: 0x06009CE2 RID: 40162 RVA: 0x003B4D78 File Offset: 0x003B2F78
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateLightCleanup()
 	{
@@ -210,13 +210,13 @@ public class GameLightManager
 		}
 	}
 
-	// Token: 0x06009CAA RID: 40106 RVA: 0x003B2864 File Offset: 0x003B0A64
+	// Token: 0x06009CE3 RID: 40163 RVA: 0x003B4DC8 File Offset: 0x003B2FC8
 	public void AddUpdateLight(UpdateLight _ul)
 	{
 		this.newULs.Add(_ul);
 	}
 
-	// Token: 0x06009CAB RID: 40107 RVA: 0x003B2874 File Offset: 0x003B0A74
+	// Token: 0x06009CE4 RID: 40164 RVA: 0x003B4DD8 File Offset: 0x003B2FD8
 	public void RemoveUpdateLight(UpdateLight _ul)
 	{
 		bool flag;
@@ -240,7 +240,7 @@ public class GameLightManager
 		}
 	}
 
-	// Token: 0x06009CAC RID: 40108 RVA: 0x003B2900 File Offset: 0x003B0B00
+	// Token: 0x06009CE5 RID: 40165 RVA: 0x003B4E64 File Offset: 0x003B3064
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateLightFrameUpdate()
 	{
@@ -301,70 +301,70 @@ public class GameLightManager
 		this.newULs.RemoveRange(0, num2);
 	}
 
-	// Token: 0x0400760C RID: 30220
+	// Token: 0x04007630 RID: 30256
 	public static GameLightManager Instance;
 
-	// Token: 0x0400760D RID: 30221
+	// Token: 0x04007631 RID: 30257
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityPlayerLocal player;
 
-	// Token: 0x0400760E RID: 30222
+	// Token: 0x04007632 RID: 30258
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<LightLOD> lights = new List<LightLOD>();
 
-	// Token: 0x0400760F RID: 30223
+	// Token: 0x04007633 RID: 30259
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<LightLOD> priorityLights = new List<LightLOD>();
 
-	// Token: 0x04007610 RID: 30224
+	// Token: 0x04007634 RID: 30260
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<LightLOD> removeLights = new List<LightLOD>();
 
-	// Token: 0x04007611 RID: 30225
+	// Token: 0x04007635 RID: 30261
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int lightUpdateIndex;
 
-	// Token: 0x04007612 RID: 30226
+	// Token: 0x04007636 RID: 30262
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isUpdating;
 
-	// Token: 0x04007613 RID: 30227
+	// Token: 0x04007637 RID: 30263
 	[PublicizedFrom(EAccessModifier.Private)]
 	public volatile bool isWaterLevelChanged;
 
-	// Token: 0x04007614 RID: 30228
+	// Token: 0x04007638 RID: 30264
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<UpdateLight> newULs = new List<UpdateLight>(512);
 
-	// Token: 0x04007615 RID: 30229
+	// Token: 0x04007639 RID: 30265
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cFastULGroups = 4;
 
-	// Token: 0x04007616 RID: 30230
+	// Token: 0x0400763A RID: 30266
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cFastULGroupMask = 3;
 
-	// Token: 0x04007617 RID: 30231
+	// Token: 0x0400763B RID: 30267
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<UpdateLight>[] fastULs = new List<UpdateLight>[4];
 
-	// Token: 0x04007618 RID: 30232
+	// Token: 0x0400763C RID: 30268
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int fastULUpdateIndex;
 
-	// Token: 0x04007619 RID: 30233
+	// Token: 0x0400763D RID: 30269
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cULGroups = 64;
 
-	// Token: 0x0400761A RID: 30234
+	// Token: 0x0400763E RID: 30270
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cSlowULGroupMask = 63;
 
-	// Token: 0x0400761B RID: 30235
+	// Token: 0x0400763F RID: 30271
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<UpdateLight>[] slowULs = new List<UpdateLight>[64];
 
-	// Token: 0x0400761C RID: 30236
+	// Token: 0x04007640 RID: 30272
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int slowULUpdateIndex;
 }

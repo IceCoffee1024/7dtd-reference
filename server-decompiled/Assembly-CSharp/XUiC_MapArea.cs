@@ -8,11 +8,11 @@ using Unity.Collections;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F9F RID: 3999
+// Token: 0x02000FA1 RID: 4001
 [global::UnityEngine.Scripting.Preserve]
 public class XUiC_MapArea : XUiController
 {
-	// Token: 0x06007DAB RID: 32171 RVA: 0x002FA680 File Offset: 0x002F8880
+	// Token: 0x06007DD1 RID: 32209 RVA: 0x002FBEE4 File Offset: 0x002FA0E4
 	public override void Init()
 	{
 		base.Init();
@@ -84,7 +84,7 @@ public class XUiC_MapArea : XUiController
 		}
 	}
 
-	// Token: 0x06007DAC RID: 32172 RVA: 0x002FA9E7 File Offset: 0x002F8BE7
+	// Token: 0x06007DD2 RID: 32210 RVA: 0x002FC24B File Offset: 0x002FA44B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Instance_OnNavObjectRemoved(NavObject newNavObject)
 	{
@@ -93,7 +93,7 @@ public class XUiC_MapArea : XUiController
 		this.keyToNavSprite.Remove(newNavObject.Key);
 	}
 
-	// Token: 0x06007DAD RID: 32173 RVA: 0x002FAA21 File Offset: 0x002F8C21
+	// Token: 0x06007DD3 RID: 32211 RVA: 0x002FC285 File Offset: 0x002FA485
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void initFOWChunkMaskColors()
 	{
@@ -133,7 +133,7 @@ public class XUiC_MapArea : XUiController
 		});
 	}
 
-	// Token: 0x06007DAE RID: 32174 RVA: 0x002FAA40 File Offset: 0x002F8C40
+	// Token: 0x06007DD4 RID: 32212 RVA: 0x002FC2A4 File Offset: 0x002FA4A4
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -169,7 +169,7 @@ public class XUiC_MapArea : XUiController
 		this.windowGroup.isEscClosable = false;
 	}
 
-	// Token: 0x06007DAF RID: 32175 RVA: 0x002FAC2A File Offset: 0x002F8E2A
+	// Token: 0x06007DD5 RID: 32213 RVA: 0x002FC48E File Offset: 0x002FA68E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetMapCursor(bool _customCursor)
 	{
@@ -182,7 +182,7 @@ public class XUiC_MapArea : XUiController
 		CursorControllerAbs.SetCursor(CursorControllerAbs.ECursorType.Default);
 	}
 
-	// Token: 0x06007DB0 RID: 32176 RVA: 0x002FAC44 File Offset: 0x002F8E44
+	// Token: 0x06007DD6 RID: 32214 RVA: 0x002FC4A8 File Offset: 0x002FA6A8
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -206,21 +206,21 @@ public class XUiC_MapArea : XUiController
 		XUiC_Paging.IsOverPagingOverrideElement = false;
 	}
 
-	// Token: 0x06007DB1 RID: 32177 RVA: 0x002FAD07 File Offset: 0x002F8F07
+	// Token: 0x06007DD7 RID: 32215 RVA: 0x002FC56B File Offset: 0x002FA76B
 	public override void OnCursorSelected(bool _isActualElement)
 	{
 		base.OnCursorSelected(_isActualElement);
 		this.crosshair.IsVisible = PlatformManager.NativePlatform.Input.CurrentInputStyle != PlayerInputManager.InputStyle.Keyboard;
 	}
 
-	// Token: 0x06007DB2 RID: 32178 RVA: 0x002FAD30 File Offset: 0x002F8F30
+	// Token: 0x06007DD8 RID: 32216 RVA: 0x002FC594 File Offset: 0x002FA794
 	public override void OnCursorUnSelected()
 	{
 		base.OnCursorUnSelected();
 		this.crosshair.IsVisible = false;
 	}
 
-	// Token: 0x06007DB3 RID: 32179 RVA: 0x002FAD44 File Offset: 0x002F8F44
+	// Token: 0x06007DD9 RID: 32217 RVA: 0x002FC5A8 File Offset: 0x002FA7A8
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -298,7 +298,7 @@ public class XUiC_MapArea : XUiController
 		}
 	}
 
-	// Token: 0x06007DB4 RID: 32180 RVA: 0x002FB120 File Offset: 0x002F9320
+	// Token: 0x06007DDA RID: 32218 RVA: 0x002FC984 File Offset: 0x002FAB84
 	[PublicizedFrom(EAccessModifier.Private)]
 	public unsafe void updateMapOverlay()
 	{
@@ -431,7 +431,7 @@ public class XUiC_MapArea : XUiController
 		}
 	}
 
-	// Token: 0x06007DB5 RID: 32181 RVA: 0x002FB5CC File Offset: 0x002F97CC
+	// Token: 0x06007DDB RID: 32219 RVA: 0x002FCE30 File Offset: 0x002FB030
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void initExistingWaypoints(WaypointCollection _waypoints)
 	{
@@ -459,7 +459,7 @@ public class XUiC_MapArea : XUiController
 		}
 	}
 
-	// Token: 0x06007DB6 RID: 32182 RVA: 0x002FB6A0 File Offset: 0x002F98A0
+	// Token: 0x06007DDC RID: 32220 RVA: 0x002FCF04 File Offset: 0x002FB104
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void initMap()
 	{
@@ -473,7 +473,7 @@ public class XUiC_MapArea : XUiController
 		this.xuiTexture.Size = new Vector2i(712, 712);
 	}
 
-	// Token: 0x06007DB7 RID: 32183 RVA: 0x002FB710 File Offset: 0x002F9910
+	// Token: 0x06007DDD RID: 32221 RVA: 0x002FCF74 File Offset: 0x002FB174
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateFullMap()
 	{
@@ -491,7 +491,7 @@ public class XUiC_MapArea : XUiController
 		this.SendMapPositionToServer();
 	}
 
-	// Token: 0x06007DB8 RID: 32184 RVA: 0x002FB7C4 File Offset: 0x002F99C4
+	// Token: 0x06007DDE RID: 32222 RVA: 0x002FD028 File Offset: 0x002FB228
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateMapForScroll(int deltaChunksX, int deltaChunksZ)
 	{
@@ -580,7 +580,7 @@ public class XUiC_MapArea : XUiController
 		this.SendMapPositionToServer();
 	}
 
-	// Token: 0x06007DB9 RID: 32185 RVA: 0x002FBA8C File Offset: 0x002F9C8C
+	// Token: 0x06007DDF RID: 32223 RVA: 0x002FD2F0 File Offset: 0x002FB4F0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateMapSection(int mapStartX, int mapStartZ, int mapEndX, int mapEndZ, int drawnMapStartX, int drawnMapStartZ, int drawnMapEndX, int drawnMapEndZ)
 	{
@@ -722,7 +722,7 @@ public class XUiC_MapArea : XUiController
 		}
 	}
 
-	// Token: 0x06007DBA RID: 32186 RVA: 0x002FBE64 File Offset: 0x002FA064
+	// Token: 0x06007DE0 RID: 32224 RVA: 0x002FD6C8 File Offset: 0x002FB8C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SendMapPositionToServer()
 	{
@@ -733,7 +733,7 @@ public class XUiC_MapArea : XUiController
 		}
 	}
 
-	// Token: 0x06007DBB RID: 32187 RVA: 0x002FBEE8 File Offset: 0x002FA0E8
+	// Token: 0x06007DE1 RID: 32225 RVA: 0x002FD74C File Offset: 0x002FB94C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void positionMap()
 	{
@@ -746,7 +746,7 @@ public class XUiC_MapArea : XUiController
 		this.mapBGPos.y = (num + this.mapMiddlePosPixel.y) / 2048f;
 	}
 
-	// Token: 0x06007DBC RID: 32188 RVA: 0x002FBFD4 File Offset: 0x002FA1D4
+	// Token: 0x06007DE2 RID: 32226 RVA: 0x002FD838 File Offset: 0x002FBA38
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnPreRender(LocalPlayerCamera _localPlayerCamera)
 	{
@@ -754,7 +754,7 @@ public class XUiC_MapArea : XUiController
 		Shader.SetGlobalVector("_MainMapBGPosAndScale", new Vector4(this.mapBGPos.x, this.mapBGPos.y, this.mapScale, this.mapScale));
 	}
 
-	// Token: 0x06007DBD RID: 32189 RVA: 0x002FC043 File Offset: 0x002FA243
+	// Token: 0x06007DE3 RID: 32227 RVA: 0x002FD8A7 File Offset: 0x002FBAA7
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onMapDragged(XUiController _sender, EDragType _dragType, Vector2 _mousePositionDelta)
 	{
@@ -769,7 +769,7 @@ public class XUiC_MapArea : XUiController
 		this.closeAllPopups();
 	}
 
-	// Token: 0x06007DBE RID: 32190 RVA: 0x002FC07C File Offset: 0x002FA27C
+	// Token: 0x06007DE4 RID: 32228 RVA: 0x002FD8E0 File Offset: 0x002FBAE0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DragMap(Vector2 delta)
 	{
@@ -804,7 +804,7 @@ public class XUiC_MapArea : XUiController
 		}
 	}
 
-	// Token: 0x06007DBF RID: 32191 RVA: 0x002FC1D4 File Offset: 0x002FA3D4
+	// Token: 0x06007DE5 RID: 32229 RVA: 0x002FDA38 File Offset: 0x002FBC38
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onMapScrolled(XUiController _sender, float _delta)
 	{
@@ -827,7 +827,7 @@ public class XUiC_MapArea : XUiController
 		this.closeAllPopups();
 	}
 
-	// Token: 0x06007DC0 RID: 32192 RVA: 0x002FC254 File Offset: 0x002FA454
+	// Token: 0x06007DE6 RID: 32230 RVA: 0x002FDAB8 File Offset: 0x002FBCB8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateMapObject(EnumMapObjectType _type, long _key, string _name, Vector3 _position, Vector3 _size, GameObject _prefab)
 	{
@@ -854,14 +854,14 @@ public class XUiC_MapArea : XUiController
 		}
 	}
 
-	// Token: 0x06007DC1 RID: 32193 RVA: 0x002FC32D File Offset: 0x002FA52D
+	// Token: 0x06007DE7 RID: 32231 RVA: 0x002FDB91 File Offset: 0x002FBD91
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float getSpriteZoomScaleFac()
 	{
 		return Utils.FastClamp(1f / (this.zoomScale * 2f), 0.02f, 20f);
 	}
 
-	// Token: 0x06007DC2 RID: 32194 RVA: 0x002FC350 File Offset: 0x002FA550
+	// Token: 0x06007DE8 RID: 32232 RVA: 0x002FDBB4 File Offset: 0x002FBDB4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateMapObjectList(List<MapObject> _mapObjectList, bool _bConsiderInOnMouseOverCursor = false)
 	{
@@ -943,7 +943,7 @@ public class XUiC_MapArea : XUiController
 		}
 	}
 
-	// Token: 0x06007DC3 RID: 32195 RVA: 0x002FC6EC File Offset: 0x002FA8EC
+	// Token: 0x06007DE9 RID: 32233 RVA: 0x002FDF50 File Offset: 0x002FC150
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateNavObjectList()
 	{
@@ -1014,7 +1014,7 @@ public class XUiC_MapArea : XUiController
 		}
 	}
 
-	// Token: 0x06007DC4 RID: 32196 RVA: 0x002FCA2C File Offset: 0x002FAC2C
+	// Token: 0x06007DEA RID: 32234 RVA: 0x002FE290 File Offset: 0x002FC490
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void updateMapObjects()
 	{
@@ -1083,7 +1083,7 @@ public class XUiC_MapArea : XUiController
 		this.localPlayer.selectedSpawnPointKey = -1L;
 	}
 
-	// Token: 0x06007DC5 RID: 32197 RVA: 0x002FCCE4 File Offset: 0x002FAEE4
+	// Token: 0x06007DEB RID: 32235 RVA: 0x002FE548 File Offset: 0x002FC748
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateWaypointSelection()
 	{
@@ -1129,14 +1129,14 @@ public class XUiC_MapArea : XUiController
 		}
 	}
 
-	// Token: 0x06007DC6 RID: 32198 RVA: 0x002FCEB0 File Offset: 0x002FB0B0
+	// Token: 0x06007DEC RID: 32236 RVA: 0x002FE714 File Offset: 0x002FC914
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 worldPosToScreenPos(Vector3 _worldPos)
 	{
 		return new Vector3((_worldPos.x - this.mapMiddlePosPixel.x) * 2.1190476f / this.zoomScale + (float)this.cTexMiddle.x, (_worldPos.z - this.mapMiddlePosPixel.y) * 2.1190476f / this.zoomScale - (float)this.cTexMiddle.y, 0f);
 	}
 
-	// Token: 0x06007DC7 RID: 32199 RVA: 0x002FCF20 File Offset: 0x002FB120
+	// Token: 0x06007DED RID: 32237 RVA: 0x002FE784 File Offset: 0x002FC984
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 mousePosToWindowPos(Vector3 _mousePos)
 	{
@@ -1148,7 +1148,7 @@ public class XUiC_MapArea : XUiController
 		return vector * 0.9493333f;
 	}
 
-	// Token: 0x06007DC8 RID: 32200 RVA: 0x002FCF8C File Offset: 0x002FB18C
+	// Token: 0x06007DEE RID: 32238 RVA: 0x002FE7F0 File Offset: 0x002FC9F0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 screenPosToWorldPos(Vector3 _mousePos, bool needY = false)
 	{
@@ -1170,7 +1170,7 @@ public class XUiC_MapArea : XUiController
 		return new Vector3(num2, num4, num3);
 	}
 
-	// Token: 0x06007DC9 RID: 32201 RVA: 0x002FD0B0 File Offset: 0x002FB2B0
+	// Token: 0x06007DEF RID: 32239 RVA: 0x002FE914 File Offset: 0x002FCB14
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void teleportPlayerOnMap(Vector3 _screenPosition)
 	{
@@ -1178,7 +1178,7 @@ public class XUiC_MapArea : XUiController
 		this.localPlayer.Teleport(new Vector3(vector.x, 180f, vector.z), float.MinValue);
 	}
 
-	// Token: 0x06007DCA RID: 32202 RVA: 0x002FD0EC File Offset: 0x002FB2EC
+	// Token: 0x06007DF0 RID: 32240 RVA: 0x002FE950 File Offset: 0x002FCB50
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onMapPressedLeft(XUiController _sender, int _mouseButton)
 	{
@@ -1208,7 +1208,7 @@ public class XUiC_MapArea : XUiController
 		}
 	}
 
-	// Token: 0x06007DCB RID: 32203 RVA: 0x002FD1E4 File Offset: 0x002FB3E4
+	// Token: 0x06007DF1 RID: 32241 RVA: 0x002FEA48 File Offset: 0x002FCC48
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onMapPressed(XUiController _sender, int _mouseButton)
 	{
@@ -1232,7 +1232,7 @@ public class XUiC_MapArea : XUiController
 		}
 	}
 
-	// Token: 0x06007DCC RID: 32204 RVA: 0x002FD25C File Offset: 0x002FB45C
+	// Token: 0x06007DF2 RID: 32242 RVA: 0x002FEAC0 File Offset: 0x002FCCC0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OpenWaypointPopup()
 	{
@@ -1244,7 +1244,7 @@ public class XUiC_MapArea : XUiController
 		this.xui.playerUI.CursorController.SetNavigationTargetLater(window.Controller.GetChildById("opt1").ViewComponent);
 	}
 
-	// Token: 0x06007DCD RID: 32205 RVA: 0x002FD2F2 File Offset: 0x002FB4F2
+	// Token: 0x06007DF3 RID: 32243 RVA: 0x002FEB56 File Offset: 0x002FCD56
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onMapHover(XUiController _sender, bool _isOver)
 	{
@@ -1252,7 +1252,7 @@ public class XUiC_MapArea : XUiController
 		XUiC_Paging.IsOverPagingOverrideElement = _isOver;
 	}
 
-	// Token: 0x06007DCE RID: 32206 RVA: 0x002FD301 File Offset: 0x002FB501
+	// Token: 0x06007DF4 RID: 32244 RVA: 0x002FEB65 File Offset: 0x002FCD65
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onPlayerIconPressed(XUiController _sender, int _mouseButton)
 	{
@@ -1260,7 +1260,7 @@ public class XUiC_MapArea : XUiController
 		this.closeAllPopups();
 	}
 
-	// Token: 0x06007DCF RID: 32207 RVA: 0x002FD31C File Offset: 0x002FB51C
+	// Token: 0x06007DF5 RID: 32245 RVA: 0x002FEB80 File Offset: 0x002FCD80
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onBedrollIconPressed(XUiController _sender, int _mouseButton)
 	{
@@ -1272,7 +1272,7 @@ public class XUiC_MapArea : XUiController
 		this.closeAllPopups();
 	}
 
-	// Token: 0x06007DD0 RID: 32208 RVA: 0x002FD361 File Offset: 0x002FB561
+	// Token: 0x06007DF6 RID: 32246 RVA: 0x002FEBC5 File Offset: 0x002FCDC5
 	public void OnSetWaypoint()
 	{
 		this.localPlayer.navMarkerHidden = false;
@@ -1280,13 +1280,13 @@ public class XUiC_MapArea : XUiController
 		this.closeAllPopups();
 	}
 
-	// Token: 0x06007DD1 RID: 32209 RVA: 0x002FD392 File Offset: 0x002FB592
+	// Token: 0x06007DF7 RID: 32247 RVA: 0x002FEBF6 File Offset: 0x002FCDF6
 	public void OnWaypointEntryChosen(string _iconName)
 	{
 		this.currentWaypointIconChosen = _iconName;
 	}
 
-	// Token: 0x06007DD2 RID: 32210 RVA: 0x002FD39C File Offset: 0x002FB59C
+	// Token: 0x06007DF8 RID: 32248 RVA: 0x002FEC00 File Offset: 0x002FCE00
 	public void OnWaypointCreated(string _name)
 	{
 		Waypoint w = new Waypoint();
@@ -1314,14 +1314,14 @@ public class XUiC_MapArea : XUiController
 		Manager.PlayInsidePlayerHead("ui_waypoint_add", -1, 0f, false, false);
 	}
 
-	// Token: 0x06007DD3 RID: 32211 RVA: 0x002FD533 File Offset: 0x002FB733
+	// Token: 0x06007DF9 RID: 32249 RVA: 0x002FED97 File Offset: 0x002FCF97
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CbxStaticMapType_OnValueChanged(XUiController _sender, XUiC_MapArea.EStaticMapOverlay _oldvalue, XUiC_MapArea.EStaticMapOverlay _newvalue)
 	{
 		this.staticWorldTexture = null;
 	}
 
-	// Token: 0x06007DD4 RID: 32212 RVA: 0x002FD53C File Offset: 0x002FB73C
+	// Token: 0x06007DFA RID: 32250 RVA: 0x002FEDA0 File Offset: 0x002FCFA0
 	public void RefreshVehiclePositionWaypoint(EntityVehicle _vehicle, bool _unloaded)
 	{
 		Log.Out("Refresh Vehicle Position Waypoint {0} {1}", new object[] { _vehicle.entityId, _unloaded });
@@ -1361,7 +1361,7 @@ public class XUiC_MapArea : XUiController
 		}
 	}
 
-	// Token: 0x06007DD5 RID: 32213 RVA: 0x002FD6DC File Offset: 0x002FB8DC
+	// Token: 0x06007DFB RID: 32251 RVA: 0x002FEF40 File Offset: 0x002FD140
 	public void RefreshAnimalPositionWaypoint(EntityAnimal _animal, bool _unloaded)
 	{
 		Log.Out("Refresh animal Position Waypoint {0} {1}", new object[] { _animal.entityId, _unloaded });
@@ -1401,7 +1401,7 @@ public class XUiC_MapArea : XUiController
 		}
 	}
 
-	// Token: 0x06007DD6 RID: 32214 RVA: 0x002FD873 File Offset: 0x002FBA73
+	// Token: 0x06007DFC RID: 32252 RVA: 0x002FF0D7 File Offset: 0x002FD2D7
 	public void RemoveVehicleLastKnownWaypoint(EntityVehicle _vehicle)
 	{
 		if (this.xui.playerUI.entityPlayer.Waypoints.TryRemoveLastKnownPositionWaypoint(_vehicle.entityId))
@@ -1410,7 +1410,7 @@ public class XUiC_MapArea : XUiController
 		}
 	}
 
-	// Token: 0x06007DD7 RID: 32215 RVA: 0x002FD873 File Offset: 0x002FBA73
+	// Token: 0x06007DFD RID: 32253 RVA: 0x002FF0D7 File Offset: 0x002FD2D7
 	public void RemoveAnimalLastKnownWaypoint(EntityAnimal _animal)
 	{
 		if (this.xui.playerUI.entityPlayer.Waypoints.TryRemoveLastKnownPositionWaypoint(_animal.entityId))
@@ -1419,7 +1419,7 @@ public class XUiC_MapArea : XUiController
 		}
 	}
 
-	// Token: 0x06007DD8 RID: 32216 RVA: 0x002FD8B4 File Offset: 0x002FBAB4
+	// Token: 0x06007DFE RID: 32254 RVA: 0x002FF118 File Offset: 0x002FD318
 	public void RefreshDronePositionWaypoint(EntityDrone _drone, bool _unloaded)
 	{
 		Log.Out("Refresh Drone Position Waypoint {0} {1}", new object[] { _drone.entityId, _unloaded });
@@ -1459,7 +1459,7 @@ public class XUiC_MapArea : XUiController
 		}
 	}
 
-	// Token: 0x06007DD9 RID: 32217 RVA: 0x002FDA60 File Offset: 0x002FBC60
+	// Token: 0x06007DFF RID: 32255 RVA: 0x002FF2C4 File Offset: 0x002FD4C4
 	public void RefreshDronePositionWaypoint(int _entityId, Vector3i _pos, bool _unloaded)
 	{
 		Waypoint waypoint = new Waypoint();
@@ -1488,7 +1488,7 @@ public class XUiC_MapArea : XUiController
 		}
 	}
 
-	// Token: 0x06007DDA RID: 32218 RVA: 0x002FDBBD File Offset: 0x002FBDBD
+	// Token: 0x06007E00 RID: 32256 RVA: 0x002FF421 File Offset: 0x002FD621
 	public void RemoveDronePositionWaypoint(int _entityId)
 	{
 		if (this.xui.playerUI.entityPlayer.Waypoints.TryRemoveLastKnownPositionWaypoint(_entityId))
@@ -1497,7 +1497,7 @@ public class XUiC_MapArea : XUiController
 		}
 	}
 
-	// Token: 0x06007DDB RID: 32219 RVA: 0x002FDBF8 File Offset: 0x002FBDF8
+	// Token: 0x06007E01 RID: 32257 RVA: 0x002FF45C File Offset: 0x002FD65C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onWaypointIconPressed(XUiController _sender, int _mouseButton)
 	{
@@ -1513,21 +1513,21 @@ public class XUiC_MapArea : XUiController
 		this.localPlayer.markerPosition = Vector3i.zero;
 	}
 
-	// Token: 0x06007DDC RID: 32220 RVA: 0x002FDC63 File Offset: 0x002FBE63
+	// Token: 0x06007E02 RID: 32258 RVA: 0x002FF4C7 File Offset: 0x002FD6C7
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void selectWaypoint(Waypoint _w)
 	{
 		((XUiC_MapWaypointList)base.Parent.GetChildById("waypointList")).SelectWaypoint(_w);
 	}
 
-	// Token: 0x06007DDD RID: 32221 RVA: 0x002FDC80 File Offset: 0x002FBE80
+	// Token: 0x06007E03 RID: 32259 RVA: 0x002FF4E4 File Offset: 0x002FD6E4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void selectWaypoint(NavObject _nav)
 	{
 		((XUiC_MapWaypointList)base.Parent.GetChildById("waypointList")).SelectWaypoint(_nav);
 	}
 
-	// Token: 0x06007DDE RID: 32222 RVA: 0x002FDCA0 File Offset: 0x002FBEA0
+	// Token: 0x06007E04 RID: 32260 RVA: 0x002FF504 File Offset: 0x002FD704
 	public void closeAllPopups()
 	{
 		this.xui.GetWindow("mapAreaSetWaypoint").IsVisible = false;
@@ -1537,7 +1537,7 @@ public class XUiC_MapArea : XUiController
 		this.mapView.SelectCursorElement(false, false);
 	}
 
-	// Token: 0x06007DDF RID: 32223 RVA: 0x002FDD14 File Offset: 0x002FBF14
+	// Token: 0x06007E05 RID: 32261 RVA: 0x002FF578 File Offset: 0x002FD778
 	public void PositionMapAt(Vector3 _worldPos)
 	{
 		int num = (int)_worldPos.x;
@@ -1548,327 +1548,327 @@ public class XUiC_MapArea : XUiController
 		this.updateFullMap();
 	}
 
-	// Token: 0x06007DE0 RID: 32224 RVA: 0x002FDD9A File Offset: 0x002FBF9A
+	// Token: 0x06007E06 RID: 32262 RVA: 0x002FF5FE File Offset: 0x002FD7FE
 	public override void Cleanup()
 	{
 		base.Cleanup();
 		global::UnityEngine.Object.Destroy(this.mapTexture);
 	}
 
-	// Token: 0x04005D27 RID: 23847
+	// Token: 0x04005D3C RID: 23868
 	public const int MapDrawnSizeInChunks = 128;
 
-	// Token: 0x04005D28 RID: 23848
-	public const int MapDrawnSize = 2048;
-
-	// Token: 0x04005D29 RID: 23849
-	[PublicizedFrom(EAccessModifier.Private)]
-	public const float cMinZoomScale = 0.7f;
-
-	// Token: 0x04005D2A RID: 23850
-	[PublicizedFrom(EAccessModifier.Private)]
-	public const float cMaxZoomScale = 6.15f;
-
-	// Token: 0x04005D2B RID: 23851
-	[PublicizedFrom(EAccessModifier.Private)]
-	public int cSpriteScale = 50;
-
-	// Token: 0x04005D2C RID: 23852
-	[PublicizedFrom(EAccessModifier.Private)]
-	public const int MapOnScreenSize = 712;
-
-	// Token: 0x04005D2D RID: 23853
-	[PublicizedFrom(EAccessModifier.Private)]
-	public Vector2i cTexMiddle = new Vector2i(356, 356);
-
-	// Token: 0x04005D2E RID: 23854
-	[PublicizedFrom(EAccessModifier.Private)]
-	public const int MapSizeFull = 2048;
-
-	// Token: 0x04005D2F RID: 23855
-	[PublicizedFrom(EAccessModifier.Private)]
-	public const int MapSizeZoom1 = 336;
-
-	// Token: 0x04005D30 RID: 23856
-	[PublicizedFrom(EAccessModifier.Private)]
-	public const float factorScreenSizeToDTM = 2.1190476f;
-
-	// Token: 0x04005D31 RID: 23857
-	[PublicizedFrom(EAccessModifier.Private)]
-	public const float dragFactorSizeOfMap = 0.47191012f;
-
-	// Token: 0x04005D32 RID: 23858
-	[PublicizedFrom(EAccessModifier.Private)]
-	public bool showStaticData;
-
-	// Token: 0x04005D33 RID: 23859
-	[PublicizedFrom(EAccessModifier.Private)]
-	public Color32[] staticWorldTexture;
-
-	// Token: 0x04005D34 RID: 23860
-	[PublicizedFrom(EAccessModifier.Private)]
-	public int staticWorldWidth;
-
-	// Token: 0x04005D35 RID: 23861
-	[PublicizedFrom(EAccessModifier.Private)]
-	public int staticWorldHeight;
-
-	// Token: 0x04005D36 RID: 23862
-	[PublicizedFrom(EAccessModifier.Private)]
-	public int staticMapLeft;
-
-	// Token: 0x04005D37 RID: 23863
-	[PublicizedFrom(EAccessModifier.Private)]
-	public int staticMapRight;
-
-	// Token: 0x04005D38 RID: 23864
-	[PublicizedFrom(EAccessModifier.Private)]
-	public int staticMapBottom;
-
-	// Token: 0x04005D39 RID: 23865
-	[PublicizedFrom(EAccessModifier.Private)]
-	public int staticMapTop;
-
-	// Token: 0x04005D3A RID: 23866
-	[PublicizedFrom(EAccessModifier.Private)]
-	public Texture2D mapTexture;
-
-	// Token: 0x04005D3B RID: 23867
-	[PublicizedFrom(EAccessModifier.Private)]
-	public const byte mapMaskTransparency = 255;
-
-	// Token: 0x04005D3C RID: 23868
-	[PublicizedFrom(EAccessModifier.Private)]
-	public byte[][] fowChunkMaskAlphas = new byte[13][];
-
 	// Token: 0x04005D3D RID: 23869
-	[PublicizedFrom(EAccessModifier.Private)]
-	public Vector2 mapScrollTextureOffset;
+	public const int MapDrawnSize = 2048;
 
 	// Token: 0x04005D3E RID: 23870
 	[PublicizedFrom(EAccessModifier.Private)]
-	public int mapScrollTextureChunksOffsetX;
+	public const float cMinZoomScale = 0.7f;
 
 	// Token: 0x04005D3F RID: 23871
 	[PublicizedFrom(EAccessModifier.Private)]
-	public int mapScrollTextureChunksOffsetZ;
+	public const float cMaxZoomScale = 6.15f;
 
 	// Token: 0x04005D40 RID: 23872
 	[PublicizedFrom(EAccessModifier.Private)]
-	public bool existingWaypointsInitialized;
+	public int cSpriteScale = 50;
 
 	// Token: 0x04005D41 RID: 23873
 	[PublicizedFrom(EAccessModifier.Private)]
-	public bool bMapInitialized;
+	public const int MapOnScreenSize = 712;
 
 	// Token: 0x04005D42 RID: 23874
 	[PublicizedFrom(EAccessModifier.Private)]
-	public bool bShouldRedrawMap;
+	public Vector2i cTexMiddle = new Vector2i(356, 356);
 
 	// Token: 0x04005D43 RID: 23875
 	[PublicizedFrom(EAccessModifier.Private)]
-	public float timeToRedrawMap;
+	public const int MapSizeFull = 2048;
 
 	// Token: 0x04005D44 RID: 23876
 	[PublicizedFrom(EAccessModifier.Private)]
-	public bool bFowMaskEnabled;
+	public const int MapSizeZoom1 = 336;
 
 	// Token: 0x04005D45 RID: 23877
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Vector2 mapMiddlePosChunks;
+	public const float factorScreenSizeToDTM = 2.1190476f;
 
 	// Token: 0x04005D46 RID: 23878
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Vector2 mapMiddlePosPixel;
+	public const float dragFactorSizeOfMap = 0.47191012f;
 
 	// Token: 0x04005D47 RID: 23879
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Vector2 mapMiddlePosChunksToServer;
+	public bool showStaticData;
 
 	// Token: 0x04005D48 RID: 23880
 	[PublicizedFrom(EAccessModifier.Private)]
-	public float zoomScale;
+	public Color32[] staticWorldTexture;
 
 	// Token: 0x04005D49 RID: 23881
 	[PublicizedFrom(EAccessModifier.Private)]
-	public float targetZoomScale;
+	public int staticWorldWidth;
 
 	// Token: 0x04005D4A RID: 23882
 	[PublicizedFrom(EAccessModifier.Private)]
-	public EntityPlayer localPlayer;
+	public int staticWorldHeight;
 
 	// Token: 0x04005D4B RID: 23883
 	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiV_Texture xuiTexture;
+	public int staticMapLeft;
 
 	// Token: 0x04005D4C RID: 23884
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Color32 defaultColor = new Color32(byte.MaxValue, byte.MaxValue, byte.MaxValue, byte.MaxValue);
+	public int staticMapRight;
 
 	// Token: 0x04005D4D RID: 23885
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Color32 hoverColor = new Color32(222, 206, 163, byte.MaxValue);
+	public int staticMapBottom;
 
 	// Token: 0x04005D4E RID: 23886
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Color32 disabledColor = new Color32(96, 96, 96, byte.MaxValue);
+	public int staticMapTop;
 
 	// Token: 0x04005D4F RID: 23887
 	[PublicizedFrom(EAccessModifier.Private)]
-	public DictionarySave<long, MapObject> keyToMapObject = new DictionarySave<long, MapObject>();
+	public Texture2D mapTexture;
 
 	// Token: 0x04005D50 RID: 23888
 	[PublicizedFrom(EAccessModifier.Private)]
-	public DictionarySave<int, NavObject> keyToNavObject = new DictionarySave<int, NavObject>();
+	public const byte mapMaskTransparency = 255;
 
 	// Token: 0x04005D51 RID: 23889
 	[PublicizedFrom(EAccessModifier.Private)]
-	public DictionarySave<int, GameObject> keyToNavSprite = new DictionarySave<int, GameObject>();
+	public byte[][] fowChunkMaskAlphas = new byte[13][];
 
 	// Token: 0x04005D52 RID: 23890
 	[PublicizedFrom(EAccessModifier.Private)]
-	public DictionarySave<long, GameObject> keyToMapSprite = new DictionarySave<long, GameObject>();
+	public Vector2 mapScrollTextureOffset;
 
 	// Token: 0x04005D53 RID: 23891
 	[PublicizedFrom(EAccessModifier.Private)]
-	public HashSetLong navObjectsOnMapAlive = new HashSetLong();
+	public int mapScrollTextureChunksOffsetX;
 
 	// Token: 0x04005D54 RID: 23892
 	[PublicizedFrom(EAccessModifier.Private)]
-	public HashSetLong mapObjectsOnMapAlive = new HashSetLong();
+	public int mapScrollTextureChunksOffsetZ;
 
 	// Token: 0x04005D55 RID: 23893
 	[PublicizedFrom(EAccessModifier.Private)]
-	public NavObject closestMouseOverNavObject;
+	public bool existingWaypointsInitialized;
 
 	// Token: 0x04005D56 RID: 23894
 	[PublicizedFrom(EAccessModifier.Private)]
-	public GameObject prefabMapSprite;
+	public bool bMapInitialized;
 
 	// Token: 0x04005D57 RID: 23895
 	[PublicizedFrom(EAccessModifier.Private)]
-	public GameObject prefabMapSpriteStartPoint;
+	public bool bShouldRedrawMap;
 
 	// Token: 0x04005D58 RID: 23896
 	[PublicizedFrom(EAccessModifier.Private)]
-	public GameObject prefabMapSpritePrefab;
+	public float timeToRedrawMap;
 
 	// Token: 0x04005D59 RID: 23897
 	[PublicizedFrom(EAccessModifier.Private)]
-	public GameObject prefabMapSpriteEntitySpawner;
+	public bool bFowMaskEnabled;
 
 	// Token: 0x04005D5A RID: 23898
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Transform transformSpritesParent;
+	public Vector2 mapMiddlePosChunks;
 
 	// Token: 0x04005D5B RID: 23899
 	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiV_Label uiLblPlayerPos;
+	public Vector2 mapMiddlePosPixel;
 
 	// Token: 0x04005D5C RID: 23900
 	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiV_Label uiLblBedrollPos;
+	public Vector2 mapMiddlePosChunksToServer;
 
 	// Token: 0x04005D5D RID: 23901
 	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiV_Label uiLblCursorPos;
+	public float zoomScale;
 
 	// Token: 0x04005D5E RID: 23902
 	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiV_Label uiLblMapMarkerDistance;
+	public float targetZoomScale;
 
 	// Token: 0x04005D5F RID: 23903
 	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiV_Label uiLblMapMarkerInfo;
+	public EntityPlayer localPlayer;
 
 	// Token: 0x04005D60 RID: 23904
 	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiV_Button switchStaticMap;
+	public XUiV_Texture xuiTexture;
 
 	// Token: 0x04005D61 RID: 23905
 	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiC_ComboBoxEnum<XUiC_MapArea.EStaticMapOverlay> cbxStaticMapType;
+	public Color32 defaultColor = new Color32(byte.MaxValue, byte.MaxValue, byte.MaxValue, byte.MaxValue);
 
 	// Token: 0x04005D62 RID: 23906
 	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiController mapView;
+	public Color32 hoverColor = new Color32(222, 206, 163, byte.MaxValue);
 
 	// Token: 0x04005D63 RID: 23907
 	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiV_Sprite crosshair;
+	public Color32 disabledColor = new Color32(96, 96, 96, byte.MaxValue);
 
 	// Token: 0x04005D64 RID: 23908
 	[PublicizedFrom(EAccessModifier.Private)]
-	public bool bMouseOverMap;
+	public DictionarySave<long, MapObject> keyToMapObject = new DictionarySave<long, MapObject>();
 
 	// Token: 0x04005D65 RID: 23909
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Vector3 nextMarkerMousePosition = Vector3.zero;
+	public DictionarySave<int, NavObject> keyToNavObject = new DictionarySave<int, NavObject>();
 
 	// Token: 0x04005D66 RID: 23910
 	[PublicizedFrom(EAccessModifier.Private)]
-	public bool isOpen;
+	public DictionarySave<int, GameObject> keyToNavSprite = new DictionarySave<int, GameObject>();
 
 	// Token: 0x04005D67 RID: 23911
 	[PublicizedFrom(EAccessModifier.Private)]
-	public string kilometers;
+	public DictionarySave<long, GameObject> keyToMapSprite = new DictionarySave<long, GameObject>();
 
 	// Token: 0x04005D68 RID: 23912
 	[PublicizedFrom(EAccessModifier.Private)]
-	public float mapScale = 1f;
+	public HashSetLong navObjectsOnMapAlive = new HashSetLong();
 
 	// Token: 0x04005D69 RID: 23913
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Vector2 mapPos;
+	public HashSetLong mapObjectsOnMapAlive = new HashSetLong();
 
 	// Token: 0x04005D6A RID: 23914
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Vector2 mapBGPos;
+	public NavObject closestMouseOverNavObject;
 
 	// Token: 0x04005D6B RID: 23915
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const float ZOOM_SPEED = 5f;
+	public GameObject prefabMapSprite;
 
 	// Token: 0x04005D6C RID: 23916
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const KeyCode dragKey = KeyCode.Mouse0;
+	public GameObject prefabMapSpriteStartPoint;
 
 	// Token: 0x04005D6D RID: 23917
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const int MaxMapSymbolSize = 100;
+	public GameObject prefabMapSpritePrefab;
 
 	// Token: 0x04005D6E RID: 23918
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const int MinMapSymbolSize = 9;
+	public GameObject prefabMapSpriteEntitySpawner;
 
 	// Token: 0x04005D6F RID: 23919
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const float mapSpriteMouseOverDistance = 20f;
+	public Transform transformSpritesParent;
 
 	// Token: 0x04005D70 RID: 23920
 	[PublicizedFrom(EAccessModifier.Private)]
-	public GameObject selectMapSprite;
+	public XUiV_Label uiLblPlayerPos;
 
 	// Token: 0x04005D71 RID: 23921
 	[PublicizedFrom(EAccessModifier.Private)]
-	public List<PrefabInstance> dynamicPrefabBuffer = new List<PrefabInstance>();
+	public XUiV_Label uiLblBedrollPos;
 
 	// Token: 0x04005D72 RID: 23922
 	[PublicizedFrom(EAccessModifier.Private)]
-	public bool bMapCursorSet;
+	public XUiV_Label uiLblCursorPos;
 
 	// Token: 0x04005D73 RID: 23923
 	[PublicizedFrom(EAccessModifier.Private)]
+	public XUiV_Label uiLblMapMarkerDistance;
+
+	// Token: 0x04005D74 RID: 23924
+	[PublicizedFrom(EAccessModifier.Private)]
+	public XUiV_Label uiLblMapMarkerInfo;
+
+	// Token: 0x04005D75 RID: 23925
+	[PublicizedFrom(EAccessModifier.Private)]
+	public XUiV_Button switchStaticMap;
+
+	// Token: 0x04005D76 RID: 23926
+	[PublicizedFrom(EAccessModifier.Private)]
+	public XUiC_ComboBoxEnum<XUiC_MapArea.EStaticMapOverlay> cbxStaticMapType;
+
+	// Token: 0x04005D77 RID: 23927
+	[PublicizedFrom(EAccessModifier.Private)]
+	public XUiController mapView;
+
+	// Token: 0x04005D78 RID: 23928
+	[PublicizedFrom(EAccessModifier.Private)]
+	public XUiV_Sprite crosshair;
+
+	// Token: 0x04005D79 RID: 23929
+	[PublicizedFrom(EAccessModifier.Private)]
+	public bool bMouseOverMap;
+
+	// Token: 0x04005D7A RID: 23930
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Vector3 nextMarkerMousePosition = Vector3.zero;
+
+	// Token: 0x04005D7B RID: 23931
+	[PublicizedFrom(EAccessModifier.Private)]
+	public bool isOpen;
+
+	// Token: 0x04005D7C RID: 23932
+	[PublicizedFrom(EAccessModifier.Private)]
+	public string kilometers;
+
+	// Token: 0x04005D7D RID: 23933
+	[PublicizedFrom(EAccessModifier.Private)]
+	public float mapScale = 1f;
+
+	// Token: 0x04005D7E RID: 23934
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Vector2 mapPos;
+
+	// Token: 0x04005D7F RID: 23935
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Vector2 mapBGPos;
+
+	// Token: 0x04005D80 RID: 23936
+	[PublicizedFrom(EAccessModifier.Private)]
+	public const float ZOOM_SPEED = 5f;
+
+	// Token: 0x04005D81 RID: 23937
+	[PublicizedFrom(EAccessModifier.Private)]
+	public const KeyCode dragKey = KeyCode.Mouse0;
+
+	// Token: 0x04005D82 RID: 23938
+	[PublicizedFrom(EAccessModifier.Private)]
+	public const int MaxMapSymbolSize = 100;
+
+	// Token: 0x04005D83 RID: 23939
+	[PublicizedFrom(EAccessModifier.Private)]
+	public const int MinMapSymbolSize = 9;
+
+	// Token: 0x04005D84 RID: 23940
+	[PublicizedFrom(EAccessModifier.Private)]
+	public const float mapSpriteMouseOverDistance = 20f;
+
+	// Token: 0x04005D85 RID: 23941
+	[PublicizedFrom(EAccessModifier.Private)]
+	public GameObject selectMapSprite;
+
+	// Token: 0x04005D86 RID: 23942
+	[PublicizedFrom(EAccessModifier.Private)]
+	public List<PrefabInstance> dynamicPrefabBuffer = new List<PrefabInstance>();
+
+	// Token: 0x04005D87 RID: 23943
+	[PublicizedFrom(EAccessModifier.Private)]
+	public bool bMapCursorSet;
+
+	// Token: 0x04005D88 RID: 23944
+	[PublicizedFrom(EAccessModifier.Private)]
 	public string currentWaypointIconChosen;
 
-	// Token: 0x02000FA0 RID: 4000
+	// Token: 0x02000FA2 RID: 4002
 	public enum EStaticMapOverlay
 	{
-		// Token: 0x04005D75 RID: 23925
+		// Token: 0x04005D8A RID: 23946
 		None,
-		// Token: 0x04005D76 RID: 23926
+		// Token: 0x04005D8B RID: 23947
 		Radiation,
-		// Token: 0x04005D77 RID: 23927
+		// Token: 0x04005D8C RID: 23948
 		Biomes
 	}
 }

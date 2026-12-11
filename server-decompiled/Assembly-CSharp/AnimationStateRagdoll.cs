@@ -4,7 +4,7 @@ using UnityEngine;
 // Token: 0x02000097 RID: 151
 public class AnimationStateRagdoll : StateMachineBehaviour
 {
-	// Token: 0x060002F6 RID: 758 RVA: 0x00016B00 File Offset: 0x00014D00
+	// Token: 0x060002F5 RID: 757 RVA: 0x00016948 File Offset: 0x00014B48
 	public override void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
 	{
 		EntityAlive componentInParent = animator.GetComponentInParent<EntityAlive>();
@@ -14,7 +14,7 @@ public class AnimationStateRagdoll : StateMachineBehaviour
 		}
 	}
 
-	// Token: 0x060002F7 RID: 759 RVA: 0x00016B30 File Offset: 0x00014D30
+	// Token: 0x060002F6 RID: 758 RVA: 0x00016978 File Offset: 0x00014B78
 	public override void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
 	{
 		EntityAlive componentInParent = animator.GetComponentInParent<EntityAlive>();

@@ -2,11 +2,11 @@
 using System.Collections;
 using UnityEngine;
 
-// Token: 0x0200156A RID: 5482
+// Token: 0x0200156F RID: 5487
 [ExecuteInEditMode]
 public class water_reflectionMirror : MonoBehaviour
 {
-	// Token: 0x0600AB75 RID: 43893 RVA: 0x003FFFFC File Offset: 0x003FE1FC
+	// Token: 0x0600ABAE RID: 43950 RVA: 0x004027DC File Offset: 0x004009DC
 	public void OnWillRenderObject()
 	{
 		if (!base.enabled || !base.GetComponent<Renderer>() || !base.GetComponent<Renderer>().sharedMaterial || !base.GetComponent<Renderer>().enabled)
@@ -77,7 +77,7 @@ public class water_reflectionMirror : MonoBehaviour
 		water_reflectionMirror.s_InsideRendering = false;
 	}
 
-	// Token: 0x0600AB76 RID: 43894 RVA: 0x004002CC File Offset: 0x003FE4CC
+	// Token: 0x0600ABAF RID: 43951 RVA: 0x00402AAC File Offset: 0x00400CAC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDisable()
 	{
@@ -93,7 +93,7 @@ public class water_reflectionMirror : MonoBehaviour
 		this.m_ReflectionCameras.Clear();
 	}
 
-	// Token: 0x0600AB77 RID: 43895 RVA: 0x0040035C File Offset: 0x003FE55C
+	// Token: 0x0600ABB0 RID: 43952 RVA: 0x00402B3C File Offset: 0x00400D3C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateCameraModes(Camera src, Camera dest)
 	{
@@ -126,7 +126,7 @@ public class water_reflectionMirror : MonoBehaviour
 		dest.orthographicSize = src.orthographicSize;
 	}
 
-	// Token: 0x0600AB78 RID: 43896 RVA: 0x00400440 File Offset: 0x003FE640
+	// Token: 0x0600ABB1 RID: 43953 RVA: 0x00402C20 File Offset: 0x00400E20
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CreateMirrorObjects(Camera currentCamera, out Camera reflectionCamera)
 	{
@@ -161,7 +161,7 @@ public class water_reflectionMirror : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AB79 RID: 43897 RVA: 0x003A3302 File Offset: 0x003A1502
+	// Token: 0x0600ABB2 RID: 43954 RVA: 0x003A5702 File Offset: 0x003A3902
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float sgn(float a)
 	{
@@ -176,7 +176,7 @@ public class water_reflectionMirror : MonoBehaviour
 		return 0f;
 	}
 
-	// Token: 0x0600AB7A RID: 43898 RVA: 0x004005B0 File Offset: 0x003FE7B0
+	// Token: 0x0600ABB3 RID: 43955 RVA: 0x00402D90 File Offset: 0x00400F90
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector4 CameraSpacePlane(Camera cam, Vector3 pos, Vector3 normal, float sideSign)
 	{
@@ -187,7 +187,7 @@ public class water_reflectionMirror : MonoBehaviour
 		return new Vector4(vector3.x, vector3.y, vector3.z, -Vector3.Dot(vector2, vector3));
 	}
 
-	// Token: 0x0600AB7B RID: 43899 RVA: 0x00400618 File Offset: 0x003FE818
+	// Token: 0x0600ABB4 RID: 43956 RVA: 0x00402DF8 File Offset: 0x00400FF8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void CalculateObliqueMatrix(ref Matrix4x4 projection, Vector4 clipPlane)
 	{
@@ -199,7 +199,7 @@ public class water_reflectionMirror : MonoBehaviour
 		projection[14] = vector2.w - projection[15];
 	}
 
-	// Token: 0x0600AB7C RID: 43900 RVA: 0x004006C4 File Offset: 0x003FE8C4
+	// Token: 0x0600ABB5 RID: 43957 RVA: 0x00402EA4 File Offset: 0x004010A4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void CalculateReflectionMatrix(ref Matrix4x4 reflectionMat, Vector4 plane)
 	{
@@ -221,32 +221,32 @@ public class water_reflectionMirror : MonoBehaviour
 		reflectionMat.m33 = 1f;
 	}
 
-	// Token: 0x04007F79 RID: 32633
+	// Token: 0x04007F9D RID: 32669
 	public bool m_DisablePixelLights = true;
 
-	// Token: 0x04007F7A RID: 32634
+	// Token: 0x04007F9E RID: 32670
 	public int m_TextureSize = 256;
 
-	// Token: 0x04007F7B RID: 32635
+	// Token: 0x04007F9F RID: 32671
 	public float m_ClipPlaneOffset = 0.07f;
 
-	// Token: 0x04007F7C RID: 32636
+	// Token: 0x04007FA0 RID: 32672
 	public LayerMask m_ReflectLayers = -1;
 
-	// Token: 0x04007F7D RID: 32637
+	// Token: 0x04007FA1 RID: 32673
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Hashtable m_ReflectionCameras = new Hashtable();
 
-	// Token: 0x04007F7E RID: 32638
+	// Token: 0x04007FA2 RID: 32674
 	public static RenderTexture m_ReflectionTexture;
 
-	// Token: 0x04007F7F RID: 32639
+	// Token: 0x04007FA3 RID: 32675
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int m_OldReflectionTextureSize;
 
-	// Token: 0x04007F80 RID: 32640
+	// Token: 0x04007FA4 RID: 32676
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static bool s_InsideRendering;

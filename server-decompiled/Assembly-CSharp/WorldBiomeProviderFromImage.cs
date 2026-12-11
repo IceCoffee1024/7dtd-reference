@@ -3,10 +3,10 @@ using System.Collections;
 using Unity.Collections;
 using UnityEngine;
 
-// Token: 0x02000C69 RID: 3177
+// Token: 0x02000C6A RID: 3178
 public class WorldBiomeProviderFromImage : IBiomeProvider
 {
-	// Token: 0x06006017 RID: 24599 RVA: 0x00261C91 File Offset: 0x0025FE91
+	// Token: 0x06006038 RID: 24632 RVA: 0x00263015 File Offset: 0x00261215
 	public WorldBiomeProviderFromImage(string _levelName, string _worldPath, WorldBiomes _biomes, int _worldSize = 4096)
 	{
 		this.worldName = _levelName;
@@ -16,7 +16,7 @@ public class WorldBiomeProviderFromImage : IBiomeProvider
 		this.worldSizeHalf = _worldSize / 2;
 	}
 
-	// Token: 0x06006018 RID: 24600 RVA: 0x00261CCB File Offset: 0x0025FECB
+	// Token: 0x06006039 RID: 24633 RVA: 0x0026304F File Offset: 0x0026124F
 	public IEnumerator InitData()
 	{
 		string text = this.worldPath + "/biomes";
@@ -89,7 +89,7 @@ public class WorldBiomeProviderFromImage : IBiomeProvider
 		yield break;
 	}
 
-	// Token: 0x06006019 RID: 24601 RVA: 0x00261CDC File Offset: 0x0025FEDC
+	// Token: 0x0600603A RID: 24634 RVA: 0x00263060 File Offset: 0x00261260
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void FillRadiationResult<T>(NativeArray<T> radPixs, byte[,][,] result, Func<T, byte> processColor) where T : struct
 	{
@@ -112,7 +112,7 @@ public class WorldBiomeProviderFromImage : IBiomeProvider
 		}
 	}
 
-	// Token: 0x0600601A RID: 24602 RVA: 0x00261D90 File Offset: 0x0025FF90
+	// Token: 0x0600603B RID: 24635 RVA: 0x00263114 File Offset: 0x00261314
 	[PublicizedFrom(EAccessModifier.Private)]
 	public unsafe void FillRadiationFileBackedArray<T>(NativeArray<T> radPixs, FileBackedArray<byte> fba, Func<T, byte> processColor) where T : struct
 	{
@@ -141,7 +141,7 @@ public class WorldBiomeProviderFromImage : IBiomeProvider
 		}
 	}
 
-	// Token: 0x0600601B RID: 24603 RVA: 0x00261E88 File Offset: 0x00260088
+	// Token: 0x0600603C RID: 24636 RVA: 0x0026320C File Offset: 0x0026140C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte ProcessColor(Color32 pixel)
 	{
@@ -161,7 +161,7 @@ public class WorldBiomeProviderFromImage : IBiomeProvider
 		return b;
 	}
 
-	// Token: 0x0600601C RID: 24604 RVA: 0x00261EBC File Offset: 0x002600BC
+	// Token: 0x0600603D RID: 24637 RVA: 0x00263240 File Offset: 0x00261440
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte ProcessColor(TextureUtils.ColorARGB32 pixel)
 	{
@@ -181,7 +181,7 @@ public class WorldBiomeProviderFromImage : IBiomeProvider
 		return b;
 	}
 
-	// Token: 0x0600601D RID: 24605 RVA: 0x00261EF0 File Offset: 0x002600F0
+	// Token: 0x0600603E RID: 24638 RVA: 0x00263274 File Offset: 0x00261474
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RadiationTileArrayFileFromTexture(FileBackedArray<byte> fba, Texture2D radiationTexture)
 	{
@@ -199,7 +199,7 @@ public class WorldBiomeProviderFromImage : IBiomeProvider
 		}
 	}
 
-	// Token: 0x0600601E RID: 24606 RVA: 0x00261F7C File Offset: 0x0026017C
+	// Token: 0x0600603F RID: 24639 RVA: 0x00263300 File Offset: 0x00261500
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte[,][,] RadiationTileArrayFromTexture(Texture2D radiationTexture)
 	{
@@ -221,7 +221,7 @@ public class WorldBiomeProviderFromImage : IBiomeProvider
 		return array;
 	}
 
-	// Token: 0x0600601F RID: 24607 RVA: 0x00262028 File Offset: 0x00260228
+	// Token: 0x06006040 RID: 24640 RVA: 0x002633AC File Offset: 0x002615AC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void worldCoordsToTileCoords(int worldX, int worldZ, TileAreaConfig tileAreaConfig, out int tileX, out int tileZ, out int posX, out int posZ)
 	{
@@ -231,7 +231,7 @@ public class WorldBiomeProviderFromImage : IBiomeProvider
 		posZ = worldZ - tileZ * 512;
 	}
 
-	// Token: 0x06006020 RID: 24608 RVA: 0x0026208C File Offset: 0x0026028C
+	// Token: 0x06006041 RID: 24641 RVA: 0x00263410 File Offset: 0x00261610
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ITileArea<byte[,]> LoadRadiationMap(Texture2D radiationTex, TileAreaConfig tileAreaConfig)
 	{
@@ -239,7 +239,7 @@ public class WorldBiomeProviderFromImage : IBiomeProvider
 		return new TileArea<byte[,]>(tileAreaConfig, array);
 	}
 
-	// Token: 0x06006021 RID: 24609 RVA: 0x002620A8 File Offset: 0x002602A8
+	// Token: 0x06006042 RID: 24642 RVA: 0x0026342C File Offset: 0x0026162C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ITileArea<byte[,]> LoadRadiationMapToFile(Texture2D radiationTex, TileAreaConfig tileAreaConfig)
 	{
@@ -249,7 +249,7 @@ public class WorldBiomeProviderFromImage : IBiomeProvider
 		return new TileAreaCache<byte>(tileAreaConfig, tileFile, 9);
 	}
 
-	// Token: 0x06006022 RID: 24610 RVA: 0x002620F4 File Offset: 0x002602F4
+	// Token: 0x06006043 RID: 24643 RVA: 0x00263478 File Offset: 0x00261678
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void loadSplatMaps(string _levelName, int _worldWidth)
 	{
@@ -373,25 +373,25 @@ public class WorldBiomeProviderFromImage : IBiomeProvider
 		}
 	}
 
-	// Token: 0x06006023 RID: 24611 RVA: 0x00262BD1 File Offset: 0x00260DD1
+	// Token: 0x06006044 RID: 24644 RVA: 0x00263F55 File Offset: 0x00262155
 	public string GetWorldName()
 	{
 		return this.worldName;
 	}
 
-	// Token: 0x06006024 RID: 24612 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06006045 RID: 24645 RVA: 0x000027FC File Offset: 0x000009FC
 	public void Init(int _seed, string _worldName, WorldBiomes _biomes, string _params1, string _params2)
 	{
 	}
 
-	// Token: 0x06006025 RID: 24613 RVA: 0x00262BD9 File Offset: 0x00260DD9
+	// Token: 0x06006046 RID: 24646 RVA: 0x00263F5D File Offset: 0x0026215D
 	public BiomeDefinition GetBiomeAt(int x, int z, out float _intensity)
 	{
 		_intensity = 1f;
 		return this.GetBiomeAt(x, z);
 	}
 
-	// Token: 0x06006026 RID: 24614 RVA: 0x00262BEC File Offset: 0x00260DEC
+	// Token: 0x06006047 RID: 24647 RVA: 0x00263F70 File Offset: 0x00262170
 	public BiomeDefinition GetBiomeAt(int x, int z)
 	{
 		if (this.biomesScaleDiv == 0)
@@ -416,7 +416,7 @@ public class WorldBiomeProviderFromImage : IBiomeProvider
 		return this.m_Biomes.GetBiome(value);
 	}
 
-	// Token: 0x06006027 RID: 24615 RVA: 0x00262C70 File Offset: 0x00260E70
+	// Token: 0x06006048 RID: 24648 RVA: 0x00263FF4 File Offset: 0x002621F4
 	public BiomeDefinition GetBiomeOrSubAt(int x, int z)
 	{
 		BiomeDefinition biomeDefinition = this.GetBiomeAt(x, z);
@@ -431,7 +431,7 @@ public class WorldBiomeProviderFromImage : IBiomeProvider
 		return biomeDefinition;
 	}
 
-	// Token: 0x06006028 RID: 24616 RVA: 0x00262CA8 File Offset: 0x00260EA8
+	// Token: 0x06006049 RID: 24649 RVA: 0x0026402C File Offset: 0x0026222C
 	public int GetSubBiomeIdxAt(BiomeDefinition bd, int _x, int _y, int _z)
 	{
 		double num = -3.4028234663852886E+38;
@@ -455,25 +455,25 @@ public class WorldBiomeProviderFromImage : IBiomeProvider
 		return -1;
 	}
 
-	// Token: 0x06006029 RID: 24617 RVA: 0x00262D77 File Offset: 0x00260F77
+	// Token: 0x0600604A RID: 24650 RVA: 0x002640FB File Offset: 0x002622FB
 	public Vector2i GetSize()
 	{
 		return new Vector2i(this.biomeMapWidth, this.biomeMapHeight);
 	}
 
-	// Token: 0x0600602A RID: 24618 RVA: 0x0003D372 File Offset: 0x0003B572
+	// Token: 0x0600604B RID: 24651 RVA: 0x0003D30A File Offset: 0x0003B50A
 	public float GetHumidityAt(int x, int z)
 	{
 		return 0f;
 	}
 
-	// Token: 0x0600602B RID: 24619 RVA: 0x0003D372 File Offset: 0x0003B572
+	// Token: 0x0600604C RID: 24652 RVA: 0x0003D30A File Offset: 0x0003B50A
 	public float GetTemperatureAt(int x, int z)
 	{
 		return 0f;
 	}
 
-	// Token: 0x0600602C RID: 24620 RVA: 0x00262D8C File Offset: 0x00260F8C
+	// Token: 0x0600604D RID: 24653 RVA: 0x00264110 File Offset: 0x00262310
 	public float GetRadiationAt(int x, int z)
 	{
 		if (this.radiationMapSmall == null)
@@ -488,7 +488,7 @@ public class WorldBiomeProviderFromImage : IBiomeProvider
 		return 0f;
 	}
 
-	// Token: 0x0600602D RID: 24621 RVA: 0x00262DEC File Offset: 0x00260FEC
+	// Token: 0x0600604E RID: 24654 RVA: 0x00264170 File Offset: 0x00262370
 	public BlockValue GetTopmostBlockValue(int xWorld, int zWorld)
 	{
 		this.bvReturn.type = 0;
@@ -541,100 +541,100 @@ public class WorldBiomeProviderFromImage : IBiomeProvider
 		return this.bvReturn;
 	}
 
-	// Token: 0x0600602E RID: 24622 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600604F RID: 24655 RVA: 0x000027FC File Offset: 0x000009FC
 	public void Cleanup()
 	{
 	}
 
-	// Token: 0x04004B6B RID: 19307
+	// Token: 0x04004B7E RID: 19326
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GridCompressedData<byte> m_BiomeMap;
 
-	// Token: 0x04004B6C RID: 19308
+	// Token: 0x04004B7F RID: 19327
 	[PublicizedFrom(EAccessModifier.Private)]
 	public WorldBiomes m_Biomes;
 
-	// Token: 0x04004B6D RID: 19309
+	// Token: 0x04004B80 RID: 19328
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PerlinNoise noiseGen;
 
-	// Token: 0x04004B6E RID: 19310
+	// Token: 0x04004B81 RID: 19329
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly string worldName;
 
-	// Token: 0x04004B6F RID: 19311
+	// Token: 0x04004B82 RID: 19330
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly string worldPath;
 
-	// Token: 0x04004B70 RID: 19312
+	// Token: 0x04004B83 RID: 19331
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int biomeMapWidth;
 
-	// Token: 0x04004B71 RID: 19313
+	// Token: 0x04004B84 RID: 19332
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int biomesMapWidthHalf;
 
-	// Token: 0x04004B72 RID: 19314
+	// Token: 0x04004B85 RID: 19333
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int biomeMapHeight;
 
-	// Token: 0x04004B73 RID: 19315
+	// Token: 0x04004B86 RID: 19334
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int biomesMapHeightHalf;
 
-	// Token: 0x04004B74 RID: 19316
+	// Token: 0x04004B87 RID: 19335
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int biomesScaleDiv;
 
-	// Token: 0x04004B75 RID: 19317
+	// Token: 0x04004B88 RID: 19336
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int radiationMapSize;
 
-	// Token: 0x04004B76 RID: 19318
+	// Token: 0x04004B89 RID: 19337
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int radiationMapScale;
 
-	// Token: 0x04004B77 RID: 19319
+	// Token: 0x04004B8A RID: 19338
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte[] radiationMapSmall;
 
-	// Token: 0x04004B78 RID: 19320
+	// Token: 0x04004B8B RID: 19339
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cRadiationTileSize = 512;
 
-	// Token: 0x04004B79 RID: 19321
+	// Token: 0x04004B8C RID: 19340
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int radiationTilesX;
 
-	// Token: 0x04004B7A RID: 19322
+	// Token: 0x04004B8D RID: 19341
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int radiationTilesZ;
 
-	// Token: 0x04004B7B RID: 19323
+	// Token: 0x04004B8E RID: 19342
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte[] splatMapMaxValue;
 
-	// Token: 0x04004B7C RID: 19324
+	// Token: 0x04004B8F RID: 19343
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int cntSplatChannels;
 
-	// Token: 0x04004B7D RID: 19325
+	// Token: 0x04004B90 RID: 19344
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int splatScaleDiv;
 
-	// Token: 0x04004B7E RID: 19326
+	// Token: 0x04004B91 RID: 19345
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int splatW;
 
-	// Token: 0x04004B7F RID: 19327
+	// Token: 0x04004B92 RID: 19346
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int worldSize;
 
-	// Token: 0x04004B80 RID: 19328
+	// Token: 0x04004B93 RID: 19347
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int worldSizeHalf;
 
-	// Token: 0x04004B81 RID: 19329
+	// Token: 0x04004B94 RID: 19348
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockValue bvReturn = BlockValue.Air;
 }

@@ -2,28 +2,28 @@
 using System.Collections;
 using UnityEngine;
 
-// Token: 0x0200061A RID: 1562
+// Token: 0x02000619 RID: 1561
 public class LocalPlayer : MonoBehaviour
 {
-	// Token: 0x1700055A RID: 1370
-	// (get) Token: 0x060032DB RID: 13019 RVA: 0x0014A49E File Offset: 0x0014869E
-	// (set) Token: 0x060032DC RID: 13020 RVA: 0x0014A4A6 File Offset: 0x001486A6
+	// Token: 0x17000559 RID: 1369
+	// (get) Token: 0x060032F0 RID: 13040 RVA: 0x0014A9FE File Offset: 0x00148BFE
+	// (set) Token: 0x060032F1 RID: 13041 RVA: 0x0014AA06 File Offset: 0x00148C06
 	public EntityPlayerLocal entityPlayerLocal
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x1700055B RID: 1371
-	// (get) Token: 0x060032DD RID: 13021 RVA: 0x0014A4AF File Offset: 0x001486AF
-	// (set) Token: 0x060032DE RID: 13022 RVA: 0x0014A4B7 File Offset: 0x001486B7
+	// Token: 0x1700055A RID: 1370
+	// (get) Token: 0x060032F2 RID: 13042 RVA: 0x0014AA0F File Offset: 0x00148C0F
+	// (set) Token: 0x060032F3 RID: 13043 RVA: 0x0014AA17 File Offset: 0x00148C17
 	public LocalPlayerUI playerUI
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x060032DF RID: 13023 RVA: 0x0014A4C0 File Offset: 0x001486C0
+	// Token: 0x060032F4 RID: 13044 RVA: 0x0014AA20 File Offset: 0x00148C20
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Awake()
 	{
@@ -61,13 +61,13 @@ public class LocalPlayer : MonoBehaviour
 		this.SetupLocalPlayerVisual(transform.Find("effect_water_fade"));
 	}
 
-	// Token: 0x060032E0 RID: 13024 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060032F5 RID: 13045 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetupLocalPlayerVisual(Transform _transform)
 	{
 	}
 
-	// Token: 0x060032E1 RID: 13025 RVA: 0x0014A5E4 File Offset: 0x001487E4
+	// Token: 0x060032F6 RID: 13046 RVA: 0x0014AB44 File Offset: 0x00148D44
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator Start()
 	{
@@ -80,28 +80,28 @@ public class LocalPlayer : MonoBehaviour
 		yield break;
 	}
 
-	// Token: 0x060032E2 RID: 13026 RVA: 0x0014A5F3 File Offset: 0x001487F3
+	// Token: 0x060032F7 RID: 13047 RVA: 0x0014AB53 File Offset: 0x00148D53
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnEnable()
 	{
 		LocalPlayerManager.OnLocalPlayersChanged += this.HandleLocalPlayersChanged;
 	}
 
-	// Token: 0x060032E3 RID: 13027 RVA: 0x0014A606 File Offset: 0x00148806
+	// Token: 0x060032F8 RID: 13048 RVA: 0x0014AB66 File Offset: 0x00148D66
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDisable()
 	{
 		LocalPlayerManager.OnLocalPlayersChanged -= this.HandleLocalPlayersChanged;
 	}
 
-	// Token: 0x060032E4 RID: 13028 RVA: 0x0014A619 File Offset: 0x00148819
+	// Token: 0x060032F9 RID: 13049 RVA: 0x0014AB79 File Offset: 0x00148D79
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DispatchLocalPlayersChanged()
 	{
 		LocalPlayerManager.LocalPlayersChanged();
 	}
 
-	// Token: 0x060032E5 RID: 13029 RVA: 0x0014A620 File Offset: 0x00148820
+	// Token: 0x060032FA RID: 13050 RVA: 0x0014AB80 File Offset: 0x00148D80
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleLocalPlayersChanged()
 	{
@@ -113,14 +113,14 @@ public class LocalPlayer : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060032E6 RID: 13030 RVA: 0x0014A66C File Offset: 0x0014886C
+	// Token: 0x060032FB RID: 13051 RVA: 0x0014ABCC File Offset: 0x00148DCC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDestroy()
 	{
 		this.DispatchLocalPlayersChanged();
 	}
 
-	// Token: 0x04002836 RID: 10294
+	// Token: 0x0400283E RID: 10302
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public AvatarLocalPlayerController avatarController;

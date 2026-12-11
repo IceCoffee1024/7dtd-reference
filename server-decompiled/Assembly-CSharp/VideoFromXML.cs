@@ -2,10 +2,10 @@
 using System.Collections;
 using System.Xml.Linq;
 
-// Token: 0x02000D5C RID: 3420
+// Token: 0x02000D5D RID: 3421
 public class VideoFromXML
 {
-	// Token: 0x0600676B RID: 26475 RVA: 0x00292198 File Offset: 0x00290398
+	// Token: 0x0600678C RID: 26508 RVA: 0x00293528 File Offset: 0x00291728
 	public static IEnumerator CreateVideos(XmlFile xmlFile)
 	{
 		XElement root = xmlFile.XmlDoc.Root;
@@ -15,7 +15,7 @@ public class VideoFromXML
 		yield break;
 	}
 
-	// Token: 0x0600676C RID: 26476 RVA: 0x002921A8 File Offset: 0x002903A8
+	// Token: 0x0600678D RID: 26509 RVA: 0x00293538 File Offset: 0x00291738
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void Parse(XElement root)
 	{

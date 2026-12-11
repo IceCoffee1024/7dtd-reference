@@ -3,16 +3,16 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Unity.Profiling;
 
-// Token: 0x02000B70 RID: 2928
+// Token: 0x02000B71 RID: 2929
 public class LightProcessor : ILightProcessor
 {
-	// Token: 0x06005824 RID: 22564 RVA: 0x0021D2B5 File Offset: 0x0021B4B5
+	// Token: 0x06005844 RID: 22596 RVA: 0x0021E505 File Offset: 0x0021C705
 	public LightProcessor(IChunkAccess _world)
 	{
 		this.m_World = _world;
 	}
 
-	// Token: 0x06005825 RID: 22565 RVA: 0x0021D2D0 File Offset: 0x0021B4D0
+	// Token: 0x06005845 RID: 22597 RVA: 0x0021E520 File Offset: 0x0021C720
 	public void GenerateSunlight(Chunk chunk, bool _isSpread)
 	{
 		for (int i = 0; i < 16; i++)
@@ -24,7 +24,7 @@ public class LightProcessor : ILightProcessor
 		}
 	}
 
-	// Token: 0x06005826 RID: 22566 RVA: 0x0021D304 File Offset: 0x0021B504
+	// Token: 0x06005846 RID: 22598 RVA: 0x0021E554 File Offset: 0x0021C754
 	public void LightChunk(Chunk c)
 	{
 		int maxHeight = (int)c.GetMaxHeight();
@@ -44,7 +44,7 @@ public class LightProcessor : ILightProcessor
 		}
 	}
 
-	// Token: 0x06005827 RID: 22567 RVA: 0x0021D360 File Offset: 0x0021B560
+	// Token: 0x06005847 RID: 22599 RVA: 0x0021E5B0 File Offset: 0x0021C7B0
 	public void RefreshSunlightAtLocalPos(Chunk c, int x, int z, bool _isSpread)
 	{
 		bool flag = false;
@@ -94,7 +94,7 @@ public class LightProcessor : ILightProcessor
 		}
 	}
 
-	// Token: 0x06005828 RID: 22568 RVA: 0x0021D430 File Offset: 0x0021B630
+	// Token: 0x06005848 RID: 22600 RVA: 0x0021E680 File Offset: 0x0021C880
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte GetLightAt(int worldX, int worldY, int worldZ, Chunk.LIGHT_TYPE type)
 	{
@@ -106,7 +106,7 @@ public class LightProcessor : ILightProcessor
 		return 0;
 	}
 
-	// Token: 0x06005829 RID: 22569 RVA: 0x0021D46C File Offset: 0x0021B66C
+	// Token: 0x06005849 RID: 22601 RVA: 0x0021E6BC File Offset: 0x0021C8BC
 	public byte RefreshLightAtLocalPos(Chunk c, int x, int y, int z, Chunk.LIGHT_TYPE type)
 	{
 		byte b = 0;
@@ -139,7 +139,7 @@ public class LightProcessor : ILightProcessor
 		return b;
 	}
 
-	// Token: 0x0600582A RID: 22570 RVA: 0x0021D57C File Offset: 0x0021B77C
+	// Token: 0x0600584A RID: 22602 RVA: 0x0021E7CC File Offset: 0x0021C9CC
 	public void UnspreadLight(Chunk c, int x, int y, int z, byte lightValue, Chunk.LIGHT_TYPE type)
 	{
 		this.brightSpots.Clear();
@@ -155,7 +155,7 @@ public class LightProcessor : ILightProcessor
 		}
 	}
 
-	// Token: 0x0600582B RID: 22571 RVA: 0x0021D658 File Offset: 0x0021B858
+	// Token: 0x0600584B RID: 22603 RVA: 0x0021E8A8 File Offset: 0x0021CAA8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UnspreadLight(Chunk _chunk, int _blockX, int _blockY, int _blockZ, byte _lightValue, int depth, Chunk.LIGHT_TYPE type, List<Vector3i> brightSpots)
 	{
@@ -197,14 +197,14 @@ public class LightProcessor : ILightProcessor
 		}
 	}
 
-	// Token: 0x0600582C RID: 22572 RVA: 0x0021D780 File Offset: 0x0021B980
+	// Token: 0x0600584C RID: 22604 RVA: 0x0021E9D0 File Offset: 0x0021CBD0
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public void SpreadLight(Chunk c, int blockX, int blockY, int blockZ, byte lightValue, Chunk.LIGHT_TYPE type, bool bSetAtStarterPos = true)
 	{
 		this.SpreadLight(c, blockX, blockY, blockZ, lightValue, 0, type, bSetAtStarterPos);
 	}
 
-	// Token: 0x0600582D RID: 22573 RVA: 0x0021D7A0 File Offset: 0x0021B9A0
+	// Token: 0x0600584D RID: 22605 RVA: 0x0021E9F0 File Offset: 0x0021CBF0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SpreadLight(Chunk _chunk, int _blockX, int _blockY, int _blockZ, byte _lightValue, int depth, Chunk.LIGHT_TYPE type, bool bSetAtStarterPos = true)
 	{
@@ -250,7 +250,7 @@ public class LightProcessor : ILightProcessor
 		}
 	}
 
-	// Token: 0x0600582E RID: 22574 RVA: 0x0021D8A8 File Offset: 0x0021BAA8
+	// Token: 0x0600584E RID: 22606 RVA: 0x0021EAF8 File Offset: 0x0021CCF8
 	[PublicizedFrom(EAccessModifier.Private)]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public byte CalcNextLightStep(byte _currentLight, int _id)
@@ -260,19 +260,19 @@ public class LightProcessor : ILightProcessor
 		return (byte)((num >= 0) ? num : 0);
 	}
 
-	// Token: 0x04004445 RID: 17477
+	// Token: 0x04004456 RID: 17494
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly IChunkAccess m_World;
 
-	// Token: 0x04004446 RID: 17478
+	// Token: 0x04004457 RID: 17495
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<Vector3i> brightSpots = new List<Vector3i>();
 
-	// Token: 0x04004447 RID: 17479
+	// Token: 0x04004458 RID: 17496
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static ProfilerMarker pmSpreadLight = new ProfilerMarker("LightProcessor SpreadLight");
 
-	// Token: 0x04004448 RID: 17480
+	// Token: 0x04004459 RID: 17497
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static ProfilerMarker pmUnspreadLight = new ProfilerMarker("LightProcessor UnspreadLight");
 }

@@ -4,7 +4,7 @@ using MusicUtils.Enums;
 
 namespace DynamicMusic
 {
-	// Token: 0x02001AD0 RID: 6864
+	// Token: 0x02001AE2 RID: 6882
 	public interface IFiniteConfiguration : IConfiguration<IList<PlacementType>>, IConfiguration
 	{
 	}

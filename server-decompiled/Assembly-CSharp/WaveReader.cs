@@ -1,10 +1,10 @@
 ﻿using System;
 using System.IO;
 
-// Token: 0x020003CC RID: 972
+// Token: 0x020003CB RID: 971
 public class WaveReader
 {
-	// Token: 0x06001D10 RID: 7440 RVA: 0x000AF39C File Offset: 0x000AD59C
+	// Token: 0x06001D1A RID: 7450 RVA: 0x000AF4A0 File Offset: 0x000AD6A0
 	public WaveReader(string _fileName)
 	{
 		this.filename = _fileName;
@@ -16,8 +16,8 @@ public class WaveReader
 		}
 	}
 
-	// Token: 0x1700037A RID: 890
-	// (set) Token: 0x06001D11 RID: 7441 RVA: 0x000AF428 File Offset: 0x000AD628
+	// Token: 0x17000379 RID: 889
+	// (set) Token: 0x06001D1B RID: 7451 RVA: 0x000AF52C File Offset: 0x000AD72C
 	public int Position
 	{
 		set
@@ -26,7 +26,7 @@ public class WaveReader
 		}
 	}
 
-	// Token: 0x06001D12 RID: 7442 RVA: 0x000AF438 File Offset: 0x000AD638
+	// Token: 0x06001D1C RID: 7452 RVA: 0x000AF53C File Offset: 0x000AD73C
 	public void Read(float[] data, int count)
 	{
 		using (BinaryReader binaryReader = new BinaryReader(SdFile.Open(this.filename, FileMode.Open, FileAccess.Read, FileShare.Read)))
@@ -41,30 +41,30 @@ public class WaveReader
 		}
 	}
 
-	// Token: 0x06001D13 RID: 7443 RVA: 0x000AF4C4 File Offset: 0x000AD6C4
+	// Token: 0x06001D1D RID: 7453 RVA: 0x000AF5C8 File Offset: 0x000AD7C8
 	public void Cleanup()
 	{
 		MemoryPools.poolByte.Free(this.buffer);
 		this.buffer = null;
 	}
 
-	// Token: 0x04001307 RID: 4871
+	// Token: 0x0400130A RID: 4874
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string filename;
 
-	// Token: 0x04001308 RID: 4872
+	// Token: 0x0400130B RID: 4875
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int bufferSize = 8192;
 
-	// Token: 0x04001309 RID: 4873
+	// Token: 0x0400130C RID: 4876
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte[] buffer;
 
-	// Token: 0x0400130A RID: 4874
+	// Token: 0x0400130D RID: 4877
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly int dataStartPos;
 
-	// Token: 0x0400130B RID: 4875
+	// Token: 0x0400130E RID: 4878
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int position;
 }

@@ -4,11 +4,11 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000EFF RID: 3839
+// Token: 0x02000F01 RID: 3841
 [Preserve]
 public class XUiC_CharacterFrameWindow : XUiController
 {
-	// Token: 0x060077D5 RID: 30677 RVA: 0x002D4264 File Offset: 0x002D2464
+	// Token: 0x060077FA RID: 30714 RVA: 0x002D5940 File Offset: 0x002D3B40
 	public override void Init()
 	{
 		base.Init();
@@ -35,14 +35,14 @@ public class XUiC_CharacterFrameWindow : XUiController
 		}
 	}
 
-	// Token: 0x060077D6 RID: 30678 RVA: 0x002D436E File Offset: 0x002D256E
+	// Token: 0x060077FB RID: 30715 RVA: 0x002D5A4A File Offset: 0x002D3C4A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnCosmetic_OnPress(XUiController _sender, int _mouseButton)
 	{
 		XUiC_CharacterCosmeticWindowGroup.Open(this.xui, EquipmentSlots.Head);
 	}
 
-	// Token: 0x060077D7 RID: 30679 RVA: 0x002D437C File Offset: 0x002D257C
+	// Token: 0x060077FC RID: 30716 RVA: 0x002D5A58 File Offset: 0x002D3C58
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void coreStatsMovementModeToggle_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -61,7 +61,7 @@ public class XUiC_CharacterFrameWindow : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060077D8 RID: 30680 RVA: 0x002D43D9 File Offset: 0x002D25D9
+	// Token: 0x060077FD RID: 30717 RVA: 0x002D5AB5 File Offset: 0x002D3CB5
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PreviewFrame_OnHover(XUiController _sender, bool _isOver)
 	{
@@ -75,7 +75,7 @@ public class XUiC_CharacterFrameWindow : XUiController
 		this.xui.CalloutWindow.DisableCallouts(XUiC_GamepadCalloutWindow.CalloutType.CharacterPreview);
 	}
 
-	// Token: 0x060077D9 RID: 30681 RVA: 0x002D4418 File Offset: 0x002D2618
+	// Token: 0x060077FE RID: 30718 RVA: 0x002D5AF4 File Offset: 0x002D3CF4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PreviewFrame_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -91,7 +91,7 @@ public class XUiC_CharacterFrameWindow : XUiController
 		}
 	}
 
-	// Token: 0x060077DA RID: 30682 RVA: 0x002D448C File Offset: 0x002D268C
+	// Token: 0x060077FF RID: 30719 RVA: 0x002D5B68 File Offset: 0x002D3D68
 	public override void Update(float _dt)
 	{
 		if (GameManager.Instance == null || GameManager.Instance.World == null)
@@ -209,7 +209,7 @@ public class XUiC_CharacterFrameWindow : XUiController
 		base.Update(_dt);
 	}
 
-	// Token: 0x060077DB RID: 30683 RVA: 0x002D4760 File Offset: 0x002D2960
+	// Token: 0x06007800 RID: 30720 RVA: 0x002D5E3C File Offset: 0x002D403C
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -306,7 +306,7 @@ public class XUiC_CharacterFrameWindow : XUiController
 		XUiM_PlayerEquipment.SlotChanged += this.XUiM_PlayerEquipmentOnSlotChanged;
 	}
 
-	// Token: 0x060077DC RID: 30684 RVA: 0x002D4D65 File Offset: 0x002D2F65
+	// Token: 0x06007801 RID: 30721 RVA: 0x002D6441 File Offset: 0x002D4641
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void XUiM_PlayerEquipmentOnSlotChanged(XUiM_PlayerEquipment _playerEquipment, EquipmentSlots _slot, ItemStack _newStack)
 	{
@@ -322,7 +322,7 @@ public class XUiC_CharacterFrameWindow : XUiController
 		this.tabs.SelectTabByName(_slot.SlotType().ToStringCached<EquipmentSlotType>(), true);
 	}
 
-	// Token: 0x060077DD RID: 30685 RVA: 0x002D4D9F File Offset: 0x002D2F9F
+	// Token: 0x06007802 RID: 30722 RVA: 0x002D647B File Offset: 0x002D467B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void XUiM_PlayerEquipment_HandleRefreshEquipment(XUiM_PlayerEquipment _playerEquipment)
 	{
@@ -333,7 +333,7 @@ public class XUiC_CharacterFrameWindow : XUiController
 		this.MakePreview();
 	}
 
-	// Token: 0x060077DE RID: 30686 RVA: 0x002D4DB0 File Offset: 0x002D2FB0
+	// Token: 0x06007803 RID: 30723 RVA: 0x002D648C File Offset: 0x002D468C
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -355,7 +355,7 @@ public class XUiC_CharacterFrameWindow : XUiController
 		this.xui.CalloutWindow.DisableCallouts(XUiC_GamepadCalloutWindow.CalloutType.CharacterPreview);
 	}
 
-	// Token: 0x060077DF RID: 30687 RVA: 0x002D4E6C File Offset: 0x002D306C
+	// Token: 0x06007804 RID: 30724 RVA: 0x002D6548 File Offset: 0x002D4748
 	public void MakePreview()
 	{
 		if (this.player == null)
@@ -385,7 +385,7 @@ public class XUiC_CharacterFrameWindow : XUiController
 		}
 	}
 
-	// Token: 0x060077E0 RID: 30688 RVA: 0x002D4F74 File Offset: 0x002D3174
+	// Token: 0x06007805 RID: 30725 RVA: 0x002D6650 File Offset: 0x002D4850
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BeginCursorLock()
 	{
@@ -399,14 +399,14 @@ public class XUiC_CharacterFrameWindow : XUiController
 		this.xui.playerUI.CursorController.VirtualCursorHidden = true;
 	}
 
-	// Token: 0x060077E1 RID: 30689 RVA: 0x002D4FDD File Offset: 0x002D31DD
+	// Token: 0x06007806 RID: 30726 RVA: 0x002D66B9 File Offset: 0x002D48B9
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void MaintainCursorLock()
 	{
 		this.xui.playerUI.CursorController.SetScreenPosition(this.lockedCursorPos);
 	}
 
-	// Token: 0x060077E2 RID: 30690 RVA: 0x002D4FFA File Offset: 0x002D31FA
+	// Token: 0x06007807 RID: 30727 RVA: 0x002D66D6 File Offset: 0x002D48D6
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void EndCursorLock()
 	{
@@ -418,7 +418,7 @@ public class XUiC_CharacterFrameWindow : XUiController
 		this.xui.playerUI.CursorController.VirtualCursorHidden = this.prevCursorHidden;
 	}
 
-	// Token: 0x060077E3 RID: 30691 RVA: 0x002D5028 File Offset: 0x002D3228
+	// Token: 0x06007808 RID: 30728 RVA: 0x002D6704 File Offset: 0x002D4904
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -825,7 +825,7 @@ public class XUiC_CharacterFrameWindow : XUiController
 		return base.GetBindingValueInternal(ref _value, _bindingName);
 	}
 
-	// Token: 0x060077E4 RID: 30692 RVA: 0x002D5C44 File Offset: 0x002D3E44
+	// Token: 0x06007809 RID: 30729 RVA: 0x002D7320 File Offset: 0x002D5520
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string GetStatTitle(int _index)
 	{
@@ -840,7 +840,7 @@ public class XUiC_CharacterFrameWindow : XUiController
 		return UIDisplayInfoManager.Current.GetLocalizedName(this.displayInfoEntries[_index].StatType);
 	}
 
-	// Token: 0x060077E5 RID: 30693 RVA: 0x002D5CA8 File Offset: 0x002D3EA8
+	// Token: 0x0600780A RID: 30730 RVA: 0x002D7384 File Offset: 0x002D5584
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string GetStatValue(int _index)
 	{
@@ -852,159 +852,159 @@ public class XUiC_CharacterFrameWindow : XUiController
 		return XUiM_Player.GetStatValue(displayInfoEntry.StatType, this.xui.playerUI.entityPlayer, displayInfoEntry, this.currentMovementTag);
 	}
 
-	// Token: 0x040058BE RID: 22718
+	// Token: 0x040058D3 RID: 22739
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label lblLevel;
 
-	// Token: 0x040058BF RID: 22719
+	// Token: 0x040058D4 RID: 22740
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label lblName;
 
-	// Token: 0x040058C0 RID: 22720
+	// Token: 0x040058D5 RID: 22741
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TabSelector tabs;
 
-	// Token: 0x040058C1 RID: 22721
+	// Token: 0x040058D6 RID: 22742
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Texture textPreview;
 
-	// Token: 0x040058C2 RID: 22722
+	// Token: 0x040058D7 RID: 22743
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly RenderTextureSystem renderTextureSystem = new RenderTextureSystem();
 
-	// Token: 0x040058C3 RID: 22723
+	// Token: 0x040058D8 RID: 22744
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isPreviewDirty;
 
-	// Token: 0x040058C4 RID: 22724
+	// Token: 0x040058D9 RID: 22745
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityPlayer player;
 
-	// Token: 0x040058C5 RID: 22725
+	// Token: 0x040058DA RID: 22746
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<DisplayInfoEntry> displayInfoEntries;
 
-	// Token: 0x040058C6 RID: 22726
+	// Token: 0x040058DB RID: 22747
 	[PublicizedFrom(EAccessModifier.Private)]
 	public FastTags<TagGroup.Global> currentMovementTag = EntityAlive.MovementTagRunning;
 
-	// Token: 0x040058C7 RID: 22727
+	// Token: 0x040058DC RID: 22748
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Transform characterPivot;
 
-	// Token: 0x040058C8 RID: 22728
+	// Token: 0x040058DD RID: 22749
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float DragRotateSpeed = 0.4f;
 
-	// Token: 0x040058C9 RID: 22729
+	// Token: 0x040058DE RID: 22750
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float ControllerRotateSpeed = 200f;
 
-	// Token: 0x040058CA RID: 22730
+	// Token: 0x040058DF RID: 22751
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isMouseOverPreview;
 
-	// Token: 0x040058CB RID: 22731
+	// Token: 0x040058E0 RID: 22752
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isDragging;
 
-	// Token: 0x040058CC RID: 22732
+	// Token: 0x040058E1 RID: 22753
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector2 lastMousePos;
 
-	// Token: 0x040058CD RID: 22733
+	// Token: 0x040058E2 RID: 22754
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float RotationStickDeadzone = 0.15f;
 
-	// Token: 0x040058CE RID: 22734
+	// Token: 0x040058E3 RID: 22755
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const bool InvertRotationStick = true;
 
-	// Token: 0x040058CF RID: 22735
+	// Token: 0x040058E4 RID: 22756
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool cursorLockActive;
 
-	// Token: 0x040058D0 RID: 22736
+	// Token: 0x040058E5 RID: 22757
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector2 lockedCursorPos;
 
-	// Token: 0x040058D1 RID: 22737
+	// Token: 0x040058E6 RID: 22758
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool prevCursorHidden;
 
-	// Token: 0x040058D2 RID: 22738
+	// Token: 0x040058E7 RID: 22759
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController previewFrame;
 
-	// Token: 0x040058D3 RID: 22739
+	// Token: 0x040058E8 RID: 22760
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameObject previewSDCSObj;
 
-	// Token: 0x040058D4 RID: 22740
+	// Token: 0x040058E9 RID: 22761
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SDCSUtils.TransformCatalog transformCatalog;
 
-	// Token: 0x040058D5 RID: 22741
+	// Token: 0x040058EA RID: 22762
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Camera renderCamera;
 
-	// Token: 0x040058D6 RID: 22742
+	// Token: 0x040058EB RID: 22763
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float updateTime;
 
-	// Token: 0x040058D7 RID: 22743
+	// Token: 0x040058EC RID: 22764
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt playerDeathsFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x040058D8 RID: 22744
+	// Token: 0x040058ED RID: 22765
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt playerHealthFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x040058D9 RID: 22745
+	// Token: 0x040058EE RID: 22766
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt playerStaminaFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x040058DA RID: 22746
+	// Token: 0x040058EF RID: 22767
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt playerMaxHealthFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x040058DB RID: 22747
+	// Token: 0x040058F0 RID: 22768
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt playerMaxStaminaFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x040058DC RID: 22748
+	// Token: 0x040058F1 RID: 22769
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterFloat playerFoodFormatter = new CachedStringFormatterFloat("0");
 
-	// Token: 0x040058DD RID: 22749
+	// Token: 0x040058F2 RID: 22770
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterFloat playerWaterFormatter = new CachedStringFormatterFloat("0");
 
-	// Token: 0x040058DE RID: 22750
+	// Token: 0x040058F3 RID: 22771
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt playerFoodMaxFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x040058DF RID: 22751
+	// Token: 0x040058F4 RID: 22772
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt playerWaterMaxFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x040058E0 RID: 22752
+	// Token: 0x040058F5 RID: 22773
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt playerItemsCraftedFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x040058E1 RID: 22753
+	// Token: 0x040058F6 RID: 22774
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt playerPvpKillsFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x040058E2 RID: 22754
+	// Token: 0x040058F7 RID: 22775
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt playerZombieKillsFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x040058E3 RID: 22755
+	// Token: 0x040058F8 RID: 22776
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt playerXpToNextLevelFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x040058E4 RID: 22756
+	// Token: 0x040058F9 RID: 22777
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt playerArmorRatingFormatter = new CachedStringFormatterInt();
 }

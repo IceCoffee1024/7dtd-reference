@@ -3,19 +3,19 @@ using System.Collections.Generic;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x020001E4 RID: 484
+// Token: 0x020001E3 RID: 483
 [Preserve]
 public class ConsoleCmdAIDirectorDebug : ConsoleCmdAbstract
 {
-	// Token: 0x06000ED7 RID: 3799 RVA: 0x000612AC File Offset: 0x0005F4AC
+	// Token: 0x06000EE1 RID: 3809 RVA: 0x00061288 File Offset: 0x0005F488
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "aiddebug" };
 	}
 
-	// Token: 0x17000130 RID: 304
-	// (get) Token: 0x06000ED8 RID: 3800 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x1700012F RID: 303
+	// (get) Token: 0x06000EE2 RID: 3810 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedInMainMenu
 	{
 		get
@@ -24,8 +24,8 @@ public class ConsoleCmdAIDirectorDebug : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x17000131 RID: 305
-	// (get) Token: 0x06000ED9 RID: 3801 RVA: 0x0006064B File Offset: 0x0005E84B
+	// Token: 0x17000130 RID: 304
+	// (get) Token: 0x06000EE3 RID: 3811 RVA: 0x00060627 File Offset: 0x0005E827
 	public override DeviceFlag AllowedDeviceTypes
 	{
 		get
@@ -34,7 +34,7 @@ public class ConsoleCmdAIDirectorDebug : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06000EDA RID: 3802 RVA: 0x000612BC File Offset: 0x0005F4BC
+	// Token: 0x06000EE4 RID: 3812 RVA: 0x00061298 File Offset: 0x0005F498
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		AIDirectorConstants.DebugOutput = !AIDirectorConstants.DebugOutput;
@@ -46,7 +46,7 @@ public class ConsoleCmdAIDirectorDebug : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("AIDirector debug output is OFF.");
 	}
 
-	// Token: 0x06000EDB RID: 3803 RVA: 0x000612F1 File Offset: 0x0005F4F1
+	// Token: 0x06000EE5 RID: 3813 RVA: 0x000612CD File Offset: 0x0005F4CD
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{

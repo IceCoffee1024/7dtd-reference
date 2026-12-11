@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019E9 RID: 6633
+	// Token: 0x020019FB RID: 6651
 	[Preserve]
 	public class ActionModifyCVar : ActionBaseClientAction
 	{
-		// Token: 0x0600CB0E RID: 51982 RVA: 0x004A2E98 File Offset: 0x004A1098
+		// Token: 0x0600CB7E RID: 52094 RVA: 0x004A61A8 File Offset: 0x004A43A8
 		public override void OnClientPerform(Entity target)
 		{
 			EntityAlive entityAlive = target as EntityAlive;
@@ -40,7 +40,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CB0F RID: 51983 RVA: 0x004A2FEB File Offset: 0x004A11EB
+		// Token: 0x0600CB7F RID: 52095 RVA: 0x004A62FB File Offset: 0x004A44FB
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -49,7 +49,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseEnum<ActionModifyCVar.OperationTypes>(ActionModifyCVar.PropOperation, ref this.operationType);
 		}
 
-		// Token: 0x0600CB10 RID: 51984 RVA: 0x004A3027 File Offset: 0x004A1227
+		// Token: 0x0600CB80 RID: 52096 RVA: 0x004A6337 File Offset: 0x004A4537
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -61,45 +61,45 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x0400998A RID: 39306
+		// Token: 0x040099F5 RID: 39413
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string valueText;
 
-		// Token: 0x0400998B RID: 39307
+		// Token: 0x040099F6 RID: 39414
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string cvar = "";
 
-		// Token: 0x0400998C RID: 39308
+		// Token: 0x040099F7 RID: 39415
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public ActionModifyCVar.OperationTypes operationType;
 
-		// Token: 0x0400998D RID: 39309
+		// Token: 0x040099F8 RID: 39416
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropValue = "value";
 
-		// Token: 0x0400998E RID: 39310
+		// Token: 0x040099F9 RID: 39417
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropCvar = "cvar";
 
-		// Token: 0x0400998F RID: 39311
+		// Token: 0x040099FA RID: 39418
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropOperation = "operation";
 
-		// Token: 0x020019EA RID: 6634
+		// Token: 0x020019FC RID: 6652
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public enum OperationTypes
 		{
-			// Token: 0x04009991 RID: 39313
+			// Token: 0x040099FC RID: 39420
 			Set,
-			// Token: 0x04009992 RID: 39314
+			// Token: 0x040099FD RID: 39421
 			Add,
-			// Token: 0x04009993 RID: 39315
+			// Token: 0x040099FE RID: 39422
 			Subtract,
-			// Token: 0x04009994 RID: 39316
+			// Token: 0x040099FF RID: 39423
 			Multiply,
-			// Token: 0x04009995 RID: 39317
+			// Token: 0x04009A00 RID: 39424
 			PercentAdd,
-			// Token: 0x04009996 RID: 39318
+			// Token: 0x04009A01 RID: 39425
 			PercentSubtract
 		}
 	}

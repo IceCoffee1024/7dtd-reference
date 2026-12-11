@@ -4,19 +4,19 @@ using Platform;
 using Twitch;
 using UnityEngine.Scripting;
 
-// Token: 0x020002BC RID: 700
+// Token: 0x020002BB RID: 699
 [Preserve]
 public class ConsoleCmdTwitchCommand : ConsoleCmdAbstract
 {
-	// Token: 0x06001409 RID: 5129 RVA: 0x0007A2BE File Offset: 0x000784BE
+	// Token: 0x06001413 RID: 5139 RVA: 0x0007A346 File Offset: 0x00078546
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "twitch" };
 	}
 
-	// Token: 0x17000224 RID: 548
-	// (get) Token: 0x0600140A RID: 5130 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000223 RID: 547
+	// (get) Token: 0x06001414 RID: 5140 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -25,8 +25,8 @@ public class ConsoleCmdTwitchCommand : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x17000225 RID: 549
-	// (get) Token: 0x0600140B RID: 5131 RVA: 0x0006064B File Offset: 0x0005E84B
+	// Token: 0x17000224 RID: 548
+	// (get) Token: 0x06001415 RID: 5141 RVA: 0x00060627 File Offset: 0x0005E827
 	public override DeviceFlag AllowedDeviceTypes
 	{
 		get
@@ -35,8 +35,8 @@ public class ConsoleCmdTwitchCommand : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x17000226 RID: 550
-	// (get) Token: 0x0600140C RID: 5132 RVA: 0x0006064B File Offset: 0x0005E84B
+	// Token: 0x17000225 RID: 549
+	// (get) Token: 0x06001416 RID: 5142 RVA: 0x00060627 File Offset: 0x0005E827
 	public override DeviceFlag AllowedDeviceTypesClient
 	{
 		get
@@ -45,7 +45,7 @@ public class ConsoleCmdTwitchCommand : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x0600140D RID: 5133 RVA: 0x0007A2D0 File Offset: 0x000784D0
+	// Token: 0x06001417 RID: 5143 RVA: 0x0007A358 File Offset: 0x00078558
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (!TwitchManager.Current.IsReady)
@@ -69,7 +69,7 @@ public class ConsoleCmdTwitchCommand : ConsoleCmdAbstract
 		TwitchManager.Current.HandleConsoleAction(_params);
 	}
 
-	// Token: 0x0600140E RID: 5134 RVA: 0x0007A395 File Offset: 0x00078595
+	// Token: 0x06001418 RID: 5144 RVA: 0x0007A41D File Offset: 0x0007861D
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{

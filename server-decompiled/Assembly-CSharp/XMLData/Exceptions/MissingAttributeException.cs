@@ -2,10 +2,10 @@
 
 namespace XMLData.Exceptions
 {
-	// Token: 0x0200168E RID: 5774
+	// Token: 0x02001693 RID: 5779
 	public class MissingAttributeException : XmlParserException
 	{
-		// Token: 0x0600B4D6 RID: 46294 RVA: 0x0043A1A1 File Offset: 0x004383A1
+		// Token: 0x0600B50F RID: 46351 RVA: 0x0043C98D File Offset: 0x0043AB8D
 		public MissingAttributeException(string _msg, int _line)
 			: base(_msg, _line)
 		{

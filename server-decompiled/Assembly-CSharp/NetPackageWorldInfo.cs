@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine.Scripting;
 
-// Token: 0x02000886 RID: 2182
+// Token: 0x02000887 RID: 2183
 [Preserve]
 public class NetPackageWorldInfo : NetPackage
 {
-	// Token: 0x06003EFC RID: 16124 RVA: 0x0018EB5D File Offset: 0x0018CD5D
+	// Token: 0x06003F1B RID: 16155 RVA: 0x0018F421 File Offset: 0x0018D621
 	public NetPackageWorldInfo Setup(string _gameMode, string _levelName, string _gameName, string _guid, PersistentPlayerList _playerList, ulong _ticks, bool _fixedSizeCC, bool _firstTimeJoin)
 	{
 		this.gameMode = _gameMode;
@@ -21,8 +21,8 @@ public class NetPackageWorldInfo : NetPackage
 		return this;
 	}
 
-	// Token: 0x170006BC RID: 1724
-	// (get) Token: 0x06003EFD RID: 16125 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x170006BB RID: 1723
+	// (get) Token: 0x06003F1C RID: 16156 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -31,7 +31,7 @@ public class NetPackageWorldInfo : NetPackage
 		}
 	}
 
-	// Token: 0x06003EFE RID: 16126 RVA: 0x0018EBA0 File Offset: 0x0018CDA0
+	// Token: 0x06003F1D RID: 16157 RVA: 0x0018F464 File Offset: 0x0018D664
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.gameMode = _reader.ReadString();
@@ -53,7 +53,7 @@ public class NetPackageWorldInfo : NetPackage
 		NetPackageWorldInfo.worldDataSize = _reader.ReadInt64();
 	}
 
-	// Token: 0x06003EFF RID: 16127 RVA: 0x0018EC60 File Offset: 0x0018CE60
+	// Token: 0x06003F1E RID: 16158 RVA: 0x0018F524 File Offset: 0x0018D724
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -74,13 +74,13 @@ public class NetPackageWorldInfo : NetPackage
 		_writer.Write(NetPackageWorldInfo.worldDataSize);
 	}
 
-	// Token: 0x06003F00 RID: 16128 RVA: 0x0018ED00 File Offset: 0x0018CF00
+	// Token: 0x06003F1F RID: 16159 RVA: 0x0018F5C4 File Offset: 0x0018D7C4
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		_callbacks.WorldInfo(this.gameMode, this.levelName, this.gameName, this.guid, this.ppList, this.ticks, this.fixedSizeCC, this.firstTimeJoin, this.worldFileHashes, NetPackageWorldInfo.worldDataSize);
 	}
 
-	// Token: 0x06003F01 RID: 16129 RVA: 0x0018ED50 File Offset: 0x0018CF50
+	// Token: 0x06003F20 RID: 16160 RVA: 0x0018F614 File Offset: 0x0018D814
 	public static void PrepareWorldHashes()
 	{
 		NetPackageWorldInfo.worldHashesData = null;
@@ -117,47 +117,47 @@ public class NetPackageWorldInfo : NetPackage
 		}
 	}
 
-	// Token: 0x04003339 RID: 13113
+	// Token: 0x0400334B RID: 13131
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string gameMode;
 
-	// Token: 0x0400333A RID: 13114
+	// Token: 0x0400334C RID: 13132
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string levelName;
 
-	// Token: 0x0400333B RID: 13115
+	// Token: 0x0400334D RID: 13133
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string gameName;
 
-	// Token: 0x0400333C RID: 13116
+	// Token: 0x0400334E RID: 13134
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string guid;
 
-	// Token: 0x0400333D RID: 13117
+	// Token: 0x0400334F RID: 13135
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PersistentPlayerList ppList;
 
-	// Token: 0x0400333E RID: 13118
+	// Token: 0x04003350 RID: 13136
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ulong ticks;
 
-	// Token: 0x0400333F RID: 13119
+	// Token: 0x04003351 RID: 13137
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool fixedSizeCC;
 
-	// Token: 0x04003340 RID: 13120
+	// Token: 0x04003352 RID: 13138
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool firstTimeJoin;
 
-	// Token: 0x04003341 RID: 13121
+	// Token: 0x04003353 RID: 13139
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<string, uint> worldFileHashes;
 
-	// Token: 0x04003342 RID: 13122
+	// Token: 0x04003354 RID: 13140
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static byte[] worldHashesData;
 
-	// Token: 0x04003343 RID: 13123
+	// Token: 0x04003355 RID: 13141
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static long worldDataSize;
 }

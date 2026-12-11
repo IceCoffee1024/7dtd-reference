@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020009FC RID: 2556
+// Token: 0x020009FE RID: 2558
 public class SharedQuestEntry
 {
-	// Token: 0x1700082D RID: 2093
-	// (get) Token: 0x06004BA1 RID: 19361 RVA: 0x001D885F File Offset: 0x001D6A5F
+	// Token: 0x1700082C RID: 2092
+	// (get) Token: 0x06004BC3 RID: 19395 RVA: 0x001D93A7 File Offset: 0x001D75A7
 	public QuestClass QuestClass
 	{
 		get
@@ -14,7 +14,7 @@ public class SharedQuestEntry
 		}
 	}
 
-	// Token: 0x06004BA2 RID: 19362 RVA: 0x001D886C File Offset: 0x001D6A6C
+	// Token: 0x06004BC4 RID: 19396 RVA: 0x001D93B4 File Offset: 0x001D75B4
 	public SharedQuestEntry(string questUniqueId, int questCode, string questID, string poiName, Vector3 position, Vector3 size, Vector3 returnPos, int sharedByPlayerID, int questGiverID, QuestJournal questJournal, Quest quest)
 	{
 		this.QuestUniqueId = questUniqueId;
@@ -38,39 +38,39 @@ public class SharedQuestEntry
 		this.Quest.DataVariables.TryAdd("POINameKey", poiName);
 	}
 
-	// Token: 0x06004BA3 RID: 19363 RVA: 0x001D897C File Offset: 0x001D6B7C
+	// Token: 0x06004BC5 RID: 19397 RVA: 0x001D94C4 File Offset: 0x001D76C4
 	public SharedQuestEntry Clone()
 	{
 		return new SharedQuestEntry(this.QuestUniqueId, this.QuestCode, this.QuestID, this.POIName, this.Position, this.Size, this.ReturnPos, this.SharedByPlayerID, this.QuestGiverID, this.Quest.OwnerJournal, this.Quest);
 	}
 
-	// Token: 0x04003BB8 RID: 15288
+	// Token: 0x04003BCB RID: 15307
 	public string QuestUniqueId;
 
-	// Token: 0x04003BB9 RID: 15289
+	// Token: 0x04003BCC RID: 15308
 	public int QuestCode;
 
-	// Token: 0x04003BBA RID: 15290
+	// Token: 0x04003BCD RID: 15309
 	public string QuestID;
 
-	// Token: 0x04003BBB RID: 15291
+	// Token: 0x04003BCE RID: 15310
 	public string POIName;
 
-	// Token: 0x04003BBC RID: 15292
+	// Token: 0x04003BCF RID: 15311
 	public Vector3 Position;
 
-	// Token: 0x04003BBD RID: 15293
+	// Token: 0x04003BD0 RID: 15312
 	public Vector3 Size;
 
-	// Token: 0x04003BBE RID: 15294
+	// Token: 0x04003BD1 RID: 15313
 	public Vector3 ReturnPos;
 
-	// Token: 0x04003BBF RID: 15295
+	// Token: 0x04003BD2 RID: 15314
 	public int SharedByPlayerID = -1;
 
-	// Token: 0x04003BC0 RID: 15296
+	// Token: 0x04003BD3 RID: 15315
 	public int QuestGiverID = -1;
 
-	// Token: 0x04003BC1 RID: 15297
+	// Token: 0x04003BD4 RID: 15316
 	public Quest Quest;
 }

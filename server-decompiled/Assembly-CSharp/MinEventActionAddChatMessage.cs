@@ -6,7 +6,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class MinEventActionAddChatMessage : MinEventActionTargetedBase
 {
-	// Token: 0x06003775 RID: 14197 RVA: 0x0016D728 File Offset: 0x0016B928
+	// Token: 0x06003790 RID: 14224 RVA: 0x0016DE50 File Offset: 0x0016C050
 	public override void Execute(MinEventParams _params)
 	{
 		for (int i = 0; i < this.targets.Count; i++)
@@ -19,13 +19,13 @@ public class MinEventActionAddChatMessage : MinEventActionTargetedBase
 		}
 	}
 
-	// Token: 0x06003776 RID: 14198 RVA: 0x0016D77F File Offset: 0x0016B97F
+	// Token: 0x06003791 RID: 14225 RVA: 0x0016DEA7 File Offset: 0x0016C0A7
 	public override bool CanExecute(MinEventTypes _eventType, MinEventParams _params)
 	{
 		return base.CanExecute(_eventType, _params) && this.message != null;
 	}
 
-	// Token: 0x06003777 RID: 14199 RVA: 0x0016D798 File Offset: 0x0016B998
+	// Token: 0x06003792 RID: 14226 RVA: 0x0016DEC0 File Offset: 0x0016C0C0
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -52,7 +52,7 @@ public class MinEventActionAddChatMessage : MinEventActionTargetedBase
 		return flag;
 	}
 
-	// Token: 0x04002CBF RID: 11455
+	// Token: 0x04002CCD RID: 11469
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string message;
 }

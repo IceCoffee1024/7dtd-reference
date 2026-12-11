@@ -1,5 +1,5 @@
 ﻿using System;
 
-// Token: 0x02000C99 RID: 3225
-// (Invoke) Token: 0x0600622C RID: 25132
+// Token: 0x02000C9A RID: 3226
+// (Invoke) Token: 0x0600624D RID: 25165
 public delegate void XUiEvent_FuelStackChanged();

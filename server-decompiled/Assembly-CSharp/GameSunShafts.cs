@@ -8,7 +8,7 @@ using UnityStandardAssets.ImageEffects;
 [AddComponentMenu("Image Effects/Rendering/Game Sun Shafts")]
 public class GameSunShafts : PostEffectsBase
 {
-	// Token: 0x06000224 RID: 548 RVA: 0x00011DB4 File Offset: 0x0000FFB4
+	// Token: 0x06000223 RID: 547 RVA: 0x00011BE8 File Offset: 0x0000FDE8
 	public override bool CheckResources()
 	{
 		base.CheckSupport(this.useDepthTexture);
@@ -21,7 +21,7 @@ public class GameSunShafts : PostEffectsBase
 		return this.isSupported;
 	}
 
-	// Token: 0x06000225 RID: 549 RVA: 0x00011E14 File Offset: 0x00010014
+	// Token: 0x06000224 RID: 548 RVA: 0x00011C48 File Offset: 0x0000FE48
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnRenderImage(RenderTexture source, RenderTexture destination)
 	{

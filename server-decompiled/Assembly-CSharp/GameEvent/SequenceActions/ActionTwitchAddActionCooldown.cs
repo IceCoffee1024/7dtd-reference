@@ -5,11 +5,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A56 RID: 6742
+	// Token: 0x02001A68 RID: 6760
 	[Preserve]
 	public class ActionTwitchAddActionCooldown : ActionBaseClientAction
 	{
-		// Token: 0x0600CD18 RID: 52504 RVA: 0x004AC438 File Offset: 0x004AA638
+		// Token: 0x0600CD88 RID: 52616 RVA: 0x004AF770 File Offset: 0x004AD970
 		public override bool CanPerform(Entity target)
 		{
 			EntityPlayer entityPlayer = target as EntityPlayer;
@@ -20,7 +20,7 @@ namespace GameEvent.SequenceActions
 			return base.CanPerform(target);
 		}
 
-		// Token: 0x0600CD19 RID: 52505 RVA: 0x004AC484 File Offset: 0x004AA684
+		// Token: 0x0600CD89 RID: 52617 RVA: 0x004AF7BC File Offset: 0x004AD9BC
 		public override void OnClientPerform(Entity target)
 		{
 			TwitchManager twitchManager = TwitchManager.Current;
@@ -77,7 +77,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CD1A RID: 52506 RVA: 0x004AC5D8 File Offset: 0x004AA7D8
+		// Token: 0x0600CD8A RID: 52618 RVA: 0x004AF910 File Offset: 0x004ADB10
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -86,7 +86,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseEnum<ActionTwitchAddActionCooldown.SearchTypes>(ActionTwitchAddActionCooldown.PropSearchType, ref this.searchType);
 		}
 
-		// Token: 0x0600CD1B RID: 52507 RVA: 0x004AC614 File Offset: 0x004AA814
+		// Token: 0x0600CD8B RID: 52619 RVA: 0x004AF94C File Offset: 0x004ADB4C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -98,36 +98,36 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009B8E RID: 39822
+		// Token: 0x04009BF9 RID: 39929
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float cooldownTime = 5f;
 
-		// Token: 0x04009B8F RID: 39823
+		// Token: 0x04009BFA RID: 39930
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string twitchActions = "";
 
-		// Token: 0x04009B90 RID: 39824
+		// Token: 0x04009BFB RID: 39931
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public ActionTwitchAddActionCooldown.SearchTypes searchType;
 
-		// Token: 0x04009B91 RID: 39825
+		// Token: 0x04009BFC RID: 39932
 		public static string PropTime = "time";
 
-		// Token: 0x04009B92 RID: 39826
+		// Token: 0x04009BFD RID: 39933
 		public static string PropTwitchActions = "action_name";
 
-		// Token: 0x04009B93 RID: 39827
+		// Token: 0x04009BFE RID: 39934
 		public static string PropSearchType = "search_type";
 
-		// Token: 0x02001A57 RID: 6743
+		// Token: 0x02001A69 RID: 6761
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public enum SearchTypes
 		{
-			// Token: 0x04009B95 RID: 39829
+			// Token: 0x04009C00 RID: 39936
 			Name,
-			// Token: 0x04009B96 RID: 39830
+			// Token: 0x04009C01 RID: 39937
 			Positive,
-			// Token: 0x04009B97 RID: 39831
+			// Token: 0x04009C02 RID: 39938
 			Negative
 		}
 	}

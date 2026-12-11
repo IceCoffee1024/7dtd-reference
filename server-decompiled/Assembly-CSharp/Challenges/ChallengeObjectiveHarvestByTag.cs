@@ -4,12 +4,12 @@ using UnityEngine.Scripting;
 
 namespace Challenges
 {
-	// Token: 0x02001962 RID: 6498
+	// Token: 0x02001974 RID: 6516
 	[Preserve]
 	public class ChallengeObjectiveHarvestByTag : ChallengeBaseTrackedItemObjective
 	{
-		// Token: 0x1700195C RID: 6492
-		// (get) Token: 0x0600C830 RID: 51248 RVA: 0x00132DA5 File Offset: 0x00130FA5
+		// Token: 0x17001972 RID: 6514
+		// (get) Token: 0x0600C8A0 RID: 51360 RVA: 0x001332FD File Offset: 0x001314FD
 		public override ChallengeObjectiveType ObjectiveType
 		{
 			get
@@ -18,8 +18,8 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x1700195D RID: 6493
-		// (get) Token: 0x0600C831 RID: 51249 RVA: 0x0049489F File Offset: 0x00492A9F
+		// Token: 0x17001973 RID: 6515
+		// (get) Token: 0x0600C8A1 RID: 51361 RVA: 0x00497B7B File Offset: 0x00495D7B
 		public override string DescriptionText
 		{
 			get
@@ -28,21 +28,21 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C832 RID: 51250 RVA: 0x004948C9 File Offset: 0x00492AC9
+		// Token: 0x0600C8A2 RID: 51362 RVA: 0x00497BA5 File Offset: 0x00495DA5
 		public override void Init()
 		{
 			this.harvestTags = FastTags<TagGroup.Global>.Parse(this.harvestTag);
 			this.expectedHeldClass = ItemClass.GetItemClass(this.heldItemClassID, false);
 		}
 
-		// Token: 0x0600C833 RID: 51251 RVA: 0x004948EE File Offset: 0x00492AEE
+		// Token: 0x0600C8A3 RID: 51363 RVA: 0x00497BCA File Offset: 0x00495DCA
 		public override void HandleOnCreated()
 		{
 			base.HandleOnCreated();
 			this.CreateRequirements();
 		}
 
-		// Token: 0x0600C834 RID: 51252 RVA: 0x004948FC File Offset: 0x00492AFC
+		// Token: 0x0600C8A4 RID: 51364 RVA: 0x00497BD8 File Offset: 0x00495DD8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void CreateRequirements()
 		{
@@ -57,7 +57,7 @@ namespace Challenges
 			this.Owner.SetRequirementGroup(new RequirementObjectiveGroupHold(this.heldItemClassID));
 		}
 
-		// Token: 0x0600C835 RID: 51253 RVA: 0x00494928 File Offset: 0x00492B28
+		// Token: 0x0600C8A5 RID: 51365 RVA: 0x00497C04 File Offset: 0x00495E04
 		public override void HandleAddHooks()
 		{
 			QuestEventManager.Current.HarvestItem -= this.Current_HarvestItem;
@@ -77,13 +77,13 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C836 RID: 51254 RVA: 0x004949FE File Offset: 0x00492BFE
+		// Token: 0x0600C8A6 RID: 51366 RVA: 0x00497CDA File Offset: 0x00495EDA
 		public override void HandleRemoveHooks()
 		{
 			QuestEventManager.Current.HarvestItem -= this.Current_HarvestItem;
 		}
 
-		// Token: 0x0600C837 RID: 51255 RVA: 0x00494A18 File Offset: 0x00492C18
+		// Token: 0x0600C8A7 RID: 51367 RVA: 0x00497CF4 File Offset: 0x00495EF4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Current_HarvestItem(ItemValue held, ItemStack stack, BlockValue bv)
 		{
@@ -116,7 +116,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C838 RID: 51256 RVA: 0x00494B00 File Offset: 0x00492D00
+		// Token: 0x0600C8A8 RID: 51368 RVA: 0x00497DDC File Offset: 0x00495FDC
 		public override void HandleTrackingStarted()
 		{
 			base.HandleTrackingStarted();
@@ -128,7 +128,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C839 RID: 51257 RVA: 0x00493779 File Offset: 0x00491979
+		// Token: 0x0600C8A9 RID: 51369 RVA: 0x00496A55 File Offset: 0x00494C55
 		public override void HandleTrackingEnded()
 		{
 			base.HandleTrackingEnded();
@@ -139,7 +139,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C83A RID: 51258 RVA: 0x00494B50 File Offset: 0x00492D50
+		// Token: 0x0600C8AA RID: 51370 RVA: 0x00497E2C File Offset: 0x0049602C
 		public override void ParseElement(XElement e)
 		{
 			base.ParseElement(e);
@@ -177,7 +177,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C83B RID: 51259 RVA: 0x00494CC4 File Offset: 0x00492EC4
+		// Token: 0x0600C8AB RID: 51371 RVA: 0x00497FA0 File Offset: 0x004961A0
 		public override BaseChallengeObjective Clone()
 		{
 			return new ChallengeObjectiveHarvestByTag
@@ -198,39 +198,39 @@ namespace Challenges
 			};
 		}
 
-		// Token: 0x040096FC RID: 38652
+		// Token: 0x04009767 RID: 38759
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ItemClass expectedHeldClass;
 
-		// Token: 0x040096FD RID: 38653
+		// Token: 0x04009768 RID: 38760
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string heldItemClassID = "";
 
-		// Token: 0x040096FE RID: 38654
+		// Token: 0x04009769 RID: 38761
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool isBlock = true;
 
-		// Token: 0x040096FF RID: 38655
+		// Token: 0x0400976A RID: 38762
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool requireHeld;
 
-		// Token: 0x04009700 RID: 38656
+		// Token: 0x0400976B RID: 38763
 		[PublicizedFrom(EAccessModifier.Private)]
 		public FastTags<TagGroup.Global> blockTag = FastTags<TagGroup.Global>.none;
 
-		// Token: 0x04009701 RID: 38657
+		// Token: 0x0400976C RID: 38764
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string harvestTag = "";
 
-		// Token: 0x04009702 RID: 38658
+		// Token: 0x0400976D RID: 38765
 		[PublicizedFrom(EAccessModifier.Private)]
 		public FastTags<TagGroup.Global> harvestTags = FastTags<TagGroup.Global>.none;
 
-		// Token: 0x04009703 RID: 38659
+		// Token: 0x0400976E RID: 38766
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string targetName = "";
 
-		// Token: 0x04009704 RID: 38660
+		// Token: 0x0400976F RID: 38767
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string overrideNavObject = "";
 	}

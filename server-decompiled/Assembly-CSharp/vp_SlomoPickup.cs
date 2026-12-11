@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x0200161A RID: 5658
+// Token: 0x0200161F RID: 5663
 public class vp_SlomoPickup : vp_Pickup
 {
-	// Token: 0x0600AFF9 RID: 45049 RVA: 0x0041A4B0 File Offset: 0x004186B0
+	// Token: 0x0600B032 RID: 45106 RVA: 0x0041CC90 File Offset: 0x0041AE90
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Update()
 	{
@@ -33,7 +33,7 @@ public class vp_SlomoPickup : vp_Pickup
 		}
 	}
 
-	// Token: 0x0600AFFA RID: 45050 RVA: 0x0041A558 File Offset: 0x00418758
+	// Token: 0x0600B033 RID: 45107 RVA: 0x0041CD38 File Offset: 0x0041AF38
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool TryGive(vp_FPPlayerEventHandler player)
 	{
@@ -41,7 +41,7 @@ public class vp_SlomoPickup : vp_Pickup
 		return !this.m_Depleted && Time.timeScale == 1f;
 	}
 
-	// Token: 0x04008373 RID: 33651
+	// Token: 0x04008397 RID: 33687
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public vp_FPPlayerEventHandler m_Player;

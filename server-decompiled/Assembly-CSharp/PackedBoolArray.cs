@@ -1,12 +1,12 @@
 ﻿using System;
 using System.IO;
 
-// Token: 0x0200149E RID: 5278
+// Token: 0x020014A3 RID: 5283
 public class PackedBoolArray
 {
-	// Token: 0x170013A0 RID: 5024
-	// (get) Token: 0x0600A50B RID: 42251 RVA: 0x003D9AE0 File Offset: 0x003D7CE0
-	// (set) Token: 0x0600A50C RID: 42252 RVA: 0x003D9AE8 File Offset: 0x003D7CE8
+	// Token: 0x170013A6 RID: 5030
+	// (get) Token: 0x0600A544 RID: 42308 RVA: 0x003DC16C File Offset: 0x003DA36C
+	// (set) Token: 0x0600A545 RID: 42309 RVA: 0x003DC174 File Offset: 0x003DA374
 	public int Length
 	{
 		get
@@ -56,8 +56,8 @@ public class PackedBoolArray
 		}
 	}
 
-	// Token: 0x170013A1 RID: 5025
-	// (get) Token: 0x0600A50D RID: 42253 RVA: 0x003D9BB6 File Offset: 0x003D7DB6
+	// Token: 0x170013A7 RID: 5031
+	// (get) Token: 0x0600A546 RID: 42310 RVA: 0x003DC242 File Offset: 0x003DA442
 	public int ByteSize
 	{
 		get
@@ -66,7 +66,7 @@ public class PackedBoolArray
 		}
 	}
 
-	// Token: 0x170013A2 RID: 5026
+	// Token: 0x170013A8 RID: 5032
 	public bool this[int _i]
 	{
 		get
@@ -90,13 +90,13 @@ public class PackedBoolArray
 		}
 	}
 
-	// Token: 0x0600A510 RID: 42256 RVA: 0x003D9C35 File Offset: 0x003D7E35
+	// Token: 0x0600A549 RID: 42313 RVA: 0x003DC2C1 File Offset: 0x003DA4C1
 	public PackedBoolArray(int _length = 0)
 	{
 		this.Length = _length;
 	}
 
-	// Token: 0x0600A511 RID: 42257 RVA: 0x003D9C44 File Offset: 0x003D7E44
+	// Token: 0x0600A54A RID: 42314 RVA: 0x003DC2D0 File Offset: 0x003DA4D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void validateIndex(int _i)
 	{
@@ -110,7 +110,7 @@ public class PackedBoolArray
 		}
 	}
 
-	// Token: 0x0600A512 RID: 42258 RVA: 0x003D9C98 File Offset: 0x003D7E98
+	// Token: 0x0600A54B RID: 42315 RVA: 0x003DC324 File Offset: 0x003DA524
 	public PackedBoolArray Clone()
 	{
 		PackedBoolArray packedBoolArray = new PackedBoolArray(this.Length);
@@ -121,7 +121,7 @@ public class PackedBoolArray
 		return packedBoolArray;
 	}
 
-	// Token: 0x0600A513 RID: 42259 RVA: 0x003D9CD8 File Offset: 0x003D7ED8
+	// Token: 0x0600A54C RID: 42316 RVA: 0x003DC364 File Offset: 0x003DA564
 	public void CopyFrom(PackedBoolArray _other)
 	{
 		this.Length = _other.Length;
@@ -131,7 +131,7 @@ public class PackedBoolArray
 		}
 	}
 
-	// Token: 0x0600A514 RID: 42260 RVA: 0x003D9D06 File Offset: 0x003D7F06
+	// Token: 0x0600A54D RID: 42317 RVA: 0x003DC392 File Offset: 0x003DA592
 	public void Write(Stream _targetStream)
 	{
 		StreamUtils.Write7BitEncodedInt(_targetStream, this.Length);
@@ -141,7 +141,7 @@ public class PackedBoolArray
 		}
 	}
 
-	// Token: 0x0600A515 RID: 42261 RVA: 0x003D9D30 File Offset: 0x003D7F30
+	// Token: 0x0600A54E RID: 42318 RVA: 0x003DC3BC File Offset: 0x003DA5BC
 	public void Write(BinaryWriter _targetWriter)
 	{
 		StreamUtils.Write7BitEncodedInt(_targetWriter.BaseStream, this.Length);
@@ -151,7 +151,7 @@ public class PackedBoolArray
 		}
 	}
 
-	// Token: 0x0600A516 RID: 42262 RVA: 0x003D9D58 File Offset: 0x003D7F58
+	// Token: 0x0600A54F RID: 42319 RVA: 0x003DC3E4 File Offset: 0x003DA5E4
 	public void Write(PooledBinaryWriter _targetWriter)
 	{
 		_targetWriter.Write7BitEncodedInt(this.Length);
@@ -161,7 +161,7 @@ public class PackedBoolArray
 		}
 	}
 
-	// Token: 0x0600A517 RID: 42263 RVA: 0x003D9D7B File Offset: 0x003D7F7B
+	// Token: 0x0600A550 RID: 42320 RVA: 0x003DC407 File Offset: 0x003DA607
 	public void Read(Stream _sourceStream)
 	{
 		this.Length = StreamUtils.Read7BitEncodedInt(_sourceStream);
@@ -171,7 +171,7 @@ public class PackedBoolArray
 		}
 	}
 
-	// Token: 0x0600A518 RID: 42264 RVA: 0x003D9DA6 File Offset: 0x003D7FA6
+	// Token: 0x0600A551 RID: 42321 RVA: 0x003DC432 File Offset: 0x003DA632
 	public void Read(BinaryReader _sourceReader)
 	{
 		this.Length = StreamUtils.Read7BitEncodedInt(_sourceReader.BaseStream);
@@ -181,7 +181,7 @@ public class PackedBoolArray
 		}
 	}
 
-	// Token: 0x0600A519 RID: 42265 RVA: 0x003D9DD6 File Offset: 0x003D7FD6
+	// Token: 0x0600A552 RID: 42322 RVA: 0x003DC462 File Offset: 0x003DA662
 	public void Read(PooledBinaryReader _sourceReader)
 	{
 		this.Length = _sourceReader.Read7BitEncodedInt();
@@ -191,14 +191,14 @@ public class PackedBoolArray
 		}
 	}
 
-	// Token: 0x0600A51A RID: 42266 RVA: 0x003D9E01 File Offset: 0x003D8001
+	// Token: 0x0600A553 RID: 42323 RVA: 0x003DC48D File Offset: 0x003DA68D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int calcArraySize(int _length)
 	{
 		return (_length + 7) / 8;
 	}
 
-	// Token: 0x0600A51B RID: 42267 RVA: 0x003D9E08 File Offset: 0x003D8008
+	// Token: 0x0600A554 RID: 42324 RVA: 0x003DC494 File Offset: 0x003DA694
 	public void Clear()
 	{
 		for (int i = 0; i < this.ByteSize; i++)
@@ -207,11 +207,11 @@ public class PackedBoolArray
 		}
 	}
 
-	// Token: 0x04007B6E RID: 31598
+	// Token: 0x04007B92 RID: 31634
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int length;
 
-	// Token: 0x04007B6F RID: 31599
+	// Token: 0x04007B93 RID: 31635
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte[] data;
 }

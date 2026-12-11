@@ -6,10 +6,10 @@ using System.Threading.Tasks;
 using Unity.Profiling;
 using UnityEngine.Profiling;
 
-// Token: 0x020014D5 RID: 5333
+// Token: 0x020014DA RID: 5338
 public sealed class SingleThreadTaskScheduler : TaskScheduler, IDisposable
 {
-	// Token: 0x0600A6B7 RID: 42679 RVA: 0x003E1450 File Offset: 0x003DF650
+	// Token: 0x0600A6F0 RID: 42736 RVA: 0x003E3BCC File Offset: 0x003E1DCC
 	public SingleThreadTaskScheduler(string threadGroupName, string threadName)
 	{
 		this.m_threadGroupName = threadGroupName;
@@ -25,7 +25,7 @@ public sealed class SingleThreadTaskScheduler : TaskScheduler, IDisposable
 		this.m_taskThread.Start();
 	}
 
-	// Token: 0x0600A6B8 RID: 42680 RVA: 0x003E14E8 File Offset: 0x003DF6E8
+	// Token: 0x0600A6F1 RID: 42737 RVA: 0x003E3C64 File Offset: 0x003E1E64
 	public void Dispose()
 	{
 		this.m_taskFactory = null;
@@ -60,8 +60,8 @@ public sealed class SingleThreadTaskScheduler : TaskScheduler, IDisposable
 		this.m_waitHandle = null;
 	}
 
-	// Token: 0x170013D2 RID: 5074
-	// (get) Token: 0x0600A6B9 RID: 42681 RVA: 0x003E156E File Offset: 0x003DF76E
+	// Token: 0x170013D8 RID: 5080
+	// (get) Token: 0x0600A6F2 RID: 42738 RVA: 0x003E3CEA File Offset: 0x003E1EEA
 	public Thread Thread
 	{
 		get
@@ -70,8 +70,8 @@ public sealed class SingleThreadTaskScheduler : TaskScheduler, IDisposable
 		}
 	}
 
-	// Token: 0x170013D3 RID: 5075
-	// (get) Token: 0x0600A6BA RID: 42682 RVA: 0x003E1576 File Offset: 0x003DF776
+	// Token: 0x170013D9 RID: 5081
+	// (get) Token: 0x0600A6F3 RID: 42739 RVA: 0x003E3CF2 File Offset: 0x003E1EF2
 	public TaskFactory Factory
 	{
 		get
@@ -80,8 +80,8 @@ public sealed class SingleThreadTaskScheduler : TaskScheduler, IDisposable
 		}
 	}
 
-	// Token: 0x170013D4 RID: 5076
-	// (get) Token: 0x0600A6BB RID: 42683 RVA: 0x003E157E File Offset: 0x003DF77E
+	// Token: 0x170013DA RID: 5082
+	// (get) Token: 0x0600A6F4 RID: 42740 RVA: 0x003E3CFA File Offset: 0x003E1EFA
 	public bool IsCurrentThread
 	{
 		get
@@ -90,7 +90,7 @@ public sealed class SingleThreadTaskScheduler : TaskScheduler, IDisposable
 		}
 	}
 
-	// Token: 0x0600A6BC RID: 42684 RVA: 0x003E158D File Offset: 0x003DF78D
+	// Token: 0x0600A6F5 RID: 42741 RVA: 0x003E3D09 File Offset: 0x003E1F09
 	public Task ExecuteNoWait(Action task)
 	{
 		if (!this.IsCurrentThread)
@@ -101,7 +101,7 @@ public sealed class SingleThreadTaskScheduler : TaskScheduler, IDisposable
 		return Task.CompletedTask;
 	}
 
-	// Token: 0x0600A6BD RID: 42685 RVA: 0x003E15AF File Offset: 0x003DF7AF
+	// Token: 0x0600A6F6 RID: 42742 RVA: 0x003E3D2B File Offset: 0x003E1F2B
 	public Task<T> ExecuteNoWait<T>(Func<T> task)
 	{
 		if (!this.IsCurrentThread)
@@ -111,7 +111,7 @@ public sealed class SingleThreadTaskScheduler : TaskScheduler, IDisposable
 		return Task.FromResult<T>(task());
 	}
 
-	// Token: 0x0600A6BE RID: 42686 RVA: 0x003E15D1 File Offset: 0x003DF7D1
+	// Token: 0x0600A6F7 RID: 42743 RVA: 0x003E3D4D File Offset: 0x003E1F4D
 	public void ExecuteAndWait(Action task)
 	{
 		if (this.IsCurrentThread)
@@ -122,7 +122,7 @@ public sealed class SingleThreadTaskScheduler : TaskScheduler, IDisposable
 		this.m_taskFactory.StartNew(task).Wait();
 	}
 
-	// Token: 0x0600A6BF RID: 42687 RVA: 0x003E15F3 File Offset: 0x003DF7F3
+	// Token: 0x0600A6F8 RID: 42744 RVA: 0x003E3D6F File Offset: 0x003E1F6F
 	public T ExecuteAndWait<T>(Func<T> task)
 	{
 		if (!this.IsCurrentThread)
@@ -132,7 +132,7 @@ public sealed class SingleThreadTaskScheduler : TaskScheduler, IDisposable
 		return task();
 	}
 
-	// Token: 0x0600A6C0 RID: 42688 RVA: 0x003E1618 File Offset: 0x003DF818
+	// Token: 0x0600A6F9 RID: 42745 RVA: 0x003E3D94 File Offset: 0x003E1F94
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TaskThread()
 	{
@@ -168,8 +168,8 @@ public sealed class SingleThreadTaskScheduler : TaskScheduler, IDisposable
 		}
 	}
 
-	// Token: 0x170013D5 RID: 5077
-	// (get) Token: 0x0600A6C1 RID: 42689 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170013DB RID: 5083
+	// (get) Token: 0x0600A6FA RID: 42746 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override int MaximumConcurrencyLevel
 	{
 		get
@@ -178,14 +178,14 @@ public sealed class SingleThreadTaskScheduler : TaskScheduler, IDisposable
 		}
 	}
 
-	// Token: 0x0600A6C2 RID: 42690 RVA: 0x003E16E8 File Offset: 0x003DF8E8
+	// Token: 0x0600A6FB RID: 42747 RVA: 0x003E3E64 File Offset: 0x003E2064
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool TryExecuteTaskInline(Task task, bool taskWasPreviouslyQueued)
 	{
 		return Thread.CurrentThread == this.m_taskThread && (!taskWasPreviouslyQueued || this.TryDequeue(task)) && base.TryExecuteTask(task);
 	}
 
-	// Token: 0x0600A6C3 RID: 42691 RVA: 0x003E1710 File Offset: 0x003DF910
+	// Token: 0x0600A6FC RID: 42748 RVA: 0x003E3E8C File Offset: 0x003E208C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void QueueTask(Task task)
 	{
@@ -197,7 +197,7 @@ public sealed class SingleThreadTaskScheduler : TaskScheduler, IDisposable
 		}
 	}
 
-	// Token: 0x0600A6C4 RID: 42692 RVA: 0x003E1764 File Offset: 0x003DF964
+	// Token: 0x0600A6FD RID: 42749 RVA: 0x003E3EE0 File Offset: 0x003E20E0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool TryDequeue(Task task)
 	{
@@ -210,7 +210,7 @@ public sealed class SingleThreadTaskScheduler : TaskScheduler, IDisposable
 		return flag2;
 	}
 
-	// Token: 0x0600A6C5 RID: 42693 RVA: 0x003E17AC File Offset: 0x003DF9AC
+	// Token: 0x0600A6FE RID: 42750 RVA: 0x003E3F28 File Offset: 0x003E2128
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override IEnumerable<Task> GetScheduledTasks()
 	{
@@ -235,7 +235,7 @@ public sealed class SingleThreadTaskScheduler : TaskScheduler, IDisposable
 		return tasks;
 	}
 
-	// Token: 0x0600A6C7 RID: 42695 RVA: 0x003E183C File Offset: 0x003DFA3C
+	// Token: 0x0600A700 RID: 42752 RVA: 0x003E3FB8 File Offset: 0x003E21B8
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void <TaskThread>g__ProcessTasks|24_0()
@@ -271,51 +271,51 @@ public sealed class SingleThreadTaskScheduler : TaskScheduler, IDisposable
 		}
 	}
 
-	// Token: 0x04007C36 RID: 31798
+	// Token: 0x04007C5A RID: 31834
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ProfilerMarker s_ProcessTasksMarker = new ProfilerMarker("SingleThreadTaskScheduler.ProcessTasks");
 
-	// Token: 0x04007C37 RID: 31799
+	// Token: 0x04007C5B RID: 31835
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ProfilerMarker s_WaitForTasksMarker = new ProfilerMarker("SingleThreadTaskScheduler.WaitForTasks");
 
-	// Token: 0x04007C38 RID: 31800
+	// Token: 0x04007C5C RID: 31836
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ProfilerMarker s_TryGetTaskMarker = new ProfilerMarker("SingleThreadTaskScheduler.TryGetTask");
 
-	// Token: 0x04007C39 RID: 31801
+	// Token: 0x04007C5D RID: 31837
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ProfilerMarker s_ExecuteTaskMarker = new ProfilerMarker("SingleThreadTaskScheduler.ExecuteTask");
 
-	// Token: 0x04007C3A RID: 31802
+	// Token: 0x04007C5E RID: 31838
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly string m_threadGroupName;
 
-	// Token: 0x04007C3B RID: 31803
+	// Token: 0x04007C5F RID: 31839
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly string m_threadName;
 
-	// Token: 0x04007C3C RID: 31804
+	// Token: 0x04007C60 RID: 31840
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly LinkedList<Task> m_tasks = new LinkedList<Task>();
 
-	// Token: 0x04007C3D RID: 31805
+	// Token: 0x04007C61 RID: 31841
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool m_running;
 
-	// Token: 0x04007C3E RID: 31806
+	// Token: 0x04007C62 RID: 31842
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Thread m_taskThread;
 
-	// Token: 0x04007C3F RID: 31807
+	// Token: 0x04007C63 RID: 31843
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AutoResetEvent m_waitHandle = new AutoResetEvent(false);
 
-	// Token: 0x04007C40 RID: 31808
+	// Token: 0x04007C64 RID: 31844
 	[PublicizedFrom(EAccessModifier.Private)]
 	public CancellationTokenSource m_taskCancellationSource;
 
-	// Token: 0x04007C41 RID: 31809
+	// Token: 0x04007C65 RID: 31845
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TaskFactory m_taskFactory;
 }

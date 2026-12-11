@@ -1,16 +1,16 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020010F7 RID: 4343
+// Token: 0x020010F9 RID: 4345
 [Preserve]
 public class XUiC_WorkstationToolGrid : XUiC_WorkstationGrid
 {
 	// Token: 0x140000E1 RID: 225
-	// (add) Token: 0x060089E5 RID: 35301 RVA: 0x0034B31C File Offset: 0x0034951C
-	// (remove) Token: 0x060089E6 RID: 35302 RVA: 0x0034B354 File Offset: 0x00349554
+	// (add) Token: 0x06008A0B RID: 35339 RVA: 0x0034CC5C File Offset: 0x0034AE5C
+	// (remove) Token: 0x06008A0C RID: 35340 RVA: 0x0034CC94 File Offset: 0x0034AE94
 	public event XuiEvent_WorkstationItemsChanged OnWorkstationToolsChanged;
 
-	// Token: 0x060089E7 RID: 35303 RVA: 0x0034B38C File Offset: 0x0034958C
+	// Token: 0x06008A0D RID: 35341 RVA: 0x0034CCCC File Offset: 0x0034AECC
 	public override void Init()
 	{
 		base.Init();
@@ -30,7 +30,7 @@ public class XUiC_WorkstationToolGrid : XUiC_WorkstationGrid
 		}
 	}
 
-	// Token: 0x060089E8 RID: 35304 RVA: 0x0034B41C File Offset: 0x0034961C
+	// Token: 0x06008A0E RID: 35342 RVA: 0x0034CD5C File Offset: 0x0034AF5C
 	public override bool HasRequirement(Recipe recipe)
 	{
 		if (recipe == null)
@@ -52,7 +52,7 @@ public class XUiC_WorkstationToolGrid : XUiC_WorkstationGrid
 		return false;
 	}
 
-	// Token: 0x060089E9 RID: 35305 RVA: 0x0034B468 File Offset: 0x00349668
+	// Token: 0x06008A0F RID: 35343 RVA: 0x0034CDA8 File Offset: 0x0034AFA8
 	public void SetToolLocks(bool locked)
 	{
 		if (locked != this.isLocked)
@@ -65,7 +65,7 @@ public class XUiC_WorkstationToolGrid : XUiC_WorkstationGrid
 		}
 	}
 
-	// Token: 0x060089EA RID: 35306 RVA: 0x0034B4A6 File Offset: 0x003496A6
+	// Token: 0x06008A10 RID: 35344 RVA: 0x0034CDE6 File Offset: 0x0034AFE6
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void UpdateBackend(ItemStack[] stackList)
 	{
@@ -74,7 +74,7 @@ public class XUiC_WorkstationToolGrid : XUiC_WorkstationGrid
 		this.windowGroup.Controller.SetAllChildrenDirty();
 	}
 
-	// Token: 0x060089EB RID: 35307 RVA: 0x0034B4CC File Offset: 0x003496CC
+	// Token: 0x06008A11 RID: 35345 RVA: 0x0034CE0C File Offset: 0x0034B00C
 	public override bool ParseAttribute(string name, string value)
 	{
 		bool flag = base.ParseAttribute(name, value);
@@ -97,7 +97,7 @@ public class XUiC_WorkstationToolGrid : XUiC_WorkstationGrid
 		return flag;
 	}
 
-	// Token: 0x060089EC RID: 35308 RVA: 0x0034B520 File Offset: 0x00349720
+	// Token: 0x06008A12 RID: 35346 RVA: 0x0034CE60 File Offset: 0x0034B060
 	public bool TryAddTool(ItemClass newItemClass, ItemStack newItemStack)
 	{
 		if (!this.requiredToolsOnly || this.isLocked)
@@ -116,7 +116,7 @@ public class XUiC_WorkstationToolGrid : XUiC_WorkstationGrid
 		return newItemStack.count == 0;
 	}
 
-	// Token: 0x060089ED RID: 35309 RVA: 0x0034B577 File Offset: 0x00349777
+	// Token: 0x06008A13 RID: 35347 RVA: 0x0034CEB7 File Offset: 0x0034B0B7
 	public override void HandleSlotChangedEvent(int slotNumber, ItemStack stack)
 	{
 		base.HandleSlotChangedEvent(slotNumber, stack);
@@ -126,29 +126,29 @@ public class XUiC_WorkstationToolGrid : XUiC_WorkstationGrid
 		}
 	}
 
-	// Token: 0x060089EE RID: 35310 RVA: 0x0034B594 File Offset: 0x00349794
+	// Token: 0x06008A14 RID: 35348 RVA: 0x0034CED4 File Offset: 0x0034B0D4
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.xui.CurrentWorkstationToolGrid = this;
 	}
 
-	// Token: 0x060089EF RID: 35311 RVA: 0x0034B5A8 File Offset: 0x003497A8
+	// Token: 0x06008A15 RID: 35349 RVA: 0x0034CEE8 File Offset: 0x0034B0E8
 	public override void OnClose()
 	{
 		base.OnClose();
 		this.xui.CurrentWorkstationToolGrid = null;
 	}
 
-	// Token: 0x0400668F RID: 26255
+	// Token: 0x040066A4 RID: 26276
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isLocked;
 
-	// Token: 0x04006690 RID: 26256
+	// Token: 0x040066A5 RID: 26277
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string requiredTools = "";
 
-	// Token: 0x04006691 RID: 26257
+	// Token: 0x040066A6 RID: 26278
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool requiredToolsOnly;
 }

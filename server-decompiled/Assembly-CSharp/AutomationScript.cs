@@ -12,7 +12,7 @@ using UnityEngine;
 [Serializable]
 public class AutomationScript
 {
-	// Token: 0x0600028C RID: 652 RVA: 0x00014538 File Offset: 0x00012738
+	// Token: 0x0600028B RID: 651 RVA: 0x0001436C File Offset: 0x0001256C
 	public string ResolveSessionDir()
 	{
 		if (!string.IsNullOrEmpty(this.defaultSessionDir))
@@ -30,13 +30,13 @@ public class AutomationScript
 		});
 	}
 
-	// Token: 0x0600028D RID: 653 RVA: 0x000145AC File Offset: 0x000127AC
+	// Token: 0x0600028C RID: 652 RVA: 0x000143E0 File Offset: 0x000125E0
 	public int CountStepsOfType(AutomationStep.StepType stepType)
 	{
 		return this.steps.Count<AutomationStep>((AutomationStep s) => s.type == stepType);
 	}
 
-	// Token: 0x0600028E RID: 654 RVA: 0x000145E0 File Offset: 0x000127E0
+	// Token: 0x0600028D RID: 653 RVA: 0x00014414 File Offset: 0x00012614
 	public string Validate()
 	{
 		if (this.steps.Count == 0)
@@ -101,7 +101,7 @@ public class AutomationScript
 		return null;
 	}
 
-	// Token: 0x0600028F RID: 655 RVA: 0x00014790 File Offset: 0x00012990
+	// Token: 0x0600028E RID: 654 RVA: 0x000145C4 File Offset: 0x000127C4
 	public string Describe()
 	{
 		StringBuilder stringBuilder = new StringBuilder();
@@ -113,7 +113,7 @@ public class AutomationScript
 		return stringBuilder.ToString().TrimEnd();
 	}
 
-	// Token: 0x06000290 RID: 656 RVA: 0x00014804 File Offset: 0x00012A04
+	// Token: 0x0600028F RID: 655 RVA: 0x00014638 File Offset: 0x00012838
 	public static string GetScriptsDirectory()
 	{
 		string text = AutomationRunner.GetAutomationDataPath() + "Scripts";
@@ -124,20 +124,20 @@ public class AutomationScript
 		return text;
 	}
 
-	// Token: 0x06000291 RID: 657 RVA: 0x00014831 File Offset: 0x00012A31
+	// Token: 0x06000290 RID: 656 RVA: 0x00014665 File Offset: 0x00012865
 	public void SaveToFile(string scriptName = null)
 	{
 		Log.Error("[AutomationScript] Disabled for this build type.");
 	}
 
-	// Token: 0x06000292 RID: 658 RVA: 0x0001483D File Offset: 0x00012A3D
+	// Token: 0x06000291 RID: 657 RVA: 0x00014671 File Offset: 0x00012871
 	public static AutomationScript LoadFromFile(string scriptName)
 	{
 		Log.Error("[AutomationRunner] Disabled for this build type.");
 		return null;
 	}
 
-	// Token: 0x06000293 RID: 659 RVA: 0x0001484C File Offset: 0x00012A4C
+	// Token: 0x06000292 RID: 658 RVA: 0x00014680 File Offset: 0x00012880
 	public static List<string> ListSavedScripts()
 	{
 		return (from n in Directory.GetFiles(AutomationScript.GetScriptsDirectory(), "*.json").Select<string, string>(new Func<string, string>(Path.GetFileNameWithoutExtension))
@@ -171,7 +171,7 @@ public class AutomationScript
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class Vector3Converter : JsonConverter<Vector3>
 	{
-		// Token: 0x06000296 RID: 662 RVA: 0x00014900 File Offset: 0x00012B00
+		// Token: 0x06000295 RID: 661 RVA: 0x00014734 File Offset: 0x00012934
 		public override void WriteJson(JsonWriter writer, Vector3 value, JsonSerializer serializer)
 		{
 			writer.WriteStartObject();
@@ -184,7 +184,7 @@ public class AutomationScript
 			writer.WriteEndObject();
 		}
 
-		// Token: 0x06000297 RID: 663 RVA: 0x00014960 File Offset: 0x00012B60
+		// Token: 0x06000296 RID: 662 RVA: 0x00014794 File Offset: 0x00012994
 		public override Vector3 ReadJson(JsonReader reader, Type objectType, Vector3 existingValue, bool hasExistingValue, JsonSerializer serializer)
 		{
 			JObject jobject = JObject.Load(reader);

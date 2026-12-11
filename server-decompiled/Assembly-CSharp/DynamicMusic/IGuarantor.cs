@@ -2,11 +2,11 @@
 
 namespace DynamicMusic
 {
-	// Token: 0x02001AD1 RID: 6865
+	// Token: 0x02001AE3 RID: 6883
 	public interface IGuarantor
 	{
-		// Token: 0x17001A07 RID: 6663
-		// (get) Token: 0x0600CF50 RID: 53072
+		// Token: 0x17001A1D RID: 6685
+		// (get) Token: 0x0600CFC0 RID: 53184
 		bool IsPlayGuaranteed { get; }
 	}
 }

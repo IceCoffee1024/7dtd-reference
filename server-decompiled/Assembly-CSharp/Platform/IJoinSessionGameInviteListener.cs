@@ -4,20 +4,20 @@ using System.Runtime.CompilerServices;
 
 namespace Platform
 {
-	// Token: 0x02001BCA RID: 7114
+	// Token: 0x02001BDC RID: 7132
 	public interface IJoinSessionGameInviteListener
 	{
-		// Token: 0x0600D48D RID: 54413
+		// Token: 0x0600D4FE RID: 54526
 		void Init(IPlatform _owner);
 
-		// Token: 0x0600D48E RID: 54414
+		// Token: 0x0600D4FF RID: 54527
 		[return: TupleElementNames(new string[] { "invite", "password" })]
 		ValueTuple<string, string> TakePendingInvite();
 
-		// Token: 0x0600D48F RID: 54415
+		// Token: 0x0600D500 RID: 54528
 		IEnumerator ConnectToInvite(string _invite, string _password = null, Action<bool> _onFinished = null);
 
-		// Token: 0x0600D490 RID: 54416
+		// Token: 0x0600D501 RID: 54529
 		string GetListenerIdentifier();
 	}
 }

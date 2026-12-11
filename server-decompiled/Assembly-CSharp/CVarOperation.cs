@@ -1,22 +1,22 @@
 ﻿using System;
 
-// Token: 0x02000669 RID: 1641
+// Token: 0x02000668 RID: 1640
 public enum CVarOperation
 {
-	// Token: 0x04002B01 RID: 11009
+	// Token: 0x04002B0B RID: 11019
 	set,
-	// Token: 0x04002B02 RID: 11010
+	// Token: 0x04002B0C RID: 11020
 	setvalue,
-	// Token: 0x04002B03 RID: 11011
+	// Token: 0x04002B0D RID: 11021
 	add,
-	// Token: 0x04002B04 RID: 11012
+	// Token: 0x04002B0E RID: 11022
 	subtract,
-	// Token: 0x04002B05 RID: 11013
+	// Token: 0x04002B0F RID: 11023
 	multiply,
-	// Token: 0x04002B06 RID: 11014
+	// Token: 0x04002B10 RID: 11024
 	divide,
-	// Token: 0x04002B07 RID: 11015
+	// Token: 0x04002B11 RID: 11025
 	percentadd,
-	// Token: 0x04002B08 RID: 11016
+	// Token: 0x04002B12 RID: 11026
 	percentsubtract
 }

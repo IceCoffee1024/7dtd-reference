@@ -5,19 +5,19 @@ using UnityEngine;
 // Token: 0x0200003D RID: 61
 public abstract class UIItemSlot : MonoBehaviour
 {
-	// Token: 0x17000018 RID: 24
-	// (get) Token: 0x06000162 RID: 354
+	// Token: 0x17000017 RID: 23
+	// (get) Token: 0x06000161 RID: 353
 	public abstract InvGameItem observedItem
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
 		get;
 	}
 
-	// Token: 0x06000163 RID: 355
+	// Token: 0x06000162 RID: 354
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public abstract InvGameItem Replace(InvGameItem item);
 
-	// Token: 0x06000164 RID: 356 RVA: 0x0000ED88 File Offset: 0x0000CF88
+	// Token: 0x06000163 RID: 355 RVA: 0x0000EBBC File Offset: 0x0000CDBC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnTooltip(bool show)
 	{
@@ -79,7 +79,7 @@ public abstract class UIItemSlot : MonoBehaviour
 		UITooltip.Hide();
 	}
 
-	// Token: 0x06000165 RID: 357 RVA: 0x0000EF12 File Offset: 0x0000D112
+	// Token: 0x06000164 RID: 356 RVA: 0x0000ED46 File Offset: 0x0000CF46
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnClick()
 	{
@@ -99,7 +99,7 @@ public abstract class UIItemSlot : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06000166 RID: 358 RVA: 0x0000EF50 File Offset: 0x0000D150
+	// Token: 0x06000165 RID: 357 RVA: 0x0000ED84 File Offset: 0x0000CF84
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDrag(Vector2 delta)
 	{
@@ -112,7 +112,7 @@ public abstract class UIItemSlot : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06000167 RID: 359 RVA: 0x0000EF8C File Offset: 0x0000D18C
+	// Token: 0x06000166 RID: 358 RVA: 0x0000EDC0 File Offset: 0x0000CFC0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDrop(GameObject go)
 	{
@@ -133,7 +133,7 @@ public abstract class UIItemSlot : MonoBehaviour
 		this.UpdateCursor();
 	}
 
-	// Token: 0x06000168 RID: 360 RVA: 0x0000EFE4 File Offset: 0x0000D1E4
+	// Token: 0x06000167 RID: 359 RVA: 0x0000EE18 File Offset: 0x0000D018
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateCursor()
 	{
@@ -145,7 +145,7 @@ public abstract class UIItemSlot : MonoBehaviour
 		UICursor.Clear();
 	}
 
-	// Token: 0x06000169 RID: 361 RVA: 0x0000F034 File Offset: 0x0000D234
+	// Token: 0x06000168 RID: 360 RVA: 0x0000EE68 File Offset: 0x0000D068
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -184,7 +184,7 @@ public abstract class UIItemSlot : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600016A RID: 362 RVA: 0x0000F14C File Offset: 0x0000D34C
+	// Token: 0x06000169 RID: 361 RVA: 0x0000EF80 File Offset: 0x0000D180
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public UIItemSlot()
 	{

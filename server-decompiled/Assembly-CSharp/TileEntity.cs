@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
-// Token: 0x02000C82 RID: 3202
+// Token: 0x02000C83 RID: 3203
 public abstract class TileEntity : ITileEntity, ILockTarget, IHasWorldAddress
 {
-	// Token: 0x060060A2 RID: 24738 RVA: 0x002669B1 File Offset: 0x00264BB1
+	// Token: 0x060060C3 RID: 24771 RVA: 0x00267D2D File Offset: 0x00265F2D
 	public bool UseLocalVersioning()
 	{
 		if (this.readVersion == -1)
@@ -17,7 +17,7 @@ public abstract class TileEntity : ITileEntity, ILockTarget, IHasWorldAddress
 		return this.readVersion >= 18;
 	}
 
-	// Token: 0x060060A3 RID: 24739 RVA: 0x002669D5 File Offset: 0x00264BD5
+	// Token: 0x060060C4 RID: 24772 RVA: 0x00267D51 File Offset: 0x00265F51
 	public int GetLegacyForkVersion()
 	{
 		if (this.readVersion == -1)
@@ -27,9 +27,9 @@ public abstract class TileEntity : ITileEntity, ILockTarget, IHasWorldAddress
 		return this.readVersion;
 	}
 
-	// Token: 0x170009F2 RID: 2546
-	// (get) Token: 0x060060A4 RID: 24740 RVA: 0x002669F0 File Offset: 0x00264BF0
-	// (set) Token: 0x060060A5 RID: 24741 RVA: 0x002669F8 File Offset: 0x00264BF8
+	// Token: 0x170009F3 RID: 2547
+	// (get) Token: 0x060060C5 RID: 24773 RVA: 0x00267D6C File Offset: 0x00265F6C
+	// (set) Token: 0x060060C6 RID: 24774 RVA: 0x00267D74 File Offset: 0x00265F74
 	public Vector3i localChunkPos
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -44,8 +44,8 @@ public abstract class TileEntity : ITileEntity, ILockTarget, IHasWorldAddress
 		}
 	}
 
-	// Token: 0x170009F3 RID: 2547
-	// (get) Token: 0x060060A6 RID: 24742 RVA: 0x00266A07 File Offset: 0x00264C07
+	// Token: 0x170009F4 RID: 2548
+	// (get) Token: 0x060060C7 RID: 24775 RVA: 0x00267D83 File Offset: 0x00265F83
 	public BlockValue blockValue
 	{
 		get
@@ -54,8 +54,8 @@ public abstract class TileEntity : ITileEntity, ILockTarget, IHasWorldAddress
 		}
 	}
 
-	// Token: 0x170009F4 RID: 2548
-	// (get) Token: 0x060060A7 RID: 24743 RVA: 0x00266A1A File Offset: 0x00264C1A
+	// Token: 0x170009F5 RID: 2549
+	// (get) Token: 0x060060C8 RID: 24776 RVA: 0x00267D96 File Offset: 0x00265F96
 	public Block block
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -65,18 +65,18 @@ public abstract class TileEntity : ITileEntity, ILockTarget, IHasWorldAddress
 		}
 	}
 
-	// Token: 0x170009F5 RID: 2549
-	// (get) Token: 0x060060A8 RID: 24744 RVA: 0x00266A4E File Offset: 0x00264C4E
-	// (set) Token: 0x060060A9 RID: 24745 RVA: 0x00266A56 File Offset: 0x00264C56
+	// Token: 0x170009F6 RID: 2550
+	// (get) Token: 0x060060C9 RID: 24777 RVA: 0x00267DCA File Offset: 0x00265FCA
+	// (set) Token: 0x060060CA RID: 24778 RVA: 0x00267DD2 File Offset: 0x00265FD2
 	public bool IsRemoving { get; set; }
 
 	// Token: 0x14000087 RID: 135
-	// (add) Token: 0x060060AA RID: 24746 RVA: 0x00266A60 File Offset: 0x00264C60
-	// (remove) Token: 0x060060AB RID: 24747 RVA: 0x00266A98 File Offset: 0x00264C98
+	// (add) Token: 0x060060CB RID: 24779 RVA: 0x00267DDC File Offset: 0x00265FDC
+	// (remove) Token: 0x060060CC RID: 24780 RVA: 0x00267E14 File Offset: 0x00266014
 	public event XUiEvent_TileEntityDestroyed Destroyed;
 
-	// Token: 0x170009F6 RID: 2550
-	// (get) Token: 0x060060AC RID: 24748 RVA: 0x00266ACD File Offset: 0x00264CCD
+	// Token: 0x170009F7 RID: 2551
+	// (get) Token: 0x060060CD RID: 24781 RVA: 0x00267E49 File Offset: 0x00266049
 	public List<ITileEntityChangedListener> listeners
 	{
 		get
@@ -85,8 +85,8 @@ public abstract class TileEntity : ITileEntity, ILockTarget, IHasWorldAddress
 		}
 	}
 
-	// Token: 0x170009F7 RID: 2551
-	// (get) Token: 0x060060AD RID: 24749 RVA: 0x00266AD5 File Offset: 0x00264CD5
+	// Token: 0x170009F8 RID: 2552
+	// (get) Token: 0x060060CE RID: 24782 RVA: 0x00267E51 File Offset: 0x00266051
 	public bool bWaitingForServerResponse
 	{
 		get
@@ -95,38 +95,38 @@ public abstract class TileEntity : ITileEntity, ILockTarget, IHasWorldAddress
 		}
 	}
 
-	// Token: 0x060060AE RID: 24750 RVA: 0x00266AE7 File Offset: 0x00264CE7
+	// Token: 0x060060CF RID: 24783 RVA: 0x00267E63 File Offset: 0x00266063
 	public TileEntity(Chunk _chunk)
 	{
 		this.chunk = _chunk;
 	}
 
-	// Token: 0x060060AF RID: 24751 RVA: 0x00266B13 File Offset: 0x00264D13
+	// Token: 0x060060D0 RID: 24784 RVA: 0x00267E8F File Offset: 0x0026608F
 	public virtual TileEntity Clone()
 	{
 		throw new NotImplementedException("Clone() not implemented yet");
 	}
 
-	// Token: 0x060060B0 RID: 24752 RVA: 0x00266B1F File Offset: 0x00264D1F
+	// Token: 0x060060D1 RID: 24785 RVA: 0x00267E9B File Offset: 0x0026609B
 	public virtual void CopyFrom(TileEntity _other)
 	{
 		throw new NotImplementedException("CopyFrom() not implemented yet");
 	}
 
-	// Token: 0x060060B1 RID: 24753 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060060D2 RID: 24786 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void UpdateTick(World world)
 	{
 	}
 
-	// Token: 0x060060B2 RID: 24754
+	// Token: 0x060060D3 RID: 24787
 	public abstract TileEntityType GetTileEntityType();
 
-	// Token: 0x060060B3 RID: 24755 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060060D4 RID: 24788 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void OnSetLocalChunkPosition()
 	{
 	}
 
-	// Token: 0x060060B4 RID: 24756 RVA: 0x00266B2C File Offset: 0x00264D2C
+	// Token: 0x060060D5 RID: 24789 RVA: 0x00267EA8 File Offset: 0x002660A8
 	public Vector3i ToWorldPos()
 	{
 		if (this.chunk != null)
@@ -136,7 +136,7 @@ public abstract class TileEntity : ITileEntity, ILockTarget, IHasWorldAddress
 		return Vector3i.zero;
 	}
 
-	// Token: 0x060060B5 RID: 24757 RVA: 0x00266B84 File Offset: 0x00264D84
+	// Token: 0x060060D6 RID: 24790 RVA: 0x00267F00 File Offset: 0x00266100
 	public Vector3 ToWorldCenterPos()
 	{
 		if (this.chunk != null)
@@ -169,19 +169,19 @@ public abstract class TileEntity : ITileEntity, ILockTarget, IHasWorldAddress
 		return Vector3.zero;
 	}
 
-	// Token: 0x060060B6 RID: 24758 RVA: 0x00266CC3 File Offset: 0x00264EC3
+	// Token: 0x060060D7 RID: 24791 RVA: 0x0026803F File Offset: 0x0026623F
 	public Chunk GetChunk()
 	{
 		return this.chunk;
 	}
 
-	// Token: 0x060060B7 RID: 24759 RVA: 0x00266CCB File Offset: 0x00264ECB
+	// Token: 0x060060D8 RID: 24792 RVA: 0x00268047 File Offset: 0x00266247
 	public void SetChunk(Chunk _chunk)
 	{
 		this.chunk = _chunk;
 	}
 
-	// Token: 0x060060B8 RID: 24760 RVA: 0x00266CD4 File Offset: 0x00264ED4
+	// Token: 0x060060D9 RID: 24793 RVA: 0x00268050 File Offset: 0x00266250
 	public static TileEntity InstantiateFromRead(PooledBinaryReader _br, StreamModeRead _eStreamMode, TileEntityType _type, Chunk _chunk, int[] _blockIdMapping, Func<int, int, int, BlockValue> _getBlock)
 	{
 		TileEntity tileEntity;
@@ -241,7 +241,7 @@ public abstract class TileEntity : ITileEntity, ILockTarget, IHasWorldAddress
 		return tileEntity;
 	}
 
-	// Token: 0x060060B9 RID: 24761 RVA: 0x00266DFC File Offset: 0x00264FFC
+	// Token: 0x060060DA RID: 24794 RVA: 0x00268178 File Offset: 0x00266378
 	public virtual void read(PooledBinaryReader _br, StreamModeRead _eStreamMode)
 	{
 		if (_eStreamMode == StreamModeRead.Persistency)
@@ -265,7 +265,7 @@ public abstract class TileEntity : ITileEntity, ILockTarget, IHasWorldAddress
 		}
 	}
 
-	// Token: 0x060060BA RID: 24762 RVA: 0x00266E69 File Offset: 0x00265069
+	// Token: 0x060060DB RID: 24795 RVA: 0x002681E5 File Offset: 0x002663E5
 	public virtual void write(PooledBinaryWriter _bw, StreamModeWrite _eStreamMode)
 	{
 		if (_eStreamMode == StreamModeWrite.Persistency)
@@ -278,46 +278,46 @@ public abstract class TileEntity : ITileEntity, ILockTarget, IHasWorldAddress
 		StreamUtils.Write(_bw, this.chunkPos);
 	}
 
-	// Token: 0x060060BB RID: 24763 RVA: 0x00266E9C File Offset: 0x0026509C
+	// Token: 0x060060DC RID: 24796 RVA: 0x00268218 File Offset: 0x00266418
 	public override string ToString()
 	{
 		return string.Format("[TE] " + this.GetTileEntityType().ToStringCached<TileEntityType>() + "/" + this.ToWorldPos().ToString(), Array.Empty<object>());
 	}
 
-	// Token: 0x060060BC RID: 24764 RVA: 0x00266EE1 File Offset: 0x002650E1
+	// Token: 0x060060DD RID: 24797 RVA: 0x0026825D File Offset: 0x0026645D
 	public virtual void OnRemove(World world)
 	{
 		this.OnDestroy();
 	}
 
-	// Token: 0x060060BD RID: 24765 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060060DE RID: 24798 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void OnLoad()
 	{
 	}
 
-	// Token: 0x060060BE RID: 24766 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060060DF RID: 24799 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void OnUnload(World world)
 	{
 	}
 
-	// Token: 0x060060BF RID: 24767 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060060E0 RID: 24800 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void OnReadComplete()
 	{
 	}
 
-	// Token: 0x060060C0 RID: 24768 RVA: 0x00266EE9 File Offset: 0x002650E9
+	// Token: 0x060060E1 RID: 24801 RVA: 0x00268265 File Offset: 0x00266465
 	public void SetDisableModifiedCheck(bool _b)
 	{
 		this.bDisableModifiedCheck = _b;
 	}
 
-	// Token: 0x060060C1 RID: 24769 RVA: 0x00266EF2 File Offset: 0x002650F2
+	// Token: 0x060060E2 RID: 24802 RVA: 0x0026826E File Offset: 0x0026646E
 	public void SetModified()
 	{
 		this.setModified();
 	}
 
-	// Token: 0x060060C2 RID: 24770 RVA: 0x00266EFA File Offset: 0x002650FA
+	// Token: 0x060060E3 RID: 24803 RVA: 0x00268276 File Offset: 0x00266476
 	public void SetChunkModified()
 	{
 		if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer && this.chunk != null)
@@ -326,20 +326,20 @@ public abstract class TileEntity : ITileEntity, ILockTarget, IHasWorldAddress
 		}
 	}
 
-	// Token: 0x060060C3 RID: 24771 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x060060E4 RID: 24804 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public virtual bool IsActive(World world)
 	{
 		return true;
 	}
 
-	// Token: 0x060060C4 RID: 24772 RVA: 0x00266F1C File Offset: 0x0026511C
+	// Token: 0x060060E5 RID: 24805 RVA: 0x00268298 File Offset: 0x00266498
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool IsByWater(World _world, Vector3i _blockPos)
 	{
 		return _world.IsWater(_blockPos.x, _blockPos.y + 1, _blockPos.z) | _world.IsWater(_blockPos.x + 1, _blockPos.y, _blockPos.z) | _world.IsWater(_blockPos.x - 1, _blockPos.y, _blockPos.z) | _world.IsWater(_blockPos.x, _blockPos.y, _blockPos.z + 1) | _world.IsWater(_blockPos.x, _blockPos.y, _blockPos.z - 1);
 	}
 
-	// Token: 0x060060C5 RID: 24773 RVA: 0x00266FB0 File Offset: 0x002651B0
+	// Token: 0x060060E6 RID: 24806 RVA: 0x0026832C File Offset: 0x0026652C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void emitHeatMapEvent(World world, EnumAIDirectorChunkEvent eventType)
 	{
@@ -360,7 +360,7 @@ public abstract class TileEntity : ITileEntity, ILockTarget, IHasWorldAddress
 		}
 	}
 
-	// Token: 0x060060C6 RID: 24774 RVA: 0x0026703C File Offset: 0x0026523C
+	// Token: 0x060060E7 RID: 24807 RVA: 0x002683B8 File Offset: 0x002665B8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void setModified()
 	{
@@ -399,19 +399,19 @@ public abstract class TileEntity : ITileEntity, ILockTarget, IHasWorldAddress
 		}
 	}
 
-	// Token: 0x060060C7 RID: 24775 RVA: 0x00267140 File Offset: 0x00265340
+	// Token: 0x060060E8 RID: 24808 RVA: 0x002684BC File Offset: 0x002666BC
 	public override int GetHashCode()
 	{
 		return this.ToWorldPos().GetHashCode() & int.MaxValue;
 	}
 
-	// Token: 0x060060C8 RID: 24776 RVA: 0x0020BCDA File Offset: 0x00209EDA
+	// Token: 0x060060E9 RID: 24809 RVA: 0x0020C7EA File Offset: 0x0020A9EA
 	public override bool Equals(object obj)
 	{
 		return base.Equals(obj) && obj.GetHashCode() == this.GetHashCode();
 	}
 
-	// Token: 0x060060C9 RID: 24777 RVA: 0x00267168 File Offset: 0x00265368
+	// Token: 0x060060EA RID: 24810 RVA: 0x002684E4 File Offset: 0x002666E4
 	public void NotifyListeners()
 	{
 		for (int i = 0; i < this.listeners.Count; i++)
@@ -420,69 +420,69 @@ public abstract class TileEntity : ITileEntity, ILockTarget, IHasWorldAddress
 		}
 	}
 
-	// Token: 0x060060CA RID: 24778 RVA: 0x0026719D File Offset: 0x0026539D
+	// Token: 0x060060EB RID: 24811 RVA: 0x00268519 File Offset: 0x00266719
 	public virtual void UpgradeDowngradeFrom(TileEntity _other)
 	{
 		_other.OnDestroy();
 	}
 
-	// Token: 0x060060CB RID: 24779 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060060EC RID: 24812 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void ReplacedBy(BlockValue _bvOld, BlockValue _bvNew, TileEntity _teNew)
 	{
 	}
 
-	// Token: 0x060060CC RID: 24780 RVA: 0x002671A5 File Offset: 0x002653A5
+	// Token: 0x060060ED RID: 24813 RVA: 0x00268521 File Offset: 0x00266721
 	public virtual void SetUserAccessing(bool _bUserAccessing)
 	{
 		this.bUserAccessing = _bUserAccessing;
 	}
 
-	// Token: 0x060060CD RID: 24781 RVA: 0x002671AE File Offset: 0x002653AE
+	// Token: 0x060060EE RID: 24814 RVA: 0x0026852A File Offset: 0x0026672A
 	public bool IsUserAccessing()
 	{
 		return this.bUserAccessing;
 	}
 
-	// Token: 0x060060CE RID: 24782 RVA: 0x002671B6 File Offset: 0x002653B6
+	// Token: 0x060060EF RID: 24815 RVA: 0x00268532 File Offset: 0x00266732
 	public virtual WorldAddress GetAddress()
 	{
 		return WorldAddress.CreateForTileEntity(this.ToWorldPos());
 	}
 
-	// Token: 0x060060CF RID: 24783 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x060060F0 RID: 24816 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public virtual bool IsSharedLock(ushort _channel)
 	{
 		return false;
 	}
 
-	// Token: 0x060060D0 RID: 24784 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060060F1 RID: 24817 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void OnLockRequestLocal(PooledBinaryWriter _bwLocalContext, ushort _channel)
 	{
 	}
 
-	// Token: 0x060060D1 RID: 24785 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x060060F2 RID: 24818 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public virtual bool OnLockRequestServer(int _lockingPlayerID, PooledBinaryReader _brLocalContext, ushort _channel)
 	{
 		return true;
 	}
 
-	// Token: 0x060060D2 RID: 24786 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060060F3 RID: 24819 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void OnLockResponseServer(int _lockingPlayerID, PooledBinaryWriter _bwServerContext, ushort _channel)
 	{
 	}
 
-	// Token: 0x060060D3 RID: 24787 RVA: 0x00045D74 File Offset: 0x00043F74
+	// Token: 0x060060F4 RID: 24820 RVA: 0x00045D0C File Offset: 0x00043F0C
 	public virtual bool OnLockResponseLocal(bool _success, PooledBinaryReader _brServerContext, ushort _channel)
 	{
 		return LocalPlayerUI.GetUIForPrimaryPlayer() != null;
 	}
 
-	// Token: 0x060060D4 RID: 24788 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060060F5 RID: 24821 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void OnUnlockedServer(int _unlockingPlayerID, ushort _channel)
 	{
 	}
 
-	// Token: 0x060060D5 RID: 24789 RVA: 0x002671C3 File Offset: 0x002653C3
+	// Token: 0x060060F6 RID: 24822 RVA: 0x0026853F File Offset: 0x0026673F
 	public virtual void SetHandle(byte _handle)
 	{
 		if (this.lockHandleWaitingFor != 255 && this.lockHandleWaitingFor == _handle)
@@ -491,7 +491,7 @@ public abstract class TileEntity : ITileEntity, ILockTarget, IHasWorldAddress
 		}
 	}
 
-	// Token: 0x060060D6 RID: 24790 RVA: 0x002671E6 File Offset: 0x002653E6
+	// Token: 0x060060F7 RID: 24823 RVA: 0x00268562 File Offset: 0x00266762
 	public virtual void OnDestroy()
 	{
 		if (this.Destroyed != null)
@@ -500,52 +500,52 @@ public abstract class TileEntity : ITileEntity, ILockTarget, IHasWorldAddress
 		}
 	}
 
-	// Token: 0x060060D7 RID: 24791 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060060F8 RID: 24824 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void Reset(FastTags<TagGroup.Global> questTags)
 	{
 	}
 
-	// Token: 0x04004C1E RID: 19486
+	// Token: 0x04004C31 RID: 19505
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int Version = 19;
 
-	// Token: 0x04004C1F RID: 19487
+	// Token: 0x04004C32 RID: 19506
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int readVersion = -1;
 
-	// Token: 0x04004C20 RID: 19488
+	// Token: 0x04004C33 RID: 19507
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Vector3i chunkPos;
 
-	// Token: 0x04004C21 RID: 19489
+	// Token: 0x04004C34 RID: 19508
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Chunk chunk;
 
-	// Token: 0x04004C22 RID: 19490
+	// Token: 0x04004C35 RID: 19509
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public ulong heapMapLastTime;
 
-	// Token: 0x04004C23 RID: 19491
+	// Token: 0x04004C36 RID: 19510
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public ulong heapMapUpdateTime;
 
-	// Token: 0x04004C24 RID: 19492
+	// Token: 0x04004C37 RID: 19511
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool bDisableModifiedCheck;
 
-	// Token: 0x04004C25 RID: 19493
+	// Token: 0x04004C38 RID: 19512
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool bUserAccessing;
 
-	// Token: 0x04004C28 RID: 19496
+	// Token: 0x04004C3B RID: 19515
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<ITileEntityChangedListener> _listeners = new List<ITileEntityChangedListener>();
 
-	// Token: 0x04004C29 RID: 19497
+	// Token: 0x04004C3C RID: 19516
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte handleCounter;
 
-	// Token: 0x04004C2A RID: 19498
+	// Token: 0x04004C3D RID: 19517
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte lockHandleWaitingFor = byte.MaxValue;
 }

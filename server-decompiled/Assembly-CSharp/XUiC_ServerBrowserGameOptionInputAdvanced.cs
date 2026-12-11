@@ -4,11 +4,11 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000DE5 RID: 3557
+// Token: 0x02000DE6 RID: 3558
 [Preserve]
 public class XUiC_ServerBrowserGameOptionInputAdvanced : XUiController
 {
-	// Token: 0x06006C36 RID: 27702 RVA: 0x002A6F78 File Offset: 0x002A5178
+	// Token: 0x06006C58 RID: 27736 RVA: 0x002A846C File Offset: 0x002A666C
 	public override void Init()
 	{
 		base.Init();
@@ -17,7 +17,7 @@ public class XUiC_ServerBrowserGameOptionInputAdvanced : XUiController
 		this.valueField.OnChangeHandler += this.ControlText_OnChangeHandler;
 	}
 
-	// Token: 0x06006C37 RID: 27703 RVA: 0x002A6FCF File Offset: 0x002A51CF
+	// Token: 0x06006C59 RID: 27737 RVA: 0x002A84C3 File Offset: 0x002A66C3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ControlText_OnChangeHandler(XUiController _sender, string _text, bool _changeFromCode)
 	{
@@ -35,7 +35,7 @@ public class XUiC_ServerBrowserGameOptionInputAdvanced : XUiController
 		onValueChanged(this);
 	}
 
-	// Token: 0x06006C38 RID: 27704 RVA: 0x002A700C File Offset: 0x002A520C
+	// Token: 0x06006C5A RID: 27738 RVA: 0x002A8500 File Offset: 0x002A6700
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool parse()
 	{
@@ -234,32 +234,32 @@ public class XUiC_ServerBrowserGameOptionInputAdvanced : XUiController
 		}
 	}
 
-	// Token: 0x06006C39 RID: 27705 RVA: 0x002A73B5 File Offset: 0x002A55B5
+	// Token: 0x06006C5B RID: 27739 RVA: 0x002A88A9 File Offset: 0x002A6AA9
 	public XUiC_ServersList.UiServerFilter GetFilter()
 	{
 		return this.filter;
 	}
 
-	// Token: 0x040052D5 RID: 21205
+	// Token: 0x040052E8 RID: 21224
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput valueField;
 
-	// Token: 0x040052D6 RID: 21206
+	// Token: 0x040052E9 RID: 21225
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameInfoInt gameInfoInt;
 
-	// Token: 0x040052D7 RID: 21207
+	// Token: 0x040052EA RID: 21226
 	public Action<XUiC_ServerBrowserGameOptionInputAdvanced> OnValueChanged;
 
-	// Token: 0x040052D8 RID: 21208
+	// Token: 0x040052EB RID: 21227
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ServersList.UiServerFilter filter;
 
-	// Token: 0x040052D9 RID: 21209
+	// Token: 0x040052EC RID: 21228
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Regex rangeMatcher = new Regex("^\\s*(\\d+)\\s*-\\s*(\\d+)\\s*$");
 
-	// Token: 0x040052DA RID: 21210
+	// Token: 0x040052ED RID: 21229
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Regex comparisonMatcher = new Regex("^\\s*(|<|<=|=|==|>=|>|!|!=)\\s*(\\d+)\\s*$");
 }

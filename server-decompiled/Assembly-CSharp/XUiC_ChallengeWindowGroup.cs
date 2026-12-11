@@ -2,24 +2,24 @@
 using GUI_2;
 using UnityEngine.Scripting;
 
-// Token: 0x02000EF7 RID: 3831
+// Token: 0x02000EF9 RID: 3833
 [Preserve]
 public class XUiC_ChallengeWindowGroup : XUiController
 {
-	// Token: 0x06007784 RID: 30596 RVA: 0x002D1FF8 File Offset: 0x002D01F8
+	// Token: 0x060077A9 RID: 30633 RVA: 0x002D3630 File Offset: 0x002D1830
 	public override void Init()
 	{
 		base.Init();
 		this.descriptionWindow = base.GetChildByType<XUiC_ChallengeEntryDescriptionWindow>();
 	}
 
-	// Token: 0x06007785 RID: 30597 RVA: 0x002D200C File Offset: 0x002D020C
+	// Token: 0x060077AA RID: 30634 RVA: 0x002D3644 File Offset: 0x002D1844
 	public void SetEntry(XUiC_ChallengeEntry je)
 	{
 		this.descriptionWindow.SetChallenge(je);
 	}
 
-	// Token: 0x06007786 RID: 30598 RVA: 0x002D201C File Offset: 0x002D021C
+	// Token: 0x060077AB RID: 30635 RVA: 0x002D3654 File Offset: 0x002D1854
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -33,7 +33,7 @@ public class XUiC_ChallengeWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06007787 RID: 30599 RVA: 0x002D2088 File Offset: 0x002D0288
+	// Token: 0x060077AC RID: 30636 RVA: 0x002D36C0 File Offset: 0x002D18C0
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -51,7 +51,7 @@ public class XUiC_ChallengeWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06007788 RID: 30600 RVA: 0x002D215D File Offset: 0x002D035D
+	// Token: 0x060077AD RID: 30637 RVA: 0x002D3795 File Offset: 0x002D1995
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -59,7 +59,7 @@ public class XUiC_ChallengeWindowGroup : XUiController
 		this.xui.playerUI.windowManager.Close("windowpaging");
 	}
 
-	// Token: 0x0400587C RID: 22652
+	// Token: 0x04005891 RID: 22673
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ChallengeEntryDescriptionWindow descriptionWindow;
 }

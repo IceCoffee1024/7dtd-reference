@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Xml.Linq;
 using UnityEngine.Scripting;
 
-// Token: 0x020006BA RID: 1722
+// Token: 0x020006B9 RID: 1721
 [Preserve]
 public class ArmorGroupCount : TargetedCompareRequirementBase
 {
-	// Token: 0x060035F9 RID: 13817 RVA: 0x00163400 File Offset: 0x00161600
+	// Token: 0x06003610 RID: 13840 RVA: 0x001639D8 File Offset: 0x00161BD8
 	public override bool IsValid(MinEventParams _params)
 	{
 		if (!base.IsValid(_params))
@@ -22,13 +22,13 @@ public class ArmorGroupCount : TargetedCompareRequirementBase
 		return RequirementBase.compareValues((float)armorGroupCount, this.operation, this.value);
 	}
 
-	// Token: 0x060035FA RID: 13818 RVA: 0x00163461 File Offset: 0x00161661
+	// Token: 0x06003611 RID: 13841 RVA: 0x00163A39 File Offset: 0x00161C39
 	public override void GetInfoStrings(ref List<string> list)
 	{
 		list.Add(string.Format("ArmorGroupCount: {0}{1} {2}", this.invert ? "NOT " : "", this.operation.ToStringCached<RequirementBase.OperationTypes>(), this.value.ToCultureInvariantString()));
 	}
 
-	// Token: 0x060035FB RID: 13819 RVA: 0x001634A0 File Offset: 0x001616A0
+	// Token: 0x06003612 RID: 13842 RVA: 0x00163A78 File Offset: 0x00161C78
 	public override bool ParseXAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXAttribute(_attribute);
@@ -40,7 +40,7 @@ public class ArmorGroupCount : TargetedCompareRequirementBase
 		return flag;
 	}
 
-	// Token: 0x04002B77 RID: 11127
+	// Token: 0x04002B81 RID: 11137
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string armorGroupName;
 }

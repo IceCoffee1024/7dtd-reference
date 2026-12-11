@@ -2,17 +2,17 @@
 
 namespace Platform
 {
-	// Token: 0x02001C19 RID: 7193
+	// Token: 0x02001C2B RID: 7211
 	public abstract class UserDataRoamingAbs : IUserDataRoaming
 	{
-		// Token: 0x0600D602 RID: 54786 RVA: 0x004CFECF File Offset: 0x004CE0CF
+		// Token: 0x0600D674 RID: 54900 RVA: 0x004D334B File Offset: 0x004D154B
 		public void Init(IPlatform platform)
 		{
 			this.platform = platform;
 		}
 
-		// Token: 0x17001B17 RID: 6935
-		// (get) Token: 0x0600D603 RID: 54787 RVA: 0x004CFED8 File Offset: 0x004CE0D8
+		// Token: 0x17001B2D RID: 6957
+		// (get) Token: 0x0600D675 RID: 54901 RVA: 0x004D3354 File Offset: 0x004D1554
 		public bool IsSupported
 		{
 			get
@@ -21,12 +21,12 @@ namespace Platform
 			}
 		}
 
-		// Token: 0x17001B18 RID: 6936
-		// (get) Token: 0x0600D604 RID: 54788
+		// Token: 0x17001B2E RID: 6958
+		// (get) Token: 0x0600D676 RID: 54902
 		public abstract SaveRoamingMode SaveRoamingMode { get; }
 
-		// Token: 0x17001B19 RID: 6937
-		// (get) Token: 0x0600D605 RID: 54789 RVA: 0x004CFEE8 File Offset: 0x004CE0E8
+		// Token: 0x17001B2F RID: 6959
+		// (get) Token: 0x0600D677 RID: 54903 RVA: 0x004D3364 File Offset: 0x004D1564
 		public bool SaveRoamingEnabled
 		{
 			get
@@ -35,8 +35,8 @@ namespace Platform
 			}
 		}
 
-		// Token: 0x17001B1A RID: 6938
-		// (get) Token: 0x0600D606 RID: 54790 RVA: 0x004CFF08 File Offset: 0x004CE108
+		// Token: 0x17001B30 RID: 6960
+		// (get) Token: 0x0600D678 RID: 54904 RVA: 0x004D3384 File Offset: 0x004D1584
 		public bool IsRoamingOptional
 		{
 			get
@@ -45,18 +45,18 @@ namespace Platform
 			}
 		}
 
-		// Token: 0x17001B1B RID: 6939
-		// (get) Token: 0x0600D607 RID: 54791
+		// Token: 0x17001B31 RID: 6961
+		// (get) Token: 0x0600D679 RID: 54905
 		public abstract UserDataStorageType DefaultSaveStorage { get; }
 
-		// Token: 0x0600D608 RID: 54792 RVA: 0x004CFF13 File Offset: 0x004CE113
+		// Token: 0x0600D67A RID: 54906 RVA: 0x004D338F File Offset: 0x004D158F
 		public void ValidateRoamingMode()
 		{
 			this.ValidateStoragePref(EnumGamePrefs.GameSaveStorageType);
 			this.ValidateStoragePref(EnumGamePrefs.UserWorldStorageType);
 		}
 
-		// Token: 0x0600D609 RID: 54793 RVA: 0x004CFF2C File Offset: 0x004CE12C
+		// Token: 0x0600D67B RID: 54907 RVA: 0x004D33A8 File Offset: 0x004D15A8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void ValidateStoragePref(EnumGamePrefs pref)
 		{
@@ -87,13 +87,13 @@ namespace Platform
 			}
 		}
 
-		// Token: 0x0600D60A RID: 54794 RVA: 0x0000640C File Offset: 0x0000460C
+		// Token: 0x0600D67C RID: 54908 RVA: 0x0000640C File Offset: 0x0000460C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public UserDataRoamingAbs()
 		{
 		}
 
-		// Token: 0x0400A2D5 RID: 41685
+		// Token: 0x0400A341 RID: 41793
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public IPlatform platform;
 	}

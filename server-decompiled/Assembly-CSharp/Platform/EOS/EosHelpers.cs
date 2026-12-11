@@ -8,10 +8,10 @@ using Epic.OnlineServices.AntiCheatCommon;
 
 namespace Platform.EOS
 {
-	// Token: 0x02001D4F RID: 7503
+	// Token: 0x02001D70 RID: 7536
 	public static class EosHelpers
 	{
-		// Token: 0x0600DE48 RID: 56904 RVA: 0x004F0DAC File Offset: 0x004EEFAC
+		// Token: 0x0600DF1A RID: 57114 RVA: 0x004F5300 File Offset: 0x004F3500
 		[PublicizedFrom(EAccessModifier.Private)]
 		static EosHelpers()
 		{
@@ -23,7 +23,7 @@ namespace Platform.EOS
 			EosHelpers.PlatformIdentifierMappings = new ReadOnlyDictionary<EPlatformIdentifier, ExternalAccountType>(enumDictionary);
 		}
 
-		// Token: 0x0600DE49 RID: 56905 RVA: 0x004F0EA4 File Offset: 0x004EF0A4
+		// Token: 0x0600DF1B RID: 57115 RVA: 0x004F53F8 File Offset: 0x004F35F8
 		public static void TestEosConnection(Action<bool> _callback)
 		{
 			ThreadManager.StartThread("TestEosConnection", new ThreadManager.ThreadFunctionDelegate(EosHelpers.<TestEosConnection>g__workerFunc|10_0), new EosHelpers.EosConnectionTestInfo
@@ -32,7 +32,7 @@ namespace Platform.EOS
 			}, null, false, true);
 		}
 
-		// Token: 0x0600DE4A RID: 56906 RVA: 0x004F0ECC File Offset: 0x004EF0CC
+		// Token: 0x0600DF1C RID: 57116 RVA: 0x004F5420 File Offset: 0x004F3620
 		public static void AssertMainThread(string _id)
 		{
 			if (!ThreadManager.IsMainThread())
@@ -41,7 +41,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DE4B RID: 56907 RVA: 0x004F0EE8 File Offset: 0x004EF0E8
+		// Token: 0x0600DF1D RID: 57117 RVA: 0x004F543C File Offset: 0x004F363C
 		public static ClientInfo.EDeviceType GetDeviceTypeFromPlatform(string platform)
 		{
 			if (platform == "other" || platform == "steam")
@@ -60,13 +60,13 @@ namespace Platform.EOS
 			return ClientInfo.EDeviceType.Xbox;
 		}
 
-		// Token: 0x0600DE4C RID: 56908 RVA: 0x004F0F42 File Offset: 0x004EF142
+		// Token: 0x0600DF1E RID: 57118 RVA: 0x004F5496 File Offset: 0x004F3696
 		public static bool RequiresAntiCheat(this ClientInfo.EDeviceType deviceType)
 		{
 			return deviceType != ClientInfo.EDeviceType.PlayStation && deviceType != ClientInfo.EDeviceType.Xbox;
 		}
 
-		// Token: 0x0600DE4D RID: 56909 RVA: 0x004F0F54 File Offset: 0x004EF154
+		// Token: 0x0600DF1F RID: 57119 RVA: 0x004F54A8 File Offset: 0x004F36A8
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void <TestEosConnection>g__workerFunc|10_0(ThreadManager.ThreadInfo _info)
@@ -89,7 +89,7 @@ namespace Platform.EOS
 			ThreadManager.AddSingleTaskMainThread("TestEosConnectionResult", new ThreadManager.MainThreadTaskFunctionDelegate(EosHelpers.<TestEosConnection>g__mainThreadSyncFunc|10_1), _info.parameter);
 		}
 
-		// Token: 0x0600DE4E RID: 56910 RVA: 0x004F1010 File Offset: 0x004EF210
+		// Token: 0x0600DF20 RID: 57120 RVA: 0x004F5564 File Offset: 0x004F3764
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void <TestEosConnection>g__mainThreadSyncFunc|10_1(object _parameter)
@@ -98,7 +98,7 @@ namespace Platform.EOS
 			eosConnectionTestInfo.Callback(eosConnectionTestInfo.Result);
 		}
 
-		// Token: 0x0400A7D0 RID: 42960
+		// Token: 0x0400A866 RID: 43110
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly Dictionary<ExternalAccountType, EPlatformIdentifier> accountTypeMappings = new EnumDictionary<ExternalAccountType, EPlatformIdentifier>
 		{
@@ -120,13 +120,13 @@ namespace Platform.EOS
 			}
 		};
 
-		// Token: 0x0400A7D1 RID: 42961
+		// Token: 0x0400A867 RID: 43111
 		public static readonly ReadOnlyDictionary<ExternalAccountType, EPlatformIdentifier> AccountTypeMappings = new ReadOnlyDictionary<ExternalAccountType, EPlatformIdentifier>(EosHelpers.accountTypeMappings);
 
-		// Token: 0x0400A7D2 RID: 42962
+		// Token: 0x0400A868 RID: 43112
 		public static readonly ReadOnlyDictionary<EPlatformIdentifier, ExternalAccountType> PlatformIdentifierMappings;
 
-		// Token: 0x0400A7D3 RID: 42963
+		// Token: 0x0400A869 RID: 43113
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly Dictionary<ClientInfo.EDeviceType, AntiCheatCommonClientPlatform> deviceTypeToAntiCheatPlatformMappings = new EnumDictionary<ClientInfo.EDeviceType, AntiCheatCommonClientPlatform>
 		{
@@ -156,28 +156,28 @@ namespace Platform.EOS
 			}
 		};
 
-		// Token: 0x0400A7D4 RID: 42964
+		// Token: 0x0400A86A RID: 43114
 		public static readonly ReadOnlyDictionary<ClientInfo.EDeviceType, AntiCheatCommonClientPlatform> DeviceTypeToAntiCheatPlatformMappings = new ReadOnlyDictionary<ClientInfo.EDeviceType, AntiCheatCommonClientPlatform>(EosHelpers.deviceTypeToAntiCheatPlatformMappings);
 
-		// Token: 0x0400A7D5 RID: 42965
+		// Token: 0x0400A86B RID: 43115
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string eosApiUrl = "https://api.epicgames.dev/sdk/v1/default";
 
-		// Token: 0x0400A7D6 RID: 42966
+		// Token: 0x0400A86C RID: 43116
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int eosApiTestTimeout = 5000;
 
-		// Token: 0x0400A7D7 RID: 42967
+		// Token: 0x0400A86D RID: 43117
 		public static EUserAccountState UserAccountState = EUserAccountState.Unknown;
 
-		// Token: 0x02001D50 RID: 7504
+		// Token: 0x02001D71 RID: 7537
 		[PublicizedFrom(EAccessModifier.Private)]
 		public class EosConnectionTestInfo
 		{
-			// Token: 0x0400A7D8 RID: 42968
+			// Token: 0x0400A86E RID: 43118
 			public Action<bool> Callback;
 
-			// Token: 0x0400A7D9 RID: 42969
+			// Token: 0x0400A86F RID: 43119
 			public bool Result;
 		}
 	}

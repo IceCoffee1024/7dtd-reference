@@ -7,7 +7,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class MinEventActionModifyScreenEffect : MinEventActionBase
 {
-	// Token: 0x06003752 RID: 14162 RVA: 0x0016C814 File Offset: 0x0016AA14
+	// Token: 0x0600376D RID: 14189 RVA: 0x0016CF3C File Offset: 0x0016B13C
 	public override void Execute(MinEventParams _params)
 	{
 		EntityPlayerLocal entityPlayerLocal = _params.Self as EntityPlayerLocal;
@@ -17,13 +17,13 @@ public class MinEventActionModifyScreenEffect : MinEventActionBase
 		}
 	}
 
-	// Token: 0x06003753 RID: 14163 RVA: 0x0016C853 File Offset: 0x0016AA53
+	// Token: 0x0600376E RID: 14190 RVA: 0x0016CF7B File Offset: 0x0016B17B
 	public override bool CanExecute(MinEventTypes _eventType, MinEventParams _params)
 	{
 		return base.CanExecute(_eventType, _params) && _params.Self is EntityPlayerLocal && this.effect_name != "";
 	}
 
-	// Token: 0x06003754 RID: 14164 RVA: 0x0016C880 File Offset: 0x0016AA80
+	// Token: 0x0600376F RID: 14191 RVA: 0x0016CFA8 File Offset: 0x0016B1A8
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -49,15 +49,15 @@ public class MinEventActionModifyScreenEffect : MinEventActionBase
 		return flag;
 	}
 
-	// Token: 0x04002C8F RID: 11407
+	// Token: 0x04002C9D RID: 11421
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string effect_name = "";
 
-	// Token: 0x04002C90 RID: 11408
+	// Token: 0x04002C9E RID: 11422
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float intensity = 1f;
 
-	// Token: 0x04002C91 RID: 11409
+	// Token: 0x04002C9F RID: 11423
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float fade = 4f;
 }

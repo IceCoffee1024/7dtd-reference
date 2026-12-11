@@ -3,18 +3,18 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
-// Token: 0x02001490 RID: 5264
+// Token: 0x02001495 RID: 5269
 public sealed class OneToManyDictionary<TKey, TValue>
 {
-	// Token: 0x0600A49A RID: 42138 RVA: 0x003D8529 File Offset: 0x003D6729
+	// Token: 0x0600A4D3 RID: 42195 RVA: 0x003DABB5 File Offset: 0x003D8DB5
 	public OneToManyDictionary()
 	{
 		this.m_keyToValues = new Dictionary<OneToManyDictionary<TKey, TValue>.Entry<TKey>, HashSet<OneToManyDictionary<TKey, TValue>.Entry<TValue>>>();
 		this.m_valueToKey = new Dictionary<OneToManyDictionary<TKey, TValue>.Entry<TValue>, OneToManyDictionary<TKey, TValue>.Entry<TKey>>();
 	}
 
-	// Token: 0x1700138D RID: 5005
-	// (get) Token: 0x0600A49B RID: 42139 RVA: 0x003D8547 File Offset: 0x003D6747
+	// Token: 0x17001393 RID: 5011
+	// (get) Token: 0x0600A4D4 RID: 42196 RVA: 0x003DABD3 File Offset: 0x003D8DD3
 	public IEnumerable<TKey> Keys
 	{
 		get
@@ -29,8 +29,8 @@ public sealed class OneToManyDictionary<TKey, TValue>
 		}
 	}
 
-	// Token: 0x1700138E RID: 5006
-	// (get) Token: 0x0600A49C RID: 42140 RVA: 0x003D8557 File Offset: 0x003D6757
+	// Token: 0x17001394 RID: 5012
+	// (get) Token: 0x0600A4D5 RID: 42197 RVA: 0x003DABE3 File Offset: 0x003D8DE3
 	public IEnumerable<TValue> Values
 	{
 		get
@@ -45,7 +45,7 @@ public sealed class OneToManyDictionary<TKey, TValue>
 		}
 	}
 
-	// Token: 0x0600A49D RID: 42141 RVA: 0x003D8568 File Offset: 0x003D6768
+	// Token: 0x0600A4D6 RID: 42198 RVA: 0x003DABF4 File Offset: 0x003D8DF4
 	public void Add(TKey key, TValue value)
 	{
 		OneToManyDictionary<TKey, TValue>.Entry<TKey> entry = new OneToManyDictionary<TKey, TValue>.Entry<TKey>(key);
@@ -63,20 +63,20 @@ public sealed class OneToManyDictionary<TKey, TValue>
 		this.m_valueToKey.Add(entry2, entry);
 	}
 
-	// Token: 0x0600A49E RID: 42142 RVA: 0x003D85D9 File Offset: 0x003D67D9
+	// Token: 0x0600A4D7 RID: 42199 RVA: 0x003DAC65 File Offset: 0x003D8E65
 	public bool ContainsKey(TKey key)
 	{
 		return this.m_keyToValues.ContainsKey(new OneToManyDictionary<TKey, TValue>.Entry<TKey>(key));
 	}
 
-	// Token: 0x0600A49F RID: 42143 RVA: 0x003D85EC File Offset: 0x003D67EC
+	// Token: 0x0600A4D8 RID: 42200 RVA: 0x003DAC78 File Offset: 0x003D8E78
 	public bool ContainsValue(TValue value)
 	{
 		return this.m_valueToKey.ContainsKey(new OneToManyDictionary<TKey, TValue>.Entry<TValue>(value));
 	}
 
-	// Token: 0x1700138F RID: 5007
-	// (get) Token: 0x0600A4A0 RID: 42144 RVA: 0x003D85FF File Offset: 0x003D67FF
+	// Token: 0x17001395 RID: 5013
+	// (get) Token: 0x0600A4D9 RID: 42201 RVA: 0x003DAC8B File Offset: 0x003D8E8B
 	public int CountKeys
 	{
 		get
@@ -85,8 +85,8 @@ public sealed class OneToManyDictionary<TKey, TValue>
 		}
 	}
 
-	// Token: 0x17001390 RID: 5008
-	// (get) Token: 0x0600A4A1 RID: 42145 RVA: 0x003D860C File Offset: 0x003D680C
+	// Token: 0x17001396 RID: 5014
+	// (get) Token: 0x0600A4DA RID: 42202 RVA: 0x003DAC98 File Offset: 0x003D8E98
 	public int CountValues
 	{
 		get
@@ -95,7 +95,7 @@ public sealed class OneToManyDictionary<TKey, TValue>
 		}
 	}
 
-	// Token: 0x0600A4A2 RID: 42146 RVA: 0x003D861C File Offset: 0x003D681C
+	// Token: 0x0600A4DB RID: 42203 RVA: 0x003DACA8 File Offset: 0x003D8EA8
 	public bool TryGetByKey(TKey key, out IReadOnlyCollection<TValue> values)
 	{
 		HashSet<OneToManyDictionary<TKey, TValue>.Entry<TValue>> hashSet;
@@ -108,7 +108,7 @@ public sealed class OneToManyDictionary<TKey, TValue>
 		return true;
 	}
 
-	// Token: 0x0600A4A3 RID: 42147 RVA: 0x003D864C File Offset: 0x003D684C
+	// Token: 0x0600A4DC RID: 42204 RVA: 0x003DACD8 File Offset: 0x003D8ED8
 	public int TryGetByKey(TKey key, ICollection<TValue> valuesOut)
 	{
 		HashSet<OneToManyDictionary<TKey, TValue>.Entry<TValue>> hashSet;
@@ -125,7 +125,7 @@ public sealed class OneToManyDictionary<TKey, TValue>
 		return num;
 	}
 
-	// Token: 0x0600A4A4 RID: 42148 RVA: 0x003D86C0 File Offset: 0x003D68C0
+	// Token: 0x0600A4DD RID: 42205 RVA: 0x003DAD4C File Offset: 0x003D8F4C
 	public unsafe int TryGetByKey(TKey key, Span<TValue> valuesOut)
 	{
 		HashSet<OneToManyDictionary<TKey, TValue>.Entry<TValue>> hashSet;
@@ -146,7 +146,7 @@ public sealed class OneToManyDictionary<TKey, TValue>
 		return num;
 	}
 
-	// Token: 0x0600A4A5 RID: 42149 RVA: 0x003D8744 File Offset: 0x003D6944
+	// Token: 0x0600A4DE RID: 42206 RVA: 0x003DADD0 File Offset: 0x003D8FD0
 	public bool TryGetByValue(TValue value, out TKey key)
 	{
 		OneToManyDictionary<TKey, TValue>.Entry<TKey> entry;
@@ -159,7 +159,7 @@ public sealed class OneToManyDictionary<TKey, TValue>
 		return false;
 	}
 
-	// Token: 0x0600A4A6 RID: 42150 RVA: 0x003D877C File Offset: 0x003D697C
+	// Token: 0x0600A4DF RID: 42207 RVA: 0x003DAE08 File Offset: 0x003D9008
 	public bool RemoveByKey(TKey key)
 	{
 		OneToManyDictionary<TKey, TValue>.Entry<TKey> entry = new OneToManyDictionary<TKey, TValue>.Entry<TKey>(key);
@@ -176,7 +176,7 @@ public sealed class OneToManyDictionary<TKey, TValue>
 		return true;
 	}
 
-	// Token: 0x0600A4A7 RID: 42151 RVA: 0x003D87F8 File Offset: 0x003D69F8
+	// Token: 0x0600A4E0 RID: 42208 RVA: 0x003DAE84 File Offset: 0x003D9084
 	public bool RemoveByValue(TValue value)
 	{
 		OneToManyDictionary<TKey, TValue>.Entry<TValue> entry = new OneToManyDictionary<TKey, TValue>.Entry<TValue>(value);
@@ -199,39 +199,39 @@ public sealed class OneToManyDictionary<TKey, TValue>
 		return true;
 	}
 
-	// Token: 0x0600A4A8 RID: 42152 RVA: 0x003D885B File Offset: 0x003D6A5B
+	// Token: 0x0600A4E1 RID: 42209 RVA: 0x003DAEE7 File Offset: 0x003D90E7
 	public void Clear()
 	{
 		this.m_keyToValues.Clear();
 		this.m_valueToKey.Clear();
 	}
 
-	// Token: 0x04007B44 RID: 31556
+	// Token: 0x04007B68 RID: 31592
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<OneToManyDictionary<TKey, TValue>.Entry<TKey>, HashSet<OneToManyDictionary<TKey, TValue>.Entry<TValue>>> m_keyToValues;
 
-	// Token: 0x04007B45 RID: 31557
+	// Token: 0x04007B69 RID: 31593
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<OneToManyDictionary<TKey, TValue>.Entry<TValue>, OneToManyDictionary<TKey, TValue>.Entry<TKey>> m_valueToKey;
 
-	// Token: 0x02001491 RID: 5265
+	// Token: 0x02001496 RID: 5270
 	[PublicizedFrom(EAccessModifier.Private)]
 	public sealed class Entry<T>
 	{
-		// Token: 0x0600A4A9 RID: 42153 RVA: 0x003D8873 File Offset: 0x003D6A73
+		// Token: 0x0600A4E2 RID: 42210 RVA: 0x003DAEFF File Offset: 0x003D90FF
 		public Entry(T value)
 		{
 			this.Value = value;
 			this.stableHash = (OneToManyDictionary<TKey, TValue>.Entry<T>.s_isRefType ? ((value == null) ? 0 : RuntimeHelpers.GetHashCode(value)) : EqualityComparer<T>.Default.GetHashCode(value));
 		}
 
-		// Token: 0x0600A4AA RID: 42154 RVA: 0x003D88B2 File Offset: 0x003D6AB2
+		// Token: 0x0600A4E3 RID: 42211 RVA: 0x003DAF3E File Offset: 0x003D913E
 		public override int GetHashCode()
 		{
 			return this.stableHash;
 		}
 
-		// Token: 0x0600A4AB RID: 42155 RVA: 0x003D88BC File Offset: 0x003D6ABC
+		// Token: 0x0600A4E4 RID: 42212 RVA: 0x003DAF48 File Offset: 0x003D9148
 		public override bool Equals(object obj)
 		{
 			OneToManyDictionary<TKey, TValue>.Entry<T> entry = obj as OneToManyDictionary<TKey, TValue>.Entry<T>;
@@ -246,30 +246,30 @@ public sealed class OneToManyDictionary<TKey, TValue>
 			return EqualityComparer<T>.Default.Equals(this.Value, entry.Value);
 		}
 
-		// Token: 0x04007B46 RID: 31558
+		// Token: 0x04007B6A RID: 31594
 		public readonly T Value;
 
-		// Token: 0x04007B47 RID: 31559
+		// Token: 0x04007B6B RID: 31595
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly int stableHash;
 
-		// Token: 0x04007B48 RID: 31560
+		// Token: 0x04007B6C RID: 31596
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly bool s_isRefType = !typeof(T).IsValueType;
 	}
 
-	// Token: 0x02001492 RID: 5266
+	// Token: 0x02001497 RID: 5271
 	[PublicizedFrom(EAccessModifier.Private)]
 	public sealed class ValuesView : IReadOnlyCollection<TValue>, IEnumerable<TValue>, IEnumerable
 	{
-		// Token: 0x0600A4AD RID: 42157 RVA: 0x003D8924 File Offset: 0x003D6B24
+		// Token: 0x0600A4E6 RID: 42214 RVA: 0x003DAFB0 File Offset: 0x003D91B0
 		public ValuesView(HashSet<OneToManyDictionary<TKey, TValue>.Entry<TValue>> set)
 		{
 			this.m_set = set;
 		}
 
-		// Token: 0x17001391 RID: 5009
-		// (get) Token: 0x0600A4AE RID: 42158 RVA: 0x003D8933 File Offset: 0x003D6B33
+		// Token: 0x17001397 RID: 5015
+		// (get) Token: 0x0600A4E7 RID: 42215 RVA: 0x003DAFBF File Offset: 0x003D91BF
 		public int Count
 		{
 			get
@@ -278,7 +278,7 @@ public sealed class OneToManyDictionary<TKey, TValue>
 			}
 		}
 
-		// Token: 0x0600A4AF RID: 42159 RVA: 0x003D8940 File Offset: 0x003D6B40
+		// Token: 0x0600A4E8 RID: 42216 RVA: 0x003DAFCC File Offset: 0x003D91CC
 		public IEnumerator<TValue> GetEnumerator()
 		{
 			foreach (OneToManyDictionary<TKey, TValue>.Entry<TValue> entry in this.m_set)
@@ -290,14 +290,14 @@ public sealed class OneToManyDictionary<TKey, TValue>
 			yield break;
 		}
 
-		// Token: 0x0600A4B0 RID: 42160 RVA: 0x003D894F File Offset: 0x003D6B4F
+		// Token: 0x0600A4E9 RID: 42217 RVA: 0x003DAFDB File Offset: 0x003D91DB
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator System.Collections.IEnumerable.GetEnumerator()
 		{
 			return this.GetEnumerator();
 		}
 
-		// Token: 0x04007B49 RID: 31561
+		// Token: 0x04007B6D RID: 31597
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly HashSet<OneToManyDictionary<TKey, TValue>.Entry<TValue>> m_set;
 	}

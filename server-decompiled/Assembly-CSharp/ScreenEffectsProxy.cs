@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Rendering.PostProcessing;
 
-// Token: 0x0200139B RID: 5019
+// Token: 0x020013A0 RID: 5024
 [PostProcess(typeof(ScreenEffectsProxyRenderer), PostProcessEvent.AfterStack, "Custom/Screen Effects Proxy", false)]
 [Serializable]
 public sealed class ScreenEffectsProxy : PostProcessEffectSettings
 {
-	// Token: 0x06009D8E RID: 40334 RVA: 0x003B8B3E File Offset: 0x003B6D3E
+	// Token: 0x06009DC7 RID: 40391 RVA: 0x003BB09A File Offset: 0x003B929A
 	public override bool IsEnabledAndSupported(PostProcessRenderContext context)
 	{
 		if (base.IsEnabledAndSupported(context))

@@ -6,8 +6,8 @@ using Platform;
 // Token: 0x02000773 RID: 1907
 public class AuthorizationManager : IAuthorizationResponses
 {
-	// Token: 0x170005BC RID: 1468
-	// (get) Token: 0x0600389A RID: 14490 RVA: 0x00172DB8 File Offset: 0x00170FB8
+	// Token: 0x170005BB RID: 1467
+	// (get) Token: 0x060038B5 RID: 14517 RVA: 0x00173544 File Offset: 0x00171744
 	public static AuthorizationManager Instance
 	{
 		get
@@ -21,7 +21,7 @@ public class AuthorizationManager : IAuthorizationResponses
 		}
 	}
 
-	// Token: 0x0600389B RID: 14491 RVA: 0x00172DD0 File Offset: 0x00170FD0
+	// Token: 0x060038B6 RID: 14518 RVA: 0x0017355C File Offset: 0x0017175C
 	public void Init()
 	{
 		new SortedList<string, IConsoleCommand>();
@@ -36,7 +36,7 @@ public class AuthorizationManager : IAuthorizationResponses
 		}
 	}
 
-	// Token: 0x0600389C RID: 14492 RVA: 0x00172E44 File Offset: 0x00171044
+	// Token: 0x060038B7 RID: 14519 RVA: 0x001735D0 File Offset: 0x001717D0
 	public void Cleanup()
 	{
 		foreach (IAuthorizer authorizer in this.authorizers.Keys)
@@ -45,7 +45,7 @@ public class AuthorizationManager : IAuthorizationResponses
 		}
 	}
 
-	// Token: 0x0600389D RID: 14493 RVA: 0x00172E94 File Offset: 0x00171094
+	// Token: 0x060038B8 RID: 14520 RVA: 0x00173620 File Offset: 0x00171820
 	public void ServerStart()
 	{
 		foreach (IAuthorizer authorizer in this.authorizers.Keys)
@@ -55,7 +55,7 @@ public class AuthorizationManager : IAuthorizationResponses
 		this.clientsInAuthorization.Clear();
 	}
 
-	// Token: 0x0600389E RID: 14494 RVA: 0x00172EF0 File Offset: 0x001710F0
+	// Token: 0x060038B9 RID: 14521 RVA: 0x0017367C File Offset: 0x0017187C
 	public void ServerStop()
 	{
 		foreach (IAuthorizer authorizer in this.authorizers.Keys)
@@ -65,7 +65,7 @@ public class AuthorizationManager : IAuthorizationResponses
 		this.clientsInAuthorization.Clear();
 	}
 
-	// Token: 0x0600389F RID: 14495 RVA: 0x00172F4C File Offset: 0x0017114C
+	// Token: 0x060038BA RID: 14522 RVA: 0x001736D8 File Offset: 0x001718D8
 	public void Authorize(ClientInfo _clientInfo, string _playerName, [TupleElementNames(new string[] { "userId", "token" })] ValueTuple<PlatformUserIdentifierAbs, string> _platformUserAndToken, [TupleElementNames(new string[] { "userId", "token" })] ValueTuple<PlatformUserIdentifierAbs, string> _crossplatformUserAndToken, string _compatibilityVersion, ulong _discordUserId)
 	{
 		this.clientsInAuthorization.Add(_clientInfo);
@@ -87,7 +87,7 @@ public class AuthorizationManager : IAuthorizationResponses
 		this.tryAuthorizer(0, _clientInfo);
 	}
 
-	// Token: 0x060038A0 RID: 14496 RVA: 0x00172FD0 File Offset: 0x001711D0
+	// Token: 0x060038BB RID: 14523 RVA: 0x0017375C File Offset: 0x0017195C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void tryAuthorizer(int _currentIndex, ClientInfo _clientInfo)
 	{
@@ -133,7 +133,7 @@ public class AuthorizationManager : IAuthorizationResponses
 		this.playerAllowed(_clientInfo);
 	}
 
-	// Token: 0x060038A1 RID: 14497 RVA: 0x001730C6 File Offset: 0x001712C6
+	// Token: 0x060038BC RID: 14524 RVA: 0x00173853 File Offset: 0x00171A53
 	public void AuthorizationDenied(IAuthorizer _authorizer, ClientInfo _clientInfo, GameUtils.KickPlayerData _kickPlayerData)
 	{
 		if (_authorizer != null)
@@ -144,7 +144,7 @@ public class AuthorizationManager : IAuthorizationResponses
 		GameUtils.KickPlayerForClientInfo(_clientInfo, _kickPlayerData);
 	}
 
-	// Token: 0x060038A2 RID: 14498 RVA: 0x001730F8 File Offset: 0x001712F8
+	// Token: 0x060038BD RID: 14525 RVA: 0x00173884 File Offset: 0x00171A84
 	public void AuthorizationAccepted(IAuthorizer _authorizer, ClientInfo _clientInfo)
 	{
 		Log.Out(string.Format("[Auth] {0} authorization successful: {1}", _authorizer.AuthorizerName, _clientInfo));
@@ -156,7 +156,7 @@ public class AuthorizationManager : IAuthorizationResponses
 		this.tryAuthorizer(num + 1, _clientInfo);
 	}
 
-	// Token: 0x060038A3 RID: 14499 RVA: 0x00173144 File Offset: 0x00171344
+	// Token: 0x060038BE RID: 14526 RVA: 0x001738D0 File Offset: 0x00171AD0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void playerAllowed(ClientInfo _clientInfo)
 	{
@@ -239,7 +239,7 @@ public class AuthorizationManager : IAuthorizationResponses
 		}
 	}
 
-	// Token: 0x060038A4 RID: 14500 RVA: 0x00173328 File Offset: 0x00171528
+	// Token: 0x060038BF RID: 14527 RVA: 0x00173AB4 File Offset: 0x00171CB4
 	public void Disconnect(ClientInfo _cInfo)
 	{
 		if (!ThreadManager.IsMainThread())
@@ -281,15 +281,15 @@ public class AuthorizationManager : IAuthorizationResponses
 		}
 	}
 
-	// Token: 0x04002E59 RID: 11865
+	// Token: 0x04002E67 RID: 11879
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly SortedList<IAuthorizer, int> authorizers = new SortedList<IAuthorizer, int>(new AuthorizationManager.AuthorizerComparer());
 
-	// Token: 0x04002E5A RID: 11866
+	// Token: 0x04002E68 RID: 11880
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static AuthorizationManager instance;
 
-	// Token: 0x04002E5B RID: 11867
+	// Token: 0x04002E69 RID: 11881
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly HashSet<ClientInfo> clientsInAuthorization = new HashSet<ClientInfo>();
 
@@ -297,7 +297,7 @@ public class AuthorizationManager : IAuthorizationResponses
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class AuthorizerComparer : IComparer<IAuthorizer>
 	{
-		// Token: 0x060038A8 RID: 14504 RVA: 0x0017344C File Offset: 0x0017164C
+		// Token: 0x060038C3 RID: 14531 RVA: 0x00173BDC File Offset: 0x00171DDC
 		public int Compare(IAuthorizer _x, IAuthorizer _y)
 		{
 			return _x.Order.CompareTo(_y.Order);

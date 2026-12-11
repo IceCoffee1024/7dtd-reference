@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019B5 RID: 6581
+	// Token: 0x020019C7 RID: 6599
 	[Preserve]
 	public class ActionAddChatMessage : ActionBaseClientAction
 	{
-		// Token: 0x0600CA2F RID: 51759 RVA: 0x0049BE50 File Offset: 0x0049A050
+		// Token: 0x0600CA9F RID: 51871 RVA: 0x0049F138 File Offset: 0x0049D338
 		public override void OnClientPerform(Entity target)
 		{
 			EntityPlayerLocal entityPlayerLocal = target as EntityPlayerLocal;
@@ -17,7 +17,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CA30 RID: 51760 RVA: 0x0049BE88 File Offset: 0x0049A088
+		// Token: 0x0600CAA0 RID: 51872 RVA: 0x0049F170 File Offset: 0x0049D370
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -32,7 +32,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CA31 RID: 51761 RVA: 0x0049BEFF File Offset: 0x0049A0FF
+		// Token: 0x0600CAA1 RID: 51873 RVA: 0x0049F1E7 File Offset: 0x0049D3E7
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -44,19 +44,19 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009823 RID: 38947
+		// Token: 0x0400988E RID: 39054
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string textKey = "";
 
-		// Token: 0x04009824 RID: 38948
+		// Token: 0x0400988F RID: 39055
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string text = "";
 
-		// Token: 0x04009825 RID: 38949
+		// Token: 0x04009890 RID: 39056
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropText = "text";
 
-		// Token: 0x04009826 RID: 38950
+		// Token: 0x04009891 RID: 39057
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropTextKey = "text_key";
 	}

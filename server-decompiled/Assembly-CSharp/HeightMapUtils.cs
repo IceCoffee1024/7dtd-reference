@@ -3,10 +3,10 @@ using System.IO;
 using System.Runtime.InteropServices;
 using UnityEngine;
 
-// Token: 0x0200144C RID: 5196
+// Token: 0x02001451 RID: 5201
 public static class HeightMapUtils
 {
-	// Token: 0x0600A2AF RID: 41647 RVA: 0x003D1070 File Offset: 0x003CF270
+	// Token: 0x0600A2E8 RID: 41704 RVA: 0x003D36F4 File Offset: 0x003D18F4
 	public static bool TryGetHeightDataFromResources(string levelName, out float[,] heightData)
 	{
 		Texture2D texture2D = Resources.Load("Data/Worlds/" + levelName + "/dtm", typeof(Texture2D)) as Texture2D;
@@ -20,7 +20,7 @@ public static class HeightMapUtils
 		return true;
 	}
 
-	// Token: 0x0600A2B0 RID: 41648 RVA: 0x003D10C0 File Offset: 0x003CF2C0
+	// Token: 0x0600A2E9 RID: 41705 RVA: 0x003D3744 File Offset: 0x003D1944
 	public static float[,] GetHeightDataFromWorld(string worldPath, bool loadPNG = true)
 	{
 		string text = worldPath + "/dtm";
@@ -42,7 +42,7 @@ public static class HeightMapUtils
 		return array;
 	}
 
-	// Token: 0x0600A2B1 RID: 41649 RVA: 0x003D1144 File Offset: 0x003CF344
+	// Token: 0x0600A2EA RID: 41706 RVA: 0x003D37C8 File Offset: 0x003D19C8
 	public static float[,] GetHeightDataFromImageFile(string filePath)
 	{
 		if (!SdFile.Exists(filePath))
@@ -55,7 +55,7 @@ public static class HeightMapUtils
 		return array;
 	}
 
-	// Token: 0x0600A2B2 RID: 41650 RVA: 0x003D1178 File Offset: 0x003CF378
+	// Token: 0x0600A2EB RID: 41707 RVA: 0x003D37FC File Offset: 0x003D19FC
 	public static float[,] ConvertDTMToHeightData(Color[] dtmPixs, int dtmSize, bool _bFlip = false)
 	{
 		float[,] array = new float[dtmSize, dtmSize];
@@ -82,7 +82,7 @@ public static class HeightMapUtils
 		return array;
 	}
 
-	// Token: 0x0600A2B3 RID: 41651 RVA: 0x003D120C File Offset: 0x003CF40C
+	// Token: 0x0600A2EC RID: 41708 RVA: 0x003D3890 File Offset: 0x003D1A90
 	public static float[,] ConvertDTMToHeightData(Texture2D dtm, bool _bFlip = false)
 	{
 		Color[] pixels = dtm.GetPixels();
@@ -112,7 +112,7 @@ public static class HeightMapUtils
 		return array;
 	}
 
-	// Token: 0x0600A2B4 RID: 41652 RVA: 0x003D12DC File Offset: 0x003CF4DC
+	// Token: 0x0600A2ED RID: 41709 RVA: 0x003D3960 File Offset: 0x003D1B60
 	public static float[,] ConvertDTMToTerrainStampData(Texture2D dtm)
 	{
 		Color[] pixels = dtm.GetPixels();
@@ -127,7 +127,7 @@ public static class HeightMapUtils
 		return array;
 	}
 
-	// Token: 0x0600A2B5 RID: 41653 RVA: 0x003D1344 File Offset: 0x003CF544
+	// Token: 0x0600A2EE RID: 41710 RVA: 0x003D39C8 File Offset: 0x003D1BC8
 	public static float[,] ConvertDTMToHeightData(Color32[] dtmPixs, int w, int h, bool _bFlip = false)
 	{
 		float[,] array = new float[w, h];
@@ -162,7 +162,7 @@ public static class HeightMapUtils
 		return array;
 	}
 
-	// Token: 0x0600A2B6 RID: 41654 RVA: 0x003D1468 File Offset: 0x003CF668
+	// Token: 0x0600A2EF RID: 41711 RVA: 0x003D3AEC File Offset: 0x003D1CEC
 	public static float[,] LoadRAWToHeightData(string _filePath)
 	{
 		ushort[] array = HeightMapUtils.LoadHeightMapRAW(_filePath);
@@ -180,7 +180,7 @@ public static class HeightMapUtils
 		return array2;
 	}
 
-	// Token: 0x0600A2B7 RID: 41655 RVA: 0x003D14DC File Offset: 0x003CF6DC
+	// Token: 0x0600A2F0 RID: 41712 RVA: 0x003D3B60 File Offset: 0x003D1D60
 	public static ushort[] LoadHeightMapRAW(string _filePath)
 	{
 		ushort[] array3;
@@ -218,7 +218,7 @@ public static class HeightMapUtils
 		return array3;
 	}
 
-	// Token: 0x0600A2B8 RID: 41656 RVA: 0x003D15C4 File Offset: 0x003CF7C4
+	// Token: 0x0600A2F1 RID: 41713 RVA: 0x003D3C48 File Offset: 0x003D1E48
 	public unsafe static IBackedArray<ushort> LoadHeightMapRAW(string _filePath, int w, int h, float _fac = 1f, int _clampHeight = 1)
 	{
 		_clampHeight *= 256;
@@ -268,7 +268,7 @@ public static class HeightMapUtils
 		return backedArray2;
 	}
 
-	// Token: 0x0600A2B9 RID: 41657 RVA: 0x003D1708 File Offset: 0x003CF908
+	// Token: 0x0600A2F2 RID: 41714 RVA: 0x003D3D8C File Offset: 0x003D1F8C
 	public static float[,] LoadHeightMapRAWAsUnityHeightMap(string _filePath, int w, int h, float _fac = 1f)
 	{
 		float[,] array3;
@@ -301,7 +301,7 @@ public static class HeightMapUtils
 		return array3;
 	}
 
-	// Token: 0x0600A2BA RID: 41658 RVA: 0x003D17C8 File Offset: 0x003CF9C8
+	// Token: 0x0600A2F3 RID: 41715 RVA: 0x003D3E4C File Offset: 0x003D204C
 	public static float[,] LoadHeightMapRAWAsStampData(string _filePath, float multiplier = 1f)
 	{
 		float[,] array3;
@@ -335,7 +335,7 @@ public static class HeightMapUtils
 		return array3;
 	}
 
-	// Token: 0x0600A2BB RID: 41659 RVA: 0x003D18A4 File Offset: 0x003CFAA4
+	// Token: 0x0600A2F4 RID: 41716 RVA: 0x003D3F28 File Offset: 0x003D2128
 	public static void SaveHeightMapRAW(string _filePath, int w, int h, float[] _data)
 	{
 		using (BufferedStream bufferedStream = new BufferedStream(SdFile.OpenWrite(_filePath)))
@@ -356,7 +356,7 @@ public static class HeightMapUtils
 		}
 	}
 
-	// Token: 0x0600A2BC RID: 41660 RVA: 0x003D1934 File Offset: 0x003CFB34
+	// Token: 0x0600A2F5 RID: 41717 RVA: 0x003D3FB8 File Offset: 0x003D21B8
 	public static void SaveHeightMapRAW(string _filePath, int w, int h, IBackedArray<ushort> _data)
 	{
 		using (Stream stream = SdFile.OpenWrite(_filePath))
@@ -377,7 +377,7 @@ public static class HeightMapUtils
 		}
 	}
 
-	// Token: 0x0600A2BD RID: 41661 RVA: 0x003D19BC File Offset: 0x003CFBBC
+	// Token: 0x0600A2F6 RID: 41718 RVA: 0x003D4040 File Offset: 0x003D2240
 	public static void SaveHeightMapRAW(string _filePath, int w, int h, float[,] _data)
 	{
 		using (BufferedStream bufferedStream = new BufferedStream(SdFile.OpenWrite(_filePath)))
@@ -397,7 +397,7 @@ public static class HeightMapUtils
 		}
 	}
 
-	// Token: 0x0600A2BE RID: 41662 RVA: 0x003D1A4C File Offset: 0x003CFC4C
+	// Token: 0x0600A2F7 RID: 41719 RVA: 0x003D40D0 File Offset: 0x003D22D0
 	public static void SaveHeightMapRAW(Stream _stream, float[] _data, float _offset)
 	{
 		for (int i = 0; i < _data.Length; i++)
@@ -409,7 +409,7 @@ public static class HeightMapUtils
 		}
 	}
 
-	// Token: 0x0600A2BF RID: 41663 RVA: 0x003D1A94 File Offset: 0x003CFC94
+	// Token: 0x0600A2F8 RID: 41720 RVA: 0x003D4118 File Offset: 0x003D2318
 	public static float[,] SmoothTerrain(int Passes, float[,] HeightData)
 	{
 		int length = HeightData.GetLength(0);
@@ -474,7 +474,7 @@ public static class HeightMapUtils
 		return HeightData;
 	}
 
-	// Token: 0x0600A2C0 RID: 41664 RVA: 0x003D1C10 File Offset: 0x003CFE10
+	// Token: 0x0600A2F9 RID: 41721 RVA: 0x003D4294 File Offset: 0x003D2494
 	public static float[,][,] ConvertAndSliceUnityHeightmap(ushort[] _rawHeightMap, int _heightMapWidth, int _heightMapHeight, int _sliceAtPix, int _resStep)
 	{
 		int num = _heightMapWidth / _sliceAtPix;
@@ -509,7 +509,7 @@ public static class HeightMapUtils
 		return array;
 	}
 
-	// Token: 0x0600A2C1 RID: 41665 RVA: 0x003D1CE0 File Offset: 0x003CFEE0
+	// Token: 0x0600A2FA RID: 41722 RVA: 0x003D4364 File Offset: 0x003D2564
 	public static float[,][,] ConvertAndSliceUnityHeightmapQuartered(IBackedArray<ushort> _rawHeightMap, int _heightMapWidth, int _heightMapHeight, int _sliceAtPix)
 	{
 		int num = _heightMapWidth / _sliceAtPix;
@@ -525,7 +525,7 @@ public static class HeightMapUtils
 		return array;
 	}
 
-	// Token: 0x0600A2C2 RID: 41666 RVA: 0x003D1D30 File Offset: 0x003CFF30
+	// Token: 0x0600A2FB RID: 41723 RVA: 0x003D43B4 File Offset: 0x003D25B4
 	public unsafe static float[,] ConvertUnityHeightmapSliceQuartered(IBackedArray<ushort> _rawHeightMap, int _heightMapWidth, int _heightMapHeight, int _sliceX, int _sliceZ, int _sliceAtPix)
 	{
 		float[,] array = new float[_sliceAtPix / 2 + 1, _sliceAtPix / 2 + 1];
@@ -545,7 +545,7 @@ public static class HeightMapUtils
 		return array;
 	}
 
-	// Token: 0x0600A2C3 RID: 41667 RVA: 0x003D1D94 File Offset: 0x003CFF94
+	// Token: 0x0600A2FC RID: 41724 RVA: 0x003D4418 File Offset: 0x003D2618
 	public static TileFile<float> ConvertAndSliceUnityHeightmapQuarteredToFile(IBackedArray<ushort> _rawHeightMap, int _heightMapWidth, int _heightMapHeight, int _sliceAtPix)
 	{
 		int num = _heightMapWidth / _sliceAtPix;
@@ -568,7 +568,7 @@ public static class HeightMapUtils
 		return new TileFile<float>(fileBackedArray, num3, num, num2);
 	}
 
-	// Token: 0x0600A2C4 RID: 41668 RVA: 0x003D1E34 File Offset: 0x003D0034
+	// Token: 0x0600A2FD RID: 41725 RVA: 0x003D44B8 File Offset: 0x003D26B8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public unsafe static void ConvertUnityHeightmapSliceQuartered(IBackedArray<ushort> _rawHeightMap, int _heightMapWidth, int _heightMapHeight, int _sliceX, int _sliceZ, int _sliceAtPix, Span<float> tempHeightMapData)
 	{
@@ -618,7 +618,7 @@ public static class HeightMapUtils
 		}
 	}
 
-	// Token: 0x0600A2C5 RID: 41669 RVA: 0x003D1F94 File Offset: 0x003D0194
+	// Token: 0x0600A2FE RID: 41726 RVA: 0x003D4618 File Offset: 0x003D2818
 	public static Color32[,][] ConvertAndSliceSplatmap(Color32[] _splat, int _splatMapWidth, int _splatMapHeight, int _overlapBorderPix, int _sliceAtWidth, int _resStep)
 	{
 		int num = _splatMapWidth / _sliceAtWidth;
@@ -663,7 +663,7 @@ public static class HeightMapUtils
 		return array;
 	}
 
-	// Token: 0x04007A63 RID: 31331
+	// Token: 0x04007A87 RID: 31367
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cGameHeightToU16Scale = 257f;
 }

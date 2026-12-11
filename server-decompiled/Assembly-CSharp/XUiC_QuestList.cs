@@ -2,13 +2,13 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FFE RID: 4094
+// Token: 0x02001000 RID: 4096
 [Preserve]
 public class XUiC_QuestList : XUiController
 {
-	// Token: 0x17000F1E RID: 3870
-	// (get) Token: 0x06008092 RID: 32914 RVA: 0x0030D91B File Offset: 0x0030BB1B
-	// (set) Token: 0x06008093 RID: 32915 RVA: 0x0030D923 File Offset: 0x0030BB23
+	// Token: 0x17000F21 RID: 3873
+	// (get) Token: 0x060080B8 RID: 32952 RVA: 0x0030F187 File Offset: 0x0030D387
+	// (set) Token: 0x060080B9 RID: 32953 RVA: 0x0030F18F File Offset: 0x0030D38F
 	public int Page
 	{
 		get
@@ -30,9 +30,9 @@ public class XUiC_QuestList : XUiController
 		}
 	}
 
-	// Token: 0x17000F1F RID: 3871
-	// (get) Token: 0x06008094 RID: 32916 RVA: 0x0030D953 File Offset: 0x0030BB53
-	// (set) Token: 0x06008095 RID: 32917 RVA: 0x0030D95C File Offset: 0x0030BB5C
+	// Token: 0x17000F22 RID: 3874
+	// (get) Token: 0x060080BA RID: 32954 RVA: 0x0030F1BF File Offset: 0x0030D3BF
+	// (set) Token: 0x060080BB RID: 32955 RVA: 0x0030F1C8 File Offset: 0x0030D3C8
 	public XUiC_QuestEntry SelectedEntry
 	{
 		get
@@ -72,9 +72,9 @@ public class XUiC_QuestList : XUiController
 		}
 	}
 
-	// Token: 0x17000F20 RID: 3872
-	// (get) Token: 0x06008096 RID: 32918 RVA: 0x0030DA15 File Offset: 0x0030BC15
-	// (set) Token: 0x06008097 RID: 32919 RVA: 0x0030DA1D File Offset: 0x0030BC1D
+	// Token: 0x17000F23 RID: 3875
+	// (get) Token: 0x060080BC RID: 32956 RVA: 0x0030F281 File Offset: 0x0030D481
+	// (set) Token: 0x060080BD RID: 32957 RVA: 0x0030F289 File Offset: 0x0030D489
 	public int VisibleEntries
 	{
 		get
@@ -91,7 +91,7 @@ public class XUiC_QuestList : XUiController
 		}
 	}
 
-	// Token: 0x06008098 RID: 32920 RVA: 0x0030DA38 File Offset: 0x0030BC38
+	// Token: 0x060080BE RID: 32958 RVA: 0x0030F2A4 File Offset: 0x0030D4A4
 	public override void Init()
 	{
 		base.Init();
@@ -116,7 +116,7 @@ public class XUiC_QuestList : XUiController
 		}
 	}
 
-	// Token: 0x06008099 RID: 32921 RVA: 0x0030DAEC File Offset: 0x0030BCEC
+	// Token: 0x060080BF RID: 32959 RVA: 0x0030F358 File Offset: 0x0030D558
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -171,7 +171,7 @@ public class XUiC_QuestList : XUiController
 		}
 	}
 
-	// Token: 0x0600809A RID: 32922 RVA: 0x0030DCC8 File Offset: 0x0030BEC8
+	// Token: 0x060080C0 RID: 32960 RVA: 0x0030F534 File Offset: 0x0030D734
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnPressQuest(XUiController _sender, int _mouseButton)
 	{
@@ -193,7 +193,7 @@ public class XUiC_QuestList : XUiController
 		}
 	}
 
-	// Token: 0x0600809B RID: 32923 RVA: 0x0030DD6C File Offset: 0x0030BF6C
+	// Token: 0x060080C1 RID: 32961 RVA: 0x0030F5D8 File Offset: 0x0030D7D8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnScrollQuest(XUiController _sender, float _delta)
 	{
@@ -219,7 +219,7 @@ public class XUiC_QuestList : XUiController
 		}
 	}
 
-	// Token: 0x0600809C RID: 32924 RVA: 0x0030DD99 File Offset: 0x0030BF99
+	// Token: 0x060080C2 RID: 32962 RVA: 0x0030F605 File Offset: 0x0030D805
 	public void SetQuestList(List<Quest> newQuestList)
 	{
 		this.Page = 0;
@@ -227,7 +227,7 @@ public class XUiC_QuestList : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x0600809D RID: 32925 RVA: 0x0030DDB0 File Offset: 0x0030BFB0
+	// Token: 0x060080C3 RID: 32963 RVA: 0x0030F61C File Offset: 0x0030D81C
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -236,7 +236,7 @@ public class XUiC_QuestList : XUiController
 		this.xui.QuestTracker.OnTrackedQuestChanged += this.QuestTracker_OnTrackedQuestChanged;
 	}
 
-	// Token: 0x0600809E RID: 32926 RVA: 0x0030DE0C File Offset: 0x0030C00C
+	// Token: 0x060080C4 RID: 32964 RVA: 0x0030F678 File Offset: 0x0030D878
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void QuestTracker_OnTrackedQuestChanged()
 	{
@@ -246,7 +246,7 @@ public class XUiC_QuestList : XUiController
 		}
 	}
 
-	// Token: 0x0600809F RID: 32927 RVA: 0x0030DE41 File Offset: 0x0030C041
+	// Token: 0x060080C5 RID: 32965 RVA: 0x0030F6AD File Offset: 0x0030D8AD
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -254,7 +254,7 @@ public class XUiC_QuestList : XUiController
 		this.xui.QuestTracker.OnTrackedQuestChanged -= this.QuestTracker_OnTrackedQuestChanged;
 	}
 
-	// Token: 0x060080A0 RID: 32928 RVA: 0x0030DE7C File Offset: 0x0030C07C
+	// Token: 0x060080C6 RID: 32966 RVA: 0x0030F6E8 File Offset: 0x0030D8E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void QuestJournal_QuestChanged(Quest q)
 	{
@@ -264,43 +264,43 @@ public class XUiC_QuestList : XUiController
 		}
 	}
 
-	// Token: 0x060080A1 RID: 32929 RVA: 0x0030DEA0 File Offset: 0x0030C0A0
+	// Token: 0x060080C7 RID: 32967 RVA: 0x0030F70C File Offset: 0x0030D90C
 	public bool HasQuests()
 	{
 		return this.questList != null && this.questList.Count > 0;
 	}
 
-	// Token: 0x04005F55 RID: 24405
+	// Token: 0x04005F6A RID: 24426
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityPlayerLocal player;
 
-	// Token: 0x04005F56 RID: 24406
+	// Token: 0x04005F6B RID: 24427
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<XUiC_QuestEntry> entryList = new List<XUiC_QuestEntry>();
 
-	// Token: 0x04005F57 RID: 24407
+	// Token: 0x04005F6C RID: 24428
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int page;
 
-	// Token: 0x04005F58 RID: 24408
+	// Token: 0x04005F6D RID: 24429
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_QuestEntry selectedEntry;
 
-	// Token: 0x04005F59 RID: 24409
+	// Token: 0x04005F6E RID: 24430
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<Quest> questList = new List<Quest>();
 
-	// Token: 0x04005F5A RID: 24410
+	// Token: 0x04005F6F RID: 24431
 	public XUiC_QuestListWindow QuestListWindow;
 
-	// Token: 0x04005F5B RID: 24411
+	// Token: 0x04005F70 RID: 24432
 	public XUiC_QuestSharedList SharedList;
 
-	// Token: 0x04005F5C RID: 24412
+	// Token: 0x04005F71 RID: 24433
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_Paging pager;
 
-	// Token: 0x04005F5D RID: 24413
+	// Token: 0x04005F72 RID: 24434
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int visibleEntries;
 }

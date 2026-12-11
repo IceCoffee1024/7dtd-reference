@@ -6,20 +6,20 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockForge : BlockWorkstation
 {
-	// Token: 0x0600078E RID: 1934 RVA: 0x00035A40 File Offset: 0x00033C40
+	// Token: 0x06000793 RID: 1939 RVA: 0x000359D9 File Offset: 0x00033BD9
 	public BlockForge()
 	{
 		this.CraftingParticleLightIntensity = 1.6f;
 	}
 
-	// Token: 0x0600078F RID: 1935 RVA: 0x00035A53 File Offset: 0x00033C53
+	// Token: 0x06000794 RID: 1940 RVA: 0x000359EC File Offset: 0x00033BEC
 	public override void OnBlockEntityTransformAfterActivated(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, BlockEntityData _ebcd)
 	{
 		base.OnBlockEntityTransformAfterActivated(_world, _blockPos, _blockValue, _ebcd);
 		this.MaterialUpdate(_world, _blockPos, _blockValue);
 	}
 
-	// Token: 0x06000790 RID: 1936 RVA: 0x00035A69 File Offset: 0x00033C69
+	// Token: 0x06000795 RID: 1941 RVA: 0x00035A02 File Offset: 0x00033C02
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void checkParticles(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue)
 	{
@@ -31,7 +31,7 @@ public class BlockForge : BlockWorkstation
 		this.MaterialUpdate(_world, _blockPos, _blockValue);
 	}
 
-	// Token: 0x06000791 RID: 1937 RVA: 0x00035A88 File Offset: 0x00033C88
+	// Token: 0x06000796 RID: 1942 RVA: 0x00035A20 File Offset: 0x00033C20
 	public override string GetActivationText(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		if (XUiM_Recipes.DisableSmelter)
@@ -45,7 +45,7 @@ public class BlockForge : BlockWorkstation
 		return _blockValue.Block.GetLocalizedBlockName() + "\n" + Localization.Get("useWorkstation", false, null);
 	}
 
-	// Token: 0x06000792 RID: 1938 RVA: 0x00035AEC File Offset: 0x00033CEC
+	// Token: 0x06000797 RID: 1943 RVA: 0x00035A84 File Offset: 0x00033C84
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void MaterialUpdate(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue)
 	{

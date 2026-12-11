@@ -2,11 +2,11 @@
 using System.Diagnostics;
 using System.Threading;
 
-// Token: 0x02000372 RID: 882
+// Token: 0x02000371 RID: 881
 [DebuggerDisplay("{X},{Z} {StateInfo}")]
 public class DynamicMeshData
 {
-	// Token: 0x060019D2 RID: 6610 RVA: 0x000948CC File Offset: 0x00092ACC
+	// Token: 0x060019DC RID: 6620 RVA: 0x000949E0 File Offset: 0x00092BE0
 	public string GetByteLengthString()
 	{
 		if (this.Bytes == null)
@@ -16,19 +16,19 @@ public class DynamicMeshData
 		return this.Bytes.Length.ToString();
 	}
 
-	// Token: 0x060019D3 RID: 6611 RVA: 0x000948F7 File Offset: 0x00092AF7
+	// Token: 0x060019DD RID: 6621 RVA: 0x00094A0B File Offset: 0x00092C0B
 	public string Path(bool isRegionQueue)
 	{
 		return DynamicMeshFile.MeshLocation + string.Format("{0},{1}.{2}", this.X, this.Z, isRegionQueue ? "region" : "mesh");
 	}
 
-	// Token: 0x060019D4 RID: 6612 RVA: 0x00094932 File Offset: 0x00092B32
+	// Token: 0x060019DE RID: 6622 RVA: 0x00094A46 File Offset: 0x00092C46
 	public bool Exists(bool isRegionQueue)
 	{
 		return SdFile.Exists(DynamicMeshFile.MeshLocation + string.Format("{0},{1}.{2}", this.X, this.Z, isRegionQueue ? "region" : "mesh"));
 	}
 
-	// Token: 0x060019D5 RID: 6613 RVA: 0x00094974 File Offset: 0x00092B74
+	// Token: 0x060019DF RID: 6623 RVA: 0x00094A88 File Offset: 0x00092C88
 	public bool GetLock(string debug)
 	{
 		DateTime now = DateTime.Now;
@@ -67,13 +67,13 @@ public class DynamicMeshData
 		return true;
 	}
 
-	// Token: 0x060019D6 RID: 6614 RVA: 0x00094A68 File Offset: 0x00092C68
+	// Token: 0x060019E0 RID: 6624 RVA: 0x00094B7C File Offset: 0x00092D7C
 	public bool ReleaseLock()
 	{
 		return this.TryExit("releaseLock");
 	}
 
-	// Token: 0x060019D7 RID: 6615 RVA: 0x00094A78 File Offset: 0x00092C78
+	// Token: 0x060019E1 RID: 6625 RVA: 0x00094B8C File Offset: 0x00092D8C
 	public bool TryTakeLock(string debug)
 	{
 		bool flag = false;
@@ -109,13 +109,13 @@ public class DynamicMeshData
 		return flag;
 	}
 
-	// Token: 0x060019D8 RID: 6616 RVA: 0x00094B2E File Offset: 0x00092D2E
+	// Token: 0x060019E2 RID: 6626 RVA: 0x00094C42 File Offset: 0x00092E42
 	public bool ThreadHasLock()
 	{
 		return Monitor.IsEntered(this._lock);
 	}
 
-	// Token: 0x060019D9 RID: 6617 RVA: 0x00094B3B File Offset: 0x00092D3B
+	// Token: 0x060019E3 RID: 6627 RVA: 0x00094C4F File Offset: 0x00092E4F
 	public bool TryGetBytes(out byte[] bytes, string debug)
 	{
 		if (this.TryTakeLock(debug))
@@ -127,7 +127,7 @@ public class DynamicMeshData
 		return false;
 	}
 
-	// Token: 0x060019DA RID: 6618 RVA: 0x00094B54 File Offset: 0x00092D54
+	// Token: 0x060019E4 RID: 6628 RVA: 0x00094C68 File Offset: 0x00092E68
 	public bool TryExit(string debug)
 	{
 		if (!Monitor.IsEntered(this._lock))
@@ -149,19 +149,19 @@ public class DynamicMeshData
 		return true;
 	}
 
-	// Token: 0x060019DB RID: 6619 RVA: 0x00094BC4 File Offset: 0x00092DC4
+	// Token: 0x060019E5 RID: 6629 RVA: 0x00094CD8 File Offset: 0x00092ED8
 	public bool IsAvailableToLoad()
 	{
 		return this.Bytes != null && !this.StateInfo.HasFlag(DynamicMeshStates.MarkedForDelete) && !this.StateInfo.HasFlag(DynamicMeshStates.ThreadUpdating) && !this.StateInfo.HasFlag(DynamicMeshStates.LoadRequired);
 	}
 
-	// Token: 0x060019DC RID: 6620 RVA: 0x00094C25 File Offset: 0x00092E25
+	// Token: 0x060019E6 RID: 6630 RVA: 0x00094D39 File Offset: 0x00092F39
 	public string ToDebugLocation()
 	{
 		return string.Format("{0}:{1},{2}", this.IsRegion ? "R" : "C", this.X, this.Z);
 	}
 
-	// Token: 0x060019DD RID: 6621 RVA: 0x00094C5B File Offset: 0x00092E5B
+	// Token: 0x060019E7 RID: 6631 RVA: 0x00094D6F File Offset: 0x00092F6F
 	public void ClearUnloadMarks()
 	{
 		this.StateInfo &= ~DynamicMeshStates.UnloadMark1;
@@ -169,7 +169,7 @@ public class DynamicMeshData
 		this.StateInfo &= ~DynamicMeshStates.UnloadMark3;
 	}
 
-	// Token: 0x060019DE RID: 6622 RVA: 0x00094C8A File Offset: 0x00092E8A
+	// Token: 0x060019E8 RID: 6632 RVA: 0x00094D9E File Offset: 0x00092F9E
 	public static DynamicMeshData Create(int x, int z, bool isRegion)
 	{
 		return new DynamicMeshData
@@ -180,29 +180,29 @@ public class DynamicMeshData
 		};
 	}
 
-	// Token: 0x04001058 RID: 4184
+	// Token: 0x0400105B RID: 4187
 	public byte[] Bytes;
 
-	// Token: 0x04001059 RID: 4185
+	// Token: 0x0400105C RID: 4188
 	[PublicizedFrom(EAccessModifier.Private)]
 	public object _lock = new object();
 
-	// Token: 0x0400105A RID: 4186
+	// Token: 0x0400105D RID: 4189
 	public string lastLock;
 
-	// Token: 0x0400105B RID: 4187
+	// Token: 0x0400105E RID: 4190
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsRegion;
 
-	// Token: 0x0400105C RID: 4188
+	// Token: 0x0400105F RID: 4191
 	public DynamicMeshStates StateInfo;
 
-	// Token: 0x0400105D RID: 4189
+	// Token: 0x04001060 RID: 4192
 	public int X;
 
-	// Token: 0x0400105E RID: 4190
+	// Token: 0x04001061 RID: 4193
 	public int Z;
 
-	// Token: 0x0400105F RID: 4191
+	// Token: 0x04001062 RID: 4194
 	public int StreamLength;
 }

@@ -4,12 +4,12 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02001097 RID: 4247
+// Token: 0x02001099 RID: 4249
 [Preserve]
 public class XUiC_SpawnNearFriendsList : XUiC_List<XUiC_SpawnNearFriendsList.ListEntry>
 {
-	// Token: 0x17000FDC RID: 4060
-	// (get) Token: 0x0600867C RID: 34428 RVA: 0x00336C2E File Offset: 0x00334E2E
+	// Token: 0x17000FDF RID: 4063
+	// (get) Token: 0x060086A2 RID: 34466 RVA: 0x0033856E File Offset: 0x0033676E
 	public static AllowSpawnNearFriend SpawnNearFriendMode
 	{
 		get
@@ -28,11 +28,11 @@ public class XUiC_SpawnNearFriendsList : XUiC_List<XUiC_SpawnNearFriendsList.Lis
 	}
 
 	// Token: 0x140000DB RID: 219
-	// (add) Token: 0x0600867D RID: 34429 RVA: 0x00336C60 File Offset: 0x00334E60
-	// (remove) Token: 0x0600867E RID: 34430 RVA: 0x00336C98 File Offset: 0x00334E98
+	// (add) Token: 0x060086A3 RID: 34467 RVA: 0x003385A0 File Offset: 0x003367A0
+	// (remove) Token: 0x060086A4 RID: 34468 RVA: 0x003385D8 File Offset: 0x003367D8
 	public event Action<PersistentPlayerData> SpawnClicked;
 
-	// Token: 0x0600867F RID: 34431 RVA: 0x00336CD0 File Offset: 0x00334ED0
+	// Token: 0x060086A5 RID: 34469 RVA: 0x00338610 File Offset: 0x00336810
 	public override void Init()
 	{
 		base.Init();
@@ -57,7 +57,7 @@ public class XUiC_SpawnNearFriendsList : XUiC_List<XUiC_SpawnNearFriendsList.Lis
 		}
 	}
 
-	// Token: 0x06008680 RID: 34432 RVA: 0x00336D10 File Offset: 0x00334F10
+	// Token: 0x060086A6 RID: 34470 RVA: 0x00338650 File Offset: 0x00336850
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -73,7 +73,7 @@ public class XUiC_SpawnNearFriendsList : XUiC_List<XUiC_SpawnNearFriendsList.Lis
 		}
 	}
 
-	// Token: 0x06008681 RID: 34433 RVA: 0x00336D8C File Offset: 0x00334F8C
+	// Token: 0x060086A7 RID: 34471 RVA: 0x003386CC File Offset: 0x003368CC
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -88,21 +88,21 @@ public class XUiC_SpawnNearFriendsList : XUiC_List<XUiC_SpawnNearFriendsList.Lis
 		}
 	}
 
-	// Token: 0x06008682 RID: 34434 RVA: 0x00336E01 File Offset: 0x00335001
+	// Token: 0x060086A8 RID: 34472 RVA: 0x00338741 File Offset: 0x00336941
 	public override void Cleanup()
 	{
 		base.Cleanup();
 		XUiC_SpawnNearFriendsList.Instance = null;
 	}
 
-	// Token: 0x06008683 RID: 34435 RVA: 0x00336E0F File Offset: 0x0033500F
+	// Token: 0x060086A9 RID: 34473 RVA: 0x0033874F File Offset: 0x0033694F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void playersDictChanged(object _sender, DictionaryChangedEventArgs<PlatformUserIdentifierAbs, PersistentPlayerData> _e)
 	{
 		this.UpdatePlayers();
 	}
 
-	// Token: 0x06008684 RID: 34436 RVA: 0x00336E18 File Offset: 0x00335018
+	// Token: 0x060086AA RID: 34474 RVA: 0x00338758 File Offset: 0x00336958
 	public void UpdatePlayers()
 	{
 		XUiC_SpawnNearFriendsList.<>c__DisplayClass13_0 CS$<>8__locals1 = new XUiC_SpawnNearFriendsList.<>c__DisplayClass13_0();
@@ -116,7 +116,7 @@ public class XUiC_SpawnNearFriendsList : XUiC_List<XUiC_SpawnNearFriendsList.Lis
 		}
 	}
 
-	// Token: 0x06008685 RID: 34437 RVA: 0x00336E78 File Offset: 0x00335078
+	// Token: 0x060086AB RID: 34475 RVA: 0x003387B8 File Offset: 0x003369B8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -135,7 +135,7 @@ public class XUiC_SpawnNearFriendsList : XUiC_List<XUiC_SpawnNearFriendsList.Lis
 		return true;
 	}
 
-	// Token: 0x06008686 RID: 34438 RVA: 0x00336EE8 File Offset: 0x003350E8
+	// Token: 0x060086AC RID: 34476 RVA: 0x00338828 File Offset: 0x00336A28
 	public override void RebuildList(bool _resetFilter = false)
 	{
 		this.allEntries.Clear();
@@ -174,15 +174,15 @@ public class XUiC_SpawnNearFriendsList : XUiC_List<XUiC_SpawnNearFriendsList.Lis
 		base.RebuildList(_resetFilter);
 	}
 
-	// Token: 0x04006403 RID: 25603
+	// Token: 0x04006418 RID: 25624
 	public static XUiC_SpawnNearFriendsList Instance;
 
-	// Token: 0x02001098 RID: 4248
+	// Token: 0x0200109A RID: 4250
 	[Preserve]
 	public class ListEntry : XUiListEntry<XUiC_SpawnNearFriendsList.ListEntry>
 	{
-		// Token: 0x17000FDD RID: 4061
-		// (get) Token: 0x06008689 RID: 34441 RVA: 0x0033704A File Offset: 0x0033524A
+		// Token: 0x17000FE0 RID: 4064
+		// (get) Token: 0x060086AF RID: 34479 RVA: 0x0033898A File Offset: 0x00336B8A
 		public bool IsFriend
 		{
 			get
@@ -191,8 +191,8 @@ public class XUiC_SpawnNearFriendsList : XUiC_List<XUiC_SpawnNearFriendsList.Lis
 			}
 		}
 
-		// Token: 0x17000FDE RID: 4062
-		// (get) Token: 0x0600868A RID: 34442 RVA: 0x0033705A File Offset: 0x0033525A
+		// Token: 0x17000FE1 RID: 4065
+		// (get) Token: 0x060086B0 RID: 34480 RVA: 0x0033899A File Offset: 0x00336B9A
 		public bool ValidSpawn
 		{
 			get
@@ -201,8 +201,8 @@ public class XUiC_SpawnNearFriendsList : XUiC_List<XUiC_SpawnNearFriendsList.Lis
 			}
 		}
 
-		// Token: 0x17000FDF RID: 4063
-		// (get) Token: 0x0600868B RID: 34443 RVA: 0x0033706C File Offset: 0x0033526C
+		// Token: 0x17000FE2 RID: 4066
+		// (get) Token: 0x060086B1 RID: 34481 RVA: 0x003389AC File Offset: 0x00336BAC
 		public string InvalidSpawnReason
 		{
 			get
@@ -219,7 +219,7 @@ public class XUiC_SpawnNearFriendsList : XUiC_List<XUiC_SpawnNearFriendsList.Lis
 			}
 		}
 
-		// Token: 0x0600868C RID: 34444 RVA: 0x00337094 File Offset: 0x00335294
+		// Token: 0x060086B2 RID: 34482 RVA: 0x003389D4 File Offset: 0x00336BD4
 		public ListEntry(int _randomSeed)
 		{
 			GameRandom tempGameRandom = GameRandomManager.Instance.GetTempGameRandom(_randomSeed);
@@ -237,7 +237,7 @@ public class XUiC_SpawnNearFriendsList : XUiC_List<XUiC_SpawnNearFriendsList.Lis
 			this.iconCrossplaySprite = "ui_platform_pc";
 		}
 
-		// Token: 0x0600868D RID: 34445 RVA: 0x00337148 File Offset: 0x00335348
+		// Token: 0x060086B3 RID: 34483 RVA: 0x00338A88 File Offset: 0x00336C88
 		public ListEntry(PersistentPlayerData _persistentPlayerData, bool _showPlatformIcons)
 		{
 			this.name = _persistentPlayerData.PlayerName.AuthoredName.Text;
@@ -262,7 +262,7 @@ public class XUiC_SpawnNearFriendsList : XUiC_List<XUiC_SpawnNearFriendsList.Lis
 			this.UpdatePosition();
 		}
 
-		// Token: 0x0600868E RID: 34446 RVA: 0x00337270 File Offset: 0x00335470
+		// Token: 0x060086B4 RID: 34484 RVA: 0x00338BB0 File Offset: 0x00336DB0
 		public void UpdatePosition()
 		{
 			if (this.PersistentPlayerData == null)
@@ -309,7 +309,7 @@ public class XUiC_SpawnNearFriendsList : XUiC_List<XUiC_SpawnNearFriendsList.Lis
 			this.invalidLocationReason = string.Empty;
 		}
 
-		// Token: 0x0600868F RID: 34447 RVA: 0x00337368 File Offset: 0x00335568
+		// Token: 0x060086B5 RID: 34485 RVA: 0x00338CA8 File Offset: 0x00336EA8
 		public override int CompareTo(XUiC_SpawnNearFriendsList.ListEntry _otherEntry)
 		{
 			if (_otherEntry == null)
@@ -329,51 +329,51 @@ public class XUiC_SpawnNearFriendsList : XUiC_List<XUiC_SpawnNearFriendsList.Lis
 			return string.Compare(this.name, _otherEntry.name, StringComparison.OrdinalIgnoreCase);
 		}
 
-		// Token: 0x06008690 RID: 34448 RVA: 0x003373C2 File Offset: 0x003355C2
+		// Token: 0x060086B6 RID: 34486 RVA: 0x00338D02 File Offset: 0x00336F02
 		public override bool MatchesSearch(string _searchString)
 		{
 			return this.name.IndexOf(_searchString, StringComparison.OrdinalIgnoreCase) >= 0;
 		}
 
-		// Token: 0x04006404 RID: 25604
+		// Token: 0x04006419 RID: 25625
 		public readonly PersistentPlayerData PersistentPlayerData;
 
-		// Token: 0x04006405 RID: 25605
+		// Token: 0x0400641A RID: 25626
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly string name;
 
-		// Token: 0x04006406 RID: 25606
+		// Token: 0x0400641B RID: 25627
 		public readonly string displayName;
 
-		// Token: 0x04006407 RID: 25607
+		// Token: 0x0400641C RID: 25628
 		public readonly bool showIconCrossplay;
 
-		// Token: 0x04006408 RID: 25608
+		// Token: 0x0400641D RID: 25629
 		public readonly string iconCrossplaySprite;
 
-		// Token: 0x04006409 RID: 25609
+		// Token: 0x0400641E RID: 25630
 		public Vector3i position;
 
-		// Token: 0x0400640A RID: 25610
+		// Token: 0x0400641F RID: 25631
 		public BiomeDefinition biome;
 
-		// Token: 0x0400640B RID: 25611
+		// Token: 0x04006420 RID: 25632
 		public bool locationAllowed;
 
-		// Token: 0x0400640C RID: 25612
+		// Token: 0x04006421 RID: 25633
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string invalidLocationReason;
 
-		// Token: 0x0400640D RID: 25613
+		// Token: 0x04006422 RID: 25634
 		public readonly string friendPlatform;
 	}
 
-	// Token: 0x02001099 RID: 4249
+	// Token: 0x0200109B RID: 4251
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public class SpawnNearFriendsListEntryController : XUiC_List<XUiC_SpawnNearFriendsList.ListEntry>.XUiC_ListEntry
 	{
-		// Token: 0x06008691 RID: 34449 RVA: 0x003373D7 File Offset: 0x003355D7
+		// Token: 0x060086B7 RID: 34487 RVA: 0x00338D17 File Offset: 0x00336F17
 		public override void Init()
 		{
 			base.Init();
@@ -393,7 +393,7 @@ public class XUiC_SpawnNearFriendsList : XUiC_List<XUiC_SpawnNearFriendsList.Lis
 			};
 		}
 
-		// Token: 0x06008692 RID: 34450 RVA: 0x00337407 File Offset: 0x00335607
+		// Token: 0x060086B8 RID: 34488 RVA: 0x00338D47 File Offset: 0x00336F47
 		[XuiXmlBinding("name")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingName()
@@ -402,7 +402,7 @@ public class XUiC_SpawnNearFriendsList : XUiC_List<XUiC_SpawnNearFriendsList.Lis
 			return ((entryData != null) ? entryData.displayName : null) ?? "";
 		}
 
-		// Token: 0x06008693 RID: 34451 RVA: 0x00337424 File Offset: 0x00335624
+		// Token: 0x060086B9 RID: 34489 RVA: 0x00338D64 File Offset: 0x00336F64
 		[XuiXmlBinding("position")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingPosition()
@@ -414,7 +414,7 @@ public class XUiC_SpawnNearFriendsList : XUiC_List<XUiC_SpawnNearFriendsList.Lis
 			return "";
 		}
 
-		// Token: 0x06008694 RID: 34452 RVA: 0x0033744F File Offset: 0x0033564F
+		// Token: 0x060086BA RID: 34490 RVA: 0x00338D8F File Offset: 0x00336F8F
 		[XuiXmlBinding("biomeName")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingBiomeName()
@@ -433,7 +433,7 @@ public class XUiC_SpawnNearFriendsList : XUiC_List<XUiC_SpawnNearFriendsList.Lis
 			return text ?? "";
 		}
 
-		// Token: 0x06008695 RID: 34453 RVA: 0x00337478 File Offset: 0x00335678
+		// Token: 0x060086BB RID: 34491 RVA: 0x00338DB8 File Offset: 0x00336FB8
 		[XuiXmlBinding("locationAllowed")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool bindingLocationAllowed()
@@ -442,7 +442,7 @@ public class XUiC_SpawnNearFriendsList : XUiC_List<XUiC_SpawnNearFriendsList.Lis
 			return entryData != null && entryData.locationAllowed;
 		}
 
-		// Token: 0x06008696 RID: 34454 RVA: 0x0033748B File Offset: 0x0033568B
+		// Token: 0x060086BC RID: 34492 RVA: 0x00338DCB File Offset: 0x00336FCB
 		[XuiXmlBinding("isFriend")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool bindingIsFriend()
@@ -451,7 +451,7 @@ public class XUiC_SpawnNearFriendsList : XUiC_List<XUiC_SpawnNearFriendsList.Lis
 			return entryData != null && entryData.IsFriend;
 		}
 
-		// Token: 0x06008697 RID: 34455 RVA: 0x0033749E File Offset: 0x0033569E
+		// Token: 0x060086BD RID: 34493 RVA: 0x00338DDE File Offset: 0x00336FDE
 		[XuiXmlBinding("friendPlatform")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingFriendPlatform()
@@ -460,7 +460,7 @@ public class XUiC_SpawnNearFriendsList : XUiC_List<XUiC_SpawnNearFriendsList.Lis
 			return ((entryData != null) ? entryData.friendPlatform : null) ?? "-";
 		}
 
-		// Token: 0x06008698 RID: 34456 RVA: 0x003374BB File Offset: 0x003356BB
+		// Token: 0x060086BE RID: 34494 RVA: 0x00338DFB File Offset: 0x00336FFB
 		[XuiXmlBinding("validSpawn")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool bindingValidSpawn()
@@ -469,7 +469,7 @@ public class XUiC_SpawnNearFriendsList : XUiC_List<XUiC_SpawnNearFriendsList.Lis
 			return entryData != null && entryData.ValidSpawn;
 		}
 
-		// Token: 0x06008699 RID: 34457 RVA: 0x003374CE File Offset: 0x003356CE
+		// Token: 0x060086BF RID: 34495 RVA: 0x00338E0E File Offset: 0x0033700E
 		[XuiXmlBinding("invalidSpawnReason")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingInvalidSpawnReason()
@@ -478,7 +478,7 @@ public class XUiC_SpawnNearFriendsList : XUiC_List<XUiC_SpawnNearFriendsList.Lis
 			return ((entryData != null) ? entryData.InvalidSpawnReason : null) ?? "";
 		}
 
-		// Token: 0x0600869A RID: 34458 RVA: 0x003374EB File Offset: 0x003356EB
+		// Token: 0x060086C0 RID: 34496 RVA: 0x00338E2B File Offset: 0x0033702B
 		[XuiXmlBinding("showIconCrossplay")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool bindingShowIconCrossplay()
@@ -487,7 +487,7 @@ public class XUiC_SpawnNearFriendsList : XUiC_List<XUiC_SpawnNearFriendsList.Lis
 			return entryData != null && entryData.showIconCrossplay;
 		}
 
-		// Token: 0x0600869B RID: 34459 RVA: 0x003374FE File Offset: 0x003356FE
+		// Token: 0x060086C1 RID: 34497 RVA: 0x00338E3E File Offset: 0x0033703E
 		[XuiXmlBinding("iconCrossplaySprite")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingIconCrossplaySprite()
@@ -496,7 +496,7 @@ public class XUiC_SpawnNearFriendsList : XUiC_List<XUiC_SpawnNearFriendsList.Lis
 			return ((entryData != null) ? entryData.iconCrossplaySprite : null) ?? "";
 		}
 
-		// Token: 0x0600869C RID: 34460 RVA: 0x0033751B File Offset: 0x0033571B
+		// Token: 0x060086C2 RID: 34498 RVA: 0x00338E5B File Offset: 0x0033705B
 		[XuiXmlBinding("canShowProfile")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool bindingCanShowProfile()
@@ -505,7 +505,7 @@ public class XUiC_SpawnNearFriendsList : XUiC_List<XUiC_SpawnNearFriendsList.Lis
 			return ((entryData != null) ? entryData.PersistentPlayerData : null) != null && PlatformManager.NativePlatform.User.CanShowProfile(this.entryData.PersistentPlayerData.PlayerData.NativeId);
 		}
 
-		// Token: 0x0400640E RID: 25614
+		// Token: 0x04006423 RID: 25635
 		[PublicizedFrom(EAccessModifier.Private)]
 		public XUiController btnProfile;
 	}

@@ -1,28 +1,28 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02000644 RID: 1604
+// Token: 0x02000643 RID: 1603
 public class MapObjectVehicle : MapObject
 {
-	// Token: 0x0600341C RID: 13340 RVA: 0x0014E0FE File Offset: 0x0014C2FE
+	// Token: 0x06003433 RID: 13363 RVA: 0x0014E6C2 File Offset: 0x0014C8C2
 	public MapObjectVehicle(Entity _entity)
 		: base(EnumMapObjectType.Entity, Vector3.zero, (long)_entity.entityId, _entity, false)
 	{
 	}
 
-	// Token: 0x0600341D RID: 13341 RVA: 0x0014E115 File Offset: 0x0014C315
+	// Token: 0x06003434 RID: 13364 RVA: 0x0014E6D9 File Offset: 0x0014C8D9
 	public MapObjectVehicle(MapObjectVehicle _other)
 		: base(EnumMapObjectType.Entity, _other.position, (long)_other.entity.entityId, _other.entity, false)
 	{
 	}
 
-	// Token: 0x0600341E RID: 13342 RVA: 0x0014E9B5 File Offset: 0x0014CBB5
+	// Token: 0x06003435 RID: 13365 RVA: 0x0014EF79 File Offset: 0x0014D179
 	public override bool IsOnCompass()
 	{
 		return !(this.entity as EntityVehicle).HasDriver;
 	}
 
-	// Token: 0x0600341F RID: 13343 RVA: 0x0014E9CA File Offset: 0x0014CBCA
+	// Token: 0x06003436 RID: 13366 RVA: 0x0014EF8E File Offset: 0x0014D18E
 	public override string GetCompassIcon()
 	{
 		if (this.type == EnumMapObjectType.Entity && this.entity != null)
@@ -32,7 +32,7 @@ public class MapObjectVehicle : MapObject
 		return null;
 	}
 
-	// Token: 0x06003420 RID: 13344 RVA: 0x0004E452 File Offset: 0x0004C652
+	// Token: 0x06003437 RID: 13367 RVA: 0x0004E4CA File Offset: 0x0004C6CA
 	public override Vector3 GetRotation()
 	{
 		return Vector3.zero;

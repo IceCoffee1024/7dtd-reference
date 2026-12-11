@@ -4,8 +4,8 @@ using UnityEngine;
 // Token: 0x020000F1 RID: 241
 public class QuestGeneratorController : MonoBehaviour
 {
-	// Token: 0x17000068 RID: 104
-	// (get) Token: 0x06000627 RID: 1575 RVA: 0x0002BB8C File Offset: 0x00029D8C
+	// Token: 0x17000067 RID: 103
+	// (get) Token: 0x06000626 RID: 1574 RVA: 0x0002B9D5 File Offset: 0x00029BD5
 	public bool IsRunning
 	{
 		get
@@ -14,7 +14,7 @@ public class QuestGeneratorController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06000628 RID: 1576 RVA: 0x0002BB97 File Offset: 0x00029D97
+	// Token: 0x06000627 RID: 1575 RVA: 0x0002B9E0 File Offset: 0x00029BE0
 	public void SetGeneratorState(QuestGeneratorController.GeneratorStates state, bool isInit)
 	{
 		if (state != this.currentState)
@@ -28,7 +28,7 @@ public class QuestGeneratorController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06000629 RID: 1577 RVA: 0x0002BBCC File Offset: 0x00029DCC
+	// Token: 0x06000628 RID: 1576 RVA: 0x0002BA18 File Offset: 0x00029C18
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateStateDisplay()
 	{
@@ -69,14 +69,14 @@ public class QuestGeneratorController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600062A RID: 1578 RVA: 0x0002BCEF File Offset: 0x00029EEF
+	// Token: 0x06000629 RID: 1577 RVA: 0x0002BB3B File Offset: 0x00029D3B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
 		this.updateStateDisplay();
 	}
 
-	// Token: 0x0600062B RID: 1579 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600062A RID: 1578 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{

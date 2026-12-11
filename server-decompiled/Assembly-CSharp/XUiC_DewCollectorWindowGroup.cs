@@ -4,11 +4,11 @@ using Audio;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F3F RID: 3903
+// Token: 0x02000F41 RID: 3905
 [Preserve]
 public class XUiC_DewCollectorWindowGroup : XUiController
 {
-	// Token: 0x060079C9 RID: 31177 RVA: 0x002E1BA0 File Offset: 0x002DFDA0
+	// Token: 0x060079EE RID: 31214 RVA: 0x002E3294 File Offset: 0x002E1494
 	public override void Init()
 	{
 		base.Init();
@@ -26,7 +26,7 @@ public class XUiC_DewCollectorWindowGroup : XUiController
 		this.nonPagingHeaderWindow = base.GetChildByType<XUiC_WindowNonPagingHeader>();
 	}
 
-	// Token: 0x060079CA RID: 31178 RVA: 0x002E1CA8 File Offset: 0x002DFEA8
+	// Token: 0x060079EF RID: 31215 RVA: 0x002E339C File Offset: 0x002E159C
 	public void SetTileEntity(TileEntityCollector _te)
 	{
 		this.te = _te;
@@ -51,7 +51,7 @@ public class XUiC_DewCollectorWindowGroup : XUiController
 		this.lootingHeader = Localization.Get(blockCollector.LootLabelKey, false, null);
 	}
 
-	// Token: 0x060079CB RID: 31179 RVA: 0x002E1DCC File Offset: 0x002DFFCC
+	// Token: 0x060079F0 RID: 31216 RVA: 0x002E34C0 File Offset: 0x002E16C0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void OpenContainer()
 	{
@@ -66,7 +66,7 @@ public class XUiC_DewCollectorWindowGroup : XUiController
 		this.dewCatcherWindow.ViewComponent.IsVisible = true;
 	}
 
-	// Token: 0x060079CC RID: 31180 RVA: 0x002E1E40 File Offset: 0x002E0040
+	// Token: 0x060079F1 RID: 31217 RVA: 0x002E3534 File Offset: 0x002E1734
 	public override void OnOpen()
 	{
 		EntityPlayerLocal entityPlayer = this.xui.playerUI.entityPlayer;
@@ -86,7 +86,7 @@ public class XUiC_DewCollectorWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x060079CD RID: 31181 RVA: 0x002E1F04 File Offset: 0x002E0104
+	// Token: 0x060079F2 RID: 31218 RVA: 0x002E35F8 File Offset: 0x002E17F8
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -108,7 +108,7 @@ public class XUiC_DewCollectorWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x060079CE RID: 31182 RVA: 0x002E1FD8 File Offset: 0x002E01D8
+	// Token: 0x060079F3 RID: 31219 RVA: 0x002E36CC File Offset: 0x002E18CC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void doEvent(string activationEvent)
 	{
@@ -129,7 +129,7 @@ public class XUiC_DewCollectorWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x060079CF RID: 31183 RVA: 0x002E208D File Offset: 0x002E028D
+	// Token: 0x060079F4 RID: 31220 RVA: 0x002E3781 File Offset: 0x002E1981
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static XUiC_DewCollectorWindowGroup GetInstance(XUi _xuiInstance = null)
 	{
@@ -140,7 +140,7 @@ public class XUiC_DewCollectorWindowGroup : XUiController
 		return (XUiC_DewCollectorWindowGroup)_xuiInstance.FindWindowGroupByName(XUiC_DewCollectorWindowGroup.ID);
 	}
 
-	// Token: 0x060079D0 RID: 31184 RVA: 0x002E20AE File Offset: 0x002E02AE
+	// Token: 0x060079F5 RID: 31221 RVA: 0x002E37A2 File Offset: 0x002E19A2
 	public static Vector3i GetTeBlockPos(XUi _xuiInstance = null)
 	{
 		TileEntityCollector tileEntityCollector = XUiC_DewCollectorWindowGroup.GetInstance(_xuiInstance).te;
@@ -151,7 +151,7 @@ public class XUiC_DewCollectorWindowGroup : XUiController
 		return tileEntityCollector.ToWorldPos();
 	}
 
-	// Token: 0x060079D1 RID: 31185 RVA: 0x002E20CC File Offset: 0x002E02CC
+	// Token: 0x060079F6 RID: 31222 RVA: 0x002E37C0 File Offset: 0x002E19C0
 	public static void CloseIfOpenAtPos(Vector3i _blockPos, XUi _xuiInstance = null)
 	{
 		GUIWindowManager windowManager = XUiC_DewCollectorWindowGroup.GetInstance(_xuiInstance).xui.playerUI.windowManager;
@@ -161,70 +161,70 @@ public class XUiC_DewCollectorWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x04005A43 RID: 23107
+	// Token: 0x04005A58 RID: 23128
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_DewCollectorWindow dewCatcherWindow;
 
-	// Token: 0x04005A44 RID: 23108
+	// Token: 0x04005A59 RID: 23129
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_DewCollectorModGrid dewCollectorModGrid;
 
-	// Token: 0x04005A45 RID: 23109
+	// Token: 0x04005A5A RID: 23130
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label headerName;
 
-	// Token: 0x04005A46 RID: 23110
+	// Token: 0x04005A5B RID: 23131
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_WindowNonPagingHeader nonPagingHeaderWindow;
 
-	// Token: 0x04005A47 RID: 23111
+	// Token: 0x04005A5C RID: 23132
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_DewCollectorStack[] collectorStacks;
 
-	// Token: 0x04005A48 RID: 23112
+	// Token: 0x04005A5D RID: 23133
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TileEntityCollector te;
 
-	// Token: 0x04005A49 RID: 23113
+	// Token: 0x04005A5E RID: 23134
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController fuelWindow;
 
-	// Token: 0x04005A4A RID: 23114
+	// Token: 0x04005A5F RID: 23135
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label fuelWindowTitle;
 
-	// Token: 0x04005A4B RID: 23115
+	// Token: 0x04005A60 RID: 23136
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite fuelWindowSprite;
 
-	// Token: 0x04005A4C RID: 23116
+	// Token: 0x04005A61 RID: 23137
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_CollectorFuelGrid collectorFuelGrid;
 
-	// Token: 0x04005A4D RID: 23117
+	// Token: 0x04005A62 RID: 23138
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController catalystWindow;
 
-	// Token: 0x04005A4E RID: 23118
+	// Token: 0x04005A63 RID: 23139
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label catalystWindowTitle;
 
-	// Token: 0x04005A4F RID: 23119
+	// Token: 0x04005A64 RID: 23140
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite catalystWindowSprite;
 
-	// Token: 0x04005A50 RID: 23120
+	// Token: 0x04005A65 RID: 23141
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_CollectorFuelGrid collectorCatalyst;
 
-	// Token: 0x04005A51 RID: 23121
+	// Token: 0x04005A66 RID: 23142
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string lootingHeader;
 
-	// Token: 0x04005A52 RID: 23122
+	// Token: 0x04005A67 RID: 23143
 	public static string ID = "dewcollector";
 
-	// Token: 0x04005A53 RID: 23123
+	// Token: 0x04005A68 RID: 23144
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float totalOpenTime;
 }

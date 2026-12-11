@@ -7,29 +7,29 @@ using Services.Analytics;
 using Services.Analytics.Events;
 using UnityEngine.Scripting;
 
-// Token: 0x020006F5 RID: 1781
+// Token: 0x020006F4 RID: 1780
 [Preserve]
 public class MinEventActionSetProgressionLevel : MinEventActionTargetedBase
 {
-	// Token: 0x1700058D RID: 1421
-	// (get) Token: 0x060036D1 RID: 14033 RVA: 0x001698C5 File Offset: 0x00167AC5
-	// (set) Token: 0x060036D2 RID: 14034 RVA: 0x001698CD File Offset: 0x00167ACD
+	// Token: 0x1700058C RID: 1420
+	// (get) Token: 0x060036E9 RID: 14057 RVA: 0x00169E69 File Offset: 0x00168069
+	// (set) Token: 0x060036EA RID: 14058 RVA: 0x00169E71 File Offset: 0x00168071
 	public string progressionName
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x1700058E RID: 1422
-	// (get) Token: 0x060036D3 RID: 14035 RVA: 0x001698D6 File Offset: 0x00167AD6
-	// (set) Token: 0x060036D4 RID: 14036 RVA: 0x001698DE File Offset: 0x00167ADE
+	// Token: 0x1700058D RID: 1421
+	// (get) Token: 0x060036EB RID: 14059 RVA: 0x00169E7A File Offset: 0x0016807A
+	// (set) Token: 0x060036EC RID: 14060 RVA: 0x00169E82 File Offset: 0x00168082
 	public int level
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x060036D5 RID: 14037 RVA: 0x001698E8 File Offset: 0x00167AE8
+	// Token: 0x060036ED RID: 14061 RVA: 0x00169E8C File Offset: 0x0016808C
 	public override void Execute(MinEventParams _params)
 	{
 		if (this.targets == null)
@@ -55,36 +55,40 @@ public class MinEventActionSetProgressionLevel : MinEventActionTargetedBase
 						this.targets[i].Progression.bProgressionStatsChanged = !this.targets[i].isEntityRemote;
 						this.targets[i].bPlayerStatsChanged |= !this.targets[i].isEntityRemote;
 					}
-					EntityPlayerLocal entityPlayerLocal = this.targets[i] as EntityPlayerLocal;
-					int num = progressionValue.ProgressionClass.Parent.Children.IndexOf(progressionValue.ProgressionClass);
-					string text = string.Format("Volume {0}", num + 1);
-					PlayerPerkProgressionEventData playerPerkProgressionEventData = new PlayerPerkProgressionEventData
+					if (!Helper.IsEditingOrPlaytesting())
 					{
-						ServerId = Helper.GetServerId(),
-						SaveId = Helper.GetSaveId(),
-						ProgressionEventTS = DateTime.UtcNow.ToString("O"),
-						ElapsedTime = (int)(entityPlayerLocal.totalTimePlayed * 60f),
-						PlayerLevel = entityPlayerLocal.Progression.Level,
-						PerkSection = progressionValue.ProgressionClass.Parent.ParentName,
-						PerkSubSection = text,
-						PerkParent = progressionValue.ProgressionClass.ParentName,
-						PerkName = progressionValue.ProgressionClass.Name,
-						ChangeType = "Learn",
-						ChangeSource = "Book"
-					};
-					ServiceProvider.Instance.Get<IAnalyticsService>().LogEvent(playerPerkProgressionEventData);
+						EntityPlayerLocal entityPlayerLocal = this.targets[i] as EntityPlayerLocal;
+						int num = progressionValue.ProgressionClass.Parent.Children.IndexOf(progressionValue.ProgressionClass);
+						string text = string.Format("Volume {0}", num + 1);
+						PlayerPerkProgressionEventData playerPerkProgressionEventData = new PlayerPerkProgressionEventData
+						{
+							ServerId = Helper.GetServerId(),
+							SaveId = Helper.GetSaveId(),
+							ProgressionEventTS = DateTime.UtcNow.ToString("O"),
+							ElapsedTime = (int)(entityPlayerLocal.totalTimePlayed * 60f),
+							InGameDays = GameUtils.WorldTimeToDays(GameManager.Instance.World.worldTime),
+							PlayerLevel = entityPlayerLocal.Progression.Level,
+							PerkSection = progressionValue.ProgressionClass.Parent.ParentName,
+							PerkSubSection = text,
+							PerkParent = progressionValue.ProgressionClass.ParentName,
+							PerkName = progressionValue.ProgressionClass.Name,
+							ChangeType = "Learn",
+							ChangeSource = "Book"
+						};
+						ServiceProvider.Instance.Get<IAnalyticsService>().LogEvent(playerPerkProgressionEventData);
+					}
 				}
 			}
 		}
 	}
 
-	// Token: 0x060036D6 RID: 14038 RVA: 0x00169B2A File Offset: 0x00167D2A
+	// Token: 0x060036EE RID: 14062 RVA: 0x0016A0F2 File Offset: 0x001682F2
 	public override bool CanExecute(MinEventTypes _eventType, MinEventParams _params)
 	{
 		return base.CanExecute(_eventType, _params) && this.progressionName != null && this.level >= -1;
 	}
 
-	// Token: 0x060036D7 RID: 14039 RVA: 0x00169B4C File Offset: 0x00167D4C
+	// Token: 0x060036EF RID: 14063 RVA: 0x0016A114 File Offset: 0x00168314
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);

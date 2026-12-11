@@ -4,10 +4,10 @@ using Steamworks;
 
 namespace Platform.Steam
 {
-	// Token: 0x02001D08 RID: 7432
+	// Token: 0x02001D1C RID: 7452
 	public class VirtualKeyboard : IVirtualKeyboard
 	{
-		// Token: 0x0600DC1C RID: 56348 RVA: 0x004E997B File Offset: 0x004E7B7B
+		// Token: 0x0600DCA2 RID: 56482 RVA: 0x004ED49B File Offset: 0x004EB69B
 		public void Init(IPlatform _owner)
 		{
 			_owner.Api.ClientApiInitialized += delegate
@@ -31,7 +31,7 @@ namespace Platform.Steam
 			};
 		}
 
-		// Token: 0x0600DC1D RID: 56349 RVA: 0x004E9994 File Offset: 0x004E7B94
+		// Token: 0x0600DCA3 RID: 56483 RVA: 0x004ED4B4 File Offset: 0x004EB6B4
 		public string Open(string _title, string _defaultText, Action<bool, string> _onTextReceived, UIInput.InputType _mode = UIInput.InputType.Standard, bool _multiLine = false, uint singleLineLength = 200U)
 		{
 			if (this.onTextReceived != null)
@@ -55,12 +55,12 @@ namespace Platform.Steam
 			return Localization.Get("ttSteamBPM", false, null);
 		}
 
-		// Token: 0x0600DC1E RID: 56350 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600DCA4 RID: 56484 RVA: 0x000027FC File Offset: 0x000009FC
 		public void Destroy()
 		{
 		}
 
-		// Token: 0x0600DC1F RID: 56351 RVA: 0x004E9A24 File Offset: 0x004E7C24
+		// Token: 0x0600DCA5 RID: 56485 RVA: 0x004ED544 File Offset: 0x004EB744
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void GamePadTextInputDismissed_Callback(GamepadTextInputDismissed_t _result)
 		{
@@ -75,7 +75,7 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DC20 RID: 56352 RVA: 0x004E9AA0 File Offset: 0x004E7CA0
+		// Token: 0x0600DCA6 RID: 56486 RVA: 0x004ED5C0 File Offset: 0x004EB7C0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator debugOut()
 		{
@@ -96,15 +96,15 @@ namespace Platform.Steam
 			yield break;
 		}
 
-		// Token: 0x0400A6BA RID: 42682
+		// Token: 0x0400A736 RID: 42806
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Callback<GamepadTextInputDismissed_t> m_TextInputDismissed;
 
-		// Token: 0x0400A6BB RID: 42683
+		// Token: 0x0400A737 RID: 42807
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Action<bool, string> onTextReceived;
 
-		// Token: 0x0400A6BC RID: 42684
+		// Token: 0x0400A738 RID: 42808
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string textBefore;
 	}

@@ -4,17 +4,17 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020005EB RID: 1515
+// Token: 0x020005EA RID: 1514
 [Preserve]
 public class ItemActionUseOther : ItemAction
 {
-	// Token: 0x06003156 RID: 12630 RVA: 0x0013F87E File Offset: 0x0013DA7E
+	// Token: 0x0600316B RID: 12651 RVA: 0x0013FDD6 File Offset: 0x0013DFD6
 	public override ItemActionData CreateModifierData(ItemInventoryData _invData, int _indexInEntityOfAction)
 	{
 		return new ItemActionUseOther.FeedInventoryData(_invData, _indexInEntityOfAction);
 	}
 
-	// Token: 0x06003157 RID: 12631 RVA: 0x0013F888 File Offset: 0x0013DA88
+	// Token: 0x0600316C RID: 12652 RVA: 0x0013FDE0 File Offset: 0x0013DFE0
 	public override void ReadFrom(DynamicProperties _props)
 	{
 		base.ReadFrom(_props);
@@ -41,7 +41,7 @@ public class ItemActionUseOther : ItemAction
 		this.CreateItemCount = 1;
 	}
 
-	// Token: 0x06003158 RID: 12632 RVA: 0x0013F944 File Offset: 0x0013DB44
+	// Token: 0x0600316D RID: 12653 RVA: 0x0013FE9C File Offset: 0x0013E09C
 	public override void StopHolding(ItemActionData _data)
 	{
 		base.StopHolding(_data);
@@ -56,7 +56,7 @@ public class ItemActionUseOther : ItemAction
 		}
 	}
 
-	// Token: 0x06003159 RID: 12633 RVA: 0x0013F9A4 File Offset: 0x0013DBA4
+	// Token: 0x0600316E RID: 12654 RVA: 0x0013FEFC File Offset: 0x0013E0FC
 	public override bool CanExecute(ItemActionData _actionData)
 	{
 		if (Time.time - _actionData.lastUseTime < this.Delay)
@@ -88,7 +88,7 @@ public class ItemActionUseOther : ItemAction
 		return base.CanExecute(_actionData);
 	}
 
-	// Token: 0x0600315A RID: 12634 RVA: 0x0013FAE0 File Offset: 0x0013DCE0
+	// Token: 0x0600316F RID: 12655 RVA: 0x00140038 File Offset: 0x0013E238
 	public override void ExecuteAction(ItemActionData _actionData, bool _bReleased)
 	{
 		if (!_bReleased)
@@ -162,20 +162,20 @@ public class ItemActionUseOther : ItemAction
 		feedInventoryData.TargetEntity = null;
 	}
 
-	// Token: 0x0600315B RID: 12635 RVA: 0x0013FE08 File Offset: 0x0013E008
+	// Token: 0x06003170 RID: 12656 RVA: 0x00140360 File Offset: 0x0013E560
 	public override bool IsActionRunning(ItemActionData _actionData)
 	{
 		ItemActionUseOther.FeedInventoryData feedInventoryData = (ItemActionUseOther.FeedInventoryData)_actionData;
 		return feedInventoryData.bFeedingStarted && Time.time - feedInventoryData.lastUseTime < this.Delay;
 	}
 
-	// Token: 0x0600315C RID: 12636 RVA: 0x0013FE3B File Offset: 0x0013E03B
+	// Token: 0x06003171 RID: 12657 RVA: 0x00140393 File Offset: 0x0013E593
 	public override void OnHoldingUpdate(ItemActionData _actionData)
 	{
 		ItemActionUseOther.FeedInventoryData feedInventoryData = (ItemActionUseOther.FeedInventoryData)_actionData;
 	}
 
-	// Token: 0x0600315D RID: 12637 RVA: 0x0013FE44 File Offset: 0x0013E044
+	// Token: 0x06003172 RID: 12658 RVA: 0x0014039C File Offset: 0x0013E59C
 	public static Entity GetEntityFromHit(WorldRayHitInfo hitInfo)
 	{
 		Transform hitRootTransform = GameUtils.GetHitRootTransform(hitInfo.tag, hitInfo.transform);
@@ -186,14 +186,14 @@ public class ItemActionUseOther : ItemAction
 		return null;
 	}
 
-	// Token: 0x0600315E RID: 12638 RVA: 0x0013FE74 File Offset: 0x0013E074
+	// Token: 0x06003173 RID: 12659 RVA: 0x001403CC File Offset: 0x0013E5CC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool canShowOverlay(ItemActionData _actionData)
 	{
 		return this.isValidEntityToHeal((ItemActionUseOther.FeedInventoryData)_actionData);
 	}
 
-	// Token: 0x0600315F RID: 12639 RVA: 0x0013FE82 File Offset: 0x0013E082
+	// Token: 0x06003174 RID: 12660 RVA: 0x001403DA File Offset: 0x0013E5DA
 	public override ItemClass.EnumCrosshairType GetCrosshairType(ItemActionData _actionData)
 	{
 		if (this.isValidEntityToHeal((ItemActionUseOther.FeedInventoryData)_actionData))
@@ -203,14 +203,14 @@ public class ItemActionUseOther : ItemAction
 		return ItemClass.EnumCrosshairType.Plus;
 	}
 
-	// Token: 0x06003160 RID: 12640 RVA: 0x0013FE74 File Offset: 0x0013E074
+	// Token: 0x06003175 RID: 12661 RVA: 0x001403CC File Offset: 0x0013E5CC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool isShowOverlay(ItemActionData _actionData)
 	{
 		return this.isValidEntityToHeal((ItemActionUseOther.FeedInventoryData)_actionData);
 	}
 
-	// Token: 0x06003161 RID: 12641 RVA: 0x0013FE98 File Offset: 0x0013E098
+	// Token: 0x06003176 RID: 12662 RVA: 0x001403F0 File Offset: 0x0013E5F0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void getOverlayData(ItemActionData _actionData, out float _perc, out string _text)
 	{
@@ -224,14 +224,14 @@ public class ItemActionUseOther : ItemAction
 		_text = string.Format("{0}/{1}", feedInventoryData.TargetEntity.Stats.Health.Value.ToCultureInvariantString(), feedInventoryData.TargetEntity.Stats.Health.Max.ToCultureInvariantString());
 	}
 
-	// Token: 0x06003162 RID: 12642 RVA: 0x0013FF2C File Offset: 0x0013E12C
+	// Token: 0x06003177 RID: 12663 RVA: 0x00140484 File Offset: 0x0013E684
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isValidEntityToHeal(ItemActionUseOther.FeedInventoryData _actionData)
 	{
 		return _actionData.TargetEntity != null;
 	}
 
-	// Token: 0x06003163 RID: 12643 RVA: 0x0013FF3C File Offset: 0x0013E13C
+	// Token: 0x06003178 RID: 12664 RVA: 0x00140494 File Offset: 0x0013E694
 	public override void OnHUD(ItemActionData _actionData, int _x, int _y)
 	{
 		ItemActionUseOther.FeedInventoryData feedInventoryData = (ItemActionUseOther.FeedInventoryData)_actionData;
@@ -271,43 +271,43 @@ public class ItemActionUseOther : ItemAction
 		}
 	}
 
-	// Token: 0x04002622 RID: 9762
+	// Token: 0x0400262A RID: 9770
 	public new string CreateItem;
 
-	// Token: 0x04002623 RID: 9763
+	// Token: 0x0400262B RID: 9771
 	public int CreateItemCount;
 
-	// Token: 0x04002624 RID: 9764
+	// Token: 0x0400262C RID: 9772
 	public new bool Consume;
 
-	// Token: 0x04002625 RID: 9765
+	// Token: 0x0400262D RID: 9773
 	[PublicizedFrom(EAccessModifier.Private)]
 	public FastTags<TagGroup.Global> noMedBuffsTag = FastTags<TagGroup.Global>.Parse("noMedBuffs");
 
-	// Token: 0x04002626 RID: 9766
+	// Token: 0x0400262E RID: 9774
 	[PublicizedFrom(EAccessModifier.Private)]
 	public FastTags<TagGroup.Global> medicalItemTag = FastTags<TagGroup.Global>.Parse("medical");
 
-	// Token: 0x04002627 RID: 9767
+	// Token: 0x0400262F RID: 9775
 	[PublicizedFrom(EAccessModifier.Private)]
 	public FastTags<TagGroup.Global> stopBleed = FastTags<TagGroup.Global>.Parse("stopsBleeding");
 
-	// Token: 0x020005EC RID: 1516
+	// Token: 0x020005EB RID: 1515
 	public class FeedInventoryData : ItemActionAttackData
 	{
-		// Token: 0x06003165 RID: 12645 RVA: 0x0012BE18 File Offset: 0x0012A018
+		// Token: 0x0600317A RID: 12666 RVA: 0x0012C2B0 File Offset: 0x0012A4B0
 		public FeedInventoryData(ItemInventoryData _invData, int _indexInEntityOfAction)
 			: base(_invData, _indexInEntityOfAction)
 		{
 		}
 
-		// Token: 0x04002628 RID: 9768
+		// Token: 0x04002630 RID: 9776
 		public bool bFeedingStarted;
 
-		// Token: 0x04002629 RID: 9769
+		// Token: 0x04002631 RID: 9777
 		public EntityAlive TargetEntity;
 
-		// Token: 0x0400262A RID: 9770
+		// Token: 0x04002632 RID: 9778
 		public Ray ray;
 	}
 }

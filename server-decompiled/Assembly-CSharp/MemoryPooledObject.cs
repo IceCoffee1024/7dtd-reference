@@ -1,24 +1,24 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x02001475 RID: 5237
+// Token: 0x0200147A RID: 5242
 public class MemoryPooledObject<T> where T : IMemoryPoolableObject, new()
 {
-	// Token: 0x0600A3F2 RID: 41970 RVA: 0x003D590E File Offset: 0x003D3B0E
+	// Token: 0x0600A42B RID: 42027 RVA: 0x003D7F92 File Offset: 0x003D6192
 	public MemoryPooledObject(int _maxCapacity)
 	{
 		this.pool = new List<T>(_maxCapacity);
 		this.maxCapacity = _maxCapacity;
 	}
 
-	// Token: 0x0600A3F3 RID: 41971 RVA: 0x003D5929 File Offset: 0x003D3B29
+	// Token: 0x0600A42C RID: 42028 RVA: 0x003D7FAD File Offset: 0x003D61AD
 	public void SetCapacity(int _maxCapacity)
 	{
 		this.pool.Capacity = _maxCapacity;
 		this.maxCapacity = _maxCapacity;
 	}
 
-	// Token: 0x0600A3F4 RID: 41972 RVA: 0x003D5940 File Offset: 0x003D3B40
+	// Token: 0x0600A42D RID: 42029 RVA: 0x003D7FC4 File Offset: 0x003D61C4
 	public T AllocSync(bool _bReset)
 	{
 		List<T> list = this.pool;
@@ -30,7 +30,7 @@ public class MemoryPooledObject<T> where T : IMemoryPoolableObject, new()
 		return t;
 	}
 
-	// Token: 0x0600A3F5 RID: 41973 RVA: 0x003D5984 File Offset: 0x003D3B84
+	// Token: 0x0600A42E RID: 42030 RVA: 0x003D8008 File Offset: 0x003D6208
 	public T Alloc(bool _bReset)
 	{
 		T t;
@@ -51,7 +51,7 @@ public class MemoryPooledObject<T> where T : IMemoryPoolableObject, new()
 		return t;
 	}
 
-	// Token: 0x0600A3F6 RID: 41974 RVA: 0x003D59EC File Offset: 0x003D3BEC
+	// Token: 0x0600A42F RID: 42031 RVA: 0x003D8070 File Offset: 0x003D6270
 	public void FreeSync(IList<T> _array)
 	{
 		List<T> list = this.pool;
@@ -69,7 +69,7 @@ public class MemoryPooledObject<T> where T : IMemoryPoolableObject, new()
 		}
 	}
 
-	// Token: 0x0600A3F7 RID: 41975 RVA: 0x003D5A60 File Offset: 0x003D3C60
+	// Token: 0x0600A430 RID: 42032 RVA: 0x003D80E4 File Offset: 0x003D62E4
 	public void FreeSync(Queue<T> _queue)
 	{
 		List<T> list = this.pool;
@@ -82,7 +82,7 @@ public class MemoryPooledObject<T> where T : IMemoryPoolableObject, new()
 		}
 	}
 
-	// Token: 0x0600A3F8 RID: 41976 RVA: 0x003D5AB4 File Offset: 0x003D3CB4
+	// Token: 0x0600A431 RID: 42033 RVA: 0x003D8138 File Offset: 0x003D6338
 	public void FreeSync(T _t)
 	{
 		List<T> list = this.pool;
@@ -92,7 +92,7 @@ public class MemoryPooledObject<T> where T : IMemoryPoolableObject, new()
 		}
 	}
 
-	// Token: 0x0600A3F9 RID: 41977 RVA: 0x003D5AF8 File Offset: 0x003D3CF8
+	// Token: 0x0600A432 RID: 42034 RVA: 0x003D817C File Offset: 0x003D637C
 	public void Free(T[] _array)
 	{
 		for (int i = 0; i < _array.Length; i++)
@@ -106,7 +106,7 @@ public class MemoryPooledObject<T> where T : IMemoryPoolableObject, new()
 		}
 	}
 
-	// Token: 0x0600A3FA RID: 41978 RVA: 0x003D5B3C File Offset: 0x003D3D3C
+	// Token: 0x0600A433 RID: 42035 RVA: 0x003D81C0 File Offset: 0x003D63C0
 	public void Free(List<T> _list)
 	{
 		for (int i = 0; i < _list.Count; i++)
@@ -120,7 +120,7 @@ public class MemoryPooledObject<T> where T : IMemoryPoolableObject, new()
 		_list.Clear();
 	}
 
-	// Token: 0x0600A3FB RID: 41979 RVA: 0x003D5B78 File Offset: 0x003D3D78
+	// Token: 0x0600A434 RID: 42036 RVA: 0x003D81FC File Offset: 0x003D63FC
 	public void Cleanup()
 	{
 		List<T> list = this.pool;
@@ -139,7 +139,7 @@ public class MemoryPooledObject<T> where T : IMemoryPoolableObject, new()
 		}
 	}
 
-	// Token: 0x0600A3FC RID: 41980 RVA: 0x003D5BF8 File Offset: 0x003D3DF8
+	// Token: 0x0600A435 RID: 42037 RVA: 0x003D827C File Offset: 0x003D647C
 	public void Free(T _t)
 	{
 		if (this.poolSize >= this.pool.Count && this.poolSize < this.maxCapacity)
@@ -161,21 +161,21 @@ public class MemoryPooledObject<T> where T : IMemoryPoolableObject, new()
 		_t.Cleanup();
 	}
 
-	// Token: 0x0600A3FD RID: 41981 RVA: 0x003D5C94 File Offset: 0x003D3E94
+	// Token: 0x0600A436 RID: 42038 RVA: 0x003D8318 File Offset: 0x003D6518
 	public int GetPoolSize()
 	{
 		return this.poolSize;
 	}
 
-	// Token: 0x04007AE4 RID: 31460
+	// Token: 0x04007B08 RID: 31496
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<T> pool;
 
-	// Token: 0x04007AE5 RID: 31461
+	// Token: 0x04007B09 RID: 31497
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int poolSize;
 
-	// Token: 0x04007AE6 RID: 31462
+	// Token: 0x04007B0A RID: 31498
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int maxCapacity;
 }

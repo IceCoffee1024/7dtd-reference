@@ -2,12 +2,12 @@
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000DF9 RID: 3577
+// Token: 0x02000DFA RID: 3578
 [Preserve]
 public class XUiC_ServerBrowserGamePrefString : XUiController, IServerBrowserFilterControl
 {
-	// Token: 0x17000C1F RID: 3103
-	// (get) Token: 0x06006CBF RID: 27839 RVA: 0x002A9C87 File Offset: 0x002A7E87
+	// Token: 0x17000C21 RID: 3105
+	// (get) Token: 0x06006CE1 RID: 27873 RVA: 0x002AB1A3 File Offset: 0x002A93A3
 	public GameInfoString GameInfoString
 	{
 		get
@@ -16,7 +16,7 @@ public class XUiC_ServerBrowserGamePrefString : XUiController, IServerBrowserFil
 		}
 	}
 
-	// Token: 0x06006CC0 RID: 27840 RVA: 0x002A9C90 File Offset: 0x002A7E90
+	// Token: 0x06006CE2 RID: 27874 RVA: 0x002AB1AC File Offset: 0x002A93AC
 	public override void Init()
 	{
 		base.Init();
@@ -25,14 +25,14 @@ public class XUiC_ServerBrowserGamePrefString : XUiController, IServerBrowserFil
 		this.value.OnChangeHandler += this.ControlText_OnChangeHandler;
 	}
 
-	// Token: 0x06006CC1 RID: 27841 RVA: 0x002A9CE7 File Offset: 0x002A7EE7
+	// Token: 0x06006CE3 RID: 27875 RVA: 0x002AB203 File Offset: 0x002A9403
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string getGameInfoName()
 	{
 		return this.gameInfoString.ToStringCached<GameInfoString>();
 	}
 
-	// Token: 0x06006CC2 RID: 27842 RVA: 0x002A9CF4 File Offset: 0x002A7EF4
+	// Token: 0x06006CE4 RID: 27876 RVA: 0x002AB210 File Offset: 0x002A9410
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ControlText_OnChangeHandler(XUiController _sender, string _text, bool _changeFromCode)
 	{
@@ -44,7 +44,7 @@ public class XUiC_ServerBrowserGamePrefString : XUiController, IServerBrowserFil
 		onValueChanged(this);
 	}
 
-	// Token: 0x06006CC3 RID: 27843 RVA: 0x002A9D07 File Offset: 0x002A7F07
+	// Token: 0x06006CE5 RID: 27877 RVA: 0x002AB223 File Offset: 0x002A9423
 	public void Reset()
 	{
 		this.value.Text = "";
@@ -56,7 +56,7 @@ public class XUiC_ServerBrowserGamePrefString : XUiController, IServerBrowserFil
 		onValueChanged(this);
 	}
 
-	// Token: 0x06006CC4 RID: 27844 RVA: 0x002A9D2A File Offset: 0x002A7F2A
+	// Token: 0x06006CE6 RID: 27878 RVA: 0x002AB246 File Offset: 0x002A9446
 	public void SetValue(string _value)
 	{
 		this.value.Text = _value;
@@ -68,13 +68,13 @@ public class XUiC_ServerBrowserGamePrefString : XUiController, IServerBrowserFil
 		onValueChanged(this);
 	}
 
-	// Token: 0x06006CC5 RID: 27845 RVA: 0x002A9D49 File Offset: 0x002A7F49
+	// Token: 0x06006CE7 RID: 27879 RVA: 0x002AB265 File Offset: 0x002A9465
 	public string GetValue()
 	{
 		return this.value.Text;
 	}
 
-	// Token: 0x06006CC6 RID: 27846 RVA: 0x002A9D58 File Offset: 0x002A7F58
+	// Token: 0x06006CE8 RID: 27880 RVA: 0x002AB274 File Offset: 0x002A9474
 	public XUiC_ServersList.UiServerFilter GetFilter()
 	{
 		string text = this.gameInfoString.ToStringCached<GameInfoString>();
@@ -87,14 +87,14 @@ public class XUiC_ServerBrowserGamePrefString : XUiController, IServerBrowserFil
 		return new XUiC_ServersList.UiServerFilter(text, XUiC_ServersList.EnumServerLists.Regular, func, IServerListInterface.ServerFilter.EServerFilterType.StringContains, 0, 0, false, input);
 	}
 
-	// Token: 0x0400533B RID: 21307
+	// Token: 0x0400534E RID: 21326
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput value;
 
-	// Token: 0x0400533C RID: 21308
+	// Token: 0x0400534F RID: 21327
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameInfoString gameInfoString;
 
-	// Token: 0x0400533D RID: 21309
+	// Token: 0x04005350 RID: 21328
 	public Action<IServerBrowserFilterControl> OnValueChanged;
 }

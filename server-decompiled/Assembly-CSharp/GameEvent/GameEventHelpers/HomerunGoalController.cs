@@ -5,10 +5,10 @@ using UnityEngine;
 
 namespace GameEvent.GameEventHelpers
 {
-	// Token: 0x020019AB RID: 6571
+	// Token: 0x020019BD RID: 6589
 	public class HomerunGoalController : MonoBehaviour
 	{
-		// Token: 0x0600CA02 RID: 51714 RVA: 0x0049A684 File Offset: 0x00498884
+		// Token: 0x0600CA72 RID: 51826 RVA: 0x0049D960 File Offset: 0x0049BB60
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Update()
 		{
@@ -66,41 +66,41 @@ namespace GameEvent.GameEventHelpers
 			}
 		}
 
-		// Token: 0x040097E6 RID: 38886
+		// Token: 0x04009851 RID: 38993
 		public HomerunData Owner;
 
-		// Token: 0x040097E7 RID: 38887
+		// Token: 0x04009852 RID: 38994
 		public Vector3 position;
 
-		// Token: 0x040097E8 RID: 38888
+		// Token: 0x04009853 RID: 38995
 		public bool ReadyForDelete;
 
-		// Token: 0x040097E9 RID: 38889
+		// Token: 0x04009854 RID: 38996
 		public int ScoreAdded = 1;
 
-		// Token: 0x040097EA RID: 38890
+		// Token: 0x04009855 RID: 38997
 		public float Size = 2f;
 
-		// Token: 0x040097EB RID: 38891
+		// Token: 0x04009856 RID: 38998
 		public Vector3 StartPosition;
 
-		// Token: 0x040097EC RID: 38892
+		// Token: 0x04009857 RID: 38999
 		public HomerunGoalController.Direction direction;
 
-		// Token: 0x020019AC RID: 6572
+		// Token: 0x020019BE RID: 6590
 		public enum Direction
 		{
-			// Token: 0x040097EE RID: 38894
+			// Token: 0x04009859 RID: 39001
 			YPositive,
-			// Token: 0x040097EF RID: 38895
+			// Token: 0x0400985A RID: 39002
 			XPositive,
-			// Token: 0x040097F0 RID: 38896
+			// Token: 0x0400985B RID: 39003
 			XNegative,
-			// Token: 0x040097F1 RID: 38897
+			// Token: 0x0400985C RID: 39004
 			ZPositive,
-			// Token: 0x040097F2 RID: 38898
+			// Token: 0x0400985D RID: 39005
 			ZNegative,
-			// Token: 0x040097F3 RID: 38899
+			// Token: 0x0400985E RID: 39006
 			Max
 		}
 	}

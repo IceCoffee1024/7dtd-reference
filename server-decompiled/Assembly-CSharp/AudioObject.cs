@@ -10,7 +10,7 @@ using UnityEngine.Audio;
 [Serializable]
 public class AudioObject
 {
-	// Token: 0x06000376 RID: 886 RVA: 0x00018FA8 File Offset: 0x000171A8
+	// Token: 0x06000375 RID: 885 RVA: 0x00018DF0 File Offset: 0x00016FF0
 	public void Init()
 	{
 		foreach (AudioClip audioClip in this.audioClips)
@@ -42,7 +42,7 @@ public class AudioObject
 		}
 	}
 
-	// Token: 0x06000377 RID: 887 RVA: 0x000190A8 File Offset: 0x000172A8
+	// Token: 0x06000376 RID: 886 RVA: 0x00018EF0 File Offset: 0x000170F0
 	public void SetValue(float _value)
 	{
 		this.value = _value;
@@ -83,13 +83,13 @@ public class AudioObject
 		}
 	}
 
-	// Token: 0x06000378 RID: 888 RVA: 0x00019260 File Offset: 0x00017460
+	// Token: 0x06000377 RID: 887 RVA: 0x000190A8 File Offset: 0x000172A8
 	public void SetBiomeVolume(float _volume)
 	{
 		this.biomeVolume = _volume;
 	}
 
-	// Token: 0x06000379 RID: 889 RVA: 0x0001926C File Offset: 0x0001746C
+	// Token: 0x06000378 RID: 888 RVA: 0x000190B4 File Offset: 0x000172B4
 	public void Pause()
 	{
 		if (this.currentAudioSrc != null)
@@ -108,7 +108,7 @@ public class AudioObject
 		}
 	}
 
-	// Token: 0x0600037A RID: 890 RVA: 0x000192E8 File Offset: 0x000174E8
+	// Token: 0x06000379 RID: 889 RVA: 0x00019130 File Offset: 0x00017330
 	public void UnPause()
 	{
 		if (this.currentAudioSrc != null)
@@ -127,7 +127,7 @@ public class AudioObject
 		}
 	}
 
-	// Token: 0x0600037B RID: 891 RVA: 0x0001936C File Offset: 0x0001756C
+	// Token: 0x0600037A RID: 890 RVA: 0x000191B4 File Offset: 0x000173B4
 	public void TurnOff(bool immediate = false)
 	{
 		this.fadingOut = true;
@@ -148,7 +148,7 @@ public class AudioObject
 		}
 	}
 
-	// Token: 0x0600037C RID: 892 RVA: 0x000193F0 File Offset: 0x000175F0
+	// Token: 0x0600037B RID: 891 RVA: 0x00019238 File Offset: 0x00017438
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool PlayConditionPasses()
 	{
@@ -277,7 +277,7 @@ public class AudioObject
 		return true;
 	}
 
-	// Token: 0x0600037D RID: 893 RVA: 0x00019710 File Offset: 0x00017910
+	// Token: 0x0600037C RID: 892 RVA: 0x00019558 File Offset: 0x00017758
 	public void DestroySources()
 	{
 		if (this.playOrder == AudioObject.PlayOrder.ByValue)
@@ -298,7 +298,7 @@ public class AudioObject
 		}
 	}
 
-	// Token: 0x0600037E RID: 894 RVA: 0x000197AC File Offset: 0x000179AC
+	// Token: 0x0600037D RID: 893 RVA: 0x000195F4 File Offset: 0x000177F4
 	public void SetVolume(float volume)
 	{
 		if (this.currentAudioSrc != null)
@@ -307,7 +307,7 @@ public class AudioObject
 		}
 	}
 
-	// Token: 0x0600037F RID: 895 RVA: 0x000197C8 File Offset: 0x000179C8
+	// Token: 0x0600037E RID: 894 RVA: 0x00019610 File Offset: 0x00017810
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PlayAtPoint()
 	{
@@ -321,7 +321,7 @@ public class AudioObject
 		}
 	}
 
-	// Token: 0x06000380 RID: 896 RVA: 0x00019828 File Offset: 0x00017A28
+	// Token: 0x0600037F RID: 895 RVA: 0x00019670 File Offset: 0x00017870
 	public void Play()
 	{
 		int num = 0;
@@ -358,19 +358,19 @@ public class AudioObject
 		}
 	}
 
-	// Token: 0x06000381 RID: 897 RVA: 0x00019911 File Offset: 0x00017B11
+	// Token: 0x06000380 RID: 896 RVA: 0x00019759 File Offset: 0x00017959
 	public bool IsPlaying()
 	{
 		return !(this.currentAudioSrc == null) && this.currentAudioSrc.isPlaying;
 	}
 
-	// Token: 0x06000382 RID: 898 RVA: 0x0001992E File Offset: 0x00017B2E
+	// Token: 0x06000381 RID: 897 RVA: 0x00019776 File Offset: 0x00017976
 	public void SetPosition(Vector3 _position)
 	{
 		this.playAtPosition = _position;
 	}
 
-	// Token: 0x06000383 RID: 899 RVA: 0x00019938 File Offset: 0x00017B38
+	// Token: 0x06000382 RID: 898 RVA: 0x00019780 File Offset: 0x00017980
 	public void Update(float deltaTime)
 	{
 		if (this.runtimeAudioSrcs.Count == 0)

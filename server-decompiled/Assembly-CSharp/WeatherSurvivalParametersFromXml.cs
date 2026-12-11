@@ -3,10 +3,10 @@ using System.Globalization;
 using System.Reflection;
 using System.Xml.Linq;
 
-// Token: 0x02000D5E RID: 3422
+// Token: 0x02000D5F RID: 3423
 public class WeatherSurvivalParametersFromXml
 {
-	// Token: 0x06006774 RID: 26484 RVA: 0x002923B8 File Offset: 0x002905B8
+	// Token: 0x06006795 RID: 26517 RVA: 0x00293748 File Offset: 0x00291948
 	public static void Load(XmlFile _xmlFile)
 	{
 		XElement root = _xmlFile.XmlDoc.Root;

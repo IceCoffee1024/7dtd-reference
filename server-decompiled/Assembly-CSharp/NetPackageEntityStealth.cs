@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020007F9 RID: 2041
+// Token: 0x020007FA RID: 2042
 [Preserve]
 public class NetPackageEntityStealth : NetPackage
 {
-	// Token: 0x17000664 RID: 1636
-	// (get) Token: 0x06003C14 RID: 15380 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x17000663 RID: 1635
+	// (get) Token: 0x06003C33 RID: 15411 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -15,7 +15,7 @@ public class NetPackageEntityStealth : NetPackage
 		}
 	}
 
-	// Token: 0x06003C15 RID: 15381 RVA: 0x00181DFC File Offset: 0x0017FFFC
+	// Token: 0x06003C34 RID: 15412 RVA: 0x001826A8 File Offset: 0x001808A8
 	public NetPackageEntityStealth Setup(EntityPlayer player, bool _isCrouching)
 	{
 		this.id = player.entityId;
@@ -23,7 +23,7 @@ public class NetPackageEntityStealth : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003C16 RID: 15382 RVA: 0x00181E18 File Offset: 0x00180018
+	// Token: 0x06003C35 RID: 15413 RVA: 0x001826C4 File Offset: 0x001808C4
 	public NetPackageEntityStealth Setup(EntityPlayerLocal player, int _smellRadius, bool _eating, bool _sheltered)
 	{
 		this.id = player.entityId;
@@ -39,7 +39,7 @@ public class NetPackageEntityStealth : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003C17 RID: 15383 RVA: 0x00181E6F File Offset: 0x0018006F
+	// Token: 0x06003C36 RID: 15414 RVA: 0x0018271B File Offset: 0x0018091B
 	public NetPackageEntityStealth Setup(EntityPlayer player, int _lightLevel, int _noiseVolume, bool _isAlert)
 	{
 		this.id = player.entityId;
@@ -51,14 +51,14 @@ public class NetPackageEntityStealth : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003C18 RID: 15384 RVA: 0x00181EA5 File Offset: 0x001800A5
+	// Token: 0x06003C37 RID: 15415 RVA: 0x00182751 File Offset: 0x00180951
 	public override void read(PooledBinaryReader _br)
 	{
 		this.id = _br.ReadInt32();
 		this.data = _br.ReadUInt16();
 	}
 
-	// Token: 0x06003C19 RID: 15385 RVA: 0x00181EBF File Offset: 0x001800BF
+	// Token: 0x06003C38 RID: 15416 RVA: 0x0018276B File Offset: 0x0018096B
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -66,7 +66,7 @@ public class NetPackageEntityStealth : NetPackage
 		_bw.Write(this.data);
 	}
 
-	// Token: 0x06003C1A RID: 15386 RVA: 0x00181EE0 File Offset: 0x001800E0
+	// Token: 0x06003C39 RID: 15417 RVA: 0x0018278C File Offset: 0x0018098C
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -98,35 +98,35 @@ public class NetPackageEntityStealth : NetPackage
 		entityPlayer.Crouching = (this.data & 1) > 0;
 	}
 
-	// Token: 0x040030D4 RID: 12500
+	// Token: 0x040030E6 RID: 12518
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int id;
 
-	// Token: 0x040030D5 RID: 12501
+	// Token: 0x040030E7 RID: 12519
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const ushort cFIsCrouching = 1;
 
-	// Token: 0x040030D6 RID: 12502
+	// Token: 0x040030E8 RID: 12520
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const ushort cFIsSmellData = 2;
 
-	// Token: 0x040030D7 RID: 12503
+	// Token: 0x040030E9 RID: 12521
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const ushort cFIsEating = 4;
 
-	// Token: 0x040030D8 RID: 12504
+	// Token: 0x040030EA RID: 12522
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const ushort cFIsSheltered = 8;
 
-	// Token: 0x040030D9 RID: 12505
+	// Token: 0x040030EB RID: 12523
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const ushort cFIsAlert = 32768;
 
-	// Token: 0x040030DA RID: 12506
+	// Token: 0x040030EC RID: 12524
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ushort data;
 
-	// Token: 0x040030DB RID: 12507
+	// Token: 0x040030ED RID: 12525
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cSmellRadiusMin = -1;
 }

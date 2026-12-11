@@ -7,11 +7,11 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-// Token: 0x02001247 RID: 4679
+// Token: 0x0200124C RID: 4684
 public class GUIWindowConsole : GUIWindowUGUI
 {
-	// Token: 0x170011E8 RID: 4584
-	// (get) Token: 0x060094EE RID: 38126 RVA: 0x00386207 File Offset: 0x00384407
+	// Token: 0x170011EC RID: 4588
+	// (get) Token: 0x06009523 RID: 38179 RVA: 0x003884AF File Offset: 0x003866AF
 	public override string UIPrefabPath
 	{
 		get
@@ -20,7 +20,7 @@ public class GUIWindowConsole : GUIWindowUGUI
 		}
 	}
 
-	// Token: 0x060094EF RID: 38127 RVA: 0x00386210 File Offset: 0x00384410
+	// Token: 0x06009524 RID: 38180 RVA: 0x003884B8 File Offset: 0x003866B8
 	public GUIWindowConsole()
 		: base("GUIWindowConsole")
 	{
@@ -51,7 +51,7 @@ public class GUIWindowConsole : GUIWindowUGUI
 		PlatformManager.NativePlatform.Input.OnLastInputStyleChanged += this.Input_OnLastInputStyleChanged;
 	}
 
-	// Token: 0x060094F0 RID: 38128 RVA: 0x003863C1 File Offset: 0x003845C1
+	// Token: 0x06009525 RID: 38181 RVA: 0x00388669 File Offset: 0x00386869
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Input_OnLastInputStyleChanged(PlayerInputManager.InputStyle _inputStyle)
 	{
@@ -64,7 +64,7 @@ public class GUIWindowConsole : GUIWindowUGUI
 		this.components.RefreshButtonPrompts();
 	}
 
-	// Token: 0x060094F1 RID: 38129 RVA: 0x003863F8 File Offset: 0x003845F8
+	// Token: 0x06009526 RID: 38182 RVA: 0x003886A0 File Offset: 0x003868A0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Text AllocText()
 	{
@@ -79,7 +79,7 @@ public class GUIWindowConsole : GUIWindowUGUI
 		return gameObject.GetComponent<Text>();
 	}
 
-	// Token: 0x060094F2 RID: 38130 RVA: 0x00386449 File Offset: 0x00384649
+	// Token: 0x06009527 RID: 38183 RVA: 0x003886F1 File Offset: 0x003868F1
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void FreeText(Text _text)
 	{
@@ -87,7 +87,7 @@ public class GUIWindowConsole : GUIWindowUGUI
 		this.linePool.Push(_text);
 	}
 
-	// Token: 0x060094F3 RID: 38131 RVA: 0x00386464 File Offset: 0x00384664
+	// Token: 0x06009528 RID: 38184 RVA: 0x0038870C File Offset: 0x0038690C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void AddDisplayedLine(GUIWindowConsole.ConsoleLine _line)
 	{
@@ -116,7 +116,7 @@ public class GUIWindowConsole : GUIWindowUGUI
 		}
 	}
 
-	// Token: 0x060094F4 RID: 38132 RVA: 0x00386544 File Offset: 0x00384744
+	// Token: 0x06009529 RID: 38185 RVA: 0x003887EC File Offset: 0x003869EC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ClearDisplayedLines()
 	{
@@ -127,14 +127,14 @@ public class GUIWindowConsole : GUIWindowUGUI
 		}
 	}
 
-	// Token: 0x060094F5 RID: 38133 RVA: 0x00386569 File Offset: 0x00384769
+	// Token: 0x0600952A RID: 38186 RVA: 0x00388811 File Offset: 0x00386A11
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void shutdown()
 	{
 		Log.LogCallbacks -= this.LogCallback;
 	}
 
-	// Token: 0x060094F6 RID: 38134 RVA: 0x0038657C File Offset: 0x0038477C
+	// Token: 0x0600952B RID: 38187 RVA: 0x00388824 File Offset: 0x00386A24
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LogCallback(string _msg, string _trace, LogType _type)
 	{
@@ -150,7 +150,7 @@ public class GUIWindowConsole : GUIWindowUGUI
 		this.internalAddLine(new GUIWindowConsole.ConsoleLine(_msg, _trace, _type));
 	}
 
-	// Token: 0x060094F7 RID: 38135 RVA: 0x003865B8 File Offset: 0x003847B8
+	// Token: 0x0600952C RID: 38188 RVA: 0x00388860 File Offset: 0x00386A60
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void openConsole(string _logString)
 	{
@@ -169,7 +169,7 @@ public class GUIWindowConsole : GUIWindowUGUI
 		this.windowManager.Open(this, false);
 	}
 
-	// Token: 0x060094F8 RID: 38136 RVA: 0x003865EC File Offset: 0x003847EC
+	// Token: 0x0600952D RID: 38189 RVA: 0x00388894 File Offset: 0x00386A94
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void addLines(List<string> _lines)
 	{
@@ -179,14 +179,14 @@ public class GUIWindowConsole : GUIWindowUGUI
 		}
 	}
 
-	// Token: 0x060094F9 RID: 38137 RVA: 0x00386617 File Offset: 0x00384817
+	// Token: 0x0600952E RID: 38190 RVA: 0x003888BF File Offset: 0x00386ABF
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void addLine(string _line)
 	{
 		this.internalAddLine(new GUIWindowConsole.ConsoleLine(_line, string.Empty, LogType.Log));
 	}
 
-	// Token: 0x060094FA RID: 38138 RVA: 0x0038662C File Offset: 0x0038482C
+	// Token: 0x0600952F RID: 38191 RVA: 0x003888D4 File Offset: 0x00386AD4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void internalAddLine(GUIWindowConsole.ConsoleLine consoleLine)
 	{
@@ -201,7 +201,7 @@ public class GUIWindowConsole : GUIWindowUGUI
 		}
 	}
 
-	// Token: 0x060094FB RID: 38139 RVA: 0x00386694 File Offset: 0x00384894
+	// Token: 0x06009530 RID: 38192 RVA: 0x0038893C File Offset: 0x00386B3C
 	public override void Update()
 	{
 		base.Update();
@@ -296,7 +296,7 @@ public class GUIWindowConsole : GUIWindowUGUI
 		}
 	}
 
-	// Token: 0x060094FC RID: 38140 RVA: 0x003869C8 File Offset: 0x00384BC8
+	// Token: 0x06009531 RID: 38193 RVA: 0x00388C70 File Offset: 0x00386E70
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float CalculateNormalizedPageSize()
 	{
@@ -309,7 +309,7 @@ public class GUIWindowConsole : GUIWindowUGUI
 		return 1f;
 	}
 
-	// Token: 0x060094FD RID: 38141 RVA: 0x00386A20 File Offset: 0x00384C20
+	// Token: 0x06009532 RID: 38194 RVA: 0x00388CC8 File Offset: 0x00386EC8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnTextReceived(bool _success, string _text)
 	{
@@ -319,7 +319,7 @@ public class GUIWindowConsole : GUIWindowUGUI
 		}
 	}
 
-	// Token: 0x060094FE RID: 38142 RVA: 0x00386A31 File Offset: 0x00384C31
+	// Token: 0x06009533 RID: 38195 RVA: 0x00388CD9 File Offset: 0x00386ED9
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator closeLater()
 	{
@@ -328,7 +328,7 @@ public class GUIWindowConsole : GUIWindowUGUI
 		yield break;
 	}
 
-	// Token: 0x060094FF RID: 38143 RVA: 0x00386A40 File Offset: 0x00384C40
+	// Token: 0x06009534 RID: 38196 RVA: 0x00388CE8 File Offset: 0x00386EE8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CloseConsole()
 	{
@@ -336,7 +336,7 @@ public class GUIWindowConsole : GUIWindowUGUI
 		this.commandField.text = string.Empty;
 	}
 
-	// Token: 0x06009500 RID: 38144 RVA: 0x00386A60 File Offset: 0x00384C60
+	// Token: 0x06009535 RID: 38197 RVA: 0x00388D08 File Offset: 0x00386F08
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void EnterCommand(string _command)
 	{
@@ -377,7 +377,7 @@ public class GUIWindowConsole : GUIWindowUGUI
 		}
 	}
 
-	// Token: 0x06009501 RID: 38145 RVA: 0x00386B84 File Offset: 0x00384D84
+	// Token: 0x06009536 RID: 38198 RVA: 0x00388E2C File Offset: 0x0038702C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PreviousCommand()
 	{
@@ -394,7 +394,7 @@ public class GUIWindowConsole : GUIWindowUGUI
 		}
 	}
 
-	// Token: 0x06009502 RID: 38146 RVA: 0x00386BF4 File Offset: 0x00384DF4
+	// Token: 0x06009537 RID: 38199 RVA: 0x00388E9C File Offset: 0x0038709C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void NextCommand()
 	{
@@ -419,13 +419,13 @@ public class GUIWindowConsole : GUIWindowUGUI
 		}
 	}
 
-	// Token: 0x06009503 RID: 38147 RVA: 0x00386C94 File Offset: 0x00384E94
+	// Token: 0x06009538 RID: 38200 RVA: 0x00388F3C File Offset: 0x0038713C
 	public void Clear()
 	{
 		this.ClearDisplayedLines();
 	}
 
-	// Token: 0x06009504 RID: 38148 RVA: 0x00386C9C File Offset: 0x00384E9C
+	// Token: 0x06009539 RID: 38201 RVA: 0x00388F44 File Offset: 0x00387144
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -447,7 +447,7 @@ public class GUIWindowConsole : GUIWindowUGUI
 		}
 	}
 
-	// Token: 0x06009505 RID: 38149 RVA: 0x00386D20 File Offset: 0x00384F20
+	// Token: 0x0600953A RID: 38202 RVA: 0x00388FC8 File Offset: 0x003871C8
 	public override void OnClose()
 	{
 		this.scrollRect.verticalNormalizedPosition = 0f;
@@ -460,7 +460,7 @@ public class GUIWindowConsole : GUIWindowUGUI
 		this.isInputActive = false;
 	}
 
-	// Token: 0x06009506 RID: 38150 RVA: 0x00386D73 File Offset: 0x00384F73
+	// Token: 0x0600953B RID: 38203 RVA: 0x0038901B File Offset: 0x0038721B
 	public static GUIWindowConsole GetNewInstance()
 	{
 		GUIWindowConsole guiwindowConsole;
@@ -471,25 +471,25 @@ public class GUIWindowConsole : GUIWindowUGUI
 		return guiwindowConsole;
 	}
 
-	// Token: 0x06009507 RID: 38151 RVA: 0x00386D89 File Offset: 0x00384F89
+	// Token: 0x0600953C RID: 38204 RVA: 0x00389031 File Offset: 0x00387231
 	public static void Open()
 	{
 		LocalPlayerUI.primaryUI.windowManager.Open(GUIWindowConsole.instance, false);
 	}
 
-	// Token: 0x06009508 RID: 38152 RVA: 0x00386DA0 File Offset: 0x00384FA0
+	// Token: 0x0600953D RID: 38205 RVA: 0x00389048 File Offset: 0x00387248
 	public static void Close()
 	{
 		LocalPlayerUI.primaryUI.windowManager.Close(GUIWindowConsole.instance, false);
 	}
 
-	// Token: 0x06009509 RID: 38153 RVA: 0x00386DB7 File Offset: 0x00384FB7
+	// Token: 0x0600953E RID: 38206 RVA: 0x0038905F File Offset: 0x0038725F
 	public static bool IsOpen()
 	{
 		return LocalPlayerUI.primaryUI.windowManager.IsWindowOpen(GUIWindowConsole.instance);
 	}
 
-	// Token: 0x0600950A RID: 38154 RVA: 0x00386DCD File Offset: 0x00384FCD
+	// Token: 0x0600953F RID: 38207 RVA: 0x00389075 File Offset: 0x00387275
 	public static void AddLines(List<string> _lines)
 	{
 		GUIWindowConsole guiwindowConsole = GUIWindowConsole.instance;
@@ -500,7 +500,7 @@ public class GUIWindowConsole : GUIWindowUGUI
 		guiwindowConsole.addLines(_lines);
 	}
 
-	// Token: 0x0600950B RID: 38155 RVA: 0x00386DDF File Offset: 0x00384FDF
+	// Token: 0x06009540 RID: 38208 RVA: 0x00389087 File Offset: 0x00387287
 	public static void Shutdown()
 	{
 		GUIWindowConsole guiwindowConsole = GUIWindowConsole.instance;
@@ -511,75 +511,75 @@ public class GUIWindowConsole : GUIWindowUGUI
 		GUIWindowConsole.instance = null;
 	}
 
-	// Token: 0x04006F9E RID: 28574
+	// Token: 0x04006FC0 RID: 28608
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static GUIWindowConsole instance;
 
-	// Token: 0x04006F9F RID: 28575
+	// Token: 0x04006FC1 RID: 28609
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool scrolledToBottom = true;
 
-	// Token: 0x04006FA0 RID: 28576
+	// Token: 0x04006FC2 RID: 28610
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Queue<GUIWindowConsole.ConsoleLine> linesToAdd = new Queue<GUIWindowConsole.ConsoleLine>(301);
 
-	// Token: 0x04006FA1 RID: 28577
+	// Token: 0x04006FC3 RID: 28611
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Queue<Text> displayedLines = new Queue<Text>();
 
-	// Token: 0x04006FA2 RID: 28578
+	// Token: 0x04006FC4 RID: 28612
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int maxConsoleLines = 300;
 
-	// Token: 0x04006FA3 RID: 28579
+	// Token: 0x04006FC5 RID: 28613
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Stack<Text> linePool = new Stack<Text>();
 
-	// Token: 0x04006FA4 RID: 28580
+	// Token: 0x04006FC6 RID: 28614
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<string> lastCommands = new List<string>();
 
-	// Token: 0x04006FA5 RID: 28581
+	// Token: 0x04006FC7 RID: 28615
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int lastCommandsIdx;
 
-	// Token: 0x04006FA6 RID: 28582
+	// Token: 0x04006FC8 RID: 28616
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bFirstTime;
 
-	// Token: 0x04006FA7 RID: 28583
+	// Token: 0x04006FC9 RID: 28617
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bUpdateCursor;
 
-	// Token: 0x04006FA8 RID: 28584
+	// Token: 0x04006FCA RID: 28618
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bShouldReopenGebugMenu;
 
-	// Token: 0x04006FA9 RID: 28585
+	// Token: 0x04006FCB RID: 28619
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GUIWindowConsoleComponents components;
 
-	// Token: 0x04006FAA RID: 28586
+	// Token: 0x04006FCC RID: 28620
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ScrollRect scrollRect;
 
-	// Token: 0x04006FAB RID: 28587
+	// Token: 0x04006FCD RID: 28621
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Transform contentRect;
 
-	// Token: 0x04006FAC RID: 28588
+	// Token: 0x04006FCE RID: 28622
 	[PublicizedFrom(EAccessModifier.Private)]
 	public InputField commandField;
 
-	// Token: 0x04006FAD RID: 28589
+	// Token: 0x04006FCF RID: 28623
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly string[] lineSeparators = new string[] { "\r\n", "\r", "\n" };
 
-	// Token: 0x02001248 RID: 4680
+	// Token: 0x0200124D RID: 4685
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct ConsoleLine
 	{
-		// Token: 0x0600950D RID: 38157 RVA: 0x00386E1C File Offset: 0x0038501C
+		// Token: 0x06009542 RID: 38210 RVA: 0x003890C4 File Offset: 0x003872C4
 		public ConsoleLine(string _text, string _stackTrace, LogType _type)
 		{
 			this.text = _text;
@@ -587,7 +587,7 @@ public class GUIWindowConsole : GUIWindowUGUI
 			this.type = _type;
 		}
 
-		// Token: 0x0600950E RID: 38158 RVA: 0x00386E34 File Offset: 0x00385034
+		// Token: 0x06009543 RID: 38211 RVA: 0x003890DC File Offset: 0x003872DC
 		public Color GetLogColor()
 		{
 			switch (this.type)
@@ -605,13 +605,13 @@ public class GUIWindowConsole : GUIWindowUGUI
 			}
 		}
 
-		// Token: 0x04006FAE RID: 28590
+		// Token: 0x04006FD0 RID: 28624
 		public string text;
 
-		// Token: 0x04006FAF RID: 28591
+		// Token: 0x04006FD1 RID: 28625
 		public LogType type;
 
-		// Token: 0x04006FB0 RID: 28592
+		// Token: 0x04006FD2 RID: 28626
 		public string stackTrace;
 	}
 }

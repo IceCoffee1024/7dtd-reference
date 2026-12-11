@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x020002F3 RID: 755
+// Token: 0x020002F2 RID: 754
 public class DialogResponseQuest : DialogResponse
 {
-	// Token: 0x06001588 RID: 5512 RVA: 0x000810F8 File Offset: 0x0007F2F8
+	// Token: 0x06001592 RID: 5522 RVA: 0x000811EC File Offset: 0x0007F3EC
 	public DialogResponseQuest(string _questID, string _nextStatementID, string _returnStatementID, string _type, Dialog _ownerDialog, int _listIndex = -1, int _tier = -1)
 		: base(_questID)
 	{
@@ -121,22 +121,22 @@ public class DialogResponseQuest : DialogResponse
 		}
 	}
 
-	// Token: 0x04000E7F RID: 3711
+	// Token: 0x04000E82 RID: 3714
 	public bool IsValid = true;
 
-	// Token: 0x04000E80 RID: 3712
+	// Token: 0x04000E83 RID: 3715
 	public Quest Quest;
 
-	// Token: 0x04000E81 RID: 3713
+	// Token: 0x04000E84 RID: 3716
 	public int Variation = -1;
 
-	// Token: 0x04000E82 RID: 3714
+	// Token: 0x04000E85 RID: 3717
 	public int Tier = -1;
 
-	// Token: 0x04000E83 RID: 3715
+	// Token: 0x04000E86 RID: 3718
 	public string LastStatementID;
 
-	// Token: 0x04000E84 RID: 3716
+	// Token: 0x04000E87 RID: 3719
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static FastTags<TagGroup.Global> introtag = FastTags<TagGroup.Global>.Parse("introquest");
 }

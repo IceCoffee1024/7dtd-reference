@@ -3,11 +3,11 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200097D RID: 2429
+// Token: 0x0200097E RID: 2430
 [Preserve]
 public class QuestActionSpawnGSEnemy : BaseQuestAction
 {
-	// Token: 0x06004671 RID: 18033 RVA: 0x001BFD86 File Offset: 0x001BDF86
+	// Token: 0x06004690 RID: 18064 RVA: 0x001C076E File Offset: 0x001BE96E
 	public override void PerformAction(Quest ownerQuest)
 	{
 		if (!GameStats.GetBool(EnumGameStats.EnemySpawnMode))
@@ -17,7 +17,7 @@ public class QuestActionSpawnGSEnemy : BaseQuestAction
 		this.HandleSpawnEnemies(ownerQuest);
 	}
 
-	// Token: 0x06004672 RID: 18034 RVA: 0x001BFD9C File Offset: 0x001BDF9C
+	// Token: 0x06004691 RID: 18065 RVA: 0x001C0784 File Offset: 0x001BE984
 	public void HandleSpawnEnemies(Quest ownerQuest)
 	{
 		if (this.Value != null && this.Value != "" && !int.TryParse(this.Value, out this.count) && this.Value.Contains("-"))
@@ -31,7 +31,7 @@ public class QuestActionSpawnGSEnemy : BaseQuestAction
 		GameManager.Instance.StartCoroutine(this.SpawnEnemies(ownerQuest));
 	}
 
-	// Token: 0x06004673 RID: 18035 RVA: 0x001BFE37 File Offset: 0x001BE037
+	// Token: 0x06004692 RID: 18066 RVA: 0x001C081F File Offset: 0x001BEA1F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator SpawnEnemies(Quest ownerQuest)
 	{
@@ -67,7 +67,7 @@ public class QuestActionSpawnGSEnemy : BaseQuestAction
 		yield break;
 	}
 
-	// Token: 0x06004674 RID: 18036 RVA: 0x001BFE50 File Offset: 0x001BE050
+	// Token: 0x06004693 RID: 18067 RVA: 0x001C0838 File Offset: 0x001BEA38
 	public static void SpawnQuestEntity(int spawnedEntityID, int entityIDQuestHolder, EntityPlayer player = null)
 	{
 		World world = GameManager.Instance.World;
@@ -89,7 +89,7 @@ public class QuestActionSpawnGSEnemy : BaseQuestAction
 		(entity as EntityAlive).SetAttackTarget(player, 200);
 	}
 
-	// Token: 0x06004675 RID: 18037 RVA: 0x001BFFA4 File Offset: 0x001BE1A4
+	// Token: 0x06004694 RID: 18068 RVA: 0x001C098C File Offset: 0x001BEB8C
 	public override BaseQuestAction Clone()
 	{
 		QuestActionSpawnGSEnemy questActionSpawnGSEnemy = new QuestActionSpawnGSEnemy();
@@ -97,7 +97,7 @@ public class QuestActionSpawnGSEnemy : BaseQuestAction
 		return questActionSpawnGSEnemy;
 	}
 
-	// Token: 0x06004676 RID: 18038 RVA: 0x001BFFC0 File Offset: 0x001BE1C0
+	// Token: 0x06004695 RID: 18069 RVA: 0x001C09A8 File Offset: 0x001BEBA8
 	public override void ParseProperties(DynamicProperties properties)
 	{
 		base.ParseProperties(properties);
@@ -111,13 +111,13 @@ public class QuestActionSpawnGSEnemy : BaseQuestAction
 		}
 	}
 
-	// Token: 0x040038F8 RID: 14584
+	// Token: 0x0400390A RID: 14602
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int count = 1;
 
-	// Token: 0x040038F9 RID: 14585
+	// Token: 0x0400390B RID: 14603
 	public static string PropGameStageID = "gamestage_list";
 
-	// Token: 0x040038FA RID: 14586
+	// Token: 0x0400390C RID: 14604
 	public static string PropCount = "count";
 }

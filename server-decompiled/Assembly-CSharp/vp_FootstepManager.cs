@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x0200160C RID: 5644
+// Token: 0x02001611 RID: 5649
 public class vp_FootstepManager : MonoBehaviour
 {
-	// Token: 0x1700147B RID: 5243
-	// (get) Token: 0x0600AFAD RID: 44973 RVA: 0x00418247 File Offset: 0x00416447
+	// Token: 0x17001481 RID: 5249
+	// (get) Token: 0x0600AFE6 RID: 45030 RVA: 0x0041AA27 File Offset: 0x00418C27
 	public static vp_FootstepManager[] FootstepManagers
 	{
 		get
@@ -24,8 +24,8 @@ public class vp_FootstepManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x1700147C RID: 5244
-	// (get) Token: 0x0600AFAE RID: 44974 RVA: 0x00418286 File Offset: 0x00416486
+	// Token: 0x17001482 RID: 5250
+	// (get) Token: 0x0600AFE7 RID: 45031 RVA: 0x0041AA66 File Offset: 0x00418C66
 	public bool IsDirty
 	{
 		get
@@ -34,7 +34,7 @@ public class vp_FootstepManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AFAF RID: 44975 RVA: 0x00418290 File Offset: 0x00416490
+	// Token: 0x0600AFE8 RID: 45032 RVA: 0x0041AA70 File Offset: 0x00418C70
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Awake()
 	{
@@ -44,13 +44,13 @@ public class vp_FootstepManager : MonoBehaviour
 		this.m_Audio = base.gameObject.AddComponent<AudioSource>();
 	}
 
-	// Token: 0x0600AFB0 RID: 44976 RVA: 0x004182F0 File Offset: 0x004164F0
+	// Token: 0x0600AFE9 RID: 45033 RVA: 0x0041AAD0 File Offset: 0x00418CD0
 	public virtual void SetDirty(bool dirty)
 	{
 		vp_FootstepManager.mIsDirty = dirty;
 	}
 
-	// Token: 0x0600AFB1 RID: 44977 RVA: 0x004182F8 File Offset: 0x004164F8
+	// Token: 0x0600AFEA RID: 45034 RVA: 0x0041AAD8 File Offset: 0x00418CD8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -61,7 +61,7 @@ public class vp_FootstepManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AFB2 RID: 44978 RVA: 0x0041832F File Offset: 0x0041652F
+	// Token: 0x0600AFEB RID: 45035 RVA: 0x0041AB0F File Offset: 0x00418D0F
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnEnable()
 	{
@@ -69,7 +69,7 @@ public class vp_FootstepManager : MonoBehaviour
 		camera.BobStepCallback = (vp_FPCamera.BobStepDelegate)Delegate.Combine(camera.BobStepCallback, new vp_FPCamera.BobStepDelegate(this.Footstep));
 	}
 
-	// Token: 0x0600AFB3 RID: 44979 RVA: 0x00418359 File Offset: 0x00416559
+	// Token: 0x0600AFEC RID: 45036 RVA: 0x0041AB39 File Offset: 0x00418D39
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnDisable()
 	{
@@ -77,7 +77,7 @@ public class vp_FootstepManager : MonoBehaviour
 		camera.BobStepCallback = (vp_FPCamera.BobStepDelegate)Delegate.Remove(camera.BobStepCallback, new vp_FPCamera.BobStepDelegate(this.Footstep));
 	}
 
-	// Token: 0x0600AFB4 RID: 44980 RVA: 0x00418384 File Offset: 0x00416584
+	// Token: 0x0600AFED RID: 45037 RVA: 0x0041AB64 File Offset: 0x00418D64
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Footstep()
 	{
@@ -110,7 +110,7 @@ public class vp_FootstepManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AFB5 RID: 44981 RVA: 0x004184C4 File Offset: 0x004166C4
+	// Token: 0x0600AFEE RID: 45038 RVA: 0x0041ACA4 File Offset: 0x00418EA4
 	public virtual void PlaySound(vp_FootstepManager.vp_SurfaceTypes st)
 	{
 		if (st.Sounds == null || st.Sounds.Count == 0)
@@ -137,7 +137,7 @@ public class vp_FootstepManager : MonoBehaviour
 		this.m_LastPlayedSound = this.m_SoundToPlay;
 	}
 
-	// Token: 0x0600AFB6 RID: 44982 RVA: 0x00418590 File Offset: 0x00416790
+	// Token: 0x0600AFEF RID: 45039 RVA: 0x0041AD70 File Offset: 0x00418F70
 	public static int GetMainTerrainTexture(Vector3 worldPos, Terrain terrain)
 	{
 		TerrainData terrainData = terrain.terrainData;
@@ -163,70 +163,70 @@ public class vp_FootstepManager : MonoBehaviour
 		return num4;
 	}
 
-	// Token: 0x04008301 RID: 33537
+	// Token: 0x04008325 RID: 33573
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static vp_FootstepManager[] m_FootstepManagers;
 
-	// Token: 0x04008302 RID: 33538
+	// Token: 0x04008326 RID: 33574
 	public static bool mIsDirty = true;
 
-	// Token: 0x04008303 RID: 33539
+	// Token: 0x04008327 RID: 33575
 	public List<vp_FootstepManager.vp_SurfaceTypes> SurfaceTypes = new List<vp_FootstepManager.vp_SurfaceTypes>();
 
-	// Token: 0x04008304 RID: 33540
+	// Token: 0x04008328 RID: 33576
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_FPPlayerEventHandler m_Player;
 
-	// Token: 0x04008305 RID: 33541
+	// Token: 0x04008329 RID: 33577
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_FPCamera m_Camera;
 
-	// Token: 0x04008306 RID: 33542
+	// Token: 0x0400832A RID: 33578
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_FPController m_Controller;
 
-	// Token: 0x04008307 RID: 33543
+	// Token: 0x0400832B RID: 33579
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public AudioSource m_Audio;
 
-	// Token: 0x04008308 RID: 33544
+	// Token: 0x0400832C RID: 33580
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public AudioClip m_SoundToPlay;
 
-	// Token: 0x04008309 RID: 33545
+	// Token: 0x0400832D RID: 33581
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public AudioClip m_LastPlayedSound;
 
-	// Token: 0x0200160D RID: 5645
+	// Token: 0x02001612 RID: 5650
 	[Serializable]
 	public class vp_SurfaceTypes
 	{
-		// Token: 0x0400830A RID: 33546
+		// Token: 0x0400832E RID: 33582
 		public Vector2 RandomPitch = new Vector2(1f, 1.5f);
 
-		// Token: 0x0400830B RID: 33547
+		// Token: 0x0400832F RID: 33583
 		public bool Foldout = true;
 
-		// Token: 0x0400830C RID: 33548
+		// Token: 0x04008330 RID: 33584
 		public bool SoundsFoldout = true;
 
-		// Token: 0x0400830D RID: 33549
+		// Token: 0x04008331 RID: 33585
 		public bool TexturesFoldout = true;
 
-		// Token: 0x0400830E RID: 33550
+		// Token: 0x04008332 RID: 33586
 		public string SurfaceName = "";
 
-		// Token: 0x0400830F RID: 33551
+		// Token: 0x04008333 RID: 33587
 		public List<AudioClip> Sounds = new List<AudioClip>();
 
-		// Token: 0x04008310 RID: 33552
+		// Token: 0x04008334 RID: 33588
 		public List<Texture> Textures = new List<Texture>();
 	}
 }

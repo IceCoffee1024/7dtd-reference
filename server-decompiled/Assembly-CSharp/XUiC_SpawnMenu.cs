@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02001096 RID: 4246
+// Token: 0x02001098 RID: 4248
 [Preserve]
 public class XUiC_SpawnMenu : XUiController
 {
-	// Token: 0x0600866E RID: 34414 RVA: 0x00336580 File Offset: 0x00334780
+	// Token: 0x06008694 RID: 34452 RVA: 0x00337EC0 File Offset: 0x003360C0
 	public override void Init()
 	{
 		base.Init();
@@ -28,14 +28,14 @@ public class XUiC_SpawnMenu : XUiController
 		this.toggleFromDynamic.Value = true;
 	}
 
-	// Token: 0x0600866F RID: 34415 RVA: 0x003366EA File Offset: 0x003348EA
+	// Token: 0x06008695 RID: 34453 RVA: 0x0033802A File Offset: 0x0033622A
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		XUiC_FocusedBlockHealth.SetData(this.xui.playerUI, null, 0f);
 	}
 
-	// Token: 0x06008670 RID: 34416 RVA: 0x00336708 File Offset: 0x00334908
+	// Token: 0x06008696 RID: 34454 RVA: 0x00338048 File Offset: 0x00336248
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void EntitiesList_SelectionChanged(XUiC_List<XUiC_SpawnEntitiesList.SpawnEntityEntry> _list, XUiC_SpawnEntitiesList.SpawnEntityEntry _previousEntry, XUiC_SpawnEntitiesList.SpawnEntityEntry _newEntry)
 	{
@@ -46,19 +46,19 @@ public class XUiC_SpawnMenu : XUiController
 		}
 	}
 
-	// Token: 0x06008671 RID: 34417 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06008697 RID: 34455 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ToggleLookAtYou_OnValueChanged(XUiC_ToggleButton _sender, bool _newValue)
 	{
 	}
 
-	// Token: 0x06008672 RID: 34418 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06008698 RID: 34456 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ToggleSpawn25_OnValueChanged(XUiC_ToggleButton _sender, bool _newValue)
 	{
 	}
 
-	// Token: 0x06008673 RID: 34419 RVA: 0x00336734 File Offset: 0x00334934
+	// Token: 0x06008699 RID: 34457 RVA: 0x00338074 File Offset: 0x00336274
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SpawnFiltered_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -92,7 +92,7 @@ public class XUiC_SpawnMenu : XUiController
 		Log.Out("Spawned {0}", new object[] { num });
 	}
 
-	// Token: 0x06008674 RID: 34420 RVA: 0x0033684F File Offset: 0x00334A4F
+	// Token: 0x0600869A RID: 34458 RVA: 0x0033818F File Offset: 0x0033638F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ToggleFromDynamic_OnValueChanged(XUiC_ToggleButton _sender, bool _newValue)
 	{
@@ -105,7 +105,7 @@ public class XUiC_SpawnMenu : XUiController
 		this.toggleFromDynamic.Value = true;
 	}
 
-	// Token: 0x06008675 RID: 34421 RVA: 0x00336879 File Offset: 0x00334A79
+	// Token: 0x0600869B RID: 34459 RVA: 0x003381B9 File Offset: 0x003363B9
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ToggleFromStatic_OnValueChanged(XUiC_ToggleButton _sender, bool _newValue)
 	{
@@ -118,7 +118,7 @@ public class XUiC_SpawnMenu : XUiController
 		this.toggleFromStatic.Value = true;
 	}
 
-	// Token: 0x06008676 RID: 34422 RVA: 0x003368A3 File Offset: 0x00334AA3
+	// Token: 0x0600869C RID: 34460 RVA: 0x003381E3 File Offset: 0x003363E3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ToggleFromBiome_OnValueChanged(XUiC_ToggleButton _sender, bool _newValue)
 	{
@@ -131,7 +131,7 @@ public class XUiC_SpawnMenu : XUiController
 		this.toggleFromBiome.Value = true;
 	}
 
-	// Token: 0x06008677 RID: 34423 RVA: 0x003368D0 File Offset: 0x00334AD0
+	// Token: 0x0600869D RID: 34461 RVA: 0x00338210 File Offset: 0x00336410
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnSpawns_OnPress(int _key)
 	{
@@ -139,7 +139,7 @@ public class XUiC_SpawnMenu : XUiController
 		this.Spawn(_key, hitPoint);
 	}
 
-	// Token: 0x06008678 RID: 34424 RVA: 0x003368F0 File Offset: 0x00334AF0
+	// Token: 0x0600869E RID: 34462 RVA: 0x00338230 File Offset: 0x00336430
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 GetHitPoint()
 	{
@@ -155,7 +155,7 @@ public class XUiC_SpawnMenu : XUiController
 		return vector;
 	}
 
-	// Token: 0x06008679 RID: 34425 RVA: 0x003369A4 File Offset: 0x00334BA4
+	// Token: 0x0600869F RID: 34463 RVA: 0x003382E4 File Offset: 0x003364E4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int Spawn(int _key, Vector3 _spawnPos)
 	{
@@ -232,34 +232,34 @@ public class XUiC_SpawnMenu : XUiController
 		return num;
 	}
 
-	// Token: 0x040063FA RID: 25594
+	// Token: 0x0400640F RID: 25615
 	public static string ID = "";
 
-	// Token: 0x040063FB RID: 25595
+	// Token: 0x04006410 RID: 25616
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SpawnEntitiesList entitiesList;
 
-	// Token: 0x040063FC RID: 25596
+	// Token: 0x04006411 RID: 25617
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ToggleButton toggleLookAtYou;
 
-	// Token: 0x040063FD RID: 25597
+	// Token: 0x04006412 RID: 25618
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ToggleButton toggleSpawn25;
 
-	// Token: 0x040063FE RID: 25598
+	// Token: 0x04006413 RID: 25619
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ToggleButton toggleFromDynamic;
 
-	// Token: 0x040063FF RID: 25599
+	// Token: 0x04006414 RID: 25620
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ToggleButton toggleFromStatic;
 
-	// Token: 0x04006400 RID: 25600
+	// Token: 0x04006415 RID: 25621
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ToggleButton toggleFromBiome;
 
-	// Token: 0x04006401 RID: 25601
+	// Token: 0x04006416 RID: 25622
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SimpleButton spawnFiltered;
 }

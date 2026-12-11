@@ -3,11 +3,11 @@ using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200049A RID: 1178
+// Token: 0x02000499 RID: 1177
 [Preserve]
 public abstract class EntityContainerAbs : EntityItem
 {
-	// Token: 0x0600243C RID: 9276 RVA: 0x000DD658 File Offset: 0x000DB858
+	// Token: 0x06002446 RID: 9286 RVA: 0x000DD734 File Offset: 0x000DB934
 	public override void CopyPropertiesFromEntityClass()
 	{
 		base.CopyPropertiesFromEntityClass();
@@ -17,7 +17,7 @@ public abstract class EntityContainerAbs : EntityItem
 		this.timeStayAfterDeath = (int)(num * 20f);
 	}
 
-	// Token: 0x0600243D RID: 9277 RVA: 0x000DD6A0 File Offset: 0x000DB8A0
+	// Token: 0x06002447 RID: 9287 RVA: 0x000DD77C File Offset: 0x000DB97C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Start()
 	{
@@ -32,7 +32,7 @@ public abstract class EntityContainerAbs : EntityItem
 		this.SetDead();
 	}
 
-	// Token: 0x0600243E RID: 9278 RVA: 0x000DD710 File Offset: 0x000DB910
+	// Token: 0x06002448 RID: 9288 RVA: 0x000DD7EC File Offset: 0x000DB9EC
 	public override void OnUpdateEntity()
 	{
 		base.OnUpdateEntity();
@@ -58,19 +58,19 @@ public abstract class EntityContainerAbs : EntityItem
 		}
 	}
 
-	// Token: 0x0600243F RID: 9279 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06002449 RID: 9289 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void updatePosition()
 	{
 	}
 
-	// Token: 0x06002440 RID: 9280 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600244A RID: 9290 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void updateMarkers()
 	{
 	}
 
-	// Token: 0x06002441 RID: 9281 RVA: 0x000DD7D8 File Offset: 0x000DB9D8
+	// Token: 0x0600244B RID: 9291 RVA: 0x000DD8B4 File Offset: 0x000DBAB4
 	public override bool AllowActivationCommand(ReadOnlySpan<char> _commandName, EntityPlayerLocal _playerFocusing)
 	{
 		if (base.CommandIs(_commandName, "search"))
@@ -80,7 +80,7 @@ public abstract class EntityContainerAbs : EntityItem
 		return base.AllowActivationCommand(_commandName, _playerFocusing);
 	}
 
-	// Token: 0x06002442 RID: 9282 RVA: 0x000DD7FA File Offset: 0x000DB9FA
+	// Token: 0x0600244C RID: 9292 RVA: 0x000DD8D6 File Offset: 0x000DBAD6
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void removeBackpack(string reason)
 	{
@@ -90,25 +90,25 @@ public abstract class EntityContainerAbs : EntityItem
 		this.MarkToUnload();
 	}
 
-	// Token: 0x06002443 RID: 9283 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600244D RID: 9293 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void onBackpackRemoved(string reason)
 	{
 	}
 
-	// Token: 0x06002444 RID: 9284 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600244E RID: 9294 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void createMesh()
 	{
 	}
 
-	// Token: 0x06002445 RID: 9285 RVA: 0x000DD81C File Offset: 0x000DBA1C
+	// Token: 0x0600244F RID: 9295 RVA: 0x000DD8F8 File Offset: 0x000DBAF8
 	public override bool IsMarkedForUnload()
 	{
 		return base.IsMarkedForUnload() && this.bRemoved;
 	}
 
-	// Token: 0x06002446 RID: 9286 RVA: 0x000DD82E File Offset: 0x000DBA2E
+	// Token: 0x06002450 RID: 9296 RVA: 0x000DD90A File Offset: 0x000DBB0A
 	public override void OnUnlockedServer(int _unlockingPlayerId, ushort _channel)
 	{
 		if (this.bag.IsEmpty())
@@ -117,28 +117,28 @@ public abstract class EntityContainerAbs : EntityItem
 		}
 	}
 
-	// Token: 0x06002447 RID: 9287 RVA: 0x000DD843 File Offset: 0x000DBA43
+	// Token: 0x06002451 RID: 9297 RVA: 0x000DD91F File Offset: 0x000DBB1F
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public EntityContainerAbs()
 	{
 	}
 
-	// Token: 0x04001AED RID: 6893
+	// Token: 0x04001AF0 RID: 6896
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public int deathUpdateTime;
 
-	// Token: 0x04001AEE RID: 6894
+	// Token: 0x04001AF1 RID: 6897
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public int timeStayAfterDeath;
 
-	// Token: 0x04001AEF RID: 6895
+	// Token: 0x04001AF2 RID: 6898
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public bool bRemoved;
 
-	// Token: 0x04001AF0 RID: 6896
+	// Token: 0x04001AF3 RID: 6899
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public ProfilerMarker pmEntityType;

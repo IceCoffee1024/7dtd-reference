@@ -4,12 +4,12 @@ using System.Reflection;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200156B RID: 5483
+// Token: 0x02001570 RID: 5488
 [Preserve]
 public class vp_Component : MonoBehaviour
 {
-	// Token: 0x1700141B RID: 5147
-	// (get) Token: 0x0600AB7E RID: 43902 RVA: 0x004008A8 File Offset: 0x003FEAA8
+	// Token: 0x17001421 RID: 5153
+	// (get) Token: 0x0600ABB7 RID: 43959 RVA: 0x00403088 File Offset: 0x00401288
 	public vp_EventHandler EventHandler
 	{
 		get
@@ -34,8 +34,8 @@ public class vp_Component : MonoBehaviour
 		}
 	}
 
-	// Token: 0x1700141C RID: 5148
-	// (get) Token: 0x0600AB7F RID: 43903 RVA: 0x004009C0 File Offset: 0x003FEBC0
+	// Token: 0x17001422 RID: 5154
+	// (get) Token: 0x0600ABB8 RID: 43960 RVA: 0x004031A0 File Offset: 0x004013A0
 	public Type Type
 	{
 		get
@@ -48,8 +48,8 @@ public class vp_Component : MonoBehaviour
 		}
 	}
 
-	// Token: 0x1700141D RID: 5149
-	// (get) Token: 0x0600AB80 RID: 43904 RVA: 0x004009E2 File Offset: 0x003FEBE2
+	// Token: 0x17001423 RID: 5155
+	// (get) Token: 0x0600ABB9 RID: 43961 RVA: 0x004031C2 File Offset: 0x004013C2
 	public FieldInfo[] Fields
 	{
 		get
@@ -62,8 +62,8 @@ public class vp_Component : MonoBehaviour
 		}
 	}
 
-	// Token: 0x1700141E RID: 5150
-	// (get) Token: 0x0600AB81 RID: 43905 RVA: 0x00400A05 File Offset: 0x003FEC05
+	// Token: 0x17001424 RID: 5156
+	// (get) Token: 0x0600ABBA RID: 43962 RVA: 0x004031E5 File Offset: 0x004013E5
 	public vp_StateManager StateManager
 	{
 		get
@@ -76,8 +76,8 @@ public class vp_Component : MonoBehaviour
 		}
 	}
 
-	// Token: 0x1700141F RID: 5151
-	// (get) Token: 0x0600AB82 RID: 43906 RVA: 0x00400A27 File Offset: 0x003FEC27
+	// Token: 0x17001425 RID: 5157
+	// (get) Token: 0x0600ABBB RID: 43963 RVA: 0x00403207 File Offset: 0x00401407
 	public vp_State DefaultState
 	{
 		get
@@ -86,8 +86,8 @@ public class vp_Component : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17001420 RID: 5152
-	// (get) Token: 0x0600AB83 RID: 43907 RVA: 0x00400A2F File Offset: 0x003FEC2F
+	// Token: 0x17001426 RID: 5158
+	// (get) Token: 0x0600ABBC RID: 43964 RVA: 0x0040320F File Offset: 0x0040140F
 	public float Delta
 	{
 		get
@@ -96,8 +96,8 @@ public class vp_Component : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17001421 RID: 5153
-	// (get) Token: 0x0600AB84 RID: 43908 RVA: 0x00400A3C File Offset: 0x003FEC3C
+	// Token: 0x17001427 RID: 5159
+	// (get) Token: 0x0600ABBD RID: 43965 RVA: 0x0040321C File Offset: 0x0040141C
 	public float SDelta
 	{
 		get
@@ -106,8 +106,8 @@ public class vp_Component : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17001422 RID: 5154
-	// (get) Token: 0x0600AB85 RID: 43909 RVA: 0x00400A49 File Offset: 0x003FEC49
+	// Token: 0x17001428 RID: 5160
+	// (get) Token: 0x0600ABBE RID: 43966 RVA: 0x00403229 File Offset: 0x00401429
 	public Transform Transform
 	{
 		get
@@ -120,8 +120,8 @@ public class vp_Component : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17001423 RID: 5155
-	// (get) Token: 0x0600AB86 RID: 43910 RVA: 0x00400A6B File Offset: 0x003FEC6B
+	// Token: 0x17001429 RID: 5161
+	// (get) Token: 0x0600ABBF RID: 43967 RVA: 0x0040324B File Offset: 0x0040144B
 	public Transform Parent
 	{
 		get
@@ -134,8 +134,8 @@ public class vp_Component : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17001424 RID: 5156
-	// (get) Token: 0x0600AB87 RID: 43911 RVA: 0x00400A92 File Offset: 0x003FEC92
+	// Token: 0x1700142A RID: 5162
+	// (get) Token: 0x0600ABC0 RID: 43968 RVA: 0x00403272 File Offset: 0x00401472
 	public Transform Root
 	{
 		get
@@ -148,8 +148,8 @@ public class vp_Component : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17001425 RID: 5157
-	// (get) Token: 0x0600AB88 RID: 43912 RVA: 0x00400AB9 File Offset: 0x003FECB9
+	// Token: 0x1700142B RID: 5163
+	// (get) Token: 0x0600ABC1 RID: 43969 RVA: 0x00403299 File Offset: 0x00401499
 	public AudioSource Audio
 	{
 		get
@@ -162,8 +162,8 @@ public class vp_Component : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17001426 RID: 5158
-	// (get) Token: 0x0600AB89 RID: 43913 RVA: 0x00400ADB File Offset: 0x003FECDB
+	// Token: 0x1700142C RID: 5164
+	// (get) Token: 0x0600ABC2 RID: 43970 RVA: 0x004032BB File Offset: 0x004014BB
 	public Collider Collider
 	{
 		get
@@ -176,9 +176,9 @@ public class vp_Component : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17001427 RID: 5159
-	// (get) Token: 0x0600AB8A RID: 43914 RVA: 0x00400B00 File Offset: 0x003FED00
-	// (set) Token: 0x0600AB8B RID: 43915 RVA: 0x00400B6C File Offset: 0x003FED6C
+	// Token: 0x1700142D RID: 5165
+	// (get) Token: 0x0600ABC3 RID: 43971 RVA: 0x004032E0 File Offset: 0x004014E0
+	// (set) Token: 0x0600ABC4 RID: 43972 RVA: 0x0040334C File Offset: 0x0040154C
 	public bool Rendering
 	{
 		get
@@ -208,7 +208,7 @@ public class vp_Component : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AB8C RID: 43916 RVA: 0x00400BC8 File Offset: 0x003FEDC8
+	// Token: 0x0600ABC5 RID: 43973 RVA: 0x004033A8 File Offset: 0x004015A8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Awake()
 	{
@@ -220,20 +220,20 @@ public class vp_Component : MonoBehaviour
 		this.StateManager.SetState("Default", base.enabled);
 	}
 
-	// Token: 0x0600AB8D RID: 43917 RVA: 0x00400BFE File Offset: 0x003FEDFE
+	// Token: 0x0600ABC6 RID: 43974 RVA: 0x004033DE File Offset: 0x004015DE
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Start()
 	{
 		this.ResetState();
 	}
 
-	// Token: 0x0600AB8E RID: 43918 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600ABC7 RID: 43975 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Init()
 	{
 	}
 
-	// Token: 0x0600AB8F RID: 43919 RVA: 0x00400C06 File Offset: 0x003FEE06
+	// Token: 0x0600ABC8 RID: 43976 RVA: 0x004033E6 File Offset: 0x004015E6
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnEnable()
 	{
@@ -243,7 +243,7 @@ public class vp_Component : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AB90 RID: 43920 RVA: 0x00400C22 File Offset: 0x003FEE22
+	// Token: 0x0600ABC9 RID: 43977 RVA: 0x00403402 File Offset: 0x00401602
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnDisable()
 	{
@@ -253,7 +253,7 @@ public class vp_Component : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AB91 RID: 43921 RVA: 0x00400C3E File Offset: 0x003FEE3E
+	// Token: 0x0600ABCA RID: 43978 RVA: 0x0040341E File Offset: 0x0040161E
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Update()
 	{
@@ -264,7 +264,7 @@ public class vp_Component : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AB92 RID: 43922 RVA: 0x00400C58 File Offset: 0x003FEE58
+	// Token: 0x0600ABCB RID: 43979 RVA: 0x00403438 File Offset: 0x00401638
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void FixedUpdate()
 	{
@@ -304,13 +304,13 @@ public class vp_Component : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AB93 RID: 43923 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600ABCC RID: 43980 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void LateUpdate()
 	{
 	}
 
-	// Token: 0x0600AB94 RID: 43924 RVA: 0x00400D50 File Offset: 0x003FEF50
+	// Token: 0x0600ABCD RID: 43981 RVA: 0x00403530 File Offset: 0x00401730
 	public void SetState(string state, bool enabled = true, bool recursive = false, bool includeDisabled = false)
 	{
 		this.StateManager.SetState(state, enabled);
@@ -326,7 +326,7 @@ public class vp_Component : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AB95 RID: 43925 RVA: 0x00400DD0 File Offset: 0x003FEFD0
+	// Token: 0x0600ABCE RID: 43982 RVA: 0x004035B0 File Offset: 0x004017B0
 	public void ActivateGameObject(bool setActive = true)
 	{
 		if (setActive)
@@ -346,20 +346,20 @@ public class vp_Component : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AB96 RID: 43926 RVA: 0x00400E78 File Offset: 0x003FF078
+	// Token: 0x0600ABCF RID: 43983 RVA: 0x00403658 File Offset: 0x00401858
 	public void ResetState()
 	{
 		this.StateManager.Reset();
 		this.Refresh();
 	}
 
-	// Token: 0x0600AB97 RID: 43927 RVA: 0x00400E8B File Offset: 0x003FF08B
+	// Token: 0x0600ABD0 RID: 43984 RVA: 0x0040366B File Offset: 0x0040186B
 	public bool StateEnabled(string stateName)
 	{
 		return this.StateManager.IsEnabled(stateName);
 	}
 
-	// Token: 0x0600AB98 RID: 43928 RVA: 0x00400E9C File Offset: 0x003FF09C
+	// Token: 0x0600ABD1 RID: 43985 RVA: 0x0040367C File Offset: 0x0040187C
 	public void RefreshDefaultState()
 	{
 		vp_State vp_State = null;
@@ -397,7 +397,7 @@ public class vp_Component : MonoBehaviour
 		this.m_DefaultState = vp_State;
 	}
 
-	// Token: 0x0600AB99 RID: 43929 RVA: 0x00400FB1 File Offset: 0x003FF1B1
+	// Token: 0x0600ABD2 RID: 43986 RVA: 0x00403791 File Offset: 0x00401991
 	public void ApplyPreset(vp_ComponentPreset preset)
 	{
 		vp_ComponentPreset.Apply(this, preset);
@@ -405,7 +405,7 @@ public class vp_Component : MonoBehaviour
 		this.Refresh();
 	}
 
-	// Token: 0x0600AB9A RID: 43930 RVA: 0x00400FC7 File Offset: 0x003FF1C7
+	// Token: 0x0600ABD3 RID: 43987 RVA: 0x004037A7 File Offset: 0x004019A7
 	public vp_ComponentPreset Load(string path)
 	{
 		vp_ComponentPreset vp_ComponentPreset = vp_ComponentPreset.LoadFromResources(this, path);
@@ -414,7 +414,7 @@ public class vp_Component : MonoBehaviour
 		return vp_ComponentPreset;
 	}
 
-	// Token: 0x0600AB9B RID: 43931 RVA: 0x00400FDC File Offset: 0x003FF1DC
+	// Token: 0x0600ABD4 RID: 43988 RVA: 0x004037BC File Offset: 0x004019BC
 	public vp_ComponentPreset Load(TextAsset asset)
 	{
 		vp_ComponentPreset vp_ComponentPreset = vp_ComponentPreset.LoadFromTextAsset(this, asset);
@@ -423,7 +423,7 @@ public class vp_Component : MonoBehaviour
 		return vp_ComponentPreset;
 	}
 
-	// Token: 0x0600AB9C RID: 43932 RVA: 0x00400FF4 File Offset: 0x003FF1F4
+	// Token: 0x0600ABD5 RID: 43989 RVA: 0x004037D4 File Offset: 0x004019D4
 	public void CacheChildren()
 	{
 		this.Children.Clear();
@@ -436,7 +436,7 @@ public class vp_Component : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AB9D RID: 43933 RVA: 0x0040104C File Offset: 0x003FF24C
+	// Token: 0x0600ABD6 RID: 43990 RVA: 0x0040382C File Offset: 0x00401A2C
 	public void CacheSiblings()
 	{
 		this.Siblings.Clear();
@@ -449,7 +449,7 @@ public class vp_Component : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AB9E RID: 43934 RVA: 0x00401094 File Offset: 0x003FF294
+	// Token: 0x0600ABD7 RID: 43991 RVA: 0x00403874 File Offset: 0x00401A74
 	public void CacheFamily()
 	{
 		this.Family.Clear();
@@ -462,7 +462,7 @@ public class vp_Component : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AB9F RID: 43935 RVA: 0x004010E8 File Offset: 0x003FF2E8
+	// Token: 0x0600ABD8 RID: 43992 RVA: 0x004038C8 File Offset: 0x00401AC8
 	public void CacheRenderers()
 	{
 		this.Renderers.Clear();
@@ -472,7 +472,7 @@ public class vp_Component : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600ABA0 RID: 43936 RVA: 0x00401128 File Offset: 0x003FF328
+	// Token: 0x0600ABD9 RID: 43993 RVA: 0x00403908 File Offset: 0x00401B08
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void VerifyRenderers()
 	{
@@ -487,7 +487,7 @@ public class vp_Component : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600ABA1 RID: 43937 RVA: 0x00401188 File Offset: 0x003FF388
+	// Token: 0x0600ABDA RID: 43994 RVA: 0x00403968 File Offset: 0x00401B68
 	public void CacheAudioSources()
 	{
 		this.AudioSources.Clear();
@@ -497,20 +497,20 @@ public class vp_Component : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600ABA2 RID: 43938 RVA: 0x004011C6 File Offset: 0x003FF3C6
+	// Token: 0x0600ABDB RID: 43995 RVA: 0x004039A6 File Offset: 0x00401BA6
 	public virtual void Activate()
 	{
 		this.m_DeactivationTimer.Cancel();
 		vp_Utility.Activate(base.gameObject, true);
 	}
 
-	// Token: 0x0600ABA3 RID: 43939 RVA: 0x004011DF File Offset: 0x003FF3DF
+	// Token: 0x0600ABDC RID: 43996 RVA: 0x004039BF File Offset: 0x00401BBF
 	public virtual void Deactivate()
 	{
 		vp_Utility.Activate(base.gameObject, false);
 	}
 
-	// Token: 0x0600ABA4 RID: 43940 RVA: 0x004011F0 File Offset: 0x003FF3F0
+	// Token: 0x0600ABDD RID: 43997 RVA: 0x004039D0 File Offset: 0x00401BD0
 	public void DeactivateWhenSilent()
 	{
 		if (this == null)
@@ -535,93 +535,93 @@ public class vp_Component : MonoBehaviour
 		this.Deactivate();
 	}
 
-	// Token: 0x0600ABA5 RID: 43941 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600ABDE RID: 43998 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void Refresh()
 	{
 	}
 
-	// Token: 0x04007F81 RID: 32641
+	// Token: 0x04007FA5 RID: 32677
 	public bool Persist;
 
-	// Token: 0x04007F82 RID: 32642
+	// Token: 0x04007FA6 RID: 32678
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_StateManager m_StateManager;
 
-	// Token: 0x04007F83 RID: 32643
+	// Token: 0x04007FA7 RID: 32679
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_EventHandler m_EventHandler;
 
-	// Token: 0x04007F84 RID: 32644
+	// Token: 0x04007FA8 RID: 32680
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_State m_DefaultState;
 
-	// Token: 0x04007F85 RID: 32645
+	// Token: 0x04007FA9 RID: 32681
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public bool m_Initialized;
 
-	// Token: 0x04007F86 RID: 32646
+	// Token: 0x04007FAA RID: 32682
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Transform m_Transform;
 
-	// Token: 0x04007F87 RID: 32647
+	// Token: 0x04007FAB RID: 32683
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Transform m_Parent;
 
-	// Token: 0x04007F88 RID: 32648
+	// Token: 0x04007FAC RID: 32684
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Transform m_Root;
 
-	// Token: 0x04007F89 RID: 32649
+	// Token: 0x04007FAD RID: 32685
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public AudioSource m_Audio;
 
-	// Token: 0x04007F8A RID: 32650
+	// Token: 0x04007FAE RID: 32686
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Collider m_Collider;
 
-	// Token: 0x04007F8B RID: 32651
+	// Token: 0x04007FAF RID: 32687
 	public List<vp_State> States = new List<vp_State>();
 
-	// Token: 0x04007F8C RID: 32652
+	// Token: 0x04007FB0 RID: 32688
 	public List<vp_Component> Children = new List<vp_Component>();
 
-	// Token: 0x04007F8D RID: 32653
+	// Token: 0x04007FB1 RID: 32689
 	public List<vp_Component> Siblings = new List<vp_Component>();
 
-	// Token: 0x04007F8E RID: 32654
+	// Token: 0x04007FB2 RID: 32690
 	public List<vp_Component> Family = new List<vp_Component>();
 
-	// Token: 0x04007F8F RID: 32655
+	// Token: 0x04007FB3 RID: 32691
 	public List<Renderer> Renderers = new List<Renderer>();
 
-	// Token: 0x04007F90 RID: 32656
+	// Token: 0x04007FB4 RID: 32692
 	public List<AudioSource> AudioSources = new List<AudioSource>();
 
-	// Token: 0x04007F91 RID: 32657
+	// Token: 0x04007FB5 RID: 32693
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Type m_Type;
 
-	// Token: 0x04007F92 RID: 32658
+	// Token: 0x04007FB6 RID: 32694
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public FieldInfo[] m_Fields;
 
-	// Token: 0x04007F93 RID: 32659
+	// Token: 0x04007FB7 RID: 32695
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_Timer.Handle m_DeactivationTimer = new vp_Timer.Handle();
 
-	// Token: 0x04007F94 RID: 32660
+	// Token: 0x04007FB8 RID: 32696
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Color prevSkinColor = Color.white;

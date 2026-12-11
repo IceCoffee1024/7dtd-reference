@@ -1,34 +1,34 @@
 ﻿using System;
 
-// Token: 0x020014E8 RID: 5352
+// Token: 0x020014ED RID: 5357
 public readonly struct IntRange
 {
-	// Token: 0x0600A780 RID: 42880 RVA: 0x003E698C File Offset: 0x003E4B8C
+	// Token: 0x0600A7B9 RID: 42937 RVA: 0x003E9108 File Offset: 0x003E7308
 	public IntRange(int _min, int _max)
 	{
 		this.min = _min;
 		this.max = _max;
 	}
 
-	// Token: 0x0600A781 RID: 42881 RVA: 0x003E699C File Offset: 0x003E4B9C
+	// Token: 0x0600A7BA RID: 42938 RVA: 0x003E9118 File Offset: 0x003E7318
 	public bool IsSet()
 	{
 		return this.min != 0 || this.max != 0;
 	}
 
-	// Token: 0x0600A782 RID: 42882 RVA: 0x003E69B1 File Offset: 0x003E4BB1
+	// Token: 0x0600A7BB RID: 42939 RVA: 0x003E912D File Offset: 0x003E732D
 	public int Random(GameRandom _rnd)
 	{
 		return _rnd.RandomRange(this.min, this.max);
 	}
 
-	// Token: 0x0600A783 RID: 42883 RVA: 0x003E69C5 File Offset: 0x003E4BC5
+	// Token: 0x0600A7BC RID: 42940 RVA: 0x003E9141 File Offset: 0x003E7341
 	public int RandomInclusive(GameRandom _rnd)
 	{
 		return _rnd.RandomRange(this.min, this.max + 1);
 	}
 
-	// Token: 0x0600A784 RID: 42884 RVA: 0x003E69DC File Offset: 0x003E4BDC
+	// Token: 0x0600A7BD RID: 42941 RVA: 0x003E9158 File Offset: 0x003E7358
 	public override string ToString()
 	{
 		return string.Concat(new string[]
@@ -41,9 +41,9 @@ public readonly struct IntRange
 		});
 	}
 
-	// Token: 0x04007C7E RID: 31870
+	// Token: 0x04007CA2 RID: 31906
 	public readonly int min;
 
-	// Token: 0x04007C7F RID: 31871
+	// Token: 0x04007CA3 RID: 31907
 	public readonly int max;
 }

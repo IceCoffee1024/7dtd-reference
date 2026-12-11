@@ -6,21 +6,21 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockShapeGrass : BlockShapeBillboardAbstract
 {
-	// Token: 0x06000CC9 RID: 3273 RVA: 0x000508D7 File Offset: 0x0004EAD7
+	// Token: 0x06000CD3 RID: 3283 RVA: 0x0005094F File Offset: 0x0004EB4F
 	public BlockShapeGrass()
 	{
 		this.LightOpacity = 0;
 		this.IsOmitTerrainSnappingUp = true;
 	}
 
-	// Token: 0x06000CCA RID: 3274 RVA: 0x000508ED File Offset: 0x0004EAED
+	// Token: 0x06000CD4 RID: 3284 RVA: 0x00050965 File Offset: 0x0004EB65
 	public override void Init(Block _block)
 	{
 		base.Init(_block);
 		_block.IsDecoration = true;
 	}
 
-	// Token: 0x06000CCB RID: 3275 RVA: 0x00050900 File Offset: 0x0004EB00
+	// Token: 0x06000CD5 RID: 3285 RVA: 0x00050978 File Offset: 0x0004EB78
 	public override void renderFull(Vector3i _worldPos, BlockValue _blockValue, Vector3 _drawPos, Vector3[] _vertices, LightingAround _lightingAround, TextureFullArray _textureFullArray, VoxelMesh[] _meshes, BlockShape.MeshPurpose _purpose = BlockShape.MeshPurpose.World)
 	{
 		Vector3 vector;
@@ -70,13 +70,13 @@ public class BlockShapeGrass : BlockShapeBillboardAbstract
 		BlockShapeBillboardPlant.AddCollider(voxelMesh, _drawPos, 0.85f);
 	}
 
-	// Token: 0x06000CCC RID: 3276 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06000CD6 RID: 3286 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool IsMovementBlocked(BlockValue _blockValue, BlockFace crossingFace)
 	{
 		return false;
 	}
 
-	// Token: 0x06000CCD RID: 3277 RVA: 0x0003D372 File Offset: 0x0003B572
+	// Token: 0x06000CD7 RID: 3287 RVA: 0x0003D30A File Offset: 0x0003B50A
 	public override float GetStepHeight(BlockValue _blockValue, BlockFace crossingFace)
 	{
 		return 0f;

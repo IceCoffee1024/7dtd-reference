@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020014D6 RID: 5334
+// Token: 0x020014DB RID: 5339
 public class SingletonMonoBehaviour<T> : MonoBehaviour where T : SingletonMonoBehaviour<T>
 {
-	// Token: 0x0600A6C8 RID: 42696 RVA: 0x003E18C8 File Offset: 0x003DFAC8
+	// Token: 0x0600A701 RID: 42753 RVA: 0x003E4044 File Offset: 0x003E2244
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Awake()
 	{
@@ -29,7 +29,7 @@ public class SingletonMonoBehaviour<T> : MonoBehaviour where T : SingletonMonoBe
 		SingletonMonoBehaviour<T>.Instance.singletonAwake();
 	}
 
-	// Token: 0x0600A6C9 RID: 42697 RVA: 0x003E194B File Offset: 0x003DFB4B
+	// Token: 0x0600A702 RID: 42754 RVA: 0x003E40C7 File Offset: 0x003E22C7
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnDestroy()
 	{
@@ -39,27 +39,27 @@ public class SingletonMonoBehaviour<T> : MonoBehaviour where T : SingletonMonoBe
 		}
 	}
 
-	// Token: 0x0600A6CA RID: 42698 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600A703 RID: 42755 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void singletonAwake()
 	{
 	}
 
-	// Token: 0x0600A6CB RID: 42699 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600A704 RID: 42756 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void singletonCreated()
 	{
 	}
 
-	// Token: 0x0600A6CC RID: 42700 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600A705 RID: 42757 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void singletonDestroy()
 	{
 	}
 
-	// Token: 0x04007C42 RID: 31810
+	// Token: 0x04007C66 RID: 31846
 	public static T Instance;
 
-	// Token: 0x04007C43 RID: 31811
+	// Token: 0x04007C67 RID: 31847
 	public bool IsPersistant;
 }

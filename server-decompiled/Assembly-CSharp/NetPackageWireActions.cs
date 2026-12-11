@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000878 RID: 2168
+// Token: 0x02000879 RID: 2169
 [Preserve]
 public class NetPackageWireActions : NetPackage
 {
-	// Token: 0x06003EAC RID: 16044 RVA: 0x0018D04F File Offset: 0x0018B24F
+	// Token: 0x06003ECB RID: 16075 RVA: 0x0018D913 File Offset: 0x0018BB13
 	public NetPackageWireActions Setup(NetPackageWireActions.WireActions _operation, Vector3i _tileEntityPosition, List<Vector3i> _wireChildren, int wiringEntity = -1)
 	{
 		this.currentOperation = _operation;
@@ -15,7 +15,7 @@ public class NetPackageWireActions : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003EAD RID: 16045 RVA: 0x0018D068 File Offset: 0x0018B268
+	// Token: 0x06003ECC RID: 16076 RVA: 0x0018D92C File Offset: 0x0018BB2C
 	public override void read(PooledBinaryReader _br)
 	{
 		this.currentOperation = (NetPackageWireActions.WireActions)_br.ReadByte();
@@ -32,7 +32,7 @@ public class NetPackageWireActions : NetPackage
 		}
 	}
 
-	// Token: 0x06003EAE RID: 16046 RVA: 0x0018D0D4 File Offset: 0x0018B2D4
+	// Token: 0x06003ECD RID: 16077 RVA: 0x0018D998 File Offset: 0x0018BB98
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -49,7 +49,7 @@ public class NetPackageWireActions : NetPackage
 		}
 	}
 
-	// Token: 0x06003EAF RID: 16047 RVA: 0x0018D150 File Offset: 0x0018B350
+	// Token: 0x06003ECE RID: 16078 RVA: 0x0018DA14 File Offset: 0x0018BC14
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -132,7 +132,7 @@ public class NetPackageWireActions : NetPackage
 		}
 	}
 
-	// Token: 0x06003EB0 RID: 16048 RVA: 0x0018D364 File Offset: 0x0018B564
+	// Token: 0x06003ECF RID: 16079 RVA: 0x0018DC28 File Offset: 0x0018BE28
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TileEntityPowered GetPoweredTileEntity(World _world, Vector3i tileEntityPosition)
 	{
@@ -157,30 +157,30 @@ public class NetPackageWireActions : NetPackage
 		return tileEntityPowered;
 	}
 
-	// Token: 0x040032D8 RID: 13016
+	// Token: 0x040032EA RID: 13034
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i tileEntityPosition;
 
-	// Token: 0x040032D9 RID: 13017
+	// Token: 0x040032EB RID: 13035
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int wiringEntityID;
 
-	// Token: 0x040032DA RID: 13018
+	// Token: 0x040032EC RID: 13036
 	[PublicizedFrom(EAccessModifier.Private)]
 	public NetPackageWireActions.WireActions currentOperation;
 
-	// Token: 0x040032DB RID: 13019
+	// Token: 0x040032ED RID: 13037
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<Vector3i> wireChildren = new List<Vector3i>();
 
-	// Token: 0x02000879 RID: 2169
+	// Token: 0x0200087A RID: 2170
 	public enum WireActions
 	{
-		// Token: 0x040032DD RID: 13021
+		// Token: 0x040032EF RID: 13039
 		SetParent,
-		// Token: 0x040032DE RID: 13022
+		// Token: 0x040032F0 RID: 13040
 		RemoveParent,
-		// Token: 0x040032DF RID: 13023
+		// Token: 0x040032F1 RID: 13041
 		SendWires
 	}
 }

@@ -1,12 +1,12 @@
 ﻿using System;
 
-// Token: 0x02000A7B RID: 2683
+// Token: 0x02000A7D RID: 2685
 public enum EnumSelectionBoxAvailabilities
 {
-	// Token: 0x04003E40 RID: 15936
+	// Token: 0x04003E54 RID: 15956
 	CanShowProperties,
-	// Token: 0x04003E41 RID: 15937
+	// Token: 0x04003E55 RID: 15957
 	CanResize,
-	// Token: 0x04003E42 RID: 15938
+	// Token: 0x04003E56 RID: 15958
 	CanMirror
 }

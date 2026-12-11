@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Runtime.CompilerServices;
 
-// Token: 0x02000BED RID: 3053
+// Token: 0x02000BEE RID: 3054
 public class TileFile<[IsUnmanaged] T> : IDisposable where T : struct, ValueType
 {
-	// Token: 0x06005B61 RID: 23393 RVA: 0x00234E01 File Offset: 0x00233001
+	// Token: 0x06005B81 RID: 23425 RVA: 0x002360F5 File Offset: 0x002342F5
 	public TileFile(FileBackedArray<T> _fileBackedArray, int _tileWidth, int _tileCountWidth, int _tileCountHeight)
 	{
 		this.fba = _fileBackedArray;
@@ -14,13 +14,13 @@ public class TileFile<[IsUnmanaged] T> : IDisposable where T : struct, ValueType
 		this.dataLength = this.tileWidth * this.tileWidth;
 	}
 
-	// Token: 0x06005B62 RID: 23394 RVA: 0x00234E39 File Offset: 0x00233039
+	// Token: 0x06005B82 RID: 23426 RVA: 0x0023612D File Offset: 0x0023432D
 	public bool IsInDatabase(int _tileX, int _tileZ)
 	{
 		return _tileX >= 0 && _tileX < this.tileCountWidth && _tileZ >= 0 && _tileZ < this.tileCountHeight;
 	}
 
-	// Token: 0x06005B63 RID: 23395 RVA: 0x00234E58 File Offset: 0x00233058
+	// Token: 0x06005B83 RID: 23427 RVA: 0x0023614C File Offset: 0x0023434C
 	public unsafe void LoadTile(int _tileX, int _tileZ, ref T[,] _tile)
 	{
 		if (_tile == null)
@@ -47,29 +47,29 @@ public class TileFile<[IsUnmanaged] T> : IDisposable where T : struct, ValueType
 		}
 	}
 
-	// Token: 0x06005B64 RID: 23396 RVA: 0x00234F00 File Offset: 0x00233100
+	// Token: 0x06005B84 RID: 23428 RVA: 0x002361F4 File Offset: 0x002343F4
 	public void Dispose()
 	{
 		this.fba.Dispose();
 	}
 
-	// Token: 0x04004722 RID: 18210
+	// Token: 0x04004733 RID: 18227
 	[PublicizedFrom(EAccessModifier.Private)]
 	public FileBackedArray<T> fba;
 
-	// Token: 0x04004723 RID: 18211
+	// Token: 0x04004734 RID: 18228
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly int tileWidth;
 
-	// Token: 0x04004724 RID: 18212
+	// Token: 0x04004735 RID: 18229
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly int tileCountWidth;
 
-	// Token: 0x04004725 RID: 18213
+	// Token: 0x04004736 RID: 18230
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly int tileCountHeight;
 
-	// Token: 0x04004726 RID: 18214
+	// Token: 0x04004737 RID: 18231
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly int dataLength;
 }

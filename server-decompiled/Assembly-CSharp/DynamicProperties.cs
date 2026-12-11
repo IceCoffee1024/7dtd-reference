@@ -12,11 +12,11 @@ using MemoryPack.Formatters;
 using MemoryPack.Internal;
 using UnityEngine;
 
-// Token: 0x0200141F RID: 5151
+// Token: 0x02001424 RID: 5156
 [MemoryPackable(GenerateType.Object)]
 public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPackFormatterRegister
 {
-	// Token: 0x0600A100 RID: 41216 RVA: 0x003C959C File Offset: 0x003C779C
+	// Token: 0x0600A139 RID: 41273 RVA: 0x003CBB94 File Offset: 0x003C9D94
 	public Dictionary<string, string> ParseKeyData(string key)
 	{
 		try
@@ -29,12 +29,12 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 		catch (Exception ex)
 		{
-			Log.Error("ParseKeyData error parsing key {0}, {1}", new object[] { key, ex });
+			Log.Error(string.Format("ParseKeyData error parsing key {0}, {1}", key, ex));
 		}
 		return null;
 	}
 
-	// Token: 0x0600A101 RID: 41217 RVA: 0x003C95F4 File Offset: 0x003C77F4
+	// Token: 0x0600A13A RID: 41274 RVA: 0x003CBBE4 File Offset: 0x003C9DE4
 	public static Dictionary<string, string> ParseData(string data)
 	{
 		Dictionary<string, string> dictionary = null;
@@ -64,12 +64,12 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 		catch (Exception ex)
 		{
-			Log.Error("ParseData error parsing {0}, {1}", new object[] { data, ex });
+			Log.Error(string.Format("ParseData error parsing {0}, {1}", data, ex));
 		}
 		return dictionary;
 	}
 
-	// Token: 0x0600A103 RID: 41219 RVA: 0x003C96FD File Offset: 0x003C78FD
+	// Token: 0x0600A13C RID: 41276 RVA: 0x003CBCE5 File Offset: 0x003C9EE5
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ValidateKey(string _key)
 	{
@@ -79,7 +79,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A104 RID: 41220 RVA: 0x003C9734 File Offset: 0x003C7934
+	// Token: 0x0600A13D RID: 41277 RVA: 0x003CBD1C File Offset: 0x003C9F1C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public DynamicProperties GetOrCreateClass(string _className)
 	{
@@ -93,7 +93,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		return dynamicProperties;
 	}
 
-	// Token: 0x0600A105 RID: 41221 RVA: 0x003C976C File Offset: 0x003C796C
+	// Token: 0x0600A13E RID: 41278 RVA: 0x003CBD54 File Offset: 0x003C9F54
 	public DynamicProperties GetClass(string _className)
 	{
 		DynamicProperties dynamicProperties;
@@ -104,20 +104,20 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		return null;
 	}
 
-	// Token: 0x0600A106 RID: 41222 RVA: 0x003C978C File Offset: 0x003C798C
+	// Token: 0x0600A13F RID: 41279 RVA: 0x003CBD74 File Offset: 0x003C9F74
 	public void SetValue(string _propName, string _value)
 	{
 		DynamicProperties.ValidateKey(_propName);
 		this.Values[_propName] = _value;
 	}
 
-	// Token: 0x0600A107 RID: 41223 RVA: 0x003C97A1 File Offset: 0x003C79A1
+	// Token: 0x0600A140 RID: 41280 RVA: 0x003CBD89 File Offset: 0x003C9F89
 	public void SetValue(string _className, string _propName, string _value)
 	{
 		this.GetOrCreateClass(_className).SetValue(_propName, _value);
 	}
 
-	// Token: 0x0600A108 RID: 41224 RVA: 0x003C97B4 File Offset: 0x003C79B4
+	// Token: 0x0600A141 RID: 41281 RVA: 0x003CBD9C File Offset: 0x003C9F9C
 	public string GetValue(string _propName)
 	{
 		string text;
@@ -128,14 +128,14 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		return null;
 	}
 
-	// Token: 0x0600A109 RID: 41225 RVA: 0x003C97D4 File Offset: 0x003C79D4
+	// Token: 0x0600A142 RID: 41282 RVA: 0x003CBDBC File Offset: 0x003C9FBC
 	public bool TryGetValue(string _propName, out string _value)
 	{
 		DynamicProperties.ValidateKey(_propName);
 		return this.Values.TryGetValue(_propName, out _value);
 	}
 
-	// Token: 0x0600A10A RID: 41226 RVA: 0x003C97EC File Offset: 0x003C79EC
+	// Token: 0x0600A143 RID: 41283 RVA: 0x003CBDD4 File Offset: 0x003C9FD4
 	public bool TryGetValue(string _className, string _propName, out string _value)
 	{
 		DynamicProperties.ValidateKey(_className);
@@ -148,21 +148,21 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		return dynamicProperties.TryGetValue(_propName, out _value);
 	}
 
-	// Token: 0x0600A10B RID: 41227 RVA: 0x003C981C File Offset: 0x003C7A1C
+	// Token: 0x0600A144 RID: 41284 RVA: 0x003CBE04 File Offset: 0x003CA004
 	public bool Contains(string _propName)
 	{
 		DynamicProperties.ValidateKey(_propName);
 		return this.Values.ContainsKey(_propName);
 	}
 
-	// Token: 0x0600A10C RID: 41228 RVA: 0x003C9830 File Offset: 0x003C7A30
+	// Token: 0x0600A145 RID: 41285 RVA: 0x003CBE18 File Offset: 0x003CA018
 	public bool Contains(string _className, string _propName)
 	{
 		string text;
 		return this.TryGetValue(_className, _propName, out text);
 	}
 
-	// Token: 0x0600A10D RID: 41229 RVA: 0x003C9848 File Offset: 0x003C7A48
+	// Token: 0x0600A146 RID: 41286 RVA: 0x003CBE30 File Offset: 0x003CA030
 	public void SetParam1(string _propName, string _param1)
 	{
 		DynamicProperties.ValidateKey(_propName);
@@ -178,20 +178,20 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		this.Params1.Add(_propName, _param1);
 	}
 
-	// Token: 0x0600A10E RID: 41230 RVA: 0x003C989F File Offset: 0x003C7A9F
+	// Token: 0x0600A147 RID: 41287 RVA: 0x003CBE87 File Offset: 0x003CA087
 	public void SetParam1(string _className, string _propName, string _param1)
 	{
 		this.GetOrCreateClass(_className).SetParam1(_propName, _param1);
 	}
 
-	// Token: 0x0600A10F RID: 41231 RVA: 0x003C98AF File Offset: 0x003C7AAF
+	// Token: 0x0600A148 RID: 41288 RVA: 0x003CBE97 File Offset: 0x003CA097
 	public bool TryGetParam1(string _propName, out string _param1)
 	{
 		DynamicProperties.ValidateKey(_propName);
 		return this.Params1.TryGetValue(_propName, out _param1);
 	}
 
-	// Token: 0x0600A110 RID: 41232 RVA: 0x003C98C4 File Offset: 0x003C7AC4
+	// Token: 0x0600A149 RID: 41289 RVA: 0x003CBEAC File Offset: 0x003CA0AC
 	public bool TryGetParam1(string _className, string _propName, out string _param1)
 	{
 		DynamicProperties.ValidateKey(_className);
@@ -204,7 +204,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		return dynamicProperties.TryGetParam1(_propName, out _param1);
 	}
 
-	// Token: 0x0600A111 RID: 41233 RVA: 0x003C98F4 File Offset: 0x003C7AF4
+	// Token: 0x0600A14A RID: 41290 RVA: 0x003CBEDC File Offset: 0x003CA0DC
 	public string GetParam1(string _propName)
 	{
 		string text;
@@ -215,7 +215,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		return null;
 	}
 
-	// Token: 0x0600A112 RID: 41234 RVA: 0x003C9914 File Offset: 0x003C7B14
+	// Token: 0x0600A14B RID: 41291 RVA: 0x003CBEFC File Offset: 0x003CA0FC
 	public bool GetBool(string _propName)
 	{
 		string text;
@@ -228,7 +228,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		return flag;
 	}
 
-	// Token: 0x0600A113 RID: 41235 RVA: 0x003C9938 File Offset: 0x003C7B38
+	// Token: 0x0600A14C RID: 41292 RVA: 0x003CBF20 File Offset: 0x003CA120
 	public bool GetBool(string _className, string _propName)
 	{
 		string text;
@@ -241,7 +241,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		return flag;
 	}
 
-	// Token: 0x0600A114 RID: 41236 RVA: 0x003C9960 File Offset: 0x003C7B60
+	// Token: 0x0600A14D RID: 41293 RVA: 0x003CBF48 File Offset: 0x003CA148
 	public float GetFloat(string _propName)
 	{
 		string text;
@@ -254,7 +254,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		return num;
 	}
 
-	// Token: 0x0600A115 RID: 41237 RVA: 0x003C9988 File Offset: 0x003C7B88
+	// Token: 0x0600A14E RID: 41294 RVA: 0x003CBF70 File Offset: 0x003CA170
 	public float GetFloat(string _className, string _propName)
 	{
 		string text;
@@ -267,7 +267,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		return num;
 	}
 
-	// Token: 0x0600A116 RID: 41238 RVA: 0x003C99B4 File Offset: 0x003C7BB4
+	// Token: 0x0600A14F RID: 41295 RVA: 0x003CBF9C File Offset: 0x003CA19C
 	public int GetInt(string _propName)
 	{
 		string text;
@@ -280,7 +280,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		return num;
 	}
 
-	// Token: 0x0600A117 RID: 41239 RVA: 0x003C99D8 File Offset: 0x003C7BD8
+	// Token: 0x0600A150 RID: 41296 RVA: 0x003CBFC0 File Offset: 0x003CA1C0
 	public int GetInt(string _className, string _propName)
 	{
 		string text;
@@ -293,7 +293,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		return num;
 	}
 
-	// Token: 0x0600A118 RID: 41240 RVA: 0x003C9A00 File Offset: 0x003C7C00
+	// Token: 0x0600A151 RID: 41297 RVA: 0x003CBFE8 File Offset: 0x003CA1E8
 	public string GetString(string _propName)
 	{
 		string text;
@@ -304,7 +304,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		return text;
 	}
 
-	// Token: 0x0600A119 RID: 41241 RVA: 0x003C9A20 File Offset: 0x003C7C20
+	// Token: 0x0600A152 RID: 41298 RVA: 0x003CC008 File Offset: 0x003CA208
 	public string GetString(string _className, string _propName)
 	{
 		string text;
@@ -315,7 +315,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		return text;
 	}
 
-	// Token: 0x0600A11A RID: 41242 RVA: 0x003C9A40 File Offset: 0x003C7C40
+	// Token: 0x0600A153 RID: 41299 RVA: 0x003CC028 File Offset: 0x003CA228
 	public bool Load(string _directory, string _name)
 	{
 		try
@@ -328,12 +328,12 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 		catch (Exception ex)
 		{
-			Log.Exception(ex);
+			Log.Exception(ex, "Failed to load xml " + _name + " in " + _directory, "DynamicProperties", new SdtdErrorCodes?(SdtdErrorCodes.XMLFailedToLoad));
 		}
 		return false;
 	}
 
-	// Token: 0x0600A11B RID: 41243 RVA: 0x003C9AC0 File Offset: 0x003C7CC0
+	// Token: 0x0600A154 RID: 41300 RVA: 0x003CC0C8 File Offset: 0x003CA2C8
 	public bool Save(string _rootNodeName, Stream stream)
 	{
 		try
@@ -348,12 +348,12 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 		catch (Exception ex)
 		{
-			Log.Exception(ex);
+			Log.Exception(ex, "Failed to save xml", "DynamicProperties", new SdtdErrorCodes?(SdtdErrorCodes.XMLFailedToSave));
 		}
 		return false;
 	}
 
-	// Token: 0x0600A11C RID: 41244 RVA: 0x003C9B30 File Offset: 0x003C7D30
+	// Token: 0x0600A155 RID: 41301 RVA: 0x003CC14C File Offset: 0x003CA34C
 	public bool Save(string _rootNodeName, string _path, string _name)
 	{
 		try
@@ -365,12 +365,12 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 		catch (Exception ex)
 		{
-			Log.Exception(ex);
+			Log.Exception(ex, "Failed to save xml " + _name, "DynamicProperties", new SdtdErrorCodes?(SdtdErrorCodes.XMLFailedToSave));
 		}
 		return false;
 	}
 
-	// Token: 0x0600A11D RID: 41245 RVA: 0x003C9B9C File Offset: 0x003C7D9C
+	// Token: 0x0600A156 RID: 41302 RVA: 0x003CC1D0 File Offset: 0x003CA3D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void toXml(XmlDocument _doc, XmlNode _parent)
 	{
@@ -411,13 +411,13 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A11E RID: 41246 RVA: 0x003C9DA4 File Offset: 0x003C7FA4
+	// Token: 0x0600A157 RID: 41303 RVA: 0x003CC3D8 File Offset: 0x003CA5D8
 	public void Add(XElement _propertyNode, bool _doValueReplace = false)
 	{
 		this.Parse(_propertyNode, _doValueReplace);
 	}
 
-	// Token: 0x0600A11F RID: 41247 RVA: 0x003C9DB0 File Offset: 0x003C7FB0
+	// Token: 0x0600A158 RID: 41304 RVA: 0x003CC3E4 File Offset: 0x003CA5E4
 	public void AddArray(XElement _arrayNode)
 	{
 		string attribute = _arrayNode.GetAttribute(XNames.name);
@@ -442,7 +442,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A120 RID: 41248 RVA: 0x003C9EA0 File Offset: 0x003C80A0
+	// Token: 0x0600A159 RID: 41305 RVA: 0x003CC4D4 File Offset: 0x003CA6D4
 	public void Parse(XElement elementProperty, bool _doValueReplace = false)
 	{
 		if (elementProperty.HasAttribute(XNames.class_))
@@ -504,7 +504,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		this.Values[text] = text2;
 	}
 
-	// Token: 0x0600A121 RID: 41249 RVA: 0x003CA020 File Offset: 0x003C8220
+	// Token: 0x0600A15A RID: 41306 RVA: 0x003CC654 File Offset: 0x003CA854
 	public void Clear()
 	{
 		this.Values.Clear();
@@ -514,7 +514,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		this.Classes.Clear();
 	}
 
-	// Token: 0x0600A122 RID: 41250 RVA: 0x003CA05C File Offset: 0x003C825C
+	// Token: 0x0600A15B RID: 41307 RVA: 0x003CC690 File Offset: 0x003CA890
 	public void ParseString(string _propName, ref string optionalValue)
 	{
 		string text;
@@ -524,7 +524,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A123 RID: 41251 RVA: 0x003CA078 File Offset: 0x003C8278
+	// Token: 0x0600A15C RID: 41308 RVA: 0x003CC6AC File Offset: 0x003CA8AC
 	public void ParseString(string _className, string _propName, ref string optionalValue)
 	{
 		string text;
@@ -534,7 +534,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A124 RID: 41252 RVA: 0x003CA094 File Offset: 0x003C8294
+	// Token: 0x0600A15D RID: 41309 RVA: 0x003CC6C8 File Offset: 0x003CA8C8
 	public void ParseStringFloatDictWithSubStringKey(string _propName, char _propSeparator, Dictionary<string, string> _dict, ref Dictionary<string, float> optionalValue)
 	{
 		foreach (KeyValuePair<string, string> keyValuePair in _dict)
@@ -550,7 +550,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A125 RID: 41253 RVA: 0x003CA138 File Offset: 0x003C8338
+	// Token: 0x0600A15E RID: 41310 RVA: 0x003CC76C File Offset: 0x003CA96C
 	public IntRange TryParseRange(string _propName, IntRange defaultValue = default(IntRange))
 	{
 		IntRange intRange = defaultValue;
@@ -572,7 +572,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		return intRange;
 	}
 
-	// Token: 0x0600A126 RID: 41254 RVA: 0x003CA184 File Offset: 0x003C8384
+	// Token: 0x0600A15F RID: 41311 RVA: 0x003CC7B8 File Offset: 0x003CA9B8
 	public FloatRange TryParseRange(string _propName, FloatRange defaultValue = default(FloatRange))
 	{
 		FloatRange floatRange = defaultValue;
@@ -594,7 +594,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		return floatRange;
 	}
 
-	// Token: 0x0600A127 RID: 41255 RVA: 0x003CA1D0 File Offset: 0x003C83D0
+	// Token: 0x0600A160 RID: 41312 RVA: 0x003CC804 File Offset: 0x003CAA04
 	public string GetLocalizedString(string _propName)
 	{
 		string text;
@@ -605,7 +605,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		return string.Empty;
 	}
 
-	// Token: 0x0600A128 RID: 41256 RVA: 0x003CA1F0 File Offset: 0x003C83F0
+	// Token: 0x0600A161 RID: 41313 RVA: 0x003CC824 File Offset: 0x003CAA24
 	public void ParseLocalizedString(string _propName, ref string optionalValue)
 	{
 		string text;
@@ -615,7 +615,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A129 RID: 41257 RVA: 0x003CA214 File Offset: 0x003C8414
+	// Token: 0x0600A162 RID: 41314 RVA: 0x003CC848 File Offset: 0x003CAA48
 	public void ParseBool(string _propName, ref bool optionalValue)
 	{
 		string text;
@@ -631,7 +631,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A12A RID: 41258 RVA: 0x003CA254 File Offset: 0x003C8454
+	// Token: 0x0600A163 RID: 41315 RVA: 0x003CC888 File Offset: 0x003CAA88
 	public void ParseByte(string _propName, ref byte optionalValue)
 	{
 		string text;
@@ -647,7 +647,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A12B RID: 41259 RVA: 0x003CA294 File Offset: 0x003C8494
+	// Token: 0x0600A164 RID: 41316 RVA: 0x003CC8C8 File Offset: 0x003CAAC8
 	public void ParseColor(string _propName, ref Color optionalValue)
 	{
 		string text;
@@ -657,7 +657,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A12C RID: 41260 RVA: 0x003CA2B8 File Offset: 0x003C84B8
+	// Token: 0x0600A165 RID: 41317 RVA: 0x003CC8EC File Offset: 0x003CAAEC
 	public void ParseColorHex(string _propName, ref Color optionalValue)
 	{
 		string text;
@@ -667,7 +667,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A12D RID: 41261 RVA: 0x003CA2DC File Offset: 0x003C84DC
+	// Token: 0x0600A166 RID: 41318 RVA: 0x003CC910 File Offset: 0x003CAB10
 	public void ParseEnum<T>(string _propName, ref T optionalValue) where T : struct, IConvertible
 	{
 		string text;
@@ -678,7 +678,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A12E RID: 41262 RVA: 0x003CA308 File Offset: 0x003C8508
+	// Token: 0x0600A167 RID: 41319 RVA: 0x003CC93C File Offset: 0x003CAB3C
 	public void ParseFloat(string _propName, ref float optionalValue)
 	{
 		string text;
@@ -694,7 +694,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A12F RID: 41263 RVA: 0x003CA348 File Offset: 0x003C8548
+	// Token: 0x0600A168 RID: 41320 RVA: 0x003CC97C File Offset: 0x003CAB7C
 	public void ParseFloat(string _className, string _propName, ref float optionalValue)
 	{
 		string text;
@@ -710,7 +710,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A130 RID: 41264 RVA: 0x003CA384 File Offset: 0x003C8584
+	// Token: 0x0600A169 RID: 41321 RVA: 0x003CC9B8 File Offset: 0x003CABB8
 	public static void ParseFloat(XElement _e, string _propName, ref float optionalValue)
 	{
 		XAttribute xattribute = _e.Attribute(_propName);
@@ -727,7 +727,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A131 RID: 41265 RVA: 0x003CA3D0 File Offset: 0x003C85D0
+	// Token: 0x0600A16A RID: 41322 RVA: 0x003CCA04 File Offset: 0x003CAC04
 	public void ParseInt(string _propName, ref int optionalValue)
 	{
 		string text;
@@ -743,7 +743,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A132 RID: 41266 RVA: 0x003CA410 File Offset: 0x003C8610
+	// Token: 0x0600A16B RID: 41323 RVA: 0x003CCA44 File Offset: 0x003CAC44
 	public void ParseInt(string _className, string _propName, ref int optionalValue)
 	{
 		string text;
@@ -759,7 +759,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A133 RID: 41267 RVA: 0x003CA454 File Offset: 0x003C8654
+	// Token: 0x0600A16C RID: 41324 RVA: 0x003CCA88 File Offset: 0x003CAC88
 	public void ParseVec(string _propName, ref Vector2 optionalValue)
 	{
 		string text;
@@ -769,7 +769,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A134 RID: 41268 RVA: 0x003CA478 File Offset: 0x003C8678
+	// Token: 0x0600A16D RID: 41325 RVA: 0x003CCAAC File Offset: 0x003CACAC
 	public void ParseVec(string _className, string _propName, ref Vector2 optionalValue)
 	{
 		string text;
@@ -779,7 +779,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A135 RID: 41269 RVA: 0x003CA4A0 File Offset: 0x003C86A0
+	// Token: 0x0600A16E RID: 41326 RVA: 0x003CCAD4 File Offset: 0x003CACD4
 	public void ParseVec(string _propName, ref Vector2 optionalValue, float _defaultValue)
 	{
 		string text;
@@ -789,7 +789,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A136 RID: 41270 RVA: 0x003CA4C8 File Offset: 0x003C86C8
+	// Token: 0x0600A16F RID: 41327 RVA: 0x003CCAFC File Offset: 0x003CACFC
 	public void ParseVec(string _className, string _propName, ref Vector2 optionalValue, float _defaultValue)
 	{
 		string text;
@@ -799,7 +799,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A137 RID: 41271 RVA: 0x003CA4F0 File Offset: 0x003C86F0
+	// Token: 0x0600A170 RID: 41328 RVA: 0x003CCB24 File Offset: 0x003CAD24
 	public void ParseVec(string _propName, ref Vector3 optionalValue)
 	{
 		string text;
@@ -809,7 +809,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A138 RID: 41272 RVA: 0x003CA518 File Offset: 0x003C8718
+	// Token: 0x0600A171 RID: 41329 RVA: 0x003CCB4C File Offset: 0x003CAD4C
 	public void ParseVec(string _className, string _propName, ref Vector3 optionalValue)
 	{
 		string text;
@@ -819,7 +819,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A139 RID: 41273 RVA: 0x003CA540 File Offset: 0x003C8740
+	// Token: 0x0600A172 RID: 41330 RVA: 0x003CCB74 File Offset: 0x003CAD74
 	public void ParseVec(string _propName, ref Vector3 optionalValue, float _defaultValue)
 	{
 		string text;
@@ -829,7 +829,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A13A RID: 41274 RVA: 0x003CA568 File Offset: 0x003C8768
+	// Token: 0x0600A173 RID: 41331 RVA: 0x003CCB9C File Offset: 0x003CAD9C
 	public void ParseVec(string _className, string _propName, ref Vector3 optionalValue, float _defaultValue)
 	{
 		string text;
@@ -839,7 +839,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A13B RID: 41275 RVA: 0x003CA590 File Offset: 0x003C8790
+	// Token: 0x0600A174 RID: 41332 RVA: 0x003CCBC4 File Offset: 0x003CADC4
 	public void ParseVec(string _propName, ref Vector3i optionalValue)
 	{
 		string text;
@@ -849,7 +849,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A13C RID: 41276 RVA: 0x003CA5B8 File Offset: 0x003C87B8
+	// Token: 0x0600A175 RID: 41333 RVA: 0x003CCBEC File Offset: 0x003CADEC
 	public void ParseVec(string _className, string _propName, ref Vector3i optionalValue)
 	{
 		string text;
@@ -859,7 +859,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A13D RID: 41277 RVA: 0x003CA5E0 File Offset: 0x003C87E0
+	// Token: 0x0600A176 RID: 41334 RVA: 0x003CCC14 File Offset: 0x003CAE14
 	public void ParseVec(string _propName, ref float optionalValue1, ref float optionalValue2)
 	{
 		string text;
@@ -871,7 +871,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A13E RID: 41278 RVA: 0x003CA610 File Offset: 0x003C8810
+	// Token: 0x0600A177 RID: 41335 RVA: 0x003CCC44 File Offset: 0x003CAE44
 	public void ParseVec(string _className, string _propName, ref float optionalValue1, ref float optionalValue2)
 	{
 		string text;
@@ -883,7 +883,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A13F RID: 41279 RVA: 0x003CA644 File Offset: 0x003C8844
+	// Token: 0x0600A178 RID: 41336 RVA: 0x003CCC78 File Offset: 0x003CAE78
 	public void ParseVec(string _propName, ref float optionalValue1, ref float optionalValue2, ref float optionalValue3)
 	{
 		string text;
@@ -896,7 +896,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A140 RID: 41280 RVA: 0x003CA680 File Offset: 0x003C8880
+	// Token: 0x0600A179 RID: 41337 RVA: 0x003CCCB4 File Offset: 0x003CAEB4
 	public void ParseVec(string _className, string _propName, ref float optionalValue1, ref float optionalValue2, ref float optionalValue3)
 	{
 		string text;
@@ -909,7 +909,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A141 RID: 41281 RVA: 0x003CA6BC File Offset: 0x003C88BC
+	// Token: 0x0600A17A RID: 41338 RVA: 0x003CCCF0 File Offset: 0x003CAEF0
 	public void ParseVec(string _propName, ref float optionalValue1, ref float optionalValue2, ref float optionalValue3, ref float optionalValue4)
 	{
 		string text;
@@ -923,7 +923,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A142 RID: 41282 RVA: 0x003CA700 File Offset: 0x003C8900
+	// Token: 0x0600A17B RID: 41339 RVA: 0x003CCD34 File Offset: 0x003CAF34
 	public void ParseVec(string _className, string _propName, ref float optionalValue1, ref float optionalValue2, ref float optionalValue3, ref float optionalValue4)
 	{
 		string text;
@@ -937,7 +937,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A143 RID: 41283 RVA: 0x003CA744 File Offset: 0x003C8944
+	// Token: 0x0600A17C RID: 41340 RVA: 0x003CCD78 File Offset: 0x003CAF78
 	public void CopyFrom(DynamicProperties _other, HashSet<string> _exclude = null)
 	{
 		DynamicProperties.copyDict(_other.Values, this.Values, _exclude);
@@ -956,7 +956,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A144 RID: 41284 RVA: 0x003CA848 File Offset: 0x003C8A48
+	// Token: 0x0600A17D RID: 41341 RVA: 0x003CCE7C File Offset: 0x003CB07C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static HashSet<string> GetNestedExclusions(string _className, HashSet<string> _exclude)
 	{
@@ -980,7 +980,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		return hashSet;
 	}
 
-	// Token: 0x0600A145 RID: 41285 RVA: 0x003CA8C8 File Offset: 0x003C8AC8
+	// Token: 0x0600A17E RID: 41342 RVA: 0x003CCEFC File Offset: 0x003CB0FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void copyDict(Dictionary<string, string> _source, Dictionary<string, string> _dest, HashSet<string> _exclude)
 	{
@@ -993,7 +993,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A146 RID: 41286 RVA: 0x003CA934 File Offset: 0x003C8B34
+	// Token: 0x0600A17F RID: 41343 RVA: 0x003CCF68 File Offset: 0x003CB168
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool copyKey(string _key, HashSet<string> _exclude)
 	{
@@ -1019,7 +1019,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		return true;
 	}
 
-	// Token: 0x0600A147 RID: 41287 RVA: 0x003CA9B0 File Offset: 0x003C8BB0
+	// Token: 0x0600A180 RID: 41344 RVA: 0x003CCFE4 File Offset: 0x003CB1E4
 	public string PrettyPrint()
 	{
 		StringBuilder stringBuilder = new StringBuilder();
@@ -1027,7 +1027,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		return stringBuilder.ToString();
 	}
 
-	// Token: 0x0600A148 RID: 41288 RVA: 0x003CA9D8 File Offset: 0x003C8BD8
+	// Token: 0x0600A181 RID: 41345 RVA: 0x003CD00C File Offset: 0x003CB20C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PrettyPrint(StringBuilder sb, string indent)
 	{
@@ -1060,14 +1060,14 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A149 RID: 41289 RVA: 0x003CAB9C File Offset: 0x003C8D9C
+	// Token: 0x0600A182 RID: 41346 RVA: 0x003CD1D0 File Offset: 0x003CB3D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	static DynamicProperties()
 	{
 		DynamicProperties.RegisterFormatter();
 	}
 
-	// Token: 0x0600A14A RID: 41290 RVA: 0x003CABC4 File Offset: 0x003C8DC4
+	// Token: 0x0600A183 RID: 41347 RVA: 0x003CD1F8 File Offset: 0x003CB3F8
 	[Preserve]
 	public static void RegisterFormatter()
 	{
@@ -1097,7 +1097,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		}
 	}
 
-	// Token: 0x0600A14B RID: 41291 RVA: 0x003CAC38 File Offset: 0x003C8E38
+	// Token: 0x0600A184 RID: 41348 RVA: 0x003CD26C File Offset: 0x003CB46C
 	[NullableContext(2)]
 	[Preserve]
 	public static void Serialize(ref MemoryPackWriter writer, ref DynamicProperties value)
@@ -1116,7 +1116,7 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		writer.WriteValue<Dictionary<string, List<Dictionary<string, string>>>>(in value.Array);
 	}
 
-	// Token: 0x0600A14C RID: 41292 RVA: 0x003CACA8 File Offset: 0x003C8EA8
+	// Token: 0x0600A185 RID: 41349 RVA: 0x003CD2DC File Offset: 0x003CB4DC
 	[NullableContext(2)]
 	[Preserve]
 	public static void Deserialize(ref MemoryPackReader reader, ref DynamicProperties value)
@@ -1231,57 +1231,57 @@ public class DynamicProperties : IMemoryPackable<DynamicProperties>, IMemoryPack
 		};
 	}
 
-	// Token: 0x040079B6 RID: 31158
+	// Token: 0x040079DA RID: 31194
 	[MemoryPackInclude]
 	public Dictionary<string, string> Values = new Dictionary<string, string>();
 
-	// Token: 0x040079B7 RID: 31159
+	// Token: 0x040079DB RID: 31195
 	[MemoryPackInclude]
 	public Dictionary<string, string> Params1 = new Dictionary<string, string>();
 
-	// Token: 0x040079B8 RID: 31160
+	// Token: 0x040079DC RID: 31196
 	[MemoryPackInclude]
 	public Dictionary<string, string> Params2 = new Dictionary<string, string>();
 
-	// Token: 0x040079B9 RID: 31161
+	// Token: 0x040079DD RID: 31197
 	[MemoryPackInclude]
 	public Dictionary<string, string> Data = new Dictionary<string, string>();
 
-	// Token: 0x040079BA RID: 31162
+	// Token: 0x040079DE RID: 31198
 	[MemoryPackInclude]
 	public Dictionary<string, DynamicProperties> Classes = new Dictionary<string, DynamicProperties>();
 
-	// Token: 0x040079BB RID: 31163
+	// Token: 0x040079DF RID: 31199
 	[MemoryPackInclude]
 	public Dictionary<string, List<Dictionary<string, string>>> Array = new Dictionary<string, List<Dictionary<string, string>>>();
 
-	// Token: 0x040079BC RID: 31164
+	// Token: 0x040079E0 RID: 31200
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const char PathAccessSeparator = '.';
 
-	// Token: 0x040079BD RID: 31165
+	// Token: 0x040079E1 RID: 31201
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly char[] semicolonSeparator = new char[] { ';' };
 
-	// Token: 0x040079BE RID: 31166
+	// Token: 0x040079E2 RID: 31202
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly char[] equalSeparator = new char[] { '=' };
 
-	// Token: 0x02001420 RID: 5152
+	// Token: 0x02001425 RID: 5157
 	[NullableContext(1)]
 	[Nullable(new byte[] { 0, 1 })]
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public sealed class DynamicPropertiesFormatter : MemoryPackFormatter<DynamicProperties>
 	{
-		// Token: 0x0600A14D RID: 41293 RVA: 0x003CAE7D File Offset: 0x003C907D
+		// Token: 0x0600A186 RID: 41350 RVA: 0x003CD4B1 File Offset: 0x003CB6B1
 		[Preserve]
 		public override void Serialize(ref MemoryPackWriter writer, ref DynamicProperties value)
 		{
 			DynamicProperties.Serialize(ref writer, ref value);
 		}
 
-		// Token: 0x0600A14E RID: 41294 RVA: 0x003CAE86 File Offset: 0x003C9086
+		// Token: 0x0600A187 RID: 41351 RVA: 0x003CD4BA File Offset: 0x003CB6BA
 		[Preserve]
 		public override void Deserialize(ref MemoryPackReader reader, ref DynamicProperties value)
 		{

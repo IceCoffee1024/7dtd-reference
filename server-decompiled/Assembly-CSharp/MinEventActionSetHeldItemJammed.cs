@@ -5,7 +5,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class MinEventActionSetHeldItemJammed : MinEventActionBase
 {
-	// Token: 0x0600373B RID: 14139 RVA: 0x0016BC00 File Offset: 0x00169E00
+	// Token: 0x06003756 RID: 14166 RVA: 0x0016C328 File Offset: 0x0016A528
 	public override void Execute(MinEventParams _params)
 	{
 		ItemValue itemValue = _params.ItemValue;

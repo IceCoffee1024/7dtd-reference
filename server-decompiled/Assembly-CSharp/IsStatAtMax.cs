@@ -2,11 +2,11 @@
 using System.Xml.Linq;
 using UnityEngine.Scripting;
 
-// Token: 0x02000674 RID: 1652
+// Token: 0x02000673 RID: 1651
 [Preserve]
 public class IsStatAtMax : TargetedCompareRequirementBase
 {
-	// Token: 0x0600352E RID: 13614 RVA: 0x001604CC File Offset: 0x0015E6CC
+	// Token: 0x06003545 RID: 13637 RVA: 0x00160AA4 File Offset: 0x0015ECA4
 	public override bool IsValid(MinEventParams _params)
 	{
 		if (!base.IsValid(_params))
@@ -44,7 +44,7 @@ public class IsStatAtMax : TargetedCompareRequirementBase
 		}
 	}
 
-	// Token: 0x0600352F RID: 13615 RVA: 0x00160618 File Offset: 0x0015E818
+	// Token: 0x06003546 RID: 13638 RVA: 0x00160BF0 File Offset: 0x0015EDF0
 	public override bool ParseXAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXAttribute(_attribute);
@@ -56,23 +56,23 @@ public class IsStatAtMax : TargetedCompareRequirementBase
 		return flag;
 	}
 
-	// Token: 0x04002B38 RID: 11064
+	// Token: 0x04002B42 RID: 11074
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public IsStatAtMax.StatTypes stat;
 
-	// Token: 0x02000675 RID: 1653
+	// Token: 0x02000674 RID: 1652
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public enum StatTypes
 	{
-		// Token: 0x04002B3A RID: 11066
+		// Token: 0x04002B44 RID: 11076
 		None,
-		// Token: 0x04002B3B RID: 11067
+		// Token: 0x04002B45 RID: 11077
 		Health,
-		// Token: 0x04002B3C RID: 11068
+		// Token: 0x04002B46 RID: 11078
 		Stamina,
-		// Token: 0x04002B3D RID: 11069
+		// Token: 0x04002B47 RID: 11079
 		Food,
-		// Token: 0x04002B3E RID: 11070
+		// Token: 0x04002B48 RID: 11080
 		Water
 	}
 }

@@ -1,17 +1,17 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000411 RID: 1041
+// Token: 0x02000410 RID: 1040
 [Preserve]
 public class AIDirectorChunkEvent
 {
-	// Token: 0x0600200C RID: 8204 RVA: 0x0000640C File Offset: 0x0000460C
+	// Token: 0x06002016 RID: 8214 RVA: 0x0000640C File Offset: 0x0000460C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AIDirectorChunkEvent()
 	{
 	}
 
-	// Token: 0x0600200D RID: 8205 RVA: 0x000C2A74 File Offset: 0x000C0C74
+	// Token: 0x06002017 RID: 8215 RVA: 0x000C2B68 File Offset: 0x000C0D68
 	public AIDirectorChunkEvent(EnumAIDirectorChunkEvent _type, Vector3i _position, float _value, float _duration)
 	{
 		this.EventType = _type;
@@ -20,7 +20,7 @@ public class AIDirectorChunkEvent
 		this.Duration = _duration;
 	}
 
-	// Token: 0x0600200E RID: 8206 RVA: 0x000C2A9C File Offset: 0x000C0C9C
+	// Token: 0x06002018 RID: 8216 RVA: 0x000C2B90 File Offset: 0x000C0D90
 	public void Write(PooledBinaryWriter _stream)
 	{
 		_stream.Write(2);
@@ -32,7 +32,7 @@ public class AIDirectorChunkEvent
 		_stream.Write(this.Duration);
 	}
 
-	// Token: 0x0600200F RID: 8207 RVA: 0x000C2B08 File Offset: 0x000C0D08
+	// Token: 0x06002019 RID: 8217 RVA: 0x000C2BFC File Offset: 0x000C0DFC
 	public static AIDirectorChunkEvent Read(PooledBinaryReader _stream)
 	{
 		int num = _stream.ReadInt32();
@@ -53,19 +53,19 @@ public class AIDirectorChunkEvent
 		return aidirectorChunkEvent;
 	}
 
-	// Token: 0x040015DC RID: 5596
+	// Token: 0x040015DF RID: 5599
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cVersion = 2;
 
-	// Token: 0x040015DD RID: 5597
+	// Token: 0x040015E0 RID: 5600
 	public EnumAIDirectorChunkEvent EventType;
 
-	// Token: 0x040015DE RID: 5598
+	// Token: 0x040015E1 RID: 5601
 	public Vector3i Position;
 
-	// Token: 0x040015DF RID: 5599
+	// Token: 0x040015E2 RID: 5602
 	public float Value;
 
-	// Token: 0x040015E0 RID: 5600
+	// Token: 0x040015E3 RID: 5603
 	public float Duration;
 }

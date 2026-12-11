@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x0200033F RID: 831
+// Token: 0x0200033E RID: 830
 [Preserve]
 public class XUiC_DiscordBlockedUsers : XUiController
 {
-	// Token: 0x060017EF RID: 6127 RVA: 0x000898EC File Offset: 0x00087AEC
+	// Token: 0x060017F9 RID: 6137 RVA: 0x00089A00 File Offset: 0x00087C00
 	public override void Init()
 	{
 		base.Init();
@@ -20,6 +20,6 @@ public class XUiC_DiscordBlockedUsers : XUiController
 		}
 	}
 
-	// Token: 0x04000F87 RID: 3975
+	// Token: 0x04000F8A RID: 3978
 	public static string ID = "";
 }

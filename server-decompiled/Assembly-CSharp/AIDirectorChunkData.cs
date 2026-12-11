@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x0200040E RID: 1038
+// Token: 0x0200040D RID: 1037
 [Preserve]
 public class AIDirectorChunkData
 {
-	// Token: 0x170003AF RID: 943
-	// (get) Token: 0x06001FFD RID: 8189 RVA: 0x000C2709 File Offset: 0x000C0909
+	// Token: 0x170003AE RID: 942
+	// (get) Token: 0x06002007 RID: 8199 RVA: 0x000C27FD File Offset: 0x000C09FD
 	public float ActivityLevel
 	{
 		get
@@ -16,8 +16,8 @@ public class AIDirectorChunkData
 		}
 	}
 
-	// Token: 0x170003B0 RID: 944
-	// (get) Token: 0x06001FFE RID: 8190 RVA: 0x000C2711 File Offset: 0x000C0911
+	// Token: 0x170003AF RID: 943
+	// (get) Token: 0x06002008 RID: 8200 RVA: 0x000C2805 File Offset: 0x000C0A05
 	public bool IsReady
 	{
 		get
@@ -26,15 +26,15 @@ public class AIDirectorChunkData
 		}
 	}
 
-	// Token: 0x06001FFF RID: 8191 RVA: 0x000C2724 File Offset: 0x000C0924
+	// Token: 0x06002009 RID: 8201 RVA: 0x000C2818 File Offset: 0x000C0A18
 	public void StartNeighborCooldown(bool _isLong)
 	{
 		float num = (_isLong ? 720f : 180f);
 		this.cooldownDelay = Utils.FastMax(this.cooldownDelay, num);
 	}
 
-	// Token: 0x170003B1 RID: 945
-	// (get) Token: 0x06002000 RID: 8192 RVA: 0x000C2753 File Offset: 0x000C0953
+	// Token: 0x170003B0 RID: 944
+	// (get) Token: 0x0600200A RID: 8202 RVA: 0x000C2847 File Offset: 0x000C0A47
 	public int EventCount
 	{
 		get
@@ -43,13 +43,13 @@ public class AIDirectorChunkData
 		}
 	}
 
-	// Token: 0x06002001 RID: 8193 RVA: 0x000C2760 File Offset: 0x000C0960
+	// Token: 0x0600200B RID: 8203 RVA: 0x000C2854 File Offset: 0x000C0A54
 	public AIDirectorChunkEvent GetEvent(int _index)
 	{
 		return this.events[_index];
 	}
 
-	// Token: 0x06002002 RID: 8194 RVA: 0x000C2770 File Offset: 0x000C0970
+	// Token: 0x0600200C RID: 8204 RVA: 0x000C2864 File Offset: 0x000C0A64
 	public void Write(PooledBinaryWriter _stream)
 	{
 		_stream.Write(2);
@@ -62,7 +62,7 @@ public class AIDirectorChunkData
 		_stream.Write(this.cooldownDelay);
 	}
 
-	// Token: 0x06002003 RID: 8195 RVA: 0x000C27D8 File Offset: 0x000C09D8
+	// Token: 0x0600200D RID: 8205 RVA: 0x000C28CC File Offset: 0x000C0ACC
 	public void Read(PooledBinaryReader _stream, int outerVersion)
 	{
 		int num = _stream.ReadInt32();
@@ -79,7 +79,7 @@ public class AIDirectorChunkData
 		}
 	}
 
-	// Token: 0x06002004 RID: 8196 RVA: 0x000C2838 File Offset: 0x000C0A38
+	// Token: 0x0600200E RID: 8206 RVA: 0x000C292C File Offset: 0x000C0B2C
 	public void AddEvent(AIDirectorChunkEvent _chunkEvent)
 	{
 		int num = this.events.FindIndex((AIDirectorChunkEvent e) => e.Position == _chunkEvent.Position && e.EventType == _chunkEvent.EventType);
@@ -96,7 +96,7 @@ public class AIDirectorChunkData
 		this.activityLevel += _chunkEvent.Value;
 	}
 
-	// Token: 0x06002005 RID: 8197 RVA: 0x000C28CD File Offset: 0x000C0ACD
+	// Token: 0x0600200F RID: 8207 RVA: 0x000C29C1 File Offset: 0x000C0BC1
 	public bool Tick(float _elapsed)
 	{
 		if (this.cooldownDelay > 0f)
@@ -108,7 +108,7 @@ public class AIDirectorChunkData
 		return this.EventCount > 0;
 	}
 
-	// Token: 0x06002006 RID: 8198 RVA: 0x000C2900 File Offset: 0x000C0B00
+	// Token: 0x06002010 RID: 8208 RVA: 0x000C29F4 File Offset: 0x000C0BF4
 	public void DecayEvents(float _elapsed)
 	{
 		this.activityLevel = 0f;
@@ -131,7 +131,7 @@ public class AIDirectorChunkData
 		}
 	}
 
-	// Token: 0x06002007 RID: 8199 RVA: 0x000C29A8 File Offset: 0x000C0BA8
+	// Token: 0x06002011 RID: 8209 RVA: 0x000C2A9C File Offset: 0x000C0C9C
 	public AIDirectorChunkEvent FindBestEventAndReset()
 	{
 		AIDirectorChunkEvent aidirectorChunkEvent = null;
@@ -151,13 +151,13 @@ public class AIDirectorChunkData
 		return aidirectorChunkEvent;
 	}
 
-	// Token: 0x06002008 RID: 8200 RVA: 0x000C2A20 File Offset: 0x000C0C20
+	// Token: 0x06002012 RID: 8210 RVA: 0x000C2B14 File Offset: 0x000C0D14
 	public void SetLongDelay()
 	{
 		this.cooldownDelay = 1320f;
 	}
 
-	// Token: 0x06002009 RID: 8201 RVA: 0x000C2A2D File Offset: 0x000C0C2D
+	// Token: 0x06002013 RID: 8211 RVA: 0x000C2B21 File Offset: 0x000C0D21
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ClearEvents()
 	{
@@ -165,34 +165,34 @@ public class AIDirectorChunkData
 		this.events.Clear();
 	}
 
-	// Token: 0x040015CB RID: 5579
+	// Token: 0x040015CE RID: 5582
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cVersion = 2;
 
-	// Token: 0x040015CC RID: 5580
+	// Token: 0x040015CF RID: 5583
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cCooldownDelay = 240f;
 
-	// Token: 0x040015CD RID: 5581
+	// Token: 0x040015D0 RID: 5584
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cCooldownLongDelay = 1320f;
 
-	// Token: 0x040015CE RID: 5582
+	// Token: 0x040015D1 RID: 5585
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cCooldownNeighborDelay = 180f;
 
-	// Token: 0x040015CF RID: 5583
+	// Token: 0x040015D2 RID: 5586
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cCooldownNeighborLongDelay = 720f;
 
-	// Token: 0x040015D0 RID: 5584
+	// Token: 0x040015D3 RID: 5587
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float activityLevel;
 
-	// Token: 0x040015D1 RID: 5585
+	// Token: 0x040015D4 RID: 5588
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<AIDirectorChunkEvent> events = new List<AIDirectorChunkEvent>();
 
-	// Token: 0x040015D2 RID: 5586
+	// Token: 0x040015D5 RID: 5589
 	public float cooldownDelay;
 }

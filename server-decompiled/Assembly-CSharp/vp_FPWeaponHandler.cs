@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x02001632 RID: 5682
+// Token: 0x02001637 RID: 5687
 public class vp_FPWeaponHandler : vp_WeaponHandler
 {
-	// Token: 0x0600B19A RID: 45466 RVA: 0x00425243 File Offset: 0x00423443
+	// Token: 0x0600B1D3 RID: 45523 RVA: 0x00427A23 File Offset: 0x00425C23
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual bool OnAttempt_AutoReload()
 	{

@@ -2,13 +2,13 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000ED9 RID: 3801
+// Token: 0x02000EDB RID: 3803
 [Preserve]
 public class XUiC_ActiveBuffList : XUiController, IEntityUINotificationChanged
 {
-	// Token: 0x17000E03 RID: 3587
-	// (get) Token: 0x0600760C RID: 30220 RVA: 0x002C8B7A File Offset: 0x002C6D7A
-	// (set) Token: 0x0600760D RID: 30221 RVA: 0x002C8B82 File Offset: 0x002C6D82
+	// Token: 0x17000E05 RID: 3589
+	// (get) Token: 0x06007631 RID: 30257 RVA: 0x002CA14A File Offset: 0x002C834A
+	// (set) Token: 0x06007632 RID: 30258 RVA: 0x002CA152 File Offset: 0x002C8352
 	public int Page
 	{
 		get
@@ -31,9 +31,9 @@ public class XUiC_ActiveBuffList : XUiController, IEntityUINotificationChanged
 		}
 	}
 
-	// Token: 0x17000E04 RID: 3588
-	// (get) Token: 0x0600760E RID: 30222 RVA: 0x002C8BB1 File Offset: 0x002C6DB1
-	// (set) Token: 0x0600760F RID: 30223 RVA: 0x002C8BB9 File Offset: 0x002C6DB9
+	// Token: 0x17000E06 RID: 3590
+	// (get) Token: 0x06007633 RID: 30259 RVA: 0x002CA181 File Offset: 0x002C8381
+	// (set) Token: 0x06007634 RID: 30260 RVA: 0x002CA189 File Offset: 0x002C8389
 	public XUiC_ActiveBuffEntry SelectedEntry
 	{
 		get
@@ -54,7 +54,7 @@ public class XUiC_ActiveBuffList : XUiController, IEntityUINotificationChanged
 		}
 	}
 
-	// Token: 0x06007610 RID: 30224 RVA: 0x002C8BEC File Offset: 0x002C6DEC
+	// Token: 0x06007635 RID: 30261 RVA: 0x002CA1BC File Offset: 0x002C83BC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetFirstEntry()
 	{
@@ -63,7 +63,7 @@ public class XUiC_ActiveBuffList : XUiController, IEntityUINotificationChanged
 		childByType.SetBuff(this.SelectedEntry);
 	}
 
-	// Token: 0x06007611 RID: 30225 RVA: 0x002C8C3C File Offset: 0x002C6E3C
+	// Token: 0x06007636 RID: 30262 RVA: 0x002CA20C File Offset: 0x002C840C
 	public override void Init()
 	{
 		base.Init();
@@ -88,7 +88,7 @@ public class XUiC_ActiveBuffList : XUiController, IEntityUINotificationChanged
 		}
 	}
 
-	// Token: 0x06007612 RID: 30226 RVA: 0x002C8CEC File Offset: 0x002C6EEC
+	// Token: 0x06007637 RID: 30263 RVA: 0x002CA2BC File Offset: 0x002C84BC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnPressBuff(XUiController _sender, int _mouseButton)
 	{
@@ -99,7 +99,7 @@ public class XUiC_ActiveBuffList : XUiController, IEntityUINotificationChanged
 		}
 	}
 
-	// Token: 0x06007613 RID: 30227 RVA: 0x002C8D0C File Offset: 0x002C6F0C
+	// Token: 0x06007638 RID: 30264 RVA: 0x002CA2DC File Offset: 0x002C84DC
 	public override void Update(float _dt)
 	{
 		EntityUINotification selectedNotification = this.xui.BuffPopoutList.SelectedNotification;
@@ -167,7 +167,7 @@ public class XUiC_ActiveBuffList : XUiController, IEntityUINotificationChanged
 		}
 	}
 
-	// Token: 0x06007614 RID: 30228 RVA: 0x002C8EC8 File Offset: 0x002C70C8
+	// Token: 0x06007639 RID: 30265 RVA: 0x002CA498 File Offset: 0x002C8698
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int GetNotificationIndex(EntityUINotification notification)
 	{
@@ -188,7 +188,7 @@ public class XUiC_ActiveBuffList : XUiController, IEntityUINotificationChanged
 		return -1;
 	}
 
-	// Token: 0x06007615 RID: 30229 RVA: 0x002C8F44 File Offset: 0x002C7144
+	// Token: 0x0600763A RID: 30266 RVA: 0x002CA514 File Offset: 0x002C8714
 	public void EntityUINotificationAdded(EntityUINotification _notification)
 	{
 		if (_notification.Buff == null)
@@ -207,7 +207,7 @@ public class XUiC_ActiveBuffList : XUiController, IEntityUINotificationChanged
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007616 RID: 30230 RVA: 0x002C8F88 File Offset: 0x002C7188
+	// Token: 0x0600763B RID: 30267 RVA: 0x002CA558 File Offset: 0x002C8758
 	public void EntityUINotificationRemoved(EntityUINotification _notification)
 	{
 		if (_notification.Buff == null)
@@ -223,7 +223,7 @@ public class XUiC_ActiveBuffList : XUiController, IEntityUINotificationChanged
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007617 RID: 30231 RVA: 0x002C8FE0 File Offset: 0x002C71E0
+	// Token: 0x0600763C RID: 30268 RVA: 0x002CA5B0 File Offset: 0x002C87B0
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -241,44 +241,44 @@ public class XUiC_ActiveBuffList : XUiController, IEntityUINotificationChanged
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007618 RID: 30232 RVA: 0x002C905F File Offset: 0x002C725F
+	// Token: 0x0600763D RID: 30269 RVA: 0x002CA62F File Offset: 0x002C882F
 	public override void OnClose()
 	{
 		base.OnClose();
 		this.xui.playerUI.entityPlayer.PlayerStats.RemoveUINotificationChangedDelegate(this);
 	}
 
-	// Token: 0x04005792 RID: 22418
+	// Token: 0x040057A7 RID: 22439
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<XUiC_ActiveBuffEntry> entryList = new List<XUiC_ActiveBuffEntry>();
 
-	// Token: 0x04005793 RID: 22419
+	// Token: 0x040057A8 RID: 22440
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<EntityUINotification> buffNotificationList = new List<EntityUINotification>();
 
-	// Token: 0x04005794 RID: 22420
+	// Token: 0x040057A9 RID: 22441
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ActiveBuffEntry selectedEntry;
 
-	// Token: 0x04005795 RID: 22421
+	// Token: 0x040057AA RID: 22442
 	public bool setFirstEntry;
 
-	// Token: 0x04005796 RID: 22422
+	// Token: 0x040057AB RID: 22443
 	public XUiC_Paging pager;
 
-	// Token: 0x04005797 RID: 22423
+	// Token: 0x040057AC RID: 22444
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Action handlePageDownAction;
 
-	// Token: 0x04005798 RID: 22424
+	// Token: 0x040057AD RID: 22445
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Action handlePageUpAction;
 
-	// Token: 0x04005799 RID: 22425
+	// Token: 0x040057AE RID: 22446
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int length;
 
-	// Token: 0x0400579A RID: 22426
+	// Token: 0x040057AF RID: 22447
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int page;
 }

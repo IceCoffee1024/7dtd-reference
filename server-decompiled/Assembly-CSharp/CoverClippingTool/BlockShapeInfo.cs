@@ -7,11 +7,11 @@ using XMLEditing;
 
 namespace CoverClippingTool
 {
-	// Token: 0x020016AB RID: 5803
+	// Token: 0x020016B0 RID: 5808
 	public class BlockShapeInfo
 	{
-		// Token: 0x170015F8 RID: 5624
-		// (get) Token: 0x0600B54B RID: 46411 RVA: 0x0043C4A3 File Offset: 0x0043A6A3
+		// Token: 0x170015FE RID: 5630
+		// (get) Token: 0x0600B584 RID: 46468 RVA: 0x0043EC8F File Offset: 0x0043CE8F
 		public bool HasPendingChanges
 		{
 			get
@@ -20,8 +20,8 @@ namespace CoverClippingTool
 			}
 		}
 
-		// Token: 0x170015F9 RID: 5625
-		// (get) Token: 0x0600B54C RID: 46412 RVA: 0x0043C4CC File Offset: 0x0043A6CC
+		// Token: 0x170015FF RID: 5631
+		// (get) Token: 0x0600B585 RID: 46469 RVA: 0x0043ECB8 File Offset: 0x0043CEB8
 		public Vector3 RenderOffset
 		{
 			get
@@ -57,13 +57,13 @@ namespace CoverClippingTool
 			}
 		}
 
-		// Token: 0x0600B54D RID: 46413 RVA: 0x0043C58D File Offset: 0x0043A78D
+		// Token: 0x0600B586 RID: 46470 RVA: 0x0043ED79 File Offset: 0x0043CF79
 		public void RevertChanges()
 		{
 			this.modifiedCoverFaceMask = this.CoverFaceMask;
 		}
 
-		// Token: 0x0600B54E RID: 46414 RVA: 0x0043C59C File Offset: 0x0043A79C
+		// Token: 0x0600B587 RID: 46471 RVA: 0x0043ED88 File Offset: 0x0043CF88
 		public bool SaveChanges()
 		{
 			if (this.HasPendingChanges)
@@ -133,7 +133,7 @@ namespace CoverClippingTool
 			return false;
 		}
 
-		// Token: 0x0600B54F RID: 46415 RVA: 0x0043C888 File Offset: 0x0043AA88
+		// Token: 0x0600B588 RID: 46472 RVA: 0x0043F074 File Offset: 0x0043D274
 		public BlockShapeInfo(string name, BlockShapeInfo extends, ShapeDataSet dataSet, XElement element, ShapeData shapeData)
 		{
 			this.Name = name;
@@ -275,7 +275,7 @@ namespace CoverClippingTool
 			this.BlockBounds = new BoundsInt(Vector3Int.zero, Vector3Int.zero);
 		}
 
-		// Token: 0x0600B550 RID: 46416 RVA: 0x0043CDE8 File Offset: 0x0043AFE8
+		// Token: 0x0600B589 RID: 46473 RVA: 0x0043F5D4 File Offset: 0x0043D7D4
 		public static string SerializeCoverMaskValue(BlockFaceFlag coverFaceMask)
 		{
 			string text = string.Empty;
@@ -289,67 +289,67 @@ namespace CoverClippingTool
 			return text;
 		}
 
-		// Token: 0x040087D4 RID: 34772
+		// Token: 0x040087F8 RID: 34808
 		public static readonly Vector3 PlacerModelOffset = new Vector3(0.5f, 0f, 0.5f);
 
-		// Token: 0x040087D5 RID: 34773
+		// Token: 0x040087F9 RID: 34809
 		public static readonly Vector3 DefaultModelOffset = new Vector3(0f, 0.5f, 0f);
 
-		// Token: 0x040087D6 RID: 34774
+		// Token: 0x040087FA RID: 34810
 		public readonly string Name;
 
-		// Token: 0x040087D7 RID: 34775
+		// Token: 0x040087FB RID: 34811
 		public readonly BlockShapeInfo Extends;
 
-		// Token: 0x040087D8 RID: 34776
+		// Token: 0x040087FC RID: 34812
 		public readonly DataSource Source;
 
-		// Token: 0x040087D9 RID: 34777
+		// Token: 0x040087FD RID: 34813
 		public readonly XElement Element;
 
-		// Token: 0x040087DA RID: 34778
+		// Token: 0x040087FE RID: 34814
 		public readonly XDocument Doc;
 
-		// Token: 0x040087DB RID: 34779
+		// Token: 0x040087FF RID: 34815
 		public readonly string ModelName;
 
-		// Token: 0x040087DC RID: 34780
+		// Token: 0x04008800 RID: 34816
 		public readonly Vector3 ModelOffset;
 
-		// Token: 0x040087DD RID: 34781
+		// Token: 0x04008801 RID: 34817
 		public readonly Vector3i MultiBlockDim;
 
-		// Token: 0x040087DE RID: 34782
+		// Token: 0x04008802 RID: 34818
 		public readonly bool IsOversized;
 
-		// Token: 0x040087DF RID: 34783
+		// Token: 0x04008803 RID: 34819
 		public readonly Bounds OversizeBounds;
 
-		// Token: 0x040087E0 RID: 34784
+		// Token: 0x04008804 RID: 34820
 		public readonly Block.MultiBlockArray MultiBlockArray;
 
-		// Token: 0x040087E1 RID: 34785
+		// Token: 0x04008805 RID: 34821
 		public BlockFaceFlag CoverFaceMask;
 
-		// Token: 0x040087E2 RID: 34786
+		// Token: 0x04008806 RID: 34822
 		public XElement CoverFaceMaskElement;
 
-		// Token: 0x040087E3 RID: 34787
+		// Token: 0x04008807 RID: 34823
 		public readonly Dictionary<Vector3i, BlockFaceFlag> CoverFaceMaskMulti = new Dictionary<Vector3i, BlockFaceFlag>();
 
-		// Token: 0x040087E4 RID: 34788
+		// Token: 0x04008808 RID: 34824
 		public XElement CoverFaceMaskMultiElement;
 
-		// Token: 0x040087E5 RID: 34789
+		// Token: 0x04008809 RID: 34825
 		public readonly BoundsInt BlockBounds;
 
-		// Token: 0x040087E6 RID: 34790
+		// Token: 0x0400880A RID: 34826
 		public BlockFaceFlag modifiedCoverFaceMask;
 
-		// Token: 0x040087E7 RID: 34791
+		// Token: 0x0400880B RID: 34827
 		public readonly Dictionary<Vector3i, BlockFaceFlag> modifiedCoverFaceMaskMulti = new Dictionary<Vector3i, BlockFaceFlag>();
 
-		// Token: 0x040087E8 RID: 34792
+		// Token: 0x0400880C RID: 34828
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly BlockFaceFlag[] cubeSideGizmoFaceFlags = new BlockFaceFlag[]
 		{
@@ -361,7 +361,7 @@ namespace CoverClippingTool
 			BlockFaceFlag.East
 		};
 
-		// Token: 0x040087E9 RID: 34793
+		// Token: 0x0400880D RID: 34829
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly char[] cubeSideGizmoFaceChars = new char[] { 'T', 'B', 'N', 'W', 'S', 'E' };
 	}

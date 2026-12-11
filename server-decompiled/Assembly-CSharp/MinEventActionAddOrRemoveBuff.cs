@@ -1,18 +1,18 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020006DC RID: 1756
+// Token: 0x020006DB RID: 1755
 [Preserve]
 public class MinEventActionAddOrRemoveBuff : MinEventActionAddBuff
 {
-	// Token: 0x06003676 RID: 13942 RVA: 0x0016747A File Offset: 0x0016567A
+	// Token: 0x0600368E RID: 13966 RVA: 0x00167A1F File Offset: 0x00165C1F
 	public override bool CanExecute(MinEventTypes _eventType, MinEventParams _params)
 	{
 		this.isAdd = base.CanExecute(_eventType, _params);
 		return true;
 	}
 
-	// Token: 0x06003677 RID: 13943 RVA: 0x0016748B File Offset: 0x0016568B
+	// Token: 0x0600368F RID: 13967 RVA: 0x00167A30 File Offset: 0x00165C30
 	public override void Execute(MinEventParams _params)
 	{
 		if (this.isAdd)
@@ -23,7 +23,7 @@ public class MinEventActionAddOrRemoveBuff : MinEventActionAddBuff
 		base.Remove(_params);
 	}
 
-	// Token: 0x04002BCA RID: 11210
+	// Token: 0x04002BD5 RID: 11221
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isAdd;
 }

@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A45 RID: 6725
+	// Token: 0x02001A57 RID: 6743
 	[Preserve]
 	public class ActionBlockTriggerFall : ActionBaseBlockAction
 	{
-		// Token: 0x0600CCC7 RID: 52423 RVA: 0x004A9F5A File Offset: 0x004A815A
+		// Token: 0x0600CD37 RID: 52535 RVA: 0x004AD292 File Offset: 0x004AB492
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BlockChangeInfo UpdateBlock(World world, Vector3i currentPos, BlockValue blockValue)
 		{
@@ -19,7 +19,7 @@ namespace GameEvent.SequenceActions
 			return null;
 		}
 
-		// Token: 0x0600CCC8 RID: 52424 RVA: 0x004AAC84 File Offset: 0x004A8E84
+		// Token: 0x0600CD38 RID: 52536 RVA: 0x004ADFBC File Offset: 0x004AC1BC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void ProcessChanges(World world, List<BlockChangeInfo> blockChanges)
 		{
@@ -29,7 +29,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CCC9 RID: 52425 RVA: 0x004AACBA File Offset: 0x004A8EBA
+		// Token: 0x0600CD39 RID: 52537 RVA: 0x004ADFF2 File Offset: 0x004AC1F2
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{

@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02001093 RID: 4243
+// Token: 0x02001095 RID: 4245
 [Preserve]
 public class XUiC_SpawnersList : XUiC_List<XUiC_SpawnersList.SpawnerEntry>
 {
-	// Token: 0x06008667 RID: 34407 RVA: 0x00336484 File Offset: 0x00334684
+	// Token: 0x0600868D RID: 34445 RVA: 0x00337DC4 File Offset: 0x00335FC4
 	public override void RebuildList(bool _resetFilter = false)
 	{
 		this.allEntries.Clear();
@@ -19,18 +19,18 @@ public class XUiC_SpawnersList : XUiC_List<XUiC_SpawnersList.SpawnerEntry>
 		base.RebuildList(_resetFilter);
 	}
 
-	// Token: 0x02001094 RID: 4244
+	// Token: 0x02001096 RID: 4246
 	[Preserve]
 	public class SpawnerEntry : XUiListEntry<XUiC_SpawnersList.SpawnerEntry>
 	{
-		// Token: 0x06008669 RID: 34409 RVA: 0x00336510 File Offset: 0x00334710
+		// Token: 0x0600868F RID: 34447 RVA: 0x00337E50 File Offset: 0x00336050
 		public SpawnerEntry(string _name)
 		{
 			this.name = _name;
 			this.displayName = GameStageGroup.MakeDisplayName(_name);
 		}
 
-		// Token: 0x0600866A RID: 34410 RVA: 0x0033652B File Offset: 0x0033472B
+		// Token: 0x06008690 RID: 34448 RVA: 0x00337E6B File Offset: 0x0033606B
 		public override int CompareTo(XUiC_SpawnersList.SpawnerEntry _otherEntry)
 		{
 			if (_otherEntry == null)
@@ -40,25 +40,25 @@ public class XUiC_SpawnersList : XUiC_List<XUiC_SpawnersList.SpawnerEntry>
 			return string.Compare(this.name, _otherEntry.name, StringComparison.OrdinalIgnoreCase);
 		}
 
-		// Token: 0x0600866B RID: 34411 RVA: 0x00336544 File Offset: 0x00334744
+		// Token: 0x06008691 RID: 34449 RVA: 0x00337E84 File Offset: 0x00336084
 		public override bool MatchesSearch(string _searchString)
 		{
 			return this.name.IndexOf(_searchString, StringComparison.OrdinalIgnoreCase) >= 0;
 		}
 
-		// Token: 0x040063F8 RID: 25592
+		// Token: 0x0400640D RID: 25613
 		public readonly string name;
 
-		// Token: 0x040063F9 RID: 25593
+		// Token: 0x0400640E RID: 25614
 		public readonly string displayName;
 	}
 
-	// Token: 0x02001095 RID: 4245
+	// Token: 0x02001097 RID: 4247
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public class EntryController : XUiC_List<XUiC_SpawnersList.SpawnerEntry>.XUiC_ListEntry
 	{
-		// Token: 0x0600866C RID: 34412 RVA: 0x00336559 File Offset: 0x00334759
+		// Token: 0x06008692 RID: 34450 RVA: 0x00337E99 File Offset: 0x00336099
 		[XuiXmlBinding("name")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingName()

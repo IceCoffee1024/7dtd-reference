@@ -2,16 +2,16 @@
 using System.Collections.Generic;
 using System.Text;
 
-// Token: 0x02000B0B RID: 2827
+// Token: 0x02000B0D RID: 2829
 public sealed class GameStageGroup
 {
-	// Token: 0x060053AA RID: 21418 RVA: 0x00202484 File Offset: 0x00200684
+	// Token: 0x060053CD RID: 21453 RVA: 0x00202F9C File Offset: 0x0020119C
 	public GameStageGroup(GameStageDefinition _spawner)
 	{
 		this.spawner = _spawner;
 	}
 
-	// Token: 0x060053AB RID: 21419 RVA: 0x00202494 File Offset: 0x00200694
+	// Token: 0x060053CE RID: 21454 RVA: 0x00202FAC File Offset: 0x002011AC
 	public static void AddGameStageGroup(string _fullName, GameStageGroup _group)
 	{
 		string text = GameStageGroup.CleanName(_fullName);
@@ -19,7 +19,7 @@ public sealed class GameStageGroup
 		GameStageGroup.groupsFullName.Add(_fullName, _group);
 	}
 
-	// Token: 0x060053AC RID: 21420 RVA: 0x002024C0 File Offset: 0x002006C0
+	// Token: 0x060053CF RID: 21455 RVA: 0x00202FD8 File Offset: 0x002011D8
 	public static GameStageGroup TryGet(string _name)
 	{
 		GameStageGroup gameStageGroup;
@@ -30,7 +30,7 @@ public sealed class GameStageGroup
 		return null;
 	}
 
-	// Token: 0x060053AD RID: 21421 RVA: 0x002024DF File Offset: 0x002006DF
+	// Token: 0x060053D0 RID: 21456 RVA: 0x00202FF7 File Offset: 0x002011F7
 	public static void Clear()
 	{
 		GameStageGroup.groups.Clear();
@@ -38,7 +38,7 @@ public sealed class GameStageGroup
 	}
 
 	// Token: 0x17000931 RID: 2353
-	// (get) Token: 0x060053AE RID: 21422 RVA: 0x002024F5 File Offset: 0x002006F5
+	// (get) Token: 0x060053D1 RID: 21457 RVA: 0x0020300D File Offset: 0x0020120D
 	public static Dictionary<string, GameStageGroup> Groups
 	{
 		get
@@ -47,7 +47,7 @@ public sealed class GameStageGroup
 		}
 	}
 
-	// Token: 0x060053AF RID: 21423 RVA: 0x002024FC File Offset: 0x002006FC
+	// Token: 0x060053D2 RID: 21458 RVA: 0x00203014 File Offset: 0x00201214
 	public static string CleanName(string _name)
 	{
 		if (_name.Length > 0 && char.IsDigit(_name[0]))
@@ -66,7 +66,7 @@ public sealed class GameStageGroup
 		return _name;
 	}
 
-	// Token: 0x060053B0 RID: 21424 RVA: 0x00202564 File Offset: 0x00200764
+	// Token: 0x060053D3 RID: 21459 RVA: 0x0020307C File Offset: 0x0020127C
 	public static string MakeDisplayName(string _name)
 	{
 		bool flag = false;
@@ -87,21 +87,21 @@ public sealed class GameStageGroup
 		return _name;
 	}
 
-	// Token: 0x04004195 RID: 16789
+	// Token: 0x040041A9 RID: 16809
 	public const string cDefaultGroupName = "GroupGenericZombie";
 
-	// Token: 0x04004196 RID: 16790
+	// Token: 0x040041AA RID: 16810
 	public readonly GameStageDefinition spawner;
 
-	// Token: 0x04004197 RID: 16791
+	// Token: 0x040041AB RID: 16811
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Dictionary<string, GameStageGroup> groups = new Dictionary<string, GameStageGroup>();
 
-	// Token: 0x04004198 RID: 16792
+	// Token: 0x040041AC RID: 16812
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Dictionary<string, GameStageGroup> groupsFullName = new Dictionary<string, GameStageGroup>();
 
-	// Token: 0x04004199 RID: 16793
+	// Token: 0x040041AD RID: 16813
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static StringBuilder stringBuilder = new StringBuilder();
 }

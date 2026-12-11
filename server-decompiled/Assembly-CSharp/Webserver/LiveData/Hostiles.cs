@@ -2,10 +2,10 @@
 
 namespace Webserver.LiveData
 {
-	// Token: 0x02001B64 RID: 7012
+	// Token: 0x02001B76 RID: 7030
 	public class Hostiles : EntityFilterList<EntityEnemy>
 	{
-		// Token: 0x0600D260 RID: 53856 RVA: 0x004C362C File Offset: 0x004C182C
+		// Token: 0x0600D2D0 RID: 53968 RVA: 0x004C6A1C File Offset: 0x004C4C1C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override EntityEnemy predicate(Entity _e)
 		{
@@ -17,7 +17,7 @@ namespace Webserver.LiveData
 			return null;
 		}
 
-		// Token: 0x04009F9E RID: 40862
+		// Token: 0x0400A009 RID: 40969
 		public static readonly Hostiles Instance = new Hostiles();
 	}
 }

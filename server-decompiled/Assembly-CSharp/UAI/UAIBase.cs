@@ -4,10 +4,10 @@ using UnityEngine;
 
 namespace UAI
 {
-	// Token: 0x020017E1 RID: 6113
+	// Token: 0x020017F1 RID: 6129
 	public static class UAIBase
 	{
-		// Token: 0x0600BCEE RID: 48366 RVA: 0x0045EC8A File Offset: 0x0045CE8A
+		// Token: 0x0600BD54 RID: 48468 RVA: 0x00461D1E File Offset: 0x0045FF1E
 		public static void Update(Context _context)
 		{
 			if (_context.updateTimer <= 0f)
@@ -19,7 +19,7 @@ namespace UAI
 			_context.updateTimer -= Time.deltaTime;
 		}
 
-		// Token: 0x0600BCEF RID: 48367 RVA: 0x0045ECC4 File Offset: 0x0045CEC4
+		// Token: 0x0600BD55 RID: 48469 RVA: 0x00461D58 File Offset: 0x0045FF58
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void updateAction(Context _context)
 		{
@@ -49,7 +49,7 @@ namespace UAI
 			_context.ActionData.Action = null;
 		}
 
-		// Token: 0x0600BCF0 RID: 48368 RVA: 0x0045ED8C File Offset: 0x0045CF8C
+		// Token: 0x0600BD56 RID: 48470 RVA: 0x00461E20 File Offset: 0x00460020
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void chooseAction(Context _context)
 		{
@@ -82,7 +82,7 @@ namespace UAI
 			}
 		}
 
-		// Token: 0x0600BCF1 RID: 48369 RVA: 0x0045EECC File Offset: 0x0045D0CC
+		// Token: 0x0600BD57 RID: 48471 RVA: 0x00461F60 File Offset: 0x00460160
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void addWaypointTargetsToConsider(Context _context)
 		{
@@ -96,7 +96,7 @@ namespace UAI
 			}
 		}
 
-		// Token: 0x0600BCF2 RID: 48370 RVA: 0x0045EF24 File Offset: 0x0045D124
+		// Token: 0x0600BD58 RID: 48472 RVA: 0x00461FB8 File Offset: 0x004601B8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void addEntityTargetsToConsider(Context _context)
 		{
@@ -115,7 +115,7 @@ namespace UAI
 			}
 		}
 
-		// Token: 0x0600BCF3 RID: 48371 RVA: 0x0045F001 File Offset: 0x0045D201
+		// Token: 0x0600BD59 RID: 48473 RVA: 0x00462095 File Offset: 0x00460295
 		public static void Cleanup()
 		{
 			if (UAIBase.AIPackages != null)
@@ -124,23 +124,23 @@ namespace UAI
 			}
 		}
 
-		// Token: 0x0600BCF4 RID: 48372 RVA: 0x0045F014 File Offset: 0x0045D214
+		// Token: 0x0600BD5A RID: 48474 RVA: 0x004620A8 File Offset: 0x004602A8
 		public static void Reload()
 		{
 			UAIBase.AIPackages.Clear();
 			WorldStaticData.Reset("utilityai");
 		}
 
-		// Token: 0x04008D76 RID: 36214
+		// Token: 0x04008DD8 RID: 36312
 		public static Dictionary<string, UAIPackage> AIPackages = new Dictionary<string, UAIPackage>();
 
-		// Token: 0x04008D77 RID: 36215
+		// Token: 0x04008DD9 RID: 36313
 		public static int MaxEntitiesToConsider = 5;
 
-		// Token: 0x04008D78 RID: 36216
+		// Token: 0x04008DDA RID: 36314
 		public static int MaxWaypointsToConsider = 5;
 
-		// Token: 0x04008D79 RID: 36217
+		// Token: 0x04008DDB RID: 36315
 		public static float ActionChoiceDelay = 0.2f;
 	}
 }

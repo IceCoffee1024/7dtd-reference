@@ -1,36 +1,36 @@
 ﻿using System;
 
-// Token: 0x020005FF RID: 1535
+// Token: 0x020005FE RID: 1534
 public enum EquipmentSlots
 {
-	// Token: 0x0400275F RID: 10079
-	Head,
-	// Token: 0x04002760 RID: 10080
-	Chest,
-	// Token: 0x04002761 RID: 10081
-	Hands,
-	// Token: 0x04002762 RID: 10082
-	Feet,
-	// Token: 0x04002763 RID: 10083
-	BiomeBadge,
-	// Token: 0x04002764 RID: 10084
-	BiomeBadge2,
-	// Token: 0x04002765 RID: 10085
-	BiomeBadge3,
-	// Token: 0x04002766 RID: 10086
-	BiomeBadge4,
 	// Token: 0x04002767 RID: 10087
-	ClothingHead,
+	Head,
 	// Token: 0x04002768 RID: 10088
-	ClothingChest,
+	Chest,
 	// Token: 0x04002769 RID: 10089
-	ClothingHands,
+	Hands,
 	// Token: 0x0400276A RID: 10090
-	ClothingFeet,
+	Feet,
 	// Token: 0x0400276B RID: 10091
-	Backpack,
+	BiomeBadge,
 	// Token: 0x0400276C RID: 10092
-	Count,
+	BiomeBadge2,
 	// Token: 0x0400276D RID: 10093
+	BiomeBadge3,
+	// Token: 0x0400276E RID: 10094
+	BiomeBadge4,
+	// Token: 0x0400276F RID: 10095
+	ClothingHead,
+	// Token: 0x04002770 RID: 10096
+	ClothingChest,
+	// Token: 0x04002771 RID: 10097
+	ClothingHands,
+	// Token: 0x04002772 RID: 10098
+	ClothingFeet,
+	// Token: 0x04002773 RID: 10099
+	Backpack,
+	// Token: 0x04002774 RID: 10100
+	Count,
+	// Token: 0x04002775 RID: 10101
 	None = 13
 }

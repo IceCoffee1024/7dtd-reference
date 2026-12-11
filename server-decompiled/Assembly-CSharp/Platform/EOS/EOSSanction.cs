@@ -3,22 +3,22 @@ using Epic.OnlineServices;
 
 namespace Platform.EOS
 {
-	// Token: 0x02001D6F RID: 7535
+	// Token: 0x02001D90 RID: 7568
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public struct EOSSanction
 	{
-		// Token: 0x17001C6B RID: 7275
-		// (get) Token: 0x0600DF07 RID: 57095 RVA: 0x004F5A2F File Offset: 0x004F3C2F
+		// Token: 0x17001C8D RID: 7309
+		// (get) Token: 0x0600DFD9 RID: 57305 RVA: 0x004F9F83 File Offset: 0x004F8183
 		public readonly string ReferenceId { get; }
 
-		// Token: 0x0600DF08 RID: 57096 RVA: 0x004F5A37 File Offset: 0x004F3C37
+		// Token: 0x0600DFDA RID: 57306 RVA: 0x004F9F8B File Offset: 0x004F818B
 		public EOSSanction(DateTime? expiryDate, Utf8String referenceId)
 		{
 			this.ReferenceId = referenceId;
 			this.expiry = expiryDate.GetValueOrDefault();
 		}
 
-		// Token: 0x0400A867 RID: 43111
+		// Token: 0x0400A8FD RID: 43261
 		public DateTime expiry;
 	}
 }

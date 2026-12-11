@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019B9 RID: 6585
+	// Token: 0x020019CB RID: 6603
 	[Preserve]
 	public class ActionAddItemDurability : ActionBaseItemAction
 	{
-		// Token: 0x0600CA3E RID: 51774 RVA: 0x0049C717 File Offset: 0x0049A917
+		// Token: 0x0600CAAE RID: 51886 RVA: 0x0049F9FF File Offset: 0x0049DBFF
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void OnClientActionStarted(EntityPlayer player)
 		{
@@ -15,7 +15,7 @@ namespace GameEvent.SequenceActions
 			this.amount = GameEventManager.GetFloatValue(player, this.amountText, 0.25f);
 		}
 
-		// Token: 0x0600CA3F RID: 51775 RVA: 0x0049C738 File Offset: 0x0049A938
+		// Token: 0x0600CAAF RID: 51887 RVA: 0x0049FA20 File Offset: 0x0049DC20
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override bool HandleItemStackChange(ref ItemStack stack, EntityPlayer player)
 		{
@@ -65,7 +65,7 @@ namespace GameEvent.SequenceActions
 			return true;
 		}
 
-		// Token: 0x0600CA40 RID: 51776 RVA: 0x0049C8DC File Offset: 0x0049AADC
+		// Token: 0x0600CAB0 RID: 51888 RVA: 0x0049FBC4 File Offset: 0x0049DDC4
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override bool HandleItemValueChange(ref ItemValue itemValue, EntityPlayer player)
 		{
@@ -115,7 +115,7 @@ namespace GameEvent.SequenceActions
 			return true;
 		}
 
-		// Token: 0x0600CA41 RID: 51777 RVA: 0x0049CA2E File Offset: 0x0049AC2E
+		// Token: 0x0600CAB1 RID: 51889 RVA: 0x0049FD16 File Offset: 0x0049DF16
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -124,7 +124,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseBool(ActionAddItemDurability.PropIsNegative, ref this.isNegative);
 		}
 
-		// Token: 0x0600CA42 RID: 51778 RVA: 0x0049CA6A File Offset: 0x0049AC6A
+		// Token: 0x0600CAB2 RID: 51890 RVA: 0x0049FD52 File Offset: 0x0049DF52
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -136,31 +136,31 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009848 RID: 38984
+		// Token: 0x040098B3 RID: 39091
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string amountText = "";
 
-		// Token: 0x04009849 RID: 38985
+		// Token: 0x040098B4 RID: 39092
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float amount = 0.25f;
 
-		// Token: 0x0400984A RID: 38986
+		// Token: 0x040098B5 RID: 39093
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool isPercent = true;
 
-		// Token: 0x0400984B RID: 38987
+		// Token: 0x040098B6 RID: 39094
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool isNegative;
 
-		// Token: 0x0400984C RID: 38988
+		// Token: 0x040098B7 RID: 39095
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropAmount = "amount";
 
-		// Token: 0x0400984D RID: 38989
+		// Token: 0x040098B8 RID: 39096
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropIsPercent = "is_percent";
 
-		// Token: 0x0400984E RID: 38990
+		// Token: 0x040098B9 RID: 39097
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropIsNegative = "is_negative";
 	}

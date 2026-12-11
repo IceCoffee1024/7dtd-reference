@@ -2,7 +2,7 @@
 
 namespace Platform
 {
-	// Token: 0x02001C1D RID: 7197
-	// (Invoke) Token: 0x0600D612 RID: 54802
+	// Token: 0x02001C2F RID: 7215
+	// (Invoke) Token: 0x0600D684 RID: 54916
 	public delegate void UserDetailsUpdatedEvent(PlatformUserIdentifierAbs id, PlatformUserDetails details);
 }

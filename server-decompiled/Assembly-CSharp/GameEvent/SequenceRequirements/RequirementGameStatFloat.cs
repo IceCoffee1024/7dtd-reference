@@ -3,25 +3,25 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceRequirements
 {
-	// Token: 0x02001986 RID: 6534
+	// Token: 0x02001998 RID: 6552
 	[Preserve]
 	public class RequirementGameStatFloat : BaseOperationRequirement
 	{
-		// Token: 0x0600C947 RID: 51527 RVA: 0x00498B2B File Offset: 0x00496D2B
+		// Token: 0x0600C9B7 RID: 51639 RVA: 0x0049BE07 File Offset: 0x0049A007
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override object LeftSide(Entity target)
 		{
 			return GameStats.GetFloat(this.GameStat);
 		}
 
-		// Token: 0x0600C948 RID: 51528 RVA: 0x00498B3D File Offset: 0x00496D3D
+		// Token: 0x0600C9B8 RID: 51640 RVA: 0x0049BE19 File Offset: 0x0049A019
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override object RightSide(Entity target)
 		{
 			return GameEventManager.GetFloatValue(target as EntityAlive, this.valueText, 0f);
 		}
 
-		// Token: 0x0600C949 RID: 51529 RVA: 0x00498B5A File Offset: 0x00496D5A
+		// Token: 0x0600C9B9 RID: 51641 RVA: 0x0049BE36 File Offset: 0x0049A036
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -29,7 +29,7 @@ namespace GameEvent.SequenceRequirements
 			properties.ParseString(RequirementGameStatFloat.PropValue, ref this.valueText);
 		}
 
-		// Token: 0x0600C94A RID: 51530 RVA: 0x00498B85 File Offset: 0x00496D85
+		// Token: 0x0600C9BA RID: 51642 RVA: 0x0049BE61 File Offset: 0x0049A061
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseRequirement CloneChildSettings()
 		{
@@ -42,19 +42,19 @@ namespace GameEvent.SequenceRequirements
 			};
 		}
 
-		// Token: 0x04009786 RID: 38790
+		// Token: 0x040097F1 RID: 38897
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public EnumGameStats GameStat = EnumGameStats.AnimalCount;
 
-		// Token: 0x04009787 RID: 38791
+		// Token: 0x040097F2 RID: 38898
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string valueText;
 
-		// Token: 0x04009788 RID: 38792
+		// Token: 0x040097F3 RID: 38899
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropGameStat = "gamestat";
 
-		// Token: 0x04009789 RID: 38793
+		// Token: 0x040097F4 RID: 38900
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropValue = "value";
 	}

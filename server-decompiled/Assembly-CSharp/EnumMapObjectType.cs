@@ -1,42 +1,42 @@
 ﻿using System;
 
-// Token: 0x02000634 RID: 1588
+// Token: 0x02000633 RID: 1587
 public enum EnumMapObjectType
 {
-	// Token: 0x040028F8 RID: 10488
-	Entity,
-	// Token: 0x040028F9 RID: 10489
-	SleepingBag,
-	// Token: 0x040028FA RID: 10490
-	StartPoint,
-	// Token: 0x040028FB RID: 10491
-	Backpack,
-	// Token: 0x040028FC RID: 10492
-	Prefab,
-	// Token: 0x040028FD RID: 10493
-	EntitySpawner,
-	// Token: 0x040028FE RID: 10494
-	MapMarker,
-	// Token: 0x040028FF RID: 10495
-	MapQuickMarker,
-	// Token: 0x04002900 RID: 10496
-	TreasureChest,
 	// Token: 0x04002901 RID: 10497
-	Quest,
+	Entity,
 	// Token: 0x04002902 RID: 10498
-	FetchItem,
+	SleepingBag,
 	// Token: 0x04002903 RID: 10499
-	HiddenCache,
+	StartPoint,
 	// Token: 0x04002904 RID: 10500
-	SleeperVolume,
+	Backpack,
 	// Token: 0x04002905 RID: 10501
-	SupplyDrop,
+	Prefab,
 	// Token: 0x04002906 RID: 10502
-	VendingMachine,
+	EntitySpawner,
 	// Token: 0x04002907 RID: 10503
-	LandClaim,
+	MapMarker,
 	// Token: 0x04002908 RID: 10504
-	RestorePower,
+	MapQuickMarker,
 	// Token: 0x04002909 RID: 10505
+	TreasureChest,
+	// Token: 0x0400290A RID: 10506
+	Quest,
+	// Token: 0x0400290B RID: 10507
+	FetchItem,
+	// Token: 0x0400290C RID: 10508
+	HiddenCache,
+	// Token: 0x0400290D RID: 10509
+	SleeperVolume,
+	// Token: 0x0400290E RID: 10510
+	SupplyDrop,
+	// Token: 0x0400290F RID: 10511
+	VendingMachine,
+	// Token: 0x04002910 RID: 10512
+	LandClaim,
+	// Token: 0x04002911 RID: 10513
+	RestorePower,
+	// Token: 0x04002912 RID: 10514
 	Last
 }

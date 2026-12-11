@@ -2,10 +2,10 @@
 
 namespace Platform
 {
-	// Token: 0x02001BA7 RID: 7079
+	// Token: 0x02001BB9 RID: 7097
 	public static class DeviceCapabilities
 	{
-		// Token: 0x0600D3B9 RID: 54201 RVA: 0x004CD911 File Offset: 0x004CBB11
+		// Token: 0x0600D429 RID: 54313 RVA: 0x004D0D01 File Offset: 0x004CEF01
 		public static bool CanUserAccessFilesystem()
 		{
 			return !Submission.Enabled || (DeviceFlag.StandaloneWindows | DeviceFlag.StandaloneLinux | DeviceFlag.StandaloneOSX).IsCurrent();

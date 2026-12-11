@@ -1,33 +1,33 @@
 ﻿using System;
 using System.IO;
 
-// Token: 0x020014B4 RID: 5300
+// Token: 0x020014B9 RID: 5305
 public class PooledExpandableMemoryStream : MemoryStream, IMemoryPoolableObject, IDisposable
 {
-	// Token: 0x0600A5F9 RID: 42489 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600A632 RID: 42546 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void Close()
 	{
 	}
 
-	// Token: 0x0600A5FA RID: 42490 RVA: 0x00229538 File Offset: 0x00227738
+	// Token: 0x0600A633 RID: 42547 RVA: 0x0022A838 File Offset: 0x00228A38
 	public void Reset()
 	{
 		this.SetLength(0L);
 	}
 
-	// Token: 0x0600A5FB RID: 42491 RVA: 0x003DDAB8 File Offset: 0x003DBCB8
+	// Token: 0x0600A634 RID: 42548 RVA: 0x003E017C File Offset: 0x003DE37C
 	public void Cleanup()
 	{
 		this.Reset();
 	}
 
-	// Token: 0x0600A5FC RID: 42492 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600A635 RID: 42549 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Dispose(bool _disposing)
 	{
 	}
 
-	// Token: 0x0600A5FD RID: 42493 RVA: 0x003DDAC0 File Offset: 0x003DBCC0
+	// Token: 0x0600A636 RID: 42550 RVA: 0x003E0184 File Offset: 0x003DE384
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void System.IDisposable.Dispose()
 	{

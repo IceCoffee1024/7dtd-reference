@@ -2,21 +2,21 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x0200063B RID: 1595
+// Token: 0x0200063A RID: 1594
 public class MapObjectManager
 {
 	// Token: 0x1400003E RID: 62
-	// (add) Token: 0x060033C9 RID: 13257 RVA: 0x0014E438 File Offset: 0x0014C638
-	// (remove) Token: 0x060033CA RID: 13258 RVA: 0x0014E470 File Offset: 0x0014C670
+	// (add) Token: 0x060033E0 RID: 13280 RVA: 0x0014E9FC File Offset: 0x0014CBFC
+	// (remove) Token: 0x060033E1 RID: 13281 RVA: 0x0014EA34 File Offset: 0x0014CC34
 	public event MapObjectManager.MapObjectListChangedDelegate ChangedDelegates;
 
-	// Token: 0x060033CB RID: 13259 RVA: 0x0014E4A5 File Offset: 0x0014C6A5
+	// Token: 0x060033E2 RID: 13282 RVA: 0x0014EA69 File Offset: 0x0014CC69
 	public static void Reset()
 	{
 		MapObjectManager.entityList.Clear();
 	}
 
-	// Token: 0x060033CC RID: 13260 RVA: 0x0014E4B4 File Offset: 0x0014C6B4
+	// Token: 0x060033E3 RID: 13283 RVA: 0x0014EA78 File Offset: 0x0014CC78
 	public MapObjectManager()
 	{
 		for (int i = 0; i < 17; i++)
@@ -36,13 +36,13 @@ public class MapObjectManager
 		}
 	}
 
-	// Token: 0x060033CD RID: 13261 RVA: 0x0014E4A5 File Offset: 0x0014C6A5
+	// Token: 0x060033E4 RID: 13284 RVA: 0x0014EA69 File Offset: 0x0014CC69
 	public static void ClearEntityList()
 	{
 		MapObjectManager.entityList.Clear();
 	}
 
-	// Token: 0x060033CE RID: 13262 RVA: 0x0014E554 File Offset: 0x0014C754
+	// Token: 0x060033E5 RID: 13285 RVA: 0x0014EB18 File Offset: 0x0014CD18
 	public void Add(MapObject _mapObject)
 	{
 		if (this.mapObjects[(int)_mapObject.type].dict.ContainsKey((int)_mapObject.key))
@@ -60,7 +60,7 @@ public class MapObjectManager
 		}
 	}
 
-	// Token: 0x060033CF RID: 13263 RVA: 0x0014E5F4 File Offset: 0x0014C7F4
+	// Token: 0x060033E6 RID: 13286 RVA: 0x0014EBB8 File Offset: 0x0014CDB8
 	public void Remove(EnumMapObjectType _type, int _key)
 	{
 		if (this.mapObjects[(int)_type].dict.ContainsKey(_key))
@@ -78,7 +78,7 @@ public class MapObjectManager
 		}
 	}
 
-	// Token: 0x060033D0 RID: 13264 RVA: 0x0014E67C File Offset: 0x0014C87C
+	// Token: 0x060033E7 RID: 13287 RVA: 0x0014EC40 File Offset: 0x0014CE40
 	public void RemoveByPosition(EnumMapObjectType _type, Vector3 _position)
 	{
 		for (int i = this.mapObjects[(int)_type].list.Count - 1; i >= 0; i--)
@@ -91,7 +91,7 @@ public class MapObjectManager
 		}
 	}
 
-	// Token: 0x060033D1 RID: 13265 RVA: 0x0014E6FC File Offset: 0x0014C8FC
+	// Token: 0x060033E8 RID: 13288 RVA: 0x0014ECC0 File Offset: 0x0014CEC0
 	public void RemoveByType(EnumMapObjectType _type)
 	{
 		for (int i = this.mapObjects[(int)_type].list.Count - 1; i >= 0; i--)
@@ -103,27 +103,27 @@ public class MapObjectManager
 		}
 	}
 
-	// Token: 0x060033D2 RID: 13266 RVA: 0x0014E762 File Offset: 0x0014C962
+	// Token: 0x060033E9 RID: 13289 RVA: 0x0014ED26 File Offset: 0x0014CF26
 	public void Clear()
 	{
 		this.mapObjects.Clear();
 	}
 
-	// Token: 0x060033D3 RID: 13267 RVA: 0x0014E76F File Offset: 0x0014C96F
+	// Token: 0x060033EA RID: 13290 RVA: 0x0014ED33 File Offset: 0x0014CF33
 	public List<MapObject> GetList(EnumMapObjectType _type)
 	{
 		return this.mapObjects[(int)_type].list;
 	}
 
-	// Token: 0x04002918 RID: 10520
+	// Token: 0x04002921 RID: 10529
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<DictionaryList<int, MapObject>> mapObjects = new List<DictionaryList<int, MapObject>>();
 
-	// Token: 0x0400291A RID: 10522
+	// Token: 0x04002923 RID: 10531
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<MapObject> entityList = new List<MapObject>();
 
-	// Token: 0x0200063C RID: 1596
-	// (Invoke) Token: 0x060033D6 RID: 13270
+	// Token: 0x0200063B RID: 1595
+	// (Invoke) Token: 0x060033ED RID: 13293
 	public delegate void MapObjectListChangedDelegate(EnumMapObjectType _type, MapObject _mapObject, bool _bAdded);
 }

@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000402 RID: 1026
+// Token: 0x02000401 RID: 1025
 [Preserve]
 public class AIAirDrop
 {
-	// Token: 0x06001F91 RID: 8081 RVA: 0x000BF26A File Offset: 0x000BD46A
+	// Token: 0x06001F9B RID: 8091 RVA: 0x000BF35E File Offset: 0x000BD55E
 	public AIAirDrop(AIDirectorAirDropComponent _airDropController, World _world, List<EntityPlayer> _players)
 	{
 		this.controller = _airDropController;
@@ -16,7 +16,7 @@ public class AIAirDrop
 		this.MakePlayerClusters(_players);
 	}
 
-	// Token: 0x06001F92 RID: 8082 RVA: 0x000BF294 File Offset: 0x000BD494
+	// Token: 0x06001F9C RID: 8092 RVA: 0x000BF388 File Offset: 0x000BD588
 	public bool Tick(float dt)
 	{
 		if (this.flightPaths == null)
@@ -95,7 +95,7 @@ public class AIAirDrop
 		return this.flightPaths == null;
 	}
 
-	// Token: 0x06001F93 RID: 8083 RVA: 0x000BF4D8 File Offset: 0x000BD6D8
+	// Token: 0x06001F9D RID: 8093 RVA: 0x000BF5CC File Offset: 0x000BD7CC
 	public static float Angle(Vector2 p_vector2)
 	{
 		if (p_vector2.x < 0f)
@@ -105,7 +105,7 @@ public class AIAirDrop
 		return Mathf.Atan2(p_vector2.x, p_vector2.y) * 57.29578f;
 	}
 
-	// Token: 0x06001F94 RID: 8084 RVA: 0x000BF530 File Offset: 0x000BD730
+	// Token: 0x06001F9E RID: 8094 RVA: 0x000BF624 File Offset: 0x000BD824
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SpawnPlane(AIAirDrop.FlightPath _fp)
 	{
@@ -126,7 +126,7 @@ public class AIAirDrop
 		}));
 	}
 
-	// Token: 0x06001F95 RID: 8085 RVA: 0x000BF610 File Offset: 0x000BD810
+	// Token: 0x06001F9F RID: 8095 RVA: 0x000BF704 File Offset: 0x000BD904
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CreateFlightPaths()
 	{
@@ -205,7 +205,7 @@ public class AIAirDrop
 		}
 	}
 
-	// Token: 0x06001F96 RID: 8086 RVA: 0x000BFA58 File Offset: 0x000BDC58
+	// Token: 0x06001FA0 RID: 8096 RVA: 0x000BFB4C File Offset: 0x000BDD4C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector2 FindSafePoint(Vector2 _point, Vector2 _dir, float _stepSize, float _range)
 	{
@@ -239,7 +239,7 @@ public class AIAirDrop
 		return _point;
 	}
 
-	// Token: 0x06001F97 RID: 8087 RVA: 0x000BFB04 File Offset: 0x000BDD04
+	// Token: 0x06001FA1 RID: 8097 RVA: 0x000BFBF8 File Offset: 0x000BDDF8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void MakePlayerClusters(List<EntityPlayer> _players)
 	{
@@ -267,7 +267,7 @@ public class AIAirDrop
 		}
 	}
 
-	// Token: 0x06001F98 RID: 8088 RVA: 0x000BFBE4 File Offset: 0x000BDDE4
+	// Token: 0x06001FA2 RID: 8098 RVA: 0x000BFCD8 File Offset: 0x000BDED8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool TryAddPlayerToCluster(EntityPlayer _player, AIAirDrop.PlayerCluster _cluster)
 	{
@@ -293,14 +293,14 @@ public class AIAirDrop
 		return true;
 	}
 
-	// Token: 0x06001F99 RID: 8089 RVA: 0x000BFCA4 File Offset: 0x000BDEA4
+	// Token: 0x06001FA3 RID: 8099 RVA: 0x000BFD98 File Offset: 0x000BDF98
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float GetPlayerDistanceSq(EntityPlayer _player, Vector2 _xzPos)
 	{
 		return (_xzPos - new Vector2(_player.position.x, _player.position.z)).sqrMagnitude;
 	}
 
-	// Token: 0x06001F9A RID: 8090 RVA: 0x000BFCDA File Offset: 0x000BDEDA
+	// Token: 0x06001FA4 RID: 8100 RVA: 0x000BFDCE File Offset: 0x000BDFCE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void SelectCrateCount(int _numPlayers, out int _min, out int _max)
 	{
@@ -308,7 +308,7 @@ public class AIAirDrop
 		_max = 1;
 	}
 
-	// Token: 0x06001F9B RID: 8091 RVA: 0x000BFCE4 File Offset: 0x000BDEE4
+	// Token: 0x06001FA5 RID: 8101 RVA: 0x000BFDD8 File Offset: 0x000BDFD8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CalcSupplyDropMetrics(int _numPlayers, int _numClusters, out int _numCrates, out int _numPlanes)
 	{
@@ -323,135 +323,135 @@ public class AIAirDrop
 		}
 	}
 
-	// Token: 0x06001F9C RID: 8092 RVA: 0x000BFD5D File Offset: 0x000BDF5D
+	// Token: 0x06001FA6 RID: 8102 RVA: 0x000BFE51 File Offset: 0x000BE051
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 ClampToMapExtents(Vector3 _pos, Vector2 _dir, float _step)
 	{
 		return this.world.ClampToValidWorldPos(_pos);
 	}
 
-	// Token: 0x04001557 RID: 5463
-	public const float cPlaneMetersPerSecond = 120f;
-
-	// Token: 0x04001558 RID: 5464
-	[PublicizedFrom(EAccessModifier.Private)]
-	public const float kMaxPlayerClusterRadius = 70f;
-
-	// Token: 0x04001559 RID: 5465
-	[PublicizedFrom(EAccessModifier.Private)]
-	public const float kMinPlayerClusterRadius = 30f;
-
 	// Token: 0x0400155A RID: 5466
-	[PublicizedFrom(EAccessModifier.Private)]
-	public const float kMaxPlaneTangentPointRadius = 750f;
+	public const float cPlaneMetersPerSecond = 120f;
 
 	// Token: 0x0400155B RID: 5467
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const float kMinPlaneTangentPointRadius = 30f;
+	public const float kMaxPlayerClusterRadius = 70f;
 
 	// Token: 0x0400155C RID: 5468
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const float kMinPlaneFlightVector = 1500f;
+	public const float kMinPlayerClusterRadius = 30f;
 
 	// Token: 0x0400155D RID: 5469
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const float kMaxPlaneFlightVector = 2000f;
+	public const float kMaxPlaneTangentPointRadius = 750f;
 
 	// Token: 0x0400155E RID: 5470
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const float kMinDropRange = 150f;
+	public const float kMinPlaneTangentPointRadius = 30f;
 
 	// Token: 0x0400155F RID: 5471
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const float kMaxDropRange = 700f;
+	public const float kMinPlaneFlightVector = 1500f;
 
 	// Token: 0x04001560 RID: 5472
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const int kMaxDropsPerPlane = 3;
+	public const float kMaxPlaneFlightVector = 2000f;
 
 	// Token: 0x04001561 RID: 5473
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const int kSpawnYUp = 180;
+	public const float kMinDropRange = 150f;
 
 	// Token: 0x04001562 RID: 5474
 	[PublicizedFrom(EAccessModifier.Private)]
-	public AIDirectorAirDropComponent controller;
+	public const float kMaxDropRange = 700f;
 
 	// Token: 0x04001563 RID: 5475
 	[PublicizedFrom(EAccessModifier.Private)]
-	public World world;
+	public const int kMaxDropsPerPlane = 3;
 
 	// Token: 0x04001564 RID: 5476
 	[PublicizedFrom(EAccessModifier.Private)]
-	public List<AIAirDrop.PlayerCluster> clusters;
+	public const int kSpawnYUp = 180;
 
 	// Token: 0x04001565 RID: 5477
 	[PublicizedFrom(EAccessModifier.Private)]
-	public List<AIAirDrop.FlightPath> flightPaths;
+	public AIDirectorAirDropComponent controller;
 
 	// Token: 0x04001566 RID: 5478
 	[PublicizedFrom(EAccessModifier.Private)]
-	public bool spawningCrates;
+	public World world;
 
 	// Token: 0x04001567 RID: 5479
 	[PublicizedFrom(EAccessModifier.Private)]
-	public int numPlayers;
+	public List<AIAirDrop.PlayerCluster> clusters;
 
 	// Token: 0x04001568 RID: 5480
 	[PublicizedFrom(EAccessModifier.Private)]
+	public List<AIAirDrop.FlightPath> flightPaths;
+
+	// Token: 0x04001569 RID: 5481
+	[PublicizedFrom(EAccessModifier.Private)]
+	public bool spawningCrates;
+
+	// Token: 0x0400156A RID: 5482
+	[PublicizedFrom(EAccessModifier.Private)]
+	public int numPlayers;
+
+	// Token: 0x0400156B RID: 5483
+	[PublicizedFrom(EAccessModifier.Private)]
 	public Entity eSupplyPlane;
 
-	// Token: 0x02000403 RID: 1027
+	// Token: 0x02000402 RID: 1026
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class SupplyCrateSpawn
 	{
-		// Token: 0x04001569 RID: 5481
+		// Token: 0x0400156C RID: 5484
 		public float Delay;
 
-		// Token: 0x0400156A RID: 5482
+		// Token: 0x0400156D RID: 5485
 		public Vector3 SpawnPos;
 
-		// Token: 0x0400156B RID: 5483
+		// Token: 0x0400156E RID: 5486
 		public ChunkManager.ChunkObserver ChunkRef;
+	}
+
+	// Token: 0x02000403 RID: 1027
+	[Preserve]
+	[PublicizedFrom(EAccessModifier.Private)]
+	public class PlayerCluster
+	{
+		// Token: 0x0400156F RID: 5487
+		public Vector2 XZCenter;
+
+		// Token: 0x04001570 RID: 5488
+		public float Radius;
+
+		// Token: 0x04001571 RID: 5489
+		public List<EntityPlayer> Players = new List<EntityPlayer>();
+
+		// Token: 0x04001572 RID: 5490
+		public float Delay;
 	}
 
 	// Token: 0x02000404 RID: 1028
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Private)]
-	public class PlayerCluster
-	{
-		// Token: 0x0400156C RID: 5484
-		public Vector2 XZCenter;
-
-		// Token: 0x0400156D RID: 5485
-		public float Radius;
-
-		// Token: 0x0400156E RID: 5486
-		public List<EntityPlayer> Players = new List<EntityPlayer>();
-
-		// Token: 0x0400156F RID: 5487
-		public float Delay;
-	}
-
-	// Token: 0x02000405 RID: 1029
-	[Preserve]
-	[PublicizedFrom(EAccessModifier.Private)]
 	public class FlightPath
 	{
-		// Token: 0x04001570 RID: 5488
+		// Token: 0x04001573 RID: 5491
 		public List<AIAirDrop.SupplyCrateSpawn> Crates = new List<AIAirDrop.SupplyCrateSpawn>();
 
-		// Token: 0x04001571 RID: 5489
+		// Token: 0x04001574 RID: 5492
 		public Vector3 Start;
 
-		// Token: 0x04001572 RID: 5490
+		// Token: 0x04001575 RID: 5493
 		public Vector3 End;
 
-		// Token: 0x04001573 RID: 5491
+		// Token: 0x04001576 RID: 5494
 		public float Delay;
 
-		// Token: 0x04001574 RID: 5492
+		// Token: 0x04001577 RID: 5495
 		public bool Spawned;
 	}
 }

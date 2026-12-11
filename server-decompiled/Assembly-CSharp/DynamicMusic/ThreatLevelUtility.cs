@@ -6,10 +6,10 @@ using UnityEngine;
 
 namespace DynamicMusic
 {
-	// Token: 0x02001AC7 RID: 6855
+	// Token: 0x02001AD9 RID: 6873
 	public static class ThreatLevelUtility
 	{
-		// Token: 0x0600CF38 RID: 53048 RVA: 0x004B27FC File Offset: 0x004B09FC
+		// Token: 0x0600CFA8 RID: 53160 RVA: 0x004B5B34 File Offset: 0x004B3D34
 		public static float GetThreatLevelOn(EntityPlayerLocal _player)
 		{
 			GameManager.Instance.World.GetEntitiesInBounds(typeof(EntityEnemy), new Bounds(_player.position, ThreatLevelUtility.boundingBoxRange), ThreatLevelUtility.enemies);
@@ -45,7 +45,7 @@ namespace DynamicMusic
 			return num;
 		}
 
-		// Token: 0x0600CF39 RID: 53049 RVA: 0x004B29DC File Offset: 0x004B0BDC
+		// Token: 0x0600CFA9 RID: 53161 RVA: 0x004B5D14 File Offset: 0x004B3F14
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static bool isPlayerInUnclearedPOI(EntityPlayerLocal _player)
 		{
@@ -73,7 +73,7 @@ namespace DynamicMusic
 			return false;
 		}
 
-		// Token: 0x0600CF3A RID: 53050 RVA: 0x004B2A6C File Offset: 0x004B0C6C
+		// Token: 0x0600CFAA RID: 53162 RVA: 0x004B5DA4 File Offset: 0x004B3FA4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static int zombiesContributingThreat()
 		{
@@ -89,7 +89,7 @@ namespace DynamicMusic
 			return num;
 		}
 
-		// Token: 0x0600CF3B RID: 53051 RVA: 0x004B2AB8 File Offset: 0x004B0CB8
+		// Token: 0x0600CFAB RID: 53163 RVA: 0x004B5DF0 File Offset: 0x004B3FF0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static int EnemiesTargeting()
 		{
@@ -105,7 +105,7 @@ namespace DynamicMusic
 			return num;
 		}
 
-		// Token: 0x0600CF3C RID: 53052 RVA: 0x004B2B18 File Offset: 0x004B0D18
+		// Token: 0x0600CFAC RID: 53164 RVA: 0x004B5E50 File Offset: 0x004B4050
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static bool IsPlayerHome(EntityPlayerLocal _player)
 		{
@@ -113,44 +113,44 @@ namespace DynamicMusic
 			return !spawnPoint.IsUndef() && (spawnPoint.position - _player.position).magnitude <= 50f;
 		}
 
-		// Token: 0x0600CF3D RID: 53053 RVA: 0x004B2B5A File Offset: 0x004B0D5A
+		// Token: 0x0600CFAD RID: 53165 RVA: 0x004B5E92 File Offset: 0x004B4092
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static bool IsPlayerInSpookyBiome(EntityPlayerLocal _player)
 		{
 			return _player.biomeStandingOn != null && (_player.biomeStandingOn.m_sBiomeName.Equals("burnt_forest") || _player.biomeStandingOn.m_sBiomeName.Equals("wasteland"));
 		}
 
-		// Token: 0x04009D1C RID: 40220
+		// Token: 0x04009D87 RID: 40327
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int ZOMBIE_COMBAT_QUANTITY = 4;
 
-		// Token: 0x04009D1D RID: 40221
+		// Token: 0x04009D88 RID: 40328
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const float PLAYER_HOME_MINIMUM_DISTANCE = 50f;
 
-		// Token: 0x04009D1E RID: 40222
+		// Token: 0x04009D89 RID: 40329
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const float THREAT_PER_ENEMY = 0.033333335f;
 
-		// Token: 0x04009D1F RID: 40223
+		// Token: 0x04009D8A RID: 40330
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static List<Entity> enemies = new List<Entity>();
 
-		// Token: 0x04009D20 RID: 40224
+		// Token: 0x04009D8B RID: 40331
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static Vector3 boundingBoxRange = new Vector3(50f, 50f, 50f);
 
-		// Token: 0x04009D21 RID: 40225
+		// Token: 0x04009D8C RID: 40332
 		public static int Zombies;
 
-		// Token: 0x04009D22 RID: 40226
+		// Token: 0x04009D8D RID: 40333
 		public static int Targeting;
 
-		// Token: 0x04009D23 RID: 40227
+		// Token: 0x04009D8E RID: 40334
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static Queue<float> threatLevels = new Queue<float>();
 
-		// Token: 0x04009D24 RID: 40228
+		// Token: 0x04009D8F RID: 40335
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int LOOKBACK = 300;
 	}

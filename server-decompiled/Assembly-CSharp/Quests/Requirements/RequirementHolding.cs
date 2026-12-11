@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace Quests.Requirements
 {
-	// Token: 0x02001905 RID: 6405
+	// Token: 0x02001917 RID: 6423
 	[Preserve]
 	public class RequirementHolding : BaseRequirement
 	{
-		// Token: 0x0600C53E RID: 50494 RVA: 0x004889CC File Offset: 0x00486BCC
+		// Token: 0x0600C5AE RID: 50606 RVA: 0x0048BCB0 File Offset: 0x00489EB0
 		public override void SetupRequirement()
 		{
 			XUi xui = LocalPlayerUI.GetUIForPlayer(base.OwnerQuest.OwnerJournal.OwnerPlayer).xui;
@@ -22,13 +22,13 @@ namespace Quests.Requirements
 			base.Description = string.Format("{0} {1}", text, this.expectedItemClass.GetLocalizedItemName());
 		}
 
-		// Token: 0x0600C53F RID: 50495 RVA: 0x00488ACC File Offset: 0x00486CCC
+		// Token: 0x0600C5AF RID: 50607 RVA: 0x0048BDB0 File Offset: 0x00489FB0
 		public override bool CheckRequirement()
 		{
 			return !base.OwnerQuest.Active || LocalPlayerUI.GetUIForPlayer(base.OwnerQuest.OwnerJournal.OwnerPlayer).xui.PlayerInventory.Toolbelt.holdingItemStack.itemValue.type == this.expectedItem.type;
 		}
 
-		// Token: 0x0600C540 RID: 50496 RVA: 0x00488B28 File Offset: 0x00486D28
+		// Token: 0x0600C5B0 RID: 50608 RVA: 0x0048BE0C File Offset: 0x0048A00C
 		public override BaseRequirement Clone()
 		{
 			return new RequirementHolding
@@ -39,11 +39,11 @@ namespace Quests.Requirements
 			};
 		}
 
-		// Token: 0x0400957A RID: 38266
+		// Token: 0x040095E5 RID: 38373
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ItemValue expectedItem = ItemValue.None;
 
-		// Token: 0x0400957B RID: 38267
+		// Token: 0x040095E6 RID: 38374
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ItemClass expectedItemClass;
 	}

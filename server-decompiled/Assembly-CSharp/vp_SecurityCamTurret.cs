@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020015DE RID: 5598
+// Token: 0x020015E3 RID: 5603
 public class vp_SecurityCamTurret : vp_SimpleAITurret
 {
-	// Token: 0x0600AE8F RID: 44687 RVA: 0x0041205C File Offset: 0x0041025C
+	// Token: 0x0600AEC8 RID: 44744 RVA: 0x0041483C File Offset: 0x00412A3C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Start()
 	{
@@ -18,7 +18,7 @@ public class vp_SecurityCamTurret : vp_SimpleAITurret
 		this.SwivelRotation = this.Swivel.transform.eulerAngles;
 	}
 
-	// Token: 0x0600AE90 RID: 44688 RVA: 0x004120EC File Offset: 0x004102EC
+	// Token: 0x0600AEC9 RID: 44745 RVA: 0x004148CC File Offset: 0x00412ACC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Update()
 	{
@@ -39,29 +39,29 @@ public class vp_SecurityCamTurret : vp_SimpleAITurret
 		this.Swivel.transform.eulerAngles = this.SwivelRotation;
 	}
 
-	// Token: 0x040081C5 RID: 33221
+	// Token: 0x040081E9 RID: 33257
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public vp_AngleBob m_AngleBob;
 
-	// Token: 0x040081C6 RID: 33222
+	// Token: 0x040081EA RID: 33258
 	public GameObject Swivel;
 
-	// Token: 0x040081C7 RID: 33223
+	// Token: 0x040081EB RID: 33259
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 SwivelRotation = Vector3.zero;
 
-	// Token: 0x040081C8 RID: 33224
+	// Token: 0x040081EC RID: 33260
 	public float SwivelAmp = 100f;
 
-	// Token: 0x040081C9 RID: 33225
+	// Token: 0x040081ED RID: 33261
 	public float SwivelRate = 0.5f;
 
-	// Token: 0x040081CA RID: 33226
+	// Token: 0x040081EE RID: 33262
 	public float SwivelOffset;
 
-	// Token: 0x040081CB RID: 33227
+	// Token: 0x040081EF RID: 33263
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public vp_Timer.Handle vp_ResumeSwivelTimer = new vp_Timer.Handle();

@@ -2,30 +2,30 @@
 using System.Collections;
 using System.Collections.Generic;
 
-// Token: 0x020014F4 RID: 5364
+// Token: 0x020014F9 RID: 5369
 public class StringSpanDictionary<T> : IDictionary<string, T>, ICollection<KeyValuePair<string, T>>, IEnumerable<KeyValuePair<string, T>>, IEnumerable, IReadOnlyDictionary<string, T>, IReadOnlyCollection<KeyValuePair<string, T>>
 {
-	// Token: 0x0600A7E0 RID: 42976 RVA: 0x003E80F4 File Offset: 0x003E62F4
+	// Token: 0x0600A819 RID: 43033 RVA: 0x003EA870 File Offset: 0x003E8A70
 	public StringSpanDictionary()
 		: this(new Dictionary<string, T>())
 	{
 	}
 
-	// Token: 0x0600A7E1 RID: 42977 RVA: 0x003E8101 File Offset: 0x003E6301
+	// Token: 0x0600A81A RID: 43034 RVA: 0x003EA87D File Offset: 0x003E8A7D
 	public StringSpanDictionary(IDictionary<string, T> dict)
 	{
 		this.m_dict = dict;
 		this.m_hashToKeys = new Dictionary<int, List<string>>();
 	}
 
-	// Token: 0x0600A7E2 RID: 42978 RVA: 0x003E811B File Offset: 0x003E631B
+	// Token: 0x0600A81B RID: 43035 RVA: 0x003EA897 File Offset: 0x003E8A97
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int GenerateHash(StringSpan key)
 	{
 		return key.GetHashCode();
 	}
 
-	// Token: 0x0600A7E3 RID: 42979 RVA: 0x003E812C File Offset: 0x003E632C
+	// Token: 0x0600A81C RID: 43036 RVA: 0x003EA8A8 File Offset: 0x003E8AA8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void AddHash(string key)
 	{
@@ -49,7 +49,7 @@ public class StringSpanDictionary<T> : IDictionary<string, T>, ICollection<KeyVa
 		list.Add(key);
 	}
 
-	// Token: 0x0600A7E4 RID: 42980 RVA: 0x003E81B4 File Offset: 0x003E63B4
+	// Token: 0x0600A81D RID: 43037 RVA: 0x003EA930 File Offset: 0x003E8B30
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RemoveHash(string key)
 	{
@@ -67,7 +67,7 @@ public class StringSpanDictionary<T> : IDictionary<string, T>, ICollection<KeyVa
 		this.m_hashToKeys.Remove(num);
 	}
 
-	// Token: 0x0600A7E5 RID: 42981 RVA: 0x003E8200 File Offset: 0x003E6400
+	// Token: 0x0600A81E RID: 43038 RVA: 0x003EA97C File Offset: 0x003E8B7C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool TryGetStringFromHashedKeys(StringSpan spanKey, out string stringKey)
 	{
@@ -90,7 +90,7 @@ public class StringSpanDictionary<T> : IDictionary<string, T>, ICollection<KeyVa
 		return false;
 	}
 
-	// Token: 0x0600A7E6 RID: 42982 RVA: 0x003E8280 File Offset: 0x003E6480
+	// Token: 0x0600A81F RID: 43039 RVA: 0x003EA9FC File Offset: 0x003E8BFC
 	public void Add(StringSpan key, T value)
 	{
 		string text;
@@ -102,21 +102,21 @@ public class StringSpanDictionary<T> : IDictionary<string, T>, ICollection<KeyVa
 		this.Add(text, value);
 	}
 
-	// Token: 0x0600A7E7 RID: 42983 RVA: 0x003E82B8 File Offset: 0x003E64B8
+	// Token: 0x0600A820 RID: 43040 RVA: 0x003EAA34 File Offset: 0x003E8C34
 	public bool ContainsKey(StringSpan key)
 	{
 		string text;
 		return this.TryGetStringFromHashedKeys(key, out text) && this.ContainsKey(text);
 	}
 
-	// Token: 0x0600A7E8 RID: 42984 RVA: 0x003E82DC File Offset: 0x003E64DC
+	// Token: 0x0600A821 RID: 43041 RVA: 0x003EAA58 File Offset: 0x003E8C58
 	public bool Remove(StringSpan key)
 	{
 		string text;
 		return this.TryGetStringFromHashedKeys(key, out text) && this.Remove(text);
 	}
 
-	// Token: 0x0600A7E9 RID: 42985 RVA: 0x003E8300 File Offset: 0x003E6500
+	// Token: 0x0600A822 RID: 43042 RVA: 0x003EAA7C File Offset: 0x003E8C7C
 	public bool TryGetValue(StringSpan key, out T value)
 	{
 		string text;
@@ -128,7 +128,7 @@ public class StringSpanDictionary<T> : IDictionary<string, T>, ICollection<KeyVa
 		return this.TryGetValue(text, out value);
 	}
 
-	// Token: 0x170013E0 RID: 5088
+	// Token: 0x170013E6 RID: 5094
 	public T this[StringSpan key]
 	{
 		get
@@ -152,47 +152,47 @@ public class StringSpanDictionary<T> : IDictionary<string, T>, ICollection<KeyVa
 		}
 	}
 
-	// Token: 0x0600A7EC RID: 42988 RVA: 0x003E8389 File Offset: 0x003E6589
+	// Token: 0x0600A825 RID: 43045 RVA: 0x003EAB05 File Offset: 0x003E8D05
 	public IEnumerator<KeyValuePair<string, T>> GetEnumerator()
 	{
 		return this.m_dict.GetEnumerator();
 	}
 
-	// Token: 0x0600A7ED RID: 42989 RVA: 0x003E8389 File Offset: 0x003E6589
+	// Token: 0x0600A826 RID: 43046 RVA: 0x003EAB05 File Offset: 0x003E8D05
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator System.Collections.IEnumerable.GetEnumerator()
 	{
 		return this.m_dict.GetEnumerator();
 	}
 
-	// Token: 0x0600A7EE RID: 42990 RVA: 0x003E8396 File Offset: 0x003E6596
+	// Token: 0x0600A827 RID: 43047 RVA: 0x003EAB12 File Offset: 0x003E8D12
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<System.String,T>>.Add(KeyValuePair<string, T> item)
 	{
 		this.Add(item.Key, item.Value);
 	}
 
-	// Token: 0x0600A7EF RID: 42991 RVA: 0x003E83AC File Offset: 0x003E65AC
+	// Token: 0x0600A828 RID: 43048 RVA: 0x003EAB28 File Offset: 0x003E8D28
 	public void Clear()
 	{
 		this.m_dict.Clear();
 		this.m_hashToKeys.Clear();
 	}
 
-	// Token: 0x0600A7F0 RID: 42992 RVA: 0x003E83C4 File Offset: 0x003E65C4
+	// Token: 0x0600A829 RID: 43049 RVA: 0x003EAB40 File Offset: 0x003E8D40
 	public bool Contains(KeyValuePair<string, T> item)
 	{
 		return this.m_dict.Contains(item);
 	}
 
-	// Token: 0x0600A7F1 RID: 42993 RVA: 0x003E83D2 File Offset: 0x003E65D2
+	// Token: 0x0600A82A RID: 43050 RVA: 0x003EAB4E File Offset: 0x003E8D4E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<System.String,T>>.CopyTo(KeyValuePair<string, T>[] array, int arrayIndex)
 	{
 		this.m_dict.CopyTo(array, arrayIndex);
 	}
 
-	// Token: 0x0600A7F2 RID: 42994 RVA: 0x003E83E1 File Offset: 0x003E65E1
+	// Token: 0x0600A82B RID: 43051 RVA: 0x003EAB5D File Offset: 0x003E8D5D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<System.String,T>>.Remove(KeyValuePair<string, T> item)
 	{
@@ -204,8 +204,8 @@ public class StringSpanDictionary<T> : IDictionary<string, T>, ICollection<KeyVa
 		return flag;
 	}
 
-	// Token: 0x170013E1 RID: 5089
-	// (get) Token: 0x0600A7F3 RID: 42995 RVA: 0x003E8410 File Offset: 0x003E6610
+	// Token: 0x170013E7 RID: 5095
+	// (get) Token: 0x0600A82C RID: 43052 RVA: 0x003EAB8C File Offset: 0x003E8D8C
 	public int Count
 	{
 		get
@@ -214,8 +214,8 @@ public class StringSpanDictionary<T> : IDictionary<string, T>, ICollection<KeyVa
 		}
 	}
 
-	// Token: 0x170013E2 RID: 5090
-	// (get) Token: 0x0600A7F4 RID: 42996 RVA: 0x003E841D File Offset: 0x003E661D
+	// Token: 0x170013E8 RID: 5096
+	// (get) Token: 0x0600A82D RID: 43053 RVA: 0x003EAB99 File Offset: 0x003E8D99
 	public bool System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<System.String,T>>.IsReadOnly
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -225,20 +225,20 @@ public class StringSpanDictionary<T> : IDictionary<string, T>, ICollection<KeyVa
 		}
 	}
 
-	// Token: 0x0600A7F5 RID: 42997 RVA: 0x003E842A File Offset: 0x003E662A
+	// Token: 0x0600A82E RID: 43054 RVA: 0x003EABA6 File Offset: 0x003E8DA6
 	public void Add(string key, T value)
 	{
 		this.m_dict.Add(key, value);
 		this.AddHash(key);
 	}
 
-	// Token: 0x0600A7F6 RID: 42998 RVA: 0x003E8440 File Offset: 0x003E6640
+	// Token: 0x0600A82F RID: 43055 RVA: 0x003EABBC File Offset: 0x003E8DBC
 	public bool ContainsKey(string key)
 	{
 		return this.m_dict.ContainsKey(key);
 	}
 
-	// Token: 0x0600A7F7 RID: 42999 RVA: 0x003E844E File Offset: 0x003E664E
+	// Token: 0x0600A830 RID: 43056 RVA: 0x003EABCA File Offset: 0x003E8DCA
 	public bool Remove(string key)
 	{
 		bool flag = this.m_dict.Remove(key);
@@ -249,13 +249,13 @@ public class StringSpanDictionary<T> : IDictionary<string, T>, ICollection<KeyVa
 		return flag;
 	}
 
-	// Token: 0x0600A7F8 RID: 43000 RVA: 0x003E8471 File Offset: 0x003E6671
+	// Token: 0x0600A831 RID: 43057 RVA: 0x003EABED File Offset: 0x003E8DED
 	public bool TryGetValue(string key, out T value)
 	{
 		return this.m_dict.TryGetValue(key, out value);
 	}
 
-	// Token: 0x170013E3 RID: 5091
+	// Token: 0x170013E9 RID: 5097
 	public T this[string key]
 	{
 		get
@@ -269,8 +269,8 @@ public class StringSpanDictionary<T> : IDictionary<string, T>, ICollection<KeyVa
 		}
 	}
 
-	// Token: 0x170013E4 RID: 5092
-	// (get) Token: 0x0600A7FB RID: 43003 RVA: 0x003E84A4 File Offset: 0x003E66A4
+	// Token: 0x170013EA RID: 5098
+	// (get) Token: 0x0600A834 RID: 43060 RVA: 0x003EAC20 File Offset: 0x003E8E20
 	public ICollection<string> Keys
 	{
 		get
@@ -279,8 +279,8 @@ public class StringSpanDictionary<T> : IDictionary<string, T>, ICollection<KeyVa
 		}
 	}
 
-	// Token: 0x170013E5 RID: 5093
-	// (get) Token: 0x0600A7FC RID: 43004 RVA: 0x003E84B1 File Offset: 0x003E66B1
+	// Token: 0x170013EB RID: 5099
+	// (get) Token: 0x0600A835 RID: 43061 RVA: 0x003EAC2D File Offset: 0x003E8E2D
 	public ICollection<T> Values
 	{
 		get
@@ -289,8 +289,8 @@ public class StringSpanDictionary<T> : IDictionary<string, T>, ICollection<KeyVa
 		}
 	}
 
-	// Token: 0x170013E6 RID: 5094
-	// (get) Token: 0x0600A7FD RID: 43005 RVA: 0x003E84A4 File Offset: 0x003E66A4
+	// Token: 0x170013EC RID: 5100
+	// (get) Token: 0x0600A836 RID: 43062 RVA: 0x003EAC20 File Offset: 0x003E8E20
 	public IEnumerable<string> System.Collections.Generic.IReadOnlyDictionary<System.String,T>.Keys
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -300,8 +300,8 @@ public class StringSpanDictionary<T> : IDictionary<string, T>, ICollection<KeyVa
 		}
 	}
 
-	// Token: 0x170013E7 RID: 5095
-	// (get) Token: 0x0600A7FE RID: 43006 RVA: 0x003E84B1 File Offset: 0x003E66B1
+	// Token: 0x170013ED RID: 5101
+	// (get) Token: 0x0600A837 RID: 43063 RVA: 0x003EAC2D File Offset: 0x003E8E2D
 	public IEnumerable<T> System.Collections.Generic.IReadOnlyDictionary<System.String,T>.Values
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -311,11 +311,11 @@ public class StringSpanDictionary<T> : IDictionary<string, T>, ICollection<KeyVa
 		}
 	}
 
-	// Token: 0x04007C9E RID: 31902
+	// Token: 0x04007CC2 RID: 31938
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly IDictionary<string, T> m_dict;
 
-	// Token: 0x04007C9F RID: 31903
+	// Token: 0x04007CC3 RID: 31939
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<int, List<string>> m_hashToKeys;
 }

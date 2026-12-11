@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x020002EE RID: 750
+// Token: 0x020002ED RID: 749
 public class Dialog
 {
-	// Token: 0x17000258 RID: 600
-	// (get) Token: 0x06001567 RID: 5479 RVA: 0x00080C2C File Offset: 0x0007EE2C
-	// (set) Token: 0x06001568 RID: 5480 RVA: 0x00080C48 File Offset: 0x0007EE48
+	// Token: 0x17000257 RID: 599
+	// (get) Token: 0x06001571 RID: 5489 RVA: 0x00080D20 File Offset: 0x0007EF20
+	// (set) Token: 0x06001572 RID: 5490 RVA: 0x00080D3C File Offset: 0x0007EF3C
 	public DialogStatement CurrentStatement
 	{
 		get
@@ -28,13 +28,13 @@ public class Dialog
 		}
 	}
 
-	// Token: 0x06001569 RID: 5481 RVA: 0x00080C68 File Offset: 0x0007EE68
+	// Token: 0x06001573 RID: 5491 RVA: 0x00080D5C File Offset: 0x0007EF5C
 	public Dialog(string newID)
 	{
 		this.ID = newID;
 	}
 
-	// Token: 0x0600156A RID: 5482 RVA: 0x00080CDC File Offset: 0x0007EEDC
+	// Token: 0x06001574 RID: 5492 RVA: 0x00080DD0 File Offset: 0x0007EFD0
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public DialogStatement GetStatement(string currentStatementID)
 	{
@@ -56,7 +56,7 @@ public class Dialog
 		return null;
 	}
 
-	// Token: 0x0600156B RID: 5483 RVA: 0x00080D50 File Offset: 0x0007EF50
+	// Token: 0x06001575 RID: 5493 RVA: 0x00080E44 File Offset: 0x0007F044
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public DialogResponse GetResponse(string currentResponseID)
 	{
@@ -74,7 +74,7 @@ public class Dialog
 		return null;
 	}
 
-	// Token: 0x0600156C RID: 5484 RVA: 0x00080DB0 File Offset: 0x0007EFB0
+	// Token: 0x06001576 RID: 5494 RVA: 0x00080EA4 File Offset: 0x0007F0A4
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public DialogStatement GetFirstStatment(EntityPlayer player)
 	{
@@ -106,14 +106,14 @@ public class Dialog
 		return null;
 	}
 
-	// Token: 0x0600156D RID: 5485 RVA: 0x00080E80 File Offset: 0x0007F080
+	// Token: 0x06001577 RID: 5495 RVA: 0x00080F74 File Offset: 0x0007F174
 	public void RestartDialog(EntityPlayer player)
 	{
 		this.CurrentStatement = this.GetFirstStatment(player);
 		this.ChildDialog = null;
 	}
 
-	// Token: 0x0600156E RID: 5486 RVA: 0x00080E98 File Offset: 0x0007F098
+	// Token: 0x06001578 RID: 5496 RVA: 0x00080F8C File Offset: 0x0007F18C
 	public void SelectResponse(DialogResponse response, EntityPlayer player)
 	{
 		if (this.ChildDialog != null)
@@ -140,53 +140,53 @@ public class Dialog
 		this.CurrentStatement = this.GetStatement(response.NextStatementID);
 	}
 
-	// Token: 0x0600156F RID: 5487 RVA: 0x00080F5C File Offset: 0x0007F15C
+	// Token: 0x06001579 RID: 5497 RVA: 0x00081050 File Offset: 0x0007F250
 	public static void Cleanup()
 	{
 		Dialog.DialogList.Clear();
 	}
 
-	// Token: 0x06001570 RID: 5488 RVA: 0x00080F68 File Offset: 0x0007F168
+	// Token: 0x0600157A RID: 5498 RVA: 0x0008105C File Offset: 0x0007F25C
 	public static void ReloadDialogs()
 	{
 		Dialog.Cleanup();
 		WorldStaticData.Reset("dialogs");
 	}
 
-	// Token: 0x04000E67 RID: 3687
+	// Token: 0x04000E6A RID: 3690
 	public static Dictionary<string, Dialog> DialogList = new Dictionary<string, Dialog>();
 
-	// Token: 0x04000E68 RID: 3688
+	// Token: 0x04000E6B RID: 3691
 	public string ID = "";
 
-	// Token: 0x04000E69 RID: 3689
+	// Token: 0x04000E6C RID: 3692
 	public string StartStatementID = "";
 
-	// Token: 0x04000E6A RID: 3690
+	// Token: 0x04000E6D RID: 3693
 	public string StartResponseID = "";
 
-	// Token: 0x04000E6B RID: 3691
+	// Token: 0x04000E6E RID: 3694
 	public List<DialogPhase> Phases = new List<DialogPhase>();
 
-	// Token: 0x04000E6C RID: 3692
+	// Token: 0x04000E6F RID: 3695
 	public List<DialogStatement> Statements = new List<DialogStatement>();
 
-	// Token: 0x04000E6D RID: 3693
+	// Token: 0x04000E70 RID: 3696
 	public List<DialogResponse> Responses = new List<DialogResponse>();
 
-	// Token: 0x04000E6E RID: 3694
+	// Token: 0x04000E71 RID: 3697
 	public EntityNPC CurrentOwner;
 
-	// Token: 0x04000E6F RID: 3695
+	// Token: 0x04000E72 RID: 3698
 	public Dialog ChildDialog;
 
-	// Token: 0x04000E70 RID: 3696
+	// Token: 0x04000E73 RID: 3699
 	public List<QuestEntry> QuestEntryList = new List<QuestEntry>();
 
-	// Token: 0x04000E71 RID: 3697
+	// Token: 0x04000E74 RID: 3700
 	[PublicizedFrom(EAccessModifier.Private)]
 	public DialogStatement currentStatement;
 
-	// Token: 0x04000E72 RID: 3698
+	// Token: 0x04000E75 RID: 3701
 	public string currentReturnStatement = "";
 }

@@ -4,10 +4,10 @@ using UnityEngine;
 
 namespace GamePath
 {
-	// Token: 0x0200193C RID: 6460
+	// Token: 0x0200194E RID: 6478
 	public abstract class PathInfo
 	{
-		// Token: 0x0600C6E9 RID: 50921 RVA: 0x0048F7D5 File Offset: 0x0048D9D5
+		// Token: 0x0600C759 RID: 51033 RVA: 0x00492AB9 File Offset: 0x00490CB9
 		public PathInfo(EntityAlive _entity, bool _canBreakBlocks, float _speed, EAIBase _aiTask)
 		{
 			this.entity = _entity;
@@ -19,60 +19,60 @@ namespace GamePath
 			this.path = null;
 		}
 
-		// Token: 0x0600C6EA RID: 50922 RVA: 0x0048F80F File Offset: 0x0048DA0F
+		// Token: 0x0600C75A RID: 51034 RVA: 0x00492AF3 File Offset: 0x00490CF3
 		public void SetStartPos(Vector3 _startPos)
 		{
 			this.startPos = _startPos;
 			this.hasStart = true;
 		}
 
-		// Token: 0x0600C6EB RID: 50923 RVA: 0x0048F81F File Offset: 0x0048DA1F
+		// Token: 0x0600C75B RID: 51035 RVA: 0x00492B03 File Offset: 0x00490D03
 		public virtual void ResetPathInfo()
 		{
 			this.path = null;
 		}
 
-		// Token: 0x04009612 RID: 38418
+		// Token: 0x0400967D RID: 38525
 		public EntityAlive entity;
 
-		// Token: 0x04009613 RID: 38419
+		// Token: 0x0400967E RID: 38526
 		public PathInfo.State state;
 
-		// Token: 0x04009614 RID: 38420
+		// Token: 0x0400967F RID: 38527
 		public Vector3 startPos;
 
-		// Token: 0x04009615 RID: 38421
+		// Token: 0x04009680 RID: 38528
 		public bool hasStart;
 
-		// Token: 0x04009616 RID: 38422
+		// Token: 0x04009681 RID: 38529
 		public bool canBreakBlocks;
 
-		// Token: 0x04009617 RID: 38423
+		// Token: 0x04009682 RID: 38530
 		public float speed;
 
-		// Token: 0x04009618 RID: 38424
+		// Token: 0x04009683 RID: 38531
 		public EAIBase aiTask;
 
-		// Token: 0x04009619 RID: 38425
+		// Token: 0x04009684 RID: 38532
 		public bool calculatePartial;
 
-		// Token: 0x0400961A RID: 38426
+		// Token: 0x04009685 RID: 38533
 		public ChunkCache chunkcache;
 
-		// Token: 0x0400961B RID: 38427
+		// Token: 0x04009686 RID: 38534
 		public OnPathDelegate OnPathResult;
 
-		// Token: 0x0400961C RID: 38428
+		// Token: 0x04009687 RID: 38535
 		public PathEntity path;
 
-		// Token: 0x0200193D RID: 6461
+		// Token: 0x0200194F RID: 6479
 		public enum State
 		{
-			// Token: 0x0400961E RID: 38430
+			// Token: 0x04009689 RID: 38537
 			Queued,
-			// Token: 0x0400961F RID: 38431
+			// Token: 0x0400968A RID: 38538
 			Pathing,
-			// Token: 0x04009620 RID: 38432
+			// Token: 0x0400968B RID: 38539
 			Done
 		}
 	}

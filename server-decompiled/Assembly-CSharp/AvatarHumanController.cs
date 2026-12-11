@@ -6,7 +6,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public abstract class AvatarHumanController : AvatarController
 {
-	// Token: 0x060004C9 RID: 1225 RVA: 0x000212D3 File Offset: 0x0001F4D3
+	// Token: 0x060004C8 RID: 1224 RVA: 0x0002111B File Offset: 0x0001F31B
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Awake()
 	{
@@ -15,7 +15,7 @@ public abstract class AvatarHumanController : AvatarController
 		this.assignStates();
 	}
 
-	// Token: 0x060004CA RID: 1226 RVA: 0x000212F4 File Offset: 0x0001F4F4
+	// Token: 0x060004C9 RID: 1225 RVA: 0x0002113C File Offset: 0x0001F33C
 	public override void SwitchModelAndView(string _modelName, bool _bFPV, bool _bMale)
 	{
 		if (!this.bipedT)
@@ -34,14 +34,14 @@ public abstract class AvatarHumanController : AvatarController
 		this._setBool(AvatarController.isDeadHash, this.entity.IsDead(), true);
 	}
 
-	// Token: 0x060004CB RID: 1227 RVA: 0x000213AC File Offset: 0x0001F5AC
+	// Token: 0x060004CA RID: 1226 RVA: 0x000211F4 File Offset: 0x0001F3F4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Transform FindTransform(string _name)
 	{
 		return this.bipedT.FindInChildren(_name);
 	}
 
-	// Token: 0x060004CC RID: 1228 RVA: 0x000213BC File Offset: 0x0001F5BC
+	// Token: 0x060004CB RID: 1227 RVA: 0x00021204 File Offset: 0x0001F404
 	public override void SetVisible(bool _b)
 	{
 		if (this.isVisible != _b || !this.isVisibleInit)
@@ -60,19 +60,19 @@ public abstract class AvatarHumanController : AvatarController
 		}
 	}
 
-	// Token: 0x060004CD RID: 1229 RVA: 0x00021416 File Offset: 0x0001F616
+	// Token: 0x060004CC RID: 1228 RVA: 0x0002125E File Offset: 0x0001F45E
 	public override Transform GetActiveModelRoot()
 	{
 		return this.modelT;
 	}
 
-	// Token: 0x060004CE RID: 1230 RVA: 0x0002141E File Offset: 0x0001F61E
+	// Token: 0x060004CD RID: 1229 RVA: 0x00021266 File Offset: 0x0001F466
 	public override Transform GetRightHandTransform()
 	{
 		return this.rightHandT;
 	}
 
-	// Token: 0x060004CF RID: 1231 RVA: 0x00021428 File Offset: 0x0001F628
+	// Token: 0x060004CE RID: 1230 RVA: 0x00021270 File Offset: 0x0001F470
 	public override void TriggerSleeperPose(int pose, bool returningToSleep = false)
 	{
 		if (returningToSleep)
@@ -115,7 +115,7 @@ public abstract class AvatarHumanController : AvatarController
 		}
 	}
 
-	// Token: 0x060004D0 RID: 1232 RVA: 0x00021510 File Offset: 0x0001F710
+	// Token: 0x060004CF RID: 1231 RVA: 0x00021358 File Offset: 0x0001F558
 	public override void TurnIntoCrawler()
 	{
 		this.isCrawler = true;
@@ -126,7 +126,7 @@ public abstract class AvatarHumanController : AvatarController
 		this._setTrigger(AvatarController.toCrawlerTriggerHash, true);
 	}
 
-	// Token: 0x060004D1 RID: 1233 RVA: 0x0002154D File Offset: 0x0001F74D
+	// Token: 0x060004D0 RID: 1232 RVA: 0x00021395 File Offset: 0x0001F595
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void _setInt(int _propertyHash, int _value, bool _netsync = true)
 	{
@@ -137,7 +137,7 @@ public abstract class AvatarHumanController : AvatarController
 		base._setInt(_propertyHash, _value, _netsync);
 	}
 
-	// Token: 0x060004D2 RID: 1234 RVA: 0x0001BF99 File Offset: 0x0001A199
+	// Token: 0x060004D1 RID: 1233 RVA: 0x0001BDE1 File Offset: 0x00019FE1
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public AvatarHumanController()
 	{

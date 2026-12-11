@@ -1,5 +1,5 @@
 ﻿using System;
 
-// Token: 0x0200098F RID: 2447
-// (Invoke) Token: 0x060046DB RID: 18139
+// Token: 0x02000990 RID: 2448
+// (Invoke) Token: 0x060046FA RID: 18170
 public delegate void ObjectiveValueChanged();

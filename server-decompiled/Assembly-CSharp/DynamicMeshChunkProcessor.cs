@@ -4,11 +4,11 @@ using System.Linq;
 using System.Threading;
 using UnityEngine;
 
-// Token: 0x020003B9 RID: 953
+// Token: 0x020003B8 RID: 952
 public class DynamicMeshChunkProcessor
 {
-	// Token: 0x17000351 RID: 849
-	// (get) Token: 0x06001C66 RID: 7270 RVA: 0x000A34C7 File Offset: 0x000A16C7
+	// Token: 0x17000350 RID: 848
+	// (get) Token: 0x06001C70 RID: 7280 RVA: 0x000A35DB File Offset: 0x000A17DB
 	public static World world
 	{
 		get
@@ -17,8 +17,8 @@ public class DynamicMeshChunkProcessor
 		}
 	}
 
-	// Token: 0x17000352 RID: 850
-	// (get) Token: 0x06001C67 RID: 7271 RVA: 0x000A8AC4 File Offset: 0x000A6CC4
+	// Token: 0x17000351 RID: 849
+	// (get) Token: 0x06001C71 RID: 7281 RVA: 0x000A8BD8 File Offset: 0x000A6DD8
 	public double InactiveTime
 	{
 		get
@@ -27,8 +27,8 @@ public class DynamicMeshChunkProcessor
 		}
 	}
 
-	// Token: 0x17000353 RID: 851
-	// (get) Token: 0x06001C68 RID: 7272 RVA: 0x0009D02B File Offset: 0x0009B22B
+	// Token: 0x17000352 RID: 850
+	// (get) Token: 0x06001C72 RID: 7282 RVA: 0x0009D13F File Offset: 0x0009B33F
 	public static bool IsServer
 	{
 		get
@@ -37,13 +37,13 @@ public class DynamicMeshChunkProcessor
 		}
 	}
 
-	// Token: 0x06001C69 RID: 7273 RVA: 0x000A8AEC File Offset: 0x000A6CEC
+	// Token: 0x06001C73 RID: 7283 RVA: 0x000A8C00 File Offset: 0x000A6E00
 	public static bool IsChunkLoaded(Chunk c)
 	{
 		return c != null && !c.InProgressUnloading && !c.InProgressSaving && !c.InProgressDecorating && !c.InProgressCopying && !c.InProgressLighting && !c.InProgressNetworking && !c.InProgressRegeneration && c != null && !c.IsLocked && !c.IsLockedExceptUnloading;
 	}
 
-	// Token: 0x06001C6A RID: 7274 RVA: 0x000A8B5C File Offset: 0x000A6D5C
+	// Token: 0x06001C74 RID: 7284 RVA: 0x000A8C70 File Offset: 0x000A6E70
 	public int AddNewItem(DynamicMeshItem item, bool isPrimary)
 	{
 		if (this.Status != DynamicMeshBuilderStatus.Ready)
@@ -68,7 +68,7 @@ public class DynamicMeshChunkProcessor
 		return 1;
 	}
 
-	// Token: 0x06001C6B RID: 7275 RVA: 0x000A8BEC File Offset: 0x000A6DEC
+	// Token: 0x06001C75 RID: 7285 RVA: 0x000A8D00 File Offset: 0x000A6F00
 	public int AddRegenerateRegion(DynamicMeshThread.ThreadRegion region)
 	{
 		if (this.Status != DynamicMeshBuilderStatus.Ready)
@@ -89,7 +89,7 @@ public class DynamicMeshChunkProcessor
 		return 1;
 	}
 
-	// Token: 0x06001C6C RID: 7276 RVA: 0x000A8C64 File Offset: 0x000A6E64
+	// Token: 0x06001C76 RID: 7286 RVA: 0x000A8D78 File Offset: 0x000A6F78
 	public int AddItemForMeshPreview(DynamicMeshItem item, ChunkPreviewData previewData)
 	{
 		if (this.Status != DynamicMeshBuilderStatus.Ready)
@@ -115,7 +115,7 @@ public class DynamicMeshChunkProcessor
 		return 1;
 	}
 
-	// Token: 0x06001C6D RID: 7277 RVA: 0x000A8CF8 File Offset: 0x000A6EF8
+	// Token: 0x06001C77 RID: 7287 RVA: 0x000A8E0C File Offset: 0x000A700C
 	public int AddItemForMeshGeneration(DynamicMeshItem item, bool isPrimary)
 	{
 		if (this.Status != DynamicMeshBuilderStatus.Ready)
@@ -141,14 +141,14 @@ public class DynamicMeshChunkProcessor
 		return 1;
 	}
 
-	// Token: 0x06001C6E RID: 7278 RVA: 0x000A8DA0 File Offset: 0x000A6FA0
+	// Token: 0x06001C78 RID: 7288 RVA: 0x000A8EB4 File Offset: 0x000A70B4
 	public void CleanUp()
 	{
 		this.MeshLayer.Cleanup();
 		this.MeshLayer = null;
 	}
 
-	// Token: 0x06001C6F RID: 7279 RVA: 0x000A8DB4 File Offset: 0x000A6FB4
+	// Token: 0x06001C79 RID: 7289 RVA: 0x000A8EC8 File Offset: 0x000A70C8
 	public void RequestStop(bool forceStop = false)
 	{
 		this.StopRequested = true;
@@ -169,7 +169,7 @@ public class DynamicMeshChunkProcessor
 		this.Status = DynamicMeshBuilderStatus.Stopped;
 	}
 
-	// Token: 0x06001C70 RID: 7280 RVA: 0x000A8DF8 File Offset: 0x000A6FF8
+	// Token: 0x06001C7A RID: 7290 RVA: 0x000A8F0C File Offset: 0x000A710C
 	public void StartThread()
 	{
 		if (DynamicMeshChunkProcessor.DebugOnMainThread)
@@ -215,7 +215,7 @@ public class DynamicMeshChunkProcessor
 		this.thread.Start();
 	}
 
-	// Token: 0x06001C71 RID: 7281 RVA: 0x000A8E4C File Offset: 0x000A704C
+	// Token: 0x06001C7B RID: 7291 RVA: 0x000A8F60 File Offset: 0x000A7160
 	public void RunJob()
 	{
 		if (this.Status == DynamicMeshBuilderStatus.Ready || this.Status == DynamicMeshBuilderStatus.Complete || this.Status == DynamicMeshBuilderStatus.PreviewComplete || this.Status == DynamicMeshBuilderStatus.Error)
@@ -248,7 +248,7 @@ public class DynamicMeshChunkProcessor
 		}
 	}
 
-	// Token: 0x06001C72 RID: 7282 RVA: 0x000A8F00 File Offset: 0x000A7100
+	// Token: 0x06001C7C RID: 7292 RVA: 0x000A9014 File Offset: 0x000A7214
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public ExportMeshResult SetResultPreview(ExportMeshResult result)
 	{
@@ -259,7 +259,7 @@ public class DynamicMeshChunkProcessor
 		return result;
 	}
 
-	// Token: 0x06001C73 RID: 7283 RVA: 0x000A8F30 File Offset: 0x000A7130
+	// Token: 0x06001C7D RID: 7293 RVA: 0x000A9044 File Offset: 0x000A7244
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public ExportMeshResult SetResult(ExportMeshResult result)
 	{
@@ -274,7 +274,7 @@ public class DynamicMeshChunkProcessor
 		return result;
 	}
 
-	// Token: 0x06001C74 RID: 7284 RVA: 0x000A8F80 File Offset: 0x000A7180
+	// Token: 0x06001C7E RID: 7294 RVA: 0x000A9094 File Offset: 0x000A7294
 	public void Init(int id)
 	{
 		this.LastActive = DateTime.Now;
@@ -298,21 +298,21 @@ public class DynamicMeshChunkProcessor
 		}
 	}
 
-	// Token: 0x06001C75 RID: 7285 RVA: 0x000A9044 File Offset: 0x000A7244
+	// Token: 0x06001C7F RID: 7295 RVA: 0x000A9158 File Offset: 0x000A7358
 	public ExportMeshResult CreatePreviewMeshJob()
 	{
 		ExportMeshResult exportMeshResult = this.CreatePreviewMesh();
 		return this.SetResultPreview(exportMeshResult);
 	}
 
-	// Token: 0x06001C76 RID: 7286 RVA: 0x000A9060 File Offset: 0x000A7260
+	// Token: 0x06001C80 RID: 7296 RVA: 0x000A9174 File Offset: 0x000A7374
 	public ExportMeshResult CreateMesh(DynamicMeshItem item)
 	{
 		ExportMeshResult exportMeshResult = this.CreateMesh(item.Key, false);
 		return this.SetResult(exportMeshResult);
 	}
 
-	// Token: 0x06001C77 RID: 7287 RVA: 0x000A9084 File Offset: 0x000A7284
+	// Token: 0x06001C81 RID: 7297 RVA: 0x000A9198 File Offset: 0x000A7398
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RenderChunkMeshToData(Vector3i worldPosition, Chunk chunk, DyMeshData data, bool fullHeight)
 	{
@@ -352,7 +352,7 @@ public class DynamicMeshChunkProcessor
 		}
 	}
 
-	// Token: 0x06001C78 RID: 7288 RVA: 0x000A91E8 File Offset: 0x000A73E8
+	// Token: 0x06001C82 RID: 7298 RVA: 0x000A92FC File Offset: 0x000A74FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ExportMeshResult CreateMesh(long key, bool isRegionRegen)
 	{
@@ -448,7 +448,7 @@ public class DynamicMeshChunkProcessor
 		return ExportMeshResult.Success;
 	}
 
-	// Token: 0x06001C79 RID: 7289 RVA: 0x000A9594 File Offset: 0x000A7794
+	// Token: 0x06001C83 RID: 7299 RVA: 0x000A96A8 File Offset: 0x000A78A8
 	public ExportMeshResult CreatePreviewMesh()
 	{
 		WorldBase world = GameManager.Instance.World;
@@ -525,7 +525,7 @@ public class DynamicMeshChunkProcessor
 		return ExportMeshResult.PreviewSuccess;
 	}
 
-	// Token: 0x06001C7A RID: 7290 RVA: 0x000A9850 File Offset: 0x000A7A50
+	// Token: 0x06001C84 RID: 7300 RVA: 0x000A9964 File Offset: 0x000A7B64
 	public ExportMeshResult ExportChunk(DynamicMeshItem item)
 	{
 		WorldBase world = GameManager.Instance.World;
@@ -599,7 +599,7 @@ public class DynamicMeshChunkProcessor
 		return this.SetResult(ExportMeshResult.Success);
 	}
 
-	// Token: 0x06001C7B RID: 7291 RVA: 0x000A9A88 File Offset: 0x000A7C88
+	// Token: 0x06001C85 RID: 7301 RVA: 0x000A9B9C File Offset: 0x000A7D9C
 	public Chunk CopyPreviewChunk(Chunk chunkInWorld, Chunk previewChunk, bool isNeighbour)
 	{
 		Vector3i worldPos = chunkInWorld.GetWorldPos();
@@ -645,7 +645,7 @@ public class DynamicMeshChunkProcessor
 		return previewChunk;
 	}
 
-	// Token: 0x06001C7C RID: 7292 RVA: 0x000A9C44 File Offset: 0x000A7E44
+	// Token: 0x06001C86 RID: 7302 RVA: 0x000A9D58 File Offset: 0x000A7F58
 	public bool CopyChunkFromWorld(Chunk chunkInWorld, DynamicMeshChunkData data, bool fullCopy)
 	{
 		data.Reset();
@@ -804,7 +804,7 @@ public class DynamicMeshChunkProcessor
 		return flag2;
 	}
 
-	// Token: 0x06001C7D RID: 7293 RVA: 0x000AA220 File Offset: 0x000A8420
+	// Token: 0x06001C87 RID: 7303 RVA: 0x000AA334 File Offset: 0x000A8534
 	public ExportMeshResult RegenerateRegion(DynamicMeshThread.ThreadRegion region)
 	{
 		DateTime now = DateTime.Now;
@@ -842,7 +842,7 @@ public class DynamicMeshChunkProcessor
 		return this.SetResult(ExportMeshResult.Success);
 	}
 
-	// Token: 0x06001C7E RID: 7294 RVA: 0x000AA404 File Offset: 0x000A8604
+	// Token: 0x06001C88 RID: 7304 RVA: 0x000AA518 File Offset: 0x000A8718
 	public static void LoadChunkIntoRegion(int regionX, int regionZ, Vector3i chunkPos, DynamicMeshThread.ThreadRegion region, VoxelMesh voxelMeshToCopyFrom, VoxelMesh opaqueMesh, VoxelMeshTerrain terrainMesh, byte biomeId)
 	{
 		if (voxelMeshToCopyFrom == null || voxelMeshToCopyFrom.Vertices.Count == 0)
@@ -910,7 +910,7 @@ public class DynamicMeshChunkProcessor
 		}
 	}
 
-	// Token: 0x06001C7F RID: 7295 RVA: 0x000AA86C File Offset: 0x000A8A6C
+	// Token: 0x06001C89 RID: 7305 RVA: 0x000AA980 File Offset: 0x000A8B80
 	public void ResetAfterJob()
 	{
 		this.Item = null;
@@ -918,88 +918,88 @@ public class DynamicMeshChunkProcessor
 		this.Status = DynamicMeshBuilderStatus.Ready;
 	}
 
-	// Token: 0x04001274 RID: 4724
+	// Token: 0x04001277 RID: 4727
 	public static DyMeshData RegionMeshData = DyMeshData.Create(1048000, 63000);
 
-	// Token: 0x04001275 RID: 4725
+	// Token: 0x04001278 RID: 4728
 	public static bool DebugOnMainThread = false;
 
-	// Token: 0x04001276 RID: 4726
+	// Token: 0x04001279 RID: 4729
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string ThreadName;
 
-	// Token: 0x04001277 RID: 4727
+	// Token: 0x0400127A RID: 4730
 	public string Error;
 
-	// Token: 0x04001278 RID: 4728
+	// Token: 0x0400127B RID: 4731
 	public bool StopRequested;
 
-	// Token: 0x04001279 RID: 4729
+	// Token: 0x0400127C RID: 4732
 	public DynamicMeshBuilderStatus Status;
 
-	// Token: 0x0400127A RID: 4730
+	// Token: 0x0400127D RID: 4733
 	public DyMeshData ChunkData;
 
-	// Token: 0x0400127B RID: 4731
+	// Token: 0x0400127E RID: 4734
 	public ExportMeshResult Result = ExportMeshResult.Missing;
 
-	// Token: 0x0400127C RID: 4732
+	// Token: 0x0400127F RID: 4735
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Chunk chunk = new Chunk();
 
-	// Token: 0x0400127D RID: 4733
+	// Token: 0x04001280 RID: 4736
 	public DynamicMeshItem Item;
 
-	// Token: 0x0400127E RID: 4734
+	// Token: 0x04001281 RID: 4737
 	public DynamicMeshThread.ThreadRegion Region;
 
-	// Token: 0x0400127F RID: 4735
+	// Token: 0x04001282 RID: 4738
 	public bool IsPrimaryQueue;
 
-	// Token: 0x04001280 RID: 4736
+	// Token: 0x04001283 RID: 4739
 	[PublicizedFrom(EAccessModifier.Private)]
 	public VoxelMeshLayer MeshLayer = MemoryPools.poolVML.AllocSync(true);
 
-	// Token: 0x04001281 RID: 4737
+	// Token: 0x04001284 RID: 4740
 	public int yOffset;
 
-	// Token: 0x04001282 RID: 4738
-	public int EndY;
-
-	// Token: 0x04001283 RID: 4739
-	[PublicizedFrom(EAccessModifier.Protected)]
-	public ChunkCacheNeighborChunks cacheNeighbourChunks;
-
-	// Token: 0x04001284 RID: 4740
-	[PublicizedFrom(EAccessModifier.Protected)]
-	public ChunkCacheNeighborBlocks cacheBlocks;
-
 	// Token: 0x04001285 RID: 4741
-	[PublicizedFrom(EAccessModifier.Protected)]
-	public Chunk[] neighbours = new Chunk[9];
+	public int EndY;
 
 	// Token: 0x04001286 RID: 4742
 	[PublicizedFrom(EAccessModifier.Protected)]
-	public MeshGeneratorMC2 meshGen;
+	public ChunkCacheNeighborChunks cacheNeighbourChunks;
 
 	// Token: 0x04001287 RID: 4743
-	public double MeshDataTime;
+	[PublicizedFrom(EAccessModifier.Protected)]
+	public ChunkCacheNeighborBlocks cacheBlocks;
 
 	// Token: 0x04001288 RID: 4744
-	public double ExportTime;
+	[PublicizedFrom(EAccessModifier.Protected)]
+	public Chunk[] neighbours = new Chunk[9];
 
 	// Token: 0x04001289 RID: 4745
-	public int MinTerrainHeight;
+	[PublicizedFrom(EAccessModifier.Protected)]
+	public MeshGeneratorMC2 meshGen;
 
 	// Token: 0x0400128A RID: 4746
+	public double MeshDataTime;
+
+	// Token: 0x0400128B RID: 4747
+	public double ExportTime;
+
+	// Token: 0x0400128C RID: 4748
+	public int MinTerrainHeight;
+
+	// Token: 0x0400128D RID: 4749
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public DateTime LastActive;
 
-	// Token: 0x0400128B RID: 4747
+	// Token: 0x0400128E RID: 4750
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ChunkPreviewData PreviewData;
 
-	// Token: 0x0400128C RID: 4748
+	// Token: 0x0400128F RID: 4751
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Chunk[] FakeChunks = new Chunk[]
 	{
@@ -1013,11 +1013,11 @@ public class DynamicMeshChunkProcessor
 		new Chunk()
 	};
 
-	// Token: 0x0400128D RID: 4749
+	// Token: 0x04001290 RID: 4752
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Thread thread;
 
-	// Token: 0x0400128E RID: 4750
+	// Token: 0x04001291 RID: 4753
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<long> ChunkKeys = new List<long>(20);
 }

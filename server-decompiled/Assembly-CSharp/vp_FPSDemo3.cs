@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020015D3 RID: 5587
+// Token: 0x020015D8 RID: 5592
 public class vp_FPSDemo3 : MonoBehaviour
 {
-	// Token: 0x0600AE40 RID: 44608 RVA: 0x00410518 File Offset: 0x0040E718
+	// Token: 0x0600AE79 RID: 44665 RVA: 0x00412CF8 File Offset: 0x00410EF8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
@@ -19,7 +19,7 @@ public class vp_FPSDemo3 : MonoBehaviour
 		vp_Utility.LockCursor = false;
 	}
 
-	// Token: 0x0600AE41 RID: 44609 RVA: 0x00410600 File Offset: 0x0040E800
+	// Token: 0x0600AE7A RID: 44666 RVA: 0x00412DE0 File Offset: 0x00410FE0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -30,7 +30,7 @@ public class vp_FPSDemo3 : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AE42 RID: 44610 RVA: 0x00410654 File Offset: 0x0040E854
+	// Token: 0x0600AE7B RID: 44667 RVA: 0x00412E34 File Offset: 0x00411034
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DemoIntro()
 	{
@@ -50,7 +50,7 @@ public class vp_FPSDemo3 : MonoBehaviour
 		this.m_Demo.ForceCameraShake();
 	}
 
-	// Token: 0x0600AE43 RID: 44611 RVA: 0x00410704 File Offset: 0x0040E904
+	// Token: 0x0600AE7C RID: 44668 RVA: 0x00412EE4 File Offset: 0x004110E4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DemoGameplay()
 	{
@@ -79,7 +79,7 @@ public class vp_FPSDemo3 : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AE44 RID: 44612 RVA: 0x0041088C File Offset: 0x0040EA8C
+	// Token: 0x0600AE7D RID: 44669 RVA: 0x0041306C File Offset: 0x0041126C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DemoOutro()
 	{
@@ -99,7 +99,7 @@ public class vp_FPSDemo3 : MonoBehaviour
 		this.m_Demo.DrawImage(this.ImageAllParams);
 	}
 
-	// Token: 0x0600AE45 RID: 44613 RVA: 0x0041097C File Offset: 0x0040EB7C
+	// Token: 0x0600AE7E RID: 44670 RVA: 0x0041315C File Offset: 0x0041135C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnGUI()
 	{
@@ -120,78 +120,78 @@ public class vp_FPSDemo3 : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0400817D RID: 33149
+	// Token: 0x040081A1 RID: 33185
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public vp_FPCamera m_FPSCamera;
 
-	// Token: 0x0400817E RID: 33150
+	// Token: 0x040081A2 RID: 33186
 	public GameObject PlayerGameObject;
 
-	// Token: 0x0400817F RID: 33151
+	// Token: 0x040081A3 RID: 33187
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public vp_FPSDemoManager m_Demo;
 
-	// Token: 0x04008180 RID: 33152
+	// Token: 0x040081A4 RID: 33188
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public vp_BodyAnimator m_BodyAnimator;
 
-	// Token: 0x04008181 RID: 33153
+	// Token: 0x040081A5 RID: 33189
 	public Texture ImageLeftArrow;
 
-	// Token: 0x04008182 RID: 33154
+	// Token: 0x040081A6 RID: 33190
 	public Texture ImageRightArrow;
 
-	// Token: 0x04008183 RID: 33155
+	// Token: 0x040081A7 RID: 33191
 	public Texture ImageCheckmark;
 
-	// Token: 0x04008184 RID: 33156
+	// Token: 0x040081A8 RID: 33192
 	public Texture ImagePresetDialogs;
 
-	// Token: 0x04008185 RID: 33157
+	// Token: 0x040081A9 RID: 33193
 	public Texture ImageShooter;
 
-	// Token: 0x04008186 RID: 33158
+	// Token: 0x040081AA RID: 33194
 	public Texture ImageAllParams;
 
-	// Token: 0x04008187 RID: 33159
+	// Token: 0x040081AB RID: 33195
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 m_StartPos = new Vector3(113f, 106f, -87f);
 
-	// Token: 0x04008188 RID: 33160
+	// Token: 0x040081AC RID: 33196
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 m_OverviewPos = new Vector3(113f, 106f, -87f);
 
-	// Token: 0x04008189 RID: 33161
+	// Token: 0x040081AD RID: 33197
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 m_OutroPos = new Vector3(135f, 105.8f, -70.7f);
 
-	// Token: 0x0400818A RID: 33162
+	// Token: 0x040081AE RID: 33198
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector2 m_StartAngle = new Vector2(13f, 153.5f);
 
-	// Token: 0x0400818B RID: 33163
+	// Token: 0x040081AF RID: 33199
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector2 m_OverviewAngle = new Vector2(13f, 153.5f);
 
-	// Token: 0x0400818C RID: 33164
+	// Token: 0x040081B0 RID: 33200
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector2 m_OutroAngle = new Vector2(-19.3f, 241.7f);
 
-	// Token: 0x0400818D RID: 33165
+	// Token: 0x040081B1 RID: 33201
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float m_OutroStartTime;
 
-	// Token: 0x0400818E RID: 33166
+	// Token: 0x040081B2 RID: 33202
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool m_LoadingNextLevel;

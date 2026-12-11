@@ -2,10 +2,10 @@
 using System.Globalization;
 using UnityEngine;
 
-// Token: 0x02000B05 RID: 2821
+// Token: 0x02000B07 RID: 2823
 public class EntitySpawnerClass
 {
-	// Token: 0x06005390 RID: 21392 RVA: 0x00201C14 File Offset: 0x001FFE14
+	// Token: 0x060053B3 RID: 21427 RVA: 0x0020272C File Offset: 0x0020092C
 	public void Init()
 	{
 		if (!this.Properties.Values.ContainsKey(EntitySpawnerClass.PropEntityGroupName))
@@ -103,120 +103,120 @@ public class EntitySpawnerClass
 		}
 	}
 
-	// Token: 0x06005391 RID: 21393 RVA: 0x00202090 File Offset: 0x00200290
+	// Token: 0x060053B4 RID: 21428 RVA: 0x00202BA8 File Offset: 0x00200DA8
 	public static void Cleanup()
 	{
 		EntitySpawnerClass.list.Clear();
 	}
 
-	// Token: 0x0400415A RID: 16730
+	// Token: 0x0400416E RID: 16750
 	public static string PropStartSound = "StartSound";
 
-	// Token: 0x0400415B RID: 16731
+	// Token: 0x0400416F RID: 16751
 	public static string PropStartText = "StartText";
 
-	// Token: 0x0400415C RID: 16732
+	// Token: 0x04004170 RID: 16752
 	public static string PropEntityGroupName = "EntityGroupName";
 
-	// Token: 0x0400415D RID: 16733
+	// Token: 0x04004171 RID: 16753
 	public static string PropTime = "Time";
 
-	// Token: 0x0400415E RID: 16734
+	// Token: 0x04004172 RID: 16754
 	public static string PropDelayBetweenSpawns = "DelayBetweenSpawns";
 
-	// Token: 0x0400415F RID: 16735
+	// Token: 0x04004173 RID: 16755
 	public static string PropTotalAlive = "TotalAlive";
 
-	// Token: 0x04004160 RID: 16736
+	// Token: 0x04004174 RID: 16756
 	public static string PropTotalPerWave = "TotalPerWave";
 
-	// Token: 0x04004161 RID: 16737
+	// Token: 0x04004175 RID: 16757
 	public static string PropDelayToNextWave = "DelayToNextWave";
 
-	// Token: 0x04004162 RID: 16738
+	// Token: 0x04004176 RID: 16758
 	public static string PropAttackPlayerAtOnce = "AttackPlayerAtOnce";
 
-	// Token: 0x04004163 RID: 16739
+	// Token: 0x04004177 RID: 16759
 	public static string PropNumberOfWaves = "NumberOfWaves";
 
-	// Token: 0x04004164 RID: 16740
+	// Token: 0x04004178 RID: 16760
 	public static string PropTerritorial = "Territorial";
 
-	// Token: 0x04004165 RID: 16741
+	// Token: 0x04004179 RID: 16761
 	public static string PropTerritorialRange = "TerritorialRange";
 
-	// Token: 0x04004166 RID: 16742
+	// Token: 0x0400417A RID: 16762
 	public static string PropSpawnOnGround = "SpawnOnGround";
 
-	// Token: 0x04004167 RID: 16743
+	// Token: 0x0400417B RID: 16763
 	public static string PropIgnoreTrigger = "IgnoreTrigger";
 
-	// Token: 0x04004168 RID: 16744
+	// Token: 0x0400417C RID: 16764
 	public static string PropResetToday = "ResetToday";
 
-	// Token: 0x04004169 RID: 16745
+	// Token: 0x0400417D RID: 16765
 	public static string PropDaysToRespawnIfPlayerLeft = "DaysToRespawnIfPlayerLeft";
 
-	// Token: 0x0400416A RID: 16746
+	// Token: 0x0400417E RID: 16766
 	public static DictionarySave<string, EntitySpawnerClassForDay> list = new DictionarySave<string, EntitySpawnerClassForDay>();
 
-	// Token: 0x0400416B RID: 16747
+	// Token: 0x0400417F RID: 16767
 	public static EntitySpawnerClass DefaultClassName;
 
-	// Token: 0x0400416C RID: 16748
+	// Token: 0x04004180 RID: 16768
 	public DynamicProperties Properties = new DynamicProperties();
 
-	// Token: 0x0400416D RID: 16749
+	// Token: 0x04004181 RID: 16769
 	public string name;
 
-	// Token: 0x0400416E RID: 16750
+	// Token: 0x04004182 RID: 16770
 	public string entityGroupName;
 
-	// Token: 0x0400416F RID: 16751
+	// Token: 0x04004183 RID: 16771
 	public EDaytime spawnAtTimeOfDay;
 
-	// Token: 0x04004170 RID: 16752
+	// Token: 0x04004184 RID: 16772
 	public float delayBetweenSpawns;
 
-	// Token: 0x04004171 RID: 16753
+	// Token: 0x04004185 RID: 16773
 	public int totalAlive;
 
-	// Token: 0x04004172 RID: 16754
+	// Token: 0x04004186 RID: 16774
 	public float delayToNextWave;
 
-	// Token: 0x04004173 RID: 16755
+	// Token: 0x04004187 RID: 16775
 	public int totalPerWaveMin;
 
-	// Token: 0x04004174 RID: 16756
+	// Token: 0x04004188 RID: 16776
 	public int totalPerWaveMax;
 
-	// Token: 0x04004175 RID: 16757
+	// Token: 0x04004189 RID: 16777
 	public int numberOfWaves;
 
-	// Token: 0x04004176 RID: 16758
+	// Token: 0x0400418A RID: 16778
 	public bool bAttackPlayerImmediately;
 
-	// Token: 0x04004177 RID: 16759
+	// Token: 0x0400418B RID: 16779
 	public bool bSpawnOnGround;
 
-	// Token: 0x04004178 RID: 16760
+	// Token: 0x0400418C RID: 16780
 	public bool bIgnoreTrigger;
 
-	// Token: 0x04004179 RID: 16761
+	// Token: 0x0400418D RID: 16781
 	public bool bTerritorial;
 
-	// Token: 0x0400417A RID: 16762
+	// Token: 0x0400418E RID: 16782
 	public int territorialRange;
 
-	// Token: 0x0400417B RID: 16763
+	// Token: 0x0400418F RID: 16783
 	public bool bPropResetToday;
 
-	// Token: 0x0400417C RID: 16764
+	// Token: 0x04004190 RID: 16784
 	public int daysToRespawnIfPlayerLeft;
 
-	// Token: 0x0400417D RID: 16765
+	// Token: 0x04004191 RID: 16785
 	public string startSound;
 
-	// Token: 0x0400417E RID: 16766
+	// Token: 0x04004192 RID: 16786
 	public string startText;
 }

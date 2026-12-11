@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020008D2 RID: 2258
+// Token: 0x020008D3 RID: 2259
 public class CollisionParticleController
 {
-	// Token: 0x060040B1 RID: 16561 RVA: 0x00197139 File Offset: 0x00195339
+	// Token: 0x060040D0 RID: 16592 RVA: 0x00197A35 File Offset: 0x00195C35
 	public void Init(int _entityId, string _colliderSurfaceCategory, string _collisionSurfaceCategory, int _layerMask)
 	{
 		this.entityId = _entityId;
@@ -14,7 +14,7 @@ public class CollisionParticleController
 		this.Reset();
 	}
 
-	// Token: 0x060040B2 RID: 16562 RVA: 0x00197174 File Offset: 0x00195374
+	// Token: 0x060040D1 RID: 16593 RVA: 0x00197A70 File Offset: 0x00195C70
 	public void CheckCollision(Vector3 worldPos, Vector3 direction, float distance, int originEntityId = -1)
 	{
 		if (this.hasHit)
@@ -31,29 +31,29 @@ public class CollisionParticleController
 		}
 	}
 
-	// Token: 0x060040B3 RID: 16563 RVA: 0x00197229 File Offset: 0x00195429
+	// Token: 0x060040D2 RID: 16594 RVA: 0x00197B25 File Offset: 0x00195D25
 	public void Reset()
 	{
 		this.hasHit = false;
 	}
 
-	// Token: 0x040034D9 RID: 13529
+	// Token: 0x040034EB RID: 13547
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hasHit;
 
-	// Token: 0x040034DA RID: 13530
+	// Token: 0x040034EC RID: 13548
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int entityId;
 
-	// Token: 0x040034DB RID: 13531
+	// Token: 0x040034ED RID: 13549
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string particleEffectName;
 
-	// Token: 0x040034DC RID: 13532
+	// Token: 0x040034EE RID: 13550
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string soundName;
 
-	// Token: 0x040034DD RID: 13533
+	// Token: 0x040034EF RID: 13551
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int layerMask;
 }

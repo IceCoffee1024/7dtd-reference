@@ -1,10 +1,10 @@
 ﻿using System;
 
-// Token: 0x02000908 RID: 2312
+// Token: 0x02000909 RID: 2313
 public class PersistentPlayerName
 {
-	// Token: 0x17000721 RID: 1825
-	// (get) Token: 0x0600425F RID: 16991 RVA: 0x001A1837 File Offset: 0x0019FA37
+	// Token: 0x17000720 RID: 1824
+	// (get) Token: 0x0600427E RID: 17022 RVA: 0x001A2133 File Offset: 0x001A0333
 	public AuthoredText AuthoredName
 	{
 		get
@@ -13,8 +13,8 @@ public class PersistentPlayerName
 		}
 	}
 
-	// Token: 0x17000722 RID: 1826
-	// (get) Token: 0x06004260 RID: 16992 RVA: 0x001A1840 File Offset: 0x0019FA40
+	// Token: 0x17000721 RID: 1825
+	// (get) Token: 0x0600427F RID: 17023 RVA: 0x001A213C File Offset: 0x001A033C
 	public string DisplayName
 	{
 		get
@@ -36,8 +36,8 @@ public class PersistentPlayerName
 		}
 	}
 
-	// Token: 0x17000723 RID: 1827
-	// (get) Token: 0x06004261 RID: 16993 RVA: 0x001A192C File Offset: 0x0019FB2C
+	// Token: 0x17000722 RID: 1826
+	// (get) Token: 0x06004280 RID: 17024 RVA: 0x001A2228 File Offset: 0x001A0428
 	public string SafeDisplayName
 	{
 		get
@@ -59,14 +59,14 @@ public class PersistentPlayerName
 		}
 	}
 
-	// Token: 0x06004262 RID: 16994 RVA: 0x001A19A8 File Offset: 0x0019FBA8
+	// Token: 0x06004281 RID: 17025 RVA: 0x001A22A4 File Offset: 0x001A04A4
 	public PersistentPlayerName(AuthoredText name)
 	{
 		this.playerName = name;
 		GeneratedTextManager.PrefilterText(name, GeneratedTextManager.TextFilteringMode.FilterOtherPlatforms);
 	}
 
-	// Token: 0x06004263 RID: 16995 RVA: 0x001A19BE File Offset: 0x0019FBBE
+	// Token: 0x06004282 RID: 17026 RVA: 0x001A22BA File Offset: 0x001A04BA
 	public void Update(string name, PlatformUserIdentifierAbs author)
 	{
 		this.cachedDisplayName = null;
@@ -76,7 +76,7 @@ public class PersistentPlayerName
 		GameManager.Instance.persistentPlayers.FixNameCollisions(name);
 	}
 
-	// Token: 0x06004264 RID: 16996 RVA: 0x001A19F8 File Offset: 0x0019FBF8
+	// Token: 0x06004283 RID: 17027 RVA: 0x001A22F4 File Offset: 0x001A04F4
 	public void Update(AuthoredText name)
 	{
 		if (this.playerName != name)
@@ -89,21 +89,21 @@ public class PersistentPlayerName
 		}
 	}
 
-	// Token: 0x06004265 RID: 16997 RVA: 0x001A1A44 File Offset: 0x0019FC44
+	// Token: 0x06004284 RID: 17028 RVA: 0x001A2340 File Offset: 0x001A0540
 	public void SetCollisionSuffix(int suffix)
 	{
 		this.nameSuffix = suffix;
 	}
 
-	// Token: 0x040035F6 RID: 13814
+	// Token: 0x04003608 RID: 13832
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AuthoredText playerName;
 
-	// Token: 0x040035F7 RID: 13815
+	// Token: 0x04003609 RID: 13833
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string cachedDisplayName;
 
-	// Token: 0x040035F8 RID: 13816
+	// Token: 0x0400360A RID: 13834
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int nameSuffix;
 }

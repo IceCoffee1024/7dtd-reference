@@ -2,11 +2,11 @@
 using System.Xml.Linq;
 using UnityEngine.Scripting;
 
-// Token: 0x020006FF RID: 1791
+// Token: 0x020006FE RID: 1790
 [Preserve]
 public class MinEventActionCallGameEvent : MinEventActionTargetedBase
 {
-	// Token: 0x060036FE RID: 14078 RVA: 0x0016A5F0 File Offset: 0x001687F0
+	// Token: 0x06003716 RID: 14102 RVA: 0x0016ABEC File Offset: 0x00168DEC
 	public override void Execute(MinEventParams _params)
 	{
 		if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer || this.allowClientCall)
@@ -21,7 +21,7 @@ public class MinEventActionCallGameEvent : MinEventActionTargetedBase
 		}
 	}
 
-	// Token: 0x060036FF RID: 14079 RVA: 0x0016A678 File Offset: 0x00168878
+	// Token: 0x06003717 RID: 14103 RVA: 0x0016AC74 File Offset: 0x00168E74
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -50,15 +50,15 @@ public class MinEventActionCallGameEvent : MinEventActionTargetedBase
 		return flag;
 	}
 
-	// Token: 0x04002C33 RID: 11315
+	// Token: 0x04002C3E RID: 11326
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string eventName = "";
 
-	// Token: 0x04002C34 RID: 11316
+	// Token: 0x04002C3F RID: 11327
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string sequenceLink = "";
 
-	// Token: 0x04002C35 RID: 11317
+	// Token: 0x04002C40 RID: 11328
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool allowClientCall;
 }

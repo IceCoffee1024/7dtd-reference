@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000EDA RID: 3802
+// Token: 0x02000EDC RID: 3804
 [Preserve]
 public class XUiC_AssembleWindow : XUiController
 {
-	// Token: 0x0600761B RID: 30235 RVA: 0x002C90B3 File Offset: 0x002C72B3
+	// Token: 0x06007640 RID: 30272 RVA: 0x002CA683 File Offset: 0x002C8883
 	public override void Init()
 	{
 		base.Init();
@@ -17,9 +17,9 @@ public class XUiC_AssembleWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000E05 RID: 3589
-	// (get) Token: 0x0600761C RID: 30236 RVA: 0x002C90EB File Offset: 0x002C72EB
-	// (set) Token: 0x0600761D RID: 30237 RVA: 0x002C90F4 File Offset: 0x002C72F4
+	// Token: 0x17000E07 RID: 3591
+	// (get) Token: 0x06007641 RID: 30273 RVA: 0x002CA6BB File Offset: 0x002C88BB
+	// (set) Token: 0x06007642 RID: 30274 RVA: 0x002CA6C4 File Offset: 0x002C88C4
 	public virtual ItemStack ItemStack
 	{
 		get
@@ -42,14 +42,14 @@ public class XUiC_AssembleWindow : XUiController
 		}
 	}
 
-	// Token: 0x0600761E RID: 30238 RVA: 0x002C9155 File Offset: 0x002C7355
+	// Token: 0x06007643 RID: 30275 RVA: 0x002CA725 File Offset: 0x002C8925
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnComplete_OnPress(XUiController _sender, int _mouseButton)
 	{
 		this.xui.playerUI.windowManager.CloseAllOpenModalWindows(null, false);
 	}
 
-	// Token: 0x0600761F RID: 30239 RVA: 0x002C9170 File Offset: 0x002C7370
+	// Token: 0x06007644 RID: 30276 RVA: 0x002CA740 File Offset: 0x002C8940
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -261,7 +261,7 @@ public class XUiC_AssembleWindow : XUiController
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x06007620 RID: 30240 RVA: 0x002C9738 File Offset: 0x002C7938
+	// Token: 0x06007645 RID: 30277 RVA: 0x002CAD08 File Offset: 0x002C8F08
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string GetStatTitle(int index)
 	{
@@ -276,7 +276,7 @@ public class XUiC_AssembleWindow : XUiController
 		return UIDisplayInfoManager.Current.GetLocalizedName(this.itemDisplayEntry.DisplayStats[index].StatType);
 	}
 
-	// Token: 0x06007621 RID: 30241 RVA: 0x002C97B8 File Offset: 0x002C79B8
+	// Token: 0x06007646 RID: 30278 RVA: 0x002CAD88 File Offset: 0x002C8F88
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string GetStatValue(int index)
 	{
@@ -288,7 +288,7 @@ public class XUiC_AssembleWindow : XUiController
 		return XUiM_ItemStack.GetStatItemValueTextWithModInfo(this.itemStack, this.xui.playerUI.entityPlayer, displayInfoEntry);
 	}
 
-	// Token: 0x06007622 RID: 30242 RVA: 0x002C9814 File Offset: 0x002C7A14
+	// Token: 0x06007647 RID: 30279 RVA: 0x002CADE4 File Offset: 0x002C8FE4
 	public override void Update(float _dt)
 	{
 		if (GameManager.Instance == null && GameManager.Instance.World == null)
@@ -303,41 +303,41 @@ public class XUiC_AssembleWindow : XUiController
 		base.Update(_dt);
 	}
 
-	// Token: 0x06007623 RID: 30243 RVA: 0x002C984C File Offset: 0x002C7A4C
+	// Token: 0x06007648 RID: 30280 RVA: 0x002CAE1C File Offset: 0x002C901C
 	public virtual void OnChanged()
 	{
 		XUiC_AssembleWindowGroup.GetWindowGroup(this.xui).ItemStack = this.ItemStack;
 	}
 
-	// Token: 0x0400579B RID: 22427
+	// Token: 0x040057B0 RID: 22448
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemStack itemStack = ItemStack.Empty;
 
-	// Token: 0x0400579C RID: 22428
+	// Token: 0x040057B1 RID: 22449
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemClass itemClass;
 
-	// Token: 0x0400579D RID: 22429
+	// Token: 0x040057B2 RID: 22450
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController btnComplete;
 
-	// Token: 0x0400579E RID: 22430
+	// Token: 0x040057B3 RID: 22451
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor qualitycolorFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x0400579F RID: 22431
+	// Token: 0x040057B4 RID: 22452
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterFloat qualityfillFormatter = new CachedStringFormatterFloat(null);
 
-	// Token: 0x040057A0 RID: 22432
+	// Token: 0x040057B5 RID: 22453
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt qualityFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x040057A1 RID: 22433
+	// Token: 0x040057B6 RID: 22454
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor itemicontintcolorFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x040057A2 RID: 22434
+	// Token: 0x040057B7 RID: 22455
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemDisplayEntry itemDisplayEntry;
 }

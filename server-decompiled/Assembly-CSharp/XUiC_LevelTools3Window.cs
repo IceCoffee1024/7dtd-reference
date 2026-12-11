@@ -4,11 +4,11 @@ using PrefabVolumes;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F84 RID: 3972
+// Token: 0x02000F86 RID: 3974
 [Preserve]
 public class XUiC_LevelTools3Window : XUiController
 {
-	// Token: 0x06007C96 RID: 31894 RVA: 0x002F34DC File Offset: 0x002F16DC
+	// Token: 0x06007CBC RID: 31932 RVA: 0x002F4CD4 File Offset: 0x002F2ED4
 	public override void Init()
 	{
 		base.Init();
@@ -51,7 +51,7 @@ public class XUiC_LevelTools3Window : XUiController
 		}
 	}
 
-	// Token: 0x06007C97 RID: 31895 RVA: 0x002F365C File Offset: 0x002F185C
+	// Token: 0x06007CBD RID: 31933 RVA: 0x002F4E54 File Offset: 0x002F3054
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -69,7 +69,7 @@ public class XUiC_LevelTools3Window : XUiController
 		this.toggleVolumesConfirmDelete.Value = !GamePrefs.GetBool(EnumGamePrefs.OptionsPoiVolumesSkipDeleteConfirmation);
 	}
 
-	// Token: 0x06007C98 RID: 31896 RVA: 0x002F3700 File Offset: 0x002F1900
+	// Token: 0x06007CBE RID: 31934 RVA: 0x002F4EF8 File Offset: 0x002F30F8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool volumeTypeByName(string _name, out XUiC_LevelTools3Window.VolumeTypeDefinition _result)
 	{
@@ -77,7 +77,7 @@ public class XUiC_LevelTools3Window : XUiController
 		return _result != null;
 	}
 
-	// Token: 0x06007C99 RID: 31897 RVA: 0x002F3738 File Offset: 0x002F1938
+	// Token: 0x06007CBF RID: 31935 RVA: 0x002F4F30 File Offset: 0x002F3130
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnVolumesCreateOnOnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -91,7 +91,7 @@ public class XUiC_LevelTools3Window : XUiController
 		XUiC_LevelTools3Window.addVolume(volumeTypeDefinition.VolumeType);
 	}
 
-	// Token: 0x06007C9A RID: 31898 RVA: 0x002F3780 File Offset: 0x002F1980
+	// Token: 0x06007CC0 RID: 31936 RVA: 0x002F4F78 File Offset: 0x002F3178
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnVolumesCreateFromSelectionOnOnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -105,7 +105,7 @@ public class XUiC_LevelTools3Window : XUiController
 		XUiC_LevelTools3Window.addVolumeFromSelection(volumeTypeDefinition.VolumeType);
 	}
 
-	// Token: 0x06007C9B RID: 31899 RVA: 0x002F37C8 File Offset: 0x002F19C8
+	// Token: 0x06007CC1 RID: 31937 RVA: 0x002F4FC0 File Offset: 0x002F31C0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ToggleVolumesShowOnOnValueChanged(XUiC_ToggleButton _sender, bool _newValue)
 	{
@@ -120,7 +120,7 @@ public class XUiC_LevelTools3Window : XUiController
 		selectionCategory.SetVisible(!selectionCategory.IsVisible());
 	}
 
-	// Token: 0x06007C9C RID: 31900 RVA: 0x002F3818 File Offset: 0x002F1A18
+	// Token: 0x06007CC2 RID: 31938 RVA: 0x002F5010 File Offset: 0x002F3210
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool cloneableVolumeSelection(out PrefabVolumeAbs _existingVolume, out int _prefabInstanceId, out int _volumeId)
 	{
@@ -146,7 +146,7 @@ public class XUiC_LevelTools3Window : XUiController
 		return true;
 	}
 
-	// Token: 0x06007C9D RID: 31901 RVA: 0x002F3874 File Offset: 0x002F1A74
+	// Token: 0x06007CC3 RID: 31939 RVA: 0x002F506C File Offset: 0x002F326C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnVolumesDupeOnOnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -160,14 +160,14 @@ public class XUiC_LevelTools3Window : XUiController
 		PrefabVolumeManager.Instance.CloneVolumeServer(prefabVolumeAbs.VolumeType, num, num2, new Vector3i(0, prefabVolumeAbs.size.y + 1, 0));
 	}
 
-	// Token: 0x06007C9E RID: 31902 RVA: 0x002F38B6 File Offset: 0x002F1AB6
+	// Token: 0x06007CC4 RID: 31940 RVA: 0x002F50AE File Offset: 0x002F32AE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ToggleVolumesConfirmDeleteOnValueChanged(XUiC_ToggleButton _sender, bool _newValue)
 	{
 		GamePrefs.Set(EnumGamePrefs.OptionsPoiVolumesSkipDeleteConfirmation, !_newValue);
 	}
 
-	// Token: 0x06007C9F RID: 31903 RVA: 0x002F38C8 File Offset: 0x002F1AC8
+	// Token: 0x06007CC5 RID: 31941 RVA: 0x002F50C0 File Offset: 0x002F32C0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void addVolume(PrefabVolumeAbs.EVolumeType _volumeType)
 	{
@@ -181,7 +181,7 @@ public class XUiC_LevelTools3Window : XUiController
 		PrefabVolumeManager.Instance.AddVolumeServer(_volumeType, vector3i2, vector3i);
 	}
 
-	// Token: 0x06007CA0 RID: 31904 RVA: 0x002F3930 File Offset: 0x002F1B30
+	// Token: 0x06007CC6 RID: 31942 RVA: 0x002F5128 File Offset: 0x002F3328
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void addVolumeFromSelection(PrefabVolumeAbs.EVolumeType _volumeType)
 	{
@@ -193,7 +193,7 @@ public class XUiC_LevelTools3Window : XUiController
 		PrefabVolumeManager.Instance.AddVolumeServer(_volumeType, instance.SelectionMin, instance.SelectionSize);
 	}
 
-	// Token: 0x06007CA1 RID: 31905 RVA: 0x002F3968 File Offset: 0x002F1B68
+	// Token: 0x06007CC7 RID: 31943 RVA: 0x002F5160 File Offset: 0x002F3360
 	public static Vector3 getRaycastHitPoint(float _maxDistance = 100f, float _offsetUp = 0f)
 	{
 		Camera finalCamera = GameManager.Instance.World.GetPrimaryPlayer().finalCamera;
@@ -209,10 +209,10 @@ public class XUiC_LevelTools3Window : XUiController
 		return Vector3.zero;
 	}
 
-	// Token: 0x04005C40 RID: 23616
+	// Token: 0x04005C55 RID: 23637
 	public static string ID = "";
 
-	// Token: 0x04005C41 RID: 23617
+	// Token: 0x04005C56 RID: 23638
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<XUiC_LevelTools3Window.VolumeTypeDefinition> volumeTypeDefinitions = new List<XUiC_LevelTools3Window.VolumeTypeDefinition>
 	{
@@ -223,45 +223,45 @@ public class XUiC_LevelTools3Window : XUiController
 		new XUiC_LevelTools3Window.VolumeTypeDefinition("WallVolume", PrefabVolumeAbs.EVolumeType.Wall)
 	};
 
-	// Token: 0x04005C42 RID: 23618
+	// Token: 0x04005C57 RID: 23639
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_CategoryList volumeTypeSelector;
 
-	// Token: 0x04005C43 RID: 23619
+	// Token: 0x04005C58 RID: 23640
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SimpleButton btnVolumesCreate;
 
-	// Token: 0x04005C44 RID: 23620
+	// Token: 0x04005C59 RID: 23641
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SimpleButton btnVolumesCreateFromSelection;
 
-	// Token: 0x04005C45 RID: 23621
+	// Token: 0x04005C5A RID: 23642
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ToggleButton toggleVolumesShow;
 
-	// Token: 0x04005C46 RID: 23622
+	// Token: 0x04005C5B RID: 23643
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SimpleButton btnVolumesDupe;
 
-	// Token: 0x04005C47 RID: 23623
+	// Token: 0x04005C5C RID: 23644
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ToggleButton toggleVolumesConfirmDelete;
 
-	// Token: 0x02000F85 RID: 3973
+	// Token: 0x02000F87 RID: 3975
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class VolumeTypeDefinition
 	{
-		// Token: 0x06007CA4 RID: 31908 RVA: 0x002F3ADB File Offset: 0x002F1CDB
+		// Token: 0x06007CCA RID: 31946 RVA: 0x002F52D3 File Offset: 0x002F34D3
 		public VolumeTypeDefinition(string _selectionCategoryName, PrefabVolumeAbs.EVolumeType _volumeType)
 		{
 			this.SelectionCategory = SelectionBoxManager.Instance.GetCategory(_selectionCategoryName);
 			this.VolumeType = _volumeType;
 		}
 
-		// Token: 0x04005C48 RID: 23624
+		// Token: 0x04005C5D RID: 23645
 		public readonly SelectionCategory SelectionCategory;
 
-		// Token: 0x04005C49 RID: 23625
+		// Token: 0x04005C5E RID: 23646
 		public readonly PrefabVolumeAbs.EVolumeType VolumeType;
 	}
 }

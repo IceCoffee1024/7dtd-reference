@@ -2,10 +2,10 @@
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
-// Token: 0x020013DC RID: 5084
+// Token: 0x020013E1 RID: 5089
 public static class BlockFaceFlags
 {
-	// Token: 0x06009FA4 RID: 40868 RVA: 0x003C46C8 File Offset: 0x003C28C8
+	// Token: 0x06009FDD RID: 40925 RVA: 0x003C6C18 File Offset: 0x003C4E18
 	[PublicizedFrom(EAccessModifier.Private)]
 	static BlockFaceFlags()
 	{
@@ -18,7 +18,7 @@ public static class BlockFaceFlags
 		}
 	}
 
-	// Token: 0x06009FA5 RID: 40869 RVA: 0x003C4740 File Offset: 0x003C2940
+	// Token: 0x06009FDE RID: 40926 RVA: 0x003C6C90 File Offset: 0x003C4E90
 	public static BlockFaceFlag RotateFlags(BlockFaceFlag mask, byte blockRotation)
 	{
 		if (mask == BlockFaceFlag.None || mask == BlockFaceFlag.All || blockRotation > 23)
@@ -46,7 +46,7 @@ public static class BlockFaceFlags
 		return (BlockFaceFlag)num;
 	}
 
-	// Token: 0x06009FA6 RID: 40870 RVA: 0x003C47A2 File Offset: 0x003C29A2
+	// Token: 0x06009FDF RID: 40927 RVA: 0x003C6CF2 File Offset: 0x003C4EF2
 	public static BlockFace ToBlockFace(BlockFaceFlag flags)
 	{
 		if ((flags & BlockFaceFlag.Top) != BlockFaceFlag.None)
@@ -76,7 +76,7 @@ public static class BlockFaceFlags
 		return BlockFace.None;
 	}
 
-	// Token: 0x06009FA7 RID: 40871 RVA: 0x003C47D5 File Offset: 0x003C29D5
+	// Token: 0x06009FE0 RID: 40928 RVA: 0x003C6D25 File Offset: 0x003C4F25
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static BlockFaceFlag FromBlockFace(BlockFace face)
 	{
@@ -87,7 +87,7 @@ public static class BlockFaceFlags
 		return (BlockFaceFlag)(1 << (int)face);
 	}
 
-	// Token: 0x06009FA8 RID: 40872 RVA: 0x003C47E7 File Offset: 0x003C29E7
+	// Token: 0x06009FE1 RID: 40929 RVA: 0x003C6D37 File Offset: 0x003C4F37
 	public static BlockFace OppositeFace(BlockFace face)
 	{
 		switch (face)
@@ -109,7 +109,7 @@ public static class BlockFaceFlags
 		}
 	}
 
-	// Token: 0x06009FA9 RID: 40873 RVA: 0x003C481C File Offset: 0x003C2A1C
+	// Token: 0x06009FE2 RID: 40930 RVA: 0x003C6D6C File Offset: 0x003C4F6C
 	public static BlockFace NearestFaceForDirection(Vector3 direction, float dotTolerance = 0.8f)
 	{
 		float num = -2f;
@@ -130,7 +130,7 @@ public static class BlockFaceFlags
 		return blockFace;
 	}
 
-	// Token: 0x06009FAA RID: 40874 RVA: 0x003C4864 File Offset: 0x003C2A64
+	// Token: 0x06009FE3 RID: 40931 RVA: 0x003C6DB4 File Offset: 0x003C4FB4
 	public static Vector3 OffsetForFace(BlockFace face)
 	{
 		switch (face)
@@ -152,7 +152,7 @@ public static class BlockFaceFlags
 		}
 	}
 
-	// Token: 0x06009FAB RID: 40875 RVA: 0x003C48BC File Offset: 0x003C2ABC
+	// Token: 0x06009FE4 RID: 40932 RVA: 0x003C6E0C File Offset: 0x003C500C
 	public static Vector3i OffsetIForFace(BlockFace face)
 	{
 		switch (face)
@@ -174,13 +174,13 @@ public static class BlockFaceFlags
 		}
 	}
 
-	// Token: 0x06009FAC RID: 40876 RVA: 0x003C4912 File Offset: 0x003C2B12
+	// Token: 0x06009FE5 RID: 40933 RVA: 0x003C6E62 File Offset: 0x003C5062
 	public static BlockFaceFlag OppositeFaceFlag(BlockFace face)
 	{
 		return BlockFaceFlags.FromBlockFace(BlockFaceFlags.OppositeFace(face));
 	}
 
-	// Token: 0x06009FAD RID: 40877 RVA: 0x003C491F File Offset: 0x003C2B1F
+	// Token: 0x06009FE6 RID: 40934 RVA: 0x003C6E6F File Offset: 0x003C506F
 	public static float YawForDirection(BlockFace face)
 	{
 		switch (face)
@@ -196,7 +196,7 @@ public static class BlockFaceFlags
 		}
 	}
 
-	// Token: 0x06009FAE RID: 40878 RVA: 0x003C4950 File Offset: 0x003C2B50
+	// Token: 0x06009FE7 RID: 40935 RVA: 0x003C6EA0 File Offset: 0x003C50A0
 	public static BlockFaceFlag FrontSidesFromPosition(Vector3i blockPos, Vector3 entityPos)
 	{
 		BlockFaceFlag blockFaceFlag = BlockFaceFlag.None;
@@ -227,7 +227,7 @@ public static class BlockFaceFlags
 		return blockFaceFlag;
 	}
 
-	// Token: 0x06009FAF RID: 40879 RVA: 0x003C49DC File Offset: 0x003C2BDC
+	// Token: 0x06009FE8 RID: 40936 RVA: 0x003C6F2C File Offset: 0x003C512C
 	public static string SerializeFaceFlags(BlockFaceFlag coverFaceMask)
 	{
 		string text = string.Empty;
@@ -244,11 +244,11 @@ public static class BlockFaceFlags
 		return text;
 	}
 
-	// Token: 0x040078FD RID: 30973
+	// Token: 0x04007921 RID: 31009
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly int[] faceRotShiftValues = new int[144];
 
-	// Token: 0x040078FE RID: 30974
+	// Token: 0x04007922 RID: 31010
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly BlockFaceFlag[] cubeSideFaceFlags = new BlockFaceFlag[]
 	{
@@ -260,7 +260,7 @@ public static class BlockFaceFlags
 		BlockFaceFlag.East
 	};
 
-	// Token: 0x040078FF RID: 30975
+	// Token: 0x04007923 RID: 31011
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly char[] cubeSideFaceChars = new char[] { 'T', 'B', 'N', 'W', 'S', 'E' };
 }

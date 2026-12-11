@@ -1,35 +1,35 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02000C66 RID: 3174
+// Token: 0x02000C67 RID: 3175
 public abstract class TerrainGeneratorWithBiomeResource : ITerrainGenerator
 {
-	// Token: 0x06005FFA RID: 24570 RVA: 0x0026175F File Offset: 0x0025F95F
+	// Token: 0x0600601B RID: 24603 RVA: 0x00262AE3 File Offset: 0x00260CE3
 	public virtual void Init(World _world, IBiomeProvider _biomeProvider, int _seed)
 	{
 		this.biomeProvider = _biomeProvider;
 		this.perlinNoise = new PerlinNoise(_seed);
 	}
 
-	// Token: 0x06005FFB RID: 24571
+	// Token: 0x0600601C RID: 24604
 	public abstract byte GetTerrainHeightByteAt(int _xWorld, int _zWorld);
 
-	// Token: 0x06005FFC RID: 24572 RVA: 0x0003D372 File Offset: 0x0003B572
+	// Token: 0x0600601D RID: 24605 RVA: 0x0003D30A File Offset: 0x0003B50A
 	public virtual float GetTerrainHeightAt(int x, int z)
 	{
 		return 0f;
 	}
 
-	// Token: 0x06005FFD RID: 24573 RVA: 0x00108406 File Offset: 0x00106606
+	// Token: 0x0600601E RID: 24606 RVA: 0x00108586 File Offset: 0x00106786
 	public virtual Vector3 GetTerrainNormalAt(int _xWorld, int _zWorld, BiomeDefinition _bd, float _biomeIntensity)
 	{
 		return Vector3.up;
 	}
 
-	// Token: 0x06005FFE RID: 24574
+	// Token: 0x0600601F RID: 24607
 	public abstract sbyte GetDensityAt(int _xWorld, int _yWorld, int _zWorld, BiomeDefinition _bd, float _biomeIntensity);
 
-	// Token: 0x06005FFF RID: 24575 RVA: 0x00261774 File Offset: 0x0025F974
+	// Token: 0x06006020 RID: 24608 RVA: 0x00262AF8 File Offset: 0x00260CF8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void fillDensityInBlock(Chunk _chunk, int _x, int _y, int _z, BlockValue _bv)
 	{
@@ -37,13 +37,13 @@ public abstract class TerrainGeneratorWithBiomeResource : ITerrainGenerator
 		_chunk.SetDensity(_x, _y, _z, b);
 	}
 
-	// Token: 0x06006000 RID: 24576 RVA: 0x002617AC File Offset: 0x0025F9AC
+	// Token: 0x06006021 RID: 24609 RVA: 0x00262B30 File Offset: 0x00260D30
 	public virtual void GenerateTerrain(World _world, Chunk _chunk, GameRandom _random)
 	{
 		this.GenerateTerrain(_world, _chunk, _random, Vector3i.zero, Vector3i.zero, false, false);
 	}
 
-	// Token: 0x06006001 RID: 24577 RVA: 0x002617C4 File Offset: 0x0025F9C4
+	// Token: 0x06006022 RID: 24610 RVA: 0x00262B48 File Offset: 0x00260D48
 	public virtual void GenerateTerrain(World _world, Chunk _chunk, GameRandom _random, Vector3i _areaStart, Vector3i _areaSize, bool _bFillEmptyBlocks, bool _isReset)
 	{
 		int num = 0;
@@ -182,17 +182,17 @@ public abstract class TerrainGeneratorWithBiomeResource : ITerrainGenerator
 		}
 	}
 
-	// Token: 0x06006002 RID: 24578 RVA: 0x0000640C File Offset: 0x0000460C
+	// Token: 0x06006023 RID: 24611 RVA: 0x0000640C File Offset: 0x0000460C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public TerrainGeneratorWithBiomeResource()
 	{
 	}
 
-	// Token: 0x04004B62 RID: 19298
+	// Token: 0x04004B75 RID: 19317
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IBiomeProvider biomeProvider;
 
-	// Token: 0x04004B63 RID: 19299
+	// Token: 0x04004B76 RID: 19318
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PerlinNoise perlinNoise;
 }

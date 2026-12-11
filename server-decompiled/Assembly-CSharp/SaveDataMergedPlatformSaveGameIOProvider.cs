@@ -7,17 +7,17 @@ using System.Text;
 using System.Text.RegularExpressions;
 using Platform;
 
-// Token: 0x02000A42 RID: 2626
+// Token: 0x02000A44 RID: 2628
 public class SaveDataMergedPlatformSaveGameIOProvider : IPlatformSaveGameProvider, IPlatformSaveGameIOProvider
 {
-	// Token: 0x06004EB7 RID: 20151 RVA: 0x001E1A0F File Offset: 0x001DFC0F
+	// Token: 0x06004ED9 RID: 20185 RVA: 0x001E2573 File Offset: 0x001E0773
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void LogInfo(string text)
 	{
 		Log.Out("[SaveDataMergedPlatformSaveGameIOProvider] " + text);
 	}
 
-	// Token: 0x06004EB8 RID: 20152 RVA: 0x001E1A24 File Offset: 0x001DFC24
+	// Token: 0x06004EDA RID: 20186 RVA: 0x001E2588 File Offset: 0x001E0788
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Regex CreateCachedManagedPathRegex()
 	{
@@ -72,7 +72,7 @@ public class SaveDataMergedPlatformSaveGameIOProvider : IPlatformSaveGameProvide
 		return new Regex(stringBuilder.ToString(), RegexOptions.IgnoreCase | RegexOptions.Compiled | RegexOptions.Singleline | RegexOptions.CultureInvariant);
 	}
 
-	// Token: 0x06004EB9 RID: 20153 RVA: 0x001E1C78 File Offset: 0x001DFE78
+	// Token: 0x06004EDB RID: 20187 RVA: 0x001E27DC File Offset: 0x001E09DC
 	public SaveDataMergedPlatformSaveGameIOProvider(IPlatformSaveGameProvider main)
 	{
 		this.m_main = main;
@@ -83,18 +83,18 @@ public class SaveDataMergedPlatformSaveGameIOProvider : IPlatformSaveGameProvide
 		}
 		catch (Exception ex)
 		{
-			Log.Exception(ex);
+			Log.Exception(ex, "Failed to sync save cache", "Engine.SaveData", new SdtdErrorCodes?(SdtdErrorCodes.SaveSyncError));
 		}
 	}
 
-	// Token: 0x06004EBA RID: 20154 RVA: 0x001E1CC0 File Offset: 0x001DFEC0
+	// Token: 0x06004EDC RID: 20188 RVA: 0x001E2838 File Offset: 0x001E0A38
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsCached(SaveDataManagedPath path)
 	{
 		return this.m_cache != null && SaveDataMergedPlatformSaveGameIOProvider.s_cachedManagedPathRegex.IsMatch(path.PathRelativeToRoot);
 	}
 
-	// Token: 0x06004EBB RID: 20155 RVA: 0x001E1CDC File Offset: 0x001DFEDC
+	// Token: 0x06004EDD RID: 20189 RVA: 0x001E2854 File Offset: 0x001E0A54
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IPlatformSaveGameIOProvider GetIOProvider(SaveDataManagedPath path)
 	{
@@ -105,7 +105,7 @@ public class SaveDataMergedPlatformSaveGameIOProvider : IPlatformSaveGameProvide
 		return this.m_cache;
 	}
 
-	// Token: 0x06004EBC RID: 20156 RVA: 0x001E1D04 File Offset: 0x001DFF04
+	// Token: 0x06004EDE RID: 20190 RVA: 0x001E287C File Offset: 0x001E0A7C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SyncParentDirectories(SaveDataManagedPath path)
 	{
@@ -133,7 +133,7 @@ public class SaveDataMergedPlatformSaveGameIOProvider : IPlatformSaveGameProvide
 		this.m_cache.ManagedDirectoryCreateDirectory(saveDataManagedPath);
 	}
 
-	// Token: 0x06004EBD RID: 20157 RVA: 0x001E1D7C File Offset: 0x001DFF7C
+	// Token: 0x06004EDF RID: 20191 RVA: 0x001E28F4 File Offset: 0x001E0AF4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitialSaveCacheSync()
 	{
@@ -151,7 +151,7 @@ public class SaveDataMergedPlatformSaveGameIOProvider : IPlatformSaveGameProvide
 		}
 	}
 
-	// Token: 0x06004EBE RID: 20158 RVA: 0x001E1DD4 File Offset: 0x001DFFD4
+	// Token: 0x06004EE0 RID: 20192 RVA: 0x001E294C File Offset: 0x001E0B4C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitEnsureSameCacheUser(MemoryStream buffer)
 	{
@@ -198,7 +198,7 @@ public class SaveDataMergedPlatformSaveGameIOProvider : IPlatformSaveGameProvide
 		this.<InitEnsureSameCacheUser>g__ResetCache|12_0(ref CS$<>8__locals1);
 	}
 
-	// Token: 0x06004EBF RID: 20159 RVA: 0x001E1F94 File Offset: 0x001E0194
+	// Token: 0x06004EE1 RID: 20193 RVA: 0x001E2B0C File Offset: 0x001E0D0C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitMoveToCache(MemoryStream buffer)
 	{
@@ -232,7 +232,7 @@ public class SaveDataMergedPlatformSaveGameIOProvider : IPlatformSaveGameProvide
 		}
 	}
 
-	// Token: 0x06004EC0 RID: 20160 RVA: 0x001E2110 File Offset: 0x001E0310
+	// Token: 0x06004EE2 RID: 20194 RVA: 0x001E2C88 File Offset: 0x001E0E88
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitRemoveInvalidCachedFiles()
 	{
@@ -246,7 +246,7 @@ public class SaveDataMergedPlatformSaveGameIOProvider : IPlatformSaveGameProvide
 		}
 	}
 
-	// Token: 0x06004EC1 RID: 20161 RVA: 0x001E218C File Offset: 0x001E038C
+	// Token: 0x06004EE3 RID: 20195 RVA: 0x001E2D04 File Offset: 0x001E0F04
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitRemoveCachedGeneratedWorlds()
 	{
@@ -265,7 +265,7 @@ public class SaveDataMergedPlatformSaveGameIOProvider : IPlatformSaveGameProvide
 		}
 	}
 
-	// Token: 0x06004EC2 RID: 20162 RVA: 0x001E2224 File Offset: 0x001E0424
+	// Token: 0x06004EE4 RID: 20196 RVA: 0x001E2D9C File Offset: 0x001E0F9C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitRemoveEmptyCacheDirectories()
 	{
@@ -281,8 +281,8 @@ public class SaveDataMergedPlatformSaveGameIOProvider : IPlatformSaveGameProvide
 		}
 	}
 
-	// Token: 0x17000895 RID: 2197
-	// (get) Token: 0x06004EC3 RID: 20163 RVA: 0x001E22E4 File Offset: 0x001E04E4
+	// Token: 0x17000894 RID: 2196
+	// (get) Token: 0x06004EE5 RID: 20197 RVA: 0x001E2E5C File Offset: 0x001E105C
 	public ESaveGameProviderStatus Status
 	{
 		get
@@ -291,8 +291,8 @@ public class SaveDataMergedPlatformSaveGameIOProvider : IPlatformSaveGameProvide
 		}
 	}
 
-	// Token: 0x17000896 RID: 2198
-	// (get) Token: 0x06004EC4 RID: 20164 RVA: 0x000200DA File Offset: 0x0001E2DA
+	// Token: 0x17000895 RID: 2197
+	// (get) Token: 0x06004EE6 RID: 20198 RVA: 0x0001FF22 File Offset: 0x0001E122
 	public IPlatformSaveGameIOProvider Cache
 	{
 		get
@@ -302,8 +302,8 @@ public class SaveDataMergedPlatformSaveGameIOProvider : IPlatformSaveGameProvide
 	}
 
 	// Token: 0x1400007E RID: 126
-	// (add) Token: 0x06004EC5 RID: 20165 RVA: 0x001E22F1 File Offset: 0x001E04F1
-	// (remove) Token: 0x06004EC6 RID: 20166 RVA: 0x001E22FF File Offset: 0x001E04FF
+	// (add) Token: 0x06004EE7 RID: 20199 RVA: 0x001E2E69 File Offset: 0x001E1069
+	// (remove) Token: 0x06004EE8 RID: 20200 RVA: 0x001E2E77 File Offset: 0x001E1077
 	public event Action Initialized
 	{
 		add
@@ -316,74 +316,74 @@ public class SaveDataMergedPlatformSaveGameIOProvider : IPlatformSaveGameProvide
 		}
 	}
 
-	// Token: 0x06004EC7 RID: 20167 RVA: 0x001E230D File Offset: 0x001E050D
+	// Token: 0x06004EE9 RID: 20201 RVA: 0x001E2E85 File Offset: 0x001E1085
 	public void Init(IPlatform _owner)
 	{
 		this.m_main.Init(_owner);
 	}
 
-	// Token: 0x06004EC8 RID: 20168 RVA: 0x001E231B File Offset: 0x001E051B
+	// Token: 0x06004EEA RID: 20202 RVA: 0x001E2E93 File Offset: 0x001E1093
 	public void Destroy()
 	{
 		this.m_main.Destroy();
 	}
 
-	// Token: 0x06004EC9 RID: 20169 RVA: 0x001E2328 File Offset: 0x001E0528
+	// Token: 0x06004EEB RID: 20203 RVA: 0x001E2EA0 File Offset: 0x001E10A0
 	public bool ShouldBackup()
 	{
 		return this.m_main.ShouldBackup();
 	}
 
-	// Token: 0x06004ECA RID: 20170 RVA: 0x001E2335 File Offset: 0x001E0535
+	// Token: 0x06004EEC RID: 20204 RVA: 0x001E2EAD File Offset: 0x001E10AD
 	public bool ShouldCommit()
 	{
 		return this.m_main.ShouldCommit();
 	}
 
-	// Token: 0x06004ECB RID: 20171 RVA: 0x001E2342 File Offset: 0x001E0542
+	// Token: 0x06004EED RID: 20205 RVA: 0x001E2EBA File Offset: 0x001E10BA
 	public double GetCommitProgress()
 	{
 		return this.m_main.GetCommitProgress();
 	}
 
-	// Token: 0x06004ECC RID: 20172 RVA: 0x001E234F File Offset: 0x001E054F
+	// Token: 0x06004EEE RID: 20206 RVA: 0x001E2EC7 File Offset: 0x001E10C7
 	public void Flush(bool waitForFlush)
 	{
 		this.m_main.Flush(waitForFlush);
 	}
 
-	// Token: 0x06004ECD RID: 20173 RVA: 0x001E235D File Offset: 0x001E055D
+	// Token: 0x06004EEF RID: 20207 RVA: 0x001E2ED5 File Offset: 0x001E10D5
 	public bool ShouldLimitSize()
 	{
 		return this.m_main.ShouldLimitSize();
 	}
 
-	// Token: 0x06004ECE RID: 20174 RVA: 0x001E236A File Offset: 0x001E056A
+	// Token: 0x06004EF0 RID: 20208 RVA: 0x001E2EE2 File Offset: 0x001E10E2
 	public void UpdateSizes()
 	{
 		this.m_main.UpdateSizes();
 	}
 
-	// Token: 0x06004ECF RID: 20175 RVA: 0x001E2377 File Offset: 0x001E0577
+	// Token: 0x06004EF1 RID: 20209 RVA: 0x001E2EEF File Offset: 0x001E10EF
 	public SaveDataSizes GetSizes()
 	{
 		return this.m_main.GetSizes();
 	}
 
-	// Token: 0x06004ED0 RID: 20176 RVA: 0x001E2384 File Offset: 0x001E0584
+	// Token: 0x06004EF2 RID: 20210 RVA: 0x001E2EFC File Offset: 0x001E10FC
 	public void ManagedFileRead(SaveDataManagedPath path, Stream dest)
 	{
 		this.GetIOProvider(path).ManagedFileRead(path, dest);
 	}
 
-	// Token: 0x06004ED1 RID: 20177 RVA: 0x001E2394 File Offset: 0x001E0594
+	// Token: 0x06004EF3 RID: 20211 RVA: 0x001E2F0C File Offset: 0x001E110C
 	public void ManagedFileWrite(SaveDataManagedPath path, Stream src)
 	{
 		this.SyncParentDirectories(path);
 		this.GetIOProvider(path).ManagedFileWrite(path, src);
 	}
 
-	// Token: 0x06004ED2 RID: 20178 RVA: 0x001E23AC File Offset: 0x001E05AC
+	// Token: 0x06004EF4 RID: 20212 RVA: 0x001E2F24 File Offset: 0x001E1124
 	public void ManagedFileCopy(SaveDataManagedPath sourceFileName, SaveDataManagedPath destFileName, bool overwrite = false)
 	{
 		IPlatformSaveGameIOProvider ioprovider = this.GetIOProvider(sourceFileName);
@@ -406,25 +406,25 @@ public class SaveDataMergedPlatformSaveGameIOProvider : IPlatformSaveGameProvide
 		}
 	}
 
-	// Token: 0x06004ED3 RID: 20179 RVA: 0x001E2438 File Offset: 0x001E0638
+	// Token: 0x06004EF5 RID: 20213 RVA: 0x001E2FB0 File Offset: 0x001E11B0
 	public void ManagedFileDelete(SaveDataManagedPath path)
 	{
 		this.GetIOProvider(path).ManagedFileDelete(path);
 	}
 
-	// Token: 0x06004ED4 RID: 20180 RVA: 0x001E2447 File Offset: 0x001E0647
+	// Token: 0x06004EF6 RID: 20214 RVA: 0x001E2FBF File Offset: 0x001E11BF
 	public bool ManagedFileExists(SaveDataManagedPath path)
 	{
 		return this.GetIOProvider(path).ManagedFileExists(path);
 	}
 
-	// Token: 0x06004ED5 RID: 20181 RVA: 0x001E2456 File Offset: 0x001E0656
+	// Token: 0x06004EF7 RID: 20215 RVA: 0x001E2FCE File Offset: 0x001E11CE
 	public DateTime ManagedFileGetLastWriteTimeUtc(SaveDataManagedPath path)
 	{
 		return this.GetIOProvider(path).ManagedFileGetLastWriteTimeUtc(path);
 	}
 
-	// Token: 0x06004ED6 RID: 20182 RVA: 0x001E2468 File Offset: 0x001E0668
+	// Token: 0x06004EF8 RID: 20216 RVA: 0x001E2FE0 File Offset: 0x001E11E0
 	public void ManagedFileMove(SaveDataManagedPath sourceFileName, SaveDataManagedPath destFileName)
 	{
 		IPlatformSaveGameIOProvider ioprovider = this.GetIOProvider(sourceFileName);
@@ -448,43 +448,43 @@ public class SaveDataMergedPlatformSaveGameIOProvider : IPlatformSaveGameProvide
 		ioprovider.ManagedFileDelete(sourceFileName);
 	}
 
-	// Token: 0x06004ED7 RID: 20183 RVA: 0x001E24F4 File Offset: 0x001E06F4
+	// Token: 0x06004EF9 RID: 20217 RVA: 0x001E306C File Offset: 0x001E126C
 	public SdDirectoryInfo ManagedDirectoryCreateDirectory(SaveDataManagedPath path)
 	{
 		return this.GetIOProvider(path).ManagedDirectoryCreateDirectory(path);
 	}
 
-	// Token: 0x06004ED8 RID: 20184 RVA: 0x001E2503 File Offset: 0x001E0703
+	// Token: 0x06004EFA RID: 20218 RVA: 0x001E307B File Offset: 0x001E127B
 	public DateTime ManagedDirectoryGetLastWriteTimeUtc(SaveDataManagedPath path)
 	{
 		return this.GetIOProvider(path).ManagedDirectoryGetLastWriteTimeUtc(path);
 	}
 
-	// Token: 0x06004ED9 RID: 20185 RVA: 0x001E2512 File Offset: 0x001E0712
+	// Token: 0x06004EFB RID: 20219 RVA: 0x001E308A File Offset: 0x001E128A
 	public bool ManagedDirectoryExists(SaveDataManagedPath path)
 	{
 		return this.GetIOProvider(path).ManagedDirectoryExists(path);
 	}
 
-	// Token: 0x06004EDA RID: 20186 RVA: 0x001E2524 File Offset: 0x001E0724
+	// Token: 0x06004EFC RID: 20220 RVA: 0x001E309C File Offset: 0x001E129C
 	public IEnumerable<SaveDataManagedPath> ManagedDirectoryEnumerateDirectories(SaveDataManagedPath path, string searchPattern, SearchOption searchOption)
 	{
 		return this.ManagedDirectoryEnumerateInternal(path, (IPlatformSaveGameIOProvider provider) => provider.ManagedDirectoryEnumerateDirectories(path, searchPattern, searchOption));
 	}
 
-	// Token: 0x06004EDB RID: 20187 RVA: 0x001E2564 File Offset: 0x001E0764
+	// Token: 0x06004EFD RID: 20221 RVA: 0x001E30DC File Offset: 0x001E12DC
 	public IEnumerable<SaveDataManagedPath> ManagedDirectoryEnumerateFiles(SaveDataManagedPath path, string searchPattern, SearchOption searchOption)
 	{
 		return this.ManagedDirectoryEnumerateInternal(path, (IPlatformSaveGameIOProvider provider) => provider.ManagedDirectoryEnumerateFiles(path, searchPattern, searchOption));
 	}
 
-	// Token: 0x06004EDC RID: 20188 RVA: 0x001E25A4 File Offset: 0x001E07A4
+	// Token: 0x06004EFE RID: 20222 RVA: 0x001E311C File Offset: 0x001E131C
 	public IEnumerable<SaveDataManagedPath> ManagedDirectoryEnumerateFileSystemEntries(SaveDataManagedPath path, string searchPattern, SearchOption searchOption)
 	{
 		return this.ManagedDirectoryEnumerateInternal(path, (IPlatformSaveGameIOProvider provider) => provider.ManagedDirectoryEnumerateFileSystemEntries(path, searchPattern, searchOption));
 	}
 
-	// Token: 0x06004EDD RID: 20189 RVA: 0x001E25E4 File Offset: 0x001E07E4
+	// Token: 0x06004EFF RID: 20223 RVA: 0x001E315C File Offset: 0x001E135C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerable<SaveDataManagedPath> ManagedDirectoryEnumerateInternal(SaveDataManagedPath path, Func<IPlatformSaveGameIOProvider, IEnumerable<SaveDataManagedPath>> getEnumerable)
 	{
@@ -512,7 +512,7 @@ public class SaveDataMergedPlatformSaveGameIOProvider : IPlatformSaveGameProvide
 		return CS$<>8__locals1.<ManagedDirectoryEnumerateInternal>g__EnumerateBoth|1();
 	}
 
-	// Token: 0x06004EDE RID: 20190 RVA: 0x001E26A4 File Offset: 0x001E08A4
+	// Token: 0x06004F00 RID: 20224 RVA: 0x001E321C File Offset: 0x001E141C
 	public void ManagedDirectoryDelete(SaveDataManagedPath path, bool recursive)
 	{
 		if (this.IsCached(path))
@@ -527,7 +527,7 @@ public class SaveDataMergedPlatformSaveGameIOProvider : IPlatformSaveGameProvide
 		}
 	}
 
-	// Token: 0x06004EDF RID: 20191 RVA: 0x001E26F8 File Offset: 0x001E08F8
+	// Token: 0x06004F01 RID: 20225 RVA: 0x001E3270 File Offset: 0x001E1470
 	public long ManagedFileInfoLength(SaveDataManagedPath path)
 	{
 		if (this.IsCached(path))
@@ -537,25 +537,25 @@ public class SaveDataMergedPlatformSaveGameIOProvider : IPlatformSaveGameProvide
 		return this.m_main.ManagedFileInfoLength(path);
 	}
 
-	// Token: 0x06004EE0 RID: 20192 RVA: 0x001E2714 File Offset: 0x001E0914
+	// Token: 0x06004F02 RID: 20226 RVA: 0x001E328C File Offset: 0x001E148C
 	public IEnumerable<SdDirectoryInfo> ManagedDirectoryInfoEnumerateDirectories(SaveDataManagedPath path, string searchPattern, SearchOption searchOption)
 	{
 		return this.ManagedDirectoryInfoEnumerateInternal<SdDirectoryInfo>(path, (IPlatformSaveGameIOProvider provider) => provider.ManagedDirectoryInfoEnumerateDirectories(path, searchPattern, searchOption));
 	}
 
-	// Token: 0x06004EE1 RID: 20193 RVA: 0x001E2754 File Offset: 0x001E0954
+	// Token: 0x06004F03 RID: 20227 RVA: 0x001E32CC File Offset: 0x001E14CC
 	public IEnumerable<SdFileInfo> ManagedDirectoryInfoEnumerateFiles(SaveDataManagedPath path, string searchPattern, SearchOption searchOption)
 	{
 		return this.ManagedDirectoryInfoEnumerateInternal<SdFileInfo>(path, (IPlatformSaveGameIOProvider provider) => provider.ManagedDirectoryInfoEnumerateFiles(path, searchPattern, searchOption));
 	}
 
-	// Token: 0x06004EE2 RID: 20194 RVA: 0x001E2794 File Offset: 0x001E0994
+	// Token: 0x06004F04 RID: 20228 RVA: 0x001E330C File Offset: 0x001E150C
 	public IEnumerable<SdFileSystemInfo> ManagedDirectoryInfoEnumerateFileSystemInfos(SaveDataManagedPath path, string searchPattern, SearchOption searchOption)
 	{
 		return this.ManagedDirectoryInfoEnumerateInternal<SdFileSystemInfo>(path, (IPlatformSaveGameIOProvider provider) => provider.ManagedDirectoryInfoEnumerateFileSystemInfos(path, searchPattern, searchOption));
 	}
 
-	// Token: 0x06004EE3 RID: 20195 RVA: 0x001E27D4 File Offset: 0x001E09D4
+	// Token: 0x06004F05 RID: 20229 RVA: 0x001E334C File Offset: 0x001E154C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerable<T> ManagedDirectoryInfoEnumerateInternal<T>(SaveDataManagedPath path, Func<IPlatformSaveGameIOProvider, IEnumerable<T>> getEnumerable) where T : SdFileSystemInfo
 	{
@@ -585,7 +585,7 @@ public class SaveDataMergedPlatformSaveGameIOProvider : IPlatformSaveGameProvide
 		return CS$<>8__locals1.<ManagedDirectoryInfoEnumerateInternal>g__EnumerateBoth|2();
 	}
 
-	// Token: 0x06004EE5 RID: 20197 RVA: 0x001E28A0 File Offset: 0x001E0AA0
+	// Token: 0x06004F07 RID: 20231 RVA: 0x001E3418 File Offset: 0x001E1618
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void <InitEnsureSameCacheUser>g__ResetCache|12_0(ref SaveDataMergedPlatformSaveGameIOProvider.<>c__DisplayClass12_0 A_1)
@@ -617,23 +617,23 @@ public class SaveDataMergedPlatformSaveGameIOProvider : IPlatformSaveGameProvide
 		this.m_cache.ManagedFileWrite(A_1.cacheOwnerPath, A_1.buffer);
 	}
 
-	// Token: 0x04003CF1 RID: 15601
+	// Token: 0x04003D04 RID: 15620
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string CACHE_OWNER_FILENAME = "CacheOwner.txt";
 
-	// Token: 0x04003CF2 RID: 15602
+	// Token: 0x04003D05 RID: 15621
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string SAVE_OWNER_FILENAME = "SaveOwner.txt";
 
-	// Token: 0x04003CF3 RID: 15603
+	// Token: 0x04003D06 RID: 15622
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Regex s_cachedManagedPathRegex = SaveDataMergedPlatformSaveGameIOProvider.CreateCachedManagedPathRegex();
 
-	// Token: 0x04003CF4 RID: 15604
+	// Token: 0x04003D07 RID: 15623
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly IPlatformSaveGameProvider m_main;
 
-	// Token: 0x04003CF5 RID: 15605
+	// Token: 0x04003D08 RID: 15624
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly IPlatformSaveGameIOProvider m_cache;
 }

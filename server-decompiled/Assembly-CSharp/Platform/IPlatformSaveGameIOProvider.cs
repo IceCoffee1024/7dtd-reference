@@ -4,61 +4,61 @@ using System.IO;
 
 namespace Platform
 {
-	// Token: 0x02001BEE RID: 7150
+	// Token: 0x02001C00 RID: 7168
 	public interface IPlatformSaveGameIOProvider
 	{
-		// Token: 0x0600D56A RID: 54634
+		// Token: 0x0600D5DB RID: 54747
 		void ManagedFileRead(SaveDataManagedPath path, Stream dest);
 
-		// Token: 0x0600D56B RID: 54635
+		// Token: 0x0600D5DC RID: 54748
 		void ManagedFileWrite(SaveDataManagedPath path, Stream src);
 
-		// Token: 0x0600D56C RID: 54636
+		// Token: 0x0600D5DD RID: 54749
 		void ManagedFileCopy(SaveDataManagedPath sourceFileName, SaveDataManagedPath destFileName, bool overwrite = false);
 
-		// Token: 0x0600D56D RID: 54637
+		// Token: 0x0600D5DE RID: 54750
 		void ManagedFileDelete(SaveDataManagedPath path);
 
-		// Token: 0x0600D56E RID: 54638
+		// Token: 0x0600D5DF RID: 54751
 		bool ManagedFileExists(SaveDataManagedPath path);
 
-		// Token: 0x0600D56F RID: 54639
+		// Token: 0x0600D5E0 RID: 54752
 		DateTime ManagedFileGetLastWriteTimeUtc(SaveDataManagedPath path);
 
-		// Token: 0x0600D570 RID: 54640
+		// Token: 0x0600D5E1 RID: 54753
 		void ManagedFileMove(SaveDataManagedPath sourceFileName, SaveDataManagedPath destFileName);
 
-		// Token: 0x0600D571 RID: 54641
+		// Token: 0x0600D5E2 RID: 54754
 		SdDirectoryInfo ManagedDirectoryCreateDirectory(SaveDataManagedPath path);
 
-		// Token: 0x0600D572 RID: 54642
+		// Token: 0x0600D5E3 RID: 54755
 		DateTime ManagedDirectoryGetLastWriteTimeUtc(SaveDataManagedPath path);
 
-		// Token: 0x0600D573 RID: 54643
+		// Token: 0x0600D5E4 RID: 54756
 		bool ManagedDirectoryExists(SaveDataManagedPath path);
 
-		// Token: 0x0600D574 RID: 54644
+		// Token: 0x0600D5E5 RID: 54757
 		IEnumerable<SaveDataManagedPath> ManagedDirectoryEnumerateDirectories(SaveDataManagedPath path, string searchPattern, SearchOption searchOption);
 
-		// Token: 0x0600D575 RID: 54645
+		// Token: 0x0600D5E6 RID: 54758
 		IEnumerable<SaveDataManagedPath> ManagedDirectoryEnumerateFiles(SaveDataManagedPath path, string searchPattern, SearchOption searchOption);
 
-		// Token: 0x0600D576 RID: 54646
+		// Token: 0x0600D5E7 RID: 54759
 		IEnumerable<SaveDataManagedPath> ManagedDirectoryEnumerateFileSystemEntries(SaveDataManagedPath path, string searchPattern, SearchOption searchOption);
 
-		// Token: 0x0600D577 RID: 54647
+		// Token: 0x0600D5E8 RID: 54760
 		void ManagedDirectoryDelete(SaveDataManagedPath path, bool recursive);
 
-		// Token: 0x0600D578 RID: 54648
+		// Token: 0x0600D5E9 RID: 54761
 		long ManagedFileInfoLength(SaveDataManagedPath path);
 
-		// Token: 0x0600D579 RID: 54649
+		// Token: 0x0600D5EA RID: 54762
 		IEnumerable<SdDirectoryInfo> ManagedDirectoryInfoEnumerateDirectories(SaveDataManagedPath path, string searchPattern, SearchOption searchOption);
 
-		// Token: 0x0600D57A RID: 54650
+		// Token: 0x0600D5EB RID: 54763
 		IEnumerable<SdFileInfo> ManagedDirectoryInfoEnumerateFiles(SaveDataManagedPath path, string searchPattern, SearchOption searchOption);
 
-		// Token: 0x0600D57B RID: 54651
+		// Token: 0x0600D5EC RID: 54764
 		IEnumerable<SdFileSystemInfo> ManagedDirectoryInfoEnumerateFileSystemInfos(SaveDataManagedPath path, string searchPattern, SearchOption searchOption);
 	}
 }

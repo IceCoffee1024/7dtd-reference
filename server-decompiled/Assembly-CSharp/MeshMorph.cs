@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001381 RID: 4993
+// Token: 0x02001386 RID: 4998
 [PreferBinarySerialization]
 public class MeshMorph : ScriptableObject
 {
-	// Token: 0x170012D2 RID: 4818
-	// (get) Token: 0x06009D15 RID: 40213 RVA: 0x003B5DDD File Offset: 0x003B3FDD
+	// Token: 0x170012D8 RID: 4824
+	// (get) Token: 0x06009D4E RID: 40270 RVA: 0x003B8341 File Offset: 0x003B6541
 	public Vector3[] Vertices
 	{
 		get
@@ -15,14 +15,14 @@ public class MeshMorph : ScriptableObject
 		}
 	}
 
-	// Token: 0x06009D16 RID: 40214 RVA: 0x003B5DE5 File Offset: 0x003B3FE5
+	// Token: 0x06009D4F RID: 40271 RVA: 0x003B8349 File Offset: 0x003B6549
 	public void Init(SkinnedMeshRenderer source, Vector3[] vertices)
 	{
 		this.source = source;
 		this.vertices = vertices;
 	}
 
-	// Token: 0x06009D17 RID: 40215 RVA: 0x003B5DF8 File Offset: 0x003B3FF8
+	// Token: 0x06009D50 RID: 40272 RVA: 0x003B835C File Offset: 0x003B655C
 	public GameObject GetMorphedSkinnedMesh()
 	{
 		if (this.source == null || this.source.sharedMesh == null || this.vertices == null || this.vertices.Length == 0)
@@ -46,23 +46,23 @@ public class MeshMorph : ScriptableObject
 		return gameObject;
 	}
 
-	// Token: 0x06009D18 RID: 40216 RVA: 0x003B5F2C File Offset: 0x003B412C
+	// Token: 0x06009D51 RID: 40273 RVA: 0x003B8490 File Offset: 0x003B6690
 	public static bool IsInstance(Mesh _mesh)
 	{
 		return _mesh.name.StartsWith(MeshMorph.cMeshPrefix);
 	}
 
-	// Token: 0x0400768A RID: 30346
+	// Token: 0x040076AE RID: 30382
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SkinnedMeshRenderer source;
 
-	// Token: 0x0400768B RID: 30347
+	// Token: 0x040076AF RID: 30383
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3[] vertices;
 
-	// Token: 0x0400768C RID: 30348
+	// Token: 0x040076B0 RID: 30384
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static string cMeshPrefix = "MeshMorph-";

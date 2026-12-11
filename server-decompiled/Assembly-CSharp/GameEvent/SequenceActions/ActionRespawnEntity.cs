@@ -5,11 +5,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A10 RID: 6672
+	// Token: 0x02001A22 RID: 6690
 	[Preserve]
 	public class ActionRespawnEntity : BaseAction
 	{
-		// Token: 0x0600CBC7 RID: 52167 RVA: 0x004A69E3 File Offset: 0x004A4BE3
+		// Token: 0x0600CC37 RID: 52279 RVA: 0x004A9D1B File Offset: 0x004A7F1B
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void OnInit()
 		{
@@ -17,7 +17,7 @@ namespace GameEvent.SequenceActions
 			this.AddToGroups = this.addToGroup.Split(',', StringSplitOptions.None);
 		}
 
-		// Token: 0x0600CBC8 RID: 52168 RVA: 0x004A6A00 File Offset: 0x004A4C00
+		// Token: 0x0600CC38 RID: 52280 RVA: 0x004A9D38 File Offset: 0x004A7F38
 		public override BaseAction.ActionCompleteStates OnPerformAction()
 		{
 			if (this.oldEntityClass == -1 && base.Owner.Target != null && !(base.Owner.Target is EntityPlayer))
@@ -79,7 +79,7 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CBC9 RID: 52169 RVA: 0x004A6C78 File Offset: 0x004A4E78
+		// Token: 0x0600CC39 RID: 52281 RVA: 0x004A9FB0 File Offset: 0x004A81B0
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -89,7 +89,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseFloat(ActionRespawnEntity.PropDelay, ref this.delay);
 		}
 
-		// Token: 0x0600CBCA RID: 52170 RVA: 0x004A6CD0 File Offset: 0x004A4ED0
+		// Token: 0x0600CC3A RID: 52282 RVA: 0x004AA008 File Offset: 0x004A8208
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -103,55 +103,55 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009A4F RID: 39503
+		// Token: 0x04009ABA RID: 39610
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string targetGroup = "";
 
-		// Token: 0x04009A50 RID: 39504
+		// Token: 0x04009ABB RID: 39611
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string addToGroup = "";
 
-		// Token: 0x04009A51 RID: 39505
+		// Token: 0x04009ABC RID: 39612
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string[] AddToGroups;
 
-		// Token: 0x04009A52 RID: 39506
+		// Token: 0x04009ABD RID: 39613
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string respawnSound = "";
 
-		// Token: 0x04009A53 RID: 39507
+		// Token: 0x04009ABE RID: 39614
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropTargetGroup = "target_group";
 
-		// Token: 0x04009A54 RID: 39508
+		// Token: 0x04009ABF RID: 39615
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropAddToGroup = "add_to_group";
 
-		// Token: 0x04009A55 RID: 39509
+		// Token: 0x04009AC0 RID: 39616
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropRespawnSound = "respawn_sound";
 
-		// Token: 0x04009A56 RID: 39510
+		// Token: 0x04009AC1 RID: 39617
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropDelay = "delay";
 
-		// Token: 0x04009A57 RID: 39511
+		// Token: 0x04009AC2 RID: 39618
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int oldEntityClass = -1;
 
-		// Token: 0x04009A58 RID: 39512
+		// Token: 0x04009AC3 RID: 39619
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int oldEntityID = -1;
 
-		// Token: 0x04009A59 RID: 39513
+		// Token: 0x04009AC4 RID: 39620
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Vector3 oldPosition;
 
-		// Token: 0x04009A5A RID: 39514
+		// Token: 0x04009AC5 RID: 39621
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Vector3 oldRotation;
 
-		// Token: 0x04009A5B RID: 39515
+		// Token: 0x04009AC6 RID: 39622
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float delay = 3f;
 	}

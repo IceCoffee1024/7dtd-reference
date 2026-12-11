@@ -1,10 +1,10 @@
 ﻿using System;
 
-// Token: 0x020013D5 RID: 5077
+// Token: 0x020013DA RID: 5082
 [PublicizedFrom(EAccessModifier.Internal)]
 public static class BitConverterLE
 {
-	// Token: 0x06009F8B RID: 40843 RVA: 0x003C3FBF File Offset: 0x003C21BF
+	// Token: 0x06009FC4 RID: 40900 RVA: 0x003C650F File Offset: 0x003C470F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public unsafe static void GetUIntBytes(byte* bytes, byte[] _buffer)
 	{
@@ -22,7 +22,7 @@ public static class BitConverterLE
 		_buffer[3] = *bytes;
 	}
 
-	// Token: 0x06009F8C RID: 40844 RVA: 0x003C4000 File Offset: 0x003C2200
+	// Token: 0x06009FC5 RID: 40901 RVA: 0x003C6550 File Offset: 0x003C4750
 	[PublicizedFrom(EAccessModifier.Private)]
 	public unsafe static void GetULongBytes(byte* bytes, byte[] _buffer)
 	{
@@ -48,19 +48,19 @@ public static class BitConverterLE
 		_buffer[7] = *bytes;
 	}
 
-	// Token: 0x06009F8D RID: 40845 RVA: 0x003C4081 File Offset: 0x003C2281
+	// Token: 0x06009FC6 RID: 40902 RVA: 0x003C65D1 File Offset: 0x003C47D1
 	public unsafe static void GetBytes(float _value, byte[] _buffer)
 	{
 		BitConverterLE.GetUIntBytes((byte*)(&_value), _buffer);
 	}
 
-	// Token: 0x06009F8E RID: 40846 RVA: 0x003C408C File Offset: 0x003C228C
+	// Token: 0x06009FC7 RID: 40903 RVA: 0x003C65DC File Offset: 0x003C47DC
 	public unsafe static void GetBytes(double value, byte[] _buffer)
 	{
 		BitConverterLE.GetULongBytes((byte*)(&value), _buffer);
 	}
 
-	// Token: 0x06009F8F RID: 40847 RVA: 0x003C4098 File Offset: 0x003C2298
+	// Token: 0x06009FC8 RID: 40904 RVA: 0x003C65E8 File Offset: 0x003C47E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public unsafe static void UIntFromBytes(byte* _dst, byte[] _src, int _startIndex)
 	{
@@ -78,7 +78,7 @@ public static class BitConverterLE
 		_dst[3] = _src[_startIndex];
 	}
 
-	// Token: 0x06009F90 RID: 40848 RVA: 0x003C40F0 File Offset: 0x003C22F0
+	// Token: 0x06009FC9 RID: 40905 RVA: 0x003C6640 File Offset: 0x003C4840
 	[PublicizedFrom(EAccessModifier.Private)]
 	public unsafe static void ULongFromBytes(byte* _dst, byte[] _src, int _startIndex)
 	{
@@ -96,7 +96,7 @@ public static class BitConverterLE
 		}
 	}
 
-	// Token: 0x06009F91 RID: 40849 RVA: 0x003C4134 File Offset: 0x003C2334
+	// Token: 0x06009FCA RID: 40906 RVA: 0x003C6684 File Offset: 0x003C4884
 	public unsafe static float ToSingle(byte[] _value, int _startIndex)
 	{
 		float num;
@@ -104,7 +104,7 @@ public static class BitConverterLE
 		return num;
 	}
 
-	// Token: 0x06009F92 RID: 40850 RVA: 0x003C414C File Offset: 0x003C234C
+	// Token: 0x06009FCB RID: 40907 RVA: 0x003C669C File Offset: 0x003C489C
 	public unsafe static double ToDouble(byte[] _value, int _startIndex)
 	{
 		double num;

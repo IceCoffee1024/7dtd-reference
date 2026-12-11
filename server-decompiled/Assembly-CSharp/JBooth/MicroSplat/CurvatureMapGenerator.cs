@@ -3,10 +3,10 @@ using UnityEngine;
 
 namespace JBooth.MicroSplat
 {
-	// Token: 0x02001DAC RID: 7596
+	// Token: 0x02001DD2 RID: 7634
 	public class CurvatureMapGenerator
 	{
-		// Token: 0x0600E040 RID: 57408 RVA: 0x004FD28C File Offset: 0x004FB48C
+		// Token: 0x0600E121 RID: 57633 RVA: 0x00501E84 File Offset: 0x00500084
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static float Horizontal(float dx, float dy, float dxx, float dyy, float dxy)
 		{
@@ -28,7 +28,7 @@ namespace JBooth.MicroSplat
 			return num * 0.5f + 0.5f;
 		}
 
-		// Token: 0x0600E041 RID: 57409 RVA: 0x004FD308 File Offset: 0x004FB508
+		// Token: 0x0600E122 RID: 57634 RVA: 0x00501F00 File Offset: 0x00500100
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static float Vertical(float dx, float dy, float dxx, float dyy, float dxy)
 		{
@@ -50,7 +50,7 @@ namespace JBooth.MicroSplat
 			return num * 0.5f + 0.5f;
 		}
 
-		// Token: 0x0600E042 RID: 57410 RVA: 0x004FD384 File Offset: 0x004FB584
+		// Token: 0x0600E123 RID: 57635 RVA: 0x00501F7C File Offset: 0x0050017C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static float Average(float dx, float dy, float dxx, float dyy, float dxy)
 		{
@@ -59,7 +59,7 @@ namespace JBooth.MicroSplat
 			return (num + num2) * 0.5f;
 		}
 
-		// Token: 0x0600E043 RID: 57411 RVA: 0x004FD3B0 File Offset: 0x004FB5B0
+		// Token: 0x0600E124 RID: 57636 RVA: 0x00501FA8 File Offset: 0x005001A8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void UpdateWaterMap(float[,] waterMap, float[,,] outFlow, int width, int height)
 		{
@@ -83,7 +83,7 @@ namespace JBooth.MicroSplat
 			}
 		}
 
-		// Token: 0x0600E044 RID: 57412 RVA: 0x004FD4B4 File Offset: 0x004FB6B4
+		// Token: 0x0600E125 RID: 57637 RVA: 0x005020AC File Offset: 0x005002AC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void CalculateVelocityField(float[,] velocityMap, float[,,] outFlow, int width, int height)
 		{
@@ -102,7 +102,7 @@ namespace JBooth.MicroSplat
 			}
 		}
 
-		// Token: 0x0600E045 RID: 57413 RVA: 0x004FD5BC File Offset: 0x004FB7BC
+		// Token: 0x0600E126 RID: 57638 RVA: 0x005021B4 File Offset: 0x005003B4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void NormalizeMap(float[,] map, int width, int height)
 		{
@@ -142,7 +142,7 @@ namespace JBooth.MicroSplat
 			}
 		}
 
-		// Token: 0x0600E046 RID: 57414 RVA: 0x004FD664 File Offset: 0x004FB864
+		// Token: 0x0600E127 RID: 57639 RVA: 0x0050225C File Offset: 0x0050045C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void FillWaterMap(float amount, float[,] waterMap, int width, int height)
 		{
@@ -155,7 +155,7 @@ namespace JBooth.MicroSplat
 			}
 		}
 
-		// Token: 0x0600E047 RID: 57415 RVA: 0x004FD694 File Offset: 0x004FB894
+		// Token: 0x0600E128 RID: 57640 RVA: 0x0050228C File Offset: 0x0050048C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void ComputeOutflow(float[,] waterMap, float[,,] outFlow, float[,] heightMap, int width, int height)
 		{
@@ -213,7 +213,7 @@ namespace JBooth.MicroSplat
 			}
 		}
 
-		// Token: 0x0600E048 RID: 57416 RVA: 0x004FD8B0 File Offset: 0x004FBAB0
+		// Token: 0x0600E129 RID: 57641 RVA: 0x005024A8 File Offset: 0x005006A8
 		public static void CreateMap(float[,] heights, Texture2D curveMap)
 		{
 			int width = curveMap.width;
@@ -261,30 +261,30 @@ namespace JBooth.MicroSplat
 			curveMap.Apply();
 		}
 
-		// Token: 0x0400A99C RID: 43420
+		// Token: 0x0400AA3C RID: 43580
 		public static float m_limit = 10000f;
 
-		// Token: 0x0400A99D RID: 43421
+		// Token: 0x0400AA3D RID: 43581
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static int LEFT = 0;
 
-		// Token: 0x0400A99E RID: 43422
+		// Token: 0x0400AA3E RID: 43582
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static int RIGHT = 1;
 
-		// Token: 0x0400A99F RID: 43423
+		// Token: 0x0400AA3F RID: 43583
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static int BOTTOM = 2;
 
-		// Token: 0x0400A9A0 RID: 43424
+		// Token: 0x0400AA40 RID: 43584
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static int TOP = 3;
 
-		// Token: 0x0400A9A1 RID: 43425
+		// Token: 0x0400AA41 RID: 43585
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static float TIME = 0.2f;
 
-		// Token: 0x0400A9A2 RID: 43426
+		// Token: 0x0400AA42 RID: 43586
 		public static int m_iterations = 8;
 	}
 }

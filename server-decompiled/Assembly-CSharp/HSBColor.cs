@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x0200144D RID: 5197
+// Token: 0x02001452 RID: 5202
 [Serializable]
 public struct HSBColor
 {
-	// Token: 0x0600A2C6 RID: 41670 RVA: 0x003D20AC File Offset: 0x003D02AC
+	// Token: 0x0600A2FF RID: 41727 RVA: 0x003D4730 File Offset: 0x003D2930
 	public HSBColor(float h, float s, float b, float a)
 	{
 		this.h = h;
@@ -14,7 +14,7 @@ public struct HSBColor
 		this.a = a;
 	}
 
-	// Token: 0x0600A2C7 RID: 41671 RVA: 0x003D20CB File Offset: 0x003D02CB
+	// Token: 0x0600A300 RID: 41728 RVA: 0x003D474F File Offset: 0x003D294F
 	public HSBColor(float h, float s, float b)
 	{
 		this.h = h;
@@ -23,7 +23,7 @@ public struct HSBColor
 		this.a = 1f;
 	}
 
-	// Token: 0x0600A2C8 RID: 41672 RVA: 0x003D20F0 File Offset: 0x003D02F0
+	// Token: 0x0600A301 RID: 41729 RVA: 0x003D4774 File Offset: 0x003D2974
 	public HSBColor(Color col)
 	{
 		HSBColor hsbcolor = HSBColor.FromColor(col);
@@ -33,7 +33,7 @@ public struct HSBColor
 		this.a = hsbcolor.a;
 	}
 
-	// Token: 0x0600A2C9 RID: 41673 RVA: 0x003D2134 File Offset: 0x003D0334
+	// Token: 0x0600A302 RID: 41730 RVA: 0x003D47B8 File Offset: 0x003D29B8
 	public static HSBColor FromColor(Color color)
 	{
 		HSBColor hsbcolor = new HSBColor(0f, 0f, 0f, color.a);
@@ -80,7 +80,7 @@ public struct HSBColor
 		return hsbcolor;
 	}
 
-	// Token: 0x0600A2CA RID: 41674 RVA: 0x003D2278 File Offset: 0x003D0478
+	// Token: 0x0600A303 RID: 41731 RVA: 0x003D48FC File Offset: 0x003D2AFC
 	public static Color ToColor(HSBColor hsbColor)
 	{
 		float num = hsbColor.b;
@@ -138,13 +138,13 @@ public struct HSBColor
 		return new Color(Mathf.Clamp01(num), Mathf.Clamp01(num2), Mathf.Clamp01(num3), hsbColor.a);
 	}
 
-	// Token: 0x0600A2CB RID: 41675 RVA: 0x003D23EC File Offset: 0x003D05EC
+	// Token: 0x0600A304 RID: 41732 RVA: 0x003D4A70 File Offset: 0x003D2C70
 	public Color ToColor()
 	{
 		return HSBColor.ToColor(this);
 	}
 
-	// Token: 0x0600A2CC RID: 41676 RVA: 0x003D23FC File Offset: 0x003D05FC
+	// Token: 0x0600A305 RID: 41733 RVA: 0x003D4A80 File Offset: 0x003D2C80
 	public override string ToString()
 	{
 		return string.Concat(new string[]
@@ -158,7 +158,7 @@ public struct HSBColor
 		});
 	}
 
-	// Token: 0x0600A2CD RID: 41677 RVA: 0x003D2458 File Offset: 0x003D0658
+	// Token: 0x0600A306 RID: 41734 RVA: 0x003D4ADC File Offset: 0x003D2CDC
 	public static HSBColor Lerp(HSBColor a, HSBColor b, float t)
 	{
 		float num;
@@ -200,15 +200,15 @@ public struct HSBColor
 		return new HSBColor(num, num2, Mathf.Lerp(a.b, b.b, t), Mathf.Lerp(a.a, b.a, t));
 	}
 
-	// Token: 0x04007A64 RID: 31332
+	// Token: 0x04007A88 RID: 31368
 	public float h;
 
-	// Token: 0x04007A65 RID: 31333
+	// Token: 0x04007A89 RID: 31369
 	public float s;
 
-	// Token: 0x04007A66 RID: 31334
+	// Token: 0x04007A8A RID: 31370
 	public float b;
 
-	// Token: 0x04007A67 RID: 31335
+	// Token: 0x04007A8B RID: 31371
 	public float a;
 }

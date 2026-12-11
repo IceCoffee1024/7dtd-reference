@@ -2,32 +2,32 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x020001E7 RID: 487
+// Token: 0x020001E6 RID: 486
 [Preserve]
 public class ConsoleCmdAIDirectorSpawnHorde : ConsoleCmdAbstract
 {
-	// Token: 0x06000EE5 RID: 3813 RVA: 0x0006136E File Offset: 0x0005F56E
+	// Token: 0x06000EEF RID: 3823 RVA: 0x0006134A File Offset: 0x0005F54A
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "spawnwandering", "spawnw" };
 	}
 
-	// Token: 0x06000EE6 RID: 3814 RVA: 0x00061386 File Offset: 0x0005F586
+	// Token: 0x06000EF0 RID: 3824 RVA: 0x00061362 File Offset: 0x0005F562
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Spawn wandering entities";
 	}
 
-	// Token: 0x06000EE7 RID: 3815 RVA: 0x0006138D File Offset: 0x0005F58D
+	// Token: 0x06000EF1 RID: 3825 RVA: 0x00061369 File Offset: 0x0005F569
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Commands:\nb - bandits\nh - horde";
 	}
 
-	// Token: 0x06000EE8 RID: 3816 RVA: 0x00061394 File Offset: 0x0005F594
+	// Token: 0x06000EF2 RID: 3826 RVA: 0x00061370 File Offset: 0x0005F570
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count == 0)

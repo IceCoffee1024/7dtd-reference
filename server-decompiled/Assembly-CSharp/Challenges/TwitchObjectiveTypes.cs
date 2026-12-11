@@ -2,28 +2,28 @@
 
 namespace Challenges
 {
-	// Token: 0x0200196E RID: 6510
+	// Token: 0x02001980 RID: 6528
 	public enum TwitchObjectiveTypes
 	{
-		// Token: 0x04009725 RID: 38693
+		// Token: 0x04009790 RID: 38800
 		Enabled,
-		// Token: 0x04009726 RID: 38694
+		// Token: 0x04009791 RID: 38801
 		EnableExtras,
-		// Token: 0x04009727 RID: 38695
+		// Token: 0x04009792 RID: 38802
 		HelperReward,
-		// Token: 0x04009728 RID: 38696
+		// Token: 0x04009793 RID: 38803
 		ChannelPointRedeems,
-		// Token: 0x04009729 RID: 38697
+		// Token: 0x04009794 RID: 38804
 		VoteComplete,
-		// Token: 0x0400972A RID: 38698
+		// Token: 0x04009795 RID: 38805
 		PimpPot,
-		// Token: 0x0400972B RID: 38699
+		// Token: 0x04009796 RID: 38806
 		BitPot,
-		// Token: 0x0400972C RID: 38700
+		// Token: 0x04009797 RID: 38807
 		DefeatBossHorde,
-		// Token: 0x0400972D RID: 38701
+		// Token: 0x04009798 RID: 38808
 		GoodAction,
-		// Token: 0x0400972E RID: 38702
+		// Token: 0x04009799 RID: 38809
 		BadAction
 	}
 }

@@ -6,11 +6,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019FE RID: 6654
+	// Token: 0x02001A10 RID: 6672
 	[Preserve]
 	public class ActionRemoveEntities : BaseAction
 	{
-		// Token: 0x0600CB68 RID: 52072 RVA: 0x004A47F4 File Offset: 0x004A29F4
+		// Token: 0x0600CBD8 RID: 52184 RVA: 0x004A7B04 File Offset: 0x004A5D04
 		public override BaseAction.ActionCompleteStates OnPerformAction()
 		{
 			if (this.targetGroup != "")
@@ -35,14 +35,14 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CB69 RID: 52073 RVA: 0x004A48AD File Offset: 0x004A2AAD
+		// Token: 0x0600CBD9 RID: 52185 RVA: 0x004A7BBD File Offset: 0x004A5DBD
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual void HandleRemoveData(GameEventManager gm, Entity ent)
 		{
 			gm.RemoveSpawnedEntry(ent);
 		}
 
-		// Token: 0x0600CB6A RID: 52074 RVA: 0x004A48B6 File Offset: 0x004A2AB6
+		// Token: 0x0600CBDA RID: 52186 RVA: 0x004A7BC6 File Offset: 0x004A5DC6
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public IEnumerator removeLater(Entity e)
 		{
@@ -59,14 +59,14 @@ namespace GameEvent.SequenceActions
 			yield break;
 		}
 
-		// Token: 0x0600CB6B RID: 52075 RVA: 0x004A48C5 File Offset: 0x004A2AC5
+		// Token: 0x0600CBDB RID: 52187 RVA: 0x004A7BD5 File Offset: 0x004A5DD5
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
 			properties.ParseString(ActionRemoveEntities.PropTargetGroup, ref this.targetGroup);
 		}
 
-		// Token: 0x0600CB6C RID: 52076 RVA: 0x004A48DF File Offset: 0x004A2ADF
+		// Token: 0x0600CBDC RID: 52188 RVA: 0x004A7BEF File Offset: 0x004A5DEF
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -76,11 +76,11 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x040099F9 RID: 39417
+		// Token: 0x04009A64 RID: 39524
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string targetGroup = "";
 
-		// Token: 0x040099FA RID: 39418
+		// Token: 0x04009A65 RID: 39525
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropTargetGroup = "target_group";
 	}

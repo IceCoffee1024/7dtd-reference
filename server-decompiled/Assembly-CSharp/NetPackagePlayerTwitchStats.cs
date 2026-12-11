@@ -2,11 +2,11 @@
 using Twitch;
 using UnityEngine.Scripting;
 
-// Token: 0x0200083C RID: 2108
+// Token: 0x0200083D RID: 2109
 [Preserve]
 public class NetPackagePlayerTwitchStats : NetPackageEntityTargeted
 {
-	// Token: 0x06003D74 RID: 15732 RVA: 0x001874C8 File Offset: 0x001856C8
+	// Token: 0x06003D93 RID: 15763 RVA: 0x00187D74 File Offset: 0x00185F74
 	public NetPackagePlayerTwitchStats Setup(EntityAlive _entity)
 	{
 		base.Setup(_entity.entityId);
@@ -22,7 +22,7 @@ public class NetPackagePlayerTwitchStats : NetPackageEntityTargeted
 		return this;
 	}
 
-	// Token: 0x06003D75 RID: 15733 RVA: 0x00187530 File Offset: 0x00185730
+	// Token: 0x06003D94 RID: 15764 RVA: 0x00187DDC File Offset: 0x00185FDC
 	public override void read(PooledBinaryReader _reader)
 	{
 		base.read(_reader);
@@ -33,7 +33,7 @@ public class NetPackagePlayerTwitchStats : NetPackageEntityTargeted
 		this.twitchActionsEnabled = (EntityPlayer.TwitchActionsStates)_reader.ReadByte();
 	}
 
-	// Token: 0x06003D76 RID: 15734 RVA: 0x00187580 File Offset: 0x00185780
+	// Token: 0x06003D95 RID: 15765 RVA: 0x00187E2C File Offset: 0x0018602C
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -44,7 +44,7 @@ public class NetPackagePlayerTwitchStats : NetPackageEntityTargeted
 		_writer.Write((byte)this.twitchActionsEnabled);
 	}
 
-	// Token: 0x06003D77 RID: 15735 RVA: 0x001875D4 File Offset: 0x001857D4
+	// Token: 0x06003D96 RID: 15766 RVA: 0x00187E80 File Offset: 0x00186080
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -66,23 +66,23 @@ public class NetPackagePlayerTwitchStats : NetPackageEntityTargeted
 		}
 	}
 
-	// Token: 0x040031E5 RID: 12773
+	// Token: 0x040031F7 RID: 12791
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool twitchEnabled;
 
-	// Token: 0x040031E6 RID: 12774
+	// Token: 0x040031F8 RID: 12792
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool twitchSafe;
 
-	// Token: 0x040031E7 RID: 12775
+	// Token: 0x040031F9 RID: 12793
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TwitchVoteLockTypes twitchVoteLock;
 
-	// Token: 0x040031E8 RID: 12776
+	// Token: 0x040031FA RID: 12794
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool twitchVisionDisabled;
 
-	// Token: 0x040031E9 RID: 12777
+	// Token: 0x040031FB RID: 12795
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityPlayer.TwitchActionsStates twitchActionsEnabled;
 }

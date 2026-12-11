@@ -1,19 +1,19 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F46 RID: 3910
+// Token: 0x02000F48 RID: 3912
 [Preserve]
 public class XUiC_AssembleDroneWindow : XUiC_AssembleWindow
 {
-	// Token: 0x06007A10 RID: 31248 RVA: 0x0029A895 File Offset: 0x00298A95
+	// Token: 0x06007A35 RID: 31285 RVA: 0x0029BD05 File Offset: 0x00299F05
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.IsDirty = true;
 	}
 
-	// Token: 0x17000E64 RID: 3684
-	// (set) Token: 0x06007A11 RID: 31249 RVA: 0x002E2F36 File Offset: 0x002E1136
+	// Token: 0x17000E66 RID: 3686
+	// (set) Token: 0x06007A36 RID: 31286 RVA: 0x002E462A File Offset: 0x002E282A
 	public override ItemStack ItemStack
 	{
 		set
@@ -23,14 +23,14 @@ public class XUiC_AssembleDroneWindow : XUiC_AssembleWindow
 		}
 	}
 
-	// Token: 0x06007A12 RID: 31250 RVA: 0x002E2F4F File Offset: 0x002E114F
+	// Token: 0x06007A37 RID: 31287 RVA: 0x002E4643 File Offset: 0x002E2843
 	public override void OnChanged()
 	{
 		this.group.OnItemChanged(this.ItemStack);
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007A13 RID: 31251 RVA: 0x002E2F6C File Offset: 0x002E116C
+	// Token: 0x06007A38 RID: 31288 RVA: 0x002E4660 File Offset: 0x002E2860
 	public override void Init()
 	{
 		base.Init();
@@ -42,7 +42,7 @@ public class XUiC_AssembleDroneWindow : XUiC_AssembleWindow
 		}
 	}
 
-	// Token: 0x06007A14 RID: 31252 RVA: 0x002E2FC8 File Offset: 0x002E11C8
+	// Token: 0x06007A39 RID: 31289 RVA: 0x002E46BC File Offset: 0x002E28BC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnRepair_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -56,7 +56,7 @@ public class XUiC_AssembleDroneWindow : XUiC_AssembleWindow
 		}
 	}
 
-	// Token: 0x06007A15 RID: 31253 RVA: 0x002E3010 File Offset: 0x002E1210
+	// Token: 0x06007A3A RID: 31290 RVA: 0x002E4704 File Offset: 0x002E2904
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -75,14 +75,14 @@ public class XUiC_AssembleDroneWindow : XUiC_AssembleWindow
 		return true;
 	}
 
-	// Token: 0x04005A71 RID: 23153
+	// Token: 0x04005A86 RID: 23174
 	public XUiC_DroneWindowGroup group;
 
-	// Token: 0x04005A72 RID: 23154
+	// Token: 0x04005A87 RID: 23175
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Button btnRepair_Background;
 
-	// Token: 0x04005A73 RID: 23155
+	// Token: 0x04005A88 RID: 23176
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<int, int> vehicleDurabilityFormatter = new CachedStringFormatter<int, int>((int _i1, int _i2) => string.Format("{0}/{1}", _i1, _i2));
 }

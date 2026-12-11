@@ -3,19 +3,19 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000242 RID: 578
+// Token: 0x02000241 RID: 577
 [Preserve]
 public class ConsoleCmdLogLevel : ConsoleCmdAbstract
 {
-	// Token: 0x0600113C RID: 4412 RVA: 0x0006D9CB File Offset: 0x0006BBCB
+	// Token: 0x06001147 RID: 4423 RVA: 0x0006DA93 File Offset: 0x0006BC93
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "loglevel" };
 	}
 
-	// Token: 0x170001A9 RID: 425
-	// (get) Token: 0x0600113D RID: 4413 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170001A8 RID: 424
+	// (get) Token: 0x06001148 RID: 4424 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedInMainMenu
 	{
 		get
@@ -24,21 +24,21 @@ public class ConsoleCmdLogLevel : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x0600113E RID: 4414 RVA: 0x0006D9DB File Offset: 0x0006BBDB
+	// Token: 0x06001149 RID: 4425 RVA: 0x0006DAA3 File Offset: 0x0006BCA3
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Telnet/Web only: Select which types of log messages are shown";
 	}
 
-	// Token: 0x0600113F RID: 4415 RVA: 0x0006D9E2 File Offset: 0x0006BBE2
+	// Token: 0x0600114A RID: 4426 RVA: 0x0006DAAA File Offset: 0x0006BCAA
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Select which types of log messages are shown on the connection\nyou enter this command. By default all log messages are printed\non every connection.\nUsage: loglevel <loglevel name> <true/false>\nLog levels: INF, WRN, ERR, EXC or ALL\nExample: Disable display of WRN messages: loglevel WRN false";
 	}
 
-	// Token: 0x06001140 RID: 4416 RVA: 0x0006D9EC File Offset: 0x0006BBEC
+	// Token: 0x0600114B RID: 4427 RVA: 0x0006DAB4 File Offset: 0x0006BCB4
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_senderInfo.IsLocalGame || _senderInfo.RemoteClientInfo != null)

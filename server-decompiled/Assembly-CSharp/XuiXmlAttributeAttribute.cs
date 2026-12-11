@@ -1,21 +1,21 @@
 ﻿using System;
 using JetBrains.Annotations;
 
-// Token: 0x02001145 RID: 4421
+// Token: 0x02001148 RID: 4424
 [AttributeUsage(AttributeTargets.Method | AttributeTargets.Property, Inherited = false)]
 [MeansImplicitUse]
 public class XuiXmlAttributeAttribute : Attribute
 {
-	// Token: 0x06008B66 RID: 35686 RVA: 0x00352A1D File Offset: 0x00350C1D
+	// Token: 0x06008B8F RID: 35727 RVA: 0x0035448D File Offset: 0x0035268D
 	public XuiXmlAttributeAttribute(string _attributeName, bool _override = false)
 	{
 		this.AttributeName = _attributeName;
 		this.Override = _override;
 	}
 
-	// Token: 0x04006778 RID: 26488
+	// Token: 0x0400678E RID: 26510
 	public readonly string AttributeName;
 
-	// Token: 0x04006779 RID: 26489
+	// Token: 0x0400678F RID: 26511
 	public readonly bool Override;
 }

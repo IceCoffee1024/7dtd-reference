@@ -3,18 +3,18 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020001E9 RID: 489
+// Token: 0x020001E8 RID: 488
 [Preserve]
 public class ConsoleCmdAIDirectorSpawnSupplyCrate : ConsoleCmdAbstract
 {
-	// Token: 0x06000EEF RID: 3823 RVA: 0x000616D2 File Offset: 0x0005F8D2
+	// Token: 0x06000EF9 RID: 3833 RVA: 0x000616AE File Offset: 0x0005F8AE
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "spawnsupplycrate" };
 	}
 
-	// Token: 0x06000EF0 RID: 3824 RVA: 0x000616E4 File Offset: 0x0005F8E4
+	// Token: 0x06000EFA RID: 3834 RVA: 0x000616C0 File Offset: 0x0005F8C0
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		World world = GameManager.Instance.World;
@@ -38,7 +38,7 @@ public class ConsoleCmdAIDirectorSpawnSupplyCrate : ConsoleCmdAbstract
 		world.SpawnEntityInWorld(entity);
 	}
 
-	// Token: 0x06000EF1 RID: 3825 RVA: 0x00061790 File Offset: 0x0005F990
+	// Token: 0x06000EFB RID: 3835 RVA: 0x0006176C File Offset: 0x0005F96C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{

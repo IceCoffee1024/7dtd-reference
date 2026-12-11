@@ -5,11 +5,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019B7 RID: 6583
+	// Token: 0x020019C9 RID: 6601
 	[Preserve]
 	public class ActionAddEntitiesToGroup : BaseAction
 	{
-		// Token: 0x0600CA39 RID: 51769 RVA: 0x0049C2A8 File Offset: 0x0049A4A8
+		// Token: 0x0600CAA9 RID: 51881 RVA: 0x0049F590 File Offset: 0x0049D790
 		public override BaseAction.ActionCompleteStates OnPerformAction()
 		{
 			FastTags<TagGroup.Global> fastTags = ((this.tag == "") ? FastTags<TagGroup.Global>.none : FastTags<TagGroup.Global>.Parse(this.tag));
@@ -76,7 +76,7 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CA3A RID: 51770 RVA: 0x0049C530 File Offset: 0x0049A730
+		// Token: 0x0600CAAA RID: 51882 RVA: 0x0049F818 File Offset: 0x0049DA18
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -91,7 +91,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseEnum<ActionAddEntitiesToGroup.EntityStates>(ActionAddEntitiesToGroup.PropEntityState, ref this.currentState);
 		}
 
-		// Token: 0x0600CA3B RID: 51771 RVA: 0x0049C5E0 File Offset: 0x0049A7E0
+		// Token: 0x0600CAAB RID: 51883 RVA: 0x0049F8C8 File Offset: 0x0049DAC8
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -109,85 +109,85 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009833 RID: 38963
+		// Token: 0x0400989E RID: 39070
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string groupName = "";
 
-		// Token: 0x04009834 RID: 38964
+		// Token: 0x0400989F RID: 39071
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string tag = "";
 
-		// Token: 0x04009835 RID: 38965
+		// Token: 0x040098A0 RID: 39072
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float maxDistance = 10f;
 
-		// Token: 0x04009836 RID: 38966
+		// Token: 0x040098A1 RID: 39073
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool twitchNegative = true;
 
-		// Token: 0x04009837 RID: 38967
+		// Token: 0x040098A2 RID: 39074
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool targetIsOwner;
 
-		// Token: 0x04009838 RID: 38968
+		// Token: 0x040098A3 RID: 39075
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float yHeight = -1f;
 
-		// Token: 0x04009839 RID: 38969
+		// Token: 0x040098A4 RID: 39076
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool excludeTarget = true;
 
-		// Token: 0x0400983A RID: 38970
+		// Token: 0x040098A5 RID: 39077
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool allowPlayers;
 
-		// Token: 0x0400983B RID: 38971
+		// Token: 0x040098A6 RID: 39078
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public ActionAddEntitiesToGroup.EntityStates currentState;
 
-		// Token: 0x0400983C RID: 38972
+		// Token: 0x040098A7 RID: 39079
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropGroupName = "group_name";
 
-		// Token: 0x0400983D RID: 38973
+		// Token: 0x040098A8 RID: 39080
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropTag = "entity_tags";
 
-		// Token: 0x0400983E RID: 38974
+		// Token: 0x040098A9 RID: 39081
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropEntityState = "entity_state";
 
-		// Token: 0x0400983F RID: 38975
+		// Token: 0x040098AA RID: 39082
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropMaxDistance = "max_distance";
 
-		// Token: 0x04009840 RID: 38976
+		// Token: 0x040098AB RID: 39083
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropTwitchNegative = "twitch_negative";
 
-		// Token: 0x04009841 RID: 38977
+		// Token: 0x040098AC RID: 39084
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropTargetIsOwner = "target_is_owner";
 
-		// Token: 0x04009842 RID: 38978
+		// Token: 0x040098AD RID: 39085
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropYHeight = "y_height";
 
-		// Token: 0x04009843 RID: 38979
+		// Token: 0x040098AE RID: 39086
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropExcludeTarget = "exclude_target";
 
-		// Token: 0x04009844 RID: 38980
+		// Token: 0x040098AF RID: 39087
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropAllowPlayers = "allow_players";
 
-		// Token: 0x020019B8 RID: 6584
+		// Token: 0x020019CA RID: 6602
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public enum EntityStates
 		{
-			// Token: 0x04009846 RID: 38982
+			// Token: 0x040098B1 RID: 39089
 			Live,
-			// Token: 0x04009847 RID: 38983
+			// Token: 0x040098B2 RID: 39090
 			Dead
 		}
 	}

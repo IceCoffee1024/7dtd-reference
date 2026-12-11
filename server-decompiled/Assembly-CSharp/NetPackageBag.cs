@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020007B9 RID: 1977
+// Token: 0x020007BA RID: 1978
 [Preserve]
 public class NetPackageBag : NetPackage
 {
-	// Token: 0x17000636 RID: 1590
-	// (get) Token: 0x06003AC7 RID: 15047 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000635 RID: 1589
+	// (get) Token: 0x06003AE6 RID: 15078 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -15,7 +15,7 @@ public class NetPackageBag : NetPackage
 		}
 	}
 
-	// Token: 0x06003AC8 RID: 15048 RVA: 0x0017D360 File Offset: 0x0017B560
+	// Token: 0x06003AE7 RID: 15079 RVA: 0x0017DC0C File Offset: 0x0017BE0C
 	public NetPackageBag Setup(int _entityId, Bag _bag)
 	{
 		this.entityId = _entityId;
@@ -27,14 +27,14 @@ public class NetPackageBag : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003AC9 RID: 15049 RVA: 0x0017D3B4 File Offset: 0x0017B5B4
+	// Token: 0x06003AE8 RID: 15080 RVA: 0x0017DC60 File Offset: 0x0017BE60
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public ~NetPackageBag()
 	{
 		MemoryPools.poolMemoryStream.FreeSync(this.ms);
 	}
 
-	// Token: 0x06003ACA RID: 15050 RVA: 0x0017D3EC File Offset: 0x0017B5EC
+	// Token: 0x06003AE9 RID: 15081 RVA: 0x0017DC98 File Offset: 0x0017BE98
 	public override void read(PooledBinaryReader _br)
 	{
 		this.entityId = _br.ReadInt32();
@@ -42,7 +42,7 @@ public class NetPackageBag : NetPackage
 		StreamUtils.StreamCopy(_br.BaseStream, this.ms, num, null, true);
 	}
 
-	// Token: 0x06003ACB RID: 15051 RVA: 0x0017D420 File Offset: 0x0017B620
+	// Token: 0x06003AEA RID: 15082 RVA: 0x0017DCCC File Offset: 0x0017BECC
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -51,7 +51,7 @@ public class NetPackageBag : NetPackage
 		this.ms.WriteTo(_bw.BaseStream);
 	}
 
-	// Token: 0x06003ACC RID: 15052 RVA: 0x0017D458 File Offset: 0x0017B658
+	// Token: 0x06003AEB RID: 15083 RVA: 0x0017DD04 File Offset: 0x0017BF04
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -77,11 +77,11 @@ public class NetPackageBag : NetPackage
 		}
 	}
 
-	// Token: 0x04002FE8 RID: 12264
+	// Token: 0x04002FFA RID: 12282
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int entityId;
 
-	// Token: 0x04002FE9 RID: 12265
+	// Token: 0x04002FFB RID: 12283
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PooledExpandableMemoryStream ms = MemoryPools.poolMemoryStream.AllocSync(true);
 }

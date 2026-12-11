@@ -4,10 +4,10 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using UnityEngine;
 
-// Token: 0x020013BE RID: 5054
+// Token: 0x020013C3 RID: 5059
 public sealed class BackedArraySingleView<[IsUnmanaged] T> : IBackedArrayView<T>, IDisposable where T : struct, ValueType
 {
-	// Token: 0x06009ECF RID: 40655 RVA: 0x003C0904 File Offset: 0x003BEB04
+	// Token: 0x06009F08 RID: 40712 RVA: 0x003C2E60 File Offset: 0x003C1060
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BackedArraySingleView<T>.View CreateView()
 	{
@@ -20,7 +20,7 @@ public sealed class BackedArraySingleView<[IsUnmanaged] T> : IBackedArrayView<T>
 		return view;
 	}
 
-	// Token: 0x06009ED0 RID: 40656 RVA: 0x003C0950 File Offset: 0x003BEB50
+	// Token: 0x06009F09 RID: 40713 RVA: 0x003C2EAC File Offset: 0x003C10AC
 	public BackedArraySingleView(IBackedArray<T> array, BackedArrayHandleMode mode, int viewLength = 0)
 	{
 		this.m_array = array;
@@ -38,7 +38,7 @@ public sealed class BackedArraySingleView<[IsUnmanaged] T> : IBackedArrayView<T>
 		this.m_views = new ThreadLocal<BackedArraySingleView<T>.View>(new Func<BackedArraySingleView<T>.View>(this.CreateView), true);
 	}
 
-	// Token: 0x06009ED1 RID: 40657 RVA: 0x003C09D0 File Offset: 0x003BEBD0
+	// Token: 0x06009F0A RID: 40714 RVA: 0x003C2F2C File Offset: 0x003C112C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Dispose(bool disposing)
 	{
@@ -60,21 +60,21 @@ public sealed class BackedArraySingleView<[IsUnmanaged] T> : IBackedArrayView<T>
 		this.m_array = null;
 	}
 
-	// Token: 0x06009ED2 RID: 40658 RVA: 0x003C0A50 File Offset: 0x003BEC50
+	// Token: 0x06009F0B RID: 40715 RVA: 0x003C2FAC File Offset: 0x003C11AC
 	public void Dispose()
 	{
 		this.Dispose(true);
 		GC.SuppressFinalize(this);
 	}
 
-	// Token: 0x06009ED3 RID: 40659 RVA: 0x003C0A60 File Offset: 0x003BEC60
+	// Token: 0x06009F0C RID: 40716 RVA: 0x003C2FBC File Offset: 0x003C11BC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public ~BackedArraySingleView()
 	{
 		this.Dispose(false);
 	}
 
-	// Token: 0x06009ED4 RID: 40660 RVA: 0x003C0A90 File Offset: 0x003BEC90
+	// Token: 0x06009F0D RID: 40717 RVA: 0x003C2FEC File Offset: 0x003C11EC
 	[Conditional("DEVELOPMENT_BUILD")]
 	[Conditional("UNITY_EDITOR")]
 	[PublicizedFrom(EAccessModifier.Private)]
@@ -86,14 +86,14 @@ public sealed class BackedArraySingleView<[IsUnmanaged] T> : IBackedArrayView<T>
 		}
 	}
 
-	// Token: 0x06009ED5 RID: 40661 RVA: 0x003C0AA5 File Offset: 0x003BECA5
+	// Token: 0x06009F0E RID: 40718 RVA: 0x003C3001 File Offset: 0x003C1201
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsDisposed()
 	{
 		return this.m_array == null;
 	}
 
-	// Token: 0x06009ED6 RID: 40662 RVA: 0x003C0AB0 File Offset: 0x003BECB0
+	// Token: 0x06009F0F RID: 40719 RVA: 0x003C300C File Offset: 0x003C120C
 	[Conditional("DEVELOPMENT_BUILD")]
 	[Conditional("UNITY_EDITOR")]
 	[PublicizedFrom(EAccessModifier.Private)]
@@ -105,8 +105,8 @@ public sealed class BackedArraySingleView<[IsUnmanaged] T> : IBackedArrayView<T>
 		}
 	}
 
-	// Token: 0x170012FA RID: 4858
-	// (get) Token: 0x06009ED7 RID: 40663 RVA: 0x003C0ACA File Offset: 0x003BECCA
+	// Token: 0x17001300 RID: 4864
+	// (get) Token: 0x06009F10 RID: 40720 RVA: 0x003C3026 File Offset: 0x003C1226
 	public int Length
 	{
 		get
@@ -115,8 +115,8 @@ public sealed class BackedArraySingleView<[IsUnmanaged] T> : IBackedArrayView<T>
 		}
 	}
 
-	// Token: 0x170012FB RID: 4859
-	// (get) Token: 0x06009ED8 RID: 40664 RVA: 0x003C0AD2 File Offset: 0x003BECD2
+	// Token: 0x17001301 RID: 4865
+	// (get) Token: 0x06009F11 RID: 40721 RVA: 0x003C302E File Offset: 0x003C122E
 	public BackedArrayHandleMode Mode
 	{
 		get
@@ -125,7 +125,7 @@ public sealed class BackedArraySingleView<[IsUnmanaged] T> : IBackedArrayView<T>
 		}
 	}
 
-	// Token: 0x170012FC RID: 4860
+	// Token: 0x17001302 RID: 4866
 	public T this[int i]
 	{
 		get
@@ -138,7 +138,7 @@ public sealed class BackedArraySingleView<[IsUnmanaged] T> : IBackedArrayView<T>
 		}
 	}
 
-	// Token: 0x06009EDB RID: 40667 RVA: 0x003C0B04 File Offset: 0x003BED04
+	// Token: 0x06009F14 RID: 40724 RVA: 0x003C3060 File Offset: 0x003C1260
 	public void Flush()
 	{
 		foreach (BackedArraySingleView<T>.View view in this.m_views.Values)
@@ -147,51 +147,51 @@ public sealed class BackedArraySingleView<[IsUnmanaged] T> : IBackedArrayView<T>
 		}
 	}
 
-	// Token: 0x06009EDC RID: 40668 RVA: 0x003C0B58 File Offset: 0x003BED58
+	// Token: 0x06009F15 RID: 40725 RVA: 0x003C30B4 File Offset: 0x003C12B4
 	public static int GetDefaultViewLength(int length)
 	{
 		return Mathf.NextPowerOfTwo(4 * (int)Math.Sqrt((double)length));
 	}
 
-	// Token: 0x04007887 RID: 30855
+	// Token: 0x040078AB RID: 30891
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IBackedArray<T> m_array;
 
-	// Token: 0x04007888 RID: 30856
+	// Token: 0x040078AC RID: 30892
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly int m_length;
 
-	// Token: 0x04007889 RID: 30857
+	// Token: 0x040078AD RID: 30893
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly BackedArrayHandleMode m_mode;
 
-	// Token: 0x0400788A RID: 30858
+	// Token: 0x040078AE RID: 30894
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly int m_viewLength;
 
-	// Token: 0x0400788B RID: 30859
+	// Token: 0x040078AF RID: 30895
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ThreadLocal<BackedArraySingleView<T>.View> m_views;
 
-	// Token: 0x0400788C RID: 30860
+	// Token: 0x040078B0 RID: 30896
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int m_viewCount;
 
-	// Token: 0x0400788D RID: 30861
+	// Token: 0x040078B1 RID: 30897
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int VIEW_COUNT_WARNING_THRESHOLD = 16;
 
-	// Token: 0x020013BF RID: 5055
+	// Token: 0x020013C4 RID: 5060
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class View : IDisposable
 	{
-		// Token: 0x06009EDD RID: 40669 RVA: 0x003C0B69 File Offset: 0x003BED69
+		// Token: 0x06009F16 RID: 40726 RVA: 0x003C30C5 File Offset: 0x003C12C5
 		public View(BackedArraySingleView<T> backedArraySingleView)
 		{
 			this.m_backedArraySingleView = backedArraySingleView;
 		}
 
-		// Token: 0x06009EDE RID: 40670 RVA: 0x003C0B84 File Offset: 0x003BED84
+		// Token: 0x06009F17 RID: 40727 RVA: 0x003C30E0 File Offset: 0x003C12E0
 		public void Cache(int offset)
 		{
 			if (this.m_start <= offset && offset < this.m_end)
@@ -233,7 +233,7 @@ public sealed class BackedArraySingleView<[IsUnmanaged] T> : IBackedArrayView<T>
 			this.m_end = offset + viewLength;
 		}
 
-		// Token: 0x170012FD RID: 4861
+		// Token: 0x17001303 RID: 4867
 		public unsafe T this[int i]
 		{
 			get
@@ -248,21 +248,21 @@ public sealed class BackedArraySingleView<[IsUnmanaged] T> : IBackedArrayView<T>
 			}
 		}
 
-		// Token: 0x06009EE1 RID: 40673 RVA: 0x003C0CC8 File Offset: 0x003BEEC8
+		// Token: 0x06009F1A RID: 40730 RVA: 0x003C3224 File Offset: 0x003C1424
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public ~View()
 		{
 			this.Dispose(false);
 		}
 
-		// Token: 0x06009EE2 RID: 40674 RVA: 0x003C0CF8 File Offset: 0x003BEEF8
+		// Token: 0x06009F1B RID: 40731 RVA: 0x003C3254 File Offset: 0x003C1454
 		public void Dispose()
 		{
 			this.Dispose(true);
 			GC.SuppressFinalize(this);
 		}
 
-		// Token: 0x06009EE3 RID: 40675 RVA: 0x003C0D08 File Offset: 0x003BEF08
+		// Token: 0x06009F1C RID: 40732 RVA: 0x003C3264 File Offset: 0x003C1464
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Dispose(bool isDisposing)
 		{
@@ -285,23 +285,23 @@ public sealed class BackedArraySingleView<[IsUnmanaged] T> : IBackedArrayView<T>
 			}
 		}
 
-		// Token: 0x0400788E RID: 30862
+		// Token: 0x040078B2 RID: 30898
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly BackedArraySingleView<T> m_backedArraySingleView;
 
-		// Token: 0x0400788F RID: 30863
+		// Token: 0x040078B3 RID: 30899
 		public IBackedArrayHandle m_handle;
 
-		// Token: 0x04007890 RID: 30864
+		// Token: 0x040078B4 RID: 30900
 		public unsafe T* m_ptr;
 
-		// Token: 0x04007891 RID: 30865
+		// Token: 0x040078B5 RID: 30901
 		public int m_start;
 
-		// Token: 0x04007892 RID: 30866
+		// Token: 0x040078B6 RID: 30902
 		public int m_end;
 
-		// Token: 0x04007893 RID: 30867
+		// Token: 0x040078B7 RID: 30903
 		[PublicizedFrom(EAccessModifier.Private)]
 		public object m_disposeLock = new object();
 	}

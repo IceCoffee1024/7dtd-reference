@@ -3,11 +3,11 @@ using Audio;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FD7 RID: 4055
+// Token: 0x02000FD9 RID: 4057
 [Preserve]
 public class XUiC_PowerRangedTrapWindowGroup : XUiController
 {
-	// Token: 0x06007F87 RID: 32647 RVA: 0x00308388 File Offset: 0x00306588
+	// Token: 0x06007FAD RID: 32685 RVA: 0x00309BF4 File Offset: 0x00307DF4
 	public override void Init()
 	{
 		base.Init();
@@ -36,9 +36,9 @@ public class XUiC_PowerRangedTrapWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x17000F0A RID: 3850
-	// (get) Token: 0x06007F88 RID: 32648 RVA: 0x0030841C File Offset: 0x0030661C
-	// (set) Token: 0x06007F89 RID: 32649 RVA: 0x00308424 File Offset: 0x00306624
+	// Token: 0x17000F0D RID: 3853
+	// (get) Token: 0x06007FAE RID: 32686 RVA: 0x00309C88 File Offset: 0x00307E88
+	// (set) Token: 0x06007FAF RID: 32687 RVA: 0x00309C90 File Offset: 0x00307E90
 	public TileEntityPoweredRangedTrap TileEntity
 	{
 		get
@@ -57,7 +57,7 @@ public class XUiC_PowerRangedTrapWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06007F8A RID: 32650 RVA: 0x0030847C File Offset: 0x0030667C
+	// Token: 0x06007FB0 RID: 32688 RVA: 0x00309CE8 File Offset: 0x00307EE8
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -85,7 +85,7 @@ public class XUiC_PowerRangedTrapWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06007F8B RID: 32651 RVA: 0x0030855C File Offset: 0x0030675C
+	// Token: 0x06007FB1 RID: 32689 RVA: 0x00309DC8 File Offset: 0x00307FC8
 	public override void OnOpen()
 	{
 		if (base.ViewComponent != null && !base.ViewComponent.IsVisible)
@@ -113,7 +113,7 @@ public class XUiC_PowerRangedTrapWindowGroup : XUiController
 		this.TileEntity.Destroyed += this.TileEntity_Destroyed;
 	}
 
-	// Token: 0x06007F8C RID: 32652 RVA: 0x0030868C File Offset: 0x0030688C
+	// Token: 0x06007FB2 RID: 32690 RVA: 0x00309EF8 File Offset: 0x003080F8
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -127,7 +127,7 @@ public class XUiC_PowerRangedTrapWindowGroup : XUiController
 		this.TileEntity.Destroyed -= this.TileEntity_Destroyed;
 	}
 
-	// Token: 0x06007F8D RID: 32653 RVA: 0x00308700 File Offset: 0x00306900
+	// Token: 0x06007FB3 RID: 32691 RVA: 0x00309F6C File Offset: 0x0030816C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TileEntity_Destroyed(ITileEntity te)
 	{
@@ -146,34 +146,34 @@ public class XUiC_PowerRangedTrapWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x04005EB1 RID: 24241
+	// Token: 0x04005EC6 RID: 24262
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_WindowNonPagingHeader nonPagingHeader;
 
-	// Token: 0x04005EB2 RID: 24242
+	// Token: 0x04005EC7 RID: 24263
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_PowerRangedTrapOptions optionsWindow;
 
-	// Token: 0x04005EB3 RID: 24243
+	// Token: 0x04005EC8 RID: 24264
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_PowerRangedAmmoSlots ammoWindow;
 
-	// Token: 0x04005EB4 RID: 24244
+	// Token: 0x04005EC9 RID: 24265
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_CameraWindow cameraWindowPreview;
 
-	// Token: 0x04005EB5 RID: 24245
+	// Token: 0x04005ECA RID: 24266
 	public static string ID = "powerrangedtrap";
 
-	// Token: 0x04005EB6 RID: 24246
+	// Token: 0x04005ECB RID: 24267
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool activeKeyDown;
 
-	// Token: 0x04005EB7 RID: 24247
+	// Token: 0x04005ECC RID: 24268
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool wasReleased;
 
-	// Token: 0x04005EB8 RID: 24248
+	// Token: 0x04005ECD RID: 24269
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TileEntityPoweredRangedTrap tileEntity;
 }

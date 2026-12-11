@@ -4,33 +4,33 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020001EB RID: 491
+// Token: 0x020001EA RID: 490
 [Preserve]
 public class ConsoleCmdAutomation : ConsoleCmdAbstract
 {
-	// Token: 0x06000EFA RID: 3834 RVA: 0x000618E0 File Offset: 0x0005FAE0
+	// Token: 0x06000F04 RID: 3844 RVA: 0x000618BC File Offset: 0x0005FABC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "automation", "auto" };
 	}
 
-	// Token: 0x06000EFB RID: 3835 RVA: 0x000618F8 File Offset: 0x0005FAF8
+	// Token: 0x06000F05 RID: 3845 RVA: 0x000618D4 File Offset: 0x0005FAD4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Automation Script Runner";
 	}
 
-	// Token: 0x06000EFC RID: 3836 RVA: 0x000618FF File Offset: 0x0005FAFF
+	// Token: 0x06000F06 RID: 3846 RVA: 0x000618DB File Offset: 0x0005FADB
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Type 'auto' in the console or see source XML doc for full usage.";
 	}
 
-	// Token: 0x17000133 RID: 307
-	// (get) Token: 0x06000EFD RID: 3837 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000132 RID: 306
+	// (get) Token: 0x06000F07 RID: 3847 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedInMainMenu
 	{
 		get
@@ -39,8 +39,8 @@ public class ConsoleCmdAutomation : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x17000134 RID: 308
-	// (get) Token: 0x06000EFE RID: 3838 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000133 RID: 307
+	// (get) Token: 0x06000F08 RID: 3848 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -49,8 +49,8 @@ public class ConsoleCmdAutomation : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x17000135 RID: 309
-	// (get) Token: 0x06000EFF RID: 3839 RVA: 0x00061906 File Offset: 0x0005FB06
+	// Token: 0x17000134 RID: 308
+	// (get) Token: 0x06000F09 RID: 3849 RVA: 0x000618E2 File Offset: 0x0005FAE2
 	public override int DefaultPermissionLevel
 	{
 		get
@@ -59,7 +59,7 @@ public class ConsoleCmdAutomation : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06000F00 RID: 3840 RVA: 0x00061910 File Offset: 0x0005FB10
+	// Token: 0x06000F0A RID: 3850 RVA: 0x000618EC File Offset: 0x0005FAEC
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count == 0)
@@ -153,7 +153,7 @@ public class ConsoleCmdAutomation : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("Unknown sub-command '" + _params[0] + "'. See 'help auto'.");
 	}
 
-	// Token: 0x06000F01 RID: 3841 RVA: 0x00061ABB File Offset: 0x0005FCBB
+	// Token: 0x06000F0B RID: 3851 RVA: 0x00061A97 File Offset: 0x0005FC97
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CmdNew(List<string> p)
 	{
@@ -165,14 +165,14 @@ public class ConsoleCmdAutomation : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("New empty script created.");
 	}
 
-	// Token: 0x06000F02 RID: 3842 RVA: 0x00061AE4 File Offset: 0x0005FCE4
+	// Token: 0x06000F0C RID: 3852 RVA: 0x00061AC0 File Offset: 0x0005FCC0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CmdShow()
 	{
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output(AutomationRunner.Instance.CurrentScript.Describe());
 	}
 
-	// Token: 0x06000F03 RID: 3843 RVA: 0x00061B00 File Offset: 0x0005FD00
+	// Token: 0x06000F0D RID: 3853 RVA: 0x00061ADC File Offset: 0x0005FCDC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CmdRemove(List<string> p)
 	{
@@ -197,7 +197,7 @@ public class ConsoleCmdAutomation : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("Removed step: " + text);
 	}
 
-	// Token: 0x06000F04 RID: 3844 RVA: 0x00061BB0 File Offset: 0x0005FDB0
+	// Token: 0x06000F0E RID: 3854 RVA: 0x00061B8C File Offset: 0x0005FD8C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CmdSave(List<string> p)
 	{
@@ -210,7 +210,7 @@ public class ConsoleCmdAutomation : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("Script saved as '" + p[1] + "'.");
 	}
 
-	// Token: 0x06000F05 RID: 3845 RVA: 0x00061C0C File Offset: 0x0005FE0C
+	// Token: 0x06000F0F RID: 3855 RVA: 0x00061BE8 File Offset: 0x0005FDE8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CmdLoad(List<string> p)
 	{
@@ -237,7 +237,7 @@ public class ConsoleCmdAutomation : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output(automationScript.Describe());
 	}
 
-	// Token: 0x06000F06 RID: 3846 RVA: 0x00061C9C File Offset: 0x0005FE9C
+	// Token: 0x06000F10 RID: 3856 RVA: 0x00061C78 File Offset: 0x0005FE78
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CmdList()
 	{
@@ -250,7 +250,7 @@ public class ConsoleCmdAutomation : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("Saved scripts:\n" + string.Join("\n", list.ConvertAll<string>((string n) => "  " + n)));
 	}
 
-	// Token: 0x06000F07 RID: 3847 RVA: 0x00061D0C File Offset: 0x0005FF0C
+	// Token: 0x06000F11 RID: 3857 RVA: 0x00061CE8 File Offset: 0x0005FEE8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CmdAdd(List<string> p)
 	{
@@ -618,7 +618,7 @@ public class ConsoleCmdAutomation : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("Added: " + automationStep.Describe(currentScript.steps.Count - 1));
 	}
 
-	// Token: 0x06000F08 RID: 3848 RVA: 0x000626B9 File Offset: 0x000608B9
+	// Token: 0x06000F12 RID: 3858 RVA: 0x00062695 File Offset: 0x00060895
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CmdRun(List<string> p)
 	{
@@ -630,14 +630,14 @@ public class ConsoleCmdAutomation : ConsoleCmdAbstract
 		AutomationRunner.Instance.StartRuns();
 	}
 
-	// Token: 0x06000F09 RID: 3849 RVA: 0x000626E1 File Offset: 0x000608E1
+	// Token: 0x06000F13 RID: 3859 RVA: 0x000626BD File Offset: 0x000608BD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CmdAbort()
 	{
 		AutomationRunner.Instance.Abort();
 	}
 
-	// Token: 0x06000F0A RID: 3850 RVA: 0x000626ED File Offset: 0x000608ED
+	// Token: 0x06000F14 RID: 3860 RVA: 0x000626C9 File Offset: 0x000608C9
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool RequireWorld()
 	{
@@ -649,7 +649,7 @@ public class ConsoleCmdAutomation : ConsoleCmdAbstract
 		return false;
 	}
 
-	// Token: 0x06000F0B RID: 3851 RVA: 0x0006270D File Offset: 0x0006090D
+	// Token: 0x06000F15 RID: 3861 RVA: 0x000626E9 File Offset: 0x000608E9
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool RequireNotRunning()
 	{
@@ -661,35 +661,35 @@ public class ConsoleCmdAutomation : ConsoleCmdAbstract
 		return false;
 	}
 
-	// Token: 0x06000F0C RID: 3852 RVA: 0x0006272D File Offset: 0x0006092D
+	// Token: 0x06000F16 RID: 3862 RVA: 0x00062709 File Offset: 0x00060909
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float DefaultLegDuration(Vector3 a, Vector3 b)
 	{
 		return Mathf.Max(0.25f, Vector3.Distance(a, b) / 10f);
 	}
 
-	// Token: 0x06000F0D RID: 3853 RVA: 0x000144B6 File Offset: 0x000126B6
+	// Token: 0x06000F17 RID: 3863 RVA: 0x000142EA File Offset: 0x000124EA
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string Fmt(Vector3 v)
 	{
 		return string.Format("({0:F1}, {1:F1}, {2:F1})", v.x, v.y, v.z);
 	}
 
-	// Token: 0x06000F0E RID: 3854 RVA: 0x00062746 File Offset: 0x00060946
+	// Token: 0x06000F18 RID: 3864 RVA: 0x00062722 File Offset: 0x00060922
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 PlayerPos()
 	{
 		return GameManager.Instance.World.GetPrimaryPlayer().position;
 	}
 
-	// Token: 0x06000F0F RID: 3855 RVA: 0x0006275C File Offset: 0x0006095C
+	// Token: 0x06000F19 RID: 3865 RVA: 0x00062738 File Offset: 0x00060938
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 PlayerForward()
 	{
 		return GameManager.Instance.World.GetPrimaryPlayer().transform.forward;
 	}
 
-	// Token: 0x06000F10 RID: 3856 RVA: 0x00062778 File Offset: 0x00060978
+	// Token: 0x06000F1A RID: 3866 RVA: 0x00062754 File Offset: 0x00060954
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool TryParseVec3(List<string> p, int startIndex, out Vector3 v)
 	{
@@ -697,11 +697,11 @@ public class ConsoleCmdAutomation : ConsoleCmdAbstract
 		return p.Count >= startIndex + 3 && (float.TryParse(p[startIndex], out v.x) && float.TryParse(p[startIndex + 1], out v.y)) && float.TryParse(p[startIndex + 2], out v.z);
 	}
 
-	// Token: 0x04000C84 RID: 3204
+	// Token: 0x04000C89 RID: 3209
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float DefaultFlyMetersPerSec = 10f;
 
-	// Token: 0x04000C85 RID: 3205
+	// Token: 0x04000C8A RID: 3210
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3? _pendingStartPoint;
 }

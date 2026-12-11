@@ -1,16 +1,16 @@
 ﻿using System;
 
-// Token: 0x02000937 RID: 2359
+// Token: 0x02000938 RID: 2360
 public class EventPrefabsClient
 {
-	// Token: 0x060043D4 RID: 17364 RVA: 0x001A9BEC File Offset: 0x001A7DEC
+	// Token: 0x060043F3 RID: 17395 RVA: 0x001AA518 File Offset: 0x001A8718
 	public EventPrefabsClient(PrefabCache prefabCache, DynamicPrefabDecorator dynamicPrefabDecorator)
 	{
 		this.prefabCache = prefabCache;
 		this.dpd = dynamicPrefabDecorator;
 	}
 
-	// Token: 0x060043D5 RID: 17365 RVA: 0x001A9C04 File Offset: 0x001A7E04
+	// Token: 0x060043F4 RID: 17396 RVA: 0x001AA530 File Offset: 0x001A8730
 	public void TryAdd(int id, string prefabName, byte rotation, Vector3i position)
 	{
 		if (this.dpd.GetPrefab(id) != null)
@@ -30,7 +30,7 @@ public class EventPrefabsClient
 		DecoManager.Instance.ClearDecoObjectsInArea(prefabInstance.boundingBoxPosition, prefabInstance.boundingBoxSize);
 	}
 
-	// Token: 0x060043D6 RID: 17366 RVA: 0x001A9CB0 File Offset: 0x001A7EB0
+	// Token: 0x060043F5 RID: 17397 RVA: 0x001AA5DC File Offset: 0x001A87DC
 	public void Remove(int id, string prefabName, byte rotation, Vector3i position)
 	{
 		PrefabInstance prefab = this.dpd.GetPrefab(id);
@@ -64,11 +64,11 @@ public class EventPrefabsClient
 		this.dpd.RemoveEventPrefab(prefab);
 	}
 
-	// Token: 0x040036FE RID: 14078
+	// Token: 0x04003710 RID: 14096
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PrefabCache prefabCache;
 
-	// Token: 0x040036FF RID: 14079
+	// Token: 0x04003711 RID: 14097
 	[PublicizedFrom(EAccessModifier.Private)]
 	public DynamicPrefabDecorator dpd;
 }

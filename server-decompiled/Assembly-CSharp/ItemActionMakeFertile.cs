@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020005BF RID: 1471
+// Token: 0x020005BE RID: 1470
 [Preserve]
 public class ItemActionMakeFertile : ItemActionMelee
 {
-	// Token: 0x0600300D RID: 12301 RVA: 0x00132A94 File Offset: 0x00130C94
+	// Token: 0x06003022 RID: 12322 RVA: 0x00132FEC File Offset: 0x001311EC
 	public override void ReadFrom(DynamicProperties _props)
 	{
 		base.ReadFrom(_props);
@@ -33,7 +33,7 @@ public class ItemActionMakeFertile : ItemActionMelee
 		}
 	}
 
-	// Token: 0x0600300E RID: 12302 RVA: 0x00132B7C File Offset: 0x00130D7C
+	// Token: 0x06003023 RID: 12323 RVA: 0x001330D4 File Offset: 0x001312D4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void hitTheTarget(ItemActionMelee.InventoryDataMelee _actionData, WorldRayHitInfo hitInfo, float damageScale)
 	{
@@ -79,17 +79,17 @@ public class ItemActionMakeFertile : ItemActionMelee
 		}
 	}
 
-	// Token: 0x0600300F RID: 12303 RVA: 0x00132DA5 File Offset: 0x00130FA5
+	// Token: 0x06003024 RID: 12324 RVA: 0x001332FD File Offset: 0x001314FD
 	public override RenderCubeType GetFocusType(ItemActionData _actionData)
 	{
 		return RenderCubeType.FullBlockBothSides;
 	}
 
-	// Token: 0x0400250B RID: 9483
+	// Token: 0x04002513 RID: 9491
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public BlockValue fertileBlock;
 
-	// Token: 0x0400250C RID: 9484
+	// Token: 0x04002514 RID: 9492
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public BlockValue adjacentBlock;
 }

@@ -2,16 +2,16 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x020014C2 RID: 5314
+// Token: 0x020014C7 RID: 5319
 public class ReleaseAssetsOnDestroy : MonoBehaviour
 {
-	// Token: 0x0600A641 RID: 42561 RVA: 0x003DEDA6 File Offset: 0x003DCFA6
+	// Token: 0x0600A67A RID: 42618 RVA: 0x003E1522 File Offset: 0x003DF722
 	public void AddAssetHandle(LoadManager.IAssetHandle handle)
 	{
 		this.assetHandles.Add(handle);
 	}
 
-	// Token: 0x0600A642 RID: 42562 RVA: 0x003DEDB4 File Offset: 0x003DCFB4
+	// Token: 0x0600A67B RID: 42619 RVA: 0x003E1530 File Offset: 0x003DF730
 	public void CopyTo(ReleaseAssetsOnDestroy other)
 	{
 		foreach (LoadManager.IAssetHandle assetHandle in other.assetHandles)
@@ -20,7 +20,7 @@ public class ReleaseAssetsOnDestroy : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600A643 RID: 42563 RVA: 0x003DEE14 File Offset: 0x003DD014
+	// Token: 0x0600A67C RID: 42620 RVA: 0x003E1590 File Offset: 0x003DF790
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDestroy()
 	{
@@ -31,7 +31,7 @@ public class ReleaseAssetsOnDestroy : MonoBehaviour
 		this.assetHandles.Clear();
 	}
 
-	// Token: 0x04007BD7 RID: 31703
+	// Token: 0x04007BFB RID: 31739
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public List<LoadManager.IAssetHandle> assetHandles = new List<LoadManager.IAssetHandle>();

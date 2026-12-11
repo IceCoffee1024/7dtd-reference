@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine.Pool;
 
-// Token: 0x0200058F RID: 1423
+// Token: 0x0200058E RID: 1422
 public class LockManager
 {
-	// Token: 0x17000518 RID: 1304
-	// (get) Token: 0x06002EA7 RID: 11943 RVA: 0x001276E8 File Offset: 0x001258E8
+	// Token: 0x17000517 RID: 1303
+	// (get) Token: 0x06002EBA RID: 11962 RVA: 0x00127B58 File Offset: 0x00125D58
 	public static LockManager Instance
 	{
 		get
@@ -19,7 +19,7 @@ public class LockManager
 		}
 	}
 
-	// Token: 0x06002EA8 RID: 11944 RVA: 0x00127700 File Offset: 0x00125900
+	// Token: 0x06002EBB RID: 11963 RVA: 0x00127B70 File Offset: 0x00125D70
 	public void Init()
 	{
 		if (this.pendingClientLocks.Count > 0 || this.singleLocks.CountKeys > 0 || this.sharedLocks.CountValues > 0)
@@ -34,7 +34,7 @@ public class LockManager
 		this.lastUpdate = DateTime.UtcNow;
 	}
 
-	// Token: 0x06002EA9 RID: 11945 RVA: 0x00127784 File Offset: 0x00125984
+	// Token: 0x06002EBC RID: 11964 RVA: 0x00127BF4 File Offset: 0x00125DF4
 	public void Update()
 	{
 		if (GameManager.Instance.World == null)
@@ -82,7 +82,7 @@ public class LockManager
 		}
 	}
 
-	// Token: 0x06002EAA RID: 11946 RVA: 0x001278F4 File Offset: 0x00125AF4
+	// Token: 0x06002EBD RID: 11965 RVA: 0x00127D64 File Offset: 0x00125F64
 	public bool IsLockedByLocalPlayer(ILockTarget _target, ushort _channel = 0)
 	{
 		if (_target == null)
@@ -118,7 +118,7 @@ public class LockManager
 		return !_target.IsSharedLock(_channel) && this.singleLocks.TryGetByValue(lockEntry, out num) && num == primaryPlayerId;
 	}
 
-	// Token: 0x06002EAB RID: 11947 RVA: 0x001279B4 File Offset: 0x00125BB4
+	// Token: 0x06002EBE RID: 11966 RVA: 0x00127E24 File Offset: 0x00126024
 	public bool IsLockedServer(ILockTarget _target, ushort _channel = 0)
 	{
 		if (!SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -130,7 +130,7 @@ public class LockManager
 		return (_target.IsSharedLock(_channel) && this.sharedLocks.ContainsValue(lockEntry)) || (!_target.IsSharedLock(_channel) && this.singleLocks.ContainsValue(lockEntry));
 	}
 
-	// Token: 0x06002EAC RID: 11948 RVA: 0x00127A15 File Offset: 0x00125C15
+	// Token: 0x06002EBF RID: 11967 RVA: 0x00127E85 File Offset: 0x00126085
 	public void LockRequestLocal(ILockTarget _target, ushort _channel = 0)
 	{
 		if (_target == null)
@@ -142,7 +142,7 @@ public class LockManager
 		this.LockRequestLocal(1, _channel);
 	}
 
-	// Token: 0x06002EAD RID: 11949 RVA: 0x00127A36 File Offset: 0x00125C36
+	// Token: 0x06002EC0 RID: 11968 RVA: 0x00127EA6 File Offset: 0x001260A6
 	public void LockRequestLocal(ILockTarget _targetA, ILockTarget _targetB, ushort _channel = 0)
 	{
 		if (_targetA == null || _targetB == null)
@@ -155,7 +155,7 @@ public class LockManager
 		this.LockRequestLocal(2, _channel);
 	}
 
-	// Token: 0x06002EAE RID: 11950 RVA: 0x00127A63 File Offset: 0x00125C63
+	// Token: 0x06002EC1 RID: 11969 RVA: 0x00127ED3 File Offset: 0x001260D3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LockRequestLocal(int _count, ushort _channel)
 	{
@@ -163,7 +163,7 @@ public class LockManager
 		Array.Clear(this.requestTargets, 0, _count);
 	}
 
-	// Token: 0x06002EAF RID: 11951 RVA: 0x00127A88 File Offset: 0x00125C88
+	// Token: 0x06002EC2 RID: 11970 RVA: 0x00127EF8 File Offset: 0x001260F8
 	public unsafe void LockRequestLocal(ReadOnlySpan<ILockTarget> _targets, ushort _channel = 0)
 	{
 		if (_targets == null || _targets.Length == 0)
@@ -209,7 +209,7 @@ public class LockManager
 		}
 	}
 
-	// Token: 0x06002EB0 RID: 11952 RVA: 0x00127BD4 File Offset: 0x00125DD4
+	// Token: 0x06002EC3 RID: 11971 RVA: 0x00128044 File Offset: 0x00126244
 	public void ProcessRequest(PooledBinaryReader _br, int _playerId)
 	{
 		if (!SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -225,7 +225,7 @@ public class LockManager
 		this.UnlockRequestServer(_playerId, false);
 	}
 
-	// Token: 0x06002EB1 RID: 11953 RVA: 0x00127C08 File Offset: 0x00125E08
+	// Token: 0x06002EC4 RID: 11972 RVA: 0x00128078 File Offset: 0x00126278
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LockRequestServer(int _playerId, PooledBinaryReader _br)
 	{
@@ -325,7 +325,7 @@ public class LockManager
 		}
 	}
 
-	// Token: 0x06002EB2 RID: 11954 RVA: 0x00127EFC File Offset: 0x001260FC
+	// Token: 0x06002EC5 RID: 11973 RVA: 0x0012836C File Offset: 0x0012656C
 	public void ProcessResponse(PooledBinaryReader _br)
 	{
 		if (_br.ReadBoolean())
@@ -336,7 +336,7 @@ public class LockManager
 		this.UnlockResponseLocal(_br);
 	}
 
-	// Token: 0x06002EB3 RID: 11955 RVA: 0x00127F18 File Offset: 0x00126118
+	// Token: 0x06002EC6 RID: 11974 RVA: 0x00128388 File Offset: 0x00126588
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LockResponseLocal(PooledBinaryReader _br)
 	{
@@ -399,7 +399,7 @@ public class LockManager
 		}
 	}
 
-	// Token: 0x06002EB4 RID: 11956 RVA: 0x00128094 File Offset: 0x00126294
+	// Token: 0x06002EC7 RID: 11975 RVA: 0x00128504 File Offset: 0x00126704
 	public void UnlockRequestLocal()
 	{
 		if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsClient)
@@ -422,7 +422,7 @@ public class LockManager
 		}
 	}
 
-	// Token: 0x06002EB5 RID: 11957 RVA: 0x00128124 File Offset: 0x00126324
+	// Token: 0x06002EC8 RID: 11976 RVA: 0x00128594 File Offset: 0x00126794
 	public void UnlockRequestServer(int _playerId, bool _isForceUnlocked)
 	{
 		if (!SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -487,7 +487,7 @@ public class LockManager
 		}
 	}
 
-	// Token: 0x06002EB6 RID: 11958 RVA: 0x001282E4 File Offset: 0x001264E4
+	// Token: 0x06002EC9 RID: 11977 RVA: 0x00128754 File Offset: 0x00126954
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DispatchRequest(PooledExpandableMemoryStream _request)
 	{
@@ -504,7 +504,7 @@ public class LockManager
 		}
 	}
 
-	// Token: 0x06002EB7 RID: 11959 RVA: 0x00128364 File Offset: 0x00126564
+	// Token: 0x06002ECA RID: 11978 RVA: 0x001287D4 File Offset: 0x001269D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DispatchResponse(PooledExpandableMemoryStream _response, int _playerId)
 	{
@@ -521,7 +521,7 @@ public class LockManager
 		}
 	}
 
-	// Token: 0x06002EB8 RID: 11960 RVA: 0x001283EC File Offset: 0x001265EC
+	// Token: 0x06002ECB RID: 11979 RVA: 0x0012885C File Offset: 0x00126A5C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UnlockResponseLocal(PooledBinaryReader _br)
 	{
@@ -543,7 +543,7 @@ public class LockManager
 		}
 	}
 
-	// Token: 0x06002EB9 RID: 11961 RVA: 0x00128470 File Offset: 0x00126670
+	// Token: 0x06002ECC RID: 11980 RVA: 0x001288E0 File Offset: 0x00126AE0
 	public void ForceUnlockAll()
 	{
 		if (!SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -562,7 +562,7 @@ public class LockManager
 		}
 	}
 
-	// Token: 0x06002EBA RID: 11962 RVA: 0x001284E8 File Offset: 0x001266E8
+	// Token: 0x06002ECD RID: 11981 RVA: 0x00128958 File Offset: 0x00126B58
 	public void ForceUnlockByPlayer(int _playerId)
 	{
 		if (!SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -573,7 +573,7 @@ public class LockManager
 		this.UnlockRequestServer(_playerId, true);
 	}
 
-	// Token: 0x06002EBB RID: 11963 RVA: 0x0012850C File Offset: 0x0012670C
+	// Token: 0x06002ECE RID: 11982 RVA: 0x0012897C File Offset: 0x00126B7C
 	public void ForceUnlockLockTarget(ILockTarget _target)
 	{
 		if (!SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -619,7 +619,7 @@ public class LockManager
 		Log.Warning("[LockManager] Target is not locked.");
 	}
 
-	// Token: 0x06002EBC RID: 11964 RVA: 0x00128698 File Offset: 0x00126898
+	// Token: 0x06002ECF RID: 11983 RVA: 0x00128B08 File Offset: 0x00126D08
 	public void ForceUnlockByChunk(HashSetLong chunks)
 	{
 		if (!SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -687,7 +687,7 @@ public class LockManager
 		}
 	}
 
-	// Token: 0x06002EBD RID: 11965 RVA: 0x00128924 File Offset: 0x00126B24
+	// Token: 0x06002ED0 RID: 11984 RVA: 0x00128D94 File Offset: 0x00126F94
 	public void ProcessKeepOpen(int _playerId)
 	{
 		if (!SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -702,7 +702,7 @@ public class LockManager
 		}
 	}
 
-	// Token: 0x06002EBE RID: 11966 RVA: 0x0012895C File Offset: 0x00126B5C
+	// Token: 0x06002ED1 RID: 11985 RVA: 0x00128DCC File Offset: 0x00126FCC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RefreshPlayerActive(int playerId)
 	{
@@ -716,75 +716,75 @@ public class LockManager
 		this.keepOpenTimes.Remove(playerId);
 	}
 
-	// Token: 0x04002406 RID: 9222
+	// Token: 0x0400240E RID: 9230
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int MaxLocksPerPlayer = 5;
 
-	// Token: 0x04002407 RID: 9223
+	// Token: 0x0400240F RID: 9231
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float KeepOpenTimeoutSeconds = 10f;
 
-	// Token: 0x04002408 RID: 9224
+	// Token: 0x04002410 RID: 9232
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float KeepOpenPeriodSeconds = 2.5f;
 
-	// Token: 0x04002409 RID: 9225
+	// Token: 0x04002411 RID: 9233
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static LockManager _instance;
 
-	// Token: 0x0400240A RID: 9226
+	// Token: 0x04002412 RID: 9234
 	[PublicizedFrom(EAccessModifier.Private)]
 	public HashSet<int> playersWithLocks = new HashSet<int>();
 
-	// Token: 0x0400240B RID: 9227
+	// Token: 0x04002413 RID: 9235
 	[PublicizedFrom(EAccessModifier.Private)]
 	public OneToManyDictionary<int, LockManager.LockEntry> singleLocks = new OneToManyDictionary<int, LockManager.LockEntry>();
 
-	// Token: 0x0400240C RID: 9228
+	// Token: 0x04002414 RID: 9236
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ManyToManyDictionary<int, LockManager.LockEntry> sharedLocks = new ManyToManyDictionary<int, LockManager.LockEntry>();
 
-	// Token: 0x0400240D RID: 9229
+	// Token: 0x04002415 RID: 9237
 	[PublicizedFrom(EAccessModifier.Private)]
 	public HashSet<LockManager.LockEntry> pendingClientLocks = new HashSet<LockManager.LockEntry>();
 
-	// Token: 0x0400240E RID: 9230
+	// Token: 0x04002416 RID: 9238
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly ILockTarget[] requestTargets = new ILockTarget[5];
 
-	// Token: 0x0400240F RID: 9231
+	// Token: 0x04002417 RID: 9239
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<int, DateTime> keepOpenTimes = new Dictionary<int, DateTime>();
 
-	// Token: 0x04002410 RID: 9232
+	// Token: 0x04002418 RID: 9240
 	[PublicizedFrom(EAccessModifier.Private)]
 	public DateTime lastUpdate;
 
-	// Token: 0x02000590 RID: 1424
+	// Token: 0x0200058F RID: 1423
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly struct LockEntry : IEquatable<LockManager.LockEntry>
 	{
-		// Token: 0x06002EC0 RID: 11968 RVA: 0x00128A1A File Offset: 0x00126C1A
+		// Token: 0x06002ED3 RID: 11987 RVA: 0x00128E8A File Offset: 0x0012708A
 		public LockEntry(ILockTarget target, ushort channel = 0)
 		{
 			this.Target = target;
 			this.Channel = channel;
 		}
 
-		// Token: 0x06002EC1 RID: 11969 RVA: 0x00128A2A File Offset: 0x00126C2A
+		// Token: 0x06002ED4 RID: 11988 RVA: 0x00128E9A File Offset: 0x0012709A
 		public bool Equals(LockManager.LockEntry other)
 		{
 			return this.Target == other.Target && this.Channel == other.Channel;
 		}
 
-		// Token: 0x06002EC2 RID: 11970 RVA: 0x00128A4A File Offset: 0x00126C4A
+		// Token: 0x06002ED5 RID: 11989 RVA: 0x00128EBA File Offset: 0x001270BA
 		public override int GetHashCode()
 		{
 			ILockTarget target = this.Target;
 			return HashCode.Combine<int, ushort>((target != null) ? target.GetHashCode() : 0, this.Channel);
 		}
 
-		// Token: 0x06002EC3 RID: 11971 RVA: 0x00128A6C File Offset: 0x00126C6C
+		// Token: 0x06002ED6 RID: 11990 RVA: 0x00128EDC File Offset: 0x001270DC
 		public override bool Equals(object obj)
 		{
 			if (obj is LockManager.LockEntry)
@@ -795,22 +795,22 @@ public class LockManager
 			return false;
 		}
 
-		// Token: 0x06002EC4 RID: 11972 RVA: 0x00128A91 File Offset: 0x00126C91
+		// Token: 0x06002ED7 RID: 11991 RVA: 0x00128F01 File Offset: 0x00127101
 		public static bool operator ==(LockManager.LockEntry left, LockManager.LockEntry right)
 		{
 			return left.Equals(right);
 		}
 
-		// Token: 0x06002EC5 RID: 11973 RVA: 0x00128A9B File Offset: 0x00126C9B
+		// Token: 0x06002ED8 RID: 11992 RVA: 0x00128F0B File Offset: 0x0012710B
 		public static bool operator !=(LockManager.LockEntry left, LockManager.LockEntry right)
 		{
 			return !left.Equals(right);
 		}
 
-		// Token: 0x04002411 RID: 9233
+		// Token: 0x04002419 RID: 9241
 		public readonly ILockTarget Target;
 
-		// Token: 0x04002412 RID: 9234
+		// Token: 0x0400241A RID: 9242
 		public readonly ushort Channel;
 	}
 }

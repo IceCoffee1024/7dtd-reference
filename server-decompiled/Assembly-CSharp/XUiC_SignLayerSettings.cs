@@ -1,14 +1,14 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02001059 RID: 4185
+// Token: 0x0200105B RID: 4187
 [Preserve]
 public abstract class XUiC_SignLayerSettings : XUiController
 {
-	// Token: 0x06008459 RID: 33881
+	// Token: 0x0600847F RID: 33919
 	public abstract void SetLayer(SignData.SignLayer layer);
 
-	// Token: 0x0600845A RID: 33882 RVA: 0x0032839C File Offset: 0x0032659C
+	// Token: 0x06008480 RID: 33920 RVA: 0x00329CC4 File Offset: 0x00327EC4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void SetDefaultValue(string id, object value)
 	{
@@ -19,15 +19,15 @@ public abstract class XUiC_SignLayerSettings : XUiController
 		}
 	}
 
-	// Token: 0x0600845B RID: 33883 RVA: 0x00089935 File Offset: 0x00087B35
+	// Token: 0x06008481 RID: 33921 RVA: 0x00089A49 File Offset: 0x00087C49
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiC_SignLayerSettings()
 	{
 	}
 
-	// Token: 0x04006241 RID: 25153
+	// Token: 0x04006256 RID: 25174
 	public Action<string, bool> OnPreLayerSettingsChanged;
 
-	// Token: 0x04006242 RID: 25154
+	// Token: 0x04006257 RID: 25175
 	public Action OnLayerSettingsChanged;
 }

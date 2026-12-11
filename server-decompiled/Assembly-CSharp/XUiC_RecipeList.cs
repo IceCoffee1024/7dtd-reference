@@ -4,13 +4,13 @@ using System.Collections.ObjectModel;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200102C RID: 4140
+// Token: 0x0200102E RID: 4142
 [Preserve]
 public class XUiC_RecipeList : XUiController
 {
-	// Token: 0x17000F4B RID: 3915
-	// (get) Token: 0x06008211 RID: 33297 RVA: 0x003185AB File Offset: 0x003167AB
-	// (set) Token: 0x06008212 RID: 33298 RVA: 0x003185B4 File Offset: 0x003167B4
+	// Token: 0x17000F4E RID: 3918
+	// (get) Token: 0x06008237 RID: 33335 RVA: 0x00319E2F File Offset: 0x0031802F
+	// (set) Token: 0x06008238 RID: 33336 RVA: 0x00319E38 File Offset: 0x00318038
 	public string Workstation
 	{
 		get
@@ -41,23 +41,23 @@ public class XUiC_RecipeList : XUiController
 		}
 	}
 
-	// Token: 0x17000F4C RID: 3916
-	// (get) Token: 0x06008213 RID: 33299 RVA: 0x00318697 File Offset: 0x00316897
-	// (set) Token: 0x06008214 RID: 33300 RVA: 0x0031869F File Offset: 0x0031689F
+	// Token: 0x17000F4F RID: 3919
+	// (get) Token: 0x06008239 RID: 33337 RVA: 0x00319F1B File Offset: 0x0031811B
+	// (set) Token: 0x0600823A RID: 33338 RVA: 0x00319F23 File Offset: 0x00318123
 	public Recipe CurrentRecipe
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x17000F4D RID: 3917
-	// (get) Token: 0x06008215 RID: 33301 RVA: 0x003186A8 File Offset: 0x003168A8
-	// (set) Token: 0x06008216 RID: 33302 RVA: 0x003186B0 File Offset: 0x003168B0
+	// Token: 0x17000F50 RID: 3920
+	// (get) Token: 0x0600823B RID: 33339 RVA: 0x00319F2C File Offset: 0x0031812C
+	// (set) Token: 0x0600823C RID: 33340 RVA: 0x00319F34 File Offset: 0x00318134
 	public XUiC_RecipeCraftCount CraftCount { get; set; }
 
-	// Token: 0x17000F4E RID: 3918
-	// (get) Token: 0x06008217 RID: 33303 RVA: 0x003186B9 File Offset: 0x003168B9
-	// (set) Token: 0x06008218 RID: 33304 RVA: 0x003186C4 File Offset: 0x003168C4
+	// Token: 0x17000F51 RID: 3921
+	// (get) Token: 0x0600823D RID: 33341 RVA: 0x00319F3D File Offset: 0x0031813D
+	// (set) Token: 0x0600823E RID: 33342 RVA: 0x00319F48 File Offset: 0x00318148
 	public int Page
 	{
 		get
@@ -85,14 +85,14 @@ public class XUiC_RecipeList : XUiController
 		}
 	}
 
-	// Token: 0x17000F4F RID: 3919
-	// (get) Token: 0x06008219 RID: 33305 RVA: 0x00318726 File Offset: 0x00316926
-	// (set) Token: 0x0600821A RID: 33306 RVA: 0x0031872E File Offset: 0x0031692E
+	// Token: 0x17000F52 RID: 3922
+	// (get) Token: 0x0600823F RID: 33343 RVA: 0x00319FAA File Offset: 0x003181AA
+	// (set) Token: 0x06008240 RID: 33344 RVA: 0x00319FB2 File Offset: 0x003181B2
 	public XUiC_CraftingInfoWindow InfoWindow { get; set; }
 
-	// Token: 0x17000F50 RID: 3920
-	// (get) Token: 0x0600821B RID: 33307 RVA: 0x00318737 File Offset: 0x00316937
-	// (set) Token: 0x0600821C RID: 33308 RVA: 0x00318740 File Offset: 0x00316940
+	// Token: 0x17000F53 RID: 3923
+	// (get) Token: 0x06008241 RID: 33345 RVA: 0x00319FBB File Offset: 0x003181BB
+	// (set) Token: 0x06008242 RID: 33346 RVA: 0x00319FC4 File Offset: 0x003181C4
 	public XUiC_RecipeEntry SelectedEntry
 	{
 		get
@@ -124,16 +124,16 @@ public class XUiC_RecipeList : XUiController
 	}
 
 	// Token: 0x140000D8 RID: 216
-	// (add) Token: 0x0600821D RID: 33309 RVA: 0x003187E8 File Offset: 0x003169E8
-	// (remove) Token: 0x0600821E RID: 33310 RVA: 0x00318820 File Offset: 0x00316A20
+	// (add) Token: 0x06008243 RID: 33347 RVA: 0x0031A06C File Offset: 0x0031826C
+	// (remove) Token: 0x06008244 RID: 33348 RVA: 0x0031A0A4 File Offset: 0x003182A4
 	public event XUiEvent_RecipeChangedEventHandler RecipeChanged;
 
 	// Token: 0x140000D9 RID: 217
-	// (add) Token: 0x0600821F RID: 33311 RVA: 0x00318858 File Offset: 0x00316A58
-	// (remove) Token: 0x06008220 RID: 33312 RVA: 0x00318890 File Offset: 0x00316A90
+	// (add) Token: 0x06008245 RID: 33349 RVA: 0x0031A0DC File Offset: 0x003182DC
+	// (remove) Token: 0x06008246 RID: 33350 RVA: 0x0031A114 File Offset: 0x00318314
 	public event XUiEvent_PageNumberChangedEventHandler PageNumberChanged;
 
-	// Token: 0x06008221 RID: 33313 RVA: 0x003188C8 File Offset: 0x00316AC8
+	// Token: 0x06008247 RID: 33351 RVA: 0x0031A14C File Offset: 0x0031834C
 	public override void Init()
 	{
 		base.Init();
@@ -174,7 +174,7 @@ public class XUiC_RecipeList : XUiController
 		this.pageChanged = true;
 	}
 
-	// Token: 0x06008222 RID: 33314 RVA: 0x00318A56 File Offset: 0x00316C56
+	// Token: 0x06008248 RID: 33352 RVA: 0x0031A2DA File Offset: 0x003184DA
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleFavoritesChanged(XUiController _sender, int _mouseButton)
 	{
@@ -186,7 +186,7 @@ public class XUiC_RecipeList : XUiController
 		this.pageChanged = true;
 	}
 
-	// Token: 0x06008223 RID: 33315 RVA: 0x00318A93 File Offset: 0x00316C93
+	// Token: 0x06008249 RID: 33353 RVA: 0x0031A317 File Offset: 0x00318517
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleOnScroll(XUiController _sender, float _delta)
 	{
@@ -212,21 +212,21 @@ public class XUiC_RecipeList : XUiController
 		}
 	}
 
-	// Token: 0x06008224 RID: 33316 RVA: 0x00318AC0 File Offset: 0x00316CC0
+	// Token: 0x0600824A RID: 33354 RVA: 0x0031A344 File Offset: 0x00318544
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleOnSubmitHandler(XUiController _sender, string _text)
 	{
 		this.GetRecipeData();
 	}
 
-	// Token: 0x06008225 RID: 33317 RVA: 0x00318AC0 File Offset: 0x00316CC0
+	// Token: 0x0600824B RID: 33355 RVA: 0x0031A344 File Offset: 0x00318544
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleOnChangeHandler(XUiController _sender, string _text, bool _changeFromCode)
 	{
 		this.GetRecipeData();
 	}
 
-	// Token: 0x06008226 RID: 33318 RVA: 0x00318AC8 File Offset: 0x00316CC8
+	// Token: 0x0600824C RID: 33356 RVA: 0x0031A34C File Offset: 0x0031854C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnPressRecipe(XUiController _sender, int _mouseButton)
 	{
@@ -241,7 +241,7 @@ public class XUiC_RecipeList : XUiController
 		}
 	}
 
-	// Token: 0x06008227 RID: 33319 RVA: 0x00318B00 File Offset: 0x00316D00
+	// Token: 0x0600824D RID: 33357 RVA: 0x0031A384 File Offset: 0x00318584
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleCategoryChanged(XUiC_CategoryEntry _categoryEntry)
 	{
@@ -249,7 +249,7 @@ public class XUiC_RecipeList : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06008228 RID: 33320 RVA: 0x00318B15 File Offset: 0x00316D15
+	// Token: 0x0600824E RID: 33358 RVA: 0x0031A399 File Offset: 0x00318599
 	public void SetCategory(string _category)
 	{
 		if (this.txtInput != null)
@@ -263,19 +263,19 @@ public class XUiC_RecipeList : XUiController
 		this.pageChanged = true;
 	}
 
-	// Token: 0x06008229 RID: 33321 RVA: 0x00318B51 File Offset: 0x00316D51
+	// Token: 0x0600824F RID: 33359 RVA: 0x0031A3D5 File Offset: 0x003185D5
 	public string GetCategory()
 	{
 		return this.category;
 	}
 
-	// Token: 0x0600822A RID: 33322 RVA: 0x00318AC0 File Offset: 0x00316CC0
+	// Token: 0x06008250 RID: 33360 RVA: 0x0031A344 File Offset: 0x00318544
 	public void RefreshRecipes()
 	{
 		this.GetRecipeData();
 	}
 
-	// Token: 0x0600822B RID: 33323 RVA: 0x00318B59 File Offset: 0x00316D59
+	// Token: 0x06008251 RID: 33361 RVA: 0x0031A3DD File Offset: 0x003185DD
 	public void RefreshCurrentRecipes()
 	{
 		this.IsDirty = true;
@@ -286,7 +286,7 @@ public class XUiC_RecipeList : XUiController
 		}
 	}
 
-	// Token: 0x0600822C RID: 33324 RVA: 0x00318B7C File Offset: 0x00316D7C
+	// Token: 0x06008252 RID: 33362 RVA: 0x0031A400 File Offset: 0x00318600
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void GetRecipeData()
 	{
@@ -344,7 +344,7 @@ public class XUiC_RecipeList : XUiController
 		this.pageChanged = true;
 	}
 
-	// Token: 0x0600822D RID: 33325 RVA: 0x00318D50 File Offset: 0x00316F50
+	// Token: 0x06008253 RID: 33363 RVA: 0x0031A5D4 File Offset: 0x003187D4
 	public void SetRecipeDataByIngredientStack(ItemStack stack)
 	{
 		if (this.txtInput != null)
@@ -359,7 +359,7 @@ public class XUiC_RecipeList : XUiController
 		this.pageChanged = true;
 	}
 
-	// Token: 0x0600822E RID: 33326 RVA: 0x00318DAC File Offset: 0x00316FAC
+	// Token: 0x06008254 RID: 33364 RVA: 0x0031A630 File Offset: 0x00318830
 	public void SetRecipeDataByItems(List<int> items)
 	{
 		if (items.Count == 0)
@@ -378,7 +378,7 @@ public class XUiC_RecipeList : XUiController
 		this.pageChanged = true;
 	}
 
-	// Token: 0x0600822F RID: 33327 RVA: 0x00318E10 File Offset: 0x00317010
+	// Token: 0x06008255 RID: 33365 RVA: 0x0031A694 File Offset: 0x00318894
 	public void SetRecipeDataByItem(int itemID)
 	{
 		if (this.txtInput != null)
@@ -397,7 +397,7 @@ public class XUiC_RecipeList : XUiController
 		this.pageChanged = true;
 	}
 
-	// Token: 0x06008230 RID: 33328 RVA: 0x00318E94 File Offset: 0x00317094
+	// Token: 0x06008256 RID: 33366 RVA: 0x0031A718 File Offset: 0x00318918
 	public override void Update(float _dt)
 	{
 		if (this.IsDirty && this.xui.PlayerInventory != null)
@@ -470,7 +470,7 @@ public class XUiC_RecipeList : XUiController
 		}
 	}
 
-	// Token: 0x06008231 RID: 33329 RVA: 0x0031911C File Offset: 0x0031731C
+	// Token: 0x06008257 RID: 33367 RVA: 0x0031A9A0 File Offset: 0x00318BA0
 	public override void OnOpen()
 	{
 		if (base.ViewComponent != null && !base.ViewComponent.IsVisible)
@@ -516,7 +516,7 @@ public class XUiC_RecipeList : XUiController
 		this.resortRecipes = true;
 	}
 
-	// Token: 0x06008232 RID: 33330 RVA: 0x003192F8 File Offset: 0x003174F8
+	// Token: 0x06008258 RID: 33368 RVA: 0x0031AB7C File Offset: 0x00318D7C
 	public override void OnClose()
 	{
 		if (base.ViewComponent != null && base.ViewComponent.IsVisible)
@@ -547,7 +547,7 @@ public class XUiC_RecipeList : XUiController
 		this.SelectedEntry = null;
 	}
 
-	// Token: 0x06008233 RID: 33331 RVA: 0x00319451 File Offset: 0x00317651
+	// Token: 0x06008259 RID: 33369 RVA: 0x0031ACD5 File Offset: 0x00318ED5
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void WorkStation_OnToolsOrFuelChanged()
 	{
@@ -556,7 +556,7 @@ public class XUiC_RecipeList : XUiController
 		this.pageChanged = true;
 	}
 
-	// Token: 0x06008234 RID: 33332 RVA: 0x00319451 File Offset: 0x00317651
+	// Token: 0x0600825A RID: 33370 RVA: 0x0031ACD5 File Offset: 0x00318ED5
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PlayerInventory_OnToolbeltItemsChanged()
 	{
@@ -565,7 +565,7 @@ public class XUiC_RecipeList : XUiController
 		this.pageChanged = true;
 	}
 
-	// Token: 0x06008235 RID: 33333 RVA: 0x00319451 File Offset: 0x00317651
+	// Token: 0x0600825B RID: 33371 RVA: 0x0031ACD5 File Offset: 0x00318ED5
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PlayerInventory_OnBackpackItemsChanged()
 	{
@@ -574,7 +574,7 @@ public class XUiC_RecipeList : XUiController
 		this.pageChanged = true;
 	}
 
-	// Token: 0x06008236 RID: 33334 RVA: 0x00319468 File Offset: 0x00317668
+	// Token: 0x0600825C RID: 33372 RVA: 0x0031ACEC File Offset: 0x00318EEC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void QuestJournal_QuestChanged(Quest q)
 	{
@@ -584,7 +584,7 @@ public class XUiC_RecipeList : XUiController
 		this.pageChanged = true;
 	}
 
-	// Token: 0x06008237 RID: 33335 RVA: 0x00319468 File Offset: 0x00317668
+	// Token: 0x0600825D RID: 33373 RVA: 0x0031ACEC File Offset: 0x00318EEC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void QuestTracker_OnTrackedChallengeChanged()
 	{
@@ -594,7 +594,7 @@ public class XUiC_RecipeList : XUiController
 		this.pageChanged = true;
 	}
 
-	// Token: 0x06008238 RID: 33336 RVA: 0x00319451 File Offset: 0x00317651
+	// Token: 0x0600825E RID: 33374 RVA: 0x0031ACD5 File Offset: 0x00318ED5
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void WorkstationMaterial_OnWeightsChanged()
 	{
@@ -603,7 +603,7 @@ public class XUiC_RecipeList : XUiController
 		this.pageChanged = true;
 	}
 
-	// Token: 0x06008239 RID: 33337 RVA: 0x00319468 File Offset: 0x00317668
+	// Token: 0x0600825F RID: 33375 RVA: 0x0031ACEC File Offset: 0x00318EEC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Recipes_OnTrackedRecipeChanged()
 	{
@@ -613,13 +613,13 @@ public class XUiC_RecipeList : XUiController
 		this.pageChanged = true;
 	}
 
-	// Token: 0x0600823A RID: 33338 RVA: 0x00319485 File Offset: 0x00317685
+	// Token: 0x06008260 RID: 33376 RVA: 0x0031AD09 File Offset: 0x00318F09
 	public void ClearSelection()
 	{
 		this.SelectedEntry = null;
 	}
 
-	// Token: 0x0600823B RID: 33339 RVA: 0x00319490 File Offset: 0x00317690
+	// Token: 0x06008261 RID: 33377 RVA: 0x0031AD14 File Offset: 0x00318F14
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BuildRecipeInfosList(List<ItemStack> _items)
 	{
@@ -637,7 +637,7 @@ public class XUiC_RecipeList : XUiController
 		}
 	}
 
-	// Token: 0x0600823C RID: 33340 RVA: 0x0031955C File Offset: 0x0031775C
+	// Token: 0x06008262 RID: 33378 RVA: 0x0031ADE0 File Offset: 0x00318FE0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateRecipes()
 	{
@@ -648,7 +648,7 @@ public class XUiC_RecipeList : XUiController
 		}
 	}
 
-	// Token: 0x0600823D RID: 33341 RVA: 0x003195A8 File Offset: 0x003177A8
+	// Token: 0x06008263 RID: 33379 RVA: 0x0031AE2C File Offset: 0x0031902C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int CompareRecipeInfos(XUiC_RecipeList.RecipeInfo lhs, XUiC_RecipeList.RecipeInfo rhs)
 	{
@@ -718,7 +718,7 @@ public class XUiC_RecipeList : XUiController
 		}
 	}
 
-	// Token: 0x0600823E RID: 33342 RVA: 0x00319714 File Offset: 0x00317914
+	// Token: 0x06008264 RID: 33380 RVA: 0x0031AF98 File Offset: 0x00319198
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int CompareRecipeIngredients(List<ItemStack> lhs, List<ItemStack> rhs)
 	{
@@ -754,7 +754,7 @@ public class XUiC_RecipeList : XUiController
 		return 0;
 	}
 
-	// Token: 0x0600823F RID: 33343 RVA: 0x003197BC File Offset: 0x003179BC
+	// Token: 0x06008265 RID: 33381 RVA: 0x0031B040 File Offset: 0x00319240
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void FindShowingWindow()
 	{
@@ -769,91 +769,91 @@ public class XUiC_RecipeList : XUiController
 		}
 	}
 
-	// Token: 0x04006080 RID: 24704
+	// Token: 0x04006095 RID: 24725
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<XUiC_RecipeList.RecipeInfo> recipeInfos = new List<XUiC_RecipeList.RecipeInfo>();
 
-	// Token: 0x04006081 RID: 24705
+	// Token: 0x04006096 RID: 24726
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_RecipeEntry[] recipeControls;
 
-	// Token: 0x04006082 RID: 24706
+	// Token: 0x04006097 RID: 24727
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string workStation = "";
 
-	// Token: 0x04006083 RID: 24707
+	// Token: 0x04006098 RID: 24728
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_Paging pager;
 
-	// Token: 0x04006084 RID: 24708
+	// Token: 0x04006099 RID: 24729
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_RecipeEntry selectedEntry;
 
-	// Token: 0x04006085 RID: 24709
+	// Token: 0x0400609A RID: 24730
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Button favorites;
 
-	// Token: 0x04006086 RID: 24710
+	// Token: 0x0400609B RID: 24731
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string category = "Basics";
 
-	// Token: 0x04006087 RID: 24711
+	// Token: 0x0400609C RID: 24732
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<Recipe> recipes = new List<Recipe>();
 
-	// Token: 0x04006088 RID: 24712
+	// Token: 0x0400609D RID: 24733
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int page;
 
-	// Token: 0x04006089 RID: 24713
+	// Token: 0x0400609E RID: 24734
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int length;
 
-	// Token: 0x0400608A RID: 24714
+	// Token: 0x0400609F RID: 24735
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool showFavorites;
 
-	// Token: 0x0400608B RID: 24715
+	// Token: 0x040060A0 RID: 24736
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color32 selectedColor = new Color32(222, 206, 163, byte.MaxValue);
 
-	// Token: 0x0400608C RID: 24716
+	// Token: 0x040060A1 RID: 24737
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput txtInput;
 
-	// Token: 0x0400608D RID: 24717
+	// Token: 0x040060A2 RID: 24738
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool resortRecipes;
 
-	// Token: 0x0400608E RID: 24718
+	// Token: 0x040060A3 RID: 24739
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool pageChanged;
 
-	// Token: 0x0400608F RID: 24719
+	// Token: 0x040060A4 RID: 24740
 	public string[] craftingArea = new string[] { "" };
 
-	// Token: 0x04006095 RID: 24725
+	// Token: 0x040060AA RID: 24746
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<ItemStack> updateStackList = new List<ItemStack>();
 
-	// Token: 0x04006096 RID: 24726
+	// Token: 0x040060AB RID: 24747
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_CraftingWindowGroup craftingWindow;
 
-	// Token: 0x0200102D RID: 4141
+	// Token: 0x0200102F RID: 4143
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct RecipeInfo
 	{
-		// Token: 0x04006097 RID: 24727
+		// Token: 0x040060AC RID: 24748
 		public Recipe recipe;
 
-		// Token: 0x04006098 RID: 24728
+		// Token: 0x040060AD RID: 24749
 		public bool unlocked;
 
-		// Token: 0x04006099 RID: 24729
+		// Token: 0x040060AE RID: 24750
 		public bool hasIngredients;
 
-		// Token: 0x0400609A RID: 24730
+		// Token: 0x040060AF RID: 24751
 		public string name;
 	}
 }

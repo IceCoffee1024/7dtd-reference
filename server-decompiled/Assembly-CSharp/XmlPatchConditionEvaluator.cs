@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Xml.Linq;
 using NCalc;
 
-// Token: 0x02001532 RID: 5426
+// Token: 0x02001537 RID: 5431
 public static class XmlPatchConditionEvaluator
 {
-	// Token: 0x0600AA3C RID: 43580 RVA: 0x003F4FF4 File Offset: 0x003F31F4
+	// Token: 0x0600AA75 RID: 43637 RVA: 0x003F77B8 File Offset: 0x003F59B8
 	public static XElement FindActiveConditionalBranchElement(XmlFile _xmlFile, XElement _conditionalElement)
 	{
 		foreach (XElement xelement in _conditionalElement.Elements())
@@ -37,7 +37,7 @@ public static class XmlPatchConditionEvaluator
 		return null;
 	}
 
-	// Token: 0x0600AA3D RID: 43581 RVA: 0x003F50C4 File Offset: 0x003F32C4
+	// Token: 0x0600AA76 RID: 43638 RVA: 0x003F7888 File Offset: 0x003F5A88
 	public static bool Evaluate(XmlFile _xmlFile, XElement _xmlElement, string _expression)
 	{
 		Expression expression = new Expression(_expression, EvaluateOptions.IgnoreCase | EvaluateOptions.NoCache | EvaluateOptions.UseDoubleForAbsFunction | EvaluateOptions.AllowNullParameter);
@@ -59,7 +59,7 @@ public static class XmlPatchConditionEvaluator
 		throw new XmlPatchException(_xmlElement, "Evaluate", string.Format("Conditional expression did not evaluate to a boolean value: {0} == {1}", _expression, obj));
 	}
 
-	// Token: 0x0600AA3E RID: 43582 RVA: 0x003F515C File Offset: 0x003F335C
+	// Token: 0x0600AA77 RID: 43639 RVA: 0x003F7920 File Offset: 0x003F5B20
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void NCalcEvaluateFunction(string _name, FunctionArgs _args, bool _ignoreCase)
 	{
@@ -120,7 +120,7 @@ public static class XmlPatchConditionEvaluator
 		}
 	}
 
-	// Token: 0x0600AA3F RID: 43583 RVA: 0x003F5248 File Offset: 0x003F3448
+	// Token: 0x0600AA78 RID: 43640 RVA: 0x003F7A0C File Offset: 0x003F5C0C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void mod_loaded(FunctionArgs _args)
 	{
@@ -136,7 +136,7 @@ public static class XmlPatchConditionEvaluator
 		_args.Result = ModManager.ModLoaded(text.Trim());
 	}
 
-	// Token: 0x0600AA40 RID: 43584 RVA: 0x003F52C0 File Offset: 0x003F34C0
+	// Token: 0x0600AA79 RID: 43641 RVA: 0x003F7A84 File Offset: 0x003F5C84
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void mod_version(FunctionArgs _args)
 	{
@@ -153,7 +153,7 @@ public static class XmlPatchConditionEvaluator
 		_args.Result = ((mod != null) ? mod.Version : null) ?? new Version(0, 0);
 	}
 
-	// Token: 0x0600AA41 RID: 43585 RVA: 0x003F534C File Offset: 0x003F354C
+	// Token: 0x0600AA7A RID: 43642 RVA: 0x003F7B10 File Offset: 0x003F5D10
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void game_version(FunctionArgs _args)
 	{
@@ -164,7 +164,7 @@ public static class XmlPatchConditionEvaluator
 		_args.Result = Constants.cVersionInformation.Version;
 	}
 
-	// Token: 0x0600AA42 RID: 43586 RVA: 0x003F539C File Offset: 0x003F359C
+	// Token: 0x0600AA7B RID: 43643 RVA: 0x003F7B60 File Offset: 0x003F5D60
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void version(FunctionArgs _args)
 	{
@@ -227,7 +227,7 @@ public static class XmlPatchConditionEvaluator
 		throw new ArgumentException("Calling function version: Expected int arguments");
 	}
 
-	// Token: 0x0600AA43 RID: 43587 RVA: 0x003F54F0 File Offset: 0x003F36F0
+	// Token: 0x0600AA7C RID: 43644 RVA: 0x003F7CB4 File Offset: 0x003F5EB4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void gamepref(FunctionArgs _args)
 	{
@@ -248,7 +248,7 @@ public static class XmlPatchConditionEvaluator
 		_args.Result = GamePrefs.GetObject(enumGamePrefs);
 	}
 
-	// Token: 0x0600AA44 RID: 43588 RVA: 0x003F5580 File Offset: 0x003F3780
+	// Token: 0x0600AA7D RID: 43645 RVA: 0x003F7D44 File Offset: 0x003F5F44
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void eventActive(FunctionArgs _args)
 	{
@@ -269,7 +269,7 @@ public static class XmlPatchConditionEvaluator
 		_args.Result = eventDefinition.Active && !GamePrefs.GetBool(EnumGamePrefs.OptionsDisableXmlEvents);
 	}
 
-	// Token: 0x0600AA45 RID: 43589 RVA: 0x003F562C File Offset: 0x003F382C
+	// Token: 0x0600AA7E RID: 43646 RVA: 0x003F7DF0 File Offset: 0x003F5FF0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void serverinfo(FunctionArgs _args)
 	{
@@ -308,7 +308,7 @@ public static class XmlPatchConditionEvaluator
 		throw new ArgumentException("Calling function serverinfo: Unknown ServerInfo name '" + text + "'");
 	}
 
-	// Token: 0x0600AA46 RID: 43590 RVA: 0x003F572C File Offset: 0x003F392C
+	// Token: 0x0600AA7F RID: 43647 RVA: 0x003F7EF0 File Offset: 0x003F60F0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void time_minutes(FunctionArgs _args)
 	{
@@ -319,7 +319,7 @@ public static class XmlPatchConditionEvaluator
 		_args.Result = DateTime.Now.Minute;
 	}
 
-	// Token: 0x0600AA47 RID: 43591 RVA: 0x003F5784 File Offset: 0x003F3984
+	// Token: 0x0600AA80 RID: 43648 RVA: 0x003F7F48 File Offset: 0x003F6148
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void game_loaded(FunctionArgs _args)
 	{
@@ -330,7 +330,7 @@ public static class XmlPatchConditionEvaluator
 		_args.Result = SingletonMonoBehaviour<ConnectionManager>.Instance.CurrentMode > ProtocolManager.NetworkType.None;
 	}
 
-	// Token: 0x0600AA48 RID: 43592 RVA: 0x003F57DC File Offset: 0x003F39DC
+	// Token: 0x0600AA81 RID: 43649 RVA: 0x003F7FA0 File Offset: 0x003F61A0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void xpath(FunctionArgs _args)
 	{
@@ -370,7 +370,7 @@ public static class XmlPatchConditionEvaluator
 		throw new ArgumentException("Calling function xpath: XML file reference not found");
 	}
 
-	// Token: 0x0600AA49 RID: 43593 RVA: 0x003F58F0 File Offset: 0x003F3AF0
+	// Token: 0x0600AA82 RID: 43650 RVA: 0x003F80B4 File Offset: 0x003F62B4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void has_entitlement(FunctionArgs _args)
 	{

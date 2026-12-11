@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020013B1 RID: 5041
+// Token: 0x020013B6 RID: 5046
 public class ApplyExplosionForce : MonoBehaviour
 {
-	// Token: 0x06009E8C RID: 40588 RVA: 0x003BFAF8 File Offset: 0x003BDCF8
+	// Token: 0x06009EC5 RID: 40645 RVA: 0x003C2054 File Offset: 0x003C0254
 	public static void Explode(Vector3 explosionPos, float power, float radius)
 	{
 		explosionPos -= Origin.position;
@@ -25,17 +25,17 @@ public class ApplyExplosionForce : MonoBehaviour
 		}
 	}
 
-	// Token: 0x04007858 RID: 30808
+	// Token: 0x0400787C RID: 30844
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float cUpwards = 3f;
 
-	// Token: 0x04007859 RID: 30809
+	// Token: 0x0400787D RID: 30845
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const int cMaxColliders = 1024;
 
-	// Token: 0x0400785A RID: 30810
+	// Token: 0x0400787E RID: 30846
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static Collider[] colliderList = new Collider[1024];

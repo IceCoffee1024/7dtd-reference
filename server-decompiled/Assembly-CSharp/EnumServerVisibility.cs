@@ -1,12 +1,12 @@
 ﻿using System;
 
-// Token: 0x02001213 RID: 4627
+// Token: 0x02001218 RID: 4632
 public enum EnumServerVisibility
 {
-	// Token: 0x04006E04 RID: 28164
+	// Token: 0x04006E22 RID: 28194
 	Private,
-	// Token: 0x04006E05 RID: 28165
+	// Token: 0x04006E23 RID: 28195
 	FriendsOnly,
-	// Token: 0x04006E06 RID: 28166
+	// Token: 0x04006E24 RID: 28196
 	Public
 }

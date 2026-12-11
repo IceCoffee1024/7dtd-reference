@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000867 RID: 2151
+// Token: 0x02000868 RID: 2152
 [Preserve]
 public class NetPackageTraderData : NetPackage
 {
-	// Token: 0x170006A3 RID: 1699
-	// (get) Token: 0x06003E4A RID: 15946 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170006A2 RID: 1698
+	// (get) Token: 0x06003E69 RID: 15977 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -15,7 +15,7 @@ public class NetPackageTraderData : NetPackage
 		}
 	}
 
-	// Token: 0x06003E4B RID: 15947 RVA: 0x0018B9BC File Offset: 0x00189BBC
+	// Token: 0x06003E6A RID: 15978 RVA: 0x0018C284 File Offset: 0x0018A484
 	public NetPackageTraderData Setup(ITrader _trader)
 	{
 		EntityTrader entityTrader = _trader as EntityTrader;
@@ -34,7 +34,7 @@ public class NetPackageTraderData : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003E4C RID: 15948 RVA: 0x0018BA07 File Offset: 0x00189C07
+	// Token: 0x06003E6B RID: 15979 RVA: 0x0018C2CF File Offset: 0x0018A4CF
 	public NetPackageTraderData Setup(EntityTrader _entityTrader)
 	{
 		this.entityId = _entityTrader.entityId;
@@ -44,7 +44,7 @@ public class NetPackageTraderData : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003E4D RID: 15949 RVA: 0x0018BA39 File Offset: 0x00189C39
+	// Token: 0x06003E6C RID: 15980 RVA: 0x0018C301 File Offset: 0x0018A501
 	public NetPackageTraderData Setup(TileEntityVendingMachine _vendingMachine)
 	{
 		this.entityId = -1;
@@ -54,7 +54,7 @@ public class NetPackageTraderData : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003E4E RID: 15950 RVA: 0x0018BA68 File Offset: 0x00189C68
+	// Token: 0x06003E6D RID: 15981 RVA: 0x0018C330 File Offset: 0x0018A530
 	public override void read(PooledBinaryReader _br)
 	{
 		bool flag = _br.ReadBoolean();
@@ -80,7 +80,7 @@ public class NetPackageTraderData : NetPackage
 		this.traderData = null;
 	}
 
-	// Token: 0x06003E4F RID: 15951 RVA: 0x0018BAD8 File Offset: 0x00189CD8
+	// Token: 0x06003E6E RID: 15982 RVA: 0x0018C3A0 File Offset: 0x0018A5A0
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -101,7 +101,7 @@ public class NetPackageTraderData : NetPackage
 		}
 	}
 
-	// Token: 0x06003E50 RID: 15952 RVA: 0x0018BB40 File Offset: 0x00189D40
+	// Token: 0x06003E6F RID: 15983 RVA: 0x0018C408 File Offset: 0x0018A608
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null || this.traderData == null || !SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -131,15 +131,15 @@ public class NetPackageTraderData : NetPackage
 		}
 	}
 
-	// Token: 0x040032A5 RID: 12965
+	// Token: 0x040032B7 RID: 12983
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int entityId = -1;
 
-	// Token: 0x040032A6 RID: 12966
+	// Token: 0x040032B8 RID: 12984
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i tePosition;
 
-	// Token: 0x040032A7 RID: 12967
+	// Token: 0x040032B9 RID: 12985
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TraderData traderData;
 }

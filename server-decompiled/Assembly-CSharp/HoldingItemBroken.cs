@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020006A9 RID: 1705
+// Token: 0x020006A8 RID: 1704
 [Preserve]
 public class HoldingItemBroken : TargetedCompareRequirementBase
 {
-	// Token: 0x060035C4 RID: 13764 RVA: 0x001627CC File Offset: 0x001609CC
+	// Token: 0x060035DB RID: 13787 RVA: 0x00162DA4 File Offset: 0x00160FA4
 	public override bool IsValid(MinEventParams _params)
 	{
 		if (!base.IsValid(_params))

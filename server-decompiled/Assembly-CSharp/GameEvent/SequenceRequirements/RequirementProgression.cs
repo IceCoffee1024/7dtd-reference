@@ -3,17 +3,17 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceRequirements
 {
-	// Token: 0x0200199E RID: 6558
+	// Token: 0x020019B0 RID: 6576
 	[Preserve]
 	public class RequirementProgression : BaseOperationRequirement
 	{
-		// Token: 0x0600C9B3 RID: 51635 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600CA23 RID: 51747 RVA: 0x000027FC File Offset: 0x000009FC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void OnInit()
 		{
 		}
 
-		// Token: 0x0600C9B4 RID: 51636 RVA: 0x00499A10 File Offset: 0x00497C10
+		// Token: 0x0600CA24 RID: 51748 RVA: 0x0049CCEC File Offset: 0x0049AEEC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override object LeftSide(Entity target)
 		{
@@ -29,14 +29,14 @@ namespace GameEvent.SequenceRequirements
 			return 0;
 		}
 
-		// Token: 0x0600C9B5 RID: 51637 RVA: 0x00499A66 File Offset: 0x00497C66
+		// Token: 0x0600CA25 RID: 51749 RVA: 0x0049CD42 File Offset: 0x0049AF42
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override object RightSide(Entity target)
 		{
 			return GameEventManager.GetIntValue(target as EntityAlive, this.valueText, 0);
 		}
 
-		// Token: 0x0600C9B6 RID: 51638 RVA: 0x00499A7F File Offset: 0x00497C7F
+		// Token: 0x0600CA26 RID: 51750 RVA: 0x0049CD5B File Offset: 0x0049AF5B
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -44,7 +44,7 @@ namespace GameEvent.SequenceRequirements
 			properties.ParseString(RequirementProgression.PropValue, ref this.valueText);
 		}
 
-		// Token: 0x0600C9B7 RID: 51639 RVA: 0x00499AAA File Offset: 0x00497CAA
+		// Token: 0x0600CA27 RID: 51751 RVA: 0x0049CD86 File Offset: 0x0049AF86
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseRequirement CloneChildSettings()
 		{
@@ -57,23 +57,23 @@ namespace GameEvent.SequenceRequirements
 			};
 		}
 
-		// Token: 0x040097B5 RID: 38837
+		// Token: 0x04009820 RID: 38944
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string progressionName = "";
 
-		// Token: 0x040097B6 RID: 38838
+		// Token: 0x04009821 RID: 38945
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public ProgressionValue pv;
 
-		// Token: 0x040097B7 RID: 38839
+		// Token: 0x04009822 RID: 38946
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string valueText;
 
-		// Token: 0x040097B8 RID: 38840
+		// Token: 0x04009823 RID: 38947
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropProgressionName = "name";
 
-		// Token: 0x040097B9 RID: 38841
+		// Token: 0x04009824 RID: 38948
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropValue = "value";
 	}

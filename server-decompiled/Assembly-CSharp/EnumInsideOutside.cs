@@ -1,12 +1,12 @@
 ﻿using System;
 
-// Token: 0x020011CD RID: 4557
+// Token: 0x020011D2 RID: 4562
 public enum EnumInsideOutside
 {
-	// Token: 0x04006B51 RID: 27473
+	// Token: 0x04006B6C RID: 27500
 	Inside,
-	// Token: 0x04006B52 RID: 27474
+	// Token: 0x04006B6D RID: 27501
 	Outside,
-	// Token: 0x04006B53 RID: 27475
+	// Token: 0x04006B6E RID: 27502
 	Border
 }

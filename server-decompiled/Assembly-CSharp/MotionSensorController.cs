@@ -3,19 +3,19 @@ using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
 
-// Token: 0x020003DA RID: 986
+// Token: 0x020003D9 RID: 985
 public class MotionSensorController : MonoBehaviour, IPowerSystemCamera
 {
-	// Token: 0x17000390 RID: 912
-	// (get) Token: 0x06001D92 RID: 7570 RVA: 0x000B42F6 File Offset: 0x000B24F6
-	// (set) Token: 0x06001D93 RID: 7571 RVA: 0x000B42FE File Offset: 0x000B24FE
+	// Token: 0x1700038F RID: 911
+	// (get) Token: 0x06001D9C RID: 7580 RVA: 0x000B43FA File Offset: 0x000B25FA
+	// (set) Token: 0x06001D9D RID: 7581 RVA: 0x000B4402 File Offset: 0x000B2602
 	public int UserAccessingId
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	} = -1;
 
-	// Token: 0x06001D94 RID: 7572 RVA: 0x000B4307 File Offset: 0x000B2507
+	// Token: 0x06001D9E RID: 7582 RVA: 0x000B440B File Offset: 0x000B260B
 	public void OnDestroy()
 	{
 		this.Cleanup();
@@ -25,7 +25,7 @@ public class MotionSensorController : MonoBehaviour, IPowerSystemCamera
 		}
 	}
 
-	// Token: 0x06001D95 RID: 7573 RVA: 0x000B4328 File Offset: 0x000B2528
+	// Token: 0x06001D9F RID: 7583 RVA: 0x000B442C File Offset: 0x000B262C
 	public void Init(DynamicProperties _properties)
 	{
 		if (this.initialized)
@@ -91,7 +91,7 @@ public class MotionSensorController : MonoBehaviour, IPowerSystemCamera
 		}
 	}
 
-	// Token: 0x06001D96 RID: 7574 RVA: 0x000B45FC File Offset: 0x000B27FC
+	// Token: 0x06001DA0 RID: 7584 RVA: 0x000B4700 File Offset: 0x000B2900
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -147,7 +147,7 @@ public class MotionSensorController : MonoBehaviour, IPowerSystemCamera
 		}
 	}
 
-	// Token: 0x06001D97 RID: 7575 RVA: 0x000B475C File Offset: 0x000B295C
+	// Token: 0x06001DA1 RID: 7585 RVA: 0x000B4860 File Offset: 0x000B2A60
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateEmissionColor(bool isTriggered)
 	{
@@ -173,7 +173,7 @@ public class MotionSensorController : MonoBehaviour, IPowerSystemCamera
 		}
 	}
 
-	// Token: 0x06001D98 RID: 7576 RVA: 0x000B4814 File Offset: 0x000B2A14
+	// Token: 0x06001DA2 RID: 7586 RVA: 0x000B4918 File Offset: 0x000B2B18
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hasTarget()
 	{
@@ -222,7 +222,7 @@ public class MotionSensorController : MonoBehaviour, IPowerSystemCamera
 		return false;
 	}
 
-	// Token: 0x06001D99 RID: 7577 RVA: 0x000B4A40 File Offset: 0x000B2C40
+	// Token: 0x06001DA3 RID: 7587 RVA: 0x000B4B44 File Offset: 0x000B2D44
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool trackTarget(Entity _target, ref float _yaw, ref float _pitch, out Vector3 _targetPos)
 	{
@@ -280,7 +280,7 @@ public class MotionSensorController : MonoBehaviour, IPowerSystemCamera
 		return true;
 	}
 
-	// Token: 0x06001D9A RID: 7578 RVA: 0x000B4C8C File Offset: 0x000B2E8C
+	// Token: 0x06001DA4 RID: 7588 RVA: 0x000B4D90 File Offset: 0x000B2F90
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool shouldIgnoreTarget(Entity _target)
 	{
@@ -349,43 +349,43 @@ public class MotionSensorController : MonoBehaviour, IPowerSystemCamera
 		return (_target is EntityEnemy && !this.TileEntity.TargetZombies) || (_target is EntityAnimal && !_target.EntityClass.bIsEnemyEntity);
 	}
 
-	// Token: 0x06001D9B RID: 7579 RVA: 0x000B4E33 File Offset: 0x000B3033
+	// Token: 0x06001DA5 RID: 7589 RVA: 0x000B4F37 File Offset: 0x000B3137
 	public void SetPitch(float pitch)
 	{
 		this.TileEntity.CenteredPitch = pitch;
 	}
 
-	// Token: 0x06001D9C RID: 7580 RVA: 0x000B4E41 File Offset: 0x000B3041
+	// Token: 0x06001DA6 RID: 7590 RVA: 0x000B4F45 File Offset: 0x000B3145
 	public void SetYaw(float yaw)
 	{
 		this.TileEntity.CenteredYaw = yaw;
 	}
 
-	// Token: 0x06001D9D RID: 7581 RVA: 0x000B4E4F File Offset: 0x000B304F
+	// Token: 0x06001DA7 RID: 7591 RVA: 0x000B4F53 File Offset: 0x000B3153
 	public float GetPitch()
 	{
 		return this.TileEntity.CenteredPitch;
 	}
 
-	// Token: 0x06001D9E RID: 7582 RVA: 0x000B4E5C File Offset: 0x000B305C
+	// Token: 0x06001DA8 RID: 7592 RVA: 0x000B4F60 File Offset: 0x000B3160
 	public float GetYaw()
 	{
 		return this.TileEntity.CenteredYaw;
 	}
 
-	// Token: 0x06001D9F RID: 7583 RVA: 0x000B4E69 File Offset: 0x000B3069
+	// Token: 0x06001DA9 RID: 7593 RVA: 0x000B4F6D File Offset: 0x000B316D
 	public Transform GetCameraTransform()
 	{
 		return this.Cone;
 	}
 
-	// Token: 0x06001DA0 RID: 7584 RVA: 0x000B4E71 File Offset: 0x000B3071
+	// Token: 0x06001DAA RID: 7594 RVA: 0x000B4F75 File Offset: 0x000B3175
 	public void SetUserAccessing(int userAccessingId)
 	{
 		this.UserAccessingId = userAccessingId;
 	}
 
-	// Token: 0x06001DA1 RID: 7585 RVA: 0x000B4E7A File Offset: 0x000B307A
+	// Token: 0x06001DAB RID: 7595 RVA: 0x000B4F7E File Offset: 0x000B317E
 	public void Cleanup()
 	{
 		if (this.Cone != null && WireManager.HasInstance)
@@ -394,7 +394,7 @@ public class MotionSensorController : MonoBehaviour, IPowerSystemCamera
 		}
 	}
 
-	// Token: 0x06001DA2 RID: 7586 RVA: 0x000B4EA7 File Offset: 0x000B30A7
+	// Token: 0x06001DAC RID: 7596 RVA: 0x000B4FAB File Offset: 0x000B31AB
 	public void SetConeColor(Color _color)
 	{
 		if (this.ConeMaterial != null)
@@ -403,13 +403,13 @@ public class MotionSensorController : MonoBehaviour, IPowerSystemCamera
 		}
 	}
 
-	// Token: 0x06001DA3 RID: 7587 RVA: 0x000B4EC8 File Offset: 0x000B30C8
+	// Token: 0x06001DAD RID: 7597 RVA: 0x000B4FCC File Offset: 0x000B31CC
 	public Color GetOriginalConeColor()
 	{
 		return this.ConeColor;
 	}
 
-	// Token: 0x06001DA4 RID: 7588 RVA: 0x000B4ED0 File Offset: 0x000B30D0
+	// Token: 0x06001DAE RID: 7598 RVA: 0x000B4FD4 File Offset: 0x000B31D4
 	public void SetConeActive(bool _active)
 	{
 		if (this.Cone != null)
@@ -418,113 +418,113 @@ public class MotionSensorController : MonoBehaviour, IPowerSystemCamera
 		}
 	}
 
-	// Token: 0x06001DA5 RID: 7589 RVA: 0x000B4EF1 File Offset: 0x000B30F1
+	// Token: 0x06001DAF RID: 7599 RVA: 0x000B4FF5 File Offset: 0x000B31F5
 	public bool GetConeActive()
 	{
 		return this.Cone != null && this.Cone.gameObject.activeSelf;
 	}
 
-	// Token: 0x06001DA6 RID: 7590 RVA: 0x000B4F13 File Offset: 0x000B3113
+	// Token: 0x06001DB0 RID: 7600 RVA: 0x000B5017 File Offset: 0x000B3217
 	public bool HasCone()
 	{
 		return this.Cone != null;
 	}
 
-	// Token: 0x06001DA7 RID: 7591 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06001DB1 RID: 7601 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public bool HasLaser()
 	{
 		return false;
 	}
 
-	// Token: 0x06001DA8 RID: 7592 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06001DB2 RID: 7602 RVA: 0x000027FC File Offset: 0x000009FC
 	public void SetLaserColor(Color _color)
 	{
 	}
 
-	// Token: 0x06001DA9 RID: 7593 RVA: 0x000AF7B9 File Offset: 0x000AD9B9
+	// Token: 0x06001DB3 RID: 7603 RVA: 0x000AF8BD File Offset: 0x000ADABD
 	public Color GetOriginalLaserColor()
 	{
 		return Color.black;
 	}
 
-	// Token: 0x06001DAA RID: 7594 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06001DB4 RID: 7604 RVA: 0x000027FC File Offset: 0x000009FC
 	public void SetLaserActive(bool _active)
 	{
 	}
 
-	// Token: 0x06001DAB RID: 7595 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06001DB5 RID: 7605 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public bool GetLaserActive()
 	{
 		return false;
 	}
 
-	// Token: 0x040013B6 RID: 5046
+	// Token: 0x040013B9 RID: 5049
 	public AutoTurretYawLerp YawController;
 
-	// Token: 0x040013B7 RID: 5047
+	// Token: 0x040013BA RID: 5050
 	public AutoTurretPitchLerp PitchController;
 
-	// Token: 0x040013B8 RID: 5048
+	// Token: 0x040013BB RID: 5051
 	public Transform Cone;
 
-	// Token: 0x040013B9 RID: 5049
+	// Token: 0x040013BC RID: 5052
 	public Material ConeMaterial;
 
-	// Token: 0x040013BA RID: 5050
+	// Token: 0x040013BD RID: 5053
 	public Color ConeColor;
 
-	// Token: 0x040013BB RID: 5051
+	// Token: 0x040013BE RID: 5054
 	public bool IsOn;
 
-	// Token: 0x040013BC RID: 5052
-	public TileEntityPoweredTrigger TileEntity;
-
-	// Token: 0x040013BE RID: 5054
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public const float baseConeYaw = 45f;
-
 	// Token: 0x040013BF RID: 5055
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public const float baseConePitch = 45f;
-
-	// Token: 0x040013C0 RID: 5056
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public const float baseConeDistance = 4f;
+	public TileEntityPoweredTrigger TileEntity;
 
 	// Token: 0x040013C1 RID: 5057
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float maxDistance;
+	public const float baseConeYaw = 45f;
 
 	// Token: 0x040013C2 RID: 5058
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Vector2 yawRange;
+	public const float baseConePitch = 45f;
 
 	// Token: 0x040013C3 RID: 5059
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Vector2 pitchRange;
+	public const float baseConeDistance = 4f;
 
 	// Token: 0x040013C4 RID: 5060
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Bounds targetingBounds;
+	public float maxDistance;
 
 	// Token: 0x040013C5 RID: 5061
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float fallAsleepTimeMax = 1f;
+	public Vector2 yawRange;
 
 	// Token: 0x040013C6 RID: 5062
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float fallAsleepTime;
+	public Vector2 pitchRange;
 
 	// Token: 0x040013C7 RID: 5063
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Bounds targetingBounds;
+
+	// Token: 0x040013C8 RID: 5064
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float fallAsleepTimeMax = 1f;
+
+	// Token: 0x040013C9 RID: 5065
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float fallAsleepTime;
+
+	// Token: 0x040013CA RID: 5066
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool initialized;

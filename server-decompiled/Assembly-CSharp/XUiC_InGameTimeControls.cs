@@ -2,12 +2,12 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F66 RID: 3942
+// Token: 0x02000F68 RID: 3944
 [Preserve]
 public class XUiC_InGameTimeControls : XUiController
 {
-	// Token: 0x17000E7A RID: 3706
-	// (get) Token: 0x06007B1C RID: 31516 RVA: 0x002E8C1B File Offset: 0x002E6E1B
+	// Token: 0x17000E7C RID: 3708
+	// (get) Token: 0x06007B41 RID: 31553 RVA: 0x002EA30F File Offset: 0x002E850F
 	public static bool HasWorld
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -17,8 +17,8 @@ public class XUiC_InGameTimeControls : XUiController
 		}
 	}
 
-	// Token: 0x17000E7B RID: 3707
-	// (get) Token: 0x06007B1D RID: 31517 RVA: 0x002EA187 File Offset: 0x002E8387
+	// Token: 0x17000E7D RID: 3709
+	// (get) Token: 0x06007B42 RID: 31554 RVA: 0x002EB87B File Offset: 0x002E9A7B
 	public static int CurrentSpeed
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -28,7 +28,7 @@ public class XUiC_InGameTimeControls : XUiController
 		}
 	}
 
-	// Token: 0x06007B1E RID: 31518 RVA: 0x002EA190 File Offset: 0x002E8390
+	// Token: 0x06007B43 RID: 31555 RVA: 0x002EB884 File Offset: 0x002E9A84
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -40,7 +40,7 @@ public class XUiC_InGameTimeControls : XUiController
 		return base.GetBindingValueInternal(ref _value, _bindingName);
 	}
 
-	// Token: 0x06007B1F RID: 31519 RVA: 0x002EA1C8 File Offset: 0x002E83C8
+	// Token: 0x06007B44 RID: 31556 RVA: 0x002EB8BC File Offset: 0x002E9ABC
 	public override void Init()
 	{
 		base.Init();
@@ -110,14 +110,14 @@ public class XUiC_InGameTimeControls : XUiController
 		}
 	}
 
-	// Token: 0x06007B20 RID: 31520 RVA: 0x002EA3E0 File Offset: 0x002E85E0
+	// Token: 0x06007B45 RID: 31557 RVA: 0x002EBAD4 File Offset: 0x002E9CD4
 	public override void Cleanup()
 	{
 		GameStats.OnChangedDelegates -= this.onGameStatsChanged;
 		base.Cleanup();
 	}
 
-	// Token: 0x06007B21 RID: 31521 RVA: 0x002EA3FC File Offset: 0x002E85FC
+	// Token: 0x06007B46 RID: 31558 RVA: 0x002EBAF0 File Offset: 0x002E9CF0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onGameStatsChanged(EnumGameStats _stat, object _value)
 	{
@@ -132,7 +132,7 @@ public class XUiC_InGameTimeControls : XUiController
 		}
 	}
 
-	// Token: 0x06007B22 RID: 31522 RVA: 0x002EA424 File Offset: 0x002E8624
+	// Token: 0x06007B47 RID: 31559 RVA: 0x002EBB18 File Offset: 0x002E9D18
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setDay(int _day)
 	{
@@ -144,7 +144,7 @@ public class XUiC_InGameTimeControls : XUiController
 		GameManager.Instance.World.SetTimeJump(num + (ulong)((long)(_day - 1) * 24000L), true);
 	}
 
-	// Token: 0x06007B23 RID: 31523 RVA: 0x002EA474 File Offset: 0x002E8674
+	// Token: 0x06007B48 RID: 31560 RVA: 0x002EBB68 File Offset: 0x002E9D68
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setTime(float _dayTime)
 	{
@@ -157,7 +157,7 @@ public class XUiC_InGameTimeControls : XUiController
 		GameManager.Instance.World.SetTimeJump(num * 24000UL + (ulong)((long)num2), true);
 	}
 
-	// Token: 0x06007B24 RID: 31524 RVA: 0x002EA4D4 File Offset: 0x002E86D4
+	// Token: 0x06007B49 RID: 31561 RVA: 0x002EBBC8 File Offset: 0x002E9DC8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setSpeed(int _value)
 	{
@@ -169,7 +169,7 @@ public class XUiC_InGameTimeControls : XUiController
 		base.RefreshBindings();
 	}
 
-	// Token: 0x06007B25 RID: 31525 RVA: 0x002EA4F4 File Offset: 0x002E86F4
+	// Token: 0x06007B4A RID: 31562 RVA: 0x002EBBE8 File Offset: 0x002E9DE8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnTimeSkipBackPressed(XUiController _sender, int _mouseButton)
 	{
@@ -185,28 +185,28 @@ public class XUiC_InGameTimeControls : XUiController
 		}
 	}
 
-	// Token: 0x06007B26 RID: 31526 RVA: 0x002EA550 File Offset: 0x002E8750
+	// Token: 0x06007B4B RID: 31563 RVA: 0x002EBC44 File Offset: 0x002E9E44
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnTimeSlowerPressed(XUiController _sender, int _mouseButton)
 	{
 		this.setSpeed((int)MathUtils.ToPreviousPowerOfTwo((uint)XUiC_InGameTimeControls.CurrentSpeed, false));
 	}
 
-	// Token: 0x06007B27 RID: 31527 RVA: 0x002EA563 File Offset: 0x002E8763
+	// Token: 0x06007B4C RID: 31564 RVA: 0x002EBC57 File Offset: 0x002E9E57
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnTimePlayPausePressed(XUiController _sender, int _mouseButton)
 	{
 		this.setSpeed((XUiC_InGameTimeControls.CurrentSpeed == 0) ? this.lastNonZeroSpeed : 0);
 	}
 
-	// Token: 0x06007B28 RID: 31528 RVA: 0x002EA57B File Offset: 0x002E877B
+	// Token: 0x06007B4D RID: 31565 RVA: 0x002EBC6F File Offset: 0x002E9E6F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnTimeFasterPressed(XUiController _sender, int _mouseButton)
 	{
 		this.setSpeed((int)MathUtils.ToNextPowerOfTwo((uint)XUiC_InGameTimeControls.CurrentSpeed, false));
 	}
 
-	// Token: 0x06007B29 RID: 31529 RVA: 0x002EA590 File Offset: 0x002E8790
+	// Token: 0x06007B4E RID: 31566 RVA: 0x002EBC84 File Offset: 0x002E9E84
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnTimeSkipForwardPressed(XUiController _sender, int _mouseButton)
 	{
@@ -222,7 +222,7 @@ public class XUiC_InGameTimeControls : XUiController
 		}
 	}
 
-	// Token: 0x06007B2A RID: 31530 RVA: 0x002EA5EC File Offset: 0x002E87EC
+	// Token: 0x06007B4F RID: 31567 RVA: 0x002EBCE0 File Offset: 0x002E9EE0
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -241,23 +241,23 @@ public class XUiC_InGameTimeControls : XUiController
 		base.RefreshBindings();
 	}
 
-	// Token: 0x04005B67 RID: 23399
+	// Token: 0x04005B7C RID: 23420
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly float[] skipHours = new float[] { 0f, 4f, 12f, 22f };
 
-	// Token: 0x04005B68 RID: 23400
+	// Token: 0x04005B7D RID: 23421
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxInt cbxDay;
 
-	// Token: 0x04005B69 RID: 23401
+	// Token: 0x04005B7E RID: 23422
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxTime;
 
-	// Token: 0x04005B6A RID: 23402
+	// Token: 0x04005B7F RID: 23423
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxInt cbxSpeed;
 
-	// Token: 0x04005B6B RID: 23403
+	// Token: 0x04005B80 RID: 23424
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int lastNonZeroSpeed = 1;
 }

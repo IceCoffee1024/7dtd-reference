@@ -6,7 +6,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockShapeWater : BlockShapeCube
 {
-	// Token: 0x06000D42 RID: 3394 RVA: 0x00056F92 File Offset: 0x00055192
+	// Token: 0x06000D4C RID: 3404 RVA: 0x00057016 File Offset: 0x00055216
 	public BlockShapeWater()
 	{
 		this.IsSolidCube = false;
@@ -14,31 +14,31 @@ public class BlockShapeWater : BlockShapeCube
 		this.LightOpacity = 0;
 	}
 
-	// Token: 0x06000D43 RID: 3395 RVA: 0x00056FAF File Offset: 0x000551AF
+	// Token: 0x06000D4D RID: 3405 RVA: 0x00057033 File Offset: 0x00055233
 	public override void renderFace(Vector3[] _vertices, LightingAround _lightingAround, long _textureFull, VoxelMesh[] _meshes, Vector2 UVdata, BlockShape.MeshPurpose _purpose = BlockShape.MeshPurpose.World)
 	{
 		_meshes[1].AddBasicQuad(_vertices, Color.white, UVdata, true, false);
 	}
 
-	// Token: 0x06000D44 RID: 3396 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06000D4E RID: 3406 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override int getFacesDrawnFullBitfield(BlockValue _blockValue)
 	{
 		return 0;
 	}
 
-	// Token: 0x06000D45 RID: 3397 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06000D4F RID: 3407 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool isRenderFace(BlockValue _blockValue, BlockFace _face, BlockValue _adjBlockValue)
 	{
 		return false;
 	}
 
-	// Token: 0x06000D46 RID: 3398 RVA: 0x0003D372 File Offset: 0x0003B572
+	// Token: 0x06000D50 RID: 3408 RVA: 0x0003D30A File Offset: 0x0003B50A
 	public override float GetStepHeight(BlockValue _blockValue, BlockFace crossingFace)
 	{
 		return 0f;
 	}
 
-	// Token: 0x06000D47 RID: 3399 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06000D51 RID: 3409 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool IsMovementBlocked(BlockValue _blockValue, BlockFace crossingFace)
 	{
 		return false;

@@ -2,14 +2,14 @@
 
 namespace Platform
 {
-	// Token: 0x02001BF1 RID: 7153
+	// Token: 0x02001C03 RID: 7171
 	public enum PlayerInteractionType
 	{
-		// Token: 0x0400A289 RID: 41609
+		// Token: 0x0400A2F5 RID: 41717
 		Login,
-		// Token: 0x0400A28A RID: 41610
+		// Token: 0x0400A2F6 RID: 41718
 		Disconnect,
-		// Token: 0x0400A28B RID: 41611
+		// Token: 0x0400A2F7 RID: 41719
 		FirstSpawn
 	}
 }

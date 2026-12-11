@@ -6,8 +6,8 @@ using UnityEngine.Scripting;
 [Preserve]
 public class AvatarLocalPlayerController : AvatarCharacterController
 {
-	// Token: 0x17000050 RID: 80
-	// (get) Token: 0x060004D3 RID: 1235 RVA: 0x00021574 File Offset: 0x0001F774
+	// Token: 0x1700004F RID: 79
+	// (get) Token: 0x060004D2 RID: 1234 RVA: 0x000213BC File Offset: 0x0001F5BC
 	public BodyAnimator FPSArms
 	{
 		get
@@ -16,7 +16,7 @@ public class AvatarLocalPlayerController : AvatarCharacterController
 		}
 	}
 
-	// Token: 0x060004D4 RID: 1236 RVA: 0x0002157C File Offset: 0x0001F77C
+	// Token: 0x060004D3 RID: 1235 RVA: 0x000213C4 File Offset: 0x0001F5C4
 	public override void SwitchModelAndView(string _modelName, bool _bFPV, bool _bMale)
 	{
 		base.SwitchModelAndView(_modelName, _bFPV, _bMale);
@@ -72,7 +72,7 @@ public class AvatarLocalPlayerController : AvatarCharacterController
 		}
 	}
 
-	// Token: 0x060004D5 RID: 1237 RVA: 0x00021729 File Offset: 0x0001F929
+	// Token: 0x060004D4 RID: 1236 RVA: 0x00021571 File Offset: 0x0001F771
 	public void TPVResetAnimPose()
 	{
 		if (this.anim)
@@ -82,7 +82,7 @@ public class AvatarLocalPlayerController : AvatarCharacterController
 		}
 	}
 
-	// Token: 0x060004D6 RID: 1238 RVA: 0x0002174C File Offset: 0x0001F94C
+	// Token: 0x060004D5 RID: 1237 RVA: 0x00021594 File Offset: 0x0001F794
 	public override void SetInRightHand(Transform _transform)
 	{
 		base.SetInRightHand(_transform);
@@ -97,7 +97,7 @@ public class AvatarLocalPlayerController : AvatarCharacterController
 		}
 	}
 
-	// Token: 0x060004D7 RID: 1239 RVA: 0x000217A5 File Offset: 0x0001F9A5
+	// Token: 0x060004D6 RID: 1238 RVA: 0x000215ED File Offset: 0x0001F7ED
 	public override Transform GetActiveModelRoot()
 	{
 		if (base.PrimaryBody == null || base.PrimaryBody.Parts == null)
@@ -107,7 +107,7 @@ public class AvatarLocalPlayerController : AvatarCharacterController
 		return base.PrimaryBody.Parts.BodyObj.transform;
 	}
 
-	// Token: 0x060004D8 RID: 1240 RVA: 0x000217D4 File Offset: 0x0001F9D4
+	// Token: 0x060004D7 RID: 1239 RVA: 0x0002161C File Offset: 0x0001F81C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void avatarVisibilityChanged(BodyAnimator _body, bool _bVisible)
 	{
@@ -127,7 +127,7 @@ public class AvatarLocalPlayerController : AvatarCharacterController
 		}
 	}
 
-	// Token: 0x060004D9 RID: 1241 RVA: 0x00021824 File Offset: 0x0001FA24
+	// Token: 0x060004D8 RID: 1240 RVA: 0x0002166C File Offset: 0x0001F86C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void LateUpdate()
 	{
@@ -143,7 +143,7 @@ public class AvatarLocalPlayerController : AvatarCharacterController
 		}
 	}
 
-	// Token: 0x060004DA RID: 1242 RVA: 0x00021874 File Offset: 0x0001FA74
+	// Token: 0x060004D9 RID: 1241 RVA: 0x000216BC File Offset: 0x0001F8BC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override BodyAnimator createCharacterBody(Transform _bodyTransform)
 	{
@@ -151,7 +151,7 @@ public class AvatarLocalPlayerController : AvatarCharacterController
 		return new UMACharacterBodyAnimator(base.Entity, animationStates, _bodyTransform, BodyAnimator.EnumState.Disabled);
 	}
 
-	// Token: 0x060004DB RID: 1243 RVA: 0x000218AD File Offset: 0x0001FAAD
+	// Token: 0x060004DA RID: 1242 RVA: 0x000216F5 File Offset: 0x0001F8F5
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void initBodyAnimator(BodyAnimator _body, bool _bFPV, bool _bMale)
 	{
@@ -162,7 +162,7 @@ public class AvatarLocalPlayerController : AvatarCharacterController
 		}
 	}
 
-	// Token: 0x060004DC RID: 1244 RVA: 0x000218D4 File Offset: 0x0001FAD4
+	// Token: 0x060004DB RID: 1243 RVA: 0x0002171C File Offset: 0x0001F91C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual BodyAnimator createFPSArms(Transform _fpsArmsTransform)
 	{
@@ -170,7 +170,7 @@ public class AvatarLocalPlayerController : AvatarCharacterController
 		return new FirstPersonAnimator(base.Entity, animationStates, _fpsArmsTransform, BodyAnimator.EnumState.Disabled);
 	}
 
-	// Token: 0x060004DD RID: 1245 RVA: 0x0002190D File Offset: 0x0001FB0D
+	// Token: 0x060004DC RID: 1244 RVA: 0x00021755 File Offset: 0x0001F955
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void _setTrigger(int _pid, bool _netsync = true)
 	{
@@ -181,7 +181,7 @@ public class AvatarLocalPlayerController : AvatarCharacterController
 		}
 	}
 
-	// Token: 0x060004DE RID: 1246 RVA: 0x00021931 File Offset: 0x0001FB31
+	// Token: 0x060004DD RID: 1245 RVA: 0x00021779 File Offset: 0x0001F979
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void _resetTrigger(int _pid, bool _netsync = true)
 	{
@@ -192,7 +192,7 @@ public class AvatarLocalPlayerController : AvatarCharacterController
 		}
 	}
 
-	// Token: 0x060004DF RID: 1247 RVA: 0x00021955 File Offset: 0x0001FB55
+	// Token: 0x060004DE RID: 1246 RVA: 0x0002179D File Offset: 0x0001F99D
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void _setFloat(int _pid, float _value, bool _netsync = true)
 	{
@@ -203,7 +203,7 @@ public class AvatarLocalPlayerController : AvatarCharacterController
 		}
 	}
 
-	// Token: 0x060004E0 RID: 1248 RVA: 0x0002197B File Offset: 0x0001FB7B
+	// Token: 0x060004DF RID: 1247 RVA: 0x000217C3 File Offset: 0x0001F9C3
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void _setBool(int _pid, bool _value, bool _netsync = true)
 	{
@@ -214,7 +214,7 @@ public class AvatarLocalPlayerController : AvatarCharacterController
 		}
 	}
 
-	// Token: 0x060004E1 RID: 1249 RVA: 0x000219A1 File Offset: 0x0001FBA1
+	// Token: 0x060004E0 RID: 1248 RVA: 0x000217E9 File Offset: 0x0001F9E9
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void _setInt(int _pid, int _value, bool _netsync = true)
 	{

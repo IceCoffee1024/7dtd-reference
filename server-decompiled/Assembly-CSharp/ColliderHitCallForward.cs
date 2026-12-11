@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x0200050B RID: 1291
+// Token: 0x0200050A RID: 1290
 public class ColliderHitCallForward : MonoBehaviour
 {
-	// Token: 0x06002A16 RID: 10774 RVA: 0x00108A2F File Offset: 0x00106C2F
+	// Token: 0x06002A27 RID: 10791 RVA: 0x00108BAF File Offset: 0x00106DAF
 	public void OnControllerColliderHit(ControllerColliderHit hit)
 	{
 		if (this.Entity != null)
@@ -13,6 +13,6 @@ public class ColliderHitCallForward : MonoBehaviour
 		}
 	}
 
-	// Token: 0x04002007 RID: 8199
+	// Token: 0x0400200C RID: 8204
 	public Entity Entity;
 }

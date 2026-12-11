@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001449 RID: 5193
+// Token: 0x0200144E RID: 5198
 public class GUIUtils
 {
-	// Token: 0x0600A296 RID: 41622 RVA: 0x003D0658 File Offset: 0x003CE858
+	// Token: 0x0600A2CF RID: 41679 RVA: 0x003D2CDC File Offset: 0x003D0EDC
 	public static void DrawFilledRect(Rect _rect, Color _colFill, bool _bDrawBorder, Color _colBorder)
 	{
 		if (Event.current.type == EventType.Repaint)
@@ -21,7 +21,7 @@ public class GUIUtils
 		}
 	}
 
-	// Token: 0x0600A297 RID: 41623 RVA: 0x003D06BD File Offset: 0x003CE8BD
+	// Token: 0x0600A2D0 RID: 41680 RVA: 0x003D2D41 File Offset: 0x003D0F41
 	public static void DrawFilledRect(Rect _rect, Texture2D _tex, bool _bDrawBorder, Color _colBorder)
 	{
 		if (Event.current.type == EventType.Repaint)
@@ -34,7 +34,7 @@ public class GUIUtils
 		}
 	}
 
-	// Token: 0x0600A298 RID: 41624 RVA: 0x003D06E0 File Offset: 0x003CE8E0
+	// Token: 0x0600A2D1 RID: 41681 RVA: 0x003D2D64 File Offset: 0x003D0F64
 	public static void DrawRect(Rect _rect, Color _col)
 	{
 		GUIUtils.DrawLine(new Vector2(_rect.x, _rect.y), new Vector2(_rect.x, _rect.y + _rect.height), _col);
@@ -43,7 +43,7 @@ public class GUIUtils
 		GUIUtils.DrawLine(new Vector2(_rect.x + _rect.width, _rect.y), new Vector2(_rect.x, _rect.y), _col);
 	}
 
-	// Token: 0x0600A299 RID: 41625 RVA: 0x003D07E0 File Offset: 0x003CE9E0
+	// Token: 0x0600A2D2 RID: 41682 RVA: 0x003D2E64 File Offset: 0x003D1064
 	public static void DrawArrow(Vector2 pos, Vector2 dir, float size, Color col)
 	{
 		Vector2 vector = new Vector2(dir.y, -dir.x);
@@ -65,7 +65,7 @@ public class GUIUtils
 		GUIUtils.DrawLine(vector6, vector7, col);
 	}
 
-	// Token: 0x0600A29A RID: 41626 RVA: 0x003D0964 File Offset: 0x003CEB64
+	// Token: 0x0600A2D3 RID: 41683 RVA: 0x003D2FE8 File Offset: 0x003D11E8
 	public static void DrawTriangle(Vector2 pos, Vector2 dir, float size, Color col)
 	{
 		Vector2 vector = new Vector2(dir.y, -dir.x);
@@ -80,7 +80,7 @@ public class GUIUtils
 		GUIUtils.DrawLine(vector4, vector5, col);
 	}
 
-	// Token: 0x0600A29B RID: 41627 RVA: 0x003D0A4C File Offset: 0x003CEC4C
+	// Token: 0x0600A2D4 RID: 41684 RVA: 0x003D30D0 File Offset: 0x003D12D0
 	public static void DrawTriangleWide(Vector3 pos, Vector3 facing, Vector3 perpDir, float size, Color _color)
 	{
 		Vector3 vector = Vector3.Cross(facing, perpDir);
@@ -94,7 +94,7 @@ public class GUIUtils
 		GUIUtils.DrawLineWide(vector3, vector4, _color, _color);
 	}
 
-	// Token: 0x0600A29C RID: 41628 RVA: 0x003D0AAC File Offset: 0x003CECAC
+	// Token: 0x0600A2D5 RID: 41685 RVA: 0x003D3130 File Offset: 0x003D1330
 	public static void DrawRectWide(Vector3 pos, Vector3 facing, Vector3 perpDir, float size, Color _color)
 	{
 		Vector3 vector = Vector3.Cross(facing, perpDir);
@@ -110,7 +110,7 @@ public class GUIUtils
 		GUIUtils.DrawLineWide(vector4, vector5, _color, _color);
 	}
 
-	// Token: 0x0600A29D RID: 41629 RVA: 0x003D0B30 File Offset: 0x003CED30
+	// Token: 0x0600A2D6 RID: 41686 RVA: 0x003D31B4 File Offset: 0x003D13B4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static bool clip_test(float p, float q, ref float u1, ref float u2)
 	{
@@ -146,7 +146,7 @@ public class GUIUtils
 		return flag;
 	}
 
-	// Token: 0x0600A29E RID: 41630 RVA: 0x003D0B98 File Offset: 0x003CED98
+	// Token: 0x0600A2D7 RID: 41687 RVA: 0x003D321C File Offset: 0x003D141C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static bool segment_rect_intersection(Rect bounds, ref Vector2 p1, ref Vector2 p2)
 	{
@@ -174,7 +174,7 @@ public class GUIUtils
 		return false;
 	}
 
-	// Token: 0x0600A29F RID: 41631 RVA: 0x003D0C94 File Offset: 0x003CEE94
+	// Token: 0x0600A2D8 RID: 41688 RVA: 0x003D3318 File Offset: 0x003D1518
 	public static void BeginGroup(Rect position)
 	{
 		GUIUtils.clippingEnabled = true;
@@ -182,7 +182,7 @@ public class GUIUtils
 		GUI.BeginGroup(position);
 	}
 
-	// Token: 0x0600A2A0 RID: 41632 RVA: 0x003D0CC4 File Offset: 0x003CEEC4
+	// Token: 0x0600A2D9 RID: 41689 RVA: 0x003D3348 File Offset: 0x003D1548
 	public static void EndGroup()
 	{
 		GUI.EndGroup();
@@ -190,7 +190,7 @@ public class GUIUtils
 		GUIUtils.clippingEnabled = false;
 	}
 
-	// Token: 0x0600A2A1 RID: 41633 RVA: 0x003D0CF4 File Offset: 0x003CEEF4
+	// Token: 0x0600A2DA RID: 41690 RVA: 0x003D3378 File Offset: 0x003D1578
 	public static void DrawLine(Vector2 pointA, Vector2 pointB, Color color)
 	{
 		if (GUIUtils.clippingEnabled && !GUIUtils.segment_rect_intersection(GUIUtils.clippingBounds, ref pointA, ref pointB))
@@ -209,7 +209,7 @@ public class GUIUtils
 		GL.End();
 	}
 
-	// Token: 0x0600A2A2 RID: 41634 RVA: 0x003D0D74 File Offset: 0x003CEF74
+	// Token: 0x0600A2DB RID: 41691 RVA: 0x003D33F8 File Offset: 0x003D15F8
 	public static GUIUtils.IntRect RectIntersection(GUIUtils.IntRect r1, GUIUtils.IntRect r2)
 	{
 		int num = r1.x;
@@ -253,14 +253,14 @@ public class GUIUtils
 		return new GUIUtils.IntRect(num, num2, (int)num3, (int)num4);
 	}
 
-	// Token: 0x0600A2A3 RID: 41635 RVA: 0x003D0E3C File Offset: 0x003CF03C
+	// Token: 0x0600A2DC RID: 41692 RVA: 0x003D34C0 File Offset: 0x003D16C0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void createLineMaterial()
 	{
 		GUIUtils.lineMaterial = new Material(Resources.Load("Shaders/DrawLine", typeof(Shader)) as Shader);
 	}
 
-	// Token: 0x0600A2A4 RID: 41636 RVA: 0x003D0E64 File Offset: 0x003CF064
+	// Token: 0x0600A2DD RID: 41693 RVA: 0x003D34E8 File Offset: 0x003D16E8
 	public static void DrawLine(Vector3 pointA, Vector3 pointB, Color color)
 	{
 		if (!GUIUtils.lineMaterial)
@@ -277,20 +277,20 @@ public class GUIUtils
 		GL.PopMatrix();
 	}
 
-	// Token: 0x0600A2A5 RID: 41637 RVA: 0x003D0EB5 File Offset: 0x003CF0B5
+	// Token: 0x0600A2DE RID: 41694 RVA: 0x003D3539 File Offset: 0x003D1739
 	public static void SetupLines(Camera _camera, float _lineWidth)
 	{
 		GUIUtils.lineCamera = _camera;
 		GUIUtils.lineHalfWidth = _lineWidth * 0.5f;
 	}
 
-	// Token: 0x0600A2A6 RID: 41638 RVA: 0x003D0EC9 File Offset: 0x003CF0C9
+	// Token: 0x0600A2DF RID: 41695 RVA: 0x003D354D File Offset: 0x003D174D
 	public static void DrawLineWide(Vector3 pointA, Vector3 pointB, Color color)
 	{
 		GUIUtils.DrawLineWide(pointA, pointB, color, color);
 	}
 
-	// Token: 0x0600A2A7 RID: 41639 RVA: 0x003D0ED4 File Offset: 0x003CF0D4
+	// Token: 0x0600A2E0 RID: 41696 RVA: 0x003D3558 File Offset: 0x003D1758
 	public static void DrawLineWide(Vector3 pointA, Vector3 pointB, Color colorA, Color colorB)
 	{
 		if (!GUIUtils.lineMaterial)
@@ -313,30 +313,30 @@ public class GUIUtils
 		GL.PopMatrix();
 	}
 
-	// Token: 0x04007A58 RID: 31320
+	// Token: 0x04007A7C RID: 31356
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static bool clippingEnabled;
 
-	// Token: 0x04007A59 RID: 31321
+	// Token: 0x04007A7D RID: 31357
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static Rect clippingBounds;
 
-	// Token: 0x04007A5A RID: 31322
+	// Token: 0x04007A7E RID: 31358
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static Material lineMaterial;
 
-	// Token: 0x04007A5B RID: 31323
+	// Token: 0x04007A7F RID: 31359
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Camera lineCamera;
 
-	// Token: 0x04007A5C RID: 31324
+	// Token: 0x04007A80 RID: 31360
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float lineHalfWidth;
 
-	// Token: 0x0200144A RID: 5194
+	// Token: 0x0200144F RID: 5199
 	public class IntRect
 	{
-		// Token: 0x0600A2A9 RID: 41641 RVA: 0x003D0FB3 File Offset: 0x003CF1B3
+		// Token: 0x0600A2E2 RID: 41698 RVA: 0x003D3637 File Offset: 0x003D1837
 		public IntRect(int _x, int _y, int _width, int _height)
 		{
 			this.x = _x;
@@ -345,7 +345,7 @@ public class GUIUtils
 			this.height = _height;
 		}
 
-		// Token: 0x0600A2AA RID: 41642 RVA: 0x003D0FD8 File Offset: 0x003CF1D8
+		// Token: 0x0600A2E3 RID: 41699 RVA: 0x003D365C File Offset: 0x003D185C
 		public IntRect(float _x, float _y, float _width, float _height)
 		{
 			this.x = (int)_x;
@@ -354,16 +354,16 @@ public class GUIUtils
 			this.height = (int)_height;
 		}
 
-		// Token: 0x04007A5D RID: 31325
+		// Token: 0x04007A81 RID: 31361
 		public int x;
 
-		// Token: 0x04007A5E RID: 31326
+		// Token: 0x04007A82 RID: 31362
 		public int y;
 
-		// Token: 0x04007A5F RID: 31327
+		// Token: 0x04007A83 RID: 31363
 		public int width;
 
-		// Token: 0x04007A60 RID: 31328
+		// Token: 0x04007A84 RID: 31364
 		public int height;
 	}
 }

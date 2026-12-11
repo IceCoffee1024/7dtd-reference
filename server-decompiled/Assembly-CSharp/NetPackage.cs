@@ -2,12 +2,12 @@
 using System.Threading;
 using UnityEngine.Scripting;
 
-// Token: 0x020007A8 RID: 1960
+// Token: 0x020007A9 RID: 1961
 [Preserve]
 public abstract class NetPackage
 {
-	// Token: 0x1700061E RID: 1566
-	// (get) Token: 0x06003A50 RID: 14928 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x1700061D RID: 1565
+	// (get) Token: 0x06003A6F RID: 14959 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public virtual int Channel
 	{
 		get
@@ -16,8 +16,8 @@ public abstract class NetPackage
 		}
 	}
 
-	// Token: 0x1700061F RID: 1567
-	// (get) Token: 0x06003A51 RID: 14929 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x1700061E RID: 1566
+	// (get) Token: 0x06003A70 RID: 14960 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public virtual bool Compress
 	{
 		get
@@ -26,8 +26,8 @@ public abstract class NetPackage
 		}
 	}
 
-	// Token: 0x17000620 RID: 1568
-	// (get) Token: 0x06003A52 RID: 14930 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x1700061F RID: 1567
+	// (get) Token: 0x06003A71 RID: 14961 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public virtual bool FlushQueue
 	{
 		get
@@ -36,8 +36,8 @@ public abstract class NetPackage
 		}
 	}
 
-	// Token: 0x17000621 RID: 1569
-	// (get) Token: 0x06003A53 RID: 14931 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x17000620 RID: 1568
+	// (get) Token: 0x06003A72 RID: 14962 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public virtual NetPackageDirection PackageDirection
 	{
 		get
@@ -46,8 +46,8 @@ public abstract class NetPackage
 		}
 	}
 
-	// Token: 0x17000622 RID: 1570
-	// (get) Token: 0x06003A54 RID: 14932 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x17000621 RID: 1569
+	// (get) Token: 0x06003A73 RID: 14963 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public virtual bool AllowedBeforeAuth
 	{
 		get
@@ -56,8 +56,8 @@ public abstract class NetPackage
 		}
 	}
 
-	// Token: 0x17000623 RID: 1571
-	// (get) Token: 0x06003A55 RID: 14933 RVA: 0x0017C225 File Offset: 0x0017A425
+	// Token: 0x17000622 RID: 1570
+	// (get) Token: 0x06003A74 RID: 14964 RVA: 0x0017CAD1 File Offset: 0x0017ACD1
 	public int PackageId
 	{
 		get
@@ -66,13 +66,13 @@ public abstract class NetPackage
 		}
 	}
 
-	// Token: 0x17000624 RID: 1572
-	// (get) Token: 0x06003A56 RID: 14934 RVA: 0x0017C232 File Offset: 0x0017A432
-	// (set) Token: 0x06003A57 RID: 14935 RVA: 0x0017C23A File Offset: 0x0017A43A
+	// Token: 0x17000623 RID: 1571
+	// (get) Token: 0x06003A75 RID: 14965 RVA: 0x0017CADE File Offset: 0x0017ACDE
+	// (set) Token: 0x06003A76 RID: 14966 RVA: 0x0017CAE6 File Offset: 0x0017ACE6
 	public ClientInfo Sender { get; set; }
 
-	// Token: 0x17000625 RID: 1573
-	// (get) Token: 0x06003A58 RID: 14936 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000624 RID: 1572
+	// (get) Token: 0x06003A77 RID: 14967 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public virtual bool ReliableDelivery
 	{
 		get
@@ -81,31 +81,31 @@ public abstract class NetPackage
 		}
 	}
 
-	// Token: 0x06003A59 RID: 14937
+	// Token: 0x06003A78 RID: 14968
 	public abstract void read(PooledBinaryReader _reader);
 
-	// Token: 0x06003A5A RID: 14938 RVA: 0x0017C243 File Offset: 0x0017A443
+	// Token: 0x06003A79 RID: 14969 RVA: 0x0017CAEF File Offset: 0x0017ACEF
 	public virtual void write(PooledBinaryWriter _writer)
 	{
 		_writer.Write((ushort)this.PackageId);
 	}
 
-	// Token: 0x06003A5B RID: 14939 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x06003A7A RID: 14970 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public virtual bool ShouldProcess(World _world, GameManager _callbacks)
 	{
 		return true;
 	}
 
-	// Token: 0x06003A5C RID: 14940
+	// Token: 0x06003A7B RID: 14971
 	public abstract void ProcessPackage(World _world, GameManager _callbacks);
 
-	// Token: 0x06003A5D RID: 14941 RVA: 0x0017C252 File Offset: 0x0017A452
+	// Token: 0x06003A7C RID: 14972 RVA: 0x0017CAFE File Offset: 0x0017ACFE
 	public virtual void HandleSkipped(World _world, GameManager _callbacks)
 	{
 		NetPackageManager.FreePackage(this);
 	}
 
-	// Token: 0x06003A5E RID: 14942 RVA: 0x0017C25C File Offset: 0x0017A45C
+	// Token: 0x06003A7D RID: 14973 RVA: 0x0017CB08 File Offset: 0x0017AD08
 	public override string ToString()
 	{
 		string text;
@@ -116,13 +116,13 @@ public abstract class NetPackage
 		return text;
 	}
 
-	// Token: 0x06003A5F RID: 14943 RVA: 0x0017C287 File Offset: 0x0017A487
+	// Token: 0x06003A7E RID: 14974 RVA: 0x0017CB33 File Offset: 0x0017AD33
 	public void RegisterSendQueue()
 	{
 		Interlocked.Increment(ref this.inSendQueuesCount);
 	}
 
-	// Token: 0x06003A60 RID: 14944 RVA: 0x0017C295 File Offset: 0x0017A495
+	// Token: 0x06003A7F RID: 14975 RVA: 0x0017CB41 File Offset: 0x0017AD41
 	public void SendQueueHandled()
 	{
 		if (Interlocked.Decrement(ref this.inSendQueuesCount) == 0)
@@ -131,7 +131,7 @@ public abstract class NetPackage
 		}
 	}
 
-	// Token: 0x06003A61 RID: 14945 RVA: 0x0017C2AC File Offset: 0x0017A4AC
+	// Token: 0x06003A80 RID: 14976 RVA: 0x0017CB58 File Offset: 0x0017AD58
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool ValidEntityIdForSender(int _entityId, bool _allowAttachedToEntity = false)
 	{
@@ -155,7 +155,7 @@ public abstract class NetPackage
 		return false;
 	}
 
-	// Token: 0x06003A62 RID: 14946 RVA: 0x0017C344 File Offset: 0x0017A544
+	// Token: 0x06003A81 RID: 14977 RVA: 0x0017CBF0 File Offset: 0x0017ADF0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool ValidUserIdForSender(PlatformUserIdentifierAbs _userId)
 	{
@@ -171,17 +171,17 @@ public abstract class NetPackage
 		return false;
 	}
 
-	// Token: 0x06003A63 RID: 14947 RVA: 0x0000640C File Offset: 0x0000460C
+	// Token: 0x06003A82 RID: 14978 RVA: 0x0000640C File Offset: 0x0000460C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public NetPackage()
 	{
 	}
 
-	// Token: 0x04002FB9 RID: 12217
+	// Token: 0x04002FCB RID: 12235
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int inSendQueuesCount;
 
-	// Token: 0x04002FBA RID: 12218
+	// Token: 0x04002FCC RID: 12236
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string classnameCached;
 }

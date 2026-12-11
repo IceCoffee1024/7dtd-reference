@@ -6,11 +6,11 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Scripting;
 
-// Token: 0x020004B8 RID: 1208
+// Token: 0x020004B7 RID: 1207
 [Preserve]
 public class EntityFallingTree : Entity
 {
-	// Token: 0x060025FC RID: 9724 RVA: 0x000E884F File Offset: 0x000E6A4F
+	// Token: 0x06002606 RID: 9734 RVA: 0x000E88FF File Offset: 0x000E6AFF
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Awake()
 	{
@@ -20,19 +20,19 @@ public class EntityFallingTree : Entity
 		this.treeRB.isKinematic = this.isEntityRemote;
 	}
 
-	// Token: 0x060025FD RID: 9725 RVA: 0x000E8888 File Offset: 0x000E6A88
+	// Token: 0x06002607 RID: 9735 RVA: 0x000E8938 File Offset: 0x000E6B38
 	public Vector3i GetBlockPos()
 	{
 		return this.treeBlockPos;
 	}
 
-	// Token: 0x060025FE RID: 9726 RVA: 0x000E8890 File Offset: 0x000E6A90
+	// Token: 0x06002608 RID: 9736 RVA: 0x000E8940 File Offset: 0x000E6B40
 	public Vector3 GetFallTreeDir()
 	{
 		return this.fallTreeDir;
 	}
 
-	// Token: 0x060025FF RID: 9727 RVA: 0x000E8898 File Offset: 0x000E6A98
+	// Token: 0x06002609 RID: 9737 RVA: 0x000E8948 File Offset: 0x000E6B48
 	public void SetBlockPos(Vector3i _blockPos, Vector3 _fallTreeDir)
 	{
 		this.treeBlockPos = _blockPos;
@@ -77,21 +77,21 @@ public class EntityFallingTree : Entity
 		this.collHeight *= 0.9f;
 	}
 
-	// Token: 0x06002600 RID: 9728 RVA: 0x000E89C9 File Offset: 0x000E6BC9
+	// Token: 0x0600260A RID: 9738 RVA: 0x000E8A79 File Offset: 0x000E6C79
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void OnCollisionEnter(Collision collision)
 	{
 		this.Collide(collision);
 	}
 
-	// Token: 0x06002601 RID: 9729 RVA: 0x000E89C9 File Offset: 0x000E6BC9
+	// Token: 0x0600260B RID: 9739 RVA: 0x000E8A79 File Offset: 0x000E6C79
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void OnCollisionStay(Collision collision)
 	{
 		this.Collide(collision);
 	}
 
-	// Token: 0x06002602 RID: 9730 RVA: 0x000E89D4 File Offset: 0x000E6BD4
+	// Token: 0x0600260C RID: 9740 RVA: 0x000E8A84 File Offset: 0x000E6C84
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Collide(Collision collision)
 	{
@@ -128,7 +128,7 @@ public class EntityFallingTree : Entity
 		}
 	}
 
-	// Token: 0x06002603 RID: 9731 RVA: 0x000E8B0C File Offset: 0x000E6D0C
+	// Token: 0x0600260D RID: 9741 RVA: 0x000E8BBC File Offset: 0x000E6DBC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void collidedWith(Transform _other)
 	{
@@ -155,14 +155,14 @@ public class EntityFallingTree : Entity
 		}
 	}
 
-	// Token: 0x06002604 RID: 9732 RVA: 0x000E8BAC File Offset: 0x000E6DAC
+	// Token: 0x0600260E RID: 9742 RVA: 0x000E8C5C File Offset: 0x000E6E5C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool treeCanDamageEntity(Entity _entity)
 	{
 		return !this.hitEntities.Contains(_entity.entityId) && !(_entity is EntityPlayer) && !(_entity is EntitySupplyCrate);
 	}
 
-	// Token: 0x06002605 RID: 9733 RVA: 0x000E8BD9 File Offset: 0x000E6DD9
+	// Token: 0x0600260F RID: 9743 RVA: 0x000E8C89 File Offset: 0x000E6E89
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator onEntityDamageLater(Entity _entity, int _damage)
 	{
@@ -174,7 +174,7 @@ public class EntityFallingTree : Entity
 		yield break;
 	}
 
-	// Token: 0x06002606 RID: 9734 RVA: 0x000E8BF0 File Offset: 0x000E6DF0
+	// Token: 0x06002610 RID: 9744 RVA: 0x000E8CA0 File Offset: 0x000E6EA0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CreateMesh()
 	{
@@ -241,7 +241,7 @@ public class EntityFallingTree : Entity
 		}
 	}
 
-	// Token: 0x06002607 RID: 9735 RVA: 0x000E8F9C File Offset: 0x000E719C
+	// Token: 0x06002611 RID: 9745 RVA: 0x000E904C File Offset: 0x000E724C
 	public override void OnUpdateEntity()
 	{
 		base.OnUpdateEntity();
@@ -278,7 +278,7 @@ public class EntityFallingTree : Entity
 		}
 	}
 
-	// Token: 0x06002608 RID: 9736 RVA: 0x000E90C0 File Offset: 0x000E72C0
+	// Token: 0x06002612 RID: 9746 RVA: 0x000E9170 File Offset: 0x000E7370
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DestroyTree()
 	{
@@ -294,19 +294,19 @@ public class EntityFallingTree : Entity
 		}
 	}
 
-	// Token: 0x06002609 RID: 9737 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06002613 RID: 9747 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool CanCollideWith(Entity _other)
 	{
 		return false;
 	}
 
-	// Token: 0x0600260A RID: 9738 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x06002614 RID: 9748 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsQRotationUsed()
 	{
 		return true;
 	}
 
-	// Token: 0x0600260B RID: 9739 RVA: 0x000E9144 File Offset: 0x000E7344
+	// Token: 0x06002615 RID: 9749 RVA: 0x000E91F4 File Offset: 0x000E73F4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void updateTransform()
 	{
@@ -360,13 +360,13 @@ public class EntityFallingTree : Entity
 		this.SetRotation(transform.eulerAngles);
 	}
 
-	// Token: 0x0600260C RID: 9740 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06002616 RID: 9750 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool IsSavedToFile()
 	{
 		return false;
 	}
 
-	// Token: 0x0600260D RID: 9741 RVA: 0x000E92FE File Offset: 0x000E74FE
+	// Token: 0x06002617 RID: 9751 RVA: 0x000E93AE File Offset: 0x000E75AE
 	public override void OnEntityUnload()
 	{
 		if (this.treeTransform != null)
@@ -377,7 +377,7 @@ public class EntityFallingTree : Entity
 		base.OnEntityUnload();
 	}
 
-	// Token: 0x0600260E RID: 9742 RVA: 0x000E932B File Offset: 0x000E752B
+	// Token: 0x06002618 RID: 9752 RVA: 0x000E93DB File Offset: 0x000E75DB
 	public override void MarkToUnload()
 	{
 		base.MarkToUnload();
@@ -387,87 +387,87 @@ public class EntityFallingTree : Entity
 		}
 	}
 
-	// Token: 0x04001C53 RID: 7251
+	// Token: 0x04001C56 RID: 7254
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float cMassScale = 5f;
 
-	// Token: 0x04001C54 RID: 7252
+	// Token: 0x04001C57 RID: 7255
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3i treeBlockPos;
 
-	// Token: 0x04001C55 RID: 7253
+	// Token: 0x04001C58 RID: 7256
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public BlockValue treeBV;
 
-	// Token: 0x04001C56 RID: 7254
+	// Token: 0x04001C59 RID: 7257
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 fallTreeDir;
 
-	// Token: 0x04001C57 RID: 7255
+	// Token: 0x04001C5A RID: 7258
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Transform treeTransform;
 
-	// Token: 0x04001C58 RID: 7256
+	// Token: 0x04001C5B RID: 7259
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Rigidbody treeRB;
 
-	// Token: 0x04001C59 RID: 7257
+	// Token: 0x04001C5C RID: 7260
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public List<MeshRenderer> rendererList = new List<MeshRenderer>();
 
-	// Token: 0x04001C5A RID: 7258
+	// Token: 0x04001C5D RID: 7261
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float collHeight;
 
-	// Token: 0x04001C5B RID: 7259
+	// Token: 0x04001C5E RID: 7262
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool isMeshCreated;
 
-	// Token: 0x04001C5C RID: 7260
+	// Token: 0x04001C5F RID: 7263
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float timeToRemoveTree = -1f;
 
-	// Token: 0x04001C5D RID: 7261
+	// Token: 0x04001C60 RID: 7264
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float timeToEnableDamage;
 
-	// Token: 0x04001C5E RID: 7262
+	// Token: 0x04001C61 RID: 7265
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public List<int> hitEntities = new List<int>();
 
-	// Token: 0x04001C5F RID: 7263
+	// Token: 0x04001C62 RID: 7266
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float fade = 1f;
 
-	// Token: 0x04001C60 RID: 7264
+	// Token: 0x04001C63 RID: 7267
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float targetFade = 1f;
 
-	// Token: 0x04001C61 RID: 7265
+	// Token: 0x04001C64 RID: 7268
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public List<Material> mats = new List<Material>();
 
-	// Token: 0x020004B9 RID: 1209
+	// Token: 0x020004B8 RID: 1208
 	[Preserve]
 	public class NetPackageTreeFade : NetPackage
 	{
-		// Token: 0x17000437 RID: 1079
-		// (get) Token: 0x06002610 RID: 9744 RVA: 0x0002F260 File Offset: 0x0002D460
+		// Token: 0x17000436 RID: 1078
+		// (get) Token: 0x0600261A RID: 9754 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 		public override NetPackageDirection PackageDirection
 		{
 			get
@@ -476,27 +476,27 @@ public class EntityFallingTree : Entity
 			}
 		}
 
-		// Token: 0x06002611 RID: 9745 RVA: 0x000E93AD File Offset: 0x000E75AD
+		// Token: 0x0600261B RID: 9755 RVA: 0x000E945D File Offset: 0x000E765D
 		public EntityFallingTree.NetPackageTreeFade Setup(Entity entity)
 		{
 			this.entityId = entity.entityId;
 			return this;
 		}
 
-		// Token: 0x06002612 RID: 9746 RVA: 0x000E93BC File Offset: 0x000E75BC
+		// Token: 0x0600261C RID: 9756 RVA: 0x000E946C File Offset: 0x000E766C
 		public override void read(PooledBinaryReader _reader)
 		{
 			this.entityId = _reader.ReadInt32();
 		}
 
-		// Token: 0x06002613 RID: 9747 RVA: 0x000E93CA File Offset: 0x000E75CA
+		// Token: 0x0600261D RID: 9757 RVA: 0x000E947A File Offset: 0x000E767A
 		public override void write(PooledBinaryWriter _writer)
 		{
 			base.write(_writer);
 			_writer.Write(this.entityId);
 		}
 
-		// Token: 0x06002614 RID: 9748 RVA: 0x000E93E0 File Offset: 0x000E75E0
+		// Token: 0x0600261E RID: 9758 RVA: 0x000E9490 File Offset: 0x000E7690
 		public override void ProcessPackage(World _world, GameManager _callbacks)
 		{
 			if (_world == null)
@@ -510,7 +510,7 @@ public class EntityFallingTree : Entity
 			}
 		}
 
-		// Token: 0x04001C62 RID: 7266
+		// Token: 0x04001C65 RID: 7269
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int entityId;
 	}

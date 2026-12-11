@@ -5,14 +5,14 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E62 RID: 3682
+// Token: 0x02000E64 RID: 3684
 [Preserve]
 [PublicizedFrom(EAccessModifier.Internal)]
 public class XUiC_SDCSPreviewWindow : XUiController
 {
-	// Token: 0x17000CD5 RID: 3285
-	// (get) Token: 0x06007098 RID: 28824 RVA: 0x002B8A99 File Offset: 0x002B6C99
-	// (set) Token: 0x06007099 RID: 28825 RVA: 0x002B8AA1 File Offset: 0x002B6CA1
+	// Token: 0x17000CD7 RID: 3287
+	// (get) Token: 0x060070BD RID: 28861 RVA: 0x002BA059 File Offset: 0x002B8259
+	// (set) Token: 0x060070BE RID: 28862 RVA: 0x002BA061 File Offset: 0x002B8261
 	[XuiXmlAttribute("can_zoom", false)]
 	public bool CanZoom
 	{
@@ -22,9 +22,9 @@ public class XUiC_SDCSPreviewWindow : XUiController
 		set;
 	} = true;
 
-	// Token: 0x17000CD6 RID: 3286
-	// (get) Token: 0x0600709A RID: 28826 RVA: 0x002B8AAA File Offset: 0x002B6CAA
-	// (set) Token: 0x0600709B RID: 28827 RVA: 0x002B8AB2 File Offset: 0x002B6CB2
+	// Token: 0x17000CD8 RID: 3288
+	// (get) Token: 0x060070BF RID: 28863 RVA: 0x002BA06A File Offset: 0x002B826A
+	// (set) Token: 0x060070C0 RID: 28864 RVA: 0x002BA072 File Offset: 0x002B8272
 	[XuiXmlAttribute("gamepad_rotation_mode", false)]
 	public XUiC_SDCSPreviewWindow.eGamepadRotationMode GamepadRotationMode
 	{
@@ -34,7 +34,7 @@ public class XUiC_SDCSPreviewWindow : XUiController
 		set;
 	}
 
-	// Token: 0x0600709C RID: 28828 RVA: 0x002B8ABC File Offset: 0x002B6CBC
+	// Token: 0x060070C1 RID: 28865 RVA: 0x002BA07C File Offset: 0x002B827C
 	public override void Init()
 	{
 		base.Init();
@@ -44,7 +44,7 @@ public class XUiC_SDCSPreviewWindow : XUiController
 		base.OnDrag += this.OnDragged;
 	}
 
-	// Token: 0x0600709D RID: 28829 RVA: 0x002B8B19 File Offset: 0x002B6D19
+	// Token: 0x060070C2 RID: 28866 RVA: 0x002BA0D9 File Offset: 0x002B82D9
 	public override void Cleanup()
 	{
 		base.Cleanup();
@@ -52,7 +52,7 @@ public class XUiC_SDCSPreviewWindow : XUiController
 		base.OnDrag -= this.OnDragged;
 	}
 
-	// Token: 0x0600709E RID: 28830 RVA: 0x002B8B45 File Offset: 0x002B6D45
+	// Token: 0x060070C3 RID: 28867 RVA: 0x002BA105 File Offset: 0x002B8305
 	[XuiBindEvent("OnPress", "zoomButton")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ZoomButton_OnPress(XUiController _sender, int _mouseButton)
@@ -60,7 +60,7 @@ public class XUiC_SDCSPreviewWindow : XUiController
 		this.toggleHeadZoom();
 	}
 
-	// Token: 0x0600709F RID: 28831 RVA: 0x002B8B4D File Offset: 0x002B6D4D
+	// Token: 0x060070C4 RID: 28868 RVA: 0x002BA10D File Offset: 0x002B830D
 	[XuiBindEvent("OnVisiblity", null)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void visibilityChanged(XUiController _sender, bool _visibleSelf, bool _visibleInScene)
@@ -73,7 +73,7 @@ public class XUiC_SDCSPreviewWindow : XUiController
 		this.endViz();
 	}
 
-	// Token: 0x060070A0 RID: 28832 RVA: 0x002B8B5F File Offset: 0x002B6D5F
+	// Token: 0x060070C5 RID: 28869 RVA: 0x002BA11F File Offset: 0x002B831F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void startViz()
 	{
@@ -81,7 +81,7 @@ public class XUiC_SDCSPreviewWindow : XUiController
 		QualitySettings.pixelLightCount = 4;
 	}
 
-	// Token: 0x060070A1 RID: 28833 RVA: 0x002B8B72 File Offset: 0x002B6D72
+	// Token: 0x060070C6 RID: 28870 RVA: 0x002BA132 File Offset: 0x002B8332
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void endViz()
 	{
@@ -92,7 +92,7 @@ public class XUiC_SDCSPreviewWindow : XUiController
 		QualitySettings.pixelLightCount = this.originalPixelLightCount;
 	}
 
-	// Token: 0x060070A2 RID: 28834 RVA: 0x002B8BAC File Offset: 0x002B6DAC
+	// Token: 0x060070C7 RID: 28871 RVA: 0x002BA16C File Offset: 0x002B836C
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -118,7 +118,7 @@ public class XUiC_SDCSPreviewWindow : XUiController
 		}
 	}
 
-	// Token: 0x060070A3 RID: 28835 RVA: 0x002B8C3C File Offset: 0x002B6E3C
+	// Token: 0x060070C8 RID: 28872 RVA: 0x002BA1FC File Offset: 0x002B83FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateController()
 	{
@@ -148,7 +148,7 @@ public class XUiC_SDCSPreviewWindow : XUiController
 		}
 	}
 
-	// Token: 0x060070A4 RID: 28836 RVA: 0x002B8D1C File Offset: 0x002B6F1C
+	// Token: 0x060070C9 RID: 28873 RVA: 0x002BA2DC File Offset: 0x002B84DC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDragged(XUiController _sender, EDragType _dragType, Vector2 _mousePositionDelta)
 	{
@@ -159,7 +159,7 @@ public class XUiC_SDCSPreviewWindow : XUiController
 		}
 	}
 
-	// Token: 0x060070A5 RID: 28837 RVA: 0x002B8D50 File Offset: 0x002B6F50
+	// Token: 0x060070CA RID: 28874 RVA: 0x002BA310 File Offset: 0x002B8510
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void cameraVerticalPan(float _value)
 	{
@@ -175,7 +175,7 @@ public class XUiC_SDCSPreviewWindow : XUiController
 		}
 	}
 
-	// Token: 0x060070A6 RID: 28838 RVA: 0x002B8E4C File Offset: 0x002B704C
+	// Token: 0x060070CB RID: 28875 RVA: 0x002BA40C File Offset: 0x002B860C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void cameraRotate(float _value)
 	{
@@ -183,13 +183,13 @@ public class XUiC_SDCSPreviewWindow : XUiController
 		this.renderTextureSystem.LightGO.transform.RotateAround(this.previewTransform.transform.position, Vector3.up, _value);
 	}
 
-	// Token: 0x060070A7 RID: 28839 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060070CC RID: 28876 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnScrolled(XUiController _sender, float _delta)
 	{
 	}
 
-	// Token: 0x060070A8 RID: 28840 RVA: 0x002B8EAC File Offset: 0x002B70AC
+	// Token: 0x060070CD RID: 28877 RVA: 0x002BA46C File Offset: 0x002B866C
 	public void MakePreview()
 	{
 		SDCSUtils.CreateVizUI(this.Archetype, ref this.previewTransform, ref this.uiBoneCatalog);
@@ -203,7 +203,7 @@ public class XUiC_SDCSPreviewWindow : XUiController
 		this.textPreview.Texture = this.renderTexture;
 	}
 
-	// Token: 0x060070A9 RID: 28841 RVA: 0x002B8F88 File Offset: 0x002B7188
+	// Token: 0x060070CE RID: 28878 RVA: 0x002BA548 File Offset: 0x002B8748
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void toggleHeadZoom()
 	{
@@ -246,7 +246,7 @@ public class XUiC_SDCSPreviewWindow : XUiController
 		}
 	}
 
-	// Token: 0x060070AA RID: 28842 RVA: 0x002B900C File Offset: 0x002B720C
+	// Token: 0x060070CF RID: 28879 RVA: 0x002BA5CC File Offset: 0x002B87CC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setToFullBodyZoom()
 	{
@@ -256,7 +256,7 @@ public class XUiC_SDCSPreviewWindow : XUiController
 		this.setCameraInitialRotationOffset();
 	}
 
-	// Token: 0x060070AB RID: 28843 RVA: 0x002B9090 File Offset: 0x002B7290
+	// Token: 0x060070D0 RID: 28880 RVA: 0x002BA650 File Offset: 0x002B8850
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setToHeadZoom()
 	{
@@ -267,7 +267,7 @@ public class XUiC_SDCSPreviewWindow : XUiController
 		this.setCameraInitialRotationOffset();
 	}
 
-	// Token: 0x060070AC RID: 28844 RVA: 0x002B913C File Offset: 0x002B733C
+	// Token: 0x060070D1 RID: 28881 RVA: 0x002BA6FC File Offset: 0x002B88FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setToChestZoom()
 	{
@@ -278,7 +278,7 @@ public class XUiC_SDCSPreviewWindow : XUiController
 		this.setCameraInitialRotationOffset();
 	}
 
-	// Token: 0x060070AD RID: 28845 RVA: 0x002B91E8 File Offset: 0x002B73E8
+	// Token: 0x060070D2 RID: 28882 RVA: 0x002BA7A8 File Offset: 0x002B89A8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setToEyeZoom()
 	{
@@ -289,7 +289,7 @@ public class XUiC_SDCSPreviewWindow : XUiController
 		this.setCameraInitialRotationOffset();
 	}
 
-	// Token: 0x060070AE RID: 28846 RVA: 0x002B9274 File Offset: 0x002B7474
+	// Token: 0x060070D3 RID: 28883 RVA: 0x002BA834 File Offset: 0x002B8A34
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setCameraInitialRotationOffset()
 	{
@@ -301,7 +301,7 @@ public class XUiC_SDCSPreviewWindow : XUiController
 		}
 	}
 
-	// Token: 0x060070AF RID: 28847 RVA: 0x002B92F4 File Offset: 0x002B74F4
+	// Token: 0x060070D4 RID: 28884 RVA: 0x002BA8B4 File Offset: 0x002B8AB4
 	public void ZoomToHead()
 	{
 		if (this.state == XUiC_SDCSPreviewWindow.ZoomStates.Head)
@@ -316,7 +316,7 @@ public class XUiC_SDCSPreviewWindow : XUiController
 		this.setToHeadZoom();
 	}
 
-	// Token: 0x060070B0 RID: 28848 RVA: 0x002B9354 File Offset: 0x002B7554
+	// Token: 0x060070D5 RID: 28885 RVA: 0x002BA914 File Offset: 0x002B8B14
 	public void ZoomToEye()
 	{
 		if (PlatformManager.NativePlatform.Input.CurrentInputStyle != PlayerInputManager.InputStyle.Keyboard && this.xui.playerUI.playerInput.GUIActions.TriggerAxis.Value != 0f)
@@ -327,7 +327,7 @@ public class XUiC_SDCSPreviewWindow : XUiController
 		this.setToEyeZoom();
 	}
 
-	// Token: 0x060070B1 RID: 28849 RVA: 0x002B93A8 File Offset: 0x002B75A8
+	// Token: 0x060070D6 RID: 28886 RVA: 0x002BA968 File Offset: 0x002B8B68
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void init()
 	{
@@ -412,107 +412,107 @@ public class XUiC_SDCSPreviewWindow : XUiController
 		this.renderCamera.transform.localPosition = new Vector3(0f, -0.75f, 0f);
 	}
 
-	// Token: 0x04005548 RID: 21832
+	// Token: 0x0400555D RID: 21853
 	[PublicizedFrom(EAccessModifier.Private)]
 	public RenderTextureSystem renderTextureSystem;
 
-	// Token: 0x04005549 RID: 21833
+	// Token: 0x0400555E RID: 21854
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Texture textPreview;
 
-	// Token: 0x0400554A RID: 21834
+	// Token: 0x0400555F RID: 21855
 	[PublicizedFrom(EAccessModifier.Private)]
 	public RenderTexture renderTexture;
 
-	// Token: 0x0400554B RID: 21835
+	// Token: 0x04005560 RID: 21856
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Camera renderCamera;
 
-	// Token: 0x0400554C RID: 21836
+	// Token: 0x04005561 RID: 21857
 	public Transform TargetTransform;
 
-	// Token: 0x0400554D RID: 21837
+	// Token: 0x04005562 RID: 21858
 	public GameObject RotateTable;
 
-	// Token: 0x0400554E RID: 21838
+	// Token: 0x04005563 RID: 21859
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameObject previewTransform;
 
-	// Token: 0x0400554F RID: 21839
+	// Token: 0x04005564 RID: 21860
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string lastProfile;
 
-	// Token: 0x04005550 RID: 21840
+	// Token: 0x04005565 RID: 21861
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float lastFieldOfView;
 
-	// Token: 0x04005551 RID: 21841
+	// Token: 0x04005566 RID: 21862
 	public Archetype Archetype;
 
-	// Token: 0x04005552 RID: 21842
+	// Token: 0x04005567 RID: 21863
 	[PublicizedFrom(EAccessModifier.Private)]
 	public CharacterGazeController characterGazeController;
 
-	// Token: 0x04005553 RID: 21843
+	// Token: 0x04005568 RID: 21864
 	[XuiBindComponent("zoomButton", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button zoomButton;
 
-	// Token: 0x04005554 RID: 21844
+	// Token: 0x04005569 RID: 21865
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 originalCamPosition;
 
-	// Token: 0x04005555 RID: 21845
+	// Token: 0x0400556A RID: 21866
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 originalLightPosition;
 
-	// Token: 0x04005556 RID: 21846
+	// Token: 0x0400556B RID: 21867
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Quaternion originalCamRotation;
 
-	// Token: 0x04005557 RID: 21847
+	// Token: 0x0400556C RID: 21868
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Quaternion originalLightRotation;
 
-	// Token: 0x04005559 RID: 21849
+	// Token: 0x0400556E RID: 21870
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int originalPixelLightCount;
 
-	// Token: 0x0400555B RID: 21851
+	// Token: 0x04005570 RID: 21872
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SDCSUtils.TransformCatalog uiBoneCatalog;
 
-	// Token: 0x0400555C RID: 21852
+	// Token: 0x04005571 RID: 21873
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SDCSPreviewWindow.ZoomStates state = XUiC_SDCSPreviewWindow.ZoomStates.FullBody;
 
-	// Token: 0x0400555D RID: 21853
+	// Token: 0x04005572 RID: 21874
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float baseOrtho = 1f;
 
-	// Token: 0x02000E63 RID: 3683
+	// Token: 0x02000E65 RID: 3685
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum eGamepadRotationMode
 	{
-		// Token: 0x0400555F RID: 21855
+		// Token: 0x04005574 RID: 21876
 		Bumper,
-		// Token: 0x04005560 RID: 21856
+		// Token: 0x04005575 RID: 21877
 		Trigger,
-		// Token: 0x04005561 RID: 21857
+		// Token: 0x04005576 RID: 21878
 		RightStick
 	}
 
-	// Token: 0x02000E64 RID: 3684
+	// Token: 0x02000E66 RID: 3686
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum ZoomStates
 	{
-		// Token: 0x04005563 RID: 21859
+		// Token: 0x04005578 RID: 21880
 		Eyes,
-		// Token: 0x04005564 RID: 21860
+		// Token: 0x04005579 RID: 21881
 		Head,
-		// Token: 0x04005565 RID: 21861
+		// Token: 0x0400557A RID: 21882
 		Chest,
-		// Token: 0x04005566 RID: 21862
+		// Token: 0x0400557B RID: 21883
 		FullBody
 	}
 }

@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A29 RID: 6697
+	// Token: 0x02001A3B RID: 6715
 	[Preserve]
 	public class ActionTeleportNearby : ActionBaseTeleport
 	{
-		// Token: 0x0600CC38 RID: 52280 RVA: 0x004A86EC File Offset: 0x004A68EC
+		// Token: 0x0600CCA8 RID: 52392 RVA: 0x004ABA24 File Offset: 0x004A9C24
 		public override BaseAction.ActionCompleteStates PerformTargetAction(Entity target)
 		{
 			World world = GameManager.Instance.World;
@@ -21,7 +21,7 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.InComplete;
 		}
 
-		// Token: 0x0600CC39 RID: 52281 RVA: 0x004A8732 File Offset: 0x004A6932
+		// Token: 0x0600CCA9 RID: 52393 RVA: 0x004ABA6A File Offset: 0x004A9C6A
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{

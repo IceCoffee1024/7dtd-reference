@@ -3,10 +3,10 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x0200160F RID: 5647
+// Token: 0x02001614 RID: 5652
 public class vp_Climb : vp_Interactable
 {
-	// Token: 0x0600AFBB RID: 44987 RVA: 0x004186E2 File Offset: 0x004168E2
+	// Token: 0x0600AFF4 RID: 45044 RVA: 0x0041AEC2 File Offset: 0x004190C2
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Start()
 	{
@@ -14,7 +14,7 @@ public class vp_Climb : vp_Interactable
 		this.m_CanClimbAgain = Time.time;
 	}
 
-	// Token: 0x0600AFBC RID: 44988 RVA: 0x004186F8 File Offset: 0x004168F8
+	// Token: 0x0600AFF5 RID: 45045 RVA: 0x0041AED8 File Offset: 0x004190D8
 	public override bool TryInteract(vp_FPPlayerEventHandler player)
 	{
 		if (!base.enabled)
@@ -59,7 +59,7 @@ public class vp_Climb : vp_Interactable
 		return this.m_Player.Climb.TryStart(true);
 	}
 
-	// Token: 0x0600AFBD RID: 44989 RVA: 0x00418830 File Offset: 0x00416A30
+	// Token: 0x0600AFF6 RID: 45046 RVA: 0x0041B010 File Offset: 0x00419210
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnStart_Climb()
 	{
@@ -79,7 +79,7 @@ public class vp_Climb : vp_Interactable
 		base.StartCoroutine("LineUp");
 	}
 
-	// Token: 0x0600AFBE RID: 44990 RVA: 0x00418958 File Offset: 0x00416B58
+	// Token: 0x0600AFF7 RID: 45047 RVA: 0x0041B138 File Offset: 0x00419338
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void PlaySound(List<AudioClip> sounds)
 	{
@@ -117,7 +117,7 @@ public class vp_Climb : vp_Interactable
 		this.m_LastPlayedSound = this.m_SoundToPlay;
 	}
 
-	// Token: 0x0600AFBF RID: 44991 RVA: 0x00418A4A File Offset: 0x00416C4A
+	// Token: 0x0600AFF8 RID: 45048 RVA: 0x0041B22A File Offset: 0x0041942A
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual IEnumerator LineUp()
 	{
@@ -161,7 +161,7 @@ public class vp_Climb : vp_Interactable
 		yield break;
 	}
 
-	// Token: 0x0600AFC0 RID: 44992 RVA: 0x00418A5C File Offset: 0x00416C5C
+	// Token: 0x0600AFF9 RID: 45049 RVA: 0x0041B23C File Offset: 0x0041943C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnStop_Climb()
 	{
@@ -192,7 +192,7 @@ public class vp_Climb : vp_Interactable
 		base.StartCoroutine("RestorePitch");
 	}
 
-	// Token: 0x0600AFC1 RID: 44993 RVA: 0x00418BF3 File Offset: 0x00416DF3
+	// Token: 0x0600AFFA RID: 45050 RVA: 0x0041B3D3 File Offset: 0x004195D3
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual IEnumerator RestorePitch()
 	{
@@ -206,7 +206,7 @@ public class vp_Climb : vp_Interactable
 		yield break;
 	}
 
-	// Token: 0x0600AFC2 RID: 44994 RVA: 0x00418C02 File Offset: 0x00416E02
+	// Token: 0x0600AFFB RID: 45051 RVA: 0x0041B3E2 File Offset: 0x004195E2
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual bool CanStart_Interact()
 	{
@@ -217,28 +217,28 @@ public class vp_Climb : vp_Interactable
 		return true;
 	}
 
-	// Token: 0x0600AFC3 RID: 44995 RVA: 0x00418C1F File Offset: 0x00416E1F
+	// Token: 0x0600AFFC RID: 45052 RVA: 0x0041B3FF File Offset: 0x004195FF
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void FixedUpdate()
 	{
 		this.Climbing();
 	}
 
-	// Token: 0x0600AFC4 RID: 44996 RVA: 0x00418C27 File Offset: 0x00416E27
+	// Token: 0x0600AFFD RID: 45053 RVA: 0x0041B407 File Offset: 0x00419607
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Update()
 	{
 		this.InputJump();
 	}
 
-	// Token: 0x0600AFC5 RID: 44997 RVA: 0x00418C2F File Offset: 0x00416E2F
+	// Token: 0x0600AFFE RID: 45054 RVA: 0x0041B40F File Offset: 0x0041960F
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnStart_Dead()
 	{
 		this.FinishInteraction();
 	}
 
-	// Token: 0x0600AFC6 RID: 44998 RVA: 0x00418C37 File Offset: 0x00416E37
+	// Token: 0x0600AFFF RID: 45055 RVA: 0x0041B417 File Offset: 0x00419617
 	public override void FinishInteraction()
 	{
 		if (this.m_IsClimbing)
@@ -247,7 +247,7 @@ public class vp_Climb : vp_Interactable
 		}
 	}
 
-	// Token: 0x0600AFC7 RID: 44999 RVA: 0x00418C54 File Offset: 0x00416E54
+	// Token: 0x0600B000 RID: 45056 RVA: 0x0041B434 File Offset: 0x00419634
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Climbing()
 	{
@@ -303,7 +303,7 @@ public class vp_Climb : vp_Interactable
 		this.m_Player.Position.Set(Vector3.Slerp(this.m_Controller.Transform.position, vector, Time.deltaTime * num3));
 	}
 
-	// Token: 0x0600AFC8 RID: 45000 RVA: 0x00418F48 File Offset: 0x00417148
+	// Token: 0x0600B001 RID: 45057 RVA: 0x0041B728 File Offset: 0x00419928
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual Vector3 GetNewPosition()
 	{
@@ -317,7 +317,7 @@ public class vp_Climb : vp_Interactable
 		return vector;
 	}
 
-	// Token: 0x0600AFC9 RID: 45001 RVA: 0x0041900C File Offset: 0x0041720C
+	// Token: 0x0600B002 RID: 45058 RVA: 0x0041B7EC File Offset: 0x004199EC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void InputJump()
 	{
@@ -339,102 +339,102 @@ public class vp_Climb : vp_Interactable
 		}
 	}
 
-	// Token: 0x0600AFCA RID: 45002 RVA: 0x004190C8 File Offset: 0x004172C8
+	// Token: 0x0600B003 RID: 45059 RVA: 0x0041B8A8 File Offset: 0x00419AA8
 	public static float GetTopOfCollider(Transform t)
 	{
 		return t.position.y + t.GetComponent<Collider>().bounds.size.y / 2f;
 	}
 
-	// Token: 0x04008312 RID: 33554
+	// Token: 0x04008336 RID: 33590
 	public float MinimumClimbSpeed = 3f;
 
-	// Token: 0x04008313 RID: 33555
+	// Token: 0x04008337 RID: 33591
 	public float ClimbSpeed = 16f;
 
-	// Token: 0x04008314 RID: 33556
+	// Token: 0x04008338 RID: 33592
 	public float MountSpeed = 5f;
 
-	// Token: 0x04008315 RID: 33557
+	// Token: 0x04008339 RID: 33593
 	public float DistanceToClimbable = 1f;
 
-	// Token: 0x04008316 RID: 33558
+	// Token: 0x0400833A RID: 33594
 	public float MinVelocityToClimb = 7f;
 
-	// Token: 0x04008317 RID: 33559
+	// Token: 0x0400833B RID: 33595
 	public float ClimbAgainTimeout = 1f;
 
-	// Token: 0x04008318 RID: 33560
+	// Token: 0x0400833C RID: 33596
 	public bool MountAutoRotatePitch;
 
-	// Token: 0x04008319 RID: 33561
+	// Token: 0x0400833D RID: 33597
 	public bool SimpleClimb = true;
 
-	// Token: 0x0400831A RID: 33562
+	// Token: 0x0400833E RID: 33598
 	public float DismountForce = 0.2f;
 
-	// Token: 0x0400831B RID: 33563
+	// Token: 0x0400833F RID: 33599
 	public vp_Climb.vp_ClimbingSounds Sounds;
 
-	// Token: 0x0400831C RID: 33564
+	// Token: 0x04008340 RID: 33600
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public int m_LastWeaponEquipped;
 
-	// Token: 0x0400831D RID: 33565
+	// Token: 0x04008341 RID: 33601
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public bool m_IsClimbing;
 
-	// Token: 0x0400831E RID: 33566
+	// Token: 0x04008342 RID: 33602
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public float m_CanClimbAgain;
 
-	// Token: 0x0400831F RID: 33567
+	// Token: 0x04008343 RID: 33603
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Vector3 m_CachedDirection = Vector3.zero;
 
-	// Token: 0x04008320 RID: 33568
+	// Token: 0x04008344 RID: 33604
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Vector2 m_CachedRotation = Vector2.zero;
 
-	// Token: 0x04008321 RID: 33569
+	// Token: 0x04008345 RID: 33605
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_Timer.Handle m_ClimbingSoundTimer = new vp_Timer.Handle();
 
-	// Token: 0x04008322 RID: 33570
+	// Token: 0x04008346 RID: 33606
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public AudioClip m_SoundToPlay;
 
-	// Token: 0x04008323 RID: 33571
+	// Token: 0x04008347 RID: 33607
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public AudioClip m_LastPlayedSound;
 
-	// Token: 0x02001610 RID: 5648
+	// Token: 0x02001615 RID: 5653
 	[Serializable]
 	public class vp_ClimbingSounds
 	{
-		// Token: 0x04008324 RID: 33572
+		// Token: 0x04008348 RID: 33608
 		public AudioSource AudioSource;
 
-		// Token: 0x04008325 RID: 33573
+		// Token: 0x04008349 RID: 33609
 		public List<AudioClip> MountSounds = new List<AudioClip>();
 
-		// Token: 0x04008326 RID: 33574
+		// Token: 0x0400834A RID: 33610
 		public List<AudioClip> DismountSounds = new List<AudioClip>();
 
-		// Token: 0x04008327 RID: 33575
+		// Token: 0x0400834B RID: 33611
 		public float ClimbingSoundSpeed = 4f;
 
-		// Token: 0x04008328 RID: 33576
+		// Token: 0x0400834C RID: 33612
 		public Vector2 ClimbingPitch = new Vector2(1f, 1.5f);
 
-		// Token: 0x04008329 RID: 33577
+		// Token: 0x0400834D RID: 33613
 		public List<AudioClip> ClimbingSounds = new List<AudioClip>();
 	}
 }

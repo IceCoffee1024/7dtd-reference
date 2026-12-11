@@ -3,16 +3,16 @@ using System.Collections.Generic;
 
 namespace Challenges
 {
-	// Token: 0x02001952 RID: 6482
+	// Token: 0x02001964 RID: 6500
 	public class ChallengeGroupEntry
 	{
-		// Token: 0x0600C762 RID: 51042 RVA: 0x004917FD File Offset: 0x0048F9FD
+		// Token: 0x0600C7D2 RID: 51154 RVA: 0x00494AD9 File Offset: 0x00492CD9
 		public ChallengeGroupEntry(ChallengeGroup group)
 		{
 			this.ChallengeGroup = group;
 		}
 
-		// Token: 0x0600C763 RID: 51043 RVA: 0x00491813 File Offset: 0x0048FA13
+		// Token: 0x0600C7D3 RID: 51155 RVA: 0x00494AEF File Offset: 0x00492CEF
 		public void CreateChallenges(EntityPlayer player)
 		{
 			this.ResetChallenges(player);
@@ -22,7 +22,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C764 RID: 51044 RVA: 0x00491850 File Offset: 0x0048FA50
+		// Token: 0x0600C7D4 RID: 51156 RVA: 0x00494B2C File Offset: 0x00492D2C
 		public void Update(int day, EntityPlayer player)
 		{
 			if (this.ChallengeGroup.DayReset == -1)
@@ -36,7 +36,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C765 RID: 51045 RVA: 0x00491884 File Offset: 0x0048FA84
+		// Token: 0x0600C7D5 RID: 51157 RVA: 0x00494B60 File Offset: 0x00492D60
 		public void AddAnyMissingChallenges(EntityPlayer player)
 		{
 			ChallengeJournal challengeJournal = player.challengeJournal;
@@ -57,7 +57,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C766 RID: 51046 RVA: 0x00491920 File Offset: 0x0048FB20
+		// Token: 0x0600C7D6 RID: 51158 RVA: 0x00494BFC File Offset: 0x00492DFC
 		public void ResetChallenges(EntityPlayer player)
 		{
 			ChallengeJournal challengeJournal = player.challengeJournal;
@@ -101,10 +101,10 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x040096A1 RID: 38561
+		// Token: 0x0400970C RID: 38668
 		public ChallengeGroup ChallengeGroup;
 
-		// Token: 0x040096A2 RID: 38562
+		// Token: 0x0400970D RID: 38669
 		public int LastUpdateDay = -1;
 	}
 }

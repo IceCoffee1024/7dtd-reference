@@ -8,20 +8,20 @@ using UnityEngine.Scripting;
 
 namespace DynamicMusic
 {
-	// Token: 0x02001A94 RID: 6804
+	// Token: 0x02001AA6 RID: 6822
 	[Preserve]
 	public class Conductor : IUpdatable, ICleanable
 	{
-		// Token: 0x170019CE RID: 6606
-		// (get) Token: 0x0600CE17 RID: 52759 RVA: 0x004AEFFD File Offset: 0x004AD1FD
-		// (set) Token: 0x0600CE18 RID: 52760 RVA: 0x004AF005 File Offset: 0x004AD205
+		// Token: 0x170019E4 RID: 6628
+		// (get) Token: 0x0600CE87 RID: 52871 RVA: 0x004B2335 File Offset: 0x004B0535
+		// (set) Token: 0x0600CE88 RID: 52872 RVA: 0x004B233D File Offset: 0x004B053D
 		public SectionType CurrentSectionType
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x0600CE19 RID: 52761 RVA: 0x004AF00E File Offset: 0x004AD20E
+		// Token: 0x0600CE89 RID: 52873 RVA: 0x004B2346 File Offset: 0x004B0546
 		public Conductor()
 		{
 			if (GameManager.IsDedicatedServer)
@@ -31,7 +31,7 @@ namespace DynamicMusic
 			MixerController.Instance.Init();
 		}
 
-		// Token: 0x0600CE1A RID: 52762 RVA: 0x004AF028 File Offset: 0x004AD228
+		// Token: 0x0600CE8A RID: 52874 RVA: 0x004B2360 File Offset: 0x004B0560
 		public void Init(bool ReadyImmediate = false)
 		{
 			this.world = GameManager.Instance.World;
@@ -99,8 +99,8 @@ namespace DynamicMusic
 			Log.Out("Dynamic Music Initialized on Client");
 		}
 
-		// Token: 0x170019CF RID: 6607
-		// (get) Token: 0x0600CE1B RID: 52763 RVA: 0x004AF154 File Offset: 0x004AD354
+		// Token: 0x170019E5 RID: 6629
+		// (get) Token: 0x0600CE8B RID: 52875 RVA: 0x004B248C File Offset: 0x004B068C
 		public bool IsMusicPlaying
 		{
 			get
@@ -123,7 +123,7 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x0600CE1C RID: 52764 RVA: 0x004AF1BC File Offset: 0x004AD3BC
+		// Token: 0x0600CE8C RID: 52876 RVA: 0x004B24F4 File Offset: 0x004B06F4
 		public IEnumerator PreloadRoutine()
 		{
 			Log.Out("Begin DMS Conductor Preload Routine");
@@ -140,7 +140,7 @@ namespace DynamicMusic
 			yield break;
 		}
 
-		// Token: 0x0600CE1D RID: 52765 RVA: 0x004AF1CC File Offset: 0x004AD3CC
+		// Token: 0x0600CE8D RID: 52877 RVA: 0x004B2504 File Offset: 0x004B0704
 		public void Update()
 		{
 			if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -241,7 +241,7 @@ namespace DynamicMusic
 			MixerController.Instance.Update();
 		}
 
-		// Token: 0x0600CE1E RID: 52766 RVA: 0x004AF580 File Offset: 0x004AD780
+		// Token: 0x0600CE8E RID: 52878 RVA: 0x004B28B8 File Offset: 0x004B0AB8
 		public void OnPauseGame()
 		{
 			if (GameManager.IsDedicatedServer)
@@ -258,7 +258,7 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x0600CE1F RID: 52767 RVA: 0x004AF5B1 File Offset: 0x004AD7B1
+		// Token: 0x0600CE8F RID: 52879 RVA: 0x004B28E9 File Offset: 0x004B0AE9
 		public void OnUnPauseGame()
 		{
 			if (GameManager.IsDedicatedServer)
@@ -275,7 +275,7 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x0600CE20 RID: 52768 RVA: 0x004AF5E4 File Offset: 0x004AD7E4
+		// Token: 0x0600CE90 RID: 52880 RVA: 0x004B291C File Offset: 0x004B0B1C
 		public void CleanUp()
 		{
 			if (GameManager.IsDedicatedServer)
@@ -297,7 +297,7 @@ namespace DynamicMusic
 			LayeredContent.ClearQueues();
 		}
 
-		// Token: 0x0600CE21 RID: 52769 RVA: 0x004AF678 File Offset: 0x004AD878
+		// Token: 0x0600CE91 RID: 52881 RVA: 0x004B29B0 File Offset: 0x004B0BB0
 		public void OnWorldExit()
 		{
 			ConnectionManager.OnClientDisconnected -= this.OnClientDisconnected;
@@ -312,13 +312,13 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x0600CE22 RID: 52770 RVA: 0x004AF6E0 File Offset: 0x004AD8E0
+		// Token: 0x0600CE92 RID: 52882 RVA: 0x004B2A18 File Offset: 0x004B0C18
 		public override string ToString()
 		{
 			return "Conductor:\n" + string.Format("Current Section Type: {0}\n", this.CurrentSectionType);
 		}
 
-		// Token: 0x0600CE23 RID: 52771 RVA: 0x004AF704 File Offset: 0x004AD904
+		// Token: 0x0600CE93 RID: 52883 RVA: 0x004B2A3C File Offset: 0x004B0C3C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnClientDisconnected(ClientInfo _ci)
 		{
@@ -339,29 +339,29 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x04009C8D RID: 40077
+		// Token: 0x04009CF8 RID: 40184
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ISectionSelector sectionSelector;
 
-		// Token: 0x04009C8E RID: 40078
+		// Token: 0x04009CF9 RID: 40185
 		[PublicizedFrom(EAccessModifier.Private)]
 		public EnumDictionary<SectionType, ISection> sections;
 
-		// Token: 0x04009C90 RID: 40080
+		// Token: 0x04009CFB RID: 40187
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ISection CurrentSection;
 
-		// Token: 0x04009C91 RID: 40081
+		// Token: 0x04009CFC RID: 40188
 		[PublicizedFrom(EAccessModifier.Private)]
 		public World world;
 
-		// Token: 0x04009C92 RID: 40082
+		// Token: 0x04009CFD RID: 40189
 		public Dictionary<int, bool> PlayerEligibleForBloodmoonCache;
 
-		// Token: 0x04009C93 RID: 40083
+		// Token: 0x04009CFE RID: 40190
 		public bool IsBloodmoonMusicEligible;
 
-		// Token: 0x04009C94 RID: 40084
+		// Token: 0x04009CFF RID: 40191
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool wasMusicPlaying;
 	}

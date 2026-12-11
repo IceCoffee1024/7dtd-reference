@@ -1,25 +1,25 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FF4 RID: 4084
+// Token: 0x02000FF6 RID: 4086
 [Preserve]
 public class XUiC_PrefabTagList : XUiC_PrefabFeatureEditorList
 {
-	// Token: 0x0600805D RID: 32861 RVA: 0x0030CA24 File Offset: 0x0030AC24
+	// Token: 0x06008083 RID: 32899 RVA: 0x0030E290 File Offset: 0x0030C490
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool FeatureEnabled(string _featureName)
 	{
 		return this.EditPrefab.Tags.Test_AllSet(FastTags<TagGroup.Poi>.GetTag(_featureName));
 	}
 
-	// Token: 0x0600805E RID: 32862 RVA: 0x0030CA4A File Offset: 0x0030AC4A
+	// Token: 0x06008084 RID: 32900 RVA: 0x0030E2B6 File Offset: 0x0030C4B6
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void AddNewFeature(string _featureName)
 	{
 		this.EditPrefab.Tags |= FastTags<TagGroup.Poi>.GetTag(_featureName);
 	}
 
-	// Token: 0x0600805F RID: 32863 RVA: 0x0030CA68 File Offset: 0x0030AC68
+	// Token: 0x06008085 RID: 32901 RVA: 0x0030E2D4 File Offset: 0x0030C4D4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void ToggleFeature(string _featureName)
 	{
@@ -35,7 +35,7 @@ public class XUiC_PrefabTagList : XUiC_PrefabFeatureEditorList
 		this.RebuildList(false);
 	}
 
-	// Token: 0x06008060 RID: 32864 RVA: 0x0030CAD1 File Offset: 0x0030ACD1
+	// Token: 0x06008086 RID: 32902 RVA: 0x0030E33D File Offset: 0x0030C53D
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void GetSupportedFeatures()
 	{

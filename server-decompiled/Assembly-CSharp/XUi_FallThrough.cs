@@ -3,23 +3,23 @@ using GUI_2;
 using InControl;
 using UnityEngine;
 
-// Token: 0x02001149 RID: 4425
+// Token: 0x0200114C RID: 4428
 public class XUi_FallThrough : MonoBehaviour
 {
-	// Token: 0x06008B6A RID: 35690 RVA: 0x00352A42 File Offset: 0x00350C42
+	// Token: 0x06008B93 RID: 35731 RVA: 0x003544B2 File Offset: 0x003526B2
 	public void SetXUi(XUi _xui)
 	{
 		this.xui = _xui;
 	}
 
-	// Token: 0x06008B6B RID: 35691 RVA: 0x00352A4B File Offset: 0x00350C4B
+	// Token: 0x06008B94 RID: 35732 RVA: 0x003544BB File Offset: 0x003526BB
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
 		UICamera.fallThrough = base.gameObject;
 	}
 
-	// Token: 0x06008B6C RID: 35692 RVA: 0x00352A58 File Offset: 0x00350C58
+	// Token: 0x06008B95 RID: 35733 RVA: 0x003544C8 File Offset: 0x003526C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDestroy()
 	{
@@ -29,7 +29,7 @@ public class XUi_FallThrough : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06008B6D RID: 35693 RVA: 0x00352A74 File Offset: 0x00350C74
+	// Token: 0x06008B96 RID: 35734 RVA: 0x003544E4 File Offset: 0x003526E4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -93,12 +93,12 @@ public class XUi_FallThrough : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0400677B RID: 26491
+	// Token: 0x04006791 RID: 26513
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public XUi xui;
 
-	// Token: 0x0400677C RID: 26492
+	// Token: 0x04006792 RID: 26514
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool canDrop;

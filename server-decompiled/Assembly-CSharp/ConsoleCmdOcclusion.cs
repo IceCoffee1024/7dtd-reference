@@ -2,19 +2,19 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000253 RID: 595
+// Token: 0x02000252 RID: 594
 [Preserve]
 public class ConsoleCmdOcclusion : ConsoleCmdAbstract
 {
-	// Token: 0x0600119E RID: 4510 RVA: 0x0006F4B6 File Offset: 0x0006D6B6
+	// Token: 0x060011A9 RID: 4521 RVA: 0x0006F57E File Offset: 0x0006D77E
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "occlusion" };
 	}
 
-	// Token: 0x170001BE RID: 446
-	// (get) Token: 0x0600119F RID: 4511 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170001BD RID: 445
+	// (get) Token: 0x060011AA RID: 4522 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -23,8 +23,8 @@ public class ConsoleCmdOcclusion : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x170001BF RID: 447
-	// (get) Token: 0x060011A0 RID: 4512 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170001BE RID: 446
+	// (get) Token: 0x060011AB RID: 4523 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedInMainMenu
 	{
 		get
@@ -33,21 +33,21 @@ public class ConsoleCmdOcclusion : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x060011A1 RID: 4513 RVA: 0x0006F4C6 File Offset: 0x0006D6C6
+	// Token: 0x060011AC RID: 4524 RVA: 0x0006F58E File Offset: 0x0006D78E
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Control OcclusionManager";
 	}
 
-	// Token: 0x060011A2 RID: 4514 RVA: 0x000321FF File Offset: 0x000303FF
+	// Token: 0x060011AD RID: 4525 RVA: 0x00032197 File Offset: 0x00030397
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "";
 	}
 
-	// Token: 0x060011A3 RID: 4515 RVA: 0x0006F4D0 File Offset: 0x0006D6D0
+	// Token: 0x060011AE RID: 4526 RVA: 0x0006F598 File Offset: 0x0006D798
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (GameManager.IsDedicatedServer)

@@ -8,13 +8,13 @@ using XMLData.Parsers;
 
 namespace XMLData.Item
 {
-	// Token: 0x0200166A RID: 5738
+	// Token: 0x0200166F RID: 5743
 	[Preserve]
 	public class ArmorData : IXMLData
 	{
-		// Token: 0x17001551 RID: 5457
-		// (get) Token: 0x0600B374 RID: 45940 RVA: 0x0042E6E6 File Offset: 0x0042C8E6
-		// (set) Token: 0x0600B375 RID: 45941 RVA: 0x0042E6EE File Offset: 0x0042C8EE
+		// Token: 0x17001557 RID: 5463
+		// (get) Token: 0x0600B3AD RID: 45997 RVA: 0x00430EC6 File Offset: 0x0042F0C6
+		// (set) Token: 0x0600B3AE RID: 45998 RVA: 0x00430ECE File Offset: 0x0042F0CE
 		public DataItem<float> Melee
 		{
 			get
@@ -27,9 +27,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001552 RID: 5458
-		// (get) Token: 0x0600B376 RID: 45942 RVA: 0x0042E6F7 File Offset: 0x0042C8F7
-		// (set) Token: 0x0600B377 RID: 45943 RVA: 0x0042E6FF File Offset: 0x0042C8FF
+		// Token: 0x17001558 RID: 5464
+		// (get) Token: 0x0600B3AF RID: 45999 RVA: 0x00430ED7 File Offset: 0x0042F0D7
+		// (set) Token: 0x0600B3B0 RID: 46000 RVA: 0x00430EDF File Offset: 0x0042F0DF
 		public DataItem<float> Bullet
 		{
 			get
@@ -42,9 +42,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001553 RID: 5459
-		// (get) Token: 0x0600B378 RID: 45944 RVA: 0x0042E708 File Offset: 0x0042C908
-		// (set) Token: 0x0600B379 RID: 45945 RVA: 0x0042E710 File Offset: 0x0042C910
+		// Token: 0x17001559 RID: 5465
+		// (get) Token: 0x0600B3B1 RID: 46001 RVA: 0x00430EE8 File Offset: 0x0042F0E8
+		// (set) Token: 0x0600B3B2 RID: 46002 RVA: 0x00430EF0 File Offset: 0x0042F0F0
 		public DataItem<float> Puncture
 		{
 			get
@@ -57,9 +57,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001554 RID: 5460
-		// (get) Token: 0x0600B37A RID: 45946 RVA: 0x0042E719 File Offset: 0x0042C919
-		// (set) Token: 0x0600B37B RID: 45947 RVA: 0x0042E721 File Offset: 0x0042C921
+		// Token: 0x1700155A RID: 5466
+		// (get) Token: 0x0600B3B3 RID: 46003 RVA: 0x00430EF9 File Offset: 0x0042F0F9
+		// (set) Token: 0x0600B3B4 RID: 46004 RVA: 0x00430F01 File Offset: 0x0042F101
 		public DataItem<float> Blunt
 		{
 			get
@@ -72,9 +72,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001555 RID: 5461
-		// (get) Token: 0x0600B37C RID: 45948 RVA: 0x0042E72A File Offset: 0x0042C92A
-		// (set) Token: 0x0600B37D RID: 45949 RVA: 0x0042E732 File Offset: 0x0042C932
+		// Token: 0x1700155B RID: 5467
+		// (get) Token: 0x0600B3B5 RID: 46005 RVA: 0x00430F0A File Offset: 0x0042F10A
+		// (set) Token: 0x0600B3B6 RID: 46006 RVA: 0x00430F12 File Offset: 0x0042F112
 		public DataItem<float> Explosive
 		{
 			get
@@ -87,36 +87,36 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x0600B37E RID: 45950 RVA: 0x0042E73B File Offset: 0x0042C93B
+		// Token: 0x0600B3B7 RID: 46007 RVA: 0x00430F1B File Offset: 0x0042F11B
 		public List<IDataItem> GetDisplayValues(bool _recursive = true)
 		{
 			return new List<IDataItem>();
 		}
 
-		// Token: 0x040086BC RID: 34492
+		// Token: 0x040086E0 RID: 34528
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pMelee;
 
-		// Token: 0x040086BD RID: 34493
+		// Token: 0x040086E1 RID: 34529
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pBullet;
 
-		// Token: 0x040086BE RID: 34494
+		// Token: 0x040086E2 RID: 34530
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pPuncture;
 
-		// Token: 0x040086BF RID: 34495
+		// Token: 0x040086E3 RID: 34531
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pBlunt;
 
-		// Token: 0x040086C0 RID: 34496
+		// Token: 0x040086E4 RID: 34532
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pExplosive;
 
-		// Token: 0x0200166B RID: 5739
+		// Token: 0x02001670 RID: 5744
 		public static class Parser
 		{
-			// Token: 0x0600B380 RID: 45952 RVA: 0x0042E744 File Offset: 0x0042C944
+			// Token: 0x0600B3B9 RID: 46009 RVA: 0x00430F24 File Offset: 0x0042F124
 			public static ArmorData Parse(PositionXmlElement _elem, Dictionary<PositionXmlElement, DataItem<ItemClass>> _updateLater)
 			{
 				string text = (_elem.HasAttribute("class") ? _elem.GetAttribute("class") : "ArmorData");
@@ -296,7 +296,7 @@ namespace XMLData.Item
 				return armorData;
 			}
 
-			// Token: 0x040086C1 RID: 34497
+			// Token: 0x040086E5 RID: 34533
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static Dictionary<string, Range<int>> knownAttributesMultiplicity = new Dictionary<string, Range<int>>
 			{

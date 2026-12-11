@@ -4,11 +4,11 @@ using Audio;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020005AC RID: 1452
+// Token: 0x020005AB RID: 1451
 [Preserve]
 public class ItemActionDynamicMelee : ItemActionDynamic
 {
-	// Token: 0x06002FA9 RID: 12201 RVA: 0x0012F904 File Offset: 0x0012DB04
+	// Token: 0x06002FBC RID: 12220 RVA: 0x0012FD9C File Offset: 0x0012DF9C
 	public override void ExecuteAction(ItemActionData _actionData, bool _bReleased)
 	{
 		ItemActionDynamicMelee.ItemActionDynamicMeleeData itemActionDynamicMeleeData = _actionData as ItemActionDynamicMelee.ItemActionDynamicMeleeData;
@@ -93,7 +93,7 @@ public class ItemActionDynamicMelee : ItemActionDynamic
 		itemActionDynamicMeleeData.HasExecuted = true;
 	}
 
-	// Token: 0x06002FAA RID: 12202 RVA: 0x0012FB64 File Offset: 0x0012DD64
+	// Token: 0x06002FBD RID: 12221 RVA: 0x0012FFFC File Offset: 0x0012E1FC
 	public override bool IsActionRunning(ItemActionData _actionData)
 	{
 		bool flag = false;
@@ -105,7 +105,7 @@ public class ItemActionDynamicMelee : ItemActionDynamic
 		return flag;
 	}
 
-	// Token: 0x06002FAB RID: 12203 RVA: 0x0012FBD4 File Offset: 0x0012DDD4
+	// Token: 0x06002FBE RID: 12222 RVA: 0x0013006C File Offset: 0x0012E26C
 	public override void OnHoldingUpdate(ItemActionData _actionData)
 	{
 		ItemActionDynamicMelee.ItemActionDynamicMeleeData itemActionDynamicMeleeData = _actionData as ItemActionDynamicMelee.ItemActionDynamicMeleeData;
@@ -152,7 +152,7 @@ public class ItemActionDynamicMelee : ItemActionDynamic
 		}
 	}
 
-	// Token: 0x06002FAC RID: 12204 RVA: 0x0012FD64 File Offset: 0x0012DF64
+	// Token: 0x06002FBF RID: 12223 RVA: 0x001301FC File Offset: 0x0012E3FC
 	public void SetAttackFinished(ItemActionData _actionData)
 	{
 		ItemActionDynamicMelee.ItemActionDynamicMeleeData itemActionDynamicMeleeData = _actionData as ItemActionDynamicMelee.ItemActionDynamicMeleeData;
@@ -179,7 +179,7 @@ public class ItemActionDynamicMelee : ItemActionDynamic
 		}
 	}
 
-	// Token: 0x06002FAD RID: 12205 RVA: 0x0012FE08 File Offset: 0x0012E008
+	// Token: 0x06002FC0 RID: 12224 RVA: 0x001302A0 File Offset: 0x0012E4A0
 	public override bool GrazeCast(ItemActionDynamic.ItemActionDynamicData _actionData, float normalizedClipTime = -1f)
 	{
 		EntityAlive holdingEntity = _actionData.invData.holdingEntity;
@@ -205,7 +205,7 @@ public class ItemActionDynamicMelee : ItemActionDynamic
 		return flag;
 	}
 
-	// Token: 0x06002FAE RID: 12206 RVA: 0x0012FEF8 File Offset: 0x0012E0F8
+	// Token: 0x06002FC1 RID: 12225 RVA: 0x00130390 File Offset: 0x0012E590
 	public override bool Raycast(ItemActionDynamic.ItemActionDynamicData _actionData)
 	{
 		EntityAlive holdingEntity = _actionData.invData.holdingEntity;
@@ -269,7 +269,7 @@ public class ItemActionDynamicMelee : ItemActionDynamic
 		return true;
 	}
 
-	// Token: 0x06002FAF RID: 12207 RVA: 0x0013013C File Offset: 0x0012E33C
+	// Token: 0x06002FC2 RID: 12226 RVA: 0x001305D4 File Offset: 0x0012E7D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool checkHarvesting(ItemActionData _actionData, out ItemActionAttack.AttackHitInfo myAttackHitInfo)
 	{
@@ -340,7 +340,7 @@ public class ItemActionDynamicMelee : ItemActionDynamic
 		return false;
 	}
 
-	// Token: 0x06002FB0 RID: 12208 RVA: 0x00130350 File Offset: 0x0012E550
+	// Token: 0x06002FC3 RID: 12227 RVA: 0x001307E8 File Offset: 0x0012E9E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool canStartAttack(ItemActionDynamicMelee.ItemActionDynamicMeleeData _actionData)
 	{
@@ -405,20 +405,20 @@ public class ItemActionDynamicMelee : ItemActionDynamic
 		return true;
 	}
 
-	// Token: 0x06002FB1 RID: 12209 RVA: 0x00130570 File Offset: 0x0012E770
+	// Token: 0x06002FC4 RID: 12228 RVA: 0x00130A08 File Offset: 0x0012EC08
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool canContinueAttack(ItemActionDynamicMelee.ItemActionDynamicMeleeData _actionData)
 	{
 		return _actionData.invData.holdingEntity.IsAttackValid();
 	}
 
-	// Token: 0x06002FB2 RID: 12210 RVA: 0x00130582 File Offset: 0x0012E782
+	// Token: 0x06002FC5 RID: 12229 RVA: 0x00130A1A File Offset: 0x0012EC1A
 	public override ItemActionData CreateModifierData(ItemInventoryData _invData, int _indexInEntityOfAction)
 	{
 		return new ItemActionDynamicMelee.ItemActionDynamicMeleeData(_invData, _indexInEntityOfAction);
 	}
 
-	// Token: 0x06002FB3 RID: 12211 RVA: 0x0013058C File Offset: 0x0012E78C
+	// Token: 0x06002FC6 RID: 12230 RVA: 0x00130A24 File Offset: 0x0012EC24
 	public override ItemClass.EnumCrosshairType GetCrosshairType(ItemActionData _actionData)
 	{
 		EntityPlayerLocal entityPlayerLocal = _actionData.invData.holdingEntity as EntityPlayerLocal;
@@ -433,7 +433,7 @@ public class ItemActionDynamicMelee : ItemActionDynamic
 		return ItemClass.EnumCrosshairType.Plus;
 	}
 
-	// Token: 0x06002FB4 RID: 12212 RVA: 0x001305C4 File Offset: 0x0012E7C4
+	// Token: 0x06002FC7 RID: 12231 RVA: 0x00130A5C File Offset: 0x0012EC5C
 	public override void StopHolding(ItemActionData _data)
 	{
 		base.StopHolding(_data);
@@ -446,32 +446,32 @@ public class ItemActionDynamicMelee : ItemActionDynamic
 		}
 	}
 
-	// Token: 0x06002FB5 RID: 12213 RVA: 0x0013061E File Offset: 0x0012E81E
+	// Token: 0x06002FC8 RID: 12232 RVA: 0x00130AB6 File Offset: 0x0012ECB6
 	public override void StartHolding(ItemActionData _data)
 	{
 		base.StartHolding(_data);
 		this.SetAttackFinished(_data);
 	}
 
-	// Token: 0x020005AD RID: 1453
+	// Token: 0x020005AC RID: 1452
 	public class ItemActionDynamicMeleeData : ItemActionDynamic.ItemActionDynamicData
 	{
-		// Token: 0x06002FB7 RID: 12215 RVA: 0x00130636 File Offset: 0x0012E836
+		// Token: 0x06002FCA RID: 12234 RVA: 0x00130ACE File Offset: 0x0012ECCE
 		public ItemActionDynamicMeleeData(ItemInventoryData _invData, int _indexInEntityOfAction)
 			: base(_invData, _indexInEntityOfAction)
 		{
 		}
 
-		// Token: 0x040024D6 RID: 9430
+		// Token: 0x040024DE RID: 9438
 		public float StaminaUsage;
 
-		// Token: 0x040024D7 RID: 9431
+		// Token: 0x040024DF RID: 9439
 		public bool Attacking;
 
-		// Token: 0x040024D8 RID: 9432
+		// Token: 0x040024E0 RID: 9440
 		public bool HasReleased = true;
 
-		// Token: 0x040024D9 RID: 9433
+		// Token: 0x040024E1 RID: 9441
 		public bool HasFinished = true;
 	}
 }

@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020007D4 RID: 2004
+// Token: 0x020007D5 RID: 2005
 [Preserve]
 public class NetPackageDroneRecoveryRequest : NetPackage
 {
-	// Token: 0x06003B5A RID: 15194 RVA: 0x0017F6B8 File Offset: 0x0017D8B8
+	// Token: 0x06003B79 RID: 15225 RVA: 0x0017FF64 File Offset: 0x0017E164
 	public NetPackageDroneRecoveryRequest Setup(int _playerId, string _actionId)
 	{
 		this.playerId = _playerId;
@@ -13,14 +13,14 @@ public class NetPackageDroneRecoveryRequest : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003B5B RID: 15195 RVA: 0x0017F6C9 File Offset: 0x0017D8C9
+	// Token: 0x06003B7A RID: 15226 RVA: 0x0017FF75 File Offset: 0x0017E175
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.playerId = _reader.ReadInt32();
 		this.actionId = _reader.ReadString();
 	}
 
-	// Token: 0x06003B5C RID: 15196 RVA: 0x0017F6E3 File Offset: 0x0017D8E3
+	// Token: 0x06003B7B RID: 15227 RVA: 0x0017FF8F File Offset: 0x0017E18F
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -28,7 +28,7 @@ public class NetPackageDroneRecoveryRequest : NetPackage
 		_writer.Write(this.actionId);
 	}
 
-	// Token: 0x06003B5D RID: 15197 RVA: 0x0017F704 File Offset: 0x0017D904
+	// Token: 0x06003B7C RID: 15228 RVA: 0x0017FFB0 File Offset: 0x0017E1B0
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -44,8 +44,8 @@ public class NetPackageDroneRecoveryRequest : NetPackage
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendPackage(NetPackageManager.GetPackage<NetPackageDroneRecoveryResponse>().Setup(this.playerId, entityDrone ? entityDrone.entityId : (-1)), false, -1, -1, -1, null, 192, false);
 	}
 
-	// Token: 0x1700064D RID: 1613
-	// (get) Token: 0x06003B5E RID: 15198 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x1700064C RID: 1612
+	// (get) Token: 0x06003B7D RID: 15229 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -54,11 +54,11 @@ public class NetPackageDroneRecoveryRequest : NetPackage
 		}
 	}
 
-	// Token: 0x04003059 RID: 12377
+	// Token: 0x0400306B RID: 12395
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int playerId;
 
-	// Token: 0x0400305A RID: 12378
+	// Token: 0x0400306C RID: 12396
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string actionId;
 }

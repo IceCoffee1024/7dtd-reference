@@ -2,59 +2,59 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
-// Token: 0x02000C40 RID: 3136
+// Token: 0x02000C41 RID: 3137
 public static class EnumDecoAllowedExtensions
 {
-	// Token: 0x06005EF7 RID: 24311 RVA: 0x00253A31 File Offset: 0x00251C31
+	// Token: 0x06005F18 RID: 24344 RVA: 0x00254DB5 File Offset: 0x00252FB5
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static EnumDecoAllowedSlope GetSlope(this EnumDecoAllowed decoAllowed)
 	{
 		return (EnumDecoAllowedSlope)((decoAllowed & (EnumDecoAllowed.SlopeLo | EnumDecoAllowed.SlopeHi)) / EnumDecoAllowed.SlopeLo);
 	}
 
-	// Token: 0x06005EF8 RID: 24312 RVA: 0x00253A39 File Offset: 0x00251C39
+	// Token: 0x06005F19 RID: 24345 RVA: 0x00254DBD File Offset: 0x00252FBD
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static EnumDecoAllowed WithSlope(this EnumDecoAllowed decoAllowed, EnumDecoAllowedSlope slope)
 	{
 		return (EnumDecoAllowed)(((int)decoAllowed & -4) | (int)slope);
 	}
 
-	// Token: 0x06005EF9 RID: 24313 RVA: 0x00253A42 File Offset: 0x00251C42
+	// Token: 0x06005F1A RID: 24346 RVA: 0x00254DC6 File Offset: 0x00252FC6
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static EnumDecoAllowedSize GetSize(this EnumDecoAllowed decoAllowed)
 	{
 		return (EnumDecoAllowedSize)((decoAllowed & (EnumDecoAllowed.SizeLo | EnumDecoAllowed.SizeHi)) / EnumDecoAllowed.SizeLo);
 	}
 
-	// Token: 0x06005EFA RID: 24314 RVA: 0x00253A4B File Offset: 0x00251C4B
+	// Token: 0x06005F1B RID: 24347 RVA: 0x00254DCF File Offset: 0x00252FCF
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static EnumDecoAllowed WithSize(this EnumDecoAllowed decoAllowed, EnumDecoAllowedSize size)
 	{
 		return (EnumDecoAllowed)(((int)decoAllowed & -13) | (int)(size * (EnumDecoAllowedSize)4));
 	}
 
-	// Token: 0x06005EFB RID: 24315 RVA: 0x00253A56 File Offset: 0x00251C56
+	// Token: 0x06005F1C RID: 24348 RVA: 0x00254DDA File Offset: 0x00252FDA
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool AllowBigDeco(this EnumDecoAllowed decoAllowed)
 	{
 		return decoAllowed.GetSize() == EnumDecoAllowedSize.Any;
 	}
 
-	// Token: 0x06005EFC RID: 24316 RVA: 0x00253A61 File Offset: 0x00251C61
+	// Token: 0x06005F1D RID: 24349 RVA: 0x00254DE5 File Offset: 0x00252FE5
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool AllowSmallDeco(this EnumDecoAllowed decoAllowed)
 	{
 		return decoAllowed.GetSize() < EnumDecoAllowedSize.None;
 	}
 
-	// Token: 0x06005EFD RID: 24317 RVA: 0x00253A6C File Offset: 0x00251C6C
+	// Token: 0x06005F1E RID: 24350 RVA: 0x00254DF0 File Offset: 0x00252FF0
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool GetStreetOnly(this EnumDecoAllowed decoAllowed)
 	{
 		return (decoAllowed & EnumDecoAllowed.StreetOnly) == EnumDecoAllowed.StreetOnly;
 	}
 
-	// Token: 0x06005EFE RID: 24318 RVA: 0x00253A76 File Offset: 0x00251C76
+	// Token: 0x06005F1F RID: 24351 RVA: 0x00254DFA File Offset: 0x00252FFA
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static EnumDecoAllowed WithStreetOnly(this EnumDecoAllowed decoAllowed, bool streetOnly)
 	{
@@ -65,27 +65,27 @@ public static class EnumDecoAllowedExtensions
 		return (EnumDecoAllowed)((int)decoAllowed & -17);
 	}
 
-	// Token: 0x06005EFF RID: 24319 RVA: 0x00253A86 File Offset: 0x00251C86
+	// Token: 0x06005F20 RID: 24352 RVA: 0x00254E0A File Offset: 0x0025300A
 	public static bool IsNothing(this EnumDecoAllowed decoAllowed)
 	{
 		return decoAllowed.GetSlope().IsNothing() || decoAllowed.GetSize().IsNothing();
 	}
 
-	// Token: 0x06005F00 RID: 24320 RVA: 0x00253AA2 File Offset: 0x00251CA2
+	// Token: 0x06005F21 RID: 24353 RVA: 0x00254E26 File Offset: 0x00253026
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool IsNothing(this EnumDecoAllowedSlope decoSlope)
 	{
 		return decoSlope >= EnumDecoAllowedSlope.Steep;
 	}
 
-	// Token: 0x06005F01 RID: 24321 RVA: 0x00253AA2 File Offset: 0x00251CA2
+	// Token: 0x06005F22 RID: 24354 RVA: 0x00254E26 File Offset: 0x00253026
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool IsNothing(this EnumDecoAllowedSize decoSize)
 	{
 		return decoSize >= EnumDecoAllowedSize.None;
 	}
 
-	// Token: 0x06005F02 RID: 24322 RVA: 0x00253AAC File Offset: 0x00251CAC
+	// Token: 0x06005F23 RID: 24355 RVA: 0x00254E30 File Offset: 0x00253030
 	public static string ToStringFriendlyCached(this EnumDecoAllowed decoAllowed)
 	{
 		string text;
@@ -98,7 +98,7 @@ public static class EnumDecoAllowedExtensions
 		return text2;
 	}
 
-	// Token: 0x06005F03 RID: 24323 RVA: 0x00253AE0 File Offset: 0x00251CE0
+	// Token: 0x06005F24 RID: 24356 RVA: 0x00254E64 File Offset: 0x00253064
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string ToStringInternal(EnumDecoAllowed decoAllowed)
 	{
@@ -132,7 +132,7 @@ public static class EnumDecoAllowedExtensions
 		return "Unknown";
 	}
 
-	// Token: 0x04004A0F RID: 18959
+	// Token: 0x04004A22 RID: 18978
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly EnumDictionary<EnumDecoAllowed, string> s_toStringCache = new EnumDictionary<EnumDecoAllowed, string>();
 }

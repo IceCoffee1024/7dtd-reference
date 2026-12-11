@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A4F RID: 6735
+	// Token: 0x02001A61 RID: 6753
 	[Preserve]
 	public class ActionShuffleContainers : ActionBaseContainersAction
 	{
-		// Token: 0x0600CCF4 RID: 52468 RVA: 0x004ABBF4 File Offset: 0x004A9DF4
+		// Token: 0x0600CD64 RID: 52580 RVA: 0x004AEF2C File Offset: 0x004AD12C
 		public override bool CheckValidTileEntity(TileEntity te, out bool isEmpty)
 		{
 			isEmpty = false;
@@ -34,7 +34,7 @@ namespace GameEvent.SequenceActions
 			return false;
 		}
 
-		// Token: 0x0600CCF5 RID: 52469 RVA: 0x004ABC48 File Offset: 0x004A9E48
+		// Token: 0x0600CD65 RID: 52581 RVA: 0x004AEF80 File Offset: 0x004AD180
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override bool HandleContainerAction(List<TileEntity> tileEntityList)
 		{
@@ -129,14 +129,14 @@ namespace GameEvent.SequenceActions
 			return flag;
 		}
 
-		// Token: 0x0600CCF6 RID: 52470 RVA: 0x004ABEE8 File Offset: 0x004AA0E8
+		// Token: 0x0600CD66 RID: 52582 RVA: 0x004AF220 File Offset: 0x004AD420
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
 			properties.ParseBool(ActionShuffleContainers.PropIncludeOutputs, ref this.includeOutputs);
 		}
 
-		// Token: 0x0600CCF7 RID: 52471 RVA: 0x004ABF04 File Offset: 0x004AA104
+		// Token: 0x0600CD67 RID: 52583 RVA: 0x004AF23C File Offset: 0x004AD43C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -151,11 +151,11 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009B7A RID: 39802
+		// Token: 0x04009BE5 RID: 39909
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool includeOutputs;
 
-		// Token: 0x04009B7B RID: 39803
+		// Token: 0x04009BE6 RID: 39910
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropIncludeOutputs = "include_outputs";
 	}

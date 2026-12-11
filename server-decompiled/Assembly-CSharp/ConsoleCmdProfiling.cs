@@ -4,12 +4,12 @@ using System.Collections.Generic;
 using UnityEngine.Profiling;
 using UnityEngine.Scripting;
 
-// Token: 0x02000277 RID: 631
+// Token: 0x02000276 RID: 630
 [Preserve]
 public class ConsoleCmdProfiling : ConsoleCmdAbstract
 {
-	// Token: 0x170001E4 RID: 484
-	// (get) Token: 0x0600128E RID: 4750 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170001E3 RID: 483
+	// (get) Token: 0x06001299 RID: 4761 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -18,15 +18,15 @@ public class ConsoleCmdProfiling : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x0600128F RID: 4751 RVA: 0x000744AE File Offset: 0x000726AE
+	// Token: 0x0600129A RID: 4762 RVA: 0x00074576 File Offset: 0x00072776
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "profiling" };
 	}
 
-	// Token: 0x170001E5 RID: 485
-	// (get) Token: 0x06001290 RID: 4752 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170001E4 RID: 484
+	// (get) Token: 0x0600129B RID: 4763 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedInMainMenu
 	{
 		get
@@ -35,7 +35,7 @@ public class ConsoleCmdProfiling : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001291 RID: 4753 RVA: 0x000744C0 File Offset: 0x000726C0
+	// Token: 0x0600129C RID: 4764 RVA: 0x00074588 File Offset: 0x00072788
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (this.cmdNetwork == null)
@@ -85,7 +85,7 @@ public class ConsoleCmdProfiling : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("Profiling stopped.");
 	}
 
-	// Token: 0x06001292 RID: 4754 RVA: 0x0007463E File Offset: 0x0007283E
+	// Token: 0x0600129D RID: 4765 RVA: 0x00074706 File Offset: 0x00072906
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator stopProfilingLater(int _frames)
 	{
@@ -104,7 +104,7 @@ public class ConsoleCmdProfiling : ConsoleCmdAbstract
 		yield break;
 	}
 
-	// Token: 0x06001293 RID: 4755 RVA: 0x00074654 File Offset: 0x00072854
+	// Token: 0x0600129E RID: 4766 RVA: 0x0007471C File Offset: 0x0007291C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void stopProfiling()
 	{
@@ -121,30 +121,30 @@ public class ConsoleCmdProfiling : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001294 RID: 4756 RVA: 0x0007467A File Offset: 0x0007287A
+	// Token: 0x0600129F RID: 4767 RVA: 0x00074742 File Offset: 0x00072942
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Enable Unity profiling for 300 frames";
 	}
 
-	// Token: 0x04000D42 RID: 3394
+	// Token: 0x04000D47 RID: 3399
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ConsoleCmdProfileNetwork cmdNetwork;
 
-	// Token: 0x04000D43 RID: 3395
+	// Token: 0x04000D48 RID: 3400
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool profileNetwork;
 
-	// Token: 0x04000D44 RID: 3396
+	// Token: 0x04000D49 RID: 3401
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int FramesDefault = 300;
 
-	// Token: 0x04000D45 RID: 3397
+	// Token: 0x04000D4A RID: 3402
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int FramesMin = 10;
 
-	// Token: 0x04000D46 RID: 3398
+	// Token: 0x04000D4B RID: 3403
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int FramesMax = 3000;
 }

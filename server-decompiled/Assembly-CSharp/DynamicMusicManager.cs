@@ -2,11 +2,11 @@
 using DynamicMusic.Legacy;
 using DynamicMusic.Legacy.ObjectModel;
 
-// Token: 0x020003C8 RID: 968
+// Token: 0x020003C7 RID: 967
 public class DynamicMusicManager : IGamePrefsChangedListener
 {
-	// Token: 0x17000365 RID: 869
-	// (get) Token: 0x06001CDC RID: 7388 RVA: 0x000AEA33 File Offset: 0x000ACC33
+	// Token: 0x17000364 RID: 868
+	// (get) Token: 0x06001CE6 RID: 7398 RVA: 0x000AEB37 File Offset: 0x000ACD37
 	public bool MusicStarted
 	{
 		get
@@ -15,8 +15,8 @@ public class DynamicMusicManager : IGamePrefsChangedListener
 		}
 	}
 
-	// Token: 0x17000366 RID: 870
-	// (get) Token: 0x06001CDD RID: 7389 RVA: 0x000AEA48 File Offset: 0x000ACC48
+	// Token: 0x17000365 RID: 869
+	// (get) Token: 0x06001CE7 RID: 7399 RVA: 0x000AEB4C File Offset: 0x000ACD4C
 	public bool MusicStopped
 	{
 		get
@@ -25,8 +25,8 @@ public class DynamicMusicManager : IGamePrefsChangedListener
 		}
 	}
 
-	// Token: 0x17000367 RID: 871
-	// (get) Token: 0x06001CDE RID: 7390 RVA: 0x000AEA5A File Offset: 0x000ACC5A
+	// Token: 0x17000366 RID: 870
+	// (get) Token: 0x06001CE8 RID: 7400 RVA: 0x000AEB5E File Offset: 0x000ACD5E
 	public bool IsDynamicMusicPlaying
 	{
 		get
@@ -35,8 +35,8 @@ public class DynamicMusicManager : IGamePrefsChangedListener
 		}
 	}
 
-	// Token: 0x17000368 RID: 872
-	// (get) Token: 0x06001CDF RID: 7391 RVA: 0x000AEA62 File Offset: 0x000ACC62
+	// Token: 0x17000367 RID: 871
+	// (get) Token: 0x06001CE9 RID: 7401 RVA: 0x000AEB66 File Offset: 0x000ACD66
 	public bool IsBeforeDuskPlayBan
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -46,8 +46,8 @@ public class DynamicMusicManager : IGamePrefsChangedListener
 		}
 	}
 
-	// Token: 0x17000369 RID: 873
-	// (get) Token: 0x06001CE0 RID: 7392 RVA: 0x000AEA76 File Offset: 0x000ACC76
+	// Token: 0x17000368 RID: 872
+	// (get) Token: 0x06001CEA RID: 7402 RVA: 0x000AEB7A File Offset: 0x000ACD7A
 	public bool IsAfterDusk
 	{
 		get
@@ -56,8 +56,8 @@ public class DynamicMusicManager : IGamePrefsChangedListener
 		}
 	}
 
-	// Token: 0x1700036A RID: 874
-	// (get) Token: 0x06001CE1 RID: 7393 RVA: 0x000AEA84 File Offset: 0x000ACC84
+	// Token: 0x17000369 RID: 873
+	// (get) Token: 0x06001CEB RID: 7403 RVA: 0x000AEB88 File Offset: 0x000ACD88
 	public bool IsAfterDuskWindow
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -67,8 +67,8 @@ public class DynamicMusicManager : IGamePrefsChangedListener
 		}
 	}
 
-	// Token: 0x1700036B RID: 875
-	// (get) Token: 0x06001CE2 RID: 7394 RVA: 0x000AEA98 File Offset: 0x000ACC98
+	// Token: 0x1700036A RID: 874
+	// (get) Token: 0x06001CEC RID: 7404 RVA: 0x000AEB9C File Offset: 0x000ACD9C
 	public bool IsBeforeDawnPlayBan
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -78,8 +78,8 @@ public class DynamicMusicManager : IGamePrefsChangedListener
 		}
 	}
 
-	// Token: 0x1700036C RID: 876
-	// (get) Token: 0x06001CE3 RID: 7395 RVA: 0x000AEAAC File Offset: 0x000ACCAC
+	// Token: 0x1700036B RID: 875
+	// (get) Token: 0x06001CED RID: 7405 RVA: 0x000AEBB0 File Offset: 0x000ACDB0
 	public bool IsAfterDawn
 	{
 		get
@@ -88,8 +88,8 @@ public class DynamicMusicManager : IGamePrefsChangedListener
 		}
 	}
 
-	// Token: 0x1700036D RID: 877
-	// (get) Token: 0x06001CE4 RID: 7396 RVA: 0x000AEABA File Offset: 0x000ACCBA
+	// Token: 0x1700036C RID: 876
+	// (get) Token: 0x06001CEE RID: 7406 RVA: 0x000AEBBE File Offset: 0x000ACDBE
 	public bool IsAfterDawnWindow
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -99,43 +99,43 @@ public class DynamicMusicManager : IGamePrefsChangedListener
 		}
 	}
 
-	// Token: 0x1700036E RID: 878
-	// (get) Token: 0x06001CE5 RID: 7397 RVA: 0x000AEACE File Offset: 0x000ACCCE
-	// (set) Token: 0x06001CE6 RID: 7398 RVA: 0x000AEAD6 File Offset: 0x000ACCD6
+	// Token: 0x1700036D RID: 877
+	// (get) Token: 0x06001CEF RID: 7407 RVA: 0x000AEBD2 File Offset: 0x000ACDD2
+	// (set) Token: 0x06001CF0 RID: 7408 RVA: 0x000AEBDA File Offset: 0x000ACDDA
 	public bool IsInDeadWindow
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x1700036F RID: 879
-	// (get) Token: 0x06001CE7 RID: 7399 RVA: 0x000AEADF File Offset: 0x000ACCDF
-	// (set) Token: 0x06001CE8 RID: 7400 RVA: 0x000AEAE7 File Offset: 0x000ACCE7
+	// Token: 0x1700036E RID: 878
+	// (get) Token: 0x06001CF1 RID: 7409 RVA: 0x000AEBE3 File Offset: 0x000ACDE3
+	// (set) Token: 0x06001CF2 RID: 7410 RVA: 0x000AEBEB File Offset: 0x000ACDEB
 	public bool IsPlayAllowed
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x17000370 RID: 880
-	// (get) Token: 0x06001CE9 RID: 7401 RVA: 0x000AEAF0 File Offset: 0x000ACCF0
-	// (set) Token: 0x06001CEA RID: 7402 RVA: 0x000AEAF8 File Offset: 0x000ACCF8
+	// Token: 0x1700036F RID: 879
+	// (get) Token: 0x06001CF3 RID: 7411 RVA: 0x000AEBF4 File Offset: 0x000ACDF4
+	// (set) Token: 0x06001CF4 RID: 7412 RVA: 0x000AEBFC File Offset: 0x000ACDFC
 	public float DistanceFromDeadWindow
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x17000371 RID: 881
-	// (get) Token: 0x06001CEB RID: 7403 RVA: 0x000AEB01 File Offset: 0x000ACD01
-	// (set) Token: 0x06001CEC RID: 7404 RVA: 0x000AEB09 File Offset: 0x000ACD09
+	// Token: 0x17000370 RID: 880
+	// (get) Token: 0x06001CF5 RID: 7413 RVA: 0x000AEC05 File Offset: 0x000ACE05
+	// (set) Token: 0x06001CF6 RID: 7414 RVA: 0x000AEC0D File Offset: 0x000ACE0D
 	public bool IsPlayerInTraderStation
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x06001CED RID: 7405 RVA: 0x000AEB12 File Offset: 0x000ACD12
+	// Token: 0x06001CF7 RID: 7415 RVA: 0x000AEC16 File Offset: 0x000ACE16
 	[PublicizedFrom(EAccessModifier.Private)]
 	public DynamicMusicManager()
 	{
@@ -144,7 +144,7 @@ public class DynamicMusicManager : IGamePrefsChangedListener
 		this.UpdateConditions.IsGameUnPaused = true;
 	}
 
-	// Token: 0x06001CEE RID: 7406 RVA: 0x000AEB48 File Offset: 0x000ACD48
+	// Token: 0x06001CF8 RID: 7416 RVA: 0x000AEC4C File Offset: 0x000ACE4C
 	public static void Init(EntityPlayerLocal _epLocal)
 	{
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("Initializing Dynamic Music System");
@@ -160,7 +160,7 @@ public class DynamicMusicManager : IGamePrefsChangedListener
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("Finished initializing Dynamic Music System");
 	}
 
-	// Token: 0x06001CEF RID: 7407 RVA: 0x000AEBE4 File Offset: 0x000ACDE4
+	// Token: 0x06001CF9 RID: 7417 RVA: 0x000AECE8 File Offset: 0x000ACEE8
 	public void Tick()
 	{
 		if (this.UpdateConditions.CanUpdate)
@@ -214,7 +214,7 @@ public class DynamicMusicManager : IGamePrefsChangedListener
 		}
 	}
 
-	// Token: 0x06001CF0 RID: 7408 RVA: 0x000AED56 File Offset: 0x000ACF56
+	// Token: 0x06001CFA RID: 7418 RVA: 0x000AEE5A File Offset: 0x000AD05A
 	public void CleanUpDynamicMembers()
 	{
 		if (this.StreamerMaster != null)
@@ -224,14 +224,14 @@ public class DynamicMusicManager : IGamePrefsChangedListener
 		this.UpdateConditions.IsDMSInitialized = false;
 	}
 
-	// Token: 0x06001CF1 RID: 7409 RVA: 0x000AED77 File Offset: 0x000ACF77
+	// Token: 0x06001CFB RID: 7419 RVA: 0x000AEE7B File Offset: 0x000AD07B
 	public static void Cleanup()
 	{
 		MusicGroup.Cleanup();
 		ConfigSet.Cleanup();
 	}
 
-	// Token: 0x06001CF2 RID: 7410 RVA: 0x000AED84 File Offset: 0x000ACF84
+	// Token: 0x06001CFC RID: 7420 RVA: 0x000AEE88 File Offset: 0x000AD088
 	public void Event(MinEventTypes _eventType, MinEventParams _eventParms)
 	{
 		if (_eventType <= MinEventTypes.onSelfDied)
@@ -287,19 +287,19 @@ public class DynamicMusicManager : IGamePrefsChangedListener
 		}
 	}
 
-	// Token: 0x06001CF3 RID: 7411 RVA: 0x000AEE62 File Offset: 0x000AD062
+	// Token: 0x06001CFD RID: 7421 RVA: 0x000AEF66 File Offset: 0x000AD166
 	public void OnPlayerDeath()
 	{
 		this.StreamerMaster.Stop();
 	}
 
-	// Token: 0x06001CF4 RID: 7412 RVA: 0x000AEE6F File Offset: 0x000AD06F
+	// Token: 0x06001CFE RID: 7422 RVA: 0x000AEF73 File Offset: 0x000AD173
 	public void OnPlayerFirstSpawned()
 	{
 		this.FrequencyManager.OnPlayerFirstSpawned();
 	}
 
-	// Token: 0x06001CF5 RID: 7413 RVA: 0x000AEE7C File Offset: 0x000AD07C
+	// Token: 0x06001CFF RID: 7423 RVA: 0x000AEF80 File Offset: 0x000AD180
 	public void Pause()
 	{
 		this.UpdateConditions.IsGameUnPaused = false;
@@ -307,7 +307,7 @@ public class DynamicMusicManager : IGamePrefsChangedListener
 		this.FrequencyManager.OnPause();
 	}
 
-	// Token: 0x06001CF6 RID: 7414 RVA: 0x000AEEA0 File Offset: 0x000AD0A0
+	// Token: 0x06001D00 RID: 7424 RVA: 0x000AEFA4 File Offset: 0x000AD1A4
 	public void UnPause()
 	{
 		this.UpdateConditions.IsGameUnPaused = true;
@@ -315,26 +315,26 @@ public class DynamicMusicManager : IGamePrefsChangedListener
 		this.FrequencyManager.OnUnPause();
 	}
 
-	// Token: 0x06001CF7 RID: 7415 RVA: 0x000AEEC4 File Offset: 0x000AD0C4
+	// Token: 0x06001D01 RID: 7425 RVA: 0x000AEFC8 File Offset: 0x000AD1C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsPrimaryPlayerInTraderStation()
 	{
 		return GameManager.Instance.World.IsWithinTraderArea(this.PrimaryLocalPlayer.GetBlockPosition());
 	}
 
-	// Token: 0x06001CF8 RID: 7416 RVA: 0x000AEEE0 File Offset: 0x000AD0E0
+	// Token: 0x06001D02 RID: 7426 RVA: 0x000AEFE4 File Offset: 0x000AD1E4
 	public bool IsInDawnOrDuskRange(float _dawnOrDuskTime, float _currentTime)
 	{
 		return this.DistanceFromDawnOrDusk(_dawnOrDuskTime, _currentTime) <= DynamicMusicManager.deadWindow;
 	}
 
-	// Token: 0x06001CF9 RID: 7417 RVA: 0x000AEEF4 File Offset: 0x000AD0F4
+	// Token: 0x06001D03 RID: 7427 RVA: 0x000AEFF8 File Offset: 0x000AD1F8
 	public float DistanceFromDawnOrDusk(float _dawnOrDuskTime, float _currentTime)
 	{
 		return Math.Abs(_dawnOrDuskTime - _currentTime);
 	}
 
-	// Token: 0x06001CFA RID: 7418 RVA: 0x000AEF00 File Offset: 0x000AD100
+	// Token: 0x06001D04 RID: 7428 RVA: 0x000AF004 File Offset: 0x000AD204
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void IGamePrefsChangedListener.OnGamePrefChanged(EnumGamePrefs _enum)
 	{
@@ -344,8 +344,8 @@ public class DynamicMusicManager : IGamePrefsChangedListener
 		}
 	}
 
-	// Token: 0x17000372 RID: 882
-	// (get) Token: 0x06001CFB RID: 7419 RVA: 0x000AEF3A File Offset: 0x000AD13A
+	// Token: 0x17000371 RID: 881
+	// (get) Token: 0x06001D05 RID: 7429 RVA: 0x000AF03E File Offset: 0x000AD23E
 	public float TimeToNextDayEvent
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -355,36 +355,36 @@ public class DynamicMusicManager : IGamePrefsChangedListener
 		}
 	}
 
-	// Token: 0x040012E5 RID: 4837
+	// Token: 0x040012E8 RID: 4840
 	public EntityPlayerLocal PrimaryLocalPlayer;
 
-	// Token: 0x040012E6 RID: 4838
+	// Token: 0x040012E9 RID: 4841
 	public ThreatLevelTracker ThreatLevelTracker;
 
-	// Token: 0x040012E7 RID: 4839
+	// Token: 0x040012EA RID: 4842
 	public FrequencyManager FrequencyManager;
 
-	// Token: 0x040012E8 RID: 4840
+	// Token: 0x040012EB RID: 4843
 	public TransitionManager TransitionManager;
 
-	// Token: 0x040012E9 RID: 4841
+	// Token: 0x040012EC RID: 4844
 	public StreamerMaster StreamerMaster;
 
-	// Token: 0x040012EA RID: 4842
+	// Token: 0x040012ED RID: 4845
 	public bool IsMusicPlayingThisTick;
 
-	// Token: 0x040012EB RID: 4843
+	// Token: 0x040012EE RID: 4846
 	public bool WasMusicPlayingLastTick;
 
-	// Token: 0x040012EC RID: 4844
+	// Token: 0x040012EF RID: 4847
 	public static readonly float PlayBanThreshold = 1f;
 
-	// Token: 0x040012ED RID: 4845
+	// Token: 0x040012F0 RID: 4848
 	public static readonly float deadWindow = 0.16666667f;
 
-	// Token: 0x040012EE RID: 4846
+	// Token: 0x040012F1 RID: 4849
 	public static GameRandom Random;
 
-	// Token: 0x040012EF RID: 4847
+	// Token: 0x040012F2 RID: 4850
 	public DMSUpdateConditions UpdateConditions;
 }

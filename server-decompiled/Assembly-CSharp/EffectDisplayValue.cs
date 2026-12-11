@@ -3,10 +3,10 @@ using System.Globalization;
 using System.Xml.Linq;
 using UnityEngine;
 
-// Token: 0x020006CA RID: 1738
+// Token: 0x020006C9 RID: 1737
 public class EffectDisplayValue
 {
-	// Token: 0x0600363B RID: 13883 RVA: 0x00164EBF File Offset: 0x001630BF
+	// Token: 0x06003652 RID: 13906 RVA: 0x00165497 File Offset: 0x00163697
 	public EffectDisplayValue(string _name, float[] _value, float[] _levels, RequirementGroup _requirements)
 	{
 		this.Name = _name;
@@ -15,27 +15,27 @@ public class EffectDisplayValue
 		this.Requirements = _requirements;
 	}
 
-	// Token: 0x0600363C RID: 13884 RVA: 0x00164EE4 File Offset: 0x001630E4
+	// Token: 0x06003653 RID: 13907 RVA: 0x001654BC File Offset: 0x001636BC
 	public bool IsValid(MinEventParams _params)
 	{
 		return this.canRun(_params);
 	}
 
-	// Token: 0x0600363D RID: 13885 RVA: 0x00164EED File Offset: 0x001630ED
+	// Token: 0x06003654 RID: 13908 RVA: 0x001654C5 File Offset: 0x001636C5
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool canRun(MinEventParams _params)
 	{
 		return this.Requirements == null || this.Requirements.IsValid(_params);
 	}
 
-	// Token: 0x0600363E RID: 13886 RVA: 0x00164F05 File Offset: 0x00163105
+	// Token: 0x06003655 RID: 13909 RVA: 0x001654DD File Offset: 0x001636DD
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static bool InLevelRange(float _level, float _min, float _max)
 	{
 		return _level >= _min && _level <= _max;
 	}
 
-	// Token: 0x0600363F RID: 13887 RVA: 0x00164F14 File Offset: 0x00163114
+	// Token: 0x06003656 RID: 13910 RVA: 0x001654EC File Offset: 0x001636EC
 	public float GetValue(int _level)
 	{
 		if (this.Levels != null)
@@ -89,7 +89,7 @@ public class EffectDisplayValue
 		return 0f;
 	}
 
-	// Token: 0x06003640 RID: 13888 RVA: 0x001650EC File Offset: 0x001632EC
+	// Token: 0x06003657 RID: 13911 RVA: 0x001656C4 File Offset: 0x001638C4
 	public static EffectDisplayValue ParseDisplayValue(XElement _element)
 	{
 		if (!_element.HasAttribute("name") || !_element.HasAttribute("value"))
@@ -140,18 +140,18 @@ public class EffectDisplayValue
 		return new EffectDisplayValue(_element.GetAttribute("name"), array, array3, requirementGroup);
 	}
 
-	// Token: 0x04002B99 RID: 11161
+	// Token: 0x04002BA3 RID: 11171
 	public string Name;
 
-	// Token: 0x04002B9A RID: 11162
+	// Token: 0x04002BA4 RID: 11172
 	public float[] Values;
 
-	// Token: 0x04002B9B RID: 11163
+	// Token: 0x04002BA5 RID: 11173
 	public float[] Levels;
 
-	// Token: 0x04002B9C RID: 11164
+	// Token: 0x04002BA6 RID: 11174
 	public RequirementGroup Requirements;
 
-	// Token: 0x04002B9D RID: 11165
+	// Token: 0x04002BA7 RID: 11175
 	public bool OrCompare;
 }

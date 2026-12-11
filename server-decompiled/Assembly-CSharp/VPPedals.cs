@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000CBC RID: 3260
+// Token: 0x02000CBD RID: 3261
 [Preserve]
 public class VPPedals : VehiclePart
 {
-	// Token: 0x06006354 RID: 25428 RVA: 0x002743C0 File Offset: 0x002725C0
+	// Token: 0x06006375 RID: 25461 RVA: 0x00275740 File Offset: 0x00273940
 	public override void InitPrefabConnections()
 	{
 		this.initPedal("L", 0);
@@ -14,7 +14,7 @@ public class VPPedals : VehiclePart
 		this.ParticleEffectUpdate();
 	}
 
-	// Token: 0x06006355 RID: 25429 RVA: 0x002743E0 File Offset: 0x002725E0
+	// Token: 0x06006376 RID: 25462 RVA: 0x00275760 File Offset: 0x00273960
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void initPedal(string name, int index)
 	{
@@ -24,7 +24,7 @@ public class VPPedals : VehiclePart
 		base.InitIKTarget(AvatarIKGoal.LeftFoot + index, transform);
 	}
 
-	// Token: 0x06006356 RID: 25430 RVA: 0x00274423 File Offset: 0x00272623
+	// Token: 0x06006377 RID: 25463 RVA: 0x002757A3 File Offset: 0x002739A3
 	public override void SetProperties(DynamicProperties _properties)
 	{
 		base.SetProperties(_properties);
@@ -32,7 +32,7 @@ public class VPPedals : VehiclePart
 		_properties.ParseVec("staminaDrain", ref this.staminaDrain, ref this.staminaDrainTurbo);
 	}
 
-	// Token: 0x06006357 RID: 25431 RVA: 0x00274454 File Offset: 0x00272654
+	// Token: 0x06006378 RID: 25464 RVA: 0x002757D4 File Offset: 0x002739D4
 	public override void Update(float deltaTime)
 	{
 		if (!this.vehicle.entity.HasDriver)
@@ -112,7 +112,7 @@ public class VPPedals : VehiclePart
 		this.vehicle.CanTurbo = true;
 	}
 
-	// Token: 0x06006358 RID: 25432 RVA: 0x00274700 File Offset: 0x00272900
+	// Token: 0x06006379 RID: 25465 RVA: 0x00275A80 File Offset: 0x00273C80
 	public override void HandleEvent(Vehicle.Event _event, float _arg)
 	{
 		if (_event == Vehicle.Event.Start || _event == Vehicle.Event.Stop || _event == Vehicle.Event.HealthChanged)
@@ -121,7 +121,7 @@ public class VPPedals : VehiclePart
 		}
 	}
 
-	// Token: 0x06006359 RID: 25433 RVA: 0x00274714 File Offset: 0x00272914
+	// Token: 0x0600637A RID: 25466 RVA: 0x00275A94 File Offset: 0x00273C94
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ParticleEffectUpdate()
 	{
@@ -143,7 +143,7 @@ public class VPPedals : VehiclePart
 		base.SetTransformActive("particleDamaged", false);
 	}
 
-	// Token: 0x0600635A RID: 25434 RVA: 0x002747A0 File Offset: 0x002729A0
+	// Token: 0x0600637B RID: 25467 RVA: 0x00275B20 File Offset: 0x00273D20
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void playSound(string _sound)
 	{
@@ -153,55 +153,55 @@ public class VPPedals : VehiclePart
 		}
 	}
 
-	// Token: 0x04004D84 RID: 19844
+	// Token: 0x04004D97 RID: 19863
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Transform crankT;
 
-	// Token: 0x04004D85 RID: 19845
+	// Token: 0x04004D98 RID: 19864
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Transform[] pedalTs = new Transform[2];
 
-	// Token: 0x04004D86 RID: 19846
+	// Token: 0x04004D99 RID: 19865
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float rot;
 
-	// Token: 0x04004D87 RID: 19847
+	// Token: 0x04004D9A RID: 19866
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float rotSpeed;
 
-	// Token: 0x04004D88 RID: 19848
+	// Token: 0x04004D9B RID: 19867
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float backPedalTime;
 
-	// Token: 0x04004D89 RID: 19849
+	// Token: 0x04004D9C RID: 19868
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string pedalSoundName;
 
-	// Token: 0x04004D8A RID: 19850
+	// Token: 0x04004D9D RID: 19869
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float pedalSoundTime;
 
-	// Token: 0x04004D8B RID: 19851
+	// Token: 0x04004D9E RID: 19870
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool didPedal;
 
-	// Token: 0x04004D8C RID: 19852
+	// Token: 0x04004D9F RID: 19871
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool didRun;
 
-	// Token: 0x04004D8D RID: 19853
+	// Token: 0x04004DA0 RID: 19872
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float staminaCheckTime;
 
-	// Token: 0x04004D8E RID: 19854
+	// Token: 0x04004DA1 RID: 19873
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float staminaDrain;
 
-	// Token: 0x04004D8F RID: 19855
+	// Token: 0x04004DA2 RID: 19874
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float staminaDrainTurbo;
 
-	// Token: 0x04004D90 RID: 19856
+	// Token: 0x04004DA3 RID: 19875
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float staminaCooldownDelay;
 }

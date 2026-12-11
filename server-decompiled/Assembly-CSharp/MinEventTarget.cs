@@ -5,9 +5,9 @@ using UnityEngine.Scripting;
 [Preserve]
 public class MinEventTarget
 {
-	// Token: 0x04002C8D RID: 11405
+	// Token: 0x04002C9B RID: 11419
 	public Type TargetType;
 
-	// Token: 0x04002C8E RID: 11406
+	// Token: 0x04002C9C RID: 11420
 	public object Target;
 }

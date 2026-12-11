@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x0200069A RID: 1690
+// Token: 0x02000699 RID: 1689
 [Preserve]
 public class IsCorpse : TargetedCompareRequirementBase
 {
-	// Token: 0x06003594 RID: 13716 RVA: 0x00161E37 File Offset: 0x00160037
+	// Token: 0x060035AB RID: 13739 RVA: 0x0016240F File Offset: 0x0016060F
 	public override bool IsValid(MinEventParams _params)
 	{
 		if (base.IsValid(_params) && this.target.IsCorpse())
@@ -16,7 +16,7 @@ public class IsCorpse : TargetedCompareRequirementBase
 		return this.invert;
 	}
 
-	// Token: 0x06003595 RID: 13717 RVA: 0x00161E5F File Offset: 0x0016005F
+	// Token: 0x060035AC RID: 13740 RVA: 0x00162437 File Offset: 0x00160637
 	public override void GetInfoStrings(ref List<string> list)
 	{
 		list.Add(string.Format("Entity {0}IsCorpse", this.invert ? "NOT " : ""));

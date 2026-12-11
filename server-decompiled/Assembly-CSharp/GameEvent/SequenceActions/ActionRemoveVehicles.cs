@@ -5,11 +5,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A03 RID: 6659
+	// Token: 0x02001A15 RID: 6677
 	[Preserve]
 	public class ActionRemoveVehicles : ActionRemoveEntities
 	{
-		// Token: 0x0600CB83 RID: 52099 RVA: 0x004A4C38 File Offset: 0x004A2E38
+		// Token: 0x0600CBF3 RID: 52211 RVA: 0x004A7F48 File Offset: 0x004A6148
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void HandleRemoveData(GameEventManager gm, Entity ent)
 		{
@@ -170,7 +170,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CB84 RID: 52100 RVA: 0x004A5101 File Offset: 0x004A3301
+		// Token: 0x0600CBF4 RID: 52212 RVA: 0x004A8411 File Offset: 0x004A6611
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -179,7 +179,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseEnum<ActionRemoveVehicles.ReturnVehicleTypes>(ActionRemoveVehicles.PropIncludeVehicle, ref this.includeVehicle);
 		}
 
-		// Token: 0x0600CB85 RID: 52101 RVA: 0x004A513D File Offset: 0x004A333D
+		// Token: 0x0600CBF5 RID: 52213 RVA: 0x004A844D File Offset: 0x004A664D
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -192,36 +192,36 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009A01 RID: 39425
+		// Token: 0x04009A6C RID: 39532
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool returnItems = true;
 
-		// Token: 0x04009A02 RID: 39426
+		// Token: 0x04009A6D RID: 39533
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool returnFuel;
 
-		// Token: 0x04009A03 RID: 39427
+		// Token: 0x04009A6E RID: 39534
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public ActionRemoveVehicles.ReturnVehicleTypes includeVehicle;
 
-		// Token: 0x04009A04 RID: 39428
+		// Token: 0x04009A6F RID: 39535
 		public static string PropReturnItems = "return_items";
 
-		// Token: 0x04009A05 RID: 39429
+		// Token: 0x04009A70 RID: 39536
 		public static string PropReturnFuel = "return_fuel";
 
-		// Token: 0x04009A06 RID: 39430
+		// Token: 0x04009A71 RID: 39537
 		public static string PropIncludeVehicle = "return_vehicle_type";
 
-		// Token: 0x02001A04 RID: 6660
+		// Token: 0x02001A16 RID: 6678
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public enum ReturnVehicleTypes
 		{
-			// Token: 0x04009A08 RID: 39432
+			// Token: 0x04009A73 RID: 39539
 			None,
-			// Token: 0x04009A09 RID: 39433
+			// Token: 0x04009A74 RID: 39540
 			Vehicle,
-			// Token: 0x04009A0A RID: 39434
+			// Token: 0x04009A75 RID: 39541
 			Parts
 		}
 	}

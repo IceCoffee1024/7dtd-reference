@@ -1,18 +1,18 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x020009F6 RID: 2550
+// Token: 0x020009F8 RID: 2552
 public class NPCQuestData
 {
-	// Token: 0x04003BA1 RID: 15265
+	// Token: 0x04003BB4 RID: 15284
 	public Dictionary<int, NPCQuestData.PlayerQuestData> PlayerQuestList = new Dictionary<int, NPCQuestData.PlayerQuestData>();
 
-	// Token: 0x020009F7 RID: 2551
+	// Token: 0x020009F9 RID: 2553
 	public class PlayerQuestData
 	{
-		// Token: 0x1700082B RID: 2091
-		// (get) Token: 0x06004B46 RID: 19270 RVA: 0x001D607A File Offset: 0x001D427A
-		// (set) Token: 0x06004B47 RID: 19271 RVA: 0x001D6082 File Offset: 0x001D4282
+		// Token: 0x1700082A RID: 2090
+		// (get) Token: 0x06004B68 RID: 19304 RVA: 0x001D6BC2 File Offset: 0x001D4DC2
+		// (set) Token: 0x06004B69 RID: 19305 RVA: 0x001D6BCA File Offset: 0x001D4DCA
 		public List<Quest> QuestList
 		{
 			get
@@ -26,17 +26,17 @@ public class NPCQuestData
 			}
 		}
 
-		// Token: 0x06004B48 RID: 19272 RVA: 0x001D60AE File Offset: 0x001D42AE
+		// Token: 0x06004B6A RID: 19306 RVA: 0x001D6BF6 File Offset: 0x001D4DF6
 		public PlayerQuestData(List<Quest> questList)
 		{
 			this.QuestList = questList;
 		}
 
-		// Token: 0x04003BA2 RID: 15266
+		// Token: 0x04003BB5 RID: 15285
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<Quest> questList;
 
-		// Token: 0x04003BA3 RID: 15267
+		// Token: 0x04003BB6 RID: 15286
 		public ulong LastUpdate;
 	}
 }

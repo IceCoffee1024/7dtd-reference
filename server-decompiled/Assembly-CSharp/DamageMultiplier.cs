@@ -2,15 +2,15 @@
 using System.Collections.Generic;
 using System.Globalization;
 
-// Token: 0x02000547 RID: 1351
+// Token: 0x02000546 RID: 1350
 public class DamageMultiplier
 {
-	// Token: 0x06002C24 RID: 11300 RVA: 0x00117DE5 File Offset: 0x00115FE5
+	// Token: 0x06002C35 RID: 11317 RVA: 0x00117F71 File Offset: 0x00116171
 	public DamageMultiplier()
 	{
 	}
 
-	// Token: 0x06002C25 RID: 11301 RVA: 0x00117DF8 File Offset: 0x00115FF8
+	// Token: 0x06002C36 RID: 11318 RVA: 0x00117F84 File Offset: 0x00116184
 	public DamageMultiplier(DynamicProperties _properties)
 	{
 		if (_properties.Classes.ContainsKey("DamageBonus"))
@@ -23,14 +23,14 @@ public class DamageMultiplier
 		}
 	}
 
-	// Token: 0x06002C26 RID: 11302 RVA: 0x00117E98 File Offset: 0x00116098
+	// Token: 0x06002C37 RID: 11319 RVA: 0x00118024 File Offset: 0x00116224
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void addMultiplier(string _name, float _value)
 	{
 		this.damageMultiplier[_name] = _value;
 	}
 
-	// Token: 0x06002C27 RID: 11303 RVA: 0x00117EA7 File Offset: 0x001160A7
+	// Token: 0x06002C38 RID: 11320 RVA: 0x00118033 File Offset: 0x00116233
 	public float Get(string _group)
 	{
 		if (_group == null || this.damageMultiplier == null || !this.damageMultiplier.ContainsKey(_group))
@@ -40,7 +40,7 @@ public class DamageMultiplier
 		return this.damageMultiplier[_group];
 	}
 
-	// Token: 0x06002C28 RID: 11304 RVA: 0x00117ED4 File Offset: 0x001160D4
+	// Token: 0x06002C39 RID: 11321 RVA: 0x00118060 File Offset: 0x00116260
 	public void Read(PooledBinaryReader _br)
 	{
 		this.damageMultiplier.Clear();
@@ -53,7 +53,7 @@ public class DamageMultiplier
 		}
 	}
 
-	// Token: 0x06002C29 RID: 11305 RVA: 0x00117F1C File Offset: 0x0011611C
+	// Token: 0x06002C3A RID: 11322 RVA: 0x001180A8 File Offset: 0x001162A8
 	public void Write(PooledBinaryWriter _bw)
 	{
 		_bw.Write((short)this.damageMultiplier.Count);
@@ -64,7 +64,7 @@ public class DamageMultiplier
 		}
 	}
 
-	// Token: 0x040021E2 RID: 8674
+	// Token: 0x040021E7 RID: 8679
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<string, float> damageMultiplier = new Dictionary<string, float>();
 }

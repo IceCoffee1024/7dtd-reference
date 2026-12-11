@@ -1,31 +1,31 @@
 ﻿using System;
 using System.IO;
 
-// Token: 0x02000C58 RID: 3160
+// Token: 0x02000C59 RID: 3161
 public class ExtensionChunkDatabase : DatabaseWithFixedDS<long, byte[]>
 {
-	// Token: 0x06005F93 RID: 24467 RVA: 0x0025FECC File Offset: 0x0025E0CC
+	// Token: 0x06005FB4 RID: 24500 RVA: 0x00261250 File Offset: 0x0025F450
 	public ExtensionChunkDatabase(int _magicBytes, int AraSizeX, int AraSizeY, int ChunkSize)
 		: base(_magicBytes, 4, AraSizeX * AraSizeY / ChunkSize / ChunkSize, ChunkSize * ChunkSize, -1L, -1)
 	{
 		this.SizeOfDataSet = ChunkSize * ChunkSize;
 	}
 
-	// Token: 0x06005F94 RID: 24468 RVA: 0x0025FEF2 File Offset: 0x0025E0F2
+	// Token: 0x06005FB5 RID: 24501 RVA: 0x00261276 File Offset: 0x0025F476
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override long readKey(BinaryReader _br)
 	{
 		return _br.ReadInt64();
 	}
 
-	// Token: 0x06005F95 RID: 24469 RVA: 0x0025FEFA File Offset: 0x0025E0FA
+	// Token: 0x06005FB6 RID: 24502 RVA: 0x0026127E File Offset: 0x0025F47E
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void writeKey(BinaryWriter _bw, long _key)
 	{
 		_bw.Write(_key);
 	}
 
-	// Token: 0x06005F96 RID: 24470 RVA: 0x0025FF04 File Offset: 0x0025E104
+	// Token: 0x06005FB7 RID: 24503 RVA: 0x00261288 File Offset: 0x0025F488
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void copyFromRead(byte[] _dataRead, byte[] _data)
 	{
@@ -35,7 +35,7 @@ public class ExtensionChunkDatabase : DatabaseWithFixedDS<long, byte[]>
 		}
 	}
 
-	// Token: 0x06005F97 RID: 24471 RVA: 0x0025FF28 File Offset: 0x0025E128
+	// Token: 0x06005FB8 RID: 24504 RVA: 0x002612AC File Offset: 0x0025F4AC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void copyToWrite(byte[] _data, byte[] _dataWrite)
 	{
@@ -45,14 +45,14 @@ public class ExtensionChunkDatabase : DatabaseWithFixedDS<long, byte[]>
 		}
 	}
 
-	// Token: 0x06005F98 RID: 24472 RVA: 0x0025FF49 File Offset: 0x0025E149
+	// Token: 0x06005FB9 RID: 24505 RVA: 0x002612CD File Offset: 0x0025F4CD
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override byte[] allocateDataStorage()
 	{
 		return new byte[this.SizeOfDataSet];
 	}
 
-	// Token: 0x04004B2D RID: 19245
+	// Token: 0x04004B40 RID: 19264
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int SizeOfDataSet;
 }

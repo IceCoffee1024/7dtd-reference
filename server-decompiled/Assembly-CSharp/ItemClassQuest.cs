@@ -1,41 +1,41 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000607 RID: 1543
+// Token: 0x02000606 RID: 1542
 [Preserve]
 public class ItemClassQuest : ItemClass
 {
-	// Token: 0x0600325D RID: 12893 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06003272 RID: 12914 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool CanDrop(ItemValue _iv = null)
 	{
 		return false;
 	}
 
-	// Token: 0x0600325E RID: 12894 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06003273 RID: 12915 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool CanStack()
 	{
 		return false;
 	}
 
-	// Token: 0x0600325F RID: 12895 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x06003274 RID: 12916 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool KeepOnDeath()
 	{
 		return true;
 	}
 
-	// Token: 0x06003260 RID: 12896 RVA: 0x00146913 File Offset: 0x00144B13
+	// Token: 0x06003275 RID: 12917 RVA: 0x00146E73 File Offset: 0x00145073
 	public new static void Cleanup()
 	{
 		ItemClassQuest.questItemList = null;
 	}
 
-	// Token: 0x06003261 RID: 12897 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06003276 RID: 12918 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool CanPlaceInContainer()
 	{
 		return false;
 	}
 
-	// Token: 0x06003262 RID: 12898 RVA: 0x0014691B File Offset: 0x00144B1B
+	// Token: 0x06003277 RID: 12919 RVA: 0x00146E7B File Offset: 0x0014507B
 	public static ItemClassQuest GetItemQuestById(ushort _questTypeID)
 	{
 		if (ItemClassQuest.questItemList == null)
@@ -49,6 +49,6 @@ public class ItemClassQuest : ItemClass
 		return ItemClassQuest.questItemList[(int)_questTypeID];
 	}
 
-	// Token: 0x040027AE RID: 10158
+	// Token: 0x040027B6 RID: 10166
 	public static ItemClassQuest[] questItemList = new ItemClassQuest[100];
 }

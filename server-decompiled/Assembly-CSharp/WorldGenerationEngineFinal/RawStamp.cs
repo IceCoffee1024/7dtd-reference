@@ -5,18 +5,18 @@ using Unity.Collections;
 
 namespace WorldGenerationEngineFinal
 {
-	// Token: 0x0200177D RID: 6013
+	// Token: 0x0200178D RID: 6029
 	[BurstCompile(CompileSynchronously = true)]
 	public class RawStamp
 	{
-		// Token: 0x0600BAA4 RID: 47780 RVA: 0x0044E0A3 File Offset: 0x0044C2A3
+		// Token: 0x0600BB0A RID: 47882 RVA: 0x00451137 File Offset: 0x0044F337
 		[BurstCompile(CompileSynchronously = true)]
 		public static void SmoothAlpha(ref RawStamp.Data d, int _boxSize)
 		{
-			RawStamp.SmoothAlpha_0000BA57$BurstDirectCall.Invoke(ref d, _boxSize);
+			RawStamp.SmoothAlpha_0000BABD$BurstDirectCall.Invoke(ref d, _boxSize);
 		}
 
-		// Token: 0x0600BAA5 RID: 47781 RVA: 0x0044E0AC File Offset: 0x0044C2AC
+		// Token: 0x0600BB0B RID: 47883 RVA: 0x00451140 File Offset: 0x0044F340
 		public void BoxAlpha()
 		{
 			for (int i = 0; i < this.height; i += 4)
@@ -44,7 +44,7 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600BAA6 RID: 47782 RVA: 0x0044E18A File Offset: 0x0044C38A
+		// Token: 0x0600BB0C RID: 47884 RVA: 0x0045121E File Offset: 0x0044F41E
 		public void Clear()
 		{
 			this.data.heightPixels.Dispose();
@@ -52,8 +52,8 @@ namespace WorldGenerationEngineFinal
 			this.data.waterPixels.Dispose();
 		}
 
-		// Token: 0x1700174F RID: 5967
-		// (get) Token: 0x0600BAA7 RID: 47783 RVA: 0x0044E1BC File Offset: 0x0044C3BC
+		// Token: 0x17001765 RID: 5989
+		// (get) Token: 0x0600BB0D RID: 47885 RVA: 0x00451250 File Offset: 0x0044F450
 		public int width
 		{
 			get
@@ -62,8 +62,8 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x17001750 RID: 5968
-		// (get) Token: 0x0600BAA8 RID: 47784 RVA: 0x0044E1C9 File Offset: 0x0044C3C9
+		// Token: 0x17001766 RID: 5990
+		// (get) Token: 0x0600BB0E RID: 47886 RVA: 0x0045125D File Offset: 0x0044F45D
 		public int height
 		{
 			get
@@ -72,7 +72,7 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600BAAA RID: 47786 RVA: 0x0044E1D8 File Offset: 0x0044C3D8
+		// Token: 0x0600BB10 RID: 47888 RVA: 0x0045126C File Offset: 0x0044F46C
 		[BurstCompile(CompileSynchronously = true)]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -109,92 +109,92 @@ namespace WorldGenerationEngineFinal
 			d.alphaPixels = nativeArray;
 		}
 
-		// Token: 0x04008B5B RID: 35675
+		// Token: 0x04008BBD RID: 35773
 		public string name;
 
-		// Token: 0x04008B5C RID: 35676
+		// Token: 0x04008BBE RID: 35774
 		public RawStamp.Data data;
 
-		// Token: 0x0200177E RID: 6014
+		// Token: 0x0200178E RID: 6030
 		public struct Data
 		{
-			// Token: 0x04008B5D RID: 35677
+			// Token: 0x04008BBF RID: 35775
 			public float heightConst;
 
-			// Token: 0x04008B5E RID: 35678
+			// Token: 0x04008BC0 RID: 35776
 			public NativeArray<float> heightPixels;
 
-			// Token: 0x04008B5F RID: 35679
+			// Token: 0x04008BC1 RID: 35777
 			public float alphaConst;
 
-			// Token: 0x04008B60 RID: 35680
+			// Token: 0x04008BC2 RID: 35778
 			public NativeArray<float> alphaPixels;
 
-			// Token: 0x04008B61 RID: 35681
+			// Token: 0x04008BC3 RID: 35779
 			public NativeArray<float> waterPixels;
 
-			// Token: 0x04008B62 RID: 35682
+			// Token: 0x04008BC4 RID: 35780
 			public int width;
 
-			// Token: 0x04008B63 RID: 35683
+			// Token: 0x04008BC5 RID: 35781
 			public int height;
 		}
 
-		// Token: 0x0200177F RID: 6015
-		// (Invoke) Token: 0x0600BAAC RID: 47788
+		// Token: 0x0200178F RID: 6031
+		// (Invoke) Token: 0x0600BB12 RID: 47890
 		[PublicizedFrom(EAccessModifier.Internal)]
-		public delegate void SmoothAlpha_0000BA57$PostfixBurstDelegate(ref RawStamp.Data d, int _boxSize);
+		public delegate void SmoothAlpha_0000BABD$PostfixBurstDelegate(ref RawStamp.Data d, int _boxSize);
 
-		// Token: 0x02001780 RID: 6016
+		// Token: 0x02001790 RID: 6032
 		[PublicizedFrom(EAccessModifier.Internal)]
-		public static class SmoothAlpha_0000BA57$BurstDirectCall
+		public static class SmoothAlpha_0000BABD$BurstDirectCall
 		{
-			// Token: 0x0600BAAF RID: 47791 RVA: 0x0044E2BA File Offset: 0x0044C4BA
+			// Token: 0x0600BB15 RID: 47893 RVA: 0x0045134E File Offset: 0x0044F54E
 			[BurstDiscard]
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static void GetFunctionPointerDiscard(ref IntPtr A_0)
 			{
-				if (RawStamp.SmoothAlpha_0000BA57$BurstDirectCall.Pointer == 0)
+				if (RawStamp.SmoothAlpha_0000BABD$BurstDirectCall.Pointer == 0)
 				{
-					RawStamp.SmoothAlpha_0000BA57$BurstDirectCall.Pointer = BurstCompiler.GetILPPMethodFunctionPointer2(RawStamp.SmoothAlpha_0000BA57$BurstDirectCall.DeferredCompilation, methodof(RawStamp.SmoothAlpha$BurstManaged(ref RawStamp.Data, int)).MethodHandle, typeof(RawStamp.SmoothAlpha_0000BA57$PostfixBurstDelegate).TypeHandle);
+					RawStamp.SmoothAlpha_0000BABD$BurstDirectCall.Pointer = BurstCompiler.GetILPPMethodFunctionPointer2(RawStamp.SmoothAlpha_0000BABD$BurstDirectCall.DeferredCompilation, methodof(RawStamp.SmoothAlpha$BurstManaged(ref RawStamp.Data, int)).MethodHandle, typeof(RawStamp.SmoothAlpha_0000BABD$PostfixBurstDelegate).TypeHandle);
 				}
-				A_0 = RawStamp.SmoothAlpha_0000BA57$BurstDirectCall.Pointer;
+				A_0 = RawStamp.SmoothAlpha_0000BABD$BurstDirectCall.Pointer;
 			}
 
-			// Token: 0x0600BAB0 RID: 47792 RVA: 0x0044E2E8 File Offset: 0x0044C4E8
+			// Token: 0x0600BB16 RID: 47894 RVA: 0x0045137C File Offset: 0x0044F57C
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static IntPtr GetFunctionPointer()
 			{
 				IntPtr intPtr = (IntPtr)0;
-				RawStamp.SmoothAlpha_0000BA57$BurstDirectCall.GetFunctionPointerDiscard(ref intPtr);
+				RawStamp.SmoothAlpha_0000BABD$BurstDirectCall.GetFunctionPointerDiscard(ref intPtr);
 				return intPtr;
 			}
 
-			// Token: 0x0600BAB1 RID: 47793 RVA: 0x0044E300 File Offset: 0x0044C500
+			// Token: 0x0600BB17 RID: 47895 RVA: 0x00451394 File Offset: 0x0044F594
 			public static void Constructor()
 			{
-				RawStamp.SmoothAlpha_0000BA57$BurstDirectCall.DeferredCompilation = BurstCompiler.CompileILPPMethod2(methodof(RawStamp.SmoothAlpha(ref RawStamp.Data, int)).MethodHandle);
+				RawStamp.SmoothAlpha_0000BABD$BurstDirectCall.DeferredCompilation = BurstCompiler.CompileILPPMethod2(methodof(RawStamp.SmoothAlpha(ref RawStamp.Data, int)).MethodHandle);
 			}
 
-			// Token: 0x0600BAB2 RID: 47794 RVA: 0x000027FC File Offset: 0x000009FC
+			// Token: 0x0600BB18 RID: 47896 RVA: 0x000027FC File Offset: 0x000009FC
 			public static void Initialize()
 			{
 			}
 
-			// Token: 0x0600BAB3 RID: 47795 RVA: 0x0044E311 File Offset: 0x0044C511
+			// Token: 0x0600BB19 RID: 47897 RVA: 0x004513A5 File Offset: 0x0044F5A5
 			// Note: this type is marked as 'beforefieldinit'.
 			[PublicizedFrom(EAccessModifier.Private)]
-			static SmoothAlpha_0000BA57$BurstDirectCall()
+			static SmoothAlpha_0000BABD$BurstDirectCall()
 			{
-				RawStamp.SmoothAlpha_0000BA57$BurstDirectCall.Constructor();
+				RawStamp.SmoothAlpha_0000BABD$BurstDirectCall.Constructor();
 			}
 
-			// Token: 0x0600BAB4 RID: 47796 RVA: 0x0044E318 File Offset: 0x0044C518
+			// Token: 0x0600BB1A RID: 47898 RVA: 0x004513AC File Offset: 0x0044F5AC
 			public static void Invoke(ref RawStamp.Data d, int _boxSize)
 			{
 				if (BurstCompiler.IsEnabled)
 				{
-					IntPtr functionPointer = RawStamp.SmoothAlpha_0000BA57$BurstDirectCall.GetFunctionPointer();
+					IntPtr functionPointer = RawStamp.SmoothAlpha_0000BABD$BurstDirectCall.GetFunctionPointer();
 					if (functionPointer != 0)
 					{
 						calli(System.Void(WorldGenerationEngineFinal.RawStamp/Data&,System.Int32), ref d, _boxSize, functionPointer);
@@ -204,11 +204,11 @@ namespace WorldGenerationEngineFinal
 				RawStamp.SmoothAlpha$BurstManaged(ref d, _boxSize);
 			}
 
-			// Token: 0x04008B64 RID: 35684
+			// Token: 0x04008BC6 RID: 35782
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static IntPtr Pointer;
 
-			// Token: 0x04008B65 RID: 35685
+			// Token: 0x04008BC7 RID: 35783
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static IntPtr DeferredCompilation;
 		}

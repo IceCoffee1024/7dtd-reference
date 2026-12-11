@@ -2,11 +2,11 @@
 using System.Collections;
 using UnityEngine;
 
-// Token: 0x02000B90 RID: 2960
+// Token: 0x02000B91 RID: 2961
 public class MeshDescriptionCollection : MonoBehaviour
 {
 	// Token: 0x17000980 RID: 2432
-	// (get) Token: 0x060058F7 RID: 22775 RVA: 0x00222AEB File Offset: 0x00220CEB
+	// (get) Token: 0x06005917 RID: 22807 RVA: 0x00223DA3 File Offset: 0x00221FA3
 	public MeshDescription[] Meshes
 	{
 		get
@@ -15,7 +15,7 @@ public class MeshDescriptionCollection : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060058F8 RID: 22776 RVA: 0x00222AF4 File Offset: 0x00220CF4
+	// Token: 0x06005918 RID: 22808 RVA: 0x00223DAC File Offset: 0x00221FAC
 	public void Init()
 	{
 		MeshDescription meshDescription = this.meshes[0];
@@ -36,13 +36,13 @@ public class MeshDescriptionCollection : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060058F9 RID: 22777 RVA: 0x00222BB2 File Offset: 0x00220DB2
+	// Token: 0x06005919 RID: 22809 RVA: 0x00223E6A File Offset: 0x0022206A
 	public void UnloadTextureArrays(int _index)
 	{
 		this.currentMeshes[_index].UnloadTextureArrays(_index);
 	}
 
-	// Token: 0x060058FA RID: 22778 RVA: 0x00222BC2 File Offset: 0x00220DC2
+	// Token: 0x0600591A RID: 22810 RVA: 0x00223E7A File Offset: 0x0022207A
 	public IEnumerator LoadTextureArrays(bool _isReload = false)
 	{
 		MicroStopwatch ms = new MicroStopwatch(true);
@@ -71,7 +71,7 @@ public class MeshDescriptionCollection : MonoBehaviour
 		yield break;
 	}
 
-	// Token: 0x060058FB RID: 22779 RVA: 0x00222BD8 File Offset: 0x00220DD8
+	// Token: 0x0600591B RID: 22811 RVA: 0x00223E90 File Offset: 0x00222090
 	public IEnumerator LoadTextureArraysForQuality(bool _isReload = false)
 	{
 		if (GameManager.IsDedicatedServer)
@@ -93,7 +93,7 @@ public class MeshDescriptionCollection : MonoBehaviour
 		yield break;
 	}
 
-	// Token: 0x060058FC RID: 22780 RVA: 0x00222BF0 File Offset: 0x00220DF0
+	// Token: 0x0600591C RID: 22812 RVA: 0x00223EA8 File Offset: 0x002220A8
 	public void SetTextureArraysFilter()
 	{
 		if (GameManager.IsDedicatedServer)
@@ -110,25 +110,25 @@ public class MeshDescriptionCollection : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060058FD RID: 22781 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600591D RID: 22813 RVA: 0x000027FC File Offset: 0x000009FC
 	public void Cleanup()
 	{
 	}
 
-	// Token: 0x0400453D RID: 17725
+	// Token: 0x0400454E RID: 17742
 	public MeshDescription[] meshes;
 
-	// Token: 0x0400453E RID: 17726
+	// Token: 0x0400454F RID: 17743
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public MeshDescription[] currentMeshes;
 
-	// Token: 0x0400453F RID: 17727
+	// Token: 0x04004550 RID: 17744
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int quality = -1;
 
-	// Token: 0x04004540 RID: 17728
+	// Token: 0x04004551 RID: 17745
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static int[] filterToAnisoLevel = new int[] { 1, 2, 4, 8, 9 };

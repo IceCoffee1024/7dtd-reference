@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02000BD7 RID: 3031
+// Token: 0x02000BD8 RID: 3032
 public class SpawnPointList : List<SpawnPoint>
 {
-	// Token: 0x06005B04 RID: 23300 RVA: 0x00232A28 File Offset: 0x00230C28
+	// Token: 0x06005B24 RID: 23332 RVA: 0x00233D14 File Offset: 0x00231F14
 	public SpawnPoint Find(Vector3i _blockPos)
 	{
 		for (int i = 0; i < base.Count; i++)
@@ -19,7 +19,7 @@ public class SpawnPointList : List<SpawnPoint>
 		return null;
 	}
 
-	// Token: 0x06005B05 RID: 23301 RVA: 0x00232A68 File Offset: 0x00230C68
+	// Token: 0x06005B25 RID: 23333 RVA: 0x00233D54 File Offset: 0x00231F54
 	public virtual SpawnPosition GetRandomSpawnPosition(World _world, Vector3? _refPosition = null, int _minDistance = 0, int _maxDistance = 0)
 	{
 		if (base.Count > 0)
@@ -59,7 +59,7 @@ public class SpawnPointList : List<SpawnPoint>
 		return SpawnPosition.Undef;
 	}
 
-	// Token: 0x06005B06 RID: 23302 RVA: 0x00232B68 File Offset: 0x00230D68
+	// Token: 0x06005B26 RID: 23334 RVA: 0x00233E54 File Offset: 0x00232054
 	public void Read(IBinaryReaderOrWriter _readerOrWriter)
 	{
 		if (_readerOrWriter == null)
@@ -77,7 +77,7 @@ public class SpawnPointList : List<SpawnPoint>
 		}
 	}
 
-	// Token: 0x06005B07 RID: 23303 RVA: 0x00232BB0 File Offset: 0x00230DB0
+	// Token: 0x06005B27 RID: 23335 RVA: 0x00233E9C File Offset: 0x0023209C
 	public void Read(PooledBinaryReader _br)
 	{
 		if (_br == null)
@@ -95,7 +95,7 @@ public class SpawnPointList : List<SpawnPoint>
 		}
 	}
 
-	// Token: 0x06005B08 RID: 23304 RVA: 0x00232BF8 File Offset: 0x00230DF8
+	// Token: 0x06005B28 RID: 23336 RVA: 0x00233EE4 File Offset: 0x002320E4
 	public void Write(PooledBinaryWriter _bw)
 	{
 		_bw.Write((byte)SpawnPointList.CurrentSaveVersion);
@@ -106,7 +106,7 @@ public class SpawnPointList : List<SpawnPoint>
 		}
 	}
 
-	// Token: 0x040046DD RID: 18141
+	// Token: 0x040046EE RID: 18158
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static uint CurrentSaveVersion = 2U;
 }

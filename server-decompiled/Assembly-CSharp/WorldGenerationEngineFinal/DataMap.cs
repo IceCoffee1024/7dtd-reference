@@ -4,10 +4,10 @@ using System.Runtime.CompilerServices;
 
 namespace WorldGenerationEngineFinal
 {
-	// Token: 0x02001751 RID: 5969
+	// Token: 0x02001761 RID: 5985
 	public class DataMap<T> where T : struct
 	{
-		// Token: 0x0600B9C3 RID: 47555 RVA: 0x00447D40 File Offset: 0x00445F40
+		// Token: 0x0600BA29 RID: 47657 RVA: 0x0044ADC8 File Offset: 0x00448FC8
 		public DataMap(int tileWidth, T defaultValue)
 		{
 			this.width = tileWidth;
@@ -19,21 +19,21 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600B9C4 RID: 47556 RVA: 0x00447D8D File Offset: 0x00445F8D
+		// Token: 0x0600BA2A RID: 47658 RVA: 0x0044AE15 File Offset: 0x00449015
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public T Get(int x, int y)
 		{
 			return this.data[x + y * this.width];
 		}
 
-		// Token: 0x0600B9C5 RID: 47557 RVA: 0x00447DA4 File Offset: 0x00445FA4
+		// Token: 0x0600BA2B RID: 47659 RVA: 0x0044AE2C File Offset: 0x0044902C
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public void Set(int x, int y, T _value)
 		{
 			this.data[x + y * this.width] = _value;
 		}
 
-		// Token: 0x0600B9C6 RID: 47558 RVA: 0x00447DBC File Offset: 0x00445FBC
+		// Token: 0x0600BA2C RID: 47660 RVA: 0x0044AE44 File Offset: 0x00449044
 		public void Replace(T _old, T _new)
 		{
 			EqualityComparer<T> @default = EqualityComparer<T>.Default;
@@ -47,10 +47,10 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x04008AB9 RID: 35513
+		// Token: 0x04008B1B RID: 35611
 		public int width;
 
-		// Token: 0x04008ABA RID: 35514
+		// Token: 0x04008B1C RID: 35612
 		[PublicizedFrom(EAccessModifier.Private)]
 		public T[] data;
 	}

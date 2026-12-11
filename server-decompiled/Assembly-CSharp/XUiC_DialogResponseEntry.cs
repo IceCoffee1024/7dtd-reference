@@ -1,13 +1,13 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F41 RID: 3905
+// Token: 0x02000F43 RID: 3907
 [Preserve]
 public class XUiC_DialogResponseEntry : XUiController
 {
-	// Token: 0x17000E5D RID: 3677
-	// (get) Token: 0x060079DA RID: 31194 RVA: 0x002E21C0 File Offset: 0x002E03C0
-	// (set) Token: 0x060079DB RID: 31195 RVA: 0x002E21C8 File Offset: 0x002E03C8
+	// Token: 0x17000E5F RID: 3679
+	// (get) Token: 0x060079FF RID: 31231 RVA: 0x002E38B4 File Offset: 0x002E1AB4
+	// (set) Token: 0x06007A00 RID: 31232 RVA: 0x002E38BC File Offset: 0x002E1ABC
 	public DialogResponse CurrentResponse
 	{
 		get
@@ -44,7 +44,7 @@ public class XUiC_DialogResponseEntry : XUiController
 		}
 	}
 
-	// Token: 0x060079DC RID: 31196 RVA: 0x002E2294 File Offset: 0x002E0494
+	// Token: 0x06007A01 RID: 31233 RVA: 0x002E3988 File Offset: 0x002E1B88
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -96,14 +96,14 @@ public class XUiC_DialogResponseEntry : XUiController
 		return true;
 	}
 
-	// Token: 0x060079DD RID: 31197 RVA: 0x002E23C8 File Offset: 0x002E05C8
+	// Token: 0x06007A02 RID: 31234 RVA: 0x002E3ABC File Offset: 0x002E1CBC
 	public override void Init()
 	{
 		base.Init();
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060079DE RID: 31198 RVA: 0x002E23D7 File Offset: 0x002E05D7
+	// Token: 0x06007A03 RID: 31235 RVA: 0x002E3ACB File Offset: 0x002E1CCB
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnHovered(bool _isOver)
 	{
@@ -120,7 +120,7 @@ public class XUiC_DialogResponseEntry : XUiController
 		}
 	}
 
-	// Token: 0x060079DF RID: 31199 RVA: 0x002C8B51 File Offset: 0x002C6D51
+	// Token: 0x06007A04 RID: 31236 RVA: 0x002CA121 File Offset: 0x002C8321
 	public override void Update(float _dt)
 	{
 		base.RefreshBindings();
@@ -128,13 +128,13 @@ public class XUiC_DialogResponseEntry : XUiController
 		base.Update(_dt);
 	}
 
-	// Token: 0x060079E0 RID: 31200 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x06007A05 RID: 31237 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	public void Refresh()
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060079E1 RID: 31201 RVA: 0x002E2408 File Offset: 0x002E0608
+	// Token: 0x06007A06 RID: 31238 RVA: 0x002E3AFC File Offset: 0x002E1CFC
 	public override bool ParseAttribute(string name, string value)
 	{
 		if (name == "enabled_color")
@@ -160,32 +160,32 @@ public class XUiC_DialogResponseEntry : XUiController
 		return true;
 	}
 
-	// Token: 0x04005A56 RID: 23126
+	// Token: 0x04005A6B RID: 23147
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string rowColor;
 
-	// Token: 0x04005A57 RID: 23127
+	// Token: 0x04005A6C RID: 23148
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string hoverColor;
 
-	// Token: 0x04005A58 RID: 23128
+	// Token: 0x04005A6D RID: 23149
 	public new bool Selected;
 
-	// Token: 0x04005A59 RID: 23129
+	// Token: 0x04005A6E RID: 23150
 	public bool IsHovered;
 
-	// Token: 0x04005A5A RID: 23130
+	// Token: 0x04005A6F RID: 23151
 	public bool HasRequirement = true;
 
-	// Token: 0x04005A5B RID: 23131
+	// Token: 0x04005A70 RID: 23152
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string enabledColor = "255,255,255,255";
 
-	// Token: 0x04005A5C RID: 23132
+	// Token: 0x04005A71 RID: 23153
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string disabledColor = "200,200,200,255";
 
-	// Token: 0x04005A5D RID: 23133
+	// Token: 0x04005A72 RID: 23154
 	[PublicizedFrom(EAccessModifier.Private)]
 	public DialogResponse currentResponse;
 }

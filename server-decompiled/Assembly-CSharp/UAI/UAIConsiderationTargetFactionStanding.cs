@@ -5,11 +5,11 @@ using UnityEngine.Scripting;
 
 namespace UAI
 {
-	// Token: 0x020017D6 RID: 6102
+	// Token: 0x020017E6 RID: 6118
 	[Preserve]
 	public class UAIConsiderationTargetFactionStanding : UAIConsiderationBase
 	{
-		// Token: 0x0600BCBD RID: 48317 RVA: 0x0045E180 File Offset: 0x0045C380
+		// Token: 0x0600BD23 RID: 48419 RVA: 0x00461214 File Offset: 0x0045F414
 		public override void Init(Dictionary<string, string> parameters)
 		{
 			base.Init(parameters);
@@ -29,7 +29,7 @@ namespace UAI
 			this.max = 255f;
 		}
 
-		// Token: 0x0600BCBE RID: 48318 RVA: 0x0045E204 File Offset: 0x0045C404
+		// Token: 0x0600BD24 RID: 48420 RVA: 0x00461298 File Offset: 0x0045F498
 		public override float GetScore(Context _context, object target)
 		{
 			if (target is EntityAlive)
@@ -40,11 +40,11 @@ namespace UAI
 			return 0f;
 		}
 
-		// Token: 0x04008D65 RID: 36197
+		// Token: 0x04008DC7 RID: 36295
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float min;
 
-		// Token: 0x04008D66 RID: 36198
+		// Token: 0x04008DC8 RID: 36296
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float max;
 	}

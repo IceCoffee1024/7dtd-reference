@@ -3,11 +3,11 @@ using UnityEngine;
 
 namespace Twitch
 {
-	// Token: 0x020018BF RID: 6335
+	// Token: 0x020018CF RID: 6351
 	public class ViewerEntry
 	{
-		// Token: 0x17001888 RID: 6280
-		// (get) Token: 0x0600C34E RID: 49998 RVA: 0x0047E46A File Offset: 0x0047C66A
+		// Token: 0x1700189E RID: 6302
+		// (get) Token: 0x0600C3B4 RID: 50100 RVA: 0x0048157A File Offset: 0x0047F77A
 		public float CombinedPoints
 		{
 			get
@@ -16,7 +16,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C34F RID: 49999 RVA: 0x0047E47C File Offset: 0x0047C67C
+		// Token: 0x0600C3B5 RID: 50101 RVA: 0x0048158C File Offset: 0x0047F78C
 		public void RemovePoints(float usedPoints, TwitchAction.PointTypes pointType, TwitchActionEntry entry)
 		{
 			if (pointType == TwitchAction.PointTypes.SP)
@@ -54,31 +54,31 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0400931E RID: 37662
+		// Token: 0x04009382 RID: 37762
 		public float SpecialPoints;
 
-		// Token: 0x0400931F RID: 37663
+		// Token: 0x04009383 RID: 37763
 		public float StandardPoints;
 
-		// Token: 0x04009320 RID: 37664
+		// Token: 0x04009384 RID: 37764
 		public int BitCredits;
 
-		// Token: 0x04009321 RID: 37665
+		// Token: 0x04009385 RID: 37765
 		public int UserID = -1;
 
-		// Token: 0x04009322 RID: 37666
+		// Token: 0x04009386 RID: 37766
 		public string UserColor = "FFFFFF";
 
-		// Token: 0x04009323 RID: 37667
+		// Token: 0x04009387 RID: 37767
 		public float LastAction = -1f;
 
-		// Token: 0x04009324 RID: 37668
+		// Token: 0x04009388 RID: 37768
 		public float addPointsUntil;
 
-		// Token: 0x04009325 RID: 37669
+		// Token: 0x04009389 RID: 37769
 		public bool IsActive;
 
-		// Token: 0x04009326 RID: 37670
+		// Token: 0x0400938A RID: 37770
 		public bool IsSub;
 	}
 }

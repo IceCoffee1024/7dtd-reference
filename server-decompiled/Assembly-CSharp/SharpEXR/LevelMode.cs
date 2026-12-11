@@ -2,14 +2,14 @@
 
 namespace SharpEXR
 {
-	// Token: 0x0200171F RID: 5919
+	// Token: 0x0200172F RID: 5935
 	public enum LevelMode
 	{
-		// Token: 0x04008A1A RID: 35354
+		// Token: 0x04008A7C RID: 35452
 		One,
-		// Token: 0x04008A1B RID: 35355
+		// Token: 0x04008A7D RID: 35453
 		Mipmap,
-		// Token: 0x04008A1C RID: 35356
+		// Token: 0x04008A7E RID: 35454
 		Ripmap
 	}
 }

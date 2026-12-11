@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x020008B5 RID: 2229
+// Token: 0x020008B6 RID: 2230
 public class CompanionGroup
 {
-	// Token: 0x170006D4 RID: 1748
+	// Token: 0x170006D3 RID: 1747
 	public EntityAlive this[int index]
 	{
 		get
@@ -13,8 +13,8 @@ public class CompanionGroup
 		}
 	}
 
-	// Token: 0x170006D5 RID: 1749
-	// (get) Token: 0x06004008 RID: 16392 RVA: 0x0019313B File Offset: 0x0019133B
+	// Token: 0x170006D4 RID: 1748
+	// (get) Token: 0x06004027 RID: 16423 RVA: 0x00193A37 File Offset: 0x00191C37
 	public int Count
 	{
 		get
@@ -23,7 +23,7 @@ public class CompanionGroup
 		}
 	}
 
-	// Token: 0x06004009 RID: 16393 RVA: 0x00193148 File Offset: 0x00191348
+	// Token: 0x06004028 RID: 16424 RVA: 0x00193A44 File Offset: 0x00191C44
 	public void Add(EntityAlive entity)
 	{
 		this.MemberList.Add(entity);
@@ -35,7 +35,7 @@ public class CompanionGroup
 		onGroupChanged();
 	}
 
-	// Token: 0x0600400A RID: 16394 RVA: 0x00193166 File Offset: 0x00191366
+	// Token: 0x06004029 RID: 16425 RVA: 0x00193A62 File Offset: 0x00191C62
 	public void Remove(EntityAlive entity)
 	{
 		this.MemberList.Remove(entity);
@@ -47,16 +47,16 @@ public class CompanionGroup
 		onGroupChanged();
 	}
 
-	// Token: 0x0600400B RID: 16395 RVA: 0x00193185 File Offset: 0x00191385
+	// Token: 0x0600402A RID: 16426 RVA: 0x00193A81 File Offset: 0x00191C81
 	public int IndexOf(EntityAlive entity)
 	{
 		return this.MemberList.IndexOf(entity);
 	}
 
-	// Token: 0x040033F2 RID: 13298
+	// Token: 0x04003404 RID: 13316
 	public OnCompanionGroupChanged OnGroupChanged;
 
-	// Token: 0x040033F3 RID: 13299
+	// Token: 0x04003405 RID: 13317
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<EntityAlive> MemberList = new List<EntityAlive>();
 }

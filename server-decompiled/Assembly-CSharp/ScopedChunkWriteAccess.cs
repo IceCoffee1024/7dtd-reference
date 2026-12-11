@@ -1,18 +1,18 @@
 ﻿using System;
 
-// Token: 0x02000CF3 RID: 3315
+// Token: 0x02000CF4 RID: 3316
 public struct ScopedChunkWriteAccess : IDisposable
 {
-	// Token: 0x17000AA4 RID: 2724
-	// (get) Token: 0x060064F8 RID: 25848 RVA: 0x0027BD4C File Offset: 0x00279F4C
-	// (set) Token: 0x060064F9 RID: 25849 RVA: 0x0027BD54 File Offset: 0x00279F54
+	// Token: 0x17000AA5 RID: 2725
+	// (get) Token: 0x06006519 RID: 25881 RVA: 0x0027D0C4 File Offset: 0x0027B2C4
+	// (set) Token: 0x0600651A RID: 25882 RVA: 0x0027D0CC File Offset: 0x0027B2CC
 	public Chunk Chunk
 	{
 		readonly get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x060064FA RID: 25850 RVA: 0x0027BD5D File Offset: 0x00279F5D
+	// Token: 0x0600651B RID: 25883 RVA: 0x0027D0D5 File Offset: 0x0027B2D5
 	public ScopedChunkWriteAccess(Chunk chunk)
 	{
 		this.Chunk = chunk;
@@ -24,7 +24,7 @@ public struct ScopedChunkWriteAccess : IDisposable
 		chunk2.EnterWriteLock();
 	}
 
-	// Token: 0x060064FB RID: 25851 RVA: 0x0027BD76 File Offset: 0x00279F76
+	// Token: 0x0600651C RID: 25884 RVA: 0x0027D0EE File Offset: 0x0027B2EE
 	public void Dispose()
 	{
 		Chunk chunk = this.Chunk;

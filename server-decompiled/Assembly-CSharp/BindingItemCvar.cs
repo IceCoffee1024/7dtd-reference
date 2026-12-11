@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x02001115 RID: 4373
+// Token: 0x02001118 RID: 4376
 public class BindingItemCvar : BindingItem
 {
-	// Token: 0x06008A7A RID: 35450 RVA: 0x0034E7E0 File Offset: 0x0034C9E0
+	// Token: 0x06008AA3 RID: 35491 RVA: 0x003501DC File Offset: 0x0034E3DC
 	public BindingItemCvar(BindingInfo _parent, string _sourceText)
 		: base(_sourceText)
 	{
@@ -24,13 +24,13 @@ public class BindingItemCvar : BindingItem
 		}
 	}
 
-	// Token: 0x06008A7B RID: 35451 RVA: 0x0034E88C File Offset: 0x0034CA8C
+	// Token: 0x06008AA4 RID: 35492 RVA: 0x00350288 File Offset: 0x0034E488
 	public override string GetValue()
 	{
 		return XUiM_Player.GetPlayer().GetCVar(this.fieldName).ToString(this.format);
 	}
 
-	// Token: 0x04006717 RID: 26391
+	// Token: 0x0400672D RID: 26413
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly string format;
 }

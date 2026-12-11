@@ -6,21 +6,21 @@ using PrefabVolumes;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020010E2 RID: 4322
+// Token: 0x020010E4 RID: 4324
 [Preserve]
 public class XUiC_WoPropsSleeperVolume : XUiController, ISelectionBoxCallback, ISelectionCategoryCallback
 {
-	// Token: 0x1700102B RID: 4139
-	// (get) Token: 0x06008952 RID: 35154 RVA: 0x00348C14 File Offset: 0x00346E14
-	// (set) Token: 0x06008953 RID: 35155 RVA: 0x00348C1B File Offset: 0x00346E1B
+	// Token: 0x1700102E RID: 4142
+	// (get) Token: 0x06008978 RID: 35192 RVA: 0x0034A554 File Offset: 0x00348754
+	// (set) Token: 0x06008979 RID: 35193 RVA: 0x0034A55B File Offset: 0x0034875B
 	public static XUiC_WoPropsSleeperVolume Instance
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x1700102C RID: 4140
-	// (get) Token: 0x06008954 RID: 35156 RVA: 0x00348C24 File Offset: 0x00346E24
+	// Token: 0x1700102F RID: 4143
+	// (get) Token: 0x0600897A RID: 35194 RVA: 0x0034A564 File Offset: 0x00348764
 	public List<byte> TriggeredByIndices
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -38,7 +38,7 @@ public class XUiC_WoPropsSleeperVolume : XUiController, ISelectionBoxCallback, I
 		}
 	}
 
-	// Token: 0x06008955 RID: 35157 RVA: 0x00348C54 File Offset: 0x00346E54
+	// Token: 0x0600897B RID: 35195 RVA: 0x0034A594 File Offset: 0x00348794
 	public override void Init()
 	{
 		base.Init();
@@ -123,7 +123,7 @@ public class XUiC_WoPropsSleeperVolume : XUiController, ISelectionBoxCallback, I
 		}
 	}
 
-	// Token: 0x06008956 RID: 35158 RVA: 0x003490D8 File Offset: 0x003472D8
+	// Token: 0x0600897C RID: 35196 RVA: 0x0034AA18 File Offset: 0x00348C18
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnCloneVolume_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -138,7 +138,7 @@ public class XUiC_WoPropsSleeperVolume : XUiController, ISelectionBoxCallback, I
 		PrefabVolumeManager.Instance.CloneVolumeServer(PrefabVolumeAbs.EVolumeType.Sleeper, prefabInstance.id, num, new Vector3i(0, prefabSleeperVolume.size.y + 1, 0));
 	}
 
-	// Token: 0x06008957 RID: 35159 RVA: 0x00349128 File Offset: 0x00347328
+	// Token: 0x0600897D RID: 35197 RVA: 0x0034AA68 File Offset: 0x00348C68
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool modifyCurrentVolume(Action<PrefabSleeperVolume> _modifyAction)
 	{
@@ -156,7 +156,7 @@ public class XUiC_WoPropsSleeperVolume : XUiController, ISelectionBoxCallback, I
 		return true;
 	}
 
-	// Token: 0x06008958 RID: 35160 RVA: 0x00349174 File Offset: 0x00347374
+	// Token: 0x0600897E RID: 35198 RVA: 0x0034AAB4 File Offset: 0x00348CB4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TxtGroupId_OnChangeHandler(XUiController _sender, string _text, bool _changeFromCode)
 	{
@@ -170,7 +170,7 @@ public class XUiC_WoPropsSleeperVolume : XUiController, ISelectionBoxCallback, I
 		});
 	}
 
-	// Token: 0x06008959 RID: 35161 RVA: 0x003491B4 File Offset: 0x003473B4
+	// Token: 0x0600897F RID: 35199 RVA: 0x0034AAF4 File Offset: 0x00348CF4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CbxPriority_OnValueChanged(XUiController _sender, bool _oldValue, bool _newValue)
 	{
@@ -180,7 +180,7 @@ public class XUiC_WoPropsSleeperVolume : XUiController, ISelectionBoxCallback, I
 		});
 	}
 
-	// Token: 0x0600895A RID: 35162 RVA: 0x003491E4 File Offset: 0x003473E4
+	// Token: 0x06008980 RID: 35200 RVA: 0x0034AB24 File Offset: 0x00348D24
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CbxQuestExclude_OnValueChanged(XUiController _sender, bool _oldValue, bool _newValue)
 	{
@@ -190,7 +190,7 @@ public class XUiC_WoPropsSleeperVolume : XUiController, ISelectionBoxCallback, I
 		});
 	}
 
-	// Token: 0x0600895B RID: 35163 RVA: 0x00349214 File Offset: 0x00347414
+	// Token: 0x06008981 RID: 35201 RVA: 0x0034AB54 File Offset: 0x00348D54
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int findCountPresetIndex(int _min, int _max)
 	{
@@ -204,7 +204,7 @@ public class XUiC_WoPropsSleeperVolume : XUiController, ISelectionBoxCallback, I
 		return -1;
 	}
 
-	// Token: 0x0600895C RID: 35164 RVA: 0x00349274 File Offset: 0x00347474
+	// Token: 0x06008982 RID: 35202 RVA: 0x0034ABB4 File Offset: 0x00348DB4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateCountPresetLabel()
 	{
@@ -227,7 +227,7 @@ public class XUiC_WoPropsSleeperVolume : XUiController, ISelectionBoxCallback, I
 		this.cbxCountPreset.SelectedIndex = num2;
 	}
 
-	// Token: 0x0600895D RID: 35165 RVA: 0x003492E4 File Offset: 0x003474E4
+	// Token: 0x06008983 RID: 35203 RVA: 0x0034AC24 File Offset: 0x00348E24
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CbxCountPreset_OnValueChanged(XUiController _sender, XUiC_WoPropsSleeperVolume.CountPreset _oldValue, XUiC_WoPropsSleeperVolume.CountPreset _newValue)
 	{
@@ -240,7 +240,7 @@ public class XUiC_WoPropsSleeperVolume : XUiController, ISelectionBoxCallback, I
 		this.updateCountPresetLabel();
 	}
 
-	// Token: 0x0600895E RID: 35166 RVA: 0x00349324 File Offset: 0x00347524
+	// Token: 0x06008984 RID: 35204 RVA: 0x0034AC64 File Offset: 0x00348E64
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TxtSpawnMinMax_OnChangeHandler(string _text, bool _changeFromCode, bool _isMax)
 	{
@@ -261,7 +261,7 @@ public class XUiC_WoPropsSleeperVolume : XUiController, ISelectionBoxCallback, I
 		this.updateCountPresetLabel();
 	}
 
-	// Token: 0x0600895F RID: 35167 RVA: 0x00349370 File Offset: 0x00347570
+	// Token: 0x06008985 RID: 35205 RVA: 0x0034ACB0 File Offset: 0x00348EB0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CbxTrigger_OnValueChanged(XUiController _sender, SleeperVolume.ETriggerType _oldValue, SleeperVolume.ETriggerType _newValue)
 	{
@@ -272,7 +272,7 @@ public class XUiC_WoPropsSleeperVolume : XUiController, ISelectionBoxCallback, I
 		this.triggersBox.IsVisible = true;
 	}
 
-	// Token: 0x06008960 RID: 35168 RVA: 0x003493AC File Offset: 0x003475AC
+	// Token: 0x06008986 RID: 35206 RVA: 0x0034ACEC File Offset: 0x00348EEC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TxtMinScript_OnChangeHandler(XUiController _sender, string _text, bool _changeFromCode)
 	{
@@ -286,7 +286,7 @@ public class XUiC_WoPropsSleeperVolume : XUiController, ISelectionBoxCallback, I
 		});
 	}
 
-	// Token: 0x06008961 RID: 35169 RVA: 0x003493E0 File Offset: 0x003475E0
+	// Token: 0x06008987 RID: 35207 RVA: 0x0034AD20 File Offset: 0x00348F20
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SpawnersList_SelectionChanged(XUiC_List<XUiC_SpawnersList.SpawnerEntry> _list, XUiC_SpawnersList.SpawnerEntry _previousEntry, XUiC_SpawnersList.SpawnerEntry _newEntry)
 	{
@@ -301,7 +301,7 @@ public class XUiC_WoPropsSleeperVolume : XUiController, ISelectionBoxCallback, I
 		});
 	}
 
-	// Token: 0x06008962 RID: 35170 RVA: 0x0034941C File Offset: 0x0034761C
+	// Token: 0x06008988 RID: 35208 RVA: 0x0034AD5C File Offset: 0x00348F5C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TriggeredByList_SelectionChanged(XUiC_List<XUiC_PrefabTriggerEditorList.PrefabTriggerEntry> _list, XUiC_PrefabTriggerEditorList.PrefabTriggerEntry _previousEntry, XUiC_PrefabTriggerEditorList.PrefabTriggerEntry _newEntry)
 	{
@@ -316,7 +316,7 @@ public class XUiC_WoPropsSleeperVolume : XUiController, ISelectionBoxCallback, I
 		_newEntry.UiDirty = true;
 	}
 
-	// Token: 0x06008963 RID: 35171 RVA: 0x00349460 File Offset: 0x00347660
+	// Token: 0x06008989 RID: 35209 RVA: 0x0034ADA0 File Offset: 0x00348FA0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TriggerOnAddTriggersPressed(XUiController _sender, int _mouseButton)
 	{
@@ -332,7 +332,7 @@ public class XUiC_WoPropsSleeperVolume : XUiController, ISelectionBoxCallback, I
 		this.triggeredByList.RebuildList(false);
 	}
 
-	// Token: 0x06008964 RID: 35172 RVA: 0x003494A0 File Offset: 0x003476A0
+	// Token: 0x0600898A RID: 35210 RVA: 0x0034ADE0 File Offset: 0x00348FE0
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -348,7 +348,7 @@ public class XUiC_WoPropsSleeperVolume : XUiController, ISelectionBoxCallback, I
 		this.updateCountPresetLabel();
 	}
 
-	// Token: 0x06008965 RID: 35173 RVA: 0x003494FC File Offset: 0x003476FC
+	// Token: 0x0600898B RID: 35211 RVA: 0x0034AE3C File Offset: 0x0034903C
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -375,7 +375,7 @@ public class XUiC_WoPropsSleeperVolume : XUiController, ISelectionBoxCallback, I
 		this.triggersBox.IsVisible = true;
 	}
 
-	// Token: 0x06008966 RID: 35174 RVA: 0x00349646 File Offset: 0x00347846
+	// Token: 0x0600898C RID: 35212 RVA: 0x0034AF86 File Offset: 0x00349186
 	public override void Cleanup()
 	{
 		base.Cleanup();
@@ -389,7 +389,7 @@ public class XUiC_WoPropsSleeperVolume : XUiController, ISelectionBoxCallback, I
 		XUiC_WoPropsSleeperVolume.Instance = null;
 	}
 
-	// Token: 0x06008967 RID: 35175 RVA: 0x0034967F File Offset: 0x0034787F
+	// Token: 0x0600898D RID: 35213 RVA: 0x0034AFBF File Offset: 0x003491BF
 	public bool OnSelectionBoxActivated(SelectionBox _box, bool _bActivated)
 	{
 		if (_bActivated)
@@ -400,7 +400,7 @@ public class XUiC_WoPropsSleeperVolume : XUiController, ISelectionBoxCallback, I
 		return true;
 	}
 
-	// Token: 0x06008968 RID: 35176 RVA: 0x00349698 File Offset: 0x00347898
+	// Token: 0x0600898E RID: 35214 RVA: 0x0034AFD8 File Offset: 0x003491D8
 	public void SleeperVolumeChanged(int _prefabInstanceId, int _volumeId)
 	{
 		SelectionBox selectionBox;
@@ -418,27 +418,27 @@ public class XUiC_WoPropsSleeperVolume : XUiController, ISelectionBoxCallback, I
 		this.bSleeperVolumeChanged = true;
 	}
 
-	// Token: 0x06008969 RID: 35177 RVA: 0x003496D4 File Offset: 0x003478D4
+	// Token: 0x0600898F RID: 35215 RVA: 0x0034B014 File Offset: 0x00349214
 	public void OnSelectionBoxMoved(SelectionBox _box, Vector3 _moveVector)
 	{
 		PrefabVolumeManager.Instance.SelectionBoxMoved(PrefabVolumeAbs.EVolumeType.Sleeper, _box, _moveVector);
 		SleeperVolumeToolManager.UpdateAllVisuals();
 	}
 
-	// Token: 0x0600896A RID: 35178 RVA: 0x003496E8 File Offset: 0x003478E8
+	// Token: 0x06008990 RID: 35216 RVA: 0x0034B028 File Offset: 0x00349228
 	public void OnSelectionBoxSized(SelectionBox _box, int _dTop, int _dBottom, int _dNorth, int _dSouth, int _dEast, int _dWest)
 	{
 		PrefabVolumeManager.Instance.SelectionBoxSized(PrefabVolumeAbs.EVolumeType.Sleeper, _box, _dTop, _dBottom, _dNorth, _dSouth, _dEast, _dWest);
 		SleeperVolumeToolManager.UpdateAllVisuals();
 	}
 
-	// Token: 0x0600896B RID: 35179 RVA: 0x00349710 File Offset: 0x00347910
+	// Token: 0x06008991 RID: 35217 RVA: 0x0034B050 File Offset: 0x00349250
 	public void OnSelectionBoxMirrored(Vector3i _axis)
 	{
 		SleeperVolumeToolManager.UpdateAllVisuals();
 	}
 
-	// Token: 0x0600896C RID: 35180 RVA: 0x00349718 File Offset: 0x00347918
+	// Token: 0x06008992 RID: 35218 RVA: 0x0034B058 File Offset: 0x00349258
 	public bool OnSelectionBoxDelete(SelectionBox _box, bool _checkCanDeleteOnly)
 	{
 		int num;
@@ -446,57 +446,57 @@ public class XUiC_WoPropsSleeperVolume : XUiController, ISelectionBoxCallback, I
 		return PrefabVolumeManager.GetPrefabIdAndVolumeId(_box.name, out num, out prefabInstance) && PrefabVolumeManager.Instance.SelectionBoxDelete(PrefabVolumeAbs.EVolumeType.Sleeper, _box, _checkCanDeleteOnly);
 	}
 
-	// Token: 0x0600896D RID: 35181 RVA: 0x0033D58D File Offset: 0x0033B78D
+	// Token: 0x06008993 RID: 35219 RVA: 0x0033EECD File Offset: 0x0033D0CD
 	public bool OnSelectionBoxIsAvailable(EnumSelectionBoxAvailabilities _criteria)
 	{
 		return _criteria == EnumSelectionBoxAvailabilities.CanShowProperties || _criteria == EnumSelectionBoxAvailabilities.CanResize;
 	}
 
-	// Token: 0x0600896E RID: 35182 RVA: 0x0034895D File Offset: 0x00346B5D
+	// Token: 0x06008994 RID: 35220 RVA: 0x0034A29D File Offset: 0x0034849D
 	public void OnSelectionBoxShowProperties(bool _bVisible, GUIWindowManager _windowManager)
 	{
 		_windowManager.SwitchVisible(this.windowGroup, true);
 	}
 
-	// Token: 0x0600896F RID: 35183 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06008995 RID: 35221 RVA: 0x000027FC File Offset: 0x000009FC
 	public void OnSelectionBoxRotated(SelectionBox _box)
 	{
 	}
 
-	// Token: 0x06008970 RID: 35184 RVA: 0x00349745 File Offset: 0x00347945
+	// Token: 0x06008996 RID: 35222 RVA: 0x0034B085 File Offset: 0x00349285
 	public void OnSelectionBoxUserDataChanged(SelectionBox _box)
 	{
 		SleeperVolumeToolManager.RegisterSleeperVolume(_box);
 		SleeperVolumeToolManager.UpdateAllVisuals();
 	}
 
-	// Token: 0x06008971 RID: 35185 RVA: 0x00349752 File Offset: 0x00347952
+	// Token: 0x06008997 RID: 35223 RVA: 0x0034B092 File Offset: 0x00349292
 	public void OnSelectionCategoryVisibilityChanged(SelectionCategory _category, bool _visible)
 	{
 		SleeperVolumeToolManager.SetVisible(_visible);
 	}
 
-	// Token: 0x06008972 RID: 35186 RVA: 0x00349745 File Offset: 0x00347945
+	// Token: 0x06008998 RID: 35224 RVA: 0x0034B085 File Offset: 0x00349285
 	public void OnSelectionCategoryBoxAdded(SelectionBox _box)
 	{
 		SleeperVolumeToolManager.RegisterSleeperVolume(_box);
 		SleeperVolumeToolManager.UpdateAllVisuals();
 	}
 
-	// Token: 0x06008973 RID: 35187 RVA: 0x0034975A File Offset: 0x0034795A
+	// Token: 0x06008999 RID: 35225 RVA: 0x0034B09A File Offset: 0x0034929A
 	public void OnSelectionCategoryBoxRemoved(SelectionBox _box)
 	{
 		SleeperVolumeToolManager.UnRegisterSleeperVolume(_box);
 		SleeperVolumeToolManager.UpdateAllVisuals();
 	}
 
-	// Token: 0x06008974 RID: 35188 RVA: 0x00349767 File Offset: 0x00347967
+	// Token: 0x0600899A RID: 35226 RVA: 0x0034B0A7 File Offset: 0x003492A7
 	public void OnSelectionCategoryCleared(SelectionCategory _category)
 	{
 		SleeperVolumeToolManager.ClearSleeperVolumes();
 	}
 
-	// Token: 0x06008975 RID: 35189 RVA: 0x00349770 File Offset: 0x00347970
+	// Token: 0x0600899B RID: 35227 RVA: 0x0034B0B0 File Offset: 0x003492B0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void handleSleeperVolumeChanged()
 	{
@@ -517,7 +517,7 @@ public class XUiC_WoPropsSleeperVolume : XUiController, ISelectionBoxCallback, I
 		this.updateCountPresetLabel();
 	}
 
-	// Token: 0x06008976 RID: 35190 RVA: 0x003497CC File Offset: 0x003479CC
+	// Token: 0x0600899C RID: 35228 RVA: 0x0034B10C File Offset: 0x0034930C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool getSelectedVolumeStats(out XUiC_WoPropsSleeperVolume.VolumeStats _stats)
 	{
@@ -535,13 +535,13 @@ public class XUiC_WoPropsSleeperVolume : XUiController, ISelectionBoxCallback, I
 		return true;
 	}
 
-	// Token: 0x06008977 RID: 35191 RVA: 0x0034986D File Offset: 0x00347A6D
+	// Token: 0x0600899D RID: 35229 RVA: 0x0034B1AD File Offset: 0x003493AD
 	public static bool GetSelectedVolumeStats(out XUiC_WoPropsSleeperVolume.VolumeStats _stats)
 	{
 		return XUiC_WoPropsSleeperVolume.Instance.getSelectedVolumeStats(out _stats);
 	}
 
-	// Token: 0x0600897D RID: 35197 RVA: 0x003498A4 File Offset: 0x00347AA4
+	// Token: 0x060089A3 RID: 35235 RVA: 0x0034B1E4 File Offset: 0x003493E4
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void <Update>g__SetDefaultBoxContents|42_0()
@@ -560,81 +560,81 @@ public class XUiC_WoPropsSleeperVolume : XUiController, ISelectionBoxCallback, I
 		this.txtMinScript.Text = string.Empty;
 	}
 
-	// Token: 0x04006648 RID: 26184
+	// Token: 0x0400665D RID: 26205
 	public static string ID = "";
 
-	// Token: 0x0400664A RID: 26186
+	// Token: 0x0400665F RID: 26207
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiView triggersBox;
 
-	// Token: 0x0400664B RID: 26187
+	// Token: 0x04006660 RID: 26208
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label labelIndex;
 
-	// Token: 0x0400664C RID: 26188
+	// Token: 0x04006661 RID: 26209
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label labelPosition;
 
-	// Token: 0x0400664D RID: 26189
+	// Token: 0x04006662 RID: 26210
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label labelSize;
 
-	// Token: 0x0400664E RID: 26190
+	// Token: 0x04006663 RID: 26211
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label labelSleeperCount;
 
-	// Token: 0x0400664F RID: 26191
+	// Token: 0x04006664 RID: 26212
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label labelGroup;
 
-	// Token: 0x04006650 RID: 26192
+	// Token: 0x04006665 RID: 26213
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput txtGroupId;
 
-	// Token: 0x04006651 RID: 26193
+	// Token: 0x04006666 RID: 26214
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxBool cbxPriority;
 
-	// Token: 0x04006652 RID: 26194
+	// Token: 0x04006667 RID: 26215
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxBool cbxQuestExclude;
 
-	// Token: 0x04006653 RID: 26195
+	// Token: 0x04006668 RID: 26216
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxList<XUiC_WoPropsSleeperVolume.CountPreset> cbxCountPreset;
 
-	// Token: 0x04006654 RID: 26196
+	// Token: 0x04006669 RID: 26217
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput txtSpawnMin;
 
-	// Token: 0x04006655 RID: 26197
+	// Token: 0x0400666A RID: 26218
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput txtSpawnMax;
 
-	// Token: 0x04006656 RID: 26198
+	// Token: 0x0400666B RID: 26219
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxEnum<SleeperVolume.ETriggerType> cbxTrigger;
 
-	// Token: 0x04006657 RID: 26199
+	// Token: 0x0400666C RID: 26220
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput txtMinScript;
 
-	// Token: 0x04006658 RID: 26200
+	// Token: 0x0400666D RID: 26221
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SpawnersList spawnersList;
 
-	// Token: 0x04006659 RID: 26201
+	// Token: 0x0400666E RID: 26222
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_PrefabTriggerEditorList triggeredByList;
 
-	// Token: 0x0400665A RID: 26202
+	// Token: 0x0400666F RID: 26223
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bSleeperVolumeChanged;
 
-	// Token: 0x020010E3 RID: 4323
+	// Token: 0x020010E5 RID: 4325
 	public struct VolumeStats
 	{
-		// Token: 0x0600897E RID: 35198 RVA: 0x00349968 File Offset: 0x00347B68
+		// Token: 0x060089A4 RID: 35236 RVA: 0x0034B2A8 File Offset: 0x003494A8
 		public VolumeStats(int _index, Vector3i _volumePos, Vector3i _worldPos, Vector3i _size, short _groupId, string _groupName, int _sleeperCount, int _spawnCountMin, int _spawnCountMax, bool _isPriority, bool _isQuestExclude, SleeperVolume.ETriggerType _triggerType, string _minScript)
 		{
 			this.Index = _index;
@@ -652,50 +652,50 @@ public class XUiC_WoPropsSleeperVolume : XUiController, ISelectionBoxCallback, I
 			this.MinScript = _minScript;
 		}
 
-		// Token: 0x0400665B RID: 26203
+		// Token: 0x04006670 RID: 26224
 		public readonly int Index;
 
-		// Token: 0x0400665C RID: 26204
+		// Token: 0x04006671 RID: 26225
 		public readonly Vector3i VolumePos;
 
-		// Token: 0x0400665D RID: 26205
+		// Token: 0x04006672 RID: 26226
 		public readonly Vector3i WorldPos;
 
-		// Token: 0x0400665E RID: 26206
+		// Token: 0x04006673 RID: 26227
 		public readonly Vector3i Size;
 
-		// Token: 0x0400665F RID: 26207
+		// Token: 0x04006674 RID: 26228
 		public readonly short GroupId;
 
-		// Token: 0x04006660 RID: 26208
+		// Token: 0x04006675 RID: 26229
 		public readonly string GroupName;
 
-		// Token: 0x04006661 RID: 26209
+		// Token: 0x04006676 RID: 26230
 		public readonly int SleeperCount;
 
-		// Token: 0x04006662 RID: 26210
+		// Token: 0x04006677 RID: 26231
 		public readonly int SpawnCountMin;
 
-		// Token: 0x04006663 RID: 26211
+		// Token: 0x04006678 RID: 26232
 		public readonly int SpawnCountMax;
 
-		// Token: 0x04006664 RID: 26212
+		// Token: 0x04006679 RID: 26233
 		public readonly bool IsPriority;
 
-		// Token: 0x04006665 RID: 26213
+		// Token: 0x0400667A RID: 26234
 		public readonly bool IsQuestExclude;
 
-		// Token: 0x04006666 RID: 26214
+		// Token: 0x0400667B RID: 26235
 		public readonly SleeperVolume.ETriggerType TriggerType;
 
-		// Token: 0x04006667 RID: 26215
+		// Token: 0x0400667C RID: 26236
 		public readonly string MinScript;
 	}
 
-	// Token: 0x020010E4 RID: 4324
+	// Token: 0x020010E6 RID: 4326
 	public readonly struct CountPreset
 	{
-		// Token: 0x0600897F RID: 35199 RVA: 0x003499DA File Offset: 0x00347BDA
+		// Token: 0x060089A5 RID: 35237 RVA: 0x0034B31A File Offset: 0x0034951A
 		public CountPreset(short _min, short _max, string _name)
 		{
 			this.Min = _min;
@@ -703,19 +703,19 @@ public class XUiC_WoPropsSleeperVolume : XUiController, ISelectionBoxCallback, I
 			this.name = _name;
 		}
 
-		// Token: 0x06008980 RID: 35200 RVA: 0x003499F1 File Offset: 0x00347BF1
+		// Token: 0x060089A6 RID: 35238 RVA: 0x0034B331 File Offset: 0x00349531
 		public override string ToString()
 		{
 			return this.name;
 		}
 
-		// Token: 0x04006668 RID: 26216
+		// Token: 0x0400667D RID: 26237
 		public readonly short Min;
 
-		// Token: 0x04006669 RID: 26217
+		// Token: 0x0400667E RID: 26238
 		public readonly short Max;
 
-		// Token: 0x0400666A RID: 26218
+		// Token: 0x0400667F RID: 26239
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly string name;
 	}

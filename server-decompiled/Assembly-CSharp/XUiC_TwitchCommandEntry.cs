@@ -2,18 +2,18 @@
 using Twitch;
 using UnityEngine.Scripting;
 
-// Token: 0x020010B9 RID: 4281
+// Token: 0x020010BB RID: 4283
 [Preserve]
 public class XUiC_TwitchCommandEntry : XUiController
 {
-	// Token: 0x17001009 RID: 4105
-	// (get) Token: 0x060087D9 RID: 34777 RVA: 0x0033E834 File Offset: 0x0033CA34
-	// (set) Token: 0x060087DA RID: 34778 RVA: 0x0033E83C File Offset: 0x0033CA3C
+	// Token: 0x1700100C RID: 4108
+	// (get) Token: 0x060087FF RID: 34815 RVA: 0x00340174 File Offset: 0x0033E374
+	// (set) Token: 0x06008800 RID: 34816 RVA: 0x0034017C File Offset: 0x0033E37C
 	public XUiC_TwitchWindow Owner { get; set; }
 
-	// Token: 0x1700100A RID: 4106
-	// (get) Token: 0x060087DB RID: 34779 RVA: 0x0033E845 File Offset: 0x0033CA45
-	// (set) Token: 0x060087DC RID: 34780 RVA: 0x0033E84D File Offset: 0x0033CA4D
+	// Token: 0x1700100D RID: 4109
+	// (get) Token: 0x06008801 RID: 34817 RVA: 0x00340185 File Offset: 0x0033E385
+	// (set) Token: 0x06008802 RID: 34818 RVA: 0x0034018D File Offset: 0x0033E38D
 	public TwitchAction Action
 	{
 		get
@@ -27,7 +27,7 @@ public class XUiC_TwitchCommandEntry : XUiController
 		}
 	}
 
-	// Token: 0x060087DD RID: 34781 RVA: 0x0033E860 File Offset: 0x0033CA60
+	// Token: 0x06008803 RID: 34819 RVA: 0x003401A0 File Offset: 0x0033E3A0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -142,7 +142,7 @@ public class XUiC_TwitchCommandEntry : XUiController
 		return true;
 	}
 
-	// Token: 0x060087DE RID: 34782 RVA: 0x0033EA5C File Offset: 0x0033CC5C
+	// Token: 0x06008804 RID: 34820 RVA: 0x0034039C File Offset: 0x0033E59C
 	public override bool ParseAttribute(string name, string value)
 	{
 		if (name == "positive_color")
@@ -173,14 +173,14 @@ public class XUiC_TwitchCommandEntry : XUiController
 		return true;
 	}
 
-	// Token: 0x060087DF RID: 34783 RVA: 0x0008B76F File Offset: 0x0008996F
+	// Token: 0x06008805 RID: 34821 RVA: 0x0008B883 File Offset: 0x00089A83
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleOnCountChanged(XUiController _sender, OnCountChangedEventArgs _e)
 	{
 		base.RefreshBindings();
 	}
 
-	// Token: 0x060087E0 RID: 34784 RVA: 0x0033EAE4 File Offset: 0x0033CCE4
+	// Token: 0x06008806 RID: 34822 RVA: 0x00340424 File Offset: 0x0033E624
 	public override void Update(float _dt)
 	{
 		if (this.Action != null)
@@ -200,43 +200,43 @@ public class XUiC_TwitchCommandEntry : XUiController
 		base.Update(_dt);
 	}
 
-	// Token: 0x040064F8 RID: 25848
+	// Token: 0x0400650D RID: 25869
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TwitchAction action;
 
-	// Token: 0x040064F9 RID: 25849
+	// Token: 0x0400650E RID: 25870
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isBool;
 
-	// Token: 0x040064FA RID: 25850
+	// Token: 0x0400650F RID: 25871
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string positiveColor = "0,0,255";
 
-	// Token: 0x040064FB RID: 25851
+	// Token: 0x04006510 RID: 25872
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string negativeColor = "255,0,0";
 
-	// Token: 0x040064FC RID: 25852
+	// Token: 0x04006511 RID: 25873
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string disabledColor = "80,80,80";
 
-	// Token: 0x040064FD RID: 25853
+	// Token: 0x04006512 RID: 25874
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string defaultCostColor = "255,255,255,255";
 
-	// Token: 0x040064FE RID: 25854
+	// Token: 0x04006513 RID: 25875
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string specialCostColor = "0,125,125,255";
 
-	// Token: 0x040064FF RID: 25855
+	// Token: 0x04006514 RID: 25876
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string bitCostColor = "145,70,255,255";
 
-	// Token: 0x04006501 RID: 25857
+	// Token: 0x04006516 RID: 25878
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isReady;
 
-	// Token: 0x04006502 RID: 25858
+	// Token: 0x04006517 RID: 25879
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<string> objectiveOptionalFormatter = new CachedStringFormatter<string>((string _s) => "(" + _s + ") ");
 }

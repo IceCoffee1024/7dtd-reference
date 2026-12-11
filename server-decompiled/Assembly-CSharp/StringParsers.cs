@@ -5,12 +5,12 @@ using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020014E4 RID: 5348
+// Token: 0x020014E9 RID: 5353
 [XuiXmlAttributeConvertersClass]
 [Preserve]
 public static class StringParsers
 {
-	// Token: 0x0600A733 RID: 42803 RVA: 0x003E3CF4 File Offset: 0x003E1EF4
+	// Token: 0x0600A76C RID: 42860 RVA: 0x003E6470 File Offset: 0x003E4670
 	public static sbyte ParseSInt8(string _input, int _startIndex = 0, int _endIndex = -1, NumberStyles _style = NumberStyles.Integer)
 	{
 		long num;
@@ -27,7 +27,7 @@ public static class StringParsers
 		return (sbyte)num;
 	}
 
-	// Token: 0x0600A734 RID: 42804 RVA: 0x003E3D3C File Offset: 0x003E1F3C
+	// Token: 0x0600A76D RID: 42861 RVA: 0x003E64B8 File Offset: 0x003E46B8
 	public static byte ParseUInt8(string _input, int _startIndex = 0, int _endIndex = -1, NumberStyles _style = NumberStyles.Integer)
 	{
 		long num;
@@ -44,7 +44,7 @@ public static class StringParsers
 		return (byte)num2;
 	}
 
-	// Token: 0x0600A735 RID: 42805 RVA: 0x003E3D80 File Offset: 0x003E1F80
+	// Token: 0x0600A76E RID: 42862 RVA: 0x003E64FC File Offset: 0x003E46FC
 	public static bool TryParseSInt8(string _input, out sbyte _result, int _startIndex, int _endIndex = -1, NumberStyles _style = NumberStyles.Integer)
 	{
 		long num;
@@ -64,7 +64,7 @@ public static class StringParsers
 		return true;
 	}
 
-	// Token: 0x0600A736 RID: 42806 RVA: 0x003E3DBC File Offset: 0x003E1FBC
+	// Token: 0x0600A76F RID: 42863 RVA: 0x003E6538 File Offset: 0x003E4738
 	public static bool TryParseUInt8(string _input, out byte _result, int _startIndex, int _endIndex = -1, NumberStyles _style = NumberStyles.Integer)
 	{
 		long num;
@@ -84,21 +84,21 @@ public static class StringParsers
 		return true;
 	}
 
-	// Token: 0x0600A737 RID: 42807 RVA: 0x003E3DF5 File Offset: 0x003E1FF5
+	// Token: 0x0600A770 RID: 42864 RVA: 0x003E6571 File Offset: 0x003E4771
 	[XuiXmlAttributeConverter]
 	public static bool TryParseSInt8(string _input, out sbyte _result)
 	{
 		return StringParsers.TryParseSInt8(_input, out _result, 0, -1, NumberStyles.Integer);
 	}
 
-	// Token: 0x0600A738 RID: 42808 RVA: 0x003E3E01 File Offset: 0x003E2001
+	// Token: 0x0600A771 RID: 42865 RVA: 0x003E657D File Offset: 0x003E477D
 	[XuiXmlAttributeConverter]
 	public static bool TryParseUInt8(string _input, out byte _result)
 	{
 		return StringParsers.TryParseUInt8(_input, out _result, 0, -1, NumberStyles.Integer);
 	}
 
-	// Token: 0x0600A739 RID: 42809 RVA: 0x003E3E10 File Offset: 0x003E2010
+	// Token: 0x0600A772 RID: 42866 RVA: 0x003E658C File Offset: 0x003E478C
 	public static short ParseSInt16(string _input, int _startIndex = 0, int _endIndex = -1, NumberStyles _style = NumberStyles.Integer)
 	{
 		long num;
@@ -115,7 +115,7 @@ public static class StringParsers
 		return (short)num;
 	}
 
-	// Token: 0x0600A73A RID: 42810 RVA: 0x003E3E5C File Offset: 0x003E205C
+	// Token: 0x0600A773 RID: 42867 RVA: 0x003E65D8 File Offset: 0x003E47D8
 	public static ushort ParseUInt16(string _input, int _startIndex = 0, int _endIndex = -1, NumberStyles _style = NumberStyles.Integer)
 	{
 		long num;
@@ -132,7 +132,7 @@ public static class StringParsers
 		return (ushort)num2;
 	}
 
-	// Token: 0x0600A73B RID: 42811 RVA: 0x003E3EA0 File Offset: 0x003E20A0
+	// Token: 0x0600A774 RID: 42868 RVA: 0x003E661C File Offset: 0x003E481C
 	public static bool TryParseSInt16(string _input, out short _result, int _startIndex, int _endIndex = -1, NumberStyles _style = NumberStyles.Integer)
 	{
 		long num;
@@ -152,7 +152,7 @@ public static class StringParsers
 		return true;
 	}
 
-	// Token: 0x0600A73C RID: 42812 RVA: 0x003E3EE4 File Offset: 0x003E20E4
+	// Token: 0x0600A775 RID: 42869 RVA: 0x003E6660 File Offset: 0x003E4860
 	public static bool TryParseUInt16(string _input, out ushort _result, int _startIndex, int _endIndex = -1, NumberStyles _style = NumberStyles.Integer)
 	{
 		long num;
@@ -172,21 +172,21 @@ public static class StringParsers
 		return true;
 	}
 
-	// Token: 0x0600A73D RID: 42813 RVA: 0x003E3F1D File Offset: 0x003E211D
+	// Token: 0x0600A776 RID: 42870 RVA: 0x003E6699 File Offset: 0x003E4899
 	[XuiXmlAttributeConverter]
 	public static bool TryParseSInt16(string _input, out short _result)
 	{
 		return StringParsers.TryParseSInt16(_input, out _result, 0, -1, NumberStyles.Integer);
 	}
 
-	// Token: 0x0600A73E RID: 42814 RVA: 0x003E3F29 File Offset: 0x003E2129
+	// Token: 0x0600A777 RID: 42871 RVA: 0x003E66A5 File Offset: 0x003E48A5
 	[XuiXmlAttributeConverter]
 	public static bool TryParseUInt16(string _input, out ushort _result)
 	{
 		return StringParsers.TryParseUInt16(_input, out _result, 0, -1, NumberStyles.Integer);
 	}
 
-	// Token: 0x0600A73F RID: 42815 RVA: 0x003E3F38 File Offset: 0x003E2138
+	// Token: 0x0600A778 RID: 42872 RVA: 0x003E66B4 File Offset: 0x003E48B4
 	public static int ParseSInt32(string _input, int _startIndex = 0, int _endIndex = -1, NumberStyles _style = NumberStyles.Integer)
 	{
 		long num;
@@ -203,7 +203,7 @@ public static class StringParsers
 		return (int)num;
 	}
 
-	// Token: 0x0600A740 RID: 42816 RVA: 0x003E3F84 File Offset: 0x003E2184
+	// Token: 0x0600A779 RID: 42873 RVA: 0x003E6700 File Offset: 0x003E4900
 	public static uint ParseUInt32(string _input, int _startIndex = 0, int _endIndex = -1, NumberStyles _style = NumberStyles.Integer)
 	{
 		long num;
@@ -220,7 +220,7 @@ public static class StringParsers
 		return (uint)num2;
 	}
 
-	// Token: 0x0600A741 RID: 42817 RVA: 0x003E3FC4 File Offset: 0x003E21C4
+	// Token: 0x0600A77A RID: 42874 RVA: 0x003E6740 File Offset: 0x003E4940
 	public static bool TryParseSInt32(string _input, out int _result, int _startIndex, int _endIndex = -1, NumberStyles _style = NumberStyles.Integer)
 	{
 		long num;
@@ -240,7 +240,7 @@ public static class StringParsers
 		return true;
 	}
 
-	// Token: 0x0600A742 RID: 42818 RVA: 0x003E4008 File Offset: 0x003E2208
+	// Token: 0x0600A77B RID: 42875 RVA: 0x003E6784 File Offset: 0x003E4984
 	public static bool TryParseUInt32(string _input, out uint _result, int _startIndex, int _endIndex = -1, NumberStyles _style = NumberStyles.Integer)
 	{
 		long num;
@@ -260,21 +260,21 @@ public static class StringParsers
 		return true;
 	}
 
-	// Token: 0x0600A743 RID: 42819 RVA: 0x003E403D File Offset: 0x003E223D
+	// Token: 0x0600A77C RID: 42876 RVA: 0x003E67B9 File Offset: 0x003E49B9
 	[XuiXmlAttributeConverter]
 	public static bool TryParseSInt32(string _input, out int _result)
 	{
 		return StringParsers.TryParseSInt32(_input, out _result, 0, -1, NumberStyles.Integer);
 	}
 
-	// Token: 0x0600A744 RID: 42820 RVA: 0x003E4049 File Offset: 0x003E2249
+	// Token: 0x0600A77D RID: 42877 RVA: 0x003E67C5 File Offset: 0x003E49C5
 	[XuiXmlAttributeConverter]
 	public static bool TryParseUInt32(string _input, out uint _result)
 	{
 		return StringParsers.TryParseUInt32(_input, out _result, 0, -1, NumberStyles.Integer);
 	}
 
-	// Token: 0x0600A745 RID: 42821 RVA: 0x003E4058 File Offset: 0x003E2258
+	// Token: 0x0600A77E RID: 42878 RVA: 0x003E67D4 File Offset: 0x003E49D4
 	public static long ParseSInt64(string _input, int _startIndex = 0, int _endIndex = -1, NumberStyles _style = NumberStyles.Integer)
 	{
 		long num;
@@ -287,7 +287,7 @@ public static class StringParsers
 		return num;
 	}
 
-	// Token: 0x0600A746 RID: 42822 RVA: 0x003E407C File Offset: 0x003E227C
+	// Token: 0x0600A77F RID: 42879 RVA: 0x003E67F8 File Offset: 0x003E49F8
 	public static ulong ParseUInt64(string _input, int _startIndex = 0, int _endIndex = -1, NumberStyles _style = NumberStyles.Integer)
 	{
 		long num;
@@ -300,7 +300,7 @@ public static class StringParsers
 		return num2;
 	}
 
-	// Token: 0x0600A747 RID: 42823 RVA: 0x003E40A0 File Offset: 0x003E22A0
+	// Token: 0x0600A780 RID: 42880 RVA: 0x003E681C File Offset: 0x003E4A1C
 	public static bool TryParseSInt64(string _input, out long _result, int _startIndex, int _endIndex = -1, NumberStyles _style = NumberStyles.Integer)
 	{
 		long num;
@@ -315,7 +315,7 @@ public static class StringParsers
 		return true;
 	}
 
-	// Token: 0x0600A748 RID: 42824 RVA: 0x003E40CC File Offset: 0x003E22CC
+	// Token: 0x0600A781 RID: 42881 RVA: 0x003E6848 File Offset: 0x003E4A48
 	public static bool TryParseUInt64(string _input, out ulong _result, int _startIndex, int _endIndex = -1, NumberStyles _style = NumberStyles.Integer)
 	{
 		long num;
@@ -330,21 +330,21 @@ public static class StringParsers
 		return true;
 	}
 
-	// Token: 0x0600A749 RID: 42825 RVA: 0x003E40F7 File Offset: 0x003E22F7
+	// Token: 0x0600A782 RID: 42882 RVA: 0x003E6873 File Offset: 0x003E4A73
 	[XuiXmlAttributeConverter]
 	public static bool TryParseSInt64(string _input, out long _result)
 	{
 		return StringParsers.TryParseSInt64(_input, out _result, 0, -1, NumberStyles.Integer);
 	}
 
-	// Token: 0x0600A74A RID: 42826 RVA: 0x003E4103 File Offset: 0x003E2303
+	// Token: 0x0600A783 RID: 42883 RVA: 0x003E687F File Offset: 0x003E4A7F
 	[XuiXmlAttributeConverter]
 	public static bool TryParseUInt64(string _input, out ulong _result)
 	{
 		return StringParsers.TryParseUInt64(_input, out _result, 0, -1, NumberStyles.Integer);
 	}
 
-	// Token: 0x0600A74B RID: 42827 RVA: 0x003E4110 File Offset: 0x003E2310
+	// Token: 0x0600A784 RID: 42884 RVA: 0x003E688C File Offset: 0x003E4A8C
 	public static float ParseFloat(string _input, int _startIndex = 0, int _endIndex = -1, NumberStyles _style = NumberStyles.Any)
 	{
 		double num = StringParsers.ParseDouble(_input, _startIndex, _endIndex, _style);
@@ -355,7 +355,7 @@ public static class StringParsers
 		return (float)num;
 	}
 
-	// Token: 0x0600A74C RID: 42828 RVA: 0x003E4150 File Offset: 0x003E2350
+	// Token: 0x0600A785 RID: 42885 RVA: 0x003E68CC File Offset: 0x003E4ACC
 	public static bool TryParseFloat(string _input, out float _result, int _startIndex, int _endIndex = -1, NumberStyles _style = NumberStyles.Any)
 	{
 		double num;
@@ -374,14 +374,14 @@ public static class StringParsers
 		return true;
 	}
 
-	// Token: 0x0600A74D RID: 42829 RVA: 0x003E41A3 File Offset: 0x003E23A3
+	// Token: 0x0600A786 RID: 42886 RVA: 0x003E691F File Offset: 0x003E4B1F
 	[XuiXmlAttributeConverter]
 	public static bool TryParseFloat(string _input, out float _result)
 	{
 		return StringParsers.TryParseFloat(_input, out _result, 0, -1, NumberStyles.Any);
 	}
 
-	// Token: 0x0600A74E RID: 42830 RVA: 0x003E41B4 File Offset: 0x003E23B4
+	// Token: 0x0600A787 RID: 42887 RVA: 0x003E6930 File Offset: 0x003E4B30
 	public static double ParseDouble(string _input, int _startIndex = 0, int _endIndex = -1, NumberStyles _style = NumberStyles.Any)
 	{
 		double num;
@@ -393,7 +393,7 @@ public static class StringParsers
 		return num;
 	}
 
-	// Token: 0x0600A74F RID: 42831 RVA: 0x003E41D4 File Offset: 0x003E23D4
+	// Token: 0x0600A788 RID: 42888 RVA: 0x003E6950 File Offset: 0x003E4B50
 	public static bool TryParseDouble(string _input, out double _result, int _startIndex, int _endIndex = -1, NumberStyles _style = NumberStyles.Any)
 	{
 		Exception ex;
@@ -405,27 +405,27 @@ public static class StringParsers
 		return true;
 	}
 
-	// Token: 0x0600A750 RID: 42832 RVA: 0x003E41FF File Offset: 0x003E23FF
+	// Token: 0x0600A789 RID: 42889 RVA: 0x003E697B File Offset: 0x003E4B7B
 	[XuiXmlAttributeConverter]
 	public static bool TryParseDouble(string _input, out double _result)
 	{
 		return StringParsers.TryParseDouble(_input, out _result, 0, -1, NumberStyles.Any);
 	}
 
-	// Token: 0x0600A751 RID: 42833 RVA: 0x003E420F File Offset: 0x003E240F
+	// Token: 0x0600A78A RID: 42890 RVA: 0x003E698B File Offset: 0x003E4B8B
 	public static DateTime ParseDateTime(string _s)
 	{
 		return DateTime.Parse(_s, Utils.StandardCulture);
 	}
 
-	// Token: 0x0600A752 RID: 42834 RVA: 0x003E421C File Offset: 0x003E241C
+	// Token: 0x0600A78B RID: 42891 RVA: 0x003E6998 File Offset: 0x003E4B98
 	[XuiXmlAttributeConverter]
 	public static bool TryParseDateTime(string _s, out DateTime _result)
 	{
 		return DateTime.TryParse(_s, Utils.StandardCulture, DateTimeStyles.None, out _result);
 	}
 
-	// Token: 0x0600A753 RID: 42835 RVA: 0x003E422C File Offset: 0x003E242C
+	// Token: 0x0600A78C RID: 42892 RVA: 0x003E69A8 File Offset: 0x003E4BA8
 	public static bool ParseBool(string _input, int _startIndex = 0, int _endIndex = -1, bool _ignoreCase = true)
 	{
 		bool flag;
@@ -437,7 +437,7 @@ public static class StringParsers
 		return flag;
 	}
 
-	// Token: 0x0600A754 RID: 42836 RVA: 0x003E424C File Offset: 0x003E244C
+	// Token: 0x0600A78D RID: 42893 RVA: 0x003E69C8 File Offset: 0x003E4BC8
 	public static bool TryParseBool(string _input, out bool _result, int _startIndex, int _endIndex = -1, bool _ignoreCase = true)
 	{
 		Exception ex;
@@ -449,14 +449,14 @@ public static class StringParsers
 		return true;
 	}
 
-	// Token: 0x0600A755 RID: 42837 RVA: 0x003E426F File Offset: 0x003E246F
+	// Token: 0x0600A78E RID: 42894 RVA: 0x003E69EB File Offset: 0x003E4BEB
 	[XuiXmlAttributeConverter]
 	public static bool TryParseBool(string _input, out bool _result)
 	{
 		return StringParsers.TryParseBool(_input, out _result, 0, -1, true);
 	}
 
-	// Token: 0x0600A756 RID: 42838 RVA: 0x003E427C File Offset: 0x003E247C
+	// Token: 0x0600A78F RID: 42895 RVA: 0x003E69F8 File Offset: 0x003E4BF8
 	public static bool TryParseRange(string _input, out FloatRange _result, float? _defaultMax = null, char separators = ',')
 	{
 		_result = default(FloatRange);
@@ -484,7 +484,7 @@ public static class StringParsers
 		}
 	}
 
-	// Token: 0x0600A757 RID: 42839 RVA: 0x003E4314 File Offset: 0x003E2514
+	// Token: 0x0600A790 RID: 42896 RVA: 0x003E6A90 File Offset: 0x003E4C90
 	public static bool TryParseRange(string _input, out IntRange _result, int? _defaultMax = null, char separators = ',')
 	{
 		_result = default(IntRange);
@@ -512,7 +512,7 @@ public static class StringParsers
 		}
 	}
 
-	// Token: 0x0600A758 RID: 42840 RVA: 0x003E43A4 File Offset: 0x003E25A4
+	// Token: 0x0600A791 RID: 42897 RVA: 0x003E6B20 File Offset: 0x003E4D20
 	public static Vector2 ParseVector2(string _input)
 	{
 		StringParsers.SeparatorPositions separatorPositions = StringParsers.GetSeparatorPositions(_input, ',', 1, 0, -1);
@@ -523,7 +523,7 @@ public static class StringParsers
 		return new Vector2(StringParsers.ParseFloat(_input, 0, separatorPositions.Sep1 - 1, NumberStyles.Any), StringParsers.ParseFloat(_input, separatorPositions.Sep1 + 1, -1, NumberStyles.Any));
 	}
 
-	// Token: 0x0600A759 RID: 42841 RVA: 0x003E43FC File Offset: 0x003E25FC
+	// Token: 0x0600A792 RID: 42898 RVA: 0x003E6B78 File Offset: 0x003E4D78
 	[XuiXmlAttributeConverter]
 	public static bool TryParseVector2(string _input, out Vector2 _output)
 	{
@@ -562,7 +562,7 @@ public static class StringParsers
 		return true;
 	}
 
-	// Token: 0x0600A75A RID: 42842 RVA: 0x003E44BC File Offset: 0x003E26BC
+	// Token: 0x0600A793 RID: 42899 RVA: 0x003E6C38 File Offset: 0x003E4E38
 	public static Vector2 ParseVector2(string _input, float _defaultValue)
 	{
 		StringParsers.SeparatorPositions separatorPositions = StringParsers.GetSeparatorPositions(_input, ',', 1, 0, -1);
@@ -573,7 +573,7 @@ public static class StringParsers
 		return new Vector2(StringParsers.ParseFloat(_input, 0, separatorPositions.Sep1 - 1, NumberStyles.Any), StringParsers.ParseFloat(_input, separatorPositions.Sep1 + 1, -1, NumberStyles.Any));
 	}
 
-	// Token: 0x0600A75B RID: 42843 RVA: 0x003E4520 File Offset: 0x003E2720
+	// Token: 0x0600A794 RID: 42900 RVA: 0x003E6C9C File Offset: 0x003E4E9C
 	public static Vector3 ParseVector3(string _input, int _startIndex = 0, int _endIndex = -1)
 	{
 		if (_startIndex == 0 && _endIndex < 0 && _input.Length > 0 && _input[0] == '(' && _input[_input.Length - 1] == ')')
@@ -597,7 +597,7 @@ public static class StringParsers
 		return new Vector3(StringParsers.ParseFloat(_input, _startIndex, separatorPositions.Sep1 - 1, NumberStyles.Any), StringParsers.ParseFloat(_input, separatorPositions.Sep1 + 1, separatorPositions.Sep2 - 1, NumberStyles.Any), StringParsers.ParseFloat(_input, separatorPositions.Sep2 + 1, _endIndex, NumberStyles.Any));
 	}
 
-	// Token: 0x0600A75C RID: 42844 RVA: 0x003E4600 File Offset: 0x003E2800
+	// Token: 0x0600A795 RID: 42901 RVA: 0x003E6D7C File Offset: 0x003E4F7C
 	[XuiXmlAttributeConverter]
 	public static bool TryParseVector3(string _input, out Vector3 _output)
 	{
@@ -641,7 +641,7 @@ public static class StringParsers
 		return true;
 	}
 
-	// Token: 0x0600A75D RID: 42845 RVA: 0x003E46E4 File Offset: 0x003E28E4
+	// Token: 0x0600A796 RID: 42902 RVA: 0x003E6E60 File Offset: 0x003E5060
 	public static Vector3 ParseVector3(string _input, float _defaultValue)
 	{
 		StringParsers.SeparatorPositions separatorPositions = StringParsers.GetSeparatorPositions(_input, ',', 1, 0, -1);
@@ -656,7 +656,7 @@ public static class StringParsers
 		return new Vector3(StringParsers.ParseFloat(_input, 0, separatorPositions.Sep1 - 1, NumberStyles.Any), StringParsers.ParseFloat(_input, separatorPositions.Sep1 + 1, separatorPositions.Sep2 - 1, NumberStyles.Any), StringParsers.ParseFloat(_input, separatorPositions.Sep2 + 1, -1, NumberStyles.Any));
 	}
 
-	// Token: 0x0600A75E RID: 42846 RVA: 0x003E479C File Offset: 0x003E299C
+	// Token: 0x0600A797 RID: 42903 RVA: 0x003E6F18 File Offset: 0x003E5118
 	public static Vector4 ParseVector4(string _input)
 	{
 		StringParsers.SeparatorPositions separatorPositions = StringParsers.GetSeparatorPositions(_input, ',', 3, 0, -1);
@@ -667,7 +667,7 @@ public static class StringParsers
 		return new Vector4(StringParsers.ParseFloat(_input, 0, separatorPositions.Sep1 - 1, NumberStyles.Any), StringParsers.ParseFloat(_input, separatorPositions.Sep1 + 1, separatorPositions.Sep2 - 1, NumberStyles.Any), StringParsers.ParseFloat(_input, separatorPositions.Sep2 + 1, separatorPositions.Sep3 - 1, NumberStyles.Any), StringParsers.ParseFloat(_input, separatorPositions.Sep3 + 1, -1, NumberStyles.Any));
 	}
 
-	// Token: 0x0600A75F RID: 42847 RVA: 0x003E4828 File Offset: 0x003E2A28
+	// Token: 0x0600A798 RID: 42904 RVA: 0x003E6FA4 File Offset: 0x003E51A4
 	[XuiXmlAttributeConverter]
 	public static bool TryParseVector4(string _input, out Vector4 _output)
 	{
@@ -716,7 +716,7 @@ public static class StringParsers
 		return true;
 	}
 
-	// Token: 0x0600A760 RID: 42848 RVA: 0x003E4930 File Offset: 0x003E2B30
+	// Token: 0x0600A799 RID: 42905 RVA: 0x003E70AC File Offset: 0x003E52AC
 	public static BlockFaceFlag ParseWaterFlowMask(string _input)
 	{
 		if (_input.EqualsCaseInsensitive("permitted"))
@@ -741,7 +741,7 @@ public static class StringParsers
 		return BlockFaceFlag.All;
 	}
 
-	// Token: 0x0600A761 RID: 42849 RVA: 0x003E4990 File Offset: 0x003E2B90
+	// Token: 0x0600A79A RID: 42906 RVA: 0x003E710C File Offset: 0x003E530C
 	public static BlockFaceFlag ParseCoverFaceMask(string _input)
 	{
 		BlockFaceFlag blockFaceFlag = BlockFaceFlag.None;
@@ -767,7 +767,7 @@ public static class StringParsers
 		return blockFaceFlag;
 	}
 
-	// Token: 0x0600A762 RID: 42850 RVA: 0x003E49F0 File Offset: 0x003E2BF0
+	// Token: 0x0600A79B RID: 42907 RVA: 0x003E716C File Offset: 0x003E536C
 	public static Plane ParsePlane(string _input)
 	{
 		StringParsers.SeparatorPositions separatorPositions = StringParsers.GetSeparatorPositions(_input, ',', 3, 0, -1);
@@ -780,7 +780,7 @@ public static class StringParsers
 		return new Plane(vector, num);
 	}
 
-	// Token: 0x0600A763 RID: 42851 RVA: 0x003E4A88 File Offset: 0x003E2C88
+	// Token: 0x0600A79C RID: 42908 RVA: 0x003E7204 File Offset: 0x003E5404
 	public static Quaternion ParseQuaternion(string _input)
 	{
 		StringParsers.SeparatorPositions separatorPositions = StringParsers.GetSeparatorPositions(_input, ',', 3, 0, -1);
@@ -791,7 +791,7 @@ public static class StringParsers
 		return new Quaternion(StringParsers.ParseFloat(_input, 0, separatorPositions.Sep1 - 1, NumberStyles.Any), StringParsers.ParseFloat(_input, separatorPositions.Sep1 + 1, separatorPositions.Sep2 - 1, NumberStyles.Any), StringParsers.ParseFloat(_input, separatorPositions.Sep2 + 1, separatorPositions.Sep3 - 1, NumberStyles.Any), StringParsers.ParseFloat(_input, separatorPositions.Sep3 + 1, -1, NumberStyles.Any));
 	}
 
-	// Token: 0x0600A764 RID: 42852 RVA: 0x003E4B14 File Offset: 0x003E2D14
+	// Token: 0x0600A79D RID: 42909 RVA: 0x003E7290 File Offset: 0x003E5490
 	public static Color ParseColor(string _input)
 	{
 		Color color;
@@ -802,7 +802,7 @@ public static class StringParsers
 		return color;
 	}
 
-	// Token: 0x0600A765 RID: 42853 RVA: 0x003E4B34 File Offset: 0x003E2D34
+	// Token: 0x0600A79E RID: 42910 RVA: 0x003E72B0 File Offset: 0x003E54B0
 	public static bool TryParseColor(string _input, out Color _output)
 	{
 		_output = default(Color);
@@ -847,7 +847,7 @@ public static class StringParsers
 		return true;
 	}
 
-	// Token: 0x0600A766 RID: 42854 RVA: 0x003E4C34 File Offset: 0x003E2E34
+	// Token: 0x0600A79F RID: 42911 RVA: 0x003E73B0 File Offset: 0x003E55B0
 	public static Color ParseHexColor(string _input)
 	{
 		if (_input == null)
@@ -873,7 +873,7 @@ public static class StringParsers
 		return new Color32(b, b2, b3, byte.MaxValue);
 	}
 
-	// Token: 0x0600A767 RID: 42855 RVA: 0x003E4CC0 File Offset: 0x003E2EC0
+	// Token: 0x0600A7A0 RID: 42912 RVA: 0x003E743C File Offset: 0x003E563C
 	public static bool TryParseColor32(string _input, out Color32 _output)
 	{
 		_output = default(Color32);
@@ -913,7 +913,7 @@ public static class StringParsers
 		return true;
 	}
 
-	// Token: 0x0600A768 RID: 42856 RVA: 0x003E4DD4 File Offset: 0x003E2FD4
+	// Token: 0x0600A7A1 RID: 42913 RVA: 0x003E7550 File Offset: 0x003E5750
 	public static Color ParseColor32(string _input)
 	{
 		StringParsers.SeparatorPositions separatorPositions = StringParsers.GetSeparatorPositions(_input, ',', 3, 0, -1);
@@ -932,7 +932,7 @@ public static class StringParsers
 		return new Color(num / 255f, (float)num2 / 255f, (float)num3 / 255f, (float)num4 / 255f);
 	}
 
-	// Token: 0x0600A769 RID: 42857 RVA: 0x003E4E80 File Offset: 0x003E3080
+	// Token: 0x0600A7A2 RID: 42914 RVA: 0x003E75FC File Offset: 0x003E57FC
 	public static Bounds ParseBounds(string _input)
 	{
 		int num = _input.IndexOf('(');
@@ -960,7 +960,7 @@ public static class StringParsers
 		return new Bounds(vector, vector2);
 	}
 
-	// Token: 0x0600A76A RID: 42858 RVA: 0x003E4F44 File Offset: 0x003E3144
+	// Token: 0x0600A7A3 RID: 42915 RVA: 0x003E76C0 File Offset: 0x003E58C0
 	public static Vector2d ParseVector2d(string _input)
 	{
 		StringParsers.SeparatorPositions separatorPositions = StringParsers.GetSeparatorPositions(_input, ',', 1, 0, -1);
@@ -971,7 +971,7 @@ public static class StringParsers
 		return new Vector2d(StringParsers.ParseDouble(_input, 0, separatorPositions.Sep1 - 1, NumberStyles.Any), StringParsers.ParseDouble(_input, separatorPositions.Sep1 + 1, -1, NumberStyles.Any));
 	}
 
-	// Token: 0x0600A76B RID: 42859 RVA: 0x003E4F9C File Offset: 0x003E319C
+	// Token: 0x0600A7A4 RID: 42916 RVA: 0x003E7718 File Offset: 0x003E5918
 	public static Vector3d ParseVector3d(string _input)
 	{
 		StringParsers.SeparatorPositions separatorPositions = StringParsers.GetSeparatorPositions(_input, ',', 2, 0, -1);
@@ -982,7 +982,7 @@ public static class StringParsers
 		return new Vector3d(StringParsers.ParseDouble(_input, 0, separatorPositions.Sep1 - 1, NumberStyles.Any), StringParsers.ParseDouble(_input, separatorPositions.Sep1 + 1, separatorPositions.Sep2 - 1, NumberStyles.Any), StringParsers.ParseDouble(_input, separatorPositions.Sep2 + 1, -1, NumberStyles.Any));
 	}
 
-	// Token: 0x0600A76C RID: 42860 RVA: 0x003E500C File Offset: 0x003E320C
+	// Token: 0x0600A7A5 RID: 42917 RVA: 0x003E7788 File Offset: 0x003E5988
 	public static Vector2i ParseVector2i(string _input, char _customSep = ',')
 	{
 		StringParsers.SeparatorPositions separatorPositions = StringParsers.GetSeparatorPositions(_input, _customSep, 1, 0, -1);
@@ -993,7 +993,7 @@ public static class StringParsers
 		return new Vector2i(StringParsers.ParseSInt32(_input, 0, separatorPositions.Sep1 - 1, NumberStyles.Integer), StringParsers.ParseSInt32(_input, separatorPositions.Sep1 + 1, -1, NumberStyles.Integer));
 	}
 
-	// Token: 0x0600A76D RID: 42861 RVA: 0x003E5058 File Offset: 0x003E3258
+	// Token: 0x0600A7A6 RID: 42918 RVA: 0x003E77D4 File Offset: 0x003E59D4
 	[XuiXmlAttributeConverter]
 	public static bool TryParseVector2i(string _input, out Vector2i _output)
 	{
@@ -1032,7 +1032,7 @@ public static class StringParsers
 		return true;
 	}
 
-	// Token: 0x0600A76E RID: 42862 RVA: 0x003E5110 File Offset: 0x003E3310
+	// Token: 0x0600A7A7 RID: 42919 RVA: 0x003E788C File Offset: 0x003E5A8C
 	public static Vector3i ParseVector3i(string _input, int _startIndex = 0, int _endIndex = -1, bool _errorOnFailure = false)
 	{
 		if (_endIndex < 0)
@@ -1055,7 +1055,7 @@ public static class StringParsers
 		return Vector3i.zero;
 	}
 
-	// Token: 0x0600A76F RID: 42863 RVA: 0x003E51C4 File Offset: 0x003E33C4
+	// Token: 0x0600A7A8 RID: 42920 RVA: 0x003E7940 File Offset: 0x003E5B40
 	[XuiXmlAttributeConverter]
 	public static bool TryParseVector3i(string _input, out Vector3i _output)
 	{
@@ -1099,7 +1099,7 @@ public static class StringParsers
 		return true;
 	}
 
-	// Token: 0x0600A770 RID: 42864 RVA: 0x003E529C File Offset: 0x003E349C
+	// Token: 0x0600A7A9 RID: 42921 RVA: 0x003E7A18 File Offset: 0x003E5C18
 	public static List<T> ParseList<T>(string _input, char _separator, Func<string, int, int, T> _parserFunc)
 	{
 		List<T> list = new List<T>();
@@ -1116,7 +1116,7 @@ public static class StringParsers
 		return list;
 	}
 
-	// Token: 0x0600A771 RID: 42865 RVA: 0x003E5304 File Offset: 0x003E3504
+	// Token: 0x0600A7AA RID: 42922 RVA: 0x003E7A80 File Offset: 0x003E5C80
 	public static void ParseMinMaxCount(string _input, out int _minCount, out int _maxCount)
 	{
 		StringParsers.SeparatorPositions separatorPositions = StringParsers.GetSeparatorPositions(_input, ',', 1, 0, -1);
@@ -1138,7 +1138,7 @@ public static class StringParsers
 		}
 	}
 
-	// Token: 0x0600A772 RID: 42866 RVA: 0x003E53A4 File Offset: 0x003E35A4
+	// Token: 0x0600A7AB RID: 42923 RVA: 0x003E7B20 File Offset: 0x003E5D20
 	public static void ParseMinMaxCount(string _input, out float _minCount, out float _maxCount)
 	{
 		StringParsers.SeparatorPositions separatorPositions = StringParsers.GetSeparatorPositions(_input, ',', 1, 0, -1);
@@ -1160,7 +1160,7 @@ public static class StringParsers
 		}
 	}
 
-	// Token: 0x0600A773 RID: 42867 RVA: 0x003E544C File Offset: 0x003E364C
+	// Token: 0x0600A7AC RID: 42924 RVA: 0x003E7BC8 File Offset: 0x003E5DC8
 	public static Vector2 ParseMinMaxCount(string _input)
 	{
 		StringParsers.SeparatorPositions separatorPositions = StringParsers.GetSeparatorPositions(_input, ',', 1, 0, -1);
@@ -1177,7 +1177,7 @@ public static class StringParsers
 		return new Vector2(num, num2);
 	}
 
-	// Token: 0x0600A774 RID: 42868 RVA: 0x003E54BD File Offset: 0x003E36BD
+	// Token: 0x0600A7AD RID: 42925 RVA: 0x003E7C39 File Offset: 0x003E5E39
 	[PublicizedFrom(EAccessModifier.Private)]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool findOther(ref int _pos, string _input, char _other)
@@ -1190,7 +1190,7 @@ public static class StringParsers
 		return false;
 	}
 
-	// Token: 0x0600A775 RID: 42869 RVA: 0x003E54D4 File Offset: 0x003E36D4
+	// Token: 0x0600A7AE RID: 42926 RVA: 0x003E7C50 File Offset: 0x003E5E50
 	public static StringParsers.SeparatorPositions GetSeparatorPositions(string _input, char _separator, int _expected, int _startIndex = 0, int _endIndex = -1)
 	{
 		StringParsers.SeparatorPositions separatorPositions = new StringParsers.SeparatorPositions(0);
@@ -1258,7 +1258,7 @@ public static class StringParsers
 		return separatorPositions;
 	}
 
-	// Token: 0x0600A776 RID: 42870 RVA: 0x003E5654 File Offset: 0x003E3854
+	// Token: 0x0600A7AF RID: 42927 RVA: 0x003E7DD0 File Offset: 0x003E5FD0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool internalParseDouble(string _input, NumberStyles _numberStyle, bool _tryParse, out double _result, out Exception _exception, int _startIndex, int _endIndex)
 	{
@@ -1575,7 +1575,7 @@ public static class StringParsers
 		return true;
 	}
 
-	// Token: 0x0600A777 RID: 42871 RVA: 0x003E5C28 File Offset: 0x003E3E28
+	// Token: 0x0600A7B0 RID: 42928 RVA: 0x003E83A4 File Offset: 0x003E65A4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool internalParseBool(string _input, bool _tryParse, out bool _result, out Exception _exception, bool _ignoreCase, int _startIndex, int _endIndex)
 	{
@@ -1659,7 +1659,7 @@ public static class StringParsers
 		return false;
 	}
 
-	// Token: 0x0600A778 RID: 42872 RVA: 0x003E5DBC File Offset: 0x003E3FBC
+	// Token: 0x0600A7B1 RID: 42929 RVA: 0x003E8538 File Offset: 0x003E6738
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool internalParseInt64(string _input, NumberStyles _numberStyle, bool _tryParse, out long _resultSigned, out ulong _resultUnsigned, out Exception _exc, bool _signedResult, int _startIndex, int _endIndex)
 	{
@@ -1834,7 +1834,7 @@ public static class StringParsers
 		return flag2;
 	}
 
-	// Token: 0x0600A779 RID: 42873 RVA: 0x003E6080 File Offset: 0x003E4280
+	// Token: 0x0600A7B2 RID: 42930 RVA: 0x003E87FC File Offset: 0x003E69FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool internalParseInt64Advanced(string _input, NumberStyles _numberStyle, bool _tryParse, out long _resultSigned, out ulong _resultUnsigned, out Exception _exc, bool _signedResult, int _startIndex, int _endIndex)
 	{
@@ -2312,42 +2312,42 @@ public static class StringParsers
 		return flag15;
 	}
 
-	// Token: 0x04007C67 RID: 31847
+	// Token: 0x04007C8B RID: 31883
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const char NEGATIVE_SIGN = '-';
 
-	// Token: 0x04007C68 RID: 31848
+	// Token: 0x04007C8C RID: 31884
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const char POSITIVE_SIGN = '+';
 
-	// Token: 0x04007C69 RID: 31849
+	// Token: 0x04007C8D RID: 31885
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const char CURRENCY_SYMBOL = '¤';
 
-	// Token: 0x04007C6A RID: 31850
+	// Token: 0x04007C8E RID: 31886
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const char DECIMAL_SEP = '.';
 
-	// Token: 0x04007C6B RID: 31851
+	// Token: 0x04007C8F RID: 31887
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const char THOUSANDS_SEP = ',';
 
-	// Token: 0x04007C6C RID: 31852
+	// Token: 0x04007C90 RID: 31888
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly string NAN_SYMBOL = "NaN";
 
-	// Token: 0x04007C6D RID: 31853
+	// Token: 0x04007C91 RID: 31889
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly string POSITIVE_INFINITY_SYMBOL = "Infinity";
 
-	// Token: 0x04007C6E RID: 31854
+	// Token: 0x04007C92 RID: 31890
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly string NEGATIVE_INFINITY_SYMBOL = "-Infinity";
 
-	// Token: 0x020014E5 RID: 5349
+	// Token: 0x020014EA RID: 5354
 	public struct SeparatorPositions
 	{
-		// Token: 0x0600A77B RID: 42875 RVA: 0x003E68D4 File Offset: 0x003E4AD4
+		// Token: 0x0600A7B4 RID: 42932 RVA: 0x003E9050 File Offset: 0x003E7250
 		public SeparatorPositions(int _tmp)
 		{
 			this.TotalFound = 0;
@@ -2357,39 +2357,39 @@ public static class StringParsers
 			this.Sep4 = -1;
 		}
 
-		// Token: 0x04007C6F RID: 31855
+		// Token: 0x04007C93 RID: 31891
 		public int TotalFound;
 
-		// Token: 0x04007C70 RID: 31856
+		// Token: 0x04007C94 RID: 31892
 		public int Sep1;
 
-		// Token: 0x04007C71 RID: 31857
+		// Token: 0x04007C95 RID: 31893
 		public int Sep2;
 
-		// Token: 0x04007C72 RID: 31858
+		// Token: 0x04007C96 RID: 31894
 		public int Sep3;
 
-		// Token: 0x04007C73 RID: 31859
+		// Token: 0x04007C97 RID: 31895
 		public int Sep4;
 	}
 
-	// Token: 0x020014E6 RID: 5350
+	// Token: 0x020014EB RID: 5355
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum EFloatParseState
 	{
-		// Token: 0x04007C75 RID: 31861
+		// Token: 0x04007C99 RID: 31897
 		SignOrIntegralDigit,
-		// Token: 0x04007C76 RID: 31862
+		// Token: 0x04007C9A RID: 31898
 		IntegralDigit,
-		// Token: 0x04007C77 RID: 31863
+		// Token: 0x04007C9B RID: 31899
 		DecimalDigit,
-		// Token: 0x04007C78 RID: 31864
+		// Token: 0x04007C9C RID: 31900
 		ExponentialTest,
-		// Token: 0x04007C79 RID: 31865
+		// Token: 0x04007C9D RID: 31901
 		ExponentialSignOrDigit,
-		// Token: 0x04007C7A RID: 31866
+		// Token: 0x04007C9E RID: 31902
 		ExponentialDigit,
-		// Token: 0x04007C7B RID: 31867
+		// Token: 0x04007C9F RID: 31903
 		TrailingWs
 	}
 }

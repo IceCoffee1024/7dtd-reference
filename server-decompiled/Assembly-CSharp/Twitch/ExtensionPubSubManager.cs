@@ -8,16 +8,16 @@ using UnityEngine.Networking;
 
 namespace Twitch
 {
-	// Token: 0x02001846 RID: 6214
+	// Token: 0x02001856 RID: 6230
 	public class ExtensionPubSubManager
 	{
-		// Token: 0x0600C026 RID: 49190 RVA: 0x0046AD8C File Offset: 0x00468F8C
+		// Token: 0x0600C08C RID: 49292 RVA: 0x0046DE9C File Offset: 0x0046C09C
 		public void SetJWT(string jwt)
 		{
 			this.jwt = jwt;
 		}
 
-		// Token: 0x0600C027 RID: 49191 RVA: 0x0046AD98 File Offset: 0x00468F98
+		// Token: 0x0600C08D RID: 49293 RVA: 0x0046DEA8 File Offset: 0x0046C0A8
 		public void Update(bool updatedViewerConfig)
 		{
 			if (updatedViewerConfig)
@@ -27,7 +27,7 @@ namespace Twitch
 			this.SendUpdate();
 		}
 
-		// Token: 0x0600C028 RID: 49192 RVA: 0x0046ADC7 File Offset: 0x00468FC7
+		// Token: 0x0600C08E RID: 49294 RVA: 0x0046DED7 File Offset: 0x0046C0D7
 		public void PushUserBalance(ValueTuple<string, int> userBalance)
 		{
 			Log.Out(string.Format("Adding balance of {0} to user {1}", userBalance.Item2, userBalance.Item1));
@@ -35,20 +35,20 @@ namespace Twitch
 			this.UserBitBalances.Enqueue(userBalance);
 		}
 
-		// Token: 0x0600C029 RID: 49193 RVA: 0x0046AE05 File Offset: 0x00469005
+		// Token: 0x0600C08F RID: 49295 RVA: 0x0046DF15 File Offset: 0x0046C115
 		public void PushViewerChatState(string id, bool hasChatted)
 		{
 			this.viewerChatStateQueue.Enqueue(new ValueTuple<string, bool>(id, hasChatted));
 		}
 
-		// Token: 0x0600C02A RID: 49194 RVA: 0x0046AE19 File Offset: 0x00469019
+		// Token: 0x0600C090 RID: 49296 RVA: 0x0046DF29 File Offset: 0x0046C129
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void SendUpdate()
 		{
 			GameManager.Instance.StartCoroutine(this.UpdateViewers());
 		}
 
-		// Token: 0x0600C02B RID: 49195 RVA: 0x0046AE2C File Offset: 0x0046902C
+		// Token: 0x0600C091 RID: 49297 RVA: 0x0046DF3C File Offset: 0x0046C13C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator UpdateViewers()
 		{
@@ -111,7 +111,7 @@ namespace Twitch
 			yield break;
 		}
 
-		// Token: 0x0600C02C RID: 49196 RVA: 0x0046AE3C File Offset: 0x0046903C
+		// Token: 0x0600C092 RID: 49298 RVA: 0x0046DF4C File Offset: 0x0046C14C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string getStatus()
 		{
@@ -147,7 +147,7 @@ namespace Twitch
 			return "online";
 		}
 
-		// Token: 0x0600C02D RID: 49197 RVA: 0x0046AEFC File Offset: 0x004690FC
+		// Token: 0x0600C093 RID: 49299 RVA: 0x0046E00C File Offset: 0x0046C20C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int[] getActionCooldowns()
 		{
@@ -162,31 +162,31 @@ namespace Twitch
 			return array2;
 		}
 
-		// Token: 0x04008FCB RID: 36811
+		// Token: 0x0400902F RID: 36911
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static List<string> target = new List<string> { "broadcast" };
 
-		// Token: 0x04008FCC RID: 36812
+		// Token: 0x04009030 RID: 36912
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string jwt;
 
-		// Token: 0x04008FCD RID: 36813
+		// Token: 0x04009031 RID: 36913
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string updateSignature;
 
-		// Token: 0x04008FCE RID: 36814
+		// Token: 0x04009032 RID: 36914
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Queue<ValueTuple<string, int>> UserBitBalances = new Queue<ValueTuple<string, int>>();
 
-		// Token: 0x04008FCF RID: 36815
+		// Token: 0x04009033 RID: 36915
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Dictionary<string, int> bitBalancesByUser = new Dictionary<string, int>();
 
-		// Token: 0x04008FD0 RID: 36816
+		// Token: 0x04009034 RID: 36916
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Queue<ValueTuple<string, bool>> viewerChatStateQueue = new Queue<ValueTuple<string, bool>>();
 
-		// Token: 0x04008FD1 RID: 36817
+		// Token: 0x04009035 RID: 36917
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Dictionary<string, bool> chattersToSend = new Dictionary<string, bool>();
 	}

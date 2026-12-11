@@ -8,13 +8,13 @@ using UniLinq;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02001019 RID: 4121
+// Token: 0x0200101B RID: 4123
 [Preserve]
 public class XUiC_QuestTurnInRewardsWindow : XUiController
 {
-	// Token: 0x17000F44 RID: 3908
-	// (get) Token: 0x0600817A RID: 33146 RVA: 0x00313A2A File Offset: 0x00311C2A
-	// (set) Token: 0x0600817B RID: 33147 RVA: 0x00313A32 File Offset: 0x00311C32
+	// Token: 0x17000F47 RID: 3911
+	// (get) Token: 0x060081A0 RID: 33184 RVA: 0x00315296 File Offset: 0x00313496
+	// (set) Token: 0x060081A1 RID: 33185 RVA: 0x0031529E File Offset: 0x0031349E
 	public Quest CurrentQuest
 	{
 		get
@@ -30,14 +30,14 @@ public class XUiC_QuestTurnInRewardsWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000F45 RID: 3909
-	// (get) Token: 0x0600817C RID: 33148 RVA: 0x00313A63 File Offset: 0x00311C63
-	// (set) Token: 0x0600817D RID: 33149 RVA: 0x00313A6B File Offset: 0x00311C6B
+	// Token: 0x17000F48 RID: 3912
+	// (get) Token: 0x060081A2 RID: 33186 RVA: 0x003152CF File Offset: 0x003134CF
+	// (set) Token: 0x060081A3 RID: 33187 RVA: 0x003152D7 File Offset: 0x003134D7
 	public XUiC_ItemInfoWindow InfoWindow { get; set; }
 
-	// Token: 0x17000F46 RID: 3910
-	// (get) Token: 0x0600817E RID: 33150 RVA: 0x00313A74 File Offset: 0x00311C74
-	// (set) Token: 0x0600817F RID: 33151 RVA: 0x00313A7C File Offset: 0x00311C7C
+	// Token: 0x17000F49 RID: 3913
+	// (get) Token: 0x060081A4 RID: 33188 RVA: 0x003152E0 File Offset: 0x003134E0
+	// (set) Token: 0x060081A5 RID: 33189 RVA: 0x003152E8 File Offset: 0x003134E8
 	public XUiC_QuestTurnInEntry SelectedEntry
 	{
 		get
@@ -66,7 +66,7 @@ public class XUiC_QuestTurnInRewardsWindow : XUiController
 		}
 	}
 
-	// Token: 0x06008180 RID: 33152 RVA: 0x00313B0C File Offset: 0x00311D0C
+	// Token: 0x060081A6 RID: 33190 RVA: 0x00315378 File Offset: 0x00313578
 	public override void Init()
 	{
 		base.Init();
@@ -76,7 +76,7 @@ public class XUiC_QuestTurnInRewardsWindow : XUiController
 		((XUiV_Button)this.btnAccept.GetChildById("clickable").ViewComponent).Controller.OnPress += this.BtnAccept_OnPress;
 	}
 
-	// Token: 0x06008181 RID: 33153 RVA: 0x00313BA0 File Offset: 0x00311DA0
+	// Token: 0x060081A7 RID: 33191 RVA: 0x0031540C File Offset: 0x0031360C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnAccept_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -103,24 +103,27 @@ public class XUiC_QuestTurnInRewardsWindow : XUiController
 			}
 			if (this.CurrentQuest.CanTurnInQuest(list))
 			{
-				QuestRewardEventData questRewardEventData = new QuestRewardEventData();
-				questRewardEventData.ServerId = Helper.GetServerId();
-				questRewardEventData.SaveId = Helper.GetSaveId();
-				questRewardEventData.QuestRewardTimestamp = DateTime.UtcNow.ToString("O");
-				questRewardEventData.QuestInstanceId = this.currentQuest.QuestUniqueId;
-				questRewardEventData.QuestId = this.questClass.ID;
-				questRewardEventData.QuestName = Localization.Get(this.questClass.Properties.Values.GetValueOrDefault(QuestClass.PropNameKey), false, "english");
-				questRewardEventData.QuestGroup = this.questClass.Properties.Values.GetValueOrDefault(QuestClass.PropGroupNameKey);
-				questRewardEventData.QuestCategory = this.questClass.Properties.Values.GetValueOrDefault(QuestClass.PropCategory);
-				questRewardEventData.QuestTier = ((this.questClass.DifficultyTier != 0) ? new int?((int)this.questClass.DifficultyTier) : null);
-				questRewardEventData.Items = this.currentQuest.Rewards.Where<BaseReward>((BaseReward reward) => !reward.isChosenReward).Select<BaseReward, QuestRewardEventData.RewardData>(new Func<BaseReward, QuestRewardEventData.RewardData>(QuestRewardEventData.BaseRewardToRewardData));
-				questRewardEventData.AvailableRewards = from entry in this.entryList
-					where entry.Reward != null
-					select QuestRewardEventData.BaseRewardToRewardData(entry.Reward);
-				questRewardEventData.CountChoices = list.Count;
-				questRewardEventData.RewardsChosen = list.Select<BaseReward, QuestRewardEventData.RewardData>(new Func<BaseReward, QuestRewardEventData.RewardData>(QuestRewardEventData.BaseRewardToRewardData));
-				QuestRewardEventData questRewardEventData2 = questRewardEventData;
-				ServiceProvider.Instance.Get<IAnalyticsService>().LogEvent(questRewardEventData2);
+				if (!Helper.IsEditingOrPlaytesting())
+				{
+					QuestRewardEventData questRewardEventData = new QuestRewardEventData();
+					questRewardEventData.ServerId = Helper.GetServerId();
+					questRewardEventData.SaveId = Helper.GetSaveId();
+					questRewardEventData.QuestRewardTimestamp = DateTime.UtcNow.ToString("O");
+					questRewardEventData.QuestInstanceId = this.currentQuest.QuestUniqueId;
+					questRewardEventData.QuestId = this.questClass.ID;
+					questRewardEventData.QuestName = Localization.Get(this.questClass.Properties.Values.GetValueOrDefault(QuestClass.PropNameKey), false, "english");
+					questRewardEventData.QuestGroup = this.questClass.Properties.Values.GetValueOrDefault(QuestClass.PropGroupNameKey);
+					questRewardEventData.QuestCategory = this.questClass.Properties.Values.GetValueOrDefault(QuestClass.PropCategoryKey);
+					questRewardEventData.QuestTier = ((this.questClass.DifficultyTier != 0) ? new int?((int)this.questClass.DifficultyTier) : null);
+					questRewardEventData.Items = this.currentQuest.Rewards.Where<BaseReward>((BaseReward reward) => !reward.isChosenReward).Select<BaseReward, QuestRewardEventData.RewardData>(new Func<BaseReward, QuestRewardEventData.RewardData>(QuestRewardEventData.BaseRewardToRewardData)).ToArray<QuestRewardEventData.RewardData>();
+					questRewardEventData.AvailableRewards = (from entry in this.entryList
+						where entry.Reward != null
+						select QuestRewardEventData.BaseRewardToRewardData(entry.Reward)).ToArray<QuestRewardEventData.RewardData>();
+					questRewardEventData.CountChoices = list.Count;
+					questRewardEventData.RewardsChosen = list.Select<BaseReward, QuestRewardEventData.RewardData>(new Func<BaseReward, QuestRewardEventData.RewardData>(QuestRewardEventData.BaseRewardToRewardData)).ToArray<QuestRewardEventData.RewardData>();
+					QuestRewardEventData questRewardEventData2 = questRewardEventData;
+					ServiceProvider.Instance.Get<IAnalyticsService>().LogEvent(questRewardEventData2);
+				}
 				this.CurrentQuest.RefreshQuestCompletion(QuestClass.CompletionTypes.TurnIn, list, true, this.NPC);
 				(base.WindowGroup.Controller as XUiC_QuestTurnInWindowGroup).TryNextComplete();
 			}
@@ -134,7 +137,7 @@ public class XUiC_QuestTurnInRewardsWindow : XUiController
 		base.RefreshBindings();
 	}
 
-	// Token: 0x06008182 RID: 33154 RVA: 0x00313EDA File Offset: 0x003120DA
+	// Token: 0x060081A8 RID: 33192 RVA: 0x0031575F File Offset: 0x0031395F
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -142,7 +145,7 @@ public class XUiC_QuestTurnInRewardsWindow : XUiController
 		this.CurrentQuest = this.xui.Dialog.QuestTurnIn;
 	}
 
-	// Token: 0x06008183 RID: 33155 RVA: 0x00313F00 File Offset: 0x00312100
+	// Token: 0x060081A9 RID: 33193 RVA: 0x00315784 File Offset: 0x00313984
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetupOptions()
 	{
@@ -190,7 +193,7 @@ public class XUiC_QuestTurnInRewardsWindow : XUiController
 		}
 	}
 
-	// Token: 0x06008184 RID: 33156 RVA: 0x00314100 File Offset: 0x00312300
+	// Token: 0x060081AA RID: 33194 RVA: 0x00315984 File Offset: 0x00313B84
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TurnInEntryPressed(XUiController _sender, int _mouseButton)
 	{
@@ -202,7 +205,7 @@ public class XUiC_QuestTurnInRewardsWindow : XUiController
 		}
 	}
 
-	// Token: 0x06008185 RID: 33157 RVA: 0x00314124 File Offset: 0x00312324
+	// Token: 0x060081AB RID: 33195 RVA: 0x003159A8 File Offset: 0x00313BA8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleEntryPressed(XUiC_QuestTurnInEntry entry)
 	{
@@ -225,7 +228,7 @@ public class XUiC_QuestTurnInRewardsWindow : XUiController
 		}
 	}
 
-	// Token: 0x06008186 RID: 33158 RVA: 0x003141C0 File Offset: 0x003123C0
+	// Token: 0x060081AC RID: 33196 RVA: 0x00315A44 File Offset: 0x00313C44
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -477,7 +480,7 @@ public class XUiC_QuestTurnInRewardsWindow : XUiController
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x06008187 RID: 33159 RVA: 0x00314890 File Offset: 0x00312A90
+	// Token: 0x060081AD RID: 33197 RVA: 0x00316114 File Offset: 0x00314314
 	public override bool ParseAttribute(string name, string value)
 	{
 		bool flag = base.ParseAttribute(name, value);
@@ -514,66 +517,66 @@ public class XUiC_QuestTurnInRewardsWindow : XUiController
 		return flag;
 	}
 
-	// Token: 0x04006018 RID: 24600
+	// Token: 0x0400602D RID: 24621
 	[PublicizedFrom(EAccessModifier.Private)]
 	public QuestClass questClass;
 
-	// Token: 0x04006019 RID: 24601
+	// Token: 0x0400602E RID: 24622
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string xuiQuestDescriptionLabel;
 
-	// Token: 0x0400601A RID: 24602
+	// Token: 0x0400602F RID: 24623
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string rewardNumberFormat = "[DECEA3]{0}[-]";
 
-	// Token: 0x0400601B RID: 24603
+	// Token: 0x04006030 RID: 24624
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string rewardNumberBonusFormat = "[DECEA3]{0}[-] ([DECEA3]{1}[-] {2})";
 
-	// Token: 0x0400601C RID: 24604
+	// Token: 0x04006031 RID: 24625
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string rewardItemFormat = "[DECEA3]{0}[-] {1}";
 
-	// Token: 0x0400601D RID: 24605
+	// Token: 0x04006032 RID: 24626
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string rewardItemBonusFormat = "[DECEA3]{0}[-] {1} ([DECEA3]{2}[-] {3})";
 
-	// Token: 0x0400601E RID: 24606
+	// Token: 0x04006033 RID: 24627
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_QuestTurnInEntry[] entryList;
 
-	// Token: 0x0400601F RID: 24607
+	// Token: 0x04006034 RID: 24628
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Button acceptButton;
 
-	// Token: 0x04006020 RID: 24608
+	// Token: 0x04006035 RID: 24629
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<BaseReward> rewardList = new List<BaseReward>();
 
-	// Token: 0x04006021 RID: 24609
+	// Token: 0x04006036 RID: 24630
 	public EntityNPC NPC;
 
-	// Token: 0x04006022 RID: 24610
+	// Token: 0x04006037 RID: 24631
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int optionCount;
 
-	// Token: 0x04006023 RID: 24611
+	// Token: 0x04006038 RID: 24632
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Quest currentQuest;
 
-	// Token: 0x04006025 RID: 24613
+	// Token: 0x0400603A RID: 24634
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<XUiC_QuestTurnInEntry> selectedEntryList = new List<XUiC_QuestTurnInEntry>();
 
-	// Token: 0x04006026 RID: 24614
+	// Token: 0x0400603B RID: 24635
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_QuestTurnInEntry selectedEntry;
 
-	// Token: 0x04006027 RID: 24615
+	// Token: 0x0400603C RID: 24636
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController btnAccept;
 
-	// Token: 0x04006028 RID: 24616
+	// Token: 0x0400603D RID: 24637
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<string, string> questtitleFormatter = new CachedStringFormatter<string, string>((string _s, string _s1) => string.Format("{0} : {1}", _s, _s1));
 }

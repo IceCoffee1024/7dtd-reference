@@ -3,12 +3,12 @@ using System.Collections;
 using Platform;
 using UnityEngine;
 
-// Token: 0x02001181 RID: 4481
+// Token: 0x02001184 RID: 4484
 public class XUiV_Label : XUiV_LabelBase
 {
-	// Token: 0x170010EC RID: 4332
-	// (get) Token: 0x06008E15 RID: 36373 RVA: 0x0035D7CE File Offset: 0x0035B9CE
-	// (set) Token: 0x06008E16 RID: 36374 RVA: 0x0035D7D6 File Offset: 0x0035B9D6
+	// Token: 0x170010EF RID: 4335
+	// (get) Token: 0x06008E3E RID: 36414 RVA: 0x0035F2A6 File Offset: 0x0035D4A6
+	// (set) Token: 0x06008E3F RID: 36415 RVA: 0x0035F2AE File Offset: 0x0035D4AE
 	[XuiXmlAttribute("overflow", false)]
 	public UILabel.Overflow Overflow
 	{
@@ -23,9 +23,9 @@ public class XUiV_Label : XUiV_LabelBase
 		}
 	}
 
-	// Token: 0x170010ED RID: 4333
-	// (get) Token: 0x06008E17 RID: 36375 RVA: 0x0035D7E5 File Offset: 0x0035B9E5
-	// (set) Token: 0x06008E18 RID: 36376 RVA: 0x0035D7ED File Offset: 0x0035B9ED
+	// Token: 0x170010F0 RID: 4336
+	// (get) Token: 0x06008E40 RID: 36416 RVA: 0x0035F2BD File Offset: 0x0035D4BD
+	// (set) Token: 0x06008E41 RID: 36417 RVA: 0x0035F2C5 File Offset: 0x0035D4C5
 	[XuiXmlAttribute("overflow_height", false)]
 	public int OverflowHeight
 	{
@@ -40,9 +40,9 @@ public class XUiV_Label : XUiV_LabelBase
 		}
 	}
 
-	// Token: 0x170010EE RID: 4334
-	// (get) Token: 0x06008E19 RID: 36377 RVA: 0x0035D7FC File Offset: 0x0035B9FC
-	// (set) Token: 0x06008E1A RID: 36378 RVA: 0x0035D804 File Offset: 0x0035BA04
+	// Token: 0x170010F1 RID: 4337
+	// (get) Token: 0x06008E42 RID: 36418 RVA: 0x0035F2D4 File Offset: 0x0035D4D4
+	// (set) Token: 0x06008E43 RID: 36419 RVA: 0x0035F2DC File Offset: 0x0035D4DC
 	[XuiXmlAttribute("overflow_width", false)]
 	public int OverflowWidth
 	{
@@ -57,9 +57,9 @@ public class XUiV_Label : XUiV_LabelBase
 		}
 	}
 
-	// Token: 0x170010EF RID: 4335
-	// (get) Token: 0x06008E1B RID: 36379 RVA: 0x0035D813 File Offset: 0x0035BA13
-	// (set) Token: 0x06008E1C RID: 36380 RVA: 0x0035D81B File Offset: 0x0035BA1B
+	// Token: 0x170010F2 RID: 4338
+	// (get) Token: 0x06008E44 RID: 36420 RVA: 0x0035F2EB File Offset: 0x0035D4EB
+	// (set) Token: 0x06008E45 RID: 36421 RVA: 0x0035F2F3 File Offset: 0x0035D4F3
 	[XuiXmlAttribute("overflow_ellipsis", false)]
 	public bool OverflowEllipsis
 	{
@@ -74,9 +74,9 @@ public class XUiV_Label : XUiV_LabelBase
 		}
 	}
 
-	// Token: 0x170010F0 RID: 4336
-	// (get) Token: 0x06008E1D RID: 36381 RVA: 0x0035D82A File Offset: 0x0035BA2A
-	// (set) Token: 0x06008E1E RID: 36382 RVA: 0x0035D832 File Offset: 0x0035BA32
+	// Token: 0x170010F3 RID: 4339
+	// (get) Token: 0x06008E46 RID: 36422 RVA: 0x0035F302 File Offset: 0x0035D502
+	// (set) Token: 0x06008E47 RID: 36423 RVA: 0x0035F30A File Offset: 0x0035D50A
 	[XuiXmlAttribute("parse_actions", false)]
 	public bool ParseActions
 	{
@@ -95,9 +95,9 @@ public class XUiV_Label : XUiV_LabelBase
 		}
 	}
 
-	// Token: 0x170010F1 RID: 4337
-	// (get) Token: 0x06008E1F RID: 36383 RVA: 0x0035D84B File Offset: 0x0035BA4B
-	// (set) Token: 0x06008E20 RID: 36384 RVA: 0x0035D853 File Offset: 0x0035BA53
+	// Token: 0x170010F4 RID: 4340
+	// (get) Token: 0x06008E48 RID: 36424 RVA: 0x0035F323 File Offset: 0x0035D523
+	// (set) Token: 0x06008E49 RID: 36425 RVA: 0x0035F32B File Offset: 0x0035D52B
 	[XuiXmlAttribute("actions_default_format", false)]
 	public string ActionsDefaultFormat
 	{
@@ -116,9 +116,9 @@ public class XUiV_Label : XUiV_LabelBase
 		}
 	}
 
-	// Token: 0x170010F2 RID: 4338
-	// (get) Token: 0x06008E21 RID: 36385 RVA: 0x0035D871 File Offset: 0x0035BA71
-	// (set) Token: 0x06008E22 RID: 36386 RVA: 0x0035D879 File Offset: 0x0035BA79
+	// Token: 0x170010F5 RID: 4341
+	// (get) Token: 0x06008E4A RID: 36426 RVA: 0x0035F349 File Offset: 0x0035D549
+	// (set) Token: 0x06008E4B RID: 36427 RVA: 0x0035F351 File Offset: 0x0035D551
 	[XuiXmlAttribute("force_input_style", false)]
 	public XUiUtils.ForceLabelInputStyle ForceInputStyle
 	{
@@ -137,9 +137,9 @@ public class XUiV_Label : XUiV_LabelBase
 		}
 	}
 
-	// Token: 0x170010F3 RID: 4339
-	// (get) Token: 0x06008E23 RID: 36387 RVA: 0x0035D892 File Offset: 0x0035BA92
-	// (set) Token: 0x06008E24 RID: 36388 RVA: 0x0035D89C File Offset: 0x0035BA9C
+	// Token: 0x170010F6 RID: 4342
+	// (get) Token: 0x06008E4C RID: 36428 RVA: 0x0035F36A File Offset: 0x0035D56A
+	// (set) Token: 0x06008E4D RID: 36429 RVA: 0x0035F374 File Offset: 0x0035D574
 	[XuiXmlAttribute("text", false)]
 	public string Text
 	{
@@ -164,9 +164,9 @@ public class XUiV_Label : XUiV_LabelBase
 		}
 	}
 
-	// Token: 0x170010F4 RID: 4340
-	// (get) Token: 0x06008E25 RID: 36389 RVA: 0x0035D8EB File Offset: 0x0035BAEB
-	// (set) Token: 0x06008E26 RID: 36390 RVA: 0x0035D8F3 File Offset: 0x0035BAF3
+	// Token: 0x170010F7 RID: 4343
+	// (get) Token: 0x06008E4E RID: 36430 RVA: 0x0035F3C3 File Offset: 0x0035D5C3
+	// (set) Token: 0x06008E4F RID: 36431 RVA: 0x0035F3CB File Offset: 0x0035D5CB
 	[XuiXmlAttribute("max_line_count", false)]
 	public int MaxLineCount
 	{
@@ -185,9 +185,9 @@ public class XUiV_Label : XUiV_LabelBase
 		}
 	}
 
-	// Token: 0x170010F5 RID: 4341
-	// (get) Token: 0x06008E27 RID: 36391 RVA: 0x0035D90C File Offset: 0x0035BB0C
-	// (set) Token: 0x06008E28 RID: 36392 RVA: 0x0035D914 File Offset: 0x0035BB14
+	// Token: 0x170010F8 RID: 4344
+	// (get) Token: 0x06008E50 RID: 36432 RVA: 0x0035F3E4 File Offset: 0x0035D5E4
+	// (set) Token: 0x06008E51 RID: 36433 RVA: 0x0035F3EC File Offset: 0x0035D5EC
 	[XuiXmlAttribute("use_ellipsis_animator", false)]
 	public bool UseEllipsisAnimator
 	{
@@ -206,13 +206,13 @@ public class XUiV_Label : XUiV_LabelBase
 		}
 	}
 
-	// Token: 0x06008E29 RID: 36393 RVA: 0x0035D92D File Offset: 0x0035BB2D
+	// Token: 0x06008E52 RID: 36434 RVA: 0x0035F405 File Offset: 0x0035D605
 	public XUiV_Label(XUi _xui, string _id)
 		: base(_xui, _id)
 	{
 	}
 
-	// Token: 0x06008E2A RID: 36394 RVA: 0x0035D944 File Offset: 0x0035BB44
+	// Token: 0x06008E53 RID: 36435 RVA: 0x0035F41C File Offset: 0x0035D61C
 	public override void InitView()
 	{
 		base.InitView();
@@ -230,14 +230,14 @@ public class XUiV_Label : XUiV_LabelBase
 		PlatformManager.NativePlatform.Input.OnLastInputStyleChanged += this.OnLastInputStyleChanged;
 	}
 
-	// Token: 0x06008E2B RID: 36395 RVA: 0x0035D9C6 File Offset: 0x0035BBC6
+	// Token: 0x06008E54 RID: 36436 RVA: 0x0035F49E File Offset: 0x0035D69E
 	public override void SetDefaults(XUiController _parent)
 	{
 		base.SetDefaults(_parent);
 		this.overflow = UILabel.Overflow.ShrinkContent;
 	}
 
-	// Token: 0x06008E2C RID: 36396 RVA: 0x0035D9D6 File Offset: 0x0035BBD6
+	// Token: 0x06008E55 RID: 36437 RVA: 0x0035F4AE File Offset: 0x0035D6AE
 	public override void Cleanup()
 	{
 		base.Cleanup();
@@ -248,7 +248,7 @@ public class XUiV_Label : XUiV_LabelBase
 		}
 	}
 
-	// Token: 0x06008E2D RID: 36397 RVA: 0x0035DA0C File Offset: 0x0035BC0C
+	// Token: 0x06008E56 RID: 36438 RVA: 0x0035F4E4 File Offset: 0x0035D6E4
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -260,8 +260,8 @@ public class XUiV_Label : XUiV_LabelBase
 		textEllipsisAnimator.GetNextAnimatedString(_dt);
 	}
 
-	// Token: 0x170010F6 RID: 4342
-	// (get) Token: 0x06008E2E RID: 36398 RVA: 0x0035DA26 File Offset: 0x0035BC26
+	// Token: 0x170010F9 RID: 4345
+	// (get) Token: 0x06008E57 RID: 36439 RVA: 0x0035F4FE File Offset: 0x0035D6FE
 	public override bool anchorsKeepSize
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -271,7 +271,7 @@ public class XUiV_Label : XUiV_LabelBase
 		}
 	}
 
-	// Token: 0x06008E2F RID: 36399 RVA: 0x0035DA3C File Offset: 0x0035BC3C
+	// Token: 0x06008E58 RID: 36440 RVA: 0x0035F514 File Offset: 0x0035D714
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void updateData()
 	{
@@ -288,7 +288,7 @@ public class XUiV_Label : XUiV_LabelBase
 		base.updateData();
 	}
 
-	// Token: 0x06008E30 RID: 36400 RVA: 0x0035DACA File Offset: 0x0035BCCA
+	// Token: 0x06008E59 RID: 36441 RVA: 0x0035F5A2 File Offset: 0x0035D7A2
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnLastInputStyleChanged(PlayerInputManager.InputStyle _obj)
 	{
@@ -298,7 +298,7 @@ public class XUiV_Label : XUiV_LabelBase
 		}
 	}
 
-	// Token: 0x06008E31 RID: 36401 RVA: 0x0035DAE2 File Offset: 0x0035BCE2
+	// Token: 0x06008E5A RID: 36442 RVA: 0x0035F5BA File Offset: 0x0035D7BA
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getFormattedText(string _text)
 	{
@@ -310,7 +310,7 @@ public class XUiV_Label : XUiV_LabelBase
 		return _text;
 	}
 
-	// Token: 0x06008E32 RID: 36402 RVA: 0x0035DB16 File Offset: 0x0035BD16
+	// Token: 0x06008E5B RID: 36443 RVA: 0x0035F5EE File Offset: 0x0035D7EE
 	public void SetTextImmediately(string _text)
 	{
 		this.text = _text ?? "";
@@ -321,14 +321,14 @@ public class XUiV_Label : XUiV_LabelBase
 		this.label.text = this.getFormattedText(this.text);
 	}
 
-	// Token: 0x06008E33 RID: 36403 RVA: 0x0035DB4E File Offset: 0x0035BD4E
+	// Token: 0x06008E5C RID: 36444 RVA: 0x0035F626 File Offset: 0x0035D826
 	public void ForceTextUpdate()
 	{
 		this.bUpdateText = true;
 		base.SetDirty();
 	}
 
-	// Token: 0x06008E34 RID: 36404 RVA: 0x0035DB5D File Offset: 0x0035BD5D
+	// Token: 0x06008E5D RID: 36445 RVA: 0x0035F635 File Offset: 0x0035D835
 	[XuiXmlAttribute("text_key", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void attributeTextKey(string _value)
@@ -339,7 +339,7 @@ public class XUiV_Label : XUiV_LabelBase
 		}
 	}
 
-	// Token: 0x06008E35 RID: 36405 RVA: 0x0035DB78 File Offset: 0x0035BD78
+	// Token: 0x06008E5E RID: 36446 RVA: 0x0035F650 File Offset: 0x0035D850
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -349,7 +349,7 @@ public class XUiV_Label : XUiV_LabelBase
 		}
 	}
 
-	// Token: 0x06008E36 RID: 36406 RVA: 0x0035DBC8 File Offset: 0x0035BDC8
+	// Token: 0x06008E5F RID: 36447 RVA: 0x0035F6A0 File Offset: 0x0035D8A0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator markLabelChanged()
 	{
@@ -363,59 +363,59 @@ public class XUiV_Label : XUiV_LabelBase
 		yield break;
 	}
 
-	// Token: 0x04006897 RID: 26775
+	// Token: 0x040068AD RID: 26797
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public UILabel.Overflow overflow;
 
-	// Token: 0x04006898 RID: 26776
+	// Token: 0x040068AE RID: 26798
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int overflowHeight;
 
-	// Token: 0x04006899 RID: 26777
+	// Token: 0x040068AF RID: 26799
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int overflowWidth;
 
-	// Token: 0x0400689A RID: 26778
+	// Token: 0x040068B0 RID: 26800
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool overflowEllipsis;
 
-	// Token: 0x0400689B RID: 26779
+	// Token: 0x040068B1 RID: 26801
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string text = "";
 
-	// Token: 0x0400689C RID: 26780
+	// Token: 0x040068B2 RID: 26802
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int maxLineCount;
 
-	// Token: 0x0400689D RID: 26781
+	// Token: 0x040068B3 RID: 26803
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool parseActions;
 
-	// Token: 0x0400689E RID: 26782
+	// Token: 0x040068B4 RID: 26804
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string actionsDefaultFormat;
 
-	// Token: 0x0400689F RID: 26783
+	// Token: 0x040068B5 RID: 26805
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool currentTextHasActions;
 
-	// Token: 0x040068A0 RID: 26784
+	// Token: 0x040068B6 RID: 26806
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiUtils.ForceLabelInputStyle forceInputStyle;
 
-	// Token: 0x040068A1 RID: 26785
+	// Token: 0x040068B7 RID: 26807
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool bUpdateText;
 
-	// Token: 0x040068A2 RID: 26786
+	// Token: 0x040068B8 RID: 26808
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool useEllipsisAnimator;
 
-	// Token: 0x040068A3 RID: 26787
+	// Token: 0x040068B9 RID: 26809
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TextEllipsisAnimator ellipsisAnimator;
 
-	// Token: 0x040068A4 RID: 26788
+	// Token: 0x040068BA RID: 26810
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly WaitForSecondsRealtime markChangedDelay = new WaitForSecondsRealtime(0.01f);
 }

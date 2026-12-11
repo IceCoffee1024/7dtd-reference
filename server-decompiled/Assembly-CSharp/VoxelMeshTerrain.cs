@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
-// Token: 0x02000C03 RID: 3075
+// Token: 0x02000C04 RID: 3076
 public class VoxelMeshTerrain : VoxelMesh
 {
-	// Token: 0x06005C1A RID: 23578 RVA: 0x0023EB30 File Offset: 0x0023CD30
+	// Token: 0x06005C3A RID: 23610 RVA: 0x0023FE50 File Offset: 0x0023E050
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitStatic()
 	{
@@ -33,7 +33,7 @@ public class VoxelMeshTerrain : VoxelMesh
 		VoxelMeshTerrain.isInitStatic = true;
 	}
 
-	// Token: 0x06005C1B RID: 23579 RVA: 0x0023ECA0 File Offset: 0x0023CEA0
+	// Token: 0x06005C3B RID: 23611 RVA: 0x0023FFC0 File Offset: 0x0023E1C0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void InitMicroSplat()
 	{
@@ -44,7 +44,7 @@ public class VoxelMeshTerrain : VoxelMesh
 		VoxelMeshTerrain.msProcParamTex = VoxelMeshTerrain.msProcData.GetParamTexture();
 	}
 
-	// Token: 0x06005C1C RID: 23580 RVA: 0x0023ED18 File Offset: 0x0023CF18
+	// Token: 0x06005C3C RID: 23612 RVA: 0x00240038 File Offset: 0x0023E238
 	public VoxelMeshTerrain(int _meshIndex, int _minSize = 500)
 		: base(_meshIndex, _minSize, VoxelMesh.CreateFlags.Default)
 	{
@@ -52,28 +52,28 @@ public class VoxelMeshTerrain : VoxelMesh
 		this.m_Uvs4 = new ArrayListMP<Vector2>(MemoryPools.poolVector2, _minSize);
 	}
 
-	// Token: 0x06005C1D RID: 23581 RVA: 0x0023ED67 File Offset: 0x0023CF67
+	// Token: 0x06005C3D RID: 23613 RVA: 0x00240087 File Offset: 0x0023E287
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static int EncodeTexIds(int _mainTexId, int _sideTexId)
 	{
 		return (_mainTexId << 16) | _sideTexId;
 	}
 
-	// Token: 0x06005C1E RID: 23582 RVA: 0x00234A66 File Offset: 0x00232C66
+	// Token: 0x06005C3E RID: 23614 RVA: 0x00235D5A File Offset: 0x00233F5A
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static int DecodeMainTexId(int _fullTexId)
 	{
 		return _fullTexId >> 16;
 	}
 
-	// Token: 0x06005C1F RID: 23583 RVA: 0x0004312A File Offset: 0x0004132A
+	// Token: 0x06005C3F RID: 23615 RVA: 0x000430C2 File Offset: 0x000412C2
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static int DecodeSideTexId(int _fullTexId)
 	{
 		return _fullTexId & 65535;
 	}
 
-	// Token: 0x06005C20 RID: 23584 RVA: 0x0023ED70 File Offset: 0x0023CF70
+	// Token: 0x06005C40 RID: 23616 RVA: 0x00240090 File Offset: 0x0023E290
 	public override Color[] UpdateColors(byte _suncolor, byte _blockcolor)
 	{
 		float num = (float)_suncolor / 15f;
@@ -88,7 +88,7 @@ public class VoxelMeshTerrain : VoxelMesh
 		return this.m_ColorVertices.ToArray();
 	}
 
-	// Token: 0x06005C21 RID: 23585 RVA: 0x0023EDDC File Offset: 0x0023CFDC
+	// Token: 0x06005C41 RID: 23617 RVA: 0x002400FC File Offset: 0x0023E2FC
 	public override void GetColorForTextureId(int _subMeshIdx, ref Transvoxel.BuildVertex _data)
 	{
 		if (!World.IsSplatMapAvailable || this.IsPreviewVoxelMesh)
@@ -100,7 +100,7 @@ public class VoxelMeshTerrain : VoxelMesh
 		this.GetColorForTexId(ref _data);
 	}
 
-	// Token: 0x06005C22 RID: 23586 RVA: 0x0023EE48 File Offset: 0x0023D048
+	// Token: 0x06005C42 RID: 23618 RVA: 0x00240168 File Offset: 0x0023E368
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void GetColorForTexId(ref Transvoxel.BuildVertex _data)
 	{
@@ -208,7 +208,7 @@ public class VoxelMeshTerrain : VoxelMesh
 		_data.color = VoxelMeshTerrain.cColSplatMap;
 	}
 
-	// Token: 0x06005C23 RID: 23587 RVA: 0x0023F074 File Offset: 0x0023D274
+	// Token: 0x06005C43 RID: 23619 RVA: 0x00240394 File Offset: 0x0023E594
 	public override int FindOrCreateSubMesh(int _t0, int _t1, int _t2)
 	{
 		this.texIds[0] = _t0;
@@ -234,7 +234,7 @@ public class VoxelMeshTerrain : VoxelMesh
 		return this.submeshes.Count - 1;
 	}
 
-	// Token: 0x06005C24 RID: 23588 RVA: 0x0023F150 File Offset: 0x0023D350
+	// Token: 0x06005C44 RID: 23620 RVA: 0x00240470 File Offset: 0x0023E670
 	public override void AddIndices(int _i0, int _i1, int _i2, int _submesh)
 	{
 		ArrayListMP<int> triangles = this.submeshes[_submesh].triangles;
@@ -244,14 +244,14 @@ public class VoxelMeshTerrain : VoxelMesh
 		triangles.Items[num + 2] = _i2;
 	}
 
-	// Token: 0x06005C25 RID: 23589 RVA: 0x0023F195 File Offset: 0x0023D395
+	// Token: 0x06005C45 RID: 23621 RVA: 0x002404B5 File Offset: 0x0023E6B5
 	public override void ClearMesh()
 	{
 		base.ClearMesh();
 		this.submeshes.Clear();
 	}
 
-	// Token: 0x06005C26 RID: 23590 RVA: 0x0023F1A8 File Offset: 0x0023D3A8
+	// Token: 0x06005C46 RID: 23622 RVA: 0x002404C8 File Offset: 0x0023E6C8
 	public override void Finished()
 	{
 		this.m_Triangles = 0;
@@ -261,7 +261,7 @@ public class VoxelMeshTerrain : VoxelMesh
 		}
 	}
 
-	// Token: 0x06005C27 RID: 23591 RVA: 0x0023F1F8 File Offset: 0x0023D3F8
+	// Token: 0x06005C47 RID: 23623 RVA: 0x00240518 File Offset: 0x0023E718
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ConfigureTerrainMaterial(Material mat, ChunkProviderGenerateWorldFromRaw cpr)
 	{
@@ -289,7 +289,7 @@ public class VoxelMeshTerrain : VoxelMesh
 		mat.SetVector("_WorldDim", new Vector4((float)worldSize.x, (float)worldSize.y));
 	}
 
-	// Token: 0x06005C28 RID: 23592 RVA: 0x0023F310 File Offset: 0x0023D510
+	// Token: 0x06005C48 RID: 23624 RVA: 0x00240630 File Offset: 0x0023E830
 	public void ApplyMaterials(MeshRenderer _mr, TextureAtlasTerrain _ta, float _tilingFac, bool _bDistant = false)
 	{
 		if (!VoxelMeshTerrain.isInitStatic)
@@ -379,7 +379,7 @@ public class VoxelMeshTerrain : VoxelMesh
 		_mr.sharedMaterials = array2;
 	}
 
-	// Token: 0x06005C29 RID: 23593 RVA: 0x0023F744 File Offset: 0x0023D944
+	// Token: 0x06005C49 RID: 23625 RVA: 0x00240A64 File Offset: 0x0023EC64
 	public override int CopyToMesh(MeshFilter _mf, MeshRenderer _mr, int _lodLevel, Action _onCopyComplete = null)
 	{
 		Mesh mesh = _mf.sharedMesh;
@@ -410,21 +410,23 @@ public class VoxelMeshTerrain : VoxelMesh
 		this.ApplyMaterials(_mr, textureAtlasTerrain, 1f, false);
 		if (count != this.m_ColorVertices.Count)
 		{
-			Log.Error("ERROR: VMT.mesh[{2}].Vertices.Count ({0}) != VMT.mesh[{2}].ColorSides.Count ({1})", new object[]
+			Log.Error(string.Format("ERROR: VMT.mesh[{0}].Vertices.Count ({1}) != VMT.mesh[{2}].ColorSides.Count ({3})", new object[]
 			{
+				this.meshIndex,
 				count,
-				this.m_ColorVertices.Count,
-				this.meshIndex
-			});
+				this.meshIndex,
+				this.m_ColorVertices.Count
+			}));
 		}
 		if (count != this.m_Uvs.Count)
 		{
-			Log.Error("ERROR: VMT.mesh[{2}].Vertices.Count ({0}) != VMT.mesh[{2}].Uvs.Count ({1})", new object[]
+			Log.Error(string.Format("ERROR: VMT.mesh[{0}].Vertices.Count ({1}) != VMT.mesh[{2}].Uvs.Count ({3})", new object[]
 			{
+				this.meshIndex,
 				count,
-				this.m_Uvs.Count,
-				this.meshIndex
-			});
+				this.meshIndex,
+				this.m_Uvs.Count
+			}));
 		}
 		MeshUnsafeCopyHelper.CopyVertices(this.m_Vertices, mesh);
 		MeshUnsafeCopyHelper.CopyUV(this.m_Uvs, mesh);
@@ -454,12 +456,7 @@ public class VoxelMeshTerrain : VoxelMesh
 		{
 			if (count != this.m_Normals.Count)
 			{
-				Log.Error("ERROR: Vertices.Count ({0}) != Normals.Count ({1})", new object[]
-				{
-					count,
-					this.m_Normals.Count,
-					this.CurTriangleIndex
-				});
+				Log.Error(string.Format("ERROR: Vertices.Count ({0}) != Normals.Count ({1}) CurIndex = {2}", count, this.m_Normals.Count, this.CurTriangleIndex));
 			}
 			MeshUnsafeCopyHelper.CopyNormals(this.m_Normals, mesh);
 		}
@@ -474,7 +471,7 @@ public class VoxelMeshTerrain : VoxelMesh
 		return this.m_Triangles;
 	}
 
-	// Token: 0x06005C2A RID: 23594 RVA: 0x0023F9AC File Offset: 0x0023DBAC
+	// Token: 0x06005C4A RID: 23626 RVA: 0x00240CE8 File Offset: 0x0023EEE8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string MakeTransformPathName(Transform _t, int _parentMax = 1)
 	{
@@ -491,7 +488,7 @@ public class VoxelMeshTerrain : VoxelMesh
 		return text;
 	}
 
-	// Token: 0x06005C2B RID: 23595 RVA: 0x0023F9F0 File Offset: 0x0023DBF0
+	// Token: 0x06005C4B RID: 23627 RVA: 0x00240D2C File Offset: 0x0023EF2C
 	public override int CopyToColliders(MeshCollider _meshCollider, out Mesh mesh)
 	{
 		if (this.m_Vertices.Count == 0)
@@ -512,105 +509,105 @@ public class VoxelMeshTerrain : VoxelMesh
 		return num;
 	}
 
-	// Token: 0x040047D1 RID: 18385
+	// Token: 0x040047E2 RID: 18402
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool isInitStatic;
 
-	// Token: 0x040047D2 RID: 18386
+	// Token: 0x040047E3 RID: 18403
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int[] mainTexPropertyIds;
 
-	// Token: 0x040047D3 RID: 18387
+	// Token: 0x040047E4 RID: 18404
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string[] mainTexPropertyNames;
 
-	// Token: 0x040047D4 RID: 18388
+	// Token: 0x040047E5 RID: 18405
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int[] bumpMapPropertyIds;
 
-	// Token: 0x040047D5 RID: 18389
+	// Token: 0x040047E6 RID: 18406
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string[] bumpMapPropertyNames;
 
-	// Token: 0x040047D6 RID: 18390
+	// Token: 0x040047E7 RID: 18407
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int[] sideTexPropertyIds;
 
-	// Token: 0x040047D7 RID: 18391
+	// Token: 0x040047E8 RID: 18408
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string[] sideTexPropertyNames;
 
-	// Token: 0x040047D8 RID: 18392
+	// Token: 0x040047E9 RID: 18409
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int[] sideBumpMapPropertyIds;
 
-	// Token: 0x040047D9 RID: 18393
+	// Token: 0x040047EA RID: 18410
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string[] sideBumpMapPropertyNames;
 
-	// Token: 0x040047DA RID: 18394
+	// Token: 0x040047EB RID: 18411
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static MicroSplatPropData msPropData;
 
-	// Token: 0x040047DB RID: 18395
+	// Token: 0x040047EC RID: 18412
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Texture2D msPropTex;
 
-	// Token: 0x040047DC RID: 18396
+	// Token: 0x040047ED RID: 18413
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static MicroSplatProceduralTextureConfig msProcData;
 
-	// Token: 0x040047DD RID: 18397
+	// Token: 0x040047EE RID: 18414
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Texture2D msProcCurveTex;
 
-	// Token: 0x040047DE RID: 18398
+	// Token: 0x040047EF RID: 18415
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Texture2D msProcParamTex;
 
-	// Token: 0x040047DF RID: 18399
+	// Token: 0x040047F0 RID: 18416
 	public bool IsPreviewVoxelMesh;
 
-	// Token: 0x040047E0 RID: 18400
+	// Token: 0x040047F1 RID: 18417
 	public List<TerrainSubMesh> submeshes = new List<TerrainSubMesh>();
 
-	// Token: 0x040047E1 RID: 18401
+	// Token: 0x040047F2 RID: 18418
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Color cColSplatMap = new Color(0f, 0f, 0f, 0f);
 
-	// Token: 0x040047E2 RID: 18402
+	// Token: 0x040047F3 RID: 18419
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Color cColUnderTerrain4to10 = new Color(0f, 0f, 0f, 1f);
 
-	// Token: 0x040047E3 RID: 18403
+	// Token: 0x040047F4 RID: 18420
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Color cColDirt = new Color(1f, 0f, 0f, 1f);
 
-	// Token: 0x040047E4 RID: 18404
+	// Token: 0x040047F5 RID: 18421
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Color cColGravel = new Color(0f, 1f, 0f, 1f);
 
-	// Token: 0x040047E5 RID: 18405
+	// Token: 0x040047F6 RID: 18422
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Color cColCoal = new Color(0f, 0f, 1f, 1f);
 
-	// Token: 0x040047E6 RID: 18406
+	// Token: 0x040047F7 RID: 18423
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Color cColAsphalt = new Color(0f, 0f, 0f, 0.8f);
 
-	// Token: 0x040047E7 RID: 18407
+	// Token: 0x040047F8 RID: 18424
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Vector2 cUvEmpty = Vector2.zero;
 
-	// Token: 0x040047E8 RID: 18408
+	// Token: 0x040047F9 RID: 18425
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Vector2 cUvUnderTerrain1_0 = new Vector2(1f, 0f);
 
-	// Token: 0x040047E9 RID: 18409
+	// Token: 0x040047FA RID: 18426
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Vector2 cUvUnderTerrain0_1 = new Vector2(0f, 1f);
 
-	// Token: 0x040047EA RID: 18410
+	// Token: 0x040047FB RID: 18427
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int[] texIds = new int[3];
 }

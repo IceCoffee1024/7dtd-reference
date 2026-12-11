@@ -5,10 +5,10 @@ using Unity.XGamingRuntime.Interop;
 
 namespace Platform.XBL.Save
 {
-	// Token: 0x02001CAD RID: 7341
+	// Token: 0x02001CC1 RID: 7361
 	public sealed class SizeTracker : IDisposable
 	{
-		// Token: 0x0600D93A RID: 55610 RVA: 0x004DD0B6 File Offset: 0x004DB2B6
+		// Token: 0x0600D9B6 RID: 55734 RVA: 0x004E08D2 File Offset: 0x004DEAD2
 		[Conditional("DEBUG_SAVE_DATA_MANAGER")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void LogTrace(string text)
@@ -16,7 +16,7 @@ namespace Platform.XBL.Save
 			Log.Out("[XBL: SizeTracker] " + text);
 		}
 
-		// Token: 0x0600D93B RID: 55611 RVA: 0x004DD0C8 File Offset: 0x004DB2C8
+		// Token: 0x0600D9B7 RID: 55735 RVA: 0x004E08E4 File Offset: 0x004DEAE4
 		public SizeTracker(long max, long used, SizeTrackerGetRemainingQuotaAsync getRemainingQuotaAsync, bool shouldUpdateSizesOnEstimate)
 		{
 			this.m_maxBytes = max;
@@ -25,7 +25,7 @@ namespace Platform.XBL.Save
 			this.m_sizes = new SaveDataSizes(max, max - used);
 		}
 
-		// Token: 0x0600D93C RID: 55612 RVA: 0x004DD100 File Offset: 0x004DB300
+		// Token: 0x0600D9B8 RID: 55736 RVA: 0x004E091C File Offset: 0x004DEB1C
 		public void Dispose()
 		{
 			object @lock = this.m_lock;
@@ -35,8 +35,8 @@ namespace Platform.XBL.Save
 			}
 		}
 
-		// Token: 0x17001B83 RID: 7043
-		// (get) Token: 0x0600D93D RID: 55613 RVA: 0x004DD144 File Offset: 0x004DB344
+		// Token: 0x17001B9B RID: 7067
+		// (get) Token: 0x0600D9B9 RID: 55737 RVA: 0x004E0960 File Offset: 0x004DEB60
 		public SaveDataSizes Sizes
 		{
 			get
@@ -51,7 +51,7 @@ namespace Platform.XBL.Save
 			}
 		}
 
-		// Token: 0x0600D93E RID: 55614 RVA: 0x004DD188 File Offset: 0x004DB388
+		// Token: 0x0600D9BA RID: 55738 RVA: 0x004E09A4 File Offset: 0x004DEBA4
 		public void UpdateUsedEstimate(long deltaUsed)
 		{
 			object @lock = this.m_lock;
@@ -69,7 +69,7 @@ namespace Platform.XBL.Save
 			}
 		}
 
-		// Token: 0x0600D93F RID: 55615 RVA: 0x004DD204 File Offset: 0x004DB404
+		// Token: 0x0600D9BB RID: 55739 RVA: 0x004E0A20 File Offset: 0x004DEC20
 		public void RefreshSync()
 		{
 			if (this.m_disposed)
@@ -84,7 +84,7 @@ namespace Platform.XBL.Save
 			}
 		}
 
-		// Token: 0x0600D940 RID: 55616 RVA: 0x004DD254 File Offset: 0x004DB454
+		// Token: 0x0600D9BC RID: 55740 RVA: 0x004E0A70 File Offset: 0x004DEC70
 		public void RefreshAsync()
 		{
 			object @lock = this.m_lock;
@@ -106,7 +106,7 @@ namespace Platform.XBL.Save
 			}
 		}
 
-		// Token: 0x0600D941 RID: 55617 RVA: 0x004DD2E0 File Offset: 0x004DB4E0
+		// Token: 0x0600D9BD RID: 55741 RVA: 0x004E0AFC File Offset: 0x004DECFC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void XGameSaveGetRemainingQuotaAsyncCompleted(int hrXGameSaveGetRemainingQuota, long remaining)
 		{
@@ -140,39 +140,39 @@ namespace Platform.XBL.Save
 			Interlocked.Increment(ref this.m_refreshCount);
 		}
 
-		// Token: 0x0400A533 RID: 42291
+		// Token: 0x0400A5A6 RID: 42406
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int DefaultMaxSaveDataBytes = 1073741824;
 
-		// Token: 0x0400A534 RID: 42292
+		// Token: 0x0400A5A7 RID: 42407
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly long m_maxBytes;
 
-		// Token: 0x0400A535 RID: 42293
+		// Token: 0x0400A5A8 RID: 42408
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly SizeTrackerGetRemainingQuotaAsync m_getRemainingQuotaAsync;
 
-		// Token: 0x0400A536 RID: 42294
+		// Token: 0x0400A5A9 RID: 42409
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly bool m_shouldUpdateSizesOnEstimate;
 
-		// Token: 0x0400A537 RID: 42295
+		// Token: 0x0400A5AA RID: 42410
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool m_disposed;
 
-		// Token: 0x0400A538 RID: 42296
+		// Token: 0x0400A5AB RID: 42411
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly object m_lock = new object();
 
-		// Token: 0x0400A539 RID: 42297
+		// Token: 0x0400A5AC RID: 42412
 		[PublicizedFrom(EAccessModifier.Private)]
 		public long m_refreshCount;
 
-		// Token: 0x0400A53A RID: 42298
+		// Token: 0x0400A5AD RID: 42413
 		[PublicizedFrom(EAccessModifier.Private)]
 		public long m_refreshCountExpected;
 
-		// Token: 0x0400A53B RID: 42299
+		// Token: 0x0400A5AE RID: 42414
 		[PublicizedFrom(EAccessModifier.Private)]
 		public SaveDataSizes m_sizes;
 	}

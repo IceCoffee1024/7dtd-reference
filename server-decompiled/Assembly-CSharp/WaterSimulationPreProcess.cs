@@ -6,11 +6,11 @@ using Unity.Jobs;
 using Unity.Mathematics;
 using UnityEngine;
 
-// Token: 0x02000CED RID: 3309
+// Token: 0x02000CEE RID: 3310
 [BurstCompile(CompileSynchronously = true)]
 public struct WaterSimulationPreProcess : IJob
 {
-	// Token: 0x060064E8 RID: 25832 RVA: 0x0027B8A4 File Offset: 0x00279AA4
+	// Token: 0x06006509 RID: 25865 RVA: 0x0027CC1C File Offset: 0x0027AE1C
 	public void Execute()
 	{
 		this.neighborCache = WaterNeighborCacheNative.InitializeCache(this.waterDataHandles);
@@ -63,7 +63,7 @@ public struct WaterSimulationPreProcess : IJob
 		}
 	}
 
-	// Token: 0x060064E9 RID: 25833 RVA: 0x0027BB18 File Offset: 0x00279D18
+	// Token: 0x0600650A RID: 25866 RVA: 0x0027CE90 File Offset: 0x0027B090
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void WakeNeighbor(int _yOffset)
 	{
@@ -75,7 +75,7 @@ public struct WaterSimulationPreProcess : IJob
 		this.neighborCache.center.SetVoxelActive(this.neighborCache.voxelX, num, this.neighborCache.voxelZ);
 	}
 
-	// Token: 0x060064EA RID: 25834 RVA: 0x0027BB68 File Offset: 0x00279D68
+	// Token: 0x0600650B RID: 25867 RVA: 0x0027CEE0 File Offset: 0x0027B0E0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void WakeNeighbor(int2 _xzOffset)
 	{
@@ -90,7 +90,7 @@ public struct WaterSimulationPreProcess : IJob
 		}
 	}
 
-	// Token: 0x060064EB RID: 25835 RVA: 0x0027BB98 File Offset: 0x00279D98
+	// Token: 0x0600650C RID: 25868 RVA: 0x0027CF10 File Offset: 0x0027B110
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TryTrackChunk(int _chunkX, int _chunkZ)
 	{
@@ -101,16 +101,16 @@ public struct WaterSimulationPreProcess : IJob
 		}
 	}
 
-	// Token: 0x04004EC1 RID: 20161
+	// Token: 0x04004ED4 RID: 20180
 	public UnsafeParallelHashSet<ChunkKey> activeChunks;
 
-	// Token: 0x04004EC2 RID: 20162
+	// Token: 0x04004ED5 RID: 20181
 	public UnsafeParallelHashMap<ChunkKey, WaterDataHandle> waterDataHandles;
 
-	// Token: 0x04004EC3 RID: 20163
+	// Token: 0x04004ED6 RID: 20182
 	public UnsafeParallelHashSet<ChunkKey> modifiedChunks;
 
-	// Token: 0x04004EC4 RID: 20164
+	// Token: 0x04004ED7 RID: 20183
 	[PublicizedFrom(EAccessModifier.Private)]
 	public WaterNeighborCacheNative neighborCache;
 }

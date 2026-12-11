@@ -3,10 +3,10 @@ using System.Collections;
 
 namespace Platform.XBL
 {
-	// Token: 0x02001C78 RID: 7288
+	// Token: 0x02001C8C RID: 7308
 	public static class PrivilegeStateArrayExtensions
 	{
-		// Token: 0x0600D82D RID: 55341 RVA: 0x004D762C File Offset: 0x004D582C
+		// Token: 0x0600D8A9 RID: 55465 RVA: 0x004DAE0C File Offset: 0x004D900C
 		public static bool Has(this PrivilegeState[] privilegeStates)
 		{
 			for (int i = 0; i < privilegeStates.Length; i++)
@@ -19,7 +19,7 @@ namespace Platform.XBL
 			return true;
 		}
 
-		// Token: 0x0600D82E RID: 55342 RVA: 0x004D7658 File Offset: 0x004D5858
+		// Token: 0x0600D8AA RID: 55466 RVA: 0x004DAE38 File Offset: 0x004D9038
 		public static void ResolveSilent(this PrivilegeState[] privilegeStates)
 		{
 			for (int i = 0; i < privilegeStates.Length; i++)
@@ -28,7 +28,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D82F RID: 55343 RVA: 0x004D767D File Offset: 0x004D587D
+		// Token: 0x0600D8AB RID: 55467 RVA: 0x004DAE5D File Offset: 0x004D905D
 		public static IEnumerator ResolveWithPrompt(this PrivilegeState[] privilegeStates, CoroutineCancellationToken _cancellationToken)
 		{
 			foreach (PrivilegeState privilegeState in privilegeStates)

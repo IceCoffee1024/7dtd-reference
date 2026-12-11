@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FBC RID: 4028
+// Token: 0x02000FBE RID: 4030
 [Preserve]
 public class XUiC_OnScreenIcons : XUiController
 {
-	// Token: 0x06007E92 RID: 32402 RVA: 0x00301B0A File Offset: 0x002FFD0A
+	// Token: 0x06007EB8 RID: 32440 RVA: 0x0030336E File Offset: 0x0030156E
 	public override void Init()
 	{
 		base.Init();
@@ -16,7 +16,7 @@ public class XUiC_OnScreenIcons : XUiController
 		this.xui.OnScreenIconsWindow = this;
 	}
 
-	// Token: 0x06007E93 RID: 32403 RVA: 0x00301B4A File Offset: 0x002FFD4A
+	// Token: 0x06007EB9 RID: 32441 RVA: 0x003033AE File Offset: 0x003015AE
 	public override void Cleanup()
 	{
 		base.Cleanup();
@@ -25,7 +25,7 @@ public class XUiC_OnScreenIcons : XUiController
 		this.xui.OnScreenIconsWindow = null;
 	}
 
-	// Token: 0x06007E94 RID: 32404 RVA: 0x00301B74 File Offset: 0x002FFD74
+	// Token: 0x06007EBA RID: 32442 RVA: 0x003033D8 File Offset: 0x003015D8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Instance_OnNavObjectRemoved(NavObject newNavObject)
 	{
@@ -35,7 +35,7 @@ public class XUiC_OnScreenIcons : XUiController
 		}
 	}
 
-	// Token: 0x06007E95 RID: 32405 RVA: 0x00301B85 File Offset: 0x002FFD85
+	// Token: 0x06007EBB RID: 32443 RVA: 0x003033E9 File Offset: 0x003015E9
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Instance_OnNavObjectAdded(NavObject newNavObject)
 	{
@@ -45,7 +45,7 @@ public class XUiC_OnScreenIcons : XUiController
 		}
 	}
 
-	// Token: 0x06007E96 RID: 32406 RVA: 0x00301B98 File Offset: 0x002FFD98
+	// Token: 0x06007EBC RID: 32444 RVA: 0x003033FC File Offset: 0x003015FC
 	public override void Update(float _dt)
 	{
 		if (this.screenIconList.Count == 0 || !XUiC_OnScreenIcons.ShowIcons)
@@ -71,20 +71,20 @@ public class XUiC_OnScreenIcons : XUiController
 		base.Update(_dt);
 	}
 
-	// Token: 0x06007E97 RID: 32407 RVA: 0x00301C97 File Offset: 0x002FFE97
+	// Token: 0x06007EBD RID: 32445 RVA: 0x003034FB File Offset: 0x003016FB
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.Camera = this.xui.playerUI.entityPlayer.playerCamera;
 	}
 
-	// Token: 0x06007E98 RID: 32408 RVA: 0x002D16E9 File Offset: 0x002CF8E9
+	// Token: 0x06007EBE RID: 32446 RVA: 0x002D2D21 File Offset: 0x002D0F21
 	public override void OnClose()
 	{
 		base.OnClose();
 	}
 
-	// Token: 0x06007E99 RID: 32409 RVA: 0x00301CBC File Offset: 0x002FFEBC
+	// Token: 0x06007EBF RID: 32447 RVA: 0x00303520 File Offset: 0x00301720
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RegisterIcon(NavObject newNavObject)
 	{
@@ -105,7 +105,7 @@ public class XUiC_OnScreenIcons : XUiController
 		onScreenIcon.Init();
 	}
 
-	// Token: 0x06007E9A RID: 32410 RVA: 0x00301D18 File Offset: 0x002FFF18
+	// Token: 0x06007EC0 RID: 32448 RVA: 0x0030357C File Offset: 0x0030177C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_OnScreenIcons.OnScreenIcon CreateIcon()
 	{
@@ -129,7 +129,7 @@ public class XUiC_OnScreenIcons : XUiController
 		return onScreenIcon;
 	}
 
-	// Token: 0x06007E9B RID: 32411 RVA: 0x00301D98 File Offset: 0x002FFF98
+	// Token: 0x06007EC1 RID: 32449 RVA: 0x003035FC File Offset: 0x003017FC
 	public void UnRegisterIcon(NavObject navObject)
 	{
 		if (!XUiC_OnScreenIcons.ShowIcons)
@@ -155,28 +155,28 @@ public class XUiC_OnScreenIcons : XUiController
 		}
 	}
 
-	// Token: 0x04005DE8 RID: 24040
+	// Token: 0x04005DFD RID: 24061
 	public List<XUiC_OnScreenIcons.OnScreenIcon> screenIconList = new List<XUiC_OnScreenIcons.OnScreenIcon>();
 
-	// Token: 0x04005DE9 RID: 24041
+	// Token: 0x04005DFE RID: 24062
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<XUiC_OnScreenIcons.OnScreenIcon> disabledIcons = new List<XUiC_OnScreenIcons.OnScreenIcon>();
 
-	// Token: 0x04005DEA RID: 24042
+	// Token: 0x04005DFF RID: 24063
 	public Camera Camera;
 
-	// Token: 0x04005DEB RID: 24043
+	// Token: 0x04005E00 RID: 24064
 	public static bool ShowIcons = true;
 
-	// Token: 0x02000FBD RID: 4029
+	// Token: 0x02000FBF RID: 4031
 	public class OnScreenIcon
 	{
-		// Token: 0x06007E9E RID: 32414 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x06007EC4 RID: 32452 RVA: 0x000027FC File Offset: 0x000009FC
 		public void Init()
 		{
 		}
 
-		// Token: 0x06007E9F RID: 32415 RVA: 0x00301E48 File Offset: 0x00300048
+		// Token: 0x06007EC5 RID: 32453 RVA: 0x003036AC File Offset: 0x003018AC
 		public void Update(Vector3 offset, Vector3 playerPosition, Vector3 cameraForward, XUi xui, ref int depth)
 		{
 			if (!this.NavObject.IsValid())
@@ -371,7 +371,7 @@ public class XUiC_OnScreenIcons : XUiController
 			}
 		}
 
-		// Token: 0x06007EA0 RID: 32416 RVA: 0x00302548 File Offset: 0x00300748
+		// Token: 0x06007EC6 RID: 32454 RVA: 0x00303DAC File Offset: 0x00301FAC
 		public void CreateObjects()
 		{
 			if (this.Sprite)
@@ -415,7 +415,7 @@ public class XUiC_OnScreenIcons : XUiController
 			uilabel.transform.localPosition = new Vector2(0f, -(this.ScreenSettings.SpriteSize * 0.5f + 8f));
 		}
 
-		// Token: 0x06007EA1 RID: 32417 RVA: 0x0030271F File Offset: 0x0030091F
+		// Token: 0x06007EC7 RID: 32455 RVA: 0x00303F83 File Offset: 0x00302183
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void HideObjects()
 		{
@@ -425,7 +425,7 @@ public class XUiC_OnScreenIcons : XUiController
 			}
 		}
 
-		// Token: 0x06007EA2 RID: 32418 RVA: 0x00302740 File Offset: 0x00300940
+		// Token: 0x06007EC8 RID: 32456 RVA: 0x00303FA4 File Offset: 0x003021A4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void SetupFillSprite()
 		{
@@ -444,7 +444,7 @@ public class XUiC_OnScreenIcons : XUiController
 			uisprite.depth = 300;
 		}
 
-		// Token: 0x06007EA3 RID: 32419 RVA: 0x003027E0 File Offset: 0x003009E0
+		// Token: 0x06007EC9 RID: 32457 RVA: 0x00304044 File Offset: 0x00302244
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void SetupSubSprite()
 		{
@@ -464,7 +464,7 @@ public class XUiC_OnScreenIcons : XUiController
 			uisprite.depth = 300;
 		}
 
-		// Token: 0x06007EA4 RID: 32420 RVA: 0x00302891 File Offset: 0x00300A91
+		// Token: 0x06007ECA RID: 32458 RVA: 0x003040F5 File Offset: 0x003022F5
 		public void RemoveFillSprite()
 		{
 			if (this.FillSprite != null)
@@ -474,7 +474,7 @@ public class XUiC_OnScreenIcons : XUiController
 			}
 		}
 
-		// Token: 0x06007EA5 RID: 32421 RVA: 0x003028B8 File Offset: 0x00300AB8
+		// Token: 0x06007ECB RID: 32459 RVA: 0x0030411C File Offset: 0x0030231C
 		public void RemoveSubSprite()
 		{
 			if (this.SubSprite != null)
@@ -484,7 +484,7 @@ public class XUiC_OnScreenIcons : XUiController
 			}
 		}
 
-		// Token: 0x06007EA6 RID: 32422 RVA: 0x003028E0 File Offset: 0x00300AE0
+		// Token: 0x06007ECC RID: 32460 RVA: 0x00304144 File Offset: 0x00302344
 		public int UpdateDepth(int depth)
 		{
 			this.Sprite.depth = depth;
@@ -500,31 +500,31 @@ public class XUiC_OnScreenIcons : XUiController
 			return depth;
 		}
 
-		// Token: 0x04005DEC RID: 24044
+		// Token: 0x04005E01 RID: 24065
 		public XUiC_OnScreenIcons Owner;
 
-		// Token: 0x04005DED RID: 24045
+		// Token: 0x04005E02 RID: 24066
 		public NavObject NavObject;
 
-		// Token: 0x04005DEE RID: 24046
+		// Token: 0x04005E03 RID: 24067
 		public Transform Transform;
 
-		// Token: 0x04005DEF RID: 24047
+		// Token: 0x04005E04 RID: 24068
 		public UISprite Sprite;
 
-		// Token: 0x04005DF0 RID: 24048
+		// Token: 0x04005E05 RID: 24069
 		public UISprite FillSprite;
 
-		// Token: 0x04005DF1 RID: 24049
+		// Token: 0x04005E06 RID: 24070
 		public UISprite SubSprite;
 
-		// Token: 0x04005DF2 RID: 24050
+		// Token: 0x04005E07 RID: 24071
 		public UILabel Label;
 
-		// Token: 0x04005DF3 RID: 24051
+		// Token: 0x04005E08 RID: 24072
 		public bool ReadyForUnload;
 
-		// Token: 0x04005DF4 RID: 24052
+		// Token: 0x04005E09 RID: 24073
 		public NavObjectScreenSettings ScreenSettings;
 	}
 }

@@ -1,12 +1,12 @@
 ﻿using System;
 
-// Token: 0x020005CB RID: 1483
+// Token: 0x020005CA RID: 1482
 public enum ItemActionFiringState
 {
-	// Token: 0x04002531 RID: 9521
+	// Token: 0x04002539 RID: 9529
 	Off,
-	// Token: 0x04002532 RID: 9522
+	// Token: 0x0400253A RID: 9530
 	Start,
-	// Token: 0x04002533 RID: 9523
+	// Token: 0x0400253B RID: 9531
 	Loop
 }

@@ -2,10 +2,10 @@
 
 namespace Platform
 {
-	// Token: 0x02001C1A RID: 7194
+	// Token: 0x02001C2C RID: 7212
 	public struct PlatformUserDetails
 	{
-		// Token: 0x0400A2D6 RID: 41686
+		// Token: 0x0400A342 RID: 41794
 		public string name;
 	}
 }

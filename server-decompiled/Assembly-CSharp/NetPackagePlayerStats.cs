@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x0200083B RID: 2107
+// Token: 0x0200083C RID: 2108
 [Preserve]
 public class NetPackagePlayerStats : NetPackageEntityTargeted
 {
-	// Token: 0x06003D6E RID: 15726 RVA: 0x0018735C File Offset: 0x0018555C
+	// Token: 0x06003D8D RID: 15757 RVA: 0x00187C08 File Offset: 0x00185E08
 	public NetPackagePlayerStats Setup(EntityAlive _entity)
 	{
 		base.Setup(_entity.entityId);
@@ -13,27 +13,27 @@ public class NetPackagePlayerStats : NetPackageEntityTargeted
 		return this;
 	}
 
-	// Token: 0x06003D6F RID: 15727 RVA: 0x00187378 File Offset: 0x00185578
+	// Token: 0x06003D8E RID: 15758 RVA: 0x00187C24 File Offset: 0x00185E24
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public ~NetPackagePlayerStats()
 	{
 	}
 
-	// Token: 0x06003D70 RID: 15728 RVA: 0x001873A0 File Offset: 0x001855A0
+	// Token: 0x06003D8F RID: 15759 RVA: 0x00187C4C File Offset: 0x00185E4C
 	public override void read(PooledBinaryReader _reader)
 	{
 		base.read(_reader);
 		this.entityNetworkStats.read(_reader);
 	}
 
-	// Token: 0x06003D71 RID: 15729 RVA: 0x001873B5 File Offset: 0x001855B5
+	// Token: 0x06003D90 RID: 15760 RVA: 0x00187C61 File Offset: 0x00185E61
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
 		this.entityNetworkStats.write(_writer);
 	}
 
-	// Token: 0x06003D72 RID: 15730 RVA: 0x001873CC File Offset: 0x001855CC
+	// Token: 0x06003D91 RID: 15761 RVA: 0x00187C78 File Offset: 0x00185E78
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -62,7 +62,7 @@ public class NetPackagePlayerStats : NetPackageEntityTargeted
 		}
 	}
 
-	// Token: 0x040031E4 RID: 12772
+	// Token: 0x040031F6 RID: 12790
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityAlive.EntityNetworkStats entityNetworkStats = new EntityAlive.EntityNetworkStats();
 }

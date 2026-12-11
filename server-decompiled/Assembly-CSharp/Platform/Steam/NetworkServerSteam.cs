@@ -9,11 +9,11 @@ using UnityEngine.Networking;
 
 namespace Platform.Steam
 {
-	// Token: 0x02001CFF RID: 7423
+	// Token: 0x02001D13 RID: 7443
 	public class NetworkServerSteam : IPlatformNetworkServer, INetworkServer
 	{
-		// Token: 0x17001BE3 RID: 7139
-		// (get) Token: 0x0600DBBA RID: 56250 RVA: 0x004E7C06 File Offset: 0x004E5E06
+		// Token: 0x17001BFC RID: 7164
+		// (get) Token: 0x0600DC3B RID: 56379 RVA: 0x004EB556 File Offset: 0x004E9756
 		public bool ServerRunning
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -23,8 +23,8 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x17001BE4 RID: 7140
-		// (get) Token: 0x0600DBBB RID: 56251 RVA: 0x004E7C20 File Offset: 0x004E5E20
+		// Token: 0x17001BFD RID: 7165
+		// (get) Token: 0x0600DC3C RID: 56380 RVA: 0x004EB570 File Offset: 0x004E9770
 		public bool SteamGameServerRunning
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -34,7 +34,7 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DBBC RID: 56252 RVA: 0x004E7C34 File Offset: 0x004E5E34
+		// Token: 0x0600DC3D RID: 56381 RVA: 0x004EB584 File Offset: 0x004E9784
 		public NetworkServerSteam(IPlatform _owner, IProtocolManagerProtocolInterface _protoManager)
 		{
 			this.owner = _owner;
@@ -45,7 +45,7 @@ namespace Platform.Steam
 			};
 		}
 
-		// Token: 0x0600DBBD RID: 56253 RVA: 0x004E7CE8 File Offset: 0x004E5EE8
+		// Token: 0x0600DC3E RID: 56382 RVA: 0x004EB638 File Offset: 0x004E9838
 		public NetworkConnectionError StartServer(int _basePort, string _password)
 		{
 			if (this.ServerRunning)
@@ -59,13 +59,13 @@ namespace Platform.Steam
 			return NetworkConnectionError.NoError;
 		}
 
-		// Token: 0x0600DBBE RID: 56254 RVA: 0x004E7D47 File Offset: 0x004E5F47
+		// Token: 0x0600DC3F RID: 56383 RVA: 0x004EB697 File Offset: 0x004E9897
 		public void SetServerPassword(string _password)
 		{
 			this.serverPassword = (string.IsNullOrEmpty(_password) ? null : _password);
 		}
 
-		// Token: 0x0600DBBF RID: 56255 RVA: 0x004E7D5C File Offset: 0x004E5F5C
+		// Token: 0x0600DC40 RID: 56384 RVA: 0x004EB6AC File Offset: 0x004E98AC
 		public void StopServer()
 		{
 			if (!this.ServerRunning)
@@ -92,14 +92,14 @@ namespace Platform.Steam
 			Log.Out("[Steamworks.NET] NET: Server stopped");
 		}
 
-		// Token: 0x0600DBC0 RID: 56256 RVA: 0x004E7E44 File Offset: 0x004E6044
+		// Token: 0x0600DC41 RID: 56385 RVA: 0x004EB794 File Offset: 0x004E9994
 		public void DropClient(ClientInfo _clientInfo, bool _clientDisconnect)
 		{
 			CSteamID csteamID = new CSteamID(((UserIdentifierSteam)_clientInfo.PlatformId).SteamId);
 			ThreadManager.StartCoroutine(this.dropLater(csteamID, 0.2f));
 		}
 
-		// Token: 0x0600DBC1 RID: 56257 RVA: 0x004E7E7A File Offset: 0x004E607A
+		// Token: 0x0600DC42 RID: 56386 RVA: 0x004EB7CA File Offset: 0x004E99CA
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator dropLater(CSteamID _id, float _delay)
 		{
@@ -121,7 +121,7 @@ namespace Platform.Steam
 			yield break;
 		}
 
-		// Token: 0x0600DBC2 RID: 56258 RVA: 0x004E7E98 File Offset: 0x004E6098
+		// Token: 0x0600DC43 RID: 56387 RVA: 0x004EB7E8 File Offset: 0x004E99E8
 		public NetworkError SendData(ClientInfo _clientInfo, int _channel, ArrayListMP<byte> _data, bool reliableDelivery = true)
 		{
 			if (this.ServerRunning)
@@ -145,7 +145,7 @@ namespace Platform.Steam
 			return NetworkError.Ok;
 		}
 
-		// Token: 0x0600DBC3 RID: 56259 RVA: 0x004E7F2E File Offset: 0x004E612E
+		// Token: 0x0600DC44 RID: 56388 RVA: 0x004EB87E File Offset: 0x004E9A7E
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void P2PSessionRequest(P2PSessionRequest_t _par)
 		{
@@ -157,7 +157,7 @@ namespace Platform.Steam
 			this.acceptQueue.Enqueue(_par.m_steamIDRemote);
 		}
 
-		// Token: 0x0600DBC4 RID: 56260 RVA: 0x004E7F6C File Offset: 0x004E616C
+		// Token: 0x0600DC45 RID: 56389 RVA: 0x004EB8BC File Offset: 0x004E9ABC
 		public void Update()
 		{
 			if (!this.ServerRunning)
@@ -171,14 +171,14 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DBC5 RID: 56261 RVA: 0x004E7FA2 File Offset: 0x004E61A2
+		// Token: 0x0600DC46 RID: 56390 RVA: 0x004EB8F2 File Offset: 0x004E9AF2
 		public void LateUpdate()
 		{
 			this.flushBuffers = true;
 			this.signalThread.Set();
 		}
 
-		// Token: 0x0600DBC6 RID: 56262 RVA: 0x004E7FBC File Offset: 0x004E61BC
+		// Token: 0x0600DC47 RID: 56391 RVA: 0x004EB90C File Offset: 0x004E9B0C
 		public string GetIP(ClientInfo _cInfo)
 		{
 			NetworkServerSteam.ConnectionInformation connectionInformation;
@@ -189,7 +189,7 @@ namespace Platform.Steam
 			return NetworkUtils.ToAddr(connectionInformation.Ip);
 		}
 
-		// Token: 0x0600DBC7 RID: 56263 RVA: 0x004E8000 File Offset: 0x004E6200
+		// Token: 0x0600DC48 RID: 56392 RVA: 0x004EB950 File Offset: 0x004E9B50
 		public int GetPing(ClientInfo _cInfo)
 		{
 			NetworkServerSteam.ConnectionInformation connectionInformation;
@@ -205,7 +205,7 @@ namespace Platform.Steam
 			return num / 50;
 		}
 
-		// Token: 0x0600DBC8 RID: 56264 RVA: 0x004E8054 File Offset: 0x004E6254
+		// Token: 0x0600DC49 RID: 56393 RVA: 0x004EB9A4 File Offset: 0x004E9BA4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnPlayerDisconnected(CSteamID _id)
 		{
@@ -214,13 +214,13 @@ namespace Platform.Steam
 			SingletonMonoBehaviour<ConnectionManager>.Instance.Net_PlayerDisconnected(clientInfo);
 		}
 
-		// Token: 0x0600DBC9 RID: 56265 RVA: 0x000321FF File Offset: 0x000303FF
+		// Token: 0x0600DC4A RID: 56394 RVA: 0x00032197 File Offset: 0x00030397
 		public string GetServerPorts(int _basePort)
 		{
 			return "";
 		}
 
-		// Token: 0x0600DBCA RID: 56266 RVA: 0x004E8084 File Offset: 0x004E6284
+		// Token: 0x0600DC4B RID: 56395 RVA: 0x004EB9D4 File Offset: 0x004E9BD4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void threadHandlerMethod(ThreadManager.ThreadInfo _threadinfo)
 		{
@@ -312,7 +312,7 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DBCB RID: 56267 RVA: 0x004E8300 File Offset: 0x004E6500
+		// Token: 0x0600DC4C RID: 56396 RVA: 0x004EBC50 File Offset: 0x004E9E50
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void CheckConnections()
 		{
@@ -364,7 +364,7 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DBCC RID: 56268 RVA: 0x004E84F0 File Offset: 0x004E66F0
+		// Token: 0x0600DC4D RID: 56397 RVA: 0x004EBE40 File Offset: 0x004EA040
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void ReceivePackets()
 		{
@@ -441,7 +441,7 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DBCD RID: 56269 RVA: 0x004E86E4 File Offset: 0x004E68E4
+		// Token: 0x0600DC4E RID: 56398 RVA: 0x004EC034 File Offset: 0x004EA234
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool Authenticate(CSteamID _id, string _password)
 		{
@@ -464,7 +464,7 @@ namespace Platform.Steam
 			return true;
 		}
 
-		// Token: 0x0600DBCE RID: 56270 RVA: 0x004E878C File Offset: 0x004E698C
+		// Token: 0x0600DC4F RID: 56399 RVA: 0x004EC0DC File Offset: 0x004EA2DC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnPlayerConnected(CSteamID _id)
 		{
@@ -482,7 +482,7 @@ namespace Platform.Steam
 			SingletonMonoBehaviour<ConnectionManager>.Instance.Net_PlayerConnected(clientInfo);
 		}
 
-		// Token: 0x0600DBCF RID: 56271 RVA: 0x004E87FC File Offset: 0x004E69FC
+		// Token: 0x0600DC50 RID: 56400 RVA: 0x004EC14C File Offset: 0x004EA34C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void FlushBuffer(CSteamID _id)
 		{
@@ -494,7 +494,7 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DBD0 RID: 56272 RVA: 0x004E8840 File Offset: 0x004E6A40
+		// Token: 0x0600DC51 RID: 56401 RVA: 0x004EC190 File Offset: 0x004EA390
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void UpdatePing(CSteamID _sourceId, byte[] _data, long _curTime)
 		{
@@ -509,165 +509,165 @@ namespace Platform.Steam
 			connectionInformation.Pings[connectionInformation.LastPingIndex] = num2;
 		}
 
-		// Token: 0x0600DBD1 RID: 56273 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600DC52 RID: 56402 RVA: 0x000027FC File Offset: 0x000009FC
 		public void SetLatencySimulation(bool _enable, int _minLatency, int _maxLatency)
 		{
 		}
 
-		// Token: 0x0600DBD2 RID: 56274 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600DC53 RID: 56403 RVA: 0x000027FC File Offset: 0x000009FC
 		public void SetPacketLossSimulation(bool _enable, int _chance)
 		{
 		}
 
-		// Token: 0x0600DBD3 RID: 56275 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600DC54 RID: 56404 RVA: 0x000027FC File Offset: 0x000009FC
 		public void EnableStatistics()
 		{
 		}
 
-		// Token: 0x0600DBD4 RID: 56276 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600DC55 RID: 56405 RVA: 0x000027FC File Offset: 0x000009FC
 		public void DisableStatistics()
 		{
 		}
 
-		// Token: 0x0600DBD5 RID: 56277 RVA: 0x000321FF File Offset: 0x000303FF
+		// Token: 0x0600DC56 RID: 56406 RVA: 0x00032197 File Offset: 0x00030397
 		public string PrintNetworkStatistics()
 		{
 			return "";
 		}
 
-		// Token: 0x0600DBD6 RID: 56278 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600DC57 RID: 56407 RVA: 0x000027FC File Offset: 0x000009FC
 		public void ResetNetworkStatistics()
 		{
 		}
 
-		// Token: 0x0600DBD7 RID: 56279 RVA: 0x004E8894 File Offset: 0x004E6A94
+		// Token: 0x0600DC58 RID: 56408 RVA: 0x004EC1E4 File Offset: 0x004EA3E4
 		public int GetMaximumPacketSize(ClientInfo _cInfo, bool reliable = false)
 		{
 			return 1200;
 		}
 
-		// Token: 0x0600DBD8 RID: 56280 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x0600DC59 RID: 56409 RVA: 0x00010C96 File Offset: 0x0000EE96
 		public int GetBadPacketCount(ClientInfo _cInfo)
 		{
 			return 0;
 		}
 
-		// Token: 0x0400A67E RID: 42622
+		// Token: 0x0400A6F4 RID: 42740
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IPlatform owner;
 
-		// Token: 0x0400A67F RID: 42623
+		// Token: 0x0400A6F5 RID: 42741
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly IProtocolManagerProtocolInterface protoManager;
 
-		// Token: 0x0400A680 RID: 42624
+		// Token: 0x0400A6F6 RID: 42742
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int PingCount = 50;
 
-		// Token: 0x0400A681 RID: 42625
+		// Token: 0x0400A6F7 RID: 42743
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly MicroStopwatch mswPing = new MicroStopwatch();
 
-		// Token: 0x0400A682 RID: 42626
+		// Token: 0x0400A6F8 RID: 42744
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ThreadManager.ThreadInfo handlerThread;
 
-		// Token: 0x0400A683 RID: 42627
+		// Token: 0x0400A6F9 RID: 42745
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly AutoResetEvent signalThread = new AutoResetEvent(false);
 
-		// Token: 0x0400A684 RID: 42628
+		// Token: 0x0400A6FA RID: 42746
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly BlockingQueue<NetworkCommonSteam.SendInfo> sendBufs = new BlockingQueue<NetworkCommonSteam.SendInfo>();
 
-		// Token: 0x0400A685 RID: 42629
+		// Token: 0x0400A6FB RID: 42747
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly BlockingQueue<NetworkCommonSteam.SendInfo> sendBufsUnreliable = new BlockingQueue<NetworkCommonSteam.SendInfo>();
 
-		// Token: 0x0400A686 RID: 42630
+		// Token: 0x0400A6FC RID: 42748
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly BlockingQueue<CSteamID> acceptQueue = new BlockingQueue<CSteamID>();
 
-		// Token: 0x0400A687 RID: 42631
+		// Token: 0x0400A6FD RID: 42749
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly BlockingQueue<CSteamID> dropQueue = new BlockingQueue<CSteamID>();
 
-		// Token: 0x0400A688 RID: 42632
+		// Token: 0x0400A6FE RID: 42750
 		[PublicizedFrom(EAccessModifier.Private)]
 		public volatile bool flushBuffers;
 
-		// Token: 0x0400A689 RID: 42633
+		// Token: 0x0400A6FF RID: 42751
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly BlockingQueue<CSteamID> disconnectQueue = new BlockingQueue<CSteamID>();
 
-		// Token: 0x0400A68A RID: 42634
+		// Token: 0x0400A700 RID: 42752
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Dictionary<CSteamID, NetworkServerSteam.ConnectionInformation> connections = new Dictionary<CSteamID, NetworkServerSteam.ConnectionInformation>();
 
-		// Token: 0x0400A68B RID: 42635
+		// Token: 0x0400A701 RID: 42753
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Callback<P2PSessionRequest_t> m_P2PSessionRequest;
 
-		// Token: 0x0400A68C RID: 42636
+		// Token: 0x0400A702 RID: 42754
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string serverPassword;
 
-		// Token: 0x0400A68D RID: 42637
+		// Token: 0x0400A703 RID: 42755
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Dictionary<CSteamID, NetworkServerSteam.ConnectionInformation> checkConnections = new Dictionary<CSteamID, NetworkServerSteam.ConnectionInformation>();
 
-		// Token: 0x0400A68E RID: 42638
+		// Token: 0x0400A704 RID: 42756
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int checkPerFrame;
 
-		// Token: 0x0400A68F RID: 42639
+		// Token: 0x0400A705 RID: 42757
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] passwordValidPacket = new byte[] { 1, 50 };
 
-		// Token: 0x0400A690 RID: 42640
+		// Token: 0x0400A706 RID: 42758
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] passwordInvalidPacket = new byte[] { 0, 50 };
 
-		// Token: 0x0400A691 RID: 42641
+		// Token: 0x0400A707 RID: 42759
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly byte[] recvBuf = new byte[1048576];
 
-		// Token: 0x0400A692 RID: 42642
+		// Token: 0x0400A708 RID: 42760
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] timeData = new byte[] { 0, 0, 0, 0, 0, 0, 0, 0, 60 };
 
-		// Token: 0x02001D00 RID: 7424
+		// Token: 0x02001D14 RID: 7444
 		[PublicizedFrom(EAccessModifier.Private)]
 		public enum EConnectionState
 		{
-			// Token: 0x0400A694 RID: 42644
+			// Token: 0x0400A70A RID: 42762
 			Disconnected,
-			// Token: 0x0400A695 RID: 42645
+			// Token: 0x0400A70B RID: 42763
 			Authenticating,
-			// Token: 0x0400A696 RID: 42646
+			// Token: 0x0400A70C RID: 42764
 			Connected
 		}
 
-		// Token: 0x02001D01 RID: 7425
+		// Token: 0x02001D15 RID: 7445
 		[PublicizedFrom(EAccessModifier.Private)]
 		public class ConnectionInformation
 		{
-			// Token: 0x0400A697 RID: 42647
+			// Token: 0x0400A70D RID: 42765
 			public NetworkServerSteam.EConnectionState State;
 
-			// Token: 0x0400A698 RID: 42648
+			// Token: 0x0400A70E RID: 42766
 			public uint Ip;
 
-			// Token: 0x0400A699 RID: 42649
+			// Token: 0x0400A70F RID: 42767
 			public bool PacketsPendingSend;
 
-			// Token: 0x0400A69A RID: 42650
+			// Token: 0x0400A710 RID: 42768
 			public UserIdentifierSteam UserIdentifier;
 
-			// Token: 0x0400A69B RID: 42651
+			// Token: 0x0400A711 RID: 42769
 			public int LastPingIndex = -1;
 
-			// Token: 0x0400A69C RID: 42652
+			// Token: 0x0400A712 RID: 42770
 			public readonly int[] Pings = new int[50];
 		}
 	}

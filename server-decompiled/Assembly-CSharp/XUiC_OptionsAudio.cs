@@ -5,11 +5,11 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000DB8 RID: 3512
+// Token: 0x02000DB9 RID: 3513
 [Preserve]
 public class XUiC_OptionsAudio : XUiC_OptionsDialogBase
 {
-	// Token: 0x06006A4B RID: 27211 RVA: 0x0029EAC4 File Offset: 0x0029CCC4
+	// Token: 0x06006A6D RID: 27245 RVA: 0x0029FF34 File Offset: 0x0029E134
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void updateVoiceDeviceList(XUiC_ComboBoxList<IPartyVoice.VoiceAudioDevice> _combo, IEnumerable<IPartyVoice.VoiceAudioDevice> _devices)
 	{
@@ -25,7 +25,7 @@ public class XUiC_OptionsAudio : XUiC_OptionsDialogBase
 		}
 	}
 
-	// Token: 0x06006A4C RID: 27212 RVA: 0x0029EB00 File Offset: 0x0029CD00
+	// Token: 0x06006A6E RID: 27246 RVA: 0x0029FF70 File Offset: 0x0029E170
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void updateVoiceDeviceSelection(XUiC_ComboBoxList<IPartyVoice.VoiceAudioDevice> _combo, string _activeDeviceIdentifier)
 	{
@@ -53,7 +53,7 @@ public class XUiC_OptionsAudio : XUiC_OptionsDialogBase
 		_combo.SelectedIndex = num;
 	}
 
-	// Token: 0x06006A4D RID: 27213 RVA: 0x0029EBB0 File Offset: 0x0029CDB0
+	// Token: 0x06006A6F RID: 27247 RVA: 0x002A0020 File Offset: 0x0029E220
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void initEosVoiceDeviceOptions()
 	{
@@ -130,12 +130,12 @@ public class XUiC_OptionsAudio : XUiC_OptionsDialogBase
 	}
 
 	// Token: 0x14000093 RID: 147
-	// (add) Token: 0x06006A4E RID: 27214 RVA: 0x0029ECF4 File Offset: 0x0029CEF4
-	// (remove) Token: 0x06006A4F RID: 27215 RVA: 0x0029ED28 File Offset: 0x0029CF28
+	// (add) Token: 0x06006A70 RID: 27248 RVA: 0x002A0164 File Offset: 0x0029E364
+	// (remove) Token: 0x06006A71 RID: 27249 RVA: 0x002A0198 File Offset: 0x0029E398
 	public static event Action OnSettingsChanged;
 
-	// Token: 0x17000B90 RID: 2960
-	// (get) Token: 0x06006A50 RID: 27216 RVA: 0x0029ED5B File Offset: 0x0029CF5B
+	// Token: 0x17000B92 RID: 2962
+	// (get) Token: 0x06006A72 RID: 27250 RVA: 0x002A01CB File Offset: 0x0029E3CB
 	[XuiXmlBinding("voiceavailable")]
 	public bool VoiceAvailable
 	{
@@ -146,8 +146,8 @@ public class XUiC_OptionsAudio : XUiC_OptionsDialogBase
 		}
 	}
 
-	// Token: 0x17000B91 RID: 2961
-	// (get) Token: 0x06006A51 RID: 27217 RVA: 0x00276D73 File Offset: 0x00274F73
+	// Token: 0x17000B93 RID: 2963
+	// (get) Token: 0x06006A73 RID: 27251 RVA: 0x002780EB File Offset: 0x002762EB
 	[XuiXmlBinding("commsallowed")]
 	public bool IsCommunicationAllowed
 	{
@@ -158,8 +158,8 @@ public class XUiC_OptionsAudio : XUiC_OptionsDialogBase
 		}
 	}
 
-	// Token: 0x17000B92 RID: 2962
-	// (get) Token: 0x06006A52 RID: 27218 RVA: 0x0029ED7D File Offset: 0x0029CF7D
+	// Token: 0x17000B94 RID: 2964
+	// (get) Token: 0x06006A74 RID: 27252 RVA: 0x002A01ED File Offset: 0x0029E3ED
 	[XuiXmlBinding("multiplayerallowed")]
 	public bool MultiplayerAllowed
 	{
@@ -169,7 +169,7 @@ public class XUiC_OptionsAudio : XUiC_OptionsDialogBase
 		}
 	}
 
-	// Token: 0x06006A53 RID: 27219 RVA: 0x0029ED84 File Offset: 0x0029CF84
+	// Token: 0x06006A75 RID: 27253 RVA: 0x002A01F4 File Offset: 0x0029E3F4
 	public override void Init()
 	{
 		base.Init();
@@ -178,7 +178,7 @@ public class XUiC_OptionsAudio : XUiC_OptionsDialogBase
 		this.initDiscordVoiceDeviceOptions();
 	}
 
-	// Token: 0x06006A54 RID: 27220 RVA: 0x0029EDA8 File Offset: 0x0029CFA8
+	// Token: 0x06006A76 RID: 27254 RVA: 0x002A0218 File Offset: 0x0029E418
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void afterChangesSaved()
 	{
@@ -192,21 +192,21 @@ public class XUiC_OptionsAudio : XUiC_OptionsDialogBase
 		onSettingsChanged();
 	}
 
-	// Token: 0x06006A55 RID: 27221 RVA: 0x0029EDC5 File Offset: 0x0029CFC5
+	// Token: 0x06006A77 RID: 27255 RVA: 0x002A0235 File Offset: 0x0029E435
 	public override void OnOpen()
 	{
 		this.onOpenDiscord();
 		base.OnOpen();
 	}
 
-	// Token: 0x06006A56 RID: 27222 RVA: 0x0029EDD3 File Offset: 0x0029CFD3
+	// Token: 0x06006A78 RID: 27256 RVA: 0x002A0243 File Offset: 0x0029E443
 	public override void OnClose()
 	{
 		base.OnClose();
 		this.onCloseDiscord();
 	}
 
-	// Token: 0x06006A57 RID: 27223 RVA: 0x0029EDE1 File Offset: 0x0029CFE1
+	// Token: 0x06006A79 RID: 27257 RVA: 0x002A0251 File Offset: 0x0029E451
 	public void SetActiveTab(string _tabKey)
 	{
 		XUiC_TabSelector tabSelector = this.TabSelector;
@@ -217,7 +217,7 @@ public class XUiC_OptionsAudio : XUiC_OptionsDialogBase
 		tabSelector.SelectTabByName(_tabKey, false);
 	}
 
-	// Token: 0x06006A58 RID: 27224 RVA: 0x0029EDF8 File Offset: 0x0029CFF8
+	// Token: 0x06006A7A RID: 27258 RVA: 0x002A0268 File Offset: 0x0029E468
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void initDiscordVoiceDeviceOptions()
 	{
@@ -301,7 +301,7 @@ public class XUiC_OptionsAudio : XUiC_OptionsDialogBase
 		};
 	}
 
-	// Token: 0x06006A59 RID: 27225 RVA: 0x0029EF3A File Offset: 0x0029D13A
+	// Token: 0x06006A7B RID: 27259 RVA: 0x002A03AA File Offset: 0x0029E5AA
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void discordVoiceDeviceListChanged(DiscordManager.AudioDeviceConfig _inOutConfig)
 	{
@@ -310,8 +310,8 @@ public class XUiC_OptionsAudio : XUiC_OptionsDialogBase
 		XUiC_OptionsAudio.updateVoiceDeviceSelection(xuiC_ComboBoxList, _inOutConfig.ActiveAudioDevice);
 	}
 
-	// Token: 0x17000B93 RID: 2963
-	// (get) Token: 0x06006A5A RID: 27226 RVA: 0x0029EF6E File Offset: 0x0029D16E
+	// Token: 0x17000B95 RID: 2965
+	// (get) Token: 0x06006A7C RID: 27260 RVA: 0x002A03DE File Offset: 0x0029E5DE
 	[XuiXmlBinding("discord_ptt")]
 	public bool DiscordVoiceButtonMode
 	{
@@ -322,8 +322,8 @@ public class XUiC_OptionsAudio : XUiC_OptionsDialogBase
 		}
 	}
 
-	// Token: 0x17000B94 RID: 2964
-	// (get) Token: 0x06006A5B RID: 27227 RVA: 0x0029EF81 File Offset: 0x0029D181
+	// Token: 0x17000B96 RID: 2966
+	// (get) Token: 0x06006A7D RID: 27261 RVA: 0x002A03F1 File Offset: 0x0029E5F1
 	[XuiXmlBinding("discord_enabled")]
 	public bool DiscordEnabled
 	{
@@ -333,8 +333,8 @@ public class XUiC_OptionsAudio : XUiC_OptionsDialogBase
 		}
 	}
 
-	// Token: 0x17000B95 RID: 2965
-	// (get) Token: 0x06006A5C RID: 27228 RVA: 0x0029EF95 File Offset: 0x0029D195
+	// Token: 0x17000B97 RID: 2967
+	// (get) Token: 0x06006A7E RID: 27262 RVA: 0x002A0405 File Offset: 0x0029E605
 	[XuiXmlBinding("discordinitialized")]
 	public bool DiscordInitialized
 	{
@@ -344,8 +344,8 @@ public class XUiC_OptionsAudio : XUiC_OptionsDialogBase
 		}
 	}
 
-	// Token: 0x17000B96 RID: 2966
-	// (get) Token: 0x06006A5D RID: 27229 RVA: 0x0029EFA1 File Offset: 0x0029D1A1
+	// Token: 0x17000B98 RID: 2968
+	// (get) Token: 0x06006A7F RID: 27263 RVA: 0x002A0411 File Offset: 0x0029E611
 	[XuiXmlBinding("discord_is_ready")]
 	public bool DiscordReady
 	{
@@ -355,8 +355,8 @@ public class XUiC_OptionsAudio : XUiC_OptionsDialogBase
 		}
 	}
 
-	// Token: 0x17000B97 RID: 2967
-	// (get) Token: 0x06006A5E RID: 27230 RVA: 0x0008AAB6 File Offset: 0x00088CB6
+	// Token: 0x17000B99 RID: 2969
+	// (get) Token: 0x06006A80 RID: 27264 RVA: 0x0008ABCA File Offset: 0x00088DCA
 	[XuiXmlBinding("discord_supports_full_accounts")]
 	public bool DiscordSupportsFullAccounts
 	{
@@ -366,8 +366,8 @@ public class XUiC_OptionsAudio : XUiC_OptionsDialogBase
 		}
 	}
 
-	// Token: 0x17000B98 RID: 2968
-	// (get) Token: 0x06006A5F RID: 27231 RVA: 0x0008AABD File Offset: 0x00088CBD
+	// Token: 0x17000B9A RID: 2970
+	// (get) Token: 0x06006A81 RID: 27265 RVA: 0x0008ABD1 File Offset: 0x00088DD1
 	[XuiXmlBinding("discord_supports_provisional_accounts")]
 	public bool DiscordSupportsProvisionalAccounts
 	{
@@ -377,8 +377,8 @@ public class XUiC_OptionsAudio : XUiC_OptionsDialogBase
 		}
 	}
 
-	// Token: 0x17000B99 RID: 2969
-	// (get) Token: 0x06006A60 RID: 27232 RVA: 0x0029EFAD File Offset: 0x0029D1AD
+	// Token: 0x17000B9B RID: 2971
+	// (get) Token: 0x06006A82 RID: 27266 RVA: 0x002A041D File Offset: 0x0029E61D
 	[XuiXmlBinding("discordaccountlinked")]
 	public bool DiscordAccountLinked
 	{
@@ -389,8 +389,8 @@ public class XUiC_OptionsAudio : XUiC_OptionsDialogBase
 		}
 	}
 
-	// Token: 0x17000B9A RID: 2970
-	// (get) Token: 0x06006A61 RID: 27233 RVA: 0x0029EFC8 File Offset: 0x0029D1C8
+	// Token: 0x17000B9C RID: 2972
+	// (get) Token: 0x06006A83 RID: 27267 RVA: 0x002A0438 File Offset: 0x0029E638
 	[XuiXmlBinding("discord_vad_threshold_manual")]
 	public bool DiscordVoiceVadThresholdManual
 	{
@@ -400,8 +400,8 @@ public class XUiC_OptionsAudio : XUiC_OptionsDialogBase
 		}
 	}
 
-	// Token: 0x17000B9B RID: 2971
-	// (get) Token: 0x06006A62 RID: 27234 RVA: 0x0029EFDC File Offset: 0x0029D1DC
+	// Token: 0x17000B9D RID: 2973
+	// (get) Token: 0x06006A84 RID: 27268 RVA: 0x002A044C File Offset: 0x0029E64C
 	[XuiXmlBinding("discord_in_call")]
 	public bool DiscordInCall
 	{
@@ -411,8 +411,8 @@ public class XUiC_OptionsAudio : XUiC_OptionsDialogBase
 		}
 	}
 
-	// Token: 0x17000B9C RID: 2972
-	// (get) Token: 0x06006A63 RID: 27235 RVA: 0x0029EFEB File Offset: 0x0029D1EB
+	// Token: 0x17000B9E RID: 2974
+	// (get) Token: 0x06006A85 RID: 27269 RVA: 0x002A045B File Offset: 0x0029E65B
 	[XuiXmlBinding("discord_is_speaking")]
 	public bool DiscordIsSpeaking
 	{
@@ -423,7 +423,7 @@ public class XUiC_OptionsAudio : XUiC_OptionsDialogBase
 		}
 	}
 
-	// Token: 0x06006A64 RID: 27236 RVA: 0x0029F007 File Offset: 0x0029D207
+	// Token: 0x06006A86 RID: 27270 RVA: 0x002A0477 File Offset: 0x0029E677
 	[XuiBindEvent("OnPress", "btnDiscordInitialize")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnDiscordInitializeOnPress(XUiController _sender, int _mouseButton)
@@ -435,7 +435,7 @@ public class XUiC_OptionsAudio : XUiC_OptionsDialogBase
 		DiscordManager.Instance.AuthManager.AutoLogin();
 	}
 
-	// Token: 0x06006A65 RID: 27237 RVA: 0x0029F02E File Offset: 0x0029D22E
+	// Token: 0x06006A87 RID: 27271 RVA: 0x002A049E File Offset: 0x0029E69E
 	[XuiBindEvent("OnPress", "btnDiscordLinkAccount")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnDiscordLinkAccountOnPress(XUiController _sender, int _mouseButton)
@@ -447,7 +447,7 @@ public class XUiC_OptionsAudio : XUiC_OptionsDialogBase
 		DiscordManager.Instance.AuthManager.LoginDiscordUser();
 	}
 
-	// Token: 0x06006A66 RID: 27238 RVA: 0x0029F05B File Offset: 0x0029D25B
+	// Token: 0x06006A88 RID: 27272 RVA: 0x002A04CB File Offset: 0x0029E6CB
 	[XuiBindEvent("OnPress", "btnDiscordUnlinkAccount")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnDiscordUnlinkAccountOnPress(XUiController _sender, int _mouseButton)
@@ -459,7 +459,7 @@ public class XUiC_OptionsAudio : XUiC_OptionsDialogBase
 		DiscordManager.Instance.AuthManager.UnmergeAccount();
 	}
 
-	// Token: 0x06006A67 RID: 27239 RVA: 0x0029F088 File Offset: 0x0029D288
+	// Token: 0x06006A89 RID: 27273 RVA: 0x002A04F8 File Offset: 0x0029E6F8
 	[XuiBindEvent("OnPress", "btnDiscordManageSocialSettings")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnDiscordManageSocialSettingsOnPress(XUiController _sender, int _mouseButton)
@@ -467,7 +467,7 @@ public class XUiC_OptionsAudio : XUiC_OptionsDialogBase
 		DiscordManager.Instance.OpenDiscordSocialSettings();
 	}
 
-	// Token: 0x06006A68 RID: 27240 RVA: 0x0029F094 File Offset: 0x0029D294
+	// Token: 0x06006A8A RID: 27274 RVA: 0x002A0504 File Offset: 0x0029E704
 	[XuiBindEvent("OnPress", "btnDiscordManageBlockedUsers")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnDiscordManageBlockedUsersOnPress(XUiController _sender, int _mouseButton)
@@ -476,28 +476,28 @@ public class XUiC_OptionsAudio : XUiC_OptionsDialogBase
 		this.xui.playerUI.windowManager.Open(window, false);
 	}
 
-	// Token: 0x06006A69 RID: 27241 RVA: 0x0029F0D3 File Offset: 0x0029D2D3
+	// Token: 0x06006A8B RID: 27275 RVA: 0x002A0543 File Offset: 0x0029E743
 	public void OpenAtTab(string _tabName)
 	{
 		this.xui.playerUI.windowManager.Open(this.windowGroup, true);
 		this.SetActiveTab(_tabName);
 	}
 
-	// Token: 0x06006A6A RID: 27242 RVA: 0x0008B76F File Offset: 0x0008996F
+	// Token: 0x06006A8C RID: 27276 RVA: 0x0008B883 File Offset: 0x00089A83
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void discordStatusChanged(DiscordManager.EDiscordStatus _status)
 	{
 		base.RefreshBindings();
 	}
 
-	// Token: 0x06006A6B RID: 27243 RVA: 0x0008B76F File Offset: 0x0008996F
+	// Token: 0x06006A8D RID: 27277 RVA: 0x0008B883 File Offset: 0x00089A83
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void discordLocalUserChanged(bool _loggedIn)
 	{
 		base.RefreshBindings();
 	}
 
-	// Token: 0x06006A6C RID: 27244 RVA: 0x0029F0F8 File Offset: 0x0029D2F8
+	// Token: 0x06006A8E RID: 27278 RVA: 0x002A0568 File Offset: 0x0029E768
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void discordVoiceStateChanged(bool _self, ulong _userId)
 	{
@@ -508,7 +508,7 @@ public class XUiC_OptionsAudio : XUiC_OptionsDialogBase
 		base.RefreshBindings();
 	}
 
-	// Token: 0x06006A6D RID: 27245 RVA: 0x0029F104 File Offset: 0x0029D304
+	// Token: 0x06006A8F RID: 27279 RVA: 0x002A0574 File Offset: 0x0029E774
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void applyDiscordDisabledChanged()
 	{
@@ -525,7 +525,7 @@ public class XUiC_OptionsAudio : XUiC_OptionsDialogBase
 		base.RefreshBindings();
 	}
 
-	// Token: 0x06006A6E RID: 27246 RVA: 0x0029F168 File Offset: 0x0029D368
+	// Token: 0x06006A90 RID: 27280 RVA: 0x002A05D8 File Offset: 0x0029E7D8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onOpenDiscord()
 	{
@@ -536,7 +536,7 @@ public class XUiC_OptionsAudio : XUiC_OptionsDialogBase
 		instance.VoiceStateChanged += this.discordVoiceStateChanged;
 	}
 
-	// Token: 0x06006A6F RID: 27247 RVA: 0x0029F1C4 File Offset: 0x0029D3C4
+	// Token: 0x06006A91 RID: 27281 RVA: 0x002A0634 File Offset: 0x0029E834
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onCloseDiscord()
 	{
@@ -547,7 +547,7 @@ public class XUiC_OptionsAudio : XUiC_OptionsDialogBase
 		instance.VoiceStateChanged -= this.discordVoiceStateChanged;
 	}
 
-	// Token: 0x06006A7E RID: 27262 RVA: 0x0029F3B0 File Offset: 0x0029D5B0
+	// Token: 0x06006AA0 RID: 27296 RVA: 0x002A0820 File Offset: 0x0029EA20
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void <initEosVoiceDeviceOptions>g__UpdateVoiceDeviceLists|9_12()
@@ -569,90 +569,90 @@ public class XUiC_OptionsAudio : XUiC_OptionsDialogBase
 		XUiC_OptionsAudio.updateVoiceDeviceList(this.comboVoiceInputDevice, item);
 	}
 
-	// Token: 0x0400518E RID: 20878
+	// Token: 0x040051A1 RID: 20897
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly IPartyVoice.VoiceAudioDevice noDeviceEntry = new IPartyVoice.VoiceAudioDeviceNotFound();
 
-	// Token: 0x0400518F RID: 20879
+	// Token: 0x040051A2 RID: 20898
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly IPartyVoice.VoiceAudioDevice defaultDeviceEntry = new IPartyVoice.VoiceAudioDeviceDefault();
 
-	// Token: 0x04005190 RID: 20880
+	// Token: 0x040051A3 RID: 20899
 	[XuiBindComponent("OptionVoiceOutputDevice", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_OptionEntryCustom optionVoiceOutputDevice;
 
-	// Token: 0x04005191 RID: 20881
+	// Token: 0x040051A4 RID: 20900
 	[XuiBindComponent("VoiceOutputDevice", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxList<IPartyVoice.VoiceAudioDevice> comboVoiceOutputDevice;
 
-	// Token: 0x04005192 RID: 20882
+	// Token: 0x040051A5 RID: 20901
 	[XuiBindComponent("OptionVoiceInputDevice", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_OptionEntryCustom optionVoiceInputDevice;
 
-	// Token: 0x04005193 RID: 20883
+	// Token: 0x040051A6 RID: 20902
 	[XuiBindComponent("VoiceInputDevice", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxList<IPartyVoice.VoiceAudioDevice> comboVoiceInputDevice;
 
-	// Token: 0x04005194 RID: 20884
+	// Token: 0x040051A7 RID: 20903
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int lastDeviceListUpdateFrame;
 
-	// Token: 0x04005195 RID: 20885
+	// Token: 0x040051A8 RID: 20904
 	public static string ID = "";
 
-	// Token: 0x04005197 RID: 20887
+	// Token: 0x040051AA RID: 20906
 	public const string DiscordTabName = "xuiOptionsAudioDiscord";
 
-	// Token: 0x04005198 RID: 20888
+	// Token: 0x040051AB RID: 20907
 	[XuiBindComponent("OptionDiscordOutputDevice", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_OptionEntryCustom optionDiscordOutputDevice;
 
-	// Token: 0x04005199 RID: 20889
+	// Token: 0x040051AC RID: 20908
 	[XuiBindComponent("DiscordOutputDevice", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxList<IPartyVoice.VoiceAudioDevice> comboDiscordOutputDevice;
 
-	// Token: 0x0400519A RID: 20890
+	// Token: 0x040051AD RID: 20909
 	[XuiBindComponent("OptionDiscordInputDevice", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_OptionEntryCustom optionDiscordInputDevice;
 
-	// Token: 0x0400519B RID: 20891
+	// Token: 0x040051AE RID: 20910
 	[XuiBindComponent("DiscordInputDevice", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxList<IPartyVoice.VoiceAudioDevice> comboDiscordInputDevice;
 
-	// Token: 0x0400519C RID: 20892
+	// Token: 0x040051AF RID: 20911
 	[XuiBindComponent("OptionDiscordVoiceButtonMode", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_OptionEntryGamePrefBool optionDiscordVoiceButtonMode;
 
-	// Token: 0x0400519D RID: 20893
+	// Token: 0x040051B0 RID: 20912
 	[XuiBindComponent("btnDiscordInitialize", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnDiscordInitialize;
 
-	// Token: 0x0400519E RID: 20894
+	// Token: 0x040051B1 RID: 20913
 	[XuiBindComponent("btnDiscordLinkAccount", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnDiscordLinkAccount;
 
-	// Token: 0x0400519F RID: 20895
+	// Token: 0x040051B2 RID: 20914
 	[XuiBindComponent("btnDiscordUnlinkAccount", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnDiscordUnlinkAccount;
 
-	// Token: 0x040051A0 RID: 20896
+	// Token: 0x040051B3 RID: 20915
 	[XuiBindComponent("btnDiscordManageSocialSettings", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnDiscordManageSocialSettings;
 
-	// Token: 0x040051A1 RID: 20897
+	// Token: 0x040051B4 RID: 20916
 	[XuiBindComponent("btnDiscordManageBlockedUsers", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnDiscordManageBlockedUsers;

@@ -3,12 +3,12 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A64 RID: 6756
+	// Token: 0x02001A76 RID: 6774
 	[Preserve]
 	public class BaseWait : BaseAction
 	{
-		// Token: 0x170019AA RID: 6570
-		// (get) Token: 0x0600CD55 RID: 52565 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x170019C0 RID: 6592
+		// (get) Token: 0x0600CDC5 RID: 52677 RVA: 0x00010C96 File Offset: 0x0000EE96
 		public override bool UseRequirements
 		{
 			get
@@ -17,7 +17,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CD56 RID: 52566 RVA: 0x004AD1E8 File Offset: 0x004AB3E8
+		// Token: 0x0600CDC6 RID: 52678 RVA: 0x004B0520 File Offset: 0x004AE720
 		public override BaseAction.ActionCompleteStates OnPerformAction()
 		{
 			if (this.Requirements != null)
@@ -49,14 +49,14 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CD57 RID: 52567 RVA: 0x004AD281 File Offset: 0x004AB481
+		// Token: 0x0600CDC7 RID: 52679 RVA: 0x004B05B9 File Offset: 0x004AE7B9
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
 			properties.ParseEnum<BaseWait.ConditionTypes>(BaseWait.PropConditionType, ref this.ConditionType);
 		}
 
-		// Token: 0x0600CD58 RID: 52568 RVA: 0x004AD29B File Offset: 0x004AB49B
+		// Token: 0x0600CDC8 RID: 52680 RVA: 0x004B05D3 File Offset: 0x004AE7D3
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -66,18 +66,18 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009BCD RID: 39885
+		// Token: 0x04009C38 RID: 39992
 		public BaseWait.ConditionTypes ConditionType = BaseWait.ConditionTypes.All;
 
-		// Token: 0x04009BCE RID: 39886
+		// Token: 0x04009C39 RID: 39993
 		public static string PropConditionType = "condition_type";
 
-		// Token: 0x02001A65 RID: 6757
+		// Token: 0x02001A77 RID: 6775
 		public enum ConditionTypes
 		{
-			// Token: 0x04009BD0 RID: 39888
+			// Token: 0x04009C3B RID: 39995
 			Any,
-			// Token: 0x04009BD1 RID: 39889
+			// Token: 0x04009C3C RID: 39996
 			All
 		}
 	}

@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019EB RID: 6635
+	// Token: 0x020019FD RID: 6653
 	[Preserve]
 	public class ActionModifyEntityStat : ActionBaseClientAction
 	{
-		// Token: 0x0600CB13 RID: 51987 RVA: 0x004A3088 File Offset: 0x004A1288
+		// Token: 0x0600CB83 RID: 52099 RVA: 0x004A6398 File Offset: 0x004A4598
 		public override void OnClientPerform(Entity target)
 		{
 			EntityAlive entityAlive = target as EntityAlive;
@@ -37,7 +37,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CB14 RID: 51988 RVA: 0x004A31A8 File Offset: 0x004A13A8
+		// Token: 0x0600CB84 RID: 52100 RVA: 0x004A64B8 File Offset: 0x004A46B8
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual float GetValue(float value, float original, float max)
 		{
@@ -76,7 +76,7 @@ namespace GameEvent.SequenceActions
 			return 0f;
 		}
 
-		// Token: 0x0600CB15 RID: 51989 RVA: 0x004A3238 File Offset: 0x004A1438
+		// Token: 0x0600CB85 RID: 52101 RVA: 0x004A6548 File Offset: 0x004A4748
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -86,7 +86,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseBool(ActionModifyEntityStat.PropIsPercent, ref this.isPercent);
 		}
 
-		// Token: 0x0600CB16 RID: 51990 RVA: 0x004A3290 File Offset: 0x004A1490
+		// Token: 0x0600CB86 RID: 52102 RVA: 0x004A65A0 File Offset: 0x004A47A0
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -99,67 +99,67 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009997 RID: 39319
+		// Token: 0x04009A02 RID: 39426
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string valueText;
 
-		// Token: 0x04009998 RID: 39320
+		// Token: 0x04009A03 RID: 39427
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public ActionModifyEntityStat.StatTypes Stat;
 
-		// Token: 0x04009999 RID: 39321
+		// Token: 0x04009A04 RID: 39428
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public ActionModifyEntityStat.OperationTypes operationType;
 
-		// Token: 0x0400999A RID: 39322
+		// Token: 0x04009A05 RID: 39429
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool isPercent;
 
-		// Token: 0x0400999B RID: 39323
+		// Token: 0x04009A06 RID: 39430
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropValue = "value";
 
-		// Token: 0x0400999C RID: 39324
+		// Token: 0x04009A07 RID: 39431
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropStat = "stat";
 
-		// Token: 0x0400999D RID: 39325
+		// Token: 0x04009A08 RID: 39432
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropOperation = "operation";
 
-		// Token: 0x0400999E RID: 39326
+		// Token: 0x04009A09 RID: 39433
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropIsPercent = "is_percent";
 
-		// Token: 0x020019EC RID: 6636
+		// Token: 0x020019FE RID: 6654
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public enum StatTypes
 		{
-			// Token: 0x040099A0 RID: 39328
+			// Token: 0x04009A0B RID: 39435
 			Health,
-			// Token: 0x040099A1 RID: 39329
+			// Token: 0x04009A0C RID: 39436
 			Stamina,
-			// Token: 0x040099A2 RID: 39330
+			// Token: 0x04009A0D RID: 39437
 			Food,
-			// Token: 0x040099A3 RID: 39331
+			// Token: 0x04009A0E RID: 39438
 			Water,
-			// Token: 0x040099A4 RID: 39332
+			// Token: 0x04009A0F RID: 39439
 			SightRange
 		}
 
-		// Token: 0x020019ED RID: 6637
+		// Token: 0x020019FF RID: 6655
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public enum OperationTypes
 		{
-			// Token: 0x040099A6 RID: 39334
+			// Token: 0x04009A11 RID: 39441
 			Set,
-			// Token: 0x040099A7 RID: 39335
+			// Token: 0x04009A12 RID: 39442
 			SetMax,
-			// Token: 0x040099A8 RID: 39336
+			// Token: 0x04009A13 RID: 39443
 			Add,
-			// Token: 0x040099A9 RID: 39337
+			// Token: 0x04009A14 RID: 39444
 			Subtract,
-			// Token: 0x040099AA RID: 39338
+			// Token: 0x04009A15 RID: 39445
 			Multiply
 		}
 	}

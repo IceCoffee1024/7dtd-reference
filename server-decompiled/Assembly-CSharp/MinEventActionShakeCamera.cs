@@ -5,11 +5,11 @@ using System.Xml.Linq;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020006F3 RID: 1779
+// Token: 0x020006F2 RID: 1778
 [Preserve]
 public class MinEventActionShakeCamera : MinEventActionTargetedBase
 {
-	// Token: 0x060036C6 RID: 14022 RVA: 0x00169524 File Offset: 0x00167724
+	// Token: 0x060036DE RID: 14046 RVA: 0x00169AC8 File Offset: 0x00167CC8
 	public override void Execute(MinEventParams _params)
 	{
 		if (this.targets == null || GameManager.Instance == null)
@@ -49,7 +49,7 @@ public class MinEventActionShakeCamera : MinEventActionTargetedBase
 		}
 	}
 
-	// Token: 0x060036C7 RID: 14023 RVA: 0x001696E0 File Offset: 0x001678E0
+	// Token: 0x060036DF RID: 14047 RVA: 0x00169C84 File Offset: 0x00167E84
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator stopShaking(EntityPlayerLocal target, float time)
 	{
@@ -68,13 +68,13 @@ public class MinEventActionShakeCamera : MinEventActionTargetedBase
 		yield break;
 	}
 
-	// Token: 0x060036C8 RID: 14024 RVA: 0x001696F6 File Offset: 0x001678F6
+	// Token: 0x060036E0 RID: 14048 RVA: 0x00169C9A File Offset: 0x00167E9A
 	public override bool CanExecute(MinEventTypes _eventType, MinEventParams _params)
 	{
 		return base.CanExecute(_eventType, _params);
 	}
 
-	// Token: 0x060036C9 RID: 14025 RVA: 0x00169700 File Offset: 0x00167900
+	// Token: 0x060036E1 RID: 14049 RVA: 0x00169CA4 File Offset: 0x00167EA4
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -118,27 +118,27 @@ public class MinEventActionShakeCamera : MinEventActionTargetedBase
 		return flag;
 	}
 
-	// Token: 0x04002C11 RID: 11281
+	// Token: 0x04002C1C RID: 11292
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float shakeSpeed;
 
-	// Token: 0x04002C12 RID: 11282
+	// Token: 0x04002C1D RID: 11293
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float shakeAmplitude;
 
-	// Token: 0x04002C13 RID: 11283
+	// Token: 0x04002C1E RID: 11294
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float shakeTime = 1f;
 
-	// Token: 0x04002C14 RID: 11284
+	// Token: 0x04002C1F RID: 11295
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string refCvarNameShakeSpeed;
 
-	// Token: 0x04002C15 RID: 11285
+	// Token: 0x04002C20 RID: 11296
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string refCvarNameShakeAmplitude;
 
-	// Token: 0x04002C16 RID: 11286
+	// Token: 0x04002C21 RID: 11297
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string refCvarNameShakeTime;
 }

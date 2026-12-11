@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Token: 0x020012F6 RID: 4854
+// Token: 0x020012FB RID: 4859
 public class RenderDisplacedCube
 {
-	// Token: 0x0600996A RID: 39274 RVA: 0x003A3650 File Offset: 0x003A1850
+	// Token: 0x060099A1 RID: 39329 RVA: 0x003A5A50 File Offset: 0x003A3C50
 	public RenderDisplacedCube(Transform _focusCubePrefab)
 	{
 		this.objectShader = GlobalAssets.FindShader("Game/Glow");
@@ -53,7 +53,7 @@ public class RenderDisplacedCube
 		}
 	}
 
-	// Token: 0x0600996B RID: 39275 RVA: 0x003A3AC0 File Offset: 0x003A1CC0
+	// Token: 0x060099A2 RID: 39330 RVA: 0x003A5EC0 File Offset: 0x003A40C0
 	public void Cleanup()
 	{
 		if (this.previewMaterial != null)
@@ -69,7 +69,7 @@ public class RenderDisplacedCube
 		}
 	}
 
-	// Token: 0x0600996C RID: 39276 RVA: 0x003A3B20 File Offset: 0x003A1D20
+	// Token: 0x060099A3 RID: 39331 RVA: 0x003A5F20 File Offset: 0x003A4120
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void calcVerticesForSide(int _idx, Vector3[] _cube, Vector3[] _offsets)
 	{
@@ -80,7 +80,7 @@ public class RenderDisplacedCube
 		this.meshFilters[_idx].mesh.vertices = this.vertices[_idx];
 	}
 
-	// Token: 0x0600996D RID: 39277 RVA: 0x003A3BA0 File Offset: 0x003A1DA0
+	// Token: 0x060099A4 RID: 39332 RVA: 0x003A5FA0 File Offset: 0x003A41A0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void rebuildCubeOnBounds(BlockValue _blockValue)
 	{
@@ -96,7 +96,7 @@ public class RenderDisplacedCube
 		this.localPos = blockPlacementBounds.center;
 	}
 
-	// Token: 0x0600996E RID: 39278 RVA: 0x003A3C08 File Offset: 0x003A1E08
+	// Token: 0x060099A5 RID: 39333 RVA: 0x003A6008 File Offset: 0x003A4208
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setFocusType(RenderCubeType _focusType)
 	{
@@ -119,7 +119,7 @@ public class RenderDisplacedCube
 		}
 	}
 
-	// Token: 0x0600996F RID: 39279 RVA: 0x003A3C64 File Offset: 0x003A1E64
+	// Token: 0x060099A6 RID: 39334 RVA: 0x003A6064 File Offset: 0x003A4264
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void GenerateLandClaimPreview(float scale)
 	{
@@ -139,7 +139,7 @@ public class RenderDisplacedCube
 		component.material = material;
 	}
 
-	// Token: 0x06009970 RID: 39280 RVA: 0x003A3D74 File Offset: 0x003A1F74
+	// Token: 0x060099A7 RID: 39335 RVA: 0x003A6174 File Offset: 0x003A4374
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool update0(World _world, WorldRayHitInfo _hitInfo, Vector3i _focusBlockPos, EntityAlive _player, PersistentPlayerData _ppLocal, bool _bAlternativeBlockPos, BlockValue _holdingBlockValue, TextureFullArray _texture)
 	{
@@ -508,7 +508,7 @@ public class RenderDisplacedCube
 		return flag2;
 	}
 
-	// Token: 0x06009971 RID: 39281 RVA: 0x003A4AD4 File Offset: 0x003A2CD4
+	// Token: 0x060099A8 RID: 39336 RVA: 0x003A6ED4 File Offset: 0x003A50D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void disableAllComponents(Transform _transform)
 	{
@@ -539,7 +539,7 @@ public class RenderDisplacedCube
 		}
 	}
 
-	// Token: 0x06009972 RID: 39282 RVA: 0x003A4B94 File Offset: 0x003A2D94
+	// Token: 0x060099A9 RID: 39337 RVA: 0x003A6F94 File Offset: 0x003A5194
 	public void Update(bool _bMeshSelected, World _world, WorldRayHitInfo _hitInfo, Vector3i _focusBlockPos, EntityAlive _player, PersistentPlayerData _ppLocal, bool _bAlternativeBlockPos)
 	{
 		bool flag = false;
@@ -581,7 +581,7 @@ public class RenderDisplacedCube
 		}
 	}
 
-	// Token: 0x06009973 RID: 39283 RVA: 0x003A4D04 File Offset: 0x003A2F04
+	// Token: 0x060099AA RID: 39338 RVA: 0x003A7104 File Offset: 0x003A5304
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DestroyPreview()
 	{
@@ -605,31 +605,31 @@ public class RenderDisplacedCube
 		this.blockPreviewMats.Clear();
 	}
 
-	// Token: 0x0400733D RID: 29501
+	// Token: 0x0400735F RID: 29535
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cWireframeFadeMaxDistance = 1f;
 
-	// Token: 0x0400733E RID: 29502
+	// Token: 0x04007360 RID: 29536
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cTransparencyMax = 1f;
 
-	// Token: 0x0400733F RID: 29503
+	// Token: 0x04007361 RID: 29537
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cCubeScale = 1f;
 
-	// Token: 0x04007340 RID: 29504
+	// Token: 0x04007362 RID: 29538
 	[PublicizedFrom(EAccessModifier.Private)]
 	public RenderCubeType focusType;
 
-	// Token: 0x04007341 RID: 29505
+	// Token: 0x04007363 RID: 29539
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MeshFilter[] meshFilters = new MeshFilter[6];
 
-	// Token: 0x04007342 RID: 29506
+	// Token: 0x04007364 RID: 29540
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameObject[] goSides = new GameObject[6];
 
-	// Token: 0x04007343 RID: 29507
+	// Token: 0x04007365 RID: 29541
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3[] cube = new Vector3[]
 	{
@@ -643,11 +643,11 @@ public class RenderDisplacedCube
 		new Vector3(1f, 0f, 1f)
 	};
 
-	// Token: 0x04007344 RID: 29508
+	// Token: 0x04007366 RID: 29542
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3[] cubeCopy = new Vector3[8];
 
-	// Token: 0x04007345 RID: 29509
+	// Token: 0x04007367 RID: 29543
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int[,] sides = new int[,]
 	{
@@ -659,11 +659,11 @@ public class RenderDisplacedCube
 		{ 4, 7, 3, 0 }
 	};
 
-	// Token: 0x04007346 RID: 29510
+	// Token: 0x04007368 RID: 29544
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<Vector3[]> vertices = new List<Vector3[]>();
 
-	// Token: 0x04007347 RID: 29511
+	// Token: 0x04007369 RID: 29545
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector2[] uvs = new Vector2[]
 	{
@@ -673,7 +673,7 @@ public class RenderDisplacedCube
 		new Vector2(0f, 1f)
 	};
 
-	// Token: 0x04007348 RID: 29512
+	// Token: 0x0400736A RID: 29546
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int[] indices = new int[]
 	{
@@ -681,107 +681,107 @@ public class RenderDisplacedCube
 		0, 2
 	};
 
-	// Token: 0x04007349 RID: 29513
+	// Token: 0x0400736B RID: 29547
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Transform transformParent;
 
-	// Token: 0x0400734A RID: 29514
+	// Token: 0x0400736C RID: 29548
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Transform transformWireframeCube;
 
-	// Token: 0x0400734B RID: 29515
+	// Token: 0x0400736D RID: 29549
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Transform transformBlockPreview;
 
-	// Token: 0x0400734C RID: 29516
+	// Token: 0x0400736E RID: 29550
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Transform transformFocusCubePrefab;
 
-	// Token: 0x0400734D RID: 29517
+	// Token: 0x0400736F RID: 29551
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Shader objectShader;
 
-	// Token: 0x0400734E RID: 29518
+	// Token: 0x04007370 RID: 29552
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Shader objectShader_TA;
 
-	// Token: 0x0400734F RID: 29519
+	// Token: 0x04007371 RID: 29553
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Shader terrainShader;
 
-	// Token: 0x04007350 RID: 29520
+	// Token: 0x04007372 RID: 29554
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<Material> blockPreviewMats = new List<Material>();
 
-	// Token: 0x04007351 RID: 29521
+	// Token: 0x04007373 RID: 29555
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float lastTimeFocusTransformMoved;
 
-	// Token: 0x04007352 RID: 29522
+	// Token: 0x04007374 RID: 29556
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Material previewMaterial;
 
-	// Token: 0x04007353 RID: 29523
+	// Token: 0x04007375 RID: 29557
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3[] arrFocusBoxDisplacedVertices = new Vector3[8];
 
-	// Token: 0x04007354 RID: 29524
+	// Token: 0x04007376 RID: 29558
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockValue focusTransformBlockValue;
 
-	// Token: 0x04007355 RID: 29525
+	// Token: 0x04007377 RID: 29559
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i focusTransformPosition;
 
-	// Token: 0x04007356 RID: 29526
+	// Token: 0x04007378 RID: 29560
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bUseFocusCubePrefab;
 
-	// Token: 0x04007357 RID: 29527
+	// Token: 0x04007379 RID: 29561
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TextureFullArray focusedTexture;
 
-	// Token: 0x04007358 RID: 29528
+	// Token: 0x0400737A RID: 29562
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float transparencyFade;
 
-	// Token: 0x04007359 RID: 29529
+	// Token: 0x0400737B RID: 29563
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 transformLastPos;
 
-	// Token: 0x0400735A RID: 29530
+	// Token: 0x0400737C RID: 29564
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float drawStability;
 
-	// Token: 0x0400735B RID: 29531
+	// Token: 0x0400737D RID: 29565
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockFace focusedBlockFace;
 
-	// Token: 0x0400735C RID: 29532
+	// Token: 0x0400737E RID: 29566
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockValue cachedFocusBlockValue;
 
-	// Token: 0x0400735D RID: 29533
+	// Token: 0x0400737F RID: 29567
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i cachedFocusBlockPos;
 
-	// Token: 0x0400735E RID: 29534
+	// Token: 0x04007380 RID: 29568
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 multiDim;
 
-	// Token: 0x0400735F RID: 29535
+	// Token: 0x04007381 RID: 29569
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 localPos;
 
-	// Token: 0x04007360 RID: 29536
+	// Token: 0x04007382 RID: 29570
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameObject cachedLandClaimBoundary;
 
-	// Token: 0x04007361 RID: 29537
+	// Token: 0x04007383 RID: 29571
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<Renderer> renderers = new List<Renderer>();
 
-	// Token: 0x04007362 RID: 29538
+	// Token: 0x04007384 RID: 29572
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<SignRenderer> signRenderers = new List<SignRenderer>();
 }

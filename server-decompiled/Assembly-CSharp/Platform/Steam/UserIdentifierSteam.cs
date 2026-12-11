@@ -4,14 +4,14 @@ using UnityEngine.Scripting;
 
 namespace Platform.Steam
 {
-	// Token: 0x02001D06 RID: 7430
+	// Token: 0x02001D1A RID: 7450
 	[Preserve]
 	[DoNotTouchSerializableFlags]
 	[Serializable]
 	public class UserIdentifierSteam : PlatformUserIdentifierAbs
 	{
-		// Token: 0x17001BEA RID: 7146
-		// (get) Token: 0x0600DC02 RID: 56322 RVA: 0x00047076 File Offset: 0x00045276
+		// Token: 0x17001C03 RID: 7171
+		// (get) Token: 0x0600DC88 RID: 56456 RVA: 0x0004700E File Offset: 0x0004520E
 		public override EPlatformIdentifier PlatformIdentifier
 		{
 			get
@@ -20,21 +20,21 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x17001BEB RID: 7147
-		// (get) Token: 0x0600DC03 RID: 56323 RVA: 0x004E94F0 File Offset: 0x004E76F0
+		// Token: 0x17001C04 RID: 7172
+		// (get) Token: 0x0600DC89 RID: 56457 RVA: 0x004ED00A File Offset: 0x004EB20A
 		public override string PlatformIdentifierString { get; } = PlatformManager.PlatformStringFromEnum(EPlatformIdentifier.Steam);
 
-		// Token: 0x17001BEC RID: 7148
-		// (get) Token: 0x0600DC04 RID: 56324 RVA: 0x004E94F8 File Offset: 0x004E76F8
+		// Token: 0x17001C05 RID: 7173
+		// (get) Token: 0x0600DC8A RID: 56458 RVA: 0x004ED012 File Offset: 0x004EB212
 		public override string ReadablePlatformUserIdentifier { get; }
 
-		// Token: 0x17001BED RID: 7149
-		// (get) Token: 0x0600DC05 RID: 56325 RVA: 0x004E9500 File Offset: 0x004E7700
+		// Token: 0x17001C06 RID: 7174
+		// (get) Token: 0x0600DC8B RID: 56459 RVA: 0x004ED01A File Offset: 0x004EB21A
 		public override string CombinedString { get; }
 
-		// Token: 0x17001BEE RID: 7150
-		// (get) Token: 0x0600DC06 RID: 56326 RVA: 0x004E9508 File Offset: 0x004E7708
-		// (set) Token: 0x0600DC07 RID: 56327 RVA: 0x004E9510 File Offset: 0x004E7710
+		// Token: 0x17001C07 RID: 7175
+		// (get) Token: 0x0600DC8C RID: 56460 RVA: 0x004ED022 File Offset: 0x004EB222
+		// (set) Token: 0x0600DC8D RID: 56461 RVA: 0x004ED02A File Offset: 0x004EB22A
 		public byte[] Ticket
 		{
 			get
@@ -48,7 +48,7 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DC08 RID: 56328 RVA: 0x004E951C File Offset: 0x004E771C
+		// Token: 0x0600DC8E RID: 56462 RVA: 0x004ED034 File Offset: 0x004EB234
 		public UserIdentifierSteam(string _steamId)
 		{
 			ulong num;
@@ -62,7 +62,7 @@ namespace Platform.Steam
 			this.hashcode = num.GetHashCode() ^ ((int)this.PlatformIdentifier * 397);
 		}
 
-		// Token: 0x0600DC09 RID: 56329 RVA: 0x004E95A4 File Offset: 0x004E77A4
+		// Token: 0x0600DC8F RID: 56463 RVA: 0x004ED0BC File Offset: 0x004EB2BC
 		public UserIdentifierSteam(ulong _steamId)
 		{
 			if (_steamId < 10000000000000000UL || _steamId > 99999999999999999UL)
@@ -75,7 +75,7 @@ namespace Platform.Steam
 			this.hashcode = _steamId.GetHashCode() ^ ((int)this.PlatformIdentifier * 397);
 		}
 
-		// Token: 0x0600DC0A RID: 56330 RVA: 0x004E9644 File Offset: 0x004E7844
+		// Token: 0x0600DC90 RID: 56464 RVA: 0x004ED15C File Offset: 0x004EB35C
 		public UserIdentifierSteam(CSteamID _steamId)
 		{
 			this.SteamId = _steamId.m_SteamID;
@@ -87,7 +87,7 @@ namespace Platform.Steam
 			this.hashcode = _steamId.m_SteamID.GetHashCode() ^ ((int)this.PlatformIdentifier * 397);
 		}
 
-		// Token: 0x0600DC0B RID: 56331 RVA: 0x004E96C8 File Offset: 0x004E78C8
+		// Token: 0x0600DC91 RID: 56465 RVA: 0x004ED1E0 File Offset: 0x004EB3E0
 		public override bool DecodeTicket(string _ticket)
 		{
 			if (string.IsNullOrEmpty(_ticket))
@@ -100,14 +100,13 @@ namespace Platform.Steam
 			}
 			catch (FormatException ex)
 			{
-				Log.Error("Convert.FromBase64String: " + ex.Message);
-				Log.Exception(ex);
+				Log.Exception(ex, "Convert.FromBase64String: " + ex.Message, "Steam", new SdtdErrorCodes?(SdtdErrorCodes.TypeConversionError));
 				return false;
 			}
 			return true;
 		}
 
-		// Token: 0x0600DC0C RID: 56332 RVA: 0x004E9724 File Offset: 0x004E7924
+		// Token: 0x0600DC92 RID: 56466 RVA: 0x004ED244 File Offset: 0x004EB444
 		public override bool Equals(PlatformUserIdentifierAbs _other)
 		{
 			if (_other == null)
@@ -122,24 +121,24 @@ namespace Platform.Steam
 			return userIdentifierSteam != null && userIdentifierSteam.SteamId == this.SteamId;
 		}
 
-		// Token: 0x0600DC0D RID: 56333 RVA: 0x004E9756 File Offset: 0x004E7956
+		// Token: 0x0600DC93 RID: 56467 RVA: 0x004ED276 File Offset: 0x004EB476
 		public override int GetHashCode()
 		{
 			return this.hashcode;
 		}
 
-		// Token: 0x0400A6B4 RID: 42676
+		// Token: 0x0400A730 RID: 42800
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public byte[] ticket;
 
-		// Token: 0x0400A6B5 RID: 42677
+		// Token: 0x0400A731 RID: 42801
 		public UserIdentifierSteam OwnerId;
 
-		// Token: 0x0400A6B6 RID: 42678
+		// Token: 0x0400A732 RID: 42802
 		public readonly ulong SteamId;
 
-		// Token: 0x0400A6B7 RID: 42679
+		// Token: 0x0400A733 RID: 42803
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly int hashcode;
 	}

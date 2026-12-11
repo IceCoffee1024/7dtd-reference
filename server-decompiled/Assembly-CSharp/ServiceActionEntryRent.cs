@@ -1,24 +1,24 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000D8C RID: 3468
+// Token: 0x02000D8D RID: 3469
 [Preserve]
 public class ServiceActionEntryRent : BaseItemActionEntry
 {
-	// Token: 0x0600687F RID: 26751 RVA: 0x002981A3 File Offset: 0x002963A3
+	// Token: 0x060068A1 RID: 26785 RVA: 0x00299613 File Offset: 0x00297813
 	public ServiceActionEntryRent(XUiController _controller, TileEntityVendingMachine _vending)
 		: base(_controller, "lblContextActionRent", "ui_game_symbol_coin", BaseItemActionEntry.GamepadShortCut.None, "crafting/craft_click_craft", "ui/ui_denied")
 	{
 		this.vending = _vending;
 	}
 
-	// Token: 0x06006880 RID: 26752 RVA: 0x002981C8 File Offset: 0x002963C8
+	// Token: 0x060068A2 RID: 26786 RVA: 0x00299638 File Offset: 0x00297838
 	public override void RefreshEnabled()
 	{
 		base.Enabled = this.vending.CanRent() == TileEntityVendingMachine.RentResult.Allowed;
 	}
 
-	// Token: 0x06006881 RID: 26753 RVA: 0x002981E0 File Offset: 0x002963E0
+	// Token: 0x060068A3 RID: 26787 RVA: 0x00299650 File Offset: 0x00297850
 	public override void OnDisabledActivate()
 	{
 		string text;
@@ -44,7 +44,7 @@ public class ServiceActionEntryRent : BaseItemActionEntry
 		}
 	}
 
-	// Token: 0x06006882 RID: 26754 RVA: 0x00298279 File Offset: 0x00296479
+	// Token: 0x060068A4 RID: 26788 RVA: 0x002996E9 File Offset: 0x002978E9
 	public override void OnActivated()
 	{
 		if (this.vending.Rent())
@@ -54,7 +54,7 @@ public class ServiceActionEntryRent : BaseItemActionEntry
 		this.RefreshEnabled();
 	}
 
-	// Token: 0x0400508D RID: 20621
+	// Token: 0x040050A0 RID: 20640
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly TileEntityVendingMachine vending;
 }

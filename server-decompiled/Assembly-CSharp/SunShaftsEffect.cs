@@ -7,7 +7,7 @@ using UnityEngine.Rendering.PostProcessing;
 [Serializable]
 public sealed class SunShaftsEffect : PostProcessEffectSettings
 {
-	// Token: 0x06000227 RID: 551 RVA: 0x0001220C File Offset: 0x0001040C
+	// Token: 0x06000226 RID: 550 RVA: 0x00012040 File Offset: 0x00010240
 	public override bool IsEnabledAndSupported(PostProcessRenderContext context)
 	{
 		if (this.enabled.value && SystemInfo.SupportsRenderTextureFormat(RenderTextureFormat.Depth))
@@ -22,7 +22,7 @@ public sealed class SunShaftsEffect : PostProcessEffectSettings
 		return false;
 	}
 
-	// Token: 0x06000228 RID: 552 RVA: 0x00012260 File Offset: 0x00010460
+	// Token: 0x06000227 RID: 551 RVA: 0x00012094 File Offset: 0x00010294
 	public SunShaftsEffect.SunSettings GetSunSettings()
 	{
 		return new SunShaftsEffect.SunSettings

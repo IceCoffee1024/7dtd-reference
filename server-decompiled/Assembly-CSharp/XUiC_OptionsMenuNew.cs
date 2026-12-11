@@ -2,12 +2,12 @@
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000DCB RID: 3531
+// Token: 0x02000DCC RID: 3532
 [Preserve]
 public class XUiC_OptionsMenuNew : XUiController
 {
-	// Token: 0x17000BC0 RID: 3008
-	// (get) Token: 0x06006B45 RID: 27461 RVA: 0x002A235C File Offset: 0x002A055C
+	// Token: 0x17000BC2 RID: 3010
+	// (get) Token: 0x06006B67 RID: 27495 RVA: 0x002A37CC File Offset: 0x002A19CC
 	[XuiXmlBinding("video_options_simplified")]
 	public bool VideoOptionsSimplified
 	{
@@ -28,8 +28,8 @@ public class XUiC_OptionsMenuNew : XUiController
 		}
 	}
 
-	// Token: 0x17000BC1 RID: 3009
-	// (get) Token: 0x06006B46 RID: 27462 RVA: 0x002A2396 File Offset: 0x002A0596
+	// Token: 0x17000BC3 RID: 3011
+	// (get) Token: 0x06006B68 RID: 27496 RVA: 0x002A3806 File Offset: 0x002A1A06
 	[XuiXmlBinding("has_block_list")]
 	public bool HasBlockList
 	{
@@ -40,7 +40,7 @@ public class XUiC_OptionsMenuNew : XUiController
 		}
 	}
 
-	// Token: 0x06006B47 RID: 27463 RVA: 0x002A23A0 File Offset: 0x002A05A0
+	// Token: 0x06006B69 RID: 27497 RVA: 0x002A3810 File Offset: 0x002A1A10
 	public override void Init()
 	{
 		base.Init();
@@ -48,7 +48,7 @@ public class XUiC_OptionsMenuNew : XUiController
 		UIOptions.OnOptionsVideoWindowChanged += this.OnVideoOptionsWindowChanged;
 	}
 
-	// Token: 0x06006B48 RID: 27464 RVA: 0x002A23C4 File Offset: 0x002A05C4
+	// Token: 0x06006B6A RID: 27498 RVA: 0x002A3834 File Offset: 0x002A1A34
 	public override void Cleanup()
 	{
 		base.Cleanup();
@@ -56,14 +56,14 @@ public class XUiC_OptionsMenuNew : XUiController
 		UIOptions.OnOptionsVideoWindowChanged -= this.OnVideoOptionsWindowChanged;
 	}
 
-	// Token: 0x06006B49 RID: 27465 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x06006B6B RID: 27499 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnVideoOptionsWindowChanged(OptionsVideoWindowMode _mode)
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06006B4A RID: 27466 RVA: 0x0008ABF1 File Offset: 0x00088DF1
+	// Token: 0x06006B6C RID: 27500 RVA: 0x0008AD05 File Offset: 0x00088F05
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -74,20 +74,20 @@ public class XUiC_OptionsMenuNew : XUiController
 		}
 	}
 
-	// Token: 0x06006B4B RID: 27467 RVA: 0x002A23E3 File Offset: 0x002A05E3
+	// Token: 0x06006B6D RID: 27501 RVA: 0x002A3853 File Offset: 0x002A1A53
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		GameManager.Instance.Pause(true);
 	}
 
-	// Token: 0x06006B4C RID: 27468 RVA: 0x002A23F6 File Offset: 0x002A05F6
+	// Token: 0x06006B6E RID: 27502 RVA: 0x002A3866 File Offset: 0x002A1A66
 	public override void OnClose()
 	{
 		base.OnClose();
 		GameManager.Instance.Pause(false);
 	}
 
-	// Token: 0x040051F7 RID: 20983
+	// Token: 0x0400520A RID: 21002
 	public static XUiC_WindowSelector ParentSelector;
 }

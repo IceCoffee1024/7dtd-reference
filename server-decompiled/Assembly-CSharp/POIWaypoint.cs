@@ -2,16 +2,16 @@
 using Platform;
 using UnityEngine;
 
-// Token: 0x020012F1 RID: 4849
+// Token: 0x020012F6 RID: 4854
 public class POIWaypoint : Waypoint
 {
-	// Token: 0x06009950 RID: 39248 RVA: 0x003A208A File Offset: 0x003A028A
+	// Token: 0x06009987 RID: 39303 RVA: 0x003A448A File Offset: 0x003A268A
 	public POIWaypoint()
 	{
 		this.IsSaved = false;
 	}
 
-	// Token: 0x06009951 RID: 39249 RVA: 0x003A209C File Offset: 0x003A029C
+	// Token: 0x06009988 RID: 39304 RVA: 0x003A449C File Offset: 0x003A269C
 	public static bool TrySet(EntityPlayer player, int prefabInstanceId, bool hiddenOnCompass)
 	{
 		if (player.isEntityRemote)
@@ -54,7 +54,7 @@ public class POIWaypoint : Waypoint
 		return false;
 	}
 
-	// Token: 0x06009952 RID: 39250 RVA: 0x003A2218 File Offset: 0x003A0418
+	// Token: 0x06009989 RID: 39305 RVA: 0x003A4618 File Offset: 0x003A2818
 	public static void Remove(int prefabInstanceId)
 	{
 		foreach (EntityPlayer entityPlayer in GameManager.Instance.World.Players.list)
@@ -63,7 +63,7 @@ public class POIWaypoint : Waypoint
 		}
 	}
 
-	// Token: 0x06009953 RID: 39251 RVA: 0x003A2278 File Offset: 0x003A0478
+	// Token: 0x0600998A RID: 39306 RVA: 0x003A4678 File Offset: 0x003A2878
 	public static void Remove(EntityPlayer player, int prefabInstanceId)
 	{
 		if (player.isEntityRemote)
@@ -90,7 +90,7 @@ public class POIWaypoint : Waypoint
 		}
 	}
 
-	// Token: 0x06009954 RID: 39252 RVA: 0x003A233C File Offset: 0x003A053C
+	// Token: 0x0600998B RID: 39307 RVA: 0x003A473C File Offset: 0x003A293C
 	public static void ClearAll(EntityPlayer localPlayer)
 	{
 		if (localPlayer.isEntityRemote)
@@ -118,6 +118,6 @@ public class POIWaypoint : Waypoint
 		}
 	}
 
-	// Token: 0x04007326 RID: 29478
+	// Token: 0x04007348 RID: 29512
 	public int prefabInstanceId;
 }

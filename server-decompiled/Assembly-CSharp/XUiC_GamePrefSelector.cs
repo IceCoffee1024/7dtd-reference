@@ -4,13 +4,13 @@ using System.Globalization;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E25 RID: 3621
+// Token: 0x02000E27 RID: 3623
 [Preserve]
 public class XUiC_GamePrefSelector : XUiController
 {
-	// Token: 0x17000C55 RID: 3157
-	// (get) Token: 0x06006E3D RID: 28221 RVA: 0x002AFD78 File Offset: 0x002ADF78
-	// (set) Token: 0x06006E3E RID: 28222 RVA: 0x002AFD80 File Offset: 0x002ADF80
+	// Token: 0x17000C57 RID: 3159
+	// (get) Token: 0x06006E62 RID: 28258 RVA: 0x002B1310 File Offset: 0x002AF510
+	// (set) Token: 0x06006E63 RID: 28259 RVA: 0x002B1318 File Offset: 0x002AF518
 	[XuiXmlAttribute("color_default", false)]
 	public Color EnabledColor
 	{
@@ -20,9 +20,9 @@ public class XUiC_GamePrefSelector : XUiController
 		set;
 	} = Color.green;
 
-	// Token: 0x17000C56 RID: 3158
-	// (get) Token: 0x06006E3F RID: 28223 RVA: 0x002AFD89 File Offset: 0x002ADF89
-	// (set) Token: 0x06006E40 RID: 28224 RVA: 0x002AFD91 File Offset: 0x002ADF91
+	// Token: 0x17000C58 RID: 3160
+	// (get) Token: 0x06006E64 RID: 28260 RVA: 0x002B1321 File Offset: 0x002AF521
+	// (set) Token: 0x06006E65 RID: 28261 RVA: 0x002B1329 File Offset: 0x002AF529
 	[XuiXmlAttribute("color_changed", false)]
 	public Color NonDefaultColor
 	{
@@ -32,9 +32,9 @@ public class XUiC_GamePrefSelector : XUiController
 		set;
 	} = Color.yellow;
 
-	// Token: 0x17000C57 RID: 3159
-	// (get) Token: 0x06006E41 RID: 28225 RVA: 0x002AFD9A File Offset: 0x002ADF9A
-	// (set) Token: 0x06006E42 RID: 28226 RVA: 0x002AFDA2 File Offset: 0x002ADFA2
+	// Token: 0x17000C59 RID: 3161
+	// (get) Token: 0x06006E66 RID: 28262 RVA: 0x002B1332 File Offset: 0x002AF532
+	// (set) Token: 0x06006E67 RID: 28263 RVA: 0x002B133A File Offset: 0x002AF53A
 	[XuiXmlAttribute("color_disabled", false)]
 	public Color DisabledColor
 	{
@@ -44,9 +44,9 @@ public class XUiC_GamePrefSelector : XUiController
 		set;
 	} = Color.black;
 
-	// Token: 0x17000C58 RID: 3160
-	// (get) Token: 0x06006E43 RID: 28227 RVA: 0x002AFDAB File Offset: 0x002ADFAB
-	// (set) Token: 0x06006E44 RID: 28228 RVA: 0x002AFDB3 File Offset: 0x002ADFB3
+	// Token: 0x17000C5A RID: 3162
+	// (get) Token: 0x06006E68 RID: 28264 RVA: 0x002B1343 File Offset: 0x002AF543
+	// (set) Token: 0x06006E69 RID: 28265 RVA: 0x002B134B File Offset: 0x002AF54B
 	[XuiXmlAttribute("values_enforced", false)]
 	public bool ValuesEnforced
 	{
@@ -56,9 +56,9 @@ public class XUiC_GamePrefSelector : XUiController
 		set;
 	}
 
-	// Token: 0x17000C59 RID: 3161
-	// (get) Token: 0x06006E45 RID: 28229 RVA: 0x002AFDBC File Offset: 0x002ADFBC
-	// (set) Token: 0x06006E46 RID: 28230 RVA: 0x002AFDC4 File Offset: 0x002ADFC4
+	// Token: 0x17000C5B RID: 3163
+	// (get) Token: 0x06006E6A RID: 28266 RVA: 0x002B1354 File Offset: 0x002AF554
+	// (set) Token: 0x06006E6B RID: 28267 RVA: 0x002B135C File Offset: 0x002AF55C
 	[XuiXmlAttribute("is_textinput", false)]
 	public bool IsTextInput
 	{
@@ -68,9 +68,9 @@ public class XUiC_GamePrefSelector : XUiController
 		set;
 	}
 
-	// Token: 0x17000C5A RID: 3162
-	// (get) Token: 0x06006E47 RID: 28231 RVA: 0x002AFDCD File Offset: 0x002ADFCD
-	// (set) Token: 0x06006E48 RID: 28232 RVA: 0x002AFDD5 File Offset: 0x002ADFD5
+	// Token: 0x17000C5C RID: 3164
+	// (get) Token: 0x06006E6C RID: 28268 RVA: 0x002B1365 File Offset: 0x002AF565
+	// (set) Token: 0x06006E6D RID: 28269 RVA: 0x002B136D File Offset: 0x002AF56D
 	[XuiXmlAttribute("has_default", false)]
 	public bool HasDefault
 	{
@@ -80,9 +80,9 @@ public class XUiC_GamePrefSelector : XUiController
 		set;
 	} = true;
 
-	// Token: 0x17000C5B RID: 3163
-	// (get) Token: 0x06006E49 RID: 28233 RVA: 0x002AFDDE File Offset: 0x002ADFDE
-	// (set) Token: 0x06006E4A RID: 28234 RVA: 0x002AFDE6 File Offset: 0x002ADFE6
+	// Token: 0x17000C5D RID: 3165
+	// (get) Token: 0x06006E6E RID: 28270 RVA: 0x002B1376 File Offset: 0x002AF576
+	// (set) Token: 0x06006E6F RID: 28271 RVA: 0x002B137E File Offset: 0x002AF57E
 	[XuiXmlAttribute("always_show", false)]
 	public bool AlwaysShow
 	{
@@ -92,9 +92,9 @@ public class XUiC_GamePrefSelector : XUiController
 		set;
 	}
 
-	// Token: 0x17000C5C RID: 3164
-	// (get) Token: 0x06006E4B RID: 28235 RVA: 0x002AFDEF File Offset: 0x002ADFEF
-	// (set) Token: 0x06006E4C RID: 28236 RVA: 0x002AFDF7 File Offset: 0x002ADFF7
+	// Token: 0x17000C5E RID: 3166
+	// (get) Token: 0x06006E70 RID: 28272 RVA: 0x002B1387 File Offset: 0x002AF587
+	// (set) Token: 0x06006E71 RID: 28273 RVA: 0x002B138F File Offset: 0x002AF58F
 	[XuiXmlAttribute("value_type", false)]
 	public GamePrefs.EnumType ValueType
 	{
@@ -104,8 +104,8 @@ public class XUiC_GamePrefSelector : XUiController
 		set;
 	}
 
-	// Token: 0x17000C5D RID: 3165
-	// (get) Token: 0x06006E4D RID: 28237 RVA: 0x002AFE00 File Offset: 0x002AE000
+	// Token: 0x17000C5F RID: 3167
+	// (get) Token: 0x06006E72 RID: 28274 RVA: 0x002B1398 File Offset: 0x002AF598
 	public EnumGamePrefs GamePref
 	{
 		get
@@ -114,8 +114,8 @@ public class XUiC_GamePrefSelector : XUiController
 		}
 	}
 
-	// Token: 0x17000C5E RID: 3166
-	// (get) Token: 0x06006E4E RID: 28238 RVA: 0x002AFE08 File Offset: 0x002AE008
+	// Token: 0x17000C60 RID: 3168
+	// (get) Token: 0x06006E73 RID: 28275 RVA: 0x002B13A0 File Offset: 0x002AF5A0
 	public XUiC_TextInput ControlText
 	{
 		get
@@ -124,9 +124,9 @@ public class XUiC_GamePrefSelector : XUiController
 		}
 	}
 
-	// Token: 0x17000C5F RID: 3167
-	// (get) Token: 0x06006E4F RID: 28239 RVA: 0x002AFE10 File Offset: 0x002AE010
-	// (set) Token: 0x06006E50 RID: 28240 RVA: 0x002AFE18 File Offset: 0x002AE018
+	// Token: 0x17000C61 RID: 3169
+	// (get) Token: 0x06006E74 RID: 28276 RVA: 0x002B13A8 File Offset: 0x002AF5A8
+	// (set) Token: 0x06006E75 RID: 28277 RVA: 0x002B13B0 File Offset: 0x002AF5B0
 	public Func<int, int> ValuePreDisplayModifierFunc
 	{
 		get
@@ -143,9 +143,9 @@ public class XUiC_GamePrefSelector : XUiController
 		}
 	}
 
-	// Token: 0x17000C60 RID: 3168
-	// (get) Token: 0x06006E51 RID: 28241 RVA: 0x002AFE2F File Offset: 0x002AE02F
-	// (set) Token: 0x06006E52 RID: 28242 RVA: 0x002AFE37 File Offset: 0x002AE037
+	// Token: 0x17000C62 RID: 3170
+	// (get) Token: 0x06006E76 RID: 28278 RVA: 0x002B13C7 File Offset: 0x002AF5C7
+	// (set) Token: 0x06006E77 RID: 28279 RVA: 0x002B13CF File Offset: 0x002AF5CF
 	public bool Enabled
 	{
 		get
@@ -164,7 +164,7 @@ public class XUiC_GamePrefSelector : XUiController
 		}
 	}
 
-	// Token: 0x06006E53 RID: 28243 RVA: 0x002AFE68 File Offset: 0x002AE068
+	// Token: 0x06006E78 RID: 28280 RVA: 0x002B1400 File Offset: 0x002AF600
 	[XuiXmlAttribute("values", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void attributeValues(string _value)
@@ -180,7 +180,7 @@ public class XUiC_GamePrefSelector : XUiController
 		}
 	}
 
-	// Token: 0x06006E54 RID: 28244 RVA: 0x002AFEB8 File Offset: 0x002AE0B8
+	// Token: 0x06006E79 RID: 28281 RVA: 0x002B1450 File Offset: 0x002AF650
 	[XuiXmlAttribute("display_names", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void attributeDisplayNames(string _value)
@@ -196,7 +196,7 @@ public class XUiC_GamePrefSelector : XUiController
 		}
 	}
 
-	// Token: 0x06006E55 RID: 28245 RVA: 0x002AFF06 File Offset: 0x002AE106
+	// Token: 0x06006E7A RID: 28282 RVA: 0x002B149E File Offset: 0x002AF69E
 	[XuiXmlAttribute("value_localization_prefix", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void attributeValueLocalizationPrefix(string _value)
@@ -207,7 +207,7 @@ public class XUiC_GamePrefSelector : XUiController
 		}
 	}
 
-	// Token: 0x06006E56 RID: 28246 RVA: 0x002AFF20 File Offset: 0x002AE120
+	// Token: 0x06006E7B RID: 28283 RVA: 0x002B14B8 File Offset: 0x002AF6B8
 	public override void Init()
 	{
 		base.Init();
@@ -222,7 +222,7 @@ public class XUiC_GamePrefSelector : XUiController
 		}
 	}
 
-	// Token: 0x06006E57 RID: 28247 RVA: 0x002AFFB2 File Offset: 0x002AE1B2
+	// Token: 0x06006E7C RID: 28284 RVA: 0x002B154A File Offset: 0x002AF74A
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -230,7 +230,7 @@ public class XUiC_GamePrefSelector : XUiController
 		this.controlText.ViewComponent.IsVisible = this.IsTextInput;
 	}
 
-	// Token: 0x06006E58 RID: 28248 RVA: 0x002AFFEC File Offset: 0x002AE1EC
+	// Token: 0x06006E7D RID: 28285 RVA: 0x002B1584 File Offset: 0x002AF784
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetupOptions()
 	{
@@ -372,7 +372,7 @@ public class XUiC_GamePrefSelector : XUiController
 		}
 	}
 
-	// Token: 0x06006E59 RID: 28249 RVA: 0x002B03F0 File Offset: 0x002AE5F0
+	// Token: 0x06006E7E RID: 28286 RVA: 0x002B1988 File Offset: 0x002AFB88
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ControlText_OnChangeHandler(XUiController _sender, string _text, bool _changeFromCode)
 	{
@@ -398,7 +398,7 @@ public class XUiC_GamePrefSelector : XUiController
 		this.CheckDefaultValue();
 	}
 
-	// Token: 0x06006E5A RID: 28250 RVA: 0x002B046C File Offset: 0x002AE66C
+	// Token: 0x06006E7F RID: 28287 RVA: 0x002B1A04 File Offset: 0x002AFC04
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ControlCombo_OnValueChanged(XUiController _sender, XUiC_GamePrefSelector.GameOptionValue _oldValue, XUiC_GamePrefSelector.GameOptionValue _newValue)
 	{
@@ -424,7 +424,7 @@ public class XUiC_GamePrefSelector : XUiController
 		this.CheckDefaultValue();
 	}
 
-	// Token: 0x06006E5B RID: 28251 RVA: 0x002B0510 File Offset: 0x002AE710
+	// Token: 0x06006E80 RID: 28288 RVA: 0x002B1AA8 File Offset: 0x002AFCA8
 	public void SetCurrentValue()
 	{
 		try
@@ -540,7 +540,7 @@ public class XUiC_GamePrefSelector : XUiController
 		}
 		catch (Exception ex)
 		{
-			Log.Exception(ex);
+			Log.Exception(ex, "Failed to set current value", "Engine.XUi", new SdtdErrorCodes?(SdtdErrorCodes.GamePrefError));
 		}
 		Action<XUiC_GamePrefSelector, EnumGamePrefs> onValueChanged = this.OnValueChanged;
 		if (onValueChanged != null)
@@ -550,7 +550,7 @@ public class XUiC_GamePrefSelector : XUiController
 		this.CheckDefaultValue();
 	}
 
-	// Token: 0x06006E5C RID: 28252 RVA: 0x002B0908 File Offset: 0x002AEB08
+	// Token: 0x06006E81 RID: 28289 RVA: 0x002B1EB4 File Offset: 0x002B00B4
 	public void CheckDefaultValue()
 	{
 		Color color;
@@ -566,7 +566,7 @@ public class XUiC_GamePrefSelector : XUiController
 		this.controlCombo.TextColor = color;
 	}
 
-	// Token: 0x06006E5D RID: 28253 RVA: 0x002B0958 File Offset: 0x002AEB58
+	// Token: 0x06006E82 RID: 28290 RVA: 0x002B1F04 File Offset: 0x002B0104
 	public bool IsDefaultValueForGameMode()
 	{
 		if (!this.HasDefault)
@@ -609,14 +609,14 @@ public class XUiC_GamePrefSelector : XUiController
 		return false;
 	}
 
-	// Token: 0x06006E5E RID: 28254 RVA: 0x002B0A87 File Offset: 0x002AEC87
+	// Token: 0x06006E83 RID: 28291 RVA: 0x002B2033 File Offset: 0x002B0233
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetVisible(bool _visible)
 	{
 		this.viewComponent.IsVisible = _visible;
 	}
 
-	// Token: 0x06006E5F RID: 28255 RVA: 0x002B0A95 File Offset: 0x002AEC95
+	// Token: 0x06006E84 RID: 28292 RVA: 0x002B2041 File Offset: 0x002B0241
 	public void SetCurrentGameMode(GameMode _gameMode)
 	{
 		this.currentGameMode = _gameMode;
@@ -624,7 +624,7 @@ public class XUiC_GamePrefSelector : XUiController
 		this.CheckDefaultValue();
 	}
 
-	// Token: 0x06006E60 RID: 28256 RVA: 0x002B0ACC File Offset: 0x002AECCC
+	// Token: 0x06006E85 RID: 28293 RVA: 0x002B2078 File Offset: 0x002B0278
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public void OverrideValues(List<string> overrideValues)
 	{
@@ -632,64 +632,64 @@ public class XUiC_GamePrefSelector : XUiController
 		this.SetupOptions();
 	}
 
-	// Token: 0x04005420 RID: 21536
+	// Token: 0x04005435 RID: 21557
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxList<XUiC_GamePrefSelector.GameOptionValue> controlCombo;
 
-	// Token: 0x04005421 RID: 21537
+	// Token: 0x04005436 RID: 21558
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput controlText;
 
-	// Token: 0x04005425 RID: 21541
+	// Token: 0x0400543A RID: 21562
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string[] valuesFromXml;
 
-	// Token: 0x04005426 RID: 21542
+	// Token: 0x0400543B RID: 21563
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string[] namesFromXml;
 
-	// Token: 0x04005427 RID: 21543
+	// Token: 0x0400543C RID: 21564
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string valueLocalizationPrefixFromXml;
 
-	// Token: 0x0400542C RID: 21548
+	// Token: 0x04005441 RID: 21569
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EnumGamePrefs gamePref = EnumGamePrefs.Last;
 
-	// Token: 0x0400542E RID: 21550
+	// Token: 0x04005443 RID: 21571
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameMode currentGameMode;
 
-	// Token: 0x0400542F RID: 21551
+	// Token: 0x04005444 RID: 21572
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Func<int, int> valuePreDisplayModifierFunc;
 
-	// Token: 0x04005430 RID: 21552
+	// Token: 0x04005445 RID: 21573
 	public Action<XUiC_GamePrefSelector, EnumGamePrefs> OnValueChanged;
 
-	// Token: 0x04005431 RID: 21553
+	// Token: 0x04005446 RID: 21574
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool enabled = true;
 
-	// Token: 0x02000E26 RID: 3622
+	// Token: 0x02000E28 RID: 3624
 	public enum EOptionValueType
 	{
-		// Token: 0x04005433 RID: 21555
+		// Token: 0x04005448 RID: 21576
 		Null,
-		// Token: 0x04005434 RID: 21556
+		// Token: 0x04005449 RID: 21577
 		Custom,
-		// Token: 0x04005435 RID: 21557
+		// Token: 0x0400544A RID: 21578
 		Any,
-		// Token: 0x04005436 RID: 21558
+		// Token: 0x0400544B RID: 21579
 		Int,
-		// Token: 0x04005437 RID: 21559
+		// Token: 0x0400544C RID: 21580
 		String
 	}
 
-	// Token: 0x02000E27 RID: 3623
+	// Token: 0x02000E29 RID: 3625
 	public readonly struct GameOptionValue : IEquatable<XUiC_GamePrefSelector.GameOptionValue>
 	{
-		// Token: 0x06006E62 RID: 28258 RVA: 0x002B0B2D File Offset: 0x002AED2D
+		// Token: 0x06006E87 RID: 28295 RVA: 0x002B20D9 File Offset: 0x002B02D9
 		public GameOptionValue(XUiC_GamePrefSelector.EOptionValueType _type, string _displayName)
 		{
 			this.Type = _type;
@@ -698,7 +698,7 @@ public class XUiC_GamePrefSelector : XUiController
 			this.DisplayName = _displayName;
 		}
 
-		// Token: 0x06006E63 RID: 28259 RVA: 0x002B0B4B File Offset: 0x002AED4B
+		// Token: 0x06006E88 RID: 28296 RVA: 0x002B20F7 File Offset: 0x002B02F7
 		public GameOptionValue(int _intValue, string _displayName)
 		{
 			this.Type = XUiC_GamePrefSelector.EOptionValueType.Int;
@@ -707,7 +707,7 @@ public class XUiC_GamePrefSelector : XUiController
 			this.DisplayName = _displayName;
 		}
 
-		// Token: 0x06006E64 RID: 28260 RVA: 0x002B0B69 File Offset: 0x002AED69
+		// Token: 0x06006E89 RID: 28297 RVA: 0x002B2115 File Offset: 0x002B0315
 		public GameOptionValue(string _stringValue, string _displayName)
 		{
 			this.Type = XUiC_GamePrefSelector.EOptionValueType.String;
@@ -716,13 +716,13 @@ public class XUiC_GamePrefSelector : XUiController
 			this.DisplayName = _displayName;
 		}
 
-		// Token: 0x06006E65 RID: 28261 RVA: 0x002B0B87 File Offset: 0x002AED87
+		// Token: 0x06006E8A RID: 28298 RVA: 0x002B2133 File Offset: 0x002B0333
 		public override string ToString()
 		{
 			return this.DisplayName;
 		}
 
-		// Token: 0x06006E66 RID: 28262 RVA: 0x002B0B90 File Offset: 0x002AED90
+		// Token: 0x06006E8B RID: 28299 RVA: 0x002B213C File Offset: 0x002B033C
 		public bool Equals(XUiC_GamePrefSelector.GameOptionValue _other)
 		{
 			if (this.Type != _other.Type)
@@ -743,7 +743,7 @@ public class XUiC_GamePrefSelector : XUiController
 			}
 		}
 
-		// Token: 0x06006E67 RID: 28263 RVA: 0x002B0BF8 File Offset: 0x002AEDF8
+		// Token: 0x06006E8C RID: 28300 RVA: 0x002B21A4 File Offset: 0x002B03A4
 		public override bool Equals(object _obj)
 		{
 			if (_obj is XUiC_GamePrefSelector.GameOptionValue)
@@ -754,22 +754,22 @@ public class XUiC_GamePrefSelector : XUiController
 			return false;
 		}
 
-		// Token: 0x06006E68 RID: 28264 RVA: 0x002B0C20 File Offset: 0x002AEE20
+		// Token: 0x06006E8D RID: 28301 RVA: 0x002B21CC File Offset: 0x002B03CC
 		public override int GetHashCode()
 		{
 			return (int)((((((this.Type * (XUiC_GamePrefSelector.EOptionValueType)397) ^ (XUiC_GamePrefSelector.EOptionValueType)this.IntValue) * (XUiC_GamePrefSelector.EOptionValueType)397) ^ (XUiC_GamePrefSelector.EOptionValueType)((this.StringValue != null) ? this.StringValue.GetHashCode() : 0)) * (XUiC_GamePrefSelector.EOptionValueType)397) ^ (XUiC_GamePrefSelector.EOptionValueType)((this.DisplayName != null) ? this.DisplayName.GetHashCode() : 0));
 		}
 
-		// Token: 0x04005438 RID: 21560
+		// Token: 0x0400544D RID: 21581
 		public readonly XUiC_GamePrefSelector.EOptionValueType Type;
 
-		// Token: 0x04005439 RID: 21561
+		// Token: 0x0400544E RID: 21582
 		public readonly int IntValue;
 
-		// Token: 0x0400543A RID: 21562
+		// Token: 0x0400544F RID: 21583
 		public readonly string StringValue;
 
-		// Token: 0x0400543B RID: 21563
+		// Token: 0x04005450 RID: 21584
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly string DisplayName;
 	}

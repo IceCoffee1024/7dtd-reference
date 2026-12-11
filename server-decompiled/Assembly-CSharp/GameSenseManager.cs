@@ -6,19 +6,19 @@ using SteelSeries.GameSense;
 using SteelSeries.GameSense.DeviceZone;
 using UnityEngine;
 
-// Token: 0x02001218 RID: 4632
+// Token: 0x0200121D RID: 4637
 public class GameSenseManager : IEntityBuffsChanged
 {
-	// Token: 0x170011CC RID: 4556
-	// (get) Token: 0x0600938E RID: 37774 RVA: 0x0037CCC3 File Offset: 0x0037AEC3
-	// (set) Token: 0x0600938D RID: 37773 RVA: 0x0037CCBB File Offset: 0x0037AEBB
+	// Token: 0x170011D0 RID: 4560
+	// (get) Token: 0x060093C3 RID: 37827 RVA: 0x0037ED7F File Offset: 0x0037CF7F
+	// (set) Token: 0x060093C2 RID: 37826 RVA: 0x0037ED77 File Offset: 0x0037CF77
 	public static GameSenseManager Instance
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x0600938F RID: 37775 RVA: 0x0037CCCA File Offset: 0x0037AECA
+	// Token: 0x060093C4 RID: 37828 RVA: 0x0037ED86 File Offset: 0x0037CF86
 	[PublicizedFrom(EAccessModifier.Private)]
 	static GameSenseManager()
 	{
@@ -33,8 +33,8 @@ public class GameSenseManager : IEntityBuffsChanged
 		GameSenseManager.Instance = new GameSenseManager();
 	}
 
-	// Token: 0x170011CD RID: 4557
-	// (get) Token: 0x06009390 RID: 37776 RVA: 0x0037CCF2 File Offset: 0x0037AEF2
+	// Token: 0x170011D1 RID: 4561
+	// (get) Token: 0x060093C5 RID: 37829 RVA: 0x0037EDAE File Offset: 0x0037CFAE
 	public static bool GameSenseInstalled
 	{
 		get
@@ -43,7 +43,7 @@ public class GameSenseManager : IEntityBuffsChanged
 		}
 	}
 
-	// Token: 0x06009391 RID: 37777 RVA: 0x0037CD00 File Offset: 0x0037AF00
+	// Token: 0x060093C6 RID: 37830 RVA: 0x0037EDBC File Offset: 0x0037CFBC
 	public void Init()
 	{
 		if (!GameSenseManager.GameSenseInstalled)
@@ -61,7 +61,7 @@ public class GameSenseManager : IEntityBuffsChanged
 		ThreadManager.StartCoroutine(this.BindEventsCo());
 	}
 
-	// Token: 0x06009392 RID: 37778 RVA: 0x0037CD73 File Offset: 0x0037AF73
+	// Token: 0x060093C7 RID: 37831 RVA: 0x0037EE2F File Offset: 0x0037D02F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator BindEventsCo()
 	{
@@ -79,7 +79,7 @@ public class GameSenseManager : IEntityBuffsChanged
 		yield break;
 	}
 
-	// Token: 0x06009393 RID: 37779 RVA: 0x0037CD84 File Offset: 0x0037AF84
+	// Token: 0x060093C8 RID: 37832 RVA: 0x0037EE40 File Offset: 0x0037D040
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BindEventTime()
 	{
@@ -98,7 +98,7 @@ public class GameSenseManager : IEntityBuffsChanged
 		this.BindEventWrapper("TIME", 0, 100, EventIconId.Clock, false, new AbstractHandler[] { abstractHandler });
 	}
 
-	// Token: 0x06009394 RID: 37780 RVA: 0x0037CE98 File Offset: 0x0037B098
+	// Token: 0x060093C9 RID: 37833 RVA: 0x0037EF54 File Offset: 0x0037D154
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BindEventAmmo()
 	{
@@ -106,7 +106,7 @@ public class GameSenseManager : IEntityBuffsChanged
 		this.BindEventWrapper("AMMO", 0, 100, EventIconId.Ammo, false, new AbstractHandler[] { abstractHandler });
 	}
 
-	// Token: 0x06009395 RID: 37781 RVA: 0x0037CEEC File Offset: 0x0037B0EC
+	// Token: 0x060093CA RID: 37834 RVA: 0x0037EFA8 File Offset: 0x0037D1A8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BindEventHealth()
 	{
@@ -118,7 +118,7 @@ public class GameSenseManager : IEntityBuffsChanged
 		this.BindEventWrapper("HEALTH", 0, 100, EventIconId.Health, false, new AbstractHandler[] { abstractHandler });
 	}
 
-	// Token: 0x06009396 RID: 37782 RVA: 0x0037CF6C File Offset: 0x0037B16C
+	// Token: 0x060093CB RID: 37835 RVA: 0x0037F028 File Offset: 0x0037D228
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BindEventDurability()
 	{
@@ -128,7 +128,7 @@ public class GameSenseManager : IEntityBuffsChanged
 		this.BindEventWrapper("DURABILITY", 0, 100, EventIconId.Item, false, new AbstractHandler[] { abstractHandler });
 	}
 
-	// Token: 0x06009397 RID: 37783 RVA: 0x0037CFE0 File Offset: 0x0037B1E0
+	// Token: 0x060093CC RID: 37836 RVA: 0x0037F09C File Offset: 0x0037D29C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BindEventStealth()
 	{
@@ -138,7 +138,7 @@ public class GameSenseManager : IEntityBuffsChanged
 		this.BindEventWrapper("STEALTH", 0, 100, EventIconId.Default, false, new AbstractHandler[] { abstractHandler });
 	}
 
-	// Token: 0x06009398 RID: 37784 RVA: 0x0037D04C File Offset: 0x0037B24C
+	// Token: 0x060093CD RID: 37837 RVA: 0x0037F108 File Offset: 0x0037D308
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BindEventBleeding()
 	{
@@ -146,7 +146,7 @@ public class GameSenseManager : IEntityBuffsChanged
 		this.BindEventWrapper("BLEEDING", 0, 1, EventIconId.Default, false, new AbstractHandler[] { abstractHandler });
 	}
 
-	// Token: 0x06009399 RID: 37785 RVA: 0x0037D094 File Offset: 0x0037B294
+	// Token: 0x060093CE RID: 37838 RVA: 0x0037F150 File Offset: 0x0037D350
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BindEventBloodmoon()
 	{
@@ -171,7 +171,7 @@ public class GameSenseManager : IEntityBuffsChanged
 		this.BindEventWrapper("BLOODMOON", 0, 100, EventIconId.Default, false, new AbstractHandler[] { abstractHandler });
 	}
 
-	// Token: 0x0600939A RID: 37786 RVA: 0x0037D1E4 File Offset: 0x0037B3E4
+	// Token: 0x060093CF RID: 37839 RVA: 0x0037F2A0 File Offset: 0x0037D4A0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BindEventCompass()
 	{
@@ -194,7 +194,7 @@ public class GameSenseManager : IEntityBuffsChanged
 		}
 	}
 
-	// Token: 0x0600939B RID: 37787 RVA: 0x0037D2D0 File Offset: 0x0037B4D0
+	// Token: 0x060093D0 RID: 37840 RVA: 0x0037F38C File Offset: 0x0037D58C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BindEventHit()
 	{
@@ -202,7 +202,7 @@ public class GameSenseManager : IEntityBuffsChanged
 		this.BindEventWrapper("HIT", 0, 1, EventIconId.Headshot, false, new AbstractHandler[] { abstractHandler });
 	}
 
-	// Token: 0x0600939C RID: 37788 RVA: 0x0037D318 File Offset: 0x0037B518
+	// Token: 0x060093D1 RID: 37841 RVA: 0x0037F3D4 File Offset: 0x0037D5D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BindEventDukes()
 	{
@@ -215,13 +215,13 @@ public class GameSenseManager : IEntityBuffsChanged
 		this.BindEventWrapper("DUKES", 0, 1, EventIconId.Money, true, new AbstractHandler[] { screenHandler });
 	}
 
-	// Token: 0x0600939D RID: 37789 RVA: 0x0037D393 File Offset: 0x0037B593
+	// Token: 0x060093D2 RID: 37842 RVA: 0x0037F44F File Offset: 0x0037D64F
 	public void Cleanup()
 	{
 		GameStats.OnChangedDelegates -= this.GameStats_OnChanged;
 	}
 
-	// Token: 0x0600939E RID: 37790 RVA: 0x0037D3A6 File Offset: 0x0037B5A6
+	// Token: 0x060093D3 RID: 37843 RVA: 0x0037F462 File Offset: 0x0037D662
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BindEventWrapper(string _eventName, int _minValue, int _maxValue, EventIconId _icon, bool _optionalValue, params AbstractHandler[] _handlers)
 	{
@@ -229,7 +229,7 @@ public class GameSenseManager : IEntityBuffsChanged
 		this.registeredEvents.Add(_eventName);
 	}
 
-	// Token: 0x0600939F RID: 37791 RVA: 0x0037D3C8 File Offset: 0x0037B5C8
+	// Token: 0x060093D4 RID: 37844 RVA: 0x0037F484 File Offset: 0x0037D684
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ResetEventValues()
 	{
@@ -239,7 +239,7 @@ public class GameSenseManager : IEntityBuffsChanged
 		}
 	}
 
-	// Token: 0x060093A0 RID: 37792 RVA: 0x0037D424 File Offset: 0x0037B624
+	// Token: 0x060093D5 RID: 37845 RVA: 0x0037F4E0 File Offset: 0x0037D6E0
 	public void SessionStarted(EntityPlayerLocal _playerEntity)
 	{
 		this.ResetEventValues();
@@ -257,7 +257,7 @@ public class GameSenseManager : IEntityBuffsChanged
 		this.dukesItem = ItemClass.GetItem(TraderInfo.CurrencyItem, false);
 	}
 
-	// Token: 0x060093A1 RID: 37793 RVA: 0x0037D4B0 File Offset: 0x0037B6B0
+	// Token: 0x060093D6 RID: 37846 RVA: 0x0037F56C File Offset: 0x0037D76C
 	public void SessionEnded()
 	{
 		this.ResetEventValues();
@@ -270,7 +270,7 @@ public class GameSenseManager : IEntityBuffsChanged
 		this.dukesItem = null;
 	}
 
-	// Token: 0x060093A2 RID: 37794 RVA: 0x0037D4EC File Offset: 0x0037B6EC
+	// Token: 0x060093D7 RID: 37847 RVA: 0x0037F5A8 File Offset: 0x0037D7A8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void GameStats_OnChanged(EnumGameStats _gameStat, object _newValue)
 	{
@@ -280,7 +280,7 @@ public class GameSenseManager : IEntityBuffsChanged
 		}
 	}
 
-	// Token: 0x060093A3 RID: 37795 RVA: 0x0037D500 File Offset: 0x0037B700
+	// Token: 0x060093D8 RID: 37848 RVA: 0x0037F5BC File Offset: 0x0037D7BC
 	public void Update()
 	{
 		if (!GSClient.Instance.isClientActive())
@@ -293,7 +293,7 @@ public class GameSenseManager : IEntityBuffsChanged
 		this.UpdateEventDukes();
 	}
 
-	// Token: 0x060093A4 RID: 37796 RVA: 0x0037D528 File Offset: 0x0037B728
+	// Token: 0x060093D9 RID: 37849 RVA: 0x0037F5E4 File Offset: 0x0037D7E4
 	public void UpdateEventTime(ulong _worldTime)
 	{
 		if (!GSClient.Instance.isClientActive())
@@ -310,7 +310,7 @@ public class GameSenseManager : IEntityBuffsChanged
 		GSClient.Instance.SendEvent("TIME", num, null);
 	}
 
-	// Token: 0x060093A5 RID: 37797 RVA: 0x0037D57C File Offset: 0x0037B77C
+	// Token: 0x060093DA RID: 37850 RVA: 0x0037F638 File Offset: 0x0037D838
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateEventAmmo()
 	{
@@ -346,7 +346,7 @@ public class GameSenseManager : IEntityBuffsChanged
 		GSClient.Instance.SendEvent("AMMO", num2, null);
 	}
 
-	// Token: 0x060093A6 RID: 37798 RVA: 0x0037D68A File Offset: 0x0037B88A
+	// Token: 0x060093DB RID: 37851 RVA: 0x0037F746 File Offset: 0x0037D946
 	public void UpdateEventHealth(int _value)
 	{
 		if (!GSClient.Instance.isClientActive())
@@ -356,7 +356,7 @@ public class GameSenseManager : IEntityBuffsChanged
 		GSClient.Instance.SendEvent("HEALTH", _value, null);
 	}
 
-	// Token: 0x060093A7 RID: 37799 RVA: 0x0037D6AC File Offset: 0x0037B8AC
+	// Token: 0x060093DC RID: 37852 RVA: 0x0037F768 File Offset: 0x0037D968
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateEventDurability()
 	{
@@ -383,7 +383,7 @@ public class GameSenseManager : IEntityBuffsChanged
 		GSClient.Instance.SendEvent("DURABILITY", num, null);
 	}
 
-	// Token: 0x060093A8 RID: 37800 RVA: 0x0037D764 File Offset: 0x0037B964
+	// Token: 0x060093DD RID: 37853 RVA: 0x0037F820 File Offset: 0x0037DA20
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateEventStealth()
 	{
@@ -401,14 +401,14 @@ public class GameSenseManager : IEntityBuffsChanged
 		GSClient.Instance.SendEvent("STEALTH", num, null);
 	}
 
-	// Token: 0x060093A9 RID: 37801 RVA: 0x0037D7C7 File Offset: 0x0037B9C7
+	// Token: 0x060093DE RID: 37854 RVA: 0x0037F883 File Offset: 0x0037DA83
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateEventBleeding(bool _isBleeding)
 	{
 		GSClient.Instance.SendEvent("BLEEDING", _isBleeding ? 1 : 0, null);
 	}
 
-	// Token: 0x060093AA RID: 37802 RVA: 0x0037D7E0 File Offset: 0x0037B9E0
+	// Token: 0x060093DF RID: 37855 RVA: 0x0037F89C File Offset: 0x0037DA9C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateEventBloodmoon(ulong _worldTime)
 	{
@@ -443,7 +443,7 @@ public class GameSenseManager : IEntityBuffsChanged
 		GSClient.Instance.SendEvent("BLOODMOON", num, null);
 	}
 
-	// Token: 0x060093AB RID: 37803 RVA: 0x0037D8A8 File Offset: 0x0037BAA8
+	// Token: 0x060093E0 RID: 37856 RVA: 0x0037F964 File Offset: 0x0037DB64
 	public void UpdateEventCompass(float _rotation)
 	{
 		if (!GSClient.Instance.isClientActive())
@@ -498,7 +498,7 @@ public class GameSenseManager : IEntityBuffsChanged
 		GSClient.Instance.SendEvent("NORTHWEST", (edirection == GameSenseManager.EDirection45.NW) ? 1 : 0, null);
 	}
 
-	// Token: 0x060093AC RID: 37804 RVA: 0x0037DA18 File Offset: 0x0037BC18
+	// Token: 0x060093E1 RID: 37857 RVA: 0x0037FAD4 File Offset: 0x0037DCD4
 	public void UpdateEventHit()
 	{
 		if (!GSClient.Instance.isClientActive())
@@ -513,7 +513,7 @@ public class GameSenseManager : IEntityBuffsChanged
 		}
 	}
 
-	// Token: 0x060093AD RID: 37805 RVA: 0x0037DA6D File Offset: 0x0037BC6D
+	// Token: 0x060093E2 RID: 37858 RVA: 0x0037FB29 File Offset: 0x0037DD29
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator StopHitCo()
 	{
@@ -526,7 +526,7 @@ public class GameSenseManager : IEntityBuffsChanged
 		yield break;
 	}
 
-	// Token: 0x060093AE RID: 37806 RVA: 0x0037DA7C File Offset: 0x0037BC7C
+	// Token: 0x060093E3 RID: 37859 RVA: 0x0037FB38 File Offset: 0x0037DD38
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateEventDukes()
 	{
@@ -549,7 +549,7 @@ public class GameSenseManager : IEntityBuffsChanged
 		GSClient.Instance.SendEvent("DUKES", num, contextFrameObject2);
 	}
 
-	// Token: 0x060093AF RID: 37807 RVA: 0x0037DB24 File Offset: 0x0037BD24
+	// Token: 0x060093E4 RID: 37860 RVA: 0x0037FBE0 File Offset: 0x0037DDE0
 	public void EntityBuffAdded(BuffValue _buff)
 	{
 		if (_buff.BuffClass.Name.EqualsCaseInsensitive("buffInjuryBleeding"))
@@ -558,7 +558,7 @@ public class GameSenseManager : IEntityBuffsChanged
 		}
 	}
 
-	// Token: 0x060093B0 RID: 37808 RVA: 0x0037DB44 File Offset: 0x0037BD44
+	// Token: 0x060093E5 RID: 37861 RVA: 0x0037FC00 File Offset: 0x0037DE00
 	public void EntityBuffRemoved(BuffValue _buff)
 	{
 		if (_buff.BuffClass.Name.EqualsCaseInsensitive("buffInjuryBleeding"))
@@ -567,160 +567,160 @@ public class GameSenseManager : IEntityBuffsChanged
 		}
 	}
 
-	// Token: 0x04006E1A RID: 28186
+	// Token: 0x04006E38 RID: 28216
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly HashSet<string> registeredEvents = new HashSet<string>();
 
-	// Token: 0x04006E1B RID: 28187
+	// Token: 0x04006E39 RID: 28217
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string GameSenseGameName = "7dtd";
 
-	// Token: 0x04006E1C RID: 28188
+	// Token: 0x04006E3A RID: 28218
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string GameSenseGameNameFull = "7 Days to Die";
 
-	// Token: 0x04006E1D RID: 28189
+	// Token: 0x04006E3B RID: 28219
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string GameSenseGameDeveloper = "The Fun Pimps";
 
-	// Token: 0x04006E1E RID: 28190
+	// Token: 0x04006E3C RID: 28220
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string EventHealth = "HEALTH";
 
-	// Token: 0x04006E1F RID: 28191
+	// Token: 0x04006E3D RID: 28221
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string EventAmmo = "AMMO";
 
-	// Token: 0x04006E20 RID: 28192
+	// Token: 0x04006E3E RID: 28222
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string EventTime = "TIME";
 
-	// Token: 0x04006E21 RID: 28193
+	// Token: 0x04006E3F RID: 28223
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string EventDurability = "DURABILITY";
 
-	// Token: 0x04006E22 RID: 28194
+	// Token: 0x04006E40 RID: 28224
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string EventStealth = "STEALTH";
 
-	// Token: 0x04006E23 RID: 28195
+	// Token: 0x04006E41 RID: 28225
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string EventBleeding = "BLEEDING";
 
-	// Token: 0x04006E24 RID: 28196
+	// Token: 0x04006E42 RID: 28226
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string BleedingBuffName = "buffInjuryBleeding";
 
-	// Token: 0x04006E25 RID: 28197
+	// Token: 0x04006E43 RID: 28227
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string EventBloodmoon = "BLOODMOON";
 
-	// Token: 0x04006E26 RID: 28198
+	// Token: 0x04006E44 RID: 28228
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int BloodmoonBlinkWarningHours = 2;
 
-	// Token: 0x04006E27 RID: 28199
+	// Token: 0x04006E45 RID: 28229
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string EventHit = "HIT";
 
-	// Token: 0x04006E28 RID: 28200
+	// Token: 0x04006E46 RID: 28230
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float HitEventDuration = 0.5f;
 
-	// Token: 0x04006E29 RID: 28201
+	// Token: 0x04006E47 RID: 28231
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string EventDukes = "DUKES";
 
-	// Token: 0x04006E2A RID: 28202
+	// Token: 0x04006E48 RID: 28232
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string DukesStringValueKey = "dukesstring";
 
-	// Token: 0x04006E2B RID: 28203
+	// Token: 0x04006E49 RID: 28233
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string DukesLabelLocKey = "gamesenseDukesLabel";
 
-	// Token: 0x04006E2C RID: 28204
+	// Token: 0x04006E4A RID: 28234
 	[PublicizedFrom(EAccessModifier.Private)]
 	public WeakReference<EntityPlayerLocal> entityPlayer;
 
-	// Token: 0x04006E2D RID: 28205
+	// Token: 0x04006E4B RID: 28235
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int lastTimePercent = -1;
 
-	// Token: 0x04006E2E RID: 28206
+	// Token: 0x04006E4C RID: 28236
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int previousSlotIndex = -1;
 
-	// Token: 0x04006E2F RID: 28207
+	// Token: 0x04006E4D RID: 28237
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int previousAmmoPercentage = -1;
 
-	// Token: 0x04006E30 RID: 28208
+	// Token: 0x04006E4E RID: 28238
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int previousDurability = -1;
 
-	// Token: 0x04006E31 RID: 28209
+	// Token: 0x04006E4F RID: 28239
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int previousStealth = -1;
 
-	// Token: 0x04006E32 RID: 28210
+	// Token: 0x04006E50 RID: 28240
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int bloodMoonDay;
 
-	// Token: 0x04006E33 RID: 28211
+	// Token: 0x04006E51 RID: 28241
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int bloodMoonWarning;
 
-	// Token: 0x04006E34 RID: 28212
+	// Token: 0x04006E52 RID: 28242
 	[TupleElementNames(new string[] { "duskHour", "dawnHour" })]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ValueTuple<int, int> duskDawnTime;
 
-	// Token: 0x04006E35 RID: 28213
+	// Token: 0x04006E53 RID: 28243
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int lastBloodMoonValue = -1;
 
-	// Token: 0x04006E36 RID: 28214
+	// Token: 0x04006E54 RID: 28244
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameSenseManager.EDirection45 lastDirection = GameSenseManager.EDirection45.None;
 
-	// Token: 0x04006E37 RID: 28215
+	// Token: 0x04006E55 RID: 28245
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float stopHitEventTime = -1f;
 
-	// Token: 0x04006E38 RID: 28216
+	// Token: 0x04006E56 RID: 28246
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Coroutine stopHitEventCoroutine;
 
-	// Token: 0x04006E39 RID: 28217
+	// Token: 0x04006E57 RID: 28247
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float dukesNextTime;
 
-	// Token: 0x04006E3A RID: 28218
+	// Token: 0x04006E58 RID: 28248
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemValue dukesItem;
 
-	// Token: 0x02001219 RID: 4633
+	// Token: 0x0200121E RID: 4638
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum EDirection45
 	{
-		// Token: 0x04006E3C RID: 28220
+		// Token: 0x04006E5A RID: 28250
 		N,
-		// Token: 0x04006E3D RID: 28221
+		// Token: 0x04006E5B RID: 28251
 		NE,
-		// Token: 0x04006E3E RID: 28222
+		// Token: 0x04006E5C RID: 28252
 		E,
-		// Token: 0x04006E3F RID: 28223
+		// Token: 0x04006E5D RID: 28253
 		SE,
-		// Token: 0x04006E40 RID: 28224
+		// Token: 0x04006E5E RID: 28254
 		S,
-		// Token: 0x04006E41 RID: 28225
+		// Token: 0x04006E5F RID: 28255
 		SW,
-		// Token: 0x04006E42 RID: 28226
+		// Token: 0x04006E60 RID: 28256
 		W,
-		// Token: 0x04006E43 RID: 28227
+		// Token: 0x04006E61 RID: 28257
 		NW,
-		// Token: 0x04006E44 RID: 28228
+		// Token: 0x04006E62 RID: 28258
 		None
 	}
 }

@@ -5,10 +5,10 @@ using System.Xml;
 using Unity.Collections;
 using UnityEngine;
 
-// Token: 0x02000C6F RID: 3183
+// Token: 0x02000C70 RID: 3184
 public class WorldDecoratorPOIFromImage : IWorldDecorator
 {
-	// Token: 0x06006046 RID: 24646 RVA: 0x00264408 File Offset: 0x00262608
+	// Token: 0x06006067 RID: 24679 RVA: 0x00265784 File Offset: 0x00263984
 	public WorldDecoratorPOIFromImage(string _levelName, string _worldPath, DynamicPrefabDecorator _prefabDecorator, int _worldX, int _worldZ, Texture2D _splat3Tex = null, bool _bChangeWaterDensity = true, int _worldScale = 1, HeightMap _heightMap = null, Texture2D _splat4Tex = null)
 	{
 		this.m_PrefabDecorator = _prefabDecorator;
@@ -22,7 +22,7 @@ public class WorldDecoratorPOIFromImage : IWorldDecorator
 		this.splat4Tex = _splat4Tex;
 	}
 
-	// Token: 0x06006047 RID: 24647 RVA: 0x00264461 File Offset: 0x00262661
+	// Token: 0x06006068 RID: 24680 RVA: 0x002657DD File Offset: 0x002639DD
 	public IEnumerator InitData()
 	{
 		MicroStopwatch msw = new MicroStopwatch(true);
@@ -196,14 +196,14 @@ public class WorldDecoratorPOIFromImage : IWorldDecorator
 		yield break;
 	}
 
-	// Token: 0x06006048 RID: 24648 RVA: 0x00264470 File Offset: 0x00262670
+	// Token: 0x06006069 RID: 24681 RVA: 0x002657EC File Offset: 0x002639EC
 	public void GetWaterChunks16x16(out int _water16x16ChunksW, out byte[] _water16x16Chunks)
 	{
 		_water16x16ChunksW = this.water16x16ChunksW;
 		_water16x16Chunks = this.water16x16Chunks;
 	}
 
-	// Token: 0x06006049 RID: 24649 RVA: 0x00264484 File Offset: 0x00262684
+	// Token: 0x0600606A RID: 24682 RVA: 0x00265800 File Offset: 0x00263A00
 	public static List<WaterInfo> LoadWaterInfo(string _filename)
 	{
 		if (!SdFile.Exists(_filename))
@@ -255,7 +255,7 @@ public class WorldDecoratorPOIFromImage : IWorldDecorator
 		return list;
 	}
 
-	// Token: 0x0600604A RID: 24650 RVA: 0x0026463C File Offset: 0x0026283C
+	// Token: 0x0600606B RID: 24683 RVA: 0x002659B8 File Offset: 0x00263BB8
 	public void DecorateChunkOverlapping(World _world, Chunk _chunk, Chunk _c10, Chunk _c01, Chunk _c11, int seed)
 	{
 		if (this.m_Poi == null)
@@ -393,55 +393,55 @@ public class WorldDecoratorPOIFromImage : IWorldDecorator
 		GameRandomManager.Instance.FreeGameRandom(gameRandom);
 	}
 
-	// Token: 0x04004BA3 RID: 19363
+	// Token: 0x04004BB6 RID: 19382
 	public WorldGridCompressedData<byte> m_Poi;
 
-	// Token: 0x04004BA4 RID: 19364
+	// Token: 0x04004BB7 RID: 19383
 	public int worldScale;
 
-	// Token: 0x04004BA5 RID: 19365
+	// Token: 0x04004BB8 RID: 19384
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int worldSizeX;
 
-	// Token: 0x04004BA6 RID: 19366
+	// Token: 0x04004BB9 RID: 19385
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int worldSizeZ;
 
-	// Token: 0x04004BA7 RID: 19367
+	// Token: 0x04004BBA RID: 19386
 	[PublicizedFrom(EAccessModifier.Private)]
 	public HeightMap heightMap;
 
-	// Token: 0x04004BA8 RID: 19368
+	// Token: 0x04004BBB RID: 19387
 	[PublicizedFrom(EAccessModifier.Private)]
 	public DynamicPrefabDecorator m_PrefabDecorator;
 
-	// Token: 0x04004BA9 RID: 19369
+	// Token: 0x04004BBC RID: 19388
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bChangeWaterDensity;
 
-	// Token: 0x04004BAA RID: 19370
+	// Token: 0x04004BBD RID: 19389
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly string worldPath;
 
-	// Token: 0x04004BAB RID: 19371
+	// Token: 0x04004BBE RID: 19390
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Texture2D splat3Tex;
 
-	// Token: 0x04004BAC RID: 19372
+	// Token: 0x04004BBF RID: 19391
 	public int splat3Width;
 
-	// Token: 0x04004BAD RID: 19373
+	// Token: 0x04004BC0 RID: 19392
 	public int splat3Height;
 
-	// Token: 0x04004BAE RID: 19374
+	// Token: 0x04004BC1 RID: 19393
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Texture2D splat4Tex;
 
-	// Token: 0x04004BAF RID: 19375
+	// Token: 0x04004BC2 RID: 19394
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte[] water16x16Chunks;
 
-	// Token: 0x04004BB0 RID: 19376
+	// Token: 0x04004BC3 RID: 19395
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int water16x16ChunksW;
 }

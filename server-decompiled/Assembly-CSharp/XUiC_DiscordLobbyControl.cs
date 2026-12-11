@@ -2,11 +2,11 @@
 using Discord.Sdk;
 using UnityEngine.Scripting;
 
-// Token: 0x0200034D RID: 845
+// Token: 0x0200034C RID: 844
 [Preserve]
 public class XUiC_DiscordLobbyControl : XUiController
 {
-	// Token: 0x06001840 RID: 6208 RVA: 0x0008AAD0 File Offset: 0x00088CD0
+	// Token: 0x0600184A RID: 6218 RVA: 0x0008ABE4 File Offset: 0x00088DE4
 	public override void Init()
 	{
 		base.Init();
@@ -36,35 +36,35 @@ public class XUiC_DiscordLobbyControl : XUiController
 		}
 	}
 
-	// Token: 0x06001841 RID: 6209 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x0600184B RID: 6219 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onLobbyStateChanged(DiscordManager.LobbyInfo _lobby, bool _isReady, bool _isJoined)
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06001842 RID: 6210 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x0600184C RID: 6220 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onCallStatusChanged(DiscordManager.CallInfo _call, Call.Status _callStatus)
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06001843 RID: 6211 RVA: 0x0008ABD2 File Offset: 0x00088DD2
+	// Token: 0x0600184D RID: 6221 RVA: 0x0008ACE6 File Offset: 0x00088EE6
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnJoinPressed(XUiController _sender, int _mouseButton)
 	{
 		DiscordManager.Instance.JoinLobbyVoice(this.lobbyType);
 	}
 
-	// Token: 0x06001844 RID: 6212 RVA: 0x0008ABE4 File Offset: 0x00088DE4
+	// Token: 0x0600184E RID: 6222 RVA: 0x0008ACF8 File Offset: 0x00088EF8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnLeavePressed(XUiController _sender, int _mouseButton)
 	{
 		DiscordManager.Instance.LeaveLobbyVoice(true);
 	}
 
-	// Token: 0x06001845 RID: 6213 RVA: 0x0008ABF1 File Offset: 0x00088DF1
+	// Token: 0x0600184F RID: 6223 RVA: 0x0008AD05 File Offset: 0x00088F05
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -75,7 +75,7 @@ public class XUiC_DiscordLobbyControl : XUiController
 		}
 	}
 
-	// Token: 0x06001846 RID: 6214 RVA: 0x0008AC10 File Offset: 0x00088E10
+	// Token: 0x06001850 RID: 6224 RVA: 0x0008AD24 File Offset: 0x00088F24
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -108,7 +108,7 @@ public class XUiC_DiscordLobbyControl : XUiController
 		return true;
 	}
 
-	// Token: 0x06001847 RID: 6215 RVA: 0x0008ACFA File Offset: 0x00088EFA
+	// Token: 0x06001851 RID: 6225 RVA: 0x0008AE0E File Offset: 0x0008900E
 	public override bool ParseAttribute(string _name, string _value)
 	{
 		if (_name == "lobby_type")
@@ -120,11 +120,11 @@ public class XUiC_DiscordLobbyControl : XUiController
 		return base.ParseAttribute(_name, _value);
 	}
 
-	// Token: 0x04000FAB RID: 4011
+	// Token: 0x04000FAE RID: 4014
 	[PublicizedFrom(EAccessModifier.Private)]
 	public DiscordManager.ELobbyType lobbyType;
 
-	// Token: 0x04000FAC RID: 4012
+	// Token: 0x04000FAF RID: 4015
 	[PublicizedFrom(EAccessModifier.Private)]
 	public DiscordManager.LobbyInfo lobby;
 }

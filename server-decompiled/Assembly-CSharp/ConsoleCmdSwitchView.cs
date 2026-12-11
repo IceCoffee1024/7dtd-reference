@@ -2,25 +2,25 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x020002AE RID: 686
+// Token: 0x020002AD RID: 685
 [Preserve]
 public class ConsoleCmdSwitchView : ConsoleCmdAbstract
 {
-	// Token: 0x060013B9 RID: 5049 RVA: 0x000787FE File Offset: 0x000769FE
+	// Token: 0x060013C4 RID: 5060 RVA: 0x000788DA File Offset: 0x00076ADA
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "switchview", "sv" };
 	}
 
-	// Token: 0x060013BA RID: 5050 RVA: 0x00078816 File Offset: 0x00076A16
+	// Token: 0x060013C5 RID: 5061 RVA: 0x000788F2 File Offset: 0x00076AF2
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Switch between fpv and tpv";
 	}
 
-	// Token: 0x060013BB RID: 5051 RVA: 0x00078820 File Offset: 0x00076A20
+	// Token: 0x060013C6 RID: 5062 RVA: 0x000788FC File Offset: 0x00076AFC
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (GameManager.Instance.World.GetPrimaryPlayer() == null)

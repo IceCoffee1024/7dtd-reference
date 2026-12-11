@@ -11,10 +11,10 @@ using SpaceWizards.HttpListener;
 
 namespace Webserver
 {
-	// Token: 0x02001B1A RID: 6938
+	// Token: 0x02001B2C RID: 6956
 	public static class OpenID
 	{
-		// Token: 0x0600D0C8 RID: 53448 RVA: 0x004B9E88 File Offset: 0x004B8088
+		// Token: 0x0600D138 RID: 53560 RVA: 0x004BD1C0 File Offset: 0x004BB3C0
 		[PublicizedFrom(EAccessModifier.Private)]
 		static OpenID()
 		{
@@ -95,7 +95,7 @@ namespace Webserver
 			};
 		}
 
-		// Token: 0x0600D0C9 RID: 53449 RVA: 0x004B9F28 File Offset: 0x004B8128
+		// Token: 0x0600D139 RID: 53561 RVA: 0x004BD260 File Offset: 0x004BB460
 		public static string GetOpenIdLoginUrl(string _returnHost, string _returnUrl)
 		{
 			Dictionary<string, string> dictionary = new Dictionary<string, string>
@@ -110,7 +110,7 @@ namespace Webserver
 			return "https://steamcommunity.com/openid/login?" + OpenID.buildUrlParams(dictionary);
 		}
 
-		// Token: 0x0600D0CA RID: 53450 RVA: 0x004B9FA4 File Offset: 0x004B81A4
+		// Token: 0x0600D13A RID: 53562 RVA: 0x004BD2DC File Offset: 0x004BB4DC
 		public static ulong Validate(SpaceWizards.HttpListener.HttpListenerRequest _req)
 		{
 			string value = OpenID.getValue(_req, "openid.mode");
@@ -190,7 +190,7 @@ namespace Webserver
 			return 0UL;
 		}
 
-		// Token: 0x0600D0CB RID: 53451 RVA: 0x004BA244 File Offset: 0x004B8444
+		// Token: 0x0600D13B RID: 53563 RVA: 0x004BD57C File Offset: 0x004BB77C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static string buildUrlParams(Dictionary<string, string> _queryParams)
 		{
@@ -208,7 +208,7 @@ namespace Webserver
 			return string.Join("&", array);
 		}
 
-		// Token: 0x0600D0CC RID: 53452 RVA: 0x004BA2D0 File Offset: 0x004B84D0
+		// Token: 0x0600D13C RID: 53564 RVA: 0x004BD608 File Offset: 0x004BB808
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static string getValue(SpaceWizards.HttpListener.HttpListenerRequest _req, string _name)
 		{
@@ -220,7 +220,7 @@ namespace Webserver
 			return queryString[_name];
 		}
 
-		// Token: 0x0600D0CD RID: 53453 RVA: 0x004BA300 File Offset: 0x004B8500
+		// Token: 0x0600D13D RID: 53565 RVA: 0x004BD638 File Offset: 0x004BB838
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void PrintOpenIdResponse(SpaceWizards.HttpListener.HttpListenerRequest _req)
 		{
@@ -231,27 +231,27 @@ namespace Webserver
 			}
 		}
 
-		// Token: 0x04009DFE RID: 40446
+		// Token: 0x04009E69 RID: 40553
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string STEAM_LOGIN = "https://steamcommunity.com/openid/login";
 
-		// Token: 0x04009DFF RID: 40447
+		// Token: 0x04009E6A RID: 40554
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly Regex steamIdUrlMatcher = new Regex("^https?:\\/\\/steamcommunity\\.com\\/openid\\/id\\/([0-9]{17,18})");
 
-		// Token: 0x04009E00 RID: 40448
+		// Token: 0x04009E6B RID: 40555
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly X509Certificate2 caCert = new X509Certificate2(GameIO.GetGameDir("Data/Web") + "/steam-rootca.cer");
 
-		// Token: 0x04009E01 RID: 40449
+		// Token: 0x04009E6C RID: 40556
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly X509Certificate2 caIntermediateCert = new X509Certificate2(GameIO.GetGameDir("Data/Web") + "/steam-intermediate.cer");
 
-		// Token: 0x04009E02 RID: 40450
+		// Token: 0x04009E6D RID: 40557
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static bool verboseSsl = false;
 
-		// Token: 0x04009E03 RID: 40451
+		// Token: 0x04009E6E RID: 40558
 		public static bool debugOpenId;
 	}
 }

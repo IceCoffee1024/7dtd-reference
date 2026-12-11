@@ -1,5 +1,5 @@
 ﻿using System;
 
-// Token: 0x020009D9 RID: 2521
-// (Invoke) Token: 0x06004A3A RID: 19002
+// Token: 0x020009DB RID: 2523
+// (Invoke) Token: 0x06004A5C RID: 19036
 public delegate void QuestEvent_FloatEvent(float val);

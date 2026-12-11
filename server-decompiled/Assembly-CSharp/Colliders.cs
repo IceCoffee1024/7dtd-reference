@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020013EF RID: 5103
+// Token: 0x020013F4 RID: 5108
 public class Colliders
 {
-	// Token: 0x0600A000 RID: 40960 RVA: 0x003C5FF0 File Offset: 0x003C41F0
+	// Token: 0x0600A039 RID: 41017 RVA: 0x003C8540 File Offset: 0x003C6740
 	public static bool Trace(Rigidbody body, Vector3 dir, float distance, int layerMask, out RaycastHit hitInfo)
 	{
 		hitInfo = default(RaycastHit);
@@ -30,7 +30,7 @@ public class Colliders
 		return hitInfo.collider != null;
 	}
 
-	// Token: 0x0600A001 RID: 40961 RVA: 0x003C607C File Offset: 0x003C427C
+	// Token: 0x0600A03A RID: 41018 RVA: 0x003C85CC File Offset: 0x003C67CC
 	public static RaycastHit[] TraceAll(Rigidbody body, Vector3 dir, float distance, int layerMask)
 	{
 		if (layerMask == 0)

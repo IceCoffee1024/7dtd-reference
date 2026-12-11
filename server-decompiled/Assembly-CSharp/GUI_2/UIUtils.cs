@@ -6,11 +6,11 @@ using UnityEngine;
 
 namespace GUI_2
 {
-	// Token: 0x02001709 RID: 5897
+	// Token: 0x02001719 RID: 5913
 	public static class UIUtils
 	{
-		// Token: 0x17001717 RID: 5911
-		// (get) Token: 0x0600B824 RID: 47140 RVA: 0x0044116D File Offset: 0x0043F36D
+		// Token: 0x1700172D RID: 5933
+		// (get) Token: 0x0600B88A RID: 47242 RVA: 0x004441F5 File Offset: 0x004423F5
 		public static INGUIAtlas IconAtlas
 		{
 			get
@@ -19,7 +19,7 @@ namespace GUI_2
 			}
 		}
 
-		// Token: 0x0600B825 RID: 47141 RVA: 0x00441174 File Offset: 0x0043F374
+		// Token: 0x0600B88B RID: 47243 RVA: 0x004441FC File Offset: 0x004423FC
 		public static string GetSpriteName(UIUtils.ButtonIcon _icon)
 		{
 			if (PlayerInputManager.InputStyleFromSelectedIconStyle() != PlayerInputManager.InputStyle.PS4)
@@ -29,7 +29,7 @@ namespace GUI_2
 			return UIUtils.buttonIconMapPS[_icon];
 		}
 
-		// Token: 0x0600B826 RID: 47142 RVA: 0x00441198 File Offset: 0x0043F398
+		// Token: 0x0600B88C RID: 47244 RVA: 0x00444220 File Offset: 0x00442420
 		public static UIUtils.ButtonIcon GetButtonIconForAction(PlayerAction _action)
 		{
 			if (_action == null)
@@ -54,17 +54,17 @@ namespace GUI_2
 			return UIUtils.ButtonIcon.None;
 		}
 
-		// Token: 0x0600B827 RID: 47143 RVA: 0x00441229 File Offset: 0x0043F429
+		// Token: 0x0600B88D RID: 47245 RVA: 0x004442B1 File Offset: 0x004424B1
 		public static void LoadAtlas()
 		{
 			UIUtils.symbolAtlas = Resources.Load<UIAtlas>("GUI/Prefabs/SymbolAtlas");
 		}
 
-		// Token: 0x0400899A RID: 35226
+		// Token: 0x040089FC RID: 35324
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static INGUIAtlas symbolAtlas;
 
-		// Token: 0x0400899B RID: 35227
+		// Token: 0x040089FD RID: 35325
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly Dictionary<UIUtils.ButtonIcon, string> buttonIconMapPS = new EnumDictionary<UIUtils.ButtonIcon, string>
 		{
@@ -202,7 +202,7 @@ namespace GUI_2
 			}
 		};
 
-		// Token: 0x0400899C RID: 35228
+		// Token: 0x040089FE RID: 35326
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly Dictionary<UIUtils.ButtonIcon, string> buttonIconMapXB = new EnumDictionary<UIUtils.ButtonIcon, string>
 		{
@@ -340,7 +340,7 @@ namespace GUI_2
 			}
 		};
 
-		// Token: 0x0400899D RID: 35229
+		// Token: 0x040089FF RID: 35327
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly Dictionary<InputControlType, UIUtils.ButtonIcon> iconControlMap = new EnumDictionary<InputControlType, UIUtils.ButtonIcon>
 		{
@@ -486,80 +486,80 @@ namespace GUI_2
 			}
 		};
 
-		// Token: 0x0400899E RID: 35230
+		// Token: 0x04008A00 RID: 35328
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly HashSet<PlayerAction> loggedMissingBindingSources = new HashSet<PlayerAction>();
 
-		// Token: 0x0200170A RID: 5898
+		// Token: 0x0200171A RID: 5914
 		public enum ButtonIcon
 		{
-			// Token: 0x040089A0 RID: 35232
+			// Token: 0x04008A02 RID: 35330
 			FaceButtonSouth,
-			// Token: 0x040089A1 RID: 35233
+			// Token: 0x04008A03 RID: 35331
 			FaceButtonNorth,
-			// Token: 0x040089A2 RID: 35234
+			// Token: 0x04008A04 RID: 35332
 			FaceButtonEast,
-			// Token: 0x040089A3 RID: 35235
+			// Token: 0x04008A05 RID: 35333
 			FaceButtonWest,
-			// Token: 0x040089A4 RID: 35236
+			// Token: 0x04008A06 RID: 35334
 			ConfirmButton,
-			// Token: 0x040089A5 RID: 35237
+			// Token: 0x04008A07 RID: 35335
 			CancelButton,
-			// Token: 0x040089A6 RID: 35238
+			// Token: 0x04008A08 RID: 35336
 			LeftBumper,
-			// Token: 0x040089A7 RID: 35239
+			// Token: 0x04008A09 RID: 35337
 			RightBumper,
-			// Token: 0x040089A8 RID: 35240
+			// Token: 0x04008A0A RID: 35338
 			LeftTrigger,
-			// Token: 0x040089A9 RID: 35241
+			// Token: 0x04008A0B RID: 35339
 			RightTrigger,
-			// Token: 0x040089AA RID: 35242
+			// Token: 0x04008A0C RID: 35340
 			LeftStick,
-			// Token: 0x040089AB RID: 35243
+			// Token: 0x04008A0D RID: 35341
 			LeftStickUpDown,
-			// Token: 0x040089AC RID: 35244
+			// Token: 0x04008A0E RID: 35342
 			LeftStickLeftRight,
-			// Token: 0x040089AD RID: 35245
+			// Token: 0x04008A0F RID: 35343
 			LeftStickButton,
-			// Token: 0x040089AE RID: 35246
+			// Token: 0x04008A10 RID: 35344
 			LeftStickLeft,
-			// Token: 0x040089AF RID: 35247
+			// Token: 0x04008A11 RID: 35345
 			LeftStickRight,
-			// Token: 0x040089B0 RID: 35248
+			// Token: 0x04008A12 RID: 35346
 			LeftStickUp,
-			// Token: 0x040089B1 RID: 35249
+			// Token: 0x04008A13 RID: 35347
 			LeftStickDown,
-			// Token: 0x040089B2 RID: 35250
+			// Token: 0x04008A14 RID: 35348
 			RightStick,
-			// Token: 0x040089B3 RID: 35251
+			// Token: 0x04008A15 RID: 35349
 			RightStickUpDown,
-			// Token: 0x040089B4 RID: 35252
+			// Token: 0x04008A16 RID: 35350
 			RightStickLeftRight,
-			// Token: 0x040089B5 RID: 35253
+			// Token: 0x04008A17 RID: 35351
 			RightStickButton,
-			// Token: 0x040089B6 RID: 35254
+			// Token: 0x04008A18 RID: 35352
 			RightStickLeft,
-			// Token: 0x040089B7 RID: 35255
+			// Token: 0x04008A19 RID: 35353
 			RightStickRight,
-			// Token: 0x040089B8 RID: 35256
+			// Token: 0x04008A1A RID: 35354
 			RightStickUp,
-			// Token: 0x040089B9 RID: 35257
+			// Token: 0x04008A1B RID: 35355
 			RightStickDown,
-			// Token: 0x040089BA RID: 35258
+			// Token: 0x04008A1C RID: 35356
 			DPadLeft,
-			// Token: 0x040089BB RID: 35259
+			// Token: 0x04008A1D RID: 35357
 			DPadRight,
-			// Token: 0x040089BC RID: 35260
+			// Token: 0x04008A1E RID: 35358
 			DPadUp,
-			// Token: 0x040089BD RID: 35261
+			// Token: 0x04008A1F RID: 35359
 			DPadDown,
-			// Token: 0x040089BE RID: 35262
+			// Token: 0x04008A20 RID: 35360
 			StartButton,
-			// Token: 0x040089BF RID: 35263
+			// Token: 0x04008A21 RID: 35361
 			BackButton,
-			// Token: 0x040089C0 RID: 35264
+			// Token: 0x04008A22 RID: 35362
 			None,
-			// Token: 0x040089C1 RID: 35265
+			// Token: 0x04008A23 RID: 35363
 			Count
 		}
 	}

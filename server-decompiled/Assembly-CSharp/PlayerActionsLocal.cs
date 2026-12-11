@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using InControl;
 
-// Token: 0x0200056D RID: 1389
+// Token: 0x0200056C RID: 1388
 public class PlayerActionsLocal : PlayerActionsBase
 {
-	// Token: 0x170004BB RID: 1211
-	// (get) Token: 0x06002CCC RID: 11468 RVA: 0x0011D470 File Offset: 0x0011B670
+	// Token: 0x170004BA RID: 1210
+	// (get) Token: 0x06002CDD RID: 11485 RVA: 0x0011D600 File Offset: 0x0011B800
 	public int InventorySlotWasPressed
 	{
 		get
@@ -22,8 +22,8 @@ public class PlayerActionsLocal : PlayerActionsBase
 		}
 	}
 
-	// Token: 0x170004BC RID: 1212
-	// (get) Token: 0x06002CCD RID: 11469 RVA: 0x0011D4AC File Offset: 0x0011B6AC
+	// Token: 0x170004BB RID: 1211
+	// (get) Token: 0x06002CDE RID: 11486 RVA: 0x0011D63C File Offset: 0x0011B83C
 	public int InventorySlotWasReleased
 	{
 		get
@@ -39,8 +39,8 @@ public class PlayerActionsLocal : PlayerActionsBase
 		}
 	}
 
-	// Token: 0x170004BD RID: 1213
-	// (get) Token: 0x06002CCE RID: 11470 RVA: 0x0011D4E8 File Offset: 0x0011B6E8
+	// Token: 0x170004BC RID: 1212
+	// (get) Token: 0x06002CDF RID: 11487 RVA: 0x0011D678 File Offset: 0x0011B878
 	public int InventorySlotIsPressed
 	{
 		get
@@ -56,19 +56,19 @@ public class PlayerActionsLocal : PlayerActionsBase
 		}
 	}
 
-	// Token: 0x170004BE RID: 1214
-	// (get) Token: 0x06002CCF RID: 11471 RVA: 0x0011D521 File Offset: 0x0011B721
+	// Token: 0x170004BD RID: 1213
+	// (get) Token: 0x06002CE0 RID: 11488 RVA: 0x0011D6B1 File Offset: 0x0011B8B1
 	public PlayerActionsGUI GUIActions { get; }
 
-	// Token: 0x170004BF RID: 1215
-	// (get) Token: 0x06002CD0 RID: 11472 RVA: 0x0011D529 File Offset: 0x0011B729
+	// Token: 0x170004BE RID: 1214
+	// (get) Token: 0x06002CE1 RID: 11489 RVA: 0x0011D6B9 File Offset: 0x0011B8B9
 	public PlayerActionsVehicle VehicleActions { get; }
 
-	// Token: 0x170004C0 RID: 1216
-	// (get) Token: 0x06002CD1 RID: 11473 RVA: 0x0011D531 File Offset: 0x0011B731
+	// Token: 0x170004BF RID: 1215
+	// (get) Token: 0x06002CE2 RID: 11490 RVA: 0x0011D6C1 File Offset: 0x0011B8C1
 	public PlayerActionsPermanent PermanentActions { get; }
 
-	// Token: 0x06002CD2 RID: 11474 RVA: 0x0011D53C File Offset: 0x0011B73C
+	// Token: 0x06002CE3 RID: 11491 RVA: 0x0011D6CC File Offset: 0x0011B8CC
 	public PlayerActionsLocal()
 	{
 		base.Name = "local";
@@ -105,7 +105,7 @@ public class PlayerActionsLocal : PlayerActionsBase
 		this.UpdateDeadzones();
 	}
 
-	// Token: 0x06002CD3 RID: 11475 RVA: 0x0011D6F8 File Offset: 0x0011B8F8
+	// Token: 0x06002CE4 RID: 11492 RVA: 0x0011D888 File Offset: 0x0011BA88
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void CreateActions()
 	{
@@ -248,7 +248,7 @@ public class PlayerActionsLocal : PlayerActionsBase
 		this.AiFreeze.UserData = new PlayerActionData.ActionUserData("inpActAiFreezeName", null, PlayerActionData.GroupDebugFunctions, PlayerActionData.EAppliesToInputType.KbdMouseOnly, true, false, false, true);
 	}
 
-	// Token: 0x06002CD4 RID: 11476 RVA: 0x0011E410 File Offset: 0x0011C610
+	// Token: 0x06002CE5 RID: 11493 RVA: 0x0011E5A0 File Offset: 0x0011C7A0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void CreateDefaultJoystickBindings()
 	{
@@ -307,7 +307,7 @@ public class PlayerActionsLocal : PlayerActionsBase
 		this.ControllerRebindableActions.Add(this.InventoryPageNext);
 	}
 
-	// Token: 0x06002CD5 RID: 11477 RVA: 0x0011E738 File Offset: 0x0011C938
+	// Token: 0x06002CE6 RID: 11494 RVA: 0x0011E8C8 File Offset: 0x0011CAC8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void CreateDefaultKeyboardBindings()
 	{
@@ -378,7 +378,7 @@ public class PlayerActionsLocal : PlayerActionsBase
 		this.AiFreeze.AddDefaultBinding(new Key[] { Key.PadMultiply });
 	}
 
-	// Token: 0x06002CD6 RID: 11478 RVA: 0x0011EB9D File Offset: 0x0011CD9D
+	// Token: 0x06002CE7 RID: 11495 RVA: 0x0011ED2D File Offset: 0x0011CF2D
 	public void SetDeadzones(float _left, float _right)
 	{
 		this.leftStickDeadzone = _left;
@@ -386,21 +386,21 @@ public class PlayerActionsLocal : PlayerActionsBase
 		this.UpdateDeadzones();
 	}
 
-	// Token: 0x06002CD7 RID: 11479 RVA: 0x0011EBB3 File Offset: 0x0011CDB3
+	// Token: 0x06002CE8 RID: 11496 RVA: 0x0011ED43 File Offset: 0x0011CF43
 	public void UpdateDeadzones()
 	{
 		InputManager.ActiveDevice.LeftStick.LowerDeadZone = this.leftStickDeadzone;
 		InputManager.ActiveDevice.RightStick.LowerDeadZone = this.rightStickDeadzone;
 	}
 
-	// Token: 0x06002CD8 RID: 11480 RVA: 0x0011EBDF File Offset: 0x0011CDDF
+	// Token: 0x06002CE9 RID: 11497 RVA: 0x0011ED6F File Offset: 0x0011CF6F
 	public void SetJoyStickLayout(eControllerJoystickLayout layout)
 	{
 		this.joystickLayout = layout;
 		this.ConfigureJoystickLayout();
 	}
 
-	// Token: 0x06002CD9 RID: 11481 RVA: 0x0011EBF0 File Offset: 0x0011CDF0
+	// Token: 0x06002CEA RID: 11498 RVA: 0x0011ED80 File Offset: 0x0011CF80
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ConfigureJoystickLayout()
 	{
@@ -483,7 +483,7 @@ public class PlayerActionsLocal : PlayerActionsBase
 		}
 	}
 
-	// Token: 0x06002CDA RID: 11482 RVA: 0x0011EFC8 File Offset: 0x0011D1C8
+	// Token: 0x06002CEB RID: 11499 RVA: 0x0011F158 File Offset: 0x0011D358
 	public bool AnyGUIActionPressed()
 	{
 		using (IEnumerator<PlayerAction> enumerator = this.GUIActions.Actions.GetEnumerator())
@@ -499,220 +499,220 @@ public class PlayerActionsLocal : PlayerActionsBase
 		return false;
 	}
 
-	// Token: 0x040022DE RID: 8926
+	// Token: 0x040022E3 RID: 8931
 	public PlayerTwoAxisAction Move;
 
-	// Token: 0x040022DF RID: 8927
+	// Token: 0x040022E4 RID: 8932
 	public PlayerAction MoveLeft;
 
-	// Token: 0x040022E0 RID: 8928
+	// Token: 0x040022E5 RID: 8933
 	public PlayerAction MoveRight;
 
-	// Token: 0x040022E1 RID: 8929
+	// Token: 0x040022E6 RID: 8934
 	public PlayerAction MoveForward;
 
-	// Token: 0x040022E2 RID: 8930
+	// Token: 0x040022E7 RID: 8935
 	public PlayerAction MoveBack;
 
-	// Token: 0x040022E3 RID: 8931
+	// Token: 0x040022E8 RID: 8936
 	public PlayerTwoAxisAction Look;
 
-	// Token: 0x040022E4 RID: 8932
+	// Token: 0x040022E9 RID: 8937
 	public PlayerAction LookLeft;
 
-	// Token: 0x040022E5 RID: 8933
+	// Token: 0x040022EA RID: 8938
 	public PlayerAction LookRight;
 
-	// Token: 0x040022E6 RID: 8934
+	// Token: 0x040022EB RID: 8939
 	public PlayerAction LookUp;
 
-	// Token: 0x040022E7 RID: 8935
+	// Token: 0x040022EC RID: 8940
 	public PlayerAction LookDown;
 
-	// Token: 0x040022E8 RID: 8936
+	// Token: 0x040022ED RID: 8941
 	public PlayerAction Run;
 
-	// Token: 0x040022E9 RID: 8937
+	// Token: 0x040022EE RID: 8942
 	public PlayerAction Jump;
 
-	// Token: 0x040022EA RID: 8938
+	// Token: 0x040022EF RID: 8943
 	public PlayerAction Crouch;
 
-	// Token: 0x040022EB RID: 8939
+	// Token: 0x040022F0 RID: 8944
 	public PlayerOneAxisAction JumpCrouch;
 
-	// Token: 0x040022EC RID: 8940
+	// Token: 0x040022F1 RID: 8945
 	public PlayerAction ToggleCrouch;
 
-	// Token: 0x040022ED RID: 8941
+	// Token: 0x040022F2 RID: 8946
 	public PlayerAction Activate;
 
-	// Token: 0x040022EE RID: 8942
+	// Token: 0x040022F3 RID: 8947
 	public PlayerAction Drop;
 
-	// Token: 0x040022EF RID: 8943
+	// Token: 0x040022F4 RID: 8948
 	public PlayerAction Swap;
 
-	// Token: 0x040022F0 RID: 8944
+	// Token: 0x040022F5 RID: 8949
 	public PlayerAction Reload;
 
-	// Token: 0x040022F1 RID: 8945
+	// Token: 0x040022F6 RID: 8950
 	public PlayerAction Primary;
 
-	// Token: 0x040022F2 RID: 8946
+	// Token: 0x040022F7 RID: 8951
 	public PlayerAction Secondary;
 
-	// Token: 0x040022F3 RID: 8947
+	// Token: 0x040022F8 RID: 8952
 	public PlayerAction ToggleFlashlight;
 
-	// Token: 0x040022F4 RID: 8948
+	// Token: 0x040022F9 RID: 8953
 	public PlayerAction God;
 
-	// Token: 0x040022F5 RID: 8949
+	// Token: 0x040022FA RID: 8954
 	public PlayerAction Fly;
 
-	// Token: 0x040022F6 RID: 8950
+	// Token: 0x040022FB RID: 8955
 	public PlayerAction Invisible;
 
-	// Token: 0x040022F7 RID: 8951
+	// Token: 0x040022FC RID: 8956
 	public PlayerAction IncSpeed;
 
-	// Token: 0x040022F8 RID: 8952
+	// Token: 0x040022FD RID: 8957
 	public PlayerAction DecSpeed;
 
-	// Token: 0x040022F9 RID: 8953
+	// Token: 0x040022FE RID: 8958
 	public PlayerAction GodAlternate;
 
-	// Token: 0x040022FA RID: 8954
+	// Token: 0x040022FF RID: 8959
 	public PlayerAction TeleportAlternate;
 
-	// Token: 0x040022FB RID: 8955
+	// Token: 0x04002300 RID: 8960
 	public PlayerAction CameraChange;
 
-	// Token: 0x040022FC RID: 8956
+	// Token: 0x04002301 RID: 8961
 	public PlayerAction CameraFunction;
 
-	// Token: 0x040022FD RID: 8957
+	// Token: 0x04002302 RID: 8962
 	public PlayerAction SelectionFill;
 
-	// Token: 0x040022FE RID: 8958
+	// Token: 0x04002303 RID: 8963
 	public PlayerAction SelectionClear;
 
-	// Token: 0x040022FF RID: 8959
+	// Token: 0x04002304 RID: 8964
 	public PlayerAction SelectionSet;
 
-	// Token: 0x04002300 RID: 8960
+	// Token: 0x04002305 RID: 8965
 	public PlayerAction SelectionRotate;
 
-	// Token: 0x04002301 RID: 8961
+	// Token: 0x04002306 RID: 8966
 	public PlayerAction SelectionDelete;
 
-	// Token: 0x04002302 RID: 8962
+	// Token: 0x04002307 RID: 8967
 	public PlayerAction SelectionMoveMode;
 
-	// Token: 0x04002303 RID: 8963
+	// Token: 0x04002308 RID: 8968
 	public PlayerAction FocusCopyBlock;
 
-	// Token: 0x04002304 RID: 8964
+	// Token: 0x04002309 RID: 8969
 	public PlayerAction Prefab;
 
-	// Token: 0x04002305 RID: 8965
+	// Token: 0x0400230A RID: 8970
 	public PlayerAction DetachCamera;
 
-	// Token: 0x04002306 RID: 8966
+	// Token: 0x0400230B RID: 8971
 	public PlayerAction ToggleDCMove;
 
-	// Token: 0x04002307 RID: 8967
+	// Token: 0x0400230C RID: 8972
 	public PlayerAction LockFreeCamera;
 
-	// Token: 0x04002308 RID: 8968
+	// Token: 0x0400230D RID: 8973
 	public PlayerAction DensityM1;
 
-	// Token: 0x04002309 RID: 8969
+	// Token: 0x0400230E RID: 8974
 	public PlayerAction DensityP1;
 
-	// Token: 0x0400230A RID: 8970
+	// Token: 0x0400230F RID: 8975
 	public PlayerAction DensityM10;
 
-	// Token: 0x0400230B RID: 8971
+	// Token: 0x04002310 RID: 8976
 	public PlayerAction DensityP10;
 
-	// Token: 0x0400230C RID: 8972
+	// Token: 0x04002311 RID: 8977
 	public PlayerAction ScrollUp;
 
-	// Token: 0x0400230D RID: 8973
+	// Token: 0x04002312 RID: 8978
 	public PlayerAction ScrollDown;
 
-	// Token: 0x0400230E RID: 8974
+	// Token: 0x04002313 RID: 8979
 	public PlayerOneAxisAction Scroll;
 
-	// Token: 0x0400230F RID: 8975
+	// Token: 0x04002314 RID: 8980
 	public PlayerAction Menu;
 
-	// Token: 0x04002310 RID: 8976
+	// Token: 0x04002315 RID: 8981
 	public PlayerAction Inventory;
 
-	// Token: 0x04002311 RID: 8977
+	// Token: 0x04002316 RID: 8982
 	public PlayerAction Scoreboard;
 
-	// Token: 0x04002312 RID: 8978
+	// Token: 0x04002317 RID: 8983
 	public PlayerAction InventorySlot1;
 
-	// Token: 0x04002313 RID: 8979
+	// Token: 0x04002318 RID: 8984
 	public PlayerAction InventorySlot2;
 
-	// Token: 0x04002314 RID: 8980
+	// Token: 0x04002319 RID: 8985
 	public PlayerAction InventorySlot3;
 
-	// Token: 0x04002315 RID: 8981
+	// Token: 0x0400231A RID: 8986
 	public PlayerAction InventorySlot4;
 
-	// Token: 0x04002316 RID: 8982
+	// Token: 0x0400231B RID: 8987
 	public PlayerAction InventorySlot5;
 
-	// Token: 0x04002317 RID: 8983
+	// Token: 0x0400231C RID: 8988
 	public PlayerAction InventorySlot6;
 
-	// Token: 0x04002318 RID: 8984
+	// Token: 0x0400231D RID: 8989
 	public PlayerAction InventorySlot7;
 
-	// Token: 0x04002319 RID: 8985
+	// Token: 0x0400231E RID: 8990
 	public PlayerAction InventorySlot8;
 
-	// Token: 0x0400231A RID: 8986
+	// Token: 0x0400231F RID: 8991
 	public PlayerAction InventorySlot9;
 
-	// Token: 0x0400231B RID: 8987
+	// Token: 0x04002320 RID: 8992
 	public PlayerAction InventorySlot10;
 
-	// Token: 0x0400231C RID: 8988
+	// Token: 0x04002321 RID: 8993
 	public PlayerAction InventorySlotLeft;
 
-	// Token: 0x0400231D RID: 8989
+	// Token: 0x04002322 RID: 8994
 	public PlayerAction InventorySlotRight;
 
-	// Token: 0x0400231E RID: 8990
+	// Token: 0x04002323 RID: 8995
 	public PlayerAction InventoryPagePrev;
 
-	// Token: 0x0400231F RID: 8991
+	// Token: 0x04002324 RID: 8996
 	public PlayerAction InventoryPageNext;
 
-	// Token: 0x04002320 RID: 8992
+	// Token: 0x04002325 RID: 8997
 	public PlayerAction AiFreeze;
 
-	// Token: 0x04002321 RID: 8993
+	// Token: 0x04002326 RID: 8998
 	public PlayerAction QuickMenu;
 
-	// Token: 0x04002322 RID: 8994
+	// Token: 0x04002327 RID: 8999
 	public float leftStickDeadzone = 0.1f;
 
-	// Token: 0x04002323 RID: 8995
+	// Token: 0x04002328 RID: 9000
 	public float rightStickDeadzone = 0.1f;
 
-	// Token: 0x04002324 RID: 8996
+	// Token: 0x04002329 RID: 9001
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<PlayerAction> InventoryActions = new List<PlayerAction>();
 
-	// Token: 0x04002325 RID: 8997
+	// Token: 0x0400232A RID: 9002
 	public eControllerJoystickLayout joystickLayout;
 }

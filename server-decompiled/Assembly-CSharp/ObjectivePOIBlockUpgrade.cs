@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020009AE RID: 2478
+// Token: 0x020009AF RID: 2479
 [Preserve]
 public class ObjectivePOIBlockUpgrade : BaseObjective
 {
-	// Token: 0x170007CE RID: 1998
-	// (get) Token: 0x06004852 RID: 18514 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170007CD RID: 1997
+	// (get) Token: 0x06004871 RID: 18545 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override BaseObjective.ObjectiveValueTypes ObjectiveValueType
 	{
 		get
@@ -17,8 +17,8 @@ public class ObjectivePOIBlockUpgrade : BaseObjective
 		}
 	}
 
-	// Token: 0x170007CF RID: 1999
-	// (get) Token: 0x06004853 RID: 18515 RVA: 0x001C27D4 File Offset: 0x001C09D4
+	// Token: 0x170007CE RID: 1998
+	// (get) Token: 0x06004872 RID: 18546 RVA: 0x001C31BC File Offset: 0x001C13BC
 	public override bool UpdateUI
 	{
 		get
@@ -27,13 +27,13 @@ public class ObjectivePOIBlockUpgrade : BaseObjective
 		}
 	}
 
-	// Token: 0x06004854 RID: 18516 RVA: 0x001C64FB File Offset: 0x001C46FB
+	// Token: 0x06004873 RID: 18547 RVA: 0x001C6F23 File Offset: 0x001C5123
 	public override void SetupQuestTag()
 	{
 		base.OwnerQuest.AddQuestTag(QuestEventManager.restorePowerTag);
 	}
 
-	// Token: 0x06004855 RID: 18517 RVA: 0x001C6C24 File Offset: 0x001C4E24
+	// Token: 0x06004874 RID: 18548 RVA: 0x001C764C File Offset: 0x001C584C
 	public override void SetupObjective()
 	{
 		this.keyword = Localization.Get("ObjectiveBlockUpgrade_keyword", false, null);
@@ -41,14 +41,14 @@ public class ObjectivePOIBlockUpgrade : BaseObjective
 		base.OwnerQuest.AddQuestTag(QuestEventManager.restorePowerTag);
 	}
 
-	// Token: 0x06004856 RID: 18518 RVA: 0x001C6C87 File Offset: 0x001C4E87
+	// Token: 0x06004875 RID: 18549 RVA: 0x001C76AF File Offset: 0x001C58AF
 	public override void SetupDisplay()
 	{
 		base.Description = "TEST";
 		this.StatusText = string.Format("{0}/{1}", base.CurrentValue, this.neededCount);
 	}
 
-	// Token: 0x06004857 RID: 18519 RVA: 0x001C6CBA File Offset: 0x001C4EBA
+	// Token: 0x06004876 RID: 18550 RVA: 0x001C76E2 File Offset: 0x001C58E2
 	public override void AddHooks()
 	{
 		QuestEventManager.Current.AddObjectiveToBeUpdated(this);
@@ -56,14 +56,14 @@ public class ObjectivePOIBlockUpgrade : BaseObjective
 		QuestEventManager.Current.BlockUpgrade += this.Current_BlockUpgrade;
 	}
 
-	// Token: 0x06004858 RID: 18520 RVA: 0x001C6CF3 File Offset: 0x001C4EF3
+	// Token: 0x06004877 RID: 18551 RVA: 0x001C771B File Offset: 0x001C591B
 	public override void RemoveHooks()
 	{
 		QuestEventManager.Current.RemoveObjectiveToBeUpdated(this);
 		QuestEventManager.Current.BlockUpgrade -= this.Current_BlockUpgrade;
 	}
 
-	// Token: 0x06004859 RID: 18521 RVA: 0x001C6D18 File Offset: 0x001C4F18
+	// Token: 0x06004878 RID: 18552 RVA: 0x001C7740 File Offset: 0x001C5940
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Current_BlockUpgrade(string blockname, Vector3i blockPos)
 	{
@@ -81,7 +81,7 @@ public class ObjectivePOIBlockUpgrade : BaseObjective
 		}
 	}
 
-	// Token: 0x0600485A RID: 18522 RVA: 0x001C6DB4 File Offset: 0x001C4FB4
+	// Token: 0x06004879 RID: 18553 RVA: 0x001C77DC File Offset: 0x001C59DC
 	public override void Refresh()
 	{
 		if (this.neededCount == -1)
@@ -105,7 +105,7 @@ public class ObjectivePOIBlockUpgrade : BaseObjective
 		}
 	}
 
-	// Token: 0x0600485B RID: 18523 RVA: 0x001C6E48 File Offset: 0x001C5048
+	// Token: 0x0600487A RID: 18554 RVA: 0x001C7870 File Offset: 0x001C5A70
 	public override void Update(float deltaTime)
 	{
 		if (Time.time > this.updateTime)
@@ -142,25 +142,25 @@ public class ObjectivePOIBlockUpgrade : BaseObjective
 		}
 	}
 
-	// Token: 0x0600485C RID: 18524 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600487B RID: 18555 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void UpdateState_WaitingForServer()
 	{
 	}
 
-	// Token: 0x0600485D RID: 18525 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600487C RID: 18556 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void UpdateState_Update()
 	{
 	}
 
-	// Token: 0x0600485E RID: 18526 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600487D RID: 18557 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void UpdateState_Completed()
 	{
 	}
 
-	// Token: 0x0600485F RID: 18527 RVA: 0x001C6F58 File Offset: 0x001C5158
+	// Token: 0x0600487E RID: 18558 RVA: 0x001C7980 File Offset: 0x001C5B80
 	public override BaseObjective Clone()
 	{
 		ObjectivePOIBlockUpgrade objectivePOIBlockUpgrade = new ObjectivePOIBlockUpgrade();
@@ -168,7 +168,7 @@ public class ObjectivePOIBlockUpgrade : BaseObjective
 		return objectivePOIBlockUpgrade;
 	}
 
-	// Token: 0x06004860 RID: 18528 RVA: 0x001C6F73 File Offset: 0x001C5173
+	// Token: 0x0600487F RID: 18559 RVA: 0x001C799B File Offset: 0x001C5B9B
 	public override void ParseProperties(DynamicProperties properties)
 	{
 		base.ParseProperties(properties);
@@ -178,7 +178,7 @@ public class ObjectivePOIBlockUpgrade : BaseObjective
 		}
 	}
 
-	// Token: 0x06004861 RID: 18529 RVA: 0x001C6FA4 File Offset: 0x001C51A4
+	// Token: 0x06004880 RID: 18560 RVA: 0x001C79CC File Offset: 0x001C5BCC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void InternalToParametersDictionary(ref Dictionary<string, object> parameters)
 	{
@@ -186,18 +186,18 @@ public class ObjectivePOIBlockUpgrade : BaseObjective
 		parameters.Add("count", this.neededCount);
 	}
 
-	// Token: 0x040039E2 RID: 14818
+	// Token: 0x040039F4 RID: 14836
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string localizedName = "";
 
-	// Token: 0x040039E3 RID: 14819
+	// Token: 0x040039F5 RID: 14837
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int neededCount = -1;
 
-	// Token: 0x040039E4 RID: 14820
+	// Token: 0x040039F6 RID: 14838
 	public static string PropBlockName = "block_index";
 
-	// Token: 0x040039E5 RID: 14821
+	// Token: 0x040039F7 RID: 14839
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new float updateTime;
 }

@@ -6,16 +6,16 @@ using Webserver.WebAPI;
 
 namespace Webserver.UrlHandlers
 {
-	// Token: 0x02001B4B RID: 6987
+	// Token: 0x02001B5D RID: 7005
 	public class ApiHandler : AbsHandler
 	{
-		// Token: 0x0600D1D6 RID: 53718 RVA: 0x004C00DD File Offset: 0x004BE2DD
+		// Token: 0x0600D246 RID: 53830 RVA: 0x004C343D File Offset: 0x004C163D
 		public ApiHandler()
 			: base(null, 0)
 		{
 		}
 
-		// Token: 0x0600D1D7 RID: 53719 RVA: 0x004C00F4 File Offset: 0x004BE2F4
+		// Token: 0x0600D247 RID: 53831 RVA: 0x004C3454 File Offset: 0x004C1654
 		public override void SetBasePathAndParent(Web _parent, string _relativePath)
 		{
 			base.SetBasePathAndParent(_parent, _relativePath);
@@ -25,7 +25,7 @@ namespace Webserver.UrlHandlers
 			this.addApi(new Null("viewallplayers"));
 		}
 
-		// Token: 0x0600D1D8 RID: 53720 RVA: 0x004C0150 File Offset: 0x004BE350
+		// Token: 0x0600D248 RID: 53832 RVA: 0x004C34B0 File Offset: 0x004C16B0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void apiFoundCallback(Type _type)
 		{
@@ -44,7 +44,7 @@ namespace Webserver.UrlHandlers
 			}
 		}
 
-		// Token: 0x0600D1D9 RID: 53721 RVA: 0x004C01C0 File Offset: 0x004BE3C0
+		// Token: 0x0600D249 RID: 53833 RVA: 0x004C3520 File Offset: 0x004C1720
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void addApi(AbsWebAPI _api)
 		{
@@ -52,7 +52,7 @@ namespace Webserver.UrlHandlers
 			this.parent.OpenApiHelpers.LoadOpenApiSpec(_api);
 		}
 
-		// Token: 0x0600D1DA RID: 53722 RVA: 0x004C01E8 File Offset: 0x004BE3E8
+		// Token: 0x0600D24A RID: 53834 RVA: 0x004C3548 File Offset: 0x004C1748
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool HandleCors(RequestContext _context)
 		{
@@ -74,7 +74,7 @@ namespace Webserver.UrlHandlers
 			return true;
 		}
 
-		// Token: 0x0600D1DB RID: 53723 RVA: 0x004C0290 File Offset: 0x004BE490
+		// Token: 0x0600D24B RID: 53835 RVA: 0x004C35F0 File Offset: 0x004C17F0
 		public override void HandleRequest(RequestContext _context)
 		{
 			string text = null;
@@ -113,33 +113,32 @@ namespace Webserver.UrlHandlers
 			}
 			catch (Exception ex)
 			{
-				Log.Error("[Web] In ApiHandler.HandleRequest(): Handler " + absWebAPI.Name + " threw an exception:");
-				Log.Exception(ex);
+				Log.Exception(ex, "[Web] In ApiHandler.HandleRequest(): Handler " + absWebAPI.Name + " threw an exception:", "WebServer", new SdtdErrorCodes?(SdtdErrorCodes.NetworkHandleRequestError));
 				_context.Response.StatusCode = 500;
 			}
 		}
 
-		// Token: 0x04009F20 RID: 40736
+		// Token: 0x04009F8B RID: 40843
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Dictionary<string, AbsWebAPI> apis = new CaseInsensitiveStringDictionary<AbsWebAPI>();
 
-		// Token: 0x04009F21 RID: 40737
+		// Token: 0x04009F8C RID: 40844
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly Type[] apiWithParentCtorTypes = new Type[] { typeof(Web) };
 
-		// Token: 0x04009F22 RID: 40738
+		// Token: 0x04009F8D RID: 40845
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly object[] apiWithParentCtorArgs = new object[1];
 
-		// Token: 0x04009F23 RID: 40739
+		// Token: 0x04009F8E RID: 40846
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly Type[] apiEmptyCtorTypes = new Type[0];
 
-		// Token: 0x04009F24 RID: 40740
+		// Token: 0x04009F8F RID: 40847
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly object[] apiEmptyCtorArgs = new object[0];
 
-		// Token: 0x04009F25 RID: 40741
+		// Token: 0x04009F90 RID: 40848
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly CustomSampler apiHandlerSampler = CustomSampler.Create("API_Handler", false);
 	}

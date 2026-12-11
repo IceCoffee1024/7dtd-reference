@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000202 RID: 514
+// Token: 0x02000201 RID: 513
 [Preserve]
 public class ConsoleCmdCreativeMenu : ConsoleCmdAbstract
 {
-	// Token: 0x17000152 RID: 338
-	// (get) Token: 0x06000FA2 RID: 4002 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000151 RID: 337
+	// (get) Token: 0x06000FAC RID: 4012 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -17,8 +17,8 @@ public class ConsoleCmdCreativeMenu : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x17000153 RID: 339
-	// (get) Token: 0x06000FA3 RID: 4003 RVA: 0x0006064B File Offset: 0x0005E84B
+	// Token: 0x17000152 RID: 338
+	// (get) Token: 0x06000FAD RID: 4013 RVA: 0x00060627 File Offset: 0x0005E827
 	public override DeviceFlag AllowedDeviceTypesClient
 	{
 		get
@@ -27,21 +27,21 @@ public class ConsoleCmdCreativeMenu : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06000FA4 RID: 4004 RVA: 0x00065A16 File Offset: 0x00063C16
+	// Token: 0x06000FAE RID: 4014 RVA: 0x000659F2 File Offset: 0x00063BF2
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "creativemenu", "cm" };
 	}
 
-	// Token: 0x06000FA5 RID: 4005 RVA: 0x00065A2E File Offset: 0x00063C2E
+	// Token: 0x06000FAF RID: 4015 RVA: 0x00065A0A File Offset: 0x00063C0A
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		GamePrefs.Set(EnumGamePrefs.CreativeMenuEnabled, !GamePrefs.GetBool(EnumGamePrefs.CreativeMenuEnabled));
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("creativemenu " + (GamePrefs.GetBool(EnumGamePrefs.CreativeMenuEnabled) ? "on" : "off"));
 	}
 
-	// Token: 0x06000FA6 RID: 4006 RVA: 0x00065A6A File Offset: 0x00063C6A
+	// Token: 0x06000FB0 RID: 4016 RVA: 0x00065A46 File Offset: 0x00063C46
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{

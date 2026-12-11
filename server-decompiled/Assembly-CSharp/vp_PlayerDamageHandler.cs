@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02001639 RID: 5689
+// Token: 0x0200163E RID: 5694
 public class vp_PlayerDamageHandler : vp_DamageHandler
 {
-	// Token: 0x170014F7 RID: 5367
-	// (get) Token: 0x0600B203 RID: 45571 RVA: 0x004282BB File Offset: 0x004264BB
+	// Token: 0x170014FD RID: 5373
+	// (get) Token: 0x0600B23C RID: 45628 RVA: 0x0042AA9B File Offset: 0x00428C9B
 	public vp_PlayerEventHandler Player
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -20,8 +20,8 @@ public class vp_PlayerDamageHandler : vp_DamageHandler
 		}
 	}
 
-	// Token: 0x170014F8 RID: 5368
-	// (get) Token: 0x0600B204 RID: 45572 RVA: 0x004282E2 File Offset: 0x004264E2
+	// Token: 0x170014FE RID: 5374
+	// (get) Token: 0x0600B23D RID: 45629 RVA: 0x0042AAC2 File Offset: 0x00428CC2
 	public vp_PlayerInventory Inventory
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -35,8 +35,8 @@ public class vp_PlayerDamageHandler : vp_DamageHandler
 		}
 	}
 
-	// Token: 0x170014F9 RID: 5369
-	// (get) Token: 0x0600B205 RID: 45573 RVA: 0x00428310 File Offset: 0x00426510
+	// Token: 0x170014FF RID: 5375
+	// (get) Token: 0x0600B23E RID: 45630 RVA: 0x0042AAF0 File Offset: 0x00428CF0
 	public List<Collider> Colliders
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -57,7 +57,7 @@ public class vp_PlayerDamageHandler : vp_DamageHandler
 		}
 	}
 
-	// Token: 0x0600B206 RID: 45574 RVA: 0x0042836A File Offset: 0x0042656A
+	// Token: 0x0600B23F RID: 45631 RVA: 0x0042AB4A File Offset: 0x00428D4A
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnEnable()
 	{
@@ -67,7 +67,7 @@ public class vp_PlayerDamageHandler : vp_DamageHandler
 		}
 	}
 
-	// Token: 0x0600B207 RID: 45575 RVA: 0x00428386 File Offset: 0x00426586
+	// Token: 0x0600B240 RID: 45632 RVA: 0x0042AB66 File Offset: 0x00428D66
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnDisable()
 	{
@@ -77,7 +77,7 @@ public class vp_PlayerDamageHandler : vp_DamageHandler
 		}
 	}
 
-	// Token: 0x0600B208 RID: 45576 RVA: 0x004283A2 File Offset: 0x004265A2
+	// Token: 0x0600B241 RID: 45633 RVA: 0x0042AB82 File Offset: 0x00428D82
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
@@ -87,7 +87,7 @@ public class vp_PlayerDamageHandler : vp_DamageHandler
 		}
 	}
 
-	// Token: 0x0600B209 RID: 45577 RVA: 0x004283C4 File Offset: 0x004265C4
+	// Token: 0x0600B242 RID: 45634 RVA: 0x0042ABA4 File Offset: 0x00428DA4
 	public override void Die()
 	{
 		if (!base.enabled || !vp_Utility.IsActive(base.gameObject))
@@ -131,7 +131,7 @@ public class vp_PlayerDamageHandler : vp_DamageHandler
 		}
 	}
 
-	// Token: 0x0600B20A RID: 45578 RVA: 0x004285CC File Offset: 0x004267CC
+	// Token: 0x0600B243 RID: 45635 RVA: 0x0042ADAC File Offset: 0x00428FAC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Reset()
 	{
@@ -157,9 +157,9 @@ public class vp_PlayerDamageHandler : vp_DamageHandler
 		}
 	}
 
-	// Token: 0x170014FA RID: 5370
-	// (get) Token: 0x0600B20B RID: 45579 RVA: 0x004286B0 File Offset: 0x004268B0
-	// (set) Token: 0x0600B20C RID: 45580 RVA: 0x004286B8 File Offset: 0x004268B8
+	// Token: 0x17001500 RID: 5376
+	// (get) Token: 0x0600B244 RID: 45636 RVA: 0x0042AE90 File Offset: 0x00429090
+	// (set) Token: 0x0600B245 RID: 45637 RVA: 0x0042AE98 File Offset: 0x00429098
 	public virtual float OnValue_Health
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -174,8 +174,8 @@ public class vp_PlayerDamageHandler : vp_DamageHandler
 		}
 	}
 
-	// Token: 0x170014FB RID: 5371
-	// (get) Token: 0x0600B20D RID: 45581 RVA: 0x004286CC File Offset: 0x004268CC
+	// Token: 0x17001501 RID: 5377
+	// (get) Token: 0x0600B246 RID: 45638 RVA: 0x0042AEAC File Offset: 0x004290AC
 	public virtual float OnValue_MaxHealth
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -185,7 +185,7 @@ public class vp_PlayerDamageHandler : vp_DamageHandler
 		}
 	}
 
-	// Token: 0x0600B20E RID: 45582 RVA: 0x004286D4 File Offset: 0x004268D4
+	// Token: 0x0600B247 RID: 45639 RVA: 0x0042AEB4 File Offset: 0x004290B4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnMessage_FallImpact(float impact)
 	{
@@ -198,42 +198,42 @@ public class vp_PlayerDamageHandler : vp_DamageHandler
 		this.Damage(num);
 	}
 
-	// Token: 0x0400857E RID: 34174
+	// Token: 0x040085A2 RID: 34210
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public vp_PlayerEventHandler m_Player;
 
-	// Token: 0x0400857F RID: 34175
+	// Token: 0x040085A3 RID: 34211
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public vp_PlayerInventory m_Inventory;
 
-	// Token: 0x04008580 RID: 34176
+	// Token: 0x040085A4 RID: 34212
 	public bool AllowFallDamage = true;
 
-	// Token: 0x04008581 RID: 34177
+	// Token: 0x040085A5 RID: 34213
 	public float FallImpactThreshold = 0.15f;
 
-	// Token: 0x04008582 RID: 34178
+	// Token: 0x040085A6 RID: 34214
 	public bool DeathOnFallImpactThreshold;
 
-	// Token: 0x04008583 RID: 34179
+	// Token: 0x040085A7 RID: 34215
 	public Vector2 FallImpactPitch = new Vector2(1f, 1.5f);
 
-	// Token: 0x04008584 RID: 34180
+	// Token: 0x040085A8 RID: 34216
 	public List<AudioClip> FallImpactSounds = new List<AudioClip>();
 
-	// Token: 0x04008585 RID: 34181
+	// Token: 0x040085A9 RID: 34217
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public float m_FallImpactMultiplier = 2f;
 
-	// Token: 0x04008586 RID: 34182
+	// Token: 0x040085AA RID: 34218
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public bool m_InventoryWasEnabledAtStart = true;
 
-	// Token: 0x04008587 RID: 34183
+	// Token: 0x040085AB RID: 34219
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public List<Collider> m_Colliders;

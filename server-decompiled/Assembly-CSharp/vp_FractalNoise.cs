@@ -1,16 +1,16 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020015AC RID: 5548
+// Token: 0x020015B1 RID: 5553
 public class vp_FractalNoise
 {
-	// Token: 0x0600AD0E RID: 44302 RVA: 0x00408406 File Offset: 0x00406606
+	// Token: 0x0600AD47 RID: 44359 RVA: 0x0040ABE6 File Offset: 0x00408DE6
 	public vp_FractalNoise(float inH, float inLacunarity, float inOctaves)
 		: this(inH, inLacunarity, inOctaves, null)
 	{
 	}
 
-	// Token: 0x0600AD0F RID: 44303 RVA: 0x00408414 File Offset: 0x00406614
+	// Token: 0x0600AD48 RID: 44360 RVA: 0x0040ABF4 File Offset: 0x00408DF4
 	public vp_FractalNoise(float inH, float inLacunarity, float inOctaves, vp_Perlin noise)
 	{
 		this.m_Lacunarity = inLacunarity;
@@ -31,7 +31,7 @@ public class vp_FractalNoise
 		this.m_Noise = noise;
 	}
 
-	// Token: 0x0600AD10 RID: 44304 RVA: 0x004084A4 File Offset: 0x004066A4
+	// Token: 0x0600AD49 RID: 44361 RVA: 0x0040AC84 File Offset: 0x00408E84
 	public float HybridMultifractal(float x, float y, float offset)
 	{
 		float num = (this.m_Noise.Noise(x, y) + offset) * this.m_Exponent[0];
@@ -55,7 +55,7 @@ public class vp_FractalNoise
 		return num + num4 * this.m_Noise.Noise(x, y) * this.m_Exponent[i];
 	}
 
-	// Token: 0x0600AD11 RID: 44305 RVA: 0x00408568 File Offset: 0x00406768
+	// Token: 0x0600AD4A RID: 44362 RVA: 0x0040AD48 File Offset: 0x00408F48
 	public float RidgedMultifractal(float x, float y, float offset, float gain)
 	{
 		float num = Mathf.Abs(this.m_Noise.Noise(x, y));
@@ -77,7 +77,7 @@ public class vp_FractalNoise
 		return num2;
 	}
 
-	// Token: 0x0600AD12 RID: 44306 RVA: 0x004085F8 File Offset: 0x004067F8
+	// Token: 0x0600AD4B RID: 44363 RVA: 0x0040ADD8 File Offset: 0x00408FD8
 	public float BrownianMotion(float x, float y)
 	{
 		float num = 0f;
@@ -92,23 +92,23 @@ public class vp_FractalNoise
 		return num + num3 * this.m_Noise.Noise(x, y) * this.m_Exponent[(int)(checked((IntPtr)num2))];
 	}
 
-	// Token: 0x04008007 RID: 32775
+	// Token: 0x0400802B RID: 32811
 	[PublicizedFrom(EAccessModifier.Private)]
 	public vp_Perlin m_Noise;
 
-	// Token: 0x04008008 RID: 32776
+	// Token: 0x0400802C RID: 32812
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float[] m_Exponent;
 
-	// Token: 0x04008009 RID: 32777
+	// Token: 0x0400802D RID: 32813
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int m_IntOctaves;
 
-	// Token: 0x0400800A RID: 32778
+	// Token: 0x0400802E RID: 32814
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float m_Octaves;
 
-	// Token: 0x0400800B RID: 32779
+	// Token: 0x0400802F RID: 32815
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float m_Lacunarity;
 }

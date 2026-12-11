@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02000AEC RID: 2796
+// Token: 0x02000AEE RID: 2798
 public class ProgressionClass
 {
 	// Token: 0x1700091C RID: 2332
-	// (get) Token: 0x06005306 RID: 21254 RVA: 0x001FEB9B File Offset: 0x001FCD9B
+	// (get) Token: 0x06005329 RID: 21289 RVA: 0x001FF6C8 File Offset: 0x001FD8C8
 	public bool IsBookGroup
 	{
 		get
@@ -16,7 +16,7 @@ public class ProgressionClass
 	}
 
 	// Token: 0x1700091D RID: 2333
-	// (get) Token: 0x06005307 RID: 21255 RVA: 0x001FEBA6 File Offset: 0x001FCDA6
+	// (get) Token: 0x0600532A RID: 21290 RVA: 0x001FF6D3 File Offset: 0x001FD8D3
 	public bool IsBook
 	{
 		get
@@ -25,7 +25,7 @@ public class ProgressionClass
 		}
 	}
 
-	// Token: 0x06005308 RID: 21256 RVA: 0x001FEBB4 File Offset: 0x001FCDB4
+	// Token: 0x0600532B RID: 21291 RVA: 0x001FF6E0 File Offset: 0x001FD8E0
 	public bool ValidDisplay(ProgressionClass.DisplayTypes displayType)
 	{
 		switch (displayType)
@@ -42,7 +42,7 @@ public class ProgressionClass
 	}
 
 	// Token: 0x1700091E RID: 2334
-	// (get) Token: 0x06005309 RID: 21257 RVA: 0x001FEC04 File Offset: 0x001FCE04
+	// (get) Token: 0x0600532C RID: 21292 RVA: 0x001FF730 File Offset: 0x001FD930
 	public ProgressionCurrencyType CurrencyType
 	{
 		get
@@ -62,7 +62,7 @@ public class ProgressionClass
 	}
 
 	// Token: 0x1700091F RID: 2335
-	// (get) Token: 0x0600530A RID: 21258 RVA: 0x001FEC38 File Offset: 0x001FCE38
+	// (get) Token: 0x0600532D RID: 21293 RVA: 0x001FF764 File Offset: 0x001FD964
 	public ProgressionClass Parent
 	{
 		get
@@ -81,7 +81,7 @@ public class ProgressionClass
 	}
 
 	// Token: 0x17000920 RID: 2336
-	// (get) Token: 0x0600530B RID: 21259 RVA: 0x001FEC66 File Offset: 0x001FCE66
+	// (get) Token: 0x0600532E RID: 21294 RVA: 0x001FF792 File Offset: 0x001FD992
 	public bool IsPerk
 	{
 		get
@@ -91,7 +91,7 @@ public class ProgressionClass
 	}
 
 	// Token: 0x17000921 RID: 2337
-	// (get) Token: 0x0600530C RID: 21260 RVA: 0x001FEC71 File Offset: 0x001FCE71
+	// (get) Token: 0x0600532F RID: 21295 RVA: 0x001FF79D File Offset: 0x001FD99D
 	public bool IsSkill
 	{
 		get
@@ -101,7 +101,7 @@ public class ProgressionClass
 	}
 
 	// Token: 0x17000922 RID: 2338
-	// (get) Token: 0x0600530D RID: 21261 RVA: 0x001FEC7C File Offset: 0x001FCE7C
+	// (get) Token: 0x06005330 RID: 21296 RVA: 0x001FF7A8 File Offset: 0x001FD9A8
 	public bool IsAttribute
 	{
 		get
@@ -111,7 +111,7 @@ public class ProgressionClass
 	}
 
 	// Token: 0x17000923 RID: 2339
-	// (get) Token: 0x0600530E RID: 21262 RVA: 0x001FEC87 File Offset: 0x001FCE87
+	// (get) Token: 0x06005331 RID: 21297 RVA: 0x001FF7B3 File Offset: 0x001FD9B3
 	public bool IsCrafting
 	{
 		get
@@ -121,8 +121,8 @@ public class ProgressionClass
 	}
 
 	// Token: 0x17000924 RID: 2340
-	// (get) Token: 0x0600530F RID: 21263 RVA: 0x001FEC94 File Offset: 0x001FCE94
-	// (set) Token: 0x06005310 RID: 21264 RVA: 0x001FECE9 File Offset: 0x001FCEE9
+	// (get) Token: 0x06005332 RID: 21298 RVA: 0x001FF7C0 File Offset: 0x001FD9C0
+	// (set) Token: 0x06005333 RID: 21299 RVA: 0x001FF815 File Offset: 0x001FDA15
 	public float ListSortOrder
 	{
 		get
@@ -143,7 +143,7 @@ public class ProgressionClass
 		}
 	}
 
-	// Token: 0x06005311 RID: 21265 RVA: 0x001FECF4 File Offset: 0x001FCEF4
+	// Token: 0x06005334 RID: 21300 RVA: 0x001FF820 File Offset: 0x001FDA20
 	public ProgressionClass.DisplayData AddDisplayData(string _item, int[] _qualityStarts, string[] _customIcon, string[] _customIconTint, string[] _customName, bool _customHasQuality)
 	{
 		if (this.DisplayDataList == null)
@@ -164,7 +164,7 @@ public class ProgressionClass
 		return displayData;
 	}
 
-	// Token: 0x06005312 RID: 21266 RVA: 0x001FED5C File Offset: 0x001FCF5C
+	// Token: 0x06005335 RID: 21301 RVA: 0x001FF888 File Offset: 0x001FDA88
 	public ProgressionClass(string _name)
 	{
 		this.Name = _name;
@@ -176,7 +176,7 @@ public class ProgressionClass
 		this.Type = ProgressionType.None;
 	}
 
-	// Token: 0x06005313 RID: 21267 RVA: 0x001FEDDA File Offset: 0x001FCFDA
+	// Token: 0x06005336 RID: 21302 RVA: 0x001FF906 File Offset: 0x001FDB06
 	public void ModifyValue(EntityAlive _ea, ProgressionValue _pv, PassiveEffects _effect, ref float _base_value, ref float _perc_value, FastTags<TagGroup.Global> _tags = default(FastTags<TagGroup.Global>))
 	{
 		if (this.Effects == null)
@@ -186,7 +186,7 @@ public class ProgressionClass
 		this.Effects.ModifyValue(_ea, _effect, ref _base_value, ref _perc_value, _pv.GetCalculatedLevel(_ea), _tags, 1);
 	}
 
-	// Token: 0x06005314 RID: 21268 RVA: 0x001FEE00 File Offset: 0x001FD000
+	// Token: 0x06005337 RID: 21303 RVA: 0x001FF92C File Offset: 0x001FDB2C
 	public void GetModifiedValueData(List<EffectManager.ModifierValuesAndSources> _modValueSources, EffectManager.ModifierValuesAndSources.ValueSourceType _sourceType, EntityAlive _ea, ProgressionValue _pv, PassiveEffects _effect, ref float _base_value, ref float _perc_value, FastTags<TagGroup.Global> _tags = default(FastTags<TagGroup.Global>))
 	{
 		if (this.Effects == null)
@@ -196,13 +196,13 @@ public class ProgressionClass
 		this.Effects.GetModifiedValueData(_modValueSources, _sourceType, _ea, _effect, ref _base_value, ref _perc_value, _pv.GetCalculatedLevel(_ea), _tags, 1);
 	}
 
-	// Token: 0x06005315 RID: 21269 RVA: 0x001FEE35 File Offset: 0x001FD035
+	// Token: 0x06005338 RID: 21304 RVA: 0x001FF961 File Offset: 0x001FDB61
 	public bool HasEvents()
 	{
 		return this.Effects != null && this.Effects.HasEvents();
 	}
 
-	// Token: 0x06005316 RID: 21270 RVA: 0x001FEE4C File Offset: 0x001FD04C
+	// Token: 0x06005339 RID: 21305 RVA: 0x001FF978 File Offset: 0x001FDB78
 	public void FireEvent(MinEventTypes _eventType, MinEventParams _params)
 	{
 		if (this.Effects != null)
@@ -211,14 +211,14 @@ public class ProgressionClass
 		}
 	}
 
-	// Token: 0x06005317 RID: 21271 RVA: 0x001FEE63 File Offset: 0x001FD063
+	// Token: 0x0600533A RID: 21306 RVA: 0x001FF98F File Offset: 0x001FDB8F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool canRun(RequirementGroup Requirements, MinEventParams _params)
 	{
 		return Requirements == null || Requirements.IsValid(_params);
 	}
 
-	// Token: 0x06005318 RID: 21272 RVA: 0x001FEE74 File Offset: 0x001FD074
+	// Token: 0x0600533B RID: 21307 RVA: 0x001FF9A0 File Offset: 0x001FDBA0
 	public LevelRequirement GetRequirementsForLevel(int _level)
 	{
 		if (this.LevelRequirements.Count <= 0)
@@ -233,19 +233,19 @@ public class ProgressionClass
 		return new LevelRequirement(_level);
 	}
 
-	// Token: 0x06005319 RID: 21273 RVA: 0x001FEEB3 File Offset: 0x001FD0B3
+	// Token: 0x0600533C RID: 21308 RVA: 0x001FF9DF File Offset: 0x001FDBDF
 	public void AddLevelRequirement(LevelRequirement _lr)
 	{
 		this.LevelRequirements.Add(_lr.Level, _lr);
 	}
 
-	// Token: 0x0600531A RID: 21274 RVA: 0x001FEEC7 File Offset: 0x001FD0C7
+	// Token: 0x0600533D RID: 21309 RVA: 0x001FF9F3 File Offset: 0x001FDBF3
 	public void PostInit()
 	{
 		this.LevelRequirements.list.Sort((LevelRequirement a, LevelRequirement b) => a.Level - b.Level);
 	}
 
-	// Token: 0x0600531B RID: 21275 RVA: 0x001FEEF8 File Offset: 0x001FD0F8
+	// Token: 0x0600533E RID: 21310 RVA: 0x001FFA24 File Offset: 0x001FDC24
 	public static int GetCalculatedMaxLevel(EntityAlive _ea, ProgressionValue _pv)
 	{
 		ProgressionClass progressionClass = _pv.ProgressionClass;
@@ -292,7 +292,7 @@ public class ProgressionClass
 		return num;
 	}
 
-	// Token: 0x0600531C RID: 21276 RVA: 0x001FEFB4 File Offset: 0x001FD1B4
+	// Token: 0x0600533F RID: 21311 RVA: 0x001FFAE0 File Offset: 0x001FDCE0
 	public int CalculatedCostForLevel(int _level)
 	{
 		if (this.OverrideCost == null)
@@ -306,7 +306,7 @@ public class ProgressionClass
 		return 0;
 	}
 
-	// Token: 0x0600531D RID: 21277 RVA: 0x001FEFF0 File Offset: 0x001FD1F0
+	// Token: 0x06005340 RID: 21312 RVA: 0x001FFB1C File Offset: 0x001FDD1C
 	public float GetPercentThisLevel(ProgressionValue _pv)
 	{
 		if (this.Type != ProgressionType.Skill)
@@ -325,7 +325,7 @@ public class ProgressionClass
 		return 0f;
 	}
 
-	// Token: 0x0600531E RID: 21278 RVA: 0x001FF070 File Offset: 0x001FD270
+	// Token: 0x06005341 RID: 21313 RVA: 0x001FFB9C File Offset: 0x001FDD9C
 	public void HandleCheckCrafting(EntityPlayerLocal _player, int _oldLevel, int _newLevel)
 	{
 		if (this.DisplayDataList != null)
@@ -341,7 +341,7 @@ public class ProgressionClass
 		}
 	}
 
-	// Token: 0x0600531F RID: 21279 RVA: 0x001FF0BC File Offset: 0x001FD2BC
+	// Token: 0x06005342 RID: 21314 RVA: 0x001FFBE8 File Offset: 0x001FDDE8
 	public void UpdateForSandbox()
 	{
 		if (this.DisplayDataList != null)
@@ -368,7 +368,7 @@ public class ProgressionClass
 		}
 	}
 
-	// Token: 0x06005320 RID: 21280 RVA: 0x001FF12E File Offset: 0x001FD32E
+	// Token: 0x06005343 RID: 21315 RVA: 0x001FFC5A File Offset: 0x001FDE5A
 	public override string ToString()
 	{
 		return string.Format("{0}, {1}, lvl {2} to {3}", new object[]
@@ -380,109 +380,109 @@ public class ProgressionClass
 		});
 	}
 
-	// Token: 0x040040EC RID: 16620
+	// Token: 0x04004100 RID: 16640
 	public readonly string Name;
 
-	// Token: 0x040040ED RID: 16621
+	// Token: 0x04004101 RID: 16641
 	public readonly FastTags<TagGroup.Global> NameTag;
 
-	// Token: 0x040040EE RID: 16622
+	// Token: 0x04004102 RID: 16642
 	public float ParentMaxLevelRatio = 1f;
 
-	// Token: 0x040040EF RID: 16623
+	// Token: 0x04004103 RID: 16643
 	public string NameKey;
 
-	// Token: 0x040040F0 RID: 16624
+	// Token: 0x04004104 RID: 16644
 	public string DescKey;
 
-	// Token: 0x040040F1 RID: 16625
+	// Token: 0x04004105 RID: 16645
 	public string LongDescKey;
 
-	// Token: 0x040040F2 RID: 16626
+	// Token: 0x04004106 RID: 16646
 	public string Icon;
 
-	// Token: 0x040040F3 RID: 16627
+	// Token: 0x04004107 RID: 16647
 	public int MinLevel;
 
-	// Token: 0x040040F4 RID: 16628
+	// Token: 0x04004108 RID: 16648
 	public int MaxLevel;
 
-	// Token: 0x040040F5 RID: 16629
+	// Token: 0x04004109 RID: 16649
 	public int BaseCostToLevel;
 
-	// Token: 0x040040F6 RID: 16630
+	// Token: 0x0400410A RID: 16650
 	public float CostMultiplier;
 
-	// Token: 0x040040F7 RID: 16631
+	// Token: 0x0400410B RID: 16651
 	public bool Hidden;
 
-	// Token: 0x040040F8 RID: 16632
+	// Token: 0x0400410C RID: 16652
 	public int[] OverrideCost;
 
-	// Token: 0x040040F9 RID: 16633
+	// Token: 0x0400410D RID: 16653
 	public bool Enabled = true;
 
-	// Token: 0x040040FA RID: 16634
+	// Token: 0x0400410E RID: 16654
 	public ProgressionClass.DisplayTypes DisplayType;
 
-	// Token: 0x040040FB RID: 16635
+	// Token: 0x0400410F RID: 16655
 	public MinEffectController Effects;
 
-	// Token: 0x040040FC RID: 16636
+	// Token: 0x04004110 RID: 16656
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly DictionaryList<int, LevelRequirement> LevelRequirements = new DictionaryList<int, LevelRequirement>();
 
-	// Token: 0x040040FD RID: 16637
+	// Token: 0x04004111 RID: 16657
 	public readonly List<ProgressionClass> Children = new List<ProgressionClass>();
 
-	// Token: 0x040040FE RID: 16638
+	// Token: 0x04004112 RID: 16658
 	public string ParentName;
 
-	// Token: 0x040040FF RID: 16639
+	// Token: 0x04004113 RID: 16659
 	public ProgressionType Type;
 
-	// Token: 0x04004100 RID: 16640
+	// Token: 0x04004114 RID: 16660
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float listSortOrder;
 
-	// Token: 0x04004101 RID: 16641
+	// Token: 0x04004115 RID: 16661
 	public List<ProgressionClass.DisplayData> DisplayDataList;
 
-	// Token: 0x02000AED RID: 2797
+	// Token: 0x02000AEF RID: 2799
 	public enum DisplayTypes
 	{
-		// Token: 0x04004103 RID: 16643
+		// Token: 0x04004117 RID: 16663
 		Standard,
-		// Token: 0x04004104 RID: 16644
+		// Token: 0x04004118 RID: 16664
 		Book,
-		// Token: 0x04004105 RID: 16645
+		// Token: 0x04004119 RID: 16665
 		Crafting
 	}
 
-	// Token: 0x02000AEE RID: 2798
+	// Token: 0x02000AF0 RID: 2800
 	public class ListSortOrderComparer : IComparer<ProgressionValue>
 	{
-		// Token: 0x06005321 RID: 21281 RVA: 0x0000640C File Offset: 0x0000460C
+		// Token: 0x06005344 RID: 21316 RVA: 0x0000640C File Offset: 0x0000460C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ListSortOrderComparer()
 		{
 		}
 
-		// Token: 0x06005322 RID: 21282 RVA: 0x001FF170 File Offset: 0x001FD370
+		// Token: 0x06005345 RID: 21317 RVA: 0x001FFC9C File Offset: 0x001FDE9C
 		public int Compare(ProgressionValue _x, ProgressionValue _y)
 		{
 			return _x.ProgressionClass.ListSortOrder.CompareTo(_y.ProgressionClass.ListSortOrder);
 		}
 
-		// Token: 0x04004106 RID: 16646
+		// Token: 0x0400411A RID: 16666
 		public static ProgressionClass.ListSortOrderComparer Instance = new ProgressionClass.ListSortOrderComparer();
 	}
 
-	// Token: 0x02000AEF RID: 2799
+	// Token: 0x02000AF1 RID: 2801
 	public class DisplayData
 	{
 		// Token: 0x17000925 RID: 2341
-		// (get) Token: 0x06005324 RID: 21284 RVA: 0x001FF1A7 File Offset: 0x001FD3A7
+		// (get) Token: 0x06005347 RID: 21319 RVA: 0x001FFCD3 File Offset: 0x001FDED3
 		public ItemClass Item
 		{
 			get
@@ -496,7 +496,7 @@ public class ProgressionClass
 		}
 
 		// Token: 0x17000926 RID: 2342
-		// (get) Token: 0x06005325 RID: 21285 RVA: 0x001FF1C9 File Offset: 0x001FD3C9
+		// (get) Token: 0x06005348 RID: 21320 RVA: 0x001FFCF5 File Offset: 0x001FDEF5
 		public bool HasQuality
 		{
 			get
@@ -509,7 +509,7 @@ public class ProgressionClass
 			}
 		}
 
-		// Token: 0x06005326 RID: 21286 RVA: 0x001FF1F0 File Offset: 0x001FD3F0
+		// Token: 0x06005349 RID: 21321 RVA: 0x001FFD1C File Offset: 0x001FDF1C
 		public string GetName(int level)
 		{
 			if (this.ItemName != "")
@@ -528,7 +528,7 @@ public class ProgressionClass
 			return this.CustomName[num];
 		}
 
-		// Token: 0x06005327 RID: 21287 RVA: 0x001FF248 File Offset: 0x001FD448
+		// Token: 0x0600534A RID: 21322 RVA: 0x001FFD74 File Offset: 0x001FDF74
 		public string GetIcon(int level)
 		{
 			if (this.ItemName != "")
@@ -547,7 +547,7 @@ public class ProgressionClass
 			return this.CustomIcon[num];
 		}
 
-		// Token: 0x06005328 RID: 21288 RVA: 0x001FF2A0 File Offset: 0x001FD4A0
+		// Token: 0x0600534B RID: 21323 RVA: 0x001FFDCC File Offset: 0x001FDFCC
 		public string GetIconTint(int level)
 		{
 			if (this.ItemName != "")
@@ -566,7 +566,7 @@ public class ProgressionClass
 			return this.CustomIconTint[num];
 		}
 
-		// Token: 0x06005329 RID: 21289 RVA: 0x001FF304 File Offset: 0x001FD504
+		// Token: 0x0600534C RID: 21324 RVA: 0x001FFE30 File Offset: 0x001FE030
 		public int GetQualityLevel(int level)
 		{
 			for (int i = 0; i < this.QualityStarts.Length; i++)
@@ -579,7 +579,7 @@ public class ProgressionClass
 			return this.QualityStarts.Length;
 		}
 
-		// Token: 0x0600532A RID: 21290 RVA: 0x001FF33C File Offset: 0x001FD53C
+		// Token: 0x0600534D RID: 21325 RVA: 0x001FFE68 File Offset: 0x001FE068
 		public int GetNextPoints(int level)
 		{
 			for (int i = 0; i < this.QualityStarts.Length; i++)
@@ -592,7 +592,7 @@ public class ProgressionClass
 			return 0;
 		}
 
-		// Token: 0x0600532B RID: 21291 RVA: 0x001FF374 File Offset: 0x001FD574
+		// Token: 0x0600534E RID: 21326 RVA: 0x001FFEA0 File Offset: 0x001FE0A0
 		public bool IsComplete(int level)
 		{
 			for (int i = 0; i < this.QualityStarts.Length; i++)
@@ -605,7 +605,7 @@ public class ProgressionClass
 			return true;
 		}
 
-		// Token: 0x0600532C RID: 21292 RVA: 0x001FF3A2 File Offset: 0x001FD5A2
+		// Token: 0x0600534F RID: 21327 RVA: 0x001FFECE File Offset: 0x001FE0CE
 		public void AddUnlockData(string itemName, int unlockTier, string[] recipeList)
 		{
 			if (this.UnlockDataList == null)
@@ -620,7 +620,7 @@ public class ProgressionClass
 			});
 		}
 
-		// Token: 0x0600532D RID: 21293 RVA: 0x001FF3DC File Offset: 0x001FD5DC
+		// Token: 0x06005350 RID: 21328 RVA: 0x001FFF08 File Offset: 0x001FE108
 		public ItemClass GetUnlockItem(int index)
 		{
 			if (this.UnlockDataList == null)
@@ -639,7 +639,7 @@ public class ProgressionClass
 			return unlockData.Item;
 		}
 
-		// Token: 0x0600532E RID: 21294 RVA: 0x001FF420 File Offset: 0x001FD620
+		// Token: 0x06005351 RID: 21329 RVA: 0x001FFF4C File Offset: 0x001FE14C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ProgressionClass.DisplayData.UnlockData GetUnlockData(int index)
 		{
@@ -659,7 +659,7 @@ public class ProgressionClass
 			return unlockData;
 		}
 
-		// Token: 0x0600532F RID: 21295 RVA: 0x001FF460 File Offset: 0x001FD660
+		// Token: 0x06005352 RID: 21330 RVA: 0x001FFF8C File Offset: 0x001FE18C
 		public string GetUnlockItemIconName(int index)
 		{
 			ItemClass unlockItem = this.GetUnlockItem(index);
@@ -670,7 +670,7 @@ public class ProgressionClass
 			return "";
 		}
 
-		// Token: 0x06005330 RID: 21296 RVA: 0x001FF484 File Offset: 0x001FD684
+		// Token: 0x06005353 RID: 21331 RVA: 0x001FFFB0 File Offset: 0x001FE1B0
 		public string GetUnlockItemName(int index)
 		{
 			ItemClass unlockItem = this.GetUnlockItem(index);
@@ -681,7 +681,7 @@ public class ProgressionClass
 			return "";
 		}
 
-		// Token: 0x06005331 RID: 21297 RVA: 0x001FF4A8 File Offset: 0x001FD6A8
+		// Token: 0x06005354 RID: 21332 RVA: 0x001FFFD4 File Offset: 0x001FE1D4
 		public List<int> GetUnlockItemRecipes(int index)
 		{
 			if (this.UnlockDataList == null)
@@ -718,7 +718,7 @@ public class ProgressionClass
 			return list;
 		}
 
-		// Token: 0x06005332 RID: 21298 RVA: 0x001FF550 File Offset: 0x001FD750
+		// Token: 0x06005355 RID: 21333 RVA: 0x0020007C File Offset: 0x001FE27C
 		public string GetUnlockItemIconAtlas(EntityPlayerLocal player, int index)
 		{
 			ProgressionClass.DisplayData.UnlockData unlockData = this.GetUnlockData(index);
@@ -733,14 +733,14 @@ public class ProgressionClass
 			return "ItemIconAtlas";
 		}
 
-		// Token: 0x06005333 RID: 21299 RVA: 0x001FF5A4 File Offset: 0x001FD7A4
+		// Token: 0x06005356 RID: 21334 RVA: 0x002000D0 File Offset: 0x001FE2D0
 		public bool GetUnlockItemLocked(EntityPlayerLocal player, int index)
 		{
 			ProgressionClass.DisplayData.UnlockData unlockData = this.GetUnlockData(index);
 			return unlockData != null && this.GetQualityLevel(player.Progression.GetProgressionValue(this.Owner.Name).Level) <= unlockData.UnlockTier;
 		}
 
-		// Token: 0x06005334 RID: 21300 RVA: 0x001FF5EC File Offset: 0x001FD7EC
+		// Token: 0x06005357 RID: 21335 RVA: 0x00200118 File Offset: 0x001FE318
 		public void HandleCheckCrafting(EntityPlayerLocal _player, int _oldLevel, int _newLevel)
 		{
 			if (this.UnlockDataList == null)
@@ -773,7 +773,7 @@ public class ProgressionClass
 			}
 		}
 
-		// Token: 0x06005335 RID: 21301 RVA: 0x001FF6D4 File Offset: 0x001FD8D4
+		// Token: 0x06005358 RID: 21336 RVA: 0x00200200 File Offset: 0x001FE400
 		public bool HandleCheckEnabled()
 		{
 			if (this.UnlockDataList == null)
@@ -795,45 +795,45 @@ public class ProgressionClass
 			return this.Enabled;
 		}
 
-		// Token: 0x04004107 RID: 16647
+		// Token: 0x0400411B RID: 16667
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ItemClass item;
 
-		// Token: 0x04004108 RID: 16648
+		// Token: 0x0400411C RID: 16668
 		public string ItemName = "";
 
-		// Token: 0x04004109 RID: 16649
+		// Token: 0x0400411D RID: 16669
 		public string[] CustomIcon;
 
-		// Token: 0x0400410A RID: 16650
+		// Token: 0x0400411E RID: 16670
 		public string[] CustomIconTint;
 
-		// Token: 0x0400410B RID: 16651
+		// Token: 0x0400411F RID: 16671
 		public string[] CustomName;
 
-		// Token: 0x0400410C RID: 16652
+		// Token: 0x04004120 RID: 16672
 		public bool CustomHasQuality;
 
-		// Token: 0x0400410D RID: 16653
+		// Token: 0x04004121 RID: 16673
 		public int[] QualityStarts;
 
-		// Token: 0x0400410E RID: 16654
+		// Token: 0x04004122 RID: 16674
 		public bool Enabled = true;
 
-		// Token: 0x0400410F RID: 16655
+		// Token: 0x04004123 RID: 16675
 		public List<ProgressionClass.DisplayData.UnlockData> UnlockDataList = new List<ProgressionClass.DisplayData.UnlockData>();
 
-		// Token: 0x04004110 RID: 16656
+		// Token: 0x04004124 RID: 16676
 		public static string CompletionSound = "";
 
-		// Token: 0x04004111 RID: 16657
+		// Token: 0x04004125 RID: 16677
 		public ProgressionClass Owner;
 
-		// Token: 0x02000AF0 RID: 2800
+		// Token: 0x02000AF2 RID: 2802
 		public class UnlockData
 		{
 			// Token: 0x17000927 RID: 2343
-			// (get) Token: 0x06005338 RID: 21304 RVA: 0x001FF785 File Offset: 0x001FD985
+			// (get) Token: 0x0600535B RID: 21339 RVA: 0x002002B1 File Offset: 0x001FE4B1
 			public ItemClass Item
 			{
 				get
@@ -846,20 +846,20 @@ public class ProgressionClass
 				}
 			}
 
-			// Token: 0x04004112 RID: 16658
+			// Token: 0x04004126 RID: 16678
 			[PublicizedFrom(EAccessModifier.Private)]
 			public ItemClass item;
 
-			// Token: 0x04004113 RID: 16659
+			// Token: 0x04004127 RID: 16679
 			public string[] RecipeList;
 
-			// Token: 0x04004114 RID: 16660
+			// Token: 0x04004128 RID: 16680
 			public string ItemName = "";
 
-			// Token: 0x04004115 RID: 16661
+			// Token: 0x04004129 RID: 16681
 			public bool Enabled = true;
 
-			// Token: 0x04004116 RID: 16662
+			// Token: 0x0400412A RID: 16682
 			public int UnlockTier;
 		}
 	}

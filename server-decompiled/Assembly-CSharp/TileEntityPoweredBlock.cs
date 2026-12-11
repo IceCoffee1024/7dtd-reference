@@ -1,17 +1,17 @@
 ﻿using System;
 
-// Token: 0x02000C8D RID: 3213
+// Token: 0x02000C8E RID: 3214
 public class TileEntityPoweredBlock : TileEntityPowered
 {
-	// Token: 0x06006189 RID: 24969 RVA: 0x0026C05A File Offset: 0x0026A25A
+	// Token: 0x060061AA RID: 25002 RVA: 0x0026D3DA File Offset: 0x0026B5DA
 	public TileEntityPoweredBlock(Chunk _chunk)
 		: base(_chunk)
 	{
 	}
 
-	// Token: 0x17000A09 RID: 2569
-	// (get) Token: 0x0600618A RID: 24970 RVA: 0x0026C06A File Offset: 0x0026A26A
-	// (set) Token: 0x0600618B RID: 24971 RVA: 0x0026C09C File Offset: 0x0026A29C
+	// Token: 0x17000A0A RID: 2570
+	// (get) Token: 0x060061AB RID: 25003 RVA: 0x0026D3EA File Offset: 0x0026B5EA
+	// (set) Token: 0x060061AC RID: 25004 RVA: 0x0026D41C File Offset: 0x0026B61C
 	public bool IsToggled
 	{
 		get
@@ -39,8 +39,8 @@ public class TileEntityPoweredBlock : TileEntityPowered
 		}
 	}
 
-	// Token: 0x17000A0A RID: 2570
-	// (get) Token: 0x0600618C RID: 24972 RVA: 0x0026C0EE File Offset: 0x0026A2EE
+	// Token: 0x17000A0B RID: 2571
+	// (get) Token: 0x060061AD RID: 25005 RVA: 0x0026D46E File Offset: 0x0026B66E
 	public override int PowerUsed
 	{
 		get
@@ -53,13 +53,13 @@ public class TileEntityPoweredBlock : TileEntityPowered
 		}
 	}
 
-	// Token: 0x0600618D RID: 24973 RVA: 0x0026C100 File Offset: 0x0026A300
+	// Token: 0x060061AE RID: 25006 RVA: 0x0026D480 File Offset: 0x0026B680
 	public override void UpdateTick(World world)
 	{
 		base.UpdateTick(world);
 	}
 
-	// Token: 0x0600618E RID: 24974 RVA: 0x0026C10C File Offset: 0x0026A30C
+	// Token: 0x060061AF RID: 25007 RVA: 0x0026D48C File Offset: 0x0026B68C
 	public override bool Activate(bool activated)
 	{
 		World world = GameManager.Instance.World;
@@ -67,7 +67,7 @@ public class TileEntityPoweredBlock : TileEntityPowered
 		return block.Block.ActivateBlock(world, base.ToWorldPos(), block, activated, activated);
 	}
 
-	// Token: 0x0600618F RID: 24975 RVA: 0x0026C14C File Offset: 0x0026A34C
+	// Token: 0x060061B0 RID: 25008 RVA: 0x0026D4CC File Offset: 0x0026B6CC
 	public override bool ActivateOnce()
 	{
 		World world = GameManager.Instance.World;
@@ -75,21 +75,21 @@ public class TileEntityPoweredBlock : TileEntityPowered
 		return block.Block.ActivateBlockOnce(world, base.ToWorldPos(), block);
 	}
 
-	// Token: 0x06006190 RID: 24976 RVA: 0x0026C18A File Offset: 0x0026A38A
+	// Token: 0x060061B1 RID: 25009 RVA: 0x0026D50A File Offset: 0x0026B70A
 	public override void OnRemove(World world)
 	{
 		base.OnRemove(world);
 		PowerManager.Instance.SetTileEntityUpdate(this, false);
 	}
 
-	// Token: 0x06006191 RID: 24977 RVA: 0x0026C19F File Offset: 0x0026A39F
+	// Token: 0x060061B2 RID: 25010 RVA: 0x0026D51F File Offset: 0x0026B71F
 	public override void OnUnload(World world)
 	{
 		base.OnUnload(world);
 		PowerManager.Instance.SetTileEntityUpdate(this, false);
 	}
 
-	// Token: 0x06006192 RID: 24978 RVA: 0x0026C1B4 File Offset: 0x0026A3B4
+	// Token: 0x060061B3 RID: 25011 RVA: 0x0026D534 File Offset: 0x0026B734
 	public override void OnSetLocalChunkPosition()
 	{
 		base.OnSetLocalChunkPosition();
@@ -109,12 +109,12 @@ public class TileEntityPoweredBlock : TileEntityPowered
 		}
 	}
 
-	// Token: 0x06006193 RID: 24979 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060061B4 RID: 25012 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void ClientUpdate()
 	{
 	}
 
-	// Token: 0x06006194 RID: 24980 RVA: 0x0026C22C File Offset: 0x0026A42C
+	// Token: 0x060061B5 RID: 25013 RVA: 0x0026D5AC File Offset: 0x0026B7AC
 	public override void read(PooledBinaryReader _br, StreamModeRead _eStreamMode)
 	{
 		base.read(_br, _eStreamMode);
@@ -147,7 +147,7 @@ public class TileEntityPoweredBlock : TileEntityPowered
 		}
 	}
 
-	// Token: 0x06006195 RID: 24981 RVA: 0x0026C29F File Offset: 0x0026A49F
+	// Token: 0x060061B6 RID: 25014 RVA: 0x0026D61F File Offset: 0x0026B81F
 	public override void write(PooledBinaryWriter _bw, StreamModeWrite _eStreamMode)
 	{
 		base.write(_bw, _eStreamMode);
@@ -161,18 +161,18 @@ public class TileEntityPoweredBlock : TileEntityPowered
 		}
 	}
 
-	// Token: 0x04004C89 RID: 19593
+	// Token: 0x04004C9C RID: 19612
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new const int Version = 18;
 
-	// Token: 0x04004C8A RID: 19594
+	// Token: 0x04004C9D RID: 19613
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isToggled = true;
 
-	// Token: 0x04004C8B RID: 19595
+	// Token: 0x04004C9E RID: 19614
 	public float DelayTime;
 
-	// Token: 0x04004C8C RID: 19596
+	// Token: 0x04004C9F RID: 19615
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float updateTime;
 }

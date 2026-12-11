@@ -1,46 +1,46 @@
 ﻿using System;
 
-// Token: 0x02000591 RID: 1425
+// Token: 0x02000590 RID: 1424
 public class PreferenceTracker
 {
-	// Token: 0x17000519 RID: 1305
-	// (get) Token: 0x06002EC6 RID: 11974 RVA: 0x00128AA8 File Offset: 0x00126CA8
-	// (set) Token: 0x06002EC7 RID: 11975 RVA: 0x00128AB0 File Offset: 0x00126CB0
+	// Token: 0x17000518 RID: 1304
+	// (get) Token: 0x06002ED9 RID: 11993 RVA: 0x00128F18 File Offset: 0x00127118
+	// (set) Token: 0x06002EDA RID: 11994 RVA: 0x00128F20 File Offset: 0x00127120
 	public int PlayerID
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x1700051A RID: 1306
-	// (get) Token: 0x06002EC8 RID: 11976 RVA: 0x00128AB9 File Offset: 0x00126CB9
-	// (set) Token: 0x06002EC9 RID: 11977 RVA: 0x00128AC1 File Offset: 0x00126CC1
+	// Token: 0x17000519 RID: 1305
+	// (get) Token: 0x06002EDB RID: 11995 RVA: 0x00128F29 File Offset: 0x00127129
+	// (set) Token: 0x06002EDC RID: 11996 RVA: 0x00128F31 File Offset: 0x00127131
 	public ItemStack[] toolbelt
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x1700051B RID: 1307
-	// (get) Token: 0x06002ECA RID: 11978 RVA: 0x00128ACA File Offset: 0x00126CCA
-	// (set) Token: 0x06002ECB RID: 11979 RVA: 0x00128AD2 File Offset: 0x00126CD2
+	// Token: 0x1700051A RID: 1306
+	// (get) Token: 0x06002EDD RID: 11997 RVA: 0x00128F3A File Offset: 0x0012713A
+	// (set) Token: 0x06002EDE RID: 11998 RVA: 0x00128F42 File Offset: 0x00127142
 	public ItemStack[] bag
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x1700051C RID: 1308
-	// (get) Token: 0x06002ECC RID: 11980 RVA: 0x00128ADB File Offset: 0x00126CDB
-	// (set) Token: 0x06002ECD RID: 11981 RVA: 0x00128AE3 File Offset: 0x00126CE3
+	// Token: 0x1700051B RID: 1307
+	// (get) Token: 0x06002EDF RID: 11999 RVA: 0x00128F4B File Offset: 0x0012714B
+	// (set) Token: 0x06002EE0 RID: 12000 RVA: 0x00128F53 File Offset: 0x00127153
 	public ItemValue[] equipment
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x1700051D RID: 1309
-	// (get) Token: 0x06002ECE RID: 11982 RVA: 0x00128AEC File Offset: 0x00126CEC
+	// Token: 0x1700051C RID: 1308
+	// (get) Token: 0x06002EE1 RID: 12001 RVA: 0x00128F5C File Offset: 0x0012715C
 	public bool AnyPreferences
 	{
 		get
@@ -49,13 +49,13 @@ public class PreferenceTracker
 		}
 	}
 
-	// Token: 0x06002ECF RID: 11983 RVA: 0x00128B09 File Offset: 0x00126D09
+	// Token: 0x06002EE2 RID: 12002 RVA: 0x00128F79 File Offset: 0x00127179
 	public PreferenceTracker(int playerId)
 	{
 		this.PlayerID = playerId;
 	}
 
-	// Token: 0x06002ED0 RID: 11984 RVA: 0x00128B18 File Offset: 0x00126D18
+	// Token: 0x06002EE3 RID: 12003 RVA: 0x00128F88 File Offset: 0x00127188
 	public PreferenceTracker Clone()
 	{
 		PreferenceTracker preferenceTracker = new PreferenceTracker(this.PlayerID);
@@ -72,7 +72,7 @@ public class PreferenceTracker
 		return preferenceTracker;
 	}
 
-	// Token: 0x06002ED1 RID: 11985 RVA: 0x00128BAD File Offset: 0x00126DAD
+	// Token: 0x06002EE4 RID: 12004 RVA: 0x0012901D File Offset: 0x0012721D
 	public void CopyFrom(PreferenceTracker _other)
 	{
 		this.PlayerID = _other.PlayerID;
@@ -81,7 +81,7 @@ public class PreferenceTracker
 		this.equipment = _other.equipment;
 	}
 
-	// Token: 0x06002ED2 RID: 11986 RVA: 0x00128BE0 File Offset: 0x00126DE0
+	// Token: 0x06002EE5 RID: 12005 RVA: 0x00129050 File Offset: 0x00127250
 	public void SetToolbelt(ItemStack[] _itemStacks, Predicate<ItemStack> _includeCondition)
 	{
 		if (_itemStacks == null || _itemStacks.Length == 0)
@@ -102,7 +102,7 @@ public class PreferenceTracker
 		}
 	}
 
-	// Token: 0x06002ED3 RID: 11987 RVA: 0x00128C40 File Offset: 0x00126E40
+	// Token: 0x06002EE6 RID: 12006 RVA: 0x001290B0 File Offset: 0x001272B0
 	public void SetBag(ItemStackGrid _itemStacks, Predicate<ItemStack> _includeCondition)
 	{
 		if (_itemStacks == null || _itemStacks.Length == 0)
@@ -123,7 +123,7 @@ public class PreferenceTracker
 		}
 	}
 
-	// Token: 0x06002ED4 RID: 11988 RVA: 0x00128CB0 File Offset: 0x00126EB0
+	// Token: 0x06002EE7 RID: 12007 RVA: 0x00129120 File Offset: 0x00127320
 	public void SetEquipment(ItemValue[] _itemValues, Predicate<ItemValue> _includeCondition)
 	{
 		if (_itemValues == null && _itemValues.Length != 0)
@@ -144,7 +144,7 @@ public class PreferenceTracker
 		}
 	}
 
-	// Token: 0x06002ED5 RID: 11989 RVA: 0x00128D10 File Offset: 0x00126F10
+	// Token: 0x06002EE8 RID: 12008 RVA: 0x00129180 File Offset: 0x00127380
 	public void Clear()
 	{
 		this.toolbelt.ClearItemStackArray();
@@ -152,7 +152,7 @@ public class PreferenceTracker
 		this.equipment.ClearItemValueArray();
 	}
 
-	// Token: 0x06002ED6 RID: 11990 RVA: 0x00128D34 File Offset: 0x00126F34
+	// Token: 0x06002EE9 RID: 12009 RVA: 0x001291A4 File Offset: 0x001273A4
 	public void Write(PooledBinaryWriter _bw)
 	{
 		_bw.Write(this.PlayerID);
@@ -176,7 +176,7 @@ public class PreferenceTracker
 		}
 	}
 
-	// Token: 0x06002ED7 RID: 11991 RVA: 0x00128DD4 File Offset: 0x00126FD4
+	// Token: 0x06002EEA RID: 12010 RVA: 0x00129244 File Offset: 0x00127444
 	public void Read(PooledBinaryReader _br)
 	{
 		this.PlayerID = _br.ReadInt32();

@@ -2,21 +2,21 @@
 using System.Collections;
 using UnityEngine;
 
-// Token: 0x0200146D RID: 5229
+// Token: 0x02001472 RID: 5234
 public class MapVisitor
 {
 	// Token: 0x14000102 RID: 258
-	// (add) Token: 0x0600A3B4 RID: 41908 RVA: 0x003D4D10 File Offset: 0x003D2F10
-	// (remove) Token: 0x0600A3B5 RID: 41909 RVA: 0x003D4D48 File Offset: 0x003D2F48
+	// (add) Token: 0x0600A3ED RID: 41965 RVA: 0x003D7394 File Offset: 0x003D5594
+	// (remove) Token: 0x0600A3EE RID: 41966 RVA: 0x003D73CC File Offset: 0x003D55CC
 	public event MapVisitor.VisitChunkDelegate OnVisitChunk;
 
 	// Token: 0x14000103 RID: 259
-	// (add) Token: 0x0600A3B6 RID: 41910 RVA: 0x003D4D80 File Offset: 0x003D2F80
-	// (remove) Token: 0x0600A3B7 RID: 41911 RVA: 0x003D4DB8 File Offset: 0x003D2FB8
+	// (add) Token: 0x0600A3EF RID: 41967 RVA: 0x003D7404 File Offset: 0x003D5604
+	// (remove) Token: 0x0600A3F0 RID: 41968 RVA: 0x003D743C File Offset: 0x003D563C
 	public event MapVisitor.VisitMapDoneDelegate OnVisitMapDone;
 
-	// Token: 0x17001373 RID: 4979
-	// (get) Token: 0x0600A3B8 RID: 41912 RVA: 0x003D4DED File Offset: 0x003D2FED
+	// Token: 0x17001379 RID: 4985
+	// (get) Token: 0x0600A3F1 RID: 41969 RVA: 0x003D7471 File Offset: 0x003D5671
 	public Vector3i ChunkPosStart
 	{
 		get
@@ -25,8 +25,8 @@ public class MapVisitor
 		}
 	}
 
-	// Token: 0x17001374 RID: 4980
-	// (get) Token: 0x0600A3B9 RID: 41913 RVA: 0x003D4DF5 File Offset: 0x003D2FF5
+	// Token: 0x1700137A RID: 4986
+	// (get) Token: 0x0600A3F2 RID: 41970 RVA: 0x003D7479 File Offset: 0x003D5679
 	public Vector3i ChunkPosEnd
 	{
 		get
@@ -35,8 +35,8 @@ public class MapVisitor
 		}
 	}
 
-	// Token: 0x17001375 RID: 4981
-	// (get) Token: 0x0600A3BA RID: 41914 RVA: 0x003D4DFD File Offset: 0x003D2FFD
+	// Token: 0x1700137B RID: 4987
+	// (get) Token: 0x0600A3F3 RID: 41971 RVA: 0x003D7481 File Offset: 0x003D5681
 	public Vector3i WorldPosStart
 	{
 		get
@@ -45,8 +45,8 @@ public class MapVisitor
 		}
 	}
 
-	// Token: 0x17001376 RID: 4982
-	// (get) Token: 0x0600A3BB RID: 41915 RVA: 0x003D4E1F File Offset: 0x003D301F
+	// Token: 0x1700137C RID: 4988
+	// (get) Token: 0x0600A3F4 RID: 41972 RVA: 0x003D74A3 File Offset: 0x003D56A3
 	public Vector3i WorldPosEnd
 	{
 		get
@@ -55,7 +55,7 @@ public class MapVisitor
 		}
 	}
 
-	// Token: 0x0600A3BC RID: 41916 RVA: 0x003D4E50 File Offset: 0x003D3050
+	// Token: 0x0600A3F5 RID: 41973 RVA: 0x003D74D4 File Offset: 0x003D56D4
 	public MapVisitor(Vector3i _worldPos1, Vector3i _worldPos2)
 	{
 		int x = _worldPos1.x;
@@ -66,7 +66,7 @@ public class MapVisitor
 		this.chunkPos2 = new Vector3i(World.toChunkXZ((x <= x2) ? x2 : x), 0, World.toChunkXZ((z <= z2) ? z2 : z));
 	}
 
-	// Token: 0x0600A3BD RID: 41917 RVA: 0x003D4ECB File Offset: 0x003D30CB
+	// Token: 0x0600A3F6 RID: 41974 RVA: 0x003D754F File Offset: 0x003D574F
 	public void Start()
 	{
 		if (!this.hasBeenStarted)
@@ -76,7 +76,7 @@ public class MapVisitor
 		}
 	}
 
-	// Token: 0x0600A3BE RID: 41918 RVA: 0x003D4EED File Offset: 0x003D30ED
+	// Token: 0x0600A3F7 RID: 41975 RVA: 0x003D7571 File Offset: 0x003D5771
 	public void Stop()
 	{
 		if (this.hasBeenStarted && this.coroutine != null)
@@ -88,19 +88,19 @@ public class MapVisitor
 		}
 	}
 
-	// Token: 0x0600A3BF RID: 41919 RVA: 0x003D4F28 File Offset: 0x003D3128
+	// Token: 0x0600A3F8 RID: 41976 RVA: 0x003D75AC File Offset: 0x003D57AC
 	public bool IsRunning()
 	{
 		return this.coroutine != null;
 	}
 
-	// Token: 0x0600A3C0 RID: 41920 RVA: 0x003D4F33 File Offset: 0x003D3133
+	// Token: 0x0600A3F9 RID: 41977 RVA: 0x003D75B7 File Offset: 0x003D57B7
 	public bool HasBeenStarted()
 	{
 		return this.hasBeenStarted;
 	}
 
-	// Token: 0x0600A3C1 RID: 41921 RVA: 0x003D4F3B File Offset: 0x003D313B
+	// Token: 0x0600A3FA RID: 41978 RVA: 0x003D75BF File Offset: 0x003D57BF
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator visitCo()
 	{
@@ -160,14 +160,14 @@ public class MapVisitor
 		yield break;
 	}
 
-	// Token: 0x0600A3C2 RID: 41922 RVA: 0x003D4F4A File Offset: 0x003D314A
+	// Token: 0x0600A3FB RID: 41979 RVA: 0x003D75CE File Offset: 0x003D57CE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 chunkPosToBlockPos(int _x, int _z)
 	{
 		return new Vector3((float)this.chunkXZtoBlockXZ(_x), 0f, (float)this.chunkXZtoBlockXZ(_z));
 	}
 
-	// Token: 0x0600A3C3 RID: 41923 RVA: 0x003D4F66 File Offset: 0x003D3166
+	// Token: 0x0600A3FC RID: 41980 RVA: 0x003D75EA File Offset: 0x003D57EA
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int chunkXZtoBlockXZ(int _xz)
 	{
@@ -178,31 +178,31 @@ public class MapVisitor
 		return _xz * 16 + 1;
 	}
 
-	// Token: 0x04007AD0 RID: 31440
+	// Token: 0x04007AF4 RID: 31476
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Coroutine coroutine;
 
-	// Token: 0x04007AD1 RID: 31441
+	// Token: 0x04007AF5 RID: 31477
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ChunkManager.ChunkObserver observer;
 
-	// Token: 0x04007AD2 RID: 31442
+	// Token: 0x04007AF6 RID: 31478
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Vector3i chunkPos1;
 
-	// Token: 0x04007AD3 RID: 31443
+	// Token: 0x04007AF7 RID: 31479
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Vector3i chunkPos2;
 
-	// Token: 0x04007AD4 RID: 31444
+	// Token: 0x04007AF8 RID: 31480
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hasBeenStarted;
 
-	// Token: 0x0200146E RID: 5230
-	// (Invoke) Token: 0x0600A3C5 RID: 41925
+	// Token: 0x02001473 RID: 5235
+	// (Invoke) Token: 0x0600A3FE RID: 41982
 	public delegate void VisitChunkDelegate(Chunk _chunk, int _chunksVisited, int _chunksTotal, float _elapsedSeconds);
 
-	// Token: 0x0200146F RID: 5231
-	// (Invoke) Token: 0x0600A3C9 RID: 41929
+	// Token: 0x02001474 RID: 5236
+	// (Invoke) Token: 0x0600A402 RID: 41986
 	public delegate void VisitMapDoneDelegate(int _chunks, float _elapsedSeconds);
 }

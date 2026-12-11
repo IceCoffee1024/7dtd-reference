@@ -5,7 +5,7 @@ using UnityEngine;
 // Token: 0x020001C3 RID: 451
 public class BlockToolTerrainPaint : IBlockTool
 {
-	// Token: 0x06000DBE RID: 3518 RVA: 0x0005AEB5 File Offset: 0x000590B5
+	// Token: 0x06000DC8 RID: 3528 RVA: 0x0005AF39 File Offset: 0x00059139
 	public BlockToolTerrainPaint(BlockTools.Brush _brush, NguiWdwTerrainEditor _parentWindow)
 	{
 		this.brush = _brush;
@@ -14,12 +14,12 @@ public class BlockToolTerrainPaint : IBlockTool
 		this.paintBlock = BlockValue.Air;
 	}
 
-	// Token: 0x06000DBF RID: 3519 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000DC9 RID: 3529 RVA: 0x000027FC File Offset: 0x000009FC
 	public void CheckSpecialKeys(Event ev, PlayerActionsLocal _playerAction)
 	{
 	}
 
-	// Token: 0x06000DC0 RID: 3520 RVA: 0x0005AEE8 File Offset: 0x000590E8
+	// Token: 0x06000DCA RID: 3530 RVA: 0x0005AF6C File Offset: 0x0005916C
 	public void CheckKeys(ItemInventoryData _data, WorldRayHitInfo _hitInfo, PlayerActionsLocal _playerAction)
 	{
 		if (_data == null || _data.actionData == null || _data.actionData[0] == null)
@@ -52,19 +52,19 @@ public class BlockToolTerrainPaint : IBlockTool
 		_data.world.SetBlocksRPC(this.blockChanges);
 	}
 
-	// Token: 0x06000DC1 RID: 3521 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06000DCB RID: 3531 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public bool ConsumeScrollWheel(ItemInventoryData _data, float _scrollWheelInput, PlayerActionsLocal _playerInput)
 	{
 		return false;
 	}
 
-	// Token: 0x06000DC2 RID: 3522 RVA: 0x000321FF File Offset: 0x000303FF
+	// Token: 0x06000DCC RID: 3532 RVA: 0x00032197 File Offset: 0x00030397
 	public string GetDebugOutput()
 	{
 		return "";
 	}
 
-	// Token: 0x06000DC3 RID: 3523 RVA: 0x0005B032 File Offset: 0x00059232
+	// Token: 0x06000DCD RID: 3533 RVA: 0x0005B0B6 File Offset: 0x000592B6
 	public virtual bool ExecuteAttackAction(ItemInventoryData _data, bool _bReleased, PlayerActionsLocal _playerAction)
 	{
 		this.isButtonDown = true;
@@ -72,7 +72,7 @@ public class BlockToolTerrainPaint : IBlockTool
 		return true;
 	}
 
-	// Token: 0x06000DC4 RID: 3524 RVA: 0x0005B032 File Offset: 0x00059232
+	// Token: 0x06000DCE RID: 3534 RVA: 0x0005B0B6 File Offset: 0x000592B6
 	public bool ExecuteUseAction(ItemInventoryData _data, bool _bReleased, PlayerActionsLocal _playerAction)
 	{
 		this.isButtonDown = true;
@@ -80,7 +80,7 @@ public class BlockToolTerrainPaint : IBlockTool
 		return true;
 	}
 
-	// Token: 0x06000DC5 RID: 3525 RVA: 0x0005B044 File Offset: 0x00059244
+	// Token: 0x06000DCF RID: 3535 RVA: 0x0005B0C8 File Offset: 0x000592C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public sbyte[] GetLocalDensityMap(WorldBase _world, Vector3i blockTargetPos, Vector3i[] localArea)
 	{
@@ -92,33 +92,33 @@ public class BlockToolTerrainPaint : IBlockTool
 		return array;
 	}
 
-	// Token: 0x06000DC6 RID: 3526 RVA: 0x0005AEAE File Offset: 0x000590AE
+	// Token: 0x06000DD0 RID: 3536 RVA: 0x0005AF32 File Offset: 0x00059132
 	public override string ToString()
 	{
 		return "Dig/Place Terrain";
 	}
 
-	// Token: 0x04000BE4 RID: 3044
+	// Token: 0x04000BE7 RID: 3047
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockTools.Brush brush;
 
-	// Token: 0x04000BE5 RID: 3045
+	// Token: 0x04000BE8 RID: 3048
 	[PublicizedFrom(EAccessModifier.Private)]
 	public NguiWdwTerrainEditor parentWindow;
 
-	// Token: 0x04000BE6 RID: 3046
+	// Token: 0x04000BE9 RID: 3049
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemInventoryData lastData;
 
-	// Token: 0x04000BE7 RID: 3047
+	// Token: 0x04000BEA RID: 3050
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isButtonDown;
 
-	// Token: 0x04000BE8 RID: 3048
+	// Token: 0x04000BEB RID: 3051
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<BlockChangeInfo> blockChanges = new List<BlockChangeInfo>();
 
-	// Token: 0x04000BE9 RID: 3049
+	// Token: 0x04000BEC RID: 3052
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockValue paintBlock;
 }

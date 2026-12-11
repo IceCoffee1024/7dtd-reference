@@ -4,14 +4,14 @@ using UnityEngine.Rendering;
 
 namespace PostEffects
 {
-	// Token: 0x02001DC5 RID: 7621
+	// Token: 0x02001DEB RID: 7659
 	[ExecuteInEditMode]
 	[RequireComponent(typeof(Camera))]
 	public sealed class ContactShadows : MonoBehaviour
 	{
-		// Token: 0x17001CAF RID: 7343
-		// (get) Token: 0x0600E0F5 RID: 57589 RVA: 0x005026C3 File Offset: 0x005008C3
-		// (set) Token: 0x0600E0F6 RID: 57590 RVA: 0x005026CB File Offset: 0x005008CB
+		// Token: 0x17001CD2 RID: 7378
+		// (get) Token: 0x0600E1D6 RID: 57814 RVA: 0x005072BB File Offset: 0x005054BB
+		// (set) Token: 0x0600E1D7 RID: 57815 RVA: 0x005072C3 File Offset: 0x005054C3
 		public Light Light
 		{
 			get
@@ -24,7 +24,7 @@ namespace PostEffects
 			}
 		}
 
-		// Token: 0x0600E0F7 RID: 57591 RVA: 0x005026D4 File Offset: 0x005008D4
+		// Token: 0x0600E1D8 RID: 57816 RVA: 0x005072CC File Offset: 0x005054CC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnDestroy()
 		{
@@ -57,7 +57,7 @@ namespace PostEffects
 			}
 		}
 
-		// Token: 0x0600E0F8 RID: 57592 RVA: 0x00502766 File Offset: 0x00500966
+		// Token: 0x0600E1D9 RID: 57817 RVA: 0x0050735E File Offset: 0x0050555E
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnPreCull()
 		{
@@ -70,7 +70,7 @@ namespace PostEffects
 			}
 		}
 
-		// Token: 0x0600E0F9 RID: 57593 RVA: 0x005027A8 File Offset: 0x005009A8
+		// Token: 0x0600E1DA RID: 57818 RVA: 0x005073A0 File Offset: 0x005055A0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnPreRender()
 		{
@@ -83,14 +83,14 @@ namespace PostEffects
 			}
 		}
 
-		// Token: 0x0600E0FA RID: 57594 RVA: 0x005027FD File Offset: 0x005009FD
+		// Token: 0x0600E1DB RID: 57819 RVA: 0x005073F5 File Offset: 0x005055F5
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Update()
 		{
 			base.GetComponent<Camera>().depthTextureMode |= DepthTextureMode.Depth;
 		}
 
-		// Token: 0x0600E0FB RID: 57595 RVA: 0x00502814 File Offset: 0x00500A14
+		// Token: 0x0600E1DC RID: 57820 RVA: 0x0050740C File Offset: 0x0050560C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static Matrix4x4 CalculateVPMatrix()
 		{
@@ -100,7 +100,7 @@ namespace PostEffects
 			return GL.GetGPUProjectionMatrix(nonJitteredProjectionMatrix, true) * worldToCameraMatrix;
 		}
 
-		// Token: 0x0600E0FC RID: 57596 RVA: 0x00502840 File Offset: 0x00500A40
+		// Token: 0x0600E1DD RID: 57821 RVA: 0x00507438 File Offset: 0x00505638
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Vector2Int GetScreenSize()
 		{
@@ -109,7 +109,7 @@ namespace PostEffects
 			return new Vector2Int(current.pixelWidth / num, current.pixelHeight / num);
 		}
 
-		// Token: 0x0600E0FD RID: 57597 RVA: 0x00502878 File Offset: 0x00500A78
+		// Token: 0x0600E1DE RID: 57822 RVA: 0x00507470 File Offset: 0x00505670
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void UpdateTempObjects()
 		{
@@ -152,7 +152,7 @@ namespace PostEffects
 			this._previousVP = ContactShadows.CalculateVPMatrix();
 		}
 
-		// Token: 0x0600E0FE RID: 57598 RVA: 0x00502A60 File Offset: 0x00500C60
+		// Token: 0x0600E1DF RID: 57823 RVA: 0x00507658 File Offset: 0x00505858
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void BuildCommandBuffer()
 		{
@@ -189,72 +189,72 @@ namespace PostEffects
 			this._prevMaskRT1 = temporary;
 		}
 
-		// Token: 0x0400AA87 RID: 43655
+		// Token: 0x0400AB27 RID: 43815
 		[SerializeField]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Light _light;
 
-		// Token: 0x0400AA88 RID: 43656
+		// Token: 0x0400AB28 RID: 43816
 		[SerializeField]
 		[Range(0f, 5f)]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float _rejectionDepth = 0.05f;
 
-		// Token: 0x0400AA89 RID: 43657
+		// Token: 0x0400AB29 RID: 43817
 		[SerializeField]
 		[Range(4f, 32f)]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int _sampleCount = 16;
 
-		// Token: 0x0400AA8A RID: 43658
+		// Token: 0x0400AB2A RID: 43818
 		[SerializeField]
 		[Range(0f, 1f)]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float _temporalFilter = 0.5f;
 
-		// Token: 0x0400AA8B RID: 43659
+		// Token: 0x0400AB2B RID: 43819
 		[SerializeField]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool _downsample = true;
 
-		// Token: 0x0400AA8C RID: 43660
+		// Token: 0x0400AB2C RID: 43820
 		[SerializeField]
 		[HideInInspector]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Shader _shader;
 
-		// Token: 0x0400AA8D RID: 43661
+		// Token: 0x0400AB2D RID: 43821
 		[SerializeField]
 		[HideInInspector]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public NoiseTextureSet _noiseTextures;
 
-		// Token: 0x0400AA8E RID: 43662
+		// Token: 0x0400AB2E RID: 43822
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public Material _material;
 
-		// Token: 0x0400AA8F RID: 43663
+		// Token: 0x0400AB2F RID: 43823
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public RenderTexture _prevMaskRT1;
 
-		// Token: 0x0400AA90 RID: 43664
+		// Token: 0x0400AB30 RID: 43824
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public RenderTexture _prevMaskRT2;
 
-		// Token: 0x0400AA91 RID: 43665
+		// Token: 0x0400AB31 RID: 43825
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public CommandBuffer _command1;
 
-		// Token: 0x0400AA92 RID: 43666
+		// Token: 0x0400AB32 RID: 43826
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public CommandBuffer _command2;
 
-		// Token: 0x0400AA93 RID: 43667
+		// Token: 0x0400AB33 RID: 43827
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public Matrix4x4 _previousVP = Matrix4x4.identity;

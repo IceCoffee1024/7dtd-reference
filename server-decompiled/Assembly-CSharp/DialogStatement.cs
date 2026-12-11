@@ -1,17 +1,17 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x020002F4 RID: 756
+// Token: 0x020002F3 RID: 755
 public class DialogStatement : BaseStatement
 {
-	// Token: 0x0600158A RID: 5514 RVA: 0x00081431 File Offset: 0x0007F631
+	// Token: 0x06001594 RID: 5524 RVA: 0x00081525 File Offset: 0x0007F725
 	public DialogStatement(string newID)
 	{
 		this.ID = newID;
 		this.HeaderName = string.Format("Statement : {0}", newID);
 	}
 
-	// Token: 0x0600158B RID: 5515 RVA: 0x0008145C File Offset: 0x0007F65C
+	// Token: 0x06001595 RID: 5525 RVA: 0x00081550 File Offset: 0x0007F750
 	public List<BaseResponseEntry> GetResponses()
 	{
 		List<BaseResponseEntry> list = new List<BaseResponseEntry>();
@@ -50,6 +50,6 @@ public class DialogStatement : BaseStatement
 		return list;
 	}
 
-	// Token: 0x04000E85 RID: 3717
+	// Token: 0x04000E88 RID: 3720
 	public List<BaseResponseEntry> ResponseEntries = new List<BaseResponseEntry>();
 }

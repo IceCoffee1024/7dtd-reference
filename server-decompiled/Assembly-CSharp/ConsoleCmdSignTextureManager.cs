@@ -2,33 +2,33 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x0200029C RID: 668
+// Token: 0x0200029B RID: 667
 [Preserve]
 public class ConsoleCmdSignTextureManager : ConsoleCmdAbstract
 {
-	// Token: 0x06001355 RID: 4949 RVA: 0x000767E1 File Offset: 0x000749E1
+	// Token: 0x06001360 RID: 4960 RVA: 0x000768A9 File Offset: 0x00074AA9
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "signtexman", "stm" };
 	}
 
-	// Token: 0x06001356 RID: 4950 RVA: 0x000767F9 File Offset: 0x000749F9
+	// Token: 0x06001361 RID: 4961 RVA: 0x000768C1 File Offset: 0x00074AC1
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Allows enabling/disabling the Sign Texture Manager and configuring various baking settings.";
 	}
 
-	// Token: 0x06001357 RID: 4951 RVA: 0x00076800 File Offset: 0x00074A00
+	// Token: 0x06001362 RID: 4962 RVA: 0x000768C8 File Offset: 0x00074AC8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "No params: Toggles the enabled state of SignTextureManager. When enabled (default), signs are baked to textures when close to the camera. When disabled, all signs are rendered dynamically (infinite resolution).\nTwo parameter modes: either (string), or (int, optional int, optional bool).\nSingle string parameter:\n   `stm l` (log) will log debug info.\n   `stm ld` (log disk) will do the same and also save the log to the application directory.\nFirst param (integer): Sets sign texture quality level. 0-4 inclusive: Lowest-Ultra. 5: Infinite (no textures).\nSecond param (integer, optional after first param): Sets tile size. Intended to be a neat power of two in the range of 64-1024.\nThird param (bool, optional after second param): Sets debug visualization of in-progress bakes on/off.";
 	}
 
-	// Token: 0x1700020C RID: 524
-	// (get) Token: 0x06001358 RID: 4952 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x1700020B RID: 523
+	// (get) Token: 0x06001363 RID: 4963 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -37,8 +37,8 @@ public class ConsoleCmdSignTextureManager : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x1700020D RID: 525
-	// (get) Token: 0x06001359 RID: 4953 RVA: 0x00061906 File Offset: 0x0005FB06
+	// Token: 0x1700020C RID: 524
+	// (get) Token: 0x06001364 RID: 4964 RVA: 0x000618E2 File Offset: 0x0005FAE2
 	public override int DefaultPermissionLevel
 	{
 		get
@@ -47,7 +47,7 @@ public class ConsoleCmdSignTextureManager : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x0600135A RID: 4954 RVA: 0x00076808 File Offset: 0x00074A08
+	// Token: 0x06001365 RID: 4965 RVA: 0x000768D0 File Offset: 0x00074AD0
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (GameManager.Instance.World == null)
@@ -114,7 +114,7 @@ public class ConsoleCmdSignTextureManager : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x04000D68 RID: 3432
+	// Token: 0x04000D6D RID: 3437
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SignTextureManager.SignTextureQuality previousQuality = SignTextureManager.SignTextureQuality.Medium;
 }

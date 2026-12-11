@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x020006AD RID: 1709
+// Token: 0x020006AC RID: 1708
 [Preserve]
 public class RoundsInMagazine : TargetedCompareRequirementBase
 {
-	// Token: 0x060035CD RID: 13773 RVA: 0x00162A2C File Offset: 0x00160C2C
+	// Token: 0x060035E4 RID: 13796 RVA: 0x00163004 File Offset: 0x00161204
 	public override bool IsValid(MinEventParams _params)
 	{
 		if (!base.IsValid(_params))
@@ -24,7 +24,7 @@ public class RoundsInMagazine : TargetedCompareRequirementBase
 		return RequirementBase.compareValues((float)_params.ItemValue.Meta, this.operation, this.value);
 	}
 
-	// Token: 0x060035CE RID: 13774 RVA: 0x00162AB2 File Offset: 0x00160CB2
+	// Token: 0x060035E5 RID: 13797 RVA: 0x0016308A File Offset: 0x0016128A
 	public override void GetInfoStrings(ref List<string> list)
 	{
 		list.Add(string.Format("Rounds in Magazine: {0}{1} {2}", this.invert ? "NOT " : "", this.operation.ToStringCached<RequirementBase.OperationTypes>(), this.value.ToCultureInvariantString()));

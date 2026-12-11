@@ -3,18 +3,18 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceRequirements
 {
-	// Token: 0x02001989 RID: 6537
+	// Token: 0x0200199B RID: 6555
 	[Preserve]
 	public class RequirementHasBuff : BaseRequirement
 	{
-		// Token: 0x0600C95B RID: 51547 RVA: 0x00498D51 File Offset: 0x00496F51
+		// Token: 0x0600C9CB RID: 51659 RVA: 0x0049C02D File Offset: 0x0049A22D
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void OnInit()
 		{
 			this.BuffList = this.BuffName.Split(',', StringSplitOptions.None);
 		}
 
-		// Token: 0x0600C95C RID: 51548 RVA: 0x00498D68 File Offset: 0x00496F68
+		// Token: 0x0600C9CC RID: 51660 RVA: 0x0049C044 File Offset: 0x0049A244
 		public override bool CanPerform(Entity target)
 		{
 			EntityAlive entityAlive = target as EntityAlive;
@@ -32,7 +32,7 @@ namespace GameEvent.SequenceRequirements
 			return false;
 		}
 
-		// Token: 0x0600C95D RID: 51549 RVA: 0x00498DA8 File Offset: 0x00496FA8
+		// Token: 0x0600C9CD RID: 51661 RVA: 0x0049C084 File Offset: 0x0049A284
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool CheckBuff(EntityAlive player, string buffName)
 		{
@@ -43,7 +43,7 @@ namespace GameEvent.SequenceRequirements
 			return this.Invert;
 		}
 
-		// Token: 0x0600C95E RID: 51550 RVA: 0x00498DC8 File Offset: 0x00496FC8
+		// Token: 0x0600C9CE RID: 51662 RVA: 0x0049C0A4 File Offset: 0x0049A2A4
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -53,7 +53,7 @@ namespace GameEvent.SequenceRequirements
 			}
 		}
 
-		// Token: 0x0600C95F RID: 51551 RVA: 0x00498DF9 File Offset: 0x00496FF9
+		// Token: 0x0600C9CF RID: 51663 RVA: 0x0049C0D5 File Offset: 0x0049A2D5
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseRequirement CloneChildSettings()
 		{
@@ -65,15 +65,15 @@ namespace GameEvent.SequenceRequirements
 			};
 		}
 
-		// Token: 0x04009792 RID: 38802
+		// Token: 0x040097FD RID: 38909
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string BuffName = "";
 
-		// Token: 0x04009793 RID: 38803
+		// Token: 0x040097FE RID: 38910
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string[] BuffList;
 
-		// Token: 0x04009794 RID: 38804
+		// Token: 0x040097FF RID: 38911
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropBuffName = "buff_name";
 	}

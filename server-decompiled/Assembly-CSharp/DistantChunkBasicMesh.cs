@@ -1,27 +1,27 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02000C46 RID: 3142
+// Token: 0x02000C47 RID: 3143
 public class DistantChunkBasicMesh
 {
-	// Token: 0x04004A75 RID: 19061
+	// Token: 0x04004A88 RID: 19080
 	public int NbVertices;
 
-	// Token: 0x04004A76 RID: 19062
+	// Token: 0x04004A89 RID: 19081
 	public Vector3[] Vertices;
 
-	// Token: 0x04004A77 RID: 19063
+	// Token: 0x04004A8A RID: 19082
 	public Vector3[] Normals;
 
-	// Token: 0x04004A78 RID: 19064
+	// Token: 0x04004A8B RID: 19083
 	public Vector4[] Tangents;
 
-	// Token: 0x04004A79 RID: 19065
+	// Token: 0x04004A8C RID: 19084
 	public int[] Triangles;
 
-	// Token: 0x04004A7A RID: 19066
+	// Token: 0x04004A8D RID: 19085
 	public Color[] Colors;
 
-	// Token: 0x04004A7B RID: 19067
+	// Token: 0x04004A8E RID: 19086
 	public int[] TextureId;
 }

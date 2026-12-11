@@ -5,10 +5,10 @@ using UnityEngine.Networking;
 
 namespace Twitch
 {
-	// Token: 0x02001844 RID: 6212
+	// Token: 0x02001854 RID: 6228
 	public class ExtensionManager
 	{
-		// Token: 0x0600C010 RID: 49168 RVA: 0x0046A8D8 File Offset: 0x00468AD8
+		// Token: 0x0600C076 RID: 49270 RVA: 0x0046D9E8 File Offset: 0x0046BBE8
 		public void Init()
 		{
 			this.extensionStateManager = new ExtensionStateManager();
@@ -17,7 +17,7 @@ namespace Twitch
 			this.extensionCommandPoller.Init();
 		}
 
-		// Token: 0x0600C011 RID: 49169 RVA: 0x0046A906 File Offset: 0x00468B06
+		// Token: 0x0600C077 RID: 49271 RVA: 0x0046DA16 File Offset: 0x0046BC16
 		public void OnPartyChanged()
 		{
 			ExtensionStateManager extensionStateManager = this.extensionStateManager;
@@ -28,7 +28,7 @@ namespace Twitch
 			extensionStateManager.OnPartyChanged();
 		}
 
-		// Token: 0x0600C012 RID: 49170 RVA: 0x0046A918 File Offset: 0x00468B18
+		// Token: 0x0600C078 RID: 49272 RVA: 0x0046DA28 File Offset: 0x0046BC28
 		public void TwitchEnabledChanged(EntityPlayer _ep)
 		{
 			EntityPlayerLocal localPlayer = TwitchManager.Current.LocalPlayer;
@@ -38,7 +38,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C013 RID: 49171 RVA: 0x0046A95A File Offset: 0x00468B5A
+		// Token: 0x0600C079 RID: 49273 RVA: 0x0046DA6A File Offset: 0x0046BC6A
 		public void PushUserBalance(ValueTuple<string, int> userBalance)
 		{
 			ExtensionStateManager extensionStateManager = this.extensionStateManager;
@@ -49,7 +49,7 @@ namespace Twitch
 			extensionStateManager.PushUserBalance(userBalance);
 		}
 
-		// Token: 0x0600C014 RID: 49172 RVA: 0x0046A96D File Offset: 0x00468B6D
+		// Token: 0x0600C07A RID: 49274 RVA: 0x0046DA7D File Offset: 0x0046BC7D
 		public void PushViewerChatState(string id, bool hasChatted)
 		{
 			ExtensionStateManager extensionStateManager = this.extensionStateManager;
@@ -60,38 +60,38 @@ namespace Twitch
 			extensionStateManager.PushViewerChatState(id, hasChatted);
 		}
 
-		// Token: 0x0600C015 RID: 49173 RVA: 0x0046A981 File Offset: 0x00468B81
+		// Token: 0x0600C07B RID: 49275 RVA: 0x0046DA91 File Offset: 0x0046BC91
 		public bool CanUseBitCommands()
 		{
 			return this.extensionStateManager.CanUseBitCommands();
 		}
 
-		// Token: 0x0600C016 RID: 49174 RVA: 0x0046A98E File Offset: 0x00468B8E
+		// Token: 0x0600C07C RID: 49276 RVA: 0x0046DA9E File Offset: 0x0046BC9E
 		public void Update()
 		{
 			this.extensionStateManager.Update();
 			this.extensionCommandPoller.Update();
 		}
 
-		// Token: 0x0600C017 RID: 49175 RVA: 0x0046A9A6 File Offset: 0x00468BA6
+		// Token: 0x0600C07D RID: 49277 RVA: 0x0046DAB6 File Offset: 0x0046BCB6
 		public bool HasCommand()
 		{
 			return this.extensionCommandPoller.HasCommand();
 		}
 
-		// Token: 0x0600C018 RID: 49176 RVA: 0x0046A9B3 File Offset: 0x00468BB3
+		// Token: 0x0600C07E RID: 49278 RVA: 0x0046DAC3 File Offset: 0x0046BCC3
 		public ExtensionAction GetCommand()
 		{
 			return this.extensionCommandPoller.GetCommand();
 		}
 
-		// Token: 0x0600C019 RID: 49177 RVA: 0x0046A9C0 File Offset: 0x00468BC0
+		// Token: 0x0600C07F RID: 49279 RVA: 0x0046DAD0 File Offset: 0x0046BCD0
 		public void RetrieveJWT()
 		{
 			this.extensionStateManager.RetrieveJWT();
 		}
 
-		// Token: 0x0600C01A RID: 49178 RVA: 0x0046A9CD File Offset: 0x00468BCD
+		// Token: 0x0600C080 RID: 49280 RVA: 0x0046DADD File Offset: 0x0046BCDD
 		public void Cleanup()
 		{
 			this.extensionCommandPoller.Cleanup();
@@ -100,13 +100,13 @@ namespace Twitch
 			this.extensionStateManager = null;
 		}
 
-		// Token: 0x0600C01B RID: 49179 RVA: 0x0046A9F3 File Offset: 0x00468BF3
+		// Token: 0x0600C081 RID: 49281 RVA: 0x0046DB03 File Offset: 0x0046BD03
 		public static void CheckExtensionInstalled(Action<bool> _cb)
 		{
 			GameManager.Instance.StartCoroutine(ExtensionManager.CheckExtensionInstall(_cb));
 		}
 
-		// Token: 0x0600C01C RID: 49180 RVA: 0x0046AA06 File Offset: 0x00468C06
+		// Token: 0x0600C082 RID: 49282 RVA: 0x0046DB16 File Offset: 0x0046BD16
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static IEnumerator CheckExtensionInstall(Action<bool> _cb)
 		{
@@ -162,20 +162,20 @@ namespace Twitch
 			yield break;
 		}
 
-		// Token: 0x04008FC2 RID: 36802
+		// Token: 0x04009026 RID: 36902
 		public const string API_STAGE = "prod";
 
-		// Token: 0x04008FC3 RID: 36803
+		// Token: 0x04009027 RID: 36903
 		public const string EXTENSION_ID = "k6ji189bf7i4ge8il4iczzw7kpgmjt";
 
-		// Token: 0x04008FC4 RID: 36804
+		// Token: 0x04009028 RID: 36904
 		public static string Version = "2.0.2";
 
-		// Token: 0x04008FC5 RID: 36805
+		// Token: 0x04009029 RID: 36905
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ExtensionStateManager extensionStateManager;
 
-		// Token: 0x04008FC6 RID: 36806
+		// Token: 0x0400902A RID: 36906
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ExtensionCommandPoller extensionCommandPoller;
 	}

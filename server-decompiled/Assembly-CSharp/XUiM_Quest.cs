@@ -2,17 +2,17 @@
 using Challenges;
 using UnityEngine;
 
-// Token: 0x02001166 RID: 4454
+// Token: 0x02001169 RID: 4457
 public class XUiM_Quest : XUiModel
 {
 	// Token: 0x140000E8 RID: 232
-	// (add) Token: 0x06008C37 RID: 35895 RVA: 0x003574F0 File Offset: 0x003556F0
-	// (remove) Token: 0x06008C38 RID: 35896 RVA: 0x00357528 File Offset: 0x00355728
+	// (add) Token: 0x06008C60 RID: 35936 RVA: 0x00358FC8 File Offset: 0x003571C8
+	// (remove) Token: 0x06008C61 RID: 35937 RVA: 0x00359000 File Offset: 0x00357200
 	public event XUiEvent_TrackedQuestChanged OnTrackedQuestChanged;
 
-	// Token: 0x1700105B RID: 4187
-	// (get) Token: 0x06008C39 RID: 35897 RVA: 0x0035755D File Offset: 0x0035575D
-	// (set) Token: 0x06008C3A RID: 35898 RVA: 0x00357565 File Offset: 0x00355765
+	// Token: 0x1700105E RID: 4190
+	// (get) Token: 0x06008C62 RID: 35938 RVA: 0x00359035 File Offset: 0x00357235
+	// (set) Token: 0x06008C63 RID: 35939 RVA: 0x0035903D File Offset: 0x0035723D
 	public Quest TrackedQuest
 	{
 		get
@@ -32,13 +32,13 @@ public class XUiM_Quest : XUiModel
 	}
 
 	// Token: 0x140000E9 RID: 233
-	// (add) Token: 0x06008C3B RID: 35899 RVA: 0x00357580 File Offset: 0x00355780
-	// (remove) Token: 0x06008C3C RID: 35900 RVA: 0x003575B8 File Offset: 0x003557B8
+	// (add) Token: 0x06008C64 RID: 35940 RVA: 0x00359058 File Offset: 0x00357258
+	// (remove) Token: 0x06008C65 RID: 35941 RVA: 0x00359090 File Offset: 0x00357290
 	public event XUiEvent_TrackedQuestChanged OnTrackedChallengeChanged;
 
-	// Token: 0x1700105C RID: 4188
-	// (get) Token: 0x06008C3D RID: 35901 RVA: 0x003575ED File Offset: 0x003557ED
-	// (set) Token: 0x06008C3E RID: 35902 RVA: 0x003575F8 File Offset: 0x003557F8
+	// Token: 0x1700105F RID: 4191
+	// (get) Token: 0x06008C66 RID: 35942 RVA: 0x003590C5 File Offset: 0x003572C5
+	// (set) Token: 0x06008C67 RID: 35943 RVA: 0x003590D0 File Offset: 0x003572D0
 	public Challenge TrackedChallenge
 	{
 		get
@@ -71,7 +71,7 @@ public class XUiM_Quest : XUiModel
 		}
 	}
 
-	// Token: 0x06008C3F RID: 35903 RVA: 0x003576B0 File Offset: 0x003558B0
+	// Token: 0x06008C68 RID: 35944 RVA: 0x00359188 File Offset: 0x00357388
 	public void HandleTrackedChallengeChanged()
 	{
 		XUiEvent_TrackedQuestChanged onTrackedChallengeChanged = this.OnTrackedChallengeChanged;
@@ -82,7 +82,7 @@ public class XUiM_Quest : XUiModel
 		onTrackedChallengeChanged();
 	}
 
-	// Token: 0x06008C40 RID: 35904 RVA: 0x003576C4 File Offset: 0x003558C4
+	// Token: 0x06008C69 RID: 35945 RVA: 0x0035919C File Offset: 0x0035739C
 	public static string GetQuestItemRewards(Quest _quest, EntityPlayer _player, string _rewardItemFormat, string _rewardBonusItemFormat)
 	{
 		if (_quest == null)
@@ -140,7 +140,7 @@ public class XUiM_Quest : XUiModel
 		return text;
 	}
 
-	// Token: 0x06008C41 RID: 35905 RVA: 0x00357828 File Offset: 0x00355A28
+	// Token: 0x06008C6A RID: 35946 RVA: 0x00359300 File Offset: 0x00357500
 	public static bool HasQuestRewards(Quest _quest, EntityPlayer _player, bool _isChosen)
 	{
 		if (_quest == null)
@@ -157,7 +157,7 @@ public class XUiM_Quest : XUiModel
 		return false;
 	}
 
-	// Token: 0x06008C42 RID: 35906 RVA: 0x0035787C File Offset: 0x00355A7C
+	// Token: 0x06008C6B RID: 35947 RVA: 0x00359354 File Offset: 0x00357554
 	public static string GetQuestRewards(Quest _quest, EntityPlayer _player, bool _isChosen, string _rewardItemFormat, string _rewardItemBonusFormat, string _rewardNumberFormat, string _rewardNumberBonusFormat)
 	{
 		if (_quest == null)
@@ -230,7 +230,7 @@ public class XUiM_Quest : XUiModel
 		return text;
 	}
 
-	// Token: 0x06008C43 RID: 35907 RVA: 0x00357B04 File Offset: 0x00355D04
+	// Token: 0x06008C6C RID: 35948 RVA: 0x003595DC File Offset: 0x003577DC
 	public static bool HasChainQuestRewards(Quest _quest, EntityPlayer _player)
 	{
 		Quest quest = _quest;
@@ -254,7 +254,7 @@ public class XUiM_Quest : XUiModel
 		return false;
 	}
 
-	// Token: 0x06008C44 RID: 35908 RVA: 0x00357B8C File Offset: 0x00355D8C
+	// Token: 0x06008C6D RID: 35949 RVA: 0x00359664 File Offset: 0x00357864
 	public static string GetChainQuestRewards(Quest _quest, EntityPlayer _player, string _rewardItemFormat, string _rewardItemBonusFormat, string _rewardNumberFormat, string _rewardNumberBonusFormat)
 	{
 		string text = "";
@@ -326,14 +326,14 @@ public class XUiM_Quest : XUiModel
 		return text;
 	}
 
-	// Token: 0x040067B0 RID: 26544
+	// Token: 0x040067C6 RID: 26566
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Quest trackedQuest;
 
-	// Token: 0x040067B2 RID: 26546
+	// Token: 0x040067C8 RID: 26568
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Challenge trackedChallenge;
 
-	// Token: 0x040067B3 RID: 26547
+	// Token: 0x040067C9 RID: 26569
 	public static readonly FastTags<TagGroup.Global> QuestTag = FastTags<TagGroup.Global>.Parse("quest");
 }

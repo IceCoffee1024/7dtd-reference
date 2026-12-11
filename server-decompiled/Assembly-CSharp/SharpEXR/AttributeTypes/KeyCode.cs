@@ -2,10 +2,10 @@
 
 namespace SharpEXR.AttributeTypes
 {
-	// Token: 0x0200172E RID: 5934
+	// Token: 0x0200173E RID: 5950
 	public struct KeyCode
 	{
-		// Token: 0x0600B950 RID: 47440 RVA: 0x00445EC2 File Offset: 0x004440C2
+		// Token: 0x0600B9B6 RID: 47542 RVA: 0x00448F4A File Offset: 0x0044714A
 		public KeyCode(int filmMfcCode, int filmType, int prefix, int count, int perfOffset, int perfsPerFrame, int perfsPerCount)
 		{
 			this.FilmMfcCode = filmMfcCode;
@@ -17,25 +17,25 @@ namespace SharpEXR.AttributeTypes
 			this.PerfsPerCount = perfsPerCount;
 		}
 
-		// Token: 0x04008A4C RID: 35404
+		// Token: 0x04008AAE RID: 35502
 		public readonly int FilmMfcCode;
 
-		// Token: 0x04008A4D RID: 35405
+		// Token: 0x04008AAF RID: 35503
 		public readonly int FilmType;
 
-		// Token: 0x04008A4E RID: 35406
+		// Token: 0x04008AB0 RID: 35504
 		public readonly int Prefix;
 
-		// Token: 0x04008A4F RID: 35407
+		// Token: 0x04008AB1 RID: 35505
 		public readonly int Count;
 
-		// Token: 0x04008A50 RID: 35408
+		// Token: 0x04008AB2 RID: 35506
 		public readonly int PerfOffset;
 
-		// Token: 0x04008A51 RID: 35409
+		// Token: 0x04008AB3 RID: 35507
 		public readonly int PerfsPerFrame;
 
-		// Token: 0x04008A52 RID: 35410
+		// Token: 0x04008AB4 RID: 35508
 		public readonly int PerfsPerCount;
 	}
 }

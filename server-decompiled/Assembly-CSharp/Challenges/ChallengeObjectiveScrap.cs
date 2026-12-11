@@ -4,12 +4,12 @@ using UnityEngine.Scripting;
 
 namespace Challenges
 {
-	// Token: 0x02001969 RID: 6505
+	// Token: 0x0200197B RID: 6523
 	[Preserve]
 	public class ChallengeObjectiveScrap : BaseChallengeObjective
 	{
-		// Token: 0x1700196A RID: 6506
-		// (get) Token: 0x0600C873 RID: 51315 RVA: 0x000FAEF6 File Offset: 0x000F90F6
+		// Token: 0x17001980 RID: 6528
+		// (get) Token: 0x0600C8E3 RID: 51427 RVA: 0x000FAE96 File Offset: 0x000F9096
 		public override ChallengeObjectiveType ObjectiveType
 		{
 			get
@@ -18,8 +18,8 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x1700196B RID: 6507
-		// (get) Token: 0x0600C874 RID: 51316 RVA: 0x004959DC File Offset: 0x00493BDC
+		// Token: 0x17001981 RID: 6529
+		// (get) Token: 0x0600C8E4 RID: 51428 RVA: 0x00498CB8 File Offset: 0x00496EB8
 		public override string DescriptionText
 		{
 			get
@@ -29,20 +29,20 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C875 RID: 51317 RVA: 0x00495A27 File Offset: 0x00493C27
+		// Token: 0x0600C8E5 RID: 51429 RVA: 0x00498D03 File Offset: 0x00496F03
 		public override void Init()
 		{
 			this.expectedItem = ItemClass.GetItem(this.itemClassID, false);
 			this.expectedItemClass = ItemClass.GetItemClass(this.itemClassID, false);
 		}
 
-		// Token: 0x0600C876 RID: 51318 RVA: 0x00495A4D File Offset: 0x00493C4D
+		// Token: 0x0600C8E6 RID: 51430 RVA: 0x00498D29 File Offset: 0x00496F29
 		public override void HandleAddHooks()
 		{
 			QuestEventManager.Current.ScrapItem += this.Current_ScrapItem;
 		}
 
-		// Token: 0x0600C877 RID: 51319 RVA: 0x00495A68 File Offset: 0x00493C68
+		// Token: 0x0600C8E7 RID: 51431 RVA: 0x00498D44 File Offset: 0x00496F44
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Current_ScrapItem(ItemStack stack)
 		{
@@ -57,13 +57,13 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C878 RID: 51320 RVA: 0x00495AB9 File Offset: 0x00493CB9
+		// Token: 0x0600C8E8 RID: 51432 RVA: 0x00498D95 File Offset: 0x00496F95
 		public override void HandleRemoveHooks()
 		{
 			QuestEventManager.Current.ScrapItem -= this.Current_ScrapItem;
 		}
 
-		// Token: 0x0600C879 RID: 51321 RVA: 0x00495AD1 File Offset: 0x00493CD1
+		// Token: 0x0600C8E9 RID: 51433 RVA: 0x00498DAD File Offset: 0x00496FAD
 		public override void ParseElement(XElement e)
 		{
 			base.ParseElement(e);
@@ -73,7 +73,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C87A RID: 51322 RVA: 0x00495B02 File Offset: 0x00493D02
+		// Token: 0x0600C8EA RID: 51434 RVA: 0x00498DDE File Offset: 0x00496FDE
 		public override BaseChallengeObjective Clone()
 		{
 			return new ChallengeObjectiveScrap
@@ -84,15 +84,15 @@ namespace Challenges
 			};
 		}
 
-		// Token: 0x04009719 RID: 38681
+		// Token: 0x04009784 RID: 38788
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ItemValue expectedItem = ItemValue.None;
 
-		// Token: 0x0400971A RID: 38682
+		// Token: 0x04009785 RID: 38789
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ItemClass expectedItemClass;
 
-		// Token: 0x0400971B RID: 38683
+		// Token: 0x04009786 RID: 38790
 		public string itemClassID = "";
 	}
 }

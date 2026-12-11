@@ -3,10 +3,10 @@ using UnityEngine;
 
 namespace AssetManagement
 {
-	// Token: 0x02001B86 RID: 7046
+	// Token: 0x02001B98 RID: 7064
 	public struct InstanceHandle<T> where T : global::UnityEngine.Object
 	{
-		// Token: 0x0600D316 RID: 54038 RVA: 0x004C9006 File Offset: 0x004C7206
+		// Token: 0x0600D386 RID: 54150 RVA: 0x004CC3F6 File Offset: 0x004CA5F6
 		public InstanceHandle(T instance)
 		{
 			this.Uri = null;
@@ -14,7 +14,7 @@ namespace AssetManagement
 			this.manager = null;
 		}
 
-		// Token: 0x0600D317 RID: 54039 RVA: 0x004C901D File Offset: 0x004C721D
+		// Token: 0x0600D387 RID: 54151 RVA: 0x004CC40D File Offset: 0x004CA60D
 		public InstanceHandle(AssetManager manager, string uri, T instance)
 		{
 			this.Uri = uri;
@@ -22,7 +22,7 @@ namespace AssetManagement
 			this.manager = manager;
 		}
 
-		// Token: 0x0600D318 RID: 54040 RVA: 0x004C9034 File Offset: 0x004C7234
+		// Token: 0x0600D388 RID: 54152 RVA: 0x004CC424 File Offset: 0x004CA624
 		public InstanceHandle<T> Clone()
 		{
 			T t = global::UnityEngine.Object.Instantiate<T>(this.Instance);
@@ -33,7 +33,7 @@ namespace AssetManagement
 			return this.manager.TrackInstance<T>(this.Uri, t);
 		}
 
-		// Token: 0x0600D319 RID: 54041 RVA: 0x004C906E File Offset: 0x004C726E
+		// Token: 0x0600D389 RID: 54153 RVA: 0x004CC45E File Offset: 0x004CA65E
 		public void Destroy()
 		{
 			if (this.Instance)
@@ -48,7 +48,7 @@ namespace AssetManagement
 			assetManager.Release(this.Uri);
 		}
 
-		// Token: 0x0600D31A RID: 54042 RVA: 0x004C90A8 File Offset: 0x004C72A8
+		// Token: 0x0600D38A RID: 54154 RVA: 0x004CC498 File Offset: 0x004CA698
 		public void Release()
 		{
 			AssetManager assetManager = this.manager;
@@ -59,13 +59,13 @@ namespace AssetManagement
 			assetManager.Release(this.Uri);
 		}
 
-		// Token: 0x0400A09C RID: 41116
+		// Token: 0x0400A107 RID: 41223
 		public readonly string Uri;
 
-		// Token: 0x0400A09D RID: 41117
+		// Token: 0x0400A108 RID: 41224
 		public readonly T Instance;
 
-		// Token: 0x0400A09E RID: 41118
+		// Token: 0x0400A109 RID: 41225
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly AssetManager manager;
 	}

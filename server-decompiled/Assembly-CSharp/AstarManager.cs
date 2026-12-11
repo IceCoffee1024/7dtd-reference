@@ -5,10 +5,10 @@ using GamePath;
 using Pathfinding;
 using UnityEngine;
 
-// Token: 0x020008E2 RID: 2274
+// Token: 0x020008E3 RID: 2275
 public class AstarManager : MonoBehaviour
 {
-	// Token: 0x0600413D RID: 16701 RVA: 0x00199CE8 File Offset: 0x00197EE8
+	// Token: 0x0600415C RID: 16732 RVA: 0x0019A5E4 File Offset: 0x001987E4
 	public static void Init(GameObject obj)
 	{
 		if (!SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -24,7 +24,7 @@ public class AstarManager : MonoBehaviour
 		new ASPPathFinderThread().StartWorkerThreads();
 	}
 
-	// Token: 0x0600413E RID: 16702 RVA: 0x00199D28 File Offset: 0x00197F28
+	// Token: 0x0600415D RID: 16733 RVA: 0x0019A624 File Offset: 0x00198824
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Awake()
 	{
@@ -40,13 +40,13 @@ public class AstarManager : MonoBehaviour
 		this.OriginChanged();
 	}
 
-	// Token: 0x0600413F RID: 16703 RVA: 0x00199DB8 File Offset: 0x00197FB8
+	// Token: 0x0600415E RID: 16734 RVA: 0x0019A6B4 File Offset: 0x001988B4
 	public static PathNavigate CreateNavigator(EntityAlive _entity)
 	{
 		return new ASPPathNavigate(_entity);
 	}
 
-	// Token: 0x06004140 RID: 16704 RVA: 0x00199DC0 File Offset: 0x00197FC0
+	// Token: 0x0600415F RID: 16735 RVA: 0x0019A6BC File Offset: 0x001988BC
 	public static void Cleanup()
 	{
 		if (!AstarManager.Instance)
@@ -67,7 +67,7 @@ public class AstarManager : MonoBehaviour
 		AstarManager.Instance = null;
 	}
 
-	// Token: 0x06004141 RID: 16705 RVA: 0x00199E5E File Offset: 0x0019805E
+	// Token: 0x06004160 RID: 16736 RVA: 0x0019A75A File Offset: 0x0019895A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator Start()
 	{
@@ -159,7 +159,7 @@ public class AstarManager : MonoBehaviour
 		yield break;
 	}
 
-	// Token: 0x06004142 RID: 16706 RVA: 0x00199E70 File Offset: 0x00198070
+	// Token: 0x06004161 RID: 16737 RVA: 0x0019A76C File Offset: 0x0019896C
 	public void AddLocation(Vector3 pos3d, int size)
 	{
 		Vector2 vector;
@@ -180,7 +180,7 @@ public class AstarManager : MonoBehaviour
 		location.duration = 4f;
 	}
 
-	// Token: 0x06004143 RID: 16707 RVA: 0x00199EEC File Offset: 0x001980EC
+	// Token: 0x06004162 RID: 16738 RVA: 0x0019A7E8 File Offset: 0x001989E8
 	public void AddLocationLine(Vector3 startPos, Vector3 endPos, int size)
 	{
 		startPos.y = 0f;
@@ -190,7 +190,7 @@ public class AstarManager : MonoBehaviour
 		this.AddLocation(vector, size);
 	}
 
-	// Token: 0x06004144 RID: 16708 RVA: 0x00199F40 File Offset: 0x00198140
+	// Token: 0x06004163 RID: 16739 RVA: 0x0019A83C File Offset: 0x00198A3C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AstarManager.Location FindLocation(Vector2 pos, int size)
 	{
@@ -212,7 +212,7 @@ public class AstarManager : MonoBehaviour
 		return location;
 	}
 
-	// Token: 0x06004145 RID: 16709 RVA: 0x00199FA8 File Offset: 0x001981A8
+	// Token: 0x06004164 RID: 16740 RVA: 0x0019A8A4 File Offset: 0x00198AA4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateGraphs(float deltaTime)
 	{
@@ -271,7 +271,7 @@ public class AstarManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06004146 RID: 16710 RVA: 0x0019A1A8 File Offset: 0x001983A8
+	// Token: 0x06004165 RID: 16741 RVA: 0x0019AAA4 File Offset: 0x00198CA4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Merge(Vector2 pos, int size)
 	{
@@ -296,7 +296,7 @@ public class AstarManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06004147 RID: 16711 RVA: 0x0019A24C File Offset: 0x0019844C
+	// Token: 0x06004166 RID: 16742 RVA: 0x0019AB48 File Offset: 0x00198D48
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int FindMoveIndex(AstarVoxelGrid graph)
 	{
@@ -310,7 +310,7 @@ public class AstarManager : MonoBehaviour
 		return -1;
 	}
 
-	// Token: 0x06004148 RID: 16712 RVA: 0x0019A284 File Offset: 0x00198484
+	// Token: 0x06004167 RID: 16743 RVA: 0x0019AB80 File Offset: 0x00198D80
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateGraphPos(AstarVoxelGrid graph, Vector2 pos)
 	{
@@ -338,7 +338,7 @@ public class AstarManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06004149 RID: 16713 RVA: 0x0019A324 File Offset: 0x00198524
+	// Token: 0x06004168 RID: 16744 RVA: 0x0019AC20 File Offset: 0x00198E20
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateMoveGraph()
 	{
@@ -358,7 +358,7 @@ public class AstarManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600414A RID: 16714 RVA: 0x0019A384 File Offset: 0x00198584
+	// Token: 0x06004169 RID: 16745 RVA: 0x0019AC80 File Offset: 0x00198E80
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void MoveGraphRemove(AstarVoxelGrid graph)
 	{
@@ -373,7 +373,7 @@ public class AstarManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600414B RID: 16715 RVA: 0x0019A3BC File Offset: 0x001985BC
+	// Token: 0x0600416A RID: 16746 RVA: 0x0019ACB8 File Offset: 0x00198EB8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void MoveGraph(AstarVoxelGrid graph, Vector2 pos)
 	{
@@ -383,7 +383,7 @@ public class AstarManager : MonoBehaviour
 		graph.Move(vector2);
 	}
 
-	// Token: 0x0600414C RID: 16716 RVA: 0x0019A3EC File Offset: 0x001985EC
+	// Token: 0x0600416B RID: 16747 RVA: 0x0019ACE8 File Offset: 0x00198EE8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 LocalPosToGridPos(Vector2 pos)
 	{
@@ -394,7 +394,7 @@ public class AstarManager : MonoBehaviour
 		return vector;
 	}
 
-	// Token: 0x0600414D RID: 16717 RVA: 0x0019A438 File Offset: 0x00198638
+	// Token: 0x0600416C RID: 16748 RVA: 0x0019AD34 File Offset: 0x00198F34
 	public void OriginChanged()
 	{
 		this.worldOrigin = Origin.position;
@@ -406,7 +406,7 @@ public class AstarManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600414E RID: 16718 RVA: 0x0019A4A4 File Offset: 0x001986A4
+	// Token: 0x0600416D RID: 16749 RVA: 0x0019ADA0 File Offset: 0x00198FA0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator Scan()
 	{
@@ -418,7 +418,7 @@ public class AstarManager : MonoBehaviour
 		yield break;
 	}
 
-	// Token: 0x0600414F RID: 16719 RVA: 0x0019A4B4 File Offset: 0x001986B4
+	// Token: 0x0600416E RID: 16750 RVA: 0x0019ADB0 File Offset: 0x00198FB0
 	public void OnBlockChanged(Vector3i pos, BlockValue bvOld, sbyte densOld, TextureFullArray texOld, BlockValue bvNew)
 	{
 		Block block = bvOld.Block;
@@ -484,7 +484,7 @@ public class AstarManager : MonoBehaviour
 		this.UpdateBlock(pos, flag);
 	}
 
-	// Token: 0x06004150 RID: 16720 RVA: 0x0019A6C8 File Offset: 0x001988C8
+	// Token: 0x0600416F RID: 16751 RVA: 0x0019AFC4 File Offset: 0x001991C4
 	public void OnBlockDamaged(BlockValueRef _bvRef, BlockValue _blockValue, int _damage, int _attackerEntityId)
 	{
 		switch (_bvRef.Type)
@@ -500,7 +500,7 @@ public class AstarManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06004151 RID: 16721 RVA: 0x0019A704 File Offset: 0x00198904
+	// Token: 0x06004170 RID: 16752 RVA: 0x0019B000 File Offset: 0x00199200
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateBlock(Vector3i blockPos, bool isSlowUpdate)
 	{
@@ -527,7 +527,7 @@ public class AstarManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06004152 RID: 16722 RVA: 0x0019A7D4 File Offset: 0x001989D4
+	// Token: 0x06004171 RID: 16753 RVA: 0x0019B0D0 File Offset: 0x001992D0
 	public static void AddBoundsToUpdate(Bounds _bounds)
 	{
 		if (AstarManager.Instance == null)
@@ -542,7 +542,7 @@ public class AstarManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06004153 RID: 16723 RVA: 0x0019A838 File Offset: 0x00198A38
+	// Token: 0x06004172 RID: 16754 RVA: 0x0019B134 File Offset: 0x00199334
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AstarManager.Area AddAreaBlock(Vector2i pos)
 	{
@@ -560,7 +560,7 @@ public class AstarManager : MonoBehaviour
 		return area;
 	}
 
-	// Token: 0x06004154 RID: 16724 RVA: 0x0019A884 File Offset: 0x00198A84
+	// Token: 0x06004173 RID: 16755 RVA: 0x0019B180 File Offset: 0x00199380
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AstarManager.Area AddArea(Vector2i pos, bool noNext)
 	{
@@ -594,7 +594,7 @@ public class AstarManager : MonoBehaviour
 		return area;
 	}
 
-	// Token: 0x06004155 RID: 16725 RVA: 0x0019A92C File Offset: 0x00198B2C
+	// Token: 0x06004174 RID: 16756 RVA: 0x0019B228 File Offset: 0x00199428
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AstarManager.Area FindArea(Vector2i pos)
 	{
@@ -609,7 +609,7 @@ public class AstarManager : MonoBehaviour
 		return null;
 	}
 
-	// Token: 0x06004156 RID: 16726 RVA: 0x0019A970 File Offset: 0x00198B70
+	// Token: 0x06004175 RID: 16757 RVA: 0x0019B26C File Offset: 0x0019946C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AstarVoxelGrid AddGraph(int size)
 	{
@@ -634,7 +634,7 @@ public class AstarManager : MonoBehaviour
 		return astarVoxelGrid;
 	}
 
-	// Token: 0x06004157 RID: 16727 RVA: 0x0019AA44 File Offset: 0x00198C44
+	// Token: 0x06004176 RID: 16758 RVA: 0x0019B340 File Offset: 0x00199540
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AstarVoxelGrid FindClosestGraph(Vector2 pos, int size)
 	{
@@ -660,148 +660,148 @@ public class AstarManager : MonoBehaviour
 		return astarVoxelGrid;
 	}
 
-	// Token: 0x0400351A RID: 13594
+	// Token: 0x0400352C RID: 13612
 	public static AstarManager Instance;
 
-	// Token: 0x0400351B RID: 13595
+	// Token: 0x0400352D RID: 13613
 	public const float cGridHeight = 320f;
 
-	// Token: 0x0400351C RID: 13596
-	public const float cGridY = -32f;
-
-	// Token: 0x0400351D RID: 13597
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public const int cGridXZSize = 76;
-
-	// Token: 0x0400351E RID: 13598
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public const float cMoveDist = 10f;
-
-	// Token: 0x0400351F RID: 13599
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public const float cCharHeight = 1.8f;
-
-	// Token: 0x04003520 RID: 13600
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public const float cCharDiameter = 0.3f;
-
-	// Token: 0x04003521 RID: 13601
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public const float cLocationFindPer = 0.2f;
-
-	// Token: 0x04003522 RID: 13602
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public const float cLocationDuration = 4f;
-
-	// Token: 0x04003523 RID: 13603
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public const float cPlayerMergeDist = 19f;
-
-	// Token: 0x04003524 RID: 13604
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public const float cPlayerMergeDistSq = 361f;
-
-	// Token: 0x04003525 RID: 13605
-	public const float cUpdateDeltaTime = 0.1f;
-
-	// Token: 0x04003526 RID: 13606
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public AstarPath astar;
-
-	// Token: 0x04003527 RID: 13607
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float lastWorkTime;
-
-	// Token: 0x04003528 RID: 13608
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Vector3 worldOrigin;
-
-	// Token: 0x04003529 RID: 13609
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Vector2 worldOriginXZ;
-
-	// Token: 0x0400352A RID: 13610
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public List<AstarManager.Area> areaList = new List<AstarManager.Area>();
-
-	// Token: 0x0400352B RID: 13611
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public List<AstarVoxelGrid> graphList = new List<AstarVoxelGrid>();
-
-	// Token: 0x0400352C RID: 13612
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public List<AstarManager.Location> locations = new List<AstarManager.Location>();
-
-	// Token: 0x0400352D RID: 13613
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public List<AstarManager.MergedLocations> mergedLocations = new List<AstarManager.MergedLocations>();
-
 	// Token: 0x0400352E RID: 13614
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public List<AstarVoxelGrid> moveList = new List<AstarVoxelGrid>();
+	public const float cGridY = -32f;
 
 	// Token: 0x0400352F RID: 13615
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public AstarVoxelGrid moveCurrent;
+	public const int cGridXZSize = 76;
 
 	// Token: 0x04003530 RID: 13616
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
+	public const float cMoveDist = 10f;
+
+	// Token: 0x04003531 RID: 13617
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public const float cCharHeight = 1.8f;
+
+	// Token: 0x04003532 RID: 13618
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public const float cCharDiameter = 0.3f;
+
+	// Token: 0x04003533 RID: 13619
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public const float cLocationFindPer = 0.2f;
+
+	// Token: 0x04003534 RID: 13620
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public const float cLocationDuration = 4f;
+
+	// Token: 0x04003535 RID: 13621
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public const float cPlayerMergeDist = 19f;
+
+	// Token: 0x04003536 RID: 13622
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public const float cPlayerMergeDistSq = 361f;
+
+	// Token: 0x04003537 RID: 13623
+	public const float cUpdateDeltaTime = 0.1f;
+
+	// Token: 0x04003538 RID: 13624
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public AstarPath astar;
+
+	// Token: 0x04003539 RID: 13625
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float lastWorkTime;
+
+	// Token: 0x0400353A RID: 13626
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Vector3 worldOrigin;
+
+	// Token: 0x0400353B RID: 13627
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Vector2 worldOriginXZ;
+
+	// Token: 0x0400353C RID: 13628
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public List<AstarManager.Area> areaList = new List<AstarManager.Area>();
+
+	// Token: 0x0400353D RID: 13629
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public List<AstarVoxelGrid> graphList = new List<AstarVoxelGrid>();
+
+	// Token: 0x0400353E RID: 13630
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public List<AstarManager.Location> locations = new List<AstarManager.Location>();
+
+	// Token: 0x0400353F RID: 13631
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public List<AstarManager.MergedLocations> mergedLocations = new List<AstarManager.MergedLocations>();
+
+	// Token: 0x04003540 RID: 13632
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public List<AstarVoxelGrid> moveList = new List<AstarVoxelGrid>();
+
+	// Token: 0x04003541 RID: 13633
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public AstarVoxelGrid moveCurrent;
+
+	// Token: 0x04003542 RID: 13634
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
 	public static int[] updateBlockOffsets = new int[] { -1, 0, 1, 0, 0, -1, 0, 1 };
 
-	// Token: 0x020008E3 RID: 2275
+	// Token: 0x020008E4 RID: 2276
 	public class Area
 	{
-		// Token: 0x04003531 RID: 13617
+		// Token: 0x04003543 RID: 13635
 		public AstarManager.Area next;
 
-		// Token: 0x04003532 RID: 13618
+		// Token: 0x04003544 RID: 13636
 		public Vector2i pos;
 
-		// Token: 0x04003533 RID: 13619
+		// Token: 0x04003545 RID: 13637
 		public AstarManager.Bounds2i bounds;
 
-		// Token: 0x04003534 RID: 13620
+		// Token: 0x04003546 RID: 13638
 		public bool hasBlocks;
 
-		// Token: 0x04003535 RID: 13621
+		// Token: 0x04003547 RID: 13639
 		public bool isPartial;
 
-		// Token: 0x04003536 RID: 13622
+		// Token: 0x04003548 RID: 13640
 		public bool isSlowUpdate;
 
-		// Token: 0x04003537 RID: 13623
+		// Token: 0x04003549 RID: 13641
 		public float updateDelay;
 	}
 
-	// Token: 0x020008E4 RID: 2276
+	// Token: 0x020008E5 RID: 2277
 	public struct Bounds2i
 	{
-		// Token: 0x0600415B RID: 16731 RVA: 0x0019AB40 File Offset: 0x00198D40
+		// Token: 0x0600417A RID: 16762 RVA: 0x0019B43C File Offset: 0x0019963C
 		public bool Contains(Vector2i pos)
 		{
 			return pos.x >= this.min.x && pos.x <= this.max.x && pos.y >= this.min.y && pos.y <= this.max.y;
 		}
 
-		// Token: 0x0600415C RID: 16732 RVA: 0x0019AB9C File Offset: 0x00198D9C
+		// Token: 0x0600417B RID: 16763 RVA: 0x0019B498 File Offset: 0x00199698
 		public void Encapsulate(Vector2i pos)
 		{
 			if (pos.x < this.min.x)
@@ -822,7 +822,7 @@ public class AstarManager : MonoBehaviour
 			}
 		}
 
-		// Token: 0x0600415D RID: 16733 RVA: 0x0019AC3C File Offset: 0x00198E3C
+		// Token: 0x0600417C RID: 16764 RVA: 0x0019B538 File Offset: 0x00199738
 		public Bounds ToBounds()
 		{
 			Bounds bounds = default(Bounds);
@@ -830,35 +830,35 @@ public class AstarManager : MonoBehaviour
 			return bounds;
 		}
 
-		// Token: 0x04003538 RID: 13624
+		// Token: 0x0400354A RID: 13642
 		public Vector2i min;
 
-		// Token: 0x04003539 RID: 13625
+		// Token: 0x0400354B RID: 13643
 		public Vector2i max;
-	}
-
-	// Token: 0x020008E5 RID: 2277
-	[PublicizedFrom(EAccessModifier.Private)]
-	public class Location
-	{
-		// Token: 0x0400353A RID: 13626
-		public Vector2 pos;
-
-		// Token: 0x0400353B RID: 13627
-		public int size;
-
-		// Token: 0x0400353C RID: 13628
-		public float duration;
 	}
 
 	// Token: 0x020008E6 RID: 2278
 	[PublicizedFrom(EAccessModifier.Private)]
-	public struct MergedLocations
+	public class Location
 	{
-		// Token: 0x0400353D RID: 13629
+		// Token: 0x0400354C RID: 13644
 		public Vector2 pos;
 
-		// Token: 0x0400353E RID: 13630
+		// Token: 0x0400354D RID: 13645
+		public int size;
+
+		// Token: 0x0400354E RID: 13646
+		public float duration;
+	}
+
+	// Token: 0x020008E7 RID: 2279
+	[PublicizedFrom(EAccessModifier.Private)]
+	public struct MergedLocations
+	{
+		// Token: 0x0400354F RID: 13647
+		public Vector2 pos;
+
+		// Token: 0x04003550 RID: 13648
 		public int size;
 	}
 }

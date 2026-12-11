@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001175 RID: 4469
+// Token: 0x02001178 RID: 4472
 public class XUiTweenWidth : XUiTweenAbs
 {
-	// Token: 0x17001075 RID: 4213
-	// (get) Token: 0x06008CD7 RID: 36055 RVA: 0x00359F74 File Offset: 0x00358174
-	// (set) Token: 0x06008CD8 RID: 36056 RVA: 0x00359F7C File Offset: 0x0035817C
+	// Token: 0x17001078 RID: 4216
+	// (get) Token: 0x06008D00 RID: 36096 RVA: 0x0035BA4C File Offset: 0x00359C4C
+	// (set) Token: 0x06008D01 RID: 36097 RVA: 0x0035BA54 File Offset: 0x00359C54
 	[XuiXmlAttribute("start", false)]
 	public int Start
 	{
@@ -24,9 +24,9 @@ public class XUiTweenWidth : XUiTweenAbs
 		}
 	}
 
-	// Token: 0x17001076 RID: 4214
-	// (get) Token: 0x06008CD9 RID: 36057 RVA: 0x00359FA4 File Offset: 0x003581A4
-	// (set) Token: 0x06008CDA RID: 36058 RVA: 0x00359FAC File Offset: 0x003581AC
+	// Token: 0x17001079 RID: 4217
+	// (get) Token: 0x06008D02 RID: 36098 RVA: 0x0035BA7C File Offset: 0x00359C7C
+	// (set) Token: 0x06008D03 RID: 36099 RVA: 0x0035BA84 File Offset: 0x00359C84
 	[XuiXmlAttribute("end", false)]
 	public int End
 	{
@@ -44,7 +44,7 @@ public class XUiTweenWidth : XUiTweenAbs
 		}
 	}
 
-	// Token: 0x06008CDB RID: 36059 RVA: 0x00359FD4 File Offset: 0x003581D4
+	// Token: 0x06008D04 RID: 36100 RVA: 0x0035BAAC File Offset: 0x00359CAC
 	[XuiXmlAttribute("play_to", false)]
 	public void AttributePlayToEnd(int _value)
 	{
@@ -63,13 +63,13 @@ public class XUiTweenWidth : XUiTweenAbs
 		this.tween.PlayForward();
 	}
 
-	// Token: 0x06008CDC RID: 36060 RVA: 0x0035A03A File Offset: 0x0035823A
+	// Token: 0x06008D05 RID: 36101 RVA: 0x0035BB12 File Offset: 0x00359D12
 	public XUiTweenWidth(XUiView _targetView)
 		: base(_targetView)
 	{
 	}
 
-	// Token: 0x06008CDD RID: 36061 RVA: 0x0035A053 File Offset: 0x00358253
+	// Token: 0x06008D06 RID: 36102 RVA: 0x0035BB2B File Offset: 0x00359D2B
 	public override void CreateTween(GameObject _uiGameObject)
 	{
 		this.tween = _uiGameObject.AddMissingComponent<TweenWidth>();
@@ -78,15 +78,15 @@ public class XUiTweenWidth : XUiTweenAbs
 		base.setCommonTweenValues(this.tween);
 	}
 
-	// Token: 0x0400680B RID: 26635
+	// Token: 0x04006821 RID: 26657
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TweenWidth tween;
 
-	// Token: 0x0400680C RID: 26636
+	// Token: 0x04006822 RID: 26658
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int start = 20;
 
-	// Token: 0x0400680D RID: 26637
+	// Token: 0x04006823 RID: 26659
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int end = 40;
 }

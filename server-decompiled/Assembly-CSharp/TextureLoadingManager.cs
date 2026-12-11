@@ -2,17 +2,17 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02000C7A RID: 3194
+// Token: 0x02000C7B RID: 3195
 public class TextureLoadingManager : MonoBehaviour
 {
-	// Token: 0x06006085 RID: 24709 RVA: 0x00266762 File Offset: 0x00264962
+	// Token: 0x060060A6 RID: 24742 RVA: 0x00267ADE File Offset: 0x00265CDE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Awake()
 	{
 		TextureLoadingManager.Instance = this;
 	}
 
-	// Token: 0x06006086 RID: 24710 RVA: 0x0026676C File Offset: 0x0026496C
+	// Token: 0x060060A7 RID: 24743 RVA: 0x00267AE8 File Offset: 0x00265CE8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -38,14 +38,14 @@ public class TextureLoadingManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06006087 RID: 24711 RVA: 0x00266832 File Offset: 0x00264A32
+	// Token: 0x060060A8 RID: 24744 RVA: 0x00267BAE File Offset: 0x00265DAE
 	public void Cleanup()
 	{
 		this.availableTextures.Clear();
 		this.runningRequests.Clear();
 	}
 
-	// Token: 0x06006088 RID: 24712 RVA: 0x0026684C File Offset: 0x00264A4C
+	// Token: 0x060060A9 RID: 24745 RVA: 0x00267BC8 File Offset: 0x00265DC8
 	public void LoadTexture(Material _m, string _propName, string _assetPath, string _texName, Texture _lowResTexture)
 	{
 		if (!Application.isPlaying)
@@ -81,7 +81,7 @@ public class TextureLoadingManager : MonoBehaviour
 		textureInfo.refCounts++;
 	}
 
-	// Token: 0x06006089 RID: 24713 RVA: 0x00266930 File Offset: 0x00264B30
+	// Token: 0x060060AA RID: 24746 RVA: 0x00267CAC File Offset: 0x00265EAC
 	public bool UnloadTexture(string _assetPath, string _texName)
 	{
 		string text = _assetPath + _texName;
@@ -99,61 +99,61 @@ public class TextureLoadingManager : MonoBehaviour
 		return false;
 	}
 
-	// Token: 0x0600608A RID: 24714 RVA: 0x00266986 File Offset: 0x00264B86
+	// Token: 0x060060AB RID: 24747 RVA: 0x00267D02 File Offset: 0x00265F02
 	public int GetHiResTextureCount()
 	{
 		return this.availableTextures.Count;
 	}
 
-	// Token: 0x04004BFA RID: 19450
+	// Token: 0x04004C0D RID: 19469
 	public static TextureLoadingManager Instance;
 
-	// Token: 0x04004BFB RID: 19451
+	// Token: 0x04004C0E RID: 19470
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Dictionary<string, TextureLoadingManager.TextureInfo> availableTextures = new Dictionary<string, TextureLoadingManager.TextureInfo>();
 
-	// Token: 0x04004BFC RID: 19452
+	// Token: 0x04004C0F RID: 19471
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public List<TextureLoadingManager.AsyncLoadInfo> runningRequests = new List<TextureLoadingManager.AsyncLoadInfo>();
 
-	// Token: 0x04004BFD RID: 19453
+	// Token: 0x04004C10 RID: 19472
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float lastTimeChecked;
 
-	// Token: 0x02000C7B RID: 3195
+	// Token: 0x02000C7C RID: 3196
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct AsyncLoadInfo
 	{
-		// Token: 0x04004BFE RID: 19454
+		// Token: 0x04004C11 RID: 19473
 		public ResourceRequest resRequest;
 
-		// Token: 0x04004BFF RID: 19455
+		// Token: 0x04004C12 RID: 19474
 		public string propName;
 
-		// Token: 0x04004C00 RID: 19456
+		// Token: 0x04004C13 RID: 19475
 		public Material material;
 
-		// Token: 0x04004C01 RID: 19457
+		// Token: 0x04004C14 RID: 19476
 		public string fullPath;
 
-		// Token: 0x04004C02 RID: 19458
+		// Token: 0x04004C15 RID: 19477
 		public Texture lowResTexture;
 	}
 
-	// Token: 0x02000C7C RID: 3196
+	// Token: 0x02000C7D RID: 3197
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class TextureInfo
 	{
-		// Token: 0x04004C03 RID: 19459
+		// Token: 0x04004C16 RID: 19478
 		public bool bPending;
 
-		// Token: 0x04004C04 RID: 19460
+		// Token: 0x04004C17 RID: 19479
 		public int refCounts;
 
-		// Token: 0x04004C05 RID: 19461
+		// Token: 0x04004C18 RID: 19480
 		public Texture tex;
 	}
 }

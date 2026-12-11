@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000EDE RID: 3806
+// Token: 0x02000EE0 RID: 3808
 [Preserve]
 public class XUiC_BackpackWindow : XUiController
 {
-	// Token: 0x06007643 RID: 30275 RVA: 0x002C9FB8 File Offset: 0x002C81B8
+	// Token: 0x06007668 RID: 30312 RVA: 0x002CB588 File Offset: 0x002C9788
 	public override void Init()
 	{
 		base.Init();
@@ -19,6 +19,7 @@ public class XUiC_BackpackWindow : XUiController
 				this.xui.playerUI.entityPlayer.bag.LockedSlots.CopyFrom(_slots);
 			};
 			this.standardControls.ApplyLockedSlotStates = new Action<PackedBoolArray>(this.ApplyLockedSlotStates);
+			this.standardControls.UpdateLockedSlotStates = new Action<XUiC_ContainerStandardControls>(this.UpdateLockedSlots);
 			this.standardControls.LockModeToggled = delegate(bool _)
 			{
 				this.IsDirty = true;
@@ -42,7 +43,7 @@ public class XUiC_BackpackWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007644 RID: 30276 RVA: 0x002CA0B0 File Offset: 0x002C82B0
+	// Token: 0x06007669 RID: 30313 RVA: 0x002CB698 File Offset: 0x002C9898
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool TryGetMoveDestinationInventory(out IInventory _dstInventory)
 	{
@@ -66,14 +67,14 @@ public class XUiC_BackpackWindow : XUiController
 		return false;
 	}
 
-	// Token: 0x06007645 RID: 30277 RVA: 0x002CA12C File Offset: 0x002C832C
+	// Token: 0x0600766A RID: 30314 RVA: 0x002CB714 File Offset: 0x002C9914
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnClearInventory_OnPress(XUiController _sender, int _mouseButton)
 	{
 		this.xui.playerUI.entityPlayer.EmptyBackpack();
 	}
 
-	// Token: 0x06007646 RID: 30278 RVA: 0x002CA144 File Offset: 0x002C8344
+	// Token: 0x0600766B RID: 30315 RVA: 0x002CB72C File Offset: 0x002C992C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnSort_OnPress(PackedBoolArray _ignoredSlots)
 	{
@@ -89,7 +90,7 @@ public class XUiC_BackpackWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007647 RID: 30279 RVA: 0x002CA19C File Offset: 0x002C839C
+	// Token: 0x0600766C RID: 30316 RVA: 0x002CB784 File Offset: 0x002C9984
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ApplyLockedSlotStates(PackedBoolArray _lockedSlots)
 	{
@@ -100,7 +101,7 @@ public class XUiC_BackpackWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007648 RID: 30280 RVA: 0x002CA1E4 File Offset: 0x002C83E4
+	// Token: 0x0600766D RID: 30317 RVA: 0x002CB7CC File Offset: 0x002C99CC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateLockedSlots(XUiC_ContainerStandardControls _csc)
 	{
@@ -124,7 +125,7 @@ public class XUiC_BackpackWindow : XUiController
 		_csc.LockedSlots = packedBoolArray;
 	}
 
-	// Token: 0x06007649 RID: 30281 RVA: 0x002CA268 File Offset: 0x002C8468
+	// Token: 0x0600766E RID: 30318 RVA: 0x002CB850 File Offset: 0x002C9A50
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -162,7 +163,7 @@ public class XUiC_BackpackWindow : XUiController
 		return true;
 	}
 
-	// Token: 0x0600764A RID: 30282 RVA: 0x002CA370 File Offset: 0x002C8570
+	// Token: 0x0600766F RID: 30319 RVA: 0x002CB958 File Offset: 0x002C9B58
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -178,7 +179,7 @@ public class XUiC_BackpackWindow : XUiController
 		}, false));
 	}
 
-	// Token: 0x0600764B RID: 30283 RVA: 0x002CA418 File Offset: 0x002C8618
+	// Token: 0x06007670 RID: 30320 RVA: 0x002CBA00 File Offset: 0x002C9C00
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -188,40 +189,40 @@ public class XUiC_BackpackWindow : XUiController
 		}
 	}
 
-	// Token: 0x0600764C RID: 30284 RVA: 0x002926AB File Offset: 0x002908AB
+	// Token: 0x06007671 RID: 30321 RVA: 0x00293A3B File Offset: 0x00291C3B
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
 		base.handleDirtyUpdateDefault();
 	}
 
-	// Token: 0x0600764D RID: 30285 RVA: 0x0008B76F File Offset: 0x0008996F
+	// Token: 0x06007672 RID: 30322 RVA: 0x0008B883 File Offset: 0x00089A83
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PlayerInventory_OnCurrencyChanged()
 	{
 		base.RefreshBindings();
 	}
 
-	// Token: 0x040057B0 RID: 22448
+	// Token: 0x040057C5 RID: 22469
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_Backpack backpackGrid;
 
-	// Token: 0x040057B1 RID: 22449
+	// Token: 0x040057C6 RID: 22470
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isHidden;
 
-	// Token: 0x040057B2 RID: 22450
+	// Token: 0x040057C7 RID: 22471
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool userLockMode;
 
-	// Token: 0x040057B3 RID: 22451
+	// Token: 0x040057C8 RID: 22472
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ContainerStandardControls standardControls;
 
-	// Token: 0x040057B4 RID: 22452
+	// Token: 0x040057C9 RID: 22473
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt currencyFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x040057B5 RID: 22453
+	// Token: 0x040057CA RID: 22474
 	public static string defaultSelectedElement;
 }

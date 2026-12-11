@@ -4,11 +4,11 @@ using System.Collections.Generic;
 using Platform;
 using UnityEngine;
 
-// Token: 0x02001258 RID: 4696
+// Token: 0x0200125D RID: 4701
 public class InviteManager
 {
-	// Token: 0x170011EE RID: 4590
-	// (get) Token: 0x06009570 RID: 38256 RVA: 0x0038938C File Offset: 0x0038758C
+	// Token: 0x170011F2 RID: 4594
+	// (get) Token: 0x060095A5 RID: 38309 RVA: 0x0038B648 File Offset: 0x00389848
 	public static InviteManager Instance
 	{
 		get
@@ -39,7 +39,7 @@ public class InviteManager
 		}
 	}
 
-	// Token: 0x06009571 RID: 38257 RVA: 0x003893E0 File Offset: 0x003875E0
+	// Token: 0x060095A6 RID: 38310 RVA: 0x0038B69C File Offset: 0x0038989C
 	public void Update()
 	{
 		if (this.listeners == null || this.listeners.Count == 0)
@@ -93,20 +93,20 @@ public class InviteManager
 		this.profileReady = true;
 	}
 
-	// Token: 0x06009572 RID: 38258 RVA: 0x003894AC File Offset: 0x003876AC
+	// Token: 0x060095A7 RID: 38311 RVA: 0x0038B768 File Offset: 0x00389968
 	public bool HasPendingInvite()
 	{
 		this.CheckForInvites();
 		return !string.IsNullOrEmpty(this.pendingInvite);
 	}
 
-	// Token: 0x06009573 RID: 38259 RVA: 0x003894C3 File Offset: 0x003876C3
+	// Token: 0x060095A8 RID: 38312 RVA: 0x0038B77F File Offset: 0x0038997F
 	public bool IsConnectingToInvite()
 	{
 		return this.connectingToSession;
 	}
 
-	// Token: 0x06009574 RID: 38260 RVA: 0x003894CB File Offset: 0x003876CB
+	// Token: 0x060095A9 RID: 38313 RVA: 0x0038B787 File Offset: 0x00389987
 	public IEnumerable<string> GetCommandLineArguments()
 	{
 		this.CheckForInvites();
@@ -122,7 +122,7 @@ public class InviteManager
 		yield break;
 	}
 
-	// Token: 0x06009575 RID: 38261 RVA: 0x003894DC File Offset: 0x003876DC
+	// Token: 0x060095AA RID: 38314 RVA: 0x0038B798 File Offset: 0x00389998
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool CheckForInvites()
 	{
@@ -146,7 +146,7 @@ public class InviteManager
 		return false;
 	}
 
-	// Token: 0x06009576 RID: 38262 RVA: 0x00389574 File Offset: 0x00387774
+	// Token: 0x060095AB RID: 38315 RVA: 0x0038B830 File Offset: 0x00389A30
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator StartJoinIntentCoroutine()
 	{
@@ -192,7 +192,7 @@ public class InviteManager
 		yield break;
 	}
 
-	// Token: 0x06009577 RID: 38263 RVA: 0x00389583 File Offset: 0x00387783
+	// Token: 0x060095AC RID: 38316 RVA: 0x0038B83F File Offset: 0x00389A3F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void StopJoinCoroutine()
 	{
@@ -207,7 +207,7 @@ public class InviteManager
 		this.connectingToSession = false;
 	}
 
-	// Token: 0x06009578 RID: 38264 RVA: 0x003895B5 File Offset: 0x003877B5
+	// Token: 0x060095AD RID: 38317 RVA: 0x0038B871 File Offset: 0x00389A71
 	public static IEnumerator HandleSessionIdInvite(string _sessionId, string _password, Action<bool> _onFinished)
 	{
 		InviteManager.<>c__DisplayClass19_0 CS$<>8__locals1 = new InviteManager.<>c__DisplayClass19_0();
@@ -286,7 +286,7 @@ public class InviteManager
 		yield break;
 	}
 
-	// Token: 0x06009579 RID: 38265 RVA: 0x003895D2 File Offset: 0x003877D2
+	// Token: 0x060095AE RID: 38318 RVA: 0x0038B88E File Offset: 0x00389A8E
 	public static IEnumerator HandleIpPortInvite(string _ip, int _port, string _password, Action<bool> _onFinished)
 	{
 		if (string.IsNullOrEmpty(_ip))
@@ -322,43 +322,43 @@ public class InviteManager
 		yield break;
 	}
 
-	// Token: 0x04006FFC RID: 28668
+	// Token: 0x0400701E RID: 28702
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static InviteManager _instance;
 
-	// Token: 0x04006FFD RID: 28669
+	// Token: 0x0400701F RID: 28703
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IList<IJoinSessionGameInviteListener> listeners;
 
-	// Token: 0x04006FFE RID: 28670
+	// Token: 0x04007020 RID: 28704
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IJoinSessionGameInviteListener pendingListener;
 
-	// Token: 0x04006FFF RID: 28671
+	// Token: 0x04007021 RID: 28705
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string pendingInvite;
 
-	// Token: 0x04007000 RID: 28672
+	// Token: 0x04007022 RID: 28706
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string pendingPassword;
 
-	// Token: 0x04007001 RID: 28673
+	// Token: 0x04007023 RID: 28707
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string commandLineInvite;
 
-	// Token: 0x04007002 RID: 28674
+	// Token: 0x04007024 RID: 28708
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Coroutine joinInviteCoroutine;
 
-	// Token: 0x04007003 RID: 28675
+	// Token: 0x04007025 RID: 28709
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool connectingToSession;
 
-	// Token: 0x04007004 RID: 28676
+	// Token: 0x04007026 RID: 28710
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool profileReady;
 
-	// Token: 0x04007005 RID: 28677
+	// Token: 0x04007027 RID: 28711
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool creatingProfile;
 }

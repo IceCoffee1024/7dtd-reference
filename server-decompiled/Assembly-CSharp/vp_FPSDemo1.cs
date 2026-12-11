@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020015CE RID: 5582
+// Token: 0x020015D3 RID: 5587
 public class vp_FPSDemo1 : MonoBehaviour
 {
-	// Token: 0x0600AE0B RID: 44555 RVA: 0x0040CE08 File Offset: 0x0040B008
+	// Token: 0x0600AE44 RID: 44612 RVA: 0x0040F5E8 File Offset: 0x0040D7E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
@@ -26,7 +26,7 @@ public class vp_FPSDemo1 : MonoBehaviour
 		this.m_Demo.PlayerEventHandler.SetNextWeapon.Try = () => false;
 	}
 
-	// Token: 0x0600AE0C RID: 44556 RVA: 0x0040CFFD File Offset: 0x0040B1FD
+	// Token: 0x0600AE45 RID: 44613 RVA: 0x0040F7DD File Offset: 0x0040D9DD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDisable()
 	{
@@ -36,7 +36,7 @@ public class vp_FPSDemo1 : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AE0D RID: 44557 RVA: 0x0040D024 File Offset: 0x0040B224
+	// Token: 0x0600AE46 RID: 44614 RVA: 0x0040F804 File Offset: 0x0040DA04
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -115,7 +115,7 @@ public class vp_FPSDemo1 : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AE0E RID: 44558 RVA: 0x0040D214 File Offset: 0x0040B414
+	// Token: 0x0600AE47 RID: 44615 RVA: 0x0040F9F4 File Offset: 0x0040DBF4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DemoIntro()
 	{
@@ -136,7 +136,7 @@ public class vp_FPSDemo1 : MonoBehaviour
 		this.m_Demo.ForceCameraShake();
 	}
 
-	// Token: 0x0600AE0F RID: 44559 RVA: 0x0040D308 File Offset: 0x0040B508
+	// Token: 0x0600AE48 RID: 44616 RVA: 0x0040FAE8 File Offset: 0x0040DCE8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetWeapon(int i, string state = null, bool drawCrosshair = true, bool wieldMotion = true)
 	{
@@ -175,7 +175,7 @@ public class vp_FPSDemo1 : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AE10 RID: 44560 RVA: 0x0040D408 File Offset: 0x0040B608
+	// Token: 0x0600AE49 RID: 44617 RVA: 0x0040FBE8 File Offset: 0x0040DDE8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DemoExamples()
 	{
@@ -324,7 +324,7 @@ public class vp_FPSDemo1 : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AE11 RID: 44561 RVA: 0x0040DB28 File Offset: 0x0040BD28
+	// Token: 0x0600AE4A RID: 44618 RVA: 0x00410308 File Offset: 0x0040E508
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DemoForces()
 	{
@@ -416,7 +416,7 @@ public class vp_FPSDemo1 : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AE12 RID: 44562 RVA: 0x0040E0D4 File Offset: 0x0040C2D4
+	// Token: 0x0600AE4B RID: 44619 RVA: 0x004108B4 File Offset: 0x0040EAB4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DemoMouseInput()
 	{
@@ -474,7 +474,7 @@ public class vp_FPSDemo1 : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AE13 RID: 44563 RVA: 0x0040E3F0 File Offset: 0x0040C5F0
+	// Token: 0x0600AE4C RID: 44620 RVA: 0x00410BD0 File Offset: 0x0040EDD0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DemoWeaponPerspective()
 	{
@@ -527,7 +527,7 @@ public class vp_FPSDemo1 : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AE14 RID: 44564 RVA: 0x0040E688 File Offset: 0x0040C888
+	// Token: 0x0600AE4D RID: 44621 RVA: 0x00410E68 File Offset: 0x0040F068
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DemoWeaponLayer()
 	{
@@ -562,7 +562,7 @@ public class vp_FPSDemo1 : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AE15 RID: 44565 RVA: 0x0040E844 File Offset: 0x0040CA44
+	// Token: 0x0600AE4E RID: 44622 RVA: 0x00411024 File Offset: 0x0040F224
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DemoPivot()
 	{
@@ -617,7 +617,7 @@ public class vp_FPSDemo1 : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AE16 RID: 44566 RVA: 0x0040EAD0 File Offset: 0x0040CCD0
+	// Token: 0x0600AE4F RID: 44623 RVA: 0x004112B0 File Offset: 0x0040F4B0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnGUI()
 	{
@@ -650,452 +650,452 @@ public class vp_FPSDemo1 : MonoBehaviour
 		}
 	}
 
-	// Token: 0x040080B7 RID: 32951
+	// Token: 0x040080DB RID: 32987
 	public GameObject Player;
 
-	// Token: 0x040080B8 RID: 32952
+	// Token: 0x040080DC RID: 32988
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public vp_FPSDemoManager m_Demo;
 
-	// Token: 0x040080B9 RID: 32953
+	// Token: 0x040080DD RID: 32989
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int m_ExamplesCurrentSel;
 
-	// Token: 0x040080BA RID: 32954
+	// Token: 0x040080DE RID: 32990
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public vp_Timer.Handle m_ChrashingAirplaneRestoreTimer = new vp_Timer.Handle();
 
-	// Token: 0x040080BB RID: 32955
+	// Token: 0x040080DF RID: 32991
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public vp_Timer.Handle m_WeaponSwitchTimer = new vp_Timer.Handle();
 
-	// Token: 0x040080BC RID: 32956
+	// Token: 0x040080E0 RID: 32992
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool m_WeaponLayerToggle;
 
-	// Token: 0x040080BD RID: 32957
+	// Token: 0x040080E1 RID: 32993
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 m_MouseLookPos = new Vector3(-8.093015f, 20.08f, 3.416737f);
 
-	// Token: 0x040080BE RID: 32958
+	// Token: 0x040080E2 RID: 32994
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 m_OverviewPos = new Vector3(1.246535f, 32.08f, 21.43753f);
 
-	// Token: 0x040080BF RID: 32959
+	// Token: 0x040080E3 RID: 32995
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 m_StartPos = new Vector3(-18.14881f, 20.08f, -24.16859f);
 
-	// Token: 0x040080C0 RID: 32960
+	// Token: 0x040080E4 RID: 32996
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 m_WeaponLayerPos = new Vector3(-19.43989f, 16.08f, 2.10474f);
 
-	// Token: 0x040080C1 RID: 32961
+	// Token: 0x040080E5 RID: 32997
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 m_ForcesPos = new Vector3(-8.093015f, 20.08f, 3.416737f);
 
-	// Token: 0x040080C2 RID: 32962
+	// Token: 0x040080E6 RID: 32998
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 m_MechPos = new Vector3(0.02941191f, 1.08f, -93.50691f);
 
-	// Token: 0x040080C3 RID: 32963
+	// Token: 0x040080E7 RID: 32999
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 m_DrunkPos = new Vector3(18.48685f, 21.08f, 24.05441f);
 
-	// Token: 0x040080C4 RID: 32964
+	// Token: 0x040080E8 RID: 33000
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 m_SniperPos = new Vector3(0.8841875f, 33.08f, 21.3446f);
 
-	// Token: 0x040080C5 RID: 32965
+	// Token: 0x040080E9 RID: 33001
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 m_OldSchoolPos = new Vector3(25.88745f, 0.08f, 23.08822f);
 
-	// Token: 0x040080C6 RID: 32966
+	// Token: 0x040080EA RID: 33002
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 m_AstronautPos = new Vector3(20f, 20f, 16f);
 
-	// Token: 0x040080C7 RID: 32967
+	// Token: 0x040080EB RID: 33003
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Vector3 m_UnFreezePosition = Vector3.zero;
 
-	// Token: 0x040080C8 RID: 32968
+	// Token: 0x040080EC RID: 33004
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector2 m_MouseLookAngle = new Vector2(0f, 33.10683f);
 
-	// Token: 0x040080C9 RID: 32969
+	// Token: 0x040080ED RID: 33005
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector2 m_OverviewAngle = new Vector2(28.89369f, 224f);
 
-	// Token: 0x040080CA RID: 32970
+	// Token: 0x040080EE RID: 33006
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector2 m_PerspectiveAngle = new Vector2(27f, 223f);
 
-	// Token: 0x040080CB RID: 32971
+	// Token: 0x040080EF RID: 33007
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector2 m_StartAngle = new Vector2(0f, 0f);
 
-	// Token: 0x040080CC RID: 32972
+	// Token: 0x040080F0 RID: 33008
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector2 m_WeaponLayerAngle = new Vector2(0f, -90f);
 
-	// Token: 0x040080CD RID: 32973
+	// Token: 0x040080F1 RID: 33009
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector2 m_ForcesAngle = new Vector2(0f, 0f);
 
-	// Token: 0x040080CE RID: 32974
+	// Token: 0x040080F2 RID: 33010
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector2 m_MechAngle = new Vector3(0f, 180f);
 
-	// Token: 0x040080CF RID: 32975
+	// Token: 0x040080F3 RID: 33011
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector2 m_DrunkAngle = new Vector3(0f, -90f);
 
-	// Token: 0x040080D0 RID: 32976
+	// Token: 0x040080F4 RID: 33012
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector2 m_SniperAngle = new Vector2(20f, 180f);
 
-	// Token: 0x040080D1 RID: 32977
+	// Token: 0x040080F5 RID: 33013
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector2 m_OldSchoolAngle = new Vector2(0f, 180f);
 
-	// Token: 0x040080D2 RID: 32978
+	// Token: 0x040080F6 RID: 33014
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector2 m_AstronautAngle = new Vector2(0f, 269.5f);
 
-	// Token: 0x040080D3 RID: 32979
+	// Token: 0x040080F7 RID: 33015
 	public Texture m_ImageEditorPreview;
 
-	// Token: 0x040080D4 RID: 32980
+	// Token: 0x040080F8 RID: 33016
 	public Texture m_ImageEditorPreviewShow;
 
-	// Token: 0x040080D5 RID: 32981
+	// Token: 0x040080F9 RID: 33017
 	public Texture m_ImageCameraMouse;
 
-	// Token: 0x040080D6 RID: 32982
+	// Token: 0x040080FA RID: 33018
 	public Texture m_ImageWeaponPosition;
 
-	// Token: 0x040080D7 RID: 32983
+	// Token: 0x040080FB RID: 33019
 	public Texture m_ImageWeaponPerspective;
 
-	// Token: 0x040080D8 RID: 32984
+	// Token: 0x040080FC RID: 33020
 	public Texture m_ImageWeaponPivot;
 
-	// Token: 0x040080D9 RID: 32985
+	// Token: 0x040080FD RID: 33021
 	public Texture m_ImageEditorScreenshot;
 
-	// Token: 0x040080DA RID: 32986
+	// Token: 0x040080FE RID: 33022
 	public Texture m_ImageLeftArrow;
 
-	// Token: 0x040080DB RID: 32987
+	// Token: 0x040080FF RID: 33023
 	public Texture m_ImageRightArrow;
 
-	// Token: 0x040080DC RID: 32988
+	// Token: 0x04008100 RID: 33024
 	public Texture m_ImageCheckmark;
 
-	// Token: 0x040080DD RID: 32989
+	// Token: 0x04008101 RID: 33025
 	public Texture m_ImageLeftPointer;
 
-	// Token: 0x040080DE RID: 32990
+	// Token: 0x04008102 RID: 33026
 	public Texture m_ImageRightPointer;
 
-	// Token: 0x040080DF RID: 32991
+	// Token: 0x04008103 RID: 33027
 	public Texture m_ImageUpPointer;
 
-	// Token: 0x040080E0 RID: 32992
+	// Token: 0x04008104 RID: 33028
 	public Texture m_ImageCrosshair;
 
-	// Token: 0x040080E1 RID: 32993
+	// Token: 0x04008105 RID: 33029
 	public Texture m_ImageFullScreen;
 
-	// Token: 0x040080E2 RID: 32994
+	// Token: 0x04008106 RID: 33030
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public AudioSource m_AudioSource;
 
-	// Token: 0x040080E3 RID: 32995
+	// Token: 0x04008107 RID: 33031
 	public AudioClip m_StompSound;
 
-	// Token: 0x040080E4 RID: 32996
+	// Token: 0x04008108 RID: 33032
 	public AudioClip m_EarthquakeSound;
 
-	// Token: 0x040080E5 RID: 32997
+	// Token: 0x04008109 RID: 33033
 	public AudioClip m_ExplosionSound;
 
-	// Token: 0x040080E6 RID: 32998
+	// Token: 0x0400810A RID: 33034
 	public GameObject m_ArtilleryFX;
 
-	// Token: 0x040080E7 RID: 32999
+	// Token: 0x0400810B RID: 33035
 	public TextAsset ArtilleryCamera;
 
-	// Token: 0x040080E8 RID: 33000
+	// Token: 0x0400810C RID: 33036
 	public TextAsset ArtilleryController;
 
-	// Token: 0x040080E9 RID: 33001
+	// Token: 0x0400810D RID: 33037
 	public TextAsset ArtilleryInput;
 
-	// Token: 0x040080EA RID: 33002
+	// Token: 0x0400810E RID: 33038
 	public TextAsset AstronautCamera;
 
-	// Token: 0x040080EB RID: 33003
+	// Token: 0x0400810F RID: 33039
 	public TextAsset AstronautController;
 
-	// Token: 0x040080EC RID: 33004
+	// Token: 0x04008110 RID: 33040
 	public TextAsset AstronautInput;
 
-	// Token: 0x040080ED RID: 33005
+	// Token: 0x04008111 RID: 33041
 	public TextAsset CowboyCamera;
 
-	// Token: 0x040080EE RID: 33006
+	// Token: 0x04008112 RID: 33042
 	public TextAsset CowboyController;
 
-	// Token: 0x040080EF RID: 33007
+	// Token: 0x04008113 RID: 33043
 	public TextAsset CowboyWeapon;
 
-	// Token: 0x040080F0 RID: 33008
+	// Token: 0x04008114 RID: 33044
 	public TextAsset CowboyShooter;
 
-	// Token: 0x040080F1 RID: 33009
+	// Token: 0x04008115 RID: 33045
 	public TextAsset CowboyInput;
 
-	// Token: 0x040080F2 RID: 33010
+	// Token: 0x04008116 RID: 33046
 	public TextAsset CrouchController;
 
-	// Token: 0x040080F3 RID: 33011
+	// Token: 0x04008117 RID: 33047
 	public TextAsset CrouchInput;
 
-	// Token: 0x040080F4 RID: 33012
+	// Token: 0x04008118 RID: 33048
 	public TextAsset DefaultCamera;
 
-	// Token: 0x040080F5 RID: 33013
+	// Token: 0x04008119 RID: 33049
 	public TextAsset DefaultWeapon;
 
-	// Token: 0x040080F6 RID: 33014
+	// Token: 0x0400811A RID: 33050
 	public TextAsset DefaultInput;
 
-	// Token: 0x040080F7 RID: 33015
+	// Token: 0x0400811B RID: 33051
 	public TextAsset DrunkCamera;
 
-	// Token: 0x040080F8 RID: 33016
+	// Token: 0x0400811C RID: 33052
 	public TextAsset DrunkController;
 
-	// Token: 0x040080F9 RID: 33017
+	// Token: 0x0400811D RID: 33053
 	public TextAsset DrunkInput;
 
-	// Token: 0x040080FA RID: 33018
+	// Token: 0x0400811E RID: 33054
 	public TextAsset ImmobileCamera;
 
-	// Token: 0x040080FB RID: 33019
+	// Token: 0x0400811F RID: 33055
 	public TextAsset ImmobileController;
 
-	// Token: 0x040080FC RID: 33020
+	// Token: 0x04008120 RID: 33056
 	public TextAsset ImmobileInput;
 
-	// Token: 0x040080FD RID: 33021
+	// Token: 0x04008121 RID: 33057
 	public TextAsset MaceCamera;
 
-	// Token: 0x040080FE RID: 33022
+	// Token: 0x04008122 RID: 33058
 	public TextAsset MaceWeapon;
 
-	// Token: 0x040080FF RID: 33023
+	// Token: 0x04008123 RID: 33059
 	public TextAsset MaceInput;
 
-	// Token: 0x04008100 RID: 33024
+	// Token: 0x04008124 RID: 33060
 	public TextAsset MafiaCamera;
 
-	// Token: 0x04008101 RID: 33025
+	// Token: 0x04008125 RID: 33061
 	public TextAsset MafiaWeapon;
 
-	// Token: 0x04008102 RID: 33026
+	// Token: 0x04008126 RID: 33062
 	public TextAsset MafiaShooter;
 
-	// Token: 0x04008103 RID: 33027
+	// Token: 0x04008127 RID: 33063
 	public TextAsset MafiaInput;
 
-	// Token: 0x04008104 RID: 33028
+	// Token: 0x04008128 RID: 33064
 	public TextAsset MechCamera;
 
-	// Token: 0x04008105 RID: 33029
+	// Token: 0x04008129 RID: 33065
 	public TextAsset MechController;
 
-	// Token: 0x04008106 RID: 33030
+	// Token: 0x0400812A RID: 33066
 	public TextAsset MechWeapon;
 
-	// Token: 0x04008107 RID: 33031
+	// Token: 0x0400812B RID: 33067
 	public TextAsset MechShooter;
 
-	// Token: 0x04008108 RID: 33032
+	// Token: 0x0400812C RID: 33068
 	public TextAsset MechInput;
 
-	// Token: 0x04008109 RID: 33033
+	// Token: 0x0400812D RID: 33069
 	public TextAsset ModernCamera;
 
-	// Token: 0x0400810A RID: 33034
+	// Token: 0x0400812E RID: 33070
 	public TextAsset ModernController;
 
-	// Token: 0x0400810B RID: 33035
+	// Token: 0x0400812F RID: 33071
 	public TextAsset ModernWeapon;
 
-	// Token: 0x0400810C RID: 33036
+	// Token: 0x04008130 RID: 33072
 	public TextAsset ModernShooter;
 
-	// Token: 0x0400810D RID: 33037
+	// Token: 0x04008131 RID: 33073
 	public TextAsset ModernInput;
 
-	// Token: 0x0400810E RID: 33038
+	// Token: 0x04008132 RID: 33074
 	public TextAsset MouseLowSensCamera;
 
-	// Token: 0x0400810F RID: 33039
+	// Token: 0x04008133 RID: 33075
 	public TextAsset MouseLowSensInput;
 
-	// Token: 0x04008110 RID: 33040
+	// Token: 0x04008134 RID: 33076
 	public TextAsset MouseRawUnityCamera;
 
-	// Token: 0x04008111 RID: 33041
+	// Token: 0x04008135 RID: 33077
 	public TextAsset MouseRawUnityInput;
 
-	// Token: 0x04008112 RID: 33042
+	// Token: 0x04008136 RID: 33078
 	public TextAsset MouseSmoothingCamera;
 
-	// Token: 0x04008113 RID: 33043
+	// Token: 0x04008137 RID: 33079
 	public TextAsset MouseSmoothingInput;
 
-	// Token: 0x04008114 RID: 33044
+	// Token: 0x04008138 RID: 33080
 	public TextAsset OldSchoolCamera;
 
-	// Token: 0x04008115 RID: 33045
+	// Token: 0x04008139 RID: 33081
 	public TextAsset OldSchoolController;
 
-	// Token: 0x04008116 RID: 33046
+	// Token: 0x0400813A RID: 33082
 	public TextAsset OldSchoolWeapon;
 
-	// Token: 0x04008117 RID: 33047
+	// Token: 0x0400813B RID: 33083
 	public TextAsset OldSchoolShooter;
 
-	// Token: 0x04008118 RID: 33048
+	// Token: 0x0400813C RID: 33084
 	public TextAsset OldSchoolInput;
 
-	// Token: 0x04008119 RID: 33049
+	// Token: 0x0400813D RID: 33085
 	public TextAsset Persp1999Camera;
 
-	// Token: 0x0400811A RID: 33050
+	// Token: 0x0400813E RID: 33086
 	public TextAsset Persp1999Weapon;
 
-	// Token: 0x0400811B RID: 33051
+	// Token: 0x0400813F RID: 33087
 	public TextAsset Persp1999Input;
 
-	// Token: 0x0400811C RID: 33052
+	// Token: 0x04008140 RID: 33088
 	public TextAsset PerspModernCamera;
 
-	// Token: 0x0400811D RID: 33053
+	// Token: 0x04008141 RID: 33089
 	public TextAsset PerspModernWeapon;
 
-	// Token: 0x0400811E RID: 33054
+	// Token: 0x04008142 RID: 33090
 	public TextAsset PerspModernInput;
 
-	// Token: 0x0400811F RID: 33055
+	// Token: 0x04008143 RID: 33091
 	public TextAsset PerspOldCamera;
 
-	// Token: 0x04008120 RID: 33056
+	// Token: 0x04008144 RID: 33092
 	public TextAsset PerspOldWeapon;
 
-	// Token: 0x04008121 RID: 33057
+	// Token: 0x04008145 RID: 33093
 	public TextAsset PerspOldInput;
 
-	// Token: 0x04008122 RID: 33058
+	// Token: 0x04008146 RID: 33094
 	public TextAsset PivotChestWeapon;
 
-	// Token: 0x04008123 RID: 33059
+	// Token: 0x04008147 RID: 33095
 	public TextAsset PivotElbowWeapon;
 
-	// Token: 0x04008124 RID: 33060
+	// Token: 0x04008148 RID: 33096
 	public TextAsset PivotMuzzleWeapon;
 
-	// Token: 0x04008125 RID: 33061
+	// Token: 0x04008149 RID: 33097
 	public TextAsset PivotWristWeapon;
 
-	// Token: 0x04008126 RID: 33062
+	// Token: 0x0400814A RID: 33098
 	public TextAsset SmackController;
 
-	// Token: 0x04008127 RID: 33063
+	// Token: 0x0400814B RID: 33099
 	public TextAsset SniperCamera;
 
-	// Token: 0x04008128 RID: 33064
+	// Token: 0x0400814C RID: 33100
 	public TextAsset SniperWeapon;
 
-	// Token: 0x04008129 RID: 33065
+	// Token: 0x0400814D RID: 33101
 	public TextAsset SniperShooter;
 
-	// Token: 0x0400812A RID: 33066
+	// Token: 0x0400814E RID: 33102
 	public TextAsset SniperInput;
 
-	// Token: 0x0400812B RID: 33067
+	// Token: 0x0400814F RID: 33103
 	public TextAsset StompingCamera;
 
-	// Token: 0x0400812C RID: 33068
+	// Token: 0x04008150 RID: 33104
 	public TextAsset StompingInput;
 
-	// Token: 0x0400812D RID: 33069
+	// Token: 0x04008151 RID: 33105
 	public TextAsset SystemOFFCamera;
 
-	// Token: 0x0400812E RID: 33070
+	// Token: 0x04008152 RID: 33106
 	public TextAsset SystemOFFController;
 
-	// Token: 0x0400812F RID: 33071
+	// Token: 0x04008153 RID: 33107
 	public TextAsset SystemOFFShooter;
 
-	// Token: 0x04008130 RID: 33072
+	// Token: 0x04008154 RID: 33108
 	public TextAsset SystemOFFWeapon;
 
-	// Token: 0x04008131 RID: 33073
+	// Token: 0x04008155 RID: 33109
 	public TextAsset SystemOFFWeaponGlideIn;
 
-	// Token: 0x04008132 RID: 33074
+	// Token: 0x04008156 RID: 33110
 	public TextAsset SystemOFFInput;
 
-	// Token: 0x04008133 RID: 33075
+	// Token: 0x04008157 RID: 33111
 	public TextAsset TurretCamera;
 
-	// Token: 0x04008134 RID: 33076
+	// Token: 0x04008158 RID: 33112
 	public TextAsset TurretWeapon;
 
-	// Token: 0x04008135 RID: 33077
+	// Token: 0x04008159 RID: 33113
 	public TextAsset TurretShooter;
 
-	// Token: 0x04008136 RID: 33078
+	// Token: 0x0400815A RID: 33114
 	public TextAsset TurretInput;
 
-	// Token: 0x04008137 RID: 33079
+	// Token: 0x0400815B RID: 33115
 	public TextAsset WallFacingCamera;
 
-	// Token: 0x04008138 RID: 33080
+	// Token: 0x0400815C RID: 33116
 	public TextAsset WallFacingWeapon;
 
-	// Token: 0x04008139 RID: 33081
+	// Token: 0x0400815D RID: 33117
 	public TextAsset WallFacingInput;
 }

@@ -2,10 +2,10 @@
 
 namespace SharpEXR.Compression
 {
-	// Token: 0x02001725 RID: 5925
+	// Token: 0x02001735 RID: 5941
 	public static class RLE
 	{
-		// Token: 0x0600B92C RID: 47404 RVA: 0x004453CC File Offset: 0x004435CC
+		// Token: 0x0600B992 RID: 47506 RVA: 0x00448454 File Offset: 0x00446654
 		public static int Uncompress(IEXRReader reader, int count, byte[] uncompressed)
 		{
 			int num = reader.Position + count;
@@ -40,7 +40,7 @@ namespace SharpEXR.Compression
 			return num3;
 		}
 
-		// Token: 0x0600B92D RID: 47405 RVA: 0x0044545C File Offset: 0x0044365C
+		// Token: 0x0600B993 RID: 47507 RVA: 0x004484E4 File Offset: 0x004466E4
 		public static void MemSet(byte[] array, int offset, byte value, int count)
 		{
 			int num = offset + count;

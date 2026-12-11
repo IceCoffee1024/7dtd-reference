@@ -2,13 +2,13 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F5C RID: 3932
+// Token: 0x02000F5E RID: 3934
 [Preserve]
 public class XUiC_HUDStatBar : XUiController
 {
-	// Token: 0x17000E75 RID: 3701
-	// (get) Token: 0x06007AC2 RID: 31426 RVA: 0x002E75B1 File Offset: 0x002E57B1
-	// (set) Token: 0x06007AC3 RID: 31427 RVA: 0x002E75B9 File Offset: 0x002E57B9
+	// Token: 0x17000E77 RID: 3703
+	// (get) Token: 0x06007AE7 RID: 31463 RVA: 0x002E8CA5 File Offset: 0x002E6EA5
+	// (set) Token: 0x06007AE8 RID: 31464 RVA: 0x002E8CAD File Offset: 0x002E6EAD
 	public HUDStatTypes StatType
 	{
 		get
@@ -22,7 +22,7 @@ public class XUiC_HUDStatBar : XUiController
 		}
 	}
 
-	// Token: 0x06007AC4 RID: 31428 RVA: 0x002E75C8 File Offset: 0x002E57C8
+	// Token: 0x06007AE9 RID: 31465 RVA: 0x002E8CBC File Offset: 0x002E6EBC
 	public override void Init()
 	{
 		base.Init();
@@ -30,7 +30,7 @@ public class XUiC_HUDStatBar : XUiController
 		this.activeAmmoItemValue = ItemValue.None;
 	}
 
-	// Token: 0x06007AC5 RID: 31429 RVA: 0x002E75E4 File Offset: 0x002E57E4
+	// Token: 0x06007AEA RID: 31466 RVA: 0x002E8CD8 File Offset: 0x002E6ED8
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -125,7 +125,7 @@ public class XUiC_HUDStatBar : XUiController
 		}
 	}
 
-	// Token: 0x06007AC6 RID: 31430 RVA: 0x002E7844 File Offset: 0x002E5A44
+	// Token: 0x06007AEB RID: 31467 RVA: 0x002E8F38 File Offset: 0x002E7138
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hasChanged()
 	{
@@ -169,7 +169,7 @@ public class XUiC_HUDStatBar : XUiController
 		}
 	}
 
-	// Token: 0x06007AC7 RID: 31431 RVA: 0x002E7950 File Offset: 0x002E5B50
+	// Token: 0x06007AEC RID: 31468 RVA: 0x002E9044 File Offset: 0x002E7244
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void refreshFill()
 	{
@@ -217,7 +217,7 @@ public class XUiC_HUDStatBar : XUiController
 		this.currentValue = Mathf.Clamp01(Mathf.Lerp(this.oldValue, num3, num));
 	}
 
-	// Token: 0x06007AC8 RID: 31432 RVA: 0x002E7B24 File Offset: 0x002E5D24
+	// Token: 0x06007AED RID: 31469 RVA: 0x002E9218 File Offset: 0x002E7418
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -522,7 +522,7 @@ public class XUiC_HUDStatBar : XUiController
 		return base.GetBindingValueInternal(ref _value, _bindingName);
 	}
 
-	// Token: 0x06007AC9 RID: 31433 RVA: 0x002E840D File Offset: 0x002E660D
+	// Token: 0x06007AEE RID: 31470 RVA: 0x002E9B01 File Offset: 0x002E7D01
 	public override bool ParseAttribute(string _name, string _value)
 	{
 		if (_name == "stat_type")
@@ -533,7 +533,7 @@ public class XUiC_HUDStatBar : XUiController
 		return base.ParseAttribute(_name, _value);
 	}
 
-	// Token: 0x06007ACA RID: 31434 RVA: 0x002E8434 File Offset: 0x002E6634
+	// Token: 0x06007AEF RID: 31471 RVA: 0x002E9B28 File Offset: 0x002E7D28
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setStatValues()
 	{
@@ -594,7 +594,7 @@ public class XUiC_HUDStatBar : XUiController
 		}
 	}
 
-	// Token: 0x06007ACB RID: 31435 RVA: 0x002E85E8 File Offset: 0x002E67E8
+	// Token: 0x06007AF0 RID: 31472 RVA: 0x002E9CDC File Offset: 0x002E7EDC
 	public Stat getCurrentStat()
 	{
 		if (this.localPlayer == null)
@@ -623,7 +623,7 @@ public class XUiC_HUDStatBar : XUiController
 		return stat;
 	}
 
-	// Token: 0x06007ACC RID: 31436 RVA: 0x002E8674 File Offset: 0x002E6874
+	// Token: 0x06007AF1 RID: 31473 RVA: 0x002E9D68 File Offset: 0x002E7F68
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -635,7 +635,7 @@ public class XUiC_HUDStatBar : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007ACD RID: 31437 RVA: 0x002E86CF File Offset: 0x002E68CF
+	// Token: 0x06007AF2 RID: 31474 RVA: 0x002E9DC3 File Offset: 0x002E7FC3
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -643,21 +643,21 @@ public class XUiC_HUDStatBar : XUiController
 		this.xui.PlayerInventory.OnToolbeltItemsChanged -= this.PlayerInventory_OnToolbeltItemsChanged;
 	}
 
-	// Token: 0x06007ACE RID: 31438 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x06007AF3 RID: 31475 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PlayerInventory_OnToolbeltItemsChanged()
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007ACF RID: 31439 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x06007AF4 RID: 31476 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PlayerInventory_OnBackpackItemsChanged()
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007AD0 RID: 31440 RVA: 0x002E8710 File Offset: 0x002E6910
+	// Token: 0x06007AF5 RID: 31477 RVA: 0x002E9E04 File Offset: 0x002E8004
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setupActiveItemEntry()
 	{
@@ -700,7 +700,7 @@ public class XUiC_HUDStatBar : XUiController
 		this.xui.CollectedItemList.SetYOffset(46);
 	}
 
-	// Token: 0x06007AD1 RID: 31441 RVA: 0x002E88C8 File Offset: 0x002E6AC8
+	// Token: 0x06007AF6 RID: 31478 RVA: 0x002E9FBC File Offset: 0x002E81BC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateActiveItemAmmo()
 	{
@@ -717,142 +717,142 @@ public class XUiC_HUDStatBar : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007AD2 RID: 31442 RVA: 0x002E893F File Offset: 0x002E6B3F
+	// Token: 0x06007AF7 RID: 31479 RVA: 0x002EA033 File Offset: 0x002E8233
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool statEquals(Stat _a, Stat _b)
 	{
 		return Mathf.Approximately(_a.Value, _b.Value) && Mathf.Approximately(_a.Max, _b.Max) && Mathf.Approximately(_a.MaxModifier, _b.MaxModifier);
 	}
 
-	// Token: 0x04005B13 RID: 23315
+	// Token: 0x04005B28 RID: 23336
 	[PublicizedFrom(EAccessModifier.Private)]
 	public HUDStatGroups statGroup;
 
-	// Token: 0x04005B14 RID: 23316
+	// Token: 0x04005B29 RID: 23337
 	[PublicizedFrom(EAccessModifier.Private)]
 	public HUDStatTypes statType;
 
-	// Token: 0x04005B15 RID: 23317
+	// Token: 0x04005B2A RID: 23338
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityPlayerLocal localPlayer;
 
-	// Token: 0x04005B16 RID: 23318
+	// Token: 0x04005B2B RID: 23339
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityVehicle vehicle;
 
-	// Token: 0x04005B17 RID: 23319
+	// Token: 0x04005B2C RID: 23340
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool vehicleTurbo;
 
-	// Token: 0x04005B18 RID: 23320
+	// Token: 0x04005B2D RID: 23341
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string statImage = "";
 
-	// Token: 0x04005B19 RID: 23321
+	// Token: 0x04005B2E RID: 23342
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string statIcon = "";
 
-	// Token: 0x04005B1A RID: 23322
+	// Token: 0x04005B2F RID: 23343
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string statAtlas = "UIAtlas";
 
-	// Token: 0x04005B1B RID: 23323
+	// Token: 0x04005B30 RID: 23344
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float currentValue;
 
-	// Token: 0x04005B1C RID: 23324
+	// Token: 0x04005B31 RID: 23345
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float oldValue;
 
-	// Token: 0x04005B1D RID: 23325
+	// Token: 0x04005B32 RID: 23346
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Stat oldStatState;
 
-	// Token: 0x04005B1E RID: 23326
+	// Token: 0x04005B33 RID: 23347
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool wasDead;
 
-	// Token: 0x04005B1F RID: 23327
+	// Token: 0x04005B34 RID: 23348
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool wasCrouching;
 
-	// Token: 0x04005B20 RID: 23328
+	// Token: 0x04005B35 RID: 23349
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hudWasHidden;
 
-	// Token: 0x04005B21 RID: 23329
+	// Token: 0x04005B36 RID: 23350
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int currentSlotIndex = -1;
 
-	// Token: 0x04005B22 RID: 23330
+	// Token: 0x04005B37 RID: 23351
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string lastAmmoName = "";
 
-	// Token: 0x04005B23 RID: 23331
+	// Token: 0x04005B38 RID: 23352
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int currentAmmoCount;
 
-	// Token: 0x04005B24 RID: 23332
+	// Token: 0x04005B39 RID: 23353
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemValue activeAmmoItemValue;
 
-	// Token: 0x04005B25 RID: 23333
+	// Token: 0x04005B3A RID: 23354
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemActionAttack attackAction;
 
-	// Token: 0x04005B26 RID: 23334
+	// Token: 0x04005B3B RID: 23355
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemClass itemClass;
 
-	// Token: 0x04005B27 RID: 23335
+	// Token: 0x04005B3C RID: 23356
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool sprinting;
 
-	// Token: 0x04005B28 RID: 23336
+	// Token: 0x04005B3D RID: 23357
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt statcurrentFormatterInt = new CachedStringFormatterInt();
 
-	// Token: 0x04005B29 RID: 23337
+	// Token: 0x04005B3E RID: 23358
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterFloat statcurrentFormatterFloat = new CachedStringFormatterFloat(null);
 
-	// Token: 0x04005B2A RID: 23338
+	// Token: 0x04005B3F RID: 23359
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt currentPaintAmmoFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x04005B2B RID: 23339
+	// Token: 0x04005B40 RID: 23360
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<int, int> statcurrentWMaxFormatterAOfB = new CachedStringFormatter<int, int>((int _i, int _i1) => string.Format("{0}/{1}", _i, _i1));
 
-	// Token: 0x04005B2C RID: 23340
+	// Token: 0x04005B41 RID: 23361
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<int> statcurrentWMaxFormatterOf100 = new CachedStringFormatter<int>((int _i) => _i.ToString() + "/100");
 
-	// Token: 0x04005B2D RID: 23341
+	// Token: 0x04005B42 RID: 23362
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<int> statcurrentWMaxFormatterPercent = new CachedStringFormatter<int>((int _i) => _i.ToString() + "%");
 
-	// Token: 0x04005B2E RID: 23342
+	// Token: 0x04005B43 RID: 23363
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<float, float> statmodifiedmaxFormatter = new CachedStringFormatter<float, float>((float _f1, float _f2) => (_f1 / _f2).ToCultureInvariantString());
 
-	// Token: 0x04005B2F RID: 23343
+	// Token: 0x04005B44 RID: 23364
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<float> statregenrateFormatter = new CachedStringFormatter<float>((float _f) => ((_f >= 0f) ? "+" : "") + _f.ToCultureInvariantString("0.00"));
 
-	// Token: 0x04005B30 RID: 23344
+	// Token: 0x04005B45 RID: 23365
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterFloat statfillFormatter = new CachedStringFormatterFloat(null);
 
-	// Token: 0x04005B31 RID: 23345
+	// Token: 0x04005B46 RID: 23366
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor staticoncolorFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x04005B32 RID: 23346
+	// Token: 0x04005B47 RID: 23367
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor stealthColorFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x04005B33 RID: 23347
+	// Token: 0x04005B48 RID: 23368
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float lastRegenAmount;
 }

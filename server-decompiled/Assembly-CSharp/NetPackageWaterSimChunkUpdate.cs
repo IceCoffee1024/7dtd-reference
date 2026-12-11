@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000876 RID: 2166
+// Token: 0x02000877 RID: 2167
 [Preserve]
 public class NetPackageWaterSimChunkUpdate : NetPackage, IMemoryPoolableObject
 {
-	// Token: 0x170006A8 RID: 1704
-	// (get) Token: 0x06003E9B RID: 16027 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x170006A7 RID: 1703
+	// (get) Token: 0x06003EBA RID: 16058 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -15,13 +15,13 @@ public class NetPackageWaterSimChunkUpdate : NetPackage, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x06003E9C RID: 16028 RVA: 0x0018CC22 File Offset: 0x0018AE22
+	// Token: 0x06003EBB RID: 16059 RVA: 0x0018D4E6 File Offset: 0x0018B6E6
 	public static int GetPoolSize()
 	{
 		return 200;
 	}
 
-	// Token: 0x06003E9D RID: 16029 RVA: 0x0018CC2C File Offset: 0x0018AE2C
+	// Token: 0x06003EBC RID: 16060 RVA: 0x0018D4F0 File Offset: 0x0018B6F0
 	public void SetupForSend(Chunk chunk)
 	{
 		this.ms = MemoryPools.poolMemoryStream.AllocSync(true);
@@ -34,7 +34,7 @@ public class NetPackageWaterSimChunkUpdate : NetPackage, IMemoryPoolableObject
 		this.sendWriter.Write(0);
 	}
 
-	// Token: 0x06003E9E RID: 16030 RVA: 0x0018CCB8 File Offset: 0x0018AEB8
+	// Token: 0x06003EBD RID: 16061 RVA: 0x0018D57C File Offset: 0x0018B77C
 	public void AddChange(ushort _voxelIndex, WaterValue _newValue)
 	{
 		this.sendWriter.Write(_voxelIndex);
@@ -42,7 +42,7 @@ public class NetPackageWaterSimChunkUpdate : NetPackage, IMemoryPoolableObject
 		this.numVoxelUpdates++;
 	}
 
-	// Token: 0x06003E9F RID: 16031 RVA: 0x0018CCE4 File Offset: 0x0018AEE4
+	// Token: 0x06003EBE RID: 16062 RVA: 0x0018D5A8 File Offset: 0x0018B7A8
 	public void FinalizeSend()
 	{
 		this.ms.Position = this.lengthStreamPos;
@@ -57,7 +57,7 @@ public class NetPackageWaterSimChunkUpdate : NetPackage, IMemoryPoolableObject
 		this.ms = null;
 	}
 
-	// Token: 0x06003EA0 RID: 16032 RVA: 0x0018CD90 File Offset: 0x0018AF90
+	// Token: 0x06003EBF RID: 16063 RVA: 0x0018D654 File Offset: 0x0018B854
 	public override void read(PooledBinaryReader _br)
 	{
 		this.ms = MemoryPools.poolMemoryStream.AllocSync(true);
@@ -66,7 +66,7 @@ public class NetPackageWaterSimChunkUpdate : NetPackage, IMemoryPoolableObject
 		StreamUtils.StreamCopy(_br.BaseStream, this.ms, num, null, true);
 	}
 
-	// Token: 0x06003EA1 RID: 16033 RVA: 0x0018CDD6 File Offset: 0x0018AFD6
+	// Token: 0x06003EC0 RID: 16064 RVA: 0x0018D69A File Offset: 0x0018B89A
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -74,7 +74,7 @@ public class NetPackageWaterSimChunkUpdate : NetPackage, IMemoryPoolableObject
 		_bw.Write(this.sendBytes, 0, this.sendLength);
 	}
 
-	// Token: 0x06003EA2 RID: 16034 RVA: 0x0018CE00 File Offset: 0x0018B000
+	// Token: 0x06003EC1 RID: 16065 RVA: 0x0018D6C4 File Offset: 0x0018B8C4
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		using (PooledBinaryReader pooledBinaryReader = MemoryPools.poolBinaryReader.AllocSync(true))
@@ -98,13 +98,13 @@ public class NetPackageWaterSimChunkUpdate : NetPackage, IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x06003EA3 RID: 16035 RVA: 0x0018CED4 File Offset: 0x0018B0D4
+	// Token: 0x06003EC2 RID: 16066 RVA: 0x0018D798 File Offset: 0x0018B998
 	public int GetPackageLength()
 	{
 		return this.sendLength + 4;
 	}
 
-	// Token: 0x06003EA4 RID: 16036 RVA: 0x0018CEE0 File Offset: 0x0018B0E0
+	// Token: 0x06003EC3 RID: 16067 RVA: 0x0018D7A4 File Offset: 0x0018B9A4
 	public void Reset()
 	{
 		if (this.sendWriter != null)
@@ -127,33 +127,33 @@ public class NetPackageWaterSimChunkUpdate : NetPackage, IMemoryPoolableObject
 		this.sendLength = 0;
 	}
 
-	// Token: 0x06003EA5 RID: 16037 RVA: 0x0018CF60 File Offset: 0x0018B160
+	// Token: 0x06003EC4 RID: 16068 RVA: 0x0018D824 File Offset: 0x0018BA24
 	public void Cleanup()
 	{
 		this.Reset();
 	}
 
-	// Token: 0x040032CF RID: 13007
+	// Token: 0x040032E1 RID: 13025
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PooledExpandableMemoryStream ms;
 
-	// Token: 0x040032D0 RID: 13008
+	// Token: 0x040032E2 RID: 13026
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PooledBinaryWriter sendWriter;
 
-	// Token: 0x040032D1 RID: 13009
+	// Token: 0x040032E3 RID: 13027
 	[PublicizedFrom(EAccessModifier.Private)]
 	public long lengthStreamPos;
 
-	// Token: 0x040032D2 RID: 13010
+	// Token: 0x040032E4 RID: 13028
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int numVoxelUpdates;
 
-	// Token: 0x040032D3 RID: 13011
+	// Token: 0x040032E5 RID: 13029
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte[] sendBytes;
 
-	// Token: 0x040032D4 RID: 13012
+	// Token: 0x040032E6 RID: 13030
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int sendLength;
 }

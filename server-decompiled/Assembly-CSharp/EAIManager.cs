@@ -4,10 +4,10 @@ using System.Text;
 using GamePath;
 using UnityEngine;
 
-// Token: 0x0200044D RID: 1101
+// Token: 0x0200044C RID: 1100
 public class EAIManager
 {
-	// Token: 0x0600216D RID: 8557 RVA: 0x000C9C00 File Offset: 0x000C7E00
+	// Token: 0x06002177 RID: 8567 RVA: 0x000C9CF4 File Offset: 0x000C7EF4
 	public EAIManager(EntityAlive _entity)
 	{
 		this.entity = _entity;
@@ -18,7 +18,7 @@ public class EAIManager
 		this.interestDistance = 10f;
 	}
 
-	// Token: 0x0600216E RID: 8558 RVA: 0x000C9C70 File Offset: 0x000C7E70
+	// Token: 0x06002178 RID: 8568 RVA: 0x000C9D64 File Offset: 0x000C7F64
 	public void AddItemTasks(ItemClass ic)
 	{
 		EAITaskList eaitaskList = new EAITaskList(this);
@@ -43,7 +43,7 @@ public class EAIManager
 		this.tasks.AddTaskList(eaitaskList);
 	}
 
-	// Token: 0x0600216F RID: 8559 RVA: 0x000C9CFC File Offset: 0x000C7EFC
+	// Token: 0x06002179 RID: 8569 RVA: 0x000C9DF0 File Offset: 0x000C7FF0
 	public void RemoveItemTasks(string itemKey)
 	{
 		List<EAITaskEntry> list = this.tasks.Tasks.FindAll((EAITaskEntry t) => t.action is EAIItemTask && (t.action as EAIItemTask).ItemKey.Equals(itemKey));
@@ -56,7 +56,7 @@ public class EAIManager
 		}
 	}
 
-	// Token: 0x06002170 RID: 8560 RVA: 0x000C9D5C File Offset: 0x000C7F5C
+	// Token: 0x0600217A RID: 8570 RVA: 0x000C9E50 File Offset: 0x000C8050
 	public void CopyPropertiesFromEntityClass(EntityClass ec)
 	{
 		ec.Properties.ParseFloat(EntityClass.PropAIFeralSense, ref this.feralSense);
@@ -77,7 +77,7 @@ public class EAIManager
 				string text = EntityClass.PropAITask + num.ToString();
 				if (!ec.Properties.Values.TryGetValue(text, out text2) || text2.Length == 0)
 				{
-					goto IL_0194;
+					goto IL_018A;
 				}
 				EAIBase eaibase = EAIManager.CreateInstance(text2);
 				if (eaibase == null)
@@ -94,7 +94,7 @@ public class EAIManager
 					}
 					catch (Exception ex)
 					{
-						Log.Error("EAIManager {0} SetData error {1}", new object[] { text2, ex });
+						Log.Error(string.Format("EAIManager {0} SetData error {1}", text2, ex));
 					}
 				}
 				this.tasks.AddTask(num, eaibase);
@@ -103,7 +103,7 @@ public class EAIManager
 			throw new Exception("Class '" + text2 + "' not found!");
 		}
 		this.ParseTasks(@string, this.tasks);
-		IL_0194:
+		IL_018A:
 		string string2 = ec.Properties.GetString("AITarget");
 		if (string2.Length > 0)
 		{
@@ -134,7 +134,7 @@ public class EAIManager
 				}
 				catch (Exception ex2)
 				{
-					Log.Error("EAIManager {0} SetData error {1}", new object[] { text4, ex2 });
+					Log.Error(string.Format("EAIManager {0} SetData error {1}", text4, ex2));
 				}
 			}
 			this.targetTasks.AddTask(num2, eaibase2);
@@ -143,7 +143,7 @@ public class EAIManager
 		throw new Exception("Class '" + text4 + "' not found!");
 	}
 
-	// Token: 0x06002171 RID: 8561 RVA: 0x000CA004 File Offset: 0x000C8204
+	// Token: 0x0600217B RID: 8571 RVA: 0x000CA0E8 File Offset: 0x000C82E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ParseTasks(string _str, EAITaskList _list)
 	{
@@ -183,7 +183,7 @@ public class EAIManager
 						}
 						catch (Exception ex)
 						{
-							Log.Error("EAIManager {0} SetData error {1}", new object[] { text2, ex });
+							Log.Error(string.Format("EAIManager {0} SetData error {1}", text2, ex));
 						}
 					}
 				}
@@ -194,14 +194,14 @@ public class EAIManager
 		}
 	}
 
-	// Token: 0x06002172 RID: 8562 RVA: 0x000CA114 File Offset: 0x000C8314
+	// Token: 0x0600217C RID: 8572 RVA: 0x000CA1F0 File Offset: 0x000C83F0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static EAIBase CreateInstance(string _className)
 	{
 		return (EAIBase)Activator.CreateInstance(EAIManager.GetType(_className));
 	}
 
-	// Token: 0x06002173 RID: 8563 RVA: 0x000CA128 File Offset: 0x000C8328
+	// Token: 0x0600217D RID: 8573 RVA: 0x000CA204 File Offset: 0x000C8404
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Type GetType(string _className)
 	{
@@ -385,7 +385,7 @@ public class EAIManager
 		return Type.GetType("EAI" + _className);
 	}
 
-	// Token: 0x06002174 RID: 8564 RVA: 0x000CA572 File Offset: 0x000C8772
+	// Token: 0x0600217E RID: 8574 RVA: 0x000CA64E File Offset: 0x000C884E
 	public void Update()
 	{
 		this.interestDistance = Utils.FastMoveTowards(this.interestDistance, 10f, 0.008333334f);
@@ -394,7 +394,7 @@ public class EAIManager
 		this.UpdateDebugName();
 	}
 
-	// Token: 0x06002175 RID: 8565 RVA: 0x000CA5AC File Offset: 0x000C87AC
+	// Token: 0x0600217F RID: 8575 RVA: 0x000CA688 File Offset: 0x000C8888
 	public void UpdateDebugName()
 	{
 		if (GamePrefs.GetBool(EnumGamePrefs.DebugMenuShowTasks))
@@ -404,7 +404,7 @@ public class EAIManager
 		}
 	}
 
-	// Token: 0x06002176 RID: 8566 RVA: 0x000CA5E4 File Offset: 0x000C87E4
+	// Token: 0x06002180 RID: 8576 RVA: 0x000CA6C0 File Offset: 0x000C88C0
 	public string MakeDebugName(EntityPlayer player)
 	{
 		EntityMoveHelper moveHelper = this.entity.moveHelper;
@@ -491,7 +491,7 @@ public class EAIManager
 		return stringBuilder.ToString();
 	}
 
-	// Token: 0x06002177 RID: 8567 RVA: 0x000CAB8C File Offset: 0x000C8D8C
+	// Token: 0x06002181 RID: 8577 RVA: 0x000CAC68 File Offset: 0x000C8E68
 	public bool CheckPath(PathInfo pathInfo)
 	{
 		List<EAITaskEntry> executingTasks = this.tasks.GetExecutingTasks();
@@ -505,7 +505,7 @@ public class EAIManager
 		return true;
 	}
 
-	// Token: 0x06002178 RID: 8568 RVA: 0x000CABD2 File Offset: 0x000C8DD2
+	// Token: 0x06002182 RID: 8578 RVA: 0x000CACAE File Offset: 0x000C8EAE
 	public void DamagedByEntity()
 	{
 		EAIDestroyArea task = this.tasks.GetTask<EAIDestroyArea>();
@@ -516,7 +516,7 @@ public class EAIManager
 		task.Stop();
 	}
 
-	// Token: 0x06002179 RID: 8569 RVA: 0x000CABEC File Offset: 0x000C8DEC
+	// Token: 0x06002183 RID: 8579 RVA: 0x000CACC8 File Offset: 0x000C8EC8
 	public void SleeperWokeUp()
 	{
 		for (int i = 0; i < this.targetTasks.Tasks.Count; i++)
@@ -525,7 +525,7 @@ public class EAIManager
 		}
 	}
 
-	// Token: 0x0600217A RID: 8570 RVA: 0x000CAC30 File Offset: 0x000C8E30
+	// Token: 0x06002184 RID: 8580 RVA: 0x000CAD0C File Offset: 0x000C8F0C
 	public void FallHitGround(float distance)
 	{
 		if (distance >= 0.8f)
@@ -557,13 +557,13 @@ public class EAIManager
 		}
 	}
 
-	// Token: 0x0600217B RID: 8571 RVA: 0x000CAD66 File Offset: 0x000C8F66
+	// Token: 0x06002185 RID: 8581 RVA: 0x000CAE42 File Offset: 0x000C9042
 	public float GetSeeDistance(Entity _seeEntity)
 	{
 		return this.entity.GetDistance(_seeEntity) - this.seeOffset;
 	}
 
-	// Token: 0x0600217C RID: 8572 RVA: 0x000CAD7C File Offset: 0x000C8F7C
+	// Token: 0x06002186 RID: 8582 RVA: 0x000CAE58 File Offset: 0x000C9058
 	public static float CalcSenseScale()
 	{
 		switch (EAIManager.FeralSense)
@@ -586,7 +586,7 @@ public class EAIManager
 		return 0f;
 	}
 
-	// Token: 0x0600217D RID: 8573 RVA: 0x000CADE0 File Offset: 0x000C8FE0
+	// Token: 0x06002187 RID: 8583 RVA: 0x000CAEBC File Offset: 0x000C90BC
 	public void SetTargetOnlyPlayers(float _distance)
 	{
 		List<EAITaskEntry> list = this.tasks.Tasks;
@@ -609,25 +609,25 @@ public class EAIManager
 		}
 	}
 
-	// Token: 0x0600217E RID: 8574 RVA: 0x000CAE66 File Offset: 0x000C9066
+	// Token: 0x06002188 RID: 8584 RVA: 0x000CAF42 File Offset: 0x000C9142
 	public List<T> GetTasks<T>() where T : class
 	{
 		return this.getTaskTypes<T>(this.tasks);
 	}
 
-	// Token: 0x0600217F RID: 8575 RVA: 0x000CAE74 File Offset: 0x000C9074
+	// Token: 0x06002189 RID: 8585 RVA: 0x000CAF50 File Offset: 0x000C9150
 	public T GetTargetTask<T>() where T : class
 	{
 		return this.getTaskType<T>(this.targetTasks);
 	}
 
-	// Token: 0x06002180 RID: 8576 RVA: 0x000CAE82 File Offset: 0x000C9082
+	// Token: 0x0600218A RID: 8586 RVA: 0x000CAF5E File Offset: 0x000C915E
 	public List<T> GetTargetTasks<T>() where T : class
 	{
 		return this.getTaskTypes<T>(this.targetTasks);
 	}
 
-	// Token: 0x06002181 RID: 8577 RVA: 0x000CAE90 File Offset: 0x000C9090
+	// Token: 0x0600218B RID: 8587 RVA: 0x000CAF6C File Offset: 0x000C916C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public T getTaskType<T>(EAITaskList taskList) where T : class
 	{
@@ -642,7 +642,7 @@ public class EAIManager
 		return default(T);
 	}
 
-	// Token: 0x06002182 RID: 8578 RVA: 0x000CAEE8 File Offset: 0x000C90E8
+	// Token: 0x0600218C RID: 8588 RVA: 0x000CAFC4 File Offset: 0x000C91C4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<T> getTaskTypes<T>(EAITaskList taskList) where T : class
 	{
@@ -662,7 +662,7 @@ public class EAIManager
 		return null;
 	}
 
-	// Token: 0x06002183 RID: 8579 RVA: 0x000CAF50 File Offset: 0x000C9150
+	// Token: 0x0600218D RID: 8589 RVA: 0x000CB02C File Offset: 0x000C922C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ClearTaskDelay<T>(EAITaskList taskList) where T : class
 	{
@@ -676,14 +676,14 @@ public class EAIManager
 		}
 	}
 
-	// Token: 0x06002184 RID: 8580 RVA: 0x000CAF98 File Offset: 0x000C9198
+	// Token: 0x0600218E RID: 8590 RVA: 0x000CB074 File Offset: 0x000C9274
 	public void StopAllTasks()
 	{
 		this.tasks.StopAllTasks();
 		this.targetTasks.StopAllTasks();
 	}
 
-	// Token: 0x06002185 RID: 8581 RVA: 0x000CAFB0 File Offset: 0x000C91B0
+	// Token: 0x0600218F RID: 8591 RVA: 0x000CB08C File Offset: 0x000C928C
 	public static void ToggleAnimFreeze()
 	{
 		World world = GameManager.Instance.World;
@@ -707,58 +707,58 @@ public class EAIManager
 		}
 	}
 
-	// Token: 0x0400170C RID: 5900
+	// Token: 0x0400170F RID: 5903
 	public const float cInterestDistanceMax = 10f;
 
-	// Token: 0x0400170D RID: 5901
+	// Token: 0x04001710 RID: 5904
 	public float interestDistance;
 
-	// Token: 0x0400170E RID: 5902
+	// Token: 0x04001711 RID: 5905
 	public float lookTime;
 
-	// Token: 0x0400170F RID: 5903
+	// Token: 0x04001712 RID: 5906
 	public const float cSenseScaleMax = 1.6f;
 
-	// Token: 0x04001710 RID: 5904
+	// Token: 0x04001713 RID: 5907
 	public float feralSense;
 
-	// Token: 0x04001711 RID: 5905
+	// Token: 0x04001714 RID: 5908
 	public float groupCircle;
 
-	// Token: 0x04001712 RID: 5906
+	// Token: 0x04001715 RID: 5909
 	public float noiseSeekDist;
 
-	// Token: 0x04001713 RID: 5907
+	// Token: 0x04001716 RID: 5910
 	public float pathCostScale;
 
-	// Token: 0x04001714 RID: 5908
+	// Token: 0x04001717 RID: 5911
 	public float partialPathHeightScale;
 
-	// Token: 0x04001715 RID: 5909
-	public float seeOffset;
-
-	// Token: 0x04001716 RID: 5910
-	[PublicizedFrom(EAccessModifier.Private)]
-	public EntityAlive entity;
-
-	// Token: 0x04001717 RID: 5911
-	public GameRandom random;
-
 	// Token: 0x04001718 RID: 5912
-	[PublicizedFrom(EAccessModifier.Private)]
-	public EAITaskList tasks;
+	public float seeOffset;
 
 	// Token: 0x04001719 RID: 5913
 	[PublicizedFrom(EAccessModifier.Private)]
-	public EAITaskList targetTasks;
+	public EntityAlive entity;
 
 	// Token: 0x0400171A RID: 5914
+	public GameRandom random;
+
+	// Token: 0x0400171B RID: 5915
+	[PublicizedFrom(EAccessModifier.Private)]
+	public EAITaskList tasks;
+
+	// Token: 0x0400171C RID: 5916
+	[PublicizedFrom(EAccessModifier.Private)]
+	public EAITaskList targetTasks;
+
+	// Token: 0x0400171D RID: 5917
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<Entity> allies = new List<Entity>();
 
-	// Token: 0x0400171B RID: 5915
+	// Token: 0x0400171E RID: 5918
 	public static int FeralSense;
 
-	// Token: 0x0400171C RID: 5916
+	// Token: 0x0400171F RID: 5919
 	public static bool isAnimFreeze;
 }

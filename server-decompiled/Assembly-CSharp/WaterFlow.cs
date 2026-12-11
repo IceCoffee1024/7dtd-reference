@@ -1,11 +1,11 @@
 ﻿using System;
 
-// Token: 0x02000CE3 RID: 3299
+// Token: 0x02000CE4 RID: 3300
 public struct WaterFlow
 {
-	// Token: 0x04004E89 RID: 20105
+	// Token: 0x04004E9C RID: 20124
 	public int voxelIndex;
 
-	// Token: 0x04004E8A RID: 20106
+	// Token: 0x04004E9D RID: 20125
 	public int flow;
 }

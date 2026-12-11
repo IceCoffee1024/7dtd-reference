@@ -2,17 +2,17 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000BE2 RID: 3042
+// Token: 0x02000BE3 RID: 3043
 [Preserve]
 public class TextureAtlasTerrain : TextureAtlasBlocks
 {
-	// Token: 0x06005B34 RID: 23348 RVA: 0x002345E4 File Offset: 0x002327E4
+	// Token: 0x06005B54 RID: 23380 RVA: 0x002358D8 File Offset: 0x00233AD8
 	public TextureAtlasTerrain()
 	{
 		this.bDestroyTextures = false;
 	}
 
-	// Token: 0x06005B35 RID: 23349 RVA: 0x002345F4 File Offset: 0x002327F4
+	// Token: 0x06005B55 RID: 23381 RVA: 0x002358E8 File Offset: 0x00233AE8
 	public override bool LoadTextureAtlas(int _idx, MeshDescriptionCollection _tac, bool _bLoadTextures)
 	{
 		if (base.LoadTextureAtlas(_idx, _tac, _bLoadTextures))
@@ -64,7 +64,7 @@ public class TextureAtlasTerrain : TextureAtlasBlocks
 		return true;
 	}
 
-	// Token: 0x06005B36 RID: 23350 RVA: 0x002347F8 File Offset: 0x002329F8
+	// Token: 0x06005B56 RID: 23382 RVA: 0x00235AEC File Offset: 0x00233CEC
 	public override void Cleanup()
 	{
 		base.Cleanup();
@@ -91,12 +91,12 @@ public class TextureAtlasTerrain : TextureAtlasBlocks
 		}
 	}
 
-	// Token: 0x04004711 RID: 18193
+	// Token: 0x04004722 RID: 18210
 	public Texture2D[] diffuse;
 
-	// Token: 0x04004712 RID: 18194
+	// Token: 0x04004723 RID: 18211
 	public Texture2D[] normal;
 
-	// Token: 0x04004713 RID: 18195
+	// Token: 0x04004724 RID: 18212
 	public Texture2D[] specular;
 }

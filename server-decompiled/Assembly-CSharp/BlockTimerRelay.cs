@@ -5,13 +5,13 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockTimerRelay : BlockPowered
 {
-	// Token: 0x0600098C RID: 2444 RVA: 0x00041E90 File Offset: 0x00040090
+	// Token: 0x06000991 RID: 2449 RVA: 0x00041E28 File Offset: 0x00040028
 	public BlockTimerRelay()
 	{
 		this.HasTileEntity = true;
 	}
 
-	// Token: 0x0600098D RID: 2445 RVA: 0x00041EE8 File Offset: 0x000400E8
+	// Token: 0x06000992 RID: 2450 RVA: 0x00041E80 File Offset: 0x00040080
 	public override void OnBlockAdded(WorldBase world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue, PlatformUserIdentifierAbs _addedByPlayer)
 	{
 		base.OnBlockAdded(world, _chunk, _blockPos, _blockValue, _addedByPlayer);
@@ -32,7 +32,7 @@ public class BlockTimerRelay : BlockPowered
 		});
 	}
 
-	// Token: 0x0600098E RID: 2446 RVA: 0x00041F54 File Offset: 0x00040154
+	// Token: 0x06000993 RID: 2451 RVA: 0x00041EEC File Offset: 0x000400EC
 	public override string GetActivationText(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		bool flag = _world.GetTileEntity(_blockPos) is TileEntityPoweredTrigger;
@@ -46,7 +46,7 @@ public class BlockTimerRelay : BlockPowered
 		return "";
 	}
 
-	// Token: 0x0600098F RID: 2447 RVA: 0x00041FCC File Offset: 0x000401CC
+	// Token: 0x06000994 RID: 2452 RVA: 0x00041F64 File Offset: 0x00040164
 	public override bool OnBlockActivated(string _commandName, WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityPlayerLocal _player)
 	{
 		if (_blockValue.ischild)
@@ -74,13 +74,13 @@ public class BlockTimerRelay : BlockPowered
 		return true;
 	}
 
-	// Token: 0x06000990 RID: 2448 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x06000995 RID: 2453 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool HasBlockActivationCommands(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		return true;
 	}
 
-	// Token: 0x06000991 RID: 2449 RVA: 0x00042064 File Offset: 0x00040264
+	// Token: 0x06000996 RID: 2454 RVA: 0x00041FFC File Offset: 0x000401FC
 	public override BlockActivationCommand[] GetBlockActivationCommands(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		bool flag = _world.CanPlaceBlockAt(_blockPos, _world.GetGameManager().GetPersistentLocalPlayer(), false);
@@ -90,7 +90,7 @@ public class BlockTimerRelay : BlockPowered
 		return this.cmds;
 	}
 
-	// Token: 0x06000992 RID: 2450 RVA: 0x000420D4 File Offset: 0x000402D4
+	// Token: 0x06000997 RID: 2455 RVA: 0x0004206C File Offset: 0x0004026C
 	public override TileEntityPowered CreateTileEntity(Chunk chunk)
 	{
 		return new TileEntityPoweredTrigger(chunk)
@@ -99,7 +99,7 @@ public class BlockTimerRelay : BlockPowered
 		};
 	}
 
-	// Token: 0x040009D7 RID: 2519
+	// Token: 0x040009D9 RID: 2521
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new BlockActivationCommand[] cmds = new BlockActivationCommand[]
 	{

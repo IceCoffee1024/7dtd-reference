@@ -1,17 +1,17 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02000C42 RID: 3138
+// Token: 0x02000C43 RID: 3139
 public class DChunkSquareMesh
 {
-	// Token: 0x06005F0C RID: 24332 RVA: 0x00253F8C File Offset: 0x0025218C
+	// Token: 0x06005F2D RID: 24365 RVA: 0x00255310 File Offset: 0x00253510
 	public DChunkSquareMesh(DistantChunkMap DCMap, int LODLevel)
 	{
 		DistantChunkMapInfo distantChunkMapInfo = DCMap.ChunkMapInfoArray[LODLevel];
 		this.Init(distantChunkMapInfo.BaseMesh.Vertices.Length, LODLevel, distantChunkMapInfo.ChunkResolution, distantChunkMapInfo.ColliderResolution, DCMap.NbResLevel, distantChunkMapInfo.BaseMesh.Triangles.Length);
 	}
 
-	// Token: 0x06005F0D RID: 24333 RVA: 0x00253FEC File Offset: 0x002521EC
+	// Token: 0x06005F2E RID: 24366 RVA: 0x00255370 File Offset: 0x00253570
 	public void Init(int NbVertices, int ResLevel, int Resolution, int ColliderResolution, int MaxNbResLevel, int NbTriangles)
 	{
 		this.Normals = new Vector3[NbVertices];
@@ -25,36 +25,36 @@ public class DChunkSquareMesh
 		this.ColVerticesHeight = new float[ColliderResolution * ColliderResolution];
 	}
 
-	// Token: 0x04004A19 RID: 18969
+	// Token: 0x04004A2C RID: 18988
 	public Vector3[] Normals;
 
-	// Token: 0x04004A1A RID: 18970
+	// Token: 0x04004A2D RID: 18989
 	public Vector4[] Tangents;
 
-	// Token: 0x04004A1B RID: 18971
+	// Token: 0x04004A2E RID: 18990
 	public Vector3[] EdgeCorNormals;
 
-	// Token: 0x04004A1C RID: 18972
+	// Token: 0x04004A2F RID: 18991
 	public Color[] Colors;
 
-	// Token: 0x04004A1D RID: 18973
+	// Token: 0x04004A30 RID: 18992
 	public int[] TextureId;
 
-	// Token: 0x04004A1E RID: 18974
+	// Token: 0x04004A31 RID: 18993
 	public Bounds ChunkBound;
 
-	// Token: 0x04004A1F RID: 18975
+	// Token: 0x04004A32 RID: 18994
 	public int WaterPlaneBlockId;
 
-	// Token: 0x04004A20 RID: 18976
+	// Token: 0x04004A33 RID: 18995
 	public Vector3[] ColVertices;
 
-	// Token: 0x04004A21 RID: 18977
+	// Token: 0x04004A34 RID: 18996
 	public float[] ColVerticesHeight;
 
-	// Token: 0x04004A22 RID: 18978
+	// Token: 0x04004A35 RID: 18997
 	public VoxelMeshTerrain VoxelMesh = new VoxelMeshTerrain(0, 500);
 
-	// Token: 0x04004A23 RID: 18979
+	// Token: 0x04004A36 RID: 18998
 	public bool[] IsWater;
 }

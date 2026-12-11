@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x020007A0 RID: 1952
+// Token: 0x020007A1 RID: 1953
 public class NetEntityDistributionEntry
 {
-	// Token: 0x06003A27 RID: 14887 RVA: 0x0017A790 File Offset: 0x00178990
+	// Token: 0x06003A46 RID: 14918 RVA: 0x0017B03C File Offset: 0x0017923C
 	public NetEntityDistributionEntry(Entity _e, int _d, int _ticks, bool _isMotionSent)
 	{
 		this.updateCounter = 0;
@@ -20,19 +20,19 @@ public class NetEntityDistributionEntry
 		this.encodedOnGround = _e.onGround;
 	}
 
-	// Token: 0x06003A28 RID: 14888 RVA: 0x0017A818 File Offset: 0x00178A18
+	// Token: 0x06003A47 RID: 14919 RVA: 0x0017B0C4 File Offset: 0x001792C4
 	public override bool Equals(object _other)
 	{
 		return _other is NetEntityDistributionEntry && ((NetEntityDistributionEntry)_other).trackedEntity.entityId == this.trackedEntity.entityId;
 	}
 
-	// Token: 0x06003A29 RID: 14889 RVA: 0x0017A841 File Offset: 0x00178A41
+	// Token: 0x06003A48 RID: 14920 RVA: 0x0017B0ED File Offset: 0x001792ED
 	public override int GetHashCode()
 	{
 		return this.trackedEntity.entityId;
 	}
 
-	// Token: 0x06003A2A RID: 14890 RVA: 0x0017A850 File Offset: 0x00178A50
+	// Token: 0x06003A49 RID: 14921 RVA: 0x0017B0FC File Offset: 0x001792FC
 	public void SendToPlayers(NetPackage _packet, int _excludePlayer, bool _inRangeOnly = false, int _range = 192)
 	{
 		foreach (EntityPlayer entityPlayer in this.trackedPlayers)
@@ -44,7 +44,7 @@ public class NetEntityDistributionEntry
 		}
 	}
 
-	// Token: 0x06003A2B RID: 14891 RVA: 0x0017A8D8 File Offset: 0x00178AD8
+	// Token: 0x06003A4A RID: 14922 RVA: 0x0017B184 File Offset: 0x00179384
 	public void sendPacketToTrackedPlayersAndTrackedEntity(NetPackage _packet, int _excludePlayer, bool _inRangeOnly = false)
 	{
 		this.SendToPlayers(_packet, _excludePlayer, _inRangeOnly, 192);
@@ -54,19 +54,19 @@ public class NetEntityDistributionEntry
 		}
 	}
 
-	// Token: 0x06003A2C RID: 14892 RVA: 0x0017A938 File Offset: 0x00178B38
+	// Token: 0x06003A4B RID: 14923 RVA: 0x0017B1E4 File Offset: 0x001793E4
 	public void SendDestroyEntityToPlayers()
 	{
 		this.SendToPlayers(NetPackageManager.GetPackage<NetPackageEntityRemove>().Setup(this.trackedEntity.entityId, EnumRemoveEntityReason.Killed), -1, false, 192);
 	}
 
-	// Token: 0x06003A2D RID: 14893 RVA: 0x0017A95D File Offset: 0x00178B5D
+	// Token: 0x06003A4C RID: 14924 RVA: 0x0017B209 File Offset: 0x00179409
 	public void SendUnloadEntityToPlayers()
 	{
 		this.SendToPlayers(NetPackageManager.GetPackage<NetPackageEntityRemove>().Setup(this.trackedEntity.entityId, EnumRemoveEntityReason.Unloaded), -1, false, 192);
 	}
 
-	// Token: 0x06003A2E RID: 14894 RVA: 0x0017A982 File Offset: 0x00178B82
+	// Token: 0x06003A4D RID: 14925 RVA: 0x0017B22E File Offset: 0x0017942E
 	public void Remove(EntityPlayer _e)
 	{
 		if (this.trackedPlayers.Contains(_e))
@@ -75,7 +75,7 @@ public class NetEntityDistributionEntry
 		}
 	}
 
-	// Token: 0x06003A2F RID: 14895 RVA: 0x0017A9A0 File Offset: 0x00178BA0
+	// Token: 0x06003A4E RID: 14926 RVA: 0x0017B24C File Offset: 0x0017944C
 	public void updatePlayerEntity(EntityPlayer _ep)
 	{
 		if (_ep == this.trackedEntity)
@@ -125,7 +125,7 @@ public class NetEntityDistributionEntry
 		}
 	}
 
-	// Token: 0x06003A30 RID: 14896 RVA: 0x0017AC28 File Offset: 0x00178E28
+	// Token: 0x06003A4F RID: 14927 RVA: 0x0017B4D4 File Offset: 0x001796D4
 	public void updatePlayerEntities(List<EntityPlayer> _list)
 	{
 		for (int i = 0; i < _list.Count; i++)
@@ -135,14 +135,14 @@ public class NetEntityDistributionEntry
 		}
 	}
 
-	// Token: 0x06003A31 RID: 14897 RVA: 0x0017AC55 File Offset: 0x00178E55
+	// Token: 0x06003A50 RID: 14928 RVA: 0x0017B501 File Offset: 0x00179701
 	[PublicizedFrom(EAccessModifier.Private)]
 	public NetPackage getSpawnPacket()
 	{
 		return NetPackageManager.GetPackage<NetPackageEntitySpawn>().Setup(new EntityCreationData(this.trackedEntity, StreamModeWrite.ToClient));
 	}
 
-	// Token: 0x06003A32 RID: 14898 RVA: 0x0017AC70 File Offset: 0x00178E70
+	// Token: 0x06003A51 RID: 14929 RVA: 0x0017B51C File Offset: 0x0017971C
 	public void updatePlayerList(List<EntityPlayer> _playerList)
 	{
 		if (!this.firstUpdateDone || this.trackedEntity.GetDistanceSq(this.lastTrackedEntityPos) > 16f)
@@ -281,75 +281,75 @@ public class NetEntityDistributionEntry
 		this.trackedEntity.SetAirBorne(false);
 	}
 
-	// Token: 0x06003A33 RID: 14899 RVA: 0x0017B248 File Offset: 0x00179448
+	// Token: 0x06003A52 RID: 14930 RVA: 0x0017BAF4 File Offset: 0x00179CF4
 	public void SendFullUpdateNextTick()
 	{
 		this.sendFullUpdateAfterTicks = 100;
 	}
 
-	// Token: 0x06003A34 RID: 14900 RVA: 0x0017B252 File Offset: 0x00179452
+	// Token: 0x06003A53 RID: 14931 RVA: 0x0017BAFE File Offset: 0x00179CFE
 	public static Vector3i EncodePos(Vector3 _pos)
 	{
 		return new Vector3i(_pos.x * 32f + 0.5f, _pos.y * 32f + 0.5f, _pos.z * 32f + 0.5f);
 	}
 
-	// Token: 0x06003A35 RID: 14901 RVA: 0x0017B28F File Offset: 0x0017948F
+	// Token: 0x06003A54 RID: 14932 RVA: 0x0017BB3B File Offset: 0x00179D3B
 	public static Vector3i EncodeRot(Vector3 _rot)
 	{
 		return new Vector3i(_rot * 256f / 360f);
 	}
 
-	// Token: 0x04002F87 RID: 12167
+	// Token: 0x04002F99 RID: 12185
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int MaxTrackingDistance = 46340;
 
-	// Token: 0x04002F88 RID: 12168
+	// Token: 0x04002F9A RID: 12186
 	public Entity trackedEntity;
 
-	// Token: 0x04002F89 RID: 12169
+	// Token: 0x04002F9B RID: 12187
 	public int updatTickCounter;
 
-	// Token: 0x04002F8A RID: 12170
+	// Token: 0x04002F9C RID: 12188
 	public Vector3i encodedPos;
 
-	// Token: 0x04002F8B RID: 12171
+	// Token: 0x04002F9D RID: 12189
 	public Vector3i encodedRot;
 
-	// Token: 0x04002F8C RID: 12172
+	// Token: 0x04002F9E RID: 12190
 	public bool encodedOnGround;
 
-	// Token: 0x04002F8D RID: 12173
+	// Token: 0x04002F9F RID: 12191
 	public Vector3 lastTrackedEntityMotion;
 
-	// Token: 0x04002F8E RID: 12174
+	// Token: 0x04002FA0 RID: 12192
 	public int updateCounter;
 
-	// Token: 0x04002F8F RID: 12175
+	// Token: 0x04002FA1 RID: 12193
 	public HashSet<EntityPlayer> trackedPlayers;
 
-	// Token: 0x04002F90 RID: 12176
+	// Token: 0x04002FA2 RID: 12194
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int trackingDistanceThreshold;
 
-	// Token: 0x04002F91 RID: 12177
+	// Token: 0x04002FA3 RID: 12195
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 lastTrackedEntityPos;
 
-	// Token: 0x04002F92 RID: 12178
+	// Token: 0x04002FA4 RID: 12196
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool firstUpdateDone;
 
-	// Token: 0x04002F93 RID: 12179
+	// Token: 0x04002FA5 RID: 12197
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool shouldSendMotionUpdates;
 
-	// Token: 0x04002F94 RID: 12180
+	// Token: 0x04002FA6 RID: 12198
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int sendFullUpdateAfterTicks;
 
-	// Token: 0x04002F95 RID: 12181
+	// Token: 0x04002FA7 RID: 12199
 	public const int cFullUpdateAfterTicks = 100;
 
-	// Token: 0x04002F96 RID: 12182
+	// Token: 0x04002FA8 RID: 12200
 	public int priorityLevel = 1;
 }

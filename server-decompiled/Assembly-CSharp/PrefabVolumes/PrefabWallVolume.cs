@@ -2,11 +2,11 @@
 
 namespace PrefabVolumes
 {
-	// Token: 0x0200191D RID: 6429
+	// Token: 0x0200192F RID: 6447
 	public class PrefabWallVolume : PrefabVolumeAbs<PrefabWallVolume>
 	{
-		// Token: 0x170018F9 RID: 6393
-		// (get) Token: 0x0600C5F7 RID: 50679 RVA: 0x00047076 File Offset: 0x00045276
+		// Token: 0x1700190F RID: 6415
+		// (get) Token: 0x0600C667 RID: 50791 RVA: 0x0004700E File Offset: 0x0004520E
 		public override PrefabVolumeAbs.EVolumeType VolumeType
 		{
 			get
@@ -15,8 +15,8 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x170018FA RID: 6394
-		// (get) Token: 0x0600C5F8 RID: 50680 RVA: 0x0004AC0D File Offset: 0x00048E0D
+		// Token: 0x17001910 RID: 6416
+		// (get) Token: 0x0600C668 RID: 50792 RVA: 0x0004AC75 File Offset: 0x00048E75
 		public override int SerializedSize
 		{
 			get

@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019E5 RID: 6629
+	// Token: 0x020019F7 RID: 6647
 	[Preserve]
 	public class ActionGetLandClaimPosition : BaseAction
 	{
-		// Token: 0x0600CB03 RID: 51971 RVA: 0x004A2B6C File Offset: 0x004A0D6C
+		// Token: 0x0600CB73 RID: 52083 RVA: 0x004A5E7C File Offset: 0x004A407C
 		public override BaseAction.ActionCompleteStates OnPerformAction()
 		{
 			World world = GameManager.Instance.World;
@@ -38,7 +38,7 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CB04 RID: 51972 RVA: 0x004A2C37 File Offset: 0x004A0E37
+		// Token: 0x0600CB74 RID: 52084 RVA: 0x004A5F47 File Offset: 0x004A4147
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{

@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.IO;
 using System.Runtime.CompilerServices;
 
-// Token: 0x02000BA0 RID: 2976
+// Token: 0x02000BA1 RID: 2977
 public class NameIdMapping : IMemoryPoolableObject, IDisposable
 {
 	// Token: 0x17000991 RID: 2449
-	// (get) Token: 0x06005979 RID: 22905 RVA: 0x0022776C File Offset: 0x0022596C
+	// (get) Token: 0x06005999 RID: 22937 RVA: 0x00228A24 File Offset: 0x00226C24
 	public Dictionary<string, int>.Enumerator NamesToIdsIterator
 	{
 		get
@@ -16,18 +16,18 @@ public class NameIdMapping : IMemoryPoolableObject, IDisposable
 		}
 	}
 
-	// Token: 0x0600597A RID: 22906 RVA: 0x0000640C File Offset: 0x0000460C
+	// Token: 0x0600599A RID: 22938 RVA: 0x0000640C File Offset: 0x0000460C
 	public NameIdMapping()
 	{
 	}
 
-	// Token: 0x0600597B RID: 22907 RVA: 0x00227779 File Offset: 0x00225979
+	// Token: 0x0600599B RID: 22939 RVA: 0x00228A31 File Offset: 0x00226C31
 	public NameIdMapping(string _filename, int _maxIds)
 	{
 		this.InitMapping(_filename, _maxIds);
 	}
 
-	// Token: 0x0600597C RID: 22908 RVA: 0x0022778C File Offset: 0x0022598C
+	// Token: 0x0600599C RID: 22940 RVA: 0x00228A44 File Offset: 0x00226C44
 	public void InitMapping(string _filename, int _maxIds)
 	{
 		this.filename = _filename;
@@ -42,7 +42,7 @@ public class NameIdMapping : IMemoryPoolableObject, IDisposable
 		}
 	}
 
-	// Token: 0x0600597D RID: 22909 RVA: 0x002277E0 File Offset: 0x002259E0
+	// Token: 0x0600599D RID: 22941 RVA: 0x00228A98 File Offset: 0x00226C98
 	public void AddMapping(int _id, string _name, bool _force = false)
 	{
 		lock (this)
@@ -56,7 +56,7 @@ public class NameIdMapping : IMemoryPoolableObject, IDisposable
 		}
 	}
 
-	// Token: 0x0600597E RID: 22910 RVA: 0x00227844 File Offset: 0x00225A44
+	// Token: 0x0600599E RID: 22942 RVA: 0x00228AFC File Offset: 0x00226CFC
 	public int GetIdForName(string _name)
 	{
 		lock (this)
@@ -70,7 +70,7 @@ public class NameIdMapping : IMemoryPoolableObject, IDisposable
 		return -1;
 	}
 
-	// Token: 0x0600597F RID: 22911 RVA: 0x00227890 File Offset: 0x00225A90
+	// Token: 0x0600599F RID: 22943 RVA: 0x00228B48 File Offset: 0x00226D48
 	public string GetNameForId(int _id)
 	{
 		string text;
@@ -81,7 +81,7 @@ public class NameIdMapping : IMemoryPoolableObject, IDisposable
 		return text;
 	}
 
-	// Token: 0x06005980 RID: 22912 RVA: 0x002278D0 File Offset: 0x00225AD0
+	// Token: 0x060059A0 RID: 22944 RVA: 0x00228B88 File Offset: 0x00226D88
 	public ArrayListMP<int> createIdTranslationTable(Func<string, int> _getDstId, NameIdMapping.MissingEntryCallbackDelegate _onMissingDestination = null)
 	{
 		ArrayListMP<int> arrayListMP = new ArrayListMP<int>(MemoryPools.poolInt, Block.MAX_BLOCKS);
@@ -115,7 +115,7 @@ public class NameIdMapping : IMemoryPoolableObject, IDisposable
 		return arrayListMP;
 	}
 
-	// Token: 0x06005981 RID: 22913 RVA: 0x00227970 File Offset: 0x00225B70
+	// Token: 0x060059A1 RID: 22945 RVA: 0x00228C28 File Offset: 0x00226E28
 	public int ReplaceNames([TupleElementNames(new string[] { "oldName", "newName" })] IEnumerable<ValueTuple<string, string>> _replacementList)
 	{
 		int num = 0;
@@ -142,7 +142,7 @@ public class NameIdMapping : IMemoryPoolableObject, IDisposable
 		return num;
 	}
 
-	// Token: 0x06005982 RID: 22914 RVA: 0x00227A30 File Offset: 0x00225C30
+	// Token: 0x060059A2 RID: 22946 RVA: 0x00228CE8 File Offset: 0x00226EE8
 	public void SaveIfDirty(bool _async = true)
 	{
 		if (this.isDirty)
@@ -159,7 +159,7 @@ public class NameIdMapping : IMemoryPoolableObject, IDisposable
 		}
 	}
 
-	// Token: 0x06005983 RID: 22915 RVA: 0x00227A5C File Offset: 0x00225C5C
+	// Token: 0x060059A3 RID: 22947 RVA: 0x00228D14 File Offset: 0x00226F14
 	public void WriteToFile()
 	{
 		try
@@ -187,12 +187,11 @@ public class NameIdMapping : IMemoryPoolableObject, IDisposable
 		}
 		catch (Exception ex)
 		{
-			Log.Error("Could not save file '" + this.filename + "': " + ex.Message);
-			Log.Exception(ex);
+			Log.Exception(ex, "Could not save file '" + this.filename + "': " + ex.Message, "Engine.Terrain", new SdtdErrorCodes?(SdtdErrorCodes.FileWriteError));
 		}
 	}
 
-	// Token: 0x06005984 RID: 22916 RVA: 0x00227B3C File Offset: 0x00225D3C
+	// Token: 0x060059A4 RID: 22948 RVA: 0x00228E00 File Offset: 0x00227000
 	public byte[] SaveToArray()
 	{
 		byte[] array;
@@ -208,7 +207,7 @@ public class NameIdMapping : IMemoryPoolableObject, IDisposable
 		return array;
 	}
 
-	// Token: 0x06005985 RID: 22917 RVA: 0x00227BAC File Offset: 0x00225DAC
+	// Token: 0x060059A5 RID: 22949 RVA: 0x00228E70 File Offset: 0x00227070
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SaveToWriter(BinaryWriter _writer)
 	{
@@ -235,7 +234,7 @@ public class NameIdMapping : IMemoryPoolableObject, IDisposable
 		}
 	}
 
-	// Token: 0x06005986 RID: 22918 RVA: 0x00227C68 File Offset: 0x00225E68
+	// Token: 0x060059A6 RID: 22950 RVA: 0x00228F2C File Offset: 0x0022712C
 	public bool LoadFromFile()
 	{
 		bool flag;
@@ -265,14 +264,13 @@ public class NameIdMapping : IMemoryPoolableObject, IDisposable
 		}
 		catch (Exception ex)
 		{
-			Log.Error("Could not load file '" + this.filename + "': " + ex.Message);
-			Log.Exception(ex);
+			Log.Exception(ex, "Could not load file '" + this.filename + "': " + ex.Message, "Engine.Terrain", new SdtdErrorCodes?(SdtdErrorCodes.FileReadError));
 			flag = false;
 		}
 		return flag;
 	}
 
-	// Token: 0x06005987 RID: 22919 RVA: 0x00227D34 File Offset: 0x00225F34
+	// Token: 0x060059A7 RID: 22951 RVA: 0x00229004 File Offset: 0x00227204
 	public bool LoadFromArray(byte[] _data)
 	{
 		bool flag;
@@ -290,14 +288,13 @@ public class NameIdMapping : IMemoryPoolableObject, IDisposable
 		}
 		catch (Exception ex)
 		{
-			Log.Error("Could not load mapping from array: " + ex.Message);
-			Log.Exception(ex);
+			Log.Exception(ex, "Could not load mapping from array: " + ex.Message, "Engine.Terrain", new SdtdErrorCodes?(SdtdErrorCodes.StreamReadError));
 			flag = false;
 		}
 		return flag;
 	}
 
-	// Token: 0x06005988 RID: 22920 RVA: 0x00227DC8 File Offset: 0x00225FC8
+	// Token: 0x060059A8 RID: 22952 RVA: 0x002290A4 File Offset: 0x002272A4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LoadFromReader(BinaryReader _reader)
 	{
@@ -318,7 +315,7 @@ public class NameIdMapping : IMemoryPoolableObject, IDisposable
 		}
 	}
 
-	// Token: 0x06005989 RID: 22921 RVA: 0x00227E68 File Offset: 0x00226068
+	// Token: 0x060059A9 RID: 22953 RVA: 0x00229144 File Offset: 0x00227344
 	public void Reset()
 	{
 		this.filename = null;
@@ -334,43 +331,43 @@ public class NameIdMapping : IMemoryPoolableObject, IDisposable
 		this.isDirty = false;
 	}
 
-	// Token: 0x0600598A RID: 22922 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060059AA RID: 22954 RVA: 0x000027FC File Offset: 0x000009FC
 	public void Cleanup()
 	{
 	}
 
-	// Token: 0x0600598B RID: 22923 RVA: 0x00227EB9 File Offset: 0x002260B9
+	// Token: 0x060059AB RID: 22955 RVA: 0x00229195 File Offset: 0x00227395
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void System.IDisposable.Dispose()
 	{
 		MemoryPools.poolNameIdMapping.FreeSync(this);
 	}
 
-	// Token: 0x040045B5 RID: 17845
+	// Token: 0x040045C6 RID: 17862
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int FILE_VERSION = 1;
 
-	// Token: 0x040045B6 RID: 17846
+	// Token: 0x040045C7 RID: 17863
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<string, int> namesToIds;
 
-	// Token: 0x040045B7 RID: 17847
+	// Token: 0x040045C8 RID: 17864
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string[] idsToNames;
 
-	// Token: 0x040045B8 RID: 17848
+	// Token: 0x040045C9 RID: 17865
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isDirty;
 
-	// Token: 0x040045B9 RID: 17849
+	// Token: 0x040045CA RID: 17866
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string path;
 
-	// Token: 0x040045BA RID: 17850
+	// Token: 0x040045CB RID: 17867
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string filename;
 
-	// Token: 0x02000BA1 RID: 2977
-	// (Invoke) Token: 0x0600598E RID: 22926
+	// Token: 0x02000BA2 RID: 2978
+	// (Invoke) Token: 0x060059AE RID: 22958
 	public delegate int MissingEntryCallbackDelegate(string _entryName, int _sourceId);
 }

@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019D1 RID: 6609
+	// Token: 0x020019E3 RID: 6627
 	[Preserve]
 	public class ActionCloseWindow : ActionBaseClientAction
 	{
-		// Token: 0x0600CAB4 RID: 51892 RVA: 0x0049F420 File Offset: 0x0049D620
+		// Token: 0x0600CB24 RID: 52004 RVA: 0x004A2718 File Offset: 0x004A0918
 		public override void OnClientPerform(Entity target)
 		{
 			EntityPlayerLocal entityPlayerLocal = target as EntityPlayerLocal;
@@ -22,14 +22,14 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CAB5 RID: 51893 RVA: 0x0049F473 File Offset: 0x0049D673
+		// Token: 0x0600CB25 RID: 52005 RVA: 0x004A276B File Offset: 0x004A096B
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
 			properties.ParseString(ActionCloseWindow.PropWindow, ref this.windowName);
 		}
 
-		// Token: 0x0600CAB6 RID: 51894 RVA: 0x0049F48D File Offset: 0x0049D68D
+		// Token: 0x0600CB26 RID: 52006 RVA: 0x004A2785 File Offset: 0x004A0985
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -40,11 +40,11 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x040098DC RID: 39132
+		// Token: 0x04009947 RID: 39239
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string windowName = "";
 
-		// Token: 0x040098DD RID: 39133
+		// Token: 0x04009948 RID: 39240
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropWindow = "window";
 	}

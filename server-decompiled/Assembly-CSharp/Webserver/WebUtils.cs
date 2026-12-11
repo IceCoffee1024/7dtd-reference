@@ -9,10 +9,10 @@ using Webserver.WebAPI;
 
 namespace Webserver
 {
-	// Token: 0x02001B27 RID: 6951
+	// Token: 0x02001B39 RID: 6969
 	public static class WebUtils
 	{
-		// Token: 0x0600D0FF RID: 53503 RVA: 0x004BB5AC File Offset: 0x004B97AC
+		// Token: 0x0600D16F RID: 53615 RVA: 0x004BE904 File Offset: 0x004BCB04
 		[PublicizedFrom(EAccessModifier.Private)]
 		static WebUtils()
 		{
@@ -22,7 +22,7 @@ namespace Webserver
 			WebUtils.JsonEmptyData = jsonWriter.ToUtf8ByteArray();
 		}
 
-		// Token: 0x0600D100 RID: 53504 RVA: 0x004BB684 File Offset: 0x004B9884
+		// Token: 0x0600D170 RID: 53616 RVA: 0x004BE9DC File Offset: 0x004BCBDC
 		public static void WriteText(SpaceWizards.HttpListener.HttpListenerResponse _resp, string _text, HttpStatusCode _statusCode = HttpStatusCode.OK, string _mimeType = null)
 		{
 			_resp.StatusCode = (int)_statusCode;
@@ -38,20 +38,20 @@ namespace Webserver
 			_resp.OutputStream.Write(bytes, 0, bytes.Length);
 		}
 
-		// Token: 0x0600D101 RID: 53505 RVA: 0x004BB6EC File Offset: 0x004B98EC
+		// Token: 0x0600D171 RID: 53617 RVA: 0x004BEA44 File Offset: 0x004BCC44
 		public static bool IsSslRedirected(SpaceWizards.HttpListener.HttpListenerRequest _req)
 		{
 			string text = _req.Headers["X-Forwarded-Proto"];
 			return !string.IsNullOrEmpty(text) && text.Equals("https", StringComparison.OrdinalIgnoreCase);
 		}
 
-		// Token: 0x0600D102 RID: 53506 RVA: 0x004BB720 File Offset: 0x004B9920
+		// Token: 0x0600D172 RID: 53618 RVA: 0x004BEA78 File Offset: 0x004BCC78
 		public static string GenerateGuid()
 		{
 			return Guid.NewGuid().ToString();
 		}
 
-		// Token: 0x0600D103 RID: 53507 RVA: 0x004BB740 File Offset: 0x004B9940
+		// Token: 0x0600D173 RID: 53619 RVA: 0x004BEA98 File Offset: 0x004BCC98
 		public static void WriteJsonData(SpaceWizards.HttpListener.HttpListenerResponse _resp, ref JsonWriter _jsonWriter, HttpStatusCode _statusCode = HttpStatusCode.OK)
 		{
 			ArraySegment<byte> buffer = _jsonWriter.GetBuffer();
@@ -62,14 +62,14 @@ namespace Webserver
 			_resp.OutputStream.Write(buffer.Array, 0, buffer.Count);
 		}
 
-		// Token: 0x0600D104 RID: 53508 RVA: 0x004BB799 File Offset: 0x004B9999
+		// Token: 0x0600D174 RID: 53620 RVA: 0x004BEAF1 File Offset: 0x004BCCF1
 		public static void PrepareEnvelopedResult(out JsonWriter _writer)
 		{
 			_writer = default(JsonWriter);
 			_writer.WriteRaw(WebUtils.jsonRawDataKey);
 		}
 
-		// Token: 0x0600D105 RID: 53509 RVA: 0x004BB7B0 File Offset: 0x004B99B0
+		// Token: 0x0600D175 RID: 53621 RVA: 0x004BEB08 File Offset: 0x004BCD08
 		public static void SendEnvelopedResult(RequestContext _context, ref JsonWriter _writer, HttpStatusCode _statusCode = HttpStatusCode.OK, byte[] _jsonInputData = null, string _errorCode = null, Exception _exception = null)
 		{
 			_writer.WriteRaw(WebUtils.jsonRawMetaKey);
@@ -105,7 +105,7 @@ namespace Webserver
 			WebUtils.WriteJsonData(_context.Response, ref _writer, _statusCode);
 		}
 
-		// Token: 0x0600D106 RID: 53510 RVA: 0x004BB89C File Offset: 0x004B9A9C
+		// Token: 0x0600D176 RID: 53622 RVA: 0x004BEBF4 File Offset: 0x004BCDF4
 		public static void SendEmptyResponse(RequestContext _context, HttpStatusCode _statusCode = HttpStatusCode.OK, byte[] _jsonInputData = null, string _errorCode = null, Exception _exception = null)
 		{
 			JsonWriter jsonWriter;
@@ -114,66 +114,66 @@ namespace Webserver
 			WebUtils.SendEnvelopedResult(_context, ref jsonWriter, _statusCode, _jsonInputData, _errorCode, _exception);
 		}
 
-		// Token: 0x0600D107 RID: 53511 RVA: 0x004BB8C9 File Offset: 0x004B9AC9
+		// Token: 0x0600D177 RID: 53623 RVA: 0x004BEC21 File Offset: 0x004BCE21
 		public static bool TryGetValue(this NameValueCollection _nameValueCollection, string _name, out string _result)
 		{
 			_result = _nameValueCollection[_name];
 			return _result != null;
 		}
 
-		// Token: 0x04009E41 RID: 40513
+		// Token: 0x04009EAC RID: 40620
 		public const string MimePlain = "text/plain";
 
-		// Token: 0x04009E42 RID: 40514
+		// Token: 0x04009EAD RID: 40621
 		public const string MimeHtml = "text/html";
 
-		// Token: 0x04009E43 RID: 40515
+		// Token: 0x04009EAE RID: 40622
 		public const string MimeJson = "application/json";
 
-		// Token: 0x04009E44 RID: 40516
+		// Token: 0x04009EAF RID: 40623
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly CustomSampler envelopeBuildSampler = CustomSampler.Create("JSON_EnvelopeBuilding", false);
 
-		// Token: 0x04009E45 RID: 40517
+		// Token: 0x04009EB0 RID: 40624
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly CustomSampler netWriteSampler = CustomSampler.Create("JSON_Write", false);
 
-		// Token: 0x04009E46 RID: 40518
+		// Token: 0x04009EB1 RID: 40625
 		public static readonly byte[] JsonEmptyData;
 
-		// Token: 0x04009E47 RID: 40519
+		// Token: 0x04009EB2 RID: 40626
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonRawDataKey = JsonWriter.GetEncodedPropertyNameWithBeginObject("data");
 
-		// Token: 0x04009E48 RID: 40520
+		// Token: 0x04009EB3 RID: 40627
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonRawMetaKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("meta");
 
-		// Token: 0x04009E49 RID: 40521
+		// Token: 0x04009EB4 RID: 40628
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonRawMetaServertimeKey = JsonWriter.GetEncodedPropertyNameWithBeginObject("serverTime");
 
-		// Token: 0x04009E4A RID: 40522
+		// Token: 0x04009EB5 RID: 40629
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonRawMetaRequestMethodKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("requestMethod");
 
-		// Token: 0x04009E4B RID: 40523
+		// Token: 0x04009EB6 RID: 40630
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonRawMetaRequestSubpathKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("requestSubpath");
 
-		// Token: 0x04009E4C RID: 40524
+		// Token: 0x04009EB7 RID: 40631
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonRawMetaRequestBodyKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("requestBody");
 
-		// Token: 0x04009E4D RID: 40525
+		// Token: 0x04009EB8 RID: 40632
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonRawMetaErrorCodeKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("errorCode");
 
-		// Token: 0x04009E4E RID: 40526
+		// Token: 0x04009EB9 RID: 40633
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonRawMetaExceptionMessageKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("exceptionMessage");
 
-		// Token: 0x04009E4F RID: 40527
+		// Token: 0x04009EBA RID: 40634
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonRawMetaExceptionTraceKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("exceptionTrace");
 	}

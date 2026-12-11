@@ -1,13 +1,13 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F2B RID: 3883
+// Token: 0x02000F2D RID: 3885
 [Preserve]
 public class XUiC_CraftingWindowGroup : XUiController
 {
-	// Token: 0x17000E49 RID: 3657
-	// (get) Token: 0x06007914 RID: 30996 RVA: 0x002DE7D7 File Offset: 0x002DC9D7
-	// (set) Token: 0x06007915 RID: 30997 RVA: 0x002DE7DF File Offset: 0x002DC9DF
+	// Token: 0x17000E4B RID: 3659
+	// (get) Token: 0x06007939 RID: 31033 RVA: 0x002DFECB File Offset: 0x002DE0CB
+	// (set) Token: 0x0600793A RID: 31034 RVA: 0x002DFED3 File Offset: 0x002DE0D3
 	public string Workstation
 	{
 		get
@@ -24,7 +24,7 @@ public class XUiC_CraftingWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06007916 RID: 30998 RVA: 0x002DE804 File Offset: 0x002DCA04
+	// Token: 0x0600793B RID: 31035 RVA: 0x002DFEF8 File Offset: 0x002DE0F8
 	public override void Init()
 	{
 		base.Init();
@@ -36,7 +36,7 @@ public class XUiC_CraftingWindowGroup : XUiController
 		this.recipeList.InfoWindow = this.craftInfoWindow;
 	}
 
-	// Token: 0x06007917 RID: 30999 RVA: 0x002DE864 File Offset: 0x002DCA64
+	// Token: 0x0600793C RID: 31036 RVA: 0x002DFF58 File Offset: 0x002DE158
 	public virtual bool AddItemToQueue(Recipe _recipe)
 	{
 		if (this.craftCountControl != null)
@@ -46,25 +46,25 @@ public class XUiC_CraftingWindowGroup : XUiController
 		return this.craftingQueue.AddRecipeToCraft(_recipe, 1, -1f, true, -1f);
 	}
 
-	// Token: 0x06007918 RID: 31000 RVA: 0x002DE8B4 File Offset: 0x002DCAB4
+	// Token: 0x0600793D RID: 31037 RVA: 0x002DFFA8 File Offset: 0x002DE1A8
 	public virtual bool AddItemToQueue(Recipe _recipe, int _count)
 	{
 		return this.craftingQueue.AddRecipeToCraft(_recipe, _count, -1f, true, -1f);
 	}
 
-	// Token: 0x06007919 RID: 31001 RVA: 0x002DE8CE File Offset: 0x002DCACE
+	// Token: 0x0600793E RID: 31038 RVA: 0x002DFFC2 File Offset: 0x002DE1C2
 	public virtual bool AddItemToQueue(Recipe _recipe, int _count, float _craftTime)
 	{
 		return this.craftingQueue.AddRecipeToCraft(_recipe, _count, _craftTime, true, -1f);
 	}
 
-	// Token: 0x0600791A RID: 31002 RVA: 0x002DE8E4 File Offset: 0x002DCAE4
+	// Token: 0x0600793F RID: 31039 RVA: 0x002DFFD8 File Offset: 0x002DE1D8
 	public virtual bool AddRepairItemToQueue(float _repairTime, ItemValue _itemToRepair, int _amountToRepair)
 	{
 		return this.craftingQueue.AddItemToRepair(_repairTime, _itemToRepair, _amountToRepair);
 	}
 
-	// Token: 0x0600791B RID: 31003 RVA: 0x002DE8F4 File Offset: 0x002DCAF4
+	// Token: 0x06007940 RID: 31040 RVA: 0x002DFFE8 File Offset: 0x002DE1E8
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -82,50 +82,50 @@ public class XUiC_CraftingWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x0600791C RID: 31004 RVA: 0x002DE998 File Offset: 0x002DCB98
+	// Token: 0x06007941 RID: 31041 RVA: 0x002E008C File Offset: 0x002DE28C
 	public override void OnClose()
 	{
 		base.OnClose();
 		this.xui.playerUI.windowManager.Close("windowpaging");
 	}
 
-	// Token: 0x0600791D RID: 31005 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x06007942 RID: 31042 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public virtual bool CraftingRequirementsValid(Recipe _recipe)
 	{
 		return true;
 	}
 
-	// Token: 0x0600791E RID: 31006 RVA: 0x000321FF File Offset: 0x000303FF
+	// Token: 0x06007943 RID: 31043 RVA: 0x00032197 File Offset: 0x00030397
 	public virtual string CraftingRequirementsInvalidMessage(Recipe _recipe)
 	{
 		return "";
 	}
 
-	// Token: 0x040059D4 RID: 22996
+	// Token: 0x040059E9 RID: 23017
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string workstation = "";
 
-	// Token: 0x040059D5 RID: 22997
+	// Token: 0x040059EA RID: 23018
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool firstRun = true;
 
-	// Token: 0x040059D6 RID: 22998
+	// Token: 0x040059EB RID: 23019
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiC_CategoryList categoryList;
 
-	// Token: 0x040059D7 RID: 22999
+	// Token: 0x040059EC RID: 23020
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiC_RecipeList recipeList;
 
-	// Token: 0x040059D8 RID: 23000
+	// Token: 0x040059ED RID: 23021
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiC_CraftingQueue craftingQueue;
 
-	// Token: 0x040059D9 RID: 23001
+	// Token: 0x040059EE RID: 23022
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiC_RecipeCraftCount craftCountControl;
 
-	// Token: 0x040059DA RID: 23002
+	// Token: 0x040059EF RID: 23023
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiC_CraftingInfoWindow craftInfoWindow;
 }

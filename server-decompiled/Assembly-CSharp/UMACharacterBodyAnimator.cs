@@ -5,7 +5,7 @@ using UnityEngine;
 // Token: 0x020000DD RID: 221
 public class UMACharacterBodyAnimator : BodyAnimator
 {
-	// Token: 0x06000592 RID: 1426 RVA: 0x000278A8 File Offset: 0x00025AA8
+	// Token: 0x06000591 RID: 1425 RVA: 0x000276F0 File Offset: 0x000258F0
 	public UMACharacterBodyAnimator(EntityAlive _entity, AvatarCharacterController.AnimationStates _animStates, Transform _bodyTransform, BodyAnimator.EnumState _defaultState)
 	{
 		Transform transform = _bodyTransform.FindInChilds((_entity.emodel is EModelSDCS) ? "RightWeapon" : "Gunjoint", false);
@@ -15,7 +15,7 @@ public class UMACharacterBodyAnimator : BodyAnimator
 		this.hitStates = _animStates.HitStates;
 	}
 
-	// Token: 0x06000593 RID: 1427 RVA: 0x00027908 File Offset: 0x00025B08
+	// Token: 0x06000592 RID: 1426 RVA: 0x00027750 File Offset: 0x00025950
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void assignLayerWeights()
 	{
@@ -51,7 +51,7 @@ public class UMACharacterBodyAnimator : BodyAnimator
 		}
 	}
 
-	// Token: 0x06000594 RID: 1428 RVA: 0x00027A00 File Offset: 0x00025C00
+	// Token: 0x06000593 RID: 1427 RVA: 0x00027848 File Offset: 0x00025A48
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void cacheLayerStateInfo()
 	{
@@ -65,7 +65,7 @@ public class UMACharacterBodyAnimator : BodyAnimator
 		}
 	}
 
-	// Token: 0x06000595 RID: 1429 RVA: 0x00027A49 File Offset: 0x00025C49
+	// Token: 0x06000594 RID: 1428 RVA: 0x00027891 File Offset: 0x00025A91
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override AnimatorStateInfo getCachedLayerStateInfo(int _layer)
 	{
@@ -80,7 +80,7 @@ public class UMACharacterBodyAnimator : BodyAnimator
 		return base.getCachedLayerStateInfo(_layer);
 	}
 
-	// Token: 0x06000596 RID: 1430 RVA: 0x00027A68 File Offset: 0x00025C68
+	// Token: 0x06000595 RID: 1429 RVA: 0x000278B0 File Offset: 0x00025AB0
 	public override void SetDrunk(float _numBeers)
 	{
 		if (base.Animator && this.Entity.AttachedToEntity == null && this.avatarController != null)
@@ -89,7 +89,7 @@ public class UMACharacterBodyAnimator : BodyAnimator
 		}
 	}
 
-	// Token: 0x06000597 RID: 1431 RVA: 0x00027AB8 File Offset: 0x00025CB8
+	// Token: 0x06000596 RID: 1430 RVA: 0x00027900 File Offset: 0x00025B00
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void updateSpineRotation()
 	{
@@ -107,7 +107,7 @@ public class UMACharacterBodyAnimator : BodyAnimator
 		}
 	}
 
-	// Token: 0x06000598 RID: 1432 RVA: 0x00027BAF File Offset: 0x00025DAF
+	// Token: 0x06000597 RID: 1431 RVA: 0x000279F7 File Offset: 0x00025BF7
 	public override void StartDeathAnimation(EnumBodyPartHit _bodyPart, int _movementState, float random)
 	{
 		base.StartDeathAnimation(_bodyPart, _movementState, random);
@@ -115,14 +115,14 @@ public class UMACharacterBodyAnimator : BodyAnimator
 		this.didDeathTransition = false;
 	}
 
-	// Token: 0x06000599 RID: 1433 RVA: 0x00027BC8 File Offset: 0x00025DC8
+	// Token: 0x06000598 RID: 1432 RVA: 0x00027A10 File Offset: 0x00025C10
 	public override void Update()
 	{
 		base.Update();
 		this.updateSpineRotation();
 	}
 
-	// Token: 0x0600059A RID: 1434 RVA: 0x00027BD8 File Offset: 0x00025DD8
+	// Token: 0x06000599 RID: 1433 RVA: 0x00027A20 File Offset: 0x00025C20
 	public override void LateUpdate()
 	{
 		base.LateUpdate();

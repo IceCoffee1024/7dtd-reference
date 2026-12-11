@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x0200136E RID: 4974
+// Token: 0x02001373 RID: 4979
 public class GameGraphManager
 {
-	// Token: 0x06009C8A RID: 40074 RVA: 0x003B1D92 File Offset: 0x003AFF92
+	// Token: 0x06009CC3 RID: 40131 RVA: 0x003B42F6 File Offset: 0x003B24F6
 	public static GameGraphManager Create(EntityPlayerLocal player)
 	{
 		GameGraphManager gameGraphManager = new GameGraphManager();
@@ -14,7 +14,7 @@ public class GameGraphManager
 		return gameGraphManager;
 	}
 
-	// Token: 0x06009C8B RID: 40075 RVA: 0x003B1DA6 File Offset: 0x003AFFA6
+	// Token: 0x06009CC4 RID: 40132 RVA: 0x003B430A File Offset: 0x003B250A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Init()
 	{
@@ -25,7 +25,7 @@ public class GameGraphManager
 		}
 	}
 
-	// Token: 0x06009C8C RID: 40076 RVA: 0x003B1DD1 File Offset: 0x003AFFD1
+	// Token: 0x06009CC5 RID: 40133 RVA: 0x003B4335 File Offset: 0x003B2535
 	public void Destroy()
 	{
 		if (GameGraphManager.whiteTex)
@@ -34,7 +34,7 @@ public class GameGraphManager
 		}
 	}
 
-	// Token: 0x06009C8D RID: 40077 RVA: 0x003B1DEC File Offset: 0x003AFFEC
+	// Token: 0x06009CC6 RID: 40134 RVA: 0x003B4350 File Offset: 0x003B2550
 	public void Add(string name, GameGraphManager.Graph.Callback callback, int sampleCount, float maxValue, float markerValue = 0f)
 	{
 		GameGraphManager.Graph graph = this.FindGraph(name);
@@ -50,7 +50,7 @@ public class GameGraphManager
 		}
 	}
 
-	// Token: 0x06009C8E RID: 40078 RVA: 0x003B1E38 File Offset: 0x003B0038
+	// Token: 0x06009CC7 RID: 40135 RVA: 0x003B439C File Offset: 0x003B259C
 	public void AddCVar(string name, int count, string cvarName, float maxValue, float markerValue = 0f)
 	{
 		GameGraphManager.Graph graph = this.FindGraph(name);
@@ -66,7 +66,7 @@ public class GameGraphManager
 		}
 	}
 
-	// Token: 0x06009C8F RID: 40079 RVA: 0x003B1E84 File Offset: 0x003B0084
+	// Token: 0x06009CC8 RID: 40136 RVA: 0x003B43E8 File Offset: 0x003B25E8
 	public void AddPassiveEffect(string name, int count, PassiveEffects passiveEffect, float maxValue, float markerValue = 0f)
 	{
 		GameGraphManager.Graph graph = this.FindGraph(name);
@@ -82,7 +82,7 @@ public class GameGraphManager
 		}
 	}
 
-	// Token: 0x06009C90 RID: 40080 RVA: 0x003B1ED0 File Offset: 0x003B00D0
+	// Token: 0x06009CC9 RID: 40137 RVA: 0x003B4434 File Offset: 0x003B2634
 	public void AddStat(string name, int count, string statName, float maxValue, float markerValue = 0f)
 	{
 		GameGraphManager.Graph graph = this.FindGraph(name);
@@ -98,13 +98,13 @@ public class GameGraphManager
 		}
 	}
 
-	// Token: 0x06009C91 RID: 40081 RVA: 0x003B1F1E File Offset: 0x003B011E
+	// Token: 0x06009CCA RID: 40138 RVA: 0x003B4482 File Offset: 0x003B2682
 	public void RemoveAll()
 	{
 		this.graphs.Clear();
 	}
 
-	// Token: 0x06009C92 RID: 40082 RVA: 0x003B1F2C File Offset: 0x003B012C
+	// Token: 0x06009CCB RID: 40139 RVA: 0x003B4490 File Offset: 0x003B2690
 	public GameGraphManager.Graph FindGraph(string name)
 	{
 		for (int i = 0; i < this.graphs.Count; i++)
@@ -118,7 +118,7 @@ public class GameGraphManager
 		return null;
 	}
 
-	// Token: 0x06009C93 RID: 40083 RVA: 0x003B1F70 File Offset: 0x003B0170
+	// Token: 0x06009CCC RID: 40140 RVA: 0x003B44D4 File Offset: 0x003B26D4
 	public void Draw()
 	{
 		bool flag = Event.current.type == EventType.Repaint;
@@ -137,33 +137,33 @@ public class GameGraphManager
 		}
 	}
 
-	// Token: 0x06009C94 RID: 40084 RVA: 0x003B1FEB File Offset: 0x003B01EB
+	// Token: 0x06009CCD RID: 40141 RVA: 0x003B454F File Offset: 0x003B274F
 	public void SetHeight(int _height)
 	{
 		this.graphHeight = _height;
 		this.graphHeight = Mathf.Clamp(this.graphHeight, 1, 2100);
 	}
 
-	// Token: 0x040075FC RID: 30204
+	// Token: 0x04007620 RID: 30240
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Texture2D whiteTex;
 
-	// Token: 0x040075FD RID: 30205
+	// Token: 0x04007621 RID: 30241
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityPlayerLocal player;
 
-	// Token: 0x040075FE RID: 30206
+	// Token: 0x04007622 RID: 30242
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<GameGraphManager.Graph> graphs = new List<GameGraphManager.Graph>();
 
-	// Token: 0x040075FF RID: 30207
+	// Token: 0x04007623 RID: 30243
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int graphHeight = 100;
 
-	// Token: 0x0200136F RID: 4975
+	// Token: 0x02001374 RID: 4980
 	public class Graph
 	{
-		// Token: 0x06009C96 RID: 40086 RVA: 0x003B2028 File Offset: 0x003B0228
+		// Token: 0x06009CCF RID: 40143 RVA: 0x003B458C File Offset: 0x003B278C
 		public Graph(GameGraphManager _manager, string _name, int _count, float _maxValue, float _markerValue)
 		{
 			this.manager = _manager;
@@ -175,14 +175,14 @@ public class GameGraphManager
 			this.values = new float[this.count];
 		}
 
-		// Token: 0x06009C97 RID: 40087 RVA: 0x003B2088 File Offset: 0x003B0288
+		// Token: 0x06009CD0 RID: 40144 RVA: 0x003B45EC File Offset: 0x003B27EC
 		public void AddValue(float value)
 		{
 			this.index = (this.index + 1) % this.count;
 			this.values[this.index] = value;
 		}
 
-		// Token: 0x06009C98 RID: 40088 RVA: 0x003B20B0 File Offset: 0x003B02B0
+		// Token: 0x06009CD1 RID: 40145 RVA: 0x003B4614 File Offset: 0x003B2814
 		public void Draw()
 		{
 			Texture whiteTex = GameGraphManager.whiteTex;
@@ -213,7 +213,7 @@ public class GameGraphManager
 			GUI.Label(new Rect(this.pos.x + 1f, this.pos.y + 1f, 256f, 256f), string.Format("{0} {1}", this.name, this.values[this.index]));
 		}
 
-		// Token: 0x06009C99 RID: 40089 RVA: 0x003B22FC File Offset: 0x003B04FC
+		// Token: 0x06009CD2 RID: 40146 RVA: 0x003B4860 File Offset: 0x003B2A60
 		public void UpdateValues()
 		{
 			if (GameManager.Instance.World == null)
@@ -284,50 +284,50 @@ public class GameGraphManager
 			}
 		}
 
-		// Token: 0x04007600 RID: 30208
+		// Token: 0x04007624 RID: 30244
 		public string name;
 
-		// Token: 0x04007601 RID: 30209
+		// Token: 0x04007625 RID: 30245
 		public GameGraphManager.Graph.Callback callback;
 
-		// Token: 0x04007602 RID: 30210
+		// Token: 0x04007626 RID: 30246
 		public string cvarName;
 
-		// Token: 0x04007603 RID: 30211
+		// Token: 0x04007627 RID: 30247
 		public PassiveEffects passiveEffect;
 
-		// Token: 0x04007604 RID: 30212
+		// Token: 0x04007628 RID: 30248
 		public string statName;
 
-		// Token: 0x04007605 RID: 30213
+		// Token: 0x04007629 RID: 30249
 		public Vector2 pos;
 
-		// Token: 0x04007606 RID: 30214
+		// Token: 0x0400762A RID: 30250
 		[PublicizedFrom(EAccessModifier.Private)]
 		public GameGraphManager manager;
 
-		// Token: 0x04007607 RID: 30215
+		// Token: 0x0400762B RID: 30251
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int count;
 
-		// Token: 0x04007608 RID: 30216
+		// Token: 0x0400762C RID: 30252
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float maxValue;
 
-		// Token: 0x04007609 RID: 30217
+		// Token: 0x0400762D RID: 30253
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float markerValue;
 
-		// Token: 0x0400760A RID: 30218
+		// Token: 0x0400762E RID: 30254
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float[] values;
 
-		// Token: 0x0400760B RID: 30219
+		// Token: 0x0400762F RID: 30255
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int index;
 
-		// Token: 0x02001370 RID: 4976
-		// (Invoke) Token: 0x06009C9B RID: 40091
+		// Token: 0x02001375 RID: 4981
+		// (Invoke) Token: 0x06009CD4 RID: 40148
 		public delegate bool Callback(ref float value);
 	}
 }

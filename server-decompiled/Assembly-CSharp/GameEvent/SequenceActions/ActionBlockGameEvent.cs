@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A3E RID: 6718
+	// Token: 0x02001A50 RID: 6736
 	[Preserve]
 	public class ActionBlockGameEvent : ActionBaseBlockAction
 	{
-		// Token: 0x0600CCA9 RID: 52393 RVA: 0x004AA508 File Offset: 0x004A8708
+		// Token: 0x0600CD19 RID: 52505 RVA: 0x004AD840 File Offset: 0x004ABA40
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BlockChangeInfo UpdateBlock(World world, Vector3i currentPos, BlockValue blockValue)
 		{
@@ -19,7 +19,7 @@ namespace GameEvent.SequenceActions
 			return null;
 		}
 
-		// Token: 0x0600CCAA RID: 52394 RVA: 0x004AA586 File Offset: 0x004A8786
+		// Token: 0x0600CD1A RID: 52506 RVA: 0x004AD8BE File Offset: 0x004ABABE
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -29,7 +29,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CCAB RID: 52395 RVA: 0x004AA5C4 File Offset: 0x004A87C4
+		// Token: 0x0600CD1B RID: 52507 RVA: 0x004AD8FC File Offset: 0x004ABAFC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -39,11 +39,11 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009B3F RID: 39743
+		// Token: 0x04009BAA RID: 39850
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public List<string> gameEventNames = new List<string>();
 
-		// Token: 0x04009B40 RID: 39744
+		// Token: 0x04009BAB RID: 39851
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropGameEventNames = "game_events";
 	}

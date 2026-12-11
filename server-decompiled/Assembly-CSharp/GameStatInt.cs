@@ -2,11 +2,11 @@
 using System.Xml.Linq;
 using UnityEngine.Scripting;
 
-// Token: 0x020006BF RID: 1727
+// Token: 0x020006BE RID: 1726
 [Preserve]
 public class GameStatInt : TargetedCompareRequirementBase
 {
-	// Token: 0x0600360B RID: 13835 RVA: 0x00163808 File Offset: 0x00161A08
+	// Token: 0x06003622 RID: 13858 RVA: 0x00163DE0 File Offset: 0x00161FE0
 	public override bool IsValid(MinEventParams _params)
 	{
 		if (!base.IsValid(_params))
@@ -21,7 +21,7 @@ public class GameStatInt : TargetedCompareRequirementBase
 		return RequirementBase.compareValues((float)@int, this.operation, this.value);
 	}
 
-	// Token: 0x0600360C RID: 13836 RVA: 0x00163860 File Offset: 0x00161A60
+	// Token: 0x06003623 RID: 13859 RVA: 0x00163E38 File Offset: 0x00162038
 	public override bool ParseXAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXAttribute(_attribute);
@@ -33,7 +33,7 @@ public class GameStatInt : TargetedCompareRequirementBase
 		return flag;
 	}
 
-	// Token: 0x04002B7C RID: 11132
+	// Token: 0x04002B86 RID: 11142
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public EnumGameStats GameStat = EnumGameStats.AnimalCount;
 }

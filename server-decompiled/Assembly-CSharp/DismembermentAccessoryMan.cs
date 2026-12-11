@@ -5,7 +5,7 @@ using UnityEngine;
 // Token: 0x020000DE RID: 222
 public class DismembermentAccessoryMan : MonoBehaviour
 {
-	// Token: 0x0600059B RID: 1435 RVA: 0x00027CD4 File Offset: 0x00025ED4
+	// Token: 0x0600059A RID: 1434 RVA: 0x00027B1C File Offset: 0x00025D1C
 	public void HidePart(EnumBodyPartHit bodyPart)
 	{
 		if (bodyPart <= EnumBodyPartHit.RightUpperLeg)

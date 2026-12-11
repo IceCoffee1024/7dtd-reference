@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000680 RID: 1664
+// Token: 0x0200067F RID: 1663
 [Preserve]
 public class IsFPV : TargetedCompareRequirementBase
 {
-	// Token: 0x06003546 RID: 13638 RVA: 0x00160C64 File Offset: 0x0015EE64
+	// Token: 0x0600355D RID: 13661 RVA: 0x0016123C File Offset: 0x0015F43C
 	public override bool IsValid(MinEventParams _params)
 	{
 		if (!base.IsValid(_params))

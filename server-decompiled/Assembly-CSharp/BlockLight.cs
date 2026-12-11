@@ -7,8 +7,8 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockLight : Block
 {
-	// Token: 0x17000094 RID: 148
-	// (get) Token: 0x060007D6 RID: 2006 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000093 RID: 147
+	// (get) Token: 0x060007DB RID: 2011 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowBlockTriggers
 	{
 		get
@@ -17,13 +17,13 @@ public class BlockLight : Block
 		}
 	}
 
-	// Token: 0x060007D7 RID: 2007 RVA: 0x00037820 File Offset: 0x00035A20
+	// Token: 0x060007DC RID: 2012 RVA: 0x000377B8 File Offset: 0x000359B8
 	public BlockLight()
 	{
 		this.HasTileEntity = true;
 	}
 
-	// Token: 0x060007D8 RID: 2008 RVA: 0x00037894 File Offset: 0x00035A94
+	// Token: 0x060007DD RID: 2013 RVA: 0x0003782C File Offset: 0x00035A2C
 	public override void Init()
 	{
 		base.Init();
@@ -38,7 +38,7 @@ public class BlockLight : Block
 		base.Properties.ParseBool("IgnoreLightsOff", ref this.ignoreLightsOff);
 	}
 
-	// Token: 0x060007D9 RID: 2009 RVA: 0x0003643C File Offset: 0x0003463C
+	// Token: 0x060007DE RID: 2014 RVA: 0x000363D4 File Offset: 0x000345D4
 	public override byte GetLightValue(BlockValue _blockValue)
 	{
 		if ((_blockValue.meta & 2) == 0)
@@ -48,7 +48,7 @@ public class BlockLight : Block
 		return base.GetLightValue(_blockValue);
 	}
 
-	// Token: 0x060007DA RID: 2010 RVA: 0x00037928 File Offset: 0x00035B28
+	// Token: 0x060007DF RID: 2015 RVA: 0x000378C0 File Offset: 0x00035AC0
 	public override string GetActivationText(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		if (!_world.IsEditor())
@@ -64,7 +64,7 @@ public class BlockLight : Block
 		return string.Format(Localization.Get("useSwitchLightOn", false, null), text);
 	}
 
-	// Token: 0x060007DB RID: 2011 RVA: 0x000379A8 File Offset: 0x00035BA8
+	// Token: 0x060007E0 RID: 2016 RVA: 0x00037940 File Offset: 0x00035B40
 	public override bool OnBlockActivated(string _commandName, WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityPlayerLocal _player)
 	{
 		if (!(_commandName == "light"))
@@ -93,7 +93,7 @@ public class BlockLight : Block
 		return false;
 	}
 
-	// Token: 0x060007DC RID: 2012 RVA: 0x00037A38 File Offset: 0x00035C38
+	// Token: 0x060007E1 RID: 2017 RVA: 0x000379D0 File Offset: 0x00035BD0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool updateLightState(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, bool _bSwitchLight = false, bool _enableState = true)
 	{
@@ -183,46 +183,46 @@ public class BlockLight : Block
 		return true;
 	}
 
-	// Token: 0x060007DD RID: 2013 RVA: 0x00037CFF File Offset: 0x00035EFF
+	// Token: 0x060007E2 RID: 2018 RVA: 0x00037C97 File Offset: 0x00035E97
 	public bool IsLightOn(BlockValue _blockValue)
 	{
 		return (_blockValue.meta & 2) > 0;
 	}
 
-	// Token: 0x060007DE RID: 2014 RVA: 0x00037D0D File Offset: 0x00035F0D
+	// Token: 0x060007E3 RID: 2019 RVA: 0x00037CA5 File Offset: 0x00035EA5
 	public bool OriginalLightState(BlockValue _blockValue)
 	{
 		return !this.ignoreLightsOff && (_blockValue.meta & 1) > 0;
 	}
 
-	// Token: 0x060007DF RID: 2015 RVA: 0x00037D25 File Offset: 0x00035F25
+	// Token: 0x060007E4 RID: 2020 RVA: 0x00037CBD File Offset: 0x00035EBD
 	public BlockValue SetLightState(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, bool isOn)
 	{
 		_blockValue.meta = (byte)(((int)_blockValue.meta & -3) | (isOn ? 2 : 0));
 		return _blockValue;
 	}
 
-	// Token: 0x060007E0 RID: 2016 RVA: 0x00037D43 File Offset: 0x00035F43
+	// Token: 0x060007E5 RID: 2021 RVA: 0x00037CDB File Offset: 0x00035EDB
 	public override void OnBlockValueChanged(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _oldBlockValue, BlockValue _newBlockValue)
 	{
 		base.OnBlockValueChanged(_world, _chunk, _blockPos, _oldBlockValue, _newBlockValue);
 		this.updateLightState(_world, _blockPos, _newBlockValue, false, true);
 	}
 
-	// Token: 0x060007E1 RID: 2017 RVA: 0x00037D5F File Offset: 0x00035F5F
+	// Token: 0x060007E6 RID: 2022 RVA: 0x00037CF7 File Offset: 0x00035EF7
 	public override void OnBlockEntityTransformAfterActivated(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, BlockEntityData _ebcd)
 	{
 		base.OnBlockEntityTransformAfterActivated(_world, _blockPos, _blockValue, _ebcd);
 		this.updateLightState(_world, _blockPos, _blockValue, false, true);
 	}
 
-	// Token: 0x060007E2 RID: 2018 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x060007E7 RID: 2023 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool HasBlockActivationCommands(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		return true;
 	}
 
-	// Token: 0x060007E3 RID: 2019 RVA: 0x00037D78 File Offset: 0x00035F78
+	// Token: 0x060007E8 RID: 2024 RVA: 0x00037D10 File Offset: 0x00035F10
 	public override BlockActivationCommand[] GetBlockActivationCommands(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		bool flag = false;
@@ -253,19 +253,19 @@ public class BlockLight : Block
 		return this.cmds;
 	}
 
-	// Token: 0x060007E4 RID: 2020 RVA: 0x00037E74 File Offset: 0x00036074
+	// Token: 0x060007E9 RID: 2025 RVA: 0x00037E0C File Offset: 0x0003600C
 	public TileEntityLight CreateTileEntity(Chunk chunk)
 	{
 		return new TileEntityLight(chunk);
 	}
 
-	// Token: 0x060007E5 RID: 2021 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x060007EA RID: 2026 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsTileEntitySavedInPrefab()
 	{
 		return true;
 	}
 
-	// Token: 0x060007E6 RID: 2022 RVA: 0x00037E7C File Offset: 0x0003607C
+	// Token: 0x060007EB RID: 2027 RVA: 0x00037E14 File Offset: 0x00036014
 	public override void OnBlockAdded(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue, PlatformUserIdentifierAbs _addedByPlayer)
 	{
 		base.OnBlockAdded(_world, _chunk, _blockPos, _blockValue, _addedByPlayer);
@@ -284,7 +284,7 @@ public class BlockLight : Block
 		}
 	}
 
-	// Token: 0x060007E7 RID: 2023 RVA: 0x00037EE8 File Offset: 0x000360E8
+	// Token: 0x060007EC RID: 2028 RVA: 0x00037E80 File Offset: 0x00036080
 	public override void OnBlockReset(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		if (_blockValue.ischild)
@@ -302,7 +302,7 @@ public class BlockLight : Block
 		}
 	}
 
-	// Token: 0x060007E8 RID: 2024 RVA: 0x00037F47 File Offset: 0x00036147
+	// Token: 0x060007ED RID: 2029 RVA: 0x00037EDF File Offset: 0x000360DF
 	public override void OnTriggered(EntityPlayer _player, WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, List<BlockChangeInfo> _blockChanges, BlockTrigger _triggeredBy)
 	{
 		base.OnTriggered(_player, _world, _blockPos, _blockValue, _blockChanges, _triggeredBy);
@@ -310,21 +310,21 @@ public class BlockLight : Block
 		_blockChanges.Add(new BlockChangeInfo(_blockPos, _blockValue));
 	}
 
-	// Token: 0x0400091C RID: 2332
+	// Token: 0x0400091E RID: 2334
 	public const int cMetaOriginalState = 1;
 
-	// Token: 0x0400091D RID: 2333
+	// Token: 0x0400091F RID: 2335
 	public const int cMetaOn = 2;
 
-	// Token: 0x0400091E RID: 2334
+	// Token: 0x04000920 RID: 2336
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isRuntimeSwitch;
 
-	// Token: 0x0400091F RID: 2335
+	// Token: 0x04000921 RID: 2337
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool ignoreLightsOff;
 
-	// Token: 0x04000920 RID: 2336
+	// Token: 0x04000922 RID: 2338
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new BlockActivationCommand[] cmds = new BlockActivationCommand[]
 	{

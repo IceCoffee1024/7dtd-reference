@@ -6,12 +6,12 @@ using Audio;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020004C1 RID: 1217
+// Token: 0x020004C0 RID: 1216
 [Preserve]
 public class EntityItem : Entity
 {
-	// Token: 0x1700043F RID: 1087
-	// (get) Token: 0x06002651 RID: 9809 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x1700043E RID: 1086
+	// (get) Token: 0x0600265B RID: 9819 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override Entity.EnumPositionUpdateMovementType positionUpdateMovementType
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -21,7 +21,7 @@ public class EntityItem : Entity
 		}
 	}
 
-	// Token: 0x06002652 RID: 9810 RVA: 0x000EA98B File Offset: 0x000E8B8B
+	// Token: 0x0600265C RID: 9820 RVA: 0x000EAA3B File Offset: 0x000E8C3B
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void InitLocalActivationCommands(Action<EntityActivationCommand> _addCallback)
 	{
@@ -29,7 +29,7 @@ public class EntityItem : Entity
 		_addCallback(new EntityActivationCommand("search", "search", null, null));
 	}
 
-	// Token: 0x06002653 RID: 9811 RVA: 0x000EA9BC File Offset: 0x000E8BBC
+	// Token: 0x0600265D RID: 9821 RVA: 0x000EAA6C File Offset: 0x000E8C6C
 	public override bool AllowActivationCommand(ReadOnlySpan<char> _commandName, EntityPlayerLocal _playerFocusing)
 	{
 		if (base.CommandIs(_commandName, "take"))
@@ -43,7 +43,7 @@ public class EntityItem : Entity
 		return base.AllowActivationCommand(_commandName, _playerFocusing);
 	}
 
-	// Token: 0x06002654 RID: 9812 RVA: 0x000EAA08 File Offset: 0x000E8C08
+	// Token: 0x0600265E RID: 9822 RVA: 0x000EAAB8 File Offset: 0x000E8CB8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnEntityActivated(EntityActivationCommand _command, EntityPlayerLocal _playerFocusing)
 	{
@@ -63,7 +63,7 @@ public class EntityItem : Entity
 		GameManager.ShowTooltip(_playerFocusing, Localization.Get("xuiInventoryFullForPickup", false, null), string.Empty, "ui_denied", null, false, false, 0f);
 	}
 
-	// Token: 0x06002655 RID: 9813 RVA: 0x000EAAAC File Offset: 0x000E8CAC
+	// Token: 0x0600265F RID: 9823 RVA: 0x000EAB5C File Offset: 0x000E8D5C
 	public override string GetActivationText()
 	{
 		GameManager instance = GameManager.Instance;
@@ -112,7 +112,7 @@ public class EntityItem : Entity
 		}
 	}
 
-	// Token: 0x06002656 RID: 9814 RVA: 0x000EABFC File Offset: 0x000E8DFC
+	// Token: 0x06002660 RID: 9824 RVA: 0x000EACAC File Offset: 0x000E8EAC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Awake()
 	{
@@ -128,21 +128,21 @@ public class EntityItem : Entity
 		}
 	}
 
-	// Token: 0x06002657 RID: 9815 RVA: 0x000EAC54 File Offset: 0x000E8E54
+	// Token: 0x06002661 RID: 9825 RVA: 0x000EAD04 File Offset: 0x000E8F04
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public ~EntityItem()
 	{
 		EntityItem.ItemInstanceCount--;
 	}
 
-	// Token: 0x06002658 RID: 9816 RVA: 0x000EAC88 File Offset: 0x000E8E88
+	// Token: 0x06002662 RID: 9826 RVA: 0x000EAD38 File Offset: 0x000E8F38
 	public override void Init(int _entityClass, EntityInstanceAssets _assets, EModelInstanceAssets _eModelAssets)
 	{
 		base.Init(_entityClass, _assets, _eModelAssets);
 		this.itemRB = base.GetComponent<Rigidbody>();
 	}
 
-	// Token: 0x06002659 RID: 9817 RVA: 0x000EACA0 File Offset: 0x000E8EA0
+	// Token: 0x06002663 RID: 9827 RVA: 0x000EAD50 File Offset: 0x000E8F50
 	public override void PostInit()
 	{
 		base.PostInit();
@@ -158,7 +158,7 @@ public class EntityItem : Entity
 		}
 	}
 
-	// Token: 0x0600265A RID: 9818 RVA: 0x000EAD24 File Offset: 0x000E8F24
+	// Token: 0x06002664 RID: 9828 RVA: 0x000EADD4 File Offset: 0x000E8FD4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void HandleNavObject()
 	{
@@ -172,7 +172,7 @@ public class EntityItem : Entity
 		}
 	}
 
-	// Token: 0x0600265B RID: 9819 RVA: 0x000EADA8 File Offset: 0x000E8FA8
+	// Token: 0x06002665 RID: 9829 RVA: 0x000EAE58 File Offset: 0x000E9058
 	public void SetItemStack(ItemStack _itemStack)
 	{
 		if (this.itemStack == null)
@@ -189,13 +189,13 @@ public class EntityItem : Entity
 		this.distractionStrength = EffectManager.GetValue(PassiveEffects.DistractionStrength, this.itemStack.itemValue, 0f, null, null, default(FastTags<TagGroup.Global>), true, true, true, true, true, 1, true, false);
 	}
 
-	// Token: 0x0600265C RID: 9820 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06002666 RID: 9830 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new void FixedUpdate()
 	{
 	}
 
-	// Token: 0x0600265D RID: 9821 RVA: 0x000EAED8 File Offset: 0x000E90D8
+	// Token: 0x06002667 RID: 9831 RVA: 0x000EAF88 File Offset: 0x000E9188
 	public override void OnUpdateEntity()
 	{
 		base.OnUpdateEntity();
@@ -249,7 +249,7 @@ public class EntityItem : Entity
 		}
 	}
 
-	// Token: 0x0600265E RID: 9822 RVA: 0x000EB04F File Offset: 0x000E924F
+	// Token: 0x06002668 RID: 9832 RVA: 0x000EB0FF File Offset: 0x000E92FF
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void playThrowSound(string _name)
 	{
@@ -257,7 +257,7 @@ public class EntityItem : Entity
 		Manager.Play(this, "throwdefault", 1f, false);
 	}
 
-	// Token: 0x0600265F RID: 9823 RVA: 0x000EB07B File Offset: 0x000E927B
+	// Token: 0x06002669 RID: 9833 RVA: 0x000EB12B File Offset: 0x000E932B
 	public override int DamageEntity(DamageSource _damageSource, int _strength, bool _criticalHit, float impulseScale = 1f)
 	{
 		if (_strength >= 99999)
@@ -267,7 +267,7 @@ public class EntityItem : Entity
 		return base.DamageEntity(_damageSource, _strength, _criticalHit, impulseScale);
 	}
 
-	// Token: 0x06002660 RID: 9824 RVA: 0x000EB09C File Offset: 0x000E929C
+	// Token: 0x0600266A RID: 9834 RVA: 0x000EB14C File Offset: 0x000E934C
 	public override void OnDamagedByExplosion()
 	{
 		if (this.itemWorldData != null)
@@ -280,7 +280,7 @@ public class EntityItem : Entity
 		}
 	}
 
-	// Token: 0x06002661 RID: 9825 RVA: 0x000EB0D8 File Offset: 0x000E92D8
+	// Token: 0x0600266B RID: 9835 RVA: 0x000EB188 File Offset: 0x000E9388
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void createMesh()
 	{
@@ -358,7 +358,7 @@ public class EntityItem : Entity
 		this.VisiblityCheck(0f, false);
 	}
 
-	// Token: 0x06002662 RID: 9826 RVA: 0x000EB3EE File Offset: 0x000E95EE
+	// Token: 0x0600266C RID: 9836 RVA: 0x000EB49E File Offset: 0x000E969E
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void CleanupAssets()
 	{
@@ -367,7 +367,7 @@ public class EntityItem : Entity
 		this.modelAsset = default(InstanceHandle<GameObject>);
 	}
 
-	// Token: 0x06002663 RID: 9827 RVA: 0x000EB410 File Offset: 0x000E9610
+	// Token: 0x0600266D RID: 9837 RVA: 0x000EB4C0 File Offset: 0x000E96C0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void checkGravitySetting(bool hasGravity)
 	{
@@ -389,7 +389,7 @@ public class EntityItem : Entity
 		}
 	}
 
-	// Token: 0x06002664 RID: 9828 RVA: 0x000EB478 File Offset: 0x000E9678
+	// Token: 0x0600266E RID: 9838 RVA: 0x000EB528 File Offset: 0x000E9728
 	public override void AddVelocity(Vector3 _vel)
 	{
 		this.bWasThrown = true;
@@ -406,7 +406,7 @@ public class EntityItem : Entity
 		}
 	}
 
-	// Token: 0x06002665 RID: 9829 RVA: 0x000EB508 File Offset: 0x000E9708
+	// Token: 0x0600266F RID: 9839 RVA: 0x000EB5B8 File Offset: 0x000E97B8
 	public override void VisiblityCheck(float _distanceSqr, bool _masterIsZooming)
 	{
 		if (this.modelAsset.Instance && this.meshRenderers != null)
@@ -423,25 +423,25 @@ public class EntityItem : Entity
 		}
 	}
 
-	// Token: 0x06002666 RID: 9830 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x06002670 RID: 9840 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool CanCollideWith(Entity _other)
 	{
 		return true;
 	}
 
-	// Token: 0x06002667 RID: 9831 RVA: 0x000EB577 File Offset: 0x000E9777
+	// Token: 0x06002671 RID: 9841 RVA: 0x000EB627 File Offset: 0x000E9827
 	public virtual bool CanCollect()
 	{
 		return this.itemClass != null && this.itemClass.CanCollect(this.itemStack.itemValue);
 	}
 
-	// Token: 0x06002668 RID: 9832 RVA: 0x000EB599 File Offset: 0x000E9799
+	// Token: 0x06002672 RID: 9842 RVA: 0x000EB649 File Offset: 0x000E9849
 	public override void OnCollectServer(int _playerId)
 	{
 		this.world.RemoveEntity(this.entityId, EnumRemoveEntityReason.Killed);
 	}
 
-	// Token: 0x06002669 RID: 9833 RVA: 0x000EB5B0 File Offset: 0x000E97B0
+	// Token: 0x06002673 RID: 9843 RVA: 0x000EB660 File Offset: 0x000E9860
 	public override void OnCollectLocal(int _playerId)
 	{
 		EntityPlayerLocal entityPlayerLocal = this.world.GetEntity(_playerId) as EntityPlayerLocal;
@@ -455,20 +455,20 @@ public class EntityItem : Entity
 		GameManager.Instance.ItemDropServer(this.itemStack, base.GetPosition(), Vector3.zero, _playerId, 60f, false);
 	}
 
-	// Token: 0x0600266A RID: 9834 RVA: 0x000EB663 File Offset: 0x000E9863
+	// Token: 0x06002674 RID: 9844 RVA: 0x000EB713 File Offset: 0x000E9913
 	public override Transform GetModelTransform()
 	{
 		return this.modelAsset.Instance.transform;
 	}
 
-	// Token: 0x0600266B RID: 9835 RVA: 0x000EB675 File Offset: 0x000E9875
+	// Token: 0x06002675 RID: 9845 RVA: 0x000EB725 File Offset: 0x000E9925
 	public override void PhysicsMasterBecome()
 	{
 		this.checkGravitySetting(true);
 		base.PhysicsMasterBecome();
 	}
 
-	// Token: 0x0600266C RID: 9836 RVA: 0x000EB684 File Offset: 0x000E9884
+	// Token: 0x06002676 RID: 9846 RVA: 0x000EB734 File Offset: 0x000E9934
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void updateTransform()
 	{
@@ -493,7 +493,7 @@ public class EntityItem : Entity
 		}
 	}
 
-	// Token: 0x0600266D RID: 9837 RVA: 0x000EB7D8 File Offset: 0x000E99D8
+	// Token: 0x06002677 RID: 9847 RVA: 0x000EB888 File Offset: 0x000E9A88
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LateUpdate()
 	{
@@ -505,7 +505,7 @@ public class EntityItem : Entity
 		}
 	}
 
-	// Token: 0x0600266E RID: 9838 RVA: 0x000EB834 File Offset: 0x000E9A34
+	// Token: 0x06002678 RID: 9848 RVA: 0x000EB8E4 File Offset: 0x000E9AE4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void tickDistraction()
 	{
@@ -553,7 +553,7 @@ public class EntityItem : Entity
 		}
 	}
 
-	// Token: 0x0600266F RID: 9839 RVA: 0x000EB9F4 File Offset: 0x000E9BF4
+	// Token: 0x06002679 RID: 9849 RVA: 0x000EBAA4 File Offset: 0x000E9CA4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnCollisionEnter(Collision collision)
 	{
@@ -648,7 +648,7 @@ public class EntityItem : Entity
 		}
 	}
 
-	// Token: 0x06002670 RID: 9840 RVA: 0x000EBD08 File Offset: 0x000E9F08
+	// Token: 0x0600267A RID: 9850 RVA: 0x000EBDB8 File Offset: 0x000E9FB8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool CanCollide(Collision collision)
 	{
@@ -681,7 +681,7 @@ public class EntityItem : Entity
 		return true;
 	}
 
-	// Token: 0x06002671 RID: 9841 RVA: 0x000EBD94 File Offset: 0x000E9F94
+	// Token: 0x0600267B RID: 9851 RVA: 0x000EBE44 File Offset: 0x000EA044
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CheckStick(Collision collision)
 	{
@@ -707,7 +707,7 @@ public class EntityItem : Entity
 		}
 	}
 
-	// Token: 0x06002672 RID: 9842 RVA: 0x000EBEA8 File Offset: 0x000EA0A8
+	// Token: 0x0600267C RID: 9852 RVA: 0x000EBF58 File Offset: 0x000EA158
 	public override string ToString()
 	{
 		if (this.itemStack.itemValue.HasQuality)
@@ -723,14 +723,14 @@ public class EntityItem : Entity
 		return string.Format("[type={0}, name={1}, cnt={2}]", base.GetType().Name, (this.itemClass != null) ? this.itemClass.Name : string.Empty, this.itemStack.count);
 	}
 
-	// Token: 0x06002673 RID: 9843 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x0600267D RID: 9853 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsQRotationUsed()
 	{
 		return true;
 	}
 
-	// Token: 0x17000440 RID: 1088
-	// (get) Token: 0x06002674 RID: 9844 RVA: 0x000EBF5E File Offset: 0x000EA15E
+	// Token: 0x1700043F RID: 1087
+	// (get) Token: 0x0600267E RID: 9854 RVA: 0x000EC00E File Offset: 0x000EA20E
 	public bool IsDistractionActive
 	{
 		get
@@ -739,112 +739,112 @@ public class EntityItem : Entity
 		}
 	}
 
-	// Token: 0x04001C89 RID: 7305
+	// Token: 0x04001C8C RID: 7308
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Rigidbody itemRB;
 
-	// Token: 0x04001C8A RID: 7306
+	// Token: 0x04001C8D RID: 7309
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool useGravity;
 
-	// Token: 0x04001C8B RID: 7307
+	// Token: 0x04001C8E RID: 7310
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Renderer[] meshRenderers;
 
-	// Token: 0x04001C8C RID: 7308
+	// Token: 0x04001C8F RID: 7311
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public InstanceHandle<GameObject> modelAsset;
 
-	// Token: 0x04001C8D RID: 7309
-	public ItemStack itemStack = ItemStack.Empty;
-
-	// Token: 0x04001C8E RID: 7310
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public ItemStack lastCachedItemStack = ItemStack.Empty;
-
-	// Token: 0x04001C8F RID: 7311
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public bool bMeshCreated;
-
 	// Token: 0x04001C90 RID: 7312
-	public ItemClass itemClass;
+	public ItemStack itemStack = ItemStack.Empty;
 
 	// Token: 0x04001C91 RID: 7313
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float stickPercent;
+	public ItemStack lastCachedItemStack = ItemStack.Empty;
 
 	// Token: 0x04001C92 RID: 7314
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Transform stickT;
+	public bool bMeshCreated;
 
 	// Token: 0x04001C93 RID: 7315
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Vector3 stickRelativePos;
+	public ItemClass itemClass;
 
 	// Token: 0x04001C94 RID: 7316
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Quaternion stickRot;
+	public float stickPercent;
 
 	// Token: 0x04001C95 RID: 7317
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public ItemWorldData itemWorldData;
+	public Transform stickT;
 
 	// Token: 0x04001C96 RID: 7318
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool bWasThrown;
+	public Vector3 stickRelativePos;
 
 	// Token: 0x04001C97 RID: 7319
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public int onGroundCounter;
+	public Quaternion stickRot;
 
 	// Token: 0x04001C98 RID: 7320
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public int distractionLifetime;
+	public ItemWorldData itemWorldData;
 
 	// Token: 0x04001C99 RID: 7321
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float distractionStrength;
+	public bool bWasThrown;
 
 	// Token: 0x04001C9A RID: 7322
-	public int distractionEatTicks;
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public int onGroundCounter;
 
 	// Token: 0x04001C9B RID: 7323
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public int nextDistractionTick;
+	public int distractionLifetime;
 
 	// Token: 0x04001C9C RID: 7324
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float distractionRadiusSq;
+	public float distractionStrength;
 
 	// Token: 0x04001C9D RID: 7325
+	public int distractionEatTicks;
+
+	// Token: 0x04001C9E RID: 7326
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public int nextDistractionTick;
+
+	// Token: 0x04001C9F RID: 7327
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float distractionRadiusSq;
+
+	// Token: 0x04001CA0 RID: 7328
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static List<Entity> distractionTargets = new List<Entity>();
 
-	// Token: 0x04001C9E RID: 7326
+	// Token: 0x04001CA1 RID: 7329
 	public int OwnerId = -1;
 
-	// Token: 0x04001C9F RID: 7327
+	// Token: 0x04001CA2 RID: 7330
 	public static int ItemInstanceCount;
 
-	// Token: 0x04001CA0 RID: 7328
+	// Token: 0x04001CA3 RID: 7331
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public List<ContactPoint> contactPoints;

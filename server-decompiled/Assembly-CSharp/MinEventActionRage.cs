@@ -3,11 +3,11 @@ using System.Globalization;
 using System.Xml.Linq;
 using UnityEngine.Scripting;
 
-// Token: 0x02000705 RID: 1797
+// Token: 0x02000704 RID: 1796
 [Preserve]
 public class MinEventActionRage : MinEventActionTargetedBase
 {
-	// Token: 0x06003710 RID: 14096 RVA: 0x0016AA88 File Offset: 0x00168C88
+	// Token: 0x06003728 RID: 14120 RVA: 0x0016B084 File Offset: 0x00169284
 	public override void Execute(MinEventParams _params)
 	{
 		for (int i = 0; i < this.targets.Count; i++)
@@ -27,7 +27,7 @@ public class MinEventActionRage : MinEventActionTargetedBase
 		}
 	}
 
-	// Token: 0x06003711 RID: 14097 RVA: 0x0016AAF0 File Offset: 0x00168CF0
+	// Token: 0x06003729 RID: 14121 RVA: 0x0016B0EC File Offset: 0x001692EC
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -52,15 +52,15 @@ public class MinEventActionRage : MinEventActionTargetedBase
 		return flag;
 	}
 
-	// Token: 0x04002C3B RID: 11323
+	// Token: 0x04002C46 RID: 11334
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool enabled;
 
-	// Token: 0x04002C3C RID: 11324
+	// Token: 0x04002C47 RID: 11335
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float speedPercent = 2f;
 
-	// Token: 0x04002C3D RID: 11325
+	// Token: 0x04002C48 RID: 11336
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float rageTime = 60f;
 }

@@ -1,24 +1,24 @@
 ﻿using System;
 using Newtonsoft.Json;
 
-// Token: 0x02000CAB RID: 3243
+// Token: 0x02000CAC RID: 3244
 public class SubscriptionMessageEvent : SubscriptionEventBase
 {
-	// Token: 0x17000A5D RID: 2653
-	// (get) Token: 0x060062EB RID: 25323 RVA: 0x002720DB File Offset: 0x002702DB
-	// (set) Token: 0x060062EC RID: 25324 RVA: 0x002720E3 File Offset: 0x002702E3
+	// Token: 0x17000A5E RID: 2654
+	// (get) Token: 0x0600630C RID: 25356 RVA: 0x0027344F File Offset: 0x0027164F
+	// (set) Token: 0x0600630D RID: 25357 RVA: 0x00273457 File Offset: 0x00271657
 	[JsonProperty("cumulative_months")]
 	public int CumulativeMonths { get; set; }
 
-	// Token: 0x17000A5E RID: 2654
-	// (get) Token: 0x060062ED RID: 25325 RVA: 0x002720EC File Offset: 0x002702EC
-	// (set) Token: 0x060062EE RID: 25326 RVA: 0x002720F4 File Offset: 0x002702F4
+	// Token: 0x17000A5F RID: 2655
+	// (get) Token: 0x0600630E RID: 25358 RVA: 0x00273460 File Offset: 0x00271660
+	// (set) Token: 0x0600630F RID: 25359 RVA: 0x00273468 File Offset: 0x00271668
 	[JsonProperty("streak_months")]
 	public string StreakMonths { get; set; }
 
-	// Token: 0x17000A5F RID: 2655
-	// (get) Token: 0x060062EF RID: 25327 RVA: 0x002720FD File Offset: 0x002702FD
-	// (set) Token: 0x060062F0 RID: 25328 RVA: 0x00272105 File Offset: 0x00270305
+	// Token: 0x17000A60 RID: 2656
+	// (get) Token: 0x06006310 RID: 25360 RVA: 0x00273471 File Offset: 0x00271671
+	// (set) Token: 0x06006311 RID: 25361 RVA: 0x00273479 File Offset: 0x00271679
 	[JsonProperty("duration_months")]
 	public string DurationMonths { get; set; } = "";
 }

@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x020007CB RID: 1995
+// Token: 0x020007CC RID: 1996
 [Preserve]
 public class NetPackageConsoleCmdClient : NetPackage
 {
-	// Token: 0x06003B27 RID: 15143 RVA: 0x0017E5B7 File Offset: 0x0017C7B7
+	// Token: 0x06003B46 RID: 15174 RVA: 0x0017EE63 File Offset: 0x0017D063
 	public NetPackageConsoleCmdClient Setup(List<string> _lines, bool _bExecute)
 	{
 		this.lines = _lines;
@@ -14,7 +14,7 @@ public class NetPackageConsoleCmdClient : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003B28 RID: 15144 RVA: 0x0017E5C8 File Offset: 0x0017C7C8
+	// Token: 0x06003B47 RID: 15175 RVA: 0x0017EE74 File Offset: 0x0017D074
 	public NetPackageConsoleCmdClient Setup(string _line, bool _bExecute)
 	{
 		this.lines = new List<string> { _line };
@@ -22,7 +22,7 @@ public class NetPackageConsoleCmdClient : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003B29 RID: 15145 RVA: 0x0017E5E4 File Offset: 0x0017C7E4
+	// Token: 0x06003B48 RID: 15176 RVA: 0x0017EE90 File Offset: 0x0017D090
 	public override void read(PooledBinaryReader _br)
 	{
 		int num = _br.ReadInt32();
@@ -34,7 +34,7 @@ public class NetPackageConsoleCmdClient : NetPackage
 		this.bExecute = _br.ReadBoolean();
 	}
 
-	// Token: 0x06003B2A RID: 15146 RVA: 0x0017E630 File Offset: 0x0017C830
+	// Token: 0x06003B49 RID: 15177 RVA: 0x0017EEDC File Offset: 0x0017D0DC
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -46,7 +46,7 @@ public class NetPackageConsoleCmdClient : NetPackage
 		_bw.Write(this.bExecute);
 	}
 
-	// Token: 0x06003B2B RID: 15147 RVA: 0x0017E689 File Offset: 0x0017C889
+	// Token: 0x06003B4A RID: 15178 RVA: 0x0017EF35 File Offset: 0x0017D135
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -61,8 +61,8 @@ public class NetPackageConsoleCmdClient : NetPackage
 		GUIWindowConsole.AddLines(this.lines);
 	}
 
-	// Token: 0x17000646 RID: 1606
-	// (get) Token: 0x06003B2C RID: 15148 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x17000645 RID: 1605
+	// (get) Token: 0x06003B4B RID: 15179 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -71,11 +71,11 @@ public class NetPackageConsoleCmdClient : NetPackage
 		}
 	}
 
-	// Token: 0x04003022 RID: 12322
+	// Token: 0x04003034 RID: 12340
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<string> lines;
 
-	// Token: 0x04003023 RID: 12323
+	// Token: 0x04003035 RID: 12341
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bExecute;
 }

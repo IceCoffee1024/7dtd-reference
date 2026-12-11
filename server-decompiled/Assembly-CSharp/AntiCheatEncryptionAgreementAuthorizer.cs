@@ -2,12 +2,12 @@
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000799 RID: 1945
+// Token: 0x0200079A RID: 1946
 [Preserve]
 public class AntiCheatEncryptionAgreementAuthorizer : AuthorizerAbs
 {
-	// Token: 0x17000617 RID: 1559
-	// (get) Token: 0x060039FD RID: 14845 RVA: 0x00179D5C File Offset: 0x00177F5C
+	// Token: 0x17000616 RID: 1558
+	// (get) Token: 0x06003A1C RID: 14876 RVA: 0x0017A608 File Offset: 0x00178808
 	public override int Order
 	{
 		get
@@ -16,8 +16,8 @@ public class AntiCheatEncryptionAgreementAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x17000618 RID: 1560
-	// (get) Token: 0x060039FE RID: 14846 RVA: 0x00179D63 File Offset: 0x00177F63
+	// Token: 0x17000617 RID: 1559
+	// (get) Token: 0x06003A1D RID: 14877 RVA: 0x0017A60F File Offset: 0x0017880F
 	public override string AuthorizerName
 	{
 		get
@@ -26,8 +26,8 @@ public class AntiCheatEncryptionAgreementAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x17000619 RID: 1561
-	// (get) Token: 0x060039FF RID: 14847 RVA: 0x00179D6A File Offset: 0x00177F6A
+	// Token: 0x17000618 RID: 1560
+	// (get) Token: 0x06003A1E RID: 14878 RVA: 0x0017A616 File Offset: 0x00178816
 	public override string StateLocalizationKey
 	{
 		get
@@ -36,14 +36,14 @@ public class AntiCheatEncryptionAgreementAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x06003A00 RID: 14848 RVA: 0x00179D71 File Offset: 0x00177F71
+	// Token: 0x06003A1F RID: 14879 RVA: 0x0017A61D File Offset: 0x0017881D
 	public override void ServerStart()
 	{
 		base.ServerStart();
 		SingletonMonoBehaviour<ConnectionManager>.Instance.AntiCheatEncryptionAuthServer.Start(new AntiCheatEncryptionAuthServer.KeyExchangeCompleteDelegate(this.KeyExchangeCompleted), new AntiCheatEncryptionAuthServer.KeyExchangeFailedDelegate(this.KeyExchangeFailed));
 	}
 
-	// Token: 0x06003A01 RID: 14849 RVA: 0x00179DA0 File Offset: 0x00177FA0
+	// Token: 0x06003A20 RID: 14880 RVA: 0x0017A64C File Offset: 0x0017884C
 	public override ValueTuple<EAuthorizerSyncResult, GameUtils.KickPlayerData?> Authorize(ClientInfo _clientInfo)
 	{
 		IAntiCheatServer antiCheatServer = PlatformManager.MultiPlatform.AntiCheatServer;
@@ -70,7 +70,7 @@ public class AntiCheatEncryptionAgreementAuthorizer : AuthorizerAbs
 		return new ValueTuple<EAuthorizerSyncResult, GameUtils.KickPlayerData?>(EAuthorizerSyncResult.WaitAsync, null);
 	}
 
-	// Token: 0x06003A02 RID: 14850 RVA: 0x00179E59 File Offset: 0x00178059
+	// Token: 0x06003A21 RID: 14881 RVA: 0x0017A705 File Offset: 0x00178905
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void KeyExchangeCompleted(ClientInfo _clientInfo, IEncryptionModule _encryptionModule)
 	{
@@ -78,14 +78,14 @@ public class AntiCheatEncryptionAgreementAuthorizer : AuthorizerAbs
 		this.authResponsesHandler.AuthorizationAccepted(this, _clientInfo);
 	}
 
-	// Token: 0x06003A03 RID: 14851 RVA: 0x00179783 File Offset: 0x00177983
+	// Token: 0x06003A22 RID: 14882 RVA: 0x0017A02F File Offset: 0x0017822F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void KeyExchangeFailed(ClientInfo _clientInfo, GameUtils.KickPlayerData _reason)
 	{
 		this.authResponsesHandler.AuthorizationDenied(this, _clientInfo, _reason);
 	}
 
-	// Token: 0x06003A04 RID: 14852 RVA: 0x00179E6F File Offset: 0x0017806F
+	// Token: 0x06003A23 RID: 14883 RVA: 0x0017A71B File Offset: 0x0017891B
 	public override void ServerStop()
 	{
 		base.ServerStop();

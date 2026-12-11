@@ -7,7 +7,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockSpawnEntity : Block
 {
-	// Token: 0x06000945 RID: 2373 RVA: 0x0004076C File Offset: 0x0003E96C
+	// Token: 0x0600094A RID: 2378 RVA: 0x00040704 File Offset: 0x0003E904
 	public override void Init()
 	{
 		base.Init();
@@ -18,7 +18,7 @@ public class BlockSpawnEntity : Block
 		this.spawnClasses = base.Properties.Values["SpawnClass"].Split(',', StringSplitOptions.None);
 	}
 
-	// Token: 0x06000946 RID: 2374 RVA: 0x000407D0 File Offset: 0x0003E9D0
+	// Token: 0x0600094B RID: 2379 RVA: 0x00040768 File Offset: 0x0003E968
 	public override void OnBlockAdded(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue, PlatformUserIdentifierAbs _addedByPlayer)
 	{
 		base.OnBlockAdded(_world, _chunk, _blockPos, _blockValue, _addedByPlayer);
@@ -35,7 +35,7 @@ public class BlockSpawnEntity : Block
 		}
 	}
 
-	// Token: 0x06000947 RID: 2375 RVA: 0x000408AC File Offset: 0x0003EAAC
+	// Token: 0x0600094C RID: 2380 RVA: 0x00040844 File Offset: 0x0003EA44
 	public override void OnBlockLoaded(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		base.OnBlockLoaded(_world, _blockPos, _blockValue);
@@ -63,7 +63,7 @@ public class BlockSpawnEntity : Block
 		}
 	}
 
-	// Token: 0x06000948 RID: 2376 RVA: 0x00040924 File Offset: 0x0003EB24
+	// Token: 0x0600094D RID: 2381 RVA: 0x000408BC File Offset: 0x0003EABC
 	public override void OnBlockEntityTransformAfterActivated(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, BlockEntityData _ebcd)
 	{
 		base.OnBlockEntityTransformAfterActivated(_world, _blockPos, _blockValue, _ebcd);
@@ -81,7 +81,7 @@ public class BlockSpawnEntity : Block
 		}
 	}
 
-	// Token: 0x06000949 RID: 2377 RVA: 0x00040984 File Offset: 0x0003EB84
+	// Token: 0x0600094E RID: 2382 RVA: 0x0004091C File Offset: 0x0003EB1C
 	public override bool UpdateTick(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, bool _bRandomTick, ulong _ticksIfLoaded, GameRandom _rnd)
 	{
 		if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -121,13 +121,13 @@ public class BlockSpawnEntity : Block
 		return base.UpdateTick(_world, _blockPos, _blockValue, _bRandomTick, _ticksIfLoaded, _rnd);
 	}
 
-	// Token: 0x0600094A RID: 2378 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x0600094F RID: 2383 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool HasBlockActivationCommands(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		return true;
 	}
 
-	// Token: 0x0600094B RID: 2379 RVA: 0x00040B1C File Offset: 0x0003ED1C
+	// Token: 0x06000950 RID: 2384 RVA: 0x00040AB4 File Offset: 0x0003ECB4
 	public override string GetActivationText(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		if (!_world.IsEditor())
@@ -140,7 +140,7 @@ public class BlockSpawnEntity : Block
 		return string.Format(Localization.Get("editBlockSpawnEntity", false, null), text, ((int)meta < this.spawnClasses.Length) ? this.spawnClasses[(int)_blockValue.meta] : "-");
 	}
 
-	// Token: 0x0600094C RID: 2380 RVA: 0x00040BA1 File Offset: 0x0003EDA1
+	// Token: 0x06000951 RID: 2385 RVA: 0x00040B39 File Offset: 0x0003ED39
 	public override bool OnBlockActivated(string _commandName, WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityPlayerLocal _player)
 	{
 		if (!(_commandName == "edit"))
@@ -155,17 +155,17 @@ public class BlockSpawnEntity : Block
 		return true;
 	}
 
-	// Token: 0x0600094D RID: 2381 RVA: 0x00040BCD File Offset: 0x0003EDCD
+	// Token: 0x06000952 RID: 2386 RVA: 0x00040B65 File Offset: 0x0003ED65
 	public override BlockActivationCommand[] GetBlockActivationCommands(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		this.cmds[0].enabled = _world.IsEditor();
 		return this.cmds;
 	}
 
-	// Token: 0x040009B8 RID: 2488
+	// Token: 0x040009BA RID: 2490
 	public string[] spawnClasses;
 
-	// Token: 0x040009B9 RID: 2489
+	// Token: 0x040009BB RID: 2491
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new BlockActivationCommand[] cmds = new BlockActivationCommand[]
 	{

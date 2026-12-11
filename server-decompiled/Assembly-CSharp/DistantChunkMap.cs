@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02000C49 RID: 3145
+// Token: 0x02000C4A RID: 3146
 public class DistantChunkMap
 {
-	// Token: 0x06005F27 RID: 24359 RVA: 0x002578F0 File Offset: 0x00255AF0
+	// Token: 0x06005F48 RID: 24392 RVA: 0x00258C74 File Offset: 0x00256E74
 	public DistantChunkMap(Vector2 _worldSize, float[] _ResRadius, float[] _ChunkWidth, int[] _ChunkResolution, int[] _ColliderResolution, int[] _ChunkDataListResLevel, int _LayerId, DelegateGetTerrainHeight _TGHeightFunc, WorldCreationData _wcd, GameObject _ParentGameObject, Vector3[] ChunkExtraShiftVector)
 	{
 		this.WorldSize = _worldSize;
@@ -113,7 +113,7 @@ public class DistantChunkMap
 		this.setArrayMaxSize();
 	}
 
-	// Token: 0x06005F28 RID: 24360 RVA: 0x00257FB0 File Offset: 0x002561B0
+	// Token: 0x06005F49 RID: 24393 RVA: 0x00259334 File Offset: 0x00257534
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setArrayMaxSize()
 	{
@@ -156,7 +156,7 @@ public class DistantChunkMap
 		this.MaxNbChunkEdgeToNextResLevel = array[5];
 	}
 
-	// Token: 0x06005F29 RID: 24361 RVA: 0x00258120 File Offset: 0x00256320
+	// Token: 0x06005F4A RID: 24394 RVA: 0x002594A4 File Offset: 0x002576A4
 	public void SetChunkTrigger(int _ResLevel)
 	{
 		DistantChunkMapInfo distantChunkMapInfo = this.ChunkMapInfoArray[_ResLevel];
@@ -581,7 +581,7 @@ public class DistantChunkMap
 		}
 	}
 
-	// Token: 0x06005F2A RID: 24362 RVA: 0x0025A324 File Offset: 0x00258524
+	// Token: 0x06005F4B RID: 24395 RVA: 0x0025B6A8 File Offset: 0x002598A8
 	public int FindOutsideFromChunk(Vector2 _CurrentPosVec, int _Reslevel)
 	{
 		Vector2 vector = default(Vector2);
@@ -606,7 +606,7 @@ public class DistantChunkMap
 		return -1;
 	}
 
-	// Token: 0x06005F2B RID: 24363 RVA: 0x0025A428 File Offset: 0x00258628
+	// Token: 0x06005F4C RID: 24396 RVA: 0x0025B7AC File Offset: 0x002599AC
 	public void UpdatePlayerPos(int _ResLevel, int _AreaId)
 	{
 		DistantChunkMapInfo distantChunkMapInfo = this.ChunkMapInfoArray[_ResLevel];
@@ -653,7 +653,7 @@ public class DistantChunkMap
 		}
 	}
 
-	// Token: 0x06005F2C RID: 24364 RVA: 0x0025A6A4 File Offset: 0x002588A4
+	// Token: 0x06005F4D RID: 24397 RVA: 0x0025BA28 File Offset: 0x00259C28
 	public DistantChunkPosData ComputeChunkPos(int _ResLevel, int _NbResLevel, float _LowerResRadius, float _UpperResRadius, float _ChunkWidth)
 	{
 		List<Vector2i> list = new List<Vector2i>();
@@ -713,7 +713,7 @@ public class DistantChunkMap
 		return distantChunkPosData;
 	}
 
-	// Token: 0x06005F2D RID: 24365 RVA: 0x0025A8A0 File Offset: 0x00258AA0
+	// Token: 0x06005F4E RID: 24398 RVA: 0x0025BC24 File Offset: 0x00259E24
 	public DistantChunkPosData ComputeChunkPos(int _PosX, int _PosZ, int _ResLevel)
 	{
 		List<Vector2i> list = new List<Vector2i>();
@@ -801,7 +801,7 @@ public class DistantChunkMap
 		return distantChunkPosData;
 	}
 
-	// Token: 0x06005F2E RID: 24366 RVA: 0x0025ADB0 File Offset: 0x00258FB0
+	// Token: 0x06005F4F RID: 24399 RVA: 0x0025C134 File Offset: 0x0025A334
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static DistantChunkBasicMesh CreateBaseDataMesh(DistantChunkMapInfo _ChunkMapInfo)
 	{
@@ -842,7 +842,7 @@ public class DistantChunkMap
 		return distantChunkBasicMesh;
 	}
 
-	// Token: 0x06005F2F RID: 24367 RVA: 0x0025AF28 File Offset: 0x00259128
+	// Token: 0x06005F50 RID: 24400 RVA: 0x0025C2AC File Offset: 0x0025A4AC
 	public static DistantChunkBasicMesh CreateBaseDataCollider(float _ChunkWidth, int _ChunkResolution)
 	{
 		DistantChunkBasicMesh distantChunkBasicMesh = new DistantChunkBasicMesh();
@@ -876,7 +876,7 @@ public class DistantChunkMap
 		return distantChunkBasicMesh;
 	}
 
-	// Token: 0x06005F30 RID: 24368 RVA: 0x0025B050 File Offset: 0x00259250
+	// Token: 0x06005F51 RID: 24401 RVA: 0x0025C3D4 File Offset: 0x0025A5D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static DistantChunkBasicMesh createBaseDataMeshFold(DistantChunkMapInfo _ChunkMapInfo)
 	{
@@ -957,54 +957,54 @@ public class DistantChunkMap
 		return distantChunkBasicMesh;
 	}
 
-	// Token: 0x04004AA5 RID: 19109
+	// Token: 0x04004AB8 RID: 19128
 	public static Vector3 cShiftTerrainVector = new Vector3(0.5f, 0.5f, 0.5f);
 
-	// Token: 0x04004AA6 RID: 19110
+	// Token: 0x04004AB9 RID: 19129
 	public const float Epsilon = 1E-05f;
 
-	// Token: 0x04004AA7 RID: 19111
+	// Token: 0x04004ABA RID: 19130
 	public Vector2 WorldSize;
 
-	// Token: 0x04004AA8 RID: 19112
+	// Token: 0x04004ABB RID: 19131
 	public Vector2 TerrainOrigin;
 
-	// Token: 0x04004AA9 RID: 19113
+	// Token: 0x04004ABC RID: 19132
 	public int NbResLevel;
 
-	// Token: 0x04004AAA RID: 19114
+	// Token: 0x04004ABD RID: 19133
 	public int TotNbOfChunk;
 
-	// Token: 0x04004AAB RID: 19115
+	// Token: 0x04004ABE RID: 19134
 	public int LayerId;
 
-	// Token: 0x04004AAC RID: 19116
+	// Token: 0x04004ABF RID: 19135
 	public static DelegateGetTerrainHeight TGHeightFunc;
 
-	// Token: 0x04004AAD RID: 19117
+	// Token: 0x04004AC0 RID: 19136
 	public WorldCreationData wcd;
 
-	// Token: 0x04004AAE RID: 19118
+	// Token: 0x04004AC1 RID: 19137
 	public GameObject ParentGameObject;
 
-	// Token: 0x04004AAF RID: 19119
+	// Token: 0x04004AC2 RID: 19138
 	public int MaxNbChunkToDelete;
 
-	// Token: 0x04004AB0 RID: 19120
+	// Token: 0x04004AC3 RID: 19139
 	public int MaxNbChunkToAdd;
 
-	// Token: 0x04004AB1 RID: 19121
+	// Token: 0x04004AC4 RID: 19140
 	public int MaxNbChunkToConvDel;
 
-	// Token: 0x04004AB2 RID: 19122
+	// Token: 0x04004AC5 RID: 19141
 	public int MaxNbChunkToConvAdd;
 
-	// Token: 0x04004AB3 RID: 19123
+	// Token: 0x04004AC6 RID: 19142
 	public int MaxNbChunkEdgeToOwnResLevel;
 
-	// Token: 0x04004AB4 RID: 19124
+	// Token: 0x04004AC7 RID: 19143
 	public int MaxNbChunkEdgeToNextResLevel;
 
-	// Token: 0x04004AB5 RID: 19125
+	// Token: 0x04004AC8 RID: 19144
 	public DistantChunkMapInfo[] ChunkMapInfoArray;
 }

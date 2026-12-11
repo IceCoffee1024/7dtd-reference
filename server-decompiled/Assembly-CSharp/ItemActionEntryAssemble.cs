@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000D6F RID: 3439
+// Token: 0x02000D70 RID: 3440
 [Preserve]
 public class ItemActionEntryAssemble : BaseItemActionEntry
 {
-	// Token: 0x0600681E RID: 26654 RVA: 0x00293D6C File Offset: 0x00291F6C
+	// Token: 0x06006840 RID: 26688 RVA: 0x002950FC File Offset: 0x002932FC
 	public ItemActionEntryAssemble(XUiController _controller)
 		: base(_controller, "lblContextActionModify", "ui_game_symbol_assemble", BaseItemActionEntry.GamepadShortCut.None, "crafting/craft_click_craft", "ui/ui_denied")
 	{
@@ -24,7 +24,7 @@ public class ItemActionEntryAssemble : BaseItemActionEntry
 		}
 	}
 
-	// Token: 0x0600681F RID: 26655 RVA: 0x00293DFB File Offset: 0x00291FFB
+	// Token: 0x06006841 RID: 26689 RVA: 0x0029518B File Offset: 0x0029338B
 	public override void OnDisabledActivate()
 	{
 		this.setWindowsDirty();
@@ -34,7 +34,7 @@ public class ItemActionEntryAssemble : BaseItemActionEntry
 		}
 	}
 
-	// Token: 0x06006820 RID: 26656 RVA: 0x00293E38 File Offset: 0x00292038
+	// Token: 0x06006842 RID: 26690 RVA: 0x002951C8 File Offset: 0x002933C8
 	public override void OnActivated()
 	{
 		this.setWindowsDirty();
@@ -73,7 +73,16 @@ public class ItemActionEntryAssemble : BaseItemActionEntry
 			}
 			ItemStack itemStack = xuiC_ItemStack.ItemStack.Clone();
 			itemStack = ItemActionEntryScrap.HandleRemoveAmmo(itemStack, base.ItemController.xui);
-			xuiC_ItemStack.ForceSetItemStack(itemStack);
+			Inventory inventory = ((xuiC_ItemStack.StackLocation == XUiC_ItemStack.StackLocationTypes.ToolBelt) ? base.ItemController.xui.PlayerInventory.Toolbelt : null);
+			if (inventory != null)
+			{
+				inventory.SuppressToolBeltUsageLog = true;
+			}
+			xuiC_ItemStack.ItemStack = itemStack;
+			if (inventory != null)
+			{
+				inventory.SuppressToolBeltUsageLog = false;
+			}
 			base.ItemController.xui.AssembleItem.CurrentItem = itemStack;
 			base.ItemController.xui.AssembleItem.CurrentItemStackController = xuiC_ItemStack;
 			base.ItemController.xui.AssembleItem.CurrentEquipmentStackController = null;
@@ -89,7 +98,7 @@ public class ItemActionEntryAssemble : BaseItemActionEntry
 		}
 	}
 
-	// Token: 0x06006821 RID: 26657 RVA: 0x00294010 File Offset: 0x00292210
+	// Token: 0x06006843 RID: 26691 RVA: 0x002953DC File Offset: 0x002935DC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setWindowsDirty()
 	{
@@ -98,7 +107,7 @@ public class ItemActionEntryAssemble : BaseItemActionEntry
 		((XUiWindowGroup)windowManager.GetWindow("backpack")).Controller.GetChildByType<XUiC_Backpack>().SetAllChildrenDirty();
 	}
 
-	// Token: 0x06006822 RID: 26658 RVA: 0x00294070 File Offset: 0x00292270
+	// Token: 0x06006844 RID: 26692 RVA: 0x0029543C File Offset: 0x0029363C
 	public override void RefreshEnabled()
 	{
 		this.setWindowsDirty();
@@ -145,7 +154,7 @@ public class ItemActionEntryAssemble : BaseItemActionEntry
 		base.Enabled = base.ItemController.xui.playerUI.entityPlayer.IsAimingGunPossible();
 	}
 
-	// Token: 0x04005049 RID: 20553
+	// Token: 0x0400505C RID: 20572
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool recipeUnknown;
 }

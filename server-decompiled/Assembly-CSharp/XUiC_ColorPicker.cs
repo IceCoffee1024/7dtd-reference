@@ -5,18 +5,18 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E8B RID: 3723
+// Token: 0x02000E8D RID: 3725
 [Preserve]
 public class XUiC_ColorPicker : XUiController
 {
 	// Token: 0x140000A7 RID: 167
-	// (add) Token: 0x06007237 RID: 29239 RVA: 0x002BEDB8 File Offset: 0x002BCFB8
-	// (remove) Token: 0x06007238 RID: 29240 RVA: 0x002BEDF0 File Offset: 0x002BCFF0
+	// (add) Token: 0x0600725C RID: 29276 RVA: 0x002C0378 File Offset: 0x002BE578
+	// (remove) Token: 0x0600725D RID: 29277 RVA: 0x002C03B0 File Offset: 0x002BE5B0
 	public event XUiEvent_SelectedColorChanged OnSelectedColorChanged;
 
-	// Token: 0x17000D26 RID: 3366
-	// (get) Token: 0x06007239 RID: 29241 RVA: 0x002BEE25 File Offset: 0x002BD025
-	// (set) Token: 0x0600723A RID: 29242 RVA: 0x002BEE30 File Offset: 0x002BD030
+	// Token: 0x17000D28 RID: 3368
+	// (get) Token: 0x0600725E RID: 29278 RVA: 0x002C03E5 File Offset: 0x002BE5E5
+	// (set) Token: 0x0600725F RID: 29279 RVA: 0x002C03F0 File Offset: 0x002BE5F0
 	public Color SelectedColor
 	{
 		get
@@ -39,7 +39,7 @@ public class XUiC_ColorPicker : XUiController
 		}
 	}
 
-	// Token: 0x0600723B RID: 29243 RVA: 0x002BEF0C File Offset: 0x002BD10C
+	// Token: 0x06007260 RID: 29280 RVA: 0x002C04CC File Offset: 0x002BE6CC
 	public override void Init()
 	{
 		base.Init();
@@ -87,7 +87,7 @@ public class XUiC_ColorPicker : XUiController
 		this.setupSaturationVibranceTexture();
 	}
 
-	// Token: 0x0600723C RID: 29244 RVA: 0x002BF013 File Offset: 0x002BD213
+	// Token: 0x06007261 RID: 29281 RVA: 0x002C05D3 File Offset: 0x002BE7D3
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -95,7 +95,7 @@ public class XUiC_ColorPicker : XUiController
 		this.xui.playerUI.CursorController.Locked = false;
 	}
 
-	// Token: 0x0600723D RID: 29245 RVA: 0x002BF038 File Offset: 0x002BD238
+	// Token: 0x06007262 RID: 29282 RVA: 0x002C05F8 File Offset: 0x002BE7F8
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -143,7 +143,7 @@ public class XUiC_ColorPicker : XUiController
 		}
 	}
 
-	// Token: 0x0600723E RID: 29246 RVA: 0x002BF260 File Offset: 0x002BD460
+	// Token: 0x06007263 RID: 29283 RVA: 0x002C0820 File Offset: 0x002BEA20
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void showCallouts(bool _held)
 	{
@@ -167,7 +167,7 @@ public class XUiC_ColorPicker : XUiController
 		this.showingCallouts = true;
 	}
 
-	// Token: 0x0600723F RID: 29247 RVA: 0x002BF31D File Offset: 0x002BD51D
+	// Token: 0x06007264 RID: 29284 RVA: 0x002C08DD File Offset: 0x002BEADD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void hideCallouts()
 	{
@@ -175,7 +175,7 @@ public class XUiC_ColorPicker : XUiController
 		this.showingCallouts = false;
 	}
 
-	// Token: 0x06007240 RID: 29248 RVA: 0x002BF338 File Offset: 0x002BD538
+	// Token: 0x06007265 RID: 29285 RVA: 0x002C08F8 File Offset: 0x002BEAF8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator setSatVal()
 	{
@@ -194,7 +194,7 @@ public class XUiC_ColorPicker : XUiController
 		yield break;
 	}
 
-	// Token: 0x06007241 RID: 29249 RVA: 0x002BF347 File Offset: 0x002BD547
+	// Token: 0x06007266 RID: 29286 RVA: 0x002C0907 File Offset: 0x002BEB07
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator setHue()
 	{
@@ -207,7 +207,7 @@ public class XUiC_ColorPicker : XUiController
 		yield break;
 	}
 
-	// Token: 0x06007242 RID: 29250 RVA: 0x002BF356 File Offset: 0x002BD556
+	// Token: 0x06007267 RID: 29287 RVA: 0x002C0916 File Offset: 0x002BEB16
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color getColorUnderMouse(Texture2D _tex)
 	{
@@ -216,7 +216,7 @@ public class XUiC_ColorPicker : XUiController
 		return _tex.GetPixel(0, 0);
 	}
 
-	// Token: 0x06007243 RID: 29251 RVA: 0x002BF384 File Offset: 0x002BD584
+	// Token: 0x06007268 RID: 29288 RVA: 0x002C0944 File Offset: 0x002BEB44
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setupSaturationVibranceTexture()
 	{
@@ -235,7 +235,7 @@ public class XUiC_ColorPicker : XUiController
 		this.svPicker.Texture = texture2D;
 	}
 
-	// Token: 0x06007244 RID: 29252 RVA: 0x002BF45C File Offset: 0x002BD65C
+	// Token: 0x06007269 RID: 29289 RVA: 0x002C0A1C File Offset: 0x002BEC1C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setupHueTexture()
 	{
@@ -252,75 +252,75 @@ public class XUiC_ColorPicker : XUiController
 		this.hPicker.Texture = texture2D;
 	}
 
-	// Token: 0x06007245 RID: 29253 RVA: 0x002BF51E File Offset: 0x002BD71E
+	// Token: 0x0600726A RID: 29290 RVA: 0x002C0ADE File Offset: 0x002BECDE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SvPickerC_OnDrag(XUiController _sender, EDragType _dragType, Vector2 _mousePositionDelta)
 	{
 		GameManager.Instance.StartCoroutine(this.setSatVal());
 	}
 
-	// Token: 0x06007246 RID: 29254 RVA: 0x002BF51E File Offset: 0x002BD71E
+	// Token: 0x0600726B RID: 29291 RVA: 0x002C0ADE File Offset: 0x002BECDE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SvPickerC_OnPress(XUiController _sender, int _mouseButton)
 	{
 		GameManager.Instance.StartCoroutine(this.setSatVal());
 	}
 
-	// Token: 0x06007247 RID: 29255 RVA: 0x002BF531 File Offset: 0x002BD731
+	// Token: 0x0600726C RID: 29292 RVA: 0x002C0AF1 File Offset: 0x002BECF1
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HPickerC_OnDrag(XUiController _sender, EDragType _dragType, Vector2 _mousePositionDelta)
 	{
 		GameManager.Instance.StartCoroutine(this.setHue());
 	}
 
-	// Token: 0x06007248 RID: 29256 RVA: 0x002BF531 File Offset: 0x002BD731
+	// Token: 0x0600726D RID: 29293 RVA: 0x002C0AF1 File Offset: 0x002BECF1
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HPickerC_OnPress(XUiController _sender, int _mouseButton)
 	{
 		GameManager.Instance.StartCoroutine(this.setHue());
 	}
 
-	// Token: 0x04005636 RID: 22070
+	// Token: 0x0400564B RID: 22091
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color selectedColor = Color.red;
 
-	// Token: 0x04005637 RID: 22071
+	// Token: 0x0400564C RID: 22092
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float saturation;
 
-	// Token: 0x04005638 RID: 22072
+	// Token: 0x0400564D RID: 22093
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float vibrance;
 
-	// Token: 0x04005639 RID: 22073
+	// Token: 0x0400564E RID: 22094
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float hue;
 
-	// Token: 0x0400563A RID: 22074
+	// Token: 0x0400564F RID: 22095
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isLocalDirty;
 
-	// Token: 0x0400563B RID: 22075
+	// Token: 0x04005650 RID: 22096
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Texture svPicker;
 
-	// Token: 0x0400563C RID: 22076
+	// Token: 0x04005651 RID: 22097
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Texture hPicker;
 
-	// Token: 0x0400563D RID: 22077
+	// Token: 0x04005652 RID: 22098
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite selectedColorSprite;
 
-	// Token: 0x0400563E RID: 22078
+	// Token: 0x04005653 RID: 22099
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite selectedColorSatValPointerSprite;
 
-	// Token: 0x0400563F RID: 22079
+	// Token: 0x04005654 RID: 22100
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool showingCallouts;
 
-	// Token: 0x04005640 RID: 22080
+	// Token: 0x04005655 RID: 22101
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool calloutStateHeld;
 }

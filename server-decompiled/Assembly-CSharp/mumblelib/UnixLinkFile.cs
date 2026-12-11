@@ -6,41 +6,41 @@ using UnityEngine;
 
 namespace mumblelib
 {
-	// Token: 0x020016EA RID: 5866
+	// Token: 0x020016FA RID: 5882
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public class UnixLinkFile : ILinkFile, IDisposable
 	{
-		// Token: 0x0600B7BD RID: 47037
+		// Token: 0x0600B823 RID: 47139
 		[PublicizedFrom(EAccessModifier.Private)]
 		[DllImport("libc")]
 		public static extern int shm_open([MarshalAs(UnmanagedType.LPStr)] string name, int oflag, uint mode);
 
-		// Token: 0x0600B7BE RID: 47038
+		// Token: 0x0600B824 RID: 47140
 		[PublicizedFrom(EAccessModifier.Private)]
 		[DllImport("libc")]
 		public static extern uint getuid();
 
-		// Token: 0x0600B7BF RID: 47039
+		// Token: 0x0600B825 RID: 47141
 		[PublicizedFrom(EAccessModifier.Private)]
 		[DllImport("libc")]
 		public static extern int ftruncate(int fd, long length);
 
-		// Token: 0x0600B7C0 RID: 47040
+		// Token: 0x0600B826 RID: 47142
 		[PublicizedFrom(EAccessModifier.Private)]
 		[DllImport("libc")]
 		public unsafe static extern void* mmap(void* addr, long length, int prot, int flags, int fd, long off);
 
-		// Token: 0x0600B7C1 RID: 47041
+		// Token: 0x0600B827 RID: 47143
 		[PublicizedFrom(EAccessModifier.Private)]
 		[DllImport("libc")]
 		public unsafe static extern void* munmap(void* addr, long length);
 
-		// Token: 0x0600B7C2 RID: 47042
+		// Token: 0x0600B828 RID: 47144
 		[PublicizedFrom(EAccessModifier.Private)]
 		[DllImport("libc")]
 		public static extern int close(int fd);
 
-		// Token: 0x0600B7C3 RID: 47043 RVA: 0x0043FC24 File Offset: 0x0043DE24
+		// Token: 0x0600B829 RID: 47145 RVA: 0x00442CAC File Offset: 0x00440EAC
 		public unsafe UnixLinkFile()
 		{
 			this.fd = UnixLinkFile.shm_open("/MumbleLink." + UnixLinkFile.getuid().ToString(), 66, 384U);
@@ -60,9 +60,9 @@ namespace mumblelib
 			Log.Out("[MumbleLF] MemMapped");
 		}
 
-		// Token: 0x170016FC RID: 5884
-		// (get) Token: 0x0600B7C4 RID: 47044 RVA: 0x0043FCCB File Offset: 0x0043DECB
-		// (set) Token: 0x0600B7C5 RID: 47045 RVA: 0x0043FCD8 File Offset: 0x0043DED8
+		// Token: 0x17001712 RID: 5906
+		// (get) Token: 0x0600B82A RID: 47146 RVA: 0x00442D53 File Offset: 0x00440F53
+		// (set) Token: 0x0600B82B RID: 47147 RVA: 0x00442D60 File Offset: 0x00440F60
 		public unsafe uint UIVersion
 		{
 			get
@@ -75,14 +75,14 @@ namespace mumblelib
 			}
 		}
 
-		// Token: 0x0600B7C6 RID: 47046 RVA: 0x0043FCE6 File Offset: 0x0043DEE6
+		// Token: 0x0600B82C RID: 47148 RVA: 0x00442D6E File Offset: 0x00440F6E
 		public unsafe void Tick()
 		{
 			this.ptr->uiTick += 1U;
 		}
 
-		// Token: 0x170016FD RID: 5885
-		// (set) Token: 0x0600B7C7 RID: 47047 RVA: 0x0043FCF8 File Offset: 0x0043DEF8
+		// Token: 0x17001713 RID: 5907
+		// (set) Token: 0x0600B82D RID: 47149 RVA: 0x00442D80 File Offset: 0x00440F80
 		public unsafe Vector3 AvatarPosition
 		{
 			set
@@ -91,8 +91,8 @@ namespace mumblelib
 			}
 		}
 
-		// Token: 0x170016FE RID: 5886
-		// (set) Token: 0x0600B7C8 RID: 47048 RVA: 0x0043FD11 File Offset: 0x0043DF11
+		// Token: 0x17001714 RID: 5908
+		// (set) Token: 0x0600B82E RID: 47150 RVA: 0x00442D99 File Offset: 0x00440F99
 		public unsafe Vector3 AvatarForward
 		{
 			set
@@ -101,8 +101,8 @@ namespace mumblelib
 			}
 		}
 
-		// Token: 0x170016FF RID: 5887
-		// (set) Token: 0x0600B7C9 RID: 47049 RVA: 0x0043FD2A File Offset: 0x0043DF2A
+		// Token: 0x17001715 RID: 5909
+		// (set) Token: 0x0600B82F RID: 47151 RVA: 0x00442DB2 File Offset: 0x00440FB2
 		public unsafe Vector3 AvatarTop
 		{
 			set
@@ -111,8 +111,8 @@ namespace mumblelib
 			}
 		}
 
-		// Token: 0x17001700 RID: 5888
-		// (set) Token: 0x0600B7CA RID: 47050 RVA: 0x0043FD43 File Offset: 0x0043DF43
+		// Token: 0x17001716 RID: 5910
+		// (set) Token: 0x0600B830 RID: 47152 RVA: 0x00442DCB File Offset: 0x00440FCB
 		public unsafe string Name
 		{
 			set
@@ -121,8 +121,8 @@ namespace mumblelib
 			}
 		}
 
-		// Token: 0x17001701 RID: 5889
-		// (set) Token: 0x0600B7CB RID: 47051 RVA: 0x0043FD66 File Offset: 0x0043DF66
+		// Token: 0x17001717 RID: 5911
+		// (set) Token: 0x0600B831 RID: 47153 RVA: 0x00442DEE File Offset: 0x00440FEE
 		public unsafe Vector3 CameraPosition
 		{
 			set
@@ -131,8 +131,8 @@ namespace mumblelib
 			}
 		}
 
-		// Token: 0x17001702 RID: 5890
-		// (set) Token: 0x0600B7CC RID: 47052 RVA: 0x0043FD7F File Offset: 0x0043DF7F
+		// Token: 0x17001718 RID: 5912
+		// (set) Token: 0x0600B832 RID: 47154 RVA: 0x00442E07 File Offset: 0x00441007
 		public unsafe Vector3 CameraForward
 		{
 			set
@@ -141,8 +141,8 @@ namespace mumblelib
 			}
 		}
 
-		// Token: 0x17001703 RID: 5891
-		// (set) Token: 0x0600B7CD RID: 47053 RVA: 0x0043FD98 File Offset: 0x0043DF98
+		// Token: 0x17001719 RID: 5913
+		// (set) Token: 0x0600B833 RID: 47155 RVA: 0x00442E20 File Offset: 0x00441020
 		public unsafe Vector3 CameraTop
 		{
 			set
@@ -151,8 +151,8 @@ namespace mumblelib
 			}
 		}
 
-		// Token: 0x17001704 RID: 5892
-		// (set) Token: 0x0600B7CE RID: 47054 RVA: 0x0043FDB1 File Offset: 0x0043DFB1
+		// Token: 0x1700171A RID: 5914
+		// (set) Token: 0x0600B834 RID: 47156 RVA: 0x00442E39 File Offset: 0x00441039
 		public unsafe string Identity
 		{
 			set
@@ -161,8 +161,8 @@ namespace mumblelib
 			}
 		}
 
-		// Token: 0x17001705 RID: 5893
-		// (set) Token: 0x0600B7CF RID: 47055 RVA: 0x0043FDD4 File Offset: 0x0043DFD4
+		// Token: 0x1700171B RID: 5915
+		// (set) Token: 0x0600B835 RID: 47157 RVA: 0x00442E5C File Offset: 0x0044105C
 		public unsafe string Context
 		{
 			set
@@ -171,8 +171,8 @@ namespace mumblelib
 			}
 		}
 
-		// Token: 0x17001706 RID: 5894
-		// (set) Token: 0x0600B7D0 RID: 47056 RVA: 0x0043FDF9 File Offset: 0x0043DFF9
+		// Token: 0x1700171C RID: 5916
+		// (set) Token: 0x0600B836 RID: 47158 RVA: 0x00442E81 File Offset: 0x00441081
 		public unsafe string Description
 		{
 			set
@@ -181,7 +181,7 @@ namespace mumblelib
 			}
 		}
 
-		// Token: 0x0600B7D1 RID: 47057 RVA: 0x0043FE1C File Offset: 0x0043E01C
+		// Token: 0x0600B837 RID: 47159 RVA: 0x00442EA4 File Offset: 0x004410A4
 		public unsafe void Dispose()
 		{
 			if (!this.disposed)
@@ -192,227 +192,227 @@ namespace mumblelib
 			}
 		}
 
-		// Token: 0x0600B7D2 RID: 47058 RVA: 0x0043FE4C File Offset: 0x0043E04C
+		// Token: 0x0600B838 RID: 47160 RVA: 0x00442ED4 File Offset: 0x004410D4
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public ~UnixLinkFile()
 		{
 			this.Dispose();
 		}
 
-		// Token: 0x04008942 RID: 35138
+		// Token: 0x040089A4 RID: 35236
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int O_RDONLY = 0;
 
-		// Token: 0x04008943 RID: 35139
+		// Token: 0x040089A5 RID: 35237
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int O_WRONLY = 1;
 
-		// Token: 0x04008944 RID: 35140
+		// Token: 0x040089A6 RID: 35238
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int O_RDWR = 2;
 
-		// Token: 0x04008945 RID: 35141
+		// Token: 0x040089A7 RID: 35239
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int O_CREAT = 64;
 
-		// Token: 0x04008946 RID: 35142
+		// Token: 0x040089A8 RID: 35240
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int O_EXCL = 128;
 
-		// Token: 0x04008947 RID: 35143
+		// Token: 0x040089A9 RID: 35241
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int O_TRUNC = 512;
 
-		// Token: 0x04008948 RID: 35144
+		// Token: 0x040089AA RID: 35242
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int PROT_READ = 1;
 
-		// Token: 0x04008949 RID: 35145
+		// Token: 0x040089AB RID: 35243
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int PROT_WRITE = 2;
 
-		// Token: 0x0400894A RID: 35146
+		// Token: 0x040089AC RID: 35244
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int PROT_EXEC = 4;
 
-		// Token: 0x0400894B RID: 35147
+		// Token: 0x040089AD RID: 35245
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int PROT_NONE = 0;
 
-		// Token: 0x0400894C RID: 35148
+		// Token: 0x040089AE RID: 35246
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int MAP_SHARED = 1;
 
-		// Token: 0x0400894D RID: 35149
+		// Token: 0x040089AF RID: 35247
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int MAP_PRIVATE = 2;
 
-		// Token: 0x0400894E RID: 35150
+		// Token: 0x040089B0 RID: 35248
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int MAP_SHARED_VALIDATE = 3;
 
-		// Token: 0x0400894F RID: 35151
+		// Token: 0x040089B1 RID: 35249
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool disposed;
 
-		// Token: 0x04008950 RID: 35152
+		// Token: 0x040089B2 RID: 35250
 		[PublicizedFrom(EAccessModifier.Private)]
 		public unsafe readonly UnixLinkFile.LinuxLinkMemory* ptr;
 
-		// Token: 0x04008951 RID: 35153
+		// Token: 0x040089B3 RID: 35251
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly int fd;
 
-		// Token: 0x020016EB RID: 5867
+		// Token: 0x020016FB RID: 5883
 		[PublicizedFrom(EAccessModifier.Private)]
 		public struct LinuxLinkMemory
 		{
-			// Token: 0x04008952 RID: 35154
+			// Token: 0x040089B4 RID: 35252
 			public uint uiVersion;
 
-			// Token: 0x04008953 RID: 35155
+			// Token: 0x040089B5 RID: 35253
 			public uint uiTick;
 
-			// Token: 0x04008954 RID: 35156
+			// Token: 0x040089B6 RID: 35254
 			[FixedBuffer(typeof(float), 3)]
 			public UnixLinkFile.LinuxLinkMemory.<fAvatarPosition>e__FixedBuffer fAvatarPosition;
 
-			// Token: 0x04008955 RID: 35157
+			// Token: 0x040089B7 RID: 35255
 			[FixedBuffer(typeof(float), 3)]
 			public UnixLinkFile.LinuxLinkMemory.<fAvatarFront>e__FixedBuffer fAvatarFront;
 
-			// Token: 0x04008956 RID: 35158
+			// Token: 0x040089B8 RID: 35256
 			[FixedBuffer(typeof(float), 3)]
 			public UnixLinkFile.LinuxLinkMemory.<fAvatarTop>e__FixedBuffer fAvatarTop;
 
-			// Token: 0x04008957 RID: 35159
+			// Token: 0x040089B9 RID: 35257
 			[FixedBuffer(typeof(uint), 256)]
 			public UnixLinkFile.LinuxLinkMemory.<name>e__FixedBuffer name;
 
-			// Token: 0x04008958 RID: 35160
+			// Token: 0x040089BA RID: 35258
 			[FixedBuffer(typeof(float), 3)]
 			public UnixLinkFile.LinuxLinkMemory.<fCameraPosition>e__FixedBuffer fCameraPosition;
 
-			// Token: 0x04008959 RID: 35161
+			// Token: 0x040089BB RID: 35259
 			[FixedBuffer(typeof(float), 3)]
 			public UnixLinkFile.LinuxLinkMemory.<fCameraFront>e__FixedBuffer fCameraFront;
 
-			// Token: 0x0400895A RID: 35162
+			// Token: 0x040089BC RID: 35260
 			[FixedBuffer(typeof(float), 3)]
 			public UnixLinkFile.LinuxLinkMemory.<fCameraTop>e__FixedBuffer fCameraTop;
 
-			// Token: 0x0400895B RID: 35163
+			// Token: 0x040089BD RID: 35261
 			[FixedBuffer(typeof(uint), 256)]
 			public UnixLinkFile.LinuxLinkMemory.<identity>e__FixedBuffer identity;
 
-			// Token: 0x0400895C RID: 35164
+			// Token: 0x040089BE RID: 35262
 			public uint context_len;
 
-			// Token: 0x0400895D RID: 35165
+			// Token: 0x040089BF RID: 35263
 			[FixedBuffer(typeof(byte), 256)]
 			public UnixLinkFile.LinuxLinkMemory.<context>e__FixedBuffer context;
 
-			// Token: 0x0400895E RID: 35166
+			// Token: 0x040089C0 RID: 35264
 			[FixedBuffer(typeof(uint), 2048)]
 			public UnixLinkFile.LinuxLinkMemory.<description>e__FixedBuffer description;
 
-			// Token: 0x020016EC RID: 5868
+			// Token: 0x020016FC RID: 5884
 			[CompilerGenerated]
 			[UnsafeValueType]
 			[StructLayout(LayoutKind.Sequential, Size = 256)]
 			public struct <context>e__FixedBuffer
 			{
-				// Token: 0x0400895F RID: 35167
+				// Token: 0x040089C1 RID: 35265
 				public byte FixedElementField;
 			}
 
-			// Token: 0x020016ED RID: 5869
+			// Token: 0x020016FD RID: 5885
 			[CompilerGenerated]
 			[UnsafeValueType]
 			[StructLayout(LayoutKind.Sequential, Size = 8192)]
 			public struct <description>e__FixedBuffer
 			{
-				// Token: 0x04008960 RID: 35168
+				// Token: 0x040089C2 RID: 35266
 				public uint FixedElementField;
 			}
 
-			// Token: 0x020016EE RID: 5870
+			// Token: 0x020016FE RID: 5886
 			[CompilerGenerated]
 			[UnsafeValueType]
 			[StructLayout(LayoutKind.Sequential, Size = 12)]
 			public struct <fAvatarFront>e__FixedBuffer
 			{
-				// Token: 0x04008961 RID: 35169
+				// Token: 0x040089C3 RID: 35267
 				public float FixedElementField;
 			}
 
-			// Token: 0x020016EF RID: 5871
+			// Token: 0x020016FF RID: 5887
 			[CompilerGenerated]
 			[UnsafeValueType]
 			[StructLayout(LayoutKind.Sequential, Size = 12)]
 			public struct <fAvatarPosition>e__FixedBuffer
 			{
-				// Token: 0x04008962 RID: 35170
+				// Token: 0x040089C4 RID: 35268
 				public float FixedElementField;
 			}
 
-			// Token: 0x020016F0 RID: 5872
+			// Token: 0x02001700 RID: 5888
 			[CompilerGenerated]
 			[UnsafeValueType]
 			[StructLayout(LayoutKind.Sequential, Size = 12)]
 			public struct <fAvatarTop>e__FixedBuffer
 			{
-				// Token: 0x04008963 RID: 35171
+				// Token: 0x040089C5 RID: 35269
 				public float FixedElementField;
 			}
 
-			// Token: 0x020016F1 RID: 5873
+			// Token: 0x02001701 RID: 5889
 			[CompilerGenerated]
 			[UnsafeValueType]
 			[StructLayout(LayoutKind.Sequential, Size = 12)]
 			public struct <fCameraFront>e__FixedBuffer
 			{
-				// Token: 0x04008964 RID: 35172
+				// Token: 0x040089C6 RID: 35270
 				public float FixedElementField;
 			}
 
-			// Token: 0x020016F2 RID: 5874
+			// Token: 0x02001702 RID: 5890
 			[CompilerGenerated]
 			[UnsafeValueType]
 			[StructLayout(LayoutKind.Sequential, Size = 12)]
 			public struct <fCameraPosition>e__FixedBuffer
 			{
-				// Token: 0x04008965 RID: 35173
+				// Token: 0x040089C7 RID: 35271
 				public float FixedElementField;
 			}
 
-			// Token: 0x020016F3 RID: 5875
+			// Token: 0x02001703 RID: 5891
 			[CompilerGenerated]
 			[UnsafeValueType]
 			[StructLayout(LayoutKind.Sequential, Size = 12)]
 			public struct <fCameraTop>e__FixedBuffer
 			{
-				// Token: 0x04008966 RID: 35174
+				// Token: 0x040089C8 RID: 35272
 				public float FixedElementField;
 			}
 
-			// Token: 0x020016F4 RID: 5876
+			// Token: 0x02001704 RID: 5892
 			[CompilerGenerated]
 			[UnsafeValueType]
 			[StructLayout(LayoutKind.Sequential, Size = 1024)]
 			public struct <identity>e__FixedBuffer
 			{
-				// Token: 0x04008967 RID: 35175
+				// Token: 0x040089C9 RID: 35273
 				public uint FixedElementField;
 			}
 
-			// Token: 0x020016F5 RID: 5877
+			// Token: 0x02001705 RID: 5893
 			[CompilerGenerated]
 			[UnsafeValueType]
 			[StructLayout(LayoutKind.Sequential, Size = 1024)]
 			public struct <name>e__FixedBuffer
 			{
-				// Token: 0x04008968 RID: 35176
+				// Token: 0x040089CA RID: 35274
 				public uint FixedElementField;
 			}
 		}

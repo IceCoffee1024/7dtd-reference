@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F18 RID: 3864
+// Token: 0x02000F1A RID: 3866
 [Preserve]
 public class XUiC_CompanionEntryList : XUiController
 {
-	// Token: 0x0600787B RID: 30843 RVA: 0x002DAB2C File Offset: 0x002D8D2C
+	// Token: 0x060078A0 RID: 30880 RVA: 0x002DC208 File Offset: 0x002DA408
 	public override void Init()
 	{
 		base.Init();
@@ -20,7 +20,7 @@ public class XUiC_CompanionEntryList : XUiController
 		this.yOffset = (float)this.viewComponent.Position.y;
 	}
 
-	// Token: 0x0600787C RID: 30844 RVA: 0x002DAB84 File Offset: 0x002D8D84
+	// Token: 0x060078A1 RID: 30881 RVA: 0x002DC260 File Offset: 0x002DA460
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -39,7 +39,7 @@ public class XUiC_CompanionEntryList : XUiController
 		}
 	}
 
-	// Token: 0x0600787D RID: 30845 RVA: 0x002DAC58 File Offset: 0x002D8E58
+	// Token: 0x060078A2 RID: 30882 RVA: 0x002DC334 File Offset: 0x002DA534
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -57,21 +57,21 @@ public class XUiC_CompanionEntryList : XUiController
 		}
 	}
 
-	// Token: 0x0600787E RID: 30846 RVA: 0x002DAD26 File Offset: 0x002D8F26
+	// Token: 0x060078A3 RID: 30883 RVA: 0x002DC402 File Offset: 0x002DA602
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Party_Changed(Party _affectedParty, EntityPlayer _player)
 	{
 		this.RefreshPartyList();
 	}
 
-	// Token: 0x0600787F RID: 30847 RVA: 0x002DAD26 File Offset: 0x002D8F26
+	// Token: 0x060078A4 RID: 30884 RVA: 0x002DC402 File Offset: 0x002DA602
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Party_PartyMemberChanged(EntityPlayer player)
 	{
 		this.RefreshPartyList();
 	}
 
-	// Token: 0x06007880 RID: 30848 RVA: 0x002DAD30 File Offset: 0x002D8F30
+	// Token: 0x060078A5 RID: 30885 RVA: 0x002DC40C File Offset: 0x002DA60C
 	public void RefreshPartyList()
 	{
 		int i = 0;
@@ -112,11 +112,11 @@ public class XUiC_CompanionEntryList : XUiController
 		}
 	}
 
-	// Token: 0x04005966 RID: 22886
+	// Token: 0x0400597B RID: 22907
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<XUiC_CompanionEntry> entryList = new List<XUiC_CompanionEntry>();
 
-	// Token: 0x04005967 RID: 22887
+	// Token: 0x0400597C RID: 22908
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float yOffset;
 }

@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A1B RID: 6683
+	// Token: 0x02001A2D RID: 6701
 	[Preserve]
 	public class ActionSetStorm : BaseAction
 	{
-		// Token: 0x0600CBF5 RID: 52213 RVA: 0x004A7650 File Offset: 0x004A5850
+		// Token: 0x0600CC65 RID: 52325 RVA: 0x004AA988 File Offset: 0x004A8B88
 		public override BaseAction.ActionCompleteStates OnPerformAction()
 		{
 			float floatValue = GameEventManager.GetFloatValue(base.Owner.Target as EntityAlive, this.timeText, 1f);
@@ -16,14 +16,14 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CBF6 RID: 52214 RVA: 0x004A769C File Offset: 0x004A589C
+		// Token: 0x0600CC66 RID: 52326 RVA: 0x004AA9D4 File Offset: 0x004A8BD4
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
 			properties.ParseString(ActionSetStorm.PropTime, ref this.timeText);
 		}
 
-		// Token: 0x0600CBF7 RID: 52215 RVA: 0x004A76B6 File Offset: 0x004A58B6
+		// Token: 0x0600CC67 RID: 52327 RVA: 0x004AA9EE File Offset: 0x004A8BEE
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -33,11 +33,11 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009A87 RID: 39559
+		// Token: 0x04009AF2 RID: 39666
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string timeText;
 
-		// Token: 0x04009A88 RID: 39560
+		// Token: 0x04009AF3 RID: 39667
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropTime = "hours";
 	}

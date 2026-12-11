@@ -15,11 +15,11 @@ using UnityEngine;
 
 namespace Twitch
 {
-	// Token: 0x020018A5 RID: 6309
+	// Token: 0x020018B5 RID: 6325
 	public class TwitchManager
 	{
-		// Token: 0x1700186A RID: 6250
-		// (get) Token: 0x0600C207 RID: 49671 RVA: 0x00472C63 File Offset: 0x00470E63
+		// Token: 0x17001880 RID: 6272
+		// (get) Token: 0x0600C26D RID: 49773 RVA: 0x00475D73 File Offset: 0x00473F73
 		public static TwitchManager Current
 		{
 			get
@@ -32,8 +32,8 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x1700186B RID: 6251
-		// (get) Token: 0x0600C208 RID: 49672 RVA: 0x00472C7B File Offset: 0x00470E7B
+		// Token: 0x17001881 RID: 6273
+		// (get) Token: 0x0600C26E RID: 49774 RVA: 0x00475D8B File Offset: 0x00473F8B
 		public static bool HasInstance
 		{
 			get
@@ -42,7 +42,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C209 RID: 49673 RVA: 0x00472C88 File Offset: 0x00470E88
+		// Token: 0x0600C26F RID: 49775 RVA: 0x00475D98 File Offset: 0x00473F98
 		[PublicizedFrom(EAccessModifier.Private)]
 		public TwitchManager()
 		{
@@ -52,7 +52,7 @@ namespace Twitch
 			this.UseProgression = true;
 		}
 
-		// Token: 0x0600C20A RID: 49674 RVA: 0x00472F61 File Offset: 0x00471161
+		// Token: 0x0600C270 RID: 49776 RVA: 0x00476071 File Offset: 0x00474271
 		public void Cleanup()
 		{
 			this.Disconnect();
@@ -63,19 +63,19 @@ namespace Twitch
 			TwitchManager.instance = null;
 		}
 
-		// Token: 0x1700186C RID: 6252
-		// (get) Token: 0x0600C20B RID: 49675 RVA: 0x00472F8A File Offset: 0x0047118A
-		// (set) Token: 0x0600C20C RID: 49676 RVA: 0x00472F92 File Offset: 0x00471192
+		// Token: 0x17001882 RID: 6274
+		// (get) Token: 0x0600C271 RID: 49777 RVA: 0x0047609A File Offset: 0x0047429A
+		// (set) Token: 0x0600C272 RID: 49778 RVA: 0x004760A2 File Offset: 0x004742A2
 		public byte CurrentFileVersion { get; set; }
 
-		// Token: 0x1700186D RID: 6253
-		// (get) Token: 0x0600C20D RID: 49677 RVA: 0x00472F9B File Offset: 0x0047119B
-		// (set) Token: 0x0600C20E RID: 49678 RVA: 0x00472FA3 File Offset: 0x004711A3
+		// Token: 0x17001883 RID: 6275
+		// (get) Token: 0x0600C273 RID: 49779 RVA: 0x004760AB File Offset: 0x004742AB
+		// (set) Token: 0x0600C274 RID: 49780 RVA: 0x004760B3 File Offset: 0x004742B3
 		public byte CurrentMainFileVersion { get; set; }
 
-		// Token: 0x1700186E RID: 6254
-		// (get) Token: 0x0600C20F RID: 49679 RVA: 0x00472FAC File Offset: 0x004711AC
-		// (set) Token: 0x0600C210 RID: 49680 RVA: 0x00472FB4 File Offset: 0x004711B4
+		// Token: 0x17001884 RID: 6276
+		// (get) Token: 0x0600C275 RID: 49781 RVA: 0x004760BC File Offset: 0x004742BC
+		// (set) Token: 0x0600C276 RID: 49782 RVA: 0x004760C4 File Offset: 0x004742C4
 		public bool OverrideProgession
 		{
 			get
@@ -95,26 +95,26 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x1700186F RID: 6255
-		// (get) Token: 0x0600C211 RID: 49681 RVA: 0x00472FD6 File Offset: 0x004711D6
-		// (set) Token: 0x0600C212 RID: 49682 RVA: 0x00472FDE File Offset: 0x004711DE
+		// Token: 0x17001885 RID: 6277
+		// (get) Token: 0x0600C277 RID: 49783 RVA: 0x004760E6 File Offset: 0x004742E6
+		// (set) Token: 0x0600C278 RID: 49784 RVA: 0x004760EE File Offset: 0x004742EE
 		public bool UseProgression
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x17001870 RID: 6256
-		// (get) Token: 0x0600C213 RID: 49683 RVA: 0x00472FE7 File Offset: 0x004711E7
-		// (set) Token: 0x0600C214 RID: 49684 RVA: 0x00472FEF File Offset: 0x004711EF
+		// Token: 0x17001886 RID: 6278
+		// (get) Token: 0x0600C279 RID: 49785 RVA: 0x004760F7 File Offset: 0x004742F7
+		// (set) Token: 0x0600C27A RID: 49786 RVA: 0x004760FF File Offset: 0x004742FF
 		public int HighestGameStage
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x17001871 RID: 6257
-		// (get) Token: 0x0600C215 RID: 49685 RVA: 0x00472FF8 File Offset: 0x004711F8
+		// Token: 0x17001887 RID: 6279
+		// (get) Token: 0x0600C27B RID: 49787 RVA: 0x00476108 File Offset: 0x00474308
 		public static bool BossHordeActive
 		{
 			get
@@ -123,9 +123,9 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x17001872 RID: 6258
-		// (get) Token: 0x0600C216 RID: 49686 RVA: 0x0047300D File Offset: 0x0047120D
-		// (set) Token: 0x0600C217 RID: 49687 RVA: 0x00473015 File Offset: 0x00471215
+		// Token: 0x17001888 RID: 6280
+		// (get) Token: 0x0600C27C RID: 49788 RVA: 0x0047611D File Offset: 0x0047431D
+		// (set) Token: 0x0600C27D RID: 49789 RVA: 0x00476125 File Offset: 0x00474325
 		public TwitchManager.IntegrationSettings IntegrationSetting
 		{
 			get
@@ -142,9 +142,9 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x17001873 RID: 6259
-		// (get) Token: 0x0600C218 RID: 49688 RVA: 0x0047302D File Offset: 0x0047122D
-		// (set) Token: 0x0600C219 RID: 49689 RVA: 0x00473035 File Offset: 0x00471235
+		// Token: 0x17001889 RID: 6281
+		// (get) Token: 0x0600C27E RID: 49790 RVA: 0x0047613D File Offset: 0x0047433D
+		// (set) Token: 0x0600C27F RID: 49791 RVA: 0x00476145 File Offset: 0x00474345
 		public float ActionCooldownModifier
 		{
 			get
@@ -161,8 +161,8 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x17001874 RID: 6260
-		// (get) Token: 0x0600C21A RID: 49690 RVA: 0x0047304E File Offset: 0x0047124E
+		// Token: 0x1700188A RID: 6282
+		// (get) Token: 0x0600C280 RID: 49792 RVA: 0x0047615E File Offset: 0x0047435E
 		public bool AllowActions
 		{
 			get
@@ -171,8 +171,8 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x17001875 RID: 6261
-		// (get) Token: 0x0600C21B RID: 49691 RVA: 0x0047305E File Offset: 0x0047125E
+		// Token: 0x1700188B RID: 6283
+		// (get) Token: 0x0600C281 RID: 49793 RVA: 0x0047616E File Offset: 0x0047436E
 		public bool AllowEvents
 		{
 			get
@@ -181,8 +181,8 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x17001876 RID: 6262
-		// (get) Token: 0x0600C21C RID: 49692 RVA: 0x0047306E File Offset: 0x0047126E
+		// Token: 0x1700188C RID: 6284
+		// (get) Token: 0x0600C282 RID: 49794 RVA: 0x0047617E File Offset: 0x0047437E
 		public bool OnCooldown
 		{
 			get
@@ -191,9 +191,9 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x17001877 RID: 6263
-		// (get) Token: 0x0600C21D RID: 49693 RVA: 0x0047308D File Offset: 0x0047128D
-		// (set) Token: 0x0600C21E RID: 49694 RVA: 0x00473095 File Offset: 0x00471295
+		// Token: 0x1700188D RID: 6285
+		// (get) Token: 0x0600C283 RID: 49795 RVA: 0x0047619D File Offset: 0x0047439D
+		// (set) Token: 0x0600C284 RID: 49796 RVA: 0x004761A5 File Offset: 0x004743A5
 		public float BitPriceMultiplier
 		{
 			get
@@ -210,27 +210,27 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x17001878 RID: 6264
-		// (get) Token: 0x0600C21F RID: 49695 RVA: 0x004730AD File Offset: 0x004712AD
-		// (set) Token: 0x0600C220 RID: 49696 RVA: 0x004730B5 File Offset: 0x004712B5
+		// Token: 0x1700188E RID: 6286
+		// (get) Token: 0x0600C285 RID: 49797 RVA: 0x004761BD File Offset: 0x004743BD
+		// (set) Token: 0x0600C286 RID: 49798 RVA: 0x004761C5 File Offset: 0x004743C5
 		public TwitchVotingManager VotingManager
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x17001879 RID: 6265
-		// (get) Token: 0x0600C221 RID: 49697 RVA: 0x004730BE File Offset: 0x004712BE
-		// (set) Token: 0x0600C222 RID: 49698 RVA: 0x004730C6 File Offset: 0x004712C6
+		// Token: 0x1700188F RID: 6287
+		// (get) Token: 0x0600C287 RID: 49799 RVA: 0x004761CE File Offset: 0x004743CE
+		// (set) Token: 0x0600C288 RID: 49800 RVA: 0x004761D6 File Offset: 0x004743D6
 		public TwitchViewerData ViewerData
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x1700187A RID: 6266
-		// (get) Token: 0x0600C223 RID: 49699 RVA: 0x004730CF File Offset: 0x004712CF
-		// (set) Token: 0x0600C224 RID: 49700 RVA: 0x004730D7 File Offset: 0x004712D7
+		// Token: 0x17001890 RID: 6288
+		// (get) Token: 0x0600C289 RID: 49801 RVA: 0x004761DF File Offset: 0x004743DF
+		// (set) Token: 0x0600C28A RID: 49802 RVA: 0x004761E7 File Offset: 0x004743E7
 		public string BroadcasterType
 		{
 			get
@@ -248,9 +248,9 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x1700187B RID: 6267
-		// (get) Token: 0x0600C225 RID: 49701 RVA: 0x004730FA File Offset: 0x004712FA
-		// (set) Token: 0x0600C226 RID: 49702 RVA: 0x00473104 File Offset: 0x00471304
+		// Token: 0x17001891 RID: 6289
+		// (get) Token: 0x0600C28B RID: 49803 RVA: 0x0047620A File Offset: 0x0047440A
+		// (set) Token: 0x0600C28C RID: 49804 RVA: 0x00476214 File Offset: 0x00474414
 		public TwitchManager.InitStates InitState
 		{
 			get
@@ -272,8 +272,8 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x1700187C RID: 6268
-		// (get) Token: 0x0600C227 RID: 49703 RVA: 0x00473144 File Offset: 0x00471344
+		// Token: 0x17001892 RID: 6290
+		// (get) Token: 0x0600C28D RID: 49805 RVA: 0x00476254 File Offset: 0x00474454
 		public string StateText
 		{
 			get
@@ -300,8 +300,8 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x1700187D RID: 6269
-		// (get) Token: 0x0600C228 RID: 49704 RVA: 0x004731EF File Offset: 0x004713EF
+		// Token: 0x17001893 RID: 6291
+		// (get) Token: 0x0600C28E RID: 49806 RVA: 0x004762FF File Offset: 0x004744FF
 		public bool IsReady
 		{
 			get
@@ -310,8 +310,8 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x1700187E RID: 6270
-		// (get) Token: 0x0600C229 RID: 49705 RVA: 0x004731FA File Offset: 0x004713FA
+		// Token: 0x17001894 RID: 6292
+		// (get) Token: 0x0600C28F RID: 49807 RVA: 0x0047630A File Offset: 0x0047450A
 		public bool IsVoting
 		{
 			get
@@ -320,8 +320,8 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x1700187F RID: 6271
-		// (get) Token: 0x0600C22A RID: 49706 RVA: 0x00473212 File Offset: 0x00471412
+		// Token: 0x17001895 RID: 6293
+		// (get) Token: 0x0600C290 RID: 49808 RVA: 0x00476322 File Offset: 0x00474522
 		public bool IsBossHordeActive
 		{
 			get
@@ -330,8 +330,8 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x17001880 RID: 6272
-		// (get) Token: 0x0600C22B RID: 49707 RVA: 0x0047323D File Offset: 0x0047143D
+		// Token: 0x17001896 RID: 6294
+		// (get) Token: 0x0600C291 RID: 49809 RVA: 0x0047634D File Offset: 0x0047454D
 		public bool ReadyForVote
 		{
 			get
@@ -340,9 +340,9 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x17001881 RID: 6273
-		// (get) Token: 0x0600C22C RID: 49708 RVA: 0x0047324D File Offset: 0x0047144D
-		// (set) Token: 0x0600C22D RID: 49709 RVA: 0x00473255 File Offset: 0x00471455
+		// Token: 0x17001897 RID: 6295
+		// (get) Token: 0x0600C292 RID: 49810 RVA: 0x0047635D File Offset: 0x0047455D
+		// (set) Token: 0x0600C293 RID: 49811 RVA: 0x00476365 File Offset: 0x00474565
 		public bool IsSafe
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
@@ -350,32 +350,32 @@ namespace Twitch
 		}
 
 		// Token: 0x1400010D RID: 269
-		// (add) Token: 0x0600C22E RID: 49710 RVA: 0x00473260 File Offset: 0x00471460
-		// (remove) Token: 0x0600C22F RID: 49711 RVA: 0x00473298 File Offset: 0x00471498
+		// (add) Token: 0x0600C294 RID: 49812 RVA: 0x00476370 File Offset: 0x00474570
+		// (remove) Token: 0x0600C295 RID: 49813 RVA: 0x004763A8 File Offset: 0x004745A8
 		public event OnTwitchConnectionStateChange ConnectionStateChanged;
 
 		// Token: 0x1400010E RID: 270
-		// (add) Token: 0x0600C230 RID: 49712 RVA: 0x004732D0 File Offset: 0x004714D0
-		// (remove) Token: 0x0600C231 RID: 49713 RVA: 0x00473308 File Offset: 0x00471508
+		// (add) Token: 0x0600C296 RID: 49814 RVA: 0x004763E0 File Offset: 0x004745E0
+		// (remove) Token: 0x0600C297 RID: 49815 RVA: 0x00476418 File Offset: 0x00474618
 		public event OnCommandsChanged CommandsChanged;
 
 		// Token: 0x1400010F RID: 271
-		// (add) Token: 0x0600C232 RID: 49714 RVA: 0x00473340 File Offset: 0x00471540
-		// (remove) Token: 0x0600C233 RID: 49715 RVA: 0x00473378 File Offset: 0x00471578
+		// (add) Token: 0x0600C298 RID: 49816 RVA: 0x00476450 File Offset: 0x00474650
+		// (remove) Token: 0x0600C299 RID: 49817 RVA: 0x00476488 File Offset: 0x00474688
 		public event OnHistoryAdded ActionHistoryAdded;
 
 		// Token: 0x14000110 RID: 272
-		// (add) Token: 0x0600C234 RID: 49716 RVA: 0x004733B0 File Offset: 0x004715B0
-		// (remove) Token: 0x0600C235 RID: 49717 RVA: 0x004733E8 File Offset: 0x004715E8
+		// (add) Token: 0x0600C29A RID: 49818 RVA: 0x004764C0 File Offset: 0x004746C0
+		// (remove) Token: 0x0600C29B RID: 49819 RVA: 0x004764F8 File Offset: 0x004746F8
 		public event OnHistoryAdded VoteHistoryAdded;
 
 		// Token: 0x14000111 RID: 273
-		// (add) Token: 0x0600C236 RID: 49718 RVA: 0x00473420 File Offset: 0x00471620
-		// (remove) Token: 0x0600C237 RID: 49719 RVA: 0x00473458 File Offset: 0x00471658
+		// (add) Token: 0x0600C29C RID: 49820 RVA: 0x00476530 File Offset: 0x00474730
+		// (remove) Token: 0x0600C29D RID: 49821 RVA: 0x00476568 File Offset: 0x00474768
 		public event OnHistoryAdded EventHistoryAdded;
 
-		// Token: 0x17001882 RID: 6274
-		// (get) Token: 0x0600C238 RID: 49720 RVA: 0x0047348D File Offset: 0x0047168D
+		// Token: 0x17001898 RID: 6296
+		// (get) Token: 0x0600C29E RID: 49822 RVA: 0x0047659D File Offset: 0x0047479D
 		public bool HasCustomEvents
 		{
 			get
@@ -384,7 +384,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C239 RID: 49721 RVA: 0x004734A0 File Offset: 0x004716A0
+		// Token: 0x0600C29F RID: 49823 RVA: 0x004765B0 File Offset: 0x004747B0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void SetupLocalization()
 		{
@@ -443,7 +443,7 @@ namespace Twitch
 			TwitchManager.LeaderboardStats.SetupLocalization();
 		}
 
-		// Token: 0x0600C23A RID: 49722 RVA: 0x00473854 File Offset: 0x00471A54
+		// Token: 0x0600C2A0 RID: 49824 RVA: 0x00476964 File Offset: 0x00474B64
 		public void SetupClient(string twitchChannel, string password)
 		{
 			this.ircClient = new TwitchIRCClient("irc.twitch.tv", 6667, twitchChannel, password);
@@ -453,7 +453,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C23B RID: 49723 RVA: 0x004738AC File Offset: 0x00471AAC
+		// Token: 0x0600C2A1 RID: 49825 RVA: 0x004769BC File Offset: 0x00474BBC
 		public void IntegrationTypeChanged()
 		{
 			if (this.IsReady && this.extensionManager == null)
@@ -463,7 +463,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C23C RID: 49724 RVA: 0x004738D4 File Offset: 0x00471AD4
+		// Token: 0x0600C2A2 RID: 49826 RVA: 0x004769E4 File Offset: 0x00474BE4
 		public void CleanupData()
 		{
 			BaseTwitchCommand.ClearCommandPermissionOverrides();
@@ -478,7 +478,7 @@ namespace Twitch
 			this.CleanupEventData();
 		}
 
-		// Token: 0x0600C23D RID: 49725 RVA: 0x0047393C File Offset: 0x00471B3C
+		// Token: 0x0600C2A3 RID: 49827 RVA: 0x00476A4C File Offset: 0x00474C4C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void RemoveChannelPointRedeems()
 		{
@@ -488,7 +488,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C23E RID: 49726 RVA: 0x00473952 File Offset: 0x00471B52
+		// Token: 0x0600C2A4 RID: 49828 RVA: 0x00476A62 File Offset: 0x00474C62
 		public void CleanupEventData()
 		{
 			this.RemoveChannelPointRedeems();
@@ -496,7 +496,7 @@ namespace Twitch
 			this.EventPresets.Clear();
 		}
 
-		// Token: 0x0600C23F RID: 49727 RVA: 0x0047396C File Offset: 0x00471B6C
+		// Token: 0x0600C2A5 RID: 49829 RVA: 0x00476A7C File Offset: 0x00474C7C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Disconnect()
 		{
@@ -524,7 +524,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C240 RID: 49728 RVA: 0x00473A36 File Offset: 0x00471C36
+		// Token: 0x0600C2A6 RID: 49830 RVA: 0x00476B46 File Offset: 0x00474D46
 		public void AddRandomGroup(string name, int randomCount)
 		{
 			if (!this.randomGroups.ContainsKey(name))
@@ -537,7 +537,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C241 RID: 49729 RVA: 0x00473A68 File Offset: 0x00471C68
+		// Token: 0x0600C2A7 RID: 49831 RVA: 0x00476B78 File Offset: 0x00474D78
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void ResetDailyCommands(int currentDay, int lastGameStage = -1)
 		{
@@ -604,7 +604,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C242 RID: 49730 RVA: 0x00473CA8 File Offset: 0x00471EA8
+		// Token: 0x0600C2A8 RID: 49832 RVA: 0x00476DB8 File Offset: 0x00474FB8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void SetupTwitchCommands()
 		{
@@ -657,7 +657,7 @@ namespace Twitch
 			this.TwitchCommandList.Add(new TwitchCommandUseProgression());
 		}
 
-		// Token: 0x0600C243 RID: 49731 RVA: 0x00473EE4 File Offset: 0x004720E4
+		// Token: 0x0600C2A9 RID: 49833 RVA: 0x00476FF4 File Offset: 0x004751F4
 		public void StartTwitchIntegration()
 		{
 			this.updateTime = 60f;
@@ -679,7 +679,7 @@ namespace Twitch
 			this.InitState = TwitchManager.InitStates.WaitingForOAuth;
 		}
 
-		// Token: 0x0600C244 RID: 49732 RVA: 0x00473F68 File Offset: 0x00472168
+		// Token: 0x0600C2AA RID: 49834 RVA: 0x00477078 File Offset: 0x00475278
 		public void StopTwitchIntegration(TwitchManager.InitStates initState = TwitchManager.InitStates.None)
 		{
 			this.resetClientAttempts = 0;
@@ -698,27 +698,27 @@ namespace Twitch
 			this.InitState = initState;
 		}
 
-		// Token: 0x0600C245 RID: 49733 RVA: 0x00473FCE File Offset: 0x004721CE
+		// Token: 0x0600C2AB RID: 49835 RVA: 0x004770DE File Offset: 0x004752DE
 		public void WaitForOAuth()
 		{
 			this.updateTime = 10f;
 			this.InitState = TwitchManager.InitStates.WaitingForOAuth;
 		}
 
-		// Token: 0x0600C246 RID: 49734 RVA: 0x00473FE2 File Offset: 0x004721E2
+		// Token: 0x0600C2AC RID: 49836 RVA: 0x004770F2 File Offset: 0x004752F2
 		public void WaitForPermission()
 		{
 			this.updateTime = 10f;
 			this.InitState = TwitchManager.InitStates.WaitingForPermission;
 		}
 
-		// Token: 0x0600C247 RID: 49735 RVA: 0x00473FF6 File Offset: 0x004721F6
+		// Token: 0x0600C2AD RID: 49837 RVA: 0x00477106 File Offset: 0x00475306
 		public void DeniedPermission()
 		{
 			this.InitState = TwitchManager.InitStates.PermissionDenied;
 		}
 
-		// Token: 0x0600C248 RID: 49736 RVA: 0x00474000 File Offset: 0x00472200
+		// Token: 0x0600C2AE RID: 49838 RVA: 0x00477110 File Offset: 0x00475310
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void ClearEventHandlers()
 		{
@@ -747,7 +747,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C249 RID: 49737 RVA: 0x00474174 File Offset: 0x00472374
+		// Token: 0x0600C2AF RID: 49839 RVA: 0x00477284 File Offset: 0x00475484
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Current_TwitchPartyGameEventApproved(string gameEventID, int targetEntityID, string extraData, string tag)
 		{
@@ -761,7 +761,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C24A RID: 49738 RVA: 0x004741EC File Offset: 0x004723EC
+		// Token: 0x0600C2B0 RID: 49840 RVA: 0x004772FC File Offset: 0x004754FC
 		public void Update(float deltaTime)
 		{
 			GameManager gameManager = GameManager.Instance;
@@ -1283,7 +1283,7 @@ namespace Twitch
 			this.HandleInGameChatQueue();
 		}
 
-		// Token: 0x0600C24B RID: 49739 RVA: 0x004754FE File Offset: 0x004736FE
+		// Token: 0x0600C2B1 RID: 49841 RVA: 0x0047860E File Offset: 0x0047680E
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void HandleEndCooldown()
 		{
@@ -1293,7 +1293,7 @@ namespace Twitch
 			this.HandleEndCooldownStateChanging();
 		}
 
-		// Token: 0x0600C24C RID: 49740 RVA: 0x00475538 File Offset: 0x00473738
+		// Token: 0x0600C2B2 RID: 49842 RVA: 0x00478648 File Offset: 0x00476848
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void HandleEndCooldownStateChanging()
 		{
@@ -1309,13 +1309,13 @@ namespace Twitch
 			this.HandleCooldownActionLocking();
 		}
 
-		// Token: 0x0600C24D RID: 49741 RVA: 0x00475599 File Offset: 0x00473799
+		// Token: 0x0600C2B3 RID: 49843 RVA: 0x004786A9 File Offset: 0x004768A9
 		public void AddToInGameChatQueue(string msg, string sound = null)
 		{
 			this.inGameChatQueue.Add(new TwitchMessageEntry(msg, sound));
 		}
 
-		// Token: 0x0600C24E RID: 49742 RVA: 0x004755B0 File Offset: 0x004737B0
+		// Token: 0x0600C2B4 RID: 49844 RVA: 0x004786C0 File Offset: 0x004768C0
 		public void HandleInGameChatQueue()
 		{
 			if (this.inGameChatQueue.Count > 0 && this.LocalPlayer != null && this.LocalPlayer.IsAlive())
@@ -1330,13 +1330,13 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C24F RID: 49743 RVA: 0x0047563B File Offset: 0x0047383B
+		// Token: 0x0600C2B5 RID: 49845 RVA: 0x0047874B File Offset: 0x0047694B
 		public void RefreshVoteLockedLevel()
 		{
 			this.VoteLockedLevel = this.LocalPlayer.HasTwitchVoteLockMember();
 		}
 
-		// Token: 0x0600C250 RID: 49744 RVA: 0x00475650 File Offset: 0x00473850
+		// Token: 0x0600C2B6 RID: 49846 RVA: 0x00478760 File Offset: 0x00476960
 		public void SetupBloodMoonData()
 		{
 			ValueTuple<int, int> valueTuple = GameUtils.CalcDuskDawnHours(GameStats.GetInt(EnumGameStats.DayLightLength));
@@ -1346,7 +1346,7 @@ namespace Twitch
 			this.BMCooldownEnd = item2 + this.CurrentCooldownPreset.BMEndOffset;
 		}
 
-		// Token: 0x0600C251 RID: 49745 RVA: 0x0047569C File Offset: 0x0047389C
+		// Token: 0x0600C2B7 RID: 49847 RVA: 0x004787AC File Offset: 0x004769AC
 		public bool WithinBloodMoonPeriod()
 		{
 			ulong worldTime = this.world.worldTime;
@@ -1366,7 +1366,7 @@ namespace Twitch
 			return false;
 		}
 
-		// Token: 0x0600C252 RID: 49746 RVA: 0x004756EE File Offset: 0x004738EE
+		// Token: 0x0600C2B8 RID: 49848 RVA: 0x004787FE File Offset: 0x004769FE
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Party_PartyMemberAdded(EntityPlayer player)
 		{
@@ -1383,7 +1383,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C253 RID: 49747 RVA: 0x00475725 File Offset: 0x00473925
+		// Token: 0x0600C2B9 RID: 49849 RVA: 0x00478835 File Offset: 0x00476A35
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Party_PartyMemberRemoved(EntityPlayer player)
 		{
@@ -1400,7 +1400,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C254 RID: 49748 RVA: 0x00475758 File Offset: 0x00473958
+		// Token: 0x0600C2BA RID: 49850 RVA: 0x00478868 File Offset: 0x00476A68
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public void RefreshPartyInfo()
 		{
@@ -1424,7 +1424,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C255 RID: 49749 RVA: 0x004757FC File Offset: 0x004739FC
+		// Token: 0x0600C2BB RID: 49851 RVA: 0x0047890C File Offset: 0x00476B0C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public void UpdatePartyInfo(float deltaTime)
 		{
@@ -1470,7 +1470,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C256 RID: 49750 RVA: 0x004759A8 File Offset: 0x00473BA8
+		// Token: 0x0600C2BC RID: 49852 RVA: 0x00478AB8 File Offset: 0x00476CB8
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public void TwitchDisconnectPartyUpdate()
 		{
@@ -1501,13 +1501,13 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C257 RID: 49751 RVA: 0x00475B08 File Offset: 0x00473D08
+		// Token: 0x0600C2BD RID: 49853 RVA: 0x00478C18 File Offset: 0x00476E18
 		public bool CheckCanRespawnEvent(EntityPlayer player)
 		{
 			return player != null && player.IsAlive() && player.TwitchActionsEnabled == EntityPlayer.TwitchActionsStates.Enabled && !player.TwitchSafe;
 		}
 
-		// Token: 0x0600C258 RID: 49752 RVA: 0x00475B30 File Offset: 0x00473D30
+		// Token: 0x0600C2BE RID: 49854 RVA: 0x00478C40 File Offset: 0x00476E40
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public void KillAllSpawnsForPlayer(EntityPlayer player)
 		{
@@ -1539,7 +1539,7 @@ namespace Twitch
 			{
 				if (!player.Buffs.HasBuff("twitch_pausedspawns"))
 				{
-					player.Buffs.AddBuff("twitch_pausedspawns", -1, true, false, -1f);
+					player.Buffs.AddBuff("twitch_pausedspawns", -1, true, false, -1f, null);
 				}
 				string text = stringBuilder.ToString();
 				string text2 = string.Format(this.ingameOutput_BitRespawns, text);
@@ -1572,7 +1572,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C259 RID: 49753 RVA: 0x00475D60 File Offset: 0x00473F60
+		// Token: 0x0600C2BF RID: 49855 RVA: 0x00478E71 File Offset: 0x00477071
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void LocalPlayer_PartyChanged(Party _affectedParty, EntityPlayer _player)
 		{
@@ -1583,7 +1583,7 @@ namespace Twitch
 			this.GetCooldownMax();
 		}
 
-		// Token: 0x0600C25A RID: 49754 RVA: 0x00475D60 File Offset: 0x00473F60
+		// Token: 0x0600C2C0 RID: 49856 RVA: 0x00478E71 File Offset: 0x00477071
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void LocalPlayer_PartyLeave(Party _affectedParty, EntityPlayer _player)
 		{
@@ -1594,7 +1594,7 @@ namespace Twitch
 			this.GetCooldownMax();
 		}
 
-		// Token: 0x0600C25B RID: 49755 RVA: 0x00475D7C File Offset: 0x00473F7C
+		// Token: 0x0600C2C1 RID: 49857 RVA: 0x00478E8C File Offset: 0x0047708C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void LocalPlayer_PartyJoined(Party _affectedParty, EntityPlayer _player)
 		{
@@ -1611,7 +1611,7 @@ namespace Twitch
 			this.RefreshPartyInfo();
 		}
 
-		// Token: 0x0600C25C RID: 49756 RVA: 0x00475DF0 File Offset: 0x00473FF0
+		// Token: 0x0600C2C2 RID: 49858 RVA: 0x00478F00 File Offset: 0x00477100
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Current_GameEntityKilled(int entityID)
 		{
@@ -1636,7 +1636,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C25D RID: 49757 RVA: 0x00475E84 File Offset: 0x00474084
+		// Token: 0x0600C2C3 RID: 49859 RVA: 0x00478F94 File Offset: 0x00477194
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Current_GameEntityDespawned(int entityID)
 		{
@@ -1673,7 +1673,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C25E RID: 49758 RVA: 0x00475FB5 File Offset: 0x004741B5
+		// Token: 0x0600C2C4 RID: 49860 RVA: 0x004790C5 File Offset: 0x004772C5
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Current_GameEventAccessApproved()
 		{
@@ -1683,7 +1683,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C25F RID: 49759 RVA: 0x00475FD0 File Offset: 0x004741D0
+		// Token: 0x0600C2C5 RID: 49861 RVA: 0x004790E0 File Offset: 0x004772E0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Current_GameEventApproved(string gameEventID, int targetEntityID, string viewerName, string tag)
 		{
@@ -1715,7 +1715,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C260 RID: 49760 RVA: 0x00476110 File Offset: 0x00474310
+		// Token: 0x0600C2C6 RID: 49862 RVA: 0x00479220 File Offset: 0x00477420
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Current_GameEventDenied(string gameEventID, int targetEntityID, string viewerName, string tag)
 		{
@@ -1733,7 +1733,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C261 RID: 49761 RVA: 0x004761BC File Offset: 0x004743BC
+		// Token: 0x0600C2C7 RID: 49863 RVA: 0x004792CC File Offset: 0x004774CC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Current_TwitchRefundNeeded(string gameEventID, int targetEntityID, string viewerName, string tag)
 		{
@@ -1785,7 +1785,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C262 RID: 49762 RVA: 0x00476344 File Offset: 0x00474544
+		// Token: 0x0600C2C8 RID: 49864 RVA: 0x00479454 File Offset: 0x00477654
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Current_GameEventCompleted(string gameEventID, int targetEntityID, string viewerName, string tag)
 		{
@@ -1824,7 +1824,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C263 RID: 49763 RVA: 0x0047644C File Offset: 0x0047464C
+		// Token: 0x0600C2C9 RID: 49865 RVA: 0x0047955C File Offset: 0x0047775C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Current_GameEntitySpawned(string gameEventID, int entityID, string tag)
 		{
@@ -1924,7 +1924,7 @@ namespace Twitch
 			this.actionSpawnLiveList.Add(twitchSpawnedEntityEntry3);
 		}
 
-		// Token: 0x0600C264 RID: 49764 RVA: 0x00476708 File Offset: 0x00474908
+		// Token: 0x0600C2CA RID: 49866 RVA: 0x00479818 File Offset: 0x00477A18
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Current_GameBlocksAdded(string gameEventID, int blockGroupID, List<Vector3i> blockList, string tag)
 		{
@@ -1992,7 +1992,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C265 RID: 49765 RVA: 0x0047691C File Offset: 0x00474B1C
+		// Token: 0x0600C2CB RID: 49867 RVA: 0x00479A2C File Offset: 0x00477C2C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Current_GameBlocksRemoved(int blockGroupID, bool isDespawn)
 		{
@@ -2014,7 +2014,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C266 RID: 49766 RVA: 0x004769A8 File Offset: 0x00474BA8
+		// Token: 0x0600C2CC RID: 49868 RVA: 0x00479AB8 File Offset: 0x00477CB8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Current_GameBlockRemoved(Vector3i blockRemoved)
 		{
@@ -2028,7 +2028,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C267 RID: 49767 RVA: 0x004769F8 File Offset: 0x00474BF8
+		// Token: 0x0600C2CD RID: 49869 RVA: 0x00479B08 File Offset: 0x00477D08
 		public void HandleConsoleAction(List<string> consoleParams)
 		{
 			for (int i = 0; i < this.TwitchCommandList.Count; i++)
@@ -2044,7 +2044,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C268 RID: 49768 RVA: 0x00476A70 File Offset: 0x00474C70
+		// Token: 0x0600C2CE RID: 49870 RVA: 0x00479B80 File Offset: 0x00477D80
 		public bool IsActionAvailable(string actionName)
 		{
 			if (!this.VotingManager.VotingIsActive)
@@ -2084,7 +2084,7 @@ namespace Twitch
 			return false;
 		}
 
-		// Token: 0x0600C269 RID: 49769 RVA: 0x00476B84 File Offset: 0x00474D84
+		// Token: 0x0600C2CF RID: 49871 RVA: 0x00479C94 File Offset: 0x00477E94
 		public void HandleExtensionMessage(int userId, string message, bool isRerun, int creditUsed, int bitsUsed)
 		{
 			string text;
@@ -2273,7 +2273,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C26A RID: 49770 RVA: 0x00477170 File Offset: 0x00475370
+		// Token: 0x0600C2D0 RID: 49872 RVA: 0x0047A280 File Offset: 0x00478480
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void HandleMessage(TwitchIRCClient.TwitchChatMessage message)
 		{
@@ -2453,7 +2453,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C26B RID: 49771 RVA: 0x004776E8 File Offset: 0x004758E8
+		// Token: 0x0600C2D1 RID: 49873 RVA: 0x0047A7F8 File Offset: 0x004789F8
 		public void DisplayDebug(string message)
 		{
 			Debug.LogWarning("Called: " + message);
@@ -2476,7 +2476,7 @@ namespace Twitch
 			this.ircClient.SendChannelMessage("[7DTD]: Debug Complete!", true);
 		}
 
-		// Token: 0x0600C26C RID: 49772 RVA: 0x00477870 File Offset: 0x00475A70
+		// Token: 0x0600C2D2 RID: 49874 RVA: 0x0047A980 File Offset: 0x00478B80
 		public void AddToPot(int amount)
 		{
 			this.RewardPot += amount;
@@ -2490,7 +2490,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C26D RID: 49773 RVA: 0x004778C0 File Offset: 0x00475AC0
+		// Token: 0x0600C2D3 RID: 49875 RVA: 0x0047A9D0 File Offset: 0x00478BD0
 		public void AddToBitPot(int amount)
 		{
 			this.BitPot += amount;
@@ -2504,7 +2504,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C26E RID: 49774 RVA: 0x00477910 File Offset: 0x00475B10
+		// Token: 0x0600C2D4 RID: 49876 RVA: 0x0047AA20 File Offset: 0x00478C20
 		public void SetPot(int newPot)
 		{
 			if (newPot < 0)
@@ -2519,7 +2519,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C26F RID: 49775 RVA: 0x00477970 File Offset: 0x00475B70
+		// Token: 0x0600C2D5 RID: 49877 RVA: 0x0047AA80 File Offset: 0x00478C80
 		public void SetBitPot(int newPot)
 		{
 			if (newPot < 0)
@@ -2534,7 +2534,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C270 RID: 49776 RVA: 0x004779D0 File Offset: 0x00475BD0
+		// Token: 0x0600C2D6 RID: 49878 RVA: 0x0047AAE0 File Offset: 0x00478CE0
 		public void SetCooldown(float newCooldownTime, TwitchManager.CooldownTypes newCooldownType, bool displayToChannel = false, bool playCooldownSound = true)
 		{
 			if (this.LocalPlayer == null)
@@ -2566,7 +2566,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C271 RID: 49777 RVA: 0x00477A98 File Offset: 0x00475C98
+		// Token: 0x0600C2D7 RID: 49879 RVA: 0x0047ABA8 File Offset: 0x00478DA8
 		public bool ForceEndCooldown(bool playEndSound = true)
 		{
 			if (this.IsReady && (this.CooldownType == TwitchManager.CooldownTypes.MaxReached || this.CooldownType == TwitchManager.CooldownTypes.Time))
@@ -2582,7 +2582,7 @@ namespace Twitch
 			return false;
 		}
 
-		// Token: 0x0600C272 RID: 49778 RVA: 0x00477AF4 File Offset: 0x00475CF4
+		// Token: 0x0600C2D8 RID: 49880 RVA: 0x0047AC04 File Offset: 0x00478E04
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void ConfirmAction(TwitchActionEntry entry)
 		{
@@ -2637,7 +2637,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C273 RID: 49779 RVA: 0x00477C78 File Offset: 0x00475E78
+		// Token: 0x0600C2D9 RID: 49881 RVA: 0x0047AD88 File Offset: 0x00478F88
 		public void ShowReimburseMessage(string userName, int bitsUsed, TwitchAction action, ViewerEntry viewerEntry = null)
 		{
 			if (bitsUsed > 0)
@@ -2656,13 +2656,13 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C274 RID: 49780 RVA: 0x00477CFA File Offset: 0x00475EFA
+		// Token: 0x0600C2DA RID: 49882 RVA: 0x0047AE0A File Offset: 0x0047900A
 		public void ShowReimburseMessage(TwitchActionEntry entry, ViewerEntry viewerEntry = null)
 		{
 			this.ShowReimburseMessage(entry.UserName, entry.BitsUsed, entry.Action, viewerEntry);
 		}
 
-		// Token: 0x0600C275 RID: 49781 RVA: 0x00477D18 File Offset: 0x00475F18
+		// Token: 0x0600C2DB RID: 49883 RVA: 0x0047AE28 File Offset: 0x00479028
 		public TwitchActionHistoryEntry AddActionHistory(TwitchActionEntry entry, ViewerEntry viewerEntry, TwitchActionHistoryEntry.EntryStates startState = TwitchActionHistoryEntry.EntryStates.Waiting)
 		{
 			if (entry.IsReRun)
@@ -2689,7 +2689,7 @@ namespace Twitch
 			return entry.HistoryEntry;
 		}
 
-		// Token: 0x0600C276 RID: 49782 RVA: 0x00477DAC File Offset: 0x00475FAC
+		// Token: 0x0600C2DC RID: 49884 RVA: 0x0047AEBC File Offset: 0x004790BC
 		public void AddVoteHistory(TwitchVote vote)
 		{
 			TwitchActionHistoryEntry twitchActionHistoryEntry = new TwitchActionHistoryEntry("Vote", "FFFFFF", null, vote, null);
@@ -2705,7 +2705,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C277 RID: 49783 RVA: 0x00477E20 File Offset: 0x00476020
+		// Token: 0x0600C2DD RID: 49885 RVA: 0x0047AF30 File Offset: 0x00479130
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void AddCooldownForAction(TwitchAction action)
 		{
@@ -2719,7 +2719,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C278 RID: 49784 RVA: 0x00477E6C File Offset: 0x0047606C
+		// Token: 0x0600C2DE RID: 49886 RVA: 0x0047AF7C File Offset: 0x0047917C
 		public void AddCooldownAmount(int amount)
 		{
 			if (this.CurrentCooldownPreset == null)
@@ -2760,7 +2760,7 @@ namespace Twitch
 			this.UIDirty = true;
 		}
 
-		// Token: 0x0600C279 RID: 49785 RVA: 0x00477F7F File Offset: 0x0047617F
+		// Token: 0x0600C2DF RID: 49887 RVA: 0x0047B08F File Offset: 0x0047928F
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator onDelayedActionNotify(TwitchActionEntry entry, ViewerEntry viewerEntry)
 		{
@@ -2772,7 +2772,7 @@ namespace Twitch
 			yield break;
 		}
 
-		// Token: 0x0600C27A RID: 49786 RVA: 0x00477F9C File Offset: 0x0047619C
+		// Token: 0x0600C2E0 RID: 49888 RVA: 0x0047B0AC File Offset: 0x004792AC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void DisplayActionNotification(TwitchActionEntry entry, ViewerEntry viewerEntry)
 		{
@@ -2822,7 +2822,7 @@ namespace Twitch
 			this.AddToInGameChatQueue(text2, null);
 		}
 
-		// Token: 0x0600C27B RID: 49787 RVA: 0x00478110 File Offset: 0x00476310
+		// Token: 0x0600C2E1 RID: 49889 RVA: 0x0047B220 File Offset: 0x00479420
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void SendServerChatMessage(string serverMsg)
 		{
@@ -2853,7 +2853,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C27C RID: 49788 RVA: 0x004781CC File Offset: 0x004763CC
+		// Token: 0x0600C2E2 RID: 49890 RVA: 0x0047B2DC File Offset: 0x004794DC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void RefreshCommands(bool displayMessage)
 		{
@@ -2873,7 +2873,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C27D RID: 49789 RVA: 0x00478251 File Offset: 0x00476451
+		// Token: 0x0600C2E3 RID: 49891 RVA: 0x0047B361 File Offset: 0x00479561
 		public void ToggleTwitchActive()
 		{
 			this.twitchActive = !this.twitchActive;
@@ -2881,7 +2881,7 @@ namespace Twitch
 			this.HandleCooldownActionLocking();
 		}
 
-		// Token: 0x0600C27E RID: 49790 RVA: 0x00478273 File Offset: 0x00476473
+		// Token: 0x0600C2E4 RID: 49892 RVA: 0x0047B383 File Offset: 0x00479583
 		public void SetTwitchActive(bool newActive)
 		{
 			if (this.twitchActive != newActive)
@@ -2892,7 +2892,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C27F RID: 49791 RVA: 0x00478298 File Offset: 0x00476498
+		// Token: 0x0600C2E5 RID: 49893 RVA: 0x0047B3A8 File Offset: 0x004795A8
 		public void ResetPrices()
 		{
 			bool flag = false;
@@ -2912,7 +2912,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C280 RID: 49792 RVA: 0x00478304 File Offset: 0x00476504
+		// Token: 0x0600C2E6 RID: 49894 RVA: 0x0047B414 File Offset: 0x00479614
 		public void ResetPricesToDefault()
 		{
 			bool flag = false;
@@ -2930,7 +2930,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C281 RID: 49793 RVA: 0x00478374 File Offset: 0x00476574
+		// Token: 0x0600C2E7 RID: 49895 RVA: 0x0047B484 File Offset: 0x00479684
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void ResetCommands()
 		{
@@ -2944,7 +2944,7 @@ namespace Twitch
 			this.resetCommandsNeeded = false;
 		}
 
-		// Token: 0x0600C282 RID: 49794 RVA: 0x004783B1 File Offset: 0x004765B1
+		// Token: 0x0600C2E8 RID: 49896 RVA: 0x0047B4C1 File Offset: 0x004796C1
 		public void SetUseProgression(bool useProgression)
 		{
 			if (this.UseProgression != useProgression)
@@ -2957,7 +2957,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C283 RID: 49795 RVA: 0x004783D4 File Offset: 0x004765D4
+		// Token: 0x0600C2E9 RID: 49897 RVA: 0x0047B4E4 File Offset: 0x004796E4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int GetCommandCount()
 		{
@@ -2992,7 +2992,7 @@ namespace Twitch
 			return num;
 		}
 
-		// Token: 0x0600C284 RID: 49796 RVA: 0x004784A4 File Offset: 0x004766A4
+		// Token: 0x0600C2EA RID: 49898 RVA: 0x0047B5B4 File Offset: 0x004797B4
 		public TwitchRespawnEntry GetRespawnEntry(string username, EntityPlayer target, TwitchAction action)
 		{
 			for (int i = 0; i < this.RespawnEntries.Count; i++)
@@ -3007,7 +3007,7 @@ namespace Twitch
 			return twitchRespawnEntry;
 		}
 
-		// Token: 0x0600C285 RID: 49797 RVA: 0x0047851C File Offset: 0x0047671C
+		// Token: 0x0600C2EB RID: 49899 RVA: 0x0047B62C File Offset: 0x0047982C
 		public void CheckKiller(EntityPlayer player, EntityAlive killer, Vector3i pos)
 		{
 			if (this.LocalPlayer == null)
@@ -3216,7 +3216,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C286 RID: 49798 RVA: 0x00478E10 File Offset: 0x00477010
+		// Token: 0x0600C2EC RID: 49900 RVA: 0x0047BF20 File Offset: 0x0047A120
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public void HandleVoteKill(TwitchVoteEntry voteEntry)
 		{
@@ -3240,7 +3240,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C287 RID: 49799 RVA: 0x00478F38 File Offset: 0x00477138
+		// Token: 0x0600C2ED RID: 49901 RVA: 0x0047C048 File Offset: 0x0047A248
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void AddKillToLeaderboard(string username, string usercolor)
 		{
@@ -3260,13 +3260,13 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C288 RID: 49800 RVA: 0x00478FA9 File Offset: 0x004771A9
+		// Token: 0x0600C2EE RID: 49902 RVA: 0x0047C0B9 File Offset: 0x0047A2B9
 		public void ClearLeaderboard()
 		{
 			this.Leaderboard.Clear();
 		}
 
-		// Token: 0x0600C289 RID: 49801 RVA: 0x00478FB6 File Offset: 0x004771B6
+		// Token: 0x0600C2EF RID: 49903 RVA: 0x0047C0C6 File Offset: 0x0047A2C6
 		public void AddCooldownPreset(CooldownPreset preset)
 		{
 			if (this.CooldownPresets == null)
@@ -3280,7 +3280,7 @@ namespace Twitch
 			this.CooldownPresets.Add(preset);
 		}
 
-		// Token: 0x0600C28A RID: 49802 RVA: 0x00478FF0 File Offset: 0x004771F0
+		// Token: 0x0600C2F0 RID: 49904 RVA: 0x0047C100 File Offset: 0x0047A300
 		public void SetCooldownPreset(int index)
 		{
 			if (this.InitState == TwitchManager.InitStates.Ready)
@@ -3300,7 +3300,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C28B RID: 49803 RVA: 0x00479048 File Offset: 0x00477248
+		// Token: 0x0600C2F1 RID: 49905 RVA: 0x0047C158 File Offset: 0x0047A358
 		public void SetToDefaultCooldown()
 		{
 			for (int i = 0; i < this.CooldownPresets.Count; i++)
@@ -3313,7 +3313,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C28C RID: 49804 RVA: 0x00479086 File Offset: 0x00477286
+		// Token: 0x0600C2F2 RID: 49906 RVA: 0x0047C196 File Offset: 0x0047A396
 		public void GetCooldownMax()
 		{
 			this.CurrentCooldownPreset = this.CooldownPresets[this.CooldownPresetIndex];
@@ -3321,7 +3321,7 @@ namespace Twitch
 			this.SetupBloodMoonData();
 		}
 
-		// Token: 0x0600C28D RID: 49805 RVA: 0x004790BC File Offset: 0x004772BC
+		// Token: 0x0600C2F3 RID: 49907 RVA: 0x0047C1CC File Offset: 0x0047A3CC
 		public void AddTwitchActionPreset(TwitchActionPreset preset)
 		{
 			if (this.ActionPresets == null)
@@ -3336,7 +3336,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C28E RID: 49806 RVA: 0x0047911C File Offset: 0x0047731C
+		// Token: 0x0600C2F4 RID: 49908 RVA: 0x0047C22C File Offset: 0x0047A42C
 		public void SetTwitchActionPreset(int index)
 		{
 			if (this.ActionPresetIndex == index)
@@ -3354,7 +3354,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C28F RID: 49807 RVA: 0x004791A4 File Offset: 0x004773A4
+		// Token: 0x0600C2F5 RID: 49909 RVA: 0x0047C2B4 File Offset: 0x0047A4B4
 		public void SetToDefaultActionPreset()
 		{
 			for (int i = 0; i < this.ActionPresets.Count; i++)
@@ -3367,7 +3367,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C290 RID: 49808 RVA: 0x004791E4 File Offset: 0x004773E4
+		// Token: 0x0600C2F6 RID: 49910 RVA: 0x0047C2F4 File Offset: 0x0047A4F4
 		public void AddTwitchVotePreset(TwitchVotePreset preset)
 		{
 			if (this.VotePresets == null)
@@ -3382,7 +3382,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C291 RID: 49809 RVA: 0x00479244 File Offset: 0x00477444
+		// Token: 0x0600C2F7 RID: 49911 RVA: 0x0047C354 File Offset: 0x0047A554
 		public void SetTwitchVotePreset(int index)
 		{
 			if (this.VotePresetIndex == index)
@@ -3398,7 +3398,7 @@ namespace Twitch
 			this.SetupAvailableCommands();
 		}
 
-		// Token: 0x0600C292 RID: 49810 RVA: 0x00479298 File Offset: 0x00477498
+		// Token: 0x0600C2F8 RID: 49912 RVA: 0x0047C3A8 File Offset: 0x0047A5A8
 		public void SetToDefaultVotePreset()
 		{
 			for (int i = 0; i < this.VotePresets.Count; i++)
@@ -3411,7 +3411,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C293 RID: 49811 RVA: 0x004792D8 File Offset: 0x004774D8
+		// Token: 0x0600C2F9 RID: 49913 RVA: 0x0047C3E8 File Offset: 0x0047A5E8
 		public void AddTwitchEventPreset(TwitchEventPreset preset)
 		{
 			if (this.EventPresets == null)
@@ -3426,7 +3426,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C294 RID: 49812 RVA: 0x00479338 File Offset: 0x00477538
+		// Token: 0x0600C2FA RID: 49914 RVA: 0x0047C448 File Offset: 0x0047A648
 		public void SetTwitchEventPreset(int index, bool oldAllowChannelPointRedeems)
 		{
 			TwitchEventPreset currentEventPreset = this.CurrentEventPreset;
@@ -3443,7 +3443,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C295 RID: 49813 RVA: 0x004793A8 File Offset: 0x004775A8
+		// Token: 0x0600C2FB RID: 49915 RVA: 0x0047C4B8 File Offset: 0x0047A6B8
 		public TwitchEventPreset GetEventPreset(string name)
 		{
 			for (int i = 0; i < this.EventPresets.Count; i++)
@@ -3456,7 +3456,7 @@ namespace Twitch
 			return null;
 		}
 
-		// Token: 0x0600C296 RID: 49814 RVA: 0x004793F4 File Offset: 0x004775F4
+		// Token: 0x0600C2FC RID: 49916 RVA: 0x0047C504 File Offset: 0x0047A704
 		public void SetToDefaultEventPreset()
 		{
 			for (int i = 0; i < this.EventPresets.Count; i++)
@@ -3469,7 +3469,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C297 RID: 49815 RVA: 0x00479438 File Offset: 0x00477638
+		// Token: 0x0600C2FD RID: 49917 RVA: 0x0047C548 File Offset: 0x0047A748
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void EventSub_OnSubscriptionRedeemed(SubscriptionEventBase e)
 		{
@@ -3504,7 +3504,7 @@ namespace Twitch
 			this.HandleSubEvent(text, 1, subTier);
 		}
 
-		// Token: 0x0600C298 RID: 49816 RVA: 0x0047953C File Offset: 0x0047773C
+		// Token: 0x0600C2FE RID: 49918 RVA: 0x0047C64C File Offset: 0x0047A84C
 		public void EventSub_OnSubGifted(SubscriptionGiftEvent e)
 		{
 			if (e.UserName != null && !e.IsAnonymous)
@@ -3513,7 +3513,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C299 RID: 49817 RVA: 0x0047958E File Offset: 0x0047778E
+		// Token: 0x0600C2FF RID: 49919 RVA: 0x0047C69E File Offset: 0x0047A89E
 		public string GetTierName(TwitchSubEventEntry.SubTierTypes tier)
 		{
 			switch (tier)
@@ -3531,7 +3531,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C29A RID: 49818 RVA: 0x004795C8 File Offset: 0x004777C8
+		// Token: 0x0600C300 RID: 49920 RVA: 0x0047C6D8 File Offset: 0x0047A8D8
 		public string GetSubTierRewards(int subModifier)
 		{
 			if (subModifier == 0)
@@ -3541,7 +3541,7 @@ namespace Twitch
 			return string.Format(this.subPointDisplay, this.ViewerData.GetSubTierPoints(TwitchSubEventEntry.SubTierTypes.Tier1) * subModifier, this.ViewerData.GetSubTierPoints(TwitchSubEventEntry.SubTierTypes.Tier2) * subModifier, this.ViewerData.GetSubTierPoints(TwitchSubEventEntry.SubTierTypes.Tier3) * subModifier);
 		}
 
-		// Token: 0x0600C29B RID: 49819 RVA: 0x0047962C File Offset: 0x0047782C
+		// Token: 0x0600C301 RID: 49921 RVA: 0x0047C73C File Offset: 0x0047A93C
 		public string GetGiftSubTierRewards(int subModifier)
 		{
 			if (subModifier == 0)
@@ -3551,7 +3551,7 @@ namespace Twitch
 			return string.Format(this.subPointDisplay, this.ViewerData.GetGiftSubTierPoints(TwitchSubEventEntry.SubTierTypes.Tier1) * subModifier, this.ViewerData.GetGiftSubTierPoints(TwitchSubEventEntry.SubTierTypes.Tier2) * subModifier, this.ViewerData.GetGiftSubTierPoints(TwitchSubEventEntry.SubTierTypes.Tier3) * subModifier);
 		}
 
-		// Token: 0x0600C29C RID: 49820 RVA: 0x00479690 File Offset: 0x00477890
+		// Token: 0x0600C302 RID: 49922 RVA: 0x0047C7A0 File Offset: 0x0047A9A0
 		public void HandleSubEvent(string username, int months, TwitchSubEventEntry.SubTierTypes tier)
 		{
 			if (!this.AllowEvents)
@@ -3571,7 +3571,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C29D RID: 49821 RVA: 0x0047971C File Offset: 0x0047791C
+		// Token: 0x0600C303 RID: 49923 RVA: 0x0047C82C File Offset: 0x0047AA2C
 		public void HandleGiftSubEvent(string username, int giftCounts, TwitchSubEventEntry.SubTierTypes tier)
 		{
 			if (!this.AllowEvents)
@@ -3591,7 +3591,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C29E RID: 49822 RVA: 0x004797A8 File Offset: 0x004779A8
+		// Token: 0x0600C304 RID: 49924 RVA: 0x0047C8B8 File Offset: 0x0047AAB8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void EventSubMessageReceived(JObject payload)
 		{
@@ -3729,7 +3729,7 @@ namespace Twitch
 			Log.Warning("Unhandled event: " + text2);
 		}
 
-		// Token: 0x0600C29F RID: 49823 RVA: 0x00479A7C File Offset: 0x00477C7C
+		// Token: 0x0600C305 RID: 49925 RVA: 0x0047CB8C File Offset: 0x0047AD8C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void PubSub_OnBitsRedeemed(object sender, PubSubBitRedemptionMessage.BitRedemptionData e)
 		{
@@ -3747,7 +3747,7 @@ namespace Twitch
 			this.HandleBitRedeem(e.user_name, e.bits_used, viewerEntry);
 		}
 
-		// Token: 0x0600C2A0 RID: 49824 RVA: 0x00479B60 File Offset: 0x00477D60
+		// Token: 0x0600C306 RID: 49926 RVA: 0x0047CC70 File Offset: 0x0047AE70
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void EventSub_OnBitsRedeemed(BitsUsedEvent e)
 		{
@@ -3766,7 +3766,7 @@ namespace Twitch
 			this.HandleBitRedeem(text, e.Bits, viewerEntry);
 		}
 
-		// Token: 0x0600C2A1 RID: 49825 RVA: 0x00479C3C File Offset: 0x00477E3C
+		// Token: 0x0600C307 RID: 49927 RVA: 0x0047CD4C File Offset: 0x0047AF4C
 		public void HandleBitRedeem(string userName, int bitAmount, ViewerEntry viewerEntry = null)
 		{
 			if (!this.AllowEvents)
@@ -3789,21 +3789,21 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C2A2 RID: 49826 RVA: 0x00479CC9 File Offset: 0x00477EC9
+		// Token: 0x0600C308 RID: 49928 RVA: 0x0047CDD9 File Offset: 0x0047AFD9
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void PubSub_OnChannelPointsRedeemed(object sender, PubSubChannelPointMessage.ChannelRedemptionData e)
 		{
 			this.HandleChannelPointsRedeem(e.redemption.reward.title, e.redemption.user.display_name.ToLower());
 		}
 
-		// Token: 0x0600C2A3 RID: 49827 RVA: 0x00479CF6 File Offset: 0x00477EF6
+		// Token: 0x0600C309 RID: 49929 RVA: 0x0047CE06 File Offset: 0x0047B006
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void EventSub_OnChannelPointsRedeemed(ChannelPointsRedemptionEvent e)
 		{
 			this.HandleChannelPointsRedeem(e.Reward.Title, e.UserLogin.ToLower());
 		}
 
-		// Token: 0x0600C2A4 RID: 49828 RVA: 0x00479D14 File Offset: 0x00477F14
+		// Token: 0x0600C30A RID: 49930 RVA: 0x0047CE24 File Offset: 0x0047B024
 		public void HandleChannelPointsRedeem(string title, string userName)
 		{
 			if (!this.AllowEvents)
@@ -3824,7 +3824,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C2A5 RID: 49829 RVA: 0x00479DB0 File Offset: 0x00477FB0
+		// Token: 0x0600C30B RID: 49931 RVA: 0x0047CEC0 File Offset: 0x0047B0C0
 		public void HandleRaid(string userName, int userID, int viewerAmount)
 		{
 			ViewerEntry viewerEntry = this.ViewerData.GetViewerEntry(userName);
@@ -3839,7 +3839,7 @@ namespace Twitch
 			this.HandleRaidRedeem(userName, viewerAmount, viewerEntry);
 		}
 
-		// Token: 0x0600C2A6 RID: 49830 RVA: 0x00479E74 File Offset: 0x00478074
+		// Token: 0x0600C30C RID: 49932 RVA: 0x0047CF84 File Offset: 0x0047B184
 		public void HandleRaidRedeem(string userName, int viewerAmount, ViewerEntry viewerEntry = null)
 		{
 			if (!this.AllowEvents)
@@ -3862,7 +3862,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C2A7 RID: 49831 RVA: 0x00479F1C File Offset: 0x0047811C
+		// Token: 0x0600C30D RID: 49933 RVA: 0x0047D02C File Offset: 0x0047B22C
 		public void HandleCharity(string userName, int userID, int charityAmount)
 		{
 			ViewerEntry viewerEntry = this.ViewerData.GetViewerEntry(userName);
@@ -3875,7 +3875,7 @@ namespace Twitch
 			this.HandleCharityRedeem(userName, charityAmount, viewerEntry);
 		}
 
-		// Token: 0x0600C2A8 RID: 49832 RVA: 0x00479FC0 File Offset: 0x004781C0
+		// Token: 0x0600C30E RID: 49934 RVA: 0x0047D0D0 File Offset: 0x0047B2D0
 		public void HandleCharityRedeem(string userName, int charityAmount, ViewerEntry viewerEntry = null)
 		{
 			if (!this.AllowEvents)
@@ -3898,27 +3898,27 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C2A9 RID: 49833 RVA: 0x0047A04D File Offset: 0x0047824D
+		// Token: 0x0600C30F RID: 49935 RVA: 0x0047D15D File Offset: 0x0047B35D
 		public void StartHypeTrain()
 		{
 			this.HypeTrainLevel = 1;
 			this.HandleHypeTrainRedeem(this.HypeTrainLevel);
 		}
 
-		// Token: 0x0600C2AA RID: 49834 RVA: 0x0047A062 File Offset: 0x00478262
+		// Token: 0x0600C310 RID: 49936 RVA: 0x0047D172 File Offset: 0x0047B372
 		public void IncrementHypeTrainLevel()
 		{
 			this.HypeTrainLevel++;
 			this.HandleHypeTrainRedeem(this.HypeTrainLevel);
 		}
 
-		// Token: 0x0600C2AB RID: 49835 RVA: 0x0047A07E File Offset: 0x0047827E
+		// Token: 0x0600C311 RID: 49937 RVA: 0x0047D18E File Offset: 0x0047B38E
 		public void EndHypeTrain()
 		{
 			this.HypeTrainLevel = 0;
 		}
 
-		// Token: 0x0600C2AC RID: 49836 RVA: 0x0047A088 File Offset: 0x00478288
+		// Token: 0x0600C312 RID: 49938 RVA: 0x0047D198 File Offset: 0x0047B398
 		public void HandleHypeTrainRedeem(int hypeTrainLevel)
 		{
 			if (!this.AllowEvents)
@@ -3937,14 +3937,14 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C2AD RID: 49837 RVA: 0x0047A107 File Offset: 0x00478307
+		// Token: 0x0600C313 RID: 49939 RVA: 0x0047D217 File Offset: 0x0047B417
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void PubSub_OnGoalAchieved(object sender, PubSubGoalMessage.Goal e)
 		{
 			this.HandleCreatorGoalRedeem(e.contributionType.ToLower());
 		}
 
-		// Token: 0x0600C2AE RID: 49838 RVA: 0x0047A11C File Offset: 0x0047831C
+		// Token: 0x0600C314 RID: 49940 RVA: 0x0047D22C File Offset: 0x0047B42C
 		public void HandleCreatorGoalRedeem(string goalType)
 		{
 			if (!this.AllowEvents)
@@ -3963,7 +3963,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C2AF RID: 49839 RVA: 0x0047A198 File Offset: 0x00478398
+		// Token: 0x0600C315 RID: 49941 RVA: 0x0047D2A8 File Offset: 0x0047B4A8
 		public void HandleEventQueue()
 		{
 			if (!this.twitchActive)
@@ -3996,8 +3996,8 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x17001883 RID: 6275
-		// (get) Token: 0x0600C2B0 RID: 49840 RVA: 0x0047A278 File Offset: 0x00478478
+		// Token: 0x17001899 RID: 6297
+		// (get) Token: 0x0600C316 RID: 49942 RVA: 0x0047D388 File Offset: 0x0047B588
 		public bool TwitchActive
 		{
 			get
@@ -4006,13 +4006,13 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C2B1 RID: 49841 RVA: 0x0047A280 File Offset: 0x00478480
+		// Token: 0x0600C317 RID: 49943 RVA: 0x0047D390 File Offset: 0x0047B590
 		public void SaveExportViewerData(string _filePath)
 		{
 			this.ViewerData.WriteExport(_filePath);
 		}
 
-		// Token: 0x0600C2B2 RID: 49842 RVA: 0x0047A290 File Offset: 0x00478490
+		// Token: 0x0600C318 RID: 49944 RVA: 0x0047D3A0 File Offset: 0x0047B5A0
 		public void LoadExportViewerData(string _filePath)
 		{
 			using (StreamReader streamReader = File.OpenText(_filePath))
@@ -4021,7 +4021,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C2B3 RID: 49843 RVA: 0x0047A2CC File Offset: 0x004784CC
+		// Token: 0x0600C319 RID: 49945 RVA: 0x0047D3DC File Offset: 0x0047B5DC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int saveViewerDataThreaded(ThreadManager.ThreadInfo _threadInfo)
 		{
@@ -4047,7 +4047,7 @@ namespace Twitch
 			return -1;
 		}
 
-		// Token: 0x0600C2B4 RID: 49844 RVA: 0x0047A3BC File Offset: 0x004785BC
+		// Token: 0x0600C31A RID: 49946 RVA: 0x0047D4CC File Offset: 0x0047B6CC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void LoadViewerData()
 		{
@@ -4084,7 +4084,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C2B5 RID: 49845 RVA: 0x0047A4D8 File Offset: 0x004786D8
+		// Token: 0x0600C31B RID: 49947 RVA: 0x0047D5E8 File Offset: 0x0047B7E8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool LoadSpecialViewerData(UserDataStorageType _userDataStorage)
 		{
@@ -4122,7 +4122,7 @@ namespace Twitch
 			return false;
 		}
 
-		// Token: 0x0600C2B6 RID: 49846 RVA: 0x0047A5E4 File Offset: 0x004787E4
+		// Token: 0x0600C31C RID: 49948 RVA: 0x0047D6F4 File Offset: 0x0047B8F4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool LoadMainViewerData(UserDataStorageType _userDataStorage)
 		{
@@ -4160,7 +4160,7 @@ namespace Twitch
 			return false;
 		}
 
-		// Token: 0x0600C2B7 RID: 49847 RVA: 0x0047A6F0 File Offset: 0x004788F0
+		// Token: 0x0600C31D RID: 49949 RVA: 0x0047D800 File Offset: 0x0047BA00
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool LoadLatestMainViewerData(UserDataStorageType _userDataStorage)
 		{
@@ -4174,7 +4174,7 @@ namespace Twitch
 			return false;
 		}
 
-		// Token: 0x0600C2B8 RID: 49848 RVA: 0x0047A71C File Offset: 0x0047891C
+		// Token: 0x0600C31E RID: 49950 RVA: 0x0047D82C File Offset: 0x0047BA2C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool LoadLatestMainViewerData(UserDataStorageType _userDataStorage, int version)
 		{
@@ -4217,7 +4217,7 @@ namespace Twitch
 			return false;
 		}
 
-		// Token: 0x0600C2B9 RID: 49849 RVA: 0x0047A848 File Offset: 0x00478A48
+		// Token: 0x0600C31F RID: 49951 RVA: 0x0047D958 File Offset: 0x0047BB58
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void LoadMainViewerData()
 		{
@@ -4232,7 +4232,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C2BA RID: 49850 RVA: 0x0047A894 File Offset: 0x00478A94
+		// Token: 0x0600C320 RID: 49952 RVA: 0x0047D9A4 File Offset: 0x0047BBA4
 		public void SaveViewerData()
 		{
 			if (this.dataSaveThreadInfo == null || !ThreadManager.ActiveThreads.ContainsKey("viewerDataSave"))
@@ -4253,7 +4253,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C2BB RID: 49851 RVA: 0x0047A96C File Offset: 0x00478B6C
+		// Token: 0x0600C321 RID: 49953 RVA: 0x0047DA7C File Offset: 0x0047BC7C
 		public void Write(PooledBinaryWriter bw)
 		{
 			bw.Write(TwitchManager.FileVersion);
@@ -4347,7 +4347,7 @@ namespace Twitch
 			bw.Write(this.BitPotPercentage);
 		}
 
-		// Token: 0x0600C2BC RID: 49852 RVA: 0x0047ADE8 File Offset: 0x00478FE8
+		// Token: 0x0600C322 RID: 49954 RVA: 0x0047DEF8 File Offset: 0x0047C0F8
 		public void HandleChangedPropertyList()
 		{
 			this.changedActionList.Clear();
@@ -4370,13 +4370,13 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C2BD RID: 49853 RVA: 0x0047AEE0 File Offset: 0x004790E0
+		// Token: 0x0600C323 RID: 49955 RVA: 0x0047DFF0 File Offset: 0x0047C1F0
 		public void WriteSpecial(PooledBinaryWriter bw)
 		{
 			this.ViewerData.WriteSpecial(bw);
 		}
 
-		// Token: 0x0600C2BE RID: 49854 RVA: 0x0047AEEE File Offset: 0x004790EE
+		// Token: 0x0600C324 RID: 49956 RVA: 0x0047DFFE File Offset: 0x0047C1FE
 		public void WriteMain(PooledBinaryWriter bw)
 		{
 			bw.Write(TwitchManager.MainFileVersion);
@@ -4384,7 +4384,7 @@ namespace Twitch
 			this.ViewerData.WriteSpecial(bw);
 		}
 
-		// Token: 0x0600C2BF RID: 49855 RVA: 0x0047AF14 File Offset: 0x00479114
+		// Token: 0x0600C325 RID: 49957 RVA: 0x0047E024 File Offset: 0x0047C224
 		public void Read(PooledBinaryReader br)
 		{
 			this.CurrentFileVersion = br.ReadByte();
@@ -4625,13 +4625,13 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C2C0 RID: 49856 RVA: 0x0047B5A7 File Offset: 0x004797A7
+		// Token: 0x0600C326 RID: 49958 RVA: 0x0047E6B7 File Offset: 0x0047C8B7
 		public void ReadSpecial(PooledBinaryReader br)
 		{
 			this.ViewerData.ReadSpecial(br, 1);
 		}
 
-		// Token: 0x0600C2C1 RID: 49857 RVA: 0x0047B5B6 File Offset: 0x004797B6
+		// Token: 0x0600C327 RID: 49959 RVA: 0x0047E6C6 File Offset: 0x0047C8C6
 		public void ReadMain(PooledBinaryReader br)
 		{
 			this.CurrentMainFileVersion = br.ReadByte();
@@ -4639,7 +4639,7 @@ namespace Twitch
 			this.ViewerData.ReadSpecial(br, this.CurrentMainFileVersion);
 		}
 
-		// Token: 0x0600C2C2 RID: 49858 RVA: 0x0047B5E4 File Offset: 0x004797E4
+		// Token: 0x0600C328 RID: 49960 RVA: 0x0047E6F4 File Offset: 0x0047C8F4
 		public void SendChannelPointOutputMessage(string name, ViewerEntry entry)
 		{
 			if (entry.SpecialPoints == 0f)
@@ -4650,31 +4650,31 @@ namespace Twitch
 			this.ircClient.SendChannelMessage(string.Format(this.chatOutput_PointsWithSpecial, name, entry.CombinedPoints, entry.SpecialPoints), true);
 		}
 
-		// Token: 0x0600C2C3 RID: 49859 RVA: 0x0047B650 File Offset: 0x00479850
+		// Token: 0x0600C329 RID: 49961 RVA: 0x0047E760 File Offset: 0x0047C960
 		public void SendChannelCreditOutputMessage(string name, ViewerEntry entry)
 		{
 			this.ircClient.SendChannelMessage(string.Format(this.chatOutput_BitCredits, name, entry.BitCredits), true);
 		}
 
-		// Token: 0x0600C2C4 RID: 49860 RVA: 0x0047B675 File Offset: 0x00479875
+		// Token: 0x0600C32A RID: 49962 RVA: 0x0047E785 File Offset: 0x0047C985
 		public void SendChannelPointOutputMessage(string name)
 		{
 			this.SendChannelPointOutputMessage(name, this.ViewerData.GetViewerEntry(name));
 		}
 
-		// Token: 0x0600C2C5 RID: 49861 RVA: 0x0047B68A File Offset: 0x0047988A
+		// Token: 0x0600C32B RID: 49963 RVA: 0x0047E79A File Offset: 0x0047C99A
 		public void SendChannelCreditOutputMessage(string name)
 		{
 			this.SendChannelCreditOutputMessage(name, this.ViewerData.GetViewerEntry(name));
 		}
 
-		// Token: 0x0600C2C6 RID: 49862 RVA: 0x0047B69F File Offset: 0x0047989F
+		// Token: 0x0600C32C RID: 49964 RVA: 0x0047E7AF File Offset: 0x0047C9AF
 		public void SendChannelMessage(string message, bool useQueue = true)
 		{
 			this.ircClient.SendChannelMessage(message, useQueue);
 		}
 
-		// Token: 0x0600C2C7 RID: 49863 RVA: 0x0047B6B0 File Offset: 0x004798B0
+		// Token: 0x0600C32D RID: 49965 RVA: 0x0047E7C0 File Offset: 0x0047C9C0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void UpdateActionCooldowns(float modifier)
 		{
@@ -4687,7 +4687,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C2C8 RID: 49864 RVA: 0x0047B718 File Offset: 0x00479918
+		// Token: 0x0600C32E RID: 49966 RVA: 0x0047E828 File Offset: 0x0047CA28
 		public void SetupAvailableCommands()
 		{
 			this.AvailableCommands.Clear();
@@ -4779,7 +4779,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C2C9 RID: 49865 RVA: 0x0047B9B4 File Offset: 0x00479BB4
+		// Token: 0x0600C32F RID: 49967 RVA: 0x0047EAC4 File Offset: 0x0047CCC4
 		public void SetupAvailableCommandsWithOutput(int lastGameStage, bool displayMessage)
 		{
 			this.AvailableCommands.Clear();
@@ -4888,7 +4888,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C2CA RID: 49866 RVA: 0x0047BCDC File Offset: 0x00479EDC
+		// Token: 0x0600C330 RID: 49968 RVA: 0x0047EDEC File Offset: 0x0047CFEC
 		public void HandleCooldownActionLocking()
 		{
 			foreach (string text in this.AvailableCommands.Keys)
@@ -4923,7 +4923,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C2CB RID: 49867 RVA: 0x0047BDB8 File Offset: 0x00479FB8
+		// Token: 0x0600C331 RID: 49969 RVA: 0x0047EEC8 File Offset: 0x0047D0C8
 		public void PushBalanceToExtensionQueue(string userID, int creditBalance)
 		{
 			if (this.extensionManager != null)
@@ -4932,7 +4932,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C2CC RID: 49868 RVA: 0x0047BDD4 File Offset: 0x00479FD4
+		// Token: 0x0600C332 RID: 49970 RVA: 0x0047EEE4 File Offset: 0x0047D0E4
 		public void DisplayActions()
 		{
 			int count = this.ActionMessages.Count;
@@ -4943,7 +4943,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C2CD RID: 49869 RVA: 0x0047BE14 File Offset: 0x0047A014
+		// Token: 0x0600C333 RID: 49971 RVA: 0x0047EF24 File Offset: 0x0047D124
 		public void DisplayCommands(bool isBroadcaster, bool isMod, bool isVIP, bool isSub)
 		{
 			StringBuilder stringBuilder = new StringBuilder();
@@ -4986,7 +4986,7 @@ namespace Twitch
 			this.ircClient.SendChannelMessage(string.Format(this.chatOutput_Commands, stringBuilder.ToString()), true);
 		}
 
-		// Token: 0x0600C2CE RID: 49870 RVA: 0x0047BF10 File Offset: 0x0047A110
+		// Token: 0x0600C334 RID: 49972 RVA: 0x0047F020 File Offset: 0x0047D220
 		public void AddTip(string tipname)
 		{
 			string text = Localization.Get(tipname, false, null);
@@ -4998,7 +4998,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C2CF RID: 49871 RVA: 0x0047BF5E File Offset: 0x0047A15E
+		// Token: 0x0600C335 RID: 49973 RVA: 0x0047F06E File Offset: 0x0047D26E
 		public void DisplayGameStage()
 		{
 			if (this.LocalPlayer != null)
@@ -5007,13 +5007,13 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C2D0 RID: 49872 RVA: 0x0047BF95 File Offset: 0x0047A195
+		// Token: 0x0600C336 RID: 49974 RVA: 0x0047F0A5 File Offset: 0x0047D2A5
 		public bool CheckIfTwitchKill(EntityPlayer player)
 		{
 			return this.twitchPlayerDeathsThisFrame.Contains(player);
 		}
 
-		// Token: 0x0600C2D1 RID: 49873 RVA: 0x0047BFA4 File Offset: 0x0047A1A4
+		// Token: 0x0600C337 RID: 49975 RVA: 0x0047F0B4 File Offset: 0x0047D2B4
 		public bool LiveListContains(int entityID)
 		{
 			for (int i = 0; i < this.liveList.Count; i++)
@@ -5026,7 +5026,7 @@ namespace Twitch
 			return false;
 		}
 
-		// Token: 0x0600C2D6 RID: 49878 RVA: 0x0047C116 File Offset: 0x0047A316
+		// Token: 0x0600C33C RID: 49980 RVA: 0x0047F226 File Offset: 0x0047D426
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool <LoadMainViewerData>g__LoadViewerDataFromStorage|386_0(UserDataStorageType storageType)
@@ -5034,682 +5034,682 @@ namespace Twitch
 			return this.LoadLatestMainViewerData(storageType) || this.LoadMainViewerData(storageType) || this.LoadSpecialViewerData(storageType);
 		}
 
-		// Token: 0x040091C6 RID: 37318
+		// Token: 0x0400922A RID: 37418
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static TwitchManager instance = null;
 
-		// Token: 0x040091C7 RID: 37319
+		// Token: 0x0400922B RID: 37419
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const float SAVE_TIME_SEC = 30f;
 
-		// Token: 0x040091C8 RID: 37320
+		// Token: 0x0400922C RID: 37420
 		public float saveTime;
 
-		// Token: 0x040091C9 RID: 37321
+		// Token: 0x0400922D RID: 37421
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ThreadManager.ThreadInfo dataSaveThreadInfo;
 
-		// Token: 0x040091CA RID: 37322
+		// Token: 0x0400922E RID: 37422
 		public static byte FileVersion = 26;
 
-		// Token: 0x040091CC RID: 37324
+		// Token: 0x04009230 RID: 37424
 		public static byte MainFileVersion = 3;
 
-		// Token: 0x040091CE RID: 37326
+		// Token: 0x04009232 RID: 37426
 		public TwitchIRCClient ircClient;
 
-		// Token: 0x040091CF RID: 37327
-		public ExtensionManager extensionManager;
-
-		// Token: 0x040091D0 RID: 37328
-		[PublicizedFrom(EAccessModifier.Private)]
-		public int resetClientAttempts;
-
-		// Token: 0x040091D1 RID: 37329
-		[PublicizedFrom(EAccessModifier.Private)]
-		public bool overrideProgression;
-
-		// Token: 0x040091D4 RID: 37332
-		[PublicizedFrom(EAccessModifier.Private)]
-		public int commandsAvailable = -1;
-
-		// Token: 0x040091D5 RID: 37333
-		public Dictionary<string, TwitchAction> AvailableCommands = new Dictionary<string, TwitchAction>();
-
-		// Token: 0x040091D6 RID: 37334
-		public Dictionary<string, string> AlternateCommands = new Dictionary<string, string>();
-
-		// Token: 0x040091D7 RID: 37335
-		public TwitchManager.PimpPotSettings PimpPotType = TwitchManager.PimpPotSettings.EnabledSP;
-
-		// Token: 0x040091D8 RID: 37336
-		public static int PimpPotDefault = 500;
-
-		// Token: 0x040091D9 RID: 37337
-		[PublicizedFrom(EAccessModifier.Private)]
-		public TwitchManager.IntegrationSettings integrationSetting = TwitchManager.IntegrationSettings.Both;
-
-		// Token: 0x040091DA RID: 37338
-		[PublicizedFrom(EAccessModifier.Private)]
-		public float actionCooldownModifier = 1f;
-
-		// Token: 0x040091DB RID: 37339
-		[PublicizedFrom(EAccessModifier.Private)]
-		public const int HistoryItemMax = 500;
-
-		// Token: 0x040091DC RID: 37340
-		public float ActionPotPercentage = 0.15f;
-
-		// Token: 0x040091DD RID: 37341
-		public float BitPotPercentage = 0.25f;
-
-		// Token: 0x040091DE RID: 37342
-		public int RewardPot = TwitchManager.PimpPotDefault;
-
-		// Token: 0x040091DF RID: 37343
-		public int BitPot;
-
-		// Token: 0x040091E0 RID: 37344
-		public int PartyKillRewardMax = 250;
-
-		// Token: 0x040091E1 RID: 37345
-		public EntityPlayerLocal LocalPlayer;
-
-		// Token: 0x040091E2 RID: 37346
-		public bool LocalPlayerInLandClaim;
-
-		// Token: 0x040091E3 RID: 37347
-		public TwitchManager.CooldownTypes CooldownType = TwitchManager.CooldownTypes.Startup;
-
-		// Token: 0x040091E4 RID: 37348
-		public float CooldownTime = 300f;
-
-		// Token: 0x040091E5 RID: 37349
-		public float CurrentCooldownFill;
-
-		// Token: 0x040091E6 RID: 37350
-		public float CooldownFillMax = 50f;
-
-		// Token: 0x040091E7 RID: 37351
-		public int NextCooldownTime = 180;
-
-		// Token: 0x040091E8 RID: 37352
-		public bool AllowCrateSharing;
-
-		// Token: 0x040091E9 RID: 37353
-		public bool AllowBitEvents = true;
-
-		// Token: 0x040091EA RID: 37354
-		public bool AllowSubEvents = true;
-
-		// Token: 0x040091EB RID: 37355
-		public bool AllowGiftSubEvents = true;
-
-		// Token: 0x040091EC RID: 37356
-		public bool AllowCharityEvents = true;
-
-		// Token: 0x040091ED RID: 37357
-		public bool AllowRaidEvents = true;
-
-		// Token: 0x040091EE RID: 37358
-		public bool AllowHypeTrainEvents = true;
-
-		// Token: 0x040091EF RID: 37359
-		public bool AllowCreatorGoalEvents = true;
-
-		// Token: 0x040091F0 RID: 37360
-		public bool AllowChannelPointRedemptions = true;
-
-		// Token: 0x040091F1 RID: 37361
-		public List<CooldownPreset> CooldownPresets = new List<CooldownPreset>();
-
-		// Token: 0x040091F2 RID: 37362
-		public int CooldownPresetIndex;
-
-		// Token: 0x040091F3 RID: 37363
-		public CooldownPreset CurrentCooldownPreset;
-
-		// Token: 0x040091F4 RID: 37364
-		public List<TwitchActionPreset> ActionPresets = new List<TwitchActionPreset>();
-
-		// Token: 0x040091F5 RID: 37365
-		public List<TwitchVotePreset> VotePresets = new List<TwitchVotePreset>();
-
-		// Token: 0x040091F6 RID: 37366
-		public List<TwitchEventPreset> EventPresets = new List<TwitchEventPreset>();
-
-		// Token: 0x040091F7 RID: 37367
-		public int ActionPresetIndex;
-
-		// Token: 0x040091F8 RID: 37368
-		public int VotePresetIndex;
-
-		// Token: 0x040091F9 RID: 37369
-		public int EventPresetIndex;
-
-		// Token: 0x040091FA RID: 37370
-		public TwitchActionPreset CurrentActionPreset;
-
-		// Token: 0x040091FB RID: 37371
-		public TwitchVotePreset CurrentVotePreset;
-
-		// Token: 0x040091FC RID: 37372
-		public TwitchEventPreset CurrentEventPreset;
-
-		// Token: 0x040091FD RID: 37373
-		public bool UIDirty;
-
-		// Token: 0x040091FE RID: 37374
-		[PublicizedFrom(EAccessModifier.Private)]
-		public float updateTime = 1f;
-
-		// Token: 0x040091FF RID: 37375
-		public float ExtensionCheckTime;
-
-		// Token: 0x04009200 RID: 37376
-		[PublicizedFrom(EAccessModifier.Private)]
-		public World world;
-
-		// Token: 0x04009201 RID: 37377
-		public int lastGameDay = -1;
-
-		// Token: 0x04009202 RID: 37378
-		public int currentBMDayEnd = -1;
-
-		// Token: 0x04009203 RID: 37379
-		public int nextBMDay = -1;
-
-		// Token: 0x04009204 RID: 37380
-		public int BMCooldownStart;
-
-		// Token: 0x04009205 RID: 37381
-		public int BMCooldownEnd;
-
-		// Token: 0x04009206 RID: 37382
-		public int BitPointModifier = 1;
-
-		// Token: 0x04009207 RID: 37383
-		public int SubPointModifier = 1;
-
-		// Token: 0x04009208 RID: 37384
-		public int GiftSubPointModifier = 2;
-
-		// Token: 0x04009209 RID: 37385
-		public int RaidPointAdd = 1000;
-
-		// Token: 0x0400920A RID: 37386
-		public int RaidViewerMinimum = 10;
-
-		// Token: 0x0400920B RID: 37387
-		public int HypeTrainLevel;
-
-		// Token: 0x0400920C RID: 37388
-		[PublicizedFrom(EAccessModifier.Private)]
-		public float bitPriceMultiplier = 1f;
-
-		// Token: 0x0400920D RID: 37389
-		public static TwitchLeaderboardStats LeaderboardStats = new TwitchLeaderboardStats();
-
-		// Token: 0x0400920E RID: 37390
-		public bool isBMActive;
-
-		// Token: 0x0400920F RID: 37391
-		public TwitchVoteLockTypes VoteLockedLevel;
-
-		// Token: 0x04009210 RID: 37392
-		public List<TwitchActionHistoryEntry> ActionHistory = new List<TwitchActionHistoryEntry>();
-
-		// Token: 0x04009211 RID: 37393
-		public List<TwitchActionHistoryEntry> VoteHistory = new List<TwitchActionHistoryEntry>();
-
-		// Token: 0x04009212 RID: 37394
-		public List<TwitchActionHistoryEntry> EventHistory = new List<TwitchActionHistoryEntry>();
-
-		// Token: 0x04009213 RID: 37395
-		public List<TwitchLeaderboardEntry> Leaderboard = new List<TwitchLeaderboardEntry>();
-
-		// Token: 0x04009214 RID: 37396
-		public List<TwitchRespawnEntry> RespawnEntries = new List<TwitchRespawnEntry>();
-
-		// Token: 0x04009215 RID: 37397
-		public int UseActionsDuringBloodmoon = 2;
-
-		// Token: 0x04009216 RID: 37398
-		public int UseActionsDuringQuests = 2;
-
-		// Token: 0x04009217 RID: 37399
-		public bool InitialCooldownSet;
-
-		// Token: 0x0400921A RID: 37402
-		public List<EntityPlayer> twitchPlayerDeathsThisFrame = new List<EntityPlayer>();
-
-		// Token: 0x0400921B RID: 37403
-		[PublicizedFrom(EAccessModifier.Private)]
-		public TwitchManager.InitStates initState;
-
-		// Token: 0x0400921C RID: 37404
-		[PublicizedFrom(EAccessModifier.Private)]
-		public bool isLoaded;
-
-		// Token: 0x0400921D RID: 37405
-		public XUi LocalPlayerXUi;
-
-		// Token: 0x0400921E RID: 37406
-		public float CurrentUnityTime;
-
-		// Token: 0x0400921F RID: 37407
-		[PublicizedFrom(EAccessModifier.Private)]
-		public bool resetCommandsNeeded;
-
-		// Token: 0x04009220 RID: 37408
-		[PublicizedFrom(EAccessModifier.Private)]
-		public bool respawnEventNeeded;
-
-		// Token: 0x04009221 RID: 37409
-		[PublicizedFrom(EAccessModifier.Private)]
-		public bool checkingExtensionInstalled;
-
-		// Token: 0x04009222 RID: 37410
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string broadcasterType = "";
-
-		// Token: 0x04009223 RID: 37411
-		[PublicizedFrom(EAccessModifier.Private)]
-		public List<TwitchMessageEntry> inGameChatQueue = new List<TwitchMessageEntry>();
-
-		// Token: 0x0400922A RID: 37418
-		public TwitchAuthentication Authentication;
-
-		// Token: 0x0400922B RID: 37419
-		public EventSubClient EventSub;
-
-		// Token: 0x0400922C RID: 37420
-		public bool HasViewedSettings;
-
-		// Token: 0x0400922D RID: 37421
-		public string DeniedCrateEvent = "";
-
-		// Token: 0x0400922E RID: 37422
-		public string StealingCrateEvent = "";
-
-		// Token: 0x0400922F RID: 37423
-		public string PartyRespawnEvent = "";
-
-		// Token: 0x04009230 RID: 37424
-		public string OnPlayerDeathEvent = "";
-
-		// Token: 0x04009231 RID: 37425
-		public string OnPlayerRespawnEvent = "";
-
-		// Token: 0x04009232 RID: 37426
-		public List<string> tipTitleList = new List<string>();
-
 		// Token: 0x04009233 RID: 37427
-		public List<string> tipDescriptionList = new List<string>();
+		public ExtensionManager extensionManager;
 
 		// Token: 0x04009234 RID: 37428
 		[PublicizedFrom(EAccessModifier.Private)]
-		public int extensionActiveCheckFailures;
+		public int resetClientAttempts;
 
 		// Token: 0x04009235 RID: 37429
 		[PublicizedFrom(EAccessModifier.Private)]
-		public string chatOutput_ActivatedAction;
-
-		// Token: 0x04009236 RID: 37430
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string chatOutput_ActivatedBitAction;
-
-		// Token: 0x04009237 RID: 37431
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string chatOutput_BitCredits;
+		public bool overrideProgression;
 
 		// Token: 0x04009238 RID: 37432
 		[PublicizedFrom(EAccessModifier.Private)]
-		public string chatOutput_BitEvent;
+		public int commandsAvailable = -1;
 
 		// Token: 0x04009239 RID: 37433
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string chatOutput_BitPotBalance;
+		public Dictionary<string, TwitchAction> AvailableCommands = new Dictionary<string, TwitchAction>();
 
 		// Token: 0x0400923A RID: 37434
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string chatOutput_ChannelPointEvent;
+		public Dictionary<string, string> AlternateCommands = new Dictionary<string, string>();
 
 		// Token: 0x0400923B RID: 37435
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string chatOutput_CharityEvent;
+		public TwitchManager.PimpPotSettings PimpPotType = TwitchManager.PimpPotSettings.EnabledSP;
 
 		// Token: 0x0400923C RID: 37436
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string chatOutput_CooldownComplete;
+		public static int PimpPotDefault = 500;
 
 		// Token: 0x0400923D RID: 37437
 		[PublicizedFrom(EAccessModifier.Private)]
-		public string chatOutput_CooldownStarted;
+		public TwitchManager.IntegrationSettings integrationSetting = TwitchManager.IntegrationSettings.Both;
 
 		// Token: 0x0400923E RID: 37438
 		[PublicizedFrom(EAccessModifier.Private)]
-		public string chatOutput_CooldownTime;
+		public float actionCooldownModifier = 1f;
 
 		// Token: 0x0400923F RID: 37439
 		[PublicizedFrom(EAccessModifier.Private)]
-		public string chatOutput_Commands;
+		public const int HistoryItemMax = 500;
 
 		// Token: 0x04009240 RID: 37440
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string chatOutput_CreatorGoalEvent;
+		public float ActionPotPercentage = 0.15f;
 
 		// Token: 0x04009241 RID: 37441
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string chatOutput_DonateBits;
+		public float BitPotPercentage = 0.25f;
 
 		// Token: 0x04009242 RID: 37442
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string chatOutput_DonateCharity;
+		public int RewardPot = TwitchManager.PimpPotDefault;
 
 		// Token: 0x04009243 RID: 37443
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string chatOutput_Gamestage;
+		public int BitPot;
 
 		// Token: 0x04009244 RID: 37444
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string chatOutput_GiftSubEvent;
+		public int PartyKillRewardMax = 250;
 
 		// Token: 0x04009245 RID: 37445
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string chatOutput_GiftSubs;
+		public EntityPlayerLocal LocalPlayer;
 
 		// Token: 0x04009246 RID: 37446
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string chatOutput_HypeTrainEvent;
+		public bool LocalPlayerInLandClaim;
 
 		// Token: 0x04009247 RID: 37447
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string chatOutput_KilledParty;
+		public TwitchManager.CooldownTypes CooldownType = TwitchManager.CooldownTypes.Startup;
 
 		// Token: 0x04009248 RID: 37448
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string chatOutput_KilledStreamer;
+		public float CooldownTime = 300f;
 
 		// Token: 0x04009249 RID: 37449
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string chatOutput_KilledByBits;
+		public float CurrentCooldownFill;
 
 		// Token: 0x0400924A RID: 37450
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string chatOutput_KilledByHypeTrain;
+		public float CooldownFillMax = 50f;
 
 		// Token: 0x0400924B RID: 37451
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string chatOutput_KilledByVote;
+		public int NextCooldownTime = 180;
 
 		// Token: 0x0400924C RID: 37452
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string chatOutput_NewActions;
+		public bool AllowCrateSharing;
 
 		// Token: 0x0400924D RID: 37453
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string chatOutput_PimpPotBalance;
+		public bool AllowBitEvents = true;
 
 		// Token: 0x0400924E RID: 37454
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string chatOutput_PointsWithSpecial;
+		public bool AllowSubEvents = true;
 
 		// Token: 0x0400924F RID: 37455
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string chatOutput_PointsWithoutSpecial;
+		public bool AllowGiftSubEvents = true;
 
 		// Token: 0x04009250 RID: 37456
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string chatOutput_QueuedBitAction;
+		public bool AllowCharityEvents = true;
 
 		// Token: 0x04009251 RID: 37457
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string chatOutput_RaidEvent;
+		public bool AllowRaidEvents = true;
 
 		// Token: 0x04009252 RID: 37458
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string chatOutput_RaidPoints;
+		public bool AllowHypeTrainEvents = true;
 
 		// Token: 0x04009253 RID: 37459
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string chatOutput_SubEvent;
+		public bool AllowCreatorGoalEvents = true;
 
 		// Token: 0x04009254 RID: 37460
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string chatOutput_Subscribed;
+		public bool AllowChannelPointRedemptions = true;
 
 		// Token: 0x04009255 RID: 37461
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string ingameOutput_ActivatedAction;
+		public List<CooldownPreset> CooldownPresets = new List<CooldownPreset>();
 
 		// Token: 0x04009256 RID: 37462
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string ingameOutput_BitRespawns;
+		public int CooldownPresetIndex;
 
 		// Token: 0x04009257 RID: 37463
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string ingameOutput_DonateBits;
+		public CooldownPreset CurrentCooldownPreset;
 
 		// Token: 0x04009258 RID: 37464
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string ingameOutput_DonateCharity;
+		public List<TwitchActionPreset> ActionPresets = new List<TwitchActionPreset>();
 
 		// Token: 0x04009259 RID: 37465
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string ingameOutput_GiftSubs;
+		public List<TwitchVotePreset> VotePresets = new List<TwitchVotePreset>();
 
 		// Token: 0x0400925A RID: 37466
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string ingameOutput_KilledParty;
+		public List<TwitchEventPreset> EventPresets = new List<TwitchEventPreset>();
 
 		// Token: 0x0400925B RID: 37467
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string ingameOutput_KilledStreamer;
+		public int ActionPresetIndex;
 
 		// Token: 0x0400925C RID: 37468
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string ingameOutput_KilledByBits;
+		public int VotePresetIndex;
 
 		// Token: 0x0400925D RID: 37469
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string ingameOutput_KilledByHypeTrain;
+		public int EventPresetIndex;
 
 		// Token: 0x0400925E RID: 37470
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string ingameOutput_KilledByVote;
+		public TwitchActionPreset CurrentActionPreset;
 
 		// Token: 0x0400925F RID: 37471
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string ingameOutput_RaidPoints;
+		public TwitchVotePreset CurrentVotePreset;
 
 		// Token: 0x04009260 RID: 37472
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string ingameOutput_RefundedAction;
+		public TwitchEventPreset CurrentEventPreset;
 
 		// Token: 0x04009261 RID: 37473
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string ingameOutput_Subscribed;
+		public bool UIDirty;
 
 		// Token: 0x04009262 RID: 37474
 		[PublicizedFrom(EAccessModifier.Private)]
-		public string ingameDeathScreen_Message;
+		public float updateTime = 1f;
 
 		// Token: 0x04009263 RID: 37475
-		[PublicizedFrom(EAccessModifier.Private)]
-		public string ingameBitsDeathScreen_Message;
+		public float ExtensionCheckTime;
 
 		// Token: 0x04009264 RID: 37476
 		[PublicizedFrom(EAccessModifier.Private)]
-		public string ingameHypeTrainDeathScreen_Message;
+		public World world;
 
 		// Token: 0x04009265 RID: 37477
+		public int lastGameDay = -1;
+
+		// Token: 0x04009266 RID: 37478
+		public int currentBMDayEnd = -1;
+
+		// Token: 0x04009267 RID: 37479
+		public int nextBMDay = -1;
+
+		// Token: 0x04009268 RID: 37480
+		public int BMCooldownStart;
+
+		// Token: 0x04009269 RID: 37481
+		public int BMCooldownEnd;
+
+		// Token: 0x0400926A RID: 37482
+		public int BitPointModifier = 1;
+
+		// Token: 0x0400926B RID: 37483
+		public int SubPointModifier = 1;
+
+		// Token: 0x0400926C RID: 37484
+		public int GiftSubPointModifier = 2;
+
+		// Token: 0x0400926D RID: 37485
+		public int RaidPointAdd = 1000;
+
+		// Token: 0x0400926E RID: 37486
+		public int RaidViewerMinimum = 10;
+
+		// Token: 0x0400926F RID: 37487
+		public int HypeTrainLevel;
+
+		// Token: 0x04009270 RID: 37488
+		[PublicizedFrom(EAccessModifier.Private)]
+		public float bitPriceMultiplier = 1f;
+
+		// Token: 0x04009271 RID: 37489
+		public static TwitchLeaderboardStats LeaderboardStats = new TwitchLeaderboardStats();
+
+		// Token: 0x04009272 RID: 37490
+		public bool isBMActive;
+
+		// Token: 0x04009273 RID: 37491
+		public TwitchVoteLockTypes VoteLockedLevel;
+
+		// Token: 0x04009274 RID: 37492
+		public List<TwitchActionHistoryEntry> ActionHistory = new List<TwitchActionHistoryEntry>();
+
+		// Token: 0x04009275 RID: 37493
+		public List<TwitchActionHistoryEntry> VoteHistory = new List<TwitchActionHistoryEntry>();
+
+		// Token: 0x04009276 RID: 37494
+		public List<TwitchActionHistoryEntry> EventHistory = new List<TwitchActionHistoryEntry>();
+
+		// Token: 0x04009277 RID: 37495
+		public List<TwitchLeaderboardEntry> Leaderboard = new List<TwitchLeaderboardEntry>();
+
+		// Token: 0x04009278 RID: 37496
+		public List<TwitchRespawnEntry> RespawnEntries = new List<TwitchRespawnEntry>();
+
+		// Token: 0x04009279 RID: 37497
+		public int UseActionsDuringBloodmoon = 2;
+
+		// Token: 0x0400927A RID: 37498
+		public int UseActionsDuringQuests = 2;
+
+		// Token: 0x0400927B RID: 37499
+		public bool InitialCooldownSet;
+
+		// Token: 0x0400927E RID: 37502
+		public List<EntityPlayer> twitchPlayerDeathsThisFrame = new List<EntityPlayer>();
+
+		// Token: 0x0400927F RID: 37503
+		[PublicizedFrom(EAccessModifier.Private)]
+		public TwitchManager.InitStates initState;
+
+		// Token: 0x04009280 RID: 37504
+		[PublicizedFrom(EAccessModifier.Private)]
+		public bool isLoaded;
+
+		// Token: 0x04009281 RID: 37505
+		public XUi LocalPlayerXUi;
+
+		// Token: 0x04009282 RID: 37506
+		public float CurrentUnityTime;
+
+		// Token: 0x04009283 RID: 37507
+		[PublicizedFrom(EAccessModifier.Private)]
+		public bool resetCommandsNeeded;
+
+		// Token: 0x04009284 RID: 37508
+		[PublicizedFrom(EAccessModifier.Private)]
+		public bool respawnEventNeeded;
+
+		// Token: 0x04009285 RID: 37509
+		[PublicizedFrom(EAccessModifier.Private)]
+		public bool checkingExtensionInstalled;
+
+		// Token: 0x04009286 RID: 37510
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string broadcasterType = "";
+
+		// Token: 0x04009287 RID: 37511
+		[PublicizedFrom(EAccessModifier.Private)]
+		public List<TwitchMessageEntry> inGameChatQueue = new List<TwitchMessageEntry>();
+
+		// Token: 0x0400928E RID: 37518
+		public TwitchAuthentication Authentication;
+
+		// Token: 0x0400928F RID: 37519
+		public EventSubClient EventSub;
+
+		// Token: 0x04009290 RID: 37520
+		public bool HasViewedSettings;
+
+		// Token: 0x04009291 RID: 37521
+		public string DeniedCrateEvent = "";
+
+		// Token: 0x04009292 RID: 37522
+		public string StealingCrateEvent = "";
+
+		// Token: 0x04009293 RID: 37523
+		public string PartyRespawnEvent = "";
+
+		// Token: 0x04009294 RID: 37524
+		public string OnPlayerDeathEvent = "";
+
+		// Token: 0x04009295 RID: 37525
+		public string OnPlayerRespawnEvent = "";
+
+		// Token: 0x04009296 RID: 37526
+		public List<string> tipTitleList = new List<string>();
+
+		// Token: 0x04009297 RID: 37527
+		public List<string> tipDescriptionList = new List<string>();
+
+		// Token: 0x04009298 RID: 37528
+		[PublicizedFrom(EAccessModifier.Private)]
+		public int extensionActiveCheckFailures;
+
+		// Token: 0x04009299 RID: 37529
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string chatOutput_ActivatedAction;
+
+		// Token: 0x0400929A RID: 37530
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string chatOutput_ActivatedBitAction;
+
+		// Token: 0x0400929B RID: 37531
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string chatOutput_BitCredits;
+
+		// Token: 0x0400929C RID: 37532
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string chatOutput_BitEvent;
+
+		// Token: 0x0400929D RID: 37533
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string chatOutput_BitPotBalance;
+
+		// Token: 0x0400929E RID: 37534
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string chatOutput_ChannelPointEvent;
+
+		// Token: 0x0400929F RID: 37535
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string chatOutput_CharityEvent;
+
+		// Token: 0x040092A0 RID: 37536
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string chatOutput_CooldownComplete;
+
+		// Token: 0x040092A1 RID: 37537
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string chatOutput_CooldownStarted;
+
+		// Token: 0x040092A2 RID: 37538
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string chatOutput_CooldownTime;
+
+		// Token: 0x040092A3 RID: 37539
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string chatOutput_Commands;
+
+		// Token: 0x040092A4 RID: 37540
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string chatOutput_CreatorGoalEvent;
+
+		// Token: 0x040092A5 RID: 37541
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string chatOutput_DonateBits;
+
+		// Token: 0x040092A6 RID: 37542
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string chatOutput_DonateCharity;
+
+		// Token: 0x040092A7 RID: 37543
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string chatOutput_Gamestage;
+
+		// Token: 0x040092A8 RID: 37544
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string chatOutput_GiftSubEvent;
+
+		// Token: 0x040092A9 RID: 37545
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string chatOutput_GiftSubs;
+
+		// Token: 0x040092AA RID: 37546
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string chatOutput_HypeTrainEvent;
+
+		// Token: 0x040092AB RID: 37547
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string chatOutput_KilledParty;
+
+		// Token: 0x040092AC RID: 37548
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string chatOutput_KilledStreamer;
+
+		// Token: 0x040092AD RID: 37549
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string chatOutput_KilledByBits;
+
+		// Token: 0x040092AE RID: 37550
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string chatOutput_KilledByHypeTrain;
+
+		// Token: 0x040092AF RID: 37551
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string chatOutput_KilledByVote;
+
+		// Token: 0x040092B0 RID: 37552
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string chatOutput_NewActions;
+
+		// Token: 0x040092B1 RID: 37553
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string chatOutput_PimpPotBalance;
+
+		// Token: 0x040092B2 RID: 37554
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string chatOutput_PointsWithSpecial;
+
+		// Token: 0x040092B3 RID: 37555
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string chatOutput_PointsWithoutSpecial;
+
+		// Token: 0x040092B4 RID: 37556
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string chatOutput_QueuedBitAction;
+
+		// Token: 0x040092B5 RID: 37557
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string chatOutput_RaidEvent;
+
+		// Token: 0x040092B6 RID: 37558
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string chatOutput_RaidPoints;
+
+		// Token: 0x040092B7 RID: 37559
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string chatOutput_SubEvent;
+
+		// Token: 0x040092B8 RID: 37560
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string chatOutput_Subscribed;
+
+		// Token: 0x040092B9 RID: 37561
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string ingameOutput_ActivatedAction;
+
+		// Token: 0x040092BA RID: 37562
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string ingameOutput_BitRespawns;
+
+		// Token: 0x040092BB RID: 37563
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string ingameOutput_DonateBits;
+
+		// Token: 0x040092BC RID: 37564
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string ingameOutput_DonateCharity;
+
+		// Token: 0x040092BD RID: 37565
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string ingameOutput_GiftSubs;
+
+		// Token: 0x040092BE RID: 37566
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string ingameOutput_KilledParty;
+
+		// Token: 0x040092BF RID: 37567
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string ingameOutput_KilledStreamer;
+
+		// Token: 0x040092C0 RID: 37568
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string ingameOutput_KilledByBits;
+
+		// Token: 0x040092C1 RID: 37569
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string ingameOutput_KilledByHypeTrain;
+
+		// Token: 0x040092C2 RID: 37570
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string ingameOutput_KilledByVote;
+
+		// Token: 0x040092C3 RID: 37571
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string ingameOutput_RaidPoints;
+
+		// Token: 0x040092C4 RID: 37572
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string ingameOutput_RefundedAction;
+
+		// Token: 0x040092C5 RID: 37573
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string ingameOutput_Subscribed;
+
+		// Token: 0x040092C6 RID: 37574
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string ingameDeathScreen_Message;
+
+		// Token: 0x040092C7 RID: 37575
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string ingameBitsDeathScreen_Message;
+
+		// Token: 0x040092C8 RID: 37576
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string ingameHypeTrainDeathScreen_Message;
+
+		// Token: 0x040092C9 RID: 37577
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string ingameVoteDeathScreen_Message;
 
-		// Token: 0x04009266 RID: 37478
+		// Token: 0x040092CA RID: 37578
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string subPointDisplay;
 
-		// Token: 0x04009267 RID: 37479
+		// Token: 0x040092CB RID: 37579
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Dictionary<string, TwitchRandomActionGroup> randomGroups = new Dictionary<string, TwitchRandomActionGroup>();
 
-		// Token: 0x04009268 RID: 37480
+		// Token: 0x040092CC RID: 37580
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Dictionary<string, List<TwitchAction>> randomKeys = new Dictionary<string, List<TwitchAction>>();
 
-		// Token: 0x04009269 RID: 37481
+		// Token: 0x040092CD RID: 37581
 		public List<BaseTwitchCommand> TwitchCommandList = new List<BaseTwitchCommand>();
 
-		// Token: 0x0400926A RID: 37482
+		// Token: 0x040092CE RID: 37582
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public Dictionary<EntityPlayer, TwitchManager.TwitchPartyMemberInfo> PartyInfo = new Dictionary<EntityPlayer, TwitchManager.TwitchPartyMemberInfo>();
 
-		// Token: 0x0400926B RID: 37483
+		// Token: 0x040092CF RID: 37583
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool lastAlive;
 
-		// Token: 0x0400926C RID: 37484
+		// Token: 0x040092D0 RID: 37584
 		public static string DeathText = "";
 
-		// Token: 0x0400926D RID: 37485
+		// Token: 0x040092D1 RID: 37585
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool twitchActive = true;
 
-		// Token: 0x0400926E RID: 37486
+		// Token: 0x040092D2 RID: 37586
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<TwitchActionEntry> QueuedActionEntries = new List<TwitchActionEntry>();
 
-		// Token: 0x0400926F RID: 37487
+		// Token: 0x040092D3 RID: 37587
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<TwitchActionEntry> LiveActionEntries = new List<TwitchActionEntry>();
 
-		// Token: 0x04009270 RID: 37488
+		// Token: 0x040092D4 RID: 37588
 		public List<TwitchEventActionEntry> EventQueue = new List<TwitchEventActionEntry>();
 
-		// Token: 0x04009271 RID: 37489
+		// Token: 0x040092D5 RID: 37589
 		public List<TwitchEventActionEntry> LiveEvents = new List<TwitchEventActionEntry>();
 
-		// Token: 0x04009272 RID: 37490
+		// Token: 0x040092D6 RID: 37590
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<TwitchSpawnedEntityEntry> liveList = new List<TwitchSpawnedEntityEntry>();
 
-		// Token: 0x04009273 RID: 37491
+		// Token: 0x040092D7 RID: 37591
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<TwitchSpawnedBlocksEntry> liveBlockList = new List<TwitchSpawnedBlocksEntry>();
 
-		// Token: 0x04009274 RID: 37492
+		// Token: 0x040092D8 RID: 37592
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<TwitchRecentlyRemovedEntityEntry> recentlyDeadList = new List<TwitchRecentlyRemovedEntityEntry>();
 
-		// Token: 0x04009275 RID: 37493
+		// Token: 0x040092D9 RID: 37593
 		public List<TwitchSpawnedEntityEntry> actionSpawnLiveList = new List<TwitchSpawnedEntityEntry>();
 
-		// Token: 0x04009276 RID: 37494
+		// Token: 0x040092DA RID: 37594
 		public bool HasDataChanges;
 
-		// Token: 0x04009277 RID: 37495
+		// Token: 0x040092DB RID: 37595
 		public List<string> changedActionList = new List<string>();
 
-		// Token: 0x04009278 RID: 37496
+		// Token: 0x040092DC RID: 37596
 		public List<string> changedEnabledVoteList = new List<string>();
 
-		// Token: 0x04009279 RID: 37497
+		// Token: 0x040092DD RID: 37597
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<string> ActionMessages = new List<string>();
 
-		// Token: 0x0400927A RID: 37498
+		// Token: 0x040092DE RID: 37598
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float nextDisplayCommandsTime;
 
-		// Token: 0x020018A6 RID: 6310
+		// Token: 0x020018B6 RID: 6326
 		public enum PimpPotSettings
 		{
-			// Token: 0x0400927C RID: 37500
+			// Token: 0x040092E0 RID: 37600
 			Disabled,
-			// Token: 0x0400927D RID: 37501
+			// Token: 0x040092E1 RID: 37601
 			EnabledSP,
-			// Token: 0x0400927E RID: 37502
+			// Token: 0x040092E2 RID: 37602
 			EnabledPP
 		}
 
-		// Token: 0x020018A7 RID: 6311
+		// Token: 0x020018B7 RID: 6327
 		public enum IntegrationSettings
 		{
-			// Token: 0x04009280 RID: 37504
+			// Token: 0x040092E4 RID: 37604
 			ExtensionOnly,
-			// Token: 0x04009281 RID: 37505
+			// Token: 0x040092E5 RID: 37605
 			Both
 		}
 
-		// Token: 0x020018A8 RID: 6312
+		// Token: 0x020018B8 RID: 6328
 		public enum CooldownTypes
 		{
-			// Token: 0x04009283 RID: 37507
+			// Token: 0x040092E7 RID: 37607
 			None,
-			// Token: 0x04009284 RID: 37508
+			// Token: 0x040092E8 RID: 37608
 			Startup,
-			// Token: 0x04009285 RID: 37509
+			// Token: 0x040092E9 RID: 37609
 			Time,
-			// Token: 0x04009286 RID: 37510
+			// Token: 0x040092EA RID: 37610
 			MaxReached,
-			// Token: 0x04009287 RID: 37511
+			// Token: 0x040092EB RID: 37611
 			MaxReachedWaiting,
-			// Token: 0x04009288 RID: 37512
+			// Token: 0x040092EC RID: 37612
 			BloodMoonDisabled,
-			// Token: 0x04009289 RID: 37513
+			// Token: 0x040092ED RID: 37613
 			BloodMoonCooldown,
-			// Token: 0x0400928A RID: 37514
+			// Token: 0x040092EE RID: 37614
 			QuestDisabled,
-			// Token: 0x0400928B RID: 37515
+			// Token: 0x040092EF RID: 37615
 			QuestCooldown,
-			// Token: 0x0400928C RID: 37516
+			// Token: 0x040092F0 RID: 37616
 			SafeCooldown,
-			// Token: 0x0400928D RID: 37517
+			// Token: 0x040092F1 RID: 37617
 			SafeCooldownExit
 		}
 
-		// Token: 0x020018A9 RID: 6313
+		// Token: 0x020018B9 RID: 6329
 		public enum InitStates
 		{
-			// Token: 0x0400928F RID: 37519
+			// Token: 0x040092F3 RID: 37619
 			Setup,
-			// Token: 0x04009290 RID: 37520
+			// Token: 0x040092F4 RID: 37620
 			None,
-			// Token: 0x04009291 RID: 37521
+			// Token: 0x040092F5 RID: 37621
 			WaitingForPermission,
-			// Token: 0x04009292 RID: 37522
+			// Token: 0x040092F6 RID: 37622
 			PermissionDenied,
-			// Token: 0x04009293 RID: 37523
+			// Token: 0x040092F7 RID: 37623
 			WaitingForOAuth,
-			// Token: 0x04009294 RID: 37524
+			// Token: 0x040092F8 RID: 37624
 			Authenticating,
-			// Token: 0x04009295 RID: 37525
+			// Token: 0x040092F9 RID: 37625
 			Authenticated,
-			// Token: 0x04009296 RID: 37526
+			// Token: 0x040092FA RID: 37626
 			CheckingForExtension,
-			// Token: 0x04009297 RID: 37527
+			// Token: 0x040092FB RID: 37627
 			Ready,
-			// Token: 0x04009298 RID: 37528
+			// Token: 0x040092FC RID: 37628
 			ExtensionNotInstalled,
-			// Token: 0x04009299 RID: 37529
+			// Token: 0x040092FD RID: 37629
 			Failed
 		}
 
-		// Token: 0x020018AA RID: 6314
+		// Token: 0x020018BA RID: 6330
 		public class TwitchPartyMemberInfo
 		{
-			// Token: 0x0400929A RID: 37530
+			// Token: 0x040092FE RID: 37630
 			public bool LastOptedOut;
 
-			// Token: 0x0400929B RID: 37531
+			// Token: 0x040092FF RID: 37631
 			public bool LastAlive = true;
 
-			// Token: 0x0400929C RID: 37532
+			// Token: 0x04009300 RID: 37632
 			public float Cooldown;
 
-			// Token: 0x0400929D RID: 37533
+			// Token: 0x04009301 RID: 37633
 			public bool NeedsRespawnEvent;
 		}
 	}

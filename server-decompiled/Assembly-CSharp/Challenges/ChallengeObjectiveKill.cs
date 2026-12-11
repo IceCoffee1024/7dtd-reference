@@ -4,12 +4,12 @@ using UnityEngine.Scripting;
 
 namespace Challenges
 {
-	// Token: 0x02001964 RID: 6500
+	// Token: 0x02001976 RID: 6518
 	[Preserve]
 	public class ChallengeObjectiveKill : BaseChallengeObjective
 	{
-		// Token: 0x17001960 RID: 6496
-		// (get) Token: 0x0600C847 RID: 51271 RVA: 0x000816AE File Offset: 0x0007F8AE
+		// Token: 0x17001976 RID: 6518
+		// (get) Token: 0x0600C8B7 RID: 51383 RVA: 0x000817A2 File Offset: 0x0007F9A2
 		public override ChallengeObjectiveType ObjectiveType
 		{
 			get
@@ -18,8 +18,8 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x17001961 RID: 6497
-		// (get) Token: 0x0600C848 RID: 51272 RVA: 0x00494F88 File Offset: 0x00493188
+		// Token: 0x17001977 RID: 6519
+		// (get) Token: 0x0600C8B8 RID: 51384 RVA: 0x00498264 File Offset: 0x00496464
 		public override string DescriptionText
 		{
 			get
@@ -32,7 +32,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C849 RID: 51273 RVA: 0x00495008 File Offset: 0x00493208
+		// Token: 0x0600C8B9 RID: 51385 RVA: 0x004982E4 File Offset: 0x004964E4
 		public override void Init()
 		{
 			if (this.entityIDs != null)
@@ -50,7 +50,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C84A RID: 51274 RVA: 0x00495068 File Offset: 0x00493268
+		// Token: 0x0600C8BA RID: 51386 RVA: 0x00498344 File Offset: 0x00496544
 		public override void HandleAddHooks()
 		{
 			if (!EntityFactory.EnemySpawnMode && this.isEnemy)
@@ -72,13 +72,13 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C84B RID: 51275 RVA: 0x004950F7 File Offset: 0x004932F7
+		// Token: 0x0600C8BB RID: 51387 RVA: 0x004983D3 File Offset: 0x004965D3
 		public override void HandleRemoveHooks()
 		{
 			QuestEventManager.Current.EntityKill -= this.Current_EntityKill;
 		}
 
-		// Token: 0x0600C84C RID: 51276 RVA: 0x00495110 File Offset: 0x00493310
+		// Token: 0x0600C8BC RID: 51388 RVA: 0x004983EC File Offset: 0x004965EC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Current_EntityKill(EntityAlive killedBy, EntityAlive killedEntity)
 		{
@@ -111,7 +111,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C84D RID: 51277 RVA: 0x00495199 File Offset: 0x00493399
+		// Token: 0x0600C8BD RID: 51389 RVA: 0x00498475 File Offset: 0x00496675
 		public override void ParseElement(XElement e)
 		{
 			base.ParseElement(e);
@@ -119,7 +119,7 @@ namespace Challenges
 			e.ParseAttribute("is_enemy", ref this.isEnemy);
 		}
 
-		// Token: 0x0600C84E RID: 51278 RVA: 0x004951D0 File Offset: 0x004933D0
+		// Token: 0x0600C8BE RID: 51390 RVA: 0x004984AC File Offset: 0x004966AC
 		public override BaseChallengeObjective Clone()
 		{
 			return new ChallengeObjectiveKill
@@ -131,15 +131,15 @@ namespace Challenges
 			};
 		}
 
-		// Token: 0x04009709 RID: 38665
+		// Token: 0x04009774 RID: 38772
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string entityIDs = "";
 
-		// Token: 0x0400970A RID: 38666
+		// Token: 0x04009775 RID: 38773
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string[] entityNames;
 
-		// Token: 0x0400970B RID: 38667
+		// Token: 0x04009776 RID: 38774
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool isEnemy = true;
 	}

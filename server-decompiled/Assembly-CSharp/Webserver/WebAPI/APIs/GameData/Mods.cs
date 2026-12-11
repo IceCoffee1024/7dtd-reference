@@ -5,11 +5,11 @@ using Utf8Json;
 
 namespace Webserver.WebAPI.APIs.GameData
 {
-	// Token: 0x02001B49 RID: 6985
+	// Token: 0x02001B5B RID: 7003
 	[Preserve]
 	public class Mods : AbsRestApi
 	{
-		// Token: 0x0600D1CB RID: 53707 RVA: 0x004BFE58 File Offset: 0x004BE058
+		// Token: 0x0600D23B RID: 53819 RVA: 0x004C31B8 File Offset: 0x004C13B8
 		public Mods(Web _parent)
 			: base(null)
 		{
@@ -28,7 +28,7 @@ namespace Webserver.WebAPI.APIs.GameData
 			this.loadedWebMods = jsonWriter.ToUtf8ByteArray();
 		}
 
-		// Token: 0x0600D1CC RID: 53708 RVA: 0x004BFEC8 File Offset: 0x004BE0C8
+		// Token: 0x0600D23C RID: 53820 RVA: 0x004C3228 File Offset: 0x004C1428
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void writeModJson(ref JsonWriter _writer, WebMod _webMod)
 		{
@@ -54,7 +54,7 @@ namespace Webserver.WebAPI.APIs.GameData
 			_writer.WriteEndObject();
 		}
 
-		// Token: 0x0600D1CD RID: 53709 RVA: 0x004BFFB0 File Offset: 0x004BE1B0
+		// Token: 0x0600D23D RID: 53821 RVA: 0x004C3310 File Offset: 0x004C1510
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void writeWebModJson(ref JsonWriter _writer, WebMod _webMod)
 		{
@@ -83,7 +83,7 @@ namespace Webserver.WebAPI.APIs.GameData
 			}
 		}
 
-		// Token: 0x0600D1CE RID: 53710 RVA: 0x004C0040 File Offset: 0x004BE240
+		// Token: 0x0600D23E RID: 53822 RVA: 0x004C33A0 File Offset: 0x004C15A0
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void HandleRestGet(RequestContext _context)
 		{
@@ -93,13 +93,13 @@ namespace Webserver.WebAPI.APIs.GameData
 			AbsRestApi.SendEnvelopedResult(_context, ref jsonWriter, HttpStatusCode.OK, null, null, null);
 		}
 
-		// Token: 0x0600D1CF RID: 53711 RVA: 0x004BCF21 File Offset: 0x004BB121
+		// Token: 0x0600D23F RID: 53823 RVA: 0x004C0281 File Offset: 0x004BE481
 		public override int DefaultPermissionLevel()
 		{
 			return 2000;
 		}
 
-		// Token: 0x04009F1C RID: 40732
+		// Token: 0x04009F87 RID: 40839
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly byte[] loadedWebMods;
 	}

@@ -5,7 +5,7 @@ using UnityEngine;
 // Token: 0x020000AD RID: 173
 public class AnimatorWeaponRangedReloadState : StateMachineBehaviour
 {
-	// Token: 0x0600034A RID: 842 RVA: 0x00018624 File Offset: 0x00016824
+	// Token: 0x06000349 RID: 841 RVA: 0x0001846C File Offset: 0x0001666C
 	public override void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
 	{
 		animator.SetBool("Reload", false);
@@ -19,7 +19,7 @@ public class AnimatorWeaponRangedReloadState : StateMachineBehaviour
 		}
 	}
 
-	// Token: 0x0600034B RID: 843 RVA: 0x000186E4 File Offset: 0x000168E4
+	// Token: 0x0600034A RID: 842 RVA: 0x0001852C File Offset: 0x0001672C
 	public override void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
 	{
 		if (this.actionData != null && this.actionData.isWeaponReloadCancelled && !this.actionData.wasWeaponReloadCancelled)
@@ -30,7 +30,7 @@ public class AnimatorWeaponRangedReloadState : StateMachineBehaviour
 		}
 	}
 
-	// Token: 0x0600034C RID: 844 RVA: 0x00018737 File Offset: 0x00016937
+	// Token: 0x0600034B RID: 843 RVA: 0x0001857F File Offset: 0x0001677F
 	public override void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
 	{
 		this.actionData.isWeaponReloading = false;
@@ -38,17 +38,17 @@ public class AnimatorWeaponRangedReloadState : StateMachineBehaviour
 		animator.speed = 1f;
 	}
 
-	// Token: 0x0600034D RID: 845 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600034C RID: 844 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void OnStateMove(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
 	{
 	}
 
-	// Token: 0x0600034E RID: 846 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600034D RID: 845 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void OnStateIK(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
 	{
 	}
 
-	// Token: 0x0600034F RID: 847 RVA: 0x0001875C File Offset: 0x0001695C
+	// Token: 0x0600034E RID: 846 RVA: 0x000185A4 File Offset: 0x000167A4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDisable()
 	{

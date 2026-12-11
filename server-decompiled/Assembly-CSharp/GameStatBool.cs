@@ -2,11 +2,11 @@
 using System.Xml.Linq;
 using UnityEngine.Scripting;
 
-// Token: 0x020006BE RID: 1726
+// Token: 0x020006BD RID: 1725
 [Preserve]
 public class GameStatBool : RequirementBase
 {
-	// Token: 0x06003608 RID: 13832 RVA: 0x0016378A File Offset: 0x0016198A
+	// Token: 0x0600361F RID: 13855 RVA: 0x00163D62 File Offset: 0x00161F62
 	public override bool IsValid(MinEventParams _params)
 	{
 		if (!base.IsValid(_params))
@@ -20,7 +20,7 @@ public class GameStatBool : RequirementBase
 		return this.invert;
 	}
 
-	// Token: 0x06003609 RID: 13833 RVA: 0x001637B4 File Offset: 0x001619B4
+	// Token: 0x06003620 RID: 13856 RVA: 0x00163D8C File Offset: 0x00161F8C
 	public override bool ParseXAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXAttribute(_attribute);
@@ -32,7 +32,7 @@ public class GameStatBool : RequirementBase
 		return flag;
 	}
 
-	// Token: 0x04002B7B RID: 11131
+	// Token: 0x04002B85 RID: 11141
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public EnumGameStats GameStat = EnumGameStats.AnimalCount;
 }

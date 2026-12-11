@@ -4,10 +4,10 @@ using UnityEngine;
 
 namespace Audio
 {
-	// Token: 0x02001B6D RID: 7021
+	// Token: 0x02001B7F RID: 7039
 	public class XmlData
 	{
-		// Token: 0x0600D289 RID: 53897 RVA: 0x004C4140 File Offset: 0x004C2340
+		// Token: 0x0600D2F9 RID: 54009 RVA: 0x004C7530 File Offset: 0x004C5730
 		public XmlData()
 		{
 			this.soundGroupName = "Invalid";
@@ -35,7 +35,7 @@ namespace Audio
 			this.priority = 99;
 		}
 
-		// Token: 0x0600D28A RID: 53898 RVA: 0x004C4244 File Offset: 0x004C2444
+		// Token: 0x0600D2FA RID: 54010 RVA: 0x004C7634 File Offset: 0x004C5834
 		public bool CanAddANewVoice()
 		{
 			if (this.maxRepeatRate > 0f)
@@ -70,7 +70,7 @@ namespace Audio
 			return true;
 		}
 
-		// Token: 0x0600D28B RID: 53899 RVA: 0x004C42F1 File Offset: 0x004C24F1
+		// Token: 0x0600D2FB RID: 54011 RVA: 0x004C76E1 File Offset: 0x004C58E1
 		public List<ClipSourceMap> GetClipList()
 		{
 			if (Manager.Instance.bUseAltSounds && this.altAudioClipMap != null)
@@ -84,7 +84,7 @@ namespace Audio
 			return this.audioClipMap;
 		}
 
-		// Token: 0x0600D28C RID: 53900 RVA: 0x004C4330 File Offset: 0x004C2530
+		// Token: 0x0600D2FC RID: 54012 RVA: 0x004C7720 File Offset: 0x004C5920
 		public ClipSourceMap GetRandomClip()
 		{
 			List<ClipSourceMap> clipList = this.GetClipList();
@@ -114,7 +114,7 @@ namespace Audio
 			return clipList[num];
 		}
 
-		// Token: 0x0600D28D RID: 53901 RVA: 0x004C43CA File Offset: 0x004C25CA
+		// Token: 0x0600D2FD RID: 54013 RVA: 0x004C77BA File Offset: 0x004C59BA
 		public void AddAltClipSourceMap(ClipSourceMap csm)
 		{
 			if (this.altAudioClipMap == null)
@@ -124,103 +124,103 @@ namespace Audio
 			this.altAudioClipMap.Add(csm);
 		}
 
-		// Token: 0x0400A00C RID: 40972
+		// Token: 0x0400A077 RID: 41079
 		public string soundGroupName;
 
-		// Token: 0x0400A00D RID: 40973
+		// Token: 0x0400A078 RID: 41080
 		public int maxVoices;
 
-		// Token: 0x0400A00E RID: 40974
+		// Token: 0x0400A079 RID: 41081
 		public List<ClipSourceMap> audioClipMap;
 
-		// Token: 0x0400A00F RID: 40975
+		// Token: 0x0400A07A RID: 41082
 		public List<ClipSourceMap> altAudioClipMap;
 
-		// Token: 0x0400A010 RID: 40976
+		// Token: 0x0400A07B RID: 41083
 		public List<ClipSourceMap> cleanClipMap;
 
-		// Token: 0x0400A011 RID: 40977
+		// Token: 0x0400A07C RID: 41084
 		public NoiseData noiseData;
 
-		// Token: 0x0400A012 RID: 40978
+		// Token: 0x0400A07D RID: 41085
 		public float localCrouchVolumeScale;
 
-		// Token: 0x0400A013 RID: 40979
+		// Token: 0x0400A07E RID: 41086
 		public float runningVolumeScale;
 
-		// Token: 0x0400A014 RID: 40980
+		// Token: 0x0400A07F RID: 41087
 		public float crouchNoiseScale;
 
-		// Token: 0x0400A015 RID: 40981
+		// Token: 0x0400A080 RID: 41088
 		public float noiseScale;
 
-		// Token: 0x0400A016 RID: 40982
+		// Token: 0x0400A081 RID: 41089
 		public float maxRepeatRate;
 
-		// Token: 0x0400A017 RID: 40983
+		// Token: 0x0400A082 RID: 41090
 		public bool prioritizeNewNodes;
 
-		// Token: 0x0400A018 RID: 40984
+		// Token: 0x0400A083 RID: 41091
 		public bool stopOldestNode;
 
-		// Token: 0x0400A019 RID: 40985
+		// Token: 0x0400A084 RID: 41092
 		public int voicesPlaying;
 
-		// Token: 0x0400A01A RID: 40986
+		// Token: 0x0400A085 RID: 41093
 		public float lastRecordedPlayTime;
 
-		// Token: 0x0400A01B RID: 40987
+		// Token: 0x0400A086 RID: 41094
 		public float lastClipLenght;
 
-		// Token: 0x0400A01C RID: 40988
+		// Token: 0x0400A087 RID: 41095
 		public bool playImmediate;
 
-		// Token: 0x0400A01D RID: 40989
+		// Token: 0x0400A088 RID: 41096
 		public bool sequence;
 
-		// Token: 0x0400A01E RID: 40990
+		// Token: 0x0400A089 RID: 41097
 		public float maxVolume;
 
-		// Token: 0x0400A01F RID: 40991
+		// Token: 0x0400A08A RID: 41098
 		public float lowestPitch;
 
-		// Token: 0x0400A020 RID: 40992
+		// Token: 0x0400A08B RID: 41099
 		public float highestPitch;
 
-		// Token: 0x0400A021 RID: 40993
+		// Token: 0x0400A08C RID: 41100
 		public float distantFadeStart;
 
-		// Token: 0x0400A022 RID: 40994
+		// Token: 0x0400A08D RID: 41101
 		public float distantFadeEnd;
 
-		// Token: 0x0400A023 RID: 40995
+		// Token: 0x0400A08E RID: 41102
 		public int maxVoicesPerEntity;
 
-		// Token: 0x0400A024 RID: 40996
+		// Token: 0x0400A08F RID: 41103
 		public bool hasProfanity;
 
-		// Token: 0x0400A025 RID: 40997
+		// Token: 0x0400A090 RID: 41104
 		public XmlData.Channel channel;
 
-		// Token: 0x0400A026 RID: 40998
+		// Token: 0x0400A091 RID: 41105
 		public int priority;
 
-		// Token: 0x0400A027 RID: 40999
+		// Token: 0x0400A092 RID: 41106
 		public bool vibratesController = true;
 
-		// Token: 0x0400A028 RID: 41000
+		// Token: 0x0400A093 RID: 41107
 		public float vibrationStrengthMultiplier = 1f;
 
-		// Token: 0x0400A029 RID: 41001
+		// Token: 0x0400A094 RID: 41108
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int randomLastIndex;
 
-		// Token: 0x02001B6E RID: 7022
+		// Token: 0x02001B80 RID: 7040
 		public enum Channel
 		{
-			// Token: 0x0400A02B RID: 41003
+			// Token: 0x0400A096 RID: 41110
 			Mouth,
-			// Token: 0x0400A02C RID: 41004
+			// Token: 0x0400A097 RID: 41111
 			Environment
 		}
 	}

@@ -3,234 +3,234 @@
 // Token: 0x0200072C RID: 1836
 public enum MinEventTypes
 {
-	// Token: 0x04002CCC RID: 11468
-	onSelfBuffStart,
-	// Token: 0x04002CCD RID: 11469
-	onSelfBuffUpdate,
-	// Token: 0x04002CCE RID: 11470
-	onSelfBuffFinish,
-	// Token: 0x04002CCF RID: 11471
-	onSelfBuffRemove,
-	// Token: 0x04002CD0 RID: 11472
-	onSelfBuffStack,
-	// Token: 0x04002CD1 RID: 11473
-	onSelfProgressionUpdate,
-	// Token: 0x04002CD2 RID: 11474
-	onSelfChallengeCompleteUpdate,
-	// Token: 0x04002CD3 RID: 11475
-	onOtherDamagedSelf,
-	// Token: 0x04002CD4 RID: 11476
-	onOtherAttackedSelf,
-	// Token: 0x04002CD5 RID: 11477
-	onOtherHealedSelf,
-	// Token: 0x04002CD6 RID: 11478
-	onSelfDamagedOther,
-	// Token: 0x04002CD7 RID: 11479
-	onSelfAttackedOther,
-	// Token: 0x04002CD8 RID: 11480
-	onSelfVehicleAttackedOther,
-	// Token: 0x04002CD9 RID: 11481
-	onSelfHealedOther,
 	// Token: 0x04002CDA RID: 11482
-	onSelfExplosionAttackedOther,
+	onSelfBuffStart,
 	// Token: 0x04002CDB RID: 11483
-	onSelfExplosionDamagedOther,
+	onSelfBuffUpdate,
 	// Token: 0x04002CDC RID: 11484
-	onSelfExplosionMissEntity,
+	onSelfBuffFinish,
 	// Token: 0x04002CDD RID: 11485
-	onSelfDamagedSelf,
+	onSelfBuffRemove,
 	// Token: 0x04002CDE RID: 11486
-	onSelfHealedSelf,
+	onSelfBuffStack,
 	// Token: 0x04002CDF RID: 11487
-	onSelfKilledOther,
+	onSelfProgressionUpdate,
 	// Token: 0x04002CE0 RID: 11488
-	onOtherKilledSelf,
+	onSelfChallengeCompleteUpdate,
 	// Token: 0x04002CE1 RID: 11489
-	onBlockKilledSelf,
+	onOtherDamagedSelf,
 	// Token: 0x04002CE2 RID: 11490
-	onSelfKilledSelf,
+	onOtherAttackedSelf,
 	// Token: 0x04002CE3 RID: 11491
-	onSelfDied,
+	onOtherHealedSelf,
 	// Token: 0x04002CE4 RID: 11492
-	onSelfPrimaryActionStart,
+	onSelfDamagedOther,
 	// Token: 0x04002CE5 RID: 11493
-	onSelfPrimaryActionRayHit,
+	onSelfAttackedOther,
 	// Token: 0x04002CE6 RID: 11494
-	onSelfPrimaryActionRayMiss,
+	onSelfVehicleAttackedOther,
 	// Token: 0x04002CE7 RID: 11495
-	onSelfPrimaryActionGrazeHit,
+	onSelfHealedOther,
 	// Token: 0x04002CE8 RID: 11496
-	onSelfPrimaryActionGrazeMiss,
+	onSelfExplosionAttackedOther,
 	// Token: 0x04002CE9 RID: 11497
-	onSelfPrimaryActionEnd,
+	onSelfExplosionDamagedOther,
 	// Token: 0x04002CEA RID: 11498
-	onSelfPrimaryActionUpdate,
+	onSelfExplosionMissEntity,
 	// Token: 0x04002CEB RID: 11499
-	onSelfPrimaryActionMissEntity,
+	onSelfDamagedSelf,
 	// Token: 0x04002CEC RID: 11500
-	onSelfSecondaryActionStart,
+	onSelfHealedSelf,
 	// Token: 0x04002CED RID: 11501
-	onSelfSecondaryActionRayHit,
+	onSelfKilledOther,
 	// Token: 0x04002CEE RID: 11502
-	onSelfSecondaryActionRayMiss,
+	onOtherKilledSelf,
 	// Token: 0x04002CEF RID: 11503
-	onSelfSecondaryActionGrazeHit,
+	onBlockKilledSelf,
 	// Token: 0x04002CF0 RID: 11504
-	onSelfSecondaryActionGrazeMiss,
+	onSelfKilledSelf,
 	// Token: 0x04002CF1 RID: 11505
-	onSelfSecondaryActionEnd,
+	onSelfDied,
 	// Token: 0x04002CF2 RID: 11506
-	onSelfSecondaryActionUpdate,
+	onSelfPrimaryActionStart,
 	// Token: 0x04002CF3 RID: 11507
-	onSelfSecondaryActionMissEntity,
+	onSelfPrimaryActionRayHit,
 	// Token: 0x04002CF4 RID: 11508
-	onSelfAction2Start,
+	onSelfPrimaryActionRayMiss,
 	// Token: 0x04002CF5 RID: 11509
-	onSelfAction2Update,
+	onSelfPrimaryActionGrazeHit,
 	// Token: 0x04002CF6 RID: 11510
-	onSelfAction2End,
+	onSelfPrimaryActionGrazeMiss,
 	// Token: 0x04002CF7 RID: 11511
-	onSelfRepairBlock,
+	onSelfPrimaryActionEnd,
 	// Token: 0x04002CF8 RID: 11512
-	onSelfPlaceBlock,
+	onSelfPrimaryActionUpdate,
 	// Token: 0x04002CF9 RID: 11513
-	onSelfUpgradedBlock,
+	onSelfPrimaryActionMissEntity,
 	// Token: 0x04002CFA RID: 11514
-	onSelfDamagedBlock,
+	onSelfSecondaryActionStart,
 	// Token: 0x04002CFB RID: 11515
-	onSelfDestroyedBlock,
+	onSelfSecondaryActionRayHit,
 	// Token: 0x04002CFC RID: 11516
-	onSelfHarvestBlock,
+	onSelfSecondaryActionRayMiss,
 	// Token: 0x04002CFD RID: 11517
-	onSelfHarvestOther,
+	onSelfSecondaryActionGrazeHit,
 	// Token: 0x04002CFE RID: 11518
-	onOtherEnteredRange,
+	onSelfSecondaryActionGrazeMiss,
 	// Token: 0x04002CFF RID: 11519
-	onOtherLeftRange,
+	onSelfSecondaryActionEnd,
 	// Token: 0x04002D00 RID: 11520
-	onSelfRangedBurstShotStart,
+	onSelfSecondaryActionUpdate,
 	// Token: 0x04002D01 RID: 11521
-	onSelfRangedBurstShotEnd,
+	onSelfSecondaryActionMissEntity,
 	// Token: 0x04002D02 RID: 11522
-	onSelfEquipStart,
+	onSelfAction2Start,
 	// Token: 0x04002D03 RID: 11523
-	onSelfEquipChanged,
+	onSelfAction2Update,
 	// Token: 0x04002D04 RID: 11524
-	onSelfEquipUpdate,
+	onSelfAction2End,
 	// Token: 0x04002D05 RID: 11525
-	onSelfEquipStop,
+	onSelfRepairBlock,
 	// Token: 0x04002D06 RID: 11526
-	onReloadStart,
+	onSelfPlaceBlock,
 	// Token: 0x04002D07 RID: 11527
-	onReloadUpdate,
+	onSelfUpgradedBlock,
 	// Token: 0x04002D08 RID: 11528
-	onReloadStop,
+	onSelfDamagedBlock,
 	// Token: 0x04002D09 RID: 11529
-	onSelfFirstSpawn,
+	onSelfDestroyedBlock,
 	// Token: 0x04002D0A RID: 11530
-	onSelfRespawn,
+	onSelfHarvestBlock,
 	// Token: 0x04002D0B RID: 11531
-	onSelfLeaveGame,
+	onSelfHarvestOther,
 	// Token: 0x04002D0C RID: 11532
-	onSelfEnteredGame,
+	onOtherEnteredRange,
 	// Token: 0x04002D0D RID: 11533
-	onSelfTeleported,
+	onOtherLeftRange,
 	// Token: 0x04002D0E RID: 11534
-	onSelfJump,
+	onSelfRangedBurstShotStart,
 	// Token: 0x04002D0F RID: 11535
-	onSelfLandJump,
+	onSelfRangedBurstShotEnd,
 	// Token: 0x04002D10 RID: 11536
-	onSelfRun,
+	onSelfEquipStart,
 	// Token: 0x04002D11 RID: 11537
-	onSelfWalk,
+	onSelfEquipChanged,
 	// Token: 0x04002D12 RID: 11538
-	onSelfCrouch,
+	onSelfEquipUpdate,
 	// Token: 0x04002D13 RID: 11539
-	onSelfStand,
+	onSelfEquipStop,
 	// Token: 0x04002D14 RID: 11540
-	onSelfAimingGunStart,
+	onReloadStart,
 	// Token: 0x04002D15 RID: 11541
-	onSelfAimingGunStop,
+	onReloadUpdate,
 	// Token: 0x04002D16 RID: 11542
-	onSelfCrouchRun,
+	onReloadStop,
 	// Token: 0x04002D17 RID: 11543
-	onSelfCrouchWalk,
+	onSelfFirstSpawn,
 	// Token: 0x04002D18 RID: 11544
-	onSelfSwimStart,
+	onSelfRespawn,
 	// Token: 0x04002D19 RID: 11545
-	onSelfSwimStop,
+	onSelfLeaveGame,
 	// Token: 0x04002D1A RID: 11546
-	onSelfSwimRun,
+	onSelfEnteredGame,
 	// Token: 0x04002D1B RID: 11547
-	onSelfSwimIdle,
+	onSelfTeleported,
 	// Token: 0x04002D1C RID: 11548
-	onSelfWaterSurface,
+	onSelfJump,
 	// Token: 0x04002D1D RID: 11549
-	onSelfWaterSubmerge,
+	onSelfLandJump,
 	// Token: 0x04002D1E RID: 11550
-	onSelfHoldingItemThrown,
+	onSelfRun,
 	// Token: 0x04002D1F RID: 11551
-	onSelfHoldingItemCreated,
+	onSelfWalk,
 	// Token: 0x04002D20 RID: 11552
-	onSelfItemCrafted,
+	onSelfCrouch,
 	// Token: 0x04002D21 RID: 11553
-	onSelfItemRepaired,
+	onSelfStand,
 	// Token: 0x04002D22 RID: 11554
-	onSelfItemLooted,
+	onSelfAimingGunStart,
 	// Token: 0x04002D23 RID: 11555
-	onSelfItemLost,
+	onSelfAimingGunStop,
 	// Token: 0x04002D24 RID: 11556
-	onSelfItemGained,
+	onSelfCrouchRun,
 	// Token: 0x04002D25 RID: 11557
-	onSelfItemSold,
+	onSelfCrouchWalk,
 	// Token: 0x04002D26 RID: 11558
-	onSelfItemBought,
+	onSelfSwimStart,
 	// Token: 0x04002D27 RID: 11559
-	onSelfItemActivate,
+	onSelfSwimStop,
 	// Token: 0x04002D28 RID: 11560
-	onSelfItemDeactivate,
+	onSelfSwimRun,
 	// Token: 0x04002D29 RID: 11561
-	onSelfItemJammedUse,
+	onSelfSwimIdle,
 	// Token: 0x04002D2A RID: 11562
-	onSelfChangedView,
+	onSelfWaterSurface,
 	// Token: 0x04002D2B RID: 11563
-	onSelfFallImpact,
+	onSelfWaterSubmerge,
 	// Token: 0x04002D2C RID: 11564
-	onProjectilePreImpact,
+	onSelfHoldingItemThrown,
 	// Token: 0x04002D2D RID: 11565
-	onProjectileImpact,
+	onSelfHoldingItemCreated,
 	// Token: 0x04002D2E RID: 11566
-	onPerkLevelChanged,
+	onSelfItemCrafted,
 	// Token: 0x04002D2F RID: 11567
-	onSelfEnteredBiome,
+	onSelfItemRepaired,
 	// Token: 0x04002D30 RID: 11568
-	onSelfLootContainer,
+	onSelfItemLooted,
 	// Token: 0x04002D31 RID: 11569
-	onSelfOpenLootContainer,
+	onSelfItemLost,
 	// Token: 0x04002D32 RID: 11570
-	onSelfCloseLootContainer,
+	onSelfItemGained,
 	// Token: 0x04002D33 RID: 11571
-	onSelfBiomeLootStageMaxEntered,
+	onSelfItemSold,
 	// Token: 0x04002D34 RID: 11572
-	onSelfBiomeLootStageMaxExited,
+	onSelfItemBought,
 	// Token: 0x04002D35 RID: 11573
-	onDismember,
+	onSelfItemActivate,
 	// Token: 0x04002D36 RID: 11574
-	onCombatEntered,
+	onSelfItemDeactivate,
 	// Token: 0x04002D37 RID: 11575
-	onTrackedEntityLost,
+	onSelfItemJammedUse,
 	// Token: 0x04002D38 RID: 11576
-	onTreasureRadiusEntered,
+	onSelfChangedView,
 	// Token: 0x04002D39 RID: 11577
-	onTreasureRadiusExited,
+	onSelfFallImpact,
 	// Token: 0x04002D3A RID: 11578
-	onTreasureRadiusCompleted,
+	onProjectilePreImpact,
 	// Token: 0x04002D3B RID: 11579
-	onSelfPickupOther,
+	onProjectileImpact,
 	// Token: 0x04002D3C RID: 11580
-	onSelfDroppedOther,
+	onPerkLevelChanged,
 	// Token: 0x04002D3D RID: 11581
-	onSelfPickedUpByOther,
+	onSelfEnteredBiome,
 	// Token: 0x04002D3E RID: 11582
+	onSelfLootContainer,
+	// Token: 0x04002D3F RID: 11583
+	onSelfOpenLootContainer,
+	// Token: 0x04002D40 RID: 11584
+	onSelfCloseLootContainer,
+	// Token: 0x04002D41 RID: 11585
+	onSelfBiomeLootStageMaxEntered,
+	// Token: 0x04002D42 RID: 11586
+	onSelfBiomeLootStageMaxExited,
+	// Token: 0x04002D43 RID: 11587
+	onDismember,
+	// Token: 0x04002D44 RID: 11588
+	onCombatEntered,
+	// Token: 0x04002D45 RID: 11589
+	onTrackedEntityLost,
+	// Token: 0x04002D46 RID: 11590
+	onTreasureRadiusEntered,
+	// Token: 0x04002D47 RID: 11591
+	onTreasureRadiusExited,
+	// Token: 0x04002D48 RID: 11592
+	onTreasureRadiusCompleted,
+	// Token: 0x04002D49 RID: 11593
+	onSelfPickupOther,
+	// Token: 0x04002D4A RID: 11594
+	onSelfDroppedOther,
+	// Token: 0x04002D4B RID: 11595
+	onSelfPickedUpByOther,
+	// Token: 0x04002D4C RID: 11596
 	COUNT
 }

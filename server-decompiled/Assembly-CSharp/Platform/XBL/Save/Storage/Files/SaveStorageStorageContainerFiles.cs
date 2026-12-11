@@ -6,24 +6,24 @@ using Unity.XGamingRuntime;
 
 namespace Platform.XBL.Save.Storage.Files
 {
-	// Token: 0x02001CB3 RID: 7347
+	// Token: 0x02001CC7 RID: 7367
 	public sealed class SaveStorageStorageContainerFiles : ISaveStorageContainer, IDisposable
 	{
-		// Token: 0x0600D955 RID: 55637 RVA: 0x004DD425 File Offset: 0x004DB625
+		// Token: 0x0600D9D1 RID: 55761 RVA: 0x004E0C41 File Offset: 0x004DEE41
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void LogInfo(string text)
 		{
 			Log.Out("[XBL: SaveStorageStorageContainerFiles] " + text);
 		}
 
-		// Token: 0x0600D956 RID: 55638 RVA: 0x004DD437 File Offset: 0x004DB637
+		// Token: 0x0600D9D2 RID: 55762 RVA: 0x004E0C53 File Offset: 0x004DEE53
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void LogError(string text)
 		{
 			Log.Error("[XBL: SaveStorageStorageContainerFiles] " + text);
 		}
 
-		// Token: 0x0600D957 RID: 55639 RVA: 0x004DD425 File Offset: 0x004DB625
+		// Token: 0x0600D9D3 RID: 55763 RVA: 0x004E0C41 File Offset: 0x004DEE41
 		[Conditional("DEBUG_SAVE_DATA_MANAGER")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void LogTrace(string text)
@@ -31,7 +31,7 @@ namespace Platform.XBL.Save.Storage.Files
 			Log.Out("[XBL: SaveStorageStorageContainerFiles] " + text);
 		}
 
-		// Token: 0x0600D958 RID: 55640 RVA: 0x004DD44C File Offset: 0x004DB64C
+		// Token: 0x0600D9D4 RID: 55764 RVA: 0x004E0C68 File Offset: 0x004DEE68
 		public SaveStorageStorageContainerFiles(string gameSaveFolder, string containerName)
 		{
 			using (this.m_lastAccessHelper.CreateScope())
@@ -62,14 +62,14 @@ namespace Platform.XBL.Save.Storage.Files
 			}
 		}
 
-		// Token: 0x0600D959 RID: 55641 RVA: 0x004DD52C File Offset: 0x004DB72C
+		// Token: 0x0600D9D5 RID: 55765 RVA: 0x004E0D48 File Offset: 0x004DEF48
 		public void Dispose()
 		{
 			this.m_disposed = true;
 		}
 
-		// Token: 0x17001B89 RID: 7049
-		// (get) Token: 0x0600D95A RID: 55642 RVA: 0x004DD535 File Offset: 0x004DB735
+		// Token: 0x17001BA1 RID: 7073
+		// (get) Token: 0x0600D9D6 RID: 55766 RVA: 0x004E0D51 File Offset: 0x004DEF51
 		public bool IsDisposed
 		{
 			get
@@ -78,8 +78,8 @@ namespace Platform.XBL.Save.Storage.Files
 			}
 		}
 
-		// Token: 0x17001B8A RID: 7050
-		// (get) Token: 0x0600D95B RID: 55643 RVA: 0x004DD53D File Offset: 0x004DB73D
+		// Token: 0x17001BA2 RID: 7074
+		// (get) Token: 0x0600D9D7 RID: 55767 RVA: 0x004E0D59 File Offset: 0x004DEF59
 		public string Name
 		{
 			get
@@ -88,8 +88,8 @@ namespace Platform.XBL.Save.Storage.Files
 			}
 		}
 
-		// Token: 0x17001B8B RID: 7051
-		// (get) Token: 0x0600D95C RID: 55644 RVA: 0x004DD545 File Offset: 0x004DB745
+		// Token: 0x17001BA3 RID: 7075
+		// (get) Token: 0x0600D9D8 RID: 55768 RVA: 0x004E0D61 File Offset: 0x004DEF61
 		public DateTime LastAccessed
 		{
 			get
@@ -98,12 +98,12 @@ namespace Platform.XBL.Save.Storage.Files
 			}
 		}
 
-		// Token: 0x0600D95D RID: 55645 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600D9D9 RID: 55769 RVA: 0x000027FC File Offset: 0x000009FC
 		public void Flush(bool waitForFlush)
 		{
 		}
 
-		// Token: 0x0600D95E RID: 55646 RVA: 0x004DD554 File Offset: 0x004DB754
+		// Token: 0x0600D9DA RID: 55770 RVA: 0x004E0D70 File Offset: 0x004DEF70
 		public bool TryEnumerateBlobInfos(out XGameSaveBlobInfo[] blobInfos)
 		{
 			bool flag;
@@ -129,7 +129,7 @@ namespace Platform.XBL.Save.Storage.Files
 			return flag;
 		}
 
-		// Token: 0x0600D95F RID: 55647 RVA: 0x004DD5F4 File Offset: 0x004DB7F4
+		// Token: 0x0600D9DB RID: 55771 RVA: 0x004E0E10 File Offset: 0x004DF010
 		public XGameSaveBlobInfo GetBlobInfo(string blobName)
 		{
 			XGameSaveBlobInfo xgameSaveBlobInfo;
@@ -152,7 +152,7 @@ namespace Platform.XBL.Save.Storage.Files
 			return xgameSaveBlobInfo;
 		}
 
-		// Token: 0x0600D960 RID: 55648 RVA: 0x004DD670 File Offset: 0x004DB870
+		// Token: 0x0600D9DC RID: 55772 RVA: 0x004E0E8C File Offset: 0x004DF08C
 		public RefCountedBuffer[] GetBlobs(string[] blobNames, StringSpan debugIdentifier)
 		{
 			RefCountedBuffer[] array2;
@@ -203,7 +203,7 @@ namespace Platform.XBL.Save.Storage.Files
 			return array2;
 		}
 
-		// Token: 0x0600D961 RID: 55649 RVA: 0x004DD7B0 File Offset: 0x004DB9B0
+		// Token: 0x0600D9DD RID: 55773 RVA: 0x004E0FCC File Offset: 0x004DF1CC
 		public void SetBlob(string blobName, RefCountedBuffer blobData)
 		{
 			using (this.m_lastAccessHelper.CreateScope())
@@ -215,7 +215,7 @@ namespace Platform.XBL.Save.Storage.Files
 			}
 		}
 
-		// Token: 0x0600D962 RID: 55650 RVA: 0x004DD820 File Offset: 0x004DBA20
+		// Token: 0x0600D9DE RID: 55774 RVA: 0x004E103C File Offset: 0x004DF23C
 		public void DeleteBlob(string blobName)
 		{
 			using (this.m_lastAccessHelper.CreateScope())
@@ -224,26 +224,26 @@ namespace Platform.XBL.Save.Storage.Files
 			}
 		}
 
-		// Token: 0x0600D963 RID: 55651 RVA: 0x004DD868 File Offset: 0x004DBA68
+		// Token: 0x0600D9DF RID: 55775 RVA: 0x004E1084 File Offset: 0x004DF284
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string GetBlobPath(string blobName)
 		{
 			return Path.Join(this.m_containerPath, blobName);
 		}
 
-		// Token: 0x0400A540 RID: 42304
+		// Token: 0x0400A5B3 RID: 42419
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly LastAccessHelper m_lastAccessHelper = new LastAccessHelper();
 
-		// Token: 0x0400A541 RID: 42305
+		// Token: 0x0400A5B4 RID: 42420
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly string m_containerName;
 
-		// Token: 0x0400A542 RID: 42306
+		// Token: 0x0400A5B5 RID: 42421
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly string m_containerPath;
 
-		// Token: 0x0400A543 RID: 42307
+		// Token: 0x0400A5B6 RID: 42422
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool m_disposed;
 	}

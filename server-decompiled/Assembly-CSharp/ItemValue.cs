@@ -5,11 +5,11 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using UnityEngine;
 
-// Token: 0x02000588 RID: 1416
+// Token: 0x02000587 RID: 1415
 public class ItemValue : IEquatable<ItemValue>
 {
-	// Token: 0x170004FF RID: 1279
-	// (get) Token: 0x06002E28 RID: 11816 RVA: 0x001252CA File Offset: 0x001234CA
+	// Token: 0x170004FE RID: 1278
+	// (get) Token: 0x06002E3B RID: 11835 RVA: 0x0012573A File Offset: 0x0012393A
 	public static ItemValue None
 	{
 		get
@@ -18,9 +18,9 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x17000500 RID: 1280
-	// (get) Token: 0x06002E29 RID: 11817 RVA: 0x001252D3 File Offset: 0x001234D3
-	// (set) Token: 0x06002E2A RID: 11818 RVA: 0x001252DB File Offset: 0x001234DB
+	// Token: 0x170004FF RID: 1279
+	// (get) Token: 0x06002E3C RID: 11836 RVA: 0x00125743 File Offset: 0x00123943
+	// (set) Token: 0x06002E3D RID: 11837 RVA: 0x0012574B File Offset: 0x0012394B
 	public int type
 	{
 		get
@@ -38,9 +38,9 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x17000501 RID: 1281
-	// (get) Token: 0x06002E2B RID: 11819 RVA: 0x001252F4 File Offset: 0x001234F4
-	// (set) Token: 0x06002E2C RID: 11820 RVA: 0x001252FC File Offset: 0x001234FC
+	// Token: 0x17000500 RID: 1280
+	// (get) Token: 0x06002E3E RID: 11838 RVA: 0x00125764 File Offset: 0x00123964
+	// (set) Token: 0x06002E3F RID: 11839 RVA: 0x0012576C File Offset: 0x0012396C
 	public byte Flags
 	{
 		get
@@ -58,9 +58,9 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x17000502 RID: 1282
-	// (get) Token: 0x06002E2D RID: 11821 RVA: 0x00125315 File Offset: 0x00123515
-	// (set) Token: 0x06002E2E RID: 11822 RVA: 0x0012531D File Offset: 0x0012351D
+	// Token: 0x17000501 RID: 1281
+	// (get) Token: 0x06002E40 RID: 11840 RVA: 0x00125785 File Offset: 0x00123985
+	// (set) Token: 0x06002E41 RID: 11841 RVA: 0x0012578D File Offset: 0x0012398D
 	public byte SelectedAmmoTypeIndex
 	{
 		get
@@ -78,9 +78,9 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x17000503 RID: 1283
-	// (get) Token: 0x06002E2F RID: 11823 RVA: 0x00125336 File Offset: 0x00123536
-	// (set) Token: 0x06002E30 RID: 11824 RVA: 0x0012533E File Offset: 0x0012353E
+	// Token: 0x17000502 RID: 1282
+	// (get) Token: 0x06002E42 RID: 11842 RVA: 0x001257A6 File Offset: 0x001239A6
+	// (set) Token: 0x06002E43 RID: 11843 RVA: 0x001257AE File Offset: 0x001239AE
 	public float UseTimes
 	{
 		get
@@ -98,9 +98,9 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x17000504 RID: 1284
-	// (get) Token: 0x06002E31 RID: 11825 RVA: 0x00125357 File Offset: 0x00123557
-	// (set) Token: 0x06002E32 RID: 11826 RVA: 0x0012535F File Offset: 0x0012355F
+	// Token: 0x17000503 RID: 1283
+	// (get) Token: 0x06002E44 RID: 11844 RVA: 0x001257C7 File Offset: 0x001239C7
+	// (set) Token: 0x06002E45 RID: 11845 RVA: 0x001257CF File Offset: 0x001239CF
 	public int Meta
 	{
 		get
@@ -118,9 +118,9 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x17000505 RID: 1285
-	// (get) Token: 0x06002E33 RID: 11827 RVA: 0x00125378 File Offset: 0x00123578
-	// (set) Token: 0x06002E34 RID: 11828 RVA: 0x00125380 File Offset: 0x00123580
+	// Token: 0x17000504 RID: 1284
+	// (get) Token: 0x06002E46 RID: 11846 RVA: 0x001257E8 File Offset: 0x001239E8
+	// (set) Token: 0x06002E47 RID: 11847 RVA: 0x001257F0 File Offset: 0x001239F0
 	public ushort Quality
 	{
 		get
@@ -138,17 +138,17 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x17000506 RID: 1286
-	// (get) Token: 0x06002E35 RID: 11829 RVA: 0x00125399 File Offset: 0x00123599
-	// (set) Token: 0x06002E36 RID: 11830 RVA: 0x001253A1 File Offset: 0x001235A1
+	// Token: 0x17000505 RID: 1285
+	// (get) Token: 0x06002E48 RID: 11848 RVA: 0x00125809 File Offset: 0x00123A09
+	// (set) Token: 0x06002E49 RID: 11849 RVA: 0x00125811 File Offset: 0x00123A11
 	public ItemValue.Stat[] Stats
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x17000507 RID: 1287
-	// (get) Token: 0x06002E37 RID: 11831 RVA: 0x001253AA File Offset: 0x001235AA
+	// Token: 0x17000506 RID: 1286
+	// (get) Token: 0x06002E4A RID: 11850 RVA: 0x0012581A File Offset: 0x00123A1A
 	public int ModificationCount
 	{
 		get
@@ -161,15 +161,15 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x06002E38 RID: 11832 RVA: 0x001253BE File Offset: 0x001235BE
+	// Token: 0x06002E4B RID: 11851 RVA: 0x0012582E File Offset: 0x00123A2E
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public ItemValue GetModification(int _index)
 	{
 		return this.modifications[_index];
 	}
 
-	// Token: 0x17000508 RID: 1288
-	// (get) Token: 0x06002E39 RID: 11833 RVA: 0x001253C8 File Offset: 0x001235C8
+	// Token: 0x17000507 RID: 1287
+	// (get) Token: 0x06002E4C RID: 11852 RVA: 0x00125838 File Offset: 0x00123A38
 	public int CosmeticModCount
 	{
 		get
@@ -182,28 +182,28 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x06002E3A RID: 11834 RVA: 0x001253DC File Offset: 0x001235DC
+	// Token: 0x06002E4D RID: 11853 RVA: 0x0012584C File Offset: 0x00123A4C
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public ItemValue GetCosmeticMod(int _index)
 	{
 		return this.cosmeticMods[_index];
 	}
 
-	// Token: 0x06002E3B RID: 11835 RVA: 0x001253E6 File Offset: 0x001235E6
+	// Token: 0x06002E4E RID: 11854 RVA: 0x00125856 File Offset: 0x00123A56
 	public void SetModification(int _index, ItemValue _mod)
 	{
 		this.modifications[_index] = _mod;
 		this.NotifyChanged();
 	}
 
-	// Token: 0x06002E3C RID: 11836 RVA: 0x001253F7 File Offset: 0x001235F7
+	// Token: 0x06002E4F RID: 11855 RVA: 0x00125867 File Offset: 0x00123A67
 	public void SetCosmeticMod(int _index, ItemValue _mod)
 	{
 		this.cosmeticMods[_index] = _mod;
 		this.NotifyChanged();
 	}
 
-	// Token: 0x06002E3D RID: 11837 RVA: 0x00125408 File Offset: 0x00123608
+	// Token: 0x06002E50 RID: 11856 RVA: 0x00125878 File Offset: 0x00123A78
 	public void SetTextureFull(int _index, long _value)
 	{
 		if (this.textureFullArray[_index] == _value)
@@ -214,7 +214,7 @@ public class ItemValue : IEquatable<ItemValue>
 		this.NotifyChanged();
 	}
 
-	// Token: 0x06002E3E RID: 11838 RVA: 0x0012542D File Offset: 0x0012362D
+	// Token: 0x06002E51 RID: 11857 RVA: 0x0012589D File Offset: 0x00123A9D
 	public void ResizeCosmeticMods(int _length)
 	{
 		if (_length == 0)
@@ -227,9 +227,9 @@ public class ItemValue : IEquatable<ItemValue>
 		this.NotifyChanged();
 	}
 
-	// Token: 0x17000509 RID: 1289
-	// (get) Token: 0x06002E3F RID: 11839 RVA: 0x00125452 File Offset: 0x00123652
-	// (set) Token: 0x06002E40 RID: 11840 RVA: 0x0012545A File Offset: 0x0012365A
+	// Token: 0x17000508 RID: 1288
+	// (get) Token: 0x06002E52 RID: 11858 RVA: 0x001258C2 File Offset: 0x00123AC2
+	// (set) Token: 0x06002E53 RID: 11859 RVA: 0x001258CA File Offset: 0x00123ACA
 	public ushort Seed
 	{
 		get
@@ -247,9 +247,9 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x1700050A RID: 1290
-	// (get) Token: 0x06002E41 RID: 11841 RVA: 0x00125473 File Offset: 0x00123673
-	// (set) Token: 0x06002E42 RID: 11842 RVA: 0x0012547B File Offset: 0x0012367B
+	// Token: 0x17000509 RID: 1289
+	// (get) Token: 0x06002E54 RID: 11860 RVA: 0x001258E3 File Offset: 0x00123AE3
+	// (set) Token: 0x06002E55 RID: 11861 RVA: 0x001258EB File Offset: 0x00123AEB
 	public TextureFullArray TextureFullArray
 	{
 		get
@@ -267,9 +267,9 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x1700050B RID: 1291
-	// (get) Token: 0x06002E43 RID: 11843 RVA: 0x00125499 File Offset: 0x00123699
-	// (set) Token: 0x06002E44 RID: 11844 RVA: 0x001254A6 File Offset: 0x001236A6
+	// Token: 0x1700050A RID: 1290
+	// (get) Token: 0x06002E56 RID: 11862 RVA: 0x00125909 File Offset: 0x00123B09
+	// (set) Token: 0x06002E57 RID: 11863 RVA: 0x00125916 File Offset: 0x00123B16
 	public bool Activated
 	{
 		get
@@ -282,8 +282,8 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x1700050C RID: 1292
-	// (get) Token: 0x06002E45 RID: 11845 RVA: 0x001254C5 File Offset: 0x001236C5
+	// Token: 0x1700050B RID: 1291
+	// (get) Token: 0x06002E58 RID: 11864 RVA: 0x00125935 File Offset: 0x00123B35
 	public bool WasCombined
 	{
 		get
@@ -292,8 +292,8 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x1700050D RID: 1293
-	// (get) Token: 0x06002E46 RID: 11846 RVA: 0x001254D2 File Offset: 0x001236D2
+	// Token: 0x1700050C RID: 1292
+	// (get) Token: 0x06002E59 RID: 11865 RVA: 0x00125942 File Offset: 0x00123B42
 	public int MaxUseTimes
 	{
 		get
@@ -302,8 +302,8 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x1700050E RID: 1294
-	// (get) Token: 0x06002E47 RID: 11847 RVA: 0x001254E0 File Offset: 0x001236E0
+	// Token: 0x1700050D RID: 1293
+	// (get) Token: 0x06002E5A RID: 11866 RVA: 0x00125950 File Offset: 0x00123B50
 	public int MaxUseTimesUI
 	{
 		get
@@ -312,8 +312,8 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x1700050F RID: 1295
-	// (get) Token: 0x06002E48 RID: 11848 RVA: 0x001254E8 File Offset: 0x001236E8
+	// Token: 0x1700050E RID: 1294
+	// (get) Token: 0x06002E5B RID: 11867 RVA: 0x00125958 File Offset: 0x00123B58
 	public int MaxUseTimesBase
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -324,7 +324,7 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x06002E49 RID: 11849 RVA: 0x00125524 File Offset: 0x00123724
+	// Token: 0x06002E5C RID: 11868 RVA: 0x00125994 File Offset: 0x00123B94
 	public static int ModMaxUseTimes(int _value, ItemValue _iv)
 	{
 		if (_value <= 0)
@@ -341,9 +341,9 @@ public class ItemValue : IEquatable<ItemValue>
 		return _value;
 	}
 
-	// Token: 0x17000510 RID: 1296
-	// (get) Token: 0x06002E4A RID: 11850 RVA: 0x00125560 File Offset: 0x00123760
-	// (set) Token: 0x06002E4B RID: 11851 RVA: 0x00125583 File Offset: 0x00123783
+	// Token: 0x1700050F RID: 1295
+	// (get) Token: 0x06002E5D RID: 11869 RVA: 0x001259D0 File Offset: 0x00123BD0
+	// (set) Token: 0x06002E5E RID: 11870 RVA: 0x001259F3 File Offset: 0x00123BF3
 	public float MaxDurabilityModifier
 	{
 		get
@@ -366,8 +366,8 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x17000511 RID: 1297
-	// (get) Token: 0x06002E4C RID: 11852 RVA: 0x001255A8 File Offset: 0x001237A8
+	// Token: 0x17000510 RID: 1296
+	// (get) Token: 0x06002E5F RID: 11871 RVA: 0x00125A18 File Offset: 0x00123C18
 	public float PercentUsesLeft
 	{
 		get
@@ -381,7 +381,7 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x06002E4D RID: 11853 RVA: 0x001255DC File Offset: 0x001237DC
+	// Token: 0x06002E60 RID: 11872 RVA: 0x00125A4C File Offset: 0x00123C4C
 	public bool TryGetMetadata(string key, out int value)
 	{
 		object obj;
@@ -394,7 +394,7 @@ public class ItemValue : IEquatable<ItemValue>
 		return true;
 	}
 
-	// Token: 0x06002E4E RID: 11854 RVA: 0x00125604 File Offset: 0x00123804
+	// Token: 0x06002E61 RID: 11873 RVA: 0x00125A74 File Offset: 0x00123C74
 	public bool TryGetMetadata(string key, out float value)
 	{
 		object obj;
@@ -407,7 +407,7 @@ public class ItemValue : IEquatable<ItemValue>
 		return true;
 	}
 
-	// Token: 0x06002E4F RID: 11855 RVA: 0x00125630 File Offset: 0x00123830
+	// Token: 0x06002E62 RID: 11874 RVA: 0x00125AA0 File Offset: 0x00123CA0
 	public bool TryGetMetadata(string key, out string value)
 	{
 		object obj;
@@ -420,7 +420,7 @@ public class ItemValue : IEquatable<ItemValue>
 		return true;
 	}
 
-	// Token: 0x06002E50 RID: 11856 RVA: 0x00125658 File Offset: 0x00123858
+	// Token: 0x06002E63 RID: 11875 RVA: 0x00125AC8 File Offset: 0x00123CC8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool TryGetMetadata(string key, out object value, TypedMetadataValue.TypeTag typeTag = TypedMetadataValue.TypeTag.None)
 	{
@@ -444,7 +444,7 @@ public class ItemValue : IEquatable<ItemValue>
 		return true;
 	}
 
-	// Token: 0x06002E51 RID: 11857 RVA: 0x001256A4 File Offset: 0x001238A4
+	// Token: 0x06002E64 RID: 11876 RVA: 0x00125B14 File Offset: 0x00123D14
 	public bool HasMetadata(string key, TypedMetadataValue.TypeTag typeTag = TypedMetadataValue.TypeTag.None)
 	{
 		if (this.Metadata == null)
@@ -459,7 +459,7 @@ public class ItemValue : IEquatable<ItemValue>
 		return this.Metadata.TryGetValue(key, out typedMetadataValue) && typedMetadataValue.GetTypeTag() == typeTag;
 	}
 
-	// Token: 0x06002E52 RID: 11858 RVA: 0x001256E8 File Offset: 0x001238E8
+	// Token: 0x06002E65 RID: 11877 RVA: 0x00125B58 File Offset: 0x00123D58
 	public object GetMetadata(string key)
 	{
 		if (this.Metadata == null)
@@ -474,31 +474,31 @@ public class ItemValue : IEquatable<ItemValue>
 		return null;
 	}
 
-	// Token: 0x06002E53 RID: 11859 RVA: 0x0012571C File Offset: 0x0012391C
+	// Token: 0x06002E66 RID: 11878 RVA: 0x00125B8C File Offset: 0x00123D8C
 	public void SetMetadata(string key, int value)
 	{
 		this.SetMetadata(key, value, TypedMetadataValue.TypeTag.Integer);
 	}
 
-	// Token: 0x06002E54 RID: 11860 RVA: 0x0012572C File Offset: 0x0012392C
+	// Token: 0x06002E67 RID: 11879 RVA: 0x00125B9C File Offset: 0x00123D9C
 	public void SetMetadata(string key, float value)
 	{
 		this.SetMetadata(key, value, TypedMetadataValue.TypeTag.Float);
 	}
 
-	// Token: 0x06002E55 RID: 11861 RVA: 0x0012573C File Offset: 0x0012393C
+	// Token: 0x06002E68 RID: 11880 RVA: 0x00125BAC File Offset: 0x00123DAC
 	public void SetMetadata(string key, string value)
 	{
 		this.SetMetadata(key, value, TypedMetadataValue.TypeTag.String);
 	}
 
-	// Token: 0x06002E56 RID: 11862 RVA: 0x00125747 File Offset: 0x00123947
+	// Token: 0x06002E69 RID: 11881 RVA: 0x00125BB7 File Offset: 0x00123DB7
 	public void SetMetadata(string key, object value, string typeTag)
 	{
 		this.SetMetadata(key, value, TypedMetadataValue.StringToTag(typeTag));
 	}
 
-	// Token: 0x06002E57 RID: 11863 RVA: 0x00125758 File Offset: 0x00123958
+	// Token: 0x06002E6A RID: 11882 RVA: 0x00125BC8 File Offset: 0x00123DC8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetMetadata(string key, object value, TypedMetadataValue.TypeTag typeTag)
 	{
@@ -541,7 +541,7 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x06002E58 RID: 11864 RVA: 0x0012582C File Offset: 0x00123A2C
+	// Token: 0x06002E6B RID: 11883 RVA: 0x00125C9C File Offset: 0x00123E9C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetMetadata(string key, TypedMetadataValue tmv)
 	{
@@ -572,7 +572,7 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x06002E59 RID: 11865 RVA: 0x001258BC File Offset: 0x00123ABC
+	// Token: 0x06002E6C RID: 11884 RVA: 0x00125D2C File Offset: 0x00123F2C
 	public bool RemoveMetaData(string name)
 	{
 		bool flag = false;
@@ -583,8 +583,8 @@ public class ItemValue : IEquatable<ItemValue>
 		return flag;
 	}
 
-	// Token: 0x17000512 RID: 1298
-	// (get) Token: 0x06002E5A RID: 11866 RVA: 0x001258E4 File Offset: 0x00123AE4
+	// Token: 0x17000511 RID: 1297
+	// (get) Token: 0x06002E6D RID: 11885 RVA: 0x00125D54 File Offset: 0x00123F54
 	public bool HasQuality
 	{
 		get
@@ -594,8 +594,8 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x17000513 RID: 1299
-	// (get) Token: 0x06002E5B RID: 11867 RVA: 0x00125910 File Offset: 0x00123B10
+	// Token: 0x17000512 RID: 1298
+	// (get) Token: 0x06002E6E RID: 11886 RVA: 0x00125D80 File Offset: 0x00123F80
 	public bool HasModSlots
 	{
 		get
@@ -604,8 +604,8 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x17000514 RID: 1300
-	// (get) Token: 0x06002E5C RID: 11868 RVA: 0x0012591C File Offset: 0x00123B1C
+	// Token: 0x17000513 RID: 1299
+	// (get) Token: 0x06002E6F RID: 11887 RVA: 0x00125D8C File Offset: 0x00123F8C
 	public bool IsMod
 	{
 		get
@@ -615,8 +615,8 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x17000515 RID: 1301
-	// (get) Token: 0x06002E5D RID: 11869 RVA: 0x00125940 File Offset: 0x00123B40
+	// Token: 0x17000514 RID: 1300
+	// (get) Token: 0x06002E70 RID: 11888 RVA: 0x00125DB0 File Offset: 0x00123FB0
 	public bool IsShapeHelperBlock
 	{
 		get
@@ -626,8 +626,8 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x17000516 RID: 1302
-	// (get) Token: 0x06002E5E RID: 11870 RVA: 0x0012596C File Offset: 0x00123B6C
+	// Token: 0x17000515 RID: 1301
+	// (get) Token: 0x06002E71 RID: 11889 RVA: 0x00125DDC File Offset: 0x00123FDC
 	public ItemClass ItemClass
 	{
 		get
@@ -645,8 +645,8 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x17000517 RID: 1303
-	// (get) Token: 0x06002E5F RID: 11871 RVA: 0x001259BC File Offset: 0x00123BBC
+	// Token: 0x17000516 RID: 1302
+	// (get) Token: 0x06002E72 RID: 11890 RVA: 0x00125E2C File Offset: 0x0012402C
 	public ItemClass ItemClassOrMissing
 	{
 		get
@@ -660,18 +660,18 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x06002E60 RID: 11872 RVA: 0x0000640C File Offset: 0x0000460C
+	// Token: 0x06002E73 RID: 11891 RVA: 0x0000640C File Offset: 0x0000460C
 	public ItemValue()
 	{
 	}
 
-	// Token: 0x06002E61 RID: 11873 RVA: 0x001259DA File Offset: 0x00123BDA
+	// Token: 0x06002E74 RID: 11892 RVA: 0x00125E4A File Offset: 0x0012404A
 	public ItemValue(int _type, bool _bCreateDefaultParts = false)
 		: this(_type, 1, 6, _bCreateDefaultParts, null, 1f)
 	{
 	}
 
-	// Token: 0x06002E62 RID: 11874 RVA: 0x001259EC File Offset: 0x00123BEC
+	// Token: 0x06002E75 RID: 11893 RVA: 0x00125E5C File Offset: 0x0012405C
 	public ItemValue(int _type, int minQuality, int maxQuality, bool _bCreateDefaultModItems = false, string[] modsToInstall = null, float modInstallDescendingChance = 1f)
 	{
 		this.type = _type;
@@ -727,13 +727,13 @@ public class ItemValue : IEquatable<ItemValue>
 		GameRandomManager.Instance.FreeGameRandom(gameRandom);
 	}
 
-	// Token: 0x06002E63 RID: 11875 RVA: 0x00125B1A File Offset: 0x00123D1A
+	// Token: 0x06002E76 RID: 11894 RVA: 0x00125F8A File Offset: 0x0012418A
 	public void BindItemStack(ItemStack _owner)
 	{
 		this.owner = _owner;
 	}
 
-	// Token: 0x06002E64 RID: 11876 RVA: 0x00125B23 File Offset: 0x00123D23
+	// Token: 0x06002E77 RID: 11895 RVA: 0x00125F93 File Offset: 0x00124193
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void NotifyChanged()
 	{
@@ -745,14 +745,14 @@ public class ItemValue : IEquatable<ItemValue>
 		itemStack.OnValueChanged();
 	}
 
-	// Token: 0x06002E65 RID: 11877 RVA: 0x00125B35 File Offset: 0x00123D35
+	// Token: 0x06002E78 RID: 11896 RVA: 0x00125FA5 File Offset: 0x001241A5
 	public void Clear()
 	{
 		this.ResetFields();
 		this.NotifyChanged();
 	}
 
-	// Token: 0x06002E66 RID: 11878 RVA: 0x00125B44 File Offset: 0x00123D44
+	// Token: 0x06002E79 RID: 11897 RVA: 0x00125FB4 File Offset: 0x001241B4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ResetFields()
 	{
@@ -770,7 +770,7 @@ public class ItemValue : IEquatable<ItemValue>
 		this.Metadata = null;
 	}
 
-	// Token: 0x06002E67 RID: 11879 RVA: 0x00125BB0 File Offset: 0x00123DB0
+	// Token: 0x06002E7A RID: 11898 RVA: 0x00126020 File Offset: 0x00124220
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int CalcModSlotCount()
 	{
@@ -778,7 +778,7 @@ public class ItemValue : IEquatable<ItemValue>
 		return Utils.FastMin(255, (int)EffectManager.GetValue(PassiveEffects.ModSlots, this, (float)num, null, null, default(FastTags<TagGroup.Global>), true, true, true, true, true, 1, false, false));
 	}
 
-	// Token: 0x06002E68 RID: 11880 RVA: 0x00125BF4 File Offset: 0x00123DF4
+	// Token: 0x06002E7B RID: 11899 RVA: 0x00126064 File Offset: 0x00124264
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void createDefaultModItems(ItemClass ic, GameRandom random, string[] modsToInstall, float modInstallDescendingChance)
 	{
@@ -844,7 +844,7 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x06002E69 RID: 11881 RVA: 0x00125DB4 File Offset: 0x00123FB4
+	// Token: 0x06002E7C RID: 11900 RVA: 0x00126224 File Offset: 0x00124424
 	public void ModifyValue(EntityAlive _entity, ItemValue _originalItemValue, PassiveEffects _passiveEffect, ref float _originalValue, ref float _perc_value, FastTags<TagGroup.Global> _tags, bool _useMods = true, bool _useDurability = false)
 	{
 		if (_originalItemValue == null || !_originalItemValue.Equals(this))
@@ -947,7 +947,7 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x06002E6A RID: 11882 RVA: 0x0012608C File Offset: 0x0012428C
+	// Token: 0x06002E7D RID: 11901 RVA: 0x001264FC File Offset: 0x001246FC
 	public void GetModifiedValueData(List<EffectManager.ModifierValuesAndSources> _modValueSources, EffectManager.ModifierValuesAndSources.ValueSourceType _sourceType, EntityAlive _entity, ItemValue _originalItemValue, PassiveEffects _passiveEffect, ref float _originalValue, ref float _perc_value, FastTags<TagGroup.Global> _tags)
 	{
 		if (_originalItemValue == null || !_originalItemValue.Equals(this))
@@ -987,7 +987,7 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x06002E6B RID: 11883 RVA: 0x001261B4 File Offset: 0x001243B4
+	// Token: 0x06002E7E RID: 11902 RVA: 0x00126624 File Offset: 0x00124824
 	public void FireEvent(MinEventTypes _eventType, MinEventParams _eventParms)
 	{
 		ItemClass itemClass = this.ItemClass;
@@ -1030,7 +1030,7 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x06002E6C RID: 11884 RVA: 0x00126298 File Offset: 0x00124498
+	// Token: 0x06002E7F RID: 11903 RVA: 0x00126708 File Offset: 0x00124908
 	public ItemValue Clone()
 	{
 		ItemValue itemValue = new ItemValue(this.type, false);
@@ -1066,13 +1066,13 @@ public class ItemValue : IEquatable<ItemValue>
 		return itemValue;
 	}
 
-	// Token: 0x06002E6D RID: 11885 RVA: 0x001263E4 File Offset: 0x001245E4
+	// Token: 0x06002E80 RID: 11904 RVA: 0x00126854 File Offset: 0x00124A54
 	public bool IsEmpty()
 	{
 		return this.type == 0;
 	}
 
-	// Token: 0x06002E6E RID: 11886 RVA: 0x001263F0 File Offset: 0x001245F0
+	// Token: 0x06002E81 RID: 11905 RVA: 0x00126860 File Offset: 0x00124A60
 	public BlockValue ToBlockValue(bool _allowAlternates = false)
 	{
 		if (this.type >= Block.ItemsStartHere)
@@ -1088,7 +1088,7 @@ public class ItemValue : IEquatable<ItemValue>
 		return blockValue;
 	}
 
-	// Token: 0x06002E6F RID: 11887 RVA: 0x0012644C File Offset: 0x0012464C
+	// Token: 0x06002E82 RID: 11906 RVA: 0x001268BC File Offset: 0x00124ABC
 	public void MergeBest(ItemValue _iv)
 	{
 		this.Flags |= 2;
@@ -1145,19 +1145,19 @@ public class ItemValue : IEquatable<ItemValue>
 		Array.Resize<ItemValue>(ref this.modifications, num5);
 	}
 
-	// Token: 0x06002E70 RID: 11888 RVA: 0x00126597 File Offset: 0x00124797
+	// Token: 0x06002E83 RID: 11907 RVA: 0x00126A07 File Offset: 0x00124C07
 	public void InitStats(int _count)
 	{
 		this.Stats = new ItemValue.Stat[_count];
 	}
 
-	// Token: 0x06002E71 RID: 11889 RVA: 0x001265A5 File Offset: 0x001247A5
+	// Token: 0x06002E84 RID: 11908 RVA: 0x00126A15 File Offset: 0x00124C15
 	public void ClearStats()
 	{
 		this.Stats = null;
 	}
 
-	// Token: 0x06002E72 RID: 11890 RVA: 0x001265B0 File Offset: 0x001247B0
+	// Token: 0x06002E85 RID: 11909 RVA: 0x00126A20 File Offset: 0x00124C20
 	public void RemoveUnusedStats()
 	{
 		if (this.Stats != null)
@@ -1191,13 +1191,13 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x06002E73 RID: 11891 RVA: 0x00126657 File Offset: 0x00124857
+	// Token: 0x06002E86 RID: 11910 RVA: 0x00126AC7 File Offset: 0x00124CC7
 	public bool HasStats()
 	{
 		return this.Stats != null;
 	}
 
-	// Token: 0x06002E74 RID: 11892 RVA: 0x00126664 File Offset: 0x00124864
+	// Token: 0x06002E87 RID: 11911 RVA: 0x00126AD4 File Offset: 0x00124CD4
 	public bool HasAnyBoostedStats()
 	{
 		if (this.Stats != null)
@@ -1213,7 +1213,7 @@ public class ItemValue : IEquatable<ItemValue>
 		return false;
 	}
 
-	// Token: 0x06002E75 RID: 11893 RVA: 0x001266A4 File Offset: 0x001248A4
+	// Token: 0x06002E88 RID: 11912 RVA: 0x00126B14 File Offset: 0x00124D14
 	public float GetStatPercent(PassiveEffects _type, bool _onlyBoosted)
 	{
 		float num = 1f;
@@ -1224,13 +1224,13 @@ public class ItemValue : IEquatable<ItemValue>
 		return num;
 	}
 
-	// Token: 0x06002E76 RID: 11894 RVA: 0x001266CA File Offset: 0x001248CA
+	// Token: 0x06002E89 RID: 11913 RVA: 0x00126B3A File Offset: 0x00124D3A
 	public void SetStat(int _index, PassiveEffects _type, int _base, int _added)
 	{
 		this.Stats[_index] = new ItemValue.Stat(_type, _base, _added);
 	}
 
-	// Token: 0x06002E77 RID: 11895 RVA: 0x001266E4 File Offset: 0x001248E4
+	// Token: 0x06002E8A RID: 11914 RVA: 0x00126B54 File Offset: 0x00124D54
 	public void MergeBestStats(ItemValue _iv)
 	{
 		if (_iv.Stats == null)
@@ -1272,13 +1272,13 @@ public class ItemValue : IEquatable<ItemValue>
 		this.Stats = list.ToArray();
 	}
 
-	// Token: 0x06002E78 RID: 11896 RVA: 0x00126802 File Offset: 0x00124A02
+	// Token: 0x06002E8B RID: 11915 RVA: 0x00126C72 File Offset: 0x00124E72
 	public static bool IsStatLowerBetter(PassiveEffects _type)
 	{
 		return _type == PassiveEffects.StaminaLoss || _type == PassiveEffects.TargetArmor;
 	}
 
-	// Token: 0x06002E79 RID: 11897 RVA: 0x00126814 File Offset: 0x00124A14
+	// Token: 0x06002E8C RID: 11916 RVA: 0x00126C84 File Offset: 0x00124E84
 	public void StatModifyValue(PassiveEffects _passiveEffect, ref float _originalValue, bool onlyBoosted = false)
 	{
 		for (int i = 0; i < this.Stats.Length; i++)
@@ -1294,12 +1294,12 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x06002E7A RID: 11898 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06002E8D RID: 11917 RVA: 0x000027FC File Offset: 0x000009FC
 	public void ReadOld(PooledBinaryReader _br)
 	{
 	}
 
-	// Token: 0x06002E7B RID: 11899 RVA: 0x00126878 File Offset: 0x00124A78
+	// Token: 0x06002E8E RID: 11918 RVA: 0x00126CE8 File Offset: 0x00124EE8
 	public static ItemValue ReadOrNull(PooledBinaryReader _br)
 	{
 		byte b = _br.ReadByte();
@@ -1312,7 +1312,7 @@ public class ItemValue : IEquatable<ItemValue>
 		return itemValue;
 	}
 
-	// Token: 0x06002E7C RID: 11900 RVA: 0x001268A0 File Offset: 0x00124AA0
+	// Token: 0x06002E8F RID: 11919 RVA: 0x00126D10 File Offset: 0x00124F10
 	public void Read(PooledBinaryReader _br)
 	{
 		this.ResetFields();
@@ -1324,7 +1324,7 @@ public class ItemValue : IEquatable<ItemValue>
 		this.NotifyChanged();
 	}
 
-	// Token: 0x06002E7D RID: 11901 RVA: 0x001268CC File Offset: 0x00124ACC
+	// Token: 0x06002E90 RID: 11920 RVA: 0x00126D3C File Offset: 0x00124F3C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ReadData(PooledBinaryReader _br, int version)
 	{
@@ -1445,7 +1445,7 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x06002E7E RID: 11902 RVA: 0x00126B88 File Offset: 0x00124D88
+	// Token: 0x06002E91 RID: 11921 RVA: 0x00126FF8 File Offset: 0x001251F8
 	public void AdjustForSandboxOptions()
 	{
 		if (!EntityPlayerLocal.PermaDegrationOn)
@@ -1454,7 +1454,7 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x06002E7F RID: 11903 RVA: 0x00126B9D File Offset: 0x00124D9D
+	// Token: 0x06002E92 RID: 11922 RVA: 0x0012700D File Offset: 0x0012520D
 	public static void Write(ItemValue _iv, PooledBinaryWriter _bw)
 	{
 		if (_iv == null)
@@ -1465,7 +1465,7 @@ public class ItemValue : IEquatable<ItemValue>
 		_iv.Write(_bw);
 	}
 
-	// Token: 0x06002E80 RID: 11904 RVA: 0x00126BB4 File Offset: 0x00124DB4
+	// Token: 0x06002E93 RID: 11923 RVA: 0x00127024 File Offset: 0x00125224
 	public void Write(PooledBinaryWriter _bw)
 	{
 		if (this.IsEmpty())
@@ -1586,25 +1586,25 @@ public class ItemValue : IEquatable<ItemValue>
 		}
 	}
 
-	// Token: 0x06002E81 RID: 11905 RVA: 0x00126EE0 File Offset: 0x001250E0
+	// Token: 0x06002E94 RID: 11924 RVA: 0x00127350 File Offset: 0x00125550
 	public bool Equals(ItemValue _other)
 	{
 		return _other != null && (_other.type == this.type && _other.UseTimes == this.UseTimes && _other.Meta == this.Meta && _other.Seed == this.Seed && _other.Quality == this.Quality && _other.SelectedAmmoTypeIndex == this.SelectedAmmoTypeIndex && _other.Activated == this.Activated && ItemValue.Equals(_other.Metadata, this.Metadata) && ItemValue.Equals(_other.Stats, this.Stats) && ItemValue.Equals(_other.cosmeticMods, this.cosmeticMods)) && ItemValue.Equals(_other.modifications, this.modifications);
 	}
 
-	// Token: 0x06002E82 RID: 11906 RVA: 0x00126FA9 File Offset: 0x001251A9
+	// Token: 0x06002E95 RID: 11925 RVA: 0x00127419 File Offset: 0x00125619
 	public override bool Equals(object _other)
 	{
 		return _other is ItemValue && this.Equals((ItemValue)_other);
 	}
 
-	// Token: 0x06002E83 RID: 11907 RVA: 0x00126FC4 File Offset: 0x001251C4
+	// Token: 0x06002E96 RID: 11926 RVA: 0x00127434 File Offset: 0x00125634
 	public bool EqualsExceptUseTimesAndMeta(ItemValue _other)
 	{
 		return _other != null && (_other.type == this.type && _other.Seed == this.Seed && _other.Quality == this.Quality && _other.SelectedAmmoTypeIndex == this.SelectedAmmoTypeIndex && _other.Activated == this.Activated && ItemValue.Equals(_other.Metadata, this.Metadata) && ItemValue.Equals(_other.Stats, this.Stats) && ItemValue.Equals(_other.cosmeticMods, this.cosmeticMods)) && ItemValue.Equals(_other.modifications, this.modifications);
 	}
 
-	// Token: 0x06002E84 RID: 11908 RVA: 0x0012706C File Offset: 0x0012526C
+	// Token: 0x06002E97 RID: 11927 RVA: 0x001274DC File Offset: 0x001256DC
 	public bool EqualsForMerging(ItemValue _other)
 	{
 		if (_other == null)
@@ -1615,7 +1615,7 @@ public class ItemValue : IEquatable<ItemValue>
 		return _other.type == this.type && (!flag || this.UseTimes + _other.UseTimes == 0f || ((float)this.MaxUseTimes == this.UseTimes && (float)_other.MaxUseTimes == _other.UseTimes)) && ItemValue.Equals(_other.Stats, this.Stats);
 	}
 
-	// Token: 0x06002E85 RID: 11909 RVA: 0x001270E8 File Offset: 0x001252E8
+	// Token: 0x06002E98 RID: 11928 RVA: 0x00127558 File Offset: 0x00125758
 	public static bool Equals(ItemValue[] _a, ItemValue[] _b)
 	{
 		if (_a == null && _b == null)
@@ -1651,19 +1651,19 @@ public class ItemValue : IEquatable<ItemValue>
 		return true;
 	}
 
-	// Token: 0x06002E86 RID: 11910 RVA: 0x00127149 File Offset: 0x00125349
+	// Token: 0x06002E99 RID: 11929 RVA: 0x001275B9 File Offset: 0x001257B9
 	public static bool Equals(ItemValue.Stat[] _a, ItemValue.Stat[] _b)
 	{
 		return (_a == null && _b == null) || (_a != null && _b != null && _a.Length == _b.Length && (_a.Length == 0 || _a.SequenceEqual<ItemValue.Stat>(_b)));
 	}
 
-	// Token: 0x06002E87 RID: 11911 RVA: 0x00127172 File Offset: 0x00125372
+	// Token: 0x06002E9A RID: 11930 RVA: 0x001275E2 File Offset: 0x001257E2
 	public static bool Equals(object[] _a, object[] _b)
 	{
 		return _a is ItemValue[] && _b is ItemValue[] && ItemValue.Equals((ItemValue[])_a, (ItemValue[])_b);
 	}
 
-	// Token: 0x06002E88 RID: 11912 RVA: 0x00127198 File Offset: 0x00125398
+	// Token: 0x06002E9B RID: 11931 RVA: 0x00127608 File Offset: 0x00125808
 	public static bool Equals(Dictionary<string, TypedMetadataValue> _a, Dictionary<string, TypedMetadataValue> _b)
 	{
 		if (_a == null && _b == null)
@@ -1696,19 +1696,19 @@ public class ItemValue : IEquatable<ItemValue>
 		return true;
 	}
 
-	// Token: 0x06002E89 RID: 11913 RVA: 0x00127238 File Offset: 0x00125438
+	// Token: 0x06002E9C RID: 11932 RVA: 0x001276A8 File Offset: 0x001258A8
 	public override int GetHashCode()
 	{
 		return this.type;
 	}
 
-	// Token: 0x06002E8A RID: 11914 RVA: 0x00127240 File Offset: 0x00125440
+	// Token: 0x06002E9D RID: 11933 RVA: 0x001276B0 File Offset: 0x001258B0
 	public int GetItemId()
 	{
 		return this.type - Block.ItemsStartHere;
 	}
 
-	// Token: 0x06002E8B RID: 11915 RVA: 0x0012724E File Offset: 0x0012544E
+	// Token: 0x06002E9E RID: 11934 RVA: 0x001276BE File Offset: 0x001258BE
 	public int GetItemOrBlockId()
 	{
 		if (this.type < Block.ItemsStartHere)
@@ -1718,7 +1718,7 @@ public class ItemValue : IEquatable<ItemValue>
 		return this.type - Block.ItemsStartHere;
 	}
 
-	// Token: 0x06002E8C RID: 11916 RVA: 0x00127270 File Offset: 0x00125470
+	// Token: 0x06002E9F RID: 11935 RVA: 0x001276E0 File Offset: 0x001258E0
 	public override string ToString()
 	{
 		return string.Concat(new string[]
@@ -1731,7 +1731,7 @@ public class ItemValue : IEquatable<ItemValue>
 		});
 	}
 
-	// Token: 0x06002E8D RID: 11917 RVA: 0x00127304 File Offset: 0x00125504
+	// Token: 0x06002EA0 RID: 11936 RVA: 0x00127774 File Offset: 0x00125974
 	public string GetPropertyOverride(string _propertyName, string _originalValue)
 	{
 		if (this.ModificationCount == 0 && this.CosmeticModCount == 0)
@@ -1768,7 +1768,7 @@ public class ItemValue : IEquatable<ItemValue>
 		return _originalValue;
 	}
 
-	// Token: 0x06002E8E RID: 11918 RVA: 0x001273BC File Offset: 0x001255BC
+	// Token: 0x06002EA1 RID: 11937 RVA: 0x0012782C File Offset: 0x00125A2C
 	public bool HasCosmetics()
 	{
 		for (int i = 0; i < this.CosmeticModCount; i++)
@@ -1782,7 +1782,7 @@ public class ItemValue : IEquatable<ItemValue>
 		return false;
 	}
 
-	// Token: 0x06002E8F RID: 11919 RVA: 0x001273F0 File Offset: 0x001255F0
+	// Token: 0x06002EA2 RID: 11938 RVA: 0x00127860 File Offset: 0x00125A60
 	public bool HasMods()
 	{
 		for (int i = 0; i < this.ModificationCount; i++)
@@ -1796,99 +1796,99 @@ public class ItemValue : IEquatable<ItemValue>
 		return false;
 	}
 
-	// Token: 0x040023E1 RID: 9185
+	// Token: 0x040023E9 RID: 9193
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int EmptySaveVersion = 0;
 
-	// Token: 0x040023E2 RID: 9186
+	// Token: 0x040023EA RID: 9194
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int CurrentSaveVersion = 9;
 
-	// Token: 0x040023E3 RID: 9187
+	// Token: 0x040023EB RID: 9195
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const byte MaxModifications = 255;
 
-	// Token: 0x040023E4 RID: 9188
+	// Token: 0x040023EC RID: 9196
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static FastTags<TagGroup.Global> noPreinstallCosmeticItemTags = FastTags<TagGroup.Global>.Parse("weapon,tool,armor");
 
-	// Token: 0x040023E5 RID: 9189
+	// Token: 0x040023ED RID: 9197
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const byte cFlagsActivated = 1;
 
-	// Token: 0x040023E6 RID: 9190
+	// Token: 0x040023EE RID: 9198
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const byte cFlagsWasCombined = 2;
 
-	// Token: 0x040023E7 RID: 9191
+	// Token: 0x040023EF RID: 9199
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemStack owner;
 
-	// Token: 0x040023E8 RID: 9192
+	// Token: 0x040023F0 RID: 9200
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int typeField;
 
-	// Token: 0x040023E9 RID: 9193
+	// Token: 0x040023F1 RID: 9201
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte flags;
 
-	// Token: 0x040023EA RID: 9194
+	// Token: 0x040023F2 RID: 9202
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte selectedAmmoTypeIndex;
 
-	// Token: 0x040023EB RID: 9195
+	// Token: 0x040023F3 RID: 9203
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float useTimes;
 
-	// Token: 0x040023EC RID: 9196
+	// Token: 0x040023F4 RID: 9204
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int meta;
 
-	// Token: 0x040023ED RID: 9197
+	// Token: 0x040023F5 RID: 9205
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ushort quality;
 
-	// Token: 0x040023EE RID: 9198
+	// Token: 0x040023F6 RID: 9206
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<string, TypedMetadataValue> Metadata;
 
-	// Token: 0x040023F0 RID: 9200
+	// Token: 0x040023F8 RID: 9208
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemValue[] modifications;
 
-	// Token: 0x040023F1 RID: 9201
+	// Token: 0x040023F9 RID: 9209
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemValue[] cosmeticMods;
 
-	// Token: 0x040023F2 RID: 9202
+	// Token: 0x040023FA RID: 9210
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ushort seed;
 
-	// Token: 0x040023F3 RID: 9203
+	// Token: 0x040023FB RID: 9211
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TextureFullArray textureFullArray;
 
-	// Token: 0x040023F4 RID: 9204
+	// Token: 0x040023FC RID: 9212
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string cDurabilityMetaName = "DurabilityModifier";
 
-	// Token: 0x040023F5 RID: 9205
+	// Token: 0x040023FD RID: 9213
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static DateTime baseDate = new DateTime(2013, 10, 1);
 
-	// Token: 0x040023F6 RID: 9206
+	// Token: 0x040023FE RID: 9214
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const byte cStreamFlagItem = 1;
 
-	// Token: 0x040023F7 RID: 9207
+	// Token: 0x040023FF RID: 9215
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const byte cStreamFlagStats = 2;
 
-	// Token: 0x02000589 RID: 1417
+	// Token: 0x02000588 RID: 1416
 	[StructLayout(LayoutKind.Auto)]
 	public struct Stat
 	{
-		// Token: 0x06002E91 RID: 11921 RVA: 0x00127447 File Offset: 0x00125647
+		// Token: 0x06002EA4 RID: 11940 RVA: 0x001278B7 File Offset: 0x00125AB7
 		public Stat(PassiveEffects _type, int _base, int _added)
 		{
 			this.type = _type;
@@ -1896,13 +1896,13 @@ public class ItemValue : IEquatable<ItemValue>
 			this.value = (short)(_base + _added);
 		}
 
-		// Token: 0x040023F8 RID: 9208
+		// Token: 0x04002400 RID: 9216
 		public PassiveEffects type;
 
-		// Token: 0x040023F9 RID: 9209
+		// Token: 0x04002401 RID: 9217
 		public bool isBoosted;
 
-		// Token: 0x040023FA RID: 9210
+		// Token: 0x04002402 RID: 9218
 		public short value;
 	}
 }

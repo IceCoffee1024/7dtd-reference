@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020002B4 RID: 692
+// Token: 0x020002B3 RID: 691
 [Preserve]
 public abstract class ConsoleCmdTeleportsAbs : ConsoleCmdAbstract
 {
-	// Token: 0x060013D9 RID: 5081 RVA: 0x000790A0 File Offset: 0x000772A0
+	// Token: 0x060013E4 RID: 5092 RVA: 0x0007917C File Offset: 0x0007737C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool TryParseV3i(List<string> _params, int _startIndex, out Vector3i _result)
 	{
@@ -30,7 +30,7 @@ public abstract class ConsoleCmdTeleportsAbs : ConsoleCmdAbstract
 		return true;
 	}
 
-	// Token: 0x060013DA RID: 5082 RVA: 0x00079128 File Offset: 0x00077328
+	// Token: 0x060013E5 RID: 5093 RVA: 0x00079204 File Offset: 0x00077404
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Vector3? TryParseViewDirection(string _viewDirectionString)
 	{
@@ -69,7 +69,7 @@ public abstract class ConsoleCmdTeleportsAbs : ConsoleCmdAbstract
 		return null;
 	}
 
-	// Token: 0x060013DB RID: 5083 RVA: 0x000792E0 File Offset: 0x000774E0
+	// Token: 0x060013E6 RID: 5094 RVA: 0x000793BC File Offset: 0x000775BC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public EntityPlayer GetExecutingEntityPlayer(CommandSenderInfo _senderInfo)
 	{
@@ -84,7 +84,7 @@ public abstract class ConsoleCmdTeleportsAbs : ConsoleCmdAbstract
 		return null;
 	}
 
-	// Token: 0x060013DC RID: 5084 RVA: 0x00079334 File Offset: 0x00077534
+	// Token: 0x060013E7 RID: 5095 RVA: 0x00079410 File Offset: 0x00077610
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool TryGetDestinationFromPlayer(string _targetPlayerString, out Vector3 _destination)
 	{
@@ -110,7 +110,7 @@ public abstract class ConsoleCmdTeleportsAbs : ConsoleCmdAbstract
 		return true;
 	}
 
-	// Token: 0x060013DD RID: 5085 RVA: 0x000793D4 File Offset: 0x000775D4
+	// Token: 0x060013E8 RID: 5096 RVA: 0x000794B0 File Offset: 0x000776B0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void ExecuteTeleport(ClientInfo _player, Vector3 _destPos, Vector3? _viewDirection)
 	{
@@ -125,7 +125,7 @@ public abstract class ConsoleCmdTeleportsAbs : ConsoleCmdAbstract
 		_player.SendPackage(netPackageTeleportPlayer);
 	}
 
-	// Token: 0x060013DE RID: 5086 RVA: 0x00060633 File Offset: 0x0005E833
+	// Token: 0x060013E9 RID: 5097 RVA: 0x0006060F File Offset: 0x0005E80F
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public ConsoleCmdTeleportsAbs()
 	{

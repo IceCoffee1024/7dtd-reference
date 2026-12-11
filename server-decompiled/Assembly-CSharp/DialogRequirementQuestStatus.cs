@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020002FE RID: 766
+// Token: 0x020002FD RID: 765
 [Preserve]
 public class DialogRequirementQuestStatus : BaseDialogRequirement
 {
-	// Token: 0x1700026C RID: 620
-	// (get) Token: 0x060015B7 RID: 5559 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x1700026B RID: 619
+	// (get) Token: 0x060015C1 RID: 5569 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override BaseDialogRequirement.RequirementTypes RequirementType
 	{
 		get
@@ -15,13 +15,13 @@ public class DialogRequirementQuestStatus : BaseDialogRequirement
 		}
 	}
 
-	// Token: 0x060015B8 RID: 5560 RVA: 0x000321FF File Offset: 0x000303FF
+	// Token: 0x060015C2 RID: 5570 RVA: 0x00032197 File Offset: 0x00030397
 	public override string GetRequiredDescription(EntityPlayer player)
 	{
 		return "";
 	}
 
-	// Token: 0x060015B9 RID: 5561 RVA: 0x00081908 File Offset: 0x0007FB08
+	// Token: 0x060015C3 RID: 5571 RVA: 0x000819FC File Offset: 0x0007FBFC
 	public override bool CheckRequirement(EntityPlayer player, EntityNPC talkingTo)
 	{
 		DialogRequirementQuestStatus.QuestStatuses questStatuses = EnumUtils.Parse<DialogRequirementQuestStatus.QuestStatuses>(base.Value, false);
@@ -138,21 +138,21 @@ public class DialogRequirementQuestStatus : BaseDialogRequirement
 		return false;
 	}
 
-	// Token: 0x020002FF RID: 767
+	// Token: 0x020002FE RID: 766
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum QuestStatuses
 	{
-		// Token: 0x04000EA1 RID: 3745
-		NotStarted,
-		// Token: 0x04000EA2 RID: 3746
-		InProgress,
-		// Token: 0x04000EA3 RID: 3747
-		TurnInReady,
 		// Token: 0x04000EA4 RID: 3748
-		Completed,
+		NotStarted,
 		// Token: 0x04000EA5 RID: 3749
-		CanReceive,
+		InProgress,
 		// Token: 0x04000EA6 RID: 3750
+		TurnInReady,
+		// Token: 0x04000EA7 RID: 3751
+		Completed,
+		// Token: 0x04000EA8 RID: 3752
+		CanReceive,
+		// Token: 0x04000EA9 RID: 3753
 		CannotReceive
 	}
 }

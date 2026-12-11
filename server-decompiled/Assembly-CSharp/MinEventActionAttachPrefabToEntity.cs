@@ -3,11 +3,11 @@ using System.Xml.Linq;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020006ED RID: 1773
+// Token: 0x020006EC RID: 1772
 [Preserve]
 public class MinEventActionAttachPrefabToEntity : MinEventActionTargetedBase
 {
-	// Token: 0x060036AE RID: 13998 RVA: 0x00168B74 File Offset: 0x00166D74
+	// Token: 0x060036C6 RID: 14022 RVA: 0x00169118 File Offset: 0x00167318
 	public override void Execute(MinEventParams _params)
 	{
 		if (_params.Self == null)
@@ -42,13 +42,13 @@ public class MinEventActionAttachPrefabToEntity : MinEventActionTargetedBase
 		}
 	}
 
-	// Token: 0x060036AF RID: 13999 RVA: 0x00168C8B File Offset: 0x00166E8B
+	// Token: 0x060036C7 RID: 14023 RVA: 0x0016922F File Offset: 0x0016742F
 	public override bool CanExecute(MinEventTypes _eventType, MinEventParams _params)
 	{
 		return base.CanExecute(_eventType, _params) && _params.Self != null && this.goToInstantiate != null;
 	}
 
-	// Token: 0x060036B0 RID: 14000 RVA: 0x00168CB4 File Offset: 0x00166EB4
+	// Token: 0x060036C8 RID: 14024 RVA: 0x00169258 File Offset: 0x00167458
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -84,27 +84,27 @@ public class MinEventActionAttachPrefabToEntity : MinEventActionTargetedBase
 		return flag;
 	}
 
-	// Token: 0x04002BFB RID: 11259
+	// Token: 0x04002C06 RID: 11270
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameObject goToInstantiate;
 
-	// Token: 0x04002BFC RID: 11260
+	// Token: 0x04002C07 RID: 11271
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string prefab;
 
-	// Token: 0x04002BFD RID: 11261
+	// Token: 0x04002C08 RID: 11272
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string parent_transform_path;
 
-	// Token: 0x04002BFE RID: 11262
+	// Token: 0x04002C09 RID: 11273
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 local_offset = new Vector3(0f, 0f, 0f);
 
-	// Token: 0x04002BFF RID: 11263
+	// Token: 0x04002C0A RID: 11274
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 local_rotation = new Vector3(0f, 0f, 0f);
 
-	// Token: 0x04002C00 RID: 11264
+	// Token: 0x04002C0B RID: 11275
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 local_scale = new Vector3(1f, 1f, 1f);
 }

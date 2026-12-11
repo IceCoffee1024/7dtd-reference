@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200048E RID: 1166
+// Token: 0x0200048D RID: 1165
 [Preserve]
 public class EntityBandit : EntityHuman
 {
-	// Token: 0x06002412 RID: 9234 RVA: 0x000DAAB6 File Offset: 0x000D8CB6
+	// Token: 0x0600241C RID: 9244 RVA: 0x000DAB92 File Offset: 0x000D8D92
 	public override void InitInventory()
 	{
 		if (this.inventory == null)
@@ -15,7 +15,7 @@ public class EntityBandit : EntityHuman
 		}
 	}
 
-	// Token: 0x06002413 RID: 9235 RVA: 0x000DAAD0 File Offset: 0x000D8CD0
+	// Token: 0x0600241D RID: 9245 RVA: 0x000DABAC File Offset: 0x000D8DAC
 	public override void PostInit()
 	{
 		string @string = EntityClass.list[this.entityClass].Properties.GetString(EntityClass.PropHandItem);
@@ -41,19 +41,19 @@ public class EntityBandit : EntityHuman
 		}
 	}
 
-	// Token: 0x06002414 RID: 9236 RVA: 0x000DAB9C File Offset: 0x000D8D9C
+	// Token: 0x0600241E RID: 9246 RVA: 0x000DAC78 File Offset: 0x000D8E78
 	public override void OnAddedToWorld()
 	{
 		base.OnAddedToWorld();
 	}
 
-	// Token: 0x06002415 RID: 9237 RVA: 0x000DABA4 File Offset: 0x000D8DA4
+	// Token: 0x0600241F RID: 9247 RVA: 0x000DAC80 File Offset: 0x000D8E80
 	public override void SetupHandItem()
 	{
 		this.ShowHoldingItem(true);
 	}
 
-	// Token: 0x06002416 RID: 9238 RVA: 0x000DABB0 File Offset: 0x000D8DB0
+	// Token: 0x06002420 RID: 9248 RVA: 0x000DAC8C File Offset: 0x000D8E8C
 	public override bool UseHoldingItem(int _actionIndex, bool _isReleased)
 	{
 		if (!_isReleased)
@@ -72,7 +72,7 @@ public class EntityBandit : EntityHuman
 		return base.UseHoldingItem(_actionIndex, _isReleased);
 	}
 
-	// Token: 0x06002417 RID: 9239 RVA: 0x000DAC1C File Offset: 0x000D8E1C
+	// Token: 0x06002421 RID: 9249 RVA: 0x000DACF8 File Offset: 0x000D8EF8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void updateTasks()
 	{
@@ -84,19 +84,19 @@ public class EntityBandit : EntityHuman
 		}
 	}
 
-	// Token: 0x06002418 RID: 9240 RVA: 0x000DAC46 File Offset: 0x000D8E46
+	// Token: 0x06002422 RID: 9250 RVA: 0x000DAD22 File Offset: 0x000D8F22
 	public override bool GetAimTarget(out Vector3 aimTarget)
 	{
 		return AIFocusAim.GetActiveFocus(this, this.focusAim, out aimTarget) || base.GetAimTarget(out aimTarget);
 	}
 
-	// Token: 0x06002419 RID: 9241 RVA: 0x000DAC60 File Offset: 0x000D8E60
+	// Token: 0x06002423 RID: 9251 RVA: 0x000DAD3C File Offset: 0x000D8F3C
 	public override bool GetHeadLookTarget(out Vector3 lookTarget)
 	{
 		return AIFocusAim.GetActiveFocus(this, this.focusAim, out lookTarget) || base.GetHeadLookTarget(out lookTarget);
 	}
 
-	// Token: 0x0600241A RID: 9242 RVA: 0x000DAC7C File Offset: 0x000D8E7C
+	// Token: 0x06002424 RID: 9252 RVA: 0x000DAD58 File Offset: 0x000D8F58
 	public override bool CalcStrafeYawOffset(float _moveX, float _moveZ, ref float _desiredyaw, ref float _yawOffset)
 	{
 		float num;
@@ -110,23 +110,23 @@ public class EntityBandit : EntityHuman
 		return false;
 	}
 
-	// Token: 0x0400199B RID: 6555
+	// Token: 0x0400199E RID: 6558
 	public readonly AIFocus<AIFocusBody> focusBody = new AIFocus<AIFocusBody>(true);
 
-	// Token: 0x0400199C RID: 6556
+	// Token: 0x0400199F RID: 6559
 	public readonly AIFocus<AIFocusAim> focusAim = new AIFocus<AIFocusAim>(true);
 
-	// Token: 0x0200048F RID: 1167
+	// Token: 0x0200048E RID: 1166
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum InvSlots
 	{
-		// Token: 0x0400199E RID: 6558
-		Melee,
-		// Token: 0x0400199F RID: 6559
-		Ranged,
-		// Token: 0x040019A0 RID: 6560
-		Thrown,
 		// Token: 0x040019A1 RID: 6561
+		Melee,
+		// Token: 0x040019A2 RID: 6562
+		Ranged,
+		// Token: 0x040019A3 RID: 6563
+		Thrown,
+		// Token: 0x040019A4 RID: 6564
 		Heal
 	}
 }

@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001189 RID: 4489
+// Token: 0x0200118C RID: 4492
 public class XUiV_Table : XUiView
 {
-	// Token: 0x17001131 RID: 4401
-	// (get) Token: 0x06008EE7 RID: 36583 RVA: 0x000200DA File Offset: 0x0001E2DA
+	// Token: 0x17001134 RID: 4404
+	// (get) Token: 0x06008F10 RID: 36624 RVA: 0x0001FF22 File Offset: 0x0001E122
 	public override UIRect UiRect
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -15,45 +15,45 @@ public class XUiV_Table : XUiView
 		}
 	}
 
-	// Token: 0x17001132 RID: 4402
-	// (get) Token: 0x06008EE8 RID: 36584 RVA: 0x0035F6D7 File Offset: 0x0035D8D7
-	// (set) Token: 0x06008EE9 RID: 36585 RVA: 0x0035F6DF File Offset: 0x0035D8DF
+	// Token: 0x17001135 RID: 4405
+	// (get) Token: 0x06008F11 RID: 36625 RVA: 0x003611AF File Offset: 0x0035F3AF
+	// (set) Token: 0x06008F12 RID: 36626 RVA: 0x003611B7 File Offset: 0x0035F3B7
 	[XuiXmlAttribute("sorting", false)]
 	public UITable.Sorting Sorting { get; set; }
 
-	// Token: 0x17001133 RID: 4403
-	// (get) Token: 0x06008EEA RID: 36586 RVA: 0x0035F6E8 File Offset: 0x0035D8E8
-	// (set) Token: 0x06008EEB RID: 36587 RVA: 0x0035F6F0 File Offset: 0x0035D8F0
+	// Token: 0x17001136 RID: 4406
+	// (get) Token: 0x06008F13 RID: 36627 RVA: 0x003611C0 File Offset: 0x0035F3C0
+	// (set) Token: 0x06008F14 RID: 36628 RVA: 0x003611C8 File Offset: 0x0035F3C8
 	[XuiXmlAttribute("cols", false)]
 	public int Columns { get; set; } = 1;
 
-	// Token: 0x17001134 RID: 4404
-	// (get) Token: 0x06008EEC RID: 36588 RVA: 0x0035F6F9 File Offset: 0x0035D8F9
-	// (set) Token: 0x06008EED RID: 36589 RVA: 0x0035F701 File Offset: 0x0035D901
+	// Token: 0x17001137 RID: 4407
+	// (get) Token: 0x06008F15 RID: 36629 RVA: 0x003611D1 File Offset: 0x0035F3D1
+	// (set) Token: 0x06008F16 RID: 36630 RVA: 0x003611D9 File Offset: 0x0035F3D9
 	[XuiXmlAttribute("padding", true)]
 	public Vector2 Padding { get; set; }
 
-	// Token: 0x17001135 RID: 4405
-	// (get) Token: 0x06008EEE RID: 36590 RVA: 0x0035F70A File Offset: 0x0035D90A
-	// (set) Token: 0x06008EEF RID: 36591 RVA: 0x0035F712 File Offset: 0x0035D912
+	// Token: 0x17001138 RID: 4408
+	// (get) Token: 0x06008F17 RID: 36631 RVA: 0x003611E2 File Offset: 0x0035F3E2
+	// (set) Token: 0x06008F18 RID: 36632 RVA: 0x003611EA File Offset: 0x0035F3EA
 	[XuiXmlAttribute("hide_inactive", false)]
 	public bool HideInactive { get; set; } = true;
 
-	// Token: 0x17001136 RID: 4406
-	// (get) Token: 0x06008EF0 RID: 36592 RVA: 0x0035F71B File Offset: 0x0035D91B
-	// (set) Token: 0x06008EF1 RID: 36593 RVA: 0x0035F723 File Offset: 0x0035D923
+	// Token: 0x17001139 RID: 4409
+	// (get) Token: 0x06008F19 RID: 36633 RVA: 0x003611F3 File Offset: 0x0035F3F3
+	// (set) Token: 0x06008F1A RID: 36634 RVA: 0x003611FB File Offset: 0x0035F3FB
 	[XuiXmlAttribute("always_reposition", false)]
 	public bool AlwaysReposition { get; set; }
 
-	// Token: 0x17001137 RID: 4407
-	// (get) Token: 0x06008EF2 RID: 36594 RVA: 0x0035F72C File Offset: 0x0035D92C
-	// (set) Token: 0x06008EF3 RID: 36595 RVA: 0x0035F734 File Offset: 0x0035D934
+	// Token: 0x1700113A RID: 4410
+	// (get) Token: 0x06008F1B RID: 36635 RVA: 0x00361204 File Offset: 0x0035F404
+	// (set) Token: 0x06008F1C RID: 36636 RVA: 0x0036120C File Offset: 0x0035F40C
 	[XuiXmlAttribute("reposition_twice", false)]
 	public bool RepositionTwice { get; set; }
 
-	// Token: 0x17001138 RID: 4408
-	// (get) Token: 0x06008EF4 RID: 36596 RVA: 0x0035F73D File Offset: 0x0035D93D
-	// (set) Token: 0x06008EF5 RID: 36597 RVA: 0x0035F745 File Offset: 0x0035D945
+	// Token: 0x1700113B RID: 4411
+	// (get) Token: 0x06008F1D RID: 36637 RVA: 0x00361215 File Offset: 0x0035F415
+	// (set) Token: 0x06008F1E RID: 36638 RVA: 0x0036121D File Offset: 0x0035F41D
 	[XuiXmlAttribute("pivot", false)]
 	public UIWidget.Pivot Pivot
 	{
@@ -72,9 +72,9 @@ public class XUiV_Table : XUiView
 		}
 	}
 
-	// Token: 0x17001139 RID: 4409
-	// (get) Token: 0x06008EF6 RID: 36598 RVA: 0x0035F75E File Offset: 0x0035D95E
-	// (set) Token: 0x06008EF7 RID: 36599 RVA: 0x0035F766 File Offset: 0x0035D966
+	// Token: 0x1700113C RID: 4412
+	// (get) Token: 0x06008F1F RID: 36639 RVA: 0x00361236 File Offset: 0x0035F436
+	// (set) Token: 0x06008F20 RID: 36640 RVA: 0x0036123E File Offset: 0x0035F43E
 	[XuiXmlAttribute("cell_alignment", false)]
 	public UIWidget.Pivot CellAlignment
 	{
@@ -93,8 +93,8 @@ public class XUiV_Table : XUiView
 		}
 	}
 
-	// Token: 0x1700113A RID: 4410
-	// (get) Token: 0x06008EF8 RID: 36600 RVA: 0x0035CA3D File Offset: 0x0035AC3D
+	// Token: 0x1700113D RID: 4413
+	// (get) Token: 0x06008F21 RID: 36641 RVA: 0x0035E515 File Offset: 0x0035C715
 	public override Vector3[] WorldCorners
 	{
 		get
@@ -103,20 +103,20 @@ public class XUiV_Table : XUiView
 		}
 	}
 
-	// Token: 0x06008EF9 RID: 36601 RVA: 0x0035F77F File Offset: 0x0035D97F
+	// Token: 0x06008F22 RID: 36642 RVA: 0x00361257 File Offset: 0x0035F457
 	public XUiV_Table(XUi _xui, string _id)
 		: base(_xui, _id)
 	{
 	}
 
-	// Token: 0x06008EFA RID: 36602 RVA: 0x0035F79E File Offset: 0x0035D99E
+	// Token: 0x06008F23 RID: 36643 RVA: 0x00361276 File Offset: 0x0035F476
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void createComponents(GameObject _go)
 	{
 		_go.AddComponent<UITable>();
 	}
 
-	// Token: 0x06008EFB RID: 36603 RVA: 0x0035F7A7 File Offset: 0x0035D9A7
+	// Token: 0x06008F24 RID: 36644 RVA: 0x0036127F File Offset: 0x0035F47F
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void captureComponents()
 	{
@@ -124,7 +124,7 @@ public class XUiV_Table : XUiView
 		this.table = this.uiTransform.gameObject.GetComponent<UITable>();
 	}
 
-	// Token: 0x06008EFC RID: 36604 RVA: 0x0035F7C8 File Offset: 0x0035D9C8
+	// Token: 0x06008F25 RID: 36645 RVA: 0x003612A0 File Offset: 0x0035F4A0
 	public override void InitView()
 	{
 		base.InitView();
@@ -138,7 +138,7 @@ public class XUiV_Table : XUiView
 		this.table.Reposition();
 	}
 
-	// Token: 0x06008EFD RID: 36605 RVA: 0x0035F858 File Offset: 0x0035DA58
+	// Token: 0x06008F26 RID: 36646 RVA: 0x00361330 File Offset: 0x0035F530
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -149,7 +149,7 @@ public class XUiV_Table : XUiView
 		}
 	}
 
-	// Token: 0x06008EFE RID: 36606 RVA: 0x0035F87C File Offset: 0x0035DA7C
+	// Token: 0x06008F27 RID: 36647 RVA: 0x00361354 File Offset: 0x0035F554
 	public override void Update(float _dt)
 	{
 		if (this.firstUpdate || this.AlwaysReposition)
@@ -165,29 +165,29 @@ public class XUiV_Table : XUiView
 		base.Update(_dt);
 	}
 
-	// Token: 0x06008EFF RID: 36607 RVA: 0x0035F8DA File Offset: 0x0035DADA
+	// Token: 0x06008F28 RID: 36648 RVA: 0x003613B2 File Offset: 0x0035F5B2
 	public void Reposition()
 	{
 		this.repositionNextFrame = true;
 	}
 
-	// Token: 0x040068E7 RID: 26855
+	// Token: 0x040068FD RID: 26877
 	[PublicizedFrom(EAccessModifier.Private)]
 	public UITable table;
 
-	// Token: 0x040068EE RID: 26862
+	// Token: 0x04006904 RID: 26884
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public UIWidget.Pivot pivot;
 
-	// Token: 0x040068EF RID: 26863
+	// Token: 0x04006905 RID: 26885
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public UIWidget.Pivot cellAlignment;
 
-	// Token: 0x040068F0 RID: 26864
+	// Token: 0x04006906 RID: 26886
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool firstUpdate = true;
 
-	// Token: 0x040068F1 RID: 26865
+	// Token: 0x04006907 RID: 26887
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool repositionNextFrame;
 }

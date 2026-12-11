@@ -4,17 +4,17 @@ using Utf8Json;
 
 namespace Webserver.WebAPI.APIs.ServerState
 {
-	// Token: 0x02001B37 RID: 6967
+	// Token: 0x02001B49 RID: 6985
 	[Preserve]
 	public class GameStats : KeyValueListAbs
 	{
-		// Token: 0x0600D15B RID: 53595 RVA: 0x004BD9B8 File Offset: 0x004BBBB8
+		// Token: 0x0600D1CB RID: 53707 RVA: 0x004C0D18 File Offset: 0x004BEF18
 		public GameStats()
 			: base("GameStats")
 		{
 		}
 
-		// Token: 0x0600D15C RID: 53596 RVA: 0x004BD9C8 File Offset: 0x004BBBC8
+		// Token: 0x0600D1CC RID: 53708 RVA: 0x004C0D28 File Offset: 0x004BEF28
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void iterateList(ref JsonWriter _writer, ref bool _first)
 		{

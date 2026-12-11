@@ -4,33 +4,33 @@ using System.Reflection;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02001571 RID: 5489
+// Token: 0x02001576 RID: 5494
 [Preserve]
 public class vp_Activity : vp_Event
 {
-	// Token: 0x0600ABE2 RID: 44002 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600AC1B RID: 44059 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static void Empty()
 	{
 	}
 
-	// Token: 0x0600ABE3 RID: 44003 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x0600AC1C RID: 44060 RVA: 0x0001FF61 File Offset: 0x0001E161
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static bool AlwaysOK()
 	{
 		return true;
 	}
 
-	// Token: 0x0600ABE4 RID: 44004 RVA: 0x00403372 File Offset: 0x00401572
+	// Token: 0x0600AC1D RID: 44061 RVA: 0x00405B52 File Offset: 0x00403D52
 	public vp_Activity(string name)
 		: base(name)
 	{
 		this.InitFields();
 	}
 
-	// Token: 0x1700142D RID: 5165
-	// (get) Token: 0x0600ABE5 RID: 44005 RVA: 0x00403397 File Offset: 0x00401597
-	// (set) Token: 0x0600ABE6 RID: 44006 RVA: 0x0040339F File Offset: 0x0040159F
+	// Token: 0x17001433 RID: 5171
+	// (get) Token: 0x0600AC1E RID: 44062 RVA: 0x00405B77 File Offset: 0x00403D77
+	// (set) Token: 0x0600AC1F RID: 44063 RVA: 0x00405B7F File Offset: 0x00403D7F
 	public float MinPause
 	{
 		get
@@ -43,9 +43,9 @@ public class vp_Activity : vp_Event
 		}
 	}
 
-	// Token: 0x1700142E RID: 5166
-	// (get) Token: 0x0600ABE7 RID: 44007 RVA: 0x004033B2 File Offset: 0x004015B2
-	// (set) Token: 0x0600ABE8 RID: 44008 RVA: 0x004033BC File Offset: 0x004015BC
+	// Token: 0x17001434 RID: 5172
+	// (get) Token: 0x0600AC20 RID: 44064 RVA: 0x00405B92 File Offset: 0x00403D92
+	// (set) Token: 0x0600AC21 RID: 44065 RVA: 0x00405B9C File Offset: 0x00403D9C
 	public float MinDuration
 	{
 		get
@@ -67,9 +67,9 @@ public class vp_Activity : vp_Event
 		}
 	}
 
-	// Token: 0x1700142F RID: 5167
-	// (get) Token: 0x0600ABE9 RID: 44009 RVA: 0x0040341C File Offset: 0x0040161C
-	// (set) Token: 0x0600ABEA RID: 44010 RVA: 0x00403424 File Offset: 0x00401624
+	// Token: 0x17001435 RID: 5173
+	// (get) Token: 0x0600AC22 RID: 44066 RVA: 0x00405BFC File Offset: 0x00403DFC
+	// (set) Token: 0x0600AC23 RID: 44067 RVA: 0x00405C04 File Offset: 0x00403E04
 	public float AutoDuration
 	{
 		get
@@ -92,9 +92,9 @@ public class vp_Activity : vp_Event
 		}
 	}
 
-	// Token: 0x17001430 RID: 5168
-	// (get) Token: 0x0600ABEB RID: 44011 RVA: 0x00403488 File Offset: 0x00401688
-	// (set) Token: 0x0600ABEC RID: 44012 RVA: 0x004034EC File Offset: 0x004016EC
+	// Token: 0x17001436 RID: 5174
+	// (get) Token: 0x0600AC24 RID: 44068 RVA: 0x00405C68 File Offset: 0x00403E68
+	// (set) Token: 0x0600AC25 RID: 44069 RVA: 0x00405CCC File Offset: 0x00403ECC
 	public object Argument
 	{
 		get
@@ -131,7 +131,7 @@ public class vp_Activity : vp_Event
 		}
 	}
 
-	// Token: 0x0600ABED RID: 44013 RVA: 0x00403550 File Offset: 0x00401750
+	// Token: 0x0600AC26 RID: 44070 RVA: 0x00405D30 File Offset: 0x00403F30
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void InitFields()
 	{
@@ -180,14 +180,14 @@ public class vp_Activity : vp_Event
 		this.FailStopCallbacks = new vp_Activity.Callback(vp_Activity.Empty);
 	}
 
-	// Token: 0x0600ABEE RID: 44014 RVA: 0x00403778 File Offset: 0x00401978
+	// Token: 0x0600AC27 RID: 44071 RVA: 0x00405F58 File Offset: 0x00404158
 	public override void Register(object t, string m, int v)
 	{
 		base.AddExternalMethodToField(t, this.m_Fields[v], m, this.m_DelegateTypes[v]);
 		base.Refresh();
 	}
 
-	// Token: 0x0600ABEF RID: 44015 RVA: 0x00403798 File Offset: 0x00401998
+	// Token: 0x0600AC28 RID: 44072 RVA: 0x00405F78 File Offset: 0x00404178
 	public override void Unregister(object t)
 	{
 		base.RemoveExternalMethodFromField(t, this.m_Fields[0]);
@@ -199,7 +199,7 @@ public class vp_Activity : vp_Event
 		base.Refresh();
 	}
 
-	// Token: 0x0600ABF0 RID: 44016 RVA: 0x00403808 File Offset: 0x00401A08
+	// Token: 0x0600AC29 RID: 44073 RVA: 0x00405FE8 File Offset: 0x004041E8
 	public bool TryStart(bool startIfAllowed = true)
 	{
 		if (this.m_Active)
@@ -231,7 +231,7 @@ public class vp_Activity : vp_Event
 		return true;
 	}
 
-	// Token: 0x0600ABF1 RID: 44017 RVA: 0x00403880 File Offset: 0x00401A80
+	// Token: 0x0600AC2A RID: 44074 RVA: 0x00406060 File Offset: 0x00404260
 	public bool TryStop(bool stopIfAllowed = true)
 	{
 		if (!this.m_Active)
@@ -261,9 +261,9 @@ public class vp_Activity : vp_Event
 		return true;
 	}
 
-	// Token: 0x17001431 RID: 5169
-	// (get) Token: 0x0600ABF3 RID: 44019 RVA: 0x00403989 File Offset: 0x00401B89
-	// (set) Token: 0x0600ABF2 RID: 44018 RVA: 0x004038EC File Offset: 0x00401AEC
+	// Token: 0x17001437 RID: 5175
+	// (get) Token: 0x0600AC2C RID: 44076 RVA: 0x00406169 File Offset: 0x00404369
+	// (set) Token: 0x0600AC2B RID: 44075 RVA: 0x004060CC File Offset: 0x004042CC
 	public bool Active
 	{
 		get
@@ -296,7 +296,7 @@ public class vp_Activity : vp_Event
 		}
 	}
 
-	// Token: 0x0600ABF4 RID: 44020 RVA: 0x00403991 File Offset: 0x00401B91
+	// Token: 0x0600AC2D RID: 44077 RVA: 0x00406171 File Offset: 0x00404371
 	public void Start(float forcedActiveDuration = 0f)
 	{
 		this.Active = true;
@@ -306,7 +306,7 @@ public class vp_Activity : vp_Event
 		}
 	}
 
-	// Token: 0x0600ABF5 RID: 44021 RVA: 0x004039AF File Offset: 0x00401BAF
+	// Token: 0x0600AC2E RID: 44078 RVA: 0x0040618F File Offset: 0x0040438F
 	public void Stop(float forcedPauseDuration = 0f)
 	{
 		this.Active = false;
@@ -316,65 +316,65 @@ public class vp_Activity : vp_Event
 		}
 	}
 
-	// Token: 0x0600ABF6 RID: 44022 RVA: 0x004039CD File Offset: 0x00401BCD
+	// Token: 0x0600AC2F RID: 44079 RVA: 0x004061AD File Offset: 0x004043AD
 	public void Disallow(float duration)
 	{
 		this.NextAllowedStartTime = Time.time + duration;
 	}
 
-	// Token: 0x04007FB2 RID: 32690
+	// Token: 0x04007FD6 RID: 32726
 	public vp_Activity.Callback StartCallbacks;
 
-	// Token: 0x04007FB3 RID: 32691
+	// Token: 0x04007FD7 RID: 32727
 	public vp_Activity.Callback StopCallbacks;
 
-	// Token: 0x04007FB4 RID: 32692
+	// Token: 0x04007FD8 RID: 32728
 	public vp_Activity.Condition StartConditions;
 
-	// Token: 0x04007FB5 RID: 32693
+	// Token: 0x04007FD9 RID: 32729
 	public vp_Activity.Condition StopConditions;
 
-	// Token: 0x04007FB6 RID: 32694
+	// Token: 0x04007FDA RID: 32730
 	public vp_Activity.Callback FailStartCallbacks;
 
-	// Token: 0x04007FB7 RID: 32695
+	// Token: 0x04007FDB RID: 32731
 	public vp_Activity.Callback FailStopCallbacks;
 
-	// Token: 0x04007FB8 RID: 32696
+	// Token: 0x04007FDC RID: 32732
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public vp_Timer.Handle m_ForceStopTimer = new vp_Timer.Handle();
 
-	// Token: 0x04007FB9 RID: 32697
+	// Token: 0x04007FDD RID: 32733
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public object m_Argument;
 
-	// Token: 0x04007FBA RID: 32698
+	// Token: 0x04007FDE RID: 32734
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool m_Active;
 
-	// Token: 0x04007FBB RID: 32699
+	// Token: 0x04007FDF RID: 32735
 	public float NextAllowedStartTime;
 
-	// Token: 0x04007FBC RID: 32700
+	// Token: 0x04007FE0 RID: 32736
 	public float NextAllowedStopTime;
 
-	// Token: 0x04007FBD RID: 32701
+	// Token: 0x04007FE1 RID: 32737
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float m_MinPause;
 
-	// Token: 0x04007FBE RID: 32702
+	// Token: 0x04007FE2 RID: 32738
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float m_MinDuration;
 
-	// Token: 0x04007FBF RID: 32703
+	// Token: 0x04007FE3 RID: 32739
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float m_MaxDuration = -1f;
 
-	// Token: 0x02001572 RID: 5490
-	// (Invoke) Token: 0x0600ABF9 RID: 44025
+	// Token: 0x02001577 RID: 5495
+	// (Invoke) Token: 0x0600AC32 RID: 44082
 	public delegate void Callback();
 
-	// Token: 0x02001573 RID: 5491
-	// (Invoke) Token: 0x0600ABFD RID: 44029
+	// Token: 0x02001578 RID: 5496
+	// (Invoke) Token: 0x0600AC36 RID: 44086
 	public delegate bool Condition();
 }

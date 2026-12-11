@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x0200122F RID: 4655
+// Token: 0x02001234 RID: 4660
 public static class GameStatsBridge
 {
-	// Token: 0x0600943A RID: 37946 RVA: 0x00380D80 File Offset: 0x0037EF80
+	// Token: 0x0600946F RID: 37999 RVA: 0x00382E58 File Offset: 0x00381058
 	public static void Init()
 	{
 		GameStats.OnChangedDelegates -= GameStatsBridge.GameStats_OnChangedDelegates;
@@ -18,14 +18,14 @@ public static class GameStatsBridge
 		GameStatsBridge.UpdateStaticFields(EnumGameStats.LootAbundance, GameStats.GetInt(EnumGameStats.LootAbundance));
 	}
 
-	// Token: 0x0600943B RID: 37947 RVA: 0x00380E47 File Offset: 0x0037F047
+	// Token: 0x06009470 RID: 38000 RVA: 0x00382F1F File Offset: 0x0038111F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void GameStats_OnChangedDelegates(EnumGameStats _gameState, object _newValue)
 	{
 		GameStatsBridge.UpdateStaticFields(_gameState, _newValue);
 	}
 
-	// Token: 0x0600943C RID: 37948 RVA: 0x00380E50 File Offset: 0x0037F050
+	// Token: 0x06009471 RID: 38001 RVA: 0x00382F28 File Offset: 0x00381128
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float ToFloatPercent(object _value)
 	{
@@ -46,7 +46,7 @@ public static class GameStatsBridge
 		return num;
 	}
 
-	// Token: 0x0600943D RID: 37949 RVA: 0x00380EAC File Offset: 0x0037F0AC
+	// Token: 0x06009472 RID: 38002 RVA: 0x00382F84 File Offset: 0x00381184
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void UpdateStaticFields(EnumGameStats _gameState, object _newValue)
 	{

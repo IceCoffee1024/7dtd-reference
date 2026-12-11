@@ -11,11 +11,11 @@ using UnityEngine;
 
 namespace Platform.EOS
 {
-	// Token: 0x02001D92 RID: 7570
+	// Token: 0x02001DB8 RID: 7608
 	public class Voice : IPartyVoice
 	{
-		// Token: 0x17001C8A RID: 7306
-		// (get) Token: 0x0600DFDD RID: 57309 RVA: 0x004FAA73 File Offset: 0x004F8C73
+		// Token: 0x17001CAD RID: 7341
+		// (get) Token: 0x0600E0BE RID: 57534 RVA: 0x004FF66B File Offset: 0x004FD86B
 		public UserIdentifierEos localUserIdentifier
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -36,8 +36,8 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x17001C8B RID: 7307
-		// (get) Token: 0x0600DFDE RID: 57310 RVA: 0x004FAA98 File Offset: 0x004F8C98
+		// Token: 0x17001CAE RID: 7342
+		// (get) Token: 0x0600E0BF RID: 57535 RVA: 0x004FF690 File Offset: 0x004FD890
 		public ProductUserId localProductUserId
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -52,9 +52,9 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x14000143 RID: 323
-		// (add) Token: 0x0600DFDF RID: 57311 RVA: 0x004FAAAC File Offset: 0x004F8CAC
-		// (remove) Token: 0x0600DFE0 RID: 57312 RVA: 0x004FAB0C File Offset: 0x004F8D0C
+		// Token: 0x14000146 RID: 326
+		// (add) Token: 0x0600E0C0 RID: 57536 RVA: 0x004FF6A4 File Offset: 0x004FD8A4
+		// (remove) Token: 0x0600E0C1 RID: 57537 RVA: 0x004FF704 File Offset: 0x004FD904
 		public event Action Initialized
 		{
 			add
@@ -79,17 +79,17 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x17001C8C RID: 7308
-		// (get) Token: 0x0600DFE1 RID: 57313 RVA: 0x004FAB60 File Offset: 0x004F8D60
-		// (set) Token: 0x0600DFE2 RID: 57314 RVA: 0x004FAB68 File Offset: 0x004F8D68
+		// Token: 0x17001CAF RID: 7343
+		// (get) Token: 0x0600E0C2 RID: 57538 RVA: 0x004FF758 File Offset: 0x004FD958
+		// (set) Token: 0x0600E0C3 RID: 57539 RVA: 0x004FF760 File Offset: 0x004FD960
 		public EPartyVoiceStatus Status
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		} = EPartyVoiceStatus.Uninitialized;
 
-		// Token: 0x17001C8D RID: 7309
-		// (get) Token: 0x0600DFE3 RID: 57315 RVA: 0x004FAB71 File Offset: 0x004F8D71
+		// Token: 0x17001CB0 RID: 7344
+		// (get) Token: 0x0600E0C4 RID: 57540 RVA: 0x004FF769 File Offset: 0x004FD969
 		public bool InLobby
 		{
 			get
@@ -98,8 +98,8 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x17001C8E RID: 7310
-		// (get) Token: 0x0600DFE4 RID: 57316 RVA: 0x004FAB83 File Offset: 0x004F8D83
+		// Token: 0x17001CB1 RID: 7345
+		// (get) Token: 0x0600E0C5 RID: 57541 RVA: 0x004FF77B File Offset: 0x004FD97B
 		public bool InLobbyOrProgress
 		{
 			get
@@ -108,7 +108,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DFE5 RID: 57317 RVA: 0x004FAB9D File Offset: 0x004F8D9D
+		// Token: 0x0600E0C6 RID: 57542 RVA: 0x004FF795 File Offset: 0x004FD995
 		public void Init(IPlatform _owner)
 		{
 			this.owner = _owner;
@@ -116,7 +116,7 @@ namespace Platform.EOS
 			this.api.ClientApiInitialized += this.OnClientApiInitialized;
 		}
 
-		// Token: 0x0600DFE6 RID: 57318 RVA: 0x004FABD4 File Offset: 0x004F8DD4
+		// Token: 0x0600E0C7 RID: 57543 RVA: 0x004FF7CC File Offset: 0x004FD9CC
 		public void Destroy()
 		{
 			if (this.Status == EPartyVoiceStatus.Ok)
@@ -132,7 +132,7 @@ namespace Platform.EOS
 			this.owner = null;
 		}
 
-		// Token: 0x0600DFE7 RID: 57319 RVA: 0x004FAC30 File Offset: 0x004F8E30
+		// Token: 0x0600E0C8 RID: 57544 RVA: 0x004FF828 File Offset: 0x004FDA28
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnClientApiInitialized()
 		{
@@ -167,21 +167,21 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DFE8 RID: 57320 RVA: 0x004FAD40 File Offset: 0x004F8F40
+		// Token: 0x0600E0C9 RID: 57545 RVA: 0x004FF938 File Offset: 0x004FDB38
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnPartyVoiceInitialized()
 		{
 			this.AddNotifications();
 		}
 
-		// Token: 0x0600DFE9 RID: 57321 RVA: 0x004FAD48 File Offset: 0x004F8F48
+		// Token: 0x0600E0CA RID: 57546 RVA: 0x004FF940 File Offset: 0x004FDB40
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnPartyVoiceUninitialize()
 		{
 			this.RemoveNotifications();
 		}
 
-		// Token: 0x0600DFEA RID: 57322 RVA: 0x004FAD50 File Offset: 0x004F8F50
+		// Token: 0x0600E0CB RID: 57547 RVA: 0x004FF948 File Offset: 0x004FDB48
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void AddNotifications()
 		{
@@ -193,7 +193,7 @@ namespace Platform.EOS
 			this.AddAudioDevicesNotifications();
 		}
 
-		// Token: 0x0600DFEB RID: 57323 RVA: 0x004FAD6B File Offset: 0x004F8F6B
+		// Token: 0x0600E0CC RID: 57548 RVA: 0x004FF963 File Offset: 0x004FDB63
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void RemoveNotifications()
 		{
@@ -205,7 +205,7 @@ namespace Platform.EOS
 			this.RemoveAudioDevicesNotifications();
 		}
 
-		// Token: 0x0600DFEC RID: 57324 RVA: 0x004FAD88 File Offset: 0x004F8F88
+		// Token: 0x0600E0CD RID: 57549 RVA: 0x004FF980 File Offset: 0x004FDB80
 		public void CreateLobby(Action<string> _lobbyCreatedCallback)
 		{
 			if (this.Status != EPartyVoiceStatus.Ok)
@@ -268,7 +268,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DFED RID: 57325 RVA: 0x004FAE98 File Offset: 0x004F9098
+		// Token: 0x0600E0CE RID: 57550 RVA: 0x004FFA90 File Offset: 0x004FDC90
 		public void JoinLobby(string _lobbyId)
 		{
 			if (this.Status != EPartyVoiceStatus.Ok)
@@ -294,7 +294,7 @@ namespace Platform.EOS
 			ThreadManager.StartCoroutine(this.tryJoinLobbyCo(_lobbyId));
 		}
 
-		// Token: 0x0600DFEE RID: 57326 RVA: 0x004FAF0C File Offset: 0x004F910C
+		// Token: 0x0600E0CF RID: 57551 RVA: 0x004FFB04 File Offset: 0x004FDD04
 		public void LeaveLobby()
 		{
 			if (this.Status != EPartyVoiceStatus.Ok)
@@ -333,7 +333,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DFEF RID: 57327 RVA: 0x004FAFC8 File Offset: 0x004F91C8
+		// Token: 0x0600E0D0 RID: 57552 RVA: 0x004FFBC0 File Offset: 0x004FDDC0
 		public void PromoteLeader(PlatformUserIdentifierAbs _newLeaderIdentifier)
 		{
 			if (this.Status != EPartyVoiceStatus.Ok)
@@ -372,7 +372,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DFF0 RID: 57328 RVA: 0x004FB0B4 File Offset: 0x004F92B4
+		// Token: 0x0600E0D1 RID: 57553 RVA: 0x004FFCAC File Offset: 0x004FDEAC
 		public bool IsLobbyOwner()
 		{
 			if (this.Status != EPartyVoiceStatus.Ok)
@@ -414,22 +414,22 @@ namespace Platform.EOS
 			return flag2;
 		}
 
-		// Token: 0x14000144 RID: 324
-		// (add) Token: 0x0600DFF1 RID: 57329 RVA: 0x004FB1C0 File Offset: 0x004F93C0
-		// (remove) Token: 0x0600DFF2 RID: 57330 RVA: 0x004FB1F8 File Offset: 0x004F93F8
+		// Token: 0x14000147 RID: 327
+		// (add) Token: 0x0600E0D2 RID: 57554 RVA: 0x004FFDB8 File Offset: 0x004FDFB8
+		// (remove) Token: 0x0600E0D3 RID: 57555 RVA: 0x004FFDF0 File Offset: 0x004FDFF0
 		public event Action<IPartyVoice.EVoiceChannelAction> OnLocalPlayerStateChanged;
 
-		// Token: 0x14000145 RID: 325
-		// (add) Token: 0x0600DFF3 RID: 57331 RVA: 0x004FB230 File Offset: 0x004F9430
-		// (remove) Token: 0x0600DFF4 RID: 57332 RVA: 0x004FB268 File Offset: 0x004F9468
+		// Token: 0x14000148 RID: 328
+		// (add) Token: 0x0600E0D4 RID: 57556 RVA: 0x004FFE28 File Offset: 0x004FE028
+		// (remove) Token: 0x0600E0D5 RID: 57557 RVA: 0x004FFE60 File Offset: 0x004FE060
 		public event Action<PlatformUserIdentifierAbs, IPartyVoice.EVoiceChannelAction> OnRemotePlayerStateChanged;
 
-		// Token: 0x14000146 RID: 326
-		// (add) Token: 0x0600DFF5 RID: 57333 RVA: 0x004FB2A0 File Offset: 0x004F94A0
-		// (remove) Token: 0x0600DFF6 RID: 57334 RVA: 0x004FB2D8 File Offset: 0x004F94D8
+		// Token: 0x14000149 RID: 329
+		// (add) Token: 0x0600E0D6 RID: 57558 RVA: 0x004FFE98 File Offset: 0x004FE098
+		// (remove) Token: 0x0600E0D7 RID: 57559 RVA: 0x004FFED0 File Offset: 0x004FE0D0
 		public event Action<PlatformUserIdentifierAbs, IPartyVoice.EVoiceMemberState> OnRemotePlayerVoiceStateChanged;
 
-		// Token: 0x0600DFF7 RID: 57335 RVA: 0x004FB310 File Offset: 0x004F9510
+		// Token: 0x0600E0D8 RID: 57560 RVA: 0x004FFF08 File Offset: 0x004FE108
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void AddAudioDevicesNotifications()
 		{
@@ -445,7 +445,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DFF8 RID: 57336 RVA: 0x004FB380 File Offset: 0x004F9580
+		// Token: 0x0600E0D9 RID: 57561 RVA: 0x004FFF78 File Offset: 0x004FE178
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void RemoveAudioDevicesNotifications()
 		{
@@ -464,7 +464,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DFF9 RID: 57337 RVA: 0x004FB3E0 File Offset: 0x004F95E0
+		// Token: 0x0600E0DA RID: 57562 RVA: 0x004FFFD8 File Offset: 0x004FE1D8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void RefreshAudioDevices()
 		{
@@ -487,7 +487,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DFFA RID: 57338 RVA: 0x004FB498 File Offset: 0x004F9698
+		// Token: 0x0600E0DB RID: 57563 RVA: 0x00500090 File Offset: 0x004FE290
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnQueryInputDevicesInformation(ref OnQueryInputDevicesInformationCallbackInfo data)
 		{
@@ -541,7 +541,7 @@ namespace Platform.EOS
 			this.inputDevices = list;
 		}
 
-		// Token: 0x0600DFFB RID: 57339 RVA: 0x004FB5F8 File Offset: 0x004F97F8
+		// Token: 0x0600E0DC RID: 57564 RVA: 0x005001F0 File Offset: 0x004FE3F0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnQueryOutputDevicesInformation(ref OnQueryOutputDevicesInformationCallbackInfo data)
 		{
@@ -595,7 +595,7 @@ namespace Platform.EOS
 			this.outputDevices = list;
 		}
 
-		// Token: 0x0600DFFC RID: 57340 RVA: 0x004FB758 File Offset: 0x004F9958
+		// Token: 0x0600E0DD RID: 57565 RVA: 0x00500350 File Offset: 0x004FE550
 		[return: TupleElementNames(new string[] { "inputDevices", "outputDevices" })]
 		public ValueTuple<IList<IPartyVoice.VoiceAudioDevice>, IList<IPartyVoice.VoiceAudioDevice>> GetDevicesList()
 		{
@@ -608,7 +608,7 @@ namespace Platform.EOS
 			return new ValueTuple<IList<IPartyVoice.VoiceAudioDevice>, IList<IPartyVoice.VoiceAudioDevice>>(this.inputDevices, this.outputDevices);
 		}
 
-		// Token: 0x0600DFFD RID: 57341 RVA: 0x004FB798 File Offset: 0x004F9998
+		// Token: 0x0600E0DE RID: 57566 RVA: 0x00500390 File Offset: 0x004FE590
 		public void SetInputDevice(string _device)
 		{
 			Voice.<>c__DisplayClass66_0 CS$<>8__locals1 = new Voice.<>c__DisplayClass66_0();
@@ -633,7 +633,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DFFE RID: 57342 RVA: 0x004FB850 File Offset: 0x004F9A50
+		// Token: 0x0600E0DF RID: 57567 RVA: 0x00500448 File Offset: 0x004FE648
 		public void SetOutputDevice(string _device)
 		{
 			Voice.<>c__DisplayClass67_0 CS$<>8__locals1 = new Voice.<>c__DisplayClass67_0();
@@ -657,9 +657,9 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x17001C8F RID: 7311
-		// (get) Token: 0x0600DFFF RID: 57343 RVA: 0x004FB900 File Offset: 0x004F9B00
-		// (set) Token: 0x0600E000 RID: 57344 RVA: 0x004FB908 File Offset: 0x004F9B08
+		// Token: 0x17001CB2 RID: 7346
+		// (get) Token: 0x0600E0E0 RID: 57568 RVA: 0x005004F8 File Offset: 0x004FE6F8
+		// (set) Token: 0x0600E0E1 RID: 57569 RVA: 0x00500500 File Offset: 0x004FE700
 		public bool MuteSelf
 		{
 			get
@@ -703,9 +703,9 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x17001C90 RID: 7312
-		// (get) Token: 0x0600E001 RID: 57345 RVA: 0x004FB9DC File Offset: 0x004F9BDC
-		// (set) Token: 0x0600E002 RID: 57346 RVA: 0x004FB9E4 File Offset: 0x004F9BE4
+		// Token: 0x17001CB3 RID: 7347
+		// (get) Token: 0x0600E0E2 RID: 57570 RVA: 0x005005D4 File Offset: 0x004FE7D4
+		// (set) Token: 0x0600E0E3 RID: 57571 RVA: 0x005005DC File Offset: 0x004FE7DC
 		public bool MuteOthers
 		{
 			get
@@ -751,9 +751,9 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x17001C91 RID: 7313
-		// (get) Token: 0x0600E003 RID: 57347 RVA: 0x004FBAC0 File Offset: 0x004F9CC0
-		// (set) Token: 0x0600E004 RID: 57348 RVA: 0x004FBAC8 File Offset: 0x004F9CC8
+		// Token: 0x17001CB4 RID: 7348
+		// (get) Token: 0x0600E0E4 RID: 57572 RVA: 0x005006B8 File Offset: 0x004FE8B8
+		// (set) Token: 0x0600E0E5 RID: 57573 RVA: 0x005006C0 File Offset: 0x004FE8C0
 		public float OutputVolume
 		{
 			get
@@ -776,7 +776,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600E005 RID: 57349 RVA: 0x004FBB28 File Offset: 0x004F9D28
+		// Token: 0x0600E0E6 RID: 57574 RVA: 0x00500720 File Offset: 0x004FE920
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void SetRoomReceivingVolume(float platformVolume)
 		{
@@ -803,7 +803,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600E006 RID: 57350 RVA: 0x004FBBD8 File Offset: 0x004F9DD8
+		// Token: 0x0600E0E7 RID: 57575 RVA: 0x005007D0 File Offset: 0x004FE9D0
 		public void BlockUser(PlatformUserIdentifierAbs _userIdentifier, bool _block)
 		{
 			if (this.Status != EPartyVoiceStatus.Ok)
@@ -870,7 +870,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600E007 RID: 57351 RVA: 0x004FBD00 File Offset: 0x004F9F00
+		// Token: 0x0600E0E8 RID: 57576 RVA: 0x005008F8 File Offset: 0x004FEAF8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator tryJoinLobbyCo(string _lobbyId)
 		{
@@ -1105,7 +1105,7 @@ namespace Platform.EOS
 			yield break;
 		}
 
-		// Token: 0x0600E008 RID: 57352 RVA: 0x004FBD18 File Offset: 0x004F9F18
+		// Token: 0x0600E0E9 RID: 57577 RVA: 0x00500910 File Offset: 0x004FEB10
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void lobbyEntered(string _lobbyId)
 		{
@@ -1151,7 +1151,7 @@ namespace Platform.EOS
 			this.SetRoomReceivingVolume(this.outputVolume);
 		}
 
-		// Token: 0x0600E009 RID: 57353 RVA: 0x004FBEC4 File Offset: 0x004FA0C4
+		// Token: 0x0600E0EA RID: 57578 RVA: 0x00500ABC File Offset: 0x004FECBC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void participantVoiceChanged(ref ParticipantUpdatedCallbackInfo _data)
 		{
@@ -1203,7 +1203,7 @@ namespace Platform.EOS
 			onRemotePlayerVoiceStateChanged2(userIdentifierEos, IPartyVoice.EVoiceMemberState.Muted);
 		}
 
-		// Token: 0x0600E00A RID: 57354 RVA: 0x004FBF94 File Offset: 0x004FA194
+		// Token: 0x0600E0EB RID: 57579 RVA: 0x00500B8C File Offset: 0x004FED8C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void participantStatusChanged(ref ParticipantStatusChangedCallbackInfo _data)
 		{
@@ -1246,7 +1246,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600E00B RID: 57355 RVA: 0x004FC05C File Offset: 0x004FA25C
+		// Token: 0x0600E0EC RID: 57580 RVA: 0x00500C54 File Offset: 0x004FEE54
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void lobbyLeft()
 		{
@@ -1279,7 +1279,7 @@ namespace Platform.EOS
 			this.participantUpdatedHandle = 0UL;
 		}
 
-		// Token: 0x0600E00F RID: 57359 RVA: 0x004FC20A File Offset: 0x004FA40A
+		// Token: 0x0600E0F0 RID: 57584 RVA: 0x00500E02 File Offset: 0x004FF002
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void <AddAudioDevicesNotifications>g__OnAudioDevicesChanged|60_0(ref AudioDevicesChangedCallbackInfo data)
@@ -1287,7 +1287,7 @@ namespace Platform.EOS
 			this.RefreshAudioDevices();
 		}
 
-		// Token: 0x0600E010 RID: 57360 RVA: 0x004FC212 File Offset: 0x004FA412
+		// Token: 0x0600E0F1 RID: 57585 RVA: 0x00500E0A File Offset: 0x004FF00A
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void <SetRoomReceivingVolume>g__OnUpdateReceivingVolume|80_0(ref UpdateReceivingVolumeCallbackInfo data)
@@ -1298,118 +1298,118 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0400A8E7 RID: 43239
+		// Token: 0x0400A987 RID: 43399
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int voiceLobbyConnectAttempts = 5;
 
-		// Token: 0x0400A8E8 RID: 43240
+		// Token: 0x0400A988 RID: 43400
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const float voiceLobbyConnectAttemptInterval = 0.5f;
 
-		// Token: 0x0400A8E9 RID: 43241
+		// Token: 0x0400A989 RID: 43401
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const float platformVolumeToEosRtcVolume = 50f;
 
-		// Token: 0x0400A8EA RID: 43242
+		// Token: 0x0400A98A RID: 43402
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IPlatform owner;
 
-		// Token: 0x0400A8EB RID: 43243
+		// Token: 0x0400A98B RID: 43403
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Api api;
 
-		// Token: 0x0400A8EC RID: 43244
+		// Token: 0x0400A98C RID: 43404
 		[PublicizedFrom(EAccessModifier.Private)]
 		public RTCInterface rtcInterface;
 
-		// Token: 0x0400A8ED RID: 43245
+		// Token: 0x0400A98D RID: 43405
 		[PublicizedFrom(EAccessModifier.Private)]
 		public RTCAudioInterface audioInterface;
 
-		// Token: 0x0400A8EE RID: 43246
+		// Token: 0x0400A98E RID: 43406
 		[PublicizedFrom(EAccessModifier.Private)]
 		public LobbyInterface lobbyInterface;
 
-		// Token: 0x0400A8EF RID: 43247
+		// Token: 0x0400A98F RID: 43407
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string lobbyId;
 
-		// Token: 0x0400A8F0 RID: 43248
+		// Token: 0x0400A990 RID: 43408
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool createInProgress;
 
-		// Token: 0x0400A8F1 RID: 43249
+		// Token: 0x0400A991 RID: 43409
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool joinInProgress;
 
-		// Token: 0x0400A8F2 RID: 43250
+		// Token: 0x0400A992 RID: 43410
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool leaveInProgress;
 
-		// Token: 0x0400A8F3 RID: 43251
+		// Token: 0x0400A993 RID: 43411
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string roomName;
 
-		// Token: 0x0400A8F4 RID: 43252
+		// Token: 0x0400A994 RID: 43412
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool roomEntered;
 
-		// Token: 0x0400A8F5 RID: 43253
+		// Token: 0x0400A995 RID: 43413
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ulong participantStatusChangedHandle;
 
-		// Token: 0x0400A8F6 RID: 43254
+		// Token: 0x0400A996 RID: 43414
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ulong participantUpdatedHandle;
 
-		// Token: 0x0400A8F7 RID: 43255
+		// Token: 0x0400A997 RID: 43415
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Action initializedDelegates;
 
-		// Token: 0x0400A8F8 RID: 43256
+		// Token: 0x0400A998 RID: 43416
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly object initializedDelegateLock = new object();
 
-		// Token: 0x0400A8FD RID: 43261
+		// Token: 0x0400A99D RID: 43421
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string activeInputDeviceId;
 
-		// Token: 0x0400A8FE RID: 43262
+		// Token: 0x0400A99E RID: 43422
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string activeOutputDeviceId;
 
-		// Token: 0x0400A8FF RID: 43263
+		// Token: 0x0400A99F RID: 43423
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ulong audioDevicesChangedNotificationId;
 
-		// Token: 0x0400A900 RID: 43264
+		// Token: 0x0400A9A0 RID: 43424
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IList<IPartyVoice.VoiceAudioDevice> inputDevices;
 
-		// Token: 0x0400A901 RID: 43265
+		// Token: 0x0400A9A1 RID: 43425
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IList<IPartyVoice.VoiceAudioDevice> outputDevices;
 
-		// Token: 0x0400A902 RID: 43266
+		// Token: 0x0400A9A2 RID: 43426
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool muteSelf;
 
-		// Token: 0x0400A903 RID: 43267
+		// Token: 0x0400A9A3 RID: 43427
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool muteOthers;
 
-		// Token: 0x0400A904 RID: 43268
+		// Token: 0x0400A9A4 RID: 43428
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float outputVolume = 1f;
 
-		// Token: 0x0400A905 RID: 43269
+		// Token: 0x0400A9A5 RID: 43429
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly HashSet<PlatformUserIdentifierAbs> blockedUsers = new HashSet<PlatformUserIdentifierAbs>();
 
-		// Token: 0x02001D93 RID: 7571
+		// Token: 0x02001DB9 RID: 7609
 		public class EosAudioDevice : IPartyVoice.VoiceAudioDevice
 		{
-			// Token: 0x0600E011 RID: 57361 RVA: 0x004FC23C File Offset: 0x004FA43C
+			// Token: 0x0600E0F2 RID: 57586 RVA: 0x00500E34 File Offset: 0x004FF034
 			public EosAudioDevice(InputDeviceInformation _device)
 				: base(false, _device.DefaultDevice)
 			{
@@ -1418,7 +1418,7 @@ namespace Platform.EOS
 				this.LogDevice("Input");
 			}
 
-			// Token: 0x0600E012 RID: 57362 RVA: 0x004FC27B File Offset: 0x004FA47B
+			// Token: 0x0600E0F3 RID: 57587 RVA: 0x00500E73 File Offset: 0x004FF073
 			public EosAudioDevice(OutputDeviceInformation _device)
 				: base(true, _device.DefaultDevice)
 			{
@@ -1427,7 +1427,7 @@ namespace Platform.EOS
 				this.LogDevice("Output");
 			}
 
-			// Token: 0x0600E013 RID: 57363 RVA: 0x004FC2BC File Offset: 0x004FA4BC
+			// Token: 0x0600E0F4 RID: 57588 RVA: 0x00500EB4 File Offset: 0x004FF0B4
 			[PublicizedFrom(EAccessModifier.Private)]
 			public void LogDevice(string _inOutString)
 			{
@@ -1437,7 +1437,7 @@ namespace Platform.EOS
 				}
 			}
 
-			// Token: 0x0600E014 RID: 57364 RVA: 0x004FC30E File Offset: 0x004FA50E
+			// Token: 0x0600E0F5 RID: 57589 RVA: 0x00500F06 File Offset: 0x004FF106
 			public override string ToString()
 			{
 				if (!this.IsDefault)
@@ -1447,8 +1447,8 @@ namespace Platform.EOS
 				return "(Default) " + this.Name;
 			}
 
-			// Token: 0x17001C92 RID: 7314
-			// (get) Token: 0x0600E015 RID: 57365 RVA: 0x004FC32F File Offset: 0x004FA52F
+			// Token: 0x17001CB5 RID: 7349
+			// (get) Token: 0x0600E0F6 RID: 57590 RVA: 0x00500F27 File Offset: 0x004FF127
 			public override string Identifier
 			{
 				get
@@ -1457,10 +1457,10 @@ namespace Platform.EOS
 				}
 			}
 
-			// Token: 0x0400A906 RID: 43270
+			// Token: 0x0400A9A6 RID: 43430
 			public readonly string Id;
 
-			// Token: 0x0400A907 RID: 43271
+			// Token: 0x0400A9A7 RID: 43431
 			public readonly string Name;
 		}
 	}

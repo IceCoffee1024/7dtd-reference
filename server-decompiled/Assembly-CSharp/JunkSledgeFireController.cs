@@ -2,10 +2,10 @@
 using Audio;
 using UnityEngine;
 
-// Token: 0x020003D5 RID: 981
+// Token: 0x020003D4 RID: 980
 public class JunkSledgeFireController : MiniTurretFireController
 {
-	// Token: 0x06001D74 RID: 7540 RVA: 0x000B220C File Offset: 0x000B040C
+	// Token: 0x06001D7E RID: 7550 RVA: 0x000B2310 File Offset: 0x000B0510
 	public new void Update()
 	{
 		base.Update();
@@ -42,14 +42,14 @@ public class JunkSledgeFireController : MiniTurretFireController
 		this.timeCounter += Time.deltaTime;
 	}
 
-	// Token: 0x06001D75 RID: 7541 RVA: 0x000B23DA File Offset: 0x000B05DA
+	// Token: 0x06001D7F RID: 7551 RVA: 0x000B24DE File Offset: 0x000B06DE
 	public override void Fire()
 	{
 		this.ArmState = JunkSledgeFireController.ArmStates.Extending;
 		Manager.Play(this.entityTurret, this.fireSound, 1f, true);
 	}
 
-	// Token: 0x06001D76 RID: 7542 RVA: 0x000B23FC File Offset: 0x000B05FC
+	// Token: 0x06001D80 RID: 7552 RVA: 0x000B2500 File Offset: 0x000B0700
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void hitTarget()
 	{
@@ -63,46 +63,46 @@ public class JunkSledgeFireController : MiniTurretFireController
 		ItemActionAttack.Hit(Voxel.voxelRayHitInfo.Clone(), this.entityTurret.belongsPlayerId, EnumDamageTypes.Bashing, base.GetDamageBlock(this.entityTurret.OriginalItemValue, BlockValue.Air, entityAlive, 1), base.GetDamageEntity(this.entityTurret.OriginalItemValue, entityAlive, 1), 1f, this.entityTurret.OriginalItemValue.PercentUsesLeft, 0f, 0f, "metal", this.damageMultiplier, this.buffActions, new ItemActionAttack.AttackHitInfo(), 1, 0, 0f, null, null, ItemActionAttack.EnumAttackMode.RealNoHarvesting, null, this.entityTurret.entityId, this.entityTurret.OriginalItemValue, false, false, false, null);
 	}
 
-	// Token: 0x04001372 RID: 4978
+	// Token: 0x04001375 RID: 4981
 	public JunkSledgeFireController.ArmStates ArmState;
 
-	// Token: 0x04001373 RID: 4979
+	// Token: 0x04001376 RID: 4982
 	public Transform Arm1;
 
-	// Token: 0x04001374 RID: 4980
+	// Token: 0x04001377 RID: 4983
 	public float Arm1StartZ;
 
-	// Token: 0x04001375 RID: 4981
+	// Token: 0x04001378 RID: 4984
 	public float Arm1EndZ;
 
-	// Token: 0x04001376 RID: 4982
+	// Token: 0x04001379 RID: 4985
 	public Transform Arm2;
 
-	// Token: 0x04001377 RID: 4983
+	// Token: 0x0400137A RID: 4986
 	public float Arm2StartZ;
 
-	// Token: 0x04001378 RID: 4984
+	// Token: 0x0400137B RID: 4987
 	public float Arm2EndZ;
 
-	// Token: 0x04001379 RID: 4985
+	// Token: 0x0400137C RID: 4988
 	public float ExtentionTime;
 
-	// Token: 0x0400137A RID: 4986
+	// Token: 0x0400137D RID: 4989
 	public float RetractionTime;
 
-	// Token: 0x0400137B RID: 4987
+	// Token: 0x0400137E RID: 4990
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float timeCounter;
 
-	// Token: 0x020003D6 RID: 982
+	// Token: 0x020003D5 RID: 981
 	public enum ArmStates
 	{
-		// Token: 0x0400137D RID: 4989
+		// Token: 0x04001380 RID: 4992
 		Idle,
-		// Token: 0x0400137E RID: 4990
+		// Token: 0x04001381 RID: 4993
 		Extending,
-		// Token: 0x0400137F RID: 4991
+		// Token: 0x04001382 RID: 4994
 		Retracting
 	}
 }

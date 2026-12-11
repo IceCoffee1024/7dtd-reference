@@ -2,10 +2,10 @@
 using System.Diagnostics;
 using UnityEngine;
 
-// Token: 0x02001529 RID: 5417
+// Token: 0x0200152E RID: 5422
 public class WaterClippingUtils
 {
-	// Token: 0x0600A9F1 RID: 43505 RVA: 0x003F3D40 File Offset: 0x003F1F40
+	// Token: 0x0600AA2A RID: 43562 RVA: 0x003F64F4 File Offset: 0x003F46F4
 	public static bool GetCubePlaneIntersectionEdgeLoop(Plane plane, ref Vector3[] intersectionPoints, out int count)
 	{
 		count = 0;
@@ -49,7 +49,7 @@ public class WaterClippingUtils
 		return true;
 	}
 
-	// Token: 0x0600A9F2 RID: 43506 RVA: 0x003F3EC8 File Offset: 0x003F20C8
+	// Token: 0x0600AA2B RID: 43563 RVA: 0x003F667C File Offset: 0x003F487C
 	[Conditional("DEBUG_WATER_CLIPPING")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void DebugDrawIntersectionSurface(Plane plane, Vector3[] intersectionPoints, int count, Vector3 hullCenter)
@@ -74,7 +74,7 @@ public class WaterClippingUtils
 		}
 	}
 
-	// Token: 0x0600A9F3 RID: 43507 RVA: 0x003F4010 File Offset: 0x003F2210
+	// Token: 0x0600AA2C RID: 43564 RVA: 0x003F67C4 File Offset: 0x003F49C4
 	[Conditional("DEBUG_WATER_CLIPPING")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void DebugDrawCubeVertPlaneOffsets(Plane plane)
@@ -86,16 +86,16 @@ public class WaterClippingUtils
 		}
 	}
 
-	// Token: 0x04007DC3 RID: 32195
+	// Token: 0x04007DE7 RID: 32231
 	public const string PropWaterClipPlane = "WaterClipPlane";
 
-	// Token: 0x04007DC4 RID: 32196
+	// Token: 0x04007DE8 RID: 32232
 	public const string PropWaterFlow = "WaterFlow";
 
-	// Token: 0x04007DC5 RID: 32197
+	// Token: 0x04007DE9 RID: 32233
 	public static readonly Bounds CubeBounds = new Bounds(new Vector3(0.5f, 0.5f, 0.5f), Vector3.one);
 
-	// Token: 0x04007DC6 RID: 32198
+	// Token: 0x04007DEA RID: 32234
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Vector3[] cubeVerts = new Vector3[]
 	{
@@ -109,7 +109,7 @@ public class WaterClippingUtils
 		new Vector3(1f, 0f, 1f)
 	};
 
-	// Token: 0x04007DC7 RID: 32199
+	// Token: 0x04007DEB RID: 32235
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly int[] cubeEdges = new int[]
 	{
@@ -118,11 +118,11 @@ public class WaterClippingUtils
 		2, 6, 3, 7
 	};
 
-	// Token: 0x04007DC8 RID: 32200
+	// Token: 0x04007DEC RID: 32236
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly float[] cubeVertDistances = new float[8];
 
-	// Token: 0x04007DC9 RID: 32201
+	// Token: 0x04007DED RID: 32237
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly float[] hullVertAngles = new float[6];
 }

@@ -5,11 +5,11 @@ using System.Xml.Linq;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200066F RID: 1647
+// Token: 0x0200066E RID: 1646
 [Preserve]
 public class RandomRoll : TargetedCompareRequirementBase
 {
-	// Token: 0x06003523 RID: 13603 RVA: 0x00160158 File Offset: 0x0015E358
+	// Token: 0x0600353A RID: 13626 RVA: 0x00160730 File Offset: 0x0015E930
 	public override bool IsValid(MinEventParams _params)
 	{
 		if (!base.IsValid(_params))
@@ -37,7 +37,7 @@ public class RandomRoll : TargetedCompareRequirementBase
 		return this.invert != RequirementBase.compareValues(Utils.FastLerp(this.minMax.x, this.minMax.y, randomFloat), this.operation, this.value);
 	}
 
-	// Token: 0x06003524 RID: 13604 RVA: 0x00160244 File Offset: 0x0015E444
+	// Token: 0x0600353B RID: 13627 RVA: 0x0016081C File Offset: 0x0015EA1C
 	public override void GetInfoStrings(ref List<string> list)
 	{
 		list.Add(string.Format("roll[{0}-{1}] {2} {3}", new object[]
@@ -49,7 +49,7 @@ public class RandomRoll : TargetedCompareRequirementBase
 		}));
 	}
 
-	// Token: 0x06003525 RID: 13605 RVA: 0x001602AC File Offset: 0x0015E4AC
+	// Token: 0x0600353C RID: 13628 RVA: 0x00160884 File Offset: 0x0015EA84
 	public override bool ParseXAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXAttribute(_attribute);
@@ -75,31 +75,31 @@ public class RandomRoll : TargetedCompareRequirementBase
 		return flag;
 	}
 
-	// Token: 0x04002B29 RID: 11049
+	// Token: 0x04002B33 RID: 11059
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector2 minMax;
 
-	// Token: 0x04002B2A RID: 11050
+	// Token: 0x04002B34 RID: 11060
 	[PublicizedFrom(EAccessModifier.Private)]
 	public RandomRoll.SeedType seedType;
 
-	// Token: 0x04002B2B RID: 11051
+	// Token: 0x04002B35 RID: 11061
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int seedAdditive;
 
-	// Token: 0x04002B2C RID: 11052
+	// Token: 0x04002B36 RID: 11062
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameRandom rand;
 
-	// Token: 0x02000670 RID: 1648
+	// Token: 0x0200066F RID: 1647
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum SeedType
 	{
-		// Token: 0x04002B2E RID: 11054
+		// Token: 0x04002B38 RID: 11064
 		Item,
-		// Token: 0x04002B2F RID: 11055
+		// Token: 0x04002B39 RID: 11065
 		Player,
-		// Token: 0x04002B30 RID: 11056
+		// Token: 0x04002B3A RID: 11066
 		Random
 	}
 }

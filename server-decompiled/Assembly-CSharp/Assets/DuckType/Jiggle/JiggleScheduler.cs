@@ -5,24 +5,24 @@ using UnityEngine;
 
 namespace Assets.DuckType.Jiggle
 {
-	// Token: 0x02001DC2 RID: 7618
+	// Token: 0x02001DE8 RID: 7656
 	public static class JiggleScheduler
 	{
-		// Token: 0x0600E0E6 RID: 57574 RVA: 0x00502334 File Offset: 0x00500534
+		// Token: 0x0600E1C7 RID: 57799 RVA: 0x00506F2C File Offset: 0x0050512C
 		public static void Register(Jiggle jiggleBone)
 		{
 			JiggleScheduler.s_Records[jiggleBone] = JiggleScheduler.GetHierarchyDepth(jiggleBone.transform);
 			JiggleScheduler.isDirty = true;
 		}
 
-		// Token: 0x0600E0E7 RID: 57575 RVA: 0x00502352 File Offset: 0x00500552
+		// Token: 0x0600E1C8 RID: 57800 RVA: 0x00506F4A File Offset: 0x0050514A
 		public static void Deregister(Jiggle jiggleBone)
 		{
 			JiggleScheduler.s_Records.Remove(jiggleBone);
 			JiggleScheduler.isDirty = true;
 		}
 
-		// Token: 0x0600E0E8 RID: 57576 RVA: 0x00502368 File Offset: 0x00500568
+		// Token: 0x0600E1C9 RID: 57801 RVA: 0x00506F60 File Offset: 0x00505160
 		public static void Update(Jiggle jiggle)
 		{
 			if (JiggleScheduler.isDirty)
@@ -42,7 +42,7 @@ namespace Assets.DuckType.Jiggle
 			}
 		}
 
-		// Token: 0x0600E0E9 RID: 57577 RVA: 0x005023F0 File Offset: 0x005005F0
+		// Token: 0x0600E1CA RID: 57802 RVA: 0x00506FE8 File Offset: 0x005051E8
 		public static void FixedUpdate(Jiggle jiggle)
 		{
 			if (jiggle == JiggleScheduler.m_UpdateTriggerJiggle)
@@ -57,7 +57,7 @@ namespace Assets.DuckType.Jiggle
 			}
 		}
 
-		// Token: 0x0600E0EA RID: 57578 RVA: 0x00502464 File Offset: 0x00500664
+		// Token: 0x0600E1CB RID: 57803 RVA: 0x0050705C File Offset: 0x0050525C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void UpdateOrderedRecords()
 		{
@@ -67,7 +67,7 @@ namespace Assets.DuckType.Jiggle
 			JiggleScheduler.m_UpdateTriggerJiggle = JiggleScheduler.s_OrderedRecords.FirstOrDefault<Jiggle>();
 		}
 
-		// Token: 0x0600E0EB RID: 57579 RVA: 0x005024D7 File Offset: 0x005006D7
+		// Token: 0x0600E1CC RID: 57804 RVA: 0x005070CF File Offset: 0x005052CF
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static int GetHierarchyDepth(Transform t)
 		{
@@ -78,19 +78,19 @@ namespace Assets.DuckType.Jiggle
 			return -1;
 		}
 
-		// Token: 0x0400AA76 RID: 43638
+		// Token: 0x0400AB16 RID: 43798
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static Dictionary<Jiggle, int> s_Records = new Dictionary<Jiggle, int>();
 
-		// Token: 0x0400AA77 RID: 43639
+		// Token: 0x0400AB17 RID: 43799
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static List<Jiggle> s_OrderedRecords = new List<Jiggle>();
 
-		// Token: 0x0400AA78 RID: 43640
+		// Token: 0x0400AB18 RID: 43800
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static Jiggle m_UpdateTriggerJiggle = null;
 
-		// Token: 0x0400AA79 RID: 43641
+		// Token: 0x0400AB19 RID: 43801
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static bool isDirty;
 	}

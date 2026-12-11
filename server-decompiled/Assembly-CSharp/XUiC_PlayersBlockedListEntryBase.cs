@@ -2,13 +2,13 @@
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E46 RID: 3654
+// Token: 0x02000E48 RID: 3656
 [Preserve]
 public class XUiC_PlayersBlockedListEntryBase : XUiController
 {
-	// Token: 0x17000CAA RID: 3242
-	// (get) Token: 0x06006FB0 RID: 28592 RVA: 0x002B5A6B File Offset: 0x002B3C6B
-	// (set) Token: 0x06006FB1 RID: 28593 RVA: 0x002B5A73 File Offset: 0x002B3C73
+	// Token: 0x17000CAC RID: 3244
+	// (get) Token: 0x06006FD5 RID: 28629 RVA: 0x002B7017 File Offset: 0x002B5217
+	// (set) Token: 0x06006FD6 RID: 28630 RVA: 0x002B701F File Offset: 0x002B521F
 	public PlatformUserIdentifierAbs PlayerId
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -24,8 +24,8 @@ public class XUiC_PlayersBlockedListEntryBase : XUiController
 		}
 	}
 
-	// Token: 0x17000CAB RID: 3243
-	// (get) Token: 0x06006FB2 RID: 28594 RVA: 0x002B5A83 File Offset: 0x002B3C83
+	// Token: 0x17000CAD RID: 3245
+	// (get) Token: 0x06006FD7 RID: 28631 RVA: 0x002B702F File Offset: 0x002B522F
 	[XuiXmlBinding("hasentry")]
 	public bool HasEntry
 	{
@@ -36,14 +36,14 @@ public class XUiC_PlayersBlockedListEntryBase : XUiController
 		}
 	}
 
-	// Token: 0x06006FB3 RID: 28595 RVA: 0x002926AB File Offset: 0x002908AB
+	// Token: 0x06006FD8 RID: 28632 RVA: 0x00293A3B File Offset: 0x00291C3B
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
 		base.handleDirtyUpdateDefault();
 	}
 
-	// Token: 0x06006FB4 RID: 28596 RVA: 0x002B5A90 File Offset: 0x002B3C90
+	// Token: 0x06006FD9 RID: 28633 RVA: 0x002B703C File Offset: 0x002B523C
 	public virtual void UpdateEntry(PlatformUserIdentifierAbs _playerId)
 	{
 		BlockedPlayerList.ListEntry playerStateInfo = BlockedPlayerList.Instance.GetPlayerStateInfo(_playerId);
@@ -56,14 +56,14 @@ public class XUiC_PlayersBlockedListEntryBase : XUiController
 		this.Clear();
 	}
 
-	// Token: 0x06006FB5 RID: 28597 RVA: 0x002B5ACD File Offset: 0x002B3CCD
+	// Token: 0x06006FDA RID: 28634 RVA: 0x002B7079 File Offset: 0x002B5279
 	public void Clear()
 	{
 		this.PlayerId = null;
 		this.PlayerName.ClearPlayerData();
 	}
 
-	// Token: 0x06006FB6 RID: 28598 RVA: 0x002B5AE1 File Offset: 0x002B3CE1
+	// Token: 0x06006FDB RID: 28635 RVA: 0x002B708D File Offset: 0x002B528D
 	[XuiBindEvent("OnPress", "btnReportPlayer")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void reportPlayerPressed(XUiController _sender, int _mouseButton)
@@ -75,19 +75,19 @@ public class XUiC_PlayersBlockedListEntryBase : XUiController
 		XUiC_ReportPlayer.Open(BlockedPlayerList.Instance.GetPlayerStateInfo(this.PlayerId).PlayerData, EnumReportCategory.None, "");
 	}
 
-	// Token: 0x040054D1 RID: 21713
+	// Token: 0x040054E6 RID: 21734
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PlatformUserIdentifierAbs playerId;
 
-	// Token: 0x040054D2 RID: 21714
+	// Token: 0x040054E7 RID: 21735
 	[XuiBindParent(true)]
 	public readonly XUiC_BlockedPlayersList BlockList;
 
-	// Token: 0x040054D3 RID: 21715
+	// Token: 0x040054E8 RID: 21736
 	[XuiBindComponent("playerName", true)]
 	public readonly XUiC_PlayerName PlayerName;
 
-	// Token: 0x040054D4 RID: 21716
+	// Token: 0x040054E9 RID: 21737
 	[XuiBindComponent("btnReportPlayer", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnReportPlayer;

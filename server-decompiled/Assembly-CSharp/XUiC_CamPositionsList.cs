@@ -2,13 +2,13 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000EEA RID: 3818
+// Token: 0x02000EEC RID: 3820
 [Preserve]
 public class XUiC_CamPositionsList : XUiC_List<XUiC_CamPositionsList.CamPerspectiveEntry>
 {
-	// Token: 0x17000E1C RID: 3612
-	// (get) Token: 0x060076EE RID: 30446 RVA: 0x002CE5BB File Offset: 0x002CC7BB
-	// (set) Token: 0x060076EF RID: 30447 RVA: 0x002CE5C3 File Offset: 0x002CC7C3
+	// Token: 0x17000E1E RID: 3614
+	// (get) Token: 0x06007713 RID: 30483 RVA: 0x002CFBD7 File Offset: 0x002CDDD7
+	// (set) Token: 0x06007714 RID: 30484 RVA: 0x002CFBDF File Offset: 0x002CDDDF
 	public bool ShowAddCamPositionWindow
 	{
 		get
@@ -26,7 +26,7 @@ public class XUiC_CamPositionsList : XUiC_List<XUiC_CamPositionsList.CamPerspect
 		}
 	}
 
-	// Token: 0x060076F0 RID: 30448 RVA: 0x002CE5DC File Offset: 0x002CC7DC
+	// Token: 0x06007715 RID: 30485 RVA: 0x002CFBF8 File Offset: 0x002CDDF8
 	public override void Init()
 	{
 		base.Init();
@@ -42,14 +42,14 @@ public class XUiC_CamPositionsList : XUiC_List<XUiC_CamPositionsList.CamPerspect
 		base.OnVisiblity += this.OnVisibilityChanged;
 	}
 
-	// Token: 0x060076F1 RID: 30449 RVA: 0x002CE638 File Offset: 0x002CC838
+	// Token: 0x06007716 RID: 30486 RVA: 0x002CFC54 File Offset: 0x002CDE54
 	public override void Cleanup()
 	{
 		base.Cleanup();
 		base.OnVisiblity -= this.OnVisibilityChanged;
 	}
 
-	// Token: 0x060076F2 RID: 30450 RVA: 0x002CE654 File Offset: 0x002CC854
+	// Token: 0x06007717 RID: 30487 RVA: 0x002CFC70 File Offset: 0x002CDE70
 	public void UpdateList()
 	{
 		int page = base.Page;
@@ -57,7 +57,7 @@ public class XUiC_CamPositionsList : XUiC_List<XUiC_CamPositionsList.CamPerspect
 		base.Page = page;
 	}
 
-	// Token: 0x060076F3 RID: 30451 RVA: 0x002CE678 File Offset: 0x002CC878
+	// Token: 0x06007718 RID: 30488 RVA: 0x002CFC94 File Offset: 0x002CDE94
 	public override void RebuildList(bool _resetFilter = false)
 	{
 		this.allEntries.Clear();
@@ -74,7 +74,7 @@ public class XUiC_CamPositionsList : XUiC_List<XUiC_CamPositionsList.CamPerspect
 		base.RebuildList(_resetFilter);
 	}
 
-	// Token: 0x060076F4 RID: 30452 RVA: 0x002CE714 File Offset: 0x002CC914
+	// Token: 0x06007719 RID: 30489 RVA: 0x002CFD30 File Offset: 0x002CDF30
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -86,7 +86,7 @@ public class XUiC_CamPositionsList : XUiC_List<XUiC_CamPositionsList.CamPerspect
 		return base.GetBindingValueInternal(ref _value, _bindingName);
 	}
 
-	// Token: 0x060076F5 RID: 30453 RVA: 0x002CE748 File Offset: 0x002CC948
+	// Token: 0x0600771A RID: 30490 RVA: 0x002CFD64 File Offset: 0x002CDF64
 	public void OnVisibilityChanged(XUiController _sender, bool _visibleSelf, bool _visibleInScene)
 	{
 		if (_visibleInScene)
@@ -95,7 +95,7 @@ public class XUiC_CamPositionsList : XUiC_List<XUiC_CamPositionsList.CamPerspect
 		}
 	}
 
-	// Token: 0x060076F6 RID: 30454 RVA: 0x002CE754 File Offset: 0x002CC954
+	// Token: 0x0600771B RID: 30491 RVA: 0x002CFD70 File Offset: 0x002CDF70
 	public void Add(string _name, string _comment)
 	{
 		CameraPerspectives.Perspective perspective = new CameraPerspectives.Perspective(_name, this.xui.playerUI.entityPlayer, _comment);
@@ -104,25 +104,25 @@ public class XUiC_CamPositionsList : XUiC_List<XUiC_CamPositionsList.CamPerspect
 		this.UpdateList();
 	}
 
-	// Token: 0x0400582F RID: 22575
+	// Token: 0x04005844 RID: 22596
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CameraPerspectives perspectives = new CameraPerspectives(false);
 
-	// Token: 0x04005830 RID: 22576
+	// Token: 0x04005845 RID: 22597
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool showAddCamPositionWindow;
 
-	// Token: 0x02000EEB RID: 3819
+	// Token: 0x02000EED RID: 3821
 	[Preserve]
 	public class CamPerspectiveEntry : XUiListEntry<XUiC_CamPositionsList.CamPerspectiveEntry>
 	{
-		// Token: 0x060076F9 RID: 30457 RVA: 0x002CE7C6 File Offset: 0x002CC9C6
+		// Token: 0x0600771E RID: 30494 RVA: 0x002CFDE2 File Offset: 0x002CDFE2
 		public CamPerspectiveEntry(CameraPerspectives.Perspective _perspective)
 		{
 			this.Perspective = _perspective;
 		}
 
-		// Token: 0x060076FA RID: 30458 RVA: 0x002CE7D5 File Offset: 0x002CC9D5
+		// Token: 0x0600771F RID: 30495 RVA: 0x002CFDF1 File Offset: 0x002CDFF1
 		public override int CompareTo(XUiC_CamPositionsList.CamPerspectiveEntry _otherEntry)
 		{
 			if (_otherEntry == null)
@@ -132,7 +132,7 @@ public class XUiC_CamPositionsList : XUiC_List<XUiC_CamPositionsList.CamPerspect
 			return string.Compare(this.Perspective.Name, _otherEntry.Perspective.Name, StringComparison.OrdinalIgnoreCase);
 		}
 
-		// Token: 0x060076FB RID: 30459 RVA: 0x002CE7F8 File Offset: 0x002CC9F8
+		// Token: 0x06007720 RID: 30496 RVA: 0x002CFE14 File Offset: 0x002CE014
 		public override bool MatchesSearch(string _searchString)
 		{
 			if (string.IsNullOrEmpty(_searchString))
@@ -147,16 +147,16 @@ public class XUiC_CamPositionsList : XUiC_List<XUiC_CamPositionsList.CamPerspect
 			return true;
 		}
 
-		// Token: 0x04005831 RID: 22577
+		// Token: 0x04005846 RID: 22598
 		public readonly CameraPerspectives.Perspective Perspective;
 	}
 
-	// Token: 0x02000EEC RID: 3820
+	// Token: 0x02000EEE RID: 3822
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public class CamPositionsListEntryController : XUiC_List<XUiC_CamPositionsList.CamPerspectiveEntry>.XUiC_ListEntry
 	{
-		// Token: 0x060076FC RID: 30460 RVA: 0x002CE830 File Offset: 0x002CCA30
+		// Token: 0x06007721 RID: 30497 RVA: 0x002CFE4C File Offset: 0x002CE04C
 		public override void Init()
 		{
 			base.Init();
@@ -183,7 +183,7 @@ public class XUiC_CamPositionsList : XUiC_List<XUiC_CamPositionsList.CamPerspect
 			}
 		}
 
-		// Token: 0x060076FD RID: 30461 RVA: 0x002CE8AC File Offset: 0x002CCAAC
+		// Token: 0x06007722 RID: 30498 RVA: 0x002CFEC8 File Offset: 0x002CE0C8
 		[XuiXmlBinding("name")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingName()
@@ -192,7 +192,7 @@ public class XUiC_CamPositionsList : XUiC_List<XUiC_CamPositionsList.CamPerspect
 			return ((entryData != null) ? entryData.Perspective.Name : null) ?? "";
 		}
 
-		// Token: 0x060076FE RID: 30462 RVA: 0x002CE8CE File Offset: 0x002CCACE
+		// Token: 0x06007723 RID: 30499 RVA: 0x002CFEEA File Offset: 0x002CE0EA
 		[XuiXmlBinding("position")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingPosition()
@@ -204,7 +204,7 @@ public class XUiC_CamPositionsList : XUiC_List<XUiC_CamPositionsList.CamPerspect
 			return "";
 		}
 
-		// Token: 0x060076FF RID: 30463 RVA: 0x002CE8F9 File Offset: 0x002CCAF9
+		// Token: 0x06007724 RID: 30500 RVA: 0x002CFF15 File Offset: 0x002CE115
 		[XuiXmlBinding("direction")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingDirection()
@@ -213,7 +213,7 @@ public class XUiC_CamPositionsList : XUiC_List<XUiC_CamPositionsList.CamPerspect
 			return ((entryData != null) ? entryData.Perspective.Direction.ToCultureInvariantString() : null) ?? "";
 		}
 
-		// Token: 0x06007700 RID: 30464 RVA: 0x002CE920 File Offset: 0x002CCB20
+		// Token: 0x06007725 RID: 30501 RVA: 0x002CFF3C File Offset: 0x002CE13C
 		[XuiXmlBinding("comment")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingComment()
@@ -222,7 +222,7 @@ public class XUiC_CamPositionsList : XUiC_List<XUiC_CamPositionsList.CamPerspect
 			return ((entryData != null) ? entryData.Perspective.Comment : null) ?? "";
 		}
 
-		// Token: 0x04005832 RID: 22578
+		// Token: 0x04005847 RID: 22599
 		[PublicizedFrom(EAccessModifier.Private)]
 		public XUiC_CamPositionsList parentList;
 	}

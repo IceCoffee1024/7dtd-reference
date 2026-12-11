@@ -2,26 +2,26 @@
 using System.Text;
 using Unity.Profiling;
 
-// Token: 0x0200155A RID: 5466
+// Token: 0x0200155F RID: 5471
 public class ProfilerRecorderMetric : IMetric
 {
-	// Token: 0x17001415 RID: 5141
-	// (get) Token: 0x0600AB1A RID: 43802 RVA: 0x003FE450 File Offset: 0x003FC650
-	// (set) Token: 0x0600AB1B RID: 43803 RVA: 0x003FE458 File Offset: 0x003FC658
+	// Token: 0x1700141B RID: 5147
+	// (get) Token: 0x0600AB53 RID: 43859 RVA: 0x00400C30 File Offset: 0x003FEE30
+	// (set) Token: 0x0600AB54 RID: 43860 RVA: 0x00400C38 File Offset: 0x003FEE38
 	public string Header { get; set; }
 
-	// Token: 0x0600AB1C RID: 43804 RVA: 0x003FE461 File Offset: 0x003FC661
+	// Token: 0x0600AB55 RID: 43861 RVA: 0x00400C41 File Offset: 0x003FEE41
 	public void AppendLastValue(StringBuilder builder)
 	{
 		ProfilerUtils.AppendLastValue(this.recorder, builder);
 	}
 
-	// Token: 0x0600AB1D RID: 43805 RVA: 0x003FE46F File Offset: 0x003FC66F
+	// Token: 0x0600AB56 RID: 43862 RVA: 0x00400C4F File Offset: 0x003FEE4F
 	public void Cleanup()
 	{
 		this.recorder.Dispose();
 	}
 
-	// Token: 0x04007F0E RID: 32526
+	// Token: 0x04007F32 RID: 32562
 	public ProfilerRecorder recorder;
 }

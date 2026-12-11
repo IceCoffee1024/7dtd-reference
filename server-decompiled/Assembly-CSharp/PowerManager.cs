@@ -3,16 +3,16 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
-// Token: 0x0200091E RID: 2334
+// Token: 0x0200091F RID: 2335
 public class PowerManager
 {
-	// Token: 0x17000740 RID: 1856
-	// (get) Token: 0x060042DC RID: 17116 RVA: 0x001A3EFE File Offset: 0x001A20FE
-	// (set) Token: 0x060042DD RID: 17117 RVA: 0x001A3F06 File Offset: 0x001A2106
+	// Token: 0x1700073F RID: 1855
+	// (get) Token: 0x060042FB RID: 17147 RVA: 0x001A47FA File Offset: 0x001A29FA
+	// (set) Token: 0x060042FC RID: 17148 RVA: 0x001A4802 File Offset: 0x001A2A02
 	public byte CurrentFileVersion { get; set; }
 
-	// Token: 0x17000741 RID: 1857
-	// (get) Token: 0x060042DE RID: 17118 RVA: 0x001A3F0F File Offset: 0x001A210F
+	// Token: 0x17000740 RID: 1856
+	// (get) Token: 0x060042FD RID: 17149 RVA: 0x001A480B File Offset: 0x001A2A0B
 	public static PowerManager Instance
 	{
 		get
@@ -25,8 +25,8 @@ public class PowerManager
 		}
 	}
 
-	// Token: 0x17000742 RID: 1858
-	// (get) Token: 0x060042DF RID: 17119 RVA: 0x001A3F27 File Offset: 0x001A2127
+	// Token: 0x17000741 RID: 1857
+	// (get) Token: 0x060042FE RID: 17150 RVA: 0x001A4823 File Offset: 0x001A2A23
 	public static bool HasInstance
 	{
 		get
@@ -35,7 +35,7 @@ public class PowerManager
 		}
 	}
 
-	// Token: 0x060042E0 RID: 17120 RVA: 0x001A3F34 File Offset: 0x001A2134
+	// Token: 0x060042FF RID: 17151 RVA: 0x001A4830 File Offset: 0x001A2A30
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PowerManager()
 	{
@@ -45,7 +45,7 @@ public class PowerManager
 		this.PowerTriggers = new List<PowerTrigger>();
 	}
 
-	// Token: 0x060042E1 RID: 17121 RVA: 0x001A3F8F File Offset: 0x001A218F
+	// Token: 0x06004300 RID: 17152 RVA: 0x001A488B File Offset: 0x001A2A8B
 	public void SetTileEntityUpdate(TileEntityPoweredBlock tileEntity, bool shouldUpdate)
 	{
 		if (shouldUpdate)
@@ -56,7 +56,7 @@ public class PowerManager
 		this.ClientUpdateList.Remove(tileEntity);
 	}
 
-	// Token: 0x060042E2 RID: 17122 RVA: 0x001A3FB0 File Offset: 0x001A21B0
+	// Token: 0x06004301 RID: 17153 RVA: 0x001A48AC File Offset: 0x001A2AAC
 	public void Update()
 	{
 		if (GameManager.Instance.World == null || GameManager.Instance.World.Players == null || GameManager.Instance.World.Players.Count == 0)
@@ -91,7 +91,7 @@ public class PowerManager
 		}
 	}
 
-	// Token: 0x060042E3 RID: 17123 RVA: 0x001A4114 File Offset: 0x001A2314
+	// Token: 0x06004302 RID: 17154 RVA: 0x001A4A10 File Offset: 0x001A2C10
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int savePowerDataThreaded(ThreadManager.ThreadInfo _threadInfo)
 	{
@@ -107,7 +107,7 @@ public class PowerManager
 		return -1;
 	}
 
-	// Token: 0x060042E4 RID: 17124 RVA: 0x001A4180 File Offset: 0x001A2380
+	// Token: 0x06004303 RID: 17155 RVA: 0x001A4A7C File Offset: 0x001A2C7C
 	public void LoadPowerManager()
 	{
 		string text = string.Format("{0}/{1}", GameIO.GetSaveGameDir(), "power.dat");
@@ -142,7 +142,7 @@ public class PowerManager
 		}
 	}
 
-	// Token: 0x060042E5 RID: 17125 RVA: 0x001A4288 File Offset: 0x001A2488
+	// Token: 0x06004304 RID: 17156 RVA: 0x001A4B84 File Offset: 0x001A2D84
 	public void SavePowerManager()
 	{
 		if (this.dataSaveThreadInfo == null || !ThreadManager.ActiveThreads.ContainsKey("powerDataSave"))
@@ -157,7 +157,7 @@ public class PowerManager
 		}
 	}
 
-	// Token: 0x060042E6 RID: 17126 RVA: 0x001A4314 File Offset: 0x001A2514
+	// Token: 0x06004305 RID: 17157 RVA: 0x001A4C10 File Offset: 0x001A2E10
 	public void Write(PooledBinaryWriter bw)
 	{
 		bw.Write(PowerManager.FileVersion);
@@ -169,7 +169,7 @@ public class PowerManager
 		}
 	}
 
-	// Token: 0x060042E7 RID: 17127 RVA: 0x001A4380 File Offset: 0x001A2580
+	// Token: 0x06004306 RID: 17158 RVA: 0x001A4C7C File Offset: 0x001A2E7C
 	public void Read(PooledBinaryReader br)
 	{
 		this.CurrentFileVersion = br.ReadByte();
@@ -183,7 +183,7 @@ public class PowerManager
 		}
 	}
 
-	// Token: 0x060042E8 RID: 17128 RVA: 0x001A43D8 File Offset: 0x001A25D8
+	// Token: 0x06004307 RID: 17159 RVA: 0x001A4CD4 File Offset: 0x001A2ED4
 	public void Cleanup()
 	{
 		if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -199,7 +199,7 @@ public class PowerManager
 		}
 	}
 
-	// Token: 0x060042E9 RID: 17129 RVA: 0x001A4424 File Offset: 0x001A2624
+	// Token: 0x06004308 RID: 17160 RVA: 0x001A4D20 File Offset: 0x001A2F20
 	public void AddPowerNode(PowerItem node, PowerItem parent = null)
 	{
 		this.Circuits.Add(node);
@@ -215,7 +215,7 @@ public class PowerManager
 		this.PowerItemDictionary.Add(node.Position, node);
 	}
 
-	// Token: 0x060042EA RID: 17130 RVA: 0x001A448C File Offset: 0x001A268C
+	// Token: 0x06004309 RID: 17161 RVA: 0x001A4D88 File Offset: 0x001A2F88
 	public void RemovePowerNode(PowerItem node)
 	{
 		foreach (PowerItem powerItem in new List<PowerItem>(node.Children))
@@ -238,7 +238,7 @@ public class PowerManager
 		}
 	}
 
-	// Token: 0x060042EB RID: 17131 RVA: 0x001A4554 File Offset: 0x001A2754
+	// Token: 0x0600430A RID: 17162 RVA: 0x001A4E50 File Offset: 0x001A3050
 	public void FindPowerItems(Func<PowerItem, bool> _predicate, List<PowerItem> _results)
 	{
 		foreach (PowerItem powerItem in this.PowerItemDictionary.Values)
@@ -250,7 +250,7 @@ public class PowerManager
 		}
 	}
 
-	// Token: 0x060042EC RID: 17132 RVA: 0x001A45B8 File Offset: 0x001A27B8
+	// Token: 0x0600430B RID: 17163 RVA: 0x001A4EB4 File Offset: 0x001A30B4
 	public void SetParent(PowerItem child, PowerItem parent)
 	{
 		if (child == null)
@@ -282,14 +282,14 @@ public class PowerManager
 		child.SendHasLocalChangesToRoot();
 	}
 
-	// Token: 0x060042ED RID: 17133 RVA: 0x001A4628 File Offset: 0x001A2828
+	// Token: 0x0600430C RID: 17164 RVA: 0x001A4F24 File Offset: 0x001A3124
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool CircularParentCheck(PowerItem Parent, PowerItem Child)
 	{
 		return Parent == Child || (Parent != null && Parent.Parent != null && this.CircularParentCheck(Parent.Parent, Child));
 	}
 
-	// Token: 0x060042EE RID: 17134 RVA: 0x001A464C File Offset: 0x001A284C
+	// Token: 0x0600430D RID: 17165 RVA: 0x001A4F48 File Offset: 0x001A3148
 	public void RemoveParent(PowerItem node)
 	{
 		if (node.Parent != null)
@@ -308,7 +308,7 @@ public class PowerManager
 		}
 	}
 
-	// Token: 0x060042EF RID: 17135 RVA: 0x001A46C4 File Offset: 0x001A28C4
+	// Token: 0x0600430E RID: 17166 RVA: 0x001A4FC0 File Offset: 0x001A31C0
 	public void RemoveChild(PowerItem child)
 	{
 		child.Parent.Children.Remove(child);
@@ -316,7 +316,7 @@ public class PowerManager
 		this.Circuits.Add(child);
 	}
 
-	// Token: 0x060042F0 RID: 17136 RVA: 0x001A46EC File Offset: 0x001A28EC
+	// Token: 0x0600430F RID: 17167 RVA: 0x001A4FE8 File Offset: 0x001A31E8
 	public void SetParent(Vector3i childPos, Vector3i parentPos)
 	{
 		PowerItem powerItemByWorldPos = this.GetPowerItemByWorldPos(parentPos);
@@ -324,7 +324,7 @@ public class PowerManager
 		this.SetParent(powerItemByWorldPos2, powerItemByWorldPos);
 	}
 
-	// Token: 0x060042F1 RID: 17137 RVA: 0x001A4711 File Offset: 0x001A2911
+	// Token: 0x06004310 RID: 17168 RVA: 0x001A500D File Offset: 0x001A320D
 	public PowerItem GetPowerItemByWorldPos(Vector3i position)
 	{
 		if (this.PowerItemDictionary.ContainsKey(position))
@@ -334,7 +334,7 @@ public class PowerManager
 		return null;
 	}
 
-	// Token: 0x060042F2 RID: 17138 RVA: 0x001A4730 File Offset: 0x001A2930
+	// Token: 0x06004311 RID: 17169 RVA: 0x001A502C File Offset: 0x001A322C
 	public void LogPowerManager()
 	{
 		for (int i = 0; i < this.PowerSources.Count; i++)
@@ -343,7 +343,7 @@ public class PowerManager
 		}
 	}
 
-	// Token: 0x060042F3 RID: 17139 RVA: 0x001A4768 File Offset: 0x001A2968
+	// Token: 0x06004312 RID: 17170 RVA: 0x001A5064 File Offset: 0x001A3264
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LogChildren(PowerItem item)
 	{
@@ -364,54 +364,54 @@ public class PowerManager
 		}
 		catch (Exception ex)
 		{
-			Log.Exception(ex);
+			Log.Exception(ex, "Failed logging children", "Engine.Power", new SdtdErrorCodes?(SdtdErrorCodes.GenericError));
 		}
 	}
 
-	// Token: 0x04003656 RID: 13910
+	// Token: 0x04003668 RID: 13928
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float UPDATE_TIME_SEC = 0.16f;
 
-	// Token: 0x04003657 RID: 13911
+	// Token: 0x04003669 RID: 13929
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float SAVE_TIME_SEC = 120f;
 
-	// Token: 0x04003658 RID: 13912
+	// Token: 0x0400366A RID: 13930
 	public static byte FileVersion = 2;
 
-	// Token: 0x0400365A RID: 13914
+	// Token: 0x0400366C RID: 13932
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static PowerManager instance;
 
-	// Token: 0x0400365B RID: 13915
+	// Token: 0x0400366D RID: 13933
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<PowerItem> Circuits;
 
-	// Token: 0x0400365C RID: 13916
+	// Token: 0x0400366E RID: 13934
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<PowerSource> PowerSources;
 
-	// Token: 0x0400365D RID: 13917
+	// Token: 0x0400366F RID: 13935
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<PowerTrigger> PowerTriggers;
 
-	// Token: 0x0400365E RID: 13918
+	// Token: 0x04003670 RID: 13936
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<Vector3i, PowerItem> PowerItemDictionary = new Dictionary<Vector3i, PowerItem>();
 
-	// Token: 0x0400365F RID: 13919
+	// Token: 0x04003671 RID: 13937
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float updateTime;
 
-	// Token: 0x04003660 RID: 13920
+	// Token: 0x04003672 RID: 13938
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float saveTime = 120f;
 
-	// Token: 0x04003661 RID: 13921
+	// Token: 0x04003673 RID: 13939
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ThreadManager.ThreadInfo dataSaveThreadInfo;
 
-	// Token: 0x04003662 RID: 13922
+	// Token: 0x04003674 RID: 13940
 	[PublicizedFrom(EAccessModifier.Private)]
 	public HashSet<TileEntityPoweredBlock> ClientUpdateList = new HashSet<TileEntityPoweredBlock>();
 }

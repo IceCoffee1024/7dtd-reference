@@ -1,65 +1,65 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02000637 RID: 1591
+// Token: 0x02000636 RID: 1590
 public class MapObjectBackpack : MapObject
 {
-	// Token: 0x060033A1 RID: 13217 RVA: 0x0014E21F File Offset: 0x0014C41F
+	// Token: 0x060033B8 RID: 13240 RVA: 0x0014E7E3 File Offset: 0x0014C9E3
 	public MapObjectBackpack(EntityPlayerLocal _epl, Vector3 _position, int _key)
 		: base(EnumMapObjectType.Backpack, _position, (long)_key, null, false)
 	{
 		this.owningLocalPlayer = _epl;
 	}
 
-	// Token: 0x060033A2 RID: 13218 RVA: 0x0014E234 File Offset: 0x0014C434
+	// Token: 0x060033B9 RID: 13241 RVA: 0x0014E7F8 File Offset: 0x0014C9F8
 	public override string GetMapIcon()
 	{
 		return "ui_game_symbol_backpack";
 	}
 
-	// Token: 0x060033A3 RID: 13219 RVA: 0x0014E234 File Offset: 0x0014C434
+	// Token: 0x060033BA RID: 13242 RVA: 0x0014E7F8 File Offset: 0x0014C9F8
 	public override string GetCompassIcon()
 	{
 		return "ui_game_symbol_backpack";
 	}
 
-	// Token: 0x060033A4 RID: 13220 RVA: 0x0014E23B File Offset: 0x0014C43B
+	// Token: 0x060033BB RID: 13243 RVA: 0x0014E7FF File Offset: 0x0014C9FF
 	public override Color GetMapIconColor()
 	{
 		return Color.cyan;
 	}
 
-	// Token: 0x060033A5 RID: 13221 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x060033BC RID: 13244 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsOnCompass()
 	{
 		return true;
 	}
 
-	// Token: 0x060033A6 RID: 13222 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x060033BD RID: 13245 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override int GetLayerForMapIcon()
 	{
 		return 0;
 	}
 
-	// Token: 0x060033A7 RID: 13223 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x060033BE RID: 13246 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsMapIconEnabled()
 	{
 		return true;
 	}
 
-	// Token: 0x060033A8 RID: 13224 RVA: 0x0014E242 File Offset: 0x0014C442
+	// Token: 0x060033BF RID: 13247 RVA: 0x0014E806 File Offset: 0x0014CA06
 	public override void SetPosition(Vector3 _pos)
 	{
 		this.position = _pos;
 	}
 
-	// Token: 0x060033A9 RID: 13225 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x060033C0 RID: 13248 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsCenterOnLeftBottomCorner()
 	{
 		return true;
 	}
 
-	// Token: 0x060033AA RID: 13226 RVA: 0x0014E24C File Offset: 0x0014C44C
+	// Token: 0x060033C1 RID: 13249 RVA: 0x0014E810 File Offset: 0x0014CA10
 	public override Vector3 GetPosition()
 	{
 		if (this.myBackpack == null && Time.time - this.lastTimeBackpackChecked > 5f)
@@ -86,15 +86,15 @@ public class MapObjectBackpack : MapObject
 		return this.myBackpack.position;
 	}
 
-	// Token: 0x04002910 RID: 10512
+	// Token: 0x04002919 RID: 10521
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityPlayerLocal owningLocalPlayer;
 
-	// Token: 0x04002911 RID: 10513
+	// Token: 0x0400291A RID: 10522
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Entity myBackpack;
 
-	// Token: 0x04002912 RID: 10514
+	// Token: 0x0400291B RID: 10523
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float lastTimeBackpackChecked;
 }

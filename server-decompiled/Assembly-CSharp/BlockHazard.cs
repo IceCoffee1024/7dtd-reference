@@ -8,8 +8,8 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockHazard : BlockParticle
 {
-	// Token: 0x17000093 RID: 147
-	// (get) Token: 0x060007A3 RID: 1955 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000092 RID: 146
+	// (get) Token: 0x060007A8 RID: 1960 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowBlockTriggers
 	{
 		get
@@ -18,7 +18,7 @@ public class BlockHazard : BlockParticle
 		}
 	}
 
-	// Token: 0x060007A5 RID: 1957 RVA: 0x000362AC File Offset: 0x000344AC
+	// Token: 0x060007AA RID: 1962 RVA: 0x00036244 File Offset: 0x00034444
 	public override void Init()
 	{
 		base.Init();
@@ -58,7 +58,7 @@ public class BlockHazard : BlockParticle
 		base.Properties.ParseString(BlockHazard.PropStopSound, ref this.StopSound);
 	}
 
-	// Token: 0x060007A6 RID: 1958 RVA: 0x0003643C File Offset: 0x0003463C
+	// Token: 0x060007AB RID: 1963 RVA: 0x000363D4 File Offset: 0x000345D4
 	public override byte GetLightValue(BlockValue _blockValue)
 	{
 		if ((_blockValue.meta & 2) == 0)
@@ -68,7 +68,7 @@ public class BlockHazard : BlockParticle
 		return base.GetLightValue(_blockValue);
 	}
 
-	// Token: 0x060007A7 RID: 1959 RVA: 0x00036454 File Offset: 0x00034654
+	// Token: 0x060007AC RID: 1964 RVA: 0x000363EC File Offset: 0x000345EC
 	public override string GetActivationText(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		if (!_world.IsEditor())
@@ -84,7 +84,7 @@ public class BlockHazard : BlockParticle
 		return string.Format(Localization.Get("useSwitchLightOn", false, null), text);
 	}
 
-	// Token: 0x060007A8 RID: 1960 RVA: 0x000364D4 File Offset: 0x000346D4
+	// Token: 0x060007AD RID: 1965 RVA: 0x0003646C File Offset: 0x0003466C
 	public override bool OnBlockActivated(string _commandName, WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityPlayerLocal _player)
 	{
 		if (!(_commandName == "light"))
@@ -101,7 +101,7 @@ public class BlockHazard : BlockParticle
 		return false;
 	}
 
-	// Token: 0x060007A9 RID: 1961 RVA: 0x00036528 File Offset: 0x00034728
+	// Token: 0x060007AE RID: 1966 RVA: 0x000364C0 File Offset: 0x000346C0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool toggleHazardStateForEditor(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue)
 	{
@@ -113,7 +113,7 @@ public class BlockHazard : BlockParticle
 		return true;
 	}
 
-	// Token: 0x060007AA RID: 1962 RVA: 0x0003658C File Offset: 0x0003478C
+	// Token: 0x060007AF RID: 1967 RVA: 0x00036524 File Offset: 0x00034724
 	public bool IsHazardOn(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		if (this.isMultiBlock && _blockValue.ischild)
@@ -125,7 +125,7 @@ public class BlockHazard : BlockParticle
 		return (_blockValue.meta & 2) > 0;
 	}
 
-	// Token: 0x060007AB RID: 1963 RVA: 0x000365D8 File Offset: 0x000347D8
+	// Token: 0x060007B0 RID: 1968 RVA: 0x00036570 File Offset: 0x00034770
 	public bool OriginalHazardState(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		if (this.isMultiBlock && _blockValue.ischild)
@@ -137,14 +137,14 @@ public class BlockHazard : BlockParticle
 		return (_blockValue.meta & 1) > 0;
 	}
 
-	// Token: 0x060007AC RID: 1964 RVA: 0x00036622 File Offset: 0x00034822
+	// Token: 0x060007B1 RID: 1969 RVA: 0x000365BA File Offset: 0x000347BA
 	public BlockValue SetHazardState(BlockValue _blockValue, bool isOn)
 	{
 		_blockValue.meta = (byte)(((int)_blockValue.meta & -3) | (isOn ? 2 : 0));
 		return _blockValue;
 	}
 
-	// Token: 0x060007AD RID: 1965 RVA: 0x00036640 File Offset: 0x00034840
+	// Token: 0x060007B2 RID: 1970 RVA: 0x000365D8 File Offset: 0x000347D8
 	public override void OnBlockValueChanged(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _oldBlockValue, BlockValue _newBlockValue)
 	{
 		if (_newBlockValue.ischild)
@@ -158,7 +158,7 @@ public class BlockHazard : BlockParticle
 		this.checkParticles(_world, _blockPos, _newBlockValue);
 	}
 
-	// Token: 0x060007AE RID: 1966 RVA: 0x00036690 File Offset: 0x00034890
+	// Token: 0x060007B3 RID: 1971 RVA: 0x00036628 File Offset: 0x00034828
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool updateHazardState(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue)
 	{
@@ -227,7 +227,7 @@ public class BlockHazard : BlockParticle
 		return true;
 	}
 
-	// Token: 0x060007AF RID: 1967 RVA: 0x0003684C File Offset: 0x00034A4C
+	// Token: 0x060007B4 RID: 1972 RVA: 0x000367E4 File Offset: 0x000349E4
 	public override void OnBlockEntityTransformAfterActivated(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, BlockEntityData _ebcd)
 	{
 		if (_blockValue.ischild)
@@ -239,13 +239,13 @@ public class BlockHazard : BlockParticle
 		this.checkParticles(_world, _blockPos, _blockValue);
 	}
 
-	// Token: 0x060007B0 RID: 1968 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x060007B5 RID: 1973 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool HasBlockActivationCommands(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		return true;
 	}
 
-	// Token: 0x060007B1 RID: 1969 RVA: 0x00036878 File Offset: 0x00034A78
+	// Token: 0x060007B6 RID: 1974 RVA: 0x00036810 File Offset: 0x00034A10
 	public override BlockActivationCommand[] GetBlockActivationCommands(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		this.cmds[0].enabled = _world.IsEditor();
@@ -253,7 +253,7 @@ public class BlockHazard : BlockParticle
 		return this.cmds;
 	}
 
-	// Token: 0x060007B2 RID: 1970 RVA: 0x000368C8 File Offset: 0x00034AC8
+	// Token: 0x060007B7 RID: 1975 RVA: 0x00036860 File Offset: 0x00034A60
 	public override void OnBlockReset(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		if (_blockValue.ischild)
@@ -272,7 +272,7 @@ public class BlockHazard : BlockParticle
 		}
 	}
 
-	// Token: 0x060007B3 RID: 1971 RVA: 0x00036920 File Offset: 0x00034B20
+	// Token: 0x060007B8 RID: 1976 RVA: 0x000368B8 File Offset: 0x00034AB8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void checkParticles(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue)
 	{
@@ -292,7 +292,7 @@ public class BlockHazard : BlockParticle
 		}
 	}
 
-	// Token: 0x060007B4 RID: 1972 RVA: 0x00036998 File Offset: 0x00034B98
+	// Token: 0x060007B9 RID: 1977 RVA: 0x00036930 File Offset: 0x00034B30
 	public override void OnTriggered(EntityPlayer _player, WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, List<BlockChangeInfo> _blockChanges, BlockTrigger _triggeredBy)
 	{
 		base.OnTriggered(_player, _world, _blockPos, _blockValue, _blockChanges, _triggeredBy);
@@ -309,7 +309,7 @@ public class BlockHazard : BlockParticle
 		_blockChanges.Add(new BlockChangeInfo(_blockPos, _blockValue));
 	}
 
-	// Token: 0x060007B5 RID: 1973 RVA: 0x00036A34 File Offset: 0x00034C34
+	// Token: 0x060007BA RID: 1978 RVA: 0x000369CC File Offset: 0x00034BCC
 	public override int OnBlockDamaged(WorldBase _world, BlockValueRef _bvRef, BlockValue _blockValue, int _damagePoints, int _entityIdThatDamaged, ItemActionAttack.AttackHitInfo _attackHitInfo, bool _bUseHarvestTool, bool _bBypassMaxDamage, int _recDepth = 0)
 	{
 		if (this.IsHazardOn(_world, _bvRef, _blockValue) && _damagePoints > 0 && this.buffActions != null && this.buffActions.Count > 0)
@@ -325,87 +325,87 @@ public class BlockHazard : BlockParticle
 						ItemActionRanged itemActionRanged = itemAction as ItemActionRanged;
 						if (itemActionRanged == null || (itemActionRanged.Hitmask & 128) == 0)
 						{
-							goto IL_00DB;
+							goto IL_00DC;
 						}
 					}
 					for (int i = 0; i < this.buffActions.Count; i++)
 					{
-						entityAlive.Buffs.AddBuff(this.buffActions[i], _bvRef, entityAlive.entityId, true, false, -1f);
+						entityAlive.Buffs.AddBuff(this.buffActions[i], _bvRef, entityAlive.entityId, true, false, -1f, null);
 					}
 				}
 			}
 		}
-		IL_00DB:
+		IL_00DC:
 		return base.OnBlockDamaged(_world, _bvRef, _blockValue, _damagePoints, _entityIdThatDamaged, _attackHitInfo, _bUseHarvestTool, _bBypassMaxDamage, _recDepth);
 	}
 
-	// Token: 0x040008FC RID: 2300
+	// Token: 0x040008FE RID: 2302
 	public const int cMetaOriginalState = 1;
 
-	// Token: 0x040008FD RID: 2301
+	// Token: 0x040008FF RID: 2303
 	public const int cMetaOn = 2;
 
-	// Token: 0x040008FE RID: 2302
+	// Token: 0x04000900 RID: 2304
 	public Vector3 DamageOffset = Vector3.zero;
 
-	// Token: 0x040008FF RID: 2303
+	// Token: 0x04000901 RID: 2305
 	public Vector3 DamageSize = Vector3.one;
 
-	// Token: 0x04000900 RID: 2304
+	// Token: 0x04000902 RID: 2306
 	public Vector3 SecondaryOffset = Vector3.zero;
 
-	// Token: 0x04000901 RID: 2305
+	// Token: 0x04000903 RID: 2307
 	public Vector3 SecondarySize = Vector3.one;
 
-	// Token: 0x04000902 RID: 2306
+	// Token: 0x04000904 RID: 2308
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<string> buffActions;
 
-	// Token: 0x04000903 RID: 2307
+	// Token: 0x04000905 RID: 2309
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<string> buffSecondaryActions;
 
-	// Token: 0x04000904 RID: 2308
+	// Token: 0x04000906 RID: 2310
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static string PropDamageOffset = "DamageOffset";
 
-	// Token: 0x04000905 RID: 2309
+	// Token: 0x04000907 RID: 2311
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static string PropDamageSize = "DamageSize";
 
-	// Token: 0x04000906 RID: 2310
+	// Token: 0x04000908 RID: 2312
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static string PropDamageBuffs = "DamageBuffs";
 
-	// Token: 0x04000907 RID: 2311
+	// Token: 0x04000909 RID: 2313
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static string PropSecondaryOffset = "SecondaryOffset";
 
-	// Token: 0x04000908 RID: 2312
+	// Token: 0x0400090A RID: 2314
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static string PropSecondarySize = "SecondarySize";
 
-	// Token: 0x04000909 RID: 2313
+	// Token: 0x0400090B RID: 2315
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static string PropSecondaryBuffs = "SecondaryBuffs";
 
-	// Token: 0x0400090A RID: 2314
+	// Token: 0x0400090C RID: 2316
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static string PropStartSound = "StartSound";
 
-	// Token: 0x0400090B RID: 2315
+	// Token: 0x0400090D RID: 2317
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static string PropStopSound = "StopSound";
 
-	// Token: 0x0400090C RID: 2316
+	// Token: 0x0400090E RID: 2318
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string StartSound;
 
-	// Token: 0x0400090D RID: 2317
+	// Token: 0x0400090F RID: 2319
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string StopSound;
 
-	// Token: 0x0400090E RID: 2318
+	// Token: 0x04000910 RID: 2320
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new BlockActivationCommand[] cmds = new BlockActivationCommand[]
 	{

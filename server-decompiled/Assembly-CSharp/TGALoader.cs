@@ -2,10 +2,10 @@
 using System.IO;
 using UnityEngine;
 
-// Token: 0x02001502 RID: 5378
+// Token: 0x02001507 RID: 5383
 public static class TGALoader
 {
-	// Token: 0x0600A840 RID: 43072 RVA: 0x003EA6D8 File Offset: 0x003E88D8
+	// Token: 0x0600A879 RID: 43129 RVA: 0x003ECE4C File Offset: 0x003EB04C
 	public static Texture2D LoadTGA(string fileName, bool mipMaps = true)
 	{
 		Texture2D texture2D;
@@ -16,7 +16,7 @@ public static class TGALoader
 		return texture2D;
 	}
 
-	// Token: 0x0600A841 RID: 43073 RVA: 0x003EA714 File Offset: 0x003E8914
+	// Token: 0x0600A87A RID: 43130 RVA: 0x003ECE88 File Offset: 0x003EB088
 	public static Texture2D LoadTGA(Stream TGAStream, bool mipMaps = true)
 	{
 		Texture2D texture2D2;
@@ -87,7 +87,7 @@ public static class TGALoader
 		return texture2D2;
 	}
 
-	// Token: 0x0600A842 RID: 43074 RVA: 0x003EA8F8 File Offset: 0x003E8AF8
+	// Token: 0x0600A87B RID: 43131 RVA: 0x003ED06C File Offset: 0x003EB26C
 	public static Color32[] LoadTGAAsArray(string fileName, out int width, out int height, byte[] tempBuf = null)
 	{
 		Color32[] array2;
@@ -163,7 +163,7 @@ public static class TGALoader
 		return array2;
 	}
 
-	// Token: 0x0600A843 RID: 43075 RVA: 0x003EAA9C File Offset: 0x003E8C9C
+	// Token: 0x0600A87C RID: 43132 RVA: 0x003ED210 File Offset: 0x003EB410
 	public static Color32[] LoadTGAAsArrayThreaded(string fileName, out int w, out int h)
 	{
 		Color32[] pulledColors2;
@@ -235,7 +235,7 @@ public static class TGALoader
 		return pulledColors2;
 	}
 
-	// Token: 0x0600A844 RID: 43076 RVA: 0x003EAC88 File Offset: 0x003E8E88
+	// Token: 0x0600A87D RID: 43133 RVA: 0x003ED3FC File Offset: 0x003EB5FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void loadPart(int bitDepth, BinaryReader r, Color32[] pulledColors, int offs, int length)
 	{

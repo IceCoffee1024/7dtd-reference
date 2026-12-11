@@ -3,18 +3,18 @@ using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine.Scripting;
 
-// Token: 0x02000435 RID: 1077
+// Token: 0x02000434 RID: 1076
 [Preserve]
 public class EAIBlockIf : EAIBase
 {
-	// Token: 0x060020F8 RID: 8440 RVA: 0x000C7564 File Offset: 0x000C5764
+	// Token: 0x06002102 RID: 8450 RVA: 0x000C7658 File Offset: 0x000C5858
 	public override void Init(EntityAlive _theEntity)
 	{
 		base.Init(_theEntity);
 		this.MutexBits = 1;
 	}
 
-	// Token: 0x060020F9 RID: 8441 RVA: 0x000C7574 File Offset: 0x000C5774
+	// Token: 0x06002103 RID: 8451 RVA: 0x000C7668 File Offset: 0x000C5868
 	public override void SetData(Dictionary<string, string> data)
 	{
 		base.SetData(data);
@@ -44,7 +44,7 @@ public class EAIBlockIf : EAIBase
 		}
 	}
 
-	// Token: 0x060020FA RID: 8442 RVA: 0x000C7660 File Offset: 0x000C5860
+	// Token: 0x06002104 RID: 8452 RVA: 0x000C7754 File Offset: 0x000C5954
 	public override bool CanExecute()
 	{
 		int count = this.conditions.Count;
@@ -72,7 +72,7 @@ public class EAIBlockIf : EAIBase
 		return false;
 	}
 
-	// Token: 0x060020FB RID: 8443 RVA: 0x000C76EC File Offset: 0x000C58EC
+	// Token: 0x06002105 RID: 8453 RVA: 0x000C77E0 File Offset: 0x000C59E0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool Compare(EAIBlockIf.eOp op, float v1, float v2)
 	{
@@ -83,54 +83,54 @@ public class EAIBlockIf : EAIBase
 		return v1 == v2;
 	}
 
-	// Token: 0x060020FC RID: 8444 RVA: 0x000C74AD File Offset: 0x000C56AD
+	// Token: 0x06002106 RID: 8454 RVA: 0x000C75A1 File Offset: 0x000C57A1
 	public override bool Continue()
 	{
 		return this.CanExecute();
 	}
 
-	// Token: 0x040016A8 RID: 5800
+	// Token: 0x040016AB RID: 5803
 	public bool canExecute;
 
-	// Token: 0x040016A9 RID: 5801
+	// Token: 0x040016AC RID: 5804
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<EAIBlockIf.Condition> conditions;
 
-	// Token: 0x02000436 RID: 1078
+	// Token: 0x02000435 RID: 1077
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum eType
 	{
-		// Token: 0x040016AB RID: 5803
+		// Token: 0x040016AE RID: 5806
 		None,
-		// Token: 0x040016AC RID: 5804
+		// Token: 0x040016AF RID: 5807
 		Alert,
-		// Token: 0x040016AD RID: 5805
+		// Token: 0x040016B0 RID: 5808
 		Investigate
+	}
+
+	// Token: 0x02000436 RID: 1078
+	[PublicizedFrom(EAccessModifier.Private)]
+	public enum eOp
+	{
+		// Token: 0x040016B2 RID: 5810
+		None,
+		// Token: 0x040016B3 RID: 5811
+		e,
+		// Token: 0x040016B4 RID: 5812
+		ne
 	}
 
 	// Token: 0x02000437 RID: 1079
 	[PublicizedFrom(EAccessModifier.Private)]
-	public enum eOp
-	{
-		// Token: 0x040016AF RID: 5807
-		None,
-		// Token: 0x040016B0 RID: 5808
-		e,
-		// Token: 0x040016B1 RID: 5809
-		ne
-	}
-
-	// Token: 0x02000438 RID: 1080
-	[PublicizedFrom(EAccessModifier.Private)]
 	public struct Condition
 	{
-		// Token: 0x040016B2 RID: 5810
+		// Token: 0x040016B5 RID: 5813
 		public EAIBlockIf.eType type;
 
-		// Token: 0x040016B3 RID: 5811
+		// Token: 0x040016B6 RID: 5814
 		public EAIBlockIf.eOp op;
 
-		// Token: 0x040016B4 RID: 5812
+		// Token: 0x040016B7 RID: 5815
 		public float value;
 	}
 }

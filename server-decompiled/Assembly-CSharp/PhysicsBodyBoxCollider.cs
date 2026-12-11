@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02000914 RID: 2324
+// Token: 0x02000915 RID: 2325
 public class PhysicsBodyBoxCollider : PhysicsBodyColliderBase
 {
-	// Token: 0x0600428D RID: 17037 RVA: 0x001A295E File Offset: 0x001A0B5E
+	// Token: 0x060042AC RID: 17068 RVA: 0x001A325A File Offset: 0x001A145A
 	public PhysicsBodyBoxCollider(BoxCollider _collider, PhysicsBodyColliderConfiguration _config)
 		: base(_collider.transform, _config)
 	{
@@ -13,8 +13,8 @@ public class PhysicsBodyBoxCollider : PhysicsBodyColliderBase
 		this.collider = _collider;
 	}
 
-	// Token: 0x17000730 RID: 1840
-	// (set) Token: 0x0600428E RID: 17038 RVA: 0x001A298C File Offset: 0x001A0B8C
+	// Token: 0x1700072F RID: 1839
+	// (set) Token: 0x060042AD RID: 17069 RVA: 0x001A3288 File Offset: 0x001A1488
 	public override EnumColliderMode ColliderMode
 	{
 		set
@@ -63,15 +63,15 @@ public class PhysicsBodyBoxCollider : PhysicsBodyColliderBase
 		}
 	}
 
-	// Token: 0x04003623 RID: 13859
+	// Token: 0x04003635 RID: 13877
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 center;
 
-	// Token: 0x04003624 RID: 13860
+	// Token: 0x04003636 RID: 13878
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 size;
 
-	// Token: 0x04003625 RID: 13861
+	// Token: 0x04003637 RID: 13879
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BoxCollider collider;
 }

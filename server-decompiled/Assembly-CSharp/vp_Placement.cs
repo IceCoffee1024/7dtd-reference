@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001604 RID: 5636
+// Token: 0x02001609 RID: 5641
 public class vp_Placement
 {
-	// Token: 0x0600AF88 RID: 44936 RVA: 0x00417728 File Offset: 0x00415928
+	// Token: 0x0600AFC1 RID: 44993 RVA: 0x00419F08 File Offset: 0x00418108
 	public static bool AdjustPosition(vp_Placement p, float physicsRadius, int attempts = 1000)
 	{
 		attempts--;
@@ -23,13 +23,13 @@ public class vp_Placement
 		return false;
 	}
 
-	// Token: 0x0600AF89 RID: 44937 RVA: 0x0041778F File Offset: 0x0041598F
+	// Token: 0x0600AFC2 RID: 44994 RVA: 0x00419F6F File Offset: 0x0041816F
 	public virtual bool IsObstructed(float physicsRadius = 1f)
 	{
 		return Physics.CheckSphere(this.Position, physicsRadius, 2261000);
 	}
 
-	// Token: 0x0600AF8A RID: 44938 RVA: 0x004177A8 File Offset: 0x004159A8
+	// Token: 0x0600AFC3 RID: 44995 RVA: 0x00419F88 File Offset: 0x00418188
 	public static void SnapToGround(vp_Placement p, float radius, float snapDistance)
 	{
 		if (snapDistance == 0f)
@@ -44,9 +44,9 @@ public class vp_Placement
 		}
 	}
 
-	// Token: 0x040082D6 RID: 33494
+	// Token: 0x040082FA RID: 33530
 	public Vector3 Position = Vector3.zero;
 
-	// Token: 0x040082D7 RID: 33495
+	// Token: 0x040082FB RID: 33531
 	public Quaternion Rotation = Quaternion.identity;
 }

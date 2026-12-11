@@ -1,31 +1,31 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F2F RID: 3887
+// Token: 0x02000F31 RID: 3889
 [Preserve]
 public class XUiC_Creative2Stack : XUiC_ItemStack
 {
-	// Token: 0x06007944 RID: 31044 RVA: 0x002DF779 File Offset: 0x002DD979
+	// Token: 0x06007969 RID: 31081 RVA: 0x002E0E6D File Offset: 0x002DF06D
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void setItemStack(ItemStack _stack)
 	{
 		this.itemStack = _stack;
 	}
 
-	// Token: 0x06007945 RID: 31045 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600796A RID: 31082 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void HandleDropOne()
 	{
 	}
 
-	// Token: 0x06007946 RID: 31046 RVA: 0x002DF782 File Offset: 0x002DD982
+	// Token: 0x0600796B RID: 31083 RVA: 0x002E0E76 File Offset: 0x002DF076
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void HandleClickComplete()
 	{
 		this.lastClicked = false;
 	}
 
-	// Token: 0x06007947 RID: 31047 RVA: 0x002DF78B File Offset: 0x002DD98B
+	// Token: 0x0600796C RID: 31084 RVA: 0x002E0E7F File Offset: 0x002DF07F
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void SwapItem()
 	{

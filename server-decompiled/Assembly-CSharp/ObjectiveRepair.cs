@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x020009BC RID: 2492
+// Token: 0x020009BD RID: 2493
 [Preserve]
 public class ObjectiveRepair : BaseObjective
 {
-	// Token: 0x170007E4 RID: 2020
-	// (get) Token: 0x060048DD RID: 18653 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170007E3 RID: 2019
+	// (get) Token: 0x060048FC RID: 18684 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override BaseObjective.ObjectiveValueTypes ObjectiveValueType
 	{
 		get
@@ -16,7 +16,7 @@ public class ObjectiveRepair : BaseObjective
 		}
 	}
 
-	// Token: 0x060048DE RID: 18654 RVA: 0x001CA3E0 File Offset: 0x001C85E0
+	// Token: 0x060048FD RID: 18685 RVA: 0x001CAE08 File Offset: 0x001C9008
 	public override void SetupObjective()
 	{
 		this.keyword = Localization.Get("ObjectiveRepair_keyword", false, null);
@@ -25,26 +25,26 @@ public class ObjectiveRepair : BaseObjective
 		this.repairCount = Convert.ToInt32(this.Value);
 	}
 
-	// Token: 0x060048DF RID: 18655 RVA: 0x001CA434 File Offset: 0x001C8634
+	// Token: 0x060048FE RID: 18686 RVA: 0x001CAE5C File Offset: 0x001C905C
 	public override void SetupDisplay()
 	{
 		base.Description = string.Format(this.keyword, this.expectedItemClass.GetLocalizedItemName());
 		this.StatusText = string.Format("{0}/{1}", base.CurrentValue, this.repairCount);
 	}
 
-	// Token: 0x060048E0 RID: 18656 RVA: 0x001CA483 File Offset: 0x001C8683
+	// Token: 0x060048FF RID: 18687 RVA: 0x001CAEAB File Offset: 0x001C90AB
 	public override void AddHooks()
 	{
 		QuestEventManager.Current.RepairItem += this.Current_RepairItem;
 	}
 
-	// Token: 0x060048E1 RID: 18657 RVA: 0x001CA49B File Offset: 0x001C869B
+	// Token: 0x06004900 RID: 18688 RVA: 0x001CAEC3 File Offset: 0x001C90C3
 	public override void RemoveHooks()
 	{
 		QuestEventManager.Current.RepairItem -= this.Current_RepairItem;
 	}
 
-	// Token: 0x060048E2 RID: 18658 RVA: 0x001CA4B4 File Offset: 0x001C86B4
+	// Token: 0x06004901 RID: 18689 RVA: 0x001CAEDC File Offset: 0x001C90DC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Current_RepairItem(ItemValue itemValue)
 	{
@@ -60,7 +60,7 @@ public class ObjectiveRepair : BaseObjective
 		}
 	}
 
-	// Token: 0x060048E3 RID: 18659 RVA: 0x001CA501 File Offset: 0x001C8701
+	// Token: 0x06004902 RID: 18690 RVA: 0x001CAF29 File Offset: 0x001C9129
 	public override void Refresh()
 	{
 		if (base.Complete)
@@ -74,7 +74,7 @@ public class ObjectiveRepair : BaseObjective
 		}
 	}
 
-	// Token: 0x060048E4 RID: 18660 RVA: 0x001CA53C File Offset: 0x001C873C
+	// Token: 0x06004903 RID: 18691 RVA: 0x001CAF64 File Offset: 0x001C9164
 	public override BaseObjective Clone()
 	{
 		ObjectiveRepair objectiveRepair = new ObjectiveRepair();
@@ -82,7 +82,7 @@ public class ObjectiveRepair : BaseObjective
 		return objectiveRepair;
 	}
 
-	// Token: 0x060048E5 RID: 18661 RVA: 0x001CA557 File Offset: 0x001C8757
+	// Token: 0x06004904 RID: 18692 RVA: 0x001CAF7F File Offset: 0x001C917F
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void InternalToParametersDictionary(ref Dictionary<string, object> parameters)
 	{
@@ -90,15 +90,15 @@ public class ObjectiveRepair : BaseObjective
 		parameters.Add("count", this.repairCount);
 	}
 
-	// Token: 0x04003A3A RID: 14906
+	// Token: 0x04003A4C RID: 14924
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemValue expectedItem = ItemValue.None;
 
-	// Token: 0x04003A3B RID: 14907
+	// Token: 0x04003A4D RID: 14925
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemClass expectedItemClass;
 
-	// Token: 0x04003A3C RID: 14908
+	// Token: 0x04003A4E RID: 14926
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int repairCount;
 }

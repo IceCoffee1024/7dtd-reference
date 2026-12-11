@@ -2,18 +2,18 @@
 using Challenges;
 using UnityEngine.Scripting;
 
-// Token: 0x02001012 RID: 4114
+// Token: 0x02001014 RID: 4116
 [Preserve]
 public class XUiC_QuestTrackerObjectiveEntry : XUiController
 {
-	// Token: 0x17000F38 RID: 3896
-	// (get) Token: 0x0600813A RID: 33082 RVA: 0x0031182D File Offset: 0x0030FA2D
-	// (set) Token: 0x0600813B RID: 33083 RVA: 0x00311835 File Offset: 0x0030FA35
+	// Token: 0x17000F3B RID: 3899
+	// (get) Token: 0x06008160 RID: 33120 RVA: 0x00313099 File Offset: 0x00311299
+	// (set) Token: 0x06008161 RID: 33121 RVA: 0x003130A1 File Offset: 0x003112A1
 	public XUiC_QuestTrackerObjectiveList Owner { get; set; }
 
-	// Token: 0x17000F39 RID: 3897
-	// (get) Token: 0x0600813C RID: 33084 RVA: 0x0031183E File Offset: 0x0030FA3E
-	// (set) Token: 0x0600813D RID: 33085 RVA: 0x00311848 File Offset: 0x0030FA48
+	// Token: 0x17000F3C RID: 3900
+	// (get) Token: 0x06008162 RID: 33122 RVA: 0x003130AA File Offset: 0x003112AA
+	// (set) Token: 0x06008163 RID: 33123 RVA: 0x003130B4 File Offset: 0x003112B4
 	public BaseObjective QuestObjective
 	{
 		get
@@ -38,9 +38,9 @@ public class XUiC_QuestTrackerObjectiveEntry : XUiController
 		}
 	}
 
-	// Token: 0x17000F3A RID: 3898
-	// (get) Token: 0x0600813E RID: 33086 RVA: 0x003118CD File Offset: 0x0030FACD
-	// (set) Token: 0x0600813F RID: 33087 RVA: 0x003118D8 File Offset: 0x0030FAD8
+	// Token: 0x17000F3D RID: 3901
+	// (get) Token: 0x06008164 RID: 33124 RVA: 0x00313139 File Offset: 0x00311339
+	// (set) Token: 0x06008165 RID: 33125 RVA: 0x00313144 File Offset: 0x00311344
 	public BaseChallengeObjective ChallengeObjective
 	{
 		get
@@ -65,15 +65,15 @@ public class XUiC_QuestTrackerObjectiveEntry : XUiController
 		}
 	}
 
-	// Token: 0x06008140 RID: 33088 RVA: 0x0008B76F File Offset: 0x0008996F
+	// Token: 0x06008166 RID: 33126 RVA: 0x0008B883 File Offset: 0x00089A83
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Objective_ValueChanged()
 	{
 		base.RefreshBindings();
 	}
 
-	// Token: 0x17000F3B RID: 3899
-	// (get) Token: 0x06008141 RID: 33089 RVA: 0x00311945 File Offset: 0x0030FB45
+	// Token: 0x17000F3E RID: 3902
+	// (get) Token: 0x06008167 RID: 33127 RVA: 0x003131B1 File Offset: 0x003113B1
 	public static string OptionalKeyword
 	{
 		get
@@ -86,7 +86,7 @@ public class XUiC_QuestTrackerObjectiveEntry : XUiController
 		}
 	}
 
-	// Token: 0x06008142 RID: 33090 RVA: 0x00311970 File Offset: 0x0030FB70
+	// Token: 0x06008168 RID: 33128 RVA: 0x003131DC File Offset: 0x003113DC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -283,7 +283,7 @@ public class XUiC_QuestTrackerObjectiveEntry : XUiController
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x06008143 RID: 33091 RVA: 0x00311E56 File Offset: 0x00310056
+	// Token: 0x06008169 RID: 33129 RVA: 0x003136C2 File Offset: 0x003118C2
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public void ClearObjective()
 	{
@@ -291,7 +291,7 @@ public class XUiC_QuestTrackerObjectiveEntry : XUiController
 		this.ChallengeObjective = null;
 	}
 
-	// Token: 0x06008144 RID: 33092 RVA: 0x00311E66 File Offset: 0x00310066
+	// Token: 0x0600816A RID: 33130 RVA: 0x003136D2 File Offset: 0x003118D2
 	public override void Update(float _dt)
 	{
 		if (this.questObjective != null && this.questObjective.UpdateUI)
@@ -302,23 +302,23 @@ public class XUiC_QuestTrackerObjectiveEntry : XUiController
 		base.Update(_dt);
 	}
 
-	// Token: 0x04005FE4 RID: 24548
+	// Token: 0x04005FF9 RID: 24569
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BaseObjective questObjective;
 
-	// Token: 0x04005FE5 RID: 24549
+	// Token: 0x04005FFA RID: 24570
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BaseChallengeObjective challengeObjective;
 
-	// Token: 0x04005FE6 RID: 24550
+	// Token: 0x04005FFB RID: 24571
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isBool;
 
-	// Token: 0x04005FE7 RID: 24551
+	// Token: 0x04005FFC RID: 24572
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string optionalKeyword = "";
 
-	// Token: 0x04005FE9 RID: 24553
+	// Token: 0x04005FFE RID: 24574
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<string> objectiveOptionalFormatter = new CachedStringFormatter<string>((string _s) => "(" + _s + ") ");
 }

@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000845 RID: 2117
+// Token: 0x02000846 RID: 2118
 [Preserve]
 public class NetPackageQuestGotoPoint : NetPackage
 {
-	// Token: 0x06003DA9 RID: 15785 RVA: 0x0018858C File Offset: 0x0018678C
+	// Token: 0x06003DC8 RID: 15816 RVA: 0x00188E38 File Offset: 0x00187038
 	public NetPackageQuestGotoPoint Setup(int _traderId, int _playerId, FastTags<TagGroup.Global> _questTags, int _questCode, NetPackageQuestGotoPoint.QuestGotoTypes _gotoType, byte _difficulty, int posX = 0, int posZ = -1, float sizeX = 0f, float sizeY = 0f, float sizeZ = 0f, float offset = -1f, BiomeFilterTypes _biomeFilterType = BiomeFilterTypes.SameBiome, string _biomeFilter = "")
 	{
 		this.traderId = _traderId;
@@ -22,7 +22,7 @@ public class NetPackageQuestGotoPoint : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003DAA RID: 15786 RVA: 0x001885FC File Offset: 0x001867FC
+	// Token: 0x06003DC9 RID: 15817 RVA: 0x00188EA8 File Offset: 0x001870A8
 	public override void read(PooledBinaryReader _br)
 	{
 		this.playerId = _br.ReadInt32();
@@ -36,7 +36,7 @@ public class NetPackageQuestGotoPoint : NetPackage
 		this.biomeFilter = _br.ReadString();
 	}
 
-	// Token: 0x06003DAB RID: 15787 RVA: 0x00188688 File Offset: 0x00186888
+	// Token: 0x06003DCA RID: 15818 RVA: 0x00188F34 File Offset: 0x00187134
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -52,7 +52,7 @@ public class NetPackageQuestGotoPoint : NetPackage
 		_bw.Write(this.biomeFilter);
 	}
 
-	// Token: 0x06003DAC RID: 15788 RVA: 0x00188730 File Offset: 0x00186930
+	// Token: 0x06003DCB RID: 15819 RVA: 0x00188FDC File Offset: 0x001871DC
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -112,53 +112,53 @@ public class NetPackageQuestGotoPoint : NetPackage
 		}
 	}
 
-	// Token: 0x0400321C RID: 12828
+	// Token: 0x0400322E RID: 12846
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int traderId;
 
-	// Token: 0x0400321D RID: 12829
+	// Token: 0x0400322F RID: 12847
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int playerId;
 
-	// Token: 0x0400321E RID: 12830
+	// Token: 0x04003230 RID: 12848
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int questCode;
 
-	// Token: 0x0400321F RID: 12831
+	// Token: 0x04003231 RID: 12849
 	[PublicizedFrom(EAccessModifier.Private)]
 	public FastTags<TagGroup.Global> questTags;
 
-	// Token: 0x04003220 RID: 12832
+	// Token: 0x04003232 RID: 12850
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector2 position;
 
-	// Token: 0x04003221 RID: 12833
+	// Token: 0x04003233 RID: 12851
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 size;
 
-	// Token: 0x04003222 RID: 12834
+	// Token: 0x04003234 RID: 12852
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte difficulty;
 
-	// Token: 0x04003223 RID: 12835
+	// Token: 0x04003235 RID: 12853
 	public NetPackageQuestGotoPoint.QuestGotoTypes GotoType;
 
-	// Token: 0x04003224 RID: 12836
+	// Token: 0x04003236 RID: 12854
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BiomeFilterTypes biomeFilterType = BiomeFilterTypes.SameBiome;
 
-	// Token: 0x04003225 RID: 12837
+	// Token: 0x04003237 RID: 12855
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string biomeFilter;
 
-	// Token: 0x02000846 RID: 2118
+	// Token: 0x02000847 RID: 2119
 	public enum QuestGotoTypes
 	{
-		// Token: 0x04003227 RID: 12839
+		// Token: 0x04003239 RID: 12857
 		Trader,
-		// Token: 0x04003228 RID: 12840
+		// Token: 0x0400323A RID: 12858
 		Closest,
-		// Token: 0x04003229 RID: 12841
+		// Token: 0x0400323B RID: 12859
 		RandomPOI
 	}
 }

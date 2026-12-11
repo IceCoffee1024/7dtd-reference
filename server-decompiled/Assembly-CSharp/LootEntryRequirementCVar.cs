@@ -3,11 +3,11 @@ using System.Globalization;
 using System.Xml.Linq;
 using UnityEngine.Scripting;
 
-// Token: 0x0200062F RID: 1583
+// Token: 0x0200062E RID: 1582
 [Preserve]
 public class LootEntryRequirementCVar : BaseOperationLootEntryRequirement
 {
-	// Token: 0x06003364 RID: 13156 RVA: 0x0014DA16 File Offset: 0x0014BC16
+	// Token: 0x0600337B RID: 13179 RVA: 0x0014DFDA File Offset: 0x0014C1DA
 	public override void Init(XElement e)
 	{
 		base.Init(e);
@@ -15,7 +15,7 @@ public class LootEntryRequirementCVar : BaseOperationLootEntryRequirement
 		e.ParseAttribute("value", ref this.valueText);
 	}
 
-	// Token: 0x06003365 RID: 13157 RVA: 0x0014DA4D File Offset: 0x0014BC4D
+	// Token: 0x0600337C RID: 13180 RVA: 0x0014E011 File Offset: 0x0014C211
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override float LeftSide(EntityPlayer player)
 	{
@@ -26,18 +26,18 @@ public class LootEntryRequirementCVar : BaseOperationLootEntryRequirement
 		return 0f;
 	}
 
-	// Token: 0x06003366 RID: 13158 RVA: 0x0014DA6F File Offset: 0x0014BC6F
+	// Token: 0x0600337D RID: 13181 RVA: 0x0014E033 File Offset: 0x0014C233
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override float RightSide(EntityPlayer player)
 	{
 		return StringParsers.ParseFloat(this.valueText, 0, -1, NumberStyles.Any);
 	}
 
-	// Token: 0x040028ED RID: 10477
+	// Token: 0x040028F6 RID: 10486
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string cvar;
 
-	// Token: 0x040028EE RID: 10478
+	// Token: 0x040028F7 RID: 10487
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string valueText;
 }

@@ -1,16 +1,16 @@
 ﻿using System;
 
-// Token: 0x02000A25 RID: 2597
+// Token: 0x02000A27 RID: 2599
 public enum SaveDataLimitType
 {
-	// Token: 0x04003C41 RID: 15425
+	// Token: 0x04003C54 RID: 15444
 	Unlimited,
-	// Token: 0x04003C42 RID: 15426
+	// Token: 0x04003C55 RID: 15445
 	Short,
-	// Token: 0x04003C43 RID: 15427
+	// Token: 0x04003C56 RID: 15446
 	Medium,
-	// Token: 0x04003C44 RID: 15428
+	// Token: 0x04003C57 RID: 15447
 	Long,
-	// Token: 0x04003C45 RID: 15429
+	// Token: 0x04003C58 RID: 15448
 	VeryLong
 }

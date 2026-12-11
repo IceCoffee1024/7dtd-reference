@@ -2,13 +2,13 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x020015DC RID: 5596
+// Token: 0x020015E1 RID: 5601
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(CapsuleCollider))]
 [RequireComponent(typeof(AudioSource))]
 public class vp_Shell : MonoBehaviour
 {
-	// Token: 0x0600AE83 RID: 44675 RVA: 0x00411C5C File Offset: 0x0040FE5C
+	// Token: 0x0600AEBC RID: 44732 RVA: 0x0041443C File Offset: 0x0041263C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Awake()
 	{
@@ -19,7 +19,7 @@ public class vp_Shell : MonoBehaviour
 		base.GetComponent<AudioSource>().dopplerLevel = 0f;
 	}
 
-	// Token: 0x0600AE84 RID: 44676 RVA: 0x00411CAC File Offset: 0x0040FEAC
+	// Token: 0x0600AEBD RID: 44733 RVA: 0x0041448C File Offset: 0x0041268C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnEnable()
 	{
@@ -33,7 +33,7 @@ public class vp_Shell : MonoBehaviour
 		base.GetComponent<Collider>().enabled = true;
 	}
 
-	// Token: 0x0600AE85 RID: 44677 RVA: 0x00411D34 File Offset: 0x0040FF34
+	// Token: 0x0600AEBE RID: 44734 RVA: 0x00414514 File Offset: 0x00412714
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -58,7 +58,7 @@ public class vp_Shell : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AE86 RID: 44678 RVA: 0x00411DC8 File Offset: 0x0040FFC8
+	// Token: 0x0600AEBF RID: 44735 RVA: 0x004145A8 File Offset: 0x004127A8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnCollisionEnter(Collision collision)
 	{
@@ -86,7 +86,7 @@ public class vp_Shell : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AE87 RID: 44679 RVA: 0x00411EC4 File Offset: 0x004100C4
+	// Token: 0x0600AEC0 RID: 44736 RVA: 0x004146A4 File Offset: 0x004128A4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void DecideRestAngle()
 	{
@@ -103,60 +103,60 @@ public class vp_Shell : MonoBehaviour
 		this.m_RestAngleFunc = new vp_Shell.RestAngleFunc(this.TippedOver);
 	}
 
-	// Token: 0x0600AE88 RID: 44680 RVA: 0x00411F5C File Offset: 0x0041015C
+	// Token: 0x0600AEC1 RID: 44737 RVA: 0x0041473C File Offset: 0x0041293C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void UpRight()
 	{
 		this.m_Transform.rotation = Quaternion.Lerp(this.m_Transform.rotation, Quaternion.Euler(-90f, this.m_Transform.rotation.y, this.m_Transform.rotation.z), Time.time * (Time.deltaTime * 60f * 0.05f));
 	}
 
-	// Token: 0x0600AE89 RID: 44681 RVA: 0x00411FC8 File Offset: 0x004101C8
+	// Token: 0x0600AEC2 RID: 44738 RVA: 0x004147A8 File Offset: 0x004129A8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void TippedOver()
 	{
 		this.m_Transform.localRotation = Quaternion.Lerp(this.m_Transform.localRotation, Quaternion.Euler(0f, this.m_Transform.localEulerAngles.y, this.m_Transform.localEulerAngles.z), Time.time * (Time.deltaTime * 60f * 0.005f));
 	}
 
-	// Token: 0x040081BC RID: 33212
+	// Token: 0x040081E0 RID: 33248
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Transform m_Transform;
 
-	// Token: 0x040081BD RID: 33213
+	// Token: 0x040081E1 RID: 33249
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Rigidbody m_Rigidbody;
 
-	// Token: 0x040081BE RID: 33214
+	// Token: 0x040081E2 RID: 33250
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public AudioSource m_Audio;
 
-	// Token: 0x040081BF RID: 33215
+	// Token: 0x040081E3 RID: 33251
 	public float LifeTime = 10f;
 
-	// Token: 0x040081C0 RID: 33216
+	// Token: 0x040081E4 RID: 33252
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public float m_RemoveTime;
 
-	// Token: 0x040081C1 RID: 33217
+	// Token: 0x040081E5 RID: 33253
 	public float m_Persistence = 1f;
 
-	// Token: 0x040081C2 RID: 33218
+	// Token: 0x040081E6 RID: 33254
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_Shell.RestAngleFunc m_RestAngleFunc;
 
-	// Token: 0x040081C3 RID: 33219
+	// Token: 0x040081E7 RID: 33255
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public float m_RestTime;
 
-	// Token: 0x040081C4 RID: 33220
+	// Token: 0x040081E8 RID: 33256
 	public List<AudioClip> m_BounceSounds = new List<AudioClip>();
 
-	// Token: 0x020015DD RID: 5597
-	// (Invoke) Token: 0x0600AE8C RID: 44684
+	// Token: 0x020015E2 RID: 5602
+	// (Invoke) Token: 0x0600AEC5 RID: 44741
 	public delegate void RestAngleFunc();
 }

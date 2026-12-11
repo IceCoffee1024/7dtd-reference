@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x020003B7 RID: 951
+// Token: 0x020003B6 RID: 950
 public class LoosePool<T> where T : new()
 {
-	// Token: 0x06001C59 RID: 7257 RVA: 0x000A84E0 File Offset: 0x000A66E0
+	// Token: 0x06001C63 RID: 7267 RVA: 0x000A85F4 File Offset: 0x000A67F4
 	public LoosePool()
 	{
 		this.pools = new List<T[]>[this.poolElements.Length];
@@ -15,7 +15,7 @@ public class LoosePool<T> where T : new()
 		this.poolSize = new int[this.poolElements.Length];
 	}
 
-	// Token: 0x06001C5A RID: 7258 RVA: 0x000A8570 File Offset: 0x000A6770
+	// Token: 0x06001C64 RID: 7268 RVA: 0x000A8684 File Offset: 0x000A6884
 	public T[] Alloc(int _minSize = 0)
 	{
 		List<T[]>[] array = this.pools;
@@ -43,7 +43,7 @@ public class LoosePool<T> where T : new()
 		return array4;
 	}
 
-	// Token: 0x06001C5B RID: 7259 RVA: 0x000A8610 File Offset: 0x000A6810
+	// Token: 0x06001C65 RID: 7269 RVA: 0x000A8724 File Offset: 0x000A6924
 	public void Free(T[] _array)
 	{
 		if (_array == null)
@@ -79,7 +79,7 @@ public class LoosePool<T> where T : new()
 		}
 	}
 
-	// Token: 0x06001C5C RID: 7260 RVA: 0x000A86F4 File Offset: 0x000A68F4
+	// Token: 0x06001C66 RID: 7270 RVA: 0x000A8808 File Offset: 0x000A6A08
 	public void FreeAll()
 	{
 		List<T[]>[] array = this.pools;
@@ -93,7 +93,7 @@ public class LoosePool<T> where T : new()
 		}
 	}
 
-	// Token: 0x06001C5D RID: 7261 RVA: 0x000A8758 File Offset: 0x000A6958
+	// Token: 0x06001C67 RID: 7271 RVA: 0x000A886C File Offset: 0x000A6A6C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int sizeToIdx(int _size, bool allowHigher)
 	{
@@ -119,7 +119,7 @@ public class LoosePool<T> where T : new()
 		return num;
 	}
 
-	// Token: 0x06001C5E RID: 7262 RVA: 0x000A87B8 File Offset: 0x000A69B8
+	// Token: 0x06001C68 RID: 7272 RVA: 0x000A88CC File Offset: 0x000A6ACC
 	public int GetCount()
 	{
 		int num = 0;
@@ -133,7 +133,7 @@ public class LoosePool<T> where T : new()
 		return num;
 	}
 
-	// Token: 0x06001C5F RID: 7263 RVA: 0x000A87F8 File Offset: 0x000A69F8
+	// Token: 0x06001C69 RID: 7273 RVA: 0x000A890C File Offset: 0x000A6B0C
 	public int GetTotalItems()
 	{
 		int num = 0;
@@ -144,7 +144,7 @@ public class LoosePool<T> where T : new()
 		return num;
 	}
 
-	// Token: 0x06001C60 RID: 7264 RVA: 0x000A8828 File Offset: 0x000A6A28
+	// Token: 0x06001C6A RID: 7274 RVA: 0x000A893C File Offset: 0x000A6B3C
 	public string GetSize(out int totalBytes)
 	{
 		string text = "";
@@ -162,7 +162,7 @@ public class LoosePool<T> where T : new()
 		return text + "MBytes: " + (totalBytes / 1024 / 1024).ToString();
 	}
 
-	// Token: 0x04001262 RID: 4706
+	// Token: 0x04001265 RID: 4709
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int[] poolElements = new int[]
 	{
@@ -170,7 +170,7 @@ public class LoosePool<T> where T : new()
 		44100, 65536, 131072, 262144, 524288, 1048576, 2116800
 	};
 
-	// Token: 0x04001263 RID: 4707
+	// Token: 0x04001266 RID: 4710
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int[] maxSize = new int[]
 	{
@@ -179,17 +179,17 @@ public class LoosePool<T> where T : new()
 		2, 2
 	};
 
-	// Token: 0x04001264 RID: 4708
+	// Token: 0x04001267 RID: 4711
 	public bool EnforceMaxSize;
 
-	// Token: 0x04001265 RID: 4709
+	// Token: 0x04001268 RID: 4712
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<T[]>[] pools;
 
-	// Token: 0x04001266 RID: 4710
+	// Token: 0x04001269 RID: 4713
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int[] poolSize;
 
-	// Token: 0x04001267 RID: 4711
+	// Token: 0x0400126A RID: 4714
 	public bool AllowHigherPool = true;
 }

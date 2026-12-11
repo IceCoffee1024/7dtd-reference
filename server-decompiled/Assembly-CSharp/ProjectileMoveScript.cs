@@ -4,10 +4,10 @@ using System.Runtime.CompilerServices;
 using AssetManagement;
 using UnityEngine;
 
-// Token: 0x0200060D RID: 1549
+// Token: 0x0200060C RID: 1548
 public class ProjectileMoveScript : MonoBehaviour
 {
-	// Token: 0x06003282 RID: 12930 RVA: 0x001476B6 File Offset: 0x001458B6
+	// Token: 0x06003297 RID: 12951 RVA: 0x00147C16 File Offset: 0x00145E16
 	[PublicizedFrom(EAccessModifier.Private)]
 	static ProjectileMoveScript()
 	{
@@ -15,13 +15,13 @@ public class ProjectileMoveScript : MonoBehaviour
 		ProjectileMoveScript.OnWorldChanged(GameManager.Instance.World);
 	}
 
-	// Token: 0x06003283 RID: 12931 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06003298 RID: 12952 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Awake()
 	{
 	}
 
-	// Token: 0x06003284 RID: 12932 RVA: 0x001476E0 File Offset: 0x001458E0
+	// Token: 0x06003299 RID: 12953 RVA: 0x00147C40 File Offset: 0x00145E40
 	public void Fire(Vector3 _idealStartPos, Vector3 _dirOrPos, Entity _firingEntity, int _hmOverride = 0, float _radius = 0f, bool _isBallistic = false)
 	{
 		Transform transform = base.transform;
@@ -86,7 +86,7 @@ public class ProjectileMoveScript : MonoBehaviour
 		this.SetState(ProjectileMoveScript.State.Active);
 	}
 
-	// Token: 0x06003285 RID: 12933 RVA: 0x00147994 File Offset: 0x00145B94
+	// Token: 0x0600329A RID: 12954 RVA: 0x00147EF4 File Offset: 0x001460F4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetState(ProjectileMoveScript.State _state)
 	{
@@ -108,7 +108,7 @@ public class ProjectileMoveScript : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06003286 RID: 12934 RVA: 0x001479FC File Offset: 0x00145BFC
+	// Token: 0x0600329B RID: 12955 RVA: 0x00147F5C File Offset: 0x0014615C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void OnWorldChanged(World _world)
 	{
@@ -127,7 +127,7 @@ public class ProjectileMoveScript : MonoBehaviour
 		ProjectileMoveScript.s_lastWorld = _world;
 	}
 
-	// Token: 0x06003287 RID: 12935 RVA: 0x00147A4C File Offset: 0x00145C4C
+	// Token: 0x0600329C RID: 12956 RVA: 0x00147FAC File Offset: 0x001461AC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void FixedUpdate()
 	{
@@ -194,7 +194,7 @@ public class ProjectileMoveScript : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06003288 RID: 12936 RVA: 0x00147C98 File Offset: 0x00145E98
+	// Token: 0x0600329D RID: 12957 RVA: 0x001481F8 File Offset: 0x001463F8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DoRevive()
 	{
@@ -238,7 +238,7 @@ public class ProjectileMoveScript : MonoBehaviour
 		this.SetState(ProjectileMoveScript.State.Active);
 	}
 
-	// Token: 0x06003289 RID: 12937 RVA: 0x00147D9C File Offset: 0x00145F9C
+	// Token: 0x0600329E RID: 12958 RVA: 0x001482FC File Offset: 0x001464FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void checkCollision()
 	{
@@ -413,7 +413,7 @@ public class ProjectileMoveScript : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600328A RID: 12938 RVA: 0x0014855C File Offset: 0x0014675C
+	// Token: 0x0600329F RID: 12959 RVA: 0x00148ABC File Offset: 0x00146CBC
 	public static void OnEntityUnloaded(Entity _entity, EnumRemoveEntityReason _reason)
 	{
 		ProjectileMoveScript.<>c__DisplayClass40_0 CS$<>8__locals1;
@@ -425,7 +425,7 @@ public class ProjectileMoveScript : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600328B RID: 12939 RVA: 0x001485C8 File Offset: 0x001467C8
+	// Token: 0x060032A0 RID: 12960 RVA: 0x00148B28 File Offset: 0x00146D28
 	public void OnUnloaded()
 	{
 		if (this.state == ProjectileMoveScript.State.Sticky)
@@ -437,7 +437,7 @@ public class ProjectileMoveScript : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600328C RID: 12940 RVA: 0x00148630 File Offset: 0x00146830
+	// Token: 0x060032A1 RID: 12961 RVA: 0x00148B90 File Offset: 0x00146D90
 	public void OnDestroy()
 	{
 		this.assetHandle.Release();
@@ -460,7 +460,7 @@ public class ProjectileMoveScript : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600328D RID: 12941 RVA: 0x00148724 File Offset: 0x00146924
+	// Token: 0x060032A2 RID: 12962 RVA: 0x00148C84 File Offset: 0x00146E84
 	public bool TryCollect(EntityPlayerLocal _player)
 	{
 		if (!this.itemProjectile.IsSticky)
@@ -478,14 +478,14 @@ public class ProjectileMoveScript : MonoBehaviour
 		return false;
 	}
 
-	// Token: 0x0600328E RID: 12942 RVA: 0x0014879E File Offset: 0x0014699E
+	// Token: 0x060032A3 RID: 12963 RVA: 0x00148CFE File Offset: 0x00146EFE
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public List<string> getBuffActions()
 	{
 		return this.itemActionProjectile.BuffActions;
 	}
 
-	// Token: 0x06003290 RID: 12944 RVA: 0x001487C8 File Offset: 0x001469C8
+	// Token: 0x060032A5 RID: 12965 RVA: 0x00148D28 File Offset: 0x00146F28
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static void <OnEntityUnloaded>g__Search|40_0(Transform parent, ref ProjectileMoveScript.<>c__DisplayClass40_0 A_1)
@@ -501,153 +501,153 @@ public class ProjectileMoveScript : MonoBehaviour
 		}
 	}
 
-	// Token: 0x040027CC RID: 10188
+	// Token: 0x040027D4 RID: 10196
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float ReviveSpread = 0.4f;
 
-	// Token: 0x040027CD RID: 10189
+	// Token: 0x040027D5 RID: 10197
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float ReviveVelocity = 0.9f;
 
-	// Token: 0x040027CE RID: 10190
+	// Token: 0x040027D6 RID: 10198
 	public const int InvalidID = -1;
 
-	// Token: 0x040027CF RID: 10191
+	// Token: 0x040027D7 RID: 10199
 	public static World s_lastWorld;
 
-	// Token: 0x040027D0 RID: 10192
+	// Token: 0x040027D8 RID: 10200
 	public int ProjectileID = -1;
 
-	// Token: 0x040027D1 RID: 10193
+	// Token: 0x040027D9 RID: 10201
 	public int ProjectileOwnerID;
 
-	// Token: 0x040027D2 RID: 10194
+	// Token: 0x040027DA RID: 10202
 	public ItemActionProjectile itemActionProjectile;
 
-	// Token: 0x040027D3 RID: 10195
+	// Token: 0x040027DB RID: 10203
 	public ItemClass itemProjectile;
 
-	// Token: 0x040027D4 RID: 10196
+	// Token: 0x040027DC RID: 10204
 	public ItemValue itemValueProjectile;
 
-	// Token: 0x040027D5 RID: 10197
+	// Token: 0x040027DD RID: 10205
 	public ItemValue itemValueLauncher;
 
-	// Token: 0x040027D6 RID: 10198
+	// Token: 0x040027DE RID: 10206
 	public ItemActionLauncher.ItemActionDataLauncher actionData;
 
-	// Token: 0x040027D7 RID: 10199
+	// Token: 0x040027DF RID: 10207
 	public InstanceHandle<GameObject> assetHandle;
 
-	// Token: 0x040027D8 RID: 10200
-	public Vector3 FinalPosition;
-
-	// Token: 0x040027D9 RID: 10201
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public Vector3 flyDirection;
-
-	// Token: 0x040027DA RID: 10202
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public Vector3 idealPosition;
-
-	// Token: 0x040027DB RID: 10203
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public Vector3 velocity;
-
-	// Token: 0x040027DC RID: 10204
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public ProjectileMoveScript.State state;
-
-	// Token: 0x040027DD RID: 10205
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float stateTime;
-
-	// Token: 0x040027DE RID: 10206
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public Entity firingEntity;
-
-	// Token: 0x040027DF RID: 10207
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public Vector3 previousPosition;
-
 	// Token: 0x040027E0 RID: 10208
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float gravity;
+	public Vector3 FinalPosition;
 
 	// Token: 0x040027E1 RID: 10209
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public bool isOnIdealPos;
+	public Vector3 flyDirection;
 
 	// Token: 0x040027E2 RID: 10210
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public int hitMask;
+	public Vector3 idealPosition;
 
 	// Token: 0x040027E3 RID: 10211
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Vector3 velocity;
+
+	// Token: 0x040027E4 RID: 10212
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public ProjectileMoveScript.State state;
+
+	// Token: 0x040027E5 RID: 10213
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public float stateTime;
+
+	// Token: 0x040027E6 RID: 10214
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Entity firingEntity;
+
+	// Token: 0x040027E7 RID: 10215
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Vector3 previousPosition;
+
+	// Token: 0x040027E8 RID: 10216
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public float gravity;
+
+	// Token: 0x040027E9 RID: 10217
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public bool isOnIdealPos;
+
+	// Token: 0x040027EA RID: 10218
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public int hitMask;
+
+	// Token: 0x040027EB RID: 10219
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float radius;
 
-	// Token: 0x040027E4 RID: 10212
+	// Token: 0x040027EC RID: 10220
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float collisionStartBack;
 
-	// Token: 0x040027E5 RID: 10213
+	// Token: 0x040027ED RID: 10221
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool explosionDisabled;
 
-	// Token: 0x040027E6 RID: 10214
+	// Token: 0x040027EE RID: 10222
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public CollisionParticleController waterCollisionParticles = new CollisionParticleController();
 
-	// Token: 0x040027E7 RID: 10215
+	// Token: 0x040027EF RID: 10223
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float? stickyRoll;
 
-	// Token: 0x040027E8 RID: 10216
+	// Token: 0x040027F0 RID: 10224
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Ray? stickyRay;
 
-	// Token: 0x040027E9 RID: 10217
+	// Token: 0x040027F1 RID: 10225
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float stickyRayDistance;
 
-	// Token: 0x040027EA RID: 10218
+	// Token: 0x040027F2 RID: 10226
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool stickyForceRevive;
 
-	// Token: 0x0200060E RID: 1550
+	// Token: 0x0200060D RID: 1549
 	public enum State
 	{
-		// Token: 0x040027EC RID: 10220
+		// Token: 0x040027F4 RID: 10228
 		Idle,
-		// Token: 0x040027ED RID: 10221
+		// Token: 0x040027F5 RID: 10229
 		Active,
-		// Token: 0x040027EE RID: 10222
+		// Token: 0x040027F6 RID: 10230
 		Sticky,
-		// Token: 0x040027EF RID: 10223
+		// Token: 0x040027F7 RID: 10231
 		StickyDestroyed,
-		// Token: 0x040027F0 RID: 10224
+		// Token: 0x040027F8 RID: 10232
 		Dead,
-		// Token: 0x040027F1 RID: 10225
+		// Token: 0x040027F9 RID: 10233
 		Destroyed
 	}
 }

@@ -1,10 +1,10 @@
 ﻿using System;
 using Unity.Collections;
 
-// Token: 0x02000D00 RID: 3328
+// Token: 0x02000D01 RID: 3329
 public struct WaterStats
 {
-	// Token: 0x06006541 RID: 25921 RVA: 0x0027D31C File Offset: 0x0027B51C
+	// Token: 0x06006562 RID: 25954 RVA: 0x0027E694 File Offset: 0x0027C894
 	public static WaterStats Sum(NativeArray<WaterStats> array)
 	{
 		WaterStats waterStats = default(WaterStats);
@@ -15,7 +15,7 @@ public struct WaterStats
 		return waterStats;
 	}
 
-	// Token: 0x06006542 RID: 25922 RVA: 0x0027D354 File Offset: 0x0027B554
+	// Token: 0x06006563 RID: 25955 RVA: 0x0027E6CC File Offset: 0x0027C8CC
 	public static WaterStats operator +(WaterStats a, WaterStats b)
 	{
 		return new WaterStats
@@ -29,7 +29,7 @@ public struct WaterStats
 		};
 	}
 
-	// Token: 0x06006543 RID: 25923 RVA: 0x0027D3E2 File Offset: 0x0027B5E2
+	// Token: 0x06006564 RID: 25956 RVA: 0x0027E75A File Offset: 0x0027C95A
 	public void ResetFrame()
 	{
 		this.NumChunksProcessed = 0;
@@ -40,21 +40,21 @@ public struct WaterStats
 		this.NumVoxelsWokeUp = 0;
 	}
 
-	// Token: 0x04004F09 RID: 20233
+	// Token: 0x04004F1C RID: 20252
 	public int NumChunksProcessed;
 
-	// Token: 0x04004F0A RID: 20234
+	// Token: 0x04004F1D RID: 20253
 	public int NumChunksActive;
 
-	// Token: 0x04004F0B RID: 20235
+	// Token: 0x04004F1E RID: 20254
 	public int NumFlowEvents;
 
-	// Token: 0x04004F0C RID: 20236
+	// Token: 0x04004F1F RID: 20255
 	public int NumVoxelsProcessed;
 
-	// Token: 0x04004F0D RID: 20237
+	// Token: 0x04004F20 RID: 20256
 	public int NumVoxelsPutToSleep;
 
-	// Token: 0x04004F0E RID: 20238
+	// Token: 0x04004F21 RID: 20257
 	public int NumVoxelsWokeUp;
 }

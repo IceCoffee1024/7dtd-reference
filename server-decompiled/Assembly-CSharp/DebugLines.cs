@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x020011BE RID: 4542
+// Token: 0x020011C1 RID: 4545
 public class DebugLines : MonoBehaviour
 {
-	// Token: 0x060090D2 RID: 37074 RVA: 0x003681B6 File Offset: 0x003663B6
+	// Token: 0x060090FB RID: 37115 RVA: 0x00369CC6 File Offset: 0x00367EC6
 	public static DebugLines Create(string _name, Transform _parentT, Color _color1, Color _color2, float _width1, float _width2, float _duration)
 	{
 		DebugLines debugLines = DebugLines.Create(_name, _parentT);
@@ -18,7 +18,7 @@ public class DebugLines : MonoBehaviour
 		return debugLines;
 	}
 
-	// Token: 0x060090D3 RID: 37075 RVA: 0x003681EC File Offset: 0x003663EC
+	// Token: 0x060090FC RID: 37116 RVA: 0x00369CFC File Offset: 0x00367EFC
 	public static DebugLines Create(string _name, Transform _parentT, Vector3 _pos1, Vector3 _pos2, Color _color1, Color _color2, float _width1, float _width2, float _duration)
 	{
 		DebugLines debugLines = DebugLines.Create(_name, _parentT);
@@ -34,7 +34,7 @@ public class DebugLines : MonoBehaviour
 		return debugLines;
 	}
 
-	// Token: 0x060090D4 RID: 37076 RVA: 0x00368258 File Offset: 0x00366458
+	// Token: 0x060090FD RID: 37117 RVA: 0x00369D68 File Offset: 0x00367F68
 	public static DebugLines CreateAttached(string _name, Transform _parentT, Vector3 _pos1, Vector3 _pos2, Color _color1, Color _color2, float _width1, float _width2, float _duration)
 	{
 		DebugLines debugLines = DebugLines.Create(_name, _parentT);
@@ -53,7 +53,7 @@ public class DebugLines : MonoBehaviour
 		return debugLines;
 	}
 
-	// Token: 0x060090D5 RID: 37077 RVA: 0x003682DC File Offset: 0x003664DC
+	// Token: 0x060090FE RID: 37118 RVA: 0x00369DEC File Offset: 0x00367FEC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static DebugLines Create(string _name, Transform _parentT)
 	{
@@ -84,7 +84,7 @@ public class DebugLines : MonoBehaviour
 		return debugLines;
 	}
 
-	// Token: 0x060090D6 RID: 37078 RVA: 0x00368378 File Offset: 0x00366578
+	// Token: 0x060090FF RID: 37119 RVA: 0x00369E88 File Offset: 0x00368088
 	public void AddPoint(Vector3 _pos)
 	{
 		int positionCount = this.line.positionCount;
@@ -97,7 +97,7 @@ public class DebugLines : MonoBehaviour
 		this.line.SetPosition(positionCount, vector);
 	}
 
-	// Token: 0x060090D7 RID: 37079 RVA: 0x003683D4 File Offset: 0x003665D4
+	// Token: 0x06009100 RID: 37120 RVA: 0x00369EE4 File Offset: 0x003680E4
 	public void AddCube(Vector3 _cornerPos1, Vector3 _cornerPos2)
 	{
 		Vector3 vector = _cornerPos1;
@@ -135,7 +135,7 @@ public class DebugLines : MonoBehaviour
 		this.AddPoint(vector);
 	}
 
-	// Token: 0x060090D8 RID: 37080 RVA: 0x0036855A File Offset: 0x0036675A
+	// Token: 0x06009101 RID: 37121 RVA: 0x0036A06A File Offset: 0x0036826A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -146,7 +146,7 @@ public class DebugLines : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060090D9 RID: 37081 RVA: 0x00368586 File Offset: 0x00366786
+	// Token: 0x06009102 RID: 37122 RVA: 0x0036A096 File Offset: 0x00368296
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDestroy()
 	{
@@ -156,30 +156,30 @@ public class DebugLines : MonoBehaviour
 		}
 	}
 
-	// Token: 0x04006B0E RID: 27406
+	// Token: 0x04006B24 RID: 27428
 	public static Vector3 InsideOffsetV = new Vector3(0.05f, 0.05f, 0.05f);
 
-	// Token: 0x04006B0F RID: 27407
+	// Token: 0x04006B25 RID: 27429
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const string cName = "DebugLines";
 
-	// Token: 0x04006B10 RID: 27408
+	// Token: 0x04006B26 RID: 27430
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static Dictionary<string, DebugLines> lines = new Dictionary<string, DebugLines>();
 
-	// Token: 0x04006B11 RID: 27409
+	// Token: 0x04006B27 RID: 27431
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public string keyName;
 
-	// Token: 0x04006B12 RID: 27410
+	// Token: 0x04006B28 RID: 27432
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float duration;
 
-	// Token: 0x04006B13 RID: 27411
+	// Token: 0x04006B29 RID: 27433
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public LineRenderer line;

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace KinematicCharacterController
 {
-	// Token: 0x02001DBF RID: 7615
+	// Token: 0x02001DE5 RID: 7653
 	public class ReadOnlyAttribute : PropertyAttribute
 	{
 	}

@@ -1,14 +1,14 @@
 ﻿using System;
 
-// Token: 0x02000A2C RID: 2604
+// Token: 0x02000A2E RID: 2606
 public enum SaveDataType
 {
-	// Token: 0x04003C5C RID: 15452
+	// Token: 0x04003C6F RID: 15471
 	User,
-	// Token: 0x04003C5D RID: 15453
+	// Token: 0x04003C70 RID: 15472
 	Saves,
-	// Token: 0x04003C5E RID: 15454
+	// Token: 0x04003C71 RID: 15473
 	SavesLocal,
-	// Token: 0x04003C5F RID: 15455
+	// Token: 0x04003C72 RID: 15474
 	GeneratedWorlds
 }

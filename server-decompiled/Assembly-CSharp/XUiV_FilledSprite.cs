@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x0200117C RID: 4476
+// Token: 0x0200117F RID: 4479
 public class XUiV_FilledSprite : XUiV_Sprite
 {
-	// Token: 0x170010D8 RID: 4312
-	// (get) Token: 0x06008DD3 RID: 36307 RVA: 0x0035CA51 File Offset: 0x0035AC51
-	// (set) Token: 0x06008DD4 RID: 36308 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x170010DB RID: 4315
+	// (get) Token: 0x06008DFC RID: 36348 RVA: 0x0035E529 File Offset: 0x0035C729
+	// (set) Token: 0x06008DFD RID: 36349 RVA: 0x000027FC File Offset: 0x000009FC
 	public override UIBasicSprite.Type Type
 	{
 		get
@@ -18,13 +18,13 @@ public class XUiV_FilledSprite : XUiV_Sprite
 		}
 	}
 
-	// Token: 0x06008DD5 RID: 36309 RVA: 0x0035CA59 File Offset: 0x0035AC59
+	// Token: 0x06008DFE RID: 36350 RVA: 0x0035E531 File Offset: 0x0035C731
 	public XUiV_FilledSprite(XUi _xui, string _id)
 		: base(_xui, _id)
 	{
 	}
 
-	// Token: 0x06008DD6 RID: 36310 RVA: 0x0035CA64 File Offset: 0x0035AC64
+	// Token: 0x06008DFF RID: 36351 RVA: 0x0035E53C File Offset: 0x0035C73C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void updateData()
 	{
@@ -145,7 +145,7 @@ public class XUiV_FilledSprite : XUiV_Sprite
 		this.refreshBoxCollider();
 	}
 
-	// Token: 0x06008DD7 RID: 36311 RVA: 0x0035CE14 File Offset: 0x0035B014
+	// Token: 0x06008E00 RID: 36352 RVA: 0x0035E8EC File Offset: 0x0035CAEC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void refreshBoxCollider()
 	{
@@ -198,7 +198,7 @@ public class XUiV_FilledSprite : XUiV_Sprite
 		this.collider.size = new Vector3((float)this.size.x * base.ColliderScale + (float)(2 * base.ColliderPadding.x), (float)this.size.y * base.ColliderScale + (float)(2 * base.ColliderPadding.y), 0f);
 	}
 
-	// Token: 0x06008DD8 RID: 36312 RVA: 0x0035CF64 File Offset: 0x0035B164
+	// Token: 0x06008E01 RID: 36353 RVA: 0x0035EA3C File Offset: 0x0035CC3C
 	public override void SetDefaults(XUiController _parent)
 	{
 		base.SetDefaults(_parent);
@@ -207,11 +207,11 @@ public class XUiV_FilledSprite : XUiV_Sprite
 		base.FillDirection = UIBasicSprite.FillDirection.Horizontal;
 	}
 
-	// Token: 0x0400687A RID: 26746
+	// Token: 0x04006890 RID: 26768
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector2i spriteBorder;
 
-	// Token: 0x0400687B RID: 26747
+	// Token: 0x04006891 RID: 26769
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hideFill;
 }

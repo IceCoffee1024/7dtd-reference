@@ -3,18 +3,18 @@ using UnityEngine.Scripting;
 
 namespace Twitch
 {
-	// Token: 0x020018D2 RID: 6354
+	// Token: 0x020018E2 RID: 6370
 	[Preserve]
 	public class TwitchVoteRequirementHasBuff : BaseTwitchVoteRequirement
 	{
-		// Token: 0x0600C3B7 RID: 50103 RVA: 0x00480FC2 File Offset: 0x0047F1C2
+		// Token: 0x0600C41D RID: 50205 RVA: 0x004840D2 File Offset: 0x004822D2
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void OnInit()
 		{
 			this.BuffList = this.BuffName.Split(',', StringSplitOptions.None);
 		}
 
-		// Token: 0x0600C3B8 RID: 50104 RVA: 0x00480FD8 File Offset: 0x0047F1D8
+		// Token: 0x0600C41E RID: 50206 RVA: 0x004840E8 File Offset: 0x004822E8
 		public override bool CanPerform(EntityPlayer player)
 		{
 			for (int i = 0; i < this.BuffList.Length; i++)
@@ -27,7 +27,7 @@ namespace Twitch
 			return true;
 		}
 
-		// Token: 0x0600C3B9 RID: 50105 RVA: 0x0048100C File Offset: 0x0047F20C
+		// Token: 0x0600C41F RID: 50207 RVA: 0x0048411C File Offset: 0x0048231C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool CheckBuff(EntityPlayer player, string buffName)
 		{
@@ -38,22 +38,22 @@ namespace Twitch
 			return this.Invert;
 		}
 
-		// Token: 0x0600C3BA RID: 50106 RVA: 0x0048102C File Offset: 0x0047F22C
+		// Token: 0x0600C420 RID: 50208 RVA: 0x0048413C File Offset: 0x0048233C
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
 			properties.ParseString(TwitchVoteRequirementHasBuff.PropBuffName, ref this.BuffName);
 		}
 
-		// Token: 0x0400940A RID: 37898
+		// Token: 0x0400946E RID: 37998
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string BuffName = "";
 
-		// Token: 0x0400940B RID: 37899
+		// Token: 0x0400946F RID: 37999
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string[] BuffList;
 
-		// Token: 0x0400940C RID: 37900
+		// Token: 0x04009470 RID: 38000
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropBuffName = "buff_name";
 	}

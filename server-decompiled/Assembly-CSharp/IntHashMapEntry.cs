@@ -1,10 +1,10 @@
 ﻿using System;
 
-// Token: 0x02001454 RID: 5204
+// Token: 0x02001459 RID: 5209
 [PublicizedFrom(EAccessModifier.Internal)]
 public class IntHashMapEntry
 {
-	// Token: 0x0600A305 RID: 41733 RVA: 0x003D2D9E File Offset: 0x003D0F9E
+	// Token: 0x0600A33E RID: 41790 RVA: 0x003D5422 File Offset: 0x003D3622
 	public IntHashMapEntry(int _i1, int _i2, object _obj, IntHashMapEntry _entry)
 	{
 		this.valueEntry = _obj;
@@ -13,19 +13,19 @@ public class IntHashMapEntry
 		this.slotHash = _i1;
 	}
 
-	// Token: 0x0600A306 RID: 41734 RVA: 0x003D2DC3 File Offset: 0x003D0FC3
+	// Token: 0x0600A33F RID: 41791 RVA: 0x003D5447 File Offset: 0x003D3647
 	public int getHash()
 	{
 		return this.hashEntry;
 	}
 
-	// Token: 0x0600A307 RID: 41735 RVA: 0x003D2DCB File Offset: 0x003D0FCB
+	// Token: 0x0600A340 RID: 41792 RVA: 0x003D544F File Offset: 0x003D364F
 	public object getValue()
 	{
 		return this.valueEntry;
 	}
 
-	// Token: 0x0600A308 RID: 41736 RVA: 0x003D2DD4 File Offset: 0x003D0FD4
+	// Token: 0x0600A341 RID: 41793 RVA: 0x003D5458 File Offset: 0x003D3658
 	public bool equals(object _obj)
 	{
 		if (!(_obj is IntHashMapEntry))
@@ -47,13 +47,13 @@ public class IntHashMapEntry
 		return false;
 	}
 
-	// Token: 0x0600A309 RID: 41737 RVA: 0x003D2E23 File Offset: 0x003D1023
+	// Token: 0x0600A342 RID: 41794 RVA: 0x003D54A7 File Offset: 0x003D36A7
 	public int hashCode()
 	{
 		return IntHashMap.getHash(this.hashEntry);
 	}
 
-	// Token: 0x0600A30A RID: 41738 RVA: 0x003D2E30 File Offset: 0x003D1030
+	// Token: 0x0600A343 RID: 41795 RVA: 0x003D54B4 File Offset: 0x003D36B4
 	public string toString()
 	{
 		string text = this.getHash().ToString();
@@ -62,15 +62,15 @@ public class IntHashMapEntry
 		return text + text2 + ((value != null) ? value.ToString() : null);
 	}
 
-	// Token: 0x04007A71 RID: 31345
+	// Token: 0x04007A95 RID: 31381
 	public int hashEntry;
 
-	// Token: 0x04007A72 RID: 31346
+	// Token: 0x04007A96 RID: 31382
 	public object valueEntry;
 
-	// Token: 0x04007A73 RID: 31347
+	// Token: 0x04007A97 RID: 31383
 	public IntHashMapEntry nextEntry;
 
-	// Token: 0x04007A74 RID: 31348
+	// Token: 0x04007A98 RID: 31384
 	public int slotHash;
 }

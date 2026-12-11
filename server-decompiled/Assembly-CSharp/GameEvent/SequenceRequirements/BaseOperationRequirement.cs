@@ -3,19 +3,19 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceRequirements
 {
-	// Token: 0x0200197E RID: 6526
+	// Token: 0x02001990 RID: 6544
 	[Preserve]
 	public class BaseOperationRequirement : BaseRequirement
 	{
-		// Token: 0x0600C915 RID: 51477 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600C985 RID: 51589 RVA: 0x000027FC File Offset: 0x000009FC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void OnInit()
 		{
 		}
 
-		// Token: 0x17001984 RID: 6532
-		// (get) Token: 0x0600C916 RID: 51478 RVA: 0x004985AC File Offset: 0x004967AC
-		// (set) Token: 0x0600C917 RID: 51479 RVA: 0x004985B7 File Offset: 0x004967B7
+		// Token: 0x1700199A RID: 6554
+		// (get) Token: 0x0600C986 RID: 51590 RVA: 0x0049B888 File Offset: 0x00499A88
+		// (set) Token: 0x0600C987 RID: 51591 RVA: 0x0049B893 File Offset: 0x00499A93
 		public bool StringCompareCaseSensitive
 		{
 			[PublicizedFrom(EAccessModifier.Protected)]
@@ -30,7 +30,7 @@ namespace GameEvent.SequenceRequirements
 			}
 		}
 
-		// Token: 0x0600C918 RID: 51480 RVA: 0x004985C8 File Offset: 0x004967C8
+		// Token: 0x0600C988 RID: 51592 RVA: 0x0049B8A4 File Offset: 0x00499AA4
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual bool compare(float valueA, float valueB)
 		{
@@ -65,7 +65,7 @@ namespace GameEvent.SequenceRequirements
 			}
 		}
 
-		// Token: 0x0600C919 RID: 51481 RVA: 0x00498658 File Offset: 0x00496858
+		// Token: 0x0600C989 RID: 51593 RVA: 0x0049B934 File Offset: 0x00499B34
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual bool compare(string valueA, string valueB)
 		{
@@ -101,7 +101,7 @@ namespace GameEvent.SequenceRequirements
 			}
 		}
 
-		// Token: 0x0600C91A RID: 51482 RVA: 0x004986F4 File Offset: 0x004968F4
+		// Token: 0x0600C98A RID: 51594 RVA: 0x0049B9D0 File Offset: 0x00499BD0
 		public override bool CanPerform(Entity target)
 		{
 			object obj = this.LeftSide(target);
@@ -113,28 +113,28 @@ namespace GameEvent.SequenceRequirements
 			return this.compare(Convert.ToSingle(obj), Convert.ToSingle(obj2));
 		}
 
-		// Token: 0x0600C91B RID: 51483 RVA: 0x0047C5CE File Offset: 0x0047A7CE
+		// Token: 0x0600C98B RID: 51595 RVA: 0x0047F6DE File Offset: 0x0047D8DE
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual object LeftSide(Entity target)
 		{
 			return 0;
 		}
 
-		// Token: 0x0600C91C RID: 51484 RVA: 0x0047C5CE File Offset: 0x0047A7CE
+		// Token: 0x0600C98C RID: 51596 RVA: 0x0047F6DE File Offset: 0x0047D8DE
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual object RightSide(Entity target)
 		{
 			return 0;
 		}
 
-		// Token: 0x0600C91D RID: 51485 RVA: 0x0049873E File Offset: 0x0049693E
+		// Token: 0x0600C98D RID: 51597 RVA: 0x0049BA1A File Offset: 0x00499C1A
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
 			properties.ParseEnum<BaseOperationRequirement.OperationTypes>(BaseOperationRequirement.PropOperation, ref this.operation);
 		}
 
-		// Token: 0x0600C91E RID: 51486 RVA: 0x00498758 File Offset: 0x00496958
+		// Token: 0x0600C98E RID: 51598 RVA: 0x0049BA34 File Offset: 0x00499C34
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseRequirement CloneChildSettings()
 		{
@@ -145,59 +145,59 @@ namespace GameEvent.SequenceRequirements
 			};
 		}
 
-		// Token: 0x04009761 RID: 38753
+		// Token: 0x040097CC RID: 38860
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public BaseOperationRequirement.OperationTypes operation = BaseOperationRequirement.OperationTypes.Equals;
 
-		// Token: 0x04009762 RID: 38754
+		// Token: 0x040097CD RID: 38861
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropOperation = "operation";
 
-		// Token: 0x04009763 RID: 38755
+		// Token: 0x040097CE RID: 38862
 		[PublicizedFrom(EAccessModifier.Private)]
 		public StringComparison stringComparison;
 
-		// Token: 0x0200197F RID: 6527
+		// Token: 0x02001991 RID: 6545
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public enum OperationTypes
 		{
-			// Token: 0x04009765 RID: 38757
+			// Token: 0x040097D0 RID: 38864
 			None,
-			// Token: 0x04009766 RID: 38758
+			// Token: 0x040097D1 RID: 38865
 			Equals,
-			// Token: 0x04009767 RID: 38759
+			// Token: 0x040097D2 RID: 38866
 			EQ,
-			// Token: 0x04009768 RID: 38760
+			// Token: 0x040097D3 RID: 38867
 			E,
-			// Token: 0x04009769 RID: 38761
+			// Token: 0x040097D4 RID: 38868
 			NotEquals,
-			// Token: 0x0400976A RID: 38762
+			// Token: 0x040097D5 RID: 38869
 			NEQ,
-			// Token: 0x0400976B RID: 38763
+			// Token: 0x040097D6 RID: 38870
 			NE,
-			// Token: 0x0400976C RID: 38764
+			// Token: 0x040097D7 RID: 38871
 			Less,
-			// Token: 0x0400976D RID: 38765
+			// Token: 0x040097D8 RID: 38872
 			LessThan,
-			// Token: 0x0400976E RID: 38766
+			// Token: 0x040097D9 RID: 38873
 			LT,
-			// Token: 0x0400976F RID: 38767
+			// Token: 0x040097DA RID: 38874
 			Greater,
-			// Token: 0x04009770 RID: 38768
+			// Token: 0x040097DB RID: 38875
 			GreaterThan,
-			// Token: 0x04009771 RID: 38769
+			// Token: 0x040097DC RID: 38876
 			GT,
-			// Token: 0x04009772 RID: 38770
+			// Token: 0x040097DD RID: 38877
 			LessOrEqual,
-			// Token: 0x04009773 RID: 38771
+			// Token: 0x040097DE RID: 38878
 			LessThanOrEqualTo,
-			// Token: 0x04009774 RID: 38772
+			// Token: 0x040097DF RID: 38879
 			LTE,
-			// Token: 0x04009775 RID: 38773
+			// Token: 0x040097E0 RID: 38880
 			GreaterOrEqual,
-			// Token: 0x04009776 RID: 38774
+			// Token: 0x040097E1 RID: 38881
 			GreaterThanOrEqualTo,
-			// Token: 0x04009777 RID: 38775
+			// Token: 0x040097E2 RID: 38882
 			GTE
 		}
 	}

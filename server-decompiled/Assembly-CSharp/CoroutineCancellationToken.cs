@@ -1,21 +1,21 @@
 ﻿using System;
 
-// Token: 0x02001322 RID: 4898
+// Token: 0x02001327 RID: 4903
 public class CoroutineCancellationToken
 {
-	// Token: 0x06009AA8 RID: 39592 RVA: 0x003A9D9C File Offset: 0x003A7F9C
+	// Token: 0x06009ADF RID: 39647 RVA: 0x003AC1E4 File Offset: 0x003AA3E4
 	public void Cancel()
 	{
 		this.cancelled = true;
 	}
 
-	// Token: 0x06009AA9 RID: 39593 RVA: 0x003A9DA5 File Offset: 0x003A7FA5
+	// Token: 0x06009AE0 RID: 39648 RVA: 0x003AC1ED File Offset: 0x003AA3ED
 	public bool IsCancelled()
 	{
 		return this.cancelled;
 	}
 
-	// Token: 0x04007479 RID: 29817
+	// Token: 0x0400749B RID: 29851
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool cancelled;
 }

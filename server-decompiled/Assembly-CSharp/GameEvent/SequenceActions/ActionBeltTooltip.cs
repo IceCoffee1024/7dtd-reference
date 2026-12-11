@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019CE RID: 6606
+	// Token: 0x020019E0 RID: 6624
 	[Preserve]
 	public class ActionBeltTooltip : ActionBaseClientAction
 	{
-		// Token: 0x0600CAA5 RID: 51877 RVA: 0x0049F06C File Offset: 0x0049D26C
+		// Token: 0x0600CB15 RID: 51989 RVA: 0x004A2364 File Offset: 0x004A0564
 		public override void OnClientPerform(Entity target)
 		{
 			EntityPlayerLocal entityPlayerLocal = target as EntityPlayerLocal;
@@ -22,7 +22,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CAA6 RID: 51878 RVA: 0x0049F0C8 File Offset: 0x0049D2C8
+		// Token: 0x0600CB16 RID: 51990 RVA: 0x004A23C0 File Offset: 0x004A05C0
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -38,7 +38,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseString(ActionBeltTooltip.PropSound, ref this.soundName);
 		}
 
-		// Token: 0x0600CAA7 RID: 51879 RVA: 0x0049F150 File Offset: 0x0049D350
+		// Token: 0x0600CB17 RID: 51991 RVA: 0x004A2448 File Offset: 0x004A0648
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -51,27 +51,27 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x040098D0 RID: 39120
+		// Token: 0x0400993B RID: 39227
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string textKey = "Sequence Complete";
 
-		// Token: 0x040098D1 RID: 39121
+		// Token: 0x0400993C RID: 39228
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string text = "";
 
-		// Token: 0x040098D2 RID: 39122
+		// Token: 0x0400993D RID: 39229
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string soundName = "";
 
-		// Token: 0x040098D3 RID: 39123
+		// Token: 0x0400993E RID: 39230
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropText = "text";
 
-		// Token: 0x040098D4 RID: 39124
+		// Token: 0x0400993F RID: 39231
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropTextKey = "text_key";
 
-		// Token: 0x040098D5 RID: 39125
+		// Token: 0x04009940 RID: 39232
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropSound = "sound";
 	}

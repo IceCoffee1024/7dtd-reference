@@ -2,18 +2,18 @@
 
 namespace XMLData.Item
 {
-	// Token: 0x02001671 RID: 5745
+	// Token: 0x02001676 RID: 5750
 	public enum EPartType
 	{
-		// Token: 0x040086DD RID: 34525
+		// Token: 0x04008701 RID: 34561
 		None,
-		// Token: 0x040086DE RID: 34526
+		// Token: 0x04008702 RID: 34562
 		Stock,
-		// Token: 0x040086DF RID: 34527
+		// Token: 0x04008703 RID: 34563
 		Receiver,
-		// Token: 0x040086E0 RID: 34528
+		// Token: 0x04008704 RID: 34564
 		Pump,
-		// Token: 0x040086E1 RID: 34529
+		// Token: 0x04008705 RID: 34565
 		Barrel
 	}
 }

@@ -6,7 +6,7 @@ using UnityEngine;
 // Token: 0x020000BA RID: 186
 public class EnvironmentAudioManager : MonoBehaviour, IGamePrefsChangedListener
 {
-	// Token: 0x06000394 RID: 916 RVA: 0x0001A27B File Offset: 0x0001847B
+	// Token: 0x06000393 RID: 915 RVA: 0x0001A0C3 File Offset: 0x000182C3
 	public static void DestroyInstance()
 	{
 		if (EnvironmentAudioManager.Instance != null && EnvironmentAudioManager.Instance.gameObject != null)
@@ -15,7 +15,7 @@ public class EnvironmentAudioManager : MonoBehaviour, IGamePrefsChangedListener
 		}
 	}
 
-	// Token: 0x06000395 RID: 917 RVA: 0x0001A2AB File Offset: 0x000184AB
+	// Token: 0x06000394 RID: 916 RVA: 0x0001A0F3 File Offset: 0x000182F3
 	public static IEnumerator CreateNewInstance()
 	{
 		if (!GameManager.IsDedicatedServer)
@@ -34,7 +34,7 @@ public class EnvironmentAudioManager : MonoBehaviour, IGamePrefsChangedListener
 		yield break;
 	}
 
-	// Token: 0x06000396 RID: 918 RVA: 0x0001A2B4 File Offset: 0x000184B4
+	// Token: 0x06000395 RID: 917 RVA: 0x0001A0FC File Offset: 0x000182FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
@@ -63,7 +63,7 @@ public class EnvironmentAudioManager : MonoBehaviour, IGamePrefsChangedListener
 		this.InitSounds();
 	}
 
-	// Token: 0x06000397 RID: 919 RVA: 0x0001A3B8 File Offset: 0x000185B8
+	// Token: 0x06000396 RID: 918 RVA: 0x0001A200 File Offset: 0x00018400
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitRain()
 	{
@@ -77,7 +77,7 @@ public class EnvironmentAudioManager : MonoBehaviour, IGamePrefsChangedListener
 		}
 	}
 
-	// Token: 0x06000398 RID: 920 RVA: 0x0001A418 File Offset: 0x00018618
+	// Token: 0x06000397 RID: 919 RVA: 0x0001A260 File Offset: 0x00018460
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitSounds()
 	{
@@ -129,7 +129,7 @@ public class EnvironmentAudioManager : MonoBehaviour, IGamePrefsChangedListener
 		this.soundsInitDone = true;
 	}
 
-	// Token: 0x06000399 RID: 921 RVA: 0x0001A620 File Offset: 0x00018820
+	// Token: 0x06000398 RID: 920 RVA: 0x0001A468 File Offset: 0x00018668
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void FixedUpdate()
 	{
@@ -222,7 +222,7 @@ public class EnvironmentAudioManager : MonoBehaviour, IGamePrefsChangedListener
 		}
 	}
 
-	// Token: 0x0600039A RID: 922 RVA: 0x0001A8C8 File Offset: 0x00018AC8
+	// Token: 0x06000399 RID: 921 RVA: 0x0001A710 File Offset: 0x00018910
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateRainAudio()
 	{
@@ -257,7 +257,7 @@ public class EnvironmentAudioManager : MonoBehaviour, IGamePrefsChangedListener
 		}
 	}
 
-	// Token: 0x0600039B RID: 923 RVA: 0x0001A99C File Offset: 0x00018B9C
+	// Token: 0x0600039A RID: 922 RVA: 0x0001A7E4 File Offset: 0x000189E4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void IncrementRainVolumes(float inc0, float inc1, float inc2)
 	{
@@ -270,7 +270,7 @@ public class EnvironmentAudioManager : MonoBehaviour, IGamePrefsChangedListener
 		this.rainAudioSources[2].volume = Utils.FastClamp01(this.currentRainVolume[2] * num);
 	}
 
-	// Token: 0x0600039C RID: 924 RVA: 0x0001AA64 File Offset: 0x00018C64
+	// Token: 0x0600039B RID: 923 RVA: 0x0001A8AC File Offset: 0x00018AAC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateValueTrigger(float value, AudioObject.Trigger trigger)
 	{
@@ -308,7 +308,7 @@ public class EnvironmentAudioManager : MonoBehaviour, IGamePrefsChangedListener
 		}
 	}
 
-	// Token: 0x0600039D RID: 925 RVA: 0x0001ABE8 File Offset: 0x00018DE8
+	// Token: 0x0600039C RID: 924 RVA: 0x0001AA30 File Offset: 0x00018C30
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetNewBiome(BiomeDefinition.BiomeType newBiome)
 	{
@@ -324,7 +324,7 @@ public class EnvironmentAudioManager : MonoBehaviour, IGamePrefsChangedListener
 		this.toBiomeLoops = this.audioBiomes[(int)this.toBiome];
 	}
 
-	// Token: 0x0600039E RID: 926 RVA: 0x0001AC4C File Offset: 0x00018E4C
+	// Token: 0x0600039D RID: 925 RVA: 0x0001AA94 File Offset: 0x00018C94
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDestroy()
 	{
@@ -347,7 +347,7 @@ public class EnvironmentAudioManager : MonoBehaviour, IGamePrefsChangedListener
 		this.toBiomeLoops = null;
 	}
 
-	// Token: 0x0600039F RID: 927 RVA: 0x0001ACEA File Offset: 0x00018EEA
+	// Token: 0x0600039E RID: 926 RVA: 0x0001AB32 File Offset: 0x00018D32
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TurnOffSounds()
 	{
@@ -355,7 +355,7 @@ public class EnvironmentAudioManager : MonoBehaviour, IGamePrefsChangedListener
 		this.toBiomeLoops.TurnOff();
 	}
 
-	// Token: 0x060003A0 RID: 928 RVA: 0x0001AD04 File Offset: 0x00018F04
+	// Token: 0x0600039F RID: 927 RVA: 0x0001AB4C File Offset: 0x00018D4C
 	public void Pause()
 	{
 		this.toBiomeLoops.Pause();
@@ -366,7 +366,7 @@ public class EnvironmentAudioManager : MonoBehaviour, IGamePrefsChangedListener
 		}
 	}
 
-	// Token: 0x060003A1 RID: 929 RVA: 0x0001AD50 File Offset: 0x00018F50
+	// Token: 0x060003A0 RID: 928 RVA: 0x0001AB98 File Offset: 0x00018D98
 	public void UnPause()
 	{
 		this.toBiomeLoops.UnPause();
@@ -377,7 +377,7 @@ public class EnvironmentAudioManager : MonoBehaviour, IGamePrefsChangedListener
 		}
 	}
 
-	// Token: 0x060003A2 RID: 930 RVA: 0x0001AD9A File Offset: 0x00018F9A
+	// Token: 0x060003A1 RID: 929 RVA: 0x0001ABE2 File Offset: 0x00018DE2
 	public void TriggerThunder(Vector3 _pos)
 	{
 		this.lightningPos = _pos;
@@ -385,7 +385,7 @@ public class EnvironmentAudioManager : MonoBehaviour, IGamePrefsChangedListener
 		this.thunderTimer = float.PositiveInfinity;
 	}
 
-	// Token: 0x060003A3 RID: 931 RVA: 0x0001ADB8 File Offset: 0x00018FB8
+	// Token: 0x060003A2 RID: 930 RVA: 0x0001AC00 File Offset: 0x00018E00
 	public void EnterBiome(BiomeDefinition _biome)
 	{
 		if (AudioObject.biomeIdMap == null)
@@ -410,7 +410,7 @@ public class EnvironmentAudioManager : MonoBehaviour, IGamePrefsChangedListener
 		}
 	}
 
-	// Token: 0x060003A4 RID: 932 RVA: 0x0001AE68 File Offset: 0x00019068
+	// Token: 0x060003A3 RID: 931 RVA: 0x0001ACB0 File Offset: 0x00018EB0
 	public void OnGamePrefChanged(EnumGamePrefs _enum)
 	{
 		if (_enum == EnumGamePrefs.OptionsMusicVolumeLevel)

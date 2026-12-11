@@ -3,33 +3,33 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200021A RID: 538
+// Token: 0x02000219 RID: 537
 [Preserve]
 public class ConsoleCmdFloatingOrigin : ConsoleCmdAbstract
 {
-	// Token: 0x06001037 RID: 4151 RVA: 0x00067467 File Offset: 0x00065667
+	// Token: 0x06001041 RID: 4161 RVA: 0x00067443 File Offset: 0x00065643
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "floatingorigin", "fo" };
 	}
 
-	// Token: 0x06001038 RID: 4152 RVA: 0x000321FF File Offset: 0x000303FF
+	// Token: 0x06001042 RID: 4162 RVA: 0x00032197 File Offset: 0x00030397
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "";
 	}
 
-	// Token: 0x06001039 RID: 4153 RVA: 0x000321FF File Offset: 0x000303FF
+	// Token: 0x06001043 RID: 4163 RVA: 0x00032197 File Offset: 0x00030397
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "";
 	}
 
-	// Token: 0x17000176 RID: 374
-	// (get) Token: 0x0600103A RID: 4154 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000175 RID: 373
+	// (get) Token: 0x06001044 RID: 4164 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -38,8 +38,8 @@ public class ConsoleCmdFloatingOrigin : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x17000177 RID: 375
-	// (get) Token: 0x0600103B RID: 4155 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000176 RID: 374
+	// (get) Token: 0x06001045 RID: 4165 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedInMainMenu
 	{
 		get
@@ -48,7 +48,7 @@ public class ConsoleCmdFloatingOrigin : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x0600103C RID: 4156 RVA: 0x00067480 File Offset: 0x00065680
+	// Token: 0x06001046 RID: 4166 RVA: 0x0006745C File Offset: 0x0006565C
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count == 1 && _params[0] == "on")

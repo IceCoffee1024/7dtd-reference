@@ -2,24 +2,24 @@
 
 namespace Platform
 {
-	// Token: 0x02001C31 RID: 7217
+	// Token: 0x02001C43 RID: 7235
 	public enum EPlatformLoadSaveGameState
 	{
-		// Token: 0x0400A2FA RID: 41722
+		// Token: 0x0400A366 RID: 41830
 		Init,
-		// Token: 0x0400A2FB RID: 41723
+		// Token: 0x0400A367 RID: 41831
 		NewGameOpen,
-		// Token: 0x0400A2FC RID: 41724
+		// Token: 0x0400A368 RID: 41832
 		NewGameSelect,
-		// Token: 0x0400A2FD RID: 41725
+		// Token: 0x0400A369 RID: 41833
 		NewGamePlay,
-		// Token: 0x0400A2FE RID: 41726
+		// Token: 0x0400A36A RID: 41834
 		ContinueGameOpen,
-		// Token: 0x0400A2FF RID: 41727
+		// Token: 0x0400A36B RID: 41835
 		ContinueGameSelect,
-		// Token: 0x0400A300 RID: 41728
+		// Token: 0x0400A36C RID: 41836
 		ContinueGamePlay,
-		// Token: 0x0400A301 RID: 41729
+		// Token: 0x0400A36D RID: 41837
 		Done
 	}
 }

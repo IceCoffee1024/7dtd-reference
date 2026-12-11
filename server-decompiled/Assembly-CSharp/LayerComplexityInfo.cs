@@ -1,41 +1,41 @@
 ﻿using System;
 
-// Token: 0x02000AAA RID: 2730
+// Token: 0x02000AAC RID: 2732
 public struct LayerComplexityInfo
 {
-	// Token: 0x04003F34 RID: 16180
+	// Token: 0x04003F48 RID: 16200
 	public float BaseOffset;
 
-	// Token: 0x04003F35 RID: 16181
+	// Token: 0x04003F49 RID: 16201
 	public int StartCompStackIndex;
 
-	// Token: 0x04003F36 RID: 16182
+	// Token: 0x04003F4A RID: 16202
 	public int StartUVStackIndex;
 
-	// Token: 0x04003F37 RID: 16183
+	// Token: 0x04003F4B RID: 16203
 	public int GroupDepth;
 
-	// Token: 0x04003F38 RID: 16184
+	// Token: 0x04003F4C RID: 16204
 	public float Complexity;
 
-	// Token: 0x04003F39 RID: 16185
+	// Token: 0x04003F4D RID: 16205
 	public int MaxCompStackIndex;
 
-	// Token: 0x04003F3A RID: 16186
+	// Token: 0x04003F4E RID: 16206
 	public int EndCompStackIndex;
 
-	// Token: 0x04003F3B RID: 16187
+	// Token: 0x04003F4F RID: 16207
 	public int MaxUVStackIndex;
 
-	// Token: 0x04003F3C RID: 16188
+	// Token: 0x04003F50 RID: 16208
 	public int EndUVStackIndex;
 
-	// Token: 0x04003F3D RID: 16189
+	// Token: 0x04003F51 RID: 16209
 	public int WarpCount;
 
-	// Token: 0x04003F3E RID: 16190
+	// Token: 0x04003F52 RID: 16210
 	public int DrawCount;
 
-	// Token: 0x04003F3F RID: 16191
+	// Token: 0x04003F53 RID: 16211
 	public int DescriptorCount;
 }

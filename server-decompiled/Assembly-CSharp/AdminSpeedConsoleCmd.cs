@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x0200035D RID: 861
+// Token: 0x0200035C RID: 860
 [Preserve]
 public class AdminSpeedConsoleCmd : ConsoleCmdAbstract
 {
-	// Token: 0x170002E5 RID: 741
-	// (get) Token: 0x060018C0 RID: 6336 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170002E4 RID: 740
+	// (get) Token: 0x060018CA RID: 6346 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -17,8 +17,8 @@ public class AdminSpeedConsoleCmd : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x170002E6 RID: 742
-	// (get) Token: 0x060018C1 RID: 6337 RVA: 0x0006064B File Offset: 0x0005E84B
+	// Token: 0x170002E5 RID: 741
+	// (get) Token: 0x060018CB RID: 6347 RVA: 0x00060627 File Offset: 0x0005E827
 	public override DeviceFlag AllowedDeviceTypesClient
 	{
 		get
@@ -27,7 +27,7 @@ public class AdminSpeedConsoleCmd : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x060018C2 RID: 6338 RVA: 0x0008C370 File Offset: 0x0008A570
+	// Token: 0x060018CC RID: 6348 RVA: 0x0008C484 File Offset: 0x0008A684
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		this.parameters = _params;
@@ -42,7 +42,7 @@ public class AdminSpeedConsoleCmd : ConsoleCmdAbstract
 		Log.Out("Admin speed: " + num.ToString());
 	}
 
-	// Token: 0x060018C3 RID: 6339 RVA: 0x0008C3EF File Offset: 0x0008A5EF
+	// Token: 0x060018CD RID: 6349 RVA: 0x0008C503 File Offset: 0x0008A703
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string GetParam(List<string> _params, int index)
 	{
@@ -57,7 +57,7 @@ public class AdminSpeedConsoleCmd : ConsoleCmdAbstract
 		return _params[index];
 	}
 
-	// Token: 0x060018C4 RID: 6340 RVA: 0x0008C408 File Offset: 0x0008A608
+	// Token: 0x060018CE RID: 6350 RVA: 0x0008C51C File Offset: 0x0008A71C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int GetParamAsInt(int index)
 	{
@@ -74,7 +74,7 @@ public class AdminSpeedConsoleCmd : ConsoleCmdAbstract
 		return num;
 	}
 
-	// Token: 0x060018C5 RID: 6341 RVA: 0x0008C446 File Offset: 0x0008A646
+	// Token: 0x060018CF RID: 6351 RVA: 0x0008C55A File Offset: 0x0008A75A
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
@@ -85,18 +85,18 @@ public class AdminSpeedConsoleCmd : ConsoleCmdAbstract
 		};
 	}
 
-	// Token: 0x060018C6 RID: 6342 RVA: 0x0008C45E File Offset: 0x0008A65E
+	// Token: 0x060018D0 RID: 6352 RVA: 0x0008C572 File Offset: 0x0008A772
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return AdminSpeedConsoleCmd.info;
 	}
 
-	// Token: 0x04000FD5 RID: 4053
+	// Token: 0x04000FD8 RID: 4056
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string info = "AdminSpeed";
 
-	// Token: 0x04000FD6 RID: 4054
+	// Token: 0x04000FD9 RID: 4057
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<string> parameters;
 }

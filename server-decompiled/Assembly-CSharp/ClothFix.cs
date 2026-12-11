@@ -1,17 +1,17 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020013EE RID: 5102
+// Token: 0x020013F3 RID: 5107
 public class ClothFix : MonoBehaviour
 {
-	// Token: 0x06009FFC RID: 40956 RVA: 0x003C5F8F File Offset: 0x003C418F
+	// Token: 0x0600A035 RID: 41013 RVA: 0x003C84DF File Offset: 0x003C66DF
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Awake()
 	{
 		this.cloth = base.GetComponent<Cloth>();
 	}
 
-	// Token: 0x06009FFD RID: 40957 RVA: 0x003C5FA0 File Offset: 0x003C41A0
+	// Token: 0x0600A036 RID: 41014 RVA: 0x003C84F0 File Offset: 0x003C66F0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnEnable()
 	{
@@ -24,14 +24,14 @@ public class ClothFix : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009FFE RID: 40958 RVA: 0x003C5FE2 File Offset: 0x003C41E2
+	// Token: 0x0600A037 RID: 41015 RVA: 0x003C8532 File Offset: 0x003C6732
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDisable()
 	{
 		this.cloth.enabled = false;
 	}
 
-	// Token: 0x04007933 RID: 31027
+	// Token: 0x04007957 RID: 31063
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Cloth cloth;

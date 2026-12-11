@@ -5,10 +5,10 @@ using Unity.XGamingRuntime.Interop;
 
 namespace Platform.XBL
 {
-	// Token: 0x02001C7A RID: 7290
+	// Token: 0x02001C8E RID: 7310
 	public class PrivilegeState
 	{
-		// Token: 0x0600D836 RID: 55350 RVA: 0x004D7751 File Offset: 0x004D5951
+		// Token: 0x0600D8B2 RID: 55474 RVA: 0x004DAF31 File Offset: 0x004D9131
 		public PrivilegeState(XUserHandle userHandle, XUserPrivilege privilege)
 		{
 			this.m_userHandle = userHandle;
@@ -17,8 +17,8 @@ namespace Platform.XBL
 			this.m_denyReason = (XUserPrivilegeDenyReason)4294967295U;
 		}
 
-		// Token: 0x17001B77 RID: 7031
-		// (get) Token: 0x0600D837 RID: 55351 RVA: 0x004D7775 File Offset: 0x004D5975
+		// Token: 0x17001B8F RID: 7055
+		// (get) Token: 0x0600D8B3 RID: 55475 RVA: 0x004DAF55 File Offset: 0x004D9155
 		public bool Has
 		{
 			get
@@ -27,8 +27,8 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x17001B78 RID: 7032
-		// (get) Token: 0x0600D838 RID: 55352 RVA: 0x004D777D File Offset: 0x004D597D
+		// Token: 0x17001B90 RID: 7056
+		// (get) Token: 0x0600D8B4 RID: 55476 RVA: 0x004DAF5D File Offset: 0x004D915D
 		public XUserPrivilegeDenyReason DenyReason
 		{
 			get
@@ -37,7 +37,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D839 RID: 55353 RVA: 0x004D7788 File Offset: 0x004D5988
+		// Token: 0x0600D8B5 RID: 55477 RVA: 0x004DAF68 File Offset: 0x004D9168
 		public void ResolveSilent()
 		{
 			int num = SDK.XUserCheckPrivilege(this.m_userHandle, XUserPrivilegeOptions.None, this.m_privilege, out this.m_has, out this.m_denyReason);
@@ -50,7 +50,7 @@ namespace Platform.XBL
 			this.m_denyReason = (XUserPrivilegeDenyReason)4294967295U;
 		}
 
-		// Token: 0x0600D83A RID: 55354 RVA: 0x004D7814 File Offset: 0x004D5A14
+		// Token: 0x0600D8B6 RID: 55478 RVA: 0x004DAFF4 File Offset: 0x004D91F4
 		public IEnumerator ResolveWithPrompt(CoroutineCancellationToken _cancellationToken = null)
 		{
 			this.ResolveSilent();
@@ -88,19 +88,19 @@ namespace Platform.XBL
 			yield break;
 		}
 
-		// Token: 0x0400A435 RID: 42037
+		// Token: 0x0400A4A8 RID: 42152
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly XUserHandle m_userHandle;
 
-		// Token: 0x0400A436 RID: 42038
+		// Token: 0x0400A4A9 RID: 42153
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly XUserPrivilege m_privilege;
 
-		// Token: 0x0400A437 RID: 42039
+		// Token: 0x0400A4AA RID: 42154
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool m_has;
 
-		// Token: 0x0400A438 RID: 42040
+		// Token: 0x0400A4AB RID: 42155
 		[PublicizedFrom(EAccessModifier.Private)]
 		public XUserPrivilegeDenyReason m_denyReason;
 	}

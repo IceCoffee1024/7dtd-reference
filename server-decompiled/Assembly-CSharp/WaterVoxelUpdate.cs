@@ -1,12 +1,12 @@
 ﻿using System;
 using Unity.Mathematics;
 
-// Token: 0x02000CE2 RID: 3298
+// Token: 0x02000CE3 RID: 3299
 public struct WaterVoxelUpdate
 {
-	// Token: 0x04004E87 RID: 20103
+	// Token: 0x04004E9A RID: 20122
 	public int3 chunkPos;
 
-	// Token: 0x04004E88 RID: 20104
+	// Token: 0x04004E9B RID: 20123
 	public int mass;
 }

@@ -1,29 +1,29 @@
 ﻿using System;
 
-// Token: 0x0200124E RID: 4686
+// Token: 0x02001253 RID: 4691
 public class GUIWindowNGUI : GUIWindow
 {
-	// Token: 0x06009543 RID: 38211 RVA: 0x00387BEB File Offset: 0x00385DEB
+	// Token: 0x06009578 RID: 38264 RVA: 0x00389E93 File Offset: 0x00388093
 	public GUIWindowNGUI(EnumNGUIWindow _nguiEnum)
 		: base(_nguiEnum.ToStringCached<EnumNGUIWindow>())
 	{
 		this.nguiEnum = _nguiEnum;
 	}
 
-	// Token: 0x06009544 RID: 38212 RVA: 0x00387C00 File Offset: 0x00385E00
+	// Token: 0x06009579 RID: 38265 RVA: 0x00389EA8 File Offset: 0x003880A8
 	public override void OnOpen()
 	{
 		this.playerUI.nguiWindowManager.Show(this.nguiEnum, true);
 	}
 
-	// Token: 0x06009545 RID: 38213 RVA: 0x00387C19 File Offset: 0x00385E19
+	// Token: 0x0600957A RID: 38266 RVA: 0x00389EC1 File Offset: 0x003880C1
 	public override void OnClose()
 	{
 		base.OnClose();
 		this.playerUI.nguiWindowManager.Show(this.nguiEnum, false);
 	}
 
-	// Token: 0x04006FD2 RID: 28626
+	// Token: 0x04006FF4 RID: 28660
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public EnumNGUIWindow nguiEnum;
 }

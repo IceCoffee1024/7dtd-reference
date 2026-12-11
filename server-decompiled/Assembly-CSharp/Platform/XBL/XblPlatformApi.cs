@@ -8,16 +8,16 @@ using UnityEngine.Profiling;
 
 namespace Platform.XBL
 {
-	// Token: 0x02001C81 RID: 7297
+	// Token: 0x02001C95 RID: 7317
 	public abstract class XblPlatformApi : IPlatformApi
 	{
-		// Token: 0x17001B7B RID: 7035
-		// (get) Token: 0x0600D854 RID: 55380
+		// Token: 0x17001B93 RID: 7059
+		// (get) Token: 0x0600D8D0 RID: 55504
 		public abstract string SCID { get; }
 
-		// Token: 0x17001B7C RID: 7036
-		// (get) Token: 0x0600D855 RID: 55381 RVA: 0x004D7BEA File Offset: 0x004D5DEA
-		// (set) Token: 0x0600D856 RID: 55382 RVA: 0x004D7BF2 File Offset: 0x004D5DF2
+		// Token: 0x17001B94 RID: 7060
+		// (get) Token: 0x0600D8D1 RID: 55505 RVA: 0x004DB3CA File Offset: 0x004D95CA
+		// (set) Token: 0x0600D8D2 RID: 55506 RVA: 0x004DB3D2 File Offset: 0x004D95D2
 		public EApiStatus ClientApiStatus
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
@@ -25,8 +25,8 @@ namespace Platform.XBL
 		} = EApiStatus.Uninitialized;
 
 		// Token: 0x1400012F RID: 303
-		// (add) Token: 0x0600D857 RID: 55383 RVA: 0x004D7BFC File Offset: 0x004D5DFC
-		// (remove) Token: 0x0600D858 RID: 55384 RVA: 0x004D7C58 File Offset: 0x004D5E58
+		// (add) Token: 0x0600D8D3 RID: 55507 RVA: 0x004DB3DC File Offset: 0x004D95DC
+		// (remove) Token: 0x0600D8D4 RID: 55508 RVA: 0x004DB438 File Offset: 0x004D9638
 		public event Action ClientApiInitialized
 		{
 			add
@@ -49,10 +49,10 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D859 RID: 55385
+		// Token: 0x0600D8D5 RID: 55509
 		public abstract void Init(IPlatform owner);
 
-		// Token: 0x0600D85A RID: 55386 RVA: 0x004D7CA4 File Offset: 0x004D5EA4
+		// Token: 0x0600D8D6 RID: 55510 RVA: 0x004DB484 File Offset: 0x004D9684
 		public bool InitClientApis()
 		{
 			if (this.ClientApiStatus == EApiStatus.Ok)
@@ -99,7 +99,7 @@ namespace Platform.XBL
 						}
 						catch (Exception ex)
 						{
-							Log.Exception(ex);
+							Log.Exception(ex, "GameCore dispatch queue crashed", "ClientAPI", new SdtdErrorCodes?(SdtdErrorCodes.GenericError));
 						}
 						finally
 						{
@@ -133,18 +133,18 @@ namespace Platform.XBL
 			return true;
 		}
 
-		// Token: 0x0600D85B RID: 55387
+		// Token: 0x0600D8D7 RID: 55511
 		public abstract bool InitServerApis();
 
-		// Token: 0x0600D85C RID: 55388
+		// Token: 0x0600D8D8 RID: 55512
 		public abstract void ServerApiLoaded();
 
-		// Token: 0x0600D85D RID: 55389 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600D8D9 RID: 55513 RVA: 0x000027FC File Offset: 0x000009FC
 		public void Update()
 		{
 		}
 
-		// Token: 0x0600D85E RID: 55390 RVA: 0x004D7D90 File Offset: 0x004D5F90
+		// Token: 0x0600D8DA RID: 55514 RVA: 0x004DB570 File Offset: 0x004D9770
 		public void Destroy()
 		{
 			if (Application.isEditor)
@@ -173,31 +173,31 @@ namespace Platform.XBL
 			Log.Out("[XBL] API Destroyed.");
 		}
 
-		// Token: 0x0600D85F RID: 55391 RVA: 0x00041024 File Offset: 0x0003F224
+		// Token: 0x0600D8DB RID: 55515 RVA: 0x00040FBC File Offset: 0x0003F1BC
 		public float GetScreenBoundsValueFromSystem()
 		{
 			return 1f;
 		}
 
-		// Token: 0x0600D860 RID: 55392 RVA: 0x004D7E19 File Offset: 0x004D6019
+		// Token: 0x0600D8DC RID: 55516 RVA: 0x004DB5F9 File Offset: 0x004D97F9
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public XblPlatformApi()
 		{
 		}
 
-		// Token: 0x0400A49F RID: 42143
+		// Token: 0x0400A512 RID: 42258
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly ProfilerMarker s_TaskQueueDispatchMarker = new ProfilerMarker("XTaskQueueDispatch");
 
-		// Token: 0x0400A4A0 RID: 42144
+		// Token: 0x0400A513 RID: 42259
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Thread m_dispatchGXDKTaskQueueThread;
 
-		// Token: 0x0400A4A1 RID: 42145
+		// Token: 0x0400A514 RID: 42260
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool m_dispatchGXDKTaskQueueRunning;
 
-		// Token: 0x0400A4A2 RID: 42146
+		// Token: 0x0400A515 RID: 42261
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Action m_clientApiInitialized;
 	}

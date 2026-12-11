@@ -5,7 +5,7 @@ using UnityEngine;
 [SharedBetweenAnimators]
 public class AnimatorStateRaycastOnExit : StateMachineBehaviour
 {
-	// Token: 0x0600033A RID: 826 RVA: 0x000185B2 File Offset: 0x000167B2
+	// Token: 0x06000339 RID: 825 RVA: 0x000183FA File Offset: 0x000165FA
 	public override void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
 	{
 		animator.ResetTrigger("WeaponFire");

@@ -2,25 +2,25 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x020010F1 RID: 4337
+// Token: 0x020010F3 RID: 4339
 [Preserve]
 public class XUiC_WorkstationInputGrid : XUiC_WorkstationGrid
 {
-	// Token: 0x060089B4 RID: 35252 RVA: 0x0034A5E9 File Offset: 0x003487E9
+	// Token: 0x060089DA RID: 35290 RVA: 0x0034BF29 File Offset: 0x0034A129
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.xui.CurrentWorkstationInputGrid = this;
 	}
 
-	// Token: 0x060089B5 RID: 35253 RVA: 0x0034A5FD File Offset: 0x003487FD
+	// Token: 0x060089DB RID: 35291 RVA: 0x0034BF3D File Offset: 0x0034A13D
 	public override void OnClose()
 	{
 		base.OnClose();
 		this.xui.CurrentWorkstationInputGrid = null;
 	}
 
-	// Token: 0x060089B6 RID: 35254 RVA: 0x0034A614 File Offset: 0x00348814
+	// Token: 0x060089DC RID: 35292 RVA: 0x0034BF54 File Offset: 0x0034A154
 	public bool AcceptsMaterial(MaterialBlock material)
 	{
 		bool flag = false;
@@ -32,7 +32,7 @@ public class XUiC_WorkstationInputGrid : XUiC_WorkstationGrid
 		return flag;
 	}
 
-	// Token: 0x060089B7 RID: 35255 RVA: 0x0034A64A File Offset: 0x0034884A
+	// Token: 0x060089DD RID: 35293 RVA: 0x0034BF8A File Offset: 0x0034A18A
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void UpdateBackend(ItemStack[] stackList)
 	{
@@ -41,7 +41,7 @@ public class XUiC_WorkstationInputGrid : XUiC_WorkstationGrid
 		this.windowGroup.Controller.SetAllChildrenDirty();
 	}
 
-	// Token: 0x060089B8 RID: 35256 RVA: 0x0034A670 File Offset: 0x00348870
+	// Token: 0x060089DE RID: 35294 RVA: 0x0034BFB0 File Offset: 0x0034A1B0
 	public bool HasItems(IList<ItemStack> _itemStacks, int _multiplier = 1)
 	{
 		for (int i = 0; i < _itemStacks.Count; i++)
@@ -54,7 +54,7 @@ public class XUiC_WorkstationInputGrid : XUiC_WorkstationGrid
 		return true;
 	}
 
-	// Token: 0x060089B9 RID: 35257 RVA: 0x0034A6B8 File Offset: 0x003488B8
+	// Token: 0x060089DF RID: 35295 RVA: 0x0034BFF8 File Offset: 0x0034A1F8
 	public void RemoveItems(IList<ItemStack> _itemStacks, int _multiplier = 1, IList<ItemStack> _removedItems = null)
 	{
 		for (int i = 0; i < _itemStacks.Count; i++)
@@ -64,7 +64,7 @@ public class XUiC_WorkstationInputGrid : XUiC_WorkstationGrid
 		}
 	}
 
-	// Token: 0x060089BA RID: 35258 RVA: 0x0034A6FC File Offset: 0x003488FC
+	// Token: 0x060089E0 RID: 35296 RVA: 0x0034C03C File Offset: 0x0034A23C
 	public new int AddToItemStackArray(ItemStack _itemStack)
 	{
 		ItemStack[] slots = this.GetSlots();
@@ -98,7 +98,7 @@ public class XUiC_WorkstationInputGrid : XUiC_WorkstationGrid
 		return num;
 	}
 
-	// Token: 0x060089BB RID: 35259 RVA: 0x0034A784 File Offset: 0x00348984
+	// Token: 0x060089E1 RID: 35297 RVA: 0x0034C0C4 File Offset: 0x0034A2C4
 	public int DecItem(ItemValue _itemValue, int _count, IList<ItemStack> _removedItems = null)
 	{
 		int num = _count;
@@ -140,7 +140,7 @@ public class XUiC_WorkstationInputGrid : XUiC_WorkstationGrid
 		return num - _count;
 	}
 
-	// Token: 0x060089BC RID: 35260 RVA: 0x0034A870 File Offset: 0x00348A70
+	// Token: 0x060089E2 RID: 35298 RVA: 0x0034C1B0 File Offset: 0x0034A3B0
 	public int GetItemCount(ItemValue _itemValue)
 	{
 		ItemStack[] slots = this.GetSlots();

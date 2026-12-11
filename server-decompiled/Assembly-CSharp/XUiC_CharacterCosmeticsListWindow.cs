@@ -7,11 +7,11 @@ using Services.Analytics;
 using Services.Analytics.Events;
 using UnityEngine.Scripting;
 
-// Token: 0x02000EFB RID: 3835
+// Token: 0x02000EFD RID: 3837
 [Preserve]
 public class XUiC_CharacterCosmeticsListWindow : XUiController
 {
-	// Token: 0x060077AE RID: 30638 RVA: 0x002D2C50 File Offset: 0x002D0E50
+	// Token: 0x060077D3 RID: 30675 RVA: 0x002D4288 File Offset: 0x002D2488
 	public override void Init()
 	{
 		base.Init();
@@ -30,7 +30,7 @@ public class XUiC_CharacterCosmeticsListWindow : XUiController
 		this.categoryList.CategoryChanged += this.CategoryList_CategoryChanged;
 	}
 
-	// Token: 0x060077AF RID: 30639 RVA: 0x002D2D34 File Offset: 0x002D0F34
+	// Token: 0x060077D4 RID: 30676 RVA: 0x002D436C File Offset: 0x002D256C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ApplySelected()
 	{
@@ -56,14 +56,14 @@ public class XUiC_CharacterCosmeticsListWindow : XUiController
 		}
 	}
 
-	// Token: 0x060077B0 RID: 30640 RVA: 0x002D2DB9 File Offset: 0x002D0FB9
+	// Token: 0x060077D5 RID: 30677 RVA: 0x002D43F1 File Offset: 0x002D25F1
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnApply_OnPressed(XUiController _sender, int _mouseButton)
 	{
 		this.ApplySelected();
 	}
 
-	// Token: 0x060077B1 RID: 30641 RVA: 0x002D2DC4 File Offset: 0x002D0FC4
+	// Token: 0x060077D6 RID: 30678 RVA: 0x002D43FC File Offset: 0x002D25FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnApplySet_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -109,7 +109,7 @@ public class XUiC_CharacterCosmeticsListWindow : XUiController
 		}
 	}
 
-	// Token: 0x060077B2 RID: 30642 RVA: 0x002D2F38 File Offset: 0x002D1138
+	// Token: 0x060077D7 RID: 30679 RVA: 0x002D4570 File Offset: 0x002D2770
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleOnChangedHandler(XUiController _sender, string _text, bool _changeFromCode)
 	{
@@ -117,7 +117,7 @@ public class XUiC_CharacterCosmeticsListWindow : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060077B3 RID: 30643 RVA: 0x002D2F48 File Offset: 0x002D1148
+	// Token: 0x060077D8 RID: 30680 RVA: 0x002D4580 File Offset: 0x002D2780
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -141,7 +141,7 @@ public class XUiC_CharacterCosmeticsListWindow : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060077B4 RID: 30644 RVA: 0x002D306C File Offset: 0x002D126C
+	// Token: 0x060077D9 RID: 30681 RVA: 0x002D46A4 File Offset: 0x002D28A4
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -196,13 +196,26 @@ public class XUiC_CharacterCosmeticsListWindow : XUiController
 				cosmeticUsageEventData.CosmeticName = text4;
 				ItemClassArmor itemClassArmor2 = itemClass as ItemClassArmor;
 				cosmeticUsageEventData.SetName = ((itemClassArmor2 != null) ? itemClassArmor2.ArmorGroup[0] : null);
+				cosmeticUsageEventData.CharacterGender = (this.xui.playerUI.entityPlayer.IsMale ? Helper.GenderType.Male.ToStringCached<Helper.GenderType>() : Helper.GenderType.Female.ToStringCached<Helper.GenderType>());
+				PlayerProfile playerProfile = this.xui.playerUI.entityPlayer.playerProfile;
+				string text5;
+				if (!(((playerProfile != null) ? playerProfile.ProfileArchetype : null) == "BaseMale"))
+				{
+					PlayerProfile playerProfile2 = this.xui.playerUI.entityPlayer.playerProfile;
+					text5 = ((playerProfile2 != null) ? playerProfile2.ProfileArchetype : null);
+				}
+				else
+				{
+					text5 = (this.xui.playerUI.entityPlayer.IsMale ? "BaseMale" : "BaseFemale");
+				}
+				cosmeticUsageEventData.ModelName = text5;
 				CosmeticUsageEventData cosmeticUsageEventData2 = cosmeticUsageEventData;
 				ServiceProvider.Instance.Get<IAnalyticsService>().LogEvent(cosmeticUsageEventData2);
 			}
 		}
 	}
 
-	// Token: 0x060077B5 RID: 30645 RVA: 0x002D31AD File Offset: 0x002D13AD
+	// Token: 0x060077DA RID: 30682 RVA: 0x002D4889 File Offset: 0x002D2A89
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public void SetCategory(EquipmentSlots equipSlot)
 	{
@@ -210,13 +223,13 @@ public class XUiC_CharacterCosmeticsListWindow : XUiController
 		this.categoryList.SetCategory(equipSlot.ToString());
 	}
 
-	// Token: 0x060077B6 RID: 30646 RVA: 0x002D31CE File Offset: 0x002D13CE
+	// Token: 0x060077DB RID: 30683 RVA: 0x002D48AA File Offset: 0x002D2AAA
 	public void SetEmptyCosmeticForCurrentCategory()
 	{
 		this.cosmeticGrid.SetEmptyCosmetic();
 	}
 
-	// Token: 0x060077B7 RID: 30647 RVA: 0x002D31DC File Offset: 0x002D13DC
+	// Token: 0x060077DC RID: 30684 RVA: 0x002D48B8 File Offset: 0x002D2AB8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CategoryList_CategoryChanged(XUiC_CategoryEntry _categoryEntry)
 	{
@@ -234,7 +247,7 @@ public class XUiC_CharacterCosmeticsListWindow : XUiController
 		((XUiC_CharacterCosmeticWindowGroup)base.WindowGroup.Controller).ResetPreview();
 	}
 
-	// Token: 0x060077B8 RID: 30648 RVA: 0x002D3288 File Offset: 0x002D1488
+	// Token: 0x060077DD RID: 30685 RVA: 0x002D4964 File Offset: 0x002D2B64
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -250,7 +263,7 @@ public class XUiC_CharacterCosmeticsListWindow : XUiController
 		}
 	}
 
-	// Token: 0x060077B9 RID: 30649 RVA: 0x002D32DC File Offset: 0x002D14DC
+	// Token: 0x060077DE RID: 30686 RVA: 0x002D49B8 File Offset: 0x002D2BB8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -302,33 +315,33 @@ public class XUiC_CharacterCosmeticsListWindow : XUiController
 		return true;
 	}
 
-	// Token: 0x04005898 RID: 22680
+	// Token: 0x040058AD RID: 22701
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_CharacterCosmeticList cosmeticGrid;
 
-	// Token: 0x04005899 RID: 22681
+	// Token: 0x040058AE RID: 22702
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_CategoryList categoryList;
 
-	// Token: 0x0400589A RID: 22682
+	// Token: 0x040058AF RID: 22703
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SimpleButton btnApply;
 
-	// Token: 0x0400589B RID: 22683
+	// Token: 0x040058B0 RID: 22704
 	public EquipmentSlots selectedSlot;
 
-	// Token: 0x0400589C RID: 22684
+	// Token: 0x040058B1 RID: 22705
 	public static string defaultSelectedElement;
 
-	// Token: 0x0400589D RID: 22685
+	// Token: 0x040058B2 RID: 22706
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput txtInput;
 
-	// Token: 0x0400589E RID: 22686
+	// Token: 0x040058B3 RID: 22707
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string filterText = "";
 
-	// Token: 0x0400589F RID: 22687
+	// Token: 0x040058B4 RID: 22708
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemClass[] _cachedCosmeticSlots;
 }

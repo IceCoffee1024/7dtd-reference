@@ -7,10 +7,10 @@ using GameEvent.SequenceDecisions;
 using GameEvent.SequenceLoops;
 using GameEvent.SequenceRequirements;
 
-// Token: 0x02000D28 RID: 3368
+// Token: 0x02000D29 RID: 3369
 public class GameEventsFromXml
 {
-	// Token: 0x06006627 RID: 26151 RVA: 0x00283974 File Offset: 0x00281B74
+	// Token: 0x06006648 RID: 26184 RVA: 0x00284CEC File Offset: 0x00282EEC
 	public static IEnumerator CreateGameEvents(XmlFile xmlFile)
 	{
 		XElement root = xmlFile.XmlDoc.Root;
@@ -74,13 +74,13 @@ public class GameEventsFromXml
 		yield break;
 	}
 
-	// Token: 0x06006628 RID: 26152 RVA: 0x00283983 File Offset: 0x00281B83
+	// Token: 0x06006649 RID: 26185 RVA: 0x00284CFB File Offset: 0x00282EFB
 	public static void Reload(XmlFile xmlFile)
 	{
 		ThreadManager.RunCoroutineSync(GameEventsFromXml.CreateGameEvents(xmlFile));
 	}
 
-	// Token: 0x06006629 RID: 26153 RVA: 0x00283990 File Offset: 0x00281B90
+	// Token: 0x0600664A RID: 26186 RVA: 0x00284D08 File Offset: 0x00282F08
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseGameEventSequence(XElement e)
 	{
@@ -147,7 +147,7 @@ public class GameEventsFromXml
 		GameEventManager.Current.AddSequence(gameEventActionSequence);
 	}
 
-	// Token: 0x0600662A RID: 26154 RVA: 0x00283B9C File Offset: 0x00281D9C
+	// Token: 0x0600664B RID: 26187 RVA: 0x00284F14 File Offset: 0x00283114
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static BaseAction ParseGameEventSequenceAction(XElement e, GameEventActionSequence owner, bool addToSequence = true)
 	{
@@ -199,7 +199,7 @@ public class GameEventsFromXml
 		return baseAction;
 	}
 
-	// Token: 0x0600662B RID: 26155 RVA: 0x00283D00 File Offset: 0x00281F00
+	// Token: 0x0600664C RID: 26188 RVA: 0x00285078 File Offset: 0x00283278
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static BaseAction ParseGameEventSequenceLoop(XElement e, GameEventActionSequence owner, bool addToSequence = true)
 	{
@@ -286,7 +286,7 @@ public class GameEventsFromXml
 		return baseLoop;
 	}
 
-	// Token: 0x0600662C RID: 26156 RVA: 0x00283F84 File Offset: 0x00282184
+	// Token: 0x0600664D RID: 26189 RVA: 0x002852FC File Offset: 0x002834FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static BaseAction ParseGameEventSequenceWait(XElement e, GameEventActionSequence owner, bool addToSequence = true)
 	{
@@ -338,7 +338,7 @@ public class GameEventsFromXml
 		return baseWait;
 	}
 
-	// Token: 0x0600662D RID: 26157 RVA: 0x002840E8 File Offset: 0x002822E8
+	// Token: 0x0600664E RID: 26190 RVA: 0x00285460 File Offset: 0x00283660
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static BaseRequirement ParseGameEventSequenceRequirement(XElement e, GameEventActionSequence owner)
 	{
@@ -383,7 +383,7 @@ public class GameEventsFromXml
 		return baseRequirement;
 	}
 
-	// Token: 0x0600662E RID: 26158 RVA: 0x00284204 File Offset: 0x00282404
+	// Token: 0x0600664F RID: 26191 RVA: 0x0028557C File Offset: 0x0028377C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static BaseAction ParseGameEventSequenceDecision(XElement e, GameEventActionSequence owner, bool addToSequence = true)
 	{
@@ -446,7 +446,7 @@ public class GameEventsFromXml
 		return baseDecision;
 	}
 
-	// Token: 0x0600662F RID: 26159 RVA: 0x002843B0 File Offset: 0x002825B0
+	// Token: 0x06006650 RID: 26192 RVA: 0x00285728 File Offset: 0x00283928
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static BaseRequirement ParseGameEventActionRequirement(XElement e, BaseAction owner)
 	{
@@ -491,7 +491,7 @@ public class GameEventsFromXml
 		return baseRequirement;
 	}
 
-	// Token: 0x06006630 RID: 26160 RVA: 0x002844CC File Offset: 0x002826CC
+	// Token: 0x06006651 RID: 26193 RVA: 0x00285844 File Offset: 0x00283A44
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseGameEventSequenceVariable(XElement e, GameEventActionSequence owner)
 	{

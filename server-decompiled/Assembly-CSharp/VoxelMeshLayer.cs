@@ -2,10 +2,10 @@
 using System.Threading;
 using UnityEngine;
 
-// Token: 0x02000C02 RID: 3074
+// Token: 0x02000C03 RID: 3075
 public class VoxelMeshLayer : IMemoryPoolableObject
 {
-	// Token: 0x06005C0B RID: 23563 RVA: 0x0023E8DC File Offset: 0x0023CADC
+	// Token: 0x06005C2B RID: 23595 RVA: 0x0023FBFC File Offset: 0x0023DDFC
 	public VoxelMeshLayer()
 	{
 		this.idx = 0;
@@ -17,7 +17,7 @@ public class VoxelMeshLayer : IMemoryPoolableObject
 		Interlocked.Increment(ref VoxelMeshLayer.InstanceCount);
 	}
 
-	// Token: 0x06005C0C RID: 23564 RVA: 0x0023E940 File Offset: 0x0023CB40
+	// Token: 0x06005C2C RID: 23596 RVA: 0x0023FC60 File Offset: 0x0023DE60
 	public void Reset()
 	{
 		for (int i = 0; i < this.meshes.Length; i++)
@@ -31,7 +31,7 @@ public class VoxelMeshLayer : IMemoryPoolableObject
 		this.pendingCopyOperations = 0;
 	}
 
-	// Token: 0x06005C0D RID: 23565 RVA: 0x0023E986 File Offset: 0x0023CB86
+	// Token: 0x06005C2D RID: 23597 RVA: 0x0023FCA6 File Offset: 0x0023DEA6
 	public void Cleanup()
 	{
 		if (this.cleanedUp)
@@ -42,13 +42,13 @@ public class VoxelMeshLayer : IMemoryPoolableObject
 		this.cleanedUp = true;
 	}
 
-	// Token: 0x06005C0E RID: 23566 RVA: 0x0023E9A3 File Offset: 0x0023CBA3
+	// Token: 0x06005C2E RID: 23598 RVA: 0x0023FCC3 File Offset: 0x0023DEC3
 	public static void StaticCleanup()
 	{
 		VoxelMeshLayer.InstanceCount = 0;
 	}
 
-	// Token: 0x06005C0F RID: 23567 RVA: 0x0023E9AC File Offset: 0x0023CBAC
+	// Token: 0x06005C2F RID: 23599 RVA: 0x0023FCCC File Offset: 0x0023DECC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public ~VoxelMeshLayer()
 	{
@@ -58,7 +58,7 @@ public class VoxelMeshLayer : IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x06005C10 RID: 23568 RVA: 0x0023E9F8 File Offset: 0x0023CBF8
+	// Token: 0x06005C30 RID: 23600 RVA: 0x0023FD18 File Offset: 0x0023DF18
 	public void SizeToChunkDefaults()
 	{
 		for (int i = 0; i < this.meshes.Length; i++)
@@ -67,7 +67,7 @@ public class VoxelMeshLayer : IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x06005C11 RID: 23569 RVA: 0x0023EA28 File Offset: 0x0023CC28
+	// Token: 0x06005C31 RID: 23601 RVA: 0x0023FD48 File Offset: 0x0023DF48
 	public bool HasContent()
 	{
 		for (int i = 0; i < this.meshes.Length; i++)
@@ -80,7 +80,7 @@ public class VoxelMeshLayer : IMemoryPoolableObject
 		return false;
 	}
 
-	// Token: 0x06005C12 RID: 23570 RVA: 0x0023EA60 File Offset: 0x0023CC60
+	// Token: 0x06005C32 RID: 23602 RVA: 0x0023FD80 File Offset: 0x0023DF80
 	public int GetTris()
 	{
 		int num = 0;
@@ -91,19 +91,19 @@ public class VoxelMeshLayer : IMemoryPoolableObject
 		return num;
 	}
 
-	// Token: 0x06005C13 RID: 23571 RVA: 0x0023EA93 File Offset: 0x0023CC93
+	// Token: 0x06005C33 RID: 23603 RVA: 0x0023FDB3 File Offset: 0x0023DFB3
 	public int GetTrisInMesh(int _idx)
 	{
 		return this.meshes[_idx].Triangles;
 	}
 
-	// Token: 0x06005C14 RID: 23572 RVA: 0x0023EAA2 File Offset: 0x0023CCA2
+	// Token: 0x06005C34 RID: 23604 RVA: 0x0023FDC2 File Offset: 0x0023DFC2
 	public int GetSizeOfMesh(int _idx)
 	{
 		return this.meshes[_idx].Size;
 	}
 
-	// Token: 0x06005C15 RID: 23573 RVA: 0x0023EAB1 File Offset: 0x0023CCB1
+	// Token: 0x06005C35 RID: 23605 RVA: 0x0023FDD1 File Offset: 0x0023DFD1
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public int CopyToMesh(int _meshIdx, MeshFilter _mf, MeshRenderer _mr, int _lodLevel)
 	{
@@ -114,7 +114,7 @@ public class VoxelMeshLayer : IMemoryPoolableObject
 		});
 	}
 
-	// Token: 0x06005C16 RID: 23574 RVA: 0x0023EADE File Offset: 0x0023CCDE
+	// Token: 0x06005C36 RID: 23606 RVA: 0x0023FDFE File Offset: 0x0023DFFE
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public void StartCopyMeshes()
 	{
@@ -125,14 +125,14 @@ public class VoxelMeshLayer : IMemoryPoolableObject
 		this.pendingCopyOperations++;
 	}
 
-	// Token: 0x06005C17 RID: 23575 RVA: 0x0023EB00 File Offset: 0x0023CD00
+	// Token: 0x06005C37 RID: 23607 RVA: 0x0023FE20 File Offset: 0x0023E020
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public void EndCopyMeshes()
 	{
 		this.TryFree();
 	}
 
-	// Token: 0x06005C18 RID: 23576 RVA: 0x0023EB09 File Offset: 0x0023CD09
+	// Token: 0x06005C38 RID: 23608 RVA: 0x0023FE29 File Offset: 0x0023E029
 	public bool TryFree()
 	{
 		this.pendingCopyOperations--;
@@ -144,19 +144,19 @@ public class VoxelMeshLayer : IMemoryPoolableObject
 		return true;
 	}
 
-	// Token: 0x040047CC RID: 18380
+	// Token: 0x040047DD RID: 18397
 	public int idx;
 
-	// Token: 0x040047CD RID: 18381
+	// Token: 0x040047DE RID: 18398
 	public VoxelMesh[] meshes;
 
-	// Token: 0x040047CE RID: 18382
+	// Token: 0x040047DF RID: 18399
 	public static int InstanceCount;
 
-	// Token: 0x040047CF RID: 18383
+	// Token: 0x040047E0 RID: 18400
 	public int pendingCopyOperations;
 
-	// Token: 0x040047D0 RID: 18384
+	// Token: 0x040047E1 RID: 18401
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool cleanedUp;
 }

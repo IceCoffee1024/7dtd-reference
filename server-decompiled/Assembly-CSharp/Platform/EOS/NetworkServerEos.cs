@@ -9,11 +9,11 @@ using UnityEngine.Networking;
 
 namespace Platform.EOS
 {
-	// Token: 0x02001D5D RID: 7517
+	// Token: 0x02001D7E RID: 7550
 	public class NetworkServerEos : IPlatformNetworkServer, INetworkServer
 	{
-		// Token: 0x17001C5D RID: 7261
-		// (get) Token: 0x0600DE92 RID: 56978 RVA: 0x004F2D2A File Offset: 0x004F0F2A
+		// Token: 0x17001C7F RID: 7295
+		// (get) Token: 0x0600DF64 RID: 57188 RVA: 0x004F727E File Offset: 0x004F547E
 		public bool ServerRunning
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -23,7 +23,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DE93 RID: 56979 RVA: 0x004F2D34 File Offset: 0x004F0F34
+		// Token: 0x0600DF65 RID: 57189 RVA: 0x004F7288 File Offset: 0x004F5488
 		public NetworkServerEos(IPlatform _owner, IProtocolManagerProtocolInterface _protoManager)
 		{
 			this.owner = _owner;
@@ -83,7 +83,7 @@ namespace Platform.EOS
 			};
 		}
 
-		// Token: 0x0600DE94 RID: 56980 RVA: 0x004F2DA7 File Offset: 0x004F0FA7
+		// Token: 0x0600DF66 RID: 57190 RVA: 0x004F72FB File Offset: 0x004F54FB
 		public NetworkConnectionError StartServer(int _basePort, string _password)
 		{
 			if (this.ServerRunning)
@@ -97,13 +97,13 @@ namespace Platform.EOS
 			return NetworkConnectionError.NoError;
 		}
 
-		// Token: 0x0600DE95 RID: 56981 RVA: 0x004F2DE2 File Offset: 0x004F0FE2
+		// Token: 0x0600DF67 RID: 57191 RVA: 0x004F7336 File Offset: 0x004F5536
 		public void SetServerPassword(string _password)
 		{
 			this.serverPassword = (string.IsNullOrEmpty(_password) ? null : _password);
 		}
 
-		// Token: 0x0600DE96 RID: 56982 RVA: 0x004F2DF8 File Offset: 0x004F0FF8
+		// Token: 0x0600DF68 RID: 57192 RVA: 0x004F734C File Offset: 0x004F554C
 		public void StopServer()
 		{
 			if (!this.ServerRunning)
@@ -131,14 +131,14 @@ namespace Platform.EOS
 			Log.Out("[EOS-P2PS] Server stopped");
 		}
 
-		// Token: 0x0600DE97 RID: 56983 RVA: 0x004F2EB4 File Offset: 0x004F10B4
+		// Token: 0x0600DF69 RID: 57193 RVA: 0x004F7408 File Offset: 0x004F5608
 		public void DropClient(ClientInfo _clientInfo, bool _clientDisconnect)
 		{
 			ProductUserId productUserId = ((UserIdentifierEos)_clientInfo.CrossplatformId).ProductUserId;
 			ThreadManager.StartCoroutine(this.dropLater(productUserId, 0.2f));
 		}
 
-		// Token: 0x0600DE98 RID: 56984 RVA: 0x004F2EE4 File Offset: 0x004F10E4
+		// Token: 0x0600DF6A RID: 57194 RVA: 0x004F7438 File Offset: 0x004F5638
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator dropLater(ProductUserId _id, float _delay)
 		{
@@ -173,7 +173,7 @@ namespace Platform.EOS
 			yield break;
 		}
 
-		// Token: 0x0600DE99 RID: 56985 RVA: 0x004F2F01 File Offset: 0x004F1101
+		// Token: 0x0600DF6B RID: 57195 RVA: 0x004F7455 File Offset: 0x004F5655
 		public NetworkError SendData(ClientInfo _clientInfo, int _channel, ArrayListMP<byte> _data, bool _reliableDelivery = true)
 		{
 			if (this.ServerRunning)
@@ -188,7 +188,7 @@ namespace Platform.EOS
 			return NetworkError.Ok;
 		}
 
-		// Token: 0x0600DE9A RID: 56986 RVA: 0x004F2F34 File Offset: 0x004F1134
+		// Token: 0x0600DF6C RID: 57196 RVA: 0x004F7488 File Offset: 0x004F5688
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void ConnectionRequestHandler(ref OnIncomingConnectionRequestInfo _data)
 		{
@@ -235,7 +235,7 @@ namespace Platform.EOS
 			};
 		}
 
-		// Token: 0x0600DE9B RID: 56987 RVA: 0x004F3088 File Offset: 0x004F1288
+		// Token: 0x0600DF6D RID: 57197 RVA: 0x004F75DC File Offset: 0x004F57DC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void ConnectionEstablishedHandler(ref OnPeerConnectionEstablishedInfo _data)
 		{
@@ -246,7 +246,7 @@ namespace Platform.EOS
 			Log.Out(string.Format("[EOS-P2PS] Connection established: {0}", _data.RemoteUserId));
 		}
 
-		// Token: 0x0600DE9C RID: 56988 RVA: 0x004F30A8 File Offset: 0x004F12A8
+		// Token: 0x0600DF6E RID: 57198 RVA: 0x004F75FC File Offset: 0x004F57FC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void ConnectionClosedHandler(ref OnRemoteConnectionClosedInfo _data)
 		{
@@ -281,7 +281,7 @@ namespace Platform.EOS
 			this.OnPlayerDisconnected(remoteUserId);
 		}
 
-		// Token: 0x0600DE9D RID: 56989 RVA: 0x004F3198 File Offset: 0x004F1398
+		// Token: 0x0600DF6F RID: 57199 RVA: 0x004F76EC File Offset: 0x004F58EC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void IncomingPacketQueueFullHandler(ref OnIncomingPacketQueueFullInfo _data)
 		{
@@ -292,7 +292,7 @@ namespace Platform.EOS
 			Log.Error(string.Format("[EOS-P2PS] Packet queue full: Chn={0}, IncSize={1}, Used={2}, Max={3}", new object[] { _data.OverflowPacketChannel, _data.OverflowPacketSizeBytes, _data.PacketQueueCurrentSizeBytes, _data.PacketQueueMaxSizeBytes }));
 		}
 
-		// Token: 0x0600DE9E RID: 56990 RVA: 0x004F31FC File Offset: 0x004F13FC
+		// Token: 0x0600DF70 RID: 57200 RVA: 0x004F7750 File Offset: 0x004F5950
 		public void Update()
 		{
 			if (!this.ServerRunning)
@@ -398,7 +398,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DE9F RID: 56991 RVA: 0x004F34F8 File Offset: 0x004F16F8
+		// Token: 0x0600DF71 RID: 57201 RVA: 0x004F7A4C File Offset: 0x004F5C4C
 		public void LateUpdate()
 		{
 			if (!this.ServerRunning)
@@ -417,7 +417,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DEA0 RID: 56992 RVA: 0x004F35A4 File Offset: 0x004F17A4
+		// Token: 0x0600DF72 RID: 57202 RVA: 0x004F7AF8 File Offset: 0x004F5CF8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void sendBuffers(BlockingQueue<NetworkCommonEos.SendInfo> _buffers, PacketReliability _queue)
 		{
@@ -452,7 +452,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DEA1 RID: 56993 RVA: 0x004F36C8 File Offset: 0x004F18C8
+		// Token: 0x0600DF73 RID: 57203 RVA: 0x004F7C1C File Offset: 0x004F5E1C
 		public string GetIP(ClientInfo _cInfo)
 		{
 			NetworkServerEos.ConnectionInformation connectionInformation;
@@ -463,7 +463,7 @@ namespace Platform.EOS
 			return NetworkUtils.ToAddr(connectionInformation.Ip);
 		}
 
-		// Token: 0x0600DEA2 RID: 56994 RVA: 0x004F3708 File Offset: 0x004F1908
+		// Token: 0x0600DF74 RID: 57204 RVA: 0x004F7C5C File Offset: 0x004F5E5C
 		public int GetPing(ClientInfo _cInfo)
 		{
 			NetworkServerEos.ConnectionInformation connectionInformation;
@@ -479,7 +479,7 @@ namespace Platform.EOS
 			return num / 50;
 		}
 
-		// Token: 0x0600DEA3 RID: 56995 RVA: 0x004F3754 File Offset: 0x004F1954
+		// Token: 0x0600DF75 RID: 57205 RVA: 0x004F7CA8 File Offset: 0x004F5EA8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnPlayerDisconnected(ProductUserId _id)
 		{
@@ -488,13 +488,13 @@ namespace Platform.EOS
 			SingletonMonoBehaviour<ConnectionManager>.Instance.Net_PlayerDisconnected(clientInfo);
 		}
 
-		// Token: 0x0600DEA4 RID: 56996 RVA: 0x000321FF File Offset: 0x000303FF
+		// Token: 0x0600DF76 RID: 57206 RVA: 0x00032197 File Offset: 0x00030397
 		public string GetServerPorts(int _basePort)
 		{
 			return "";
 		}
 
-		// Token: 0x0600DEA5 RID: 56997 RVA: 0x004F3784 File Offset: 0x004F1984
+		// Token: 0x0600DF77 RID: 57207 RVA: 0x004F7CD8 File Offset: 0x004F5ED8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool Authenticate(ProductUserId _id, string _password)
 		{
@@ -510,7 +510,7 @@ namespace Platform.EOS
 			return true;
 		}
 
-		// Token: 0x0600DEA6 RID: 56998 RVA: 0x004F3800 File Offset: 0x004F1A00
+		// Token: 0x0600DF78 RID: 57208 RVA: 0x004F7D54 File Offset: 0x004F5F54
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnPlayerConnected(ProductUserId _id)
 		{
@@ -528,7 +528,7 @@ namespace Platform.EOS
 			SingletonMonoBehaviour<ConnectionManager>.Instance.Net_PlayerConnected(clientInfo);
 		}
 
-		// Token: 0x0600DEA7 RID: 56999 RVA: 0x004F3878 File Offset: 0x004F1A78
+		// Token: 0x0600DF79 RID: 57209 RVA: 0x004F7DCC File Offset: 0x004F5FCC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void FlushBuffer(ProductUserId _id)
 		{
@@ -554,7 +554,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DEA8 RID: 57000 RVA: 0x004F3930 File Offset: 0x004F1B30
+		// Token: 0x0600DF7A RID: 57210 RVA: 0x004F7E84 File Offset: 0x004F6084
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void UpdatePing(ProductUserId _sourceId, byte[] _data, long _curTime)
 		{
@@ -569,50 +569,50 @@ namespace Platform.EOS
 			connectionInformation.Pings[connectionInformation.LastPingIndex] = num2;
 		}
 
-		// Token: 0x0600DEA9 RID: 57001 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600DF7B RID: 57211 RVA: 0x000027FC File Offset: 0x000009FC
 		public void SetLatencySimulation(bool _enable, int _minLatency, int _maxLatency)
 		{
 		}
 
-		// Token: 0x0600DEAA RID: 57002 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600DF7C RID: 57212 RVA: 0x000027FC File Offset: 0x000009FC
 		public void SetPacketLossSimulation(bool _enable, int _chance)
 		{
 		}
 
-		// Token: 0x0600DEAB RID: 57003 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600DF7D RID: 57213 RVA: 0x000027FC File Offset: 0x000009FC
 		public void EnableStatistics()
 		{
 		}
 
-		// Token: 0x0600DEAC RID: 57004 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600DF7E RID: 57214 RVA: 0x000027FC File Offset: 0x000009FC
 		public void DisableStatistics()
 		{
 		}
 
-		// Token: 0x0600DEAD RID: 57005 RVA: 0x000321FF File Offset: 0x000303FF
+		// Token: 0x0600DF7F RID: 57215 RVA: 0x00032197 File Offset: 0x00030397
 		public string PrintNetworkStatistics()
 		{
 			return "";
 		}
 
-		// Token: 0x0600DEAE RID: 57006 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600DF80 RID: 57216 RVA: 0x000027FC File Offset: 0x000009FC
 		public void ResetNetworkStatistics()
 		{
 		}
 
-		// Token: 0x0600DEAF RID: 57007 RVA: 0x004F3984 File Offset: 0x004F1B84
+		// Token: 0x0600DF81 RID: 57217 RVA: 0x004F7ED8 File Offset: 0x004F60D8
 		public int GetMaximumPacketSize(ClientInfo _cInfo, bool _reliable = false)
 		{
 			return 1170;
 		}
 
-		// Token: 0x0600DEB0 RID: 57008 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x0600DF82 RID: 57218 RVA: 0x00010C96 File Offset: 0x0000EE96
 		public int GetBadPacketCount(ClientInfo _cInfo)
 		{
 			return 0;
 		}
 
-		// Token: 0x0600DEB1 RID: 57009 RVA: 0x004F398C File Offset: 0x004F1B8C
+		// Token: 0x0600DF83 RID: 57219 RVA: 0x004F7EE0 File Offset: 0x004F60E0
 		// Note: this type is marked as 'beforefieldinit'.
 		[PublicizedFrom(EAccessModifier.Private)]
 		static NetworkServerEos()
@@ -625,99 +625,99 @@ namespace Platform.EOS
 			NetworkServerEos.timeData = new ArraySegment<byte>(array2);
 		}
 
-		// Token: 0x0400A80C RID: 43020
+		// Token: 0x0400A8A2 RID: 43170
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string socketName = "Game";
 
-		// Token: 0x0400A80D RID: 43021
+		// Token: 0x0400A8A3 RID: 43171
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IPlatform owner;
 
-		// Token: 0x0400A80E RID: 43022
+		// Token: 0x0400A8A4 RID: 43172
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly IProtocolManagerProtocolInterface protoManager;
 
-		// Token: 0x0400A80F RID: 43023
+		// Token: 0x0400A8A5 RID: 43173
 		[PublicizedFrom(EAccessModifier.Private)]
 		public P2PInterface ptpInterface;
 
-		// Token: 0x0400A810 RID: 43024
+		// Token: 0x0400A8A6 RID: 43174
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool serverStarted;
 
-		// Token: 0x0400A811 RID: 43025
+		// Token: 0x0400A8A7 RID: 43175
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int PingCount = 50;
 
-		// Token: 0x0400A812 RID: 43026
+		// Token: 0x0400A8A8 RID: 43176
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Dictionary<ProductUserId, NetworkServerEos.ConnectionInformation> connections = new Dictionary<ProductUserId, NetworkServerEos.ConnectionInformation>();
 
-		// Token: 0x0400A813 RID: 43027
+		// Token: 0x0400A8A9 RID: 43177
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly BlockingQueue<NetworkCommonEos.SendInfo> sendBufs = new BlockingQueue<NetworkCommonEos.SendInfo>();
 
-		// Token: 0x0400A814 RID: 43028
+		// Token: 0x0400A8AA RID: 43178
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly BlockingQueue<NetworkCommonEos.SendInfo> sendBufsUnreliable = new BlockingQueue<NetworkCommonEos.SendInfo>();
 
-		// Token: 0x0400A815 RID: 43029
+		// Token: 0x0400A8AB RID: 43179
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string serverPassword;
 
-		// Token: 0x0400A816 RID: 43030
+		// Token: 0x0400A8AC RID: 43180
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ProductUserId localUser;
 
-		// Token: 0x0400A817 RID: 43031
+		// Token: 0x0400A8AD RID: 43181
 		[PublicizedFrom(EAccessModifier.Private)]
 		public SocketId socketId;
 
-		// Token: 0x0400A818 RID: 43032
+		// Token: 0x0400A8AE RID: 43182
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly ArraySegment<byte> receiveBuffer = new ArraySegment<byte>(new byte[1170]);
 
-		// Token: 0x0400A819 RID: 43033
+		// Token: 0x0400A8AF RID: 43183
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly ArraySegment<byte> passwordValidPacket = new ArraySegment<byte>(new byte[] { 50, 1 });
 
-		// Token: 0x0400A81A RID: 43034
+		// Token: 0x0400A8B0 RID: 43184
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly ArraySegment<byte> passwordInvalidPacket;
 
-		// Token: 0x0400A81B RID: 43035
+		// Token: 0x0400A8B1 RID: 43185
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly ArraySegment<byte> timeData;
 
-		// Token: 0x02001D5E RID: 7518
+		// Token: 0x02001D7F RID: 7551
 		[PublicizedFrom(EAccessModifier.Private)]
 		public enum EConnectionState
 		{
-			// Token: 0x0400A81D RID: 43037
+			// Token: 0x0400A8B3 RID: 43187
 			Disconnected,
-			// Token: 0x0400A81E RID: 43038
+			// Token: 0x0400A8B4 RID: 43188
 			Authenticating,
-			// Token: 0x0400A81F RID: 43039
+			// Token: 0x0400A8B5 RID: 43189
 			Connected
 		}
 
-		// Token: 0x02001D5F RID: 7519
+		// Token: 0x02001D80 RID: 7552
 		[PublicizedFrom(EAccessModifier.Private)]
 		public class ConnectionInformation
 		{
-			// Token: 0x0400A820 RID: 43040
+			// Token: 0x0400A8B6 RID: 43190
 			public NetworkServerEos.EConnectionState State;
 
-			// Token: 0x0400A821 RID: 43041
+			// Token: 0x0400A8B7 RID: 43191
 			public uint Ip;
 
-			// Token: 0x0400A822 RID: 43042
+			// Token: 0x0400A8B8 RID: 43192
 			public UserIdentifierEos UserIdentifier;
 
-			// Token: 0x0400A823 RID: 43043
+			// Token: 0x0400A8B9 RID: 43193
 			public int LastPingIndex = -1;
 
-			// Token: 0x0400A824 RID: 43044
+			// Token: 0x0400A8BA RID: 43194
 			public readonly int[] Pings = new int[50];
 		}
 	}

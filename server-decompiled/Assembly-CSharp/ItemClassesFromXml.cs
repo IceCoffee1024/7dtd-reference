@@ -6,10 +6,10 @@ using System.Xml.Linq;
 using UnityEngine;
 using XMLData.Item;
 
-// Token: 0x02000D2D RID: 3373
+// Token: 0x02000D2E RID: 3374
 public class ItemClassesFromXml
 {
-	// Token: 0x06006646 RID: 26182 RVA: 0x00284E4C File Offset: 0x0028304C
+	// Token: 0x06006667 RID: 26215 RVA: 0x002861C4 File Offset: 0x002843C4
 	public static void CreateItemsFromBlocks()
 	{
 		for (int i = 1; i < Block.ItemsStartHere; i++)
@@ -26,7 +26,7 @@ public class ItemClassesFromXml
 		}
 	}
 
-	// Token: 0x06006647 RID: 26183 RVA: 0x00284EC6 File Offset: 0x002830C6
+	// Token: 0x06006668 RID: 26216 RVA: 0x0028623E File Offset: 0x0028443E
 	public static IEnumerator CreateItems(XmlFile _xmlFile)
 	{
 		XElement root = _xmlFile.XmlDoc.Root;
@@ -64,7 +64,7 @@ public class ItemClassesFromXml
 		yield break;
 	}
 
-	// Token: 0x06006648 RID: 26184 RVA: 0x00284ED8 File Offset: 0x002830D8
+	// Token: 0x06006669 RID: 26217 RVA: 0x00286250 File Offset: 0x00284450
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void parseItem(XElement _node)
 	{
@@ -320,7 +320,7 @@ public class ItemClassesFromXml
 		itemClass2.Init();
 	}
 
-	// Token: 0x06006649 RID: 26185 RVA: 0x002858B0 File Offset: 0x00283AB0
+	// Token: 0x0600666A RID: 26218 RVA: 0x00286C28 File Offset: 0x00284E28
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void parseAnimation(XElement _node)
 	{
@@ -371,7 +371,7 @@ public class ItemClassesFromXml
 		}
 	}
 
-	// Token: 0x0600664A RID: 26186 RVA: 0x00285AB0 File Offset: 0x00283CB0
+	// Token: 0x0600666B RID: 26219 RVA: 0x00286E28 File Offset: 0x00285028
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void parseNoise(XElement _node)
 	{

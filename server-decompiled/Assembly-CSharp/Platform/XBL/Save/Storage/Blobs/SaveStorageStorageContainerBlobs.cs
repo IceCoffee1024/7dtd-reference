@@ -12,24 +12,24 @@ using Unity.XGamingRuntime.Interop;
 
 namespace Platform.XBL.Save.Storage.Blobs
 {
-	// Token: 0x02001CB7 RID: 7351
+	// Token: 0x02001CCB RID: 7371
 	public sealed class SaveStorageStorageContainerBlobs : ISaveStorageContainer, IDisposable
 	{
-		// Token: 0x0600D974 RID: 55668 RVA: 0x004DDB6E File Offset: 0x004DBD6E
+		// Token: 0x0600D9F0 RID: 55792 RVA: 0x004E138A File Offset: 0x004DF58A
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void LogWarning(string text)
 		{
 			Log.Warning("[XBL: SaveStorageStorageContainerBlobs] " + text);
 		}
 
-		// Token: 0x0600D975 RID: 55669 RVA: 0x004DDB80 File Offset: 0x004DBD80
+		// Token: 0x0600D9F1 RID: 55793 RVA: 0x004E139C File Offset: 0x004DF59C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void LogError(string text)
 		{
 			Log.Error("[XBL: SaveStorageStorageContainerBlobs] " + text);
 		}
 
-		// Token: 0x0600D976 RID: 55670 RVA: 0x004DDB92 File Offset: 0x004DBD92
+		// Token: 0x0600D9F2 RID: 55794 RVA: 0x004E13AE File Offset: 0x004DF5AE
 		[Conditional("DEBUG_SAVE_DATA_MANAGER")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void LogTrace(string text)
@@ -37,7 +37,7 @@ namespace Platform.XBL.Save.Storage.Blobs
 			Log.Out("[XBL: SaveStorageStorageContainerBlobs] " + text);
 		}
 
-		// Token: 0x0600D977 RID: 55671 RVA: 0x004DDBA4 File Offset: 0x004DBDA4
+		// Token: 0x0600D9F3 RID: 55795 RVA: 0x004E13C0 File Offset: 0x004DF5C0
 		public SaveStorageStorageContainerBlobs(string containerName, XGameSaveProviderHandle gameSaveProviderHandle, SingleThreadTaskScheduler taskScheduler)
 		{
 			using (this.m_lastAccessHelper.CreateScope())
@@ -69,7 +69,7 @@ namespace Platform.XBL.Save.Storage.Blobs
 			}
 		}
 
-		// Token: 0x0600D978 RID: 55672 RVA: 0x004DDC8C File Offset: 0x004DBE8C
+		// Token: 0x0600D9F4 RID: 55796 RVA: 0x004E14A8 File Offset: 0x004DF6A8
 		public void Dispose()
 		{
 			this.m_disposed = true;
@@ -129,8 +129,8 @@ namespace Platform.XBL.Save.Storage.Blobs
 			this.m_taskScheduler = null;
 		}
 
-		// Token: 0x17001B8E RID: 7054
-		// (get) Token: 0x0600D979 RID: 55673 RVA: 0x004DDDC4 File Offset: 0x004DBFC4
+		// Token: 0x17001BA6 RID: 7078
+		// (get) Token: 0x0600D9F5 RID: 55797 RVA: 0x004E15E0 File Offset: 0x004DF7E0
 		public bool IsDisposed
 		{
 			get
@@ -139,8 +139,8 @@ namespace Platform.XBL.Save.Storage.Blobs
 			}
 		}
 
-		// Token: 0x17001B8F RID: 7055
-		// (get) Token: 0x0600D97A RID: 55674 RVA: 0x004DDDCC File Offset: 0x004DBFCC
+		// Token: 0x17001BA7 RID: 7079
+		// (get) Token: 0x0600D9F6 RID: 55798 RVA: 0x004E15E8 File Offset: 0x004DF7E8
 		public string Name
 		{
 			get
@@ -149,8 +149,8 @@ namespace Platform.XBL.Save.Storage.Blobs
 			}
 		}
 
-		// Token: 0x17001B90 RID: 7056
-		// (get) Token: 0x0600D97B RID: 55675 RVA: 0x004DDDD4 File Offset: 0x004DBFD4
+		// Token: 0x17001BA8 RID: 7080
+		// (get) Token: 0x0600D9F7 RID: 55799 RVA: 0x004E15F0 File Offset: 0x004DF7F0
 		public DateTime LastAccessed
 		{
 			get
@@ -159,7 +159,7 @@ namespace Platform.XBL.Save.Storage.Blobs
 			}
 		}
 
-		// Token: 0x0600D97C RID: 55676 RVA: 0x004DDDE4 File Offset: 0x004DBFE4
+		// Token: 0x0600D9F8 RID: 55800 RVA: 0x004E1600 File Offset: 0x004DF800
 		public void Flush(bool waitForFlush)
 		{
 			Task task = this.StartProcessOperationsTask();
@@ -181,7 +181,7 @@ namespace Platform.XBL.Save.Storage.Blobs
 			}
 		}
 
-		// Token: 0x0600D97D RID: 55677 RVA: 0x004DDE38 File Offset: 0x004DC038
+		// Token: 0x0600D9F9 RID: 55801 RVA: 0x004E1654 File Offset: 0x004DF854
 		public bool TryEnumerateBlobInfos(out Unity.XGamingRuntime.XGameSaveBlobInfo[] blobInfos)
 		{
 			bool flag;
@@ -233,7 +233,7 @@ namespace Platform.XBL.Save.Storage.Blobs
 			return flag;
 		}
 
-		// Token: 0x0600D97E RID: 55678 RVA: 0x004DDFE0 File Offset: 0x004DC1E0
+		// Token: 0x0600D9FA RID: 55802 RVA: 0x004E17FC File Offset: 0x004DF9FC
 		public Unity.XGamingRuntime.XGameSaveBlobInfo GetBlobInfo(string blobName)
 		{
 			Unity.XGamingRuntime.XGameSaveBlobInfo xgameSaveBlobInfo;
@@ -287,7 +287,7 @@ namespace Platform.XBL.Save.Storage.Blobs
 			return xgameSaveBlobInfo;
 		}
 
-		// Token: 0x0600D97F RID: 55679 RVA: 0x004DE16C File Offset: 0x004DC36C
+		// Token: 0x0600D9FB RID: 55803 RVA: 0x004E1988 File Offset: 0x004DFB88
 		public RefCountedBuffer[] GetBlobs(string[] blobNames, StringSpan debugIdentifier)
 		{
 			RefCountedBuffer[] array4;
@@ -436,7 +436,7 @@ namespace Platform.XBL.Save.Storage.Blobs
 			return array4;
 		}
 
-		// Token: 0x0600D980 RID: 55680 RVA: 0x004DE588 File Offset: 0x004DC788
+		// Token: 0x0600D9FC RID: 55804 RVA: 0x004E1DA4 File Offset: 0x004DFFA4
 		public void SetBlob(string blobName, RefCountedBuffer blobData)
 		{
 			using (this.m_lastAccessHelper.CreateScope())
@@ -445,7 +445,7 @@ namespace Platform.XBL.Save.Storage.Blobs
 			}
 		}
 
-		// Token: 0x0600D981 RID: 55681 RVA: 0x004DE5D0 File Offset: 0x004DC7D0
+		// Token: 0x0600D9FD RID: 55805 RVA: 0x004E1DEC File Offset: 0x004DFFEC
 		public void DeleteBlob(string blobName)
 		{
 			using (this.m_lastAccessHelper.CreateScope())
@@ -454,7 +454,7 @@ namespace Platform.XBL.Save.Storage.Blobs
 			}
 		}
 
-		// Token: 0x0600D982 RID: 55682 RVA: 0x004DE618 File Offset: 0x004DC818
+		// Token: 0x0600D9FE RID: 55806 RVA: 0x004E1E34 File Offset: 0x004E0034
 		public int GetQueuedUsed()
 		{
 			int num = 0;
@@ -471,7 +471,7 @@ namespace Platform.XBL.Save.Storage.Blobs
 			return num;
 		}
 
-		// Token: 0x0600D983 RID: 55683 RVA: 0x004DE690 File Offset: 0x004DC890
+		// Token: 0x0600D9FF RID: 55807 RVA: 0x004E1EAC File Offset: 0x004E00AC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Task StartProcessOperationsTask()
 		{
@@ -500,7 +500,7 @@ namespace Platform.XBL.Save.Storage.Blobs
 			return task;
 		}
 
-		// Token: 0x0600D984 RID: 55684 RVA: 0x004DE758 File Offset: 0x004DC958
+		// Token: 0x0600DA00 RID: 55808 RVA: 0x004E1F74 File Offset: 0x004E0174
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void EnqueueBlobOperation(SaveStorageStorageContainerBlobs.BlobOperation operation)
 		{
@@ -525,7 +525,7 @@ namespace Platform.XBL.Save.Storage.Blobs
 			this.StartProcessOperationsTask();
 		}
 
-		// Token: 0x0600D985 RID: 55685 RVA: 0x004DE838 File Offset: 0x004DCA38
+		// Token: 0x0600DA01 RID: 55809 RVA: 0x004E2054 File Offset: 0x004E0254
 		[PublicizedFrom(EAccessModifier.Private)]
 		public async Task ProcessOperations(CancellationToken cancellationToken, Task waitSkipTask)
 		{
@@ -566,7 +566,7 @@ namespace Platform.XBL.Save.Storage.Blobs
 			}
 		}
 
-		// Token: 0x0600D989 RID: 55689 RVA: 0x004DE8EC File Offset: 0x004DCAEC
+		// Token: 0x0600DA05 RID: 55813 RVA: 0x004E2108 File Offset: 0x004E0308
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void <ProcessOperations>g__DoSingleUpdate|40_0()
@@ -683,91 +683,91 @@ namespace Platform.XBL.Save.Storage.Blobs
 			}
 		}
 
-		// Token: 0x0400A551 RID: 42321
+		// Token: 0x0400A5C4 RID: 42436
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int MaxBlobSize = 16777216;
 
-		// Token: 0x0400A552 RID: 42322
+		// Token: 0x0400A5C5 RID: 42437
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int MaxUpdateSize = 16777216;
 
-		// Token: 0x0400A553 RID: 42323
+		// Token: 0x0400A5C6 RID: 42438
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly TimeSpan GetBlobsWaitReportingInterval = TimeSpan.FromSeconds(1.0);
 
-		// Token: 0x0400A554 RID: 42324
+		// Token: 0x0400A5C7 RID: 42439
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly TimeSpan EnqueueBlobOperationWaitReportingInterval = TimeSpan.FromSeconds(1.0);
 
-		// Token: 0x0400A555 RID: 42325
+		// Token: 0x0400A5C8 RID: 42440
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly TimeSpan BlobQueueDelay = TimeSpan.FromSeconds(5.0);
 
-		// Token: 0x0400A556 RID: 42326
+		// Token: 0x0400A5C9 RID: 42441
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly LastAccessHelper m_lastAccessHelper = new LastAccessHelper();
 
-		// Token: 0x0400A557 RID: 42327
+		// Token: 0x0400A5CA RID: 42442
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool m_disposed;
 
-		// Token: 0x0400A558 RID: 42328
+		// Token: 0x0400A5CB RID: 42443
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly string m_containerName;
 
-		// Token: 0x0400A559 RID: 42329
+		// Token: 0x0400A5CC RID: 42444
 		[PublicizedFrom(EAccessModifier.Private)]
 		public SingleThreadTaskScheduler m_taskScheduler;
 
-		// Token: 0x0400A55A RID: 42330
+		// Token: 0x0400A5CD RID: 42445
 		[PublicizedFrom(EAccessModifier.Private)]
 		public XGameSaveProviderHandle m_gameSaveProviderHandle;
 
-		// Token: 0x0400A55B RID: 42331
+		// Token: 0x0400A5CE RID: 42446
 		[PublicizedFrom(EAccessModifier.Private)]
 		public XGameSaveContainerHandle m_gameSaveContainerHandle;
 
-		// Token: 0x0400A55C RID: 42332
+		// Token: 0x0400A5CF RID: 42447
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ConcurrentQueue<SaveStorageStorageContainerBlobs.BlobOperation> m_operationsInput;
 
-		// Token: 0x0400A55D RID: 42333
+		// Token: 0x0400A5D0 RID: 42448
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ConcurrentDictionary<string, SaveStorageStorageContainerBlobs.BlobOperation> m_operationsInputLatest;
 
-		// Token: 0x0400A55E RID: 42334
+		// Token: 0x0400A5D1 RID: 42449
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int m_operationsTotalSize;
 
-		// Token: 0x0400A55F RID: 42335
+		// Token: 0x0400A5D2 RID: 42450
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly object m_processOperationsTaskLock = new object();
 
-		// Token: 0x0400A560 RID: 42336
+		// Token: 0x0400A5D3 RID: 42451
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<SaveStorageStorageContainerBlobs.BlobOperation> m_processOperationsToDo;
 
-		// Token: 0x0400A561 RID: 42337
+		// Token: 0x0400A5D4 RID: 42452
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Dictionary<string, SaveStorageStorageContainerBlobs.BlobOperation> m_processOperationsCurrent;
 
-		// Token: 0x0400A562 RID: 42338
+		// Token: 0x0400A5D5 RID: 42453
 		[PublicizedFrom(EAccessModifier.Private)]
 		public TaskCompletionSource<bool> m_processOperationsTaskWaitSkipTaskSource;
 
-		// Token: 0x0400A563 RID: 42339
+		// Token: 0x0400A5D6 RID: 42454
 		[PublicizedFrom(EAccessModifier.Private)]
 		public CancellationTokenSource m_processOperationsTaskCancellationTokenProvider;
 
-		// Token: 0x0400A564 RID: 42340
+		// Token: 0x0400A5D7 RID: 42455
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Task m_processOperationsTask;
 
-		// Token: 0x02001CB8 RID: 7352
+		// Token: 0x02001CCC RID: 7372
 		[PublicizedFrom(EAccessModifier.Private)]
 		public sealed class BlobOperation : IDisposable
 		{
-			// Token: 0x0600D98A RID: 55690 RVA: 0x004DEE20 File Offset: 0x004DD020
+			// Token: 0x0600DA06 RID: 55814 RVA: 0x004E263C File Offset: 0x004E083C
 			public BlobOperation(string name, RefCountedBuffer buffer)
 			{
 				this.m_name = name;
@@ -780,7 +780,7 @@ namespace Platform.XBL.Save.Storage.Blobs
 				}
 			}
 
-			// Token: 0x0600D98B RID: 55691 RVA: 0x004DEE81 File Offset: 0x004DD081
+			// Token: 0x0600DA07 RID: 55815 RVA: 0x004E269D File Offset: 0x004E089D
 			[PublicizedFrom(EAccessModifier.Private)]
 			public void Dispose(bool disposing)
 			{
@@ -798,22 +798,22 @@ namespace Platform.XBL.Save.Storage.Blobs
 				this.m_buffer = null;
 			}
 
-			// Token: 0x0600D98C RID: 55692 RVA: 0x004DEEB0 File Offset: 0x004DD0B0
+			// Token: 0x0600DA08 RID: 55816 RVA: 0x004E26CC File Offset: 0x004E08CC
 			public void Dispose()
 			{
 				this.Dispose(true);
 				GC.SuppressFinalize(this);
 			}
 
-			// Token: 0x0600D98D RID: 55693 RVA: 0x004DEEC0 File Offset: 0x004DD0C0
+			// Token: 0x0600DA09 RID: 55817 RVA: 0x004E26DC File Offset: 0x004E08DC
 			[PublicizedFrom(EAccessModifier.Protected)]
 			public ~BlobOperation()
 			{
 				this.Dispose(false);
 			}
 
-			// Token: 0x17001B91 RID: 7057
-			// (get) Token: 0x0600D98E RID: 55694 RVA: 0x004DEEF0 File Offset: 0x004DD0F0
+			// Token: 0x17001BA9 RID: 7081
+			// (get) Token: 0x0600DA0A RID: 55818 RVA: 0x004E270C File Offset: 0x004E090C
 			public bool IsDisposed
 			{
 				get
@@ -822,8 +822,8 @@ namespace Platform.XBL.Save.Storage.Blobs
 				}
 			}
 
-			// Token: 0x17001B92 RID: 7058
-			// (get) Token: 0x0600D98F RID: 55695 RVA: 0x004DEEF8 File Offset: 0x004DD0F8
+			// Token: 0x17001BAA RID: 7082
+			// (get) Token: 0x0600DA0B RID: 55819 RVA: 0x004E2714 File Offset: 0x004E0914
 			public string Name
 			{
 				get
@@ -832,8 +832,8 @@ namespace Platform.XBL.Save.Storage.Blobs
 				}
 			}
 
-			// Token: 0x17001B93 RID: 7059
-			// (get) Token: 0x0600D990 RID: 55696 RVA: 0x004DEF00 File Offset: 0x004DD100
+			// Token: 0x17001BAB RID: 7083
+			// (get) Token: 0x0600DA0C RID: 55820 RVA: 0x004E271C File Offset: 0x004E091C
 			public int Size
 			{
 				get
@@ -847,7 +847,7 @@ namespace Platform.XBL.Save.Storage.Blobs
 				}
 			}
 
-			// Token: 0x0600D991 RID: 55697 RVA: 0x004DEF13 File Offset: 0x004DD113
+			// Token: 0x0600DA0D RID: 55821 RVA: 0x004E272F File Offset: 0x004E092F
 			public RefCountedBuffer CreateRef()
 			{
 				RefCountedBuffer buffer = this.m_buffer;
@@ -858,8 +858,8 @@ namespace Platform.XBL.Save.Storage.Blobs
 				return buffer.CreateRef();
 			}
 
-			// Token: 0x17001B94 RID: 7060
-			// (get) Token: 0x0600D992 RID: 55698 RVA: 0x004DEF26 File Offset: 0x004DD126
+			// Token: 0x17001BAC RID: 7084
+			// (get) Token: 0x0600DA0E RID: 55822 RVA: 0x004E2742 File Offset: 0x004E0942
 			public bool Delete
 			{
 				get
@@ -868,19 +868,19 @@ namespace Platform.XBL.Save.Storage.Blobs
 				}
 			}
 
-			// Token: 0x0400A565 RID: 42341
+			// Token: 0x0400A5D8 RID: 42456
 			[PublicizedFrom(EAccessModifier.Private)]
 			public readonly string m_name;
 
-			// Token: 0x0400A566 RID: 42342
+			// Token: 0x0400A5D9 RID: 42457
 			[PublicizedFrom(EAccessModifier.Private)]
 			public readonly bool m_delete;
 
-			// Token: 0x0400A567 RID: 42343
+			// Token: 0x0400A5DA RID: 42458
 			[PublicizedFrom(EAccessModifier.Private)]
 			public RefCountedBuffer m_buffer;
 
-			// Token: 0x0400A568 RID: 42344
+			// Token: 0x0400A5DB RID: 42459
 			[PublicizedFrom(EAccessModifier.Private)]
 			public bool m_disposed;
 		}

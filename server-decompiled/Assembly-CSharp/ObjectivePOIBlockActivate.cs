@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020009AD RID: 2477
+// Token: 0x020009AE RID: 2478
 [Preserve]
 public class ObjectivePOIBlockActivate : BaseObjective
 {
-	// Token: 0x170007CC RID: 1996
-	// (get) Token: 0x0600483F RID: 18495 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170007CB RID: 1995
+	// (get) Token: 0x0600485E RID: 18526 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override BaseObjective.ObjectiveValueTypes ObjectiveValueType
 	{
 		get
@@ -17,8 +17,8 @@ public class ObjectivePOIBlockActivate : BaseObjective
 		}
 	}
 
-	// Token: 0x170007CD RID: 1997
-	// (get) Token: 0x06004840 RID: 18496 RVA: 0x001C27D4 File Offset: 0x001C09D4
+	// Token: 0x170007CC RID: 1996
+	// (get) Token: 0x0600485F RID: 18527 RVA: 0x001C31BC File Offset: 0x001C13BC
 	public override bool UpdateUI
 	{
 		get
@@ -27,20 +27,20 @@ public class ObjectivePOIBlockActivate : BaseObjective
 		}
 	}
 
-	// Token: 0x06004841 RID: 18497 RVA: 0x001C64FB File Offset: 0x001C46FB
+	// Token: 0x06004860 RID: 18528 RVA: 0x001C6F23 File Offset: 0x001C5123
 	public override void SetupQuestTag()
 	{
 		base.OwnerQuest.AddQuestTag(QuestEventManager.restorePowerTag);
 	}
 
-	// Token: 0x06004842 RID: 18498 RVA: 0x001C650D File Offset: 0x001C470D
+	// Token: 0x06004861 RID: 18529 RVA: 0x001C6F35 File Offset: 0x001C5135
 	public override void SetupObjective()
 	{
 		this.keyword = Localization.Get("ObjectiveRestorePower_keyword", false, null);
 		base.OwnerQuest.AddQuestTag(QuestEventManager.restorePowerTag);
 	}
 
-	// Token: 0x06004843 RID: 18499 RVA: 0x001C6534 File Offset: 0x001C4734
+	// Token: 0x06004862 RID: 18530 RVA: 0x001C6F5C File Offset: 0x001C515C
 	public override void SetupDisplay()
 	{
 		base.Description = this.keyword;
@@ -52,7 +52,7 @@ public class ObjectivePOIBlockActivate : BaseObjective
 		this.StatusText = string.Format("{0}/{1}", base.CurrentValue, this.neededCount);
 	}
 
-	// Token: 0x06004844 RID: 18500 RVA: 0x001C6588 File Offset: 0x001C4788
+	// Token: 0x06004863 RID: 18531 RVA: 0x001C6FB0 File Offset: 0x001C51B0
 	public override void AddHooks()
 	{
 		QuestEventManager.Current.AddObjectiveToBeUpdated(this);
@@ -62,7 +62,7 @@ public class ObjectivePOIBlockActivate : BaseObjective
 		QuestEventManager.Current.BlockActivate += this.Current_BlockActivate;
 	}
 
-	// Token: 0x06004845 RID: 18501 RVA: 0x001C65F8 File Offset: 0x001C47F8
+	// Token: 0x06004864 RID: 18532 RVA: 0x001C7020 File Offset: 0x001C5220
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Current_BlockDestroy(Block block, Vector3i blockPos)
 	{
@@ -77,7 +77,7 @@ public class ObjectivePOIBlockActivate : BaseObjective
 		base.OwnerQuest.CloseQuest(Quest.QuestState.Failed, null);
 	}
 
-	// Token: 0x06004846 RID: 18502 RVA: 0x001C6620 File Offset: 0x001C4820
+	// Token: 0x06004865 RID: 18533 RVA: 0x001C7048 File Offset: 0x001C5248
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Current_BlockActivate(string blockname, Vector3i blockPos)
 	{
@@ -104,7 +104,7 @@ public class ObjectivePOIBlockActivate : BaseObjective
 		}
 	}
 
-	// Token: 0x06004847 RID: 18503 RVA: 0x001C66E0 File Offset: 0x001C48E0
+	// Token: 0x06004866 RID: 18534 RVA: 0x001C7108 File Offset: 0x001C5308
 	public void AddActivatedBlock(Vector3i blockPos)
 	{
 		NavObjectManager.Instance.UnRegisterNavObjectByPosition(blockPos.ToVector3() + Vector3.one * 0.5f, this.NavObjectName);
@@ -113,7 +113,7 @@ public class ObjectivePOIBlockActivate : BaseObjective
 		this.activateList.Remove(blockPos);
 	}
 
-	// Token: 0x06004848 RID: 18504 RVA: 0x001C6738 File Offset: 0x001C4938
+	// Token: 0x06004867 RID: 18535 RVA: 0x001C7160 File Offset: 0x001C5360
 	public override void RemoveHooks()
 	{
 		QuestEventManager questEventManager = QuestEventManager.Current;
@@ -127,7 +127,7 @@ public class ObjectivePOIBlockActivate : BaseObjective
 		}
 	}
 
-	// Token: 0x06004849 RID: 18505 RVA: 0x001C679C File Offset: 0x001C499C
+	// Token: 0x06004868 RID: 18536 RVA: 0x001C71C4 File Offset: 0x001C53C4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ClearNavObjects()
 	{
@@ -142,7 +142,7 @@ public class ObjectivePOIBlockActivate : BaseObjective
 		this.activateList.Clear();
 	}
 
-	// Token: 0x0600484A RID: 18506 RVA: 0x001C680C File Offset: 0x001C4A0C
+	// Token: 0x06004869 RID: 18537 RVA: 0x001C7234 File Offset: 0x001C5434
 	public override void Refresh()
 	{
 		if (this.neededCount == -1)
@@ -173,7 +173,7 @@ public class ObjectivePOIBlockActivate : BaseObjective
 		}
 	}
 
-	// Token: 0x0600484B RID: 18507 RVA: 0x001C6900 File Offset: 0x001C4B00
+	// Token: 0x0600486A RID: 18538 RVA: 0x001C7328 File Offset: 0x001C5528
 	public override void Update(float deltaTime)
 	{
 		if (Time.time > this.updateTime)
@@ -209,7 +209,7 @@ public class ObjectivePOIBlockActivate : BaseObjective
 		}
 	}
 
-	// Token: 0x0600484C RID: 18508 RVA: 0x001C6A68 File Offset: 0x001C4C68
+	// Token: 0x0600486B RID: 18539 RVA: 0x001C7490 File Offset: 0x001C5690
 	public override bool SetupActivationList(Vector3 prefabPos, List<Vector3i> newActivateList)
 	{
 		Vector3 zero = Vector3.zero;
@@ -233,7 +233,7 @@ public class ObjectivePOIBlockActivate : BaseObjective
 		return true;
 	}
 
-	// Token: 0x0600484D RID: 18509 RVA: 0x001C6B30 File Offset: 0x001C4D30
+	// Token: 0x0600486C RID: 18540 RVA: 0x001C7558 File Offset: 0x001C5758
 	public override BaseObjective Clone()
 	{
 		ObjectivePOIBlockActivate objectivePOIBlockActivate = new ObjectivePOIBlockActivate();
@@ -244,7 +244,7 @@ public class ObjectivePOIBlockActivate : BaseObjective
 		return objectivePOIBlockActivate;
 	}
 
-	// Token: 0x0600484E RID: 18510 RVA: 0x001C6B70 File Offset: 0x001C4D70
+	// Token: 0x0600486D RID: 18541 RVA: 0x001C7598 File Offset: 0x001C5798
 	public override void ParseProperties(DynamicProperties properties)
 	{
 		base.ParseProperties(properties);
@@ -255,7 +255,7 @@ public class ObjectivePOIBlockActivate : BaseObjective
 		properties.ParseString(ObjectivePOIBlockActivate.PropEventComplete, ref this.completeEvent);
 	}
 
-	// Token: 0x0600484F RID: 18511 RVA: 0x001C6BBD File Offset: 0x001C4DBD
+	// Token: 0x0600486E RID: 18542 RVA: 0x001C75E5 File Offset: 0x001C57E5
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void InternalToParametersDictionary(ref Dictionary<string, object> parameters)
 	{
@@ -263,29 +263,29 @@ public class ObjectivePOIBlockActivate : BaseObjective
 		parameters.Add("count", this.neededCount);
 	}
 
-	// Token: 0x040039DB RID: 14811
+	// Token: 0x040039ED RID: 14829
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string localizedName = "";
 
-	// Token: 0x040039DC RID: 14812
+	// Token: 0x040039EE RID: 14830
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int neededCount = -1;
 
-	// Token: 0x040039DD RID: 14813
+	// Token: 0x040039EF RID: 14831
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string completeEvent = "";
 
-	// Token: 0x040039DE RID: 14814
+	// Token: 0x040039F0 RID: 14832
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<Vector3i> activateList;
 
-	// Token: 0x040039DF RID: 14815
+	// Token: 0x040039F1 RID: 14833
 	public static string PropBlockName = "block_index";
 
-	// Token: 0x040039E0 RID: 14816
+	// Token: 0x040039F2 RID: 14834
 	public static string PropEventComplete = "complete_event";
 
-	// Token: 0x040039E1 RID: 14817
+	// Token: 0x040039F3 RID: 14835
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new float updateTime;
 }

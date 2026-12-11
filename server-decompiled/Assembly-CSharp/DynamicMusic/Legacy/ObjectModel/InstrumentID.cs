@@ -5,24 +5,24 @@ using UnityEngine;
 
 namespace DynamicMusic.Legacy.ObjectModel
 {
-	// Token: 0x02001AFC RID: 6908
+	// Token: 0x02001B0E RID: 6926
 	public class InstrumentID : Dictionary<PlacementType, string>
 	{
 		// Token: 0x14000118 RID: 280
-		// (add) Token: 0x0600D01E RID: 53278 RVA: 0x004B4804 File Offset: 0x004B2A04
-		// (remove) Token: 0x0600D01F RID: 53279 RVA: 0x004B483C File Offset: 0x004B2A3C
+		// (add) Token: 0x0600D08E RID: 53390 RVA: 0x004B7B3C File Offset: 0x004B5D3C
+		// (remove) Token: 0x0600D08F RID: 53391 RVA: 0x004B7B74 File Offset: 0x004B5D74
 		public event InstrumentID.LoadFinishedAction OnLoadFinished;
 
-		// Token: 0x17001A46 RID: 6726
-		// (get) Token: 0x0600D020 RID: 53280 RVA: 0x004B4871 File Offset: 0x004B2A71
-		// (set) Token: 0x0600D021 RID: 53281 RVA: 0x004B4879 File Offset: 0x004B2A79
+		// Token: 0x17001A5C RID: 6748
+		// (get) Token: 0x0600D090 RID: 53392 RVA: 0x004B7BA9 File Offset: 0x004B5DA9
+		// (set) Token: 0x0600D091 RID: 53393 RVA: 0x004B7BB1 File Offset: 0x004B5DB1
 		public bool IsLoaded
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x0600D022 RID: 53282 RVA: 0x004B4882 File Offset: 0x004B2A82
+		// Token: 0x0600D092 RID: 53394 RVA: 0x004B7BBA File Offset: 0x004B5DBA
 		public InstrumentID()
 			: base(3)
 		{
@@ -31,7 +31,7 @@ namespace DynamicMusic.Legacy.ObjectModel
 			this.Clips = new EnumDictionary<PlacementType, AudioClip>(3);
 		}
 
-		// Token: 0x0600D023 RID: 53283 RVA: 0x004B48C0 File Offset: 0x004B2AC0
+		// Token: 0x0600D093 RID: 53395 RVA: 0x004B7BF8 File Offset: 0x004B5DF8
 		public void Load()
 		{
 			if (!this.IsLoaded)
@@ -44,7 +44,7 @@ namespace DynamicMusic.Legacy.ObjectModel
 			}
 		}
 
-		// Token: 0x0600D024 RID: 53284 RVA: 0x004B48EA File Offset: 0x004B2AEA
+		// Token: 0x0600D094 RID: 53396 RVA: 0x004B7C22 File Offset: 0x004B5E22
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator<bool> LoadClip()
 		{
@@ -130,14 +130,14 @@ namespace DynamicMusic.Legacy.ObjectModel
 			yield break;
 		}
 
-		// Token: 0x0600D025 RID: 53285 RVA: 0x004B48F9 File Offset: 0x004B2AF9
+		// Token: 0x0600D095 RID: 53397 RVA: 0x004B7C31 File Offset: 0x004B5E31
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnRequestFinished(AudioClip clip)
 		{
 			this.isClipLoaded = true;
 		}
 
-		// Token: 0x0600D026 RID: 53286 RVA: 0x004B4904 File Offset: 0x004B2B04
+		// Token: 0x0600D096 RID: 53398 RVA: 0x004B7C3C File Offset: 0x004B5E3C
 		public void Unload()
 		{
 			foreach (float[] array in this.ClipData.Values)
@@ -151,51 +151,51 @@ namespace DynamicMusic.Legacy.ObjectModel
 			this.Frequency = 44100;
 		}
 
-		// Token: 0x04009D88 RID: 40328
+		// Token: 0x04009DF3 RID: 40435
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator<bool> thisEnumerator;
 
-		// Token: 0x04009D8A RID: 40330
+		// Token: 0x04009DF5 RID: 40437
 		public static string BundlePath;
 
-		// Token: 0x04009D8B RID: 40331
+		// Token: 0x04009DF6 RID: 40438
 		public string Name;
 
-		// Token: 0x04009D8C RID: 40332
+		// Token: 0x04009DF7 RID: 40439
 		public string SourceName;
 
-		// Token: 0x04009D8D RID: 40333
+		// Token: 0x04009DF8 RID: 40440
 		public float Volume = 1f;
 
-		// Token: 0x04009D8E RID: 40334
+		// Token: 0x04009DF9 RID: 40441
 		public int Frames;
 
-		// Token: 0x04009D8F RID: 40335
+		// Token: 0x04009DFA RID: 40442
 		public int Samples;
 
-		// Token: 0x04009D90 RID: 40336
+		// Token: 0x04009DFB RID: 40443
 		public int Channels;
 
-		// Token: 0x04009D91 RID: 40337
+		// Token: 0x04009DFC RID: 40444
 		public int Frequency = 44100;
 
-		// Token: 0x04009D92 RID: 40338
+		// Token: 0x04009DFD RID: 40445
 		[PublicizedFrom(EAccessModifier.Private)]
 		public EnumDictionary<PlacementType, AudioClip> Clips;
 
-		// Token: 0x04009D93 RID: 40339
+		// Token: 0x04009DFE RID: 40446
 		public EnumDictionary<PlacementType, float[]> ClipData;
 
-		// Token: 0x04009D95 RID: 40341
+		// Token: 0x04009E00 RID: 40448
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool hasGrabbedClipProperties;
 
-		// Token: 0x04009D96 RID: 40342
+		// Token: 0x04009E01 RID: 40449
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool isClipLoaded;
 
-		// Token: 0x02001AFD RID: 6909
-		// (Invoke) Token: 0x0600D028 RID: 53288
+		// Token: 0x02001B0F RID: 6927
+		// (Invoke) Token: 0x0600D098 RID: 53400
 		public delegate void LoadFinishedAction();
 	}
 }

@@ -6,11 +6,11 @@ using UnityEngine;
 
 namespace mumblelib
 {
-	// Token: 0x02001702 RID: 5890
+	// Token: 0x02001712 RID: 5906
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static class Util
 	{
-		// Token: 0x0600B7E4 RID: 47076 RVA: 0x00440079 File Offset: 0x0043E279
+		// Token: 0x0600B84A RID: 47178 RVA: 0x00443101 File Offset: 0x00441301
 		public unsafe static void SetVector3(float* _output, Vector3 _input)
 		{
 			*_output = _input.x;
@@ -18,14 +18,14 @@ namespace mumblelib
 			_output[2] = _input.z;
 		}
 
-		// Token: 0x0600B7E5 RID: 47077 RVA: 0x0044009C File Offset: 0x0043E29C
+		// Token: 0x0600B84B RID: 47179 RVA: 0x00443124 File Offset: 0x00441324
 		public unsafe static void SetString<[IsUnmanaged] T>(T* _output, string _input, int _max, Encoding _encoding) where T : struct, ValueType
 		{
 			byte[] bytes = _encoding.GetBytes(_input + "\0");
 			Marshal.Copy(bytes, 0, new IntPtr((void*)_output), Math.Min(bytes.Length, _max * Marshal.SizeOf<T>()));
 		}
 
-		// Token: 0x0600B7E6 RID: 47078 RVA: 0x004400D8 File Offset: 0x0043E2D8
+		// Token: 0x0600B84C RID: 47180 RVA: 0x00443160 File Offset: 0x00441360
 		public unsafe static void SetContext(byte* _output, uint* _len, string _input)
 		{
 			byte[] bytes = Encoding.UTF8.GetBytes(_input);

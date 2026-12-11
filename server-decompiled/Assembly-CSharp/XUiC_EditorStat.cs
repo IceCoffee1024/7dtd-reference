@@ -2,12 +2,12 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F4C RID: 3916
+// Token: 0x02000F4E RID: 3918
 [Preserve]
 public class XUiC_EditorStat : XUiController
 {
-	// Token: 0x17000E67 RID: 3687
-	// (get) Token: 0x06007A33 RID: 31283 RVA: 0x002E3649 File Offset: 0x002E1849
+	// Token: 0x17000E69 RID: 3689
+	// (get) Token: 0x06007A58 RID: 31320 RVA: 0x002E4D3D File Offset: 0x002E2F3D
 	public bool hasPrefabLoaded
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -17,8 +17,8 @@ public class XUiC_EditorStat : XUiController
 		}
 	}
 
-	// Token: 0x17000E68 RID: 3688
-	// (get) Token: 0x06007A34 RID: 31284 RVA: 0x002E367F File Offset: 0x002E187F
+	// Token: 0x17000E6A RID: 3690
+	// (get) Token: 0x06007A59 RID: 31321 RVA: 0x002E4D73 File Offset: 0x002E2F73
 	public Prefab selectedPrefab
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -38,8 +38,8 @@ public class XUiC_EditorStat : XUiController
 		}
 	}
 
-	// Token: 0x17000E69 RID: 3689
-	// (get) Token: 0x06007A35 RID: 31285 RVA: 0x002E36A1 File Offset: 0x002E18A1
+	// Token: 0x17000E6B RID: 3691
+	// (get) Token: 0x06007A5A RID: 31322 RVA: 0x002E4D95 File Offset: 0x002E2F95
 	public bool hasPrefabSelected
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -49,9 +49,9 @@ public class XUiC_EditorStat : XUiController
 		}
 	}
 
-	// Token: 0x17000E6A RID: 3690
-	// (get) Token: 0x06007A36 RID: 31286 RVA: 0x002E36AC File Offset: 0x002E18AC
-	// (set) Token: 0x06007A37 RID: 31287 RVA: 0x002E36B3 File Offset: 0x002E18B3
+	// Token: 0x17000E6C RID: 3692
+	// (get) Token: 0x06007A5B RID: 31323 RVA: 0x002E4DA0 File Offset: 0x002E2FA0
+	// (set) Token: 0x06007A5C RID: 31324 RVA: 0x002E4DA7 File Offset: 0x002E2FA7
 	public static WorldStats ManualStats
 	{
 		get
@@ -65,14 +65,14 @@ public class XUiC_EditorStat : XUiController
 		}
 	}
 
-	// Token: 0x06007A38 RID: 31288 RVA: 0x0029A895 File Offset: 0x00298A95
+	// Token: 0x06007A5D RID: 31325 RVA: 0x0029BD05 File Offset: 0x00299F05
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007A39 RID: 31289 RVA: 0x002E36C8 File Offset: 0x002E18C8
+	// Token: 0x06007A5E RID: 31326 RVA: 0x002E4DBC File Offset: 0x002E2FBC
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -110,7 +110,7 @@ public class XUiC_EditorStat : XUiController
 		}
 	}
 
-	// Token: 0x06007A3A RID: 31290 RVA: 0x002E3808 File Offset: 0x002E1A08
+	// Token: 0x06007A5F RID: 31327 RVA: 0x002E4EFC File Offset: 0x002E30FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int countBlockEntities(Transform _t)
 	{
@@ -130,7 +130,7 @@ public class XUiC_EditorStat : XUiController
 		return num;
 	}
 
-	// Token: 0x06007A3B RID: 31291 RVA: 0x002E3858 File Offset: 0x002E1A58
+	// Token: 0x06007A60 RID: 31328 RVA: 0x002E4F4C File Offset: 0x002E314C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -384,119 +384,119 @@ public class XUiC_EditorStat : XUiController
 		return base.GetBindingValueInternal(ref _value, _bindingName);
 	}
 
-	// Token: 0x04005A7F RID: 23167
+	// Token: 0x04005A94 RID: 23188
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float lastDirtyTime;
 
-	// Token: 0x04005A80 RID: 23168
+	// Token: 0x04005A95 RID: 23189
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hasLootStat;
 
-	// Token: 0x04005A81 RID: 23169
+	// Token: 0x04005A96 RID: 23190
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int lootContainers;
 
-	// Token: 0x04005A82 RID: 23170
+	// Token: 0x04005A97 RID: 23191
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int fetchLootContainers;
 
-	// Token: 0x04005A83 RID: 23171
+	// Token: 0x04005A98 RID: 23192
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int restorePowerNodes;
 
-	// Token: 0x04005A84 RID: 23172
+	// Token: 0x04005A99 RID: 23193
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hasBlockEntitiesStat;
 
-	// Token: 0x04005A85 RID: 23173
+	// Token: 0x04005A9A RID: 23194
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int totalBlockEntities;
 
-	// Token: 0x04005A86 RID: 23174
+	// Token: 0x04005A9B RID: 23195
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hasSelection;
 
-	// Token: 0x04005A87 RID: 23175
+	// Token: 0x04005A9C RID: 23196
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i selectionSize;
 
-	// Token: 0x04005A88 RID: 23176
+	// Token: 0x04005A9D RID: 23197
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int DC_AVERAGE_FRAMES = 20;
 
-	// Token: 0x04005A89 RID: 23177
+	// Token: 0x04005A9E RID: 23198
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly int[] drawcallsBuf = new int[20];
 
-	// Token: 0x04005A8A RID: 23178
+	// Token: 0x04005A9F RID: 23199
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int drawcallsBufIndex;
 
-	// Token: 0x04005A8B RID: 23179
+	// Token: 0x04005AA0 RID: 23200
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int drawcallsSum;
 
-	// Token: 0x04005A8C RID: 23180
+	// Token: 0x04005AA1 RID: 23201
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static WorldStats manualStats;
 
-	// Token: 0x04005A8D RID: 23181
+	// Token: 0x04005AA2 RID: 23202
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static DateTime ManualStatsUpdateTime;
 
-	// Token: 0x04005A8E RID: 23182
+	// Token: 0x04005AA3 RID: 23203
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<Vector3i> prefabSizeFormatter = new CachedStringFormatter<Vector3i>((Vector3i _i) => _i.ToString());
 
-	// Token: 0x04005A8F RID: 23183
+	// Token: 0x04005AA4 RID: 23204
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<Vector3i> selectionSizeFormatter = new CachedStringFormatter<Vector3i>((Vector3i _i) => _i.ToString());
 
-	// Token: 0x04005A90 RID: 23184
+	// Token: 0x04005AA5 RID: 23205
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt lootFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x04005A91 RID: 23185
+	// Token: 0x04005AA6 RID: 23206
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt fetchlootFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x04005A92 RID: 23186
+	// Token: 0x04005AA7 RID: 23207
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt restorepowerFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x04005A93 RID: 23187
+	// Token: 0x04005AA8 RID: 23208
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt blockentitiesFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x04005A94 RID: 23188
+	// Token: 0x04005AA9 RID: 23209
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<int> vertsFormatter = new CachedStringFormatter<int>((int _i) => ((double)_i).FormatNumberWithMetricPrefix(true, 3));
 
-	// Token: 0x04005A95 RID: 23189
+	// Token: 0x04005AAA RID: 23210
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<int> trisFormatter = new CachedStringFormatter<int>((int _i) => ((double)_i).FormatNumberWithMetricPrefix(true, 3));
 
-	// Token: 0x04005A96 RID: 23190
+	// Token: 0x04005AAB RID: 23211
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt batchesFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x04005A97 RID: 23191
+	// Token: 0x04005AAC RID: 23212
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt statsVertsFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x04005A98 RID: 23192
+	// Token: 0x04005AAD RID: 23213
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt statsTrisFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x04005A99 RID: 23193
+	// Token: 0x04005AAE RID: 23214
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<DateTime> statsManualUpdateTimeFormatter = new CachedStringFormatter<DateTime>((DateTime _dt) => _dt.ToString(Utils.StandardCulture));
 
-	// Token: 0x04005A9A RID: 23194
+	// Token: 0x04005AAF RID: 23215
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt statsManualVertsFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x04005A9B RID: 23195
+	// Token: 0x04005AB0 RID: 23216
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt statsManualTrisFormatter = new CachedStringFormatterInt();
 }

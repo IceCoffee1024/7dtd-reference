@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02001054 RID: 4180
+// Token: 0x02001056 RID: 4182
 [Preserve]
 public class XUiC_SignLayerDragAndDropIcon : XUiController
 {
-	// Token: 0x06008407 RID: 33799 RVA: 0x00326AFC File Offset: 0x00324CFC
+	// Token: 0x0600842D RID: 33837 RVA: 0x00328424 File Offset: 0x00326624
 	public override void Init()
 	{
 		base.Init();
@@ -16,7 +16,7 @@ public class XUiC_SignLayerDragAndDropIcon : XUiController
 		this.signMaterial.Texture = Texture2D.whiteTexture;
 	}
 
-	// Token: 0x06008408 RID: 33800 RVA: 0x00326B64 File Offset: 0x00324D64
+	// Token: 0x0600842E RID: 33838 RVA: 0x0032848C File Offset: 0x0032668C
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -35,7 +35,7 @@ public class XUiC_SignLayerDragAndDropIcon : XUiController
 		}
 	}
 
-	// Token: 0x06008409 RID: 33801 RVA: 0x00326C0D File Offset: 0x00324E0D
+	// Token: 0x0600842F RID: 33839 RVA: 0x00328535 File Offset: 0x00326735
 	public void SetLayer(GlobalSignId _signId, SignData.SignLayer _layer)
 	{
 		this.signId = _signId;
@@ -43,7 +43,7 @@ public class XUiC_SignLayerDragAndDropIcon : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x0600840A RID: 33802 RVA: 0x00326C24 File Offset: 0x00324E24
+	// Token: 0x06008430 RID: 33840 RVA: 0x0032854C File Offset: 0x0032674C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnWillRender(Material mat)
 	{
@@ -54,7 +54,7 @@ public class XUiC_SignLayerDragAndDropIcon : XUiController
 		}
 	}
 
-	// Token: 0x0600840B RID: 33803 RVA: 0x00326C88 File Offset: 0x00324E88
+	// Token: 0x06008431 RID: 33841 RVA: 0x003285B0 File Offset: 0x003267B0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -70,15 +70,15 @@ public class XUiC_SignLayerDragAndDropIcon : XUiController
 		return false;
 	}
 
-	// Token: 0x0400620F RID: 25103
+	// Token: 0x04006224 RID: 25124
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Texture signMaterial;
 
-	// Token: 0x04006210 RID: 25104
+	// Token: 0x04006225 RID: 25125
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GlobalSignId signId;
 
-	// Token: 0x04006211 RID: 25105
+	// Token: 0x04006226 RID: 25126
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SignData.SignLayer layer;
 }

@@ -6,11 +6,11 @@ using UnityEngine;
 
 namespace XMLEditing
 {
-	// Token: 0x02001698 RID: 5784
+	// Token: 0x0200169D RID: 5789
 	public static class OversizedConversionUtils
 	{
-		// Token: 0x170015EB RID: 5611
-		// (get) Token: 0x0600B504 RID: 46340 RVA: 0x0043AA40 File Offset: 0x00438C40
+		// Token: 0x170015F1 RID: 5617
+		// (get) Token: 0x0600B53D RID: 46397 RVA: 0x0043D22C File Offset: 0x0043B42C
 		public static string OversizedConversionTargetsFilePath
 		{
 			get
@@ -19,7 +19,7 @@ namespace XMLEditing
 			}
 		}
 
-		// Token: 0x0600B505 RID: 46341 RVA: 0x0043AA58 File Offset: 0x00438C58
+		// Token: 0x0600B53E RID: 46398 RVA: 0x0043D244 File Offset: 0x0043B444
 		public static void AutoApplyOversizedConversion(XElement root)
 		{
 			string oversizedConversionTargetsFilePath = OversizedConversionUtils.OversizedConversionTargetsFilePath;
@@ -42,7 +42,7 @@ namespace XMLEditing
 			Debug.Log("Automatic oversized conversion complete.\n\n" + string.Format("targetNames.Count: {0}\n", hashSet.Count) + conversionDebugInfo.CountsToString());
 		}
 
-		// Token: 0x0600B506 RID: 46342 RVA: 0x0043AB14 File Offset: 0x00438D14
+		// Token: 0x0600B53F RID: 46399 RVA: 0x0043D300 File Offset: 0x0043B500
 		public static void ApplyOversizedConversion(XElement root, HashSet<string> targetNames, OversizedConversionUtils.ConversionDebugInfo debugInfo = null)
 		{
 			BlockNodeMap blockNodeMap = new BlockNodeMap();
@@ -69,7 +69,7 @@ namespace XMLEditing
 			OversizedConversionUtils.ConvertBlocksToOversized(targetRootNodes, debugInfo);
 		}
 
-		// Token: 0x0600B507 RID: 46343 RVA: 0x0043ABD8 File Offset: 0x00438DD8
+		// Token: 0x0600B540 RID: 46400 RVA: 0x0043D3C4 File Offset: 0x0043B5C4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void FixUndersizedHelpers(BlockNodeMap blockNodes, Dictionary<string, HashSet<string>> replacementMap)
 		{
@@ -178,7 +178,7 @@ namespace XMLEditing
 			}
 		}
 
-		// Token: 0x0600B508 RID: 46344 RVA: 0x0043B0CC File Offset: 0x004392CC
+		// Token: 0x0600B541 RID: 46401 RVA: 0x0043D8B8 File Offset: 0x0043BAB8
 		public static void ConvertBlocksToOversized(HashSet<BlockNode> targetRootNodes, OversizedConversionUtils.ConversionDebugInfo debugInfo = null)
 		{
 			foreach (BlockNode blockNode in targetRootNodes)
@@ -227,7 +227,7 @@ namespace XMLEditing
 			}
 		}
 
-		// Token: 0x0600B509 RID: 46345 RVA: 0x0043B1FC File Offset: 0x004393FC
+		// Token: 0x0600B542 RID: 46402 RVA: 0x0043D9E8 File Offset: 0x0043BBE8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void ConvertToOversizedRecursive(BlockNode targetNode, Vector3 inheritedAutoOffset, OversizedConversionUtils.ConversionDebugInfo debugInfo = null)
 		{
@@ -339,7 +339,7 @@ namespace XMLEditing
 			}
 		}
 
-		// Token: 0x0600B50A RID: 46346 RVA: 0x0043B5E4 File Offset: 0x004397E4
+		// Token: 0x0600B543 RID: 46403 RVA: 0x0043DDD0 File Offset: 0x0043BFD0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void BakeExplicitModelOffsetRecursive(BlockNode blockNode, OversizedConversionUtils.ConversionDebugInfo debugInfo = null)
 		{
@@ -377,7 +377,7 @@ namespace XMLEditing
 			}
 		}
 
-		// Token: 0x0600B50B RID: 46347 RVA: 0x0043B6F8 File Offset: 0x004398F8
+		// Token: 0x0600B544 RID: 46404 RVA: 0x0043DEE4 File Offset: 0x0043C0E4
 		public static void FindMultiBlockDimRootNodes(BlockNodeMap blockNodes, HashSet<string> targetNames, Action<BlockNode> onRootNodeFound)
 		{
 			foreach (string text in targetNames)
@@ -410,20 +410,20 @@ namespace XMLEditing
 			}
 		}
 
-		// Token: 0x02001699 RID: 5785
+		// Token: 0x0200169E RID: 5790
 		public class ConversionDebugInfo
 		{
-			// Token: 0x170015EC RID: 5612
-			// (get) Token: 0x0600B50C RID: 46348 RVA: 0x0043B7D8 File Offset: 0x004399D8
-			// (set) Token: 0x0600B50D RID: 46349 RVA: 0x0043B7E0 File Offset: 0x004399E0
+			// Token: 0x170015F2 RID: 5618
+			// (get) Token: 0x0600B545 RID: 46405 RVA: 0x0043DFC4 File Offset: 0x0043C1C4
+			// (set) Token: 0x0600B546 RID: 46406 RVA: 0x0043DFCC File Offset: 0x0043C1CC
 			public OversizedConversionUtils.ConversionDebugInfo.OffsetCounts Offsets
 			{
 				get; [PublicizedFrom(EAccessModifier.Private)]
 				set;
 			} = new OversizedConversionUtils.ConversionDebugInfo.OffsetCounts();
 
-			// Token: 0x170015ED RID: 5613
-			// (get) Token: 0x0600B50E RID: 46350 RVA: 0x0043B7E9 File Offset: 0x004399E9
+			// Token: 0x170015F3 RID: 5619
+			// (get) Token: 0x0600B547 RID: 46407 RVA: 0x0043DFD5 File Offset: 0x0043C1D5
 			public int ModifiedBlockNodeCount
 			{
 				get
@@ -432,8 +432,8 @@ namespace XMLEditing
 				}
 			}
 
-			// Token: 0x170015EE RID: 5614
-			// (get) Token: 0x0600B50F RID: 46351 RVA: 0x0043B7F6 File Offset: 0x004399F6
+			// Token: 0x170015F4 RID: 5620
+			// (get) Token: 0x0600B548 RID: 46408 RVA: 0x0043DFE2 File Offset: 0x0043C1E2
 			public int BaseConversionCount
 			{
 				get
@@ -442,7 +442,7 @@ namespace XMLEditing
 				}
 			}
 
-			// Token: 0x0600B510 RID: 46352 RVA: 0x0043B800 File Offset: 0x00439A00
+			// Token: 0x0600B549 RID: 46409 RVA: 0x0043DFEC File Offset: 0x0043C1EC
 			public void Reset()
 			{
 				this.Offsets.Explicit = 0;
@@ -455,13 +455,13 @@ namespace XMLEditing
 				this.baseConversionCount = 0;
 			}
 
-			// Token: 0x0600B511 RID: 46353 RVA: 0x0043B867 File Offset: 0x00439A67
+			// Token: 0x0600B54A RID: 46410 RVA: 0x0043E053 File Offset: 0x0043C253
 			public void Log()
 			{
 				Debug.Log(this.CountsToString());
 			}
 
-			// Token: 0x0600B512 RID: 46354 RVA: 0x0043B874 File Offset: 0x00439A74
+			// Token: 0x0600B54B RID: 46411 RVA: 0x0043E060 File Offset: 0x0043C260
 			public string CountsToString()
 			{
 				return string.Concat(new string[]
@@ -477,19 +477,19 @@ namespace XMLEditing
 				});
 			}
 
-			// Token: 0x0600B513 RID: 46355 RVA: 0x0043B96A File Offset: 0x00439B6A
+			// Token: 0x0600B54C RID: 46412 RVA: 0x0043E156 File Offset: 0x0043C356
 			public void OnBlockModified(BlockNode blockNode)
 			{
 				this.modifiedBlockNodes.Add(blockNode);
 			}
 
-			// Token: 0x0600B514 RID: 46356 RVA: 0x0043B979 File Offset: 0x00439B79
+			// Token: 0x0600B54D RID: 46413 RVA: 0x0043E165 File Offset: 0x0043C365
 			public void OnBaseBlockConverted(BlockNode node)
 			{
 				this.baseConversionCount++;
 			}
 
-			// Token: 0x0600B515 RID: 46357 RVA: 0x0043B98C File Offset: 0x00439B8C
+			// Token: 0x0600B54E RID: 46414 RVA: 0x0043E178 File Offset: 0x0043C378
 			public void OnOriginModelOffsetTypeCalculated(BlockNode.ModelOffsetType modelOffsetType)
 			{
 				int num;
@@ -536,45 +536,45 @@ namespace XMLEditing
 				offsets6.Default = num + 1;
 			}
 
-			// Token: 0x040087A0 RID: 34720
+			// Token: 0x040087C4 RID: 34756
 			[PublicizedFrom(EAccessModifier.Private)]
 			public HashSet<BlockNode> modifiedBlockNodes = new HashSet<BlockNode>();
 
-			// Token: 0x040087A1 RID: 34721
+			// Token: 0x040087C5 RID: 34757
 			[PublicizedFrom(EAccessModifier.Private)]
 			public int baseConversionCount;
 
-			// Token: 0x0200169A RID: 5786
+			// Token: 0x0200169F RID: 5791
 			public class OffsetCounts
 			{
-				// Token: 0x170015EF RID: 5615
-				// (get) Token: 0x0600B517 RID: 46359 RVA: 0x0043BA5C File Offset: 0x00439C5C
-				// (set) Token: 0x0600B518 RID: 46360 RVA: 0x0043BA64 File Offset: 0x00439C64
+				// Token: 0x170015F5 RID: 5621
+				// (get) Token: 0x0600B550 RID: 46416 RVA: 0x0043E248 File Offset: 0x0043C448
+				// (set) Token: 0x0600B551 RID: 46417 RVA: 0x0043E250 File Offset: 0x0043C450
 				public int Explicit { get; set; }
 
-				// Token: 0x170015F0 RID: 5616
-				// (get) Token: 0x0600B519 RID: 46361 RVA: 0x0043BA6D File Offset: 0x00439C6D
-				// (set) Token: 0x0600B51A RID: 46362 RVA: 0x0043BA75 File Offset: 0x00439C75
+				// Token: 0x170015F6 RID: 5622
+				// (get) Token: 0x0600B552 RID: 46418 RVA: 0x0043E259 File Offset: 0x0043C459
+				// (set) Token: 0x0600B553 RID: 46419 RVA: 0x0043E261 File Offset: 0x0043C461
 				public int ShapeNew { get; set; }
 
-				// Token: 0x170015F1 RID: 5617
-				// (get) Token: 0x0600B51B RID: 46363 RVA: 0x0043BA7E File Offset: 0x00439C7E
-				// (set) Token: 0x0600B51C RID: 46364 RVA: 0x0043BA86 File Offset: 0x00439C86
+				// Token: 0x170015F7 RID: 5623
+				// (get) Token: 0x0600B554 RID: 46420 RVA: 0x0043E26A File Offset: 0x0043C46A
+				// (set) Token: 0x0600B555 RID: 46421 RVA: 0x0043E272 File Offset: 0x0043C472
 				public int ShapeModelEntity { get; set; }
 
-				// Token: 0x170015F2 RID: 5618
-				// (get) Token: 0x0600B51D RID: 46365 RVA: 0x0043BA8F File Offset: 0x00439C8F
-				// (set) Token: 0x0600B51E RID: 46366 RVA: 0x0043BA97 File Offset: 0x00439C97
+				// Token: 0x170015F8 RID: 5624
+				// (get) Token: 0x0600B556 RID: 46422 RVA: 0x0043E27B File Offset: 0x0043C47B
+				// (set) Token: 0x0600B557 RID: 46423 RVA: 0x0043E283 File Offset: 0x0043C483
 				public int ShapeExt3dModel { get; set; }
 
-				// Token: 0x170015F3 RID: 5619
-				// (get) Token: 0x0600B51F RID: 46367 RVA: 0x0043BAA0 File Offset: 0x00439CA0
-				// (set) Token: 0x0600B520 RID: 46368 RVA: 0x0043BAA8 File Offset: 0x00439CA8
+				// Token: 0x170015F9 RID: 5625
+				// (get) Token: 0x0600B558 RID: 46424 RVA: 0x0043E28C File Offset: 0x0043C48C
+				// (set) Token: 0x0600B559 RID: 46425 RVA: 0x0043E294 File Offset: 0x0043C494
 				public int ShapeOther { get; set; }
 
-				// Token: 0x170015F4 RID: 5620
-				// (get) Token: 0x0600B521 RID: 46369 RVA: 0x0043BAB1 File Offset: 0x00439CB1
-				// (set) Token: 0x0600B522 RID: 46370 RVA: 0x0043BAB9 File Offset: 0x00439CB9
+				// Token: 0x170015FA RID: 5626
+				// (get) Token: 0x0600B55A RID: 46426 RVA: 0x0043E29D File Offset: 0x0043C49D
+				// (set) Token: 0x0600B55B RID: 46427 RVA: 0x0043E2A5 File Offset: 0x0043C4A5
 				public int Default { get; set; }
 			}
 		}

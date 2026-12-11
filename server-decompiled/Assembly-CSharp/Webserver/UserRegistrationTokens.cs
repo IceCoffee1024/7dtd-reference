@@ -3,16 +3,16 @@ using System.Collections.Generic;
 
 namespace Webserver
 {
-	// Token: 0x02001B1E RID: 6942
+	// Token: 0x02001B30 RID: 6960
 	public static class UserRegistrationTokens
 	{
-		// Token: 0x0600D0D5 RID: 53461 RVA: 0x004BA6D0 File Offset: 0x004B88D0
+		// Token: 0x0600D145 RID: 53573 RVA: 0x004BDA08 File Offset: 0x004BBC08
 		public static bool TryValidate(string _token, out UserRegistrationTokens.RegistrationData _data)
 		{
 			return UserRegistrationTokens.activeTokens.TryGetValue(_token, out _data) && _data.ExpiryTime > DateTime.Now;
 		}
 
-		// Token: 0x0600D0D6 RID: 53462 RVA: 0x004BA6F4 File Offset: 0x004B88F4
+		// Token: 0x0600D146 RID: 53574 RVA: 0x004BDA2C File Offset: 0x004BBC2C
 		public static string CreateToken(string _playerName, PlatformUserIdentifierAbs _platformUserId, PlatformUserIdentifierAbs _crossPlatformUserId)
 		{
 			string text = Utils.GenerateGuid();
@@ -31,18 +31,18 @@ namespace Webserver
 			return text;
 		}
 
-		// Token: 0x04009E0C RID: 40460
+		// Token: 0x04009E77 RID: 40567
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const float tokenExpirationMinutes = 3f;
 
-		// Token: 0x04009E0D RID: 40461
+		// Token: 0x04009E78 RID: 40568
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly Dictionary<string, UserRegistrationTokens.RegistrationData> activeTokens = new Dictionary<string, UserRegistrationTokens.RegistrationData>();
 
-		// Token: 0x02001B1F RID: 6943
+		// Token: 0x02001B31 RID: 6961
 		public class RegistrationData
 		{
-			// Token: 0x0600D0D8 RID: 53464 RVA: 0x004BA768 File Offset: 0x004B8968
+			// Token: 0x0600D148 RID: 53576 RVA: 0x004BDAA0 File Offset: 0x004BBCA0
 			public RegistrationData(string _playerName, PlatformUserIdentifierAbs _platformUserId, PlatformUserIdentifierAbs _crossPlatformUserId)
 			{
 				this.PlayerName = _playerName;
@@ -51,16 +51,16 @@ namespace Webserver
 				this.CrossPlatformUserId = _crossPlatformUserId;
 			}
 
-			// Token: 0x04009E0E RID: 40462
+			// Token: 0x04009E79 RID: 40569
 			public readonly string PlayerName;
 
-			// Token: 0x04009E0F RID: 40463
+			// Token: 0x04009E7A RID: 40570
 			public readonly DateTime ExpiryTime;
 
-			// Token: 0x04009E10 RID: 40464
+			// Token: 0x04009E7B RID: 40571
 			public readonly PlatformUserIdentifierAbs PlatformUserId;
 
-			// Token: 0x04009E11 RID: 40465
+			// Token: 0x04009E7C RID: 40572
 			public readonly PlatformUserIdentifierAbs CrossPlatformUserId;
 		}
 	}

@@ -2,26 +2,26 @@
 
 namespace SDF
 {
-	// Token: 0x020016E7 RID: 5863
+	// Token: 0x020016F7 RID: 5879
 	public enum SdfTagType
 	{
-		// Token: 0x04008939 RID: 35129
+		// Token: 0x0400899B RID: 35227
 		Unknown = -1,
-		// Token: 0x0400893A RID: 35130
+		// Token: 0x0400899C RID: 35228
 		End,
-		// Token: 0x0400893B RID: 35131
+		// Token: 0x0400899D RID: 35229
 		Int,
-		// Token: 0x0400893C RID: 35132
+		// Token: 0x0400899E RID: 35230
 		String,
-		// Token: 0x0400893D RID: 35133
+		// Token: 0x0400899F RID: 35231
 		Bool,
-		// Token: 0x0400893E RID: 35134
+		// Token: 0x040089A0 RID: 35232
 		ByteArray,
-		// Token: 0x0400893F RID: 35135
+		// Token: 0x040089A1 RID: 35233
 		Compound,
-		// Token: 0x04008940 RID: 35136
+		// Token: 0x040089A2 RID: 35234
 		Float,
-		// Token: 0x04008941 RID: 35137
+		// Token: 0x040089A3 RID: 35235
 		Binary
 	}
 }

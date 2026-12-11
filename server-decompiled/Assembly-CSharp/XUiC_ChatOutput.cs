@@ -4,11 +4,11 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F09 RID: 3849
+// Token: 0x02000F0B RID: 3851
 [Preserve]
 public class XUiC_ChatOutput : XUiController
 {
-	// Token: 0x06007817 RID: 30743 RVA: 0x002D6A28 File Offset: 0x002D4C28
+	// Token: 0x0600783C RID: 30780 RVA: 0x002D8104 File Offset: 0x002D6304
 	public override void Init()
 	{
 		XUiC_ChatOutput.ID = this.windowGroup.Id;
@@ -17,7 +17,7 @@ public class XUiC_ChatOutput : XUiController
 		this.collider = this.txtOutput.UiTransform.GetComponent<BoxCollider>();
 	}
 
-	// Token: 0x06007818 RID: 30744 RVA: 0x002D6A7C File Offset: 0x002D4C7C
+	// Token: 0x0600783D RID: 30781 RVA: 0x002D8158 File Offset: 0x002D6358
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void addMessage(EnumGameMessages _messageType, EChatType _chatType, EChatDirection _chatDirection, string _message, string _senderDisplayName, string _senderHandlerId)
 	{
@@ -106,7 +106,7 @@ public class XUiC_ChatOutput : XUiController
 		this.txtOutput.ScrollValue = 1f;
 	}
 
-	// Token: 0x06007819 RID: 30745 RVA: 0x002D6E18 File Offset: 0x002D5018
+	// Token: 0x0600783E RID: 30782 RVA: 0x002D84F4 File Offset: 0x002D66F4
 	public static void AddMessage(XUi _xuiInstance, EnumGameMessages _messageType, string _message, EChatType _chatType = EChatType.Global, EChatDirection _chatDirection = EChatDirection.Inbound, int _senderId = -1, string _senderDisplayName = null, string _senderHandlerId = null, EMessageSender _messageSenderType = EMessageSender.None, GeneratedTextManager.TextFilteringMode _filteringMode = GeneratedTextManager.TextFilteringMode.None, GeneratedTextManager.BbCodeSupportMode _bbMode = GeneratedTextManager.BbCodeSupportMode.Supported)
 	{
 		if (_messageType == EnumGameMessages.Chat && !PermissionsManager.IsCommunicationAllowed())
@@ -155,7 +155,7 @@ public class XUiC_ChatOutput : XUiController
 		}, false, _filteringMode, _bbMode);
 	}
 
-	// Token: 0x0600781A RID: 30746 RVA: 0x002D6F0C File Offset: 0x002D510C
+	// Token: 0x0600783F RID: 30783 RVA: 0x002D85E8 File Offset: 0x002D67E8
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -173,7 +173,7 @@ public class XUiC_ChatOutput : XUiController
 		}
 	}
 
-	// Token: 0x0600781B RID: 30747 RVA: 0x002D6FF0 File Offset: 0x002D51F0
+	// Token: 0x06007840 RID: 30784 RVA: 0x002D86CC File Offset: 0x002D68CC
 	public override bool ParseAttribute(string _name, string _value)
 	{
 		uint num = <PrivateImplementationDetails>.ComputeStringHash(_name);
@@ -253,54 +253,54 @@ public class XUiC_ChatOutput : XUiController
 		return base.ParseAttribute(_name, _value);
 	}
 
-	// Token: 0x040058FE RID: 22782
+	// Token: 0x04005913 RID: 22803
 	public static string ID = "";
 
-	// Token: 0x040058FF RID: 22783
+	// Token: 0x04005914 RID: 22804
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_TextList txtOutput;
 
-	// Token: 0x04005900 RID: 22784
+	// Token: 0x04005915 RID: 22805
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BoxCollider collider;
 
-	// Token: 0x04005901 RID: 22785
+	// Token: 0x04005916 RID: 22806
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float fadeoutWaitTime = 5f;
 
-	// Token: 0x04005902 RID: 22786
+	// Token: 0x04005917 RID: 22807
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float fadeoutDuration = 2f;
 
-	// Token: 0x04005903 RID: 22787
+	// Token: 0x04005918 RID: 22808
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float currentWaitTime;
 
-	// Token: 0x04005904 RID: 22788
+	// Token: 0x04005919 RID: 22809
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool useChatTypeColorForMessage;
 
-	// Token: 0x04005905 RID: 22789
+	// Token: 0x0400591A RID: 22810
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string textColorMessage = Color.white.ToHexCode(false);
 
-	// Token: 0x04005906 RID: 22790
+	// Token: 0x0400591B RID: 22811
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string textColorGlobal = Color.white.ToHexCode(false);
 
-	// Token: 0x04005907 RID: 22791
+	// Token: 0x0400591C RID: 22812
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string textColorFriends = new Color(0f, 0.75f, 0f).ToHexCode(false);
 
-	// Token: 0x04005908 RID: 22792
+	// Token: 0x0400591D RID: 22813
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string textColorParty = new Color(1f, 0.8f, 0f).ToHexCode(false);
 
-	// Token: 0x04005909 RID: 22793
+	// Token: 0x0400591E RID: 22814
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string textColorWhisper = new Color(0.8f, 0f, 0f).ToHexCode(false);
 
-	// Token: 0x0400590A RID: 22794
+	// Token: 0x0400591F RID: 22815
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string TextColorDiscord = "5865f2";
 }

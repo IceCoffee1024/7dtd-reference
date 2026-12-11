@@ -2,17 +2,17 @@
 using System.IO;
 using System.IO.Compression;
 
-// Token: 0x020013CF RID: 5071
+// Token: 0x020013D4 RID: 5076
 public static class ZipFileExtensionsSd
 {
-	// Token: 0x06009F6E RID: 40814 RVA: 0x003C36D4 File Offset: 0x003C18D4
+	// Token: 0x06009FA7 RID: 40871 RVA: 0x003C5C24 File Offset: 0x003C3E24
 	public static void CreateFromDirectory(this ZipArchive archiveZip, string saveDir)
 	{
 		Log.Out("[BACKTRACE] CreateFromDirectory Path: " + saveDir);
 		archiveZip.CreateFromDirectory(saveDir, CompressionLevel.Optimal, false);
 	}
 
-	// Token: 0x06009F6F RID: 40815 RVA: 0x003C36F0 File Offset: 0x003C18F0
+	// Token: 0x06009FA8 RID: 40872 RVA: 0x003C5C40 File Offset: 0x003C3E40
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void CreateFromDirectory(this ZipArchive destination, string sourceDirectoryName, CompressionLevel compressionLevel, bool includeBaseDirectory)
 	{
@@ -51,7 +51,7 @@ public static class ZipFileExtensionsSd
 		destination.CreateEntry(text3 + "/");
 	}
 
-	// Token: 0x06009F70 RID: 40816 RVA: 0x003C3834 File Offset: 0x003C1A34
+	// Token: 0x06009FA9 RID: 40873 RVA: 0x003C5D84 File Offset: 0x003C3F84
 	public static ZipArchiveEntry CreateEntryFromFile(this ZipArchive destination, SdFileSystemInfo directoryInfo, string entryName, CompressionLevel compressionLevel)
 	{
 		string fullName = directoryInfo.FullName;
@@ -86,7 +86,7 @@ public static class ZipFileExtensionsSd
 		return zipArchiveEntry2;
 	}
 
-	// Token: 0x06009F71 RID: 40817 RVA: 0x003C3910 File Offset: 0x003C1B10
+	// Token: 0x06009FAA RID: 40874 RVA: 0x003C5E60 File Offset: 0x003C4060
 	public static void AddSearchPattern(this ZipArchive destination, SdDirectoryInfo directoryInfo, string pattern, SearchOption options)
 	{
 		string fullName = directoryInfo.FullName;
@@ -111,7 +111,7 @@ public static class ZipFileExtensionsSd
 		}
 	}
 
-	// Token: 0x06009F72 RID: 40818 RVA: 0x003C3A04 File Offset: 0x003C1C04
+	// Token: 0x06009FAB RID: 40875 RVA: 0x003C5F54 File Offset: 0x003C4154
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string EntryFromPath(string entry, int offset, int length)
 	{

@@ -4,12 +4,12 @@ using System.Globalization;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020009B8 RID: 2488
+// Token: 0x020009B9 RID: 2489
 [Preserve]
 public class ObjectiveRandomGoto : BaseObjective
 {
-	// Token: 0x170007DD RID: 2013
-	// (get) Token: 0x060048B3 RID: 18611 RVA: 0x001C413D File Offset: 0x001C233D
+	// Token: 0x170007DC RID: 2012
+	// (get) Token: 0x060048D2 RID: 18642 RVA: 0x001C4B65 File Offset: 0x001C2D65
 	public override BaseObjective.ObjectiveValueTypes ObjectiveValueType
 	{
 		get
@@ -22,15 +22,15 @@ public class ObjectiveRandomGoto : BaseObjective
 		}
 	}
 
-	// Token: 0x060048B4 RID: 18612 RVA: 0x001C8FDE File Offset: 0x001C71DE
+	// Token: 0x060048D3 RID: 18643 RVA: 0x001C9A06 File Offset: 0x001C7C06
 	public override void SetupObjective()
 	{
 		this.keyword = Localization.Get("ObjectiveRallyPointHeadTo", false, null);
 		this.SetupIcon();
 	}
 
-	// Token: 0x170007DE RID: 2014
-	// (get) Token: 0x060048B5 RID: 18613 RVA: 0x001C27D4 File Offset: 0x001C09D4
+	// Token: 0x170007DD RID: 2013
+	// (get) Token: 0x060048D4 RID: 18644 RVA: 0x001C31BC File Offset: 0x001C13BC
 	public override bool UpdateUI
 	{
 		get
@@ -39,15 +39,15 @@ public class ObjectiveRandomGoto : BaseObjective
 		}
 	}
 
-	// Token: 0x060048B6 RID: 18614 RVA: 0x001C27E2 File Offset: 0x001C09E2
+	// Token: 0x060048D5 RID: 18645 RVA: 0x001C31CA File Offset: 0x001C13CA
 	public override void SetupDisplay()
 	{
 		base.Description = this.keyword;
 		this.StatusText = "";
 	}
 
-	// Token: 0x170007DF RID: 2015
-	// (get) Token: 0x060048B7 RID: 18615 RVA: 0x001C8FF8 File Offset: 0x001C71F8
+	// Token: 0x170007DE RID: 2014
+	// (get) Token: 0x060048D6 RID: 18646 RVA: 0x001C9A20 File Offset: 0x001C7C20
 	public override string StatusText
 	{
 		get
@@ -75,26 +75,26 @@ public class ObjectiveRandomGoto : BaseObjective
 		}
 	}
 
-	// Token: 0x060048B8 RID: 18616 RVA: 0x001C9062 File Offset: 0x001C7262
+	// Token: 0x060048D7 RID: 18647 RVA: 0x001C9A8A File Offset: 0x001C7C8A
 	public override void AddHooks()
 	{
 		QuestEventManager.Current.AddObjectiveToBeUpdated(this);
 		base.OwnerQuest.HandleMapObject(Quest.PositionDataTypes.Location, this.NavObjectName, -1);
 	}
 
-	// Token: 0x060048B9 RID: 18617 RVA: 0x001C9082 File Offset: 0x001C7282
+	// Token: 0x060048D8 RID: 18648 RVA: 0x001C9AAA File Offset: 0x001C7CAA
 	public override void RemoveHooks()
 	{
 		QuestEventManager.Current.RemoveObjectiveToBeUpdated(this);
 	}
 
-	// Token: 0x060048BA RID: 18618 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060048D9 RID: 18649 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void SetupIcon()
 	{
 	}
 
-	// Token: 0x060048BB RID: 18619 RVA: 0x001C9090 File Offset: 0x001C7290
+	// Token: 0x060048DA RID: 18650 RVA: 0x001C9AB8 File Offset: 0x001C7CB8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual Vector3 GetPosition()
 	{
@@ -153,7 +153,7 @@ public class ObjectiveRandomGoto : BaseObjective
 		return Vector3.zero;
 	}
 
-	// Token: 0x060048BC RID: 18620 RVA: 0x001C9300 File Offset: 0x001C7500
+	// Token: 0x060048DB RID: 18651 RVA: 0x001C9D28 File Offset: 0x001C7F28
 	public static Vector3i CalculateRandomPoint(int entityID, float distance, string questID, bool canBeWithinPOI = false, BiomeFilterTypes biomeFilterType = BiomeFilterTypes.SameBiome, string biomeFilter = "")
 	{
 		World world = GameManager.Instance.World;
@@ -217,7 +217,7 @@ public class ObjectiveRandomGoto : BaseObjective
 		return vector3i;
 	}
 
-	// Token: 0x060048BD RID: 18621 RVA: 0x001C9554 File Offset: 0x001C7754
+	// Token: 0x060048DC RID: 18652 RVA: 0x001C9F7C File Offset: 0x001C817C
 	public static Vector3i CalculateRandomPositionFromFlatAreas(int entityID, float minDistance, float maxDistance, BiomeFilterTypes biomeFilterType = BiomeFilterTypes.SameBiome, string biomeFilter = "")
 	{
 		World world = GameManager.Instance.World;
@@ -234,7 +234,7 @@ public class ObjectiveRandomGoto : BaseObjective
 		return new Vector3i(0, -99999, 0);
 	}
 
-	// Token: 0x060048BE RID: 18622 RVA: 0x001C9624 File Offset: 0x001C7824
+	// Token: 0x060048DD RID: 18653 RVA: 0x001CA04C File Offset: 0x001C824C
 	public void FinalizePoint(int x, int y, int z)
 	{
 		this.position = new Vector3((float)x, (float)y, (float)z);
@@ -245,7 +245,7 @@ public class ObjectiveRandomGoto : BaseObjective
 		base.CurrentValue = 2;
 	}
 
-	// Token: 0x060048BF RID: 18623 RVA: 0x001C9688 File Offset: 0x001C7888
+	// Token: 0x060048DE RID: 18654 RVA: 0x001CA0B0 File Offset: 0x001C82B0
 	public override void Update(float deltaTime)
 	{
 		if (Time.time > this.updateTime)
@@ -307,12 +307,12 @@ public class ObjectiveRandomGoto : BaseObjective
 		}
 	}
 
-	// Token: 0x060048C0 RID: 18624 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060048DF RID: 18655 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void OnStart()
 	{
 	}
 
-	// Token: 0x060048C1 RID: 18625 RVA: 0x001C983C File Offset: 0x001C7A3C
+	// Token: 0x060048E0 RID: 18656 RVA: 0x001CA264 File Offset: 0x001C8464
 	public override void Refresh()
 	{
 		bool flag = base.CurrentValue == 3;
@@ -326,7 +326,7 @@ public class ObjectiveRandomGoto : BaseObjective
 		}
 	}
 
-	// Token: 0x060048C2 RID: 18626 RVA: 0x001C9890 File Offset: 0x001C7A90
+	// Token: 0x060048E1 RID: 18657 RVA: 0x001CA2B8 File Offset: 0x001C84B8
 	public override BaseObjective Clone()
 	{
 		ObjectiveRandomGoto objectiveRandomGoto = new ObjectiveRandomGoto();
@@ -339,14 +339,14 @@ public class ObjectiveRandomGoto : BaseObjective
 		return objectiveRandomGoto;
 	}
 
-	// Token: 0x060048C3 RID: 18627 RVA: 0x001C98E7 File Offset: 0x001C7AE7
+	// Token: 0x060048E2 RID: 18658 RVA: 0x001CA30F File Offset: 0x001C850F
 	public override bool SetLocation(Vector3 pos, Vector3 size)
 	{
 		this.FinalizePoint((int)pos.x, (int)pos.y, (int)pos.z);
 		return true;
 	}
 
-	// Token: 0x060048C4 RID: 18628 RVA: 0x001C9908 File Offset: 0x001C7B08
+	// Token: 0x060048E3 RID: 18659 RVA: 0x001CA330 File Offset: 0x001C8530
 	public override void ParseProperties(DynamicProperties properties)
 	{
 		base.ParseProperties(properties);
@@ -356,72 +356,72 @@ public class ObjectiveRandomGoto : BaseObjective
 		properties.ParseString(ObjectiveRandomGoto.PropBiomeFilter, ref this.biomeFilter);
 	}
 
-	// Token: 0x060048C5 RID: 18629 RVA: 0x001C9960 File Offset: 0x001C7B60
+	// Token: 0x060048E4 RID: 18660 RVA: 0x001CA388 File Offset: 0x001C8588
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void InternalToParametersDictionary(ref Dictionary<string, object> parameters)
 	{
 		parameters.Add("position", this.position.ToString());
 	}
 
-	// Token: 0x04003A26 RID: 14886
+	// Token: 0x04003A38 RID: 14904
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool positionSet;
 
-	// Token: 0x04003A27 RID: 14887
+	// Token: 0x04003A39 RID: 14905
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float distance;
 
-	// Token: 0x04003A28 RID: 14888
+	// Token: 0x04003A3A RID: 14906
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float completionDistance = 10f;
 
-	// Token: 0x04003A29 RID: 14889
+	// Token: 0x04003A3B RID: 14907
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Vector3 position;
 
-	// Token: 0x04003A2A RID: 14890
+	// Token: 0x04003A3C RID: 14908
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string icon = "ui_game_symbol_quest";
 
-	// Token: 0x04003A2B RID: 14891
+	// Token: 0x04003A3D RID: 14909
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public BiomeFilterTypes biomeFilterType = BiomeFilterTypes.SameBiome;
 
-	// Token: 0x04003A2C RID: 14892
+	// Token: 0x04003A3E RID: 14910
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string biomeFilter = "";
 
-	// Token: 0x04003A2D RID: 14893
+	// Token: 0x04003A3F RID: 14911
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new float updateTime;
 
-	// Token: 0x04003A2E RID: 14894
+	// Token: 0x04003A40 RID: 14912
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool completeWithinRange = true;
 
-	// Token: 0x04003A2F RID: 14895
+	// Token: 0x04003A41 RID: 14913
 	public static string PropDistance = "distance";
 
-	// Token: 0x04003A30 RID: 14896
+	// Token: 0x04003A42 RID: 14914
 	public static string PropCompletionDistance = "completion_distance";
 
-	// Token: 0x04003A31 RID: 14897
+	// Token: 0x04003A43 RID: 14915
 	public static string PropBiomeFilterType = "biome_filter_type";
 
-	// Token: 0x04003A32 RID: 14898
+	// Token: 0x04003A44 RID: 14916
 	public static string PropBiomeFilter = "biome_filter";
 
-	// Token: 0x020009B9 RID: 2489
+	// Token: 0x020009BA RID: 2490
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public enum GotoStates
 	{
-		// Token: 0x04003A34 RID: 14900
+		// Token: 0x04003A46 RID: 14918
 		NoPosition,
-		// Token: 0x04003A35 RID: 14901
+		// Token: 0x04003A47 RID: 14919
 		WaitingForPoint,
-		// Token: 0x04003A36 RID: 14902
+		// Token: 0x04003A48 RID: 14920
 		TryComplete,
-		// Token: 0x04003A37 RID: 14903
+		// Token: 0x04003A49 RID: 14921
 		Completed
 	}
 }

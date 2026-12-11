@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02001389 RID: 5001
+// Token: 0x0200138E RID: 5006
 public class ParticleSystemSpawnRateLimiter : MonoBehaviour
 {
-	// Token: 0x06009D29 RID: 40233 RVA: 0x003B62C4 File Offset: 0x003B44C4
+	// Token: 0x06009D62 RID: 40290 RVA: 0x003B8820 File Offset: 0x003B6A20
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
@@ -45,14 +45,14 @@ public class ParticleSystemSpawnRateLimiter : MonoBehaviour
 		GameOptionsManager.OnGameOptionsApplied += this.OnGameOptionsApplied;
 	}
 
-	// Token: 0x06009D2A RID: 40234 RVA: 0x003B641B File Offset: 0x003B461B
+	// Token: 0x06009D63 RID: 40291 RVA: 0x003B8977 File Offset: 0x003B6B77
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDestroy()
 	{
 		GameOptionsManager.OnGameOptionsApplied -= this.OnGameOptionsApplied;
 	}
 
-	// Token: 0x06009D2B RID: 40235 RVA: 0x003B6430 File Offset: 0x003B4630
+	// Token: 0x06009D64 RID: 40292 RVA: 0x003B898C File Offset: 0x003B6B8C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnGameOptionsApplied()
 	{
@@ -67,7 +67,7 @@ public class ParticleSystemSpawnRateLimiter : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009D2C RID: 40236 RVA: 0x003B6484 File Offset: 0x003B4684
+	// Token: 0x06009D65 RID: 40293 RVA: 0x003B89E0 File Offset: 0x003B6BE0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ScaleEmissionRate(ParticleSystem ps, float scale)
 	{
@@ -106,7 +106,7 @@ public class ParticleSystemSpawnRateLimiter : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009D2D RID: 40237 RVA: 0x003B65C0 File Offset: 0x003B47C0
+	// Token: 0x06009D66 RID: 40294 RVA: 0x003B8B1C File Offset: 0x003B6D1C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static ParticleSystem.MinMaxCurve ScaleBurstCurve(ParticleSystem.MinMaxCurve original, float scale)
 	{
@@ -134,7 +134,7 @@ public class ParticleSystemSpawnRateLimiter : MonoBehaviour
 		return minMaxCurve;
 	}
 
-	// Token: 0x06009D2E RID: 40238 RVA: 0x003B6693 File Offset: 0x003B4893
+	// Token: 0x06009D67 RID: 40295 RVA: 0x003B8BEF File Offset: 0x003B6DEF
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float ScaleBurstConstant(float constant, float scale)
 	{
@@ -145,45 +145,45 @@ public class ParticleSystemSpawnRateLimiter : MonoBehaviour
 		return Utils.FastMax(Mathf.Round(constant * scale), 1f) + float.Epsilon;
 	}
 
-	// Token: 0x040076A8 RID: 30376
+	// Token: 0x040076CC RID: 30412
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float cScaleMin = 0.15f;
 
-	// Token: 0x040076A9 RID: 30377
+	// Token: 0x040076CD RID: 30413
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Dictionary<ParticleSystem, ParticleSystemSpawnRateLimiter.EmissionRateData> originalRates = new Dictionary<ParticleSystem, ParticleSystemSpawnRateLimiter.EmissionRateData>();
 
-	// Token: 0x0200138A RID: 5002
+	// Token: 0x0200138F RID: 5007
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class EmissionRateData
 	{
-		// Token: 0x040076AA RID: 30378
+		// Token: 0x040076CE RID: 30414
 		public ParticleSystemCurveMode mode;
 
-		// Token: 0x040076AB RID: 30379
+		// Token: 0x040076CF RID: 30415
 		public float constant;
 
-		// Token: 0x040076AC RID: 30380
+		// Token: 0x040076D0 RID: 30416
 		public AnimationCurve curve;
 
-		// Token: 0x040076AD RID: 30381
+		// Token: 0x040076D1 RID: 30417
 		public float curveMultiplier;
 
-		// Token: 0x040076AE RID: 30382
+		// Token: 0x040076D2 RID: 30418
 		public float constantMin;
 
-		// Token: 0x040076AF RID: 30383
+		// Token: 0x040076D3 RID: 30419
 		public float constantMax;
 
-		// Token: 0x040076B0 RID: 30384
+		// Token: 0x040076D4 RID: 30420
 		public AnimationCurve curveMin;
 
-		// Token: 0x040076B1 RID: 30385
+		// Token: 0x040076D5 RID: 30421
 		public AnimationCurve curveMax;
 
-		// Token: 0x040076B2 RID: 30386
+		// Token: 0x040076D6 RID: 30422
 		public ParticleSystem.Burst[] originalBursts;
 	}
 }

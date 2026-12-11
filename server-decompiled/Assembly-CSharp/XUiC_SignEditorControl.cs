@@ -1,13 +1,13 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02001050 RID: 4176
+// Token: 0x02001052 RID: 4178
 [Preserve]
 public class XUiC_SignEditorControl : XUiController
 {
-	// Token: 0x17000F7C RID: 3964
-	// (get) Token: 0x060083A9 RID: 33705 RVA: 0x003244A2 File Offset: 0x003226A2
-	// (set) Token: 0x060083AA RID: 33706 RVA: 0x003244AA File Offset: 0x003226AA
+	// Token: 0x17000F7F RID: 3967
+	// (get) Token: 0x060083CF RID: 33743 RVA: 0x00325DCA File Offset: 0x00323FCA
+	// (set) Token: 0x060083D0 RID: 33744 RVA: 0x00325DD2 File Offset: 0x00323FD2
 	public object defaultValue
 	{
 		get
@@ -21,7 +21,7 @@ public class XUiC_SignEditorControl : XUiController
 		}
 	}
 
-	// Token: 0x060083AB RID: 33707 RVA: 0x003244C0 File Offset: 0x003226C0
+	// Token: 0x060083D1 RID: 33745 RVA: 0x00325DE8 File Offset: 0x00323FE8
 	public override void Init()
 	{
 		base.Init();
@@ -39,7 +39,7 @@ public class XUiC_SignEditorControl : XUiController
 		}
 	}
 
-	// Token: 0x060083AC RID: 33708 RVA: 0x00324554 File Offset: 0x00322754
+	// Token: 0x060083D2 RID: 33746 RVA: 0x00325E7C File Offset: 0x0032407C
 	public virtual void SetDefault()
 	{
 		if (this.defaultValue == null)
@@ -82,16 +82,16 @@ public class XUiC_SignEditorControl : XUiController
 		xuiC_TextInput.TriggerOnChangeHandler(false);
 	}
 
-	// Token: 0x040061D0 RID: 25040
+	// Token: 0x040061E5 RID: 25061
 	public XUiV_Label label;
 
-	// Token: 0x040061D1 RID: 25041
+	// Token: 0x040061E6 RID: 25062
 	public XUiController control;
 
-	// Token: 0x040061D2 RID: 25042
+	// Token: 0x040061E7 RID: 25063
 	public XUiController controlB;
 
-	// Token: 0x040061D3 RID: 25043
+	// Token: 0x040061E8 RID: 25064
 	[PublicizedFrom(EAccessModifier.Private)]
 	public object _defaultValue;
 }

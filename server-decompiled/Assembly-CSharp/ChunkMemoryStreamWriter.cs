@@ -1,17 +1,17 @@
 ﻿using System;
 using System.IO;
 
-// Token: 0x02000BA7 RID: 2983
+// Token: 0x02000BA8 RID: 2984
 [PublicizedFrom(EAccessModifier.Internal)]
 public class ChunkMemoryStreamWriter : MemoryStream
 {
-	// Token: 0x060059BF RID: 22975 RVA: 0x002283BA File Offset: 0x002265BA
+	// Token: 0x060059DF RID: 23007 RVA: 0x00229696 File Offset: 0x00227896
 	public ChunkMemoryStreamWriter()
 		: this(new byte[512000])
 	{
 	}
 
-	// Token: 0x060059C0 RID: 22976 RVA: 0x002283CC File Offset: 0x002265CC
+	// Token: 0x060059E0 RID: 23008 RVA: 0x002296A8 File Offset: 0x002278A8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ChunkMemoryStreamWriter(byte[] _buffer)
 		: base(_buffer)
@@ -19,7 +19,7 @@ public class ChunkMemoryStreamWriter : MemoryStream
 		this.buffer = _buffer;
 	}
 
-	// Token: 0x060059C1 RID: 22977 RVA: 0x002283DC File Offset: 0x002265DC
+	// Token: 0x060059E1 RID: 23009 RVA: 0x002296B8 File Offset: 0x002278B8
 	public void Init(RegionFileAccessMultipleChunks _regionFileAccess, string _dir, int _x, int _z, string _ext)
 	{
 		this.dir = _dir;
@@ -30,33 +30,33 @@ public class ChunkMemoryStreamWriter : MemoryStream
 		this.Seek(0L, SeekOrigin.Begin);
 	}
 
-	// Token: 0x060059C2 RID: 22978 RVA: 0x0022840D File Offset: 0x0022660D
+	// Token: 0x060059E2 RID: 23010 RVA: 0x002296E9 File Offset: 0x002278E9
 	public override void Close()
 	{
 		this.regionFileAccess.Write(this.dir, this.chunkX, this.chunkZ, this.ext, this.buffer, (int)this.Position);
 	}
 
-	// Token: 0x040045D3 RID: 17875
+	// Token: 0x040045E4 RID: 17892
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string dir;
 
-	// Token: 0x040045D4 RID: 17876
+	// Token: 0x040045E5 RID: 17893
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int chunkX;
 
-	// Token: 0x040045D5 RID: 17877
+	// Token: 0x040045E6 RID: 17894
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int chunkZ;
 
-	// Token: 0x040045D6 RID: 17878
+	// Token: 0x040045E7 RID: 17895
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string ext;
 
-	// Token: 0x040045D7 RID: 17879
+	// Token: 0x040045E8 RID: 17896
 	[PublicizedFrom(EAccessModifier.Private)]
 	public RegionFileAccessMultipleChunks regionFileAccess;
 
-	// Token: 0x040045D8 RID: 17880
+	// Token: 0x040045E9 RID: 17897
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte[] buffer;
 }

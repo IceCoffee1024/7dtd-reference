@@ -6,13 +6,13 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockSpeaker : BlockPowered
 {
-	// Token: 0x0600094E RID: 2382 RVA: 0x00040BEC File Offset: 0x0003EDEC
+	// Token: 0x06000953 RID: 2387 RVA: 0x00040B84 File Offset: 0x0003ED84
 	public BlockSpeaker()
 	{
 		this.HasTileEntity = true;
 	}
 
-	// Token: 0x0600094F RID: 2383 RVA: 0x00040C06 File Offset: 0x0003EE06
+	// Token: 0x06000954 RID: 2388 RVA: 0x00040B9E File Offset: 0x0003ED9E
 	public override void Init()
 	{
 		base.Init();
@@ -22,7 +22,7 @@ public class BlockSpeaker : BlockPowered
 		}
 	}
 
-	// Token: 0x06000950 RID: 2384 RVA: 0x00040C40 File Offset: 0x0003EE40
+	// Token: 0x06000955 RID: 2389 RVA: 0x00040BD8 File Offset: 0x0003EDD8
 	public override bool ActivateBlock(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, bool isOn, bool isPowered)
 	{
 		byte b = (byte)(((int)_blockValue.meta & -3) | (isOn ? 2 : 0));
@@ -48,21 +48,21 @@ public class BlockSpeaker : BlockPowered
 		return true;
 	}
 
-	// Token: 0x06000951 RID: 2385 RVA: 0x00040CDC File Offset: 0x0003EEDC
+	// Token: 0x06000956 RID: 2390 RVA: 0x00040C74 File Offset: 0x0003EE74
 	public override void OnBlockUnloaded(WorldBase world, Vector3i blockPos, BlockValue blockValue)
 	{
 		base.OnBlockUnloaded(world, blockPos, blockValue);
 		Manager.Stop(blockPos.ToVector3(), this.playSound);
 	}
 
-	// Token: 0x06000952 RID: 2386 RVA: 0x00040CF9 File Offset: 0x0003EEF9
+	// Token: 0x06000957 RID: 2391 RVA: 0x00040C91 File Offset: 0x0003EE91
 	public override void OnBlockRemoved(WorldBase world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		base.OnBlockRemoved(world, _chunk, _blockPos, _blockValue);
 		Manager.Stop(_blockPos.ToVector3(), this.playSound);
 	}
 
-	// Token: 0x06000953 RID: 2387 RVA: 0x00040D18 File Offset: 0x0003EF18
+	// Token: 0x06000958 RID: 2392 RVA: 0x00040CB0 File Offset: 0x0003EEB0
 	public override void OnBlockLoaded(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		base.OnBlockLoaded(_world, _blockPos, _blockValue);
@@ -77,7 +77,7 @@ public class BlockSpeaker : BlockPowered
 		}
 	}
 
-	// Token: 0x06000954 RID: 2388 RVA: 0x00040D77 File Offset: 0x0003EF77
+	// Token: 0x06000959 RID: 2393 RVA: 0x00040D0F File Offset: 0x0003EF0F
 	public override TileEntityPowered CreateTileEntity(Chunk chunk)
 	{
 		return new TileEntityPoweredBlock(chunk)
@@ -86,11 +86,11 @@ public class BlockSpeaker : BlockPowered
 		};
 	}
 
-	// Token: 0x040009BA RID: 2490
+	// Token: 0x040009BC RID: 2492
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string playSound;
 
-	// Token: 0x040009BB RID: 2491
+	// Token: 0x040009BD RID: 2493
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float soundDelay = 1f;
 }

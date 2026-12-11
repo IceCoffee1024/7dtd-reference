@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020003F7 RID: 1015
+// Token: 0x020003F6 RID: 1014
 [Preserve]
 public struct EntityActivationCommand
 {
-	// Token: 0x06001E91 RID: 7825 RVA: 0x000B9C5C File Offset: 0x000B7E5C
+	// Token: 0x06001E9B RID: 7835 RVA: 0x000B9D4C File Offset: 0x000B7F4C
 	public EntityActivationCommand(string _commandId, string _icon, string _eventName = null, string _customCommandText = null)
 	{
 		this.commandId = _commandId;
@@ -23,24 +23,24 @@ public struct EntityActivationCommand
 		this.commandText = Localization.Get("entitycommand_" + this.commandText, false, null);
 	}
 
-	// Token: 0x04001483 RID: 5251
+	// Token: 0x04001486 RID: 5254
 	public string commandId;
 
-	// Token: 0x04001484 RID: 5252
+	// Token: 0x04001487 RID: 5255
 	public string icon;
 
-	// Token: 0x04001485 RID: 5253
+	// Token: 0x04001488 RID: 5256
 	public Color iconColor;
 
-	// Token: 0x04001486 RID: 5254
+	// Token: 0x04001489 RID: 5257
 	public bool enabled;
 
-	// Token: 0x04001487 RID: 5255
+	// Token: 0x0400148A RID: 5258
 	public string eventName;
 
-	// Token: 0x04001488 RID: 5256
+	// Token: 0x0400148B RID: 5259
 	public float activateTime;
 
-	// Token: 0x04001489 RID: 5257
+	// Token: 0x0400148C RID: 5260
 	public string commandText;
 }

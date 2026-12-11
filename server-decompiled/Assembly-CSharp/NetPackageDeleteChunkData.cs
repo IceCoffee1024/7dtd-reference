@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x020007D3 RID: 2003
+// Token: 0x020007D4 RID: 2004
 [Preserve]
 public class NetPackageDeleteChunkData : NetPackage
 {
-	// Token: 0x06003B54 RID: 15188 RVA: 0x0017F59C File Offset: 0x0017D79C
+	// Token: 0x06003B73 RID: 15219 RVA: 0x0017FE48 File Offset: 0x0017E048
 	public NetPackageDeleteChunkData Setup(ICollection<long> _chunkKeys)
 	{
 		this.chunkKeys.Clear();
@@ -15,7 +15,7 @@ public class NetPackageDeleteChunkData : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003B55 RID: 15189 RVA: 0x0017F5CC File Offset: 0x0017D7CC
+	// Token: 0x06003B74 RID: 15220 RVA: 0x0017FE78 File Offset: 0x0017E078
 	public override void read(PooledBinaryReader _br)
 	{
 		int num = _br.ReadInt32();
@@ -26,7 +26,7 @@ public class NetPackageDeleteChunkData : NetPackage
 		}
 	}
 
-	// Token: 0x06003B56 RID: 15190 RVA: 0x0017F608 File Offset: 0x0017D808
+	// Token: 0x06003B75 RID: 15221 RVA: 0x0017FEB4 File Offset: 0x0017E0B4
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -37,7 +37,7 @@ public class NetPackageDeleteChunkData : NetPackage
 		}
 	}
 
-	// Token: 0x06003B57 RID: 15191 RVA: 0x0017F658 File Offset: 0x0017D858
+	// Token: 0x06003B76 RID: 15222 RVA: 0x0017FF04 File Offset: 0x0017E104
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -57,8 +57,8 @@ public class NetPackageDeleteChunkData : NetPackage
 		MultiBlockManager.Instance.CullChunklessDataOnClient(this.chunkKeys);
 	}
 
-	// Token: 0x1700064C RID: 1612
-	// (get) Token: 0x06003B58 RID: 15192 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x1700064B RID: 1611
+	// (get) Token: 0x06003B77 RID: 15223 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -67,10 +67,10 @@ public class NetPackageDeleteChunkData : NetPackage
 		}
 	}
 
-	// Token: 0x04003057 RID: 12375
+	// Token: 0x04003069 RID: 12393
 	public List<long> chunkKeys = new List<long>();
 
-	// Token: 0x04003058 RID: 12376
+	// Token: 0x0400306A RID: 12394
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int length;
 }

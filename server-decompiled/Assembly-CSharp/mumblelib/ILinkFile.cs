@@ -3,55 +3,55 @@ using UnityEngine;
 
 namespace mumblelib
 {
-	// Token: 0x020016E8 RID: 5864
+	// Token: 0x020016F8 RID: 5880
 	public interface ILinkFile : IDisposable
 	{
-		// Token: 0x170016F1 RID: 5873
-		// (get) Token: 0x0600B7B0 RID: 47024
-		// (set) Token: 0x0600B7AF RID: 47023
+		// Token: 0x17001707 RID: 5895
+		// (get) Token: 0x0600B816 RID: 47126
+		// (set) Token: 0x0600B815 RID: 47125
 		uint UIVersion { get; set; }
 
-		// Token: 0x0600B7B1 RID: 47025
+		// Token: 0x0600B817 RID: 47127
 		void Tick();
 
-		// Token: 0x170016F2 RID: 5874
-		// (set) Token: 0x0600B7B2 RID: 47026
+		// Token: 0x17001708 RID: 5896
+		// (set) Token: 0x0600B818 RID: 47128
 		Vector3 AvatarPosition { set; }
 
-		// Token: 0x170016F3 RID: 5875
-		// (set) Token: 0x0600B7B3 RID: 47027
+		// Token: 0x17001709 RID: 5897
+		// (set) Token: 0x0600B819 RID: 47129
 		Vector3 AvatarForward { set; }
 
-		// Token: 0x170016F4 RID: 5876
-		// (set) Token: 0x0600B7B4 RID: 47028
+		// Token: 0x1700170A RID: 5898
+		// (set) Token: 0x0600B81A RID: 47130
 		Vector3 AvatarTop { set; }
 
-		// Token: 0x170016F5 RID: 5877
-		// (set) Token: 0x0600B7B5 RID: 47029
+		// Token: 0x1700170B RID: 5899
+		// (set) Token: 0x0600B81B RID: 47131
 		string Name { set; }
 
-		// Token: 0x170016F6 RID: 5878
-		// (set) Token: 0x0600B7B6 RID: 47030
+		// Token: 0x1700170C RID: 5900
+		// (set) Token: 0x0600B81C RID: 47132
 		Vector3 CameraPosition { set; }
 
-		// Token: 0x170016F7 RID: 5879
-		// (set) Token: 0x0600B7B7 RID: 47031
+		// Token: 0x1700170D RID: 5901
+		// (set) Token: 0x0600B81D RID: 47133
 		Vector3 CameraForward { set; }
 
-		// Token: 0x170016F8 RID: 5880
-		// (set) Token: 0x0600B7B8 RID: 47032
+		// Token: 0x1700170E RID: 5902
+		// (set) Token: 0x0600B81E RID: 47134
 		Vector3 CameraTop { set; }
 
-		// Token: 0x170016F9 RID: 5881
-		// (set) Token: 0x0600B7B9 RID: 47033
+		// Token: 0x1700170F RID: 5903
+		// (set) Token: 0x0600B81F RID: 47135
 		string Identity { set; }
 
-		// Token: 0x170016FA RID: 5882
-		// (set) Token: 0x0600B7BA RID: 47034
+		// Token: 0x17001710 RID: 5904
+		// (set) Token: 0x0600B820 RID: 47136
 		string Context { set; }
 
-		// Token: 0x170016FB RID: 5883
-		// (set) Token: 0x0600B7BB RID: 47035
+		// Token: 0x17001711 RID: 5905
+		// (set) Token: 0x0600B821 RID: 47137
 		string Description { set; }
 	}
 }

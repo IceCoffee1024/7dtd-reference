@@ -3,28 +3,29 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using Audio;
+using Services.Analytics.Events;
 using UnityEngine;
 
-// Token: 0x0200115E RID: 4446
+// Token: 0x02001161 RID: 4449
 public class XUiM_PlayerInventory : XUiModel, IInventory
 {
 	// Token: 0x140000E5 RID: 229
-	// (add) Token: 0x06008BFD RID: 35837 RVA: 0x00356174 File Offset: 0x00354374
-	// (remove) Token: 0x06008BFE RID: 35838 RVA: 0x003561AC File Offset: 0x003543AC
+	// (add) Token: 0x06008C26 RID: 35878 RVA: 0x00357C28 File Offset: 0x00355E28
+	// (remove) Token: 0x06008C27 RID: 35879 RVA: 0x00357C60 File Offset: 0x00355E60
 	public event XUiEvent_BackpackItemsChanged OnBackpackItemsChanged;
 
 	// Token: 0x140000E6 RID: 230
-	// (add) Token: 0x06008BFF RID: 35839 RVA: 0x003561E4 File Offset: 0x003543E4
-	// (remove) Token: 0x06008C00 RID: 35840 RVA: 0x0035621C File Offset: 0x0035441C
+	// (add) Token: 0x06008C28 RID: 35880 RVA: 0x00357C98 File Offset: 0x00355E98
+	// (remove) Token: 0x06008C29 RID: 35881 RVA: 0x00357CD0 File Offset: 0x00355ED0
 	public event XUiEvent_ToolbeltItemsChanged OnToolbeltItemsChanged;
 
 	// Token: 0x140000E7 RID: 231
-	// (add) Token: 0x06008C01 RID: 35841 RVA: 0x00356254 File Offset: 0x00354454
-	// (remove) Token: 0x06008C02 RID: 35842 RVA: 0x0035628C File Offset: 0x0035448C
+	// (add) Token: 0x06008C2A RID: 35882 RVA: 0x00357D08 File Offset: 0x00355F08
+	// (remove) Token: 0x06008C2B RID: 35883 RVA: 0x00357D40 File Offset: 0x00355F40
 	public event XUiEvent_CurrencyChanged OnCurrencyChanged;
 
-	// Token: 0x17001057 RID: 4183
-	// (get) Token: 0x06008C03 RID: 35843 RVA: 0x003562C1 File Offset: 0x003544C1
+	// Token: 0x1700105A RID: 4186
+	// (get) Token: 0x06008C2C RID: 35884 RVA: 0x00357D75 File Offset: 0x00355F75
 	public Bag Backpack
 	{
 		get
@@ -33,8 +34,8 @@ public class XUiM_PlayerInventory : XUiModel, IInventory
 		}
 	}
 
-	// Token: 0x17001058 RID: 4184
-	// (get) Token: 0x06008C04 RID: 35844 RVA: 0x003562C9 File Offset: 0x003544C9
+	// Token: 0x1700105B RID: 4187
+	// (get) Token: 0x06008C2D RID: 35885 RVA: 0x00357D7D File Offset: 0x00355F7D
 	public Inventory Toolbelt
 	{
 		get
@@ -43,17 +44,17 @@ public class XUiM_PlayerInventory : XUiModel, IInventory
 		}
 	}
 
-	// Token: 0x17001059 RID: 4185
-	// (get) Token: 0x06008C05 RID: 35845 RVA: 0x003562D1 File Offset: 0x003544D1
-	// (set) Token: 0x06008C06 RID: 35846 RVA: 0x003562D9 File Offset: 0x003544D9
+	// Token: 0x1700105C RID: 4188
+	// (get) Token: 0x06008C2E RID: 35886 RVA: 0x00357D85 File Offset: 0x00355F85
+	// (set) Token: 0x06008C2F RID: 35887 RVA: 0x00357D8D File Offset: 0x00355F8D
 	public int CurrencyAmount
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x1700105A RID: 4186
-	// (get) Token: 0x06008C07 RID: 35847 RVA: 0x003562E2 File Offset: 0x003544E2
+	// Token: 0x1700105D RID: 4189
+	// (get) Token: 0x06008C30 RID: 35888 RVA: 0x00357D96 File Offset: 0x00355F96
 	public int QuickSwapSlot
 	{
 		get
@@ -62,7 +63,7 @@ public class XUiM_PlayerInventory : XUiModel, IInventory
 		}
 	}
 
-	// Token: 0x06008C08 RID: 35848 RVA: 0x003562F0 File Offset: 0x003544F0
+	// Token: 0x06008C31 RID: 35889 RVA: 0x00357DA4 File Offset: 0x00355FA4
 	public XUiM_PlayerInventory(XUi _xui, EntityPlayerLocal _player)
 	{
 		if (_player == null)
@@ -79,7 +80,7 @@ public class XUiM_PlayerInventory : XUiModel, IInventory
 		this.currencyItem = ItemClass.GetItem(TraderInfo.CurrencyItem, false);
 	}
 
-	// Token: 0x06008C09 RID: 35849 RVA: 0x00356398 File Offset: 0x00354598
+	// Token: 0x06008C32 RID: 35890 RVA: 0x00357E4C File Offset: 0x0035604C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void dispatchBackpackItemsChanged()
 	{
@@ -91,7 +92,7 @@ public class XUiM_PlayerInventory : XUiModel, IInventory
 		this.RefreshCurrency();
 	}
 
-	// Token: 0x06008C0A RID: 35850 RVA: 0x003563B1 File Offset: 0x003545B1
+	// Token: 0x06008C33 RID: 35891 RVA: 0x00357E65 File Offset: 0x00356065
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void dispatchToolbeltItemsChanged()
 	{
@@ -103,19 +104,19 @@ public class XUiM_PlayerInventory : XUiModel, IInventory
 		this.RefreshCurrency();
 	}
 
-	// Token: 0x06008C0B RID: 35851 RVA: 0x003563CA File Offset: 0x003545CA
+	// Token: 0x06008C34 RID: 35892 RVA: 0x00357E7E File Offset: 0x0035607E
 	public bool AddItemToPreferredToolbeltSlot(ItemStack _itemStack, int _slot)
 	{
 		return this.toolbelt.AddItemAtSlot(_itemStack, _slot);
 	}
 
-	// Token: 0x06008C0C RID: 35852 RVA: 0x003563D9 File Offset: 0x003545D9
+	// Token: 0x06008C35 RID: 35893 RVA: 0x00357E8D File Offset: 0x0035608D
 	public bool AddItemNoPartial(ItemStack _itemStack, bool _playCollectSound = true)
 	{
 		return (this.backpack.CanStack(_itemStack) || this.toolbelt.CanStack(_itemStack)) && this.AddItem(_itemStack, _playCollectSound);
 	}
 
-	// Token: 0x06008C0D RID: 35853 RVA: 0x00356404 File Offset: 0x00354604
+	// Token: 0x06008C36 RID: 35894 RVA: 0x00357EB8 File Offset: 0x003560B8
 	public bool CanSwapItems(ItemStack _removedStack, ItemStack _addedStack, int _slotNumber = -1)
 	{
 		List<ItemStack> allItemStacks = this.GetAllItemStacks();
@@ -162,7 +163,7 @@ public class XUiM_PlayerInventory : XUiModel, IInventory
 		return false;
 	}
 
-	// Token: 0x06008C0E RID: 35854 RVA: 0x00356518 File Offset: 0x00354718
+	// Token: 0x06008C37 RID: 35895 RVA: 0x00357FCC File Offset: 0x003561CC
 	public void SortStacks()
 	{
 		if (EffectManager.GetValue(PassiveEffects.ShuffledBackpack, null, 0f, this.localPlayer, null, default(FastTags<TagGroup.Global>), true, true, true, true, true, 1, true, false) == 0f)
@@ -171,7 +172,7 @@ public class XUiM_PlayerInventory : XUiModel, IInventory
 		}
 	}
 
-	// Token: 0x06008C0F RID: 35855 RVA: 0x00356564 File Offset: 0x00354764
+	// Token: 0x06008C38 RID: 35896 RVA: 0x00358018 File Offset: 0x00356218
 	public bool AddItem(ItemStack _itemStack, bool _playCollectSound)
 	{
 		if (!_itemStack.CanMoveTo(XUiC_ItemStack.StackLocationTypes.ToolBelt, -1))
@@ -341,7 +342,7 @@ public class XUiM_PlayerInventory : XUiModel, IInventory
 		return flag;
 	}
 
-	// Token: 0x06008C10 RID: 35856 RVA: 0x00356A00 File Offset: 0x00354C00
+	// Token: 0x06008C39 RID: 35897 RVA: 0x003584B4 File Offset: 0x003566B4
 	public int CountAvailableSpaceForItem(ItemValue _itemValue, bool _limitToOneStack = true)
 	{
 		ItemStack itemStack = new ItemStack(_itemValue, 1);
@@ -382,7 +383,7 @@ public class XUiM_PlayerInventory : XUiModel, IInventory
 		return num;
 	}
 
-	// Token: 0x06008C11 RID: 35857 RVA: 0x00356AD4 File Offset: 0x00354CD4
+	// Token: 0x06008C3A RID: 35898 RVA: 0x00358588 File Offset: 0x00356788
 	public void DropItem(ItemStack _stack)
 	{
 		GameManager instance = GameManager.Instance;
@@ -399,7 +400,7 @@ public class XUiM_PlayerInventory : XUiModel, IInventory
 		collectedItemList.RemoveItemStack(_stack);
 	}
 
-	// Token: 0x06008C12 RID: 35858 RVA: 0x00356B38 File Offset: 0x00354D38
+	// Token: 0x06008C3B RID: 35899 RVA: 0x003585EC File Offset: 0x003567EC
 	public bool AddItems(ItemStack[] _itemStacks)
 	{
 		bool flag = true;
@@ -410,7 +411,7 @@ public class XUiM_PlayerInventory : XUiModel, IInventory
 		return flag;
 	}
 
-	// Token: 0x06008C13 RID: 35859 RVA: 0x00356B64 File Offset: 0x00354D64
+	// Token: 0x06008C3C RID: 35900 RVA: 0x00358618 File Offset: 0x00356818
 	public bool AddItemsUsingPreferenceTracker(XUiC_ItemStackGrid _srcGrid, PreferenceTracker _preferences)
 	{
 		if (!_preferences.AnyPreferences)
@@ -533,27 +534,27 @@ public class XUiM_PlayerInventory : XUiModel, IInventory
 		return flag;
 	}
 
-	// Token: 0x06008C14 RID: 35860 RVA: 0x00357023 File Offset: 0x00355223
+	// Token: 0x06008C3D RID: 35901 RVA: 0x00358AD7 File Offset: 0x00356CD7
 	public bool AddItemToBackpack(ItemStack _itemStack)
 	{
 		this.backpack.TryStackItem(0, _itemStack);
 		return _itemStack.count > 0 && this.backpack.AddItem(_itemStack);
 	}
 
-	// Token: 0x06008C15 RID: 35861 RVA: 0x0035704D File Offset: 0x0035524D
+	// Token: 0x06008C3E RID: 35902 RVA: 0x00358B01 File Offset: 0x00356D01
 	public bool AddItemToToolbelt(ItemStack _itemStack)
 	{
 		this.toolbelt.TryStackItem(0, _itemStack);
 		return _itemStack.count > 0 && this.toolbelt.AddItem(_itemStack);
 	}
 
-	// Token: 0x06008C16 RID: 35862 RVA: 0x00357077 File Offset: 0x00355277
+	// Token: 0x06008C3F RID: 35903 RVA: 0x00358B2B File Offset: 0x00356D2B
 	public bool HasItem(ItemStack _itemStack)
 	{
 		return this.HasItems(new ItemStack[] { _itemStack }, 1);
 	}
 
-	// Token: 0x06008C17 RID: 35863 RVA: 0x0035708C File Offset: 0x0035528C
+	// Token: 0x06008C40 RID: 35904 RVA: 0x00358B40 File Offset: 0x00356D40
 	public bool HasItems(IList<ItemStack> _itemStacks, int _multiplier = 1)
 	{
 		for (int i = 0; i < _itemStacks.Count; i++)
@@ -572,13 +573,13 @@ public class XUiM_PlayerInventory : XUiModel, IInventory
 		return true;
 	}
 
-	// Token: 0x06008C18 RID: 35864 RVA: 0x003570FF File Offset: 0x003552FF
+	// Token: 0x06008C41 RID: 35905 RVA: 0x00358BB3 File Offset: 0x00356DB3
 	public void RemoveItem(ItemStack _itemStack)
 	{
 		this.RemoveItems(new ItemStack[] { _itemStack }, 1, null);
 	}
 
-	// Token: 0x06008C19 RID: 35865 RVA: 0x00357114 File Offset: 0x00355314
+	// Token: 0x06008C42 RID: 35906 RVA: 0x00358BC8 File Offset: 0x00356DC8
 	public void RemoveItems(IList<ItemStack> _itemStacks, int _multiplier = 1, IList<ItemStack> _removedItems = null)
 	{
 		if (!this.HasItems(_itemStacks, 1))
@@ -591,33 +592,35 @@ public class XUiM_PlayerInventory : XUiModel, IInventory
 			num -= this.backpack.DecItem(_itemStacks[i].itemValue, num, true, _removedItems);
 			if (num > 0)
 			{
+				this.toolbelt.ToolBeltChangeType = new ToolBeltUsageEventData.ChangeTypes?(ToolBeltUsageEventData.ChangeTypes.RemovedCrafting);
 				this.toolbelt.DecItem(_itemStacks[i].itemValue, num, true, _removedItems);
+				this.toolbelt.ToolBeltChangeType = null;
 			}
 		}
 		this.dispatchBackpackItemsChanged();
 		this.dispatchToolbeltItemsChanged();
 	}
 
-	// Token: 0x06008C1A RID: 35866 RVA: 0x00357194 File Offset: 0x00355394
+	// Token: 0x06008C43 RID: 35907 RVA: 0x00358C6A File Offset: 0x00356E6A
 	public int GetItemCount(ItemValue _itemValue)
 	{
 		return 0 + this.backpack.GetItemCount(_itemValue, -1, -1, true) + this.toolbelt.GetItemCount(_itemValue, false, -1, -1, true);
 	}
 
-	// Token: 0x06008C1B RID: 35867 RVA: 0x003571B8 File Offset: 0x003553B8
+	// Token: 0x06008C44 RID: 35908 RVA: 0x00358C8E File Offset: 0x00356E8E
 	public int GetItemCountWithMods(ItemValue _itemValue)
 	{
 		return 0 + this.backpack.GetItemCount(_itemValue, -1, -1, false) + this.toolbelt.GetItemCount(_itemValue, false, -1, -1, false);
 	}
 
-	// Token: 0x06008C1C RID: 35868 RVA: 0x003571DC File Offset: 0x003553DC
+	// Token: 0x06008C45 RID: 35909 RVA: 0x00358CB4 File Offset: 0x00356EB4
 	public int GetItemCount(int _itemId)
 	{
 		ItemValue itemValue = new ItemValue(_itemId, false);
 		return 0 + this.backpack.GetItemCount(itemValue, -1, -1, true) + this.toolbelt.GetItemCount(itemValue, false, -1, -1, true);
 	}
 
-	// Token: 0x06008C1D RID: 35869 RVA: 0x00357213 File Offset: 0x00355413
+	// Token: 0x06008C46 RID: 35910 RVA: 0x00358CEB File Offset: 0x00356EEB
 	public List<ItemStack> GetAllItemStacks()
 	{
 		List<ItemStack> list = new List<ItemStack>();
@@ -626,33 +629,33 @@ public class XUiM_PlayerInventory : XUiModel, IInventory
 		return list;
 	}
 
-	// Token: 0x06008C1E RID: 35870 RVA: 0x00357232 File Offset: 0x00355432
+	// Token: 0x06008C47 RID: 35911 RVA: 0x00358D0A File Offset: 0x00356F0A
 	public ItemStack[] GetBackpackItemStacks()
 	{
 		return this.backpack.ItemGrid.CloneItems();
 	}
 
-	// Token: 0x06008C1F RID: 35871 RVA: 0x00357244 File Offset: 0x00355444
+	// Token: 0x06008C48 RID: 35912 RVA: 0x00358D1C File Offset: 0x00356F1C
 	public ItemStack[] GetToolbeltItemStacks()
 	{
 		return this.toolbelt.ItemGrid.CloneItems();
 	}
 
-	// Token: 0x06008C20 RID: 35872 RVA: 0x00357256 File Offset: 0x00355456
+	// Token: 0x06008C49 RID: 35913 RVA: 0x00358D2E File Offset: 0x00356F2E
 	public void SetBackpackItemStacks(ItemStack[] _itemStacks)
 	{
 		this.backpack.SetSlots(_itemStacks, false);
 		this.dispatchBackpackItemsChanged();
 	}
 
-	// Token: 0x06008C21 RID: 35873 RVA: 0x0035726B File Offset: 0x0035546B
+	// Token: 0x06008C4A RID: 35914 RVA: 0x00358D43 File Offset: 0x00356F43
 	public void SetToolbeltItemStacks(ItemStack[] _itemStacks)
 	{
 		this.toolbelt.SetSlots(_itemStacks);
 		this.dispatchToolbeltItemsChanged();
 	}
 
-	// Token: 0x06008C22 RID: 35874 RVA: 0x00357280 File Offset: 0x00355480
+	// Token: 0x06008C4B RID: 35915 RVA: 0x00358D58 File Offset: 0x00356F58
 	public void RefreshCurrency()
 	{
 		int itemCount = this.GetItemCount(this.currencyItem);
@@ -668,7 +671,7 @@ public class XUiM_PlayerInventory : XUiModel, IInventory
 		}
 	}
 
-	// Token: 0x06008C23 RID: 35875 RVA: 0x003572BC File Offset: 0x003554BC
+	// Token: 0x06008C4C RID: 35916 RVA: 0x00358D94 File Offset: 0x00356F94
 	public void HandleUIShutdown()
 	{
 		LocalPlayerUI uiforPlayer = LocalPlayerUI.GetUIForPlayer(this.localPlayer);
@@ -680,13 +683,13 @@ public class XUiM_PlayerInventory : XUiModel, IInventory
 		this.toolbelt.OnToolbeltItemsChangedInternal -= this.dispatchToolbeltItemsChanged;
 	}
 
-	// Token: 0x06008C24 RID: 35876 RVA: 0x0035731E File Offset: 0x0035551E
+	// Token: 0x06008C4D RID: 35917 RVA: 0x00358DF6 File Offset: 0x00356FF6
 	public bool AddItem(ItemStack _itemStack)
 	{
 		return this.AddItem(_itemStack, true);
 	}
 
-	// Token: 0x06008C25 RID: 35877 RVA: 0x00357328 File Offset: 0x00355528
+	// Token: 0x06008C4E RID: 35918 RVA: 0x00358E00 File Offset: 0x00357000
 	[return: TupleElementNames(new string[] { "anyMoved", "allMoved" })]
 	public ValueTuple<bool, bool> TryStackItem(int _startIndex, ItemStack _itemStack)
 	{
@@ -710,13 +713,13 @@ public class XUiM_PlayerInventory : XUiModel, IInventory
 		return new ValueTuple<bool, bool>(count != _itemStack.count, flag);
 	}
 
-	// Token: 0x06008C26 RID: 35878 RVA: 0x003573C9 File Offset: 0x003555C9
+	// Token: 0x06008C4F RID: 35919 RVA: 0x00358EA1 File Offset: 0x003570A1
 	public bool HasItem(ItemValue _item)
 	{
 		return this.GetItemCount(_item) > 0;
 	}
 
-	// Token: 0x06008C27 RID: 35879 RVA: 0x003573D8 File Offset: 0x003555D8
+	// Token: 0x06008C50 RID: 35920 RVA: 0x00358EB0 File Offset: 0x003570B0
 	public static bool TryStackItem(int _startIndex, ItemStack _itemStack, ItemStack[] _items)
 	{
 		for (int i = _startIndex; i < _items.Length; i++)
@@ -735,23 +738,23 @@ public class XUiM_PlayerInventory : XUiModel, IInventory
 		return false;
 	}
 
-	// Token: 0x0400679D RID: 26525
+	// Token: 0x040067B3 RID: 26547
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUi xui;
 
-	// Token: 0x0400679E RID: 26526
+	// Token: 0x040067B4 RID: 26548
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly EntityPlayerLocal localPlayer;
 
-	// Token: 0x0400679F RID: 26527
+	// Token: 0x040067B5 RID: 26549
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Bag backpack;
 
-	// Token: 0x040067A0 RID: 26528
+	// Token: 0x040067B6 RID: 26550
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Inventory toolbelt;
 
-	// Token: 0x040067A1 RID: 26529
+	// Token: 0x040067B7 RID: 26551
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly ItemValue currencyItem;
 }

@@ -5,10 +5,10 @@ using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Token: 0x02000ADE RID: 2782
+// Token: 0x02000AE0 RID: 2784
 public sealed class SignTextureStore
 {
-	// Token: 0x060052C1 RID: 21185 RVA: 0x001FBFA8 File Offset: 0x001FA1A8
+	// Token: 0x060052E4 RID: 21220 RVA: 0x001FCAB0 File Offset: 0x001FACB0
 	public void RebuildPools(IReadOnlyList<SignTextureManager.TierSpec> tiers, Material defaultMat)
 	{
 		using (SignTextureStore.s_SignTextureManagerRebuildPools.Auto())
@@ -39,7 +39,7 @@ public sealed class SignTextureStore
 		}
 	}
 
-	// Token: 0x060052C2 RID: 21186 RVA: 0x001FC0B8 File Offset: 0x001FA2B8
+	// Token: 0x060052E5 RID: 21221 RVA: 0x001FCBC0 File Offset: 0x001FADC0
 	public void BeginFrameMarkAllNotInUse()
 	{
 		using (SignTextureStore.s_SignTextureManagerMarkUnused.Auto())
@@ -51,7 +51,7 @@ public sealed class SignTextureStore
 		}
 	}
 
-	// Token: 0x060052C3 RID: 21187 RVA: 0x001FC140 File Offset: 0x001FA340
+	// Token: 0x060052E6 RID: 21222 RVA: 0x001FCC48 File Offset: 0x001FAE48
 	public bool Has(GlobalSignId signId, int tier)
 	{
 		bool flag;
@@ -70,7 +70,7 @@ public sealed class SignTextureStore
 		return flag;
 	}
 
-	// Token: 0x060052C4 RID: 21188 RVA: 0x001FC1A0 File Offset: 0x001FA3A0
+	// Token: 0x060052E7 RID: 21223 RVA: 0x001FCCA8 File Offset: 0x001FAEA8
 	public void MarkInUse(GlobalSignId signId, int tier)
 	{
 		using (SignTextureStore.s_SignTextureManagerMarkUsed.Auto())
@@ -91,7 +91,7 @@ public sealed class SignTextureStore
 		}
 	}
 
-	// Token: 0x060052C5 RID: 21189 RVA: 0x001FC234 File Offset: 0x001FA434
+	// Token: 0x060052E8 RID: 21224 RVA: 0x001FCD3C File Offset: 0x001FAF3C
 	public RenderTexture Get(GlobalSignId signId, int tier)
 	{
 		RenderTexture renderTexture2;
@@ -111,7 +111,7 @@ public sealed class SignTextureStore
 		return renderTexture2;
 	}
 
-	// Token: 0x060052C6 RID: 21190 RVA: 0x001FC29C File Offset: 0x001FA49C
+	// Token: 0x060052E9 RID: 21225 RVA: 0x001FCDA4 File Offset: 0x001FAFA4
 	public RenderTexture GetBestUpToTier(GlobalSignId signId, int maxTier)
 	{
 		RenderTexture renderTexture;
@@ -141,7 +141,7 @@ public sealed class SignTextureStore
 		return renderTexture;
 	}
 
-	// Token: 0x060052C7 RID: 21191 RVA: 0x001FC354 File Offset: 0x001FA554
+	// Token: 0x060052EA RID: 21226 RVA: 0x001FCE5C File Offset: 0x001FB05C
 	public RenderTexture AcquireForBake(int tier)
 	{
 		RenderTexture renderTexture;
@@ -175,7 +175,7 @@ public sealed class SignTextureStore
 		return renderTexture;
 	}
 
-	// Token: 0x060052C8 RID: 21192 RVA: 0x001FC424 File Offset: 0x001FA624
+	// Token: 0x060052EB RID: 21227 RVA: 0x001FCF2C File Offset: 0x001FB12C
 	public void SetBaked(GlobalSignId signId, int tier, RenderTexture rt)
 	{
 		using (SignTextureStore.s_SignTextureManagerSetBaked.Auto())
@@ -195,7 +195,7 @@ public sealed class SignTextureStore
 		}
 	}
 
-	// Token: 0x060052C9 RID: 21193 RVA: 0x001FC4BC File Offset: 0x001FA6BC
+	// Token: 0x060052EC RID: 21228 RVA: 0x001FCFC4 File Offset: 0x001FB1C4
 	public void InvalidateSign(GlobalSignId signId)
 	{
 		using (SignTextureStore.s_SignTextureManagerInvalidateSign.Auto())
@@ -222,7 +222,7 @@ public sealed class SignTextureStore
 		}
 	}
 
-	// Token: 0x060052CA RID: 21194 RVA: 0x001FC5B0 File Offset: 0x001FA7B0
+	// Token: 0x060052ED RID: 21229 RVA: 0x001FD0B8 File Offset: 0x001FB2B8
 	public void EvictUnused()
 	{
 		using (SignTextureStore.s_SignTextureManagerEvictUnused.Auto())
@@ -243,7 +243,7 @@ public sealed class SignTextureStore
 		}
 	}
 
-	// Token: 0x060052CB RID: 21195 RVA: 0x001FC6A4 File Offset: 0x001FA8A4
+	// Token: 0x060052EE RID: 21230 RVA: 0x001FD1AC File Offset: 0x001FB3AC
 	public void Clear()
 	{
 		using (SignTextureStore.s_SignTextureManagerClear.Auto())
@@ -269,7 +269,7 @@ public sealed class SignTextureStore
 		}
 	}
 
-	// Token: 0x060052CC RID: 21196 RVA: 0x001FC7EC File Offset: 0x001FA9EC
+	// Token: 0x060052EF RID: 21231 RVA: 0x001FD2F4 File Offset: 0x001FB4F4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ReleaseToPool(int tier, RenderTexture rt)
 	{
@@ -290,7 +290,7 @@ public sealed class SignTextureStore
 		}
 	}
 
-	// Token: 0x060052CD RID: 21197 RVA: 0x001FC858 File Offset: 0x001FAA58
+	// Token: 0x060052F0 RID: 21232 RVA: 0x001FD360 File Offset: 0x001FB560
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void EnqueueFreeRT(int tier, RenderTexture rt)
 	{
@@ -311,7 +311,7 @@ public sealed class SignTextureStore
 		}
 	}
 
-	// Token: 0x060052CE RID: 21198 RVA: 0x001FC8CC File Offset: 0x001FAACC
+	// Token: 0x060052F1 RID: 21233 RVA: 0x001FD3D4 File Offset: 0x001FB5D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static RenderTexture CreateRT(int w, int h, string name, CommandBuffer cmd, Material mat)
 	{
@@ -339,7 +339,7 @@ public sealed class SignTextureStore
 		return renderTexture2;
 	}
 
-	// Token: 0x060052CF RID: 21199 RVA: 0x001FC980 File Offset: 0x001FAB80
+	// Token: 0x060052F2 RID: 21234 RVA: 0x001FD488 File Offset: 0x001FB688
 	public void WriteTextureStoreInfo(StringBuilder sb)
 	{
 		sb.AppendLine("**************************************************");
@@ -455,82 +455,82 @@ public sealed class SignTextureStore
 		sb.AppendLine();
 	}
 
-	// Token: 0x0400407F RID: 16511
+	// Token: 0x04004093 RID: 16531
 	public static readonly ProfilerMarker s_SignTextureManagerRebuildPools = new ProfilerMarker("SignTextureManager.SignTextureStore.RebuildPools");
 
-	// Token: 0x04004080 RID: 16512
+	// Token: 0x04004094 RID: 16532
 	public static readonly ProfilerMarker s_SignTextureManagerMarkUnused = new ProfilerMarker("SignTextureManager.SignTextureStore.MarkUnused");
 
-	// Token: 0x04004081 RID: 16513
+	// Token: 0x04004095 RID: 16533
 	public static readonly ProfilerMarker s_SignTextureManagerMarkUsed = new ProfilerMarker("SignTextureManager.SignTextureStore.MarkUsed");
 
-	// Token: 0x04004082 RID: 16514
+	// Token: 0x04004096 RID: 16534
 	public static readonly ProfilerMarker s_SignTextureManagerHas = new ProfilerMarker("SignTextureManager.SignTextureStore.Has");
 
-	// Token: 0x04004083 RID: 16515
+	// Token: 0x04004097 RID: 16535
 	public static readonly ProfilerMarker s_SignTextureManagerGet = new ProfilerMarker("SignTextureManager.SignTextureStore.Get");
 
-	// Token: 0x04004084 RID: 16516
+	// Token: 0x04004098 RID: 16536
 	public static readonly ProfilerMarker s_SignTextureManagerGetBestUpToTier = new ProfilerMarker("SignTextureManager.SignTextureStore.GetBestUpToTier");
 
-	// Token: 0x04004085 RID: 16517
+	// Token: 0x04004099 RID: 16537
 	public static readonly ProfilerMarker s_SignTextureManagerAcquireForBake = new ProfilerMarker("SignTextureManager.SignTextureStore.AcquireForBake");
 
-	// Token: 0x04004086 RID: 16518
+	// Token: 0x0400409A RID: 16538
 	public static readonly ProfilerMarker s_SignTextureManagerSetBaked = new ProfilerMarker("SignTextureManager.SignTextureStore.SetBaked");
 
-	// Token: 0x04004087 RID: 16519
+	// Token: 0x0400409B RID: 16539
 	public static readonly ProfilerMarker s_SignTextureManagerInvalidateSign = new ProfilerMarker("SignTextureManager.SignTextureStore.InvalidateSign");
 
-	// Token: 0x04004088 RID: 16520
+	// Token: 0x0400409C RID: 16540
 	public static readonly ProfilerMarker s_SignTextureManagerEvictUnused = new ProfilerMarker("SignTextureManager.SignTextureStore.EvictUnused");
 
-	// Token: 0x04004089 RID: 16521
+	// Token: 0x0400409D RID: 16541
 	public static readonly ProfilerMarker s_SignTextureManagerClear = new ProfilerMarker("SignTextureManager.SignTextureStore.Clear");
 
-	// Token: 0x0400408A RID: 16522
+	// Token: 0x0400409E RID: 16542
 	public static readonly ProfilerMarker s_SignTextureManagerReleaseToPool = new ProfilerMarker("SignTextureManager.SignTextureStore.ReleaseToPool");
 
-	// Token: 0x0400408B RID: 16523
+	// Token: 0x0400409F RID: 16543
 	public static readonly ProfilerMarker s_SignTextureManagerEnqueueFreeRT = new ProfilerMarker("SignTextureManager.SignTextureStore.EnqueueFreeRT");
 
-	// Token: 0x0400408C RID: 16524
+	// Token: 0x040040A0 RID: 16544
 	public static readonly ProfilerMarker s_SignTextureManagerCreateRT = new ProfilerMarker("SignTextureManager.SignTextureStore.CreateRT");
 
-	// Token: 0x0400408D RID: 16525
+	// Token: 0x040040A1 RID: 16545
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ProfilerCounterValue<long> s_TotalTextureMemory = new ProfilerCounterValue<long>(ProfilerCategory.Scripts, "STM Texture Memory", ProfilerMarkerDataUnit.Bytes, ProfilerCounterOptions.FlushOnEndOfFrame);
 
-	// Token: 0x0400408E RID: 16526
+	// Token: 0x040040A2 RID: 16546
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<SignTextureStore.Pool> _pools = new List<SignTextureStore.Pool>(8);
 
-	// Token: 0x0400408F RID: 16527
+	// Token: 0x040040A3 RID: 16547
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<GlobalSignId, SignTextureStore.Entry> _entries = new Dictionary<GlobalSignId, SignTextureStore.Entry>(256);
 
-	// Token: 0x04004090 RID: 16528
+	// Token: 0x040040A4 RID: 16548
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<RenderTexture, SignTextureStore.RtOwner> _ownerByRT = new Dictionary<RenderTexture, SignTextureStore.RtOwner>(512);
 
-	// Token: 0x04004091 RID: 16529
+	// Token: 0x040040A5 RID: 16549
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<int> _tiersToRemove = new List<int>(8);
 
-	// Token: 0x04004092 RID: 16530
+	// Token: 0x040040A6 RID: 16550
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<GlobalSignId> _signsToRemove = new List<GlobalSignId>(16);
 
-	// Token: 0x04004093 RID: 16531
+	// Token: 0x040040A7 RID: 16551
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<int> _bestTierScratch = new List<int>(8);
 
-	// Token: 0x02000ADF RID: 2783
+	// Token: 0x02000AE1 RID: 2785
 	[PublicizedFrom(EAccessModifier.Private)]
 	public sealed class Pool
 	{
 		// Token: 0x1700091A RID: 2330
-		// (get) Token: 0x060052D2 RID: 21202 RVA: 0x001FCF39 File Offset: 0x001FB139
+		// (get) Token: 0x060052F5 RID: 21237 RVA: 0x001FDA41 File Offset: 0x001FBC41
 		public int Count
 		{
 			get
@@ -539,7 +539,7 @@ public sealed class SignTextureStore
 			}
 		}
 
-		// Token: 0x060052D3 RID: 21203 RVA: 0x001FCF48 File Offset: 0x001FB148
+		// Token: 0x060052F6 RID: 21238 RVA: 0x001FDA50 File Offset: 0x001FBC50
 		public void DestroyTexturesAndClear()
 		{
 			for (LinkedListNode<RenderTexture> linkedListNode = this.Free.First; linkedListNode != null; linkedListNode = linkedListNode.Next)
@@ -555,7 +555,7 @@ public sealed class SignTextureStore
 			this.FreeNodes.Clear();
 		}
 
-		// Token: 0x060052D4 RID: 21204 RVA: 0x001FCFA0 File Offset: 0x001FB1A0
+		// Token: 0x060052F7 RID: 21239 RVA: 0x001FDAA8 File Offset: 0x001FBCA8
 		public bool TryRemove(RenderTexture rt)
 		{
 			LinkedListNode<RenderTexture> linkedListNode;
@@ -568,7 +568,7 @@ public sealed class SignTextureStore
 			return false;
 		}
 
-		// Token: 0x060052D5 RID: 21205 RVA: 0x001FCFDC File Offset: 0x001FB1DC
+		// Token: 0x060052F8 RID: 21240 RVA: 0x001FDAE4 File Offset: 0x001FBCE4
 		public void Add(RenderTexture rt)
 		{
 			if (this.FreeNodes.ContainsKey(rt))
@@ -579,7 +579,7 @@ public sealed class SignTextureStore
 			this.FreeNodes.Add(rt, linkedListNode);
 		}
 
-		// Token: 0x060052D6 RID: 21206 RVA: 0x001FD014 File Offset: 0x001FB214
+		// Token: 0x060052F9 RID: 21241 RVA: 0x001FDB1C File Offset: 0x001FBD1C
 		public bool TryUnpool(out RenderTexture rt)
 		{
 			LinkedListNode<RenderTexture> first = this.Free.First;
@@ -593,44 +593,44 @@ public sealed class SignTextureStore
 			return true;
 		}
 
-		// Token: 0x04004094 RID: 16532
+		// Token: 0x040040A8 RID: 16552
 		public int Resolution;
 
-		// Token: 0x04004095 RID: 16533
+		// Token: 0x040040A9 RID: 16553
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly LinkedList<RenderTexture> Free = new LinkedList<RenderTexture>();
 
-		// Token: 0x04004096 RID: 16534
+		// Token: 0x040040AA RID: 16554
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Dictionary<RenderTexture, LinkedListNode<RenderTexture>> FreeNodes = new Dictionary<RenderTexture, LinkedListNode<RenderTexture>>(128);
 	}
 
-	// Token: 0x02000AE0 RID: 2784
+	// Token: 0x02000AE2 RID: 2786
 	[PublicizedFrom(EAccessModifier.Private)]
 	public sealed class Entry
 	{
-		// Token: 0x04004097 RID: 16535
+		// Token: 0x040040AB RID: 16555
 		public readonly Dictionary<int, RenderTexture> TierToRT = new Dictionary<int, RenderTexture>(8);
 
-		// Token: 0x04004098 RID: 16536
+		// Token: 0x040040AC RID: 16556
 		public readonly HashSet<int> InUse = new HashSet<int>();
 	}
 
-	// Token: 0x02000AE1 RID: 2785
+	// Token: 0x02000AE3 RID: 2787
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly struct RtOwner
 	{
-		// Token: 0x060052D9 RID: 21209 RVA: 0x001FD089 File Offset: 0x001FB289
+		// Token: 0x060052FC RID: 21244 RVA: 0x001FDB91 File Offset: 0x001FBD91
 		public RtOwner(GlobalSignId signId, int tier)
 		{
 			this.SignId = signId;
 			this.Tier = tier;
 		}
 
-		// Token: 0x04004099 RID: 16537
+		// Token: 0x040040AD RID: 16557
 		public readonly GlobalSignId SignId;
 
-		// Token: 0x0400409A RID: 16538
+		// Token: 0x040040AE RID: 16558
 		public readonly int Tier;
 	}
 }

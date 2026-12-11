@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x020007D2 RID: 2002
+// Token: 0x020007D3 RID: 2003
 [Preserve]
 public class NetPackageDecoUpdate : NetPackage
 {
-	// Token: 0x1700064B RID: 1611
-	// (get) Token: 0x06003B4D RID: 15181 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x1700064A RID: 1610
+	// (get) Token: 0x06003B6C RID: 15212 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -16,7 +16,7 @@ public class NetPackageDecoUpdate : NetPackage
 		}
 	}
 
-	// Token: 0x06003B4E RID: 15182 RVA: 0x0017F3C0 File Offset: 0x0017D5C0
+	// Token: 0x06003B6D RID: 15213 RVA: 0x0017FC6C File Offset: 0x0017DE6C
 	public NetPackageDecoUpdate Setup(List<DecoObject> _decoList, ref int _currentIndex)
 	{
 		this.firstPackage = _currentIndex == 0;
@@ -35,14 +35,14 @@ public class NetPackageDecoUpdate : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003B4F RID: 15183 RVA: 0x0017F44C File Offset: 0x0017D64C
+	// Token: 0x06003B6E RID: 15214 RVA: 0x0017FCF8 File Offset: 0x0017DEF8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public ~NetPackageDecoUpdate()
 	{
 		MemoryPools.poolMemoryStream.FreeSync(this.ms);
 	}
 
-	// Token: 0x06003B50 RID: 15184 RVA: 0x0017F484 File Offset: 0x0017D684
+	// Token: 0x06003B6F RID: 15215 RVA: 0x0017FD30 File Offset: 0x0017DF30
 	public override void read(PooledBinaryReader _br)
 	{
 		this.firstPackage = _br.ReadBoolean();
@@ -50,7 +50,7 @@ public class NetPackageDecoUpdate : NetPackage
 		StreamUtils.StreamCopy(_br.BaseStream, this.ms, num, null, true);
 	}
 
-	// Token: 0x06003B51 RID: 15185 RVA: 0x0017F4B8 File Offset: 0x0017D6B8
+	// Token: 0x06003B70 RID: 15216 RVA: 0x0017FD64 File Offset: 0x0017DF64
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -59,7 +59,7 @@ public class NetPackageDecoUpdate : NetPackage
 		this.ms.WriteTo(_bw.BaseStream);
 	}
 
-	// Token: 0x06003B52 RID: 15186 RVA: 0x0017F4F0 File Offset: 0x0017D6F0
+	// Token: 0x06003B71 RID: 15217 RVA: 0x0017FD9C File Offset: 0x0017DF9C
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		using (PooledBinaryReader pooledBinaryReader = MemoryPools.poolBinaryReader.AllocSync(false))
@@ -74,19 +74,19 @@ public class NetPackageDecoUpdate : NetPackage
 		}
 	}
 
-	// Token: 0x04003053 RID: 12371
+	// Token: 0x04003065 RID: 12389
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PooledExpandableMemoryStream ms = MemoryPools.poolMemoryStream.AllocSync(true);
 
-	// Token: 0x04003054 RID: 12372
+	// Token: 0x04003066 RID: 12390
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool firstPackage = true;
 
-	// Token: 0x04003055 RID: 12373
+	// Token: 0x04003067 RID: 12391
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int decoSize = 16;
 
-	// Token: 0x04003056 RID: 12374
+	// Token: 0x04003068 RID: 12392
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int decosPerPackage = 32768;
 }

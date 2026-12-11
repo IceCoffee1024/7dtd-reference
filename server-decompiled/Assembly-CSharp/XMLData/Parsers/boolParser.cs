@@ -3,10 +3,10 @@ using XMLData.Exceptions;
 
 namespace XMLData.Parsers
 {
-	// Token: 0x02001680 RID: 5760
+	// Token: 0x02001685 RID: 5765
 	public static class boolParser
 	{
-		// Token: 0x0600B4BA RID: 46266 RVA: 0x00439EAB File Offset: 0x004380AB
+		// Token: 0x0600B4F3 RID: 46323 RVA: 0x0043C697 File Offset: 0x0043A897
 		public static bool Parse(string _value)
 		{
 			if (_value == "true")
@@ -20,7 +20,7 @@ namespace XMLData.Parsers
 			throw new InvalidValueException("Expected bool value, found \"" + _value + "\"", -1);
 		}
 
-		// Token: 0x0600B4BB RID: 46267 RVA: 0x00439EE1 File Offset: 0x004380E1
+		// Token: 0x0600B4F4 RID: 46324 RVA: 0x0043C6CD File Offset: 0x0043A8CD
 		public static string Unparse(bool _value)
 		{
 			if (!_value)

@@ -1,15 +1,15 @@
 ﻿using System;
 
-// Token: 0x02000A26 RID: 2598
+// Token: 0x02000A28 RID: 2600
 public static class SaveDataLimitExtensions
 {
-	// Token: 0x06004D68 RID: 19816 RVA: 0x001DD390 File Offset: 0x001DB590
+	// Token: 0x06004D8A RID: 19850 RVA: 0x001DDED8 File Offset: 0x001DC0D8
 	public static bool IsSupported(this SaveDataLimitType saveDataLimitType)
 	{
 		return !PlatformOptimizations.LimitedSaveData || saveDataLimitType > SaveDataLimitType.Unlimited;
 	}
 
-	// Token: 0x06004D69 RID: 19817 RVA: 0x001DD3A0 File Offset: 0x001DB5A0
+	// Token: 0x06004D8B RID: 19851 RVA: 0x001DDEE8 File Offset: 0x001DC0E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static long GetRegionSizeLimit(this SaveDataLimitType saveDataLimitType)
 	{
@@ -41,7 +41,7 @@ public static class SaveDataLimitExtensions
 		return num;
 	}
 
-	// Token: 0x06004D6A RID: 19818 RVA: 0x001DD434 File Offset: 0x001DB634
+	// Token: 0x06004D8C RID: 19852 RVA: 0x001DDF7C File Offset: 0x001DC17C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool TryGetSaveDataLimitType(long regionLimit, out SaveDataLimitType saveDataLimitType)
 	{
@@ -62,7 +62,7 @@ public static class SaveDataLimitExtensions
 		return false;
 	}
 
-	// Token: 0x06004D6B RID: 19819 RVA: 0x001DD4AC File Offset: 0x001DB6AC
+	// Token: 0x06004D8D RID: 19853 RVA: 0x001DDFF4 File Offset: 0x001DC1F4
 	public static long CalculateTotalSize(this SaveDataLimitType saveDataLimitType, Vector2i worldSize)
 	{
 		if (!saveDataLimitType.IsSupported())
@@ -78,18 +78,18 @@ public static class SaveDataLimitExtensions
 		return 104857600L + num + regionSizeLimit;
 	}
 
-	// Token: 0x06004D6C RID: 19820 RVA: 0x001DD508 File Offset: 0x001DB708
+	// Token: 0x06004D8E RID: 19854 RVA: 0x001DE050 File Offset: 0x001DC250
 	public static bool TryCalculateSaveDataLimitType(long reservedBytes, Vector2i worldSize, out SaveDataLimitType saveDataLimitType)
 	{
 		long num = SaveDataLimitUtils.CalculatePlayerMapSize(worldSize);
 		return SaveDataLimitExtensions.TryGetSaveDataLimitType(reservedBytes - 104857600L - num, out saveDataLimitType);
 	}
 
-	// Token: 0x04003C46 RID: 15430
+	// Token: 0x04003C59 RID: 15449
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const long MB = 1048576L;
 
-	// Token: 0x04003C47 RID: 15431
+	// Token: 0x04003C5A RID: 15450
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const long FLAT_OVERHEAD = 104857600L;
 }

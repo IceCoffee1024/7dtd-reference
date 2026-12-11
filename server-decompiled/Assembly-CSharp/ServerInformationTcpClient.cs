@@ -4,16 +4,16 @@ using System.Net.Sockets;
 using System.Text;
 using System.Threading.Tasks;
 
-// Token: 0x020008AC RID: 2220
+// Token: 0x020008AD RID: 2221
 public static class ServerInformationTcpClient
 {
-	// Token: 0x06003FDC RID: 16348 RVA: 0x001920D2 File Offset: 0x001902D2
+	// Token: 0x06003FFB RID: 16379 RVA: 0x001929B2 File Offset: 0x00190BB2
 	public static void RequestRules(GameServerInfo _gsi, bool _ignoreTimeouts, ServerInformationTcpClient.RulesRequestDone _callback)
 	{
 		ThreadManager.StartCoroutine(ServerInformationTcpClient.RequestRulesTcpCo(_gsi, _ignoreTimeouts, _callback));
 	}
 
-	// Token: 0x06003FDD RID: 16349 RVA: 0x001920E2 File Offset: 0x001902E2
+	// Token: 0x06003FFC RID: 16380 RVA: 0x001929C2 File Offset: 0x00190BC2
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator RequestRulesTcpCo(GameServerInfo _gsi, bool _ignoreTimeoutsAndRefusedConnections, ServerInformationTcpClient.RulesRequestDone _callback)
 	{
@@ -185,33 +185,33 @@ public static class ServerInformationTcpClient
 		yield break;
 	}
 
-	// Token: 0x020008AD RID: 2221
+	// Token: 0x020008AE RID: 2222
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum EGameServerInfoReadState
 	{
-		// Token: 0x040033C4 RID: 13252
+		// Token: 0x040033D6 RID: 13270
 		Size1,
-		// Token: 0x040033C5 RID: 13253
+		// Token: 0x040033D7 RID: 13271
 		Size2,
-		// Token: 0x040033C6 RID: 13254
+		// Token: 0x040033D8 RID: 13272
 		Size3,
-		// Token: 0x040033C7 RID: 13255
+		// Token: 0x040033D9 RID: 13273
 		Size4,
-		// Token: 0x040033C8 RID: 13256
+		// Token: 0x040033DA RID: 13274
 		Size5,
-		// Token: 0x040033C9 RID: 13257
+		// Token: 0x040033DB RID: 13275
 		Break1,
-		// Token: 0x040033CA RID: 13258
+		// Token: 0x040033DC RID: 13276
 		Break2,
-		// Token: 0x040033CB RID: 13259
+		// Token: 0x040033DD RID: 13277
 		Data,
-		// Token: 0x040033CC RID: 13260
+		// Token: 0x040033DE RID: 13278
 		Done,
-		// Token: 0x040033CD RID: 13261
+		// Token: 0x040033DF RID: 13279
 		Error
 	}
 
-	// Token: 0x020008AE RID: 2222
-	// (Invoke) Token: 0x06003FDF RID: 16351
+	// Token: 0x020008AF RID: 2223
+	// (Invoke) Token: 0x06003FFE RID: 16382
 	public delegate void RulesRequestDone(bool _success, string _message, GameServerInfo _gsi);
 }

@@ -2,19 +2,19 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x0200028E RID: 654
+// Token: 0x0200028D RID: 653
 [Preserve]
 public class ConsoleCmdSetTriggerEffect : ConsoleCmdAbstract
 {
-	// Token: 0x06001304 RID: 4868 RVA: 0x00075C05 File Offset: 0x00073E05
+	// Token: 0x0600130F RID: 4879 RVA: 0x00075CCD File Offset: 0x00073ECD
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "sette" };
 	}
 
-	// Token: 0x170001FA RID: 506
-	// (get) Token: 0x06001305 RID: 4869 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170001F9 RID: 505
+	// (get) Token: 0x06001310 RID: 4880 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -23,8 +23,8 @@ public class ConsoleCmdSetTriggerEffect : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x170001FB RID: 507
-	// (get) Token: 0x06001306 RID: 4870 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170001FA RID: 506
+	// (get) Token: 0x06001311 RID: 4881 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedInMainMenu
 	{
 		get
@@ -33,14 +33,14 @@ public class ConsoleCmdSetTriggerEffect : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001307 RID: 4871 RVA: 0x00075C15 File Offset: 0x00073E15
+	// Token: 0x06001312 RID: 4882 RVA: 0x00075CDD File Offset: 0x00073EDD
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Sets the UseTriggerEffects flag, if true controller trigger effects are to be used";
 	}
 
-	// Token: 0x06001308 RID: 4872 RVA: 0x00075C1C File Offset: 0x00073E1C
+	// Token: 0x06001313 RID: 4883 RVA: 0x00075CE4 File Offset: 0x00073EE4
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (GameManager.IsDedicatedServer)

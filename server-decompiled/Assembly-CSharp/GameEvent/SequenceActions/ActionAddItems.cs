@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019BA RID: 6586
+	// Token: 0x020019CC RID: 6604
 	[Preserve]
 	public class ActionAddItems : ActionBaseClientAction
 	{
-		// Token: 0x0600CA45 RID: 51781 RVA: 0x0049CADC File Offset: 0x0049ACDC
+		// Token: 0x0600CAB5 RID: 51893 RVA: 0x0049FDC4 File Offset: 0x0049DFC4
 		public override void OnClientPerform(Entity target)
 		{
 			EntityPlayerLocal entityPlayerLocal = target as EntityPlayerLocal;
@@ -39,7 +39,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CA46 RID: 51782 RVA: 0x0049CBC4 File Offset: 0x0049ADC4
+		// Token: 0x0600CAB6 RID: 51894 RVA: 0x0049FEAC File Offset: 0x0049E0AC
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -58,7 +58,7 @@ namespace GameEvent.SequenceActions
 			this.AddItemCounts = null;
 		}
 
-		// Token: 0x0600CA47 RID: 51783 RVA: 0x0049CC6D File Offset: 0x0049AE6D
+		// Token: 0x0600CAB7 RID: 51895 RVA: 0x0049FF55 File Offset: 0x0049E155
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -70,16 +70,16 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x0400984F RID: 38991
+		// Token: 0x040098BA RID: 39098
 		public string[] AddItems;
 
-		// Token: 0x04009850 RID: 38992
+		// Token: 0x040098BB RID: 39099
 		public string[] AddItemCounts;
 
-		// Token: 0x04009851 RID: 38993
+		// Token: 0x040098BC RID: 39100
 		public static string PropAddItems = "added_items";
 
-		// Token: 0x04009852 RID: 38994
+		// Token: 0x040098BD RID: 39101
 		public static string PropAddItemCounts = "added_item_counts";
 	}
 }

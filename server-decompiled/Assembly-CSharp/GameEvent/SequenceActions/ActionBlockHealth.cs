@@ -4,18 +4,18 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A40 RID: 6720
+	// Token: 0x02001A52 RID: 6738
 	[Preserve]
 	public class ActionBlockHealth : ActionBaseBlockAction
 	{
-		// Token: 0x0600CCB1 RID: 52401 RVA: 0x004AA63E File Offset: 0x004A883E
+		// Token: 0x0600CD21 RID: 52513 RVA: 0x004AD976 File Offset: 0x004ABB76
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override bool NeedsDamage()
 		{
 			return this.healthState == ActionBlockHealth.HealthStates.Remove || this.healthState == ActionBlockHealth.HealthStates.RemoveNoBreak;
 		}
 
-		// Token: 0x0600CCB2 RID: 52402 RVA: 0x004AA654 File Offset: 0x004A8854
+		// Token: 0x0600CD22 RID: 52514 RVA: 0x004AD98C File Offset: 0x004ABB8C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BlockChangeInfo UpdateBlock(World world, Vector3i currentPos, BlockValue blockValue)
 		{
@@ -79,7 +79,7 @@ namespace GameEvent.SequenceActions
 			return null;
 		}
 
-		// Token: 0x0600CCB3 RID: 52403 RVA: 0x004AA7A4 File Offset: 0x004A89A4
+		// Token: 0x0600CD23 RID: 52515 RVA: 0x004ADADC File Offset: 0x004ABCDC
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -87,7 +87,7 @@ namespace GameEvent.SequenceActions
 			this.Properties.ParseInt(ActionBlockHealth.PropHealthAmount, ref this.amount);
 		}
 
-		// Token: 0x0600CCB4 RID: 52404 RVA: 0x004AA7D9 File Offset: 0x004A89D9
+		// Token: 0x0600CD24 RID: 52516 RVA: 0x004ADB11 File Offset: 0x004ABD11
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -98,35 +98,35 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009B41 RID: 39745
+		// Token: 0x04009BAC RID: 39852
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public ActionBlockHealth.HealthStates healthState = ActionBlockHealth.HealthStates.Full;
 
-		// Token: 0x04009B42 RID: 39746
+		// Token: 0x04009BAD RID: 39853
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public int amount;
 
-		// Token: 0x04009B43 RID: 39747
+		// Token: 0x04009BAE RID: 39854
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropHealthState = "health_state";
 
-		// Token: 0x04009B44 RID: 39748
+		// Token: 0x04009BAF RID: 39855
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropHealthAmount = "health_amount";
 
-		// Token: 0x02001A41 RID: 6721
+		// Token: 0x02001A53 RID: 6739
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public enum HealthStates
 		{
-			// Token: 0x04009B46 RID: 39750
+			// Token: 0x04009BB1 RID: 39857
 			OneHealth,
-			// Token: 0x04009B47 RID: 39751
+			// Token: 0x04009BB2 RID: 39858
 			Half,
-			// Token: 0x04009B48 RID: 39752
+			// Token: 0x04009BB3 RID: 39859
 			Full,
-			// Token: 0x04009B49 RID: 39753
+			// Token: 0x04009BB4 RID: 39860
 			Remove,
-			// Token: 0x04009B4A RID: 39754
+			// Token: 0x04009BB5 RID: 39861
 			RemoveNoBreak
 		}
 	}

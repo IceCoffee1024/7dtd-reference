@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceRequirements
 {
-	// Token: 0x02001998 RID: 6552
+	// Token: 0x020019AA RID: 6570
 	[Preserve]
 	public class RequirementIsIndoors : BaseRequirement
 	{
-		// Token: 0x0600C99F RID: 51615 RVA: 0x00499640 File Offset: 0x00497840
+		// Token: 0x0600CA0F RID: 51727 RVA: 0x0049C91C File Offset: 0x0049AB1C
 		public override bool CanPerform(Entity target)
 		{
 			EntityAlive entityAlive = target as EntityAlive;
@@ -22,7 +22,7 @@ namespace GameEvent.SequenceRequirements
 			return entityAlive.Stats.AmountEnclosed <= 0f;
 		}
 
-		// Token: 0x0600C9A0 RID: 51616 RVA: 0x00499689 File Offset: 0x00497889
+		// Token: 0x0600CA10 RID: 51728 RVA: 0x0049C965 File Offset: 0x0049AB65
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseRequirement CloneChildSettings()
 		{

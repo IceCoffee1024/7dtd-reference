@@ -5,28 +5,28 @@ using System.Text;
 using System.Text.RegularExpressions;
 using Platform;
 
-// Token: 0x02000A56 RID: 2646
+// Token: 0x02000A58 RID: 2648
 public static class SaveDataUtils
 {
-	// Token: 0x170008A0 RID: 2208
-	// (get) Token: 0x06004F54 RID: 20308 RVA: 0x001E40E3 File Offset: 0x001E22E3
-	// (set) Token: 0x06004F55 RID: 20309 RVA: 0x001E40EA File Offset: 0x001E22EA
+	// Token: 0x1700089F RID: 2207
+	// (get) Token: 0x06004F76 RID: 20342 RVA: 0x001E4C6B File Offset: 0x001E2E6B
+	// (set) Token: 0x06004F77 RID: 20343 RVA: 0x001E4C72 File Offset: 0x001E2E72
 	public static ISaveDataManager SaveDataManager
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x170008A1 RID: 2209
-	// (get) Token: 0x06004F56 RID: 20310 RVA: 0x001E40F2 File Offset: 0x001E22F2
-	// (set) Token: 0x06004F57 RID: 20311 RVA: 0x001E40F9 File Offset: 0x001E22F9
+	// Token: 0x170008A0 RID: 2208
+	// (get) Token: 0x06004F78 RID: 20344 RVA: 0x001E4C7A File Offset: 0x001E2E7A
+	// (set) Token: 0x06004F79 RID: 20345 RVA: 0x001E4C81 File Offset: 0x001E2E81
 	public static ISaveDataPrefs SaveDataPrefs
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	} = SaveDataPrefsUninitialized.INSTANCE;
 
-	// Token: 0x06004F58 RID: 20312 RVA: 0x001E4101 File Offset: 0x001E2301
+	// Token: 0x06004F7A RID: 20346 RVA: 0x001E4C89 File Offset: 0x001E2E89
 	public static IEnumerator InitStaticCoroutine()
 	{
 		if (SaveDataUtils.s_initStatic)
@@ -71,7 +71,7 @@ public static class SaveDataUtils
 		yield break;
 	}
 
-	// Token: 0x06004F59 RID: 20313 RVA: 0x001E4109 File Offset: 0x001E2309
+	// Token: 0x06004F7B RID: 20347 RVA: 0x001E4C91 File Offset: 0x001E2E91
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static void SetSaveDataManagerOverride(ISaveDataManager saveDataManagerOverride)
 	{
@@ -83,7 +83,7 @@ public static class SaveDataUtils
 		SaveDataUtils.SaveDataManager = saveDataManagerOverride;
 	}
 
-	// Token: 0x06004F5A RID: 20314 RVA: 0x001E4124 File Offset: 0x001E2324
+	// Token: 0x06004F7C RID: 20348 RVA: 0x001E4CAC File Offset: 0x001E2EAC
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static void ClearSaveDataManagerOverride()
 	{
@@ -97,21 +97,21 @@ public static class SaveDataUtils
 		SaveDataUtils.SaveDataManager = SaveDataUtils.s_saveDataManager;
 	}
 
-	// Token: 0x06004F5B RID: 20315 RVA: 0x001E4157 File Offset: 0x001E2357
+	// Token: 0x06004F7D RID: 20349 RVA: 0x001E4CDF File Offset: 0x001E2EDF
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static void SetSaveDataPrefsOverride(ISaveDataPrefs saveDataPrefsOverride)
 	{
 		SaveDataUtils.SaveDataPrefs = saveDataPrefsOverride;
 	}
 
-	// Token: 0x06004F5C RID: 20316 RVA: 0x001E415F File Offset: 0x001E235F
+	// Token: 0x06004F7E RID: 20350 RVA: 0x001E4CE7 File Offset: 0x001E2EE7
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static void ClearSaveDataPrefsOverride()
 	{
 		SaveDataUtils.SaveDataPrefs = SaveDataUtils.s_saveDataPrefs;
 	}
 
-	// Token: 0x06004F5D RID: 20317 RVA: 0x001E416C File Offset: 0x001E236C
+	// Token: 0x06004F7F RID: 20351 RVA: 0x001E4CF4 File Offset: 0x001E2EF4
 	public static bool IsManaged(string path)
 	{
 		if (!SaveDataUtils.s_isManagementEnabled)
@@ -126,7 +126,7 @@ public static class SaveDataUtils
 		return SaveDataUtils.s_managedPathRegexWithoutGroups.IsMatch(normalizedPath);
 	}
 
-	// Token: 0x06004F5E RID: 20318 RVA: 0x001E41A0 File Offset: 0x001E23A0
+	// Token: 0x06004F80 RID: 20352 RVA: 0x001E4D28 File Offset: 0x001E2F28
 	public static bool TryGetManagedPath(string path, out SaveDataManagedPath managedPath)
 	{
 		if (!SaveDataUtils.s_isManagementEnabled)
@@ -153,13 +153,13 @@ public static class SaveDataUtils
 		return false;
 	}
 
-	// Token: 0x06004F5F RID: 20319 RVA: 0x001E420E File Offset: 0x001E240E
+	// Token: 0x06004F81 RID: 20353 RVA: 0x001E4D96 File Offset: 0x001E2F96
 	public static SaveDataManagedPath GetBackupPath(SaveDataManagedPath restorePath)
 	{
 		return new SaveDataManagedPath(restorePath.PathRelativeToRoot + ".bup");
 	}
 
-	// Token: 0x06004F60 RID: 20320 RVA: 0x001E4228 File Offset: 0x001E2428
+	// Token: 0x06004F82 RID: 20354 RVA: 0x001E4DB0 File Offset: 0x001E2FB0
 	public static SaveDataManagedPath GetRestorePath(SaveDataManagedPath backupPath)
 	{
 		string pathRelativeToRoot = backupPath.PathRelativeToRoot;
@@ -170,7 +170,7 @@ public static class SaveDataUtils
 		return new SaveDataManagedPath(pathRelativeToRoot.AsSpan(0, pathRelativeToRoot.Length - ".bup".Length));
 	}
 
-	// Token: 0x06004F61 RID: 20321 RVA: 0x001E4284 File Offset: 0x001E2484
+	// Token: 0x06004F83 RID: 20355 RVA: 0x001E4E0C File Offset: 0x001E300C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void UpdatePaths()
 	{
@@ -193,7 +193,7 @@ public static class SaveDataUtils
 		SaveDataUtils.s_saveDataRootPathPrefix = normalizedPath;
 	}
 
-	// Token: 0x06004F62 RID: 20322 RVA: 0x001E4344 File Offset: 0x001E2544
+	// Token: 0x06004F84 RID: 20356 RVA: 0x001E4ECC File Offset: 0x001E30CC
 	public static void Destroy()
 	{
 		SdPlayerPrefs.Save();
@@ -209,36 +209,36 @@ public static class SaveDataUtils
 		saveGameProvider.Destroy();
 	}
 
-	// Token: 0x04003D3C RID: 15676
+	// Token: 0x04003D4F RID: 15695
 	public const string BACKUP_FILE_EXTENSION = "bup";
 
-	// Token: 0x04003D3D RID: 15677
+	// Token: 0x04003D50 RID: 15696
 	public const string BACKUP_FILE_EXTENSION_WITH_DOT = ".bup";
 
-	// Token: 0x04003D3E RID: 15678
+	// Token: 0x04003D51 RID: 15697
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool s_initStatic;
 
-	// Token: 0x04003D40 RID: 15680
+	// Token: 0x04003D53 RID: 15699
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static ISaveDataManager s_saveDataManager;
 
-	// Token: 0x04003D41 RID: 15681
+	// Token: 0x04003D54 RID: 15700
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool s_isManagementEnabled = false;
 
-	// Token: 0x04003D42 RID: 15682
+	// Token: 0x04003D55 RID: 15701
 	public static string s_saveDataRootPathPrefix;
 
-	// Token: 0x04003D44 RID: 15684
+	// Token: 0x04003D57 RID: 15703
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static ISaveDataPrefs s_saveDataPrefs = SaveDataPrefsUninitialized.INSTANCE;
 
-	// Token: 0x04003D45 RID: 15685
+	// Token: 0x04003D58 RID: 15704
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Regex s_managedPathRegex = new Regex("$^", RegexOptions.Compiled);
 
-	// Token: 0x04003D46 RID: 15686
+	// Token: 0x04003D59 RID: 15705
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Regex s_managedPathRegexWithoutGroups = new Regex("$^", RegexOptions.Compiled);
 }

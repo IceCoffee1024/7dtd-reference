@@ -5,20 +5,20 @@ using System.Collections.ObjectModel;
 // Token: 0x02000777 RID: 1911
 public class ClientInfoCollection
 {
-	// Token: 0x060038B2 RID: 14514 RVA: 0x0017366C File Offset: 0x0017186C
+	// Token: 0x060038CD RID: 14541 RVA: 0x00173DFC File Offset: 0x00171FFC
 	public ClientInfoCollection()
 	{
 		this.List = new ReadOnlyCollection<ClientInfo>(this.list);
 	}
 
-	// Token: 0x060038B3 RID: 14515 RVA: 0x001736C7 File Offset: 0x001718C7
+	// Token: 0x060038CE RID: 14542 RVA: 0x00173E57 File Offset: 0x00172057
 	public void Add(ClientInfo _cInfo)
 	{
 		this.list.Add(_cInfo);
 		this.clientNumberMap.Add(_cInfo.ClientNumber, _cInfo);
 	}
 
-	// Token: 0x060038B4 RID: 14516 RVA: 0x001736E7 File Offset: 0x001718E7
+	// Token: 0x060038CF RID: 14543 RVA: 0x00173E77 File Offset: 0x00172077
 	public void Clear()
 	{
 		this.list.Clear();
@@ -28,13 +28,13 @@ public class ClientInfoCollection
 		this.userIdMap.Clear();
 	}
 
-	// Token: 0x060038B5 RID: 14517 RVA: 0x00173720 File Offset: 0x00171920
+	// Token: 0x060038D0 RID: 14544 RVA: 0x00173EB0 File Offset: 0x001720B0
 	public bool Contains(ClientInfo _cInfo)
 	{
 		return this.list.Contains(_cInfo);
 	}
 
-	// Token: 0x060038B6 RID: 14518 RVA: 0x00173730 File Offset: 0x00171930
+	// Token: 0x060038D1 RID: 14545 RVA: 0x00173EC0 File Offset: 0x001720C0
 	public void Remove(ClientInfo _cInfo)
 	{
 		this.list.Remove(_cInfo);
@@ -54,8 +54,8 @@ public class ClientInfoCollection
 		}
 	}
 
-	// Token: 0x170005BF RID: 1471
-	// (get) Token: 0x060038B7 RID: 14519 RVA: 0x001737BE File Offset: 0x001719BE
+	// Token: 0x170005BE RID: 1470
+	// (get) Token: 0x060038D2 RID: 14546 RVA: 0x00173F4E File Offset: 0x0017214E
 	public int Count
 	{
 		get
@@ -64,7 +64,7 @@ public class ClientInfoCollection
 		}
 	}
 
-	// Token: 0x060038B8 RID: 14520 RVA: 0x001737CC File Offset: 0x001719CC
+	// Token: 0x060038D3 RID: 14547 RVA: 0x00173F5C File Offset: 0x0017215C
 	public ClientInfo ForClientNumber(int _clientNumber)
 	{
 		ClientInfo clientInfo;
@@ -75,7 +75,7 @@ public class ClientInfoCollection
 		return null;
 	}
 
-	// Token: 0x060038B9 RID: 14521 RVA: 0x001737EC File Offset: 0x001719EC
+	// Token: 0x060038D4 RID: 14548 RVA: 0x00173F7C File Offset: 0x0017217C
 	public ClientInfo ForEntityId(int _entityId)
 	{
 		ClientInfo clientInfo;
@@ -95,7 +95,7 @@ public class ClientInfoCollection
 		return null;
 	}
 
-	// Token: 0x060038BA RID: 14522 RVA: 0x00173848 File Offset: 0x00171A48
+	// Token: 0x060038D5 RID: 14549 RVA: 0x00173FD8 File Offset: 0x001721D8
 	public ClientInfo ForLiteNetPeer(long _peerConnectId)
 	{
 		ClientInfo clientInfo;
@@ -115,7 +115,7 @@ public class ClientInfoCollection
 		return null;
 	}
 
-	// Token: 0x060038BB RID: 14523 RVA: 0x001738A4 File Offset: 0x00171AA4
+	// Token: 0x060038D6 RID: 14550 RVA: 0x00174034 File Offset: 0x00172234
 	public ClientInfo ForUserId(PlatformUserIdentifierAbs _userIdentifier)
 	{
 		ClientInfo clientInfo;
@@ -140,7 +140,7 @@ public class ClientInfoCollection
 		return null;
 	}
 
-	// Token: 0x060038BC RID: 14524 RVA: 0x00173924 File Offset: 0x00171B24
+	// Token: 0x060038D7 RID: 14551 RVA: 0x001740B4 File Offset: 0x001722B4
 	public ClientInfo GetForPlayerName(string _playerName, bool _ignoreCase = true, bool _ignoreBlanks = false)
 	{
 		if (_ignoreBlanks)
@@ -163,7 +163,7 @@ public class ClientInfoCollection
 		return null;
 	}
 
-	// Token: 0x060038BD RID: 14525 RVA: 0x001739A0 File Offset: 0x00171BA0
+	// Token: 0x060038D8 RID: 14552 RVA: 0x00174130 File Offset: 0x00172330
 	public ClientInfo GetForNameOrId(string _nameOrId, bool _ignoreCase = true, bool _ignoreBlanks = false)
 	{
 		int num;
@@ -187,26 +187,26 @@ public class ClientInfoCollection
 		return this.GetForPlayerName(_nameOrId, _ignoreCase, _ignoreBlanks);
 	}
 
-	// Token: 0x04002E78 RID: 11896
+	// Token: 0x04002E86 RID: 11910
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<ClientInfo> list = new List<ClientInfo>();
 
-	// Token: 0x04002E79 RID: 11897
+	// Token: 0x04002E87 RID: 11911
 	public readonly ReadOnlyCollection<ClientInfo> List;
 
-	// Token: 0x04002E7A RID: 11898
+	// Token: 0x04002E88 RID: 11912
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<int, ClientInfo> clientNumberMap = new Dictionary<int, ClientInfo>();
 
-	// Token: 0x04002E7B RID: 11899
+	// Token: 0x04002E89 RID: 11913
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<int, ClientInfo> entityIdMap = new Dictionary<int, ClientInfo>();
 
-	// Token: 0x04002E7C RID: 11900
+	// Token: 0x04002E8A RID: 11914
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<long, ClientInfo> litenetPeerMap = new Dictionary<long, ClientInfo>();
 
-	// Token: 0x04002E7D RID: 11901
+	// Token: 0x04002E8B RID: 11915
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<PlatformUserIdentifierAbs, ClientInfo> userIdMap = new Dictionary<PlatformUserIdentifierAbs, ClientInfo>();
 }

@@ -2,17 +2,17 @@
 
 namespace Platform
 {
-	// Token: 0x02001BE3 RID: 7139
+	// Token: 0x02001BF5 RID: 7157
 	public static class IPlatformMemoryStatExtensions
 	{
-		// Token: 0x0600D523 RID: 54563 RVA: 0x004CF154 File Offset: 0x004CD354
+		// Token: 0x0600D594 RID: 54676 RVA: 0x004D25D0 File Offset: 0x004D07D0
 		public static IPlatformMemoryStat<T> AddColumnSetHandler<T>(this IPlatformMemoryStat<T> stat, PlatformMemoryColumnChangedHandler<T> handler)
 		{
 			stat.ColumnSetAfter += handler;
 			return stat;
 		}
 
-		// Token: 0x0600D524 RID: 54564 RVA: 0x004CF160 File Offset: 0x004CD360
+		// Token: 0x0600D595 RID: 54677 RVA: 0x004D25DC File Offset: 0x004D07DC
 		public static IPlatformMemoryStat<T> WithUpdatePeak<T>(this IPlatformMemoryStat<T> stat) where T : IComparable<T>
 		{
 			return stat.AddColumnSetHandler<T>(delegate(MemoryStatColumn column, T value)
@@ -29,7 +29,7 @@ namespace Platform
 			});
 		}
 
-		// Token: 0x0600D525 RID: 54565 RVA: 0x004CF194 File Offset: 0x004CD394
+		// Token: 0x0600D596 RID: 54678 RVA: 0x004D2610 File Offset: 0x004D0810
 		public static IPlatformMemoryStat<T> WithUpdateMin<T>(this IPlatformMemoryStat<T> stat) where T : IComparable<T>
 		{
 			return stat.AddColumnSetHandler<T>(delegate(MemoryStatColumn column, T value)
@@ -46,7 +46,7 @@ namespace Platform
 			});
 		}
 
-		// Token: 0x0600D526 RID: 54566 RVA: 0x004CF1C5 File Offset: 0x004CD3C5
+		// Token: 0x0600D597 RID: 54679 RVA: 0x004D2641 File Offset: 0x004D0841
 		public static bool TryGetCurrentAndLast<T>(this IPlatformMemoryStat<T> stat, MemoryStatColumn column, out T current, out T last)
 		{
 			if (!stat.TryGet(column, out current))
@@ -57,7 +57,7 @@ namespace Platform
 			return stat.TryGetLast(column, out last);
 		}
 
-		// Token: 0x0600D527 RID: 54567 RVA: 0x004CF1E4 File Offset: 0x004CD3E4
+		// Token: 0x0600D598 RID: 54680 RVA: 0x004D2660 File Offset: 0x004D0860
 		public static bool HasColumnChanged<T>(this IPlatformMemoryStat<T> stat, MemoryStatColumn column, PlatformMemoryStatHasChangedSignificantly<T> checkCurrentVsLast)
 		{
 			T t;
@@ -65,19 +65,19 @@ namespace Platform
 			return stat.TryGetCurrentAndLast<T>(column, out t, out t2) && checkCurrentVsLast(t, t2);
 		}
 
-		// Token: 0x0600D528 RID: 54568 RVA: 0x004CF208 File Offset: 0x004CD408
+		// Token: 0x0600D599 RID: 54681 RVA: 0x004D2684 File Offset: 0x004D0884
 		public static bool HasColumnIncreased<T>(this IPlatformMemoryStat<T> stat, MemoryStatColumn column) where T : IComparable<T>
 		{
 			return stat.HasColumnChanged<T>(column, (T current, T last) => current.CompareTo(last) > 0);
 		}
 
-		// Token: 0x0600D529 RID: 54569 RVA: 0x004CF230 File Offset: 0x004CD430
+		// Token: 0x0600D59A RID: 54682 RVA: 0x004D26AC File Offset: 0x004D08AC
 		public static bool HasColumnDecreased<T>(this IPlatformMemoryStat<T> stat, MemoryStatColumn column) where T : IComparable<T>
 		{
 			return stat.HasColumnChanged<T>(column, (T current, T last) => current.CompareTo(last) < 0);
 		}
 
-		// Token: 0x0600D52A RID: 54570 RVA: 0x004CF258 File Offset: 0x004CD458
+		// Token: 0x0600D59B RID: 54683 RVA: 0x004D26D4 File Offset: 0x004D08D4
 		public static bool HasBytesChangedSignificantly(this IPlatformMemoryStat<long> stat, MemoryStatColumn column)
 		{
 			return stat.HasColumnChanged<long>(column, delegate(long current, long last)

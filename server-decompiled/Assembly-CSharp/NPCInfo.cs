@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using MusicUtils.Enums;
 
-// Token: 0x020008B7 RID: 2231
+// Token: 0x020008B8 RID: 2232
 public class NPCInfo
 {
-	// Token: 0x170006D7 RID: 1751
-	// (get) Token: 0x0600400F RID: 16399 RVA: 0x001931A8 File Offset: 0x001913A8
+	// Token: 0x170006D6 RID: 1750
+	// (get) Token: 0x0600402E RID: 16430 RVA: 0x00193AA4 File Offset: 0x00191CA4
 	public List<QuestEntry> Quests
 	{
 		get
@@ -20,73 +20,73 @@ public class NPCInfo
 		}
 	}
 
-	// Token: 0x06004011 RID: 16401 RVA: 0x001931F1 File Offset: 0x001913F1
+	// Token: 0x06004030 RID: 16432 RVA: 0x00193AED File Offset: 0x00191CED
 	public static void InitStatic()
 	{
 		NPCInfo.npcInfoList = new Dictionary<string, NPCInfo>();
 	}
 
-	// Token: 0x06004012 RID: 16402 RVA: 0x001931FD File Offset: 0x001913FD
+	// Token: 0x06004031 RID: 16433 RVA: 0x00193AF9 File Offset: 0x00191CF9
 	public void Init()
 	{
 		NPCInfo.npcInfoList[this.Id] = this;
 	}
 
-	// Token: 0x06004013 RID: 16403 RVA: 0x00193210 File Offset: 0x00191410
+	// Token: 0x06004032 RID: 16434 RVA: 0x00193B0C File Offset: 0x00191D0C
 	public static void Cleanup()
 	{
 		NPCInfo.npcInfoList = null;
 	}
 
-	// Token: 0x040033F4 RID: 13300
+	// Token: 0x04003406 RID: 13318
 	public static Dictionary<string, NPCInfo> npcInfoList;
 
-	// Token: 0x040033F5 RID: 13301
+	// Token: 0x04003407 RID: 13319
 	public string Id;
 
-	// Token: 0x040033F6 RID: 13302
+	// Token: 0x04003408 RID: 13320
 	public string Name;
 
-	// Token: 0x040033F7 RID: 13303
+	// Token: 0x04003409 RID: 13321
 	public string Faction;
 
-	// Token: 0x040033F8 RID: 13304
+	// Token: 0x0400340A RID: 13322
 	public string Portrait;
 
-	// Token: 0x040033F9 RID: 13305
+	// Token: 0x0400340B RID: 13323
 	public string LocalizationID;
 
-	// Token: 0x040033FA RID: 13306
+	// Token: 0x0400340C RID: 13324
 	public string VoiceSet = "";
 
-	// Token: 0x040033FB RID: 13307
+	// Token: 0x0400340D RID: 13325
 	public NPCInfo.StanceTypes CurrentStance;
 
-	// Token: 0x040033FC RID: 13308
+	// Token: 0x0400340E RID: 13326
 	public SectionType DmsSectionType;
 
-	// Token: 0x040033FD RID: 13309
+	// Token: 0x0400340F RID: 13327
 	public byte QuestFaction;
 
-	// Token: 0x040033FE RID: 13310
+	// Token: 0x04003410 RID: 13328
 	public string QuestListName = "trader_quests";
 
-	// Token: 0x040033FF RID: 13311
+	// Token: 0x04003411 RID: 13329
 	public int TraderID = -1;
 
-	// Token: 0x04003400 RID: 13312
+	// Token: 0x04003412 RID: 13330
 	public string DialogID;
 
-	// Token: 0x020008B8 RID: 2232
+	// Token: 0x020008B9 RID: 2233
 	public enum StanceTypes
 	{
-		// Token: 0x04003402 RID: 13314
+		// Token: 0x04003414 RID: 13332
 		None,
-		// Token: 0x04003403 RID: 13315
+		// Token: 0x04003415 RID: 13333
 		Like,
-		// Token: 0x04003404 RID: 13316
+		// Token: 0x04003416 RID: 13334
 		Neutral,
-		// Token: 0x04003405 RID: 13317
+		// Token: 0x04003417 RID: 13335
 		Dislike
 	}
 }

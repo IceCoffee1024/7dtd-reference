@@ -3,10 +3,10 @@ using System.Net;
 
 namespace Webserver.WebAPI.APIs.Permissions
 {
-	// Token: 0x02001B40 RID: 6976
+	// Token: 0x02001B52 RID: 6994
 	public static class PermissionsApiHelpers
 	{
-		// Token: 0x0600D18D RID: 53645 RVA: 0x004BE7E8 File Offset: 0x004BC9E8
+		// Token: 0x0600D1FD RID: 53757 RVA: 0x004C1B48 File Offset: 0x004BFD48
 		public static bool TryParseId(RequestContext _context, byte[] _jsonInputData, out PlatformUserIdentifierAbs _userId, out string _groupId)
 		{
 			string requestPath = _context.RequestPath;

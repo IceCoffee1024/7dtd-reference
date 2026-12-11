@@ -5,10 +5,10 @@ using UnityEngine;
 
 namespace MapRendering
 {
-	// Token: 0x02001B0A RID: 6922
+	// Token: 0x02001B1C RID: 6940
 	public class MapRenderBlockBuffer
 	{
-		// Token: 0x0600D070 RID: 53360 RVA: 0x004B5B6C File Offset: 0x004B3D6C
+		// Token: 0x0600D0E0 RID: 53472 RVA: 0x004B8EA4 File Offset: 0x004B70A4
 		public MapRenderBlockBuffer(int _level, MapTileCache _cache)
 		{
 			this.zoomLevel = _level;
@@ -27,8 +27,8 @@ namespace MapRendering
 			rawTextureData.CopyTo(this.emptyImageData);
 		}
 
-		// Token: 0x17001A51 RID: 6737
-		// (get) Token: 0x0600D071 RID: 53361 RVA: 0x004B5C7D File Offset: 0x004B3E7D
+		// Token: 0x17001A67 RID: 6759
+		// (get) Token: 0x0600D0E1 RID: 53473 RVA: 0x004B8FB5 File Offset: 0x004B71B5
 		public TextureFormat FormatSelf
 		{
 			get
@@ -37,7 +37,7 @@ namespace MapRendering
 			}
 		}
 
-		// Token: 0x0600D072 RID: 53362 RVA: 0x004B5C8A File Offset: 0x004B3E8A
+		// Token: 0x0600D0E2 RID: 53474 RVA: 0x004B8FC2 File Offset: 0x004B71C2
 		public void ResetBlock()
 		{
 			this.currentBlockMapFolder = string.Empty;
@@ -45,7 +45,7 @@ namespace MapRendering
 			this.cache.ResetTile(this.zoomLevel);
 		}
 
-		// Token: 0x0600D073 RID: 53363 RVA: 0x004B5CC0 File Offset: 0x004B3EC0
+		// Token: 0x0600D0E3 RID: 53475 RVA: 0x004B8FF8 File Offset: 0x004B71F8
 		public void SaveBlock()
 		{
 			try
@@ -58,7 +58,7 @@ namespace MapRendering
 			}
 		}
 
-		// Token: 0x0600D074 RID: 53364 RVA: 0x004B5CF8 File Offset: 0x004B3EF8
+		// Token: 0x0600D0E4 RID: 53476 RVA: 0x004B9030 File Offset: 0x004B7230
 		public bool LoadBlock(Vector2i _block)
 		{
 			Texture2D texture2D = this.blockMap;
@@ -87,7 +87,7 @@ namespace MapRendering
 			return false;
 		}
 
-		// Token: 0x0600D075 RID: 53365 RVA: 0x004B5DBC File Offset: 0x004B3FBC
+		// Token: 0x0600D0E5 RID: 53477 RVA: 0x004B90F4 File Offset: 0x004B72F4
 		public void SetPart(Vector2i _offset, int _partSize, Color32[] _pixels)
 		{
 			if (_offset.x + _partSize > Constants.MapBlockSize || _offset.y + _partSize > Constants.MapBlockSize)
@@ -106,7 +106,7 @@ namespace MapRendering
 			this.blockMap.SetPixels32(_offset.x, _offset.y, _partSize, _partSize, _pixels);
 		}
 
-		// Token: 0x0600D076 RID: 53366 RVA: 0x004B5E5C File Offset: 0x004B405C
+		// Token: 0x0600D0E6 RID: 53478 RVA: 0x004B9194 File Offset: 0x004B7394
 		public Color32[] GetHalfScaled()
 		{
 			this.zoomBuffer.Reinitialize(Constants.MapBlockSize, Constants.MapBlockSize);
@@ -124,7 +124,7 @@ namespace MapRendering
 			return this.zoomBuffer.GetPixels32();
 		}
 
-		// Token: 0x0600D077 RID: 53367 RVA: 0x004B5EF4 File Offset: 0x004B40F4
+		// Token: 0x0600D0E7 RID: 53479 RVA: 0x004B922C File Offset: 0x004B742C
 		public void SetPartNative(Vector2i _offset, int _partSize, NativeArray<int> _pixels)
 		{
 			if (_offset.x + _partSize > Constants.MapBlockSize || _offset.y + _partSize > Constants.MapBlockSize)
@@ -152,7 +152,7 @@ namespace MapRendering
 			}
 		}
 
-		// Token: 0x0600D078 RID: 53368 RVA: 0x004B5FDC File Offset: 0x004B41DC
+		// Token: 0x0600D0E8 RID: 53480 RVA: 0x004B9314 File Offset: 0x004B7514
 		public NativeArray<int> GetHalfScaledNative()
 		{
 			if (this.zoomBuffer.format != this.blockMap.format || this.zoomBuffer.height != Constants.MapBlockSize / 2 || this.zoomBuffer.width != Constants.MapBlockSize / 2)
@@ -163,7 +163,7 @@ namespace MapRendering
 			return this.zoomBuffer.GetRawTextureData<int>();
 		}
 
-		// Token: 0x0600D079 RID: 53369 RVA: 0x004B606C File Offset: 0x004B426C
+		// Token: 0x0600D0E9 RID: 53481 RVA: 0x004B93A4 File Offset: 0x004B75A4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void ScaleNative(Texture2D _sourceTex, Texture2D _targetTex)
 		{
@@ -186,7 +186,7 @@ namespace MapRendering
 			}
 		}
 
-		// Token: 0x0600D07A RID: 53370 RVA: 0x004B6104 File Offset: 0x004B4304
+		// Token: 0x0600D0EA RID: 53482 RVA: 0x004B943C File Offset: 0x004B763C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void loadTextureFromFile(string _fileName)
 		{
@@ -206,7 +206,7 @@ namespace MapRendering
 			this.blockMap.LoadRawTextureData<int>(this.emptyImageData);
 		}
 
-		// Token: 0x0600D07B RID: 53371 RVA: 0x004B61D8 File Offset: 0x004B43D8
+		// Token: 0x0600D0EB RID: 53483 RVA: 0x004B9510 File Offset: 0x004B7710
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void saveTextureToFile()
 		{
@@ -214,35 +214,35 @@ namespace MapRendering
 			this.cache.SaveTile(this.zoomLevel, array);
 		}
 
-		// Token: 0x04009DC0 RID: 40384
+		// Token: 0x04009E2B RID: 40491
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Texture2D blockMap = new Texture2D(Constants.MapBlockSize, Constants.MapBlockSize, Constants.DefaultTextureFormat, false);
 
-		// Token: 0x04009DC1 RID: 40385
+		// Token: 0x04009E2C RID: 40492
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly MapTileCache cache;
 
-		// Token: 0x04009DC2 RID: 40386
+		// Token: 0x04009E2D RID: 40493
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly NativeArray<int> emptyImageData;
 
-		// Token: 0x04009DC3 RID: 40387
+		// Token: 0x04009E2E RID: 40494
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Texture2D zoomBuffer = new Texture2D(Constants.MapBlockSize / 2, Constants.MapBlockSize / 2, Constants.DefaultTextureFormat, false);
 
-		// Token: 0x04009DC4 RID: 40388
+		// Token: 0x04009E2F RID: 40495
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly int zoomLevel;
 
-		// Token: 0x04009DC5 RID: 40389
+		// Token: 0x04009E30 RID: 40496
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly string folderBase;
 
-		// Token: 0x04009DC6 RID: 40390
+		// Token: 0x04009E31 RID: 40497
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Vector2i currentBlockMapPos = new Vector2i(int.MinValue, int.MinValue);
 
-		// Token: 0x04009DC7 RID: 40391
+		// Token: 0x04009E32 RID: 40498
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string currentBlockMapFolder = string.Empty;
 	}

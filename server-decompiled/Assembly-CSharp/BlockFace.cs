@@ -1,22 +1,22 @@
 ﻿using System;
 
-// Token: 0x020013D9 RID: 5081
+// Token: 0x020013DE RID: 5086
 public enum BlockFace : byte
 {
-	// Token: 0x040078EA RID: 30954
+	// Token: 0x0400790E RID: 30990
 	Top,
-	// Token: 0x040078EB RID: 30955
+	// Token: 0x0400790F RID: 30991
 	Bottom,
-	// Token: 0x040078EC RID: 30956
+	// Token: 0x04007910 RID: 30992
 	North,
-	// Token: 0x040078ED RID: 30957
+	// Token: 0x04007911 RID: 30993
 	West,
-	// Token: 0x040078EE RID: 30958
+	// Token: 0x04007912 RID: 30994
 	South,
-	// Token: 0x040078EF RID: 30959
+	// Token: 0x04007913 RID: 30995
 	East,
-	// Token: 0x040078F0 RID: 30960
+	// Token: 0x04007914 RID: 30996
 	Middle,
-	// Token: 0x040078F1 RID: 30961
+	// Token: 0x04007915 RID: 30997
 	None = 255
 }

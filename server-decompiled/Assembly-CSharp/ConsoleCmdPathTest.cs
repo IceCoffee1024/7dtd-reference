@@ -9,12 +9,12 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000256 RID: 598
+// Token: 0x02000255 RID: 597
 [Preserve]
 public class ConsoleCmdPathTest : ConsoleCmdAbstract
 {
-	// Token: 0x170001C2 RID: 450
-	// (get) Token: 0x060011B0 RID: 4528 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x170001C1 RID: 449
+	// (get) Token: 0x060011BB RID: 4539 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -23,8 +23,8 @@ public class ConsoleCmdPathTest : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x170001C3 RID: 451
-	// (get) Token: 0x060011B1 RID: 4529 RVA: 0x0006064B File Offset: 0x0005E84B
+	// Token: 0x170001C2 RID: 450
+	// (get) Token: 0x060011BC RID: 4540 RVA: 0x00060627 File Offset: 0x0005E827
 	public override DeviceFlag AllowedDeviceTypesClient
 	{
 		get
@@ -33,14 +33,14 @@ public class ConsoleCmdPathTest : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x060011B2 RID: 4530 RVA: 0x0006F734 File Offset: 0x0006D934
+	// Token: 0x060011BD RID: 4541 RVA: 0x0006F7FC File Offset: 0x0006D9FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "pathtest" };
 	}
 
-	// Token: 0x060011B3 RID: 4531 RVA: 0x0006F744 File Offset: 0x0006D944
+	// Token: 0x060011BE RID: 4542 RVA: 0x0006F80C File Offset: 0x0006DA0C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
@@ -52,7 +52,7 @@ public class ConsoleCmdPathTest : ConsoleCmdAbstract
 		return stringBuilder.ToString();
 	}
 
-	// Token: 0x060011B4 RID: 4532 RVA: 0x0006F780 File Offset: 0x0006D980
+	// Token: 0x060011BF RID: 4543 RVA: 0x0006F848 File Offset: 0x0006DA48
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (GameManager.IsDedicatedServer)
@@ -99,7 +99,7 @@ public class ConsoleCmdPathTest : ConsoleCmdAbstract
 		this.executionsCoroutine = GameManager.Instance.StartCoroutine(this.ExecutePathTestCoroutine());
 	}
 
-	// Token: 0x060011B5 RID: 4533 RVA: 0x0006F8D8 File Offset: 0x0006DAD8
+	// Token: 0x060011C0 RID: 4544 RVA: 0x0006F9A0 File Offset: 0x0006DBA0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator ExecutePathTestCoroutine()
 	{
@@ -205,34 +205,34 @@ public class ConsoleCmdPathTest : ConsoleCmdAbstract
 		yield break;
 	}
 
-	// Token: 0x060011B6 RID: 4534 RVA: 0x0006F8E7 File Offset: 0x0006DAE7
+	// Token: 0x060011C1 RID: 4545 RVA: 0x0006F9AF File Offset: 0x0006DBAF
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "enable a path testing utility mode";
 	}
 
-	// Token: 0x04000CE4 RID: 3300
+	// Token: 0x04000CE9 RID: 3305
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Coroutine executionsCoroutine;
 
-	// Token: 0x04000CE5 RID: 3301
+	// Token: 0x04000CEA RID: 3306
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EAIPathTest aiPathTest;
 
-	// Token: 0x04000CE6 RID: 3302
+	// Token: 0x04000CEB RID: 3307
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool recalculatePath = true;
 
-	// Token: 0x04000CE7 RID: 3303
+	// Token: 0x04000CEC RID: 3308
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool canBreakBlocks = false;
 
-	// Token: 0x04000CE8 RID: 3304
+	// Token: 0x04000CED RID: 3309
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool canClimbLadders = false;
 
-	// Token: 0x04000CE9 RID: 3305
+	// Token: 0x04000CEE RID: 3310
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool canClimbWalls = false;
 }

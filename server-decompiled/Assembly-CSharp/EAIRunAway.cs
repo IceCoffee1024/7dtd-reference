@@ -4,29 +4,29 @@ using GamePath;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000454 RID: 1108
+// Token: 0x02000453 RID: 1107
 [Preserve]
 public abstract class EAIRunAway : EAIBase
 {
-	// Token: 0x060021A3 RID: 8611 RVA: 0x000CBE7B File Offset: 0x000CA07B
+	// Token: 0x060021AD RID: 8621 RVA: 0x000CBF57 File Offset: 0x000CA157
 	public EAIRunAway()
 	{
 	}
 
-	// Token: 0x060021A4 RID: 8612 RVA: 0x000CBE8B File Offset: 0x000CA08B
+	// Token: 0x060021AE RID: 8622 RVA: 0x000CBF67 File Offset: 0x000CA167
 	public override void SetData(Dictionary<string, string> data)
 	{
 		base.SetData(data);
 		base.GetData(data, "fleeDistance", ref this.fleeDistance);
 	}
 
-	// Token: 0x060021A5 RID: 8613 RVA: 0x000CBEA6 File Offset: 0x000CA0A6
+	// Token: 0x060021AF RID: 8623 RVA: 0x000CBF82 File Offset: 0x000CA182
 	public override bool CanExecute()
 	{
 		return this.FindFleePos(this.GetFleeFromPos());
 	}
 
-	// Token: 0x060021A6 RID: 8614 RVA: 0x000CBEB4 File Offset: 0x000CA0B4
+	// Token: 0x060021B0 RID: 8624 RVA: 0x000CBF90 File Offset: 0x000CA190
 	public override void Start()
 	{
 		this.timeoutTicks = (30 + base.GetRandom(20)) * 20;
@@ -38,13 +38,13 @@ public abstract class EAIRunAway : EAIBase
 		}
 	}
 
-	// Token: 0x060021A7 RID: 8615 RVA: 0x000CBF0E File Offset: 0x000CA10E
+	// Token: 0x060021B1 RID: 8625 RVA: 0x000CBFEA File Offset: 0x000CA1EA
 	public override bool Continue()
 	{
 		return this.timeoutTicks > 0;
 	}
 
-	// Token: 0x060021A8 RID: 8616 RVA: 0x000CBF1C File Offset: 0x000CA11C
+	// Token: 0x060021B2 RID: 8626 RVA: 0x000CBFF8 File Offset: 0x000CA1F8
 	public override void Update()
 	{
 		this.timeoutTicks--;
@@ -82,13 +82,13 @@ public abstract class EAIRunAway : EAIBase
 		}
 	}
 
-	// Token: 0x060021A9 RID: 8617 RVA: 0x000CC031 File Offset: 0x000CA231
+	// Token: 0x060021B3 RID: 8627 RVA: 0x000CC10D File Offset: 0x000CA30D
 	public override void Reset()
 	{
 		this.enemy = null;
 	}
 
-	// Token: 0x060021AA RID: 8618 RVA: 0x000CC03C File Offset: 0x000CA23C
+	// Token: 0x060021B4 RID: 8628 RVA: 0x000CC118 File Offset: 0x000CA318
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool FindFleePos(Vector3 fleeFromPos)
 	{
@@ -105,7 +105,7 @@ public abstract class EAIRunAway : EAIBase
 		return true;
 	}
 
-	// Token: 0x060021AB RID: 8619 RVA: 0x000CC0AC File Offset: 0x000CA2AC
+	// Token: 0x060021B5 RID: 8629 RVA: 0x000CC188 File Offset: 0x000CA388
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool FindRandomPos()
 	{
@@ -122,11 +122,11 @@ public abstract class EAIRunAway : EAIBase
 		return true;
 	}
 
-	// Token: 0x060021AC RID: 8620
+	// Token: 0x060021B6 RID: 8630
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public abstract Vector3 GetFleeFromPos();
 
-	// Token: 0x060021AD RID: 8621 RVA: 0x000CC100 File Offset: 0x000CA300
+	// Token: 0x060021B7 RID: 8631 RVA: 0x000CC1DC File Offset: 0x000CA3DC
 	public override string ToString()
 	{
 		return string.Format("{0}, flee {1}, timeout {2}, {3}", new object[]
@@ -138,31 +138,31 @@ public abstract class EAIRunAway : EAIBase
 		});
 	}
 
-	// Token: 0x0400174F RID: 5967
+	// Token: 0x04001752 RID: 5970
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public EntityAlive enemy;
 
-	// Token: 0x04001750 RID: 5968
+	// Token: 0x04001753 RID: 5971
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 targetPos;
 
-	// Token: 0x04001751 RID: 5969
+	// Token: 0x04001754 RID: 5972
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int timeoutTicks;
 
-	// Token: 0x04001752 RID: 5970
+	// Token: 0x04001755 RID: 5973
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int fleeTicks;
 
-	// Token: 0x04001753 RID: 5971
+	// Token: 0x04001756 RID: 5974
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int pathTicks;
 
-	// Token: 0x04001754 RID: 5972
+	// Token: 0x04001757 RID: 5975
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool checkedPath;
 
-	// Token: 0x04001755 RID: 5973
+	// Token: 0x04001758 RID: 5976
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int fleeDistance = 20;
 }

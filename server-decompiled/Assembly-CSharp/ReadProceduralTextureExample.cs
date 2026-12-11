@@ -6,7 +6,7 @@ using UnityEngine;
 [ExecuteInEditMode]
 public class ReadProceduralTextureExample : MonoBehaviour
 {
-	// Token: 0x06000145 RID: 325 RVA: 0x0000D940 File Offset: 0x0000BB40
+	// Token: 0x06000144 RID: 324 RVA: 0x0000D774 File Offset: 0x0000B974
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{

@@ -2,11 +2,11 @@
 using System.Xml.Linq;
 using UnityEngine.Scripting;
 
-// Token: 0x020006E2 RID: 1762
+// Token: 0x020006E1 RID: 1761
 [Preserve]
 public class MinEventActionCVarLogValue : MinEventActionTargetedBase
 {
-	// Token: 0x0600368C RID: 13964 RVA: 0x00167A34 File Offset: 0x00165C34
+	// Token: 0x060036A4 RID: 13988 RVA: 0x00167FD8 File Offset: 0x001661D8
 	public override void Execute(MinEventParams _params)
 	{
 		for (int i = 0; i < this.targets.Count; i++)
@@ -19,7 +19,7 @@ public class MinEventActionCVarLogValue : MinEventActionTargetedBase
 		}
 	}
 
-	// Token: 0x0600368D RID: 13965 RVA: 0x00167A94 File Offset: 0x00165C94
+	// Token: 0x060036A5 RID: 13989 RVA: 0x00168038 File Offset: 0x00166238
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -31,7 +31,7 @@ public class MinEventActionCVarLogValue : MinEventActionTargetedBase
 		return flag;
 	}
 
-	// Token: 0x04002BDF RID: 11231
+	// Token: 0x04002BEA RID: 11242
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string cvarName;
 }

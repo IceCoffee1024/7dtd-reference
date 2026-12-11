@@ -2,10 +2,10 @@
 using System.Text;
 using LiteNetLib;
 
-// Token: 0x02000896 RID: 2198
+// Token: 0x02000897 RID: 2199
 public static class NetworkCommonLiteNetLib
 {
-	// Token: 0x06003F5A RID: 16218 RVA: 0x0018F935 File Offset: 0x0018DB35
+	// Token: 0x06003F79 RID: 16249 RVA: 0x001901FD File Offset: 0x0018E3FD
 	public static bool InitConfig(NetManager _manager)
 	{
 		_manager.UnsyncedEvents = true;
@@ -20,7 +20,7 @@ public static class NetworkCommonLiteNetLib
 		return true;
 	}
 
-	// Token: 0x06003F5B RID: 16219 RVA: 0x0018F96C File Offset: 0x0018DB6C
+	// Token: 0x06003F7A RID: 16250 RVA: 0x00190234 File Offset: 0x0018E434
 	public static byte[] CreateRejectMessage(string _customText)
 	{
 		int byteCount = Encoding.UTF8.GetByteCount(_customText);
@@ -30,29 +30,29 @@ public static class NetworkCommonLiteNetLib
 		return array;
 	}
 
-	// Token: 0x0400335A RID: 13146
+	// Token: 0x0400336C RID: 13164
 	public const int PORT_OFFSET = 2;
 
-	// Token: 0x0400335B RID: 13147
+	// Token: 0x0400336D RID: 13165
 	public const int MTU_OVERRIDE = 1024;
 
-	// Token: 0x0400335C RID: 13148
+	// Token: 0x0400336E RID: 13166
 	public const byte ChallengePackageChannelId = 202;
 
-	// Token: 0x02000897 RID: 2199
+	// Token: 0x02000898 RID: 2200
 	public enum EAdditionalDisconnectCause : byte
 	{
-		// Token: 0x0400335E RID: 13150
+		// Token: 0x04003370 RID: 13168
 		InvalidPassword,
-		// Token: 0x0400335F RID: 13151
+		// Token: 0x04003371 RID: 13169
 		RateLimit,
-		// Token: 0x04003360 RID: 13152
+		// Token: 0x04003372 RID: 13170
 		PendingConnection,
-		// Token: 0x04003361 RID: 13153
+		// Token: 0x04003373 RID: 13171
 		ServerShutdown,
-		// Token: 0x04003362 RID: 13154
+		// Token: 0x04003374 RID: 13172
 		ClientSideDisconnect,
-		// Token: 0x04003363 RID: 13155
+		// Token: 0x04003375 RID: 13173
 		Other = 255
 	}
 }

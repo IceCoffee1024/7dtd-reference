@@ -2,13 +2,13 @@
 using SandboxOptions;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E5D RID: 3677
+// Token: 0x02000E5F RID: 3679
 [Preserve]
 public class XUiC_SandboxSettingsSaveAsPreset : XUiController
 {
-	// Token: 0x17000CD1 RID: 3281
-	// (get) Token: 0x06007068 RID: 28776 RVA: 0x002B8151 File Offset: 0x002B6351
-	// (set) Token: 0x06007069 RID: 28777 RVA: 0x002B8162 File Offset: 0x002B6362
+	// Token: 0x17000CD3 RID: 3283
+	// (get) Token: 0x0600708D RID: 28813 RVA: 0x002B9711 File Offset: 0x002B7911
+	// (set) Token: 0x0600708E RID: 28814 RVA: 0x002B9722 File Offset: 0x002B7922
 	[XuiXmlAttribute("sandboxcode", false)]
 	[XuiXmlBinding("sandboxcode")]
 	public string SandboxCode
@@ -30,9 +30,9 @@ public class XUiC_SandboxSettingsSaveAsPreset : XUiController
 		}
 	}
 
-	// Token: 0x17000CD2 RID: 3282
-	// (get) Token: 0x0600706A RID: 28778 RVA: 0x002B8181 File Offset: 0x002B6381
-	// (set) Token: 0x0600706B RID: 28779 RVA: 0x002B8189 File Offset: 0x002B6389
+	// Token: 0x17000CD4 RID: 3284
+	// (get) Token: 0x0600708F RID: 28815 RVA: 0x002B9741 File Offset: 0x002B7941
+	// (set) Token: 0x06007090 RID: 28816 RVA: 0x002B9749 File Offset: 0x002B7949
 	[XuiXmlBinding("name_valid")]
 	public bool NameValid
 	{
@@ -52,9 +52,9 @@ public class XUiC_SandboxSettingsSaveAsPreset : XUiController
 		}
 	}
 
-	// Token: 0x17000CD3 RID: 3283
-	// (get) Token: 0x0600706C RID: 28780 RVA: 0x002B81A3 File Offset: 0x002B63A3
-	// (set) Token: 0x0600706D RID: 28781 RVA: 0x002B81B4 File Offset: 0x002B63B4
+	// Token: 0x17000CD5 RID: 3285
+	// (get) Token: 0x06007091 RID: 28817 RVA: 0x002B9763 File Offset: 0x002B7963
+	// (set) Token: 0x06007092 RID: 28818 RVA: 0x002B9774 File Offset: 0x002B7974
 	public string Description
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -74,14 +74,14 @@ public class XUiC_SandboxSettingsSaveAsPreset : XUiController
 		}
 	}
 
-	// Token: 0x0600706E RID: 28782 RVA: 0x002B81D3 File Offset: 0x002B63D3
+	// Token: 0x06007093 RID: 28819 RVA: 0x002B9793 File Offset: 0x002B7993
 	public override void Init()
 	{
 		base.Init();
 		this.txtPresetName.UIInput.onValidate = new UIInput.OnValidate(GameUtils.ValidateGameNameInput);
 	}
 
-	// Token: 0x0600706F RID: 28783 RVA: 0x002B81F7 File Offset: 0x002B63F7
+	// Token: 0x06007094 RID: 28820 RVA: 0x002B97B7 File Offset: 0x002B79B7
 	[XuiBindEvent("OnPress", "btnCancel")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnCancelCreate_OnPressed(XUiController _sender, int _mouseButton)
@@ -90,7 +90,7 @@ public class XUiC_SandboxSettingsSaveAsPreset : XUiController
 		this.onConfirm = null;
 	}
 
-	// Token: 0x06007070 RID: 28784 RVA: 0x002B821C File Offset: 0x002B641C
+	// Token: 0x06007095 RID: 28821 RVA: 0x002B97DC File Offset: 0x002B79DC
 	[XuiBindEvent("OnPress", "btnConfirm")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnConfirmCreate_OnPressed(XUiController _sender, int _mouseButton)
@@ -118,7 +118,7 @@ public class XUiC_SandboxSettingsSaveAsPreset : XUiController
 		this.onConfirm = null;
 	}
 
-	// Token: 0x06007071 RID: 28785 RVA: 0x002B82D2 File Offset: 0x002B64D2
+	// Token: 0x06007096 RID: 28822 RVA: 0x002B9892 File Offset: 0x002B7A92
 	[XuiBindEvent("OnSubmitHandler", "txtPresetName")]
 	[XuiBindEvent("OnSubmitHandler", "txtDescription")]
 	[PublicizedFrom(EAccessModifier.Private)]
@@ -127,7 +127,7 @@ public class XUiC_SandboxSettingsSaveAsPreset : XUiController
 		this.BtnConfirmCreate_OnPressed(this, -1);
 	}
 
-	// Token: 0x06007072 RID: 28786 RVA: 0x002B82DC File Offset: 0x002B64DC
+	// Token: 0x06007097 RID: 28823 RVA: 0x002B989C File Offset: 0x002B7A9C
 	[XuiBindEvent("OnChangeHandler", "txtPresetName")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CreateProfileName_OnChangeHandler(XUiController _sender, string _text, bool _changeFromCode)
@@ -136,7 +136,7 @@ public class XUiC_SandboxSettingsSaveAsPreset : XUiController
 		this.NameValid = text.Length > 0 && text.IndexOf('.') < 0 && this.sandboxManager.GetPreset(text) == null;
 	}
 
-	// Token: 0x06007073 RID: 28787 RVA: 0x002B831C File Offset: 0x002B651C
+	// Token: 0x06007098 RID: 28824 RVA: 0x002B98DC File Offset: 0x002B7ADC
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -158,7 +158,7 @@ public class XUiC_SandboxSettingsSaveAsPreset : XUiController
 		}
 	}
 
-	// Token: 0x06007074 RID: 28788 RVA: 0x002B83A8 File Offset: 0x002B65A8
+	// Token: 0x06007099 RID: 28825 RVA: 0x002B9968 File Offset: 0x002B7B68
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -168,14 +168,14 @@ public class XUiC_SandboxSettingsSaveAsPreset : XUiController
 		this.txtPresetName.SelectOrVirtualKeyboard(true);
 	}
 
-	// Token: 0x06007075 RID: 28789 RVA: 0x002B83F8 File Offset: 0x002B65F8
+	// Token: 0x0600709A RID: 28826 RVA: 0x002B99B8 File Offset: 0x002B7BB8
 	public override void OnClose()
 	{
 		base.OnClose();
 		this.Description = "";
 	}
 
-	// Token: 0x06007076 RID: 28790 RVA: 0x002B840C File Offset: 0x002B660C
+	// Token: 0x0600709B RID: 28827 RVA: 0x002B99CC File Offset: 0x002B7BCC
 	public static void Open(XUi _xui, string _sandboxCode, string _description, Action<string> _onConfirm = null)
 	{
 		XUiC_SandboxSettingsSaveAsPreset childByType = _xui.GetChildByType<XUiC_SandboxSettingsSaveAsPreset>();
@@ -185,43 +185,43 @@ public class XUiC_SandboxSettingsSaveAsPreset : XUiController
 		_xui.playerUI.windowManager.Open(childByType.windowGroup, false);
 	}
 
-	// Token: 0x0400552F RID: 21807
+	// Token: 0x04005544 RID: 21828
 	[XuiBindComponent("presetName", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_TextInput txtPresetName;
 
-	// Token: 0x04005530 RID: 21808
+	// Token: 0x04005545 RID: 21829
 	[XuiBindComponent("description", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_TextInput txtDescription;
 
-	// Token: 0x04005531 RID: 21809
+	// Token: 0x04005546 RID: 21830
 	[XuiBindComponent("btnConfirm", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnConfirm;
 
-	// Token: 0x04005532 RID: 21810
+	// Token: 0x04005547 RID: 21831
 	[XuiBindComponent("btnCancel", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnCancel;
 
-	// Token: 0x04005533 RID: 21811
+	// Token: 0x04005548 RID: 21832
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly SandboxOptionManager sandboxManager = SandboxOptionManager.Current;
 
-	// Token: 0x04005534 RID: 21812
+	// Token: 0x04005549 RID: 21833
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Action<string> onConfirm;
 
-	// Token: 0x04005535 RID: 21813
+	// Token: 0x0400554A RID: 21834
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string sandboxCode;
 
-	// Token: 0x04005536 RID: 21814
+	// Token: 0x0400554B RID: 21835
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool nameValid;
 
-	// Token: 0x04005537 RID: 21815
+	// Token: 0x0400554C RID: 21836
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string description;
 }

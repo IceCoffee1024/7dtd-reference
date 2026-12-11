@@ -5,19 +5,19 @@ using System.Xml;
 // Token: 0x0200008B RID: 139
 public class AdminCommands : AdminSectionAbs
 {
-	// Token: 0x060002AC RID: 684 RVA: 0x00014DCF File Offset: 0x00012FCF
+	// Token: 0x060002AB RID: 683 RVA: 0x00014C03 File Offset: 0x00012E03
 	public AdminCommands(AdminTools _parent)
 		: base(_parent, "commands")
 	{
 	}
 
-	// Token: 0x060002AD RID: 685 RVA: 0x00014DF9 File Offset: 0x00012FF9
+	// Token: 0x060002AC RID: 684 RVA: 0x00014C2D File Offset: 0x00012E2D
 	public override void Clear()
 	{
 		this.commands.Clear();
 	}
 
-	// Token: 0x060002AE RID: 686 RVA: 0x00014E08 File Offset: 0x00013008
+	// Token: 0x060002AD RID: 685 RVA: 0x00014C3C File Offset: 0x00012E3C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void ParseElement(XmlElement _childElement)
 	{
@@ -28,7 +28,7 @@ public class AdminCommands : AdminSectionAbs
 		}
 	}
 
-	// Token: 0x060002AF RID: 687 RVA: 0x00014E34 File Offset: 0x00013034
+	// Token: 0x060002AE RID: 686 RVA: 0x00014C68 File Offset: 0x00012E68
 	public override void Save(XmlElement _root)
 	{
 		XmlElement xmlElement = _root.AddXmlElement(this.SectionTypeName);
@@ -41,7 +41,7 @@ public class AdminCommands : AdminSectionAbs
 		}
 	}
 
-	// Token: 0x060002B0 RID: 688 RVA: 0x00014EC4 File Offset: 0x000130C4
+	// Token: 0x060002AF RID: 687 RVA: 0x00014CF8 File Offset: 0x00012EF8
 	public void AddCommand(string _cmd, int _permissionLevel, bool _save = true)
 	{
 		AdminTools parent = this.Parent;
@@ -56,7 +56,7 @@ public class AdminCommands : AdminSectionAbs
 		}
 	}
 
-	// Token: 0x060002B1 RID: 689 RVA: 0x00014F24 File Offset: 0x00013124
+	// Token: 0x060002B0 RID: 688 RVA: 0x00014D58 File Offset: 0x00012F58
 	public bool RemoveCommand(string[] _cmds)
 	{
 		AdminTools parent = this.Parent;
@@ -77,7 +77,7 @@ public class AdminCommands : AdminSectionAbs
 		return flag3;
 	}
 
-	// Token: 0x060002B2 RID: 690 RVA: 0x00014FA0 File Offset: 0x000131A0
+	// Token: 0x060002B1 RID: 689 RVA: 0x00014DD4 File Offset: 0x00012FD4
 	public bool IsPermissionDefined(string[] _cmds)
 	{
 		AdminTools parent = this.Parent;
@@ -96,7 +96,7 @@ public class AdminCommands : AdminSectionAbs
 		return flag2;
 	}
 
-	// Token: 0x060002B3 RID: 691 RVA: 0x00015008 File Offset: 0x00013208
+	// Token: 0x060002B2 RID: 690 RVA: 0x00014E3C File Offset: 0x0001303C
 	public Dictionary<string, AdminCommands.CommandPermission> GetCommands()
 	{
 		AdminTools parent = this.Parent;
@@ -108,7 +108,7 @@ public class AdminCommands : AdminSectionAbs
 		return dictionary;
 	}
 
-	// Token: 0x060002B4 RID: 692 RVA: 0x0001504C File Offset: 0x0001324C
+	// Token: 0x060002B3 RID: 691 RVA: 0x00014E80 File Offset: 0x00013080
 	public int GetCommandPermissionLevel(string[] _cmdNames)
 	{
 		AdminTools parent = this.Parent;
@@ -120,7 +120,7 @@ public class AdminCommands : AdminSectionAbs
 		return permissionLevel;
 	}
 
-	// Token: 0x060002B5 RID: 693 RVA: 0x00015094 File Offset: 0x00013294
+	// Token: 0x060002B4 RID: 692 RVA: 0x00014EC8 File Offset: 0x000130C8
 	public AdminCommands.CommandPermission GetAdminToolsCommandPermission(string[] _cmdNames)
 	{
 		AdminTools parent = this.Parent;
@@ -150,20 +150,20 @@ public class AdminCommands : AdminSectionAbs
 	// Token: 0x0200008C RID: 140
 	public readonly struct CommandPermission
 	{
-		// Token: 0x060002B6 RID: 694 RVA: 0x00015118 File Offset: 0x00013318
+		// Token: 0x060002B5 RID: 693 RVA: 0x00014F4C File Offset: 0x0001314C
 		public CommandPermission(string _cmd, int _permissionLevel)
 		{
 			this.Command = _cmd;
 			this.PermissionLevel = _permissionLevel;
 		}
 
-		// Token: 0x060002B7 RID: 695 RVA: 0x00015128 File Offset: 0x00013328
+		// Token: 0x060002B6 RID: 694 RVA: 0x00014F5C File Offset: 0x0001315C
 		public void ToXml(XmlElement _parent)
 		{
 			_parent.AddXmlElement("permission").SetAttrib("cmd", this.Command).SetAttrib("permission_level", this.PermissionLevel.ToString());
 		}
 
-		// Token: 0x060002B8 RID: 696 RVA: 0x0001516C File Offset: 0x0001336C
+		// Token: 0x060002B7 RID: 695 RVA: 0x00014FA0 File Offset: 0x000131A0
 		public static bool TryParse(XmlElement _element, out AdminCommands.CommandPermission _result)
 		{
 			_result = default(AdminCommands.CommandPermission);

@@ -2,12 +2,12 @@
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x020007B8 RID: 1976
+// Token: 0x020007B9 RID: 1977
 [Preserve]
 public class NetPackageAuthState : NetPackage
 {
-	// Token: 0x17000633 RID: 1587
-	// (get) Token: 0x06003ABF RID: 15039 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000632 RID: 1586
+	// (get) Token: 0x06003ADE RID: 15070 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool FlushQueue
 	{
 		get
@@ -16,8 +16,8 @@ public class NetPackageAuthState : NetPackage
 		}
 	}
 
-	// Token: 0x17000634 RID: 1588
-	// (get) Token: 0x06003AC0 RID: 15040 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x17000633 RID: 1587
+	// (get) Token: 0x06003ADF RID: 15071 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -26,8 +26,8 @@ public class NetPackageAuthState : NetPackage
 		}
 	}
 
-	// Token: 0x17000635 RID: 1589
-	// (get) Token: 0x06003AC1 RID: 15041 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000634 RID: 1588
+	// (get) Token: 0x06003AE0 RID: 15072 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedBeforeAuth
 	{
 		get
@@ -36,27 +36,27 @@ public class NetPackageAuthState : NetPackage
 		}
 	}
 
-	// Token: 0x06003AC2 RID: 15042 RVA: 0x0017D2B0 File Offset: 0x0017B4B0
+	// Token: 0x06003AE1 RID: 15073 RVA: 0x0017DB5C File Offset: 0x0017BD5C
 	public NetPackageAuthState Setup(string _authStateKey)
 	{
 		this.stateKey = _authStateKey ?? "";
 		return this;
 	}
 
-	// Token: 0x06003AC3 RID: 15043 RVA: 0x0017D2C3 File Offset: 0x0017B4C3
+	// Token: 0x06003AE2 RID: 15074 RVA: 0x0017DB6F File Offset: 0x0017BD6F
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.stateKey = _reader.ReadString();
 	}
 
-	// Token: 0x06003AC4 RID: 15044 RVA: 0x0017D2D1 File Offset: 0x0017B4D1
+	// Token: 0x06003AE3 RID: 15075 RVA: 0x0017DB7D File Offset: 0x0017BD7D
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
 		_writer.Write(this.stateKey);
 	}
 
-	// Token: 0x06003AC5 RID: 15045 RVA: 0x0017D2E8 File Offset: 0x0017B4E8
+	// Token: 0x06003AE4 RID: 15076 RVA: 0x0017DB94 File Offset: 0x0017BD94
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsConnected)
@@ -74,7 +74,7 @@ public class NetPackageAuthState : NetPackage
 		}
 	}
 
-	// Token: 0x04002FE7 RID: 12263
+	// Token: 0x04002FF9 RID: 12281
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string stateKey;
 }

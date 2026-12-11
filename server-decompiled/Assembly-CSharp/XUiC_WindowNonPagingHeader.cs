@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020010D8 RID: 4312
+// Token: 0x020010DA RID: 4314
 [Preserve]
 public class XUiC_WindowNonPagingHeader : XUiController
 {
-	// Token: 0x06008910 RID: 35088 RVA: 0x00347B38 File Offset: 0x00345D38
+	// Token: 0x06008936 RID: 35126 RVA: 0x00349478 File Offset: 0x00347678
 	public override void Init()
 	{
 		base.Init();
@@ -16,7 +16,7 @@ public class XUiC_WindowNonPagingHeader : XUiController
 		}
 	}
 
-	// Token: 0x06008911 RID: 35089 RVA: 0x00347B6B File Offset: 0x00345D6B
+	// Token: 0x06008937 RID: 35127 RVA: 0x003494AB File Offset: 0x003476AB
 	public void SetHeader(string name)
 	{
 		if (this.lblWindowName != null)
@@ -25,7 +25,7 @@ public class XUiC_WindowNonPagingHeader : XUiController
 		}
 	}
 
-	// Token: 0x06008912 RID: 35090 RVA: 0x00347B81 File Offset: 0x00345D81
+	// Token: 0x06008938 RID: 35128 RVA: 0x003494C1 File Offset: 0x003476C1
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -33,7 +33,7 @@ public class XUiC_WindowNonPagingHeader : XUiController
 		this.xui.DragAndDropWindow.InMenu = true;
 	}
 
-	// Token: 0x06008913 RID: 35091 RVA: 0x00347BB0 File Offset: 0x00345DB0
+	// Token: 0x06008939 RID: 35129 RVA: 0x003494F0 File Offset: 0x003476F0
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -44,7 +44,7 @@ public class XUiC_WindowNonPagingHeader : XUiController
 		}
 	}
 
-	// Token: 0x0400662D RID: 26157
+	// Token: 0x04006642 RID: 26178
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label lblWindowName;
 }

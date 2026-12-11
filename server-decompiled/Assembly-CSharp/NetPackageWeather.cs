@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020013AC RID: 5036
+// Token: 0x020013B1 RID: 5041
 [Preserve]
 public class NetPackageWeather : NetPackage
 {
-	// Token: 0x170012E9 RID: 4841
-	// (get) Token: 0x06009E50 RID: 40528 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x170012EF RID: 4847
+	// (get) Token: 0x06009E89 RID: 40585 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -15,14 +15,14 @@ public class NetPackageWeather : NetPackage
 		}
 	}
 
-	// Token: 0x06009E51 RID: 40529 RVA: 0x003BD9AC File Offset: 0x003BBBAC
+	// Token: 0x06009E8A RID: 40586 RVA: 0x003BFF08 File Offset: 0x003BE108
 	public NetPackageWeather Setup(WeatherPackage[] _packages)
 	{
 		this.weatherPackages = _packages;
 		return this;
 	}
 
-	// Token: 0x06009E52 RID: 40530 RVA: 0x003BD9B8 File Offset: 0x003BBBB8
+	// Token: 0x06009E8B RID: 40587 RVA: 0x003BFF14 File Offset: 0x003BE114
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitPackages()
 	{
@@ -37,7 +37,7 @@ public class NetPackageWeather : NetPackage
 		}
 	}
 
-	// Token: 0x06009E53 RID: 40531 RVA: 0x003BDA08 File Offset: 0x003BBC08
+	// Token: 0x06009E8C RID: 40588 RVA: 0x003BFF64 File Offset: 0x003BE164
 	public override void read(PooledBinaryReader _br)
 	{
 		if (this.weatherPackages == null)
@@ -61,7 +61,7 @@ public class NetPackageWeather : NetPackage
 		}
 	}
 
-	// Token: 0x06009E54 RID: 40532 RVA: 0x003BDA90 File Offset: 0x003BBC90
+	// Token: 0x06009E8D RID: 40589 RVA: 0x003BFFEC File Offset: 0x003BE1EC
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -78,12 +78,12 @@ public class NetPackageWeather : NetPackage
 		}
 	}
 
-	// Token: 0x06009E55 RID: 40533 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06009E8E RID: 40590 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 	}
 
-	// Token: 0x040077FF RID: 30719
+	// Token: 0x04007823 RID: 30755
 	[PublicizedFrom(EAccessModifier.Private)]
 	public WeatherPackage[] weatherPackages;
 }

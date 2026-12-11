@@ -3,25 +3,25 @@ using UnityEngine;
 
 namespace WaterClippingTool
 {
-	// Token: 0x02001692 RID: 5778
+	// Token: 0x02001697 RID: 5783
 	public class WaterClippingPlanePlacer : MonoBehaviour
 	{
-		// Token: 0x0600B4DF RID: 46303 RVA: 0x0043A20D File Offset: 0x0043840D
+		// Token: 0x0600B518 RID: 46360 RVA: 0x0043C9F9 File Offset: 0x0043ABF9
 		public Plane GetPlane()
 		{
 			return new Plane(base.transform.forward, base.transform.position);
 		}
 
-		// Token: 0x04008784 RID: 34692
+		// Token: 0x040087A8 RID: 34728
 		public static readonly Plane DisabledPlane = new Plane(Vector3.up, 1000f);
 
-		// Token: 0x04008785 RID: 34693
+		// Token: 0x040087A9 RID: 34729
 		public static readonly Vector4 DisabledPlaneVec = new Vector4(0f, 1f, 0f, 1000f);
 
-		// Token: 0x04008786 RID: 34694
+		// Token: 0x040087AA RID: 34730
 		public static readonly Vector3 DefaultModelOffset = new Vector3(1f, 0f, 1f);
 
-		// Token: 0x04008787 RID: 34695
+		// Token: 0x040087AB RID: 34731
 		public ShapeSettings liveSettings;
 	}
 }

@@ -7,15 +7,15 @@ using Unity.XGamingRuntime.Interop;
 
 namespace Platform.XBL
 {
-	// Token: 0x02001C7D RID: 7293
+	// Token: 0x02001C91 RID: 7313
 	public static class XblHelpers
 	{
 		// Token: 0x1400012E RID: 302
-		// (add) Token: 0x0600D843 RID: 55363 RVA: 0x004D7964 File Offset: 0x004D5B64
-		// (remove) Token: 0x0600D844 RID: 55364 RVA: 0x004D7998 File Offset: 0x004D5B98
+		// (add) Token: 0x0600D8BF RID: 55487 RVA: 0x004DB144 File Offset: 0x004D9344
+		// (remove) Token: 0x0600D8C0 RID: 55488 RVA: 0x004DB178 File Offset: 0x004D9378
 		public static event XblHelpers.ErrorDelegate OnError;
 
-		// Token: 0x0600D845 RID: 55365 RVA: 0x004D79CC File Offset: 0x004D5BCC
+		// Token: 0x0600D8C1 RID: 55489 RVA: 0x004DB1AC File Offset: 0x004D93AC
 		public static bool Succeeded(int _hresult, string _operationFriendlyName, bool _logToConsole = true, bool _printSuccess = false)
 		{
 			if (Unity.XGamingRuntime.Interop.HR.SUCCEEDED(_hresult))
@@ -43,7 +43,7 @@ namespace Platform.XBL
 			return false;
 		}
 
-		// Token: 0x0600D846 RID: 55366 RVA: 0x004D7A48 File Offset: 0x004D5C48
+		// Token: 0x0600D8C2 RID: 55490 RVA: 0x004DB228 File Offset: 0x004D9428
 		[PublicizedFrom(EAccessModifier.Private)]
 		static XblHelpers()
 		{
@@ -51,7 +51,7 @@ namespace Platform.XBL
 			XblHelpers.hresultToFriendlyErrorLookup[-2015035361] = "Missing Game Config";
 		}
 
-		// Token: 0x0600D847 RID: 55367 RVA: 0x004D7B08 File Offset: 0x004D5D08
+		// Token: 0x0600D8C3 RID: 55491 RVA: 0x004DB2E8 File Offset: 0x004D94E8
 		public static string GetHRName(int hr)
 		{
 			string text;
@@ -62,7 +62,7 @@ namespace Platform.XBL
 			return text;
 		}
 
-		// Token: 0x0600D848 RID: 55368 RVA: 0x004D7B2C File Offset: 0x004D5D2C
+		// Token: 0x0600D8C4 RID: 55492 RVA: 0x004DB30C File Offset: 0x004D950C
 		public static void LogHR(int hr, string identifier, bool failWarn = false)
 		{
 			bool flag = Unity.XGamingRuntime.Interop.HR.SUCCEEDED(hr);
@@ -87,11 +87,11 @@ namespace Platform.XBL
 			Log.Error(text2);
 		}
 
-		// Token: 0x0400A441 RID: 42049
+		// Token: 0x0400A4B4 RID: 42164
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly Dictionary<int, string> hresultToFriendlyErrorLookup = new Dictionary<int, string>();
 
-		// Token: 0x0400A442 RID: 42050
+		// Token: 0x0400A4B5 RID: 42165
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly IReadOnlyDictionary<int, string> s_hrToName = (from f in new Type[]
 			{
@@ -102,8 +102,8 @@ namespace Platform.XBL
 			where f.IsLiteral && !f.IsInitOnly && f.FieldType == typeof(int)
 			select f).ToDictionary<FieldInfo, int, string>((FieldInfo f) => (int)f.GetValue(null), (FieldInfo f) => f.Name);
 
-		// Token: 0x02001C7E RID: 7294
-		// (Invoke) Token: 0x0600D84A RID: 55370
+		// Token: 0x02001C92 RID: 7314
+		// (Invoke) Token: 0x0600D8C6 RID: 55494
 		public delegate void ErrorDelegate(int _hresult, string _operationFriendlyName, string _errorMessage);
 	}
 }

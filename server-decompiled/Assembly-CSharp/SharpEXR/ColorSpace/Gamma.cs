@@ -2,22 +2,22 @@
 
 namespace SharpEXR.ColorSpace
 {
-	// Token: 0x02001726 RID: 5926
+	// Token: 0x02001736 RID: 5942
 	public static class Gamma
 	{
-		// Token: 0x0600B92E RID: 47406 RVA: 0x0044547D File Offset: 0x0044367D
+		// Token: 0x0600B994 RID: 47508 RVA: 0x00448505 File Offset: 0x00446705
 		public static float Expand(float nonlinear)
 		{
 			return (float)Math.Pow((double)nonlinear, 2.2);
 		}
 
-		// Token: 0x0600B92F RID: 47407 RVA: 0x00445490 File Offset: 0x00443690
+		// Token: 0x0600B995 RID: 47509 RVA: 0x00448518 File Offset: 0x00446718
 		public static float Compress(float linear)
 		{
 			return (float)Math.Pow((double)linear, 0.45454545454545453);
 		}
 
-		// Token: 0x0600B930 RID: 47408 RVA: 0x004454A3 File Offset: 0x004436A3
+		// Token: 0x0600B996 RID: 47510 RVA: 0x0044852B File Offset: 0x0044672B
 		public static void Expand(ref tVec3 pColor)
 		{
 			pColor.X = Gamma.Expand(pColor.X);
@@ -25,7 +25,7 @@ namespace SharpEXR.ColorSpace
 			pColor.Z = Gamma.Expand(pColor.Z);
 		}
 
-		// Token: 0x0600B931 RID: 47409 RVA: 0x004454D8 File Offset: 0x004436D8
+		// Token: 0x0600B997 RID: 47511 RVA: 0x00448560 File Offset: 0x00446760
 		public static void Compress(ref tVec3 pColor)
 		{
 			pColor.X = Gamma.Compress(pColor.X);
@@ -33,7 +33,7 @@ namespace SharpEXR.ColorSpace
 			pColor.Z = Gamma.Compress(pColor.Z);
 		}
 
-		// Token: 0x0600B932 RID: 47410 RVA: 0x0044550D File Offset: 0x0044370D
+		// Token: 0x0600B998 RID: 47512 RVA: 0x00448595 File Offset: 0x00446795
 		public static void Expand(ref float r, ref float g, ref float b)
 		{
 			r = Gamma.Expand(r);
@@ -41,7 +41,7 @@ namespace SharpEXR.ColorSpace
 			b = Gamma.Expand(b);
 		}
 
-		// Token: 0x0600B933 RID: 47411 RVA: 0x0044552A File Offset: 0x0044372A
+		// Token: 0x0600B999 RID: 47513 RVA: 0x004485B2 File Offset: 0x004467B2
 		public static void Compress(ref float r, ref float g, ref float b)
 		{
 			r = Gamma.Compress(r);
@@ -49,7 +49,7 @@ namespace SharpEXR.ColorSpace
 			b = Gamma.Compress(b);
 		}
 
-		// Token: 0x0600B934 RID: 47412 RVA: 0x00445548 File Offset: 0x00443748
+		// Token: 0x0600B99A RID: 47514 RVA: 0x004485D0 File Offset: 0x004467D0
 		public static tVec3 Expand(float r, float g, float b)
 		{
 			tVec3 tVec = new tVec3(r, g, b);
@@ -57,7 +57,7 @@ namespace SharpEXR.ColorSpace
 			return tVec;
 		}
 
-		// Token: 0x0600B935 RID: 47413 RVA: 0x00445568 File Offset: 0x00443768
+		// Token: 0x0600B99B RID: 47515 RVA: 0x004485F0 File Offset: 0x004467F0
 		public static tVec3 Compress(float r, float g, float b)
 		{
 			tVec3 tVec = new tVec3(r, g, b);
@@ -65,7 +65,7 @@ namespace SharpEXR.ColorSpace
 			return tVec;
 		}
 
-		// Token: 0x0600B936 RID: 47414 RVA: 0x00445587 File Offset: 0x00443787
+		// Token: 0x0600B99C RID: 47516 RVA: 0x0044860F File Offset: 0x0044680F
 		public static float Expand_sRGB(float nonlinear)
 		{
 			if (nonlinear > 0.04045f)
@@ -75,7 +75,7 @@ namespace SharpEXR.ColorSpace
 			return nonlinear / 12.92f;
 		}
 
-		// Token: 0x0600B937 RID: 47415 RVA: 0x004455B6 File Offset: 0x004437B6
+		// Token: 0x0600B99D RID: 47517 RVA: 0x0044863E File Offset: 0x0044683E
 		public static float Compress_sRGB(float linear)
 		{
 			if (linear > 0.0031308f)
@@ -85,7 +85,7 @@ namespace SharpEXR.ColorSpace
 			return 12.92f * linear;
 		}
 
-		// Token: 0x0600B938 RID: 47416 RVA: 0x004455E5 File Offset: 0x004437E5
+		// Token: 0x0600B99E RID: 47518 RVA: 0x0044866D File Offset: 0x0044686D
 		public static void Expand_sRGB(ref tVec3 pColor)
 		{
 			pColor.X = Gamma.Expand_sRGB(pColor.X);
@@ -93,7 +93,7 @@ namespace SharpEXR.ColorSpace
 			pColor.Z = Gamma.Expand_sRGB(pColor.Z);
 		}
 
-		// Token: 0x0600B939 RID: 47417 RVA: 0x0044561A File Offset: 0x0044381A
+		// Token: 0x0600B99F RID: 47519 RVA: 0x004486A2 File Offset: 0x004468A2
 		public static void Compress_sRGB(ref tVec3 pColor)
 		{
 			pColor.X = Gamma.Compress_sRGB(pColor.X);
@@ -101,7 +101,7 @@ namespace SharpEXR.ColorSpace
 			pColor.Z = Gamma.Compress_sRGB(pColor.Z);
 		}
 
-		// Token: 0x0600B93A RID: 47418 RVA: 0x0044564F File Offset: 0x0044384F
+		// Token: 0x0600B9A0 RID: 47520 RVA: 0x004486D7 File Offset: 0x004468D7
 		public static void Expand_sRGB(ref float r, ref float g, ref float b)
 		{
 			r = Gamma.Expand_sRGB(r);
@@ -109,7 +109,7 @@ namespace SharpEXR.ColorSpace
 			b = Gamma.Expand_sRGB(b);
 		}
 
-		// Token: 0x0600B93B RID: 47419 RVA: 0x0044566C File Offset: 0x0044386C
+		// Token: 0x0600B9A1 RID: 47521 RVA: 0x004486F4 File Offset: 0x004468F4
 		public static void Compress_sRGB(ref float r, ref float g, ref float b)
 		{
 			r = Gamma.Compress_sRGB(r);
@@ -117,7 +117,7 @@ namespace SharpEXR.ColorSpace
 			b = Gamma.Compress_sRGB(b);
 		}
 
-		// Token: 0x0600B93C RID: 47420 RVA: 0x0044568C File Offset: 0x0044388C
+		// Token: 0x0600B9A2 RID: 47522 RVA: 0x00448714 File Offset: 0x00446914
 		public static tVec3 Expand_sRGB(float r, float g, float b)
 		{
 			tVec3 tVec = new tVec3(r, g, b);
@@ -125,7 +125,7 @@ namespace SharpEXR.ColorSpace
 			return tVec;
 		}
 
-		// Token: 0x0600B93D RID: 47421 RVA: 0x004456AC File Offset: 0x004438AC
+		// Token: 0x0600B9A3 RID: 47523 RVA: 0x00448734 File Offset: 0x00446934
 		public static tVec3 Compress_sRGB(float r, float g, float b)
 		{
 			tVec3 tVec = new tVec3(r, g, b);

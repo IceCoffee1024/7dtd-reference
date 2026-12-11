@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x020009BE RID: 2494
+// Token: 0x020009BF RID: 2495
 [Preserve]
 public class ObjectiveScrap : BaseObjective
 {
-	// Token: 0x170007E6 RID: 2022
-	// (get) Token: 0x060048EE RID: 18670 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170007E5 RID: 2021
+	// (get) Token: 0x0600490D RID: 18701 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override BaseObjective.ObjectiveValueTypes ObjectiveValueType
 	{
 		get
@@ -16,7 +16,7 @@ public class ObjectiveScrap : BaseObjective
 		}
 	}
 
-	// Token: 0x060048EF RID: 18671 RVA: 0x001CA6D4 File Offset: 0x001C88D4
+	// Token: 0x0600490E RID: 18702 RVA: 0x001CB0FC File Offset: 0x001C92FC
 	public override void SetupObjective()
 	{
 		this.keyword = Localization.Get("ObjectiveScrap_keyword", false, null);
@@ -25,26 +25,26 @@ public class ObjectiveScrap : BaseObjective
 		this.scrapCount = Convert.ToInt32(this.Value);
 	}
 
-	// Token: 0x060048F0 RID: 18672 RVA: 0x001CA728 File Offset: 0x001C8928
+	// Token: 0x0600490F RID: 18703 RVA: 0x001CB150 File Offset: 0x001C9350
 	public override void SetupDisplay()
 	{
 		base.Description = string.Format(this.keyword, this.expectedItemClass.GetLocalizedItemName());
 		this.StatusText = string.Format("{0}/{1}", base.CurrentValue, this.scrapCount);
 	}
 
-	// Token: 0x060048F1 RID: 18673 RVA: 0x001CA777 File Offset: 0x001C8977
+	// Token: 0x06004910 RID: 18704 RVA: 0x001CB19F File Offset: 0x001C939F
 	public override void AddHooks()
 	{
 		QuestEventManager.Current.ScrapItem += this.Current_ScrapItem;
 	}
 
-	// Token: 0x060048F2 RID: 18674 RVA: 0x001CA78F File Offset: 0x001C898F
+	// Token: 0x06004911 RID: 18705 RVA: 0x001CB1B7 File Offset: 0x001C93B7
 	public override void RemoveHooks()
 	{
 		QuestEventManager.Current.ScrapItem -= this.Current_ScrapItem;
 	}
 
-	// Token: 0x060048F3 RID: 18675 RVA: 0x001CA7A8 File Offset: 0x001C89A8
+	// Token: 0x06004912 RID: 18706 RVA: 0x001CB1D0 File Offset: 0x001C93D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Current_ScrapItem(ItemStack stack)
 	{
@@ -59,7 +59,7 @@ public class ObjectiveScrap : BaseObjective
 		}
 	}
 
-	// Token: 0x060048F4 RID: 18676 RVA: 0x001CA7FE File Offset: 0x001C89FE
+	// Token: 0x06004913 RID: 18707 RVA: 0x001CB226 File Offset: 0x001C9426
 	public override void Refresh()
 	{
 		if (base.Complete)
@@ -73,7 +73,7 @@ public class ObjectiveScrap : BaseObjective
 		}
 	}
 
-	// Token: 0x060048F5 RID: 18677 RVA: 0x001CA838 File Offset: 0x001C8A38
+	// Token: 0x06004914 RID: 18708 RVA: 0x001CB260 File Offset: 0x001C9460
 	public override BaseObjective Clone()
 	{
 		ObjectiveScrap objectiveScrap = new ObjectiveScrap();
@@ -81,7 +81,7 @@ public class ObjectiveScrap : BaseObjective
 		return objectiveScrap;
 	}
 
-	// Token: 0x060048F6 RID: 18678 RVA: 0x001CA853 File Offset: 0x001C8A53
+	// Token: 0x06004915 RID: 18709 RVA: 0x001CB27B File Offset: 0x001C947B
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void InternalToParametersDictionary(ref Dictionary<string, object> parameters)
 	{
@@ -89,15 +89,15 @@ public class ObjectiveScrap : BaseObjective
 		parameters.Add("count", this.scrapCount);
 	}
 
-	// Token: 0x04003A3D RID: 14909
+	// Token: 0x04003A4F RID: 14927
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemValue expectedItem = ItemValue.None;
 
-	// Token: 0x04003A3E RID: 14910
+	// Token: 0x04003A50 RID: 14928
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemClass expectedItemClass;
 
-	// Token: 0x04003A3F RID: 14911
+	// Token: 0x04003A51 RID: 14929
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int scrapCount;
 }

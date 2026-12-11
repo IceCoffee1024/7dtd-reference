@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x02000BB5 RID: 2997
+// Token: 0x02000BB6 RID: 2998
 public class RegionFileDebugUtilSectorBased : IRegionFileDebugUtil
 {
-	// Token: 0x060059FE RID: 23038 RVA: 0x00229418 File Offset: 0x00227618
+	// Token: 0x06005A1E RID: 23070 RVA: 0x0022A718 File Offset: 0x00228918
 	public string GetLocationString(int chunkX, int chunkZ)
 	{
 		int num = (int)Math.Floor((double)chunkX / 32.0);

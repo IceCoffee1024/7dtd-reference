@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020015CD RID: 5581
+// Token: 0x020015D2 RID: 5586
 public class vp_DoomsDayDevice : MonoBehaviour
 {
-	// Token: 0x0600AE03 RID: 44547 RVA: 0x0040CAD8 File Offset: 0x0040ACD8
+	// Token: 0x0600AE3C RID: 44604 RVA: 0x0040F2B8 File Offset: 0x0040D4B8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Awake()
 	{
@@ -27,7 +27,7 @@ public class vp_DoomsDayDevice : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AE04 RID: 44548 RVA: 0x0040CB9C File Offset: 0x0040AD9C
+	// Token: 0x0600AE3D RID: 44605 RVA: 0x0040F37C File Offset: 0x0040D57C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnEnable()
 	{
@@ -51,7 +51,7 @@ public class vp_DoomsDayDevice : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AE05 RID: 44549 RVA: 0x0040CC4F File Offset: 0x0040AE4F
+	// Token: 0x0600AE3E RID: 44606 RVA: 0x0040F42F File Offset: 0x0040D62F
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnDisable()
 	{
@@ -61,7 +61,7 @@ public class vp_DoomsDayDevice : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AE06 RID: 44550 RVA: 0x0040CC6C File Offset: 0x0040AE6C
+	// Token: 0x0600AE3F RID: 44607 RVA: 0x0040F44C File Offset: 0x0040D64C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Update()
 	{
@@ -82,7 +82,7 @@ public class vp_DoomsDayDevice : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AE07 RID: 44551 RVA: 0x0040CD28 File Offset: 0x0040AF28
+	// Token: 0x0600AE40 RID: 44608 RVA: 0x0040F508 File Offset: 0x0040D708
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void InitiateDoomsDay()
 	{
@@ -110,50 +110,50 @@ public class vp_DoomsDayDevice : MonoBehaviour
 		}, null);
 	}
 
-	// Token: 0x040080AD RID: 32941
+	// Token: 0x040080D1 RID: 32977
 	public AudioClip EarthQuakeSound;
 
-	// Token: 0x040080AE RID: 32942
+	// Token: 0x040080D2 RID: 32978
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_FPPlayerEventHandler m_Player;
 
-	// Token: 0x040080AF RID: 32943
+	// Token: 0x040080D3 RID: 32979
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public bool Initiated;
 
-	// Token: 0x040080B0 RID: 32944
+	// Token: 0x040080D4 RID: 32980
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public GameObject m_Button;
 
-	// Token: 0x040080B1 RID: 32945
+	// Token: 0x040080D5 RID: 32981
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_PulsingLight m_PulsingLight;
 
-	// Token: 0x040080B2 RID: 32946
+	// Token: 0x040080D6 RID: 32982
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public AudioSource m_PlayerAudioSource;
 
-	// Token: 0x040080B3 RID: 32947
+	// Token: 0x040080D7 RID: 32983
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public AudioSource m_DeviceAudioSource;
 
-	// Token: 0x040080B4 RID: 32948
+	// Token: 0x040080D8 RID: 32984
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Vector3 m_OriginalButtonPos;
 
-	// Token: 0x040080B5 RID: 32949
+	// Token: 0x040080D9 RID: 32985
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Color m_OriginalButtonColor;
 
-	// Token: 0x040080B6 RID: 32950
+	// Token: 0x040080DA RID: 32986
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public float m_OriginalPulsingLightMaxIntensity;

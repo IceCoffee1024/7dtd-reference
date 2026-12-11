@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02000C79 RID: 3193
+// Token: 0x02000C7A RID: 3194
 public class TextureDynamicLoader : MonoBehaviour
 {
-	// Token: 0x06006077 RID: 24695 RVA: 0x00266118 File Offset: 0x00264318
+	// Token: 0x06006098 RID: 24728 RVA: 0x00267494 File Offset: 0x00265694
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -41,7 +41,7 @@ public class TextureDynamicLoader : MonoBehaviour
 		this.bLastTimeFarAwayCamera = num > 50f;
 	}
 
-	// Token: 0x06006078 RID: 24696 RVA: 0x002661E9 File Offset: 0x002643E9
+	// Token: 0x06006099 RID: 24729 RVA: 0x00267565 File Offset: 0x00265765
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnEnable()
 	{
@@ -52,7 +52,7 @@ public class TextureDynamicLoader : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06006079 RID: 24697 RVA: 0x00266208 File Offset: 0x00264408
+	// Token: 0x0600609A RID: 24730 RVA: 0x00267584 File Offset: 0x00265784
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDisable()
 	{
@@ -64,7 +64,7 @@ public class TextureDynamicLoader : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600607A RID: 24698 RVA: 0x00266228 File Offset: 0x00264428
+	// Token: 0x0600609B RID: 24731 RVA: 0x002675A4 File Offset: 0x002657A4
 	public bool IsHiResTextureLoaded(out bool _bHires)
 	{
 		_bHires = false;
@@ -83,7 +83,7 @@ public class TextureDynamicLoader : MonoBehaviour
 		return true;
 	}
 
-	// Token: 0x0600607B RID: 24699 RVA: 0x002662B0 File Offset: 0x002644B0
+	// Token: 0x0600609C RID: 24732 RVA: 0x0026762C File Offset: 0x0026582C
 	public void SetHiResTexture()
 	{
 		this.checkMaterials();
@@ -103,7 +103,7 @@ public class TextureDynamicLoader : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600607C RID: 24700 RVA: 0x00266330 File Offset: 0x00264530
+	// Token: 0x0600609D RID: 24733 RVA: 0x002676AC File Offset: 0x002658AC
 	public void SetLoResTexture(bool _bFindFolderAndCreateLoResTex = false)
 	{
 		this.checkMaterials();
@@ -148,27 +148,27 @@ public class TextureDynamicLoader : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600607D RID: 24701 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600609E RID: 24734 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void createLoResTexture(Texture2D _tex, string _path)
 	{
 	}
 
-	// Token: 0x0600607E RID: 24702 RVA: 0x00266498 File Offset: 0x00264698
+	// Token: 0x0600609F RID: 24735 RVA: 0x00267814 File Offset: 0x00265A14
 	public static void SaveTexture(Texture2D _texture, string _fileName)
 	{
 		byte[] array = _texture.EncodeToPNG();
 		SdFile.WriteAllBytes(_fileName, array);
 	}
 
-	// Token: 0x0600607F RID: 24703 RVA: 0x000200DA File Offset: 0x0001E2DA
+	// Token: 0x060060A0 RID: 24736 RVA: 0x0001FF22 File Offset: 0x0001E122
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string determineAssetsFolder()
 	{
 		return null;
 	}
 
-	// Token: 0x06006080 RID: 24704 RVA: 0x002664B4 File Offset: 0x002646B4
+	// Token: 0x060060A1 RID: 24737 RVA: 0x00267830 File Offset: 0x00265A30
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void checkMaterials()
 	{
@@ -208,7 +208,7 @@ public class TextureDynamicLoader : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06006081 RID: 24705 RVA: 0x00266594 File Offset: 0x00264794
+	// Token: 0x060060A2 RID: 24738 RVA: 0x00267910 File Offset: 0x00265B10
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setHiResTexture(Material _m, string _propName)
 	{
@@ -240,7 +240,7 @@ public class TextureDynamicLoader : MonoBehaviour
 		_m.SetTexture(_propName, texture2);
 	}
 
-	// Token: 0x06006082 RID: 24706 RVA: 0x0026663C File Offset: 0x0026483C
+	// Token: 0x060060A3 RID: 24739 RVA: 0x002679B8 File Offset: 0x00265BB8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setLoResTexture(Material _m, string _propName)
 	{
@@ -271,95 +271,95 @@ public class TextureDynamicLoader : MonoBehaviour
 		}
 	}
 
-	// Token: 0x04004BE5 RID: 19429
+	// Token: 0x04004BF8 RID: 19448
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const int cWidthLoRes = 64;
 
-	// Token: 0x04004BE6 RID: 19430
+	// Token: 0x04004BF9 RID: 19449
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const int cDelayNearCamera = 1;
 
-	// Token: 0x04004BE7 RID: 19431
+	// Token: 0x04004BFA RID: 19450
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const int cDelayFarAwayCamera = 5;
 
-	// Token: 0x04004BE8 RID: 19432
+	// Token: 0x04004BFB RID: 19451
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const int cDefaultDistanceLoRes = 20;
 
-	// Token: 0x04004BE9 RID: 19433
+	// Token: 0x04004BFC RID: 19452
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const int cDistFarAwayCamera = 50;
 
-	// Token: 0x04004BEA RID: 19434
+	// Token: 0x04004BFD RID: 19453
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const string cPrefixPath = "Assets/Resources";
 
-	// Token: 0x04004BEB RID: 19435
+	// Token: 0x04004BFE RID: 19454
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const string cPostFixLoResTex = "_LOW";
 
-	// Token: 0x04004BEC RID: 19436
+	// Token: 0x04004BFF RID: 19455
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static string[] textureTypes = new string[] { "_MainTex", "_BumpMap", "_MetallicGlossMap", "_SpecGlossMap", "_OcclusionMap", "_EmissionMap" };
 
-	// Token: 0x04004BED RID: 19437
+	// Token: 0x04004C00 RID: 19456
 	public int LoResDistance = 20;
 
-	// Token: 0x04004BEE RID: 19438
+	// Token: 0x04004C01 RID: 19457
 	public string AssetPath;
 
-	// Token: 0x04004BEF RID: 19439
+	// Token: 0x04004C02 RID: 19458
 	public bool DistanceChecks = true;
 
-	// Token: 0x04004BF0 RID: 19440
+	// Token: 0x04004C03 RID: 19459
 	public bool UseInstancedMaterial = true;
 
-	// Token: 0x04004BF1 RID: 19441
+	// Token: 0x04004C04 RID: 19460
 	public Renderer[] ExcludedRenderers;
 
-	// Token: 0x04004BF2 RID: 19442
+	// Token: 0x04004C05 RID: 19461
 	public bool CreateLowResTexture;
 
-	// Token: 0x04004BF3 RID: 19443
+	// Token: 0x04004C06 RID: 19462
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public List<Material[]> materials = new List<Material[]>();
 
-	// Token: 0x04004BF4 RID: 19444
+	// Token: 0x04004C07 RID: 19463
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public List<Renderer> renderes = new List<Renderer>();
 
-	// Token: 0x04004BF5 RID: 19445
+	// Token: 0x04004C08 RID: 19464
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool bGotMaterials;
 
-	// Token: 0x04004BF6 RID: 19446
+	// Token: 0x04004C09 RID: 19465
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float lastTimeChecked;
 
-	// Token: 0x04004BF7 RID: 19447
+	// Token: 0x04004C0A RID: 19466
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Camera mainCamera;
 
-	// Token: 0x04004BF8 RID: 19448
+	// Token: 0x04004C0B RID: 19467
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool bLastTimeFarAwayCamera;
 
-	// Token: 0x04004BF9 RID: 19449
+	// Token: 0x04004C0C RID: 19468
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool bHiResLoaded;

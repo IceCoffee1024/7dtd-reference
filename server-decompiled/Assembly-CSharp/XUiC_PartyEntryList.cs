@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FC4 RID: 4036
+// Token: 0x02000FC6 RID: 4038
 [Preserve]
 public class XUiC_PartyEntryList : XUiController
 {
-	// Token: 0x06007ED5 RID: 32469 RVA: 0x00304008 File Offset: 0x00302208
+	// Token: 0x06007EFB RID: 32507 RVA: 0x0030586C File Offset: 0x00303A6C
 	public override void Init()
 	{
 		base.Init();
@@ -17,7 +17,7 @@ public class XUiC_PartyEntryList : XUiController
 		}
 	}
 
-	// Token: 0x06007ED6 RID: 32470 RVA: 0x00304040 File Offset: 0x00302240
+	// Token: 0x06007EFC RID: 32508 RVA: 0x003058A4 File Offset: 0x00303AA4
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -34,21 +34,21 @@ public class XUiC_PartyEntryList : XUiController
 		}
 	}
 
-	// Token: 0x06007ED7 RID: 32471 RVA: 0x003040ED File Offset: 0x003022ED
+	// Token: 0x06007EFD RID: 32509 RVA: 0x00305951 File Offset: 0x00303B51
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Party_PartyLeaderChanged(Party _affectedParty, EntityPlayer _player)
 	{
 		this.RefreshPartyList();
 	}
 
-	// Token: 0x06007ED8 RID: 32472 RVA: 0x003040ED File Offset: 0x003022ED
+	// Token: 0x06007EFE RID: 32510 RVA: 0x00305951 File Offset: 0x00303B51
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Party_PartyMemberChanged(EntityPlayer _player)
 	{
 		this.RefreshPartyList();
 	}
 
-	// Token: 0x06007ED9 RID: 32473 RVA: 0x003040F8 File Offset: 0x003022F8
+	// Token: 0x06007EFF RID: 32511 RVA: 0x0030595C File Offset: 0x00303B5C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void EntityPlayer_PartyJoined(Party _affectedParty, EntityPlayer _player)
 	{
@@ -65,7 +65,7 @@ public class XUiC_PartyEntryList : XUiController
 		}
 	}
 
-	// Token: 0x06007EDA RID: 32474 RVA: 0x003041B4 File Offset: 0x003023B4
+	// Token: 0x06007F00 RID: 32512 RVA: 0x00305A18 File Offset: 0x00303C18
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -81,7 +81,7 @@ public class XUiC_PartyEntryList : XUiController
 		}
 	}
 
-	// Token: 0x06007EDB RID: 32475 RVA: 0x0030425C File Offset: 0x0030245C
+	// Token: 0x06007F01 RID: 32513 RVA: 0x00305AC0 File Offset: 0x00303CC0
 	public void RefreshPartyList()
 	{
 		EntityPlayer entityPlayer = this.xui.playerUI.entityPlayer;
@@ -114,7 +114,7 @@ public class XUiC_PartyEntryList : XUiController
 		}
 	}
 
-	// Token: 0x04005E2B RID: 24107
+	// Token: 0x04005E40 RID: 24128
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<XUiC_PartyEntry> entryList = new List<XUiC_PartyEntry>();
 }

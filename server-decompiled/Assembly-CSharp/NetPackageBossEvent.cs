@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x020007BE RID: 1982
+// Token: 0x020007BF RID: 1983
 [Preserve]
 public class NetPackageBossEvent : NetPackage
 {
-	// Token: 0x06003AE4 RID: 15076 RVA: 0x0017D759 File Offset: 0x0017B959
+	// Token: 0x06003B03 RID: 15107 RVA: 0x0017E005 File Offset: 0x0017C205
 	public NetPackageBossEvent Setup(NetPackageBossEvent.BossEventTypes _eventType, int _bossGroupID)
 	{
 		this.bossGroupID = _bossGroupID;
@@ -17,7 +17,7 @@ public class NetPackageBossEvent : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003AE5 RID: 15077 RVA: 0x0017D783 File Offset: 0x0017B983
+	// Token: 0x06003B04 RID: 15108 RVA: 0x0017E02F File Offset: 0x0017C22F
 	public NetPackageBossEvent Setup(NetPackageBossEvent.BossEventTypes _eventType, int _bossGroupID, BossGroup.BossGroupTypes _bossGroupType)
 	{
 		this.bossGroupID = _bossGroupID;
@@ -29,7 +29,7 @@ public class NetPackageBossEvent : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003AE6 RID: 15078 RVA: 0x0017D7B4 File Offset: 0x0017B9B4
+	// Token: 0x06003B05 RID: 15109 RVA: 0x0017E060 File Offset: 0x0017C260
 	public NetPackageBossEvent Setup(NetPackageBossEvent.BossEventTypes _eventType, int _bossGroupID, int _entityID)
 	{
 		this.bossGroupID = _bossGroupID;
@@ -40,7 +40,7 @@ public class NetPackageBossEvent : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003AE7 RID: 15079 RVA: 0x0017D7DE File Offset: 0x0017B9DE
+	// Token: 0x06003B06 RID: 15110 RVA: 0x0017E08A File Offset: 0x0017C28A
 	public NetPackageBossEvent Setup(NetPackageBossEvent.BossEventTypes _eventType, int _bossGroupID, BossGroup.BossGroupTypes _bossGroupType, int _bossID, List<int> _minionIDs, string _bossIcon1)
 	{
 		this.bossGroupID = _bossGroupID;
@@ -52,7 +52,7 @@ public class NetPackageBossEvent : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003AE8 RID: 15080 RVA: 0x0017D810 File Offset: 0x0017BA10
+	// Token: 0x06003B07 RID: 15111 RVA: 0x0017E0BC File Offset: 0x0017C2BC
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.bossGroupID = _reader.ReadInt32();
@@ -71,7 +71,7 @@ public class NetPackageBossEvent : NetPackage
 		}
 	}
 
-	// Token: 0x06003AE9 RID: 15081 RVA: 0x0017D894 File Offset: 0x0017BA94
+	// Token: 0x06003B08 RID: 15112 RVA: 0x0017E140 File Offset: 0x0017C340
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -90,7 +90,7 @@ public class NetPackageBossEvent : NetPackage
 		}
 	}
 
-	// Token: 0x06003AEA RID: 15082 RVA: 0x0017D928 File Offset: 0x0017BB28
+	// Token: 0x06003B09 RID: 15113 RVA: 0x0017E1D4 File Offset: 0x0017C3D4
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -122,38 +122,38 @@ public class NetPackageBossEvent : NetPackage
 		}
 	}
 
-	// Token: 0x04002FEF RID: 12271
+	// Token: 0x04003001 RID: 12289
 	public int bossGroupID;
 
-	// Token: 0x04002FF0 RID: 12272
+	// Token: 0x04003002 RID: 12290
 	public int entityID;
 
-	// Token: 0x04002FF1 RID: 12273
+	// Token: 0x04003003 RID: 12291
 	public List<int> minionIDs;
 
-	// Token: 0x04002FF2 RID: 12274
+	// Token: 0x04003004 RID: 12292
 	public string bossIcon1;
 
-	// Token: 0x04002FF3 RID: 12275
+	// Token: 0x04003005 RID: 12293
 	public BossGroup.BossGroupTypes bossGroupType;
 
-	// Token: 0x04002FF4 RID: 12276
+	// Token: 0x04003006 RID: 12294
 	public NetPackageBossEvent.BossEventTypes eventType;
 
-	// Token: 0x020007BF RID: 1983
+	// Token: 0x020007C0 RID: 1984
 	public enum BossEventTypes
 	{
-		// Token: 0x04002FF6 RID: 12278
+		// Token: 0x04003008 RID: 12296
 		RequestGroups,
-		// Token: 0x04002FF7 RID: 12279
+		// Token: 0x04003009 RID: 12297
 		AddGroup,
-		// Token: 0x04002FF8 RID: 12280
+		// Token: 0x0400300A RID: 12298
 		UpdateGroupType,
-		// Token: 0x04002FF9 RID: 12281
+		// Token: 0x0400300B RID: 12299
 		RemoveGroup,
-		// Token: 0x04002FFA RID: 12282
+		// Token: 0x0400300C RID: 12300
 		RemoveMinion,
-		// Token: 0x04002FFB RID: 12283
+		// Token: 0x0400300D RID: 12301
 		RequestStats
 	}
 }

@@ -2,19 +2,19 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x020001F3 RID: 499
+// Token: 0x020001F2 RID: 498
 [Preserve]
 public class ConsoleCmdCamera : ConsoleCmdAbstract
 {
-	// Token: 0x06000F41 RID: 3905 RVA: 0x00063A77 File Offset: 0x00061C77
+	// Token: 0x06000F4B RID: 3915 RVA: 0x00063A53 File Offset: 0x00061C53
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "camera", "cam" };
 	}
 
-	// Token: 0x1700013E RID: 318
-	// (get) Token: 0x06000F42 RID: 3906 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x1700013D RID: 317
+	// (get) Token: 0x06000F4C RID: 3916 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -23,21 +23,21 @@ public class ConsoleCmdCamera : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06000F43 RID: 3907 RVA: 0x00063A8F File Offset: 0x00061C8F
+	// Token: 0x06000F4D RID: 3917 RVA: 0x00063A6B File Offset: 0x00061C6B
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Lock/unlock camera movement or load/save a specific camera position";
 	}
 
-	// Token: 0x06000F44 RID: 3908 RVA: 0x00063A96 File Offset: 0x00061C96
+	// Token: 0x06000F4E RID: 3918 RVA: 0x00063A72 File Offset: 0x00061C72
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Usage:\n   1. cam save <name> [comment]\n   2. cam load <name>\n   3. cam list\n   4. cam lock\n   5. cam unlock\n1. Save the current player's position and camera view or the camera position\nand view if in detached mode under the given name. Optionally a more descriptive\ncomment can be supplied.\n2. Load the position and direction with the given name. If in detached camera\nmode the camera itself will be adjusted, otherwise the player will be teleported.\n3. List the saved camera positions.\n4/5. Lock/unlock the camera rotation. Can also be achieved with the \"Lock Camera\" key.";
 	}
 
-	// Token: 0x06000F45 RID: 3909 RVA: 0x00063AA0 File Offset: 0x00061CA0
+	// Token: 0x06000F4F RID: 3919 RVA: 0x00063A7C File Offset: 0x00061C7C
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count < 1)
@@ -79,21 +79,21 @@ public class ConsoleCmdCamera : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("Invalid sub command \"" + _params[0] + "\".");
 	}
 
-	// Token: 0x06000F46 RID: 3910 RVA: 0x00063B9C File Offset: 0x00061D9C
+	// Token: 0x06000F50 RID: 3920 RVA: 0x00063B78 File Offset: 0x00061D78
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ExecuteLock(List<string> _params, EntityPlayerLocal _epl)
 	{
 		_epl.movementInput.bCameraPositionLocked = true;
 	}
 
-	// Token: 0x06000F47 RID: 3911 RVA: 0x00063BAA File Offset: 0x00061DAA
+	// Token: 0x06000F51 RID: 3921 RVA: 0x00063B86 File Offset: 0x00061D86
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ExecuteUnlock(List<string> _params, EntityPlayerLocal _epl)
 	{
 		_epl.movementInput.bCameraPositionLocked = false;
 	}
 
-	// Token: 0x06000F48 RID: 3912 RVA: 0x00063BB8 File Offset: 0x00061DB8
+	// Token: 0x06000F52 RID: 3922 RVA: 0x00063B94 File Offset: 0x00061D94
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ExecuteSave(List<string> _params, EntityPlayerLocal _epl)
 	{
@@ -110,7 +110,7 @@ public class ConsoleCmdCamera : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("Position saved with name \"" + text + "\"");
 	}
 
-	// Token: 0x06000F49 RID: 3913 RVA: 0x00063C34 File Offset: 0x00061E34
+	// Token: 0x06000F53 RID: 3923 RVA: 0x00063C10 File Offset: 0x00061E10
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ExecuteLoad(List<string> _params, EntityPlayerLocal _epl)
 	{
@@ -128,7 +128,7 @@ public class ConsoleCmdCamera : ConsoleCmdAbstract
 		perspective.ToPlayer(_epl);
 	}
 
-	// Token: 0x06000F4A RID: 3914 RVA: 0x00063C8C File Offset: 0x00061E8C
+	// Token: 0x06000F54 RID: 3924 RVA: 0x00063C68 File Offset: 0x00061E68
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ExecuteList(List<string> _params)
 	{

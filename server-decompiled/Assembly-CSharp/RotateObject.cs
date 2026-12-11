@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02000558 RID: 1368
+// Token: 0x02000557 RID: 1367
 public class RotateObject : MonoBehaviour
 {
-	// Token: 0x06002C70 RID: 11376 RVA: 0x0011AA9F File Offset: 0x00118C9F
+	// Token: 0x06002C81 RID: 11393 RVA: 0x0011AC2F File Offset: 0x00118E2F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
@@ -14,16 +14,16 @@ public class RotateObject : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002C71 RID: 11377 RVA: 0x0011AABA File Offset: 0x00118CBA
+	// Token: 0x06002C82 RID: 11394 RVA: 0x0011AC4A File Offset: 0x00118E4A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
 		this.rotateTransform.localEulerAngles += this.RPM * (Time.deltaTime * 6f);
 	}
 
-	// Token: 0x04002255 RID: 8789
+	// Token: 0x0400225A RID: 8794
 	public Transform rotateTransform;
 
-	// Token: 0x04002256 RID: 8790
+	// Token: 0x0400225B RID: 8795
 	public Vector3 RPM;
 }

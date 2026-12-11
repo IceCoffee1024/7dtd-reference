@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x0200099A RID: 2458
+// Token: 0x0200099B RID: 2459
 [Preserve]
 public class ObjectiveBlockUpgrade : BaseObjective
 {
-	// Token: 0x170007B7 RID: 1975
-	// (get) Token: 0x06004759 RID: 18265 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170007B6 RID: 1974
+	// (get) Token: 0x06004778 RID: 18296 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override BaseObjective.ObjectiveValueTypes ObjectiveValueType
 	{
 		get
@@ -16,7 +16,7 @@ public class ObjectiveBlockUpgrade : BaseObjective
 		}
 	}
 
-	// Token: 0x0600475A RID: 18266 RVA: 0x001C2418 File Offset: 0x001C0618
+	// Token: 0x06004779 RID: 18297 RVA: 0x001C2E00 File Offset: 0x001C1000
 	public override void SetupObjective()
 	{
 		this.keyword = Localization.Get("ObjectiveBlockUpgrade_keyword", false, null);
@@ -24,27 +24,27 @@ public class ObjectiveBlockUpgrade : BaseObjective
 		this.neededCount = Convert.ToInt32(this.Value);
 	}
 
-	// Token: 0x0600475B RID: 18267 RVA: 0x001C247C File Offset: 0x001C067C
+	// Token: 0x0600477A RID: 18298 RVA: 0x001C2E64 File Offset: 0x001C1064
 	public override void SetupDisplay()
 	{
 		base.Description = string.Format(this.keyword, this.localizedName);
 		this.StatusText = string.Format("{0}/{1}", base.CurrentValue, this.neededCount);
 	}
 
-	// Token: 0x0600475C RID: 18268 RVA: 0x001C24BB File Offset: 0x001C06BB
+	// Token: 0x0600477B RID: 18299 RVA: 0x001C2EA3 File Offset: 0x001C10A3
 	public override void AddHooks()
 	{
 		QuestEventManager.Current.BlockUpgrade -= this.Current_BlockUpgrade;
 		QuestEventManager.Current.BlockUpgrade += this.Current_BlockUpgrade;
 	}
 
-	// Token: 0x0600475D RID: 18269 RVA: 0x001C24E9 File Offset: 0x001C06E9
+	// Token: 0x0600477C RID: 18300 RVA: 0x001C2ED1 File Offset: 0x001C10D1
 	public override void RemoveHooks()
 	{
 		QuestEventManager.Current.BlockUpgrade -= this.Current_BlockUpgrade;
 	}
 
-	// Token: 0x0600475E RID: 18270 RVA: 0x001C2504 File Offset: 0x001C0704
+	// Token: 0x0600477D RID: 18301 RVA: 0x001C2EEC File Offset: 0x001C10EC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Current_BlockUpgrade(string blockname, Vector3i blockPos)
 	{
@@ -84,7 +84,7 @@ public class ObjectiveBlockUpgrade : BaseObjective
 		}
 	}
 
-	// Token: 0x0600475F RID: 18271 RVA: 0x001C25DC File Offset: 0x001C07DC
+	// Token: 0x0600477E RID: 18302 RVA: 0x001C2FC4 File Offset: 0x001C11C4
 	public override void Refresh()
 	{
 		if ((int)base.CurrentValue > this.neededCount)
@@ -102,7 +102,7 @@ public class ObjectiveBlockUpgrade : BaseObjective
 		}
 	}
 
-	// Token: 0x06004760 RID: 18272 RVA: 0x001C263C File Offset: 0x001C083C
+	// Token: 0x0600477F RID: 18303 RVA: 0x001C3024 File Offset: 0x001C1224
 	public override BaseObjective Clone()
 	{
 		ObjectiveBlockUpgrade objectiveBlockUpgrade = new ObjectiveBlockUpgrade();
@@ -110,7 +110,7 @@ public class ObjectiveBlockUpgrade : BaseObjective
 		return objectiveBlockUpgrade;
 	}
 
-	// Token: 0x06004761 RID: 18273 RVA: 0x001C2657 File Offset: 0x001C0857
+	// Token: 0x06004780 RID: 18304 RVA: 0x001C303F File Offset: 0x001C123F
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void InternalToParametersDictionary(ref Dictionary<string, object> parameters)
 	{
@@ -118,11 +118,11 @@ public class ObjectiveBlockUpgrade : BaseObjective
 		parameters.Add("count", this.neededCount);
 	}
 
-	// Token: 0x04003984 RID: 14724
+	// Token: 0x04003996 RID: 14742
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string localizedName = "";
 
-	// Token: 0x04003985 RID: 14725
+	// Token: 0x04003997 RID: 14743
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int neededCount;
 }

@@ -1,5 +1,5 @@
 ﻿using System;
 
-// Token: 0x02000C98 RID: 3224
-// (Invoke) Token: 0x06006228 RID: 25128
+// Token: 0x02000C99 RID: 3225
+// (Invoke) Token: 0x06006249 RID: 25161
 public delegate void XUiEvent_InputStackChanged();

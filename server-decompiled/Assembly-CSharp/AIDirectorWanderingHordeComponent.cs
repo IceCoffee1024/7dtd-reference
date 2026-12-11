@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000422 RID: 1058
+// Token: 0x02000421 RID: 1057
 [Preserve]
 public class AIDirectorWanderingHordeComponent : AIDirectorHordeComponent
 {
-	// Token: 0x06002085 RID: 8325 RVA: 0x000C4863 File Offset: 0x000C2A63
+	// Token: 0x0600208F RID: 8335 RVA: 0x000C4957 File Offset: 0x000C2B57
 	public override void InitNewGame()
 	{
 		this.isPlaytest = GameUtils.IsPlaytesting();
@@ -15,7 +15,7 @@ public class AIDirectorWanderingHordeComponent : AIDirectorHordeComponent
 		this.HordeNextTime = 0UL;
 	}
 
-	// Token: 0x06002086 RID: 8326 RVA: 0x000C4880 File Offset: 0x000C2A80
+	// Token: 0x06002090 RID: 8336 RVA: 0x000C4974 File Offset: 0x000C2B74
 	public override void Tick(double _dt)
 	{
 		if (this.isPlaytest)
@@ -27,7 +27,7 @@ public class AIDirectorWanderingHordeComponent : AIDirectorHordeComponent
 		this.TickNextTime(ref this.HordeNextTime, AIWanderingHordeSpawner.SpawnType.Horde);
 	}
 
-	// Token: 0x06002087 RID: 8327 RVA: 0x000C48A8 File Offset: 0x000C2AA8
+	// Token: 0x06002091 RID: 8337 RVA: 0x000C499C File Offset: 0x000C2B9C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TickActiveSpawns(float dt)
 	{
@@ -43,7 +43,7 @@ public class AIDirectorWanderingHordeComponent : AIDirectorHordeComponent
 		}
 	}
 
-	// Token: 0x06002088 RID: 8328 RVA: 0x000C4920 File Offset: 0x000C2B20
+	// Token: 0x06002092 RID: 8338 RVA: 0x000C4A14 File Offset: 0x000C2C14
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TickNextTime(ref ulong _nextTime, AIWanderingHordeSpawner.SpawnType _spawnType)
 	{
@@ -84,7 +84,7 @@ public class AIDirectorWanderingHordeComponent : AIDirectorHordeComponent
 		}
 	}
 
-	// Token: 0x06002089 RID: 8329 RVA: 0x000C49CC File Offset: 0x000C2BCC
+	// Token: 0x06002093 RID: 8339 RVA: 0x000C4AC0 File Offset: 0x000C2CC0
 	public override void Read(PooledBinaryReader _stream, int _version)
 	{
 		base.Read(_stream, _version);
@@ -95,7 +95,7 @@ public class AIDirectorWanderingHordeComponent : AIDirectorHordeComponent
 		}
 	}
 
-	// Token: 0x0600208A RID: 8330 RVA: 0x000C49F2 File Offset: 0x000C2BF2
+	// Token: 0x06002094 RID: 8340 RVA: 0x000C4AE6 File Offset: 0x000C2CE6
 	public override void Write(PooledBinaryWriter _stream)
 	{
 		base.Write(_stream);
@@ -103,7 +103,7 @@ public class AIDirectorWanderingHordeComponent : AIDirectorHordeComponent
 		_stream.Write(this.BanditNextTime);
 	}
 
-	// Token: 0x0600208B RID: 8331 RVA: 0x000C4A14 File Offset: 0x000C2C14
+	// Token: 0x06002095 RID: 8341 RVA: 0x000C4B08 File Offset: 0x000C2D08
 	public void StartSpawning(AIWanderingHordeSpawner.SpawnType _spawnType)
 	{
 		AIDirector.LogAI("Wandering StartSpawning {0}", new object[] { _spawnType });
@@ -139,7 +139,7 @@ public class AIDirectorWanderingHordeComponent : AIDirectorHordeComponent
 		this.spawners.Add(new AIWanderingHordeSpawner(this.Director, _spawnType, null, list, this.Director.World.worldTime + 12000UL, vector, vector2, vector3));
 	}
 
-	// Token: 0x0600208C RID: 8332 RVA: 0x000C4B60 File Offset: 0x000C2D60
+	// Token: 0x06002096 RID: 8342 RVA: 0x000C4C54 File Offset: 0x000C2E54
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CleanupType(AIWanderingHordeSpawner.SpawnType _spawnType)
 	{
@@ -154,8 +154,8 @@ public class AIDirectorWanderingHordeComponent : AIDirectorHordeComponent
 		}
 	}
 
-	// Token: 0x170003C8 RID: 968
-	// (get) Token: 0x0600208D RID: 8333 RVA: 0x000C4BAD File Offset: 0x000C2DAD
+	// Token: 0x170003C7 RID: 967
+	// (get) Token: 0x06002097 RID: 8343 RVA: 0x000C4CA1 File Offset: 0x000C2EA1
 	public bool HasAnySpawns
 	{
 		get
@@ -164,8 +164,8 @@ public class AIDirectorWanderingHordeComponent : AIDirectorHordeComponent
 		}
 	}
 
-	// Token: 0x170003C9 RID: 969
-	// (get) Token: 0x0600208E RID: 8334 RVA: 0x000C4BBD File Offset: 0x000C2DBD
+	// Token: 0x170003C8 RID: 968
+	// (get) Token: 0x06002098 RID: 8344 RVA: 0x000C4CB1 File Offset: 0x000C2EB1
 	public bool OtherHordesAreActive
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -175,7 +175,7 @@ public class AIDirectorWanderingHordeComponent : AIDirectorHordeComponent
 		}
 	}
 
-	// Token: 0x0600208F RID: 8335 RVA: 0x000C4BD8 File Offset: 0x000C2DD8
+	// Token: 0x06002099 RID: 8345 RVA: 0x000C4CCC File Offset: 0x000C2ECC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ChooseNextTime(AIWanderingHordeSpawner.SpawnType _spawnType)
 	{
@@ -191,7 +191,7 @@ public class AIDirectorWanderingHordeComponent : AIDirectorHordeComponent
 		}
 	}
 
-	// Token: 0x06002090 RID: 8336 RVA: 0x000C4C5A File Offset: 0x000C2E5A
+	// Token: 0x0600209A RID: 8346 RVA: 0x000C4D4E File Offset: 0x000C2F4E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetNextTime(AIWanderingHordeSpawner.SpawnType _spawnType, ulong _time)
 	{
@@ -206,7 +206,7 @@ public class AIDirectorWanderingHordeComponent : AIDirectorHordeComponent
 		}
 	}
 
-	// Token: 0x06002091 RID: 8337 RVA: 0x000C4C72 File Offset: 0x000C2E72
+	// Token: 0x0600209B RID: 8347 RVA: 0x000C4D66 File Offset: 0x000C2F66
 	public void LogTimes()
 	{
 		AIDirector.LogAI("Next wandering - bandit {0}, horde {1}", new object[]
@@ -216,23 +216,23 @@ public class AIDirectorWanderingHordeComponent : AIDirectorHordeComponent
 		});
 	}
 
-	// Token: 0x04001649 RID: 5705
+	// Token: 0x0400164C RID: 5708
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cNextHourMin = 7;
 
-	// Token: 0x0400164A RID: 5706
+	// Token: 0x0400164D RID: 5709
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isPlaytest;
 
-	// Token: 0x0400164B RID: 5707
+	// Token: 0x0400164E RID: 5710
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<AIWanderingHordeSpawner> spawners = new List<AIWanderingHordeSpawner>();
 
-	// Token: 0x0400164C RID: 5708
+	// Token: 0x0400164F RID: 5711
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ulong BanditNextTime;
 
-	// Token: 0x0400164D RID: 5709
+	// Token: 0x04001650 RID: 5712
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ulong HordeNextTime;
 }

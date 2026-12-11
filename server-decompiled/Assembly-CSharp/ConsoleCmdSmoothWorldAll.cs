@@ -3,18 +3,18 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine.Scripting;
 
-// Token: 0x020002A1 RID: 673
+// Token: 0x020002A0 RID: 672
 [Preserve]
 public class ConsoleCmdSmoothWorldAll : ConsoleCmdAbstract
 {
-	// Token: 0x06001375 RID: 4981 RVA: 0x00076E9B File Offset: 0x0007509B
+	// Token: 0x06001380 RID: 4992 RVA: 0x00076F63 File Offset: 0x00075163
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "smoothworldall", "swa" };
 	}
 
-	// Token: 0x06001376 RID: 4982 RVA: 0x00076EB4 File Offset: 0x000750B4
+	// Token: 0x06001381 RID: 4993 RVA: 0x00076F7C File Offset: 0x0007517C
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (!SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -82,21 +82,21 @@ public class ConsoleCmdSmoothWorldAll : ConsoleCmdAbstract
 		Log.Out("Writing took " + ((float)(microStopwatch.ElapsedMilliseconds - num3) / 1000f).ToCultureInvariantString() + "s");
 	}
 
-	// Token: 0x06001377 RID: 4983 RVA: 0x000770D8 File Offset: 0x000752D8
+	// Token: 0x06001382 RID: 4994 RVA: 0x000771A0 File Offset: 0x000753A0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Applies some batched smoothing commands.";
 	}
 
-	// Token: 0x06001378 RID: 4984 RVA: 0x000770DF File Offset: 0x000752DF
+	// Token: 0x06001383 RID: 4995 RVA: 0x000771A7 File Offset: 0x000753A7
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Usage:\n  1. smoothworldall [passes] [noregion]\n  2. smoothworldall <worldname> [passes] [noregion]\nArguments:\n  passes: Integer number, overriding the default of 5 passes\n  noregion: If passed in literally it will write the resulting heightmap\n            to the dtm.raw instead of updating all of the worlds region files\n  worldname: If specified the command is applied to the given world instead of the currently loaded world";
 	}
 
-	// Token: 0x06001379 RID: 4985 RVA: 0x000770E8 File Offset: 0x000752E8
+	// Token: 0x06001384 RID: 4996 RVA: 0x000771B0 File Offset: 0x000753B0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void writeHeightDataBinary(PathAbstractions.AbstractedLocation _worldLocation, float[,] heightData)
 	{
@@ -123,11 +123,11 @@ public class ConsoleCmdSmoothWorldAll : ConsoleCmdAbstract
 		}
 		catch (Exception ex)
 		{
-			Log.Exception(ex);
+			Log.Exception(ex, "Failed to write Height Data", "CommandConsole", new SdtdErrorCodes?(SdtdErrorCodes.FileWriteError));
 		}
 	}
 
-	// Token: 0x0600137A RID: 4986 RVA: 0x000771C0 File Offset: 0x000753C0
+	// Token: 0x06001385 RID: 4997 RVA: 0x0007729C File Offset: 0x0007549C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void writeRegionFiles(string worldPath, float[,] heightData)
 	{
@@ -161,7 +161,7 @@ public class ConsoleCmdSmoothWorldAll : ConsoleCmdAbstract
 		regionFileManager.Cleanup();
 	}
 
-	// Token: 0x0600137B RID: 4987 RVA: 0x000772B0 File Offset: 0x000754B0
+	// Token: 0x06001386 RID: 4998 RVA: 0x0007738C File Offset: 0x0007558C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void fillChunk(Chunk _chunk, float[,] heightData, BlockValue _fillValue)
 	{

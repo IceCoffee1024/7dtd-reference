@@ -3,12 +3,12 @@ using UnityEngine.Scripting;
 
 namespace Challenges
 {
-	// Token: 0x0200196B RID: 6507
+	// Token: 0x0200197D RID: 6525
 	[Preserve]
 	public class ChallengeObjectiveSurvive : BaseChallengeObjective
 	{
-		// Token: 0x1700196E RID: 6510
-		// (get) Token: 0x0600C886 RID: 51334 RVA: 0x00495C8E File Offset: 0x00493E8E
+		// Token: 0x17001984 RID: 6532
+		// (get) Token: 0x0600C8F6 RID: 51446 RVA: 0x00498F6A File Offset: 0x0049716A
 		public override ChallengeObjectiveType ObjectiveType
 		{
 			get
@@ -17,8 +17,8 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x1700196F RID: 6511
-		// (get) Token: 0x0600C887 RID: 51335 RVA: 0x00495C92 File Offset: 0x00493E92
+		// Token: 0x17001985 RID: 6533
+		// (get) Token: 0x0600C8F7 RID: 51447 RVA: 0x00498F6E File Offset: 0x0049716E
 		public override string DescriptionText
 		{
 			get
@@ -27,8 +27,8 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x17001970 RID: 6512
-		// (get) Token: 0x0600C888 RID: 51336 RVA: 0x00495CAA File Offset: 0x00493EAA
+		// Token: 0x17001986 RID: 6534
+		// (get) Token: 0x0600C8F8 RID: 51448 RVA: 0x00498F86 File Offset: 0x00497186
 		public override string StatusText
 		{
 			get
@@ -37,12 +37,12 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C889 RID: 51337 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600C8F9 RID: 51449 RVA: 0x000027FC File Offset: 0x000009FC
 		public override void Init()
 		{
 		}
 
-		// Token: 0x0600C88A RID: 51338 RVA: 0x00495CDC File Offset: 0x00493EDC
+		// Token: 0x0600C8FA RID: 51450 RVA: 0x00498FB8 File Offset: 0x004971B8
 		public override void HandleAddHooks()
 		{
 			QuestEventManager.Current.TimeSurvive += this.Current_TimeSurvive;
@@ -54,13 +54,13 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C88B RID: 51339 RVA: 0x00495D33 File Offset: 0x00493F33
+		// Token: 0x0600C8FB RID: 51451 RVA: 0x0049900F File Offset: 0x0049720F
 		public override void HandleRemoveHooks()
 		{
 			QuestEventManager.Current.TimeSurvive -= this.Current_TimeSurvive;
 		}
 
-		// Token: 0x0600C88C RID: 51340 RVA: 0x00495D4B File Offset: 0x00493F4B
+		// Token: 0x0600C8FC RID: 51452 RVA: 0x00499027 File Offset: 0x00497227
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Current_TimeSurvive(float val)
 		{
@@ -76,7 +76,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C88D RID: 51341 RVA: 0x00495D80 File Offset: 0x00493F80
+		// Token: 0x0600C8FD RID: 51453 RVA: 0x0049905C File Offset: 0x0049725C
 		public override BaseChallengeObjective Clone()
 		{
 			return new ChallengeObjectiveSurvive();

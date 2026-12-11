@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001186 RID: 4486
+// Token: 0x02001189 RID: 4489
 public class XUiV_ScrollBar : XUiView
 {
-	// Token: 0x17001113 RID: 4371
-	// (get) Token: 0x06008E86 RID: 36486 RVA: 0x000200DA File Offset: 0x0001E2DA
+	// Token: 0x17001116 RID: 4374
+	// (get) Token: 0x06008EAF RID: 36527 RVA: 0x0001FF22 File Offset: 0x0001E122
 	public override UIRect UiRect
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -15,8 +15,8 @@ public class XUiV_ScrollBar : XUiView
 		}
 	}
 
-	// Token: 0x17001114 RID: 4372
-	// (get) Token: 0x06008E87 RID: 36487 RVA: 0x0035E544 File Offset: 0x0035C744
+	// Token: 0x17001117 RID: 4375
+	// (get) Token: 0x06008EB0 RID: 36528 RVA: 0x0036001C File Offset: 0x0035E21C
 	public UIScrollBar ScrollBar
 	{
 		get
@@ -25,9 +25,9 @@ public class XUiV_ScrollBar : XUiView
 		}
 	}
 
-	// Token: 0x17001115 RID: 4373
-	// (get) Token: 0x06008E88 RID: 36488 RVA: 0x0035E54C File Offset: 0x0035C74C
-	// (set) Token: 0x06008E89 RID: 36489 RVA: 0x0035E554 File Offset: 0x0035C754
+	// Token: 0x17001118 RID: 4376
+	// (get) Token: 0x06008EB1 RID: 36529 RVA: 0x00360024 File Offset: 0x0035E224
+	// (set) Token: 0x06008EB2 RID: 36530 RVA: 0x0036002C File Offset: 0x0035E22C
 	[XuiXmlAttribute("thumb_color_hover", false)]
 	public Color32 ThumbColorHover
 	{
@@ -46,9 +46,9 @@ public class XUiV_ScrollBar : XUiView
 		}
 	}
 
-	// Token: 0x17001116 RID: 4374
-	// (get) Token: 0x06008E8A RID: 36490 RVA: 0x0035E572 File Offset: 0x0035C772
-	// (set) Token: 0x06008E8B RID: 36491 RVA: 0x0035E57A File Offset: 0x0035C77A
+	// Token: 0x17001119 RID: 4377
+	// (get) Token: 0x06008EB3 RID: 36531 RVA: 0x0036004A File Offset: 0x0035E24A
+	// (set) Token: 0x06008EB4 RID: 36532 RVA: 0x00360052 File Offset: 0x0035E252
 	[XuiXmlAttribute("thumb_color_active", false)]
 	public Color32 ThumbColorActive
 	{
@@ -67,9 +67,9 @@ public class XUiV_ScrollBar : XUiView
 		}
 	}
 
-	// Token: 0x17001117 RID: 4375
-	// (get) Token: 0x06008E8C RID: 36492 RVA: 0x0035E598 File Offset: 0x0035C798
-	// (set) Token: 0x06008E8D RID: 36493 RVA: 0x0035E5A0 File Offset: 0x0035C7A0
+	// Token: 0x1700111A RID: 4378
+	// (get) Token: 0x06008EB5 RID: 36533 RVA: 0x00360070 File Offset: 0x0035E270
+	// (set) Token: 0x06008EB6 RID: 36534 RVA: 0x00360078 File Offset: 0x0035E278
 	[XuiXmlAttribute("thumb_color_inactive", false)]
 	public Color32 ThumbColorInactive
 	{
@@ -88,9 +88,9 @@ public class XUiV_ScrollBar : XUiView
 		}
 	}
 
-	// Token: 0x17001118 RID: 4376
-	// (get) Token: 0x06008E8E RID: 36494 RVA: 0x0035E5BE File Offset: 0x0035C7BE
-	// (set) Token: 0x06008E8F RID: 36495 RVA: 0x0035E5C6 File Offset: 0x0035C7C6
+	// Token: 0x1700111B RID: 4379
+	// (get) Token: 0x06008EB7 RID: 36535 RVA: 0x00360096 File Offset: 0x0035E296
+	// (set) Token: 0x06008EB8 RID: 36536 RVA: 0x0036009E File Offset: 0x0035E29E
 	[XuiXmlAttribute("border_color_active", false)]
 	public Color32 BorderColorActive
 	{
@@ -109,9 +109,9 @@ public class XUiV_ScrollBar : XUiView
 		}
 	}
 
-	// Token: 0x17001119 RID: 4377
-	// (get) Token: 0x06008E90 RID: 36496 RVA: 0x0035E5E4 File Offset: 0x0035C7E4
-	// (set) Token: 0x06008E91 RID: 36497 RVA: 0x0035E5EC File Offset: 0x0035C7EC
+	// Token: 0x1700111C RID: 4380
+	// (get) Token: 0x06008EB9 RID: 36537 RVA: 0x003600BC File Offset: 0x0035E2BC
+	// (set) Token: 0x06008EBA RID: 36538 RVA: 0x003600C4 File Offset: 0x0035E2C4
 	[XuiXmlAttribute("border_color_inactive", false)]
 	public Color32 BorderColorInactive
 	{
@@ -130,9 +130,9 @@ public class XUiV_ScrollBar : XUiView
 		}
 	}
 
-	// Token: 0x1700111A RID: 4378
-	// (get) Token: 0x06008E92 RID: 36498 RVA: 0x0035E60A File Offset: 0x0035C80A
-	// (set) Token: 0x06008E93 RID: 36499 RVA: 0x0035E612 File Offset: 0x0035C812
+	// Token: 0x1700111D RID: 4381
+	// (get) Token: 0x06008EBB RID: 36539 RVA: 0x003600E2 File Offset: 0x0035E2E2
+	// (set) Token: 0x06008EBC RID: 36540 RVA: 0x003600EA File Offset: 0x0035E2EA
 	[XuiXmlAttribute("background_color_active", false)]
 	public Color32 BackgroundColorActive
 	{
@@ -151,9 +151,9 @@ public class XUiV_ScrollBar : XUiView
 		}
 	}
 
-	// Token: 0x1700111B RID: 4379
-	// (get) Token: 0x06008E94 RID: 36500 RVA: 0x0035E630 File Offset: 0x0035C830
-	// (set) Token: 0x06008E95 RID: 36501 RVA: 0x0035E638 File Offset: 0x0035C838
+	// Token: 0x1700111E RID: 4382
+	// (get) Token: 0x06008EBD RID: 36541 RVA: 0x00360108 File Offset: 0x0035E308
+	// (set) Token: 0x06008EBE RID: 36542 RVA: 0x00360110 File Offset: 0x0035E310
 	[XuiXmlAttribute("background_color_inactive", false)]
 	public Color32 BackgroundColorInactive
 	{
@@ -172,9 +172,9 @@ public class XUiV_ScrollBar : XUiView
 		}
 	}
 
-	// Token: 0x1700111C RID: 4380
-	// (get) Token: 0x06008E96 RID: 36502 RVA: 0x0035E656 File Offset: 0x0035C856
-	// (set) Token: 0x06008E97 RID: 36503 RVA: 0x0035E663 File Offset: 0x0035C863
+	// Token: 0x1700111F RID: 4383
+	// (get) Token: 0x06008EBF RID: 36543 RVA: 0x0036012E File Offset: 0x0035E32E
+	// (set) Token: 0x06008EC0 RID: 36544 RVA: 0x0036013B File Offset: 0x0035E33B
 	public float ScrollPosition
 	{
 		get
@@ -188,8 +188,8 @@ public class XUiV_ScrollBar : XUiView
 		}
 	}
 
-	// Token: 0x1700111D RID: 4381
-	// (get) Token: 0x06008E98 RID: 36504 RVA: 0x0035E677 File Offset: 0x0035C877
+	// Token: 0x17001120 RID: 4384
+	// (get) Token: 0x06008EC1 RID: 36545 RVA: 0x0036014F File Offset: 0x0035E34F
 	public override Vector3[] WorldCorners
 	{
 		get
@@ -207,9 +207,9 @@ public class XUiV_ScrollBar : XUiView
 		}
 	}
 
-	// Token: 0x1700111E RID: 4382
-	// (get) Token: 0x06008E99 RID: 36505 RVA: 0x0035E69E File Offset: 0x0035C89E
-	// (set) Token: 0x06008E9A RID: 36506 RVA: 0x0035E6A6 File Offset: 0x0035C8A6
+	// Token: 0x17001121 RID: 4385
+	// (get) Token: 0x06008EC2 RID: 36546 RVA: 0x00360176 File Offset: 0x0035E376
+	// (set) Token: 0x06008EC3 RID: 36547 RVA: 0x0036017E File Offset: 0x0035E37E
 	public bool BarRequired
 	{
 		get
@@ -227,9 +227,9 @@ public class XUiV_ScrollBar : XUiView
 		}
 	}
 
-	// Token: 0x1700111F RID: 4383
-	// (get) Token: 0x06008E9B RID: 36507 RVA: 0x0035E6BF File Offset: 0x0035C8BF
-	// (set) Token: 0x06008E9C RID: 36508 RVA: 0x0035E6C7 File Offset: 0x0035C8C7
+	// Token: 0x17001122 RID: 4386
+	// (get) Token: 0x06008EC4 RID: 36548 RVA: 0x00360197 File Offset: 0x0035E397
+	// (set) Token: 0x06008EC5 RID: 36549 RVA: 0x0036019F File Offset: 0x0035E39F
 	public bool ThumbHovered
 	{
 		get
@@ -247,13 +247,13 @@ public class XUiV_ScrollBar : XUiView
 		}
 	}
 
-	// Token: 0x06008E9D RID: 36509 RVA: 0x0035C1E9 File Offset: 0x0035A3E9
+	// Token: 0x06008EC6 RID: 36550 RVA: 0x0035DCC1 File Offset: 0x0035BEC1
 	public XUiV_ScrollBar(XUi _xui, string _id)
 		: base(_xui, _id)
 	{
 	}
 
-	// Token: 0x06008E9E RID: 36510 RVA: 0x0035E6E0 File Offset: 0x0035C8E0
+	// Token: 0x06008EC7 RID: 36551 RVA: 0x003601B8 File Offset: 0x0035E3B8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void createComponents(GameObject _go)
 	{
@@ -261,7 +261,7 @@ public class XUiV_ScrollBar : XUiView
 		_go.AddComponent<UIScrollBar>();
 	}
 
-	// Token: 0x06008E9F RID: 36511 RVA: 0x0035E6F0 File Offset: 0x0035C8F0
+	// Token: 0x06008EC8 RID: 36552 RVA: 0x003601C8 File Offset: 0x0035E3C8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void captureComponents()
 	{
@@ -270,7 +270,7 @@ public class XUiV_ScrollBar : XUiView
 		this.scrollBar.value = 0f;
 	}
 
-	// Token: 0x06008EA0 RID: 36512 RVA: 0x0035E720 File Offset: 0x0035C920
+	// Token: 0x06008EC9 RID: 36553 RVA: 0x003601F8 File Offset: 0x0035E3F8
 	public override void InitView()
 	{
 		base.InitView();
@@ -297,14 +297,14 @@ public class XUiV_ScrollBar : XUiView
 		base.SetDirty();
 	}
 
-	// Token: 0x06008EA1 RID: 36513 RVA: 0x0035E81B File Offset: 0x0035CA1B
+	// Token: 0x06008ECA RID: 36554 RVA: 0x003602F3 File Offset: 0x0035E4F3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onHovered(XUiController _sender, bool _isOver)
 	{
 		this.ThumbHovered = _isOver;
 	}
 
-	// Token: 0x06008EA2 RID: 36514 RVA: 0x0035E824 File Offset: 0x0035CA24
+	// Token: 0x06008ECB RID: 36555 RVA: 0x003602FC File Offset: 0x0035E4FC
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -312,7 +312,7 @@ public class XUiV_ScrollBar : XUiView
 		this.openFrame = Time.frameCount;
 	}
 
-	// Token: 0x06008EA3 RID: 36515 RVA: 0x0035E848 File Offset: 0x0035CA48
+	// Token: 0x06008ECC RID: 36556 RVA: 0x00360320 File Offset: 0x0035E520
 	public override void OnVisibilityChanged(bool _visibleInScene)
 	{
 		base.OnVisibilityChanged(_visibleInScene);
@@ -323,7 +323,7 @@ public class XUiV_ScrollBar : XUiView
 		}
 	}
 
-	// Token: 0x06008EA4 RID: 36516 RVA: 0x0035E870 File Offset: 0x0035CA70
+	// Token: 0x06008ECD RID: 36557 RVA: 0x00360348 File Offset: 0x0035E548
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -337,7 +337,7 @@ public class XUiV_ScrollBar : XUiView
 		}
 	}
 
-	// Token: 0x06008EA5 RID: 36517 RVA: 0x0035E8BE File Offset: 0x0035CABE
+	// Token: 0x06008ECE RID: 36558 RVA: 0x00360396 File Offset: 0x0035E596
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void updateData()
 	{
@@ -346,7 +346,7 @@ public class XUiV_ScrollBar : XUiView
 		base.updateData();
 	}
 
-	// Token: 0x06008EA6 RID: 36518 RVA: 0x0035E8D4 File Offset: 0x0035CAD4
+	// Token: 0x06008ECF RID: 36559 RVA: 0x003603AC File Offset: 0x0035E5AC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateScrollColors()
 	{
@@ -361,7 +361,7 @@ public class XUiV_ScrollBar : XUiView
 		}
 	}
 
-	// Token: 0x06008EA7 RID: 36519 RVA: 0x0035E974 File Offset: 0x0035CB74
+	// Token: 0x06008ED0 RID: 36560 RVA: 0x0036044C File Offset: 0x0035E64C
 	public void Connect(XUiEvent_OnScrollEventHandler _onScrolled, EventDelegate.Callback scrollbarChanged)
 	{
 		EventDelegate.Add(this.scrollBar.onChange, scrollbarChanged);
@@ -374,63 +374,63 @@ public class XUiV_ScrollBar : XUiView
 		}
 	}
 
-	// Token: 0x040068C1 RID: 26817
+	// Token: 0x040068D7 RID: 26839
 	[PublicizedFrom(EAccessModifier.Private)]
 	public UIScrollBar scrollBar;
 
-	// Token: 0x040068C2 RID: 26818
+	// Token: 0x040068D8 RID: 26840
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite thumb;
 
-	// Token: 0x040068C3 RID: 26819
+	// Token: 0x040068D9 RID: 26841
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite border;
 
-	// Token: 0x040068C4 RID: 26820
+	// Token: 0x040068DA RID: 26842
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite background;
 
-	// Token: 0x040068C5 RID: 26821
+	// Token: 0x040068DB RID: 26843
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color32 thumbColorHover;
 
-	// Token: 0x040068C6 RID: 26822
+	// Token: 0x040068DC RID: 26844
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color32 thumbColorActive;
 
-	// Token: 0x040068C7 RID: 26823
+	// Token: 0x040068DD RID: 26845
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color32 thumbColorInactive;
 
-	// Token: 0x040068C8 RID: 26824
+	// Token: 0x040068DE RID: 26846
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color32 borderColorActive;
 
-	// Token: 0x040068C9 RID: 26825
+	// Token: 0x040068DF RID: 26847
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color32 borderColorInactive;
 
-	// Token: 0x040068CA RID: 26826
+	// Token: 0x040068E0 RID: 26848
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color32 backgroundColorActive;
 
-	// Token: 0x040068CB RID: 26827
+	// Token: 0x040068E1 RID: 26849
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color32 backgroundColorInactive;
 
-	// Token: 0x040068CC RID: 26828
+	// Token: 0x040068E2 RID: 26850
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool barRequired;
 
-	// Token: 0x040068CD RID: 26829
+	// Token: 0x040068E3 RID: 26851
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool thumbHovered;
 
-	// Token: 0x040068CE RID: 26830
+	// Token: 0x040068E4 RID: 26852
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float onOpenValue;
 
-	// Token: 0x040068CF RID: 26831
+	// Token: 0x040068E5 RID: 26853
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int openFrame;
 }

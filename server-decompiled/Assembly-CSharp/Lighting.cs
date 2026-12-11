@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02000B6B RID: 2923
+// Token: 0x02000B6C RID: 2924
 public struct Lighting
 {
-	// Token: 0x06005810 RID: 22544 RVA: 0x0021CF8B File Offset: 0x0021B18B
+	// Token: 0x06005830 RID: 22576 RVA: 0x0021E1DB File Offset: 0x0021C3DB
 	public Lighting(byte _sun, byte _block, byte _stability)
 	{
 		this.sun = _sun;
@@ -12,13 +12,13 @@ public struct Lighting
 		this.stability = _stability;
 	}
 
-	// Token: 0x06005811 RID: 22545 RVA: 0x0021CFA2 File Offset: 0x0021B1A2
+	// Token: 0x06005831 RID: 22577 RVA: 0x0021E1F2 File Offset: 0x0021C3F2
 	public Color ToColor()
 	{
 		return new Color((float)this.sun * 0.06666667f, 0f, (float)this.stability * 0.06666667f, (float)this.block * 0.06666667f);
 	}
 
-	// Token: 0x06005812 RID: 22546 RVA: 0x0021CFD8 File Offset: 0x0021B1D8
+	// Token: 0x06005832 RID: 22578 RVA: 0x0021E228 File Offset: 0x0021C428
 	public static Color ToColor(int _sunLight, int _blockLight)
 	{
 		Color color;
@@ -29,7 +29,7 @@ public struct Lighting
 		return color;
 	}
 
-	// Token: 0x06005813 RID: 22547 RVA: 0x0021D01C File Offset: 0x0021B21C
+	// Token: 0x06005833 RID: 22579 RVA: 0x0021E26C File Offset: 0x0021C46C
 	public static Color ToColor(int _sunLight, int _blockLight, float _sideFactor)
 	{
 		Color color;
@@ -40,19 +40,19 @@ public struct Lighting
 		return color;
 	}
 
-	// Token: 0x0400442D RID: 17453
+	// Token: 0x0400443E RID: 17470
 	public static Lighting one = new Lighting(15, 15, 0);
 
-	// Token: 0x0400442E RID: 17454
+	// Token: 0x0400443F RID: 17471
 	public byte sun;
 
-	// Token: 0x0400442F RID: 17455
+	// Token: 0x04004440 RID: 17472
 	public byte block;
 
-	// Token: 0x04004430 RID: 17456
+	// Token: 0x04004441 RID: 17473
 	public byte stability;
 
-	// Token: 0x04004431 RID: 17457
+	// Token: 0x04004442 RID: 17474
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cToPer = 0.06666667f;
 }

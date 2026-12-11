@@ -1,26 +1,26 @@
 ﻿using System;
 
-// Token: 0x02000A76 RID: 2678
+// Token: 0x02000A78 RID: 2680
 public enum RenderCubeType
 {
-	// Token: 0x04003DF5 RID: 15861
+	// Token: 0x04003E09 RID: 15881
 	None,
-	// Token: 0x04003DF6 RID: 15862
+	// Token: 0x04003E0A RID: 15882
 	FaceN,
-	// Token: 0x04003DF7 RID: 15863
+	// Token: 0x04003E0B RID: 15883
 	FaceS,
-	// Token: 0x04003DF8 RID: 15864
+	// Token: 0x04003E0C RID: 15884
 	FaceE,
-	// Token: 0x04003DF9 RID: 15865
+	// Token: 0x04003E0D RID: 15885
 	FaceW,
-	// Token: 0x04003DFA RID: 15866
+	// Token: 0x04003E0E RID: 15886
 	FaceTop,
-	// Token: 0x04003DFB RID: 15867
+	// Token: 0x04003E0F RID: 15887
 	FaceBottom,
-	// Token: 0x04003DFC RID: 15868
+	// Token: 0x04003E10 RID: 15888
 	FullBlockInnerSides,
-	// Token: 0x04003DFD RID: 15869
+	// Token: 0x04003E11 RID: 15889
 	FullBlockOuterSides,
-	// Token: 0x04003DFE RID: 15870
+	// Token: 0x04003E12 RID: 15890
 	FullBlockBothSides
 }

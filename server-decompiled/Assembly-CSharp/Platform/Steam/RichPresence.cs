@@ -3,37 +3,39 @@ using Steamworks;
 
 namespace Platform.Steam
 {
-	// Token: 0x02001D03 RID: 7427
+	// Token: 0x02001D17 RID: 7447
 	public class RichPresence : IRichPresence
 	{
-		// Token: 0x0600DBE2 RID: 56290 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600DC63 RID: 56419 RVA: 0x004EC323 File Offset: 0x004EA523
 		public void Init(IPlatform _owner)
 		{
+			this.lobbyHost = _owner.LobbyHost as LobbyHost;
 		}
 
-		// Token: 0x0600DBE3 RID: 56291 RVA: 0x004E89D4 File Offset: 0x004E6BD4
+		// Token: 0x0600DC64 RID: 56420 RVA: 0x004EC338 File Offset: 0x004EA538
 		public void UpdateRichPresence(IRichPresence.PresenceStates state)
 		{
 			World world = GameManager.Instance.World;
 			switch (state)
 			{
 			case IRichPresence.PresenceStates.Menu:
-				SteamFriends.ClearRichPresence();
+				this.clearRichPresence();
 				SteamFriends.SetRichPresence("steam_display", "#Status_AtMainMenu");
 				this.localPlayer = null;
 				return;
 			case IRichPresence.PresenceStates.Loading:
-				SteamFriends.ClearRichPresence();
+				this.clearRichPresence();
 				SteamFriends.SetRichPresence("steam_display", "#Status_LoadingGame");
 				this.localPlayer = null;
 				return;
 			case IRichPresence.PresenceStates.Connecting:
-				SteamFriends.ClearRichPresence();
+				this.clearRichPresence();
 				SteamFriends.SetRichPresence("steam_display", "#Status_ConnectingToServer");
 				this.localPlayer = null;
 				return;
 			case IRichPresence.PresenceStates.InGame:
 			{
+				this.updateConnectRichPresence();
 				if (this.localPlayer == null)
 				{
 					this.localPlayer = world.GetPrimaryPlayer();
@@ -62,7 +64,8 @@ namespace Platform.Steam
 				}
 				if (this.localPlayer.biomeStandingOn == null)
 				{
-					SteamFriends.ClearRichPresence();
+					this.clearRichPresence();
+					this.updateConnectRichPresence();
 					return;
 				}
 				EntityVehicle entityVehicle = this.localPlayer.AttachedToEntity as EntityVehicle;
@@ -188,36 +191,66 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0400A6A2 RID: 42658
+		// Token: 0x0600DC65 RID: 56421 RVA: 0x004EC990 File Offset: 0x004EAB90
+		[PublicizedFrom(EAccessModifier.Private)]
+		public void clearRichPresence()
+		{
+			SteamFriends.ClearRichPresence();
+			this.appliedConnectString = null;
+		}
+
+		// Token: 0x0600DC66 RID: 56422 RVA: 0x004EC9A0 File Offset: 0x004EABA0
+		[PublicizedFrom(EAccessModifier.Private)]
+		public void updateConnectRichPresence()
+		{
+			LobbyHost lobbyHost = this.lobbyHost;
+			string text = ((lobbyHost != null) ? lobbyHost.RichPresenceConnectString : null);
+			if (text == this.appliedConnectString)
+			{
+				return;
+			}
+			SteamFriends.SetRichPresence("connect", text);
+			this.appliedConnectString = text;
+		}
+
+		// Token: 0x0400A718 RID: 42776
 		[PublicizedFrom(EAccessModifier.Private)]
 		public EntityPlayerLocal localPlayer;
 
-		// Token: 0x0400A6A3 RID: 42659
+		// Token: 0x0400A719 RID: 42777
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string currentTimeOfDay = "";
 
-		// Token: 0x0400A6A4 RID: 42660
+		// Token: 0x0400A71A RID: 42778
 		[PublicizedFrom(EAccessModifier.Private)]
 		public BiomeDefinition currentBiome;
 
-		// Token: 0x0400A6A5 RID: 42661
+		// Token: 0x0400A71B RID: 42779
 		[PublicizedFrom(EAccessModifier.Private)]
 		public PrefabInstance currentPrefab;
 
-		// Token: 0x0400A6A6 RID: 42662
+		// Token: 0x0400A71C RID: 42780
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool currentIndoors;
 
-		// Token: 0x0400A6A7 RID: 42663
+		// Token: 0x0400A71D RID: 42781
 		[PublicizedFrom(EAccessModifier.Private)]
 		public EntityVehicle currentDriving;
 
-		// Token: 0x0400A6A8 RID: 42664
+		// Token: 0x0400A71E RID: 42782
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Quest currentQuest;
 
-		// Token: 0x0400A6A9 RID: 42665
+		// Token: 0x0400A71F RID: 42783
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool currentBloodmoon;
+
+		// Token: 0x0400A720 RID: 42784
+		[PublicizedFrom(EAccessModifier.Private)]
+		public LobbyHost lobbyHost;
+
+		// Token: 0x0400A721 RID: 42785
+		[PublicizedFrom(EAccessModifier.Private)]
+		public string appliedConnectString;
 	}
 }

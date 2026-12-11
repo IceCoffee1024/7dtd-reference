@@ -1,14 +1,14 @@
 ﻿using System;
 
-// Token: 0x02000900 RID: 2304
+// Token: 0x02000901 RID: 2305
 public class QuestPositionData
 {
-	// Token: 0x0600420C RID: 16908 RVA: 0x0000640C File Offset: 0x0000460C
+	// Token: 0x0600422B RID: 16939 RVA: 0x0000640C File Offset: 0x0000460C
 	public QuestPositionData()
 	{
 	}
 
-	// Token: 0x0600420D RID: 16909 RVA: 0x0019EE0A File Offset: 0x0019D00A
+	// Token: 0x0600422C RID: 16940 RVA: 0x0019F706 File Offset: 0x0019D906
 	public QuestPositionData(int questCode, Quest.PositionDataTypes positionDataType, Vector3i blockPosition)
 	{
 		this.questCode = questCode;
@@ -16,7 +16,7 @@ public class QuestPositionData
 		this.blockPosition = blockPosition;
 	}
 
-	// Token: 0x0600420E RID: 16910 RVA: 0x0019EE27 File Offset: 0x0019D027
+	// Token: 0x0600422D RID: 16941 RVA: 0x0019F723 File Offset: 0x0019D923
 	public static QuestPositionData Read(PooledBinaryReader reader)
 	{
 		return new QuestPositionData
@@ -27,7 +27,7 @@ public class QuestPositionData
 		};
 	}
 
-	// Token: 0x0600420F RID: 16911 RVA: 0x0019EE52 File Offset: 0x0019D052
+	// Token: 0x0600422E RID: 16942 RVA: 0x0019F74E File Offset: 0x0019D94E
 	public void Write(PooledBinaryWriter writer)
 	{
 		writer.Write(this.questCode);
@@ -35,12 +35,12 @@ public class QuestPositionData
 		StreamUtils.Write(writer, this.blockPosition);
 	}
 
-	// Token: 0x040035D0 RID: 13776
+	// Token: 0x040035E2 RID: 13794
 	public int questCode;
 
-	// Token: 0x040035D1 RID: 13777
+	// Token: 0x040035E3 RID: 13795
 	public Quest.PositionDataTypes positionDataType;
 
-	// Token: 0x040035D2 RID: 13778
+	// Token: 0x040035E4 RID: 13796
 	public Vector3i blockPosition;
 }

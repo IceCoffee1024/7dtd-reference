@@ -3,24 +3,24 @@ using System.Globalization;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020004FE RID: 1278
+// Token: 0x020004FD RID: 1277
 [Preserve]
 public class EntityZombieCop : EntityZombie
 {
-	// Token: 0x0600298D RID: 10637 RVA: 0x00106619 File Offset: 0x00104819
+	// Token: 0x0600299E RID: 10654 RVA: 0x00106799 File Offset: 0x00104999
 	public override void Init(int _entityClass, EntityInstanceAssets _assets, EModelInstanceAssets _eModelAssets)
 	{
 		base.Init(_entityClass, _assets, _eModelAssets);
 	}
 
-	// Token: 0x0600298E RID: 10638 RVA: 0x00106624 File Offset: 0x00104824
+	// Token: 0x0600299F RID: 10655 RVA: 0x001067A4 File Offset: 0x001049A4
 	public override void PostInit()
 	{
 		base.PostInit();
 		this.inventory.SetItem(0, base.Hand.BareHandItemValue, 1);
 	}
 
-	// Token: 0x0600298F RID: 10639 RVA: 0x00106644 File Offset: 0x00104844
+	// Token: 0x060029A0 RID: 10656 RVA: 0x001067C4 File Offset: 0x001049C4
 	public override void CopyPropertiesFromEntityClass()
 	{
 		DynamicProperties properties = EntityClass.list[this.entityClass].Properties;
@@ -44,7 +44,7 @@ public class EntityZombieCop : EntityZombie
 		base.CopyPropertiesFromEntityClass();
 	}
 
-	// Token: 0x06002990 RID: 10640 RVA: 0x00106708 File Offset: 0x00104908
+	// Token: 0x060029A1 RID: 10657 RVA: 0x00106888 File Offset: 0x00104A88
 	public override void OnUpdateEntity()
 	{
 		base.OnUpdateEntity();
@@ -105,7 +105,7 @@ public class EntityZombieCop : EntityZombie
 		}
 	}
 
-	// Token: 0x06002991 RID: 10641 RVA: 0x0010691A File Offset: 0x00104B1A
+	// Token: 0x060029A2 RID: 10658 RVA: 0x00106A9A File Offset: 0x00104C9A
 	public override float GetMoveSpeed()
 	{
 		if (this.ticksToExplode != 0)
@@ -115,7 +115,7 @@ public class EntityZombieCop : EntityZombie
 		return base.GetMoveSpeed();
 	}
 
-	// Token: 0x06002992 RID: 10642 RVA: 0x00106930 File Offset: 0x00104B30
+	// Token: 0x060029A3 RID: 10659 RVA: 0x00106AB0 File Offset: 0x00104CB0
 	public override float GetMoveSpeedAggro()
 	{
 		if (this.ticksToExplode != 0)
@@ -129,13 +129,13 @@ public class EntityZombieCop : EntityZombie
 		return base.GetMoveSpeedAggro();
 	}
 
-	// Token: 0x06002993 RID: 10643 RVA: 0x00106955 File Offset: 0x00104B55
+	// Token: 0x060029A4 RID: 10660 RVA: 0x00106AD5 File Offset: 0x00104CD5
 	public override bool IsAttackValid()
 	{
 		return !this.isPrimed && base.IsAttackValid();
 	}
 
-	// Token: 0x06002994 RID: 10644 RVA: 0x00106967 File Offset: 0x00104B67
+	// Token: 0x060029A5 RID: 10661 RVA: 0x00106AE7 File Offset: 0x00104CE7
 	public override void ProcessDamageResponseLocal(DamageResponse _dmResponse)
 	{
 		if (!this.isEntityRemote && !this.isPrimed && (_dmResponse.HitBodyPart & EnumBodyPartHit.Special) > EnumBodyPartHit.None && _dmResponse.Source.canHitSpecialBodyParts)
@@ -145,7 +145,7 @@ public class EntityZombieCop : EntityZombie
 		base.ProcessDamageResponseLocal(_dmResponse);
 	}
 
-	// Token: 0x06002995 RID: 10645 RVA: 0x001069A8 File Offset: 0x00104BA8
+	// Token: 0x060029A6 RID: 10662 RVA: 0x00106B28 File Offset: 0x00104D28
 	public void PrimeDetonator()
 	{
 		Detonator componentInChildren = base.gameObject.GetComponentInChildren<Detonator>(true);
@@ -159,7 +159,7 @@ public class EntityZombieCop : EntityZombie
 		Log.Out("PrimeDetonator found no Detonator component");
 	}
 
-	// Token: 0x06002996 RID: 10646 RVA: 0x001069FC File Offset: 0x00104BFC
+	// Token: 0x060029A7 RID: 10663 RVA: 0x00106B7C File Offset: 0x00104D7C
 	public void HandlePrimingDetonator(float overrideDelay = -1f)
 	{
 		this.PlayOneShot(this.warnSoundName, false, false, false, null, 1f);
@@ -169,52 +169,52 @@ public class EntityZombieCop : EntityZombie
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendPackage(NetPackageManager.GetPackage<NetPackageEntityPrimeDetonator>().Setup(this), false, -1, -1, -1, null, 192, false);
 	}
 
-	// Token: 0x04001FA4 RID: 8100
+	// Token: 0x04001FA9 RID: 8105
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int ticksToStartToExplode;
 
-	// Token: 0x04001FA5 RID: 8101
+	// Token: 0x04001FAA RID: 8106
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int ticksToExplode;
 
-	// Token: 0x04001FA6 RID: 8102
+	// Token: 0x04001FAB RID: 8107
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float explodeDelay = 5f;
 
-	// Token: 0x04001FA7 RID: 8103
+	// Token: 0x04001FAC RID: 8108
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float explodeHealthThreshold = 0.4f;
 
-	// Token: 0x04001FA8 RID: 8104
+	// Token: 0x04001FAD RID: 8109
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool isPrimed;
 
-	// Token: 0x04001FA9 RID: 8105
+	// Token: 0x04001FAE RID: 8110
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public string warnSoundName;
 
-	// Token: 0x04001FAA RID: 8106
+	// Token: 0x04001FAF RID: 8111
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public string tickSoundName;
 
-	// Token: 0x04001FAB RID: 8107
+	// Token: 0x04001FB0 RID: 8112
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float tickSoundDelayStart = 1f;
 
-	// Token: 0x04001FAC RID: 8108
+	// Token: 0x04001FB1 RID: 8113
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float tickSoundDelayScale = 1f;
 
-	// Token: 0x04001FAD RID: 8109
+	// Token: 0x04001FB2 RID: 8114
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float tickSoundDelay;

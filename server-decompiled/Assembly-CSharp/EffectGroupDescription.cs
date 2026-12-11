@@ -2,11 +2,11 @@
 using System.Globalization;
 using System.Xml.Linq;
 
-// Token: 0x020006CB RID: 1739
+// Token: 0x020006CA RID: 1738
 public class EffectGroupDescription
 {
-	// Token: 0x17000584 RID: 1412
-	// (get) Token: 0x06003641 RID: 13889 RVA: 0x0016523E File Offset: 0x0016343E
+	// Token: 0x17000583 RID: 1411
+	// (get) Token: 0x06003658 RID: 13912 RVA: 0x00165816 File Offset: 0x00163A16
 	public string GetDescriptionKey
 	{
 		get
@@ -15,8 +15,8 @@ public class EffectGroupDescription
 		}
 	}
 
-	// Token: 0x17000585 RID: 1413
-	// (get) Token: 0x06003642 RID: 13890 RVA: 0x00165246 File Offset: 0x00163446
+	// Token: 0x17000584 RID: 1412
+	// (get) Token: 0x06003659 RID: 13913 RVA: 0x0016581E File Offset: 0x00163A1E
 	public string Description
 	{
 		get
@@ -29,8 +29,8 @@ public class EffectGroupDescription
 		}
 	}
 
-	// Token: 0x17000586 RID: 1414
-	// (get) Token: 0x06003643 RID: 13891 RVA: 0x0016526A File Offset: 0x0016346A
+	// Token: 0x17000585 RID: 1413
+	// (get) Token: 0x0600365A RID: 13914 RVA: 0x00165842 File Offset: 0x00163A42
 	public string LongDescription
 	{
 		get
@@ -39,7 +39,7 @@ public class EffectGroupDescription
 		}
 	}
 
-	// Token: 0x06003644 RID: 13892 RVA: 0x00165279 File Offset: 0x00163479
+	// Token: 0x0600365B RID: 13915 RVA: 0x00165851 File Offset: 0x00163A51
 	public EffectGroupDescription(int _minLevel, int _maxLevel, string _desc_key, string _description, string _long_desc_key)
 	{
 		this.MinLevel = _minLevel;
@@ -49,7 +49,7 @@ public class EffectGroupDescription
 		this.LongDescriptionKey = _long_desc_key;
 	}
 
-	// Token: 0x06003645 RID: 13893 RVA: 0x001652A8 File Offset: 0x001634A8
+	// Token: 0x0600365C RID: 13916 RVA: 0x00165880 File Offset: 0x00163A80
 	public static EffectGroupDescription ParseDescription(XElement _element)
 	{
 		if (!_element.HasAttribute("level") || (!_element.HasAttribute("desc_key") && !_element.HasAttribute("desc_base")))
@@ -82,20 +82,20 @@ public class EffectGroupDescription
 		return new EffectGroupDescription(num2, num, _element.GetAttribute("desc_key"), _element.GetAttribute("desc_base"), _element.HasAttribute("long_desc_key") ? _element.GetAttribute("long_desc_key") : "");
 	}
 
-	// Token: 0x04002B9E RID: 11166
+	// Token: 0x04002BA8 RID: 11176
 	public readonly int MinLevel;
 
-	// Token: 0x04002B9F RID: 11167
+	// Token: 0x04002BA9 RID: 11177
 	public readonly int MaxLevel;
 
-	// Token: 0x04002BA0 RID: 11168
+	// Token: 0x04002BAA RID: 11178
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly string DescriptionKey;
 
-	// Token: 0x04002BA1 RID: 11169
+	// Token: 0x04002BAB RID: 11179
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly string CustomDescription;
 
-	// Token: 0x04002BA2 RID: 11170
+	// Token: 0x04002BAC RID: 11180
 	public readonly string LongDescriptionKey;
 }

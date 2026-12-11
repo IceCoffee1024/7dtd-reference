@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02001633 RID: 5683
+// Token: 0x02001638 RID: 5688
 public class vp_FPWeaponMeleeAttack : vp_Component
 {
-	// Token: 0x170014DD RID: 5341
-	// (get) Token: 0x0600B19C RID: 45468 RVA: 0x00425268 File Offset: 0x00423468
+	// Token: 0x170014E3 RID: 5347
+	// (get) Token: 0x0600B1D5 RID: 45525 RVA: 0x00427A48 File Offset: 0x00425C48
 	public vp_FPPlayerEventHandler Player
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -20,7 +20,7 @@ public class vp_FPWeaponMeleeAttack : vp_Component
 		}
 	}
 
-	// Token: 0x0600B19D RID: 45469 RVA: 0x004252A0 File Offset: 0x004234A0
+	// Token: 0x0600B1D6 RID: 45526 RVA: 0x00427A80 File Offset: 0x00425C80
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Start()
 	{
@@ -30,7 +30,7 @@ public class vp_FPWeaponMeleeAttack : vp_Component
 		this.m_Weapon = (vp_FPWeapon)base.Transform.GetComponent(typeof(vp_FPWeapon));
 	}
 
-	// Token: 0x0600B19E RID: 45470 RVA: 0x00425313 File Offset: 0x00423513
+	// Token: 0x0600B1D7 RID: 45527 RVA: 0x00427AF3 File Offset: 0x00425CF3
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Update()
 	{
@@ -38,7 +38,7 @@ public class vp_FPWeaponMeleeAttack : vp_Component
 		this.UpdateAttack();
 	}
 
-	// Token: 0x0600B19F RID: 45471 RVA: 0x00425324 File Offset: 0x00423524
+	// Token: 0x0600B1D8 RID: 45528 RVA: 0x00427B04 File Offset: 0x00425D04
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void UpdateAttack()
 	{
@@ -101,7 +101,7 @@ public class vp_FPWeaponMeleeAttack : vp_Component
 		}, this.SwingDelayTimer);
 	}
 
-	// Token: 0x0600B1A0 RID: 45472 RVA: 0x004253E0 File Offset: 0x004235E0
+	// Token: 0x0600B1D9 RID: 45529 RVA: 0x00427BC0 File Offset: 0x00425DC0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PickAttack()
 	{
@@ -115,13 +115,13 @@ public class vp_FPWeaponMeleeAttack : vp_Component
 		base.SetState(this.States[this.m_AttackCurrent].Name, true, false, false);
 	}
 
-	// Token: 0x0600B1A1 RID: 45473 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600B1DA RID: 45530 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Attack()
 	{
 	}
 
-	// Token: 0x0600B1A2 RID: 45474 RVA: 0x00425458 File Offset: 0x00423658
+	// Token: 0x0600B1DB RID: 45531 RVA: 0x00427C38 File Offset: 0x00425E38
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SpawnImpactFX(RaycastHit hit)
 	{
@@ -145,7 +145,7 @@ public class vp_FPWeaponMeleeAttack : vp_Component
 		}
 	}
 
-	// Token: 0x0600B1A3 RID: 45475 RVA: 0x0042554C File Offset: 0x0042374C
+	// Token: 0x0600B1DC RID: 45532 RVA: 0x00427D2C File Offset: 0x00425F2C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ApplyDamage(RaycastHit hit)
 	{
@@ -157,7 +157,7 @@ public class vp_FPWeaponMeleeAttack : vp_Component
 		}
 	}
 
-	// Token: 0x0600B1A4 RID: 45476 RVA: 0x004255D4 File Offset: 0x004237D4
+	// Token: 0x0600B1DD RID: 45533 RVA: 0x00427DB4 File Offset: 0x00425FB4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ApplyRecoil()
 	{
@@ -167,7 +167,7 @@ public class vp_FPWeaponMeleeAttack : vp_Component
 		this.Reset();
 	}
 
-	// Token: 0x0600B1A5 RID: 45477 RVA: 0x00425620 File Offset: 0x00423820
+	// Token: 0x0600B1DE RID: 45534 RVA: 0x00427E00 File Offset: 0x00426000
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Reset()
 	{
@@ -186,133 +186,133 @@ public class vp_FPWeaponMeleeAttack : vp_Component
 		}, this.ResetTimer);
 	}
 
-	// Token: 0x040084E9 RID: 34025
+	// Token: 0x0400850D RID: 34061
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_FPWeapon m_Weapon;
 
-	// Token: 0x040084EA RID: 34026
+	// Token: 0x0400850E RID: 34062
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_FPController m_Controller;
 
-	// Token: 0x040084EB RID: 34027
+	// Token: 0x0400850F RID: 34063
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_FPCamera m_Camera;
 
-	// Token: 0x040084EC RID: 34028
+	// Token: 0x04008510 RID: 34064
 	public string WeaponStatePull = "Pull";
 
-	// Token: 0x040084ED RID: 34029
+	// Token: 0x04008511 RID: 34065
 	public string WeaponStateSwing = "Swing";
 
-	// Token: 0x040084EE RID: 34030
+	// Token: 0x04008512 RID: 34066
 	public float SwingDelay = 0.5f;
 
-	// Token: 0x040084EF RID: 34031
+	// Token: 0x04008513 RID: 34067
 	public float SwingDuration = 0.5f;
 
-	// Token: 0x040084F0 RID: 34032
+	// Token: 0x04008514 RID: 34068
 	public float SwingRate = 1f;
 
-	// Token: 0x040084F1 RID: 34033
+	// Token: 0x04008515 RID: 34069
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public float m_NextAllowedSwingTime;
 
-	// Token: 0x040084F2 RID: 34034
+	// Token: 0x04008516 RID: 34070
 	public int SwingSoftForceFrames = 50;
 
-	// Token: 0x040084F3 RID: 34035
+	// Token: 0x04008517 RID: 34071
 	public Vector3 SwingPositionSoftForce = new Vector3(-0.5f, -0.1f, 0.3f);
 
-	// Token: 0x040084F4 RID: 34036
+	// Token: 0x04008518 RID: 34072
 	public Vector3 SwingRotationSoftForce = new Vector3(50f, -25f, 0f);
 
-	// Token: 0x040084F5 RID: 34037
+	// Token: 0x04008519 RID: 34073
 	public float ImpactTime = 0.11f;
 
-	// Token: 0x040084F6 RID: 34038
+	// Token: 0x0400851A RID: 34074
 	public Vector3 ImpactPositionSpringRecoil = new Vector3(0.01f, 0.03f, -0.05f);
 
-	// Token: 0x040084F7 RID: 34039
+	// Token: 0x0400851B RID: 34075
 	public Vector3 ImpactPositionSpring2Recoil = Vector3.zero;
 
-	// Token: 0x040084F8 RID: 34040
+	// Token: 0x0400851C RID: 34076
 	public Vector3 ImpactRotationSpringRecoil = Vector3.zero;
 
-	// Token: 0x040084F9 RID: 34041
+	// Token: 0x0400851D RID: 34077
 	public Vector3 ImpactRotationSpring2Recoil = new Vector3(0f, 0f, 10f);
 
-	// Token: 0x040084FA RID: 34042
+	// Token: 0x0400851E RID: 34078
 	public string DamageMethodName = "Damage";
 
-	// Token: 0x040084FB RID: 34043
+	// Token: 0x0400851F RID: 34079
 	public float Damage = 5f;
 
-	// Token: 0x040084FC RID: 34044
+	// Token: 0x04008520 RID: 34080
 	public float DamageRadius = 0.3f;
 
-	// Token: 0x040084FD RID: 34045
+	// Token: 0x04008521 RID: 34081
 	public float DamageRange = 2f;
 
-	// Token: 0x040084FE RID: 34046
+	// Token: 0x04008522 RID: 34082
 	public float DamageForce = 1000f;
 
-	// Token: 0x040084FF RID: 34047
+	// Token: 0x04008523 RID: 34083
 	public bool AttackPickRandomState = true;
 
-	// Token: 0x04008500 RID: 34048
+	// Token: 0x04008524 RID: 34084
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public int m_AttackCurrent;
 
-	// Token: 0x04008501 RID: 34049
+	// Token: 0x04008525 RID: 34085
 	public float SparkFactor = 0.1f;
 
-	// Token: 0x04008502 RID: 34050
+	// Token: 0x04008526 RID: 34086
 	public GameObject m_DustPrefab;
 
-	// Token: 0x04008503 RID: 34051
+	// Token: 0x04008527 RID: 34087
 	public GameObject m_SparkPrefab;
 
-	// Token: 0x04008504 RID: 34052
+	// Token: 0x04008528 RID: 34088
 	public GameObject m_DebrisPrefab;
 
-	// Token: 0x04008505 RID: 34053
+	// Token: 0x04008529 RID: 34089
 	public List<global::UnityEngine.Object> SoundSwing = new List<global::UnityEngine.Object>();
 
-	// Token: 0x04008506 RID: 34054
+	// Token: 0x0400852A RID: 34090
 	public List<global::UnityEngine.Object> SoundImpact = new List<global::UnityEngine.Object>();
 
-	// Token: 0x04008507 RID: 34055
+	// Token: 0x0400852B RID: 34091
 	public Vector2 SoundSwingPitch = new Vector2(0.5f, 1.5f);
 
-	// Token: 0x04008508 RID: 34056
+	// Token: 0x0400852C RID: 34092
 	public Vector2 SoundImpactPitch = new Vector2(1f, 1.5f);
 
-	// Token: 0x04008509 RID: 34057
+	// Token: 0x0400852D RID: 34093
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public vp_Timer.Handle SwingDelayTimer = new vp_Timer.Handle();
 
-	// Token: 0x0400850A RID: 34058
+	// Token: 0x0400852E RID: 34094
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public vp_Timer.Handle ImpactTimer = new vp_Timer.Handle();
 
-	// Token: 0x0400850B RID: 34059
+	// Token: 0x0400852F RID: 34095
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public vp_Timer.Handle SwingDurationTimer = new vp_Timer.Handle();
 
-	// Token: 0x0400850C RID: 34060
+	// Token: 0x04008530 RID: 34096
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public vp_Timer.Handle ResetTimer = new vp_Timer.Handle();
 
-	// Token: 0x0400850D RID: 34061
+	// Token: 0x04008531 RID: 34097
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public vp_FPPlayerEventHandler m_Player;

@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02001070 RID: 4208
+// Token: 0x02001072 RID: 4210
 [Preserve]
 public class XUiC_SignWindow : XUiController
 {
-	// Token: 0x06008533 RID: 34099 RVA: 0x0032C90C File Offset: 0x0032AB0C
+	// Token: 0x06008559 RID: 34137 RVA: 0x0032E234 File Offset: 0x0032C434
 	public override void Init()
 	{
 		base.Init();
@@ -29,7 +29,7 @@ public class XUiC_SignWindow : XUiController
 		xuiView.Controller.OnPress += this.closeButton_OnPress;
 	}
 
-	// Token: 0x06008534 RID: 34100 RVA: 0x0032CA3C File Offset: 0x0032AC3C
+	// Token: 0x0600855A RID: 34138 RVA: 0x0032E364 File Offset: 0x0032C564
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TextInput_OnSubmitHandler(XUiController _sender, string _text)
 	{
@@ -49,20 +49,20 @@ public class XUiC_SignWindow : XUiController
 		}
 	}
 
-	// Token: 0x06008535 RID: 34101 RVA: 0x002AC36D File Offset: 0x002AA56D
+	// Token: 0x0600855B RID: 34139 RVA: 0x002AD889 File Offset: 0x002ABA89
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void closeButton_OnPress(XUiController _sender, int _mouseButton)
 	{
 		this.xui.playerUI.windowManager.Close(base.WindowGroup, false);
 	}
 
-	// Token: 0x06008536 RID: 34102 RVA: 0x0032CA93 File Offset: 0x0032AC93
+	// Token: 0x0600855C RID: 34140 RVA: 0x0032E3BB File Offset: 0x0032C5BB
 	public void SetTileEntitySign(ITileEntitySignable _te)
 	{
 		this.SignTileEntity = _te;
 	}
 
-	// Token: 0x06008537 RID: 34103 RVA: 0x0032CA9C File Offset: 0x0032AC9C
+	// Token: 0x0600855D RID: 34141 RVA: 0x0032E3C4 File Offset: 0x0032C5C4
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -92,7 +92,7 @@ public class XUiC_SignWindow : XUiController
 		this.xui.playerUI.CursorController.SetNavigationLockView(base.ViewComponent, null);
 	}
 
-	// Token: 0x06008538 RID: 34104 RVA: 0x0032CB88 File Offset: 0x0032AD88
+	// Token: 0x0600855E RID: 34142 RVA: 0x0032E4B0 File Offset: 0x0032C6B0
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -118,7 +118,7 @@ public class XUiC_SignWindow : XUiController
 		}, true, false, GeneratedTextManager.TextFilteringMode.FilterWithSafeString, GeneratedTextManager.BbCodeSupportMode.NotSupported);
 	}
 
-	// Token: 0x06008539 RID: 34105 RVA: 0x0032CCD8 File Offset: 0x0032AED8
+	// Token: 0x0600855F RID: 34143 RVA: 0x0032E600 File Offset: 0x0032C800
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void FinishClosing()
 	{
@@ -126,23 +126,23 @@ public class XUiC_SignWindow : XUiController
 		LockManager.Instance.UnlockRequestLocal();
 	}
 
-	// Token: 0x040062D3 RID: 25299
+	// Token: 0x040062E8 RID: 25320
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ITileEntitySignable SignTileEntity;
 
-	// Token: 0x040062D4 RID: 25300
+	// Token: 0x040062E9 RID: 25321
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool separateLineMode;
 
-	// Token: 0x040062D5 RID: 25301
+	// Token: 0x040062EA RID: 25322
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput textInput1;
 
-	// Token: 0x040062D6 RID: 25302
+	// Token: 0x040062EB RID: 25323
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput textInput2;
 
-	// Token: 0x040062D7 RID: 25303
+	// Token: 0x040062EC RID: 25324
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput textInput3;
 }

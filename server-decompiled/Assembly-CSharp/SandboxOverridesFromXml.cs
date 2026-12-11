@@ -4,10 +4,10 @@ using System.Collections.Generic;
 using System.Xml.Linq;
 using SandboxOptions;
 
-// Token: 0x02000D45 RID: 3397
+// Token: 0x02000D46 RID: 3398
 public class SandboxOverridesFromXml
 {
-	// Token: 0x060066CF RID: 26319 RVA: 0x0028C0D4 File Offset: 0x0028A2D4
+	// Token: 0x060066F0 RID: 26352 RVA: 0x0028D464 File Offset: 0x0028B664
 	public static IEnumerator CreateOverrides(XmlFile xmlFile)
 	{
 		XElement root = xmlFile.XmlDoc.Root;
@@ -48,7 +48,7 @@ public class SandboxOverridesFromXml
 		yield break;
 	}
 
-	// Token: 0x060066D0 RID: 26320 RVA: 0x0028C0E3 File Offset: 0x0028A2E3
+	// Token: 0x060066F1 RID: 26353 RVA: 0x0028D473 File Offset: 0x0028B673
 	public static void Reload(XmlFile xmlFile)
 	{
 		ThreadManager.RunCoroutineSync(SandboxOverridesFromXml.CreateOverrides(xmlFile));

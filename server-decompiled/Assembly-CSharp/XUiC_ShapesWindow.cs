@@ -4,13 +4,13 @@ using GUI_2;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02001047 RID: 4167
+// Token: 0x02001049 RID: 4169
 [Preserve]
 public class XUiC_ShapesWindow : XUiController
 {
-	// Token: 0x17000F73 RID: 3955
-	// (get) Token: 0x06008322 RID: 33570 RVA: 0x0031E706 File Offset: 0x0031C906
-	// (set) Token: 0x06008323 RID: 33571 RVA: 0x0031E70E File Offset: 0x0031C90E
+	// Token: 0x17000F76 RID: 3958
+	// (get) Token: 0x06008348 RID: 33608 RVA: 0x0032002E File Offset: 0x0031E22E
+	// (set) Token: 0x06008349 RID: 33609 RVA: 0x00320036 File Offset: 0x0031E236
 	public int Page
 	{
 		get
@@ -33,7 +33,7 @@ public class XUiC_ShapesWindow : XUiController
 		}
 	}
 
-	// Token: 0x06008324 RID: 33572 RVA: 0x0031E748 File Offset: 0x0031C948
+	// Token: 0x0600834A RID: 33610 RVA: 0x00320070 File Offset: 0x0031E270
 	public override void Init()
 	{
 		base.Init();
@@ -84,7 +84,7 @@ public class XUiC_ShapesWindow : XUiController
 		}
 	}
 
-	// Token: 0x06008325 RID: 33573 RVA: 0x0031E91E File Offset: 0x0031CB1E
+	// Token: 0x0600834B RID: 33611 RVA: 0x00320246 File Offset: 0x0031E446
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleFavoritesChanged(XUiController _sender, int _mouseButton)
 	{
@@ -93,7 +93,7 @@ public class XUiC_ShapesWindow : XUiController
 		this.UpdateAll();
 	}
 
-	// Token: 0x06008326 RID: 33574 RVA: 0x0031E946 File Offset: 0x0031CB46
+	// Token: 0x0600834C RID: 33612 RVA: 0x0032026E File Offset: 0x0031E46E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleOnChangedHandler(XUiController _sender, string _text, bool _changeFromCode)
 	{
@@ -101,7 +101,7 @@ public class XUiC_ShapesWindow : XUiController
 		this.UpdateShapesList();
 	}
 
-	// Token: 0x06008327 RID: 33575 RVA: 0x0031E955 File Offset: 0x0031CB55
+	// Token: 0x0600834D RID: 33613 RVA: 0x0032027D File Offset: 0x0031E47D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleOnScroll(XUiController _sender, float _delta)
 	{
@@ -127,7 +127,7 @@ public class XUiC_ShapesWindow : XUiController
 		}
 	}
 
-	// Token: 0x06008328 RID: 33576 RVA: 0x0031E984 File Offset: 0x0031CB84
+	// Token: 0x0600834E RID: 33614 RVA: 0x003202AC File Offset: 0x0031E4AC
 	public void UpgradeDowngradeShapes(BlockValue _targetBv)
 	{
 		string blockName = _targetBv.Block.GetBlockName();
@@ -138,14 +138,14 @@ public class XUiC_ShapesWindow : XUiController
 		this.UpdateAll();
 	}
 
-	// Token: 0x06008329 RID: 33577 RVA: 0x0031E9DC File Offset: 0x0031CBDC
+	// Token: 0x0600834F RID: 33615 RVA: 0x00320304 File Offset: 0x0031E504
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateAltList()
 	{
 		this.altBlocks = this.ItemValue.ToBlockValue(false).Block.GetAltBlocks();
 	}
 
-	// Token: 0x0600832A RID: 33578 RVA: 0x0031EA08 File Offset: 0x0031CC08
+	// Token: 0x06008350 RID: 33616 RVA: 0x00320330 File Offset: 0x0031E530
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateCategories()
 	{
@@ -175,7 +175,7 @@ public class XUiC_ShapesWindow : XUiController
 		}
 	}
 
-	// Token: 0x0600832B RID: 33579 RVA: 0x0031EAE0 File Offset: 0x0031CCE0
+	// Token: 0x06008351 RID: 33617 RVA: 0x00320408 File Offset: 0x0031E608
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateShapesList()
 	{
@@ -223,7 +223,7 @@ public class XUiC_ShapesWindow : XUiController
 		this.resultCount.Text = string.Format(this.lblTotal, this.currentItems.Count.ToString());
 	}
 
-	// Token: 0x0600832C RID: 33580 RVA: 0x0031ECDD File Offset: 0x0031CEDD
+	// Token: 0x06008352 RID: 33618 RVA: 0x00320605 File Offset: 0x0031E805
 	public void UpdateAll()
 	{
 		this.updateAltList();
@@ -232,13 +232,13 @@ public class XUiC_ShapesWindow : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x0600832D RID: 33581 RVA: 0x0031ECF8 File Offset: 0x0031CEF8
+	// Token: 0x06008353 RID: 33619 RVA: 0x00320620 File Offset: 0x0031E820
 	public void RefreshItemStack()
 	{
 		XUiC_ItemStack stackController = this.StackController;
 	}
 
-	// Token: 0x0600832E RID: 33582 RVA: 0x0031ED04 File Offset: 0x0031CF04
+	// Token: 0x06008354 RID: 33620 RVA: 0x0032062C File Offset: 0x0031E82C
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -262,7 +262,7 @@ public class XUiC_ShapesWindow : XUiController
 		this.UpdateAll();
 	}
 
-	// Token: 0x0600832F RID: 33583 RVA: 0x0031EE50 File Offset: 0x0031D050
+	// Token: 0x06008355 RID: 33621 RVA: 0x00320778 File Offset: 0x0031E978
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -284,14 +284,14 @@ public class XUiC_ShapesWindow : XUiController
 		}
 	}
 
-	// Token: 0x06008330 RID: 33584 RVA: 0x0031EF54 File Offset: 0x0031D154
+	// Token: 0x06008356 RID: 33622 RVA: 0x0032087C File Offset: 0x0031EA7C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CategoryList_CategoryChanged(XUiC_CategoryEntry _categoryEntry)
 	{
 		this.UpdateShapesList();
 	}
 
-	// Token: 0x06008331 RID: 33585 RVA: 0x0031EF5C File Offset: 0x0031D15C
+	// Token: 0x06008357 RID: 33623 RVA: 0x00320884 File Offset: 0x0031EA84
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -302,7 +302,7 @@ public class XUiC_ShapesWindow : XUiController
 		}
 	}
 
-	// Token: 0x06008332 RID: 33586 RVA: 0x0031EF8C File Offset: 0x0031D18C
+	// Token: 0x06008358 RID: 33624 RVA: 0x003208B4 File Offset: 0x0031EAB4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -321,81 +321,81 @@ public class XUiC_ShapesWindow : XUiController
 		return base.GetBindingValueInternal(ref _value, _bindingName);
 	}
 
-	// Token: 0x04006146 RID: 24902
+	// Token: 0x0400615B RID: 24923
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label resultCount;
 
-	// Token: 0x04006147 RID: 24903
+	// Token: 0x0400615C RID: 24924
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ShapeStackGrid shapeGrid;
 
-	// Token: 0x04006148 RID: 24904
+	// Token: 0x0400615D RID: 24925
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int page;
 
-	// Token: 0x04006149 RID: 24905
+	// Token: 0x0400615E RID: 24926
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int length;
 
-	// Token: 0x0400614A RID: 24906
+	// Token: 0x0400615F RID: 24927
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool showFavorites;
 
-	// Token: 0x0400614B RID: 24907
+	// Token: 0x04006160 RID: 24928
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Button favoritesBtn;
 
-	// Token: 0x0400614C RID: 24908
+	// Token: 0x04006161 RID: 24929
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput txtInput;
 
-	// Token: 0x0400614D RID: 24909
+	// Token: 0x04006162 RID: 24930
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiC_CategoryList categoryList;
 
-	// Token: 0x0400614E RID: 24910
+	// Token: 0x04006163 RID: 24931
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_Paging pager;
 
-	// Token: 0x0400614F RID: 24911
+	// Token: 0x04006164 RID: 24932
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController paintbrushButton;
 
-	// Token: 0x04006150 RID: 24912
+	// Token: 0x04006165 RID: 24933
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController paintrollerButton;
 
-	// Token: 0x04006151 RID: 24913
+	// Token: 0x04006166 RID: 24934
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string lblPaintEyeDropper;
 
-	// Token: 0x04006152 RID: 24914
+	// Token: 0x04006167 RID: 24935
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string lblCopyBlock;
 
-	// Token: 0x04006153 RID: 24915
+	// Token: 0x04006168 RID: 24936
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string lblTotal;
 
-	// Token: 0x04006154 RID: 24916
+	// Token: 0x04006169 RID: 24937
 	public ItemValue ItemValue = ItemValue.None;
 
-	// Token: 0x04006155 RID: 24917
+	// Token: 0x0400616A RID: 24938
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Block[] altBlocks;
 
-	// Token: 0x04006156 RID: 24918
+	// Token: 0x0400616B RID: 24939
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<ShapesFromXml.ShapeCategory> shapeCategories = new List<ShapesFromXml.ShapeCategory>();
 
-	// Token: 0x04006157 RID: 24919
+	// Token: 0x0400616C RID: 24940
 	public XUiC_ItemStack StackController;
 
-	// Token: 0x04006158 RID: 24920
+	// Token: 0x0400616D RID: 24941
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<XUiC_ShapeStackGrid.ShapeData> currentItems = new List<XUiC_ShapeStackGrid.ShapeData>();
 
-	// Token: 0x04006159 RID: 24921
+	// Token: 0x0400616E RID: 24942
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool openedBefore;
 }

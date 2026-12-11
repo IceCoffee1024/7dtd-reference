@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F4F RID: 3919
+// Token: 0x02000F51 RID: 3921
 [Preserve]
 public class XUiC_EnteringArea : XUiController
 {
-	// Token: 0x06007A49 RID: 31305 RVA: 0x002E4224 File Offset: 0x002E2424
+	// Token: 0x06007A6E RID: 31342 RVA: 0x002E5918 File Offset: 0x002E3B18
 	public override void Init()
 	{
 		base.Init();
@@ -21,7 +21,7 @@ public class XUiC_EnteringArea : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007A4A RID: 31306 RVA: 0x002E4278 File Offset: 0x002E2478
+	// Token: 0x06007A6F RID: 31343 RVA: 0x002E596C File Offset: 0x002E3B6C
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -133,7 +133,7 @@ public class XUiC_EnteringArea : XUiController
 		}
 	}
 
-	// Token: 0x06007A4B RID: 31307 RVA: 0x002E45A4 File Offset: 0x002E27A4
+	// Token: 0x06007A70 RID: 31344 RVA: 0x002E5C98 File Offset: 0x002E3E98
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CalcBiomeDifficulty()
 	{
@@ -142,7 +142,7 @@ public class XUiC_EnteringArea : XUiController
 		this.showBiomeHalf = num - (float)this.biomeDiff == 0.5f;
 	}
 
-	// Token: 0x06007A4C RID: 31308 RVA: 0x002E45F0 File Offset: 0x002E27F0
+	// Token: 0x06007A71 RID: 31345 RVA: 0x002E5CE4 File Offset: 0x002E3EE4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void FadeUpdate()
 	{
@@ -175,14 +175,14 @@ public class XUiC_EnteringArea : XUiController
 		}
 	}
 
-	// Token: 0x06007A4D RID: 31309 RVA: 0x002E46EF File Offset: 0x002E28EF
+	// Token: 0x06007A72 RID: 31346 RVA: 0x002E5DE3 File Offset: 0x002E3FE3
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.ignoreFirst = true;
 	}
 
-	// Token: 0x06007A4E RID: 31310 RVA: 0x002E4700 File Offset: 0x002E2900
+	// Token: 0x06007A73 RID: 31347 RVA: 0x002E5DF4 File Offset: 0x002E3FF4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -370,7 +370,7 @@ public class XUiC_EnteringArea : XUiController
 		return base.GetBindingValueInternal(ref _value, _bindingName);
 	}
 
-	// Token: 0x06007A4F RID: 31311 RVA: 0x002E4BF0 File Offset: 0x002E2DF0
+	// Token: 0x06007A74 RID: 31348 RVA: 0x002E62E4 File Offset: 0x002E44E4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string GetNumberedColor(int _number)
 	{
@@ -385,7 +385,7 @@ public class XUiC_EnteringArea : XUiController
 		return this.inactiveColorFormatter.Format(this.inactiveColor);
 	}
 
-	// Token: 0x06007A50 RID: 31312 RVA: 0x002E4C5C File Offset: 0x002E2E5C
+	// Token: 0x06007A75 RID: 31349 RVA: 0x002E6350 File Offset: 0x002E4550
 	public override bool ParseAttribute(string name, string value)
 	{
 		bool flag = base.ParseAttribute(name, value);
@@ -408,94 +408,94 @@ public class XUiC_EnteringArea : XUiController
 		return flag;
 	}
 
-	// Token: 0x04005AA3 RID: 23203
+	// Token: 0x04005AB8 RID: 23224
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<XUiV_Label> labels = new List<XUiV_Label>();
 
-	// Token: 0x04005AA4 RID: 23204
+	// Token: 0x04005AB9 RID: 23225
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite bgSprite;
 
-	// Token: 0x04005AA5 RID: 23205
+	// Token: 0x04005ABA RID: 23226
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<XUiV_Sprite> sprites = new List<XUiV_Sprite>();
 
-	// Token: 0x04005AA6 RID: 23206
+	// Token: 0x04005ABB RID: 23227
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float fadePercent = 0.0001f;
 
-	// Token: 0x04005AA7 RID: 23207
+	// Token: 0x04005ABC RID: 23228
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float fadePercentTarget;
 
-	// Token: 0x04005AA8 RID: 23208
+	// Token: 0x04005ABD RID: 23229
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float showTime;
 
-	// Token: 0x04005AA9 RID: 23209
+	// Token: 0x04005ABE RID: 23230
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Prefab lastPrefab;
 
-	// Token: 0x04005AAA RID: 23210
+	// Token: 0x04005ABF RID: 23231
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Prefab prefab;
 
-	// Token: 0x04005AAB RID: 23211
+	// Token: 0x04005AC0 RID: 23232
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BiomeDefinition lastBiome;
 
-	// Token: 0x04005AAC RID: 23212
+	// Token: 0x04005AC1 RID: 23233
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BiomeDefinition biome;
 
-	// Token: 0x04005AAD RID: 23213
+	// Token: 0x04005AC2 RID: 23234
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string message;
 
-	// Token: 0x04005AAE RID: 23214
+	// Token: 0x04005AC3 RID: 23235
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool ignoreFirst;
 
-	// Token: 0x04005AAF RID: 23215
+	// Token: 0x04005AC4 RID: 23236
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityPlayerLocal LocalPlayer;
 
-	// Token: 0x04005AB0 RID: 23216
+	// Token: 0x04005AC5 RID: 23237
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int prefabDiff;
 
-	// Token: 0x04005AB1 RID: 23217
+	// Token: 0x04005AC6 RID: 23238
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int biomeDiff;
 
-	// Token: 0x04005AB2 RID: 23218
+	// Token: 0x04005AC7 RID: 23239
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool showBiomeHalf;
 
-	// Token: 0x04005AB3 RID: 23219
+	// Token: 0x04005AC8 RID: 23240
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color difficultyActiveColor = Color.red;
 
-	// Token: 0x04005AB4 RID: 23220
+	// Token: 0x04005AC9 RID: 23241
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color biomeActiveColor = new Color(1f, 0.5f, 0f);
 
-	// Token: 0x04005AB5 RID: 23221
+	// Token: 0x04005ACA RID: 23242
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color inactiveColor = Color.grey;
 
-	// Token: 0x04005AB6 RID: 23222
+	// Token: 0x04005ACB RID: 23243
 	[PublicizedFrom(EAccessModifier.Private)]
 	public FastTags<TagGroup.Poi> prefabIgnoreTags = FastTags<TagGroup.Poi>.Parse("part,streettile,navonly,hideui");
 
-	// Token: 0x04005AB7 RID: 23223
+	// Token: 0x04005ACC RID: 23244
 	public static XUiC_Location.ShowLocationInfoTypes ShowLocation = XUiC_Location.ShowLocationInfoTypes.Yes;
 
-	// Token: 0x04005AB8 RID: 23224
+	// Token: 0x04005ACD RID: 23245
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor activeColorFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x04005AB9 RID: 23225
+	// Token: 0x04005ACE RID: 23246
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor inactiveColorFormatter = new CachedStringFormatterXuiRgbaColor();
 }

@@ -3,12 +3,12 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020007AF RID: 1967
+// Token: 0x020007B0 RID: 1968
 [Preserve]
 public class NetPackageAnimateBlock : NetPackage
 {
-	// Token: 0x17000629 RID: 1577
-	// (get) Token: 0x06003A86 RID: 14982 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x17000628 RID: 1576
+	// (get) Token: 0x06003AA5 RID: 15013 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -17,7 +17,7 @@ public class NetPackageAnimateBlock : NetPackage
 		}
 	}
 
-	// Token: 0x06003A87 RID: 14983 RVA: 0x0017CC34 File Offset: 0x0017AE34
+	// Token: 0x06003AA6 RID: 15014 RVA: 0x0017D4E0 File Offset: 0x0017B6E0
 	public NetPackageAnimateBlock Setup(Vector3i _blockPosition, string _animParamater, int _animationInteger = 0)
 	{
 		this.blockPosition = _blockPosition;
@@ -27,7 +27,7 @@ public class NetPackageAnimateBlock : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003A88 RID: 14984 RVA: 0x0017CC53 File Offset: 0x0017AE53
+	// Token: 0x06003AA7 RID: 15015 RVA: 0x0017D4FF File Offset: 0x0017B6FF
 	public NetPackageAnimateBlock Setup(Vector3i _blockPosition, string _animParamater, bool _animationBool = false)
 	{
 		this.blockPosition = _blockPosition;
@@ -37,7 +37,7 @@ public class NetPackageAnimateBlock : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003A89 RID: 14985 RVA: 0x0017CC72 File Offset: 0x0017AE72
+	// Token: 0x06003AA8 RID: 15016 RVA: 0x0017D51E File Offset: 0x0017B71E
 	public NetPackageAnimateBlock Setup(Vector3i _blockPosition, string _animParamater)
 	{
 		this.blockPosition = _blockPosition;
@@ -46,7 +46,7 @@ public class NetPackageAnimateBlock : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003A8A RID: 14986 RVA: 0x0017CC8A File Offset: 0x0017AE8A
+	// Token: 0x06003AA9 RID: 15017 RVA: 0x0017D536 File Offset: 0x0017B736
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.blockPosition = StreamUtils.ReadVector3i(_reader);
@@ -56,7 +56,7 @@ public class NetPackageAnimateBlock : NetPackage
 		this.animationBool = _reader.ReadBoolean();
 	}
 
-	// Token: 0x06003A8B RID: 14987 RVA: 0x0017CCC8 File Offset: 0x0017AEC8
+	// Token: 0x06003AAA RID: 15018 RVA: 0x0017D574 File Offset: 0x0017B774
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -67,7 +67,7 @@ public class NetPackageAnimateBlock : NetPackage
 		_writer.Write(this.animationBool);
 	}
 
-	// Token: 0x06003A8C RID: 14988 RVA: 0x0017CD18 File Offset: 0x0017AF18
+	// Token: 0x06003AAB RID: 15019 RVA: 0x0017D5C4 File Offset: 0x0017B7C4
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -89,7 +89,7 @@ public class NetPackageAnimateBlock : NetPackage
 		}
 	}
 
-	// Token: 0x06003A8D RID: 14989 RVA: 0x0017CD79 File Offset: 0x0017AF79
+	// Token: 0x06003AAC RID: 15020 RVA: 0x0017D625 File Offset: 0x0017B825
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator WaitForBEDTransform(BlockEntityData bed)
 	{
@@ -111,7 +111,7 @@ public class NetPackageAnimateBlock : NetPackage
 		yield break;
 	}
 
-	// Token: 0x06003A8E RID: 14990 RVA: 0x0017CD90 File Offset: 0x0017AF90
+	// Token: 0x06003AAD RID: 15021 RVA: 0x0017D63C File Offset: 0x0017B83C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void AnimateBlock(BlockEntityData bed)
 	{
@@ -138,27 +138,27 @@ public class NetPackageAnimateBlock : NetPackage
 		}
 	}
 
-	// Token: 0x04002FD2 RID: 12242
+	// Token: 0x04002FE4 RID: 12260
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Vector3i blockPosition;
 
-	// Token: 0x04002FD3 RID: 12243
+	// Token: 0x04002FE5 RID: 12261
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string animParamater;
 
-	// Token: 0x04002FD4 RID: 12244
+	// Token: 0x04002FE6 RID: 12262
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int animType;
 
-	// Token: 0x04002FD5 RID: 12245
+	// Token: 0x04002FE7 RID: 12263
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int animationInteger;
 
-	// Token: 0x04002FD6 RID: 12246
+	// Token: 0x04002FE8 RID: 12264
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool animationBool;
 
-	// Token: 0x04002FD7 RID: 12247
+	// Token: 0x04002FE9 RID: 12265
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string animationTrigger;
 }

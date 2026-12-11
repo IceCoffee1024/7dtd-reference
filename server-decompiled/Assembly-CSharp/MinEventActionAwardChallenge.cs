@@ -3,11 +3,11 @@ using System.Globalization;
 using System.Xml.Linq;
 using UnityEngine.Scripting;
 
-// Token: 0x020006F1 RID: 1777
+// Token: 0x020006F0 RID: 1776
 [Preserve]
 public class MinEventActionAwardChallenge : MinEventActionTargetedBase
 {
-	// Token: 0x060036BE RID: 14014 RVA: 0x001692BC File Offset: 0x001674BC
+	// Token: 0x060036D6 RID: 14038 RVA: 0x00169860 File Offset: 0x00167A60
 	public override void Execute(MinEventParams _params)
 	{
 		if (this.targets == null)
@@ -24,13 +24,13 @@ public class MinEventActionAwardChallenge : MinEventActionTargetedBase
 		}
 	}
 
-	// Token: 0x060036BF RID: 14015 RVA: 0x0016932F File Offset: 0x0016752F
+	// Token: 0x060036D7 RID: 14039 RVA: 0x001698D3 File Offset: 0x00167AD3
 	public override bool CanExecute(MinEventTypes _eventType, MinEventParams _params)
 	{
 		return base.CanExecute(_eventType, _params) && (this.cvarRef || this.challengeAwardCount > 0);
 	}
 
-	// Token: 0x060036C0 RID: 14016 RVA: 0x00169350 File Offset: 0x00167550
+	// Token: 0x060036D8 RID: 14040 RVA: 0x001698F4 File Offset: 0x00167AF4
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -57,19 +57,19 @@ public class MinEventActionAwardChallenge : MinEventActionTargetedBase
 		return flag;
 	}
 
-	// Token: 0x04002C09 RID: 11273
+	// Token: 0x04002C14 RID: 11284
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string challengeStat;
 
-	// Token: 0x04002C0A RID: 11274
+	// Token: 0x04002C15 RID: 11285
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int challengeAwardCount = 1;
 
-	// Token: 0x04002C0B RID: 11275
+	// Token: 0x04002C16 RID: 11286
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool cvarRef;
 
-	// Token: 0x04002C0C RID: 11276
+	// Token: 0x04002C17 RID: 11287
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string refCvarName;
 }

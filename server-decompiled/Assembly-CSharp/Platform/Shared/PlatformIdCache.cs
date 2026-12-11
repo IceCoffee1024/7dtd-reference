@@ -3,11 +3,11 @@ using System.IO;
 
 namespace Platform.Shared
 {
-	// Token: 0x02001D10 RID: 7440
+	// Token: 0x02001D24 RID: 7460
 	public static class PlatformIdCache
 	{
-		// Token: 0x17001BFC RID: 7164
-		// (get) Token: 0x0600DC58 RID: 56408 RVA: 0x004EA231 File Offset: 0x004E8431
+		// Token: 0x17001C15 RID: 7189
+		// (get) Token: 0x0600DCDE RID: 56542 RVA: 0x004EDD51 File Offset: 0x004EBF51
 		public static string IdFilePath
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -17,7 +17,7 @@ namespace Platform.Shared
 			}
 		}
 
-		// Token: 0x0600DC59 RID: 56409 RVA: 0x004EA244 File Offset: 0x004E8444
+		// Token: 0x0600DCDF RID: 56543 RVA: 0x004EDD64 File Offset: 0x004EBF64
 		public static bool TryGetCachedId<T>(out T _platformUserIdentifier) where T : PlatformUserIdentifierAbs
 		{
 			string idFilePath = PlatformIdCache.IdFilePath;
@@ -51,7 +51,7 @@ namespace Platform.Shared
 			return false;
 		}
 
-		// Token: 0x0600DC5A RID: 56410 RVA: 0x004EA328 File Offset: 0x004E8528
+		// Token: 0x0600DCE0 RID: 56544 RVA: 0x004EDE48 File Offset: 0x004EC048
 		public static void SetCachedId(PlatformUserIdentifierAbs _platformUserIdentifier)
 		{
 			using (Stream stream = SdFile.OpenWrite(PlatformIdCache.IdFilePath))
@@ -63,7 +63,7 @@ namespace Platform.Shared
 			}
 		}
 
-		// Token: 0x0400A6DD RID: 42717
+		// Token: 0x0400A759 RID: 42841
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string idCacheFile = "PlatformIdCache.txt";
 	}

@@ -2,16 +2,16 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020010F4 RID: 4340
+// Token: 0x020010F6 RID: 4342
 [Preserve]
 public class XUiC_WorkstationMaterialInputWindow : XUiController
 {
 	// Token: 0x140000E0 RID: 224
-	// (add) Token: 0x060089CB RID: 35275 RVA: 0x0034AB70 File Offset: 0x00348D70
-	// (remove) Token: 0x060089CC RID: 35276 RVA: 0x0034ABA8 File Offset: 0x00348DA8
+	// (add) Token: 0x060089F1 RID: 35313 RVA: 0x0034C4B0 File Offset: 0x0034A6B0
+	// (remove) Token: 0x060089F2 RID: 35314 RVA: 0x0034C4E8 File Offset: 0x0034A6E8
 	public event XuiEvent_WorkstationItemsChanged OnWorkstationMaterialWeightsChanged;
 
-	// Token: 0x060089CD RID: 35277 RVA: 0x0034ABE0 File Offset: 0x00348DE0
+	// Token: 0x060089F3 RID: 35315 RVA: 0x0034C520 File Offset: 0x0034A720
 	public override void Init()
 	{
 		base.Init();
@@ -28,7 +28,7 @@ public class XUiC_WorkstationMaterialInputWindow : XUiController
 		}
 	}
 
-	// Token: 0x060089CE RID: 35278 RVA: 0x0034AC5C File Offset: 0x00348E5C
+	// Token: 0x060089F4 RID: 35316 RVA: 0x0034C59C File Offset: 0x0034A79C
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -49,7 +49,7 @@ public class XUiC_WorkstationMaterialInputWindow : XUiController
 		}
 	}
 
-	// Token: 0x060089CF RID: 35279 RVA: 0x0034AD22 File Offset: 0x00348F22
+	// Token: 0x060089F5 RID: 35317 RVA: 0x0034C662 File Offset: 0x0034A862
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onForgeValuesChanged()
 	{
@@ -59,7 +59,7 @@ public class XUiC_WorkstationMaterialInputWindow : XUiController
 		}
 	}
 
-	// Token: 0x060089D0 RID: 35280 RVA: 0x0034AD38 File Offset: 0x00348F38
+	// Token: 0x060089F6 RID: 35318 RVA: 0x0034C678 File Offset: 0x0034A878
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -70,7 +70,7 @@ public class XUiC_WorkstationMaterialInputWindow : XUiController
 		}
 	}
 
-	// Token: 0x060089D1 RID: 35281 RVA: 0x0034AD74 File Offset: 0x00348F74
+	// Token: 0x060089F7 RID: 35319 RVA: 0x0034C6B4 File Offset: 0x0034A8B4
 	public override void Update(float _dt)
 	{
 		if (!this.windowGroup.isShowing)
@@ -89,7 +89,7 @@ public class XUiC_WorkstationMaterialInputWindow : XUiController
 		base.Update(_dt);
 	}
 
-	// Token: 0x060089D2 RID: 35282 RVA: 0x0034AE0C File Offset: 0x0034900C
+	// Token: 0x060089F8 RID: 35320 RVA: 0x0034C74C File Offset: 0x0034A94C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RecipeList_RecipeChanged(Recipe _recipe, XUiC_RecipeEntry recipeEntry)
 	{
@@ -99,7 +99,7 @@ public class XUiC_WorkstationMaterialInputWindow : XUiController
 		}
 	}
 
-	// Token: 0x060089D3 RID: 35283 RVA: 0x0034AE1C File Offset: 0x0034901C
+	// Token: 0x060089F9 RID: 35321 RVA: 0x0034C75C File Offset: 0x0034A95C
 	public bool HasRequirement(Recipe recipe)
 	{
 		if (this.weights == null)
@@ -149,7 +149,7 @@ public class XUiC_WorkstationMaterialInputWindow : XUiController
 		return true;
 	}
 
-	// Token: 0x060089D4 RID: 35284 RVA: 0x0034AFC0 File Offset: 0x003491C0
+	// Token: 0x060089FA RID: 35322 RVA: 0x0034C900 File Offset: 0x0034AB00
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ResetWeightColors()
 	{
@@ -159,7 +159,7 @@ public class XUiC_WorkstationMaterialInputWindow : XUiController
 		}
 	}
 
-	// Token: 0x060089D5 RID: 35285 RVA: 0x0034B000 File Offset: 0x00349200
+	// Token: 0x060089FB RID: 35323 RVA: 0x0034C940 File Offset: 0x0034AB40
 	public void SetMaterialWeights(ItemStack[] stackList)
 	{
 		for (int i = 3; i < stackList.Length; i++)
@@ -172,7 +172,7 @@ public class XUiC_WorkstationMaterialInputWindow : XUiController
 		this.onForgeValuesChanged();
 	}
 
-	// Token: 0x060089D6 RID: 35286 RVA: 0x0034B040 File Offset: 0x00349240
+	// Token: 0x060089FC RID: 35324 RVA: 0x0034C980 File Offset: 0x0034AB80
 	public override bool ParseAttribute(string name, string value)
 	{
 		bool flag = base.ParseAttribute(name, value);
@@ -206,52 +206,52 @@ public class XUiC_WorkstationMaterialInputWindow : XUiController
 		return true;
 	}
 
-	// Token: 0x060089D7 RID: 35287 RVA: 0x0034B0F8 File Offset: 0x003492F8
+	// Token: 0x060089FD RID: 35325 RVA: 0x0034CA38 File Offset: 0x0034AC38
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float calculateWeightOunces(int materialIndex)
 	{
 		return (float)this.weights[materialIndex];
 	}
 
-	// Token: 0x060089D8 RID: 35288 RVA: 0x0034B103 File Offset: 0x00349303
+	// Token: 0x060089FE RID: 35326 RVA: 0x0034CA43 File Offset: 0x0034AC43
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float calculateWeightPounds(int materialIndex)
 	{
 		return this.calculateWeightOunces(materialIndex) / 16f;
 	}
 
-	// Token: 0x04006683 RID: 26243
+	// Token: 0x04006698 RID: 26264
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float OUNCES_IN_POUND = 16f;
 
-	// Token: 0x04006684 RID: 26244
+	// Token: 0x04006699 RID: 26265
 	public string[] MaterialNames;
 
-	// Token: 0x04006685 RID: 26245
+	// Token: 0x0400669A RID: 26266
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int[] weights;
 
-	// Token: 0x04006686 RID: 26246
+	// Token: 0x0400669B RID: 26267
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController[] materialTitles;
 
-	// Token: 0x04006687 RID: 26247
+	// Token: 0x0400669C RID: 26268
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController[] materialWeights;
 
-	// Token: 0x04006688 RID: 26248
+	// Token: 0x0400669D RID: 26269
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_WorkstationMaterialInputGrid inputGrid;
 
-	// Token: 0x0400668A RID: 26250
+	// Token: 0x0400669F RID: 26271
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color baseTextColor;
 
-	// Token: 0x0400668B RID: 26251
+	// Token: 0x040066A0 RID: 26272
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color validColor = Color.green;
 
-	// Token: 0x0400668C RID: 26252
+	// Token: 0x040066A1 RID: 26273
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color invalidColor = Color.red;
 }

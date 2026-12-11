@@ -2,10 +2,10 @@
 using mumblelib;
 using UnityEngine;
 
-// Token: 0x0200147F RID: 5247
+// Token: 0x02001484 RID: 5252
 public class MumblePositionalAudio : SingletonMonoBehaviour<MumblePositionalAudio>
 {
-	// Token: 0x0600A43A RID: 42042 RVA: 0x003D7054 File Offset: 0x003D5254
+	// Token: 0x0600A473 RID: 42099 RVA: 0x003D96D8 File Offset: 0x003D78D8
 	public static void Init()
 	{
 		if (!Application.isPlaying)
@@ -19,7 +19,7 @@ public class MumblePositionalAudio : SingletonMonoBehaviour<MumblePositionalAudi
 		new GameObject("MumbleLink").AddComponent<MumblePositionalAudio>().IsPersistant = true;
 	}
 
-	// Token: 0x0600A43B RID: 42043 RVA: 0x003D7081 File Offset: 0x003D5281
+	// Token: 0x0600A474 RID: 42100 RVA: 0x003D9705 File Offset: 0x003D7905
 	public static void Destroy()
 	{
 		if (SingletonMonoBehaviour<MumblePositionalAudio>.Instance == null)
@@ -29,7 +29,7 @@ public class MumblePositionalAudio : SingletonMonoBehaviour<MumblePositionalAudi
 		global::UnityEngine.Object.Destroy(SingletonMonoBehaviour<MumblePositionalAudio>.Instance.gameObject);
 	}
 
-	// Token: 0x0600A43C RID: 42044 RVA: 0x003D70A0 File Offset: 0x003D52A0
+	// Token: 0x0600A475 RID: 42101 RVA: 0x003D9724 File Offset: 0x003D7924
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setCommonValues()
 	{
@@ -48,7 +48,7 @@ public class MumblePositionalAudio : SingletonMonoBehaviour<MumblePositionalAudi
 		this.mumbleLink.Context = text2;
 	}
 
-	// Token: 0x0600A43D RID: 42045 RVA: 0x003D7162 File Offset: 0x003D5362
+	// Token: 0x0600A476 RID: 42102 RVA: 0x003D97E6 File Offset: 0x003D79E6
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void initShm()
 	{
@@ -57,7 +57,7 @@ public class MumblePositionalAudio : SingletonMonoBehaviour<MumblePositionalAudi
 		Log.Out("[Mumble] Shared Memory initialized");
 	}
 
-	// Token: 0x0600A43E RID: 42046 RVA: 0x003D717F File Offset: 0x003D537F
+	// Token: 0x0600A477 RID: 42103 RVA: 0x003D9803 File Offset: 0x003D7A03
 	public void ReinitShm()
 	{
 		if (this.mumbleLink == null)
@@ -68,13 +68,13 @@ public class MumblePositionalAudio : SingletonMonoBehaviour<MumblePositionalAudi
 		this.setCommonValues();
 	}
 
-	// Token: 0x0600A43F RID: 42047 RVA: 0x003D7196 File Offset: 0x003D5396
+	// Token: 0x0600A478 RID: 42104 RVA: 0x003D981A File Offset: 0x003D7A1A
 	public void SetPlayer(EntityPlayerLocal player)
 	{
 		this.player = player;
 	}
 
-	// Token: 0x0600A440 RID: 42048 RVA: 0x003D71A0 File Offset: 0x003D53A0
+	// Token: 0x0600A479 RID: 42105 RVA: 0x003D9824 File Offset: 0x003D7A24
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -107,8 +107,7 @@ public class MumblePositionalAudio : SingletonMonoBehaviour<MumblePositionalAudi
 				if (!this.initErrorLoggedOnce)
 				{
 					this.initErrorLoggedOnce = true;
-					Log.Error("[Mumble] Error initializing Mumble link:");
-					Log.Exception(ex);
+					Log.Exception(ex, "Error initializing Mumble link:", "Mumble", new SdtdErrorCodes?(SdtdErrorCodes.InitializationError));
 				}
 				return;
 			}
@@ -129,7 +128,7 @@ public class MumblePositionalAudio : SingletonMonoBehaviour<MumblePositionalAudi
 		this.mumbleLink.Tick();
 	}
 
-	// Token: 0x0600A441 RID: 42049 RVA: 0x003D72E8 File Offset: 0x003D54E8
+	// Token: 0x0600A47A RID: 42106 RVA: 0x003D9974 File Offset: 0x003D7B74
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void singletonDestroy()
 	{
@@ -148,7 +147,7 @@ public class MumblePositionalAudio : SingletonMonoBehaviour<MumblePositionalAudi
 		Log.Out("[Mumble] Link destroyed");
 	}
 
-	// Token: 0x0600A442 RID: 42050 RVA: 0x003D734D File Offset: 0x003D554D
+	// Token: 0x0600A47B RID: 42107 RVA: 0x003D99D9 File Offset: 0x003D7BD9
 	public void printUiVersion()
 	{
 		if (this.mumbleLink == null)
@@ -159,32 +158,32 @@ public class MumblePositionalAudio : SingletonMonoBehaviour<MumblePositionalAudi
 		Log.Out(string.Format("[Mumble] UiVersion = {0}", this.mumbleLink.UIVersion));
 	}
 
-	// Token: 0x04007AFE RID: 31486
+	// Token: 0x04007B22 RID: 31522
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float updateInterval = 0.02f;
 
-	// Token: 0x04007AFF RID: 31487
+	// Token: 0x04007B23 RID: 31523
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public ILinkFile mumbleLink;
 
-	// Token: 0x04007B00 RID: 31488
+	// Token: 0x04007B24 RID: 31524
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public EntityPlayerLocal player;
 
-	// Token: 0x04007B01 RID: 31489
+	// Token: 0x04007B25 RID: 31525
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool initErrorLoggedOnce;
 
-	// Token: 0x04007B02 RID: 31490
+	// Token: 0x04007B26 RID: 31526
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool contextCleared;
 
-	// Token: 0x04007B03 RID: 31491
+	// Token: 0x04007B27 RID: 31527
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float lastUpdateTime;

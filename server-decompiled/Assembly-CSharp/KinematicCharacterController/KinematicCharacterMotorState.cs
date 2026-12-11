@@ -3,35 +3,35 @@ using UnityEngine;
 
 namespace KinematicCharacterController
 {
-	// Token: 0x02001DB5 RID: 7605
+	// Token: 0x02001DDB RID: 7643
 	[Serializable]
 	public struct KinematicCharacterMotorState
 	{
-		// Token: 0x0400A9B8 RID: 43448
+		// Token: 0x0400AA58 RID: 43608
 		public Vector3 Position;
 
-		// Token: 0x0400A9B9 RID: 43449
+		// Token: 0x0400AA59 RID: 43609
 		public Quaternion Rotation;
 
-		// Token: 0x0400A9BA RID: 43450
+		// Token: 0x0400AA5A RID: 43610
 		public Vector3 BaseVelocity;
 
-		// Token: 0x0400A9BB RID: 43451
+		// Token: 0x0400AA5B RID: 43611
 		public bool MustUnground;
 
-		// Token: 0x0400A9BC RID: 43452
+		// Token: 0x0400AA5C RID: 43612
 		public float MustUngroundTime;
 
-		// Token: 0x0400A9BD RID: 43453
+		// Token: 0x0400AA5D RID: 43613
 		public bool LastMovementIterationFoundAnyGround;
 
-		// Token: 0x0400A9BE RID: 43454
+		// Token: 0x0400AA5E RID: 43614
 		public CharacterTransientGroundingReport GroundingStatus;
 
-		// Token: 0x0400A9BF RID: 43455
+		// Token: 0x0400AA5F RID: 43615
 		public Rigidbody AttachedRigidbody;
 
-		// Token: 0x0400A9C0 RID: 43456
+		// Token: 0x0400AA60 RID: 43616
 		public Vector3 AttachedRigidbodyVelocity;
 	}
 }

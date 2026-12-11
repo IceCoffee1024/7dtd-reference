@@ -2,11 +2,11 @@
 
 namespace Platform.XBL
 {
-	// Token: 0x02001C92 RID: 7314
+	// Token: 0x02001CA6 RID: 7334
 	public class Api : XblPlatformApi
 	{
-		// Token: 0x17001B7E RID: 7038
-		// (get) Token: 0x0600D8A1 RID: 55457 RVA: 0x004D94C2 File Offset: 0x004D76C2
+		// Token: 0x17001B96 RID: 7062
+		// (get) Token: 0x0600D91D RID: 55581 RVA: 0x004DCCB6 File Offset: 0x004DAEB6
 		public override string SCID
 		{
 			get
@@ -15,26 +15,26 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D8A2 RID: 55458 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600D91E RID: 55582 RVA: 0x000027FC File Offset: 0x000009FC
 		public override void Init(IPlatform _owner)
 		{
 		}
 
-		// Token: 0x0600D8A3 RID: 55459 RVA: 0x00020119 File Offset: 0x0001E319
+		// Token: 0x0600D91F RID: 55583 RVA: 0x0001FF61 File Offset: 0x0001E161
 		public override bool InitServerApis()
 		{
 			return true;
 		}
 
-		// Token: 0x0600D8A4 RID: 55460 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600D920 RID: 55584 RVA: 0x000027FC File Offset: 0x000009FC
 		public override void ServerApiLoaded()
 		{
 		}
 
-		// Token: 0x0400A4D7 RID: 42199
+		// Token: 0x0400A54A RID: 42314
 		public const string s_scid = "00000000-0000-0000-0000-0000680ee616";
 
-		// Token: 0x0400A4D8 RID: 42200
+		// Token: 0x0400A54B RID: 42315
 		public const int TitleId = 1745806870;
 	}
 }

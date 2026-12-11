@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x0200022E RID: 558
+// Token: 0x0200022D RID: 557
 [Preserve]
 public class ConsoleCmdJunkDrone : ConsoleCmdAbstract
 {
-	// Token: 0x17000199 RID: 409
-	// (get) Token: 0x060010C3 RID: 4291 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000198 RID: 408
+	// (get) Token: 0x060010CD RID: 4301 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -16,28 +16,28 @@ public class ConsoleCmdJunkDrone : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x060010C4 RID: 4292 RVA: 0x0006AD00 File Offset: 0x00068F00
+	// Token: 0x060010CE RID: 4302 RVA: 0x0006ACF8 File Offset: 0x00068EF8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "junkDrone", "jd" };
 	}
 
-	// Token: 0x060010C5 RID: 4293 RVA: 0x0006AD18 File Offset: 0x00068F18
+	// Token: 0x060010CF RID: 4303 RVA: 0x0006AD10 File Offset: 0x00068F10
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Local player junk drone commands.";
 	}
 
-	// Token: 0x060010C6 RID: 4294 RVA: 0x0006AD1F File Offset: 0x00068F1F
+	// Token: 0x060010D0 RID: 4304 RVA: 0x0006AD17 File Offset: 0x00068F17
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return this.buildHelpLog();
 	}
 
-	// Token: 0x060010C7 RID: 4295 RVA: 0x0006AD28 File Offset: 0x00068F28
+	// Token: 0x060010D1 RID: 4305 RVA: 0x0006AD20 File Offset: 0x00068F20
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string buildHelpLog()
 	{
@@ -55,7 +55,7 @@ public class ConsoleCmdJunkDrone : ConsoleCmdAbstract
 		return text;
 	}
 
-	// Token: 0x060010C8 RID: 4296 RVA: 0x0006ADC8 File Offset: 0x00068FC8
+	// Token: 0x060010D2 RID: 4306 RVA: 0x0006ADC0 File Offset: 0x00068FC0
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		GameManager instance = GameManager.Instance;
@@ -182,7 +182,7 @@ public class ConsoleCmdJunkDrone : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x060010C9 RID: 4297 RVA: 0x0006B145 File Offset: 0x00069345
+	// Token: 0x060010D3 RID: 4307 RVA: 0x0006B13D File Offset: 0x0006933D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<OwnedEntityData> getDrones(EntityPlayer player)
 	{
@@ -193,7 +193,7 @@ public class ConsoleCmdJunkDrone : ConsoleCmdAbstract
 		return null;
 	}
 
-	// Token: 0x060010CA RID: 4298 RVA: 0x0006B15C File Offset: 0x0006935C
+	// Token: 0x060010D4 RID: 4308 RVA: 0x0006B154 File Offset: 0x00069354
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void toggleDebugCam(EntityPlayer player)
 	{
@@ -206,7 +206,7 @@ public class ConsoleCmdJunkDrone : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x060010CB RID: 4299 RVA: 0x0006B1C0 File Offset: 0x000693C0
+	// Token: 0x060010D5 RID: 4309 RVA: 0x0006B1B8 File Offset: 0x000693B8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string logPlayerOwnedDrones(EntityPlayer player)
 	{
@@ -226,7 +226,7 @@ public class ConsoleCmdJunkDrone : ConsoleCmdAbstract
 		return empty + string.Format("[{0} - count({1})]" + Environment.NewLine + "{2}", player.EntityName, num, text);
 	}
 
-	// Token: 0x060010CC RID: 4300 RVA: 0x0006B2B0 File Offset: 0x000694B0
+	// Token: 0x060010D6 RID: 4310 RVA: 0x0006B2A8 File Offset: 0x000694A8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void clearDronesForPlayer(EntityPlayer player)
 	{
@@ -237,7 +237,7 @@ public class ConsoleCmdJunkDrone : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x060010CD RID: 4301 RVA: 0x0006B2E4 File Offset: 0x000694E4
+	// Token: 0x060010D7 RID: 4311 RVA: 0x0006B2DC File Offset: 0x000694DC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void toggleEnemiesInRange(EntityPlayer player)
 	{

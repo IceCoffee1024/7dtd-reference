@@ -5,21 +5,21 @@ using System.IO;
 using System.Linq;
 using UnityEngine;
 
-// Token: 0x0200037D RID: 893
+// Token: 0x0200037C RID: 892
 public class DynamicMeshItem : DynamicMeshContainer, IEquatable<DynamicMeshItem>
 {
-	// Token: 0x17000314 RID: 788
-	// (get) Token: 0x06001A49 RID: 6729 RVA: 0x0009B48D File Offset: 0x0009968D
-	// (set) Token: 0x06001A4A RID: 6730 RVA: 0x0009B495 File Offset: 0x00099695
+	// Token: 0x17000313 RID: 787
+	// (get) Token: 0x06001A53 RID: 6739 RVA: 0x0009B5A1 File Offset: 0x000997A1
+	// (set) Token: 0x06001A54 RID: 6740 RVA: 0x0009B5A9 File Offset: 0x000997A9
 	public Rect Rect { get; set; }
 
-	// Token: 0x06001A4B RID: 6731 RVA: 0x0009B49E File Offset: 0x0009969E
+	// Token: 0x06001A55 RID: 6741 RVA: 0x0009B5B2 File Offset: 0x000997B2
 	public override GameObject GetGameObject()
 	{
 		return this.ChunkObject;
 	}
 
-	// Token: 0x06001A4C RID: 6732 RVA: 0x0009B4A8 File Offset: 0x000996A8
+	// Token: 0x06001A56 RID: 6742 RVA: 0x0009B5BC File Offset: 0x000997BC
 	public DynamicMeshItem(Vector3i pos)
 	{
 		this.WorldPosition = pos;
@@ -27,7 +27,7 @@ public class DynamicMeshItem : DynamicMeshContainer, IEquatable<DynamicMeshItem>
 		this.Key = WorldChunkCache.MakeChunkKey(World.toChunkXZ(pos.x), World.toChunkXZ(pos.z));
 	}
 
-	// Token: 0x06001A4D RID: 6733 RVA: 0x0009B50D File Offset: 0x0009970D
+	// Token: 0x06001A57 RID: 6743 RVA: 0x0009B621 File Offset: 0x00099821
 	public static void AddToMeshPool(GameObject go)
 	{
 		if (go == null)
@@ -37,7 +37,7 @@ public class DynamicMeshItem : DynamicMeshContainer, IEquatable<DynamicMeshItem>
 		DynamicMeshManager.MeshDestroy(go);
 	}
 
-	// Token: 0x06001A4E RID: 6734 RVA: 0x0009B520 File Offset: 0x00099720
+	// Token: 0x06001A58 RID: 6744 RVA: 0x0009B634 File Offset: 0x00099834
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool AddToPoolInternal(GameObject go)
 	{
@@ -59,7 +59,7 @@ public class DynamicMeshItem : DynamicMeshContainer, IEquatable<DynamicMeshItem>
 		return true;
 	}
 
-	// Token: 0x06001A4F RID: 6735 RVA: 0x0009B5C4 File Offset: 0x000997C4
+	// Token: 0x06001A59 RID: 6745 RVA: 0x0009B6D8 File Offset: 0x000998D8
 	public static GameObject GetItemMeshRendererFromPool()
 	{
 		GameObject gameObject;
@@ -77,7 +77,7 @@ public class DynamicMeshItem : DynamicMeshContainer, IEquatable<DynamicMeshItem>
 		return gameObject;
 	}
 
-	// Token: 0x06001A50 RID: 6736 RVA: 0x0009B624 File Offset: 0x00099824
+	// Token: 0x06001A5A RID: 6746 RVA: 0x0009B738 File Offset: 0x00099938
 	public static GameObject GetRegionMeshRendererFromPool()
 	{
 		GameObject gameObject;
@@ -95,7 +95,7 @@ public class DynamicMeshItem : DynamicMeshContainer, IEquatable<DynamicMeshItem>
 		return gameObject;
 	}
 
-	// Token: 0x06001A51 RID: 6737 RVA: 0x0009B684 File Offset: 0x00099884
+	// Token: 0x06001A5B RID: 6747 RVA: 0x0009B798 File Offset: 0x00099998
 	public static GameObject GetTerrainMeshRendererFromPool()
 	{
 		GameObject gameObject;
@@ -113,7 +113,7 @@ public class DynamicMeshItem : DynamicMeshContainer, IEquatable<DynamicMeshItem>
 		return gameObject;
 	}
 
-	// Token: 0x06001A52 RID: 6738 RVA: 0x0009B6E3 File Offset: 0x000998E3
+	// Token: 0x06001A5C RID: 6748 RVA: 0x0009B7F7 File Offset: 0x000999F7
 	public void CleanUp()
 	{
 		if (this.ChunkObject != null)
@@ -123,8 +123,8 @@ public class DynamicMeshItem : DynamicMeshContainer, IEquatable<DynamicMeshItem>
 		this.State = DynamicItemState.UpdateRequired;
 	}
 
-	// Token: 0x17000315 RID: 789
-	// (get) Token: 0x06001A53 RID: 6739 RVA: 0x0009B708 File Offset: 0x00099908
+	// Token: 0x17000314 RID: 788
+	// (get) Token: 0x06001A5D RID: 6749 RVA: 0x0009B81C File Offset: 0x00099A1C
 	public int Triangles
 	{
 		get
@@ -143,8 +143,8 @@ public class DynamicMeshItem : DynamicMeshContainer, IEquatable<DynamicMeshItem>
 		}
 	}
 
-	// Token: 0x17000316 RID: 790
-	// (get) Token: 0x06001A54 RID: 6740 RVA: 0x0009B7A4 File Offset: 0x000999A4
+	// Token: 0x17000315 RID: 789
+	// (get) Token: 0x06001A5E RID: 6750 RVA: 0x0009B8B8 File Offset: 0x00099AB8
 	public int Vertices
 	{
 		get
@@ -163,19 +163,19 @@ public class DynamicMeshItem : DynamicMeshContainer, IEquatable<DynamicMeshItem>
 		}
 	}
 
-	// Token: 0x06001A55 RID: 6741 RVA: 0x0009B83C File Offset: 0x00099A3C
+	// Token: 0x06001A5F RID: 6751 RVA: 0x0009B950 File Offset: 0x00099B50
 	public Vector3i GetRegionLocation()
 	{
 		return DynamicMeshUnity.GetRegionPositionFromWorldPosition(this.WorldPosition);
 	}
 
-	// Token: 0x06001A56 RID: 6742 RVA: 0x0009B849 File Offset: 0x00099A49
+	// Token: 0x06001A60 RID: 6752 RVA: 0x0009B95D File Offset: 0x00099B5D
 	public long GetRegionKey()
 	{
 		return WorldChunkCache.MakeChunkKey(World.toChunkXZ(DynamicMeshUnity.RoundRegion(this.WorldPosition.x)), World.toChunkXZ(DynamicMeshUnity.RoundRegion(this.WorldPosition.z)));
 	}
 
-	// Token: 0x06001A57 RID: 6743 RVA: 0x0009B87C File Offset: 0x00099A7C
+	// Token: 0x06001A61 RID: 6753 RVA: 0x0009B990 File Offset: 0x00099B90
 	public int ReadUpdateTimeFromFile()
 	{
 		int num;
@@ -190,7 +190,7 @@ public class DynamicMeshItem : DynamicMeshContainer, IEquatable<DynamicMeshItem>
 		return num;
 	}
 
-	// Token: 0x06001A58 RID: 6744 RVA: 0x0009B8E4 File Offset: 0x00099AE4
+	// Token: 0x06001A62 RID: 6754 RVA: 0x0009B9F8 File Offset: 0x00099BF8
 	public DynamicMeshRegion GetRegion()
 	{
 		DynamicMeshRegion.GetRegionFromWorldPosition(this.WorldPosition);
@@ -199,8 +199,8 @@ public class DynamicMeshItem : DynamicMeshContainer, IEquatable<DynamicMeshItem>
 		return dynamicMeshRegion;
 	}
 
-	// Token: 0x17000317 RID: 791
-	// (get) Token: 0x06001A59 RID: 6745 RVA: 0x0009B911 File Offset: 0x00099B11
+	// Token: 0x17000316 RID: 790
+	// (get) Token: 0x06001A63 RID: 6755 RVA: 0x0009BA25 File Offset: 0x00099C25
 	public bool IsVisible
 	{
 		get
@@ -209,8 +209,8 @@ public class DynamicMeshItem : DynamicMeshContainer, IEquatable<DynamicMeshItem>
 		}
 	}
 
-	// Token: 0x17000318 RID: 792
-	// (get) Token: 0x06001A5A RID: 6746 RVA: 0x0009B930 File Offset: 0x00099B30
+	// Token: 0x17000317 RID: 791
+	// (get) Token: 0x06001A64 RID: 6756 RVA: 0x0009BA44 File Offset: 0x00099C44
 	public bool IsChunkInView
 	{
 		get
@@ -235,8 +235,8 @@ public class DynamicMeshItem : DynamicMeshContainer, IEquatable<DynamicMeshItem>
 		}
 	}
 
-	// Token: 0x17000319 RID: 793
-	// (get) Token: 0x06001A5B RID: 6747 RVA: 0x0009B9E2 File Offset: 0x00099BE2
+	// Token: 0x17000318 RID: 792
+	// (get) Token: 0x06001A65 RID: 6757 RVA: 0x0009BAF6 File Offset: 0x00099CF6
 	public bool IsChunkInGame
 	{
 		get
@@ -245,7 +245,7 @@ public class DynamicMeshItem : DynamicMeshContainer, IEquatable<DynamicMeshItem>
 		}
 	}
 
-	// Token: 0x06001A5C RID: 6748 RVA: 0x0009BA00 File Offset: 0x00099C00
+	// Token: 0x06001A66 RID: 6758 RVA: 0x0009BB14 File Offset: 0x00099D14
 	public void SetVisible(bool active, string reason)
 	{
 		if (this.ChunkObject == null)
@@ -287,7 +287,7 @@ public class DynamicMeshItem : DynamicMeshContainer, IEquatable<DynamicMeshItem>
 		}
 	}
 
-	// Token: 0x06001A5D RID: 6749 RVA: 0x0009BB14 File Offset: 0x00099D14
+	// Token: 0x06001A67 RID: 6759 RVA: 0x0009BC28 File Offset: 0x00099E28
 	public void ForceHide()
 	{
 		if (this.ChunkObject == null || !this.ChunkObject.activeSelf)
@@ -312,7 +312,7 @@ public class DynamicMeshItem : DynamicMeshContainer, IEquatable<DynamicMeshItem>
 		}
 	}
 
-	// Token: 0x06001A5E RID: 6750 RVA: 0x0009BBC8 File Offset: 0x00099DC8
+	// Token: 0x06001A68 RID: 6760 RVA: 0x0009BCDC File Offset: 0x00099EDC
 	public void OnCorrupted()
 	{
 		if (DynamicMeshManager.DoLog)
@@ -324,7 +324,7 @@ public class DynamicMeshItem : DynamicMeshContainer, IEquatable<DynamicMeshItem>
 		DynamicMeshManager.Instance.AddChunk(this.WorldPosition, true);
 	}
 
-	// Token: 0x06001A5F RID: 6751 RVA: 0x0009BC14 File Offset: 0x00099E14
+	// Token: 0x06001A69 RID: 6761 RVA: 0x0009BD28 File Offset: 0x00099F28
 	public bool LoadIfEmpty(string caller, bool urgentLoad, bool regionInBuffer)
 	{
 		if (this.ChunkObject != null)
@@ -352,7 +352,7 @@ public class DynamicMeshItem : DynamicMeshContainer, IEquatable<DynamicMeshItem>
 		return true;
 	}
 
-	// Token: 0x06001A60 RID: 6752 RVA: 0x0009BC7A File Offset: 0x00099E7A
+	// Token: 0x06001A6A RID: 6762 RVA: 0x0009BD8E File Offset: 0x00099F8E
 	public bool Load(string caller, bool urgentLoad, bool regionInBuffer)
 	{
 		if (this.State == DynamicItemState.ReadyToDelete)
@@ -368,13 +368,13 @@ public class DynamicMeshItem : DynamicMeshContainer, IEquatable<DynamicMeshItem>
 		return true;
 	}
 
-	// Token: 0x06001A61 RID: 6753 RVA: 0x0009BCA8 File Offset: 0x00099EA8
+	// Token: 0x06001A6B RID: 6763 RVA: 0x0009BDBC File Offset: 0x00099FBC
 	public float DistanceToPlayer(Vector3i playerPos)
 	{
 		return Math.Abs(Mathf.Sqrt(Mathf.Pow((float)(playerPos.x - this.WorldPosition.x), 2f) + Mathf.Pow((float)(playerPos.z - this.WorldPosition.z), 2f)));
 	}
 
-	// Token: 0x06001A62 RID: 6754 RVA: 0x0009BCFC File Offset: 0x00099EFC
+	// Token: 0x06001A6C RID: 6764 RVA: 0x0009BE10 File Offset: 0x0009A010
 	public float DistanceToPlayer()
 	{
 		EntityPlayerLocal player = DynamicMeshItem.player;
@@ -382,13 +382,13 @@ public class DynamicMeshItem : DynamicMeshContainer, IEquatable<DynamicMeshItem>
 		return Math.Abs(Mathf.Sqrt(Mathf.Pow(vector.x - (float)this.WorldPosition.x, 2f) + Mathf.Pow(vector.z - (float)this.WorldPosition.z, 2f)));
 	}
 
-	// Token: 0x06001A63 RID: 6755 RVA: 0x0009BD6B File Offset: 0x00099F6B
+	// Token: 0x06001A6D RID: 6765 RVA: 0x0009BE7F File Offset: 0x0009A07F
 	public float DistanceToPlayer(float x, float z)
 	{
 		return Math.Abs(Mathf.Sqrt(Mathf.Pow(x - (float)this.WorldPosition.x, 2f) + Mathf.Pow(z - (float)this.WorldPosition.z, 2f)));
 	}
 
-	// Token: 0x06001A64 RID: 6756 RVA: 0x0009BDA8 File Offset: 0x00099FA8
+	// Token: 0x06001A6E RID: 6766 RVA: 0x0009BEBC File Offset: 0x0009A0BC
 	public bool DestroyChunk()
 	{
 		bool flag = false;
@@ -404,14 +404,14 @@ public class DynamicMeshItem : DynamicMeshContainer, IEquatable<DynamicMeshItem>
 		return flag;
 	}
 
-	// Token: 0x06001A65 RID: 6757 RVA: 0x0009BDEF File Offset: 0x00099FEF
+	// Token: 0x06001A6F RID: 6767 RVA: 0x0009BF03 File Offset: 0x0009A103
 	public void DestroyMesh()
 	{
 		DynamicMeshManager.Instance.AddObjectForDestruction(this.ChunkObject);
 		this.ChunkObject = null;
 	}
 
-	// Token: 0x06001A66 RID: 6758 RVA: 0x0009BE08 File Offset: 0x0009A008
+	// Token: 0x06001A70 RID: 6768 RVA: 0x0009BF1C File Offset: 0x0009A11C
 	public bool CreateMeshSync(bool isVisible)
 	{
 		if (this.ChunkObject != null)
@@ -453,7 +453,7 @@ public class DynamicMeshItem : DynamicMeshContainer, IEquatable<DynamicMeshItem>
 		return true;
 	}
 
-	// Token: 0x06001A67 RID: 6759 RVA: 0x0009BF20 File Offset: 0x0009A120
+	// Token: 0x06001A71 RID: 6769 RVA: 0x0009C034 File Offset: 0x0009A234
 	public void SetPosition()
 	{
 		if (this.ChunkObject == null)
@@ -463,8 +463,8 @@ public class DynamicMeshItem : DynamicMeshContainer, IEquatable<DynamicMeshItem>
 		this.ChunkObject.transform.position = this.WorldPosition.ToVector3() - Origin.position;
 	}
 
-	// Token: 0x1700031A RID: 794
-	// (get) Token: 0x06001A68 RID: 6760 RVA: 0x0009BF56 File Offset: 0x0009A156
+	// Token: 0x17000319 RID: 793
+	// (get) Token: 0x06001A72 RID: 6770 RVA: 0x0009C06A File Offset: 0x0009A26A
 	public string Path
 	{
 		get
@@ -473,13 +473,13 @@ public class DynamicMeshItem : DynamicMeshContainer, IEquatable<DynamicMeshItem>
 		}
 	}
 
-	// Token: 0x06001A69 RID: 6761 RVA: 0x0009BF63 File Offset: 0x0009A163
+	// Token: 0x06001A73 RID: 6771 RVA: 0x0009C077 File Offset: 0x0009A277
 	public bool FileExists()
 	{
 		return SdFile.Exists(this.Path);
 	}
 
-	// Token: 0x06001A6A RID: 6762 RVA: 0x0009BF70 File Offset: 0x0009A170
+	// Token: 0x06001A74 RID: 6772 RVA: 0x0009C084 File Offset: 0x0009A284
 	public IEnumerator CreateMeshFromVoxelCoroutine(bool isVisible, MicroStopwatch stop, DynamicMeshVoxelLoad data)
 	{
 		GameObject oldMesh = this.ChunkObject;
@@ -506,20 +506,20 @@ public class DynamicMeshItem : DynamicMeshContainer, IEquatable<DynamicMeshItem>
 		yield break;
 	}
 
-	// Token: 0x06001A6B RID: 6763 RVA: 0x0009BF8D File Offset: 0x0009A18D
+	// Token: 0x06001A75 RID: 6773 RVA: 0x0009C0A1 File Offset: 0x0009A2A1
 	public override int GetHashCode()
 	{
 		return this.Key.GetHashCode();
 	}
 
-	// Token: 0x06001A6C RID: 6764 RVA: 0x0009BF9C File Offset: 0x0009A19C
+	// Token: 0x06001A76 RID: 6774 RVA: 0x0009C0B0 File Offset: 0x0009A2B0
 	public override bool Equals(object obj)
 	{
 		DynamicMeshItem dynamicMeshItem = obj as DynamicMeshItem;
 		return dynamicMeshItem != null && dynamicMeshItem.Key == this.Key;
 	}
 
-	// Token: 0x06001A6D RID: 6765 RVA: 0x0009BFC4 File Offset: 0x0009A1C4
+	// Token: 0x06001A77 RID: 6775 RVA: 0x0009C0D8 File Offset: 0x0009A2D8
 	public int GetStreamLength()
 	{
 		int num = 20;
@@ -537,7 +537,7 @@ public class DynamicMeshItem : DynamicMeshContainer, IEquatable<DynamicMeshItem>
 		return num;
 	}
 
-	// Token: 0x06001A6E RID: 6766 RVA: 0x0009C0A8 File Offset: 0x0009A2A8
+	// Token: 0x06001A78 RID: 6776 RVA: 0x0009C1BC File Offset: 0x0009A3BC
 	public int GetStreamLength(List<VoxelMesh> meshes, List<VoxelMeshTerrain> terrainMeshes)
 	{
 		int num = 20;
@@ -552,14 +552,14 @@ public class DynamicMeshItem : DynamicMeshContainer, IEquatable<DynamicMeshItem>
 		return num;
 	}
 
-	// Token: 0x06001A6F RID: 6767 RVA: 0x0009C140 File Offset: 0x0009A340
+	// Token: 0x06001A79 RID: 6777 RVA: 0x0009C254 File Offset: 0x0009A454
 	public bool Equals(DynamicMeshItem other)
 	{
 		return other.Key == this.Key;
 	}
 
-	// Token: 0x1700031B RID: 795
-	// (get) Token: 0x06001A70 RID: 6768 RVA: 0x0009C150 File Offset: 0x0009A350
+	// Token: 0x1700031A RID: 794
+	// (get) Token: 0x06001A7A RID: 6778 RVA: 0x0009C264 File Offset: 0x0009A464
 	public static EntityPlayerLocal player
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -573,25 +573,25 @@ public class DynamicMeshItem : DynamicMeshContainer, IEquatable<DynamicMeshItem>
 		}
 	}
 
-	// Token: 0x040010CE RID: 4302
+	// Token: 0x040010D1 RID: 4305
 	public static HashSet<GameObject> MeshPool = new HashSet<GameObject>();
 
-	// Token: 0x040010CF RID: 4303
+	// Token: 0x040010D2 RID: 4306
 	public static HashSet<GameObject> TerrainMeshPool = new HashSet<GameObject>();
 
-	// Token: 0x040010D0 RID: 4304
+	// Token: 0x040010D3 RID: 4307
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int cacheId = 0;
 
-	// Token: 0x040010D2 RID: 4306
+	// Token: 0x040010D5 RID: 4309
 	public GameObject ChunkObject;
 
-	// Token: 0x040010D3 RID: 4307
+	// Token: 0x040010D6 RID: 4310
 	public int UpdateTime;
 
-	// Token: 0x040010D4 RID: 4308
+	// Token: 0x040010D7 RID: 4311
 	public int PackageLength;
 
-	// Token: 0x040010D5 RID: 4309
+	// Token: 0x040010D8 RID: 4312
 	public DynamicItemState State = DynamicItemState.UpdateRequired;
 }

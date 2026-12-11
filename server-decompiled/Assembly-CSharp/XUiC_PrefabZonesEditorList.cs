@@ -1,25 +1,25 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FF9 RID: 4089
+// Token: 0x02000FFB RID: 4091
 [Preserve]
 public class XUiC_PrefabZonesEditorList : XUiC_PrefabFeatureEditorList
 {
-	// Token: 0x06008071 RID: 32881 RVA: 0x0030CD23 File Offset: 0x0030AF23
+	// Token: 0x06008097 RID: 32919 RVA: 0x0030E58F File Offset: 0x0030C78F
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool FeatureEnabled(string _featureName)
 	{
 		return this.EditPrefab.IsAllowedZone(_featureName);
 	}
 
-	// Token: 0x06008072 RID: 32882 RVA: 0x0030CD31 File Offset: 0x0030AF31
+	// Token: 0x06008098 RID: 32920 RVA: 0x0030E59D File Offset: 0x0030C79D
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void AddNewFeature(string _featureName)
 	{
 		this.EditPrefab.AddAllowedZone(_featureName);
 	}
 
-	// Token: 0x06008073 RID: 32883 RVA: 0x0030CD3F File Offset: 0x0030AF3F
+	// Token: 0x06008099 RID: 32921 RVA: 0x0030E5AB File Offset: 0x0030C7AB
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void ToggleFeature(string _featureName)
 	{
@@ -31,7 +31,7 @@ public class XUiC_PrefabZonesEditorList : XUiC_PrefabFeatureEditorList
 		this.EditPrefab.AddAllowedZone(_featureName);
 	}
 
-	// Token: 0x06008074 RID: 32884 RVA: 0x0030CD68 File Offset: 0x0030AF68
+	// Token: 0x0600809A RID: 32922 RVA: 0x0030E5D4 File Offset: 0x0030C7D4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void GetSupportedFeatures()
 	{

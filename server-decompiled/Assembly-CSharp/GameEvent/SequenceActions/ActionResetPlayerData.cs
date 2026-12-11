@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A0A RID: 6666
+	// Token: 0x02001A1C RID: 6684
 	[Preserve]
 	public class ActionResetPlayerData : ActionBaseClientAction
 	{
-		// Token: 0x0600CBAA RID: 52138 RVA: 0x004A5B08 File Offset: 0x004A3D08
+		// Token: 0x0600CC1A RID: 52250 RVA: 0x004A8E1C File Offset: 0x004A701C
 		public override void OnClientPerform(Entity target)
 		{
 			EntityPlayerLocal entityPlayerLocal = target as EntityPlayerLocal;
@@ -28,7 +28,12 @@ namespace GameEvent.SequenceActions
 						entityPlayerLocal.persistentPlayerData.ClearDroppedBackpacks();
 					}
 				}
-				entityPlayerLocal.Progression.ResetProgression(this.resetLevels || this.resetSkills, this.removeBooks, this.removeCrafting);
+				Progression progression = entityPlayerLocal.Progression;
+				bool flag = this.resetLevels || this.resetSkills;
+				bool flag2 = this.removeBooks;
+				bool flag3 = this.removeCrafting;
+				GameEventActionSequence owner = base.Owner;
+				progression.ResetProgression(flag, flag2, flag3, (owner != null) ? owner.Name : null);
 				if (this.resetLevels)
 				{
 					entityPlayerLocal.Progression.Level = 1;
@@ -101,7 +106,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CBAB RID: 52139 RVA: 0x004A5DE4 File Offset: 0x004A3FE4
+		// Token: 0x0600CC1B RID: 52251 RVA: 0x004A9108 File Offset: 0x004A7308
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void OnServerPerform(Entity target)
 		{
@@ -127,7 +132,12 @@ namespace GameEvent.SequenceActions
 						playerDataFromEntityID.ClearDroppedBackpacks();
 					}
 				}
-				entityPlayer.Progression.ResetProgression(this.resetLevels || this.resetSkills, this.removeBooks, this.removeCrafting);
+				Progression progression = entityPlayer.Progression;
+				bool flag = this.resetLevels || this.resetSkills;
+				bool flag2 = this.removeBooks;
+				bool flag3 = this.removeCrafting;
+				GameEventActionSequence owner = base.Owner;
+				progression.ResetProgression(flag, flag2, flag3, (owner != null) ? owner.Name : null);
 				if (this.resetLevels)
 				{
 					entityPlayer.Progression.Level = 1;
@@ -193,7 +203,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CBAC RID: 52140 RVA: 0x004A60C8 File Offset: 0x004A42C8
+		// Token: 0x0600CC1C RID: 52252 RVA: 0x004A9400 File Offset: 0x004A7600
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -209,7 +219,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseBool(ActionResetPlayerData.PropResetStats, ref this.resetStats);
 		}
 
-		// Token: 0x0600CBAD RID: 52141 RVA: 0x004A6188 File Offset: 0x004A4388
+		// Token: 0x0600CC1D RID: 52253 RVA: 0x004A94C0 File Offset: 0x004A76C0
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -229,83 +239,83 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009A22 RID: 39458
+		// Token: 0x04009A8D RID: 39565
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool resetLevels;
 
-		// Token: 0x04009A23 RID: 39459
+		// Token: 0x04009A8E RID: 39566
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool removeLandclaims;
 
-		// Token: 0x04009A24 RID: 39460
+		// Token: 0x04009A8F RID: 39567
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool removeSleepingBag;
 
-		// Token: 0x04009A25 RID: 39461
+		// Token: 0x04009A90 RID: 39568
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool resetSkills;
 
-		// Token: 0x04009A26 RID: 39462
+		// Token: 0x04009A91 RID: 39569
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool removeBooks;
 
-		// Token: 0x04009A27 RID: 39463
+		// Token: 0x04009A92 RID: 39570
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool removeCrafting;
 
-		// Token: 0x04009A28 RID: 39464
+		// Token: 0x04009A93 RID: 39571
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool removeQuests;
 
-		// Token: 0x04009A29 RID: 39465
+		// Token: 0x04009A94 RID: 39572
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool removeChallenges;
 
-		// Token: 0x04009A2A RID: 39466
+		// Token: 0x04009A95 RID: 39573
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool removeBackpack;
 
-		// Token: 0x04009A2B RID: 39467
+		// Token: 0x04009A96 RID: 39574
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool resetStats;
 
-		// Token: 0x04009A2C RID: 39468
+		// Token: 0x04009A97 RID: 39575
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropResetLevels = "reset_levels";
 
-		// Token: 0x04009A2D RID: 39469
+		// Token: 0x04009A98 RID: 39576
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropResetSkills = "reset_skills";
 
-		// Token: 0x04009A2E RID: 39470
+		// Token: 0x04009A99 RID: 39577
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropRemoveLandClaims = "remove_landclaims";
 
-		// Token: 0x04009A2F RID: 39471
+		// Token: 0x04009A9A RID: 39578
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropRemoveSleepingBag = "remove_bedroll";
 
-		// Token: 0x04009A30 RID: 39472
+		// Token: 0x04009A9B RID: 39579
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropRemoveBooks = "reset_books";
 
-		// Token: 0x04009A31 RID: 39473
+		// Token: 0x04009A9C RID: 39580
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropRemoveCrafting = "reset_crafting";
 
-		// Token: 0x04009A32 RID: 39474
+		// Token: 0x04009A9D RID: 39581
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropRemoveQuests = "remove_quests";
 
-		// Token: 0x04009A33 RID: 39475
+		// Token: 0x04009A9E RID: 39582
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropRemoveChallenges = "remove_challenges";
 
-		// Token: 0x04009A34 RID: 39476
+		// Token: 0x04009A9F RID: 39583
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropRemoveBackpack = "remove_backpack";
 
-		// Token: 0x04009A35 RID: 39477
+		// Token: 0x04009AA0 RID: 39584
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropResetStats = "reset_stats";
 	}

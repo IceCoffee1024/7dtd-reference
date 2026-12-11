@@ -3,19 +3,19 @@ using System.Collections.Generic;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x020002C6 RID: 710
+// Token: 0x020002C5 RID: 709
 [Preserve]
 public class ConsoleCmdWhitelist : ConsoleCmdAbstract
 {
-	// Token: 0x06001454 RID: 5204 RVA: 0x0007B85A File Offset: 0x00079A5A
+	// Token: 0x0600145E RID: 5214 RVA: 0x0007B8E2 File Offset: 0x00079AE2
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "whitelist" };
 	}
 
-	// Token: 0x17000234 RID: 564
-	// (get) Token: 0x06001455 RID: 5205 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000233 RID: 563
+	// (get) Token: 0x0600145F RID: 5215 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedInMainMenu
 	{
 		get
@@ -24,8 +24,8 @@ public class ConsoleCmdWhitelist : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x17000235 RID: 565
-	// (get) Token: 0x06001456 RID: 5206 RVA: 0x0006064B File Offset: 0x0005E84B
+	// Token: 0x17000234 RID: 564
+	// (get) Token: 0x06001460 RID: 5216 RVA: 0x00060627 File Offset: 0x0005E827
 	public override DeviceFlag AllowedDeviceTypes
 	{
 		get
@@ -34,21 +34,21 @@ public class ConsoleCmdWhitelist : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001457 RID: 5207 RVA: 0x0007B86A File Offset: 0x00079A6A
+	// Token: 0x06001461 RID: 5217 RVA: 0x0007B8F2 File Offset: 0x00079AF2
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Manage whitelist entries";
 	}
 
-	// Token: 0x06001458 RID: 5208 RVA: 0x0007B871 File Offset: 0x00079A71
+	// Token: 0x06001462 RID: 5218 RVA: 0x0007B8F9 File Offset: 0x00079AF9
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Set/get whitelist entries. Note: If there is at least one entry on the list\nno user who is not on this list will be able to join the server!\nUsage:\n   whitelist add <name / entity id / platform + platform user id> [displayname]\n   whitelist remove <name / entity id / platform + platform user id>\n   whitelist addgroup <steam id> [displayname]\n   whitelist removegroup <steam id>\n   whitelist list\nTo use the add/remove sub commands with a name or entity ID the player has\nto be online, the variant with platform and platform ID can be used for currently offline\nusers too.\nDisplayname can be used to put a descriptive name to the ban list in addition\nto the user's platform ID. If used on an online user the player name is used by default.";
 	}
 
-	// Token: 0x06001459 RID: 5209 RVA: 0x0007B878 File Offset: 0x00079A78
+	// Token: 0x06001463 RID: 5219 RVA: 0x0007B900 File Offset: 0x00079B00
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (GameManager.Instance.adminTools == null)
@@ -88,7 +88,7 @@ public class ConsoleCmdWhitelist : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("Invalid sub command \"" + _params[0] + "\".");
 	}
 
-	// Token: 0x0600145A RID: 5210 RVA: 0x0007B954 File Offset: 0x00079B54
+	// Token: 0x06001464 RID: 5220 RVA: 0x0007B9DC File Offset: 0x00079BDC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ExecuteAdd(List<string> _params)
 	{
@@ -123,7 +123,7 @@ public class ConsoleCmdWhitelist : ConsoleCmdAbstract
 		this.WhitelistStateChangedMessage(flag);
 	}
 
-	// Token: 0x0600145B RID: 5211 RVA: 0x0007BA50 File Offset: 0x00079C50
+	// Token: 0x06001465 RID: 5221 RVA: 0x0007BAD8 File Offset: 0x00079CD8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ExecuteRemove(List<string> _params)
 	{
@@ -155,7 +155,7 @@ public class ConsoleCmdWhitelist : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("\"" + _params[1] + "\" is not a valid entity id, player name or user id.");
 	}
 
-	// Token: 0x0600145C RID: 5212 RVA: 0x0007BBB0 File Offset: 0x00079DB0
+	// Token: 0x06001466 RID: 5222 RVA: 0x0007BC38 File Offset: 0x00079E38
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ExecuteAddGroup(List<string> _params)
 	{
@@ -181,7 +181,7 @@ public class ConsoleCmdWhitelist : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("\"" + _params[1] + "\" is not a valid steam group id.");
 	}
 
-	// Token: 0x0600145D RID: 5213 RVA: 0x0007BC90 File Offset: 0x00079E90
+	// Token: 0x06001467 RID: 5223 RVA: 0x0007BD18 File Offset: 0x00079F18
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ExecuteRemoveGroup(List<string> _params)
 	{
@@ -208,7 +208,7 @@ public class ConsoleCmdWhitelist : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("\"" + _params[1] + "\" is not a valid steam group id.");
 	}
 
-	// Token: 0x0600145E RID: 5214 RVA: 0x0007BD7C File Offset: 0x00079F7C
+	// Token: 0x06001468 RID: 5224 RVA: 0x0007BE04 File Offset: 0x0007A004
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ExecuteList()
 	{
@@ -240,7 +240,7 @@ public class ConsoleCmdWhitelist : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("Whitelist only mode active.");
 	}
 
-	// Token: 0x0600145F RID: 5215 RVA: 0x0007BF40 File Offset: 0x0007A140
+	// Token: 0x06001469 RID: 5225 RVA: 0x0007BFC8 File Offset: 0x0007A1C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool WhitelistStateChangedMessage(bool _whitelistEnabledBefore)
 	{

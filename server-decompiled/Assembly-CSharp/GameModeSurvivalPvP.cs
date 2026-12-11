@@ -1,27 +1,27 @@
 ﻿using System;
 
-// Token: 0x020011FA RID: 4602
+// Token: 0x020011FF RID: 4607
 public class GameModeSurvivalPvP : GameModeAbstract
 {
-	// Token: 0x060092DF RID: 37599 RVA: 0x0037699B File Offset: 0x00374B9B
+	// Token: 0x06009314 RID: 37652 RVA: 0x00378A43 File Offset: 0x00376C43
 	public override string GetName()
 	{
 		return "gmSurvivalPvP";
 	}
 
-	// Token: 0x060092E0 RID: 37600 RVA: 0x003769A2 File Offset: 0x00374BA2
+	// Token: 0x06009315 RID: 37653 RVA: 0x00378A4A File Offset: 0x00376C4A
 	public override string GetDescription()
 	{
 		return "gmSurvivalPvPDesc";
 	}
 
-	// Token: 0x060092E1 RID: 37601 RVA: 0x00080BF2 File Offset: 0x0007EDF2
+	// Token: 0x06009316 RID: 37654 RVA: 0x00080CE6 File Offset: 0x0007EEE6
 	public override int GetID()
 	{
 		return 5;
 	}
 
-	// Token: 0x060092E2 RID: 37602 RVA: 0x003769AC File Offset: 0x00374BAC
+	// Token: 0x06009317 RID: 37655 RVA: 0x00378A54 File Offset: 0x00376C54
 	public override GameMode.ModeGamePref[] GetSupportedGamePrefsInfo()
 	{
 		return new GameMode.ModeGamePref[]
@@ -56,7 +56,7 @@ public class GameModeSurvivalPvP : GameModeAbstract
 		};
 	}
 
-	// Token: 0x060092E3 RID: 37603 RVA: 0x00376C3C File Offset: 0x00374E3C
+	// Token: 0x06009318 RID: 37656 RVA: 0x00378CE4 File Offset: 0x00376EE4
 	public override void Init()
 	{
 		base.Init();
@@ -72,23 +72,23 @@ public class GameModeSurvivalPvP : GameModeAbstract
 		GameStats.Set(EnumGameStats.ZombieHordeMeter, true);
 	}
 
-	// Token: 0x060092E4 RID: 37604 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x06009319 RID: 37657 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override int GetRoundCount()
 	{
 		return 1;
 	}
 
-	// Token: 0x060092E5 RID: 37605 RVA: 0x003759D8 File Offset: 0x00373BD8
+	// Token: 0x0600931A RID: 37658 RVA: 0x00377A80 File Offset: 0x00375C80
 	public override void StartRound(int _idx)
 	{
 		GameStats.Set(EnumGameStats.GameState, 1);
 	}
 
-	// Token: 0x060092E6 RID: 37606 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600931B RID: 37659 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void EndRound(int _idx)
 	{
 	}
 
-	// Token: 0x04006C77 RID: 27767
+	// Token: 0x04006C95 RID: 27797
 	public static readonly string TypeName = typeof(GameModeSurvivalPvP).Name;
 }

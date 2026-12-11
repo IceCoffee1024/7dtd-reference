@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000843 RID: 2115
+// Token: 0x02000844 RID: 2116
 [Preserve]
 public class NetPackageQuestEvent : NetPackage
 {
-	// Token: 0x06003D99 RID: 15769 RVA: 0x00187B2A File Offset: 0x00185D2A
+	// Token: 0x06003DB8 RID: 15800 RVA: 0x001883D6 File Offset: 0x001865D6
 	public NetPackageQuestEvent Setup(NetPackageQuestEvent.QuestEventTypes _eventType, int _entityID)
 	{
 		this.eventType = _eventType;
@@ -15,7 +15,7 @@ public class NetPackageQuestEvent : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003D9A RID: 15770 RVA: 0x00187B3B File Offset: 0x00185D3B
+	// Token: 0x06003DB9 RID: 15801 RVA: 0x001883E7 File Offset: 0x001865E7
 	public NetPackageQuestEvent Setup(NetPackageQuestEvent.QuestEventTypes _eventType, int _entityID, int _traderID, int _overrideFactionPoints)
 	{
 		this.eventType = _eventType;
@@ -25,7 +25,7 @@ public class NetPackageQuestEvent : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003D9B RID: 15771 RVA: 0x00187B5B File Offset: 0x00185D5B
+	// Token: 0x06003DBA RID: 15802 RVA: 0x00188407 File Offset: 0x00186607
 	public NetPackageQuestEvent Setup(NetPackageQuestEvent.QuestEventTypes _eventType, int _entityID, Vector3 _prefabPos, int _questCode)
 	{
 		this.entityID = _entityID;
@@ -35,7 +35,7 @@ public class NetPackageQuestEvent : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003D9C RID: 15772 RVA: 0x00187B7B File Offset: 0x00185D7B
+	// Token: 0x06003DBB RID: 15803 RVA: 0x00188427 File Offset: 0x00186627
 	public NetPackageQuestEvent Setup(NetPackageQuestEvent.QuestEventTypes _eventType, int _entityID, Vector3 _prefabPos, int _questCode, ulong _extraData)
 	{
 		this.entityID = _entityID;
@@ -46,7 +46,7 @@ public class NetPackageQuestEvent : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003D9D RID: 15773 RVA: 0x00187BA3 File Offset: 0x00185DA3
+	// Token: 0x06003DBC RID: 15804 RVA: 0x0018844F File Offset: 0x0018664F
 	public NetPackageQuestEvent Setup(NetPackageQuestEvent.QuestEventTypes _eventType, int _entityID, Vector3 _prefabPos)
 	{
 		this.entityID = _entityID;
@@ -55,7 +55,7 @@ public class NetPackageQuestEvent : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003D9E RID: 15774 RVA: 0x00187BBB File Offset: 0x00185DBB
+	// Token: 0x06003DBD RID: 15805 RVA: 0x00188467 File Offset: 0x00186667
 	public NetPackageQuestEvent Setup(NetPackageQuestEvent.QuestEventTypes _eventType, int _entityID, string _questID, FastTags<TagGroup.Global> _questTags, Vector3 _prefabPos, int[] _sharedWithList)
 	{
 		this.entityID = _entityID;
@@ -67,7 +67,7 @@ public class NetPackageQuestEvent : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003D9F RID: 15775 RVA: 0x00187BEB File Offset: 0x00185DEB
+	// Token: 0x06003DBE RID: 15806 RVA: 0x00188497 File Offset: 0x00186697
 	public NetPackageQuestEvent Setup(NetPackageQuestEvent.QuestEventTypes _eventType, int _entityID, Vector3 _prefabPos, ObjectiveFetchFromContainer.FetchModeTypes _fetchModeType)
 	{
 		this.entityID = _entityID;
@@ -77,7 +77,7 @@ public class NetPackageQuestEvent : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003DA0 RID: 15776 RVA: 0x00187C0B File Offset: 0x00185E0B
+	// Token: 0x06003DBF RID: 15807 RVA: 0x001884B7 File Offset: 0x001866B7
 	public NetPackageQuestEvent Setup(NetPackageQuestEvent.QuestEventTypes _eventType, int _entityID, Vector3 _prefabPos, ObjectiveFetchFromContainer.FetchModeTypes _fetchModeType, int[] _sharedWithList)
 	{
 		this.entityID = _entityID;
@@ -88,7 +88,7 @@ public class NetPackageQuestEvent : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003DA1 RID: 15777 RVA: 0x00187C33 File Offset: 0x00185E33
+	// Token: 0x06003DC0 RID: 15808 RVA: 0x001884DF File Offset: 0x001866DF
 	public NetPackageQuestEvent Setup(NetPackageQuestEvent.QuestEventTypes _eventType, int _entityID, int _questCode, string _completeEvent, Vector3 _prefabPos, string _blockIndex, int[] _sharedWithList)
 	{
 		this.entityID = _entityID;
@@ -101,7 +101,7 @@ public class NetPackageQuestEvent : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003DA2 RID: 15778 RVA: 0x00187C6B File Offset: 0x00185E6B
+	// Token: 0x06003DC1 RID: 15809 RVA: 0x00188517 File Offset: 0x00186717
 	public NetPackageQuestEvent Setup(NetPackageQuestEvent.QuestEventTypes _eventType, int _entityID, Vector3 _prefabPos, bool _subscribeTo)
 	{
 		this.entityID = _entityID;
@@ -111,7 +111,7 @@ public class NetPackageQuestEvent : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003DA3 RID: 15779 RVA: 0x00187C8B File Offset: 0x00185E8B
+	// Token: 0x06003DC2 RID: 15810 RVA: 0x00188537 File Offset: 0x00186737
 	public NetPackageQuestEvent Setup(NetPackageQuestEvent.QuestEventTypes _eventType, int _entityID, int _questCode, string _completeEvent, Vector3 _prefabPos, List<Vector3i> _activateList)
 	{
 		this.entityID = _entityID;
@@ -123,7 +123,7 @@ public class NetPackageQuestEvent : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003DA4 RID: 15780 RVA: 0x00187CBB File Offset: 0x00185EBB
+	// Token: 0x06003DC3 RID: 15811 RVA: 0x00188567 File Offset: 0x00186767
 	public NetPackageQuestEvent Setup(NetPackageQuestEvent.QuestEventTypes _eventType, int _entityID, int _questCode, string _questID, Vector3 _prefabPos, int[] _sharedWithList)
 	{
 		this.entityID = _entityID;
@@ -135,7 +135,7 @@ public class NetPackageQuestEvent : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003DA5 RID: 15781 RVA: 0x00187CEC File Offset: 0x00185EEC
+	// Token: 0x06003DC4 RID: 15812 RVA: 0x00188598 File Offset: 0x00186798
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.entityID = _reader.ReadInt32();
@@ -229,7 +229,7 @@ public class NetPackageQuestEvent : NetPackage
 		this.extraData = _reader.ReadUInt64();
 	}
 
-	// Token: 0x06003DA6 RID: 15782 RVA: 0x00187EC4 File Offset: 0x001860C4
+	// Token: 0x06003DC5 RID: 15813 RVA: 0x00188770 File Offset: 0x00186970
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -321,7 +321,7 @@ public class NetPackageQuestEvent : NetPackage
 		_writer.Write(this.extraData);
 	}
 
-	// Token: 0x06003DA7 RID: 15783 RVA: 0x001880C8 File Offset: 0x001862C8
+	// Token: 0x06003DC6 RID: 15814 RVA: 0x00188974 File Offset: 0x00186B74
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -495,88 +495,88 @@ public class NetPackageQuestEvent : NetPackage
 		}
 	}
 
-	// Token: 0x040031FB RID: 12795
+	// Token: 0x0400320D RID: 12813
 	public int entityID;
 
-	// Token: 0x040031FC RID: 12796
+	// Token: 0x0400320E RID: 12814
 	public Vector3 prefabPos;
 
-	// Token: 0x040031FD RID: 12797
+	// Token: 0x0400320F RID: 12815
 	public FastTags<TagGroup.Global> questTags;
 
-	// Token: 0x040031FE RID: 12798
+	// Token: 0x04003210 RID: 12816
 	public NetPackageQuestEvent.QuestEventTypes eventType;
 
-	// Token: 0x040031FF RID: 12799
+	// Token: 0x04003211 RID: 12817
 	public ObjectiveFetchFromContainer.FetchModeTypes FetchModeType;
 
-	// Token: 0x04003200 RID: 12800
+	// Token: 0x04003212 RID: 12818
 	public bool SubscribeTo;
 
-	// Token: 0x04003201 RID: 12801
+	// Token: 0x04003213 RID: 12819
 	public int PartyCount;
 
-	// Token: 0x04003202 RID: 12802
+	// Token: 0x04003214 RID: 12820
 	public int questCode;
 
-	// Token: 0x04003203 RID: 12803
+	// Token: 0x04003215 RID: 12821
 	public int factionPointOverride;
 
-	// Token: 0x04003204 RID: 12804
+	// Token: 0x04003216 RID: 12822
 	public string blockIndex = "";
 
-	// Token: 0x04003205 RID: 12805
+	// Token: 0x04003217 RID: 12823
 	public string eventName = "";
 
-	// Token: 0x04003206 RID: 12806
+	// Token: 0x04003218 RID: 12824
 	public string questID;
 
-	// Token: 0x04003207 RID: 12807
+	// Token: 0x04003219 RID: 12825
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ulong extraData;
 
-	// Token: 0x04003208 RID: 12808
+	// Token: 0x0400321A RID: 12826
 	public List<Vector3i> activateList;
 
-	// Token: 0x04003209 RID: 12809
+	// Token: 0x0400321B RID: 12827
 	public int[] SharedWithList;
 
-	// Token: 0x02000844 RID: 2116
+	// Token: 0x02000845 RID: 2117
 	public enum QuestEventTypes
 	{
-		// Token: 0x0400320B RID: 12811
+		// Token: 0x0400321D RID: 12829
 		TryRallyMarker,
-		// Token: 0x0400320C RID: 12812
+		// Token: 0x0400321E RID: 12830
 		ConfirmRallyMarker,
-		// Token: 0x0400320D RID: 12813
+		// Token: 0x0400321F RID: 12831
 		RallyMarkerActivated,
-		// Token: 0x0400320E RID: 12814
+		// Token: 0x04003220 RID: 12832
 		RallyMarkerLocked,
-		// Token: 0x0400320F RID: 12815
+		// Token: 0x04003221 RID: 12833
 		RallyMarker_PlayerLocked,
-		// Token: 0x04003210 RID: 12816
+		// Token: 0x04003222 RID: 12834
 		RallyMarker_BedrollLocked,
-		// Token: 0x04003211 RID: 12817
+		// Token: 0x04003223 RID: 12835
 		RallyMarker_LandClaimLocked,
-		// Token: 0x04003212 RID: 12818
+		// Token: 0x04003224 RID: 12836
 		LockPOI,
-		// Token: 0x04003213 RID: 12819
+		// Token: 0x04003225 RID: 12837
 		UnlockPOI,
-		// Token: 0x04003214 RID: 12820
+		// Token: 0x04003226 RID: 12838
 		ClearSleeper,
-		// Token: 0x04003215 RID: 12821
+		// Token: 0x04003227 RID: 12839
 		ShowSleeperVolume,
-		// Token: 0x04003216 RID: 12822
+		// Token: 0x04003228 RID: 12840
 		HideSleeperVolume,
-		// Token: 0x04003217 RID: 12823
+		// Token: 0x04003229 RID: 12841
 		SetupFetch,
-		// Token: 0x04003218 RID: 12824
+		// Token: 0x0400322A RID: 12842
 		SetupRestorePower,
-		// Token: 0x04003219 RID: 12825
+		// Token: 0x0400322B RID: 12843
 		FinishManagedQuest,
-		// Token: 0x0400321A RID: 12826
+		// Token: 0x0400322C RID: 12844
 		POILocked,
-		// Token: 0x0400321B RID: 12827
+		// Token: 0x0400322D RID: 12845
 		ResetTraderQuests
 	}
 }

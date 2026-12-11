@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A0E RID: 6670
+	// Token: 0x02001A20 RID: 6688
 	[Preserve]
 	public class ActionResetSleepers : BaseAction
 	{
-		// Token: 0x0600CBBD RID: 52157 RVA: 0x004A65C2 File Offset: 0x004A47C2
+		// Token: 0x0600CC2D RID: 52269 RVA: 0x004A98FA File Offset: 0x004A7AFA
 		public override BaseAction.ActionCompleteStates OnPerformAction()
 		{
 			GameManager.Instance.World.ResetSleeperVolumes();
@@ -15,7 +15,7 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CBBE RID: 52158 RVA: 0x004A65DE File Offset: 0x004A47DE
+		// Token: 0x0600CC2E RID: 52270 RVA: 0x004A9916 File Offset: 0x004A7B16
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{

@@ -2,10 +2,10 @@
 using System.Collections;
 using System.Xml.Linq;
 
-// Token: 0x02000D5F RID: 3423
+// Token: 0x02000D60 RID: 3424
 public class WorldGlobalFromXml
 {
-	// Token: 0x06006776 RID: 26486 RVA: 0x00292544 File Offset: 0x00290744
+	// Token: 0x06006797 RID: 26519 RVA: 0x002938D4 File Offset: 0x00291AD4
 	public static IEnumerator Load(XmlFile _xmlFile)
 	{
 		XElement root = _xmlFile.XmlDoc.Root;
@@ -26,7 +26,7 @@ public class WorldGlobalFromXml
 		yield break;
 	}
 
-	// Token: 0x06006777 RID: 26487 RVA: 0x00292553 File Offset: 0x00290753
+	// Token: 0x06006798 RID: 26520 RVA: 0x002938E3 File Offset: 0x00291AE3
 	public static void Reload(XmlFile xmlFile)
 	{
 		ThreadManager.RunCoroutineSync(WorldGlobalFromXml.Load(xmlFile));

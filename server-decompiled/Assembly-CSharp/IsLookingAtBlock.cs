@@ -1,22 +1,22 @@
 ﻿using System;
 using System.Xml.Linq;
 
-// Token: 0x0200069D RID: 1693
+// Token: 0x0200069C RID: 1692
 public class IsLookingAtBlock : RequirementBase
 {
-	// Token: 0x0600359D RID: 13725 RVA: 0x00162006 File Offset: 0x00160206
+	// Token: 0x060035B4 RID: 13748 RVA: 0x001625DE File Offset: 0x001607DE
 	public override bool IsValid(MinEventParams _params)
 	{
 		return base.IsValid(_params);
 	}
 
-	// Token: 0x0600359E RID: 13726 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060035B5 RID: 13749 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void raycast()
 	{
 	}
 
-	// Token: 0x0600359F RID: 13727 RVA: 0x00162014 File Offset: 0x00160214
+	// Token: 0x060035B6 RID: 13750 RVA: 0x001625EC File Offset: 0x001607EC
 	public override bool ParseXAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXAttribute(_attribute);
@@ -37,11 +37,11 @@ public class IsLookingAtBlock : RequirementBase
 		return flag;
 	}
 
-	// Token: 0x04002B62 RID: 11106
+	// Token: 0x04002B6C RID: 11116
 	[PublicizedFrom(EAccessModifier.Private)]
 	public FastTags<TagGroup.Global> tagsToCompare;
 
-	// Token: 0x04002B63 RID: 11107
+	// Token: 0x04002B6D RID: 11117
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hasAllTags;
 }

@@ -3,10 +3,10 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Token: 0x020003B0 RID: 944
+// Token: 0x020003AF RID: 943
 public class DyMeshRegionLoadRequest
 {
-	// Token: 0x06001C0D RID: 7181 RVA: 0x000A6BB6 File Offset: 0x000A4DB6
+	// Token: 0x06001C17 RID: 7191 RVA: 0x000A6CCA File Offset: 0x000A4ECA
 	public static DyMeshRegionLoadRequest Create(long key)
 	{
 		return new DyMeshRegionLoadRequest
@@ -17,7 +17,7 @@ public class DyMeshRegionLoadRequest
 		};
 	}
 
-	// Token: 0x06001C0E RID: 7182 RVA: 0x000A6BDC File Offset: 0x000A4DDC
+	// Token: 0x06001C18 RID: 7192 RVA: 0x000A6CF0 File Offset: 0x000A4EF0
 	public void CreateMeshSync(DynamicMeshRegion region)
 	{
 		GameObject regionMeshRendererFromPool = DynamicMeshItem.GetRegionMeshRendererFromPool();
@@ -32,7 +32,7 @@ public class DyMeshRegionLoadRequest
 		region.SetVisibleNew(region.VisibleChunks == 0 || !region.InBuffer, "create mesh sync finished", true);
 	}
 
-	// Token: 0x06001C0F RID: 7183 RVA: 0x000A6C83 File Offset: 0x000A4E83
+	// Token: 0x06001C19 RID: 7193 RVA: 0x000A6D97 File Offset: 0x000A4F97
 	public IEnumerator CreateMeshCoroutine(DynamicMeshRegion region)
 	{
 		GameObject newRegionObject = DynamicMeshItem.GetRegionMeshRendererFromPool();
@@ -48,7 +48,7 @@ public class DyMeshRegionLoadRequest
 		yield break;
 	}
 
-	// Token: 0x06001C10 RID: 7184 RVA: 0x000A6C99 File Offset: 0x000A4E99
+	// Token: 0x06001C1A RID: 7194 RVA: 0x000A6DAD File Offset: 0x000A4FAD
 	public IEnumerator CreateOpaqueMesh(MeshLists cache, GameObject parent, int maxMsPerFrame)
 	{
 		if (cache.Vertices.Count == 0)
@@ -112,7 +112,7 @@ public class DyMeshRegionLoadRequest
 		yield break;
 	}
 
-	// Token: 0x06001C11 RID: 7185 RVA: 0x000A6CB8 File Offset: 0x000A4EB8
+	// Token: 0x06001C1B RID: 7195 RVA: 0x000A6DCC File Offset: 0x000A4FCC
 	public void CreateOpaqueMeshSync(MeshLists cache, GameObject parent, int maxMsPerFrame)
 	{
 		if (cache.Vertices.Count == 0)
@@ -145,7 +145,7 @@ public class DyMeshRegionLoadRequest
 		mesh.UploadMeshData(DynamicMeshThread.LockMeshesAfterGenerating);
 	}
 
-	// Token: 0x06001C12 RID: 7186 RVA: 0x000A6DA2 File Offset: 0x000A4FA2
+	// Token: 0x06001C1C RID: 7196 RVA: 0x000A6EB6 File Offset: 0x000A50B6
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator CreateTerrainGo(MeshLists cache, GameObject parent, int maxMsPerFrame)
 	{
@@ -253,7 +253,7 @@ public class DyMeshRegionLoadRequest
 		yield break;
 	}
 
-	// Token: 0x06001C13 RID: 7187 RVA: 0x000A6DC0 File Offset: 0x000A4FC0
+	// Token: 0x06001C1D RID: 7197 RVA: 0x000A6ED4 File Offset: 0x000A50D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CreateTerrainGoSync(MeshLists cache, GameObject parent, int maxMsPerFrame)
 	{
@@ -313,12 +313,12 @@ public class DyMeshRegionLoadRequest
 		mesh.UploadMeshData(DynamicMeshThread.LockMeshesAfterGenerating);
 	}
 
-	// Token: 0x04001247 RID: 4679
+	// Token: 0x0400124A RID: 4682
 	public long Key;
 
-	// Token: 0x04001248 RID: 4680
+	// Token: 0x0400124B RID: 4683
 	public MeshLists OpaqueMesh;
 
-	// Token: 0x04001249 RID: 4681
+	// Token: 0x0400124C RID: 4684
 	public MeshLists TerrainMesh;
 }

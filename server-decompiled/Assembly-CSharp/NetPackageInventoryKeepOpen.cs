@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x0200080C RID: 2060
+// Token: 0x0200080D RID: 2061
 [Preserve]
 public class NetPackageInventoryKeepOpen : NetPackage
 {
-	// Token: 0x17000670 RID: 1648
-	// (get) Token: 0x06003C75 RID: 15477 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x1700066F RID: 1647
+	// (get) Token: 0x06003C94 RID: 15508 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -15,18 +15,18 @@ public class NetPackageInventoryKeepOpen : NetPackage
 		}
 	}
 
-	// Token: 0x06003C76 RID: 15478 RVA: 0x0012B879 File Offset: 0x00129A79
+	// Token: 0x06003C95 RID: 15509 RVA: 0x0012BD11 File Offset: 0x00129F11
 	public NetPackageInventoryKeepOpen Setup()
 	{
 		return this;
 	}
 
-	// Token: 0x06003C77 RID: 15479 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06003C96 RID: 15510 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void read(PooledBinaryReader _br)
 	{
 	}
 
-	// Token: 0x06003C78 RID: 15480 RVA: 0x0018384C File Offset: 0x00181A4C
+	// Token: 0x06003C97 RID: 15511 RVA: 0x001840F8 File Offset: 0x001822F8
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		LockManager.Instance.ProcessKeepOpen(base.Sender.entityId);

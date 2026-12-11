@@ -1,5 +1,5 @@
 ﻿using System;
 
-// Token: 0x020009E9 RID: 2537
-// (Invoke) Token: 0x06004A7A RID: 19066
+// Token: 0x020009EB RID: 2539
+// (Invoke) Token: 0x06004A9C RID: 19100
 public delegate void QuestEvent_NPCKilled(string name);

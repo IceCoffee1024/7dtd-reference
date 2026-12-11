@@ -2,16 +2,16 @@
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
-// Token: 0x02000C3A RID: 3130
+// Token: 0x02000C3B RID: 3131
 public static class DecoUtils
 {
-	// Token: 0x06005EE7 RID: 24295 RVA: 0x002533D4 File Offset: 0x002515D4
+	// Token: 0x06005F08 RID: 24328 RVA: 0x00254758 File Offset: 0x00252958
 	public static bool IsBigDeco(BlockValue blockValue, Block block)
 	{
 		return block.SmallDecorationRadius > 0 || block.BigDecorationRadius > 0 || block.isOversized;
 	}
 
-	// Token: 0x06005EE8 RID: 24296 RVA: 0x002533F0 File Offset: 0x002515F0
+	// Token: 0x06005F09 RID: 24329 RVA: 0x00254774 File Offset: 0x00252974
 	public static int GetDecoRadius(BlockValue blockValue, Block block)
 	{
 		int num = Math.Max(block.SmallDecorationRadius, block.BigDecorationRadius);
@@ -23,13 +23,13 @@ public static class DecoUtils
 		return num;
 	}
 
-	// Token: 0x06005EE9 RID: 24297 RVA: 0x0025344A File Offset: 0x0025164A
+	// Token: 0x06005F0A RID: 24330 RVA: 0x002547CE File Offset: 0x002529CE
 	public static bool CanPlaceDeco(Chunk cX0Z0, Chunk cX1Z0, Chunk cX0Z1, Chunk cX1Z1, Vector3i blockPos, BlockValue blockValue, DecoUtils.DecoAllowedTest additionalTest = null)
 	{
 		return DecoUtils.CanPlaceDeco(cX0Z0, blockPos, blockValue, additionalTest) && DecoUtils.CanPlaceDeco(cX1Z0, blockPos, blockValue, additionalTest) && DecoUtils.CanPlaceDeco(cX0Z1, blockPos, blockValue, additionalTest) && DecoUtils.CanPlaceDeco(cX1Z1, blockPos, blockValue, additionalTest);
 	}
 
-	// Token: 0x06005EEA RID: 24298 RVA: 0x00253484 File Offset: 0x00251684
+	// Token: 0x06005F0B RID: 24331 RVA: 0x00254808 File Offset: 0x00252A08
 	public static bool CanPlaceDeco(Chunk chunk, Vector3i blockPos, BlockValue blockValue, DecoUtils.DecoAllowedTest additionalTest = null)
 	{
 		DecoUtils.<>c__DisplayClass4_0 CS$<>8__locals1;
@@ -62,7 +62,7 @@ public static class DecoUtils
 		return decoAllowedAt.AllowSmallDeco() && (CS$<>8__locals1.additionalTest == null || CS$<>8__locals1.additionalTest(decoAllowedAt));
 	}
 
-	// Token: 0x06005EEB RID: 24299 RVA: 0x002535C4 File Offset: 0x002517C4
+	// Token: 0x06005F0C RID: 24332 RVA: 0x00254948 File Offset: 0x00252B48
 	public static bool HasDecoAllowed(BlockValue blockValue)
 	{
 		if (blockValue.isair)
@@ -73,7 +73,7 @@ public static class DecoUtils
 		return (!block.isMultiBlock || !blockValue.ischild) && (block.SmallDecorationRadius > 0 || block.BigDecorationRadius > 0 || block.isOversized);
 	}
 
-	// Token: 0x06005EEC RID: 24300 RVA: 0x00253611 File Offset: 0x00251811
+	// Token: 0x06005F0D RID: 24333 RVA: 0x00254995 File Offset: 0x00252B95
 	public static void ApplyDecoAllowed(Chunk cX0Z0, Chunk cX1Z0, Chunk cX0Z1, Chunk cX1Z1, Vector3i blockPos, BlockValue blockValue)
 	{
 		DecoUtils.ApplyDecoAllowed(cX0Z0, blockPos, blockValue);
@@ -82,7 +82,7 @@ public static class DecoUtils
 		DecoUtils.ApplyDecoAllowed(cX1Z1, blockPos, blockValue);
 	}
 
-	// Token: 0x06005EED RID: 24301 RVA: 0x0025363C File Offset: 0x0025183C
+	// Token: 0x06005F0E RID: 24334 RVA: 0x002549C0 File Offset: 0x00252BC0
 	public static void ApplyDecoAllowed(Chunk chunk, Vector3i blockPos, BlockValue blockValue)
 	{
 		if (!DecoUtils.HasDecoAllowed(blockValue))
@@ -98,7 +98,7 @@ public static class DecoUtils
 		DecoUtils.ApplyDecoAllowedForBlockOversized(chunk, num, num2, num3, num4, blockPos, blockValue, block);
 	}
 
-	// Token: 0x06005EEE RID: 24302 RVA: 0x0025369C File Offset: 0x0025189C
+	// Token: 0x06005F0F RID: 24335 RVA: 0x00254A20 File Offset: 0x00252C20
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool CanPlaceBigDecoForBlockDecorationRadius(Chunk chunk, int cxMin, int czMin, int cxMax, int czMax, Vector3i blockPos, BlockValue blockValue, Block block, DecoUtils.DecoAllowedTest additionalTest)
 	{
@@ -133,7 +133,7 @@ public static class DecoUtils
 		return true;
 	}
 
-	// Token: 0x06005EEF RID: 24303 RVA: 0x0025377C File Offset: 0x0025197C
+	// Token: 0x06005F10 RID: 24336 RVA: 0x00254B00 File Offset: 0x00252D00
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ApplyDecoAllowedForBlockDecorationRadius(Chunk chunk, int cxMin, int czMin, int cxMax, int czMax, Vector3i blockPos, BlockValue blockValue, Block block)
 	{
@@ -171,7 +171,7 @@ public static class DecoUtils
 		}
 	}
 
-	// Token: 0x06005EF0 RID: 24304 RVA: 0x00253870 File Offset: 0x00251A70
+	// Token: 0x06005F11 RID: 24337 RVA: 0x00254BF4 File Offset: 0x00252DF4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool CanPlaceBigDecoForBlockOversized(Chunk chunk, int cxMin, int czMin, int cxMax, int czMax, Vector3i blockPos, BlockValue blockValue, Block block, DecoUtils.DecoAllowedTest additionalTest)
 	{
@@ -188,7 +188,7 @@ public static class DecoUtils
 		return true;
 	}
 
-	// Token: 0x06005EF1 RID: 24305 RVA: 0x00253928 File Offset: 0x00251B28
+	// Token: 0x06005F12 RID: 24338 RVA: 0x00254CAC File Offset: 0x00252EAC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ApplyDecoAllowedForBlockOversized(Chunk chunk, int cxMin, int czMin, int cxMax, int czMax, Vector3i blockPos, BlockValue blockValue, Block block)
 	{
@@ -200,7 +200,7 @@ public static class DecoUtils
 		}
 	}
 
-	// Token: 0x06005EF2 RID: 24306 RVA: 0x002539C4 File Offset: 0x00251BC4
+	// Token: 0x06005F13 RID: 24339 RVA: 0x00254D48 File Offset: 0x00252F48
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static bool <CanPlaceDeco>g__CanPlaceBigDecoForBlockPos|4_0(ref DecoUtils.<>c__DisplayClass4_0 A_0)
@@ -213,7 +213,7 @@ public static class DecoUtils
 		return decoAllowedAt.AllowBigDeco() && (A_0.additionalTest == null || A_0.additionalTest(decoAllowedAt));
 	}
 
-	// Token: 0x02000C3B RID: 3131
-	// (Invoke) Token: 0x06005EF4 RID: 24308
+	// Token: 0x02000C3C RID: 3132
+	// (Invoke) Token: 0x06005F15 RID: 24341
 	public delegate bool DecoAllowedTest(EnumDecoAllowed decoAllowed);
 }

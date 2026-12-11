@@ -9,11 +9,11 @@ using UnityEngine.Networking;
 
 namespace Twitch
 {
-	// Token: 0x0200181E RID: 6174
+	// Token: 0x0200182E RID: 6190
 	public class TwitchEntitlementManager : IEntitlementValidator
 	{
-		// Token: 0x170017DC RID: 6108
-		// (get) Token: 0x0600BF5D RID: 48989 RVA: 0x00467884 File Offset: 0x00465A84
+		// Token: 0x170017F2 RID: 6130
+		// (get) Token: 0x0600BFC3 RID: 49091 RVA: 0x0046A918 File Offset: 0x00468B18
 		public string PlatformID
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -23,7 +23,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600BF5E RID: 48990 RVA: 0x004678A6 File Offset: 0x00465AA6
+		// Token: 0x0600BFC4 RID: 49092 RVA: 0x0046A93A File Offset: 0x00468B3A
 		public void Init(IPlatform _owner)
 		{
 			this.owner = _owner;
@@ -34,7 +34,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600BF5F RID: 48991 RVA: 0x004678D4 File Offset: 0x00465AD4
+		// Token: 0x0600BFC5 RID: 49093 RVA: 0x0046A968 File Offset: 0x00468B68
 		public void Init()
 		{
 			TwitchDropAvailabilityManager.Instance.Updated -= this.OnDropsUpdated;
@@ -43,7 +43,7 @@ namespace Twitch
 			TwitchDropAvailabilityManager.Instance.UpdateAll(true);
 		}
 
-		// Token: 0x0600BF60 RID: 48992 RVA: 0x00467928 File Offset: 0x00465B28
+		// Token: 0x0600BFC6 RID: 49094 RVA: 0x0046A9BC File Offset: 0x00468BBC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnDropsUpdated(TwitchDropAvailabilityManager mgr)
 		{
@@ -60,14 +60,14 @@ namespace Twitch
 			this.FetchEntitlements();
 		}
 
-		// Token: 0x0600BF61 RID: 48993 RVA: 0x004679C0 File Offset: 0x00465BC0
+		// Token: 0x0600BFC7 RID: 49095 RVA: 0x0046AA54 File Offset: 0x00468C54
 		public void FetchEntitlements()
 		{
 			this.isFetching = true;
 			ThreadManager.StartCoroutine(this.FetchEntitlementsCo());
 		}
 
-		// Token: 0x0600BF62 RID: 48994 RVA: 0x004679D5 File Offset: 0x00465BD5
+		// Token: 0x0600BFC8 RID: 49096 RVA: 0x0046AA69 File Offset: 0x00468C69
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator FetchEntitlementsCo()
 		{
@@ -76,10 +76,11 @@ namespace Twitch
 			yield return request.SendWebRequest();
 			if (request.result != UnityWebRequest.Result.Success)
 			{
-				Log.Warning("Failed to fetch Twitch entitlements: " + request.error);
+				Log.Warning(string.Format("Failed to fetch Twitch entitlements. Result: {0}, Error: {1}", request.result, request.error));
 				this.isFetching = false;
 				yield break;
 			}
+			this.hasLinkedAccount = true;
 			JArray jarray = (JArray)JObject.Parse(request.downloadHandler.text)["data"];
 			TwitchEntitlementManager.entitlements.Clear();
 			foreach (JToken jtoken in jarray)
@@ -96,17 +97,17 @@ namespace Twitch
 			}
 			yield return this.FulfillEntitlementsCo(null);
 			this.isFetching = false;
-			Log.Out("Successfully fetched Twitch entitlements");
+			Log.Out(string.Format("Successfully fetched Twitch entitlements. Count: {0}", TwitchEntitlementManager.entitlements.Count));
 			yield break;
 		}
 
-		// Token: 0x0600BF63 RID: 48995 RVA: 0x004679E4 File Offset: 0x00465BE4
+		// Token: 0x0600BFC9 RID: 49097 RVA: 0x0046AA78 File Offset: 0x00468C78
 		public void FulfillEntitlements(Action onSuccess = null)
 		{
 			GameManager.Instance.StartCoroutine(this.FulfillEntitlementsCo(onSuccess));
 		}
 
-		// Token: 0x0600BF64 RID: 48996 RVA: 0x004679F8 File Offset: 0x00465BF8
+		// Token: 0x0600BFCA RID: 49098 RVA: 0x0046AA8C File Offset: 0x00468C8C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator FulfillEntitlementsCo(Action onSuccess)
 		{
@@ -171,7 +172,7 @@ namespace Twitch
 			yield break;
 		}
 
-		// Token: 0x0600BF65 RID: 48997 RVA: 0x00467A0E File Offset: 0x00465C0E
+		// Token: 0x0600BFCB RID: 49099 RVA: 0x0046AAA2 File Offset: 0x00468CA2
 		public void SerializeEntitlements()
 		{
 			JsonConvert.SerializeObject(new EntitlementListWrapper
@@ -180,62 +181,62 @@ namespace Twitch
 			}, Formatting.Indented);
 		}
 
-		// Token: 0x0600BF66 RID: 48998 RVA: 0x00467A27 File Offset: 0x00465C27
+		// Token: 0x0600BFCC RID: 49100 RVA: 0x0046AABB File Offset: 0x00468CBB
 		public bool IsAvailableOnPlatform(EntitlementSetEnum _set)
 		{
 			return TwitchEntitlementManager.EntitlementSetToTwitchMap.ContainsKey(_set);
 		}
 
-		// Token: 0x0600BF67 RID: 48999 RVA: 0x00467A34 File Offset: 0x00465C34
+		// Token: 0x0600BFCD RID: 49101 RVA: 0x0046AAC8 File Offset: 0x00468CC8
 		public bool HasEntitlement(EntitlementSetEnum _set)
 		{
 			string id;
-			return TwitchEntitlementManager.EntitlementSetToTwitchMap.TryGetValue(_set, out id) && TwitchEntitlementManager.entitlements.Exists((Entitlement e) => e.benefit_id == id);
+			return TwitchEntitlementManager.EntitlementSetToTwitchMap.TryGetValue(_set, out id) && ((this.hasLinkedAccount && TwitchEntitlementManager.linkedAccountEntitlements.Contains(_set)) || TwitchEntitlementManager.entitlements.Exists((Entitlement e) => e.benefit_id == id));
 		}
 
-		// Token: 0x0600BF68 RID: 49000 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x0600BFCE RID: 49102 RVA: 0x00010C96 File Offset: 0x0000EE96
 		public bool IsEntitlementPurchasable(EntitlementSetEnum _set)
 		{
 			return false;
 		}
 
-		// Token: 0x0600BF69 RID: 49001 RVA: 0x00467A72 File Offset: 0x00465C72
+		// Token: 0x0600BFCF RID: 49103 RVA: 0x0046AB1D File Offset: 0x00468D1D
 		public string GetEntitlementSetId(EntitlementSetEnum _entitlementSet)
 		{
 			return TwitchEntitlementManager.EntitlementSetToTwitchMap.GetValueOrDefault(_entitlementSet);
 		}
 
-		// Token: 0x0600BF6A RID: 49002 RVA: 0x00467A80 File Offset: 0x00465C80
+		// Token: 0x0600BFD0 RID: 49104 RVA: 0x0046AB2C File Offset: 0x00468D2C
 		public DateTime? GetAcquiredDate(EntitlementSetEnum _entitlementSet)
 		{
 			return null;
 		}
 
-		// Token: 0x0600BF6B RID: 49003 RVA: 0x00467A96 File Offset: 0x00465C96
+		// Token: 0x0600BFD1 RID: 49105 RVA: 0x0046AB42 File Offset: 0x00468D42
 		public bool IsFetchingEntitlements()
 		{
 			return this.isFetching;
 		}
 
-		// Token: 0x0600BF6C RID: 49004 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x0600BFD2 RID: 49106 RVA: 0x00010C96 File Offset: 0x0000EE96
 		public bool OpenStore(EntitlementSetEnum _set, Action<EntitlementSetEnum> _onDlcPurchased)
 		{
 			return false;
 		}
 
-		// Token: 0x04008F0E RID: 36622
+		// Token: 0x04008F70 RID: 36720
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string FETCH_URL = "https://xjjvn6hovg33dqetux65clszte0vhysi.lambda-url.us-east-2.on.aws/?platform_id=";
 
-		// Token: 0x04008F0F RID: 36623
+		// Token: 0x04008F71 RID: 36721
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string FULFILLMENT_URL = "https://ev2dltb7u2pdtwuaphayq5icdy0nmtsx.lambda-url.us-east-2.on.aws/?platform_id=";
 
-		// Token: 0x04008F10 RID: 36624
+		// Token: 0x04008F72 RID: 36722
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static EnumDictionary<EntitlementSetEnum, string> EntitlementSetToTwitchMap = new EnumDictionary<EntitlementSetEnum, string>();
 
-		// Token: 0x04008F11 RID: 36625
+		// Token: 0x04008F73 RID: 36723
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static EnumDictionary<EPlatformIdentifier, string> platformIdentifierToPrefix = new EnumDictionary<EPlatformIdentifier, string>
 		{
@@ -253,19 +254,34 @@ namespace Twitch
 			}
 		};
 
-		// Token: 0x04008F12 RID: 36626
+		// Token: 0x04008F74 RID: 36724
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly List<Entitlement> entitlements = new List<Entitlement>();
 
-		// Token: 0x04008F13 RID: 36627
+		// Token: 0x04008F75 RID: 36725
+		[PublicizedFrom(EAccessModifier.Private)]
+		public static readonly HashSet<EntitlementSetEnum> linkedAccountEntitlements = new HashSet<EntitlementSetEnum>
+		{
+			EntitlementSetEnum.TwitchPimpHatPurpleCosmetic,
+			EntitlementSetEnum.TwitchPimpHatBlueCosmetic,
+			EntitlementSetEnum.TwitchMoPowerStoreGearOutfitCosmetic,
+			EntitlementSetEnum.TwitchMoPowerStoreGearHatCosmetic,
+			EntitlementSetEnum.TwitchWatcherCosmetic
+		};
+
+		// Token: 0x04008F76 RID: 36726
+		[PublicizedFrom(EAccessModifier.Private)]
+		public bool hasLinkedAccount;
+
+		// Token: 0x04008F77 RID: 36727
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IPlatform owner;
 
-		// Token: 0x04008F14 RID: 36628
+		// Token: 0x04008F78 RID: 36728
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool isFetching;
 
-		// Token: 0x04008F15 RID: 36629
+		// Token: 0x04008F79 RID: 36729
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string prefix;
 	}

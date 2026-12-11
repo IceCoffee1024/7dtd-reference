@@ -4,10 +4,10 @@ using Webserver.FileCache;
 
 namespace Webserver.UrlHandlers
 {
-	// Token: 0x02001B55 RID: 6997
+	// Token: 0x02001B67 RID: 7015
 	public class StaticHandler : AbsHandler
 	{
-		// Token: 0x0600D213 RID: 53779 RVA: 0x004C1AC0 File Offset: 0x004BFCC0
+		// Token: 0x0600D283 RID: 53891 RVA: 0x004C4E80 File Offset: 0x004C3080
 		public StaticHandler(string _filePath, AbstractCache _cache, bool _logMissingFiles, string _moduleName = null)
 			: base(_moduleName, 0)
 		{
@@ -16,7 +16,7 @@ namespace Webserver.UrlHandlers
 			this.logMissingFiles = _logMissingFiles;
 		}
 
-		// Token: 0x0600D214 RID: 53780 RVA: 0x004C1B10 File Offset: 0x004BFD10
+		// Token: 0x0600D284 RID: 53892 RVA: 0x004C4ED0 File Offset: 0x004C30D0
 		public override void HandleRequest(RequestContext _context)
 		{
 			string text = _context.RequestPath.Remove(0, this.urlBasePath.Length);
@@ -35,15 +35,15 @@ namespace Webserver.UrlHandlers
 			}
 		}
 
-		// Token: 0x04009F66 RID: 40806
+		// Token: 0x04009FD1 RID: 40913
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly AbstractCache cache;
 
-		// Token: 0x04009F67 RID: 40807
+		// Token: 0x04009FD2 RID: 40914
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly string datapath;
 
-		// Token: 0x04009F68 RID: 40808
+		// Token: 0x04009FD3 RID: 40915
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly bool logMissingFiles;
 	}

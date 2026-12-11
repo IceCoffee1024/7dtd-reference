@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Text;
 
-// Token: 0x020013E0 RID: 5088
+// Token: 0x020013E5 RID: 5093
 public static class ByteLengthUtils
 {
-	// Token: 0x06009FD0 RID: 40912 RVA: 0x003C5828 File Offset: 0x003C3A28
+	// Token: 0x0600A009 RID: 40969 RVA: 0x003C7D78 File Offset: 0x003C5F78
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int GetBinaryWriter7BitEncodedIntLength(int value)
 	{
@@ -16,7 +16,7 @@ public static class ByteLengthUtils
 		return num + 1;
 	}
 
-	// Token: 0x06009FD1 RID: 40913 RVA: 0x003C5850 File Offset: 0x003C3A50
+	// Token: 0x0600A00A RID: 40970 RVA: 0x003C7DA0 File Offset: 0x003C5FA0
 	public static int GetBinaryWriterLength(this string text, Encoding encoding)
 	{
 		int byteCount = encoding.GetByteCount(text);

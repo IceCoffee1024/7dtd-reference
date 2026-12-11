@@ -1,18 +1,18 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x02000B11 RID: 2833
+// Token: 0x02000B13 RID: 2835
 [PublicizedFrom(EAccessModifier.Internal)]
 public class ChannelCalculator
 {
-	// Token: 0x060053C7 RID: 21447 RVA: 0x00202E57 File Offset: 0x00201057
+	// Token: 0x060053EA RID: 21482 RVA: 0x0020396F File Offset: 0x00201B6F
 	public ChannelCalculator(WorldBase _world)
 	{
 		this.world = _world;
 	}
 
 	// Token: 0x17000932 RID: 2354
-	// (get) Token: 0x060053C8 RID: 21448 RVA: 0x00202E66 File Offset: 0x00201066
+	// (get) Token: 0x060053EB RID: 21483 RVA: 0x0020397E File Offset: 0x00201B7E
 	public static HashSet<Vector3i> list
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -27,7 +27,7 @@ public class ChannelCalculator
 	}
 
 	// Token: 0x17000933 RID: 2355
-	// (get) Token: 0x060053C9 RID: 21449 RVA: 0x00202E7E File Offset: 0x0020107E
+	// (get) Token: 0x060053EC RID: 21484 RVA: 0x00203996 File Offset: 0x00201B96
 	public static List<Vector3i> list2
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -41,7 +41,7 @@ public class ChannelCalculator
 		}
 	}
 
-	// Token: 0x060053CA RID: 21450 RVA: 0x00202E98 File Offset: 0x00201098
+	// Token: 0x060053ED RID: 21485 RVA: 0x002039B0 File Offset: 0x00201BB0
 	public void BlockRemovedAt(Vector3i _pos, HashSet<Vector3i> _stab0Positions)
 	{
 		BlockValue block = this.world.GetBlock(_pos);
@@ -71,7 +71,7 @@ public class ChannelCalculator
 		}
 	}
 
-	// Token: 0x060053CB RID: 21451 RVA: 0x00202F7C File Offset: 0x0020117C
+	// Token: 0x060053EE RID: 21486 RVA: 0x00203A94 File Offset: 0x00201C94
 	public void BlockPlacedAt(Vector3i _pos, bool _isForceFullStab)
 	{
 		int num = 15;
@@ -125,7 +125,7 @@ public class ChannelCalculator
 		}
 	}
 
-	// Token: 0x060053CC RID: 21452 RVA: 0x002030E4 File Offset: 0x002012E4
+	// Token: 0x060053EF RID: 21487 RVA: 0x00203BFC File Offset: 0x00201DFC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int getMaxStabilityAround(Vector3i _pos, out bool _bFromDownwards)
 	{
@@ -150,7 +150,7 @@ public class ChannelCalculator
 		return num;
 	}
 
-	// Token: 0x060053CD RID: 21453 RVA: 0x00203168 File Offset: 0x00201368
+	// Token: 0x060053F0 RID: 21488 RVA: 0x00203C80 File Offset: 0x00201E80
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CalcChangedPositionsFromRemove(Vector3i _pos, List<Vector3i> _neighbors, HashSet<Vector3i> _stab0Positions, IChunk chunk = null)
 	{
@@ -192,7 +192,7 @@ public class ChannelCalculator
 		}
 	}
 
-	// Token: 0x060053CE RID: 21454 RVA: 0x002032AC File Offset: 0x002014AC
+	// Token: 0x060053F1 RID: 21489 RVA: 0x00203DC4 File Offset: 0x00201FC4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsBlockSupportedByNeighbor(Vector3i _blockPos)
 	{
@@ -217,7 +217,7 @@ public class ChannelCalculator
 		return false;
 	}
 
-	// Token: 0x060053CF RID: 21455 RVA: 0x00203368 File Offset: 0x00201568
+	// Token: 0x060053F2 RID: 21490 RVA: 0x00203E80 File Offset: 0x00202080
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ChangeStability(Vector3i _pos, int _stab, List<Vector3i> _changedPositions, HashSet<Vector3i> _stab0Positions = null, IChunk chunk = null)
 	{
@@ -264,16 +264,16 @@ public class ChannelCalculator
 		}
 	}
 
-	// Token: 0x040041AC RID: 16812
+	// Token: 0x040041C0 RID: 16832
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly WorldBase world;
 
-	// Token: 0x040041AD RID: 16813
+	// Token: 0x040041C1 RID: 16833
 	[ThreadStatic]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static HashSet<Vector3i> List;
 
-	// Token: 0x040041AE RID: 16814
+	// Token: 0x040041C2 RID: 16834
 	[ThreadStatic]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<Vector3i> List2;

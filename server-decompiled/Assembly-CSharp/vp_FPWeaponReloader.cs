@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001634 RID: 5684
+// Token: 0x02001639 RID: 5689
 [RequireComponent(typeof(vp_FPWeapon))]
 public class vp_FPWeaponReloader : vp_WeaponReloader
 {
-	// Token: 0x0600B1AB RID: 45483 RVA: 0x004259F4 File Offset: 0x00423BF4
+	// Token: 0x0600B1E4 RID: 45540 RVA: 0x004281D4 File Offset: 0x004263D4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnStart_Reload()
 	{
@@ -21,6 +21,6 @@ public class vp_FPWeaponReloader : vp_WeaponReloader
 		((vp_FPWeapon)this.m_Weapon).WeaponModel.GetComponent<Animation>().CrossFade(this.AnimationReload.name);
 	}
 
-	// Token: 0x0400850E RID: 34062
+	// Token: 0x04008532 RID: 34098
 	public AnimationClip AnimationReload;
 }

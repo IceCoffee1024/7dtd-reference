@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x02000584 RID: 1412
+// Token: 0x02000583 RID: 1411
 public static class ItemStackExtensions
 {
-	// Token: 0x06002DEF RID: 11759 RVA: 0x00124484 File Offset: 0x00122684
+	// Token: 0x06002E02 RID: 11778 RVA: 0x001248F4 File Offset: 0x00122AF4
 	public static int GetArrayHashCode(this ItemStack[] _items)
 	{
 		if (_items == null)
@@ -19,7 +19,7 @@ public static class ItemStackExtensions
 		return num;
 	}
 
-	// Token: 0x06002DF0 RID: 11760 RVA: 0x001244C0 File Offset: 0x001226C0
+	// Token: 0x06002E03 RID: 11779 RVA: 0x00124930 File Offset: 0x00122B30
 	public static void ClearItemStackArray(this ItemStack[] _items)
 	{
 		if (_items == null)

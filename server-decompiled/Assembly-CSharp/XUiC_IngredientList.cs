@@ -2,13 +2,13 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F69 RID: 3945
+// Token: 0x02000F6B RID: 3947
 [Preserve]
 public class XUiC_IngredientList : XUiController
 {
-	// Token: 0x17000E7E RID: 3710
-	// (get) Token: 0x06007B3B RID: 31547 RVA: 0x002EACC0 File Offset: 0x002E8EC0
-	// (set) Token: 0x06007B3C RID: 31548 RVA: 0x002EACC8 File Offset: 0x002E8EC8
+	// Token: 0x17000E80 RID: 3712
+	// (get) Token: 0x06007B60 RID: 31584 RVA: 0x002EC3B4 File Offset: 0x002EA5B4
+	// (set) Token: 0x06007B61 RID: 31585 RVA: 0x002EC3BC File Offset: 0x002EA5BC
 	public Recipe Recipe
 	{
 		get
@@ -22,9 +22,9 @@ public class XUiC_IngredientList : XUiController
 		}
 	}
 
-	// Token: 0x17000E7F RID: 3711
-	// (get) Token: 0x06007B3D RID: 31549 RVA: 0x002EACD8 File Offset: 0x002E8ED8
-	// (set) Token: 0x06007B3E RID: 31550 RVA: 0x002EACE0 File Offset: 0x002E8EE0
+	// Token: 0x17000E81 RID: 3713
+	// (get) Token: 0x06007B62 RID: 31586 RVA: 0x002EC3CC File Offset: 0x002EA5CC
+	// (set) Token: 0x06007B63 RID: 31587 RVA: 0x002EC3D4 File Offset: 0x002EA5D4
 	public int CraftingTier
 	{
 		get
@@ -38,7 +38,7 @@ public class XUiC_IngredientList : XUiController
 		}
 	}
 
-	// Token: 0x06007B3F RID: 31551 RVA: 0x002EACF0 File Offset: 0x002E8EF0
+	// Token: 0x06007B64 RID: 31588 RVA: 0x002EC3E4 File Offset: 0x002EA5E4
 	public override void Init()
 	{
 		base.Init();
@@ -53,7 +53,7 @@ public class XUiC_IngredientList : XUiController
 		}
 	}
 
-	// Token: 0x06007B40 RID: 31552 RVA: 0x002EAD2E File Offset: 0x002E8F2E
+	// Token: 0x06007B65 RID: 31589 RVA: 0x002EC422 File Offset: 0x002EA622
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -61,7 +61,7 @@ public class XUiC_IngredientList : XUiController
 		this.xui.PlayerInventory.OnToolbeltItemsChanged += this.PlayerInventory_OnToolbeltItemsChanged;
 	}
 
-	// Token: 0x06007B41 RID: 31553 RVA: 0x002EAD6E File Offset: 0x002E8F6E
+	// Token: 0x06007B66 RID: 31590 RVA: 0x002EC462 File Offset: 0x002EA662
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -69,21 +69,21 @@ public class XUiC_IngredientList : XUiController
 		this.xui.PlayerInventory.OnToolbeltItemsChanged -= this.PlayerInventory_OnToolbeltItemsChanged;
 	}
 
-	// Token: 0x06007B42 RID: 31554 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x06007B67 RID: 31591 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PlayerInventory_OnToolbeltItemsChanged()
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007B43 RID: 31555 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x06007B68 RID: 31592 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PlayerInventory_OnBackpackItemsChanged()
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007B44 RID: 31556 RVA: 0x002EADB0 File Offset: 0x002E8FB0
+	// Token: 0x06007B69 RID: 31593 RVA: 0x002EC4A4 File Offset: 0x002EA6A4
 	public override void Update(float _dt)
 	{
 		if (this.IsDirty)
@@ -136,15 +136,15 @@ public class XUiC_IngredientList : XUiController
 		base.Update(_dt);
 	}
 
-	// Token: 0x04005B7A RID: 23418
+	// Token: 0x04005B8F RID: 23439
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Recipe recipe;
 
-	// Token: 0x04005B7B RID: 23419
+	// Token: 0x04005B90 RID: 23440
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<XUiController> ingredientEntries = new List<XUiController>();
 
-	// Token: 0x04005B7C RID: 23420
+	// Token: 0x04005B91 RID: 23441
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int craftingTier = -1;
 }

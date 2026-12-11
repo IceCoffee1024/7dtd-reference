@@ -2,12 +2,12 @@
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E49 RID: 3657
+// Token: 0x02000E4B RID: 3659
 [Preserve]
 public class XUiC_PlayGameMenu : XUiController
 {
-	// Token: 0x17000CAE RID: 3246
-	// (get) Token: 0x06006FC7 RID: 28615 RVA: 0x002B5D64 File Offset: 0x002B3F64
+	// Token: 0x17000CB0 RID: 3248
+	// (get) Token: 0x06006FEC RID: 28652 RVA: 0x002B7310 File Offset: 0x002B5510
 	[XuiXmlBinding("has_profile")]
 	public bool HasProfile
 	{
@@ -18,9 +18,9 @@ public class XUiC_PlayGameMenu : XUiController
 		}
 	}
 
-	// Token: 0x17000CAF RID: 3247
-	// (get) Token: 0x06006FC8 RID: 28616 RVA: 0x002B5D73 File Offset: 0x002B3F73
-	// (set) Token: 0x06006FC9 RID: 28617 RVA: 0x002B5D7B File Offset: 0x002B3F7B
+	// Token: 0x17000CB1 RID: 3249
+	// (get) Token: 0x06006FED RID: 28653 RVA: 0x002B731F File Offset: 0x002B551F
+	// (set) Token: 0x06006FEE RID: 28654 RVA: 0x002B7327 File Offset: 0x002B5527
 	[XuiXmlBinding("has_saved_game")]
 	public bool HasSavedGame
 	{
@@ -30,8 +30,8 @@ public class XUiC_PlayGameMenu : XUiController
 		set;
 	}
 
-	// Token: 0x17000CB0 RID: 3248
-	// (get) Token: 0x06006FCA RID: 28618 RVA: 0x002B5D84 File Offset: 0x002B3F84
+	// Token: 0x17000CB2 RID: 3250
+	// (get) Token: 0x06006FEF RID: 28655 RVA: 0x002B7330 File Offset: 0x002B5530
 	[XuiXmlBinding("online_mode")]
 	public bool OnlineMode
 	{
@@ -54,7 +54,7 @@ public class XUiC_PlayGameMenu : XUiController
 		}
 	}
 
-	// Token: 0x06006FCB RID: 28619 RVA: 0x002B5DD4 File Offset: 0x002B3FD4
+	// Token: 0x06006FF0 RID: 28656 RVA: 0x002B7380 File Offset: 0x002B5580
 	[XuiBindEvent("WindowSelected", "parentSelector")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onWindowSelected(XUiC_WindowSelector _sender, string _windowId)
@@ -92,28 +92,28 @@ public class XUiC_PlayGameMenu : XUiController
 		}, -1f, false, null);
 	}
 
-	// Token: 0x06006FCC RID: 28620 RVA: 0x002B5E90 File Offset: 0x002B4090
+	// Token: 0x06006FF1 RID: 28657 RVA: 0x002B743C File Offset: 0x002B563C
 	public override void Init()
 	{
 		base.Init();
 		XUiC_PlayGameMenu.ID = base.WindowGroup.Id;
 	}
 
-	// Token: 0x06006FCD RID: 28621 RVA: 0x002AF555 File Offset: 0x002AD755
+	// Token: 0x06006FF2 RID: 28658 RVA: 0x002B0AF1 File Offset: 0x002AECF1
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
 		base.RefreshBindings();
 	}
 
-	// Token: 0x06006FCE RID: 28622 RVA: 0x002B5EA8 File Offset: 0x002B40A8
+	// Token: 0x06006FF3 RID: 28659 RVA: 0x002B7454 File Offset: 0x002B5654
 	public void SetWindow(string _windowName)
 	{
 		this.parentSelector.SetSelected(_windowName);
 		this.explicitlyRequestedWindow = true;
 	}
 
-	// Token: 0x06006FCF RID: 28623 RVA: 0x002B5EC0 File Offset: 0x002B40C0
+	// Token: 0x06006FF4 RID: 28660 RVA: 0x002B746C File Offset: 0x002B566C
 	public override void OnOpen()
 	{
 		this.HasSavedGame = GameIO.GetPlayerSaves(null, false) > 0;
@@ -142,18 +142,18 @@ public class XUiC_PlayGameMenu : XUiController
 		base.OnOpen();
 	}
 
-	// Token: 0x040054DB RID: 21723
+	// Token: 0x040054F0 RID: 21744
 	public static string ID;
 
-	// Token: 0x040054DC RID: 21724
+	// Token: 0x040054F1 RID: 21745
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool openedBefore;
 
-	// Token: 0x040054DD RID: 21725
+	// Token: 0x040054F2 RID: 21746
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool explicitlyRequestedWindow;
 
-	// Token: 0x040054DE RID: 21726
+	// Token: 0x040054F3 RID: 21747
 	[XuiBindComponent(true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_WindowSelector parentSelector;

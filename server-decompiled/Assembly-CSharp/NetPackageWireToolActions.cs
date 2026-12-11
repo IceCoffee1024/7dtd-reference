@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200087A RID: 2170
+// Token: 0x0200087B RID: 2171
 [Preserve]
 public class NetPackageWireToolActions : NetPackage
 {
-	// Token: 0x06003EB2 RID: 16050 RVA: 0x0018D40B File Offset: 0x0018B60B
+	// Token: 0x06003ED1 RID: 16081 RVA: 0x0018DCCF File Offset: 0x0018BECF
 	public NetPackageWireToolActions Setup(NetPackageWireToolActions.WireActions _operation, Vector3i _tileEntityPosition, int _entityID)
 	{
 		this.currentOperation = _operation;
@@ -15,7 +15,7 @@ public class NetPackageWireToolActions : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003EB3 RID: 16051 RVA: 0x0018D423 File Offset: 0x0018B623
+	// Token: 0x06003ED2 RID: 16082 RVA: 0x0018DCE7 File Offset: 0x0018BEE7
 	public override void read(PooledBinaryReader _br)
 	{
 		this.currentOperation = (NetPackageWireToolActions.WireActions)_br.ReadByte();
@@ -23,7 +23,7 @@ public class NetPackageWireToolActions : NetPackage
 		this.entityID = _br.ReadInt32();
 	}
 
-	// Token: 0x06003EB4 RID: 16052 RVA: 0x0018D449 File Offset: 0x0018B649
+	// Token: 0x06003ED3 RID: 16083 RVA: 0x0018DD0D File Offset: 0x0018BF0D
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -32,7 +32,7 @@ public class NetPackageWireToolActions : NetPackage
 		_bw.Write(this.entityID);
 	}
 
-	// Token: 0x06003EB5 RID: 16053 RVA: 0x0018D478 File Offset: 0x0018B678
+	// Token: 0x06003ED4 RID: 16084 RVA: 0x0018DD3C File Offset: 0x0018BF3C
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -119,24 +119,24 @@ public class NetPackageWireToolActions : NetPackage
 		}
 	}
 
-	// Token: 0x040032E0 RID: 13024
+	// Token: 0x040032F2 RID: 13042
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i tileEntityPosition;
 
-	// Token: 0x040032E1 RID: 13025
+	// Token: 0x040032F3 RID: 13043
 	[PublicizedFrom(EAccessModifier.Private)]
 	public NetPackageWireToolActions.WireActions currentOperation;
 
-	// Token: 0x040032E2 RID: 13026
+	// Token: 0x040032F4 RID: 13044
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int entityID;
 
-	// Token: 0x0200087B RID: 2171
+	// Token: 0x0200087C RID: 2172
 	public enum WireActions
 	{
-		// Token: 0x040032E4 RID: 13028
+		// Token: 0x040032F6 RID: 13046
 		AddWire,
-		// Token: 0x040032E5 RID: 13029
+		// Token: 0x040032F7 RID: 13047
 		RemoveWire
 	}
 }

@@ -7,13 +7,13 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockPlaceholderMap
 {
-	// Token: 0x06000864 RID: 2148 RVA: 0x0003B6FE File Offset: 0x000398FE
+	// Token: 0x06000869 RID: 2153 RVA: 0x0003B696 File Offset: 0x00039896
 	public static void InitStatic()
 	{
 		BlockPlaceholderMap.Instance = new BlockPlaceholderMap();
 	}
 
-	// Token: 0x06000865 RID: 2149 RVA: 0x0003B70A File Offset: 0x0003990A
+	// Token: 0x0600086A RID: 2154 RVA: 0x0003B6A2 File Offset: 0x000398A2
 	public static void Cleanup()
 	{
 		if (BlockPlaceholderMap.Instance != null)
@@ -22,7 +22,7 @@ public class BlockPlaceholderMap
 		}
 	}
 
-	// Token: 0x06000866 RID: 2150 RVA: 0x0003B71D File Offset: 0x0003991D
+	// Token: 0x0600086B RID: 2155 RVA: 0x0003B6B5 File Offset: 0x000398B5
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Clear()
 	{
@@ -30,13 +30,13 @@ public class BlockPlaceholderMap
 		this.placeholders.Clear();
 	}
 
-	// Token: 0x06000867 RID: 2151 RVA: 0x0003B735 File Offset: 0x00039935
+	// Token: 0x0600086C RID: 2156 RVA: 0x0003B6CD File Offset: 0x000398CD
 	public void AddPlaceholder(BlockValue _placeholderBlockValue, BlockValue _targetValue, float _targetProb, string _biome, bool _randomRotation, string _sandboxOption)
 	{
 		this.addPlaceholderInternal(this.placeholders, _placeholderBlockValue, _targetValue, _targetProb, _biome, _randomRotation, _sandboxOption);
 	}
 
-	// Token: 0x06000868 RID: 2152 RVA: 0x0003B74C File Offset: 0x0003994C
+	// Token: 0x0600086D RID: 2157 RVA: 0x0003B6E4 File Offset: 0x000398E4
 	public void AddQuestResetPlaceholder(BlockValue _placeholderBlockValue, BlockValue _targetValue, float _targetProb, string _biome, bool _randomRotation, FastTags<TagGroup.Global> questTags)
 	{
 		if (!this.questResetPlaceholders.ContainsKey(_placeholderBlockValue))
@@ -59,7 +59,7 @@ public class BlockPlaceholderMap
 		this.questResetPlaceholders[_placeholderBlockValue].Add(questPlaceholderEntry2);
 	}
 
-	// Token: 0x06000869 RID: 2153 RVA: 0x0003B81D File Offset: 0x00039A1D
+	// Token: 0x0600086E RID: 2158 RVA: 0x0003B7B5 File Offset: 0x000399B5
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void addPlaceholderInternal(Dictionary<BlockValue, List<BlockPlaceholderMap.PlaceholderTarget>> _map, BlockValue _placeholderBlockValue, BlockValue _targetValue, float _targetProb, string _biome, bool _randomRotation, string _sandboxOption)
 	{
@@ -70,7 +70,7 @@ public class BlockPlaceholderMap
 		_map[_placeholderBlockValue].Add(new BlockPlaceholderMap.PlaceholderTarget(_targetValue, _targetProb, _biome, _randomRotation, _sandboxOption));
 	}
 
-	// Token: 0x0600086A RID: 2154 RVA: 0x0003B850 File Offset: 0x00039A50
+	// Token: 0x0600086F RID: 2159 RVA: 0x0003B7E8 File Offset: 0x000399E8
 	public void AdjustData(BlockValue _blockValue)
 	{
 		List<BlockPlaceholderMap.PlaceholderTarget> list;
@@ -80,20 +80,20 @@ public class BlockPlaceholderMap
 		}
 	}
 
-	// Token: 0x0600086B RID: 2155 RVA: 0x0003B892 File Offset: 0x00039A92
+	// Token: 0x06000870 RID: 2160 RVA: 0x0003B82A File Offset: 0x00039A2A
 	public bool IsReplaceableBlockType(BlockValue _blockValue)
 	{
 		return !_blockValue.isair && this.placeholders.ContainsKey(_blockValue);
 	}
 
-	// Token: 0x0600086C RID: 2156 RVA: 0x0003B8AC File Offset: 0x00039AAC
+	// Token: 0x06000871 RID: 2161 RVA: 0x0003B844 File Offset: 0x00039A44
 	public BlockValue Replace(BlockValue _blockValue, GameRandom _random, int _blockX, int _blockZ, bool _useAlternate = false)
 	{
 		Chunk chunk = (Chunk)GameManager.Instance.World.GetChunkFromWorldPos(_blockX, _blockZ);
 		return this.Replace(_blockValue, _random, chunk, _blockX, 0, _blockZ, FastTags<TagGroup.Global>.none, _useAlternate, true);
 	}
 
-	// Token: 0x0600086D RID: 2157 RVA: 0x0003B8E8 File Offset: 0x00039AE8
+	// Token: 0x06000872 RID: 2162 RVA: 0x0003B880 File Offset: 0x00039A80
 	public unsafe BlockValue Replace(BlockValue _blockValue, GameRandom _random, Chunk _chunk, int _blockX, int _blockY, int _blockZ, FastTags<TagGroup.Global> questTags, bool useAlternate = false, bool allowRandomRotation = true)
 	{
 		List<BlockPlaceholderMap.PlaceholderTarget> placeholderList;
@@ -227,14 +227,14 @@ public class BlockPlaceholderMap
 		return blockValue;
 	}
 
-	// Token: 0x0600086E RID: 2158 RVA: 0x0003BBEC File Offset: 0x00039DEC
+	// Token: 0x06000873 RID: 2163 RVA: 0x0003BB84 File Offset: 0x00039D84
 	public BlockValue Replace(BlockValueRef _bvRef, BlockValue _blockValue, GameRandom _random, bool _useAlternate = false)
 	{
 		Chunk chunk = (Chunk)GameManager.Instance.World.GetChunkSync(_bvRef);
 		return this.Replace(_bvRef, _blockValue, _random, chunk, FastTags<TagGroup.Global>.none, _useAlternate, true);
 	}
 
-	// Token: 0x0600086F RID: 2159 RVA: 0x0003BC24 File Offset: 0x00039E24
+	// Token: 0x06000874 RID: 2164 RVA: 0x0003BBBC File Offset: 0x00039DBC
 	public BlockValue Replace(BlockValueRef _bvRef, BlockValue _blockValue, GameRandom _random, Chunk _chunk, FastTags<TagGroup.Global> questTags, bool useAlternate = false, bool allowRandomRotation = true)
 	{
 		BlockValue blockValue;
@@ -255,14 +255,14 @@ public class BlockPlaceholderMap
 		return blockValue;
 	}
 
-	// Token: 0x04000957 RID: 2391
+	// Token: 0x04000959 RID: 2393
 	public static BlockPlaceholderMap Instance;
 
-	// Token: 0x04000958 RID: 2392
+	// Token: 0x0400095A RID: 2394
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<BlockValue, List<BlockPlaceholderMap.PlaceholderTarget>> placeholders = new Dictionary<BlockValue, List<BlockPlaceholderMap.PlaceholderTarget>>();
 
-	// Token: 0x04000959 RID: 2393
+	// Token: 0x0400095B RID: 2395
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<BlockValue, List<BlockPlaceholderMap.QuestPlaceholderEntry>> questResetPlaceholders = new Dictionary<BlockValue, List<BlockPlaceholderMap.QuestPlaceholderEntry>>();
 
@@ -270,8 +270,8 @@ public class BlockPlaceholderMap
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct PlaceholderTarget
 	{
-		// Token: 0x17000096 RID: 150
-		// (get) Token: 0x06000871 RID: 2161 RVA: 0x0003BCBC File Offset: 0x00039EBC
+		// Token: 0x17000095 RID: 149
+		// (get) Token: 0x06000876 RID: 2166 RVA: 0x0003BC54 File Offset: 0x00039E54
 		public float Prob
 		{
 			get
@@ -288,7 +288,7 @@ public class BlockPlaceholderMap
 			}
 		}
 
-		// Token: 0x06000872 RID: 2162 RVA: 0x0003BD10 File Offset: 0x00039F10
+		// Token: 0x06000877 RID: 2167 RVA: 0x0003BCA8 File Offset: 0x00039EA8
 		public PlaceholderTarget(BlockValue _blockValue, float _prob, string _biomeName, bool _isRandomRotation, string _sandboxOption)
 		{
 			this.blockValue = _blockValue;
@@ -308,22 +308,22 @@ public class BlockPlaceholderMap
 			}
 		}
 
-		// Token: 0x0400095A RID: 2394
+		// Token: 0x0400095C RID: 2396
 		public readonly BlockValue blockValue;
 
-		// Token: 0x0400095B RID: 2395
+		// Token: 0x0400095D RID: 2397
 		public readonly float prob;
 
-		// Token: 0x0400095C RID: 2396
+		// Token: 0x0400095E RID: 2398
 		public readonly string biomeName;
 
-		// Token: 0x0400095D RID: 2397
+		// Token: 0x0400095F RID: 2399
 		public readonly bool isRandomRotation;
 
-		// Token: 0x0400095E RID: 2398
+		// Token: 0x04000960 RID: 2400
 		public readonly global::SandboxOptions.SandboxOptions sandboxOption;
 
-		// Token: 0x0400095F RID: 2399
+		// Token: 0x04000961 RID: 2401
 		public readonly bool invertSandbox;
 	}
 
@@ -331,10 +331,10 @@ public class BlockPlaceholderMap
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct QuestPlaceholderEntry
 	{
-		// Token: 0x04000960 RID: 2400
+		// Token: 0x04000962 RID: 2402
 		public FastTags<TagGroup.Global> QuestTag;
 
-		// Token: 0x04000961 RID: 2401
+		// Token: 0x04000963 RID: 2403
 		public List<BlockPlaceholderMap.PlaceholderTarget> PlaceholderList;
 	}
 }

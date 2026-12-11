@@ -5,12 +5,12 @@ using System.Diagnostics;
 using System.Linq;
 using UnityEngine;
 
-// Token: 0x0200036F RID: 879
+// Token: 0x0200036E RID: 878
 [DebuggerDisplay("{Name} O:{OpaqueMesh.Vertices.Count} T:{TerrainMesh.Vertices.Count}")]
 public class DyMeshData
 {
-	// Token: 0x17000302 RID: 770
-	// (get) Token: 0x06001997 RID: 6551 RVA: 0x00092F6C File Offset: 0x0009116C
+	// Token: 0x17000301 RID: 769
+	// (get) Token: 0x060019A1 RID: 6561 RVA: 0x00093080 File Offset: 0x00091280
 	public static int TotalItems
 	{
 		get
@@ -19,14 +19,14 @@ public class DyMeshData
 		}
 	}
 
-	// Token: 0x06001998 RID: 6552 RVA: 0x00092F7E File Offset: 0x0009117E
+	// Token: 0x060019A2 RID: 6562 RVA: 0x00093092 File Offset: 0x00091292
 	public void Reset()
 	{
 		DyMeshData.ResetMesh(this.OpaqueMesh);
 		DyMeshData.ResetTerrainMesh(this.TerrainMesh);
 	}
 
-	// Token: 0x06001999 RID: 6553 RVA: 0x00092F98 File Offset: 0x00091198
+	// Token: 0x060019A3 RID: 6563 RVA: 0x000930AC File Offset: 0x000912AC
 	public static void ResetMeshLayer(VoxelMeshLayer layer)
 	{
 		VoxelMesh[] meshes = layer.meshes;
@@ -36,7 +36,7 @@ public class DyMeshData
 		}
 	}
 
-	// Token: 0x0600199A RID: 6554 RVA: 0x00092FC4 File Offset: 0x000911C4
+	// Token: 0x060019A4 RID: 6564 RVA: 0x000930D8 File Offset: 0x000912D8
 	public static void ResetMesh(VoxelMesh mesh)
 	{
 		VoxelMeshTerrain voxelMeshTerrain = mesh as VoxelMeshTerrain;
@@ -48,14 +48,14 @@ public class DyMeshData
 		DyMeshData.ResetOpaqueMesh(mesh);
 	}
 
-	// Token: 0x0600199B RID: 6555 RVA: 0x00092FE8 File Offset: 0x000911E8
+	// Token: 0x060019A5 RID: 6565 RVA: 0x000930FC File Offset: 0x000912FC
 	public static void ResetTerrainMesh(VoxelMeshTerrain mesh)
 	{
 		DyMeshData.ResetOpaqueMesh(mesh);
 		mesh.submeshes.Clear();
 	}
 
-	// Token: 0x0600199C RID: 6556 RVA: 0x00092FFC File Offset: 0x000911FC
+	// Token: 0x060019A6 RID: 6566 RVA: 0x00093110 File Offset: 0x00091310
 	public static void ResetOpaqueMesh(VoxelMesh mesh)
 	{
 		mesh.CurTriangleIndex = 0;
@@ -84,7 +84,7 @@ public class DyMeshData
 		}
 	}
 
-	// Token: 0x0600199D RID: 6557 RVA: 0x000930B4 File Offset: 0x000912B4
+	// Token: 0x060019A7 RID: 6567 RVA: 0x000931C8 File Offset: 0x000913C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string DebugDyMeshdata(DyMeshData data)
 	{
@@ -146,7 +146,7 @@ public class DyMeshData
 		return string.Format(text, array);
 	}
 
-	// Token: 0x0600199E RID: 6558 RVA: 0x000933A0 File Offset: 0x000915A0
+	// Token: 0x060019A8 RID: 6568 RVA: 0x000934B4 File Offset: 0x000916B4
 	public static DyMeshData AddToCache(DyMeshData data)
 	{
 		if (data == null)
@@ -167,7 +167,7 @@ public class DyMeshData
 		return null;
 	}
 
-	// Token: 0x0600199F RID: 6559 RVA: 0x0009342C File Offset: 0x0009162C
+	// Token: 0x060019A9 RID: 6569 RVA: 0x00093540 File Offset: 0x00091740
 	public static DyMeshData GetFromCache()
 	{
 		DyMeshData dyMeshData;
@@ -183,7 +183,7 @@ public class DyMeshData
 		return dyMeshData;
 	}
 
-	// Token: 0x060019A0 RID: 6560 RVA: 0x00093474 File Offset: 0x00091674
+	// Token: 0x060019AA RID: 6570 RVA: 0x00093588 File Offset: 0x00091788
 	public static DyMeshData Create(int opaqueSize = 32000, int terrainSize = 32000)
 	{
 		DyMeshData dyMeshData = new DyMeshData();
@@ -194,23 +194,23 @@ public class DyMeshData
 		return dyMeshData;
 	}
 
-	// Token: 0x0400103F RID: 4159
+	// Token: 0x04001042 RID: 4162
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static ConcurrentQueue<DyMeshData> Cache = new ConcurrentQueue<DyMeshData>();
 
-	// Token: 0x04001040 RID: 4160
+	// Token: 0x04001043 RID: 4163
 	public static int ActiveItems = 0;
 
-	// Token: 0x04001041 RID: 4161
+	// Token: 0x04001044 RID: 4164
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int InstanceCount;
 
-	// Token: 0x04001042 RID: 4162
+	// Token: 0x04001045 RID: 4165
 	public string Name;
 
-	// Token: 0x04001043 RID: 4163
+	// Token: 0x04001046 RID: 4166
 	public VoxelMesh OpaqueMesh;
 
-	// Token: 0x04001044 RID: 4164
+	// Token: 0x04001047 RID: 4167
 	public VoxelMeshTerrain TerrainMesh;
 }

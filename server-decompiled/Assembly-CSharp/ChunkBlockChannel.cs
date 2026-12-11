@@ -2,10 +2,10 @@
 using System.IO;
 using System.Runtime.CompilerServices;
 
-// Token: 0x02000B28 RID: 2856
+// Token: 0x02000B2A RID: 2858
 public class ChunkBlockChannel
 {
-	// Token: 0x06005554 RID: 21844 RVA: 0x0020CF98 File Offset: 0x0020B198
+	// Token: 0x06005579 RID: 21881 RVA: 0x0020DB98 File Offset: 0x0020BD98
 	public ChunkBlockChannel(long _defaultValue, int _bytesPerVal = 1)
 	{
 		this.defaultValue = _defaultValue;
@@ -15,14 +15,14 @@ public class ChunkBlockChannel
 		this.layers = new CBCLayer[64 * this.bytesPerVal];
 	}
 
-	// Token: 0x06005555 RID: 21845 RVA: 0x0020CFE9 File Offset: 0x0020B1E9
+	// Token: 0x0600557A RID: 21882 RVA: 0x0020DBE9 File Offset: 0x0020BDE9
 	[PublicizedFrom(EAccessModifier.Private)]
 	public CBCLayer allocLayer()
 	{
 		return MemoryPools.poolCBC.AllocSync(true);
 	}
 
-	// Token: 0x06005556 RID: 21846 RVA: 0x0020CFF6 File Offset: 0x0020B1F6
+	// Token: 0x0600557B RID: 21883 RVA: 0x0020DBF6 File Offset: 0x0020BDF6
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void freeLayer(int _idx)
 	{
@@ -34,7 +34,7 @@ public class ChunkBlockChannel
 		this.layers[_idx] = null;
 	}
 
-	// Token: 0x06005557 RID: 21847 RVA: 0x0020D01E File Offset: 0x0020B21E
+	// Token: 0x0600557C RID: 21884 RVA: 0x0020DC1E File Offset: 0x0020BE1E
 	[PublicizedFrom(EAccessModifier.Private)]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static int calcOffset(int _x, int _y, int _z)
@@ -42,7 +42,7 @@ public class ChunkBlockChannel
 		return _x + _z * 16 + (_y & 3) * 256;
 	}
 
-	// Token: 0x06005558 RID: 21848 RVA: 0x0020D030 File Offset: 0x0020B230
+	// Token: 0x0600557D RID: 21885 RVA: 0x0020DC30 File Offset: 0x0020BE30
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void fillSameValue(long _value = -1L)
 	{
@@ -57,7 +57,7 @@ public class ChunkBlockChannel
 		}
 	}
 
-	// Token: 0x06005559 RID: 21849 RVA: 0x0020D088 File Offset: 0x0020B288
+	// Token: 0x0600557E RID: 21886 RVA: 0x0020DC88 File Offset: 0x0020BE88
 	[PublicizedFrom(EAccessModifier.Private)]
 	public long getSameValue(int _idx)
 	{
@@ -69,7 +69,7 @@ public class ChunkBlockChannel
 		return num;
 	}
 
-	// Token: 0x0600555A RID: 21850 RVA: 0x0020D0C0 File Offset: 0x0020B2C0
+	// Token: 0x0600557F RID: 21887 RVA: 0x0020DCC0 File Offset: 0x0020BEC0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setSameValue(int _idx, long _value)
 	{
@@ -80,7 +80,7 @@ public class ChunkBlockChannel
 		}
 	}
 
-	// Token: 0x0600555B RID: 21851 RVA: 0x0020D0F0 File Offset: 0x0020B2F0
+	// Token: 0x06005580 RID: 21888 RVA: 0x0020DCF0 File Offset: 0x0020BEF0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public long getData(int _idx, int _offs)
 	{
@@ -97,7 +97,7 @@ public class ChunkBlockChannel
 		return num;
 	}
 
-	// Token: 0x0600555C RID: 21852 RVA: 0x0020D134 File Offset: 0x0020B334
+	// Token: 0x06005581 RID: 21889 RVA: 0x0020DD34 File Offset: 0x0020BF34
 	[PublicizedFrom(EAccessModifier.Private)]
 	public long getSetData(int _idx, int _offs, long _value)
 	{
@@ -116,7 +116,7 @@ public class ChunkBlockChannel
 		return num;
 	}
 
-	// Token: 0x0600555D RID: 21853 RVA: 0x0020D188 File Offset: 0x0020B388
+	// Token: 0x06005582 RID: 21890 RVA: 0x0020DD88 File Offset: 0x0020BF88
 	public long GetSet(int _x, int _y, int _z, long _value)
 	{
 		int num = (_y >> 2) * this.bytesPerVal;
@@ -142,7 +142,7 @@ public class ChunkBlockChannel
 		return this.getSetData(num, num3, _value);
 	}
 
-	// Token: 0x0600555E RID: 21854 RVA: 0x0020D224 File Offset: 0x0020B424
+	// Token: 0x06005583 RID: 21891 RVA: 0x0020DE24 File Offset: 0x0020C024
 	public void Set(int _x, int _y, int _z, long _value)
 	{
 		int num = (_y >> 2) * this.bytesPerVal;
@@ -177,7 +177,7 @@ public class ChunkBlockChannel
 		}
 	}
 
-	// Token: 0x0600555F RID: 21855 RVA: 0x0020D2E8 File Offset: 0x0020B4E8
+	// Token: 0x06005584 RID: 21892 RVA: 0x0020DEE8 File Offset: 0x0020C0E8
 	public long Get(int _x, int _y, int _z)
 	{
 		int num = (_y >> 2) * this.bytesPerVal;
@@ -198,7 +198,7 @@ public class ChunkBlockChannel
 		return this.getData(num, num2);
 	}
 
-	// Token: 0x06005560 RID: 21856 RVA: 0x0020D340 File Offset: 0x0020B540
+	// Token: 0x06005585 RID: 21893 RVA: 0x0020DF40 File Offset: 0x0020C140
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public byte GetByte(int _x, int _y, int _z)
 	{
@@ -216,7 +216,7 @@ public class ChunkBlockChannel
 		return cbclayer.data[num2];
 	}
 
-	// Token: 0x06005561 RID: 21857 RVA: 0x0020D380 File Offset: 0x0020B580
+	// Token: 0x06005586 RID: 21894 RVA: 0x0020DF80 File Offset: 0x0020C180
 	public void Read(BinaryReader _br, uint _version, bool _bNetworkRead)
 	{
 		if (_version > 34U)
@@ -270,7 +270,7 @@ public class ChunkBlockChannel
 		}
 	}
 
-	// Token: 0x06005562 RID: 21858 RVA: 0x0020D4D4 File Offset: 0x0020B6D4
+	// Token: 0x06005587 RID: 21895 RVA: 0x0020E0D4 File Offset: 0x0020C2D4
 	public void Write(BinaryWriter _bw, bool _bNetworkWrite, byte[] temp)
 	{
 		int num = 0;
@@ -312,7 +312,7 @@ public class ChunkBlockChannel
 		}
 	}
 
-	// Token: 0x06005563 RID: 21859 RVA: 0x0020D5A2 File Offset: 0x0020B7A2
+	// Token: 0x06005588 RID: 21896 RVA: 0x0020E1A2 File Offset: 0x0020C3A2
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onLayerRead(int _idx)
 	{
@@ -323,7 +323,7 @@ public class ChunkBlockChannel
 		this.checkSameValue(_idx);
 	}
 
-	// Token: 0x06005564 RID: 21860 RVA: 0x0020D5B8 File Offset: 0x0020B7B8
+	// Token: 0x06005589 RID: 21897 RVA: 0x0020E1B8 File Offset: 0x0020C3B8
 	public void CheckSameValue()
 	{
 		for (int i = 63; i >= 0; i--)
@@ -332,7 +332,7 @@ public class ChunkBlockChannel
 		}
 	}
 
-	// Token: 0x06005565 RID: 21861 RVA: 0x0020D5E0 File Offset: 0x0020B7E0
+	// Token: 0x0600558A RID: 21898 RVA: 0x0020E1E0 File Offset: 0x0020C3E0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void checkSameValue(int _idx)
 	{
@@ -355,21 +355,21 @@ public class ChunkBlockChannel
 		}
 	}
 
-	// Token: 0x06005566 RID: 21862 RVA: 0x0020D640 File Offset: 0x0020B840
+	// Token: 0x0600558B RID: 21899 RVA: 0x0020E240 File Offset: 0x0020C440
 	public bool HasSameValue(int _y)
 	{
 		int num = (_y >> 2) * this.bytesPerVal;
 		return this.layers[num] == null;
 	}
 
-	// Token: 0x06005567 RID: 21863 RVA: 0x0020D664 File Offset: 0x0020B864
+	// Token: 0x0600558C RID: 21900 RVA: 0x0020E264 File Offset: 0x0020C464
 	public long GetSameValue(int _y)
 	{
 		int num = (_y >> 2) * this.bytesPerVal;
 		return this.getSameValue(num);
 	}
 
-	// Token: 0x06005568 RID: 21864 RVA: 0x0020D684 File Offset: 0x0020B884
+	// Token: 0x0600558D RID: 21901 RVA: 0x0020E284 File Offset: 0x0020C484
 	public bool IsDefault()
 	{
 		for (int i = 63; i >= 0; i--)
@@ -382,20 +382,20 @@ public class ChunkBlockChannel
 		return true;
 	}
 
-	// Token: 0x06005569 RID: 21865 RVA: 0x0020D6AC File Offset: 0x0020B8AC
+	// Token: 0x0600558E RID: 21902 RVA: 0x0020E2AC File Offset: 0x0020C4AC
 	public bool IsDefault(int _y)
 	{
 		int num = _y >> 2;
 		return this.IsDefaultLayer(num);
 	}
 
-	// Token: 0x0600556A RID: 21866 RVA: 0x0020D6C4 File Offset: 0x0020B8C4
+	// Token: 0x0600558F RID: 21903 RVA: 0x0020E2C4 File Offset: 0x0020C4C4
 	public bool IsDefaultLayer(int _blockLayer)
 	{
 		return this.isDefault(_blockLayer * this.bytesPerVal);
 	}
 
-	// Token: 0x0600556B RID: 21867 RVA: 0x0020D6D4 File Offset: 0x0020B8D4
+	// Token: 0x06005590 RID: 21904 RVA: 0x0020E2D4 File Offset: 0x0020C4D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isDefault(int _idx)
 	{
@@ -403,7 +403,7 @@ public class ChunkBlockChannel
 		return this.layers[_idx] == null && this.getSameValue(_idx) == this.defaultValue;
 	}
 
-	// Token: 0x0600556C RID: 21868 RVA: 0x0020D6F8 File Offset: 0x0020B8F8
+	// Token: 0x06005591 RID: 21905 RVA: 0x0020E2F8 File Offset: 0x0020C4F8
 	public int GetUsedMem()
 	{
 		int num = 0;
@@ -418,14 +418,14 @@ public class ChunkBlockChannel
 		return num + this.layers.Length * 4;
 	}
 
-	// Token: 0x0600556D RID: 21869 RVA: 0x0020D747 File Offset: 0x0020B947
+	// Token: 0x06005592 RID: 21906 RVA: 0x0020E347 File Offset: 0x0020C547
 	public void FreeLayers()
 	{
 		MemoryPools.poolCBC.FreeSync(this.layers);
 		this.fillSameValue(-1L);
 	}
 
-	// Token: 0x0600556E RID: 21870 RVA: 0x0020D764 File Offset: 0x0020B964
+	// Token: 0x06005593 RID: 21907 RVA: 0x0020E364 File Offset: 0x0020C564
 	public void Clear(long _defaultValue = -1L)
 	{
 		for (int i = 0; i < this.layers.Length; i++)
@@ -435,7 +435,7 @@ public class ChunkBlockChannel
 		this.fillSameValue(_defaultValue);
 	}
 
-	// Token: 0x0600556F RID: 21871 RVA: 0x0020D794 File Offset: 0x0020B994
+	// Token: 0x06005594 RID: 21908 RVA: 0x0020E394 File Offset: 0x0020C594
 	public void ClearHalf(bool _bClearUpperHalf)
 	{
 		byte b = (_bClearUpperHalf ? 15 : 240);
@@ -460,7 +460,7 @@ public class ChunkBlockChannel
 		}
 	}
 
-	// Token: 0x06005570 RID: 21872 RVA: 0x0020D800 File Offset: 0x0020BA00
+	// Token: 0x06005595 RID: 21909 RVA: 0x0020E400 File Offset: 0x0020C600
 	public void SetHalf(bool _bSetUpperHalf, byte _v)
 	{
 		byte b = (_bSetUpperHalf ? 15 : 240);
@@ -491,7 +491,7 @@ public class ChunkBlockChannel
 		}
 	}
 
-	// Token: 0x06005571 RID: 21873 RVA: 0x0020D890 File Offset: 0x0020BA90
+	// Token: 0x06005596 RID: 21910 RVA: 0x0020E490 File Offset: 0x0020C690
 	public void CopyFrom(ChunkBlockChannel _other)
 	{
 		for (int i = 0; i < _other.layers.Length; i++)
@@ -515,7 +515,7 @@ public class ChunkBlockChannel
 		}
 	}
 
-	// Token: 0x06005572 RID: 21874 RVA: 0x0020D914 File Offset: 0x0020BB14
+	// Token: 0x06005597 RID: 21911 RVA: 0x0020E514 File Offset: 0x0020C714
 	public void Convert(SmartArray _sa, int _shiftBits)
 	{
 		for (int i = 0; i < 256; i++)
@@ -534,7 +534,7 @@ public class ChunkBlockChannel
 		this.CheckSameValue();
 	}
 
-	// Token: 0x06005573 RID: 21875 RVA: 0x0020D980 File Offset: 0x0020BB80
+	// Token: 0x06005598 RID: 21912 RVA: 0x0020E580 File Offset: 0x0020C780
 	public void Convert(ChunkBlockLayerLegacy[] m_BlockLayers)
 	{
 		for (int i = 0; i < 256; i++)
@@ -559,22 +559,22 @@ public class ChunkBlockChannel
 		this.CheckSameValue();
 	}
 
-	// Token: 0x04004289 RID: 17033
+	// Token: 0x0400429D RID: 17053
 	public const int cElementsPerLayer = 1024;
 
-	// Token: 0x0400428A RID: 17034
+	// Token: 0x0400429E RID: 17054
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly byte[] sameValue;
 
-	// Token: 0x0400428B RID: 17035
+	// Token: 0x0400429F RID: 17055
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CBCLayer[] layers;
 
-	// Token: 0x0400428C RID: 17036
+	// Token: 0x040042A0 RID: 17056
 	[PublicizedFrom(EAccessModifier.Private)]
 	public long defaultValue;
 
-	// Token: 0x0400428D RID: 17037
+	// Token: 0x040042A1 RID: 17057
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int bytesPerVal;
 }

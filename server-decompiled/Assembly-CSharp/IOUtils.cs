@@ -4,10 +4,10 @@ using System.IO;
 using System.Security.Cryptography;
 using Force.Crc32;
 
-// Token: 0x02001456 RID: 5206
+// Token: 0x0200145B RID: 5211
 public static class IOUtils
 {
-	// Token: 0x0600A313 RID: 41747 RVA: 0x003D2F40 File Offset: 0x003D1140
+	// Token: 0x0600A34C RID: 41804 RVA: 0x003D55C4 File Offset: 0x003D37C4
 	public static byte[] CalcHashSync(string _filename, string _algorithmName = "MD5")
 	{
 		byte[] array;
@@ -21,7 +21,7 @@ public static class IOUtils
 		return array;
 	}
 
-	// Token: 0x0600A314 RID: 41748 RVA: 0x003D2F98 File Offset: 0x003D1198
+	// Token: 0x0600A34D RID: 41805 RVA: 0x003D561C File Offset: 0x003D381C
 	public static IEnumerator CalcHashCoroutine(string _filename, Action<byte[]> _resultCallback, int _maxTimePerFrameMs = 5, byte[] _buffer = null, string _algorithmName = "MD5")
 	{
 		MicroStopwatch msw = new MicroStopwatch(true);
@@ -59,7 +59,7 @@ public static class IOUtils
 		yield break;
 	}
 
-	// Token: 0x0600A315 RID: 41749 RVA: 0x003D2FC4 File Offset: 0x003D11C4
+	// Token: 0x0600A34E RID: 41806 RVA: 0x003D5648 File Offset: 0x003D3848
 	public static IEnumerator CalcCrcCoroutine(string _filename, Action<uint> _resultCallback, int _maxTimePerFrameMs = 5, byte[] _buffer = null)
 	{
 		MicroStopwatch msw = new MicroStopwatch(true);
@@ -93,7 +93,7 @@ public static class IOUtils
 		yield break;
 	}
 
-	// Token: 0x0600A316 RID: 41750 RVA: 0x003D2FE8 File Offset: 0x003D11E8
+	// Token: 0x0600A34F RID: 41807 RVA: 0x003D566C File Offset: 0x003D386C
 	public static uint HashUint(this Crc32Algorithm _crcInstance)
 	{
 		if (_crcInstance == null)
@@ -104,10 +104,10 @@ public static class IOUtils
 		return (uint)(((int)hash[0] << 24) | ((int)hash[1] << 16) | ((int)hash[2] << 8) | (int)hash[3]);
 	}
 
-	// Token: 0x04007A78 RID: 31352
+	// Token: 0x04007A9C RID: 31388
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int minBufferSize = 8192;
 
-	// Token: 0x04007A79 RID: 31353
+	// Token: 0x04007A9D RID: 31389
 	public const int DefaultBufferSize = 32768;
 }

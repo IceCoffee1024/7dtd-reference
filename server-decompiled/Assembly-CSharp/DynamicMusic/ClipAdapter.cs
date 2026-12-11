@@ -8,11 +8,11 @@ using UnityEngine.Scripting;
 
 namespace DynamicMusic
 {
-	// Token: 0x02001A90 RID: 6800
+	// Token: 0x02001AA2 RID: 6818
 	[Preserve]
 	public class ClipAdapter : IClipAdapter
 	{
-		// Token: 0x0600CDF8 RID: 52728 RVA: 0x004AEC3C File Offset: 0x004ACE3C
+		// Token: 0x0600CE68 RID: 52840 RVA: 0x004B1F74 File Offset: 0x004B0174
 		public float GetSample(int idx, params float[] _params)
 		{
 			if (idx % 4096 == 0)
@@ -23,16 +23,16 @@ namespace DynamicMusic
 			return this.sampleData[idx % 4096];
 		}
 
-		// Token: 0x170019C8 RID: 6600
-		// (get) Token: 0x0600CDF9 RID: 52729 RVA: 0x004AEC79 File Offset: 0x004ACE79
-		// (set) Token: 0x0600CDFA RID: 52730 RVA: 0x004AEC81 File Offset: 0x004ACE81
+		// Token: 0x170019DE RID: 6622
+		// (get) Token: 0x0600CE69 RID: 52841 RVA: 0x004B1FB1 File Offset: 0x004B01B1
+		// (set) Token: 0x0600CE6A RID: 52842 RVA: 0x004B1FB9 File Offset: 0x004B01B9
 		public bool IsLoaded
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x0600CDFB RID: 52731 RVA: 0x004AEC8A File Offset: 0x004ACE8A
+		// Token: 0x0600CE6B RID: 52843 RVA: 0x004B1FC2 File Offset: 0x004B01C2
 		public IEnumerator Load()
 		{
 			using (ClipAdapter.s_LoadMarker.Auto())
@@ -45,7 +45,7 @@ namespace DynamicMusic
 			yield break;
 		}
 
-		// Token: 0x0600CDFC RID: 52732 RVA: 0x004AEC9C File Offset: 0x004ACE9C
+		// Token: 0x0600CE6C RID: 52844 RVA: 0x004B1FD4 File Offset: 0x004B01D4
 		public void LoadImmediate()
 		{
 			using (ClipAdapter.s_LoadImmediateMarker.Auto())
@@ -56,7 +56,7 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x0600CDFD RID: 52733 RVA: 0x004AED04 File Offset: 0x004ACF04
+		// Token: 0x0600CE6D RID: 52845 RVA: 0x004B203C File Offset: 0x004B023C
 		public void Unload()
 		{
 			MemoryPools.poolFloat.Free(this.sampleData);
@@ -66,13 +66,13 @@ namespace DynamicMusic
 			this.IsLoaded = false;
 		}
 
-		// Token: 0x0600CDFE RID: 52734 RVA: 0x004AED36 File Offset: 0x004ACF36
+		// Token: 0x0600CE6E RID: 52846 RVA: 0x004B206E File Offset: 0x004B026E
 		public void ParseXml(XElement _xmlNode)
 		{
 			this.path = _xmlNode.GetAttribute("value");
 		}
 
-		// Token: 0x0600CDFF RID: 52735 RVA: 0x004AED50 File Offset: 0x004ACF50
+		// Token: 0x0600CE6F RID: 52847 RVA: 0x004B2088 File Offset: 0x004B0288
 		public void SetPaths(int _num, PlacementType _placement, SectionType _section, LayerType _layer, string stress = "")
 		{
 			this.path = string.Concat(new string[]
@@ -88,27 +88,27 @@ namespace DynamicMusic
 			});
 		}
 
-		// Token: 0x04009C7D RID: 40061
+		// Token: 0x04009CE8 RID: 40168
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly ProfilerMarker s_LoadMarker = new ProfilerMarker("DynamicMusic.ClipAdapter.Load");
 
-		// Token: 0x04009C7E RID: 40062
+		// Token: 0x04009CE9 RID: 40169
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly ProfilerMarker s_LoadImmediateMarker = new ProfilerMarker("DynamicMusic.ClipAdapter.LoadImmediate");
 
-		// Token: 0x04009C7F RID: 40063
+		// Token: 0x04009CEA RID: 40170
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int bufferSize = 4096;
 
-		// Token: 0x04009C80 RID: 40064
+		// Token: 0x04009CEB RID: 40171
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string path;
 
-		// Token: 0x04009C81 RID: 40065
+		// Token: 0x04009CEC RID: 40172
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float[] sampleData;
 
-		// Token: 0x04009C82 RID: 40066
+		// Token: 0x04009CED RID: 40173
 		[PublicizedFrom(EAccessModifier.Private)]
 		public WaveReader reader;
 	}

@@ -2,20 +2,20 @@
 using Audio;
 using UnityEngine.Scripting;
 
-// Token: 0x02000EE2 RID: 3810
+// Token: 0x02000EE4 RID: 3812
 [Preserve]
 public class XUiC_BagStorageWindowGroup : XUiController
 {
-	// Token: 0x17000E11 RID: 3601
-	// (get) Token: 0x0600767E RID: 30334 RVA: 0x002CAF61 File Offset: 0x002C9161
-	// (set) Token: 0x0600767F RID: 30335 RVA: 0x002CAF69 File Offset: 0x002C9169
+	// Token: 0x17000E13 RID: 3603
+	// (get) Token: 0x060076A3 RID: 30371 RVA: 0x002CC57D File Offset: 0x002CA77D
+	// (set) Token: 0x060076A4 RID: 30372 RVA: 0x002CC585 File Offset: 0x002CA785
 	public Bag Bag
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x06007680 RID: 30336 RVA: 0x002CAF74 File Offset: 0x002C9174
+	// Token: 0x060076A5 RID: 30373 RVA: 0x002CC590 File Offset: 0x002CA790
 	public override void Init()
 	{
 		base.Init();
@@ -25,7 +25,7 @@ public class XUiC_BagStorageWindowGroup : XUiController
 		this.timerWindow = this.xui.GetChildByType<XUiC_Timer>();
 	}
 
-	// Token: 0x06007681 RID: 30337 RVA: 0x002CAFC0 File Offset: 0x002C91C0
+	// Token: 0x060076A6 RID: 30374 RVA: 0x002CC5DC File Offset: 0x002CA7DC
 	public static void Open(XUi _xui, Entity _entity, Bag _bag, LootContainer _lootContainer, string _containerName = null, Action _onModified = null, Action _onClose = null, Func<bool> _interactionCheck = null, bool _runOpenTimer = false)
 	{
 		if (_containerName == null)
@@ -76,14 +76,14 @@ public class XUiC_BagStorageWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06007682 RID: 30338 RVA: 0x002A21E4 File Offset: 0x002A03E4
+	// Token: 0x060076A7 RID: 30375 RVA: 0x002A3654 File Offset: 0x002A1854
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OpenStorageWindow()
 	{
 		this.xui.playerUI.windowManager.Open(this.windowGroup, true);
 	}
 
-	// Token: 0x06007683 RID: 30339 RVA: 0x002CB19E File Offset: 0x002C939E
+	// Token: 0x060076A8 RID: 30376 RVA: 0x002CC7BA File Offset: 0x002CA9BA
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CancelOpen()
 	{
@@ -95,7 +95,7 @@ public class XUiC_BagStorageWindowGroup : XUiController
 		this.ClearPendingState();
 	}
 
-	// Token: 0x06007684 RID: 30340 RVA: 0x002CB1B7 File Offset: 0x002C93B7
+	// Token: 0x060076A9 RID: 30377 RVA: 0x002CC7D3 File Offset: 0x002CA9D3
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -105,7 +105,7 @@ public class XUiC_BagStorageWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06007685 RID: 30341 RVA: 0x002CB1F4 File Offset: 0x002C93F4
+	// Token: 0x060076AA RID: 30378 RVA: 0x002CC810 File Offset: 0x002CAA10
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -142,7 +142,7 @@ public class XUiC_BagStorageWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06007686 RID: 30342 RVA: 0x002CB35C File Offset: 0x002C955C
+	// Token: 0x060076AB RID: 30379 RVA: 0x002CC978 File Offset: 0x002CAB78
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -159,7 +159,7 @@ public class XUiC_BagStorageWindowGroup : XUiController
 		this.ClearPendingState();
 	}
 
-	// Token: 0x06007687 RID: 30343 RVA: 0x002CB3DC File Offset: 0x002C95DC
+	// Token: 0x060076AC RID: 30380 RVA: 0x002CC9F8 File Offset: 0x002CABF8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ClearPendingState()
 	{
@@ -177,41 +177,41 @@ public class XUiC_BagStorageWindowGroup : XUiController
 		this.checkInteraction = null;
 	}
 
-	// Token: 0x040057C8 RID: 22472
+	// Token: 0x040057DD RID: 22493
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_BagContainer containerWindow;
 
-	// Token: 0x040057C9 RID: 22473
+	// Token: 0x040057DE RID: 22494
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_WindowNonPagingHeader nonPagingHeaderWindow;
 
-	// Token: 0x040057CA RID: 22474
+	// Token: 0x040057DF RID: 22495
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_Timer timerWindow;
 
-	// Token: 0x040057CB RID: 22475
+	// Token: 0x040057E0 RID: 22496
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool playOnOpenSound;
 
-	// Token: 0x040057CC RID: 22476
+	// Token: 0x040057E1 RID: 22497
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool ignoreCloseSound;
 
-	// Token: 0x040057CD RID: 22477
+	// Token: 0x040057E2 RID: 22498
 	public static string ID;
 
-	// Token: 0x040057CE RID: 22478
+	// Token: 0x040057E3 RID: 22499
 	public Entity Entity;
 
-	// Token: 0x040057D0 RID: 22480
+	// Token: 0x040057E5 RID: 22501
 	[PublicizedFrom(EAccessModifier.Private)]
 	public LootContainer lootContainer;
 
-	// Token: 0x040057D1 RID: 22481
+	// Token: 0x040057E6 RID: 22502
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Action onCloseCallback;
 
-	// Token: 0x040057D2 RID: 22482
+	// Token: 0x040057E7 RID: 22503
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Func<bool> checkInteraction;
 }

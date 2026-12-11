@@ -3,23 +3,23 @@ using System.Collections.Generic;
 using System.IO;
 using System.Runtime.CompilerServices;
 
-// Token: 0x02000A29 RID: 2601
+// Token: 0x02000A2B RID: 2603
 public class SaveDataManagedPath : IEquatable<SaveDataManagedPath>, IComparable<SaveDataManagedPath>, IComparable
 {
-	// Token: 0x06004D76 RID: 19830 RVA: 0x001DD704 File Offset: 0x001DB904
+	// Token: 0x06004D98 RID: 19864 RVA: 0x001DE24C File Offset: 0x001DC44C
 	public SaveDataManagedPath(StringSpan pathRelativeToRoot)
 	{
 		string text;
 		this..ctor(SaveDataManagedPath.TryFormatPath(pathRelativeToRoot.AsSpan(), out text) ? text : pathRelativeToRoot.ToString(), true);
 	}
 
-	// Token: 0x06004D77 RID: 19831 RVA: 0x001DD738 File Offset: 0x001DB938
+	// Token: 0x06004D99 RID: 19865 RVA: 0x001DE280 File Offset: 0x001DC480
 	public SaveDataManagedPath(string pathRelativeToRoot)
 		: this(pathRelativeToRoot, false)
 	{
 	}
 
-	// Token: 0x06004D78 RID: 19832 RVA: 0x001DD744 File Offset: 0x001DB944
+	// Token: 0x06004D9A RID: 19866 RVA: 0x001DE28C File Offset: 0x001DC48C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SaveDataManagedPath(string pathRelativeToRoot, bool alreadyFormatted)
 	{
@@ -55,7 +55,7 @@ public class SaveDataManagedPath : IEquatable<SaveDataManagedPath>, IComparable<
 		this.Slot = new SaveDataSlot(this);
 	}
 
-	// Token: 0x06004D79 RID: 19833 RVA: 0x001DD814 File Offset: 0x001DBA14
+	// Token: 0x06004D9B RID: 19867 RVA: 0x001DE35C File Offset: 0x001DC55C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public unsafe static bool TryFormatPath(ReadOnlySpan<char> unformattedPath, out string formattedPath)
 	{
@@ -134,11 +134,11 @@ public class SaveDataManagedPath : IEquatable<SaveDataManagedPath>, IComparable<
 		return true;
 	}
 
-	// Token: 0x17000866 RID: 2150
-	// (get) Token: 0x06004D7A RID: 19834 RVA: 0x001DD901 File Offset: 0x001DBB01
+	// Token: 0x17000865 RID: 2149
+	// (get) Token: 0x06004D9C RID: 19868 RVA: 0x001DE449 File Offset: 0x001DC649
 	public SaveDataType Type { get; }
 
-	// Token: 0x06004D7B RID: 19835 RVA: 0x001DD90C File Offset: 0x001DBB0C
+	// Token: 0x06004D9D RID: 19869 RVA: 0x001DE454 File Offset: 0x001DC654
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SaveDataType GetSaveDataType()
 	{
@@ -156,16 +156,16 @@ public class SaveDataManagedPath : IEquatable<SaveDataManagedPath>, IComparable<
 		return SaveDataType.User;
 	}
 
-	// Token: 0x17000867 RID: 2151
-	// (get) Token: 0x06004D7C RID: 19836 RVA: 0x001DD9A0 File Offset: 0x001DBBA0
+	// Token: 0x17000866 RID: 2150
+	// (get) Token: 0x06004D9E RID: 19870 RVA: 0x001DE4E8 File Offset: 0x001DC6E8
 	public Range SlotPathRange
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
 		get;
 	}
 
-	// Token: 0x17000868 RID: 2152
-	// (get) Token: 0x06004D7D RID: 19837 RVA: 0x001DD9A8 File Offset: 0x001DBBA8
+	// Token: 0x17000867 RID: 2151
+	// (get) Token: 0x06004D9F RID: 19871 RVA: 0x001DE4F0 File Offset: 0x001DC6F0
 	public StringSpan SlotPath
 	{
 		get
@@ -179,11 +179,11 @@ public class SaveDataManagedPath : IEquatable<SaveDataManagedPath>, IComparable<
 		}
 	}
 
-	// Token: 0x17000869 RID: 2153
-	// (get) Token: 0x06004D7E RID: 19838 RVA: 0x001DD9FB File Offset: 0x001DBBFB
+	// Token: 0x17000868 RID: 2152
+	// (get) Token: 0x06004DA0 RID: 19872 RVA: 0x001DE543 File Offset: 0x001DC743
 	public SaveDataSlot Slot { get; }
 
-	// Token: 0x06004D7F RID: 19839 RVA: 0x001DDA04 File Offset: 0x001DBC04
+	// Token: 0x06004DA1 RID: 19873 RVA: 0x001DE54C File Offset: 0x001DC74C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Range GetSlotPathRange()
 	{
@@ -209,16 +209,16 @@ public class SaveDataManagedPath : IEquatable<SaveDataManagedPath>, IComparable<
 		return new Range(pathRaw.Length, pathRaw.Length);
 	}
 
-	// Token: 0x1700086A RID: 2154
-	// (get) Token: 0x06004D80 RID: 19840 RVA: 0x001DDAD1 File Offset: 0x001DBCD1
+	// Token: 0x17000869 RID: 2153
+	// (get) Token: 0x06004DA2 RID: 19874 RVA: 0x001DE619 File Offset: 0x001DC819
 	public Range PathRelativeToSlotRange
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
 		get;
 	}
 
-	// Token: 0x1700086B RID: 2155
-	// (get) Token: 0x06004D81 RID: 19841 RVA: 0x001DDADC File Offset: 0x001DBCDC
+	// Token: 0x1700086A RID: 2154
+	// (get) Token: 0x06004DA3 RID: 19875 RVA: 0x001DE624 File Offset: 0x001DC824
 	public StringSpan PathRelativeToSlot
 	{
 		get
@@ -232,7 +232,7 @@ public class SaveDataManagedPath : IEquatable<SaveDataManagedPath>, IComparable<
 		}
 	}
 
-	// Token: 0x06004D82 RID: 19842 RVA: 0x001DDB30 File Offset: 0x001DBD30
+	// Token: 0x06004DA4 RID: 19876 RVA: 0x001DE678 File Offset: 0x001DC878
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Range GetPathRelativeToSlotRange()
 	{
@@ -249,19 +249,19 @@ public class SaveDataManagedPath : IEquatable<SaveDataManagedPath>, IComparable<
 		return new Range(num, this.PathRelativeToRoot.Length);
 	}
 
-	// Token: 0x06004D83 RID: 19843 RVA: 0x001DDBD1 File Offset: 0x001DBDD1
+	// Token: 0x06004DA5 RID: 19877 RVA: 0x001DE719 File Offset: 0x001DC919
 	public string GetOriginalPath()
 	{
 		return GameIO.GetNormalizedPath(Path.Combine(SaveDataUtils.s_saveDataRootPathPrefix, this.PathRelativeToRoot));
 	}
 
-	// Token: 0x06004D84 RID: 19844 RVA: 0x001DDBE8 File Offset: 0x001DBDE8
+	// Token: 0x06004DA6 RID: 19878 RVA: 0x001DE730 File Offset: 0x001DC930
 	public SaveDataManagedPath GetChildPath(StringSpan childPath)
 	{
 		return new SaveDataManagedPath(SpanUtils.Concat(this.PathRelativeToRoot, "/", childPath));
 	}
 
-	// Token: 0x06004D85 RID: 19845 RVA: 0x001DDC0C File Offset: 0x001DBE0C
+	// Token: 0x06004DA7 RID: 19879 RVA: 0x001DE754 File Offset: 0x001DC954
 	public bool TryGetParentPath(out SaveDataManagedPath parentPath)
 	{
 		if (this.PathRelativeToRoot.Length <= 0)
@@ -279,49 +279,49 @@ public class SaveDataManagedPath : IEquatable<SaveDataManagedPath>, IComparable<
 		return true;
 	}
 
-	// Token: 0x06004D86 RID: 19846 RVA: 0x001DDC5C File Offset: 0x001DBE5C
+	// Token: 0x06004DA8 RID: 19880 RVA: 0x001DE7A4 File Offset: 0x001DC9A4
 	public bool IsParentOf(SaveDataManagedPath childPath)
 	{
 		return SaveDataManagedPath.<IsParentOf>g__IsParentOfInternal|28_0(this.PathRelativeToRoot, childPath.PathRelativeToRoot);
 	}
 
-	// Token: 0x06004D87 RID: 19847 RVA: 0x001DDC6F File Offset: 0x001DBE6F
+	// Token: 0x06004DA9 RID: 19881 RVA: 0x001DE7B7 File Offset: 0x001DC9B7
 	public override string ToString()
 	{
 		return this.PathRelativeToRoot;
 	}
 
-	// Token: 0x06004D88 RID: 19848 RVA: 0x001DDC77 File Offset: 0x001DBE77
+	// Token: 0x06004DAA RID: 19882 RVA: 0x001DE7BF File Offset: 0x001DC9BF
 	public bool Equals(SaveDataManagedPath other)
 	{
 		return other != null && (this == other || this.PathRelativeToRoot == other.PathRelativeToRoot);
 	}
 
-	// Token: 0x06004D89 RID: 19849 RVA: 0x001DDC95 File Offset: 0x001DBE95
+	// Token: 0x06004DAB RID: 19883 RVA: 0x001DE7DD File Offset: 0x001DC9DD
 	public override bool Equals(object obj)
 	{
 		return obj != null && (this == obj || (!(obj.GetType() != base.GetType()) && this.Equals((SaveDataManagedPath)obj)));
 	}
 
-	// Token: 0x06004D8A RID: 19850 RVA: 0x001DDCC3 File Offset: 0x001DBEC3
+	// Token: 0x06004DAC RID: 19884 RVA: 0x001DE80B File Offset: 0x001DCA0B
 	public override int GetHashCode()
 	{
 		return this.PathRelativeToRoot.GetHashCode();
 	}
 
-	// Token: 0x06004D8B RID: 19851 RVA: 0x001DDCD0 File Offset: 0x001DBED0
+	// Token: 0x06004DAD RID: 19885 RVA: 0x001DE818 File Offset: 0x001DCA18
 	public static bool operator ==(SaveDataManagedPath left, SaveDataManagedPath right)
 	{
 		return object.Equals(left, right);
 	}
 
-	// Token: 0x06004D8C RID: 19852 RVA: 0x001DDCD9 File Offset: 0x001DBED9
+	// Token: 0x06004DAE RID: 19886 RVA: 0x001DE821 File Offset: 0x001DCA21
 	public static bool operator !=(SaveDataManagedPath left, SaveDataManagedPath right)
 	{
 		return !object.Equals(left, right);
 	}
 
-	// Token: 0x06004D8D RID: 19853 RVA: 0x001DDCE5 File Offset: 0x001DBEE5
+	// Token: 0x06004DAF RID: 19887 RVA: 0x001DE82D File Offset: 0x001DCA2D
 	public int CompareTo(SaveDataManagedPath other)
 	{
 		if (other == null)
@@ -335,7 +335,7 @@ public class SaveDataManagedPath : IEquatable<SaveDataManagedPath>, IComparable<
 		return string.Compare(this.PathRelativeToRoot, other.PathRelativeToRoot, StringComparison.Ordinal);
 	}
 
-	// Token: 0x06004D8E RID: 19854 RVA: 0x001DDD04 File Offset: 0x001DBF04
+	// Token: 0x06004DB0 RID: 19888 RVA: 0x001DE84C File Offset: 0x001DCA4C
 	public int CompareTo(object obj)
 	{
 		if (obj == null)
@@ -354,31 +354,31 @@ public class SaveDataManagedPath : IEquatable<SaveDataManagedPath>, IComparable<
 		return this.CompareTo(saveDataManagedPath);
 	}
 
-	// Token: 0x06004D8F RID: 19855 RVA: 0x001DDD38 File Offset: 0x001DBF38
+	// Token: 0x06004DB1 RID: 19889 RVA: 0x001DE880 File Offset: 0x001DCA80
 	public static bool operator <(SaveDataManagedPath left, SaveDataManagedPath right)
 	{
 		return Comparer<SaveDataManagedPath>.Default.Compare(left, right) < 0;
 	}
 
-	// Token: 0x06004D90 RID: 19856 RVA: 0x001DDD49 File Offset: 0x001DBF49
+	// Token: 0x06004DB2 RID: 19890 RVA: 0x001DE891 File Offset: 0x001DCA91
 	public static bool operator >(SaveDataManagedPath left, SaveDataManagedPath right)
 	{
 		return Comparer<SaveDataManagedPath>.Default.Compare(left, right) > 0;
 	}
 
-	// Token: 0x06004D91 RID: 19857 RVA: 0x001DDD5A File Offset: 0x001DBF5A
+	// Token: 0x06004DB3 RID: 19891 RVA: 0x001DE8A2 File Offset: 0x001DCAA2
 	public static bool operator <=(SaveDataManagedPath left, SaveDataManagedPath right)
 	{
 		return Comparer<SaveDataManagedPath>.Default.Compare(left, right) <= 0;
 	}
 
-	// Token: 0x06004D92 RID: 19858 RVA: 0x001DDD6E File Offset: 0x001DBF6E
+	// Token: 0x06004DB4 RID: 19892 RVA: 0x001DE8B6 File Offset: 0x001DCAB6
 	public static bool operator >=(SaveDataManagedPath left, SaveDataManagedPath right)
 	{
 		return Comparer<SaveDataManagedPath>.Default.Compare(left, right) >= 0;
 	}
 
-	// Token: 0x06004D94 RID: 19860 RVA: 0x001DDD94 File Offset: 0x001DBF94
+	// Token: 0x06004DB6 RID: 19894 RVA: 0x001DE8DC File Offset: 0x001DCADC
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static bool <IsParentOf>g__IsParentOfInternal|28_0(string parent, string child)
@@ -405,9 +405,9 @@ public class SaveDataManagedPath : IEquatable<SaveDataManagedPath>, IComparable<
 		return true;
 	}
 
-	// Token: 0x04003C50 RID: 15440
+	// Token: 0x04003C63 RID: 15459
 	public static readonly SaveDataManagedPath RootPath = new SaveDataManagedPath(string.Empty);
 
-	// Token: 0x04003C51 RID: 15441
+	// Token: 0x04003C64 RID: 15460
 	public readonly string PathRelativeToRoot;
 }

@@ -1,20 +1,20 @@
 ﻿using System;
 
-// Token: 0x020004CB RID: 1227
+// Token: 0x020004CA RID: 1226
 public enum RespawnType : byte
 {
-	// Token: 0x04001CB1 RID: 7345
-	NewGame,
-	// Token: 0x04001CB2 RID: 7346
-	LoadedGame,
-	// Token: 0x04001CB3 RID: 7347
-	Died,
 	// Token: 0x04001CB4 RID: 7348
-	Teleport,
+	NewGame,
 	// Token: 0x04001CB5 RID: 7349
-	EnterMultiplayer,
+	LoadedGame,
 	// Token: 0x04001CB6 RID: 7350
-	JoinMultiplayer,
+	Died,
 	// Token: 0x04001CB7 RID: 7351
+	Teleport,
+	// Token: 0x04001CB8 RID: 7352
+	EnterMultiplayer,
+	// Token: 0x04001CB9 RID: 7353
+	JoinMultiplayer,
+	// Token: 0x04001CBA RID: 7354
 	Unknown
 }

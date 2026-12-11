@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001336 RID: 4918
+// Token: 0x0200133B RID: 4923
 public class WorldRayHitInfo
 {
-	// Token: 0x06009B20 RID: 39712 RVA: 0x003AC5B8 File Offset: 0x003AA7B8
+	// Token: 0x06009B59 RID: 39769 RVA: 0x003AEAE0 File Offset: 0x003ACCE0
 	public virtual void Clear()
 	{
 		this.ray = new Ray(Vector3.zero, Vector3.zero);
@@ -18,7 +18,7 @@ public class WorldRayHitInfo
 		this.hitTriangleIdx = 0;
 	}
 
-	// Token: 0x06009B21 RID: 39713 RVA: 0x003AC624 File Offset: 0x003AA824
+	// Token: 0x06009B5A RID: 39770 RVA: 0x003AEB4C File Offset: 0x003ACD4C
 	public virtual void CopyFrom(WorldRayHitInfo _other)
 	{
 		this.ray = _other.ray;
@@ -32,7 +32,7 @@ public class WorldRayHitInfo
 		this.hitTriangleIdx = _other.hitTriangleIdx;
 	}
 
-	// Token: 0x06009B22 RID: 39714 RVA: 0x003AC6A8 File Offset: 0x003AA8A8
+	// Token: 0x06009B5B RID: 39771 RVA: 0x003AEBD0 File Offset: 0x003ACDD0
 	public virtual WorldRayHitInfo Clone()
 	{
 		return new WorldRayHitInfo
@@ -49,30 +49,30 @@ public class WorldRayHitInfo
 		};
 	}
 
-	// Token: 0x040074E3 RID: 29923
+	// Token: 0x04007507 RID: 29959
 	public Ray ray;
 
-	// Token: 0x040074E4 RID: 29924
+	// Token: 0x04007508 RID: 29960
 	public bool bHitValid;
 
-	// Token: 0x040074E5 RID: 29925
+	// Token: 0x04007509 RID: 29961
 	public string tag;
 
-	// Token: 0x040074E6 RID: 29926
+	// Token: 0x0400750A RID: 29962
 	public Transform transform;
 
-	// Token: 0x040074E7 RID: 29927
+	// Token: 0x0400750B RID: 29963
 	public HitInfoDetails hit;
 
-	// Token: 0x040074E8 RID: 29928
+	// Token: 0x0400750C RID: 29964
 	public HitInfoDetails fmcHit;
 
-	// Token: 0x040074E9 RID: 29929
+	// Token: 0x0400750D RID: 29965
 	public Vector3i lastBlockPos;
 
-	// Token: 0x040074EA RID: 29930
+	// Token: 0x0400750E RID: 29966
 	public Collider hitCollider;
 
-	// Token: 0x040074EB RID: 29931
+	// Token: 0x0400750F RID: 29967
 	public int hitTriangleIdx;
 }

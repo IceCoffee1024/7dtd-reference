@@ -3,11 +3,11 @@ using System.Globalization;
 using System.Xml.Linq;
 using UnityEngine.Scripting;
 
-// Token: 0x02000703 RID: 1795
+// Token: 0x02000702 RID: 1794
 [Preserve]
 public class MinEventActionSetPitch : MinEventActionTargetedBase
 {
-	// Token: 0x0600370A RID: 14090 RVA: 0x0016A8EC File Offset: 0x00168AEC
+	// Token: 0x06003722 RID: 14114 RVA: 0x0016AEE8 File Offset: 0x001690E8
 	public override void Execute(MinEventParams _params)
 	{
 		for (int i = 0; i < this.targets.Count; i++)
@@ -16,7 +16,7 @@ public class MinEventActionSetPitch : MinEventActionTargetedBase
 		}
 	}
 
-	// Token: 0x0600370B RID: 14091 RVA: 0x0016A928 File Offset: 0x00168B28
+	// Token: 0x06003723 RID: 14115 RVA: 0x0016AF24 File Offset: 0x00169124
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -28,7 +28,7 @@ public class MinEventActionSetPitch : MinEventActionTargetedBase
 		return flag;
 	}
 
-	// Token: 0x04002C39 RID: 11321
+	// Token: 0x04002C44 RID: 11332
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float pitch = 1f;
 }

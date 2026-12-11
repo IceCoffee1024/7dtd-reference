@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x020003C6 RID: 966
+// Token: 0x020003C5 RID: 965
 public class MeshTiming
 {
-	// Token: 0x06001CCA RID: 7370 RVA: 0x000AE3F0 File Offset: 0x000AC5F0
+	// Token: 0x06001CD4 RID: 7380 RVA: 0x000AE4F4 File Offset: 0x000AC6F4
 	public string Details()
 	{
 		double num = this.CopyVerts + this.CopyUv + this.CopyUv2 + this.CopyUv3 + this.CopyUv4 + this.CopyColours + this.CopyTriangles + this.CopyNormals + this.CopyTangents + this.UploadMesh + this.NormalRecalc;
@@ -14,8 +14,8 @@ public class MeshTiming
 		});
 	}
 
-	// Token: 0x17000360 RID: 864
-	// (get) Token: 0x06001CCB RID: 7371 RVA: 0x000AE501 File Offset: 0x000AC701
+	// Token: 0x1700035F RID: 863
+	// (get) Token: 0x06001CD5 RID: 7381 RVA: 0x000AE605 File Offset: 0x000AC805
 	public double time
 	{
 		get
@@ -24,51 +24,51 @@ public class MeshTiming
 		}
 	}
 
-	// Token: 0x06001CCC RID: 7372 RVA: 0x000AE50C File Offset: 0x000AC70C
+	// Token: 0x06001CD6 RID: 7382 RVA: 0x000AE610 File Offset: 0x000AC810
 	public double GetTime()
 	{
 		return (DateTime.Now - this.Start).TotalMilliseconds;
 	}
 
-	// Token: 0x06001CCD RID: 7373 RVA: 0x000AE531 File Offset: 0x000AC731
+	// Token: 0x06001CD7 RID: 7383 RVA: 0x000AE635 File Offset: 0x000AC835
 	public void Reset()
 	{
 		this.Start = DateTime.Now;
 	}
 
-	// Token: 0x040012CC RID: 4812
+	// Token: 0x040012CF RID: 4815
 	public double CopyVerts;
 
-	// Token: 0x040012CD RID: 4813
+	// Token: 0x040012D0 RID: 4816
 	public double CopyUv;
 
-	// Token: 0x040012CE RID: 4814
+	// Token: 0x040012D1 RID: 4817
 	public double CopyUv2;
 
-	// Token: 0x040012CF RID: 4815
+	// Token: 0x040012D2 RID: 4818
 	public double CopyUv3;
 
-	// Token: 0x040012D0 RID: 4816
+	// Token: 0x040012D3 RID: 4819
 	public double CopyUv4;
 
-	// Token: 0x040012D1 RID: 4817
+	// Token: 0x040012D4 RID: 4820
 	public double CopyColours;
 
-	// Token: 0x040012D2 RID: 4818
+	// Token: 0x040012D5 RID: 4821
 	public double CopyTriangles;
 
-	// Token: 0x040012D3 RID: 4819
+	// Token: 0x040012D6 RID: 4822
 	public double CopyNormals;
 
-	// Token: 0x040012D4 RID: 4820
+	// Token: 0x040012D7 RID: 4823
 	public double CopyTangents;
 
-	// Token: 0x040012D5 RID: 4821
+	// Token: 0x040012D8 RID: 4824
 	public double UploadMesh;
 
-	// Token: 0x040012D6 RID: 4822
+	// Token: 0x040012D9 RID: 4825
 	public double NormalRecalc;
 
-	// Token: 0x040012D7 RID: 4823
+	// Token: 0x040012DA RID: 4826
 	public DateTime Start;
 }

@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02001615 RID: 5653
+// Token: 0x0200161A RID: 5658
 public class vp_PlatformSwitch : vp_Interactable
 {
-	// Token: 0x0600AFE1 RID: 45025 RVA: 0x00419809 File Offset: 0x00417A09
+	// Token: 0x0600B01A RID: 45082 RVA: 0x0041BFE9 File Offset: 0x0041A1E9
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Start()
 	{
@@ -16,7 +16,7 @@ public class vp_PlatformSwitch : vp_Interactable
 		}
 	}
 
-	// Token: 0x0600AFE2 RID: 45026 RVA: 0x00419848 File Offset: 0x00417A48
+	// Token: 0x0600B01B RID: 45083 RVA: 0x0041C028 File Offset: 0x0041A228
 	public override bool TryInteract(vp_FPPlayerEventHandler player)
 	{
 		if (this.Platform == null)
@@ -38,7 +38,7 @@ public class vp_PlatformSwitch : vp_Interactable
 		return true;
 	}
 
-	// Token: 0x0600AFE3 RID: 45027 RVA: 0x004198D8 File Offset: 0x00417AD8
+	// Token: 0x0600B01C RID: 45084 RVA: 0x0041C0B8 File Offset: 0x0041A2B8
 	public virtual void PlaySound()
 	{
 		if (this.AudioSource == null)
@@ -59,7 +59,7 @@ public class vp_PlatformSwitch : vp_Interactable
 		this.AudioSource.PlayOneShot(audioClip);
 	}
 
-	// Token: 0x0600AFE4 RID: 45028 RVA: 0x00419968 File Offset: 0x00417B68
+	// Token: 0x0600B01D RID: 45085 RVA: 0x0041C148 File Offset: 0x0041A348
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnTriggerEnter(Collider col)
 	{
@@ -87,27 +87,27 @@ public class vp_PlatformSwitch : vp_Interactable
 		this.TryInteract(this.m_Player);
 	}
 
-	// Token: 0x04008346 RID: 33606
+	// Token: 0x0400836A RID: 33642
 	public float SwitchTimeout;
 
-	// Token: 0x04008347 RID: 33607
+	// Token: 0x0400836B RID: 33643
 	public vp_MovingPlatform Platform;
 
-	// Token: 0x04008348 RID: 33608
+	// Token: 0x0400836C RID: 33644
 	public AudioSource AudioSource;
 
-	// Token: 0x04008349 RID: 33609
+	// Token: 0x0400836D RID: 33645
 	public Vector2 SwitchPitchRange = new Vector2(1f, 1.5f);
 
-	// Token: 0x0400834A RID: 33610
+	// Token: 0x0400836E RID: 33646
 	public List<AudioClip> SwitchSounds = new List<AudioClip>();
 
-	// Token: 0x0400834B RID: 33611
+	// Token: 0x0400836F RID: 33647
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public bool m_IsSwitched;
 
-	// Token: 0x0400834C RID: 33612
+	// Token: 0x04008370 RID: 33648
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public float m_Timeout;

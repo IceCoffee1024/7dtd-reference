@@ -5,7 +5,7 @@ using UnityEngine;
 // Token: 0x02000165 RID: 357
 public static class BlockUtilityNavIcon
 {
-	// Token: 0x060009C5 RID: 2501 RVA: 0x00042DBC File Offset: 0x00040FBC
+	// Token: 0x060009CA RID: 2506 RVA: 0x00042D54 File Offset: 0x00040F54
 	public static void UpdateNavIcon(bool _shouldShow, Vector3i _blockPos)
 	{
 		World world = GameManager.Instance.World;
@@ -64,7 +64,7 @@ public static class BlockUtilityNavIcon
 		}
 	}
 
-	// Token: 0x060009C6 RID: 2502 RVA: 0x0004303C File Offset: 0x0004123C
+	// Token: 0x060009CB RID: 2507 RVA: 0x00042FD4 File Offset: 0x000411D4
 	public static void RemoveNavObject(Vector3i _blockPos)
 	{
 		World world = GameManager.Instance.World;
@@ -76,7 +76,7 @@ public static class BlockUtilityNavIcon
 		}
 	}
 
-	// Token: 0x040009E9 RID: 2537
+	// Token: 0x040009EB RID: 2539
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static HashSet<string> scBlockTypes = new HashSet<string> { "powerSwitch01", "powerSwitch02", "pushButtonSwitch01", "pushButtonSwitch02", "keyRackBoxMetal01", "keyRackWood01" };
 }

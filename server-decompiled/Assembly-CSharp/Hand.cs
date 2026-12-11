@@ -3,11 +3,11 @@ using System.Collections;
 using Audio;
 using UnityEngine;
 
-// Token: 0x02000578 RID: 1400
+// Token: 0x02000577 RID: 1399
 public sealed class Hand
 {
-	// Token: 0x170004C7 RID: 1223
-	// (get) Token: 0x06002D19 RID: 11545 RVA: 0x0012100C File Offset: 0x0011F20C
+	// Token: 0x170004C6 RID: 1222
+	// (get) Token: 0x06002D2A RID: 11562 RVA: 0x0012119C File Offset: 0x0011F39C
 	public ItemInventoryData Held
 	{
 		get
@@ -30,8 +30,8 @@ public sealed class Hand
 		}
 	}
 
-	// Token: 0x170004C8 RID: 1224
-	// (get) Token: 0x06002D1A RID: 11546 RVA: 0x00121073 File Offset: 0x0011F273
+	// Token: 0x170004C7 RID: 1223
+	// (get) Token: 0x06002D2B RID: 11563 RVA: 0x00121203 File Offset: 0x0011F403
 	public ItemClass Item
 	{
 		get
@@ -40,8 +40,8 @@ public sealed class Hand
 		}
 	}
 
-	// Token: 0x170004C9 RID: 1225
-	// (get) Token: 0x06002D1B RID: 11547 RVA: 0x00121080 File Offset: 0x0011F280
+	// Token: 0x170004C8 RID: 1224
+	// (get) Token: 0x06002D2C RID: 11564 RVA: 0x00121210 File Offset: 0x0011F410
 	public ItemValue ItemValue
 	{
 		get
@@ -50,8 +50,8 @@ public sealed class Hand
 		}
 	}
 
-	// Token: 0x170004CA RID: 1226
-	// (get) Token: 0x06002D1C RID: 11548 RVA: 0x0012108D File Offset: 0x0011F28D
+	// Token: 0x170004C9 RID: 1225
+	// (get) Token: 0x06002D2D RID: 11565 RVA: 0x0012121D File Offset: 0x0011F41D
 	public ItemStack Stack
 	{
 		get
@@ -60,8 +60,8 @@ public sealed class Hand
 		}
 	}
 
-	// Token: 0x170004CB RID: 1227
-	// (get) Token: 0x06002D1D RID: 11549 RVA: 0x0012109A File Offset: 0x0011F29A
+	// Token: 0x170004CA RID: 1226
+	// (get) Token: 0x06002D2E RID: 11566 RVA: 0x0012122A File Offset: 0x0011F42A
 	public int Count
 	{
 		get
@@ -70,8 +70,8 @@ public sealed class Hand
 		}
 	}
 
-	// Token: 0x170004CC RID: 1228
-	// (get) Token: 0x06002D1E RID: 11550 RVA: 0x001210AC File Offset: 0x0011F2AC
+	// Token: 0x170004CB RID: 1227
+	// (get) Token: 0x06002D2F RID: 11567 RVA: 0x0012123C File Offset: 0x0011F43C
 	public bool IsBusy
 	{
 		get
@@ -80,8 +80,8 @@ public sealed class Hand
 		}
 	}
 
-	// Token: 0x170004CD RID: 1229
-	// (get) Token: 0x06002D1F RID: 11551 RVA: 0x001210DC File Offset: 0x0011F2DC
+	// Token: 0x170004CC RID: 1228
+	// (get) Token: 0x06002D30 RID: 11568 RVA: 0x0012126C File Offset: 0x0011F46C
 	public bool IsSwitching
 	{
 		get
@@ -90,8 +90,8 @@ public sealed class Hand
 		}
 	}
 
-	// Token: 0x170004CE RID: 1230
-	// (get) Token: 0x06002D20 RID: 11552 RVA: 0x001210E4 File Offset: 0x0011F2E4
+	// Token: 0x170004CD RID: 1229
+	// (get) Token: 0x06002D31 RID: 11569 RVA: 0x00121274 File Offset: 0x0011F474
 	public bool IsHolstered
 	{
 		get
@@ -100,8 +100,8 @@ public sealed class Hand
 		}
 	}
 
-	// Token: 0x170004CF RID: 1231
-	// (get) Token: 0x06002D21 RID: 11553 RVA: 0x001210EF File Offset: 0x0011F2EF
+	// Token: 0x170004CE RID: 1230
+	// (get) Token: 0x06002D32 RID: 11570 RVA: 0x0012127F File Offset: 0x0011F47F
 	public ItemValue BareHandItemValue
 	{
 		get
@@ -110,8 +110,8 @@ public sealed class Hand
 		}
 	}
 
-	// Token: 0x170004D0 RID: 1232
-	// (get) Token: 0x06002D22 RID: 11554 RVA: 0x001210FC File Offset: 0x0011F2FC
+	// Token: 0x170004CF RID: 1231
+	// (get) Token: 0x06002D33 RID: 11571 RVA: 0x0012128C File Offset: 0x0011F48C
 	public ItemClass BareHandItem
 	{
 		get
@@ -120,8 +120,8 @@ public sealed class Hand
 		}
 	}
 
-	// Token: 0x170004D1 RID: 1233
-	// (get) Token: 0x06002D23 RID: 11555 RVA: 0x00121109 File Offset: 0x0011F309
+	// Token: 0x170004D0 RID: 1232
+	// (get) Token: 0x06002D34 RID: 11572 RVA: 0x00121299 File Offset: 0x0011F499
 	public int DataSlotNoBarehandFallback
 	{
 		get
@@ -130,8 +130,8 @@ public sealed class Hand
 		}
 	}
 
-	// Token: 0x170004D2 RID: 1234
-	// (get) Token: 0x06002D24 RID: 11556 RVA: 0x00121116 File Offset: 0x0011F316
+	// Token: 0x170004D1 RID: 1233
+	// (get) Token: 0x06002D35 RID: 11573 RVA: 0x001212A6 File Offset: 0x0011F4A6
 	public Transform ModelTransform
 	{
 		get
@@ -148,7 +148,7 @@ public sealed class Hand
 		}
 	}
 
-	// Token: 0x06002D25 RID: 11557 RVA: 0x00121141 File Offset: 0x0011F341
+	// Token: 0x06002D36 RID: 11574 RVA: 0x001212D1 File Offset: 0x0011F4D1
 	public Hand(EntityAlive _entity)
 	{
 		this.entity = _entity;
@@ -156,7 +156,7 @@ public sealed class Hand
 		this.transientData = ItemInventoryData.Create(_entity, null, -1);
 	}
 
-	// Token: 0x06002D26 RID: 11558 RVA: 0x0012117C File Offset: 0x0011F37C
+	// Token: 0x06002D37 RID: 11575 RVA: 0x0012130C File Offset: 0x0011F50C
 	public void BindToolbelt(Inventory _toolbelt)
 	{
 		if (this.slotDatas == null)
@@ -176,7 +176,7 @@ public sealed class Hand
 		}
 	}
 
-	// Token: 0x06002D27 RID: 11559 RVA: 0x00121228 File Offset: 0x0011F428
+	// Token: 0x06002D38 RID: 11576 RVA: 0x001213B8 File Offset: 0x0011F5B8
 	public void Cleanup()
 	{
 		if (this.switchingCoroutine != null)
@@ -200,7 +200,7 @@ public sealed class Hand
 		this.mode = Hand.HoldingMode.Current;
 	}
 
-	// Token: 0x06002D28 RID: 11560 RVA: 0x001212C4 File Offset: 0x0011F4C4
+	// Token: 0x06002D39 RID: 11577 RVA: 0x00121454 File Offset: 0x0011F654
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnSlotChanged(int _idx)
 	{
@@ -208,7 +208,7 @@ public sealed class Hand
 		this.Reconcile();
 	}
 
-	// Token: 0x06002D29 RID: 11561 RVA: 0x001212DA File Offset: 0x0011F4DA
+	// Token: 0x06002D3A RID: 11578 RVA: 0x0012146A File Offset: 0x0011F66A
 	public ItemInventoryData GetSlotData(int _idx)
 	{
 		if (this.slotDatas[_idx].item == null)
@@ -218,7 +218,7 @@ public sealed class Hand
 		return this.slotDatas[_idx];
 	}
 
-	// Token: 0x06002D2A RID: 11562 RVA: 0x001212F8 File Offset: 0x0011F4F8
+	// Token: 0x06002D3B RID: 11579 RVA: 0x00121488 File Offset: 0x0011F688
 	public void SelectSlot(int _slot, bool _applyHolsterTime)
 	{
 		ItemInventoryData itemInventoryData = this.slotDatas[_slot];
@@ -242,7 +242,7 @@ public sealed class Hand
 		this.SelectHoldingMode(Hand.HoldingMode.Current, _applyHolsterTime ? 0.2f : 0f);
 	}
 
-	// Token: 0x06002D2B RID: 11563 RVA: 0x001213DC File Offset: 0x0011F5DC
+	// Token: 0x06002D3C RID: 11580 RVA: 0x0012156C File Offset: 0x0011F76C
 	public void SelectHoldingMode(Hand.HoldingMode _mode, float _holsterTime = 0f)
 	{
 		ItemInventoryData itemInventoryData = this.equipped;
@@ -283,7 +283,7 @@ public sealed class Hand
 		this.switchingCoroutine = GameManager.Instance.StartCoroutine(this.TransitionRoutine(itemClass2, _holsterTime));
 	}
 
-	// Token: 0x06002D2C RID: 11564 RVA: 0x001214D2 File Offset: 0x0011F6D2
+	// Token: 0x06002D3D RID: 11581 RVA: 0x00121662 File Offset: 0x0011F862
 	public void SetBareHandItem(ItemValue _itemValue)
 	{
 		this.bareHandData.SetStack(new ItemStack(_itemValue, 0));
@@ -294,13 +294,13 @@ public sealed class Hand
 		}
 	}
 
-	// Token: 0x06002D2D RID: 11565 RVA: 0x00121506 File Offset: 0x0011F706
+	// Token: 0x06002D3E RID: 11582 RVA: 0x00121696 File Offset: 0x0011F896
 	public bool UsingBareHand()
 	{
 		return this.Held == this.bareHandData;
 	}
 
-	// Token: 0x06002D2E RID: 11566 RVA: 0x00121516 File Offset: 0x0011F716
+	// Token: 0x06002D3F RID: 11583 RVA: 0x001216A6 File Offset: 0x0011F8A6
 	public IEnumerator SimulateActionExecution(int _actionIdx, ItemStackGrid _sourceGrid, int _sourceIdx)
 	{
 		Hand.<>c__DisplayClass52_0 CS$<>8__locals1 = new Hand.<>c__DisplayClass52_0();
@@ -377,7 +377,7 @@ public sealed class Hand
 		yield break;
 	}
 
-	// Token: 0x06002D2F RID: 11567 RVA: 0x0012153A File Offset: 0x0011F73A
+	// Token: 0x06002D40 RID: 11584 RVA: 0x001216CA File Offset: 0x0011F8CA
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator TransitionRoutine(ItemClass _outgoing, float waitTime)
 	{
@@ -432,7 +432,7 @@ public sealed class Hand
 		yield break;
 	}
 
-	// Token: 0x06002D30 RID: 11568 RVA: 0x00121558 File Offset: 0x0011F758
+	// Token: 0x06002D41 RID: 11585 RVA: 0x001216E8 File Offset: 0x0011F8E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CompleteTransition()
 	{
@@ -448,7 +448,7 @@ public sealed class Hand
 		this.CancelAnimatorActions();
 	}
 
-	// Token: 0x06002D31 RID: 11569 RVA: 0x001215C0 File Offset: 0x0011F7C0
+	// Token: 0x06002D42 RID: 11586 RVA: 0x00121750 File Offset: 0x0011F950
 	public int GetBestQuickSwapSlot()
 	{
 		if (this.quickSwapSlotIdx == -1 || this.quickSwapItemValue == null || this.toolbelt.GetStackAt(this.quickSwapSlotIdx).itemValue.ItemClass == null)
@@ -469,7 +469,7 @@ public sealed class Hand
 		return -1;
 	}
 
-	// Token: 0x06002D32 RID: 11570 RVA: 0x00121668 File Offset: 0x0011F868
+	// Token: 0x06002D43 RID: 11587 RVA: 0x001217F8 File Offset: 0x0011F9F8
 	public void Reconcile()
 	{
 		if (this.isSwitching)
@@ -509,7 +509,7 @@ public sealed class Hand
 		}
 	}
 
-	// Token: 0x06002D33 RID: 11571 RVA: 0x0012170C File Offset: 0x0011F90C
+	// Token: 0x06002D44 RID: 11588 RVA: 0x0012189C File Offset: 0x0011FA9C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Equip(ItemInventoryData _held)
 	{
@@ -532,7 +532,7 @@ public sealed class Hand
 		this.entity.OnHoldingItemChanged();
 	}
 
-	// Token: 0x06002D34 RID: 11572 RVA: 0x001217DC File Offset: 0x0011F9DC
+	// Token: 0x06002D45 RID: 11589 RVA: 0x0012196C File Offset: 0x0011FB6C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Unequip()
 	{
@@ -561,7 +561,7 @@ public sealed class Hand
 		this.CancelAnimatorActions();
 	}
 
-	// Token: 0x06002D35 RID: 11573 RVA: 0x00121898 File Offset: 0x0011FA98
+	// Token: 0x06002D46 RID: 11590 RVA: 0x00121A28 File Offset: 0x0011FC28
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void FireActivationEvents()
 	{
@@ -611,7 +611,7 @@ public sealed class Hand
 		this.entity.IsEquipping = false;
 	}
 
-	// Token: 0x06002D36 RID: 11574 RVA: 0x00121A34 File Offset: 0x0011FC34
+	// Token: 0x06002D47 RID: 11591 RVA: 0x00121BC4 File Offset: 0x0011FDC4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CancelAnimatorActions()
 	{
@@ -625,7 +625,7 @@ public sealed class Hand
 		}
 	}
 
-	// Token: 0x06002D37 RID: 11575 RVA: 0x00121B08 File Offset: 0x0011FD08
+	// Token: 0x06002D48 RID: 11592 RVA: 0x00121C98 File Offset: 0x0011FE98
 	public void OnUpdate()
 	{
 		if (!this.isSwitching && !this.entity.IsDead() && this.entity.IsSpawned())
@@ -641,7 +641,7 @@ public sealed class Hand
 		}
 	}
 
-	// Token: 0x06002D38 RID: 11576 RVA: 0x00121BC8 File Offset: 0x0011FDC8
+	// Token: 0x06002D49 RID: 11593 RVA: 0x00121D58 File Offset: 0x0011FF58
 	public void Execute(int _actionIdx, bool _bReleased, PlayerActionsLocal _playerActions = null)
 	{
 		if (this.isSwitching)
@@ -659,7 +659,7 @@ public sealed class Hand
 		this.Item.ExecuteAction(_actionIdx, this.Held, _bReleased, _playerActions);
 	}
 
-	// Token: 0x06002D39 RID: 11577 RVA: 0x00121C00 File Offset: 0x0011FE00
+	// Token: 0x06002D4A RID: 11594 RVA: 0x00121D90 File Offset: 0x0011FF90
 	public void ReleaseAll(PlayerActionsLocal _playerActions = null)
 	{
 		ItemClass item = this.Item;
@@ -669,108 +669,108 @@ public sealed class Hand
 		}
 	}
 
-	// Token: 0x06002D3A RID: 11578 RVA: 0x00121C30 File Offset: 0x0011FE30
+	// Token: 0x06002D4B RID: 11595 RVA: 0x00121DC0 File Offset: 0x0011FFC0
 	public bool IsActionRunning()
 	{
 		return this.Item.IsActionRunning(this.Held);
 	}
 
-	// Token: 0x06002D3B RID: 11579 RVA: 0x00121C43 File Offset: 0x0011FE43
+	// Token: 0x06002D4C RID: 11596 RVA: 0x00121DD3 File Offset: 0x0011FFD3
 	public bool IsHUDDisabled()
 	{
 		return this.Item.IsHUDDisabled(this.Held);
 	}
 
-	// Token: 0x06002D3C RID: 11580 RVA: 0x00121C56 File Offset: 0x0011FE56
+	// Token: 0x06002D4D RID: 11597 RVA: 0x00121DE6 File Offset: 0x0011FFE6
 	public string CanInteract()
 	{
 		return this.Item.CanInteract(this.Held);
 	}
 
-	// Token: 0x06002D3D RID: 11581 RVA: 0x00121C69 File Offset: 0x0011FE69
+	// Token: 0x06002D4E RID: 11598 RVA: 0x00121DF9 File Offset: 0x0011FFF9
 	public void Interact()
 	{
 		this.Item.Interact(this.Held);
 	}
 
-	// Token: 0x04002386 RID: 9094
-	public static readonly FastTags<TagGroup.Global> IgnoreWhenHeld = FastTags<TagGroup.Global>.Parse("clothing,armor");
-
-	// Token: 0x04002387 RID: 9095
-	[PublicizedFrom(EAccessModifier.Private)]
-	public const float cHolsterTime = 0.2f;
-
-	// Token: 0x04002388 RID: 9096
-	[PublicizedFrom(EAccessModifier.Private)]
-	public const float cQuickSwapSettleTime = 0.3f;
-
-	// Token: 0x04002389 RID: 9097
-	[PublicizedFrom(EAccessModifier.Private)]
-	public readonly EntityAlive entity;
-
-	// Token: 0x0400238A RID: 9098
-	[PublicizedFrom(EAccessModifier.Private)]
-	public Inventory toolbelt;
-
 	// Token: 0x0400238B RID: 9099
-	[PublicizedFrom(EAccessModifier.Private)]
-	public ItemInventoryData[] slotDatas;
+	public static readonly FastTags<TagGroup.Global> IgnoreWhenHeld = FastTags<TagGroup.Global>.Parse("clothing,armor");
 
 	// Token: 0x0400238C RID: 9100
 	[PublicizedFrom(EAccessModifier.Private)]
-	public ItemInventoryData bareHandData;
+	public const float cHolsterTime = 0.2f;
 
 	// Token: 0x0400238D RID: 9101
 	[PublicizedFrom(EAccessModifier.Private)]
-	public ItemInventoryData transientData;
+	public const float cQuickSwapSettleTime = 0.3f;
 
 	// Token: 0x0400238E RID: 9102
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Hand.HoldingMode mode;
+	public readonly EntityAlive entity;
 
 	// Token: 0x0400238F RID: 9103
 	[PublicizedFrom(EAccessModifier.Private)]
-	public ItemValue previousHeldItemValue;
+	public Inventory toolbelt;
 
 	// Token: 0x04002390 RID: 9104
 	[PublicizedFrom(EAccessModifier.Private)]
-	public int previousHeldItemSlotIdx = -1;
+	public ItemInventoryData[] slotDatas;
 
 	// Token: 0x04002391 RID: 9105
 	[PublicizedFrom(EAccessModifier.Private)]
-	public ItemValue quickSwapItemValue;
+	public ItemInventoryData bareHandData;
 
 	// Token: 0x04002392 RID: 9106
 	[PublicizedFrom(EAccessModifier.Private)]
-	public int quickSwapSlotIdx = -1;
+	public ItemInventoryData transientData;
 
 	// Token: 0x04002393 RID: 9107
-	public bool WaitForSecondaryRelease;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Hand.HoldingMode mode;
 
 	// Token: 0x04002394 RID: 9108
 	[PublicizedFrom(EAccessModifier.Private)]
-	public bool isSwitching;
+	public ItemValue previousHeldItemValue;
 
 	// Token: 0x04002395 RID: 9109
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Coroutine switchingCoroutine;
+	public int previousHeldItemSlotIdx = -1;
 
 	// Token: 0x04002396 RID: 9110
 	[PublicizedFrom(EAccessModifier.Private)]
-	public ItemInventoryData equipped;
+	public ItemValue quickSwapItemValue;
 
 	// Token: 0x04002397 RID: 9111
 	[PublicizedFrom(EAccessModifier.Private)]
+	public int quickSwapSlotIdx = -1;
+
+	// Token: 0x04002398 RID: 9112
+	public bool WaitForSecondaryRelease;
+
+	// Token: 0x04002399 RID: 9113
+	[PublicizedFrom(EAccessModifier.Private)]
+	public bool isSwitching;
+
+	// Token: 0x0400239A RID: 9114
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Coroutine switchingCoroutine;
+
+	// Token: 0x0400239B RID: 9115
+	[PublicizedFrom(EAccessModifier.Private)]
+	public ItemInventoryData equipped;
+
+	// Token: 0x0400239C RID: 9116
+	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemInventoryData holstering;
 
-	// Token: 0x02000579 RID: 1401
+	// Token: 0x02000578 RID: 1400
 	public enum HoldingMode
 	{
-		// Token: 0x04002399 RID: 9113
+		// Token: 0x0400239E RID: 9118
 		Current,
-		// Token: 0x0400239A RID: 9114
+		// Token: 0x0400239F RID: 9119
 		Bare,
-		// Token: 0x0400239B RID: 9115
+		// Token: 0x040023A0 RID: 9120
 		Transient
 	}
 }

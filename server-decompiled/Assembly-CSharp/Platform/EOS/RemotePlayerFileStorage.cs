@@ -5,11 +5,11 @@ using Epic.OnlineServices.PlayerDataStorage;
 
 namespace Platform.EOS
 {
-	// Token: 0x02001D66 RID: 7526
+	// Token: 0x02001D87 RID: 7559
 	public class RemotePlayerFileStorage : IRemotePlayerFileStorage
 	{
-		// Token: 0x17001C66 RID: 7270
-		// (get) Token: 0x0600DEDE RID: 57054 RVA: 0x004F4AD0 File Offset: 0x004F2CD0
+		// Token: 0x17001C88 RID: 7304
+		// (get) Token: 0x0600DFB0 RID: 57264 RVA: 0x004F9024 File Offset: 0x004F7224
 		public bool IsReady
 		{
 			get
@@ -26,21 +26,21 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DEDF RID: 57055 RVA: 0x004F4B1C File Offset: 0x004F2D1C
+		// Token: 0x0600DFB1 RID: 57265 RVA: 0x004F9070 File Offset: 0x004F7270
 		public void Init(IPlatform _owner)
 		{
 			this.owner = _owner;
 			this.owner.Api.ClientApiInitialized += this.OnClientApiInitialized;
 		}
 
-		// Token: 0x0600DEE0 RID: 57056 RVA: 0x004F4B41 File Offset: 0x004F2D41
+		// Token: 0x0600DFB2 RID: 57266 RVA: 0x004F9095 File Offset: 0x004F7295
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnClientApiInitialized()
 		{
 			this.playerDataStorage = ((Api)this.owner.Api).PlatformInterface.GetPlayerDataStorageInterface();
 		}
 
-		// Token: 0x0600DEE1 RID: 57057 RVA: 0x004F4B64 File Offset: 0x004F2D64
+		// Token: 0x0600DFB3 RID: 57267 RVA: 0x004F90B8 File Offset: 0x004F72B8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void ProcessNextOperation()
 		{
@@ -66,7 +66,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DEE2 RID: 57058 RVA: 0x004F4C00 File Offset: 0x004F2E00
+		// Token: 0x0600DFB4 RID: 57268 RVA: 0x004F9154 File Offset: 0x004F7354
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void CompleteActiveOperation()
 		{
@@ -78,7 +78,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DEE3 RID: 57059 RVA: 0x004F4C48 File Offset: 0x004F2E48
+		// Token: 0x0600DFB5 RID: 57269 RVA: 0x004F919C File Offset: 0x004F739C
 		public void ReadRemoteData(string _filename, bool _overwriteCache, IRemotePlayerFileStorage.FileReadCompleteCallback _callback)
 		{
 			object obj = this.queueLock;
@@ -89,7 +89,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DEE4 RID: 57060 RVA: 0x004F4C9C File Offset: 0x004F2E9C
+		// Token: 0x0600DFB6 RID: 57270 RVA: 0x004F91F0 File Offset: 0x004F73F0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void ProcessReadOperation(string _filename, bool _overwriteCache, IRemotePlayerFileStorage.FileReadCompleteCallback _callback)
 		{
@@ -136,7 +136,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DEE5 RID: 57061 RVA: 0x004F4DD4 File Offset: 0x004F2FD4
+		// Token: 0x0600DFB7 RID: 57271 RVA: 0x004F9328 File Offset: 0x004F7528
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ReadResult ReadChunkCallback(ref ReadFileDataCallbackInfo _callbackData)
 		{
@@ -144,7 +144,7 @@ namespace Platform.EOS
 			return ReadResult.ContinueReading;
 		}
 
-		// Token: 0x0600DEE6 RID: 57062 RVA: 0x004F4DF4 File Offset: 0x004F2FF4
+		// Token: 0x0600DFB8 RID: 57272 RVA: 0x004F9348 File Offset: 0x004F7548
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void ReadFileCompleteCallback(ref ReadFileCallbackInfo _callbackData)
 		{
@@ -191,7 +191,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DEE7 RID: 57063 RVA: 0x004F4FC4 File Offset: 0x004F31C4
+		// Token: 0x0600DFB9 RID: 57273 RVA: 0x004F9518 File Offset: 0x004F7718
 		public void WriteRemoteData(string _filename, byte[] _data, bool _overwriteCache, IRemotePlayerFileStorage.FileWriteCompleteCallback _callback)
 		{
 			object obj = this.queueLock;
@@ -202,7 +202,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DEE8 RID: 57064 RVA: 0x004F501C File Offset: 0x004F321C
+		// Token: 0x0600DFBA RID: 57274 RVA: 0x004F9570 File Offset: 0x004F7770
 		public void ProcessWriteOperation(string _filename, byte[] _data, bool _overwriteCache, IRemotePlayerFileStorage.FileWriteCompleteCallback _callback)
 		{
 			if (_callback == null)
@@ -255,7 +255,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DEE9 RID: 57065 RVA: 0x004F5174 File Offset: 0x004F3374
+		// Token: 0x0600DFBB RID: 57275 RVA: 0x004F96C8 File Offset: 0x004F78C8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public WriteResult WriteFileChunkCallback(ref WriteFileDataCallbackInfo _callbackData, out ArraySegment<byte> _outDataBuffer)
 		{
@@ -268,7 +268,7 @@ namespace Platform.EOS
 			return WriteResult.CompleteRequest;
 		}
 
-		// Token: 0x0600DEEA RID: 57066 RVA: 0x004F51C0 File Offset: 0x004F33C0
+		// Token: 0x0600DFBC RID: 57276 RVA: 0x004F9714 File Offset: 0x004F7914
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void WriteFileCompleteCallback(ref WriteFileCallbackInfo _callbackData)
 		{
@@ -297,35 +297,35 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0400A83D RID: 43069
+		// Token: 0x0400A8D3 RID: 43219
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int cReadWriteByteLimit = 524288;
 
-		// Token: 0x0400A83E RID: 43070
+		// Token: 0x0400A8D4 RID: 43220
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IPlatform owner;
 
-		// Token: 0x0400A83F RID: 43071
+		// Token: 0x0400A8D5 RID: 43221
 		[PublicizedFrom(EAccessModifier.Private)]
 		public PlayerDataStorageInterface playerDataStorage;
 
-		// Token: 0x0400A840 RID: 43072
+		// Token: 0x0400A8D6 RID: 43222
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Queue<RemotePlayerFileStorage.StorageOperation> operationQueue = new Queue<RemotePlayerFileStorage.StorageOperation>();
 
-		// Token: 0x0400A841 RID: 43073
+		// Token: 0x0400A8D7 RID: 43223
 		[PublicizedFrom(EAccessModifier.Private)]
 		public object queueLock = new object();
 
-		// Token: 0x0400A842 RID: 43074
+		// Token: 0x0400A8D8 RID: 43224
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool queueProcessing;
 
-		// Token: 0x02001D67 RID: 7527
+		// Token: 0x02001D88 RID: 7560
 		[PublicizedFrom(EAccessModifier.Private)]
 		public struct StorageOperation
 		{
-			// Token: 0x0600DEEC RID: 57068 RVA: 0x004F529A File Offset: 0x004F349A
+			// Token: 0x0600DFBE RID: 57278 RVA: 0x004F97EE File Offset: 0x004F79EE
 			public StorageOperation(string _filename, bool _overwriteCache, IRemotePlayerFileStorage.FileReadCompleteCallback _callback)
 			{
 				this.ToRead = true;
@@ -336,7 +336,7 @@ namespace Platform.EOS
 				this.WriteCallback = null;
 			}
 
-			// Token: 0x0600DEED RID: 57069 RVA: 0x004F52C6 File Offset: 0x004F34C6
+			// Token: 0x0600DFBF RID: 57279 RVA: 0x004F981A File Offset: 0x004F7A1A
 			public StorageOperation(string _filename, byte[] _data, bool _overwriteCache, IRemotePlayerFileStorage.FileWriteCompleteCallback _callback)
 			{
 				this.ToRead = false;
@@ -347,30 +347,30 @@ namespace Platform.EOS
 				this.WriteCallback = _callback;
 			}
 
-			// Token: 0x0400A843 RID: 43075
+			// Token: 0x0400A8D9 RID: 43225
 			public bool ToRead;
 
-			// Token: 0x0400A844 RID: 43076
+			// Token: 0x0400A8DA RID: 43226
 			public string Filename;
 
-			// Token: 0x0400A845 RID: 43077
+			// Token: 0x0400A8DB RID: 43227
 			public bool OverwriteCache;
 
-			// Token: 0x0400A846 RID: 43078
+			// Token: 0x0400A8DC RID: 43228
 			public byte[] Data;
 
-			// Token: 0x0400A847 RID: 43079
+			// Token: 0x0400A8DD RID: 43229
 			public IRemotePlayerFileStorage.FileReadCompleteCallback ReadCallback;
 
-			// Token: 0x0400A848 RID: 43080
+			// Token: 0x0400A8DE RID: 43230
 			public IRemotePlayerFileStorage.FileWriteCompleteCallback WriteCallback;
 		}
 
-		// Token: 0x02001D68 RID: 7528
+		// Token: 0x02001D89 RID: 7561
 		[PublicizedFrom(EAccessModifier.Private)]
 		public class ReadRequestDetails
 		{
-			// Token: 0x0600DEEE RID: 57070 RVA: 0x004F52F3 File Offset: 0x004F34F3
+			// Token: 0x0600DFC0 RID: 57280 RVA: 0x004F9847 File Offset: 0x004F7A47
 			public ReadRequestDetails(IRemotePlayerFileStorage.FileReadCompleteCallback _callback, bool _overwriteCache)
 			{
 				this.Callback = _callback;
@@ -378,21 +378,21 @@ namespace Platform.EOS
 				this.Chunks = new List<ArraySegment<byte>>();
 			}
 
-			// Token: 0x0400A849 RID: 43081
+			// Token: 0x0400A8DF RID: 43231
 			public readonly IRemotePlayerFileStorage.FileReadCompleteCallback Callback;
 
-			// Token: 0x0400A84A RID: 43082
+			// Token: 0x0400A8E0 RID: 43232
 			public List<ArraySegment<byte>> Chunks;
 
-			// Token: 0x0400A84B RID: 43083
+			// Token: 0x0400A8E1 RID: 43233
 			public bool OverwriteCache;
 		}
 
-		// Token: 0x02001D69 RID: 7529
+		// Token: 0x02001D8A RID: 7562
 		[PublicizedFrom(EAccessModifier.Private)]
 		public class WriteRequestDetails
 		{
-			// Token: 0x0600DEEF RID: 57071 RVA: 0x004F5314 File Offset: 0x004F3514
+			// Token: 0x0600DFC1 RID: 57281 RVA: 0x004F9868 File Offset: 0x004F7A68
 			public WriteRequestDetails(bool _writeToCache, byte[] _data, IRemotePlayerFileStorage.FileWriteCompleteCallback _callback)
 			{
 				this.WriteToCache = _writeToCache;
@@ -400,7 +400,7 @@ namespace Platform.EOS
 				this.Callback = _callback;
 			}
 
-			// Token: 0x0600DEF0 RID: 57072 RVA: 0x004F5334 File Offset: 0x004F3534
+			// Token: 0x0600DFC2 RID: 57282 RVA: 0x004F9888 File Offset: 0x004F7A88
 			public ArraySegment<byte>? GetNextChunk()
 			{
 				if (this.DataPointer >= this.Data.Length)
@@ -414,22 +414,22 @@ namespace Platform.EOS
 				return new ArraySegment<byte>?(arraySegment);
 			}
 
-			// Token: 0x0600DEF1 RID: 57073 RVA: 0x004F539C File Offset: 0x004F359C
+			// Token: 0x0600DFC3 RID: 57283 RVA: 0x004F98F0 File Offset: 0x004F7AF0
 			public bool HasNextChunk()
 			{
 				return this.DataPointer < this.Data.Length;
 			}
 
-			// Token: 0x0400A84C RID: 43084
+			// Token: 0x0400A8E2 RID: 43234
 			public bool WriteToCache;
 
-			// Token: 0x0400A84D RID: 43085
+			// Token: 0x0400A8E3 RID: 43235
 			public byte[] Data;
 
-			// Token: 0x0400A84E RID: 43086
+			// Token: 0x0400A8E4 RID: 43236
 			public readonly IRemotePlayerFileStorage.FileWriteCompleteCallback Callback;
 
-			// Token: 0x0400A84F RID: 43087
+			// Token: 0x0400A8E5 RID: 43237
 			[PublicizedFrom(EAccessModifier.Private)]
 			public int DataPointer;
 		}

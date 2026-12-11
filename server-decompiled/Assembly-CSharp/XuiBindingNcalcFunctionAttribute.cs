@@ -1,17 +1,17 @@
 ﻿using System;
 using JetBrains.Annotations;
 
-// Token: 0x02001127 RID: 4391
+// Token: 0x0200112A RID: 4394
 [AttributeUsage(AttributeTargets.Class | AttributeTargets.Method, Inherited = false)]
 [MeansImplicitUse]
 public class XuiBindingNcalcFunctionAttribute : Attribute
 {
-	// Token: 0x06008AEE RID: 35566 RVA: 0x000021B6 File Offset: 0x000003B6
+	// Token: 0x06008B17 RID: 35607 RVA: 0x000021B6 File Offset: 0x000003B6
 	public XuiBindingNcalcFunctionAttribute()
 	{
 	}
 
-	// Token: 0x06008AEF RID: 35567 RVA: 0x00350A84 File Offset: 0x0034EC84
+	// Token: 0x06008B18 RID: 35608 RVA: 0x003524EC File Offset: 0x003506EC
 	public XuiBindingNcalcFunctionAttribute(object _errorResultValue, int _expectedArgumentCount, string _functionName = null)
 	{
 		this.FunctionName = _functionName;
@@ -19,12 +19,12 @@ public class XuiBindingNcalcFunctionAttribute : Attribute
 		this.ErrorResult = _errorResultValue;
 	}
 
-	// Token: 0x04006741 RID: 26433
+	// Token: 0x04006757 RID: 26455
 	public readonly string FunctionName;
 
-	// Token: 0x04006742 RID: 26434
+	// Token: 0x04006758 RID: 26456
 	public readonly int ExpectedArgumentCount;
 
-	// Token: 0x04006743 RID: 26435
+	// Token: 0x04006759 RID: 26457
 	public readonly object ErrorResult;
 }

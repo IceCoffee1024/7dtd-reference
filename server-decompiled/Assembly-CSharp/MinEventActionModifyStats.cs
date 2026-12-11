@@ -9,7 +9,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class MinEventActionModifyStats : MinEventActionTargetedBase
 {
-	// Token: 0x06003766 RID: 14182 RVA: 0x0016D06B File Offset: 0x0016B26B
+	// Token: 0x06003781 RID: 14209 RVA: 0x0016D793 File Offset: 0x0016B993
 	public override void Execute(MinEventParams _params)
 	{
 		if (this.Delay > 0f)
@@ -20,7 +20,7 @@ public class MinEventActionModifyStats : MinEventActionTargetedBase
 		this.execute(_params);
 	}
 
-	// Token: 0x06003767 RID: 14183 RVA: 0x0016D09A File Offset: 0x0016B29A
+	// Token: 0x06003782 RID: 14210 RVA: 0x0016D7C2 File Offset: 0x0016B9C2
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator executeDelayed(float delaySeconds, MinEventParams _params)
 	{
@@ -29,7 +29,7 @@ public class MinEventActionModifyStats : MinEventActionTargetedBase
 		yield break;
 	}
 
-	// Token: 0x06003768 RID: 14184 RVA: 0x0016D0B8 File Offset: 0x0016B2B8
+	// Token: 0x06003783 RID: 14211 RVA: 0x0016D7E0 File Offset: 0x0016B9E0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void execute(MinEventParams _params)
 	{
@@ -146,7 +146,7 @@ public class MinEventActionModifyStats : MinEventActionTargetedBase
 		}
 	}
 
-	// Token: 0x06003769 RID: 14185 RVA: 0x0016D41C File Offset: 0x0016B61C
+	// Token: 0x06003784 RID: 14212 RVA: 0x0016DB44 File Offset: 0x0016BD44
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -185,27 +185,27 @@ public class MinEventActionModifyStats : MinEventActionTargetedBase
 		return flag;
 	}
 
-	// Token: 0x04002CA8 RID: 11432
+	// Token: 0x04002CB6 RID: 11446
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string statName;
 
-	// Token: 0x04002CA9 RID: 11433
+	// Token: 0x04002CB7 RID: 11447
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MinEventActionModifyStats.OperationTypes operation;
 
-	// Token: 0x04002CAA RID: 11434
+	// Token: 0x04002CB8 RID: 11448
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float value;
 
-	// Token: 0x04002CAB RID: 11435
+	// Token: 0x04002CB9 RID: 11449
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string valueType;
 
-	// Token: 0x04002CAC RID: 11436
+	// Token: 0x04002CBA RID: 11450
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool cvarRef;
 
-	// Token: 0x04002CAD RID: 11437
+	// Token: 0x04002CBB RID: 11451
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string refCvarName;
 
@@ -213,21 +213,21 @@ public class MinEventActionModifyStats : MinEventActionTargetedBase
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum OperationTypes
 	{
-		// Token: 0x04002CAF RID: 11439
+		// Token: 0x04002CBD RID: 11453
 		set,
-		// Token: 0x04002CB0 RID: 11440
+		// Token: 0x04002CBE RID: 11454
 		setvalue,
-		// Token: 0x04002CB1 RID: 11441
+		// Token: 0x04002CBF RID: 11455
 		add,
-		// Token: 0x04002CB2 RID: 11442
+		// Token: 0x04002CC0 RID: 11456
 		subtract,
-		// Token: 0x04002CB3 RID: 11443
+		// Token: 0x04002CC1 RID: 11457
 		multiply,
-		// Token: 0x04002CB4 RID: 11444
+		// Token: 0x04002CC2 RID: 11458
 		divide,
-		// Token: 0x04002CB5 RID: 11445
+		// Token: 0x04002CC3 RID: 11459
 		randomfloat,
-		// Token: 0x04002CB6 RID: 11446
+		// Token: 0x04002CC4 RID: 11460
 		randomint
 	}
 }

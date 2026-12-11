@@ -4,12 +4,12 @@ using UnityEngine.Scripting;
 
 namespace Challenges
 {
-	// Token: 0x0200195C RID: 6492
+	// Token: 0x0200196E RID: 6510
 	[Preserve]
 	public class ChallengeObjectiveCureDebuff : BaseChallengeObjective
 	{
-		// Token: 0x1700194F RID: 6479
-		// (get) Token: 0x0600C7E6 RID: 51174 RVA: 0x00080BF2 File Offset: 0x0007EDF2
+		// Token: 0x17001965 RID: 6501
+		// (get) Token: 0x0600C856 RID: 51286 RVA: 0x00080CE6 File Offset: 0x0007EEE6
 		public override ChallengeObjectiveType ObjectiveType
 		{
 			get
@@ -18,8 +18,8 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x17001950 RID: 6480
-		// (get) Token: 0x0600C7E7 RID: 51175 RVA: 0x004932BC File Offset: 0x004914BC
+		// Token: 0x17001966 RID: 6502
+		// (get) Token: 0x0600C857 RID: 51287 RVA: 0x00496598 File Offset: 0x00494798
 		public override string DescriptionText
 		{
 			get
@@ -28,7 +28,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C7E8 RID: 51176 RVA: 0x004932EC File Offset: 0x004914EC
+		// Token: 0x0600C858 RID: 51288 RVA: 0x004965C8 File Offset: 0x004947C8
 		public override void Init()
 		{
 			if (this.buffName != null)
@@ -49,19 +49,19 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C7E9 RID: 51177 RVA: 0x00493363 File Offset: 0x00491563
+		// Token: 0x0600C859 RID: 51289 RVA: 0x0049663F File Offset: 0x0049483F
 		public override void HandleAddHooks()
 		{
 			QuestEventManager.Current.UseItem += this.Current_UseItem;
 		}
 
-		// Token: 0x0600C7EA RID: 51178 RVA: 0x0049337B File Offset: 0x0049157B
+		// Token: 0x0600C85A RID: 51290 RVA: 0x00496657 File Offset: 0x00494857
 		public override void HandleRemoveHooks()
 		{
 			QuestEventManager.Current.UseItem -= this.Current_UseItem;
 		}
 
-		// Token: 0x0600C7EB RID: 51179 RVA: 0x00493394 File Offset: 0x00491594
+		// Token: 0x0600C85B RID: 51291 RVA: 0x00496670 File Offset: 0x00494870
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Current_UseItem(ItemValue itemValue)
 		{
@@ -81,7 +81,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C7EC RID: 51180 RVA: 0x004933FC File Offset: 0x004915FC
+		// Token: 0x0600C85C RID: 51292 RVA: 0x004966D8 File Offset: 0x004948D8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool PlayerHasBuff()
 		{
@@ -96,7 +96,7 @@ namespace Challenges
 			return false;
 		}
 
-		// Token: 0x0600C7ED RID: 51181 RVA: 0x00493448 File Offset: 0x00491648
+		// Token: 0x0600C85D RID: 51293 RVA: 0x00496724 File Offset: 0x00494924
 		public override void ParseElement(XElement e)
 		{
 			base.ParseElement(e);
@@ -110,7 +110,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C7EE RID: 51182 RVA: 0x004934AC File Offset: 0x004916AC
+		// Token: 0x0600C85E RID: 51294 RVA: 0x00496788 File Offset: 0x00494988
 		public override BaseChallengeObjective Clone()
 		{
 			return new ChallengeObjectiveCureDebuff
@@ -122,19 +122,19 @@ namespace Challenges
 			};
 		}
 
-		// Token: 0x040096E7 RID: 38631
+		// Token: 0x04009752 RID: 38738
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string buffName = "";
 
-		// Token: 0x040096E8 RID: 38632
+		// Token: 0x04009753 RID: 38739
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string[] buffNames;
 
-		// Token: 0x040096E9 RID: 38633
+		// Token: 0x04009754 RID: 38740
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string itemName = "";
 
-		// Token: 0x040096EA RID: 38634
+		// Token: 0x04009755 RID: 38741
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string[] itemNames;
 	}

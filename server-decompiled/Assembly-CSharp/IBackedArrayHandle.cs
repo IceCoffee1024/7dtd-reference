@@ -1,12 +1,12 @@
 ﻿using System;
 
-// Token: 0x020013C5 RID: 5061
+// Token: 0x020013CA RID: 5066
 public interface IBackedArrayHandle : IDisposable
 {
-	// Token: 0x17001302 RID: 4866
-	// (get) Token: 0x06009F16 RID: 40726
+	// Token: 0x17001308 RID: 4872
+	// (get) Token: 0x06009F4F RID: 40783
 	BackedArrayHandleMode Mode { get; }
 
-	// Token: 0x06009F17 RID: 40727
+	// Token: 0x06009F50 RID: 40784
 	void Flush();
 }

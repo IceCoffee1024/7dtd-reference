@@ -3,7 +3,7 @@
 // Token: 0x02000067 RID: 103
 public sealed class RefCountedBuffer : IDisposable
 {
-	// Token: 0x06000202 RID: 514 RVA: 0x00011408 File Offset: 0x0000F608
+	// Token: 0x06000201 RID: 513 RVA: 0x0001123C File Offset: 0x0000F43C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public RefCountedBuffer(RefCountedBuffer.SharedBuffer buffer)
 	{
@@ -16,7 +16,7 @@ public sealed class RefCountedBuffer : IDisposable
 		this.m_buffer.Increment();
 	}
 
-	// Token: 0x06000203 RID: 515 RVA: 0x00011434 File Offset: 0x0000F634
+	// Token: 0x06000202 RID: 514 RVA: 0x00011268 File Offset: 0x0000F468
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Dispose(bool disposing)
 	{
@@ -33,22 +33,22 @@ public sealed class RefCountedBuffer : IDisposable
 		this.m_buffer = null;
 	}
 
-	// Token: 0x06000204 RID: 516 RVA: 0x0001145F File Offset: 0x0000F65F
+	// Token: 0x06000203 RID: 515 RVA: 0x00011293 File Offset: 0x0000F493
 	public void Dispose()
 	{
 		this.Dispose(true);
 		GC.SuppressFinalize(this);
 	}
 
-	// Token: 0x06000205 RID: 517 RVA: 0x00011470 File Offset: 0x0000F670
+	// Token: 0x06000204 RID: 516 RVA: 0x000112A4 File Offset: 0x0000F4A4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public ~RefCountedBuffer()
 	{
 		this.Dispose(false);
 	}
 
-	// Token: 0x17000030 RID: 48
-	// (get) Token: 0x06000206 RID: 518 RVA: 0x000114A0 File Offset: 0x0000F6A0
+	// Token: 0x1700002F RID: 47
+	// (get) Token: 0x06000205 RID: 517 RVA: 0x000112D4 File Offset: 0x0000F4D4
 	public bool IsDisposed
 	{
 		get
@@ -57,8 +57,8 @@ public sealed class RefCountedBuffer : IDisposable
 		}
 	}
 
-	// Token: 0x17000031 RID: 49
-	// (get) Token: 0x06000207 RID: 519 RVA: 0x000114B8 File Offset: 0x0000F6B8
+	// Token: 0x17000030 RID: 48
+	// (get) Token: 0x06000206 RID: 518 RVA: 0x000112EC File Offset: 0x0000F4EC
 	public Span<byte> Span
 	{
 		get
@@ -72,8 +72,8 @@ public sealed class RefCountedBuffer : IDisposable
 		}
 	}
 
-	// Token: 0x17000032 RID: 50
-	// (get) Token: 0x06000208 RID: 520 RVA: 0x00011508 File Offset: 0x0000F708
+	// Token: 0x17000031 RID: 49
+	// (get) Token: 0x06000207 RID: 519 RVA: 0x0001133C File Offset: 0x0000F53C
 	public Memory<byte> Memory
 	{
 		get
@@ -98,8 +98,8 @@ public sealed class RefCountedBuffer : IDisposable
 		}
 	}
 
-	// Token: 0x17000033 RID: 51
-	// (get) Token: 0x06000209 RID: 521 RVA: 0x00011575 File Offset: 0x0000F775
+	// Token: 0x17000032 RID: 50
+	// (get) Token: 0x06000208 RID: 520 RVA: 0x000113A9 File Offset: 0x0000F5A9
 	public byte[] BufferRaw
 	{
 		get
@@ -109,8 +109,8 @@ public sealed class RefCountedBuffer : IDisposable
 		}
 	}
 
-	// Token: 0x17000034 RID: 52
-	// (get) Token: 0x0600020A RID: 522 RVA: 0x00011592 File Offset: 0x0000F792
+	// Token: 0x17000033 RID: 51
+	// (get) Token: 0x06000209 RID: 521 RVA: 0x000113C6 File Offset: 0x0000F5C6
 	public int Offset
 	{
 		get
@@ -124,8 +124,8 @@ public sealed class RefCountedBuffer : IDisposable
 		}
 	}
 
-	// Token: 0x17000035 RID: 53
-	// (get) Token: 0x0600020B RID: 523 RVA: 0x000115A5 File Offset: 0x0000F7A5
+	// Token: 0x17000034 RID: 52
+	// (get) Token: 0x0600020A RID: 522 RVA: 0x000113D9 File Offset: 0x0000F5D9
 	public int Length
 	{
 		get
@@ -139,7 +139,7 @@ public sealed class RefCountedBuffer : IDisposable
 		}
 	}
 
-	// Token: 0x0600020C RID: 524 RVA: 0x000115B8 File Offset: 0x0000F7B8
+	// Token: 0x0600020B RID: 523 RVA: 0x000113EC File Offset: 0x0000F5EC
 	public RefCountedBuffer CreateRef()
 	{
 		RefCountedBuffer.SharedBuffer buffer = this.m_buffer;
@@ -150,19 +150,19 @@ public sealed class RefCountedBuffer : IDisposable
 		return buffer.CreateRef();
 	}
 
-	// Token: 0x0600020D RID: 525 RVA: 0x000115CB File Offset: 0x0000F7CB
+	// Token: 0x0600020C RID: 524 RVA: 0x000113FF File Offset: 0x0000F5FF
 	public static RefCountedBuffer CreateFromExisting(byte[] buffer)
 	{
 		return RefCountedBuffer.CreateFromExisting(buffer, 0, buffer.Length);
 	}
 
-	// Token: 0x0600020E RID: 526 RVA: 0x000115D7 File Offset: 0x0000F7D7
+	// Token: 0x0600020D RID: 525 RVA: 0x0001140B File Offset: 0x0000F60B
 	public static RefCountedBuffer CreateFromExisting(byte[] buffer, int offset, int length)
 	{
 		return new RefCountedBuffer.SharedBuffer(buffer, offset, length, false).CreateRef();
 	}
 
-	// Token: 0x0600020F RID: 527 RVA: 0x000115E7 File Offset: 0x0000F7E7
+	// Token: 0x0600020E RID: 526 RVA: 0x0001141B File Offset: 0x0000F61B
 	public static RefCountedBuffer CreatePooled(int length)
 	{
 		return new RefCountedBuffer.SharedBuffer(SaveBufferPool.Instance.Alloc(length), 0, length, true).CreateRef();
@@ -176,7 +176,7 @@ public sealed class RefCountedBuffer : IDisposable
 	[PublicizedFrom(EAccessModifier.Private)]
 	public sealed class SharedBuffer : IDisposable
 	{
-		// Token: 0x06000210 RID: 528 RVA: 0x00011601 File Offset: 0x0000F801
+		// Token: 0x0600020F RID: 527 RVA: 0x00011435 File Offset: 0x0000F635
 		public SharedBuffer(byte[] bufferRaw, int offset, int length, bool pooled)
 		{
 			this.m_bufferRaw = bufferRaw;
@@ -185,7 +185,7 @@ public sealed class RefCountedBuffer : IDisposable
 			this.m_pooled = pooled;
 		}
 
-		// Token: 0x06000211 RID: 529 RVA: 0x00011634 File Offset: 0x0000F834
+		// Token: 0x06000210 RID: 528 RVA: 0x00011468 File Offset: 0x0000F668
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Dispose(bool disposing)
 		{
@@ -214,22 +214,22 @@ public sealed class RefCountedBuffer : IDisposable
 			}
 		}
 
-		// Token: 0x06000212 RID: 530 RVA: 0x000116E0 File Offset: 0x0000F8E0
+		// Token: 0x06000211 RID: 529 RVA: 0x00011514 File Offset: 0x0000F714
 		public void Dispose()
 		{
 			this.Dispose(true);
 			GC.SuppressFinalize(this);
 		}
 
-		// Token: 0x06000213 RID: 531 RVA: 0x000116F0 File Offset: 0x0000F8F0
+		// Token: 0x06000212 RID: 530 RVA: 0x00011524 File Offset: 0x0000F724
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public ~SharedBuffer()
 		{
 			this.Dispose(false);
 		}
 
-		// Token: 0x17000036 RID: 54
-		// (get) Token: 0x06000214 RID: 532 RVA: 0x00011720 File Offset: 0x0000F920
+		// Token: 0x17000035 RID: 53
+		// (get) Token: 0x06000213 RID: 531 RVA: 0x00011554 File Offset: 0x0000F754
 		public bool IsDisposed
 		{
 			get
@@ -238,7 +238,7 @@ public sealed class RefCountedBuffer : IDisposable
 			}
 		}
 
-		// Token: 0x06000215 RID: 533 RVA: 0x0001172C File Offset: 0x0000F92C
+		// Token: 0x06000214 RID: 532 RVA: 0x00011560 File Offset: 0x0000F760
 		public void Increment()
 		{
 			object lockObj = this.m_lockObj;
@@ -252,7 +252,7 @@ public sealed class RefCountedBuffer : IDisposable
 			}
 		}
 
-		// Token: 0x06000216 RID: 534 RVA: 0x00011788 File Offset: 0x0000F988
+		// Token: 0x06000215 RID: 533 RVA: 0x000115BC File Offset: 0x0000F7BC
 		public void Decrement()
 		{
 			object lockObj = this.m_lockObj;
@@ -270,8 +270,8 @@ public sealed class RefCountedBuffer : IDisposable
 			}
 		}
 
-		// Token: 0x17000037 RID: 55
-		// (get) Token: 0x06000217 RID: 535 RVA: 0x000117F4 File Offset: 0x0000F9F4
+		// Token: 0x17000036 RID: 54
+		// (get) Token: 0x06000216 RID: 534 RVA: 0x00011628 File Offset: 0x0000F828
 		public byte[] BufferRaw
 		{
 			get
@@ -280,8 +280,8 @@ public sealed class RefCountedBuffer : IDisposable
 			}
 		}
 
-		// Token: 0x17000038 RID: 56
-		// (get) Token: 0x06000218 RID: 536 RVA: 0x000117FC File Offset: 0x0000F9FC
+		// Token: 0x17000037 RID: 55
+		// (get) Token: 0x06000217 RID: 535 RVA: 0x00011630 File Offset: 0x0000F830
 		public int Offset
 		{
 			get
@@ -290,8 +290,8 @@ public sealed class RefCountedBuffer : IDisposable
 			}
 		}
 
-		// Token: 0x17000039 RID: 57
-		// (get) Token: 0x06000219 RID: 537 RVA: 0x00011804 File Offset: 0x0000FA04
+		// Token: 0x17000038 RID: 56
+		// (get) Token: 0x06000218 RID: 536 RVA: 0x00011638 File Offset: 0x0000F838
 		public int Length
 		{
 			get
@@ -300,7 +300,7 @@ public sealed class RefCountedBuffer : IDisposable
 			}
 		}
 
-		// Token: 0x0600021A RID: 538 RVA: 0x0001180C File Offset: 0x0000FA0C
+		// Token: 0x06000219 RID: 537 RVA: 0x00011640 File Offset: 0x0000F840
 		public RefCountedBuffer CreateRef()
 		{
 			return new RefCountedBuffer(this);

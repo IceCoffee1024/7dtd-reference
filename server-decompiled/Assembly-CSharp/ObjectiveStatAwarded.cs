@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x020009C0 RID: 2496
+// Token: 0x020009C1 RID: 2497
 [Preserve]
 public class ObjectiveStatAwarded : BaseObjective
 {
-	// Token: 0x170007E8 RID: 2024
-	// (get) Token: 0x06004903 RID: 18691 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170007E7 RID: 2023
+	// (get) Token: 0x06004922 RID: 18722 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override BaseObjective.ObjectiveValueTypes ObjectiveValueType
 	{
 		get
@@ -16,33 +16,33 @@ public class ObjectiveStatAwarded : BaseObjective
 		}
 	}
 
-	// Token: 0x06004904 RID: 18692 RVA: 0x001CAA28 File Offset: 0x001C8C28
+	// Token: 0x06004923 RID: 18723 RVA: 0x001CB450 File Offset: 0x001C9650
 	public override void SetupObjective()
 	{
 		this.keyword = this.statText;
 		this.neededCount = Convert.ToInt32(this.Value);
 	}
 
-	// Token: 0x06004905 RID: 18693 RVA: 0x001CAA47 File Offset: 0x001C8C47
+	// Token: 0x06004924 RID: 18724 RVA: 0x001CB46F File Offset: 0x001C966F
 	public override void SetupDisplay()
 	{
 		base.Description = this.statText;
 		this.StatusText = string.Format("{0}/{1}", base.CurrentValue, this.neededCount);
 	}
 
-	// Token: 0x06004906 RID: 18694 RVA: 0x001CAA7B File Offset: 0x001C8C7B
+	// Token: 0x06004925 RID: 18725 RVA: 0x001CB4A3 File Offset: 0x001C96A3
 	public override void AddHooks()
 	{
 		QuestEventManager.Current.QuestAwardCredit += this.Current_QuestAwardCredit;
 	}
 
-	// Token: 0x06004907 RID: 18695 RVA: 0x001CAA93 File Offset: 0x001C8C93
+	// Token: 0x06004926 RID: 18726 RVA: 0x001CB4BB File Offset: 0x001C96BB
 	public override void RemoveHooks()
 	{
 		QuestEventManager.Current.QuestAwardCredit -= this.Current_QuestAwardCredit;
 	}
 
-	// Token: 0x06004908 RID: 18696 RVA: 0x001CAAAB File Offset: 0x001C8CAB
+	// Token: 0x06004927 RID: 18727 RVA: 0x001CB4D3 File Offset: 0x001C96D3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Current_QuestAwardCredit(string stat, int awardCount)
 	{
@@ -60,7 +60,7 @@ public class ObjectiveStatAwarded : BaseObjective
 		}
 	}
 
-	// Token: 0x06004909 RID: 18697 RVA: 0x001CAAE8 File Offset: 0x001C8CE8
+	// Token: 0x06004928 RID: 18728 RVA: 0x001CB510 File Offset: 0x001C9710
 	public override void Refresh()
 	{
 		if ((int)base.CurrentValue > this.neededCount)
@@ -74,12 +74,12 @@ public class ObjectiveStatAwarded : BaseObjective
 		}
 	}
 
-	// Token: 0x0600490A RID: 18698 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06004929 RID: 18729 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void RemoveObjectives()
 	{
 	}
 
-	// Token: 0x0600490B RID: 18699 RVA: 0x001CAB3E File Offset: 0x001C8D3E
+	// Token: 0x0600492A RID: 18730 RVA: 0x001CB566 File Offset: 0x001C9766
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void CopyValues(BaseObjective objective)
 	{
@@ -89,7 +89,7 @@ public class ObjectiveStatAwarded : BaseObjective
 		objectiveStatAwarded.statText = this.statText;
 	}
 
-	// Token: 0x0600490C RID: 18700 RVA: 0x001CAB64 File Offset: 0x001C8D64
+	// Token: 0x0600492B RID: 18731 RVA: 0x001CB58C File Offset: 0x001C978C
 	public override BaseObjective Clone()
 	{
 		ObjectiveStatAwarded objectiveStatAwarded = new ObjectiveStatAwarded();
@@ -97,7 +97,7 @@ public class ObjectiveStatAwarded : BaseObjective
 		return objectiveStatAwarded;
 	}
 
-	// Token: 0x0600490D RID: 18701 RVA: 0x001CAB80 File Offset: 0x001C8D80
+	// Token: 0x0600492C RID: 18732 RVA: 0x001CB5A8 File Offset: 0x001C97A8
 	public override void ParseProperties(DynamicProperties properties)
 	{
 		base.ParseProperties(properties);
@@ -117,38 +117,38 @@ public class ObjectiveStatAwarded : BaseObjective
 		}
 	}
 
-	// Token: 0x0600490E RID: 18702 RVA: 0x001CAC0D File Offset: 0x001C8E0D
+	// Token: 0x0600492D RID: 18733 RVA: 0x001CB635 File Offset: 0x001C9835
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void InternalToParametersDictionary(ref Dictionary<string, object> parameters)
 	{
 		parameters.Add("stat_name", this.statName);
 	}
 
-	// Token: 0x04003A41 RID: 14913
+	// Token: 0x04003A53 RID: 14931
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string statName = "";
 
-	// Token: 0x04003A42 RID: 14914
+	// Token: 0x04003A54 RID: 14932
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string statText = "";
 
-	// Token: 0x04003A43 RID: 14915
+	// Token: 0x04003A55 RID: 14933
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int neededCount;
 
-	// Token: 0x04003A44 RID: 14916
+	// Token: 0x04003A56 RID: 14934
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static string PropStatName = "stat_name";
 
-	// Token: 0x04003A45 RID: 14917
+	// Token: 0x04003A57 RID: 14935
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static string PropStatText = "stat_text";
 
-	// Token: 0x04003A46 RID: 14918
+	// Token: 0x04003A58 RID: 14936
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static string PropStatTextKey = "stat_text_key";
 
-	// Token: 0x04003A47 RID: 14919
+	// Token: 0x04003A59 RID: 14937
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static string PropNeededCount = "count";
 }

@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x02000CCE RID: 3278
+// Token: 0x02000CCF RID: 3279
 public class GenerateVoxelCubeSurface
 {
-	// Token: 0x06006401 RID: 25601 RVA: 0x0027758B File Offset: 0x0027578B
+	// Token: 0x06006422 RID: 25634 RVA: 0x00278903 File Offset: 0x00276B03
 	public static IEnumerable<Vector3i> GenerateCubeSurfacePositions(Vector3i origin, int radius)
 	{
 		if (radius <= 0)
@@ -46,7 +46,7 @@ public class GenerateVoxelCubeSurface
 		yield break;
 	}
 
-	// Token: 0x06006402 RID: 25602 RVA: 0x002775A2 File Offset: 0x002757A2
+	// Token: 0x06006423 RID: 25635 RVA: 0x0027891A File Offset: 0x00276B1A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerable<Vector3i> GenerateCubeSurfaceTop(Vector3i origin, int radius)
 	{
@@ -63,7 +63,7 @@ public class GenerateVoxelCubeSurface
 		yield break;
 	}
 
-	// Token: 0x06006403 RID: 25603 RVA: 0x002775B9 File Offset: 0x002757B9
+	// Token: 0x06006424 RID: 25636 RVA: 0x00278931 File Offset: 0x00276B31
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerable<Vector3i> GenerateCubeSurfaceBottom(Vector3i origin, int radius)
 	{
@@ -80,7 +80,7 @@ public class GenerateVoxelCubeSurface
 		yield break;
 	}
 
-	// Token: 0x06006404 RID: 25604 RVA: 0x002775D0 File Offset: 0x002757D0
+	// Token: 0x06006425 RID: 25637 RVA: 0x00278948 File Offset: 0x00276B48
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerable<Vector3i> GenerateCubeSurfaceRight(Vector3i origin, int radius)
 	{
@@ -97,7 +97,7 @@ public class GenerateVoxelCubeSurface
 		yield break;
 	}
 
-	// Token: 0x06006405 RID: 25605 RVA: 0x002775E7 File Offset: 0x002757E7
+	// Token: 0x06006426 RID: 25638 RVA: 0x0027895F File Offset: 0x00276B5F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerable<Vector3i> GenerateCubeSurfaceLeft(Vector3i origin, int radius)
 	{
@@ -114,7 +114,7 @@ public class GenerateVoxelCubeSurface
 		yield break;
 	}
 
-	// Token: 0x06006406 RID: 25606 RVA: 0x002775FE File Offset: 0x002757FE
+	// Token: 0x06006427 RID: 25639 RVA: 0x00278976 File Offset: 0x00276B76
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerable<Vector3i> GenerateCubeSurfaceFront(Vector3i origin, int radius)
 	{
@@ -131,7 +131,7 @@ public class GenerateVoxelCubeSurface
 		yield break;
 	}
 
-	// Token: 0x06006407 RID: 25607 RVA: 0x00277615 File Offset: 0x00275815
+	// Token: 0x06006428 RID: 25640 RVA: 0x0027898D File Offset: 0x00276B8D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerable<Vector3i> GenerateCubeSurfaceBack(Vector3i origin, int radius)
 	{
@@ -148,7 +148,7 @@ public class GenerateVoxelCubeSurface
 		yield break;
 	}
 
-	// Token: 0x06006408 RID: 25608 RVA: 0x0027762C File Offset: 0x0027582C
+	// Token: 0x06006429 RID: 25641 RVA: 0x002789A4 File Offset: 0x00276BA4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerable<Vector3i> GenerateXZ(Vector3i min, int xLength, int zLength)
 	{
@@ -171,7 +171,7 @@ public class GenerateVoxelCubeSurface
 		yield break;
 	}
 
-	// Token: 0x06006409 RID: 25609 RVA: 0x0027764A File Offset: 0x0027584A
+	// Token: 0x0600642A RID: 25642 RVA: 0x002789C2 File Offset: 0x00276BC2
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerable<Vector3i> GenerateYZ(Vector3i min, int yLength, int zLength)
 	{
@@ -193,7 +193,7 @@ public class GenerateVoxelCubeSurface
 		yield break;
 	}
 
-	// Token: 0x0600640A RID: 25610 RVA: 0x00277668 File Offset: 0x00275868
+	// Token: 0x0600642B RID: 25643 RVA: 0x002789E0 File Offset: 0x00276BE0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerable<Vector3i> GenerateXY(Vector3i min, int xLength, int yLength)
 	{

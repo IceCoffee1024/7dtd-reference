@@ -2,23 +2,23 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x0200117F RID: 4479
+// Token: 0x02001182 RID: 4482
 public class XUiV_Grid : XUiView_WidgetBased
 {
-	// Token: 0x170010DD RID: 4317
-	// (get) Token: 0x06008DE8 RID: 36328 RVA: 0x0035D235 File Offset: 0x0035B435
-	// (set) Token: 0x06008DE9 RID: 36329 RVA: 0x0035D23D File Offset: 0x0035B43D
+	// Token: 0x170010E0 RID: 4320
+	// (get) Token: 0x06008E11 RID: 36369 RVA: 0x0035ED0D File Offset: 0x0035CF0D
+	// (set) Token: 0x06008E12 RID: 36370 RVA: 0x0035ED15 File Offset: 0x0035CF15
 	[XuiXmlAttribute("arrangement", false)]
 	public UIGrid.Arrangement Arrangement { get; set; }
 
 	// Token: 0x140000EB RID: 235
-	// (add) Token: 0x06008DEA RID: 36330 RVA: 0x0035D248 File Offset: 0x0035B448
-	// (remove) Token: 0x06008DEB RID: 36331 RVA: 0x0035D280 File Offset: 0x0035B480
+	// (add) Token: 0x06008E13 RID: 36371 RVA: 0x0035ED20 File Offset: 0x0035CF20
+	// (remove) Token: 0x06008E14 RID: 36372 RVA: 0x0035ED58 File Offset: 0x0035CF58
 	public event UIGrid.OnSizeChanged OnSizeChanged;
 
-	// Token: 0x170010DE RID: 4318
-	// (get) Token: 0x06008DEC RID: 36332 RVA: 0x0035D2B5 File Offset: 0x0035B4B5
-	// (set) Token: 0x06008DED RID: 36333 RVA: 0x0035D2BD File Offset: 0x0035B4BD
+	// Token: 0x170010E1 RID: 4321
+	// (get) Token: 0x06008E15 RID: 36373 RVA: 0x0035ED8D File Offset: 0x0035CF8D
+	// (set) Token: 0x06008E16 RID: 36374 RVA: 0x0035ED95 File Offset: 0x0035CF95
 	[XuiXmlAttribute("cols", false)]
 	public int Columns
 	{
@@ -37,9 +37,9 @@ public class XUiV_Grid : XUiView_WidgetBased
 		}
 	}
 
-	// Token: 0x170010DF RID: 4319
-	// (get) Token: 0x06008DEE RID: 36334 RVA: 0x0035D2D6 File Offset: 0x0035B4D6
-	// (set) Token: 0x06008DEF RID: 36335 RVA: 0x0035D2DE File Offset: 0x0035B4DE
+	// Token: 0x170010E2 RID: 4322
+	// (get) Token: 0x06008E17 RID: 36375 RVA: 0x0035EDAE File Offset: 0x0035CFAE
+	// (set) Token: 0x06008E18 RID: 36376 RVA: 0x0035EDB6 File Offset: 0x0035CFB6
 	[XuiXmlAttribute("rows", false)]
 	public int Rows
 	{
@@ -58,9 +58,9 @@ public class XUiV_Grid : XUiView_WidgetBased
 		}
 	}
 
-	// Token: 0x170010E0 RID: 4320
-	// (get) Token: 0x06008DF0 RID: 36336 RVA: 0x0035D2F7 File Offset: 0x0035B4F7
-	// (set) Token: 0x06008DF1 RID: 36337 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x170010E3 RID: 4323
+	// (get) Token: 0x06008E19 RID: 36377 RVA: 0x0035EDCF File Offset: 0x0035CFCF
+	// (set) Token: 0x06008E1A RID: 36378 RVA: 0x000027FC File Offset: 0x000009FC
 	public override int RepeatCount
 	{
 		get
@@ -72,26 +72,26 @@ public class XUiV_Grid : XUiView_WidgetBased
 		}
 	}
 
-	// Token: 0x170010E1 RID: 4321
-	// (get) Token: 0x06008DF2 RID: 36338 RVA: 0x0035D306 File Offset: 0x0035B506
-	// (set) Token: 0x06008DF3 RID: 36339 RVA: 0x0035D30E File Offset: 0x0035B50E
+	// Token: 0x170010E4 RID: 4324
+	// (get) Token: 0x06008E1B RID: 36379 RVA: 0x0035EDDE File Offset: 0x0035CFDE
+	// (set) Token: 0x06008E1C RID: 36380 RVA: 0x0035EDE6 File Offset: 0x0035CFE6
 	[XuiXmlAttribute("cell_width", false)]
 	public int CellWidth { get; set; }
 
-	// Token: 0x170010E2 RID: 4322
-	// (get) Token: 0x06008DF4 RID: 36340 RVA: 0x0035D317 File Offset: 0x0035B517
-	// (set) Token: 0x06008DF5 RID: 36341 RVA: 0x0035D31F File Offset: 0x0035B51F
+	// Token: 0x170010E5 RID: 4325
+	// (get) Token: 0x06008E1D RID: 36381 RVA: 0x0035EDEF File Offset: 0x0035CFEF
+	// (set) Token: 0x06008E1E RID: 36382 RVA: 0x0035EDF7 File Offset: 0x0035CFF7
 	[XuiXmlAttribute("cell_height", false)]
 	public int CellHeight { get; set; }
 
-	// Token: 0x170010E3 RID: 4323
-	// (get) Token: 0x06008DF6 RID: 36342 RVA: 0x0035D328 File Offset: 0x0035B528
-	// (set) Token: 0x06008DF7 RID: 36343 RVA: 0x0035D330 File Offset: 0x0035B530
+	// Token: 0x170010E6 RID: 4326
+	// (get) Token: 0x06008E1F RID: 36383 RVA: 0x0035EE00 File Offset: 0x0035D000
+	// (set) Token: 0x06008E20 RID: 36384 RVA: 0x0035EE08 File Offset: 0x0035D008
 	[XuiXmlAttribute("hide_inactive", false)]
 	public bool HideInactive { get; set; }
 
-	// Token: 0x170010E4 RID: 4324
-	// (get) Token: 0x06008DF8 RID: 36344 RVA: 0x0035D339 File Offset: 0x0035B539
+	// Token: 0x170010E7 RID: 4327
+	// (get) Token: 0x06008E21 RID: 36385 RVA: 0x0035EE11 File Offset: 0x0035D011
 	public override Vector2i InnerSize
 	{
 		get
@@ -100,13 +100,13 @@ public class XUiV_Grid : XUiView_WidgetBased
 		}
 	}
 
-	// Token: 0x06008DF9 RID: 36345 RVA: 0x0035D34C File Offset: 0x0035B54C
+	// Token: 0x06008E22 RID: 36386 RVA: 0x0035EE24 File Offset: 0x0035D024
 	public XUiV_Grid(XUi _xui, string _id)
 		: base(_xui, _id)
 	{
 	}
 
-	// Token: 0x06008DFA RID: 36346 RVA: 0x0035D356 File Offset: 0x0035B556
+	// Token: 0x06008E23 RID: 36387 RVA: 0x0035EE2E File Offset: 0x0035D02E
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void createComponents(GameObject _go)
 	{
@@ -114,7 +114,7 @@ public class XUiV_Grid : XUiView_WidgetBased
 		_go.AddComponent<UIGrid>();
 	}
 
-	// Token: 0x06008DFB RID: 36347 RVA: 0x0035D366 File Offset: 0x0035B566
+	// Token: 0x06008E24 RID: 36388 RVA: 0x0035EE3E File Offset: 0x0035D03E
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void captureComponents()
 	{
@@ -123,7 +123,7 @@ public class XUiV_Grid : XUiView_WidgetBased
 		this.grid = this.uiTransform.gameObject.GetComponent<UIGrid>();
 	}
 
-	// Token: 0x06008DFC RID: 36348 RVA: 0x0035D39C File Offset: 0x0035B59C
+	// Token: 0x06008E25 RID: 36389 RVA: 0x0035EE74 File Offset: 0x0035D074
 	public override void InitView()
 	{
 		base.InitView();
@@ -137,7 +137,7 @@ public class XUiV_Grid : XUiView_WidgetBased
 		this.grid.cellHeight = (float)this.CellHeight;
 	}
 
-	// Token: 0x06008DFD RID: 36349 RVA: 0x0035D44C File Offset: 0x0035B64C
+	// Token: 0x06008E26 RID: 36390 RVA: 0x0035EF24 File Offset: 0x0035D124
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnGridSizeChanged(Vector2Int _cells, Vector2 _size)
 	{
@@ -160,20 +160,20 @@ public class XUiV_Grid : XUiView_WidgetBased
 		onSizeChanged(_cells, _size);
 	}
 
-	// Token: 0x06008DFE RID: 36350 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06008E27 RID: 36391 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void refreshBoxCollider()
 	{
 	}
 
-	// Token: 0x06008DFF RID: 36351 RVA: 0x0035D4DC File Offset: 0x0035B6DC
+	// Token: 0x06008E28 RID: 36392 RVA: 0x0035EFB4 File Offset: 0x0035D1B4
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
 		this.grid.repositionNow = true;
 	}
 
-	// Token: 0x06008E00 RID: 36352 RVA: 0x0035D4F4 File Offset: 0x0035B6F4
+	// Token: 0x06008E29 RID: 36393 RVA: 0x0035EFCC File Offset: 0x0035D1CC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void updateData()
 	{
@@ -183,7 +183,7 @@ public class XUiV_Grid : XUiView_WidgetBased
 		base.updateData();
 	}
 
-	// Token: 0x06008E01 RID: 36353 RVA: 0x0035D54C File Offset: 0x0035B74C
+	// Token: 0x06008E2A RID: 36394 RVA: 0x0035F024 File Offset: 0x0035D224
 	public override void SetDefaults(XUiController _parent)
 	{
 		base.SetDefaults(_parent);
@@ -195,7 +195,7 @@ public class XUiV_Grid : XUiView_WidgetBased
 		this.HideInactive = true;
 	}
 
-	// Token: 0x06008E02 RID: 36354 RVA: 0x0035D587 File Offset: 0x0035B787
+	// Token: 0x06008E2B RID: 36395 RVA: 0x0035F05F File Offset: 0x0035D25F
 	public override void SetPostParsingDefaults(XUiController _parent)
 	{
 		base.SetPostParsingDefaults(_parent);
@@ -209,7 +209,7 @@ public class XUiV_Grid : XUiView_WidgetBased
 		}
 	}
 
-	// Token: 0x06008E03 RID: 36355 RVA: 0x0035D5C4 File Offset: 0x0035B7C4
+	// Token: 0x06008E2C RID: 36396 RVA: 0x0035F09C File Offset: 0x0035D29C
 	public override void SetRepeatContentTemplateParams(Dictionary<string, object> _templateParams, int _curRepeatNum)
 	{
 		base.SetRepeatContentTemplateParams(_templateParams, _curRepeatNum);
@@ -229,15 +229,15 @@ public class XUiV_Grid : XUiView_WidgetBased
 		_templateParams["repeat_row"] = num2;
 	}
 
-	// Token: 0x04006888 RID: 26760
+	// Token: 0x0400689E RID: 26782
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int columns;
 
-	// Token: 0x04006889 RID: 26761
+	// Token: 0x0400689F RID: 26783
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int rows;
 
-	// Token: 0x0400688A RID: 26762
+	// Token: 0x040068A0 RID: 26784
 	[PublicizedFrom(EAccessModifier.Private)]
 	public UIGrid grid;
 }

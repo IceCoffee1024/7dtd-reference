@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02000448 RID: 1096
+// Token: 0x02000447 RID: 1095
 public readonly struct AIFocusAim : IFocusTarget
 {
-	// Token: 0x06002153 RID: 8531 RVA: 0x000C95BE File Offset: 0x000C77BE
+	// Token: 0x0600215D RID: 8541 RVA: 0x000C96B2 File Offset: 0x000C78B2
 	public AIFocusAim(Entity target, AIAimFocusOffset targetOffset)
 	{
 		this.Target = target;
@@ -12,7 +12,7 @@ public readonly struct AIFocusAim : IFocusTarget
 		this.ConditionDistance = default(AIFocusConditionDistance);
 	}
 
-	// Token: 0x06002154 RID: 8532 RVA: 0x000C95DC File Offset: 0x000C77DC
+	// Token: 0x0600215E RID: 8542 RVA: 0x000C96D0 File Offset: 0x000C78D0
 	public static bool GetActiveFocus(Entity theEntity, AIFocus<AIFocusAim> focus, out Vector3 activeFocus)
 	{
 		Vector3 position = theEntity.position;
@@ -44,12 +44,12 @@ public readonly struct AIFocusAim : IFocusTarget
 		return false;
 	}
 
-	// Token: 0x040016FE RID: 5886
+	// Token: 0x04001701 RID: 5889
 	public readonly Entity Target;
 
-	// Token: 0x040016FF RID: 5887
+	// Token: 0x04001702 RID: 5890
 	public readonly AIAimFocusOffset TargetOffset;
 
-	// Token: 0x04001700 RID: 5888
+	// Token: 0x04001703 RID: 5891
 	public readonly AIFocusConditionDistance ConditionDistance;
 }

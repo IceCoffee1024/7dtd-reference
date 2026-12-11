@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x020015B4 RID: 5556
+// Token: 0x020015B9 RID: 5561
 public static class vp_AudioUtility
 {
-	// Token: 0x0600AD47 RID: 44359 RVA: 0x004094F0 File Offset: 0x004076F0
+	// Token: 0x0600AD80 RID: 44416 RVA: 0x0040BCD0 File Offset: 0x00409ED0
 	public static void PlayRandomSound(AudioSource audioSource, List<AudioClip> sounds, Vector2 pitchRange)
 	{
 		if (audioSource == null)
@@ -32,7 +32,7 @@ public static class vp_AudioUtility
 		audioSource.PlayOneShot(audioClip);
 	}
 
-	// Token: 0x0600AD48 RID: 44360 RVA: 0x0040956E File Offset: 0x0040776E
+	// Token: 0x0600AD81 RID: 44417 RVA: 0x0040BD4E File Offset: 0x00409F4E
 	public static void PlayRandomSound(AudioSource audioSource, List<AudioClip> sounds)
 	{
 		vp_AudioUtility.PlayRandomSound(audioSource, sounds, Vector2.one);

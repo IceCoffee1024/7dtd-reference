@@ -2,12 +2,12 @@
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E66 RID: 3686
+// Token: 0x02000E68 RID: 3688
 [Preserve]
 public class XUiC_WorldEditor : XUiC_EditingToolsDialogBase
 {
-	// Token: 0x17000CDD RID: 3293
-	// (get) Token: 0x060070BD RID: 28861 RVA: 0x002B9A34 File Offset: 0x002B7C34
+	// Token: 0x17000CDF RID: 3295
+	// (get) Token: 0x060070E2 RID: 28898 RVA: 0x002BAFF4 File Offset: 0x002B91F4
 	[XuiXmlBinding("startable")]
 	public bool Startable
 	{
@@ -19,14 +19,14 @@ public class XUiC_WorldEditor : XUiC_EditingToolsDialogBase
 		}
 	}
 
-	// Token: 0x060070BE RID: 28862 RVA: 0x002B9A4D File Offset: 0x002B7C4D
+	// Token: 0x060070E3 RID: 28899 RVA: 0x002BB00D File Offset: 0x002B920D
 	public override void Init()
 	{
 		base.Init();
 		XUiC_WorldEditor.ID = base.WindowGroup.Id;
 	}
 
-	// Token: 0x060070BF RID: 28863 RVA: 0x002B9A68 File Offset: 0x002B7C68
+	// Token: 0x060070E4 RID: 28900 RVA: 0x002BB028 File Offset: 0x002B9228
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -38,7 +38,7 @@ public class XUiC_WorldEditor : XUiC_EditingToolsDialogBase
 		}
 	}
 
-	// Token: 0x060070C0 RID: 28864 RVA: 0x002B9AC8 File Offset: 0x002B7CC8
+	// Token: 0x060070E5 RID: 28901 RVA: 0x002BB088 File Offset: 0x002B9288
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -49,7 +49,7 @@ public class XUiC_WorldEditor : XUiC_EditingToolsDialogBase
 		}
 	}
 
-	// Token: 0x060070C1 RID: 28865 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x060070E6 RID: 28902 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	[XuiBindEvent("SelectionChanged", "worldList")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void WorldList_SelectionChanged(XUiC_List<XUiC_WorldList.WorldListEntry> _list, XUiC_WorldList.WorldListEntry _previousEntry, XUiC_WorldList.WorldListEntry _newEntry)
@@ -57,7 +57,7 @@ public class XUiC_WorldEditor : XUiC_EditingToolsDialogBase
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060070C2 RID: 28866 RVA: 0x002B9B2F File Offset: 0x002B7D2F
+	// Token: 0x060070E7 RID: 28903 RVA: 0x002BB0EF File Offset: 0x002B92EF
 	[XuiBindEvent("ListEntryDoubleClicked", "worldList")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void WorldList_OnEntryDoubleClicked(XUiC_List<XUiC_WorldList.WorldListEntry> _list, XUiC_WorldList.WorldListEntry _entry)
@@ -68,7 +68,7 @@ public class XUiC_WorldEditor : XUiC_EditingToolsDialogBase
 		}
 	}
 
-	// Token: 0x060070C3 RID: 28867 RVA: 0x002B9B47 File Offset: 0x002B7D47
+	// Token: 0x060070E8 RID: 28904 RVA: 0x002BB107 File Offset: 0x002B9307
 	[XuiBindEvent("OnPress", "btnDataManagement")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnDataManagement_OnPressed(XUiController _sender, int _mouseButton)
@@ -76,7 +76,7 @@ public class XUiC_WorldEditor : XUiC_EditingToolsDialogBase
 		XUiC_DataManagement.OpenDataManagementWindow(this, new Action(this.OnDataManagementWindowClosed));
 	}
 
-	// Token: 0x060070C4 RID: 28868 RVA: 0x002B9B5B File Offset: 0x002B7D5B
+	// Token: 0x060070E9 RID: 28905 RVA: 0x002BB11B File Offset: 0x002B931B
 	[XuiBindEvent("OnPress", "btnCreate")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnCreateManagement_OnPressed(XUiController _sender, int _mouseButton)
@@ -84,14 +84,14 @@ public class XUiC_WorldEditor : XUiC_EditingToolsDialogBase
 		XUiC_WorldEditorCreateWorld.Open(this);
 	}
 
-	// Token: 0x060070C5 RID: 28869 RVA: 0x002B9B63 File Offset: 0x002B7D63
+	// Token: 0x060070EA RID: 28906 RVA: 0x002BB123 File Offset: 0x002B9323
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDataManagementWindowClosed()
 	{
 		this.worldList.RebuildList(false);
 	}
 
-	// Token: 0x060070C6 RID: 28870 RVA: 0x002B9B74 File Offset: 0x002B7D74
+	// Token: 0x060070EB RID: 28907 RVA: 0x002BB134 File Offset: 0x002B9334
 	[XuiBindEvent("OnPress", "btnStart")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnStart_OnPressed(XUiController _sender, int _mouseButton)
@@ -132,7 +132,7 @@ public class XUiC_WorldEditor : XUiC_EditingToolsDialogBase
 		}, false, true, false);
 	}
 
-	// Token: 0x060070C7 RID: 28871 RVA: 0x002B9CAC File Offset: 0x002B7EAC
+	// Token: 0x060070EC RID: 28908 RVA: 0x002BB26C File Offset: 0x002B946C
 	public void StartEditor()
 	{
 		GamePrefs.Set(EnumGamePrefs.GameMode, GameModeEditWorld.TypeName);
@@ -146,43 +146,43 @@ public class XUiC_WorldEditor : XUiC_EditingToolsDialogBase
 		}
 	}
 
-	// Token: 0x060070C8 RID: 28872 RVA: 0x002B9D1C File Offset: 0x002B7F1C
+	// Token: 0x060070ED RID: 28909 RVA: 0x002BB2DC File Offset: 0x002B94DC
 	public static PathAbstractions.AbstractedLocation LocationForNewWorld(string _name)
 	{
 		PathAbstractions.EAbstractedLocationType eabstractedLocationType = PathAbstractions.EAbstractedLocationType.UserDataPath;
 		return PathAbstractions.WorldsSearchPaths.BuildLocation(eabstractedLocationType, null, _name, null, new UserDataStorageType?(UserDataStorageType.DeviceLocal)).Value;
 	}
 
-	// Token: 0x060070C9 RID: 28873 RVA: 0x001AA2F8 File Offset: 0x001A84F8
+	// Token: 0x060070EE RID: 28910 RVA: 0x001AAC28 File Offset: 0x001A8E28
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool canSaveWorldIn(PathAbstractions.AbstractedLocation _location)
 	{
 		return _location.Type != PathAbstractions.EAbstractedLocationType.GameData;
 	}
 
-	// Token: 0x04005568 RID: 21864
+	// Token: 0x0400557D RID: 21885
 	public static string ID = "";
 
-	// Token: 0x04005569 RID: 21865
+	// Token: 0x0400557E RID: 21886
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const UserDataStorageType AllowedUserDataStorageType = UserDataStorageType.DeviceLocal;
 
-	// Token: 0x0400556A RID: 21866
+	// Token: 0x0400557F RID: 21887
 	[XuiBindComponent("btnDataManagement", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnDataManagement;
 
-	// Token: 0x0400556B RID: 21867
+	// Token: 0x04005580 RID: 21888
 	[XuiBindComponent("btnStart", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnStart;
 
-	// Token: 0x0400556C RID: 21868
+	// Token: 0x04005581 RID: 21889
 	[XuiBindComponent("btnCreate", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnCreate;
 
-	// Token: 0x0400556D RID: 21869
+	// Token: 0x04005582 RID: 21890
 	[XuiBindComponent(true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_WorldList worldList;

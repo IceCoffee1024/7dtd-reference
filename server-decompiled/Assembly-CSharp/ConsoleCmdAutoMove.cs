@@ -4,12 +4,12 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020001ED RID: 493
+// Token: 0x020001EC RID: 492
 [Preserve]
 public class ConsoleCmdAutoMove : ConsoleCmdAbstract
 {
-	// Token: 0x17000136 RID: 310
-	// (get) Token: 0x06000F15 RID: 3861 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000135 RID: 309
+	// (get) Token: 0x06000F1F RID: 3871 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -18,8 +18,8 @@ public class ConsoleCmdAutoMove : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x17000137 RID: 311
-	// (get) Token: 0x06000F16 RID: 3862 RVA: 0x0006064B File Offset: 0x0005E84B
+	// Token: 0x17000136 RID: 310
+	// (get) Token: 0x06000F20 RID: 3872 RVA: 0x00060627 File Offset: 0x0005E827
 	public override DeviceFlag AllowedDeviceTypesClient
 	{
 		get
@@ -28,28 +28,28 @@ public class ConsoleCmdAutoMove : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06000F17 RID: 3863 RVA: 0x000627F6 File Offset: 0x000609F6
+	// Token: 0x06000F21 RID: 3873 RVA: 0x000627D2 File Offset: 0x000609D2
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "automove" };
 	}
 
-	// Token: 0x06000F18 RID: 3864 RVA: 0x00062806 File Offset: 0x00060A06
+	// Token: 0x06000F22 RID: 3874 RVA: 0x000627E2 File Offset: 0x000609E2
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Player auto movement";
 	}
 
-	// Token: 0x06000F19 RID: 3865 RVA: 0x0006280D File Offset: 0x00060A0D
+	// Token: 0x06000F23 RID: 3875 RVA: 0x000627E9 File Offset: 0x000609E9
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Parameters:\noff - disable\ngototarget - goto the target position\nsettarget - set target to current player position\nclearlookat - disable look at\nsetlookat - set look at to current player position\nline duration loops <x> <y> <z> - move to x y z (or target) over duration with loops (-loops will ping pong)\norbit duration loops <x> <y> <z> - circle around x y z (or target) over duration with loops (-loops will ping pong)\nrelative x z angle - move by x (left/right) and z (forward) and turn by angle per second";
 	}
 
-	// Token: 0x06000F1A RID: 3866 RVA: 0x00062814 File Offset: 0x00060A14
+	// Token: 0x06000F24 RID: 3876 RVA: 0x000627F0 File Offset: 0x000609F0
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count < 1)
@@ -334,7 +334,7 @@ public class ConsoleCmdAutoMove : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("unknown command " + _params[0]);
 	}
 
-	// Token: 0x06000F1B RID: 3867 RVA: 0x00062D68 File Offset: 0x00060F68
+	// Token: 0x06000F25 RID: 3877 RVA: 0x00062D44 File Offset: 0x00060F44
 	public int IntParse(string s)
 	{
 		int num;
@@ -342,7 +342,7 @@ public class ConsoleCmdAutoMove : ConsoleCmdAbstract
 		return num;
 	}
 
-	// Token: 0x06000F1C RID: 3868 RVA: 0x00062D80 File Offset: 0x00060F80
+	// Token: 0x06000F26 RID: 3878 RVA: 0x00062D5C File Offset: 0x00060F5C
 	public float FloatParse(string s)
 	{
 		float num;
@@ -350,11 +350,11 @@ public class ConsoleCmdAutoMove : ConsoleCmdAbstract
 		return num;
 	}
 
-	// Token: 0x04000C88 RID: 3208
+	// Token: 0x04000C8D RID: 3213
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 targetPos;
 
-	// Token: 0x04000C89 RID: 3209
+	// Token: 0x04000C8E RID: 3214
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 lookAtPos;
 }

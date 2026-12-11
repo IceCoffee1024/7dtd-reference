@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
-// Token: 0x020013B7 RID: 5047
+// Token: 0x020013BC RID: 5052
 public class AssetBundleManager
 {
-	// Token: 0x170012F1 RID: 4849
-	// (get) Token: 0x06009EB0 RID: 40624 RVA: 0x003C02B2 File Offset: 0x003BE4B2
+	// Token: 0x170012F7 RID: 4855
+	// (get) Token: 0x06009EE9 RID: 40681 RVA: 0x003C280E File Offset: 0x003C0A0E
 	public static AssetBundleManager Instance
 	{
 		get
@@ -21,13 +21,13 @@ public class AssetBundleManager
 		}
 	}
 
-	// Token: 0x06009EB1 RID: 40625 RVA: 0x003C02C8 File Offset: 0x003BE4C8
+	// Token: 0x06009EEA RID: 40682 RVA: 0x003C2824 File Offset: 0x003C0A24
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AssetBundleManager()
 	{
 	}
 
-	// Token: 0x06009EB2 RID: 40626 RVA: 0x003C02DC File Offset: 0x003BE4DC
+	// Token: 0x06009EEB RID: 40683 RVA: 0x003C2838 File Offset: 0x003C0A38
 	public void LoadAssetBundle(string _name, bool _forceBundle = false)
 	{
 		string text;
@@ -82,19 +82,19 @@ public class AssetBundleManager
 		}
 	}
 
-	// Token: 0x06009EB3 RID: 40627 RVA: 0x003C042C File Offset: 0x003BE62C
+	// Token: 0x06009EEC RID: 40684 RVA: 0x003C2988 File Offset: 0x003C0B88
 	public T Get<T>(string _bundleName, string _objName, bool _forceBundle = false) where T : global::UnityEngine.Object
 	{
 		return this._get<T>(_bundleName, _objName, _forceBundle, false);
 	}
 
-	// Token: 0x06009EB4 RID: 40628 RVA: 0x003C0438 File Offset: 0x003BE638
+	// Token: 0x06009EED RID: 40685 RVA: 0x003C2994 File Offset: 0x003C0B94
 	public T Get<T>(DataLoader.DataPathIdentifier _dpi, bool _useRelativePath, bool _forceBundle = false) where T : global::UnityEngine.Object
 	{
 		return this._get<T>(_dpi.BundlePath, _dpi.AssetName, _forceBundle, _useRelativePath);
 	}
 
-	// Token: 0x06009EB5 RID: 40629 RVA: 0x003C0450 File Offset: 0x003BE650
+	// Token: 0x06009EEE RID: 40686 RVA: 0x003C29AC File Offset: 0x003C0BAC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public T _get<T>(string _bundleName, string _objName, bool _forceBundle = false, bool _useRelativePath = false) where T : global::UnityEngine.Object
 	{
@@ -115,7 +115,7 @@ public class AssetBundleManager
 		return assetBundleRef.assetBundle.LoadAsset<T>(_objName);
 	}
 
-	// Token: 0x06009EB6 RID: 40630 RVA: 0x003C04BC File Offset: 0x003BE6BC
+	// Token: 0x06009EEF RID: 40687 RVA: 0x003C2A18 File Offset: 0x003C0C18
 	public AssetBundleManager.AssetBundleRequestTFP GetAsync<T>(string _bundleName, string _objName, bool _forceBundle = false) where T : global::UnityEngine.Object
 	{
 		string text = _bundleName + 1.ToString();
@@ -131,7 +131,7 @@ public class AssetBundleManager
 		return new AssetBundleManager.AssetBundleRequestTFP(assetBundleRef.assetBundle.LoadAssetAsync<T>(GameIO.RemoveFileExtension(_objName)));
 	}
 
-	// Token: 0x06009EB7 RID: 40631 RVA: 0x003C0520 File Offset: 0x003BE720
+	// Token: 0x06009EF0 RID: 40688 RVA: 0x003C2A7C File Offset: 0x003C0C7C
 	public bool Contains(string _bundleName, string _objName, bool _forceBundle = false)
 	{
 		string text = _bundleName + 1.ToString();
@@ -147,7 +147,7 @@ public class AssetBundleManager
 		return assetBundleRef.assetBundle.Contains(GameIO.RemoveFileExtension(_objName));
 	}
 
-	// Token: 0x06009EB8 RID: 40632 RVA: 0x003C0580 File Offset: 0x003BE780
+	// Token: 0x06009EF1 RID: 40689 RVA: 0x003C2ADC File Offset: 0x003C0CDC
 	public T[] GetAllObjects<T>(string _bundleName, string _subpath = null, bool _forceBundle = false) where T : global::UnityEngine.Object
 	{
 		string text = _bundleName + 1.ToString();
@@ -159,7 +159,7 @@ public class AssetBundleManager
 		return assetBundleRef.assetBundle.LoadAllAssets<T>();
 	}
 
-	// Token: 0x06009EB9 RID: 40633 RVA: 0x003C05BC File Offset: 0x003BE7BC
+	// Token: 0x06009EF2 RID: 40690 RVA: 0x003C2B18 File Offset: 0x003C0D18
 	public AssetBundleManager.AssetBundleMassRequestTFP GetAllObjectsAsync<T>(string _bundleName, string _subpath = null, bool _forceBundle = false) where T : global::UnityEngine.Object
 	{
 		string text = _bundleName + 1.ToString();
@@ -171,7 +171,7 @@ public class AssetBundleManager
 		return new AssetBundleManager.AssetBundleMassRequestTFP(assetBundleRef.assetBundle.LoadAllAssetsAsync<T>());
 	}
 
-	// Token: 0x06009EBA RID: 40634 RVA: 0x003C05FC File Offset: 0x003BE7FC
+	// Token: 0x06009EF3 RID: 40691 RVA: 0x003C2B58 File Offset: 0x003C0D58
 	public string[] GetAllAssetNames(string _bundleName, bool _forceBundle = false)
 	{
 		string text = _bundleName + 1.ToString();
@@ -183,7 +183,7 @@ public class AssetBundleManager
 		return assetBundleRef.assetBundle.GetAllAssetNames();
 	}
 
-	// Token: 0x06009EBB RID: 40635 RVA: 0x003C0638 File Offset: 0x003BE838
+	// Token: 0x06009EF4 RID: 40692 RVA: 0x003C2B94 File Offset: 0x003C0D94
 	public void Unload(string _name, bool _forceBundle = false)
 	{
 		string text = _name + 1.ToString();
@@ -196,7 +196,7 @@ public class AssetBundleManager
 		}
 	}
 
-	// Token: 0x06009EBC RID: 40636 RVA: 0x003C0688 File Offset: 0x003BE888
+	// Token: 0x06009EF5 RID: 40693 RVA: 0x003C2BE4 File Offset: 0x003C0DE4
 	public void UnloadAll(bool _forceBundle = false)
 	{
 		foreach (string text in this.dictAssetBundleRefs.Keys)
@@ -207,23 +207,23 @@ public class AssetBundleManager
 		this.dictAssetBundleRefs.Clear();
 	}
 
-	// Token: 0x04007878 RID: 30840
+	// Token: 0x0400789C RID: 30876
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static AssetBundleManager instance;
 
-	// Token: 0x04007879 RID: 30841
+	// Token: 0x0400789D RID: 30877
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int version = 1;
 
-	// Token: 0x0400787A RID: 30842
+	// Token: 0x0400789E RID: 30878
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<string, AssetBundleManager.AssetBundleRef> dictAssetBundleRefs = new CaseInsensitiveStringDictionary<AssetBundleManager.AssetBundleRef>();
 
-	// Token: 0x020013B8 RID: 5048
+	// Token: 0x020013BD RID: 5053
 	public class AssetBundleRequestTFP : CustomYieldInstruction
 	{
-		// Token: 0x170012F2 RID: 4850
-		// (get) Token: 0x06009EBD RID: 40637 RVA: 0x003C0710 File Offset: 0x003BE910
+		// Token: 0x170012F8 RID: 4856
+		// (get) Token: 0x06009EF6 RID: 40694 RVA: 0x003C2C6C File Offset: 0x003C0E6C
 		public global::UnityEngine.Object Asset
 		{
 			get
@@ -236,8 +236,8 @@ public class AssetBundleManager
 			}
 		}
 
-		// Token: 0x170012F3 RID: 4851
-		// (get) Token: 0x06009EBE RID: 40638 RVA: 0x003C072C File Offset: 0x003BE92C
+		// Token: 0x170012F9 RID: 4857
+		// (get) Token: 0x06009EF7 RID: 40695 RVA: 0x003C2C88 File Offset: 0x003C0E88
 		public bool IsDone
 		{
 			get
@@ -246,8 +246,8 @@ public class AssetBundleManager
 			}
 		}
 
-		// Token: 0x170012F4 RID: 4852
-		// (get) Token: 0x06009EBF RID: 40639 RVA: 0x003C0743 File Offset: 0x003BE943
+		// Token: 0x170012FA RID: 4858
+		// (get) Token: 0x06009EF8 RID: 40696 RVA: 0x003C2C9F File Offset: 0x003C0E9F
 		public override bool keepWaiting
 		{
 			get
@@ -256,8 +256,8 @@ public class AssetBundleManager
 			}
 		}
 
-		// Token: 0x170012F5 RID: 4853
-		// (get) Token: 0x06009EC0 RID: 40640 RVA: 0x003C075D File Offset: 0x003BE95D
+		// Token: 0x170012FB RID: 4859
+		// (get) Token: 0x06009EF9 RID: 40697 RVA: 0x003C2CB9 File Offset: 0x003C0EB9
 		public bool IsBundleLoad
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -267,32 +267,32 @@ public class AssetBundleManager
 			}
 		}
 
-		// Token: 0x06009EC1 RID: 40641 RVA: 0x003C0768 File Offset: 0x003BE968
+		// Token: 0x06009EFA RID: 40698 RVA: 0x003C2CC4 File Offset: 0x003C0EC4
 		public AssetBundleRequestTFP(global::UnityEngine.Object _asset)
 		{
 			this.asset = _asset;
 		}
 
-		// Token: 0x06009EC2 RID: 40642 RVA: 0x003C0777 File Offset: 0x003BE977
+		// Token: 0x06009EFB RID: 40699 RVA: 0x003C2CD3 File Offset: 0x003C0ED3
 		public AssetBundleRequestTFP(AssetBundleRequest _request)
 		{
 			this.request = _request;
 		}
 
-		// Token: 0x0400787B RID: 30843
+		// Token: 0x0400789F RID: 30879
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly global::UnityEngine.Object asset;
 
-		// Token: 0x0400787C RID: 30844
+		// Token: 0x040078A0 RID: 30880
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly AssetBundleRequest request;
 	}
 
-	// Token: 0x020013B9 RID: 5049
+	// Token: 0x020013BE RID: 5054
 	public class AssetBundleMassRequestTFP : CustomYieldInstruction
 	{
-		// Token: 0x170012F6 RID: 4854
-		// (get) Token: 0x06009EC3 RID: 40643 RVA: 0x003C0786 File Offset: 0x003BE986
+		// Token: 0x170012FC RID: 4860
+		// (get) Token: 0x06009EFC RID: 40700 RVA: 0x003C2CE2 File Offset: 0x003C0EE2
 		public global::UnityEngine.Object[] Assets
 		{
 			get
@@ -305,8 +305,8 @@ public class AssetBundleManager
 			}
 		}
 
-		// Token: 0x170012F7 RID: 4855
-		// (get) Token: 0x06009EC4 RID: 40644 RVA: 0x003C07A2 File Offset: 0x003BE9A2
+		// Token: 0x170012FD RID: 4861
+		// (get) Token: 0x06009EFD RID: 40701 RVA: 0x003C2CFE File Offset: 0x003C0EFE
 		public bool IsDone
 		{
 			get
@@ -315,8 +315,8 @@ public class AssetBundleManager
 			}
 		}
 
-		// Token: 0x170012F8 RID: 4856
-		// (get) Token: 0x06009EC5 RID: 40645 RVA: 0x003C07B9 File Offset: 0x003BE9B9
+		// Token: 0x170012FE RID: 4862
+		// (get) Token: 0x06009EFE RID: 40702 RVA: 0x003C2D15 File Offset: 0x003C0F15
 		public override bool keepWaiting
 		{
 			get
@@ -325,8 +325,8 @@ public class AssetBundleManager
 			}
 		}
 
-		// Token: 0x170012F9 RID: 4857
-		// (get) Token: 0x06009EC6 RID: 40646 RVA: 0x003C07D3 File Offset: 0x003BE9D3
+		// Token: 0x170012FF RID: 4863
+		// (get) Token: 0x06009EFF RID: 40703 RVA: 0x003C2D2F File Offset: 0x003C0F2F
 		public bool IsBundleLoad
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -336,45 +336,45 @@ public class AssetBundleManager
 			}
 		}
 
-		// Token: 0x06009EC7 RID: 40647 RVA: 0x003C07DE File Offset: 0x003BE9DE
+		// Token: 0x06009F00 RID: 40704 RVA: 0x003C2D3A File Offset: 0x003C0F3A
 		public AssetBundleMassRequestTFP(List<global::UnityEngine.Object> _assets)
 		{
 			this.assets = _assets.ToArray();
 		}
 
-		// Token: 0x06009EC8 RID: 40648 RVA: 0x003C07F2 File Offset: 0x003BE9F2
+		// Token: 0x06009F01 RID: 40705 RVA: 0x003C2D4E File Offset: 0x003C0F4E
 		public AssetBundleMassRequestTFP(AssetBundleRequest _request)
 		{
 			this.request = _request;
 		}
 
-		// Token: 0x0400787D RID: 30845
+		// Token: 0x040078A1 RID: 30881
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly global::UnityEngine.Object[] assets;
 
-		// Token: 0x0400787E RID: 30846
+		// Token: 0x040078A2 RID: 30882
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly AssetBundleRequest request;
 	}
 
-	// Token: 0x020013BA RID: 5050
+	// Token: 0x020013BF RID: 5055
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class AssetBundleRef
 	{
-		// Token: 0x06009EC9 RID: 40649 RVA: 0x003C0801 File Offset: 0x003BEA01
+		// Token: 0x06009F02 RID: 40706 RVA: 0x003C2D5D File Offset: 0x003C0F5D
 		public AssetBundleRef(string _url, int _version)
 		{
 			this.url = _url;
 			this.version = _version;
 		}
 
-		// Token: 0x0400787F RID: 30847
+		// Token: 0x040078A3 RID: 30883
 		public AssetBundle assetBundle;
 
-		// Token: 0x04007880 RID: 30848
+		// Token: 0x040078A4 RID: 30884
 		public int version;
 
-		// Token: 0x04007881 RID: 30849
+		// Token: 0x040078A5 RID: 30885
 		public string url;
 	}
 }

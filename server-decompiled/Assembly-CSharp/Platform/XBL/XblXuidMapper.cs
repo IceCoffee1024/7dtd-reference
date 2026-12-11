@@ -5,20 +5,20 @@ using System.Threading;
 
 namespace Platform.XBL
 {
-	// Token: 0x02001C84 RID: 7300
+	// Token: 0x02001C98 RID: 7320
 	public static class XblXuidMapper
 	{
 		// Token: 0x14000130 RID: 304
-		// (add) Token: 0x0600D86C RID: 55404 RVA: 0x004D7FD8 File Offset: 0x004D61D8
-		// (remove) Token: 0x0600D86D RID: 55405 RVA: 0x004D800C File Offset: 0x004D620C
+		// (add) Token: 0x0600D8E8 RID: 55528 RVA: 0x004DB7CC File Offset: 0x004D99CC
+		// (remove) Token: 0x0600D8E9 RID: 55529 RVA: 0x004DB800 File Offset: 0x004D9A00
 		public static event XblXuidMapper.XuidMappedHandler XuidMapped;
 
 		// Token: 0x14000131 RID: 305
-		// (add) Token: 0x0600D86E RID: 55406 RVA: 0x004D8040 File Offset: 0x004D6240
-		// (remove) Token: 0x0600D86F RID: 55407 RVA: 0x004D8074 File Offset: 0x004D6274
+		// (add) Token: 0x0600D8EA RID: 55530 RVA: 0x004DB834 File Offset: 0x004D9A34
+		// (remove) Token: 0x0600D8EB RID: 55531 RVA: 0x004DB868 File Offset: 0x004D9A68
 		public static event XblXuidMapper.UserIdentifierMappedHandler UserIdentifierMapped;
 
-		// Token: 0x0600D871 RID: 55409 RVA: 0x004D8119 File Offset: 0x004D6319
+		// Token: 0x0600D8ED RID: 55533 RVA: 0x004DB90D File Offset: 0x004D9B0D
 		public static void Enable()
 		{
 			if (XblXuidMapper.s_enabled)
@@ -29,7 +29,7 @@ namespace Platform.XBL
 			Log.Out("[XBL-XuidMapper] Enabled.");
 		}
 
-		// Token: 0x0600D872 RID: 55410 RVA: 0x004D8134 File Offset: 0x004D6334
+		// Token: 0x0600D8EE RID: 55534 RVA: 0x004DB928 File Offset: 0x004D9B28
 		public static ulong GetXuid(PlatformUserIdentifierAbs userId)
 		{
 			if (!XblXuidMapper.s_enabled)
@@ -59,7 +59,7 @@ namespace Platform.XBL
 			return 0UL;
 		}
 
-		// Token: 0x0600D873 RID: 55411 RVA: 0x004D81CC File Offset: 0x004D63CC
+		// Token: 0x0600D8EF RID: 55535 RVA: 0x004DB9C0 File Offset: 0x004D9BC0
 		public static void SetXuid(PlatformUserIdentifierAbs userId, ulong xuid)
 		{
 			if (xuid == 0UL)
@@ -117,7 +117,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D874 RID: 55412 RVA: 0x004D83A4 File Offset: 0x004D65A4
+		// Token: 0x0600D8F0 RID: 55536 RVA: 0x004DBB98 File Offset: 0x004D9D98
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void ResolveXuid(XblXuidMapper.XuidState xuidState)
 		{
@@ -167,7 +167,7 @@ namespace Platform.XBL
 			CS$<>8__locals1.<ResolveXuid>g__ProcessNextId|1();
 		}
 
-		// Token: 0x0600D875 RID: 55413 RVA: 0x004D8554 File Offset: 0x004D6754
+		// Token: 0x0600D8F1 RID: 55537 RVA: 0x004DBD48 File Offset: 0x004D9F48
 		public static void ResolveUserIdentifiers(IReadOnlyCollection<ulong> xuids)
 		{
 			XblXuidMapper.<>c__DisplayClass25_0 CS$<>8__locals1 = new XblXuidMapper.<>c__DisplayClass25_0();
@@ -196,7 +196,7 @@ namespace Platform.XBL
 			XblXuidMapper.s_mappingService.ReverseQueryMappedAccountsDetails(CS$<>8__locals1.requests, new MappedAccountsReverseQueryCallback(CS$<>8__locals1.<ResolveUserIdentifiers>g__ResolveUserIdentifiersCallback|1));
 		}
 
-		// Token: 0x0600D876 RID: 55414 RVA: 0x004D8688 File Offset: 0x004D6888
+		// Token: 0x0600D8F2 RID: 55538 RVA: 0x004DBE7C File Offset: 0x004DA07C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static XblXuidMapper.XuidState GetXuidState(PlatformUserIdentifierAbs userId)
 		{
@@ -247,7 +247,7 @@ namespace Platform.XBL
 			return xuidState2;
 		}
 
-		// Token: 0x0600D877 RID: 55415 RVA: 0x004D87EC File Offset: 0x004D69EC
+		// Token: 0x0600D8F3 RID: 55539 RVA: 0x004DBFE0 File Offset: 0x004DA1E0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static XblXuidMapper.XuidState GetXuidState(ulong xuid)
 		{
@@ -276,7 +276,7 @@ namespace Platform.XBL
 			return xuidState2;
 		}
 
-		// Token: 0x0600D878 RID: 55416 RVA: 0x004D887C File Offset: 0x004D6A7C
+		// Token: 0x0600D8F4 RID: 55540 RVA: 0x004DC070 File Offset: 0x004DA270
 		public static void ResolveXuids(IReadOnlyList<XuidResolveRequest> _requests, Action<IReadOnlyList<XuidResolveRequest>> _onComplete)
 		{
 			XblXuidMapper.<>c__DisplayClass29_0 CS$<>8__locals1 = new XblXuidMapper.<>c__DisplayClass29_0();
@@ -355,70 +355,70 @@ namespace Platform.XBL
 			userIdentifierMappingService.QueryMappedAccountsDetails(list, new MappedAccountsQueryCallback(CS$<>8__locals1.<ResolveXuids>g__Callback|0));
 		}
 
-		// Token: 0x0400A4A6 RID: 42150
+		// Token: 0x0400A519 RID: 42265
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static bool s_enabled;
 
-		// Token: 0x0400A4A7 RID: 42151
+		// Token: 0x0400A51A RID: 42266
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static IUserIdentifierMappingService s_mappingService;
 
-		// Token: 0x0400A4A8 RID: 42152
+		// Token: 0x0400A51B RID: 42267
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly XblXuidMapper.XuidState EmptyXuidState = new XblXuidMapper.XuidState();
 
-		// Token: 0x0400A4AB RID: 42155
+		// Token: 0x0400A51E RID: 42270
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly OneToManyDictionary<XblXuidMapper.XuidState, PlatformUserIdentifierAbs> s_xuidStateToUserId = new OneToManyDictionary<XblXuidMapper.XuidState, PlatformUserIdentifierAbs>();
 
-		// Token: 0x0400A4AC RID: 42156
+		// Token: 0x0400A51F RID: 42271
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly BiDictionary<XblXuidMapper.XuidState, ulong> s_xuidStateToXuid = new BiDictionary<XblXuidMapper.XuidState, ulong>();
 
-		// Token: 0x0400A4AD RID: 42157
+		// Token: 0x0400A520 RID: 42272
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly ReaderWriterLockSlim s_xuidStateDictionaryLock = new ReaderWriterLockSlim();
 
-		// Token: 0x0400A4AE RID: 42158
+		// Token: 0x0400A521 RID: 42273
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly HashSet<PlatformUserIdentifierAbs> s_userIdsWithNoXblMapping = new HashSet<PlatformUserIdentifierAbs>();
 
-		// Token: 0x0400A4AF RID: 42159
+		// Token: 0x0400A522 RID: 42274
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly ReaderWriterLockSlim s_userIdsWithNoXblMappingLock = new ReaderWriterLockSlim();
 
-		// Token: 0x0400A4B0 RID: 42160
+		// Token: 0x0400A523 RID: 42275
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly HashSet<ulong> s_xuidsCheckedForUserIdentifiers = new HashSet<ulong>();
 
-		// Token: 0x0400A4B1 RID: 42161
+		// Token: 0x0400A524 RID: 42276
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly ReaderWriterLockSlim s_xuidsCheckedForUserIdentifiersLock = new ReaderWriterLockSlim();
 
-		// Token: 0x0400A4B2 RID: 42162
+		// Token: 0x0400A525 RID: 42277
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly List<PlatformUserIdentifierAbs> s_xuidMappedResultTemp = new List<PlatformUserIdentifierAbs>();
 
-		// Token: 0x0400A4B3 RID: 42163
+		// Token: 0x0400A526 RID: 42278
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly object s_xuidMappedResultTempLock = new object();
 
-		// Token: 0x02001C85 RID: 7301
-		// (Invoke) Token: 0x0600D87A RID: 55418
+		// Token: 0x02001C99 RID: 7321
+		// (Invoke) Token: 0x0600D8F6 RID: 55542
 		public delegate void XuidMappedHandler(IReadOnlyCollection<PlatformUserIdentifierAbs> userIds, ulong xuid);
 
-		// Token: 0x02001C86 RID: 7302
-		// (Invoke) Token: 0x0600D87E RID: 55422
+		// Token: 0x02001C9A RID: 7322
+		// (Invoke) Token: 0x0600D8FA RID: 55546
 		public delegate void UserIdentifierMappedHandler(ulong xuid, PlatformUserIdentifierAbs userId);
 
-		// Token: 0x02001C87 RID: 7303
+		// Token: 0x02001C9B RID: 7323
 		[PublicizedFrom(EAccessModifier.Private)]
 		public sealed class XuidState
 		{
-			// Token: 0x0400A4B4 RID: 42164
+			// Token: 0x0400A527 RID: 42279
 			public int AttemptsCompleted;
 
-			// Token: 0x0400A4B5 RID: 42165
+			// Token: 0x0400A528 RID: 42280
 			public bool InProgress;
 		}
 	}

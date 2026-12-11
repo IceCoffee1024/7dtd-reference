@@ -5,34 +5,34 @@ using UnityEngine;
 
 namespace GamePath
 {
-	// Token: 0x02001936 RID: 6454
+	// Token: 0x02001948 RID: 6472
 	public class ASPPathFinderThread : PathFinderThread
 	{
-		// Token: 0x0600C6B0 RID: 50864 RVA: 0x0048EF4F File Offset: 0x0048D14F
+		// Token: 0x0600C720 RID: 50976 RVA: 0x00492233 File Offset: 0x00490433
 		public ASPPathFinderThread()
 		{
 			PathFinderThread.Instance = this;
 		}
 
-		// Token: 0x0600C6B1 RID: 50865 RVA: 0x0048EF73 File Offset: 0x0048D173
+		// Token: 0x0600C721 RID: 50977 RVA: 0x00492257 File Offset: 0x00490457
 		public override int GetFinishedCount()
 		{
 			return this.finishedPaths.Count;
 		}
 
-		// Token: 0x0600C6B2 RID: 50866 RVA: 0x0048EF80 File Offset: 0x0048D180
+		// Token: 0x0600C722 RID: 50978 RVA: 0x00492264 File Offset: 0x00490464
 		public override int GetQueueCount()
 		{
 			return this.entityWaitQueue.list.Count;
 		}
 
-		// Token: 0x0600C6B3 RID: 50867 RVA: 0x0048EF92 File Offset: 0x0048D192
+		// Token: 0x0600C723 RID: 50979 RVA: 0x00492276 File Offset: 0x00490476
 		public override void StartWorkerThreads()
 		{
 			this.coroutine = GameManager.Instance.StartCoroutine(this.FindPaths());
 		}
 
-		// Token: 0x0600C6B4 RID: 50868 RVA: 0x0048EFAA File Offset: 0x0048D1AA
+		// Token: 0x0600C724 RID: 50980 RVA: 0x0049228E File Offset: 0x0049048E
 		public override void Cleanup()
 		{
 			GameManager.Instance.StopCoroutine(this.coroutine);
@@ -40,7 +40,7 @@ namespace GamePath
 			this.finishedPaths.Clear();
 		}
 
-		// Token: 0x0600C6B5 RID: 50869 RVA: 0x0048EFD2 File Offset: 0x0048D1D2
+		// Token: 0x0600C725 RID: 50981 RVA: 0x004922B6 File Offset: 0x004904B6
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator FindPaths()
 		{
@@ -75,14 +75,14 @@ namespace GamePath
 			yield break;
 		}
 
-		// Token: 0x0600C6B6 RID: 50870 RVA: 0x0048EFE1 File Offset: 0x0048D1E1
+		// Token: 0x0600C726 RID: 50982 RVA: 0x004922C5 File Offset: 0x004904C5
 		public override void FindPath(EntityAlive _entity, Vector3 _targetPos, float _speed, bool _canBreak, EAIBase _aiTask)
 		{
 			this.entityWaitQueue.Add(_entity.entityId);
 			this.finishedPaths[_entity.entityId] = new PathInfoSingleTarget(_entity, _targetPos, _canBreak, _speed, _aiTask);
 		}
 
-		// Token: 0x0600C6B7 RID: 50871 RVA: 0x0048F014 File Offset: 0x0048D214
+		// Token: 0x0600C727 RID: 50983 RVA: 0x004922F8 File Offset: 0x004904F8
 		public override void FindPath(EntityAlive _entity, Vector3 _startPos, Vector3 _targetPos, float _speed, bool _canBreak, EAIBase _aiTask)
 		{
 			this.entityWaitQueue.Add(_entity.entityId);
@@ -91,14 +91,14 @@ namespace GamePath
 			this.finishedPaths[_entity.entityId] = pathInfoSingleTarget;
 		}
 
-		// Token: 0x0600C6B8 RID: 50872 RVA: 0x0048F059 File Offset: 0x0048D259
+		// Token: 0x0600C728 RID: 50984 RVA: 0x0049233D File Offset: 0x0049053D
 		public override void FindPath(PathInfo _pathInfo)
 		{
 			this.entityWaitQueue.Add(_pathInfo.entity.entityId);
 			this.finishedPaths[_pathInfo.entity.entityId] = _pathInfo;
 		}
 
-		// Token: 0x0600C6B9 RID: 50873 RVA: 0x0048F088 File Offset: 0x0048D288
+		// Token: 0x0600C729 RID: 50985 RVA: 0x0049236C File Offset: 0x0049056C
 		public override PathInfo GetPath(int _entityId)
 		{
 			PathInfo pathInfo;
@@ -110,28 +110,28 @@ namespace GamePath
 			return null;
 		}
 
-		// Token: 0x0600C6BA RID: 50874 RVA: 0x0048F0BE File Offset: 0x0048D2BE
+		// Token: 0x0600C72A RID: 50986 RVA: 0x004923A2 File Offset: 0x004905A2
 		public override bool IsCalculatingPath(int _entityId)
 		{
 			return this.finishedPaths.ContainsKey(_entityId);
 		}
 
-		// Token: 0x0600C6BB RID: 50875 RVA: 0x0048F0CC File Offset: 0x0048D2CC
+		// Token: 0x0600C72B RID: 50987 RVA: 0x004923B0 File Offset: 0x004905B0
 		public override void RemovePathsFor(int _entityId)
 		{
 			this.finishedPaths.Remove(_entityId);
 			this.entityWaitQueue.Remove(_entityId);
 		}
 
-		// Token: 0x04009601 RID: 38401
+		// Token: 0x0400966C RID: 38508
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Coroutine coroutine;
 
-		// Token: 0x04009602 RID: 38402
+		// Token: 0x0400966D RID: 38509
 		[PublicizedFrom(EAccessModifier.Private)]
 		public HashSetList<int> entityWaitQueue = new HashSetList<int>();
 
-		// Token: 0x04009603 RID: 38403
+		// Token: 0x0400966E RID: 38510
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Dictionary<int, PathInfo> finishedPaths = new Dictionary<int, PathInfo>();
 	}

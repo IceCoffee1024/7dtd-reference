@@ -5,8 +5,8 @@ using UnityEngine;
 // Token: 0x020000B1 RID: 177
 public class AnimationEventBridge : RootTransformRefEntity
 {
-	// Token: 0x17000049 RID: 73
-	// (get) Token: 0x0600035C RID: 860 RVA: 0x0001895C File Offset: 0x00016B5C
+	// Token: 0x17000048 RID: 72
+	// (get) Token: 0x0600035B RID: 859 RVA: 0x000187A4 File Offset: 0x000169A4
 	public EntityAlive entity
 	{
 		get
@@ -19,13 +19,13 @@ public class AnimationEventBridge : RootTransformRefEntity
 		}
 	}
 
-	// Token: 0x0600035D RID: 861 RVA: 0x0001898F File Offset: 0x00016B8F
+	// Token: 0x0600035C RID: 860 RVA: 0x000187D7 File Offset: 0x000169D7
 	public void PlaySound(AnimationEvent ae)
 	{
 		this.playSound(ae.stringParameter, ae);
 	}
 
-	// Token: 0x0600035E RID: 862 RVA: 0x000189A0 File Offset: 0x00016BA0
+	// Token: 0x0600035D RID: 861 RVA: 0x000187E8 File Offset: 0x000169E8
 	public void playSound(string name, AnimationEvent ae = null)
 	{
 		if (this.entity != null)
@@ -39,7 +39,7 @@ public class AnimationEventBridge : RootTransformRefEntity
 		}
 	}
 
-	// Token: 0x0600035F RID: 863 RVA: 0x000189F0 File Offset: 0x00016BF0
+	// Token: 0x0600035E RID: 862 RVA: 0x00018838 File Offset: 0x00016A38
 	public void PlayWeaponSound(AnimationEvent ae)
 	{
 		EntityPlayer entityPlayer = this.entity as EntityPlayer;
@@ -49,13 +49,13 @@ public class AnimationEventBridge : RootTransformRefEntity
 		}
 	}
 
-	// Token: 0x06000360 RID: 864 RVA: 0x00018A36 File Offset: 0x00016C36
+	// Token: 0x0600035F RID: 863 RVA: 0x0001887E File Offset: 0x00016A7E
 	public void PlayLocalSound(string name)
 	{
 		this.playSound(name, null);
 	}
 
-	// Token: 0x06000361 RID: 865 RVA: 0x00018A40 File Offset: 0x00016C40
+	// Token: 0x06000360 RID: 864 RVA: 0x00018888 File Offset: 0x00016A88
 	public void PlayStepSound(AnimationEvent _animEvent)
 	{
 		if (this.entity && _animEvent.animatorClipInfo.weight >= 0.3f)
@@ -74,7 +74,7 @@ public class AnimationEventBridge : RootTransformRefEntity
 		}
 	}
 
-	// Token: 0x06000362 RID: 866 RVA: 0x00018AAC File Offset: 0x00016CAC
+	// Token: 0x06000361 RID: 865 RVA: 0x000188F4 File Offset: 0x00016AF4
 	public void DeathImpactLight()
 	{
 		if (this.entity != null && this.entity.IsDead())
@@ -83,7 +83,7 @@ public class AnimationEventBridge : RootTransformRefEntity
 		}
 	}
 
-	// Token: 0x06000363 RID: 867 RVA: 0x00018AE0 File Offset: 0x00016CE0
+	// Token: 0x06000362 RID: 866 RVA: 0x00018928 File Offset: 0x00016B28
 	public void DeathImpactHeavy()
 	{
 		if (this.entity != null && this.entity.IsDead())
@@ -92,7 +92,7 @@ public class AnimationEventBridge : RootTransformRefEntity
 		}
 	}
 
-	// Token: 0x06000364 RID: 868 RVA: 0x00018B14 File Offset: 0x00016D14
+	// Token: 0x06000363 RID: 867 RVA: 0x0001895C File Offset: 0x00016B5C
 	public void HideHoldingItem()
 	{
 		EntityAlive entity = this.entity;
@@ -102,7 +102,7 @@ public class AnimationEventBridge : RootTransformRefEntity
 		}
 	}
 
-	// Token: 0x06000365 RID: 869 RVA: 0x00018B44 File Offset: 0x00016D44
+	// Token: 0x06000364 RID: 868 RVA: 0x0001898C File Offset: 0x00016B8C
 	public void ShowHoldingItem()
 	{
 		EntityAlive entity = this.entity;
@@ -112,7 +112,7 @@ public class AnimationEventBridge : RootTransformRefEntity
 		}
 	}
 
-	// Token: 0x06000366 RID: 870 RVA: 0x00018B74 File Offset: 0x00016D74
+	// Token: 0x06000365 RID: 869 RVA: 0x000189BC File Offset: 0x00016BBC
 	public void Hit()
 	{
 		Entity entity = this.entity;
@@ -122,7 +122,7 @@ public class AnimationEventBridge : RootTransformRefEntity
 		}
 	}
 
-	// Token: 0x06000367 RID: 871 RVA: 0x00018BC0 File Offset: 0x00016DC0
+	// Token: 0x06000366 RID: 870 RVA: 0x00018A08 File Offset: 0x00016C08
 	public void ConsumeComplete()
 	{
 		EntityPlayerLocal entityPlayerLocal = this.entity as EntityPlayerLocal;
@@ -141,7 +141,7 @@ public class AnimationEventBridge : RootTransformRefEntity
 		}
 	}
 
-	// Token: 0x06000368 RID: 872 RVA: 0x00018C54 File Offset: 0x00016E54
+	// Token: 0x06000367 RID: 871 RVA: 0x00018A9C File Offset: 0x00016C9C
 	public void HeldEntityStress()
 	{
 		EntityPlayerLocal primaryPlayer = GameManager.Instance.World.GetPrimaryPlayer();
@@ -155,7 +155,7 @@ public class AnimationEventBridge : RootTransformRefEntity
 		}
 	}
 
-	// Token: 0x06000369 RID: 873 RVA: 0x00018C94 File Offset: 0x00016E94
+	// Token: 0x06000368 RID: 872 RVA: 0x00018ADC File Offset: 0x00016CDC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnEnable()
 	{

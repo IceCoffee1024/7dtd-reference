@@ -10,19 +10,19 @@ using System.Xml.Linq;
 using System.Xml.XPath;
 using UnityEngine;
 
-// Token: 0x0200152F RID: 5423
+// Token: 0x02001534 RID: 5428
 public class XmlFile
 {
-	// Token: 0x17001408 RID: 5128
-	// (get) Token: 0x0600AA21 RID: 43553 RVA: 0x003F4968 File Offset: 0x003F2B68
-	// (set) Token: 0x0600AA22 RID: 43554 RVA: 0x003F4970 File Offset: 0x003F2B70
+	// Token: 0x1700140E RID: 5134
+	// (get) Token: 0x0600AA5A RID: 43610 RVA: 0x003F711C File Offset: 0x003F531C
+	// (set) Token: 0x0600AA5B RID: 43611 RVA: 0x003F7124 File Offset: 0x003F5324
 	public bool Loaded
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x0600AA23 RID: 43555 RVA: 0x003F4979 File Offset: 0x003F2B79
+	// Token: 0x0600AA5C RID: 43612 RVA: 0x003F712D File Offset: 0x003F532D
 	public XmlFile(XmlFile _orig)
 	{
 		this.Directory = _orig.Directory;
@@ -31,7 +31,7 @@ public class XmlFile
 		this.XmlDoc = new XDocument(_orig.XmlDoc);
 	}
 
-	// Token: 0x0600AA24 RID: 43556 RVA: 0x003F49B8 File Offset: 0x003F2BB8
+	// Token: 0x0600AA5D RID: 43613 RVA: 0x003F716C File Offset: 0x003F536C
 	public XmlFile(string _name)
 	{
 		this.Directory = GameIO.GetGameDir("Data/Config");
@@ -39,7 +39,7 @@ public class XmlFile
 		this.load(this.Directory, this.Filename, false);
 	}
 
-	// Token: 0x0600AA25 RID: 43557 RVA: 0x003F4A10 File Offset: 0x003F2C10
+	// Token: 0x0600AA5E RID: 43614 RVA: 0x003F71C4 File Offset: 0x003F53C4
 	public XmlFile(string _text, string _directory, string _filename, bool _throwExc = false)
 	{
 		this.Directory = _directory;
@@ -47,7 +47,7 @@ public class XmlFile
 		this.toXml(_text, _filename, _throwExc);
 	}
 
-	// Token: 0x0600AA26 RID: 43558 RVA: 0x003F4A30 File Offset: 0x003F2C30
+	// Token: 0x0600AA5F RID: 43615 RVA: 0x003F71E4 File Offset: 0x003F53E4
 	public XmlFile(TextAsset _ta)
 	{
 		using (MemoryStream memoryStream = new MemoryStream(_ta.bytes))
@@ -56,7 +56,7 @@ public class XmlFile
 		}
 	}
 
-	// Token: 0x0600AA27 RID: 43559 RVA: 0x003F4A7C File Offset: 0x003F2C7C
+	// Token: 0x0600AA60 RID: 43616 RVA: 0x003F7230 File Offset: 0x003F5430
 	public XmlFile(byte[] _data, bool _throwExc = false)
 	{
 		using (MemoryStream memoryStream = new MemoryStream(_data))
@@ -65,7 +65,7 @@ public class XmlFile
 		}
 	}
 
-	// Token: 0x0600AA28 RID: 43560 RVA: 0x003F4ABC File Offset: 0x003F2CBC
+	// Token: 0x0600AA61 RID: 43617 RVA: 0x003F7270 File Offset: 0x003F5470
 	public XmlFile(string _directory, string _file, bool _loadAsync = false, bool _throwExc = false)
 	{
 		XmlFile <>4__this = this;
@@ -82,7 +82,7 @@ public class XmlFile
 		}, null, null, true);
 	}
 
-	// Token: 0x0600AA29 RID: 43561 RVA: 0x003F4B40 File Offset: 0x003F2D40
+	// Token: 0x0600AA62 RID: 43618 RVA: 0x003F72F4 File Offset: 0x003F54F4
 	public XmlFile(string _directory, string _file, Action<Exception> _doneCallback)
 	{
 		XmlFile <>4__this = this;
@@ -102,13 +102,13 @@ public class XmlFile
 		}, null, null, true);
 	}
 
-	// Token: 0x0600AA2A RID: 43562 RVA: 0x003F4BB1 File Offset: 0x003F2DB1
+	// Token: 0x0600AA63 RID: 43619 RVA: 0x003F7365 File Offset: 0x003F5565
 	public XmlFile(Stream _stream)
 	{
 		this.load(_stream, null, false);
 	}
 
-	// Token: 0x0600AA2B RID: 43563 RVA: 0x003F4BC4 File Offset: 0x003F2DC4
+	// Token: 0x0600AA64 RID: 43620 RVA: 0x003F7378 File Offset: 0x003F5578
 	public string SerializeToString(bool _minified = false)
 	{
 		string text;
@@ -123,7 +123,7 @@ public class XmlFile
 		return text;
 	}
 
-	// Token: 0x0600AA2C RID: 43564 RVA: 0x003F4C3C File Offset: 0x003F2E3C
+	// Token: 0x0600AA65 RID: 43621 RVA: 0x003F73F0 File Offset: 0x003F55F0
 	public byte[] SerializeToBytes(bool _minified = false, Encoding _encoding = null)
 	{
 		PooledExpandableMemoryStream pooledExpandableMemoryStream = MemoryPools.poolMemoryStream.AllocSync(true);
@@ -133,7 +133,7 @@ public class XmlFile
 		return array;
 	}
 
-	// Token: 0x0600AA2D RID: 43565 RVA: 0x003F4C70 File Offset: 0x003F2E70
+	// Token: 0x0600AA66 RID: 43622 RVA: 0x003F7424 File Offset: 0x003F5624
 	public void SerializeToFile(string _path, bool _minified = false, Encoding _encoding = null)
 	{
 		using (Stream stream = SdFile.Create(_path))
@@ -142,7 +142,7 @@ public class XmlFile
 		}
 	}
 
-	// Token: 0x0600AA2E RID: 43566 RVA: 0x003F4CAC File Offset: 0x003F2EAC
+	// Token: 0x0600AA67 RID: 43623 RVA: 0x003F7460 File Offset: 0x003F5660
 	public void SerializeToStream(Stream _stream, bool _minified = false, Encoding _encoding = null)
 	{
 		if (_encoding == null)
@@ -155,7 +155,7 @@ public class XmlFile
 		}
 	}
 
-	// Token: 0x0600AA2F RID: 43567 RVA: 0x003F4CFC File Offset: 0x003F2EFC
+	// Token: 0x0600AA68 RID: 43624 RVA: 0x003F74B0 File Offset: 0x003F56B0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static XmlWriterSettings GetWriterSettings(bool _indent, Encoding _encoding)
 	{
@@ -167,7 +167,7 @@ public class XmlFile
 		};
 	}
 
-	// Token: 0x0600AA30 RID: 43568 RVA: 0x003F4D18 File Offset: 0x003F2F18
+	// Token: 0x0600AA69 RID: 43625 RVA: 0x003F74CC File Offset: 0x003F56CC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void toXml(string _data, string _filename = null, bool _throwExc = false)
 	{
@@ -182,12 +182,11 @@ public class XmlFile
 			{
 				throw;
 			}
-			Log.Error("Failed parsing XML" + ((!string.IsNullOrEmpty(_filename)) ? (" (" + _filename + ")") : "") + ":");
-			Log.Exception(ex);
+			Log.Exception(ex, "Failed parsing XML" + ((!string.IsNullOrEmpty(_filename)) ? (" (" + _filename + ")") : "") + ":", "XML", new SdtdErrorCodes?(SdtdErrorCodes.XMLFailedToParse));
 		}
 	}
 
-	// Token: 0x0600AA31 RID: 43569 RVA: 0x003F4D8C File Offset: 0x003F2F8C
+	// Token: 0x0600AA6A RID: 43626 RVA: 0x003F7548 File Offset: 0x003F5748
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void load(byte[] _bytes, bool _throwExc = false)
 	{
@@ -197,7 +196,7 @@ public class XmlFile
 		}
 	}
 
-	// Token: 0x0600AA32 RID: 43570 RVA: 0x003F4DC8 File Offset: 0x003F2FC8
+	// Token: 0x0600AA6B RID: 43627 RVA: 0x003F7584 File Offset: 0x003F5784
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void load(string _directory, string _file, bool _throwExc = false)
 	{
@@ -217,7 +216,7 @@ public class XmlFile
 		}
 	}
 
-	// Token: 0x0600AA33 RID: 43571 RVA: 0x003F4E2C File Offset: 0x003F302C
+	// Token: 0x0600AA6C RID: 43628 RVA: 0x003F75E8 File Offset: 0x003F57E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void load(Stream _stream, string _name = null, bool _throwExc = false)
 	{
@@ -235,18 +234,17 @@ public class XmlFile
 			{
 				throw;
 			}
-			Log.Error("Failed parsing XML" + ((!string.IsNullOrEmpty(_name)) ? (" (" + _name + ")") : "") + ":");
-			Log.Exception(ex);
+			Log.Exception(ex, "Failed parsing XML" + ((!string.IsNullOrEmpty(_name)) ? (" (" + _name + ")") : "") + ":", "XML", new SdtdErrorCodes?(SdtdErrorCodes.XMLFailedToParse));
 		}
 	}
 
-	// Token: 0x0600AA34 RID: 43572 RVA: 0x003F4EC4 File Offset: 0x003F30C4
+	// Token: 0x0600AA6D RID: 43629 RVA: 0x003F7688 File Offset: 0x003F5888
 	public void RemoveComments()
 	{
 		this.XmlDoc.DescendantNodes().OfType<XComment>().Remove<XComment>();
 	}
 
-	// Token: 0x0600AA35 RID: 43573 RVA: 0x003F4EDB File Offset: 0x003F30DB
+	// Token: 0x0600AA6E RID: 43630 RVA: 0x003F769F File Offset: 0x003F589F
 	public bool GetXpathResults(string _xpath, out List<XObject> _matchList)
 	{
 		if (this.tempXpathMatchList == null)
@@ -262,7 +260,7 @@ public class XmlFile
 		return false;
 	}
 
-	// Token: 0x0600AA36 RID: 43574 RVA: 0x003F4F0D File Offset: 0x003F310D
+	// Token: 0x0600AA6F RID: 43631 RVA: 0x003F76D1 File Offset: 0x003F58D1
 	public int ClearXpathResults()
 	{
 		int count = this.tempXpathMatchList.Count;
@@ -270,7 +268,7 @@ public class XmlFile
 		return count;
 	}
 
-	// Token: 0x0600AA37 RID: 43575 RVA: 0x003F4F28 File Offset: 0x003F3128
+	// Token: 0x0600AA70 RID: 43632 RVA: 0x003F76EC File Offset: 0x003F58EC
 	public bool GetXpathResultsInList(string _xpath, List<XObject> _matchList)
 	{
 		if (_matchList == null)
@@ -287,16 +285,16 @@ public class XmlFile
 		return _matchList.Count != 0;
 	}
 
-	// Token: 0x04007DD7 RID: 32215
+	// Token: 0x04007DFB RID: 32251
 	public readonly string Directory;
 
-	// Token: 0x04007DD8 RID: 32216
+	// Token: 0x04007DFC RID: 32252
 	public readonly string Filename;
 
-	// Token: 0x04007DDA RID: 32218
+	// Token: 0x04007DFE RID: 32254
 	public XDocument XmlDoc;
 
-	// Token: 0x04007DDB RID: 32219
+	// Token: 0x04007DFF RID: 32255
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<XObject> tempXpathMatchList;
 }

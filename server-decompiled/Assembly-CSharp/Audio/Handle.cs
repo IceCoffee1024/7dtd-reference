@@ -3,10 +3,10 @@ using UnityEngine;
 
 namespace Audio
 {
-	// Token: 0x02001B78 RID: 7032
+	// Token: 0x02001B8A RID: 7050
 	public class Handle
 	{
-		// Token: 0x0600D2A2 RID: 53922 RVA: 0x004C48F4 File Offset: 0x004C2AF4
+		// Token: 0x0600D312 RID: 54034 RVA: 0x004C7CE4 File Offset: 0x004C5EE4
 		public Handle(string soundGroupName, AudioSource near, AudioSource far)
 		{
 			this.name = soundGroupName;
@@ -19,7 +19,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2A3 RID: 53923 RVA: 0x004C494C File Offset: 0x004C2B4C
+		// Token: 0x0600D313 RID: 54035 RVA: 0x004C7D3C File Offset: 0x004C5F3C
 		public void SetPitch(float pitch)
 		{
 			if (this.nearSource)
@@ -32,7 +32,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2A4 RID: 53924 RVA: 0x004C499C File Offset: 0x004C2B9C
+		// Token: 0x0600D314 RID: 54036 RVA: 0x004C7D8C File Offset: 0x004C5F8C
 		public void SetVolume(float volume)
 		{
 			if (this.nearSource)
@@ -45,13 +45,13 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2A5 RID: 53925 RVA: 0x004C49E9 File Offset: 0x004C2BE9
+		// Token: 0x0600D315 RID: 54037 RVA: 0x004C7DD9 File Offset: 0x004C5FD9
 		public void Stop(int entityId)
 		{
 			Manager.Stop(entityId, this.name);
 		}
 
-		// Token: 0x0600D2A6 RID: 53926 RVA: 0x004C49F8 File Offset: 0x004C2BF8
+		// Token: 0x0600D316 RID: 54038 RVA: 0x004C7DE8 File Offset: 0x004C5FE8
 		public float ClipLength()
 		{
 			if (this.nearSource)
@@ -65,7 +65,7 @@ namespace Audio
 			return 0f;
 		}
 
-		// Token: 0x0600D2A7 RID: 53927 RVA: 0x004C4A48 File Offset: 0x004C2C48
+		// Token: 0x0600D317 RID: 54039 RVA: 0x004C7E38 File Offset: 0x004C6038
 		public bool IsPlaying()
 		{
 			bool flag = false;
@@ -80,23 +80,23 @@ namespace Audio
 			return flag;
 		}
 
-		// Token: 0x0400A051 RID: 41041
+		// Token: 0x0400A0BC RID: 41148
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string name;
 
-		// Token: 0x0400A052 RID: 41042
+		// Token: 0x0400A0BD RID: 41149
 		[PublicizedFrom(EAccessModifier.Private)]
 		public AudioSource nearSource;
 
-		// Token: 0x0400A053 RID: 41043
+		// Token: 0x0400A0BE RID: 41150
 		[PublicizedFrom(EAccessModifier.Private)]
 		public AudioSource farSource;
 
-		// Token: 0x0400A054 RID: 41044
+		// Token: 0x0400A0BF RID: 41151
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float basePitch;
 
-		// Token: 0x0400A055 RID: 41045
+		// Token: 0x0400A0C0 RID: 41152
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float baseVolume;
 	}

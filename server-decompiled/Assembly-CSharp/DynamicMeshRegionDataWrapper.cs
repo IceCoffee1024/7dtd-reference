@@ -2,17 +2,17 @@
 using System.Diagnostics;
 using System.Threading;
 
-// Token: 0x020003A1 RID: 929
+// Token: 0x020003A0 RID: 928
 [DebuggerDisplay("{X},{Z} {StateInfo}")]
 public class DynamicMeshRegionDataWrapper
 {
-	// Token: 0x06001B90 RID: 7056 RVA: 0x000A3EB4 File Offset: 0x000A20B4
+	// Token: 0x06001B9A RID: 7066 RVA: 0x000A3FC8 File Offset: 0x000A21C8
 	public void Reset()
 	{
 		this.StateInfo = DynamicMeshStates.None;
 	}
 
-	// Token: 0x06001B91 RID: 7057 RVA: 0x000A3EC0 File Offset: 0x000A20C0
+	// Token: 0x06001B9B RID: 7067 RVA: 0x000A3FD4 File Offset: 0x000A21D4
 	public bool IsReadyForRelease()
 	{
 		if (this.StateInfo.HasFlag(DynamicMeshStates.SaveRequired))
@@ -34,25 +34,25 @@ public class DynamicMeshRegionDataWrapper
 		return true;
 	}
 
-	// Token: 0x06001B92 RID: 7058 RVA: 0x000A3F76 File Offset: 0x000A2176
+	// Token: 0x06001B9C RID: 7068 RVA: 0x000A408A File Offset: 0x000A228A
 	public string Path()
 	{
 		return DynamicMeshFile.MeshLocation + string.Format("{0}.group", WorldChunkCache.MakeChunkKey(World.toChunkXZ(this.X), World.toChunkXZ(this.Z)));
 	}
 
-	// Token: 0x06001B93 RID: 7059 RVA: 0x000A3FAC File Offset: 0x000A21AC
+	// Token: 0x06001B9D RID: 7069 RVA: 0x000A40C0 File Offset: 0x000A22C0
 	public string RawPath()
 	{
 		return DynamicMeshFile.MeshLocation + string.Format("{0}.raw", WorldChunkCache.MakeChunkKey(World.toChunkXZ(this.X), World.toChunkXZ(this.Z)));
 	}
 
-	// Token: 0x06001B94 RID: 7060 RVA: 0x000A3FE2 File Offset: 0x000A21E2
+	// Token: 0x06001B9E RID: 7070 RVA: 0x000A40F6 File Offset: 0x000A22F6
 	public bool Exists()
 	{
 		return SdFile.Exists(this.Path());
 	}
 
-	// Token: 0x06001B95 RID: 7061 RVA: 0x000A3FF0 File Offset: 0x000A21F0
+	// Token: 0x06001B9F RID: 7071 RVA: 0x000A4104 File Offset: 0x000A2304
 	public bool GetLock(string debug)
 	{
 		int num = 0;
@@ -77,13 +77,13 @@ public class DynamicMeshRegionDataWrapper
 		return true;
 	}
 
-	// Token: 0x06001B96 RID: 7062 RVA: 0x000A40AD File Offset: 0x000A22AD
+	// Token: 0x06001BA0 RID: 7072 RVA: 0x000A41C1 File Offset: 0x000A23C1
 	public bool ReleaseLock()
 	{
 		return this.TryExit("releaseLock");
 	}
 
-	// Token: 0x06001B97 RID: 7063 RVA: 0x000A40BC File Offset: 0x000A22BC
+	// Token: 0x06001BA1 RID: 7073 RVA: 0x000A41D0 File Offset: 0x000A23D0
 	public bool TryTakeLock(string debug)
 	{
 		bool flag = false;
@@ -119,13 +119,13 @@ public class DynamicMeshRegionDataWrapper
 		return flag;
 	}
 
-	// Token: 0x06001B98 RID: 7064 RVA: 0x000A4172 File Offset: 0x000A2372
+	// Token: 0x06001BA2 RID: 7074 RVA: 0x000A4286 File Offset: 0x000A2486
 	public bool ThreadHasLock()
 	{
 		return Monitor.IsEntered(this._lock);
 	}
 
-	// Token: 0x06001B99 RID: 7065 RVA: 0x000A4180 File Offset: 0x000A2380
+	// Token: 0x06001BA3 RID: 7075 RVA: 0x000A4294 File Offset: 0x000A2494
 	public bool TryExit(string debug)
 	{
 		if (!Monitor.IsEntered(this._lock))
@@ -144,13 +144,13 @@ public class DynamicMeshRegionDataWrapper
 		return true;
 	}
 
-	// Token: 0x06001B9A RID: 7066 RVA: 0x000A41E8 File Offset: 0x000A23E8
+	// Token: 0x06001BA4 RID: 7076 RVA: 0x000A42FC File Offset: 0x000A24FC
 	public string ToDebugLocation()
 	{
 		return string.Format("{0},{1}", this.X, this.Z);
 	}
 
-	// Token: 0x06001B9B RID: 7067 RVA: 0x000A420A File Offset: 0x000A240A
+	// Token: 0x06001BA5 RID: 7077 RVA: 0x000A431E File Offset: 0x000A251E
 	public void ClearUnloadMarks()
 	{
 		this.StateInfo &= ~DynamicMeshStates.UnloadMark1;
@@ -158,7 +158,7 @@ public class DynamicMeshRegionDataWrapper
 		this.StateInfo &= ~DynamicMeshStates.UnloadMark3;
 	}
 
-	// Token: 0x06001B9C RID: 7068 RVA: 0x000A4239 File Offset: 0x000A2439
+	// Token: 0x06001BA6 RID: 7078 RVA: 0x000A434D File Offset: 0x000A254D
 	public static DynamicMeshRegionDataWrapper Create(long key)
 	{
 		return new DynamicMeshRegionDataWrapper
@@ -169,22 +169,22 @@ public class DynamicMeshRegionDataWrapper
 		};
 	}
 
-	// Token: 0x040011D0 RID: 4560
+	// Token: 0x040011D3 RID: 4563
 	[PublicizedFrom(EAccessModifier.Private)]
 	public object _lock = new object();
 
-	// Token: 0x040011D1 RID: 4561
+	// Token: 0x040011D4 RID: 4564
 	public string lastLock;
 
-	// Token: 0x040011D2 RID: 4562
+	// Token: 0x040011D5 RID: 4565
 	public DynamicMeshStates StateInfo;
 
-	// Token: 0x040011D3 RID: 4563
+	// Token: 0x040011D6 RID: 4566
 	public int X;
 
-	// Token: 0x040011D4 RID: 4564
+	// Token: 0x040011D7 RID: 4567
 	public int Z;
 
-	// Token: 0x040011D5 RID: 4565
+	// Token: 0x040011D8 RID: 4568
 	public long Key;
 }

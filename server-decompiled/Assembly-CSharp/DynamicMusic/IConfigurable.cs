@@ -4,10 +4,10 @@ using MusicUtils.Enums;
 
 namespace DynamicMusic
 {
-	// Token: 0x02001ACA RID: 6858
+	// Token: 0x02001ADC RID: 6876
 	public interface IConfigurable
 	{
-		// Token: 0x0600CF47 RID: 53063
+		// Token: 0x0600CFB7 RID: 53175
 		void SetConfiguration(IList<PlacementType> _placements);
 	}
 }

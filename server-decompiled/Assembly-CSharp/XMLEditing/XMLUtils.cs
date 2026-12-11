@@ -9,11 +9,11 @@ using System.Xml.Linq;
 
 namespace XMLEditing
 {
-	// Token: 0x0200169E RID: 5790
+	// Token: 0x020016A3 RID: 5795
 	public static class XMLUtils
 	{
-		// Token: 0x170015F5 RID: 5621
-		// (get) Token: 0x0600B52A RID: 46378 RVA: 0x0043BAEB File Offset: 0x00439CEB
+		// Token: 0x170015FB RID: 5627
+		// (get) Token: 0x0600B563 RID: 46435 RVA: 0x0043E2D7 File Offset: 0x0043C4D7
 		public static string DefaultBlocksFilePath
 		{
 			get
@@ -22,7 +22,7 @@ namespace XMLEditing
 			}
 		}
 
-		// Token: 0x0600B52B RID: 46379 RVA: 0x0043BB04 File Offset: 0x00439D04
+		// Token: 0x0600B564 RID: 46436 RVA: 0x0043E2F0 File Offset: 0x0043C4F0
 		public static XDocument LoadXDocument(string filePath)
 		{
 			XDocument xdocument;
@@ -33,7 +33,7 @@ namespace XMLEditing
 			return xdocument;
 		}
 
-		// Token: 0x0600B52C RID: 46380 RVA: 0x0043BB40 File Offset: 0x00439D40
+		// Token: 0x0600B565 RID: 46437 RVA: 0x0043E32C File Offset: 0x0043C52C
 		public static XElement SetArray(XElement _element, string _arrayName)
 		{
 			XElement xelement = (from e in _element.Elements(XNames.array)
@@ -50,7 +50,7 @@ namespace XMLEditing
 			return xelement;
 		}
 
-		// Token: 0x0600B52D RID: 46381 RVA: 0x0043BBC4 File Offset: 0x00439DC4
+		// Token: 0x0600B566 RID: 46438 RVA: 0x0043E3B0 File Offset: 0x0043C5B0
 		public static XElement SetProperty(XElement _element, string _propertyName, XName _attribName, string _value)
 		{
 			XElement xelement = (from e in _element.Elements(XNames.property)
@@ -68,7 +68,7 @@ namespace XMLEditing
 			return xelement;
 		}
 
-		// Token: 0x0600B52E RID: 46382 RVA: 0x0043BC50 File Offset: 0x00439E50
+		// Token: 0x0600B567 RID: 46439 RVA: 0x0043E43C File Offset: 0x0043C63C
 		public static bool IsChildOf(this XElement element, XElement parent)
 		{
 			for (XElement xelement = element; xelement != null; xelement = xelement.Parent)
@@ -81,7 +81,7 @@ namespace XMLEditing
 			return false;
 		}
 
-		// Token: 0x0600B52F RID: 46383 RVA: 0x0043BC74 File Offset: 0x00439E74
+		// Token: 0x0600B568 RID: 46440 RVA: 0x0043E460 File Offset: 0x0043C660
 		public static void SaveXDocument(XDocument doc, string filePath, bool omitXmlDeclaration = false)
 		{
 			using (Stream stream = SdFile.Create(filePath))
@@ -101,7 +101,7 @@ namespace XMLEditing
 			}
 		}
 
-		// Token: 0x0600B530 RID: 46384 RVA: 0x0043BD08 File Offset: 0x00439F08
+		// Token: 0x0600B569 RID: 46441 RVA: 0x0043E4F4 File Offset: 0x0043C6F4
 		public static void CleanAndRepairBlocksXML()
 		{
 			string text = SdFile.ReadAllText(XMLUtils.DefaultBlocksFilePath);
@@ -114,7 +114,7 @@ namespace XMLEditing
 			SdFile.WriteAllText(XMLUtils.DefaultBlocksFilePath, text);
 		}
 
-		// Token: 0x0600B531 RID: 46385 RVA: 0x0043BD5C File Offset: 0x00439F5C
+		// Token: 0x0600B56A RID: 46442 RVA: 0x0043E548 File Offset: 0x0043C748
 		public static HashSet<string> ParseStringList(string targetListString, char separator)
 		{
 			string[] array = targetListString.Split(new char[] { separator }, StringSplitOptions.RemoveEmptyEntries);
@@ -128,7 +128,7 @@ namespace XMLEditing
 			return hashSet;
 		}
 
-		// Token: 0x0600B532 RID: 46386 RVA: 0x0043BDA4 File Offset: 0x00439FA4
+		// Token: 0x0600B56B RID: 46443 RVA: 0x0043E590 File Offset: 0x0043C790
 		public static HashSet<string> GetReplacementBlockNames(HashSet<string> targetNames)
 		{
 			XElement root = XMLUtils.LoadXDocument(GameIO.GetGameDir("Data/Config") + "/blockplaceholders.xml").Root;
@@ -158,7 +158,7 @@ namespace XMLEditing
 			return hashSet;
 		}
 
-		// Token: 0x0600B533 RID: 46387 RVA: 0x0043BEEC File Offset: 0x0043A0EC
+		// Token: 0x0600B56C RID: 46444 RVA: 0x0043E6D8 File Offset: 0x0043C8D8
 		public static bool AllAttributesAreEqual(XElement elementA, XElement elementB, StringComparison comparisonType)
 		{
 			if (elementB.Attributes().Count<XAttribute>() != elementA.Attributes().Count<XAttribute>())
@@ -182,7 +182,7 @@ namespace XMLEditing
 			return true;
 		}
 
-		// Token: 0x0600B534 RID: 46388 RVA: 0x0043BF8C File Offset: 0x0043A18C
+		// Token: 0x0600B56D RID: 46445 RVA: 0x0043E778 File Offset: 0x0043C978
 		public static void PopulateReplacementMap(Dictionary<string, HashSet<string>> replacementMap)
 		{
 			replacementMap.Clear();
@@ -203,10 +203,10 @@ namespace XMLEditing
 			}
 		}
 
-		// Token: 0x040087B1 RID: 34737
+		// Token: 0x040087D5 RID: 34773
 		public const string IndentChars = "\t";
 
-		// Token: 0x040087B2 RID: 34738
+		// Token: 0x040087D6 RID: 34774
 		public const string NewLineChars = "\r\n";
 	}
 }

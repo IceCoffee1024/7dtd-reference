@@ -5,12 +5,12 @@ using System.Text;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x0200020A RID: 522
+// Token: 0x02000209 RID: 521
 [Preserve]
 public class ConsoleCmdDebugGameStats : ConsoleCmdAbstract
 {
-	// Token: 0x17000158 RID: 344
-	// (get) Token: 0x06000FCE RID: 4046 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000157 RID: 343
+	// (get) Token: 0x06000FD8 RID: 4056 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedInMainMenu
 	{
 		get
@@ -19,21 +19,21 @@ public class ConsoleCmdDebugGameStats : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06000FCF RID: 4047 RVA: 0x000664D9 File Offset: 0x000646D9
+	// Token: 0x06000FD9 RID: 4057 RVA: 0x000664B5 File Offset: 0x000646B5
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "debuggamestats" };
 	}
 
-	// Token: 0x06000FD0 RID: 4048 RVA: 0x000664E9 File Offset: 0x000646E9
+	// Token: 0x06000FDA RID: 4058 RVA: 0x000664C5 File Offset: 0x000646C5
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "GameStats commands";
 	}
 
-	// Token: 0x06000FD1 RID: 4049 RVA: 0x000664F0 File Offset: 0x000646F0
+	// Token: 0x06000FDB RID: 4059 RVA: 0x000664CC File Offset: 0x000646CC
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count >= 1)
@@ -70,7 +70,7 @@ public class ConsoleCmdDebugGameStats : ConsoleCmdAbstract
 		Log.Out("Incorrect params, expected 'log [true|false]' or 'print'");
 	}
 
-	// Token: 0x06000FD2 RID: 4050 RVA: 0x0006664C File Offset: 0x0006484C
+	// Token: 0x06000FDC RID: 4060 RVA: 0x00066628 File Offset: 0x00064828
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void logDebugGameStats(Dictionary<string, string> statisticsDictionary)
 	{
@@ -84,11 +84,11 @@ public class ConsoleCmdDebugGameStats : ConsoleCmdAbstract
 		File.AppendAllText(this.logFile, this.stringBuilder.ToString());
 	}
 
-	// Token: 0x04000CA4 RID: 3236
+	// Token: 0x04000CA9 RID: 3241
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string logFile;
 
-	// Token: 0x04000CA5 RID: 3237
+	// Token: 0x04000CAA RID: 3242
 	[PublicizedFrom(EAccessModifier.Private)]
 	public StringBuilder stringBuilder;
 }

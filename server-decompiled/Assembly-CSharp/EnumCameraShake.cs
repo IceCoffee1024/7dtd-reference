@@ -1,14 +1,14 @@
 ﻿using System;
 
-// Token: 0x020011B4 RID: 4532
+// Token: 0x020011B7 RID: 4535
 public enum EnumCameraShake
 {
-	// Token: 0x040069FA RID: 27130
+	// Token: 0x04006A10 RID: 27152
 	None,
-	// Token: 0x040069FB RID: 27131
+	// Token: 0x04006A11 RID: 27153
 	Tiny,
-	// Token: 0x040069FC RID: 27132
+	// Token: 0x04006A12 RID: 27154
 	Small,
-	// Token: 0x040069FD RID: 27133
+	// Token: 0x04006A13 RID: 27155
 	Big
 }

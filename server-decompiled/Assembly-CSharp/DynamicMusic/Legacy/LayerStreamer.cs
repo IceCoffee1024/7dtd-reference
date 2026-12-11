@@ -6,20 +6,20 @@ using UnityEngine;
 
 namespace DynamicMusic.Legacy
 {
-	// Token: 0x02001AF3 RID: 6899
+	// Token: 0x02001B05 RID: 6917
 	public class LayerStreamer
 	{
-		// Token: 0x17001A35 RID: 6709
-		// (get) Token: 0x0600CFCE RID: 53198 RVA: 0x004B3625 File Offset: 0x004B1825
-		// (set) Token: 0x0600CFCF RID: 53199 RVA: 0x004B362D File Offset: 0x004B182D
+		// Token: 0x17001A4B RID: 6731
+		// (get) Token: 0x0600D03E RID: 53310 RVA: 0x004B695D File Offset: 0x004B4B5D
+		// (set) Token: 0x0600D03F RID: 53311 RVA: 0x004B6965 File Offset: 0x004B4B65
 		public bool HasReachedLastHyperbar
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x17001A36 RID: 6710
-		// (get) Token: 0x0600CFD0 RID: 53200 RVA: 0x004B3636 File Offset: 0x004B1836
+		// Token: 0x17001A4C RID: 6732
+		// (get) Token: 0x0600D040 RID: 53312 RVA: 0x004B696E File Offset: 0x004B4B6E
 		public bool IsPlaying
 		{
 			get
@@ -28,13 +28,13 @@ namespace DynamicMusic.Legacy
 			}
 		}
 
-		// Token: 0x0600CFD1 RID: 53201 RVA: 0x004B3652 File Offset: 0x004B1852
+		// Token: 0x0600D041 RID: 53313 RVA: 0x004B698A File Offset: 0x004B4B8A
 		public static LayerStreamer Create(Layer _layer, LayerConfig _layerConfig, ThreatLevelStreamer _parent = null)
 		{
 			return new LayerStreamer(_layer, _layerConfig, _parent);
 		}
 
-		// Token: 0x0600CFD2 RID: 53202 RVA: 0x004B365C File Offset: 0x004B185C
+		// Token: 0x0600D042 RID: 53314 RVA: 0x004B6994 File Offset: 0x004B4B94
 		[PublicizedFrom(EAccessModifier.Private)]
 		public LayerStreamer(Layer _layer, LayerConfig _layerConfig, ThreatLevelStreamer _parent)
 		{
@@ -50,7 +50,7 @@ namespace DynamicMusic.Legacy
 			this.instrumentID.OnLoadFinished += this.OnClipSetLoad;
 		}
 
-		// Token: 0x0600CFD3 RID: 53203 RVA: 0x004B36C0 File Offset: 0x004B18C0
+		// Token: 0x0600D043 RID: 53315 RVA: 0x004B69F8 File Offset: 0x004B4BF8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnClipSetLoad()
 		{
@@ -60,7 +60,7 @@ namespace DynamicMusic.Legacy
 			this.InitFinished = true;
 		}
 
-		// Token: 0x0600CFD4 RID: 53204 RVA: 0x004B3750 File Offset: 0x004B1950
+		// Token: 0x0600D044 RID: 53316 RVA: 0x004B6A88 File Offset: 0x004B4C88
 		public void Cleanup()
 		{
 			if (this.Src)
@@ -71,14 +71,14 @@ namespace DynamicMusic.Legacy
 			this.instrumentID.Unload();
 		}
 
-		// Token: 0x0600CFD5 RID: 53205 RVA: 0x004B379C File Offset: 0x004B199C
+		// Token: 0x0600D045 RID: 53317 RVA: 0x004B6AD4 File Offset: 0x004B4CD4
 		public void Play(double _time)
 		{
 			this.Src.PlayScheduled(_time);
 			this.Src.loop = true;
 		}
 
-		// Token: 0x0600CFD6 RID: 53206 RVA: 0x004B37B6 File Offset: 0x004B19B6
+		// Token: 0x0600D046 RID: 53318 RVA: 0x004B6AEE File Offset: 0x004B4CEE
 		public void Pause()
 		{
 			if (this.Src && this.Src.isPlaying)
@@ -87,7 +87,7 @@ namespace DynamicMusic.Legacy
 			}
 		}
 
-		// Token: 0x0600CFD7 RID: 53207 RVA: 0x004B37DD File Offset: 0x004B19DD
+		// Token: 0x0600D047 RID: 53319 RVA: 0x004B6B15 File Offset: 0x004B4D15
 		public void UnPause()
 		{
 			if (this.Src)
@@ -96,7 +96,7 @@ namespace DynamicMusic.Legacy
 			}
 		}
 
-		// Token: 0x0600CFD8 RID: 53208 RVA: 0x004B37F7 File Offset: 0x004B19F7
+		// Token: 0x0600D048 RID: 53320 RVA: 0x004B6B2F File Offset: 0x004B4D2F
 		public void Stop()
 		{
 			if (this.Src && this.Src.isPlaying)
@@ -105,7 +105,7 @@ namespace DynamicMusic.Legacy
 			}
 		}
 
-		// Token: 0x0600CFD9 RID: 53209 RVA: 0x004B3820 File Offset: 0x004B1A20
+		// Token: 0x0600D049 RID: 53321 RVA: 0x004B6B58 File Offset: 0x004B4D58
 		public void Tick()
 		{
 			if (this.HasReachedLastHyperbar && this.Src && this.Src.loop)
@@ -115,7 +115,7 @@ namespace DynamicMusic.Legacy
 			}
 		}
 
-		// Token: 0x0600CFDA RID: 53210 RVA: 0x004B3878 File Offset: 0x004B1A78
+		// Token: 0x0600D04A RID: 53322 RVA: 0x004B6BB0 File Offset: 0x004B4DB0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void FillStream(float[] data)
 		{
@@ -151,38 +151,38 @@ namespace DynamicMusic.Legacy
 			Log.Warning("FillStream was called while it was still running.");
 		}
 
-		// Token: 0x04009D55 RID: 40277
+		// Token: 0x04009DC0 RID: 40384
 		public bool InitFinished;
 
-		// Token: 0x04009D57 RID: 40279
+		// Token: 0x04009DC2 RID: 40386
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly int parentId;
 
-		// Token: 0x04009D58 RID: 40280
+		// Token: 0x04009DC3 RID: 40387
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly InstrumentID instrumentID;
 
-		// Token: 0x04009D59 RID: 40281
+		// Token: 0x04009DC4 RID: 40388
 		[PublicizedFrom(EAccessModifier.Private)]
 		public LayerConfig LayerConfig;
 
-		// Token: 0x04009D5A RID: 40282
+		// Token: 0x04009DC5 RID: 40389
 		[PublicizedFrom(EAccessModifier.Private)]
 		public AudioSource Src;
 
-		// Token: 0x04009D5B RID: 40283
+		// Token: 0x04009DC6 RID: 40390
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int hyperbar;
 
-		// Token: 0x04009D5C RID: 40284
+		// Token: 0x04009DC7 RID: 40391
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int cursor;
 
-		// Token: 0x04009D5D RID: 40285
+		// Token: 0x04009DC8 RID: 40392
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float[] currentClipData;
 
-		// Token: 0x04009D5E RID: 40286
+		// Token: 0x04009DC9 RID: 40393
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool InFillStream;
 	}

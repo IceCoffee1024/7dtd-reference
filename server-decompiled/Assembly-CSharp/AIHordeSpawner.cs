@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000424 RID: 1060
+// Token: 0x02000423 RID: 1059
 [Preserve]
 public class AIHordeSpawner
 {
-	// Token: 0x06002098 RID: 8344 RVA: 0x000C4CCE File Offset: 0x000C2ECE
+	// Token: 0x060020A2 RID: 8354 RVA: 0x000C4DC2 File Offset: 0x000C2FC2
 	public AIHordeSpawner(World _world, string _spawnerDefinition, Vector3 _targetPos, float _playerSearchBounds)
 	{
 		this.world = _world;
@@ -16,7 +16,7 @@ public class AIHordeSpawner
 		this.targetPos = _targetPos;
 	}
 
-	// Token: 0x06002099 RID: 8345 RVA: 0x000C4D04 File Offset: 0x000C2F04
+	// Token: 0x060020A3 RID: 8355 RVA: 0x000C4DF8 File Offset: 0x000C2FF8
 	public bool Tick(double _dt)
 	{
 		if (this.world.GetPlayers().Count == 0 || !AIDirector.CanSpawn(1f))
@@ -85,8 +85,8 @@ public class AIHordeSpawner
 		return false;
 	}
 
-	// Token: 0x170003CB RID: 971
-	// (get) Token: 0x0600209A RID: 8346 RVA: 0x000C4F95 File Offset: 0x000C3195
+	// Token: 0x170003CA RID: 970
+	// (get) Token: 0x060020A4 RID: 8356 RVA: 0x000C5089 File Offset: 0x000C3289
 	public bool isSpawning
 	{
 		get
@@ -95,7 +95,7 @@ public class AIHordeSpawner
 		}
 	}
 
-	// Token: 0x0600209B RID: 8347 RVA: 0x000C4FA4 File Offset: 0x000C31A4
+	// Token: 0x060020A5 RID: 8357 RVA: 0x000C5098 File Offset: 0x000C3298
 	public void Cleanup()
 	{
 		for (int i = 0; i < this.hordeList.Count; i++)
@@ -107,37 +107,37 @@ public class AIHordeSpawner
 		this.hordeList.Clear();
 	}
 
-	// Token: 0x0400164F RID: 5711
-	public Vector3 targetPos;
-
-	// Token: 0x04001650 RID: 5712
-	[PublicizedFrom(EAccessModifier.Private)]
-	public AIDirectorGameStagePartySpawner spawner;
-
-	// Token: 0x04001651 RID: 5713
-	[PublicizedFrom(EAccessModifier.Private)]
-	public int lastClassId;
-
 	// Token: 0x04001652 RID: 5714
-	[PublicizedFrom(EAccessModifier.Private)]
-	public List<EntityEnemy> hordeList = new List<EntityEnemy>();
+	public Vector3 targetPos;
 
 	// Token: 0x04001653 RID: 5715
 	[PublicizedFrom(EAccessModifier.Private)]
-	public World world;
+	public AIDirectorGameStagePartySpawner spawner;
 
 	// Token: 0x04001654 RID: 5716
 	[PublicizedFrom(EAccessModifier.Private)]
-	public float playerSearchBounds;
+	public int lastClassId;
 
 	// Token: 0x04001655 RID: 5717
 	[PublicizedFrom(EAccessModifier.Private)]
-	public bool isInited;
+	public List<EntityEnemy> hordeList = new List<EntityEnemy>();
 
 	// Token: 0x04001656 RID: 5718
-	public int numToSpawn;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public World world;
 
 	// Token: 0x04001657 RID: 5719
+	[PublicizedFrom(EAccessModifier.Private)]
+	public float playerSearchBounds;
+
+	// Token: 0x04001658 RID: 5720
+	[PublicizedFrom(EAccessModifier.Private)]
+	public bool isInited;
+
+	// Token: 0x04001659 RID: 5721
+	public int numToSpawn;
+
+	// Token: 0x0400165A RID: 5722
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int numSpawned;
 }

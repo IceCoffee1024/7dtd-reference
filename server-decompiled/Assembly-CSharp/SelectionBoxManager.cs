@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using Audio;
 using UnityEngine;
 
-// Token: 0x02000A79 RID: 2681
+// Token: 0x02000A7B RID: 2683
 public class SelectionBoxManager : MonoBehaviour
 {
 	// Token: 0x170008CF RID: 2255
-	// (get) Token: 0x0600507C RID: 20604 RVA: 0x001EEB63 File Offset: 0x001ECD63
-	// (set) Token: 0x0600507D RID: 20605 RVA: 0x001EEB6B File Offset: 0x001ECD6B
+	// (get) Token: 0x0600509F RID: 20639 RVA: 0x001EF66B File Offset: 0x001ED86B
+	// (set) Token: 0x060050A0 RID: 20640 RVA: 0x001EF673 File Offset: 0x001ED873
 	public SelectionCategory CategoryDynamicPrefab
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
@@ -16,8 +16,8 @@ public class SelectionBoxManager : MonoBehaviour
 	}
 
 	// Token: 0x170008D0 RID: 2256
-	// (get) Token: 0x0600507E RID: 20606 RVA: 0x001EEB74 File Offset: 0x001ECD74
-	// (set) Token: 0x0600507F RID: 20607 RVA: 0x001EEB7C File Offset: 0x001ECD7C
+	// (get) Token: 0x060050A1 RID: 20641 RVA: 0x001EF67C File Offset: 0x001ED87C
+	// (set) Token: 0x060050A2 RID: 20642 RVA: 0x001EF684 File Offset: 0x001ED884
 	public SelectionCategory CategoryStartPoint
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
@@ -25,8 +25,8 @@ public class SelectionBoxManager : MonoBehaviour
 	}
 
 	// Token: 0x170008D1 RID: 2257
-	// (get) Token: 0x06005080 RID: 20608 RVA: 0x001EEB85 File Offset: 0x001ECD85
-	// (set) Token: 0x06005081 RID: 20609 RVA: 0x001EEB8D File Offset: 0x001ECD8D
+	// (get) Token: 0x060050A3 RID: 20643 RVA: 0x001EF68D File Offset: 0x001ED88D
+	// (set) Token: 0x060050A4 RID: 20644 RVA: 0x001EF695 File Offset: 0x001ED895
 	public SelectionCategory CategorySelection
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
@@ -34,8 +34,8 @@ public class SelectionBoxManager : MonoBehaviour
 	}
 
 	// Token: 0x170008D2 RID: 2258
-	// (get) Token: 0x06005082 RID: 20610 RVA: 0x001EEB96 File Offset: 0x001ECD96
-	// (set) Token: 0x06005083 RID: 20611 RVA: 0x001EEB9E File Offset: 0x001ECD9E
+	// (get) Token: 0x060050A5 RID: 20645 RVA: 0x001EF69E File Offset: 0x001ED89E
+	// (set) Token: 0x060050A6 RID: 20646 RVA: 0x001EF6A6 File Offset: 0x001ED8A6
 	public SelectionCategory CategoryTraderTeleport
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
@@ -43,8 +43,8 @@ public class SelectionBoxManager : MonoBehaviour
 	}
 
 	// Token: 0x170008D3 RID: 2259
-	// (get) Token: 0x06005084 RID: 20612 RVA: 0x001EEBA7 File Offset: 0x001ECDA7
-	// (set) Token: 0x06005085 RID: 20613 RVA: 0x001EEBAF File Offset: 0x001ECDAF
+	// (get) Token: 0x060050A7 RID: 20647 RVA: 0x001EF6AF File Offset: 0x001ED8AF
+	// (set) Token: 0x060050A8 RID: 20648 RVA: 0x001EF6B7 File Offset: 0x001ED8B7
 	public SelectionCategory CategoryInfoVolume
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
@@ -52,8 +52,8 @@ public class SelectionBoxManager : MonoBehaviour
 	}
 
 	// Token: 0x170008D4 RID: 2260
-	// (get) Token: 0x06005086 RID: 20614 RVA: 0x001EEBB8 File Offset: 0x001ECDB8
-	// (set) Token: 0x06005087 RID: 20615 RVA: 0x001EEBC0 File Offset: 0x001ECDC0
+	// (get) Token: 0x060050A9 RID: 20649 RVA: 0x001EF6C0 File Offset: 0x001ED8C0
+	// (set) Token: 0x060050AA RID: 20650 RVA: 0x001EF6C8 File Offset: 0x001ED8C8
 	public SelectionCategory CategoryWallVolume
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
@@ -61,8 +61,8 @@ public class SelectionBoxManager : MonoBehaviour
 	}
 
 	// Token: 0x170008D5 RID: 2261
-	// (get) Token: 0x06005088 RID: 20616 RVA: 0x001EEBC9 File Offset: 0x001ECDC9
-	// (set) Token: 0x06005089 RID: 20617 RVA: 0x001EEBD1 File Offset: 0x001ECDD1
+	// (get) Token: 0x060050AB RID: 20651 RVA: 0x001EF6D1 File Offset: 0x001ED8D1
+	// (set) Token: 0x060050AC RID: 20652 RVA: 0x001EF6D9 File Offset: 0x001ED8D9
 	public SelectionCategory CategoryTriggerVolume
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
@@ -70,8 +70,8 @@ public class SelectionBoxManager : MonoBehaviour
 	}
 
 	// Token: 0x170008D6 RID: 2262
-	// (get) Token: 0x0600508A RID: 20618 RVA: 0x001EEBDA File Offset: 0x001ECDDA
-	// (set) Token: 0x0600508B RID: 20619 RVA: 0x001EEBE2 File Offset: 0x001ECDE2
+	// (get) Token: 0x060050AD RID: 20653 RVA: 0x001EF6E2 File Offset: 0x001ED8E2
+	// (set) Token: 0x060050AE RID: 20654 RVA: 0x001EF6EA File Offset: 0x001ED8EA
 	public SelectionCategory CategorySleeperVolume
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
@@ -79,8 +79,8 @@ public class SelectionBoxManager : MonoBehaviour
 	}
 
 	// Token: 0x170008D7 RID: 2263
-	// (get) Token: 0x0600508C RID: 20620 RVA: 0x001EEBEB File Offset: 0x001ECDEB
-	// (set) Token: 0x0600508D RID: 20621 RVA: 0x001EEBF3 File Offset: 0x001ECDF3
+	// (get) Token: 0x060050AF RID: 20655 RVA: 0x001EF6F3 File Offset: 0x001ED8F3
+	// (set) Token: 0x060050B0 RID: 20656 RVA: 0x001EF6FB File Offset: 0x001ED8FB
 	public SelectionCategory CategoryPOIMarker
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
@@ -88,8 +88,8 @@ public class SelectionBoxManager : MonoBehaviour
 	}
 
 	// Token: 0x170008D8 RID: 2264
-	// (get) Token: 0x0600508E RID: 20622 RVA: 0x001EEBFC File Offset: 0x001ECDFC
-	// (set) Token: 0x0600508F RID: 20623 RVA: 0x001EEC04 File Offset: 0x001ECE04
+	// (get) Token: 0x060050B1 RID: 20657 RVA: 0x001EF704 File Offset: 0x001ED904
+	// (set) Token: 0x060050B2 RID: 20658 RVA: 0x001EF70C File Offset: 0x001ED90C
 	public SelectionCategory CategoryPrefabFacingVolume
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
@@ -97,8 +97,8 @@ public class SelectionBoxManager : MonoBehaviour
 	}
 
 	// Token: 0x170008D9 RID: 2265
-	// (get) Token: 0x06005090 RID: 20624 RVA: 0x001EEC0D File Offset: 0x001ECE0D
-	// (set) Token: 0x06005091 RID: 20625 RVA: 0x001EEC15 File Offset: 0x001ECE15
+	// (get) Token: 0x060050B3 RID: 20659 RVA: 0x001EF715 File Offset: 0x001ED915
+	// (set) Token: 0x060050B4 RID: 20660 RVA: 0x001EF71D File Offset: 0x001ED91D
 	public SelectionBox Selection
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
@@ -106,8 +106,8 @@ public class SelectionBoxManager : MonoBehaviour
 	}
 
 	// Token: 0x170008DA RID: 2266
-	// (get) Token: 0x06005092 RID: 20626 RVA: 0x001EEC1E File Offset: 0x001ECE1E
-	// (set) Token: 0x06005093 RID: 20627 RVA: 0x001EEC26 File Offset: 0x001ECE26
+	// (get) Token: 0x060050B5 RID: 20661 RVA: 0x001EF726 File Offset: 0x001ED926
+	// (set) Token: 0x060050B6 RID: 20662 RVA: 0x001EF72E File Offset: 0x001ED92E
 	public float AlphaMultiplier
 	{
 		get
@@ -122,7 +122,7 @@ public class SelectionBoxManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06005094 RID: 20628 RVA: 0x001EEC4A File Offset: 0x001ECE4A
+	// Token: 0x060050B7 RID: 20663 RVA: 0x001EF752 File Offset: 0x001ED952
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Awake()
 	{
@@ -131,7 +131,7 @@ public class SelectionBoxManager : MonoBehaviour
 		this.alphaMultiplier = GamePrefs.GetFloat(EnumGamePrefs.OptionsSelectionBoxAlphaMultiplier);
 	}
 
-	// Token: 0x06005095 RID: 20629 RVA: 0x001EEC70 File Offset: 0x001ECE70
+	// Token: 0x060050B8 RID: 20664 RVA: 0x001EF778 File Offset: 0x001ED978
 	public void SetupCategories()
 	{
 		Color color = new Color(0f, 0f, 1f, 0.5f);
@@ -164,14 +164,14 @@ public class SelectionBoxManager : MonoBehaviour
 		this.CategoryPrefabFacingVolume = this.CreateCategory("PrefabFacing", color11, color12, color11, true, "SB_SleeperVolume", 31);
 	}
 
-	// Token: 0x06005096 RID: 20630 RVA: 0x001EEF90 File Offset: 0x001ED190
+	// Token: 0x060050B9 RID: 20665 RVA: 0x001EFA98 File Offset: 0x001EDC98
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDestroy()
 	{
 		Origin.Remove(base.transform);
 	}
 
-	// Token: 0x06005097 RID: 20631 RVA: 0x001EEFA0 File Offset: 0x001ED1A0
+	// Token: 0x060050BA RID: 20666 RVA: 0x001EFAA8 File Offset: 0x001EDCA8
 	public SelectionCategory GetCategory(string _name)
 	{
 		SelectionCategory selectionCategory;
@@ -179,7 +179,7 @@ public class SelectionBoxManager : MonoBehaviour
 		return selectionCategory;
 	}
 
-	// Token: 0x06005098 RID: 20632 RVA: 0x001EEFBD File Offset: 0x001ED1BD
+	// Token: 0x060050BB RID: 20667 RVA: 0x001EFAC5 File Offset: 0x001EDCC5
 	public bool TryGetSelectionBox(string _category, string _name, out SelectionBox _selectionBox)
 	{
 		SelectionCategory category = this.GetCategory(_category);
@@ -187,7 +187,7 @@ public class SelectionBoxManager : MonoBehaviour
 		return _selectionBox != null;
 	}
 
-	// Token: 0x06005099 RID: 20633 RVA: 0x001EEFE0 File Offset: 0x001ED1E0
+	// Token: 0x060050BC RID: 20668 RVA: 0x001EFAE8 File Offset: 0x001EDCE8
 	public SelectionCategory CreateCategory(string _name, Color _colSelected, Color _colUnselected, Color _colFaceSelected, bool _bCollider, string _tag, int _layer = 0)
 	{
 		Transform transform = new GameObject(_name).transform;
@@ -198,7 +198,7 @@ public class SelectionBoxManager : MonoBehaviour
 		return selectionCategory;
 	}
 
-	// Token: 0x0600509A RID: 20634 RVA: 0x001EF02D File Offset: 0x001ED22D
+	// Token: 0x060050BD RID: 20669 RVA: 0x001EFB35 File Offset: 0x001EDD35
 	public void SetActive(SelectionBox _box, bool _bActive)
 	{
 		if (_box == null)
@@ -212,20 +212,20 @@ public class SelectionBoxManager : MonoBehaviour
 		this.activate(_bActive ? _box : null);
 	}
 
-	// Token: 0x0600509B RID: 20635 RVA: 0x001EF060 File Offset: 0x001ED260
+	// Token: 0x060050BE RID: 20670 RVA: 0x001EFB68 File Offset: 0x001EDD68
 	public void Deactivate()
 	{
 		this.activate(null);
 	}
 
-	// Token: 0x0600509C RID: 20636 RVA: 0x001EF06A File Offset: 0x001ED26A
+	// Token: 0x060050BF RID: 20671 RVA: 0x001EFB72 File Offset: 0x001EDD72
 	public bool TryGetSelected(out SelectionBox _selectedBox)
 	{
 		_selectedBox = this.Selection;
 		return _selectedBox != null;
 	}
 
-	// Token: 0x0600509D RID: 20637 RVA: 0x001EF07C File Offset: 0x001ED27C
+	// Token: 0x060050C0 RID: 20672 RVA: 0x001EFB84 File Offset: 0x001EDD84
 	public bool Select(WorldRayHitInfo _hitInfo)
 	{
 		if (_hitInfo.tag == null)
@@ -256,7 +256,7 @@ public class SelectionBoxManager : MonoBehaviour
 		return false;
 	}
 
-	// Token: 0x0600509E RID: 20638 RVA: 0x001EF170 File Offset: 0x001ED370
+	// Token: 0x060050C1 RID: 20673 RVA: 0x001EFC78 File Offset: 0x001EDE78
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool activate(SelectionBox _box)
 	{
@@ -289,7 +289,7 @@ public class SelectionBoxManager : MonoBehaviour
 		return flag;
 	}
 
-	// Token: 0x0600509F RID: 20639 RVA: 0x001EF23C File Offset: 0x001ED43C
+	// Token: 0x060050C2 RID: 20674 RVA: 0x001EFD44 File Offset: 0x001EDF44
 	public void UpdateAllColors()
 	{
 		foreach (KeyValuePair<string, SelectionCategory> keyValuePair in this.categories)
@@ -309,7 +309,7 @@ public class SelectionBoxManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060050A0 RID: 20640 RVA: 0x001EF310 File Offset: 0x001ED510
+	// Token: 0x060050C3 RID: 20675 RVA: 0x001EFE18 File Offset: 0x001EE018
 	public void Clear()
 	{
 		foreach (KeyValuePair<string, SelectionCategory> keyValuePair in this.categories)
@@ -321,7 +321,7 @@ public class SelectionBoxManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060050A1 RID: 20641 RVA: 0x001EF370 File Offset: 0x001ED570
+	// Token: 0x060050C4 RID: 20676 RVA: 0x001EFE78 File Offset: 0x001EE078
 	public void OpenPropertiesWindow(GUIWindowManager _windowManager)
 	{
 		if (this.Selection == null)
@@ -338,7 +338,7 @@ public class SelectionBoxManager : MonoBehaviour
 		category.BoxCallbacks.OnSelectionBoxShowProperties(true, _windowManager);
 	}
 
-	// Token: 0x060050A2 RID: 20642 RVA: 0x001EF3C0 File Offset: 0x001ED5C0
+	// Token: 0x060050C5 RID: 20677 RVA: 0x001EFEC8 File Offset: 0x001EE0C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i createBlockMoveVector(Vector3 _relPlayerAxis)
 	{
@@ -354,7 +354,7 @@ public class SelectionBoxManager : MonoBehaviour
 		return vector3i;
 	}
 
-	// Token: 0x060050A3 RID: 20643 RVA: 0x001EF420 File Offset: 0x001ED620
+	// Token: 0x060050C6 RID: 20678 RVA: 0x001EFF28 File Offset: 0x001EE128
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void moveSelection(Vector3i _deltaVec)
 	{
@@ -366,7 +366,7 @@ public class SelectionBoxManager : MonoBehaviour
 		this.Selection.Category.BoxCallbacks.OnSelectionBoxMoved(this.Selection, _deltaVec.ToVector3());
 	}
 
-	// Token: 0x060050A4 RID: 20644 RVA: 0x001EF460 File Offset: 0x001ED660
+	// Token: 0x060050C7 RID: 20679 RVA: 0x001EFF68 File Offset: 0x001EE168
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void incSelection(int _dTop, int _dBottom, int _dNorth, int _dSouth, int _dEast, int _dWest)
 	{
@@ -382,7 +382,7 @@ public class SelectionBoxManager : MonoBehaviour
 		this.Selection.Category.BoxCallbacks.OnSelectionBoxSized(this.Selection, _dTop, _dBottom, _dNorth, _dSouth, _dEast, _dWest);
 	}
 
-	// Token: 0x060050A5 RID: 20645 RVA: 0x001EF4C4 File Offset: 0x001ED6C4
+	// Token: 0x060050C8 RID: 20680 RVA: 0x001EFFCC File Offset: 0x001EE1CC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void mirrorSelection(Vector3i _axis)
 	{
@@ -398,7 +398,7 @@ public class SelectionBoxManager : MonoBehaviour
 		this.Selection.Category.BoxCallbacks.OnSelectionBoxMirrored(_axis);
 	}
 
-	// Token: 0x060050A6 RID: 20646 RVA: 0x001EF51C File Offset: 0x001ED71C
+	// Token: 0x060050C9 RID: 20681 RVA: 0x001F0024 File Offset: 0x001EE224
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void showThroughWalls(SelectionCategory _category, bool _isThroughWalls, bool _isAll)
 	{
@@ -420,7 +420,7 @@ public class SelectionBoxManager : MonoBehaviour
 		this.Selection.ShowThroughWalls(_isThroughWalls);
 	}
 
-	// Token: 0x060050A7 RID: 20647 RVA: 0x001EF58C File Offset: 0x001ED78C
+	// Token: 0x060050CA RID: 20682 RVA: 0x001F0094 File Offset: 0x001EE294
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void deleteBox(SelectionBox _selBox)
 	{
@@ -433,7 +433,7 @@ public class SelectionBoxManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060050A8 RID: 20648 RVA: 0x001EF5C4 File Offset: 0x001ED7C4
+	// Token: 0x060050CB RID: 20683 RVA: 0x001F00CC File Offset: 0x001EE2CC
 	public bool ConsumeScrollWheel(float _scrollWheel, PlayerActionsLocal _playerActions)
 	{
 		SelectionBox selection = this.Selection;
@@ -485,7 +485,7 @@ public class SelectionBoxManager : MonoBehaviour
 		return flag;
 	}
 
-	// Token: 0x060050A9 RID: 20649 RVA: 0x001EF6C4 File Offset: 0x001ED8C4
+	// Token: 0x060050CC RID: 20684 RVA: 0x001F01CC File Offset: 0x001EE3CC
 	public void CheckKeys(GameManager _gameManager, PlayerActionsLocal _playerActions, WorldRayHitInfo _hitInfo)
 	{
 		bool altKeyPressed = InputUtils.AltKeyPressed;
@@ -664,7 +664,7 @@ public class SelectionBoxManager : MonoBehaviour
 		checkKeysCallback();
 	}
 
-	// Token: 0x060050AA RID: 20650 RVA: 0x001EFC28 File Offset: 0x001EDE28
+	// Token: 0x060050CD RID: 20685 RVA: 0x001F0730 File Offset: 0x001EE930
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Update()
 	{
@@ -759,7 +759,7 @@ public class SelectionBoxManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060050AB RID: 20651 RVA: 0x001F0028 File Offset: 0x001EE228
+	// Token: 0x060050CE RID: 20686 RVA: 0x001F0B30 File Offset: 0x001EED30
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float GetLineDistanceSq(Vector3 _lineStart, Vector3 _lineEnd, Vector3 _point)
 	{
@@ -773,45 +773,45 @@ public class SelectionBoxManager : MonoBehaviour
 		return (_lineStart + vector * num - _point).sqrMagnitude;
 	}
 
-	// Token: 0x04003E33 RID: 15923
+	// Token: 0x04003E47 RID: 15943
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly Dictionary<string, SelectionCategory> categories = new Dictionary<string, SelectionCategory>();
 
-	// Token: 0x04003E35 RID: 15925
+	// Token: 0x04003E49 RID: 15945
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float alphaMultiplier = 1f;
 
-	// Token: 0x04003E36 RID: 15926
+	// Token: 0x04003E4A RID: 15946
 	public static SelectionBoxManager Instance;
 
-	// Token: 0x04003E37 RID: 15927
+	// Token: 0x04003E4B RID: 15947
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool bMousedPressed;
 
-	// Token: 0x04003E38 RID: 15928
+	// Token: 0x04003E4C RID: 15948
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 highlightedAxisScreenDir;
 
-	// Token: 0x04003E39 RID: 15929
+	// Token: 0x04003E4D RID: 15949
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3i highlightedAxis = Vector3i.zero;
 
-	// Token: 0x04003E3A RID: 15930
+	// Token: 0x04003E4E RID: 15950
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 mouseMoveDir = Vector3.zero;
 
-	// Token: 0x04003E3B RID: 15931
+	// Token: 0x04003E4F RID: 15951
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int lastSelOpMode;
 
-	// Token: 0x04003E3C RID: 15932
+	// Token: 0x04003E50 RID: 15952
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool bWaitForRelease;

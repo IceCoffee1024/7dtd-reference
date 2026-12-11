@@ -2,10 +2,10 @@
 
 namespace SandboxOptions
 {
-	// Token: 0x020018FE RID: 6398
+	// Token: 0x02001910 RID: 6416
 	public class SandboxOptionValueSetInt : SandboxOptionValueSet
 	{
-		// Token: 0x0600C512 RID: 50450 RVA: 0x00488360 File Offset: 0x00486560
+		// Token: 0x0600C582 RID: 50562 RVA: 0x0048B644 File Offset: 0x00489844
 		public override bool GetValue(int index, out object val)
 		{
 			int num;
@@ -14,7 +14,7 @@ namespace SandboxOptions
 			return intValue;
 		}
 
-		// Token: 0x0600C513 RID: 50451 RVA: 0x0048837E File Offset: 0x0048657E
+		// Token: 0x0600C583 RID: 50563 RVA: 0x0048B662 File Offset: 0x00489862
 		public override bool GetIntValue(int index, out int val)
 		{
 			if (index >= 0 && index < this.IntValues.Length)
@@ -26,7 +26,7 @@ namespace SandboxOptions
 			return false;
 		}
 
-		// Token: 0x0600C514 RID: 50452 RVA: 0x004883A0 File Offset: 0x004865A0
+		// Token: 0x0600C584 RID: 50564 RVA: 0x0048B684 File Offset: 0x00489884
 		public override int GetIntIndex(int val)
 		{
 			for (int i = 0; i < this.IntValues.Length; i++)
@@ -39,19 +39,19 @@ namespace SandboxOptions
 			return -1;
 		}
 
-		// Token: 0x0600C515 RID: 50453 RVA: 0x004883CE File Offset: 0x004865CE
+		// Token: 0x0600C585 RID: 50565 RVA: 0x0048B6B2 File Offset: 0x004898B2
 		public override bool IsValidIndex(int index)
 		{
 			return index >= 0 && index < this.IntValues.Length;
 		}
 
-		// Token: 0x0600C516 RID: 50454 RVA: 0x004883E1 File Offset: 0x004865E1
+		// Token: 0x0600C586 RID: 50566 RVA: 0x0048B6C5 File Offset: 0x004898C5
 		public override int GetValueCount()
 		{
 			return this.IntValues.Length;
 		}
 
-		// Token: 0x0600C517 RID: 50455 RVA: 0x004883EC File Offset: 0x004865EC
+		// Token: 0x0600C587 RID: 50567 RVA: 0x0048B6D0 File Offset: 0x004898D0
 		public override string GetDisplayAtIndex(int index, string languageName = null)
 		{
 			if (index < 0 || index >= this.IntValues.Length)
@@ -79,13 +79,13 @@ namespace SandboxOptions
 			return string.Format(text2, (text != null) ? text : this.IntValues[index]);
 		}
 
-		// Token: 0x0600C518 RID: 50456 RVA: 0x00488492 File Offset: 0x00486692
+		// Token: 0x0600C588 RID: 50568 RVA: 0x0048B776 File Offset: 0x00489976
 		public override string GetValueListString()
 		{
 			return string.Join<int>(", ", this.IntValues);
 		}
 
-		// Token: 0x0400955F RID: 38239
+		// Token: 0x040095CA RID: 38346
 		public int[] IntValues;
 	}
 }

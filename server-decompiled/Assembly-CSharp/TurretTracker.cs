@@ -5,12 +5,12 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000C9C RID: 3228
+// Token: 0x02000C9D RID: 3229
 [Preserve]
 public class TurretTracker
 {
-	// Token: 0x17000A37 RID: 2615
-	// (get) Token: 0x06006272 RID: 25202 RVA: 0x00270DCA File Offset: 0x0026EFCA
+	// Token: 0x17000A38 RID: 2616
+	// (get) Token: 0x06006293 RID: 25235 RVA: 0x0027214A File Offset: 0x0027034A
 	public static TurretTracker Instance
 	{
 		get
@@ -19,19 +19,19 @@ public class TurretTracker
 		}
 	}
 
-	// Token: 0x06006273 RID: 25203 RVA: 0x00270DD1 File Offset: 0x0026EFD1
+	// Token: 0x06006294 RID: 25236 RVA: 0x00272151 File Offset: 0x00270351
 	public static void Init()
 	{
 		TurretTracker.instance = new TurretTracker();
 		TurretTracker.instance.Load();
 	}
 
-	// Token: 0x06006274 RID: 25204 RVA: 0x00270DE8 File Offset: 0x0026EFE8
+	// Token: 0x06006295 RID: 25237 RVA: 0x00272168 File Offset: 0x00270368
 	public void AddTrackedTurret(EntityTurret _turret)
 	{
 		if (!_turret)
 		{
-			Log.Error("{0} AddTrackedTurret null", new object[] { base.GetType() });
+			Log.Error(string.Format("{0} AddTrackedTurret null", base.GetType()));
 			return;
 		}
 		if (this.turretsUnloaded.Contains(_turret.entityId))
@@ -45,7 +45,7 @@ public class TurretTracker
 		}
 	}
 
-	// Token: 0x06006275 RID: 25205 RVA: 0x00270E5C File Offset: 0x0026F05C
+	// Token: 0x06006296 RID: 25238 RVA: 0x002721D8 File Offset: 0x002703D8
 	public void RemoveTrackedTurret(EntityTurret _turret, EnumRemoveEntityReason _reason)
 	{
 		this.turretsActive.Remove(_turret);
@@ -57,13 +57,13 @@ public class TurretTracker
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendPackage(NetPackageManager.GetPackage<NetPackageVehicleCount>().Setup(), false, -1, -1, -1, null, 192, false);
 	}
 
-	// Token: 0x06006276 RID: 25206 RVA: 0x00270EB8 File Offset: 0x0026F0B8
+	// Token: 0x06006297 RID: 25239 RVA: 0x00272234 File Offset: 0x00270434
 	public void TriggerSave()
 	{
 		this.saveTime = Mathf.Min(this.saveTime, 10f);
 	}
 
-	// Token: 0x06006277 RID: 25207 RVA: 0x00270ED0 File Offset: 0x0026F0D0
+	// Token: 0x06006298 RID: 25240 RVA: 0x0027224C File Offset: 0x0027044C
 	public void Update()
 	{
 		if (!SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -87,7 +87,7 @@ public class TurretTracker
 		}
 	}
 
-	// Token: 0x06006278 RID: 25208 RVA: 0x00270F65 File Offset: 0x0026F165
+	// Token: 0x06006299 RID: 25241 RVA: 0x002722E1 File Offset: 0x002704E1
 	public static void Cleanup()
 	{
 		if (TurretTracker.instance != null)
@@ -96,7 +96,7 @@ public class TurretTracker
 		}
 	}
 
-	// Token: 0x06006279 RID: 25209 RVA: 0x00270F78 File Offset: 0x0026F178
+	// Token: 0x0600629A RID: 25242 RVA: 0x002722F4 File Offset: 0x002704F4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SaveAndClear()
 	{
@@ -108,7 +108,7 @@ public class TurretTracker
 		TurretTracker.instance = null;
 	}
 
-	// Token: 0x0600627A RID: 25210 RVA: 0x00270FA8 File Offset: 0x0026F1A8
+	// Token: 0x0600629B RID: 25243 RVA: 0x00272324 File Offset: 0x00270524
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void WaitOnSave()
 	{
@@ -119,7 +119,7 @@ public class TurretTracker
 		}
 	}
 
-	// Token: 0x0600627B RID: 25211 RVA: 0x00270FC8 File Offset: 0x0026F1C8
+	// Token: 0x0600629C RID: 25244 RVA: 0x00272344 File Offset: 0x00270544
 	public void Load()
 	{
 		string text = string.Format("{0}/{1}", GameIO.GetSaveGameDir(), "turrets.dat");
@@ -160,7 +160,7 @@ public class TurretTracker
 		}
 	}
 
-	// Token: 0x0600627C RID: 25212 RVA: 0x00271100 File Offset: 0x0026F300
+	// Token: 0x0600629D RID: 25245 RVA: 0x0027247C File Offset: 0x0027067C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Save()
 	{
@@ -183,7 +183,7 @@ public class TurretTracker
 		}
 	}
 
-	// Token: 0x0600627D RID: 25213 RVA: 0x002711EC File Offset: 0x0026F3EC
+	// Token: 0x0600629E RID: 25246 RVA: 0x00272568 File Offset: 0x00270768
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int SaveThread(ThreadManager.ThreadInfo _threadInfo)
 	{
@@ -204,18 +204,18 @@ public class TurretTracker
 		return -1;
 	}
 
-	// Token: 0x0600627E RID: 25214 RVA: 0x00271280 File Offset: 0x0026F480
+	// Token: 0x0600629F RID: 25247 RVA: 0x002725FC File Offset: 0x002707FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void read(PooledBinaryReader _br)
 	{
 		if (_br.ReadChar() != 'v' || _br.ReadChar() != 'd' || _br.ReadChar() != 'a' || _br.ReadChar() != '\0')
 		{
-			Log.Error("{0} file bad signature", new object[] { base.GetType() });
+			Log.Error(string.Format("{0} file bad signature", base.GetType()));
 			return;
 		}
 		if (_br.ReadByte() != 1)
 		{
-			Log.Error("{0} file bad version", new object[] { base.GetType() });
+			Log.Error(string.Format("{0} file bad version", base.GetType()));
 			return;
 		}
 		this.turretsUnloaded.Clear();
@@ -226,7 +226,7 @@ public class TurretTracker
 		}
 	}
 
-	// Token: 0x0600627F RID: 25215 RVA: 0x00271320 File Offset: 0x0026F520
+	// Token: 0x060062A0 RID: 25248 RVA: 0x00272694 File Offset: 0x00270894
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void write(PooledBinaryWriter _bw)
 	{
@@ -244,7 +244,7 @@ public class TurretTracker
 		}
 	}
 
-	// Token: 0x06006280 RID: 25216 RVA: 0x0027138C File Offset: 0x0026F58C
+	// Token: 0x060062A1 RID: 25249 RVA: 0x00272700 File Offset: 0x00270900
 	public List<int> GetTurretsList()
 	{
 		List<int> list = new List<int>();
@@ -252,7 +252,7 @@ public class TurretTracker
 		return list;
 	}
 
-	// Token: 0x06006281 RID: 25217 RVA: 0x002713A8 File Offset: 0x0026F5A8
+	// Token: 0x060062A2 RID: 25250 RVA: 0x0027271C File Offset: 0x0027091C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void GetTurrets(List<int> _list)
 	{
@@ -266,7 +266,7 @@ public class TurretTracker
 		}
 	}
 
-	// Token: 0x06006282 RID: 25218 RVA: 0x0027140A File Offset: 0x0026F60A
+	// Token: 0x060062A3 RID: 25251 RVA: 0x0027277E File Offset: 0x0027097E
 	public static int GetServerTurretCount()
 	{
 		if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -276,7 +276,7 @@ public class TurretTracker
 		return TurretTracker.serverTurretCount;
 	}
 
-	// Token: 0x06006283 RID: 25219 RVA: 0x0027143D File Offset: 0x0026F63D
+	// Token: 0x060062A4 RID: 25252 RVA: 0x002727B1 File Offset: 0x002709B1
 	public static void SetServerTurretCount(int count)
 	{
 		if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -286,57 +286,57 @@ public class TurretTracker
 		TurretTracker.serverTurretCount = count;
 	}
 
-	// Token: 0x06006284 RID: 25220 RVA: 0x00271452 File Offset: 0x0026F652
+	// Token: 0x060062A5 RID: 25253 RVA: 0x002727C6 File Offset: 0x002709C6
 	public static bool CanAddMoreTurrets()
 	{
 		return !(DeviceFlag.XBoxSeriesS | DeviceFlag.XBoxSeriesX | DeviceFlag.PS5).IsCurrent() || TurretTracker.GetServerTurretCount() < 500;
 	}
 
-	// Token: 0x04004CEA RID: 19690
+	// Token: 0x04004CFD RID: 19709
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cVersion = 1;
 
-	// Token: 0x04004CEB RID: 19691
+	// Token: 0x04004CFE RID: 19710
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cSaveTime = 120f;
 
-	// Token: 0x04004CEC RID: 19692
+	// Token: 0x04004CFF RID: 19711
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cChangeSaveDelay = 10f;
 
-	// Token: 0x04004CED RID: 19693
+	// Token: 0x04004D00 RID: 19712
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cMaxTurrets = 500;
 
-	// Token: 0x04004CEE RID: 19694
+	// Token: 0x04004D01 RID: 19713
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int serverTurretCount;
 
-	// Token: 0x04004CEF RID: 19695
+	// Token: 0x04004D02 RID: 19714
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<EntityTurret> turretsActive = new List<EntityTurret>();
 
-	// Token: 0x04004CF0 RID: 19696
+	// Token: 0x04004D03 RID: 19715
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<int> turretsUnloaded = new List<int>();
 
-	// Token: 0x04004CF1 RID: 19697
+	// Token: 0x04004D04 RID: 19716
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float saveTime = 120f;
 
-	// Token: 0x04004CF2 RID: 19698
+	// Token: 0x04004D05 RID: 19717
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static TurretTracker instance;
 
-	// Token: 0x04004CF3 RID: 19699
+	// Token: 0x04004D06 RID: 19718
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ThreadManager.ThreadInfo saveThread;
 
-	// Token: 0x04004CF4 RID: 19700
+	// Token: 0x04004D07 RID: 19719
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string cNameKey = "turrets";
 
-	// Token: 0x04004CF5 RID: 19701
+	// Token: 0x04004D08 RID: 19720
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string cThreadKey = "turretDataSave";
 }

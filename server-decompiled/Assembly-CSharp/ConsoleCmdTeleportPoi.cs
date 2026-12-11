@@ -2,19 +2,19 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x020002B2 RID: 690
+// Token: 0x020002B1 RID: 689
 [Preserve]
 public class ConsoleCmdTeleportPoi : ConsoleCmdAbstract
 {
-	// Token: 0x060013CF RID: 5071 RVA: 0x00078F30 File Offset: 0x00077130
+	// Token: 0x060013DA RID: 5082 RVA: 0x0007900C File Offset: 0x0007720C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "tppoi" };
 	}
 
-	// Token: 0x1700021C RID: 540
-	// (get) Token: 0x060013D0 RID: 5072 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x1700021B RID: 539
+	// (get) Token: 0x060013DB RID: 5083 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -23,14 +23,14 @@ public class ConsoleCmdTeleportPoi : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x060013D1 RID: 5073 RVA: 0x00078F40 File Offset: 0x00077140
+	// Token: 0x060013DC RID: 5084 RVA: 0x0007901C File Offset: 0x0007721C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Open POI Teleporter window";
 	}
 
-	// Token: 0x060013D2 RID: 5074 RVA: 0x00078F48 File Offset: 0x00077148
+	// Token: 0x060013DD RID: 5085 RVA: 0x00079024 File Offset: 0x00077224
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (!_senderInfo.IsLocalGame)

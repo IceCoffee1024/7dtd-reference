@@ -3,16 +3,16 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using Platform;
 
-// Token: 0x02000B69 RID: 2921
+// Token: 0x02000B6A RID: 2922
 public interface IMapChunkDatabase
 {
-	// Token: 0x060057FE RID: 22526
+	// Token: 0x0600581E RID: 22558
 	void Clear();
 
-	// Token: 0x060057FF RID: 22527
+	// Token: 0x0600581F RID: 22559
 	ushort[] GetMapColors(long _chunkKey);
 
-	// Token: 0x06005800 RID: 22528 RVA: 0x0021CD9C File Offset: 0x0021AF9C
+	// Token: 0x06005820 RID: 22560 RVA: 0x0021DFEC File Offset: 0x0021C1EC
 	void Add(Vector3i _chunkPos, World _world)
 	{
 		int num = (_world.IsEditor() ? 7 : 4);
@@ -29,34 +29,34 @@ public interface IMapChunkDatabase
 		}
 	}
 
-	// Token: 0x06005801 RID: 22529
+	// Token: 0x06005821 RID: 22561
 	void Add(int _chunkX, int _chunkZ, ushort[] _mapColors);
 
-	// Token: 0x06005802 RID: 22530
+	// Token: 0x06005822 RID: 22562
 	void Add(List<int> _chunks, List<ushort[]> _mapPieces);
 
-	// Token: 0x06005803 RID: 22531
+	// Token: 0x06005823 RID: 22563
 	bool Contains(long _chunkKey);
 
-	// Token: 0x06005804 RID: 22532
+	// Token: 0x06005824 RID: 22564
 	bool IsNetworkDataAvail();
 
-	// Token: 0x06005805 RID: 22533
+	// Token: 0x06005825 RID: 22565
 	void ResetNetworkDataAvail();
 
-	// Token: 0x06005806 RID: 22534
+	// Token: 0x06005826 RID: 22566
 	NetPackage GetMapChunkPackagesToSend();
 
-	// Token: 0x06005807 RID: 22535
+	// Token: 0x06005827 RID: 22567
 	void LoadAsync(ThreadManager.TaskInfo _taskInfo);
 
-	// Token: 0x06005808 RID: 22536
+	// Token: 0x06005828 RID: 22568
 	void SaveAsync(ThreadManager.TaskInfo _taskInfo);
 
-	// Token: 0x06005809 RID: 22537
+	// Token: 0x06005829 RID: 22569
 	void SetClientMapMiddlePosition(Vector2i _pos);
 
-	// Token: 0x0600580A RID: 22538 RVA: 0x0021CE18 File Offset: 0x0021B018
+	// Token: 0x0600582A RID: 22570 RVA: 0x0021E068 File Offset: 0x0021C268
 	public static bool TryCreateOrLoad(int _entityId, out IMapChunkDatabase _mapDatabase, Func<IMapChunkDatabase.DirectoryPlayerId> _parameterSupplier)
 	{
 		if ((DeviceFlag.XBoxSeriesS | DeviceFlag.XBoxSeriesX | DeviceFlag.PS5).IsCurrent())
@@ -107,19 +107,19 @@ public interface IMapChunkDatabase
 		return true;
 	}
 
-	// Token: 0x0600580B RID: 22539 RVA: 0x0021CF00 File Offset: 0x0021B100
+	// Token: 0x0600582B RID: 22571 RVA: 0x0021E150 File Offset: 0x0021C350
 	public static int ToChunkDBKey(long _worldChunkKey)
 	{
 		return IMapChunkDatabase.ToChunkDBKey(WorldChunkCache.extractX(_worldChunkKey), WorldChunkCache.extractZ(_worldChunkKey));
 	}
 
-	// Token: 0x0600580C RID: 22540 RVA: 0x0021CF13 File Offset: 0x0021B113
+	// Token: 0x0600582C RID: 22572 RVA: 0x0021E163 File Offset: 0x0021C363
 	public static int ToChunkDBKey(int _chunkX, int _chunkZ)
 	{
 		return ((_chunkZ & 65535) << 16) | (_chunkX & 65535);
 	}
 
-	// Token: 0x0600580D RID: 22541 RVA: 0x0021CF27 File Offset: 0x0021B127
+	// Token: 0x0600582D RID: 22573 RVA: 0x0021E177 File Offset: 0x0021C377
 	public static void FromChunkDBKey(int _chunkDBKey, out int _chunkX, out int _chunkZ)
 	{
 		_chunkX = _chunkDBKey & 65535;
@@ -134,20 +134,20 @@ public interface IMapChunkDatabase
 		}
 	}
 
-	// Token: 0x02000B6A RID: 2922
+	// Token: 0x02000B6B RID: 2923
 	public class DirectoryPlayerId
 	{
-		// Token: 0x0600580E RID: 22542 RVA: 0x0021CF64 File Offset: 0x0021B164
+		// Token: 0x0600582E RID: 22574 RVA: 0x0021E1B4 File Offset: 0x0021C3B4
 		public DirectoryPlayerId(string _dir, string _file)
 		{
 			this.file = _file;
 			this.dir = _dir;
 		}
 
-		// Token: 0x0400442B RID: 17451
+		// Token: 0x0400443C RID: 17468
 		public string file;
 
-		// Token: 0x0400442C RID: 17452
+		// Token: 0x0400443D RID: 17469
 		public string dir;
 	}
 }

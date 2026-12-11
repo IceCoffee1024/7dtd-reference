@@ -1,17 +1,17 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020009A3 RID: 2467
+// Token: 0x020009A4 RID: 2468
 [Preserve]
 public class ObjectiveFetchKeep : ObjectiveFetch
 {
-	// Token: 0x060047BD RID: 18365 RVA: 0x001C3D66 File Offset: 0x001C1F66
+	// Token: 0x060047DC RID: 18396 RVA: 0x001C478E File Offset: 0x001C298E
 	public ObjectiveFetchKeep()
 	{
 		this.KeepItems = true;
 	}
 
-	// Token: 0x060047BE RID: 18366 RVA: 0x001C3D78 File Offset: 0x001C1F78
+	// Token: 0x060047DD RID: 18397 RVA: 0x001C47A0 File Offset: 0x001C29A0
 	public override BaseObjective Clone()
 	{
 		ObjectiveFetchKeep objectiveFetchKeep = new ObjectiveFetchKeep();

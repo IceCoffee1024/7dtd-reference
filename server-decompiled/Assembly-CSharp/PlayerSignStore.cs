@@ -4,24 +4,24 @@ using System.Collections.Generic;
 using System.IO;
 using System.Runtime.CompilerServices;
 
-// Token: 0x02000A84 RID: 2692
+// Token: 0x02000A86 RID: 2694
 public static class PlayerSignStore
 {
-	// Token: 0x060050E9 RID: 20713 RVA: 0x001F0FB2 File Offset: 0x001EF1B2
+	// Token: 0x0600510C RID: 20748 RVA: 0x001F1ABA File Offset: 0x001EFCBA
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string GetStoreDir()
 	{
 		return GameIO.GetPlayerDataDir();
 	}
 
-	// Token: 0x060050EA RID: 20714 RVA: 0x001F0FB9 File Offset: 0x001EF1B9
+	// Token: 0x0600510D RID: 20749 RVA: 0x001F1AC1 File Offset: 0x001EFCC1
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string GetStorePath(string libraryId)
 	{
 		return PlayerSignStore.GetStoreDir() + "/" + libraryId + ".signs";
 	}
 
-	// Token: 0x060050EB RID: 20715 RVA: 0x001F0FD0 File Offset: 0x001EF1D0
+	// Token: 0x0600510E RID: 20750 RVA: 0x001F1AD8 File Offset: 0x001EFCD8
 	public unsafe static void BuildImage(IList<byte[]> signBlobs, PooledExpandableMemoryStream image)
 	{
 		SignStoreIO.BeginImage(image);
@@ -36,7 +36,7 @@ public static class PlayerSignStore
 		SignStoreIO.FinalizeImage(image, 1313297232U, 3, signBlobs.Count, 0);
 	}
 
-	// Token: 0x060050EC RID: 20716 RVA: 0x001F103C File Offset: 0x001EF23C
+	// Token: 0x0600510F RID: 20751 RVA: 0x001F1B44 File Offset: 0x001EFD44
 	public static void Write(string libraryId, PooledExpandableMemoryStream image)
 	{
 		string storeDir = PlayerSignStore.GetStoreDir();
@@ -47,7 +47,7 @@ public static class PlayerSignStore
 		SignStoreIO.WriteWithBackup(PlayerSignStore.GetStorePath(libraryId), image);
 	}
 
-	// Token: 0x060050ED RID: 20717 RVA: 0x001F106C File Offset: 0x001EF26C
+	// Token: 0x06005110 RID: 20752 RVA: 0x001F1B74 File Offset: 0x001EFD74
 	public static bool TryLoad(string libraryId, List<byte[]> signBlobs, out int version)
 	{
 		string storePath = PlayerSignStore.GetStorePath(libraryId);
@@ -71,7 +71,7 @@ public static class PlayerSignStore
 		return false;
 	}
 
-	// Token: 0x060050EE RID: 20718 RVA: 0x001F10F0 File Offset: 0x001EF2F0
+	// Token: 0x06005111 RID: 20753 RVA: 0x001F1BF8 File Offset: 0x001EFDF8
 	public static void PreserveUnreadable(string libraryId)
 	{
 		string storePath = PlayerSignStore.GetStorePath(libraryId);
@@ -79,7 +79,7 @@ public static class PlayerSignStore
 		PlayerSignStore.PreserveFile(storePath + ".bak");
 	}
 
-	// Token: 0x060050EF RID: 20719 RVA: 0x001F1110 File Offset: 0x001EF310
+	// Token: 0x06005112 RID: 20754 RVA: 0x001F1C18 File Offset: 0x001EFE18
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void PreserveFile(string path)
 	{
@@ -98,7 +98,7 @@ public static class PlayerSignStore
 		}
 	}
 
-	// Token: 0x060050F0 RID: 20720 RVA: 0x001F1180 File Offset: 0x001EF380
+	// Token: 0x06005113 RID: 20755 RVA: 0x001F1C88 File Offset: 0x001EFE88
 	public static void GetStoredLibraryIds(HashSet<string> results)
 	{
 		PlayerSignStore.<>c__DisplayClass14_0 CS$<>8__locals1;
@@ -112,7 +112,7 @@ public static class PlayerSignStore
 		PlayerSignStore.<GetStoredLibraryIds>g__AddMatching|14_0(".signs.bak", ref CS$<>8__locals1);
 	}
 
-	// Token: 0x060050F1 RID: 20721 RVA: 0x001F11C7 File Offset: 0x001EF3C7
+	// Token: 0x06005114 RID: 20756 RVA: 0x001F1CCF File Offset: 0x001EFECF
 	public static void DeleteAll(string libraryId)
 	{
 		string storePath = PlayerSignStore.GetStorePath(libraryId);
@@ -120,7 +120,7 @@ public static class PlayerSignStore
 		PlayerSignStore.<DeleteAll>g__DeleteIfPresent|15_0(storePath + ".bak");
 	}
 
-	// Token: 0x060050F2 RID: 20722 RVA: 0x001F11E4 File Offset: 0x001EF3E4
+	// Token: 0x06005115 RID: 20757 RVA: 0x001F1CEC File Offset: 0x001EFEEC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool TryReadFile(string path, out List<byte[]> signBlobs, out int version)
 	{
@@ -139,7 +139,7 @@ public static class PlayerSignStore
 		return true;
 	}
 
-	// Token: 0x060050F3 RID: 20723 RVA: 0x001F121C File Offset: 0x001EF41C
+	// Token: 0x06005116 RID: 20758 RVA: 0x001F1D24 File Offset: 0x001EFF24
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool TryParseImage(string path, byte[] image, out List<byte[]> signBlobs, out int version)
 	{
@@ -194,7 +194,7 @@ public static class PlayerSignStore
 		return true;
 	}
 
-	// Token: 0x060050F4 RID: 20724 RVA: 0x001F137C File Offset: 0x001EF57C
+	// Token: 0x06005117 RID: 20759 RVA: 0x001F1E84 File Offset: 0x001F0084
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static void <GetStoredLibraryIds>g__AddMatching|14_0(string suffix, ref PlayerSignStore.<>c__DisplayClass14_0 A_1)
@@ -210,7 +210,7 @@ public static class PlayerSignStore
 		}
 	}
 
-	// Token: 0x060050F5 RID: 20725 RVA: 0x001F13EF File Offset: 0x001EF5EF
+	// Token: 0x06005118 RID: 20760 RVA: 0x001F1EF7 File Offset: 0x001F00F7
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static void <DeleteAll>g__DeleteIfPresent|15_0(string filePath)
@@ -221,29 +221,29 @@ public static class PlayerSignStore
 		}
 	}
 
-	// Token: 0x04003E6C RID: 15980
+	// Token: 0x04003E80 RID: 16000
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const uint kMagic = 1313297232U;
 
-	// Token: 0x04003E6D RID: 15981
+	// Token: 0x04003E81 RID: 16001
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string cLogTag = "[PlayerSignStore]";
 
-	// Token: 0x04003E6E RID: 15982
+	// Token: 0x04003E82 RID: 16002
 	public const int CurrentVersion = 3;
 
-	// Token: 0x04003E6F RID: 15983
+	// Token: 0x04003E83 RID: 16003
 	public const int MinReadableVersion = 3;
 
-	// Token: 0x04003E70 RID: 15984
+	// Token: 0x04003E84 RID: 16004
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string cStoreExt = ".signs";
 
-	// Token: 0x04003E71 RID: 15985
+	// Token: 0x04003E85 RID: 16005
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string cBackupExt = ".bak";
 
-	// Token: 0x04003E72 RID: 15986
+	// Token: 0x04003E86 RID: 16006
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string cLoadFailedExt = ".loadFailed";
 }

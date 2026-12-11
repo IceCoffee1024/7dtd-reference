@@ -4,16 +4,16 @@ using System.Net.Sockets;
 
 namespace Platform.LAN
 {
-	// Token: 0x02001D3A RID: 7482
+	// Token: 0x02001D4E RID: 7502
 	public class UdpClientSendHandler
 	{
-		// Token: 0x0600DDB4 RID: 56756 RVA: 0x004ECE6F File Offset: 0x004EB06F
+		// Token: 0x0600DE3C RID: 56892 RVA: 0x004F09B7 File Offset: 0x004EEBB7
 		public UdpClientSendHandler(UdpClient _udpClient)
 		{
 			this.udpClient = _udpClient;
 		}
 
-		// Token: 0x0600DDB5 RID: 56757 RVA: 0x004ECE80 File Offset: 0x004EB080
+		// Token: 0x0600DE3D RID: 56893 RVA: 0x004F09C8 File Offset: 0x004EEBC8
 		public bool BeginSend(byte[] _message, int _length, IPEndPoint _endPoint)
 		{
 			try
@@ -28,20 +28,20 @@ namespace Platform.LAN
 			}
 			catch (Exception ex2)
 			{
-				Log.Exception(ex2);
+				Log.Exception(ex2, "LAN send handler unable to start send", "LAN", new SdtdErrorCodes?(SdtdErrorCodes.NetworkingError));
 			}
 			this.isComplete = true;
 			return false;
 		}
 
-		// Token: 0x0600DDB6 RID: 56758 RVA: 0x004ECF04 File Offset: 0x004EB104
+		// Token: 0x0600DE3E RID: 56894 RVA: 0x004F0A60 File Offset: 0x004EEC60
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void CompleteSendAsync(IAsyncResult _result)
 		{
 			((UdpClientSendHandler)_result.AsyncState).CompleteSend(_result);
 		}
 
-		// Token: 0x0600DDB7 RID: 56759 RVA: 0x004ECF18 File Offset: 0x004EB118
+		// Token: 0x0600DE3F RID: 56895 RVA: 0x004F0A74 File Offset: 0x004EEC74
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void CompleteSend(IAsyncResult _result)
 		{
@@ -58,15 +58,15 @@ namespace Platform.LAN
 			}
 			catch (Exception ex2)
 			{
-				Log.Exception(ex2);
+				Log.Exception(ex2, "LAN send handler unable to complete send", "LAN", new SdtdErrorCodes?(SdtdErrorCodes.NetworkingError));
 			}
 			this.isComplete = true;
 		}
 
-		// Token: 0x0400A765 RID: 42853
+		// Token: 0x0400A7E1 RID: 42977
 		public readonly UdpClient udpClient;
 
-		// Token: 0x0400A766 RID: 42854
+		// Token: 0x0400A7E2 RID: 42978
 		public bool isComplete;
 	}
 }

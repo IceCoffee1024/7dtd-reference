@@ -4,12 +4,12 @@ using UnityEngine.Scripting;
 
 namespace Challenges
 {
-	// Token: 0x0200196F RID: 6511
+	// Token: 0x02001981 RID: 6529
 	[Preserve]
 	public class ChallengeObjectiveTwitch : BaseChallengeObjective
 	{
-		// Token: 0x17001979 RID: 6521
-		// (get) Token: 0x0600C8AA RID: 51370 RVA: 0x004962B2 File Offset: 0x004944B2
+		// Token: 0x1700198F RID: 6543
+		// (get) Token: 0x0600C91A RID: 51482 RVA: 0x0049958E File Offset: 0x0049778E
 		public override ChallengeObjectiveType ObjectiveType
 		{
 			get
@@ -18,8 +18,8 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x1700197A RID: 6522
-		// (get) Token: 0x0600C8AB RID: 51371 RVA: 0x004962B8 File Offset: 0x004944B8
+		// Token: 0x17001990 RID: 6544
+		// (get) Token: 0x0600C91B RID: 51483 RVA: 0x00499594 File Offset: 0x00497794
 		public override string DescriptionText
 		{
 			get
@@ -52,8 +52,8 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x1700197B RID: 6523
-		// (get) Token: 0x0600C8AC RID: 51372 RVA: 0x00496386 File Offset: 0x00494586
+		// Token: 0x17001991 RID: 6545
+		// (get) Token: 0x0600C91C RID: 51484 RVA: 0x00499662 File Offset: 0x00497862
 		public override ChallengeClass.UINavTypes NavType
 		{
 			get
@@ -66,19 +66,19 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C8AD RID: 51373 RVA: 0x00496394 File Offset: 0x00494594
+		// Token: 0x0600C91D RID: 51485 RVA: 0x00499670 File Offset: 0x00497870
 		public override void HandleAddHooks()
 		{
 			QuestEventManager.Current.TwitchEventReceive += this.Current_TwitchEventReceive;
 		}
 
-		// Token: 0x0600C8AE RID: 51374 RVA: 0x004963AC File Offset: 0x004945AC
+		// Token: 0x0600C91E RID: 51486 RVA: 0x00499688 File Offset: 0x00497888
 		public override void HandleRemoveHooks()
 		{
 			QuestEventManager.Current.TwitchEventReceive -= this.Current_TwitchEventReceive;
 		}
 
-		// Token: 0x0600C8AF RID: 51375 RVA: 0x004963C4 File Offset: 0x004945C4
+		// Token: 0x0600C91F RID: 51487 RVA: 0x004996A0 File Offset: 0x004978A0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Current_TwitchEventReceive(TwitchObjectiveTypes action, string param)
 		{
@@ -98,7 +98,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C8B0 RID: 51376 RVA: 0x00496438 File Offset: 0x00494638
+		// Token: 0x0600C920 RID: 51488 RVA: 0x00499714 File Offset: 0x00497914
 		public override void ParseElement(XElement e)
 		{
 			base.ParseElement(e);
@@ -112,7 +112,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C8B1 RID: 51377 RVA: 0x004964B1 File Offset: 0x004946B1
+		// Token: 0x0600C921 RID: 51489 RVA: 0x0049978D File Offset: 0x0049798D
 		public override BaseChallengeObjective Clone()
 		{
 			return new ChallengeObjectiveTwitch
@@ -122,10 +122,10 @@ namespace Challenges
 			};
 		}
 
-		// Token: 0x0400972F RID: 38703
+		// Token: 0x0400979A RID: 38810
 		public TwitchObjectiveTypes TwitchObjectiveType;
 
-		// Token: 0x04009730 RID: 38704
+		// Token: 0x0400979B RID: 38811
 		public string Param = "";
 	}
 }

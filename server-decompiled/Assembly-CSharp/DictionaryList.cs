@@ -1,29 +1,29 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x02001413 RID: 5139
+// Token: 0x02001418 RID: 5144
 public class DictionaryList<T, S>
 {
-	// Token: 0x0600A0BE RID: 41150 RVA: 0x003C8DF7 File Offset: 0x003C6FF7
+	// Token: 0x0600A0F7 RID: 41207 RVA: 0x003CB3EF File Offset: 0x003C95EF
 	public DictionaryList()
 	{
 		this.dict = new Dictionary<T, S>();
 	}
 
-	// Token: 0x0600A0BF RID: 41151 RVA: 0x003C8E15 File Offset: 0x003C7015
+	// Token: 0x0600A0F8 RID: 41208 RVA: 0x003CB40D File Offset: 0x003C960D
 	public DictionaryList(IEqualityComparer<T> _comparer)
 	{
 		this.dict = new Dictionary<T, S>(_comparer);
 	}
 
-	// Token: 0x0600A0C0 RID: 41152 RVA: 0x003C8E34 File Offset: 0x003C7034
+	// Token: 0x0600A0F9 RID: 41209 RVA: 0x003CB42C File Offset: 0x003C962C
 	public void Add(T _key, S _value)
 	{
 		this.dict.Add(_key, _value);
 		this.list.Add(_value);
 	}
 
-	// Token: 0x0600A0C1 RID: 41153 RVA: 0x003C8E4F File Offset: 0x003C704F
+	// Token: 0x0600A0FA RID: 41210 RVA: 0x003CB447 File Offset: 0x003C9647
 	public void Set(T _key, S _value)
 	{
 		if (this.dict.ContainsKey(_key))
@@ -33,7 +33,7 @@ public class DictionaryList<T, S>
 		this.Add(_key, _value);
 	}
 
-	// Token: 0x0600A0C2 RID: 41154 RVA: 0x003C8E70 File Offset: 0x003C7070
+	// Token: 0x0600A0FB RID: 41211 RVA: 0x003CB468 File Offset: 0x003C9668
 	public bool Remove(T _key)
 	{
 		if (this.dict.ContainsKey(_key))
@@ -46,7 +46,7 @@ public class DictionaryList<T, S>
 		return false;
 	}
 
-	// Token: 0x0600A0C3 RID: 41155 RVA: 0x003C8EB8 File Offset: 0x003C70B8
+	// Token: 0x0600A0FC RID: 41212 RVA: 0x003CB4B0 File Offset: 0x003C96B0
 	public S Get(T _key)
 	{
 		S s;
@@ -57,15 +57,15 @@ public class DictionaryList<T, S>
 		return default(S);
 	}
 
-	// Token: 0x0600A0C4 RID: 41156 RVA: 0x003C8EE0 File Offset: 0x003C70E0
+	// Token: 0x0600A0FD RID: 41213 RVA: 0x003CB4D8 File Offset: 0x003C96D8
 	public void Clear()
 	{
 		this.list.Clear();
 		this.dict.Clear();
 	}
 
-	// Token: 0x1700132B RID: 4907
-	// (get) Token: 0x0600A0C5 RID: 41157 RVA: 0x003C8EF8 File Offset: 0x003C70F8
+	// Token: 0x17001331 RID: 4913
+	// (get) Token: 0x0600A0FE RID: 41214 RVA: 0x003CB4F0 File Offset: 0x003C96F0
 	public int Count
 	{
 		get
@@ -74,9 +74,9 @@ public class DictionaryList<T, S>
 		}
 	}
 
-	// Token: 0x040079A8 RID: 31144
+	// Token: 0x040079CC RID: 31180
 	public Dictionary<T, S> dict;
 
-	// Token: 0x040079A9 RID: 31145
+	// Token: 0x040079CD RID: 31181
 	public List<S> list = new List<S>();
 }

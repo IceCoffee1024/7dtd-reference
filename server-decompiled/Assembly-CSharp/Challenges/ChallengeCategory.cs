@@ -4,17 +4,17 @@ using System.Xml.Linq;
 
 namespace Challenges
 {
-	// Token: 0x0200194A RID: 6474
+	// Token: 0x0200195C RID: 6492
 	public class ChallengeCategory
 	{
-		// Token: 0x0600C737 RID: 50999 RVA: 0x00490793 File Offset: 0x0048E993
+		// Token: 0x0600C7A7 RID: 51111 RVA: 0x00493A6F File Offset: 0x00491C6F
 		public ChallengeCategory(string name)
 		{
 			this.Name = name;
 		}
 
-		// Token: 0x17001932 RID: 6450
-		// (get) Token: 0x0600C738 RID: 51000 RVA: 0x004907B8 File Offset: 0x0048E9B8
+		// Token: 0x17001948 RID: 6472
+		// (get) Token: 0x0600C7A8 RID: 51112 RVA: 0x00493A94 File Offset: 0x00491C94
 		public bool IsActive
 		{
 			get
@@ -27,7 +27,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C739 RID: 51001 RVA: 0x004907D0 File Offset: 0x0048E9D0
+		// Token: 0x0600C7A9 RID: 51113 RVA: 0x00493AAC File Offset: 0x00491CAC
 		public bool CanShow(EntityPlayer player)
 		{
 			if (this.showType == ChallengeCategory.ShowTypes.Twitch)
@@ -45,7 +45,7 @@ namespace Challenges
 			return ChallengeJournal.AllowChallenges;
 		}
 
-		// Token: 0x0600C73A RID: 51002 RVA: 0x00490824 File Offset: 0x0048EA24
+		// Token: 0x0600C7AA RID: 51114 RVA: 0x00493B00 File Offset: 0x00491D00
 		public void ParseElement(XElement e)
 		{
 			if (e.HasAttribute("title_key"))
@@ -78,39 +78,39 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x04009661 RID: 38497
+		// Token: 0x040096CC RID: 38604
 		public static Dictionary<string, ChallengeCategory> s_ChallengeCategories = new CaseInsensitiveStringDictionary<ChallengeCategory>();
 
-		// Token: 0x04009662 RID: 38498
+		// Token: 0x040096CD RID: 38605
 		public string Name;
 
-		// Token: 0x04009663 RID: 38499
+		// Token: 0x040096CE RID: 38606
 		public string Icon;
 
-		// Token: 0x04009664 RID: 38500
+		// Token: 0x040096CF RID: 38607
 		public string Title;
 
-		// Token: 0x04009665 RID: 38501
+		// Token: 0x040096D0 RID: 38608
 		public string DisplayKey = "";
 
-		// Token: 0x04009666 RID: 38502
+		// Token: 0x040096D1 RID: 38609
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ChallengeCategory.ShowTypes showType;
 
-		// Token: 0x04009667 RID: 38503
+		// Token: 0x040096D2 RID: 38610
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string showValue = "";
 
-		// Token: 0x0200194B RID: 6475
+		// Token: 0x0200195D RID: 6493
 		public enum ShowTypes
 		{
-			// Token: 0x04009669 RID: 38505
+			// Token: 0x040096D4 RID: 38612
 			Normal,
-			// Token: 0x0400966A RID: 38506
+			// Token: 0x040096D5 RID: 38613
 			CVar,
-			// Token: 0x0400966B RID: 38507
+			// Token: 0x040096D6 RID: 38614
 			Twitch,
-			// Token: 0x0400966C RID: 38508
+			// Token: 0x040096D7 RID: 38615
 			BiomeProgression
 		}
 	}

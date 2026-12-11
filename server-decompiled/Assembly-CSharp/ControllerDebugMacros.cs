@@ -6,16 +6,16 @@ using System.Text;
 using InControl;
 using UnityEngine;
 
-// Token: 0x020011BA RID: 4538
+// Token: 0x020011BD RID: 4541
 public class ControllerDebugMacros : MonoBehaviour
 {
-	// Token: 0x060090B8 RID: 37048 RVA: 0x00367A6F File Offset: 0x00365C6F
+	// Token: 0x060090E1 RID: 37089 RVA: 0x0036957F File Offset: 0x0036777F
 	public ControllerDebugMacros()
 	{
 		this.m_debugMacros = new SortedDictionary<string, Action<ControllerDebugMacros.DebugDirection>>();
 	}
 
-	// Token: 0x060090B9 RID: 37049 RVA: 0x00367A84 File Offset: 0x00365C84
+	// Token: 0x060090E2 RID: 37090 RVA: 0x00369594 File Offset: 0x00367794
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnEnable()
 	{
@@ -29,7 +29,7 @@ public class ControllerDebugMacros : MonoBehaviour
 		this.AddDebugMacro("Toggle Flying", new Action(this.MacroToggleFlying));
 	}
 
-	// Token: 0x060090BA RID: 37050 RVA: 0x00367B28 File Offset: 0x00365D28
+	// Token: 0x060090E3 RID: 37091 RVA: 0x00369638 File Offset: 0x00367838
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDisable()
 	{
@@ -39,7 +39,7 @@ public class ControllerDebugMacros : MonoBehaviour
 		this.RemoveDebugMacro("Toggle Flying");
 	}
 
-	// Token: 0x060090BB RID: 37051 RVA: 0x00367B5C File Offset: 0x00365D5C
+	// Token: 0x060090E4 RID: 37092 RVA: 0x0036966C File Offset: 0x0036786C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -142,7 +142,7 @@ public class ControllerDebugMacros : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060090BC RID: 37052 RVA: 0x00367D80 File Offset: 0x00365F80
+	// Token: 0x060090E5 RID: 37093 RVA: 0x00369890 File Offset: 0x00367A90
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BuildDebugMacroStatus(StringBuilder builder)
 	{
@@ -165,7 +165,7 @@ public class ControllerDebugMacros : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060090BD RID: 37053 RVA: 0x00367E10 File Offset: 0x00366010
+	// Token: 0x060090E6 RID: 37094 RVA: 0x00369920 File Offset: 0x00367B20
 	public void AddDebugMacro(string macroName, Action macro)
 	{
 		this.m_debugMacros[macroName] = delegate(ControllerDebugMacros.DebugDirection _)
@@ -174,33 +174,33 @@ public class ControllerDebugMacros : MonoBehaviour
 		};
 	}
 
-	// Token: 0x060090BE RID: 37054 RVA: 0x00367E42 File Offset: 0x00366042
+	// Token: 0x060090E7 RID: 37095 RVA: 0x00369952 File Offset: 0x00367B52
 	public void AddDebugMacro(string macroName, Action<ControllerDebugMacros.DebugDirection> macro)
 	{
 		this.m_debugMacros[macroName] = macro;
 	}
 
-	// Token: 0x060090BF RID: 37055 RVA: 0x00367E51 File Offset: 0x00366051
+	// Token: 0x060090E8 RID: 37096 RVA: 0x00369961 File Offset: 0x00367B61
 	public void RemoveDebugMacro(string macroName)
 	{
 		this.m_debugMacros.Remove(macroName);
 	}
 
-	// Token: 0x060090C0 RID: 37056 RVA: 0x00367E60 File Offset: 0x00366060
+	// Token: 0x060090E9 RID: 37097 RVA: 0x00369970 File Offset: 0x00367B70
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool HasPreviousMacroKeybind()
 	{
 		return ControllerDebugMacros.<HasPreviousMacroKeybind>g__HasKeyboardKeybind|14_0() || ControllerDebugMacros.<HasPreviousMacroKeybind>g__HasControllerKeybind|14_1();
 	}
 
-	// Token: 0x060090C1 RID: 37057 RVA: 0x00367E70 File Offset: 0x00366070
+	// Token: 0x060090EA RID: 37098 RVA: 0x00369980 File Offset: 0x00367B80
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool HasNextMacroKeybind()
 	{
 		return ControllerDebugMacros.<HasNextMacroKeybind>g__HasKeyboardKeybind|15_0() || ControllerDebugMacros.<HasNextMacroKeybind>g__HasControllerKeybind|15_1();
 	}
 
-	// Token: 0x060090C2 RID: 37058 RVA: 0x00367E80 File Offset: 0x00366080
+	// Token: 0x060090EB RID: 37099 RVA: 0x00369990 File Offset: 0x00367B90
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ControllerDebugMacros.DebugDirection? GetExecuteMacroKeybind()
 	{
@@ -212,7 +212,7 @@ public class ControllerDebugMacros : MonoBehaviour
 		return debugDirection;
 	}
 
-	// Token: 0x060090C3 RID: 37059 RVA: 0x00367EA4 File Offset: 0x003660A4
+	// Token: 0x060090EC RID: 37100 RVA: 0x003699B4 File Offset: 0x00367BB4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void MacroOpenConsole()
 	{
@@ -225,7 +225,7 @@ public class ControllerDebugMacros : MonoBehaviour
 		GUIWindowConsole.Open();
 	}
 
-	// Token: 0x060090C4 RID: 37060 RVA: 0x00012E78 File Offset: 0x00011078
+	// Token: 0x060090ED RID: 37101 RVA: 0x00012CAC File Offset: 0x00010EAC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static EntityPlayerLocal GetPrimaryPlayer()
 	{
@@ -237,7 +237,7 @@ public class ControllerDebugMacros : MonoBehaviour
 		return world.GetPrimaryPlayer();
 	}
 
-	// Token: 0x060090C5 RID: 37061 RVA: 0x00367ED4 File Offset: 0x003660D4
+	// Token: 0x060090EE RID: 37102 RVA: 0x003699E4 File Offset: 0x00367BE4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void MacroToggleGodMode()
 	{
@@ -255,12 +255,12 @@ public class ControllerDebugMacros : MonoBehaviour
 		else
 		{
 			isGodMode.Value = true;
-			primaryPlayer.Buffs.AddBuff("god", -1, true, false, -1f);
+			primaryPlayer.Buffs.AddBuff("god", -1, true, false, -1f, null);
 		}
 		primaryPlayer.bEntityAliveFlagsChanged = true;
 	}
 
-	// Token: 0x060090C6 RID: 37062 RVA: 0x00367F44 File Offset: 0x00366144
+	// Token: 0x060090EF RID: 37103 RVA: 0x00369A54 File Offset: 0x00367C54
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void MacroToggleFlying()
 	{
@@ -274,7 +274,7 @@ public class ControllerDebugMacros : MonoBehaviour
 		primaryPlayer.bEntityAliveFlagsChanged = true;
 	}
 
-	// Token: 0x060090C7 RID: 37063 RVA: 0x00367F7B File Offset: 0x0036617B
+	// Token: 0x060090F0 RID: 37104 RVA: 0x00369A8B File Offset: 0x00367C8B
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static bool <HasPreviousMacroKeybind>g__HasKeyboardKeybind|14_0()
@@ -282,7 +282,7 @@ public class ControllerDebugMacros : MonoBehaviour
 		return InputUtils.ControlKeyPressed && InputUtils.ShiftKeyPressed && InputUtils.AltKeyPressed && Input.GetKey(KeyCode.LeftArrow);
 	}
 
-	// Token: 0x060090C8 RID: 37064 RVA: 0x00367FA8 File Offset: 0x003661A8
+	// Token: 0x060090F1 RID: 37105 RVA: 0x00369AB8 File Offset: 0x00367CB8
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static bool <HasPreviousMacroKeybind>g__HasControllerKeybind|14_1()
@@ -290,7 +290,7 @@ public class ControllerDebugMacros : MonoBehaviour
 		return InputManager.Enabled && InputManager.ActiveDevice.LeftBumper.IsPressed && InputManager.ActiveDevice.RightBumper.IsPressed && InputManager.ActiveDevice.DPadLeft.IsPressed;
 	}
 
-	// Token: 0x060090C9 RID: 37065 RVA: 0x00367FF8 File Offset: 0x003661F8
+	// Token: 0x060090F2 RID: 37106 RVA: 0x00369B08 File Offset: 0x00367D08
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static bool <HasNextMacroKeybind>g__HasKeyboardKeybind|15_0()
@@ -298,7 +298,7 @@ public class ControllerDebugMacros : MonoBehaviour
 		return InputUtils.ControlKeyPressed && InputUtils.ShiftKeyPressed && InputUtils.AltKeyPressed && Input.GetKey(KeyCode.RightArrow);
 	}
 
-	// Token: 0x060090CA RID: 37066 RVA: 0x00368024 File Offset: 0x00366224
+	// Token: 0x060090F3 RID: 37107 RVA: 0x00369B34 File Offset: 0x00367D34
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static bool <HasNextMacroKeybind>g__HasControllerKeybind|15_1()
@@ -306,7 +306,7 @@ public class ControllerDebugMacros : MonoBehaviour
 		return InputManager.Enabled && InputManager.ActiveDevice.LeftBumper.IsPressed && InputManager.ActiveDevice.RightBumper.IsPressed && InputManager.ActiveDevice.DPadRight.IsPressed;
 	}
 
-	// Token: 0x060090CB RID: 37067 RVA: 0x00368074 File Offset: 0x00366274
+	// Token: 0x060090F4 RID: 37108 RVA: 0x00369B84 File Offset: 0x00367D84
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static ControllerDebugMacros.DebugDirection? <GetExecuteMacroKeybind>g__GetKeyboardKeybind|16_0()
@@ -338,7 +338,7 @@ public class ControllerDebugMacros : MonoBehaviour
 		return null;
 	}
 
-	// Token: 0x060090CC RID: 37068 RVA: 0x003680F8 File Offset: 0x003662F8
+	// Token: 0x060090F5 RID: 37109 RVA: 0x00369C08 File Offset: 0x00367E08
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static ControllerDebugMacros.DebugDirection? <GetExecuteMacroKeybind>g__GetControllerKeybind|16_1()
@@ -370,39 +370,39 @@ public class ControllerDebugMacros : MonoBehaviour
 		return null;
 	}
 
-	// Token: 0x04006B02 RID: 27394
+	// Token: 0x04006B18 RID: 27416
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly SortedDictionary<string, Action<ControllerDebugMacros.DebugDirection>> m_debugMacros;
 
-	// Token: 0x04006B03 RID: 27395
+	// Token: 0x04006B19 RID: 27417
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public string m_currentMacro;
 
-	// Token: 0x04006B04 RID: 27396
+	// Token: 0x04006B1A RID: 27418
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int m_lastIndex;
 
-	// Token: 0x04006B05 RID: 27397
+	// Token: 0x04006B1B RID: 27419
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool m_keybindPressed;
 
-	// Token: 0x04006B06 RID: 27398
+	// Token: 0x04006B1C RID: 27420
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public ControllerDebugLabel m_debugLabel;
 
-	// Token: 0x020011BB RID: 4539
+	// Token: 0x020011BE RID: 4542
 	public enum DebugDirection
 	{
-		// Token: 0x04006B08 RID: 27400
+		// Token: 0x04006B1E RID: 27422
 		Up,
-		// Token: 0x04006B09 RID: 27401
+		// Token: 0x04006B1F RID: 27423
 		Down,
-		// Token: 0x04006B0A RID: 27402
+		// Token: 0x04006B20 RID: 27424
 		Neutral
 	}
 }

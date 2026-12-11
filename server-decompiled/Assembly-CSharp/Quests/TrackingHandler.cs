@@ -4,10 +4,10 @@ using UnityEngine;
 
 namespace Quests
 {
-	// Token: 0x020018FF RID: 6399
+	// Token: 0x02001911 RID: 6417
 	public class TrackingHandler
 	{
-		// Token: 0x0600C51A RID: 50458 RVA: 0x004884A4 File Offset: 0x004866A4
+		// Token: 0x0600C58A RID: 50570 RVA: 0x0048B788 File Offset: 0x00489988
 		public bool Update(float deltaTime)
 		{
 			if (this.LocalPlayer == null)
@@ -28,7 +28,7 @@ namespace Quests
 			return true;
 		}
 
-		// Token: 0x0600C51B RID: 50459 RVA: 0x0048853D File Offset: 0x0048673D
+		// Token: 0x0600C58B RID: 50571 RVA: 0x0048B821 File Offset: 0x00489A21
 		public void AddTrackingEntry(ObjectiveModifierTrackBlocks track)
 		{
 			if (!this.trackingEntries.Contains(track))
@@ -39,7 +39,7 @@ namespace Quests
 			QuestEventManager.Current.AddTrackerToBeUpdated(this);
 		}
 
-		// Token: 0x0600C51C RID: 50460 RVA: 0x0048856B File Offset: 0x0048676B
+		// Token: 0x0600C58C RID: 50572 RVA: 0x0048B84F File Offset: 0x00489A4F
 		public void RemoveTrackingEntry(ObjectiveModifierTrackBlocks track)
 		{
 			if (this.trackingEntries.Contains(track))
@@ -53,7 +53,7 @@ namespace Quests
 			}
 		}
 
-		// Token: 0x0600C51D RID: 50461 RVA: 0x004885A8 File Offset: 0x004867A8
+		// Token: 0x0600C58D RID: 50573 RVA: 0x0048B88C File Offset: 0x00489A8C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public void HandleTracking()
 		{
@@ -76,23 +76,23 @@ namespace Quests
 			}
 		}
 
-		// Token: 0x04009560 RID: 38240
+		// Token: 0x040095CB RID: 38347
 		public int QuestCode;
 
-		// Token: 0x04009561 RID: 38241
+		// Token: 0x040095CC RID: 38348
 		public EntityPlayerLocal LocalPlayer;
 
-		// Token: 0x04009562 RID: 38242
+		// Token: 0x040095CD RID: 38349
 		public List<ObjectiveModifierTrackBlocks> trackingEntries = new List<ObjectiveModifierTrackBlocks>();
 
-		// Token: 0x04009563 RID: 38243
+		// Token: 0x040095CE RID: 38350
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public Vector3 LastCheckedPosition = new Vector3(0f, 9999f, 0f);
 
-		// Token: 0x04009564 RID: 38244
+		// Token: 0x040095CF RID: 38351
 		public float RefreshDistance = 5f;
 
-		// Token: 0x04009565 RID: 38245
+		// Token: 0x040095D0 RID: 38352
 		public bool NeedsRefresh;
 	}
 }

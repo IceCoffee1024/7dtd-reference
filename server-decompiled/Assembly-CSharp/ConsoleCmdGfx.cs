@@ -9,12 +9,12 @@ using UnityEngine;
 using UnityEngine.Rendering.PostProcessing;
 using UnityEngine.Scripting;
 
-// Token: 0x02000225 RID: 549
+// Token: 0x02000224 RID: 548
 [Preserve]
 public class ConsoleCmdGfx : ConsoleCmdAbstract
 {
-	// Token: 0x1700018D RID: 397
-	// (get) Token: 0x06001082 RID: 4226 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x1700018C RID: 396
+	// (get) Token: 0x0600108C RID: 4236 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -23,8 +23,8 @@ public class ConsoleCmdGfx : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x1700018E RID: 398
-	// (get) Token: 0x06001083 RID: 4227 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x1700018D RID: 397
+	// (get) Token: 0x0600108D RID: 4237 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedInMainMenu
 	{
 		get
@@ -33,8 +33,8 @@ public class ConsoleCmdGfx : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x1700018F RID: 399
-	// (get) Token: 0x06001084 RID: 4228 RVA: 0x00061906 File Offset: 0x0005FB06
+	// Token: 0x1700018E RID: 398
+	// (get) Token: 0x0600108E RID: 4238 RVA: 0x000618E2 File Offset: 0x0005FAE2
 	public override int DefaultPermissionLevel
 	{
 		get
@@ -43,28 +43,28 @@ public class ConsoleCmdGfx : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001085 RID: 4229 RVA: 0x00067FF1 File Offset: 0x000661F1
+	// Token: 0x0600108F RID: 4239 RVA: 0x00067FCD File Offset: 0x000661CD
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "gfx" };
 	}
 
-	// Token: 0x06001086 RID: 4230 RVA: 0x00068001 File Offset: 0x00066201
+	// Token: 0x06001090 RID: 4240 RVA: 0x00067FDD File Offset: 0x000661DD
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Graphics commands";
 	}
 
-	// Token: 0x06001087 RID: 4231 RVA: 0x00068008 File Offset: 0x00066208
+	// Token: 0x06001091 RID: 4241 RVA: 0x00067FE4 File Offset: 0x000661E4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Graphics commands:\naf <value> - anisotropic filtering off, on or force on (0, 1, 2)\ndr <scale> <min> <max> - set dynamic res scale (0 auto, .1 to 1 force, -1 for off) and min/max FPS\ndt <value> - toggle distant terrain or set value (0 or 1)\ndti <value> - set distant terrain instancing (0 or 1)\ndtmaxlod <value> - set distant terrain max LOD (0 to 5)\ndtpix <value> - set distant terrain pixel error (1 to 200)\nkey name <value> - set shader keyword (0 or 1)\npp name <value> - set postprocessing name (enable, ambientOcclusion (ao), auto exposure (ae), bloom, colorGrading (cg), etc.) to value (0 or 1)\nres <width> <height> - set screen resolution\nresetrev - clear graphics preset revision\nskin <value> - set skin bone count (1, 2, 4, 5+ (all))\nst name <value> - set streaming name (budget (0 disables), discard, forceload, reduction) to value\ntex - show texture info\ntexbias <value> - set bias on all textures\ntexlimit <value> - set limit (0-x)\nviewdist <value> - Set view distance in chunks";
 	}
 
-	// Token: 0x06001088 RID: 4232 RVA: 0x00068010 File Offset: 0x00066210
+	// Token: 0x06001092 RID: 4242 RVA: 0x00067FEC File Offset: 0x000661EC
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count == 0)
@@ -642,7 +642,7 @@ public class ConsoleCmdGfx : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("Unknown command " + text);
 	}
 
-	// Token: 0x06001089 RID: 4233 RVA: 0x00068D75 File Offset: 0x00066F75
+	// Token: 0x06001093 RID: 4243 RVA: 0x00068D51 File Offset: 0x00066F51
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool FindDistantTerrain()
 	{
@@ -658,7 +658,7 @@ public class ConsoleCmdGfx : ConsoleCmdAbstract
 		return true;
 	}
 
-	// Token: 0x0600108A RID: 4234 RVA: 0x00068DB0 File Offset: 0x00066FB0
+	// Token: 0x06001094 RID: 4244 RVA: 0x00068D8C File Offset: 0x00066F8C
 	public void SetPostProcessing(string command, float value, float value2)
 	{
 		Camera main = Camera.main;
@@ -1040,7 +1040,7 @@ public class ConsoleCmdGfx : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x0600108B RID: 4235 RVA: 0x000693EC File Offset: 0x000675EC
+	// Token: 0x06001095 RID: 4245 RVA: 0x000693C8 File Offset: 0x000675C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LogTextureReport(string filename)
 	{
@@ -1132,17 +1132,17 @@ public class ConsoleCmdGfx : ConsoleCmdAbstract
 		}
 		catch (Exception ex)
 		{
-			Log.Exception(ex);
+			Log.Exception(ex, "Failed to write to file " + tempFileName, "CommandConsole", new SdtdErrorCodes?(SdtdErrorCodes.FileWriteError));
 		}
 	}
 
-	// Token: 0x04000CB5 RID: 3253
+	// Token: 0x04000CBA RID: 3258
 	public static float debugFloat;
 
-	// Token: 0x04000CB6 RID: 3254
+	// Token: 0x04000CBB RID: 3259
 	public static float debugFloat2;
 
-	// Token: 0x04000CB7 RID: 3255
+	// Token: 0x04000CBC RID: 3260
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static GameObject distantTerrainObj;
 }

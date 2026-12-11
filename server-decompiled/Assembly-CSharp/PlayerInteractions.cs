@@ -3,25 +3,25 @@ using System.Collections.Generic;
 using System.Linq;
 using Platform;
 
-// Token: 0x020012E4 RID: 4836
+// Token: 0x020012E9 RID: 4841
 public class PlayerInteractions
 {
-	// Token: 0x17001251 RID: 4689
-	// (get) Token: 0x060098CA RID: 39114 RVA: 0x0039B03F File Offset: 0x0039923F
+	// Token: 0x17001255 RID: 4693
+	// (get) Token: 0x060098FF RID: 39167 RVA: 0x0039D31F File Offset: 0x0039B51F
 	public static PlayerInteractions Instance { get; } = new PlayerInteractions();
 
 	// Token: 0x140000FD RID: 253
-	// (add) Token: 0x060098CB RID: 39115 RVA: 0x0039B048 File Offset: 0x00399248
-	// (remove) Token: 0x060098CC RID: 39116 RVA: 0x0039B080 File Offset: 0x00399280
+	// (add) Token: 0x06009900 RID: 39168 RVA: 0x0039D328 File Offset: 0x0039B528
+	// (remove) Token: 0x06009901 RID: 39169 RVA: 0x0039D360 File Offset: 0x0039B560
 	public event PlayerIteractionEvent OnNewPlayerInteraction;
 
-	// Token: 0x060098CD RID: 39117 RVA: 0x0000640C File Offset: 0x0000460C
+	// Token: 0x06009902 RID: 39170 RVA: 0x0000640C File Offset: 0x0000460C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PlayerInteractions()
 	{
 	}
 
-	// Token: 0x060098CE RID: 39118 RVA: 0x0039B0B5 File Offset: 0x003992B5
+	// Token: 0x06009903 RID: 39171 RVA: 0x0039D395 File Offset: 0x0039B595
 	public void JoinedMultiplayerServer(PersistentPlayerList ppl)
 	{
 		Log.Out("[PlayerInteractions] JoinedMultplayerServer");
@@ -29,7 +29,7 @@ public class PlayerInteractions
 		this.SetPlayersList(ppl);
 	}
 
-	// Token: 0x060098CF RID: 39119 RVA: 0x0039B0D0 File Offset: 0x003992D0
+	// Token: 0x06009904 RID: 39172 RVA: 0x0039D3B0 File Offset: 0x0039B5B0
 	public void PlayerSpawnedInMultiplayerServer(PersistentPlayerList ppl, int spawningEntityId, RespawnType respawnReason)
 	{
 		this.SetPlayersList(ppl);
@@ -54,7 +54,7 @@ public class PlayerInteractions
 		onNewPlayerInteraction(this.CreateInteraction(playerDataFromEntityID, PlayerInteractionType.FirstSpawn));
 	}
 
-	// Token: 0x060098D0 RID: 39120 RVA: 0x0039B168 File Offset: 0x00399368
+	// Token: 0x06009905 RID: 39173 RVA: 0x0039D448 File Offset: 0x0039B648
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetPlayersList(PersistentPlayerList ppl)
 	{
@@ -70,7 +70,7 @@ public class PlayerInteractions
 		this.playerList.AddPlayerEventHandler(new PersistentPlayerData.PlayerEventHandler(this.OnPersistentPlayerEvent));
 	}
 
-	// Token: 0x060098D1 RID: 39121 RVA: 0x0039B1BC File Offset: 0x003993BC
+	// Token: 0x06009906 RID: 39174 RVA: 0x0039D49C File Offset: 0x0039B69C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnPersistentPlayerEvent(PersistentPlayerData ppData, PersistentPlayerData otherPlayer, EnumPersistentPlayerDataReason reason)
 	{
@@ -106,7 +106,7 @@ public class PlayerInteractions
 		onNewPlayerInteraction(playerInteraction);
 	}
 
-	// Token: 0x060098D2 RID: 39122 RVA: 0x0039B23F File Offset: 0x0039943F
+	// Token: 0x06009907 RID: 39175 RVA: 0x0039D51F File Offset: 0x0039B71F
 	public void Shutdown()
 	{
 		if (this.playerList != null)
@@ -118,7 +118,7 @@ public class PlayerInteractions
 		}
 	}
 
-	// Token: 0x060098D3 RID: 39123 RVA: 0x0039B280 File Offset: 0x00399480
+	// Token: 0x06009908 RID: 39176 RVA: 0x0039D560 File Offset: 0x0039B760
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RecordInteractionForActivePersistentPlayers(PersistentPlayerList ppl, PlayerInteractionType interactionType)
 	{
@@ -140,14 +140,14 @@ public class PlayerInteractions
 		}
 	}
 
-	// Token: 0x060098D4 RID: 39124 RVA: 0x0039B344 File Offset: 0x00399544
+	// Token: 0x06009909 RID: 39177 RVA: 0x0039D624 File Offset: 0x0039B824
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PlayerInteraction CreateInteraction(PersistentPlayerData ppd, PlayerInteractionType type)
 	{
 		return new PlayerInteraction(ppd.PlayerData, type);
 	}
 
-	// Token: 0x040072A7 RID: 29351
+	// Token: 0x040072C9 RID: 29385
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PersistentPlayerList playerList;
 }

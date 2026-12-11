@@ -8,11 +8,11 @@ using UnityEngine.Scripting;
 
 namespace DynamicMusic
 {
-	// Token: 0x02001AAA RID: 6826
+	// Token: 0x02001ABC RID: 6844
 	[Preserve]
 	public class BloodmoonLayerMixer : LayerMixer<BloodmoonConfiguration>
 	{
-		// Token: 0x0600CE8C RID: 52876 RVA: 0x004B07EC File Offset: 0x004AE9EC
+		// Token: 0x0600CEFC RID: 52988 RVA: 0x004B3B24 File Offset: 0x004B1D24
 		public BloodmoonLayerMixer()
 		{
 			BloodmoonLayerMixer.player = GameManager.Instance.World.GetPrimaryPlayer();
@@ -24,7 +24,7 @@ namespace DynamicMusic
 				});
 		}
 
-		// Token: 0x170019E0 RID: 6624
+		// Token: 0x170019F6 RID: 6646
 		public override float this[int _idx]
 		{
 			get
@@ -49,7 +49,7 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x0600CE8E RID: 52878 RVA: 0x004B09E0 File Offset: 0x004AEBE0
+		// Token: 0x0600CEFE RID: 52990 RVA: 0x004B3D18 File Offset: 0x004B1F18
 		public override IEnumerator Load()
 		{
 			yield return this.<>n__0();
@@ -71,18 +71,18 @@ namespace DynamicMusic
 			yield break;
 		}
 
-		// Token: 0x04009CC8 RID: 40136
+		// Token: 0x04009D33 RID: 40243
 		public static float ThreatLevel = 0.75f;
 
-		// Token: 0x04009CC9 RID: 40137
+		// Token: 0x04009D34 RID: 40244
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static EntityPlayerLocal player;
 
-		// Token: 0x04009CCA RID: 40138
+		// Token: 0x04009D35 RID: 40245
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const float cIncrement = 3.7792895E-06f;
 
-		// Token: 0x04009CCB RID: 40139
+		// Token: 0x04009D36 RID: 40246
 		[PublicizedFrom(EAccessModifier.Private)]
 		public EnumDictionary<LayerType, LayerParams> paramsFor;
 	}

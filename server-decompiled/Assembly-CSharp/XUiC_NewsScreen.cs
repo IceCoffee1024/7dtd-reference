@@ -2,11 +2,11 @@
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E3E RID: 3646
+// Token: 0x02000E40 RID: 3648
 [Preserve]
 public class XUiC_NewsScreen : XUiController
 {
-	// Token: 0x06006F52 RID: 28498 RVA: 0x002B4908 File Offset: 0x002B2B08
+	// Token: 0x06006F77 RID: 28535 RVA: 0x002B5EB4 File Offset: 0x002B40B4
 	public override void Init()
 	{
 		base.Init();
@@ -28,7 +28,7 @@ public class XUiC_NewsScreen : XUiController
 		}
 	}
 
-	// Token: 0x06006F53 RID: 28499 RVA: 0x002B4995 File Offset: 0x002B2B95
+	// Token: 0x06006F78 RID: 28536 RVA: 0x002B5F41 File Offset: 0x002B4141
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void inputStyleChanged(PlayerInputManager.InputStyle _oldStyle, PlayerInputManager.InputStyle _newStyle)
 	{
@@ -37,7 +37,7 @@ public class XUiC_NewsScreen : XUiController
 		this.UpdateContinueLabel(_newStyle);
 	}
 
-	// Token: 0x06006F54 RID: 28500 RVA: 0x002B49AC File Offset: 0x002B2BAC
+	// Token: 0x06006F79 RID: 28537 RVA: 0x002B5F58 File Offset: 0x002B4158
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateContinueLabel(PlayerInputManager.InputStyle _style)
 	{
@@ -58,7 +58,7 @@ public class XUiC_NewsScreen : XUiController
 		}
 	}
 
-	// Token: 0x06006F55 RID: 28501 RVA: 0x002B49F9 File Offset: 0x002B2BF9
+	// Token: 0x06006F7A RID: 28538 RVA: 0x002B5FA5 File Offset: 0x002B41A5
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnContinue_OnPress(XUiController _sender, int _mousebutton)
 	{
@@ -66,14 +66,14 @@ public class XUiC_NewsScreen : XUiController
 		XUiC_MainMenu.Open(this.xui);
 	}
 
-	// Token: 0x06006F56 RID: 28502 RVA: 0x002B4A22 File Offset: 0x002B2C22
+	// Token: 0x06006F7B RID: 28539 RVA: 0x002B5FCE File Offset: 0x002B41CE
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
 		this.UpdateInput();
 	}
 
-	// Token: 0x06006F57 RID: 28503 RVA: 0x002B4A34 File Offset: 0x002B2C34
+	// Token: 0x06006F7C RID: 28540 RVA: 0x002B5FE0 File Offset: 0x002B41E0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateInput()
 	{
@@ -84,24 +84,24 @@ public class XUiC_NewsScreen : XUiController
 		}
 	}
 
-	// Token: 0x06006F58 RID: 28504 RVA: 0x002B4A87 File Offset: 0x002B2C87
+	// Token: 0x06006F7D RID: 28541 RVA: 0x002B6033 File Offset: 0x002B4233
 	public static void Open(XUi _xuiInstance)
 	{
 		_xuiInstance.playerUI.windowManager.Open(XUiC_NewsScreen.ID, true, true);
 	}
 
-	// Token: 0x06006F59 RID: 28505 RVA: 0x002B4AA0 File Offset: 0x002B2CA0
+	// Token: 0x06006F7E RID: 28542 RVA: 0x002B604C File Offset: 0x002B424C
 	public override void OnClose()
 	{
 		base.OnClose();
 		XUiC_MessageBoxWindowGroup.Close(this.xui);
 	}
 
-	// Token: 0x040054AE RID: 21678
+	// Token: 0x040054C3 RID: 21699
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string ID = "";
 
-	// Token: 0x040054AF RID: 21679
+	// Token: 0x040054C4 RID: 21700
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label controllerContinueLabel;
 }

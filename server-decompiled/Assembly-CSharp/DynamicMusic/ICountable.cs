@@ -2,11 +2,11 @@
 
 namespace DynamicMusic
 {
-	// Token: 0x02001ACD RID: 6861
+	// Token: 0x02001ADF RID: 6879
 	public interface ICountable
 	{
-		// Token: 0x17001A06 RID: 6662
-		// (get) Token: 0x0600CF4C RID: 53068
+		// Token: 0x17001A1C RID: 6684
+		// (get) Token: 0x0600CFBC RID: 53180
 		int Count { get; }
 	}
 }

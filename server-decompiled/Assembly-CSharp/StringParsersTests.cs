@@ -3,80 +3,80 @@ using System.Globalization;
 using System.Text;
 using UnityEngine;
 
-// Token: 0x020014E9 RID: 5353
+// Token: 0x020014EE RID: 5358
 public class StringParsersTests
 {
-	// Token: 0x0600A785 RID: 42885 RVA: 0x003E6A2E File Offset: 0x003E4C2E
+	// Token: 0x0600A7BE RID: 42942 RVA: 0x003E91AA File Offset: 0x003E73AA
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool P8S(string _in, out sbyte _out)
 	{
 		return StringParsers.TryParseSInt8(_in, out _out);
 	}
 
-	// Token: 0x0600A786 RID: 42886 RVA: 0x003E6A37 File Offset: 0x003E4C37
+	// Token: 0x0600A7BF RID: 42943 RVA: 0x003E91B3 File Offset: 0x003E73B3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool P8Us(string _in, out byte _out)
 	{
 		return StringParsers.TryParseUInt8(_in, out _out);
 	}
 
-	// Token: 0x0600A787 RID: 42887 RVA: 0x003E6A40 File Offset: 0x003E4C40
+	// Token: 0x0600A7C0 RID: 42944 RVA: 0x003E91BC File Offset: 0x003E73BC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool P16S(string _in, out short _out)
 	{
 		return StringParsers.TryParseSInt16(_in, out _out);
 	}
 
-	// Token: 0x0600A788 RID: 42888 RVA: 0x003E6A49 File Offset: 0x003E4C49
+	// Token: 0x0600A7C1 RID: 42945 RVA: 0x003E91C5 File Offset: 0x003E73C5
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool P16Us(string _in, out ushort _out)
 	{
 		return StringParsers.TryParseUInt16(_in, out _out);
 	}
 
-	// Token: 0x0600A789 RID: 42889 RVA: 0x003E6A52 File Offset: 0x003E4C52
+	// Token: 0x0600A7C2 RID: 42946 RVA: 0x003E91CE File Offset: 0x003E73CE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool P32S(string _in, out int _out)
 	{
 		return StringParsers.TryParseSInt32(_in, out _out);
 	}
 
-	// Token: 0x0600A78A RID: 42890 RVA: 0x003E6A5B File Offset: 0x003E4C5B
+	// Token: 0x0600A7C3 RID: 42947 RVA: 0x003E91D7 File Offset: 0x003E73D7
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool P32Us(string _in, out uint _out)
 	{
 		return StringParsers.TryParseUInt32(_in, out _out);
 	}
 
-	// Token: 0x0600A78B RID: 42891 RVA: 0x003E6A64 File Offset: 0x003E4C64
+	// Token: 0x0600A7C4 RID: 42948 RVA: 0x003E91E0 File Offset: 0x003E73E0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool P64S(string _in, out long _out)
 	{
 		return StringParsers.TryParseSInt64(_in, out _out);
 	}
 
-	// Token: 0x0600A78C RID: 42892 RVA: 0x003E6A6D File Offset: 0x003E4C6D
+	// Token: 0x0600A7C5 RID: 42949 RVA: 0x003E91E9 File Offset: 0x003E73E9
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool P64Us(string _in, out ulong _out)
 	{
 		return StringParsers.TryParseUInt64(_in, out _out);
 	}
 
-	// Token: 0x0600A78D RID: 42893 RVA: 0x003E6A76 File Offset: 0x003E4C76
+	// Token: 0x0600A7C6 RID: 42950 RVA: 0x003E91F2 File Offset: 0x003E73F2
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool PB(string _in, out bool _out)
 	{
 		return StringParsers.TryParseBool(_in, out _out);
 	}
 
-	// Token: 0x0600A78E RID: 42894 RVA: 0x003E6A7F File Offset: 0x003E4C7F
+	// Token: 0x0600A7C7 RID: 42951 RVA: 0x003E91FB File Offset: 0x003E73FB
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Vector3i PV3i(string _in)
 	{
 		return StringParsers.ParseVector3i(_in, 0, -1, false);
 	}
 
-	// Token: 0x0600A78F RID: 42895 RVA: 0x003E6A8C File Offset: 0x003E4C8C
+	// Token: 0x0600A7C8 RID: 42952 RVA: 0x003E9208 File Offset: 0x003E7408
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Vector2 PV2old(string _s)
 	{
@@ -88,7 +88,7 @@ public class StringParsersTests
 		return new Vector2(float.Parse(array[0], NumberStyles.Any, CultureInfo.InvariantCulture), float.Parse(array[1], NumberStyles.Any, CultureInfo.InvariantCulture));
 	}
 
-	// Token: 0x0600A790 RID: 42896 RVA: 0x003E6AD8 File Offset: 0x003E4CD8
+	// Token: 0x0600A7C9 RID: 42953 RVA: 0x003E9254 File Offset: 0x003E7454
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Vector3 PV3old(string _s)
 	{
@@ -100,7 +100,7 @@ public class StringParsersTests
 		return new Vector3(float.Parse(array[0], NumberStyles.Any, CultureInfo.InvariantCulture), float.Parse(array[1], NumberStyles.Any, CultureInfo.InvariantCulture), float.Parse(array[2], NumberStyles.Any, CultureInfo.InvariantCulture));
 	}
 
-	// Token: 0x0600A791 RID: 42897 RVA: 0x003E6B38 File Offset: 0x003E4D38
+	// Token: 0x0600A7CA RID: 42954 RVA: 0x003E92B4 File Offset: 0x003E74B4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Vector2d PV2dOld(string _s)
 	{
@@ -112,7 +112,7 @@ public class StringParsersTests
 		return new Vector2d(double.Parse(array[0], NumberStyles.Any, CultureInfo.InvariantCulture), double.Parse(array[1], NumberStyles.Any, CultureInfo.InvariantCulture));
 	}
 
-	// Token: 0x0600A792 RID: 42898 RVA: 0x003E6B84 File Offset: 0x003E4D84
+	// Token: 0x0600A7CB RID: 42955 RVA: 0x003E9300 File Offset: 0x003E7500
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Vector3d PV3dOld(string _s)
 	{
@@ -124,7 +124,7 @@ public class StringParsersTests
 		return new Vector3d(double.Parse(array[0], NumberStyles.Any, CultureInfo.InvariantCulture), double.Parse(array[1], NumberStyles.Any, CultureInfo.InvariantCulture), double.Parse(array[2], NumberStyles.Any, CultureInfo.InvariantCulture));
 	}
 
-	// Token: 0x0600A793 RID: 42899 RVA: 0x003E6BE4 File Offset: 0x003E4DE4
+	// Token: 0x0600A7CC RID: 42956 RVA: 0x003E9360 File Offset: 0x003E7560
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Vector2i PV2iOld(string _s)
 	{
@@ -136,7 +136,7 @@ public class StringParsersTests
 		return new Vector2i(int.Parse(array[0]), int.Parse(array[1]));
 	}
 
-	// Token: 0x0600A794 RID: 42900 RVA: 0x003E6C1C File Offset: 0x003E4E1C
+	// Token: 0x0600A7CD RID: 42957 RVA: 0x003E9398 File Offset: 0x003E7598
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Vector3i PV3iOld(string _s)
 	{
@@ -148,21 +148,21 @@ public class StringParsersTests
 		return new Vector3i(int.Parse(array[0]), int.Parse(array[1]), int.Parse(array[2]));
 	}
 
-	// Token: 0x0600A795 RID: 42901 RVA: 0x003E6C5C File Offset: 0x003E4E5C
+	// Token: 0x0600A7CE RID: 42958 RVA: 0x003E93D8 File Offset: 0x003E75D8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static TEnum PEnumOld<TEnum>(string _s) where TEnum : struct, IConvertible
 	{
 		return (TEnum)((object)Enum.Parse(typeof(TEnum), _s));
 	}
 
-	// Token: 0x0600A796 RID: 42902 RVA: 0x003E6C73 File Offset: 0x003E4E73
+	// Token: 0x0600A7CF RID: 42959 RVA: 0x003E93EF File Offset: 0x003E75EF
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static TEnum PEnumNew<TEnum>(string _s) where TEnum : struct, IConvertible
 	{
 		return EnumUtils.Parse<TEnum>(_s, false);
 	}
 
-	// Token: 0x0600A797 RID: 42903 RVA: 0x003E6C7C File Offset: 0x003E4E7C
+	// Token: 0x0600A7D0 RID: 42960 RVA: 0x003E93F8 File Offset: 0x003E75F8
 	public static void RunTests()
 	{
 		int num = 10000;
@@ -300,30 +300,30 @@ public class StringParsersTests
 		SdFile.WriteAllText("E:\\parsing_enums.txt", stringBuilder4.ToString());
 	}
 
-	// Token: 0x020014EA RID: 5354
-	// (Invoke) Token: 0x0600A79A RID: 42906
+	// Token: 0x020014EF RID: 5359
+	// (Invoke) Token: 0x0600A7D3 RID: 42963
 	[PublicizedFrom(EAccessModifier.Private)]
 	public delegate T ParseFunc<T>(string _in);
 
-	// Token: 0x020014EB RID: 5355
-	// (Invoke) Token: 0x0600A79E RID: 42910
+	// Token: 0x020014F0 RID: 5360
+	// (Invoke) Token: 0x0600A7D7 RID: 42967
 	[PublicizedFrom(EAccessModifier.Private)]
 	public delegate bool TryParseFunc<T>(string _in, out T _out);
 
-	// Token: 0x020014EC RID: 5356
+	// Token: 0x020014F1 RID: 5361
 	[PublicizedFrom(EAccessModifier.Private)]
 	public abstract class TestClassBase<TOut> where TOut : struct
 	{
-		// Token: 0x0600A7A1 RID: 42913 RVA: 0x003E74F4 File Offset: 0x003E56F4
+		// Token: 0x0600A7DA RID: 42970 RVA: 0x003E9C70 File Offset: 0x003E7E70
 		public TestClassBase(string _testName)
 		{
 			this.testName = _testName;
 		}
 
-		// Token: 0x0600A7A2 RID: 42914
+		// Token: 0x0600A7DB RID: 42971
 		public abstract void RunTests(string[] _testValues, int _runCount);
 
-		// Token: 0x0600A7A3 RID: 42915 RVA: 0x003E7504 File Offset: 0x003E5704
+		// Token: 0x0600A7DC RID: 42972 RVA: 0x003E9C80 File Offset: 0x003E7E80
 		public StringBuilder GetResults()
 		{
 			int num = 0;
@@ -354,36 +354,36 @@ public class StringParsersTests
 			return stringBuilder;
 		}
 
-		// Token: 0x04007C80 RID: 31872
+		// Token: 0x04007CA4 RID: 31908
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public readonly string testName;
 
-		// Token: 0x04007C81 RID: 31873
+		// Token: 0x04007CA5 RID: 31909
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string[] inputValues;
 
-		// Token: 0x04007C82 RID: 31874
+		// Token: 0x04007CA6 RID: 31910
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool[] monoOk;
 
-		// Token: 0x04007C83 RID: 31875
+		// Token: 0x04007CA7 RID: 31911
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool[] customOk;
 
-		// Token: 0x04007C84 RID: 31876
+		// Token: 0x04007CA8 RID: 31912
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public TOut[] monoValue;
 
-		// Token: 0x04007C85 RID: 31877
+		// Token: 0x04007CA9 RID: 31913
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public TOut[] customValue;
 	}
 
-	// Token: 0x020014ED RID: 5357
+	// Token: 0x020014F2 RID: 5362
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class TestClassParse<TOut> : StringParsersTests.TestClassBase<TOut> where TOut : struct
 	{
-		// Token: 0x0600A7A4 RID: 42916 RVA: 0x003E7660 File Offset: 0x003E5860
+		// Token: 0x0600A7DD RID: 42973 RVA: 0x003E9DDC File Offset: 0x003E7FDC
 		public TestClassParse(string _testName, StringParsersTests.ParseFunc<TOut> _monoFunc, StringParsersTests.ParseFunc<TOut> _customFunc)
 			: base(_testName)
 		{
@@ -391,7 +391,7 @@ public class StringParsersTests
 			this.customFunc = _customFunc;
 		}
 
-		// Token: 0x0600A7A5 RID: 42917 RVA: 0x003E7678 File Offset: 0x003E5878
+		// Token: 0x0600A7DE RID: 42974 RVA: 0x003E9DF4 File Offset: 0x003E7FF4
 		public override void RunTests(string[] _testValues, int _runCount)
 		{
 			this.inputValues = _testValues;
@@ -435,20 +435,20 @@ public class StringParsersTests
 			}
 		}
 
-		// Token: 0x04007C86 RID: 31878
+		// Token: 0x04007CAA RID: 31914
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public readonly StringParsersTests.ParseFunc<TOut> monoFunc;
 
-		// Token: 0x04007C87 RID: 31879
+		// Token: 0x04007CAB RID: 31915
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public readonly StringParsersTests.ParseFunc<TOut> customFunc;
 	}
 
-	// Token: 0x020014EE RID: 5358
+	// Token: 0x020014F3 RID: 5363
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class TestClassTryParse<TOut> : StringParsersTests.TestClassBase<TOut> where TOut : struct
 	{
-		// Token: 0x0600A7A6 RID: 42918 RVA: 0x003E77B4 File Offset: 0x003E59B4
+		// Token: 0x0600A7DF RID: 42975 RVA: 0x003E9F30 File Offset: 0x003E8130
 		public TestClassTryParse(string _testName, StringParsersTests.TryParseFunc<TOut> _monoFunc, StringParsersTests.TryParseFunc<TOut> _customFunc)
 			: base(_testName)
 		{
@@ -456,7 +456,7 @@ public class StringParsersTests
 			this.customFunc = _customFunc;
 		}
 
-		// Token: 0x0600A7A7 RID: 42919 RVA: 0x003E77CC File Offset: 0x003E59CC
+		// Token: 0x0600A7E0 RID: 42976 RVA: 0x003E9F48 File Offset: 0x003E8148
 		public override void RunTests(string[] _testValues, int _runCount)
 		{
 			this.inputValues = _testValues;
@@ -481,11 +481,11 @@ public class StringParsersTests
 			}
 		}
 
-		// Token: 0x04007C88 RID: 31880
+		// Token: 0x04007CAC RID: 31916
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly StringParsersTests.TryParseFunc<TOut> monoFunc;
 
-		// Token: 0x04007C89 RID: 31881
+		// Token: 0x04007CAD RID: 31917
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly StringParsersTests.TryParseFunc<TOut> customFunc;
 	}

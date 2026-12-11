@@ -3,11 +3,11 @@ using Audio;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F9E RID: 3998
+// Token: 0x02000FA0 RID: 4000
 [Preserve]
 public class XUiC_LootWindowGroup : XUiController
 {
-	// Token: 0x06007D9F RID: 32159 RVA: 0x002FA17D File Offset: 0x002F837D
+	// Token: 0x06007DC5 RID: 32197 RVA: 0x002FB9E1 File Offset: 0x002F9BE1
 	public override void Init()
 	{
 		base.Init();
@@ -15,7 +15,7 @@ public class XUiC_LootWindowGroup : XUiController
 		this.nonPagingHeaderWindow = base.GetChildByType<XUiC_WindowNonPagingHeader>();
 	}
 
-	// Token: 0x06007DA0 RID: 32160 RVA: 0x002FA1A0 File Offset: 0x002F83A0
+	// Token: 0x06007DC6 RID: 32198 RVA: 0x002FBA04 File Offset: 0x002F9C04
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void openContainer(string _lootContainerName, TEFeatureStorage _te, bool _playOpenSound, bool _firstTimeTouched)
 	{
@@ -33,7 +33,7 @@ public class XUiC_LootWindowGroup : XUiController
 		this.xui.RecenterWindowGroup(this.windowGroup, false);
 	}
 
-	// Token: 0x06007DA1 RID: 32161 RVA: 0x002FA248 File Offset: 0x002F8448
+	// Token: 0x06007DC7 RID: 32199 RVA: 0x002FBAAC File Offset: 0x002F9CAC
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -48,7 +48,7 @@ public class XUiC_LootWindowGroup : XUiController
 		LockManager.Instance.UnlockRequestLocal();
 	}
 
-	// Token: 0x06007DA2 RID: 32162 RVA: 0x002FA2CC File Offset: 0x002F84CC
+	// Token: 0x06007DC8 RID: 32200 RVA: 0x002FBB30 File Offset: 0x002F9D30
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void openTimerFinished(TimerEventData _data)
 	{
@@ -63,14 +63,14 @@ public class XUiC_LootWindowGroup : XUiController
 		this.openContainer(item, item2, false, item3);
 	}
 
-	// Token: 0x06007DA3 RID: 32163 RVA: 0x00046ABD File Offset: 0x00044CBD
+	// Token: 0x06007DC9 RID: 32201 RVA: 0x00046A55 File Offset: 0x00044C55
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void openTimerClosedManually(TimerEventData _data)
 	{
 		LockManager.Instance.UnlockRequestLocal();
 	}
 
-	// Token: 0x06007DA4 RID: 32164 RVA: 0x002FA34C File Offset: 0x002F854C
+	// Token: 0x06007DCA RID: 32202 RVA: 0x002FBBB0 File Offset: 0x002F9DB0
 	public void OpenLooting(string _lootContainerName, TEFeatureStorage _te, bool _firstTimeTouched)
 	{
 		if (EffectManager.GetValue(PassiveEffects.DisableLoot, null, 0f, this.xui.playerUI.entityPlayer, null, _te.blockValue.Block.Tags, true, true, true, true, true, 1, true, false) > 0f)
@@ -106,7 +106,7 @@ public class XUiC_LootWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06007DA5 RID: 32165 RVA: 0x002FA4F5 File Offset: 0x002F86F5
+	// Token: 0x06007DCB RID: 32203 RVA: 0x002FBD59 File Offset: 0x002F9F59
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static XUiC_LootWindowGroup GetInstance(XUi _xuiInstance = null)
 	{
@@ -117,7 +117,7 @@ public class XUiC_LootWindowGroup : XUiController
 		return (XUiC_LootWindowGroup)_xuiInstance.FindWindowGroupByName(XUiC_LootWindowGroup.ID);
 	}
 
-	// Token: 0x06007DA6 RID: 32166 RVA: 0x002FA516 File Offset: 0x002F8716
+	// Token: 0x06007DCC RID: 32204 RVA: 0x002FBD7A File Offset: 0x002F9F7A
 	public static Vector3i GetTeBlockPos(XUi _xuiInstance = null)
 	{
 		TEFeatureStorage tefeatureStorage = XUiC_LootWindowGroup.GetInstance(_xuiInstance).te;
@@ -128,7 +128,7 @@ public class XUiC_LootWindowGroup : XUiController
 		return tefeatureStorage.ToWorldPos();
 	}
 
-	// Token: 0x06007DA7 RID: 32167 RVA: 0x002FA534 File Offset: 0x002F8734
+	// Token: 0x06007DCD RID: 32205 RVA: 0x002FBD98 File Offset: 0x002F9F98
 	public static void CloseIfOpenAtPos(Vector3i _blockPos, XUi _xuiInstance = null)
 	{
 		GUIWindowManager windowManager = XUiC_LootWindowGroup.GetInstance(_xuiInstance).xui.playerUI.windowManager;
@@ -138,22 +138,22 @@ public class XUiC_LootWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x04005D22 RID: 23842
+	// Token: 0x04005D37 RID: 23863
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_LootWindow lootWindow;
 
-	// Token: 0x04005D23 RID: 23843
+	// Token: 0x04005D38 RID: 23864
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_WindowNonPagingHeader nonPagingHeaderWindow;
 
-	// Token: 0x04005D24 RID: 23844
+	// Token: 0x04005D39 RID: 23865
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TEFeatureStorage te;
 
-	// Token: 0x04005D25 RID: 23845
+	// Token: 0x04005D3A RID: 23866
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string lootingHeader;
 
-	// Token: 0x04005D26 RID: 23846
+	// Token: 0x04005D3B RID: 23867
 	public static string ID = "looting";
 }

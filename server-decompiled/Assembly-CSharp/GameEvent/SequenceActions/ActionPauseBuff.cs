@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019F0 RID: 6640
+	// Token: 0x02001A02 RID: 6658
 	[Preserve]
 	public class ActionPauseBuff : ActionBaseClientAction
 	{
-		// Token: 0x0600CB1E RID: 51998 RVA: 0x004A34A4 File Offset: 0x004A16A4
+		// Token: 0x0600CB8E RID: 52110 RVA: 0x004A67B4 File Offset: 0x004A49B4
 		public override bool CanPerform(Entity target)
 		{
 			if (!this.checkAlreadyExists)
@@ -18,7 +18,7 @@ namespace GameEvent.SequenceActions
 			return entityAlive == null || entityAlive.Buffs.HasBuffByTag(this.buffTags);
 		}
 
-		// Token: 0x0600CB1F RID: 51999 RVA: 0x004A34DC File Offset: 0x004A16DC
+		// Token: 0x0600CB8F RID: 52111 RVA: 0x004A67EC File Offset: 0x004A49EC
 		public override void OnClientPerform(Entity target)
 		{
 			EntityAlive entityAlive = target as EntityAlive;
@@ -35,7 +35,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CB20 RID: 52000 RVA: 0x004A3544 File Offset: 0x004A1744
+		// Token: 0x0600CB90 RID: 52112 RVA: 0x004A6854 File Offset: 0x004A4A54
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void OnServerPerform(Entity target)
 		{
@@ -53,7 +53,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CB21 RID: 52001 RVA: 0x004A35AC File Offset: 0x004A17AC
+		// Token: 0x0600CB91 RID: 52113 RVA: 0x004A68BC File Offset: 0x004A4ABC
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -67,7 +67,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseBool(ActionPauseBuff.PropCheckAlreadyExists, ref this.checkAlreadyExists);
 		}
 
-		// Token: 0x0600CB22 RID: 52002 RVA: 0x004A360E File Offset: 0x004A180E
+		// Token: 0x0600CB92 RID: 52114 RVA: 0x004A691E File Offset: 0x004A4B1E
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -80,27 +80,27 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x040099B5 RID: 39349
+		// Token: 0x04009A20 RID: 39456
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public FastTags<TagGroup.Global> buffTags = FastTags<TagGroup.Global>.none;
 
-		// Token: 0x040099B6 RID: 39350
+		// Token: 0x04009A21 RID: 39457
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool checkAlreadyExists = true;
 
-		// Token: 0x040099B7 RID: 39351
+		// Token: 0x04009A22 RID: 39458
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool pauseState = true;
 
-		// Token: 0x040099B8 RID: 39352
+		// Token: 0x04009A23 RID: 39459
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropBuffTags = "buff_tags";
 
-		// Token: 0x040099B9 RID: 39353
+		// Token: 0x04009A24 RID: 39460
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropPauseState = "state";
 
-		// Token: 0x040099BA RID: 39354
+		// Token: 0x04009A25 RID: 39461
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropCheckAlreadyExists = "check_already_exists";
 	}

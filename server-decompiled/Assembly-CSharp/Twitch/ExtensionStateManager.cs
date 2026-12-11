@@ -6,10 +6,10 @@ using UnityEngine.Networking;
 
 namespace Twitch
 {
-	// Token: 0x0200184B RID: 6219
+	// Token: 0x0200185B RID: 6235
 	public class ExtensionStateManager
 	{
-		// Token: 0x0600C040 RID: 49216 RVA: 0x0046B6D0 File Offset: 0x004698D0
+		// Token: 0x0600C0A6 RID: 49318 RVA: 0x0046E7E0 File Offset: 0x0046C9E0
 		public void Init()
 		{
 			this.userId = TwitchManager.Current.Authentication.userID;
@@ -20,7 +20,7 @@ namespace Twitch
 			this.epm = new ExtensionPubSubManager();
 		}
 
-		// Token: 0x0600C041 RID: 49217 RVA: 0x0046B740 File Offset: 0x00469940
+		// Token: 0x0600C0A7 RID: 49319 RVA: 0x0046E850 File Offset: 0x0046CA50
 		public void OnPartyChanged()
 		{
 			ExtensionConfigManager extensionConfigManager = this.ecm;
@@ -31,7 +31,7 @@ namespace Twitch
 			extensionConfigManager.OnPartyChanged();
 		}
 
-		// Token: 0x0600C042 RID: 49218 RVA: 0x0046B752 File Offset: 0x00469952
+		// Token: 0x0600C0A8 RID: 49320 RVA: 0x0046E862 File Offset: 0x0046CA62
 		public void PushUserBalance(ValueTuple<string, int> userBalance)
 		{
 			ExtensionPubSubManager extensionPubSubManager = this.epm;
@@ -42,7 +42,7 @@ namespace Twitch
 			extensionPubSubManager.PushUserBalance(userBalance);
 		}
 
-		// Token: 0x0600C043 RID: 49219 RVA: 0x0046B765 File Offset: 0x00469965
+		// Token: 0x0600C0A9 RID: 49321 RVA: 0x0046E875 File Offset: 0x0046CA75
 		public void PushViewerChatState(string id, bool hasChatted)
 		{
 			ExtensionPubSubManager extensionPubSubManager = this.epm;
@@ -53,13 +53,13 @@ namespace Twitch
 			extensionPubSubManager.PushViewerChatState(id, hasChatted);
 		}
 
-		// Token: 0x0600C044 RID: 49220 RVA: 0x0046B779 File Offset: 0x00469979
+		// Token: 0x0600C0AA RID: 49322 RVA: 0x0046E889 File Offset: 0x0046CA89
 		public bool CanUseBitCommands()
 		{
 			return this.ecm.CanUseBitCommands();
 		}
 
-		// Token: 0x0600C045 RID: 49221 RVA: 0x0046B788 File Offset: 0x00469988
+		// Token: 0x0600C0AB RID: 49323 RVA: 0x0046E898 File Offset: 0x0046CA98
 		public void Update()
 		{
 			if (DateTimeOffset.UtcNow.ToUnixTimeSeconds() > this.jwtRefreshTime && !this.gettingJWT)
@@ -74,13 +74,13 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C046 RID: 49222 RVA: 0x0046B825 File Offset: 0x00469A25
+		// Token: 0x0600C0AC RID: 49324 RVA: 0x0046E935 File Offset: 0x0046CB35
 		public void RetrieveJWT()
 		{
 			GameManager.Instance.StartCoroutine(this.GetJWT(TwitchManager.Current.Authentication.oauth.Substring(6)));
 		}
 
-		// Token: 0x0600C047 RID: 49223 RVA: 0x0046B84D File Offset: 0x00469A4D
+		// Token: 0x0600C0AD RID: 49325 RVA: 0x0046E95D File Offset: 0x0046CB5D
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator GetJWT(string token)
 		{
@@ -130,7 +130,7 @@ namespace Twitch
 			yield break;
 		}
 
-		// Token: 0x0600C048 RID: 49224 RVA: 0x0046B863 File Offset: 0x00469A63
+		// Token: 0x0600C0AE RID: 49326 RVA: 0x0046E973 File Offset: 0x0046CB73
 		public void Cleanup()
 		{
 			this.ecm.Cleanup();
@@ -138,31 +138,31 @@ namespace Twitch
 			this.epm = null;
 		}
 
-		// Token: 0x04008FF6 RID: 36854
+		// Token: 0x0400905A RID: 36954
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string userId;
 
-		// Token: 0x04008FF7 RID: 36855
+		// Token: 0x0400905B RID: 36955
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float lastUpdate = Time.realtimeSinceStartup;
 
-		// Token: 0x04008FF8 RID: 36856
+		// Token: 0x0400905C RID: 36956
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ExtensionConfigManager ecm;
 
-		// Token: 0x04008FF9 RID: 36857
+		// Token: 0x0400905D RID: 36957
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ExtensionPubSubManager epm;
 
-		// Token: 0x04008FFA RID: 36858
+		// Token: 0x0400905E RID: 36958
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string jwt = string.Empty;
 
-		// Token: 0x04008FFB RID: 36859
+		// Token: 0x0400905F RID: 36959
 		[PublicizedFrom(EAccessModifier.Private)]
 		public long jwtRefreshTime;
 
-		// Token: 0x04008FFC RID: 36860
+		// Token: 0x04009060 RID: 36960
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool gettingJWT;
 	}

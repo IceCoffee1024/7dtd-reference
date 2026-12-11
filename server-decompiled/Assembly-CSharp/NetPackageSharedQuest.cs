@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000856 RID: 2134
+// Token: 0x02000857 RID: 2135
 [Preserve]
 public class NetPackageSharedQuest : NetPackage
 {
-	// Token: 0x06003DF7 RID: 15863 RVA: 0x0018A263 File Offset: 0x00188463
+	// Token: 0x06003E16 RID: 15894 RVA: 0x0018AB0F File Offset: 0x00188D0F
 	public NetPackageSharedQuest Setup(string _questUniqueId, int _questCode, int _sharedByEntityID)
 	{
 		this.sharedQuestData.questUniqueId = _questUniqueId;
@@ -17,7 +17,7 @@ public class NetPackageSharedQuest : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003DF8 RID: 15864 RVA: 0x0018A298 File Offset: 0x00188498
+	// Token: 0x06003E17 RID: 15895 RVA: 0x0018AB44 File Offset: 0x00188D44
 	public NetPackageSharedQuest Setup(string _questUniqueId, int _questCode, int _sharedByEntityID, int _sharedWithEntityID, bool adding)
 	{
 		this.sharedQuestData.questUniqueId = _questUniqueId;
@@ -28,7 +28,7 @@ public class NetPackageSharedQuest : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003DF9 RID: 15865 RVA: 0x0018A2EC File Offset: 0x001884EC
+	// Token: 0x06003E18 RID: 15896 RVA: 0x0018AB98 File Offset: 0x00188D98
 	public NetPackageSharedQuest Setup(NetPackageSharedQuest.SharedQuestData sqd)
 	{
 		this.sharedQuestData.questUniqueId = sqd.questUniqueId;
@@ -45,20 +45,20 @@ public class NetPackageSharedQuest : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003DFA RID: 15866 RVA: 0x0018A3B0 File Offset: 0x001885B0
+	// Token: 0x06003E19 RID: 15897 RVA: 0x0018AC5C File Offset: 0x00188E5C
 	public override void read(PooledBinaryReader _br)
 	{
 		this.sharedQuestData.read(_br);
 	}
 
-	// Token: 0x06003DFB RID: 15867 RVA: 0x0018A3BE File Offset: 0x001885BE
+	// Token: 0x06003E1A RID: 15898 RVA: 0x0018AC6A File Offset: 0x00188E6A
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
 		this.sharedQuestData.write(_bw);
 	}
 
-	// Token: 0x06003DFC RID: 15868 RVA: 0x0018A3D4 File Offset: 0x001885D4
+	// Token: 0x06003E1B RID: 15899 RVA: 0x0018AC80 File Offset: 0x00188E80
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		int questCode = this.sharedQuestData.questCode;
@@ -203,19 +203,19 @@ public class NetPackageSharedQuest : NetPackage
 		}
 	}
 
-	// Token: 0x04003275 RID: 12917
+	// Token: 0x04003287 RID: 12935
 	[PublicizedFrom(EAccessModifier.Private)]
 	public NetPackageSharedQuest.SharedQuestData sharedQuestData = new NetPackageSharedQuest.SharedQuestData();
 
-	// Token: 0x02000857 RID: 2135
+	// Token: 0x02000858 RID: 2136
 	public class SharedQuestData
 	{
-		// Token: 0x06003DFE RID: 15870 RVA: 0x0018A8D5 File Offset: 0x00188AD5
+		// Token: 0x06003E1D RID: 15901 RVA: 0x0018B181 File Offset: 0x00189381
 		public SharedQuestData()
 		{
 		}
 
-		// Token: 0x06003DFF RID: 15871 RVA: 0x0018A8E4 File Offset: 0x00188AE4
+		// Token: 0x06003E1E RID: 15902 RVA: 0x0018B190 File Offset: 0x00189390
 		public SharedQuestData(string _questUniqueId, int _questCode, string _questID, string _poiName, Vector3 _position, Vector3 _size, Vector3 _returnPos, int _sharedByEntityID, int _sharedWithEntityID, int _questGiverID)
 		{
 			this.questUniqueId = _questUniqueId;
@@ -230,7 +230,7 @@ public class NetPackageSharedQuest : NetPackage
 			this.questGiverID = _questGiverID;
 		}
 
-		// Token: 0x06003E00 RID: 15872 RVA: 0x0018A94C File Offset: 0x00188B4C
+		// Token: 0x06003E1F RID: 15903 RVA: 0x0018B1F8 File Offset: 0x001893F8
 		public SharedQuestData(NetPackageSharedQuest.SharedQuestData other)
 		{
 			this.questUniqueId = other.questUniqueId;
@@ -245,7 +245,7 @@ public class NetPackageSharedQuest : NetPackage
 			this.questGiverID = other.questGiverID;
 		}
 
-		// Token: 0x06003E01 RID: 15873 RVA: 0x0018A9E0 File Offset: 0x00188BE0
+		// Token: 0x06003E20 RID: 15904 RVA: 0x0018B28C File Offset: 0x0018948C
 		public void read(PooledBinaryReader _br)
 		{
 			this.sharedByEntityID = _br.ReadInt32();
@@ -272,17 +272,17 @@ public class NetPackageSharedQuest : NetPackage
 			this.sharedWithEntityID = _br.ReadInt32();
 		}
 
-		// Token: 0x06003E02 RID: 15874 RVA: 0x0018AAA8 File Offset: 0x00188CA8
+		// Token: 0x06003E21 RID: 15905 RVA: 0x0018B354 File Offset: 0x00189554
 		public void write(PooledBinaryWriter _bw)
 		{
 			_bw.Write(this.sharedByEntityID);
 			_bw.Write((byte)this.questEvent);
-			_bw.Write(this.questUniqueId);
+			_bw.Write(this.questUniqueId ?? "");
 			if (this.questEvent == NetPackageSharedQuest.SharedQuestData.SharedQuestEvents.ShareQuest)
 			{
 				_bw.Write(this.questCode);
-				_bw.Write(this.questID);
-				_bw.Write(this.poiName);
+				_bw.Write(this.questID ?? "");
+				_bw.Write(this.poiName ?? "");
 				StreamUtils.Write(_bw, this.position);
 				StreamUtils.Write(_bw, this.size);
 				StreamUtils.Write(_bw, this.returnPos);
@@ -299,49 +299,49 @@ public class NetPackageSharedQuest : NetPackage
 			_bw.Write(this.sharedWithEntityID);
 		}
 
-		// Token: 0x04003276 RID: 12918
+		// Token: 0x04003288 RID: 12936
 		public string questID;
 
-		// Token: 0x04003277 RID: 12919
+		// Token: 0x04003289 RID: 12937
 		public string poiName;
 
-		// Token: 0x04003278 RID: 12920
+		// Token: 0x0400328A RID: 12938
 		public Vector3 position;
 
-		// Token: 0x04003279 RID: 12921
+		// Token: 0x0400328B RID: 12939
 		public Vector3 size;
 
-		// Token: 0x0400327A RID: 12922
+		// Token: 0x0400328C RID: 12940
 		public Vector3 returnPos;
 
-		// Token: 0x0400327B RID: 12923
+		// Token: 0x0400328D RID: 12941
 		public int sharedByEntityID;
 
-		// Token: 0x0400327C RID: 12924
+		// Token: 0x0400328E RID: 12942
 		public int sharedWithEntityID;
 
-		// Token: 0x0400327D RID: 12925
+		// Token: 0x0400328F RID: 12943
 		public int questGiverID;
 
-		// Token: 0x0400327E RID: 12926
+		// Token: 0x04003290 RID: 12944
 		public string questUniqueId;
 
-		// Token: 0x0400327F RID: 12927
+		// Token: 0x04003291 RID: 12945
 		public int questCode = -1;
 
-		// Token: 0x04003280 RID: 12928
+		// Token: 0x04003292 RID: 12946
 		public NetPackageSharedQuest.SharedQuestData.SharedQuestEvents questEvent;
 
-		// Token: 0x02000858 RID: 2136
+		// Token: 0x02000859 RID: 2137
 		public enum SharedQuestEvents
 		{
-			// Token: 0x04003282 RID: 12930
+			// Token: 0x04003294 RID: 12948
 			ShareQuest,
-			// Token: 0x04003283 RID: 12931
+			// Token: 0x04003295 RID: 12949
 			RemoveQuest,
-			// Token: 0x04003284 RID: 12932
+			// Token: 0x04003296 RID: 12950
 			AddSharedMember,
-			// Token: 0x04003285 RID: 12933
+			// Token: 0x04003297 RID: 12951
 			RemoveSharedMember
 		}
 	}

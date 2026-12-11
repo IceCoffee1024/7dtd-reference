@@ -2,14 +2,14 @@
 
 namespace SharpEXR
 {
-	// Token: 0x0200171A RID: 5914
+	// Token: 0x0200172A RID: 5930
 	public enum GammaEncoding
 	{
-		// Token: 0x040089F2 RID: 35314
+		// Token: 0x04008A54 RID: 35412
 		Linear,
-		// Token: 0x040089F3 RID: 35315
+		// Token: 0x04008A55 RID: 35413
 		Gamma,
-		// Token: 0x040089F4 RID: 35316
+		// Token: 0x04008A56 RID: 35414
 		sRGB
 	}
 }

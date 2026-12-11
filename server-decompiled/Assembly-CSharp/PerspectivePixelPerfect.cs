@@ -4,7 +4,7 @@ using UnityEngine;
 // Token: 0x02000055 RID: 85
 public class PerspectivePixelPerfect : MonoBehaviour
 {
-	// Token: 0x060001BC RID: 444 RVA: 0x00010518 File Offset: 0x0000E718
+	// Token: 0x060001BB RID: 443 RVA: 0x0001034C File Offset: 0x0000E54C
 	[ContextMenu("Execute")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()

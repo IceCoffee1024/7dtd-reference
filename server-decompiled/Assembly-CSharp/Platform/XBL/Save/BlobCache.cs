@@ -10,10 +10,10 @@ using Platform.XBL.Save.MasterFileTable.Latest;
 
 namespace Platform.XBL.Save
 {
-	// Token: 0x02001C9C RID: 7324
+	// Token: 0x02001CB0 RID: 7344
 	public class BlobCache
 	{
-		// Token: 0x0600D8D9 RID: 55513 RVA: 0x004DA05D File Offset: 0x004D825D
+		// Token: 0x0600D955 RID: 55637 RVA: 0x004DD879 File Offset: 0x004DBA79
 		[Conditional("DEBUG_SAVE_DATA_MANAGER")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void LogTrace(string text)
@@ -21,28 +21,28 @@ namespace Platform.XBL.Save
 			Log.Out("[XBL: BlobCache] " + text);
 		}
 
-		// Token: 0x0600D8DA RID: 55514 RVA: 0x004DA05D File Offset: 0x004D825D
+		// Token: 0x0600D956 RID: 55638 RVA: 0x004DD879 File Offset: 0x004DBA79
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void LogInfo(string text)
 		{
 			Log.Out("[XBL: BlobCache] " + text);
 		}
 
-		// Token: 0x0600D8DB RID: 55515 RVA: 0x004DA06F File Offset: 0x004D826F
+		// Token: 0x0600D957 RID: 55639 RVA: 0x004DD88B File Offset: 0x004DBA8B
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void LogWarning(string text)
 		{
 			Log.Warning("[XBL: BlobCache] " + text);
 		}
 
-		// Token: 0x0600D8DC RID: 55516 RVA: 0x004DA081 File Offset: 0x004D8281
+		// Token: 0x0600D958 RID: 55640 RVA: 0x004DD89D File Offset: 0x004DBA9D
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void LogError(string text)
 		{
 			Log.Error("[XBL: BlobCache] " + text);
 		}
 
-		// Token: 0x0600D8DD RID: 55517 RVA: 0x004DA094 File Offset: 0x004D8294
+		// Token: 0x0600D959 RID: 55641 RVA: 0x004DD8B0 File Offset: 0x004DBAB0
 		public BlobCache(string containerName, IEnumerable<BlobRef> expectedBlobRefs)
 		{
 			if (!LaunchPrefs.GameCoreBlobCache.Value)
@@ -120,7 +120,7 @@ namespace Platform.XBL.Save
 			BlobCache.LogInfo(string.Format("Cached validated in {0:F3} ms.", microStopwatch.Elapsed.TotalMilliseconds));
 		}
 
-		// Token: 0x0600D8DE RID: 55518 RVA: 0x004DA428 File Offset: 0x004D8628
+		// Token: 0x0600D95A RID: 55642 RVA: 0x004DDC44 File Offset: 0x004DBE44
 		public bool Contains(BlobRef requestedRef)
 		{
 			if (!LaunchPrefs.GameCoreBlobCache.Value)
@@ -139,7 +139,7 @@ namespace Platform.XBL.Save
 			return !(requestedRef != blobRef);
 		}
 
-		// Token: 0x0600D8DF RID: 55519 RVA: 0x004DA498 File Offset: 0x004D8698
+		// Token: 0x0600D95B RID: 55643 RVA: 0x004DDCB4 File Offset: 0x004DBEB4
 		public bool TryGet(BlobRef requestedRef, out RefCountedBuffer buffer)
 		{
 			if (!LaunchPrefs.GameCoreBlobCache.Value)
@@ -225,7 +225,7 @@ namespace Platform.XBL.Save
 			return flag2;
 		}
 
-		// Token: 0x0600D8E0 RID: 55520 RVA: 0x004DA6B8 File Offset: 0x004D88B8
+		// Token: 0x0600D95C RID: 55644 RVA: 0x004DDED4 File Offset: 0x004DC0D4
 		public BlobRef Set(ulong blobId, RefCountedBuffer buffer)
 		{
 			BlobRef blobRef = new BlobRef
@@ -274,7 +274,7 @@ namespace Platform.XBL.Save
 			return blobRef3;
 		}
 
-		// Token: 0x0600D8E1 RID: 55521 RVA: 0x004DA814 File Offset: 0x004D8A14
+		// Token: 0x0600D95D RID: 55645 RVA: 0x004DE030 File Offset: 0x004DC230
 		public void Invalidate(ulong blobId)
 		{
 			if (!LaunchPrefs.GameCoreBlobCache.Value)
@@ -303,7 +303,7 @@ namespace Platform.XBL.Save
 			}
 		}
 
-		// Token: 0x0600D8E2 RID: 55522 RVA: 0x004DA8C4 File Offset: 0x004D8AC4
+		// Token: 0x0600D95E RID: 55646 RVA: 0x004DE0E0 File Offset: 0x004DC2E0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public BlobCache.FileScope GetCachedPath(ulong blobId, out string filePath)
 		{
@@ -325,27 +325,27 @@ namespace Platform.XBL.Save
 			return fileScope2;
 		}
 
-		// Token: 0x0400A4F3 RID: 42227
+		// Token: 0x0400A566 RID: 42342
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly string m_root;
 
-		// Token: 0x0400A4F4 RID: 42228
+		// Token: 0x0400A567 RID: 42343
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly object m_blobRefsLock = new object();
 
-		// Token: 0x0400A4F5 RID: 42229
+		// Token: 0x0400A568 RID: 42344
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Dictionary<ulong, BlobRef> m_blobRefs;
 
-		// Token: 0x0400A4F6 RID: 42230
+		// Token: 0x0400A569 RID: 42345
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly ConcurrentDictionary<ulong, byte> m_inUse;
 
-		// Token: 0x02001C9D RID: 7325
+		// Token: 0x02001CB1 RID: 7345
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly struct FileScope : IDisposable
 		{
-			// Token: 0x0600D8E3 RID: 55523 RVA: 0x004DA920 File Offset: 0x004D8B20
+			// Token: 0x0600D95F RID: 55647 RVA: 0x004DE13C File Offset: 0x004DC33C
 			public FileScope(BlobCache parent, ulong blobId)
 			{
 				this.m_parent = parent;
@@ -356,7 +356,7 @@ namespace Platform.XBL.Save
 				}
 			}
 
-			// Token: 0x0600D8E4 RID: 55524 RVA: 0x004DA954 File Offset: 0x004D8B54
+			// Token: 0x0600D960 RID: 55648 RVA: 0x004DE170 File Offset: 0x004DC370
 			public void Dispose()
 			{
 				byte b;
@@ -366,11 +366,11 @@ namespace Platform.XBL.Save
 				}
 			}
 
-			// Token: 0x0400A4F7 RID: 42231
+			// Token: 0x0400A56A RID: 42346
 			[PublicizedFrom(EAccessModifier.Private)]
 			public readonly BlobCache m_parent;
 
-			// Token: 0x0400A4F8 RID: 42232
+			// Token: 0x0400A56B RID: 42347
 			[PublicizedFrom(EAccessModifier.Private)]
 			public readonly ulong m_blobId;
 		}

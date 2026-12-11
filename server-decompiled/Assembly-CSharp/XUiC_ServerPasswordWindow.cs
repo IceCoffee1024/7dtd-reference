@@ -1,13 +1,13 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E00 RID: 3584
+// Token: 0x02000E01 RID: 3585
 [Preserve]
 public class XUiC_ServerPasswordWindow : XUiController
 {
-	// Token: 0x17000C28 RID: 3112
-	// (get) Token: 0x06006D01 RID: 27905 RVA: 0x002AA8F9 File Offset: 0x002A8AF9
-	// (set) Token: 0x06006D02 RID: 27906 RVA: 0x002AA901 File Offset: 0x002A8B01
+	// Token: 0x17000C2A RID: 3114
+	// (get) Token: 0x06006D23 RID: 27939 RVA: 0x002ABE15 File Offset: 0x002AA015
+	// (set) Token: 0x06006D24 RID: 27940 RVA: 0x002ABE1D File Offset: 0x002AA01D
 	[XuiXmlBinding("isinvalidpassword")]
 	public bool IsInvalidPassword
 	{
@@ -22,7 +22,7 @@ public class XUiC_ServerPasswordWindow : XUiController
 		}
 	}
 
-	// Token: 0x06006D03 RID: 27907 RVA: 0x002AA911 File Offset: 0x002A8B11
+	// Token: 0x06006D25 RID: 27941 RVA: 0x002ABE2D File Offset: 0x002AA02D
 	[XuiBindEvent("OnSubmitHandler", "txtPassword")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TxtPassword_OnSubmitHandler(XUiController _sender, string _text)
@@ -30,7 +30,7 @@ public class XUiC_ServerPasswordWindow : XUiController
 		this.BtnSubmit_OnPressed(_sender, -1);
 	}
 
-	// Token: 0x06006D04 RID: 27908 RVA: 0x002AA91C File Offset: 0x002A8B1C
+	// Token: 0x06006D26 RID: 27942 RVA: 0x002ABE38 File Offset: 0x002AA038
 	[XuiBindEvent("OnPress", "btnSubmit")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnSubmit_OnPressed(XUiController _sender, int _mouseButton)
@@ -45,7 +45,7 @@ public class XUiC_ServerPasswordWindow : XUiController
 		action(text);
 	}
 
-	// Token: 0x06006D05 RID: 27909 RVA: 0x002AA962 File Offset: 0x002A8B62
+	// Token: 0x06006D27 RID: 27943 RVA: 0x002ABE7E File Offset: 0x002AA07E
 	[XuiBindEvent("OnPress", "btnCancel")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnCancel_OnPressed(XUiController _sender, int _mouseButton)
@@ -59,7 +59,7 @@ public class XUiC_ServerPasswordWindow : XUiController
 		action();
 	}
 
-	// Token: 0x06006D06 RID: 27910 RVA: 0x002AA990 File Offset: 0x002A8B90
+	// Token: 0x06006D28 RID: 27944 RVA: 0x002ABEAC File Offset: 0x002AA0AC
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -77,14 +77,14 @@ public class XUiC_ServerPasswordWindow : XUiController
 		}
 	}
 
-	// Token: 0x06006D07 RID: 27911 RVA: 0x002AAA0B File Offset: 0x002A8C0B
+	// Token: 0x06006D29 RID: 27945 RVA: 0x002ABF27 File Offset: 0x002AA127
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.txtPassword.SetSelected(true, true);
 	}
 
-	// Token: 0x06006D08 RID: 27912 RVA: 0x002AAA20 File Offset: 0x002A8C20
+	// Token: 0x06006D2A RID: 27946 RVA: 0x002ABF3C File Offset: 0x002AA13C
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -93,7 +93,7 @@ public class XUiC_ServerPasswordWindow : XUiController
 		this.txtPassword.Text = "";
 	}
 
-	// Token: 0x06006D09 RID: 27913 RVA: 0x002AAA48 File Offset: 0x002A8C48
+	// Token: 0x06006D2B RID: 27947 RVA: 0x002ABF64 File Offset: 0x002AA164
 	public static void OpenPasswordWindow(XUi _xuiInstance, bool _badPassword, string _currentPwd, bool _modal, Action<string> _onSubmitDelegate, Action _onCancelDelegate)
 	{
 		XUiC_ServerPasswordWindow childByType = _xuiInstance.GetChildByType<XUiC_ServerPasswordWindow>();
@@ -104,30 +104,30 @@ public class XUiC_ServerPasswordWindow : XUiController
 		_xuiInstance.playerUI.windowManager.Open(childByType.windowGroup, _modal, true);
 	}
 
-	// Token: 0x04005363 RID: 21347
+	// Token: 0x04005376 RID: 21366
 	[XuiBindComponent("txtPassword", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_TextInput txtPassword;
 
-	// Token: 0x04005364 RID: 21348
+	// Token: 0x04005377 RID: 21367
 	[XuiBindComponent("btnSubmit", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnSubmit;
 
-	// Token: 0x04005365 RID: 21349
+	// Token: 0x04005378 RID: 21368
 	[XuiBindComponent("btnCancel", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnCancel;
 
-	// Token: 0x04005366 RID: 21350
+	// Token: 0x04005379 RID: 21369
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Action<string> onSubmit;
 
-	// Token: 0x04005367 RID: 21351
+	// Token: 0x0400537A RID: 21370
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Action onCancel;
 
-	// Token: 0x04005368 RID: 21352
+	// Token: 0x0400537B RID: 21371
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isInvalidPassword;
 }

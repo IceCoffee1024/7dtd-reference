@@ -3,12 +3,12 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A25 RID: 6693
+	// Token: 0x02001A37 RID: 6711
 	[Preserve]
 	public class ActionSpawnEntitySpawner : ActionSpawnEntity
 	{
-		// Token: 0x17001998 RID: 6552
-		// (get) Token: 0x0600CC25 RID: 52261 RVA: 0x00020119 File Offset: 0x0001E319
+		// Token: 0x170019AE RID: 6574
+		// (get) Token: 0x0600CC95 RID: 52373 RVA: 0x0001FF61 File Offset: 0x0001E161
 		public override bool UseRepeating
 		{
 			[PublicizedFrom(EAccessModifier.Protected)]
@@ -18,7 +18,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CC26 RID: 52262 RVA: 0x004A81CF File Offset: 0x004A63CF
+		// Token: 0x0600CC96 RID: 52374 RVA: 0x004AB507 File Offset: 0x004A9707
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void OnInit()
 		{
@@ -26,7 +26,7 @@ namespace GameEvent.SequenceActions
 			base.OnInit();
 		}
 
-		// Token: 0x0600CC27 RID: 52263 RVA: 0x004A81F4 File Offset: 0x004A63F4
+		// Token: 0x0600CC97 RID: 52375 RVA: 0x004AB52C File Offset: 0x004A972C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void HandleExtraAction()
 		{
@@ -37,7 +37,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CC28 RID: 52264 RVA: 0x004A826C File Offset: 0x004A646C
+		// Token: 0x0600CC98 RID: 52376 RVA: 0x004AB5A4 File Offset: 0x004A97A4
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override bool HandleRepeat()
 		{
@@ -58,7 +58,7 @@ namespace GameEvent.SequenceActions
 			return false;
 		}
 
-		// Token: 0x0600CC29 RID: 52265 RVA: 0x004A82CC File Offset: 0x004A64CC
+		// Token: 0x0600CC99 RID: 52377 RVA: 0x004AB604 File Offset: 0x004A9804
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -66,7 +66,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseBool(ActionSpawnEntitySpawner.PropSpawnOnHit, ref this.spawnOnHit);
 		}
 
-		// Token: 0x0600CC2A RID: 52266 RVA: 0x004A82F8 File Offset: 0x004A64F8
+		// Token: 0x0600CC9A RID: 52378 RVA: 0x004AB630 File Offset: 0x004A9830
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -100,25 +100,25 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009AAC RID: 39596
+		// Token: 0x04009B17 RID: 39703
 		public int spawnerMin = 5;
 
-		// Token: 0x04009AAD RID: 39597
+		// Token: 0x04009B18 RID: 39704
 		public bool spawnOnHit = true;
 
-		// Token: 0x04009AAE RID: 39598
+		// Token: 0x04009B19 RID: 39705
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string internalGroupName = "_spawner";
 
-		// Token: 0x04009AAF RID: 39599
+		// Token: 0x04009B1A RID: 39706
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int newZombieNeeded;
 
-		// Token: 0x04009AB0 RID: 39600
+		// Token: 0x04009B1B RID: 39707
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropSpawnerMin = "spawner_min";
 
-		// Token: 0x04009AB1 RID: 39601
+		// Token: 0x04009B1C RID: 39708
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropSpawnOnHit = "spawn_on_hit";
 	}

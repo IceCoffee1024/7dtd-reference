@@ -3,17 +3,17 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceRequirements
 {
-	// Token: 0x020019A6 RID: 6566
+	// Token: 0x020019B8 RID: 6584
 	[Preserve]
 	public class RequirementVarString : BaseOperationRequirement
 	{
-		// Token: 0x0600C9E7 RID: 51687 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600CA57 RID: 51799 RVA: 0x000027FC File Offset: 0x000009FC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void OnInit()
 		{
 		}
 
-		// Token: 0x0600C9E8 RID: 51688 RVA: 0x0049A008 File Offset: 0x00498208
+		// Token: 0x0600CA58 RID: 51800 RVA: 0x0049D2E4 File Offset: 0x0049B4E4
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override object LeftSide(Entity target)
 		{
@@ -22,14 +22,14 @@ namespace GameEvent.SequenceRequirements
 			return empty;
 		}
 
-		// Token: 0x0600C9E9 RID: 51689 RVA: 0x0049A034 File Offset: 0x00498234
+		// Token: 0x0600CA59 RID: 51801 RVA: 0x0049D310 File Offset: 0x0049B510
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override object RightSide(Entity target)
 		{
 			return this.valueText;
 		}
 
-		// Token: 0x0600C9EA RID: 51690 RVA: 0x0049A03C File Offset: 0x0049823C
+		// Token: 0x0600CA5A RID: 51802 RVA: 0x0049D318 File Offset: 0x0049B518
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -37,7 +37,7 @@ namespace GameEvent.SequenceRequirements
 			properties.ParseString(RequirementVarString.PropValue, ref this.valueText);
 		}
 
-		// Token: 0x0600C9EB RID: 51691 RVA: 0x0049A067 File Offset: 0x00498267
+		// Token: 0x0600CA5B RID: 51803 RVA: 0x0049D343 File Offset: 0x0049B543
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseRequirement CloneChildSettings()
 		{
@@ -50,19 +50,19 @@ namespace GameEvent.SequenceRequirements
 			};
 		}
 
-		// Token: 0x040097D5 RID: 38869
+		// Token: 0x04009840 RID: 38976
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string varName;
 
-		// Token: 0x040097D6 RID: 38870
+		// Token: 0x04009841 RID: 38977
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string valueText;
 
-		// Token: 0x040097D7 RID: 38871
+		// Token: 0x04009842 RID: 38978
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropVarName = "var_name";
 
-		// Token: 0x040097D8 RID: 38872
+		// Token: 0x04009843 RID: 38979
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropValue = "value";
 	}

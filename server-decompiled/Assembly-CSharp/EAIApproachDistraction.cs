@@ -3,17 +3,17 @@ using GamePath;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000432 RID: 1074
+// Token: 0x02000431 RID: 1073
 [Preserve]
 public class EAIApproachDistraction : EAIBase
 {
-	// Token: 0x060020D5 RID: 8405 RVA: 0x000C6DF9 File Offset: 0x000C4FF9
+	// Token: 0x060020DF RID: 8415 RVA: 0x000C6EED File Offset: 0x000C50ED
 	public EAIApproachDistraction()
 	{
 		this.MutexBits = 3;
 	}
 
-	// Token: 0x060020D6 RID: 8406 RVA: 0x000C6E08 File Offset: 0x000C5008
+	// Token: 0x060020E0 RID: 8416 RVA: 0x000C6EFC File Offset: 0x000C50FC
 	public override bool CanExecute()
 	{
 		EntityItem pendingDistraction = this.theEntity.pendingDistraction;
@@ -37,7 +37,7 @@ public class EAIApproachDistraction : EAIBase
 		return true;
 	}
 
-	// Token: 0x060020D7 RID: 8407 RVA: 0x000C6EA4 File Offset: 0x000C50A4
+	// Token: 0x060020E1 RID: 8417 RVA: 0x000C6F98 File Offset: 0x000C5198
 	public override void Start()
 	{
 		this.theEntity.SetAttackTarget(null, 0);
@@ -48,7 +48,7 @@ public class EAIApproachDistraction : EAIBase
 		this.updatePath();
 	}
 
-	// Token: 0x060020D8 RID: 8408 RVA: 0x000C6EFC File Offset: 0x000C50FC
+	// Token: 0x060020E2 RID: 8418 RVA: 0x000C6FF0 File Offset: 0x000C51F0
 	public override bool Continue()
 	{
 		PathEntity path = this.theEntity.navigator.getPath();
@@ -60,7 +60,7 @@ public class EAIApproachDistraction : EAIBase
 		return !(distraction == null) && distraction.itemClass != null && (((this.theEntity.position - distraction.position).sqrMagnitude > 2.25f && (path == null || !path.isFinished())) || (distraction.itemClass.IsEatDistraction && distraction.IsDistractionActive));
 	}
 
-	// Token: 0x060020D9 RID: 8409 RVA: 0x000C6F90 File Offset: 0x000C5190
+	// Token: 0x060020E3 RID: 8419 RVA: 0x000C7084 File Offset: 0x000C5284
 	public override void Update()
 	{
 		EntityItem distraction = this.theEntity.distraction;
@@ -104,7 +104,7 @@ public class EAIApproachDistraction : EAIBase
 		}
 	}
 
-	// Token: 0x060020DA RID: 8410 RVA: 0x000C709C File Offset: 0x000C529C
+	// Token: 0x060020E4 RID: 8420 RVA: 0x000C7190 File Offset: 0x000C5390
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updatePath()
 	{
@@ -116,7 +116,7 @@ public class EAIApproachDistraction : EAIBase
 		this.theEntity.FindPath(this.theEntity.distraction.position, this.theEntity.GetMoveSpeedAggro(), true, this);
 	}
 
-	// Token: 0x060020DB RID: 8411 RVA: 0x000C70FC File Offset: 0x000C52FC
+	// Token: 0x060020E5 RID: 8421 RVA: 0x000C71F0 File Offset: 0x000C53F0
 	public override void Reset()
 	{
 		this.theEntity.moveHelper.Stop();
@@ -126,19 +126,19 @@ public class EAIApproachDistraction : EAIBase
 		this.manager.lookTime = 2f;
 	}
 
-	// Token: 0x04001694 RID: 5780
+	// Token: 0x04001697 RID: 5783
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cCloseDist = 1.5f;
 
-	// Token: 0x04001695 RID: 5781
+	// Token: 0x04001698 RID: 5784
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cLookTime = 2f;
 
-	// Token: 0x04001696 RID: 5782
+	// Token: 0x04001699 RID: 5785
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hadPath;
 
-	// Token: 0x04001697 RID: 5783
+	// Token: 0x0400169A RID: 5786
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int pathRecalculateTicks;
 }

@@ -3,16 +3,16 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000EE8 RID: 3816
+// Token: 0x02000EEA RID: 3818
 [Preserve]
 public class XUiC_CameraWindow : XUiController
 {
-	// Token: 0x17000E1B RID: 3611
-	// (get) Token: 0x060076D3 RID: 30419 RVA: 0x002CD88E File Offset: 0x002CBA8E
-	// (set) Token: 0x060076D4 RID: 30420 RVA: 0x002CD896 File Offset: 0x002CBA96
+	// Token: 0x17000E1D RID: 3613
+	// (get) Token: 0x060076F8 RID: 30456 RVA: 0x002CEEAA File Offset: 0x002CD0AA
+	// (set) Token: 0x060076F9 RID: 30457 RVA: 0x002CEEB2 File Offset: 0x002CD0B2
 	public XUiController Owner { get; set; }
 
-	// Token: 0x060076D5 RID: 30421 RVA: 0x002CD8A0 File Offset: 0x002CBAA0
+	// Token: 0x060076FA RID: 30458 RVA: 0x002CEEBC File Offset: 0x002CD0BC
 	public override void Init()
 	{
 		base.Init();
@@ -33,7 +33,7 @@ public class XUiC_CameraWindow : XUiController
 		}
 	}
 
-	// Token: 0x060076D6 RID: 30422 RVA: 0x002CD90C File Offset: 0x002CBB0C
+	// Token: 0x060076FB RID: 30459 RVA: 0x002CEF28 File Offset: 0x002CD128
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -85,7 +85,7 @@ public class XUiC_CameraWindow : XUiController
 		}, false));
 	}
 
-	// Token: 0x060076D7 RID: 30423 RVA: 0x002CD9FC File Offset: 0x002CBBFC
+	// Token: 0x060076FC RID: 30460 RVA: 0x002CF018 File Offset: 0x002CD218
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -138,7 +138,7 @@ public class XUiC_CameraWindow : XUiController
 		this.xui.playerUI.CursorController.Locked = false;
 	}
 
-	// Token: 0x060076D8 RID: 30424 RVA: 0x002CDBE8 File Offset: 0x002CBDE8
+	// Token: 0x060076FD RID: 30461 RVA: 0x002CF204 File Offset: 0x002CD404
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -210,7 +210,7 @@ public class XUiC_CameraWindow : XUiController
 		}
 	}
 
-	// Token: 0x060076D9 RID: 30425 RVA: 0x002CDF34 File Offset: 0x002CC134
+	// Token: 0x060076FE RID: 30462 RVA: 0x002CF550 File Offset: 0x002CD750
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CreateCamera()
 	{
@@ -233,7 +233,7 @@ public class XUiC_CameraWindow : XUiController
 		this.cameraView.Texture = this.sensorCamera.targetTexture;
 	}
 
-	// Token: 0x060076DA RID: 30426 RVA: 0x002CE03B File Offset: 0x002CC23B
+	// Token: 0x060076FF RID: 30463 RVA: 0x002CF657 File Offset: 0x002CD857
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DestroyCamera()
 	{
@@ -243,7 +243,7 @@ public class XUiC_CameraWindow : XUiController
 		}
 	}
 
-	// Token: 0x060076DB RID: 30427 RVA: 0x002CE05C File Offset: 0x002CC25C
+	// Token: 0x06007700 RID: 30464 RVA: 0x002CF678 File Offset: 0x002CD878
 	public void OnPreviewClicked(XUiController _sender, int _mouseButton)
 	{
 		if (this.TileEntity.IsPowered && !this.isBuried)
@@ -263,63 +263,63 @@ public class XUiC_CameraWindow : XUiController
 		GameManager.ShowTooltip(entityPlayer, text, string.Empty, "ui_denied", null, false, false, 0f);
 	}
 
-	// Token: 0x04005819 RID: 22553
+	// Token: 0x0400582E RID: 22574
 	public TileEntityPowered TileEntity;
 
-	// Token: 0x0400581A RID: 22554
+	// Token: 0x0400582F RID: 22575
 	public bool UseEdgeDetection = true;
 
-	// Token: 0x0400581B RID: 22555
+	// Token: 0x04005830 RID: 22576
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Texture cameraView;
 
-	// Token: 0x0400581C RID: 22556
+	// Token: 0x04005831 RID: 22577
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiView cameraDrag;
 
-	// Token: 0x0400581D RID: 22557
+	// Token: 0x04005832 RID: 22578
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiView cameraClick;
 
-	// Token: 0x0400581E RID: 22558
+	// Token: 0x04005833 RID: 22579
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IPowerSystemCamera cameraController;
 
-	// Token: 0x0400581F RID: 22559
+	// Token: 0x04005834 RID: 22580
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Transform cameraParentTransform;
 
-	// Token: 0x04005820 RID: 22560
+	// Token: 0x04005835 RID: 22581
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Camera sensorCamera;
 
-	// Token: 0x04005821 RID: 22561
+	// Token: 0x04005836 RID: 22582
 	[PublicizedFrom(EAccessModifier.Private)]
 	public RenderTexture myRenderTexture;
 
-	// Token: 0x04005822 RID: 22562
+	// Token: 0x04005837 RID: 22583
 	public static bool hackyIsOpeningMaximizedWindow;
 
-	// Token: 0x04005823 RID: 22563
+	// Token: 0x04005838 RID: 22584
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool firstPass = true;
 
-	// Token: 0x04005824 RID: 22564
+	// Token: 0x04005839 RID: 22585
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float nextModifiedTime;
 
-	// Token: 0x04005825 RID: 22565
+	// Token: 0x0400583A RID: 22586
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isBuried;
 
-	// Token: 0x04005826 RID: 22566
+	// Token: 0x0400583B RID: 22587
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool maximizedWindow;
 
-	// Token: 0x04005827 RID: 22567
+	// Token: 0x0400583C RID: 22588
 	public static string lastWindowGroup;
 
-	// Token: 0x04005828 RID: 22568
+	// Token: 0x0400583D RID: 22589
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isDraggingCamera;
 }

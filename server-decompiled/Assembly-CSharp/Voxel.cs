@@ -1,28 +1,28 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02000BFA RID: 3066
+// Token: 0x02000BFB RID: 3067
 public class Voxel
 {
-	// Token: 0x06005BA1 RID: 23457 RVA: 0x00237F17 File Offset: 0x00236117
+	// Token: 0x06005BC1 RID: 23489 RVA: 0x0023920B File Offset: 0x0023740B
 	public static bool Raycast(World _worldData, Ray ray, float distance, int _hitmask, float _sphereSize)
 	{
 		return Voxel.Raycast(_worldData, ray, distance, -538488845, _hitmask, _sphereSize);
 	}
 
-	// Token: 0x06005BA2 RID: 23458 RVA: 0x00237F29 File Offset: 0x00236129
+	// Token: 0x06005BC2 RID: 23490 RVA: 0x0023921D File Offset: 0x0023741D
 	public static bool Raycast(World _worldData, Ray ray, float distance, bool bHitTransparentBlocks, bool bHitNotCollidableBlocks)
 	{
 		return Voxel.Raycast(_worldData, ray, distance, -538488845, 66 | (bHitTransparentBlocks ? 1 : 0) | (bHitNotCollidableBlocks ? 4 : 0), 0f);
 	}
 
-	// Token: 0x06005BA3 RID: 23459 RVA: 0x00237F50 File Offset: 0x00236150
+	// Token: 0x06005BC3 RID: 23491 RVA: 0x00239244 File Offset: 0x00237444
 	public static bool Raycast(World _world, Ray ray, float distance, int _layerMask, int _hitMask, float _sphereRadius)
 	{
 		return Voxel.raycastNew(_world, ray, distance, _layerMask, _hitMask, _sphereRadius);
 	}
 
-	// Token: 0x06005BA4 RID: 23460 RVA: 0x00237F60 File Offset: 0x00236160
+	// Token: 0x06005BC4 RID: 23492 RVA: 0x00239254 File Offset: 0x00237454
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void terrainMeshHit(World _world, Vector3 dirNormalized, string phsxTag, Vector3 phsxHitpPoint, HitInfoDetails.VoxelData lastHitData, int _layerMask, int _hitMask)
 	{
@@ -123,7 +123,7 @@ public class Voxel
 		}
 	}
 
-	// Token: 0x06005BA5 RID: 23461 RVA: 0x00238684 File Offset: 0x00236884
+	// Token: 0x06005BC5 RID: 23493 RVA: 0x00239978 File Offset: 0x00237B78
 	public static Vector3i GoBackOnVoxels(ChunkCluster cc, Ray newRay, out BlockValue bv)
 	{
 		bv = BlockValue.Air;
@@ -140,7 +140,7 @@ public class Voxel
 		return vector3i;
 	}
 
-	// Token: 0x06005BA6 RID: 23462 RVA: 0x0023870C File Offset: 0x0023690C
+	// Token: 0x06005BC6 RID: 23494 RVA: 0x00239A00 File Offset: 0x00237C00
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool raycastNew(World _world, Ray ray, float distance, int _layerMask, int _hitMask, float _sphereRadius)
 	{
@@ -267,7 +267,7 @@ public class Voxel
 		return false;
 	}
 
-	// Token: 0x06005BA7 RID: 23463 RVA: 0x00238E4C File Offset: 0x0023704C
+	// Token: 0x06005BC7 RID: 23495 RVA: 0x0023A140 File Offset: 0x00238340
 	public static Vector3i OneVoxelStep(Vector3i _voxelPos, Vector3 _origin, Vector3 _direction, out Vector3 hitPos, out BlockFace blockFace)
 	{
 		int num = _voxelPos.x;
@@ -310,7 +310,7 @@ public class Voxel
 		return new Vector3i(num, num2, num3);
 	}
 
-	// Token: 0x06005BA8 RID: 23464 RVA: 0x002390F0 File Offset: 0x002372F0
+	// Token: 0x06005BC8 RID: 23496 RVA: 0x0023A3E4 File Offset: 0x002385E4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int calcBestNormalToRaycastHit(ChunkCluster _cc)
 	{
@@ -328,7 +328,7 @@ public class Voxel
 		return num2;
 	}
 
-	// Token: 0x06005BA9 RID: 23465 RVA: 0x0023914C File Offset: 0x0023734C
+	// Token: 0x06005BC9 RID: 23497 RVA: 0x0023A440 File Offset: 0x00238640
 	public static bool RaycastOnVoxels(World _world, Ray ray, float distance, int _layerMask, int _hitMask, float _sphereSize)
 	{
 		bool flag = _sphereSize > 0f;
@@ -414,7 +414,7 @@ public class Voxel
 		return false;
 	}
 
-	// Token: 0x06005BAA RID: 23466 RVA: 0x00239578 File Offset: 0x00237778
+	// Token: 0x06005BCA RID: 23498 RVA: 0x0023A86C File Offset: 0x00238A6C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool GetNextBlockHit(World _worldData, Ray ray, float _distance, int _hitMask, bool bCastSphere)
 	{
@@ -519,7 +519,7 @@ public class Voxel
 		return false;
 	}
 
-	// Token: 0x06005BAB RID: 23467 RVA: 0x00239BEC File Offset: 0x00237DEC
+	// Token: 0x06005BCB RID: 23499 RVA: 0x0023AEE0 File Offset: 0x002390E0
 	public static void GetCellsOnRay(Ray ray, Voxel.DeletageNextBlockHit _delegateCallback)
 	{
 		Vector3i vector3i = new Vector3i(Utils.Fastfloor(ray.origin.x), Utils.Fastfloor(ray.origin.y), Utils.Fastfloor(ray.origin.z));
@@ -557,7 +557,7 @@ public class Voxel
 		}
 	}
 
-	// Token: 0x06005BAC RID: 23468 RVA: 0x00239EBC File Offset: 0x002380BC
+	// Token: 0x06005BCC RID: 23500 RVA: 0x0023B1B0 File Offset: 0x002393B0
 	public static bool BlockHit(WorldRayHitInfo hitInfo, Vector3i blockPos)
 	{
 		HitInfoDetails.VoxelData from = HitInfoDetails.VoxelData.GetFrom(GameManager.Instance.World, blockPos);
@@ -575,7 +575,7 @@ public class Voxel
 		return true;
 	}
 
-	// Token: 0x06005BAD RID: 23469 RVA: 0x00239F34 File Offset: 0x00238134
+	// Token: 0x06005BCD RID: 23501 RVA: 0x0023B228 File Offset: 0x00239428
 	public static int ToHitMask(string _maskNames)
 	{
 		int num = 0;
@@ -654,49 +654,49 @@ public class Voxel
 		return num;
 	}
 
-	// Token: 0x0400478B RID: 18315
+	// Token: 0x0400479C RID: 18332
 	public const int HM_All = 4095;
 
-	// Token: 0x0400478C RID: 18316
+	// Token: 0x0400479D RID: 18333
 	public const int HM_None = 0;
 
-	// Token: 0x0400478D RID: 18317
+	// Token: 0x0400479E RID: 18334
 	public const int HM_Transparent = 1;
 
-	// Token: 0x0400478E RID: 18318
+	// Token: 0x0400479F RID: 18335
 	public const int HM_LiquidOnly = 2;
 
-	// Token: 0x0400478F RID: 18319
+	// Token: 0x040047A0 RID: 18336
 	public const int HM_Moveable = 4;
 
-	// Token: 0x04004790 RID: 18320
+	// Token: 0x040047A1 RID: 18337
 	public const int HM_Bullet = 8;
 
-	// Token: 0x04004791 RID: 18321
+	// Token: 0x040047A2 RID: 18338
 	public const int HM_Rocket = 16;
 
-	// Token: 0x04004792 RID: 18322
+	// Token: 0x040047A3 RID: 18339
 	public const int HM_Arrows = 32;
 
-	// Token: 0x04004793 RID: 18323
+	// Token: 0x040047A4 RID: 18340
 	public const int HM_NotMoveable = 64;
 
-	// Token: 0x04004794 RID: 18324
+	// Token: 0x040047A5 RID: 18341
 	public const int HM_Melee = 128;
 
-	// Token: 0x04004795 RID: 18325
+	// Token: 0x040047A6 RID: 18342
 	public const int HM_FirstNotEmptyBlock = 256;
 
-	// Token: 0x04004796 RID: 18326
+	// Token: 0x040047A7 RID: 18343
 	public const int HM_IgnoreFragile = 4096;
 
-	// Token: 0x04004797 RID: 18327
+	// Token: 0x040047A8 RID: 18344
 	public static RaycastHit phyxRaycastHit;
 
-	// Token: 0x04004798 RID: 18328
+	// Token: 0x040047A9 RID: 18345
 	public static WorldRayHitInfo voxelRayHitInfo = new WorldRayHitInfo();
 
-	// Token: 0x04004799 RID: 18329
+	// Token: 0x040047AA RID: 18346
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Vector3i[] normalsI = new Vector3i[]
 	{
@@ -708,7 +708,7 @@ public class Voxel
 		new Vector3i(1, 0, 0)
 	};
 
-	// Token: 0x0400479A RID: 18330
+	// Token: 0x040047AB RID: 18347
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Vector3[] normals = new Vector3[]
 	{
@@ -720,7 +720,7 @@ public class Voxel
 		new Vector3(1f, 0f, 0f)
 	};
 
-	// Token: 0x0400479B RID: 18331
+	// Token: 0x040047AC RID: 18348
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static BlockFace[] normalToFaces = new BlockFace[]
 	{
@@ -732,11 +732,11 @@ public class Voxel
 		BlockFace.East
 	};
 
-	// Token: 0x0400479C RID: 18332
+	// Token: 0x040047AD RID: 18349
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly char[] hitMaskSeparator = new char[] { ',' };
 
-	// Token: 0x02000BFB RID: 3067
-	// (Invoke) Token: 0x06005BB0 RID: 23472
+	// Token: 0x02000BFC RID: 3068
+	// (Invoke) Token: 0x06005BD0 RID: 23504
 	public delegate bool DeletageNextBlockHit(int _x, int _y, int _z);
 }

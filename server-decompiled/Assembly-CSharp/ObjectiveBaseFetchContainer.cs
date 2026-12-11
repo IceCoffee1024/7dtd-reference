@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine.Scripting;
 
-// Token: 0x02000996 RID: 2454
+// Token: 0x02000997 RID: 2455
 [Preserve]
 public class ObjectiveBaseFetchContainer : BaseObjective
 {
-	// Token: 0x170007B3 RID: 1971
-	// (get) Token: 0x0600472D RID: 18221 RVA: 0x001C1AE8 File Offset: 0x001BFCE8
+	// Token: 0x170007B2 RID: 1970
+	// (get) Token: 0x0600474C RID: 18252 RVA: 0x001C24D0 File Offset: 0x001C06D0
 	public override BaseObjective.ObjectiveValueTypes ObjectiveValueType
 	{
 		get
@@ -21,7 +21,7 @@ public class ObjectiveBaseFetchContainer : BaseObjective
 		}
 	}
 
-	// Token: 0x0600472E RID: 18222 RVA: 0x001C1AF8 File Offset: 0x001BFCF8
+	// Token: 0x0600474D RID: 18253 RVA: 0x001C24E0 File Offset: 0x001C06E0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void RemoveFetchItems()
 	{
@@ -49,13 +49,13 @@ public class ObjectiveBaseFetchContainer : BaseObjective
 		}
 	}
 
-	// Token: 0x0600472F RID: 18223 RVA: 0x001C1B99 File Offset: 0x001BFD99
+	// Token: 0x0600474E RID: 18254 RVA: 0x001C2581 File Offset: 0x001C0781
 	public override void SetupQuestTag()
 	{
 		base.OwnerQuest.AddQuestTag(QuestEventManager.fetchTag);
 	}
 
-	// Token: 0x06004730 RID: 18224 RVA: 0x001C1BAB File Offset: 0x001BFDAB
+	// Token: 0x0600474F RID: 18255 RVA: 0x001C2593 File Offset: 0x001C0793
 	public override void SetupObjective()
 	{
 		this.keyword = Localization.Get("ObjectiveFetchContainer_keyword", false, null);
@@ -66,7 +66,7 @@ public class ObjectiveBaseFetchContainer : BaseObjective
 		this.SetupQuestTag();
 	}
 
-	// Token: 0x06004731 RID: 18225 RVA: 0x001C1BD4 File Offset: 0x001BFDD4
+	// Token: 0x06004750 RID: 18256 RVA: 0x001C25BC File Offset: 0x001C07BC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void SetupExpectedItem()
 	{
@@ -85,27 +85,27 @@ public class ObjectiveBaseFetchContainer : BaseObjective
 		this.expectedItem.Meta = base.OwnerQuest.QuestCode;
 	}
 
-	// Token: 0x06004732 RID: 18226 RVA: 0x001C1C6C File Offset: 0x001BFE6C
+	// Token: 0x06004751 RID: 18257 RVA: 0x001C2654 File Offset: 0x001C0854
 	public override void HandleCompleted()
 	{
 		base.HandleCompleted();
 		this.RemoveFetchItems();
 	}
 
-	// Token: 0x06004733 RID: 18227 RVA: 0x001C1C7A File Offset: 0x001BFE7A
+	// Token: 0x06004752 RID: 18258 RVA: 0x001C2662 File Offset: 0x001C0862
 	public override void HandleFailed()
 	{
 		base.HandleFailed();
 		this.RemoveFetchItems();
 	}
 
-	// Token: 0x06004734 RID: 18228 RVA: 0x001C1C88 File Offset: 0x001BFE88
+	// Token: 0x06004753 RID: 18259 RVA: 0x001C2670 File Offset: 0x001C0870
 	public override void ResetObjective()
 	{
 		this.RemoveFetchItems();
 	}
 
-	// Token: 0x06004735 RID: 18229 RVA: 0x001C1C90 File Offset: 0x001BFE90
+	// Token: 0x06004754 RID: 18260 RVA: 0x001C2678 File Offset: 0x001C0878
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int GetItemCount(int _expectedMeta = -2)
 	{
@@ -118,7 +118,7 @@ public class ObjectiveBaseFetchContainer : BaseObjective
 		return playerInventory.Backpack.GetItemCount(this.expectedItem, -1, _expectedMeta, true) + playerInventory.Toolbelt.GetItemCount(this.expectedItem, false, -1, _expectedMeta, true);
 	}
 
-	// Token: 0x06004736 RID: 18230 RVA: 0x001C1D05 File Offset: 0x001BFF05
+	// Token: 0x06004755 RID: 18261 RVA: 0x001C26ED File Offset: 0x001C08ED
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void CopyValues(BaseObjective objective)
 	{
@@ -126,7 +126,7 @@ public class ObjectiveBaseFetchContainer : BaseObjective
 		((ObjectiveBaseFetchContainer)objective).questItemClassID = this.questItemClassID;
 	}
 
-	// Token: 0x06004737 RID: 18231 RVA: 0x001C1D20 File Offset: 0x001BFF20
+	// Token: 0x06004756 RID: 18262 RVA: 0x001C2708 File Offset: 0x001C0908
 	public override void ParseProperties(DynamicProperties properties)
 	{
 		base.ParseProperties(properties);
@@ -148,49 +148,49 @@ public class ObjectiveBaseFetchContainer : BaseObjective
 		}
 	}
 
-	// Token: 0x06004738 RID: 18232 RVA: 0x001C1DD4 File Offset: 0x001BFFD4
+	// Token: 0x06004757 RID: 18263 RVA: 0x001C27BC File Offset: 0x001C09BC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void InternalToParametersDictionary(ref Dictionary<string, object> parameters)
 	{
 		parameters.Add("expected_item_id", this.expectedItem.ItemClass.Name);
 	}
 
-	// Token: 0x04003974 RID: 14708
+	// Token: 0x04003986 RID: 14726
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public ItemValue expectedItem = ItemValue.None;
 
-	// Token: 0x04003975 RID: 14709
+	// Token: 0x04003987 RID: 14727
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public ItemClass expectedItemClass;
 
-	// Token: 0x04003976 RID: 14710
+	// Token: 0x04003988 RID: 14728
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float distance;
 
-	// Token: 0x04003977 RID: 14711
+	// Token: 0x04003989 RID: 14729
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int currentCount;
 
-	// Token: 0x04003978 RID: 14712
+	// Token: 0x0400398A RID: 14730
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string defaultContainer = "";
 
-	// Token: 0x04003979 RID: 14713
+	// Token: 0x0400398B RID: 14731
 	public string questItemClassID = "questItem";
 
-	// Token: 0x0400397A RID: 14714
+	// Token: 0x0400398C RID: 14732
 	public static string PropQuestItemClass = "quest_item";
 
-	// Token: 0x0400397B RID: 14715
+	// Token: 0x0400398D RID: 14733
 	public static string PropQuestItemID = "quest_item_ID";
 
-	// Token: 0x0400397C RID: 14716
+	// Token: 0x0400398E RID: 14734
 	public static string PropItemCount = "item_count";
 
-	// Token: 0x0400397D RID: 14717
+	// Token: 0x0400398F RID: 14735
 	public static string PropDefaultContainer = "default_container";
 
-	// Token: 0x0400397E RID: 14718
+	// Token: 0x04003990 RID: 14736
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public World world;
 }

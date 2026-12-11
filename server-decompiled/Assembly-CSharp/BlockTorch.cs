@@ -6,7 +6,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockTorch : BlockParticle
 {
-	// Token: 0x06000999 RID: 2457 RVA: 0x000421C8 File Offset: 0x000403C8
+	// Token: 0x0600099E RID: 2462 RVA: 0x00042160 File Offset: 0x00040360
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override Vector3 getParticleOffset(BlockValue _blockValue)
 	{
@@ -27,7 +27,7 @@ public class BlockTorch : BlockParticle
 		}
 	}
 
-	// Token: 0x0600099A RID: 2458 RVA: 0x00042268 File Offset: 0x00040468
+	// Token: 0x0600099F RID: 2463 RVA: 0x00042200 File Offset: 0x00040400
 	public override ItemStack OnBlockPickedUp(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, int _entityId)
 	{
 		ItemStack itemStack = new ItemStack((this.PickedUpItemValue == null) ? _blockValue.ToItemValue() : ItemClass.GetItem(this.PickedUpItemValue, false), 1);

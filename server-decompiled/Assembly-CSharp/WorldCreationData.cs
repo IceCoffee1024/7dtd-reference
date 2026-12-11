@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Xml.Linq;
 
-// Token: 0x02000C27 RID: 3111
+// Token: 0x02000C28 RID: 3112
 public class WorldCreationData
 {
-	// Token: 0x06005E47 RID: 24135 RVA: 0x0024CE2C File Offset: 0x0024B02C
+	// Token: 0x06005E68 RID: 24168 RVA: 0x0024E1AC File Offset: 0x0024C3AC
 	public WorldCreationData(string _levelDir)
 	{
 		try
@@ -24,7 +24,7 @@ public class WorldCreationData
 		}
 	}
 
-	// Token: 0x06005E48 RID: 24136 RVA: 0x0024CED4 File Offset: 0x0024B0D4
+	// Token: 0x06005E69 RID: 24169 RVA: 0x0024E254 File Offset: 0x0024C454
 	public void Apply(World _world, WorldState _worldState)
 	{
 		if (this.Properties.Values.ContainsKey("ProviderId"))
@@ -33,18 +33,18 @@ public class WorldCreationData
 		}
 	}
 
-	// Token: 0x0400493D RID: 18749
+	// Token: 0x0400494F RID: 18767
 	public const string PropProviderId = "ProviderId";
 
-	// Token: 0x0400493E RID: 18750
+	// Token: 0x04004950 RID: 18768
 	public const string PropWorldEnvironment = "WorldEnvironment";
 
-	// Token: 0x0400493F RID: 18751
+	// Token: 0x04004951 RID: 18769
 	public const string PropWorldEnvironment_Prefab = "Prefab";
 
-	// Token: 0x04004940 RID: 18752
+	// Token: 0x04004952 RID: 18770
 	public const string PropWorldEnvironment_Class = "Class";
 
-	// Token: 0x04004941 RID: 18753
+	// Token: 0x04004953 RID: 18771
 	public DynamicProperties Properties = new DynamicProperties();
 }

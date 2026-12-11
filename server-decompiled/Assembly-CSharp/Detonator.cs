@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x0200140C RID: 5132
+// Token: 0x02001411 RID: 5137
 public class Detonator : MonoBehaviour
 {
-	// Token: 0x0600A09C RID: 41116 RVA: 0x003C86A3 File Offset: 0x003C68A3
+	// Token: 0x0600A0D5 RID: 41173 RVA: 0x003CAC9B File Offset: 0x003C8E9B
 	public void StartCountdown()
 	{
 		if (base.isActiveAndEnabled)
@@ -15,7 +15,7 @@ public class Detonator : MonoBehaviour
 		base.gameObject.SetActive(true);
 	}
 
-	// Token: 0x0600A09D RID: 41117 RVA: 0x003C86C1 File Offset: 0x003C68C1
+	// Token: 0x0600A0D6 RID: 41174 RVA: 0x003CACB9 File Offset: 0x003C8EB9
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnEnable()
 	{
@@ -24,14 +24,14 @@ public class Detonator : MonoBehaviour
 		base.gameObject.SetActive(true);
 	}
 
-	// Token: 0x0600A09E RID: 41118 RVA: 0x003C86E5 File Offset: 0x003C68E5
+	// Token: 0x0600A0D7 RID: 41175 RVA: 0x003CACDD File Offset: 0x003C8EDD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDisable()
 	{
 		base.gameObject.SetActive(false);
 	}
 
-	// Token: 0x0600A09F RID: 41119 RVA: 0x003C86F4 File Offset: 0x003C68F4
+	// Token: 0x0600A0D8 RID: 41176 RVA: 0x003CACEC File Offset: 0x003C8EEC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -45,31 +45,31 @@ public class Detonator : MonoBehaviour
 		}
 	}
 
-	// Token: 0x04007997 RID: 31127
+	// Token: 0x040079BB RID: 31163
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Light _light;
 
-	// Token: 0x04007998 RID: 31128
+	// Token: 0x040079BC RID: 31164
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AnimationCurve _timeRate;
 
-	// Token: 0x04007999 RID: 31129
+	// Token: 0x040079BD RID: 31165
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AnimationCurve _lightIntensity;
 
-	// Token: 0x0400799A RID: 31130
+	// Token: 0x040079BE RID: 31166
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float _animTime;
 
-	// Token: 0x0400799B RID: 31131
+	// Token: 0x040079BF RID: 31167
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float _animTimeDetonator;
 
-	// Token: 0x0400799C RID: 31132
+	// Token: 0x040079C0 RID: 31168
 	public float PulseRateScale = 1f;
 }

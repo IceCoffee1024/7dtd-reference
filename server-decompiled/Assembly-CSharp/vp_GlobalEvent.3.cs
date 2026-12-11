@@ -3,10 +3,10 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x0200158B RID: 5515
+// Token: 0x02001590 RID: 5520
 public static class vp_GlobalEvent<T, U>
 {
-	// Token: 0x0600AC68 RID: 44136 RVA: 0x00405534 File Offset: 0x00403734
+	// Token: 0x0600ACA1 RID: 44193 RVA: 0x00407D14 File Offset: 0x00405F14
 	[Preserve]
 	public static void Register(string name, vp_GlobalCallback<T, U> callback)
 	{
@@ -27,7 +27,7 @@ public static class vp_GlobalEvent<T, U>
 		list.Add(callback);
 	}
 
-	// Token: 0x0600AC69 RID: 44137 RVA: 0x00405590 File Offset: 0x00403790
+	// Token: 0x0600ACA2 RID: 44194 RVA: 0x00407D70 File Offset: 0x00405F70
 	[Preserve]
 	public static void Unregister(string name, vp_GlobalCallback<T, U> callback)
 	{
@@ -48,13 +48,13 @@ public static class vp_GlobalEvent<T, U>
 		throw vp_GlobalEventInternal.ShowUnregisterException(name);
 	}
 
-	// Token: 0x0600AC6A RID: 44138 RVA: 0x004055E1 File Offset: 0x004037E1
+	// Token: 0x0600ACA3 RID: 44195 RVA: 0x00407DC1 File Offset: 0x00405FC1
 	public static void Send(string name, T arg1, U arg2)
 	{
 		vp_GlobalEvent<T, U>.Send(name, arg1, arg2, vp_GlobalEventMode.DONT_REQUIRE_LISTENER);
 	}
 
-	// Token: 0x0600AC6B RID: 44139 RVA: 0x004055EC File Offset: 0x004037EC
+	// Token: 0x0600ACA4 RID: 44196 RVA: 0x00407DCC File Offset: 0x00405FCC
 	public static void Send(string name, T arg1, U arg2, vp_GlobalEventMode mode)
 	{
 		if (string.IsNullOrEmpty(name))
@@ -88,7 +88,7 @@ public static class vp_GlobalEvent<T, U>
 		}
 	}
 
-	// Token: 0x04007FD6 RID: 32726
+	// Token: 0x04007FFA RID: 32762
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Hashtable m_Callbacks = vp_GlobalEventInternal.Callbacks;
 }

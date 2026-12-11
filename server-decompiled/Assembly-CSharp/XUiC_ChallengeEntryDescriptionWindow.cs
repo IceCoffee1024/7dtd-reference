@@ -4,13 +4,13 @@ using Challenges;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000EF1 RID: 3825
+// Token: 0x02000EF3 RID: 3827
 [Preserve]
 public class XUiC_ChallengeEntryDescriptionWindow : XUiController
 {
-	// Token: 0x17000E27 RID: 3623
-	// (get) Token: 0x06007746 RID: 30534 RVA: 0x002D0093 File Offset: 0x002CE293
-	// (set) Token: 0x06007747 RID: 30535 RVA: 0x002D009B File Offset: 0x002CE29B
+	// Token: 0x17000E29 RID: 3625
+	// (get) Token: 0x0600776B RID: 30571 RVA: 0x002D16AB File Offset: 0x002CF8AB
+	// (set) Token: 0x0600776C RID: 30572 RVA: 0x002D16B3 File Offset: 0x002CF8B3
 	public Challenge CurrentChallengeEntry
 	{
 		get
@@ -25,7 +25,7 @@ public class XUiC_ChallengeEntryDescriptionWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007748 RID: 30536 RVA: 0x002D00C8 File Offset: 0x002CE2C8
+	// Token: 0x0600776D RID: 30573 RVA: 0x002D16E0 File Offset: 0x002CF8E0
 	public override void Init()
 	{
 		base.Init();
@@ -41,7 +41,7 @@ public class XUiC_ChallengeEntryDescriptionWindow : XUiController
 		base.registerForInputStyleChanges();
 	}
 
-	// Token: 0x06007749 RID: 30537 RVA: 0x002D016C File Offset: 0x002CE36C
+	// Token: 0x0600776E RID: 30574 RVA: 0x002D1784 File Offset: 0x002CF984
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void GotoButton_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -67,7 +67,7 @@ public class XUiC_ChallengeEntryDescriptionWindow : XUiController
 		}
 	}
 
-	// Token: 0x0600774A RID: 30538 RVA: 0x002A069E File Offset: 0x0029E89E
+	// Token: 0x0600776F RID: 30575 RVA: 0x002A1B0E File Offset: 0x0029FD0E
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void inputStyleChanged(PlayerInputManager.InputStyle _oldStyle, PlayerInputManager.InputStyle _newStyle)
 	{
@@ -75,7 +75,7 @@ public class XUiC_ChallengeEntryDescriptionWindow : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x0600774B RID: 30539 RVA: 0x002D0200 File Offset: 0x002CE400
+	// Token: 0x06007770 RID: 30576 RVA: 0x002D1818 File Offset: 0x002CFA18
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -101,7 +101,7 @@ public class XUiC_ChallengeEntryDescriptionWindow : XUiController
 		}
 	}
 
-	// Token: 0x0600774C RID: 30540 RVA: 0x002D02C8 File Offset: 0x002CE4C8
+	// Token: 0x06007771 RID: 30577 RVA: 0x002D18E0 File Offset: 0x002CFAE0
 	public void TrackCurrentChallenege()
 	{
 		if (this.currentChallenge != null && this.currentChallenge.IsActive)
@@ -119,14 +119,19 @@ public class XUiC_ChallengeEntryDescriptionWindow : XUiController
 		}
 	}
 
-	// Token: 0x0600774D RID: 30541 RVA: 0x002D0350 File Offset: 0x002CE550
+	// Token: 0x06007772 RID: 30578 RVA: 0x002D1968 File Offset: 0x002CFB68
 	public void CompleteCurrentChallenege()
 	{
 		if (this.currentChallenge != null && this.currentChallenge.ReadyToComplete)
 		{
+			bool isActive = this.currentChallenge.IsActive;
 			this.currentChallenge.ChallengeState = Challenge.ChallengeStates.Redeemed;
 			this.currentChallenge.Redeem();
 			QuestEventManager.Current.ChallengeCompleted(this.challengeClass, true);
+			if (isActive)
+			{
+				this.currentChallenge.EndChallenge(true);
+			}
 			this.currentChallenge = this.currentChallenge.Owner.GetNextRedeemableChallenge(this.currentChallenge);
 			XUiC_ChallengeEntry selectedEntry = XUiC_ChallengeEntryList.SelectedEntry;
 			if (selectedEntry != null && selectedEntry.Entry != this.currentChallenge)
@@ -136,21 +141,21 @@ public class XUiC_ChallengeEntryDescriptionWindow : XUiController
 		}
 	}
 
-	// Token: 0x0600774E RID: 30542 RVA: 0x002D03E3 File Offset: 0x002CE5E3
+	// Token: 0x06007773 RID: 30579 RVA: 0x002D1A1A File Offset: 0x002CFC1A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnTrack_OnPressed(XUiController _sender, int _mouseButton)
 	{
 		this.TrackCurrentChallenege();
 	}
 
-	// Token: 0x0600774F RID: 30543 RVA: 0x002D03EB File Offset: 0x002CE5EB
+	// Token: 0x06007774 RID: 30580 RVA: 0x002D1A22 File Offset: 0x002CFC22
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnComplete_OnPressed(XUiController _sender, int _mouseButton)
 	{
 		this.CompleteCurrentChallenege();
 	}
 
-	// Token: 0x06007750 RID: 30544 RVA: 0x002D03F3 File Offset: 0x002CE5F3
+	// Token: 0x06007775 RID: 30581 RVA: 0x002D1A2A File Offset: 0x002CFC2A
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -158,21 +163,21 @@ public class XUiC_ChallengeEntryDescriptionWindow : XUiController
 		QuestEventManager.Current.ChallengeComplete += this.Current_ChallengeComplete;
 	}
 
-	// Token: 0x06007751 RID: 30545 RVA: 0x0008B76F File Offset: 0x0008996F
+	// Token: 0x06007776 RID: 30582 RVA: 0x0008B883 File Offset: 0x00089A83
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Current_ChallengeComplete(ChallengeClass challenge, bool isRedeemed)
 	{
 		base.RefreshBindings();
 	}
 
-	// Token: 0x06007752 RID: 30546 RVA: 0x002D0426 File Offset: 0x002CE626
+	// Token: 0x06007777 RID: 30583 RVA: 0x002D1A5D File Offset: 0x002CFC5D
 	public override void OnClose()
 	{
 		base.OnClose();
 		QuestEventManager.Current.ChallengeComplete -= this.Current_ChallengeComplete;
 	}
 
-	// Token: 0x06007753 RID: 30547 RVA: 0x002D0444 File Offset: 0x002CE644
+	// Token: 0x06007778 RID: 30584 RVA: 0x002D1A7C File Offset: 0x002CFC7C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -665,7 +670,7 @@ public class XUiC_ChallengeEntryDescriptionWindow : XUiController
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x06007754 RID: 30548 RVA: 0x002D103F File Offset: 0x002CF23F
+	// Token: 0x06007779 RID: 30585 RVA: 0x002D2677 File Offset: 0x002D0877
 	public void SetChallenge(XUiC_ChallengeEntry challengeEntry)
 	{
 		this.entry = challengeEntry;
@@ -677,14 +682,14 @@ public class XUiC_ChallengeEntryDescriptionWindow : XUiController
 		this.CurrentChallengeEntry = null;
 	}
 
-	// Token: 0x06007755 RID: 30549 RVA: 0x002D1069 File Offset: 0x002CF269
+	// Token: 0x0600777A RID: 30586 RVA: 0x002D26A1 File Offset: 0x002D08A1
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new void OnLastInputStyleChanged(PlayerInputManager.InputStyle _style)
 	{
 		this.RefreshButtonLabels(_style);
 	}
 
-	// Token: 0x06007756 RID: 30550 RVA: 0x002D1074 File Offset: 0x002CF274
+	// Token: 0x0600777B RID: 30587 RVA: 0x002D26AC File Offset: 0x002D08AC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RefreshButtonLabels(PlayerInputManager.InputStyle _style)
 	{
@@ -698,35 +703,35 @@ public class XUiC_ChallengeEntryDescriptionWindow : XUiController
 		(this.btnComplete.GetChildById("btnLabel").ViewComponent as XUiV_Label).Text = string.Format(Localization.Get("journalComplete", false, null), LocalPlayerUI.primaryUI.playerInput.GUIActions.Inspect.GetBindingString(true, PlatformManager.NativePlatform.Input.CurrentControllerInputStyle, XUiUtils.EmptyBindingStyle.LocalizedNone, XUiUtils.DisplayStyle.Plain, false, null));
 	}
 
-	// Token: 0x04005855 RID: 22613
+	// Token: 0x0400586A RID: 22634
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ChallengeEntry entry;
 
-	// Token: 0x04005856 RID: 22614
+	// Token: 0x0400586B RID: 22635
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Challenge currentChallenge;
 
-	// Token: 0x04005857 RID: 22615
+	// Token: 0x0400586C RID: 22636
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ChallengeClass challengeClass;
 
-	// Token: 0x04005858 RID: 22616
+	// Token: 0x0400586D RID: 22637
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SimpleButton btnTrack;
 
-	// Token: 0x04005859 RID: 22617
+	// Token: 0x0400586E RID: 22638
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SimpleButton btnComplete;
 
-	// Token: 0x0400585A RID: 22618
+	// Token: 0x0400586F RID: 22639
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController gotoButton;
 
-	// Token: 0x0400585B RID: 22619
+	// Token: 0x04005870 RID: 22640
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly string DayTimeFormatString = Localization.Get("xuiDay", false, null) + " {0}, {1:00}:{2:00}";
 
-	// Token: 0x0400585C RID: 22620
+	// Token: 0x04005871 RID: 22641
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<ulong> daytimeFormatter = new CachedStringFormatter<ulong>((ulong _worldTime) => ValueDisplayFormatters.WorldTime(_worldTime, XUiC_ChallengeEntryDescriptionWindow.DayTimeFormatString));
 }

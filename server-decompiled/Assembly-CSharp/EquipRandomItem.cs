@@ -6,7 +6,7 @@ using UnityEngine;
 [AddComponentMenu("NGUI/Examples/Equip Random Item")]
 public class EquipRandomItem : MonoBehaviour
 {
-	// Token: 0x06000156 RID: 342 RVA: 0x0000EA50 File Offset: 0x0000CC50
+	// Token: 0x06000155 RID: 341 RVA: 0x0000E884 File Offset: 0x0000CA84
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnClick()
 	{

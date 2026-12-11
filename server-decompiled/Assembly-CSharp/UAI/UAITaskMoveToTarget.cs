@@ -5,11 +5,11 @@ using UnityEngine.Scripting;
 
 namespace UAI
 {
-	// Token: 0x020017DE RID: 6110
+	// Token: 0x020017EE RID: 6126
 	[Preserve]
 	public class UAITaskMoveToTarget : UAITaskBase
 	{
-		// Token: 0x0600BCDC RID: 48348 RVA: 0x0045E900 File Offset: 0x0045CB00
+		// Token: 0x0600BD42 RID: 48450 RVA: 0x00461994 File Offset: 0x0045FB94
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void initializeParameters()
 		{
@@ -28,7 +28,7 @@ namespace UAI
 			}
 		}
 
-		// Token: 0x0600BCDD RID: 48349 RVA: 0x0045E9A8 File Offset: 0x0045CBA8
+		// Token: 0x0600BD43 RID: 48451 RVA: 0x00461A3C File Offset: 0x0045FC3C
 		public override void Start(Context _context)
 		{
 			base.Start(_context);
@@ -46,7 +46,7 @@ namespace UAI
 			this.Stop(_context);
 		}
 
-		// Token: 0x0600BCDE RID: 48350 RVA: 0x0045EAC6 File Offset: 0x0045CCC6
+		// Token: 0x0600BD44 RID: 48452 RVA: 0x00461B5A File Offset: 0x0045FD5A
 		public override void Update(Context _context)
 		{
 			base.Update(_context);
@@ -56,13 +56,13 @@ namespace UAI
 			}
 		}
 
-		// Token: 0x04008D6E RID: 36206
+		// Token: 0x04008DD0 RID: 36304
 		public float distance;
 
-		// Token: 0x04008D6F RID: 36207
+		// Token: 0x04008DD1 RID: 36305
 		public bool run;
 
-		// Token: 0x04008D70 RID: 36208
+		// Token: 0x04008DD2 RID: 36306
 		public bool shouldBreakWalls;
 	}
 }

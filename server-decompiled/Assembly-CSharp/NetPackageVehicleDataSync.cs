@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x0200086D RID: 2157
+// Token: 0x0200086E RID: 2158
 [Preserve]
 public class NetPackageVehicleDataSync : NetPackage
 {
-	// Token: 0x06003E6D RID: 15981 RVA: 0x0018C1D0 File Offset: 0x0018A3D0
+	// Token: 0x06003E8C RID: 16012 RVA: 0x0018CA98 File Offset: 0x0018AC98
 	public NetPackageVehicleDataSync Setup(EntityVehicle _ev, int _senderId, ushort _syncFlags)
 	{
 		this.senderId = _senderId;
@@ -19,14 +19,14 @@ public class NetPackageVehicleDataSync : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003E6E RID: 15982 RVA: 0x0018C234 File Offset: 0x0018A434
+	// Token: 0x06003E8D RID: 16013 RVA: 0x0018CAFC File Offset: 0x0018ACFC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public ~NetPackageVehicleDataSync()
 	{
 		MemoryPools.poolMemoryStream.FreeSync(this.entityData);
 	}
 
-	// Token: 0x06003E6F RID: 15983 RVA: 0x0018C26C File Offset: 0x0018A46C
+	// Token: 0x06003E8E RID: 16014 RVA: 0x0018CB34 File Offset: 0x0018AD34
 	public override void read(PooledBinaryReader _br)
 	{
 		this.senderId = _br.ReadInt32();
@@ -36,7 +36,7 @@ public class NetPackageVehicleDataSync : NetPackage
 		StreamUtils.StreamCopy(_br.BaseStream, this.entityData, num, null, true);
 	}
 
-	// Token: 0x06003E70 RID: 15984 RVA: 0x0018C2B8 File Offset: 0x0018A4B8
+	// Token: 0x06003E8F RID: 16015 RVA: 0x0018CB80 File Offset: 0x0018AD80
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -47,7 +47,7 @@ public class NetPackageVehicleDataSync : NetPackage
 		this.entityData.WriteTo(_bw.BaseStream);
 	}
 
-	// Token: 0x06003E71 RID: 15985 RVA: 0x0018C314 File Offset: 0x0018A514
+	// Token: 0x06003E90 RID: 16016 RVA: 0x0018CBDC File Offset: 0x0018ADDC
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -79,10 +79,7 @@ public class NetPackageVehicleDataSync : NetPackage
 				}
 				catch (Exception ex)
 				{
-					Log.Exception(ex);
-					string text = "Error syncing data for entity ";
-					EntityVehicle entityVehicle2 = entityVehicle;
-					Log.Error(text + ((entityVehicle2 != null) ? entityVehicle2.ToString() : null) + "; Sender id = " + this.senderId.ToString());
+					Log.Exception(ex, string.Format("Error syncing data for entity {0}; Sender id = {1}", entityVehicle, this.senderId), "Engine.Net", new SdtdErrorCodes?(SdtdErrorCodes.NetworkSyncError));
 				}
 			}
 		}
@@ -96,19 +93,19 @@ public class NetPackageVehicleDataSync : NetPackage
 		}
 	}
 
-	// Token: 0x040032B5 RID: 12981
+	// Token: 0x040032C7 RID: 12999
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int senderId;
 
-	// Token: 0x040032B6 RID: 12982
+	// Token: 0x040032C8 RID: 13000
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int vehicleId;
 
-	// Token: 0x040032B7 RID: 12983
+	// Token: 0x040032C9 RID: 13001
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ushort syncFlags;
 
-	// Token: 0x040032B8 RID: 12984
+	// Token: 0x040032CA RID: 13002
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PooledExpandableMemoryStream entityData = MemoryPools.poolMemoryStream.AllocSync(true);
 }

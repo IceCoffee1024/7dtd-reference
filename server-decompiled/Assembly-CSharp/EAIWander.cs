@@ -3,18 +3,18 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000461 RID: 1121
+// Token: 0x02000460 RID: 1120
 [Preserve]
 public class EAIWander : EAIBase
 {
-	// Token: 0x060021F6 RID: 8694 RVA: 0x000C7564 File Offset: 0x000C5764
+	// Token: 0x06002200 RID: 8704 RVA: 0x000C7658 File Offset: 0x000C5858
 	public override void Init(EntityAlive _theEntity)
 	{
 		base.Init(_theEntity);
 		this.MutexBits = 1;
 	}
 
-	// Token: 0x060021F7 RID: 8695 RVA: 0x000CDC7C File Offset: 0x000CBE7C
+	// Token: 0x06002201 RID: 8705 RVA: 0x000CDD58 File Offset: 0x000CBF58
 	public override void SetData(Dictionary<string, string> data)
 	{
 		base.SetData(data);
@@ -24,7 +24,7 @@ public class EAIWander : EAIBase
 		base.GetData(data, "lookMax", ref this.lookMax);
 	}
 
-	// Token: 0x060021F8 RID: 8696 RVA: 0x000CDCD8 File Offset: 0x000CBED8
+	// Token: 0x06002202 RID: 8706 RVA: 0x000CDDB4 File Offset: 0x000CBFB4
 	public override bool CanExecute()
 	{
 		if (this.theEntity.sleepingOrWakingUp)
@@ -65,7 +65,7 @@ public class EAIWander : EAIBase
 		return true;
 	}
 
-	// Token: 0x060021F9 RID: 8697 RVA: 0x000CDDCD File Offset: 0x000CBFCD
+	// Token: 0x06002203 RID: 8707 RVA: 0x000CDEA9 File Offset: 0x000CC0A9
 	public override void Start()
 	{
 		this.time = 0f;
@@ -73,19 +73,19 @@ public class EAIWander : EAIBase
 		this.theEntity.renderFadeMax = this.fade;
 	}
 
-	// Token: 0x060021FA RID: 8698 RVA: 0x000CDE0C File Offset: 0x000CC00C
+	// Token: 0x06002204 RID: 8708 RVA: 0x000CDEE8 File Offset: 0x000CC0E8
 	public override bool Continue()
 	{
 		return this.theEntity.bodyDamage.CurrentStun == EnumEntityStunType.None && this.theEntity.moveHelper.BlockedTime <= 0.3f && this.time <= 30f && !this.theEntity.navigator.noPathAndNotPlanningOne();
 	}
 
-	// Token: 0x060021FB RID: 8699 RVA: 0x000CDE68 File Offset: 0x000CC068
+	// Token: 0x06002205 RID: 8709 RVA: 0x000CDF44 File Offset: 0x000CC144
 	public override void Update()
 	{
 		this.time += 0.05f;
 	}
 
-	// Token: 0x060021FC RID: 8700 RVA: 0x000CDE7C File Offset: 0x000CC07C
+	// Token: 0x06002206 RID: 8710 RVA: 0x000CDF58 File Offset: 0x000CC158
 	public override void Reset()
 	{
 		this.manager.lookTime = base.Random.RandomRange(this.lookMin, this.lookMax);
@@ -93,27 +93,27 @@ public class EAIWander : EAIBase
 		this.theEntity.renderFadeMax = 1f;
 	}
 
-	// Token: 0x04001784 RID: 6020
+	// Token: 0x04001787 RID: 6023
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float fade = 1f;
 
-	// Token: 0x04001785 RID: 6021
+	// Token: 0x04001788 RID: 6024
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float lookMin = 0.5f;
 
-	// Token: 0x04001786 RID: 6022
+	// Token: 0x04001789 RID: 6025
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float lookMax = 5f;
 
-	// Token: 0x04001787 RID: 6023
+	// Token: 0x0400178A RID: 6026
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float executePercent = 0.2f;
 
-	// Token: 0x04001788 RID: 6024
+	// Token: 0x0400178B RID: 6027
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 position;
 
-	// Token: 0x04001789 RID: 6025
+	// Token: 0x0400178C RID: 6028
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float time;
 }

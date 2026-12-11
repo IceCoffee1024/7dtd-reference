@@ -4,26 +4,26 @@ using System.Collections.Concurrent;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Token: 0x020003BB RID: 955
+// Token: 0x020003BA RID: 954
 public class DynamicMeshVoxelLoad
 {
-	// Token: 0x17000354 RID: 852
-	// (get) Token: 0x06001C86 RID: 7302 RVA: 0x000AAA04 File Offset: 0x000A8C04
-	// (set) Token: 0x06001C87 RID: 7303 RVA: 0x000AAA0C File Offset: 0x000A8C0C
+	// Token: 0x17000353 RID: 851
+	// (get) Token: 0x06001C90 RID: 7312 RVA: 0x000AAB18 File Offset: 0x000A8D18
+	// (set) Token: 0x06001C91 RID: 7313 RVA: 0x000AAB20 File Offset: 0x000A8D20
 	public DynamicMeshItem Item { get; set; }
 
-	// Token: 0x17000355 RID: 853
-	// (get) Token: 0x06001C88 RID: 7304 RVA: 0x000AAA15 File Offset: 0x000A8C15
-	// (set) Token: 0x06001C89 RID: 7305 RVA: 0x000AAA1D File Offset: 0x000A8C1D
+	// Token: 0x17000354 RID: 852
+	// (get) Token: 0x06001C92 RID: 7314 RVA: 0x000AAB29 File Offset: 0x000A8D29
+	// (set) Token: 0x06001C93 RID: 7315 RVA: 0x000AAB31 File Offset: 0x000A8D31
 	public DyMeshData Data { get; set; }
 
-	// Token: 0x06001C8A RID: 7306 RVA: 0x000AAA26 File Offset: 0x000A8C26
+	// Token: 0x06001C94 RID: 7316 RVA: 0x000AAB3A File Offset: 0x000A8D3A
 	public void DisposeMeshes()
 	{
 		this.Data = DyMeshData.AddToCache(this.Data);
 	}
 
-	// Token: 0x06001C8B RID: 7307 RVA: 0x000AAA39 File Offset: 0x000A8C39
+	// Token: 0x06001C95 RID: 7317 RVA: 0x000AAB4D File Offset: 0x000A8D4D
 	public IEnumerator CreateMeshCoroutine(DynamicMeshItem item)
 	{
 		DateTime start = DateTime.Now;
@@ -100,7 +100,7 @@ public class DynamicMeshVoxelLoad
 		yield break;
 	}
 
-	// Token: 0x06001C8C RID: 7308 RVA: 0x000AAA50 File Offset: 0x000A8C50
+	// Token: 0x06001C96 RID: 7318 RVA: 0x000AAB64 File Offset: 0x000A8D64
 	public static void CopyTerrain(VoxelMeshTerrain terrain, Mesh mesh, MeshFilter filter, MeshTiming time, DynamicMeshItem item)
 	{
 		time.Reset();
@@ -173,7 +173,7 @@ public class DynamicMeshVoxelLoad
 		component.sharedMaterials = DynamicMeshFile.TerrainSharedMaterials[num];
 	}
 
-	// Token: 0x06001C8D RID: 7309 RVA: 0x000AAC8F File Offset: 0x000A8E8F
+	// Token: 0x06001C97 RID: 7319 RVA: 0x000AADA3 File Offset: 0x000A8FA3
 	public static DynamicMeshVoxelLoad Create(DynamicMeshItem item, DyMeshData data)
 	{
 		return new DynamicMeshVoxelLoad
@@ -183,6 +183,6 @@ public class DynamicMeshVoxelLoad
 		};
 	}
 
-	// Token: 0x04001291 RID: 4753
+	// Token: 0x04001294 RID: 4756
 	public static ConcurrentQueue<VoxelMeshLayer> LayerCache = new ConcurrentQueue<VoxelMeshLayer>();
 }

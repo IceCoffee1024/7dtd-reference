@@ -7,10 +7,10 @@ using System.Text;
 using Platform;
 using UnityEngine;
 
-// Token: 0x020013F7 RID: 5111
+// Token: 0x020013FC RID: 5116
 public static class DebugGameStats
 {
-	// Token: 0x0600A033 RID: 41011 RVA: 0x003C7228 File Offset: 0x003C5428
+	// Token: 0x0600A06C RID: 41068 RVA: 0x003C9788 File Offset: 0x003C7988
 	public static void StartStatisticsUpdate(DebugGameStats.StatisticsUpdatedCallback callback)
 	{
 		if (DebugGameStats.m_memorySampler == null)
@@ -51,7 +51,7 @@ public static class DebugGameStats
 		DebugGameStats.updateDeltasCoroutine = ThreadManager.StartCoroutine(DebugGameStats.UpdateDeltas());
 	}
 
-	// Token: 0x0600A034 RID: 41012 RVA: 0x003C72EC File Offset: 0x003C54EC
+	// Token: 0x0600A06D RID: 41069 RVA: 0x003C984C File Offset: 0x003C7A4C
 	public static void TryInitializeStatisticsDictionary()
 	{
 		if (DebugGameStats.statisticsDictionary.Keys.Count > 0)
@@ -71,7 +71,7 @@ public static class DebugGameStats
 		}
 	}
 
-	// Token: 0x0600A035 RID: 41013 RVA: 0x003C7381 File Offset: 0x003C5581
+	// Token: 0x0600A06E RID: 41070 RVA: 0x003C98E1 File Offset: 0x003C7AE1
 	public static void StopStatisticsUpdate()
 	{
 		DebugGameStats.doStatisticsUpdate = false;
@@ -79,7 +79,7 @@ public static class DebugGameStats
 		DebugGameStats.updateDeltasCoroutine = null;
 	}
 
-	// Token: 0x0600A036 RID: 41014 RVA: 0x003C7398 File Offset: 0x003C5598
+	// Token: 0x0600A06F RID: 41071 RVA: 0x003C98F8 File Offset: 0x003C7AF8
 	public static string GetHeader(char separator)
 	{
 		DebugGameStats.TryInitializeStatisticsDictionary();
@@ -92,7 +92,7 @@ public static class DebugGameStats
 		return stringBuilder.ToString();
 	}
 
-	// Token: 0x0600A037 RID: 41015 RVA: 0x003C740C File Offset: 0x003C560C
+	// Token: 0x0600A070 RID: 41072 RVA: 0x003C996C File Offset: 0x003C7B6C
 	public static string GetCurrentStatsString(char separator = ',')
 	{
 		StringBuilder stringBuilder = new StringBuilder();
@@ -104,7 +104,7 @@ public static class DebugGameStats
 		return stringBuilder.ToString();
 	}
 
-	// Token: 0x0600A038 RID: 41016 RVA: 0x003C747C File Offset: 0x003C567C
+	// Token: 0x0600A071 RID: 41073 RVA: 0x003C99DC File Offset: 0x003C7BDC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator UpdateDeltas()
 	{
@@ -117,7 +117,7 @@ public static class DebugGameStats
 		yield break;
 	}
 
-	// Token: 0x0600A039 RID: 41017 RVA: 0x003C7484 File Offset: 0x003C5684
+	// Token: 0x0600A072 RID: 41074 RVA: 0x003C99E4 File Offset: 0x003C7BE4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator UpdateStatisticsCo(DebugGameStats.StatisticsUpdatedCallback callback)
 	{
@@ -232,125 +232,125 @@ public static class DebugGameStats
 		yield break;
 	}
 
-	// Token: 0x04007954 RID: 31060
+	// Token: 0x04007978 RID: 31096
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Dictionary<string, string> statisticsDictionary = new Dictionary<string, string>();
 
-	// Token: 0x04007955 RID: 31061
+	// Token: 0x04007979 RID: 31097
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IPlatformMemorySampler m_memorySampler;
 
-	// Token: 0x04007956 RID: 31062
+	// Token: 0x0400797A RID: 31098
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IPlatformMemoryStat<long> m_memoryGameUsedStat;
 
-	// Token: 0x04007957 RID: 31063
+	// Token: 0x0400797B RID: 31099
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool doStatisticsUpdate = false;
 
-	// Token: 0x04007958 RID: 31064
+	// Token: 0x0400797C RID: 31100
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Coroutine updateStatsCoroutine;
 
-	// Token: 0x04007959 RID: 31065
+	// Token: 0x0400797D RID: 31101
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Coroutine updateDeltasCoroutine;
 
-	// Token: 0x0400795A RID: 31066
+	// Token: 0x0400797E RID: 31102
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static long deltaTextureMemory = 0L;
 
-	// Token: 0x0400795B RID: 31067
+	// Token: 0x0400797F RID: 31103
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static long m_textureMemoryPrevFrame = 0L;
 
-	// Token: 0x020013F8 RID: 5112
+	// Token: 0x020013FD RID: 5117
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static class Statistics
 	{
-		// Token: 0x0400795C RID: 31068
+		// Token: 0x04007980 RID: 31104
 		public const string InGameTimeKey = "gamestats.ingametime";
 
-		// Token: 0x0400795D RID: 31069
+		// Token: 0x04007981 RID: 31105
 		public const string ManagedHeapSizeKey = "gamestats.managedheap";
 
-		// Token: 0x0400795E RID: 31070
+		// Token: 0x04007982 RID: 31106
 		public const string NativeGameUsedKey = "gamestats.nativegameused";
 
-		// Token: 0x0400795F RID: 31071
+		// Token: 0x04007983 RID: 31107
 		public const string TextureMemoryDesiredKey = "gamestats.textureMemorydesired";
 
-		// Token: 0x04007960 RID: 31072
+		// Token: 0x04007984 RID: 31108
 		public const string TextureMemoryCurrentKey = "gamestats.texturememorycurrent";
 
-		// Token: 0x04007961 RID: 31073
+		// Token: 0x04007985 RID: 31109
 		public const string TextureMemoryDelta60Key = "gamestats.texturememorydelta60";
 
-		// Token: 0x04007962 RID: 31074
+		// Token: 0x04007986 RID: 31110
 		public const string WorldEntitiesCountKey = "gamestats.worldentities";
 
-		// Token: 0x04007963 RID: 31075
+		// Token: 0x04007987 RID: 31111
 		public const string EntityInstanceCountKey = "gamestats.entityinstances";
 
-		// Token: 0x04007964 RID: 31076
+		// Token: 0x04007988 RID: 31112
 		public const string ChunkObserverCountKey = "gamestats.chunkobservers";
 
-		// Token: 0x04007965 RID: 31077
+		// Token: 0x04007989 RID: 31113
 		public const string MaxUsedChunkCountKey = "gamestats.maxusedchunks";
 
-		// Token: 0x04007966 RID: 31078
+		// Token: 0x0400798A RID: 31114
 		public const string SyncedChunkCountKey = "gamestats.syncedchunks";
 
-		// Token: 0x04007967 RID: 31079
+		// Token: 0x0400798B RID: 31115
 		public const string ChunkGameObjectCountKey = "gamestats.chunkgameobjects";
 
-		// Token: 0x04007968 RID: 31080
+		// Token: 0x0400798C RID: 31116
 		public const string DisplayedPrefabCountKey = "gamestats.displayedprefabs";
 
-		// Token: 0x04007969 RID: 31081
+		// Token: 0x0400798D RID: 31117
 		public const string LocalPlayerPositionKey = "gamestats.localplayerpos";
 
-		// Token: 0x0400796A RID: 31082
+		// Token: 0x0400798E RID: 31118
 		public const string WorldTimeKey = "gamestats.worldtime";
 
-		// Token: 0x0400796B RID: 31083
+		// Token: 0x0400798F RID: 31119
 		public const string BloodMoonKey = "gamestats.isbloodmoon";
 
-		// Token: 0x0400796C RID: 31084
+		// Token: 0x04007990 RID: 31120
 		public const string GameModeKey = "gamestats.gameMode";
 
-		// Token: 0x0400796D RID: 31085
+		// Token: 0x04007991 RID: 31121
 		public const string PlayerCountKey = "gamestats.PlayerCount";
 
-		// Token: 0x0400796E RID: 31086
+		// Token: 0x04007992 RID: 31122
 		public const string ConnectStatusKey = "gamestats.ConnectionStatus";
 
-		// Token: 0x0400796F RID: 31087
+		// Token: 0x04007993 RID: 31123
 		public const string HostStatusKey = "gamestats.HostStatus";
 
-		// Token: 0x04007970 RID: 31088
+		// Token: 0x04007994 RID: 31124
 		public const string CurrentBiomeKey = "gamestats.currentPlayerBiome";
 
-		// Token: 0x04007971 RID: 31089
+		// Token: 0x04007995 RID: 31125
 		public const string WeatherStatusKey = "gamestats.weathersystemstatus";
 
-		// Token: 0x04007972 RID: 31090
+		// Token: 0x04007996 RID: 31126
 		public const string VideoScalingSetting = "gamestats.VideoScalingSetting";
 
-		// Token: 0x04007973 RID: 31091
+		// Token: 0x04007997 RID: 31127
 		public const string DiscordPluginStatusKey = "gamestats.discordstatus";
 
-		// Token: 0x04007974 RID: 31092
+		// Token: 0x04007998 RID: 31128
 		public const string DiscordPluginSettingsKey = "gamestats.discordsettings";
 
-		// Token: 0x04007975 RID: 31093
+		// Token: 0x04007999 RID: 31129
 		public const string SandboxPresetKey = "gamestats.SandboxPreset";
 
-		// Token: 0x04007976 RID: 31094
+		// Token: 0x0400799A RID: 31130
 		public const string SandboxCodeKey = "gamestats.SandboxCode";
 	}
 
-	// Token: 0x020013F9 RID: 5113
-	// (Invoke) Token: 0x0600A03C RID: 41020
+	// Token: 0x020013FE RID: 5118
+	// (Invoke) Token: 0x0600A075 RID: 41077
 	public delegate void StatisticsUpdatedCallback(Dictionary<string, string> statisticsDictionary);
 }

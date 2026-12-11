@@ -5,13 +5,13 @@ using UnityEngine.Scripting;
 
 namespace Challenges
 {
-	// Token: 0x0200196C RID: 6508
+	// Token: 0x0200197E RID: 6526
 	[Preserve]
 	public class ChallengeObjectiveTime : BaseChallengeObjective
 	{
-		// Token: 0x17001971 RID: 6513
-		// (get) Token: 0x0600C88F RID: 51343 RVA: 0x00495D87 File Offset: 0x00493F87
-		// (set) Token: 0x0600C890 RID: 51344 RVA: 0x00495D8F File Offset: 0x00493F8F
+		// Token: 0x17001987 RID: 6535
+		// (get) Token: 0x0600C8FF RID: 51455 RVA: 0x00499063 File Offset: 0x00497263
+		// (set) Token: 0x0600C900 RID: 51456 RVA: 0x0049906B File Offset: 0x0049726B
 		public float CurrentTime
 		{
 			get
@@ -25,8 +25,8 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x17001972 RID: 6514
-		// (get) Token: 0x0600C891 RID: 51345 RVA: 0x0004AC0D File Offset: 0x00048E0D
+		// Token: 0x17001988 RID: 6536
+		// (get) Token: 0x0600C901 RID: 51457 RVA: 0x0004AC75 File Offset: 0x00048E75
 		public override ChallengeObjectiveType ObjectiveType
 		{
 			get
@@ -35,8 +35,8 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x17001973 RID: 6515
-		// (get) Token: 0x0600C892 RID: 51346 RVA: 0x00495DA0 File Offset: 0x00493FA0
+		// Token: 0x17001989 RID: 6537
+		// (get) Token: 0x0600C902 RID: 51458 RVA: 0x0049907C File Offset: 0x0049727C
 		public override string DescriptionText
 		{
 			get
@@ -49,8 +49,8 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x17001974 RID: 6516
-		// (get) Token: 0x0600C893 RID: 51347 RVA: 0x00495E00 File Offset: 0x00494000
+		// Token: 0x1700198A RID: 6538
+		// (get) Token: 0x0600C903 RID: 51459 RVA: 0x004990DC File Offset: 0x004972DC
 		public override string StatusText
 		{
 			get
@@ -63,8 +63,8 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x17001975 RID: 6517
-		// (get) Token: 0x0600C894 RID: 51348 RVA: 0x00495E71 File Offset: 0x00494071
+		// Token: 0x1700198B RID: 6539
+		// (get) Token: 0x0600C904 RID: 51460 RVA: 0x0049914D File Offset: 0x0049734D
 		public override float FillAmount
 		{
 			get
@@ -73,8 +73,8 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x17001976 RID: 6518
-		// (get) Token: 0x0600C895 RID: 51349 RVA: 0x00495E80 File Offset: 0x00494080
+		// Token: 0x1700198C RID: 6540
+		// (get) Token: 0x0600C905 RID: 51461 RVA: 0x0049915C File Offset: 0x0049735C
 		public override bool NeedsConstantUIUpdate
 		{
 			get
@@ -83,24 +83,24 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C896 RID: 51350 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600C906 RID: 51462 RVA: 0x000027FC File Offset: 0x000009FC
 		public override void Init()
 		{
 		}
 
-		// Token: 0x0600C897 RID: 51351 RVA: 0x00495E8B File Offset: 0x0049408B
+		// Token: 0x0600C907 RID: 51463 RVA: 0x00499167 File Offset: 0x00497367
 		public override void HandleAddHooks()
 		{
 			QuestEventManager.Current.AddObjectiveToBeUpdated(this);
 		}
 
-		// Token: 0x0600C898 RID: 51352 RVA: 0x00495E98 File Offset: 0x00494098
+		// Token: 0x0600C908 RID: 51464 RVA: 0x00499174 File Offset: 0x00497374
 		public override void HandleRemoveHooks()
 		{
 			QuestEventManager.Current.RemoveObjectiveToBeUpdated(this);
 		}
 
-		// Token: 0x0600C899 RID: 51353 RVA: 0x00495EA8 File Offset: 0x004940A8
+		// Token: 0x0600C909 RID: 51465 RVA: 0x00499184 File Offset: 0x00497384
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void Update(float deltaTime)
 		{
@@ -126,7 +126,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C89A RID: 51354 RVA: 0x00495F5F File Offset: 0x0049415F
+		// Token: 0x0600C90A RID: 51466 RVA: 0x0049923B File Offset: 0x0049743B
 		public override void ParseElement(XElement e)
 		{
 			base.ParseElement(e);
@@ -136,21 +136,21 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C89B RID: 51355 RVA: 0x00495F9C File Offset: 0x0049419C
+		// Token: 0x0600C90B RID: 51467 RVA: 0x00499278 File Offset: 0x00497478
 		public override void Read(byte _currentVersion, PooledBinaryReader _br)
 		{
 			base.Read(_currentVersion, _br);
 			this.currentTime = _br.ReadSingle();
 		}
 
-		// Token: 0x0600C89C RID: 51356 RVA: 0x00495FB2 File Offset: 0x004941B2
+		// Token: 0x0600C90C RID: 51468 RVA: 0x0049928E File Offset: 0x0049748E
 		public override void Write(PooledBinaryWriter _bw)
 		{
 			base.Write(_bw);
 			_bw.Write(this.currentTime);
 		}
 
-		// Token: 0x0600C89D RID: 51357 RVA: 0x00495FC8 File Offset: 0x004941C8
+		// Token: 0x0600C90D RID: 51469 RVA: 0x004992A4 File Offset: 0x004974A4
 		public override void CopyValues(BaseChallengeObjective obj, BaseChallengeObjective objFromClass)
 		{
 			base.CopyValues(obj, objFromClass);
@@ -161,7 +161,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C89E RID: 51358 RVA: 0x00495FF4 File Offset: 0x004941F4
+		// Token: 0x0600C90E RID: 51470 RVA: 0x004992D0 File Offset: 0x004974D0
 		public override BaseChallengeObjective Clone()
 		{
 			return new ChallengeObjectiveTime
@@ -174,23 +174,23 @@ namespace Challenges
 			};
 		}
 
-		// Token: 0x0400971D RID: 38685
+		// Token: 0x04009788 RID: 38792
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float currentTime;
 
-		// Token: 0x0400971E RID: 38686
+		// Token: 0x04009789 RID: 38793
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float maxTime;
 
-		// Token: 0x0400971F RID: 38687
+		// Token: 0x0400978A RID: 38794
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float nextCheck;
 
-		// Token: 0x04009720 RID: 38688
+		// Token: 0x0400978B RID: 38795
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool isInvalid = true;
 
-		// Token: 0x04009721 RID: 38689
+		// Token: 0x0400978C RID: 38796
 		[PublicizedFrom(EAccessModifier.Private)]
 		public EntityPlayerLocal player;
 	}

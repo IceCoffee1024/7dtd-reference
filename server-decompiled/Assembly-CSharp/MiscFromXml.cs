@@ -5,10 +5,10 @@ using System.Globalization;
 using System.Xml.Linq;
 using UnityEngine;
 
-// Token: 0x02000D33 RID: 3379
+// Token: 0x02000D34 RID: 3380
 public static class MiscFromXml
 {
-	// Token: 0x0600666A RID: 26218 RVA: 0x00287820 File Offset: 0x00285A20
+	// Token: 0x0600668B RID: 26251 RVA: 0x00288BB0 File Offset: 0x00286DB0
 	public static IEnumerator Create(XmlFile _xmlFile)
 	{
 		XElement root = _xmlFile.XmlDoc.Root;

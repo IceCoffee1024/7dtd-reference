@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001649 RID: 5705
+// Token: 0x0200164E RID: 5710
 public class vp_WeaponThrower : MonoBehaviour
 {
-	// Token: 0x17001521 RID: 5409
-	// (get) Token: 0x0600B2C1 RID: 45761 RVA: 0x0042B9D4 File Offset: 0x00429BD4
+	// Token: 0x17001527 RID: 5415
+	// (get) Token: 0x0600B2FA RID: 45818 RVA: 0x0042E1B4 File Offset: 0x0042C3B4
 	public Transform Transform
 	{
 		get
@@ -18,8 +18,8 @@ public class vp_WeaponThrower : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17001522 RID: 5410
-	// (get) Token: 0x0600B2C2 RID: 45762 RVA: 0x0042B9F6 File Offset: 0x00429BF6
+	// Token: 0x17001528 RID: 5416
+	// (get) Token: 0x0600B2FB RID: 45819 RVA: 0x0042E1D6 File Offset: 0x0042C3D6
 	public Transform Root
 	{
 		get
@@ -32,8 +32,8 @@ public class vp_WeaponThrower : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17001523 RID: 5411
-	// (get) Token: 0x0600B2C3 RID: 45763 RVA: 0x0042BA1D File Offset: 0x00429C1D
+	// Token: 0x17001529 RID: 5417
+	// (get) Token: 0x0600B2FC RID: 45820 RVA: 0x0042E1FD File Offset: 0x0042C3FD
 	public vp_Weapon Weapon
 	{
 		get
@@ -46,8 +46,8 @@ public class vp_WeaponThrower : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17001524 RID: 5412
-	// (get) Token: 0x0600B2C4 RID: 45764 RVA: 0x0042BA53 File Offset: 0x00429C53
+	// Token: 0x1700152A RID: 5418
+	// (get) Token: 0x0600B2FD RID: 45821 RVA: 0x0042E233 File Offset: 0x0042C433
 	public vp_WeaponShooter Shooter
 	{
 		get
@@ -60,8 +60,8 @@ public class vp_WeaponThrower : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17001525 RID: 5413
-	// (get) Token: 0x0600B2C5 RID: 45765 RVA: 0x0042BA8C File Offset: 0x00429C8C
+	// Token: 0x1700152B RID: 5419
+	// (get) Token: 0x0600B2FE RID: 45822 RVA: 0x0042E26C File Offset: 0x0042C46C
 	public vp_UnitBankType UnitBankType
 	{
 		get
@@ -84,8 +84,8 @@ public class vp_WeaponThrower : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17001526 RID: 5414
-	// (get) Token: 0x0600B2C6 RID: 45766 RVA: 0x0042BAD4 File Offset: 0x00429CD4
+	// Token: 0x1700152C RID: 5420
+	// (get) Token: 0x0600B2FF RID: 45823 RVA: 0x0042E2B4 File Offset: 0x0042C4B4
 	public vp_UnitBankInstance UnitBank
 	{
 		get
@@ -104,8 +104,8 @@ public class vp_WeaponThrower : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17001527 RID: 5415
-	// (get) Token: 0x0600B2C7 RID: 45767 RVA: 0x0042BB70 File Offset: 0x00429D70
+	// Token: 0x1700152D RID: 5421
+	// (get) Token: 0x0600B300 RID: 45824 RVA: 0x0042E350 File Offset: 0x0042C550
 	public vp_ItemIdentifier ItemIdentifier
 	{
 		get
@@ -118,8 +118,8 @@ public class vp_WeaponThrower : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17001528 RID: 5416
-	// (get) Token: 0x0600B2C8 RID: 45768 RVA: 0x0042BBA6 File Offset: 0x00429DA6
+	// Token: 0x1700152E RID: 5422
+	// (get) Token: 0x0600B301 RID: 45825 RVA: 0x0042E386 File Offset: 0x0042C586
 	public vp_PlayerEventHandler Player
 	{
 		get
@@ -132,8 +132,8 @@ public class vp_WeaponThrower : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17001529 RID: 5417
-	// (get) Token: 0x0600B2C9 RID: 45769 RVA: 0x0042BBDC File Offset: 0x00429DDC
+	// Token: 0x1700152F RID: 5423
+	// (get) Token: 0x0600B302 RID: 45826 RVA: 0x0042E3BC File Offset: 0x0042C5BC
 	public vp_PlayerInventory Inventory
 	{
 		get
@@ -146,7 +146,7 @@ public class vp_WeaponThrower : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600B2CA RID: 45770 RVA: 0x0042BC14 File Offset: 0x00429E14
+	// Token: 0x0600B303 RID: 45827 RVA: 0x0042E3F4 File Offset: 0x0042C5F4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnEnable()
 	{
@@ -160,7 +160,7 @@ public class vp_WeaponThrower : MonoBehaviour
 		this.Inventory.CapsEnabled = true;
 	}
 
-	// Token: 0x0600B2CB RID: 45771 RVA: 0x0042BC66 File Offset: 0x00429E66
+	// Token: 0x0600B304 RID: 45828 RVA: 0x0042E446 File Offset: 0x0042C646
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnDisable()
 	{
@@ -171,7 +171,7 @@ public class vp_WeaponThrower : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600B2CC RID: 45772 RVA: 0x0042BC88 File Offset: 0x00429E88
+	// Token: 0x0600B305 RID: 45829 RVA: 0x0042E468 File Offset: 0x0042C668
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Start()
 	{
@@ -211,7 +211,7 @@ public class vp_WeaponThrower : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600B2CD RID: 45773 RVA: 0x0042BDAC File Offset: 0x00429FAC
+	// Token: 0x0600B306 RID: 45830 RVA: 0x0042E58C File Offset: 0x0042C78C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TryStoreAttackMinDuration()
 	{
@@ -227,7 +227,7 @@ public class vp_WeaponThrower : MonoBehaviour
 		this.Player.Attack.MinDuration = this.AttackMinDuration;
 	}
 
-	// Token: 0x0600B2CE RID: 45774 RVA: 0x0042BE01 File Offset: 0x0042A001
+	// Token: 0x0600B307 RID: 45831 RVA: 0x0042E5E1 File Offset: 0x0042C7E1
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TryRestoreAttackMinDuration()
 	{
@@ -242,8 +242,8 @@ public class vp_WeaponThrower : MonoBehaviour
 		this.Player.Attack.MinDuration = this.m_OriginalAttackMinDuration;
 	}
 
-	// Token: 0x1700152A RID: 5418
-	// (get) Token: 0x0600B2CF RID: 45775 RVA: 0x0042BE35 File Offset: 0x0042A035
+	// Token: 0x17001530 RID: 5424
+	// (get) Token: 0x0600B308 RID: 45832 RVA: 0x0042E615 File Offset: 0x0042C815
 	public bool HaveAmmoForCurrentWeapon
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -253,14 +253,14 @@ public class vp_WeaponThrower : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600B2D0 RID: 45776 RVA: 0x0042BE69 File Offset: 0x0042A069
+	// Token: 0x0600B309 RID: 45833 RVA: 0x0042E649 File Offset: 0x0042C849
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual bool TryReload()
 	{
 		return this.UnitBank != null && this.Inventory.TryReload(this.UnitBank);
 	}
 
-	// Token: 0x0600B2D1 RID: 45777 RVA: 0x0042BE88 File Offset: 0x0042A088
+	// Token: 0x0600B30A RID: 45834 RVA: 0x0042E668 File Offset: 0x0042C868
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnStart_Attack()
 	{
@@ -288,76 +288,76 @@ public class vp_WeaponThrower : MonoBehaviour
 		}, null);
 	}
 
-	// Token: 0x0600B2D2 RID: 45778 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x0600B30B RID: 45835 RVA: 0x00010C96 File Offset: 0x0000EE96
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual bool CanStart_Reload()
 	{
 		return false;
 	}
 
-	// Token: 0x0600B2D3 RID: 45779 RVA: 0x0042BF2E File Offset: 0x0042A12E
+	// Token: 0x0600B30C RID: 45836 RVA: 0x0042E70E File Offset: 0x0042C90E
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnStop_Attack()
 	{
 		this.TryReload();
 	}
 
-	// Token: 0x0600B2D4 RID: 45780 RVA: 0x0042BF37 File Offset: 0x0042A137
+	// Token: 0x0600B30D RID: 45837 RVA: 0x0042E717 File Offset: 0x0042C917
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnStop_SetWeapon()
 	{
 		this.m_UnitBank = null;
 	}
 
-	// Token: 0x04008638 RID: 34360
+	// Token: 0x0400865C RID: 34396
 	public float AttackMinDuration = 1f;
 
-	// Token: 0x04008639 RID: 34361
+	// Token: 0x0400865D RID: 34397
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public float m_OriginalAttackMinDuration;
 
-	// Token: 0x0400863A RID: 34362
+	// Token: 0x0400865E RID: 34398
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Transform m_Transform;
 
-	// Token: 0x0400863B RID: 34363
+	// Token: 0x0400865F RID: 34399
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Transform m_Root;
 
-	// Token: 0x0400863C RID: 34364
+	// Token: 0x04008660 RID: 34400
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_Weapon m_Weapon;
 
-	// Token: 0x0400863D RID: 34365
+	// Token: 0x04008661 RID: 34401
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_WeaponShooter m_Shooter;
 
-	// Token: 0x0400863E RID: 34366
+	// Token: 0x04008662 RID: 34402
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_UnitBankType m_UnitBankType;
 
-	// Token: 0x0400863F RID: 34367
+	// Token: 0x04008663 RID: 34403
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_UnitBankInstance m_UnitBank;
 
-	// Token: 0x04008640 RID: 34368
+	// Token: 0x04008664 RID: 34404
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_ItemIdentifier m_ItemIdentifier;
 
-	// Token: 0x04008641 RID: 34369
+	// Token: 0x04008665 RID: 34405
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_PlayerEventHandler m_Player;
 
-	// Token: 0x04008642 RID: 34370
+	// Token: 0x04008666 RID: 34406
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_PlayerInventory m_Inventory;

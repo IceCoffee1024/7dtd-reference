@@ -3,11 +3,11 @@ using System.Collections;
 using Platform;
 using UnityEngine;
 
-// Token: 0x02001305 RID: 4869
+// Token: 0x0200130A RID: 4874
 public class FlexibleCursor : CursorControllerAbs
 {
-	// Token: 0x17001271 RID: 4721
-	// (get) Token: 0x060099F9 RID: 39417 RVA: 0x003A5E93 File Offset: 0x003A4093
+	// Token: 0x17001275 RID: 4725
+	// (get) Token: 0x06009A30 RID: 39472 RVA: 0x003A8293 File Offset: 0x003A6493
 	public bool SoftcursorAllowed
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -17,7 +17,7 @@ public class FlexibleCursor : CursorControllerAbs
 		}
 	}
 
-	// Token: 0x060099FA RID: 39418 RVA: 0x003A7018 File Offset: 0x003A5218
+	// Token: 0x06009A31 RID: 39473 RVA: 0x003A9418 File Offset: 0x003A7618
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Awake()
 	{
@@ -48,14 +48,14 @@ public class FlexibleCursor : CursorControllerAbs
 		FlexibleCursor.SetCursor(FlexibleCursor.currentCursorType);
 	}
 
-	// Token: 0x060099FB RID: 39419 RVA: 0x003A7122 File Offset: 0x003A5322
+	// Token: 0x06009A32 RID: 39474 RVA: 0x003A9522 File Offset: 0x003A7722
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnLastInputStyleChanged(PlayerInputManager.InputStyle _style)
 	{
 		FlexibleCursor.SetCursor(FlexibleCursor.currentCursorType);
 	}
 
-	// Token: 0x060099FC RID: 39420 RVA: 0x003A611B File Offset: 0x003A431B
+	// Token: 0x06009A33 RID: 39475 RVA: 0x003A851B File Offset: 0x003A671B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnEnable()
 	{
@@ -64,7 +64,7 @@ public class FlexibleCursor : CursorControllerAbs
 		base.InitCursorBounds();
 	}
 
-	// Token: 0x060099FD RID: 39421 RVA: 0x003A712E File Offset: 0x003A532E
+	// Token: 0x06009A34 RID: 39476 RVA: 0x003A952E File Offset: 0x003A772E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDestroy()
 	{
@@ -76,14 +76,14 @@ public class FlexibleCursor : CursorControllerAbs
 		base.DestroyBase();
 	}
 
-	// Token: 0x060099FE RID: 39422 RVA: 0x003A7164 File Offset: 0x003A5364
+	// Token: 0x06009A35 RID: 39477 RVA: 0x003A9564 File Offset: 0x003A7764
 	public override void UpdateMoveSpeed()
 	{
 		CursorControllerAbs.regularSpeed = GamePrefs.GetFloat(EnumGamePrefs.OptionsInterfaceSensitivity);
 		this.speed = 500f + 1000f * CursorControllerAbs.regularSpeed;
 	}
 
-	// Token: 0x060099FF RID: 39423 RVA: 0x003A718C File Offset: 0x003A538C
+	// Token: 0x06009A36 RID: 39478 RVA: 0x003A958C File Offset: 0x003A778C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -98,7 +98,7 @@ public class FlexibleCursor : CursorControllerAbs
 		}
 	}
 
-	// Token: 0x06009A00 RID: 39424 RVA: 0x003A71E0 File Offset: 0x003A53E0
+	// Token: 0x06009A37 RID: 39479 RVA: 0x003A95E0 File Offset: 0x003A77E0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleControllerInput()
 	{
@@ -141,7 +141,7 @@ public class FlexibleCursor : CursorControllerAbs
 		this.SetScreenPosition(vector3.x, vector3.y);
 	}
 
-	// Token: 0x06009A01 RID: 39425 RVA: 0x003A73B0 File Offset: 0x003A55B0
+	// Token: 0x06009A38 RID: 39480 RVA: 0x003A97B0 File Offset: 0x003A79B0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 SnapOs(Vector3 _newPos)
 	{
@@ -169,7 +169,7 @@ public class FlexibleCursor : CursorControllerAbs
 		return this.uiCamera.cachedCamera.WorldToScreenPoint(vector);
 	}
 
-	// Token: 0x06009A02 RID: 39426 RVA: 0x003A7518 File Offset: 0x003A5718
+	// Token: 0x06009A39 RID: 39481 RVA: 0x003A9918 File Offset: 0x003A7B18
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 ConstrainCursorOs(Vector3 _newPos)
 	{
@@ -179,7 +179,7 @@ public class FlexibleCursor : CursorControllerAbs
 		return vector;
 	}
 
-	// Token: 0x06009A03 RID: 39427 RVA: 0x003A756C File Offset: 0x003A576C
+	// Token: 0x06009A3A RID: 39482 RVA: 0x003A996C File Offset: 0x003A7B6C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 ConstrainToBounds(Vector3 _newPosition)
 	{
@@ -188,92 +188,92 @@ public class FlexibleCursor : CursorControllerAbs
 		return this.currentBounds.ClosestPoint(vector);
 	}
 
-	// Token: 0x06009A04 RID: 39428 RVA: 0x003A75A0 File Offset: 0x003A57A0
+	// Token: 0x06009A3B RID: 39483 RVA: 0x003A99A0 File Offset: 0x003A7BA0
 	public override Vector2 GetScreenPosition()
 	{
 		return MouseLib.GetLocalMousePosition();
 	}
 
-	// Token: 0x06009A05 RID: 39429 RVA: 0x003A75A0 File Offset: 0x003A57A0
+	// Token: 0x06009A3C RID: 39484 RVA: 0x003A99A0 File Offset: 0x003A7BA0
 	public override Vector2 GetLocalScreenPosition()
 	{
 		return MouseLib.GetLocalMousePosition();
 	}
 
-	// Token: 0x06009A06 RID: 39430 RVA: 0x003A75A7 File Offset: 0x003A57A7
+	// Token: 0x06009A3D RID: 39485 RVA: 0x003A99A7 File Offset: 0x003A7BA7
 	public override void SetScreenPosition(Vector2 _newPosition)
 	{
 		MouseLib.SetCursorPosition((int)(_newPosition.x + 0.5f), (int)(_newPosition.y + 0.5f));
 	}
 
-	// Token: 0x06009A07 RID: 39431 RVA: 0x003A680C File Offset: 0x003A4A0C
+	// Token: 0x06009A3E RID: 39486 RVA: 0x003A8C0C File Offset: 0x003A6E0C
 	public override void SetScreenPosition(float _x, float _y)
 	{
 		this.SetScreenPosition(new Vector2(_x, _y));
 	}
 
-	// Token: 0x06009A08 RID: 39432 RVA: 0x003A75C8 File Offset: 0x003A57C8
+	// Token: 0x06009A3F RID: 39487 RVA: 0x003A99C8 File Offset: 0x003A7BC8
 	public override void ResetToCenter()
 	{
 		this.SetScreenPosition((float)(Screen.width / 2), (float)(Screen.height / 2));
 	}
 
-	// Token: 0x06009A09 RID: 39433 RVA: 0x000882A0 File Offset: 0x000864A0
+	// Token: 0x06009A40 RID: 39488 RVA: 0x000883A8 File Offset: 0x000865A8
 	public override void SetNavigationTarget(XUiView _view)
 	{
 		throw new NotImplementedException();
 	}
 
-	// Token: 0x06009A0A RID: 39434 RVA: 0x000882A0 File Offset: 0x000864A0
+	// Token: 0x06009A41 RID: 39489 RVA: 0x000883A8 File Offset: 0x000865A8
 	public override void SetNavigationTargetLater(XUiView _view)
 	{
 		throw new NotImplementedException();
 	}
 
-	// Token: 0x06009A0B RID: 39435 RVA: 0x000882A0 File Offset: 0x000864A0
+	// Token: 0x06009A42 RID: 39490 RVA: 0x000883A8 File Offset: 0x000865A8
 	public override void ResetNavigationTarget()
 	{
 		throw new NotImplementedException();
 	}
 
-	// Token: 0x06009A0C RID: 39436 RVA: 0x000882A0 File Offset: 0x000864A0
+	// Token: 0x06009A43 RID: 39491 RVA: 0x000883A8 File Offset: 0x000865A8
 	public override void SetNavigationLockView(XUiView _view, XUiView _viewToSelect = null)
 	{
 		throw new NotImplementedException();
 	}
 
-	// Token: 0x06009A0D RID: 39437 RVA: 0x000882A0 File Offset: 0x000864A0
+	// Token: 0x06009A44 RID: 39492 RVA: 0x000883A8 File Offset: 0x000865A8
 	public override bool IsWithinNavigationLockView(XUiView _view)
 	{
 		throw new NotImplementedException();
 	}
 
-	// Token: 0x06009A0E RID: 39438 RVA: 0x000882A0 File Offset: 0x000864A0
+	// Token: 0x06009A45 RID: 39493 RVA: 0x000883A8 File Offset: 0x000865A8
 	public override void RefreshSelection()
 	{
 		throw new NotImplementedException();
 	}
 
-	// Token: 0x06009A0F RID: 39439 RVA: 0x003A75E0 File Offset: 0x003A57E0
+	// Token: 0x06009A46 RID: 39494 RVA: 0x003A99E0 File Offset: 0x003A7BE0
 	public override void SetCursorHidden(bool _hidden)
 	{
 		GameManager.Instance.SetCursorEnabledOverride(_hidden, false);
 	}
 
-	// Token: 0x06009A10 RID: 39440 RVA: 0x003A75EE File Offset: 0x003A57EE
+	// Token: 0x06009A47 RID: 39495 RVA: 0x003A99EE File Offset: 0x003A7BEE
 	public override bool GetCursorHidden()
 	{
 		return GameManager.Instance.GetCursorEnabledOverride();
 	}
 
-	// Token: 0x06009A11 RID: 39441 RVA: 0x000882A0 File Offset: 0x000864A0
+	// Token: 0x06009A48 RID: 39496 RVA: 0x000883A8 File Offset: 0x000865A8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnVirtualCursorVisibleChanged()
 	{
 		throw new NotImplementedException();
 	}
 
-	// Token: 0x06009A12 RID: 39442 RVA: 0x003A75FA File Offset: 0x003A57FA
+	// Token: 0x06009A49 RID: 39497 RVA: 0x003A99FA File Offset: 0x003A7BFA
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator ApplyCursorChangeLater()
 	{
@@ -286,7 +286,7 @@ public class FlexibleCursor : CursorControllerAbs
 		yield break;
 	}
 
-	// Token: 0x06009A13 RID: 39443 RVA: 0x003A7602 File Offset: 0x003A5802
+	// Token: 0x06009A4A RID: 39498 RVA: 0x003A9A02 File Offset: 0x003A7C02
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void SetCursorTexture(Texture2D _tex, Vector2 _hotspot)
 	{
@@ -301,7 +301,7 @@ public class FlexibleCursor : CursorControllerAbs
 		}
 	}
 
-	// Token: 0x06009A14 RID: 39444 RVA: 0x003A7634 File Offset: 0x003A5834
+	// Token: 0x06009A4B RID: 39499 RVA: 0x003A9A34 File Offset: 0x003A7C34
 	public new static void SetCursor(CursorControllerAbs.ECursorType _cursorType)
 	{
 		FlexibleCursor.currentCursorType = _cursorType;
@@ -326,122 +326,122 @@ public class FlexibleCursor : CursorControllerAbs
 		}
 	}
 
-	// Token: 0x040073BD RID: 29629
+	// Token: 0x040073DF RID: 29663
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float BaseSpeed = 500f;
 
-	// Token: 0x040073BE RID: 29630
+	// Token: 0x040073E0 RID: 29664
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float SpeedModRange = 1000f;
 
-	// Token: 0x040073BF RID: 29631
+	// Token: 0x040073E1 RID: 29665
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static readonly string defaultMouseCursorResource = "@:Textures/UI/cursor01.tga";
 
-	// Token: 0x040073C0 RID: 29632
+	// Token: 0x040073E2 RID: 29666
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static readonly Vector2 defaultMouseCursorCenter = Vector2.zero;
 
-	// Token: 0x040073C1 RID: 29633
+	// Token: 0x040073E3 RID: 29667
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static readonly string defaultControllerCursorResource = "@:Textures/UI/soft_cursor";
 
-	// Token: 0x040073C2 RID: 29634
+	// Token: 0x040073E4 RID: 29668
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static readonly Vector2 defaultControllerCursorCenter = new Vector2(16f, 16f);
 
-	// Token: 0x040073C3 RID: 29635
+	// Token: 0x040073E5 RID: 29669
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static readonly string mapCursorResource = "@:Textures/UI/map_cursor.tga";
 
-	// Token: 0x040073C4 RID: 29636
+	// Token: 0x040073E6 RID: 29670
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static readonly Vector2 mapCursorCenter = new Vector2(16f, 16f);
 
-	// Token: 0x040073C5 RID: 29637
+	// Token: 0x040073E7 RID: 29671
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static Texture2D emptyCursor;
 
-	// Token: 0x040073C6 RID: 29638
+	// Token: 0x040073E8 RID: 29672
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static Texture2D defaultControllerCursor;
 
-	// Token: 0x040073C7 RID: 29639
+	// Token: 0x040073E9 RID: 29673
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static Texture2D defaultMouseCursor;
 
-	// Token: 0x040073C8 RID: 29640
+	// Token: 0x040073EA RID: 29674
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static Texture2D mapCursor;
 
-	// Token: 0x040073C9 RID: 29641
+	// Token: 0x040073EB RID: 29675
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static Texture2D currentCursorTexture;
 
-	// Token: 0x040073CA RID: 29642
+	// Token: 0x040073EC RID: 29676
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static Vector2 currentCursorHotspot;
 
-	// Token: 0x040073CB RID: 29643
+	// Token: 0x040073ED RID: 29677
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static CursorControllerAbs.ECursorType currentCursorType = CursorControllerAbs.ECursorType.Default;
 
-	// Token: 0x040073CC RID: 29644
+	// Token: 0x040073EE RID: 29678
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static Coroutine cursorUpdateCo;
 
-	// Token: 0x040073CD RID: 29645
+	// Token: 0x040073EF RID: 29679
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float speed;
 
-	// Token: 0x040073CE RID: 29646
+	// Token: 0x040073F0 RID: 29680
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float speedMultiplier = 1f;
 
-	// Token: 0x040073CF RID: 29647
+	// Token: 0x040073F1 RID: 29681
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float LastFrameTime;
 
-	// Token: 0x040073D0 RID: 29648
+	// Token: 0x040073F2 RID: 29682
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool snapped;
 
-	// Token: 0x040073D1 RID: 29649
+	// Token: 0x040073F3 RID: 29683
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float currentAcceleration;
 
-	// Token: 0x040073D2 RID: 29650
+	// Token: 0x040073F4 RID: 29684
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float OffsetSnapBounds = 0.1f;
 
-	// Token: 0x040073D3 RID: 29651
+	// Token: 0x040073F5 RID: 29685
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public PlayerInputManager.InputStyle m_lastInputStyle = PlayerInputManager.InputStyle.Count;
 
-	// Token: 0x040073D4 RID: 29652
+	// Token: 0x040073F6 RID: 29686
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const int CONTROLLER_CURSOR_MOVEMENT_LIMIT = 5;

@@ -4,17 +4,17 @@ using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02001036 RID: 4150
+// Token: 0x02001038 RID: 4152
 [Preserve]
 public class XUiC_RequiredItemStack : XUiC_ItemStack
 {
 	// Token: 0x140000DA RID: 218
-	// (add) Token: 0x060082AC RID: 33452 RVA: 0x0031C3BC File Offset: 0x0031A5BC
-	// (remove) Token: 0x060082AD RID: 33453 RVA: 0x0031C3F4 File Offset: 0x0031A5F4
+	// (add) Token: 0x060082D2 RID: 33490 RVA: 0x0031DCE4 File Offset: 0x0031BEE4
+	// (remove) Token: 0x060082D3 RID: 33491 RVA: 0x0031DD1C File Offset: 0x0031BF1C
 	public event XUiEvent_RequiredSlotFailedSwapEventHandler FailedSwap;
 
-	// Token: 0x17000F63 RID: 3939
-	// (get) Token: 0x060082AE RID: 33454 RVA: 0x0031C429 File Offset: 0x0031A629
+	// Token: 0x17000F66 RID: 3942
+	// (get) Token: 0x060082D4 RID: 33492 RVA: 0x0031DD51 File Offset: 0x0031BF51
 	public bool HasAllowedItemClass
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -24,8 +24,8 @@ public class XUiC_RequiredItemStack : XUiC_ItemStack
 		}
 	}
 
-	// Token: 0x17000F64 RID: 3940
-	// (get) Token: 0x060082AF RID: 33455 RVA: 0x0031C452 File Offset: 0x0031A652
+	// Token: 0x17000F67 RID: 3943
+	// (get) Token: 0x060082D5 RID: 33493 RVA: 0x0031DD7A File Offset: 0x0031BF7A
 	public override string ItemIcon
 	{
 		get
@@ -38,8 +38,8 @@ public class XUiC_RequiredItemStack : XUiC_ItemStack
 		}
 	}
 
-	// Token: 0x17000F65 RID: 3941
-	// (get) Token: 0x060082B0 RID: 33456 RVA: 0x0031C484 File Offset: 0x0031A684
+	// Token: 0x17000F68 RID: 3944
+	// (get) Token: 0x060082D6 RID: 33494 RVA: 0x0031DDAC File Offset: 0x0031BFAC
 	public override Color ItemIconColor
 	{
 		get
@@ -59,7 +59,7 @@ public class XUiC_RequiredItemStack : XUiC_ItemStack
 		}
 	}
 
-	// Token: 0x060082B1 RID: 33457 RVA: 0x0031C4E4 File Offset: 0x0031A6E4
+	// Token: 0x060082D7 RID: 33495 RVA: 0x0031DE0C File Offset: 0x0031C00C
 	public bool ItemAllowed(ItemStack _stack)
 	{
 		bool flag;
@@ -84,7 +84,7 @@ public class XUiC_RequiredItemStack : XUiC_ItemStack
 		return flag;
 	}
 
-	// Token: 0x060082B2 RID: 33458 RVA: 0x0031C58F File Offset: 0x0031A78F
+	// Token: 0x060082D8 RID: 33496 RVA: 0x0031DEB7 File Offset: 0x0031C0B7
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool CanSwap(ItemStack _stack)
 	{
@@ -105,7 +105,7 @@ public class XUiC_RequiredItemStack : XUiC_ItemStack
 		return flag;
 	}
 
-	// Token: 0x060082B3 RID: 33459 RVA: 0x0031C5C0 File Offset: 0x0031A7C0
+	// Token: 0x060082D9 RID: 33497 RVA: 0x0031DEE8 File Offset: 0x0031C0E8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void HandleDropOne()
 	{
@@ -118,7 +118,7 @@ public class XUiC_RequiredItemStack : XUiC_ItemStack
 		base.PlayPlaceSound(null);
 	}
 
-	// Token: 0x060082B4 RID: 33460 RVA: 0x0031C604 File Offset: 0x0031A804
+	// Token: 0x060082DA RID: 33498 RVA: 0x0031DF2C File Offset: 0x0031C12C
 	public bool TryStack(ItemStack _stack, int _countToPlace = -1)
 	{
 		if (_stack.IsEmpty())
@@ -171,20 +171,20 @@ public class XUiC_RequiredItemStack : XUiC_ItemStack
 		}
 	}
 
-	// Token: 0x060082B5 RID: 33461 RVA: 0x0031C720 File Offset: 0x0031A920
+	// Token: 0x060082DB RID: 33499 RVA: 0x0031E048 File Offset: 0x0031C248
 	public void ClearAllowedItemClasses()
 	{
 		this.IsDirty = true;
 		this.allowedItemClasses.Clear();
 	}
 
-	// Token: 0x060082B6 RID: 33462 RVA: 0x0031C734 File Offset: 0x0031A934
+	// Token: 0x060082DC RID: 33500 RVA: 0x0031E05C File Offset: 0x0031C25C
 	public void SetAllowedItemClassSingle(string _itemClassName)
 	{
 		this.SetAllowedItemClassSingle(ItemClass.GetItemClass(_itemClassName, false));
 	}
 
-	// Token: 0x060082B7 RID: 33463 RVA: 0x0031C743 File Offset: 0x0031A943
+	// Token: 0x060082DD RID: 33501 RVA: 0x0031E06B File Offset: 0x0031C26B
 	public void SetAllowedItemClassSingle(ItemClass _itemClass)
 	{
 		this.IsDirty = true;
@@ -195,7 +195,7 @@ public class XUiC_RequiredItemStack : XUiC_ItemStack
 		}
 	}
 
-	// Token: 0x060082B8 RID: 33464 RVA: 0x0031C766 File Offset: 0x0031A966
+	// Token: 0x060082DE RID: 33502 RVA: 0x0031E08E File Offset: 0x0031C28E
 	public void SetAllowedItemClasses(ItemClass[] _itemClasses)
 	{
 		this.IsDirty = true;
@@ -203,7 +203,7 @@ public class XUiC_RequiredItemStack : XUiC_ItemStack
 		this.allowedItemClasses.AddRange(_itemClasses);
 	}
 
-	// Token: 0x060082B9 RID: 33465 RVA: 0x0031C788 File Offset: 0x0031A988
+	// Token: 0x060082DF RID: 33503 RVA: 0x0031E0B0 File Offset: 0x0031C2B0
 	public static void ParseItemClassesFromString(IList<ItemClass> _targetList, string _itemClassesString)
 	{
 		XUiC_RequiredItemStack.<>c__DisplayClass22_0 CS$<>8__locals1;
@@ -225,7 +225,7 @@ public class XUiC_RequiredItemStack : XUiC_ItemStack
 		}
 	}
 
-	// Token: 0x060082BB RID: 33467 RVA: 0x0031C7FC File Offset: 0x0031A9FC
+	// Token: 0x060082E1 RID: 33505 RVA: 0x0031E124 File Offset: 0x0031C324
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static void <ParseItemClassesFromString>g__ParseTagsBasedEntry|22_0(string _text, ref XUiC_RequiredItemStack.<>c__DisplayClass22_0 A_1)
@@ -241,7 +241,7 @@ public class XUiC_RequiredItemStack : XUiC_ItemStack
 		}
 	}
 
-	// Token: 0x060082BC RID: 33468 RVA: 0x0031C8A4 File Offset: 0x0031AAA4
+	// Token: 0x060082E2 RID: 33506 RVA: 0x0031E1CC File Offset: 0x0031C3CC
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static void <ParseItemClassesFromString>g__AddItemClassByName|22_1(string _itemClassName, ref XUiC_RequiredItemStack.<>c__DisplayClass22_0 A_1)
@@ -255,7 +255,7 @@ public class XUiC_RequiredItemStack : XUiC_ItemStack
 		XUiC_RequiredItemStack.<ParseItemClassesFromString>g__AddItemClass|22_2(itemClass, ref A_1);
 	}
 
-	// Token: 0x060082BD RID: 33469 RVA: 0x0031C8DE File Offset: 0x0031AADE
+	// Token: 0x060082E3 RID: 33507 RVA: 0x0031E206 File Offset: 0x0031C406
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static void <ParseItemClassesFromString>g__AddItemClass|22_2(ItemClass _itemClass, ref XUiC_RequiredItemStack.<>c__DisplayClass22_0 A_1)
@@ -267,29 +267,29 @@ public class XUiC_RequiredItemStack : XUiC_ItemStack
 		A_1._targetList.Add(_itemClass);
 	}
 
-	// Token: 0x040060E4 RID: 24804
+	// Token: 0x040060F9 RID: 24825
 	public XUiC_RequiredItemStack.RequiredTypes RequiredType;
 
-	// Token: 0x040060E5 RID: 24805
+	// Token: 0x040060FA RID: 24826
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<ItemClass> allowedItemClasses = new List<ItemClass>();
 
-	// Token: 0x040060E6 RID: 24806
+	// Token: 0x040060FB RID: 24827
 	public bool RequiredItemOnly = true;
 
-	// Token: 0x040060E7 RID: 24807
+	// Token: 0x040060FC RID: 24828
 	public bool TakeOnly;
 
-	// Token: 0x02001037 RID: 4151
+	// Token: 0x02001039 RID: 4153
 	public enum RequiredTypes
 	{
-		// Token: 0x040060E9 RID: 24809
+		// Token: 0x040060FE RID: 24830
 		ItemClass,
-		// Token: 0x040060EA RID: 24810
+		// Token: 0x040060FF RID: 24831
 		IsPart,
-		// Token: 0x040060EB RID: 24811
+		// Token: 0x04006100 RID: 24832
 		HasQuality,
-		// Token: 0x040060EC RID: 24812
+		// Token: 0x04006101 RID: 24833
 		HasQualityNoParts
 	}
 }

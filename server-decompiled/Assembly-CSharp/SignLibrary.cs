@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Xml;
 using System.Xml.Linq;
 
-// Token: 0x02000ACF RID: 2767
+// Token: 0x02000AD1 RID: 2769
 public class SignLibrary
 {
-	// Token: 0x06005273 RID: 21107 RVA: 0x001F9A24 File Offset: 0x001F7C24
+	// Token: 0x06005296 RID: 21142 RVA: 0x001FA52C File Offset: 0x001F872C
 	public void WriteXml(string filePath)
 	{
 		XmlDocument xmlDocument = new XmlDocument();
@@ -20,7 +20,7 @@ public class SignLibrary
 		xmlDocument.SdSave(filePath);
 	}
 
-	// Token: 0x06005274 RID: 21108 RVA: 0x001F9AB4 File Offset: 0x001F7CB4
+	// Token: 0x06005297 RID: 21143 RVA: 0x001FA5BC File Offset: 0x001F87BC
 	public void ReadXml(XmlFile _xmlFile)
 	{
 		this.signs.Clear();
@@ -44,7 +44,7 @@ public class SignLibrary
 		}
 	}
 
-	// Token: 0x06005275 RID: 21109 RVA: 0x001F9B9C File Offset: 0x001F7D9C
+	// Token: 0x06005298 RID: 21144 RVA: 0x001FA6A4 File Offset: 0x001F88A4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int ReadVersion(XElement root)
 	{
@@ -63,7 +63,7 @@ public class SignLibrary
 		return num;
 	}
 
-	// Token: 0x06005276 RID: 21110 RVA: 0x001F9BF8 File Offset: 0x001F7DF8
+	// Token: 0x06005299 RID: 21145 RVA: 0x001FA700 File Offset: 0x001F8900
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XElement MigrateToCurrentVersion(XElement root, int fromVersion, XmlFile xmlFile)
 	{
@@ -93,13 +93,13 @@ public class SignLibrary
 		return xelement;
 	}
 
-	// Token: 0x04004025 RID: 16421
+	// Token: 0x04004039 RID: 16441
 	public const int CurrentVersion = 2;
 
-	// Token: 0x04004026 RID: 16422
+	// Token: 0x0400403A RID: 16442
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string VersionAttributeName = "version";
 
-	// Token: 0x04004027 RID: 16423
+	// Token: 0x0400403B RID: 16443
 	public readonly Dictionary<Guid, SignData> signs = new Dictionary<Guid, SignData>();
 }

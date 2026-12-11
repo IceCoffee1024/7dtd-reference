@@ -1,13 +1,13 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000EB7 RID: 3767
+// Token: 0x02000EB9 RID: 3769
 [Preserve]
 public class XUiC_TabSelectorTab : XUiController
 {
-	// Token: 0x17000DC2 RID: 3522
-	// (get) Token: 0x06007494 RID: 29844 RVA: 0x002C4C77 File Offset: 0x002C2E77
-	// (set) Token: 0x06007495 RID: 29845 RVA: 0x002C4C7F File Offset: 0x002C2E7F
+	// Token: 0x17000DC4 RID: 3524
+	// (get) Token: 0x060074B9 RID: 29881 RVA: 0x002C6247 File Offset: 0x002C4447
+	// (set) Token: 0x060074BA RID: 29882 RVA: 0x002C624F File Offset: 0x002C444F
 	[XuiXmlAttribute("tab_key", false)]
 	public string TabKey
 	{
@@ -27,9 +27,9 @@ public class XUiC_TabSelectorTab : XUiController
 		}
 	}
 
-	// Token: 0x17000DC3 RID: 3523
-	// (get) Token: 0x06007496 RID: 29846 RVA: 0x002C4CB1 File Offset: 0x002C2EB1
-	// (set) Token: 0x06007497 RID: 29847 RVA: 0x002C4CB9 File Offset: 0x002C2EB9
+	// Token: 0x17000DC5 RID: 3525
+	// (get) Token: 0x060074BB RID: 29883 RVA: 0x002C6281 File Offset: 0x002C4481
+	// (set) Token: 0x060074BC RID: 29884 RVA: 0x002C6289 File Offset: 0x002C4489
 	[XuiXmlAttribute("tab_caption", false)]
 	public string TabHeaderText
 	{
@@ -52,9 +52,9 @@ public class XUiC_TabSelectorTab : XUiController
 		}
 	}
 
-	// Token: 0x17000DC4 RID: 3524
-	// (get) Token: 0x06007498 RID: 29848 RVA: 0x002C4CEC File Offset: 0x002C2EEC
-	// (set) Token: 0x06007499 RID: 29849 RVA: 0x002C4CF4 File Offset: 0x002C2EF4
+	// Token: 0x17000DC6 RID: 3526
+	// (get) Token: 0x060074BD RID: 29885 RVA: 0x002C62BC File Offset: 0x002C44BC
+	// (set) Token: 0x060074BE RID: 29886 RVA: 0x002C62C4 File Offset: 0x002C44C4
 	[XuiXmlAttribute("tab_sprite", false)]
 	public string TabHeaderSprite
 	{
@@ -77,9 +77,9 @@ public class XUiC_TabSelectorTab : XUiController
 		}
 	}
 
-	// Token: 0x17000DC5 RID: 3525
-	// (get) Token: 0x0600749A RID: 29850 RVA: 0x002C4D27 File Offset: 0x002C2F27
-	// (set) Token: 0x0600749B RID: 29851 RVA: 0x002C4D30 File Offset: 0x002C2F30
+	// Token: 0x17000DC7 RID: 3527
+	// (get) Token: 0x060074BF RID: 29887 RVA: 0x002C62F7 File Offset: 0x002C44F7
+	// (set) Token: 0x060074C0 RID: 29888 RVA: 0x002C6300 File Offset: 0x002C4500
 	[XuiXmlAttribute("tab_visible", false)]
 	public bool TabVisible
 	{
@@ -108,9 +108,9 @@ public class XUiC_TabSelectorTab : XUiController
 		}
 	}
 
-	// Token: 0x17000DC6 RID: 3526
-	// (get) Token: 0x0600749C RID: 29852 RVA: 0x002C4D7E File Offset: 0x002C2F7E
-	// (set) Token: 0x0600749D RID: 29853 RVA: 0x002C4D88 File Offset: 0x002C2F88
+	// Token: 0x17000DC8 RID: 3528
+	// (get) Token: 0x060074C1 RID: 29889 RVA: 0x002C634E File Offset: 0x002C454E
+	// (set) Token: 0x060074C2 RID: 29890 RVA: 0x002C6358 File Offset: 0x002C4558
 	[XuiXmlBinding("tab_selected")]
 	public bool TabSelected
 	{
@@ -132,9 +132,9 @@ public class XUiC_TabSelectorTab : XUiController
 		}
 	}
 
-	// Token: 0x17000DC7 RID: 3527
-	// (get) Token: 0x0600749E RID: 29854 RVA: 0x002C4DD5 File Offset: 0x002C2FD5
-	// (set) Token: 0x0600749F RID: 29855 RVA: 0x002C4DDD File Offset: 0x002C2FDD
+	// Token: 0x17000DC9 RID: 3529
+	// (get) Token: 0x060074C3 RID: 29891 RVA: 0x002C63A5 File Offset: 0x002C45A5
+	// (set) Token: 0x060074C4 RID: 29892 RVA: 0x002C63AD File Offset: 0x002C45AD
 	[XuiXmlBinding("tab_highlight")]
 	public bool TabHighlight
 	{
@@ -154,7 +154,7 @@ public class XUiC_TabSelectorTab : XUiController
 		}
 	}
 
-	// Token: 0x060074A0 RID: 29856 RVA: 0x002C4E03 File Offset: 0x002C3003
+	// Token: 0x060074C5 RID: 29893 RVA: 0x002C63D3 File Offset: 0x002C45D3
 	[XuiXmlAttribute("tab_caption_key", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void attributeTabCaptionKey(string _value)
@@ -162,48 +162,48 @@ public class XUiC_TabSelectorTab : XUiController
 		this.TabHeaderText = Localization.Get(_value, false, null);
 	}
 
-	// Token: 0x060074A1 RID: 29857 RVA: 0x002C4E13 File Offset: 0x002C3013
+	// Token: 0x060074C6 RID: 29894 RVA: 0x002C63E3 File Offset: 0x002C45E3
 	public override void Init()
 	{
 		base.Init();
 		this.parentSelector = base.GetParentByType<XUiC_TabSelector>();
 	}
 
-	// Token: 0x060074A2 RID: 29858 RVA: 0x002926AB File Offset: 0x002908AB
+	// Token: 0x060074C7 RID: 29895 RVA: 0x00293A3B File Offset: 0x00291C3B
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
 		base.handleDirtyUpdateDefault();
 	}
 
-	// Token: 0x040056F5 RID: 22261
+	// Token: 0x0400570A RID: 22282
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TabSelector parentSelector;
 
-	// Token: 0x040056F6 RID: 22262
+	// Token: 0x0400570B RID: 22283
 	public XUiC_TabSelectorButton TabButton;
 
-	// Token: 0x040056F7 RID: 22263
+	// Token: 0x0400570C RID: 22284
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string tabKey;
 
-	// Token: 0x040056F8 RID: 22264
+	// Token: 0x0400570D RID: 22285
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string tabHeaderText;
 
-	// Token: 0x040056F9 RID: 22265
+	// Token: 0x0400570E RID: 22286
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string tabHeaderSprite;
 
-	// Token: 0x040056FA RID: 22266
+	// Token: 0x0400570F RID: 22287
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool tabVisible = true;
 
-	// Token: 0x040056FB RID: 22267
+	// Token: 0x04005710 RID: 22288
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool tabSelected;
 
-	// Token: 0x040056FC RID: 22268
+	// Token: 0x04005711 RID: 22289
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool tabHighlight;
 }

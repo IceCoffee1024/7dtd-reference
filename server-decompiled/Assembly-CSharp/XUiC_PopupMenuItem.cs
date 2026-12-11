@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000D65 RID: 3429
+// Token: 0x02000D66 RID: 3430
 [Preserve]
 public class XUiC_PopupMenuItem : XUiController
 {
-	// Token: 0x17000B1E RID: 2846
-	// (get) Token: 0x060067CB RID: 26571 RVA: 0x002935F3 File Offset: 0x002917F3
+	// Token: 0x17000B1F RID: 2847
+	// (get) Token: 0x060067EC RID: 26604 RVA: 0x00294983 File Offset: 0x00292B83
 	[XuiXmlBinding("menuicon")]
 	public string Icon
 	{
@@ -18,8 +18,8 @@ public class XUiC_PopupMenuItem : XUiController
 		}
 	}
 
-	// Token: 0x17000B1F RID: 2847
-	// (get) Token: 0x060067CC RID: 26572 RVA: 0x00293610 File Offset: 0x00291810
+	// Token: 0x17000B20 RID: 2848
+	// (get) Token: 0x060067ED RID: 26605 RVA: 0x002949A0 File Offset: 0x00292BA0
 	[XuiXmlBinding("menutext")]
 	public string Text
 	{
@@ -31,8 +31,8 @@ public class XUiC_PopupMenuItem : XUiController
 		}
 	}
 
-	// Token: 0x17000B20 RID: 2848
-	// (get) Token: 0x060067CD RID: 26573 RVA: 0x0029362D File Offset: 0x0029182D
+	// Token: 0x17000B21 RID: 2849
+	// (get) Token: 0x060067EE RID: 26606 RVA: 0x002949BD File Offset: 0x00292BBD
 	[XuiXmlBinding("enabled")]
 	public bool EntryEnabled
 	{
@@ -44,8 +44,8 @@ public class XUiC_PopupMenuItem : XUiController
 		}
 	}
 
-	// Token: 0x17000B21 RID: 2849
-	// (get) Token: 0x060067CE RID: 26574 RVA: 0x00293640 File Offset: 0x00291840
+	// Token: 0x17000B22 RID: 2850
+	// (get) Token: 0x060067EF RID: 26607 RVA: 0x002949D0 File Offset: 0x00292BD0
 	[XuiXmlBinding("hovered")]
 	public bool EntryHovered
 	{
@@ -56,8 +56,8 @@ public class XUiC_PopupMenuItem : XUiController
 		}
 	}
 
-	// Token: 0x17000B22 RID: 2850
-	// (get) Token: 0x060067CF RID: 26575 RVA: 0x00293648 File Offset: 0x00291848
+	// Token: 0x17000B23 RID: 2851
+	// (get) Token: 0x060067F0 RID: 26608 RVA: 0x002949D8 File Offset: 0x00292BD8
 	[XuiXmlBinding("type")]
 	public XUiC_PopupMenuItem.EEntryType EntryType
 	{
@@ -73,14 +73,14 @@ public class XUiC_PopupMenuItem : XUiController
 		}
 	}
 
-	// Token: 0x060067D0 RID: 26576 RVA: 0x0029365B File Offset: 0x0029185B
+	// Token: 0x060067F1 RID: 26609 RVA: 0x002949EB File Offset: 0x00292BEB
 	public override void Init()
 	{
 		base.Init();
 		this.label.Overflow = UILabel.Overflow.ResizeFreely;
 	}
 
-	// Token: 0x060067D1 RID: 26577 RVA: 0x0029366F File Offset: 0x0029186F
+	// Token: 0x060067F2 RID: 26610 RVA: 0x002949FF File Offset: 0x00292BFF
 	[XuiBindEvent("OnHoveredStateChanged", "slider")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void sliderHoveredChanged(XUiController _sender, bool _isOverMainArea, bool _isOverAnyPart)
@@ -88,7 +88,7 @@ public class XUiC_PopupMenuItem : XUiController
 		this.OnHovered(this, _isOverAnyPart);
 	}
 
-	// Token: 0x060067D2 RID: 26578 RVA: 0x00293679 File Offset: 0x00291879
+	// Token: 0x060067F3 RID: 26611 RVA: 0x00294A09 File Offset: 0x00292C09
 	[XuiBindEvent("OnHover", null)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnHovered(XUiController _sender, bool _isOver)
@@ -98,7 +98,7 @@ public class XUiC_PopupMenuItem : XUiController
 		base.RefreshBindings();
 	}
 
-	// Token: 0x060067D3 RID: 26579 RVA: 0x00293694 File Offset: 0x00291894
+	// Token: 0x060067F4 RID: 26612 RVA: 0x00294A24 File Offset: 0x00292C24
 	[XuiBindEvent("OnPress", null)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onPressed(XUiController _sender, int _mouseButton)
@@ -119,7 +119,7 @@ public class XUiC_PopupMenuItem : XUiController
 		}
 	}
 
-	// Token: 0x060067D4 RID: 26580 RVA: 0x002936CE File Offset: 0x002918CE
+	// Token: 0x060067F5 RID: 26613 RVA: 0x00294A5E File Offset: 0x00292C5E
 	[XuiBindEvent("OnValueChanged", "slider")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onValueChanged(XUiController _sender, double _oldValue, double _newValue)
@@ -138,7 +138,7 @@ public class XUiC_PopupMenuItem : XUiController
 		}
 	}
 
-	// Token: 0x060067D5 RID: 26581 RVA: 0x00293704 File Offset: 0x00291904
+	// Token: 0x060067F6 RID: 26614 RVA: 0x00294A94 File Offset: 0x00292C94
 	public int SetEntry(XUiC_PopupMenuItem.Entry _entry)
 	{
 		this.itemEntry = _entry;
@@ -161,57 +161,57 @@ public class XUiC_PopupMenuItem : XUiController
 		return (int)this.label.PrintedSize.x;
 	}
 
-	// Token: 0x04005024 RID: 20516
+	// Token: 0x04005037 RID: 20535
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isOver;
 
-	// Token: 0x04005025 RID: 20517
+	// Token: 0x04005038 RID: 20536
 	[XuiBindParent(true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_PopupMenu parentPopup;
 
-	// Token: 0x04005026 RID: 20518
+	// Token: 0x04005039 RID: 20537
 	[XuiBindComponent("lblText", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_Label label;
 
-	// Token: 0x04005027 RID: 20519
+	// Token: 0x0400503A RID: 20538
 	[XuiBindComponent(true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxFloat slider;
 
-	// Token: 0x04005028 RID: 20520
+	// Token: 0x0400503B RID: 20539
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_PopupMenuItem.Entry itemEntry;
 
-	// Token: 0x02000D66 RID: 3430
+	// Token: 0x02000D67 RID: 3431
 	public enum EEntryType
 	{
-		// Token: 0x0400502A RID: 20522
+		// Token: 0x0400503D RID: 20541
 		Button,
-		// Token: 0x0400502B RID: 20523
+		// Token: 0x0400503E RID: 20542
 		Slider
 	}
 
-	// Token: 0x02000D67 RID: 3431
+	// Token: 0x02000D68 RID: 3432
 	public class Entry
 	{
-		// Token: 0x17000B23 RID: 2851
-		// (get) Token: 0x060067D7 RID: 26583 RVA: 0x00293798 File Offset: 0x00291998
-		// (set) Token: 0x060067D8 RID: 26584 RVA: 0x002937A0 File Offset: 0x002919A0
+		// Token: 0x17000B24 RID: 2852
+		// (get) Token: 0x060067F8 RID: 26616 RVA: 0x00294B28 File Offset: 0x00292D28
+		// (set) Token: 0x060067F9 RID: 26617 RVA: 0x00294B30 File Offset: 0x00292D30
 		public object Tag { get; set; }
 
 		// Token: 0x1400008C RID: 140
-		// (add) Token: 0x060067D9 RID: 26585 RVA: 0x002937AC File Offset: 0x002919AC
-		// (remove) Token: 0x060067DA RID: 26586 RVA: 0x002937E4 File Offset: 0x002919E4
+		// (add) Token: 0x060067FA RID: 26618 RVA: 0x00294B3C File Offset: 0x00292D3C
+		// (remove) Token: 0x060067FB RID: 26619 RVA: 0x00294B74 File Offset: 0x00292D74
 		public event XUiC_PopupMenuItem.Entry.MenuItemClickedDelegate ItemClicked;
 
 		// Token: 0x1400008D RID: 141
-		// (add) Token: 0x060067DB RID: 26587 RVA: 0x0029381C File Offset: 0x00291A1C
-		// (remove) Token: 0x060067DC RID: 26588 RVA: 0x00293854 File Offset: 0x00291A54
+		// (add) Token: 0x060067FC RID: 26620 RVA: 0x00294BAC File Offset: 0x00292DAC
+		// (remove) Token: 0x060067FD RID: 26621 RVA: 0x00294BE4 File Offset: 0x00292DE4
 		public event XUiC_PopupMenuItem.Entry.MenuItemValueChangedDelegate ValueChanged;
 
-		// Token: 0x060067DD RID: 26589 RVA: 0x00293889 File Offset: 0x00291A89
+		// Token: 0x060067FE RID: 26622 RVA: 0x00294C19 File Offset: 0x00292E19
 		public void HandleItemClicked()
 		{
 			XUiC_PopupMenuItem.Entry.MenuItemClickedDelegate itemClicked = this.ItemClicked;
@@ -222,7 +222,7 @@ public class XUiC_PopupMenuItem : XUiController
 			itemClicked(this);
 		}
 
-		// Token: 0x060067DE RID: 26590 RVA: 0x0029389C File Offset: 0x00291A9C
+		// Token: 0x060067FF RID: 26623 RVA: 0x00294C2C File Offset: 0x00292E2C
 		public void HandleValueChanged(double _newValue)
 		{
 			this.Value = _newValue;
@@ -234,7 +234,7 @@ public class XUiC_PopupMenuItem : XUiController
 			valueChanged(this, this.Value);
 		}
 
-		// Token: 0x060067DF RID: 26591 RVA: 0x002938BC File Offset: 0x00291ABC
+		// Token: 0x06006800 RID: 26624 RVA: 0x00294C4C File Offset: 0x00292E4C
 		public Entry(string _text, string _iconName, bool _isEnabled = true, object _tag = null, XUiC_PopupMenuItem.Entry.MenuItemClickedDelegate _handler = null)
 		{
 			this.Text = _text;
@@ -248,7 +248,7 @@ public class XUiC_PopupMenuItem : XUiController
 			}
 		}
 
-		// Token: 0x060067E0 RID: 26592 RVA: 0x002938F4 File Offset: 0x00291AF4
+		// Token: 0x06006801 RID: 26625 RVA: 0x00294C84 File Offset: 0x00292E84
 		public Entry(string _text, string _iconName, double _initialValue, bool _isEnabled = true, object _tag = null, XUiC_PopupMenuItem.Entry.MenuItemValueChangedDelegate _handler = null)
 		{
 			this.Text = _text;
@@ -263,27 +263,27 @@ public class XUiC_PopupMenuItem : XUiController
 			}
 		}
 
-		// Token: 0x0400502C RID: 20524
+		// Token: 0x0400503F RID: 20543
 		public readonly string Text;
 
-		// Token: 0x0400502D RID: 20525
+		// Token: 0x04005040 RID: 20544
 		public readonly string IconName;
 
-		// Token: 0x0400502E RID: 20526
+		// Token: 0x04005041 RID: 20545
 		public readonly bool IsEnabled;
 
-		// Token: 0x0400502F RID: 20527
+		// Token: 0x04005042 RID: 20546
 		public double Value;
 
-		// Token: 0x04005031 RID: 20529
+		// Token: 0x04005044 RID: 20548
 		public readonly XUiC_PopupMenuItem.EEntryType EntryType;
 
-		// Token: 0x02000D68 RID: 3432
-		// (Invoke) Token: 0x060067E2 RID: 26594
+		// Token: 0x02000D69 RID: 3433
+		// (Invoke) Token: 0x06006803 RID: 26627
 		public delegate void MenuItemClickedDelegate(XUiC_PopupMenuItem.Entry _entry);
 
-		// Token: 0x02000D69 RID: 3433
-		// (Invoke) Token: 0x060067E6 RID: 26598
+		// Token: 0x02000D6A RID: 3434
+		// (Invoke) Token: 0x06006807 RID: 26631
 		public delegate void MenuItemValueChangedDelegate(XUiC_PopupMenuItem.Entry _entry, double _newValue);
 	}
 }

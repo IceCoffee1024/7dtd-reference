@@ -5,11 +5,11 @@ using UnityEngine.Scripting;
 
 namespace RaycastPathing
 {
-	// Token: 0x0200192F RID: 6447
+	// Token: 0x02001941 RID: 6465
 	[Preserve]
 	public class RaycastPathWorldUtils
 	{
-		// Token: 0x0600C679 RID: 50809 RVA: 0x0048CD94 File Offset: 0x0048AF94
+		// Token: 0x0600C6E9 RID: 50921 RVA: 0x00490078 File Offset: 0x0048E278
 		public static Vector3i GetBlockPosition(Vector3 worldPos)
 		{
 			Vector3i vector3i = new Vector3i(worldPos);
@@ -17,13 +17,13 @@ namespace RaycastPathing
 			return vector3i + Vector3i.FromVector3Rounded(vector);
 		}
 
-		// Token: 0x0600C67A RID: 50810 RVA: 0x0048CDC3 File Offset: 0x0048AFC3
+		// Token: 0x0600C6EA RID: 50922 RVA: 0x004900A7 File Offset: 0x0048E2A7
 		public static Vector3 GetCenterPosition(Vector3 worldPos, float scale = 1f)
 		{
 			return worldPos + Vector3.one * 0.5f * scale;
 		}
 
-		// Token: 0x0600C67B RID: 50811 RVA: 0x0048CDE0 File Offset: 0x0048AFE0
+		// Token: 0x0600C6EB RID: 50923 RVA: 0x004900C4 File Offset: 0x0048E2C4
 		public static bool IsConfinedSpace(World world, Vector3 point, float dist, bool debugDraw = false)
 		{
 			int num = 0;
@@ -38,20 +38,20 @@ namespace RaycastPathing
 			return (float)num < dist * dist;
 		}
 
-		// Token: 0x0600C67C RID: 50812 RVA: 0x0048CE27 File Offset: 0x0048B027
+		// Token: 0x0600C6EC RID: 50924 RVA: 0x0049010B File Offset: 0x0048E30B
 		public static bool IsUnderground(Vector3 target)
 		{
 			return Physics.Raycast(new Ray(target + RaycastPathWorldUtils.underGroundTestOffset - Origin.position, Vector3.down), RaycastPathWorldUtils.underGroundTestOffset.y, 268500992);
 		}
 
-		// Token: 0x0600C67D RID: 50813 RVA: 0x0048CE5C File Offset: 0x0048B05C
+		// Token: 0x0600C6ED RID: 50925 RVA: 0x00490140 File Offset: 0x0048E340
 		public static bool isPosUnderWater(World world, Vector3 pos)
 		{
 			Vector3i blockPosition = RaycastPathWorldUtils.GetBlockPosition(pos);
 			return world.GetBlock(blockPosition).type == 240;
 		}
 
-		// Token: 0x0600C67E RID: 50814 RVA: 0x0048CE88 File Offset: 0x0048B088
+		// Token: 0x0600C6EE RID: 50926 RVA: 0x0049016C File Offset: 0x0048E36C
 		public static cPathNodeType getBlockType(World world, RaycastNode current, Vector3 adjacentCenter)
 		{
 			Vector3i vector3i = World.worldToBlockPos(adjacentCenter);
@@ -80,7 +80,7 @@ namespace RaycastPathing
 			return cPathNodeType;
 		}
 
-		// Token: 0x0600C67F RID: 50815 RVA: 0x0048CF08 File Offset: 0x0048B108
+		// Token: 0x0600C6EF RID: 50927 RVA: 0x004901EC File Offset: 0x0048E3EC
 		public static cPathNodeType getBlockType(World world, Vector3i pos)
 		{
 			BlockValue block = world.GetBlock(pos);
@@ -100,7 +100,7 @@ namespace RaycastPathing
 			return cPathNodeType;
 		}
 
-		// Token: 0x0600C680 RID: 50816 RVA: 0x0048CF44 File Offset: 0x0048B144
+		// Token: 0x0600C6F0 RID: 50928 RVA: 0x00490228 File Offset: 0x0048E428
 		public static List<RaycastNode> ScanBlocksAround(World world, Vector3 point, float dist, bool debugDraw = false)
 		{
 			List<RaycastNode> list = new List<RaycastNode>();
@@ -147,7 +147,7 @@ namespace RaycastPathing
 			return list2;
 		}
 
-		// Token: 0x0600C681 RID: 50817 RVA: 0x0048D0E8 File Offset: 0x0048B2E8
+		// Token: 0x0600C6F1 RID: 50929 RVA: 0x004903CC File Offset: 0x0048E5CC
 		public static List<RaycastNode> ScanVolume(World world, Vector3 pos, bool useTarget = false, bool useDiagnols = false, bool debugDraw = false, float duration = 0f)
 		{
 			List<RaycastNode> list = new List<RaycastNode>();
@@ -184,7 +184,7 @@ namespace RaycastPathing
 			return list;
 		}
 
-		// Token: 0x0600C682 RID: 50818 RVA: 0x0048D1E4 File Offset: 0x0048B3E4
+		// Token: 0x0600C6F2 RID: 50930 RVA: 0x004904C8 File Offset: 0x0048E6C8
 		public static RaycastNode FindNodeType(List<RaycastNode> nodes, cPathNodeType targetType = cPathNodeType.Air)
 		{
 			RaycastNode raycastNode = null;
@@ -198,7 +198,7 @@ namespace RaycastPathing
 			return raycastNode;
 		}
 
-		// Token: 0x0600C683 RID: 50819 RVA: 0x0048D21C File Offset: 0x0048B41C
+		// Token: 0x0600C6F3 RID: 50931 RVA: 0x00490500 File Offset: 0x0048E700
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static RaycastNode InitNeighborNode(World world, RaycastNode current, Vector3i adjacentPos, bool debugDraw = false, float duration = 0f)
 		{
@@ -221,13 +221,13 @@ namespace RaycastPathing
 			return raycastNode;
 		}
 
-		// Token: 0x0600C684 RID: 50820 RVA: 0x0048D2AF File Offset: 0x0048B4AF
+		// Token: 0x0600C6F4 RID: 50932 RVA: 0x00490593 File Offset: 0x0048E793
 		public static float getH(Vector3 from, Vector3 to)
 		{
 			return Mathf.Abs(from.x - to.x) + Mathf.Abs(from.y - to.y) + Mathf.Abs(from.z - to.z);
 		}
 
-		// Token: 0x0600C685 RID: 50821 RVA: 0x0048D2EC File Offset: 0x0048B4EC
+		// Token: 0x0600C6F5 RID: 50933 RVA: 0x004905D0 File Offset: 0x0048E7D0
 		public static List<FloodFillNode> ScanNeighborNodes(World world, FloodFillPath path, FloodFillNode current, bool useDiagnols = false)
 		{
 			List<FloodFillNode> list = new List<FloodFillNode>();
@@ -253,7 +253,7 @@ namespace RaycastPathing
 			return list;
 		}
 
-		// Token: 0x0600C686 RID: 50822 RVA: 0x0048D418 File Offset: 0x0048B618
+		// Token: 0x0600C6F6 RID: 50934 RVA: 0x004906FC File Offset: 0x0048E8FC
 		public static FloodFillNode BuildNeighborNode(World world, FloodFillPath path, FloodFillNode current, Vector3i adjacentPos, bool debugDraw = false)
 		{
 			Vector3 vector = World.blockToTransformPos(adjacentPos) + Vector3.up * 0.5f;
@@ -277,7 +277,7 @@ namespace RaycastPathing
 			return floodFillNode;
 		}
 
-		// Token: 0x0600C687 RID: 50823 RVA: 0x0048D4E4 File Offset: 0x0048B6E4
+		// Token: 0x0600C6F7 RID: 50935 RVA: 0x004907C8 File Offset: 0x0048E9C8
 		public static bool HasSubBlocks(World world, RaycastNode current, Vector3 spacialCenter, bool debugDraw = false, float duration = 0f)
 		{
 			int num = 0;
@@ -292,7 +292,7 @@ namespace RaycastPathing
 			return num > 0;
 		}
 
-		// Token: 0x0600C688 RID: 50824 RVA: 0x0048D528 File Offset: 0x0048B728
+		// Token: 0x0600C6F8 RID: 50936 RVA: 0x0049080C File Offset: 0x0048EA0C
 		public static List<RaycastNode> ScanChildBlocksAround(World world, RaycastNode current, Vector3 spacialCenter, bool debugDraw = false, float duration = 0f)
 		{
 			List<RaycastNode> list = new List<RaycastNode>();
@@ -336,7 +336,7 @@ namespace RaycastPathing
 			return list;
 		}
 
-		// Token: 0x0600C689 RID: 50825 RVA: 0x0048D640 File Offset: 0x0048B840
+		// Token: 0x0600C6F9 RID: 50937 RVA: 0x00490924 File Offset: 0x0048EB24
 		public static List<RaycastNode> ScanPath(World world, Vector3 fromPos, List<Vector3> path, bool useDiagnols, bool debugDraw = false, float duration = 0f)
 		{
 			List<RaycastNode> list = new List<RaycastNode>();
@@ -349,7 +349,7 @@ namespace RaycastPathing
 			return list;
 		}
 
-		// Token: 0x0600C68A RID: 50826 RVA: 0x0048D688 File Offset: 0x0048B888
+		// Token: 0x0600C6FA RID: 50938 RVA: 0x0049096C File Offset: 0x0048EB6C
 		public static RaycastNode ScanPoint(World world, Vector3 worldPos, Vector3 fromPos, bool useDiagnols, bool debugDraw = false, float duration = 0f)
 		{
 			RaycastNode raycastNode = RaycastPathWorldUtils.CreateNode(world, World.worldToBlockPos(worldPos).ToVector3Center(), null, false, 0f);
@@ -387,7 +387,7 @@ namespace RaycastPathing
 			return raycastNode;
 		}
 
-		// Token: 0x0600C68B RID: 50827 RVA: 0x0048D7A8 File Offset: 0x0048B9A8
+		// Token: 0x0600C6FB RID: 50939 RVA: 0x00490A8C File Offset: 0x0048EC8C
 		public static cPathNodeType GetBlockType(World world, Vector3 toPos)
 		{
 			Vector3i vector3i = World.worldToBlockPos(toPos);
@@ -412,7 +412,7 @@ namespace RaycastPathing
 			return cPathNodeType.Air;
 		}
 
-		// Token: 0x0600C68C RID: 50828 RVA: 0x0048D824 File Offset: 0x0048BA24
+		// Token: 0x0600C6FC RID: 50940 RVA: 0x00490B08 File Offset: 0x0048ED08
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static RaycastNode CreateNode(World world, Vector3 worldPos, RaycastNode parent = null, bool debugDraw = false, float duration = 0f)
 		{
@@ -448,7 +448,7 @@ namespace RaycastPathing
 			return raycastNode;
 		}
 
-		// Token: 0x0600C68D RID: 50829 RVA: 0x0048D8D0 File Offset: 0x0048BAD0
+		// Token: 0x0600C6FD RID: 50941 RVA: 0x00490BB4 File Offset: 0x0048EDB4
 		public static List<RaycastNode> CreateChildNodes(World world, Vector3 worldPos, bool debugDraw = false, float duration = 0f)
 		{
 			List<RaycastNode> list = new List<RaycastNode>();
@@ -473,7 +473,7 @@ namespace RaycastPathing
 			return list;
 		}
 
-		// Token: 0x0600C68E RID: 50830 RVA: 0x0048D974 File Offset: 0x0048BB74
+		// Token: 0x0600C6FE RID: 50942 RVA: 0x00490C58 File Offset: 0x0048EE58
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static RaycastNode ProcNeighborNodes(List<RaycastNode> currentNeighbors, RaycastNode current)
 		{
@@ -527,7 +527,7 @@ namespace RaycastPathing
 			return raycastNode7;
 		}
 
-		// Token: 0x0600C68F RID: 50831 RVA: 0x0048DB14 File Offset: 0x0048BD14
+		// Token: 0x0600C6FF RID: 50943 RVA: 0x00490DF8 File Offset: 0x0048EFF8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static int GetChildAirblockCount(World world, Vector3 worldPos, bool debugDraw = false, float duration = 0f)
 		{
@@ -543,7 +543,7 @@ namespace RaycastPathing
 			return num;
 		}
 
-		// Token: 0x0600C690 RID: 50832 RVA: 0x0048DB54 File Offset: 0x0048BD54
+		// Token: 0x0600C700 RID: 50944 RVA: 0x00490E38 File Offset: 0x0048F038
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static bool HasChildNodes(World world, Vector3 worldPos, bool debugDraw = false, float duration = 0f)
 		{
@@ -551,14 +551,14 @@ namespace RaycastPathing
 			return childAirblockCount > 0 && childAirblockCount < RaycastPathWorldUtils.quarterBlockOffsets.Length;
 		}
 
-		// Token: 0x0600C691 RID: 50833 RVA: 0x0048DB7B File Offset: 0x0048BD7B
+		// Token: 0x0600C701 RID: 50945 RVA: 0x00490E5F File Offset: 0x0048F05F
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static bool AreChildrenAir(World world, Vector3 worldPos, bool debugDraw = false, float duration = 0f)
 		{
 			return RaycastPathWorldUtils.GetChildAirblockCount(world, worldPos, debugDraw, duration) == RaycastPathWorldUtils.quarterBlockOffsets.Length;
 		}
 
-		// Token: 0x040095F1 RID: 38385
+		// Token: 0x0400965C RID: 38492
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static Vector3i[] mainBlockAxis = new Vector3i[]
 		{
@@ -570,7 +570,7 @@ namespace RaycastPathing
 			new Vector3i(0, -1, 0)
 		};
 
-		// Token: 0x040095F2 RID: 38386
+		// Token: 0x0400965D RID: 38493
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static Vector3i[] diagonalBlockAxis = new Vector3i[]
 		{
@@ -596,7 +596,7 @@ namespace RaycastPathing
 			new Vector3i(-1, -1, -1)
 		};
 
-		// Token: 0x040095F3 RID: 38387
+		// Token: 0x0400965E RID: 38494
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static Vector3[] subBlockOffsets = new Vector3[]
 		{
@@ -610,7 +610,7 @@ namespace RaycastPathing
 			new Vector3(0f, 0f, 0f)
 		};
 
-		// Token: 0x040095F4 RID: 38388
+		// Token: 0x0400965F RID: 38495
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static Vector3[] quarterBlockOffsets = new Vector3[]
 		{
@@ -624,11 +624,11 @@ namespace RaycastPathing
 			new Vector3(-0.25f, -0.25f, -0.25f)
 		};
 
-		// Token: 0x040095F5 RID: 38389
+		// Token: 0x04009660 RID: 38496
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static Vector3 underGroundTestOffset = new Vector3(0f, 255f, 0f);
 
-		// Token: 0x040095F6 RID: 38390
+		// Token: 0x04009661 RID: 38497
 		public const int cPathLayer = 1073807360;
 	}
 }

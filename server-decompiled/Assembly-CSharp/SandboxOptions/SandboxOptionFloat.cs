@@ -2,11 +2,11 @@
 
 namespace SandboxOptions
 {
-	// Token: 0x020018F2 RID: 6386
+	// Token: 0x02001904 RID: 6404
 	public class SandboxOptionFloat : BaseSandboxOption
 	{
-		// Token: 0x170018C7 RID: 6343
-		// (get) Token: 0x0600C485 RID: 50309 RVA: 0x0002F260 File Offset: 0x0002D460
+		// Token: 0x170018DD RID: 6365
+		// (get) Token: 0x0600C4F5 RID: 50421 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 		public override BaseSandboxOption.OptionTypes OptionType
 		{
 			get
@@ -15,7 +15,7 @@ namespace SandboxOptions
 			}
 		}
 
-		// Token: 0x0600C486 RID: 50310 RVA: 0x00482888 File Offset: 0x00480A88
+		// Token: 0x0600C4F6 RID: 50422 RVA: 0x00485B6C File Offset: 0x00483D6C
 		public SandboxOptionFloat(SandboxOptions option, string optionName, string categoryName, string valueSetName, float defaultValue, bool newUISection = false, SandboxOptionFloat.DisabledOptionsOnValue disabledOptions = null)
 			: base(option, optionName, categoryName, valueSetName, newUISection)
 		{
@@ -23,26 +23,26 @@ namespace SandboxOptions
 			this.DisabledOptions = disabledOptions;
 		}
 
-		// Token: 0x0600C487 RID: 50311 RVA: 0x004828B2 File Offset: 0x00480AB2
+		// Token: 0x0600C4F7 RID: 50423 RVA: 0x00485B96 File Offset: 0x00483D96
 		public override float GetFloatValue()
 		{
 			return this.CurrentValue;
 		}
 
-		// Token: 0x0600C488 RID: 50312 RVA: 0x004828BA File Offset: 0x00480ABA
+		// Token: 0x0600C4F8 RID: 50424 RVA: 0x00485B9E File Offset: 0x00483D9E
 		public override int GetIntValue()
 		{
 			return (int)(this.CurrentValue * 100f);
 		}
 
-		// Token: 0x0600C489 RID: 50313 RVA: 0x004828C9 File Offset: 0x00480AC9
+		// Token: 0x0600C4F9 RID: 50425 RVA: 0x00485BAD File Offset: 0x00483DAD
 		public override object GetValue()
 		{
 			return this.GetFloatValue();
 		}
 
-		// Token: 0x170018C8 RID: 6344
-		// (get) Token: 0x0600C48A RID: 50314 RVA: 0x004828D6 File Offset: 0x00480AD6
+		// Token: 0x170018DE RID: 6366
+		// (get) Token: 0x0600C4FA RID: 50426 RVA: 0x00485BBA File Offset: 0x00483DBA
 		public override string ValueText
 		{
 			get
@@ -51,7 +51,7 @@ namespace SandboxOptions
 			}
 		}
 
-		// Token: 0x0600C48B RID: 50315 RVA: 0x004828E4 File Offset: 0x00480AE4
+		// Token: 0x0600C4FB RID: 50427 RVA: 0x00485BC8 File Offset: 0x00483DC8
 		public override void SetValue(string value)
 		{
 			float num;
@@ -61,61 +61,61 @@ namespace SandboxOptions
 			}
 		}
 
-		// Token: 0x0600C48C RID: 50316 RVA: 0x00482911 File Offset: 0x00480B11
+		// Token: 0x0600C4FC RID: 50428 RVA: 0x00485BF5 File Offset: 0x00483DF5
 		public override void SetFloat(float value)
 		{
 			this.CurrentValue = value;
 		}
 
-		// Token: 0x0600C48D RID: 50317 RVA: 0x0048291A File Offset: 0x00480B1A
+		// Token: 0x0600C4FD RID: 50429 RVA: 0x00485BFE File Offset: 0x00483DFE
 		public override bool IsChanged()
 		{
 			return this.CurrentValue != this.DefaultValue;
 		}
 
-		// Token: 0x0600C48E RID: 50318 RVA: 0x0048292D File Offset: 0x00480B2D
+		// Token: 0x0600C4FE RID: 50430 RVA: 0x00485C11 File Offset: 0x00483E11
 		public override object GetDefaultValue()
 		{
 			return this.DefaultValue;
 		}
 
-		// Token: 0x0600C48F RID: 50319 RVA: 0x0048293A File Offset: 0x00480B3A
+		// Token: 0x0600C4FF RID: 50431 RVA: 0x00485C1E File Offset: 0x00483E1E
 		public override float GetDefaultFloatValue()
 		{
 			return this.DefaultValue;
 		}
 
-		// Token: 0x0600C490 RID: 50320 RVA: 0x00482942 File Offset: 0x00480B42
+		// Token: 0x0600C500 RID: 50432 RVA: 0x00485C26 File Offset: 0x00483E26
 		public override int GetDefaultIntValue()
 		{
 			return (int)(this.DefaultValue * 100f);
 		}
 
-		// Token: 0x0600C491 RID: 50321 RVA: 0x00482951 File Offset: 0x00480B51
+		// Token: 0x0600C501 RID: 50433 RVA: 0x00485C35 File Offset: 0x00483E35
 		public override int GetDefaultIndex()
 		{
 			return base.GetValueSet().GetFloatIndex(this.DefaultValue);
 		}
 
-		// Token: 0x0600C492 RID: 50322 RVA: 0x00482964 File Offset: 0x00480B64
+		// Token: 0x0600C502 RID: 50434 RVA: 0x00485C48 File Offset: 0x00483E48
 		public override void SetToDefault()
 		{
 			this.CurrentValue = this.DefaultValue;
 		}
 
-		// Token: 0x0600C493 RID: 50323 RVA: 0x00482972 File Offset: 0x00480B72
+		// Token: 0x0600C503 RID: 50435 RVA: 0x00485C56 File Offset: 0x00483E56
 		public override string GetValueText()
 		{
 			return string.Format("{0} | default:{1}", this.CurrentValue, this.DefaultValue);
 		}
 
-		// Token: 0x0600C494 RID: 50324 RVA: 0x00482994 File Offset: 0x00480B94
+		// Token: 0x0600C504 RID: 50436 RVA: 0x00485C78 File Offset: 0x00483E78
 		public override int GetValueIndex()
 		{
 			return base.GetValueSet().GetFloatIndex(this.CurrentValue);
 		}
 
-		// Token: 0x0600C495 RID: 50325 RVA: 0x004829A8 File Offset: 0x00480BA8
+		// Token: 0x0600C505 RID: 50437 RVA: 0x00485C8C File Offset: 0x00483E8C
 		public override int GetValueIndex(string value)
 		{
 			float num;
@@ -126,7 +126,7 @@ namespace SandboxOptions
 			return base.GetValueSet().GetFloatIndex(this.DefaultValue);
 		}
 
-		// Token: 0x0600C496 RID: 50326 RVA: 0x004829DD File Offset: 0x00480BDD
+		// Token: 0x0600C506 RID: 50438 RVA: 0x00485CC1 File Offset: 0x00483EC1
 		public override void SetValueFromIndex(int index)
 		{
 			if (!base.GetValueSet().GetFloatValue(index, out this.CurrentValue))
@@ -135,7 +135,7 @@ namespace SandboxOptions
 			}
 		}
 
-		// Token: 0x0600C497 RID: 50327 RVA: 0x004829FF File Offset: 0x00480BFF
+		// Token: 0x0600C507 RID: 50439 RVA: 0x00485CE3 File Offset: 0x00483EE3
 		public override SandboxOptions[] GetAlwaysShowOptions()
 		{
 			if (this.DisabledOptions == null || !this.DisabledOptions.AlwaysShowValuesOnEnabled)
@@ -145,22 +145,22 @@ namespace SandboxOptions
 			return this.DisabledOptions.DisabledOptions;
 		}
 
-		// Token: 0x0400947E RID: 38014
+		// Token: 0x040094E9 RID: 38121
 		public float DefaultValue;
 
-		// Token: 0x0400947F RID: 38015
+		// Token: 0x040094EA RID: 38122
 		public float CurrentValue = 1f;
 
-		// Token: 0x04009480 RID: 38016
+		// Token: 0x040094EB RID: 38123
 		public bool IsPercent;
 
-		// Token: 0x04009481 RID: 38017
+		// Token: 0x040094EC RID: 38124
 		public SandboxOptionFloat.DisabledOptionsOnValue DisabledOptions;
 
-		// Token: 0x020018F3 RID: 6387
+		// Token: 0x02001905 RID: 6405
 		public class DisabledOptionsOnValue
 		{
-			// Token: 0x0600C498 RID: 50328 RVA: 0x00482A23 File Offset: 0x00480C23
+			// Token: 0x0600C508 RID: 50440 RVA: 0x00485D07 File Offset: 0x00483F07
 			public DisabledOptionsOnValue(SandboxOptions[] options, float value, bool inverted = false, bool alwaysShowValuesOnEnabled = false)
 			{
 				this.DisabledOptions = options;
@@ -169,16 +169,16 @@ namespace SandboxOptions
 				this.AlwaysShowValuesOnEnabled = alwaysShowValuesOnEnabled;
 			}
 
-			// Token: 0x04009482 RID: 38018
+			// Token: 0x040094ED RID: 38125
 			public float Value;
 
-			// Token: 0x04009483 RID: 38019
+			// Token: 0x040094EE RID: 38126
 			public bool Inverted;
 
-			// Token: 0x04009484 RID: 38020
+			// Token: 0x040094EF RID: 38127
 			public SandboxOptions[] DisabledOptions;
 
-			// Token: 0x04009485 RID: 38021
+			// Token: 0x040094F0 RID: 38128
 			public bool AlwaysShowValuesOnEnabled;
 		}
 	}

@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020010B2 RID: 4274
+// Token: 0x020010B4 RID: 4276
 [Preserve]
 public class XUiC_TraderWindowGroup : XUiController
 {
-	// Token: 0x06008774 RID: 34676 RVA: 0x0033CB38 File Offset: 0x0033AD38
+	// Token: 0x0600879A RID: 34714 RVA: 0x0033E478 File Offset: 0x0033C678
 	public override void Init()
 	{
 		base.Init();
@@ -26,7 +26,7 @@ public class XUiC_TraderWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06008775 RID: 34677 RVA: 0x0033CB90 File Offset: 0x0033AD90
+	// Token: 0x0600879B RID: 34715 RVA: 0x0033E4D0 File Offset: 0x0033C6D0
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -54,7 +54,7 @@ public class XUiC_TraderWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06008776 RID: 34678 RVA: 0x0033CC70 File Offset: 0x0033AE70
+	// Token: 0x0600879C RID: 34716 RVA: 0x0033E5B0 File Offset: 0x0033C7B0
 	public override void OnOpen()
 	{
 		this.xui.Trader.TraderWindowGroup = this;
@@ -86,7 +86,7 @@ public class XUiC_TraderWindowGroup : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06008777 RID: 34679 RVA: 0x0033CDD4 File Offset: 0x0033AFD4
+	// Token: 0x0600879D RID: 34717 RVA: 0x0033E714 File Offset: 0x0033C914
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -96,39 +96,39 @@ public class XUiC_TraderWindowGroup : XUiController
 		this.xui.playerUI.entityPlayer.OverrideFOV = -1f;
 	}
 
-	// Token: 0x06008778 RID: 34680 RVA: 0x0033CE20 File Offset: 0x0033B020
+	// Token: 0x0600879E RID: 34718 RVA: 0x0033E760 File Offset: 0x0033C960
 	public void RefreshTraderItems()
 	{
 		this.TraderWindow.CompletedTransaction = true;
 		this.TraderWindow.RefreshTraderItems();
 	}
 
-	// Token: 0x06008779 RID: 34681 RVA: 0x0033CE39 File Offset: 0x0033B039
+	// Token: 0x0600879F RID: 34719 RVA: 0x0033E779 File Offset: 0x0033C979
 	public void RefreshTraderWindow()
 	{
 		this.TraderWindow.RefreshBindings();
 	}
 
-	// Token: 0x040064BE RID: 25790
+	// Token: 0x040064D3 RID: 25811
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_WindowNonPagingHeader nonPagingHeader;
 
-	// Token: 0x040064BF RID: 25791
+	// Token: 0x040064D4 RID: 25812
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TraderWindow TraderWindow;
 
-	// Token: 0x040064C0 RID: 25792
+	// Token: 0x040064D5 RID: 25813
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ServiceInfoWindow ServiceInfoWindow;
 
-	// Token: 0x040064C1 RID: 25793
+	// Token: 0x040064D6 RID: 25814
 	public static string ID = "trader";
 
-	// Token: 0x040064C2 RID: 25794
+	// Token: 0x040064D7 RID: 25815
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool activeKeyDown;
 
-	// Token: 0x040064C3 RID: 25795
+	// Token: 0x040064D8 RID: 25816
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool wasReleased;
 }

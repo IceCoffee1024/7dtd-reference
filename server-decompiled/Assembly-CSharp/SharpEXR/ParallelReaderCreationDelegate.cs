@@ -2,7 +2,7 @@
 
 namespace SharpEXR
 {
-	// Token: 0x02001713 RID: 5907
-	// (Invoke) Token: 0x0600B86E RID: 47214
+	// Token: 0x02001723 RID: 5923
+	// (Invoke) Token: 0x0600B8D4 RID: 47316
 	public delegate IEXRReader ParallelReaderCreationDelegate();
 }

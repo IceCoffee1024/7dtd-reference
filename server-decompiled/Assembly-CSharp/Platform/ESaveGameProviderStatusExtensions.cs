@@ -2,10 +2,10 @@
 
 namespace Platform
 {
-	// Token: 0x02001BF0 RID: 7152
+	// Token: 0x02001C02 RID: 7170
 	public static class ESaveGameProviderStatusExtensions
 	{
-		// Token: 0x0600D57C RID: 54652 RVA: 0x004CF912 File Offset: 0x004CDB12
+		// Token: 0x0600D5ED RID: 54765 RVA: 0x004D2D8E File Offset: 0x004D0F8E
 		public static bool IsTerminal(this ESaveGameProviderStatus status)
 		{
 			switch (status)

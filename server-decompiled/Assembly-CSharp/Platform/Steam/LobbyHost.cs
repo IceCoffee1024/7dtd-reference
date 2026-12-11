@@ -1,24 +1,23 @@
 ﻿using System;
-using System.Collections.Generic;
 using Steamworks;
 using UnityEngine;
 
 namespace Platform.Steam
 {
-	// Token: 0x02001CF6 RID: 7414
+	// Token: 0x02001D0A RID: 7434
 	public class LobbyHost : ILobbyHost
 	{
-		// Token: 0x17001BD8 RID: 7128
-		// (get) Token: 0x0600DB6C RID: 56172 RVA: 0x004E6437 File Offset: 0x004E4637
-		// (set) Token: 0x0600DB6D RID: 56173 RVA: 0x004E643F File Offset: 0x004E463F
+		// Token: 0x17001BF0 RID: 7152
+		// (get) Token: 0x0600DBEA RID: 56298 RVA: 0x004E9D3B File Offset: 0x004E7F3B
+		// (set) Token: 0x0600DBEB RID: 56299 RVA: 0x004E9D43 File Offset: 0x004E7F43
 		public string LobbyId
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		} = string.Empty;
 
-		// Token: 0x17001BD9 RID: 7129
-		// (get) Token: 0x0600DB6E RID: 56174 RVA: 0x004E6448 File Offset: 0x004E4648
+		// Token: 0x17001BF1 RID: 7153
+		// (get) Token: 0x0600DBEC RID: 56300 RVA: 0x004E9D4C File Offset: 0x004E7F4C
 		public bool IsInLobby
 		{
 			get
@@ -27,8 +26,8 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x17001BDA RID: 7130
-		// (get) Token: 0x0600DB6F RID: 56175 RVA: 0x00020119 File Offset: 0x0001E319
+		// Token: 0x17001BF2 RID: 7154
+		// (get) Token: 0x0600DBED RID: 56301 RVA: 0x0001FF61 File Offset: 0x0001E161
 		public bool AllowClientLobby
 		{
 			get
@@ -37,9 +36,18 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x17001BDB RID: 7131
-		// (get) Token: 0x0600DB70 RID: 56176 RVA: 0x004E6459 File Offset: 0x004E4659
-		// (set) Token: 0x0600DB71 RID: 56177 RVA: 0x004E6461 File Offset: 0x004E4661
+		// Token: 0x17001BF3 RID: 7155
+		// (get) Token: 0x0600DBEE RID: 56302 RVA: 0x004E9D5D File Offset: 0x004E7F5D
+		// (set) Token: 0x0600DBEF RID: 56303 RVA: 0x004E9D65 File Offset: 0x004E7F65
+		public string RichPresenceConnectString
+		{
+			get; [PublicizedFrom(EAccessModifier.Private)]
+			set;
+		}
+
+		// Token: 0x17001BF4 RID: 7156
+		// (get) Token: 0x0600DBF0 RID: 56304 RVA: 0x004E9D6E File Offset: 0x004E7F6E
+		// (set) Token: 0x0600DBF1 RID: 56305 RVA: 0x004E9D76 File Offset: 0x004E7F76
 		public CSteamID CurrentLobby
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -52,10 +60,11 @@ namespace Platform.Steam
 			{
 				this.currentLobby = value;
 				this.LobbyId = this.currentLobby.m_SteamID.ToString();
+				this.RichPresenceConnectString = null;
 			}
 		}
 
-		// Token: 0x0600DB72 RID: 56178 RVA: 0x004E6480 File Offset: 0x004E4680
+		// Token: 0x0600DBF2 RID: 56306 RVA: 0x004E9D9C File Offset: 0x004E7F9C
 		public void Init(IPlatform _owner)
 		{
 			this.owner = _owner;
@@ -71,7 +80,7 @@ namespace Platform.Steam
 			};
 		}
 
-		// Token: 0x0600DB73 RID: 56179 RVA: 0x004E64A0 File Offset: 0x004E46A0
+		// Token: 0x0600DBF3 RID: 56307 RVA: 0x004E9DBC File Offset: 0x004E7FBC
 		public void JoinLobby(string _lobbyId, Action<LobbyHostJoinResult> _onComplete)
 		{
 			if (this.CurrentLobby != CSteamID.Nil)
@@ -94,7 +103,7 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DB74 RID: 56180 RVA: 0x004E64F9 File Offset: 0x004E46F9
+		// Token: 0x0600DBF4 RID: 56308 RVA: 0x004E9E15 File Offset: 0x004E8015
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void JoinLobby(ulong _steamLobbyId)
 		{
@@ -106,7 +115,7 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DB75 RID: 56181 RVA: 0x004E652A File Offset: 0x004E472A
+		// Token: 0x0600DBF5 RID: 56309 RVA: 0x004E9E46 File Offset: 0x004E8046
 		public void UpdateLobby(GameServerInfo _gameServerInfo)
 		{
 			if (this.CurrentLobby != CSteamID.Nil)
@@ -122,7 +131,7 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DB76 RID: 56182 RVA: 0x004E6569 File Offset: 0x004E4769
+		// Token: 0x0600DBF6 RID: 56310 RVA: 0x004E9E85 File Offset: 0x004E8085
 		public void ExitLobby()
 		{
 			Log.Out("[Steamworks.NET] Exiting Lobby");
@@ -134,7 +143,7 @@ namespace Platform.Steam
 			this.gameServerInfo = null;
 		}
 
-		// Token: 0x0600DB77 RID: 56183 RVA: 0x004E65A4 File Offset: 0x004E47A4
+		// Token: 0x0600DBF7 RID: 56311 RVA: 0x004E9EC0 File Offset: 0x004E80C0
 		public void UpdateGameTimePlayers(ulong _time, int _players)
 		{
 			if (this.owner.User.UserStatus != EUserStatus.LoggedIn || this.gameServerInfo == null || this.CurrentLobby == CSteamID.Nil)
@@ -151,7 +160,7 @@ namespace Platform.Steam
 			SteamMatchmaking.SetLobbyData(this.CurrentLobby, GameInfoInt.CurrentPlayers.ToStringCached<GameInfoInt>(), _players.ToString());
 		}
 
-		// Token: 0x0600DB78 RID: 56184 RVA: 0x004E6650 File Offset: 0x004E4850
+		// Token: 0x0600DBF8 RID: 56312 RVA: 0x004E9F6C File Offset: 0x004E816C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void PassLobbyToInviteListener(CSteamID _lobbyId)
 		{
@@ -166,7 +175,7 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DB79 RID: 56185 RVA: 0x004E66AC File Offset: 0x004E48AC
+		// Token: 0x0600DBF9 RID: 56313 RVA: 0x004E9FC8 File Offset: 0x004E81C8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void LobbyCreated_Callback(LobbyCreated_t _val)
 		{
@@ -189,26 +198,38 @@ namespace Platform.Steam
 				{
 					SteamMatchmaking.SetLobbyData(this.CurrentLobby, gameInfoInt.ToStringCached<GameInfoInt>(), this.gameServerInfo.GetValue(gameInfoInt).ToString());
 				}
-				using (IEnumerator<GameInfoBool> enumerator3 = EnumUtils.Values<GameInfoBool>().GetEnumerator())
+				foreach (GameInfoBool gameInfoBool in EnumUtils.Values<GameInfoBool>())
 				{
-					while (enumerator3.MoveNext())
-					{
-						GameInfoBool gameInfoBool = enumerator3.Current;
-						SteamMatchmaking.SetLobbyData(this.CurrentLobby, gameInfoBool.ToStringCached<GameInfoBool>(), this.gameServerInfo.GetValue(gameInfoBool).ToString());
-					}
+					SteamMatchmaking.SetLobbyData(this.CurrentLobby, gameInfoBool.ToStringCached<GameInfoBool>(), this.gameServerInfo.GetValue(gameInfoBool).ToString());
+				}
+				if (this.getLobbyType() != ELobbyType.k_ELobbyTypePrivate)
+				{
+					this.RichPresenceConnectString = "+connect_lobby " + this.LobbyId;
 					return;
 				}
 			}
-			if (this.lobbyCreationAttempts < 3 && this.gameServerInfo != null)
+			else
 			{
-				this.createLobby();
+				if (this.lobbyCreationAttempts < 3 && this.gameServerInfo != null)
+				{
+					this.createLobby();
+				}
+				Log.Out("[Steamworks.NET] Lobby creation failed: " + _val.m_eResult.ToString());
 			}
-			Log.Out("[Steamworks.NET] Lobby creation failed: " + _val.m_eResult.ToString());
 		}
 
-		// Token: 0x0600DB7A RID: 56186 RVA: 0x004E6890 File Offset: 0x004E4A90
+		// Token: 0x0600DBFA RID: 56314 RVA: 0x004EA1CC File Offset: 0x004E83CC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void createLobby()
+		{
+			ELobbyType lobbyType = this.getLobbyType();
+			Log.Out("[Steamworks.NET] Trying to create Lobby (visibility: " + lobbyType.ToStringCached<ELobbyType>() + ")");
+			SteamMatchmaking.CreateLobby(lobbyType, this.gameServerInfo.GetValue(GameInfoInt.MaxPlayers) + 4);
+		}
+
+		// Token: 0x0600DBFB RID: 56315 RVA: 0x004EA210 File Offset: 0x004E8410
+		[PublicizedFrom(EAccessModifier.Private)]
+		public ELobbyType getLobbyType()
 		{
 			int value = this.gameServerInfo.GetValue(GameInfoInt.ServerVisibility);
 			ELobbyType elobbyType;
@@ -227,12 +248,10 @@ namespace Platform.Steam
 			{
 				elobbyType = ELobbyType.k_ELobbyTypeFriendsOnly;
 			}
-			ELobbyType elobbyType2 = elobbyType;
-			Log.Out("[Steamworks.NET] Trying to create Lobby (visibility: " + elobbyType2.ToStringCached<ELobbyType>() + ")");
-			SteamMatchmaking.CreateLobby(elobbyType2, this.gameServerInfo.GetValue(GameInfoInt.MaxPlayers) + 4);
+			return elobbyType;
 		}
 
-		// Token: 0x0600DB7B RID: 56187 RVA: 0x004E68F0 File Offset: 0x004E4AF0
+		// Token: 0x0600DBFC RID: 56316 RVA: 0x004EA240 File Offset: 0x004E8440
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void LobbyEnter_Callback(LobbyEnter_t _val)
 		{
@@ -243,7 +262,7 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DB7C RID: 56188 RVA: 0x004E6947 File Offset: 0x004E4B47
+		// Token: 0x0600DBFD RID: 56317 RVA: 0x004EA297 File Offset: 0x004E8497
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Lobby_JoinRequested(GameLobbyJoinRequested_t _val)
 		{
@@ -251,7 +270,7 @@ namespace Platform.Steam
 			this.PassLobbyToInviteListener(_val.m_steamIDLobby);
 		}
 
-		// Token: 0x0600DB7D RID: 56189 RVA: 0x004E6960 File Offset: 0x004E4B60
+		// Token: 0x0600DBFE RID: 56318 RVA: 0x004EA2B0 File Offset: 0x004E84B0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Lobby_DataUpdate(LobbyDataUpdate_t _val)
 		{
@@ -268,7 +287,7 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DB7E RID: 56190 RVA: 0x004E69BC File Offset: 0x004E4BBC
+		// Token: 0x0600DBFF RID: 56319 RVA: 0x004EA30C File Offset: 0x004E850C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void StartGameWithLobby(CSteamID _lobbyId)
 		{
@@ -292,43 +311,46 @@ namespace Platform.Steam
 			Log.Warning("[Steamworks.NET] Tried starting a game with an invalid lobby");
 		}
 
-		// Token: 0x0400A64E RID: 42574
+		// Token: 0x0400A6C2 RID: 42690
+		public const string ConnectLobbyArgument = "+connect_lobby";
+
+		// Token: 0x0400A6C3 RID: 42691
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IPlatform owner;
 
-		// Token: 0x0400A650 RID: 42576
+		// Token: 0x0400A6C6 RID: 42694
 		[PublicizedFrom(EAccessModifier.Private)]
 		public CSteamID currentLobby = CSteamID.Nil;
 
-		// Token: 0x0400A651 RID: 42577
+		// Token: 0x0400A6C7 RID: 42695
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int lobbyCreationAttempts;
 
-		// Token: 0x0400A652 RID: 42578
+		// Token: 0x0400A6C8 RID: 42696
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float timeLastWorldTimeUpdate;
 
-		// Token: 0x0400A653 RID: 42579
+		// Token: 0x0400A6C9 RID: 42697
 		[PublicizedFrom(EAccessModifier.Private)]
 		public GameServerInfo gameServerInfo;
 
-		// Token: 0x0400A654 RID: 42580
+		// Token: 0x0400A6CA RID: 42698
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Callback<LobbyCreated_t> m_LobbyCreated;
 
-		// Token: 0x0400A655 RID: 42581
+		// Token: 0x0400A6CB RID: 42699
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Callback<LobbyEnter_t> m_LobbyEnter;
 
-		// Token: 0x0400A656 RID: 42582
+		// Token: 0x0400A6CC RID: 42700
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Callback<GameLobbyJoinRequested_t> m_gameLobbyJoinRequested;
 
-		// Token: 0x0400A657 RID: 42583
+		// Token: 0x0400A6CD RID: 42701
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Callback<LobbyDataUpdate_t> m_lobbyDataUpdate;
 
-		// Token: 0x0400A658 RID: 42584
+		// Token: 0x0400A6CE RID: 42702
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ulong lobbyJoinRequestForId;
 	}

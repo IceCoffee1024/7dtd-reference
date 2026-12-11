@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x020007C7 RID: 1991
+// Token: 0x020007C8 RID: 1992
 [Preserve]
 public class NetPackageClientInfo : NetPackage
 {
-	// Token: 0x06003B0D RID: 15117 RVA: 0x0017E150 File Offset: 0x0017C350
+	// Token: 0x06003B2C RID: 15148 RVA: 0x0017E9FC File Offset: 0x0017CBFC
 	public NetPackageClientInfo Setup(WorldBase _world, IList<ClientInfo> _clients)
 	{
 		this.playerIds.Clear();
@@ -32,7 +32,7 @@ public class NetPackageClientInfo : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003B0E RID: 15118 RVA: 0x0017E1E4 File Offset: 0x0017C3E4
+	// Token: 0x06003B2D RID: 15149 RVA: 0x0017EA90 File Offset: 0x0017CC90
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void addPlayerEntry(EntityAlive _ea, ClientInfo _clientInfo)
 	{
@@ -47,7 +47,7 @@ public class NetPackageClientInfo : NetPackage
 		this.admins.Add(entityPlayer != null && entityPlayer.IsAdmin);
 	}
 
-	// Token: 0x06003B0F RID: 15119 RVA: 0x0017E254 File Offset: 0x0017C454
+	// Token: 0x06003B2E RID: 15150 RVA: 0x0017EB00 File Offset: 0x0017CD00
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.playerIds.Clear();
@@ -62,7 +62,7 @@ public class NetPackageClientInfo : NetPackage
 		}
 	}
 
-	// Token: 0x06003B10 RID: 15120 RVA: 0x0017E2C8 File Offset: 0x0017C4C8
+	// Token: 0x06003B2F RID: 15151 RVA: 0x0017EB74 File Offset: 0x0017CD74
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -75,7 +75,7 @@ public class NetPackageClientInfo : NetPackage
 		}
 	}
 
-	// Token: 0x06003B11 RID: 15121 RVA: 0x0017E33C File Offset: 0x0017C53C
+	// Token: 0x06003B30 RID: 15152 RVA: 0x0017EBE8 File Offset: 0x0017CDE8
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -97,8 +97,8 @@ public class NetPackageClientInfo : NetPackage
 		}
 	}
 
-	// Token: 0x17000641 RID: 1601
-	// (get) Token: 0x06003B12 RID: 15122 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x17000640 RID: 1600
+	// (get) Token: 0x06003B31 RID: 15153 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -107,15 +107,15 @@ public class NetPackageClientInfo : NetPackage
 		}
 	}
 
-	// Token: 0x0400301A RID: 12314
+	// Token: 0x0400302C RID: 12332
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<int> playerIds = new List<int>();
 
-	// Token: 0x0400301B RID: 12315
+	// Token: 0x0400302D RID: 12333
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<int> pingTimes = new List<int>();
 
-	// Token: 0x0400301C RID: 12316
+	// Token: 0x0400302E RID: 12334
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<bool> admins = new List<bool>();
 }

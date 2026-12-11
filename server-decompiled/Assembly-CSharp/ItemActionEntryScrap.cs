@@ -1,19 +1,20 @@
 ﻿using System;
 using Audio;
+using Services.Analytics.Events;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000D7D RID: 3453
+// Token: 0x02000D7E RID: 3454
 [Preserve]
 public class ItemActionEntryScrap : BaseItemActionEntry
 {
-	// Token: 0x0600684B RID: 26699 RVA: 0x002960EA File Offset: 0x002942EA
+	// Token: 0x0600686D RID: 26733 RVA: 0x00297502 File Offset: 0x00295702
 	public ItemActionEntryScrap(XUiController _controller)
 		: base(_controller, "lblContextActionScrap", "ui_game_symbol_scrap", BaseItemActionEntry.GamepadShortCut.DPadRight, "crafting/craft_click_craft", "ui/ui_denied")
 	{
 	}
 
-	// Token: 0x0600684C RID: 26700 RVA: 0x00296120 File Offset: 0x00294320
+	// Token: 0x0600686E RID: 26734 RVA: 0x00297538 File Offset: 0x00295738
 	public override void OnActivated()
 	{
 		XUi xui = base.ItemController.xui;
@@ -70,11 +71,27 @@ public class ItemActionEntryScrap : BaseItemActionEntry
 		}
 		itemStack.count -= num3;
 		itemStack = ItemActionEntryScrap.HandleRemoveAmmo(itemStack, base.ItemController.xui);
-		((IItemStackController)base.ItemController).ItemStack = ((itemStack.count <= 0) ? ItemStack.Empty : itemStack.Clone());
-		((IItemStackController)base.ItemController).WindowGroup.Controller.SetAllChildrenDirty();
+		ItemStack itemStack2 = ((itemStack.count <= 0) ? ItemStack.Empty : itemStack);
+		ItemStackGrid source = itemStackController.Source;
+		Inventory toolbelt = xui.PlayerInventory.Toolbelt;
+		if (source != null && source == toolbelt.ItemGrid)
+		{
+			toolbelt.ToolBeltChangeType = new ToolBeltUsageEventData.ChangeTypes?(ToolBeltUsageEventData.ChangeTypes.RemovedScrap);
+			toolbelt.SetItem(itemStackController.SlotNumber, itemStack2);
+			toolbelt.ToolBeltChangeType = null;
+		}
+		else if (source != null)
+		{
+			source.SetItem(itemStackController.SlotNumber, itemStack2);
+		}
+		else
+		{
+			itemStackController.ItemStack = itemStack2.Clone();
+		}
+		itemStackController.WindowGroup.Controller.SetAllChildrenDirty();
 	}
 
-	// Token: 0x0600684D RID: 26701 RVA: 0x00296380 File Offset: 0x00294580
+	// Token: 0x0600686F RID: 26735 RVA: 0x002977F4 File Offset: 0x002959F4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void warnQueueFull()
 	{
@@ -82,7 +99,7 @@ public class ItemActionEntryScrap : BaseItemActionEntry
 		Manager.PlayInsidePlayerHead("ui_denied", -1, 0f, false, false);
 	}
 
-	// Token: 0x0600684E RID: 26702 RVA: 0x002963CC File Offset: 0x002945CC
+	// Token: 0x06006870 RID: 26736 RVA: 0x00297840 File Offset: 0x00295A40
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ItemStackController_TimeIntervalElapsedEvent(float _timeLeft, XUiC_ItemStack _uiItemStack)
 	{
@@ -99,7 +116,7 @@ public class ItemActionEntryScrap : BaseItemActionEntry
 		}
 	}
 
-	// Token: 0x0600684F RID: 26703 RVA: 0x00296484 File Offset: 0x00294684
+	// Token: 0x06006871 RID: 26737 RVA: 0x002978F8 File Offset: 0x00295AF8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ItemStackController_LockChangedEvent(XUiC_ItemStack.LockTypes _lockType, XUiC_ItemStack _uiItemStack)
 	{
@@ -113,7 +130,7 @@ public class ItemActionEntryScrap : BaseItemActionEntry
 		xuiC_ItemStack.LockChangedEvent -= this.ItemStackController_LockChangedEvent;
 	}
 
-	// Token: 0x06006850 RID: 26704 RVA: 0x002964E0 File Offset: 0x002946E0
+	// Token: 0x06006872 RID: 26738 RVA: 0x00297954 File Offset: 0x00295B54
 	public override void RefreshEnabled()
 	{
 		ItemStack itemStack = ((IItemStackController)base.ItemController).ItemStack;
@@ -132,13 +149,13 @@ public class ItemActionEntryScrap : BaseItemActionEntry
 		base.Enabled = true;
 	}
 
-	// Token: 0x06006851 RID: 26705 RVA: 0x0029655C File Offset: 0x0029475C
+	// Token: 0x06006873 RID: 26739 RVA: 0x002979D0 File Offset: 0x00295BD0
 	public override void OnDisabledActivate()
 	{
 		GameManager.ShowTooltip(base.ItemController.xui.playerUI.entityPlayer, Localization.Get("ttCannotScrapWithAttachments", false, null), false, false, 0f);
 	}
 
-	// Token: 0x06006852 RID: 26706 RVA: 0x0029658C File Offset: 0x0029478C
+	// Token: 0x06006874 RID: 26740 RVA: 0x00297A00 File Offset: 0x00295C00
 	public static ItemStack HandleRemoveAmmo(ItemStack _stack, XUi _xui)
 	{
 		if (_stack.itemValue.Meta <= 0)
@@ -162,19 +179,19 @@ public class ItemActionEntryScrap : BaseItemActionEntry
 		return _stack;
 	}
 
-	// Token: 0x04005062 RID: 20578
+	// Token: 0x04005075 RID: 20597
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Recipe recipe;
 
-	// Token: 0x04005063 RID: 20579
+	// Token: 0x04005076 RID: 20598
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static FastTags<TagGroup.Global> scrap100Tag = FastTags<TagGroup.Global>.Parse("scrap100");
 
-	// Token: 0x04005064 RID: 20580
+	// Token: 0x04005077 RID: 20599
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float scrapItemCount = 1f;
 
-	// Token: 0x04005065 RID: 20581
+	// Token: 0x04005078 RID: 20600
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float numberOfCurrentItemsNeededFor1StackOfOutputItem = -1f;
 }

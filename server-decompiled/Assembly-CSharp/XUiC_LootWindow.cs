@@ -7,12 +7,12 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F9C RID: 3996
+// Token: 0x02000F9E RID: 3998
 [Preserve]
 public class XUiC_LootWindow : XUiController
 {
-	// Token: 0x17000EDE RID: 3806
-	// (get) Token: 0x06007D80 RID: 32128 RVA: 0x002F97E7 File Offset: 0x002F79E7
+	// Token: 0x17000EE1 RID: 3809
+	// (get) Token: 0x06007DA6 RID: 32166 RVA: 0x002FAFEF File Offset: 0x002F91EF
 	public int ContainerSlotsCount
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -22,7 +22,7 @@ public class XUiC_LootWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007D81 RID: 32129 RVA: 0x002F9800 File Offset: 0x002F7A00
+	// Token: 0x06007DA7 RID: 32167 RVA: 0x002FB008 File Offset: 0x002F9208
 	public override void Init()
 	{
 		base.Init();
@@ -30,15 +30,26 @@ public class XUiC_LootWindow : XUiController
 		this.standardControls = base.GetChildByType<XUiC_ContainerStandardControls>();
 		if (this.standardControls != null)
 		{
-			this.standardControls.GetLockedSlotsFromStorage = () => this.te.ItemGrid.SlotLocks;
+			this.standardControls.GetLockedSlotsFromStorage = delegate
+			{
+				TEFeatureStorage tefeatureStorage = this.te;
+				if (tefeatureStorage == null)
+				{
+					return null;
+				}
+				return tefeatureStorage.ItemGrid.SlotLocks;
+			};
 			this.standardControls.SetLockedSlotsToStorage = delegate(PackedBoolArray _slots)
 			{
-				if (this.te.ItemGrid.SlotLocks != null)
+				TEFeatureStorage tefeatureStorage2 = this.te;
+				if (((tefeatureStorage2 != null) ? tefeatureStorage2.ItemGrid.SlotLocks : null) != null)
 				{
 					this.te.ItemGrid.SlotLocks.CopyFrom(_slots);
+					this.te.SetModified();
 				}
 			};
 			this.standardControls.ApplyLockedSlotStates = new Action<PackedBoolArray>(this.ApplyLockedSlotStates);
+			this.standardControls.UpdateLockedSlotStates = new Action<XUiC_ContainerStandardControls>(this.UpdateLockedSlots);
 			this.standardControls.LockModeToggled = delegate(bool _)
 			{
 				this.IsDirty = true;
@@ -74,7 +85,7 @@ public class XUiC_LootWindow : XUiController
 		base.registerForInputStyleChanges();
 	}
 
-	// Token: 0x06007D82 RID: 32130 RVA: 0x002F98F4 File Offset: 0x002F7AF4
+	// Token: 0x06007DA8 RID: 32168 RVA: 0x002FB114 File Offset: 0x002F9314
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -115,7 +126,7 @@ public class XUiC_LootWindow : XUiController
 		base.handleDirtyUpdateDefault();
 	}
 
-	// Token: 0x06007D83 RID: 32131 RVA: 0x002F9AF4 File Offset: 0x002F7CF4
+	// Token: 0x06007DA9 RID: 32169 RVA: 0x002FB314 File Offset: 0x002F9514
 	public void SetTileEntityChest(string _lootContainerName, TEFeatureStorage _te, bool _playOpenSound = true)
 	{
 		this.te = _te;
@@ -142,7 +153,7 @@ public class XUiC_LootWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007D84 RID: 32132 RVA: 0x002F9BC0 File Offset: 0x002F7DC0
+	// Token: 0x06007DAA RID: 32170 RVA: 0x002FB3E0 File Offset: 0x002F95E0
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -160,7 +171,7 @@ public class XUiC_LootWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007D85 RID: 32133 RVA: 0x002F9C80 File Offset: 0x002F7E80
+	// Token: 0x06007DAB RID: 32171 RVA: 0x002FB4A0 File Offset: 0x002F96A0
 	public override void OnClose()
 	{
 		this.wasReleased = false;
@@ -175,13 +186,17 @@ public class XUiC_LootWindow : XUiController
 		}
 		LootContainer lootContainer = LootContainer.GetLootContainer(this.te.lootListName, true);
 		this.playSound((lootContainer != null) ? lootContainer.soundClose : null);
+		if (this.standardControls != null)
+		{
+			this.standardControls.UserLockMode = false;
+		}
 		this.SetTileEntityChest("", null, true);
 		this.xui.CalloutWindow.ClearCallouts(XUiC_GamepadCalloutWindow.CalloutType.MenuLoot);
 		this.xui.CalloutWindow.DisableCallouts(XUiC_GamepadCalloutWindow.CalloutType.MenuLoot);
 		base.OnClose();
 	}
 
-	// Token: 0x06007D86 RID: 32134 RVA: 0x002F9D3C File Offset: 0x002F7F3C
+	// Token: 0x06007DAC RID: 32172 RVA: 0x002FB570 File Offset: 0x002F9770
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void playSound(string _soundName)
 	{
@@ -192,7 +207,7 @@ public class XUiC_LootWindow : XUiController
 		Manager.BroadcastPlayByLocalPlayer(this.te.ToWorldPos().ToVector3() + Vector3.one * 0.5f, _soundName);
 	}
 
-	// Token: 0x06007D87 RID: 32135 RVA: 0x002F9D7A File Offset: 0x002F7F7A
+	// Token: 0x06007DAD RID: 32173 RVA: 0x002FB5AE File Offset: 0x002F97AE
 	public PreferenceTracker GetPreferenceTrackerFromTileEntity()
 	{
 		TEFeatureStorage tefeatureStorage = this.te;
@@ -203,7 +218,7 @@ public class XUiC_LootWindow : XUiController
 		return tefeatureStorage.ItemGrid.Preferences;
 	}
 
-	// Token: 0x06007D88 RID: 32136 RVA: 0x002F9D92 File Offset: 0x002F7F92
+	// Token: 0x06007DAE RID: 32174 RVA: 0x002FB5C6 File Offset: 0x002F97C6
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator closeInventoryLater()
 	{
@@ -214,7 +229,7 @@ public class XUiC_LootWindow : XUiController
 		yield break;
 	}
 
-	// Token: 0x06007D89 RID: 32137 RVA: 0x002F9DA1 File Offset: 0x002F7FA1
+	// Token: 0x06007DAF RID: 32175 RVA: 0x002FB5D5 File Offset: 0x002F97D5
 	public override bool ParseAttribute(string _name, string _value)
 	{
 		if (_name == "window_grid_width_difference")
@@ -225,7 +240,7 @@ public class XUiC_LootWindow : XUiController
 		return base.ParseAttribute(_name, _value);
 	}
 
-	// Token: 0x06007D8A RID: 32138 RVA: 0x002F9DCC File Offset: 0x002F7FCC
+	// Token: 0x06007DB0 RID: 32176 RVA: 0x002FB600 File Offset: 0x002F9800
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -270,8 +285,8 @@ public class XUiC_LootWindow : XUiController
 		return true;
 	}
 
-	// Token: 0x17000EDF RID: 3807
-	// (get) Token: 0x06007D8B RID: 32139 RVA: 0x002F9F30 File Offset: 0x002F8130
+	// Token: 0x17000EE2 RID: 3810
+	// (get) Token: 0x06007DB1 RID: 32177 RVA: 0x002FB764 File Offset: 0x002F9964
 	[XuiXmlBinding("gridDimensions")]
 	public Vector2i GridDimensions
 	{
@@ -281,7 +296,7 @@ public class XUiC_LootWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007D8C RID: 32140 RVA: 0x002F9F38 File Offset: 0x002F8138
+	// Token: 0x06007DB2 RID: 32178 RVA: 0x002FB76C File Offset: 0x002F996C
 	[XuiXmlBinding("userlockmode")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bindingUserLockMode()
@@ -290,7 +305,7 @@ public class XUiC_LootWindow : XUiController
 		return xuiC_ContainerStandardControls != null && xuiC_ContainerStandardControls.UserLockMode;
 	}
 
-	// Token: 0x06007D8D RID: 32141 RVA: 0x002F9F4B File Offset: 0x002F814B
+	// Token: 0x06007DB3 RID: 32179 RVA: 0x002FB77F File Offset: 0x002F997F
 	[XuiXmlBinding("container_slots")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int bindingContainerSlots()
@@ -298,7 +313,7 @@ public class XUiC_LootWindow : XUiController
 		return this.ContainerSlotsCount;
 	}
 
-	// Token: 0x06007D8E RID: 32142 RVA: 0x002F9F54 File Offset: 0x002F8154
+	// Token: 0x06007DB4 RID: 32180 RVA: 0x002FB788 File Offset: 0x002F9988
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ApplyLockedSlotStates(PackedBoolArray _lockedSlots)
 	{
@@ -309,75 +324,79 @@ public class XUiC_LootWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007D8F RID: 32143 RVA: 0x002F9F9C File Offset: 0x002F819C
+	// Token: 0x06007DB5 RID: 32181 RVA: 0x002FB7D0 File Offset: 0x002F99D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateLockedSlots(XUiC_ContainerStandardControls _csc)
 	{
-		if (_csc == null)
+		if (_csc != null)
 		{
-			return;
+			TEFeatureStorage tefeatureStorage = this.te;
+			if (((tefeatureStorage != null) ? tefeatureStorage.ItemGrid.SlotLocks : null) != null)
+			{
+				int containerSlotsCount = this.ContainerSlotsCount;
+				PackedBoolArray packedBoolArray = _csc.LockedSlots ?? new PackedBoolArray(containerSlotsCount);
+				if (packedBoolArray.Length != containerSlotsCount)
+				{
+					packedBoolArray.Length = containerSlotsCount;
+				}
+				XUiC_ItemStack[] itemStackControllers = this.lootContainer.GetItemStackControllers();
+				int num = 0;
+				while (num < itemStackControllers.Length && num < packedBoolArray.Length)
+				{
+					packedBoolArray[num] = itemStackControllers[num].UserLockedSlot;
+					num++;
+				}
+				_csc.LockedSlots = packedBoolArray;
+				return;
+			}
 		}
-		int containerSlotsCount = this.ContainerSlotsCount;
-		PackedBoolArray packedBoolArray = _csc.LockedSlots ?? new PackedBoolArray(containerSlotsCount);
-		if (packedBoolArray.Length != containerSlotsCount)
-		{
-			packedBoolArray.Length = containerSlotsCount;
-		}
-		XUiC_ItemStack[] itemStackControllers = this.lootContainer.GetItemStackControllers();
-		int num = 0;
-		while (num < itemStackControllers.Length && num < packedBoolArray.Length)
-		{
-			packedBoolArray[num] = itemStackControllers[num].UserLockedSlot;
-			num++;
-		}
-		_csc.LockedSlots = packedBoolArray;
 	}
 
-	// Token: 0x04005D13 RID: 23827
+	// Token: 0x04005D28 RID: 23848
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TEFeatureStorage te;
 
-	// Token: 0x04005D14 RID: 23828
+	// Token: 0x04005D29 RID: 23849
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_LootContainer lootContainer;
 
-	// Token: 0x04005D15 RID: 23829
+	// Token: 0x04005D2A RID: 23850
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool userLockMode;
 
-	// Token: 0x04005D16 RID: 23830
+	// Token: 0x04005D2B RID: 23851
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ContainerStandardControls standardControls;
 
-	// Token: 0x04005D17 RID: 23831
+	// Token: 0x04005D2C RID: 23852
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string lootContainerName;
 
-	// Token: 0x04005D18 RID: 23832
+	// Token: 0x04005D2D RID: 23853
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector2i containerSlotsSize;
 
-	// Token: 0x04005D19 RID: 23833
+	// Token: 0x04005D2E RID: 23854
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int windowWidth;
 
-	// Token: 0x04005D1A RID: 23834
+	// Token: 0x04005D2F RID: 23855
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int windowGridWidthDifference;
 
-	// Token: 0x04005D1B RID: 23835
+	// Token: 0x04005D30 RID: 23856
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool playOpenSound;
 
-	// Token: 0x04005D1C RID: 23836
+	// Token: 0x04005D31 RID: 23857
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isClosing;
 
-	// Token: 0x04005D1D RID: 23837
+	// Token: 0x04005D32 RID: 23858
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool activeKeyDown;
 
-	// Token: 0x04005D1E RID: 23838
+	// Token: 0x04005D33 RID: 23859
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool wasReleased;
 }

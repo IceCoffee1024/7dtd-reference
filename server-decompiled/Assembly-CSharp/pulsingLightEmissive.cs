@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020015D6 RID: 5590
+// Token: 0x020015DB RID: 5595
 public class pulsingLightEmissive : LightState
 {
-	// Token: 0x17001459 RID: 5209
-	// (get) Token: 0x0600AE5F RID: 44639 RVA: 0x0014A464 File Offset: 0x00148664
+	// Token: 0x1700145F RID: 5215
+	// (get) Token: 0x0600AE98 RID: 44696 RVA: 0x0014A9C4 File Offset: 0x00148BC4
 	public override float Intensity
 	{
 		get
@@ -14,8 +14,8 @@ public class pulsingLightEmissive : LightState
 		}
 	}
 
-	// Token: 0x1700145A RID: 5210
-	// (get) Token: 0x0600AE60 RID: 44640 RVA: 0x0014A48E File Offset: 0x0014868E
+	// Token: 0x17001460 RID: 5216
+	// (get) Token: 0x0600AE99 RID: 44697 RVA: 0x0014A9EE File Offset: 0x00148BEE
 	public override float Emissive
 	{
 		get

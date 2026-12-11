@@ -5,32 +5,32 @@ using Webserver.Permissions;
 
 namespace Webserver.Commands
 {
-	// Token: 0x02001B6A RID: 7018
+	// Token: 0x02001B7C RID: 7036
 	[Preserve]
 	public class WebPermissionsCmd : ConsoleCmdAbstract
 	{
-		// Token: 0x0600D277 RID: 53879 RVA: 0x004C399D File Offset: 0x004C1B9D
+		// Token: 0x0600D2E7 RID: 53991 RVA: 0x004C6D8D File Offset: 0x004C4F8D
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override string[] getCommands()
 		{
 			return new string[] { "webpermission" };
 		}
 
-		// Token: 0x0600D278 RID: 53880 RVA: 0x004C39AD File Offset: 0x004C1BAD
+		// Token: 0x0600D2E8 RID: 53992 RVA: 0x004C6D9D File Offset: 0x004C4F9D
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override string getDescription()
 		{
 			return "Manage web permission levels";
 		}
 
-		// Token: 0x0600D279 RID: 53881 RVA: 0x004C39B4 File Offset: 0x004C1BB4
+		// Token: 0x0600D2E9 RID: 53993 RVA: 0x004C6DA4 File Offset: 0x004C4FA4
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override string getHelp()
 		{
 			return "\r\n\t\t\t\t|Set/get permission levels required to access a given web functionality. Default\r\n\t\t\t    |level required for functions that are not explicitly specified is 0.\r\n\t\t\t    |Usage:\r\n\t\t\t\t|   1. webpermission add <webfunction> <method> <level>\r\n\t\t\t    |   2. webpermission remove <webfunction>\r\n\t\t\t    |   3. webpermission list [includedefaults]\r\n\t\t\t\t|1. Add a new override (or replace the existing one) for the given function. Method must be a HTTP method (like 'GET', 'POST')\r\n\t\t\t\t\t\tsupported by the function or the keyword 'global' for a per-API permission level. Use the permission level keyword\r\n\t\t\t\t\t\t'inherit' to use the per-API permission level for the specified method instead of a custom one for just the single method.\r\n\t\t\t\t|2. Removes any custom overrides for the specified function.\r\n\t\t\t\t|3. List all permissions. Pass in 'true' for the includedefaults argument to also show functions that do not have a custom override defined.\r\n\t\t\t\t".Unindent(true);
 		}
 
-		// Token: 0x0600D27A RID: 53882 RVA: 0x004C39C4 File Offset: 0x004C1BC4
+		// Token: 0x0600D2EA RID: 53994 RVA: 0x004C6DB4 File Offset: 0x004C4FB4
 		public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 		{
 			if (_params.Count < 1)
@@ -56,7 +56,7 @@ namespace Webserver.Commands
 			SingletonMonoBehaviour<SdtdConsole>.Instance.Output("Invalid sub command \"" + _params[0] + "\".");
 		}
 
-		// Token: 0x0600D27B RID: 53883 RVA: 0x004C3A5C File Offset: 0x004C1C5C
+		// Token: 0x0600D2EB RID: 53995 RVA: 0x004C6E4C File Offset: 0x004C504C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void ExecuteAdd(List<string> _params)
 		{
@@ -130,7 +130,7 @@ namespace Webserver.Commands
 			}));
 		}
 
-		// Token: 0x0600D27C RID: 53884 RVA: 0x004C3C40 File Offset: 0x004C1E40
+		// Token: 0x0600D2EC RID: 53996 RVA: 0x004C7030 File Offset: 0x004C5230
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void ExecuteRemove(List<string> _params)
 		{
@@ -148,7 +148,7 @@ namespace Webserver.Commands
 			SingletonMonoBehaviour<SdtdConsole>.Instance.Output(_params[1] + " removed from permissions list.");
 		}
 
-		// Token: 0x0600D27D RID: 53885 RVA: 0x004C3CD8 File Offset: 0x004C1ED8
+		// Token: 0x0600D2ED RID: 53997 RVA: 0x004C70C8 File Offset: 0x004C52C8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void ExecuteList(List<string> _params)
 		{

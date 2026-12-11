@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001471 RID: 5233
+// Token: 0x02001476 RID: 5238
 public static class MathUtils
 {
-	// Token: 0x0600A3D2 RID: 41938 RVA: 0x003D5351 File Offset: 0x003D3551
+	// Token: 0x0600A40B RID: 41995 RVA: 0x003D79D5 File Offset: 0x003D5BD5
 	public static float Clamp(float value, float min, float max)
 	{
 		if (value < min)
@@ -18,13 +18,13 @@ public static class MathUtils
 		return max;
 	}
 
-	// Token: 0x0600A3D3 RID: 41939 RVA: 0x003D5360 File Offset: 0x003D3560
+	// Token: 0x0600A40C RID: 41996 RVA: 0x003D79E4 File Offset: 0x003D5BE4
 	public static float Lerp(float a, float b, float x)
 	{
 		return a + (b - a) * x;
 	}
 
-	// Token: 0x0600A3D4 RID: 41940 RVA: 0x003D5369 File Offset: 0x003D3569
+	// Token: 0x0600A40D RID: 41997 RVA: 0x003D79ED File Offset: 0x003D5BED
 	public static int Min(int a, int b)
 	{
 		if (a < b)
@@ -34,7 +34,7 @@ public static class MathUtils
 		return b;
 	}
 
-	// Token: 0x0600A3D5 RID: 41941 RVA: 0x003D5372 File Offset: 0x003D3572
+	// Token: 0x0600A40E RID: 41998 RVA: 0x003D79F6 File Offset: 0x003D5BF6
 	public static int Min(int a, int b, int c)
 	{
 		if (a >= c && b >= c)
@@ -48,7 +48,7 @@ public static class MathUtils
 		return b;
 	}
 
-	// Token: 0x0600A3D6 RID: 41942 RVA: 0x003D5385 File Offset: 0x003D3585
+	// Token: 0x0600A40F RID: 41999 RVA: 0x003D7A09 File Offset: 0x003D5C09
 	public static int Min(int a, int b, int c, int d)
 	{
 		if (a >= d && b >= d && c >= d)
@@ -66,7 +66,7 @@ public static class MathUtils
 		return b;
 	}
 
-	// Token: 0x0600A3D7 RID: 41943 RVA: 0x003D53A6 File Offset: 0x003D35A6
+	// Token: 0x0600A410 RID: 42000 RVA: 0x003D7A2A File Offset: 0x003D5C2A
 	public static int Max(int a, int b)
 	{
 		if (a > b)
@@ -76,7 +76,7 @@ public static class MathUtils
 		return b;
 	}
 
-	// Token: 0x0600A3D8 RID: 41944 RVA: 0x003D53AF File Offset: 0x003D35AF
+	// Token: 0x0600A411 RID: 42001 RVA: 0x003D7A33 File Offset: 0x003D5C33
 	public static int Max(int a, int b, int c)
 	{
 		if (a <= c && b <= c)
@@ -90,7 +90,7 @@ public static class MathUtils
 		return b;
 	}
 
-	// Token: 0x0600A3D9 RID: 41945 RVA: 0x003D53C2 File Offset: 0x003D35C2
+	// Token: 0x0600A412 RID: 42002 RVA: 0x003D7A46 File Offset: 0x003D5C46
 	public static int Max(int a, int b, int c, int d)
 	{
 		if (a <= d && b <= d && c <= d)
@@ -108,7 +108,7 @@ public static class MathUtils
 		return b;
 	}
 
-	// Token: 0x0600A3DA RID: 41946 RVA: 0x003D53E4 File Offset: 0x003D35E4
+	// Token: 0x0600A413 RID: 42003 RVA: 0x003D7A68 File Offset: 0x003D5C68
 	public static double RoundToSignificantDigits(double value, int digits)
 	{
 		if (value == 0.0)
@@ -119,7 +119,7 @@ public static class MathUtils
 		return num * Math.Round(value / num, digits);
 	}
 
-	// Token: 0x0600A3DB RID: 41947 RVA: 0x003D543C File Offset: 0x003D363C
+	// Token: 0x0600A414 RID: 42004 RVA: 0x003D7AC0 File Offset: 0x003D5CC0
 	public static double TruncateToSignificantDigits(double value, int digits)
 	{
 		if (value == 0.0)
@@ -130,7 +130,7 @@ public static class MathUtils
 		return num * Math.Truncate(value / num);
 	}
 
-	// Token: 0x0600A3DC RID: 41948 RVA: 0x003D5498 File Offset: 0x003D3698
+	// Token: 0x0600A415 RID: 42005 RVA: 0x003D7B1C File Offset: 0x003D5D1C
 	public static void Swap(ref int x, ref int z)
 	{
 		int num = x;
@@ -138,19 +138,19 @@ public static class MathUtils
 		z = num;
 	}
 
-	// Token: 0x0600A3DD RID: 41949 RVA: 0x003D54AF File Offset: 0x003D36AF
+	// Token: 0x0600A416 RID: 42006 RVA: 0x003D7B33 File Offset: 0x003D5D33
 	public static int Mod(int _value, int _modulus)
 	{
 		return (_value % _modulus + _modulus) % _modulus;
 	}
 
-	// Token: 0x0600A3DE RID: 41950 RVA: 0x003D54AF File Offset: 0x003D36AF
+	// Token: 0x0600A417 RID: 42007 RVA: 0x003D7B33 File Offset: 0x003D5D33
 	public static float Mod(float _value, float _modulus)
 	{
 		return (_value % _modulus + _modulus) % _modulus;
 	}
 
-	// Token: 0x0600A3DF RID: 41951 RVA: 0x003D54B8 File Offset: 0x003D36B8
+	// Token: 0x0600A418 RID: 42008 RVA: 0x003D7B3C File Offset: 0x003D5D3C
 	public static uint ToNextPowerOfTwo(uint _x, bool _allowCurrent = false)
 	{
 		if (_allowCurrent)
@@ -165,13 +165,13 @@ public static class MathUtils
 		return _x + 1U;
 	}
 
-	// Token: 0x0600A3E0 RID: 41952 RVA: 0x003D54E9 File Offset: 0x003D36E9
+	// Token: 0x0600A419 RID: 42009 RVA: 0x003D7B6D File Offset: 0x003D5D6D
 	public static uint ToPreviousPowerOfTwo(uint _x, bool _allowCurrent = false)
 	{
 		return MathUtils.ToNextPowerOfTwo(_x, !_allowCurrent) >> 1;
 	}
 
-	// Token: 0x0600A3E1 RID: 41953 RVA: 0x003D54F7 File Offset: 0x003D36F7
+	// Token: 0x0600A41A RID: 42010 RVA: 0x003D7B7B File Offset: 0x003D5D7B
 	public static float ClampAxis(float Angle)
 	{
 		Angle %= 360f;
@@ -182,7 +182,7 @@ public static class MathUtils
 		return Angle;
 	}
 
-	// Token: 0x0600A3E2 RID: 41954 RVA: 0x003D5514 File Offset: 0x003D3714
+	// Token: 0x0600A41B RID: 42011 RVA: 0x003D7B98 File Offset: 0x003D5D98
 	public static float NormalizeAxis(float Angle)
 	{
 		Angle = MathUtils.ClampAxis(Angle);
@@ -193,14 +193,14 @@ public static class MathUtils
 		return Angle;
 	}
 
-	// Token: 0x0600A3E3 RID: 41955 RVA: 0x003D5530 File Offset: 0x003D3730
+	// Token: 0x0600A41C RID: 42012 RVA: 0x003D7BB4 File Offset: 0x003D5DB4
 	public static float YawForDirection(Vector3 direction)
 	{
 		float x = direction.x;
 		return -(float)(Math.Atan2((double)direction.z, (double)x) * 180.0 / 3.141592653589793) + 90f;
 	}
 
-	// Token: 0x0600A3E4 RID: 41956 RVA: 0x003D5570 File Offset: 0x003D3770
+	// Token: 0x0600A41D RID: 42013 RVA: 0x003D7BF4 File Offset: 0x003D5DF4
 	public static float DistanceToSegment(Vector3 point, Vector3 start, Vector3 end)
 	{
 		Vector3 vector = end - start;

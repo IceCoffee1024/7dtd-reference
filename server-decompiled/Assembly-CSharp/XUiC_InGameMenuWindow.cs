@@ -3,11 +3,11 @@ using System.Collections;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F64 RID: 3940
+// Token: 0x02000F66 RID: 3942
 [Preserve]
 public class XUiC_InGameMenuWindow : XUiController
 {
-	// Token: 0x06007B02 RID: 31490 RVA: 0x002E992C File Offset: 0x002E7B2C
+	// Token: 0x06007B27 RID: 31527 RVA: 0x002EB020 File Offset: 0x002E9220
 	public override void Init()
 	{
 		base.Init();
@@ -39,7 +39,7 @@ public class XUiC_InGameMenuWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007B03 RID: 31491 RVA: 0x002E9B36 File Offset: 0x002E7D36
+	// Token: 0x06007B28 RID: 31528 RVA: 0x002EB22A File Offset: 0x002E942A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnInvite_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -52,7 +52,7 @@ public class XUiC_InGameMenuWindow : XUiController
 		multiplayerInvitationDialog.ShowInviteDialog();
 	}
 
-	// Token: 0x06007B04 RID: 31492 RVA: 0x002E9B68 File Offset: 0x002E7D68
+	// Token: 0x06007B29 RID: 31529 RVA: 0x002EB25C File Offset: 0x002E945C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnOptions_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -61,7 +61,7 @@ public class XUiC_InGameMenuWindow : XUiController
 		LocalPlayerUI.primaryUI.windowManager.Open(XUiC_OptionsMenuNew.ParentSelector.WindowGroup, false);
 	}
 
-	// Token: 0x06007B05 RID: 31493 RVA: 0x002E9BA7 File Offset: 0x002E7DA7
+	// Token: 0x06007B2A RID: 31530 RVA: 0x002EB29B File Offset: 0x002E949B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void StnSandboxSettings_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -69,7 +69,7 @@ public class XUiC_InGameMenuWindow : XUiController
 		this.xui.playerUI.windowManager.Open("sandboxOptions", true);
 	}
 
-	// Token: 0x06007B06 RID: 31494 RVA: 0x002E9BE0 File Offset: 0x002E7DE0
+	// Token: 0x06007B2B RID: 31531 RVA: 0x002EB2D4 File Offset: 0x002E94D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnHelp_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -77,7 +77,7 @@ public class XUiC_InGameMenuWindow : XUiController
 		this.xui.playerUI.windowManager.Open(XUiC_PrefabEditorHelp.ID, true);
 	}
 
-	// Token: 0x06007B07 RID: 31495 RVA: 0x002E9C1C File Offset: 0x002E7E1C
+	// Token: 0x06007B2C RID: 31532 RVA: 0x002EB310 File Offset: 0x002E9510
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnSave_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -91,14 +91,14 @@ public class XUiC_InGameMenuWindow : XUiController
 		GameManager.ShowTooltip(GameManager.Instance.World.GetLocalPlayers()[0], Localization.Get("xuiWorldEditorSaved", false, null), false, false, 0f);
 	}
 
-	// Token: 0x06007B08 RID: 31496 RVA: 0x002A21E4 File Offset: 0x002A03E4
+	// Token: 0x06007B2D RID: 31533 RVA: 0x002A3654 File Offset: 0x002A1854
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void savePrefab(XUiC_SaveDirtyPrefab.ESelectedAction _action)
 	{
 		this.xui.playerUI.windowManager.Open(this.windowGroup, true);
 	}
 
-	// Token: 0x06007B09 RID: 31497 RVA: 0x002E9C8F File Offset: 0x002E7E8F
+	// Token: 0x06007B2E RID: 31534 RVA: 0x002EB383 File Offset: 0x002E9583
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnExit_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -110,7 +110,7 @@ public class XUiC_InGameMenuWindow : XUiController
 		this.exitGame(XUiC_SaveDirtyPrefab.ESelectedAction.DontSave);
 	}
 
-	// Token: 0x06007B0A RID: 31498 RVA: 0x002E9CCC File Offset: 0x002E7ECC
+	// Token: 0x06007B2F RID: 31535 RVA: 0x002EB3C0 File Offset: 0x002E95C0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void exitGame(XUiC_SaveDirtyPrefab.ESelectedAction _action)
 	{
@@ -128,7 +128,7 @@ public class XUiC_InGameMenuWindow : XUiController
 		GameManager.Instance.Disconnect();
 	}
 
-	// Token: 0x06007B0B RID: 31499 RVA: 0x002E9D23 File Offset: 0x002E7F23
+	// Token: 0x06007B30 RID: 31536 RVA: 0x002EB417 File Offset: 0x002E9617
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator DisconnectAfterDisplayingExitingGameMessage()
 	{
@@ -137,7 +137,7 @@ public class XUiC_InGameMenuWindow : XUiController
 		yield break;
 	}
 
-	// Token: 0x06007B0C RID: 31500 RVA: 0x002E9D2B File Offset: 0x002E7F2B
+	// Token: 0x06007B31 RID: 31537 RVA: 0x002EB41F File Offset: 0x002E961F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnExportPrefab_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -145,7 +145,7 @@ public class XUiC_InGameMenuWindow : XUiController
 		XUiC_ExportPrefab.Open(this.xui);
 	}
 
-	// Token: 0x06007B0D RID: 31501 RVA: 0x002E9D54 File Offset: 0x002E7F54
+	// Token: 0x06007B32 RID: 31538 RVA: 0x002EB448 File Offset: 0x002E9648
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnTpPoi_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -153,7 +153,7 @@ public class XUiC_InGameMenuWindow : XUiController
 		this.xui.playerUI.windowManager.Open(XUiC_PoiTeleportMenu.ID, true);
 	}
 
-	// Token: 0x06007B0E RID: 31502 RVA: 0x002E9D8D File Offset: 0x002E7F8D
+	// Token: 0x06007B33 RID: 31539 RVA: 0x002EB481 File Offset: 0x002E9681
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnOpenConsole_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -161,7 +161,7 @@ public class XUiC_InGameMenuWindow : XUiController
 		this.xui.playerUI.windowManager.Close(this.windowGroup, false);
 	}
 
-	// Token: 0x06007B0F RID: 31503 RVA: 0x002E9DB0 File Offset: 0x002E7FB0
+	// Token: 0x06007B34 RID: 31540 RVA: 0x002EB4A4 File Offset: 0x002E96A4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnBugReport_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -169,7 +169,7 @@ public class XUiC_InGameMenuWindow : XUiController
 		XUiC_BugReportWindow.Open();
 	}
 
-	// Token: 0x06007B10 RID: 31504 RVA: 0x002E9DD4 File Offset: 0x002E7FD4
+	// Token: 0x06007B35 RID: 31541 RVA: 0x002EB4C8 File Offset: 0x002E96C8
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -212,7 +212,7 @@ public class XUiC_InGameMenuWindow : XUiController
 		base.RefreshBindings();
 	}
 
-	// Token: 0x06007B11 RID: 31505 RVA: 0x002E9FD8 File Offset: 0x002E81D8
+	// Token: 0x06007B36 RID: 31542 RVA: 0x002EB6CC File Offset: 0x002E98CC
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -228,7 +228,7 @@ public class XUiC_InGameMenuWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007B12 RID: 31506 RVA: 0x002EA044 File Offset: 0x002E8244
+	// Token: 0x06007B37 RID: 31543 RVA: 0x002EB738 File Offset: 0x002E9938
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -240,7 +240,7 @@ public class XUiC_InGameMenuWindow : XUiController
 		this.btnExportPrefab.Enabled = BlockToolSelection.Instance.SelectionActive;
 	}
 
-	// Token: 0x06007B13 RID: 31507 RVA: 0x002EA094 File Offset: 0x002E8294
+	// Token: 0x06007B38 RID: 31544 RVA: 0x002EB788 File Offset: 0x002E9988
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -262,58 +262,58 @@ public class XUiC_InGameMenuWindow : XUiController
 		return true;
 	}
 
-	// Token: 0x04005B57 RID: 23383
+	// Token: 0x04005B6C RID: 23404
 	public static string ID = "";
 
-	// Token: 0x04005B58 RID: 23384
+	// Token: 0x04005B6D RID: 23405
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SimpleButton btnInvite;
 
-	// Token: 0x04005B59 RID: 23385
+	// Token: 0x04005B6E RID: 23406
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SimpleButton btnOptions;
 
-	// Token: 0x04005B5A RID: 23386
+	// Token: 0x04005B6F RID: 23407
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SimpleButton btnSandboxSettings;
 
-	// Token: 0x04005B5B RID: 23387
+	// Token: 0x04005B70 RID: 23408
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SimpleButton btnHelp;
 
-	// Token: 0x04005B5C RID: 23388
+	// Token: 0x04005B71 RID: 23409
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SimpleButton btnSave;
 
-	// Token: 0x04005B5D RID: 23389
+	// Token: 0x04005B72 RID: 23410
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SimpleButton btnExit;
 
-	// Token: 0x04005B5E RID: 23390
+	// Token: 0x04005B73 RID: 23411
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SimpleButton btnExportPrefab;
 
-	// Token: 0x04005B5F RID: 23391
+	// Token: 0x04005B74 RID: 23412
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SimpleButton btnTpPoi;
 
-	// Token: 0x04005B60 RID: 23392
+	// Token: 0x04005B75 RID: 23413
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SimpleButton btnOpenConsole;
 
-	// Token: 0x04005B61 RID: 23393
+	// Token: 0x04005B76 RID: 23414
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SimpleButton btnBugReport;
 
-	// Token: 0x04005B62 RID: 23394
+	// Token: 0x04005B77 RID: 23415
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool continueGamePause;
 
-	// Token: 0x04005B63 RID: 23395
+	// Token: 0x04005B78 RID: 23416
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly string ServerInfoWindowGroupName = "serverinfowindow";
 
-	// Token: 0x04005B64 RID: 23396
+	// Token: 0x04005B79 RID: 23417
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string serverInfoWindowGroup;
 }

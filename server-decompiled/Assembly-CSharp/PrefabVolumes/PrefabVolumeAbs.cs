@@ -3,11 +3,11 @@ using System.Runtime.CompilerServices;
 
 namespace PrefabVolumes
 {
-	// Token: 0x02001917 RID: 6423
+	// Token: 0x02001929 RID: 6441
 	public abstract class PrefabVolumeAbs
 	{
-		// Token: 0x170018EE RID: 6382
-		// (get) Token: 0x0600C5CB RID: 50635 RVA: 0x0048B2A1 File Offset: 0x004894A1
+		// Token: 0x17001904 RID: 6404
+		// (get) Token: 0x0600C63B RID: 50747 RVA: 0x0048E585 File Offset: 0x0048C785
 		public bool Used
 		{
 			get
@@ -16,9 +16,9 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x170018EF RID: 6383
-		// (get) Token: 0x0600C5CC RID: 50636 RVA: 0x0048B2A9 File Offset: 0x004894A9
-		// (set) Token: 0x0600C5CD RID: 50637 RVA: 0x0048B2B1 File Offset: 0x004894B1
+		// Token: 0x17001905 RID: 6405
+		// (get) Token: 0x0600C63C RID: 50748 RVA: 0x0048E58D File Offset: 0x0048C78D
+		// (set) Token: 0x0600C63D RID: 50749 RVA: 0x0048E595 File Offset: 0x0048C795
 		public virtual Vector3i startPos
 		{
 			[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -32,9 +32,9 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x170018F0 RID: 6384
-		// (get) Token: 0x0600C5CE RID: 50638 RVA: 0x0048B2BA File Offset: 0x004894BA
-		// (set) Token: 0x0600C5CF RID: 50639 RVA: 0x0048B2C2 File Offset: 0x004894C2
+		// Token: 0x17001906 RID: 6406
+		// (get) Token: 0x0600C63E RID: 50750 RVA: 0x0048E59E File Offset: 0x0048C79E
+		// (set) Token: 0x0600C63F RID: 50751 RVA: 0x0048E5A6 File Offset: 0x0048C7A6
 		public virtual Vector3i size
 		{
 			[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -48,15 +48,15 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x170018F1 RID: 6385
-		// (get) Token: 0x0600C5D0 RID: 50640
+		// Token: 0x17001907 RID: 6407
+		// (get) Token: 0x0600C640 RID: 50752
 		public abstract PrefabVolumeAbs.EVolumeType VolumeType { get; }
 
-		// Token: 0x170018F2 RID: 6386
-		// (get) Token: 0x0600C5D1 RID: 50641
+		// Token: 0x17001908 RID: 6408
+		// (get) Token: 0x0600C641 RID: 50753
 		public abstract int SerializedSize { get; }
 
-		// Token: 0x0600C5D2 RID: 50642 RVA: 0x0048B2CB File Offset: 0x004894CB
+		// Token: 0x0600C642 RID: 50754 RVA: 0x0048E5AF File Offset: 0x0048C7AF
 		public void Use(Vector3i _startPos, Vector3i _size)
 		{
 			this.used = true;
@@ -64,7 +64,7 @@ namespace PrefabVolumes
 			this.size = _size;
 		}
 
-		// Token: 0x0600C5D3 RID: 50643 RVA: 0x0048B2E4 File Offset: 0x004894E4
+		// Token: 0x0600C643 RID: 50755 RVA: 0x0048E5C8 File Offset: 0x0048C7C8
 		public virtual void Reset()
 		{
 			this.used = false;
@@ -72,13 +72,13 @@ namespace PrefabVolumes
 			this.size = default(Vector3i);
 		}
 
-		// Token: 0x0600C5D4 RID: 50644 RVA: 0x0048B316 File Offset: 0x00489516
+		// Token: 0x0600C644 RID: 50756 RVA: 0x0048E5FA File Offset: 0x0048C7FA
 		public void MarkUnused()
 		{
 			this.used = false;
 		}
 
-		// Token: 0x0600C5D5 RID: 50645 RVA: 0x0048B31F File Offset: 0x0048951F
+		// Token: 0x0600C645 RID: 50757 RVA: 0x0048E603 File Offset: 0x0048C803
 		public virtual void Read(PooledBinaryReader _br)
 		{
 			this.used = _br.ReadBoolean();
@@ -86,7 +86,7 @@ namespace PrefabVolumes
 			this.size = StreamUtils.ReadVector3i(_br);
 		}
 
-		// Token: 0x0600C5D6 RID: 50646 RVA: 0x0048B345 File Offset: 0x00489545
+		// Token: 0x0600C646 RID: 50758 RVA: 0x0048E629 File Offset: 0x0048C829
 		public virtual void Write(PooledBinaryWriter _bw)
 		{
 			_bw.Write(this.Used);
@@ -94,7 +94,7 @@ namespace PrefabVolumes
 			StreamUtils.Write(_bw, this.size);
 		}
 
-		// Token: 0x0600C5D7 RID: 50647 RVA: 0x0048B36C File Offset: 0x0048956C
+		// Token: 0x0600C647 RID: 50759 RVA: 0x0048E650 File Offset: 0x0048C850
 		public virtual void RotateY(bool _bLeft, Vector3i _prefabSize)
 		{
 			Vector3i size = this.size;
@@ -123,13 +123,13 @@ namespace PrefabVolumes
 			this.size = size;
 		}
 
-		// Token: 0x0600C5D8 RID: 50648 RVA: 0x0048B477 File Offset: 0x00489677
+		// Token: 0x0600C648 RID: 50760 RVA: 0x0048E75B File Offset: 0x0048C95B
 		public void Move(Vector3i _moveVector)
 		{
 			this.startPos += _moveVector;
 		}
 
-		// Token: 0x0600C5D9 RID: 50649 RVA: 0x0048B48C File Offset: 0x0048968C
+		// Token: 0x0600C649 RID: 50761 RVA: 0x0048E770 File Offset: 0x0048C970
 		public void Resize(int _dTop, int _dBottom, int _dNorth, int _dSouth, int _dEast, int _dWest, bool _allowXBelow1 = false, bool _allowYBelow1 = false, bool _allowZBelow1 = false)
 		{
 			Vector3i vector3i = this.size;
@@ -150,13 +150,13 @@ namespace PrefabVolumes
 			this.size = vector3i;
 		}
 
-		// Token: 0x0600C5DA RID: 50650
+		// Token: 0x0600C64A RID: 50762
 		public abstract PrefabVolumeAbs Clone();
 
-		// Token: 0x0600C5DB RID: 50651
+		// Token: 0x0600C64B RID: 50763
 		public abstract void CopyValues(PrefabVolumeAbs _target, bool _nonBasicOnly = false);
 
-		// Token: 0x0600C5DC RID: 50652 RVA: 0x0048B540 File Offset: 0x00489740
+		// Token: 0x0600C64C RID: 50764 RVA: 0x0048E824 File Offset: 0x0048CA24
 		public static PrefabVolumeAbs CreateByType(PrefabVolumeAbs.EVolumeType _volumeType)
 		{
 			PrefabVolumeAbs prefabVolumeAbs;
@@ -186,38 +186,38 @@ namespace PrefabVolumes
 			return prefabVolumeAbs;
 		}
 
-		// Token: 0x0600C5DD RID: 50653 RVA: 0x0000640C File Offset: 0x0000460C
+		// Token: 0x0600C64D RID: 50765 RVA: 0x0000640C File Offset: 0x0000460C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public PrefabVolumeAbs()
 		{
 		}
 
-		// Token: 0x0400959C RID: 38300
+		// Token: 0x04009607 RID: 38407
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool used;
 
-		// Token: 0x0400959D RID: 38301
+		// Token: 0x04009608 RID: 38408
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public Vector3i startPosInternal;
 
-		// Token: 0x0400959E RID: 38302
+		// Token: 0x04009609 RID: 38409
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public Vector3i sizeInternal;
 
-		// Token: 0x02001918 RID: 6424
+		// Token: 0x0200192A RID: 6442
 		public enum EVolumeType : byte
 		{
-			// Token: 0x040095A0 RID: 38304
+			// Token: 0x0400960B RID: 38411
 			Sleeper,
-			// Token: 0x040095A1 RID: 38305
+			// Token: 0x0400960C RID: 38412
 			Teleport,
-			// Token: 0x040095A2 RID: 38306
+			// Token: 0x0400960D RID: 38413
 			Info,
-			// Token: 0x040095A3 RID: 38307
+			// Token: 0x0400960E RID: 38414
 			Wall,
-			// Token: 0x040095A4 RID: 38308
+			// Token: 0x0400960F RID: 38415
 			Trigger,
-			// Token: 0x040095A5 RID: 38309
+			// Token: 0x04009610 RID: 38416
 			Marker
 		}
 	}

@@ -7,10 +7,10 @@ using UnityEngine;
 
 namespace Platform.EOS
 {
-	// Token: 0x02001D76 RID: 7542
+	// Token: 0x02001D9C RID: 7580
 	public class SessionsHost : IMasterServerAnnouncer
 	{
-		// Token: 0x0600DF30 RID: 57136 RVA: 0x004F7864 File Offset: 0x004F5A64
+		// Token: 0x0600E010 RID: 57360 RVA: 0x004FC45C File Offset: 0x004FA65C
 		public static string GetMatchmakingGroupTag(EMatchmakingGroup _matchmakingGroup)
 		{
 			if (_matchmakingGroup == EMatchmakingGroup.CertQA)
@@ -20,14 +20,14 @@ namespace Platform.EOS
 			return "<WeDontCare>";
 		}
 
-		// Token: 0x0600DF31 RID: 57137 RVA: 0x004F7875 File Offset: 0x004F5A75
+		// Token: 0x0600E011 RID: 57361 RVA: 0x004FC46D File Offset: 0x004FA66D
 		public void Init(IPlatform _owner)
 		{
 			this.owner = _owner;
 			this.owner.Api.ClientApiInitialized += this.apiInitialized;
 		}
 
-		// Token: 0x0600DF32 RID: 57138 RVA: 0x004F789C File Offset: 0x004F5A9C
+		// Token: 0x0600E012 RID: 57362 RVA: 0x004FC494 File Offset: 0x004FA694
 		public void Update()
 		{
 			if (!this.GameServerInitialized)
@@ -55,7 +55,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DF33 RID: 57139 RVA: 0x004F7948 File Offset: 0x004F5B48
+		// Token: 0x0600E013 RID: 57363 RVA: 0x004FC540 File Offset: 0x004FA740
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void apiInitialized()
 		{
@@ -66,8 +66,8 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x17001C73 RID: 7283
-		// (get) Token: 0x0600DF34 RID: 57140 RVA: 0x004F79A4 File Offset: 0x004F5BA4
+		// Token: 0x17001C96 RID: 7318
+		// (get) Token: 0x0600E014 RID: 57364 RVA: 0x004FC59C File Offset: 0x004FA79C
 		public bool GameServerInitialized
 		{
 			get
@@ -76,13 +76,13 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DF35 RID: 57141 RVA: 0x0004E500 File Offset: 0x0004C700
+		// Token: 0x0600E015 RID: 57365 RVA: 0x0004E578 File Offset: 0x0004C778
 		public string GetServerPorts()
 		{
 			return string.Empty;
 		}
 
-		// Token: 0x0600DF36 RID: 57142 RVA: 0x004F79B0 File Offset: 0x004F5BB0
+		// Token: 0x0600E016 RID: 57366 RVA: 0x004FC5A8 File Offset: 0x004FA7A8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string GetBucketId()
 		{
@@ -99,7 +99,7 @@ namespace Platform.EOS
 			return "<WeDontCare>";
 		}
 
-		// Token: 0x0600DF37 RID: 57143 RVA: 0x004F7A04 File Offset: 0x004F5C04
+		// Token: 0x0600E017 RID: 57367 RVA: 0x004FC5FC File Offset: 0x004FA7FC
 		public void AdvertiseServer(Action _onServerRegistered)
 		{
 			Log.Out("[EOS] Registering server");
@@ -273,7 +273,7 @@ namespace Platform.EOS
 			this.commitSessionToBackend(true, sessionModification);
 		}
 
-		// Token: 0x0600DF38 RID: 57144 RVA: 0x004F7E44 File Offset: 0x004F6044
+		// Token: 0x0600E018 RID: 57368 RVA: 0x004FCA3C File Offset: 0x004FAC3C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void sessionRegisteredCallback(ref UpdateSessionCallbackInfo _callbackData)
 		{
@@ -309,7 +309,7 @@ namespace Platform.EOS
 			this.onServerRegistered = null;
 		}
 
-		// Token: 0x0600DF39 RID: 57145 RVA: 0x004F7F5C File Offset: 0x004F615C
+		// Token: 0x0600E019 RID: 57369 RVA: 0x004FCB54 File Offset: 0x004FAD54
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string getPublicIpFromHostedSession()
 		{
@@ -356,7 +356,7 @@ namespace Platform.EOS
 			return text;
 		}
 
-		// Token: 0x0600DF3A RID: 57146 RVA: 0x004F80E4 File Offset: 0x004F62E4
+		// Token: 0x0600E01A RID: 57370 RVA: 0x004FCCDC File Offset: 0x004FAEDC
 		public void StopServer()
 		{
 			EosHelpers.AssertMainThread("SeHo.Stop");
@@ -393,7 +393,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DF3B RID: 57147 RVA: 0x004F81EC File Offset: 0x004F63EC
+		// Token: 0x0600E01B RID: 57371 RVA: 0x004FCDE4 File Offset: 0x004FAFE4
 		public void RegisterUser(ClientInfo _cInfo)
 		{
 			EosHelpers.AssertMainThread("SeHo.Reg");
@@ -428,7 +428,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DF3C RID: 57148 RVA: 0x004F8298 File Offset: 0x004F6498
+		// Token: 0x0600E01C RID: 57372 RVA: 0x004FCE90 File Offset: 0x004FB090
 		public void UnregisterUser(ClientInfo _cInfo)
 		{
 			if (((_cInfo != null) ? _cInfo.CrossplatformId : null) == null)
@@ -455,7 +455,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DF3D RID: 57149 RVA: 0x004F8354 File Offset: 0x004F6554
+		// Token: 0x0600E01D RID: 57373 RVA: 0x004FCF4C File Offset: 0x004FB14C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public SessionModification getSessionModificationHandle()
 		{
@@ -483,7 +483,7 @@ namespace Platform.EOS
 			return sessionModification;
 		}
 
-		// Token: 0x0600DF3E RID: 57150 RVA: 0x004F840C File Offset: 0x004F660C
+		// Token: 0x0600E01E RID: 57374 RVA: 0x004FD004 File Offset: 0x004FB204
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool addAttribute(SessionModification _sessionModificationHandle, string _key, string _value)
 		{
@@ -498,7 +498,7 @@ namespace Platform.EOS
 			}, _value);
 		}
 
-		// Token: 0x0600DF3F RID: 57151 RVA: 0x004F8458 File Offset: 0x004F6658
+		// Token: 0x0600E01F RID: 57375 RVA: 0x004FD050 File Offset: 0x004FB250
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool addAttribute(SessionModification _sessionModificationHandle, string _key, int _value)
 		{
@@ -508,7 +508,7 @@ namespace Platform.EOS
 			}, _value.ToString());
 		}
 
-		// Token: 0x0600DF40 RID: 57152 RVA: 0x004F848C File Offset: 0x004F668C
+		// Token: 0x0600E020 RID: 57376 RVA: 0x004FD084 File Offset: 0x004FB284
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool addAttribute(SessionModification _sessionModificationHandle, string _key, bool _value)
 		{
@@ -518,7 +518,7 @@ namespace Platform.EOS
 			}, _value.ToString());
 		}
 
-		// Token: 0x0600DF41 RID: 57153 RVA: 0x004F84C0 File Offset: 0x004F66C0
+		// Token: 0x0600E021 RID: 57377 RVA: 0x004FD0B8 File Offset: 0x004FB2B8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool addBoolsAttribute(SessionModification _sessionModificationHandle, string _values)
 		{
@@ -528,7 +528,7 @@ namespace Platform.EOS
 			}, _values);
 		}
 
-		// Token: 0x0600DF42 RID: 57154 RVA: 0x004F84F0 File Offset: 0x004F66F0
+		// Token: 0x0600E022 RID: 57378 RVA: 0x004FD0E8 File Offset: 0x004FB2E8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool addAttributeInternal(SessionModification _sessionModificationHandle, string _key, AttributeDataValue _value, string _valueString)
 		{
@@ -562,7 +562,7 @@ namespace Platform.EOS
 			return false;
 		}
 
-		// Token: 0x0600DF43 RID: 57155 RVA: 0x004F85C4 File Offset: 0x004F67C4
+		// Token: 0x0600E023 RID: 57379 RVA: 0x004FD1BC File Offset: 0x004FB3BC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool setBaseAttributes(SessionModification _sessionModificationHandle, GameServerInfo _gameServerInfo)
 		{
@@ -587,7 +587,7 @@ namespace Platform.EOS
 			return true;
 		}
 
-		// Token: 0x0600DF44 RID: 57156 RVA: 0x004F8647 File Offset: 0x004F6847
+		// Token: 0x0600E024 RID: 57380 RVA: 0x004FD23F File Offset: 0x004FB43F
 		[PublicizedFrom(EAccessModifier.Private)]
 		public SessionModification getUpdateSessionModification()
 		{
@@ -598,7 +598,7 @@ namespace Platform.EOS
 			return this.updatesSessionModification;
 		}
 
-		// Token: 0x0600DF45 RID: 57157 RVA: 0x004F866C File Offset: 0x004F686C
+		// Token: 0x0600E025 RID: 57381 RVA: 0x004FD264 File Offset: 0x004FB464
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void updateSessionString(GameServerInfo _gameServerInfo, GameInfoString _gameInfoKey)
 		{
@@ -621,7 +621,7 @@ namespace Platform.EOS
 			this.addAttribute(this.getUpdateSessionModification(), _gameInfoKey.ToStringCached<GameInfoString>(), _gameServerInfo.GetValue(_gameInfoKey));
 		}
 
-		// Token: 0x0600DF46 RID: 57158 RVA: 0x004F86E0 File Offset: 0x004F68E0
+		// Token: 0x0600E026 RID: 57382 RVA: 0x004FD2D8 File Offset: 0x004FB4D8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void updateSessionInt(GameServerInfo _gameServerInfo, GameInfoInt _gameInfoKey)
 		{
@@ -640,7 +640,7 @@ namespace Platform.EOS
 			this.addAttribute(this.getUpdateSessionModification(), _gameInfoKey.ToStringCached<GameInfoInt>(), _gameServerInfo.GetValue(_gameInfoKey));
 		}
 
-		// Token: 0x0600DF47 RID: 57159 RVA: 0x004F8731 File Offset: 0x004F6931
+		// Token: 0x0600E027 RID: 57383 RVA: 0x004FD329 File Offset: 0x004FB529
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void updateSessionBool(GameServerInfo _gameServerInfo, GameInfoBool _gameInfoKey)
 		{
@@ -659,7 +659,7 @@ namespace Platform.EOS
 			this.addBoolsAttribute(this.getUpdateSessionModification(), this.getBoolsString(_gameServerInfo));
 		}
 
-		// Token: 0x0600DF48 RID: 57160 RVA: 0x004F8774 File Offset: 0x004F6974
+		// Token: 0x0600E028 RID: 57384 RVA: 0x004FD36C File Offset: 0x004FB56C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string getBoolsString(GameServerInfo _gameServerInfo)
 		{
@@ -675,7 +675,7 @@ namespace Platform.EOS
 			return stringBuilder.ToString();
 		}
 
-		// Token: 0x0600DF49 RID: 57161 RVA: 0x004F87E4 File Offset: 0x004F69E4
+		// Token: 0x0600E029 RID: 57385 RVA: 0x004FD3DC File Offset: 0x004FB5DC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void commitSessionToBackend(bool _initialRegistration, SessionModification _sessionModification)
 		{
@@ -690,7 +690,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DF4A RID: 57162 RVA: 0x004F886C File Offset: 0x004F6A6C
+		// Token: 0x0600E02A RID: 57386 RVA: 0x004FD464 File Offset: 0x004FB664
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void commitSessionCallbackWrapper(ref UpdateSessionCallbackInfo _callbackData)
 		{
@@ -708,7 +708,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DF4B RID: 57163 RVA: 0x004F88C8 File Offset: 0x004F6AC8
+		// Token: 0x0600E02B RID: 57387 RVA: 0x004FD4C0 File Offset: 0x004FB6C0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void sessionUpdatedCallback(ref UpdateSessionCallbackInfo _callbackData)
 		{
@@ -720,63 +720,63 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0400A888 RID: 43144
+		// Token: 0x0400A928 RID: 43304
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const float sessionUpdateIntervalSecsDefault = 30f;
 
-		// Token: 0x0400A889 RID: 43145
+		// Token: 0x0400A929 RID: 43305
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const float sessionUpdateIntervalSecsImportant = 5f;
 
-		// Token: 0x0400A88A RID: 43146
+		// Token: 0x0400A92A RID: 43306
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string sessionName = "GameHost";
 
-		// Token: 0x0400A88B RID: 43147
+		// Token: 0x0400A92B RID: 43307
 		public const string DefaultMatchmakingGroupTag = "<WeDontCare>";
 
-		// Token: 0x0400A88C RID: 43148
+		// Token: 0x0400A92C RID: 43308
 		public const string EmptyStringAttributeValue = "##EMPTY##";
 
-		// Token: 0x0400A88D RID: 43149
+		// Token: 0x0400A92D RID: 43309
 		public const string LowerCaseAttributeSeparator = "~$#$~";
 
-		// Token: 0x0400A88E RID: 43150
+		// Token: 0x0400A92E RID: 43310
 		public const string BoolsAttributeName = "-BoolValues-";
 
-		// Token: 0x0400A88F RID: 43151
+		// Token: 0x0400A92F RID: 43311
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IPlatform owner;
 
-		// Token: 0x0400A890 RID: 43152
+		// Token: 0x0400A930 RID: 43312
 		[PublicizedFrom(EAccessModifier.Private)]
 		public SessionsInterface sessionsInterface;
 
-		// Token: 0x0400A891 RID: 43153
+		// Token: 0x0400A931 RID: 43313
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string sessionId;
 
-		// Token: 0x0400A892 RID: 43154
+		// Token: 0x0400A932 RID: 43314
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly CountdownTimer commitBackendCountdown = new CountdownTimer(30f, false);
 
-		// Token: 0x0400A893 RID: 43155
+		// Token: 0x0400A933 RID: 43315
 		[PublicizedFrom(EAccessModifier.Private)]
 		public SessionModification updatesSessionModification;
 
-		// Token: 0x0400A894 RID: 43156
+		// Token: 0x0400A934 RID: 43316
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Action onServerRegistered;
 
-		// Token: 0x0400A895 RID: 43157
+		// Token: 0x0400A935 RID: 43317
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly HashSet<string> registeredAttributes = new HashSet<string>();
 
-		// Token: 0x02001D77 RID: 7543
+		// Token: 0x02001D9D RID: 7581
 		[PublicizedFrom(EAccessModifier.Private)]
 		public class SessionModificationCallbackArgs
 		{
-			// Token: 0x0600DF4E RID: 57166 RVA: 0x004F897B File Offset: 0x004F6B7B
+			// Token: 0x0600E02E RID: 57390 RVA: 0x004FD573 File Offset: 0x004FB773
 			public SessionModificationCallbackArgs(SessionModification _sessionModification, bool _isInitialRegistration, OnUpdateSessionCallback _callback)
 			{
 				this.SessionModification = _sessionModification;
@@ -784,13 +784,13 @@ namespace Platform.EOS
 				this.Callback = _callback;
 			}
 
-			// Token: 0x0400A896 RID: 43158
+			// Token: 0x0400A936 RID: 43318
 			public SessionModification SessionModification;
 
-			// Token: 0x0400A897 RID: 43159
+			// Token: 0x0400A937 RID: 43319
 			public readonly bool IsInitialRegistration;
 
-			// Token: 0x0400A898 RID: 43160
+			// Token: 0x0400A938 RID: 43320
 			public readonly OnUpdateSessionCallback Callback;
 		}
 	}

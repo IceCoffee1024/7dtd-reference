@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000520 RID: 1312
+// Token: 0x0200051F RID: 1311
 [Preserve]
 public class EModelSDCS : EModelPlayer
 {
-	// Token: 0x17000499 RID: 1177
-	// (get) Token: 0x06002ADB RID: 10971 RVA: 0x001101E3 File Offset: 0x0010E3E3
+	// Token: 0x17000498 RID: 1176
+	// (get) Token: 0x06002AEC RID: 10988 RVA: 0x00110363 File Offset: 0x0010E563
 	public bool isMale
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -18,8 +18,8 @@ public class EModelSDCS : EModelPlayer
 		}
 	}
 
-	// Token: 0x1700049A RID: 1178
-	// (get) Token: 0x06002ADC RID: 10972 RVA: 0x00110204 File Offset: 0x0010E404
+	// Token: 0x17000499 RID: 1177
+	// (get) Token: 0x06002AED RID: 10989 RVA: 0x00110384 File Offset: 0x0010E584
 	public override Transform NeckTransform
 	{
 		get
@@ -32,7 +32,7 @@ public class EModelSDCS : EModelPlayer
 		}
 	}
 
-	// Token: 0x06002ADD RID: 10973 RVA: 0x0011022F File Offset: 0x0010E42F
+	// Token: 0x06002AEE RID: 10990 RVA: 0x001103AF File Offset: 0x0010E5AF
 	public void Awake()
 	{
 		this.playerEntity = base.transform.GetComponent<EntityPlayerLocal>();
@@ -42,7 +42,7 @@ public class EModelSDCS : EModelPlayer
 		}
 	}
 
-	// Token: 0x06002ADE RID: 10974 RVA: 0x00110264 File Offset: 0x0010E464
+	// Token: 0x06002AEF RID: 10991 RVA: 0x001103E4 File Offset: 0x0010E5E4
 	public override void Init(World _world, Entity _entity, EModelInstanceAssets _assets)
 	{
 		this.entity = _entity;
@@ -58,14 +58,14 @@ public class EModelSDCS : EModelPlayer
 		XUiM_PlayerEquipment.HandleRefreshEquipment += this.XUiM_PlayerEquipment_HandleRefreshEquipment;
 	}
 
-	// Token: 0x06002ADF RID: 10975 RVA: 0x00110330 File Offset: 0x0010E530
+	// Token: 0x06002AF0 RID: 10992 RVA: 0x001104B0 File Offset: 0x0010E6B0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new void OnDestroy()
 	{
 		XUiM_PlayerEquipment.HandleRefreshEquipment -= this.XUiM_PlayerEquipment_HandleRefreshEquipment;
 	}
 
-	// Token: 0x06002AE0 RID: 10976 RVA: 0x00110343 File Offset: 0x0010E543
+	// Token: 0x06002AF1 RID: 10993 RVA: 0x001104C3 File Offset: 0x0010E6C3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void XUiM_PlayerEquipment_HandleRefreshEquipment(XUiM_PlayerEquipment playerEquipment)
 	{
@@ -75,7 +75,7 @@ public class EModelSDCS : EModelPlayer
 		}
 	}
 
-	// Token: 0x06002AE1 RID: 10977 RVA: 0x00110360 File Offset: 0x0010E560
+	// Token: 0x06002AF2 RID: 10994 RVA: 0x001104E0 File Offset: 0x0010E6E0
 	public void UpdateEquipment()
 	{
 		Animator animator = this.avatarController.GetAnimator();
@@ -85,8 +85,8 @@ public class EModelSDCS : EModelPlayer
 		}
 	}
 
-	// Token: 0x1700049B RID: 1179
-	// (get) Token: 0x06002AE2 RID: 10978 RVA: 0x00110398 File Offset: 0x0010E598
+	// Token: 0x1700049A RID: 1178
+	// (get) Token: 0x06002AF3 RID: 10995 RVA: 0x00110518 File Offset: 0x0010E718
 	public Transform HeadTransformFP
 	{
 		get
@@ -99,7 +99,7 @@ public class EModelSDCS : EModelPlayer
 		}
 	}
 
-	// Token: 0x06002AE3 RID: 10979 RVA: 0x001103D8 File Offset: 0x0010E5D8
+	// Token: 0x06002AF4 RID: 10996 RVA: 0x00110558 File Offset: 0x0010E758
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void LateUpdate()
 	{
@@ -113,7 +113,7 @@ public class EModelSDCS : EModelPlayer
 		}
 	}
 
-	// Token: 0x06002AE4 RID: 10980 RVA: 0x0011045C File Offset: 0x0010E65C
+	// Token: 0x06002AF5 RID: 10997 RVA: 0x001105DC File Offset: 0x0010E7DC
 	public override void SwitchModelAndView(bool _bFPV, bool _isMale)
 	{
 		base.IsFPV = _bFPV;
@@ -123,7 +123,7 @@ public class EModelSDCS : EModelPlayer
 		this.meshTransform = this.modelTransform.FindInChildren("Spine1");
 	}
 
-	// Token: 0x06002AE5 RID: 10981 RVA: 0x001104AC File Offset: 0x0010E6AC
+	// Token: 0x06002AF6 RID: 10998 RVA: 0x0011062C File Offset: 0x0010E82C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void createModel(World _world, EntityClass _ec)
 	{
@@ -151,7 +151,7 @@ public class EModelSDCS : EModelPlayer
 		this.baseRig.transform.FindInChilds("Origin", false).tag = "E_BP_BipedRoot";
 	}
 
-	// Token: 0x06002AE6 RID: 10982 RVA: 0x001105C0 File Offset: 0x0010E7C0
+	// Token: 0x06002AF7 RID: 10999 RVA: 0x00110740 File Offset: 0x0010E940
 	public Transform GenerateMeshes()
 	{
 		SDCSUtils.CreateVizTP(this.archetype, ref this.baseRig, ref this.boneCatalog, this.playerEntity, base.IsFPV);
@@ -163,7 +163,7 @@ public class EModelSDCS : EModelPlayer
 		return this.baseRig.transform;
 	}
 
-	// Token: 0x06002AE7 RID: 10983 RVA: 0x00110637 File Offset: 0x0010E837
+	// Token: 0x06002AF8 RID: 11000 RVA: 0x001107B7 File Offset: 0x0010E9B7
 	public override Transform GetHeadTransform()
 	{
 		if (this.headT == null && this.boneCatalog.ContainsKey("Head"))
@@ -173,7 +173,7 @@ public class EModelSDCS : EModelPlayer
 		return this.headT;
 	}
 
-	// Token: 0x06002AE8 RID: 10984 RVA: 0x00110675 File Offset: 0x0010E875
+	// Token: 0x06002AF9 RID: 11001 RVA: 0x001107F5 File Offset: 0x0010E9F5
 	public override Transform GetPelvisTransform()
 	{
 		if (this.bipedPelvisTransform == null && this.boneCatalog.ContainsKey("Hips"))
@@ -183,8 +183,8 @@ public class EModelSDCS : EModelPlayer
 		return this.bipedPelvisTransform;
 	}
 
-	// Token: 0x1700049C RID: 1180
-	// (get) Token: 0x06002AE9 RID: 10985 RVA: 0x001106B3 File Offset: 0x0010E8B3
+	// Token: 0x1700049B RID: 1179
+	// (get) Token: 0x06002AFA RID: 11002 RVA: 0x00110833 File Offset: 0x0010EA33
 	public Archetype Archetype
 	{
 		get
@@ -193,7 +193,7 @@ public class EModelSDCS : EModelPlayer
 		}
 	}
 
-	// Token: 0x06002AEA RID: 10986 RVA: 0x001106BB File Offset: 0x0010E8BB
+	// Token: 0x06002AFB RID: 11003 RVA: 0x0011083B File Offset: 0x0010EA3B
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public void SetRace(string value)
 	{
@@ -204,7 +204,7 @@ public class EModelSDCS : EModelPlayer
 		}
 	}
 
-	// Token: 0x06002AEB RID: 10987 RVA: 0x001106E8 File Offset: 0x0010E8E8
+	// Token: 0x06002AFC RID: 11004 RVA: 0x00110868 File Offset: 0x0010EA68
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public void SetVariant(int value)
 	{
@@ -215,7 +215,7 @@ public class EModelSDCS : EModelPlayer
 		}
 	}
 
-	// Token: 0x06002AEC RID: 10988 RVA: 0x00110716 File Offset: 0x0010E916
+	// Token: 0x06002AFD RID: 11005 RVA: 0x00110896 File Offset: 0x0010EA96
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public void SetSex(bool value)
 	{
@@ -226,7 +226,7 @@ public class EModelSDCS : EModelPlayer
 		}
 	}
 
-	// Token: 0x06002AED RID: 10989 RVA: 0x00110744 File Offset: 0x0010E944
+	// Token: 0x06002AFE RID: 11006 RVA: 0x001108C4 File Offset: 0x0010EAC4
 	public override void SetVisible(bool _bVisible, bool _isKeepColliders = false)
 	{
 		bool visible = base.visible;
@@ -237,67 +237,67 @@ public class EModelSDCS : EModelPlayer
 		base.SetVisible(_bVisible, _isKeepColliders);
 	}
 
-	// Token: 0x040020DC RID: 8412
+	// Token: 0x040020E1 RID: 8417
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public EntityClass entityClass;
 
-	// Token: 0x040020DD RID: 8413
+	// Token: 0x040020E2 RID: 8418
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public EntityPlayer playerEntity;
 
-	// Token: 0x040020DE RID: 8414
+	// Token: 0x040020E3 RID: 8419
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public GameObject baseRig;
 
-	// Token: 0x040020DF RID: 8415
+	// Token: 0x040020E4 RID: 8420
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public SDCSUtils.TransformCatalog boneCatalog;
 
-	// Token: 0x040020E0 RID: 8416
+	// Token: 0x040020E5 RID: 8421
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public GameObject baseRigFP;
 
-	// Token: 0x040020E1 RID: 8417
+	// Token: 0x040020E6 RID: 8422
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public SDCSUtils.TransformCatalog boneCatalogFP;
 
-	// Token: 0x040020E2 RID: 8418
+	// Token: 0x040020E7 RID: 8423
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Transform playerModelTransform;
 
-	// Token: 0x040020E3 RID: 8419
+	// Token: 0x040020E8 RID: 8424
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Transform headT;
 
-	// Token: 0x040020E4 RID: 8420
+	// Token: 0x040020E9 RID: 8425
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Transform headTransFP;
 
-	// Token: 0x040020E5 RID: 8421
+	// Token: 0x040020EA RID: 8426
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public UpdateLightOnPlayers updateLightScript;
 
-	// Token: 0x040020E6 RID: 8422
+	// Token: 0x040020EB RID: 8427
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Archetype archetype;
 
-	// Token: 0x040020E7 RID: 8423
+	// Token: 0x040020EC RID: 8428
 	public SDCSUtils.SlotData.HairMaskTypes HairMaskType;
 
-	// Token: 0x040020E8 RID: 8424
+	// Token: 0x040020ED RID: 8429
 	public SDCSUtils.SlotData.HairMaskTypes FacialHairMaskType;
 
-	// Token: 0x040020E9 RID: 8425
+	// Token: 0x040020EE RID: 8430
 	public List<Material> ClipMaterialsFP = new List<Material>();
 }

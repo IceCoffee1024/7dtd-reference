@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000840 RID: 2112
+// Token: 0x02000841 RID: 2113
 [Preserve]
 public class NetPackagePOIWaypoint : NetPackage
 {
-	// Token: 0x06003D8B RID: 15755 RVA: 0x0018789C File Offset: 0x00185A9C
+	// Token: 0x06003DAA RID: 15786 RVA: 0x00188148 File Offset: 0x00186348
 	public NetPackagePOIWaypoint Setup(NetPackagePOIWaypoint.OperationType _operation, int _entityId, int _prefabInstanceId = -1, bool _hiddenOnCompass = true)
 	{
 		this.operation = _operation;
@@ -15,7 +15,7 @@ public class NetPackagePOIWaypoint : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003D8C RID: 15756 RVA: 0x001878BC File Offset: 0x00185ABC
+	// Token: 0x06003DAB RID: 15787 RVA: 0x00188168 File Offset: 0x00186368
 	public override void read(PooledBinaryReader _br)
 	{
 		this.operation = (NetPackagePOIWaypoint.OperationType)_br.ReadByte();
@@ -36,7 +36,7 @@ public class NetPackagePOIWaypoint : NetPackage
 		}
 	}
 
-	// Token: 0x06003D8D RID: 15757 RVA: 0x00187920 File Offset: 0x00185B20
+	// Token: 0x06003DAC RID: 15788 RVA: 0x001881CC File Offset: 0x001863CC
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -58,7 +58,7 @@ public class NetPackagePOIWaypoint : NetPackage
 		}
 	}
 
-	// Token: 0x06003D8E RID: 15758 RVA: 0x0018798C File Offset: 0x00185B8C
+	// Token: 0x06003DAD RID: 15789 RVA: 0x00188238 File Offset: 0x00186438
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		EntityPlayer entityPlayer = _world.GetEntity(this.entityId) as EntityPlayer;
@@ -83,8 +83,8 @@ public class NetPackagePOIWaypoint : NetPackage
 		}
 	}
 
-	// Token: 0x17000697 RID: 1687
-	// (get) Token: 0x06003D8F RID: 15759 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x17000696 RID: 1686
+	// (get) Token: 0x06003DAE RID: 15790 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -93,30 +93,30 @@ public class NetPackagePOIWaypoint : NetPackage
 		}
 	}
 
-	// Token: 0x040031EE RID: 12782
+	// Token: 0x04003200 RID: 12800
 	[PublicizedFrom(EAccessModifier.Private)]
 	public NetPackagePOIWaypoint.OperationType operation;
 
-	// Token: 0x040031EF RID: 12783
+	// Token: 0x04003201 RID: 12801
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int entityId;
 
-	// Token: 0x040031F0 RID: 12784
+	// Token: 0x04003202 RID: 12802
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int prefabInstanceId;
 
-	// Token: 0x040031F1 RID: 12785
+	// Token: 0x04003203 RID: 12803
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hiddenOnCompass;
 
-	// Token: 0x02000841 RID: 2113
+	// Token: 0x02000842 RID: 2114
 	public enum OperationType : byte
 	{
-		// Token: 0x040031F3 RID: 12787
+		// Token: 0x04003205 RID: 12805
 		TrySet,
-		// Token: 0x040031F4 RID: 12788
+		// Token: 0x04003206 RID: 12806
 		Remove,
-		// Token: 0x040031F5 RID: 12789
+		// Token: 0x04003207 RID: 12807
 		ClearAll
 	}
 }

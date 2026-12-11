@@ -3,17 +3,17 @@ using System.Diagnostics;
 
 namespace Platform.XBL.Save
 {
-	// Token: 0x02001CA0 RID: 7328
+	// Token: 0x02001CB4 RID: 7348
 	public static class GameCoreSaveHelpers
 	{
-		// Token: 0x0600D8EB RID: 55531 RVA: 0x004DA9BC File Offset: 0x004D8BBC
+		// Token: 0x0600D967 RID: 55655 RVA: 0x004DE1D8 File Offset: 0x004DC3D8
 		[Conditional("NEVER_DEFINED")]
 		public static void TraceLogHR(int hr, string identifier)
 		{
 			XblHelpers.LogHR(hr, identifier, false);
 		}
 
-		// Token: 0x0600D8EC RID: 55532 RVA: 0x004DA9BC File Offset: 0x004D8BBC
+		// Token: 0x0600D968 RID: 55656 RVA: 0x004DE1D8 File Offset: 0x004DC3D8
 		public static void NonTraceLogHR(int hr, string identifier)
 		{
 			XblHelpers.LogHR(hr, identifier, false);

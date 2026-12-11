@@ -2,14 +2,14 @@
 
 namespace Twitch
 {
-	// Token: 0x020018C9 RID: 6345
+	// Token: 0x020018D9 RID: 6361
 	public enum TwitchVoteLockTypes
 	{
-		// Token: 0x040093AB RID: 37803
+		// Token: 0x0400940F RID: 37903
 		None,
-		// Token: 0x040093AC RID: 37804
+		// Token: 0x04009410 RID: 37904
 		VoteLocked,
-		// Token: 0x040093AD RID: 37805
+		// Token: 0x04009411 RID: 37905
 		ActionsLocked
 	}
 }

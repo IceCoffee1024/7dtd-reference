@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02000A59 RID: 2649
+// Token: 0x02000A5B RID: 2651
 public class ColorSwatchApplicator : MonoBehaviour
 {
-	// Token: 0x170008A6 RID: 2214
-	// (get) Token: 0x06004F74 RID: 20340 RVA: 0x0000A1FE File Offset: 0x000083FE
+	// Token: 0x170008A5 RID: 2213
+	// (get) Token: 0x06004F96 RID: 20374 RVA: 0x0000A1B2 File Offset: 0x000083B2
 	public static string baseHairColorLoc
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -15,7 +15,7 @@ public class ColorSwatchApplicator : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06004F75 RID: 20341 RVA: 0x001E476C File Offset: 0x001E296C
+	// Token: 0x06004F97 RID: 20375 RVA: 0x001E52F4 File Offset: 0x001E34F4
 	public void ApplyColorSwatch(string color)
 	{
 		if (!string.IsNullOrEmpty(color))
@@ -35,7 +35,7 @@ public class ColorSwatchApplicator : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06004F76 RID: 20342 RVA: 0x001E47F4 File Offset: 0x001E29F4
+	// Token: 0x06004F98 RID: 20376 RVA: 0x001E537C File Offset: 0x001E357C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ApplySwatchToGameObject(HairColorSwatch hairSwatch)
 	{

@@ -5,7 +5,7 @@ using UnityEngine;
 // Token: 0x020000C5 RID: 197
 public abstract class AvatarController : MonoBehaviour
 {
-	// Token: 0x06000430 RID: 1072 RVA: 0x0001F98B File Offset: 0x0001DB8B
+	// Token: 0x0600042F RID: 1071 RVA: 0x0001F7D3 File Offset: 0x0001D9D3
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Awake()
 	{
@@ -13,7 +13,7 @@ public abstract class AvatarController : MonoBehaviour
 		this.entity = base.GetComponent<EntityAlive>();
 	}
 
-	// Token: 0x06000431 RID: 1073 RVA: 0x0001F9A0 File Offset: 0x0001DBA0
+	// Token: 0x06000430 RID: 1072 RVA: 0x0001F7E8 File Offset: 0x0001D9E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void StaticInit()
 	{
@@ -132,7 +132,7 @@ public abstract class AvatarController : MonoBehaviour
 		AvatarController.AssignAnimatorHash(ref AvatarController.stressLevel, "ChickenStress");
 	}
 
-	// Token: 0x06000432 RID: 1074 RVA: 0x0002000A File Offset: 0x0001E20A
+	// Token: 0x06000431 RID: 1073 RVA: 0x0001FE52 File Offset: 0x0001E052
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static void AssignAnimatorHash(ref int hash, string parameterName)
 	{
@@ -143,25 +143,25 @@ public abstract class AvatarController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06000433 RID: 1075 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000432 RID: 1074 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void assignStates()
 	{
 	}
 
-	// Token: 0x06000434 RID: 1076 RVA: 0x0002002F File Offset: 0x0001E22F
+	// Token: 0x06000433 RID: 1075 RVA: 0x0001FE77 File Offset: 0x0001E077
 	public virtual Animator GetAnimator()
 	{
 		return this.anim;
 	}
 
-	// Token: 0x06000435 RID: 1077 RVA: 0x00020037 File Offset: 0x0001E237
+	// Token: 0x06000434 RID: 1076 RVA: 0x0001FE7F File Offset: 0x0001E07F
 	public void SetAnimator(Transform _animT)
 	{
 		this.SetAnimator(_animT.GetComponent<Animator>());
 	}
 
-	// Token: 0x06000436 RID: 1078 RVA: 0x00020048 File Offset: 0x0001E248
+	// Token: 0x06000435 RID: 1077 RVA: 0x0001FE90 File Offset: 0x0001E090
 	public void SetAnimator(Animator _anim)
 	{
 		if (this.anim == _anim)
@@ -183,8 +183,8 @@ public abstract class AvatarController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x1700004F RID: 79
-	// (get) Token: 0x06000437 RID: 1079 RVA: 0x000200B4 File Offset: 0x0001E2B4
+	// Token: 0x1700004E RID: 78
+	// (get) Token: 0x06000436 RID: 1078 RVA: 0x0001FEFC File Offset: 0x0001E0FC
 	public EntityAlive Entity
 	{
 		get
@@ -193,34 +193,34 @@ public abstract class AvatarController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06000438 RID: 1080 RVA: 0x000200BC File Offset: 0x0001E2BC
+	// Token: 0x06000437 RID: 1079 RVA: 0x0001FF04 File Offset: 0x0001E104
 	public bool IsMoving(float forwardSpeed, float strafeSpeed)
 	{
 		return forwardSpeed * forwardSpeed + strafeSpeed * strafeSpeed > 0.0001f;
 	}
 
-	// Token: 0x06000439 RID: 1081 RVA: 0x000200CC File Offset: 0x0001E2CC
+	// Token: 0x06000438 RID: 1080 RVA: 0x0001FF14 File Offset: 0x0001E114
 	public virtual void NotifyAnimatorMove(Animator instigator)
 	{
 		this.entity.NotifyRootMotion(instigator);
 	}
 
-	// Token: 0x0600043A RID: 1082
+	// Token: 0x06000439 RID: 1081
 	public abstract Transform GetActiveModelRoot();
 
-	// Token: 0x0600043B RID: 1083 RVA: 0x000200DA File Offset: 0x0001E2DA
+	// Token: 0x0600043A RID: 1082 RVA: 0x0001FF22 File Offset: 0x0001E122
 	public virtual Transform GetRightHandTransform()
 	{
 		return null;
 	}
 
-	// Token: 0x0600043C RID: 1084 RVA: 0x000200DA File Offset: 0x0001E2DA
+	// Token: 0x0600043B RID: 1083 RVA: 0x0001FF22 File Offset: 0x0001E122
 	public Texture2D GetTexture()
 	{
 		return null;
 	}
 
-	// Token: 0x0600043D RID: 1085 RVA: 0x000200E0 File Offset: 0x0001E2E0
+	// Token: 0x0600043C RID: 1084 RVA: 0x0001FF28 File Offset: 0x0001E128
 	public virtual void ResetAnimations()
 	{
 		Animator animator = this.GetAnimator();
@@ -231,114 +231,114 @@ public abstract class AvatarController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600043E RID: 1086 RVA: 0x0002010A File Offset: 0x0001E30A
+	// Token: 0x0600043D RID: 1085 RVA: 0x0001FF52 File Offset: 0x0001E152
 	public virtual void SetMeleeAttackSpeed(float _speed)
 	{
 		this.UpdateFloat(AvatarController.meleeAttackSpeedHash, _speed, true);
 	}
 
-	// Token: 0x0600043F RID: 1087
+	// Token: 0x0600043E RID: 1086
 	public abstract bool IsAnimationAttackPlaying();
 
-	// Token: 0x06000440 RID: 1088
+	// Token: 0x0600043F RID: 1087
 	public abstract void StartAnimationAttack();
 
-	// Token: 0x06000441 RID: 1089 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000440 RID: 1088 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void SetInAir(bool inAir)
 	{
 	}
 
-	// Token: 0x06000442 RID: 1090 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000441 RID: 1089 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void SetAttackImpact()
 	{
 	}
 
-	// Token: 0x06000443 RID: 1091 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x06000442 RID: 1090 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public virtual bool IsAttackImpact()
 	{
 		return true;
 	}
 
-	// Token: 0x06000444 RID: 1092 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x06000443 RID: 1091 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public virtual bool IsAnimationWithMotionRunning()
 	{
 		return true;
 	}
 
-	// Token: 0x06000445 RID: 1093 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06000444 RID: 1092 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public virtual AvatarController.ActionState GetActionState()
 	{
 		return AvatarController.ActionState.None;
 	}
 
-	// Token: 0x06000446 RID: 1094 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06000445 RID: 1093 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public virtual bool IsActionActive()
 	{
 		return false;
 	}
 
-	// Token: 0x06000447 RID: 1095 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000446 RID: 1094 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void StartAction(int _animType)
 	{
 	}
 
-	// Token: 0x06000448 RID: 1096 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06000447 RID: 1095 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public virtual bool IsAnimationSpecialAttackPlaying()
 	{
 		return false;
 	}
 
-	// Token: 0x06000449 RID: 1097 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000448 RID: 1096 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void StartAnimationSpecialAttack(bool _b, int _animType)
 	{
 	}
 
-	// Token: 0x0600044A RID: 1098 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06000449 RID: 1097 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public virtual bool IsAnimationSpecialAttack2Playing()
 	{
 		return false;
 	}
 
-	// Token: 0x0600044B RID: 1099 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600044A RID: 1098 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void StartAnimationSpecialAttack2()
 	{
 	}
 
-	// Token: 0x0600044C RID: 1100 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x0600044B RID: 1099 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public virtual bool IsAnimationRagingPlaying()
 	{
 		return false;
 	}
 
-	// Token: 0x0600044D RID: 1101 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600044C RID: 1100 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void StartAnimationRaging()
 	{
 	}
 
-	// Token: 0x0600044E RID: 1102 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600044D RID: 1101 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void StartAnimationFiring()
 	{
 	}
 
-	// Token: 0x0600044F RID: 1103 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x0600044E RID: 1102 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public virtual bool IsAnimationHitRunning()
 	{
 		return false;
 	}
 
-	// Token: 0x06000450 RID: 1104 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600044F RID: 1103 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void StartAnimationHit(EnumBodyPartHit _bodyPart, int _dir, int _hitDamage, bool _criticalHit, int _movementState, float _random, float _duration)
 	{
 	}
 
-	// Token: 0x06000451 RID: 1105 RVA: 0x0002011C File Offset: 0x0001E31C
+	// Token: 0x06000450 RID: 1104 RVA: 0x0001FF64 File Offset: 0x0001E164
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool CheckHit(float duration)
 	{
 		return this.hitWeight < 0.15f || duration > this.hitDuration || !this.IsAnimationHitRunning();
 	}
 
-	// Token: 0x06000452 RID: 1106 RVA: 0x00020140 File Offset: 0x0001E340
+	// Token: 0x06000451 RID: 1105 RVA: 0x0001FF88 File Offset: 0x0001E188
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitHitDuration(float duration)
 	{
@@ -377,122 +377,122 @@ public abstract class AvatarController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06000453 RID: 1107 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06000452 RID: 1106 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public virtual bool IsAnimationHarvestingPlaying()
 	{
 		return false;
 	}
 
-	// Token: 0x06000454 RID: 1108 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000453 RID: 1107 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void StartAnimationHarvesting(float _length, bool _weaponFireTrigger)
 	{
 	}
 
-	// Token: 0x06000455 RID: 1109 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06000454 RID: 1108 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public virtual bool IsAnimationDigRunning()
 	{
 		return false;
 	}
 
-	// Token: 0x06000456 RID: 1110 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06000455 RID: 1109 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public virtual bool IsAttackProhibited()
 	{
 		return false;
 	}
 
-	// Token: 0x06000457 RID: 1111 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000456 RID: 1110 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void StartAnimationDodge(float _blend)
 	{
 	}
 
-	// Token: 0x06000458 RID: 1112 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06000457 RID: 1111 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public virtual bool IsAnimationToDodge()
 	{
 		return false;
 	}
 
-	// Token: 0x06000459 RID: 1113 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000458 RID: 1112 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void StartAnimationJumping()
 	{
 	}
 
-	// Token: 0x0600045A RID: 1114 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000459 RID: 1113 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void StartAnimationJump(AnimJumpMode jumpMode)
 	{
 	}
 
-	// Token: 0x0600045B RID: 1115 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x0600045A RID: 1114 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public virtual bool IsAnimationJumpRunning()
 	{
 		return false;
 	}
 
-	// Token: 0x0600045C RID: 1116 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600045B RID: 1115 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void SetSwim(bool _enable)
 	{
 	}
 
-	// Token: 0x0600045D RID: 1117 RVA: 0x00020266 File Offset: 0x0001E466
+	// Token: 0x0600045C RID: 1116 RVA: 0x000200AE File Offset: 0x0001E2AE
 	public virtual float GetAnimationElectrocuteRemaining()
 	{
 		return this.electrocuteTime;
 	}
 
-	// Token: 0x0600045E RID: 1118 RVA: 0x0002026E File Offset: 0x0001E46E
+	// Token: 0x0600045D RID: 1117 RVA: 0x000200B6 File Offset: 0x0001E2B6
 	public virtual void StartAnimationElectrocute(float _duration)
 	{
 		this.electrocuteTime = _duration;
 	}
 
-	// Token: 0x0600045F RID: 1119 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600045E RID: 1118 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void Electrocute(bool enabled)
 	{
 	}
 
-	// Token: 0x06000460 RID: 1120 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600045F RID: 1119 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void StartAnimationReloading()
 	{
 	}
 
-	// Token: 0x06000461 RID: 1121 RVA: 0x00020277 File Offset: 0x0001E477
+	// Token: 0x06000460 RID: 1120 RVA: 0x000200BF File Offset: 0x0001E2BF
 	public void SetReloadBool(bool value)
 	{
 		this._setBool(AvatarController.reloadHash, value, true);
 	}
 
-	// Token: 0x06000462 RID: 1122 RVA: 0x00020286 File Offset: 0x0001E486
+	// Token: 0x06000461 RID: 1121 RVA: 0x000200CE File Offset: 0x0001E2CE
 	public void SetStress(float val)
 	{
 		this._setFloat(AvatarController.stressLevel, val, true);
 	}
 
-	// Token: 0x06000463 RID: 1123 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000462 RID: 1122 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void StartDeathAnimation(EnumBodyPartHit _bodyPart, int _movementState, float random)
 	{
 	}
 
-	// Token: 0x06000464 RID: 1124 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06000463 RID: 1123 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public virtual bool IsAnimationUsePlaying()
 	{
 		return false;
 	}
 
-	// Token: 0x06000465 RID: 1125 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000464 RID: 1124 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void StartAnimationUse()
 	{
 	}
 
-	// Token: 0x06000466 RID: 1126 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000465 RID: 1125 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void SwitchModelAndView(string _modelName, bool _bFPV, bool _bMale)
 	{
 	}
 
-	// Token: 0x06000467 RID: 1127 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000466 RID: 1126 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void SetAiming(bool _bEnable)
 	{
 	}
 
-	// Token: 0x06000468 RID: 1128 RVA: 0x00020295 File Offset: 0x0001E495
+	// Token: 0x06000467 RID: 1127 RVA: 0x000200DD File Offset: 0x0001E2DD
 	public virtual void SetAlive()
 	{
 		if (this.anim != null)
@@ -501,32 +501,32 @@ public abstract class AvatarController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06000469 RID: 1129 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000468 RID: 1128 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void SetCrouching(bool _bEnable)
 	{
 	}
 
-	// Token: 0x0600046A RID: 1130 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000469 RID: 1129 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void SetDrunk(float _numBeers)
 	{
 	}
 
-	// Token: 0x0600046B RID: 1131 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600046A RID: 1130 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void SetInRightHand(Transform _transform)
 	{
 	}
 
-	// Token: 0x0600046C RID: 1132 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600046B RID: 1131 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void SetLookPosition(Vector3 _pos)
 	{
 	}
 
-	// Token: 0x0600046D RID: 1133 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600046C RID: 1132 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void SetVehicleAnimation(int _animHash, int _pose)
 	{
 	}
 
-	// Token: 0x0600046E RID: 1134 RVA: 0x000202B4 File Offset: 0x0001E4B4
+	// Token: 0x0600046D RID: 1133 RVA: 0x000200FC File Offset: 0x0001E2FC
 	public virtual int GetVehicleAnimation()
 	{
 		int num;
@@ -537,55 +537,55 @@ public abstract class AvatarController : MonoBehaviour
 		return -1;
 	}
 
-	// Token: 0x0600046F RID: 1135 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x0600046E RID: 1134 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public virtual AvatarController.CoverMode CurrentCoverMode()
 	{
 		return AvatarController.CoverMode.None;
 	}
 
-	// Token: 0x06000470 RID: 1136 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x0600046F RID: 1135 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public virtual AvatarController.CoverType CurrentCoverType()
 	{
 		return AvatarController.CoverType.Center;
 	}
 
-	// Token: 0x06000471 RID: 1137 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06000470 RID: 1136 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public virtual AvatarController.CoverEngageType CurrentCoverEngageType()
 	{
 		return AvatarController.CoverEngageType.None;
 	}
 
-	// Token: 0x06000472 RID: 1138 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000471 RID: 1137 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void SetCoverMode(AvatarController.CoverMode _coverMode)
 	{
 	}
 
-	// Token: 0x06000473 RID: 1139 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000472 RID: 1138 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void SetCoverType(AvatarController.CoverType _coverType)
 	{
 	}
 
-	// Token: 0x06000474 RID: 1140 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000473 RID: 1139 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void SetCoverEngageType(AvatarController.CoverEngageType _engage)
 	{
 	}
 
-	// Token: 0x06000475 RID: 1141 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000474 RID: 1140 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void SetCoverHeight(float coverHeight)
 	{
 	}
 
-	// Token: 0x06000476 RID: 1142 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000475 RID: 1141 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void SetRagdollEnabled(bool _b)
 	{
 	}
 
-	// Token: 0x06000477 RID: 1143 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000476 RID: 1142 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void SetWalkingSpeed(float _f)
 	{
 	}
 
-	// Token: 0x06000478 RID: 1144 RVA: 0x000202D4 File Offset: 0x0001E4D4
+	// Token: 0x06000477 RID: 1143 RVA: 0x0002011C File Offset: 0x0001E31C
 	public virtual void SetWalkType(int _walkType, bool _trigger = false)
 	{
 		this._setInt(AvatarController.walkTypeHash, _walkType, true);
@@ -603,25 +603,25 @@ public abstract class AvatarController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06000479 RID: 1145 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000478 RID: 1144 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void SetHeadAngles(float _nick, float _yaw)
 	{
 	}
 
-	// Token: 0x0600047A RID: 1146 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000479 RID: 1145 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void SetArmsAngles(float _rightArmAngle, float _leftArmAngle)
 	{
 	}
 
-	// Token: 0x0600047B RID: 1147
+	// Token: 0x0600047A RID: 1146
 	public abstract void SetVisible(bool _b);
 
-	// Token: 0x0600047C RID: 1148 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600047B RID: 1147 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void SetArchetypeStance(NPCInfo.StanceTypes stance)
 	{
 	}
 
-	// Token: 0x0600047D RID: 1149 RVA: 0x0002032A File Offset: 0x0001E52A
+	// Token: 0x0600047C RID: 1148 RVA: 0x00020172 File Offset: 0x0001E372
 	public virtual void TriggerReaction(int reaction)
 	{
 		if (this.anim != null)
@@ -631,7 +631,7 @@ public abstract class AvatarController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600047E RID: 1150 RVA: 0x00020353 File Offset: 0x0001E553
+	// Token: 0x0600047D RID: 1149 RVA: 0x0002019B File Offset: 0x0001E39B
 	public virtual void TriggerSleeperPose(int pose, bool returningToSleep = false)
 	{
 		if (this.anim != null)
@@ -641,12 +641,12 @@ public abstract class AvatarController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600047F RID: 1151 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600047E RID: 1150 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void RemoveLimb(BodyDamage _bodyDamage, bool restoreState)
 	{
 	}
 
-	// Token: 0x06000480 RID: 1152 RVA: 0x0002037C File Offset: 0x0001E57C
+	// Token: 0x0600047F RID: 1151 RVA: 0x000201C4 File Offset: 0x0001E3C4
 	public virtual void DismemberLimb(BodyDamage _bodyDamage, bool restoreState)
 	{
 		if (_bodyDamage.bodyPartHit != EnumBodyPartHit.None)
@@ -655,68 +655,68 @@ public abstract class AvatarController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06000481 RID: 1153 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000480 RID: 1152 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void TurnIntoCrawler()
 	{
 	}
 
-	// Token: 0x06000482 RID: 1154 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000481 RID: 1153 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void BeginStun(EnumEntityStunType stun, EnumBodyPartHit _bodyPart, Utils.EnumHitDirection _hitDirection, bool _criticalHit, float random)
 	{
 	}
 
-	// Token: 0x06000483 RID: 1155 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000482 RID: 1154 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void EndStun()
 	{
 	}
 
-	// Token: 0x06000484 RID: 1156 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06000483 RID: 1155 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public virtual bool IsAnimationStunRunning()
 	{
 		return false;
 	}
 
-	// Token: 0x06000485 RID: 1157 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000484 RID: 1156 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void StartEating()
 	{
 	}
 
-	// Token: 0x06000486 RID: 1158 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000485 RID: 1157 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void StopEating()
 	{
 	}
 
-	// Token: 0x06000487 RID: 1159 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000486 RID: 1158 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void PlayPlayerFPRevive()
 	{
 	}
 
-	// Token: 0x06000488 RID: 1160 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06000487 RID: 1159 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public virtual bool IsAnimationPlayerFPRevivePlaying()
 	{
 		return false;
 	}
 
-	// Token: 0x06000489 RID: 1161 RVA: 0x0002038E File Offset: 0x0001E58E
+	// Token: 0x06000488 RID: 1160 RVA: 0x000201D6 File Offset: 0x0001E3D6
 	public bool IsRootMotionForced()
 	{
 		return this.anim != null && this.anim.GetFloat(AvatarController.forcedRootMotionHash) > 0f;
 	}
 
-	// Token: 0x0600048A RID: 1162 RVA: 0x000203B7 File Offset: 0x0001E5B7
+	// Token: 0x06000489 RID: 1161 RVA: 0x000201FF File Offset: 0x0001E3FF
 	public bool IsAttackPrevented()
 	{
 		return this.anim != null && this.anim.GetFloat(AvatarController.preventAttackHash) > 0f;
 	}
 
-	// Token: 0x0600048B RID: 1163 RVA: 0x000203E0 File Offset: 0x0001E5E0
+	// Token: 0x0600048A RID: 1162 RVA: 0x00020228 File Offset: 0x0001E428
 	public virtual void SetFallAndGround(bool _canFall, bool _onGnd)
 	{
 		this._setBool(AvatarController.canFallHash, _canFall, false);
 		this._setBool(AvatarController.isOnGroundHash, _onGnd, false);
 	}
 
-	// Token: 0x0600048C RID: 1164 RVA: 0x000203FC File Offset: 0x0001E5FC
+	// Token: 0x0600048B RID: 1163 RVA: 0x00020244 File Offset: 0x0001E444
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void FixedUpdate()
 	{
@@ -747,7 +747,7 @@ public abstract class AvatarController : MonoBehaviour
 		this.updateNetworkAnimData();
 	}
 
-	// Token: 0x0600048D RID: 1165 RVA: 0x00020508 File Offset: 0x0001E708
+	// Token: 0x0600048C RID: 1164 RVA: 0x00020350 File Offset: 0x0001E550
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Update()
 	{
@@ -792,7 +792,7 @@ public abstract class AvatarController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600048E RID: 1166 RVA: 0x00020664 File Offset: 0x0001E864
+	// Token: 0x0600048D RID: 1165 RVA: 0x000204AC File Offset: 0x0001E6AC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void processAnimParamData(List<AnimParamData> animationParameterData)
 	{
@@ -827,74 +827,74 @@ public abstract class AvatarController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600048F RID: 1167 RVA: 0x00020737 File Offset: 0x0001E937
+	// Token: 0x0600048E RID: 1166 RVA: 0x0002057F File Offset: 0x0001E77F
 	public void TriggerEvent(string _property)
 	{
 		this._setTrigger(_property, true);
 	}
 
-	// Token: 0x06000490 RID: 1168 RVA: 0x00020741 File Offset: 0x0001E941
+	// Token: 0x0600048F RID: 1167 RVA: 0x00020589 File Offset: 0x0001E789
 	public void TriggerEvent(int _pid)
 	{
 		this._setTrigger(_pid, true);
 	}
 
-	// Token: 0x06000491 RID: 1169 RVA: 0x0002074B File Offset: 0x0001E94B
+	// Token: 0x06000490 RID: 1168 RVA: 0x00020593 File Offset: 0x0001E793
 	public void CancelEvent(string _property)
 	{
 		this._resetTrigger(_property, true);
 	}
 
-	// Token: 0x06000492 RID: 1170 RVA: 0x00020755 File Offset: 0x0001E955
+	// Token: 0x06000491 RID: 1169 RVA: 0x0002059D File Offset: 0x0001E79D
 	public void CancelEvent(int _pid)
 	{
 		this._resetTrigger(_pid, true);
 	}
 
-	// Token: 0x06000493 RID: 1171 RVA: 0x0002075F File Offset: 0x0001E95F
+	// Token: 0x06000492 RID: 1170 RVA: 0x000205A7 File Offset: 0x0001E7A7
 	public void UpdateFloat(string _property, float _value, bool _netsync = true)
 	{
 		this._setFloat(_property, _value, _netsync);
 	}
 
-	// Token: 0x06000494 RID: 1172 RVA: 0x0002076A File Offset: 0x0001E96A
+	// Token: 0x06000493 RID: 1171 RVA: 0x000205B2 File Offset: 0x0001E7B2
 	public void UpdateFloat(int _pid, float _value, bool _netsync = true)
 	{
 		this._setFloat(_pid, _value, _netsync);
 	}
 
-	// Token: 0x06000495 RID: 1173 RVA: 0x00020775 File Offset: 0x0001E975
+	// Token: 0x06000494 RID: 1172 RVA: 0x000205BD File Offset: 0x0001E7BD
 	public void UpdateBool(string _property, bool _value, bool _netsync = true)
 	{
 		this._setBool(_property, _value, _netsync);
 	}
 
-	// Token: 0x06000496 RID: 1174 RVA: 0x00020780 File Offset: 0x0001E980
+	// Token: 0x06000495 RID: 1173 RVA: 0x000205C8 File Offset: 0x0001E7C8
 	public void UpdateBool(int _pid, bool _value, bool _netsync = true)
 	{
 		this._setBool(_pid, _value, _netsync);
 	}
 
-	// Token: 0x06000497 RID: 1175 RVA: 0x0002078B File Offset: 0x0001E98B
+	// Token: 0x06000496 RID: 1174 RVA: 0x000205D3 File Offset: 0x0001E7D3
 	public void UpdateInt(string _property, int _value, bool _netsync = true)
 	{
 		this._setInt(_property, _value, _netsync);
 	}
 
-	// Token: 0x06000498 RID: 1176 RVA: 0x00020796 File Offset: 0x0001E996
+	// Token: 0x06000497 RID: 1175 RVA: 0x000205DE File Offset: 0x0001E7DE
 	public void UpdateInt(int _pid, int _value, bool _netsync = true)
 	{
 		this._setInt(_pid, _value, _netsync);
 	}
 
-	// Token: 0x06000499 RID: 1177 RVA: 0x000207A1 File Offset: 0x0001E9A1
+	// Token: 0x06000498 RID: 1176 RVA: 0x000205E9 File Offset: 0x0001E7E9
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void _setTrigger(string _property, bool _netsync = true)
 	{
 		this._setTrigger(Animator.StringToHash(_property), _netsync);
 	}
 
-	// Token: 0x0600049A RID: 1178 RVA: 0x000207B0 File Offset: 0x0001E9B0
+	// Token: 0x06000499 RID: 1177 RVA: 0x000205F8 File Offset: 0x0001E7F8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void _setTrigger(int _pid, bool _netsync = true)
 	{
@@ -909,20 +909,20 @@ public abstract class AvatarController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600049B RID: 1179 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600049A RID: 1178 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnTrigger(int _id)
 	{
 	}
 
-	// Token: 0x0600049C RID: 1180 RVA: 0x00020803 File Offset: 0x0001EA03
+	// Token: 0x0600049B RID: 1179 RVA: 0x0002064B File Offset: 0x0001E84B
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void _resetTrigger(string _property, bool _netsync = true)
 	{
 		this._resetTrigger(Animator.StringToHash(_property), _netsync);
 	}
 
-	// Token: 0x0600049D RID: 1181 RVA: 0x00020814 File Offset: 0x0001EA14
+	// Token: 0x0600049C RID: 1180 RVA: 0x0002065C File Offset: 0x0001E85C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void _resetTrigger(int _propertyHash, bool _netsync = true)
 	{
@@ -936,14 +936,14 @@ public abstract class AvatarController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600049E RID: 1182 RVA: 0x00020880 File Offset: 0x0001EA80
+	// Token: 0x0600049D RID: 1181 RVA: 0x000206C8 File Offset: 0x0001E8C8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void _setFloat(string _property, float _value, bool _netsync = true)
 	{
 		this._setFloat(Animator.StringToHash(_property), _value, _netsync);
 	}
 
-	// Token: 0x0600049F RID: 1183 RVA: 0x00020890 File Offset: 0x0001EA90
+	// Token: 0x0600049E RID: 1182 RVA: 0x000206D8 File Offset: 0x0001E8D8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void _setBool(string _property, bool _value, bool _netsync = true)
 	{
@@ -951,14 +951,14 @@ public abstract class AvatarController : MonoBehaviour
 		this._setBool(num, _value, _netsync);
 	}
 
-	// Token: 0x060004A0 RID: 1184 RVA: 0x000208AD File Offset: 0x0001EAAD
+	// Token: 0x0600049F RID: 1183 RVA: 0x000206F5 File Offset: 0x0001E8F5
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void _setInt(string _property, int _value, bool _netsync = true)
 	{
 		this._setInt(Animator.StringToHash(_property), _value, _netsync);
 	}
 
-	// Token: 0x060004A1 RID: 1185 RVA: 0x000208C0 File Offset: 0x0001EAC0
+	// Token: 0x060004A0 RID: 1184 RVA: 0x00020708 File Offset: 0x0001E908
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void _setFloat(int _propertyHash, float _value, bool _netSync = true)
 	{
@@ -981,7 +981,7 @@ public abstract class AvatarController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060004A2 RID: 1186 RVA: 0x00020934 File Offset: 0x0001EB34
+	// Token: 0x060004A1 RID: 1185 RVA: 0x0002077C File Offset: 0x0001E97C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void _setBool(int _propertyHash, bool _value, bool _netsync = true)
 	{
@@ -999,7 +999,7 @@ public abstract class AvatarController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060004A3 RID: 1187 RVA: 0x0002099C File Offset: 0x0001EB9C
+	// Token: 0x060004A2 RID: 1186 RVA: 0x000207E4 File Offset: 0x0001E9E4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void _setInt(int _propertyHash, int _value, bool _netsync = true)
 	{
@@ -1013,7 +1013,7 @@ public abstract class AvatarController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060004A4 RID: 1188 RVA: 0x000209F8 File Offset: 0x0001EBF8
+	// Token: 0x060004A3 RID: 1187 RVA: 0x00020840 File Offset: 0x0001EA40
 	public virtual void SetDataFloat(AvatarController.DataTypes _type, float _value, bool _netsync = true)
 	{
 		if (_type == AvatarController.DataTypes.HitDuration)
@@ -1026,31 +1026,31 @@ public abstract class AvatarController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060004A5 RID: 1189 RVA: 0x00020A29 File Offset: 0x0001EC29
+	// Token: 0x060004A4 RID: 1188 RVA: 0x00020871 File Offset: 0x0001EA71
 	public virtual bool TryGetTrigger(string _property, out bool _value)
 	{
 		return this.TryGetTrigger(Animator.StringToHash(_property), out _value);
 	}
 
-	// Token: 0x060004A6 RID: 1190 RVA: 0x00020A38 File Offset: 0x0001EC38
+	// Token: 0x060004A5 RID: 1189 RVA: 0x00020880 File Offset: 0x0001EA80
 	public virtual bool TryGetFloat(string _property, out float _value)
 	{
 		return this.TryGetFloat(Animator.StringToHash(_property), out _value);
 	}
 
-	// Token: 0x060004A7 RID: 1191 RVA: 0x00020A47 File Offset: 0x0001EC47
+	// Token: 0x060004A6 RID: 1190 RVA: 0x0002088F File Offset: 0x0001EA8F
 	public virtual bool TryGetBool(string _property, out bool _value)
 	{
 		return this.TryGetBool(Animator.StringToHash(_property), out _value);
 	}
 
-	// Token: 0x060004A8 RID: 1192 RVA: 0x00020A56 File Offset: 0x0001EC56
+	// Token: 0x060004A7 RID: 1191 RVA: 0x0002089E File Offset: 0x0001EA9E
 	public virtual bool TryGetInt(string _property, out int _value)
 	{
 		return this.TryGetInt(Animator.StringToHash(_property), out _value);
 	}
 
-	// Token: 0x060004A9 RID: 1193 RVA: 0x00020A68 File Offset: 0x0001EC68
+	// Token: 0x060004A8 RID: 1192 RVA: 0x000208B0 File Offset: 0x0001EAB0
 	public virtual bool TryGetTrigger(int _propertyHash, out bool _value)
 	{
 		if (this.anim == null)
@@ -1061,7 +1061,7 @@ public abstract class AvatarController : MonoBehaviour
 		return true;
 	}
 
-	// Token: 0x060004AA RID: 1194 RVA: 0x00020A99 File Offset: 0x0001EC99
+	// Token: 0x060004A9 RID: 1193 RVA: 0x000208E1 File Offset: 0x0001EAE1
 	public virtual bool TryGetFloat(int _propertyHash, out float _value)
 	{
 		if (this.anim == null)
@@ -1073,7 +1073,7 @@ public abstract class AvatarController : MonoBehaviour
 		return true;
 	}
 
-	// Token: 0x060004AB RID: 1195 RVA: 0x00020AC4 File Offset: 0x0001ECC4
+	// Token: 0x060004AA RID: 1194 RVA: 0x0002090C File Offset: 0x0001EB0C
 	public virtual bool TryGetBool(int _propertyHash, out bool _value)
 	{
 		if (this.anim == null)
@@ -1084,7 +1084,7 @@ public abstract class AvatarController : MonoBehaviour
 		return true;
 	}
 
-	// Token: 0x060004AC RID: 1196 RVA: 0x00020AF5 File Offset: 0x0001ECF5
+	// Token: 0x060004AB RID: 1195 RVA: 0x0002093D File Offset: 0x0001EB3D
 	public virtual bool TryGetInt(int _propertyHash, out int _value)
 	{
 		if (this.anim == null)
@@ -1096,7 +1096,7 @@ public abstract class AvatarController : MonoBehaviour
 		return true;
 	}
 
-	// Token: 0x060004AD RID: 1197 RVA: 0x00020B1C File Offset: 0x0001ED1C
+	// Token: 0x060004AC RID: 1196 RVA: 0x00020964 File Offset: 0x0001EB64
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void updateNetworkAnimData()
 	{
@@ -1133,7 +1133,7 @@ public abstract class AvatarController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060004AE RID: 1198 RVA: 0x00020C44 File Offset: 0x0001EE44
+	// Token: 0x060004AD RID: 1197 RVA: 0x00020A8C File Offset: 0x0001EC8C
 	public void SyncAnimParameters(int _toEntityId)
 	{
 		if (!this.anim)
@@ -1168,7 +1168,7 @@ public abstract class AvatarController : MonoBehaviour
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendPackage(NetPackageManager.GetPackage<NetPackageEntityAnimationData>().Setup(this.entity.entityId, dictionary), false, _toEntityId, -1, -1, null, 192, false);
 	}
 
-	// Token: 0x060004AF RID: 1199 RVA: 0x00020D70 File Offset: 0x0001EF70
+	// Token: 0x060004AE RID: 1198 RVA: 0x00020BB8 File Offset: 0x0001EDB8
 	public virtual string GetParameterName(int _nameHash)
 	{
 		foreach (AnimatorControllerParameter animatorControllerParameter in this.anim.parameters)
@@ -1181,13 +1181,13 @@ public abstract class AvatarController : MonoBehaviour
 		return "?";
 	}
 
-	// Token: 0x060004B0 RID: 1200 RVA: 0x00020DB0 File Offset: 0x0001EFB0
+	// Token: 0x060004AF RID: 1199 RVA: 0x00020BF8 File Offset: 0x0001EDF8
 	public void SetAnimParameters(List<AnimParamData> animationParameterData)
 	{
 		this.queuedAnimParams.Add(animationParameterData);
 	}
 
-	// Token: 0x060004B1 RID: 1201 RVA: 0x00020DC0 File Offset: 0x0001EFC0
+	// Token: 0x060004B0 RID: 1200 RVA: 0x00020C08 File Offset: 0x0001EE08
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public AvatarController()
 	{
@@ -1833,7 +1833,7 @@ public abstract class AvatarController : MonoBehaviour
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public class ChangedAnimationParameters
 	{
-		// Token: 0x060004B2 RID: 1202 RVA: 0x00020E28 File Offset: 0x0001F028
+		// Token: 0x060004B1 RID: 1201 RVA: 0x00020C70 File Offset: 0x0001EE70
 		public void Add(AnimParamData apd)
 		{
 			int count = this.m_animationParameters.Count;
@@ -1860,7 +1860,7 @@ public abstract class AvatarController : MonoBehaviour
 			}
 		}
 
-		// Token: 0x060004B3 RID: 1203 RVA: 0x00020EB0 File Offset: 0x0001F0B0
+		// Token: 0x060004B2 RID: 1202 RVA: 0x00020CF8 File Offset: 0x0001EEF8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<AnimParamData> newPacket()
 		{
@@ -1870,7 +1870,7 @@ public abstract class AvatarController : MonoBehaviour
 			return list;
 		}
 
-		// Token: 0x060004B4 RID: 1204 RVA: 0x00020EDC File Offset: 0x0001F0DC
+		// Token: 0x060004B3 RID: 1203 RVA: 0x00020D24 File Offset: 0x0001EF24
 		public List<List<AnimParamData>> GetParameterLists()
 		{
 			List<List<AnimParamData>> list = new List<List<AnimParamData>>();

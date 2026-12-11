@@ -3,23 +3,23 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020003E1 RID: 993
+// Token: 0x020003E0 RID: 992
 [Preserve]
 public class BlockEntityData
 {
-	// Token: 0x06001DF1 RID: 7665 RVA: 0x0000640C File Offset: 0x0000460C
+	// Token: 0x06001DFB RID: 7675 RVA: 0x0000640C File Offset: 0x0000460C
 	public BlockEntityData()
 	{
 	}
 
-	// Token: 0x06001DF2 RID: 7666 RVA: 0x000B6488 File Offset: 0x000B4688
+	// Token: 0x06001DFC RID: 7676 RVA: 0x000B658C File Offset: 0x000B478C
 	public BlockEntityData(BlockValue _blockValue, Vector3i _pos)
 	{
 		this.pos = _pos;
 		this.blockValue = _blockValue;
 	}
 
-	// Token: 0x06001DF3 RID: 7667 RVA: 0x000B64A0 File Offset: 0x000B46A0
+	// Token: 0x06001DFD RID: 7677 RVA: 0x000B65A4 File Offset: 0x000B47A4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void getRenderers()
 	{
@@ -38,13 +38,13 @@ public class BlockEntityData
 		this.transform.GetComponentsInChildren<Renderer>(true, this.renderers);
 	}
 
-	// Token: 0x06001DF4 RID: 7668 RVA: 0x000B64F2 File Offset: 0x000B46F2
+	// Token: 0x06001DFE RID: 7678 RVA: 0x000B65F6 File Offset: 0x000B47F6
 	public List<Renderer> GetRenderers()
 	{
 		return this.renderers;
 	}
 
-	// Token: 0x06001DF5 RID: 7669 RVA: 0x000B64FA File Offset: 0x000B46FA
+	// Token: 0x06001DFF RID: 7679 RVA: 0x000B65FE File Offset: 0x000B47FE
 	public void Cleanup()
 	{
 		if (this.renderers != null)
@@ -53,7 +53,7 @@ public class BlockEntityData
 		}
 	}
 
-	// Token: 0x06001DF6 RID: 7670 RVA: 0x000B6510 File Offset: 0x000B4710
+	// Token: 0x06001E00 RID: 7680 RVA: 0x000B6614 File Offset: 0x000B4814
 	public void SetMaterialColor(string name, Color value)
 	{
 		this.getRenderers();
@@ -76,7 +76,7 @@ public class BlockEntityData
 		}
 	}
 
-	// Token: 0x06001DF7 RID: 7671 RVA: 0x000B659C File Offset: 0x000B479C
+	// Token: 0x06001E01 RID: 7681 RVA: 0x000B66A0 File Offset: 0x000B48A0
 	public void SetMaterialValue(string name, float value)
 	{
 		this.getRenderers();
@@ -99,7 +99,7 @@ public class BlockEntityData
 		}
 	}
 
-	// Token: 0x06001DF8 RID: 7672 RVA: 0x000B6628 File Offset: 0x000B4828
+	// Token: 0x06001E02 RID: 7682 RVA: 0x000B672C File Offset: 0x000B492C
 	public void SetMaterialColor(Color color)
 	{
 		this.getRenderers();
@@ -114,12 +114,12 @@ public class BlockEntityData
 		}
 	}
 
-	// Token: 0x06001DF9 RID: 7673 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06001E03 RID: 7683 RVA: 0x000027FC File Offset: 0x000009FC
 	public void UpdateTemperature()
 	{
 	}
 
-	// Token: 0x06001DFA RID: 7674 RVA: 0x000B66A4 File Offset: 0x000B48A4
+	// Token: 0x06001E04 RID: 7684 RVA: 0x000B67A8 File Offset: 0x000B49A8
 	public override string ToString()
 	{
 		string text = "EntityBlockCreationData ";
@@ -127,29 +127,29 @@ public class BlockEntityData
 		return text + blockValue.ToString();
 	}
 
-	// Token: 0x04001408 RID: 5128
+	// Token: 0x0400140B RID: 5131
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MaterialPropertyBlock matPropBlock;
 
-	// Token: 0x04001409 RID: 5129
+	// Token: 0x0400140C RID: 5132
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<Renderer> renderers;
 
-	// Token: 0x0400140A RID: 5130
+	// Token: 0x0400140D RID: 5133
 	public BlockValue blockValue;
 
-	// Token: 0x0400140B RID: 5131
+	// Token: 0x0400140E RID: 5134
 	public Vector3i pos;
 
-	// Token: 0x0400140C RID: 5132
+	// Token: 0x0400140F RID: 5135
 	public Transform transform;
 
-	// Token: 0x0400140D RID: 5133
+	// Token: 0x04001410 RID: 5136
 	public bool bHasTransform;
 
-	// Token: 0x0400140E RID: 5134
+	// Token: 0x04001411 RID: 5137
 	public bool bRenderingOn;
 
-	// Token: 0x0400140F RID: 5135
+	// Token: 0x04001412 RID: 5138
 	public bool bNeedsTemperature;
 }

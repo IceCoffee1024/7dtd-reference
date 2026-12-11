@@ -1,13 +1,13 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FD3 RID: 4051
+// Token: 0x02000FD5 RID: 4053
 [Preserve]
 public class XUiC_PoweredGenericWindowGroup : XUiController
 {
-	// Token: 0x17000F04 RID: 3844
-	// (get) Token: 0x06007F58 RID: 32600 RVA: 0x0030762B File Offset: 0x0030582B
-	// (set) Token: 0x06007F59 RID: 32601 RVA: 0x00307633 File Offset: 0x00305833
+	// Token: 0x17000F07 RID: 3847
+	// (get) Token: 0x06007F7E RID: 32638 RVA: 0x00308E97 File Offset: 0x00307097
+	// (set) Token: 0x06007F7F RID: 32639 RVA: 0x00308E9F File Offset: 0x0030709F
 	public TileEntityPowered TileEntity
 	{
 		get
@@ -21,13 +21,13 @@ public class XUiC_PoweredGenericWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06007F5A RID: 32602 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06007F80 RID: 32640 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void setupWindowTileEntities()
 	{
 	}
 
-	// Token: 0x06007F5B RID: 32603 RVA: 0x00307644 File Offset: 0x00305844
+	// Token: 0x06007F81 RID: 32641 RVA: 0x00308EB0 File Offset: 0x003070B0
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -55,14 +55,14 @@ public class XUiC_PoweredGenericWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06007F5C RID: 32604 RVA: 0x0029A895 File Offset: 0x00298A95
+	// Token: 0x06007F82 RID: 32642 RVA: 0x0029BD05 File Offset: 0x00299F05
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007F5D RID: 32605 RVA: 0x00307722 File Offset: 0x00305922
+	// Token: 0x06007F83 RID: 32643 RVA: 0x00308F8E File Offset: 0x0030718E
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -75,15 +75,15 @@ public class XUiC_PoweredGenericWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x04005E97 RID: 24215
+	// Token: 0x04005EAC RID: 24236
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public TileEntityPowered tileEntity;
 
-	// Token: 0x04005E98 RID: 24216
+	// Token: 0x04005EAD RID: 24237
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool activeKeyDown;
 
-	// Token: 0x04005E99 RID: 24217
+	// Token: 0x04005EAE RID: 24238
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool wasReleased;
 }

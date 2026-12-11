@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x020009FE RID: 2558
+// Token: 0x02000A00 RID: 2560
 public class QuestTierReward
 {
-	// Token: 0x06004BAA RID: 19370 RVA: 0x001D8A60 File Offset: 0x001D6C60
+	// Token: 0x06004BCC RID: 19404 RVA: 0x001D95A8 File Offset: 0x001D77A8
 	public void GiveRewards(EntityPlayer player)
 	{
 		for (int i = 0; i < this.Rewards.Count; i++)
@@ -13,9 +13,9 @@ public class QuestTierReward
 		}
 	}
 
-	// Token: 0x04003BC5 RID: 15301
+	// Token: 0x04003BD8 RID: 15320
 	public int Tier;
 
-	// Token: 0x04003BC6 RID: 15302
+	// Token: 0x04003BD9 RID: 15321
 	public List<BaseReward> Rewards = new List<BaseReward>();
 }

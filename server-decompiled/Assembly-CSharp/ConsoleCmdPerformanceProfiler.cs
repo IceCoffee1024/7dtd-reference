@@ -3,33 +3,33 @@ using System.Collections.Generic;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x0200025A RID: 602
+// Token: 0x02000259 RID: 601
 [Preserve]
 public class ConsoleCmdPerformanceProfiler : ConsoleCmdAbstract
 {
-	// Token: 0x060011C3 RID: 4547 RVA: 0x0006FCDD File Offset: 0x0006DEDD
+	// Token: 0x060011CE RID: 4558 RVA: 0x0006FDA5 File Offset: 0x0006DFA5
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "performanceprofiler", "pp" };
 	}
 
-	// Token: 0x060011C4 RID: 4548 RVA: 0x0006FCF5 File Offset: 0x0006DEF5
+	// Token: 0x060011CF RID: 4559 RVA: 0x0006FDBD File Offset: 0x0006DFBD
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Performance Profiling Utility";
 	}
 
-	// Token: 0x060011C5 RID: 4549 RVA: 0x0006FCFC File Offset: 0x0006DEFC
+	// Token: 0x060011D0 RID: 4560 RVA: 0x0006FDC4 File Offset: 0x0006DFC4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Type 'pp' to toggle capture, or 'pp start [fps]' / 'pp stop'.";
 	}
 
-	// Token: 0x170001C6 RID: 454
-	// (get) Token: 0x060011C6 RID: 4550 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170001C5 RID: 453
+	// (get) Token: 0x060011D1 RID: 4561 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -38,8 +38,8 @@ public class ConsoleCmdPerformanceProfiler : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x170001C7 RID: 455
-	// (get) Token: 0x060011C7 RID: 4551 RVA: 0x00061906 File Offset: 0x0005FB06
+	// Token: 0x170001C6 RID: 454
+	// (get) Token: 0x060011D2 RID: 4562 RVA: 0x000618E2 File Offset: 0x0005FAE2
 	public override int DefaultPermissionLevel
 	{
 		get
@@ -48,8 +48,8 @@ public class ConsoleCmdPerformanceProfiler : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x170001C8 RID: 456
-	// (get) Token: 0x060011C8 RID: 4552 RVA: 0x0006064B File Offset: 0x0005E84B
+	// Token: 0x170001C7 RID: 455
+	// (get) Token: 0x060011D3 RID: 4563 RVA: 0x00060627 File Offset: 0x0005E827
 	public override DeviceFlag AllowedDeviceTypesClient
 	{
 		get
@@ -58,7 +58,7 @@ public class ConsoleCmdPerformanceProfiler : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x060011C9 RID: 4553 RVA: 0x0006FD04 File Offset: 0x0006DF04
+	// Token: 0x060011D4 RID: 4564 RVA: 0x0006FDCC File Offset: 0x0006DFCC
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count == 0)
@@ -80,7 +80,7 @@ public class ConsoleCmdPerformanceProfiler : ConsoleCmdAbstract
 		this.CmdStop();
 	}
 
-	// Token: 0x060011CA RID: 4554 RVA: 0x0006FD78 File Offset: 0x0006DF78
+	// Token: 0x060011D5 RID: 4565 RVA: 0x0006FE40 File Offset: 0x0006E040
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Toggle()
 	{
@@ -94,7 +94,7 @@ public class ConsoleCmdPerformanceProfiler : ConsoleCmdAbstract
 		PerformanceProfiler.StartCapture(null, null, 30);
 	}
 
-	// Token: 0x060011CB RID: 4555 RVA: 0x0006FDB8 File Offset: 0x0006DFB8
+	// Token: 0x060011D6 RID: 4566 RVA: 0x0006FE80 File Offset: 0x0006E080
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CmdStart(List<string> p)
 	{
@@ -109,7 +109,7 @@ public class ConsoleCmdPerformanceProfiler : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output(string.Format("Capture started at {0} FPS target.", num));
 	}
 
-	// Token: 0x060011CC RID: 4556 RVA: 0x0006FE1D File Offset: 0x0006E01D
+	// Token: 0x060011D7 RID: 4567 RVA: 0x0006FEE5 File Offset: 0x0006E0E5
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CmdStop()
 	{

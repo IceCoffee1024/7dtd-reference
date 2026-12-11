@@ -3,11 +3,11 @@ using System.Collections.Generic;
 
 namespace Twitch
 {
-	// Token: 0x0200187A RID: 6266
+	// Token: 0x0200188A RID: 6282
 	public class TwitchCommandRedeemHypeTrain : BaseTwitchCommand
 	{
-		// Token: 0x17001839 RID: 6201
-		// (get) Token: 0x0600C139 RID: 49465 RVA: 0x00047076 File Offset: 0x00045276
+		// Token: 0x1700184F RID: 6223
+		// (get) Token: 0x0600C19F RID: 49567 RVA: 0x0004700E File Offset: 0x0004520E
 		public override BaseTwitchCommand.PermissionLevels RequiredPermission
 		{
 			get
@@ -16,8 +16,8 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x1700183A RID: 6202
-		// (get) Token: 0x0600C13A RID: 49466 RVA: 0x0046FF10 File Offset: 0x0046E110
+		// Token: 0x17001850 RID: 6224
+		// (get) Token: 0x0600C1A0 RID: 49568 RVA: 0x00473020 File Offset: 0x00471220
 		public override string[] CommandText
 		{
 			get
@@ -26,8 +26,8 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x1700183B RID: 6203
-		// (get) Token: 0x0600C13B RID: 49467 RVA: 0x0046FF20 File Offset: 0x0046E120
+		// Token: 0x17001851 RID: 6225
+		// (get) Token: 0x0600C1A1 RID: 49569 RVA: 0x00473030 File Offset: 0x00471230
 		public override string[] LocalizedCommandNames
 		{
 			get
@@ -36,7 +36,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C13C RID: 49468 RVA: 0x0046FF38 File Offset: 0x0046E138
+		// Token: 0x0600C1A2 RID: 49570 RVA: 0x00473048 File Offset: 0x00471248
 		public override void Execute(ViewerEntry entry, TwitchIRCClient.TwitchChatMessage message)
 		{
 			string[] array = message.Message.Split(' ', StringSplitOptions.None);
@@ -50,7 +50,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C13D RID: 49469 RVA: 0x0046FF74 File Offset: 0x0046E174
+		// Token: 0x0600C1A3 RID: 49571 RVA: 0x00473084 File Offset: 0x00471284
 		public override void ExecuteConsole(List<string> arguments)
 		{
 			if (arguments.Count == 2)

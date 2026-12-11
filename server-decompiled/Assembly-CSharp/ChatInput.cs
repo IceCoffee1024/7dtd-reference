@@ -6,7 +6,7 @@ using UnityEngine;
 [AddComponentMenu("NGUI/Examples/Chat Input")]
 public class ChatInput : MonoBehaviour
 {
-	// Token: 0x06000196 RID: 406 RVA: 0x0000FDE0 File Offset: 0x0000DFE0
+	// Token: 0x06000195 RID: 405 RVA: 0x0000FC14 File Offset: 0x0000DE14
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
@@ -21,7 +21,7 @@ public class ChatInput : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06000197 RID: 407 RVA: 0x0000FE60 File Offset: 0x0000E060
+	// Token: 0x06000196 RID: 406 RVA: 0x0000FC94 File Offset: 0x0000DE94
 	public void OnSubmit()
 	{
 		if (this.textList != null)

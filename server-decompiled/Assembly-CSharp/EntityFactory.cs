@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020004B4 RID: 1204
+// Token: 0x020004B3 RID: 1203
 [Preserve]
 public class EntityFactory
 {
-	// Token: 0x060025B3 RID: 9651 RVA: 0x000E5E64 File Offset: 0x000E4064
+	// Token: 0x060025BD RID: 9661 RVA: 0x000E5F1C File Offset: 0x000E411C
 	public static void Init(Transform _entitiesTransform)
 	{
 		EntityFactory.ParentNameToTransform.Clear();
@@ -23,7 +23,7 @@ public class EntityFactory
 		}
 	}
 
-	// Token: 0x060025B4 RID: 9652 RVA: 0x000E5F1C File Offset: 0x000E411C
+	// Token: 0x060025BE RID: 9662 RVA: 0x000E5FD4 File Offset: 0x000E41D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void FindOrCreateTransform(Transform _parent, string _name, int _originLevel)
 	{
@@ -54,18 +54,18 @@ public class EntityFactory
 		}
 	}
 
-	// Token: 0x060025B5 RID: 9653 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060025BF RID: 9663 RVA: 0x000027FC File Offset: 0x000009FC
 	public static void Cleanup()
 	{
 	}
 
-	// Token: 0x060025B6 RID: 9654 RVA: 0x000DCC26 File Offset: 0x000DAE26
+	// Token: 0x060025C0 RID: 9664 RVA: 0x000DCD02 File Offset: 0x000DAF02
 	public static void CleanupStatic()
 	{
 		EntityClass.list.Clear();
 	}
 
-	// Token: 0x060025B7 RID: 9655 RVA: 0x000E5FA8 File Offset: 0x000E41A8
+	// Token: 0x060025C1 RID: 9665 RVA: 0x000E6060 File Offset: 0x000E4260
 	public static Type GetEntityType(string _className)
 	{
 		uint num = <PrivateImplementationDetails>.ComputeStringHash(_className);
@@ -152,7 +152,7 @@ public class EntityFactory
 		return Type.GetType(_className);
 	}
 
-	// Token: 0x060025B8 RID: 9656 RVA: 0x000E6194 File Offset: 0x000E4394
+	// Token: 0x060025C2 RID: 9666 RVA: 0x000E624C File Offset: 0x000E444C
 	public static EntityCreationData SetupEntityCreationData(int _et, int _id, ItemValue _itemValue, int _count, Vector3 _transformPos, Vector3 _transformRot, float _lifetime, int _playerId, int _spawnById = -1, string _spawnByName = "")
 	{
 		return new EntityCreationData
@@ -169,7 +169,7 @@ public class EntityFactory
 		};
 	}
 
-	// Token: 0x060025B9 RID: 9657 RVA: 0x000E61F4 File Offset: 0x000E43F4
+	// Token: 0x060025C3 RID: 9667 RVA: 0x000E62AC File Offset: 0x000E44AC
 	public static EntityCreationData SetupEntityCreationData(int _et, int _id, BlockValue[] _blockValues, TextureFullArray[] _textureFullArrays, int _count, Vector3 _transformPos, Vector3 _transformRot, float _lifetime, int _playerId, int _spawnById = -1, string _spawnByName = "")
 	{
 		return new EntityCreationData
@@ -191,55 +191,55 @@ public class EntityFactory
 		};
 	}
 
-	// Token: 0x060025BA RID: 9658 RVA: 0x000E625F File Offset: 0x000E445F
+	// Token: 0x060025C4 RID: 9668 RVA: 0x000E6317 File Offset: 0x000E4517
 	public static EntityCreationData SetupEntityCreationData(int _et, Vector3 _transformPos)
 	{
 		return EntityFactory.SetupEntityCreationData(_et, EntityFactory.nextEntityID++, _transformPos, Vector3.zero);
 	}
 
-	// Token: 0x060025BB RID: 9659 RVA: 0x000E627A File Offset: 0x000E447A
+	// Token: 0x060025C5 RID: 9669 RVA: 0x000E6332 File Offset: 0x000E4532
 	public static EntityCreationData SetupEntityCreationData(int _et, Vector3 _transformPos, Vector3 _rotation)
 	{
 		return EntityFactory.SetupEntityCreationData(_et, EntityFactory.nextEntityID++, _transformPos, _rotation);
 	}
 
-	// Token: 0x060025BC RID: 9660 RVA: 0x000E6294 File Offset: 0x000E4494
+	// Token: 0x060025C6 RID: 9670 RVA: 0x000E634C File Offset: 0x000E454C
 	public static EntityCreationData SetupEntityCreationData(int _et, int _id, Vector3 _transformPos, Vector3 _rotation)
 	{
 		return EntityFactory.SetupEntityCreationData(_et, _id, ItemValue.None, 1, _transformPos, _rotation, float.MaxValue, -1, -1, "");
 	}
 
-	// Token: 0x060025BD RID: 9661 RVA: 0x000E62BC File Offset: 0x000E44BC
+	// Token: 0x060025C7 RID: 9671 RVA: 0x000E6374 File Offset: 0x000E4574
 	public static Entity CreateEntity(int _et, Vector3 _transformPos)
 	{
 		return EntityFactory.CreateEntity(EntityFactory.SetupEntityCreationData(_et, _transformPos));
 	}
 
-	// Token: 0x060025BE RID: 9662 RVA: 0x000E62CA File Offset: 0x000E44CA
+	// Token: 0x060025C8 RID: 9672 RVA: 0x000E6382 File Offset: 0x000E4582
 	public static Entity CreateEntity(int _et, Vector3 _transformPos, Vector3 _rotation)
 	{
 		return EntityFactory.CreateEntity(EntityFactory.SetupEntityCreationData(_et, _transformPos, _rotation));
 	}
 
-	// Token: 0x060025BF RID: 9663 RVA: 0x000E62D9 File Offset: 0x000E44D9
+	// Token: 0x060025C9 RID: 9673 RVA: 0x000E6391 File Offset: 0x000E4591
 	public static Entity CreateEntity(int _et, int _id, Vector3 _transformPos, Vector3 _rotation)
 	{
 		return EntityFactory.CreateEntity(EntityFactory.SetupEntityCreationData(_et, _id, _transformPos, _rotation));
 	}
 
-	// Token: 0x060025C0 RID: 9664 RVA: 0x000E62EC File Offset: 0x000E44EC
+	// Token: 0x060025CA RID: 9674 RVA: 0x000E63A4 File Offset: 0x000E45A4
 	public static Entity CreateEntity(int _et, Vector3 _transformPos, Vector3 _rotation, int _spawnById, string _spawnByName)
 	{
 		return EntityFactory.CreateEntity(EntityFactory.SetupEntityCreationData(_et, EntityFactory.nextEntityID++, ItemValue.None, 1, _transformPos, _rotation, float.MaxValue, -1, _spawnById, _spawnByName));
 	}
 
-	// Token: 0x060025C1 RID: 9665 RVA: 0x000E6324 File Offset: 0x000E4524
+	// Token: 0x060025CB RID: 9675 RVA: 0x000E63DC File Offset: 0x000E45DC
 	public static Entity CreateEntity(int _et, int _id, BlockValue[] _blockValues, TextureFullArray[] _textureFullArrays, int _count, Vector3 _transformPos, Vector3 _transformRot, float _lifetime, int _playerId, int _spawnById = -1, string _spawnByName = "")
 	{
 		return EntityFactory.CreateEntity(EntityFactory.SetupEntityCreationData(_et, _id, _blockValues, _textureFullArrays, _count, _transformPos, _transformRot, _lifetime, _playerId, _spawnById, _spawnByName));
 	}
 
-	// Token: 0x060025C2 RID: 9666 RVA: 0x000E634D File Offset: 0x000E454D
+	// Token: 0x060025CC RID: 9676 RVA: 0x000E6405 File Offset: 0x000E4605
 	public static Entity CreateEntity(EntityCreationData _ecd)
 	{
 		EntityFactory.CreateEntityOperation createEntityOperation = EntityFactory.CreateEntityOperation.Start(_ecd, true);
@@ -247,20 +247,20 @@ public class EntityFactory
 		return createEntityOperation.entity;
 	}
 
-	// Token: 0x060025C3 RID: 9667 RVA: 0x000E6361 File Offset: 0x000E4561
+	// Token: 0x060025CD RID: 9677 RVA: 0x000E6419 File Offset: 0x000E4619
 	public static EntityFactory.CreateEntityOperation CreateEntityAsync(EntityCreationData _ecd)
 	{
 		return EntityFactory.CreateEntityOperation.Start(_ecd, false);
 	}
 
-	// Token: 0x060025C4 RID: 9668 RVA: 0x000E636A File Offset: 0x000E456A
+	// Token: 0x060025CE RID: 9678 RVA: 0x000E6422 File Offset: 0x000E4622
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Entity addEntityComponent(GameObject _gameObject, string _className)
 	{
 		return EntityFactory.addEntityComponent(_gameObject, Type.GetType(_className));
 	}
 
-	// Token: 0x060025C5 RID: 9669 RVA: 0x000E6378 File Offset: 0x000E4578
+	// Token: 0x060025CF RID: 9679 RVA: 0x000E6430 File Offset: 0x000E4630
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Entity addEntityComponent(GameObject _gameObject, Type _classType)
 	{
@@ -271,42 +271,42 @@ public class EntityFactory
 		return null;
 	}
 
-	// Token: 0x04001C0C RID: 7180
+	// Token: 0x04001C0F RID: 7183
 	public static int nextEntityID;
 
-	// Token: 0x04001C0D RID: 7181
+	// Token: 0x04001C10 RID: 7184
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cNumberOfCachedFallingBlocks = 150;
 
-	// Token: 0x04001C0E RID: 7182
+	// Token: 0x04001C11 RID: 7185
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cNumberOfCachedItems = 20;
 
-	// Token: 0x04001C0F RID: 7183
+	// Token: 0x04001C12 RID: 7186
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cFirstEntityID = 1;
 
-	// Token: 0x04001C10 RID: 7184
+	// Token: 0x04001C13 RID: 7187
 	public const int StartEntityID = 171;
 
-	// Token: 0x04001C11 RID: 7185
+	// Token: 0x04001C14 RID: 7188
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly int playerNewMaleClass = EntityClass.FromString("playerNewMale");
 
-	// Token: 0x04001C12 RID: 7186
+	// Token: 0x04001C15 RID: 7189
 	public static Dictionary<string, Transform> ParentNameToTransform = new Dictionary<string, Transform>();
 
-	// Token: 0x04001C13 RID: 7187
+	// Token: 0x04001C16 RID: 7190
 	public static EntityClass.EntityTierTypes MaxEntityTier = EntityClass.EntityTierTypes.Elite;
 
-	// Token: 0x04001C14 RID: 7188
+	// Token: 0x04001C17 RID: 7191
 	public static bool EnemySpawnMode = true;
 
-	// Token: 0x020004B5 RID: 1205
+	// Token: 0x020004B4 RID: 1204
 	public class CreateEntityOperation
 	{
-		// Token: 0x17000432 RID: 1074
-		// (get) Token: 0x060025C8 RID: 9672 RVA: 0x000E63B8 File Offset: 0x000E45B8
+		// Token: 0x17000431 RID: 1073
+		// (get) Token: 0x060025D2 RID: 9682 RVA: 0x000E6470 File Offset: 0x000E4670
 		public int EntityId
 		{
 			get
@@ -315,8 +315,8 @@ public class EntityFactory
 			}
 		}
 
-		// Token: 0x17000433 RID: 1075
-		// (get) Token: 0x060025C9 RID: 9673 RVA: 0x000E63C5 File Offset: 0x000E45C5
+		// Token: 0x17000432 RID: 1074
+		// (get) Token: 0x060025D3 RID: 9683 RVA: 0x000E647D File Offset: 0x000E467D
 		public string DebugEntityInfo
 		{
 			get
@@ -325,8 +325,8 @@ public class EntityFactory
 			}
 		}
 
-		// Token: 0x17000434 RID: 1076
-		// (get) Token: 0x060025CA RID: 9674 RVA: 0x000E63D2 File Offset: 0x000E45D2
+		// Token: 0x17000433 RID: 1075
+		// (get) Token: 0x060025D4 RID: 9684 RVA: 0x000E648A File Offset: 0x000E468A
 		public bool IsLoadingComplete
 		{
 			get
@@ -345,7 +345,7 @@ public class EntityFactory
 			}
 		}
 
-		// Token: 0x060025CB RID: 9675 RVA: 0x000E6408 File Offset: 0x000E4608
+		// Token: 0x060025D5 RID: 9685 RVA: 0x000E64C0 File Offset: 0x000E46C0
 		public static EntityFactory.CreateEntityOperation Start(EntityCreationData _ecd, bool _isSync)
 		{
 			if (_ecd.id == -1)
@@ -361,14 +361,14 @@ public class EntityFactory
 			return createEntityOperation;
 		}
 
-		// Token: 0x060025CC RID: 9676 RVA: 0x000E6457 File Offset: 0x000E4657
+		// Token: 0x060025D6 RID: 9686 RVA: 0x000E650F File Offset: 0x000E470F
 		[PublicizedFrom(EAccessModifier.Private)]
 		public CreateEntityOperation(EntityCreationData _ecd)
 		{
 			this.ecd = _ecd;
 		}
 
-		// Token: 0x060025CD RID: 9677 RVA: 0x000E6468 File Offset: 0x000E4668
+		// Token: 0x060025D7 RID: 9687 RVA: 0x000E6520 File Offset: 0x000E4720
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void LoadAssets(bool _isSync)
 		{
@@ -393,7 +393,7 @@ public class EntityFactory
 			this.eModelInstanceAssets.Load(_isSync, this.ecd, this.ec);
 		}
 
-		// Token: 0x060025CE RID: 9678 RVA: 0x000E65C8 File Offset: 0x000E47C8
+		// Token: 0x060025D8 RID: 9688 RVA: 0x000E6680 File Offset: 0x000E4880
 		public void WaitForLoadingComplete()
 		{
 			EntityInstanceAssets entityInstanceAssets = this.entityInstanceAssets;
@@ -409,7 +409,7 @@ public class EntityFactory
 			emodelInstanceAssets.WaitForComplete();
 		}
 
-		// Token: 0x060025CF RID: 9679 RVA: 0x000E65EC File Offset: 0x000E47EC
+		// Token: 0x060025D9 RID: 9689 RVA: 0x000E66A4 File Offset: 0x000E48A4
 		public void CompleteEntity()
 		{
 			if (!this.entityInstanceAssets.IsLoadComplete || !this.eModelInstanceAssets.IsLoadComplete)
@@ -597,30 +597,30 @@ public class EntityFactory
 			this.entity = entity;
 		}
 
-		// Token: 0x04001C15 RID: 7189
-		public Entity entity;
-
-		// Token: 0x04001C16 RID: 7190
-		[PublicizedFrom(EAccessModifier.Private)]
-		public EntityCreationData ecd;
-
-		// Token: 0x04001C17 RID: 7191
-		[PublicizedFrom(EAccessModifier.Private)]
-		public EntityClass ec;
-
 		// Token: 0x04001C18 RID: 7192
-		[PublicizedFrom(EAccessModifier.Private)]
-		public bool isPlayer;
+		public Entity entity;
 
 		// Token: 0x04001C19 RID: 7193
 		[PublicizedFrom(EAccessModifier.Private)]
-		public bool isLocalPlayer;
+		public EntityCreationData ecd;
 
 		// Token: 0x04001C1A RID: 7194
 		[PublicizedFrom(EAccessModifier.Private)]
-		public EntityInstanceAssets entityInstanceAssets;
+		public EntityClass ec;
 
 		// Token: 0x04001C1B RID: 7195
+		[PublicizedFrom(EAccessModifier.Private)]
+		public bool isPlayer;
+
+		// Token: 0x04001C1C RID: 7196
+		[PublicizedFrom(EAccessModifier.Private)]
+		public bool isLocalPlayer;
+
+		// Token: 0x04001C1D RID: 7197
+		[PublicizedFrom(EAccessModifier.Private)]
+		public EntityInstanceAssets entityInstanceAssets;
+
+		// Token: 0x04001C1E RID: 7198
 		[PublicizedFrom(EAccessModifier.Private)]
 		public EModelInstanceAssets eModelInstanceAssets;
 	}

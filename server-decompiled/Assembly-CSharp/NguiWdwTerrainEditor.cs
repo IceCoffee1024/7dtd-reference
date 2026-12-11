@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02000576 RID: 1398
+// Token: 0x02000575 RID: 1397
 public class NguiWdwTerrainEditor : MonoBehaviour, INGuiButtonOnClick
 {
-	// Token: 0x06002CEF RID: 11503 RVA: 0x001202AC File Offset: 0x0011E4AC
+	// Token: 0x06002D00 RID: 11520 RVA: 0x0012043C File Offset: 0x0011E63C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Awake()
 	{
@@ -52,7 +52,7 @@ public class NguiWdwTerrainEditor : MonoBehaviour, INGuiButtonOnClick
 		this.panel = base.GetComponent<UIPanel>();
 	}
 
-	// Token: 0x06002CF0 RID: 11504 RVA: 0x001204F5 File Offset: 0x0011E6F5
+	// Token: 0x06002D01 RID: 11521 RVA: 0x00120685 File Offset: 0x0011E885
 	public void InGameMenuOpen(bool _isOpen)
 	{
 		if (_isOpen)
@@ -63,7 +63,7 @@ public class NguiWdwTerrainEditor : MonoBehaviour, INGuiButtonOnClick
 		this.anchor.pixelOffset = new Vector2(0f, -7f);
 	}
 
-	// Token: 0x06002CF1 RID: 11505 RVA: 0x00120530 File Offset: 0x0011E730
+	// Token: 0x06002D02 RID: 11522 RVA: 0x001206C0 File Offset: 0x0011E8C0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void OnEnable()
 	{
@@ -77,7 +77,7 @@ public class NguiWdwTerrainEditor : MonoBehaviour, INGuiButtonOnClick
 		}
 	}
 
-	// Token: 0x06002CF2 RID: 11506 RVA: 0x00120581 File Offset: 0x0011E781
+	// Token: 0x06002D03 RID: 11523 RVA: 0x00120711 File Offset: 0x0011E911
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void OnDisable()
 	{
@@ -91,7 +91,7 @@ public class NguiWdwTerrainEditor : MonoBehaviour, INGuiButtonOnClick
 		}
 	}
 
-	// Token: 0x06002CF3 RID: 11507 RVA: 0x001205BC File Offset: 0x0011E7BC
+	// Token: 0x06002D04 RID: 11524 RVA: 0x0012074C File Offset: 0x0011E94C
 	public void OnSizeChange()
 	{
 		float value = UIProgressBar.current.value;
@@ -101,7 +101,7 @@ public class NguiWdwTerrainEditor : MonoBehaviour, INGuiButtonOnClick
 		this.sizeVal.text = this.size.ToString();
 	}
 
-	// Token: 0x06002CF4 RID: 11508 RVA: 0x00120624 File Offset: 0x0011E824
+	// Token: 0x06002D05 RID: 11525 RVA: 0x001207B4 File Offset: 0x0011E9B4
 	public void OnFalloffChange()
 	{
 		float value = UIProgressBar.current.value;
@@ -111,7 +111,7 @@ public class NguiWdwTerrainEditor : MonoBehaviour, INGuiButtonOnClick
 		this.falloffVal.text = this.hardness.ToCultureInvariantString();
 	}
 
-	// Token: 0x06002CF5 RID: 11509 RVA: 0x00120684 File Offset: 0x0011E884
+	// Token: 0x06002D06 RID: 11526 RVA: 0x00120814 File Offset: 0x0011EA14
 	public void OnStrengthChange()
 	{
 		float value = UIProgressBar.current.value;
@@ -120,7 +120,7 @@ public class NguiWdwTerrainEditor : MonoBehaviour, INGuiButtonOnClick
 		this.strengthVal.text = this.flow.ToCultureInvariantString();
 	}
 
-	// Token: 0x06002CF6 RID: 11510 RVA: 0x001206D1 File Offset: 0x0011E8D1
+	// Token: 0x06002D07 RID: 11527 RVA: 0x00120861 File Offset: 0x0011EA61
 	public void HideWindow(bool _hide)
 	{
 		if (_hide)
@@ -131,7 +131,7 @@ public class NguiWdwTerrainEditor : MonoBehaviour, INGuiButtonOnClick
 		this.panel.alpha = 1f;
 	}
 
-	// Token: 0x06002CF7 RID: 11511 RVA: 0x001206F8 File Offset: 0x0011E8F8
+	// Token: 0x06002D08 RID: 11528 RVA: 0x00120888 File Offset: 0x0011EA88
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Update()
 	{
@@ -146,7 +146,7 @@ public class NguiWdwTerrainEditor : MonoBehaviour, INGuiButtonOnClick
 		this.InGameMenuOpen(this.nguiWindowManager.WindowManager.IsWindowOpen(XUiC_InGameMenuWindow.ID));
 	}
 
-	// Token: 0x06002CF8 RID: 11512 RVA: 0x001207C8 File Offset: 0x0011E9C8
+	// Token: 0x06002D09 RID: 11529 RVA: 0x00120958 File Offset: 0x0011EB58
 	public void NGuiButtonOnClick(Transform _t)
 	{
 		for (int i = 0; i < this.toolButtons.Count; i++)
@@ -160,109 +160,109 @@ public class NguiWdwTerrainEditor : MonoBehaviour, INGuiButtonOnClick
 		}
 	}
 
-	// Token: 0x0400236B RID: 9067
+	// Token: 0x04002370 RID: 9072
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public GameManager gm;
 
-	// Token: 0x0400236C RID: 9068
+	// Token: 0x04002371 RID: 9073
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public List<IBlockTool> tools;
 
-	// Token: 0x0400236D RID: 9069
+	// Token: 0x04002372 RID: 9074
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public List<Transform> toolButtons;
 
-	// Token: 0x0400236E RID: 9070
+	// Token: 0x04002373 RID: 9075
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public BlockTools.Brush brush;
 
-	// Token: 0x0400236F RID: 9071
+	// Token: 0x04002374 RID: 9076
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public GameObject toolButtonPrefab;
 
-	// Token: 0x04002370 RID: 9072
+	// Token: 0x04002375 RID: 9077
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Transform thisWindow;
 
-	// Token: 0x04002371 RID: 9073
+	// Token: 0x04002376 RID: 9078
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Transform toolGrid;
 
-	// Token: 0x04002372 RID: 9074
+	// Token: 0x04002377 RID: 9079
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Transform projectorParent;
 
-	// Token: 0x04002373 RID: 9075
+	// Token: 0x04002378 RID: 9080
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Projector brushSizeProjector;
 
-	// Token: 0x04002374 RID: 9076
+	// Token: 0x04002379 RID: 9081
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Projector brushFalloffPojector;
 
-	// Token: 0x04002375 RID: 9077
+	// Token: 0x0400237A RID: 9082
 	public Vector3i lastPosition;
 
-	// Token: 0x04002376 RID: 9078
+	// Token: 0x0400237B RID: 9083
 	public Vector3 lastDirection;
 
-	// Token: 0x04002377 RID: 9079
+	// Token: 0x0400237C RID: 9084
 	public Texture2D[] buttonTextures;
 
-	// Token: 0x04002378 RID: 9080
-	public string[] buttonNames;
-
-	// Token: 0x04002379 RID: 9081
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public UILabel sizeVal;
-
-	// Token: 0x0400237A RID: 9082
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public UILabel falloffVal;
-
-	// Token: 0x0400237B RID: 9083
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public UILabel strengthVal;
-
-	// Token: 0x0400237C RID: 9084
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public UIAnchor anchor;
-
 	// Token: 0x0400237D RID: 9085
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public UIPanel panel;
+	public string[] buttonNames;
 
 	// Token: 0x0400237E RID: 9086
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public NGUIWindowManager nguiWindowManager;
+	public UILabel sizeVal;
 
 	// Token: 0x0400237F RID: 9087
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public int size;
+	public UILabel falloffVal;
 
 	// Token: 0x04002380 RID: 9088
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float hardness;
+	public UILabel strengthVal;
 
 	// Token: 0x04002381 RID: 9089
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public UIAnchor anchor;
+
+	// Token: 0x04002382 RID: 9090
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public UIPanel panel;
+
+	// Token: 0x04002383 RID: 9091
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public NGUIWindowManager nguiWindowManager;
+
+	// Token: 0x04002384 RID: 9092
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public int size;
+
+	// Token: 0x04002385 RID: 9093
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float hardness;
+
+	// Token: 0x04002386 RID: 9094
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float flow;

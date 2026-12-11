@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x0200140A RID: 5130
+// Token: 0x0200140F RID: 5135
 public class DetectLeaks : MonoBehaviour
 {
-	// Token: 0x0600A097 RID: 41111 RVA: 0x003C8580 File Offset: 0x003C6780
+	// Token: 0x0600A0D0 RID: 41168 RVA: 0x003CAB78 File Offset: 0x003C8D78
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnGUI()
 	{

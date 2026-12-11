@@ -7,17 +7,17 @@ using Epic.OnlineServices.AntiCheatCommon;
 
 namespace Platform.EOS
 {
-	// Token: 0x02001D46 RID: 7494
+	// Token: 0x02001D67 RID: 7527
 	public class AntiCheatServerP2P : IAntiCheatServer, IAntiCheatEncryption, IEncryptionModule
 	{
-		// Token: 0x0600DE09 RID: 56841 RVA: 0x004EF0AC File Offset: 0x004ED2AC
+		// Token: 0x0600DEDB RID: 57051 RVA: 0x004F35F4 File Offset: 0x004F17F4
 		public void Init(IPlatform _owner)
 		{
 			this.owner = _owner;
 			this.owner.Api.ClientApiInitialized += this.apiInitialized;
 		}
 
-		// Token: 0x0600DE0A RID: 56842 RVA: 0x004EF0D4 File Offset: 0x004ED2D4
+		// Token: 0x0600DEDC RID: 57052 RVA: 0x004F361C File Offset: 0x004F181C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void apiInitialized()
 		{
@@ -34,7 +34,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DE0B RID: 56843 RVA: 0x004EF150 File Offset: 0x004ED350
+		// Token: 0x0600DEDD RID: 57053 RVA: 0x004F3698 File Offset: 0x004F1898
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void AddCallbacks()
 		{
@@ -58,7 +58,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DE0C RID: 56844 RVA: 0x004EF258 File Offset: 0x004ED458
+		// Token: 0x0600DEDE RID: 57054 RVA: 0x004F37A0 File Offset: 0x004F19A0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void RemoveCallbacks()
 		{
@@ -71,7 +71,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DE0D RID: 56845 RVA: 0x004EF2C4 File Offset: 0x004ED4C4
+		// Token: 0x0600DEDF RID: 57055 RVA: 0x004F380C File Offset: 0x004F1A0C
 		public bool GetHostUserIdAndToken([TupleElementNames(new string[] { "userId", "token" })] out ValueTuple<PlatformUserIdentifierAbs, string> _hostUserIdAndToken)
 		{
 			IPlatform crossplatformPlatform = PlatformManager.CrossplatformPlatform;
@@ -100,12 +100,12 @@ namespace Platform.EOS
 			return true;
 		}
 
-		// Token: 0x0600DE0E RID: 56846 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600DEE0 RID: 57056 RVA: 0x000027FC File Offset: 0x000009FC
 		public void Update()
 		{
 		}
 
-		// Token: 0x0600DE0F RID: 56847 RVA: 0x004EF318 File Offset: 0x004ED518
+		// Token: 0x0600DEE1 RID: 57057 RVA: 0x004F3860 File Offset: 0x004F1A60
 		public bool StartServer(AuthenticationSuccessfulCallbackDelegate _authSuccessfulDelegate, KickPlayerDelegate _kickPlayerDelegate)
 		{
 			if (this.ServerEacEnabled())
@@ -139,7 +139,7 @@ namespace Platform.EOS
 			return true;
 		}
 
-		// Token: 0x0600DE10 RID: 56848 RVA: 0x004EF3EC File Offset: 0x004ED5EC
+		// Token: 0x0600DEE2 RID: 57058 RVA: 0x004F3934 File Offset: 0x004F1B34
 		public bool RegisterUser(ClientInfo _client)
 		{
 			if (!this.serverRunning)
@@ -175,7 +175,7 @@ namespace Platform.EOS
 			return true;
 		}
 
-		// Token: 0x0600DE11 RID: 56849 RVA: 0x004EF4FC File Offset: 0x004ED6FC
+		// Token: 0x0600DEE3 RID: 57059 RVA: 0x004F3A44 File Offset: 0x004F1C44
 		public void FreeUser(ClientInfo _client)
 		{
 			if (!this.serverRunning)
@@ -200,7 +200,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DE12 RID: 56850 RVA: 0x004EF598 File Offset: 0x004ED798
+		// Token: 0x0600DEE4 RID: 57060 RVA: 0x004F3AE0 File Offset: 0x004F1CE0
 		public void HandleMessageFromClient(ClientInfo _cInfo, byte[] _data)
 		{
 			if (!this.serverRunning)
@@ -229,7 +229,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DE13 RID: 56851 RVA: 0x004EF65C File Offset: 0x004ED85C
+		// Token: 0x0600DEE5 RID: 57061 RVA: 0x004F3BA4 File Offset: 0x004F1DA4
 		public void StopServer()
 		{
 			if (!this.serverRunning)
@@ -253,7 +253,7 @@ namespace Platform.EOS
 			this.kickPlayerDelegate = null;
 		}
 
-		// Token: 0x0600DE14 RID: 56852 RVA: 0x004EF6E8 File Offset: 0x004ED8E8
+		// Token: 0x0600DEE6 RID: 57062 RVA: 0x004F3C30 File Offset: 0x004F1E30
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void handleMessageToPeer(ref OnMessageToClientCallbackInfo _data)
 		{
@@ -286,7 +286,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DE15 RID: 56853 RVA: 0x004EF7CC File Offset: 0x004ED9CC
+		// Token: 0x0600DEE7 RID: 57063 RVA: 0x004F3D14 File Offset: 0x004F1F14
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void handlePeerActionRequired(ref OnClientActionRequiredCallbackInfo _data)
 		{
@@ -326,7 +326,7 @@ namespace Platform.EOS
 			kickPlayerDelegate(clientInfo2, new GameUtils.KickPlayerData(ekickReason, num, default(DateTime), text2));
 		}
 
-		// Token: 0x0600DE16 RID: 56854 RVA: 0x004EF884 File Offset: 0x004EDA84
+		// Token: 0x0600DEE8 RID: 57064 RVA: 0x004F3DCC File Offset: 0x004F1FCC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void handlePeerAuthStateChange(ref OnClientAuthStatusChangedCallbackInfo _data)
 		{
@@ -347,70 +347,70 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DE17 RID: 56855 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600DEE9 RID: 57065 RVA: 0x000027FC File Offset: 0x000009FC
 		public void Destroy()
 		{
 		}
 
-		// Token: 0x0600DE18 RID: 56856 RVA: 0x004EF8DF File Offset: 0x004EDADF
+		// Token: 0x0600DEEA RID: 57066 RVA: 0x004F3E27 File Offset: 0x004F2027
 		public bool ServerEacEnabled()
 		{
 			return this.antiCheatInterface != null && GamePrefs.GetBool(EnumGamePrefs.ServerEACPeerToPeer);
 		}
 
-		// Token: 0x0600DE19 RID: 56857 RVA: 0x004EF8F8 File Offset: 0x004EDAF8
+		// Token: 0x0600DEEB RID: 57067 RVA: 0x004F3E40 File Offset: 0x004F2040
 		public bool ServerEacAvailable()
 		{
 			return this.antiCheatInterface != null;
 		}
 
-		// Token: 0x0600DE1A RID: 56858 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x0600DEEC RID: 57068 RVA: 0x00010C96 File Offset: 0x0000EE96
 		public bool EncryptionAvailable()
 		{
 			return false;
 		}
 
-		// Token: 0x0600DE1B RID: 56859 RVA: 0x004EF906 File Offset: 0x004EDB06
+		// Token: 0x0600DEED RID: 57069 RVA: 0x004F3E4E File Offset: 0x004F204E
 		public bool EncryptStream(ClientInfo _cInfo, MemoryStream _stream)
 		{
 			throw new NotImplementedException("Encryption is not supported for a Peer to Peer AntiCheatServer.");
 		}
 
-		// Token: 0x0600DE1C RID: 56860 RVA: 0x004EF906 File Offset: 0x004EDB06
+		// Token: 0x0600DEEE RID: 57070 RVA: 0x004F3E4E File Offset: 0x004F204E
 		public bool DecryptStream(ClientInfo _cInfo, MemoryStream _stream)
 		{
 			throw new NotImplementedException("Encryption is not supported for a Peer to Peer AntiCheatServer.");
 		}
 
-		// Token: 0x0400A79F RID: 42911
+		// Token: 0x0400A835 RID: 43061
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IPlatform owner;
 
-		// Token: 0x0400A7A0 RID: 42912
+		// Token: 0x0400A836 RID: 43062
 		[PublicizedFrom(EAccessModifier.Private)]
 		public AntiCheatClientInterface antiCheatInterface;
 
-		// Token: 0x0400A7A1 RID: 42913
+		// Token: 0x0400A837 RID: 43063
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool serverRunning;
 
-		// Token: 0x0400A7A2 RID: 42914
+		// Token: 0x0400A838 RID: 43064
 		[PublicizedFrom(EAccessModifier.Private)]
 		public AuthenticationSuccessfulCallbackDelegate authSuccessfulDelegate;
 
-		// Token: 0x0400A7A3 RID: 42915
+		// Token: 0x0400A839 RID: 43065
 		[PublicizedFrom(EAccessModifier.Private)]
 		public KickPlayerDelegate kickPlayerDelegate;
 
-		// Token: 0x0400A7A4 RID: 42916
+		// Token: 0x0400A83A RID: 43066
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ulong handleMessageToPeerID;
 
-		// Token: 0x0400A7A5 RID: 42917
+		// Token: 0x0400A83B RID: 43067
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ulong handlePeerAuthStateChangeID;
 
-		// Token: 0x0400A7A6 RID: 42918
+		// Token: 0x0400A83C RID: 43068
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ulong handlePeerActionRequiredID;
 	}

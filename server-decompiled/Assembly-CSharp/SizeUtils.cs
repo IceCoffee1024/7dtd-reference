@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x020014D7 RID: 5335
+// Token: 0x020014DC RID: 5340
 public static class SizeUtils
 {
-	// Token: 0x0600A6CE RID: 42702 RVA: 0x003E1968 File Offset: 0x003DFB68
+	// Token: 0x0600A707 RID: 42759 RVA: 0x003E40E4 File Offset: 0x003E22E4
 	public static string FormatSize(this int sizeBytes, bool includeOriginalBytes = false)
 	{
 		if (Math.Abs(sizeBytes) < 1024)
@@ -29,7 +29,7 @@ public static class SizeUtils
 		return string.Format("{0:F3} {1} ({2} B)", num, text, sizeBytes);
 	}
 
-	// Token: 0x0600A6CF RID: 42703 RVA: 0x003E1A18 File Offset: 0x003DFC18
+	// Token: 0x0600A708 RID: 42760 RVA: 0x003E4194 File Offset: 0x003E2394
 	public static string FormatSize(this uint sizeBytes, bool includeOriginalBytes = false)
 	{
 		if (sizeBytes < 1024U)
@@ -55,7 +55,7 @@ public static class SizeUtils
 		return string.Format("{0:F3} {1} ({2} B)", num, text, sizeBytes);
 	}
 
-	// Token: 0x0600A6D0 RID: 42704 RVA: 0x003E1ABC File Offset: 0x003DFCBC
+	// Token: 0x0600A709 RID: 42761 RVA: 0x003E4238 File Offset: 0x003E2438
 	public static string FormatSize(this long sizeBytes, bool includeOriginalBytes = false)
 	{
 		if (Math.Abs(sizeBytes) < 1024L)
@@ -96,7 +96,7 @@ public static class SizeUtils
 		return string.Format("{0:F3} {1} ({2} B)", num, text, sizeBytes);
 	}
 
-	// Token: 0x0600A6D1 RID: 42705 RVA: 0x003E1BD8 File Offset: 0x003DFDD8
+	// Token: 0x0600A70A RID: 42762 RVA: 0x003E4354 File Offset: 0x003E2554
 	public static string FormatSize(this ulong sizeBytes, bool includeOriginalBytes = false)
 	{
 		if (sizeBytes < 1024UL)

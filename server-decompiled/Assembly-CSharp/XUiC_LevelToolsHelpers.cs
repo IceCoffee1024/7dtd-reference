@@ -3,10 +3,10 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02000F8A RID: 3978
+// Token: 0x02000F8C RID: 3980
 public static class XUiC_LevelToolsHelpers
 {
-	// Token: 0x06007CC6 RID: 31942 RVA: 0x002F44DC File Offset: 0x002F26DC
+	// Token: 0x06007CEC RID: 31980 RVA: 0x002F5CD4 File Offset: 0x002F3ED4
 	public static NGuiAction BuildAction(string _functionName, string _captionOverride, bool _forToggle)
 	{
 		if (_functionName.IndexOf(':') < 0)
@@ -43,7 +43,7 @@ public static class XUiC_LevelToolsHelpers
 		return nguiAction;
 	}
 
-	// Token: 0x06007CC7 RID: 31943 RVA: 0x002F45C4 File Offset: 0x002F27C4
+	// Token: 0x06007CED RID: 31981 RVA: 0x002F5DBC File Offset: 0x002F3FBC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static NGuiAction createSelectionBoxAction(string _categoryName)
 	{
@@ -63,7 +63,7 @@ public static class XUiC_LevelToolsHelpers
 		return nguiAction;
 	}
 
-	// Token: 0x06007CC8 RID: 31944 RVA: 0x002F464C File Offset: 0x002F284C
+	// Token: 0x06007CEE RID: 31982 RVA: 0x002F5E44 File Offset: 0x002F4044
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static NGuiAction createBlockToolSelectionAction(string _actionName)
 	{
@@ -77,7 +77,7 @@ public static class XUiC_LevelToolsHelpers
 		return nguiAction;
 	}
 
-	// Token: 0x06007CC9 RID: 31945 RVA: 0x002F4694 File Offset: 0x002F2894
+	// Token: 0x06007CEF RID: 31983 RVA: 0x002F5E8C File Offset: 0x002F408C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static NGuiAction createSpecialAction(string _substring)
 	{
@@ -569,7 +569,7 @@ public static class XUiC_LevelToolsHelpers
 		return null;
 	}
 
-	// Token: 0x06007CCA RID: 31946 RVA: 0x002F572C File Offset: 0x002F392C
+	// Token: 0x06007CF0 RID: 31984 RVA: 0x002F6F24 File Offset: 0x002F5124
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void setChunkPartVisible(string[] _matchedNames, bool _visible, List<ChunkGameObject> _cgos = null)
 	{
@@ -583,7 +583,7 @@ public static class XUiC_LevelToolsHelpers
 		}
 	}
 
-	// Token: 0x06007CCB RID: 31947 RVA: 0x002F5798 File Offset: 0x002F3998
+	// Token: 0x06007CF1 RID: 31985 RVA: 0x002F6F90 File Offset: 0x002F5190
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void setChunkPartVisible(Transform _parent, string[] _matchedNames, bool _visible)
 	{
@@ -602,7 +602,7 @@ public static class XUiC_LevelToolsHelpers
 		}
 	}
 
-	// Token: 0x06007CCC RID: 31948 RVA: 0x002F57F0 File Offset: 0x002F39F0
+	// Token: 0x06007CF2 RID: 31986 RVA: 0x002F6FE8 File Offset: 0x002F51E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void updateImposter(XUiC_SaveDirtyPrefab.ESelectedAction _action)
 	{
@@ -616,7 +616,7 @@ public static class XUiC_LevelToolsHelpers
 		PrefabHelpers.convert(new Action(XUiC_LevelToolsHelpers.waitForUpdateImposter));
 	}
 
-	// Token: 0x06007CCD RID: 31949 RVA: 0x002F5848 File Offset: 0x002F3A48
+	// Token: 0x06007CF3 RID: 31987 RVA: 0x002F7040 File Offset: 0x002F5240
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void waitForUpdateImposter()
 	{
@@ -632,7 +632,7 @@ public static class XUiC_LevelToolsHelpers
 		LocalPlayerUI.GetUIForPrimaryPlayer().windowManager.ReEnableHUD();
 	}
 
-	// Token: 0x06007CCE RID: 31950 RVA: 0x002F589E File Offset: 0x002F3A9E
+	// Token: 0x06007CF4 RID: 31988 RVA: 0x002F7096 File Offset: 0x002F5296
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void imposterToggleShow()
 	{
@@ -644,7 +644,7 @@ public static class XUiC_LevelToolsHelpers
 		XUiC_SaveDirtyPrefab.Show(LocalPlayerUI.GetUIForPrimaryPlayer().xui, new Action<XUiC_SaveDirtyPrefab.ESelectedAction>(XUiC_LevelToolsHelpers.showImposter), XUiC_SaveDirtyPrefab.EMode.AskSaveIfDirty);
 	}
 
-	// Token: 0x06007CCF RID: 31951 RVA: 0x002F58D0 File Offset: 0x002F3AD0
+	// Token: 0x06007CF5 RID: 31989 RVA: 0x002F70C8 File Offset: 0x002F52C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void showImposter(XUiC_SaveDirtyPrefab.ESelectedAction _action)
 	{
@@ -663,7 +663,7 @@ public static class XUiC_LevelToolsHelpers
 		GameManager.ShowTooltip(GameManager.Instance.World.GetLocalPlayers()[0], "Prefab " + loadedPrefab.Name + " has no imposter yet", false, false, 0f);
 	}
 
-	// Token: 0x06007CD0 RID: 31952 RVA: 0x002F595C File Offset: 0x002F3B5C
+	// Token: 0x06007CF6 RID: 31990 RVA: 0x002F7154 File Offset: 0x002F5354
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void showPrefab()
 	{
@@ -673,19 +673,19 @@ public static class XUiC_LevelToolsHelpers
 		}
 	}
 
-	// Token: 0x06007CD1 RID: 31953 RVA: 0x002F5987 File Offset: 0x002F3B87
+	// Token: 0x06007CF7 RID: 31991 RVA: 0x002F717F File Offset: 0x002F537F
 	public static bool IsShowImposter()
 	{
 		return PrefabEditModeManager.Instance.IsShowingImposterPrefab();
 	}
 
-	// Token: 0x06007CD2 RID: 31954 RVA: 0x002F5993 File Offset: 0x002F3B93
+	// Token: 0x06007CF8 RID: 31992 RVA: 0x002F718B File Offset: 0x002F538B
 	public static void SetShowImposter()
 	{
 		XUiC_LevelToolsHelpers.imposterToggleShow();
 	}
 
-	// Token: 0x06007CD3 RID: 31955 RVA: 0x002F599A File Offset: 0x002F3B9A
+	// Token: 0x06007CF9 RID: 31993 RVA: 0x002F7192 File Offset: 0x002F5392
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator drawScreenshotGuide()
 	{
@@ -703,7 +703,7 @@ public static class XUiC_LevelToolsHelpers
 		yield break;
 	}
 
-	// Token: 0x06007CD4 RID: 31956 RVA: 0x002F59A2 File Offset: 0x002F3BA2
+	// Token: 0x06007CFA RID: 31994 RVA: 0x002F719A File Offset: 0x002F539A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator screenshotCo(string _filename)
 	{
@@ -719,7 +719,7 @@ public static class XUiC_LevelToolsHelpers
 		}
 		catch (Exception ex)
 		{
-			Log.Exception(ex);
+			Log.Exception(ex, "Failed to take screenshot", "Engine.XUi", new SdtdErrorCodes?(SdtdErrorCodes.IOError));
 		}
 		yield return null;
 		player.IsSpectator = isSpectator;
@@ -728,7 +728,7 @@ public static class XUiC_LevelToolsHelpers
 		yield break;
 	}
 
-	// Token: 0x06007CD5 RID: 31957 RVA: 0x002F59B4 File Offset: 0x002F3BB4
+	// Token: 0x06007CFB RID: 31995 RVA: 0x002F71AC File Offset: 0x002F53AC
 	public static void ReplaceBlockId(Block _srcBlockClass, Block _dstBlockClass)
 	{
 		int sourceBlockId = _srcBlockClass.blockID;
@@ -787,7 +787,7 @@ public static class XUiC_LevelToolsHelpers
 		}
 	}
 
-	// Token: 0x06007CD6 RID: 31958 RVA: 0x002F5B00 File Offset: 0x002F3D00
+	// Token: 0x06007CFC RID: 31996 RVA: 0x002F72F8 File Offset: 0x002F54F8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ReplacePaint(int _sourcePaintId, int _targetPaintId)
 	{
@@ -837,7 +837,7 @@ public static class XUiC_LevelToolsHelpers
 		}
 	}
 
-	// Token: 0x06007CD7 RID: 31959 RVA: 0x002F5C28 File Offset: 0x002F3E28
+	// Token: 0x06007CFD RID: 31997 RVA: 0x002F7420 File Offset: 0x002F5620
 	public static void ReplaceBlockShapeMaterials(string _oldMaterial, string _newMaterial)
 	{
 		HashSet<Chunk> changedChunks = new HashSet<Chunk>();
@@ -929,7 +929,7 @@ public static class XUiC_LevelToolsHelpers
 		}));
 	}
 
-	// Token: 0x06007CD8 RID: 31960 RVA: 0x002F5DE0 File Offset: 0x002F3FE0
+	// Token: 0x06007CFE RID: 31998 RVA: 0x002F75D8 File Offset: 0x002F57D8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void DensitiesClean()
 	{
@@ -971,31 +971,31 @@ public static class XUiC_LevelToolsHelpers
 		}
 	}
 
-	// Token: 0x04005C58 RID: 23640
+	// Token: 0x04005C6D RID: 23661
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly string[] goNamesUnpaintable = new string[] { "_BlockEntities", "models", "modelsCollider", "cutout", "cutoutCollider" };
 
-	// Token: 0x04005C59 RID: 23641
+	// Token: 0x04005C6E RID: 23662
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly string[] goNamesPaintable = new string[] { "opaque", "opaqueCollider" };
 
-	// Token: 0x04005C5A RID: 23642
+	// Token: 0x04005C6F RID: 23663
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly string[] goNamesTerrain = new string[] { "terrain", "terrainCollider" };
 
-	// Token: 0x04005C5B RID: 23643
+	// Token: 0x04005C70 RID: 23664
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool wasShowingImposterBeforeUpdate;
 
-	// Token: 0x04005C5C RID: 23644
+	// Token: 0x04005C71 RID: 23665
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float screenshotBorderPercentage = 0.15f;
 
-	// Token: 0x04005C5D RID: 23645
+	// Token: 0x04005C72 RID: 23666
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const bool screenshot4To3 = true;
 
-	// Token: 0x04005C5E RID: 23646
+	// Token: 0x04005C73 RID: 23667
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool drawingScreenshotGuide;
 }

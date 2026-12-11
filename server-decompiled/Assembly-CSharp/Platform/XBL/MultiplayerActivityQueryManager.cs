@@ -6,16 +6,16 @@ using Unity.XGamingRuntime.Interop;
 
 namespace Platform.XBL
 {
-	// Token: 0x02001C5A RID: 7258
+	// Token: 0x02001C6C RID: 7276
 	public class MultiplayerActivityQueryManager
 	{
-		// Token: 0x0600D74C RID: 55116 RVA: 0x004D41D1 File Offset: 0x004D23D1
+		// Token: 0x0600D7C3 RID: 55235 RVA: 0x004D7871 File Offset: 0x004D5A71
 		public MultiplayerActivityQueryManager(Unity.XGamingRuntime.XblContextHandle xblContextHandle)
 		{
 			this.xblContextHandle = xblContextHandle;
 		}
 
-		// Token: 0x0600D74D RID: 55117 RVA: 0x004D420C File Offset: 0x004D240C
+		// Token: 0x0600D7C4 RID: 55236 RVA: 0x004D78AC File Offset: 0x004D5AAC
 		public void GetActivityAsync(ulong[] xuids, MultiplayerActivityQueryManager.OnGetActivityComplete callback)
 		{
 			int num = (xuids.Length + 30 - 1) / 30;
@@ -44,7 +44,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D74E RID: 55118 RVA: 0x004D42D0 File Offset: 0x004D24D0
+		// Token: 0x0600D7C5 RID: 55237 RVA: 0x004D7970 File Offset: 0x004D5B70
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void StartBatch(MultiplayerActivityQueryManager.Request request, ulong[] xuids)
 		{
@@ -73,7 +73,7 @@ namespace Platform.XBL
 			});
 		}
 
-		// Token: 0x0600D74F RID: 55119 RVA: 0x004D4318 File Offset: 0x004D2518
+		// Token: 0x0600D7C6 RID: 55238 RVA: 0x004D79B8 File Offset: 0x004D5BB8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void CompleteBatch(MultiplayerActivityQueryManager.Request request, XblMultiplayerActivityInfo[] batchResults)
 		{
@@ -97,7 +97,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D750 RID: 55120 RVA: 0x004D43C8 File Offset: 0x004D25C8
+		// Token: 0x0600D7C7 RID: 55239 RVA: 0x004D7A68 File Offset: 0x004D5C68
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void RetryBatchesTask(ThreadManager.TaskInfo taskInfo)
 		{
@@ -124,7 +124,7 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D751 RID: 55121 RVA: 0x004D4460 File Offset: 0x004D2660
+		// Token: 0x0600D7C8 RID: 55240 RVA: 0x004D7B00 File Offset: 0x004D5D00
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void RetryExitHandler(ThreadManager.TaskInfo _ti, Exception _e)
 		{
@@ -135,51 +135,51 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0400A395 RID: 41877
+		// Token: 0x0400A404 RID: 41988
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int batchMax = 30;
 
-		// Token: 0x0400A396 RID: 41878
+		// Token: 0x0400A405 RID: 41989
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int backoffSeconds = 20;
 
-		// Token: 0x0400A397 RID: 41879
+		// Token: 0x0400A406 RID: 41990
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int burstLimit = 20;
 
-		// Token: 0x0400A398 RID: 41880
+		// Token: 0x0400A407 RID: 41991
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static int nextRequestId;
 
-		// Token: 0x0400A399 RID: 41881
+		// Token: 0x0400A408 RID: 41992
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Unity.XGamingRuntime.XblContextHandle xblContextHandle;
 
-		// Token: 0x0400A39A RID: 41882
+		// Token: 0x0400A409 RID: 41993
 		[PublicizedFrom(EAccessModifier.Private)]
 		public object pendingLock = new object();
 
-		// Token: 0x0400A39B RID: 41883
+		// Token: 0x0400A40A RID: 41994
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Dictionary<int, MultiplayerActivityQueryManager.Request> pendingRequests = new Dictionary<int, MultiplayerActivityQueryManager.Request>();
 
-		// Token: 0x0400A39C RID: 41884
+		// Token: 0x0400A40B RID: 41995
 		[PublicizedFrom(EAccessModifier.Private)]
 		public object retryLock = new object();
 
-		// Token: 0x0400A39D RID: 41885
+		// Token: 0x0400A40C RID: 41996
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Queue<MultiplayerActivityQueryManager.RequestBatch> retryQueue = new Queue<MultiplayerActivityQueryManager.RequestBatch>();
 
-		// Token: 0x0400A39E RID: 41886
+		// Token: 0x0400A40D RID: 41997
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ThreadManager.TaskInfo retryTask;
 
-		// Token: 0x02001C5B RID: 7259
+		// Token: 0x02001C6D RID: 7277
 		[PublicizedFrom(EAccessModifier.Private)]
 		public class Request
 		{
-			// Token: 0x0600D752 RID: 55122 RVA: 0x004D44A4 File Offset: 0x004D26A4
+			// Token: 0x0600D7C9 RID: 55241 RVA: 0x004D7B44 File Offset: 0x004D5D44
 			public Request(ulong[] xuids, int batchCount, MultiplayerActivityQueryManager.OnGetActivityComplete callback)
 			{
 				this.id = Interlocked.Increment(ref MultiplayerActivityQueryManager.nextRequestId);
@@ -188,42 +188,42 @@ namespace Platform.XBL
 				this.callback = callback;
 			}
 
-			// Token: 0x0400A39F RID: 41887
+			// Token: 0x0400A40E RID: 41998
 			public int id;
 
-			// Token: 0x0400A3A0 RID: 41888
+			// Token: 0x0400A40F RID: 41999
 			public ulong[] xuids;
 
-			// Token: 0x0400A3A1 RID: 41889
+			// Token: 0x0400A410 RID: 42000
 			public MultiplayerActivityQueryManager.OnGetActivityComplete callback;
 
-			// Token: 0x0400A3A2 RID: 41890
+			// Token: 0x0400A411 RID: 42001
 			public List<XblMultiplayerActivityInfo> results = new List<XblMultiplayerActivityInfo>();
 
-			// Token: 0x0400A3A3 RID: 41891
+			// Token: 0x0400A412 RID: 42002
 			public int batchesPending;
 		}
 
-		// Token: 0x02001C5C RID: 7260
+		// Token: 0x02001C6E RID: 7278
 		[PublicizedFrom(EAccessModifier.Private)]
 		public struct RequestBatch
 		{
-			// Token: 0x0600D753 RID: 55123 RVA: 0x004D44DC File Offset: 0x004D26DC
+			// Token: 0x0600D7CA RID: 55242 RVA: 0x004D7B7C File Offset: 0x004D5D7C
 			public RequestBatch(ulong[] xuidBatch, MultiplayerActivityQueryManager.Request request)
 			{
 				this.xuids = xuidBatch;
 				this.request = request;
 			}
 
-			// Token: 0x0400A3A4 RID: 41892
+			// Token: 0x0400A413 RID: 42003
 			public ulong[] xuids;
 
-			// Token: 0x0400A3A5 RID: 41893
+			// Token: 0x0400A414 RID: 42004
 			public MultiplayerActivityQueryManager.Request request;
 		}
 
-		// Token: 0x02001C5D RID: 7261
-		// (Invoke) Token: 0x0600D755 RID: 55125
+		// Token: 0x02001C6F RID: 7279
+		// (Invoke) Token: 0x0600D7CC RID: 55244
 		public delegate void OnGetActivityComplete(ulong[] requestedXuids, List<XblMultiplayerActivityInfo> results);
 	}
 }

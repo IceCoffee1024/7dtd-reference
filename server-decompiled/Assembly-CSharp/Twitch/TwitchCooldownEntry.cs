@@ -2,19 +2,19 @@
 
 namespace Twitch
 {
-	// Token: 0x02001887 RID: 6279
+	// Token: 0x02001897 RID: 6295
 	public class TwitchCooldownEntry
 	{
-		// Token: 0x04009122 RID: 37154
+		// Token: 0x04009186 RID: 37254
 		public int StartGameStage;
 
-		// Token: 0x04009123 RID: 37155
+		// Token: 0x04009187 RID: 37255
 		public int EndGameStage;
 
-		// Token: 0x04009124 RID: 37156
+		// Token: 0x04009188 RID: 37256
 		public int CooldownMax;
 
-		// Token: 0x04009125 RID: 37157
+		// Token: 0x04009189 RID: 37257
 		public int CooldownTime = 180;
 	}
 }

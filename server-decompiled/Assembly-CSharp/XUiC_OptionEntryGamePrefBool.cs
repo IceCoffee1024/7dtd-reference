@@ -1,13 +1,13 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000DB2 RID: 3506
+// Token: 0x02000DB3 RID: 3507
 [Preserve]
 public class XUiC_OptionEntryGamePrefBool : XUiC_OptionEntryGamePrefAbs
 {
-	// Token: 0x17000B74 RID: 2932
-	// (get) Token: 0x060069F2 RID: 27122 RVA: 0x0029DE30 File Offset: 0x0029C030
-	// (set) Token: 0x060069F3 RID: 27123 RVA: 0x0029DE38 File Offset: 0x0029C038
+	// Token: 0x17000B76 RID: 2934
+	// (get) Token: 0x06006A14 RID: 27156 RVA: 0x0029F2A0 File Offset: 0x0029D4A0
+	// (set) Token: 0x06006A15 RID: 27157 RVA: 0x0029F2A8 File Offset: 0x0029D4A8
 	[XuiXmlAttribute("invert", false)]
 	public bool Invert
 	{
@@ -17,9 +17,9 @@ public class XUiC_OptionEntryGamePrefBool : XUiC_OptionEntryGamePrefAbs
 		set;
 	}
 
-	// Token: 0x17000B75 RID: 2933
-	// (get) Token: 0x060069F4 RID: 27124 RVA: 0x0029DE41 File Offset: 0x0029C041
-	// (set) Token: 0x060069F5 RID: 27125 RVA: 0x0029DE49 File Offset: 0x0029C049
+	// Token: 0x17000B77 RID: 2935
+	// (get) Token: 0x06006A16 RID: 27158 RVA: 0x0029F2B1 File Offset: 0x0029D4B1
+	// (set) Token: 0x06006A17 RID: 27159 RVA: 0x0029F2B9 File Offset: 0x0029D4B9
 	public bool SettingValue
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -28,9 +28,9 @@ public class XUiC_OptionEntryGamePrefBool : XUiC_OptionEntryGamePrefAbs
 		set;
 	}
 
-	// Token: 0x17000B76 RID: 2934
-	// (get) Token: 0x060069F6 RID: 27126 RVA: 0x0029DE52 File Offset: 0x0029C052
-	// (set) Token: 0x060069F7 RID: 27127 RVA: 0x0029DE65 File Offset: 0x0029C065
+	// Token: 0x17000B78 RID: 2936
+	// (get) Token: 0x06006A18 RID: 27160 RVA: 0x0029F2C2 File Offset: 0x0029D4C2
+	// (set) Token: 0x06006A19 RID: 27161 RVA: 0x0029F2D5 File Offset: 0x0029D4D5
 	public bool CurrentValue
 	{
 		get
@@ -45,9 +45,9 @@ public class XUiC_OptionEntryGamePrefBool : XUiC_OptionEntryGamePrefAbs
 		}
 	}
 
-	// Token: 0x17000B77 RID: 2935
-	// (get) Token: 0x060069F8 RID: 27128 RVA: 0x0029DE73 File Offset: 0x0029C073
-	// (set) Token: 0x060069F9 RID: 27129 RVA: 0x0029DE88 File Offset: 0x0029C088
+	// Token: 0x17000B79 RID: 2937
+	// (get) Token: 0x06006A1A RID: 27162 RVA: 0x0029F2E3 File Offset: 0x0029D4E3
+	// (set) Token: 0x06006A1B RID: 27163 RVA: 0x0029F2F8 File Offset: 0x0029D4F8
 	public override object SelectedValue
 	{
 		get
@@ -75,8 +75,8 @@ public class XUiC_OptionEntryGamePrefBool : XUiC_OptionEntryGamePrefAbs
 		}
 	}
 
-	// Token: 0x17000B78 RID: 2936
-	// (get) Token: 0x060069FA RID: 27130 RVA: 0x0029DF08 File Offset: 0x0029C108
+	// Token: 0x17000B7A RID: 2938
+	// (get) Token: 0x06006A1C RID: 27164 RVA: 0x0029F378 File Offset: 0x0029D578
 	public override bool IsChanged
 	{
 		get
@@ -85,8 +85,8 @@ public class XUiC_OptionEntryGamePrefBool : XUiC_OptionEntryGamePrefAbs
 		}
 	}
 
-	// Token: 0x17000B79 RID: 2937
-	// (get) Token: 0x060069FB RID: 27131 RVA: 0x0029DF2F File Offset: 0x0029C12F
+	// Token: 0x17000B7B RID: 2939
+	// (get) Token: 0x06006A1D RID: 27165 RVA: 0x0029F39F File Offset: 0x0029D59F
 	public override bool IsDefault
 	{
 		get
@@ -95,8 +95,8 @@ public class XUiC_OptionEntryGamePrefBool : XUiC_OptionEntryGamePrefAbs
 		}
 	}
 
-	// Token: 0x17000B7A RID: 2938
-	// (get) Token: 0x060069FC RID: 27132 RVA: 0x00047076 File Offset: 0x00045276
+	// Token: 0x17000B7C RID: 2940
+	// (get) Token: 0x06006A1E RID: 27166 RVA: 0x0004700E File Offset: 0x0004520E
 	public override GamePrefs.EnumType expectedPrefType
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -106,28 +106,28 @@ public class XUiC_OptionEntryGamePrefBool : XUiC_OptionEntryGamePrefAbs
 		}
 	}
 
-	// Token: 0x060069FD RID: 27133 RVA: 0x0029DF4E File Offset: 0x0029C14E
+	// Token: 0x06006A1F RID: 27167 RVA: 0x0029F3BE File Offset: 0x0029D5BE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool getPrefDefault()
 	{
 		return (bool)GamePrefs.GetDefault(this.gamePref.Value) ^ this.Invert;
 	}
 
-	// Token: 0x060069FE RID: 27134 RVA: 0x0029DF6C File Offset: 0x0029C16C
+	// Token: 0x06006A20 RID: 27168 RVA: 0x0029F3DC File Offset: 0x0029D5DC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool getPrefValue()
 	{
 		return GamePrefs.GetBool(this.gamePref.Value) ^ this.Invert;
 	}
 
-	// Token: 0x060069FF RID: 27135 RVA: 0x0029DF85 File Offset: 0x0029C185
+	// Token: 0x06006A21 RID: 27169 RVA: 0x0029F3F5 File Offset: 0x0029D5F5
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setPrefValue(bool _value)
 	{
 		GamePrefs.Set(this.gamePref.Value, _value ^ this.Invert);
 	}
 
-	// Token: 0x06006A00 RID: 27136 RVA: 0x0029DFA0 File Offset: 0x0029C1A0
+	// Token: 0x06006A22 RID: 27170 RVA: 0x0029F410 File Offset: 0x0029D610
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void initCurrentValue()
 	{
@@ -139,7 +139,7 @@ public class XUiC_OptionEntryGamePrefBool : XUiC_OptionEntryGamePrefAbs
 		XUiC_OptionEntryAbs.DebugLog(string.Format("GOT CURRENT BOOL FOR {0}: {1}", this.gamePref, this.SettingValue));
 	}
 
-	// Token: 0x06006A01 RID: 27137 RVA: 0x0029DFF8 File Offset: 0x0029C1F8
+	// Token: 0x06006A23 RID: 27171 RVA: 0x0029F468 File Offset: 0x0029D668
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool applyValueOverride(bool _value)
 	{
@@ -151,7 +151,7 @@ public class XUiC_OptionEntryGamePrefBool : XUiC_OptionEntryGamePrefAbs
 		return _value;
 	}
 
-	// Token: 0x06006A02 RID: 27138 RVA: 0x0029E024 File Offset: 0x0029C224
+	// Token: 0x06006A24 RID: 27172 RVA: 0x0029F494 File Offset: 0x0029D694
 	public override void DiscardCurrentChange()
 	{
 		if (this.gamePref == null)
@@ -166,7 +166,7 @@ public class XUiC_OptionEntryGamePrefBool : XUiC_OptionEntryGamePrefAbs
 		XUiC_OptionEntryAbs.DebugLog(string.Format("DISCARDED BOOL FOR {0} TO {1}", this.gamePref, this.SettingValue));
 	}
 
-	// Token: 0x06006A03 RID: 27139 RVA: 0x0029E08A File Offset: 0x0029C28A
+	// Token: 0x06006A25 RID: 27173 RVA: 0x0029F4FA File Offset: 0x0029D6FA
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void applySelectionInternal()
 	{
@@ -175,7 +175,7 @@ public class XUiC_OptionEntryGamePrefBool : XUiC_OptionEntryGamePrefAbs
 		XUiC_OptionEntryAbs.DebugLog(string.Format("SAVED BOOL FOR {0} TO {1}", this.gamePref, this.SettingValue));
 	}
 
-	// Token: 0x06006A04 RID: 27140 RVA: 0x0029E0CC File Offset: 0x0029C2CC
+	// Token: 0x06006A26 RID: 27174 RVA: 0x0029F53C File Offset: 0x0029D73C
 	public override void ResetToDefault()
 	{
 		if (!base.ApplyDefaults || this.gamePref == null)
@@ -191,22 +191,22 @@ public class XUiC_OptionEntryGamePrefBool : XUiC_OptionEntryGamePrefAbs
 		base.invokeValueChanged();
 	}
 
-	// Token: 0x06006A05 RID: 27141 RVA: 0x0029E141 File Offset: 0x0029C341
+	// Token: 0x06006A27 RID: 27175 RVA: 0x0029F5B1 File Offset: 0x0029D7B1
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void immediatelyApplyCurrentSelection()
 	{
 		this.setPrefValue(this.CurrentValue);
 	}
 
-	// Token: 0x04005181 RID: 20865
+	// Token: 0x04005194 RID: 20884
 	[XuiBindComponent(true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxBool combo;
 
-	// Token: 0x04005184 RID: 20868
+	// Token: 0x04005197 RID: 20887
 	public XUiC_OptionEntryGamePrefBool.OverrideSettingValueDelegate OverrideSettingValue;
 
-	// Token: 0x02000DB3 RID: 3507
-	// (Invoke) Token: 0x06006A08 RID: 27144
+	// Token: 0x02000DB4 RID: 3508
+	// (Invoke) Token: 0x06006A2A RID: 27178
 	public delegate bool OverrideSettingValueDelegate(bool _settingValue, out bool _overrideValue);
 }

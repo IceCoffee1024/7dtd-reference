@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02000650 RID: 1616
+// Token: 0x0200064F RID: 1615
 public class Transvoxel
 {
-	// Token: 0x0600349E RID: 13470 RVA: 0x0015710C File Offset: 0x0015530C
+	// Token: 0x060034B5 RID: 13493 RVA: 0x001576BC File Offset: 0x001558BC
 	// Note: this type is marked as 'beforefieldinit'.
 	[PublicizedFrom(EAccessModifier.Private)]
 	static Transvoxel()
@@ -561,43 +561,43 @@ public class Transvoxel
 		Transvoxel.transitionVertexData = new Transvoxel.TransitionVertexData();
 	}
 
-	// Token: 0x04002988 RID: 10632
+	// Token: 0x04002991 RID: 10641
 	public const int kTerrainLogDimension = 4;
 
-	// Token: 0x04002989 RID: 10633
+	// Token: 0x04002992 RID: 10642
 	public const int kTerrainDimension = 16;
 
-	// Token: 0x0400298A RID: 10634
+	// Token: 0x04002993 RID: 10643
 	public const int kMaxTerrainTriangleCount = 8192;
 
-	// Token: 0x0400298B RID: 10635
+	// Token: 0x04002994 RID: 10644
 	public const int kMaxTerrainVertexCount = 8192;
 
-	// Token: 0x0400298C RID: 10636
+	// Token: 0x04002995 RID: 10645
 	public const int kVoxelFractionSize = 8;
 
-	// Token: 0x0400298D RID: 10637
+	// Token: 0x04002996 RID: 10646
 	public const int kVoxelFixedUnit = 256;
 
-	// Token: 0x0400298E RID: 10638
+	// Token: 0x04002997 RID: 10647
 	public const int kMaxTerrainChannelCount = 2;
 
-	// Token: 0x0400298F RID: 10639
+	// Token: 0x04002998 RID: 10648
 	public const int kMaxTerrainMaterialCount = 255;
 
-	// Token: 0x04002990 RID: 10640
+	// Token: 0x04002999 RID: 10649
 	public const int kTerrainMaterialUsageTableSize = 256;
 
-	// Token: 0x04002991 RID: 10641
+	// Token: 0x0400299A RID: 10650
 	public const int kDeadTerrainMaterialIndex = 255;
 
-	// Token: 0x04002992 RID: 10642
+	// Token: 0x0400299B RID: 10651
 	public const float one_over_127 = 0.007874016f;
 
-	// Token: 0x04002993 RID: 10643
+	// Token: 0x0400299C RID: 10652
 	public const float one_over_256 = 0.00390625f;
 
-	// Token: 0x04002994 RID: 10644
+	// Token: 0x0400299D RID: 10653
 	public static readonly byte[] regularCellClass = new byte[]
 	{
 		0, 1, 1, 3, 1, 3, 2, 4, 1, 2,
@@ -628,168 +628,168 @@ public class Transvoxel
 		3, 1, 3, 1, 1, 0
 	};
 
-	// Token: 0x04002995 RID: 10645
+	// Token: 0x0400299E RID: 10654
 	public static readonly Transvoxel.RegularCellData[,] regularCellData;
 
-	// Token: 0x04002996 RID: 10646
+	// Token: 0x0400299F RID: 10655
 	public static readonly Transvoxel.InternalEdgeData[,] regularInternalEdgeData;
 
-	// Token: 0x04002997 RID: 10647
+	// Token: 0x040029A0 RID: 10656
 	public static readonly Transvoxel.RegularVertexData regularVertexData;
 
-	// Token: 0x04002998 RID: 10648
+	// Token: 0x040029A1 RID: 10657
 	public static readonly byte[] transitionCellClass;
 
-	// Token: 0x04002999 RID: 10649
+	// Token: 0x040029A2 RID: 10658
 	public static readonly Transvoxel.TransitionCellData[] transitionCellData;
 
-	// Token: 0x0400299A RID: 10650
+	// Token: 0x040029A3 RID: 10659
 	public static readonly byte[] transitionCornerData;
 
-	// Token: 0x0400299B RID: 10651
+	// Token: 0x040029A4 RID: 10660
 	public static Transvoxel.TransitionVertexData transitionVertexData;
 
-	// Token: 0x02000651 RID: 1617
+	// Token: 0x02000650 RID: 1616
 	public struct BuildVertex
 	{
-		// Token: 0x0400299C RID: 10652
+		// Token: 0x040029A5 RID: 10661
 		public Vector3i position0;
 
-		// Token: 0x0400299D RID: 10653
+		// Token: 0x040029A6 RID: 10662
 		public Vector3 normal;
 
-		// Token: 0x0400299E RID: 10654
+		// Token: 0x040029A7 RID: 10663
 		public Color border;
 
-		// Token: 0x0400299F RID: 10655
+		// Token: 0x040029A8 RID: 10664
 		public Color color;
 
-		// Token: 0x040029A0 RID: 10656
+		// Token: 0x040029A9 RID: 10665
 		public Vector2 uv;
 
-		// Token: 0x040029A1 RID: 10657
+		// Token: 0x040029AA RID: 10666
 		public Vector2 uv2;
 
-		// Token: 0x040029A2 RID: 10658
+		// Token: 0x040029AB RID: 10667
 		public Vector2 uv3;
 
-		// Token: 0x040029A3 RID: 10659
+		// Token: 0x040029AC RID: 10668
 		public Vector2 uv4;
 
-		// Token: 0x040029A4 RID: 10660
+		// Token: 0x040029AD RID: 10669
 		public byte material;
 
-		// Token: 0x040029A5 RID: 10661
+		// Token: 0x040029AE RID: 10670
 		public byte statusFlags;
 
-		// Token: 0x040029A6 RID: 10662
+		// Token: 0x040029AF RID: 10671
 		public int remapIndex;
 
-		// Token: 0x040029A7 RID: 10663
+		// Token: 0x040029B0 RID: 10672
 		public int texture;
 
-		// Token: 0x040029A8 RID: 10664
+		// Token: 0x040029B1 RID: 10673
 		public bool bTopSoil;
 	}
 
-	// Token: 0x02000652 RID: 1618
+	// Token: 0x02000651 RID: 1617
 	public struct BuildTriangle
 	{
-		// Token: 0x040029A9 RID: 10665
+		// Token: 0x040029B2 RID: 10674
 		public int index0;
 
-		// Token: 0x040029AA RID: 10666
+		// Token: 0x040029B3 RID: 10675
 		public int index1;
 
-		// Token: 0x040029AB RID: 10667
+		// Token: 0x040029B4 RID: 10676
 		public int index2;
 
-		// Token: 0x040029AC RID: 10668
+		// Token: 0x040029B5 RID: 10677
 		public bool inclusionFlag;
 
-		// Token: 0x040029AD RID: 10669
+		// Token: 0x040029B6 RID: 10678
 		public int submeshIdx;
 	}
 
-	// Token: 0x02000653 RID: 1619
+	// Token: 0x02000652 RID: 1618
 	public class RegularCellData
 	{
-		// Token: 0x0600349F RID: 13471 RVA: 0x00157FE8 File Offset: 0x001561E8
+		// Token: 0x060034B6 RID: 13494 RVA: 0x00158598 File Offset: 0x00156798
 		public RegularCellData(byte _geometryCounts, byte[] _vertexIndex)
 		{
 			this.geometryCounts = _geometryCounts;
 			this.vertexIndex = _vertexIndex;
 		}
 
-		// Token: 0x060034A0 RID: 13472 RVA: 0x00157FFE File Offset: 0x001561FE
+		// Token: 0x060034B7 RID: 13495 RVA: 0x001585AE File Offset: 0x001567AE
 		public int GetVertexCount()
 		{
 			return this.geometryCounts >> 4;
 		}
 
-		// Token: 0x060034A1 RID: 13473 RVA: 0x00158008 File Offset: 0x00156208
+		// Token: 0x060034B8 RID: 13496 RVA: 0x001585B8 File Offset: 0x001567B8
 		public int GetTriangleCount()
 		{
 			return (int)(this.geometryCounts & 15);
 		}
 
-		// Token: 0x040029AE RID: 10670
+		// Token: 0x040029B7 RID: 10679
 		public byte geometryCounts;
 
-		// Token: 0x040029AF RID: 10671
+		// Token: 0x040029B8 RID: 10680
 		public byte[] vertexIndex;
 	}
 
-	// Token: 0x02000654 RID: 1620
+	// Token: 0x02000653 RID: 1619
 	public class TransitionCellData
 	{
-		// Token: 0x060034A2 RID: 13474 RVA: 0x00158013 File Offset: 0x00156213
+		// Token: 0x060034B9 RID: 13497 RVA: 0x001585C3 File Offset: 0x001567C3
 		public TransitionCellData(int _geometryCounts, byte[] _vertexIndex)
 		{
 			this.geometryCounts = _geometryCounts;
 			this.vertexIndex = _vertexIndex;
 		}
 
-		// Token: 0x060034A3 RID: 13475 RVA: 0x00158029 File Offset: 0x00156229
+		// Token: 0x060034BA RID: 13498 RVA: 0x001585D9 File Offset: 0x001567D9
 		public int GetVertexCount()
 		{
 			return this.geometryCounts >> 4;
 		}
 
-		// Token: 0x060034A4 RID: 13476 RVA: 0x00158033 File Offset: 0x00156233
+		// Token: 0x060034BB RID: 13499 RVA: 0x001585E3 File Offset: 0x001567E3
 		public int GetTriangleCount()
 		{
 			return this.geometryCounts & 15;
 		}
 
-		// Token: 0x040029B0 RID: 10672
+		// Token: 0x040029B9 RID: 10681
 		public int geometryCounts;
 
-		// Token: 0x040029B1 RID: 10673
+		// Token: 0x040029BA RID: 10682
 		public byte[] vertexIndex;
 	}
 
-	// Token: 0x02000655 RID: 1621
+	// Token: 0x02000654 RID: 1620
 	public class InternalEdgeData
 	{
-		// Token: 0x060034A5 RID: 13477 RVA: 0x0015803E File Offset: 0x0015623E
+		// Token: 0x060034BC RID: 13500 RVA: 0x001585EE File Offset: 0x001567EE
 		public InternalEdgeData(byte _edgeCount, byte[,] _vertexIndex)
 		{
 			this.edgeCount = _edgeCount;
 			this.vertexIndex = _vertexIndex;
 		}
 
-		// Token: 0x040029B2 RID: 10674
+		// Token: 0x040029BB RID: 10683
 		public byte edgeCount;
 
-		// Token: 0x040029B3 RID: 10675
+		// Token: 0x040029BC RID: 10684
 		public byte[,] vertexIndex;
 	}
 
-	// Token: 0x02000656 RID: 1622
+	// Token: 0x02000655 RID: 1621
 	public class RegularVertexData
 	{
-		// Token: 0x1700056D RID: 1389
+		// Token: 0x1700056C RID: 1388
 		public Transvoxel.RegularVertexData.Row this[int _index]
 		{
 			get
@@ -798,7 +798,7 @@ public class Transvoxel
 			}
 		}
 
-		// Token: 0x060034A7 RID: 13479 RVA: 0x00158060 File Offset: 0x00156260
+		// Token: 0x060034BE RID: 13502 RVA: 0x00158610 File Offset: 0x00156810
 		public RegularVertexData()
 		{
 			this.rows = new Transvoxel.RegularVertexData.Row[]
@@ -1070,28 +1070,28 @@ public class Transvoxel
 			};
 		}
 
-		// Token: 0x040029B4 RID: 10676
+		// Token: 0x040029BD RID: 10685
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Transvoxel.RegularVertexData.Row[] rows;
 
-		// Token: 0x02000657 RID: 1623
+		// Token: 0x02000656 RID: 1622
 		public class Row
 		{
-			// Token: 0x060034A8 RID: 13480 RVA: 0x00159BF6 File Offset: 0x00157DF6
+			// Token: 0x060034BF RID: 13503 RVA: 0x0015A1A6 File Offset: 0x001583A6
 			public Row(ushort[] _data)
 			{
 				this.data = _data;
 			}
 
-			// Token: 0x040029B5 RID: 10677
+			// Token: 0x040029BE RID: 10686
 			public ushort[] data;
 		}
 	}
 
-	// Token: 0x02000658 RID: 1624
+	// Token: 0x02000657 RID: 1623
 	public class TransitionVertexData
 	{
-		// Token: 0x1700056E RID: 1390
+		// Token: 0x1700056D RID: 1389
 		public Transvoxel.TransitionVertexData.Row this[int _index]
 		{
 			get
@@ -1100,7 +1100,7 @@ public class Transvoxel
 			}
 		}
 
-		// Token: 0x060034AA RID: 13482 RVA: 0x00159C10 File Offset: 0x00157E10
+		// Token: 0x060034C1 RID: 13505 RVA: 0x0015A1C0 File Offset: 0x001583C0
 		public TransitionVertexData()
 		{
 			this.rows = new Transvoxel.TransitionVertexData.Row[]
@@ -1836,14 +1836,14 @@ public class Transvoxel
 			};
 		}
 
-		// Token: 0x040029B6 RID: 10678
+		// Token: 0x040029BF RID: 10687
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Transvoxel.TransitionVertexData.Row[] rows;
 
-		// Token: 0x02000659 RID: 1625
+		// Token: 0x02000658 RID: 1624
 		public class Row
 		{
-			// Token: 0x1700056F RID: 1391
+			// Token: 0x1700056E RID: 1390
 			public ushort this[int _index]
 			{
 				get
@@ -1852,13 +1852,13 @@ public class Transvoxel
 				}
 			}
 
-			// Token: 0x060034AC RID: 13484 RVA: 0x0015D574 File Offset: 0x0015B774
+			// Token: 0x060034C3 RID: 13507 RVA: 0x0015DB24 File Offset: 0x0015BD24
 			public Row(ushort[] _data)
 			{
 				this.data = _data;
 			}
 
-			// Token: 0x040029B7 RID: 10679
+			// Token: 0x040029C0 RID: 10688
 			[PublicizedFrom(EAccessModifier.Private)]
 			public ushort[] data;
 		}

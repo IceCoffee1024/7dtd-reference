@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02000A77 RID: 2679
+// Token: 0x02000A79 RID: 2681
 public class SelectionBox : MonoBehaviour
 {
 	// Token: 0x170008C8 RID: 2248
-	// (get) Token: 0x06005052 RID: 20562 RVA: 0x001EB09C File Offset: 0x001E929C
+	// (get) Token: 0x06005075 RID: 20597 RVA: 0x001EBBA4 File Offset: 0x001E9DA4
 	public SelectionCategory Category
 	{
 		get
@@ -16,8 +16,8 @@ public class SelectionBox : MonoBehaviour
 	}
 
 	// Token: 0x170008C9 RID: 2249
-	// (get) Token: 0x06005053 RID: 20563 RVA: 0x001EB0A4 File Offset: 0x001E92A4
-	// (set) Token: 0x06005054 RID: 20564 RVA: 0x001EB0AC File Offset: 0x001E92AC
+	// (get) Token: 0x06005076 RID: 20598 RVA: 0x001EBBAC File Offset: 0x001E9DAC
+	// (set) Token: 0x06005077 RID: 20599 RVA: 0x001EBBB4 File Offset: 0x001E9DB4
 	public new string name
 	{
 		get
@@ -36,8 +36,8 @@ public class SelectionBox : MonoBehaviour
 	}
 
 	// Token: 0x170008CA RID: 2250
-	// (get) Token: 0x06005055 RID: 20565 RVA: 0x001EB0CB File Offset: 0x001E92CB
-	// (set) Token: 0x06005056 RID: 20566 RVA: 0x001EB0D3 File Offset: 0x001E92D3
+	// (get) Token: 0x06005078 RID: 20600 RVA: 0x001EBBD3 File Offset: 0x001E9DD3
+	// (set) Token: 0x06005079 RID: 20601 RVA: 0x001EBBDB File Offset: 0x001E9DDB
 	public object UserData
 	{
 		get
@@ -57,7 +57,7 @@ public class SelectionBox : MonoBehaviour
 	}
 
 	// Token: 0x170008CB RID: 2251
-	// (get) Token: 0x06005057 RID: 20567 RVA: 0x001EB0F2 File Offset: 0x001E92F2
+	// (get) Token: 0x0600507A RID: 20602 RVA: 0x001EBBFA File Offset: 0x001E9DFA
 	public Vector3i Size
 	{
 		get
@@ -67,8 +67,8 @@ public class SelectionBox : MonoBehaviour
 	}
 
 	// Token: 0x170008CC RID: 2252
-	// (get) Token: 0x06005058 RID: 20568 RVA: 0x001EB0FA File Offset: 0x001E92FA
-	// (set) Token: 0x06005059 RID: 20569 RVA: 0x001EB102 File Offset: 0x001E9302
+	// (get) Token: 0x0600507B RID: 20603 RVA: 0x001EBC02 File Offset: 0x001E9E02
+	// (set) Token: 0x0600507C RID: 20604 RVA: 0x001EBC0A File Offset: 0x001E9E0A
 	public Vector3i Position
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
@@ -76,8 +76,8 @@ public class SelectionBox : MonoBehaviour
 	}
 
 	// Token: 0x170008CD RID: 2253
-	// (get) Token: 0x0600505A RID: 20570 RVA: 0x001EB10B File Offset: 0x001E930B
-	// (set) Token: 0x0600505B RID: 20571 RVA: 0x001EB113 File Offset: 0x001E9313
+	// (get) Token: 0x0600507D RID: 20605 RVA: 0x001EBC13 File Offset: 0x001E9E13
+	// (set) Token: 0x0600507E RID: 20606 RVA: 0x001EBC1B File Offset: 0x001E9E1B
 	public float FacingDirection
 	{
 		get
@@ -95,7 +95,7 @@ public class SelectionBox : MonoBehaviour
 	}
 
 	// Token: 0x170008CE RID: 2254
-	// (get) Token: 0x0600505C RID: 20572 RVA: 0x001EB12B File Offset: 0x001E932B
+	// (get) Token: 0x0600507F RID: 20607 RVA: 0x001EBC33 File Offset: 0x001E9E33
 	public bool IsActive
 	{
 		get
@@ -104,7 +104,7 @@ public class SelectionBox : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600505D RID: 20573 RVA: 0x001EB140 File Offset: 0x001E9340
+	// Token: 0x06005080 RID: 20608 RVA: 0x001EBC48 File Offset: 0x001E9E48
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Awake()
 	{
@@ -127,14 +127,14 @@ public class SelectionBox : MonoBehaviour
 		this.ResetAllFacesColor();
 	}
 
-	// Token: 0x0600505E RID: 20574 RVA: 0x001EB216 File Offset: 0x001E9416
+	// Token: 0x06005081 RID: 20609 RVA: 0x001EBD1E File Offset: 0x001E9F1E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
 		Camera.onPostRender = (Camera.CameraCallback)Delegate.Combine(Camera.onPostRender, new Camera.CameraCallback(this.camPostRender));
 	}
 
-	// Token: 0x0600505F RID: 20575 RVA: 0x001EB238 File Offset: 0x001E9438
+	// Token: 0x06005082 RID: 20610 RVA: 0x001EBD40 File Offset: 0x001E9F40
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDestroy()
 	{
@@ -147,13 +147,13 @@ public class SelectionBox : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06005060 RID: 20576 RVA: 0x001EB294 File Offset: 0x001E9494
+	// Token: 0x06005083 RID: 20611 RVA: 0x001EBD9C File Offset: 0x001E9F9C
 	public void SetOwner(SelectionCategory _selectionCategory)
 	{
 		this.ownerCategory = _selectionCategory;
 	}
 
-	// Token: 0x06005061 RID: 20577 RVA: 0x001EB2A0 File Offset: 0x001E94A0
+	// Token: 0x06005084 RID: 20612 RVA: 0x001EBDA8 File Offset: 0x001E9FA8
 	public void SetAllFacesColor(Color _c, bool useAlphaMultiplier = true)
 	{
 		if (useAlphaMultiplier)
@@ -171,20 +171,20 @@ public class SelectionBox : MonoBehaviour
 		this.curColor = _c;
 	}
 
-	// Token: 0x06005062 RID: 20578 RVA: 0x001EB300 File Offset: 0x001E9500
+	// Token: 0x06005085 RID: 20613 RVA: 0x001EBE08 File Offset: 0x001EA008
 	public void ResetAllFacesColor()
 	{
 		this.SetAllFacesColor(this.curColor, false);
 	}
 
-	// Token: 0x06005063 RID: 20579 RVA: 0x001EB30F File Offset: 0x001E950F
+	// Token: 0x06005086 RID: 20614 RVA: 0x001EBE17 File Offset: 0x001EA017
 	public void SetFaceColor(BlockFace _face, Color _c)
 	{
 		this.m_MeshRenderer.materials[(int)_face].color = _c;
 		this.faceColorsSet[(int)_face] = true;
 	}
 
-	// Token: 0x06005064 RID: 20580 RVA: 0x001EB330 File Offset: 0x001E9530
+	// Token: 0x06005087 RID: 20615 RVA: 0x001EBE38 File Offset: 0x001EA038
 	public void SetCaption(string _text)
 	{
 		if (this.captionMesh == null)
@@ -205,7 +205,7 @@ public class SelectionBox : MonoBehaviour
 		this.captionMesh.text = _text;
 	}
 
-	// Token: 0x06005065 RID: 20581 RVA: 0x001EB42D File Offset: 0x001E962D
+	// Token: 0x06005088 RID: 20616 RVA: 0x001EBF35 File Offset: 0x001EA135
 	public void SetCaptionVisibility(bool _visible)
 	{
 		if (this.captionMesh == null)
@@ -215,7 +215,7 @@ public class SelectionBox : MonoBehaviour
 		this.captionMesh.gameObject.SetActive(_visible);
 	}
 
-	// Token: 0x06005066 RID: 20582 RVA: 0x001EB450 File Offset: 0x001E9650
+	// Token: 0x06005089 RID: 20617 RVA: 0x001EBF58 File Offset: 0x001EA158
 	public void SetPositionAndSize(Vector3i _pos, Vector3i _size)
 	{
 		base.transform.localPosition = _pos + new Vector3((float)_size.x * 0.5f, -0.1f, (float)_size.z * 0.5f) - Origin.position;
@@ -239,7 +239,7 @@ public class SelectionBox : MonoBehaviour
 		this.size = _size;
 	}
 
-	// Token: 0x06005067 RID: 20583 RVA: 0x001EB575 File Offset: 0x001E9775
+	// Token: 0x0600508A RID: 20618 RVA: 0x001EC07D File Offset: 0x001EA27D
 	public void SetVisible(bool _visible)
 	{
 		if (base.gameObject.activeSelf == _visible)
@@ -254,25 +254,25 @@ public class SelectionBox : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06005068 RID: 20584 RVA: 0x001EB5A2 File Offset: 0x001E97A2
+	// Token: 0x0600508B RID: 20619 RVA: 0x001EC0AA File Offset: 0x001EA2AA
 	public Vector3i GetScale()
 	{
 		return new Vector3i(this.bounds.size);
 	}
 
-	// Token: 0x06005069 RID: 20585 RVA: 0x001EB5B4 File Offset: 0x001E97B4
+	// Token: 0x0600508C RID: 20620 RVA: 0x001EC0BC File Offset: 0x001EA2BC
 	public Transform GetBoxTransform()
 	{
 		return base.transform.Find("Box");
 	}
 
-	// Token: 0x0600506A RID: 20586 RVA: 0x001EB5C6 File Offset: 0x001E97C6
+	// Token: 0x0600508D RID: 20621 RVA: 0x001EC0CE File Offset: 0x001EA2CE
 	public void SetFrameActive(bool _active)
 	{
 		this.SetFrameColor(_active ? SelectionBox.activeFrameColor : SelectionBox.inActiveFrameColor);
 	}
 
-	// Token: 0x0600506B RID: 20587 RVA: 0x001EB5DD File Offset: 0x001E97DD
+	// Token: 0x0600508E RID: 20622 RVA: 0x001EC0E5 File Offset: 0x001EA2E5
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetFrameColor(Color _color)
 	{
@@ -283,7 +283,7 @@ public class SelectionBox : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600506C RID: 20588 RVA: 0x001EB610 File Offset: 0x001E9810
+	// Token: 0x0600508F RID: 20623 RVA: 0x001EC118 File Offset: 0x001EA318
 	public void ShowThroughWalls(bool _bShow)
 	{
 		if (this.curShowingThroughWalls == _bShow)
@@ -303,20 +303,20 @@ public class SelectionBox : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600506D RID: 20589 RVA: 0x001EB687 File Offset: 0x001E9887
+	// Token: 0x06005090 RID: 20624 RVA: 0x001EC18F File Offset: 0x001EA38F
 	public void EnableCollider(string _tag, int _layer)
 	{
 		this.collLayer = _layer;
 		this.collTag = _tag;
 	}
 
-	// Token: 0x0600506E RID: 20590 RVA: 0x001EB697 File Offset: 0x001E9897
+	// Token: 0x06005091 RID: 20625 RVA: 0x001EC19F File Offset: 0x001EA39F
 	public void HighlightAxis(Vector3i _hightlightedAxis)
 	{
 		this.hightlightedAxis = _hightlightedAxis;
 	}
 
-	// Token: 0x0600506F RID: 20591 RVA: 0x001EB6A0 File Offset: 0x001E98A0
+	// Token: 0x06005092 RID: 20626 RVA: 0x001EC1A8 File Offset: 0x001EA3A8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Update()
 	{
@@ -326,7 +326,7 @@ public class SelectionBox : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06005070 RID: 20592 RVA: 0x001EB6BC File Offset: 0x001E98BC
+	// Token: 0x06005093 RID: 20627 RVA: 0x001EC1C4 File Offset: 0x001EA3C4
 	public void SetSizeVisibility(bool _visible)
 	{
 		if (_visible && this.sizeMeshes == null)
@@ -363,7 +363,7 @@ public class SelectionBox : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06005071 RID: 20593 RVA: 0x001EB808 File Offset: 0x001E9A08
+	// Token: 0x06005094 RID: 20628 RVA: 0x001EC310 File Offset: 0x001EA510
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateSizeMeshes(Vector3i _newSize)
 	{
@@ -387,7 +387,7 @@ public class SelectionBox : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06005072 RID: 20594 RVA: 0x001EB8E0 File Offset: 0x001E9AE0
+	// Token: 0x06005095 RID: 20629 RVA: 0x001EC3E8 File Offset: 0x001EA5E8
 	public bool WorldPosWithinBox(Vector3i _pos)
 	{
 		Vector3i position = this.Position;
@@ -395,7 +395,7 @@ public class SelectionBox : MonoBehaviour
 		return _pos.x >= position.x && _pos.x < vector3i.x && _pos.y >= position.y && _pos.y < vector3i.y && _pos.z >= position.z && _pos.z < vector3i.z;
 	}
 
-	// Token: 0x06005073 RID: 20595 RVA: 0x001EB958 File Offset: 0x001E9B58
+	// Token: 0x06005096 RID: 20630 RVA: 0x001EC460 File Offset: 0x001EA660
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void camPostRender(Camera _cam)
 	{
@@ -529,7 +529,7 @@ public class SelectionBox : MonoBehaviour
 		GUIUtils.DrawRectWide(this.Axises[5], (this.Axises[5] - this.AxisOrigin).normalized, Vector3.up, num3 * 0.125f, (this.hightlightedAxis.z < 0) ? Color.yellow : color7);
 	}
 
-	// Token: 0x06005074 RID: 20596 RVA: 0x001EC738 File Offset: 0x001EA938
+	// Token: 0x06005097 RID: 20631 RVA: 0x001ED240 File Offset: 0x001EB440
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BuildFrame()
 	{
@@ -691,7 +691,7 @@ public class SelectionBox : MonoBehaviour
 		this.SetFrameColor(this.curFrameColor);
 	}
 
-	// Token: 0x06005075 RID: 20597 RVA: 0x001EDE20 File Offset: 0x001EC020
+	// Token: 0x06005098 RID: 20632 RVA: 0x001EE928 File Offset: 0x001ECB28
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void addQuad(Vector3 _v1, Vector2 _uv1, Vector3 _v2, Vector2 _uv2, Vector3 _v3, Vector2 _uv3, Vector3 _v4, Vector2 _uv4, BlockFace _face)
 	{
@@ -712,7 +712,7 @@ public class SelectionBox : MonoBehaviour
 		this.currentChunkMeshIndex += 4;
 	}
 
-	// Token: 0x06005076 RID: 20598 RVA: 0x001EDF20 File Offset: 0x001EC120
+	// Token: 0x06005099 RID: 20633 RVA: 0x001EEA28 File Offset: 0x001ECC28
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void addTriangle(Vector3 _v1, Vector2 _uv1, Vector3 _v2, Vector2 _uv2, Vector3 _v3, Vector2 _uv3, BlockFace _face)
 	{
@@ -728,7 +728,7 @@ public class SelectionBox : MonoBehaviour
 		this.currentChunkMeshIndex += 3;
 	}
 
-	// Token: 0x06005077 RID: 20599 RVA: 0x001EDFC8 File Offset: 0x001EC1C8
+	// Token: 0x0600509A RID: 20634 RVA: 0x001EEAD0 File Offset: 0x001ECCD0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool createMesh()
 	{
@@ -804,7 +804,7 @@ public class SelectionBox : MonoBehaviour
 		return true;
 	}
 
-	// Token: 0x06005078 RID: 20600 RVA: 0x001EE7F8 File Offset: 0x001EC9F8
+	// Token: 0x0600509B RID: 20635 RVA: 0x001EF300 File Offset: 0x001ED500
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Mesh copyMeshAndAddBackFaces(Mesh _mesh)
 	{
@@ -831,173 +831,173 @@ public class SelectionBox : MonoBehaviour
 		};
 	}
 
-	// Token: 0x04003DFF RID: 15871
+	// Token: 0x04003E13 RID: 15891
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float boundsPadding = 0.16f;
 
-	// Token: 0x04003E00 RID: 15872
+	// Token: 0x04003E14 RID: 15892
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const int maxFacingDirectionDistance = 62500;
 
-	// Token: 0x04003E01 RID: 15873
+	// Token: 0x04003E15 RID: 15893
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static readonly int zTestShaderProperty = Shader.PropertyToID("_ZTest");
 
-	// Token: 0x04003E02 RID: 15874
+	// Token: 0x04003E16 RID: 15894
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static readonly int colorShaderProperty = Shader.PropertyToID("_Color");
 
-	// Token: 0x04003E03 RID: 15875
+	// Token: 0x04003E17 RID: 15895
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public SelectionCategory ownerCategory;
 
-	// Token: 0x04003E04 RID: 15876
+	// Token: 0x04003E18 RID: 15896
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public string boxName;
 
-	// Token: 0x04003E05 RID: 15877
+	// Token: 0x04003E19 RID: 15897
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public object userData;
 
-	// Token: 0x04003E06 RID: 15878
+	// Token: 0x04003E1A RID: 15898
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public GameObject frame;
 
-	// Token: 0x04003E07 RID: 15879
+	// Token: 0x04003E1B RID: 15899
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public TextMesh captionMesh;
 
-	// Token: 0x04003E08 RID: 15880
+	// Token: 0x04003E1C RID: 15900
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public TextMesh[] sizeMeshes;
 
-	// Token: 0x04003E09 RID: 15881
+	// Token: 0x04003E1D RID: 15901
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3i size = Vector3i.zero;
 
-	// Token: 0x04003E0B RID: 15883
+	// Token: 0x04003E1F RID: 15903
 	public Bounds bounds = BoundsUtils.BoundsForMinMax(Vector3.zero, Vector3.one);
 
-	// Token: 0x04003E0C RID: 15884
+	// Token: 0x04003E20 RID: 15904
 	public RenderCubeType focusType = RenderCubeType.FullBlockBothSides;
 
-	// Token: 0x04003E0D RID: 15885
+	// Token: 0x04003E21 RID: 15905
 	public bool bAlwaysDrawDirection;
 
-	// Token: 0x04003E0E RID: 15886
-	public bool bDrawDirection;
-
-	// Token: 0x04003E0F RID: 15887
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float facingDirection;
-
-	// Token: 0x04003E10 RID: 15888
-	public Vector3 AxisOrigin;
-
-	// Token: 0x04003E11 RID: 15889
-	public readonly List<Vector3> Axises = new List<Vector3>();
-
-	// Token: 0x04003E12 RID: 15890
-	public readonly List<Vector3i> AxisesI = new List<Vector3i>();
-
-	// Token: 0x04003E13 RID: 15891
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Vector3i hightlightedAxis = Vector3i.zero;
-
-	// Token: 0x04003E14 RID: 15892
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public MeshFilter m_MeshFilter;
-
-	// Token: 0x04003E15 RID: 15893
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public MeshRenderer m_MeshRenderer;
-
-	// Token: 0x04003E16 RID: 15894
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public readonly List<int>[] subMeshTriangles = new List<int>[6];
-
-	// Token: 0x04003E17 RID: 15895
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public readonly List<Vector2> m_Uvs = new List<Vector2>();
-
-	// Token: 0x04003E18 RID: 15896
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public readonly List<Vector3> m_Vertices = new List<Vector3>();
-
-	// Token: 0x04003E19 RID: 15897
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public readonly Material[] materialsArr = new Material[6];
-
-	// Token: 0x04003E1A RID: 15898
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public int collLayer;
-
-	// Token: 0x04003E1B RID: 15899
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public string collTag;
-
-	// Token: 0x04003E1C RID: 15900
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public int currentChunkMeshIndex;
-
-	// Token: 0x04003E1D RID: 15901
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public bool bCreated;
-
-	// Token: 0x04003E1E RID: 15902
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public readonly bool[] faceColorsSet = new bool[6];
-
-	// Token: 0x04003E1F RID: 15903
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Color curColor;
-
-	// Token: 0x04003E20 RID: 15904
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Color curFrameColor = SelectionBox.inActiveFrameColor;
-
-	// Token: 0x04003E21 RID: 15905
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public bool curShowingThroughWalls;
-
 	// Token: 0x04003E22 RID: 15906
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static readonly Color inActiveFrameColor = Color.blue;
+	public bool bDrawDirection;
 
 	// Token: 0x04003E23 RID: 15907
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static readonly Color activeFrameColor = Color.green;
+	public float facingDirection;
 
 	// Token: 0x04003E24 RID: 15908
+	public Vector3 AxisOrigin;
+
+	// Token: 0x04003E25 RID: 15909
+	public readonly List<Vector3> Axises = new List<Vector3>();
+
+	// Token: 0x04003E26 RID: 15910
+	public readonly List<Vector3i> AxisesI = new List<Vector3i>();
+
+	// Token: 0x04003E27 RID: 15911
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Vector3i hightlightedAxis = Vector3i.zero;
+
+	// Token: 0x04003E28 RID: 15912
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public MeshFilter m_MeshFilter;
+
+	// Token: 0x04003E29 RID: 15913
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public MeshRenderer m_MeshRenderer;
+
+	// Token: 0x04003E2A RID: 15914
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public readonly List<int>[] subMeshTriangles = new List<int>[6];
+
+	// Token: 0x04003E2B RID: 15915
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public readonly List<Vector2> m_Uvs = new List<Vector2>();
+
+	// Token: 0x04003E2C RID: 15916
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public readonly List<Vector3> m_Vertices = new List<Vector3>();
+
+	// Token: 0x04003E2D RID: 15917
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public readonly Material[] materialsArr = new Material[6];
+
+	// Token: 0x04003E2E RID: 15918
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public int collLayer;
+
+	// Token: 0x04003E2F RID: 15919
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public string collTag;
+
+	// Token: 0x04003E30 RID: 15920
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public int currentChunkMeshIndex;
+
+	// Token: 0x04003E31 RID: 15921
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool bCreated;
+
+	// Token: 0x04003E32 RID: 15922
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public readonly bool[] faceColorsSet = new bool[6];
+
+	// Token: 0x04003E33 RID: 15923
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Color curColor;
+
+	// Token: 0x04003E34 RID: 15924
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Color curFrameColor = SelectionBox.inActiveFrameColor;
+
+	// Token: 0x04003E35 RID: 15925
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool curShowingThroughWalls;
+
+	// Token: 0x04003E36 RID: 15926
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static readonly Color inActiveFrameColor = Color.blue;
+
+	// Token: 0x04003E37 RID: 15927
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static readonly Color activeFrameColor = Color.green;
+
+	// Token: 0x04003E38 RID: 15928
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static readonly SelectionBox.SizeTextMeshDefinition[] SizeTextMeshDefs = new SelectionBox.SizeTextMeshDefinition[]
@@ -1009,11 +1009,11 @@ public class SelectionBox : MonoBehaviour
 		new SelectionBox.SizeTextMeshDefinition("Right", Vector3.right * 0.5f + Vector3.up * 0.5f, new Vector3(0f, -90f, 0f), new char[] { '↗', '↕', '↔' })
 	};
 
-	// Token: 0x02000A78 RID: 2680
+	// Token: 0x02000A7A RID: 2682
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class SizeTextMeshDefinition
 	{
-		// Token: 0x0600507B RID: 20603 RVA: 0x001EEB3E File Offset: 0x001ECD3E
+		// Token: 0x0600509E RID: 20638 RVA: 0x001EF646 File Offset: 0x001ED846
 		public SizeTextMeshDefinition(string _name, Vector3 _position, Vector3 _rotation, char[] _arrows)
 		{
 			this.Name = _name;
@@ -1022,16 +1022,16 @@ public class SelectionBox : MonoBehaviour
 			this.Arrows = _arrows;
 		}
 
-		// Token: 0x04003E25 RID: 15909
+		// Token: 0x04003E39 RID: 15929
 		public readonly string Name;
 
-		// Token: 0x04003E26 RID: 15910
+		// Token: 0x04003E3A RID: 15930
 		public readonly Vector3 Position;
 
-		// Token: 0x04003E27 RID: 15911
+		// Token: 0x04003E3B RID: 15931
 		public readonly Vector3 Rotation;
 
-		// Token: 0x04003E28 RID: 15912
+		// Token: 0x04003E3C RID: 15932
 		public readonly char[] Arrows;
 	}
 }

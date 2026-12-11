@@ -2,10 +2,10 @@
 
 namespace Twitch
 {
-	// Token: 0x0200184D RID: 6221
+	// Token: 0x0200185D RID: 6237
 	public class TwitchActionHistoryEntry
 	{
-		// Token: 0x0600C051 RID: 49233 RVA: 0x0046BACC File Offset: 0x00469CCC
+		// Token: 0x0600C0B7 RID: 49335 RVA: 0x0046EBDC File Offset: 0x0046CDDC
 		public TwitchActionHistoryEntry(string username, string usercolor, TwitchAction action, TwitchVote vote, TwitchEventActionEntry eventEntry)
 		{
 			this.UserName = username;
@@ -26,8 +26,8 @@ namespace Twitch
 			});
 		}
 
-		// Token: 0x170017F7 RID: 6135
-		// (get) Token: 0x0600C052 RID: 49234 RVA: 0x0046BB6C File Offset: 0x00469D6C
+		// Token: 0x1700180D RID: 6157
+		// (get) Token: 0x0600C0B8 RID: 49336 RVA: 0x0046EC7C File Offset: 0x0046CE7C
 		public string Command
 		{
 			get
@@ -48,8 +48,8 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x170017F8 RID: 6136
-		// (get) Token: 0x0600C053 RID: 49235 RVA: 0x0046BBDC File Offset: 0x00469DDC
+		// Token: 0x1700180E RID: 6158
+		// (get) Token: 0x0600C0B9 RID: 49337 RVA: 0x0046ECEC File Offset: 0x0046CEEC
 		public string Title
 		{
 			get
@@ -70,8 +70,8 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x170017F9 RID: 6137
-		// (get) Token: 0x0600C054 RID: 49236 RVA: 0x0046BC30 File Offset: 0x00469E30
+		// Token: 0x1700180F RID: 6159
+		// (get) Token: 0x0600C0BA RID: 49338 RVA: 0x0046ED40 File Offset: 0x0046CF40
 		public string Description
 		{
 			get
@@ -92,8 +92,8 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x170017FA RID: 6138
-		// (get) Token: 0x0600C055 RID: 49237 RVA: 0x0046BC83 File Offset: 0x00469E83
+		// Token: 0x17001810 RID: 6160
+		// (get) Token: 0x0600C0BB RID: 49339 RVA: 0x0046ED93 File Offset: 0x0046CF93
 		public string HistoryType
 		{
 			get
@@ -114,8 +114,8 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x170017FB RID: 6139
-		// (get) Token: 0x0600C056 RID: 49238 RVA: 0x0046BCB4 File Offset: 0x00469EB4
+		// Token: 0x17001811 RID: 6161
+		// (get) Token: 0x0600C0BC RID: 49340 RVA: 0x0046EDC4 File Offset: 0x0046CFC4
 		public bool IsRefunded
 		{
 			get
@@ -124,14 +124,14 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C057 RID: 49239 RVA: 0x0046BCBF File Offset: 0x00469EBF
+		// Token: 0x0600C0BD RID: 49341 RVA: 0x0046EDCF File Offset: 0x0046CFCF
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public bool IsValid()
 		{
 			return this.UserName != null && ((this.Action != null && this.Action.Command != null) || this.Vote != null || this.EventEntry != null);
 		}
 
-		// Token: 0x0600C058 RID: 49240 RVA: 0x0046BCF4 File Offset: 0x00469EF4
+		// Token: 0x0600C0BE RID: 49342 RVA: 0x0046EE04 File Offset: 0x0046D004
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public void Refund()
 		{
@@ -144,7 +144,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C059 RID: 49241 RVA: 0x0046BD4C File Offset: 0x00469F4C
+		// Token: 0x0600C0BF RID: 49343 RVA: 0x0046EE5C File Offset: 0x0046D05C
 		public void Retry()
 		{
 			if (!this.HasRetried)
@@ -163,7 +163,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C05A RID: 49242 RVA: 0x0046BDD8 File Offset: 0x00469FD8
+		// Token: 0x0600C0C0 RID: 49344 RVA: 0x0046EEE8 File Offset: 0x0046D0E8
 		public bool CanRetry()
 		{
 			if (this.HasRetried)
@@ -204,60 +204,60 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C05B RID: 49243 RVA: 0x0046BED2 File Offset: 0x0046A0D2
+		// Token: 0x0600C0C1 RID: 49345 RVA: 0x0046EFE2 File Offset: 0x0046D1E2
 		public bool CanRefund()
 		{
 			return this.PointsSpent > 0 && this.EntryState != TwitchActionHistoryEntry.EntryStates.Refunded && this.EntryState != TwitchActionHistoryEntry.EntryStates.Reimbursed && this.Action != null;
 		}
 
-		// Token: 0x04009002 RID: 36866
+		// Token: 0x04009066 RID: 36966
 		public string UserName;
 
-		// Token: 0x04009003 RID: 36867
+		// Token: 0x04009067 RID: 36967
 		public string UserColor;
 
-		// Token: 0x04009004 RID: 36868
+		// Token: 0x04009068 RID: 36968
 		public string Target;
 
-		// Token: 0x04009005 RID: 36869
+		// Token: 0x04009069 RID: 36969
 		public int UserID;
 
-		// Token: 0x04009006 RID: 36870
+		// Token: 0x0400906A RID: 36970
 		public TwitchAction Action;
 
-		// Token: 0x04009007 RID: 36871
+		// Token: 0x0400906B RID: 36971
 		public TwitchVote Vote;
 
-		// Token: 0x04009008 RID: 36872
+		// Token: 0x0400906C RID: 36972
 		public TwitchActionEntry ActionEntry;
 
-		// Token: 0x04009009 RID: 36873
+		// Token: 0x0400906D RID: 36973
 		public TwitchEventActionEntry EventEntry;
 
-		// Token: 0x0400900A RID: 36874
+		// Token: 0x0400906E RID: 36974
 		public int PointsSpent;
 
-		// Token: 0x0400900B RID: 36875
+		// Token: 0x0400906F RID: 36975
 		public bool HasRetried;
 
-		// Token: 0x0400900C RID: 36876
+		// Token: 0x04009070 RID: 36976
 		public string ActionTime;
 
-		// Token: 0x0400900D RID: 36877
+		// Token: 0x04009071 RID: 36977
 		public TwitchActionHistoryEntry.EntryStates EntryState;
 
-		// Token: 0x0200184E RID: 6222
+		// Token: 0x0200185E RID: 6238
 		public enum EntryStates
 		{
-			// Token: 0x0400900F RID: 36879
+			// Token: 0x04009073 RID: 36979
 			Waiting,
-			// Token: 0x04009010 RID: 36880
+			// Token: 0x04009074 RID: 36980
 			Completed,
-			// Token: 0x04009011 RID: 36881
+			// Token: 0x04009075 RID: 36981
 			Reimbursed,
-			// Token: 0x04009012 RID: 36882
+			// Token: 0x04009076 RID: 36982
 			Despawned,
-			// Token: 0x04009013 RID: 36883
+			// Token: 0x04009077 RID: 36983
 			Refunded
 		}
 	}

@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 
-// Token: 0x02001154 RID: 4436
+// Token: 0x02001157 RID: 4439
 public class XUiM_PlayerBuffs : XUiModel
 {
-	// Token: 0x06008BB6 RID: 35766 RVA: 0x00355270 File Offset: 0x00353470
+	// Token: 0x06008BDF RID: 35807 RVA: 0x00356D24 File Offset: 0x00354F24
 	public static List<string> GetInfoFromBuffNotification(EntityUINotification _notification, BuffValue _overridenBuff, XUi _xui)
 	{
 		List<string> list = new List<string>();
@@ -44,7 +44,7 @@ public class XUiM_PlayerBuffs : XUiModel
 		return list;
 	}
 
-	// Token: 0x06008BB7 RID: 35767 RVA: 0x00355370 File Offset: 0x00353570
+	// Token: 0x06008BE0 RID: 35808 RVA: 0x00356E24 File Offset: 0x00355024
 	public static string GetInfoFromBuff(EntityPlayerLocal _localPlayer, EntityUINotification _notification, BuffValue _overridenBuff)
 	{
 		StringBuilder stringBuilder = new StringBuilder();
@@ -83,7 +83,7 @@ public class XUiM_PlayerBuffs : XUiModel
 		return stringBuilder.ToString().Replace("REPLACE_COLOR", text);
 	}
 
-	// Token: 0x06008BB8 RID: 35768 RVA: 0x003554B0 File Offset: 0x003536B0
+	// Token: 0x06008BE1 RID: 35809 RVA: 0x00356F64 File Offset: 0x00355164
 	public static string GetTimeString(float _currentTime)
 	{
 		int num = (int)Math.Floor((double)(_currentTime / 3600f));
@@ -96,19 +96,19 @@ public class XUiM_PlayerBuffs : XUiModel
 		return string.Format("{0}{1}{2}", (num > 0) ? string.Format("{0}{1} ", num, Localization.Get("timeAbbreviationHours", false, null)) : "", (num2 > 0) ? string.Format("{0}{1} ", num2, Localization.Get("timeAbbreviationMinutes", false, null)) : "", (num3 > 0) ? string.Format("{0}{1} ", num3, Localization.Get("timeAbbreviationSeconds", false, null)) : "");
 	}
 
-	// Token: 0x06008BB9 RID: 35769 RVA: 0x00355592 File Offset: 0x00353792
+	// Token: 0x06008BE2 RID: 35810 RVA: 0x00357046 File Offset: 0x00355246
 	public static string GetBuffTimerDurationString(float _duration)
 	{
 		return XUiM_PlayerBuffs.GetTimeString((float)Mathf.FloorToInt(_duration * 20f));
 	}
 
-	// Token: 0x06008BBA RID: 35770 RVA: 0x003555A6 File Offset: 0x003537A6
+	// Token: 0x06008BE3 RID: 35811 RVA: 0x0035705A File Offset: 0x0035525A
 	public static string GetBuffTimerTimeLeftString(float _duration, float _maxDuration)
 	{
 		return XUiM_PlayerBuffs.GetTimeString((float)((int)((_maxDuration - _duration) * 20f)));
 	}
 
-	// Token: 0x06008BBB RID: 35771 RVA: 0x003555B8 File Offset: 0x003537B8
+	// Token: 0x06008BE4 RID: 35812 RVA: 0x0035706C File Offset: 0x0035526C
 	public static string GetBuffTimeLeftString(BuffValue _buff)
 	{
 		if (_buff.BuffClass == null)
@@ -133,7 +133,7 @@ public class XUiM_PlayerBuffs : XUiModel
 		return string.Format("{0}S", num);
 	}
 
-	// Token: 0x06008BBC RID: 35772 RVA: 0x00355664 File Offset: 0x00353864
+	// Token: 0x06008BE5 RID: 35813 RVA: 0x00357118 File Offset: 0x00355318
 	public static string FormatWorldTimeString(int _duration)
 	{
 		int num = _duration / 24000;
@@ -158,7 +158,7 @@ public class XUiM_PlayerBuffs : XUiModel
 		}
 	}
 
-	// Token: 0x06008BBD RID: 35773 RVA: 0x0035575C File Offset: 0x0035395C
+	// Token: 0x06008BE6 RID: 35814 RVA: 0x00357210 File Offset: 0x00355410
 	public static string GetBuffDisplayInfo(EntityUINotification _notification, BuffValue _overridenBuff = null)
 	{
 		if (_notification.Buff != null)
@@ -227,7 +227,7 @@ public class XUiM_PlayerBuffs : XUiModel
 		return "";
 	}
 
-	// Token: 0x06008BBE RID: 35774 RVA: 0x0035595C File Offset: 0x00353B5C
+	// Token: 0x06008BE7 RID: 35815 RVA: 0x00357410 File Offset: 0x00355610
 	public static string GetCVarValueAsTimeString(float _cvarValue)
 	{
 		if (_cvarValue == 0f)
@@ -277,7 +277,7 @@ public class XUiM_PlayerBuffs : XUiModel
 		}
 	}
 
-	// Token: 0x06008BBF RID: 35775 RVA: 0x00355AA4 File Offset: 0x00353CA4
+	// Token: 0x06008BE8 RID: 35816 RVA: 0x00357558 File Offset: 0x00355758
 	public static string ConvertToTimeString(float _timeSeconds)
 	{
 		if (_timeSeconds == 0f)
@@ -327,22 +327,22 @@ public class XUiM_PlayerBuffs : XUiModel
 		}
 	}
 
-	// Token: 0x06008BC0 RID: 35776 RVA: 0x001295C6 File Offset: 0x001277C6
+	// Token: 0x06008BE9 RID: 35817 RVA: 0x00129A36 File Offset: 0x00127C36
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string StringFormatHandler(string _title, object _value)
 	{
 		return string.Format("{0}: [REPLACE_COLOR]{1}[-]\n", _title, _value);
 	}
 
-	// Token: 0x04006794 RID: 26516
+	// Token: 0x040067AA RID: 26538
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string minuteAbbrev;
 
-	// Token: 0x04006795 RID: 26517
+	// Token: 0x040067AB RID: 26539
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string secondAbbrev;
 
-	// Token: 0x04006796 RID: 26518
+	// Token: 0x040067AC RID: 26540
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string hourAbbrev;
 }

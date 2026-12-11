@@ -3,11 +3,11 @@ using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02001071 RID: 4209
+// Token: 0x02001073 RID: 4211
 [Preserve]
 public class XUiC_SizeBar : XUiController
 {
-	// Token: 0x0600853C RID: 34108 RVA: 0x0032CCF8 File Offset: 0x0032AEF8
+	// Token: 0x06008562 RID: 34146 RVA: 0x0032E620 File Offset: 0x0032C820
 	public override void Init()
 	{
 		base.Init();
@@ -24,20 +24,20 @@ public class XUiC_SizeBar : XUiController
 		this.fullHeight = this.background.Size.y;
 	}
 
-	// Token: 0x0600853D RID: 34109 RVA: 0x0029A895 File Offset: 0x00298A95
+	// Token: 0x06008563 RID: 34147 RVA: 0x0029BD05 File Offset: 0x00299F05
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.IsDirty = true;
 	}
 
-	// Token: 0x0600853E RID: 34110 RVA: 0x002D16E9 File Offset: 0x002CF8E9
+	// Token: 0x06008564 RID: 34148 RVA: 0x002D2D21 File Offset: 0x002D0F21
 	public override void OnClose()
 	{
 		base.OnClose();
 	}
 
-	// Token: 0x0600853F RID: 34111 RVA: 0x0032CE20 File Offset: 0x0032B020
+	// Token: 0x06008565 RID: 34149 RVA: 0x0032E748 File Offset: 0x0032C948
 	public void SetSelectedRegion(XUiC_SizeBar.BarRegionFloat primaryRegion)
 	{
 		if (!this.selectedRegion.Equals(primaryRegion))
@@ -47,7 +47,7 @@ public class XUiC_SizeBar : XUiController
 		}
 	}
 
-	// Token: 0x06008540 RID: 34112 RVA: 0x0032CE3E File Offset: 0x0032B03E
+	// Token: 0x06008566 RID: 34150 RVA: 0x0032E766 File Offset: 0x0032C966
 	public void SetHoveredRegion(XUiC_SizeBar.BarRegionFloat region)
 	{
 		if (!this.hoveredRegion.Equals(region))
@@ -57,7 +57,7 @@ public class XUiC_SizeBar : XUiController
 		}
 	}
 
-	// Token: 0x06008541 RID: 34113 RVA: 0x0032CE5C File Offset: 0x0032B05C
+	// Token: 0x06008567 RID: 34151 RVA: 0x0032E784 File Offset: 0x0032C984
 	public void SetUsed(float used)
 	{
 		if (this.used == used)
@@ -68,7 +68,7 @@ public class XUiC_SizeBar : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06008542 RID: 34114 RVA: 0x0032CE76 File Offset: 0x0032B076
+	// Token: 0x06008568 RID: 34152 RVA: 0x0032E79E File Offset: 0x0032C99E
 	public void SetAllowance(float allowance)
 	{
 		if (this.allowance == allowance)
@@ -79,7 +79,7 @@ public class XUiC_SizeBar : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06008543 RID: 34115 RVA: 0x0032CE90 File Offset: 0x0032B090
+	// Token: 0x06008569 RID: 34153 RVA: 0x0032E7B8 File Offset: 0x0032C9B8
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -89,7 +89,7 @@ public class XUiC_SizeBar : XUiController
 		}
 	}
 
-	// Token: 0x06008544 RID: 34116 RVA: 0x0032CEA8 File Offset: 0x0032B0A8
+	// Token: 0x0600856A RID: 34154 RVA: 0x0032E7D0 File Offset: 0x0032C9D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Refresh()
 	{
@@ -103,7 +103,7 @@ public class XUiC_SizeBar : XUiController
 		this.IsDirty = false;
 	}
 
-	// Token: 0x06008545 RID: 34117 RVA: 0x0032CF04 File Offset: 0x0032B104
+	// Token: 0x0600856B RID: 34155 RVA: 0x0032E82C File Offset: 0x0032CA2C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RefreshSelectionMode()
 	{
@@ -130,7 +130,7 @@ public class XUiC_SizeBar : XUiController
 		this.<RefreshSelectionMode>g__UpdateRegion|27_1(this.selectedRegion, this.bar_selected_fill, this.bar_selected_outline, ref CS$<>8__locals1);
 	}
 
-	// Token: 0x06008546 RID: 34118 RVA: 0x0032D060 File Offset: 0x0032B260
+	// Token: 0x0600856C RID: 34156 RVA: 0x0032E988 File Offset: 0x0032CB88
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -142,7 +142,7 @@ public class XUiC_SizeBar : XUiController
 		return base.GetBindingValueInternal(ref _value, _bindingName);
 	}
 
-	// Token: 0x06008549 RID: 34121 RVA: 0x0032D0E4 File Offset: 0x0032B2E4
+	// Token: 0x0600856F RID: 34159 RVA: 0x0032EA0C File Offset: 0x0032CC0C
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void <RefreshSelectionMode>g__GetPixelValues|27_0(XUiC_SizeBar.BarRegionFloat region, int maxPosition, out int position, out int width, ref XUiC_SizeBar.<>c__DisplayClass27_0 A_5)
@@ -151,7 +151,7 @@ public class XUiC_SizeBar : XUiController
 		width = Mathf.Max(Mathf.CeilToInt(A_5.pixelScaleFactor * region.Size), this.minBarWidth);
 	}
 
-	// Token: 0x0600854A RID: 34122 RVA: 0x0032D134 File Offset: 0x0032B334
+	// Token: 0x06008570 RID: 34160 RVA: 0x0032EA5C File Offset: 0x0032CC5C
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void <RefreshSelectionMode>g__UpdateRegion|27_1(XUiC_SizeBar.BarRegionFloat region, XUiV_Sprite fillSprite, XUiV_Sprite outlineSprite, ref XUiC_SizeBar.<>c__DisplayClass27_0 A_4)
@@ -183,78 +183,78 @@ public class XUiC_SizeBar : XUiController
 		A_4.maxPosition = num3 + num4;
 	}
 
-	// Token: 0x040062D8 RID: 25304
+	// Token: 0x040062ED RID: 25325
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int minBarWidth = 1;
 
-	// Token: 0x040062D9 RID: 25305
+	// Token: 0x040062EE RID: 25326
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite border;
 
-	// Token: 0x040062DA RID: 25306
+	// Token: 0x040062EF RID: 25327
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite background;
 
-	// Token: 0x040062DB RID: 25307
+	// Token: 0x040062F0 RID: 25328
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite bar_used;
 
-	// Token: 0x040062DC RID: 25308
+	// Token: 0x040062F1 RID: 25329
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite bar_excess;
 
-	// Token: 0x040062DD RID: 25309
+	// Token: 0x040062F2 RID: 25330
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite bar_selected_fill;
 
-	// Token: 0x040062DE RID: 25310
+	// Token: 0x040062F3 RID: 25331
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite bar_selected_outline;
 
-	// Token: 0x040062DF RID: 25311
+	// Token: 0x040062F4 RID: 25332
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite bar_hovered_outline;
 
-	// Token: 0x040062E0 RID: 25312
+	// Token: 0x040062F5 RID: 25333
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float used;
 
-	// Token: 0x040062E1 RID: 25313
+	// Token: 0x040062F6 RID: 25334
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float allowance;
 
-	// Token: 0x040062E2 RID: 25314
+	// Token: 0x040062F7 RID: 25335
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SizeBar.BarRegionFloat selectedRegion = XUiC_SizeBar.BarRegionFloat.None;
 
-	// Token: 0x040062E3 RID: 25315
+	// Token: 0x040062F8 RID: 25336
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SizeBar.BarRegionFloat hoveredRegion = XUiC_SizeBar.BarRegionFloat.None;
 
-	// Token: 0x040062E4 RID: 25316
+	// Token: 0x040062F9 RID: 25337
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int fullWidth;
 
-	// Token: 0x040062E5 RID: 25317
+	// Token: 0x040062FA RID: 25338
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int fullHeight;
 
-	// Token: 0x040062E6 RID: 25318
+	// Token: 0x040062FB RID: 25339
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Color32 selectionOutlineColor = new Color32(250, byte.MaxValue, 163, 193);
 
-	// Token: 0x040062E7 RID: 25319
+	// Token: 0x040062FC RID: 25340
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color32 selectionFillColor;
 
-	// Token: 0x040062E8 RID: 25320
+	// Token: 0x040062FD RID: 25341
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color32 normalBorderColor;
 
-	// Token: 0x02001072 RID: 4210
+	// Token: 0x02001074 RID: 4212
 	public struct BarRegionFloat : IEquatable<XUiC_SizeBar.BarRegionFloat>
 	{
-		// Token: 0x0600854B RID: 34123 RVA: 0x0032D237 File Offset: 0x0032B437
+		// Token: 0x06008571 RID: 34161 RVA: 0x0032EB5F File Offset: 0x0032CD5F
 		public BarRegionFloat(float offset, float size)
 		{
 			this.Start = offset;
@@ -262,22 +262,22 @@ public class XUiC_SizeBar : XUiController
 			this.End = this.Start + this.Size;
 		}
 
-		// Token: 0x0600854C RID: 34124 RVA: 0x0032D25A File Offset: 0x0032B45A
+		// Token: 0x06008572 RID: 34162 RVA: 0x0032EB82 File Offset: 0x0032CD82
 		public bool Equals(XUiC_SizeBar.BarRegionFloat other)
 		{
 			return this.Start == other.Start && this.Size == other.Size;
 		}
 
-		// Token: 0x040062E9 RID: 25321
+		// Token: 0x040062FE RID: 25342
 		public readonly float Start;
 
-		// Token: 0x040062EA RID: 25322
+		// Token: 0x040062FF RID: 25343
 		public readonly float Size;
 
-		// Token: 0x040062EB RID: 25323
+		// Token: 0x04006300 RID: 25344
 		public readonly float End;
 
-		// Token: 0x040062EC RID: 25324
+		// Token: 0x04006301 RID: 25345
 		public static readonly XUiC_SizeBar.BarRegionFloat None = new XUiC_SizeBar.BarRegionFloat(0f, 0f);
 	}
 }

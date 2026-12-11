@@ -5,11 +5,11 @@ using UnityEngine.Scripting;
 
 namespace UAI
 {
-	// Token: 0x020017D8 RID: 6104
+	// Token: 0x020017E8 RID: 6120
 	[Preserve]
 	public class UAIConsiderationTargetType : UAIConsiderationBase
 	{
-		// Token: 0x0600BCC2 RID: 48322 RVA: 0x0045E2D0 File Offset: 0x0045C4D0
+		// Token: 0x0600BD28 RID: 48424 RVA: 0x00461364 File Offset: 0x0045F564
 		public override void Init(Dictionary<string, string> parameters)
 		{
 			base.Init(parameters);
@@ -23,7 +23,7 @@ namespace UAI
 			}
 		}
 
-		// Token: 0x0600BCC3 RID: 48323 RVA: 0x0045E334 File Offset: 0x0045C534
+		// Token: 0x0600BD29 RID: 48425 RVA: 0x004613C8 File Offset: 0x0045F5C8
 		public override float GetScore(Context _context, object target)
 		{
 			for (int i = 0; i < this.type.Length; i++)
@@ -41,7 +41,7 @@ namespace UAI
 			return 0f;
 		}
 
-		// Token: 0x04008D67 RID: 36199
+		// Token: 0x04008DC9 RID: 36297
 		public string[] type;
 	}
 }

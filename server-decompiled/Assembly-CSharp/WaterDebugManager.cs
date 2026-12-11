@@ -3,15 +3,15 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics;
 
-// Token: 0x02000CFA RID: 3322
+// Token: 0x02000CFB RID: 3323
 public class WaterDebugManager
 {
-	// Token: 0x17000AAB RID: 2731
-	// (get) Token: 0x06006523 RID: 25891 RVA: 0x0027C735 File Offset: 0x0027A935
-	// (set) Token: 0x06006524 RID: 25892 RVA: 0x0027C73D File Offset: 0x0027A93D
+	// Token: 0x17000AAC RID: 2732
+	// (get) Token: 0x06006544 RID: 25924 RVA: 0x0027DAAD File Offset: 0x0027BCAD
+	// (set) Token: 0x06006545 RID: 25925 RVA: 0x0027DAB5 File Offset: 0x0027BCB5
 	public bool RenderingEnabled { get; set; } = true;
 
-	// Token: 0x06006525 RID: 25893 RVA: 0x0027C748 File Offset: 0x0027A948
+	// Token: 0x06006546 RID: 25926 RVA: 0x0027DAC0 File Offset: 0x0027BCC0
 	public void InitializeDebugRender(Chunk chunk)
 	{
 		WaterDebugRenderer waterDebugRenderer = WaterDebugPools.rendererPool.AllocSync(true);
@@ -24,14 +24,14 @@ public class WaterDebugManager
 		});
 	}
 
-	// Token: 0x06006526 RID: 25894 RVA: 0x0027C79E File Offset: 0x0027A99E
+	// Token: 0x06006547 RID: 25927 RVA: 0x0027DB16 File Offset: 0x0027BD16
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ReturnRenderer(long key)
 	{
 		this.renderersToRemove.Enqueue(key);
 	}
 
-	// Token: 0x06006527 RID: 25895 RVA: 0x0027C7AC File Offset: 0x0027A9AC
+	// Token: 0x06006548 RID: 25928 RVA: 0x0027DB24 File Offset: 0x0027BD24
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateRenderers()
 	{
@@ -58,7 +58,7 @@ public class WaterDebugManager
 		}
 	}
 
-	// Token: 0x06006528 RID: 25896 RVA: 0x0027C84C File Offset: 0x0027AA4C
+	// Token: 0x06006549 RID: 25929 RVA: 0x0027DBC4 File Offset: 0x0027BDC4
 	public void DebugDraw()
 	{
 		this.UpdateRenderers();
@@ -71,7 +71,7 @@ public class WaterDebugManager
 		}
 	}
 
-	// Token: 0x06006529 RID: 25897 RVA: 0x0027C8B0 File Offset: 0x0027AAB0
+	// Token: 0x0600654A RID: 25930 RVA: 0x0027DC28 File Offset: 0x0027BE28
 	public void Cleanup()
 	{
 		WaterDebugManager.InitializedRenderer initializedRenderer;
@@ -86,34 +86,34 @@ public class WaterDebugManager
 		this.activeRenderers.Clear();
 	}
 
-	// Token: 0x04004EF5 RID: 20213
+	// Token: 0x04004F08 RID: 20232
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ConcurrentQueue<WaterDebugManager.InitializedRenderer> newRenderers = new ConcurrentQueue<WaterDebugManager.InitializedRenderer>();
 
-	// Token: 0x04004EF6 RID: 20214
+	// Token: 0x04004F09 RID: 20233
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<long, WaterDebugRenderer> activeRenderers = new Dictionary<long, WaterDebugRenderer>();
 
-	// Token: 0x04004EF7 RID: 20215
+	// Token: 0x04004F0A RID: 20234
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ConcurrentQueue<long> renderersToRemove = new ConcurrentQueue<long>();
 
-	// Token: 0x02000CFB RID: 3323
+	// Token: 0x02000CFC RID: 3324
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct InitializedRenderer
 	{
-		// Token: 0x04004EF8 RID: 20216
+		// Token: 0x04004F0B RID: 20235
 		public long chunkKey;
 
-		// Token: 0x04004EF9 RID: 20217
+		// Token: 0x04004F0C RID: 20236
 		public WaterDebugRenderer renderer;
 	}
 
-	// Token: 0x02000CFC RID: 3324
+	// Token: 0x02000CFD RID: 3325
 	public struct RendererHandle
 	{
-		// Token: 0x17000AAC RID: 2732
-		// (get) Token: 0x0600652B RID: 25899 RVA: 0x0027C968 File Offset: 0x0027AB68
+		// Token: 0x17000AAD RID: 2733
+		// (get) Token: 0x0600654C RID: 25932 RVA: 0x0027DCE0 File Offset: 0x0027BEE0
 		public bool IsValid
 		{
 			get
@@ -122,14 +122,14 @@ public class WaterDebugManager
 			}
 		}
 
-		// Token: 0x0600652C RID: 25900 RVA: 0x0027C97F File Offset: 0x0027AB7F
+		// Token: 0x0600654D RID: 25933 RVA: 0x0027DCF7 File Offset: 0x0027BEF7
 		public RendererHandle(Chunk _chunk, WaterDebugManager _manager)
 		{
 			this.manager = _manager;
 			this.key = new long?(_chunk.Key);
 		}
 
-		// Token: 0x0600652D RID: 25901 RVA: 0x0027C99C File Offset: 0x0027AB9C
+		// Token: 0x0600654E RID: 25934 RVA: 0x0027DD14 File Offset: 0x0027BF14
 		[Conditional("UNITY_EDITOR")]
 		public void SetChunkOrigin(Vector3i _origin)
 		{
@@ -144,7 +144,7 @@ public class WaterDebugManager
 			}
 		}
 
-		// Token: 0x0600652E RID: 25902 RVA: 0x0027C9E0 File Offset: 0x0027ABE0
+		// Token: 0x0600654F RID: 25935 RVA: 0x0027DD58 File Offset: 0x0027BF58
 		[Conditional("UNITY_EDITOR")]
 		public void SetWater(int _x, int _y, int _z, float mass)
 		{
@@ -159,7 +159,7 @@ public class WaterDebugManager
 			}
 		}
 
-		// Token: 0x0600652F RID: 25903 RVA: 0x0027CA20 File Offset: 0x0027AC20
+		// Token: 0x06006550 RID: 25936 RVA: 0x0027DD98 File Offset: 0x0027BF98
 		[Conditional("UNITY_EDITOR")]
 		public void Reset()
 		{
@@ -171,11 +171,11 @@ public class WaterDebugManager
 			this.key = null;
 		}
 
-		// Token: 0x04004EFA RID: 20218
+		// Token: 0x04004F0D RID: 20237
 		[PublicizedFrom(EAccessModifier.Private)]
 		public WaterDebugManager manager;
 
-		// Token: 0x04004EFB RID: 20219
+		// Token: 0x04004F0E RID: 20238
 		[PublicizedFrom(EAccessModifier.Private)]
 		public long? key;
 	}

@@ -5,18 +5,18 @@ using UnityEngine.Scripting;
 
 namespace DynamicMusic
 {
-	// Token: 0x02001A9C RID: 6812
+	// Token: 0x02001AAE RID: 6830
 	[Preserve]
 	public class FixedConfigurationLayerData : ICountable
 	{
-		// Token: 0x0600CE44 RID: 52804 RVA: 0x004AFC5E File Offset: 0x004ADE5E
+		// Token: 0x0600CEB4 RID: 52916 RVA: 0x004B2F96 File Offset: 0x004B1196
 		public FixedConfigurationLayerData()
 		{
 			this.LayerInstances = new List<List<PlacementType>>();
 		}
 
-		// Token: 0x170019D6 RID: 6614
-		// (get) Token: 0x0600CE45 RID: 52805 RVA: 0x004AFC71 File Offset: 0x004ADE71
+		// Token: 0x170019EC RID: 6636
+		// (get) Token: 0x0600CEB5 RID: 52917 RVA: 0x004B2FA9 File Offset: 0x004B11A9
 		public int Count
 		{
 			get
@@ -25,13 +25,13 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x0600CE46 RID: 52806 RVA: 0x004AFC7E File Offset: 0x004ADE7E
+		// Token: 0x0600CEB6 RID: 52918 RVA: 0x004B2FB6 File Offset: 0x004B11B6
 		public void Add(List<PlacementType> _list)
 		{
 			this.LayerInstances.Add(_list);
 		}
 
-		// Token: 0x04009CA1 RID: 40097
+		// Token: 0x04009D0C RID: 40204
 		public List<List<PlacementType>> LayerInstances;
 	}
 }

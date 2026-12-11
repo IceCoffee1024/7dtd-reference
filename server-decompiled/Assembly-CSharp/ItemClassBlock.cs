@@ -3,12 +3,12 @@ using AssetManagement;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000602 RID: 1538
+// Token: 0x02000601 RID: 1537
 [Preserve]
 public class ItemClassBlock : ItemClass
 {
-	// Token: 0x17000544 RID: 1348
-	// (get) Token: 0x0600321C RID: 12828 RVA: 0x00145388 File Offset: 0x00143588
+	// Token: 0x17000543 RID: 1347
+	// (get) Token: 0x06003231 RID: 12849 RVA: 0x001458E4 File Offset: 0x00143AE4
 	public override bool IsLimitedItem
 	{
 		get
@@ -17,7 +17,7 @@ public class ItemClassBlock : ItemClass
 		}
 	}
 
-	// Token: 0x0600321D RID: 12829 RVA: 0x00145398 File Offset: 0x00143598
+	// Token: 0x06003232 RID: 12850 RVA: 0x001458F4 File Offset: 0x00143AF4
 	public ItemClassBlock()
 	{
 		this.HoldType = new DataItem<int>(7);
@@ -25,7 +25,7 @@ public class ItemClassBlock : ItemClass
 		this.Stacknumber = new DataItem<int>(500);
 	}
 
-	// Token: 0x0600321E RID: 12830 RVA: 0x001453F8 File Offset: 0x001435F8
+	// Token: 0x06003233 RID: 12851 RVA: 0x00145954 File Offset: 0x00143B54
 	public override void Init()
 	{
 		base.Init();
@@ -46,55 +46,55 @@ public class ItemClassBlock : ItemClass
 		this.IsLimited = block.IsLimited;
 	}
 
-	// Token: 0x0600321F RID: 12831 RVA: 0x001454A9 File Offset: 0x001436A9
+	// Token: 0x06003234 RID: 12852 RVA: 0x00145A05 File Offset: 0x00143C05
 	public override bool IsActionRunning(ItemInventoryData _data)
 	{
 		return Time.time - _data.lastBuildTime < Constants.cBuildIntervall;
 	}
 
-	// Token: 0x06003220 RID: 12832 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x06003235 RID: 12853 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsBlock()
 	{
 		return true;
 	}
 
-	// Token: 0x06003221 RID: 12833 RVA: 0x001454BE File Offset: 0x001436BE
+	// Token: 0x06003236 RID: 12854 RVA: 0x00145A1A File Offset: 0x00143C1A
 	public override bool IsProp()
 	{
 		return this.GetBlock().IsProp;
 	}
 
-	// Token: 0x06003222 RID: 12834 RVA: 0x001454CB File Offset: 0x001436CB
+	// Token: 0x06003237 RID: 12855 RVA: 0x00145A27 File Offset: 0x00143C27
 	public override Block GetBlock()
 	{
 		return Block.list[base.Id];
 	}
 
-	// Token: 0x06003223 RID: 12835 RVA: 0x001454D9 File Offset: 0x001436D9
+	// Token: 0x06003238 RID: 12856 RVA: 0x00145A35 File Offset: 0x00143C35
 	public override string GetItemName()
 	{
 		return this.GetBlock().GetBlockName();
 	}
 
-	// Token: 0x06003224 RID: 12836 RVA: 0x001454E6 File Offset: 0x001436E6
+	// Token: 0x06003239 RID: 12857 RVA: 0x00145A42 File Offset: 0x00143C42
 	public override string GetLocalizedItemName()
 	{
 		return this.GetBlock().GetLocalizedBlockName();
 	}
 
-	// Token: 0x06003225 RID: 12837 RVA: 0x001454F3 File Offset: 0x001436F3
+	// Token: 0x0600323A RID: 12858 RVA: 0x00145A4F File Offset: 0x00143C4F
 	public override bool HasAnyTags(FastTags<TagGroup.Global> _tags)
 	{
 		return this.GetBlock().Tags.Test_AnySet(_tags);
 	}
 
-	// Token: 0x06003226 RID: 12838 RVA: 0x00145506 File Offset: 0x00143706
+	// Token: 0x0600323B RID: 12859 RVA: 0x00145A62 File Offset: 0x00143C62
 	public override bool HasAllTags(FastTags<TagGroup.Global> _tags)
 	{
 		return this.GetBlock().Tags.Test_AllSet(_tags);
 	}
 
-	// Token: 0x06003227 RID: 12839 RVA: 0x0014551C File Offset: 0x0014371C
+	// Token: 0x0600323C RID: 12860 RVA: 0x00145A78 File Offset: 0x00143C78
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockValue GetBlockValueFromItemValue(ItemValue _itemValue)
 	{
@@ -106,13 +106,13 @@ public class ItemClassBlock : ItemClass
 		return _itemValue.ToBlockValue(false);
 	}
 
-	// Token: 0x06003228 RID: 12840 RVA: 0x0014554C File Offset: 0x0014374C
+	// Token: 0x0600323D RID: 12861 RVA: 0x00145AA8 File Offset: 0x00143CA8
 	public override InstanceHandle<GameObject> CloneModel(ItemValue _itemValue, Transform _parent, BlockShape.MeshPurpose _purpose)
 	{
 		throw new NotImplementedException("ItemClassBlock does not support CloneModel use CreateMesh instead");
 	}
 
-	// Token: 0x06003229 RID: 12841 RVA: 0x00145558 File Offset: 0x00143758
+	// Token: 0x0600323E RID: 12862 RVA: 0x00145AB4 File Offset: 0x00143CB4
 	public static Transform CreateMesh(GameObject _go, World _world, BlockValue _blockValue, Vector3[] _vertices, Vector3 _worldPos, Transform _parent, BlockShape.MeshPurpose _purpose, TextureFullArray _textureFullArray = default(TextureFullArray))
 	{
 		if (_purpose == BlockShape.MeshPurpose.Drop)
@@ -156,7 +156,7 @@ public class ItemClassBlock : ItemClass
 		return transform2;
 	}
 
-	// Token: 0x0600322A RID: 12842 RVA: 0x00145658 File Offset: 0x00143858
+	// Token: 0x0600323F RID: 12863 RVA: 0x00145BB4 File Offset: 0x00143DB4
 	public static Transform CreateMeshOfType(GameObject _go, World _world, BlockValue _blockValue, Vector3[] _vertices, Vector3 _worldPos, Transform _parent, BlockShape.MeshPurpose _purpose, TextureFullArray _textureFullArray, int _meshIndex)
 	{
 		Vector3i vector3i = World.worldToBlockPos(_worldPos);
@@ -204,25 +204,25 @@ public class ItemClassBlock : ItemClass
 		return _go.transform;
 	}
 
-	// Token: 0x0600322B RID: 12843 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x06003240 RID: 12864 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override ItemClass.EnumCrosshairType GetCrosshairType(ItemInventoryData _holdingData)
 	{
 		return ItemClass.EnumCrosshairType.Plus;
 	}
 
-	// Token: 0x0600322C RID: 12844 RVA: 0x00132DA5 File Offset: 0x00130FA5
+	// Token: 0x06003241 RID: 12865 RVA: 0x001332FD File Offset: 0x001314FD
 	public override RenderCubeType GetFocusType(ItemInventoryData _data)
 	{
 		return RenderCubeType.FullBlockBothSides;
 	}
 
-	// Token: 0x0600322D RID: 12845 RVA: 0x001457DA File Offset: 0x001439DA
+	// Token: 0x06003242 RID: 12866 RVA: 0x00145D36 File Offset: 0x00143F36
 	public override float GetFocusRange()
 	{
 		return Constants.cDigAndBuildDistance;
 	}
 
-	// Token: 0x0600322E RID: 12846 RVA: 0x001457E4 File Offset: 0x001439E4
+	// Token: 0x06003243 RID: 12867 RVA: 0x00145D40 File Offset: 0x00143F40
 	public override void ExecuteAction(int _actionIdx, ItemInventoryData _data, bool _bReleased, PlayerActionsLocal _playerActions)
 	{
 		EntityPlayerLocal entityPlayerLocal = _data.holdingEntity as EntityPlayerLocal;
@@ -238,43 +238,43 @@ public class ItemClassBlock : ItemClass
 		GameManager.Instance.GetActiveBlockTool().ExecuteUseAction(_data, _bReleased, _playerActions);
 	}
 
-	// Token: 0x0600322F RID: 12847 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06003244 RID: 12868 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool IsFocusBlockInside()
 	{
 		return false;
 	}
 
-	// Token: 0x06003230 RID: 12848 RVA: 0x0004E452 File Offset: 0x0004C652
+	// Token: 0x06003245 RID: 12869 RVA: 0x0004E4CA File Offset: 0x0004C6CA
 	public override Vector3 GetDroppedCorrectionRotation()
 	{
 		return Vector3.zero;
 	}
 
-	// Token: 0x06003231 RID: 12849 RVA: 0x0014583A File Offset: 0x00143A3A
+	// Token: 0x06003246 RID: 12870 RVA: 0x00145D96 File Offset: 0x00143F96
 	public override Vector3 GetCorrectionRotation()
 	{
 		return new Vector3(90f, 0f, 0f);
 	}
 
-	// Token: 0x06003232 RID: 12850 RVA: 0x0004E452 File Offset: 0x0004C652
+	// Token: 0x06003247 RID: 12871 RVA: 0x0004E4CA File Offset: 0x0004C6CA
 	public override Vector3 GetCorrectionPosition()
 	{
 		return Vector3.zero;
 	}
 
-	// Token: 0x06003233 RID: 12851 RVA: 0x00145850 File Offset: 0x00143A50
+	// Token: 0x06003248 RID: 12872 RVA: 0x00145DAC File Offset: 0x00143FAC
 	public override Vector3 GetCorrectionScale()
 	{
 		return new Vector3(0.1f, 0.1f, 0.1f);
 	}
 
-	// Token: 0x06003234 RID: 12852 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06003249 RID: 12873 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool CanHold()
 	{
 		return false;
 	}
 
-	// Token: 0x04002773 RID: 10099
+	// Token: 0x0400277B RID: 10107
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Vector3 renderOffsetV = new Vector3(-0.5f, -0.5f, -0.5f);
 }

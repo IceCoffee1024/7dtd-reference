@@ -7,10 +7,10 @@ using MusicUtils.Enums;
 using Pathfinding;
 using UnityEngine;
 
-// Token: 0x020012C7 RID: 4807
+// Token: 0x020012CC RID: 4812
 public class NGuiWdwDebugPanels : MonoBehaviour
 {
-	// Token: 0x06009821 RID: 38945 RVA: 0x00394174 File Offset: 0x00392374
+	// Token: 0x06009856 RID: 38998 RVA: 0x00396414 File Offset: 0x00394614
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Awake()
 	{
@@ -75,7 +75,7 @@ public class NGuiWdwDebugPanels : MonoBehaviour
 		this.Panels.Add(new NGuiWdwDebugPanels.PanelDefinition("Texture", "Te", new Func<int, int, int>(this.showDebugPanel_Texture), text, true));
 	}
 
-	// Token: 0x06009822 RID: 38946 RVA: 0x0039451E File Offset: 0x0039271E
+	// Token: 0x06009857 RID: 38999 RVA: 0x003967BE File Offset: 0x003949BE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnEnable()
 	{
@@ -83,7 +83,7 @@ public class NGuiWdwDebugPanels : MonoBehaviour
 		this.playerUI.OnEntityPlayerLocalAssigned += this.HandleEntityPlayerLocalAssigned;
 	}
 
-	// Token: 0x06009823 RID: 38947 RVA: 0x00394548 File Offset: 0x00392748
+	// Token: 0x06009858 RID: 39000 RVA: 0x003967E8 File Offset: 0x003949E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDisable()
 	{
@@ -99,7 +99,7 @@ public class NGuiWdwDebugPanels : MonoBehaviour
 		GamePrefs.Set(EnumGamePrefs.DebugPanelsEnabled, text);
 	}
 
-	// Token: 0x06009824 RID: 38948 RVA: 0x003945D8 File Offset: 0x003927D8
+	// Token: 0x06009859 RID: 39001 RVA: 0x00396878 File Offset: 0x00394A78
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDestroy()
 	{
@@ -111,7 +111,7 @@ public class NGuiWdwDebugPanels : MonoBehaviour
 		this.networkMonitorCh1.Cleanup();
 	}
 
-	// Token: 0x06009825 RID: 38949 RVA: 0x00394613 File Offset: 0x00392813
+	// Token: 0x0600985A RID: 39002 RVA: 0x003968B3 File Offset: 0x00394AB3
 	public void ToggleDisplay()
 	{
 		if (this.debugData == NGuiWdwDebugPanels.EDebugDataType.Off)
@@ -122,27 +122,27 @@ public class NGuiWdwDebugPanels : MonoBehaviour
 		this.debugData = NGuiWdwDebugPanels.EDebugDataType.Off;
 	}
 
-	// Token: 0x06009826 RID: 38950 RVA: 0x0039462C File Offset: 0x0039282C
+	// Token: 0x0600985B RID: 39003 RVA: 0x003968CC File Offset: 0x00394ACC
 	public void ShowGeneralData()
 	{
 		this.debugData = NGuiWdwDebugPanels.EDebugDataType.General;
 	}
 
-	// Token: 0x06009827 RID: 38951 RVA: 0x00394635 File Offset: 0x00392835
+	// Token: 0x0600985C RID: 39004 RVA: 0x003968D5 File Offset: 0x00394AD5
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleWorldChanged(World _world)
 	{
 		this.debugData = NGuiWdwDebugPanels.EDebugDataType.Off;
 	}
 
-	// Token: 0x06009828 RID: 38952 RVA: 0x0039463E File Offset: 0x0039283E
+	// Token: 0x0600985D RID: 39005 RVA: 0x003968DE File Offset: 0x00394ADE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleEntityPlayerLocalAssigned(EntityPlayerLocal _entity)
 	{
 		this.playerEntity = _entity;
 	}
 
-	// Token: 0x06009829 RID: 38953 RVA: 0x00394648 File Offset: 0x00392848
+	// Token: 0x0600985E RID: 39006 RVA: 0x003968E8 File Offset: 0x00394AE8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void OnGUI()
 	{
@@ -185,7 +185,7 @@ public class NGuiWdwDebugPanels : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600982A RID: 38954 RVA: 0x00394719 File Offset: 0x00392919
+	// Token: 0x0600985F RID: 39007 RVA: 0x003969B9 File Offset: 0x00394BB9
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Update()
 	{
@@ -201,7 +201,7 @@ public class NGuiWdwDebugPanels : MonoBehaviour
 		this.networkMonitorCh1.Update();
 	}
 
-	// Token: 0x0600982B RID: 38955 RVA: 0x00394744 File Offset: 0x00392944
+	// Token: 0x06009860 RID: 39008 RVA: 0x003969E4 File Offset: 0x00394BE4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void debugShowChunkCache()
 	{
@@ -215,7 +215,7 @@ public class NGuiWdwDebugPanels : MonoBehaviour
 		GameManager.Instance.World.m_ChunkManager.DebugOnGUI(num, num2, 8);
 	}
 
-	// Token: 0x0600982C RID: 38956 RVA: 0x003947A4 File Offset: 0x003929A4
+	// Token: 0x06009861 RID: 39009 RVA: 0x00396A44 File Offset: 0x00394C44
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void debugShowHeatValue()
 	{
@@ -302,7 +302,7 @@ public class NGuiWdwDebugPanels : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600982D RID: 38957 RVA: 0x00394AA8 File Offset: 0x00392CA8
+	// Token: 0x06009862 RID: 39010 RVA: 0x00396D48 File Offset: 0x00394F48
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int showDebugPanel_EnablePanels(int x, int y)
 	{
@@ -336,7 +336,7 @@ public class NGuiWdwDebugPanels : MonoBehaviour
 		return y + 10;
 	}
 
-	// Token: 0x0600982E RID: 38958 RVA: 0x00394BBF File Offset: 0x00392DBF
+	// Token: 0x06009863 RID: 39011 RVA: 0x00396E5F File Offset: 0x0039505F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PanelBoxWithHeader(NGuiWdwDebugPanels.EGuiState _guiState, int _x, ref int _y, int _boxWidth, int _boxHeight, string _boxCaption)
 	{
@@ -348,7 +348,7 @@ public class NGuiWdwDebugPanels : MonoBehaviour
 		_y += 21;
 	}
 
-	// Token: 0x0600982F RID: 38959 RVA: 0x00394BF9 File Offset: 0x00392DF9
+	// Token: 0x06009864 RID: 39012 RVA: 0x00396E99 File Offset: 0x00395099
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HeaderLabel(NGuiWdwDebugPanels.EGuiState _guiState, int _x, int _y, string _text, int _labelWidth = 200, int _labelHeight = 25)
 	{
@@ -360,28 +360,28 @@ public class NGuiWdwDebugPanels : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009830 RID: 38960 RVA: 0x00394C2B File Offset: 0x00392E2B
+	// Token: 0x06009865 RID: 39013 RVA: 0x00396ECB File Offset: 0x003950CB
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LabelWithOutline(int _x, int _y, string _text, int _labelWidth = 200, int _labelHeight = 25, int _xOffset = 5)
 	{
 		Utils.DrawOutline(new Rect((float)(_x + _xOffset), (float)_y, (float)_labelWidth, (float)_labelHeight), _text, NGuiWdwDebugPanels.guiStyleDebug, Color.black, Color.white);
 	}
 
-	// Token: 0x06009831 RID: 38961 RVA: 0x00394C54 File Offset: 0x00392E54
+	// Token: 0x06009866 RID: 39014 RVA: 0x00396EF4 File Offset: 0x003950F4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void GreenWithOutline(int _x, int _y, string _text, int _labelWidth = 200, int _labelHeight = 25, int _xOffset = 5)
 	{
 		Utils.DrawOutline(new Rect((float)(_x + _xOffset), (float)_y, (float)_labelWidth, (float)_labelHeight), _text, NGuiWdwDebugPanels.guiStyleDebug, Color.black, Color.green);
 	}
 
-	// Token: 0x06009832 RID: 38962 RVA: 0x00394C7D File Offset: 0x00392E7D
+	// Token: 0x06009867 RID: 39015 RVA: 0x00396F1D File Offset: 0x0039511D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BlueWithOutline(int _x, int _y, string _text, int _labelWidth = 200, int _labelHeight = 25, int _xOffset = 5)
 	{
 		Utils.DrawOutline(new Rect((float)(_x + _xOffset), (float)_y, (float)_labelWidth, (float)_labelHeight), _text, NGuiWdwDebugPanels.guiStyleDebug, Color.black, Color.cyan);
 	}
 
-	// Token: 0x06009833 RID: 38963 RVA: 0x00394CA6 File Offset: 0x00392EA6
+	// Token: 0x06009868 RID: 39016 RVA: 0x00396F46 File Offset: 0x00395146
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void FakeTextField(int _x, int _y, int _width, int _height, string _text)
 	{
@@ -389,7 +389,7 @@ public class NGuiWdwDebugPanels : MonoBehaviour
 		GUI.Label(new Rect((float)(_x + 3), (float)(_y + 3), (float)_width, (float)_height), _text);
 	}
 
-	// Token: 0x06009834 RID: 38964 RVA: 0x00394CE4 File Offset: 0x00392EE4
+	// Token: 0x06009869 RID: 39017 RVA: 0x00396F84 File Offset: 0x00395184
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int showDebugPanel_Player(int x, int y)
 	{
@@ -486,7 +486,7 @@ public class NGuiWdwDebugPanels : MonoBehaviour
 		return y + 10;
 	}
 
-	// Token: 0x06009835 RID: 38965 RVA: 0x003950F8 File Offset: 0x003932F8
+	// Token: 0x0600986A RID: 39018 RVA: 0x00397398 File Offset: 0x00395598
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int showDebugPanel_PlayerEffectInfo(int x, int y)
 	{
@@ -591,7 +591,7 @@ public class NGuiWdwDebugPanels : MonoBehaviour
 		return num;
 	}
 
-	// Token: 0x06009836 RID: 38966 RVA: 0x00395558 File Offset: 0x00393758
+	// Token: 0x0600986B RID: 39019 RVA: 0x003977F8 File Offset: 0x003959F8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int showDebugPanel_DynamicMusicInfo(int x, int y)
 	{
@@ -612,7 +612,7 @@ public class NGuiWdwDebugPanels : MonoBehaviour
 		return y + 10;
 	}
 
-	// Token: 0x06009837 RID: 38967 RVA: 0x003955B8 File Offset: 0x003937B8
+	// Token: 0x0600986C RID: 39020 RVA: 0x00397858 File Offset: 0x00395A58
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int showDebugPanel_Spawning(int x, int y)
 	{
@@ -628,7 +628,7 @@ public class NGuiWdwDebugPanels : MonoBehaviour
 		return y + 10;
 	}
 
-	// Token: 0x06009838 RID: 38968 RVA: 0x00395660 File Offset: 0x00393860
+	// Token: 0x0600986D RID: 39021 RVA: 0x00397900 File Offset: 0x00395B00
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int showDebugPanel_Chunk(int x, int y)
 	{
@@ -703,7 +703,7 @@ public class NGuiWdwDebugPanels : MonoBehaviour
 		return y + 10;
 	}
 
-	// Token: 0x06009839 RID: 38969 RVA: 0x003958F8 File Offset: 0x00393AF8
+	// Token: 0x0600986E RID: 39022 RVA: 0x00397B98 File Offset: 0x00395D98
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int showDebugPanel_Cache(int x, int y)
 	{
@@ -736,7 +736,7 @@ public class NGuiWdwDebugPanels : MonoBehaviour
 		return y + 10;
 	}
 
-	// Token: 0x0600983A RID: 38970 RVA: 0x003959EC File Offset: 0x00393BEC
+	// Token: 0x0600986F RID: 39023 RVA: 0x00397C8C File Offset: 0x00395E8C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int showDebugPanel_General(int x, int y)
 	{
@@ -821,13 +821,13 @@ public class NGuiWdwDebugPanels : MonoBehaviour
 		return y + 10;
 	}
 
-	// Token: 0x0600983B RID: 38971 RVA: 0x00395C93 File Offset: 0x00393E93
+	// Token: 0x06009870 RID: 39024 RVA: 0x00397F33 File Offset: 0x00396133
 	public int showDebugPanel_FocusedBlock(int x, int y)
 	{
 		return this.showDebugPanel_FocusedBlock(x, y, false);
 	}
 
-	// Token: 0x0600983C RID: 38972 RVA: 0x00395CA0 File Offset: 0x00393EA0
+	// Token: 0x06009871 RID: 39025 RVA: 0x00397F40 File Offset: 0x00396140
 	public int showDebugPanel_FocusedBlock(int x, int y, bool forceFocusedBlock = false)
 	{
 		if (this.playerEntity == null || this.playerEntity.inventory.holdingItemData == null || !this.playerEntity.HitInfo.bHitValid)
@@ -1146,7 +1146,7 @@ public class NGuiWdwDebugPanels : MonoBehaviour
 		return y + 10;
 	}
 
-	// Token: 0x0600983D RID: 38973 RVA: 0x00396880 File Offset: 0x00394A80
+	// Token: 0x06009872 RID: 39026 RVA: 0x00398B20 File Offset: 0x00396D20
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int showDebugPanel_Network(int x, int y)
 	{
@@ -1244,7 +1244,7 @@ public class NGuiWdwDebugPanels : MonoBehaviour
 		return y + 10;
 	}
 
-	// Token: 0x0600983E RID: 38974 RVA: 0x00396D48 File Offset: 0x00394F48
+	// Token: 0x06009873 RID: 39027 RVA: 0x00398FE8 File Offset: 0x003971E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int showDebugPanel_Selection(int x, int y)
 	{
@@ -1295,7 +1295,7 @@ public class NGuiWdwDebugPanels : MonoBehaviour
 		return y + 10;
 	}
 
-	// Token: 0x0600983F RID: 38975 RVA: 0x00396F28 File Offset: 0x00395128
+	// Token: 0x06009874 RID: 39028 RVA: 0x003991C8 File Offset: 0x003973C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int showDebugPanel_Prefab(int x, int y)
 	{
@@ -1356,7 +1356,7 @@ public class NGuiWdwDebugPanels : MonoBehaviour
 		return y + 10;
 	}
 
-	// Token: 0x06009840 RID: 38976 RVA: 0x00397108 File Offset: 0x00395308
+	// Token: 0x06009875 RID: 39029 RVA: 0x003993A8 File Offset: 0x003975A8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int showDebugPanel_Stealth(int x, int y)
 	{
@@ -1390,7 +1390,7 @@ public class NGuiWdwDebugPanels : MonoBehaviour
 		return y + 10;
 	}
 
-	// Token: 0x06009841 RID: 38977 RVA: 0x00397218 File Offset: 0x00395418
+	// Token: 0x06009876 RID: 39030 RVA: 0x003994B8 File Offset: 0x003976B8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int showDebugPanel_Texture(int x, int y)
 	{
@@ -1440,7 +1440,7 @@ public class NGuiWdwDebugPanels : MonoBehaviour
 		return y + 10;
 	}
 
-	// Token: 0x06009842 RID: 38978 RVA: 0x003973B0 File Offset: 0x003955B0
+	// Token: 0x06009877 RID: 39031 RVA: 0x00399650 File Offset: 0x00397850
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void panelManager()
 	{
@@ -1472,7 +1472,7 @@ public class NGuiWdwDebugPanels : MonoBehaviour
 		GUI.matrix = matrix4x;
 	}
 
-	// Token: 0x06009843 RID: 38979 RVA: 0x003974E4 File Offset: 0x003956E4
+	// Token: 0x06009878 RID: 39032 RVA: 0x00399784 File Offset: 0x00397984
 	public void SetActivePanels(params string[] panelCaptions)
 	{
 		foreach (NGuiWdwDebugPanels.PanelDefinition panelDefinition in this.Panels)
@@ -1490,164 +1490,164 @@ public class NGuiWdwDebugPanels : MonoBehaviour
 		}
 	}
 
-	// Token: 0x040071E5 RID: 29157
+	// Token: 0x04007207 RID: 29191
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public NGuiWdwDebugPanels.EDebugDataType debugData;
 
-	// Token: 0x040071E6 RID: 29158
+	// Token: 0x04007208 RID: 29192
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public NGuiWdwDebugPanels.EPerformanceDisplayType performanceType;
 
-	// Token: 0x040071E7 RID: 29159
+	// Token: 0x04007209 RID: 29193
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static readonly GUIStyle guiStyleDebug = new GUIStyle();
 
-	// Token: 0x040071E8 RID: 29160
+	// Token: 0x0400720A RID: 29194
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static GUIStyle guiStyleToggleBox;
 
-	// Token: 0x040071E9 RID: 29161
+	// Token: 0x0400720B RID: 29195
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static GUIStyle guiStyleTooltipLabel;
 
-	// Token: 0x040071EA RID: 29162
+	// Token: 0x0400720C RID: 29196
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static GUIStyle guiStyleLabelRightAligned;
 
-	// Token: 0x040071EB RID: 29163
+	// Token: 0x0400720D RID: 29197
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public GUIFPS guiFPS;
 
-	// Token: 0x040071EC RID: 29164
+	// Token: 0x0400720E RID: 29198
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public NetworkMonitor networkMonitorCh0;
 
-	// Token: 0x040071ED RID: 29165
+	// Token: 0x0400720F RID: 29199
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public NetworkMonitor networkMonitorCh1;
 
-	// Token: 0x040071EE RID: 29166
+	// Token: 0x04007210 RID: 29200
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public EntityPlayerLocal playerEntity;
 
-	// Token: 0x040071EF RID: 29167
+	// Token: 0x04007211 RID: 29201
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public LocalPlayerUI playerUI;
 
-	// Token: 0x040071F0 RID: 29168
+	// Token: 0x04007212 RID: 29202
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector2i lastResolution;
 
-	// Token: 0x040071F1 RID: 29169
+	// Token: 0x04007213 RID: 29203
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public GUIStyle boxStyle;
 
-	// Token: 0x040071F2 RID: 29170
+	// Token: 0x04007214 RID: 29204
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int boxAreaHeight;
 
-	// Token: 0x040071F3 RID: 29171
+	// Token: 0x04007215 RID: 29205
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int boxAreaWidth;
 
-	// Token: 0x040071F4 RID: 29172
+	// Token: 0x04007216 RID: 29206
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const int cLineHeight = 16;
 
-	// Token: 0x040071F5 RID: 29173
+	// Token: 0x04007217 RID: 29207
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const int cHeaderLabelWidth = 200;
 
-	// Token: 0x040071F6 RID: 29174
+	// Token: 0x04007218 RID: 29208
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const int cHeaderLabelHeight = 25;
 
-	// Token: 0x040071F7 RID: 29175
+	// Token: 0x04007219 RID: 29209
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 lastPlayerPos;
 
-	// Token: 0x040071F8 RID: 29176
+	// Token: 0x0400721A RID: 29210
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float lastPlayerTime;
 
-	// Token: 0x040071F9 RID: 29177
+	// Token: 0x0400721B RID: 29211
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float playerSpeed;
 
-	// Token: 0x040071FA RID: 29178
+	// Token: 0x0400721C RID: 29212
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static string filterCVar = "";
 
-	// Token: 0x040071FB RID: 29179
+	// Token: 0x0400721D RID: 29213
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly List<NGuiWdwDebugPanels.PanelDefinition> Panels = new List<NGuiWdwDebugPanels.PanelDefinition>();
 
-	// Token: 0x020012C8 RID: 4808
+	// Token: 0x020012CD RID: 4813
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum EDebugDataType
 	{
-		// Token: 0x040071FD RID: 29181
+		// Token: 0x0400721F RID: 29215
 		Off,
-		// Token: 0x040071FE RID: 29182
+		// Token: 0x04007220 RID: 29216
 		General
 	}
 
-	// Token: 0x020012C9 RID: 4809
+	// Token: 0x020012CE RID: 4814
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum EPerformanceDisplayType
 	{
-		// Token: 0x04007200 RID: 29184
+		// Token: 0x04007222 RID: 29218
 		Off,
-		// Token: 0x04007201 RID: 29185
+		// Token: 0x04007223 RID: 29219
 		Fps,
-		// Token: 0x04007202 RID: 29186
+		// Token: 0x04007224 RID: 29220
 		FpsAndHeat,
-		// Token: 0x04007203 RID: 29187
+		// Token: 0x04007225 RID: 29221
 		FpsAndFpsGraph,
-		// Token: 0x04007204 RID: 29188
+		// Token: 0x04007226 RID: 29222
 		FpsAndNetGraphs
 	}
 
-	// Token: 0x020012CA RID: 4810
+	// Token: 0x020012CF RID: 4815
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum EGuiState
 	{
-		// Token: 0x04007206 RID: 29190
+		// Token: 0x04007228 RID: 29224
 		CalcSize,
-		// Token: 0x04007207 RID: 29191
+		// Token: 0x04007229 RID: 29225
 		Draw,
-		// Token: 0x04007208 RID: 29192
+		// Token: 0x0400722A RID: 29226
 		Count
 	}
 
-	// Token: 0x020012CB RID: 4811
+	// Token: 0x020012D0 RID: 4816
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class PanelDefinition
 	{
-		// Token: 0x06009848 RID: 38984 RVA: 0x00397628 File Offset: 0x00395828
+		// Token: 0x0600987D RID: 39037 RVA: 0x003998C8 File Offset: 0x00397AC8
 		public PanelDefinition(string _name, string _buttonCaption, Func<int, int, int> _guiHandler, string _enabledPanels, bool _enabled = true)
 		{
 			this.Name = _name;
@@ -1657,19 +1657,19 @@ public class NGuiWdwDebugPanels : MonoBehaviour
 			this.Active = _enabledPanels.Contains("," + _buttonCaption + ",");
 		}
 
-		// Token: 0x04007209 RID: 29193
+		// Token: 0x0400722B RID: 29227
 		public string Name;
 
-		// Token: 0x0400720A RID: 29194
+		// Token: 0x0400722C RID: 29228
 		public string ButtonCaption;
 
-		// Token: 0x0400720B RID: 29195
+		// Token: 0x0400722D RID: 29229
 		public Func<int, int, int> GuiHandler;
 
-		// Token: 0x0400720C RID: 29196
+		// Token: 0x0400722E RID: 29230
 		public bool Enabled;
 
-		// Token: 0x0400720D RID: 29197
+		// Token: 0x0400722F RID: 29231
 		public bool Active;
 	}
 }

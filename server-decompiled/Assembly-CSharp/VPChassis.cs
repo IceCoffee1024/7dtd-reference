@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000CB6 RID: 3254
+// Token: 0x02000CB7 RID: 3255
 [Preserve]
 public class VPChassis : VehiclePart
 {

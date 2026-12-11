@@ -3,19 +3,19 @@ using System.Collections.Generic;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000210 RID: 528
+// Token: 0x0200020F RID: 527
 [Preserve]
 public class ConsoleCmdDebugWeather : ConsoleCmdAbstract
 {
-	// Token: 0x06000FF5 RID: 4085 RVA: 0x00066988 File Offset: 0x00064B88
+	// Token: 0x06000FFF RID: 4095 RVA: 0x00066964 File Offset: 0x00064B64
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "debugweather" };
 	}
 
-	// Token: 0x17000161 RID: 353
-	// (get) Token: 0x06000FF6 RID: 4086 RVA: 0x00061906 File Offset: 0x0005FB06
+	// Token: 0x17000160 RID: 352
+	// (get) Token: 0x06001000 RID: 4096 RVA: 0x000618E2 File Offset: 0x0005FAE2
 	public override int DefaultPermissionLevel
 	{
 		get
@@ -24,8 +24,8 @@ public class ConsoleCmdDebugWeather : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x17000162 RID: 354
-	// (get) Token: 0x06000FF7 RID: 4087 RVA: 0x0006064B File Offset: 0x0005E84B
+	// Token: 0x17000161 RID: 353
+	// (get) Token: 0x06001001 RID: 4097 RVA: 0x00060627 File Offset: 0x0005E827
 	public override DeviceFlag AllowedDeviceTypes
 	{
 		get
@@ -34,8 +34,8 @@ public class ConsoleCmdDebugWeather : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x17000163 RID: 355
-	// (get) Token: 0x06000FF8 RID: 4088 RVA: 0x0006064B File Offset: 0x0005E84B
+	// Token: 0x17000162 RID: 354
+	// (get) Token: 0x06001002 RID: 4098 RVA: 0x00060627 File Offset: 0x0005E827
 	public override DeviceFlag AllowedDeviceTypesClient
 	{
 		get
@@ -44,15 +44,15 @@ public class ConsoleCmdDebugWeather : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06000FF9 RID: 4089 RVA: 0x00066998 File Offset: 0x00064B98
+	// Token: 0x06001003 RID: 4099 RVA: 0x00066974 File Offset: 0x00064B74
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Dumps internal weather state to the console.";
 	}
 
-	// Token: 0x17000164 RID: 356
-	// (get) Token: 0x06000FFA RID: 4090 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000163 RID: 355
+	// (get) Token: 0x06001004 RID: 4100 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -61,7 +61,7 @@ public class ConsoleCmdDebugWeather : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06000FFB RID: 4091 RVA: 0x000669A0 File Offset: 0x00064BA0
+	// Token: 0x06001005 RID: 4101 RVA: 0x0006697C File Offset: 0x00064B7C
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count > 0)

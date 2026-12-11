@@ -3,10 +3,10 @@ using System.IO;
 
 namespace Webserver.FileCache
 {
-	// Token: 0x02001B66 RID: 7014
+	// Token: 0x02001B78 RID: 7032
 	public class DirectAccess : AbstractCache
 	{
-		// Token: 0x0600D268 RID: 53864 RVA: 0x004C36F8 File Offset: 0x004C18F8
+		// Token: 0x0600D2D8 RID: 53976 RVA: 0x004C6AE8 File Offset: 0x004C4CE8
 		public override byte[] GetFileContent(string _filename)
 		{
 			try
@@ -20,7 +20,7 @@ namespace Webserver.FileCache
 			return null;
 		}
 
-		// Token: 0x0600D269 RID: 53865 RVA: 0x004B7334 File Offset: 0x004B5534
+		// Token: 0x0600D2D9 RID: 53977 RVA: 0x004BA66C File Offset: 0x004B886C
 		public override ValueTuple<int, int> Invalidate()
 		{
 			return new ValueTuple<int, int>(0, 0);

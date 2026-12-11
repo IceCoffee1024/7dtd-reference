@@ -4,11 +4,11 @@ using SandboxOptions;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F19 RID: 3865
+// Token: 0x02000F1B RID: 3867
 [Preserve]
 public class XUiC_CompassWindow : XUiController
 {
-	// Token: 0x06007882 RID: 30850 RVA: 0x002DAEA4 File Offset: 0x002D90A4
+	// Token: 0x060078A7 RID: 30887 RVA: 0x002DC580 File Offset: 0x002DA780
 	public override void Init()
 	{
 		base.Init();
@@ -34,7 +34,7 @@ public class XUiC_CompassWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007883 RID: 30851 RVA: 0x002DAF70 File Offset: 0x002D9170
+	// Token: 0x060078A8 RID: 30888 RVA: 0x002DC64C File Offset: 0x002DA84C
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -87,7 +87,7 @@ public class XUiC_CompassWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007884 RID: 30852 RVA: 0x002DB194 File Offset: 0x002D9394
+	// Token: 0x060078A9 RID: 30889 RVA: 0x002DC870 File Offset: 0x002DAA70
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -321,7 +321,7 @@ public class XUiC_CompassWindow : XUiController
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x06007885 RID: 30853 RVA: 0x002DB7BC File Offset: 0x002D99BC
+	// Token: 0x060078AA RID: 30890 RVA: 0x002DCE98 File Offset: 0x002DB098
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string GetTemperatureColor(float _temp)
 	{
@@ -345,7 +345,7 @@ public class XUiC_CompassWindow : XUiController
 		return text;
 	}
 
-	// Token: 0x06007886 RID: 30854 RVA: 0x002DB818 File Offset: 0x002D9A18
+	// Token: 0x060078AB RID: 30891 RVA: 0x002DCEF4 File Offset: 0x002DB0F4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateMarkers(EntityPlayerLocal localPlayer, ref int waypointSpriteIndex, List<MapObject> _mapObjectList)
 	{
@@ -493,7 +493,7 @@ public class XUiC_CompassWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007887 RID: 30855 RVA: 0x002DBF04 File Offset: 0x002DA104
+	// Token: 0x060078AC RID: 30892 RVA: 0x002DD5E0 File Offset: 0x002DB7E0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateNavObjects(EntityPlayerLocal localPlayer, ref int waypointSpriteIndex)
 	{
@@ -634,39 +634,39 @@ public class XUiC_CompassWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007888 RID: 30856 RVA: 0x002DC54A File Offset: 0x002DA74A
+	// Token: 0x060078AD RID: 30893 RVA: 0x002DDC26 File Offset: 0x002DBE26
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.xui.playerUI.windowManager.Close("windowpaging");
 	}
 
-	// Token: 0x04005968 RID: 22888
+	// Token: 0x0400597D RID: 22909
 	public static string ID = "";
 
-	// Token: 0x04005969 RID: 22889
+	// Token: 0x0400597E RID: 22910
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityPlayerLocal localPlayer;
 
-	// Token: 0x0400596A RID: 22890
+	// Token: 0x0400597F RID: 22911
 	public List<UISprite> waypointSpriteList = new List<UISprite>();
 
-	// Token: 0x0400596B RID: 22891
+	// Token: 0x04005980 RID: 22912
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<ulong> daytimeFormatter = new CachedStringFormatter<ulong>((ulong _worldTime) => ValueDisplayFormatters.WorldTime(_worldTime, Localization.Get("xuiDayTimeLong", false, null)));
 
-	// Token: 0x0400596C RID: 22892
+	// Token: 0x04005981 RID: 22913
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt dayFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x0400596D RID: 22893
+	// Token: 0x04005982 RID: 22914
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<int, int> timeFormatter = new CachedStringFormatter<int, int>((int _hour, int _min) => string.Format("{0:00}:{1:00}", _hour, _min));
 
-	// Token: 0x0400596E RID: 22894
+	// Token: 0x04005983 RID: 22915
 	public static bool ShowCompass = true;
 
-	// Token: 0x0400596F RID: 22895
+	// Token: 0x04005984 RID: 22916
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool showSleeperVolumes;
 }

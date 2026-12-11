@@ -1,18 +1,18 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000354 RID: 852
+// Token: 0x02000353 RID: 851
 [Preserve]
 public class XUiC_DiscordMainMenuFriends : XUiController
 {
-	// Token: 0x0600188A RID: 6282 RVA: 0x0008B83A File Offset: 0x00089A3A
+	// Token: 0x06001894 RID: 6292 RVA: 0x0008B94E File Offset: 0x00089B4E
 	public override void Init()
 	{
 		base.Init();
 		XUiC_DiscordMainMenuFriends.id = base.WindowGroup.Id;
 	}
 
-	// Token: 0x0600188B RID: 6283 RVA: 0x0008B854 File Offset: 0x00089A54
+	// Token: 0x06001895 RID: 6293 RVA: 0x0008B968 File Offset: 0x00089B68
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -21,7 +21,7 @@ public class XUiC_DiscordMainMenuFriends : XUiController
 		this.discordPendingActionsUpdate(DiscordManager.Instance.GetPendingActionsCount());
 	}
 
-	// Token: 0x0600188C RID: 6284 RVA: 0x0008B8A3 File Offset: 0x00089AA3
+	// Token: 0x06001896 RID: 6294 RVA: 0x0008B9B7 File Offset: 0x00089BB7
 	public override void OnClose()
 	{
 		DiscordManager.Instance.PendingActionsUpdate -= this.discordPendingActionsUpdate;
@@ -29,7 +29,7 @@ public class XUiC_DiscordMainMenuFriends : XUiController
 		base.OnClose();
 	}
 
-	// Token: 0x0600188D RID: 6285 RVA: 0x0008B8D7 File Offset: 0x00089AD7
+	// Token: 0x06001897 RID: 6295 RVA: 0x0008B9EB File Offset: 0x00089BEB
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -39,7 +39,7 @@ public class XUiC_DiscordMainMenuFriends : XUiController
 		}
 	}
 
-	// Token: 0x0600188E RID: 6286 RVA: 0x0008B908 File Offset: 0x00089B08
+	// Token: 0x06001898 RID: 6296 RVA: 0x0008BA1C File Offset: 0x00089C1C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void discordPendingActionsUpdate(int _pendingActionsCount)
 	{
@@ -47,14 +47,14 @@ public class XUiC_DiscordMainMenuFriends : XUiController
 		base.RefreshBindings();
 	}
 
-	// Token: 0x0600188F RID: 6287 RVA: 0x00089949 File Offset: 0x00087B49
+	// Token: 0x06001899 RID: 6297 RVA: 0x00089A5D File Offset: 0x00087C5D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void discordActivityJoining()
 	{
 		this.xui.playerUI.windowManager.Close(this.windowGroup, false);
 	}
 
-	// Token: 0x06001890 RID: 6288 RVA: 0x0008B91A File Offset: 0x00089B1A
+	// Token: 0x0600189A RID: 6298 RVA: 0x0008BA2E File Offset: 0x00089C2E
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -66,23 +66,23 @@ public class XUiC_DiscordMainMenuFriends : XUiController
 		return base.GetBindingValueInternal(ref _value, _bindingName);
 	}
 
-	// Token: 0x06001891 RID: 6289 RVA: 0x0008B940 File Offset: 0x00089B40
+	// Token: 0x0600189B RID: 6299 RVA: 0x0008BA54 File Offset: 0x00089C54
 	public static void ToggleWindow(XUi _xui)
 	{
 		_xui.playerUI.windowManager.SwitchVisible(XUiC_DiscordMainMenuFriends.id, false);
 	}
 
-	// Token: 0x06001892 RID: 6290 RVA: 0x0008B958 File Offset: 0x00089B58
+	// Token: 0x0600189C RID: 6300 RVA: 0x0008BA6C File Offset: 0x00089C6C
 	public new static bool IsOpen(XUi _xui)
 	{
 		return _xui.playerUI.windowManager.IsWindowOpen(XUiC_DiscordMainMenuFriends.id);
 	}
 
-	// Token: 0x04000FC2 RID: 4034
+	// Token: 0x04000FC5 RID: 4037
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string id = "";
 
-	// Token: 0x04000FC3 RID: 4035
+	// Token: 0x04000FC6 RID: 4038
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hasPendingActions;
 }

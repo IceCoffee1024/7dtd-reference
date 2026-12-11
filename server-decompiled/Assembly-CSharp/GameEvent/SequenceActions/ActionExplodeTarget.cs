@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019DC RID: 6620
+	// Token: 0x020019EE RID: 6638
 	[Preserve]
 	public class ActionExplodeTarget : ActionBaseTargetAction
 	{
-		// Token: 0x0600CAE4 RID: 51940 RVA: 0x004A0A64 File Offset: 0x0049EC64
+		// Token: 0x0600CB54 RID: 52052 RVA: 0x004A3D74 File Offset: 0x004A1F74
 		public override BaseAction.ActionCompleteStates PerformTargetAction(Entity target)
 		{
 			EntityAlive entityAlive = target as EntityAlive;
@@ -30,7 +30,7 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CAE5 RID: 51941 RVA: 0x004A0B60 File Offset: 0x0049ED60
+		// Token: 0x0600CB55 RID: 52053 RVA: 0x004A3E70 File Offset: 0x004A2070
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -44,7 +44,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseBool(ActionExplodeTarget.PropIgnoreHeatMap, ref this.ignoreHeatMap);
 		}
 
-		// Token: 0x0600CAE6 RID: 51942 RVA: 0x004A0BFC File Offset: 0x0049EDFC
+		// Token: 0x0600CB56 RID: 52054 RVA: 0x004A3F0C File Offset: 0x004A210C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -61,60 +61,60 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x0400991B RID: 39195
+		// Token: 0x04009986 RID: 39302
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string blastPowerText;
 
-		// Token: 0x0400991C RID: 39196
+		// Token: 0x04009987 RID: 39303
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string blockDamageText;
 
-		// Token: 0x0400991D RID: 39197
+		// Token: 0x04009988 RID: 39304
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string blockRadiusText;
 
-		// Token: 0x0400991E RID: 39198
+		// Token: 0x04009989 RID: 39305
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string entityDamageText;
 
-		// Token: 0x0400991F RID: 39199
+		// Token: 0x0400998A RID: 39306
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string entityRadiusText;
 
-		// Token: 0x04009920 RID: 39200
+		// Token: 0x0400998B RID: 39307
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public int particleIndex = 13;
 
-		// Token: 0x04009921 RID: 39201
+		// Token: 0x0400998C RID: 39308
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool ignoreHeatMap = true;
 
-		// Token: 0x04009922 RID: 39202
+		// Token: 0x0400998D RID: 39309
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string blockTags = "";
 
-		// Token: 0x04009923 RID: 39203
+		// Token: 0x0400998E RID: 39310
 		public static string PropBlastPower = "blast_power";
 
-		// Token: 0x04009924 RID: 39204
+		// Token: 0x0400998F RID: 39311
 		public static string PropBlockDamage = "block_damage";
 
-		// Token: 0x04009925 RID: 39205
+		// Token: 0x04009990 RID: 39312
 		public static string PropBlockRadius = "block_radius";
 
-		// Token: 0x04009926 RID: 39206
+		// Token: 0x04009991 RID: 39313
 		public static string PropBlockTags = "block_tags";
 
-		// Token: 0x04009927 RID: 39207
+		// Token: 0x04009992 RID: 39314
 		public static string PropEntityDamage = "entity_damage";
 
-		// Token: 0x04009928 RID: 39208
+		// Token: 0x04009993 RID: 39315
 		public static string PropEntityRadius = "entity_radius";
 
-		// Token: 0x04009929 RID: 39209
+		// Token: 0x04009994 RID: 39316
 		public static string PropParticleIndex = "particle_index";
 
-		// Token: 0x0400992A RID: 39210
+		// Token: 0x04009995 RID: 39317
 		public static string PropIgnoreHeatMap = "ignore_heatmap";
 	}
 }

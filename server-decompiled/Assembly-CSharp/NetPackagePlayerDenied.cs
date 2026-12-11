@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x0200082C RID: 2092
+// Token: 0x0200082D RID: 2093
 [Preserve]
 public class NetPackagePlayerDenied : NetPackage
 {
-	// Token: 0x17000686 RID: 1670
-	// (get) Token: 0x06003D1A RID: 15642 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000685 RID: 1669
+	// (get) Token: 0x06003D39 RID: 15673 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool FlushQueue
 	{
 		get
@@ -15,8 +15,8 @@ public class NetPackagePlayerDenied : NetPackage
 		}
 	}
 
-	// Token: 0x17000687 RID: 1671
-	// (get) Token: 0x06003D1B RID: 15643 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000686 RID: 1670
+	// (get) Token: 0x06003D3A RID: 15674 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedBeforeAuth
 	{
 		get
@@ -25,14 +25,14 @@ public class NetPackagePlayerDenied : NetPackage
 		}
 	}
 
-	// Token: 0x06003D1C RID: 15644 RVA: 0x0018641A File Offset: 0x0018461A
+	// Token: 0x06003D3B RID: 15675 RVA: 0x00186CC6 File Offset: 0x00184EC6
 	public NetPackagePlayerDenied Setup(GameUtils.KickPlayerData _kickData)
 	{
 		this.kickData = _kickData;
 		return this;
 	}
 
-	// Token: 0x06003D1D RID: 15645 RVA: 0x00186424 File Offset: 0x00184624
+	// Token: 0x06003D3C RID: 15676 RVA: 0x00186CD0 File Offset: 0x00184ED0
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.kickData.reason = (GameUtils.EKickReason)_reader.ReadInt32();
@@ -48,7 +48,7 @@ public class NetPackagePlayerDenied : NetPackage
 		}
 	}
 
-	// Token: 0x06003D1E RID: 15646 RVA: 0x001864A0 File Offset: 0x001846A0
+	// Token: 0x06003D3D RID: 15677 RVA: 0x00186D4C File Offset: 0x00184F4C
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -58,7 +58,7 @@ public class NetPackagePlayerDenied : NetPackage
 		_writer.Write(this.kickData.customReason);
 	}
 
-	// Token: 0x06003D1F RID: 15647 RVA: 0x001864FD File Offset: 0x001846FD
+	// Token: 0x06003D3E RID: 15678 RVA: 0x00186DA9 File Offset: 0x00184FA9
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (!this.processed)
@@ -69,8 +69,8 @@ public class NetPackagePlayerDenied : NetPackage
 		}
 	}
 
-	// Token: 0x17000688 RID: 1672
-	// (get) Token: 0x06003D20 RID: 15648 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x17000687 RID: 1671
+	// (get) Token: 0x06003D3F RID: 15679 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -79,10 +79,10 @@ public class NetPackagePlayerDenied : NetPackage
 		}
 	}
 
-	// Token: 0x040031BE RID: 12734
+	// Token: 0x040031D0 RID: 12752
 	public GameUtils.KickPlayerData kickData;
 
-	// Token: 0x040031BF RID: 12735
+	// Token: 0x040031D1 RID: 12753
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool processed;
 }

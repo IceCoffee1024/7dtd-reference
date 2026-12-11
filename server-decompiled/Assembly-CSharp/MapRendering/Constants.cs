@@ -3,11 +3,11 @@ using UnityEngine;
 
 namespace MapRendering
 {
-	// Token: 0x02001B09 RID: 6921
+	// Token: 0x02001B1B RID: 6939
 	public static class Constants
 	{
-		// Token: 0x17001A4F RID: 6735
-		// (get) Token: 0x0600D06D RID: 53357 RVA: 0x004B5B3D File Offset: 0x004B3D3D
+		// Token: 0x17001A65 RID: 6757
+		// (get) Token: 0x0600D0DD RID: 53469 RVA: 0x004B8E75 File Offset: 0x004B7075
 		public static int MAP_BLOCK_TO_CHUNK_DIV
 		{
 			get
@@ -16,8 +16,8 @@ namespace MapRendering
 			}
 		}
 
-		// Token: 0x17001A50 RID: 6736
-		// (get) Token: 0x0600D06E RID: 53358 RVA: 0x00228CF9 File Offset: 0x00226EF9
+		// Token: 0x17001A66 RID: 6758
+		// (get) Token: 0x0600D0DE RID: 53470 RVA: 0x00229FD5 File Offset: 0x002281D5
 		public static int MAP_REGION_TO_CHUNK_DIV
 		{
 			get
@@ -26,22 +26,22 @@ namespace MapRendering
 			}
 		}
 
-		// Token: 0x04009DBA RID: 40378
+		// Token: 0x04009E25 RID: 40485
 		public static readonly TextureFormat DefaultTextureFormat = TextureFormat.ARGB32;
 
-		// Token: 0x04009DBB RID: 40379
+		// Token: 0x04009E26 RID: 40486
 		public static int MapBlockSize = 128;
 
-		// Token: 0x04009DBC RID: 40380
+		// Token: 0x04009E27 RID: 40487
 		public const int MapChunkSize = 16;
 
-		// Token: 0x04009DBD RID: 40381
+		// Token: 0x04009E28 RID: 40488
 		public const int MapRegionSize = 512;
 
-		// Token: 0x04009DBE RID: 40382
+		// Token: 0x04009E29 RID: 40489
 		public static int Zoomlevels = 5;
 
-		// Token: 0x04009DBF RID: 40383
+		// Token: 0x04009E2A RID: 40490
 		public static string MapDirectory = string.Empty;
 	}
 }

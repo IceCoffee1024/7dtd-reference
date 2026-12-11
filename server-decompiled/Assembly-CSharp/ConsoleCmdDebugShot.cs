@@ -3,12 +3,12 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x0200020E RID: 526
+// Token: 0x0200020D RID: 525
 [Preserve]
 public class ConsoleCmdDebugShot : ConsoleCmdAbstract
 {
-	// Token: 0x1700015C RID: 348
-	// (get) Token: 0x06000FE6 RID: 4070 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x1700015B RID: 347
+	// (get) Token: 0x06000FF0 RID: 4080 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -17,8 +17,8 @@ public class ConsoleCmdDebugShot : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x1700015D RID: 349
-	// (get) Token: 0x06000FE7 RID: 4071 RVA: 0x00061906 File Offset: 0x0005FB06
+	// Token: 0x1700015C RID: 348
+	// (get) Token: 0x06000FF1 RID: 4081 RVA: 0x000618E2 File Offset: 0x0005FAE2
 	public override int DefaultPermissionLevel
 	{
 		get
@@ -27,8 +27,8 @@ public class ConsoleCmdDebugShot : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x1700015E RID: 350
-	// (get) Token: 0x06000FE8 RID: 4072 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x1700015D RID: 349
+	// (get) Token: 0x06000FF2 RID: 4082 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedInMainMenu
 	{
 		get
@@ -37,14 +37,14 @@ public class ConsoleCmdDebugShot : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06000FE9 RID: 4073 RVA: 0x000668B4 File Offset: 0x00064AB4
+	// Token: 0x06000FF3 RID: 4083 RVA: 0x00066890 File Offset: 0x00064A90
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "debugshot", "dbs" };
 	}
 
-	// Token: 0x06000FEA RID: 4074 RVA: 0x000668CC File Offset: 0x00064ACC
+	// Token: 0x06000FF4 RID: 4084 RVA: 0x000668A8 File Offset: 0x00064AA8
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		GUIWindowConsole.Close();
@@ -52,7 +52,7 @@ public class ConsoleCmdDebugShot : ConsoleCmdAbstract
 		ThreadManager.StartCoroutine(this.openWindowLater(flag));
 	}
 
-	// Token: 0x06000FEB RID: 4075 RVA: 0x00066907 File Offset: 0x00064B07
+	// Token: 0x06000FF5 RID: 4085 RVA: 0x000668E3 File Offset: 0x00064AE3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator openWindowLater(bool _savePerks)
 	{
@@ -61,14 +61,14 @@ public class ConsoleCmdDebugShot : ConsoleCmdAbstract
 		yield break;
 	}
 
-	// Token: 0x06000FEC RID: 4076 RVA: 0x00066916 File Offset: 0x00064B16
+	// Token: 0x06000FF6 RID: 4086 RVA: 0x000668F2 File Offset: 0x00064AF2
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Creates a screenshot with some debug information";
 	}
 
-	// Token: 0x06000FED RID: 4077 RVA: 0x0006691D File Offset: 0x00064B1D
+	// Token: 0x06000FF7 RID: 4087 RVA: 0x000668F9 File Offset: 0x00064AF9
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{

@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02000BD9 RID: 3033
+// Token: 0x02000BDA RID: 3034
 public static class TerrainAlignmentUtils
 {
-	// Token: 0x06005B17 RID: 23319 RVA: 0x00232F80 File Offset: 0x00231180
+	// Token: 0x06005B37 RID: 23351 RVA: 0x0023426C File Offset: 0x0023246C
 	public static bool AlignToTerrain(Block block, Vector3i _blockPos, BlockValue _blockValue, BlockEntityData _ebcd, TerrainAlignmentMode alignmentMode)
 	{
 		BlockShape shape = _blockValue.Block.shape;
@@ -128,11 +128,11 @@ public static class TerrainAlignmentUtils
 		return false;
 	}
 
-	// Token: 0x040046E0 RID: 18144
+	// Token: 0x040046F1 RID: 18161
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<Vector3> alignHighest = new List<Vector3>();
 
-	// Token: 0x040046E1 RID: 18145
+	// Token: 0x040046F2 RID: 18162
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<Vector3> alignHighest4 = new List<Vector3>();
 }

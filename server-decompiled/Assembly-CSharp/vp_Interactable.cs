@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02001613 RID: 5651
+// Token: 0x02001618 RID: 5656
 [RequireComponent(typeof(Collider))]
 public abstract class vp_Interactable : MonoBehaviour
 {
-	// Token: 0x0600AFDA RID: 45018 RVA: 0x004196B0 File Offset: 0x004178B0
+	// Token: 0x0600B013 RID: 45075 RVA: 0x0041BE90 File Offset: 0x0041A090
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Start()
 	{
@@ -21,7 +21,7 @@ public abstract class vp_Interactable : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AFDB RID: 45019 RVA: 0x00419709 File Offset: 0x00417909
+	// Token: 0x0600B014 RID: 45076 RVA: 0x0041BEE9 File Offset: 0x0041A0E9
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnEnable()
 	{
@@ -31,7 +31,7 @@ public abstract class vp_Interactable : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AFDC RID: 45020 RVA: 0x00419725 File Offset: 0x00417925
+	// Token: 0x0600B015 RID: 45077 RVA: 0x0041BF05 File Offset: 0x0041A105
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnDisable()
 	{
@@ -41,13 +41,13 @@ public abstract class vp_Interactable : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AFDD RID: 45021 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x0600B016 RID: 45078 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public virtual bool TryInteract(vp_FPPlayerEventHandler player)
 	{
 		return false;
 	}
 
-	// Token: 0x0600AFDE RID: 45022 RVA: 0x00419744 File Offset: 0x00417944
+	// Token: 0x0600B017 RID: 45079 RVA: 0x0041BF24 File Offset: 0x0041A124
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnTriggerEnter(Collider col)
 	{
@@ -72,68 +72,68 @@ public abstract class vp_Interactable : MonoBehaviour
 		this.TryInteract(this.m_Player);
 	}
 
-	// Token: 0x0600AFDF RID: 45023 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600B018 RID: 45080 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void FinishInteraction()
 	{
 	}
 
-	// Token: 0x0600AFE0 RID: 45024 RVA: 0x004197E0 File Offset: 0x004179E0
+	// Token: 0x0600B019 RID: 45081 RVA: 0x0041BFC0 File Offset: 0x0041A1C0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public vp_Interactable()
 	{
 	}
 
-	// Token: 0x04008337 RID: 33591
+	// Token: 0x0400835B RID: 33627
 	public vp_Interactable.vp_InteractType InteractType;
 
-	// Token: 0x04008338 RID: 33592
+	// Token: 0x0400835C RID: 33628
 	public List<string> RecipientTags = new List<string>();
 
-	// Token: 0x04008339 RID: 33593
+	// Token: 0x0400835D RID: 33629
 	public float InteractDistance;
 
-	// Token: 0x0400833A RID: 33594
+	// Token: 0x0400835E RID: 33630
 	public Texture m_InteractCrosshair;
 
-	// Token: 0x0400833B RID: 33595
+	// Token: 0x0400835F RID: 33631
 	public string InteractText = "";
 
-	// Token: 0x0400833C RID: 33596
+	// Token: 0x04008360 RID: 33632
 	public float DelayShowingText = 2f;
 
-	// Token: 0x0400833D RID: 33597
+	// Token: 0x04008361 RID: 33633
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Transform m_Transform;
 
-	// Token: 0x0400833E RID: 33598
+	// Token: 0x04008362 RID: 33634
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_FPController m_Controller;
 
-	// Token: 0x0400833F RID: 33599
+	// Token: 0x04008363 RID: 33635
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_FPCamera m_Camera;
 
-	// Token: 0x04008340 RID: 33600
+	// Token: 0x04008364 RID: 33636
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_WeaponHandler m_WeaponHandler;
 
-	// Token: 0x04008341 RID: 33601
+	// Token: 0x04008365 RID: 33637
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_FPPlayerEventHandler m_Player;
 
-	// Token: 0x02001614 RID: 5652
+	// Token: 0x02001619 RID: 5657
 	public enum vp_InteractType
 	{
-		// Token: 0x04008343 RID: 33603
+		// Token: 0x04008367 RID: 33639
 		Normal,
-		// Token: 0x04008344 RID: 33604
+		// Token: 0x04008368 RID: 33640
 		Trigger,
-		// Token: 0x04008345 RID: 33605
+		// Token: 0x04008369 RID: 33641
 		CollisionTrigger
 	}
 }

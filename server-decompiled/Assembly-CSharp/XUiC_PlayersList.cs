@@ -5,11 +5,11 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FC6 RID: 4038
+// Token: 0x02000FC8 RID: 4040
 [Preserve]
 public class XUiC_PlayersList : XUiController
 {
-	// Token: 0x06007EE4 RID: 32484 RVA: 0x00304668 File Offset: 0x00302868
+	// Token: 0x06007F0A RID: 32522 RVA: 0x00305ECC File Offset: 0x003040CC
 	public override void Init()
 	{
 		base.Init();
@@ -35,7 +35,7 @@ public class XUiC_PlayersList : XUiController
 		}
 	}
 
-	// Token: 0x06007EE5 RID: 32485 RVA: 0x00304780 File Offset: 0x00302980
+	// Token: 0x06007F0B RID: 32523 RVA: 0x00305FE4 File Offset: 0x003041E4
 	public override void Cleanup()
 	{
 		base.Cleanup();
@@ -44,7 +44,7 @@ public class XUiC_PlayersList : XUiController
 		PersistentPlayerList.OnPersistentAllyChangeEvent -= this.OnPlayerEventHandler;
 	}
 
-	// Token: 0x06007EE6 RID: 32486 RVA: 0x003047B6 File Offset: 0x003029B6
+	// Token: 0x06007F0C RID: 32524 RVA: 0x0030601A File Offset: 0x0030421A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onLocalPlayerChanged(EntityPlayerLocal _localPlayer)
 	{
@@ -59,7 +59,7 @@ public class XUiC_PlayersList : XUiController
 		}
 	}
 
-	// Token: 0x06007EE7 RID: 32487 RVA: 0x003047E8 File Offset: 0x003029E8
+	// Token: 0x06007F0D RID: 32525 RVA: 0x0030604C File Offset: 0x0030424C
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -89,7 +89,7 @@ public class XUiC_PlayersList : XUiController
 		this.windowGroup.isEscClosable = false;
 	}
 
-	// Token: 0x06007EE8 RID: 32488 RVA: 0x0030490C File Offset: 0x00302B0C
+	// Token: 0x06007F0E RID: 32526 RVA: 0x00306170 File Offset: 0x00304370
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -104,7 +104,7 @@ public class XUiC_PlayersList : XUiController
 		this.AllyCache.ClearAll();
 	}
 
-	// Token: 0x06007EE9 RID: 32489 RVA: 0x0030496C File Offset: 0x00302B6C
+	// Token: 0x06007F0F RID: 32527 RVA: 0x003061D0 File Offset: 0x003043D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updatePlayersList()
 	{
@@ -334,14 +334,14 @@ public class XUiC_PlayersList : XUiController
 		}
 	}
 
-	// Token: 0x06007EEA RID: 32490 RVA: 0x00305320 File Offset: 0x00303520
+	// Token: 0x06007F10 RID: 32528 RVA: 0x00306B84 File Offset: 0x00304D84
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnListEventHandler(PersistentPlayerData _ppData, PersistentPlayerData _otherPlayer, EnumPersistentPlayerDataReason _reason)
 	{
 		this.updatePlayersList();
 	}
 
-	// Token: 0x06007EEB RID: 32491 RVA: 0x00305328 File Offset: 0x00303528
+	// Token: 0x06007F11 RID: 32529 RVA: 0x00306B8C File Offset: 0x00304D8C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnPlayerEventHandler(PlatformUserIdentifierAbs source, PlatformUserIdentifierAbs target, AllyStore.AllyEvent allyEvent)
 	{
@@ -383,10 +383,13 @@ public class XUiC_PlayersList : XUiController
 			AllyStore allies = GameManager.Instance.persistentPlayers.Allies;
 			this.AllyCache.SetStatus(source, target, allies.GetStatus(source, target));
 		}
-		this.updatePlayersList();
+		if (base.IsOpen)
+		{
+			this.updatePlayersList();
+		}
 	}
 
-	// Token: 0x06007EEC RID: 32492 RVA: 0x00305474 File Offset: 0x00303674
+	// Token: 0x06007F12 RID: 32530 RVA: 0x00306CE0 File Offset: 0x00304EE0
 	public void AddInvitePress(int _otherPlayerId)
 	{
 		PersistentPlayerData playerDataFromEntityID = GameManager.Instance.persistentPlayers.GetPlayerDataFromEntityID(_otherPlayerId);
@@ -396,7 +399,7 @@ public class XUiC_PlayersList : XUiController
 		this.updatePlayersList();
 	}
 
-	// Token: 0x06007EED RID: 32493 RVA: 0x003054CC File Offset: 0x003036CC
+	// Token: 0x06007F13 RID: 32531 RVA: 0x00306D38 File Offset: 0x00304F38
 	public void RemoveInvitePress(PersistentPlayerData _otherPpData)
 	{
 		PlatformUserIdentifierAbs internalLocalUserIdentifier = PlatformManager.InternalLocalUserIdentifier;
@@ -405,7 +408,7 @@ public class XUiC_PlayersList : XUiController
 		this.updatePlayersList();
 	}
 
-	// Token: 0x06007EEE RID: 32494 RVA: 0x00305514 File Offset: 0x00303714
+	// Token: 0x06007F14 RID: 32532 RVA: 0x00306D80 File Offset: 0x00304F80
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int PlayerComparator(PersistentPlayerData a, PersistentPlayerData b)
 	{
@@ -445,7 +448,7 @@ public class XUiC_PlayersList : XUiController
 		return -1;
 	}
 
-	// Token: 0x06007EEF RID: 32495 RVA: 0x003055F0 File Offset: 0x003037F0
+	// Token: 0x06007F15 RID: 32533 RVA: 0x00306E5C File Offset: 0x0030505C
 	public void ShowOnMap(int _playerId)
 	{
 		Entity entity = GameManager.Instance.World.GetEntity(_playerId);
@@ -457,7 +460,7 @@ public class XUiC_PlayersList : XUiController
 		((XUiC_MapArea)this.xui.GetWindow("mapArea").Controller).PositionMapAt(entity.GetPosition());
 	}
 
-	// Token: 0x06007EF0 RID: 32496 RVA: 0x00305658 File Offset: 0x00303858
+	// Token: 0x06007F16 RID: 32534 RVA: 0x00306EC4 File Offset: 0x003050C4
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -469,50 +472,50 @@ public class XUiC_PlayersList : XUiController
 		}
 	}
 
-	// Token: 0x04005E30 RID: 24112
+	// Token: 0x04005E45 RID: 24133
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Grid playerList;
 
-	// Token: 0x04005E31 RID: 24113
+	// Token: 0x04005E46 RID: 24134
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_PlayersListEntry[] playerEntries;
 
-	// Token: 0x04005E32 RID: 24114
+	// Token: 0x04005E47 RID: 24135
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_Paging playerPager;
 
-	// Token: 0x04005E33 RID: 24115
+	// Token: 0x04005E48 RID: 24136
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label numberOfPlayers;
 
-	// Token: 0x04005E34 RID: 24116
+	// Token: 0x04005E49 RID: 24137
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite reportHeaderSprite;
 
-	// Token: 0x04005E35 RID: 24117
+	// Token: 0x04005E4A RID: 24138
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PersistentPlayerList persistentPlayerList;
 
-	// Token: 0x04005E36 RID: 24118
+	// Token: 0x04005E4B RID: 24139
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float updateLimiter;
 
-	// Token: 0x04005E37 RID: 24119
+	// Token: 0x04005E4C RID: 24140
 	public readonly AllyStore AllyCache = new AllyStore();
 
-	// Token: 0x04005E38 RID: 24120
+	// Token: 0x04005E4D RID: 24141
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<PersistentPlayerData> sortedPlayerList = new List<PersistentPlayerData>();
 
-	// Token: 0x04005E39 RID: 24121
+	// Token: 0x04005E4E RID: 24142
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string twitchDisabled = "";
 
-	// Token: 0x04005E3A RID: 24122
+	// Token: 0x04005E4F RID: 24143
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string twitchSafe = "";
 
-	// Token: 0x04005E3B RID: 24123
+	// Token: 0x04005E50 RID: 24144
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bOpened;
 }

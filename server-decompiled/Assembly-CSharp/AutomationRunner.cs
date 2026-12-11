@@ -10,51 +10,51 @@ using UnityEngine;
 // Token: 0x02000079 RID: 121
 public class AutomationRunner
 {
-	// Token: 0x06000247 RID: 583 RVA: 0x00012D78 File Offset: 0x00010F78
+	// Token: 0x06000246 RID: 582 RVA: 0x00012BAC File Offset: 0x00010DAC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AutomationRunner()
 	{
 	}
 
-	// Token: 0x1700003C RID: 60
-	// (get) Token: 0x06000248 RID: 584 RVA: 0x00012D8B File Offset: 0x00010F8B
-	// (set) Token: 0x06000249 RID: 585 RVA: 0x00012D93 File Offset: 0x00010F93
+	// Token: 0x1700003B RID: 59
+	// (get) Token: 0x06000247 RID: 583 RVA: 0x00012BBF File Offset: 0x00010DBF
+	// (set) Token: 0x06000248 RID: 584 RVA: 0x00012BC7 File Offset: 0x00010DC7
 	public bool IsRunning
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x1700003D RID: 61
-	// (get) Token: 0x0600024A RID: 586 RVA: 0x00012D9C File Offset: 0x00010F9C
-	// (set) Token: 0x0600024B RID: 587 RVA: 0x00012DA4 File Offset: 0x00010FA4
+	// Token: 0x1700003C RID: 60
+	// (get) Token: 0x06000249 RID: 585 RVA: 0x00012BD0 File Offset: 0x00010DD0
+	// (set) Token: 0x0600024A RID: 586 RVA: 0x00012BD8 File Offset: 0x00010DD8
 	public AutomationScript CurrentScript
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	} = new AutomationScript();
 
-	// Token: 0x0600024C RID: 588 RVA: 0x00012DAD File Offset: 0x00010FAD
+	// Token: 0x0600024B RID: 587 RVA: 0x00012BE1 File Offset: 0x00010DE1
 	public bool LoadScript(AutomationScript script)
 	{
 		Log.Error("[AutomationRunner] Disabled for this build type.");
 		return false;
 	}
 
-	// Token: 0x0600024D RID: 589 RVA: 0x00012DBA File Offset: 0x00010FBA
+	// Token: 0x0600024C RID: 588 RVA: 0x00012BEE File Offset: 0x00010DEE
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public void LoadScriptUnchecked(AutomationScript script)
 	{
 		Log.Error("[AutomationRunner] Disabled for this build type.");
 	}
 
-	// Token: 0x0600024E RID: 590 RVA: 0x00012DBA File Offset: 0x00010FBA
+	// Token: 0x0600024D RID: 589 RVA: 0x00012BEE File Offset: 0x00010DEE
 	public void StartRuns()
 	{
 		Log.Error("[AutomationRunner] Disabled for this build type.");
 	}
 
-	// Token: 0x0600024F RID: 591 RVA: 0x00012DC6 File Offset: 0x00010FC6
+	// Token: 0x0600024E RID: 590 RVA: 0x00012BFA File Offset: 0x00010DFA
 	public void Abort()
 	{
 		if (!this.IsRunning)
@@ -66,7 +66,7 @@ public class AutomationRunner
 		Log.Out("[AutomationRunner] Abort requested — finishing current step.");
 	}
 
-	// Token: 0x06000250 RID: 592 RVA: 0x00012DEC File Offset: 0x00010FEC
+	// Token: 0x0600024F RID: 591 RVA: 0x00012C20 File Offset: 0x00010E20
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator RunScript(AutomationScript script)
 	{
@@ -92,7 +92,7 @@ public class AutomationRunner
 		yield break;
 	}
 
-	// Token: 0x06000251 RID: 593 RVA: 0x00012E02 File Offset: 0x00011002
+	// Token: 0x06000250 RID: 592 RVA: 0x00012C36 File Offset: 0x00010E36
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator ExecutePerfSession(AutomationScript script, int startIndex, int endIndex)
 	{
@@ -144,7 +144,7 @@ public class AutomationRunner
 		yield break;
 	}
 
-	// Token: 0x06000252 RID: 594 RVA: 0x00012E28 File Offset: 0x00011028
+	// Token: 0x06000251 RID: 593 RVA: 0x00012C5C File Offset: 0x00010E5C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int FindMatchingEnd(AutomationScript script, int startIndex)
 	{
@@ -159,7 +159,7 @@ public class AutomationRunner
 		return script.steps.Count;
 	}
 
-	// Token: 0x06000253 RID: 595 RVA: 0x00012E78 File Offset: 0x00011078
+	// Token: 0x06000252 RID: 594 RVA: 0x00012CAC File Offset: 0x00010EAC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static EntityPlayerLocal GetPlayer()
 	{
@@ -171,7 +171,7 @@ public class AutomationRunner
 		return world.GetPrimaryPlayer();
 	}
 
-	// Token: 0x06000254 RID: 596 RVA: 0x00012E8F File Offset: 0x0001108F
+	// Token: 0x06000253 RID: 595 RVA: 0x00012CC3 File Offset: 0x00010EC3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator ExecuteStep(AutomationStep step, int runIndex, string sessionDir)
 	{
@@ -184,7 +184,7 @@ public class AutomationRunner
 			if (GameManager.Instance.World != null)
 			{
 				Log.Out("[AutomationRunner] LoadGame: world already loaded — skipping.");
-				goto IL_0A0C;
+				goto IL_0A0D;
 			}
 			GamePrefs.Set(EnumGamePrefs.GameWorld, step.world);
 			GamePrefs.Set(EnumGamePrefs.GameName, step.gameName);
@@ -206,7 +206,7 @@ public class AutomationRunner
 				yield return null;
 			}
 			Log.Out("[AutomationRunner] LoadGame: world loaded and ready.");
-			goto IL_0A0C;
+			goto IL_0A0D;
 		}
 		case AutomationStep.StepType.PreparePlayer:
 		{
@@ -220,7 +220,7 @@ public class AutomationRunner
 			player2.IsNoCollisionMode.Value = true;
 			player2.IsFlyMode.Value = true;
 			player2.IsSpectator = true;
-			player2.Buffs.AddBuff("god", -1, true, false, -1f);
+			player2.Buffs.AddBuff("god", -1, true, false, -1f, null);
 			GameManager.Instance.World.SetTimeJump(12000UL, true);
 			List<Entity> list = new List<Entity>(GameManager.Instance.World.Entities.list);
 			for (int j = 0; j < list.Count; j++)
@@ -232,7 +232,7 @@ public class AutomationRunner
 				}
 			}
 			GameStats.Set(EnumGameStats.TimeOfDayIncPerSec, 0);
-			goto IL_0A0C;
+			goto IL_0A0D;
 		}
 		case AutomationStep.StepType.Teleport:
 		{
@@ -250,11 +250,11 @@ public class AutomationRunner
 			yield return null;
 			yield return null;
 			Log.Out(string.Format("[AutomationRunner] Teleport: settled at {0}.", step.position));
-			goto IL_0A0C;
+			goto IL_0A0D;
 		}
 		case AutomationStep.StepType.Wait:
 			yield return new WaitForSeconds(step.duration);
-			goto IL_0A0C;
+			goto IL_0A0D;
 		case AutomationStep.StepType.MoveLine:
 		{
 			EntityPlayerLocal player3 = AutomationRunner.GetPlayer();
@@ -276,7 +276,7 @@ public class AutomationRunner
 			{
 				yield return null;
 			}
-			goto IL_0A0C;
+			goto IL_0A0D;
 		}
 		case AutomationStep.StepType.Orbit:
 		{
@@ -295,7 +295,7 @@ public class AutomationRunner
 			{
 				yield return null;
 			}
-			goto IL_0A0C;
+			goto IL_0A0D;
 		}
 		case AutomationStep.StepType.WaitForChunksLoaded:
 		{
@@ -314,36 +314,36 @@ public class AutomationRunner
 			Log.Out("[AutomationRunner] WaitForChunksLoaded: waiting for chunks to load...");
 			yield return ProfilerGameUtils.WaitForChunksAroundObserverToLoad(chunkObserver, ChunkConditions.Displayed);
 			Log.Out("[AutomationRunner] WaitForChunksLoaded: chunks loaded.");
-			goto IL_0A0C;
+			goto IL_0A0D;
 		}
 		case AutomationStep.StepType.StartPerfCapture:
 		{
 			string text = (string.IsNullOrEmpty(step.capturePrefix) ? string.Format("run_{0:D2}", runIndex + 1) : string.Format("{0}_{1:D2}", step.capturePrefix, runIndex + 1));
 			PerformanceProfiler.StartCapture(sessionDir, text, step.targetFps);
-			goto IL_0A0C;
+			goto IL_0A0D;
 		}
 		case AutomationStep.StepType.StopPerfCapture:
 			if (PerformanceProfiler.IsCapturing())
 			{
 				PerformanceProfiler.StopCapture(true);
-				goto IL_0A0C;
+				goto IL_0A0D;
 			}
 			Log.Warning("[AutomationRunner] StopPerfCapture step: no capture in progress.");
-			goto IL_0A0C;
+			goto IL_0A0D;
 		case AutomationStep.StepType.ExitToMenu:
 			Log.Out("[AutomationRunner] ExitToMenu: disconnecting and returning to main menu.");
 			GameManager.Instance.Disconnect();
-			goto IL_0A0C;
+			goto IL_0A0D;
 		case AutomationStep.StepType.Cleanup:
 			ModEvents.GameStartDone.UnregisterHandler(new ModEvents.ModEventHandlerDelegate<ModEvents.SGameStartDoneData>(this.OnGameStartDone));
 			Log.Out("[AutomationRunner] Cleanup: event handlers unregistered.");
-			goto IL_0A0C;
+			goto IL_0A0D;
 		case AutomationStep.StepType.AutomationComplete:
 		{
 			if (string.IsNullOrEmpty(step.url))
 			{
 				Log.Warning("[AutomationRunner] AutomationComplete: no url configured — skipping callback.");
-				goto IL_0A0C;
+				goto IL_0A0D;
 			}
 			this.IsAwaitingShutdown = true;
 			CS$<>8__locals1.callbackUrl = step.url;
@@ -368,24 +368,24 @@ public class AutomationRunner
 			if (CS$<>8__locals1.postOk)
 			{
 				Log.Out("[AutomationRunner] AutomationComplete: callback sent successfully.");
-				goto IL_0A0C;
+				goto IL_0A0D;
 			}
 			if (!CS$<>8__locals1.postDone)
 			{
 				Log.Error("[AutomationRunner] AutomationComplete: callback timed out.");
-				goto IL_0A0C;
+				goto IL_0A0D;
 			}
-			goto IL_0A0C;
+			goto IL_0A0D;
 		}
 		case AutomationStep.StepType.LogError:
 			Log.Error(step.text);
-			goto IL_0A0C;
+			goto IL_0A0D;
 		case AutomationStep.StepType.DeleteSave:
 		{
 			if (GameManager.Instance.World != null)
 			{
 				Log.Out("[AutomationRunner] DeleteSave: Can only be run while not in a game.");
-				goto IL_0A0C;
+				goto IL_0A0D;
 			}
 			string saveGameDir = GameIO.GetSaveGameDir(step.world, step.gameName, PlatformManager.MultiPlatform.UserDataRoaming.DefaultSaveStorage);
 			if (SdDirectory.Exists(saveGameDir))
@@ -393,14 +393,14 @@ public class AutomationRunner
 				SdDirectory.Delete(saveGameDir, true);
 				SaveDataUtils.SaveDataManager.CommitSync();
 				Log.Out(string.Concat(new string[] { "[AutomationRunner] DeleteSave: Save ", step.world, "/", step.gameName, " deleted." }));
-				goto IL_0A0C;
+				goto IL_0A0D;
 			}
 			Log.Out("[AutomationRunner] DeleteSave: Save not found.");
-			goto IL_0A0C;
+			goto IL_0A0D;
 		}
 		case AutomationStep.StepType.ConsoleCmd:
 			GUIWindowConsole.AddLines(SingletonMonoBehaviour<SdtdConsole>.Instance.ExecuteSync(step.text, null));
-			goto IL_0A0C;
+			goto IL_0A0D;
 		case AutomationStep.StepType.MovePingPong:
 		{
 			EntityPlayerLocal player = AutomationRunner.GetPlayer();
@@ -435,34 +435,34 @@ public class AutomationRunner
 				CS$<>8__locals4 = null;
 				num = i;
 			}
-			goto IL_0A0C;
+			goto IL_0A0D;
 		}
 		}
 		Log.Warning(string.Format("[AutomationRunner] Unknown step type '{0}' — skipping.", step.type));
-		IL_0A0C:
+		IL_0A0D:
 		yield break;
 	}
 
-	// Token: 0x06000255 RID: 597 RVA: 0x00012EB3 File Offset: 0x000110B3
+	// Token: 0x06000254 RID: 596 RVA: 0x00012CE7 File Offset: 0x00010EE7
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnGameStartDone(ref ModEvents.SGameStartDoneData _data)
 	{
 		this._gameStartDone = true;
 	}
 
-	// Token: 0x06000256 RID: 598 RVA: 0x00012EBC File Offset: 0x000110BC
+	// Token: 0x06000255 RID: 597 RVA: 0x00012CF0 File Offset: 0x00010EF0
 	public bool RestartAllowed()
 	{
 		return !this.IsRunning && !this.IsAwaitingShutdown;
 	}
 
-	// Token: 0x06000257 RID: 599 RVA: 0x00012ED1 File Offset: 0x000110D1
+	// Token: 0x06000256 RID: 598 RVA: 0x00012D05 File Offset: 0x00010F05
 	public static string GetAutomationDataPath()
 	{
 		return GameIO.GetPostTerminationAccessiblePath() + "Automation/";
 	}
 
-	// Token: 0x06000258 RID: 600 RVA: 0x00012EE4 File Offset: 0x000110E4
+	// Token: 0x06000257 RID: 599 RVA: 0x00012D18 File Offset: 0x00010F18
 	public static void InitialiseLogging()
 	{
 		string text = AutomationRunner.GetAutomationDataPath() + "Logs/";

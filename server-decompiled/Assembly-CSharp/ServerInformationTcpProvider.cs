@@ -3,11 +3,11 @@ using System.Net;
 using System.Net.Sockets;
 using System.Text;
 
-// Token: 0x020008B0 RID: 2224
+// Token: 0x020008B1 RID: 2225
 public class ServerInformationTcpProvider
 {
-	// Token: 0x170006D0 RID: 1744
-	// (get) Token: 0x06003FE8 RID: 16360 RVA: 0x00192700 File Offset: 0x00190900
+	// Token: 0x170006CF RID: 1743
+	// (get) Token: 0x06004007 RID: 16391 RVA: 0x00192FE0 File Offset: 0x001911E0
 	public static ServerInformationTcpProvider Instance
 	{
 		get
@@ -21,14 +21,14 @@ public class ServerInformationTcpProvider
 		}
 	}
 
-	// Token: 0x06003FE9 RID: 16361 RVA: 0x00192716 File Offset: 0x00190916
+	// Token: 0x06004008 RID: 16392 RVA: 0x00192FF6 File Offset: 0x001911F6
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ServerInformationTcpProvider()
 	{
 		this.gameInfoProviderCallback = new AsyncCallback(this.AcceptTcpClient);
 	}
 
-	// Token: 0x06003FEA RID: 16362 RVA: 0x0019274C File Offset: 0x0019094C
+	// Token: 0x06004009 RID: 16393 RVA: 0x0019302C File Offset: 0x0019122C
 	public void StartServer()
 	{
 		object obj = this.gameInfoLock;
@@ -46,12 +46,12 @@ public class ServerInformationTcpProvider
 			}
 			catch (Exception ex)
 			{
-				Log.Exception(ex);
+				Log.Exception(ex, "Failed to start server", "Engine.Net", new SdtdErrorCodes?(SdtdErrorCodes.NetworkServerError));
 			}
 		}
 	}
 
-	// Token: 0x06003FEB RID: 16363 RVA: 0x00192804 File Offset: 0x00190A04
+	// Token: 0x0600400A RID: 16394 RVA: 0x001930F8 File Offset: 0x001912F8
 	public void StopServer()
 	{
 		object obj = this.gameInfoLock;
@@ -70,13 +70,13 @@ public class ServerInformationTcpProvider
 		}
 	}
 
-	// Token: 0x06003FEC RID: 16364 RVA: 0x00192898 File Offset: 0x00190A98
+	// Token: 0x0600400B RID: 16395 RVA: 0x0019318C File Offset: 0x0019138C
 	public string GetServerPorts()
 	{
 		return GamePrefs.GetInt(EnumGamePrefs.ServerPort).ToString() + "/TCP";
 	}
 
-	// Token: 0x06003FED RID: 16365 RVA: 0x001928C0 File Offset: 0x00190AC0
+	// Token: 0x0600400C RID: 16396 RVA: 0x001931B4 File Offset: 0x001913B4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateServer(GameServerInfo _gameServerInfo)
 	{
@@ -90,7 +90,7 @@ public class ServerInformationTcpProvider
 		}
 	}
 
-	// Token: 0x06003FEE RID: 16366 RVA: 0x0019290C File Offset: 0x00190B0C
+	// Token: 0x0600400D RID: 16397 RVA: 0x00193200 File Offset: 0x00191400
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void AcceptTcpClient(IAsyncResult _asyncResult)
 	{
@@ -145,8 +145,7 @@ public class ServerInformationTcpProvider
 						}
 						catch (Exception ex2)
 						{
-							Log.Error("[NET] Could not provide server information on the info port:");
-							Log.Exception(ex2);
+							Log.Exception(ex2, "Could not provide server information on the info port:", "Engine.Net", new SdtdErrorCodes?(SdtdErrorCodes.EncodingError));
 						}
 					}
 					stream.WriteByte((byte)(this.bufferLength / 10000 % 10 + 48));
@@ -168,30 +167,30 @@ public class ServerInformationTcpProvider
 		}
 	}
 
-	// Token: 0x040033DE RID: 13278
+	// Token: 0x040033F0 RID: 13296
 	public const int BufferSize = 32768;
 
-	// Token: 0x040033DF RID: 13279
+	// Token: 0x040033F1 RID: 13297
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static ServerInformationTcpProvider instance;
 
-	// Token: 0x040033E0 RID: 13280
+	// Token: 0x040033F2 RID: 13298
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly object gameInfoLock = new object();
 
-	// Token: 0x040033E1 RID: 13281
+	// Token: 0x040033F3 RID: 13299
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TcpListener gameInfoProvider;
 
-	// Token: 0x040033E2 RID: 13282
+	// Token: 0x040033F4 RID: 13300
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly AsyncCallback gameInfoProviderCallback;
 
-	// Token: 0x040033E3 RID: 13283
+	// Token: 0x040033F5 RID: 13301
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly byte[] buffer = new byte[32768];
 
-	// Token: 0x040033E4 RID: 13284
+	// Token: 0x040033F6 RID: 13302
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int bufferLength;
 }

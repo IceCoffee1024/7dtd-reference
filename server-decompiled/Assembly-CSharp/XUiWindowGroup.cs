@@ -2,19 +2,19 @@
 using System.Collections.Generic;
 using Platform;
 
-// Token: 0x020011AF RID: 4527
+// Token: 0x020011B2 RID: 4530
 public class XUiWindowGroup : GUIWindow
 {
-	// Token: 0x1700118D RID: 4493
-	// (get) Token: 0x0600909C RID: 37020 RVA: 0x00366BAA File Offset: 0x00364DAA
-	// (set) Token: 0x0600909D RID: 37021 RVA: 0x00366BB2 File Offset: 0x00364DB2
+	// Token: 0x17001190 RID: 4496
+	// (get) Token: 0x060090C5 RID: 37061 RVA: 0x003686BA File Offset: 0x003668BA
+	// (set) Token: 0x060090C6 RID: 37062 RVA: 0x003686C2 File Offset: 0x003668C2
 	public bool Initialized
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x0600909E RID: 37022 RVA: 0x00366BBC File Offset: 0x00364DBC
+	// Token: 0x060090C7 RID: 37063 RVA: 0x003686CC File Offset: 0x003668CC
 	public XUiWindowGroup(XUi _xui, string _id, XUiWindowGroup.EHasActionSetFor _hasActionSetFor, string _defaultSelectedName, int _stackPanelYOffset, int _stackPanelPadding, bool _openBackpackOnOpen, bool _closeCompassOnOpen)
 		: base(_id)
 	{
@@ -36,7 +36,7 @@ public class XUiWindowGroup : GUIWindow
 		this.closeCompassOnOpen = _closeCompassOnOpen;
 	}
 
-	// Token: 0x0600909F RID: 37023 RVA: 0x00366C80 File Offset: 0x00364E80
+	// Token: 0x060090C8 RID: 37064 RVA: 0x00368790 File Offset: 0x00366990
 	public void Init()
 	{
 		if (this.Initialized)
@@ -58,7 +58,7 @@ public class XUiWindowGroup : GUIWindow
 		this.Initialized = true;
 	}
 
-	// Token: 0x060090A0 RID: 37024 RVA: 0x00366D38 File Offset: 0x00364F38
+	// Token: 0x060090C9 RID: 37065 RVA: 0x00368848 File Offset: 0x00366A48
 	public override void Cleanup()
 	{
 		if (this.cleanedUp)
@@ -74,7 +74,7 @@ public class XUiWindowGroup : GUIWindow
 		this.Controller.Cleanup();
 	}
 
-	// Token: 0x060090A1 RID: 37025 RVA: 0x00366D98 File Offset: 0x00364F98
+	// Token: 0x060090CA RID: 37066 RVA: 0x003688A8 File Offset: 0x00366AA8
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -111,7 +111,7 @@ public class XUiWindowGroup : GUIWindow
 		this.hasActionSetThisOpen = flag;
 	}
 
-	// Token: 0x060090A2 RID: 37026 RVA: 0x00366E6C File Offset: 0x0036506C
+	// Token: 0x060090CB RID: 37067 RVA: 0x0036897C File Offset: 0x00366B7C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void applyDefaultSelectedView()
 	{
@@ -133,7 +133,7 @@ public class XUiWindowGroup : GUIWindow
 		Log.Warning("Could not find selectable element " + this.defaultSelectedView + " in WindowGroup " + this.Id);
 	}
 
-	// Token: 0x060090A3 RID: 37027 RVA: 0x00366EEC File Offset: 0x003650EC
+	// Token: 0x060090CC RID: 37068 RVA: 0x003689FC File Offset: 0x00366BFC
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -159,13 +159,13 @@ public class XUiWindowGroup : GUIWindow
 		popupMenuWindow.Close();
 	}
 
-	// Token: 0x060090A4 RID: 37028 RVA: 0x00366F7C File Offset: 0x0036517C
+	// Token: 0x060090CD RID: 37069 RVA: 0x00368A8C File Offset: 0x00366C8C
 	public override bool HasActionSet()
 	{
 		return this.hasActionSetThisOpen;
 	}
 
-	// Token: 0x060090A5 RID: 37029 RVA: 0x00366F84 File Offset: 0x00365184
+	// Token: 0x060090CE RID: 37070 RVA: 0x00368A94 File Offset: 0x00366C94
 	public bool HasStackPanelWindows()
 	{
 		if (this.Controller == null)
@@ -185,65 +185,65 @@ public class XUiWindowGroup : GUIWindow
 		return false;
 	}
 
-	// Token: 0x040069DA RID: 27098
+	// Token: 0x040069F0 RID: 27120
 	public readonly XUi xui;
 
-	// Token: 0x040069DB RID: 27099
+	// Token: 0x040069F1 RID: 27121
 	public XUiController Controller;
 
-	// Token: 0x040069DD RID: 27101
+	// Token: 0x040069F3 RID: 27123
 	public readonly bool LeftPanelVAlignTop = true;
 
-	// Token: 0x040069DE RID: 27102
+	// Token: 0x040069F4 RID: 27124
 	public readonly bool RightPanelVAlignTop = true;
 
-	// Token: 0x040069DF RID: 27103
+	// Token: 0x040069F5 RID: 27125
 	public readonly int StackPanelYOffset = 457;
 
-	// Token: 0x040069E0 RID: 27104
+	// Token: 0x040069F6 RID: 27126
 	public readonly int StackPanelPadding = 9;
 
-	// Token: 0x040069E1 RID: 27105
+	// Token: 0x040069F7 RID: 27127
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly bool openBackpackOnOpen;
 
-	// Token: 0x040069E2 RID: 27106
+	// Token: 0x040069F8 RID: 27128
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly bool closeCompassOnOpen;
 
-	// Token: 0x040069E3 RID: 27107
+	// Token: 0x040069F9 RID: 27129
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly string defaultSelectedView;
 
-	// Token: 0x040069E4 RID: 27108
+	// Token: 0x040069FA RID: 27130
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiWindowGroup.EHasActionSetFor hasActionSetFor;
 
-	// Token: 0x040069E5 RID: 27109
+	// Token: 0x040069FB RID: 27131
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hasActionSetThisOpen = true;
 
-	// Token: 0x040069E6 RID: 27110
+	// Token: 0x040069FC RID: 27132
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<XUiV_Window> windows = new List<XUiV_Window>();
 
-	// Token: 0x040069E7 RID: 27111
+	// Token: 0x040069FD RID: 27133
 	public readonly IReadOnlyList<XUiV_Window> Windows;
 
-	// Token: 0x040069E8 RID: 27112
+	// Token: 0x040069FE RID: 27134
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool cleanedUp;
 
-	// Token: 0x020011B0 RID: 4528
+	// Token: 0x020011B3 RID: 4531
 	public enum EHasActionSetFor
 	{
-		// Token: 0x040069EA RID: 27114
+		// Token: 0x04006A00 RID: 27136
 		Both,
-		// Token: 0x040069EB RID: 27115
+		// Token: 0x04006A01 RID: 27137
 		OnlyController,
-		// Token: 0x040069EC RID: 27116
+		// Token: 0x04006A02 RID: 27138
 		OnlyKeyboard,
-		// Token: 0x040069ED RID: 27117
+		// Token: 0x04006A03 RID: 27139
 		None
 	}
 }

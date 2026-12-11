@@ -4,17 +4,17 @@ using UnityEngine;
 // Token: 0x02000078 RID: 120
 public class ScreenshotData : MonoBehaviour
 {
-	// Token: 0x06000243 RID: 579 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000242 RID: 578 RVA: 0x000027FC File Offset: 0x000009FC
 	public void Start()
 	{
 	}
 
-	// Token: 0x06000244 RID: 580 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000243 RID: 579 RVA: 0x000027FC File Offset: 0x000009FC
 	public void Update()
 	{
 	}
 
-	// Token: 0x06000245 RID: 581 RVA: 0x00012CE4 File Offset: 0x00010EE4
+	// Token: 0x06000244 RID: 580 RVA: 0x00012B18 File Offset: 0x00010D18
 	public void OnGUI()
 	{
 		if (GameManager.Instance == null || GameManager.Instance.World == null || GameManager.Instance.World.GetPrimaryPlayer() == null)

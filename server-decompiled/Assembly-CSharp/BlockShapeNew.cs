@@ -9,7 +9,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockShapeNew : BlockShape
 {
-	// Token: 0x06000CF5 RID: 3317 RVA: 0x00051F29 File Offset: 0x00050129
+	// Token: 0x06000CFF RID: 3327 RVA: 0x00051FB5 File Offset: 0x000501B5
 	[PublicizedFrom(EAccessModifier.Private)]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public void ThreadDataInit()
@@ -20,7 +20,7 @@ public class BlockShapeNew : BlockShape
 		}
 	}
 
-	// Token: 0x06000CF6 RID: 3318 RVA: 0x00051F41 File Offset: 0x00050141
+	// Token: 0x06000D00 RID: 3328 RVA: 0x00051FCD File Offset: 0x000501CD
 	public BlockShapeNew()
 	{
 		this.IsSolidCube = false;
@@ -28,7 +28,7 @@ public class BlockShapeNew : BlockShape
 		this.IsRotatable = true;
 	}
 
-	// Token: 0x06000CF7 RID: 3319 RVA: 0x00051F60 File Offset: 0x00050160
+	// Token: 0x06000D01 RID: 3329 RVA: 0x00051FEC File Offset: 0x000501EC
 	public override void Init(Block _block)
 	{
 		this.ShapeName = _block.Properties.GetValue("Model");
@@ -132,7 +132,7 @@ public class BlockShapeNew : BlockShape
 		}
 	}
 
-	// Token: 0x06000CF8 RID: 3320 RVA: 0x000522C0 File Offset: 0x000504C0
+	// Token: 0x06000D02 RID: 3330 RVA: 0x0005234C File Offset: 0x0005054C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ParseModel(BlockShapeNew.MeshData _data, BlockShapeNew.MeshData.Arrays _arrays, Vector3 _modelOffset)
 	{
@@ -258,7 +258,7 @@ public class BlockShapeNew : BlockShape
 		this.CalcBounds(_arrays);
 	}
 
-	// Token: 0x06000CF9 RID: 3321 RVA: 0x000525E0 File Offset: 0x000507E0
+	// Token: 0x06000D03 RID: 3331 RVA: 0x0005266C File Offset: 0x0005086C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CalcBounds(BlockShapeNew.MeshData.Arrays _arrays)
 	{
@@ -313,13 +313,13 @@ public class BlockShapeNew : BlockShape
 		}
 	}
 
-	// Token: 0x06000CFA RID: 3322 RVA: 0x000527BD File Offset: 0x000509BD
+	// Token: 0x06000D04 RID: 3332 RVA: 0x00052849 File Offset: 0x00050A49
 	public static void Cleanup()
 	{
 		BlockShapeNew.meshData.Clear();
 	}
 
-	// Token: 0x06000CFB RID: 3323 RVA: 0x000527CC File Offset: 0x000509CC
+	// Token: 0x06000D05 RID: 3333 RVA: 0x00052858 File Offset: 0x00050A58
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int CharToFaceIndex(char _c)
 	{
@@ -357,7 +357,7 @@ public class BlockShapeNew : BlockShape
 		return -1;
 	}
 
-	// Token: 0x06000CFC RID: 3324 RVA: 0x00052824 File Offset: 0x00050A24
+	// Token: 0x06000D06 RID: 3334 RVA: 0x000528B0 File Offset: 0x00050AB0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int convertRotation(BlockFace _face, int _rotation)
 	{
@@ -423,7 +423,7 @@ public class BlockShapeNew : BlockShape
 		return num;
 	}
 
-	// Token: 0x06000CFD RID: 3325 RVA: 0x00052920 File Offset: 0x00050B20
+	// Token: 0x06000D07 RID: 3335 RVA: 0x000529AC File Offset: 0x00050BAC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void convertRotationUVDirs(BlockFace _face, int _rotation, out Vector3 _dX, out Vector3 _dY)
 	{
@@ -469,7 +469,7 @@ public class BlockShapeNew : BlockShape
 		_dY = quaternion * vector2;
 	}
 
-	// Token: 0x06000CFE RID: 3326 RVA: 0x000529E8 File Offset: 0x00050BE8
+	// Token: 0x06000D08 RID: 3336 RVA: 0x00052A74 File Offset: 0x00050C74
 	public static int ConvertRotationFree(int _rotation, Quaternion _q, bool _bApplyRotFirst = false)
 	{
 		Vector3 vector = new Vector3(-0.5f, -0.5f, -0.5f);
@@ -638,7 +638,7 @@ public class BlockShapeNew : BlockShape
 		return 0;
 	}
 
-	// Token: 0x06000CFF RID: 3327 RVA: 0x00052CA8 File Offset: 0x00050EA8
+	// Token: 0x06000D09 RID: 3337 RVA: 0x00052D34 File Offset: 0x00050F34
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockShapeNew.MySimpleMesh CreateMeshFromMeshFilter(Transform _transform, Vector3 _modelOffset, bool _snap = false)
 	{
@@ -696,7 +696,7 @@ public class BlockShapeNew : BlockShape
 		return mySimpleMesh;
 	}
 
-	// Token: 0x06000D00 RID: 3328 RVA: 0x00052E9C File Offset: 0x0005109C
+	// Token: 0x06000D0A RID: 3338 RVA: 0x00052F28 File Offset: 0x00051128
 	public override int getFacesDrawnFullBitfield(BlockValue _blockValue)
 	{
 		int num = 0;
@@ -711,7 +711,7 @@ public class BlockShapeNew : BlockShape
 		return num;
 	}
 
-	// Token: 0x06000D01 RID: 3329 RVA: 0x00052EE8 File Offset: 0x000510E8
+	// Token: 0x06000D0B RID: 3339 RVA: 0x00052F74 File Offset: 0x00051174
 	public override bool isRenderFace(BlockValue _blockValue, BlockFace _face, BlockValue _adjBlockValue)
 	{
 		if (_blockValue.ischild)
@@ -793,21 +793,21 @@ public class BlockShapeNew : BlockShape
 		return true;
 	}
 
-	// Token: 0x06000D02 RID: 3330 RVA: 0x000530D9 File Offset: 0x000512D9
+	// Token: 0x06000D0C RID: 3340 RVA: 0x00053165 File Offset: 0x00051365
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockShapeNew.MySimpleMesh getVisualMesh(int _idx)
 	{
 		return this.visualMeshes[_idx];
 	}
 
-	// Token: 0x06000D03 RID: 3331 RVA: 0x000530E3 File Offset: 0x000512E3
+	// Token: 0x06000D0D RID: 3341 RVA: 0x0005316F File Offset: 0x0005136F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool AbsEpsilonEqual(float A, float B, float epsilon = 0.0001f)
 	{
 		return Mathf.Abs(A) <= Mathf.Abs(B) + epsilon && Mathf.Abs(A) >= Mathf.Abs(B) - epsilon;
 	}
 
-	// Token: 0x06000D04 RID: 3332 RVA: 0x0005310C File Offset: 0x0005130C
+	// Token: 0x06000D0E RID: 3342 RVA: 0x00053198 File Offset: 0x00051398
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int FloorModInt(int a, int m)
 	{
@@ -823,14 +823,14 @@ public class BlockShapeNew : BlockShape
 		return num;
 	}
 
-	// Token: 0x06000D05 RID: 3333 RVA: 0x0005312C File Offset: 0x0005132C
+	// Token: 0x06000D0F RID: 3343 RVA: 0x000531B8 File Offset: 0x000513B8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int FloorModFloat(float x, int m)
 	{
 		return BlockShapeNew.FloorModInt(Mathf.FloorToInt(x), m);
 	}
 
-	// Token: 0x06000D06 RID: 3334 RVA: 0x0005313C File Offset: 0x0005133C
+	// Token: 0x06000D10 RID: 3344 RVA: 0x000531C8 File Offset: 0x000513C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static BlockShapeNew.PlanePick ClassifyTriPlane(BlockShapeNew.MySimpleMesh mesh, int triStart, Quaternion q)
 	{
@@ -877,7 +877,7 @@ public class BlockShapeNew : BlockShape
 		};
 	}
 
-	// Token: 0x06000D07 RID: 3335 RVA: 0x000532C0 File Offset: 0x000514C0
+	// Token: 0x06000D11 RID: 3345 RVA: 0x0005334C File Offset: 0x0005154C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void AppendSubsetTriPlanar(VoxelMesh targetMesh, BlockShapeNew.MySimpleMesh src, List<int> triIdx, Quaternion q, Vector3 sum1, Vector3 sum2, int texArrayIndex, int blockW, int blockH, int xTiling, int yTiling, Vector3 drawPos, LightingAround lighting, Rect cracksRect, bool imposterActive)
 	{
@@ -962,7 +962,7 @@ public class BlockShapeNew : BlockShape
 		}
 	}
 
-	// Token: 0x06000D08 RID: 3336 RVA: 0x000537B0 File Offset: 0x000519B0
+	// Token: 0x06000D12 RID: 3346 RVA: 0x0005383C File Offset: 0x00051A3C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int ComputeTaIndexOffsFor(BlockShapeNew.PlaneAxis plane, UVRectTiling uvTexRect, Vector3 uvPos, bool flipU)
 	{
@@ -998,7 +998,7 @@ public class BlockShapeNew : BlockShape
 		return num5 + num6 * num;
 	}
 
-	// Token: 0x06000D09 RID: 3337 RVA: 0x00053848 File Offset: 0x00051A48
+	// Token: 0x06000D13 RID: 3347 RVA: 0x000538D4 File Offset: 0x00051AD4
 	public override void renderFace(Vector3i _chunkPos, BlockValue _blockValue, Vector3 _drawPos, BlockFace _face, Vector3[] _vertices, LightingAround _lightingAround, TextureFullArray _textureFullArray, VoxelMesh[] _meshes, BlockShape.MeshPurpose _purpose = BlockShape.MeshPurpose.World)
 	{
 		if (_blockValue.ischild)
@@ -1095,11 +1095,7 @@ public class BlockShapeNew : BlockShape
 						UVRectTiling uvrectTiling = meshDescription.textureAtlas.uvMapping[num7];
 						if (uvrectTiling.blockW == 0 || uvrectTiling.blockH == 0)
 						{
-							Log.Error("Block with name '{0}' uses a texture id {1} that is not in the atlas!", new object[]
-							{
-								block.GetBlockName(),
-								num7
-							});
+							Log.Error(string.Format("Block with name '{0}' uses a texture id {1} that is not in the atlas!", block.GetBlockName(), num7));
 						}
 						else
 						{
@@ -1629,28 +1625,28 @@ public class BlockShapeNew : BlockShape
 												zero.y = vector14.y;
 												break;
 											case BlockFace.South:
-												goto IL_180A;
+												goto IL_1803;
 											case BlockFace.East:
 												zero.x = vector14.z;
 												zero.y = vector14.y;
 												break;
 											default:
-												goto IL_180A;
+												goto IL_1803;
 											}
-											IL_1826:
+											IL_181F:
 											voxelMesh.m_Uvs.Add(new Vector2(uvrectTiling.uv.x + zero.x * uvrectTiling.uv.width, uvrectTiling.uv.y + zero.y * uvrectTiling.uv.height));
-											goto IL_18FF;
-											IL_180A:
+											goto IL_18F8;
+											IL_1803:
 											zero.x = vector14.x;
 											zero.y = vector14.y;
-											goto IL_1826;
+											goto IL_181F;
 										}
 										zero.x = Mathf.Floor(1f / uvrectTiling.uv.width * 1000f);
 										zero.y = (float)uvrectTiling.blockW + Mathf.Floor((float)(uvrectTiling.blockH * 1000));
 										zero.x += uvrectTiling.uv.x;
 										zero.y += uvrectTiling.uv.y;
 										voxelMesh.m_Uvs.Add(zero);
-										IL_18FF:
+										IL_18F8:
 										if (voxelMesh.UvsCrack != null)
 										{
 											voxelMesh.UvsCrack.Add(new Vector2(rect.x + visualMesh.Uvs[num35].x * rect.width, rect.y + visualMesh.Uvs[num35].y * rect.height));
@@ -1665,13 +1661,13 @@ public class BlockShapeNew : BlockShape
 		}
 	}
 
-	// Token: 0x06000D0A RID: 3338 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x06000D14 RID: 3348 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsRenderDecoration()
 	{
 		return true;
 	}
 
-	// Token: 0x06000D0B RID: 3339 RVA: 0x000551D0 File Offset: 0x000533D0
+	// Token: 0x06000D15 RID: 3349 RVA: 0x00055254 File Offset: 0x00053454
 	public override void renderDecorations(Vector3i _worldPos, BlockValue _blockValue, Vector3 _drawPos, Vector3[] _vertices, LightingAround _lightingAround, TextureFullArray _textureFullArray, VoxelMesh[] _meshes, INeighborBlockCache _nBlocks)
 	{
 		if (_blockValue.ischild)
@@ -1741,7 +1737,7 @@ public class BlockShapeNew : BlockShape
 		}
 	}
 
-	// Token: 0x06000D0C RID: 3340 RVA: 0x00055340 File Offset: 0x00053540
+	// Token: 0x06000D16 RID: 3350 RVA: 0x000553C4 File Offset: 0x000535C4
 	public override void renderFull(Vector3i _worldPos, BlockValue _blockValue, Vector3 _drawPos, Vector3[] _vertices, LightingAround _lightingAround, TextureFullArray _textureFullArray, VoxelMesh[] _meshes, BlockShape.MeshPurpose _purpose = BlockShape.MeshPurpose.World)
 	{
 		if (_blockValue.ischild)
@@ -1755,14 +1751,14 @@ public class BlockShapeNew : BlockShape
 		}
 	}
 
-	// Token: 0x06000D0D RID: 3341 RVA: 0x0005537A File Offset: 0x0005357A
+	// Token: 0x06000D17 RID: 3351 RVA: 0x000553FE File Offset: 0x000535FE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int BlockFaceToRot(BlockFace _blockFace)
 	{
 		return (int)((int)_blockFace << 2);
 	}
 
-	// Token: 0x06000D0E RID: 3342 RVA: 0x00055380 File Offset: 0x00053580
+	// Token: 0x06000D18 RID: 3352 RVA: 0x00055404 File Offset: 0x00053604
 	public static BlockFace RotToBlockFace(int _rotation)
 	{
 		int num = (_rotation >> 2) & 7;
@@ -1773,26 +1769,26 @@ public class BlockShapeNew : BlockShape
 		return BlockFace.Top;
 	}
 
-	// Token: 0x06000D0F RID: 3343 RVA: 0x0005539B File Offset: 0x0005359B
+	// Token: 0x06000D19 RID: 3353 RVA: 0x0005541F File Offset: 0x0005361F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int RotToLocalRot(int _rotation)
 	{
 		return _rotation & 3;
 	}
 
-	// Token: 0x06000D10 RID: 3344 RVA: 0x000553A0 File Offset: 0x000535A0
+	// Token: 0x06000D1A RID: 3354 RVA: 0x00055424 File Offset: 0x00053624
 	public static Quaternion GetRotationStatic(int _rotation)
 	{
 		return BlockShapeNew.rotationsToQuats[_rotation];
 	}
 
-	// Token: 0x06000D11 RID: 3345 RVA: 0x000553AD File Offset: 0x000535AD
+	// Token: 0x06000D1B RID: 3355 RVA: 0x00055431 File Offset: 0x00053631
 	public override Quaternion GetRotation(BlockValue _blockValue)
 	{
 		return BlockShapeNew.rotationsToQuats[(int)_blockValue.rotation];
 	}
 
-	// Token: 0x06000D12 RID: 3346 RVA: 0x000553C0 File Offset: 0x000535C0
+	// Token: 0x06000D1C RID: 3356 RVA: 0x00055444 File Offset: 0x00053644
 	public override byte Rotate(bool _bLeft, int _rotation)
 	{
 		_rotation += (_bLeft ? (-1) : 1);
@@ -1807,13 +1803,13 @@ public class BlockShapeNew : BlockShape
 		return (byte)_rotation;
 	}
 
-	// Token: 0x06000D13 RID: 3347 RVA: 0x000553DF File Offset: 0x000535DF
+	// Token: 0x06000D1D RID: 3357 RVA: 0x00055463 File Offset: 0x00053663
 	public override Quaternion GetPreviewRotation()
 	{
 		return Quaternion.AngleAxis(180f, Vector3.up);
 	}
 
-	// Token: 0x06000D14 RID: 3348 RVA: 0x000553F0 File Offset: 0x000535F0
+	// Token: 0x06000D1E RID: 3358 RVA: 0x00055474 File Offset: 0x00053674
 	[PublicizedFrom(EAccessModifier.Private)]
 	static BlockShapeNew()
 	{
@@ -1826,7 +1822,7 @@ public class BlockShapeNew : BlockShape
 		}
 	}
 
-	// Token: 0x06000D15 RID: 3349 RVA: 0x000558A7 File Offset: 0x00053AA7
+	// Token: 0x06000D1F RID: 3359 RVA: 0x0005592B File Offset: 0x00053B2B
 	public override BlockValue RotateY(bool _bLeft, BlockValue _blockValue, int _rotCount)
 	{
 		if (_rotCount == 0)
@@ -1841,7 +1837,7 @@ public class BlockShapeNew : BlockShape
 		return _blockValue;
 	}
 
-	// Token: 0x06000D16 RID: 3350 RVA: 0x000558D4 File Offset: 0x00053AD4
+	// Token: 0x06000D20 RID: 3360 RVA: 0x00055958 File Offset: 0x00053B58
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static byte CalcRotation(byte _rotation, int _rotCount)
 	{
@@ -1868,7 +1864,7 @@ public class BlockShapeNew : BlockShape
 		return _rotation;
 	}
 
-	// Token: 0x06000D17 RID: 3351 RVA: 0x0005592C File Offset: 0x00053B2C
+	// Token: 0x06000D21 RID: 3361 RVA: 0x000559B0 File Offset: 0x00053BB0
 	public static int MirrorStatic(EnumMirrorAlong _axis, int _rotation, int _symType = 1)
 	{
 		switch (_symType)
@@ -2105,7 +2101,7 @@ public class BlockShapeNew : BlockShape
 		}
 	}
 
-	// Token: 0x06000D18 RID: 3352 RVA: 0x00055C6C File Offset: 0x00053E6C
+	// Token: 0x06000D22 RID: 3362 RVA: 0x00055CF0 File Offset: 0x00053EF0
 	public BlockFace GetBlockFaceFromColliderTriangle(BlockValue _blockValue, Vector3 _v1, Vector3 _v2, Vector3 _v3)
 	{
 		for (int i = 0; i < this.colliderMeshes.Length; i++)
@@ -2125,7 +2121,7 @@ public class BlockShapeNew : BlockShape
 		return BlockFace.None;
 	}
 
-	// Token: 0x06000D19 RID: 3353 RVA: 0x00055CD4 File Offset: 0x00053ED4
+	// Token: 0x06000D23 RID: 3363 RVA: 0x00055D58 File Offset: 0x00053F58
 	public int GetVisualMeshChannelFromHitInfo(Vector3i blockPos, BlockValue bv, BlockFace blockFace, WorldRayHitInfo hitInfo)
 	{
 		if (this.visualMeshes.Length <= 7)
@@ -2176,32 +2172,32 @@ public class BlockShapeNew : BlockShape
 		return num5;
 	}
 
-	// Token: 0x06000D1A RID: 3354 RVA: 0x00055E5C File Offset: 0x0005405C
+	// Token: 0x06000D24 RID: 3364 RVA: 0x00055EE0 File Offset: 0x000540E0
 	public override Vector2 GetPathOffset(int _rotation)
 	{
 		return this.boundsPathOffsetRotations[_rotation];
 	}
 
-	// Token: 0x06000D1B RID: 3355 RVA: 0x0004E4C5 File Offset: 0x0004C6C5
+	// Token: 0x06000D25 RID: 3365 RVA: 0x0004E53D File Offset: 0x0004C73D
 	public override float GetStepHeight(BlockValue blockDef, BlockFace crossingFace)
 	{
 		return (float)(blockDef.Block.IsCollideMovement ? 1 : 0);
 	}
 
-	// Token: 0x06000D1C RID: 3356 RVA: 0x00055E6A File Offset: 0x0005406A
+	// Token: 0x06000D26 RID: 3366 RVA: 0x00055EEE File Offset: 0x000540EE
 	public override Bounds[] GetBounds(BlockValue _blockValue)
 	{
 		this.boundsArr[0] = this.boundsRotations[(int)_blockValue.rotation];
 		return this.boundsArr;
 	}
 
-	// Token: 0x06000D1D RID: 3357 RVA: 0x00055E90 File Offset: 0x00054090
+	// Token: 0x06000D27 RID: 3367 RVA: 0x00055F14 File Offset: 0x00054114
 	public override BlockFace GetRotatedBlockFace(BlockValue _blockValue, BlockFace _face)
 	{
 		return (BlockFace)BlockShapeNew.convertRotationCached[(int)_blockValue.rotation, (int)_face];
 	}
 
-	// Token: 0x06000D1E RID: 3358 RVA: 0x00055EA8 File Offset: 0x000540A8
+	// Token: 0x06000D28 RID: 3368 RVA: 0x00055F2C File Offset: 0x0005412C
 	public override void MirrorFace(EnumMirrorAlong _axis, int _sourceRot, int _targetRot, BlockFace _face, out BlockFace _sourceFace, out BlockFace _targetFace)
 	{
 		_sourceFace = (BlockFace)BlockShapeNew.convertRotationCached[_sourceRot, (int)_face];
@@ -2280,7 +2276,7 @@ public class BlockShapeNew : BlockShape
 		_targetFace = (BlockFace)BlockShapeNew.convertRotationCached[_targetRot, (int)_face];
 	}
 
-	// Token: 0x06000D1F RID: 3359 RVA: 0x00055FBC File Offset: 0x000541BC
+	// Token: 0x06000D29 RID: 3369 RVA: 0x00056040 File Offset: 0x00054240
 	public override void CalculateCollisionHash(IncrementalHash calcHash)
 	{
 		Action<IncrementalHash, BlockShapeNew.MySimpleMesh> action = delegate(IncrementalHash hash, BlockShapeNew.MySimpleMesh mesh)
@@ -2331,7 +2327,7 @@ public class BlockShapeNew : BlockShape
 		}
 	}
 
-	// Token: 0x06000D20 RID: 3360 RVA: 0x0005605C File Offset: 0x0005425C
+	// Token: 0x06000D2A RID: 3370 RVA: 0x000560E0 File Offset: 0x000542E0
 	public override int GetVertexCount()
 	{
 		int num = 0;
@@ -2342,7 +2338,7 @@ public class BlockShapeNew : BlockShape
 		return num;
 	}
 
-	// Token: 0x06000D21 RID: 3361 RVA: 0x000560A4 File Offset: 0x000542A4
+	// Token: 0x06000D2B RID: 3371 RVA: 0x00056128 File Offset: 0x00054328
 	public override int GetTriangleCount()
 	{
 		int num = 0;
@@ -2353,20 +2349,20 @@ public class BlockShapeNew : BlockShape
 		return num;
 	}
 
-	// Token: 0x06000D22 RID: 3362 RVA: 0x000560EB File Offset: 0x000542EB
+	// Token: 0x06000D2C RID: 3372 RVA: 0x0005616F File Offset: 0x0005436F
 	public override string GetName()
 	{
 		return this.ShapeName;
 	}
 
-	// Token: 0x06000D23 RID: 3363 RVA: 0x000560F3 File Offset: 0x000542F3
+	// Token: 0x06000D2D RID: 3373 RVA: 0x00056177 File Offset: 0x00054377
 	public BlockShapeNew.EnumFaceOcclusionInfo GetFaceInfo(BlockValue _blockValue, BlockFace _face)
 	{
 		_face = this.GetRotatedBlockFace(_blockValue, _face);
 		return this.faceInfo[(int)_face];
 	}
 
-	// Token: 0x06000D24 RID: 3364 RVA: 0x00056108 File Offset: 0x00054308
+	// Token: 0x06000D2E RID: 3374 RVA: 0x0005618C File Offset: 0x0005438C
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static void <renderFace>g__CopyColliderMesh|38_0(VoxelMesh targetMesh, Quaternion q, Vector3 sum1, Vector3 sum2, BlockShapeNew.MySimpleMesh colliderMesh)
@@ -2385,7 +2381,7 @@ public class BlockShapeNew : BlockShape
 		}
 	}
 
-	// Token: 0x06000D25 RID: 3365 RVA: 0x000561D4 File Offset: 0x000543D4
+	// Token: 0x06000D2F RID: 3375 RVA: 0x00056258 File Offset: 0x00054458
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static bool <GetBlockFaceFromColliderTriangle>g__CheckMeshForTri|55_0(BlockShapeNew.MySimpleMesh mesh, Vector3 _v1, Vector3 _v2, Vector3 _v3)
@@ -2404,54 +2400,54 @@ public class BlockShapeNew : BlockShape
 		return false;
 	}
 
-	// Token: 0x04000B75 RID: 2933
+	// Token: 0x04000B78 RID: 2936
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cRotationsUsed = 28;
 
-	// Token: 0x04000B76 RID: 2934
+	// Token: 0x04000B79 RID: 2937
 	public static bool bImposterGenerationActive;
 
-	// Token: 0x04000B77 RID: 2935
-	public string ShapeName;
-
-	// Token: 0x04000B78 RID: 2936
-	[PublicizedFrom(EAccessModifier.Private)]
-	public BlockShapeNew.MySimpleMesh[] visualMeshes;
-
-	// Token: 0x04000B79 RID: 2937
-	[PublicizedFrom(EAccessModifier.Private)]
-	public BlockShapeNew.MySimpleMesh[] colliderMeshes;
-
 	// Token: 0x04000B7A RID: 2938
-	[PublicizedFrom(EAccessModifier.Private)]
-	public BlockShapeNew.EnumFaceOcclusionInfo[] faceInfo;
+	public string ShapeName;
 
 	// Token: 0x04000B7B RID: 2939
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static readonly Vector3 centerOffsetV = new Vector3(-0.5f, -0.5f, -0.5f);
+	public BlockShapeNew.MySimpleMesh[] visualMeshes;
 
 	// Token: 0x04000B7C RID: 2940
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Bounds[] boundsRotations;
+	public BlockShapeNew.MySimpleMesh[] colliderMeshes;
 
 	// Token: 0x04000B7D RID: 2941
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Vector2[] boundsPathOffsetRotations;
+	public BlockShapeNew.EnumFaceOcclusionInfo[] faceInfo;
 
 	// Token: 0x04000B7E RID: 2942
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static int[,] convertRotationCached;
+	public static readonly Vector3 centerOffsetV = new Vector3(-0.5f, -0.5f, -0.5f);
 
 	// Token: 0x04000B7F RID: 2943
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static Dictionary<string, BlockShapeNew.MeshData> meshData = new Dictionary<string, BlockShapeNew.MeshData>();
+	public Bounds[] boundsRotations;
 
 	// Token: 0x04000B80 RID: 2944
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Vector2[] boundsPathOffsetRotations;
+
+	// Token: 0x04000B81 RID: 2945
+	[PublicizedFrom(EAccessModifier.Private)]
+	public static int[,] convertRotationCached;
+
+	// Token: 0x04000B82 RID: 2946
+	[PublicizedFrom(EAccessModifier.Private)]
+	public static Dictionary<string, BlockShapeNew.MeshData> meshData = new Dictionary<string, BlockShapeNew.MeshData>();
+
+	// Token: 0x04000B83 RID: 2947
 	[ThreadStatic]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static BlockShapeNew.ThreadData threadData;
 
-	// Token: 0x04000B81 RID: 2945
+	// Token: 0x04000B84 RID: 2948
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Quaternion[] rotationsToQuats = new Quaternion[]
 	{
@@ -2489,34 +2485,34 @@ public class BlockShapeNew : BlockShape
 		Quaternion.identity
 	};
 
-	// Token: 0x04000B82 RID: 2946
+	// Token: 0x04000B85 RID: 2949
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static byte[,] rotations = new byte[3, 28];
 
-	// Token: 0x04000B83 RID: 2947
+	// Token: 0x04000B86 RID: 2950
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cDataVersion = 1;
 
 	// Token: 0x020001B1 RID: 433
 	public enum EnumFaceOcclusionInfo
 	{
-		// Token: 0x04000B85 RID: 2949
-		None,
-		// Token: 0x04000B86 RID: 2950
-		Part,
-		// Token: 0x04000B87 RID: 2951
-		Full,
 		// Token: 0x04000B88 RID: 2952
-		Remove,
+		None,
 		// Token: 0x04000B89 RID: 2953
-		Continuous,
+		Part,
 		// Token: 0x04000B8A RID: 2954
-		RemoveIfAny,
+		Full,
 		// Token: 0x04000B8B RID: 2955
-		OwnFaces,
+		Remove,
 		// Token: 0x04000B8C RID: 2956
-		HideIfSame,
+		Continuous,
 		// Token: 0x04000B8D RID: 2957
+		RemoveIfAny,
+		// Token: 0x04000B8E RID: 2958
+		OwnFaces,
+		// Token: 0x04000B8F RID: 2959
+		HideIfSame,
+		// Token: 0x04000B90 RID: 2960
 		Transparent
 	}
 
@@ -2524,7 +2520,7 @@ public class BlockShapeNew : BlockShape
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class MySimpleMesh
 	{
-		// Token: 0x06000D26 RID: 3366 RVA: 0x00056290 File Offset: 0x00054490
+		// Token: 0x06000D30 RID: 3376 RVA: 0x00056314 File Offset: 0x00054514
 		public override int GetHashCode()
 		{
 			int num = 0;
@@ -2547,16 +2543,16 @@ public class BlockShapeNew : BlockShape
 			return num;
 		}
 
-		// Token: 0x04000B8E RID: 2958
+		// Token: 0x04000B91 RID: 2961
 		public readonly List<ushort> Indices = new List<ushort>();
 
-		// Token: 0x04000B8F RID: 2959
+		// Token: 0x04000B92 RID: 2962
 		public readonly List<Vector2> Uvs = new List<Vector2>();
 
-		// Token: 0x04000B90 RID: 2960
+		// Token: 0x04000B93 RID: 2963
 		public readonly List<Vector3> Vertices = new List<Vector3>();
 
-		// Token: 0x04000B91 RID: 2961
+		// Token: 0x04000B94 RID: 2964
 		public readonly List<Vector3> Normals = new List<Vector3>();
 	}
 
@@ -2564,31 +2560,31 @@ public class BlockShapeNew : BlockShape
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class MeshData
 	{
-		// Token: 0x04000B92 RID: 2962
+		// Token: 0x04000B95 RID: 2965
 		public GameObject obj;
 
-		// Token: 0x04000B93 RID: 2963
+		// Token: 0x04000B96 RID: 2966
 		public int symTypeOverride = -1;
 
-		// Token: 0x04000B94 RID: 2964
+		// Token: 0x04000B97 RID: 2967
 		public bool IsSolidCube;
 
-		// Token: 0x04000B95 RID: 2965
+		// Token: 0x04000B98 RID: 2968
 		public Dictionary<Vector3, BlockShapeNew.MeshData.Arrays> posArrays = new Dictionary<Vector3, BlockShapeNew.MeshData.Arrays>();
 
 		// Token: 0x020001B4 RID: 436
 		public class Arrays
 		{
-			// Token: 0x04000B96 RID: 2966
+			// Token: 0x04000B99 RID: 2969
 			public BlockShapeNew.MySimpleMesh[] meshes = new BlockShapeNew.MySimpleMesh[7];
 
-			// Token: 0x04000B97 RID: 2967
+			// Token: 0x04000B9A RID: 2970
 			public BlockShapeNew.MySimpleMesh[] colliderMeshes = new BlockShapeNew.MySimpleMesh[7];
 
-			// Token: 0x04000B98 RID: 2968
+			// Token: 0x04000B9B RID: 2971
 			public BlockShapeNew.EnumFaceOcclusionInfo[] faceInfo = new BlockShapeNew.EnumFaceOcclusionInfo[7];
 
-			// Token: 0x04000B99 RID: 2969
+			// Token: 0x04000B9C RID: 2972
 			public Bounds[] boundsRotations = new Bounds[32];
 		}
 	}
@@ -2597,7 +2593,7 @@ public class BlockShapeNew : BlockShape
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct ThreadData
 	{
-		// Token: 0x06000D2A RID: 3370 RVA: 0x00056440 File Offset: 0x00054640
+		// Token: 0x06000D34 RID: 3380 RVA: 0x000564C4 File Offset: 0x000546C4
 		public void Init()
 		{
 			this.trisXPos = new List<int>(128);
@@ -2610,28 +2606,28 @@ public class BlockShapeNew : BlockShape
 			this.subsetUsedList = new List<int>(256);
 		}
 
-		// Token: 0x04000B9A RID: 2970
+		// Token: 0x04000B9D RID: 2973
 		public List<int> trisXPos;
 
-		// Token: 0x04000B9B RID: 2971
+		// Token: 0x04000B9E RID: 2974
 		public List<int> trisXNeg;
 
-		// Token: 0x04000B9C RID: 2972
+		// Token: 0x04000B9F RID: 2975
 		public List<int> trisYPos;
 
-		// Token: 0x04000B9D RID: 2973
+		// Token: 0x04000BA0 RID: 2976
 		public List<int> trisYNeg;
 
-		// Token: 0x04000B9E RID: 2974
+		// Token: 0x04000BA1 RID: 2977
 		public List<int> trisZPos;
 
-		// Token: 0x04000B9F RID: 2975
+		// Token: 0x04000BA2 RID: 2978
 		public List<int> trisZNeg;
 
-		// Token: 0x04000BA0 RID: 2976
+		// Token: 0x04000BA3 RID: 2979
 		public Dictionary<int, int> subsetUsed;
 
-		// Token: 0x04000BA1 RID: 2977
+		// Token: 0x04000BA4 RID: 2980
 		public List<int> subsetUsedList;
 	}
 
@@ -2639,11 +2635,11 @@ public class BlockShapeNew : BlockShape
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum PlaneAxis
 	{
-		// Token: 0x04000BA3 RID: 2979
+		// Token: 0x04000BA6 RID: 2982
 		X,
-		// Token: 0x04000BA4 RID: 2980
+		// Token: 0x04000BA7 RID: 2983
 		Y,
-		// Token: 0x04000BA5 RID: 2981
+		// Token: 0x04000BA8 RID: 2984
 		Z
 	}
 
@@ -2651,10 +2647,10 @@ public class BlockShapeNew : BlockShape
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct PlanePick
 	{
-		// Token: 0x04000BA6 RID: 2982
+		// Token: 0x04000BA9 RID: 2985
 		public BlockShapeNew.PlaneAxis axis;
 
-		// Token: 0x04000BA7 RID: 2983
+		// Token: 0x04000BAA RID: 2986
 		public bool neg;
 	}
 }

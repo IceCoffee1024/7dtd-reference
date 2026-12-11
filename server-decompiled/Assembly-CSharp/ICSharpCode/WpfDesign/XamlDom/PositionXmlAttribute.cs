@@ -3,10 +3,10 @@ using System.Xml;
 
 namespace ICSharpCode.WpfDesign.XamlDom
 {
-	// Token: 0x02001657 RID: 5719
+	// Token: 0x0200165C RID: 5724
 	public class PositionXmlAttribute : XmlAttribute, IXmlLineInfo
 	{
-		// Token: 0x0600B334 RID: 45876 RVA: 0x0042DEE2 File Offset: 0x0042C0E2
+		// Token: 0x0600B36D RID: 45933 RVA: 0x004306C2 File Offset: 0x0042E8C2
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public PositionXmlAttribute(string prefix, string localName, string namespaceURI, XmlDocument doc, IXmlLineInfo lineInfo)
 			: base(prefix, localName, namespaceURI, doc)
@@ -19,14 +19,14 @@ namespace ICSharpCode.WpfDesign.XamlDom
 			}
 		}
 
-		// Token: 0x0600B335 RID: 45877 RVA: 0x0042DF14 File Offset: 0x0042C114
+		// Token: 0x0600B36E RID: 45934 RVA: 0x004306F4 File Offset: 0x0042E8F4
 		public bool HasLineInfo()
 		{
 			return this.hasLineInfo;
 		}
 
-		// Token: 0x1700153A RID: 5434
-		// (get) Token: 0x0600B336 RID: 45878 RVA: 0x0042DF1C File Offset: 0x0042C11C
+		// Token: 0x17001540 RID: 5440
+		// (get) Token: 0x0600B36F RID: 45935 RVA: 0x004306FC File Offset: 0x0042E8FC
 		public int LineNumber
 		{
 			get
@@ -35,8 +35,8 @@ namespace ICSharpCode.WpfDesign.XamlDom
 			}
 		}
 
-		// Token: 0x1700153B RID: 5435
-		// (get) Token: 0x0600B337 RID: 45879 RVA: 0x0042DF24 File Offset: 0x0042C124
+		// Token: 0x17001541 RID: 5441
+		// (get) Token: 0x0600B370 RID: 45936 RVA: 0x00430704 File Offset: 0x0042E904
 		public int LinePosition
 		{
 			get
@@ -45,15 +45,15 @@ namespace ICSharpCode.WpfDesign.XamlDom
 			}
 		}
 
-		// Token: 0x04008692 RID: 34450
+		// Token: 0x040086B6 RID: 34486
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int lineNumber;
 
-		// Token: 0x04008693 RID: 34451
+		// Token: 0x040086B7 RID: 34487
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int linePosition;
 
-		// Token: 0x04008694 RID: 34452
+		// Token: 0x040086B8 RID: 34488
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool hasLineInfo;
 	}

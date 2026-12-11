@@ -2,16 +2,16 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F16 RID: 3862
+// Token: 0x02000F18 RID: 3864
 [Preserve]
 public class XUiC_CompanionEntry : XUiController
 {
-	// Token: 0x17000E36 RID: 3638
-	// (get) Token: 0x0600786B RID: 30827 RVA: 0x002D9FFF File Offset: 0x002D81FF
-	// (set) Token: 0x0600786C RID: 30828 RVA: 0x002DA007 File Offset: 0x002D8207
+	// Token: 0x17000E38 RID: 3640
+	// (get) Token: 0x06007890 RID: 30864 RVA: 0x002DB6DB File Offset: 0x002D98DB
+	// (set) Token: 0x06007891 RID: 30865 RVA: 0x002DB6E3 File Offset: 0x002D98E3
 	public EntityAlive Companion { get; set; }
 
-	// Token: 0x0600786D RID: 30829 RVA: 0x002DA010 File Offset: 0x002D8210
+	// Token: 0x06007892 RID: 30866 RVA: 0x002DB6EC File Offset: 0x002D98EC
 	public override void Init()
 	{
 		base.Init();
@@ -59,7 +59,7 @@ public class XUiC_CompanionEntry : XUiController
 		}
 	}
 
-	// Token: 0x0600786E RID: 30830 RVA: 0x002DA15C File Offset: 0x002D835C
+	// Token: 0x06007893 RID: 30867 RVA: 0x002DB838 File Offset: 0x002D9A38
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -104,7 +104,7 @@ public class XUiC_CompanionEntry : XUiController
 		}
 	}
 
-	// Token: 0x0600786F RID: 30831 RVA: 0x002DA2B5 File Offset: 0x002D84B5
+	// Token: 0x06007894 RID: 30868 RVA: 0x002DB991 File Offset: 0x002D9B91
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public void SetCompanion(EntityAlive entity)
 	{
@@ -117,7 +117,7 @@ public class XUiC_CompanionEntry : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007870 RID: 30832 RVA: 0x002DA2DC File Offset: 0x002D84DC
+	// Token: 0x06007895 RID: 30869 RVA: 0x002DB9B8 File Offset: 0x002D9BB8
 	public bool HasChanged()
 	{
 		EntityPlayer entityPlayer = this.xui.playerUI.entityPlayer;
@@ -128,7 +128,7 @@ public class XUiC_CompanionEntry : XUiController
 		return flag;
 	}
 
-	// Token: 0x06007871 RID: 30833 RVA: 0x002DA334 File Offset: 0x002D8534
+	// Token: 0x06007896 RID: 30870 RVA: 0x002DBA10 File Offset: 0x002D9C10
 	public void RefreshFill()
 	{
 		if (this.Companion == null)
@@ -172,7 +172,7 @@ public class XUiC_CompanionEntry : XUiController
 		}
 	}
 
-	// Token: 0x06007872 RID: 30834 RVA: 0x002DA4EC File Offset: 0x002D86EC
+	// Token: 0x06007897 RID: 30871 RVA: 0x002DBBC8 File Offset: 0x002D9DC8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -361,21 +361,21 @@ public class XUiC_CompanionEntry : XUiController
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x06007873 RID: 30835 RVA: 0x0029A895 File Offset: 0x00298A95
+	// Token: 0x06007898 RID: 30872 RVA: 0x0029BD05 File Offset: 0x00299F05
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007874 RID: 30836 RVA: 0x002DA98A File Offset: 0x002D8B8A
+	// Token: 0x06007899 RID: 30873 RVA: 0x002DC066 File Offset: 0x002DA266
 	public override void OnClose()
 	{
 		base.OnClose();
 		this.SetCompanion(null);
 	}
 
-	// Token: 0x06007875 RID: 30837 RVA: 0x002DA99C File Offset: 0x002D8B9C
+	// Token: 0x0600789A RID: 30874 RVA: 0x002DC078 File Offset: 0x002DA278
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float ReturnRotation(EntityAlive _self, EntityAlive _other)
 	{
@@ -391,71 +391,71 @@ public class XUiC_CompanionEntry : XUiController
 		return num;
 	}
 
-	// Token: 0x04005950 RID: 22864
+	// Token: 0x04005965 RID: 22885
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite[] barHealth;
 
-	// Token: 0x04005951 RID: 22865
+	// Token: 0x04005966 RID: 22886
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite[] barHealthModifiedMax;
 
-	// Token: 0x04005952 RID: 22866
+	// Token: 0x04005967 RID: 22887
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite[] barStamina;
 
-	// Token: 0x04005953 RID: 22867
+	// Token: 0x04005968 RID: 22888
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite[] barStaminaModifiedMax;
 
-	// Token: 0x04005954 RID: 22868
+	// Token: 0x04005969 RID: 22889
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite arrowContent;
 
-	// Token: 0x04005955 RID: 22869
+	// Token: 0x0400596A RID: 22890
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float lastHealthValue;
 
-	// Token: 0x04005956 RID: 22870
+	// Token: 0x0400596B RID: 22891
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float lastStaminaValue;
 
-	// Token: 0x04005957 RID: 22871
+	// Token: 0x0400596C RID: 22892
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float distance;
 
-	// Token: 0x04005958 RID: 22872
+	// Token: 0x0400596D RID: 22893
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float deltaTime;
 
-	// Token: 0x04005959 RID: 22873
+	// Token: 0x0400596E RID: 22894
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float updateTime;
 
-	// Token: 0x0400595A RID: 22874
+	// Token: 0x0400596F RID: 22895
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float arrowRotation;
 
-	// Token: 0x0400595B RID: 22875
+	// Token: 0x04005970 RID: 22896
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float lastArrowRotation;
 
-	// Token: 0x0400595C RID: 22876
+	// Token: 0x04005971 RID: 22897
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float oldValue;
 
-	// Token: 0x0400595D RID: 22877
+	// Token: 0x04005972 RID: 22898
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt healthcurrentFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x0400595E RID: 22878
+	// Token: 0x04005973 RID: 22899
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<int, int> healthcurrentWMaxFormatter = new CachedStringFormatter<int, int>((int _i, int _i2) => string.Format("{0}/{1}", _i, _i2));
 
-	// Token: 0x0400595F RID: 22879
+	// Token: 0x04005974 RID: 22900
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterFloat healthfillFormatter = new CachedStringFormatterFloat(null);
 
-	// Token: 0x04005960 RID: 22880
+	// Token: 0x04005975 RID: 22901
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<float> distanceFormatter = new CachedStringFormatter<float>(delegate(float _f)
 	{
@@ -466,11 +466,11 @@ public class XUiC_CompanionEntry : XUiController
 		return _f.ToCultureInvariantString("0.0") + " M";
 	});
 
-	// Token: 0x04005961 RID: 22881
+	// Token: 0x04005976 RID: 22902
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor itemicontintcolorFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x04005962 RID: 22882
+	// Token: 0x04005977 RID: 22903
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor arrowcolorFormatter = new CachedStringFormatterXuiRgbaColor();
 }

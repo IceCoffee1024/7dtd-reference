@@ -7,7 +7,7 @@ using System.Text;
 // Token: 0x02000069 RID: 105
 public sealed class SaveBufferPool
 {
-	// Token: 0x0600021B RID: 539 RVA: 0x00011814 File Offset: 0x0000FA14
+	// Token: 0x0600021A RID: 538 RVA: 0x00011648 File Offset: 0x0000F848
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SaveBufferPool(int[] bufferLengths, int[] poolCapacities, int[] bufferPrefillCounts)
 	{
@@ -32,7 +32,7 @@ public sealed class SaveBufferPool
 		}
 	}
 
-	// Token: 0x0600021C RID: 540 RVA: 0x000118EC File Offset: 0x0000FAEC
+	// Token: 0x0600021B RID: 539 RVA: 0x00011720 File Offset: 0x0000F920
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int calcPoolIndex(int bufferSize)
 	{
@@ -46,7 +46,7 @@ public sealed class SaveBufferPool
 		return -1;
 	}
 
-	// Token: 0x0600021D RID: 541 RVA: 0x0001191C File Offset: 0x0000FB1C
+	// Token: 0x0600021C RID: 540 RVA: 0x00011750 File Offset: 0x0000F950
 	public byte[] Alloc(int bufferSize)
 	{
 		int num = this.calcPoolIndex(bufferSize);
@@ -79,7 +79,7 @@ public sealed class SaveBufferPool
 		return array2;
 	}
 
-	// Token: 0x0600021E RID: 542 RVA: 0x000119D8 File Offset: 0x0000FBD8
+	// Token: 0x0600021D RID: 541 RVA: 0x0001180C File Offset: 0x0000FA0C
 	public void Free(byte[] buffer)
 	{
 		if (buffer == null)
@@ -115,7 +115,7 @@ public sealed class SaveBufferPool
 		}
 	}
 
-	// Token: 0x0600021F RID: 543 RVA: 0x00011AB8 File Offset: 0x0000FCB8
+	// Token: 0x0600021E RID: 542 RVA: 0x000118EC File Offset: 0x0000FAEC
 	[Conditional("DEBUG_SAVE_BUFFER_POOL")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DebugInit()
@@ -146,7 +146,7 @@ public sealed class SaveBufferPool
 		}
 	}
 
-	// Token: 0x06000220 RID: 544 RVA: 0x00011C00 File Offset: 0x0000FE00
+	// Token: 0x0600021F RID: 543 RVA: 0x00011A34 File Offset: 0x0000FC34
 	[Conditional("DEBUG_SAVE_BUFFER_POOL")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DebugLogStats(bool output)
@@ -172,7 +172,7 @@ public sealed class SaveBufferPool
 		}
 	}
 
-	// Token: 0x06000221 RID: 545 RVA: 0x00011CFC File Offset: 0x0000FEFC
+	// Token: 0x06000220 RID: 544 RVA: 0x00011B30 File Offset: 0x0000FD30
 	[Conditional("DEBUG_SAVE_BUFFER_POOL")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DebugAlloc(int bufferSize, int poolIndex)
@@ -182,7 +182,7 @@ public sealed class SaveBufferPool
 		this.m_debugAverageBufferOccupancies[poolIndex] = (this.m_debugAverageBufferOccupancies[poolIndex] * (float)(this.m_debugConcurrentUsages[poolIndex] - 1) + num) / (float)this.m_debugConcurrentUsages[poolIndex];
 	}
 
-	// Token: 0x06000222 RID: 546 RVA: 0x00011D4F File Offset: 0x0000FF4F
+	// Token: 0x06000221 RID: 545 RVA: 0x00011B83 File Offset: 0x0000FD83
 	[Conditional("DEBUG_SAVE_BUFFER_POOL")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DebugFree(int poolIndex)

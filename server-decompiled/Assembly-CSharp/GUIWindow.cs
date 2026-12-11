@@ -1,32 +1,32 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001246 RID: 4678
+// Token: 0x0200124B RID: 4683
 public abstract class GUIWindow
 {
-	// Token: 0x060094E3 RID: 38115 RVA: 0x0038612B File Offset: 0x0038432B
+	// Token: 0x06009518 RID: 38168 RVA: 0x003883D3 File Offset: 0x003865D3
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public GUIWindow(string _id)
 	{
 		this.Id = _id;
 	}
 
-	// Token: 0x060094E4 RID: 38116 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06009519 RID: 38169 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void OnGUI()
 	{
 	}
 
-	// Token: 0x060094E5 RID: 38117 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600951A RID: 38170 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void Update()
 	{
 	}
 
-	// Token: 0x060094E6 RID: 38118 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600951B RID: 38171 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void OnOpen()
 	{
 	}
 
-	// Token: 0x060094E7 RID: 38119 RVA: 0x00386145 File Offset: 0x00384345
+	// Token: 0x0600951C RID: 38172 RVA: 0x003883ED File Offset: 0x003865ED
 	public virtual void OnClose()
 	{
 		Action onWindowClose = this.OnWindowClose;
@@ -37,37 +37,37 @@ public abstract class GUIWindow
 		this.OnWindowClose = null;
 	}
 
-	// Token: 0x060094E8 RID: 38120 RVA: 0x0038615F File Offset: 0x0038435F
+	// Token: 0x0600951D RID: 38173 RVA: 0x00388407 File Offset: 0x00386607
 	public virtual PlayerActionsBase GetActionSet()
 	{
 		return this.playerUI.playerInput.GUIActions;
 	}
 
-	// Token: 0x060094E9 RID: 38121 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x0600951E RID: 38174 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public virtual bool HasActionSet()
 	{
 		return true;
 	}
 
-	// Token: 0x060094EA RID: 38122 RVA: 0x00386174 File Offset: 0x00384374
+	// Token: 0x0600951F RID: 38175 RVA: 0x0038841C File Offset: 0x0038661C
 	public override bool Equals(object _obj)
 	{
 		GUIWindow guiwindow = _obj as GUIWindow;
 		return guiwindow != null && guiwindow.Id.Equals(this.Id);
 	}
 
-	// Token: 0x060094EB RID: 38123 RVA: 0x0038619E File Offset: 0x0038439E
+	// Token: 0x06009520 RID: 38176 RVA: 0x00388446 File Offset: 0x00386646
 	public override int GetHashCode()
 	{
 		return this.Id.GetHashCode();
 	}
 
-	// Token: 0x060094EC RID: 38124 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06009521 RID: 38177 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void Cleanup()
 	{
 	}
 
-	// Token: 0x060094ED RID: 38125 RVA: 0x003861AC File Offset: 0x003843AC
+	// Token: 0x06009522 RID: 38178 RVA: 0x00388454 File Offset: 0x00386654
 	public static Matrix4x4 UiScaleMatrix(out float _targetScale, out float _actualScale, float _x = 0f, float _y = 0f, float _clampMin = 0.4f, float _clampMax = 2f)
 	{
 		_targetScale = (float)Screen.height / 1080f;
@@ -78,36 +78,36 @@ public abstract class GUIWindow
 		return matrix;
 	}
 
-	// Token: 0x04006F93 RID: 28563
+	// Token: 0x04006FB5 RID: 28597
 	public readonly string Id;
 
-	// Token: 0x04006F94 RID: 28564
+	// Token: 0x04006FB6 RID: 28598
 	public bool bActionSetEnabled;
 
-	// Token: 0x04006F95 RID: 28565
+	// Token: 0x04006FB7 RID: 28599
 	public bool isShowing;
 
-	// Token: 0x04006F96 RID: 28566
+	// Token: 0x04006FB8 RID: 28600
 	public bool isModal;
 
-	// Token: 0x04006F97 RID: 28567
+	// Token: 0x04006FB9 RID: 28601
 	public bool alwaysUsesMouseCursor;
 
-	// Token: 0x04006F98 RID: 28568
+	// Token: 0x04006FBA RID: 28602
 	public bool isEscClosable;
 
-	// Token: 0x04006F99 RID: 28569
+	// Token: 0x04006FBB RID: 28603
 	public bool isInputActive;
 
-	// Token: 0x04006F9A RID: 28570
+	// Token: 0x04006FBC RID: 28604
 	public GUIWindowManager windowManager;
 
-	// Token: 0x04006F9B RID: 28571
+	// Token: 0x04006FBD RID: 28605
 	public LocalPlayerUI playerUI;
 
-	// Token: 0x04006F9C RID: 28572
+	// Token: 0x04006FBE RID: 28606
 	public string openWindowOnEsc = string.Empty;
 
-	// Token: 0x04006F9D RID: 28573
+	// Token: 0x04006FBF RID: 28607
 	public Action OnWindowClose;
 }

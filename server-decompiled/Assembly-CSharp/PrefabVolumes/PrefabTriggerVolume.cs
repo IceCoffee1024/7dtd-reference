@@ -4,12 +4,12 @@ using UnityEngine.Scripting;
 
 namespace PrefabVolumes
 {
-	// Token: 0x0200191E RID: 6430
+	// Token: 0x02001930 RID: 6448
 	[Preserve]
 	public class PrefabTriggerVolume : PrefabVolumeAbs<PrefabTriggerVolume>
 	{
-		// Token: 0x170018FB RID: 6395
-		// (get) Token: 0x0600C5FA RID: 50682 RVA: 0x000809D4 File Offset: 0x0007EBD4
+		// Token: 0x17001911 RID: 6417
+		// (get) Token: 0x0600C66A RID: 50794 RVA: 0x00080AC8 File Offset: 0x0007ECC8
 		public override PrefabVolumeAbs.EVolumeType VolumeType
 		{
 			get
@@ -18,8 +18,8 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x170018FC RID: 6396
-		// (get) Token: 0x0600C5FB RID: 50683 RVA: 0x0048B9CA File Offset: 0x00489BCA
+		// Token: 0x17001912 RID: 6418
+		// (get) Token: 0x0600C66B RID: 50795 RVA: 0x0048ECAE File Offset: 0x0048CEAE
 		public override int SerializedSize
 		{
 			get
@@ -28,14 +28,14 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x0600C5FC RID: 50684 RVA: 0x0048B9DA File Offset: 0x00489BDA
+		// Token: 0x0600C66C RID: 50796 RVA: 0x0048ECBE File Offset: 0x0048CEBE
 		public override void Reset()
 		{
 			base.Reset();
 			this.TriggersIndices.Clear();
 		}
 
-		// Token: 0x0600C5FD RID: 50685 RVA: 0x0048B9F0 File Offset: 0x00489BF0
+		// Token: 0x0600C66D RID: 50797 RVA: 0x0048ECD4 File Offset: 0x0048CED4
 		public override void Read(PooledBinaryReader _br)
 		{
 			base.Read(_br);
@@ -47,7 +47,7 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x0600C5FE RID: 50686 RVA: 0x0048BA34 File Offset: 0x00489C34
+		// Token: 0x0600C66E RID: 50798 RVA: 0x0048ED18 File Offset: 0x0048CF18
 		public override void Write(PooledBinaryWriter _bw)
 		{
 			base.Write(_bw);
@@ -58,7 +58,7 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x0600C5FF RID: 50687 RVA: 0x0048BA82 File Offset: 0x00489C82
+		// Token: 0x0600C66F RID: 50799 RVA: 0x0048ED66 File Offset: 0x0048CF66
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void CopyValues(PrefabVolumeAbs<PrefabTriggerVolume> _target, bool _nonBasicOnly = false)
 		{
@@ -69,7 +69,7 @@ namespace PrefabVolumes
 			((PrefabTriggerVolume)_target).TriggersIndices.AddRange(this.TriggersIndices);
 		}
 
-		// Token: 0x0600C600 RID: 50688 RVA: 0x0048BAA5 File Offset: 0x00489CA5
+		// Token: 0x0600C670 RID: 50800 RVA: 0x0048ED89 File Offset: 0x0048CF89
 		public void SetTriggersFlag(byte _index)
 		{
 			if (!this.TriggersIndices.Contains(_index))
@@ -78,25 +78,25 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x0600C601 RID: 50689 RVA: 0x0048BAC1 File Offset: 0x00489CC1
+		// Token: 0x0600C671 RID: 50801 RVA: 0x0048EDA5 File Offset: 0x0048CFA5
 		public void RemoveTriggersFlag(byte _index)
 		{
 			this.TriggersIndices.Remove(_index);
 		}
 
-		// Token: 0x0600C602 RID: 50690 RVA: 0x0048BAD0 File Offset: 0x00489CD0
+		// Token: 0x0600C672 RID: 50802 RVA: 0x0048EDB4 File Offset: 0x0048CFB4
 		public void RemoveAllTriggersFlags()
 		{
 			this.TriggersIndices.Clear();
 		}
 
-		// Token: 0x0600C603 RID: 50691 RVA: 0x0048BADD File Offset: 0x00489CDD
+		// Token: 0x0600C673 RID: 50803 RVA: 0x0048EDC1 File Offset: 0x0048CFC1
 		public bool HasTriggers(byte _index)
 		{
 			return this.TriggersIndices.Contains(_index);
 		}
 
-		// Token: 0x0600C604 RID: 50692 RVA: 0x0048BAEC File Offset: 0x00489CEC
+		// Token: 0x0600C674 RID: 50804 RVA: 0x0048EDD0 File Offset: 0x0048CFD0
 		public void ToggleTriggersFlag(byte layer)
 		{
 			int num = this.TriggersIndices.IndexOf(layer);
@@ -108,13 +108,13 @@ namespace PrefabVolumes
 			this.TriggersIndices.Add(layer);
 		}
 
-		// Token: 0x0600C605 RID: 50693 RVA: 0x0048BB23 File Offset: 0x00489D23
+		// Token: 0x0600C675 RID: 50805 RVA: 0x0048EE07 File Offset: 0x0048D007
 		public bool HasAnyTriggers()
 		{
 			return this.TriggersIndices.Count > 0;
 		}
 
-		// Token: 0x040095AF RID: 38319
+		// Token: 0x0400961A RID: 38426
 		public readonly List<byte> TriggersIndices = new List<byte>();
 	}
 }

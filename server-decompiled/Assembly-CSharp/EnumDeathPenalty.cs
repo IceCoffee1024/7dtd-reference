@@ -1,14 +1,14 @@
 ﻿using System;
 
-// Token: 0x0200120F RID: 4623
+// Token: 0x02001214 RID: 4628
 public enum EnumDeathPenalty
 {
-	// Token: 0x04006DF4 RID: 28148
+	// Token: 0x04006E12 RID: 28178
 	None,
-	// Token: 0x04006DF5 RID: 28149
+	// Token: 0x04006E13 RID: 28179
 	XPOnly,
-	// Token: 0x04006DF6 RID: 28150
+	// Token: 0x04006E14 RID: 28180
 	Injured,
-	// Token: 0x04006DF7 RID: 28151
+	// Token: 0x04006E15 RID: 28181
 	Permadeath
 }

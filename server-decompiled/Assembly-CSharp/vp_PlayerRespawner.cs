@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x0200163E RID: 5694
+// Token: 0x02001643 RID: 5699
 public class vp_PlayerRespawner : vp_Respawner
 {
-	// Token: 0x17001506 RID: 5382
-	// (get) Token: 0x0600B242 RID: 45634 RVA: 0x00429871 File Offset: 0x00427A71
+	// Token: 0x1700150C RID: 5388
+	// (get) Token: 0x0600B27B RID: 45691 RVA: 0x0042C051 File Offset: 0x0042A251
 	public vp_PlayerEventHandler Player
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -19,14 +19,14 @@ public class vp_PlayerRespawner : vp_Respawner
 		}
 	}
 
-	// Token: 0x0600B243 RID: 45635 RVA: 0x00429898 File Offset: 0x00427A98
+	// Token: 0x0600B27C RID: 45692 RVA: 0x0042C078 File Offset: 0x0042A278
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Awake()
 	{
 		base.Awake();
 	}
 
-	// Token: 0x0600B244 RID: 45636 RVA: 0x004298A0 File Offset: 0x00427AA0
+	// Token: 0x0600B27D RID: 45693 RVA: 0x0042C080 File Offset: 0x0042A280
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnEnable()
 	{
@@ -37,7 +37,7 @@ public class vp_PlayerRespawner : vp_Respawner
 		base.OnEnable();
 	}
 
-	// Token: 0x0600B245 RID: 45637 RVA: 0x004298C2 File Offset: 0x00427AC2
+	// Token: 0x0600B27E RID: 45694 RVA: 0x0042C0A2 File Offset: 0x0042A2A2
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnDisable()
 	{
@@ -47,7 +47,7 @@ public class vp_PlayerRespawner : vp_Respawner
 		}
 	}
 
-	// Token: 0x0600B246 RID: 45638 RVA: 0x004298E0 File Offset: 0x00427AE0
+	// Token: 0x0600B27F RID: 45695 RVA: 0x0042C0C0 File Offset: 0x0042A2C0
 	public override void Reset()
 	{
 		if (!Application.isPlaying)
@@ -63,7 +63,7 @@ public class vp_PlayerRespawner : vp_Respawner
 		this.Player.Stop.Send();
 	}
 
-	// Token: 0x040085E0 RID: 34272
+	// Token: 0x04008604 RID: 34308
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public vp_PlayerEventHandler m_Player;

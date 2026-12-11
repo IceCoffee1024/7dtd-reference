@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020007DF RID: 2015
+// Token: 0x020007E0 RID: 2016
 [Preserve]
 public class NetPackageEntityAddExpClient : NetPackage
 {
-	// Token: 0x17000653 RID: 1619
-	// (get) Token: 0x06003B89 RID: 15241 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x17000652 RID: 1618
+	// (get) Token: 0x06003BA8 RID: 15272 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -15,7 +15,7 @@ public class NetPackageEntityAddExpClient : NetPackage
 		}
 	}
 
-	// Token: 0x06003B8A RID: 15242 RVA: 0x0017FF86 File Offset: 0x0017E186
+	// Token: 0x06003BA9 RID: 15273 RVA: 0x00180832 File Offset: 0x0017EA32
 	public NetPackageEntityAddExpClient Setup(int _entityId, int _xp, Progression.XPTypes _xpType, ItemValue _usedItem)
 	{
 		this.entityId = _entityId;
@@ -26,7 +26,7 @@ public class NetPackageEntityAddExpClient : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003B8B RID: 15243 RVA: 0x0017FFB4 File Offset: 0x0017E1B4
+	// Token: 0x06003BAA RID: 15274 RVA: 0x00180860 File Offset: 0x0017EA60
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.entityId = _reader.ReadInt32();
@@ -39,7 +39,7 @@ public class NetPackageEntityAddExpClient : NetPackage
 		}
 	}
 
-	// Token: 0x06003B8C RID: 15244 RVA: 0x00180008 File Offset: 0x0017E208
+	// Token: 0x06003BAB RID: 15275 RVA: 0x001808B4 File Offset: 0x0017EAB4
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -53,7 +53,7 @@ public class NetPackageEntityAddExpClient : NetPackage
 		}
 	}
 
-	// Token: 0x06003B8D RID: 15245 RVA: 0x00180064 File Offset: 0x0017E264
+	// Token: 0x06003BAC RID: 15276 RVA: 0x00180910 File Offset: 0x0017EB10
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -72,23 +72,23 @@ public class NetPackageEntityAddExpClient : NetPackage
 		}
 	}
 
-	// Token: 0x04003081 RID: 12417
+	// Token: 0x04003093 RID: 12435
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int entityId;
 
-	// Token: 0x04003082 RID: 12418
+	// Token: 0x04003094 RID: 12436
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int xp;
 
-	// Token: 0x04003083 RID: 12419
+	// Token: 0x04003095 RID: 12437
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int xpType;
 
-	// Token: 0x04003084 RID: 12420
+	// Token: 0x04003096 RID: 12438
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool includeItem;
 
-	// Token: 0x04003085 RID: 12421
+	// Token: 0x04003097 RID: 12439
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public ItemValue usedItem;
 }

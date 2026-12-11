@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020005B7 RID: 1463
+// Token: 0x020005B6 RID: 1462
 [Preserve]
 public class ItemActionExchangeBlock : ItemAction
 {
-	// Token: 0x06002FE1 RID: 12257 RVA: 0x001318E8 File Offset: 0x0012FAE8
+	// Token: 0x06002FF4 RID: 12276 RVA: 0x00131DC0 File Offset: 0x0012FFC0
 	public override void ReadFrom(DynamicProperties _props)
 	{
 		base.ReadFrom(_props);
@@ -28,7 +28,7 @@ public class ItemActionExchangeBlock : ItemAction
 		this.targetBlock = ItemClass.GetItem(text, false).ToBlockValue(false);
 	}
 
-	// Token: 0x06002FE2 RID: 12258 RVA: 0x001319A8 File Offset: 0x0012FBA8
+	// Token: 0x06002FF5 RID: 12277 RVA: 0x00131E80 File Offset: 0x00130080
 	public override void ExecuteAction(ItemActionData _actionData, bool _bReleased)
 	{
 		if (_bReleased)
@@ -61,11 +61,11 @@ public class ItemActionExchangeBlock : ItemAction
 		}
 	}
 
-	// Token: 0x040024F5 RID: 9461
+	// Token: 0x040024FD RID: 9469
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public BlockValue sourceblock;
 
-	// Token: 0x040024F6 RID: 9462
+	// Token: 0x040024FE RID: 9470
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public BlockValue targetBlock;
 }

@@ -4,14 +4,14 @@ using System.Collections.Generic;
 // Token: 0x020001C6 RID: 454
 public class BlockMaskRules<O, M>
 {
-	// Token: 0x06000DDB RID: 3547 RVA: 0x0005BACD File Offset: 0x00059CCD
+	// Token: 0x06000DE5 RID: 3557 RVA: 0x0005BB51 File Offset: 0x00059D51
 	public BlockMaskRules(M _wildcard)
 	{
 		this.blockRules = new List<BlockRule<O, M>>();
 		this.wildcard = _wildcard;
 	}
 
-	// Token: 0x06000DDC RID: 3548 RVA: 0x0005BAE7 File Offset: 0x00059CE7
+	// Token: 0x06000DE6 RID: 3558 RVA: 0x0005BB6B File Offset: 0x00059D6B
 	public void AddRule(BlockRule<O, M> blockRule)
 	{
 		if (!this.blockRules.Contains(blockRule))
@@ -21,7 +21,7 @@ public class BlockMaskRules<O, M>
 		}
 	}
 
-	// Token: 0x06000DDD RID: 3549 RVA: 0x0005BB0C File Offset: 0x00059D0C
+	// Token: 0x06000DE7 RID: 3559 RVA: 0x0005BB90 File Offset: 0x00059D90
 	public O GetOutput(M[] mask)
 	{
 		for (int i = 0; i < this.blockRules.Count; i++)
@@ -47,7 +47,7 @@ public class BlockMaskRules<O, M>
 		return default(O);
 	}
 
-	// Token: 0x06000DDE RID: 3550 RVA: 0x0005BBBC File Offset: 0x00059DBC
+	// Token: 0x06000DE8 RID: 3560 RVA: 0x0005BC40 File Offset: 0x00059E40
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RotateLocalRangeYAxis(BlockRule<O, M> blockRule)
 	{
@@ -124,11 +124,11 @@ public class BlockMaskRules<O, M>
 		}
 	}
 
-	// Token: 0x04000BF1 RID: 3057
+	// Token: 0x04000BF4 RID: 3060
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<BlockRule<O, M>> blockRules;
 
-	// Token: 0x04000BF2 RID: 3058
+	// Token: 0x04000BF5 RID: 3061
 	[PublicizedFrom(EAccessModifier.Private)]
 	public M wildcard;
 }

@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020007D6 RID: 2006
+// Token: 0x020007D7 RID: 2007
 [Preserve]
 public class NetPackageDropItemsContainer : NetPackage
 {
-	// Token: 0x06003B66 RID: 15206 RVA: 0x0017F825 File Offset: 0x0017DA25
+	// Token: 0x06003B85 RID: 15237 RVA: 0x001800D1 File Offset: 0x0017E2D1
 	public NetPackageDropItemsContainer Setup(int _droppedByID, string _containerEntity, Vector3 _worldPos, ItemStack[] _items)
 	{
 		this.droppedByID = _droppedByID;
@@ -16,7 +16,7 @@ public class NetPackageDropItemsContainer : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003B67 RID: 15207 RVA: 0x0017F845 File Offset: 0x0017DA45
+	// Token: 0x06003B86 RID: 15238 RVA: 0x001800F1 File Offset: 0x0017E2F1
 	public override void read(PooledBinaryReader _br)
 	{
 		this.droppedByID = _br.ReadInt32();
@@ -25,7 +25,7 @@ public class NetPackageDropItemsContainer : NetPackage
 		this.items = GameUtils.ReadItemStack(_br);
 	}
 
-	// Token: 0x06003B68 RID: 15208 RVA: 0x0017F878 File Offset: 0x0017DA78
+	// Token: 0x06003B87 RID: 15239 RVA: 0x00180124 File Offset: 0x0017E324
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -39,7 +39,7 @@ public class NetPackageDropItemsContainer : NetPackage
 		}
 	}
 
-	// Token: 0x06003B69 RID: 15209 RVA: 0x0017F8E0 File Offset: 0x0017DAE0
+	// Token: 0x06003B88 RID: 15240 RVA: 0x0018018C File Offset: 0x0017E38C
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -49,8 +49,8 @@ public class NetPackageDropItemsContainer : NetPackage
 		_world.GetGameManager().DropContentInLootContainerServer(this.droppedByID, this.containerEntity, this.worldPos, this.items, false, null);
 	}
 
-	// Token: 0x1700064F RID: 1615
-	// (get) Token: 0x06003B6A RID: 15210 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x1700064E RID: 1614
+	// (get) Token: 0x06003B89 RID: 15241 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -59,19 +59,19 @@ public class NetPackageDropItemsContainer : NetPackage
 		}
 	}
 
-	// Token: 0x0400305D RID: 12381
+	// Token: 0x0400306F RID: 12399
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int droppedByID;
 
-	// Token: 0x0400305E RID: 12382
+	// Token: 0x04003070 RID: 12400
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 worldPos;
 
-	// Token: 0x0400305F RID: 12383
+	// Token: 0x04003071 RID: 12401
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string containerEntity = "";
 
-	// Token: 0x04003060 RID: 12384
+	// Token: 0x04003072 RID: 12402
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemStack[] items;
 }

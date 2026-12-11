@@ -4,12 +4,12 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020002B1 RID: 689
+// Token: 0x020002B0 RID: 688
 [Preserve]
 public class ConsoleCmdTeleportPlayer : ConsoleCmdTeleportsAbs
 {
-	// Token: 0x1700021B RID: 539
-	// (get) Token: 0x060013C9 RID: 5065 RVA: 0x0006064B File Offset: 0x0005E84B
+	// Token: 0x1700021A RID: 538
+	// (get) Token: 0x060013D4 RID: 5076 RVA: 0x00060627 File Offset: 0x0005E827
 	public override DeviceFlag AllowedDeviceTypes
 	{
 		get
@@ -18,28 +18,28 @@ public class ConsoleCmdTeleportPlayer : ConsoleCmdTeleportsAbs
 		}
 	}
 
-	// Token: 0x060013CA RID: 5066 RVA: 0x00078E09 File Offset: 0x00077009
+	// Token: 0x060013D5 RID: 5077 RVA: 0x00078EE5 File Offset: 0x000770E5
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Teleport a given player";
 	}
 
-	// Token: 0x060013CB RID: 5067 RVA: 0x00078E10 File Offset: 0x00077010
+	// Token: 0x060013D6 RID: 5078 RVA: 0x00078EEC File Offset: 0x000770EC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Usage:\n  1. teleportplayer <user id / player name / entity id> <x> <y> <z> [view direction]\n  2. teleportplayer <user id / player name / entity id> <target user id / player name / entity id>\n1. Teleports the player given by his UserID, player name or entity id (as given by e.g. \"lpi\")\n   to the specified location. Use y = -1 to spawn on ground. Optional argument view direction\n   allows you to speify a direction you want to look in after teleporting. This can be either\n   of n, ne, e, se, s, sw, w, nw or north, northeast, etc.\n2. As 1, but destination given by another (online) player";
 	}
 
-	// Token: 0x060013CC RID: 5068 RVA: 0x00078E17 File Offset: 0x00077017
+	// Token: 0x060013D7 RID: 5079 RVA: 0x00078EF3 File Offset: 0x000770F3
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "teleportplayer", "tele" };
 	}
 
-	// Token: 0x060013CD RID: 5069 RVA: 0x00078E30 File Offset: 0x00077030
+	// Token: 0x060013D8 RID: 5080 RVA: 0x00078F0C File Offset: 0x0007710C
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count != 2 && _params.Count != 4 && _params.Count != 5)

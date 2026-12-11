@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02001004 RID: 4100
+// Token: 0x02001006 RID: 4102
 [Preserve]
 public class XUiC_QuestObjectiveList : XUiController
 {
-	// Token: 0x060080CA RID: 32970 RVA: 0x0030ECC4 File Offset: 0x0030CEC4
+	// Token: 0x060080F0 RID: 33008 RVA: 0x00310530 File Offset: 0x0030E730
 	public void SetIsTracker()
 	{
 		this.isTracker = true;
@@ -16,9 +16,9 @@ public class XUiC_QuestObjectiveList : XUiController
 		}
 	}
 
-	// Token: 0x17000F24 RID: 3876
-	// (get) Token: 0x060080CB RID: 32971 RVA: 0x0030ED04 File Offset: 0x0030CF04
-	// (set) Token: 0x060080CC RID: 32972 RVA: 0x0030ED0C File Offset: 0x0030CF0C
+	// Token: 0x17000F27 RID: 3879
+	// (get) Token: 0x060080F1 RID: 33009 RVA: 0x00310570 File Offset: 0x0030E770
+	// (set) Token: 0x060080F2 RID: 33010 RVA: 0x00310578 File Offset: 0x0030E778
 	public Quest Quest
 	{
 		get
@@ -32,7 +32,7 @@ public class XUiC_QuestObjectiveList : XUiController
 		}
 	}
 
-	// Token: 0x060080CD RID: 32973 RVA: 0x0030ED1C File Offset: 0x0030CF1C
+	// Token: 0x060080F3 RID: 33011 RVA: 0x00310588 File Offset: 0x0030E788
 	public override void Init()
 	{
 		base.Init();
@@ -47,14 +47,14 @@ public class XUiC_QuestObjectiveList : XUiController
 		}
 	}
 
-	// Token: 0x060080CE RID: 32974 RVA: 0x0029A895 File Offset: 0x00298A95
+	// Token: 0x060080F4 RID: 33012 RVA: 0x0029BD05 File Offset: 0x00299F05
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060080CF RID: 32975 RVA: 0x0030ED5C File Offset: 0x0030CF5C
+	// Token: 0x060080F5 RID: 33013 RVA: 0x003105C8 File Offset: 0x0030E7C8
 	public override void Update(float _dt)
 	{
 		if (this.IsDirty)
@@ -111,30 +111,30 @@ public class XUiC_QuestObjectiveList : XUiController
 		base.Update(_dt);
 	}
 
-	// Token: 0x04005F82 RID: 24450
+	// Token: 0x04005F97 RID: 24471
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Quest quest;
 
-	// Token: 0x04005F83 RID: 24451
+	// Token: 0x04005F98 RID: 24472
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<XUiController> objectiveEntries = new List<XUiController>();
 
-	// Token: 0x04005F84 RID: 24452
+	// Token: 0x04005F99 RID: 24473
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isTracker;
 
-	// Token: 0x04005F85 RID: 24453
+	// Token: 0x04005F9A RID: 24474
 	public string completeHexColor = "FF00FF00";
 
-	// Token: 0x04005F86 RID: 24454
+	// Token: 0x04005F9B RID: 24475
 	public string incompleteHexColor = "FFFF0000";
 
-	// Token: 0x04005F87 RID: 24455
+	// Token: 0x04005F9C RID: 24476
 	public string warningHexColor = "FFFF00FF";
 
-	// Token: 0x04005F88 RID: 24456
+	// Token: 0x04005F9D RID: 24477
 	public string inactiveHexColor = "888888FF";
 
-	// Token: 0x04005F89 RID: 24457
+	// Token: 0x04005F9E RID: 24478
 	public string activeHexColor = "FFFFFFFF";
 }

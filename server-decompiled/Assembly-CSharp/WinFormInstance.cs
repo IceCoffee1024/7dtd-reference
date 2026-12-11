@@ -4,10 +4,10 @@ using System.Windows.Forms;
 using UnityEngine;
 using UnityEngine.Profiling;
 
-// Token: 0x020002D7 RID: 727
+// Token: 0x020002D6 RID: 726
 public class WinFormInstance : IConsoleServer
 {
-	// Token: 0x060014D4 RID: 5332 RVA: 0x0007E3CC File Offset: 0x0007C5CC
+	// Token: 0x060014DE RID: 5342 RVA: 0x0007E4B8 File Offset: 0x0007C6B8
 	public WinFormInstance()
 	{
 		try
@@ -29,7 +29,7 @@ public class WinFormInstance : IConsoleServer
 		}
 	}
 
-	// Token: 0x060014D5 RID: 5333 RVA: 0x0007E460 File Offset: 0x0007C660
+	// Token: 0x060014DF RID: 5343 RVA: 0x0007E54C File Offset: 0x0007C74C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void windowThreadMain()
 	{
@@ -42,15 +42,14 @@ public class WinFormInstance : IConsoleServer
 		Log.Out("WinThread ended");
 	}
 
-	// Token: 0x060014D6 RID: 5334 RVA: 0x0007E4B5 File Offset: 0x0007C6B5
+	// Token: 0x060014E0 RID: 5344 RVA: 0x0007E5A1 File Offset: 0x0007C7A1
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ApplicationOnThreadException(object _sender, ThreadExceptionEventArgs _threadExceptionEventArgs)
 	{
-		Log.Error("TerminalWindow Exeption:");
-		Log.Exception(_threadExceptionEventArgs.Exception);
+		Log.Exception(_threadExceptionEventArgs.Exception, "TerminalWindow Exception:", "CommandConsole", new SdtdErrorCodes?(SdtdErrorCodes.ThreadException));
 	}
 
-	// Token: 0x060014D7 RID: 5335 RVA: 0x0007E4CC File Offset: 0x0007C6CC
+	// Token: 0x060014E1 RID: 5345 RVA: 0x0007E5C2 File Offset: 0x0007C7C2
 	public void Disconnect()
 	{
 		if (this.form == null)
@@ -65,7 +64,7 @@ public class WinFormInstance : IConsoleServer
 		Log.Out("Ended Terminal Window");
 	}
 
-	// Token: 0x060014D8 RID: 5336 RVA: 0x0007E508 File Offset: 0x0007C708
+	// Token: 0x060014E2 RID: 5346 RVA: 0x0007E5FE File Offset: 0x0007C7FE
 	public void SendLine(string _line)
 	{
 		if (_line != null && this.form != null)
@@ -74,7 +73,7 @@ public class WinFormInstance : IConsoleServer
 		}
 	}
 
-	// Token: 0x060014D9 RID: 5337 RVA: 0x0007E521 File Offset: 0x0007C721
+	// Token: 0x060014E3 RID: 5347 RVA: 0x0007E617 File Offset: 0x0007C817
 	public void SendLog(string _formattedMessage, string _plainMessage, string _trace, LogType _type, DateTime _timestamp, long _uptime)
 	{
 		if (_formattedMessage != null && this.form != null)
@@ -83,15 +82,15 @@ public class WinFormInstance : IConsoleServer
 		}
 	}
 
-	// Token: 0x04000DCF RID: 3535
+	// Token: 0x04000DD2 RID: 3538
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Thread windowThread;
 
-	// Token: 0x04000DD0 RID: 3536
+	// Token: 0x04000DD3 RID: 3539
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool stopThread;
 
-	// Token: 0x04000DD1 RID: 3537
+	// Token: 0x04000DD4 RID: 3540
 	[PublicizedFrom(EAccessModifier.Private)]
 	public WinFormConnection form;
 }

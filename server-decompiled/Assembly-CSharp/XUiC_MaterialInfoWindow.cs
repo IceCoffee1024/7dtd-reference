@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FB4 RID: 4020
+// Token: 0x02000FB6 RID: 4022
 [Preserve]
 public class XUiC_MaterialInfoWindow : XUiController
 {
-	// Token: 0x06007E52 RID: 32338 RVA: 0x003003F9 File Offset: 0x002FE5F9
+	// Token: 0x06007E78 RID: 32376 RVA: 0x00301C5D File Offset: 0x002FFE5D
 	public override void Init()
 	{
 		base.Init();
@@ -14,7 +14,7 @@ public class XUiC_MaterialInfoWindow : XUiController
 		this.textMaterial.CreateMaterial("Unlit/Transparent Colored Emissive TextureArray");
 	}
 
-	// Token: 0x06007E53 RID: 32339 RVA: 0x0030042C File Offset: 0x002FE62C
+	// Token: 0x06007E79 RID: 32377 RVA: 0x00301C90 File Offset: 0x002FFE90
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -24,7 +24,7 @@ public class XUiC_MaterialInfoWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007E54 RID: 32340 RVA: 0x00300454 File Offset: 0x002FE654
+	// Token: 0x06007E7A RID: 32378 RVA: 0x00301CB8 File Offset: 0x002FFEB8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -126,7 +126,7 @@ public class XUiC_MaterialInfoWindow : XUiController
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x06007E55 RID: 32341 RVA: 0x00300780 File Offset: 0x002FE980
+	// Token: 0x06007E7B RID: 32379 RVA: 0x00301FE4 File Offset: 0x003001E4
 	public void SetMaterial(BlockTextureData newTexture)
 	{
 		this.TextureData = newTexture;
@@ -160,19 +160,19 @@ public class XUiC_MaterialInfoWindow : XUiController
 		base.RefreshBindings();
 	}
 
-	// Token: 0x04005DB4 RID: 23988
+	// Token: 0x04005DC9 RID: 24009
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockTextureData TextureData;
 
-	// Token: 0x04005DB5 RID: 23989
+	// Token: 0x04005DCA RID: 24010
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Texture textMaterial;
 
-	// Token: 0x04005DB6 RID: 23990
+	// Token: 0x04005DCB RID: 24011
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<ushort> paintcostFormatter = new CachedStringFormatter<ushort>((ushort _i) => _i.ToString());
 
-	// Token: 0x04005DB7 RID: 23991
+	// Token: 0x04005DCC RID: 24012
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<ushort> perklevelFormatter = new CachedStringFormatter<ushort>((ushort _i) => _i.ToString());
 }

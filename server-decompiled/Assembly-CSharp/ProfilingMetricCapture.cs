@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Text;
 using Unity.Profiling;
 
-// Token: 0x0200155F RID: 5471
+// Token: 0x02001564 RID: 5476
 public class ProfilingMetricCapture
 {
-	// Token: 0x0600AB30 RID: 43824 RVA: 0x003FE640 File Offset: 0x003FC840
+	// Token: 0x0600AB69 RID: 43881 RVA: 0x00400E20 File Offset: 0x003FF020
 	public void AddDummy(string header)
 	{
 		this.metrics.Add(new ConstantValueMetric
@@ -16,7 +16,7 @@ public class ProfilingMetricCapture
 		});
 	}
 
-	// Token: 0x0600AB31 RID: 43825 RVA: 0x003FE660 File Offset: 0x003FC860
+	// Token: 0x0600AB6A RID: 43882 RVA: 0x00400E40 File Offset: 0x003FF040
 	public void Add(string header, ProfilerRecorder recorder)
 	{
 		if (!recorder.IsRunning)
@@ -30,7 +30,7 @@ public class ProfilingMetricCapture
 		});
 	}
 
-	// Token: 0x0600AB32 RID: 43826 RVA: 0x003FE690 File Offset: 0x003FC890
+	// Token: 0x0600AB6B RID: 43883 RVA: 0x00400E70 File Offset: 0x003FF070
 	public void Add(string header, CallbackMetric.GetLastValue callback)
 	{
 		this.metrics.Add(new CallbackMetric
@@ -40,13 +40,13 @@ public class ProfilingMetricCapture
 		});
 	}
 
-	// Token: 0x0600AB33 RID: 43827 RVA: 0x003FE6B0 File Offset: 0x003FC8B0
+	// Token: 0x0600AB6C RID: 43884 RVA: 0x00400E90 File Offset: 0x003FF090
 	public void Add(IMetric metric)
 	{
 		this.metrics.Add(metric);
 	}
 
-	// Token: 0x0600AB34 RID: 43828 RVA: 0x003FE6C0 File Offset: 0x003FC8C0
+	// Token: 0x0600AB6D RID: 43885 RVA: 0x00400EA0 File Offset: 0x003FF0A0
 	public void Cleanup()
 	{
 		foreach (IMetric metric in this.metrics)
@@ -56,7 +56,7 @@ public class ProfilingMetricCapture
 		this.metrics.Clear();
 	}
 
-	// Token: 0x0600AB35 RID: 43829 RVA: 0x003FE71C File Offset: 0x003FC91C
+	// Token: 0x0600AB6E RID: 43886 RVA: 0x00400EFC File Offset: 0x003FF0FC
 	public string GetCsvHeader()
 	{
 		for (int i = 0; i < this.metrics.Count; i++)
@@ -72,7 +72,7 @@ public class ProfilingMetricCapture
 		return text;
 	}
 
-	// Token: 0x0600AB36 RID: 43830 RVA: 0x003FE794 File Offset: 0x003FC994
+	// Token: 0x0600AB6F RID: 43887 RVA: 0x00400F74 File Offset: 0x003FF174
 	public string GetLastValueCsv()
 	{
 		for (int i = 0; i < this.metrics.Count; i++)
@@ -88,7 +88,7 @@ public class ProfilingMetricCapture
 		return text;
 	}
 
-	// Token: 0x0600AB37 RID: 43831 RVA: 0x003FE808 File Offset: 0x003FCA08
+	// Token: 0x0600AB70 RID: 43888 RVA: 0x00400FE8 File Offset: 0x003FF1E8
 	public string PrettyPrint()
 	{
 		for (int i = 0; i < this.metrics.Count; i++)
@@ -102,11 +102,11 @@ public class ProfilingMetricCapture
 		return text;
 	}
 
-	// Token: 0x04007F18 RID: 32536
+	// Token: 0x04007F3C RID: 32572
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<IMetric> metrics = new List<IMetric>();
 
-	// Token: 0x04007F19 RID: 32537
+	// Token: 0x04007F3D RID: 32573
 	[PublicizedFrom(EAccessModifier.Private)]
 	public StringBuilder outputBuilder = new StringBuilder();
 }

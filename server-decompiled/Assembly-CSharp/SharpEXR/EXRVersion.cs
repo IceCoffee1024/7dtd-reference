@@ -2,10 +2,10 @@
 
 namespace SharpEXR
 {
-	// Token: 0x02001719 RID: 5913
+	// Token: 0x02001729 RID: 5929
 	public struct EXRVersion
 	{
-		// Token: 0x0600B8AD RID: 47277 RVA: 0x004446F0 File Offset: 0x004428F0
+		// Token: 0x0600B913 RID: 47379 RVA: 0x00447778 File Offset: 0x00445978
 		public EXRVersion(int version, bool multiPart, bool longNames, bool nonImageParts, bool isSingleTiled = false)
 		{
 			this.Value = (EXRVersionFlags)(version & 255);
@@ -46,14 +46,14 @@ namespace SharpEXR
 			this.Verify();
 		}
 
-		// Token: 0x0600B8AE RID: 47278 RVA: 0x004447A8 File Offset: 0x004429A8
+		// Token: 0x0600B914 RID: 47380 RVA: 0x00447830 File Offset: 0x00445A30
 		public EXRVersion(int value)
 		{
 			this.Value = (EXRVersionFlags)value;
 			this.Verify();
 		}
 
-		// Token: 0x0600B8AF RID: 47279 RVA: 0x004447B7 File Offset: 0x004429B7
+		// Token: 0x0600B915 RID: 47381 RVA: 0x0044783F File Offset: 0x00445A3F
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Verify()
 		{
@@ -63,8 +63,8 @@ namespace SharpEXR
 			}
 		}
 
-		// Token: 0x17001736 RID: 5942
-		// (get) Token: 0x0600B8B0 RID: 47280 RVA: 0x004447DC File Offset: 0x004429DC
+		// Token: 0x1700174C RID: 5964
+		// (get) Token: 0x0600B916 RID: 47382 RVA: 0x00447864 File Offset: 0x00445A64
 		public int Version
 		{
 			get
@@ -73,8 +73,8 @@ namespace SharpEXR
 			}
 		}
 
-		// Token: 0x17001737 RID: 5943
-		// (get) Token: 0x0600B8B1 RID: 47281 RVA: 0x004447EA File Offset: 0x004429EA
+		// Token: 0x1700174D RID: 5965
+		// (get) Token: 0x0600B917 RID: 47383 RVA: 0x00447872 File Offset: 0x00445A72
 		public bool IsSinglePartTiled
 		{
 			get
@@ -83,8 +83,8 @@ namespace SharpEXR
 			}
 		}
 
-		// Token: 0x17001738 RID: 5944
-		// (get) Token: 0x0600B8B2 RID: 47282 RVA: 0x00444806 File Offset: 0x00442A06
+		// Token: 0x1700174E RID: 5966
+		// (get) Token: 0x0600B918 RID: 47384 RVA: 0x0044788E File Offset: 0x00445A8E
 		public bool HasLongNames
 		{
 			get
@@ -93,8 +93,8 @@ namespace SharpEXR
 			}
 		}
 
-		// Token: 0x17001739 RID: 5945
-		// (get) Token: 0x0600B8B3 RID: 47283 RVA: 0x00444822 File Offset: 0x00442A22
+		// Token: 0x1700174F RID: 5967
+		// (get) Token: 0x0600B919 RID: 47385 RVA: 0x004478AA File Offset: 0x00445AAA
 		public bool HasNonImageParts
 		{
 			get
@@ -103,8 +103,8 @@ namespace SharpEXR
 			}
 		}
 
-		// Token: 0x1700173A RID: 5946
-		// (get) Token: 0x0600B8B4 RID: 47284 RVA: 0x0044483E File Offset: 0x00442A3E
+		// Token: 0x17001750 RID: 5968
+		// (get) Token: 0x0600B91A RID: 47386 RVA: 0x004478C6 File Offset: 0x00445AC6
 		public bool IsMultiPart
 		{
 			get
@@ -113,8 +113,8 @@ namespace SharpEXR
 			}
 		}
 
-		// Token: 0x1700173B RID: 5947
-		// (get) Token: 0x0600B8B5 RID: 47285 RVA: 0x0044485A File Offset: 0x00442A5A
+		// Token: 0x17001751 RID: 5969
+		// (get) Token: 0x0600B91B RID: 47387 RVA: 0x004478E2 File Offset: 0x00445AE2
 		public int MaxNameLength
 		{
 			get
@@ -127,7 +127,7 @@ namespace SharpEXR
 			}
 		}
 
-		// Token: 0x040089F0 RID: 35312
+		// Token: 0x04008A52 RID: 35410
 		public readonly EXRVersionFlags Value;
 	}
 }

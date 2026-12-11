@@ -4,32 +4,32 @@ using UnityEngine.Scripting;
 
 namespace MapRendering.Commands
 {
-	// Token: 0x02001B12 RID: 6930
+	// Token: 0x02001B24 RID: 6948
 	[Preserve]
 	public class EnableRendering : ConsoleCmdAbstract
 	{
-		// Token: 0x0600D0A7 RID: 53415 RVA: 0x004B73B8 File Offset: 0x004B55B8
+		// Token: 0x0600D117 RID: 53527 RVA: 0x004BA6F0 File Offset: 0x004B88F0
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override string getDescription()
 		{
 			return "Disable live map rendering";
 		}
 
-		// Token: 0x0600D0A8 RID: 53416 RVA: 0x004B73BF File Offset: 0x004B55BF
+		// Token: 0x0600D118 RID: 53528 RVA: 0x004BA6F7 File Offset: 0x004B88F7
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override string getHelp()
 		{
 			return "\r\n\t\t\t|Usage:\r\n\t\t\t|  1. enablerendering\r\n\t\t\t|  2. enablerendering <0/1>\r\n\t\t\t|1. Show current state of renderer\r\n\t\t\t|2. Disable/enable renderer\r\n\t\t\t|NOTE: This command can only turn the renderer off, it can not turn it on if it is not enabled in the serverconfig!\r\n\t\t\t".Unindent(true);
 		}
 
-		// Token: 0x0600D0A9 RID: 53417 RVA: 0x004B73CC File Offset: 0x004B55CC
+		// Token: 0x0600D119 RID: 53529 RVA: 0x004BA704 File Offset: 0x004B8904
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override string[] getCommands()
 		{
 			return new string[] { "enablerendering" };
 		}
 
-		// Token: 0x0600D0AA RID: 53418 RVA: 0x004B73DC File Offset: 0x004B55DC
+		// Token: 0x0600D11A RID: 53530 RVA: 0x004BA714 File Offset: 0x004B8914
 		public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 		{
 			if (_params.Count != 1)

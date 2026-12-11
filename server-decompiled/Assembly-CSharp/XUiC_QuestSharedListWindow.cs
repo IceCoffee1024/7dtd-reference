@@ -4,11 +4,11 @@ using UniLinq;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02001010 RID: 4112
+// Token: 0x02001012 RID: 4114
 [Preserve]
 public class XUiC_QuestSharedListWindow : XUiController
 {
-	// Token: 0x0600812D RID: 33069 RVA: 0x0031136C File Offset: 0x0030F56C
+	// Token: 0x06008153 RID: 33107 RVA: 0x00312BD8 File Offset: 0x00310DD8
 	public override void Init()
 	{
 		base.Init();
@@ -28,7 +28,7 @@ public class XUiC_QuestSharedListWindow : XUiController
 		}
 	}
 
-	// Token: 0x0600812E RID: 33070 RVA: 0x0031149C File Offset: 0x0030F69C
+	// Token: 0x06008154 RID: 33108 RVA: 0x00312D08 File Offset: 0x00310F08
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void showOnMapBtn_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -45,7 +45,7 @@ public class XUiC_QuestSharedListWindow : XUiController
 		}
 	}
 
-	// Token: 0x0600812F RID: 33071 RVA: 0x0031153C File Offset: 0x0030F73C
+	// Token: 0x06008155 RID: 33109 RVA: 0x00312DA8 File Offset: 0x00310FA8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void acceptBtn_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -55,7 +55,7 @@ public class XUiC_QuestSharedListWindow : XUiController
 		PartyQuests.AcceptSharedQuest(sharedQuestEntry, entityPlayer);
 	}
 
-	// Token: 0x06008130 RID: 33072 RVA: 0x00311577 File Offset: 0x0030F777
+	// Token: 0x06008156 RID: 33110 RVA: 0x00312DE3 File Offset: 0x00310FE3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleOnChangedHandler(XUiController _sender, string _text, bool _changeFromCode)
 	{
@@ -63,7 +63,7 @@ public class XUiC_QuestSharedListWindow : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06008131 RID: 33073 RVA: 0x00311587 File Offset: 0x0030F787
+	// Token: 0x06008157 RID: 33111 RVA: 0x00312DF3 File Offset: 0x00310FF3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void questRemoveBtn_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -73,7 +73,7 @@ public class XUiC_QuestSharedListWindow : XUiController
 		}
 	}
 
-	// Token: 0x06008132 RID: 33074 RVA: 0x003115C0 File Offset: 0x0030F7C0
+	// Token: 0x06008158 RID: 33112 RVA: 0x00312E2C File Offset: 0x0031102C
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -86,7 +86,7 @@ public class XUiC_QuestSharedListWindow : XUiController
 		}
 	}
 
-	// Token: 0x06008133 RID: 33075 RVA: 0x00311634 File Offset: 0x0030F834
+	// Token: 0x06008159 RID: 33113 RVA: 0x00312EA0 File Offset: 0x003110A0
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -96,7 +96,7 @@ public class XUiC_QuestSharedListWindow : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06008134 RID: 33076 RVA: 0x00311692 File Offset: 0x0030F892
+	// Token: 0x0600815A RID: 33114 RVA: 0x00312EFE File Offset: 0x003110FE
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -104,21 +104,21 @@ public class XUiC_QuestSharedListWindow : XUiController
 		this.player.SharedQuestRemoved -= this.QuestJournal_SharedQuestRemoved;
 	}
 
-	// Token: 0x06008135 RID: 33077 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x0600815B RID: 33115 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void QuestJournal_SharedQuestAdded(SharedQuestEntry entry)
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06008136 RID: 33078 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x0600815C RID: 33116 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void QuestJournal_SharedQuestRemoved(SharedQuestEntry entry)
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06008137 RID: 33079 RVA: 0x003116C8 File Offset: 0x0030F8C8
+	// Token: 0x0600815D RID: 33117 RVA: 0x00312F34 File Offset: 0x00311134
 	public void ShowTrackButton(bool _show)
 	{
 		this.acceptBtn.IsVisible = _show;
@@ -139,59 +139,59 @@ public class XUiC_QuestSharedListWindow : XUiController
 		}
 	}
 
-	// Token: 0x04005FD5 RID: 24533
+	// Token: 0x04005FEA RID: 24554
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityPlayerLocal player;
 
-	// Token: 0x04005FD6 RID: 24534
+	// Token: 0x04005FEB RID: 24555
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_QuestSharedListWindow.SearchTypes searchType;
 
-	// Token: 0x04005FD7 RID: 24535
+	// Token: 0x04005FEC RID: 24556
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_QuestSharedList questList;
 
-	// Token: 0x04005FD8 RID: 24536
+	// Token: 0x04005FED RID: 24557
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Button acceptBtn;
 
-	// Token: 0x04005FD9 RID: 24537
+	// Token: 0x04005FEE RID: 24558
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Button questRemoveBtn;
 
-	// Token: 0x04005FDA RID: 24538
+	// Token: 0x04005FEF RID: 24559
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Button showOnMapBtn;
 
-	// Token: 0x04005FDB RID: 24539
+	// Token: 0x04005FF0 RID: 24560
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput txtInput;
 
-	// Token: 0x04005FDC RID: 24540
+	// Token: 0x04005FF1 RID: 24561
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<SharedQuestEntry> currentItems;
 
-	// Token: 0x04005FDD RID: 24541
+	// Token: 0x04005FF2 RID: 24562
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string filterText = "";
 
-	// Token: 0x04005FDE RID: 24542
+	// Token: 0x04005FF3 RID: 24563
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int buttonSpacing;
 
-	// Token: 0x04005FDF RID: 24543
+	// Token: 0x04005FF4 RID: 24564
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool showingTrackButton = true;
 
-	// Token: 0x02001011 RID: 4113
+	// Token: 0x02001013 RID: 4115
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum SearchTypes
 	{
-		// Token: 0x04005FE1 RID: 24545
+		// Token: 0x04005FF6 RID: 24566
 		All,
-		// Token: 0x04005FE2 RID: 24546
+		// Token: 0x04005FF7 RID: 24567
 		Active,
-		// Token: 0x04005FE3 RID: 24547
+		// Token: 0x04005FF8 RID: 24568
 		Completed
 	}
 }

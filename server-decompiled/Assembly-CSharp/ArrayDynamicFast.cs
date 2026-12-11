@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x020013B3 RID: 5043
+// Token: 0x020013B8 RID: 5048
 public class ArrayDynamicFast<T>
 {
-	// Token: 0x06009E95 RID: 40597 RVA: 0x003BFC83 File Offset: 0x003BDE83
+	// Token: 0x06009ECE RID: 40654 RVA: 0x003C21DF File Offset: 0x003C03DF
 	public ArrayDynamicFast(int _size)
 	{
 		this.Size = _size;
@@ -13,7 +13,7 @@ public class ArrayDynamicFast<T>
 		this.Count = 0;
 	}
 
-	// Token: 0x06009E96 RID: 40598 RVA: 0x003BFCB4 File Offset: 0x003BDEB4
+	// Token: 0x06009ECF RID: 40655 RVA: 0x003C2210 File Offset: 0x003C0410
 	public int Contains(T _v)
 	{
 		if (this.Count == 0)
@@ -44,7 +44,7 @@ public class ArrayDynamicFast<T>
 		return -1;
 	}
 
-	// Token: 0x06009E97 RID: 40599 RVA: 0x003BFD44 File Offset: 0x003BDF44
+	// Token: 0x06009ED0 RID: 40656 RVA: 0x003C22A0 File Offset: 0x003C04A0
 	public void Clear()
 	{
 		for (int i = 0; i < this.Data.Length; i++)
@@ -53,7 +53,7 @@ public class ArrayDynamicFast<T>
 		}
 	}
 
-	// Token: 0x06009E98 RID: 40600 RVA: 0x003BFD70 File Offset: 0x003BDF70
+	// Token: 0x06009ED1 RID: 40657 RVA: 0x003C22CC File Offset: 0x003C04CC
 	public void Add(int _idx, T _texId)
 	{
 		if (_idx == -1)
@@ -76,15 +76,15 @@ public class ArrayDynamicFast<T>
 		this.Count++;
 	}
 
-	// Token: 0x04007862 RID: 30818
+	// Token: 0x04007886 RID: 30854
 	public T[] Data;
 
-	// Token: 0x04007863 RID: 30819
+	// Token: 0x04007887 RID: 30855
 	public bool[] DataAvail;
 
-	// Token: 0x04007864 RID: 30820
+	// Token: 0x04007888 RID: 30856
 	public int Count;
 
-	// Token: 0x04007865 RID: 30821
+	// Token: 0x04007889 RID: 30857
 	public int Size;
 }

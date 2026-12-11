@@ -5,11 +5,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A2D RID: 6701
+	// Token: 0x02001A3F RID: 6719
 	[Preserve]
 	public class ActionTeleportToTarget : ActionBaseTeleport
 	{
-		// Token: 0x0600CC47 RID: 52295 RVA: 0x004A89F8 File Offset: 0x004A6BF8
+		// Token: 0x0600CCB7 RID: 52407 RVA: 0x004ABD30 File Offset: 0x004A9F30
 		public override BaseAction.ActionCompleteStates OnPerformAction()
 		{
 			if (this.targetGroup != "")
@@ -29,7 +29,7 @@ namespace GameEvent.SequenceActions
 			return this.HandleTeleportToTarget(base.Owner.Target);
 		}
 
-		// Token: 0x0600CC48 RID: 52296 RVA: 0x004A8A64 File Offset: 0x004A6C64
+		// Token: 0x0600CCB8 RID: 52408 RVA: 0x004ABD9C File Offset: 0x004A9F9C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public BaseAction.ActionCompleteStates HandleTeleportToTarget(Entity target)
 		{
@@ -55,7 +55,7 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.InComplete;
 		}
 
-		// Token: 0x0600CC49 RID: 52297 RVA: 0x004A8AF4 File Offset: 0x004A6CF4
+		// Token: 0x0600CCB9 RID: 52409 RVA: 0x004ABE2C File Offset: 0x004AA02C
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -68,7 +68,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseString(ActionTeleportToTarget.PropTeleportToGroup, ref this.teleportToGroup);
 		}
 
-		// Token: 0x0600CC4A RID: 52298 RVA: 0x004A8B80 File Offset: 0x004A6D80
+		// Token: 0x0600CCBA RID: 52410 RVA: 0x004ABEB8 File Offset: 0x004AA0B8
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -85,65 +85,65 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009ACB RID: 39627
+		// Token: 0x04009B36 RID: 39734
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float minDistance = 8f;
 
-		// Token: 0x04009ACC RID: 39628
+		// Token: 0x04009B37 RID: 39735
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float maxDistance = 12f;
 
-		// Token: 0x04009ACD RID: 39629
+		// Token: 0x04009B38 RID: 39736
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool safeSpawn;
 
-		// Token: 0x04009ACE RID: 39630
+		// Token: 0x04009B39 RID: 39737
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool airSpawn;
 
-		// Token: 0x04009ACF RID: 39631
+		// Token: 0x04009B3A RID: 39738
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float yOffset;
 
-		// Token: 0x04009AD0 RID: 39632
+		// Token: 0x04009B3B RID: 39739
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string teleportToGroup = "";
 
-		// Token: 0x04009AD1 RID: 39633
+		// Token: 0x04009B3C RID: 39740
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public ActionTeleportToTarget.TargetTypes targetType;
 
-		// Token: 0x04009AD2 RID: 39634
+		// Token: 0x04009B3D RID: 39741
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropMinDistance = "min_distance";
 
-		// Token: 0x04009AD3 RID: 39635
+		// Token: 0x04009B3E RID: 39742
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropMaxDistance = "max_distance";
 
-		// Token: 0x04009AD4 RID: 39636
+		// Token: 0x04009B3F RID: 39743
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropSpawnInSafe = "safe_spawn";
 
-		// Token: 0x04009AD5 RID: 39637
+		// Token: 0x04009B40 RID: 39744
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropSpawnInAir = "air_spawn";
 
-		// Token: 0x04009AD6 RID: 39638
+		// Token: 0x04009B41 RID: 39745
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropYOffset = "yoffset";
 
-		// Token: 0x04009AD7 RID: 39639
+		// Token: 0x04009B42 RID: 39746
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropTeleportToGroup = "teleport_to_group";
 
-		// Token: 0x02001A2E RID: 6702
+		// Token: 0x02001A40 RID: 6720
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public enum TargetTypes
 		{
-			// Token: 0x04009AD9 RID: 39641
+			// Token: 0x04009B44 RID: 39748
 			Target,
-			// Token: 0x04009ADA RID: 39642
+			// Token: 0x04009B45 RID: 39749
 			TargetGroup_Random
 		}
 	}

@@ -6,11 +6,11 @@ using System.Xml.Linq;
 using UAI;
 using UnityEngine.Scripting;
 
-// Token: 0x02000CB4 RID: 3252
+// Token: 0x02000CB5 RID: 3253
 [Preserve]
 public class UAIFromXml
 {
-	// Token: 0x0600631C RID: 25372 RVA: 0x00272BF9 File Offset: 0x00270DF9
+	// Token: 0x0600633D RID: 25405 RVA: 0x00273F79 File Offset: 0x00272179
 	public static IEnumerator Load(XmlFile _xmlFile)
 	{
 		XElement root = _xmlFile.XmlDoc.Root;
@@ -30,7 +30,7 @@ public class UAIFromXml
 		yield break;
 	}
 
-	// Token: 0x0600631D RID: 25373 RVA: 0x00272C08 File Offset: 0x00270E08
+	// Token: 0x0600633E RID: 25406 RVA: 0x00273F88 File Offset: 0x00272188
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void parseAIPackagesNode(XElement _element)
 	{
@@ -40,13 +40,13 @@ public class UAIFromXml
 		}
 	}
 
-	// Token: 0x0600631E RID: 25374 RVA: 0x00272C5C File Offset: 0x00270E5C
+	// Token: 0x0600633F RID: 25407 RVA: 0x00273FDC File Offset: 0x002721DC
 	public static void Cleanup()
 	{
 		UAIBase.Cleanup();
 	}
 
-	// Token: 0x0600631F RID: 25375 RVA: 0x00272C64 File Offset: 0x00270E64
+	// Token: 0x06006340 RID: 25408 RVA: 0x00273FE4 File Offset: 0x002721E4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void parseAIPackageNode(XElement _element)
 	{
@@ -71,7 +71,7 @@ public class UAIFromXml
 		}
 	}
 
-	// Token: 0x06006320 RID: 25376 RVA: 0x00272D3C File Offset: 0x00270F3C
+	// Token: 0x06006341 RID: 25409 RVA: 0x002740BC File Offset: 0x002722BC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void parseActionNode(UAIPackage _package, XElement _element)
 	{
@@ -100,7 +100,7 @@ public class UAIFromXml
 		_package.AddAction(uaiaction);
 	}
 
-	// Token: 0x06006321 RID: 25377 RVA: 0x00272E30 File Offset: 0x00271030
+	// Token: 0x06006342 RID: 25410 RVA: 0x002741B0 File Offset: 0x002723B0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void parseTaskNode(UAIAction _action, XElement _element)
 	{
@@ -123,7 +123,7 @@ public class UAIFromXml
 		}
 	}
 
-	// Token: 0x06006322 RID: 25378 RVA: 0x00272EFC File Offset: 0x002710FC
+	// Token: 0x06006343 RID: 25411 RVA: 0x0027427C File Offset: 0x0027247C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void parseConsiderationNode(UAIAction _action, XElement _element)
 	{

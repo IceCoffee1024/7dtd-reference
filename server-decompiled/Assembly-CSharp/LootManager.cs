@@ -1,17 +1,17 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x0200062A RID: 1578
+// Token: 0x02000629 RID: 1577
 public class LootManager
 {
-	// Token: 0x06003355 RID: 13141 RVA: 0x0014D5E6 File Offset: 0x0014B7E6
+	// Token: 0x0600336C RID: 13164 RVA: 0x0014DBAA File Offset: 0x0014BDAA
 	public LootManager(WorldBase _world)
 	{
 		this.world = _world;
 		this.Random = _world.GetGameRandom();
 	}
 
-	// Token: 0x06003356 RID: 13142 RVA: 0x0014D604 File Offset: 0x0014B804
+	// Token: 0x0600336D RID: 13165 RVA: 0x0014DBC8 File Offset: 0x0014BDC8
 	public void LootContainerOpened(TEFeatureStorage _tileEntity, int _entityIdThatOpenedIt, FastTags<TagGroup.Global> _containerTags)
 	{
 		if (!SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -61,7 +61,7 @@ public class LootManager
 		entityPlayer.FireEvent(MinEventTypes.onSelfLootContainer, true);
 	}
 
-	// Token: 0x06003357 RID: 13143 RVA: 0x0014D770 File Offset: 0x0014B970
+	// Token: 0x0600336E RID: 13166 RVA: 0x0014DD34 File Offset: 0x0014BF34
 	public void LootBagOpened(Bag _bag, Entity _bagOwner, int _entityIdThatOpenedIt)
 	{
 		if (!SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -111,16 +111,16 @@ public class LootManager
 		entityPlayer.FireEvent(MinEventTypes.onSelfLootContainer, true);
 	}
 
-	// Token: 0x040028D2 RID: 10450
+	// Token: 0x040028DB RID: 10459
 	public GameRandom Random;
 
-	// Token: 0x040028D3 RID: 10451
+	// Token: 0x040028DC RID: 10460
 	[PublicizedFrom(EAccessModifier.Private)]
 	public WorldBase world;
 
-	// Token: 0x040028D4 RID: 10452
+	// Token: 0x040028DD RID: 10461
 	public static float[] POITierMod;
 
-	// Token: 0x040028D5 RID: 10453
+	// Token: 0x040028DE RID: 10462
 	public static float[] POITierBonus;
 }

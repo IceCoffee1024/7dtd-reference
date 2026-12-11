@@ -1,32 +1,32 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F9B RID: 3995
+// Token: 0x02000F9D RID: 3997
 [Preserve]
 public class XUiC_LootContainer : XUiC_ItemStackGrid, ITileEntityChangedListener
 {
-	// Token: 0x17000EDD RID: 3805
-	// (get) Token: 0x06007D73 RID: 32115 RVA: 0x002F94CD File Offset: 0x002F76CD
-	// (set) Token: 0x06007D74 RID: 32116 RVA: 0x002F94D5 File Offset: 0x002F76D5
+	// Token: 0x17000EE0 RID: 3808
+	// (get) Token: 0x06007D99 RID: 32153 RVA: 0x002FACD5 File Offset: 0x002F8ED5
+	// (set) Token: 0x06007D9A RID: 32154 RVA: 0x002FACDD File Offset: 0x002F8EDD
 	public Vector2i GridCellSize
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x06007D75 RID: 32117 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06007D9B RID: 32155 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void UpdateBackend(ItemStack[] _stackList)
 	{
 	}
 
-	// Token: 0x06007D76 RID: 32118 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06007D9C RID: 32156 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void SetStacks(ItemStack[] _stackList)
 	{
 	}
 
-	// Token: 0x06007D77 RID: 32119 RVA: 0x002F94E0 File Offset: 0x002F76E0
+	// Token: 0x06007D9D RID: 32157 RVA: 0x002FACE8 File Offset: 0x002F8EE8
 	public void SetSlots(TEFeatureStorage _lootContainer)
 	{
 		this.localTileEntity = _lootContainer;
@@ -55,14 +55,14 @@ public class XUiC_LootContainer : XUiC_ItemStackGrid, ITileEntityChangedListener
 		this.windowGroup.Controller.SetAllChildrenDirty();
 	}
 
-	// Token: 0x06007D78 RID: 32120 RVA: 0x002F95E3 File Offset: 0x002F77E3
+	// Token: 0x06007D9E RID: 32158 RVA: 0x002FADEB File Offset: 0x002F8FEB
 	public override void Init()
 	{
 		base.Init();
 		this.GridCellSize = new Vector2i(this.grid.CellWidth, this.grid.CellHeight);
 	}
 
-	// Token: 0x06007D79 RID: 32121 RVA: 0x002F960C File Offset: 0x002F780C
+	// Token: 0x06007D9F RID: 32159 RVA: 0x002FAE14 File Offset: 0x002F9014
 	public void HandleLootSlotChangedEvent(int _slotNumber, ItemStack _stack)
 	{
 		this.localTileEntity.UpdateSlot(_slotNumber, _stack);
@@ -70,7 +70,7 @@ public class XUiC_LootContainer : XUiC_ItemStackGrid, ITileEntityChangedListener
 		base.updateSearch();
 	}
 
-	// Token: 0x06007D7A RID: 32122 RVA: 0x002F962C File Offset: 0x002F782C
+	// Token: 0x06007DA0 RID: 32160 RVA: 0x002FAE34 File Offset: 0x002F9034
 	public void OnTileEntityChanged(ITileEntity _te)
 	{
 		ItemStackGrid itemGrid = this.localTileEntity.ItemGrid;
@@ -84,7 +84,7 @@ public class XUiC_LootContainer : XUiC_ItemStackGrid, ITileEntityChangedListener
 		base.updateSearch();
 	}
 
-	// Token: 0x06007D7B RID: 32123 RVA: 0x002F9694 File Offset: 0x002F7894
+	// Token: 0x06007DA1 RID: 32161 RVA: 0x002FAE9C File Offset: 0x002F909C
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -96,7 +96,7 @@ public class XUiC_LootContainer : XUiC_ItemStackGrid, ITileEntityChangedListener
 		this.localTileEntity.Destroyed += this.LocalTileEntity_Destroyed;
 	}
 
-	// Token: 0x06007D7C RID: 32124 RVA: 0x002F96F4 File Offset: 0x002F78F4
+	// Token: 0x06007DA2 RID: 32162 RVA: 0x002FAEFC File Offset: 0x002F90FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LocalTileEntity_Destroyed(ITileEntity _te)
 	{
@@ -111,7 +111,7 @@ public class XUiC_LootContainer : XUiC_ItemStackGrid, ITileEntityChangedListener
 		}
 	}
 
-	// Token: 0x06007D7D RID: 32125 RVA: 0x002F9744 File Offset: 0x002F7944
+	// Token: 0x06007DA3 RID: 32163 RVA: 0x002FAF4C File Offset: 0x002F914C
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -128,7 +128,7 @@ public class XUiC_LootContainer : XUiC_ItemStackGrid, ITileEntityChangedListener
 		}
 	}
 
-	// Token: 0x06007D7E RID: 32126 RVA: 0x002F97C9 File Offset: 0x002F79C9
+	// Token: 0x06007DA4 RID: 32164 RVA: 0x002FAFD1 File Offset: 0x002F91D1
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void dropItemToGrid(ItemStack _dropStack)
 	{
@@ -139,11 +139,11 @@ public class XUiC_LootContainer : XUiC_ItemStackGrid, ITileEntityChangedListener
 		}
 	}
 
-	// Token: 0x04005D10 RID: 23824
+	// Token: 0x04005D25 RID: 23845
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TEFeatureStorage localTileEntity;
 
-	// Token: 0x04005D11 RID: 23825
+	// Token: 0x04005D26 RID: 23846
 	[XuiBindComponent(true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_Grid grid;

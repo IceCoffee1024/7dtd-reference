@@ -6,8 +6,8 @@ using Platform.Steam;
 // Token: 0x02000775 RID: 1909
 public class ClientInfo : IEquatable<ClientInfo>
 {
-	// Token: 0x170005BD RID: 1469
-	// (get) Token: 0x060038AA RID: 14506 RVA: 0x0017346D File Offset: 0x0017166D
+	// Token: 0x170005BC RID: 1468
+	// (get) Token: 0x060038C5 RID: 14533 RVA: 0x00173BFD File Offset: 0x00171DFD
 	public PlatformUserIdentifierAbs InternalId
 	{
 		get
@@ -16,8 +16,8 @@ public class ClientInfo : IEquatable<ClientInfo>
 		}
 	}
 
-	// Token: 0x170005BE RID: 1470
-	// (get) Token: 0x060038AB RID: 14507 RVA: 0x0017347F File Offset: 0x0017167F
+	// Token: 0x170005BD RID: 1469
+	// (get) Token: 0x060038C6 RID: 14534 RVA: 0x00173C0F File Offset: 0x00171E0F
 	public string ip
 	{
 		get
@@ -26,7 +26,7 @@ public class ClientInfo : IEquatable<ClientInfo>
 		}
 	}
 
-	// Token: 0x060038AC RID: 14508 RVA: 0x00173490 File Offset: 0x00171690
+	// Token: 0x060038C7 RID: 14535 RVA: 0x00173C20 File Offset: 0x00171E20
 	public ClientInfo()
 	{
 		int num;
@@ -42,7 +42,7 @@ public class ClientInfo : IEquatable<ClientInfo>
 		this.ClientNumber = num;
 	}
 
-	// Token: 0x060038AD RID: 14509 RVA: 0x00173518 File Offset: 0x00171718
+	// Token: 0x060038C8 RID: 14536 RVA: 0x00173CA8 File Offset: 0x00171EA8
 	public override string ToString()
 	{
 		string text = null;
@@ -67,13 +67,13 @@ public class ClientInfo : IEquatable<ClientInfo>
 		return string.Format(text2, array);
 	}
 
-	// Token: 0x060038AE RID: 14510 RVA: 0x001735C7 File Offset: 0x001717C7
+	// Token: 0x060038C9 RID: 14537 RVA: 0x00173D57 File Offset: 0x00171F57
 	public void UpdatePing()
 	{
 		this.ping = this.network.GetPing(this);
 	}
 
-	// Token: 0x060038AF RID: 14511 RVA: 0x001735DC File Offset: 0x001717DC
+	// Token: 0x060038CA RID: 14538 RVA: 0x00173D6C File Offset: 0x00171F6C
 	public void SendPackage(NetPackage _package)
 	{
 		if (!_package.AllowedBeforeAuth && !this.loginDone)
@@ -88,7 +88,7 @@ public class ClientInfo : IEquatable<ClientInfo>
 		}
 	}
 
-	// Token: 0x060038B0 RID: 14512 RVA: 0x00173638 File Offset: 0x00171838
+	// Token: 0x060038CB RID: 14539 RVA: 0x00173DC8 File Offset: 0x00171FC8
 	public void SetAntiCheatEncryption(IEncryptionModule encryptionModule)
 	{
 		INetConnection[] array = this.netConnection;
@@ -98,90 +98,90 @@ public class ClientInfo : IEquatable<ClientInfo>
 		}
 	}
 
-	// Token: 0x060038B1 RID: 14513 RVA: 0x00173663 File Offset: 0x00171863
+	// Token: 0x060038CC RID: 14540 RVA: 0x00173DF3 File Offset: 0x00171FF3
 	public bool Equals(ClientInfo _other)
 	{
 		return this == _other;
 	}
 
-	// Token: 0x04002E5C RID: 11868
+	// Token: 0x04002E6A RID: 11882
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int lastClientNumber;
 
-	// Token: 0x04002E5D RID: 11869
+	// Token: 0x04002E6B RID: 11883
 	public INetworkServer network;
 
-	// Token: 0x04002E5E RID: 11870
+	// Token: 0x04002E6C RID: 11884
 	public readonly int ClientNumber;
 
-	// Token: 0x04002E5F RID: 11871
+	// Token: 0x04002E6D RID: 11885
 	public long litenetPeerConnectId = -1L;
 
-	// Token: 0x04002E60 RID: 11872
+	// Token: 0x04002E6E RID: 11886
 	public PlatformUserIdentifierAbs PlatformId = new UserIdentifierLocal("<none>");
 
-	// Token: 0x04002E61 RID: 11873
+	// Token: 0x04002E6F RID: 11887
 	public PlatformUserIdentifierAbs CrossplatformId;
 
-	// Token: 0x04002E62 RID: 11874
+	// Token: 0x04002E70 RID: 11888
 	public ulong DiscordUserId;
 
-	// Token: 0x04002E63 RID: 11875
+	// Token: 0x04002E71 RID: 11889
 	public bool requiresAntiCheat = true;
 
-	// Token: 0x04002E64 RID: 11876
+	// Token: 0x04002E72 RID: 11890
 	public ClientInfo.EDeviceType device = ClientInfo.EDeviceType.Unknown;
 
-	// Token: 0x04002E65 RID: 11877
+	// Token: 0x04002E73 RID: 11891
 	public bool loginDone;
 
-	// Token: 0x04002E66 RID: 11878
+	// Token: 0x04002E74 RID: 11892
 	public bool acAuthDone;
 
-	// Token: 0x04002E67 RID: 11879
+	// Token: 0x04002E75 RID: 11893
 	public INetConnection[] netConnection;
 
-	// Token: 0x04002E68 RID: 11880
+	// Token: 0x04002E76 RID: 11894
 	public bool bAttachedToEntity;
 
-	// Token: 0x04002E69 RID: 11881
+	// Token: 0x04002E77 RID: 11895
 	public int entityId = -1;
 
-	// Token: 0x04002E6A RID: 11882
+	// Token: 0x04002E78 RID: 11896
 	public string playerName;
 
-	// Token: 0x04002E6B RID: 11883
+	// Token: 0x04002E79 RID: 11897
 	public string compatibilityVersion;
 
-	// Token: 0x04002E6C RID: 11884
+	// Token: 0x04002E7A RID: 11898
 	public readonly Dictionary<string, int> groupMemberships = new Dictionary<string, int>(StringComparer.Ordinal);
 
-	// Token: 0x04002E6D RID: 11885
+	// Token: 0x04002E7B RID: 11899
 	public int groupMembershipsWaiting;
 
-	// Token: 0x04002E6E RID: 11886
+	// Token: 0x04002E7C RID: 11900
 	public PlayerDataFile latestPlayerData;
 
-	// Token: 0x04002E6F RID: 11887
+	// Token: 0x04002E7D RID: 11901
 	public int ping;
 
-	// Token: 0x04002E70 RID: 11888
+	// Token: 0x04002E7E RID: 11902
 	public bool disconnecting;
 
 	// Token: 0x02000776 RID: 1910
 	public enum EDeviceType
 	{
-		// Token: 0x04002E72 RID: 11890
+		// Token: 0x04002E80 RID: 11904
 		Linux,
-		// Token: 0x04002E73 RID: 11891
+		// Token: 0x04002E81 RID: 11905
 		Mac,
-		// Token: 0x04002E74 RID: 11892
+		// Token: 0x04002E82 RID: 11906
 		Windows,
-		// Token: 0x04002E75 RID: 11893
+		// Token: 0x04002E83 RID: 11907
 		PlayStation,
-		// Token: 0x04002E76 RID: 11894
+		// Token: 0x04002E84 RID: 11908
 		Xbox,
-		// Token: 0x04002E77 RID: 11895
+		// Token: 0x04002E85 RID: 11909
 		Unknown
 	}
 }

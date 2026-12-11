@@ -4,16 +4,16 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
-// Token: 0x02000C2E RID: 3118
+// Token: 0x02000C2F RID: 3119
 public class DecoChunk
 {
-	// Token: 0x06005E83 RID: 24195 RVA: 0x0024FC64 File Offset: 0x0024DE64
+	// Token: 0x06005EA4 RID: 24228 RVA: 0x00250FE8 File Offset: 0x0024F1E8
 	public DecoChunk(int _x, int _z, int _drawX, int _drawZ)
 	{
 		this.Reset(_x, _z, _drawX, _drawZ);
 	}
 
-	// Token: 0x06005E84 RID: 24196 RVA: 0x0024FCB0 File Offset: 0x0024DEB0
+	// Token: 0x06005EA5 RID: 24229 RVA: 0x00251034 File Offset: 0x0024F234
 	public void Reset(int _x, int _z, int _drawX, int _drawZ)
 	{
 		this.decoChunkX = _x;
@@ -26,7 +26,7 @@ public class DecoChunk
 		this.isGameObjectUpdated = false;
 	}
 
-	// Token: 0x06005E85 RID: 24197 RVA: 0x0024FCF0 File Offset: 0x0024DEF0
+	// Token: 0x06005EA6 RID: 24230 RVA: 0x00251074 File Offset: 0x0024F274
 	public void RestoreGeneratedDecos(Predicate<DecoObject> decoObjectValidator = null)
 	{
 		foreach (long num in this.decosPerSmallChunks.Keys)
@@ -35,7 +35,7 @@ public class DecoChunk
 		}
 	}
 
-	// Token: 0x06005E86 RID: 24198 RVA: 0x0024FD4C File Offset: 0x0024DF4C
+	// Token: 0x06005EA7 RID: 24231 RVA: 0x002510D0 File Offset: 0x0024F2D0
 	public void RestoreGeneratedDecos(long smallChunkKey, Predicate<DecoObject> decoObjectValidator = null)
 	{
 		List<DecoObject> list;
@@ -61,20 +61,20 @@ public class DecoChunk
 		}
 	}
 
-	// Token: 0x06005E87 RID: 24199 RVA: 0x00234A58 File Offset: 0x00232C58
+	// Token: 0x06005EA8 RID: 24232 RVA: 0x00235D4C File Offset: 0x00233F4C
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static int MakeKey16(int _x, int _z)
 	{
 		return (_x << 16) | (_z & 65535);
 	}
 
-	// Token: 0x06005E88 RID: 24200 RVA: 0x0024FDC2 File Offset: 0x0024DFC2
+	// Token: 0x06005EA9 RID: 24233 RVA: 0x00251146 File Offset: 0x0024F346
 	public static int ToDecoChunkPos(float _worldPos)
 	{
 		return Utils.Fastfloor(_worldPos / 128f);
 	}
 
-	// Token: 0x06005E89 RID: 24201 RVA: 0x0024FDD0 File Offset: 0x0024DFD0
+	// Token: 0x06005EAA RID: 24234 RVA: 0x00251154 File Offset: 0x0024F354
 	public static int ToDecoChunkPos(int _worldPos)
 	{
 		if (_worldPos >= 0)
@@ -84,7 +84,7 @@ public class DecoChunk
 		return (_worldPos - 128 + 1) / 128;
 	}
 
-	// Token: 0x06005E8A RID: 24202 RVA: 0x0024FDF0 File Offset: 0x0024DFF0
+	// Token: 0x06005EAB RID: 24235 RVA: 0x00251174 File Offset: 0x0024F374
 	public void UpdateGameObject()
 	{
 		if (!this.rootObj)
@@ -97,7 +97,7 @@ public class DecoChunk
 		this.isGameObjectUpdated = true;
 	}
 
-	// Token: 0x06005E8B RID: 24203 RVA: 0x0024FE91 File Offset: 0x0024E091
+	// Token: 0x06005EAC RID: 24236 RVA: 0x00251215 File Offset: 0x0024F415
 	public IEnumerator UpdateModels(World _world, MicroStopwatch ms)
 	{
 		this.SetVisible(true);
@@ -145,7 +145,7 @@ public class DecoChunk
 		yield break;
 	}
 
-	// Token: 0x06005E8C RID: 24204 RVA: 0x0024FEA8 File Offset: 0x0024E0A8
+	// Token: 0x06005EAD RID: 24237 RVA: 0x0025122C File Offset: 0x0024F42C
 	public void CreateGameObjectCallback(object _userData, global::UnityEngine.Object[] _objs, int _objsCount, bool _isAsync)
 	{
 		List<DecoObject> list = (List<DecoObject>)_userData;
@@ -166,7 +166,7 @@ public class DecoChunk
 		}
 	}
 
-	// Token: 0x06005E8D RID: 24205 RVA: 0x0024FF34 File Offset: 0x0024E134
+	// Token: 0x06005EAE RID: 24238 RVA: 0x002512B8 File Offset: 0x0024F4B8
 	public void AddDecoObject(DecoObject _decoObject, bool _tryInstantiate = false)
 	{
 		long num = WorldChunkCache.MakeChunkKey(World.toChunkXZ(_decoObject.pos.x), World.toChunkXZ(_decoObject.pos.z));
@@ -197,7 +197,7 @@ public class DecoChunk
 		}
 	}
 
-	// Token: 0x06005E8E RID: 24206 RVA: 0x00250010 File Offset: 0x0024E210
+	// Token: 0x06005EAF RID: 24239 RVA: 0x00251394 File Offset: 0x0024F594
 	public DecoObject GetDecoObjectAt(Vector3i _worldBlockPos)
 	{
 		long num = WorldChunkCache.MakeChunkKey(World.toChunkXZ(_worldBlockPos.x), World.toChunkXZ(_worldBlockPos.z));
@@ -216,7 +216,7 @@ public class DecoChunk
 		return null;
 	}
 
-	// Token: 0x06005E8F RID: 24207 RVA: 0x002500C0 File Offset: 0x0024E2C0
+	// Token: 0x06005EB0 RID: 24240 RVA: 0x00251444 File Offset: 0x0024F644
 	public bool RemoveDecoObject(Vector3i _worldBlockPos)
 	{
 		DecoObject decoObjectAt = this.GetDecoObjectAt(_worldBlockPos);
@@ -228,7 +228,7 @@ public class DecoChunk
 		return true;
 	}
 
-	// Token: 0x06005E90 RID: 24208 RVA: 0x002500E4 File Offset: 0x0024E2E4
+	// Token: 0x06005EB1 RID: 24241 RVA: 0x00251468 File Offset: 0x0024F668
 	public void RemoveDecoObject(DecoObject deco)
 	{
 		if (deco.state == DecoState.Dynamic)
@@ -251,7 +251,7 @@ public class DecoChunk
 		deco.Destroy();
 	}
 
-	// Token: 0x06005E91 RID: 24209 RVA: 0x00250178 File Offset: 0x0024E378
+	// Token: 0x06005EB2 RID: 24242 RVA: 0x002514FC File Offset: 0x0024F6FC
 	public void ClearDecoObjectsInArea(Vector3i _boundsPosition, Vector3i _boundsSize)
 	{
 		Vector3i vector3i = _boundsPosition + _boundsSize;
@@ -290,7 +290,7 @@ public class DecoChunk
 		}
 	}
 
-	// Token: 0x06005E92 RID: 24210 RVA: 0x002502F4 File Offset: 0x0024E4F4
+	// Token: 0x06005EB3 RID: 24243 RVA: 0x00251678 File Offset: 0x0024F878
 	public void Destroy()
 	{
 		if (OcclusionManager.Instance.cullDecorations)
@@ -315,7 +315,7 @@ public class DecoChunk
 		global::UnityEngine.Object.Destroy(this.rootObj);
 	}
 
-	// Token: 0x06005E93 RID: 24211 RVA: 0x002503D4 File Offset: 0x0024E5D4
+	// Token: 0x06005EB4 RID: 24244 RVA: 0x00251758 File Offset: 0x0024F958
 	public void SetVisible(bool _bVisible)
 	{
 		if (this.rootObj && this.rootObj.activeSelf != _bVisible)
@@ -324,51 +324,51 @@ public class DecoChunk
 		}
 	}
 
-	// Token: 0x06005E94 RID: 24212 RVA: 0x002503FD File Offset: 0x0024E5FD
+	// Token: 0x06005EB5 RID: 24245 RVA: 0x00251781 File Offset: 0x0024F981
 	public override string ToString()
 	{
 		return string.Format("DecoChunk {0},{1}", this.decoChunkX, this.decoChunkZ);
 	}
 
-	// Token: 0x0400498C RID: 18828
+	// Token: 0x0400499F RID: 18847
 	public int decoChunkX;
 
-	// Token: 0x0400498D RID: 18829
+	// Token: 0x040049A0 RID: 18848
 	public int decoChunkZ;
 
-	// Token: 0x0400498E RID: 18830
+	// Token: 0x040049A1 RID: 18849
 	public int drawX;
 
-	// Token: 0x0400498F RID: 18831
+	// Token: 0x040049A2 RID: 18850
 	public int drawZ;
 
-	// Token: 0x04004990 RID: 18832
+	// Token: 0x040049A3 RID: 18851
 	public bool isDecorated;
 
-	// Token: 0x04004991 RID: 18833
+	// Token: 0x040049A4 RID: 18852
 	public bool isModelsUpdated;
 
-	// Token: 0x04004992 RID: 18834
+	// Token: 0x040049A5 RID: 18853
 	public bool isGameObjectUpdated;
 
-	// Token: 0x04004993 RID: 18835
+	// Token: 0x040049A6 RID: 18854
 	public GameObject rootObj;
 
-	// Token: 0x04004994 RID: 18836
+	// Token: 0x040049A7 RID: 18855
 	public Dictionary<long, List<DecoObject>> decosPerSmallChunks = new Dictionary<long, List<DecoObject>>(64);
 
-	// Token: 0x04004995 RID: 18837
+	// Token: 0x040049A8 RID: 18856
 	public OcclusionManager.OccludeeZone occludeeZone;
 
-	// Token: 0x04004996 RID: 18838
+	// Token: 0x040049A9 RID: 18857
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<Transform> occlusionTs = new List<Transform>();
 
-	// Token: 0x04004997 RID: 18839
+	// Token: 0x040049AA RID: 18858
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<GameObjectPool.AsyncItem> asyncItems = new List<GameObjectPool.AsyncItem>();
 
-	// Token: 0x04004998 RID: 18840
+	// Token: 0x040049AB RID: 18859
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<string, List<DecoObject>> models = new Dictionary<string, List<DecoObject>>();
 }

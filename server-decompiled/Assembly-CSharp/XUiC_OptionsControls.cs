@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using InControl;
 using UnityEngine.Scripting;
 
-// Token: 0x02000DBE RID: 3518
+// Token: 0x02000DBF RID: 3519
 [UnityEngine.Scripting.Preserve]
 public class XUiC_OptionsControls : XUiC_OptionsControlsBase
 {
-	// Token: 0x17000BA7 RID: 2983
-	// (get) Token: 0x06006AB0 RID: 27312 RVA: 0x002A0084 File Offset: 0x0029E284
+	// Token: 0x17000BA9 RID: 2985
+	// (get) Token: 0x06006AD2 RID: 27346 RVA: 0x002A14F4 File Offset: 0x0029F6F4
 	[XuiXmlBinding("mouse_sensitivity_min")]
 	public float MouseSensitivityMin
 	{
@@ -18,8 +18,8 @@ public class XUiC_OptionsControls : XUiC_OptionsControlsBase
 		}
 	}
 
-	// Token: 0x17000BA8 RID: 2984
-	// (get) Token: 0x06006AB1 RID: 27313 RVA: 0x000D786A File Offset: 0x000D5A6A
+	// Token: 0x17000BAA RID: 2986
+	// (get) Token: 0x06006AD3 RID: 27347 RVA: 0x000D7946 File Offset: 0x000D5B46
 	[XuiXmlBinding("mouse_sensitivity_max")]
 	public float MouseSensitivityMax
 	{
@@ -29,14 +29,14 @@ public class XUiC_OptionsControls : XUiC_OptionsControlsBase
 		}
 	}
 
-	// Token: 0x06006AB2 RID: 27314 RVA: 0x002A008B File Offset: 0x0029E28B
+	// Token: 0x06006AD4 RID: 27348 RVA: 0x002A14FB File Offset: 0x0029F6FB
 	public override void Init()
 	{
 		base.Init();
 		XUiC_OptionsControls.ID = base.WindowGroup.Id;
 	}
 
-	// Token: 0x06006AB3 RID: 27315 RVA: 0x002A00A4 File Offset: 0x0029E2A4
+	// Token: 0x06006AD5 RID: 27349 RVA: 0x002A1514 File Offset: 0x0029F714
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void createControlsEntries()
 	{
@@ -102,6 +102,6 @@ public class XUiC_OptionsControls : XUiC_OptionsControlsBase
 		this.IsDirty = true;
 	}
 
-	// Token: 0x040051B3 RID: 20915
+	// Token: 0x040051C6 RID: 20934
 	public static string ID = "";
 }

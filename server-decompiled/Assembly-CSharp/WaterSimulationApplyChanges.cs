@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using Unity.Mathematics;
 
-// Token: 0x02000CFD RID: 3325
+// Token: 0x02000CFE RID: 3326
 public class WaterSimulationApplyChanges
 {
-	// Token: 0x06006530 RID: 25904 RVA: 0x0027CA54 File Offset: 0x0027AC54
+	// Token: 0x06006551 RID: 25937 RVA: 0x0027DDCC File Offset: 0x0027BFCC
 	public WaterSimulationApplyChanges(ChunkCluster _cc)
 	{
 		this.chunks = _cc;
@@ -13,7 +13,7 @@ public class WaterSimulationApplyChanges
 		this.applyThread = ThreadManager.StartThread("WaterSimulationApplyChanges", null, new ThreadManager.ThreadFunctionLoopDelegate(this.ThreadLoop), null, null, null, true, false);
 	}
 
-	// Token: 0x06006531 RID: 25905 RVA: 0x0027CAF4 File Offset: 0x0027ACF4
+	// Token: 0x06006552 RID: 25938 RVA: 0x0027DE6C File Offset: 0x0027C06C
 	public WaterSimulationApplyChanges.ChangesForChunk.Writer GetChangeWriter(long _chunkKey)
 	{
 		Dictionary<long, WaterSimulationApplyChanges.ChangesForChunk> dictionary = this.changeCache;
@@ -32,7 +32,7 @@ public class WaterSimulationApplyChanges
 		return writer;
 	}
 
-	// Token: 0x06006532 RID: 25906 RVA: 0x0027CB70 File Offset: 0x0027AD70
+	// Token: 0x06006553 RID: 25939 RVA: 0x0027DEE8 File Offset: 0x0027C0E8
 	public void DiscardChangesForChunks(List<long> _chunkKeys)
 	{
 		Dictionary<long, WaterSimulationApplyChanges.ChangesForChunk> dictionary = this.changeCache;
@@ -52,7 +52,7 @@ public class WaterSimulationApplyChanges
 		}
 	}
 
-	// Token: 0x06006533 RID: 25907 RVA: 0x0027CC2C File Offset: 0x0027AE2C
+	// Token: 0x06006554 RID: 25940 RVA: 0x0027DFA4 File Offset: 0x0027C1A4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int ThreadLoop(ThreadManager.ThreadInfo _threadInfo)
 	{
@@ -82,7 +82,7 @@ public class WaterSimulationApplyChanges
 		return 0;
 	}
 
-	// Token: 0x06006534 RID: 25908 RVA: 0x0027CCCC File Offset: 0x0027AECC
+	// Token: 0x06006555 RID: 25941 RVA: 0x0027E044 File Offset: 0x0027C244
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool TryFindChangeToApply(out Chunk _chunk, out WaterSimulationApplyChanges.ChangesForChunk _changes)
 	{
@@ -133,7 +133,7 @@ public class WaterSimulationApplyChanges
 		return flag2;
 	}
 
-	// Token: 0x06006535 RID: 25909 RVA: 0x0027CDC8 File Offset: 0x0027AFC8
+	// Token: 0x06006556 RID: 25942 RVA: 0x0027E140 File Offset: 0x0027C340
 	public void ApplyChanges(Chunk _chunk, Dictionary<int, WaterValue> changedVoxels)
 	{
 		NetPackageWaterSimChunkUpdate netPackageWaterSimChunkUpdate = null;
@@ -243,7 +243,7 @@ public class WaterSimulationApplyChanges
 		}
 	}
 
-	// Token: 0x06006536 RID: 25910 RVA: 0x0027D070 File Offset: 0x0027B270
+	// Token: 0x06006557 RID: 25943 RVA: 0x0027E3E8 File Offset: 0x0027C5E8
 	public bool HasNetWorkLimitBeenReached()
 	{
 		if (this.isServer && this.networkMaxBytesPerSecond > 0L && SingletonMonoBehaviour<ConnectionManager>.Instance.ClientCount() > 0)
@@ -258,7 +258,7 @@ public class WaterSimulationApplyChanges
 		return false;
 	}
 
-	// Token: 0x06006537 RID: 25911 RVA: 0x0027D0E0 File Offset: 0x0027B2E0
+	// Token: 0x06006558 RID: 25944 RVA: 0x0027E458 File Offset: 0x0027C658
 	public NetPackageWaterSimChunkUpdate SetupForSend(Chunk _chunk)
 	{
 		this.clientsNearChunkBuffer.Clear();
@@ -276,7 +276,7 @@ public class WaterSimulationApplyChanges
 		return package;
 	}
 
-	// Token: 0x06006538 RID: 25912 RVA: 0x0027D190 File Offset: 0x0027B390
+	// Token: 0x06006559 RID: 25945 RVA: 0x0027E508 File Offset: 0x0027C708
 	public int SendUpdateToClients(NetPackageWaterSimChunkUpdate _package)
 	{
 		int num = 0;
@@ -290,56 +290,56 @@ public class WaterSimulationApplyChanges
 		return num;
 	}
 
-	// Token: 0x06006539 RID: 25913 RVA: 0x0027D1FC File Offset: 0x0027B3FC
+	// Token: 0x0600655A RID: 25946 RVA: 0x0027E574 File Offset: 0x0027C774
 	public void Cleanup()
 	{
 		this.applyThread.WaitForEnd(30);
 	}
 
-	// Token: 0x04004EFC RID: 20220
+	// Token: 0x04004F0F RID: 20239
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MemoryPooledObject<WaterSimulationApplyChanges.ChangesForChunk> changesPool = new MemoryPooledObject<WaterSimulationApplyChanges.ChangesForChunk>(300);
 
-	// Token: 0x04004EFD RID: 20221
+	// Token: 0x04004F10 RID: 20240
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ChunkCluster chunks;
 
-	// Token: 0x04004EFE RID: 20222
+	// Token: 0x04004F11 RID: 20241
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ThreadManager.ThreadInfo applyThread;
 
-	// Token: 0x04004EFF RID: 20223
+	// Token: 0x04004F12 RID: 20242
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int noWorkPauseDurationMs = 15;
 
-	// Token: 0x04004F00 RID: 20224
+	// Token: 0x04004F13 RID: 20243
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<long, WaterSimulationApplyChanges.ChangesForChunk> changeCache = new Dictionary<long, WaterSimulationApplyChanges.ChangesForChunk>();
 
-	// Token: 0x04004F01 RID: 20225
+	// Token: 0x04004F14 RID: 20244
 	[PublicizedFrom(EAccessModifier.Private)]
 	public LinkedList<long> changedChunkList = new LinkedList<long>();
 
-	// Token: 0x04004F02 RID: 20226
+	// Token: 0x04004F15 RID: 20245
 	[PublicizedFrom(EAccessModifier.Private)]
 	public NetPackageMeasure networkMeasure = new NetPackageMeasure(1.0);
 
-	// Token: 0x04004F03 RID: 20227
+	// Token: 0x04004F16 RID: 20246
 	public long networkMaxBytesPerSecond = 524288L;
 
-	// Token: 0x04004F04 RID: 20228
+	// Token: 0x04004F17 RID: 20247
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<ClientInfo> clientsNearChunkBuffer = new List<ClientInfo>();
 
-	// Token: 0x04004F05 RID: 20229
+	// Token: 0x04004F18 RID: 20248
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isServer;
 
-	// Token: 0x02000CFE RID: 3326
+	// Token: 0x02000CFF RID: 3327
 	public class ChangesForChunk : IMemoryPoolableObject
 	{
-		// Token: 0x17000AAD RID: 2733
-		// (get) Token: 0x0600653A RID: 25914 RVA: 0x0027D20C File Offset: 0x0027B40C
+		// Token: 0x17000AAE RID: 2734
+		// (get) Token: 0x0600655B RID: 25947 RVA: 0x0027E584 File Offset: 0x0027C784
 		public bool IsRecordingChanges
 		{
 			get
@@ -353,30 +353,30 @@ public class WaterSimulationApplyChanges
 			}
 		}
 
-		// Token: 0x0600653B RID: 25915 RVA: 0x0027D24C File Offset: 0x0027B44C
+		// Token: 0x0600655C RID: 25948 RVA: 0x0027E5C4 File Offset: 0x0027C7C4
 		public void Cleanup()
 		{
 			this.Reset();
 		}
 
-		// Token: 0x0600653C RID: 25916 RVA: 0x0027D254 File Offset: 0x0027B454
+		// Token: 0x0600655D RID: 25949 RVA: 0x0027E5CC File Offset: 0x0027C7CC
 		public void Reset()
 		{
 			this.isRecordingChanges = false;
 			this.changedVoxels.Clear();
 		}
 
-		// Token: 0x04004F06 RID: 20230
+		// Token: 0x04004F19 RID: 20249
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool isRecordingChanges;
 
-		// Token: 0x04004F07 RID: 20231
+		// Token: 0x04004F1A RID: 20250
 		public Dictionary<int, WaterValue> changedVoxels = new Dictionary<int, WaterValue>();
 
-		// Token: 0x02000CFF RID: 3327
+		// Token: 0x02000D00 RID: 3328
 		public struct Writer : IDisposable
 		{
-			// Token: 0x0600653E RID: 25918 RVA: 0x0027D27C File Offset: 0x0027B47C
+			// Token: 0x0600655F RID: 25951 RVA: 0x0027E5F4 File Offset: 0x0027C7F4
 			public Writer(WaterSimulationApplyChanges.ChangesForChunk _changes)
 			{
 				lock (_changes)
@@ -386,13 +386,13 @@ public class WaterSimulationApplyChanges
 				this.changes = _changes;
 			}
 
-			// Token: 0x0600653F RID: 25919 RVA: 0x0027D2C0 File Offset: 0x0027B4C0
+			// Token: 0x06006560 RID: 25952 RVA: 0x0027E638 File Offset: 0x0027C838
 			public void RecordChange(int _voxelIndex, WaterValue _waterValue)
 			{
 				this.changes.changedVoxels[_voxelIndex] = _waterValue;
 			}
 
-			// Token: 0x06006540 RID: 25920 RVA: 0x0027D2D4 File Offset: 0x0027B4D4
+			// Token: 0x06006561 RID: 25953 RVA: 0x0027E64C File Offset: 0x0027C84C
 			public void Dispose()
 			{
 				WaterSimulationApplyChanges.ChangesForChunk changesForChunk = this.changes;
@@ -402,7 +402,7 @@ public class WaterSimulationApplyChanges
 				}
 			}
 
-			// Token: 0x04004F08 RID: 20232
+			// Token: 0x04004F1B RID: 20251
 			[PublicizedFrom(EAccessModifier.Private)]
 			public WaterSimulationApplyChanges.ChangesForChunk changes;
 		}

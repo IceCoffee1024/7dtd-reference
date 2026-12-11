@@ -3,11 +3,11 @@ using System.Xml.Linq;
 using SandboxOptions;
 using UnityEngine.Scripting;
 
-// Token: 0x020006C2 RID: 1730
+// Token: 0x020006C1 RID: 1729
 [Preserve]
 public class SandboxOptionInt : TargetedCompareRequirementBase
 {
-	// Token: 0x06003614 RID: 13844 RVA: 0x001639DC File Offset: 0x00161BDC
+	// Token: 0x0600362B RID: 13867 RVA: 0x00163FB4 File Offset: 0x001621B4
 	public override bool IsValid(MinEventParams _params)
 	{
 		if (!base.IsValid(_params))
@@ -22,7 +22,7 @@ public class SandboxOptionInt : TargetedCompareRequirementBase
 		return RequirementBase.compareValues((float)@int, this.operation, this.value);
 	}
 
-	// Token: 0x06003615 RID: 13845 RVA: 0x00163A34 File Offset: 0x00161C34
+	// Token: 0x0600362C RID: 13868 RVA: 0x0016400C File Offset: 0x0016220C
 	public override bool ParseXAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXAttribute(_attribute);
@@ -34,7 +34,7 @@ public class SandboxOptionInt : TargetedCompareRequirementBase
 		return flag;
 	}
 
-	// Token: 0x04002B7F RID: 11135
+	// Token: 0x04002B89 RID: 11145
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public global::SandboxOptions.SandboxOptions Option = global::SandboxOptions.SandboxOptions.BiomeProgression;
 }

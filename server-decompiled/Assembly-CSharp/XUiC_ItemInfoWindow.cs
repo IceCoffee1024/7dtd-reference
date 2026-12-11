@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F6F RID: 3951
+// Token: 0x02000F71 RID: 3953
 [Preserve]
 public class XUiC_ItemInfoWindow : XUiC_InfoWindow
 {
-	// Token: 0x17000E81 RID: 3713
-	// (get) Token: 0x06007B5D RID: 31581 RVA: 0x002EC077 File Offset: 0x002EA277
+	// Token: 0x17000E83 RID: 3715
+	// (get) Token: 0x06007B82 RID: 31618 RVA: 0x002ED77F File Offset: 0x002EB97F
 	public bool isOpenAsTrader
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -18,9 +18,9 @@ public class XUiC_ItemInfoWindow : XUiC_InfoWindow
 		}
 	}
 
-	// Token: 0x17000E82 RID: 3714
-	// (get) Token: 0x06007B5E RID: 31582 RVA: 0x002EC09B File Offset: 0x002EA29B
-	// (set) Token: 0x06007B5F RID: 31583 RVA: 0x002EC0A4 File Offset: 0x002EA2A4
+	// Token: 0x17000E84 RID: 3716
+	// (get) Token: 0x06007B83 RID: 31619 RVA: 0x002ED7A3 File Offset: 0x002EB9A3
+	// (set) Token: 0x06007B84 RID: 31620 RVA: 0x002ED7AC File Offset: 0x002EB9AC
 	public XUiC_SelectableEntry HoverEntry
 	{
 		get
@@ -51,9 +51,9 @@ public class XUiC_ItemInfoWindow : XUiC_InfoWindow
 		}
 	}
 
-	// Token: 0x17000E83 RID: 3715
-	// (get) Token: 0x06007B60 RID: 31584 RVA: 0x002EC129 File Offset: 0x002EA329
-	// (set) Token: 0x06007B61 RID: 31585 RVA: 0x002EC131 File Offset: 0x002EA331
+	// Token: 0x17000E85 RID: 3717
+	// (get) Token: 0x06007B85 RID: 31621 RVA: 0x002ED831 File Offset: 0x002EBA31
+	// (set) Token: 0x06007B86 RID: 31622 RVA: 0x002ED839 File Offset: 0x002EBA39
 	public ItemStack CompareStack
 	{
 		get
@@ -70,8 +70,8 @@ public class XUiC_ItemInfoWindow : XUiC_InfoWindow
 		}
 	}
 
-	// Token: 0x17000E84 RID: 3716
-	// (get) Token: 0x06007B62 RID: 31586 RVA: 0x002EC14C File Offset: 0x002EA34C
+	// Token: 0x17000E86 RID: 3718
+	// (get) Token: 0x06007B87 RID: 31623 RVA: 0x002ED854 File Offset: 0x002EBA54
 	public ItemStack EquippedStack
 	{
 		get
@@ -88,7 +88,7 @@ public class XUiC_ItemInfoWindow : XUiC_InfoWindow
 		}
 	}
 
-	// Token: 0x06007B63 RID: 31587 RVA: 0x002EC194 File Offset: 0x002EA394
+	// Token: 0x06007B88 RID: 31624 RVA: 0x002ED89C File Offset: 0x002EBA9C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemStack GetHoverControllerItemStack()
 	{
@@ -120,7 +120,7 @@ public class XUiC_ItemInfoWindow : XUiC_InfoWindow
 		return null;
 	}
 
-	// Token: 0x06007B64 RID: 31588 RVA: 0x002EC214 File Offset: 0x002EA414
+	// Token: 0x06007B89 RID: 31625 RVA: 0x002ED91C File Offset: 0x002EBB1C
 	public override void Init()
 	{
 		base.Init();
@@ -140,7 +140,7 @@ public class XUiC_ItemInfoWindow : XUiC_InfoWindow
 		this.descriptionButton.OnPress += this.DescriptionButton_OnPress;
 	}
 
-	// Token: 0x06007B65 RID: 31589 RVA: 0x002EC301 File Offset: 0x002EA501
+	// Token: 0x06007B8A RID: 31626 RVA: 0x002EDA09 File Offset: 0x002EBC09
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DescriptionButton_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -150,7 +150,7 @@ public class XUiC_ItemInfoWindow : XUiC_InfoWindow
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007B66 RID: 31590 RVA: 0x002EC33D File Offset: 0x002EA53D
+	// Token: 0x06007B8B RID: 31627 RVA: 0x002EDA45 File Offset: 0x002EBC45
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void StatButton_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -160,7 +160,7 @@ public class XUiC_ItemInfoWindow : XUiC_InfoWindow
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007B67 RID: 31591 RVA: 0x002EC379 File Offset: 0x002EA579
+	// Token: 0x06007B8C RID: 31628 RVA: 0x002EDA81 File Offset: 0x002EBC81
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Counter_OnCountChanged(XUiController _sender, OnCountChangedEventArgs _e)
 	{
@@ -171,12 +171,12 @@ public class XUiC_ItemInfoWindow : XUiC_InfoWindow
 		}
 	}
 
-	// Token: 0x06007B68 RID: 31592 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06007B8D RID: 31629 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void Deselect()
 	{
 	}
 
-	// Token: 0x06007B69 RID: 31593 RVA: 0x002EC394 File Offset: 0x002EA594
+	// Token: 0x06007B8E RID: 31630 RVA: 0x002EDA9C File Offset: 0x002EBC9C
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -213,7 +213,7 @@ public class XUiC_ItemInfoWindow : XUiC_InfoWindow
 		}
 	}
 
-	// Token: 0x06007B6A RID: 31594 RVA: 0x002EC4B4 File Offset: 0x002EA6B4
+	// Token: 0x06007B8F RID: 31631 RVA: 0x002EDBBC File Offset: 0x002EBDBC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -791,7 +791,7 @@ public class XUiC_ItemInfoWindow : XUiC_InfoWindow
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x06007B6B RID: 31595 RVA: 0x002ED4C8 File Offset: 0x002EB6C8
+	// Token: 0x06007B90 RID: 31632 RVA: 0x002EEBD0 File Offset: 0x002ECDD0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string GetStatTitle(int index)
 	{
@@ -808,7 +808,7 @@ public class XUiC_ItemInfoWindow : XUiC_InfoWindow
 		return text;
 	}
 
-	// Token: 0x06007B6C RID: 31596 RVA: 0x002ED550 File Offset: 0x002EB750
+	// Token: 0x06007B91 RID: 31633 RVA: 0x002EEC58 File Offset: 0x002ECE58
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string GetStatValue(int index)
 	{
@@ -828,7 +828,7 @@ public class XUiC_ItemInfoWindow : XUiC_InfoWindow
 		return XUiM_ItemStack.GetStatItemValueTextWithCompareInfo(this.itemStack.itemValue, this.CompareStack.itemValue, this.xui.playerUI.entityPlayer, displayInfoEntry, false, true);
 	}
 
-	// Token: 0x06007B6D RID: 31597 RVA: 0x002ED636 File Offset: 0x002EB836
+	// Token: 0x06007B92 RID: 31634 RVA: 0x002EED3E File Offset: 0x002ECF3E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void makeVisible(bool _makeVisible)
 	{
@@ -843,7 +843,7 @@ public class XUiC_ItemInfoWindow : XUiC_InfoWindow
 		base.ViewComponent.IsVisible = true;
 	}
 
-	// Token: 0x06007B6E RID: 31598 RVA: 0x002ED656 File Offset: 0x002EB856
+	// Token: 0x06007B93 RID: 31635 RVA: 0x002EED5E File Offset: 0x002ECF5E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ClearSelectedStacks()
 	{
@@ -854,7 +854,7 @@ public class XUiC_ItemInfoWindow : XUiC_InfoWindow
 		this.selectedTurnInItemStack = null;
 	}
 
-	// Token: 0x06007B6F RID: 31599 RVA: 0x002ED67B File Offset: 0x002EB87B
+	// Token: 0x06007B94 RID: 31636 RVA: 0x002EED83 File Offset: 0x002ECF83
 	public void SetItemStack(XUiC_ItemStack stack, bool _makeVisible = false)
 	{
 		this.ClearSelectedStacks();
@@ -868,7 +868,7 @@ public class XUiC_ItemInfoWindow : XUiC_InfoWindow
 		this.SetInfo(stack.ItemStack, stack, XUiC_ItemActionList.ItemActionListTypes.Item);
 	}
 
-	// Token: 0x06007B70 RID: 31600 RVA: 0x002ED6B6 File Offset: 0x002EB8B6
+	// Token: 0x06007B95 RID: 31637 RVA: 0x002EEDBE File Offset: 0x002ECFBE
 	public void SetItemStack(XUiC_EquipmentStack stack, bool _makeVisible = false)
 	{
 		this.ClearSelectedStacks();
@@ -882,7 +882,7 @@ public class XUiC_ItemInfoWindow : XUiC_InfoWindow
 		this.SetInfo(stack.ItemStack, stack, XUiC_ItemActionList.ItemActionListTypes.Equipment);
 	}
 
-	// Token: 0x06007B71 RID: 31601 RVA: 0x002ED6F1 File Offset: 0x002EB8F1
+	// Token: 0x06007B96 RID: 31638 RVA: 0x002EEDF9 File Offset: 0x002ECFF9
 	public void SetItemStack(XUiC_BasePartStack stack, bool _makeVisible = false)
 	{
 		this.ClearSelectedStacks();
@@ -896,7 +896,7 @@ public class XUiC_ItemInfoWindow : XUiC_InfoWindow
 		this.SetInfo(stack.ItemStack, stack, XUiC_ItemActionList.ItemActionListTypes.Part);
 	}
 
-	// Token: 0x06007B72 RID: 31602 RVA: 0x002ED730 File Offset: 0x002EB930
+	// Token: 0x06007B97 RID: 31639 RVA: 0x002EEE38 File Offset: 0x002ED038
 	public void SetItemStack(XUiC_TraderItemEntry stack, bool _makeVisible = false)
 	{
 		this.ClearSelectedStacks();
@@ -910,7 +910,7 @@ public class XUiC_ItemInfoWindow : XUiC_InfoWindow
 		this.SetInfo(stack.Item, stack, XUiC_ItemActionList.ItemActionListTypes.Trader);
 	}
 
-	// Token: 0x06007B73 RID: 31603 RVA: 0x002ED780 File Offset: 0x002EB980
+	// Token: 0x06007B98 RID: 31640 RVA: 0x002EEE88 File Offset: 0x002ED088
 	public void SetItemStack(XUiC_QuestTurnInEntry stack, bool _makeVisible = false)
 	{
 		this.ClearSelectedStacks();
@@ -924,7 +924,7 @@ public class XUiC_ItemInfoWindow : XUiC_InfoWindow
 		this.SetInfo(stack.Item, stack, XUiC_ItemActionList.ItemActionListTypes.QuestReward);
 	}
 
-	// Token: 0x06007B74 RID: 31604 RVA: 0x002ED7D0 File Offset: 0x002EB9D0
+	// Token: 0x06007B99 RID: 31641 RVA: 0x002EEED8 File Offset: 0x002ED0D8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ShowEmptyInfo()
 	{
@@ -937,7 +937,7 @@ public class XUiC_ItemInfoWindow : XUiC_InfoWindow
 		this.emptyInfoWindow.ViewComponent.IsVisible = true;
 	}
 
-	// Token: 0x06007B75 RID: 31605 RVA: 0x002ED838 File Offset: 0x002EBA38
+	// Token: 0x06007B9A RID: 31642 RVA: 0x002EEF40 File Offset: 0x002ED140
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetInfo(ItemStack stack, XUiController controller, XUiC_ItemActionList.ItemActionListTypes actionListType)
 	{
@@ -1033,101 +1033,101 @@ public class XUiC_ItemInfoWindow : XUiC_InfoWindow
 		base.RefreshBindings();
 	}
 
-	// Token: 0x04005B96 RID: 23446
+	// Token: 0x04005BAB RID: 23467
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemStack itemStack = ItemStack.Empty;
 
-	// Token: 0x04005B97 RID: 23447
+	// Token: 0x04005BAC RID: 23468
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemClass itemClass;
 
-	// Token: 0x04005B98 RID: 23448
+	// Token: 0x04005BAD RID: 23469
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ItemStack selectedItemStack;
 
-	// Token: 0x04005B99 RID: 23449
+	// Token: 0x04005BAE RID: 23470
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_EquipmentStack selectedEquipmentStack;
 
-	// Token: 0x04005B9A RID: 23450
+	// Token: 0x04005BAF RID: 23471
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_BasePartStack selectedPartStack;
 
-	// Token: 0x04005B9B RID: 23451
+	// Token: 0x04005BB0 RID: 23472
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TraderItemEntry selectedTraderItemStack;
 
-	// Token: 0x04005B9C RID: 23452
+	// Token: 0x04005BB1 RID: 23473
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_QuestTurnInEntry selectedTurnInItemStack;
 
-	// Token: 0x04005B9D RID: 23453
+	// Token: 0x04005BB2 RID: 23474
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController itemPreview;
 
-	// Token: 0x04005B9E RID: 23454
+	// Token: 0x04005BB3 RID: 23475
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ItemActionList mainActionItemList;
 
-	// Token: 0x04005B9F RID: 23455
+	// Token: 0x04005BB4 RID: 23476
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ItemActionList traderActionItemList;
 
-	// Token: 0x04005BA0 RID: 23456
+	// Token: 0x04005BB5 RID: 23477
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_PartList partList;
 
-	// Token: 0x04005BA1 RID: 23457
+	// Token: 0x04005BB6 RID: 23478
 	public XUiC_Counter BuySellCounter;
 
-	// Token: 0x04005BA2 RID: 23458
+	// Token: 0x04005BB7 RID: 23479
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController statButton;
 
-	// Token: 0x04005BA3 RID: 23459
+	// Token: 0x04005BB8 RID: 23480
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController descriptionButton;
 
-	// Token: 0x04005BA4 RID: 23460
+	// Token: 0x04005BB9 RID: 23481
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_InfoWindow emptyInfoWindow;
 
-	// Token: 0x04005BA5 RID: 23461
+	// Token: 0x04005BBA RID: 23482
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isBuying;
 
-	// Token: 0x04005BA6 RID: 23462
+	// Token: 0x04005BBB RID: 23483
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool useCustomMarkup;
 
-	// Token: 0x04005BA7 RID: 23463
+	// Token: 0x04005BBC RID: 23484
 	public bool SetMaxCountOnDirty;
 
-	// Token: 0x04005BA8 RID: 23464
+	// Token: 0x04005BBD RID: 23485
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemDisplayEntry itemDisplayEntry;
 
-	// Token: 0x04005BA9 RID: 23465
+	// Token: 0x04005BBE RID: 23486
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SelectableEntry hoverEntry;
 
-	// Token: 0x04005BAA RID: 23466
+	// Token: 0x04005BBF RID: 23487
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemStack compareStack = ItemStack.Empty;
 
-	// Token: 0x04005BAB RID: 23467
+	// Token: 0x04005BC0 RID: 23488
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool showStats = true;
 
-	// Token: 0x04005BAC RID: 23468
+	// Token: 0x04005BC1 RID: 23489
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool extraStatsShown;
 
-	// Token: 0x04005BAD RID: 23469
+	// Token: 0x04005BC2 RID: 23490
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt itemcostFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x04005BAE RID: 23470
+	// Token: 0x04005BC3 RID: 23491
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<int> markupFormatter = new CachedStringFormatter<int>(delegate(int _i)
 	{
@@ -1142,35 +1142,35 @@ public class XUiC_ItemInfoWindow : XUiC_InfoWindow
 		return string.Format(" ({0}%)", _i);
 	});
 
-	// Token: 0x04005BAF RID: 23471
+	// Token: 0x04005BC4 RID: 23492
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor itemicontintcolorFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x04005BB0 RID: 23472
+	// Token: 0x04005BC5 RID: 23493
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor durabilitycolorFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x04005BB1 RID: 23473
+	// Token: 0x04005BC6 RID: 23494
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor removeddurabilitycolorFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x04005BB2 RID: 23474
+	// Token: 0x04005BC7 RID: 23495
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor iconTypeIconTintFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x04005BB3 RID: 23475
+	// Token: 0x04005BC8 RID: 23496
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterFloat durabilityfillFormatter = new CachedStringFormatterFloat(null);
 
-	// Token: 0x04005BB4 RID: 23476
+	// Token: 0x04005BC9 RID: 23497
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterFloat removeddurabilityfillFormatter = new CachedStringFormatterFloat(null);
 
-	// Token: 0x04005BB5 RID: 23477
+	// Token: 0x04005BCA RID: 23498
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt durabilitytextFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x04005BB6 RID: 23478
+	// Token: 0x04005BCB RID: 23499
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Dictionary<string, string> itemGroupToIcon = new CaseInsensitiveStringDictionary<string>
 	{
@@ -1188,7 +1188,7 @@ public class XUiC_ItemInfoWindow : XUiC_InfoWindow
 		{ "mods", "ui_game_symbol_assemble" }
 	};
 
-	// Token: 0x04005BB7 RID: 23479
+	// Token: 0x04005BCC RID: 23500
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly string defaultItemGroupIcon = "ui_game_symbol_campfire";
 }

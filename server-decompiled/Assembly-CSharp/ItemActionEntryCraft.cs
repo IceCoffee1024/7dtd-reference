@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using Audio;
 using UnityEngine.Scripting;
 
-// Token: 0x02000D71 RID: 3441
+// Token: 0x02000D72 RID: 3442
 [Preserve]
 public class ItemActionEntryCraft : BaseItemActionEntry
 {
-	// Token: 0x06006826 RID: 26662 RVA: 0x00294228 File Offset: 0x00292428
+	// Token: 0x06006848 RID: 26696 RVA: 0x002955F4 File Offset: 0x002937F4
 	public ItemActionEntryCraft(XUiController _controller, XUiC_RecipeCraftCount _recipeCraftCount, int _craftingTier)
 		: base(_controller, "lblContextActionCraft", "ui_game_symbol_hammer", BaseItemActionEntry.GamepadShortCut.DPadUp, "crafting/craft_click_craft", "ui/ui_denied")
 	{
@@ -22,7 +22,7 @@ public class ItemActionEntryCraft : BaseItemActionEntry
 		}
 	}
 
-	// Token: 0x06006827 RID: 26663 RVA: 0x002942B8 File Offset: 0x002924B8
+	// Token: 0x06006849 RID: 26697 RVA: 0x00295684 File Offset: 0x00293884
 	public override void RefreshEnabled()
 	{
 		base.Enabled = true;
@@ -93,7 +93,7 @@ public class ItemActionEntryCraft : BaseItemActionEntry
 		}
 	}
 
-	// Token: 0x06006828 RID: 26664 RVA: 0x002944B0 File Offset: 0x002926B0
+	// Token: 0x0600684A RID: 26698 RVA: 0x0029587C File Offset: 0x00293A7C
 	public override void OnActivated()
 	{
 		Recipe recipe = ((XUiC_RecipeEntry)base.ItemController).Recipe;
@@ -191,7 +191,7 @@ public class ItemActionEntryCraft : BaseItemActionEntry
 		xuiC_CraftingWindowGroup.WindowGroup.Controller.SetAllChildrenDirty();
 	}
 
-	// Token: 0x06006829 RID: 26665 RVA: 0x00294748 File Offset: 0x00292948
+	// Token: 0x0600684B RID: 26699 RVA: 0x00295B14 File Offset: 0x00293D14
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hasItems(XUi _xui, Recipe _recipe)
 	{
@@ -255,7 +255,7 @@ public class ItemActionEntryCraft : BaseItemActionEntry
 		return flag;
 	}
 
-	// Token: 0x0600682A RID: 26666 RVA: 0x00294980 File Offset: 0x00292B80
+	// Token: 0x0600684C RID: 26700 RVA: 0x00295D4C File Offset: 0x00293F4C
 	public override void OnDisabledActivate()
 	{
 		EntityPlayerLocal entityPlayer = base.ItemController.xui.playerUI.entityPlayer;
@@ -277,7 +277,7 @@ public class ItemActionEntryCraft : BaseItemActionEntry
 		}
 	}
 
-	// Token: 0x0600682B RID: 26667 RVA: 0x00294A0C File Offset: 0x00292C0C
+	// Token: 0x0600684D RID: 26701 RVA: 0x00295DD8 File Offset: 0x00293FD8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void warnQueueFull()
 	{
@@ -285,39 +285,39 @@ public class ItemActionEntryCraft : BaseItemActionEntry
 		Manager.PlayInsidePlayerHead("ui_denied", -1, 0f, false, false);
 	}
 
-	// Token: 0x0400504A RID: 20554
+	// Token: 0x0400505D RID: 20573
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemActionEntryCraft.StateTypes state;
 
-	// Token: 0x0400504B RID: 20555
+	// Token: 0x0400505E RID: 20574
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string otherMessage = "";
 
-	// Token: 0x0400504C RID: 20556
+	// Token: 0x0400505F RID: 20575
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly int craftingTier;
 
-	// Token: 0x0400504D RID: 20557
+	// Token: 0x04005060 RID: 20576
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_RecipeCraftCount craftCountControl;
 
-	// Token: 0x0400504E RID: 20558
+	// Token: 0x04005061 RID: 20577
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<ItemStack> tempIngredientList = new List<ItemStack>();
 
-	// Token: 0x02000D72 RID: 3442
+	// Token: 0x02000D73 RID: 3443
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum StateTypes
 	{
-		// Token: 0x04005050 RID: 20560
+		// Token: 0x04005063 RID: 20579
 		Normal,
-		// Token: 0x04005051 RID: 20561
+		// Token: 0x04005064 RID: 20580
 		RecipeLocked,
-		// Token: 0x04005052 RID: 20562
+		// Token: 0x04005065 RID: 20581
 		NotEnoughMaterials,
-		// Token: 0x04005053 RID: 20563
+		// Token: 0x04005066 RID: 20582
 		WrongWorkStation,
-		// Token: 0x04005054 RID: 20564
+		// Token: 0x04005067 RID: 20583
 		Other
 	}
 }

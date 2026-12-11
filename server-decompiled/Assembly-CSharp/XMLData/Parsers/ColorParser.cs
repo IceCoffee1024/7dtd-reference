@@ -5,10 +5,10 @@ using XMLData.Exceptions;
 
 namespace XMLData.Parsers
 {
-	// Token: 0x02001681 RID: 5761
+	// Token: 0x02001686 RID: 5766
 	public static class ColorParser
 	{
-		// Token: 0x0600B4BC RID: 46268 RVA: 0x00439EF4 File Offset: 0x004380F4
+		// Token: 0x0600B4F5 RID: 46325 RVA: 0x0043C6E0 File Offset: 0x0043A8E0
 		public static Color Parse(string _value)
 		{
 			Match match = ColorParser.decimalMatcher.Match(_value);
@@ -46,13 +46,13 @@ namespace XMLData.Parsers
 			return new Color(num, num2, num3, 1f);
 		}
 
-		// Token: 0x0600B4BD RID: 46269 RVA: 0x0043A064 File Offset: 0x00438264
+		// Token: 0x0600B4F6 RID: 46326 RVA: 0x0043C850 File Offset: 0x0043AA50
 		public static string Unparse(Color _value)
 		{
 			return string.Format("{0},{1},{2}", _value.r.ToCultureInvariantString(), _value.g.ToCultureInvariantString(), _value.b.ToCultureInvariantString());
 		}
 
-		// Token: 0x04008782 RID: 34690
+		// Token: 0x040087A6 RID: 34726
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly Regex decimalMatcher = new Regex("^\\s*(\\d*\\.\\d+)\\s*,\\s*(\\d*\\.\\d+)\\s*,\\s*(\\d*\\.\\d+)\\s*$");
 	}

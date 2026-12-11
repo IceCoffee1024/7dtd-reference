@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Threading;
 
-// Token: 0x0200039E RID: 926
+// Token: 0x0200039D RID: 925
 public class DynamicMeshRegionBuilder
 {
-	// Token: 0x1700033D RID: 829
-	// (get) Token: 0x06001B7F RID: 7039 RVA: 0x000A34C7 File Offset: 0x000A16C7
+	// Token: 0x1700033C RID: 828
+	// (get) Token: 0x06001B89 RID: 7049 RVA: 0x000A35DB File Offset: 0x000A17DB
 	public static World world
 	{
 		get
@@ -14,7 +14,7 @@ public class DynamicMeshRegionBuilder
 		}
 	}
 
-	// Token: 0x06001B80 RID: 7040 RVA: 0x000A34D3 File Offset: 0x000A16D3
+	// Token: 0x06001B8A RID: 7050 RVA: 0x000A35E7 File Offset: 0x000A17E7
 	public bool AddNewItem(DynamicMeshRegion region)
 	{
 		if (this.Status != DynamicMeshBuilderStatus.Ready)
@@ -27,7 +27,7 @@ public class DynamicMeshRegionBuilder
 		return true;
 	}
 
-	// Token: 0x06001B81 RID: 7041 RVA: 0x000A3510 File Offset: 0x000A1710
+	// Token: 0x06001B8B RID: 7051 RVA: 0x000A3624 File Offset: 0x000A1824
 	public void RequestStop(bool forceStop = false)
 	{
 		this.StopRequested = true;
@@ -48,7 +48,7 @@ public class DynamicMeshRegionBuilder
 		}
 	}
 
-	// Token: 0x06001B82 RID: 7042 RVA: 0x000A3554 File Offset: 0x000A1754
+	// Token: 0x06001B8C RID: 7052 RVA: 0x000A3668 File Offset: 0x000A1868
 	public void StartThread()
 	{
 		this.thread = new Thread(delegate
@@ -91,22 +91,22 @@ public class DynamicMeshRegionBuilder
 		this.thread.Start();
 	}
 
-	// Token: 0x040011BA RID: 4538
+	// Token: 0x040011BD RID: 4541
 	public string Error;
 
-	// Token: 0x040011BB RID: 4539
+	// Token: 0x040011BE RID: 4542
 	public bool StopRequested;
 
-	// Token: 0x040011BC RID: 4540
+	// Token: 0x040011BF RID: 4543
 	public DynamicMeshBuilderStatus Status;
 
-	// Token: 0x040011BD RID: 4541
+	// Token: 0x040011C0 RID: 4544
 	public ExportMeshResult Result = ExportMeshResult.Missing;
 
-	// Token: 0x040011BE RID: 4542
+	// Token: 0x040011C1 RID: 4545
 	public DynamicMeshRegion Region;
 
-	// Token: 0x040011BF RID: 4543
+	// Token: 0x040011C2 RID: 4546
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Thread thread;
 }

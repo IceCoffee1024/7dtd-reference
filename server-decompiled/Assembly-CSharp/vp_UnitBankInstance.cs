@@ -1,13 +1,13 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020015FD RID: 5629
+// Token: 0x02001602 RID: 5634
 [Serializable]
 public class vp_UnitBankInstance : vp_ItemInstance
 {
-	// Token: 0x17001476 RID: 5238
-	// (get) Token: 0x0600AF65 RID: 44901 RVA: 0x00416556 File Offset: 0x00414756
-	// (set) Token: 0x0600AF66 RID: 44902 RVA: 0x00416582 File Offset: 0x00414782
+	// Token: 0x1700147C RID: 5244
+	// (get) Token: 0x0600AF9E RID: 44958 RVA: 0x00418D36 File Offset: 0x00416F36
+	// (set) Token: 0x0600AF9F RID: 44959 RVA: 0x00418D62 File Offset: 0x00416F62
 	public int Capacity
 	{
 		get
@@ -24,7 +24,7 @@ public class vp_UnitBankInstance : vp_ItemInstance
 		}
 	}
 
-	// Token: 0x0600AF67 RID: 44903 RVA: 0x00416591 File Offset: 0x00414791
+	// Token: 0x0600AFA0 RID: 44960 RVA: 0x00418D71 File Offset: 0x00416F71
 	public vp_UnitBankInstance(vp_UnitBankType unitBankType, int id, vp_Inventory inventory)
 		: base(unitBankType, id)
 	{
@@ -32,7 +32,7 @@ public class vp_UnitBankInstance : vp_ItemInstance
 		this.m_Inventory = inventory;
 	}
 
-	// Token: 0x0600AF68 RID: 44904 RVA: 0x004165B5 File Offset: 0x004147B5
+	// Token: 0x0600AFA1 RID: 44961 RVA: 0x00418D95 File Offset: 0x00416F95
 	public vp_UnitBankInstance(vp_UnitType unitType, vp_Inventory inventory)
 		: base(null, 0)
 	{
@@ -40,7 +40,7 @@ public class vp_UnitBankInstance : vp_ItemInstance
 		this.m_Inventory = inventory;
 	}
 
-	// Token: 0x0600AF69 RID: 44905 RVA: 0x004165D4 File Offset: 0x004147D4
+	// Token: 0x0600AFA2 RID: 44962 RVA: 0x00418DB4 File Offset: 0x00416FB4
 	public virtual bool TryRemoveUnits(int amount)
 	{
 		if (this.Count <= 0)
@@ -56,7 +56,7 @@ public class vp_UnitBankInstance : vp_ItemInstance
 		return true;
 	}
 
-	// Token: 0x0600AF6A RID: 44906 RVA: 0x00416604 File Offset: 0x00414804
+	// Token: 0x0600AFA3 RID: 44963 RVA: 0x00418DE4 File Offset: 0x00416FE4
 	public virtual bool TryGiveUnits(int amount)
 	{
 		if (this.Type != null && !((vp_UnitBankType)this.Type).Reloadable)
@@ -85,8 +85,8 @@ public class vp_UnitBankInstance : vp_ItemInstance
 		return true;
 	}
 
-	// Token: 0x17001477 RID: 5239
-	// (get) Token: 0x0600AF6B RID: 44907 RVA: 0x00416690 File Offset: 0x00414890
+	// Token: 0x1700147D RID: 5245
+	// (get) Token: 0x0600AFA4 RID: 44964 RVA: 0x00418E70 File Offset: 0x00417070
 	public virtual bool IsInternal
 	{
 		get
@@ -95,7 +95,7 @@ public class vp_UnitBankInstance : vp_ItemInstance
 		}
 	}
 
-	// Token: 0x0600AF6C RID: 44908 RVA: 0x004166A0 File Offset: 0x004148A0
+	// Token: 0x0600AFA5 RID: 44965 RVA: 0x00418E80 File Offset: 0x00417080
 	public virtual bool DoAddUnits(int amount)
 	{
 		this.m_PrevCount = this.Count;
@@ -108,7 +108,7 @@ public class vp_UnitBankInstance : vp_ItemInstance
 		return this.m_Result;
 	}
 
-	// Token: 0x0600AF6D RID: 44909 RVA: 0x00416730 File Offset: 0x00414930
+	// Token: 0x0600AFA6 RID: 44966 RVA: 0x00418F10 File Offset: 0x00417110
 	public virtual bool DoRemoveUnits(int amount)
 	{
 		this.m_PrevCount = this.Count;
@@ -121,7 +121,7 @@ public class vp_UnitBankInstance : vp_ItemInstance
 		return this.m_Result;
 	}
 
-	// Token: 0x0600AF6E RID: 44910 RVA: 0x004167CC File Offset: 0x004149CC
+	// Token: 0x0600AFA7 RID: 44967 RVA: 0x00418FAC File Offset: 0x004171AC
 	public virtual int ClampToCapacity()
 	{
 		int count = this.Count;
@@ -133,35 +133,35 @@ public class vp_UnitBankInstance : vp_ItemInstance
 		return count - this.Count;
 	}
 
-	// Token: 0x04008291 RID: 33425
+	// Token: 0x040082B5 RID: 33461
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const int UNLIMITED = -1;
 
-	// Token: 0x04008292 RID: 33426
+	// Token: 0x040082B6 RID: 33462
 	[SerializeField]
 	public vp_UnitType UnitType;
 
-	// Token: 0x04008293 RID: 33427
+	// Token: 0x040082B7 RID: 33463
 	[SerializeField]
 	public int Count;
 
-	// Token: 0x04008294 RID: 33428
+	// Token: 0x040082B8 RID: 33464
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int m_Capacity = -1;
 
-	// Token: 0x04008295 RID: 33429
+	// Token: 0x040082B9 RID: 33465
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public vp_Inventory m_Inventory;
 
-	// Token: 0x04008296 RID: 33430
+	// Token: 0x040082BA RID: 33466
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public bool m_Result;
 
-	// Token: 0x04008297 RID: 33431
+	// Token: 0x040082BB RID: 33467
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public int m_PrevCount;

@@ -5,13 +5,13 @@ using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000ED5 RID: 3797
+// Token: 0x02000ED7 RID: 3799
 [Preserve]
 public class XUiController : IXUiElement
 {
-	// Token: 0x17000DF7 RID: 3575
-	// (get) Token: 0x0600759D RID: 30109 RVA: 0x002C6B84 File Offset: 0x002C4D84
-	// (set) Token: 0x0600759E RID: 30110 RVA: 0x002C6B8C File Offset: 0x002C4D8C
+	// Token: 0x17000DF9 RID: 3577
+	// (get) Token: 0x060075C2 RID: 30146 RVA: 0x002C8154 File Offset: 0x002C6354
+	// (set) Token: 0x060075C3 RID: 30147 RVA: 0x002C815C File Offset: 0x002C635C
 	public XUiView ViewComponent
 	{
 		get
@@ -24,9 +24,9 @@ public class XUiController : IXUiElement
 		}
 	}
 
-	// Token: 0x17000DF8 RID: 3576
-	// (get) Token: 0x0600759F RID: 30111 RVA: 0x002C6B95 File Offset: 0x002C4D95
-	// (set) Token: 0x060075A0 RID: 30112 RVA: 0x002C6BA0 File Offset: 0x002C4DA0
+	// Token: 0x17000DFA RID: 3578
+	// (get) Token: 0x060075C4 RID: 30148 RVA: 0x002C8165 File Offset: 0x002C6365
+	// (set) Token: 0x060075C5 RID: 30149 RVA: 0x002C8170 File Offset: 0x002C6370
 	public XUiController Parent
 	{
 		get
@@ -54,8 +54,8 @@ public class XUiController : IXUiElement
 		}
 	}
 
-	// Token: 0x17000DF9 RID: 3577
-	// (get) Token: 0x060075A1 RID: 30113 RVA: 0x002C6BEC File Offset: 0x002C4DEC
+	// Token: 0x17000DFB RID: 3579
+	// (get) Token: 0x060075C6 RID: 30150 RVA: 0x002C81BC File Offset: 0x002C63BC
 	public List<XUiController> Children
 	{
 		get
@@ -64,9 +64,9 @@ public class XUiController : IXUiElement
 		}
 	}
 
-	// Token: 0x17000DFA RID: 3578
-	// (get) Token: 0x060075A2 RID: 30114 RVA: 0x002C6BF4 File Offset: 0x002C4DF4
-	// (set) Token: 0x060075A3 RID: 30115 RVA: 0x002C6BFC File Offset: 0x002C4DFC
+	// Token: 0x17000DFC RID: 3580
+	// (get) Token: 0x060075C7 RID: 30151 RVA: 0x002C81C4 File Offset: 0x002C63C4
+	// (set) Token: 0x060075C8 RID: 30152 RVA: 0x002C81CC File Offset: 0x002C63CC
 	public XUiWindowGroup WindowGroup
 	{
 		get
@@ -79,8 +79,8 @@ public class XUiController : IXUiElement
 		}
 	}
 
-	// Token: 0x17000DFB RID: 3579
-	// (get) Token: 0x060075A4 RID: 30116 RVA: 0x002C6C05 File Offset: 0x002C4E05
+	// Token: 0x17000DFD RID: 3581
+	// (get) Token: 0x060075C9 RID: 30153 RVA: 0x002C81D5 File Offset: 0x002C63D5
 	public bool IsOpen
 	{
 		get
@@ -89,19 +89,19 @@ public class XUiController : IXUiElement
 		}
 	}
 
-	// Token: 0x060075A5 RID: 30117 RVA: 0x002C6C12 File Offset: 0x002C4E12
+	// Token: 0x060075CA RID: 30154 RVA: 0x002C81E2 File Offset: 0x002C63E2
 	public void AutoBindComponents()
 	{
 		AutoBindCache.Instance.BindComponents(this);
 	}
 
-	// Token: 0x060075A6 RID: 30118 RVA: 0x002C6C1F File Offset: 0x002C4E1F
+	// Token: 0x060075CB RID: 30155 RVA: 0x002C81EF File Offset: 0x002C63EF
 	public void AutoBindEvents()
 	{
 		AutoBindCache.Instance.BindEvents(this);
 	}
 
-	// Token: 0x060075A7 RID: 30119 RVA: 0x002C6C2C File Offset: 0x002C4E2C
+	// Token: 0x060075CC RID: 30156 RVA: 0x002C81FC File Offset: 0x002C63FC
 	public virtual void Init()
 	{
 		if (this.viewComponent != null)
@@ -117,7 +117,7 @@ public class XUiController : IXUiElement
 		this.curInputStyle = PlatformManager.NativePlatform.Input.CurrentInputStyle;
 	}
 
-	// Token: 0x060075A8 RID: 30120 RVA: 0x002C6CAC File Offset: 0x002C4EAC
+	// Token: 0x060075CD RID: 30157 RVA: 0x002C827C File Offset: 0x002C647C
 	public virtual void Update(float _dt)
 	{
 		XUiView xuiView = this.viewComponent;
@@ -151,7 +151,7 @@ public class XUiController : IXUiElement
 		}
 	}
 
-	// Token: 0x060075A9 RID: 30121 RVA: 0x002C6DB4 File Offset: 0x002C4FB4
+	// Token: 0x060075CE RID: 30158 RVA: 0x002C8384 File Offset: 0x002C6584
 	public bool TryGetChildController(Type _controllerType, ReadOnlyMemory<char> _id, out XUiController _child)
 	{
 		if ((_id.IsEmpty || (this.viewComponent != null && _id.Span.Equals(this.viewComponent.ID, StringComparison.OrdinalIgnoreCase))) && _controllerType.IsInstanceOfType(this))
@@ -170,7 +170,7 @@ public class XUiController : IXUiElement
 		return false;
 	}
 
-	// Token: 0x060075AA RID: 30122 RVA: 0x002C6E34 File Offset: 0x002C5034
+	// Token: 0x060075CF RID: 30159 RVA: 0x002C8404 File Offset: 0x002C6604
 	public bool TryGetChildController<T>(ReadOnlyMemory<char> _id, out T _child) where T : XUiController
 	{
 		if (_id.IsEmpty || (this.viewComponent != null && _id.Span.Equals(this.viewComponent.ID, StringComparison.OrdinalIgnoreCase)))
@@ -193,13 +193,13 @@ public class XUiController : IXUiElement
 		return false;
 	}
 
-	// Token: 0x060075AB RID: 30123 RVA: 0x002C6EC3 File Offset: 0x002C50C3
+	// Token: 0x060075D0 RID: 30160 RVA: 0x002C8493 File Offset: 0x002C6693
 	public bool TryGetChildController<T>(string _id, out T _child) where T : XUiController
 	{
 		return this.TryGetChildController<T>(_id.AsMemory(), out _child);
 	}
 
-	// Token: 0x060075AC RID: 30124 RVA: 0x002C6ED4 File Offset: 0x002C50D4
+	// Token: 0x060075D1 RID: 30161 RVA: 0x002C84A4 File Offset: 0x002C66A4
 	public XUiController[] GetChildControllers(Type _controllerType, ReadOnlyMemory<char> _id, List<XUiController> _list = null)
 	{
 		List<XUiController> list = _list ?? new List<XUiController>();
@@ -221,7 +221,7 @@ public class XUiController : IXUiElement
 		return list.ToArray();
 	}
 
-	// Token: 0x060075AD RID: 30125 RVA: 0x002C6F64 File Offset: 0x002C5164
+	// Token: 0x060075D2 RID: 30162 RVA: 0x002C8534 File Offset: 0x002C6734
 	public T[] GetChildControllers<T>(ReadOnlyMemory<char> _id, List<T> _list = null) where T : XUiController
 	{
 		List<T> list = _list ?? new List<T>();
@@ -246,13 +246,13 @@ public class XUiController : IXUiElement
 		return list.ToArray();
 	}
 
-	// Token: 0x060075AE RID: 30126 RVA: 0x002C6FFE File Offset: 0x002C51FE
+	// Token: 0x060075D3 RID: 30163 RVA: 0x002C85CE File Offset: 0x002C67CE
 	public T[] GetChildControllers<T>(string _id, List<T> _list = null) where T : XUiController
 	{
 		return this.GetChildControllers<T>(_id.AsMemory(), _list);
 	}
 
-	// Token: 0x060075AF RID: 30127 RVA: 0x002C7010 File Offset: 0x002C5210
+	// Token: 0x060075D4 RID: 30164 RVA: 0x002C85E0 File Offset: 0x002C67E0
 	public bool TryGetChildView(Type _viewType, ReadOnlyMemory<char> _id, out XUiView _child)
 	{
 		if (this.viewComponent != null && (_id.IsEmpty || _id.Span.Equals(this.viewComponent.ID, StringComparison.OrdinalIgnoreCase)) && _viewType.IsInstanceOfType(this.viewComponent))
@@ -271,7 +271,7 @@ public class XUiController : IXUiElement
 		return false;
 	}
 
-	// Token: 0x060075B0 RID: 30128 RVA: 0x002C7098 File Offset: 0x002C5298
+	// Token: 0x060075D5 RID: 30165 RVA: 0x002C8668 File Offset: 0x002C6868
 	public bool TryGetChildView<T>(ReadOnlyMemory<char> _id, out T _child) where T : XUiView
 	{
 		T t = this.viewComponent as T;
@@ -291,13 +291,13 @@ public class XUiController : IXUiElement
 		return false;
 	}
 
-	// Token: 0x060075B1 RID: 30129 RVA: 0x002C7124 File Offset: 0x002C5324
+	// Token: 0x060075D6 RID: 30166 RVA: 0x002C86F4 File Offset: 0x002C68F4
 	public bool TryGetChildView<T>(string _id, out T _child) where T : XUiView
 	{
 		return this.TryGetChildView<T>(_id.AsMemory(), out _child);
 	}
 
-	// Token: 0x060075B2 RID: 30130 RVA: 0x002C7134 File Offset: 0x002C5334
+	// Token: 0x060075D7 RID: 30167 RVA: 0x002C8704 File Offset: 0x002C6904
 	public XUiView[] GetChildViews(Type _viewType, ReadOnlyMemory<char> _id, List<XUiView> _list = null)
 	{
 		List<XUiView> list = _list ?? new List<XUiView>();
@@ -319,7 +319,7 @@ public class XUiController : IXUiElement
 		return list.ToArray();
 	}
 
-	// Token: 0x060075B3 RID: 30131 RVA: 0x002C71D0 File Offset: 0x002C53D0
+	// Token: 0x060075D8 RID: 30168 RVA: 0x002C87A0 File Offset: 0x002C69A0
 	public T[] GetChildViews<T>(ReadOnlyMemory<char> _id, List<T> _list = null) where T : XUiView
 	{
 		List<T> list = _list ?? new List<T>();
@@ -342,13 +342,13 @@ public class XUiController : IXUiElement
 		return list.ToArray();
 	}
 
-	// Token: 0x060075B4 RID: 30132 RVA: 0x002C7267 File Offset: 0x002C5467
+	// Token: 0x060075D9 RID: 30169 RVA: 0x002C8837 File Offset: 0x002C6A37
 	public T[] GetChildViews<T>(string _id, List<T> _list = null) where T : XUiView
 	{
 		return this.GetChildViews<T>(_id.AsMemory(), _list);
 	}
 
-	// Token: 0x060075B5 RID: 30133 RVA: 0x002C7278 File Offset: 0x002C5478
+	// Token: 0x060075DA RID: 30170 RVA: 0x002C8848 File Offset: 0x002C6A48
 	public bool TryGetChildByIdAndType<T>(string _id, out T _child) where T : XUiController
 	{
 		if (this.viewComponent != null && string.Equals(this.viewComponent.ID, _id, StringComparison.OrdinalIgnoreCase))
@@ -371,7 +371,7 @@ public class XUiController : IXUiElement
 		return false;
 	}
 
-	// Token: 0x060075B6 RID: 30134 RVA: 0x002C72F4 File Offset: 0x002C54F4
+	// Token: 0x060075DB RID: 30171 RVA: 0x002C88C4 File Offset: 0x002C6AC4
 	public XUiController GetChildById(string _id)
 	{
 		if (this.viewComponent != null && string.Equals(this.viewComponent.ID, _id, StringComparison.OrdinalIgnoreCase))
@@ -389,7 +389,7 @@ public class XUiController : IXUiElement
 		return null;
 	}
 
-	// Token: 0x060075B7 RID: 30135 RVA: 0x002C7350 File Offset: 0x002C5550
+	// Token: 0x060075DC RID: 30172 RVA: 0x002C8920 File Offset: 0x002C6B20
 	public XUiController[] GetChildrenById(string _id, List<XUiController> _list = null)
 	{
 		List<XUiController> list = _list ?? new List<XUiController>();
@@ -411,7 +411,7 @@ public class XUiController : IXUiElement
 		return list.ToArray();
 	}
 
-	// Token: 0x060075B8 RID: 30136 RVA: 0x002C73C4 File Offset: 0x002C55C4
+	// Token: 0x060075DD RID: 30173 RVA: 0x002C8994 File Offset: 0x002C6B94
 	public T GetChildByType<T>() where T : XUiController
 	{
 		T t = this as T;
@@ -430,7 +430,7 @@ public class XUiController : IXUiElement
 		return default(T);
 	}
 
-	// Token: 0x060075B9 RID: 30137 RVA: 0x002C7444 File Offset: 0x002C5644
+	// Token: 0x060075DE RID: 30174 RVA: 0x002C8A14 File Offset: 0x002C6C14
 	public T[] GetChildrenByType<T>(List<T> _list = null) where T : XUiController
 	{
 		List<T> list = _list ?? new List<T>();
@@ -453,7 +453,7 @@ public class XUiController : IXUiElement
 		return list.ToArray();
 	}
 
-	// Token: 0x060075BA RID: 30138 RVA: 0x002C74CC File Offset: 0x002C56CC
+	// Token: 0x060075DF RID: 30175 RVA: 0x002C8A9C File Offset: 0x002C6C9C
 	public T[] GetChildrenByViewType<T>(List<T> _list = null) where T : XUiView
 	{
 		List<T> list = _list ?? new List<T>();
@@ -476,7 +476,7 @@ public class XUiController : IXUiElement
 		return list.ToArray();
 	}
 
-	// Token: 0x060075BB RID: 30139 RVA: 0x002C7558 File Offset: 0x002C5758
+	// Token: 0x060075E0 RID: 30176 RVA: 0x002C8B28 File Offset: 0x002C6D28
 	public T GetParentByType<T>() where T : XUiController
 	{
 		T t = this as T;
@@ -492,7 +492,7 @@ public class XUiController : IXUiElement
 		return xuiController.GetParentByType<T>();
 	}
 
-	// Token: 0x060075BC RID: 30140 RVA: 0x002C7594 File Offset: 0x002C5794
+	// Token: 0x060075E1 RID: 30177 RVA: 0x002C8B64 File Offset: 0x002C6D64
 	public bool TryGetParentController(Type _controllerType, out XUiController _parent)
 	{
 		if (_controllerType.IsInstanceOfType(this))
@@ -508,7 +508,7 @@ public class XUiController : IXUiElement
 		return false;
 	}
 
-	// Token: 0x060075BD RID: 30141 RVA: 0x002C75C0 File Offset: 0x002C57C0
+	// Token: 0x060075E2 RID: 30178 RVA: 0x002C8B90 File Offset: 0x002C6D90
 	public bool TryGetParentController<T>(out T _parent) where T : XUiController
 	{
 		T t = this as T;
@@ -525,7 +525,7 @@ public class XUiController : IXUiElement
 		return false;
 	}
 
-	// Token: 0x060075BE RID: 30142 RVA: 0x002C7607 File Offset: 0x002C5807
+	// Token: 0x060075E3 RID: 30179 RVA: 0x002C8BD7 File Offset: 0x002C6DD7
 	public bool TryGetParentView(Type _viewType, out XUiView _parent)
 	{
 		if (_viewType.IsInstanceOfType(this.viewComponent))
@@ -541,7 +541,7 @@ public class XUiController : IXUiElement
 		return false;
 	}
 
-	// Token: 0x060075BF RID: 30143 RVA: 0x002C763C File Offset: 0x002C583C
+	// Token: 0x060075E4 RID: 30180 RVA: 0x002C8C0C File Offset: 0x002C6E0C
 	public bool TryGetParentView<T>(out T _parent) where T : XUiView
 	{
 		T t = this.viewComponent as T;
@@ -558,19 +558,19 @@ public class XUiController : IXUiElement
 		return false;
 	}
 
-	// Token: 0x060075C0 RID: 30144 RVA: 0x002C7688 File Offset: 0x002C5888
+	// Token: 0x060075E5 RID: 30181 RVA: 0x002C8C58 File Offset: 0x002C6E58
 	public bool IsChildOf(XUiController _controller)
 	{
 		return this.Parent != null && (this.Parent == _controller || this.Parent.IsChildOf(_controller));
 	}
 
-	// Token: 0x060075C1 RID: 30145 RVA: 0x002C76AB File Offset: 0x002C58AB
+	// Token: 0x060075E6 RID: 30182 RVA: 0x002C8C7B File Offset: 0x002C6E7B
 	public bool IsSelfOrChildOf(XUiController _controller)
 	{
 		return this == _controller || this.IsChildOf(_controller);
 	}
 
-	// Token: 0x060075C2 RID: 30146 RVA: 0x002C76BC File Offset: 0x002C58BC
+	// Token: 0x060075E7 RID: 30183 RVA: 0x002C8C8C File Offset: 0x002C6E8C
 	public XUiV_Window GetParentWindow()
 	{
 		XUiV_Window xuiV_Window = this.ViewComponent as XUiV_Window;
@@ -587,66 +587,66 @@ public class XUiController : IXUiElement
 	}
 
 	// Token: 0x140000BF RID: 191
-	// (add) Token: 0x060075C3 RID: 30147 RVA: 0x002C76EC File Offset: 0x002C58EC
-	// (remove) Token: 0x060075C4 RID: 30148 RVA: 0x002C7724 File Offset: 0x002C5924
+	// (add) Token: 0x060075E8 RID: 30184 RVA: 0x002C8CBC File Offset: 0x002C6EBC
+	// (remove) Token: 0x060075E9 RID: 30185 RVA: 0x002C8CF4 File Offset: 0x002C6EF4
 	public event XUiEvent_OnMouseUpDownEventHandler OnMouseUpDown;
 
 	// Token: 0x140000C0 RID: 192
-	// (add) Token: 0x060075C5 RID: 30149 RVA: 0x002C775C File Offset: 0x002C595C
-	// (remove) Token: 0x060075C6 RID: 30150 RVA: 0x002C7794 File Offset: 0x002C5994
+	// (add) Token: 0x060075EA RID: 30186 RVA: 0x002C8D2C File Offset: 0x002C6F2C
+	// (remove) Token: 0x060075EB RID: 30187 RVA: 0x002C8D64 File Offset: 0x002C6F64
 	public event XUiEvent_OnPressEventHandler OnPress;
 
 	// Token: 0x140000C1 RID: 193
-	// (add) Token: 0x060075C7 RID: 30151 RVA: 0x002C77CC File Offset: 0x002C59CC
-	// (remove) Token: 0x060075C8 RID: 30152 RVA: 0x002C7804 File Offset: 0x002C5A04
+	// (add) Token: 0x060075EC RID: 30188 RVA: 0x002C8D9C File Offset: 0x002C6F9C
+	// (remove) Token: 0x060075ED RID: 30189 RVA: 0x002C8DD4 File Offset: 0x002C6FD4
 	public event XUiEvent_OnPressEventHandler OnDoubleClick;
 
 	// Token: 0x140000C2 RID: 194
-	// (add) Token: 0x060075C9 RID: 30153 RVA: 0x002C783C File Offset: 0x002C5A3C
-	// (remove) Token: 0x060075CA RID: 30154 RVA: 0x002C7874 File Offset: 0x002C5A74
+	// (add) Token: 0x060075EE RID: 30190 RVA: 0x002C8E0C File Offset: 0x002C700C
+	// (remove) Token: 0x060075EF RID: 30191 RVA: 0x002C8E44 File Offset: 0x002C7044
 	public event XUiEvent_OnPressEventHandler OnRightPress;
 
 	// Token: 0x140000C3 RID: 195
-	// (add) Token: 0x060075CB RID: 30155 RVA: 0x002C78AC File Offset: 0x002C5AAC
-	// (remove) Token: 0x060075CC RID: 30156 RVA: 0x002C78E4 File Offset: 0x002C5AE4
+	// (add) Token: 0x060075F0 RID: 30192 RVA: 0x002C8E7C File Offset: 0x002C707C
+	// (remove) Token: 0x060075F1 RID: 30193 RVA: 0x002C8EB4 File Offset: 0x002C70B4
 	public event XUiEvent_OnHoverEventHandler OnHover;
 
 	// Token: 0x140000C4 RID: 196
-	// (add) Token: 0x060075CD RID: 30157 RVA: 0x002C791C File Offset: 0x002C5B1C
-	// (remove) Token: 0x060075CE RID: 30158 RVA: 0x002C7954 File Offset: 0x002C5B54
+	// (add) Token: 0x060075F2 RID: 30194 RVA: 0x002C8EEC File Offset: 0x002C70EC
+	// (remove) Token: 0x060075F3 RID: 30195 RVA: 0x002C8F24 File Offset: 0x002C7124
 	public event XUiEvent_OnDragEventHandler OnDrag;
 
 	// Token: 0x140000C5 RID: 197
-	// (add) Token: 0x060075CF RID: 30159 RVA: 0x002C798C File Offset: 0x002C5B8C
-	// (remove) Token: 0x060075D0 RID: 30160 RVA: 0x002C79C4 File Offset: 0x002C5BC4
+	// (add) Token: 0x060075F4 RID: 30196 RVA: 0x002C8F5C File Offset: 0x002C715C
+	// (remove) Token: 0x060075F5 RID: 30197 RVA: 0x002C8F94 File Offset: 0x002C7194
 	public event XUiEvent_OnHeldHandler OnHold;
 
 	// Token: 0x140000C6 RID: 198
-	// (add) Token: 0x060075D1 RID: 30161 RVA: 0x002C79FC File Offset: 0x002C5BFC
-	// (remove) Token: 0x060075D2 RID: 30162 RVA: 0x002C7A34 File Offset: 0x002C5C34
+	// (add) Token: 0x060075F6 RID: 30198 RVA: 0x002C8FCC File Offset: 0x002C71CC
+	// (remove) Token: 0x060075F7 RID: 30199 RVA: 0x002C9004 File Offset: 0x002C7204
 	public event XUiEvent_OnScrollEventHandler OnScroll;
 
 	// Token: 0x140000C7 RID: 199
-	// (add) Token: 0x060075D3 RID: 30163 RVA: 0x002C7A6C File Offset: 0x002C5C6C
-	// (remove) Token: 0x060075D4 RID: 30164 RVA: 0x002C7AA4 File Offset: 0x002C5CA4
+	// (add) Token: 0x060075F8 RID: 30200 RVA: 0x002C903C File Offset: 0x002C723C
+	// (remove) Token: 0x060075F9 RID: 30201 RVA: 0x002C9074 File Offset: 0x002C7274
 	public event XUiEvent_OnSelectEventHandler OnSelect;
 
 	// Token: 0x140000C8 RID: 200
-	// (add) Token: 0x060075D5 RID: 30165 RVA: 0x002C7ADC File Offset: 0x002C5CDC
-	// (remove) Token: 0x060075D6 RID: 30166 RVA: 0x002C7B14 File Offset: 0x002C5D14
+	// (add) Token: 0x060075FA RID: 30202 RVA: 0x002C90AC File Offset: 0x002C72AC
+	// (remove) Token: 0x060075FB RID: 30203 RVA: 0x002C90E4 File Offset: 0x002C72E4
 	public event XUiEvent_OnVisibilityChanged OnVisiblity;
 
 	// Token: 0x140000C9 RID: 201
-	// (add) Token: 0x060075D7 RID: 30167 RVA: 0x002C7B4C File Offset: 0x002C5D4C
-	// (remove) Token: 0x060075D8 RID: 30168 RVA: 0x002C7B84 File Offset: 0x002C5D84
+	// (add) Token: 0x060075FC RID: 30204 RVA: 0x002C911C File Offset: 0x002C731C
+	// (remove) Token: 0x060075FD RID: 30205 RVA: 0x002C9154 File Offset: 0x002C7354
 	public event XUiEvent_OnEnabledChanged OnEnabled;
 
 	// Token: 0x140000CA RID: 202
-	// (add) Token: 0x060075D9 RID: 30169 RVA: 0x002C7BBC File Offset: 0x002C5DBC
-	// (remove) Token: 0x060075DA RID: 30170 RVA: 0x002C7BF4 File Offset: 0x002C5DF4
+	// (add) Token: 0x060075FE RID: 30206 RVA: 0x002C918C File Offset: 0x002C738C
+	// (remove) Token: 0x060075FF RID: 30207 RVA: 0x002C91C4 File Offset: 0x002C73C4
 	public event XUiEvent_OnInteraction OnInteraction;
 
-	// Token: 0x060075DB RID: 30171 RVA: 0x002C7C29 File Offset: 0x002C5E29
+	// Token: 0x06007600 RID: 30208 RVA: 0x002C91F9 File Offset: 0x002C73F9
 	public void MouseUpDown(bool _pressed)
 	{
 		XUiEvent_OnMouseUpDownEventHandler onMouseUpDown = this.OnMouseUpDown;
@@ -662,7 +662,7 @@ public class XUiController : IXUiElement
 		onInteraction(this, EXUiControllerInteractionType.MouseUpDown);
 	}
 
-	// Token: 0x060075DC RID: 30172 RVA: 0x002C7C54 File Offset: 0x002C5E54
+	// Token: 0x06007601 RID: 30209 RVA: 0x002C9224 File Offset: 0x002C7424
 	public virtual void Pressed(int _mouseButton)
 	{
 		if (_mouseButton != -1)
@@ -696,7 +696,7 @@ public class XUiController : IXUiElement
 		onInteraction2(this, EXUiControllerInteractionType.LeftClick);
 	}
 
-	// Token: 0x060075DD RID: 30173 RVA: 0x002C7CB5 File Offset: 0x002C5EB5
+	// Token: 0x06007602 RID: 30210 RVA: 0x002C9285 File Offset: 0x002C7485
 	public void DoubleClicked(int _mouseButton)
 	{
 		XUiEvent_OnPressEventHandler onDoubleClick = this.OnDoubleClick;
@@ -712,7 +712,7 @@ public class XUiController : IXUiElement
 		onInteraction(this, EXUiControllerInteractionType.DoubleClick);
 	}
 
-	// Token: 0x060075DE RID: 30174 RVA: 0x002C7CDC File Offset: 0x002C5EDC
+	// Token: 0x06007603 RID: 30211 RVA: 0x002C92AC File Offset: 0x002C74AC
 	public void Hovered(bool _isOver)
 	{
 		XUiEvent_OnHoverEventHandler onHover = this.OnHover;
@@ -728,7 +728,7 @@ public class XUiController : IXUiElement
 		this.OnHovered(_isOver);
 	}
 
-	// Token: 0x060075DF RID: 30175 RVA: 0x002C7D0B File Offset: 0x002C5F0B
+	// Token: 0x06007604 RID: 30212 RVA: 0x002C92DB File Offset: 0x002C74DB
 	public void Scrolled(float _delta)
 	{
 		XUiEvent_OnScrollEventHandler onScroll = this.OnScroll;
@@ -744,7 +744,7 @@ public class XUiController : IXUiElement
 		onInteraction(this, EXUiControllerInteractionType.Scroll);
 	}
 
-	// Token: 0x060075E0 RID: 30176 RVA: 0x002C7D32 File Offset: 0x002C5F32
+	// Token: 0x06007605 RID: 30213 RVA: 0x002C9302 File Offset: 0x002C7502
 	public void Selected(bool _selected)
 	{
 		XUiEvent_OnSelectEventHandler onSelect = this.OnSelect;
@@ -760,7 +760,7 @@ public class XUiController : IXUiElement
 		onInteraction(this, EXUiControllerInteractionType.Select);
 	}
 
-	// Token: 0x060075E1 RID: 30177 RVA: 0x002C7D5C File Offset: 0x002C5F5C
+	// Token: 0x06007606 RID: 30214 RVA: 0x002C932C File Offset: 0x002C752C
 	public void Dragged(Vector2 _mouseDelta, EDragType _dragType)
 	{
 		if (this.viewComponent.ID == "btn2")
@@ -780,7 +780,7 @@ public class XUiController : IXUiElement
 		onInteraction(this, EXUiControllerInteractionType.Drag);
 	}
 
-	// Token: 0x060075E2 RID: 30178 RVA: 0x002C7DC5 File Offset: 0x002C5FC5
+	// Token: 0x06007607 RID: 30215 RVA: 0x002C9395 File Offset: 0x002C7595
 	public void Held(EHoldType _event, float _holdDuration, float _deltaSinceLastTimedEvent = -1f)
 	{
 		XUiEvent_OnHeldHandler onHold = this.OnHold;
@@ -796,13 +796,13 @@ public class XUiController : IXUiElement
 		onInteraction(this, EXUiControllerInteractionType.Held);
 	}
 
-	// Token: 0x060075E3 RID: 30179 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06007608 RID: 30216 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnHovered(bool _isOver)
 	{
 	}
 
-	// Token: 0x060075E4 RID: 30180 RVA: 0x002C7DF0 File Offset: 0x002C5FF0
+	// Token: 0x06007609 RID: 30217 RVA: 0x002C93C0 File Offset: 0x002C75C0
 	public virtual void OnOpen()
 	{
 		for (int i = 0; i < this.children.Count; i++)
@@ -822,7 +822,7 @@ public class XUiController : IXUiElement
 		this.RefreshBindings();
 	}
 
-	// Token: 0x060075E5 RID: 30181 RVA: 0x002C7E50 File Offset: 0x002C6050
+	// Token: 0x0600760A RID: 30218 RVA: 0x002C9420 File Offset: 0x002C7620
 	public virtual void OnClose()
 	{
 		for (int i = 0; i < this.children.Count; i++)
@@ -842,7 +842,7 @@ public class XUiController : IXUiElement
 		onInteraction(this, EXUiControllerInteractionType.Close);
 	}
 
-	// Token: 0x060075E6 RID: 30182 RVA: 0x002C7EA8 File Offset: 0x002C60A8
+	// Token: 0x0600760B RID: 30219 RVA: 0x002C9478 File Offset: 0x002C7678
 	public void OnVisibilityChanged(bool _parentVisibleInScene)
 	{
 		bool isVisible = this.viewComponent.IsVisible;
@@ -864,7 +864,7 @@ public class XUiController : IXUiElement
 		}
 	}
 
-	// Token: 0x060075E7 RID: 30183 RVA: 0x002C7F2B File Offset: 0x002C612B
+	// Token: 0x0600760C RID: 30220 RVA: 0x002C94FB File Offset: 0x002C76FB
 	public void OnEnabledChanged(bool _enabled)
 	{
 		XUiEvent_OnEnabledChanged onEnabled = this.OnEnabled;
@@ -880,7 +880,7 @@ public class XUiController : IXUiElement
 		onInteraction(this, EXUiControllerInteractionType.EnabledChanged);
 	}
 
-	// Token: 0x060075E8 RID: 30184 RVA: 0x002C7F54 File Offset: 0x002C6154
+	// Token: 0x0600760D RID: 30221 RVA: 0x002C9524 File Offset: 0x002C7724
 	public virtual void OnCursorSelected(bool _isActualElement)
 	{
 		XUiV_ScrollView xuiV_ScrollView;
@@ -896,7 +896,7 @@ public class XUiController : IXUiElement
 		xuiController.OnCursorSelected(false);
 	}
 
-	// Token: 0x060075E9 RID: 30185 RVA: 0x002C7F8B File Offset: 0x002C618B
+	// Token: 0x0600760E RID: 30222 RVA: 0x002C955B File Offset: 0x002C775B
 	public virtual void OnCursorUnSelected()
 	{
 		XUiController xuiController = this.parent;
@@ -907,7 +907,7 @@ public class XUiController : IXUiElement
 		xuiController.OnCursorUnSelected();
 	}
 
-	// Token: 0x060075EA RID: 30186 RVA: 0x002C7F9D File Offset: 0x002C619D
+	// Token: 0x0600760F RID: 30223 RVA: 0x002C956D File Offset: 0x002C776D
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool handleDirtyUpdateDefault()
 	{
@@ -920,7 +920,7 @@ public class XUiController : IXUiElement
 		return true;
 	}
 
-	// Token: 0x060075EB RID: 30187 RVA: 0x002C7FB7 File Offset: 0x002C61B7
+	// Token: 0x06007610 RID: 30224 RVA: 0x002C9587 File Offset: 0x002C7787
 	public virtual bool ParseAttribute(string _name, string _value)
 	{
 		if (_name == "always_update")
@@ -931,7 +931,7 @@ public class XUiController : IXUiElement
 		return false;
 	}
 
-	// Token: 0x060075EC RID: 30188 RVA: 0x002C7FD8 File Offset: 0x002C61D8
+	// Token: 0x06007611 RID: 30225 RVA: 0x002C95A8 File Offset: 0x002C77A8
 	public bool GetBindingValue(ref string _value, string _bindingName)
 	{
 		bool bindingValueInternal;
@@ -947,8 +947,8 @@ public class XUiController : IXUiElement
 		return bindingValueInternal;
 	}
 
-	// Token: 0x17000DFC RID: 3580
-	// (get) Token: 0x060075ED RID: 30189 RVA: 0x002C8020 File Offset: 0x002C6220
+	// Token: 0x17000DFE RID: 3582
+	// (get) Token: 0x06007612 RID: 30226 RVA: 0x002C95F0 File Offset: 0x002C77F0
 	[XuiXmlBinding("is_online")]
 	public bool IsOnline
 	{
@@ -958,8 +958,8 @@ public class XUiController : IXUiElement
 		}
 	}
 
-	// Token: 0x17000DFD RID: 3581
-	// (get) Token: 0x060075EE RID: 30190 RVA: 0x002C8034 File Offset: 0x002C6234
+	// Token: 0x17000DFF RID: 3583
+	// (get) Token: 0x06007613 RID: 30227 RVA: 0x002C9604 File Offset: 0x002C7804
 	[XuiXmlBinding("system_time")]
 	public DateTime SystemTime
 	{
@@ -969,8 +969,8 @@ public class XUiController : IXUiElement
 		}
 	}
 
-	// Token: 0x17000DFE RID: 3582
-	// (get) Token: 0x060075EF RID: 30191 RVA: 0x002C803B File Offset: 0x002C623B
+	// Token: 0x17000E00 RID: 3584
+	// (get) Token: 0x06007614 RID: 30228 RVA: 0x002C960B File Offset: 0x002C780B
 	[XuiXmlBinding("gamelanguage")]
 	public string Language
 	{
@@ -980,7 +980,7 @@ public class XUiController : IXUiElement
 		}
 	}
 
-	// Token: 0x060075F0 RID: 30192 RVA: 0x002C8044 File Offset: 0x002C6244
+	// Token: 0x06007615 RID: 30229 RVA: 0x002C9614 File Offset: 0x002C7814
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -1139,7 +1139,7 @@ public class XUiController : IXUiElement
 		return false;
 	}
 
-	// Token: 0x060075F1 RID: 30193 RVA: 0x002C83F8 File Offset: 0x002C65F8
+	// Token: 0x06007616 RID: 30230 RVA: 0x002C99C8 File Offset: 0x002C7BC8
 	public void RefreshBindingsSelfAndChildren()
 	{
 		for (int i = 0; i < this.children.Count; i++)
@@ -1149,13 +1149,13 @@ public class XUiController : IXUiElement
 		this.Bindings.RefreshBindings();
 	}
 
-	// Token: 0x060075F2 RID: 30194 RVA: 0x002C8437 File Offset: 0x002C6637
+	// Token: 0x06007617 RID: 30231 RVA: 0x002C9A07 File Offset: 0x002C7C07
 	public void RefreshBindings()
 	{
 		this.Bindings.RefreshBindings();
 	}
 
-	// Token: 0x060075F3 RID: 30195 RVA: 0x002C8444 File Offset: 0x002C6644
+	// Token: 0x06007618 RID: 30232 RVA: 0x002C9A14 File Offset: 0x002C7C14
 	public virtual void Cleanup()
 	{
 		foreach (XUiController xuiController in this.children)
@@ -1178,7 +1178,7 @@ public class XUiController : IXUiElement
 		xuiView.Cleanup();
 	}
 
-	// Token: 0x060075F4 RID: 30196 RVA: 0x002C84DC File Offset: 0x002C66DC
+	// Token: 0x06007619 RID: 30233 RVA: 0x002C9AAC File Offset: 0x002C7CAC
 	public void FindNavigatableChildren(List<XUiView> _views)
 	{
 		foreach (XUiController xuiController in this.children)
@@ -1191,7 +1191,7 @@ public class XUiController : IXUiElement
 		}
 	}
 
-	// Token: 0x060075F5 RID: 30197 RVA: 0x002C8548 File Offset: 0x002C6748
+	// Token: 0x0600761A RID: 30234 RVA: 0x002C9B18 File Offset: 0x002C7D18
 	public bool TryFindFirstNavigableView(out XUiView _foundView)
 	{
 		_foundView = null;
@@ -1218,7 +1218,7 @@ public class XUiController : IXUiElement
 		return false;
 	}
 
-	// Token: 0x060075F6 RID: 30198 RVA: 0x002C85E0 File Offset: 0x002C67E0
+	// Token: 0x0600761B RID: 30235 RVA: 0x002C9BB0 File Offset: 0x002C7DB0
 	public bool SelectCursorElement(bool _withDelay = false, bool _overrideCursorMode = false)
 	{
 		if (this.ViewComponent == null)
@@ -1247,7 +1247,7 @@ public class XUiController : IXUiElement
 		return true;
 	}
 
-	// Token: 0x060075F7 RID: 30199 RVA: 0x002C8638 File Offset: 0x002C6838
+	// Token: 0x0600761C RID: 30236 RVA: 0x002C9C08 File Offset: 0x002C7E08
 	public void SetAllChildrenDirty()
 	{
 		for (int i = 0; i < this.children.Count; i++)
@@ -1262,8 +1262,8 @@ public class XUiController : IXUiElement
 		this.IsDirty = true;
 	}
 
-	// Token: 0x17000DFF RID: 3583
-	// (get) Token: 0x060075F8 RID: 30200 RVA: 0x002C8684 File Offset: 0x002C6884
+	// Token: 0x17000E01 RID: 3585
+	// (get) Token: 0x0600761D RID: 30237 RVA: 0x002C9C54 File Offset: 0x002C7E54
 	public PlayerInputManager.InputStyle CurrentInputStyle
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -1273,7 +1273,7 @@ public class XUiController : IXUiElement
 		}
 	}
 
-	// Token: 0x060075F9 RID: 30201 RVA: 0x002C868C File Offset: 0x002C688C
+	// Token: 0x0600761E RID: 30238 RVA: 0x002C9C5C File Offset: 0x002C7E5C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void registerForInputStyleChanges()
 	{
@@ -1285,7 +1285,7 @@ public class XUiController : IXUiElement
 		PlatformManager.NativePlatform.Input.OnLastInputStyleChanged += this.OnLastInputStyleChanged;
 	}
 
-	// Token: 0x060075FA RID: 30202 RVA: 0x002C86B9 File Offset: 0x002C68B9
+	// Token: 0x0600761F RID: 30239 RVA: 0x002C9C89 File Offset: 0x002C7E89
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnLastInputStyleChanged(PlayerInputManager.InputStyle _style)
 	{
@@ -1293,13 +1293,13 @@ public class XUiController : IXUiElement
 		this.forceInputStyleChange = true;
 	}
 
-	// Token: 0x060075FB RID: 30203 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06007620 RID: 30240 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void inputStyleChanged(PlayerInputManager.InputStyle _oldStyle, PlayerInputManager.InputStyle _newStyle)
 	{
 	}
 
-	// Token: 0x060075FC RID: 30204 RVA: 0x002C86CC File Offset: 0x002C68CC
+	// Token: 0x06007621 RID: 30241 RVA: 0x002C9C9C File Offset: 0x002C7E9C
 	public void ForceInputStyleChange(PlayerInputManager.InputStyle _oldStyle, PlayerInputManager.InputStyle _newStyle)
 	{
 		if (this.registeredForInputStyleChanges)
@@ -1312,8 +1312,8 @@ public class XUiController : IXUiElement
 		}
 	}
 
-	// Token: 0x17000E00 RID: 3584
-	// (get) Token: 0x060075FD RID: 30205 RVA: 0x0012B879 File Offset: 0x00129A79
+	// Token: 0x17000E02 RID: 3586
+	// (get) Token: 0x06007622 RID: 30242 RVA: 0x0012BD11 File Offset: 0x00129F11
 	public XUiController Controller
 	{
 		get
@@ -1322,71 +1322,71 @@ public class XUiController : IXUiElement
 		}
 	}
 
-	// Token: 0x060075FE RID: 30206 RVA: 0x002C8730 File Offset: 0x002C6930
+	// Token: 0x06007623 RID: 30243 RVA: 0x002C9D00 File Offset: 0x002C7F00
 	public string GetXuiHierarchy()
 	{
 		return XUiUtils.GetXuiHierarchy(this);
 	}
 
-	// Token: 0x04005767 RID: 22375
+	// Token: 0x0400577C RID: 22396
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiView viewComponent;
 
-	// Token: 0x04005768 RID: 22376
+	// Token: 0x0400577D RID: 22397
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiController parent;
 
-	// Token: 0x04005769 RID: 22377
+	// Token: 0x0400577E RID: 22398
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public readonly List<XUiController> children = new List<XUiController>();
 
-	// Token: 0x0400576A RID: 22378
+	// Token: 0x0400577F RID: 22399
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiWindowGroup windowGroup;
 
-	// Token: 0x0400576B RID: 22379
+	// Token: 0x04005780 RID: 22400
 	public bool AlwaysUpdate;
 
-	// Token: 0x0400576C RID: 22380
+	// Token: 0x04005781 RID: 22401
 	public bool IsDirty;
 
-	// Token: 0x0400576D RID: 22381
+	// Token: 0x04005782 RID: 22402
 	public object CustomData;
 
-	// Token: 0x0400576E RID: 22382
+	// Token: 0x04005783 RID: 22403
 	public readonly ObservableDictionary<string, object> CustomAttributes = new ObservableDictionary<string, object>();
 
-	// Token: 0x0400576F RID: 22383
+	// Token: 0x04005784 RID: 22404
 	public XUi xui;
 
-	// Token: 0x04005770 RID: 22384
+	// Token: 0x04005785 RID: 22405
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ProfilerMarker pmControllerUpdate = new ProfilerMarker("XC.Update");
 
-	// Token: 0x04005771 RID: 22385
+	// Token: 0x04005786 RID: 22406
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ProfilerMarker pmVcUpdate = new ProfilerMarker("VC");
 
-	// Token: 0x04005772 RID: 22386
+	// Token: 0x04005787 RID: 22407
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ProfilerMarker pmVcNamedUpdate;
 
-	// Token: 0x0400577F RID: 22399
+	// Token: 0x04005794 RID: 22420
 	public readonly BindingsManager Bindings = new BindingsManager();
 
-	// Token: 0x04005780 RID: 22400
+	// Token: 0x04005795 RID: 22421
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool forceInputStyleChange;
 
-	// Token: 0x04005781 RID: 22401
+	// Token: 0x04005796 RID: 22422
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PlayerInputManager.InputStyle lastInputStyle = PlayerInputManager.InputStyle.Count;
 
-	// Token: 0x04005782 RID: 22402
+	// Token: 0x04005797 RID: 22423
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PlayerInputManager.InputStyle curInputStyle;
 
-	// Token: 0x04005783 RID: 22403
+	// Token: 0x04005798 RID: 22424
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool registeredForInputStyleChanges;
 }

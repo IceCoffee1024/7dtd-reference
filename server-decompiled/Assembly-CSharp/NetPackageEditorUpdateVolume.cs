@@ -2,11 +2,11 @@
 using PrefabVolumes;
 using UnityEngine.Scripting;
 
-// Token: 0x020007DC RID: 2012
+// Token: 0x020007DD RID: 2013
 [Preserve]
 public class NetPackageEditorUpdateVolume : NetPackage
 {
-	// Token: 0x06003B7F RID: 15231 RVA: 0x0017FDD3 File Offset: 0x0017DFD3
+	// Token: 0x06003B9E RID: 15262 RVA: 0x0018067F File Offset: 0x0017E87F
 	public NetPackageEditorUpdateVolume Setup(NetPackageEditorUpdateVolume.EChangeType _changeType, int _prefabInstanceId, int _volumeId, PrefabVolumeAbs _volume)
 	{
 		this.changeType = _changeType;
@@ -16,7 +16,7 @@ public class NetPackageEditorUpdateVolume : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003B80 RID: 15232 RVA: 0x0017FDF8 File Offset: 0x0017DFF8
+	// Token: 0x06003B9F RID: 15263 RVA: 0x001806A4 File Offset: 0x0017E8A4
 	public override void read(PooledBinaryReader _br)
 	{
 		this.changeType = (NetPackageEditorUpdateVolume.EChangeType)_br.ReadByte();
@@ -27,7 +27,7 @@ public class NetPackageEditorUpdateVolume : NetPackage
 		this.volume.Read(_br);
 	}
 
-	// Token: 0x06003B81 RID: 15233 RVA: 0x0017FE48 File Offset: 0x0017E048
+	// Token: 0x06003BA0 RID: 15264 RVA: 0x001806F4 File Offset: 0x0017E8F4
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -38,7 +38,7 @@ public class NetPackageEditorUpdateVolume : NetPackage
 		this.volume.Write(_bw);
 	}
 
-	// Token: 0x06003B82 RID: 15234 RVA: 0x0017FEA0 File Offset: 0x0017E0A0
+	// Token: 0x06003BA1 RID: 15265 RVA: 0x0018074C File Offset: 0x0017E94C
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -67,28 +67,28 @@ public class NetPackageEditorUpdateVolume : NetPackage
 		}
 	}
 
-	// Token: 0x04003078 RID: 12408
+	// Token: 0x0400308A RID: 12426
 	[PublicizedFrom(EAccessModifier.Private)]
 	public NetPackageEditorUpdateVolume.EChangeType changeType;
 
-	// Token: 0x04003079 RID: 12409
+	// Token: 0x0400308B RID: 12427
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int prefabInstanceId;
 
-	// Token: 0x0400307A RID: 12410
+	// Token: 0x0400308C RID: 12428
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int volumeId;
 
-	// Token: 0x0400307B RID: 12411
+	// Token: 0x0400308D RID: 12429
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PrefabVolumeAbs volume;
 
-	// Token: 0x020007DD RID: 2013
+	// Token: 0x020007DE RID: 2014
 	public enum EChangeType
 	{
-		// Token: 0x0400307D RID: 12413
+		// Token: 0x0400308F RID: 12431
 		Added,
-		// Token: 0x0400307E RID: 12414
+		// Token: 0x04003090 RID: 12432
 		Changed
 	}
 }

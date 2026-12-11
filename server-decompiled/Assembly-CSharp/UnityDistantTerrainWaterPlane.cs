@@ -3,17 +3,17 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Token: 0x02000BF5 RID: 3061
+// Token: 0x02000BF6 RID: 3062
 public class UnityDistantTerrainWaterPlane
 {
-	// Token: 0x06005B8D RID: 23437 RVA: 0x002376B8 File Offset: 0x002358B8
+	// Token: 0x06005BAD RID: 23469 RVA: 0x002389AC File Offset: 0x00236BAC
 	public UnityDistantTerrainWaterPlane(UnityDistantTerrain.Config _terrainConfig, Material _waterMaterial)
 	{
 		this.terrainConfig = _terrainConfig;
 		this.waterMaterial = _waterMaterial;
 	}
 
-	// Token: 0x06005B8E RID: 23438 RVA: 0x002376D0 File Offset: 0x002358D0
+	// Token: 0x06005BAE RID: 23470 RVA: 0x002389C4 File Offset: 0x00236BC4
 	public void createDynamicWaterPlane_Step1(int _xStart, int _zStart, int _tileSize, int _waterChunks16x16Width, byte[] _waterChunks16x16)
 	{
 		int num = this.terrainConfig.ChunkWorldSize / 16 + 1;
@@ -63,7 +63,7 @@ public class UnityDistantTerrainWaterPlane
 		}
 	}
 
-	// Token: 0x06005B8F RID: 23439 RVA: 0x0023781C File Offset: 0x00235A1C
+	// Token: 0x06005BAF RID: 23471 RVA: 0x00238B10 File Offset: 0x00236D10
 	public GameObject createDynamicWaterPlane_Step2(GameObject _existingWaterPlane, Transform _parent, string _tag = null)
 	{
 		if (_existingWaterPlane == null)
@@ -107,7 +107,7 @@ public class UnityDistantTerrainWaterPlane
 		return _existingWaterPlane;
 	}
 
-	// Token: 0x06005B90 RID: 23440 RVA: 0x00237942 File Offset: 0x00235B42
+	// Token: 0x06005BB0 RID: 23472 RVA: 0x00238C36 File Offset: 0x00236E36
 	public void Cleanup()
 	{
 		this.dynamicWaterPlane = null;
@@ -115,39 +115,39 @@ public class UnityDistantTerrainWaterPlane
 		this.fixedWaterPlaneLoRes = null;
 	}
 
-	// Token: 0x04004775 RID: 18293
+	// Token: 0x04004786 RID: 18310
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cWaterPlaneChunkSize = 16;
 
-	// Token: 0x04004776 RID: 18294
+	// Token: 0x04004787 RID: 18311
 	[PublicizedFrom(EAccessModifier.Private)]
 	public UnityDistantTerrainWaterPlane.FixedMeshData fixedWaterPlaneHiRes;
 
-	// Token: 0x04004777 RID: 18295
+	// Token: 0x04004788 RID: 18312
 	[PublicizedFrom(EAccessModifier.Private)]
 	public UnityDistantTerrainWaterPlane.FixedMeshData fixedWaterPlaneLoRes;
 
-	// Token: 0x04004778 RID: 18296
+	// Token: 0x04004789 RID: 18313
 	[PublicizedFrom(EAccessModifier.Private)]
 	public UnityDistantTerrainWaterPlane.DynamicMeshData dynamicWaterPlane;
 
-	// Token: 0x04004779 RID: 18297
+	// Token: 0x0400478A RID: 18314
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int[] dynamiceWaterPlaneChunkArr;
 
-	// Token: 0x0400477A RID: 18298
+	// Token: 0x0400478B RID: 18315
 	[PublicizedFrom(EAccessModifier.Private)]
 	public UnityDistantTerrain.Config terrainConfig;
 
-	// Token: 0x0400477B RID: 18299
+	// Token: 0x0400478C RID: 18316
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Material waterMaterial;
 
-	// Token: 0x02000BF6 RID: 3062
+	// Token: 0x02000BF7 RID: 3063
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class FixedMeshData
 	{
-		// Token: 0x06005B91 RID: 23441 RVA: 0x0023795C File Offset: 0x00235B5C
+		// Token: 0x06005BB1 RID: 23473 RVA: 0x00238C50 File Offset: 0x00236E50
 		public FixedMeshData(int _vertCount, int _triCount)
 		{
 			this.count = _vertCount;
@@ -158,30 +158,30 @@ public class UnityDistantTerrainWaterPlane
 			this.triangles = new int[_triCount];
 		}
 
-		// Token: 0x0400477C RID: 18300
+		// Token: 0x0400478D RID: 18317
 		public int count;
 
-		// Token: 0x0400477D RID: 18301
+		// Token: 0x0400478E RID: 18318
 		public Vector3[] vertices;
 
-		// Token: 0x0400477E RID: 18302
+		// Token: 0x0400478F RID: 18319
 		public Vector3[] normals;
 
-		// Token: 0x0400477F RID: 18303
+		// Token: 0x04004790 RID: 18320
 		public Vector4[] tangents;
 
-		// Token: 0x04004780 RID: 18304
+		// Token: 0x04004791 RID: 18321
 		public Vector2[] uvs;
 
-		// Token: 0x04004781 RID: 18305
+		// Token: 0x04004792 RID: 18322
 		public int[] triangles;
 	}
 
-	// Token: 0x02000BF7 RID: 3063
+	// Token: 0x02000BF8 RID: 3064
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class DynamicMeshData
 	{
-		// Token: 0x06005B92 RID: 23442 RVA: 0x002379C8 File Offset: 0x00235BC8
+		// Token: 0x06005BB2 RID: 23474 RVA: 0x00238CBC File Offset: 0x00236EBC
 		public DynamicMeshData(int _triCapacity)
 		{
 			this.vertices = new List<Vector3>(_triCapacity / 2);
@@ -191,7 +191,7 @@ public class UnityDistantTerrainWaterPlane
 			this.triangles = new List<int>(_triCapacity);
 		}
 
-		// Token: 0x06005B93 RID: 23443 RVA: 0x00237A1F File Offset: 0x00235C1F
+		// Token: 0x06005BB3 RID: 23475 RVA: 0x00238D13 File Offset: 0x00236F13
 		public void Clear()
 		{
 			this.vertices.Clear();
@@ -201,7 +201,7 @@ public class UnityDistantTerrainWaterPlane
 			this.triangles.Clear();
 		}
 
-		// Token: 0x06005B94 RID: 23444 RVA: 0x00237A58 File Offset: 0x00235C58
+		// Token: 0x06005BB4 RID: 23476 RVA: 0x00238D4C File Offset: 0x00236F4C
 		public void AddQuad(int _x, int _y, int _z, int _width, int _height, int _scale, int _totalCountP1)
 		{
 			int num = this.vertices.Count;
@@ -236,22 +236,22 @@ public class UnityDistantTerrainWaterPlane
 			this.triangles.Add(2 + num);
 		}
 
-		// Token: 0x04004782 RID: 18306
+		// Token: 0x04004793 RID: 18323
 		public List<Vector3> vertices;
 
-		// Token: 0x04004783 RID: 18307
+		// Token: 0x04004794 RID: 18324
 		public List<Vector3> normals;
 
-		// Token: 0x04004784 RID: 18308
+		// Token: 0x04004795 RID: 18325
 		public List<Vector4> tangents;
 
-		// Token: 0x04004785 RID: 18309
+		// Token: 0x04004796 RID: 18326
 		public List<Vector2> uvs;
 
-		// Token: 0x04004786 RID: 18310
+		// Token: 0x04004797 RID: 18327
 		public List<int> triangles;
 
-		// Token: 0x04004787 RID: 18311
+		// Token: 0x04004798 RID: 18328
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static Vector4 defaultWaterPlaneTangent = new Vector4(1f, 0f, 0f, 1f);
 	}

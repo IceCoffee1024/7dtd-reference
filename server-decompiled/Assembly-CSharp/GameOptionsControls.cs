@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using InControl;
 using Platform;
 
-// Token: 0x020011FD RID: 4605
+// Token: 0x02001202 RID: 4610
 public static class GameOptionsControls
 {
-	// Token: 0x170011BE RID: 4542
-	// (get) Token: 0x060092FE RID: 37630 RVA: 0x0037732D File Offset: 0x0037552D
+	// Token: 0x170011C2 RID: 4546
+	// (get) Token: 0x06009333 RID: 37683 RVA: 0x003793D5 File Offset: 0x003775D5
 	public static IEnumerable<ValueTuple<PlayerActionsBase, string>> ActionSetPrefs
 	{
 		get
@@ -22,7 +22,7 @@ public static class GameOptionsControls
 		}
 	}
 
-	// Token: 0x060092FF RID: 37631 RVA: 0x00377338 File Offset: 0x00375538
+	// Token: 0x06009334 RID: 37684 RVA: 0x003793E0 File Offset: 0x003775E0
 	public static void Save()
 	{
 		foreach (ValueTuple<PlayerActionsBase, string> valueTuple in GameOptionsControls.ActionSetPrefs)
@@ -41,7 +41,7 @@ public static class GameOptionsControls
 		GameOptionsControls.ApplyAllowControllerOption();
 	}
 
-	// Token: 0x06009300 RID: 37632 RVA: 0x003773C4 File Offset: 0x003755C4
+	// Token: 0x06009335 RID: 37685 RVA: 0x0037946C File Offset: 0x0037766C
 	public static void Load()
 	{
 		bool flag = SdPlayerPrefs.HasKey("ActionSetsSaved");
@@ -75,7 +75,7 @@ public static class GameOptionsControls
 		GameOptionsControls.RestoreNonBindableControllerActionsToDefaults();
 	}
 
-	// Token: 0x06009301 RID: 37633 RVA: 0x003774B8 File Offset: 0x003756B8
+	// Token: 0x06009336 RID: 37686 RVA: 0x00379560 File Offset: 0x00377760
 	public static string Export()
 	{
 		string[] array = new string[PlatformManager.NativePlatform.Input.ActionSets.Count];
@@ -86,7 +86,7 @@ public static class GameOptionsControls
 		return string.Join(";", array);
 	}
 
-	// Token: 0x06009302 RID: 37634 RVA: 0x00377515 File Offset: 0x00375715
+	// Token: 0x06009337 RID: 37687 RVA: 0x003795BD File Offset: 0x003777BD
 	public static void Import(string importString)
 	{
 		PlatformManager.NativePlatform.Input.LoadActionSetsFromStrings(importString.Split(';', StringSplitOptions.None));
@@ -94,7 +94,7 @@ public static class GameOptionsControls
 		GameOptionsControls.RestoreNonBindableControllerActionsToDefaults();
 	}
 
-	// Token: 0x06009303 RID: 37635 RVA: 0x0037753C File Offset: 0x0037573C
+	// Token: 0x06009338 RID: 37688 RVA: 0x003795E4 File Offset: 0x003777E4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ApplyAllowControllerOption()
 	{
@@ -105,7 +105,7 @@ public static class GameOptionsControls
 		}
 	}
 
-	// Token: 0x06009304 RID: 37636 RVA: 0x00377598 File Offset: 0x00375798
+	// Token: 0x06009339 RID: 37689 RVA: 0x00379640 File Offset: 0x00377840
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void RestoreNonBindableControllerActionsToDefaults()
 	{
@@ -113,12 +113,12 @@ public static class GameOptionsControls
 		PlatformManager.NativePlatform.Input.GetActionSetForName("permanent").ResetControllerBindings();
 	}
 
-	// Token: 0x04006C7A RID: 27770
+	// Token: 0x04006C98 RID: 27800
 	public const string cActionSetSavePrefix = "ActionSet_";
 
-	// Token: 0x04006C7B RID: 27771
+	// Token: 0x04006C99 RID: 27801
 	public const string ActionSetSaveModeFlagPref = "ActionSetsSaved";
 
-	// Token: 0x04006C7C RID: 27772
+	// Token: 0x04006C9A RID: 27802
 	public const string LegacyControlsPref = "Controls";
 }

@@ -2,16 +2,16 @@
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-// Token: 0x020014D9 RID: 5337
+// Token: 0x020014DE RID: 5342
 public static class SpanUtils
 {
-	// Token: 0x0600A6DC RID: 42716 RVA: 0x003E1EA9 File Offset: 0x003E00A9
+	// Token: 0x0600A715 RID: 42773 RVA: 0x003E4625 File Offset: 0x003E2825
 	public static int GetHashCode<[IsUnmanaged] T>(ReadOnlySpan<T> span) where T : struct, ValueType
 	{
 		return SpanUtils.GetHashCodeInternal(MemoryMarshal.Cast<T, byte>(span));
 	}
 
-	// Token: 0x0600A6DD RID: 42717 RVA: 0x003E1EB8 File Offset: 0x003E00B8
+	// Token: 0x0600A716 RID: 42774 RVA: 0x003E4634 File Offset: 0x003E2834
 	[PublicizedFrom(EAccessModifier.Private)]
 	public unsafe static int GetHashCodeInternal(ReadOnlySpan<byte> span)
 	{
@@ -48,7 +48,7 @@ public static class SpanUtils
 		return num2 * 9176 + num5;
 	}
 
-	// Token: 0x0600A6DE RID: 42718 RVA: 0x003E1FB4 File Offset: 0x003E01B4
+	// Token: 0x0600A717 RID: 42775 RVA: 0x003E4730 File Offset: 0x003E2930
 	[PublicizedFrom(EAccessModifier.Private)]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static int ConcatAccLength(int length, ref int totalLength)
@@ -57,7 +57,7 @@ public static class SpanUtils
 		return length;
 	}
 
-	// Token: 0x0600A6DF RID: 42719 RVA: 0x003E1FC0 File Offset: 0x003E01C0
+	// Token: 0x0600A718 RID: 42776 RVA: 0x003E473C File Offset: 0x003E293C
 	[PublicizedFrom(EAccessModifier.Private)]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static void ConcatCopyThenSlice(ref Span<char> dest, [TupleElementNames(new string[] { "ptr", "len" })] ValueTuple<IntPtr, int> src)
@@ -69,7 +69,7 @@ public static class SpanUtils
 		dest = span.Slice(item, span.Length - item);
 	}
 
-	// Token: 0x0600A6E0 RID: 42720 RVA: 0x003E2018 File Offset: 0x003E0218
+	// Token: 0x0600A719 RID: 42777 RVA: 0x003E4794 File Offset: 0x003E2994
 	public unsafe static string Concat(StringSpan s0, StringSpan s1)
 	{
 		fixed (char* pinnableReference = s0.AsSpan().GetPinnableReference())
@@ -89,7 +89,7 @@ public static class SpanUtils
 		}
 	}
 
-	// Token: 0x0600A6E1 RID: 42721 RVA: 0x003E20B4 File Offset: 0x003E02B4
+	// Token: 0x0600A71A RID: 42778 RVA: 0x003E4830 File Offset: 0x003E2A30
 	public unsafe static string Concat(StringSpan s0, StringSpan s1, StringSpan s2)
 	{
 		fixed (char* pinnableReference = s0.AsSpan().GetPinnableReference())
@@ -114,7 +114,7 @@ public static class SpanUtils
 		}
 	}
 
-	// Token: 0x0600A6E2 RID: 42722 RVA: 0x003E2180 File Offset: 0x003E0380
+	// Token: 0x0600A71B RID: 42779 RVA: 0x003E48FC File Offset: 0x003E2AFC
 	public unsafe static string Concat(StringSpan s0, StringSpan s1, StringSpan s2, StringSpan s3)
 	{
 		fixed (char* pinnableReference = s0.AsSpan().GetPinnableReference())
@@ -148,7 +148,7 @@ public static class SpanUtils
 		}
 	}
 
-	// Token: 0x0600A6E3 RID: 42723 RVA: 0x003E227C File Offset: 0x003E047C
+	// Token: 0x0600A71C RID: 42780 RVA: 0x003E49F8 File Offset: 0x003E2BF8
 	public unsafe static string Concat(StringSpan s0, StringSpan s1, StringSpan s2, StringSpan s3, StringSpan s4)
 	{
 		fixed (char* pinnableReference = s0.AsSpan().GetPinnableReference())

@@ -2,20 +2,20 @@
 
 namespace DynamicMusic
 {
-	// Token: 0x02001AAC RID: 6828
+	// Token: 0x02001ABE RID: 6846
 	public class LayerParams
 	{
-		// Token: 0x0600CE99 RID: 52889 RVA: 0x004B0C3A File Offset: 0x004AEE3A
+		// Token: 0x0600CF09 RID: 53001 RVA: 0x004B3F72 File Offset: 0x004B2172
 		public LayerParams(float _volume, float _mix)
 		{
 			this.Volume = _volume;
 			this.Mix = _mix;
 		}
 
-		// Token: 0x04009CD2 RID: 40146
+		// Token: 0x04009D3D RID: 40253
 		public float Volume;
 
-		// Token: 0x04009CD3 RID: 40147
+		// Token: 0x04009D3E RID: 40254
 		public float Mix;
 	}
 }

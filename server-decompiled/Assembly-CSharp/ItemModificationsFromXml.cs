@@ -6,10 +6,10 @@ using System.Xml.Linq;
 using UnityEngine;
 using XMLData.Item;
 
-// Token: 0x020006C4 RID: 1732
+// Token: 0x020006C3 RID: 1731
 public class ItemModificationsFromXml
 {
-	// Token: 0x0600361A RID: 13850 RVA: 0x00163B2F File Offset: 0x00161D2F
+	// Token: 0x06003631 RID: 13873 RVA: 0x00164107 File Offset: 0x00162307
 	public static IEnumerator Load(XmlFile xmlFile)
 	{
 		XElement root = xmlFile.XmlDoc.Root;
@@ -21,7 +21,7 @@ public class ItemModificationsFromXml
 		yield break;
 	}
 
-	// Token: 0x0600361B RID: 13851 RVA: 0x00163B40 File Offset: 0x00161D40
+	// Token: 0x06003632 RID: 13874 RVA: 0x00164118 File Offset: 0x00162318
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseNode(XElement root)
 	{
@@ -31,7 +31,7 @@ public class ItemModificationsFromXml
 		}
 	}
 
-	// Token: 0x0600361C RID: 13852 RVA: 0x00163B94 File Offset: 0x00161D94
+	// Token: 0x06003633 RID: 13875 RVA: 0x0016416C File Offset: 0x0016236C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseModifier(XElement _element)
 	{
@@ -56,7 +56,7 @@ public class ItemModificationsFromXml
 		ItemModificationsFromXml.parseItem(_element, itemClassModifier);
 	}
 
-	// Token: 0x0600361D RID: 13853 RVA: 0x00163C78 File Offset: 0x00161E78
+	// Token: 0x06003634 RID: 13876 RVA: 0x00164250 File Offset: 0x00162450
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void parseItem(XElement elementItem, ItemClassModifier item)
 	{

@@ -3,11 +3,11 @@ using System.Runtime.CompilerServices;
 using PI.NGSS;
 using UnityEngine;
 
-// Token: 0x0200139F RID: 5023
+// Token: 0x020013A4 RID: 5028
 public class SkyManager : MonoBehaviour
 {
-	// Token: 0x170012E3 RID: 4835
-	// (get) Token: 0x06009D9A RID: 40346 RVA: 0x003B8D5A File Offset: 0x003B6F5A
+	// Token: 0x170012E9 RID: 4841
+	// (get) Token: 0x06009DD3 RID: 40403 RVA: 0x003BB2B6 File Offset: 0x003B94B6
 	public static Transform SunLightT
 	{
 		get
@@ -16,13 +16,13 @@ public class SkyManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009D9B RID: 40347 RVA: 0x003B8D61 File Offset: 0x003B6F61
+	// Token: 0x06009DD4 RID: 40404 RVA: 0x003BB2BD File Offset: 0x003B94BD
 	public static bool IsBloodMoonVisible()
 	{
 		return GameUtils.IsBloodMoonTime(new ValueTuple<int, int>(SkyManager.duskTime - 4, SkyManager.dawnTime + 2), (int)SkyManager.TimeOfDay(), SkyManager.bloodmoonDay, (int)SkyManager.dayCount);
 	}
 
-	// Token: 0x06009D9C RID: 40348 RVA: 0x003B8D8C File Offset: 0x003B6F8C
+	// Token: 0x06009DD5 RID: 40405 RVA: 0x003BB2E8 File Offset: 0x003B94E8
 	public static float BloodMoonVisiblePercent()
 	{
 		int num = (int)SkyManager.dayCount;
@@ -44,7 +44,7 @@ public class SkyManager : MonoBehaviour
 		return 0f;
 	}
 
-	// Token: 0x06009D9D RID: 40349 RVA: 0x003B8E01 File Offset: 0x003B7001
+	// Token: 0x06009DD6 RID: 40406 RVA: 0x003BB35D File Offset: 0x003B955D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Awake()
 	{
@@ -52,7 +52,7 @@ public class SkyManager : MonoBehaviour
 		GameStats.OnChangedDelegates += this.OnGameStatsChanged;
 	}
 
-	// Token: 0x06009D9E RID: 40350 RVA: 0x003B8E25 File Offset: 0x003B7025
+	// Token: 0x06009DD7 RID: 40407 RVA: 0x003BB381 File Offset: 0x003B9581
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDestroy()
 	{
@@ -60,7 +60,7 @@ public class SkyManager : MonoBehaviour
 		GameStats.OnChangedDelegates -= this.OnGameStatsChanged;
 	}
 
-	// Token: 0x06009D9F RID: 40351 RVA: 0x003B8E4C File Offset: 0x003B704C
+	// Token: 0x06009DD8 RID: 40408 RVA: 0x003BB3A8 File Offset: 0x003B95A8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnShadowDistanceChanged(int optionsShadowDistance)
 	{
@@ -82,7 +82,7 @@ public class SkyManager : MonoBehaviour
 		SkyManager.moonLight.shadowCustomResolution = num;
 	}
 
-	// Token: 0x06009DA0 RID: 40352 RVA: 0x003B8EA5 File Offset: 0x003B70A5
+	// Token: 0x06009DD9 RID: 40409 RVA: 0x003BB401 File Offset: 0x003B9601
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnGameStatsChanged(EnumGameStats _gameState, object _newValue)
 	{
@@ -102,14 +102,14 @@ public class SkyManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009DA1 RID: 40353 RVA: 0x003B8EDF File Offset: 0x003B70DF
+	// Token: 0x06009DDA RID: 40410 RVA: 0x003BB43B File Offset: 0x003B963B
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Start()
 	{
 		SkyManager.Reset();
 	}
 
-	// Token: 0x06009DA2 RID: 40354 RVA: 0x003B8EE6 File Offset: 0x003B70E6
+	// Token: 0x06009DDB RID: 40411 RVA: 0x003BB442 File Offset: 0x003B9642
 	public static void Loaded(GameObject _obj)
 	{
 		_obj.SetActive(true);
@@ -118,7 +118,7 @@ public class SkyManager : MonoBehaviour
 		SkyManager.Reset();
 	}
 
-	// Token: 0x06009DA3 RID: 40355 RVA: 0x003B8F14 File Offset: 0x003B7114
+	// Token: 0x06009DDC RID: 40412 RVA: 0x003BB470 File Offset: 0x003B9670
 	public static void Cleanup()
 	{
 		if (SkyManager.skyManager != null)
@@ -127,7 +127,7 @@ public class SkyManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009DA4 RID: 40356 RVA: 0x003B8F34 File Offset: 0x003B7134
+	// Token: 0x06009DDD RID: 40413 RVA: 0x003BB490 File Offset: 0x003B9690
 	public static void SetSkyEnabled(bool _enabled)
 	{
 		if (_enabled)
@@ -144,58 +144,58 @@ public class SkyManager : MonoBehaviour
 		SkyManager.cloudsSphere.gameObject.SetActive(_enabled);
 	}
 
-	// Token: 0x06009DA5 RID: 40357 RVA: 0x003B8FBB File Offset: 0x003B71BB
+	// Token: 0x06009DDE RID: 40414 RVA: 0x003BB517 File Offset: 0x003B9717
 	public static Color GetSkyColor()
 	{
 		return SkyManager.SkyColor;
 	}
 
-	// Token: 0x06009DA6 RID: 40358 RVA: 0x003B8FC2 File Offset: 0x003B71C2
+	// Token: 0x06009DDF RID: 40415 RVA: 0x003BB51E File Offset: 0x003B971E
 	public static void SetSkyColor(Color c)
 	{
 		SkyManager.SkyColor = c;
 	}
 
-	// Token: 0x06009DA7 RID: 40359 RVA: 0x003B8FCA File Offset: 0x003B71CA
+	// Token: 0x06009DE0 RID: 40416 RVA: 0x003BB526 File Offset: 0x003B9726
 	public static void SetGameTime(ulong _time)
 	{
 		SkyManager.dayCount = _time / 24000f + 1f;
 		SkyManager.timeOfDay = _time;
 	}
 
-	// Token: 0x06009DA8 RID: 40360 RVA: 0x003B8FE6 File Offset: 0x003B71E6
+	// Token: 0x06009DE1 RID: 40417 RVA: 0x003BB542 File Offset: 0x003B9742
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static float TimeOfDay()
 	{
 		return SkyManager.timeOfDay % 24000UL / 1000f;
 	}
 
-	// Token: 0x06009DA9 RID: 40361 RVA: 0x003B8FFC File Offset: 0x003B71FC
+	// Token: 0x06009DE2 RID: 40418 RVA: 0x003BB558 File Offset: 0x003B9758
 	public static float GetTimeOfDayAsMinutes()
 	{
 		return SkyManager.TimeOfDay() / 24f * (float)GamePrefs.GetInt(EnumGamePrefs.DayNightLength);
 	}
 
-	// Token: 0x06009DAA RID: 40362 RVA: 0x003B9012 File Offset: 0x003B7212
+	// Token: 0x06009DE3 RID: 40419 RVA: 0x003BB56E File Offset: 0x003B976E
 	public static void SetCloudTextures(Texture _mainTex, Texture _blendTex)
 	{
 		SkyManager.cloudMainTex = _mainTex;
 		SkyManager.cloudBlendTex = _blendTex;
 	}
 
-	// Token: 0x06009DAB RID: 40363 RVA: 0x003B9020 File Offset: 0x003B7220
+	// Token: 0x06009DE4 RID: 40420 RVA: 0x003BB57C File Offset: 0x003B977C
 	public static void SetCloudTransition(float t)
 	{
 		SkyManager.cloudTransition = t;
 	}
 
-	// Token: 0x06009DAC RID: 40364 RVA: 0x003B9028 File Offset: 0x003B7228
+	// Token: 0x06009DE5 RID: 40421 RVA: 0x003BB584 File Offset: 0x003B9784
 	public static Color GetFogColor()
 	{
 		return SkyManager.fogColor;
 	}
 
-	// Token: 0x06009DAD RID: 40365 RVA: 0x003B902F File Offset: 0x003B722F
+	// Token: 0x06009DE6 RID: 40422 RVA: 0x003BB58B File Offset: 0x003B978B
 	public static void SetFogColor(Color c)
 	{
 		if (SkyManager.fogDebugColor.a > 0f)
@@ -205,13 +205,13 @@ public class SkyManager : MonoBehaviour
 		SkyManager.fogColor = c;
 	}
 
-	// Token: 0x06009DAE RID: 40366 RVA: 0x003B904F File Offset: 0x003B724F
+	// Token: 0x06009DE7 RID: 40423 RVA: 0x003BB5AB File Offset: 0x003B97AB
 	public static float GetFogDensity()
 	{
 		return SkyManager.fogDensity;
 	}
 
-	// Token: 0x06009DAF RID: 40367 RVA: 0x003B9058 File Offset: 0x003B7258
+	// Token: 0x06009DE8 RID: 40424 RVA: 0x003BB5B4 File Offset: 0x003B97B4
 	public static void SetFogDensity(float density)
 	{
 		if (SkyManager.fogDebugDensity >= 0f)
@@ -227,19 +227,19 @@ public class SkyManager : MonoBehaviour
 		SkyManager.fogLightScale = 1f - num * 1.7f;
 	}
 
-	// Token: 0x06009DB0 RID: 40368 RVA: 0x003B90A6 File Offset: 0x003B72A6
+	// Token: 0x06009DE9 RID: 40425 RVA: 0x003BB602 File Offset: 0x003B9802
 	public static float GetFogStart()
 	{
 		return SkyManager.fogStart;
 	}
 
-	// Token: 0x06009DB1 RID: 40369 RVA: 0x003B90AD File Offset: 0x003B72AD
+	// Token: 0x06009DEA RID: 40426 RVA: 0x003BB609 File Offset: 0x003B9809
 	public static float GetFogEnd()
 	{
 		return SkyManager.fogEnd;
 	}
 
-	// Token: 0x06009DB2 RID: 40370 RVA: 0x003B90B4 File Offset: 0x003B72B4
+	// Token: 0x06009DEB RID: 40427 RVA: 0x003BB610 File Offset: 0x003B9810
 	public static void SetFogFade(float start, float end)
 	{
 		float num = 1f;
@@ -263,7 +263,7 @@ public class SkyManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009DB3 RID: 40371 RVA: 0x003B9149 File Offset: 0x003B7349
+	// Token: 0x06009DEC RID: 40428 RVA: 0x003BB6A5 File Offset: 0x003B98A5
 	public static void SetFogDebug(float density = -1f, float start = -3.4028235E+38f, float end = -3.4028235E+38f)
 	{
 		SkyManager.fogDebugDensity = density;
@@ -272,20 +272,20 @@ public class SkyManager : MonoBehaviour
 		SkyManager.SetFogDensity(0f);
 	}
 
-	// Token: 0x06009DB4 RID: 40372 RVA: 0x003B9167 File Offset: 0x003B7367
+	// Token: 0x06009DED RID: 40429 RVA: 0x003BB6C3 File Offset: 0x003B98C3
 	public static void SetFogDebugColor(Color color = default(Color))
 	{
 		SkyManager.fogDebugColor = color;
 		SkyManager.SetFogColor(Color.gray);
 	}
 
-	// Token: 0x06009DB5 RID: 40373 RVA: 0x003B9179 File Offset: 0x003B7379
+	// Token: 0x06009DEE RID: 40430 RVA: 0x003BB6D5 File Offset: 0x003B98D5
 	public static void Reset()
 	{
 		SkyManager.bNeedsReset = true;
 	}
 
-	// Token: 0x06009DB6 RID: 40374 RVA: 0x003B9184 File Offset: 0x003B7384
+	// Token: 0x06009DEF RID: 40431 RVA: 0x003BB6E0 File Offset: 0x003B98E0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ClearStatics()
 	{
@@ -309,7 +309,7 @@ public class SkyManager : MonoBehaviour
 		SkyManager.atmosphereMtrl = null;
 	}
 
-	// Token: 0x06009DB7 RID: 40375 RVA: 0x003B920C File Offset: 0x003B740C
+	// Token: 0x06009DF0 RID: 40432 RVA: 0x003BB768 File Offset: 0x003B9968
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Init()
 	{
@@ -375,7 +375,7 @@ public class SkyManager : MonoBehaviour
 		SkyManager.dawnTime = valueTuple.Item2;
 	}
 
-	// Token: 0x06009DB8 RID: 40376 RVA: 0x003B9440 File Offset: 0x003B7640
+	// Token: 0x06009DF1 RID: 40433 RVA: 0x003BB99C File Offset: 0x003B9B9C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void GetMaterialAndTransform(string objectName, ref Transform trans, ref Material mtrl)
 	{
@@ -391,14 +391,14 @@ public class SkyManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009DB9 RID: 40377 RVA: 0x003B9484 File Offset: 0x003B7684
+	// Token: 0x06009DF2 RID: 40434 RVA: 0x003BB9E0 File Offset: 0x003B9BE0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void GetMainCamera()
 	{
 		SkyManager.mainCamera = Camera.main;
 	}
 
-	// Token: 0x06009DBA RID: 40378 RVA: 0x003B9490 File Offset: 0x003B7690
+	// Token: 0x06009DF3 RID: 40435 RVA: 0x003BB9EC File Offset: 0x003B9BEC
 	public static bool IsDark()
 	{
 		if (SkyManager.isAllTimeNight)
@@ -413,31 +413,31 @@ public class SkyManager : MonoBehaviour
 		return num < (float)SkyManager.dawnTime || num > (float)SkyManager.duskTime;
 	}
 
-	// Token: 0x06009DBB RID: 40379 RVA: 0x003B94C9 File Offset: 0x003B76C9
+	// Token: 0x06009DF4 RID: 40436 RVA: 0x003BBA25 File Offset: 0x003B9C25
 	public static float GetDawnTime()
 	{
 		return (float)SkyManager.dawnTime;
 	}
 
-	// Token: 0x06009DBC RID: 40380 RVA: 0x003B94D1 File Offset: 0x003B76D1
+	// Token: 0x06009DF5 RID: 40437 RVA: 0x003BBA2D File Offset: 0x003B9C2D
 	public static float GetDawnTimeAsMinutes()
 	{
 		return (float)SkyManager.dawnTime / 24f * (float)GamePrefs.GetInt(EnumGamePrefs.DayNightLength);
 	}
 
-	// Token: 0x06009DBD RID: 40381 RVA: 0x003B94E8 File Offset: 0x003B76E8
+	// Token: 0x06009DF6 RID: 40438 RVA: 0x003BBA44 File Offset: 0x003B9C44
 	public static float GetDuskTime()
 	{
 		return (float)SkyManager.duskTime;
 	}
 
-	// Token: 0x06009DBE RID: 40382 RVA: 0x003B94F0 File Offset: 0x003B76F0
+	// Token: 0x06009DF7 RID: 40439 RVA: 0x003BBA4C File Offset: 0x003B9C4C
 	public static float GetDuskTimeAsMinutes()
 	{
 		return (float)SkyManager.duskTime / 24f * (float)GamePrefs.GetInt(EnumGamePrefs.DayNightLength);
 	}
 
-	// Token: 0x06009DBF RID: 40383 RVA: 0x003B9508 File Offset: 0x003B7708
+	// Token: 0x06009DF8 RID: 40440 RVA: 0x003BBA64 File Offset: 0x003B9C64
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float CalcDayPercent()
 	{
@@ -467,7 +467,7 @@ public class SkyManager : MonoBehaviour
 		return num;
 	}
 
-	// Token: 0x06009DC0 RID: 40384 RVA: 0x003B95B8 File Offset: 0x003B77B8
+	// Token: 0x06009DF9 RID: 40441 RVA: 0x003BBB14 File Offset: 0x003B9D14
 	public static void TriggerLightning(Vector3 _position)
 	{
 		if (!SkyManager.triggerLightning)
@@ -487,7 +487,7 @@ public class SkyManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009DC1 RID: 40385 RVA: 0x003B9658 File Offset: 0x003B7858
+	// Token: 0x06009DFA RID: 40442 RVA: 0x003BBBB4 File Offset: 0x003B9DB4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateSunMoonAngles()
 	{
@@ -631,7 +631,7 @@ public class SkyManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009DC2 RID: 40386 RVA: 0x003B9B20 File Offset: 0x003B7D20
+	// Token: 0x06009DFB RID: 40443 RVA: 0x003BC07C File Offset: 0x003BA27C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateSunShaftSettings()
 	{
@@ -652,19 +652,19 @@ public class SkyManager : MonoBehaviour
 		SkyManager.sunShaftSettings.sunPosition = vector * -100000f;
 	}
 
-	// Token: 0x06009DC3 RID: 40387 RVA: 0x003B9BF7 File Offset: 0x003B7DF7
+	// Token: 0x06009DFC RID: 40444 RVA: 0x003BC153 File Offset: 0x003BA353
 	public static SunShaftsEffect.SunSettings GetSunShaftSettings()
 	{
 		return SkyManager.sunShaftSettings;
 	}
 
-	// Token: 0x06009DC4 RID: 40388 RVA: 0x003B9BFE File Offset: 0x003B7DFE
+	// Token: 0x06009DFD RID: 40445 RVA: 0x003BC15A File Offset: 0x003BA35A
 	public static float GetLuma(Color color)
 	{
 		return 0.2126f * color.r + 0.7152f * color.g + 0.0722f * color.b;
 	}
 
-	// Token: 0x06009DC5 RID: 40389 RVA: 0x003B9C26 File Offset: 0x003B7E26
+	// Token: 0x06009DFE RID: 40446 RVA: 0x003BC182 File Offset: 0x003BA382
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool VerifyCamera()
 	{
@@ -683,14 +683,14 @@ public class SkyManager : MonoBehaviour
 		return true;
 	}
 
-	// Token: 0x06009DC6 RID: 40390 RVA: 0x003B9C54 File Offset: 0x003B7E54
+	// Token: 0x06009DFF RID: 40447 RVA: 0x003BC1B0 File Offset: 0x003BA3B0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool VerifyValidMaterials()
 	{
 		return !(SkyManager.atmosphereMtrl == null) && !(SkyManager.cloudsSphere == null) && !(SkyManager.atmosphereSphere == null) && !(SkyManager.moonLight == null) && !(SkyManager.sunLight == null) && !(SkyManager.moonSpriteT == null) && !(SkyManager.moonSpriteMat == null);
 	}
 
-	// Token: 0x06009DC7 RID: 40391 RVA: 0x003B9CCB File Offset: 0x003B7ECB
+	// Token: 0x06009E00 RID: 40448 RVA: 0x003BC227 File Offset: 0x003BA427
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ResetIfNeeded()
 	{
@@ -702,7 +702,7 @@ public class SkyManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009DC8 RID: 40392 RVA: 0x003B9CE8 File Offset: 0x003B7EE8
+	// Token: 0x06009E01 RID: 40449 RVA: 0x003BC244 File Offset: 0x003BA444
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateFogShader()
 	{
@@ -712,7 +712,7 @@ public class SkyManager : MonoBehaviour
 		this.fogParams.w = Mathf.Pow(SkyManager.GetFogDensity(), 2f);
 	}
 
-	// Token: 0x06009DC9 RID: 40393 RVA: 0x003B9D40 File Offset: 0x003B7F40
+	// Token: 0x06009E02 RID: 40450 RVA: 0x003BC29C File Offset: 0x003BA49C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateShaderGlobals()
 	{
@@ -729,7 +729,7 @@ public class SkyManager : MonoBehaviour
 		Shader.SetGlobalFloat("_DayPercent", SkyManager.dayPercent);
 	}
 
-	// Token: 0x06009DCA RID: 40394 RVA: 0x003B9DF8 File Offset: 0x003B7FF8
+	// Token: 0x06009E03 RID: 40451 RVA: 0x003BC354 File Offset: 0x003BA554
 	public void Update()
 	{
 		if (SkyManager.parent == null)
@@ -882,25 +882,25 @@ public class SkyManager : MonoBehaviour
 		SkyManager.WasBloodMoon = flag;
 	}
 
-	// Token: 0x06009DCB RID: 40395 RVA: 0x003BA499 File Offset: 0x003B8699
+	// Token: 0x06009E04 RID: 40452 RVA: 0x003BC9F5 File Offset: 0x003BABF5
 	public static float GetSunAngle()
 	{
 		return SkyManager.sunDirV.y;
 	}
 
-	// Token: 0x06009DCC RID: 40396 RVA: 0x003BA4A5 File Offset: 0x003B86A5
+	// Token: 0x06009E05 RID: 40453 RVA: 0x003BCA01 File Offset: 0x003BAC01
 	public static Vector3 GetSunDirection()
 	{
 		return SkyManager.sunDirV;
 	}
 
-	// Token: 0x06009DCD RID: 40397 RVA: 0x003BA4AC File Offset: 0x003B86AC
+	// Token: 0x06009E06 RID: 40454 RVA: 0x003BCA08 File Offset: 0x003BAC08
 	public static float GetSunPercent()
 	{
 		return -SkyManager.sunDirV.y;
 	}
 
-	// Token: 0x06009DCE RID: 40398 RVA: 0x003BA4B9 File Offset: 0x003B86B9
+	// Token: 0x06009E07 RID: 40455 RVA: 0x003BCA15 File Offset: 0x003BAC15
 	public static Vector3 GetSunLightDirection()
 	{
 		if (!(SkyManager.sunLight == null))
@@ -910,13 +910,13 @@ public class SkyManager : MonoBehaviour
 		return Vector3.down;
 	}
 
-	// Token: 0x06009DCF RID: 40399 RVA: 0x003BA4D8 File Offset: 0x003B86D8
+	// Token: 0x06009E08 RID: 40456 RVA: 0x003BCA34 File Offset: 0x003BAC34
 	public static float GetSunIntensity()
 	{
 		return SkyManager.sunIntensity;
 	}
 
-	// Token: 0x06009DD0 RID: 40400 RVA: 0x003BA4DF File Offset: 0x003B86DF
+	// Token: 0x06009E09 RID: 40457 RVA: 0x003BCA3B File Offset: 0x003BAC3B
 	public static Color GetSunLightColor()
 	{
 		if (SkyManager.sunLight)
@@ -926,7 +926,7 @@ public class SkyManager : MonoBehaviour
 		return Color.black;
 	}
 
-	// Token: 0x06009DD1 RID: 40401 RVA: 0x003BA4FD File Offset: 0x003B86FD
+	// Token: 0x06009E0A RID: 40458 RVA: 0x003BCA59 File Offset: 0x003BAC59
 	public static void SetSunColor(Color color)
 	{
 		if (SkyManager.sunLight != null)
@@ -935,7 +935,7 @@ public class SkyManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009DD2 RID: 40402 RVA: 0x003BA518 File Offset: 0x003B8718
+	// Token: 0x06009E0B RID: 40459 RVA: 0x003BCA74 File Offset: 0x003BAC74
 	public static void SetSunIntensity(float _intensity)
 	{
 		SkyManager.sunIntensity = _intensity;
@@ -952,418 +952,418 @@ public class SkyManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009DD3 RID: 40403 RVA: 0x003BA5AB File Offset: 0x003B87AB
+	// Token: 0x06009E0C RID: 40460 RVA: 0x003BCB07 File Offset: 0x003BAD07
 	public static void SetWeatherLightScale(float _scale)
 	{
 		SkyManager.weatherLightScale = _scale;
 	}
 
-	// Token: 0x06009DD4 RID: 40404 RVA: 0x003BA5B3 File Offset: 0x003B87B3
+	// Token: 0x06009E0D RID: 40461 RVA: 0x003BCB0F File Offset: 0x003BAD0F
 	public static float GetMoonAmbientScale(float add, float mpy)
 	{
 		return Utils.FastLerp(add + SkyManager.moonBright * mpy, 1f, SkyManager.dayPercent * 3.030303f);
 	}
 
-	// Token: 0x06009DD5 RID: 40405 RVA: 0x003BA5D3 File Offset: 0x003B87D3
+	// Token: 0x06009E0E RID: 40462 RVA: 0x003BCB2F File Offset: 0x003BAD2F
 	public static float GetMoonBrightness()
 	{
 		return SkyManager.moonLightColor.grayscale * SkyManager.moonBright;
 	}
 
-	// Token: 0x06009DD6 RID: 40406 RVA: 0x003BA5E5 File Offset: 0x003B87E5
+	// Token: 0x06009E0F RID: 40463 RVA: 0x003BCB41 File Offset: 0x003BAD41
 	public static Color GetMoonLightColor()
 	{
 		return SkyManager.moonLightColor;
 	}
 
-	// Token: 0x06009DD7 RID: 40407 RVA: 0x003BA5EC File Offset: 0x003B87EC
+	// Token: 0x06009E10 RID: 40464 RVA: 0x003BCB48 File Offset: 0x003BAD48
 	public static Vector3 GetMoonDirection()
 	{
 		return SkyManager.moonLightRot * Vector3.forward;
 	}
 
-	// Token: 0x06009DD8 RID: 40408 RVA: 0x003BA5FD File Offset: 0x003B87FD
+	// Token: 0x06009E11 RID: 40465 RVA: 0x003BCB59 File Offset: 0x003BAD59
 	public static void SetMoonLightColor(Color color)
 	{
 		SkyManager.moonLightColor = color;
 	}
 
-	// Token: 0x06009DD9 RID: 40409 RVA: 0x003BA605 File Offset: 0x003B8805
+	// Token: 0x06009E12 RID: 40466 RVA: 0x003BCB61 File Offset: 0x003BAD61
 	public static float GetWorldRotation()
 	{
 		return SkyManager.worldRotation;
 	}
 
-	// Token: 0x0400771D RID: 30493
+	// Token: 0x04007741 RID: 30529
 	public static SkyManager skyManager;
 
-	// Token: 0x0400771E RID: 30494
+	// Token: 0x04007742 RID: 30530
 	public static float dayCount;
 
-	// Token: 0x0400771F RID: 30495
+	// Token: 0x04007743 RID: 30531
 	public static bool indoorFogOn = true;
 
-	// Token: 0x04007720 RID: 30496
+	// Token: 0x04007744 RID: 30532
 	public static bool isAllTimeDay = false;
 
-	// Token: 0x04007721 RID: 30497
+	// Token: 0x04007745 RID: 30533
 	public static bool isAllTimeNight = false;
 
-	// Token: 0x04007722 RID: 30498
+	// Token: 0x04007746 RID: 30534
 	public static Material atmosphereMtrl;
 
-	// Token: 0x04007723 RID: 30499
+	// Token: 0x04007747 RID: 30535
 	public static Transform atmosphereSphere;
 
-	// Token: 0x04007724 RID: 30500
+	// Token: 0x04007748 RID: 30536
 	public static Material cloudsSphereMtrl;
 
-	// Token: 0x04007725 RID: 30501
+	// Token: 0x04007749 RID: 30537
 	public static Transform cloudsSphere;
 
-	// Token: 0x04007726 RID: 30502
+	// Token: 0x0400774A RID: 30538
 	public static bool bUpdateSunMoonNow = false;
 
-	// Token: 0x04007727 RID: 30503
+	// Token: 0x0400774B RID: 30539
 	public static float sSunFadeHeight = 0.1f;
 
-	// Token: 0x04007728 RID: 30504
+	// Token: 0x0400774C RID: 30540
 	public static float dayPercent;
 
-	// Token: 0x04007729 RID: 30505
-	public static GameRandom random;
-
-	// Token: 0x0400772A RID: 30506
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static float sMaxSunIntensity = 0.7f;
-
-	// Token: 0x0400772B RID: 30507
-	public float maxSunIntensity = 0.7f;
-
-	// Token: 0x0400772C RID: 30508
-	public float sunHeight = 0.1f;
-
-	// Token: 0x0400772D RID: 30509
-	public float moonHeight = 0.095f;
-
-	// Token: 0x0400772E RID: 30510
-	public float sunFadeHeight = 0.1f;
-
-	// Token: 0x0400772F RID: 30511
-	public float cloudSpeed = 0.05f;
-
-	// Token: 0x04007730 RID: 30512
-	public float ShowFogDensity;
-
-	// Token: 0x04007731 RID: 30513
-	public Color ShowSkyColor;
-
-	// Token: 0x04007732 RID: 30514
-	public Color ShowFogColor;
-
-	// Token: 0x04007733 RID: 30515
-	public float maxFarClippingPlane = 1500f;
-
-	// Token: 0x04007734 RID: 30516
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static int dawnTime = 4;
-
-	// Token: 0x04007735 RID: 30517
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static int duskTime = 22;
-
-	// Token: 0x04007736 RID: 30518
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static ulong timeOfDay;
-
-	// Token: 0x04007737 RID: 30519
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static int bloodmoonDay = 7;
-
-	// Token: 0x04007738 RID: 30520
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static float cloudTransition = 0f;
-
-	// Token: 0x04007739 RID: 30521
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static float fogDensity;
-
-	// Token: 0x0400773A RID: 30522
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static float fogLightScale;
-
-	// Token: 0x0400773B RID: 30523
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static float fogStart = 20f;
-
-	// Token: 0x0400773C RID: 30524
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static float fogEnd = 80f;
-
-	// Token: 0x0400773D RID: 30525
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static float fogDebugDensity = -1f;
-
-	// Token: 0x0400773E RID: 30526
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static float fogDebugStart;
-
-	// Token: 0x0400773F RID: 30527
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static float fogDebugEnd;
-
-	// Token: 0x04007740 RID: 30528
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static Color fogDebugColor;
-
-	// Token: 0x04007741 RID: 30529
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static float worldRotationTime = 0f;
-
-	// Token: 0x04007742 RID: 30530
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static float worldRotation = 0f;
-
-	// Token: 0x04007743 RID: 30531
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static float worldRotationTarget = 0f;
-
-	// Token: 0x04007744 RID: 30532
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static float sunIntensity = 1f;
-
-	// Token: 0x04007745 RID: 30533
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static float starIntensity = 1f;
-
-	// Token: 0x04007746 RID: 30534
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static float weatherLightScale;
-
-	// Token: 0x04007747 RID: 30535
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static bool bNeedsReset;
-
-	// Token: 0x04007748 RID: 30536
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static Color SkyColor;
-
-	// Token: 0x04007749 RID: 30537
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static Color fogColor;
-
-	// Token: 0x0400774A RID: 30538
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static Transform sunLightT;
-
-	// Token: 0x0400774B RID: 30539
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static Light sunLight;
-
-	// Token: 0x0400774C RID: 30540
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static Vector3 sunDirV;
-
 	// Token: 0x0400774D RID: 30541
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static Vector3 sunMoonDirV;
+	public static GameRandom random;
 
 	// Token: 0x0400774E RID: 30542
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static readonly float[] sMoonPhases = new float[] { 0.05f, 0.35f, 0.55f, 0.7f, 1.4f, 1.63f, 1.82f };
+	public static float sMaxSunIntensity = 0.7f;
 
 	// Token: 0x0400774F RID: 30543
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static readonly float[] sMoonBrights = new float[] { 1f, 0.65f, 0.45f, 0.25f, 0.4f, 0.6f, 0.9f };
+	public float maxSunIntensity = 0.7f;
 
 	// Token: 0x04007750 RID: 30544
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static Transform moonLightT;
+	public float sunHeight = 0.1f;
 
 	// Token: 0x04007751 RID: 30545
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static Light moonLight;
+	public float moonHeight = 0.095f;
 
 	// Token: 0x04007752 RID: 30546
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static Transform moonSpriteT;
+	public float sunFadeHeight = 0.1f;
 
 	// Token: 0x04007753 RID: 30547
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static Material moonSpriteMat;
+	public float cloudSpeed = 0.05f;
 
 	// Token: 0x04007754 RID: 30548
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static float moonBright;
+	public float ShowFogDensity;
 
 	// Token: 0x04007755 RID: 30549
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static Color moonLightColor;
+	public Color ShowSkyColor;
 
 	// Token: 0x04007756 RID: 30550
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static Quaternion moonLightRot;
+	public Color ShowFogColor;
 
 	// Token: 0x04007757 RID: 30551
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static Texture cloudMainTex;
+	public float maxFarClippingPlane = 1500f;
 
 	// Token: 0x04007758 RID: 30552
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static Texture cloudMainTexOld;
+	public static int dawnTime = 4;
 
 	// Token: 0x04007759 RID: 30553
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static Texture cloudBlendTex;
+	public static int duskTime = 22;
 
 	// Token: 0x0400775A RID: 30554
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static Texture cloudBlendTexOld;
+	public static ulong timeOfDay;
 
 	// Token: 0x0400775B RID: 30555
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static GameObject parent;
+	public static int bloodmoonDay = 7;
 
 	// Token: 0x0400775C RID: 30556
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static Camera mainCamera;
+	public static float cloudTransition = 0f;
 
 	// Token: 0x0400775D RID: 30557
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static NGSS_FrustumShadows_7DTD frustumShadows;
+	public static float fogDensity;
 
 	// Token: 0x0400775E RID: 30558
-	public static bool WasBloodMoon = false;
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static float fogLightScale;
 
 	// Token: 0x0400775F RID: 30559
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const float cWorldRotationUpdateFreq = 0.2f;
+	public static float fogStart = 20f;
 
 	// Token: 0x04007760 RID: 30560
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const float cStarRotationSpeed = 0.004f;
+	public static float fogEnd = 80f;
 
 	// Token: 0x04007761 RID: 30561
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool bUpdateShaders;
+	public static float fogDebugDensity = -1f;
 
 	// Token: 0x04007762 RID: 30562
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Vector4 fogParams;
+	public static float fogDebugStart;
 
 	// Token: 0x04007763 RID: 30563
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Vector3 sunAxis;
+	public static float fogDebugEnd;
 
 	// Token: 0x04007764 RID: 30564
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Vector3 sunStartV;
+	public static Color fogDebugColor;
 
 	// Token: 0x04007765 RID: 30565
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Vector3 moonStartV;
+	public static float worldRotationTime = 0f;
 
 	// Token: 0x04007766 RID: 30566
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Vector3 starAxis;
+	public static float worldRotation = 0f;
 
 	// Token: 0x04007767 RID: 30567
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static bool triggerLightning;
+	public static float worldRotationTarget = 0f;
 
 	// Token: 0x04007768 RID: 30568
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static int lightningFlashes;
+	public static float sunIntensity = 1f;
 
 	// Token: 0x04007769 RID: 30569
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static float[] lightningEndTimes = new float[] { 1f, 2f, 3f, 4f, 5f };
+	public static float starIntensity = 1f;
 
 	// Token: 0x0400776A RID: 30570
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static int lightningIndex;
+	public static float weatherLightScale;
 
 	// Token: 0x0400776B RID: 30571
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static Vector2 lightningDir;
+	public static bool bNeedsReset;
 
 	// Token: 0x0400776C RID: 30572
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static Vector2 lightningDirVel;
+	public static Color SkyColor;
 
 	// Token: 0x0400776D RID: 30573
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static float lightningIntensity;
+	public static Color fogColor;
 
 	// Token: 0x0400776E RID: 30574
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static SunShaftsEffect.SunSettings sunShaftSettings;
+	public static Transform sunLightT;
 
 	// Token: 0x0400776F RID: 30575
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Vector3 targetSkyPosition;
+	public static Light sunLight;
 
 	// Token: 0x04007770 RID: 30576
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static Vector3 sunDirV;
+
+	// Token: 0x04007771 RID: 30577
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static Vector3 sunMoonDirV;
+
+	// Token: 0x04007772 RID: 30578
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static readonly float[] sMoonPhases = new float[] { 0.05f, 0.35f, 0.55f, 0.7f, 1.4f, 1.63f, 1.82f };
+
+	// Token: 0x04007773 RID: 30579
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static readonly float[] sMoonBrights = new float[] { 1f, 0.65f, 0.45f, 0.25f, 0.4f, 0.6f, 0.9f };
+
+	// Token: 0x04007774 RID: 30580
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static Transform moonLightT;
+
+	// Token: 0x04007775 RID: 30581
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static Light moonLight;
+
+	// Token: 0x04007776 RID: 30582
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static Transform moonSpriteT;
+
+	// Token: 0x04007777 RID: 30583
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static Material moonSpriteMat;
+
+	// Token: 0x04007778 RID: 30584
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static float moonBright;
+
+	// Token: 0x04007779 RID: 30585
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static Color moonLightColor;
+
+	// Token: 0x0400777A RID: 30586
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static Quaternion moonLightRot;
+
+	// Token: 0x0400777B RID: 30587
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static Texture cloudMainTex;
+
+	// Token: 0x0400777C RID: 30588
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static Texture cloudMainTexOld;
+
+	// Token: 0x0400777D RID: 30589
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static Texture cloudBlendTex;
+
+	// Token: 0x0400777E RID: 30590
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static Texture cloudBlendTexOld;
+
+	// Token: 0x0400777F RID: 30591
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static GameObject parent;
+
+	// Token: 0x04007780 RID: 30592
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static Camera mainCamera;
+
+	// Token: 0x04007781 RID: 30593
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static NGSS_FrustumShadows_7DTD frustumShadows;
+
+	// Token: 0x04007782 RID: 30594
+	public static bool WasBloodMoon = false;
+
+	// Token: 0x04007783 RID: 30595
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public const float cWorldRotationUpdateFreq = 0.2f;
+
+	// Token: 0x04007784 RID: 30596
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public const float cStarRotationSpeed = 0.004f;
+
+	// Token: 0x04007785 RID: 30597
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool bUpdateShaders;
+
+	// Token: 0x04007786 RID: 30598
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Vector4 fogParams;
+
+	// Token: 0x04007787 RID: 30599
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Vector3 sunAxis;
+
+	// Token: 0x04007788 RID: 30600
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Vector3 sunStartV;
+
+	// Token: 0x04007789 RID: 30601
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Vector3 moonStartV;
+
+	// Token: 0x0400778A RID: 30602
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Vector3 starAxis;
+
+	// Token: 0x0400778B RID: 30603
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static bool triggerLightning;
+
+	// Token: 0x0400778C RID: 30604
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static int lightningFlashes;
+
+	// Token: 0x0400778D RID: 30605
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static float[] lightningEndTimes = new float[] { 1f, 2f, 3f, 4f, 5f };
+
+	// Token: 0x0400778E RID: 30606
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static int lightningIndex;
+
+	// Token: 0x0400778F RID: 30607
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static Vector2 lightningDir;
+
+	// Token: 0x04007790 RID: 30608
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static Vector2 lightningDirVel;
+
+	// Token: 0x04007791 RID: 30609
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static float lightningIntensity;
+
+	// Token: 0x04007792 RID: 30610
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static SunShaftsEffect.SunSettings sunShaftSettings;
+
+	// Token: 0x04007793 RID: 30611
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Vector3 targetSkyPosition;
+
+	// Token: 0x04007794 RID: 30612
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool bMovingSky = true;

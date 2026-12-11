@@ -5,8 +5,8 @@ using System.Security.Cryptography;
 // Token: 0x02000771 RID: 1905
 public class AesEncryptAndMac : IEncryptionModule
 {
-	// Token: 0x170005BA RID: 1466
-	// (get) Token: 0x06003892 RID: 14482 RVA: 0x001729D3 File Offset: 0x00170BD3
+	// Token: 0x170005B9 RID: 1465
+	// (get) Token: 0x060038AD RID: 14509 RVA: 0x0017315F File Offset: 0x0017135F
 	public byte[] EncryptionKey
 	{
 		get
@@ -15,8 +15,8 @@ public class AesEncryptAndMac : IEncryptionModule
 		}
 	}
 
-	// Token: 0x170005BB RID: 1467
-	// (get) Token: 0x06003893 RID: 14483 RVA: 0x001729E0 File Offset: 0x00170BE0
+	// Token: 0x170005BA RID: 1466
+	// (get) Token: 0x060038AE RID: 14510 RVA: 0x0017316C File Offset: 0x0017136C
 	public byte[] IntegrityKey
 	{
 		get
@@ -25,7 +25,7 @@ public class AesEncryptAndMac : IEncryptionModule
 		}
 	}
 
-	// Token: 0x06003894 RID: 14484 RVA: 0x001729F0 File Offset: 0x00170BF0
+	// Token: 0x060038AF RID: 14511 RVA: 0x0017317C File Offset: 0x0017137C
 	public AesEncryptAndMac()
 	{
 		this.aes = Aes.Create();
@@ -37,7 +37,7 @@ public class AesEncryptAndMac : IEncryptionModule
 		this.random = RandomNumberGenerator.Create();
 	}
 
-	// Token: 0x06003895 RID: 14485 RVA: 0x00172A68 File Offset: 0x00170C68
+	// Token: 0x060038B0 RID: 14512 RVA: 0x001731F4 File Offset: 0x001713F4
 	public AesEncryptAndMac(byte[] encryptionKey, byte[] integrityKey)
 	{
 		this.aes = Aes.Create();
@@ -49,7 +49,7 @@ public class AesEncryptAndMac : IEncryptionModule
 		this.random = RandomNumberGenerator.Create();
 	}
 
-	// Token: 0x06003896 RID: 14486 RVA: 0x00172AE4 File Offset: 0x00170CE4
+	// Token: 0x060038B1 RID: 14513 RVA: 0x00173270 File Offset: 0x00171470
 	public unsafe bool EncryptStream(ClientInfo _cInfo, MemoryStream _stream)
 	{
 		int inputBlockSize = this.encryptor.InputBlockSize;
@@ -80,7 +80,7 @@ public class AesEncryptAndMac : IEncryptionModule
 		return true;
 	}
 
-	// Token: 0x06003897 RID: 14487 RVA: 0x00172C1C File Offset: 0x00170E1C
+	// Token: 0x060038B2 RID: 14514 RVA: 0x001733A8 File Offset: 0x001715A8
 	public unsafe bool DecryptStream(ClientInfo _cInfo, MemoryStream _stream)
 	{
 		int num = this.hmac.HashSize / 8;
@@ -126,27 +126,27 @@ public class AesEncryptAndMac : IEncryptionModule
 		return true;
 	}
 
-	// Token: 0x04002E53 RID: 11859
+	// Token: 0x04002E61 RID: 11873
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Aes aes;
 
-	// Token: 0x04002E54 RID: 11860
+	// Token: 0x04002E62 RID: 11874
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ICryptoTransform encryptor;
 
-	// Token: 0x04002E55 RID: 11861
+	// Token: 0x04002E63 RID: 11875
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ICryptoTransform decryptor;
 
-	// Token: 0x04002E56 RID: 11862
+	// Token: 0x04002E64 RID: 11876
 	[PublicizedFrom(EAccessModifier.Private)]
 	public HMAC hmac;
 
-	// Token: 0x04002E57 RID: 11863
+	// Token: 0x04002E65 RID: 11877
 	[PublicizedFrom(EAccessModifier.Private)]
 	public RandomNumberGenerator random;
 
-	// Token: 0x04002E58 RID: 11864
+	// Token: 0x04002E66 RID: 11878
 	[PublicizedFrom(EAccessModifier.Private)]
 	public object lockObj = new object();
 }

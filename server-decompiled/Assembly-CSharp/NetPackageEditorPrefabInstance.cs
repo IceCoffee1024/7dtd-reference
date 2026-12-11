@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020007DA RID: 2010
+// Token: 0x020007DB RID: 2011
 [Preserve]
 public class NetPackageEditorPrefabInstance : NetPackage
 {
-	// Token: 0x06003B79 RID: 15225 RVA: 0x0017FB80 File Offset: 0x0017DD80
+	// Token: 0x06003B98 RID: 15256 RVA: 0x0018042C File Offset: 0x0017E62C
 	public NetPackageEditorPrefabInstance Setup(NetPackageEditorPrefabInstance.EChangeType _changeType, PrefabInstance _prefabInstance)
 	{
 		this.changeType = _changeType;
@@ -20,8 +20,8 @@ public class NetPackageEditorPrefabInstance : NetPackage
 		return this;
 	}
 
-	// Token: 0x17000652 RID: 1618
-	// (get) Token: 0x06003B7A RID: 15226 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x17000651 RID: 1617
+	// (get) Token: 0x06003B99 RID: 15257 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -30,7 +30,7 @@ public class NetPackageEditorPrefabInstance : NetPackage
 		}
 	}
 
-	// Token: 0x06003B7B RID: 15227 RVA: 0x0017FC0C File Offset: 0x0017DE0C
+	// Token: 0x06003B9A RID: 15258 RVA: 0x001804B8 File Offset: 0x0017E6B8
 	public override void read(PooledBinaryReader _br)
 	{
 		this.changeType = (NetPackageEditorPrefabInstance.EChangeType)_br.ReadByte();
@@ -44,7 +44,7 @@ public class NetPackageEditorPrefabInstance : NetPackage
 		this.yOffset = _br.ReadInt32();
 	}
 
-	// Token: 0x06003B7C RID: 15228 RVA: 0x0017FC88 File Offset: 0x0017DE88
+	// Token: 0x06003B9B RID: 15259 RVA: 0x00180534 File Offset: 0x0017E734
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -59,7 +59,7 @@ public class NetPackageEditorPrefabInstance : NetPackage
 		_bw.Write(this.yOffset);
 	}
 
-	// Token: 0x06003B7D RID: 15229 RVA: 0x0017FD0C File Offset: 0x0017DF0C
+	// Token: 0x06003B9C RID: 15260 RVA: 0x001805B8 File Offset: 0x0017E7B8
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -86,50 +86,50 @@ public class NetPackageEditorPrefabInstance : NetPackage
 		}
 	}
 
-	// Token: 0x0400306B RID: 12395
+	// Token: 0x0400307D RID: 12413
 	[PublicizedFrom(EAccessModifier.Private)]
 	public NetPackageEditorPrefabInstance.EChangeType changeType;
 
-	// Token: 0x0400306C RID: 12396
+	// Token: 0x0400307E RID: 12414
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int id;
 
-	// Token: 0x0400306D RID: 12397
+	// Token: 0x0400307F RID: 12415
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i boundingBoxPosition;
 
-	// Token: 0x0400306E RID: 12398
+	// Token: 0x04003080 RID: 12416
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i boundingBoxSize;
 
-	// Token: 0x0400306F RID: 12399
+	// Token: 0x04003081 RID: 12417
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string name;
 
-	// Token: 0x04003070 RID: 12400
+	// Token: 0x04003082 RID: 12418
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i size;
 
-	// Token: 0x04003071 RID: 12401
+	// Token: 0x04003083 RID: 12419
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string filename;
 
-	// Token: 0x04003072 RID: 12402
+	// Token: 0x04003084 RID: 12420
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int localRotation;
 
-	// Token: 0x04003073 RID: 12403
+	// Token: 0x04003085 RID: 12421
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int yOffset;
 
-	// Token: 0x020007DB RID: 2011
+	// Token: 0x020007DC RID: 2012
 	public enum EChangeType
 	{
-		// Token: 0x04003075 RID: 12405
+		// Token: 0x04003087 RID: 12423
 		Added,
-		// Token: 0x04003076 RID: 12406
+		// Token: 0x04003088 RID: 12424
 		Changed,
-		// Token: 0x04003077 RID: 12407
+		// Token: 0x04003089 RID: 12425
 		Removed
 	}
 }

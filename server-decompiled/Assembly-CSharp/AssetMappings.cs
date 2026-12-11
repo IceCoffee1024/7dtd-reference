@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02001242 RID: 4674
+// Token: 0x02001247 RID: 4679
 public class AssetMappings
 {
-	// Token: 0x170011E7 RID: 4583
-	// (get) Token: 0x060094D8 RID: 38104 RVA: 0x00386008 File Offset: 0x00384208
+	// Token: 0x170011EB RID: 4587
+	// (get) Token: 0x0600950D RID: 38157 RVA: 0x003882B0 File Offset: 0x003864B0
 	public int Count
 	{
 		get
@@ -15,7 +15,7 @@ public class AssetMappings
 		}
 	}
 
-	// Token: 0x060094D9 RID: 38105 RVA: 0x00386015 File Offset: 0x00384215
+	// Token: 0x0600950E RID: 38158 RVA: 0x003882BD File Offset: 0x003864BD
 	public void Add(string name, string address)
 	{
 		this.list.Add(new AssetMappings.AssetAddress
@@ -25,7 +25,7 @@ public class AssetMappings
 		});
 	}
 
-	// Token: 0x060094DA RID: 38106 RVA: 0x00386038 File Offset: 0x00384238
+	// Token: 0x0600950F RID: 38159 RVA: 0x003882E0 File Offset: 0x003864E0
 	public Dictionary<string, string> ToDictionary()
 	{
 		Dictionary<string, string> dictionary = new Dictionary<string, string>();
@@ -36,19 +36,19 @@ public class AssetMappings
 		return dictionary;
 	}
 
-	// Token: 0x04006F8C RID: 28556
+	// Token: 0x04006FAE RID: 28590
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<AssetMappings.AssetAddress> list = new List<AssetMappings.AssetAddress>();
 
-	// Token: 0x02001243 RID: 4675
+	// Token: 0x02001248 RID: 4680
 	[Serializable]
 	public class AssetAddress
 	{
-		// Token: 0x04006F8D RID: 28557
+		// Token: 0x04006FAF RID: 28591
 		public string name;
 
-		// Token: 0x04006F8E RID: 28558
+		// Token: 0x04006FB0 RID: 28592
 		public string address;
 	}
 }

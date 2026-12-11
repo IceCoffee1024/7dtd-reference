@@ -5,10 +5,10 @@ using MusicUtils.Enums;
 
 namespace DynamicMusic
 {
-	// Token: 0x02001AA8 RID: 6824
+	// Token: 0x02001ABA RID: 6842
 	public class DayTimeTracker : AbstractDayTimeTracker, INotifiableFilter<MusicActionType, SectionType>, INotifiable<MusicActionType>, IFilter<SectionType>
 	{
-		// Token: 0x0600CE7C RID: 52860 RVA: 0x004B0374 File Offset: 0x004AE574
+		// Token: 0x0600CEEC RID: 52972 RVA: 0x004B36AC File Offset: 0x004B18AC
 		public DayTimeTracker()
 		{
 			this.world = GameManager.Instance.World;
@@ -23,7 +23,7 @@ namespace DynamicMusic
 			this.MusicTimeTracker = Factory.CreateMusicTimeTracker();
 		}
 
-		// Token: 0x0600CE7D RID: 52861 RVA: 0x004B0402 File Offset: 0x004AE602
+		// Token: 0x0600CEED RID: 52973 RVA: 0x004B373A File Offset: 0x004B193A
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Update()
 		{
@@ -35,7 +35,7 @@ namespace DynamicMusic
 			this.UpdateDayPeriod();
 		}
 
-		// Token: 0x0600CE7E RID: 52862 RVA: 0x004B042A File Offset: 0x004AE62A
+		// Token: 0x0600CEEE RID: 52974 RVA: 0x004B3762 File Offset: 0x004B1962
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void UpdateDay()
 		{
@@ -43,21 +43,21 @@ namespace DynamicMusic
 			this.MusicTimeTracker.Notify();
 		}
 
-		// Token: 0x0600CE7F RID: 52863 RVA: 0x004B0443 File Offset: 0x004AE643
+		// Token: 0x0600CEEF RID: 52975 RVA: 0x004B377B File Offset: 0x004B197B
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override int GetCurrentDay()
 		{
 			return GameUtils.WorldTimeToDays(this.world.worldTime);
 		}
 
-		// Token: 0x0600CE80 RID: 52864 RVA: 0x004B0455 File Offset: 0x004AE655
+		// Token: 0x0600CEF0 RID: 52976 RVA: 0x004B378D File Offset: 0x004B198D
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override float GetCurrentTime()
 		{
 			return SkyManager.GetTimeOfDayAsMinutes();
 		}
 
-		// Token: 0x0600CE81 RID: 52865 RVA: 0x004B045C File Offset: 0x004AE65C
+		// Token: 0x0600CEF1 RID: 52977 RVA: 0x004B3794 File Offset: 0x004B1994
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void UpdateDayPeriod()
 		{
@@ -84,7 +84,7 @@ namespace DynamicMusic
 			this.dayPeriod = AbstractDayTimeTracker.DayPeriodType.Night;
 		}
 
-		// Token: 0x0600CE82 RID: 52866 RVA: 0x004B04E0 File Offset: 0x004AE6E0
+		// Token: 0x0600CEF2 RID: 52978 RVA: 0x004B3818 File Offset: 0x004B1A18
 		public override string ToString()
 		{
 			return string.Format("Current Day: {0}\nCurrent part of the day: {1}\nCurrent Time: {2}\nDawn time: {3}\nDusk Time: {4}\n", new object[]
@@ -97,7 +97,7 @@ namespace DynamicMusic
 			});
 		}
 
-		// Token: 0x0600CE83 RID: 52867 RVA: 0x004B0544 File Offset: 0x004AE744
+		// Token: 0x0600CEF3 RID: 52979 RVA: 0x004B387C File Offset: 0x004B1A7C
 		public override List<SectionType> Filter(List<SectionType> _sectionTypes)
 		{
 			this.Update();
@@ -128,25 +128,25 @@ namespace DynamicMusic
 			return this.MusicTimeTracker.Filter(_sectionTypes);
 		}
 
-		// Token: 0x0600CE84 RID: 52868 RVA: 0x004B0644 File Offset: 0x004AE844
+		// Token: 0x0600CEF4 RID: 52980 RVA: 0x004B397C File Offset: 0x004B1B7C
 		public void Notify(MusicActionType _state)
 		{
 			this.MusicTimeTracker.Notify(_state);
 		}
 
-		// Token: 0x04009CBA RID: 40122
+		// Token: 0x04009D25 RID: 40229
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const float duskDawnWindowRadius = 0.33333334f;
 
-		// Token: 0x04009CBB RID: 40123
+		// Token: 0x04009D26 RID: 40230
 		[PublicizedFrom(EAccessModifier.Private)]
 		public World world;
 
-		// Token: 0x04009CBC RID: 40124
+		// Token: 0x04009D27 RID: 40231
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Conductor conductor;
 
-		// Token: 0x04009CBD RID: 40125
+		// Token: 0x04009D28 RID: 40232
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IMultiNotifiableFilter MusicTimeTracker;
 	}

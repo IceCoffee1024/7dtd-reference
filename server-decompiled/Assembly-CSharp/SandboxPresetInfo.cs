@@ -1,10 +1,10 @@
 ﻿using System;
 using SandboxOptions;
 
-// Token: 0x02000E57 RID: 3671
+// Token: 0x02000E59 RID: 3673
 public struct SandboxPresetInfo : IEquatable<SandboxPresetInfo>
 {
-	// Token: 0x06007030 RID: 28720 RVA: 0x002B7890 File Offset: 0x002B5A90
+	// Token: 0x06007055 RID: 28757 RVA: 0x002B8E50 File Offset: 0x002B7050
 	public SandboxPresetInfo(SandboxOptionPreset _preset)
 	{
 		this.InternalName = _preset.Name;
@@ -17,19 +17,19 @@ public struct SandboxPresetInfo : IEquatable<SandboxPresetInfo>
 		this.IsCustomPreset = _preset.IsCustomPreset;
 	}
 
-	// Token: 0x06007031 RID: 28721 RVA: 0x002B78FD File Offset: 0x002B5AFD
+	// Token: 0x06007056 RID: 28758 RVA: 0x002B8EBD File Offset: 0x002B70BD
 	public override string ToString()
 	{
 		return this.FormattedName;
 	}
 
-	// Token: 0x06007032 RID: 28722 RVA: 0x002B7905 File Offset: 0x002B5B05
+	// Token: 0x06007057 RID: 28759 RVA: 0x002B8EC5 File Offset: 0x002B70C5
 	public bool Equals(SandboxPresetInfo _other)
 	{
 		return this.InternalName == _other.InternalName;
 	}
 
-	// Token: 0x06007033 RID: 28723 RVA: 0x002B7918 File Offset: 0x002B5B18
+	// Token: 0x06007058 RID: 28760 RVA: 0x002B8ED8 File Offset: 0x002B70D8
 	public override bool Equals(object _obj)
 	{
 		if (_obj is SandboxPresetInfo)
@@ -40,7 +40,7 @@ public struct SandboxPresetInfo : IEquatable<SandboxPresetInfo>
 		return false;
 	}
 
-	// Token: 0x06007034 RID: 28724 RVA: 0x002B793D File Offset: 0x002B5B3D
+	// Token: 0x06007059 RID: 28761 RVA: 0x002B8EFD File Offset: 0x002B70FD
 	public override int GetHashCode()
 	{
 		if (this.InternalName == null)
@@ -50,27 +50,27 @@ public struct SandboxPresetInfo : IEquatable<SandboxPresetInfo>
 		return this.InternalName.GetHashCode();
 	}
 
-	// Token: 0x04005510 RID: 21776
+	// Token: 0x04005525 RID: 21797
 	public readonly string InternalName;
 
-	// Token: 0x04005511 RID: 21777
+	// Token: 0x04005526 RID: 21798
 	public readonly string FormattedName;
 
-	// Token: 0x04005512 RID: 21778
+	// Token: 0x04005527 RID: 21799
 	public readonly string Description;
 
-	// Token: 0x04005513 RID: 21779
+	// Token: 0x04005528 RID: 21800
 	public readonly string Icon;
 
-	// Token: 0x04005514 RID: 21780
+	// Token: 0x04005529 RID: 21801
 	public readonly int Difficulty;
 
-	// Token: 0x04005515 RID: 21781
+	// Token: 0x0400552A RID: 21802
 	public readonly bool IsUserPreset;
 
-	// Token: 0x04005516 RID: 21782
+	// Token: 0x0400552B RID: 21803
 	public readonly bool IsCustomPreset;
 
-	// Token: 0x04005517 RID: 21783
+	// Token: 0x0400552C RID: 21804
 	public string SandboxCode;
 }

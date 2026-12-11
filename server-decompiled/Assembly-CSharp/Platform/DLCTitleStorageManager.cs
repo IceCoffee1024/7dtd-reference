@@ -5,11 +5,11 @@ using UnityEngine;
 
 namespace Platform
 {
-	// Token: 0x02001BA9 RID: 7081
+	// Token: 0x02001BBB RID: 7099
 	public class DLCTitleStorageManager
 	{
-		// Token: 0x17001A9B RID: 6811
-		// (get) Token: 0x0600D3BE RID: 54206 RVA: 0x004CDAF8 File Offset: 0x004CBCF8
+		// Token: 0x17001AB1 RID: 6833
+		// (get) Token: 0x0600D42E RID: 54318 RVA: 0x004D0EDC File Offset: 0x004CF0DC
 		public static DLCTitleStorageManager Instance
 		{
 			get
@@ -23,20 +23,20 @@ namespace Platform
 			}
 		}
 
-		// Token: 0x0600D3BF RID: 54207 RVA: 0x004CDB0E File Offset: 0x004CBD0E
+		// Token: 0x0600D42F RID: 54319 RVA: 0x004D0EF2 File Offset: 0x004CF0F2
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DLCTitleStorageManager()
 		{
 		}
 
-		// Token: 0x0600D3C0 RID: 54208 RVA: 0x004CDB24 File Offset: 0x004CBD24
+		// Token: 0x0600D430 RID: 54320 RVA: 0x004D0F08 File Offset: 0x004CF108
 		public bool IsDLCPurchasable(EntitlementSetEnum _dlcSet, DLCEnvironmentFlags _dlcEnvironments)
 		{
 			DLCTitleStorageManager.CatalogEntry catalogEntry;
 			return _dlcSet != EntitlementSetEnum.None && this.dlcPurchasability.TryGetValue(_dlcSet, out catalogEntry) && (catalogEntry.environments & _dlcEnvironments) != DLCEnvironmentFlags.None && (!_dlcEnvironments.HasFlag(DLCEnvironmentFlags.Retail) || catalogEntry.retailDate == null || !(catalogEntry.retailDate.Value > DateTime.Now));
 		}
 
-		// Token: 0x0600D3C1 RID: 54209 RVA: 0x004CDB90 File Offset: 0x004CBD90
+		// Token: 0x0600D431 RID: 54321 RVA: 0x004D0F74 File Offset: 0x004CF174
 		public void FetchFromSource()
 		{
 			if (!this.fetchAttempted)
@@ -54,7 +54,7 @@ namespace Platform
 			}
 		}
 
-		// Token: 0x0600D3C2 RID: 54210 RVA: 0x004CDBE1 File Offset: 0x004CBDE1
+		// Token: 0x0600D432 RID: 54322 RVA: 0x004D0FC5 File Offset: 0x004CF1C5
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator RequestDataCo()
 		{
@@ -91,7 +91,7 @@ namespace Platform
 			yield break;
 		}
 
-		// Token: 0x0600D3C3 RID: 54211 RVA: 0x004CDBF0 File Offset: 0x004CBDF0
+		// Token: 0x0600D433 RID: 54323 RVA: 0x004D0FD4 File Offset: 0x004CF1D4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static string GetLocalPlatformNetworkString()
 		{
@@ -120,28 +120,28 @@ namespace Platform
 			return null;
 		}
 
-		// Token: 0x0400A1E3 RID: 41443
+		// Token: 0x0400A24E RID: 41550
 		public const string RFSUri = "DLCConfiguration";
 
-		// Token: 0x0400A1E4 RID: 41444
+		// Token: 0x0400A24F RID: 41551
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static DLCTitleStorageManager instance;
 
-		// Token: 0x0400A1E5 RID: 41445
+		// Token: 0x0400A250 RID: 41552
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Dictionary<EntitlementSetEnum, DLCTitleStorageManager.CatalogEntry> dlcPurchasability = new Dictionary<EntitlementSetEnum, DLCTitleStorageManager.CatalogEntry>();
 
-		// Token: 0x0400A1E6 RID: 41446
+		// Token: 0x0400A251 RID: 41553
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool fetchAttempted;
 
-		// Token: 0x02001BAA RID: 7082
+		// Token: 0x02001BBC RID: 7100
 		public struct CatalogEntry
 		{
-			// Token: 0x0400A1E7 RID: 41447
+			// Token: 0x0400A252 RID: 41554
 			public DLCEnvironmentFlags environments;
 
-			// Token: 0x0400A1E8 RID: 41448
+			// Token: 0x0400A253 RID: 41555
 			public DateTime? retailDate;
 		}
 	}

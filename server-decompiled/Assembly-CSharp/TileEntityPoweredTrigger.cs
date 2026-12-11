@@ -1,11 +1,11 @@
 ﻿using System;
 
-// Token: 0x02000C91 RID: 3217
+// Token: 0x02000C92 RID: 3218
 public class TileEntityPoweredTrigger : TileEntityPowered
 {
-	// Token: 0x17000A15 RID: 2581
-	// (get) Token: 0x060061C1 RID: 25025 RVA: 0x0026CD2F File Offset: 0x0026AF2F
-	// (set) Token: 0x060061C2 RID: 25026 RVA: 0x0026CD44 File Offset: 0x0026AF44
+	// Token: 0x17000A16 RID: 2582
+	// (get) Token: 0x060061E2 RID: 25058 RVA: 0x0026E0AF File Offset: 0x0026C2AF
+	// (set) Token: 0x060061E3 RID: 25059 RVA: 0x0026E0C4 File Offset: 0x0026C2C4
 	public bool IsTriggered
 	{
 		get
@@ -23,32 +23,32 @@ public class TileEntityPoweredTrigger : TileEntityPowered
 		}
 	}
 
-	// Token: 0x060061C3 RID: 25027 RVA: 0x0026CD79 File Offset: 0x0026AF79
+	// Token: 0x060061E4 RID: 25060 RVA: 0x0026E0F9 File Offset: 0x0026C2F9
 	public TileEntityPoweredTrigger(Chunk _chunk)
 		: base(_chunk)
 	{
 	}
 
-	// Token: 0x060061C4 RID: 25028 RVA: 0x0026CD8D File Offset: 0x0026AF8D
+	// Token: 0x060061E5 RID: 25061 RVA: 0x0026E10D File Offset: 0x0026C30D
 	public bool IsOwner(PlatformUserIdentifierAbs _userIdentifier)
 	{
 		return _userIdentifier != null && _userIdentifier.Equals(this.ownerID);
 	}
 
-	// Token: 0x060061C5 RID: 25029 RVA: 0x0026CDA0 File Offset: 0x0026AFA0
+	// Token: 0x060061E6 RID: 25062 RVA: 0x0026E120 File Offset: 0x0026C320
 	public PlatformUserIdentifierAbs GetOwner()
 	{
 		return this.ownerID;
 	}
 
-	// Token: 0x060061C6 RID: 25030 RVA: 0x0026CDA8 File Offset: 0x0026AFA8
+	// Token: 0x060061E7 RID: 25063 RVA: 0x0026E128 File Offset: 0x0026C328
 	public void SetOwner(PlatformUserIdentifierAbs _userIdentifier)
 	{
 		this.ownerID = _userIdentifier;
 		base.SetModified();
 	}
 
-	// Token: 0x060061C7 RID: 25031 RVA: 0x0026CDB8 File Offset: 0x0026AFB8
+	// Token: 0x060061E8 RID: 25064 RVA: 0x0026E138 File Offset: 0x0026C338
 	public bool Activate(bool activated, bool isOn)
 	{
 		World world = GameManager.Instance.World;
@@ -56,7 +56,7 @@ public class TileEntityPoweredTrigger : TileEntityPowered
 		return block.Block.ActivateBlock(world, base.ToWorldPos(), block, isOn, activated);
 	}
 
-	// Token: 0x060061C8 RID: 25032 RVA: 0x0026CDF8 File Offset: 0x0026AFF8
+	// Token: 0x060061E9 RID: 25065 RVA: 0x0026E178 File Offset: 0x0026C378
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override PowerItem CreatePowerItem()
 	{
@@ -117,7 +117,7 @@ public class TileEntityPoweredTrigger : TileEntityPowered
 		};
 	}
 
-	// Token: 0x060061C9 RID: 25033 RVA: 0x0026CF00 File Offset: 0x0026B100
+	// Token: 0x060061EA RID: 25066 RVA: 0x0026E280 File Offset: 0x0026C480
 	public override void read(PooledBinaryReader _br, StreamModeRead _eStreamMode)
 	{
 		base.read(_br, _eStreamMode);
@@ -190,7 +190,7 @@ public class TileEntityPoweredTrigger : TileEntityPowered
 		}
 	}
 
-	// Token: 0x060061CA RID: 25034 RVA: 0x0026D0A5 File Offset: 0x0026B2A5
+	// Token: 0x060061EB RID: 25067 RVA: 0x0026E425 File Offset: 0x0026C625
 	public void ResetTrigger()
 	{
 		if (this.TriggerType != PowerTrigger.TriggerTypes.TimerRelay)
@@ -205,7 +205,7 @@ public class TileEntityPoweredTrigger : TileEntityPowered
 		}
 	}
 
-	// Token: 0x060061CB RID: 25035 RVA: 0x0026D0E0 File Offset: 0x0026B2E0
+	// Token: 0x060061EC RID: 25068 RVA: 0x0026E460 File Offset: 0x0026C660
 	public override void write(PooledBinaryWriter _bw, StreamModeWrite _eStreamMode)
 	{
 		base.write(_bw, _eStreamMode);
@@ -264,7 +264,7 @@ public class TileEntityPoweredTrigger : TileEntityPowered
 		}
 	}
 
-	// Token: 0x060061CC RID: 25036 RVA: 0x0026D274 File Offset: 0x0026B474
+	// Token: 0x060061ED RID: 25069 RVA: 0x0026E5F4 File Offset: 0x0026C7F4
 	public override bool OnLockResponseLocal(bool _success, PooledBinaryReader _brServerContext, ushort _channel)
 	{
 		LocalPlayerUI uiforPrimaryPlayer = LocalPlayerUI.GetUIForPrimaryPlayer();
@@ -278,9 +278,9 @@ public class TileEntityPoweredTrigger : TileEntityPowered
 		return true;
 	}
 
-	// Token: 0x17000A16 RID: 2582
-	// (get) Token: 0x060061CD RID: 25037 RVA: 0x0026D2EC File Offset: 0x0026B4EC
-	// (set) Token: 0x060061CE RID: 25038 RVA: 0x0026D33C File Offset: 0x0026B53C
+	// Token: 0x17000A17 RID: 2583
+	// (get) Token: 0x060061EE RID: 25070 RVA: 0x0026E66C File Offset: 0x0026C86C
+	// (set) Token: 0x060061EF RID: 25071 RVA: 0x0026E6BC File Offset: 0x0026C8BC
 	public byte Property1
 	{
 		get
@@ -311,9 +311,9 @@ public class TileEntityPoweredTrigger : TileEntityPowered
 		}
 	}
 
-	// Token: 0x17000A17 RID: 2583
-	// (get) Token: 0x060061CF RID: 25039 RVA: 0x0026D390 File Offset: 0x0026B590
-	// (set) Token: 0x060061D0 RID: 25040 RVA: 0x0026D3E0 File Offset: 0x0026B5E0
+	// Token: 0x17000A18 RID: 2584
+	// (get) Token: 0x060061F0 RID: 25072 RVA: 0x0026E710 File Offset: 0x0026C910
+	// (set) Token: 0x060061F1 RID: 25073 RVA: 0x0026E760 File Offset: 0x0026C960
 	public byte Property2
 	{
 		get
@@ -344,9 +344,9 @@ public class TileEntityPoweredTrigger : TileEntityPowered
 		}
 	}
 
-	// Token: 0x17000A18 RID: 2584
-	// (get) Token: 0x060061D1 RID: 25041 RVA: 0x0026D432 File Offset: 0x0026B632
-	// (set) Token: 0x060061D2 RID: 25042 RVA: 0x0026D45C File Offset: 0x0026B65C
+	// Token: 0x17000A19 RID: 2585
+	// (get) Token: 0x060061F2 RID: 25074 RVA: 0x0026E7B2 File Offset: 0x0026C9B2
+	// (set) Token: 0x060061F3 RID: 25075 RVA: 0x0026E7DC File Offset: 0x0026C9DC
 	public int TargetType
 	{
 		get
@@ -368,8 +368,8 @@ public class TileEntityPoweredTrigger : TileEntityPowered
 		}
 	}
 
-	// Token: 0x17000A19 RID: 2585
-	// (get) Token: 0x060061D3 RID: 25043 RVA: 0x0026D488 File Offset: 0x0026B688
+	// Token: 0x17000A1A RID: 2586
+	// (get) Token: 0x060061F4 RID: 25076 RVA: 0x0026E808 File Offset: 0x0026CA08
 	public bool ShowTriggerOptions
 	{
 		get
@@ -387,8 +387,8 @@ public class TileEntityPoweredTrigger : TileEntityPowered
 		}
 	}
 
-	// Token: 0x17000A1A RID: 2586
-	// (get) Token: 0x060061D4 RID: 25044 RVA: 0x0026D4DC File Offset: 0x0026B6DC
+	// Token: 0x17000A1B RID: 2587
+	// (get) Token: 0x060061F5 RID: 25077 RVA: 0x0026E85C File Offset: 0x0026CA5C
 	public bool TargetSelf
 	{
 		get
@@ -397,8 +397,8 @@ public class TileEntityPoweredTrigger : TileEntityPowered
 		}
 	}
 
-	// Token: 0x17000A1B RID: 2587
-	// (get) Token: 0x060061D5 RID: 25045 RVA: 0x0026D4E9 File Offset: 0x0026B6E9
+	// Token: 0x17000A1C RID: 2588
+	// (get) Token: 0x060061F6 RID: 25078 RVA: 0x0026E869 File Offset: 0x0026CA69
 	public bool TargetAllies
 	{
 		get
@@ -407,8 +407,8 @@ public class TileEntityPoweredTrigger : TileEntityPowered
 		}
 	}
 
-	// Token: 0x17000A1C RID: 2588
-	// (get) Token: 0x060061D6 RID: 25046 RVA: 0x0026D4F6 File Offset: 0x0026B6F6
+	// Token: 0x17000A1D RID: 2589
+	// (get) Token: 0x060061F7 RID: 25079 RVA: 0x0026E876 File Offset: 0x0026CA76
 	public bool TargetStrangers
 	{
 		get
@@ -417,8 +417,8 @@ public class TileEntityPoweredTrigger : TileEntityPowered
 		}
 	}
 
-	// Token: 0x17000A1D RID: 2589
-	// (get) Token: 0x060061D7 RID: 25047 RVA: 0x0026D503 File Offset: 0x0026B703
+	// Token: 0x17000A1E RID: 2590
+	// (get) Token: 0x060061F8 RID: 25080 RVA: 0x0026E883 File Offset: 0x0026CA83
 	public bool TargetZombies
 	{
 		get
@@ -427,45 +427,45 @@ public class TileEntityPoweredTrigger : TileEntityPowered
 		}
 	}
 
-	// Token: 0x060061D8 RID: 25048 RVA: 0x000EDD14 File Offset: 0x000EBF14
+	// Token: 0x060061F9 RID: 25081 RVA: 0x000EDDC4 File Offset: 0x000EBFC4
 	public override TileEntityType GetTileEntityType()
 	{
 		return TileEntityType.Trigger;
 	}
 
-	// Token: 0x04004C9A RID: 19610
+	// Token: 0x04004CAD RID: 19629
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new const int Version = 18;
 
-	// Token: 0x04004C9B RID: 19611
+	// Token: 0x04004CAE RID: 19630
 	public PowerTrigger.TriggerTypes TriggerType;
 
-	// Token: 0x04004C9C RID: 19612
+	// Token: 0x04004CAF RID: 19631
 	public TileEntityPoweredTrigger.ClientTriggerData ClientData = new TileEntityPoweredTrigger.ClientTriggerData();
 
-	// Token: 0x04004C9D RID: 19613
+	// Token: 0x04004CB0 RID: 19632
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PlatformUserIdentifierAbs ownerID;
 
-	// Token: 0x02000C92 RID: 3218
+	// Token: 0x02000C93 RID: 3219
 	public class ClientTriggerData
 	{
-		// Token: 0x04004C9E RID: 19614
+		// Token: 0x04004CB1 RID: 19633
 		public byte Property1;
 
-		// Token: 0x04004C9F RID: 19615
+		// Token: 0x04004CB2 RID: 19634
 		public byte Property2;
 
-		// Token: 0x04004CA0 RID: 19616
+		// Token: 0x04004CB3 RID: 19635
 		public int TargetType = 3;
 
-		// Token: 0x04004CA1 RID: 19617
+		// Token: 0x04004CB4 RID: 19636
 		public bool ShowTriggerOptions;
 
-		// Token: 0x04004CA2 RID: 19618
+		// Token: 0x04004CB5 RID: 19637
 		public bool ResetTrigger;
 
-		// Token: 0x04004CA3 RID: 19619
+		// Token: 0x04004CB6 RID: 19638
 		public bool HasChanges;
 	}
 }

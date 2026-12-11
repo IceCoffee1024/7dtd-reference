@@ -6,13 +6,13 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockShapeDistantDeco : BlockShapeModelEntity
 {
-	// Token: 0x06000CC0 RID: 3264 RVA: 0x000506CC File Offset: 0x0004E8CC
+	// Token: 0x06000CCA RID: 3274 RVA: 0x00050744 File Offset: 0x0004E944
 	public override void Init(Block _block)
 	{
 		base.Init(_block);
 	}
 
-	// Token: 0x06000CC1 RID: 3265 RVA: 0x000506D5 File Offset: 0x0004E8D5
+	// Token: 0x06000CCB RID: 3275 RVA: 0x0005074D File Offset: 0x0004E94D
 	public override void OnBlockValueChanged(WorldBase _world, Vector3i _blockPos, BlockValue _oldBlockValue, BlockValue _newBlockValue)
 	{
 		if (!DecoManager.Instance.IsEnabled)
@@ -22,7 +22,7 @@ public class BlockShapeDistantDeco : BlockShapeModelEntity
 		}
 	}
 
-	// Token: 0x06000CC2 RID: 3266 RVA: 0x000506EF File Offset: 0x0004E8EF
+	// Token: 0x06000CCC RID: 3276 RVA: 0x00050767 File Offset: 0x0004E967
 	public override void OnBlockAdded(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		if (!DecoManager.Instance.IsEnabled)
@@ -37,7 +37,7 @@ public class BlockShapeDistantDeco : BlockShapeModelEntity
 		DecoManager.Instance.AddDecorationAt((World)_world, _blockValue, _blockPos, true);
 	}
 
-	// Token: 0x06000CC3 RID: 3267 RVA: 0x0005072C File Offset: 0x0004E92C
+	// Token: 0x06000CCD RID: 3277 RVA: 0x000507A4 File Offset: 0x0004E9A4
 	public override void OnBlockRemoved(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		if (!DecoManager.Instance.IsEnabled)
@@ -47,7 +47,7 @@ public class BlockShapeDistantDeco : BlockShapeModelEntity
 		DecoManager.Instance.RemoveDecorationAt(_blockPos);
 	}
 
-	// Token: 0x06000CC4 RID: 3268 RVA: 0x00050754 File Offset: 0x0004E954
+	// Token: 0x06000CCE RID: 3278 RVA: 0x000507CC File Offset: 0x0004E9CC
 	public override void OnBlockLoaded(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		if (!DecoManager.Instance.IsEnabled)
@@ -65,7 +65,7 @@ public class BlockShapeDistantDeco : BlockShapeModelEntity
 		}
 	}
 
-	// Token: 0x06000CC5 RID: 3269 RVA: 0x000507A4 File Offset: 0x0004E9A4
+	// Token: 0x06000CCF RID: 3279 RVA: 0x0005081C File Offset: 0x0004EA1C
 	public override void OnBlockEntityTransformAfterActivated(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, BlockEntityData _ebcd)
 	{
 		if (!DecoManager.Instance.IsEnabled)

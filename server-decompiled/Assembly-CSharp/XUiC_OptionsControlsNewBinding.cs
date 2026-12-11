@@ -5,11 +5,11 @@ using InControl;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000DC2 RID: 3522
+// Token: 0x02000DC3 RID: 3523
 [UnityEngine.Scripting.Preserve]
 public class XUiC_OptionsControlsNewBinding : XUiController
 {
-	// Token: 0x06006AD9 RID: 27353 RVA: 0x002A07C0 File Offset: 0x0029E9C0
+	// Token: 0x06006AFB RID: 27387 RVA: 0x002A1C30 File Offset: 0x0029FE30
 	public override void Init()
 	{
 		base.Init();
@@ -19,21 +19,21 @@ public class XUiC_OptionsControlsNewBinding : XUiController
 		((XUiC_SimpleButton)base.GetChildById("btnGrabBinding")).OnPressed += this.BtnGrabBinding_OnPressed;
 	}
 
-	// Token: 0x06006ADA RID: 27354 RVA: 0x00089949 File Offset: 0x00087B49
+	// Token: 0x06006AFC RID: 27388 RVA: 0x00089A5D File Offset: 0x00087C5D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnCancel_OnPressed(XUiController _sender, int _mouseButton)
 	{
 		this.xui.playerUI.windowManager.Close(this.windowGroup, false);
 	}
 
-	// Token: 0x06006ADB RID: 27355 RVA: 0x002A0846 File Offset: 0x0029EA46
+	// Token: 0x06006AFD RID: 27389 RVA: 0x002A1CB6 File Offset: 0x0029FEB6
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnNewBinding_OnPressed(XUiController _sender, int _mouseButton)
 	{
 		this.startGetBinding();
 	}
 
-	// Token: 0x06006ADC RID: 27356 RVA: 0x002A0850 File Offset: 0x0029EA50
+	// Token: 0x06006AFE RID: 27390 RVA: 0x002A1CC0 File Offset: 0x0029FEC0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnGrabBinding_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -44,7 +44,7 @@ public class XUiC_OptionsControlsNewBinding : XUiController
 		ThreadManager.StartCoroutine(this.closeNextFrame());
 	}
 
-	// Token: 0x06006ADD RID: 27357 RVA: 0x002A08A8 File Offset: 0x0029EAA8
+	// Token: 0x06006AFF RID: 27391 RVA: 0x002A1D18 File Offset: 0x0029FF18
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void startGetBinding()
 	{
@@ -62,7 +62,7 @@ public class XUiC_OptionsControlsNewBinding : XUiController
 		this.action.ListenForBinding();
 	}
 
-	// Token: 0x06006ADE RID: 27358 RVA: 0x002A098B File Offset: 0x0029EB8B
+	// Token: 0x06006B00 RID: 27392 RVA: 0x002A1DFB File Offset: 0x0029FFFB
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void stoppedGetBinding(bool _alsoStopListening = true)
 	{
@@ -75,7 +75,7 @@ public class XUiC_OptionsControlsNewBinding : XUiController
 		GameManager.Instance.SetCursorEnabledOverride(false, false);
 	}
 
-	// Token: 0x06006ADF RID: 27359 RVA: 0x002A09C4 File Offset: 0x0029EBC4
+	// Token: 0x06006B01 RID: 27393 RVA: 0x002A1E34 File Offset: 0x002A0034
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool onBindingReceived(PlayerAction _action, BindingSource _binding)
 	{
@@ -136,7 +136,7 @@ public class XUiC_OptionsControlsNewBinding : XUiController
 		return true;
 	}
 
-	// Token: 0x06006AE0 RID: 27360 RVA: 0x002A0B70 File Offset: 0x0029ED70
+	// Token: 0x06006B02 RID: 27394 RVA: 0x002A1FE0 File Offset: 0x002A01E0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool alreadyBound(BindingSource _binding, PlayerAction _selfAction)
 	{
@@ -212,7 +212,7 @@ public class XUiC_OptionsControlsNewBinding : XUiController
 		return true;
 	}
 
-	// Token: 0x06006AE1 RID: 27361 RVA: 0x002A0EB0 File Offset: 0x0029F0B0
+	// Token: 0x06006B03 RID: 27395 RVA: 0x002A2320 File Offset: 0x002A0520
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator closeNextFrame()
 	{
@@ -221,7 +221,7 @@ public class XUiC_OptionsControlsNewBinding : XUiController
 		yield break;
 	}
 
-	// Token: 0x06006AE2 RID: 27362 RVA: 0x002A0EBF File Offset: 0x0029F0BF
+	// Token: 0x06006B04 RID: 27396 RVA: 0x002A232F File Offset: 0x002A052F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator startNextFrame()
 	{
@@ -230,7 +230,7 @@ public class XUiC_OptionsControlsNewBinding : XUiController
 		yield break;
 	}
 
-	// Token: 0x06006AE3 RID: 27363 RVA: 0x002A0ED0 File Offset: 0x0029F0D0
+	// Token: 0x06006B05 RID: 27397 RVA: 0x002A2340 File Offset: 0x002A0540
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -258,7 +258,7 @@ public class XUiC_OptionsControlsNewBinding : XUiController
 		ThreadManager.StartCoroutine(this.startNextFrame());
 	}
 
-	// Token: 0x06006AE4 RID: 27364 RVA: 0x002A0FEC File Offset: 0x0029F1EC
+	// Token: 0x06006B06 RID: 27398 RVA: 0x002A245C File Offset: 0x002A065C
 	public static void GetNewBinding(XUi _xuiInstance, PlayerAction _action, bool _forController = false)
 	{
 		XUiC_OptionsControlsNewBinding childByType = _xuiInstance.FindWindowGroupByName(XUiC_OptionsControlsNewBinding.id).GetChildByType<XUiC_OptionsControlsNewBinding>();
@@ -267,47 +267,47 @@ public class XUiC_OptionsControlsNewBinding : XUiController
 		_xuiInstance.playerUI.windowManager.Open(childByType.WindowGroup, false);
 	}
 
-	// Token: 0x040051C2 RID: 20930
+	// Token: 0x040051D5 RID: 20949
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string id;
 
-	// Token: 0x040051C3 RID: 20931
+	// Token: 0x040051D6 RID: 20950
 	[XuiBindComponent("forAction", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_Label lblAction;
 
-	// Token: 0x040051C4 RID: 20932
+	// Token: 0x040051D7 RID: 20951
 	[XuiBindComponent("newBindingAbort", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_Label lblAbort;
 
-	// Token: 0x040051C5 RID: 20933
+	// Token: 0x040051D8 RID: 20952
 	[XuiBindComponent("inUse", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_Rect rectInUse;
 
-	// Token: 0x040051C6 RID: 20934
+	// Token: 0x040051D9 RID: 20953
 	[XuiBindComponent("inUseBy", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_Label lblInUseBy;
 
-	// Token: 0x040051C7 RID: 20935
+	// Token: 0x040051DA RID: 20954
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PlayerAction action;
 
-	// Token: 0x040051C8 RID: 20936
+	// Token: 0x040051DB RID: 20955
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PlayerAction conflictingAction;
 
-	// Token: 0x040051C9 RID: 20937
+	// Token: 0x040051DC RID: 20956
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BindingSource binding;
 
-	// Token: 0x040051CA RID: 20938
+	// Token: 0x040051DD RID: 20957
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool forController;
 
-	// Token: 0x040051CB RID: 20939
+	// Token: 0x040051DE RID: 20958
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<BindingSource> bindingAbortActions = new List<BindingSource>
 	{
@@ -318,7 +318,7 @@ public class XUiC_OptionsControlsNewBinding : XUiController
 		new KeyBindingSource(new Key[] { Key.Escape })
 	};
 
-	// Token: 0x040051CC RID: 20940
+	// Token: 0x040051DF RID: 20959
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly BindingSource[] bindingForbidden = new BindingSource[]
 	{

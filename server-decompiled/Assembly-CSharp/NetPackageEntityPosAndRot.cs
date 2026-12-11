@@ -2,12 +2,12 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020007EE RID: 2030
+// Token: 0x020007EF RID: 2031
 [Preserve]
 public class NetPackageEntityPosAndRot : NetPackageEntityTargeted
 {
-	// Token: 0x1700065D RID: 1629
-	// (get) Token: 0x06003BD8 RID: 15320 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x1700065C RID: 1628
+	// (get) Token: 0x06003BF7 RID: 15351 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool ReliableDelivery
 	{
 		get
@@ -16,7 +16,7 @@ public class NetPackageEntityPosAndRot : NetPackageEntityTargeted
 		}
 	}
 
-	// Token: 0x06003BD9 RID: 15321 RVA: 0x00180ED4 File Offset: 0x0017F0D4
+	// Token: 0x06003BF8 RID: 15352 RVA: 0x00181780 File Offset: 0x0017F980
 	public NetPackageEntityPosAndRot Setup(Entity _entity)
 	{
 		base.Setup(_entity.entityId);
@@ -28,7 +28,7 @@ public class NetPackageEntityPosAndRot : NetPackageEntityTargeted
 		return this;
 	}
 
-	// Token: 0x06003BDA RID: 15322 RVA: 0x00180F2C File Offset: 0x0017F12C
+	// Token: 0x06003BF9 RID: 15353 RVA: 0x001817D8 File Offset: 0x0017F9D8
 	public override void read(PooledBinaryReader _br)
 	{
 		base.read(_br);
@@ -45,7 +45,7 @@ public class NetPackageEntityPosAndRot : NetPackageEntityTargeted
 		this.onGround = _br.ReadBoolean();
 	}
 
-	// Token: 0x06003BDB RID: 15323 RVA: 0x00180FC0 File Offset: 0x0017F1C0
+	// Token: 0x06003BFA RID: 15354 RVA: 0x0018186C File Offset: 0x0017FA6C
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -69,7 +69,7 @@ public class NetPackageEntityPosAndRot : NetPackageEntityTargeted
 		_bw.Write(this.onGround);
 	}
 
-	// Token: 0x06003BDC RID: 15324 RVA: 0x001810AC File Offset: 0x0017F2AC
+	// Token: 0x06003BFB RID: 15355 RVA: 0x00181958 File Offset: 0x0017FB58
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -102,23 +102,23 @@ public class NetPackageEntityPosAndRot : NetPackageEntityTargeted
 		entity.onGround = this.onGround;
 	}
 
-	// Token: 0x040030B1 RID: 12465
+	// Token: 0x040030C3 RID: 12483
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Vector3 pos;
 
-	// Token: 0x040030B2 RID: 12466
+	// Token: 0x040030C4 RID: 12484
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Vector3 rot;
 
-	// Token: 0x040030B3 RID: 12467
+	// Token: 0x040030C5 RID: 12485
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool onGround;
 
-	// Token: 0x040030B4 RID: 12468
+	// Token: 0x040030C6 RID: 12486
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Quaternion qrot;
 
-	// Token: 0x040030B5 RID: 12469
+	// Token: 0x040030C7 RID: 12487
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool bUseQRotation;
 }

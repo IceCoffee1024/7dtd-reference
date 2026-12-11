@@ -1,23 +1,24 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Runtime.CompilerServices;
 using Platform;
 using UnityEngine;
 
-// Token: 0x02000620 RID: 1568
+// Token: 0x0200061F RID: 1567
 public class LocalPlayerUI : MonoBehaviour
 {
 	// Token: 0x1400003C RID: 60
-	// (add) Token: 0x06003309 RID: 13065 RVA: 0x0014AB1C File Offset: 0x00148D1C
-	// (remove) Token: 0x0600330A RID: 13066 RVA: 0x0014AB54 File Offset: 0x00148D54
+	// (add) Token: 0x0600331E RID: 13086 RVA: 0x0014B07C File Offset: 0x0014927C
+	// (remove) Token: 0x0600331F RID: 13087 RVA: 0x0014B0B4 File Offset: 0x001492B4
 	public event Action<EntityPlayerLocal> OnEntityPlayerLocalAssigned;
 
 	// Token: 0x1400003D RID: 61
-	// (add) Token: 0x0600330B RID: 13067 RVA: 0x0014AB8C File Offset: 0x00148D8C
-	// (remove) Token: 0x0600330C RID: 13068 RVA: 0x0014ABC4 File Offset: 0x00148DC4
+	// (add) Token: 0x06003320 RID: 13088 RVA: 0x0014B0EC File Offset: 0x001492EC
+	// (remove) Token: 0x06003321 RID: 13089 RVA: 0x0014B124 File Offset: 0x00149324
 	public event Action OnUIShutdown;
 
-	// Token: 0x0600330D RID: 13069 RVA: 0x0014ABF9 File Offset: 0x00148DF9
+	// Token: 0x06003322 RID: 13090 RVA: 0x0014B159 File Offset: 0x00149359
 	public static void QueueUIForNewPlayerEntity(LocalPlayerUI _playerUI)
 	{
 		if (!LocalPlayerUI.playerUIQueueForPendingEntity.Contains(_playerUI))
@@ -26,7 +27,7 @@ public class LocalPlayerUI : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600330E RID: 13070 RVA: 0x0014AC13 File Offset: 0x00148E13
+	// Token: 0x06003323 RID: 13091 RVA: 0x0014B173 File Offset: 0x00149373
 	public static LocalPlayerUI DispatchNewPlayerForUI(EntityPlayerLocal _entityPlayer)
 	{
 		LocalPlayerUI uiforPlayer = LocalPlayerUI.GetUIForPlayer(_entityPlayer);
@@ -34,7 +35,7 @@ public class LocalPlayerUI : MonoBehaviour
 		return uiforPlayer;
 	}
 
-	// Token: 0x0600330F RID: 13071 RVA: 0x0014AC24 File Offset: 0x00148E24
+	// Token: 0x06003324 RID: 13092 RVA: 0x0014B184 File Offset: 0x00149384
 	public static LocalPlayerUI GetUIForPrimaryPlayer()
 	{
 		for (int i = 0; i < LocalPlayerUI.playerUIs.Count; i++)
@@ -48,7 +49,7 @@ public class LocalPlayerUI : MonoBehaviour
 		return null;
 	}
 
-	// Token: 0x06003310 RID: 13072 RVA: 0x0014AC60 File Offset: 0x00148E60
+	// Token: 0x06003325 RID: 13093 RVA: 0x0014B1C0 File Offset: 0x001493C0
 	public static LocalPlayerUI GetUIForPlayer(EntityPlayerLocal _entityPlayer)
 	{
 		if (_entityPlayer == null)
@@ -80,7 +81,7 @@ public class LocalPlayerUI : MonoBehaviour
 		return localPlayerUI;
 	}
 
-	// Token: 0x06003311 RID: 13073 RVA: 0x0014ACF0 File Offset: 0x00148EF0
+	// Token: 0x06003326 RID: 13094 RVA: 0x0014B250 File Offset: 0x00149450
 	public static LocalPlayerUI CreateUIForNewLocalPlayer()
 	{
 		if (!LocalPlayerUI.primaryUI)
@@ -102,6 +103,7 @@ public class LocalPlayerUI : MonoBehaviour
 		}
 		gameObject2.SetActive(true);
 		LocalPlayerUI component2 = gameObject2.GetComponent<LocalPlayerUI>();
+		LocalPlayerUI.mPlayerUI = component2;
 		component2.nguiWindowManager.Show(EnumNGUIWindow.Version, false);
 		GameManager.Instance.AddWindows(component2.windowManager);
 		List<string> list = null;
@@ -115,7 +117,7 @@ public class LocalPlayerUI : MonoBehaviour
 		return component2;
 	}
 
-	// Token: 0x06003312 RID: 13074 RVA: 0x0014AE40 File Offset: 0x00149040
+	// Token: 0x06003327 RID: 13095 RVA: 0x0014B3A4 File Offset: 0x001495A4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void PrepareUIForSplitScreen(Transform _uiTransform)
 	{
@@ -145,7 +147,7 @@ public class LocalPlayerUI : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06003313 RID: 13075 RVA: 0x0014AF18 File Offset: 0x00149118
+	// Token: 0x06003328 RID: 13096 RVA: 0x0014B47C File Offset: 0x0014967C
 	public static bool AnyModalWindowOpen()
 	{
 		for (int i = 0; i < LocalPlayerUI.playerUIs.Count; i++)
@@ -158,7 +160,7 @@ public class LocalPlayerUI : MonoBehaviour
 		return false;
 	}
 
-	// Token: 0x06003314 RID: 13076 RVA: 0x0014AF54 File Offset: 0x00149154
+	// Token: 0x06003329 RID: 13097 RVA: 0x0014B4B8 File Offset: 0x001496B8
 	public void UpdateChildCameraIndices()
 	{
 		int num = 0;
@@ -169,8 +171,8 @@ public class LocalPlayerUI : MonoBehaviour
 		}
 	}
 
-	// Token: 0x1700055E RID: 1374
-	// (get) Token: 0x06003315 RID: 13077 RVA: 0x0014AF8B File Offset: 0x0014918B
+	// Token: 0x1700055D RID: 1373
+	// (get) Token: 0x0600332A RID: 13098 RVA: 0x0014B4EF File Offset: 0x001496EF
 	public static LocalPlayerUI primaryUI
 	{
 		get
@@ -179,17 +181,17 @@ public class LocalPlayerUI : MonoBehaviour
 		}
 	}
 
-	// Token: 0x1700055F RID: 1375
-	// (get) Token: 0x06003316 RID: 13078 RVA: 0x0014AF92 File Offset: 0x00149192
-	// (set) Token: 0x06003317 RID: 13079 RVA: 0x0014AF9A File Offset: 0x0014919A
+	// Token: 0x1700055E RID: 1374
+	// (get) Token: 0x0600332B RID: 13099 RVA: 0x0014B4F6 File Offset: 0x001496F6
+	// (set) Token: 0x0600332C RID: 13100 RVA: 0x0014B4FE File Offset: 0x001496FE
 	public int playerIndex
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x17000560 RID: 1376
-	// (get) Token: 0x06003318 RID: 13080 RVA: 0x0014AFA3 File Offset: 0x001491A3
+	// Token: 0x1700055F RID: 1375
+	// (get) Token: 0x0600332D RID: 13101 RVA: 0x0014B507 File Offset: 0x00149707
 	public static int localPlayerCount
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -199,8 +201,8 @@ public class LocalPlayerUI : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17000561 RID: 1377
-	// (get) Token: 0x06003319 RID: 13081 RVA: 0x0014AFB1 File Offset: 0x001491B1
+	// Token: 0x17000560 RID: 1376
+	// (get) Token: 0x0600332E RID: 13102 RVA: 0x0014B515 File Offset: 0x00149715
 	public PlayerActionsLocal playerInput
 	{
 		get
@@ -219,8 +221,8 @@ public class LocalPlayerUI : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17000562 RID: 1378
-	// (get) Token: 0x0600331A RID: 13082 RVA: 0x0014AFCE File Offset: 0x001491CE
+	// Token: 0x17000561 RID: 1377
+	// (get) Token: 0x0600332F RID: 13103 RVA: 0x0014B532 File Offset: 0x00149732
 	public ActionSetManager ActionSetManager
 	{
 		get
@@ -239,9 +241,9 @@ public class LocalPlayerUI : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17000563 RID: 1379
-	// (get) Token: 0x0600331B RID: 13083 RVA: 0x0014AFEB File Offset: 0x001491EB
-	// (set) Token: 0x0600331C RID: 13084 RVA: 0x0014AFF3 File Offset: 0x001491F3
+	// Token: 0x17000562 RID: 1378
+	// (get) Token: 0x06003330 RID: 13104 RVA: 0x0014B54F File Offset: 0x0014974F
+	// (set) Token: 0x06003331 RID: 13105 RVA: 0x0014B557 File Offset: 0x00149757
 	public EntityPlayerLocal entityPlayer
 	{
 		get
@@ -261,8 +263,8 @@ public class LocalPlayerUI : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17000564 RID: 1380
-	// (get) Token: 0x0600331D RID: 13085 RVA: 0x0014B012 File Offset: 0x00149212
+	// Token: 0x17000563 RID: 1379
+	// (get) Token: 0x06003332 RID: 13106 RVA: 0x0014B576 File Offset: 0x00149776
 	public LocalPlayer localPlayer
 	{
 		get
@@ -275,8 +277,8 @@ public class LocalPlayerUI : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17000565 RID: 1381
-	// (get) Token: 0x0600331E RID: 13086 RVA: 0x0014B02F File Offset: 0x0014922F
+	// Token: 0x17000564 RID: 1380
+	// (get) Token: 0x06003333 RID: 13107 RVA: 0x0014B593 File Offset: 0x00149793
 	public bool isPrimaryUI
 	{
 		get
@@ -285,9 +287,9 @@ public class LocalPlayerUI : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17000566 RID: 1382
-	// (get) Token: 0x0600331F RID: 13087 RVA: 0x0014B037 File Offset: 0x00149237
-	// (set) Token: 0x06003320 RID: 13088 RVA: 0x0014B03F File Offset: 0x0014923F
+	// Token: 0x17000565 RID: 1381
+	// (get) Token: 0x06003334 RID: 13108 RVA: 0x0014B59B File Offset: 0x0014979B
+	// (set) Token: 0x06003335 RID: 13109 RVA: 0x0014B5A3 File Offset: 0x001497A3
 	public bool IsCleanCopy
 	{
 		get
@@ -300,8 +302,8 @@ public class LocalPlayerUI : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17000567 RID: 1383
-	// (get) Token: 0x06003321 RID: 13089 RVA: 0x0014B048 File Offset: 0x00149248
+	// Token: 0x17000566 RID: 1382
+	// (get) Token: 0x06003336 RID: 13110 RVA: 0x0014B5AC File Offset: 0x001497AC
 	public GUIWindowManager windowManager
 	{
 		get
@@ -314,8 +316,8 @@ public class LocalPlayerUI : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17000568 RID: 1384
-	// (get) Token: 0x06003322 RID: 13090 RVA: 0x0014B07C File Offset: 0x0014927C
+	// Token: 0x17000567 RID: 1383
+	// (get) Token: 0x06003337 RID: 13111 RVA: 0x0014B5E0 File Offset: 0x001497E0
 	public NGUIWindowManager nguiWindowManager
 	{
 		get
@@ -328,8 +330,8 @@ public class LocalPlayerUI : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17000569 RID: 1385
-	// (get) Token: 0x06003323 RID: 13091 RVA: 0x0014B0B0 File Offset: 0x001492B0
+	// Token: 0x17000568 RID: 1384
+	// (get) Token: 0x06003338 RID: 13112 RVA: 0x0014B614 File Offset: 0x00149814
 	public UICamera uiCamera
 	{
 		get
@@ -342,8 +344,8 @@ public class LocalPlayerUI : MonoBehaviour
 		}
 	}
 
-	// Token: 0x1700056A RID: 1386
-	// (get) Token: 0x06003324 RID: 13092 RVA: 0x0014B0E4 File Offset: 0x001492E4
+	// Token: 0x17000569 RID: 1385
+	// (get) Token: 0x06003339 RID: 13113 RVA: 0x0014B648 File Offset: 0x00149848
 	public Camera camera
 	{
 		get
@@ -356,8 +358,8 @@ public class LocalPlayerUI : MonoBehaviour
 		}
 	}
 
-	// Token: 0x1700056B RID: 1387
-	// (get) Token: 0x06003325 RID: 13093 RVA: 0x0014B118 File Offset: 0x00149318
+	// Token: 0x1700056A RID: 1386
+	// (get) Token: 0x0600333A RID: 13114 RVA: 0x0014B67C File Offset: 0x0014987C
 	public CursorControllerAbs CursorController
 	{
 		get
@@ -375,8 +377,8 @@ public class LocalPlayerUI : MonoBehaviour
 		}
 	}
 
-	// Token: 0x1700056C RID: 1388
-	// (get) Token: 0x06003326 RID: 13094 RVA: 0x0014B15B File Offset: 0x0014935B
+	// Token: 0x1700056B RID: 1387
+	// (get) Token: 0x0600333B RID: 13115 RVA: 0x0014B6BF File Offset: 0x001498BF
 	public XUi xui
 	{
 		get
@@ -389,7 +391,7 @@ public class LocalPlayerUI : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06003327 RID: 13095 RVA: 0x0014B180 File Offset: 0x00149380
+	// Token: 0x0600333C RID: 13116 RVA: 0x0014B6E4 File Offset: 0x001498E4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Awake()
 	{
@@ -423,7 +425,7 @@ public class LocalPlayerUI : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06003328 RID: 13096 RVA: 0x0014B29B File Offset: 0x0014949B
+	// Token: 0x0600333D RID: 13117 RVA: 0x0014B7FF File Offset: 0x001499FF
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
@@ -437,7 +439,7 @@ public class LocalPlayerUI : MonoBehaviour
 		this.SetupMenuSoftCursor();
 	}
 
-	// Token: 0x06003329 RID: 13097 RVA: 0x0014B2CC File Offset: 0x001494CC
+	// Token: 0x0600333E RID: 13118 RVA: 0x0014B830 File Offset: 0x00149A30
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetupMenuSoftCursor()
 	{
@@ -445,21 +447,21 @@ public class LocalPlayerUI : MonoBehaviour
 		this.CursorController.RefreshBounds();
 	}
 
-	// Token: 0x0600332A RID: 13098 RVA: 0x0014B2FF File Offset: 0x001494FF
+	// Token: 0x0600333F RID: 13119 RVA: 0x0014B863 File Offset: 0x00149A63
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnEnable()
 	{
 		LocalPlayerManager.OnLocalPlayersChanged += this.HandleLocalPlayersChanged;
 	}
 
-	// Token: 0x0600332B RID: 13099 RVA: 0x0014B312 File Offset: 0x00149512
+	// Token: 0x06003340 RID: 13120 RVA: 0x0014B876 File Offset: 0x00149A76
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDisable()
 	{
 		LocalPlayerManager.OnLocalPlayersChanged -= this.HandleLocalPlayersChanged;
 	}
 
-	// Token: 0x0600332C RID: 13100 RVA: 0x0014B328 File Offset: 0x00149528
+	// Token: 0x06003341 RID: 13121 RVA: 0x0014B88C File Offset: 0x00149A8C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DispatchLocalPlayersChanged()
 	{
@@ -475,7 +477,7 @@ public class LocalPlayerUI : MonoBehaviour
 		LocalPlayerManager.LocalPlayersChanged();
 	}
 
-	// Token: 0x0600332D RID: 13101 RVA: 0x0014B370 File Offset: 0x00149570
+	// Token: 0x06003342 RID: 13122 RVA: 0x0014B8D4 File Offset: 0x00149AD4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleLocalPlayersChanged()
 	{
@@ -489,7 +491,7 @@ public class LocalPlayerUI : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600332E RID: 13102 RVA: 0x0014B3D0 File Offset: 0x001495D0
+	// Token: 0x06003343 RID: 13123 RVA: 0x0014B934 File Offset: 0x00149B34
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -867,7 +869,7 @@ public class LocalPlayerUI : MonoBehaviour
 		this.initialRepeat = false;
 	}
 
-	// Token: 0x0600332F RID: 13103 RVA: 0x0014BFF8 File Offset: 0x0014A1F8
+	// Token: 0x06003344 RID: 13124 RVA: 0x0014C55C File Offset: 0x0014A75C
 	public void RefreshNavigationTarget()
 	{
 		LocalPlayerUI.openWindows.Clear();
@@ -907,7 +909,7 @@ public class LocalPlayerUI : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06003330 RID: 13104 RVA: 0x0014C14C File Offset: 0x0014A34C
+	// Token: 0x06003345 RID: 13125 RVA: 0x0014C6B0 File Offset: 0x0014A8B0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDestroy()
 	{
@@ -916,13 +918,17 @@ public class LocalPlayerUI : MonoBehaviour
 		{
 			onUIShutdown();
 		}
+		if (this == LocalPlayerUI.mPlayerUI)
+		{
+			LocalPlayerUI.mPlayerUI = null;
+		}
 		LocalPlayerUI.playerUIs.Remove(this);
 		LocalPlayerUI.navViews.Clear();
 		LocalPlayerUI.openWindows.Clear();
 		this.DispatchLocalPlayersChanged();
 	}
 
-	// Token: 0x06003331 RID: 13105 RVA: 0x0014C185 File Offset: 0x0014A385
+	// Token: 0x06003346 RID: 13126 RVA: 0x0014C707 File Offset: 0x0014A907
 	public void RegisterItemStackGrid(XUiC_ItemStackGrid _grid)
 	{
 		if (this.activeItemStackGrids.Contains(_grid))
@@ -933,14 +939,14 @@ public class LocalPlayerUI : MonoBehaviour
 		this.SortItemStackGrids();
 	}
 
-	// Token: 0x06003332 RID: 13106 RVA: 0x0014C1A8 File Offset: 0x0014A3A8
+	// Token: 0x06003347 RID: 13127 RVA: 0x0014C72A File Offset: 0x0014A92A
 	public void UnregisterItemStackGrid(XUiC_ItemStackGrid _grid)
 	{
 		this.activeItemStackGrids.Remove(_grid);
 		this.SortItemStackGrids();
 	}
 
-	// Token: 0x06003333 RID: 13107 RVA: 0x0014C1BD File Offset: 0x0014A3BD
+	// Token: 0x06003348 RID: 13128 RVA: 0x0014C73F File Offset: 0x0014A93F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SortItemStackGrids()
 	{
@@ -954,7 +960,7 @@ public class LocalPlayerUI : MonoBehaviour
 		});
 	}
 
-	// Token: 0x06003334 RID: 13108 RVA: 0x0014C1EC File Offset: 0x0014A3EC
+	// Token: 0x06003349 RID: 13129 RVA: 0x0014C76C File Offset: 0x0014A96C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool TryItemStackGridNavigation()
 	{
@@ -1016,127 +1022,146 @@ public class LocalPlayerUI : MonoBehaviour
 		return false;
 	}
 
-	// Token: 0x0400284E RID: 10318
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static LocalPlayerUI mPrimaryUI;
+	// Token: 0x0600334A RID: 13130 RVA: 0x0014C8E4 File Offset: 0x0014AAE4
+	public static bool AnyCursorWindowOpen()
+	{
+		return LocalPlayerUI.<AnyCursorWindowOpen>g__CursorOrModalOpen|89_0(LocalPlayerUI.mPrimaryUI) || LocalPlayerUI.<AnyCursorWindowOpen>g__CursorOrModalOpen|89_0(LocalPlayerUI.mPlayerUI);
+	}
 
-	// Token: 0x0400284F RID: 10319
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static LocalPlayerUI mCleanCopy;
-
-	// Token: 0x04002851 RID: 10321
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public EntityPlayerLocal mEntityPlayer;
-
-	// Token: 0x04002852 RID: 10322
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public bool mIsPrimaryUI;
-
-	// Token: 0x04002853 RID: 10323
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public bool mIsCleanCopy;
-
-	// Token: 0x04002854 RID: 10324
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public GUIWindowManager mWindowManager;
-
-	// Token: 0x04002855 RID: 10325
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public NGUIWindowManager mNGUIWindowManager;
+	// Token: 0x0600334D RID: 13133 RVA: 0x0014C988 File Offset: 0x0014AB88
+	[CompilerGenerated]
+	[PublicizedFrom(EAccessModifier.Internal)]
+	public static bool <AnyCursorWindowOpen>g__CursorOrModalOpen|89_0(LocalPlayerUI _ui)
+	{
+		return _ui != null && (_ui.windowManager.IsModalWindowOpen() || _ui.windowManager.IsCursorWindowOpen());
+	}
 
 	// Token: 0x04002856 RID: 10326
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public UICamera mUICamera;
+	public static LocalPlayerUI mPlayerUI;
 
 	// Token: 0x04002857 RID: 10327
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Camera mCamera;
+	public static LocalPlayerUI mPrimaryUI;
 
 	// Token: 0x04002858 RID: 10328
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public CursorControllerAbs mCursorController;
-
-	// Token: 0x04002859 RID: 10329
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public XUi mXUi;
+	public static LocalPlayerUI mCleanCopy;
 
 	// Token: 0x0400285A RID: 10330
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static readonly List<LocalPlayerUI> playerUIs = new List<LocalPlayerUI>();
+	public EntityPlayerLocal mEntityPlayer;
 
 	// Token: 0x0400285B RID: 10331
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static readonly Queue<LocalPlayerUI> playerUIQueueForPendingEntity = new Queue<LocalPlayerUI>();
+	public bool mIsPrimaryUI;
 
 	// Token: 0x0400285C RID: 10332
-	public static readonly ReadOnlyCollection<LocalPlayerUI> PlayerUIs = new ReadOnlyCollection<LocalPlayerUI>(LocalPlayerUI.playerUIs);
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool mIsCleanCopy;
 
 	// Token: 0x0400285D RID: 10333
-	public static bool CreatingCleanCopy;
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public GUIWindowManager mWindowManager;
 
 	// Token: 0x0400285E RID: 10334
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static List<XUiView> navigationCandidates = new List<XUiView>();
+	public NGUIWindowManager mNGUIWindowManager;
 
 	// Token: 0x0400285F RID: 10335
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static List<XUiView> navigationPrimeCandidates = new List<XUiView>();
+	public UICamera mUICamera;
 
 	// Token: 0x04002860 RID: 10336
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static List<XUiView> navigationWrapAroundCandidates = new List<XUiView>();
+	public Camera mCamera;
 
 	// Token: 0x04002861 RID: 10337
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static List<XUiView> navigationWrapAroundPrimeCandidates = new List<XUiView>();
+	public CursorControllerAbs mCursorController;
 
 	// Token: 0x04002862 RID: 10338
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static List<XUiV_Window> openWindows = new List<XUiV_Window>();
+	public XUi mXUi;
 
 	// Token: 0x04002863 RID: 10339
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static List<XUiView> navViews = new List<XUiView>();
+	public static readonly List<LocalPlayerUI> playerUIs = new List<LocalPlayerUI>();
 
 	// Token: 0x04002864 RID: 10340
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const float navigationAngleLimit = 78f;
+	public static readonly Queue<LocalPlayerUI> playerUIQueueForPendingEntity = new Queue<LocalPlayerUI>();
 
 	// Token: 0x04002865 RID: 10341
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Vector2 previousInputVector = Vector2.zero;
+	public static readonly ReadOnlyCollection<LocalPlayerUI> PlayerUIs = new ReadOnlyCollection<LocalPlayerUI>(LocalPlayerUI.playerUIs);
 
 	// Token: 0x04002866 RID: 10342
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float inputRepeatTimer;
+	public static bool CreatingCleanCopy;
 
 	// Token: 0x04002867 RID: 10343
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool initialRepeat;
+	public static List<XUiView> navigationCandidates = new List<XUiView>();
 
 	// Token: 0x04002868 RID: 10344
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static List<XUiView> navigationPrimeCandidates = new List<XUiView>();
+
+	// Token: 0x04002869 RID: 10345
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static List<XUiView> navigationWrapAroundCandidates = new List<XUiView>();
+
+	// Token: 0x0400286A RID: 10346
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static List<XUiView> navigationWrapAroundPrimeCandidates = new List<XUiView>();
+
+	// Token: 0x0400286B RID: 10347
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static List<XUiV_Window> openWindows = new List<XUiV_Window>();
+
+	// Token: 0x0400286C RID: 10348
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static List<XUiView> navViews = new List<XUiView>();
+
+	// Token: 0x0400286D RID: 10349
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public const float navigationAngleLimit = 78f;
+
+	// Token: 0x0400286E RID: 10350
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Vector2 previousInputVector = Vector2.zero;
+
+	// Token: 0x0400286F RID: 10351
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float inputRepeatTimer;
+
+	// Token: 0x04002870 RID: 10352
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool initialRepeat;
+
+	// Token: 0x04002871 RID: 10353
 	public List<XUiC_ItemStackGrid> activeItemStackGrids = new List<XUiC_ItemStackGrid>();
 }

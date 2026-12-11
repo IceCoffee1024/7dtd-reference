@@ -2,10 +2,10 @@
 using System.Collections.ObjectModel;
 using Platform;
 
-// Token: 0x020002CE RID: 718
+// Token: 0x020002CD RID: 717
 public static class ConsoleHelper
 {
-	// Token: 0x06001494 RID: 5268 RVA: 0x0007CB5C File Offset: 0x0007AD5C
+	// Token: 0x0600149E RID: 5278 RVA: 0x0007CBE4 File Offset: 0x0007ADE4
 	public static bool ParseParamBool(string _param, bool _invalidStringsAsFalse = false)
 	{
 		if (_param.EqualsCaseInsensitive("y") || _param.EqualsCaseInsensitive("yes") || _param.EqualsCaseInsensitive("true") || _param.EqualsCaseInsensitive("on") || _param.EqualsCaseInsensitive("1"))
@@ -23,7 +23,7 @@ public static class ConsoleHelper
 		throw new ArgumentException("Not a bool value");
 	}
 
-	// Token: 0x06001495 RID: 5269 RVA: 0x0007CC00 File Offset: 0x0007AE00
+	// Token: 0x0600149F RID: 5279 RVA: 0x0007CC88 File Offset: 0x0007AE88
 	public static Entity ParseParamEntityIdToEntity(string _param, bool _playersOnly = true)
 	{
 		int num;
@@ -45,7 +45,7 @@ public static class ConsoleHelper
 		return null;
 	}
 
-	// Token: 0x06001496 RID: 5270 RVA: 0x0007CC8C File Offset: 0x0007AE8C
+	// Token: 0x060014A0 RID: 5280 RVA: 0x0007CD14 File Offset: 0x0007AF14
 	public static ClientInfo ParseParamEntityIdToClientInfo(string _param)
 	{
 		int num;
@@ -56,14 +56,14 @@ public static class ConsoleHelper
 		return SingletonMonoBehaviour<ConnectionManager>.Instance.Clients.ForEntityId(num);
 	}
 
-	// Token: 0x06001497 RID: 5271 RVA: 0x0007CCB8 File Offset: 0x0007AEB8
+	// Token: 0x060014A1 RID: 5281 RVA: 0x0007CD40 File Offset: 0x0007AF40
 	public static bool ParseParamSteamGroupIdValid(string _param)
 	{
 		ulong num;
 		return _param.Length == 18 && ulong.TryParse(_param, out num);
 	}
 
-	// Token: 0x06001498 RID: 5272 RVA: 0x0007CCDC File Offset: 0x0007AEDC
+	// Token: 0x060014A2 RID: 5282 RVA: 0x0007CD64 File Offset: 0x0007AF64
 	public static bool ParamIsLocalPlayer(string _param, bool _ignoreCase = true, bool _ignoreBlanks = false)
 	{
 		if (GameManager.IsDedicatedServer)
@@ -93,25 +93,25 @@ public static class ConsoleHelper
 		return string.Equals(text, _param, _ignoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal);
 	}
 
-	// Token: 0x06001499 RID: 5273 RVA: 0x0007CD7C File Offset: 0x0007AF7C
+	// Token: 0x060014A3 RID: 5283 RVA: 0x0007CE04 File Offset: 0x0007B004
 	public static ClientInfo ParseParamPlayerName(string _param, bool _ignoreCase = true, bool _ignoreBlanks = false)
 	{
 		return SingletonMonoBehaviour<ConnectionManager>.Instance.Clients.GetForPlayerName(_param, _ignoreCase, _ignoreBlanks);
 	}
 
-	// Token: 0x0600149A RID: 5274 RVA: 0x0007CD90 File Offset: 0x0007AF90
+	// Token: 0x060014A4 RID: 5284 RVA: 0x0007CE18 File Offset: 0x0007B018
 	public static PlatformUserIdentifierAbs ParseParamUserId(string _param)
 	{
 		return PlatformUserIdentifierAbs.FromCombinedString(_param, true);
 	}
 
-	// Token: 0x0600149B RID: 5275 RVA: 0x0007CD99 File Offset: 0x0007AF99
+	// Token: 0x060014A5 RID: 5285 RVA: 0x0007CE21 File Offset: 0x0007B021
 	public static ClientInfo ParseParamIdOrName(string _param, bool _ignoreCase = true, bool _ignoreBlanks = false)
 	{
 		return SingletonMonoBehaviour<ConnectionManager>.Instance.Clients.GetForNameOrId(_param, _ignoreCase, _ignoreBlanks);
 	}
 
-	// Token: 0x0600149C RID: 5276 RVA: 0x0007CDB0 File Offset: 0x0007AFB0
+	// Token: 0x060014A6 RID: 5286 RVA: 0x0007CE38 File Offset: 0x0007B038
 	public static int ParseParamPartialNameOrId(string _param, out PlatformUserIdentifierAbs _id, out ClientInfo _cInfo, bool _sendError = true)
 	{
 		_id = null;

@@ -3,22 +3,22 @@ using System.Collections.Generic;
 using UniLinq;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FB7 RID: 4023
+// Token: 0x02000FB9 RID: 4025
 [Preserve]
 public class XUiC_MaterialStackGrid : XUiController
 {
-	// Token: 0x17000EEC RID: 3820
-	// (get) Token: 0x06007E6F RID: 32367 RVA: 0x00301056 File Offset: 0x002FF256
-	// (set) Token: 0x06007E70 RID: 32368 RVA: 0x0030105E File Offset: 0x002FF25E
+	// Token: 0x17000EEF RID: 3823
+	// (get) Token: 0x06007E95 RID: 32405 RVA: 0x003028BA File Offset: 0x00300ABA
+	// (set) Token: 0x06007E96 RID: 32406 RVA: 0x003028C2 File Offset: 0x00300AC2
 	public int Length
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x17000EED RID: 3821
-	// (get) Token: 0x06007E71 RID: 32369 RVA: 0x00301067 File Offset: 0x002FF267
-	// (set) Token: 0x06007E72 RID: 32370 RVA: 0x0030106F File Offset: 0x002FF26F
+	// Token: 0x17000EF0 RID: 3824
+	// (get) Token: 0x06007E97 RID: 32407 RVA: 0x003028CB File Offset: 0x00300ACB
+	// (set) Token: 0x06007E98 RID: 32408 RVA: 0x003028D3 File Offset: 0x00300AD3
 	public int Page
 	{
 		get
@@ -32,7 +32,7 @@ public class XUiC_MaterialStackGrid : XUiController
 		}
 	}
 
-	// Token: 0x06007E73 RID: 32371 RVA: 0x00301080 File Offset: 0x002FF280
+	// Token: 0x06007E99 RID: 32409 RVA: 0x003028E4 File Offset: 0x00300AE4
 	public override void Init()
 	{
 		base.Init();
@@ -42,7 +42,7 @@ public class XUiC_MaterialStackGrid : XUiController
 		this.bAwakeCalled = true;
 	}
 
-	// Token: 0x06007E74 RID: 32372 RVA: 0x003010B8 File Offset: 0x002FF2B8
+	// Token: 0x06007E9A RID: 32410 RVA: 0x0030291C File Offset: 0x00300B1C
 	public void SetMaterials(List<BlockTextureData> materialIndexList, int newSelectedMaterial = -1)
 	{
 		bool isCreative = GameStats.GetBool(EnumGameStats.IsCreativeMenuEnabled) && GamePrefs.GetBool(EnumGamePrefs.CreativeMenuEnabled);
@@ -101,7 +101,7 @@ public class XUiC_MaterialStackGrid : XUiController
 		}
 	}
 
-	// Token: 0x06007E75 RID: 32373 RVA: 0x003012C2 File Offset: 0x002FF4C2
+	// Token: 0x06007E9B RID: 32411 RVA: 0x00302B26 File Offset: 0x00300D26
 	public override void OnOpen()
 	{
 		if (base.ViewComponent != null && !base.ViewComponent.IsVisible)
@@ -110,7 +110,7 @@ public class XUiC_MaterialStackGrid : XUiController
 		}
 	}
 
-	// Token: 0x06007E76 RID: 32374 RVA: 0x002EE8C1 File Offset: 0x002ECAC1
+	// Token: 0x06007E9C RID: 32412 RVA: 0x002EFFC9 File Offset: 0x002EE1C9
 	public override void OnClose()
 	{
 		if (base.ViewComponent != null && base.ViewComponent.IsVisible)
@@ -119,7 +119,7 @@ public class XUiC_MaterialStackGrid : XUiController
 		}
 	}
 
-	// Token: 0x06007E77 RID: 32375 RVA: 0x003012E8 File Offset: 0x002FF4E8
+	// Token: 0x06007E9D RID: 32413 RVA: 0x00302B4C File Offset: 0x00300D4C
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -139,35 +139,35 @@ public class XUiC_MaterialStackGrid : XUiController
 		}
 	}
 
-	// Token: 0x04005DCF RID: 24015
+	// Token: 0x04005DE4 RID: 24036
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int curPageIdx;
 
-	// Token: 0x04005DD0 RID: 24016
+	// Token: 0x04005DE5 RID: 24037
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int numPages;
 
-	// Token: 0x04005DD1 RID: 24017
+	// Token: 0x04005DE6 RID: 24038
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int page;
 
-	// Token: 0x04005DD3 RID: 24019
+	// Token: 0x04005DE8 RID: 24040
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiController[] materialControllers;
 
-	// Token: 0x04005DD4 RID: 24020
+	// Token: 0x04005DE9 RID: 24041
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int[] materialIndices;
 
-	// Token: 0x04005DD5 RID: 24021
+	// Token: 0x04005DEA RID: 24042
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bAwakeCalled;
 
-	// Token: 0x04005DD6 RID: 24022
+	// Token: 0x04005DEB RID: 24043
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockTextureData selectedMaterial;
 
-	// Token: 0x04005DD7 RID: 24023
+	// Token: 0x04005DEC RID: 24044
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<BlockTextureData> currentList;
 }

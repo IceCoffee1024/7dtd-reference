@@ -4,11 +4,11 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
-// Token: 0x0200111A RID: 4378
+// Token: 0x0200111D RID: 4381
 public class BindingMethodCache
 {
-	// Token: 0x1700104A RID: 4170
-	// (get) Token: 0x06008A92 RID: 35474 RVA: 0x0034EE35 File Offset: 0x0034D035
+	// Token: 0x1700104D RID: 4173
+	// (get) Token: 0x06008ABB RID: 35515 RVA: 0x00350845 File Offset: 0x0034EA45
 	public static BindingMethodCache Instance
 	{
 		get
@@ -22,7 +22,7 @@ public class BindingMethodCache
 		}
 	}
 
-	// Token: 0x06008A93 RID: 35475 RVA: 0x0034EE4C File Offset: 0x0034D04C
+	// Token: 0x06008ABC RID: 35516 RVA: 0x0035085C File Offset: 0x0034EA5C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BindingMethodCache.BindingMethodTypeCache getCacheForType(Type _type)
 	{
@@ -37,7 +37,7 @@ public class BindingMethodCache
 		return bindingMethodTypeCache;
 	}
 
-	// Token: 0x06008A94 RID: 35476 RVA: 0x0034EE98 File Offset: 0x0034D098
+	// Token: 0x06008ABD RID: 35517 RVA: 0x003508A8 File Offset: 0x0034EAA8
 	public void RegisterCustomBindingMethod(string _bindingName, MethodInfo _method)
 	{
 		if (string.IsNullOrEmpty(_bindingName))
@@ -107,25 +107,25 @@ public class BindingMethodCache
 		}
 	}
 
-	// Token: 0x06008A95 RID: 35477 RVA: 0x0034F02E File Offset: 0x0034D22E
+	// Token: 0x06008ABE RID: 35518 RVA: 0x00350A3E File Offset: 0x0034EC3E
 	public bool TryGetBindingDelegate(XUiController _controller, string _bindingName, out XuiBindingDelegate _bindingDelegate)
 	{
 		return this.getCacheForType(_controller.GetType()).TryGetBindingDelegate(_bindingName, out _bindingDelegate);
 	}
 
-	// Token: 0x06008A96 RID: 35478 RVA: 0x0034F043 File Offset: 0x0034D243
+	// Token: 0x06008ABF RID: 35519 RVA: 0x00350A53 File Offset: 0x0034EC53
 	public bool TryGetBindingData(XUiController _controller, string _bindingName, out BindingMethodCache.BindingMethodData _data)
 	{
 		return this.getCacheForType(_controller.GetType()).TryGetBindingData(_bindingName, out _data);
 	}
 
-	// Token: 0x06008A97 RID: 35479 RVA: 0x0034F058 File Offset: 0x0034D258
+	// Token: 0x06008AC0 RID: 35520 RVA: 0x00350A68 File Offset: 0x0034EC68
 	public void LogInitTotal()
 	{
 		Log.Out(string.Format("[XUi] BindingMethodCache total init time: {0:F3} ms", (float)this.mswInit.ElapsedMicroseconds / 1000f));
 	}
 
-	// Token: 0x06008A98 RID: 35480 RVA: 0x0034F080 File Offset: 0x0034D280
+	// Token: 0x06008AC1 RID: 35521 RVA: 0x00350A90 File Offset: 0x0034EC90
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool tryGetBindingObjectDelegate(MethodInfo _method, out XuiBindingDelegate _func, out XuiBindingBoxWriterDelegate _boxWriter, out Func<object> _createBox)
 	{
@@ -180,7 +180,7 @@ public class BindingMethodCache
 		return true;
 	}
 
-	// Token: 0x06008A9B RID: 35483 RVA: 0x0034F38D File Offset: 0x0034D58D
+	// Token: 0x06008AC4 RID: 35524 RVA: 0x00350D9D File Offset: 0x0034EF9D
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static XuiBindingDelegate <tryGetBindingObjectDelegate>g__GetBindingObjectDelegateCoreGeneric|18_0<TController, TValue>(MethodInfo _methodInner) where TController : XUiController
@@ -189,7 +189,7 @@ public class BindingMethodCache
 		return (XUiController _instance) => typedFunc((TController)((object)_instance));
 	}
 
-	// Token: 0x06008A9C RID: 35484 RVA: 0x0034F3BA File Offset: 0x0034D5BA
+	// Token: 0x06008AC5 RID: 35525 RVA: 0x00350DCA File Offset: 0x0034EFCA
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static XuiBindingDelegate <tryGetBindingObjectDelegate>g__GetBindingObjectDelegateCoreBool|18_1<TController>(MethodInfo _methodInner) where TController : XUiController
@@ -205,7 +205,7 @@ public class BindingMethodCache
 		};
 	}
 
-	// Token: 0x06008A9D RID: 35485 RVA: 0x0034F3E7 File Offset: 0x0034D5E7
+	// Token: 0x06008AC6 RID: 35526 RVA: 0x00350DF7 File Offset: 0x0034EFF7
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static XuiBindingDelegate <tryGetBindingObjectDelegate>g__GetBindingObjectDelegateCoreInt|18_2<TController>(MethodInfo _methodInner) where TController : XUiController
@@ -234,7 +234,7 @@ public class BindingMethodCache
 		};
 	}
 
-	// Token: 0x06008A9E RID: 35486 RVA: 0x0034F414 File Offset: 0x0034D614
+	// Token: 0x06008AC7 RID: 35527 RVA: 0x00350E24 File Offset: 0x0034F024
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static XuiBindingDelegate <tryGetBindingObjectDelegate>g__GetBindingObjectDelegateCoreEnum|18_3<TController, TEnum>(MethodInfo _methodInner) where TController : XUiController
@@ -243,7 +243,7 @@ public class BindingMethodCache
 		return (XUiController _instance) => EnumBoxCache<TEnum>.Instance.GetBoxed(typedFunc((TController)((object)_instance)));
 	}
 
-	// Token: 0x06008A9F RID: 35487 RVA: 0x0034F444 File Offset: 0x0034D644
+	// Token: 0x06008AC8 RID: 35528 RVA: 0x00350E54 File Offset: 0x0034F054
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public unsafe static ValueTuple<XuiBindingBoxWriterDelegate, Func<object>> <tryGetBindingObjectDelegate>g__GetBindingBoxWriterCore|18_4<TController, TValue>(MethodInfo _methodInner) where TController : XUiController where TValue : struct
@@ -257,39 +257,39 @@ public class BindingMethodCache
 		return new ValueTuple<XuiBindingBoxWriterDelegate, Func<object>>(xuiBindingBoxWriterDelegate, func);
 	}
 
-	// Token: 0x04006724 RID: 26404
+	// Token: 0x0400673A RID: 26426
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly MicroStopwatch mswInit = new MicroStopwatch(false);
 
-	// Token: 0x04006725 RID: 26405
+	// Token: 0x0400673B RID: 26427
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<Type, BindingMethodCache.BindingMethodTypeCache> cachePerType = new Dictionary<Type, BindingMethodCache.BindingMethodTypeCache>(128);
 
-	// Token: 0x04006726 RID: 26406
+	// Token: 0x0400673C RID: 26428
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<Type, Dictionary<string, XuiBindingDelegate>> customBindingDelegates = new Dictionary<Type, Dictionary<string, XuiBindingDelegate>>();
 
-	// Token: 0x04006727 RID: 26407
+	// Token: 0x0400673D RID: 26429
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static BindingMethodCache instance;
 
-	// Token: 0x04006728 RID: 26408
+	// Token: 0x0400673E RID: 26430
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly object boxed0 = 0;
 
-	// Token: 0x04006729 RID: 26409
+	// Token: 0x0400673F RID: 26431
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly object boxed1 = 1;
 
-	// Token: 0x0400672A RID: 26410
+	// Token: 0x04006740 RID: 26432
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly object boxedFalse = false;
 
-	// Token: 0x0400672B RID: 26411
+	// Token: 0x04006741 RID: 26433
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly object boxedTrue = true;
 
-	// Token: 0x0400672C RID: 26412
+	// Token: 0x04006742 RID: 26434
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly HashSet<Type> reusableBoxStructTypes = new HashSet<Type>
 	{
@@ -305,10 +305,10 @@ public class BindingMethodCache
 		typeof(Vector3Int)
 	};
 
-	// Token: 0x0200111B RID: 4379
+	// Token: 0x0200111E RID: 4382
 	public class BindingMethodData
 	{
-		// Token: 0x06008AA0 RID: 35488 RVA: 0x0034F493 File Offset: 0x0034D693
+		// Token: 0x06008AC9 RID: 35529 RVA: 0x00350EA3 File Offset: 0x0034F0A3
 		public BindingMethodData(string _definingController, XuiBindingDelegate _delegate, XuiBindingBoxWriterDelegate _boxWriter = null, Func<object> _createBox = null)
 		{
 			this.DefiningController = _definingController;
@@ -317,30 +317,30 @@ public class BindingMethodCache
 			this.CreateBox = _createBox;
 		}
 
-		// Token: 0x0400672D RID: 26413
+		// Token: 0x04006743 RID: 26435
 		public readonly string DefiningController;
 
-		// Token: 0x0400672E RID: 26414
+		// Token: 0x04006744 RID: 26436
 		public readonly XuiBindingDelegate Delegate;
 
-		// Token: 0x0400672F RID: 26415
+		// Token: 0x04006745 RID: 26437
 		public readonly XuiBindingBoxWriterDelegate BoxWriter;
 
-		// Token: 0x04006730 RID: 26416
+		// Token: 0x04006746 RID: 26438
 		public readonly Func<object> CreateBox;
 	}
 
-	// Token: 0x0200111C RID: 4380
+	// Token: 0x0200111F RID: 4383
 	public class BindingMethodTypeCache
 	{
-		// Token: 0x06008AA1 RID: 35489 RVA: 0x0034F4B8 File Offset: 0x0034D6B8
+		// Token: 0x06008ACA RID: 35530 RVA: 0x00350EC8 File Offset: 0x0034F0C8
 		public BindingMethodTypeCache(Type _controllerType, BindingMethodCache _owner)
 		{
 			this.controllerType = _controllerType;
 			this.initCacheForController(_owner);
 		}
 
-		// Token: 0x06008AA2 RID: 35490 RVA: 0x0034F4E0 File Offset: 0x0034D6E0
+		// Token: 0x06008ACB RID: 35531 RVA: 0x00350EF0 File Offset: 0x0034F0F0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void initCacheForController(BindingMethodCache _owner)
 		{
@@ -370,7 +370,7 @@ public class BindingMethodCache
 			}
 		}
 
-		// Token: 0x06008AA3 RID: 35491 RVA: 0x0034F61C File Offset: 0x0034D81C
+		// Token: 0x06008ACC RID: 35532 RVA: 0x0035102C File Offset: 0x0034F22C
 		public bool TryGetBindingDelegate(string _bindingName, out XuiBindingDelegate _bindingDelegate)
 		{
 			BindingMethodCache.BindingMethodData bindingMethodData;
@@ -383,13 +383,13 @@ public class BindingMethodCache
 			return false;
 		}
 
-		// Token: 0x06008AA4 RID: 35492 RVA: 0x0034F647 File Offset: 0x0034D847
+		// Token: 0x06008ACD RID: 35533 RVA: 0x00351057 File Offset: 0x0034F257
 		public bool TryGetBindingData(string _bindingName, out BindingMethodCache.BindingMethodData _data)
 		{
 			return this.methods.TryGetValue(_bindingName, out _data);
 		}
 
-		// Token: 0x06008AA5 RID: 35493 RVA: 0x0034F658 File Offset: 0x0034D858
+		// Token: 0x06008ACE RID: 35534 RVA: 0x00351068 File Offset: 0x0034F268
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void <initCacheForController>g__PropertyFoundCallback|3_0(PropertyInfo _property, bool _hasMultiple, XuiXmlBindingAttribute _bindingAttribute)
@@ -409,7 +409,7 @@ public class BindingMethodCache
 			this.<initCacheForController>g__MethodFoundCallback|3_1(getMethod, _hasMultiple, _bindingAttribute);
 		}
 
-		// Token: 0x06008AA6 RID: 35494 RVA: 0x0034F6C0 File Offset: 0x0034D8C0
+		// Token: 0x06008ACF RID: 35535 RVA: 0x003510D0 File Offset: 0x0034F2D0
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void <initCacheForController>g__MethodFoundCallback|3_1(MethodInfo _method, bool _hasMultiple, XuiXmlBindingAttribute _bindingAttribute)
@@ -447,11 +447,11 @@ public class BindingMethodCache
 			this.methods[_bindingAttribute.BindingName] = bindingMethodData;
 		}
 
-		// Token: 0x04006731 RID: 26417
+		// Token: 0x04006747 RID: 26439
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Type controllerType;
 
-		// Token: 0x04006732 RID: 26418
+		// Token: 0x04006748 RID: 26440
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Dictionary<string, BindingMethodCache.BindingMethodData> methods = new Dictionary<string, BindingMethodCache.BindingMethodData>(64, StringComparer.Ordinal);
 	}

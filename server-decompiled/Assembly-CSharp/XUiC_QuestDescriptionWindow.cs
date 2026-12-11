@@ -1,13 +1,13 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FFA RID: 4090
+// Token: 0x02000FFC RID: 4092
 [Preserve]
 public class XUiC_QuestDescriptionWindow : XUiController
 {
-	// Token: 0x17000F19 RID: 3865
-	// (get) Token: 0x06008076 RID: 32886 RVA: 0x0030CD80 File Offset: 0x0030AF80
-	// (set) Token: 0x06008077 RID: 32887 RVA: 0x0030CD88 File Offset: 0x0030AF88
+	// Token: 0x17000F1C RID: 3868
+	// (get) Token: 0x0600809C RID: 32924 RVA: 0x0030E5EC File Offset: 0x0030C7EC
+	// (set) Token: 0x0600809D RID: 32925 RVA: 0x0030E5F4 File Offset: 0x0030C7F4
 	public Quest CurrentQuest
 	{
 		get
@@ -22,14 +22,14 @@ public class XUiC_QuestDescriptionWindow : XUiController
 		}
 	}
 
-	// Token: 0x06008078 RID: 32888 RVA: 0x0030CDB3 File Offset: 0x0030AFB3
+	// Token: 0x0600809E RID: 32926 RVA: 0x0030E61F File Offset: 0x0030C81F
 	public override void Init()
 	{
 		base.Init();
 		this.xuiQuestDescriptionLabel = Localization.Get("xuiDescriptionLabel", false, null);
 	}
 
-	// Token: 0x06008079 RID: 32889 RVA: 0x0030CDD0 File Offset: 0x0030AFD0
+	// Token: 0x0600809F RID: 32927 RVA: 0x0030E63C File Offset: 0x0030C83C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -81,7 +81,7 @@ public class XUiC_QuestDescriptionWindow : XUiController
 		return true;
 	}
 
-	// Token: 0x0600807A RID: 32890 RVA: 0x0030CF72 File Offset: 0x0030B172
+	// Token: 0x060080A0 RID: 32928 RVA: 0x0030E7DE File Offset: 0x0030C9DE
 	public void SetQuest(XUiC_QuestEntry questEntry)
 	{
 		this.entry = questEntry;
@@ -93,23 +93,23 @@ public class XUiC_QuestDescriptionWindow : XUiController
 		this.CurrentQuest = null;
 	}
 
-	// Token: 0x04005F35 RID: 24373
+	// Token: 0x04005F4A RID: 24394
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_QuestEntry entry;
 
-	// Token: 0x04005F36 RID: 24374
+	// Token: 0x04005F4B RID: 24395
 	[PublicizedFrom(EAccessModifier.Private)]
 	public QuestClass questClass;
 
-	// Token: 0x04005F37 RID: 24375
+	// Token: 0x04005F4C RID: 24396
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string xuiQuestDescriptionLabel;
 
-	// Token: 0x04005F38 RID: 24376
+	// Token: 0x04005F4D RID: 24397
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Quest currentQuest;
 
-	// Token: 0x04005F39 RID: 24377
+	// Token: 0x04005F4E RID: 24398
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<string, string, string> questtitleFormatter = new CachedStringFormatter<string, string, string>((string _s, string _s1, string _s2) => string.Format("{0} : {1} {2}", _s, _s1, _s2));
 }

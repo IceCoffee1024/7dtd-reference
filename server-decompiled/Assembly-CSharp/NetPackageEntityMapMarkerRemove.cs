@@ -2,12 +2,12 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020007EB RID: 2027
+// Token: 0x020007EC RID: 2028
 [Preserve]
 public class NetPackageEntityMapMarkerRemove : NetPackage
 {
-	// Token: 0x1700065C RID: 1628
-	// (get) Token: 0x06003BCB RID: 15307 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x1700065B RID: 1627
+	// (get) Token: 0x06003BEA RID: 15338 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -16,7 +16,7 @@ public class NetPackageEntityMapMarkerRemove : NetPackage
 		}
 	}
 
-	// Token: 0x06003BCC RID: 15308 RVA: 0x00180A17 File Offset: 0x0017EC17
+	// Token: 0x06003BEB RID: 15339 RVA: 0x001812C3 File Offset: 0x0017F4C3
 	public NetPackageEntityMapMarkerRemove Setup(EnumMapObjectType _mapObjectType, int _entityId)
 	{
 		this.mapObjectType = _mapObjectType;
@@ -25,7 +25,7 @@ public class NetPackageEntityMapMarkerRemove : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003BCD RID: 15309 RVA: 0x00180A2F File Offset: 0x0017EC2F
+	// Token: 0x06003BEC RID: 15340 RVA: 0x001812DB File Offset: 0x0017F4DB
 	public NetPackageEntityMapMarkerRemove Setup(EnumMapObjectType _mapObjectType, Vector3 _position)
 	{
 		this.mapObjectType = _mapObjectType;
@@ -34,7 +34,7 @@ public class NetPackageEntityMapMarkerRemove : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003BCE RID: 15310 RVA: 0x00180A47 File Offset: 0x0017EC47
+	// Token: 0x06003BED RID: 15341 RVA: 0x001812F3 File Offset: 0x0017F4F3
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.RemoveByType = (NetPackageEntityMapMarkerRemove.RemoveByTypes)_reader.ReadInt32();
@@ -49,7 +49,7 @@ public class NetPackageEntityMapMarkerRemove : NetPackage
 		this.mapObjectType = (EnumMapObjectType)_reader.ReadInt32();
 	}
 
-	// Token: 0x06003BCF RID: 15311 RVA: 0x00180A84 File Offset: 0x0017EC84
+	// Token: 0x06003BEE RID: 15342 RVA: 0x00181330 File Offset: 0x0017F530
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -65,7 +65,7 @@ public class NetPackageEntityMapMarkerRemove : NetPackage
 		_writer.Write((int)this.mapObjectType);
 	}
 
-	// Token: 0x06003BD0 RID: 15312 RVA: 0x00180AD2 File Offset: 0x0017ECD2
+	// Token: 0x06003BEF RID: 15343 RVA: 0x0018137E File Offset: 0x0017F57E
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -80,29 +80,29 @@ public class NetPackageEntityMapMarkerRemove : NetPackage
 		_world.ObjectOnMapRemove(this.mapObjectType, this.position);
 	}
 
-	// Token: 0x040030A1 RID: 12449
+	// Token: 0x040030B3 RID: 12467
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int entityId;
 
-	// Token: 0x040030A2 RID: 12450
+	// Token: 0x040030B4 RID: 12468
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 position;
 
-	// Token: 0x040030A3 RID: 12451
+	// Token: 0x040030B5 RID: 12469
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EnumMapObjectType mapObjectType;
 
-	// Token: 0x040030A4 RID: 12452
+	// Token: 0x040030B6 RID: 12470
 	[PublicizedFrom(EAccessModifier.Private)]
 	public NetPackageEntityMapMarkerRemove.RemoveByTypes RemoveByType;
 
-	// Token: 0x020007EC RID: 2028
+	// Token: 0x020007ED RID: 2029
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum RemoveByTypes
 	{
-		// Token: 0x040030A6 RID: 12454
+		// Token: 0x040030B8 RID: 12472
 		EntityID,
-		// Token: 0x040030A7 RID: 12455
+		// Token: 0x040030B9 RID: 12473
 		Position
 	}
 }

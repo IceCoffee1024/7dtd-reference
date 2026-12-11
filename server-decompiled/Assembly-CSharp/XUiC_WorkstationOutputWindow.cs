@@ -3,11 +3,11 @@ using Audio;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020010F6 RID: 4342
+// Token: 0x020010F8 RID: 4344
 [Preserve]
 public class XUiC_WorkstationOutputWindow : XUiController
 {
-	// Token: 0x060089DF RID: 35295 RVA: 0x0034B188 File Offset: 0x00349388
+	// Token: 0x06008A05 RID: 35333 RVA: 0x0034CAC8 File Offset: 0x0034ACC8
 	public override void Init()
 	{
 		base.Init();
@@ -37,7 +37,7 @@ public class XUiC_WorkstationOutputWindow : XUiController
 		}
 	}
 
-	// Token: 0x060089E0 RID: 35296 RVA: 0x0034B200 File Offset: 0x00349400
+	// Token: 0x06008A06 RID: 35334 RVA: 0x0034CB40 File Offset: 0x0034AD40
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -48,11 +48,11 @@ public class XUiC_WorkstationOutputWindow : XUiController
 		}
 	}
 
-	// Token: 0x0400668D RID: 26253
+	// Token: 0x040066A2 RID: 26274
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_WorkstationOutputGrid outputGrid;
 
-	// Token: 0x0400668E RID: 26254
+	// Token: 0x040066A3 RID: 26275
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ContainerStandardControls controls;
 }

@@ -4,11 +4,11 @@ using Epic.OnlineServices.Connect;
 
 namespace Platform.EOS
 {
-	// Token: 0x02001D49 RID: 7497
+	// Token: 0x02001D6A RID: 7530
 	public class AuthClient : IAuthenticationClient
 	{
-		// Token: 0x17001C56 RID: 7254
-		// (get) Token: 0x0600DE2F RID: 56879 RVA: 0x004F0235 File Offset: 0x004EE435
+		// Token: 0x17001C78 RID: 7288
+		// (get) Token: 0x0600DF01 RID: 57089 RVA: 0x004F4789 File Offset: 0x004F2989
 		public ConnectInterface connectInterface
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -18,13 +18,13 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DE30 RID: 56880 RVA: 0x004F024C File Offset: 0x004EE44C
+		// Token: 0x0600DF02 RID: 57090 RVA: 0x004F47A0 File Offset: 0x004F29A0
 		public void Init(IPlatform _owner)
 		{
 			this.owner = _owner;
 		}
 
-		// Token: 0x0600DE31 RID: 56881 RVA: 0x004F0258 File Offset: 0x004EE458
+		// Token: 0x0600DF03 RID: 57091 RVA: 0x004F47AC File Offset: 0x004F29AC
 		public string GetAuthTicket()
 		{
 			EosHelpers.AssertMainThread("ACl.Get");
@@ -43,7 +43,7 @@ namespace Platform.EOS
 			return (idToken != null) ? idToken.GetValueOrDefault().JsonWebToken : null;
 		}
 
-		// Token: 0x0600DE32 RID: 56882 RVA: 0x004F0314 File Offset: 0x004EE514
+		// Token: 0x0600DF04 RID: 57092 RVA: 0x004F4868 File Offset: 0x004F2A68
 		public void AuthenticateServer(ClientAuthenticateServerContext _context)
 		{
 			AuthClient.<>c__DisplayClass5_0 CS$<>8__locals1 = new AuthClient.<>c__DisplayClass5_0();
@@ -89,12 +89,12 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DE33 RID: 56883 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600DF05 RID: 57093 RVA: 0x000027FC File Offset: 0x000009FC
 		public void Destroy()
 		{
 		}
 
-		// Token: 0x0400A7B8 RID: 42936
+		// Token: 0x0400A84E RID: 43086
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IPlatform owner;
 	}

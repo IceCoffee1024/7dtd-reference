@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F10 RID: 3856
+// Token: 0x02000F12 RID: 3858
 [Preserve]
 public class XUiC_CollectorFuelGrid : XUiC_VariableHeightGrid, ITileEntityChangedListener
 {
-	// Token: 0x17000E35 RID: 3637
-	// (get) Token: 0x0600783A RID: 30778 RVA: 0x002D88D4 File Offset: 0x002D6AD4
+	// Token: 0x17000E37 RID: 3639
+	// (get) Token: 0x0600785F RID: 30815 RVA: 0x002D9FB0 File Offset: 0x002D81B0
 	public override XUiC_ItemStack.StackLocationTypes StackLocation
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -21,7 +21,7 @@ public class XUiC_CollectorFuelGrid : XUiC_VariableHeightGrid, ITileEntityChange
 		}
 	}
 
-	// Token: 0x0600783B RID: 30779 RVA: 0x002D88F4 File Offset: 0x002D6AF4
+	// Token: 0x06007860 RID: 30816 RVA: 0x002D9FD0 File Offset: 0x002D81D0
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -38,7 +38,7 @@ public class XUiC_CollectorFuelGrid : XUiC_VariableHeightGrid, ITileEntityChange
 		this.xui.currentCollectorCatalystGrid = this;
 	}
 
-	// Token: 0x0600783C RID: 30780 RVA: 0x002D8930 File Offset: 0x002D6B30
+	// Token: 0x06007861 RID: 30817 RVA: 0x002DA00C File Offset: 0x002D820C
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -55,7 +55,7 @@ public class XUiC_CollectorFuelGrid : XUiC_VariableHeightGrid, ITileEntityChange
 		this.xui.currentCollectorCatalystGrid = null;
 	}
 
-	// Token: 0x0600783D RID: 30781 RVA: 0x002D896C File Offset: 0x002D6B6C
+	// Token: 0x06007862 RID: 30818 RVA: 0x002DA048 File Offset: 0x002D8248
 	public override bool ParseAttribute(string _name, string _value)
 	{
 		bool flag;
@@ -74,7 +74,7 @@ public class XUiC_CollectorFuelGrid : XUiC_VariableHeightGrid, ITileEntityChange
 		return flag;
 	}
 
-	// Token: 0x0600783E RID: 30782 RVA: 0x002D89AC File Offset: 0x002D6BAC
+	// Token: 0x06007863 RID: 30819 RVA: 0x002DA088 File Offset: 0x002D8288
 	public bool TryAddFuel(ItemClass newItemClass, ItemStack newItemStack)
 	{
 		string text = "";
@@ -136,7 +136,7 @@ public class XUiC_CollectorFuelGrid : XUiC_VariableHeightGrid, ITileEntityChange
 		return newItemStack.count == 0;
 	}
 
-	// Token: 0x0600783F RID: 30783 RVA: 0x002D8AE8 File Offset: 0x002D6CE8
+	// Token: 0x06007864 RID: 30820 RVA: 0x002DA1C4 File Offset: 0x002D83C4
 	public override void Init()
 	{
 		base.Init();
@@ -153,7 +153,7 @@ public class XUiC_CollectorFuelGrid : XUiC_VariableHeightGrid, ITileEntityChange
 		}
 	}
 
-	// Token: 0x06007840 RID: 30784 RVA: 0x002D8B84 File Offset: 0x002D6D84
+	// Token: 0x06007865 RID: 30821 RVA: 0x002DA260 File Offset: 0x002D8460
 	public void SetTileEntity(TileEntityCollector te)
 	{
 		this.tileEntity = te;
@@ -192,7 +192,7 @@ public class XUiC_CollectorFuelGrid : XUiC_VariableHeightGrid, ITileEntityChange
 		}
 	}
 
-	// Token: 0x06007841 RID: 30785 RVA: 0x002D8C90 File Offset: 0x002D6E90
+	// Token: 0x06007866 RID: 30822 RVA: 0x002DA36C File Offset: 0x002D856C
 	public int GetHeight()
 	{
 		if (this.tileEntity != null)
@@ -210,7 +210,7 @@ public class XUiC_CollectorFuelGrid : XUiC_VariableHeightGrid, ITileEntityChange
 		return 0;
 	}
 
-	// Token: 0x06007842 RID: 30786 RVA: 0x002D8CD0 File Offset: 0x002D6ED0
+	// Token: 0x06007867 RID: 30823 RVA: 0x002DA3AC File Offset: 0x002D85AC
 	public void OnTileEntityChanged(ITileEntity te)
 	{
 		TileEntityCollector tileEntityCollector = te as TileEntityCollector;
@@ -232,7 +232,7 @@ public class XUiC_CollectorFuelGrid : XUiC_VariableHeightGrid, ITileEntityChange
 		}
 	}
 
-	// Token: 0x06007843 RID: 30787 RVA: 0x002D8D30 File Offset: 0x002D6F30
+	// Token: 0x06007868 RID: 30824 RVA: 0x002DA40C File Offset: 0x002D860C
 	public override void HandleSlotChangedEvent(int slotNumber, ItemStack stack)
 	{
 		ItemStack[] uislots = this.getUISlots();
@@ -262,7 +262,7 @@ public class XUiC_CollectorFuelGrid : XUiC_VariableHeightGrid, ITileEntityChange
 		}
 	}
 
-	// Token: 0x06007844 RID: 30788 RVA: 0x002D8DC0 File Offset: 0x002D6FC0
+	// Token: 0x06007869 RID: 30825 RVA: 0x002DA49C File Offset: 0x002D869C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void UpdateBackend(ItemStack[] stackList)
 	{
@@ -283,7 +283,7 @@ public class XUiC_CollectorFuelGrid : XUiC_VariableHeightGrid, ITileEntityChange
 		this.windowGroup.Controller.SetAllChildrenDirty();
 	}
 
-	// Token: 0x06007845 RID: 30789 RVA: 0x002D8E19 File Offset: 0x002D7019
+	// Token: 0x0600786A RID: 30826 RVA: 0x002DA4F5 File Offset: 0x002D86F5
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -295,36 +295,36 @@ public class XUiC_CollectorFuelGrid : XUiC_VariableHeightGrid, ITileEntityChange
 		return base.GetBindingValueInternal(ref _value, _bindingName);
 	}
 
-	// Token: 0x04005930 RID: 22832
+	// Token: 0x04005945 RID: 22853
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public new TileEntityCollector tileEntity;
 
-	// Token: 0x04005931 RID: 22833
+	// Token: 0x04005946 RID: 22854
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public BlockCollector blockCollector;
 
-	// Token: 0x04005932 RID: 22834
+	// Token: 0x04005947 RID: 22855
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_CollectorFuelGrid.FuelBehavior fuelBehavior;
 
-	// Token: 0x04005933 RID: 22835
+	// Token: 0x04005948 RID: 22856
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite[] previewSprites;
 
-	// Token: 0x04005934 RID: 22836
+	// Token: 0x04005949 RID: 22857
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int collectorFuelGridLength;
 
-	// Token: 0x04005935 RID: 22837
+	// Token: 0x0400594A RID: 22858
 	public XUiC_CollectorFuelWindow Owner;
 
-	// Token: 0x02000F11 RID: 3857
+	// Token: 0x02000F13 RID: 3859
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum FuelBehavior
 	{
-		// Token: 0x04005937 RID: 22839
+		// Token: 0x0400594C RID: 22860
 		Fuel,
-		// Token: 0x04005938 RID: 22840
+		// Token: 0x0400594D RID: 22861
 		Catalyst
 	}
 }

@@ -5,10 +5,10 @@ using System.Xml.Linq;
 using DynamicMusic;
 using MusicUtils.Enums;
 
-// Token: 0x02000D1D RID: 3357
+// Token: 0x02000D1E RID: 3358
 public class DMSContentFromXml
 {
-	// Token: 0x060065EB RID: 26091 RVA: 0x0028205F File Offset: 0x0028025F
+	// Token: 0x0600660C RID: 26124 RVA: 0x002833D7 File Offset: 0x002815D7
 	public static IEnumerator Load(XmlFile _xmlFile)
 	{
 		XElement root = _xmlFile.XmlDoc.Root;

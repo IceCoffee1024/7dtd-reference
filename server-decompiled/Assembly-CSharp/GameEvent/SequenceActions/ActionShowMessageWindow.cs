@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A1E RID: 6686
+	// Token: 0x02001A30 RID: 6704
 	[Preserve]
 	public class ActionShowMessageWindow : ActionBaseClientAction
 	{
-		// Token: 0x0600CC04 RID: 52228 RVA: 0x004A7923 File Offset: 0x004A5B23
+		// Token: 0x0600CC74 RID: 52340 RVA: 0x004AAC5B File Offset: 0x004A8E5B
 		public override void OnClientPerform(Entity target)
 		{
 			if (target is EntityPlayerLocal)
@@ -16,7 +16,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CC05 RID: 52229 RVA: 0x004A795F File Offset: 0x004A5B5F
+		// Token: 0x0600CC75 RID: 52341 RVA: 0x004AAC97 File Offset: 0x004A8E97
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -24,7 +24,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseString(ActionShowMessageWindow.PropTitle, ref this.title);
 		}
 
-		// Token: 0x0600CC06 RID: 52230 RVA: 0x004A798A File Offset: 0x004A5B8A
+		// Token: 0x0600CC76 RID: 52342 RVA: 0x004AACC2 File Offset: 0x004A8EC2
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -36,19 +36,19 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009A95 RID: 39573
+		// Token: 0x04009B00 RID: 39680
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static string PropMessage = "message";
 
-		// Token: 0x04009A96 RID: 39574
+		// Token: 0x04009B01 RID: 39681
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static string PropTitle = "title";
 
-		// Token: 0x04009A97 RID: 39575
+		// Token: 0x04009B02 RID: 39682
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string message = "";
 
-		// Token: 0x04009A98 RID: 39576
+		// Token: 0x04009B03 RID: 39683
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string title = "";
 	}

@@ -2,11 +2,11 @@
 using System.Xml.Linq;
 using UnityEngine.Scripting;
 
-// Token: 0x02000704 RID: 1796
+// Token: 0x02000703 RID: 1795
 [Preserve]
 public class MinEventActionSetOverrideLoot : MinEventActionTargetedBase
 {
-	// Token: 0x0600370D RID: 14093 RVA: 0x0016A988 File Offset: 0x00168B88
+	// Token: 0x06003725 RID: 14117 RVA: 0x0016AF84 File Offset: 0x00169184
 	public override void Execute(MinEventParams _params)
 	{
 		if (!SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -34,7 +34,7 @@ public class MinEventActionSetOverrideLoot : MinEventActionTargetedBase
 		}
 	}
 
-	// Token: 0x0600370E RID: 14094 RVA: 0x0016AA34 File Offset: 0x00168C34
+	// Token: 0x06003726 RID: 14118 RVA: 0x0016B030 File Offset: 0x00169230
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -46,7 +46,7 @@ public class MinEventActionSetOverrideLoot : MinEventActionTargetedBase
 		return flag;
 	}
 
-	// Token: 0x04002C3A RID: 11322
+	// Token: 0x04002C45 RID: 11333
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string altLoot = "";
 }

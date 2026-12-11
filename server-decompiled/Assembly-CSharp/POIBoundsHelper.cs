@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02000553 RID: 1363
+// Token: 0x02000552 RID: 1362
 public class POIBoundsHelper : MonoBehaviour
 {
-	// Token: 0x06002C5F RID: 11359 RVA: 0x0011A118 File Offset: 0x00118318
+	// Token: 0x06002C70 RID: 11376 RVA: 0x0011A2A8 File Offset: 0x001184A8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Awake()
 	{
@@ -25,7 +25,7 @@ public class POIBoundsHelper : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002C60 RID: 11360 RVA: 0x0011A23C File Offset: 0x0011843C
+	// Token: 0x06002C71 RID: 11377 RVA: 0x0011A3CC File Offset: 0x001185CC
 	public void SetSidesVisible(bool visible)
 	{
 		for (int i = 0; i < this.SideHelpers.Count; i++)
@@ -34,7 +34,7 @@ public class POIBoundsHelper : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002C61 RID: 11361 RVA: 0x0011A278 File Offset: 0x00118478
+	// Token: 0x06002C72 RID: 11378 RVA: 0x0011A408 File Offset: 0x00118608
 	public void SetPosition(Vector3 position, Vector3 size)
 	{
 		base.transform.position = position;
@@ -44,7 +44,7 @@ public class POIBoundsHelper : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002C62 RID: 11362 RVA: 0x0011A2BC File Offset: 0x001184BC
+	// Token: 0x06002C73 RID: 11379 RVA: 0x0011A44C File Offset: 0x0011864C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -89,7 +89,7 @@ public class POIBoundsHelper : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002C63 RID: 11363 RVA: 0x0011A40A File Offset: 0x0011860A
+	// Token: 0x06002C74 RID: 11380 RVA: 0x0011A59A File Offset: 0x0011879A
 	public void AddSideEntered(POIBoundsSideHelper side)
 	{
 		if (!this.ActivatedHelpers.Contains(side))
@@ -103,7 +103,7 @@ public class POIBoundsHelper : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002C64 RID: 11364 RVA: 0x0011A442 File Offset: 0x00118642
+	// Token: 0x06002C75 RID: 11381 RVA: 0x0011A5D2 File Offset: 0x001187D2
 	public void RemoveSideEntered(POIBoundsSideHelper side)
 	{
 		if (this.ActivatedHelpers.Contains(side))
@@ -117,42 +117,42 @@ public class POIBoundsHelper : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0400223C RID: 8764
+	// Token: 0x04002241 RID: 8769
 	public List<POIBoundsSideHelper> SideHelpers = new List<POIBoundsSideHelper>();
 
-	// Token: 0x0400223D RID: 8765
+	// Token: 0x04002242 RID: 8770
 	public List<POIBoundsSideHelper> ActivatedHelpers = new List<POIBoundsSideHelper>();
 
-	// Token: 0x0400223E RID: 8766
+	// Token: 0x04002243 RID: 8771
 	public POIBoundsHelper.WallVisibilityStates CurrentState;
 
-	// Token: 0x0400223F RID: 8767
+	// Token: 0x04002244 RID: 8772
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Material material;
 
-	// Token: 0x04002240 RID: 8768
+	// Token: 0x04002245 RID: 8773
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float showTime = 3f;
 
-	// Token: 0x04002241 RID: 8769
+	// Token: 0x04002246 RID: 8774
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float fullAlpha = -1f;
 
-	// Token: 0x02000554 RID: 1364
+	// Token: 0x02000553 RID: 1363
 	public enum WallVisibilityStates
 	{
-		// Token: 0x04002243 RID: 8771
+		// Token: 0x04002248 RID: 8776
 		None,
-		// Token: 0x04002244 RID: 8772
+		// Token: 0x04002249 RID: 8777
 		Showing,
-		// Token: 0x04002245 RID: 8773
+		// Token: 0x0400224A RID: 8778
 		Visible,
-		// Token: 0x04002246 RID: 8774
+		// Token: 0x0400224B RID: 8779
 		ReadyToHide,
-		// Token: 0x04002247 RID: 8775
+		// Token: 0x0400224C RID: 8780
 		Hiding
 	}
 }

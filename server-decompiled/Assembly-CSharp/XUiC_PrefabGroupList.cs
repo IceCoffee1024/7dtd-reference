@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FE9 RID: 4073
+// Token: 0x02000FEB RID: 4075
 [Preserve]
 public class XUiC_PrefabGroupList : XUiC_List<XUiC_PrefabGroupList.PrefabGroupEntry>
 {
-	// Token: 0x06008011 RID: 32785 RVA: 0x0030B164 File Offset: 0x00309364
+	// Token: 0x06008037 RID: 32823 RVA: 0x0030C9D0 File Offset: 0x0030ABD0
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -40,7 +40,7 @@ public class XUiC_PrefabGroupList : XUiC_List<XUiC_PrefabGroupList.PrefabGroupEn
 		}
 	}
 
-	// Token: 0x06008012 RID: 32786 RVA: 0x0030B250 File Offset: 0x00309450
+	// Token: 0x06008038 RID: 32824 RVA: 0x0030CABC File Offset: 0x0030ACBC
 	public override void RebuildList(bool _resetFilter = false)
 	{
 		this.allEntries.Clear();
@@ -56,7 +56,7 @@ public class XUiC_PrefabGroupList : XUiC_List<XUiC_PrefabGroupList.PrefabGroupEn
 		base.RebuildList(_resetFilter);
 	}
 
-	// Token: 0x06008013 RID: 32787 RVA: 0x0030B31C File Offset: 0x0030951C
+	// Token: 0x06008039 RID: 32825 RVA: 0x0030CB88 File Offset: 0x0030AD88
 	public bool SelectByName(string _name)
 	{
 		if (!string.IsNullOrEmpty(_name))
@@ -73,22 +73,22 @@ public class XUiC_PrefabGroupList : XUiC_List<XUiC_PrefabGroupList.PrefabGroupEn
 		return false;
 	}
 
-	// Token: 0x04005F11 RID: 24337
+	// Token: 0x04005F26 RID: 24358
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<string> groupsResult = new List<string>();
 
-	// Token: 0x02000FEA RID: 4074
+	// Token: 0x02000FEC RID: 4076
 	[Preserve]
 	public class PrefabGroupEntry : XUiListEntry<XUiC_PrefabGroupList.PrefabGroupEntry>
 	{
-		// Token: 0x06008015 RID: 32789 RVA: 0x0030B37E File Offset: 0x0030957E
+		// Token: 0x0600803B RID: 32827 RVA: 0x0030CBEA File Offset: 0x0030ADEA
 		public PrefabGroupEntry(string _name, string _filterString)
 		{
 			this.name = _name;
 			this.filterString = _filterString;
 		}
 
-		// Token: 0x06008016 RID: 32790 RVA: 0x0030B394 File Offset: 0x00309594
+		// Token: 0x0600803C RID: 32828 RVA: 0x0030CC00 File Offset: 0x0030AE00
 		public override int CompareTo(XUiC_PrefabGroupList.PrefabGroupEntry _otherEntry)
 		{
 			if (_otherEntry == null)
@@ -98,25 +98,25 @@ public class XUiC_PrefabGroupList : XUiC_List<XUiC_PrefabGroupList.PrefabGroupEn
 			return string.Compare(this.name, _otherEntry.name, StringComparison.OrdinalIgnoreCase);
 		}
 
-		// Token: 0x06008017 RID: 32791 RVA: 0x0030B3AD File Offset: 0x003095AD
+		// Token: 0x0600803D RID: 32829 RVA: 0x0030CC19 File Offset: 0x0030AE19
 		public override bool MatchesSearch(string _searchString)
 		{
 			return this.name.IndexOf(_searchString, StringComparison.OrdinalIgnoreCase) >= 0;
 		}
 
-		// Token: 0x04005F12 RID: 24338
+		// Token: 0x04005F27 RID: 24359
 		public readonly string name;
 
-		// Token: 0x04005F13 RID: 24339
+		// Token: 0x04005F28 RID: 24360
 		public readonly string filterString;
 	}
 
-	// Token: 0x02000FEB RID: 4075
+	// Token: 0x02000FED RID: 4077
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public class EntryController : XUiC_List<XUiC_PrefabGroupList.PrefabGroupEntry>.XUiC_ListEntry
 	{
-		// Token: 0x06008018 RID: 32792 RVA: 0x0030B3C2 File Offset: 0x003095C2
+		// Token: 0x0600803E RID: 32830 RVA: 0x0030CC2E File Offset: 0x0030AE2E
 		[XuiXmlBinding("name")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingName()

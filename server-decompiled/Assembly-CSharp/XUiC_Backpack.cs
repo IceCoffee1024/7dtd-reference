@@ -2,12 +2,12 @@
 using GUI_2;
 using UnityEngine.Scripting;
 
-// Token: 0x02000EDD RID: 3805
+// Token: 0x02000EDF RID: 3807
 [Preserve]
 public class XUiC_Backpack : XUiC_ItemStackGrid
 {
-	// Token: 0x17000E09 RID: 3593
-	// (get) Token: 0x06007634 RID: 30260 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000E0B RID: 3595
+	// (get) Token: 0x06007659 RID: 30297 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override XUiC_ItemStack.StackLocationTypes StackLocation
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -17,9 +17,9 @@ public class XUiC_Backpack : XUiC_ItemStackGrid
 		}
 	}
 
-	// Token: 0x17000E0A RID: 3594
-	// (get) Token: 0x06007635 RID: 30261 RVA: 0x002C9B61 File Offset: 0x002C7D61
-	// (set) Token: 0x06007636 RID: 30262 RVA: 0x002C9B69 File Offset: 0x002C7D69
+	// Token: 0x17000E0C RID: 3596
+	// (get) Token: 0x0600765A RID: 30298 RVA: 0x002CB131 File Offset: 0x002C9331
+	// (set) Token: 0x0600765B RID: 30299 RVA: 0x002CB139 File Offset: 0x002C9339
 	[XuiXmlBinding("container_slots")]
 	public int BackpackSlots
 	{
@@ -38,14 +38,14 @@ public class XUiC_Backpack : XUiC_ItemStackGrid
 		}
 	}
 
-	// Token: 0x06007637 RID: 30263 RVA: 0x002C9B82 File Offset: 0x002C7D82
+	// Token: 0x0600765C RID: 30300 RVA: 0x002CB152 File Offset: 0x002C9352
 	public void RefreshBackpackSlots()
 	{
 		this.SetStacks(this.GetSlots());
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007638 RID: 30264 RVA: 0x002C9B97 File Offset: 0x002C7D97
+	// Token: 0x0600765D RID: 30301 RVA: 0x002CB167 File Offset: 0x002C9367
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void PlayerInventory_OnBackpackItemsChanged()
 	{
@@ -53,13 +53,13 @@ public class XUiC_Backpack : XUiC_ItemStackGrid
 		base.updateSearch();
 	}
 
-	// Token: 0x06007639 RID: 30265 RVA: 0x002C9BA5 File Offset: 0x002C7DA5
+	// Token: 0x0600765E RID: 30302 RVA: 0x002CB175 File Offset: 0x002C9375
 	public override ItemStack[] GetSlots()
 	{
 		return this.xui.PlayerInventory.GetBackpackItemStacks();
 	}
 
-	// Token: 0x0600763A RID: 30266 RVA: 0x002C9BB8 File Offset: 0x002C7DB8
+	// Token: 0x0600765F RID: 30303 RVA: 0x002CB188 File Offset: 0x002C9388
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override ItemStack[] getUISlots()
 	{
@@ -71,14 +71,14 @@ public class XUiC_Backpack : XUiC_ItemStackGrid
 		return array;
 	}
 
-	// Token: 0x0600763B RID: 30267 RVA: 0x002C9C0A File Offset: 0x002C7E0A
+	// Token: 0x06007660 RID: 30304 RVA: 0x002CB1DA File Offset: 0x002C93DA
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void UpdateBackend(ItemStack[] stackList)
 	{
 		this.xui.PlayerInventory.SetBackpackItemStacks(stackList);
 	}
 
-	// Token: 0x0600763C RID: 30268 RVA: 0x002C9C20 File Offset: 0x002C7E20
+	// Token: 0x06007661 RID: 30305 RVA: 0x002CB1F0 File Offset: 0x002C93F0
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -109,7 +109,7 @@ public class XUiC_Backpack : XUiC_ItemStackGrid
 		this.xui.PlayerInventory.OnBackpackItemsChanged += this.PlayerInventory_OnBackpackItemsChanged;
 	}
 
-	// Token: 0x0600763D RID: 30269 RVA: 0x002C9D57 File Offset: 0x002C7F57
+	// Token: 0x06007662 RID: 30306 RVA: 0x002CB327 File Offset: 0x002C9527
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -117,7 +117,7 @@ public class XUiC_Backpack : XUiC_ItemStackGrid
 		this.xui.PlayerInventory.OnBackpackItemsChanged -= this.PlayerInventory_OnBackpackItemsChanged;
 	}
 
-	// Token: 0x0600763E RID: 30270 RVA: 0x002C9D8C File Offset: 0x002C7F8C
+	// Token: 0x06007663 RID: 30307 RVA: 0x002CB35C File Offset: 0x002C955C
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -137,7 +137,7 @@ public class XUiC_Backpack : XUiC_ItemStackGrid
 		}
 	}
 
-	// Token: 0x0600763F RID: 30271 RVA: 0x002C9E18 File Offset: 0x002C8018
+	// Token: 0x06007664 RID: 30308 RVA: 0x002CB3E8 File Offset: 0x002C95E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateCallouts(bool _holdingItem)
 	{
@@ -156,7 +156,7 @@ public class XUiC_Backpack : XUiC_ItemStackGrid
 		}
 	}
 
-	// Token: 0x06007640 RID: 30272 RVA: 0x002C9E88 File Offset: 0x002C8088
+	// Token: 0x06007665 RID: 30309 RVA: 0x002CB458 File Offset: 0x002C9658
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void SetStacks(ItemStack[] stackList)
 	{
@@ -184,7 +184,7 @@ public class XUiC_Backpack : XUiC_ItemStackGrid
 		}
 	}
 
-	// Token: 0x06007641 RID: 30273 RVA: 0x002C9F8B File Offset: 0x002C818B
+	// Token: 0x06007666 RID: 30310 RVA: 0x002CB55B File Offset: 0x002C975B
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void dropItemToGrid(ItemStack _dropStack)
 	{
@@ -195,15 +195,15 @@ public class XUiC_Backpack : XUiC_ItemStackGrid
 		}
 	}
 
-	// Token: 0x040057AD RID: 22445
+	// Token: 0x040057C2 RID: 22466
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool wasHoldingItem;
 
-	// Token: 0x040057AE RID: 22446
+	// Token: 0x040057C3 RID: 22467
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int maxSlotCount;
 
-	// Token: 0x040057AF RID: 22447
+	// Token: 0x040057C4 RID: 22468
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int backpackSlots;
 }

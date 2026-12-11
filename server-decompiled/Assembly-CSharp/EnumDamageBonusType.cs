@@ -1,12 +1,12 @@
 ﻿using System;
 
-// Token: 0x0200054A RID: 1354
+// Token: 0x02000549 RID: 1353
 public enum EnumDamageBonusType
 {
-	// Token: 0x040021E7 RID: 8679
+	// Token: 0x040021EC RID: 8684
 	None,
-	// Token: 0x040021E8 RID: 8680
+	// Token: 0x040021ED RID: 8685
 	Sneak,
-	// Token: 0x040021E9 RID: 8681
+	// Token: 0x040021EE RID: 8686
 	Stun
 }

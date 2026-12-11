@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020015A8 RID: 5544
+// Token: 0x020015AD RID: 5549
 public class vp_Billboard : MonoBehaviour
 {
-	// Token: 0x0600ACF6 RID: 44278 RVA: 0x004077B0 File Offset: 0x004059B0
+	// Token: 0x0600AD2F RID: 44335 RVA: 0x00409F90 File Offset: 0x00408190
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Start()
 	{
@@ -15,7 +15,7 @@ public class vp_Billboard : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600ACF7 RID: 44279 RVA: 0x004077DC File Offset: 0x004059DC
+	// Token: 0x0600AD30 RID: 44336 RVA: 0x00409FBC File Offset: 0x004081BC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Update()
 	{
@@ -26,10 +26,10 @@ public class vp_Billboard : MonoBehaviour
 		this.m_Transform.localEulerAngles = this.m_Transform.localEulerAngles;
 	}
 
-	// Token: 0x04007FF4 RID: 32756
+	// Token: 0x04008018 RID: 32792
 	public Transform m_CameraTransform;
 
-	// Token: 0x04007FF5 RID: 32757
+	// Token: 0x04008019 RID: 32793
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Transform m_Transform;

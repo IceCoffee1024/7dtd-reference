@@ -8,26 +8,26 @@ using UnityEngine.Scripting;
 [Preserve]
 public class TileEntityComposite : TileEntity
 {
-	// Token: 0x170000E7 RID: 231
-	// (get) Token: 0x06000BCD RID: 3021 RVA: 0x0004ABAB File Offset: 0x00048DAB
-	// (set) Token: 0x06000BCE RID: 3022 RVA: 0x0004ABB3 File Offset: 0x00048DB3
+	// Token: 0x170000E6 RID: 230
+	// (get) Token: 0x06000BD7 RID: 3031 RVA: 0x0004AC13 File Offset: 0x00048E13
+	// (set) Token: 0x06000BD8 RID: 3032 RVA: 0x0004AC1B File Offset: 0x00048E1B
 	public IFeatureTriggerCapability.ETriggerRole TriggerRole
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x170000E8 RID: 232
-	// (get) Token: 0x06000BCF RID: 3023 RVA: 0x0004ABBC File Offset: 0x00048DBC
-	// (set) Token: 0x06000BD0 RID: 3024 RVA: 0x0004ABC4 File Offset: 0x00048DC4
+	// Token: 0x170000E7 RID: 231
+	// (get) Token: 0x06000BD9 RID: 3033 RVA: 0x0004AC24 File Offset: 0x00048E24
+	// (set) Token: 0x06000BDA RID: 3034 RVA: 0x0004AC2C File Offset: 0x00048E2C
 	public bool OverridesPhysicalChecks
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x170000E9 RID: 233
-	// (get) Token: 0x06000BD1 RID: 3025 RVA: 0x0004ABCD File Offset: 0x00048DCD
+	// Token: 0x170000E8 RID: 232
+	// (get) Token: 0x06000BDB RID: 3035 RVA: 0x0004AC35 File Offset: 0x00048E35
 	public TileEntityCompositeData TeData
 	{
 		get
@@ -36,8 +36,8 @@ public class TileEntityComposite : TileEntity
 		}
 	}
 
-	// Token: 0x170000EA RID: 234
-	// (get) Token: 0x06000BD2 RID: 3026 RVA: 0x0004ABD5 File Offset: 0x00048DD5
+	// Token: 0x170000E9 RID: 233
+	// (get) Token: 0x06000BDC RID: 3036 RVA: 0x0004AC3D File Offset: 0x00048E3D
 	public bool PlayerPlaced
 	{
 		get
@@ -46,8 +46,8 @@ public class TileEntityComposite : TileEntity
 		}
 	}
 
-	// Token: 0x170000EB RID: 235
-	// (get) Token: 0x06000BD3 RID: 3027 RVA: 0x0004ABE0 File Offset: 0x00048DE0
+	// Token: 0x170000EA RID: 234
+	// (get) Token: 0x06000BDD RID: 3037 RVA: 0x0004AC48 File Offset: 0x00048E48
 	public bool LocalPlayerIsOwner
 	{
 		get
@@ -56,28 +56,28 @@ public class TileEntityComposite : TileEntity
 		}
 	}
 
-	// Token: 0x170000EC RID: 236
-	// (get) Token: 0x06000BD4 RID: 3028 RVA: 0x0004ABFC File Offset: 0x00048DFC
-	// (set) Token: 0x06000BD5 RID: 3029 RVA: 0x0004AC04 File Offset: 0x00048E04
+	// Token: 0x170000EB RID: 235
+	// (get) Token: 0x06000BDE RID: 3038 RVA: 0x0004AC64 File Offset: 0x00048E64
+	// (set) Token: 0x06000BDF RID: 3039 RVA: 0x0004AC6C File Offset: 0x00048E6C
 	public PlatformUserIdentifierAbs Owner
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x06000BD6 RID: 3030 RVA: 0x0004AC0D File Offset: 0x00048E0D
+	// Token: 0x06000BE0 RID: 3040 RVA: 0x0004AC75 File Offset: 0x00048E75
 	public override TileEntityType GetTileEntityType()
 	{
 		return TileEntityType.Composite;
 	}
 
-	// Token: 0x06000BD7 RID: 3031 RVA: 0x0004AC11 File Offset: 0x00048E11
+	// Token: 0x06000BE1 RID: 3041 RVA: 0x0004AC79 File Offset: 0x00048E79
 	public TileEntityComposite(Chunk _chunk)
 		: base(_chunk)
 	{
 	}
 
-	// Token: 0x06000BD8 RID: 3032 RVA: 0x0004AC1A File Offset: 0x00048E1A
+	// Token: 0x06000BE2 RID: 3042 RVA: 0x0004AC82 File Offset: 0x00048E82
 	public TileEntityComposite(Chunk _chunk, BlockValue _blockValue)
 		: base(_chunk)
 	{
@@ -85,7 +85,7 @@ public class TileEntityComposite : TileEntity
 		TileEntityLegacyUtils.MigrateLegacyMetadata(this, _blockValue);
 	}
 
-	// Token: 0x06000BD9 RID: 3033 RVA: 0x0004AC3C File Offset: 0x00048E3C
+	// Token: 0x06000BE3 RID: 3043 RVA: 0x0004ACA4 File Offset: 0x00048EA4
 	public TileEntityComposite(Chunk _chunk, BlockCompositeTileEntity _block, TileEntityLegacyUtils.LegacyState _state)
 		: base(_chunk)
 	{
@@ -95,14 +95,14 @@ public class TileEntityComposite : TileEntity
 		this.InitModulesFromBlock(_block);
 	}
 
-	// Token: 0x06000BDA RID: 3034 RVA: 0x0004AC70 File Offset: 0x00048E70
+	// Token: 0x06000BE4 RID: 3044 RVA: 0x0004ACD8 File Offset: 0x00048ED8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TileEntityComposite(TileEntityComposite _original)
 		: base(null)
 	{
 	}
 
-	// Token: 0x06000BDB RID: 3035 RVA: 0x0004AC7C File Offset: 0x00048E7C
+	// Token: 0x06000BE5 RID: 3045 RVA: 0x0004ACE4 File Offset: 0x00048EE4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitModulesFromBlock(BlockCompositeTileEntity _block)
 	{
@@ -127,7 +127,7 @@ public class TileEntityComposite : TileEntity
 		this.PrecomputeCapabilities();
 	}
 
-	// Token: 0x06000BDC RID: 3036 RVA: 0x0004AD7C File Offset: 0x00048F7C
+	// Token: 0x06000BE6 RID: 3046 RVA: 0x0004ADE4 File Offset: 0x00048FE4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PrecomputeCapabilities()
 	{
@@ -144,7 +144,7 @@ public class TileEntityComposite : TileEntity
 		}
 	}
 
-	// Token: 0x06000BDD RID: 3037 RVA: 0x0004ADDF File Offset: 0x00048FDF
+	// Token: 0x06000BE7 RID: 3047 RVA: 0x0004AE47 File Offset: 0x00049047
 	public override TileEntity Clone()
 	{
 		TileEntityComposite tileEntityComposite = new TileEntityComposite(this);
@@ -152,7 +152,7 @@ public class TileEntityComposite : TileEntity
 		return tileEntityComposite;
 	}
 
-	// Token: 0x06000BDE RID: 3038 RVA: 0x0004ADF0 File Offset: 0x00048FF0
+	// Token: 0x06000BE8 RID: 3048 RVA: 0x0004AE58 File Offset: 0x00049058
 	public override void CopyFrom(TileEntity _other)
 	{
 		TileEntityComposite tileEntityComposite = _other as TileEntityComposite;
@@ -171,7 +171,7 @@ public class TileEntityComposite : TileEntity
 		}
 	}
 
-	// Token: 0x06000BDF RID: 3039 RVA: 0x0004AE60 File Offset: 0x00049060
+	// Token: 0x06000BE9 RID: 3049 RVA: 0x0004AEC8 File Offset: 0x000490C8
 	public override void UpdateTick(World _world)
 	{
 		base.UpdateTick(_world);
@@ -182,7 +182,7 @@ public class TileEntityComposite : TileEntity
 		}
 	}
 
-	// Token: 0x06000BE0 RID: 3040 RVA: 0x0004AE94 File Offset: 0x00049094
+	// Token: 0x06000BEA RID: 3050 RVA: 0x0004AEFC File Offset: 0x000490FC
 	public void SetBlockEntityData(BlockEntityData _blockEntityData)
 	{
 		ITileEntityFeature[] array = this.modulesInternalOrder;
@@ -192,7 +192,7 @@ public class TileEntityComposite : TileEntity
 		}
 	}
 
-	// Token: 0x06000BE1 RID: 3041 RVA: 0x0004AEC0 File Offset: 0x000490C0
+	// Token: 0x06000BEB RID: 3051 RVA: 0x0004AF28 File Offset: 0x00049128
 	public override void OnRemove(World _world)
 	{
 		ITileEntityFeature[] array = this.modulesInternalOrder;
@@ -203,7 +203,7 @@ public class TileEntityComposite : TileEntity
 		base.OnRemove(_world);
 	}
 
-	// Token: 0x06000BE2 RID: 3042 RVA: 0x0004AEF4 File Offset: 0x000490F4
+	// Token: 0x06000BEC RID: 3052 RVA: 0x0004AF5C File Offset: 0x0004915C
 	public override void OnLoad()
 	{
 		ITileEntityFeature[] array = this.modulesInternalOrder;
@@ -214,7 +214,7 @@ public class TileEntityComposite : TileEntity
 		base.OnLoad();
 	}
 
-	// Token: 0x06000BE3 RID: 3043 RVA: 0x0004AF24 File Offset: 0x00049124
+	// Token: 0x06000BED RID: 3053 RVA: 0x0004AF8C File Offset: 0x0004918C
 	public override void OnUnload(World _world)
 	{
 		ITileEntityFeature[] array = this.modulesInternalOrder;
@@ -225,7 +225,7 @@ public class TileEntityComposite : TileEntity
 		base.OnUnload(_world);
 	}
 
-	// Token: 0x06000BE4 RID: 3044 RVA: 0x0004AF58 File Offset: 0x00049158
+	// Token: 0x06000BEE RID: 3054 RVA: 0x0004AFC0 File Offset: 0x000491C0
 	public override void OnDestroy()
 	{
 		ITileEntityFeature[] array = this.modulesInternalOrder;
@@ -236,7 +236,7 @@ public class TileEntityComposite : TileEntity
 		base.OnDestroy();
 	}
 
-	// Token: 0x06000BE5 RID: 3045 RVA: 0x0004AF88 File Offset: 0x00049188
+	// Token: 0x06000BEF RID: 3055 RVA: 0x0004AFF0 File Offset: 0x000491F0
 	public void OnBlockTriggered(EntityPlayer _player, Vector3i _blockPos, BlockValue _blockValue, List<BlockChangeInfo> _blockChanges, BlockTrigger _triggeredBy)
 	{
 		if (this.TriggerRole == IFeatureTriggerCapability.ETriggerRole.None || this.TriggerRole == IFeatureTriggerCapability.ETriggerRole.Source)
@@ -253,7 +253,7 @@ public class TileEntityComposite : TileEntity
 		}
 	}
 
-	// Token: 0x06000BE6 RID: 3046 RVA: 0x0004AFD8 File Offset: 0x000491D8
+	// Token: 0x06000BF0 RID: 3056 RVA: 0x0004B040 File Offset: 0x00049240
 	public IEnumerable<IFeaturePhysicalCapabilities> GetOverridesPhysicalChecksModules()
 	{
 		if (!this.OverridesPhysicalChecks)
@@ -273,7 +273,7 @@ public class TileEntityComposite : TileEntity
 		yield break;
 	}
 
-	// Token: 0x06000BE7 RID: 3047 RVA: 0x0004AFE8 File Offset: 0x000491E8
+	// Token: 0x06000BF1 RID: 3057 RVA: 0x0004B050 File Offset: 0x00049250
 	public override void UpgradeDowngradeFrom(TileEntity _other)
 	{
 		base.UpgradeDowngradeFrom(_other);
@@ -290,7 +290,7 @@ public class TileEntityComposite : TileEntity
 		}
 	}
 
-	// Token: 0x06000BE8 RID: 3048 RVA: 0x0004B034 File Offset: 0x00049234
+	// Token: 0x06000BF2 RID: 3058 RVA: 0x0004B09C File Offset: 0x0004929C
 	public override void ReplacedBy(BlockValue _bvOld, BlockValue _bvNew, TileEntity _teNew)
 	{
 		base.ReplacedBy(_bvOld, _bvNew, _teNew);
@@ -301,7 +301,7 @@ public class TileEntityComposite : TileEntity
 		}
 	}
 
-	// Token: 0x06000BE9 RID: 3049 RVA: 0x0004B06C File Offset: 0x0004926C
+	// Token: 0x06000BF3 RID: 3059 RVA: 0x0004B0D4 File Offset: 0x000492D4
 	public override void Reset(FastTags<TagGroup.Global> _questTags)
 	{
 		base.Reset(_questTags);
@@ -312,20 +312,20 @@ public class TileEntityComposite : TileEntity
 		}
 	}
 
-	// Token: 0x06000BEA RID: 3050 RVA: 0x0004B09E File Offset: 0x0004929E
+	// Token: 0x06000BF4 RID: 3060 RVA: 0x0004B106 File Offset: 0x00049306
 	public override bool IsActive(World world)
 	{
 		return base.IsActive(world);
 	}
 
-	// Token: 0x06000BEB RID: 3051 RVA: 0x0004B0A7 File Offset: 0x000492A7
+	// Token: 0x06000BF5 RID: 3061 RVA: 0x0004B10F File Offset: 0x0004930F
 	public void SetOwner(PlatformUserIdentifierAbs _userIdentifier)
 	{
 		this.Owner = _userIdentifier;
 		base.SetModified();
 	}
 
-	// Token: 0x06000BEC RID: 3052 RVA: 0x0004B0B8 File Offset: 0x000492B8
+	// Token: 0x06000BF6 RID: 3062 RVA: 0x0004B120 File Offset: 0x00049320
 	public string GetActivationText(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityAlive _entityFocusing, string _activateHotkeyMarkup, string _focusedTileEntityName)
 	{
 		ITileEntityFeature[] array = this.modulesCustomOrder;
@@ -340,7 +340,7 @@ public class TileEntityComposite : TileEntity
 		return null;
 	}
 
-	// Token: 0x06000BED RID: 3053 RVA: 0x0004B0F4 File Offset: 0x000492F4
+	// Token: 0x06000BF7 RID: 3063 RVA: 0x0004B15C File Offset: 0x0004935C
 	public BlockActivationCommand[] InitBlockActivationCommands()
 	{
 		List<ValueTuple<BlockActivationCommand, int>> commands = new List<ValueTuple<BlockActivationCommand, int>>();
@@ -413,7 +413,7 @@ public class TileEntityComposite : TileEntity
 		return array2;
 	}
 
-	// Token: 0x06000BEE RID: 3054 RVA: 0x0004B248 File Offset: 0x00049448
+	// Token: 0x06000BF8 RID: 3064 RVA: 0x0004B2B0 File Offset: 0x000494B0
 	public bool UpdateBlockActivationCommands(BlockActivationCommand[] _commands, WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityAlive _entityFocusing)
 	{
 		int frameCount = Time.frameCount;
@@ -456,7 +456,7 @@ public class TileEntityComposite : TileEntity
 		return this.lastUpdateHadEnabledCommands;
 	}
 
-	// Token: 0x06000BEF RID: 3055 RVA: 0x0004B378 File Offset: 0x00049578
+	// Token: 0x06000BF9 RID: 3065 RVA: 0x0004B3E0 File Offset: 0x000495E0
 	public void OnBlockAdded(Vector3i _blockPos, BlockValue _blockValue, PlatformUserIdentifierAbs _owner)
 	{
 		this.Owner = _owner;
@@ -466,7 +466,7 @@ public class TileEntityComposite : TileEntity
 		}
 	}
 
-	// Token: 0x06000BF0 RID: 3056 RVA: 0x0004B3B0 File Offset: 0x000495B0
+	// Token: 0x06000BFA RID: 3066 RVA: 0x0004B418 File Offset: 0x00049618
 	public void OnBlockValueChanged(Vector3i _blockPos, BlockValue _oldBlockValue, BlockValue _newBlockValue)
 	{
 		for (int i = 0; i < this.modulesInternalOrder.Length; i++)
@@ -475,7 +475,7 @@ public class TileEntityComposite : TileEntity
 		}
 	}
 
-	// Token: 0x06000BF1 RID: 3057 RVA: 0x0004B3E0 File Offset: 0x000495E0
+	// Token: 0x06000BFB RID: 3067 RVA: 0x0004B448 File Offset: 0x00049648
 	public void OnBlockReset(Vector3i _blockPos, BlockValue _blockValue)
 	{
 		for (int i = 0; i < this.modulesInternalOrder.Length; i++)
@@ -484,7 +484,7 @@ public class TileEntityComposite : TileEntity
 		}
 	}
 
-	// Token: 0x06000BF2 RID: 3058 RVA: 0x0004B410 File Offset: 0x00049610
+	// Token: 0x06000BFC RID: 3068 RVA: 0x0004B478 File Offset: 0x00049678
 	public void OnBlockStartsToFall(Vector3i _blockPos, BlockValue _blockValue)
 	{
 		for (int i = 0; i < this.modulesInternalOrder.Length; i++)
@@ -493,7 +493,7 @@ public class TileEntityComposite : TileEntity
 		}
 	}
 
-	// Token: 0x06000BF3 RID: 3059 RVA: 0x0004B440 File Offset: 0x00049640
+	// Token: 0x06000BFD RID: 3069 RVA: 0x0004B4A8 File Offset: 0x000496A8
 	public Block.DestroyedResult OnBlockDestroyedBy(Vector3i _blockPos, BlockValue _blockValue, int _entityId, bool _bUseHarvestTool)
 	{
 		Block.DestroyedResult destroyedResult = Block.DestroyedResult.None;
@@ -508,7 +508,7 @@ public class TileEntityComposite : TileEntity
 		return destroyedResult;
 	}
 
-	// Token: 0x06000BF4 RID: 3060 RVA: 0x0004B47C File Offset: 0x0004967C
+	// Token: 0x06000BFE RID: 3070 RVA: 0x0004B4E4 File Offset: 0x000496E4
 	public Block.DestroyedResult OnBlockDestroyedByExplosion(Vector3i _blockPos, BlockValue _blockValue, int _playerThatStartedExpl)
 	{
 		Block.DestroyedResult destroyedResult = Block.DestroyedResult.None;
@@ -523,7 +523,7 @@ public class TileEntityComposite : TileEntity
 		return destroyedResult;
 	}
 
-	// Token: 0x06000BF5 RID: 3061 RVA: 0x0004B4B8 File Offset: 0x000496B8
+	// Token: 0x06000BFF RID: 3071 RVA: 0x0004B520 File Offset: 0x00049720
 	public bool OnBlockActivated(BlockActivationCommand[] _commands, string _commandName, WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityPlayerLocal _player)
 	{
 		ReadOnlyMemory<char> readOnlyMemory;
@@ -546,7 +546,7 @@ public class TileEntityComposite : TileEntity
 		return feature != null && feature.OnBlockActivated(readOnlyMemory2.Span, _world, _blockPos, _blockValue, _player);
 	}
 
-	// Token: 0x06000BF6 RID: 3062 RVA: 0x0004B55C File Offset: 0x0004975C
+	// Token: 0x06000C00 RID: 3072 RVA: 0x0004B5C4 File Offset: 0x000497C4
 	public ITileEntityFeature GetFeature(ReadOnlyMemory<char> _featureName)
 	{
 		int featureIndex = this.teData.GetFeatureIndex(_featureName);
@@ -557,7 +557,7 @@ public class TileEntityComposite : TileEntity
 		return this.modulesInternalOrder[featureIndex];
 	}
 
-	// Token: 0x06000BF7 RID: 3063 RVA: 0x0004B584 File Offset: 0x00049784
+	// Token: 0x06000C01 RID: 3073 RVA: 0x0004B5EC File Offset: 0x000497EC
 	public T GetFeature<T>() where T : class
 	{
 		int featureIndex = this.teData.GetFeatureIndex<T>();
@@ -568,7 +568,7 @@ public class TileEntityComposite : TileEntity
 		return (T)((object)this.modulesInternalOrder[featureIndex]);
 	}
 
-	// Token: 0x06000BF8 RID: 3064 RVA: 0x0004B5B8 File Offset: 0x000497B8
+	// Token: 0x06000C02 RID: 3074 RVA: 0x0004B620 File Offset: 0x00049820
 	public static bool SplitFullCommandName(string _fullCommandName, out ReadOnlyMemory<char> _moduleName, out ReadOnlyMemory<char> _commandName)
 	{
 		int num = _fullCommandName.IndexOf(':');
@@ -583,7 +583,7 @@ public class TileEntityComposite : TileEntity
 		return true;
 	}
 
-	// Token: 0x06000BF9 RID: 3065 RVA: 0x0004B600 File Offset: 0x00049800
+	// Token: 0x06000C03 RID: 3075 RVA: 0x0004B668 File Offset: 0x00049868
 	public override string ToString()
 	{
 		return string.Format(string.Concat(new string[]
@@ -597,13 +597,13 @@ public class TileEntityComposite : TileEntity
 		}), Array.Empty<object>());
 	}
 
-	// Token: 0x06000BFA RID: 3066 RVA: 0x0004B672 File Offset: 0x00049872
+	// Token: 0x06000C04 RID: 3076 RVA: 0x0004B6DA File Offset: 0x000498DA
 	public override void read(PooledBinaryReader _br, StreamModeRead _eStreamMode)
 	{
 		this.read(_br, _eStreamMode, null);
 	}
 
-	// Token: 0x06000BFB RID: 3067 RVA: 0x0004B680 File Offset: 0x00049880
+	// Token: 0x06000C05 RID: 3077 RVA: 0x0004B6E8 File Offset: 0x000498E8
 	public void read(PooledBinaryReader _br, StreamModeRead _eStreamMode, int[] _blockIdMapping)
 	{
 		base.read(_br, _eStreamMode);
@@ -718,14 +718,13 @@ public class TileEntityComposite : TileEntity
 						}
 						catch (Exception ex)
 						{
-							Log.Error(string.Format("{0}.{1}: Module read failed for feature \"{2}\" (hash 0x{3:X8}) ", new object[]
+							Log.Exception(ex, string.Format("{0}.{1}: Module read failed for feature \"{2}\" (hash 0x{3:X8}) ", new object[]
 							{
 								"TileEntityComposite",
 								"read",
 								tileEntityFeature2.FeatureData.Name,
 								num7
-							}) + "on block \"" + blockCompositeTileEntity.GetBlockName() + "\": Caught exception:");
-							Log.Exception(ex);
+							}) + "on block \"" + blockCompositeTileEntity.GetBlockName() + "\": Caught exception:", "Blocks", new SdtdErrorCodes?(SdtdErrorCodes.StreamReadError));
 						}
 						uint num8;
 						if (!_br.ValidateSizeMarker(ref streamReadSizeMarker2, out num8, true))
@@ -763,8 +762,7 @@ public class TileEntityComposite : TileEntity
 		}
 		catch (Exception ex2)
 		{
-			Log.Error("TileEntityComposite.read: Failed reading data for block " + Block.list[num3].GetBlockName() + ": Caught exception:");
-			Log.Exception(ex2);
+			Log.Exception(ex2, "TileEntityComposite.read: Failed reading data for block " + Block.list[num3].GetBlockName() + ": Caught exception:", "Blocks", new SdtdErrorCodes?(SdtdErrorCodes.StreamReadError));
 			uint num4;
 			_br.ValidateSizeMarker(ref streamReadSizeMarker, out num4, true);
 			return;
@@ -776,7 +774,7 @@ public class TileEntityComposite : TileEntity
 		}
 	}
 
-	// Token: 0x06000BFC RID: 3068 RVA: 0x0004BBB8 File Offset: 0x00049DB8
+	// Token: 0x06000C06 RID: 3078 RVA: 0x0004BC30 File Offset: 0x00049E30
 	public override void write(PooledBinaryWriter _bw, StreamModeWrite _eStreamMode)
 	{
 		base.write(_bw, _eStreamMode);
@@ -799,46 +797,46 @@ public class TileEntityComposite : TileEntity
 		_bw.FinalizeSizeMarker(ref streamWriteSizeMarker);
 	}
 
-	// Token: 0x04000ABE RID: 2750
+	// Token: 0x04000AC1 RID: 2753
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new const int Version = 18;
 
-	// Token: 0x04000ABF RID: 2751
+	// Token: 0x04000AC2 RID: 2754
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TileEntityCompositeData teData;
 
-	// Token: 0x04000AC0 RID: 2752
+	// Token: 0x04000AC3 RID: 2755
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ITileEntityFeature[] modulesCustomOrder;
 
-	// Token: 0x04000AC1 RID: 2753
+	// Token: 0x04000AC4 RID: 2756
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ITileEntityFeature[] modulesInternalOrder;
 
-	// Token: 0x04000AC5 RID: 2757
+	// Token: 0x04000AC8 RID: 2760
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int lastUpdateFrameOfBlockActivationCommands;
 
-	// Token: 0x04000AC6 RID: 2758
+	// Token: 0x04000AC9 RID: 2761
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool lastUpdateHadEnabledCommands;
 
-	// Token: 0x04000AC7 RID: 2759
+	// Token: 0x04000ACA RID: 2762
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const char ModuleCommandSeparator = ':';
 
-	// Token: 0x04000AC8 RID: 2760
+	// Token: 0x04000ACB RID: 2763
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string TriggerCommandModule = "IFeatureTriggerCapability";
 
 	// Token: 0x02000189 RID: 393
 	public enum EBlockCommandOrder
 	{
-		// Token: 0x04000ACA RID: 2762
+		// Token: 0x04000ACD RID: 2765
 		First,
-		// Token: 0x04000ACB RID: 2763
+		// Token: 0x04000ACE RID: 2766
 		Normal,
-		// Token: 0x04000ACC RID: 2764
+		// Token: 0x04000ACF RID: 2767
 		Last
 	}
 }

@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020001D7 RID: 471
+// Token: 0x020001D6 RID: 470
 [Preserve]
 public class NetPackageModifyCVar : NetPackage
 {
-	// Token: 0x06000E7C RID: 3708 RVA: 0x0005FB8A File Offset: 0x0005DD8A
+	// Token: 0x06000E86 RID: 3718 RVA: 0x0005FB66 File Offset: 0x0005DD66
 	public NetPackageModifyCVar Setup(EntityAlive entity, string _cvarName, float _value, CVarOperation _operation)
 	{
 		this.m_entityId = entity.entityId;
@@ -15,7 +15,7 @@ public class NetPackageModifyCVar : NetPackage
 		return this;
 	}
 
-	// Token: 0x06000E7D RID: 3709 RVA: 0x0005FBAF File Offset: 0x0005DDAF
+	// Token: 0x06000E87 RID: 3719 RVA: 0x0005FB8B File Offset: 0x0005DD8B
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.m_entityId = _reader.ReadInt32();
@@ -24,7 +24,7 @@ public class NetPackageModifyCVar : NetPackage
 		this.operation = (CVarOperation)_reader.ReadInt16();
 	}
 
-	// Token: 0x06000E7E RID: 3710 RVA: 0x0005FBE1 File Offset: 0x0005DDE1
+	// Token: 0x06000E88 RID: 3720 RVA: 0x0005FBBD File Offset: 0x0005DDBD
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -34,7 +34,7 @@ public class NetPackageModifyCVar : NetPackage
 		_writer.Write((short)this.operation);
 	}
 
-	// Token: 0x06000E7F RID: 3711 RVA: 0x0005FC1C File Offset: 0x0005DE1C
+	// Token: 0x06000E89 RID: 3721 RVA: 0x0005FBF8 File Offset: 0x0005DDF8
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -48,19 +48,19 @@ public class NetPackageModifyCVar : NetPackage
 		}
 	}
 
-	// Token: 0x04000C59 RID: 3161
+	// Token: 0x04000C5E RID: 3166
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int m_entityId;
 
-	// Token: 0x04000C5A RID: 3162
+	// Token: 0x04000C5F RID: 3167
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string cvarName;
 
-	// Token: 0x04000C5B RID: 3163
+	// Token: 0x04000C60 RID: 3168
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float value;
 
-	// Token: 0x04000C5C RID: 3164
+	// Token: 0x04000C61 RID: 3169
 	[PublicizedFrom(EAccessModifier.Private)]
 	public CVarOperation operation;
 }

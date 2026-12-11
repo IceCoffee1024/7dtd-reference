@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using Platform;
 using UnityEngine;
 
-// Token: 0x020008B1 RID: 2225
+// Token: 0x020008B2 RID: 2226
 public class ServerListManager
 {
-	// Token: 0x170006D1 RID: 1745
-	// (get) Token: 0x06003FEF RID: 16367 RVA: 0x00192BBC File Offset: 0x00190DBC
+	// Token: 0x170006D0 RID: 1744
+	// (get) Token: 0x0600400E RID: 16398 RVA: 0x001934B8 File Offset: 0x001916B8
 	public static ServerListManager Instance
 	{
 		get
@@ -21,25 +21,25 @@ public class ServerListManager
 		}
 	}
 
-	// Token: 0x170006D2 RID: 1746
-	// (get) Token: 0x06003FF0 RID: 16368 RVA: 0x00192BD2 File Offset: 0x00190DD2
-	// (set) Token: 0x06003FF1 RID: 16369 RVA: 0x00192BDA File Offset: 0x00190DDA
+	// Token: 0x170006D1 RID: 1745
+	// (get) Token: 0x0600400F RID: 16399 RVA: 0x001934CE File Offset: 0x001916CE
+	// (set) Token: 0x06004010 RID: 16400 RVA: 0x001934D6 File Offset: 0x001916D6
 	public bool IsRefreshing
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x170006D3 RID: 1747
-	// (get) Token: 0x06003FF2 RID: 16370 RVA: 0x00192BE3 File Offset: 0x00190DE3
-	// (set) Token: 0x06003FF3 RID: 16371 RVA: 0x00192BEB File Offset: 0x00190DEB
+	// Token: 0x170006D2 RID: 1746
+	// (get) Token: 0x06004011 RID: 16401 RVA: 0x001934DF File Offset: 0x001916DF
+	// (set) Token: 0x06004012 RID: 16402 RVA: 0x001934E7 File Offset: 0x001916E7
 	public bool IsPrefilteredSearch
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x06003FF4 RID: 16372 RVA: 0x00192BF4 File Offset: 0x00190DF4
+	// Token: 0x06004013 RID: 16403 RVA: 0x001934F0 File Offset: 0x001916F0
 	public void StartSearch(List<IServerListInterface.ServerFilter> _activeFilters)
 	{
 		this.IsRefreshing = true;
@@ -49,7 +49,7 @@ public class ServerListManager
 		}
 	}
 
-	// Token: 0x06003FF5 RID: 16373 RVA: 0x00192C4C File Offset: 0x00190E4C
+	// Token: 0x06004014 RID: 16404 RVA: 0x00193548 File Offset: 0x00191748
 	public void StopSearch()
 	{
 		this.IsRefreshing = false;
@@ -59,7 +59,7 @@ public class ServerListManager
 		}
 	}
 
-	// Token: 0x06003FF6 RID: 16374 RVA: 0x00192CA4 File Offset: 0x00190EA4
+	// Token: 0x06004015 RID: 16405 RVA: 0x001935A0 File Offset: 0x001917A0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ServerListManager()
 	{
@@ -89,7 +89,7 @@ public class ServerListManager
 		}
 	}
 
-	// Token: 0x06003FF7 RID: 16375 RVA: 0x00192D44 File Offset: 0x00190F44
+	// Token: 0x06004016 RID: 16406 RVA: 0x00193640 File Offset: 0x00191840
 	public void RegisterAdditionalServerList(IServerListInterface _serverList)
 	{
 		this.serverLists.Add(_serverList);
@@ -99,7 +99,7 @@ public class ServerListManager
 		}
 	}
 
-	// Token: 0x06003FF8 RID: 16376 RVA: 0x00192D64 File Offset: 0x00190F64
+	// Token: 0x06004017 RID: 16407 RVA: 0x00193660 File Offset: 0x00191860
 	public void Disconnect()
 	{
 		foreach (IServerListInterface serverListInterface in this.serverLists)
@@ -109,7 +109,7 @@ public class ServerListManager
 		this.IsRefreshing = false;
 	}
 
-	// Token: 0x06003FF9 RID: 16377 RVA: 0x00192DBC File Offset: 0x00190FBC
+	// Token: 0x06004018 RID: 16408 RVA: 0x001936B8 File Offset: 0x001918B8
 	public void RegisterGameServerFoundCallback(GameServerFoundCallback _serverFound, MaxResultsReachedCallback _maxResultsCallback, ServerSearchErrorCallback _errorCallback)
 	{
 		foreach (IServerListInterface serverListInterface in this.serverLists)
@@ -118,11 +118,11 @@ public class ServerListManager
 		}
 	}
 
-	// Token: 0x040033E5 RID: 13285
+	// Token: 0x040033F7 RID: 13303
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static ServerListManager instance;
 
-	// Token: 0x040033E8 RID: 13288
+	// Token: 0x040033FA RID: 13306
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<IServerListInterface> serverLists = new List<IServerListInterface>();
 }

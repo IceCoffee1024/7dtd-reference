@@ -1,13 +1,13 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F4A RID: 3914
+// Token: 0x02000F4C RID: 3916
 [Preserve]
 public class XUiC_DroneWindowGroup : XUiController
 {
-	// Token: 0x17000E66 RID: 3686
-	// (get) Token: 0x06007A21 RID: 31265 RVA: 0x002E31D1 File Offset: 0x002E13D1
-	// (set) Token: 0x06007A22 RID: 31266 RVA: 0x002E31DC File Offset: 0x002E13DC
+	// Token: 0x17000E68 RID: 3688
+	// (get) Token: 0x06007A46 RID: 31302 RVA: 0x002E48C5 File Offset: 0x002E2AC5
+	// (set) Token: 0x06007A47 RID: 31303 RVA: 0x002E48D0 File Offset: 0x002E2AD0
 	public EntityDrone CurrentVehicleEntity
 	{
 		get
@@ -31,7 +31,7 @@ public class XUiC_DroneWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06007A23 RID: 31267 RVA: 0x002E3278 File Offset: 0x002E1478
+	// Token: 0x06007A48 RID: 31304 RVA: 0x002E496C File Offset: 0x002E2B6C
 	public override void Init()
 	{
 		base.Init();
@@ -41,7 +41,7 @@ public class XUiC_DroneWindowGroup : XUiController
 		this.cosmeticGrid = base.GetChildByType<XUiC_ItemCosmeticStackGrid>();
 	}
 
-	// Token: 0x06007A24 RID: 31268 RVA: 0x002E32B0 File Offset: 0x002E14B0
+	// Token: 0x06007A49 RID: 31305 RVA: 0x002E49A4 File Offset: 0x002E2BA4
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -65,7 +65,7 @@ public class XUiC_DroneWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06007A25 RID: 31269 RVA: 0x002E3388 File Offset: 0x002E1588
+	// Token: 0x06007A4A RID: 31306 RVA: 0x002E4A7C File Offset: 0x002E2C7C
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -79,33 +79,33 @@ public class XUiC_DroneWindowGroup : XUiController
 		this.CurrentVehicleEntity.StopUIInteraction();
 	}
 
-	// Token: 0x06007A26 RID: 31270 RVA: 0x002E33E1 File Offset: 0x002E15E1
+	// Token: 0x06007A4B RID: 31307 RVA: 0x002E4AD5 File Offset: 0x002E2CD5
 	public void OnItemChanged(ItemStack itemStack)
 	{
 		this.grid.CurrentItem = itemStack;
 		this.cosmeticGrid.CurrentItem = itemStack;
 	}
 
-	// Token: 0x04005A77 RID: 23159
+	// Token: 0x04005A8C RID: 23180
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_AssembleDroneWindow assembleWindow;
 
-	// Token: 0x04005A78 RID: 23160
+	// Token: 0x04005A8D RID: 23181
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_WindowNonPagingHeader nonPagingHeaderWindow;
 
-	// Token: 0x04005A79 RID: 23161
+	// Token: 0x04005A8E RID: 23182
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ItemDronePartStackGrid grid;
 
-	// Token: 0x04005A7A RID: 23162
+	// Token: 0x04005A8F RID: 23183
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ItemCosmeticStackGrid cosmeticGrid;
 
-	// Token: 0x04005A7B RID: 23163
+	// Token: 0x04005A90 RID: 23184
 	public static string ID = "junkDrone";
 
-	// Token: 0x04005A7C RID: 23164
+	// Token: 0x04005A91 RID: 23185
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityDrone currentVehicleEntity;
 }

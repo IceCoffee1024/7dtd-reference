@@ -4,11 +4,11 @@ using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 
-// Token: 0x020010FF RID: 4351
+// Token: 0x02001101 RID: 4353
 public class AutoBindCache
 {
-	// Token: 0x17001032 RID: 4146
-	// (get) Token: 0x06008A20 RID: 35360 RVA: 0x0034C5B7 File Offset: 0x0034A7B7
+	// Token: 0x17001035 RID: 4149
+	// (get) Token: 0x06008A46 RID: 35398 RVA: 0x0034DEF7 File Offset: 0x0034C0F7
 	public static AutoBindCache Instance
 	{
 		get
@@ -22,19 +22,19 @@ public class AutoBindCache
 		}
 	}
 
-	// Token: 0x06008A21 RID: 35361 RVA: 0x0034C5CD File Offset: 0x0034A7CD
+	// Token: 0x06008A47 RID: 35399 RVA: 0x0034DF0D File Offset: 0x0034C10D
 	public void BindComponents(XUiController _controller)
 	{
 		this.getCache(_controller).BindComponents(_controller);
 	}
 
-	// Token: 0x06008A22 RID: 35362 RVA: 0x0034C5DC File Offset: 0x0034A7DC
+	// Token: 0x06008A48 RID: 35400 RVA: 0x0034DF1C File Offset: 0x0034C11C
 	public void BindEvents(XUiController _controller)
 	{
 		this.getCache(_controller).BindEvents(_controller);
 	}
 
-	// Token: 0x06008A23 RID: 35363 RVA: 0x0034C5EC File Offset: 0x0034A7EC
+	// Token: 0x06008A49 RID: 35401 RVA: 0x0034DF2C File Offset: 0x0034C12C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AutoBindCache.AutoBindTypeCache getCache(XUiController _controller)
 	{
@@ -48,27 +48,27 @@ public class AutoBindCache
 		return autoBindTypeCache;
 	}
 
-	// Token: 0x040066C2 RID: 26306
+	// Token: 0x040066D7 RID: 26327
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<Type, AutoBindCache.AutoBindTypeCache> cachePerType = new Dictionary<Type, AutoBindCache.AutoBindTypeCache>(128);
 
-	// Token: 0x040066C3 RID: 26307
+	// Token: 0x040066D8 RID: 26328
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static AutoBindCache instance;
 
-	// Token: 0x040066C4 RID: 26308
+	// Token: 0x040066D9 RID: 26329
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly List<XUiController> controllersList = new List<XUiController>();
 
-	// Token: 0x040066C5 RID: 26309
+	// Token: 0x040066DA RID: 26330
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly List<XUiView> viewsList = new List<XUiView>();
 
-	// Token: 0x02001100 RID: 4352
+	// Token: 0x02001102 RID: 4354
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class BindComponentInfo
 	{
-		// Token: 0x06008A26 RID: 35366 RVA: 0x0034C654 File Offset: 0x0034A854
+		// Token: 0x06008A4C RID: 35404 RVA: 0x0034DF94 File Offset: 0x0034C194
 		public BindComponentInfo(FieldInfo _targetField, AutoBindCache.BindComponentInfo.EFieldXuiType _fieldXuiType, AutoBindCache.BindComponentInfo.EMultiplicity _multiplicity, Type _lookupType, string _lookupId, bool _required, bool _isParentLookup)
 		{
 			this.targetField = _targetField;
@@ -80,7 +80,7 @@ public class AutoBindCache
 			this.parentLookup = _isParentLookup;
 		}
 
-		// Token: 0x06008A27 RID: 35367 RVA: 0x0034C6A8 File Offset: 0x0034A8A8
+		// Token: 0x06008A4D RID: 35405 RVA: 0x0034DFE8 File Offset: 0x0034C1E8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void bindParent(XUiController _controller)
 		{
@@ -110,7 +110,7 @@ public class AutoBindCache
 			}
 		}
 
-		// Token: 0x06008A28 RID: 35368 RVA: 0x0034C708 File Offset: 0x0034A908
+		// Token: 0x06008A4E RID: 35406 RVA: 0x0034E048 File Offset: 0x0034C248
 		public void Bind(XUiController _controller)
 		{
 			if (this.parentLookup)
@@ -199,7 +199,7 @@ public class AutoBindCache
 			}
 		}
 
-		// Token: 0x06008A29 RID: 35369 RVA: 0x0034C8F0 File Offset: 0x0034AAF0
+		// Token: 0x06008A4F RID: 35407 RVA: 0x0034E230 File Offset: 0x0034C430
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void LogNoViewFound(XUiController _controller, string _message)
 		{
@@ -232,58 +232,58 @@ public class AutoBindCache
 			}));
 		}
 
-		// Token: 0x040066C6 RID: 26310
+		// Token: 0x040066DB RID: 26331
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly FieldInfo targetField;
 
-		// Token: 0x040066C7 RID: 26311
+		// Token: 0x040066DC RID: 26332
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly AutoBindCache.BindComponentInfo.EFieldXuiType fieldXuiType;
 
-		// Token: 0x040066C8 RID: 26312
+		// Token: 0x040066DD RID: 26333
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly AutoBindCache.BindComponentInfo.EMultiplicity multiplicity;
 
-		// Token: 0x040066C9 RID: 26313
+		// Token: 0x040066DE RID: 26334
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Type lookupType;
 
-		// Token: 0x040066CA RID: 26314
+		// Token: 0x040066DF RID: 26335
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly string lookupId;
 
-		// Token: 0x040066CB RID: 26315
+		// Token: 0x040066E0 RID: 26336
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly bool required;
 
-		// Token: 0x040066CC RID: 26316
+		// Token: 0x040066E1 RID: 26337
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly bool parentLookup;
 
-		// Token: 0x02001101 RID: 4353
+		// Token: 0x02001103 RID: 4355
 		public enum EFieldXuiType
 		{
-			// Token: 0x040066CE RID: 26318
+			// Token: 0x040066E3 RID: 26339
 			Controller,
-			// Token: 0x040066CF RID: 26319
+			// Token: 0x040066E4 RID: 26340
 			View
 		}
 
-		// Token: 0x02001102 RID: 4354
+		// Token: 0x02001104 RID: 4356
 		public enum EMultiplicity
 		{
-			// Token: 0x040066D1 RID: 26321
+			// Token: 0x040066E6 RID: 26342
 			Single,
-			// Token: 0x040066D2 RID: 26322
+			// Token: 0x040066E7 RID: 26343
 			Array
 		}
 	}
 
-	// Token: 0x02001103 RID: 4355
+	// Token: 0x02001105 RID: 4357
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class BindEventInfo
 	{
-		// Token: 0x06008A2A RID: 35370 RVA: 0x0034CA09 File Offset: 0x0034AC09
+		// Token: 0x06008A50 RID: 35408 RVA: 0x0034E349 File Offset: 0x0034C549
 		public BindEventInfo(EventInfo _eventInfo, FieldInfo _eventComponentField, MethodInfo _eventMethod)
 		{
 			this.eventInfo = _eventInfo;
@@ -291,7 +291,7 @@ public class AutoBindCache
 			this.eventMethod = _eventMethod;
 		}
 
-		// Token: 0x06008A2B RID: 35371 RVA: 0x0034CA28 File Offset: 0x0034AC28
+		// Token: 0x06008A51 RID: 35409 RVA: 0x0034E368 File Offset: 0x0034C568
 		public void Bind(XUiController _controller)
 		{
 			Delegate @delegate = this.eventMethod.CreateDelegate(this.eventInfo.EventHandlerType, _controller);
@@ -341,38 +341,38 @@ public class AutoBindCache
 			}
 		}
 
-		// Token: 0x040066D3 RID: 26323
+		// Token: 0x040066E8 RID: 26344
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly EventInfo eventInfo;
 
-		// Token: 0x040066D4 RID: 26324
+		// Token: 0x040066E9 RID: 26345
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly FieldInfo eventComponentField;
 
-		// Token: 0x040066D5 RID: 26325
+		// Token: 0x040066EA RID: 26346
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly MethodInfo eventMethod;
 	}
 
-	// Token: 0x02001104 RID: 4356
+	// Token: 0x02001106 RID: 4358
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class AutoBindTypeCache
 	{
-		// Token: 0x06008A2C RID: 35372 RVA: 0x0034CB7C File Offset: 0x0034AD7C
+		// Token: 0x06008A52 RID: 35410 RVA: 0x0034E4BC File Offset: 0x0034C6BC
 		public AutoBindTypeCache(Type _controllerType)
 		{
 			this.controllerType = _controllerType;
 			this.initCacheForController();
 		}
 
-		// Token: 0x06008A2D RID: 35373 RVA: 0x0034CBA9 File Offset: 0x0034ADA9
+		// Token: 0x06008A53 RID: 35411 RVA: 0x0034E4E9 File Offset: 0x0034C6E9
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void initCacheForController()
 		{
 			this.<initCacheForController>g__RecurseTypeTree|4_0(this.controllerType);
 		}
 
-		// Token: 0x06008A2E RID: 35374 RVA: 0x0034CBB8 File Offset: 0x0034ADB8
+		// Token: 0x06008A54 RID: 35412 RVA: 0x0034E4F8 File Offset: 0x0034C6F8
 		public void BindComponents(XUiController _controller)
 		{
 			for (int i = 0; i < this.fields.Count; i++)
@@ -381,7 +381,7 @@ public class AutoBindCache
 			}
 		}
 
-		// Token: 0x06008A2F RID: 35375 RVA: 0x0034CBF0 File Offset: 0x0034ADF0
+		// Token: 0x06008A55 RID: 35413 RVA: 0x0034E530 File Offset: 0x0034C730
 		public void BindEvents(XUiController _controller)
 		{
 			for (int i = 0; i < this.events.Count; i++)
@@ -390,7 +390,7 @@ public class AutoBindCache
 			}
 		}
 
-		// Token: 0x06008A30 RID: 35376 RVA: 0x0034CC28 File Offset: 0x0034AE28
+		// Token: 0x06008A56 RID: 35414 RVA: 0x0034E568 File Offset: 0x0034C768
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void <initCacheForController>g__RecurseTypeTree|4_0(Type _type)
@@ -405,7 +405,7 @@ public class AutoBindCache
 			ReflectionHelpers.GetMethodsWithAttribute<XuiBindEventAttribute>(_type, new Action<MethodInfo, bool, XuiBindEventAttribute>(this.<initCacheForController>g__EventMethodFoundCallback|4_4), true, true, false);
 		}
 
-		// Token: 0x06008A31 RID: 35377 RVA: 0x0034CC8A File Offset: 0x0034AE8A
+		// Token: 0x06008A57 RID: 35415 RVA: 0x0034E5CA File Offset: 0x0034C7CA
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void <initCacheForController>g__ParentFieldFoundCallback|4_1(FieldInfo _fieldInfo, bool _hasMultiple, XuiBindParentAttribute _attribute)
@@ -413,7 +413,7 @@ public class AutoBindCache
 			this.<initCacheForController>g__FieldFound|4_3(_fieldInfo, _hasMultiple, null, _attribute.Required, true);
 		}
 
-		// Token: 0x06008A32 RID: 35378 RVA: 0x0034CC9C File Offset: 0x0034AE9C
+		// Token: 0x06008A58 RID: 35416 RVA: 0x0034E5DC File Offset: 0x0034C7DC
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void <initCacheForController>g__ComponentFieldFoundCallback|4_2(FieldInfo _fieldInfo, bool _hasMultiple, XuiBindComponentAttribute _attribute)
@@ -421,7 +421,7 @@ public class AutoBindCache
 			this.<initCacheForController>g__FieldFound|4_3(_fieldInfo, _hasMultiple, _attribute.XmlElementName, _attribute.Required, false);
 		}
 
-		// Token: 0x06008A33 RID: 35379 RVA: 0x0034CCB4 File Offset: 0x0034AEB4
+		// Token: 0x06008A59 RID: 35417 RVA: 0x0034E5F4 File Offset: 0x0034C7F4
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void <initCacheForController>g__FieldFound|4_3(FieldInfo _fieldInfo, bool _hasMultiple, string _xmlElementName, bool _required, bool _isParentLookup)
@@ -451,7 +451,7 @@ public class AutoBindCache
 			this.fields.Add(bindComponentInfo);
 		}
 
-		// Token: 0x06008A34 RID: 35380 RVA: 0x0034CD84 File Offset: 0x0034AF84
+		// Token: 0x06008A5A RID: 35418 RVA: 0x0034E6C4 File Offset: 0x0034C8C4
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void <initCacheForController>g__EventMethodFoundCallback|4_4(MethodInfo _methodInfo, bool _hasMultiple, XuiBindEventAttribute _attribute)
@@ -499,15 +499,15 @@ public class AutoBindCache
 			}
 		}
 
-		// Token: 0x040066D6 RID: 26326
+		// Token: 0x040066EB RID: 26347
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Type controllerType;
 
-		// Token: 0x040066D7 RID: 26327
+		// Token: 0x040066EC RID: 26348
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly List<AutoBindCache.BindComponentInfo> fields = new List<AutoBindCache.BindComponentInfo>(64);
 
-		// Token: 0x040066D8 RID: 26328
+		// Token: 0x040066ED RID: 26349
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly List<AutoBindCache.BindEventInfo> events = new List<AutoBindCache.BindEventInfo>();
 	}

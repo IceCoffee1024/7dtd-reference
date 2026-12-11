@@ -3,25 +3,25 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020002A2 RID: 674
+// Token: 0x020002A1 RID: 673
 [Preserve]
 public class ConsoleCmdSpawnEntity : ConsoleCmdAbstract
 {
-	// Token: 0x0600137D RID: 4989 RVA: 0x000773EC File Offset: 0x000755EC
+	// Token: 0x06001388 RID: 5000 RVA: 0x000774C8 File Offset: 0x000756C8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "spawnentity", "se" };
 	}
 
-	// Token: 0x0600137E RID: 4990 RVA: 0x00077404 File Offset: 0x00075604
+	// Token: 0x06001389 RID: 5001 RVA: 0x000774E0 File Offset: 0x000756E0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "se playerId entity# <count> - spawn around playerId (0 for local) entity# of count (1 to 100)";
 	}
 
-	// Token: 0x0600137F RID: 4991 RVA: 0x0007740C File Offset: 0x0007560C
+	// Token: 0x0600138A RID: 5002 RVA: 0x000774E8 File Offset: 0x000756E8
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		World world = GameManager.Instance.World;
@@ -118,7 +118,7 @@ public class ConsoleCmdSpawnEntity : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("Entity '" + _params[1] + "' not found");
 	}
 
-	// Token: 0x06001380 RID: 4992 RVA: 0x0007778C File Offset: 0x0007598C
+	// Token: 0x0600138B RID: 5003 RVA: 0x00077868 File Offset: 0x00075A68
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{

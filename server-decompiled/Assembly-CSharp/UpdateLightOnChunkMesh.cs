@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x0200132A RID: 4906
+// Token: 0x0200132F RID: 4911
 public class UpdateLightOnChunkMesh : MonoBehaviour
 {
-	// Token: 0x06009ACC RID: 39628 RVA: 0x003AA855 File Offset: 0x003A8A55
+	// Token: 0x06009B05 RID: 39685 RVA: 0x003ACD7D File Offset: 0x003AAF7D
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Awake()
 	{
@@ -16,7 +16,7 @@ public class UpdateLightOnChunkMesh : MonoBehaviour
 		this.Reset();
 	}
 
-	// Token: 0x06009ACD RID: 39629 RVA: 0x003AA86C File Offset: 0x003A8A6C
+	// Token: 0x06009B06 RID: 39686 RVA: 0x003ACD94 File Offset: 0x003AAF94
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Start()
 	{
@@ -27,13 +27,13 @@ public class UpdateLightOnChunkMesh : MonoBehaviour
 		this.checkLight();
 	}
 
-	// Token: 0x06009ACE RID: 39630 RVA: 0x003AA87C File Offset: 0x003A8A7C
+	// Token: 0x06009B07 RID: 39687 RVA: 0x003ACDA4 File Offset: 0x003AAFA4
 	public void SetChunkMesh(VoxelMesh _chunkMesh)
 	{
 		this.chunkMesh = _chunkMesh;
 	}
 
-	// Token: 0x06009ACF RID: 39631 RVA: 0x003AA888 File Offset: 0x003A8A88
+	// Token: 0x06009B08 RID: 39688 RVA: 0x003ACDB0 File Offset: 0x003AAFB0
 	public void Reset()
 	{
 		this.chunkMesh = null;
@@ -41,7 +41,7 @@ public class UpdateLightOnChunkMesh : MonoBehaviour
 		this.lastSunLight = (this.lastBlockLight = byte.MaxValue);
 	}
 
-	// Token: 0x06009AD0 RID: 39632 RVA: 0x003AA8BB File Offset: 0x003A8ABB
+	// Token: 0x06009B09 RID: 39689 RVA: 0x003ACDE3 File Offset: 0x003AAFE3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -57,7 +57,7 @@ public class UpdateLightOnChunkMesh : MonoBehaviour
 		this.checkLight();
 	}
 
-	// Token: 0x06009AD1 RID: 39633 RVA: 0x003AA8EC File Offset: 0x003A8AEC
+	// Token: 0x06009B0A RID: 39690 RVA: 0x003ACE14 File Offset: 0x003AB014
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void checkLight()
 	{
@@ -107,42 +107,42 @@ public class UpdateLightOnChunkMesh : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0400749D RID: 29853
+	// Token: 0x040074C1 RID: 29889
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float lastTimeLightBrightnessChecked;
 
-	// Token: 0x0400749E RID: 29854
+	// Token: 0x040074C2 RID: 29890
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float cTimeBrightnessUpdate = 0.5f;
 
-	// Token: 0x0400749F RID: 29855
+	// Token: 0x040074C3 RID: 29891
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public byte lastSunLight;
 
-	// Token: 0x040074A0 RID: 29856
+	// Token: 0x040074C4 RID: 29892
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public byte lastBlockLight;
 
-	// Token: 0x040074A1 RID: 29857
+	// Token: 0x040074C5 RID: 29893
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Color lastSunMoonLight;
 
-	// Token: 0x040074A2 RID: 29858
+	// Token: 0x040074C6 RID: 29894
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public MeshFilter meshFilter;
 
-	// Token: 0x040074A3 RID: 29859
+	// Token: 0x040074C7 RID: 29895
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public MeshRenderer meshRenderer;
 
-	// Token: 0x040074A4 RID: 29860
+	// Token: 0x040074C8 RID: 29896
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public VoxelMesh chunkMesh;

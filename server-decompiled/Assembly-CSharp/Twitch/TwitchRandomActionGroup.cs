@@ -2,13 +2,13 @@
 
 namespace Twitch
 {
-	// Token: 0x020018B1 RID: 6321
+	// Token: 0x020018C1 RID: 6337
 	public class TwitchRandomActionGroup
 	{
-		// Token: 0x040092C4 RID: 37572
+		// Token: 0x04009328 RID: 37672
 		public string Name = "";
 
-		// Token: 0x040092C5 RID: 37573
+		// Token: 0x04009329 RID: 37673
 		public int RandomCount = 1;
 	}
 }

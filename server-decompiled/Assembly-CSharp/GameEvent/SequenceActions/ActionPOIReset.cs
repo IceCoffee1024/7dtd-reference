@@ -6,11 +6,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A50 RID: 6736
+	// Token: 0x02001A62 RID: 6754
 	[Preserve]
 	public class ActionPOIReset : BaseAction
 	{
-		// Token: 0x0600CCFA RID: 52474 RVA: 0x004ABF6A File Offset: 0x004AA16A
+		// Token: 0x0600CD6A RID: 52586 RVA: 0x004AF2A2 File Offset: 0x004AD4A2
 		public override BaseAction.ActionCompleteStates OnPerformAction()
 		{
 			if (this._state == ActionPOIReset.State.Start)
@@ -22,7 +22,7 @@ namespace GameEvent.SequenceActions
 			return this._retVal;
 		}
 
-		// Token: 0x0600CCFB RID: 52475 RVA: 0x004ABF99 File Offset: 0x004AA199
+		// Token: 0x0600CD6B RID: 52587 RVA: 0x004AF2D1 File Offset: 0x004AD4D1
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator onPerformAction()
 		{
@@ -44,7 +44,7 @@ namespace GameEvent.SequenceActions
 			yield break;
 		}
 
-		// Token: 0x0600CCFC RID: 52476 RVA: 0x004ABFA8 File Offset: 0x004AA1A8
+		// Token: 0x0600CD6C RID: 52588 RVA: 0x004AF2E0 File Offset: 0x004AD4E0
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public IEnumerator UpdateBlocks(List<BlockChangeInfo> blockChanges)
 		{
@@ -53,35 +53,35 @@ namespace GameEvent.SequenceActions
 			yield break;
 		}
 
-		// Token: 0x0600CCFD RID: 52477 RVA: 0x004ABFB7 File Offset: 0x004AA1B7
+		// Token: 0x0600CD6D RID: 52589 RVA: 0x004AF2EF File Offset: 0x004AD4EF
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
 			return new ActionPOIReset();
 		}
 
-		// Token: 0x0600CCFE RID: 52478 RVA: 0x004ABFBE File Offset: 0x004AA1BE
+		// Token: 0x0600CD6E RID: 52590 RVA: 0x004AF2F6 File Offset: 0x004AD4F6
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void OnReset()
 		{
 			this._state = ActionPOIReset.State.Start;
 		}
 
-		// Token: 0x04009B7C RID: 39804
+		// Token: 0x04009BE7 RID: 39911
 		[PublicizedFrom(EAccessModifier.Private)]
 		public BaseAction.ActionCompleteStates _retVal;
 
-		// Token: 0x04009B7D RID: 39805
+		// Token: 0x04009BE8 RID: 39912
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ActionPOIReset.State _state;
 
-		// Token: 0x02001A51 RID: 6737
+		// Token: 0x02001A63 RID: 6755
 		[PublicizedFrom(EAccessModifier.Private)]
 		public enum State
 		{
-			// Token: 0x04009B7F RID: 39807
+			// Token: 0x04009BEA RID: 39914
 			Start,
-			// Token: 0x04009B80 RID: 39808
+			// Token: 0x04009BEB RID: 39915
 			Wait
 		}
 	}

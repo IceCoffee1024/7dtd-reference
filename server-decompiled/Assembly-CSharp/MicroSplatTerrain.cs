@@ -9,23 +9,23 @@ using UnityEngine;
 public class MicroSplatTerrain : MicroSplatObject
 {
 	// Token: 0x14000001 RID: 1
-	// (add) Token: 0x0600012F RID: 303 RVA: 0x0000D4E8 File Offset: 0x0000B6E8
-	// (remove) Token: 0x06000130 RID: 304 RVA: 0x0000D51C File Offset: 0x0000B71C
+	// (add) Token: 0x0600012E RID: 302 RVA: 0x0000D31C File Offset: 0x0000B51C
+	// (remove) Token: 0x0600012F RID: 303 RVA: 0x0000D350 File Offset: 0x0000B550
 	public static event MicroSplatTerrain.MaterialSyncAll OnMaterialSyncAll;
 
 	// Token: 0x14000002 RID: 2
-	// (add) Token: 0x06000131 RID: 305 RVA: 0x0000D550 File Offset: 0x0000B750
-	// (remove) Token: 0x06000132 RID: 306 RVA: 0x0000D588 File Offset: 0x0000B788
+	// (add) Token: 0x06000130 RID: 304 RVA: 0x0000D384 File Offset: 0x0000B584
+	// (remove) Token: 0x06000131 RID: 305 RVA: 0x0000D3BC File Offset: 0x0000B5BC
 	public event MicroSplatTerrain.MaterialSync OnMaterialSync;
 
-	// Token: 0x06000133 RID: 307 RVA: 0x0000D5BD File Offset: 0x0000B7BD
+	// Token: 0x06000132 RID: 306 RVA: 0x0000D3F1 File Offset: 0x0000B5F1
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Awake()
 	{
 		this.terrain = base.GetComponent<Terrain>();
 	}
 
-	// Token: 0x06000134 RID: 308 RVA: 0x0000D5CB File Offset: 0x0000B7CB
+	// Token: 0x06000133 RID: 307 RVA: 0x0000D3FF File Offset: 0x0000B5FF
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnEnable()
 	{
@@ -37,14 +37,14 @@ public class MicroSplatTerrain : MicroSplatObject
 		}
 	}
 
-	// Token: 0x06000135 RID: 309 RVA: 0x0000D5F2 File Offset: 0x0000B7F2
+	// Token: 0x06000134 RID: 308 RVA: 0x0000D426 File Offset: 0x0000B626
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
 		this.Sync();
 	}
 
-	// Token: 0x06000136 RID: 310 RVA: 0x0000D5FA File Offset: 0x0000B7FA
+	// Token: 0x06000135 RID: 309 RVA: 0x0000D42E File Offset: 0x0000B62E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDisable()
 	{
@@ -53,7 +53,7 @@ public class MicroSplatTerrain : MicroSplatObject
 		this.reenabled = true;
 	}
 
-	// Token: 0x06000137 RID: 311 RVA: 0x0000D615 File Offset: 0x0000B815
+	// Token: 0x06000136 RID: 310 RVA: 0x0000D449 File Offset: 0x0000B649
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Cleanup()
 	{
@@ -64,7 +64,7 @@ public class MicroSplatTerrain : MicroSplatObject
 		}
 	}
 
-	// Token: 0x06000138 RID: 312 RVA: 0x0000D650 File Offset: 0x0000B850
+	// Token: 0x06000137 RID: 311 RVA: 0x0000D484 File Offset: 0x0000B684
 	public void Sync()
 	{
 		if (this.templateMaterial == null)
@@ -118,13 +118,13 @@ public class MicroSplatTerrain : MicroSplatObject
 		}
 	}
 
-	// Token: 0x06000139 RID: 313 RVA: 0x0000D8D3 File Offset: 0x0000BAD3
+	// Token: 0x06000138 RID: 312 RVA: 0x0000D707 File Offset: 0x0000B907
 	public override Bounds GetBounds()
 	{
 		return this.terrain.terrainData.bounds;
 	}
 
-	// Token: 0x0600013A RID: 314 RVA: 0x0000D8E8 File Offset: 0x0000BAE8
+	// Token: 0x06000139 RID: 313 RVA: 0x0000D71C File Offset: 0x0000B91C
 	public new static void SyncAll()
 	{
 		for (int i = 0; i < MicroSplatTerrain.sInstances.Count; i++)
@@ -186,10 +186,10 @@ public class MicroSplatTerrain : MicroSplatObject
 	public bool reenabled;
 
 	// Token: 0x02000030 RID: 48
-	// (Invoke) Token: 0x0600013E RID: 318
+	// (Invoke) Token: 0x0600013D RID: 317
 	public delegate void MaterialSyncAll();
 
 	// Token: 0x02000031 RID: 49
-	// (Invoke) Token: 0x06000142 RID: 322
+	// (Invoke) Token: 0x06000141 RID: 321
 	public delegate void MaterialSync(Material m);
 }

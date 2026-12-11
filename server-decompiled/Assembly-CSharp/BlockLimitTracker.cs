@@ -6,7 +6,7 @@ using Platform;
 // Token: 0x0200012C RID: 300
 public class BlockLimitTracker
 {
-	// Token: 0x060007F0 RID: 2032 RVA: 0x00038110 File Offset: 0x00036310
+	// Token: 0x060007F5 RID: 2037 RVA: 0x000380A8 File Offset: 0x000362A8
 	public static void Init()
 	{
 		BlockLimitTracker.instance = new BlockLimitTracker();
@@ -16,7 +16,7 @@ public class BlockLimitTracker
 		}
 	}
 
-	// Token: 0x060007F1 RID: 2033 RVA: 0x00038132 File Offset: 0x00036332
+	// Token: 0x060007F6 RID: 2038 RVA: 0x000380CA File Offset: 0x000362CA
 	public BlockLimitTracker()
 	{
 		this.poweredBlockTracker = new BlockTracker(10000);
@@ -24,7 +24,7 @@ public class BlockLimitTracker
 		this.clientAmounts = new List<int>();
 	}
 
-	// Token: 0x060007F2 RID: 2034 RVA: 0x00038168 File Offset: 0x00036368
+	// Token: 0x060007F7 RID: 2039 RVA: 0x00038100 File Offset: 0x00036300
 	public bool CanAddBlock(BlockValue _blockValue, Vector3i _blockPosition, out eSetBlockResponse _response)
 	{
 		_response = eSetBlockResponse.Success;
@@ -56,7 +56,7 @@ public class BlockLimitTracker
 		return true;
 	}
 
-	// Token: 0x060007F3 RID: 2035 RVA: 0x00038208 File Offset: 0x00036408
+	// Token: 0x060007F8 RID: 2040 RVA: 0x000381A0 File Offset: 0x000363A0
 	public void TryAddTrackedBlock(BlockValue _blockValue, Vector3i _blockPosition, int _entityId)
 	{
 		if (_entityId == -1)
@@ -109,7 +109,7 @@ public class BlockLimitTracker
 		}
 	}
 
-	// Token: 0x060007F4 RID: 2036 RVA: 0x00038364 File Offset: 0x00036564
+	// Token: 0x060007F9 RID: 2041 RVA: 0x000382FC File Offset: 0x000364FC
 	public void TryRemoveOrReplaceBlock(BlockValue _oldBlockValue, BlockValue _newBlockValue, Vector3i _blockPosition)
 	{
 		if (_oldBlockValue.Block.isMultiBlock && _oldBlockValue.ischild)
@@ -156,7 +156,7 @@ public class BlockLimitTracker
 		}
 	}
 
-	// Token: 0x060007F5 RID: 2037 RVA: 0x000384A0 File Offset: 0x000366A0
+	// Token: 0x060007FA RID: 2042 RVA: 0x00038438 File Offset: 0x00036638
 	public void ServerUpdateClients()
 	{
 		if (this.clientAmounts.Count == 0 || this.clientAmounts[0] != this.poweredBlockTracker.blockLocations.Count || this.clientAmounts[1] != this.playerStorageTracker.blockLocations.Count)
@@ -168,7 +168,7 @@ public class BlockLimitTracker
 		}
 	}
 
-	// Token: 0x060007F6 RID: 2038 RVA: 0x00038564 File Offset: 0x00036764
+	// Token: 0x060007FB RID: 2043 RVA: 0x000384FC File Offset: 0x000366FC
 	public void UpdateClientAmounts(List<int> _amounts)
 	{
 		if (_amounts.Count != 2)
@@ -180,7 +180,7 @@ public class BlockLimitTracker
 		this.playerStorageTracker.clientAmount = _amounts[1];
 	}
 
-	// Token: 0x060007F7 RID: 2039 RVA: 0x0003859E File Offset: 0x0003679E
+	// Token: 0x060007FC RID: 2044 RVA: 0x00038536 File Offset: 0x00036736
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ClearAll()
 	{
@@ -188,7 +188,7 @@ public class BlockLimitTracker
 		this.playerStorageTracker.Clear();
 	}
 
-	// Token: 0x060007F8 RID: 2040 RVA: 0x000385B6 File Offset: 0x000367B6
+	// Token: 0x060007FD RID: 2045 RVA: 0x0003854E File Offset: 0x0003674E
 	public static void Cleanup()
 	{
 		if (BlockLimitTracker.instance != null)
@@ -199,7 +199,7 @@ public class BlockLimitTracker
 		}
 	}
 
-	// Token: 0x060007F9 RID: 2041 RVA: 0x000385DC File Offset: 0x000367DC
+	// Token: 0x060007FE RID: 2046 RVA: 0x00038574 File Offset: 0x00036774
 	public void Load()
 	{
 		string text = string.Format("{0}/{1}", GameIO.GetSaveGameDir(), "blockLimits.dat");
@@ -235,7 +235,7 @@ public class BlockLimitTracker
 		}
 	}
 
-	// Token: 0x060007FA RID: 2042 RVA: 0x000386FC File Offset: 0x000368FC
+	// Token: 0x060007FF RID: 2047 RVA: 0x00038694 File Offset: 0x00036894
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void read(PooledBinaryReader _reader)
 	{
@@ -249,7 +249,7 @@ public class BlockLimitTracker
 		this.playerStorageTracker.Read(_reader);
 	}
 
-	// Token: 0x060007FB RID: 2043 RVA: 0x00038730 File Offset: 0x00036930
+	// Token: 0x06000800 RID: 2048 RVA: 0x000386C8 File Offset: 0x000368C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TriggerSave()
 	{
@@ -259,7 +259,7 @@ public class BlockLimitTracker
 		}
 	}
 
-	// Token: 0x060007FC RID: 2044 RVA: 0x00038750 File Offset: 0x00036950
+	// Token: 0x06000801 RID: 2049 RVA: 0x000386E8 File Offset: 0x000368E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Save()
 	{
@@ -275,7 +275,7 @@ public class BlockLimitTracker
 		}
 	}
 
-	// Token: 0x060007FD RID: 2045 RVA: 0x000387E8 File Offset: 0x000369E8
+	// Token: 0x06000802 RID: 2050 RVA: 0x00038780 File Offset: 0x00036980
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int SaveThread(ThreadManager.ThreadInfo _threadInfo)
 	{
@@ -291,7 +291,7 @@ public class BlockLimitTracker
 		return -1;
 	}
 
-	// Token: 0x060007FE RID: 2046 RVA: 0x00038854 File Offset: 0x00036A54
+	// Token: 0x06000803 RID: 2051 RVA: 0x000387EC File Offset: 0x000369EC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void write(PooledBinaryWriter _writer)
 	{
@@ -300,42 +300,42 @@ public class BlockLimitTracker
 		this.playerStorageTracker.Write(_writer);
 	}
 
-	// Token: 0x04000924 RID: 2340
+	// Token: 0x04000926 RID: 2342
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cVersion = 1;
 
-	// Token: 0x04000925 RID: 2341
+	// Token: 0x04000927 RID: 2343
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cMaxPowerBlocks = 10000;
 
-	// Token: 0x04000926 RID: 2342
+	// Token: 0x04000928 RID: 2344
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cMaxPlayerStorageBlocks = 10000;
 
-	// Token: 0x04000927 RID: 2343
-	public static BlockLimitTracker instance;
-
-	// Token: 0x04000928 RID: 2344
-	[PublicizedFrom(EAccessModifier.Private)]
-	public BlockTracker poweredBlockTracker;
-
 	// Token: 0x04000929 RID: 2345
-	[PublicizedFrom(EAccessModifier.Private)]
-	public BlockTracker playerStorageTracker;
+	public static BlockLimitTracker instance;
 
 	// Token: 0x0400092A RID: 2346
 	[PublicizedFrom(EAccessModifier.Private)]
-	public ThreadManager.ThreadInfo saveThread;
+	public BlockTracker poweredBlockTracker;
 
 	// Token: 0x0400092B RID: 2347
 	[PublicizedFrom(EAccessModifier.Private)]
-	public List<int> clientAmounts;
+	public BlockTracker playerStorageTracker;
 
 	// Token: 0x0400092C RID: 2348
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const string cNameKey = "blockLimits";
+	public ThreadManager.ThreadInfo saveThread;
 
 	// Token: 0x0400092D RID: 2349
+	[PublicizedFrom(EAccessModifier.Private)]
+	public List<int> clientAmounts;
+
+	// Token: 0x0400092E RID: 2350
+	[PublicizedFrom(EAccessModifier.Private)]
+	public const string cNameKey = "blockLimits";
+
+	// Token: 0x0400092F RID: 2351
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string cThreadKey = "blockLimitSaveData";
 }

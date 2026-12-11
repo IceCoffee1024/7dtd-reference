@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02001390 RID: 5008
+// Token: 0x02001395 RID: 5013
 public class BoundaryProjector : MonoBehaviour
 {
-	// Token: 0x06009D56 RID: 40278 RVA: 0x003B6FEC File Offset: 0x003B51EC
+	// Token: 0x06009D8F RID: 40335 RVA: 0x003B9548 File Offset: 0x003B7748
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Awake()
 	{
@@ -21,13 +21,13 @@ public class BoundaryProjector : MonoBehaviour
 		this.SetupProjectors();
 	}
 
-	// Token: 0x06009D57 RID: 40279 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06009D90 RID: 40336 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void SetupProjectors()
 	{
 	}
 
-	// Token: 0x06009D58 RID: 40280 RVA: 0x003B7040 File Offset: 0x003B5240
+	// Token: 0x06009D91 RID: 40337 RVA: 0x003B959C File Offset: 0x003B779C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -67,7 +67,7 @@ public class BoundaryProjector : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009D59 RID: 40281 RVA: 0x003B7230 File Offset: 0x003B5430
+	// Token: 0x06009D92 RID: 40338 RVA: 0x003B978C File Offset: 0x003B798C
 	public void SetRadius(int projectorID, float size)
 	{
 		if (projectorID < this.ProjectorList.Count && this.ProjectorList[projectorID] != null)
@@ -82,7 +82,7 @@ public class BoundaryProjector : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009D5A RID: 40282 RVA: 0x003B72C8 File Offset: 0x003B54C8
+	// Token: 0x06009D93 RID: 40339 RVA: 0x003B9824 File Offset: 0x003B7A24
 	public void SetAlpha(int projectorID, float alpha)
 	{
 		if (projectorID < this.ProjectorList.Count && this.ProjectorList[projectorID] != null)
@@ -92,7 +92,7 @@ public class BoundaryProjector : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009D5B RID: 40283 RVA: 0x003B7340 File Offset: 0x003B5540
+	// Token: 0x06009D94 RID: 40340 RVA: 0x003B989C File Offset: 0x003B7A9C
 	public void SetGlow(int projectorID, bool isGlowing)
 	{
 		if (projectorID < this.ProjectorList.Count && this.ProjectorList[projectorID] != null)
@@ -102,7 +102,7 @@ public class BoundaryProjector : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009D5C RID: 40284 RVA: 0x003B739C File Offset: 0x003B559C
+	// Token: 0x06009D95 RID: 40341 RVA: 0x003B98F8 File Offset: 0x003B7AF8
 	public void SetAutoRotate(int projectorID, bool autoRotate, float rotateSpeed)
 	{
 		if (projectorID < this.ProjectorList.Count && this.ProjectorList[projectorID] != null)
@@ -112,7 +112,7 @@ public class BoundaryProjector : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009D5D RID: 40285 RVA: 0x003B73F3 File Offset: 0x003B55F3
+	// Token: 0x06009D96 RID: 40342 RVA: 0x003B994F File Offset: 0x003B7B4F
 	public void SetMoveToPosition(Vector3 vNew)
 	{
 		if (base.transform.position.y == -999f)
@@ -123,45 +123,45 @@ public class BoundaryProjector : MonoBehaviour
 		this.targetPos = vNew;
 	}
 
-	// Token: 0x040076CA RID: 30410
+	// Token: 0x040076EE RID: 30446
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public List<BoundaryProjector.ProjectorEntry> ProjectorList = new List<BoundaryProjector.ProjectorEntry>();
 
-	// Token: 0x040076CB RID: 30411
+	// Token: 0x040076EF RID: 30447
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public static Vector3 invalidPos = new Vector3(-999f, -999f, -999f);
 
-	// Token: 0x040076CC RID: 30412
+	// Token: 0x040076F0 RID: 30448
 	public Vector3 targetPos = BoundaryProjector.invalidPos;
 
-	// Token: 0x040076CD RID: 30413
+	// Token: 0x040076F1 RID: 30449
 	public bool IsInitialized;
 
-	// Token: 0x02001391 RID: 5009
+	// Token: 0x02001396 RID: 5014
 	public class ProjectorEntry
 	{
-		// Token: 0x040076CE RID: 30414
+		// Token: 0x040076F2 RID: 30450
 		public BoundaryProjector.ProjectorEffectData EffectData;
 
-		// Token: 0x040076CF RID: 30415
+		// Token: 0x040076F3 RID: 30451
 		public Projector Projector;
 	}
 
-	// Token: 0x02001392 RID: 5010
+	// Token: 0x02001397 RID: 5015
 	public class ProjectorEffectData
 	{
-		// Token: 0x040076D0 RID: 30416
+		// Token: 0x040076F4 RID: 30452
 		public bool AutoRotate;
 
-		// Token: 0x040076D1 RID: 30417
+		// Token: 0x040076F5 RID: 30453
 		public float RotationSpeed;
 
-		// Token: 0x040076D2 RID: 30418
+		// Token: 0x040076F6 RID: 30454
 		public bool IsGlowing;
 
-		// Token: 0x040076D3 RID: 30419
+		// Token: 0x040076F7 RID: 30455
 		public float targetRadius = -1f;
 	}
 }

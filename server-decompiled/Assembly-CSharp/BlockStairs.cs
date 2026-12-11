@@ -5,13 +5,13 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockStairs : Block
 {
-	// Token: 0x06000971 RID: 2417 RVA: 0x000417EA File Offset: 0x0003F9EA
+	// Token: 0x06000976 RID: 2422 RVA: 0x00041782 File Offset: 0x0003F982
 	public override bool IsMovementBlocked(IBlockAccess _world, Vector3i _blockPos, BlockValue _blockValue, BlockFace _face)
 	{
 		return !_blockValue.ischild;
 	}
 
-	// Token: 0x06000972 RID: 2418 RVA: 0x000417EA File Offset: 0x0003F9EA
+	// Token: 0x06000977 RID: 2423 RVA: 0x00041782 File Offset: 0x0003F982
 	public override bool IsMovementBlocked(IBlockAccess _world, Vector3i _blockPos, BlockValue _blockValue, BlockFaceFlag _sides)
 	{
 		return !_blockValue.ischild;

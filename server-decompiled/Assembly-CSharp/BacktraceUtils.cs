@@ -11,11 +11,11 @@ using Platform;
 using UniLinq;
 using UnityEngine;
 
-// Token: 0x020013CB RID: 5067
+// Token: 0x020013D0 RID: 5072
 public static class BacktraceUtils
 {
-	// Token: 0x1700130C RID: 4876
-	// (get) Token: 0x06009F47 RID: 40775 RVA: 0x003C1AB9 File Offset: 0x003BFCB9
+	// Token: 0x17001312 RID: 4882
+	// (get) Token: 0x06009F80 RID: 40832 RVA: 0x003C4015 File Offset: 0x003C2215
 	public static bool Initialized
 	{
 		get
@@ -24,8 +24,8 @@ public static class BacktraceUtils
 		}
 	}
 
-	// Token: 0x1700130D RID: 4877
-	// (get) Token: 0x06009F48 RID: 40776 RVA: 0x003C1AC6 File Offset: 0x003BFCC6
+	// Token: 0x17001313 RID: 4883
+	// (get) Token: 0x06009F81 RID: 40833 RVA: 0x003C4022 File Offset: 0x003C2222
 	public static bool Enabled
 	{
 		get
@@ -34,8 +34,8 @@ public static class BacktraceUtils
 		}
 	}
 
-	// Token: 0x1700130E RID: 4878
-	// (get) Token: 0x06009F49 RID: 40777 RVA: 0x003C1AD6 File Offset: 0x003BFCD6
+	// Token: 0x17001314 RID: 4884
+	// (get) Token: 0x06009F82 RID: 40834 RVA: 0x003C4032 File Offset: 0x003C2232
 	public static bool BugReportFeature
 	{
 		get
@@ -44,8 +44,8 @@ public static class BacktraceUtils
 		}
 	}
 
-	// Token: 0x1700130F RID: 4879
-	// (get) Token: 0x06009F4A RID: 40778 RVA: 0x003C1AE6 File Offset: 0x003BFCE6
+	// Token: 0x17001315 RID: 4885
+	// (get) Token: 0x06009F83 RID: 40835 RVA: 0x003C4042 File Offset: 0x003C2242
 	public static bool BugReportAttachSaveFeature
 	{
 		get
@@ -54,8 +54,8 @@ public static class BacktraceUtils
 		}
 	}
 
-	// Token: 0x17001310 RID: 4880
-	// (get) Token: 0x06009F4B RID: 40779 RVA: 0x003C1AFD File Offset: 0x003BFCFD
+	// Token: 0x17001316 RID: 4886
+	// (get) Token: 0x06009F84 RID: 40836 RVA: 0x003C4059 File Offset: 0x003C2259
 	public static bool BugReportAttachWholeWorldFeature
 	{
 		get
@@ -64,7 +64,7 @@ public static class BacktraceUtils
 		}
 	}
 
-	// Token: 0x06009F4C RID: 40780 RVA: 0x003C1B14 File Offset: 0x003BFD14
+	// Token: 0x06009F85 RID: 40837 RVA: 0x003C4070 File Offset: 0x003C2270
 	public static void InitializeBacktrace()
 	{
 		Log.Out("[BACKTRACE] Initialize");
@@ -73,7 +73,7 @@ public static class BacktraceUtils
 		Log.Out("[BACKTRACE] Initialized");
 	}
 
-	// Token: 0x06009F4D RID: 40781 RVA: 0x003C1B34 File Offset: 0x003BFD34
+	// Token: 0x06009F86 RID: 40838 RVA: 0x003C4090 File Offset: 0x003C2290
 	public static void BacktraceUserLoggedIn(IPlatform platform)
 	{
 		Log.Out(string.Format("[BACKTRACE] Attempting to get User ID from platform: {0}", (platform != null) ? new EPlatformIdentifier?(platform.PlatformIdentifier) : null));
@@ -96,7 +96,7 @@ public static class BacktraceUtils
 		BacktraceUtils.RefreshUserIdAttribute();
 	}
 
-	// Token: 0x06009F4E RID: 40782 RVA: 0x003C1BEC File Offset: 0x003BFDEC
+	// Token: 0x06009F87 RID: 40839 RVA: 0x003C4148 File Offset: 0x003C2348
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void RefreshUserIdAttribute()
 	{
@@ -116,7 +116,7 @@ public static class BacktraceUtils
 		Log.Out("[BACKTRACE] Platform ID set to: \"" + BacktraceUtils.userIdString + "\"");
 	}
 
-	// Token: 0x06009F4F RID: 40783 RVA: 0x003C1C4C File Offset: 0x003BFE4C
+	// Token: 0x06009F88 RID: 40840 RVA: 0x003C41A8 File Offset: 0x003C23A8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void Reset()
 	{
@@ -129,7 +129,7 @@ public static class BacktraceUtils
 		BacktraceUtils.s_Configuration.DeduplicationStrategy = DeduplicationStrategy.Default;
 	}
 
-	// Token: 0x06009F50 RID: 40784 RVA: 0x003C1CA4 File Offset: 0x003BFEA4
+	// Token: 0x06009F89 RID: 40841 RVA: 0x003C4200 File Offset: 0x003C2400
 	public static void SendBugReport(string message, string worldName, string saveName, string worldDir = null, string saveDir = null, bool sendSave = false, string screenshotPath = null, Action<BacktraceResult> callback = null)
 	{
 		if (!BacktraceUtils.BugReportFeature)
@@ -235,14 +235,14 @@ public static class BacktraceUtils
 		backtraceClient.Send(message, callback, list, null);
 	}
 
-	// Token: 0x06009F51 RID: 40785 RVA: 0x003C1FFC File Offset: 0x003C01FC
+	// Token: 0x06009F8A RID: 40842 RVA: 0x003C4558 File Offset: 0x003C2758
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ClearMessageTypeAttribute(BacktraceResult _result)
 	{
 		BacktraceUtils.SetAttribute("messagetype", null);
 	}
 
-	// Token: 0x06009F52 RID: 40786 RVA: 0x003C200C File Offset: 0x003C020C
+	// Token: 0x06009F8B RID: 40843 RVA: 0x003C4568 File Offset: 0x003C2768
 	public static void SendErrorReport(string messageType, string message, List<string> files = null, Dictionary<string, string> attributes = null)
 	{
 		BacktraceUtils.<>c__DisplayClass40_0 CS$<>8__locals1 = new BacktraceUtils.<>c__DisplayClass40_0();
@@ -288,7 +288,7 @@ public static class BacktraceUtils
 		}
 	}
 
-	// Token: 0x06009F53 RID: 40787 RVA: 0x003C20D4 File Offset: 0x003C02D4
+	// Token: 0x06009F8C RID: 40844 RVA: 0x003C4630 File Offset: 0x003C2830
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<string> CondenseZipFiles(string combinedArchivePath, List<string> attachmentPaths)
 	{
@@ -340,7 +340,7 @@ public static class BacktraceUtils
 		return attachmentPaths;
 	}
 
-	// Token: 0x06009F54 RID: 40788 RVA: 0x003C22C8 File Offset: 0x003C04C8
+	// Token: 0x06009F8D RID: 40845 RVA: 0x003C4824 File Offset: 0x003C2A24
 	public static BacktraceUtils.SaveArchiveResult TryCreateSaveArchive(string saveDir, string archivePath)
 	{
 		BacktraceUtils.SaveArchiveResult saveArchiveResult;
@@ -407,14 +407,14 @@ public static class BacktraceUtils
 		}
 		catch (Exception ex)
 		{
-			Log.Error("[BACKTRACE]  Exception: Could not create save archive: {0}", new object[] { ex.Message });
+			Log.Error("[BACKTRACE]  Exception: Could not create save archive: " + ex.Message);
 			archivePath = null;
 			saveArchiveResult = BacktraceUtils.SaveArchiveResult.FailureToArchive;
 		}
 		return saveArchiveResult;
 	}
 
-	// Token: 0x06009F55 RID: 40789 RVA: 0x003C2530 File Offset: 0x003C0730
+	// Token: 0x06009F8E RID: 40846 RVA: 0x003C4A88 File Offset: 0x003C2C88
 	public static bool TryCreateRegionArchives(string tag, string saveDir, out List<string> archivePaths)
 	{
 		bool flag;
@@ -486,14 +486,14 @@ public static class BacktraceUtils
 		}
 		catch (Exception ex2)
 		{
-			Log.Error("[BACKTRACE] Exception: Could not create save region archive: {0}", new object[] { ex2.Message });
+			Log.Error("[BACKTRACE] Exception: Could not create save region archive: " + ex2.Message);
 			archivePaths = new List<string>();
 			flag = false;
 		}
 		return flag;
 	}
 
-	// Token: 0x06009F56 RID: 40790 RVA: 0x003C28C4 File Offset: 0x003C0AC4
+	// Token: 0x06009F8F RID: 40847 RVA: 0x003C4E18 File Offset: 0x003C3018
 	public static bool TryCreateWorldArchive(string worldDir, string archivePath)
 	{
 		bool flag;
@@ -567,14 +567,14 @@ public static class BacktraceUtils
 		}
 		catch (Exception ex)
 		{
-			Log.Error("[BACKTRACE] Exception: Could not create world archive: {0}", new object[] { ex.Message });
+			Log.Error("[BACKTRACE] Exception: Could not create world archive: " + ex.Message);
 			archivePath = null;
 			flag = false;
 		}
 		return flag;
 	}
 
-	// Token: 0x06009F57 RID: 40791 RVA: 0x003C2BBC File Offset: 0x003C0DBC
+	// Token: 0x06009F90 RID: 40848 RVA: 0x003C510C File Offset: 0x003C330C
 	public static void DebugEnableBacktrace()
 	{
 		BacktraceUtils.s_BacktraceEnabled = true;
@@ -582,7 +582,7 @@ public static class BacktraceUtils
 		BacktraceUtils.InitializeBacktraceClient();
 	}
 
-	// Token: 0x06009F58 RID: 40792 RVA: 0x003C2BD0 File Offset: 0x003C0DD0
+	// Token: 0x06009F91 RID: 40849 RVA: 0x003C5120 File Offset: 0x003C3320
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void InitializeBacktraceClient()
 	{
@@ -620,7 +620,7 @@ public static class BacktraceUtils
 		BacktraceUtils.s_BacktraceClient = null;
 	}
 
-	// Token: 0x06009F59 RID: 40793 RVA: 0x003C2CBC File Offset: 0x003C0EBC
+	// Token: 0x06009F92 RID: 40850 RVA: 0x003C520C File Offset: 0x003C340C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void InitializeConfiguration()
 	{
@@ -663,7 +663,7 @@ public static class BacktraceUtils
 		}
 	}
 
-	// Token: 0x06009F5A RID: 40794 RVA: 0x003C2E48 File Offset: 0x003C1048
+	// Token: 0x06009F93 RID: 40851 RVA: 0x003C5398 File Offset: 0x003C3598
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<string> GetListOfLogPaths()
 	{
@@ -696,20 +696,20 @@ public static class BacktraceUtils
 		return list;
 	}
 
-	// Token: 0x06009F5B RID: 40795 RVA: 0x003C2F64 File Offset: 0x003C1164
+	// Token: 0x06009F94 RID: 40852 RVA: 0x003C54B4 File Offset: 0x003C36B4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string GetLogRoot()
 	{
 		return Path.GetFullPath(Path.Join(GameIO.GetDefaultPersistentDataPath(), "BacktraceLogs"));
 	}
 
-	// Token: 0x06009F5C RID: 40796 RVA: 0x003C2F84 File Offset: 0x003C1184
+	// Token: 0x06009F95 RID: 40853 RVA: 0x003C54D4 File Offset: 0x003C36D4
 	public static void StartStatisticsUpdate()
 	{
 		DebugGameStats.StartStatisticsUpdate(new DebugGameStats.StatisticsUpdatedCallback(BacktraceUtils.SetAttributes));
 	}
 
-	// Token: 0x06009F5D RID: 40797 RVA: 0x003C2F97 File Offset: 0x003C1197
+	// Token: 0x06009F96 RID: 40854 RVA: 0x003C54E7 File Offset: 0x003C36E7
 	public static void SetAttributes(Dictionary<string, string> _attributesDictionary)
 	{
 		BacktraceClient backtraceClient = BacktraceUtils.s_BacktraceClient;
@@ -720,7 +720,7 @@ public static class BacktraceUtils
 		backtraceClient.SetAttributes(_attributesDictionary);
 	}
 
-	// Token: 0x06009F5E RID: 40798 RVA: 0x003C2FA9 File Offset: 0x003C11A9
+	// Token: 0x06009F97 RID: 40855 RVA: 0x003C54F9 File Offset: 0x003C36F9
 	public static void SetAttribute(string _attributeName, string _attributeValue)
 	{
 		BacktraceClient backtraceClient = BacktraceUtils.s_BacktraceClient;
@@ -731,7 +731,7 @@ public static class BacktraceUtils
 		backtraceClient.SetAttributes(new Dictionary<string, string> { { _attributeName, _attributeValue } });
 	}
 
-	// Token: 0x06009F5F RID: 40799 RVA: 0x003C2FC8 File Offset: 0x003C11C8
+	// Token: 0x06009F98 RID: 40856 RVA: 0x003C5518 File Offset: 0x003C3718
 	public static void UpdateConfig(XmlFile _xmlFile)
 	{
 		if (BacktraceUtils.s_Configuration == null)
@@ -757,7 +757,7 @@ public static class BacktraceUtils
 		Log.Out("[BACKTRACE] Bug reporting attach entire world feature: " + (BacktraceUtils.s_BugReportAttachWholeWorldFeature ? "Enabled" : "Disabled"));
 	}
 
-	// Token: 0x06009F60 RID: 40800 RVA: 0x003C30E4 File Offset: 0x003C12E4
+	// Token: 0x06009F99 RID: 40857 RVA: 0x003C5634 File Offset: 0x003C3834
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParsePlatform(XElement _element)
 	{
@@ -775,7 +775,7 @@ public static class BacktraceUtils
 		}
 	}
 
-	// Token: 0x06009F61 RID: 40801 RVA: 0x003C3178 File Offset: 0x003C1378
+	// Token: 0x06009F9A RID: 40858 RVA: 0x003C56C8 File Offset: 0x003C38C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParsePlatformElement(XElement _element)
 	{
@@ -876,109 +876,109 @@ public static class BacktraceUtils
 		}
 	}
 
-	// Token: 0x040078AF RID: 30895
+	// Token: 0x040078D3 RID: 30931
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const long BacktraceFileSizeLimitMebibyte = 30L;
 
-	// Token: 0x040078B0 RID: 30896
+	// Token: 0x040078D4 RID: 30932
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static BacktraceClient s_BacktraceClient;
 
-	// Token: 0x040078B1 RID: 30897
+	// Token: 0x040078D5 RID: 30933
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly object _lock = new object();
 
-	// Token: 0x040078B2 RID: 30898
+	// Token: 0x040078D6 RID: 30934
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string s_PlayerLogAttachmentPath;
 
-	// Token: 0x040078B3 RID: 30899
+	// Token: 0x040078D7 RID: 30935
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static readonly string s_svncommit = "93874";
+	public static readonly string s_svncommit = "101578";
 
-	// Token: 0x040078B4 RID: 30900
+	// Token: 0x040078D8 RID: 30936
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string s_platformString;
 
-	// Token: 0x040078B5 RID: 30901
+	// Token: 0x040078D9 RID: 30937
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly XName enabled = "enabled";
 
-	// Token: 0x040078B6 RID: 30902
+	// Token: 0x040078DA RID: 30938
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly XName excludedversions = "excludedversions";
 
-	// Token: 0x040078B7 RID: 30903
+	// Token: 0x040078DB RID: 30939
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly XName sampling = "sampling";
 
-	// Token: 0x040078B8 RID: 30904
+	// Token: 0x040078DC RID: 30940
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly XName deduplicationStrategy = "deduplicationstrategy";
 
-	// Token: 0x040078B9 RID: 30905
+	// Token: 0x040078DD RID: 30941
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly XName minidumptype = "minidumptype";
 
-	// Token: 0x040078BA RID: 30906
+	// Token: 0x040078DE RID: 30942
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly XName enablemetricssupport = "enablemetricssupport";
 
-	// Token: 0x040078BB RID: 30907
+	// Token: 0x040078DF RID: 30943
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly XName bugreporting = "bugreportfeature";
 
-	// Token: 0x040078BC RID: 30908
+	// Token: 0x040078E0 RID: 30944
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly XName attachsaves = "bugreportattachsaves";
 
-	// Token: 0x040078BD RID: 30909
+	// Token: 0x040078E1 RID: 30945
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly XName attachentireworld = "bugreportattachentireworld";
 
-	// Token: 0x040078BE RID: 30910
+	// Token: 0x040078E2 RID: 30946
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly XName errorreportdisabledmessagetypes = "errorreportdisabledmessagetypes";
 
-	// Token: 0x040078BF RID: 30911
+	// Token: 0x040078E3 RID: 30947
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static BacktraceConfiguration s_Configuration;
 
-	// Token: 0x040078C0 RID: 30912
+	// Token: 0x040078E4 RID: 30948
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool s_BacktraceEnabled = false;
 
-	// Token: 0x040078C1 RID: 30913
+	// Token: 0x040078E5 RID: 30949
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool s_VersionEnabled = false;
 
-	// Token: 0x040078C2 RID: 30914
+	// Token: 0x040078E6 RID: 30950
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool s_BugReportFeature = false;
 
-	// Token: 0x040078C3 RID: 30915
+	// Token: 0x040078E7 RID: 30951
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool s_BugReportAttachSaveFeature = false;
 
-	// Token: 0x040078C4 RID: 30916
+	// Token: 0x040078E8 RID: 30952
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool s_BugReportAttachWholeWorldFeature = false;
 
-	// Token: 0x040078C5 RID: 30917
+	// Token: 0x040078E9 RID: 30953
 	public static List<string> ErrorReportingDisabledMessageTypes = new List<string>();
 
-	// Token: 0x040078C6 RID: 30918
+	// Token: 0x040078EA RID: 30954
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string userIdString = string.Empty;
 
-	// Token: 0x020013CC RID: 5068
+	// Token: 0x020013D1 RID: 5073
 	public enum SaveArchiveResult
 	{
-		// Token: 0x040078C8 RID: 30920
+		// Token: 0x040078EC RID: 30956
 		FailureToArchive,
-		// Token: 0x040078C9 RID: 30921
+		// Token: 0x040078ED RID: 30957
 		Success,
-		// Token: 0x040078CA RID: 30922
+		// Token: 0x040078EE RID: 30958
 		MissingRegions
 	}
 }

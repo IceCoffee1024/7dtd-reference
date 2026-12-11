@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E2C RID: 3628
+// Token: 0x02000E2E RID: 3630
 [Preserve]
 public class XUiC_MainMenu : XUiController
 {
-	// Token: 0x06006E91 RID: 28305 RVA: 0x002B15E8 File Offset: 0x002AF7E8
+	// Token: 0x06006EB6 RID: 28342 RVA: 0x002B2B94 File Offset: 0x002B0D94
 	[XuiXmlAttribute("windows_to_open_globally", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void attributeWindowsToOpenGlobally(string _value)
@@ -43,14 +43,14 @@ public class XUiC_MainMenu : XUiController
 		}
 	}
 
-	// Token: 0x06006E92 RID: 28306 RVA: 0x002B168B File Offset: 0x002AF88B
+	// Token: 0x06006EB7 RID: 28343 RVA: 0x002B2C37 File Offset: 0x002B0E37
 	public override void Init()
 	{
 		base.Init();
 		XUiC_MainMenu.ID = base.WindowGroup.Id;
 	}
 
-	// Token: 0x06006E93 RID: 28307 RVA: 0x002B16A3 File Offset: 0x002AF8A3
+	// Token: 0x06006EB8 RID: 28344 RVA: 0x002B2C4F File Offset: 0x002B0E4F
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -62,7 +62,7 @@ public class XUiC_MainMenu : XUiController
 		}
 	}
 
-	// Token: 0x06006E94 RID: 28308 RVA: 0x002B16E0 File Offset: 0x002AF8E0
+	// Token: 0x06006EB9 RID: 28345 RVA: 0x002B2C8C File Offset: 0x002B0E8C
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -107,7 +107,7 @@ public class XUiC_MainMenu : XUiController
 		this.clockSyncCheck();
 	}
 
-	// Token: 0x06006E95 RID: 28309 RVA: 0x002B184C File Offset: 0x002AFA4C
+	// Token: 0x06006EBA RID: 28346 RVA: 0x002B2DF8 File Offset: 0x002B0FF8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void quickContinue()
 	{
@@ -121,7 +121,7 @@ public class XUiC_MainMenu : XUiController
 		XUiC_MessageBoxWindowGroup.ShowNetworkError(this.xui, networkConnectionError, false);
 	}
 
-	// Token: 0x06006E96 RID: 28310 RVA: 0x002B18A0 File Offset: 0x002AFAA0
+	// Token: 0x06006EBB RID: 28347 RVA: 0x002B2E4C File Offset: 0x002B104C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool snapCheck()
 	{
@@ -138,7 +138,7 @@ public class XUiC_MainMenu : XUiController
 		return false;
 	}
 
-	// Token: 0x06006E97 RID: 28311 RVA: 0x002B190C File Offset: 0x002AFB0C
+	// Token: 0x06006EBC RID: 28348 RVA: 0x002B2EB8 File Offset: 0x002B10B8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void clockSyncCheck()
 	{
@@ -157,7 +157,7 @@ public class XUiC_MainMenu : XUiController
 		}
 	}
 
-	// Token: 0x06006E98 RID: 28312 RVA: 0x002B1980 File Offset: 0x002AFB80
+	// Token: 0x06006EBD RID: 28349 RVA: 0x002B2F2C File Offset: 0x002B112C
 	public static void Open(XUi _xuiInstance)
 	{
 		XUiC_MainMenu.OpenGlobalMenuWindows(_xuiInstance);
@@ -183,7 +183,7 @@ public class XUiC_MainMenu : XUiController
 		_xuiInstance.playerUI.windowManager.Open(XUiC_MainMenu.ID, true);
 	}
 
-	// Token: 0x06006E99 RID: 28313 RVA: 0x002B1A24 File Offset: 0x002AFC24
+	// Token: 0x06006EBE RID: 28350 RVA: 0x002B2FD0 File Offset: 0x002B11D0
 	public static void OpenGlobalMenuWindows(XUi _xui)
 	{
 		LocalPlayerUI playerUI = _xui.playerUI;
@@ -195,7 +195,7 @@ public class XUiC_MainMenu : XUiController
 		}
 	}
 
-	// Token: 0x06006E9A RID: 28314 RVA: 0x002B1A90 File Offset: 0x002AFC90
+	// Token: 0x06006EBF RID: 28351 RVA: 0x002B303C File Offset: 0x002B123C
 	public static void CloseGlobalMenuWindows(XUi _xui)
 	{
 		LocalPlayerUI playerUI = _xui.playerUI;
@@ -207,29 +207,29 @@ public class XUiC_MainMenu : XUiController
 		}
 	}
 
-	// Token: 0x04005452 RID: 21586
+	// Token: 0x04005467 RID: 21607
 	public static string ID = "";
 
-	// Token: 0x04005453 RID: 21587
+	// Token: 0x04005468 RID: 21608
 	public static bool openedOnce;
 
-	// Token: 0x04005454 RID: 21588
+	// Token: 0x04005469 RID: 21609
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool shownNewsScreenOnce;
 
-	// Token: 0x04005455 RID: 21589
+	// Token: 0x0400546A RID: 21610
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool clockSyncChecked;
 
-	// Token: 0x04005456 RID: 21590
+	// Token: 0x0400546B RID: 21611
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool snapMicPermissionChecked;
 
-	// Token: 0x04005457 RID: 21591
+	// Token: 0x0400546C RID: 21612
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly List<string> windowsToOpenGloballyWithMainMenu = new List<string>();
 
-	// Token: 0x04005458 RID: 21592
+	// Token: 0x0400546D RID: 21613
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly List<string> windowsToCloseGloballyWithMainMenu = new List<string>();
 }

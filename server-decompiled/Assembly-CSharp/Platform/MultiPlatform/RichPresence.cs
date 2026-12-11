@@ -2,15 +2,15 @@
 
 namespace Platform.MultiPlatform
 {
-	// Token: 0x02001D21 RID: 7457
+	// Token: 0x02001D35 RID: 7477
 	public class RichPresence : IRichPresence
 	{
-		// Token: 0x0600DD0E RID: 56590 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600DD94 RID: 56724 RVA: 0x000027FC File Offset: 0x000009FC
 		public void Init(IPlatform _owner)
 		{
 		}
 
-		// Token: 0x0600DD0F RID: 56591 RVA: 0x004EB632 File Offset: 0x004E9832
+		// Token: 0x0600DD95 RID: 56725 RVA: 0x004EF152 File Offset: 0x004ED352
 		public void UpdateRichPresence(IRichPresence.PresenceStates _state)
 		{
 			IRichPresence richPresence = PlatformManager.NativePlatform.RichPresence;

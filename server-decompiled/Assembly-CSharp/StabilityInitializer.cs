@@ -1,16 +1,16 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x02000B14 RID: 2836
+// Token: 0x02000B16 RID: 2838
 public class StabilityInitializer
 {
-	// Token: 0x060053E3 RID: 21475 RVA: 0x00204481 File Offset: 0x00202681
+	// Token: 0x06005406 RID: 21510 RVA: 0x00204F99 File Offset: 0x00203199
 	public StabilityInitializer(WorldBase _world)
 	{
 		this.world = _world;
 	}
 
-	// Token: 0x060053E4 RID: 21476 RVA: 0x00204490 File Offset: 0x00202690
+	// Token: 0x06005407 RID: 21511 RVA: 0x00204FA8 File Offset: 0x002031A8
 	public void DistributeStability(Chunk _chunk)
 	{
 		int maxHeight = (int)_chunk.GetMaxHeight();
@@ -39,7 +39,7 @@ public class StabilityInitializer
 		_chunk.StopStabilityCalculation = false;
 	}
 
-	// Token: 0x060053E5 RID: 21477 RVA: 0x00204520 File Offset: 0x00202720
+	// Token: 0x06005408 RID: 21512 RVA: 0x00205038 File Offset: 0x00203238
 	public void BlockRemovedAt(int _worldX, int _worldY, int _worldZ)
 	{
 		Chunk chunk = (Chunk)this.world.GetChunkFromWorldPos(_worldX, _worldY, _worldZ);
@@ -67,7 +67,7 @@ public class StabilityInitializer
 		}
 	}
 
-	// Token: 0x060053E6 RID: 21478 RVA: 0x00204640 File Offset: 0x00202840
+	// Token: 0x06005409 RID: 21513 RVA: 0x00205158 File Offset: 0x00203358
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void unspreadVertical(Chunk _chunk, int _blockX, int _y, int _blockZ, int _stab, HashSet<Vector3i> _list)
 	{
@@ -119,7 +119,7 @@ public class StabilityInitializer
 		}
 	}
 
-	// Token: 0x060053E7 RID: 21479 RVA: 0x002047A8 File Offset: 0x002029A8
+	// Token: 0x0600540A RID: 21514 RVA: 0x002052C0 File Offset: 0x002034C0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void unspreadHorizontal(Chunk _chunk, int _blockX, int _y, int _blockZ, int _stab, HashSet<Vector3i> _list)
 	{
@@ -164,7 +164,7 @@ public class StabilityInitializer
 		}
 	}
 
-	// Token: 0x060053E8 RID: 21480 RVA: 0x002048E0 File Offset: 0x00202AE0
+	// Token: 0x0600540B RID: 21515 RVA: 0x002053F8 File Offset: 0x002035F8
 	public void BlockPlacedAt(int _worldX, int _worldY, int _worldZ, BlockValue _blockValue)
 	{
 		int num = 0;
@@ -202,7 +202,7 @@ public class StabilityInitializer
 		}
 	}
 
-	// Token: 0x060053E9 RID: 21481 RVA: 0x002049F8 File Offset: 0x00202BF8
+	// Token: 0x0600540C RID: 21516 RVA: 0x00205510 File Offset: 0x00203710
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void spreadVertical(Chunk _chunk, int _blockX, int _y, int _blockZ, int _stab)
 	{
@@ -268,7 +268,7 @@ public class StabilityInitializer
 		}
 	}
 
-	// Token: 0x060053EA RID: 21482 RVA: 0x00204B50 File Offset: 0x00202D50
+	// Token: 0x0600540D RID: 21517 RVA: 0x00205668 File Offset: 0x00203868
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void spreadHorizontal(Chunk _chunk, int _blockX, int _y, int _blockZ, int _stab)
 	{
@@ -329,7 +329,7 @@ public class StabilityInitializer
 		}
 	}
 
-	// Token: 0x060053EB RID: 21483 RVA: 0x00204C70 File Offset: 0x00202E70
+	// Token: 0x0600540E RID: 21518 RVA: 0x00205788 File Offset: 0x00203988
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void clearDown(Chunk _chunk, int _blockX, int _y, int _blockZ, int _stabStop)
 	{
@@ -351,7 +351,7 @@ public class StabilityInitializer
 		}
 	}
 
-	// Token: 0x060053EC RID: 21484 RVA: 0x00204CF0 File Offset: 0x00202EF0
+	// Token: 0x0600540F RID: 21519 RVA: 0x00205808 File Offset: 0x00203A08
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void clearHorizontal(Chunk _chunk, int _blockX, int _y, int _blockZ, int _stabStop)
 	{
@@ -384,10 +384,10 @@ public class StabilityInitializer
 		}
 	}
 
-	// Token: 0x040041CD RID: 16845
+	// Token: 0x040041E1 RID: 16865
 	public const byte MaxStability = 15;
 
-	// Token: 0x040041CE RID: 16846
+	// Token: 0x040041E2 RID: 16866
 	[PublicizedFrom(EAccessModifier.Private)]
 	public WorldBase world;
 }

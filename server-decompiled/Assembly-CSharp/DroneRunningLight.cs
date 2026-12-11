@@ -3,10 +3,10 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x020003E8 RID: 1000
+// Token: 0x020003E7 RID: 999
 public class DroneRunningLight : MonoBehaviour
 {
-	// Token: 0x06001E31 RID: 7729 RVA: 0x000B7F55 File Offset: 0x000B6155
+	// Token: 0x06001E3B RID: 7739 RVA: 0x000B8041 File Offset: 0x000B6241
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Awake()
 	{
@@ -16,7 +16,7 @@ public class DroneRunningLight : MonoBehaviour
 		this.setLightsActive(true);
 	}
 
-	// Token: 0x06001E32 RID: 7730 RVA: 0x000B7F81 File Offset: 0x000B6181
+	// Token: 0x06001E3C RID: 7740 RVA: 0x000B806D File Offset: 0x000B626D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void _initLights()
 	{
@@ -26,7 +26,7 @@ public class DroneRunningLight : MonoBehaviour
 		this.setLightColor(this.LightColor);
 	}
 
-	// Token: 0x06001E33 RID: 7731 RVA: 0x000B7FB8 File Offset: 0x000B61B8
+	// Token: 0x06001E3D RID: 7741 RVA: 0x000B80A4 File Offset: 0x000B62A4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setLightsActive(bool value)
 	{
@@ -45,7 +45,7 @@ public class DroneRunningLight : MonoBehaviour
 		this.lightsActive = value;
 	}
 
-	// Token: 0x06001E34 RID: 7732 RVA: 0x000B8024 File Offset: 0x000B6224
+	// Token: 0x06001E3E RID: 7742 RVA: 0x000B8110 File Offset: 0x000B6310
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setLightColor(Color color)
 	{
@@ -53,7 +53,7 @@ public class DroneRunningLight : MonoBehaviour
 		this.particles.main.startColor = color;
 	}
 
-	// Token: 0x06001E35 RID: 7733 RVA: 0x000B8058 File Offset: 0x000B6258
+	// Token: 0x06001E3F RID: 7743 RVA: 0x000B8144 File Offset: 0x000B6344
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -105,7 +105,7 @@ public class DroneRunningLight : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06001E36 RID: 7734 RVA: 0x000B81EA File Offset: 0x000B63EA
+	// Token: 0x06001E40 RID: 7744 RVA: 0x000B82D6 File Offset: 0x000B64D6
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator blink()
 	{
@@ -129,55 +129,55 @@ public class DroneRunningLight : MonoBehaviour
 		yield break;
 	}
 
-	// Token: 0x0400142C RID: 5164
+	// Token: 0x0400142F RID: 5167
 	public float MinLightIntensity;
 
-	// Token: 0x0400142D RID: 5165
+	// Token: 0x04001430 RID: 5168
 	public float MaxLightIntensity;
 
-	// Token: 0x0400142E RID: 5166
-	public float LightBlinkInterval;
-
-	// Token: 0x0400142F RID: 5167
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Light runningLight;
-
-	// Token: 0x04001430 RID: 5168
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float startIntensity;
-
 	// Token: 0x04001431 RID: 5169
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public ParticleSystem particles;
+	public float LightBlinkInterval;
 
 	// Token: 0x04001432 RID: 5170
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float lightBlinkTimer;
+	public Light runningLight;
 
 	// Token: 0x04001433 RID: 5171
-	public Color LightColor;
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float startIntensity;
 
 	// Token: 0x04001434 RID: 5172
-	public List<Light> connectedLights;
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public ParticleSystem particles;
 
 	// Token: 0x04001435 RID: 5173
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool lightsActive;
+	public float lightBlinkTimer;
 
 	// Token: 0x04001436 RID: 5174
-	public bool dayTimeVisibility;
+	public Color LightColor;
 
 	// Token: 0x04001437 RID: 5175
+	public List<Light> connectedLights;
+
+	// Token: 0x04001438 RID: 5176
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool lightsActive;
+
+	// Token: 0x04001439 RID: 5177
+	public bool dayTimeVisibility;
+
+	// Token: 0x0400143A RID: 5178
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float transitionTime = 0.2f;
 
-	// Token: 0x04001438 RID: 5176
+	// Token: 0x0400143B RID: 5179
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float transitionTimer;

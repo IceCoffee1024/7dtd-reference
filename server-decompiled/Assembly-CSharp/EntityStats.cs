@@ -6,8 +6,8 @@ using SandboxOptions;
 // Token: 0x020001CF RID: 463
 public class EntityStats
 {
-	// Token: 0x1700010B RID: 267
-	// (get) Token: 0x06000E3E RID: 3646 RVA: 0x0005E04F File Offset: 0x0005C24F
+	// Token: 0x1700010A RID: 266
+	// (get) Token: 0x06000E48 RID: 3656 RVA: 0x0005E0D3 File Offset: 0x0005C2D3
 	public float AmountEnclosed
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -17,20 +17,20 @@ public class EntityStats
 		}
 	}
 
-	// Token: 0x06000E3F RID: 3647 RVA: 0x0005E057 File Offset: 0x0005C257
+	// Token: 0x06000E49 RID: 3657 RVA: 0x0005E0DB File Offset: 0x0005C2DB
 	public EntityStats()
 	{
 		this.Health = new Stat();
 	}
 
-	// Token: 0x06000E40 RID: 3648 RVA: 0x0005E072 File Offset: 0x0005C272
+	// Token: 0x06000E4A RID: 3658 RVA: 0x0005E0F6 File Offset: 0x0005C2F6
 	public EntityStats(EntityAlive _ea)
 	{
 		this.m_entity = _ea;
 		this.Init();
 	}
 
-	// Token: 0x06000E41 RID: 3649 RVA: 0x0005E090 File Offset: 0x0005C290
+	// Token: 0x06000E4B RID: 3659 RVA: 0x0005E114 File Offset: 0x0005C314
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Init()
 	{
@@ -43,13 +43,13 @@ public class EntityStats
 		};
 	}
 
-	// Token: 0x06000E42 RID: 3650 RVA: 0x0005E0F2 File Offset: 0x0005C2F2
+	// Token: 0x06000E4C RID: 3660 RVA: 0x0005E176 File Offset: 0x0005C376
 	public virtual void CopyFrom(EntityStats _newStats)
 	{
 		this.Health.CopyFrom(_newStats.Health);
 	}
 
-	// Token: 0x06000E43 RID: 3651 RVA: 0x0005E105 File Offset: 0x0005C305
+	// Token: 0x06000E4D RID: 3661 RVA: 0x0005E189 File Offset: 0x0005C389
 	public virtual EntityStats SimpleClone()
 	{
 		EntityStats entityStats = new EntityStats();
@@ -57,17 +57,17 @@ public class EntityStats
 		return entityStats;
 	}
 
-	// Token: 0x06000E44 RID: 3652 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000E4E RID: 3662 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void EntityBuffAdded(BuffValue _buff)
 	{
 	}
 
-	// Token: 0x06000E45 RID: 3653 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000E4F RID: 3663 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void EntityBuffRemoved(BuffValue _buff)
 	{
 	}
 
-	// Token: 0x06000E46 RID: 3654 RVA: 0x0005E120 File Offset: 0x0005C320
+	// Token: 0x06000E50 RID: 3664 RVA: 0x0005E1A4 File Offset: 0x0005C3A4
 	public void Tick(ulong worldTime)
 	{
 		if (this.m_entity.isEntityRemote || this.m_entity.IsDead())
@@ -83,7 +83,7 @@ public class EntityStats
 		this.TickWait(worldTime);
 	}
 
-	// Token: 0x06000E47 RID: 3655 RVA: 0x0005E16C File Offset: 0x0005C36C
+	// Token: 0x06000E51 RID: 3665 RVA: 0x0005E1F0 File Offset: 0x0005C3F0
 	public virtual void TickWait(ulong worldTime)
 	{
 		float num = 0.5f;
@@ -114,7 +114,7 @@ public class EntityStats
 		}
 	}
 
-	// Token: 0x06000E48 RID: 3656 RVA: 0x0005E244 File Offset: 0x0005C444
+	// Token: 0x06000E52 RID: 3666 RVA: 0x0005E2C8 File Offset: 0x0005C4C8
 	public void UpdateNPCStatsOverTime(float dt)
 	{
 		List<EffectManager.ModifierValuesAndSources> valuesAndSources = EffectManager.GetValuesAndSources(PassiveEffects.HealthChangeOT, null, 0f, this.m_entity, null, default(FastTags<TagGroup.Global>), true, true);
@@ -156,12 +156,12 @@ public class EntityStats
 		}
 	}
 
-	// Token: 0x06000E49 RID: 3657 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000E53 RID: 3667 RVA: 0x000027FC File Offset: 0x000009FC
 	public void ResetStats()
 	{
 	}
 
-	// Token: 0x06000E4A RID: 3658 RVA: 0x0005E3A0 File Offset: 0x0005C5A0
+	// Token: 0x06000E54 RID: 3668 RVA: 0x0005E424 File Offset: 0x0005C624
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SendStatChangePacket(NetPackageEntityStatChanged.EnumStat enumStat)
 	{
@@ -183,21 +183,21 @@ public class EntityStats
 		this.m_entity.world.entityDistributer.SendPacketToTrackedPlayersAndTrackedEntity(this.m_entity.entityId, num, netPackageEntityStatChanged, enumStat > NetPackageEntityStatChanged.EnumStat.Health);
 	}
 
-	// Token: 0x06000E4B RID: 3659 RVA: 0x0005E426 File Offset: 0x0005C626
+	// Token: 0x06000E55 RID: 3669 RVA: 0x0005E4AA File Offset: 0x0005C6AA
 	public virtual void Read(PooledBinaryReader stream)
 	{
 		stream.ReadInt32();
 		this.Health.Read(stream);
 	}
 
-	// Token: 0x06000E4C RID: 3660 RVA: 0x0005E43B File Offset: 0x0005C63B
+	// Token: 0x06000E56 RID: 3670 RVA: 0x0005E4BF File Offset: 0x0005C6BF
 	public virtual void Write(PooledBinaryWriter stream)
 	{
 		stream.Write(11);
 		this.Health.Write(stream);
 	}
 
-	// Token: 0x06000E4D RID: 3661 RVA: 0x0005E454 File Offset: 0x0005C654
+	// Token: 0x06000E57 RID: 3671 RVA: 0x0005E4D8 File Offset: 0x0005C6D8
 	public void UpdateSandboxOptions()
 	{
 		this.Stamina.GainSandboxModifier = SandboxOptionManager.GetFloat(global::SandboxOptions.SandboxOptions.StaminaRegen);
@@ -206,52 +206,52 @@ public class EntityStats
 		this.Water.LossSandboxModifier = SandboxOptionManager.GetFloat(global::SandboxOptions.SandboxOptions.ThirstMultiplier);
 	}
 
-	// Token: 0x04000C2A RID: 3114
+	// Token: 0x04000C2D RID: 3117
 	public const int cVersion = 11;
 
-	// Token: 0x04000C2B RID: 3115
+	// Token: 0x04000C2E RID: 3118
 	public static bool WeatherSurvivalEnabled;
 
-	// Token: 0x04000C2C RID: 3116
+	// Token: 0x04000C2F RID: 3119
 	public static bool NewWeatherSurvivalEnabled = true;
 
-	// Token: 0x04000C2D RID: 3117
+	// Token: 0x04000C30 RID: 3120
 	public Stat Health;
 
-	// Token: 0x04000C2E RID: 3118
+	// Token: 0x04000C31 RID: 3121
 	public Stat Stamina;
 
-	// Token: 0x04000C2F RID: 3119
+	// Token: 0x04000C32 RID: 3122
 	public Stat Water;
 
-	// Token: 0x04000C30 RID: 3120
-	public Stat Food;
-
-	// Token: 0x04000C31 RID: 3121
-	[PublicizedFrom(EAccessModifier.Protected)]
-	public EntityAlive m_entity;
-
-	// Token: 0x04000C32 RID: 3122
-	[PublicizedFrom(EAccessModifier.Protected)]
-	public float m_amountEnclosed;
-
 	// Token: 0x04000C33 RID: 3123
-	[PublicizedFrom(EAccessModifier.Private)]
-	public float buffDamageRemainder;
+	public Stat Food;
 
 	// Token: 0x04000C34 RID: 3124
 	[PublicizedFrom(EAccessModifier.Protected)]
-	public const int cWaitTicks = 10;
+	public EntityAlive m_entity;
 
 	// Token: 0x04000C35 RID: 3125
 	[PublicizedFrom(EAccessModifier.Protected)]
-	public int waitTicks;
+	public float m_amountEnclosed;
 
 	// Token: 0x04000C36 RID: 3126
+	[PublicizedFrom(EAccessModifier.Private)]
+	public float buffDamageRemainder;
+
+	// Token: 0x04000C37 RID: 3127
+	[PublicizedFrom(EAccessModifier.Protected)]
+	public const int cWaitTicks = 10;
+
+	// Token: 0x04000C38 RID: 3128
+	[PublicizedFrom(EAccessModifier.Protected)]
+	public int waitTicks;
+
+	// Token: 0x04000C39 RID: 3129
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public const int cNetSyncWaitTicks = 10;
 
-	// Token: 0x04000C37 RID: 3127
+	// Token: 0x04000C3A RID: 3130
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int netSyncWaitTicks = 10;
 }

@@ -5,13 +5,13 @@ using UnityEngine;
 using UnityEngine.Scripting;
 using WorldGenerationEngineFinal;
 
-// Token: 0x02000E69 RID: 3689
+// Token: 0x02000E6B RID: 3691
 [Preserve]
 public class XUiC_WorldGenerationPreview : XUiController
 {
-	// Token: 0x17000CE5 RID: 3301
-	// (get) Token: 0x060070E1 RID: 28897 RVA: 0x002BA1EF File Offset: 0x002B83EF
-	// (set) Token: 0x060070E2 RID: 28898 RVA: 0x002BA1F7 File Offset: 0x002B83F7
+	// Token: 0x17000CE7 RID: 3303
+	// (get) Token: 0x06007106 RID: 28934 RVA: 0x002BB7AF File Offset: 0x002B99AF
+	// (set) Token: 0x06007107 RID: 28935 RVA: 0x002BB7B7 File Offset: 0x002B99B7
 	[XuiXmlBinding("ishovered")]
 	public bool IsHovered
 	{
@@ -26,9 +26,9 @@ public class XUiC_WorldGenerationPreview : XUiController
 		}
 	}
 
-	// Token: 0x17000CE6 RID: 3302
-	// (get) Token: 0x060070E3 RID: 28899 RVA: 0x002BA207 File Offset: 0x002B8407
-	// (set) Token: 0x060070E4 RID: 28900 RVA: 0x002BA220 File Offset: 0x002B8420
+	// Token: 0x17000CE8 RID: 3304
+	// (get) Token: 0x06007108 RID: 28936 RVA: 0x002BB7C7 File Offset: 0x002B99C7
+	// (set) Token: 0x06007109 RID: 28937 RVA: 0x002BB7E0 File Offset: 0x002B99E0
 	[XuiXmlBinding("iscontrolling")]
 	public bool Controlling
 	{
@@ -59,7 +59,7 @@ public class XUiC_WorldGenerationPreview : XUiController
 		}
 	}
 
-	// Token: 0x060070E5 RID: 28901 RVA: 0x002BA2BE File Offset: 0x002B84BE
+	// Token: 0x0600710A RID: 28938 RVA: 0x002BB87E File Offset: 0x002B9A7E
 	public override void Init()
 	{
 		base.Init();
@@ -67,7 +67,7 @@ public class XUiC_WorldGenerationPreview : XUiController
 		this.uiPreviewTexture.Controller.OnHover += this.onHover;
 	}
 
-	// Token: 0x060070E6 RID: 28902 RVA: 0x002BA2FE File Offset: 0x002B84FE
+	// Token: 0x0600710B RID: 28939 RVA: 0x002BB8BE File Offset: 0x002B9ABE
 	[XuiBindEvent("OnHover", null)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onHover(XUiController _sender, bool _isOver)
@@ -75,14 +75,14 @@ public class XUiC_WorldGenerationPreview : XUiController
 		this.IsHovered = _isOver;
 	}
 
-	// Token: 0x060070E7 RID: 28903 RVA: 0x002BA307 File Offset: 0x002B8507
+	// Token: 0x0600710C RID: 28940 RVA: 0x002BB8C7 File Offset: 0x002B9AC7
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void worldPreview_OnPress(XUiController _sender, int _button)
 	{
 		this.Controlling = true;
 	}
 
-	// Token: 0x060070E8 RID: 28904 RVA: 0x002BA310 File Offset: 0x002B8510
+	// Token: 0x0600710D RID: 28941 RVA: 0x002BB8D0 File Offset: 0x002B9AD0
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -115,7 +115,7 @@ public class XUiC_WorldGenerationPreview : XUiController
 		transform.position = vector2;
 	}
 
-	// Token: 0x060070E9 RID: 28905 RVA: 0x002BA464 File Offset: 0x002B8664
+	// Token: 0x0600710E RID: 28942 RVA: 0x002BBA24 File Offset: 0x002B9C24
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 updateMovementUnified(float _dt)
 	{
@@ -133,20 +133,20 @@ public class XUiC_WorldGenerationPreview : XUiController
 		return vector;
 	}
 
-	// Token: 0x060070EA RID: 28906 RVA: 0x002BA541 File Offset: 0x002B8741
+	// Token: 0x0600710F RID: 28943 RVA: 0x002BBB01 File Offset: 0x002B9D01
 	public Vector3 GetCameraPosition()
 	{
 		return this.renderTextureSystem.CameraGO.transform.position;
 	}
 
-	// Token: 0x060070EB RID: 28907 RVA: 0x002BA558 File Offset: 0x002B8758
+	// Token: 0x06007110 RID: 28944 RVA: 0x002BBB18 File Offset: 0x002B9D18
 	public override void OnOpen()
 	{
 		this.renderTextureInit();
 		base.OnOpen();
 	}
 
-	// Token: 0x060070EC RID: 28908 RVA: 0x002BA566 File Offset: 0x002B8766
+	// Token: 0x06007111 RID: 28945 RVA: 0x002BBB26 File Offset: 0x002B9D26
 	public override void OnClose()
 	{
 		this.Controlling = false;
@@ -158,7 +158,7 @@ public class XUiC_WorldGenerationPreview : XUiController
 		base.OnClose();
 	}
 
-	// Token: 0x060070ED RID: 28909 RVA: 0x002BA593 File Offset: 0x002B8793
+	// Token: 0x06007112 RID: 28946 RVA: 0x002BBB53 File Offset: 0x002B9D53
 	public IEnumerator ShowPreview(XUiC_WorldGenerationPreview.PreviewStep _step)
 	{
 		if (this.uiWinGroup.PreviewQualityLevel == XUiC_WorldGenerationWindow.PreviewQuality.NoPreview)
@@ -193,7 +193,7 @@ public class XUiC_WorldGenerationPreview : XUiController
 		yield break;
 	}
 
-	// Token: 0x060070EE RID: 28910 RVA: 0x002BA5AC File Offset: 0x002B87AC
+	// Token: 0x06007113 RID: 28947 RVA: 0x002BBB6C File Offset: 0x002B9D6C
 	public void PreviewInit()
 	{
 		this.previewTextureInit();
@@ -207,7 +207,7 @@ public class XUiC_WorldGenerationPreview : XUiController
 		this.resetCamera();
 	}
 
-	// Token: 0x060070EF RID: 28911 RVA: 0x002BA604 File Offset: 0x002B8804
+	// Token: 0x06007114 RID: 28948 RVA: 0x002BBBC4 File Offset: 0x002B9DC4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void previewTextureInit()
 	{
@@ -228,7 +228,7 @@ public class XUiC_WorldGenerationPreview : XUiController
 		};
 	}
 
-	// Token: 0x060070F0 RID: 28912 RVA: 0x002BA665 File Offset: 0x002B8865
+	// Token: 0x06007115 RID: 28949 RVA: 0x002BBC25 File Offset: 0x002B9E25
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void previewTextureCleanup()
 	{
@@ -240,7 +240,7 @@ public class XUiC_WorldGenerationPreview : XUiController
 		XUiC_WorldGenerationPreview.previewImage = null;
 	}
 
-	// Token: 0x060070F1 RID: 28913 RVA: 0x002BA684 File Offset: 0x002B8884
+	// Token: 0x06007116 RID: 28950 RVA: 0x002BBC44 File Offset: 0x002B9E44
 	public void PreviewTextureDraw()
 	{
 		if (!XUiC_WorldGenerationPreview.previewImage || XUiC_WorldGenerationPreview.WorldBuilder == null)
@@ -252,7 +252,7 @@ public class XUiC_WorldGenerationPreview : XUiController
 		WorldPreviewTerrain.SetTexture(XUiC_WorldGenerationPreview.previewImage);
 	}
 
-	// Token: 0x060070F2 RID: 28914 RVA: 0x002BA6BF File Offset: 0x002B88BF
+	// Token: 0x06007117 RID: 28951 RVA: 0x002BBC7F File Offset: 0x002B9E7F
 	public void TerrainUpdate()
 	{
 		if (this.terrainPreviewRootObj && XUiC_WorldGenerationPreview.WorldBuilder != null)
@@ -261,13 +261,13 @@ public class XUiC_WorldGenerationPreview : XUiController
 		}
 	}
 
-	// Token: 0x060070F3 RID: 28915 RVA: 0x002BA6DA File Offset: 0x002B88DA
+	// Token: 0x06007118 RID: 28952 RVA: 0x002BBC9A File Offset: 0x002B9E9A
 	public void TerrainCleanup()
 	{
 		WorldPreviewTerrain.Cleanup();
 	}
 
-	// Token: 0x060070F4 RID: 28916 RVA: 0x002BA6E1 File Offset: 0x002B88E1
+	// Token: 0x06007119 RID: 28953 RVA: 0x002BBCA1 File Offset: 0x002B9EA1
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void poiPreviewsCleanup()
 	{
@@ -279,7 +279,7 @@ public class XUiC_WorldGenerationPreview : XUiController
 		xuiC_WorldGenerationWindow.CleanupPreviewManager();
 	}
 
-	// Token: 0x060070F5 RID: 28917 RVA: 0x002BA6F4 File Offset: 0x002B88F4
+	// Token: 0x0600711A RID: 28954 RVA: 0x002BBCB4 File Offset: 0x002B9EB4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void renderTextureInit()
 	{
@@ -304,7 +304,7 @@ public class XUiC_WorldGenerationPreview : XUiController
 		this.renderTextureSystem.SetEnabled(true);
 	}
 
-	// Token: 0x060070F6 RID: 28918 RVA: 0x002BA870 File Offset: 0x002B8A70
+	// Token: 0x0600711B RID: 28955 RVA: 0x002BBE30 File Offset: 0x002BA030
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void renderTextureCleanup()
 	{
@@ -313,7 +313,7 @@ public class XUiC_WorldGenerationPreview : XUiController
 		this.renderTextureSystem = null;
 	}
 
-	// Token: 0x060070F7 RID: 28919 RVA: 0x002BA898 File Offset: 0x002B8A98
+	// Token: 0x0600711C RID: 28956 RVA: 0x002BBE58 File Offset: 0x002BA058
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void resetCamera()
 	{
@@ -328,75 +328,75 @@ public class XUiC_WorldGenerationPreview : XUiController
 		transform.localRotation = Quaternion.Euler(this.cameraRotX, this.cameraRotY, 0f);
 	}
 
-	// Token: 0x04005577 RID: 21879
+	// Token: 0x0400558C RID: 21900
 	[XuiBindParent(true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_WorldGenerationWindow uiWinGroup;
 
-	// Token: 0x04005578 RID: 21880
+	// Token: 0x0400558D RID: 21901
 	[PublicizedFrom(EAccessModifier.Private)]
 	public RenderTextureSystem renderTextureSystem;
 
-	// Token: 0x04005579 RID: 21881
+	// Token: 0x0400558E RID: 21902
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameObject terrainPreviewRootObj;
 
-	// Token: 0x0400557A RID: 21882
+	// Token: 0x0400558F RID: 21903
 	[XuiBindComponent(true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_Texture uiPreviewTexture;
 
-	// Token: 0x0400557B RID: 21883
+	// Token: 0x04005590 RID: 21904
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float cameraRotX;
 
-	// Token: 0x0400557C RID: 21884
+	// Token: 0x04005591 RID: 21905
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float cameraRotY;
 
-	// Token: 0x0400557D RID: 21885
+	// Token: 0x04005592 RID: 21906
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float CurrentFlySpeed = 150f;
 
-	// Token: 0x0400557E RID: 21886
+	// Token: 0x04005593 RID: 21907
 	public static WorldBuilder WorldBuilder;
 
-	// Token: 0x0400557F RID: 21887
+	// Token: 0x04005594 RID: 21908
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Texture2D previewImage;
 
-	// Token: 0x04005580 RID: 21888
+	// Token: 0x04005595 RID: 21909
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color32[] previewColors;
 
-	// Token: 0x04005581 RID: 21889
+	// Token: 0x04005596 RID: 21910
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isHovered;
 
-	// Token: 0x02000E6A RID: 3690
+	// Token: 0x02000E6C RID: 3692
 	public enum PreviewStep
 	{
-		// Token: 0x04005583 RID: 21891
+		// Token: 0x04005598 RID: 21912
 		Start,
-		// Token: 0x04005584 RID: 21892
+		// Token: 0x04005599 RID: 21913
 		Biome,
-		// Token: 0x04005585 RID: 21893
+		// Token: 0x0400559A RID: 21914
 		Terrain,
-		// Token: 0x04005586 RID: 21894
+		// Token: 0x0400559B RID: 21915
 		Done
 	}
 
-	// Token: 0x02000E6B RID: 3691
+	// Token: 0x02000E6D RID: 3693
 	public class PrefabNameHandler : MonoBehaviour
 	{
-		// Token: 0x060070FA RID: 28922 RVA: 0x002BA925 File Offset: 0x002B8B25
+		// Token: 0x0600711F RID: 28959 RVA: 0x002BBEE5 File Offset: 0x002BA0E5
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Awake()
 		{
 			this.textMesh = base.transform.GetComponent<TextMesh>();
 		}
 
-		// Token: 0x060070FB RID: 28923 RVA: 0x002BA938 File Offset: 0x002B8B38
+		// Token: 0x06007120 RID: 28960 RVA: 0x002BBEF8 File Offset: 0x002BA0F8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnMouseOver(bool _isOver)
 		{
@@ -407,7 +407,7 @@ public class XUiC_WorldGenerationPreview : XUiController
 			base.gameObject.layer = (_isOver ? 11 : 0);
 		}
 
-		// Token: 0x04005587 RID: 21895
+		// Token: 0x0400559C RID: 21916
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public TextMesh textMesh;

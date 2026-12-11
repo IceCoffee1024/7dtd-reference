@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
-// Token: 0x02001331 RID: 4913
+// Token: 0x02001336 RID: 4918
 public class WaypointCollection
 {
-	// Token: 0x06009AEE RID: 39662 RVA: 0x003AB5F8 File Offset: 0x003A97F8
+	// Token: 0x06009B27 RID: 39719 RVA: 0x003ADB20 File Offset: 0x003ABD20
 	public void Read(PooledBinaryReader _br)
 	{
 		this.Collection.Clear();
@@ -20,7 +20,7 @@ public class WaypointCollection
 		}
 	}
 
-	// Token: 0x06009AEF RID: 39663 RVA: 0x003AB644 File Offset: 0x003A9844
+	// Token: 0x06009B28 RID: 39720 RVA: 0x003ADB6C File Offset: 0x003ABD6C
 	public void Write(PooledBinaryWriter _bw)
 	{
 		_bw.Write(7);
@@ -42,7 +42,7 @@ public class WaypointCollection
 		}
 	}
 
-	// Token: 0x06009AF0 RID: 39664 RVA: 0x003AB6E4 File Offset: 0x003A98E4
+	// Token: 0x06009B29 RID: 39721 RVA: 0x003ADC0C File Offset: 0x003ABE0C
 	public WaypointCollection Clone()
 	{
 		WaypointCollection waypointCollection = new WaypointCollection();
@@ -53,13 +53,13 @@ public class WaypointCollection
 		return waypointCollection;
 	}
 
-	// Token: 0x06009AF1 RID: 39665 RVA: 0x003AB734 File Offset: 0x003A9934
+	// Token: 0x06009B2A RID: 39722 RVA: 0x003ADC5C File Offset: 0x003ABE5C
 	public bool ContainsWaypoint(Waypoint _wp)
 	{
 		return this.Collection.hashSet.Contains(_wp);
 	}
 
-	// Token: 0x06009AF2 RID: 39666 RVA: 0x003AB748 File Offset: 0x003A9948
+	// Token: 0x06009B2B RID: 39723 RVA: 0x003ADC70 File Offset: 0x003ABE70
 	public bool ContainsLastKnownPositionWaypoint(int _entityId)
 	{
 		using (List<Waypoint>.Enumerator enumerator = this.Collection.list.GetEnumerator())
@@ -75,7 +75,7 @@ public class WaypointCollection
 		return false;
 	}
 
-	// Token: 0x06009AF3 RID: 39667 RVA: 0x003AB7A8 File Offset: 0x003A99A8
+	// Token: 0x06009B2C RID: 39724 RVA: 0x003ADCD0 File Offset: 0x003ABED0
 	public Waypoint GetLastKnownPositionWaypoint(int _entityID)
 	{
 		foreach (Waypoint waypoint in this.Collection.list)
@@ -88,7 +88,7 @@ public class WaypointCollection
 		return null;
 	}
 
-	// Token: 0x06009AF4 RID: 39668 RVA: 0x003AB80C File Offset: 0x003A9A0C
+	// Token: 0x06009B2D RID: 39725 RVA: 0x003ADD34 File Offset: 0x003ABF34
 	public void UpdateEntityVehicleWayPoint(EntityVehicle vehicle, bool unloaded = false)
 	{
 		if (!vehicle.LocalPlayerIsOwner())
@@ -121,7 +121,7 @@ public class WaypointCollection
 		((XUiC_MapArea)GameManager.Instance.World.GetPrimaryPlayer().PlayerUI.xui.GetWindow("mapArea").Controller).RefreshVehiclePositionWaypoint(vehicle, false);
 	}
 
-	// Token: 0x06009AF5 RID: 39669 RVA: 0x003AB91C File Offset: 0x003A9B1C
+	// Token: 0x06009B2E RID: 39726 RVA: 0x003ADE44 File Offset: 0x003AC044
 	public void UpdateEntityAnimalWayPoint(EntityAnimal _animal, bool unloaded = false)
 	{
 		Waypoint waypoint = null;
@@ -150,7 +150,7 @@ public class WaypointCollection
 		((XUiC_MapArea)GameManager.Instance.World.GetPrimaryPlayer().PlayerUI.xui.GetWindow("mapArea").Controller).RefreshAnimalPositionWaypoint(_animal, false);
 	}
 
-	// Token: 0x06009AF6 RID: 39670 RVA: 0x003ABA24 File Offset: 0x003A9C24
+	// Token: 0x06009B2F RID: 39727 RVA: 0x003ADF4C File Offset: 0x003AC14C
 	public void SetEntityVehicleWaypointFromVehicleManager([TupleElementNames(new string[] { "entityId", "position" })] List<ValueTuple<int, Vector3>> _positions)
 	{
 		List<Waypoint> list = new List<Waypoint>();
@@ -195,7 +195,7 @@ public class WaypointCollection
 		}
 	}
 
-	// Token: 0x06009AF7 RID: 39671 RVA: 0x003ABB94 File Offset: 0x003A9D94
+	// Token: 0x06009B30 RID: 39728 RVA: 0x003AE0BC File Offset: 0x003AC2BC
 	public void SetDroneWaypointsFromDroneManager([TupleElementNames(new string[] { "entityId", "position" })] List<ValueTuple<int, Vector3>> _drones)
 	{
 		for (int i = 0; i < _drones.Count; i++)
@@ -253,7 +253,7 @@ public class WaypointCollection
 		}
 	}
 
-	// Token: 0x06009AF8 RID: 39672 RVA: 0x003ABDD4 File Offset: 0x003A9FD4
+	// Token: 0x06009B31 RID: 39729 RVA: 0x003AE2FC File Offset: 0x003AC4FC
 	public void UpdateEntityDroneWayPoint(EntityDrone drone, bool following, bool unloaded = false)
 	{
 		if (!drone.LocalPlayerIsOwner())
@@ -286,7 +286,7 @@ public class WaypointCollection
 		((XUiC_MapArea)GameManager.Instance.World.GetPrimaryPlayer().PlayerUI.xui.GetWindow("mapArea").Controller).RefreshDronePositionWaypoint(drone, false);
 	}
 
-	// Token: 0x06009AF9 RID: 39673 RVA: 0x003ABEE4 File Offset: 0x003AA0E4
+	// Token: 0x06009B32 RID: 39730 RVA: 0x003AE40C File Offset: 0x003AC60C
 	public void SetWaypointHiddenOnMap(int _entityId, bool _hidden)
 	{
 		foreach (Waypoint waypoint in this.Collection.list)
@@ -300,7 +300,7 @@ public class WaypointCollection
 		}
 	}
 
-	// Token: 0x06009AFA RID: 39674 RVA: 0x003ABF54 File Offset: 0x003AA154
+	// Token: 0x06009B33 RID: 39731 RVA: 0x003AE47C File Offset: 0x003AC67C
 	public bool TryRemoveLastKnownPositionWaypoint(int _entityId)
 	{
 		Waypoint lastKnownPositionWaypoint = this.GetLastKnownPositionWaypoint(_entityId);
@@ -313,7 +313,7 @@ public class WaypointCollection
 		return false;
 	}
 
-	// Token: 0x06009AFB RID: 39675 RVA: 0x003ABF8C File Offset: 0x003AA18C
+	// Token: 0x06009B34 RID: 39732 RVA: 0x003AE4B4 File Offset: 0x003AC6B4
 	public Waypoint GetWaypointForNavObject(NavObject nav)
 	{
 		foreach (Waypoint waypoint in this.Collection.list)
@@ -326,9 +326,9 @@ public class WaypointCollection
 		return null;
 	}
 
-	// Token: 0x040074D3 RID: 29907
+	// Token: 0x040074F7 RID: 29943
 	public const int cCurrentSaveVersion = 7;
 
-	// Token: 0x040074D4 RID: 29908
+	// Token: 0x040074F8 RID: 29944
 	public HashSetList<Waypoint> Collection = new HashSetList<Waypoint>();
 }

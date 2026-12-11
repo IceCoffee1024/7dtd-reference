@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A5C RID: 6748
+	// Token: 0x02001A6E RID: 6766
 	[Preserve]
 	public class ActionTwitchEndCooldown : ActionBaseClientAction
 	{
-		// Token: 0x0600CD2C RID: 52524 RVA: 0x004ACB5B File Offset: 0x004AAD5B
+		// Token: 0x0600CD9C RID: 52636 RVA: 0x004AFE93 File Offset: 0x004AE093
 		public override void OnClientPerform(Entity target)
 		{
 			if (TwitchManager.HasInstance)
@@ -17,14 +17,14 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CD2D RID: 52525 RVA: 0x004ACB75 File Offset: 0x004AAD75
+		// Token: 0x0600CD9D RID: 52637 RVA: 0x004AFEAD File Offset: 0x004AE0AD
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
 			properties.ParseBool(ActionTwitchEndCooldown.PropPlaySound, ref this.playSound);
 		}
 
-		// Token: 0x0600CD2E RID: 52526 RVA: 0x004ACB8F File Offset: 0x004AAD8F
+		// Token: 0x0600CD9E RID: 52638 RVA: 0x004AFEC7 File Offset: 0x004AE0C7
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -34,11 +34,11 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009BAC RID: 39852
+		// Token: 0x04009C17 RID: 39959
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool playSound = true;
 
-		// Token: 0x04009BAD RID: 39853
+		// Token: 0x04009C18 RID: 39960
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropPlaySound = "play_sound";
 	}

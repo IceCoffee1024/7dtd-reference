@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020015C6 RID: 5574
+// Token: 0x020015CB RID: 5579
 public static class vp_TimeUtility
 {
-	// Token: 0x17001452 RID: 5202
-	// (get) Token: 0x0600ADC3 RID: 44483 RVA: 0x0040B22C File Offset: 0x0040942C
-	// (set) Token: 0x0600ADC4 RID: 44484 RVA: 0x0040B233 File Offset: 0x00409433
+	// Token: 0x17001458 RID: 5208
+	// (get) Token: 0x0600ADFC RID: 44540 RVA: 0x0040DA0C File Offset: 0x0040BC0C
+	// (set) Token: 0x0600ADFD RID: 44541 RVA: 0x0040DA13 File Offset: 0x0040BC13
 	public static float TimeScale
 	{
 		get
@@ -21,8 +21,8 @@ public static class vp_TimeUtility
 		}
 	}
 
-	// Token: 0x17001453 RID: 5203
-	// (get) Token: 0x0600ADC5 RID: 44485 RVA: 0x0040B253 File Offset: 0x00409453
+	// Token: 0x17001459 RID: 5209
+	// (get) Token: 0x0600ADFE RID: 44542 RVA: 0x0040DA33 File Offset: 0x0040BC33
 	public static float AdjustedTimeScale
 	{
 		get
@@ -31,7 +31,7 @@ public static class vp_TimeUtility
 		}
 	}
 
-	// Token: 0x0600ADC6 RID: 44486 RVA: 0x0040B26C File Offset: 0x0040946C
+	// Token: 0x0600ADFF RID: 44543 RVA: 0x0040DA4C File Offset: 0x0040BC4C
 	public static void FadeTimeScale(float targetTimeScale, float fadeSpeed)
 	{
 		if (vp_TimeUtility.TimeScale == targetTimeScale)
@@ -46,7 +46,7 @@ public static class vp_TimeUtility
 		}
 	}
 
-	// Token: 0x0600ADC7 RID: 44487 RVA: 0x0040B2C0 File Offset: 0x004094C0
+	// Token: 0x0600AE00 RID: 44544 RVA: 0x0040DAA0 File Offset: 0x0040BCA0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float ClampTimeScale(float t)
 	{
@@ -65,9 +65,9 @@ public static class vp_TimeUtility
 		return t;
 	}
 
-	// Token: 0x17001454 RID: 5204
-	// (get) Token: 0x0600ADC8 RID: 44488 RVA: 0x0040B332 File Offset: 0x00409532
-	// (set) Token: 0x0600ADC9 RID: 44489 RVA: 0x0040B33C File Offset: 0x0040953C
+	// Token: 0x1700145A RID: 5210
+	// (get) Token: 0x0600AE01 RID: 44545 RVA: 0x0040DB12 File Offset: 0x0040BD12
+	// (set) Token: 0x0600AE02 RID: 44546 RVA: 0x0040DB1C File Offset: 0x0040BD1C
 	public static bool Paused
 	{
 		get
@@ -101,22 +101,22 @@ public static class vp_TimeUtility
 		}
 	}
 
-	// Token: 0x04008081 RID: 32897
+	// Token: 0x040080A5 RID: 32933
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float m_MinTimeScale = 0.1f;
 
-	// Token: 0x04008082 RID: 32898
+	// Token: 0x040080A6 RID: 32934
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float m_MaxTimeScale = 1f;
 
-	// Token: 0x04008083 RID: 32899
+	// Token: 0x040080A7 RID: 32935
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool m_Paused = false;
 
-	// Token: 0x04008084 RID: 32900
+	// Token: 0x040080A8 RID: 32936
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float m_TimeScaleOnPause = 1f;
 
-	// Token: 0x04008085 RID: 32901
+	// Token: 0x040080A9 RID: 32937
 	public static float InitialFixedTimeStep = Time.fixedDeltaTime;
 }

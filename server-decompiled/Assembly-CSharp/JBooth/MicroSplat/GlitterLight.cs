@@ -3,26 +3,26 @@ using UnityEngine;
 
 namespace JBooth.MicroSplat
 {
-	// Token: 0x02001D9C RID: 7580
+	// Token: 0x02001DC2 RID: 7618
 	[ExecuteInEditMode]
 	[RequireComponent(typeof(Light))]
 	public class GlitterLight : MonoBehaviour
 	{
-		// Token: 0x0600E02C RID: 57388 RVA: 0x004FCD90 File Offset: 0x004FAF90
+		// Token: 0x0600E10D RID: 57613 RVA: 0x00501988 File Offset: 0x004FFB88
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnEnable()
 		{
 			this.lght = base.GetComponent<Light>();
 		}
 
-		// Token: 0x0600E02D RID: 57389 RVA: 0x004FCD90 File Offset: 0x004FAF90
+		// Token: 0x0600E10E RID: 57614 RVA: 0x00501988 File Offset: 0x004FFB88
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnDisable()
 		{
 			this.lght = base.GetComponent<Light>();
 		}
 
-		// Token: 0x0600E02E RID: 57390 RVA: 0x004FCDA0 File Offset: 0x004FAFA0
+		// Token: 0x0600E10F RID: 57615 RVA: 0x00501998 File Offset: 0x004FFB98
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Update()
 		{
@@ -34,7 +34,7 @@ namespace JBooth.MicroSplat
 			}
 		}
 
-		// Token: 0x0400A921 RID: 43297
+		// Token: 0x0400A9C1 RID: 43457
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public Light lght;

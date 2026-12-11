@@ -4,10 +4,10 @@ using System.Net;
 
 namespace Twitch
 {
-	// Token: 0x0200183D RID: 6205
+	// Token: 0x0200184D RID: 6221
 	public class TwitchExtensionCommand
 	{
-		// Token: 0x0600C009 RID: 49161 RVA: 0x0046A830 File Offset: 0x00468A30
+		// Token: 0x0600C06F RID: 49263 RVA: 0x0046D940 File Offset: 0x0046BB40
 		public TwitchExtensionCommand(HttpListenerRequest _req)
 		{
 			this.userId = StringParsers.ParseSInt32(_req.QueryString.Get(0), 0, -1, NumberStyles.Integer);
@@ -17,16 +17,16 @@ namespace Twitch
 			Log.Out(string.Format("{0}: {1} : {2}", this.userId, this.command, this.id));
 		}
 
-		// Token: 0x04008FA8 RID: 36776
+		// Token: 0x0400900C RID: 36876
 		public int userId;
 
-		// Token: 0x04008FA9 RID: 36777
+		// Token: 0x0400900D RID: 36877
 		public string command;
 
-		// Token: 0x04008FAA RID: 36778
+		// Token: 0x0400900E RID: 36878
 		public int id;
 
-		// Token: 0x04008FAB RID: 36779
+		// Token: 0x0400900F RID: 36879
 		public bool isRerun;
 	}
 }

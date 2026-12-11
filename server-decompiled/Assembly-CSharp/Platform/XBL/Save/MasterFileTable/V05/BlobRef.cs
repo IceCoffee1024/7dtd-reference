@@ -5,21 +5,21 @@ using System.Threading;
 
 namespace Platform.XBL.Save.MasterFileTable.V05
 {
-	// Token: 0x02001CC8 RID: 7368
+	// Token: 0x02001CDC RID: 7388
 	public sealed class BlobRef : IEquatable<BlobRef>, IMigratable
 	{
-		// Token: 0x17001B98 RID: 7064
-		// (get) Token: 0x0600D9D7 RID: 55767 RVA: 0x004DFF68 File Offset: 0x004DE168
-		// (set) Token: 0x0600D9D8 RID: 55768 RVA: 0x004DFF70 File Offset: 0x004DE170
+		// Token: 0x17001BB0 RID: 7088
+		// (get) Token: 0x0600DA53 RID: 55891 RVA: 0x004E3784 File Offset: 0x004E1984
+		// (set) Token: 0x0600DA54 RID: 55892 RVA: 0x004E378C File Offset: 0x004E198C
 		public ushort Version
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		} = 5;
 
-		// Token: 0x17001B99 RID: 7065
-		// (get) Token: 0x0600D9D9 RID: 55769 RVA: 0x004DFF79 File Offset: 0x004DE179
-		// (set) Token: 0x0600D9DA RID: 55770 RVA: 0x004DFF81 File Offset: 0x004DE181
+		// Token: 0x17001BB1 RID: 7089
+		// (get) Token: 0x0600DA55 RID: 55893 RVA: 0x004E3795 File Offset: 0x004E1995
+		// (set) Token: 0x0600DA56 RID: 55894 RVA: 0x004E379D File Offset: 0x004E199D
 		public ReadOnlyMemory<byte> Hash
 		{
 			get
@@ -36,16 +36,16 @@ namespace Platform.XBL.Save.MasterFileTable.V05
 			}
 		}
 
-		// Token: 0x17001B9A RID: 7066
-		// (get) Token: 0x0600D9DB RID: 55771 RVA: 0x004DFFAC File Offset: 0x004DE1AC
-		// (set) Token: 0x0600D9DC RID: 55772 RVA: 0x004DFFB4 File Offset: 0x004DE1B4
+		// Token: 0x17001BB2 RID: 7090
+		// (get) Token: 0x0600DA57 RID: 55895 RVA: 0x004E37C8 File Offset: 0x004E19C8
+		// (set) Token: 0x0600DA58 RID: 55896 RVA: 0x004E37D0 File Offset: 0x004E19D0
 		public byte[] FutureData
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		} = Array.Empty<byte>();
 
-		// Token: 0x0600D9DD RID: 55773 RVA: 0x004DFFC0 File Offset: 0x004DE1C0
+		// Token: 0x0600DA59 RID: 55897 RVA: 0x004E37DC File Offset: 0x004E19DC
 		public void Write(PooledBinaryWriter writer)
 		{
 			writer.Write(this.Version);
@@ -83,7 +83,7 @@ namespace Platform.XBL.Save.MasterFileTable.V05
 			writer.BaseStream.Position = position3;
 		}
 
-		// Token: 0x0600D9DE RID: 55774 RVA: 0x004E0108 File Offset: 0x004DE308
+		// Token: 0x0600DA5A RID: 55898 RVA: 0x004E3924 File Offset: 0x004E1B24
 		public void Read(PooledBinaryReader reader)
 		{
 			if (this.Version != 5 || this.Id != 0UL || this.Length != 0U || !this.m_hash.Span.SequenceEqual<byte>(BlobRef.s_emptyHash) || this.FutureData.Length != 0)
@@ -111,7 +111,7 @@ namespace Platform.XBL.Save.MasterFileTable.V05
 			}
 		}
 
-		// Token: 0x0600D9DF RID: 55775 RVA: 0x004E0234 File Offset: 0x004DE434
+		// Token: 0x0600DA5B RID: 55899 RVA: 0x004E3A50 File Offset: 0x004E1C50
 		public override string ToString()
 		{
 			return string.Concat(new string[]
@@ -126,13 +126,13 @@ namespace Platform.XBL.Save.MasterFileTable.V05
 			});
 		}
 
-		// Token: 0x0600D9E0 RID: 55776 RVA: 0x004E0297 File Offset: 0x004DE497
+		// Token: 0x0600DA5C RID: 55900 RVA: 0x004E3AB3 File Offset: 0x004E1CB3
 		public static HashAlgorithm GetHashAlgorithm()
 		{
 			return BlobRef.s_md5.Value;
 		}
 
-		// Token: 0x0600D9E1 RID: 55777 RVA: 0x004E02A4 File Offset: 0x004DE4A4
+		// Token: 0x0600DA5D RID: 55901 RVA: 0x004E3AC0 File Offset: 0x004E1CC0
 		public static ReadOnlyMemory<byte> CalculateHash(RefCountedBuffer buffer)
 		{
 			HashAlgorithm hashAlgorithm = BlobRef.GetHashAlgorithm();
@@ -149,13 +149,13 @@ namespace Platform.XBL.Save.MasterFileTable.V05
 			return array;
 		}
 
-		// Token: 0x0600D9E2 RID: 55778 RVA: 0x004E0304 File Offset: 0x004DE504
+		// Token: 0x0600DA5E RID: 55902 RVA: 0x004E3B20 File Offset: 0x004E1D20
 		public bool Equals(BlobRef other)
 		{
 			return other != null && (this == other || (this.Id == other.Id && this.Length == other.Length && (this.Hash.Equals(other.Hash) || this.Hash.Span.SequenceEqual<byte>(other.Hash.Span))));
 		}
 
-		// Token: 0x0600D9E3 RID: 55779 RVA: 0x004E0374 File Offset: 0x004DE574
+		// Token: 0x0600DA5F RID: 55903 RVA: 0x004E3B90 File Offset: 0x004E1D90
 		public override bool Equals(object obj)
 		{
 			if (this != obj)
@@ -166,48 +166,48 @@ namespace Platform.XBL.Save.MasterFileTable.V05
 			return true;
 		}
 
-		// Token: 0x0600D9E4 RID: 55780 RVA: 0x004E039C File Offset: 0x004DE59C
+		// Token: 0x0600DA60 RID: 55904 RVA: 0x004E3BB8 File Offset: 0x004E1DB8
 		public override int GetHashCode()
 		{
 			return HashCode.Combine<ulong, uint, int>(this.Id, this.Length, SpanUtils.GetHashCode<byte>(this.Hash.Span));
 		}
 
-		// Token: 0x0600D9E5 RID: 55781 RVA: 0x001DDCD0 File Offset: 0x001DBED0
+		// Token: 0x0600DA61 RID: 55905 RVA: 0x001DE818 File Offset: 0x001DCA18
 		public static bool operator ==(BlobRef left, BlobRef right)
 		{
 			return object.Equals(left, right);
 		}
 
-		// Token: 0x0600D9E6 RID: 55782 RVA: 0x001DDCD9 File Offset: 0x001DBED9
+		// Token: 0x0600DA62 RID: 55906 RVA: 0x001DE821 File Offset: 0x001DCA21
 		public static bool operator !=(BlobRef left, BlobRef right)
 		{
 			return !object.Equals(left, right);
 		}
 
-		// Token: 0x0400A598 RID: 42392
+		// Token: 0x0400A60B RID: 42507
 		public const ushort VERSION = 5;
 
-		// Token: 0x0400A599 RID: 42393
+		// Token: 0x0400A60C RID: 42508
 		public const int HashSizeBytes = 16;
 
-		// Token: 0x0400A59A RID: 42394
+		// Token: 0x0400A60D RID: 42509
 		public const int SizeBytes = 28;
 
-		// Token: 0x0400A59B RID: 42395
+		// Token: 0x0400A60E RID: 42510
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly ThreadLocal<MD5> s_md5 = new ThreadLocal<MD5>(new Func<MD5>(MD5.Create));
 
-		// Token: 0x0400A59C RID: 42396
+		// Token: 0x0400A60F RID: 42511
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] s_emptyHash = new byte[16];
 
-		// Token: 0x0400A59E RID: 42398
+		// Token: 0x0400A611 RID: 42513
 		public ulong Id;
 
-		// Token: 0x0400A59F RID: 42399
+		// Token: 0x0400A612 RID: 42514
 		public uint Length;
 
-		// Token: 0x0400A5A0 RID: 42400
+		// Token: 0x0400A613 RID: 42515
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ReadOnlyMemory<byte> m_hash = BlobRef.s_emptyHash;
 	}

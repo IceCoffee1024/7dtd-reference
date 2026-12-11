@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019E4 RID: 6628
+	// Token: 0x020019F6 RID: 6646
 	[Preserve]
 	public class ActionFlipRotation : ActionBaseClientAction
 	{
-		// Token: 0x0600CB00 RID: 51968 RVA: 0x004A2AB4 File Offset: 0x004A0CB4
+		// Token: 0x0600CB70 RID: 52080 RVA: 0x004A5DC4 File Offset: 0x004A3FC4
 		public override void OnClientPerform(Entity target)
 		{
 			if (target != null)
@@ -38,7 +38,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CB01 RID: 51969 RVA: 0x004A2B56 File Offset: 0x004A0D56
+		// Token: 0x0600CB71 RID: 52081 RVA: 0x004A5E66 File Offset: 0x004A4066
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{

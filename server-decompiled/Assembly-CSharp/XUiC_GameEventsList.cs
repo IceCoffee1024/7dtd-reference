@@ -2,13 +2,13 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F55 RID: 3925
+// Token: 0x02000F57 RID: 3927
 [Preserve]
 public class XUiC_GameEventsList : XUiC_List<XUiC_GameEventsList.GameEventEntry>
 {
-	// Token: 0x17000E74 RID: 3700
-	// (get) Token: 0x06007A98 RID: 31384 RVA: 0x002E6807 File Offset: 0x002E4A07
-	// (set) Token: 0x06007A99 RID: 31385 RVA: 0x002E680F File Offset: 0x002E4A0F
+	// Token: 0x17000E76 RID: 3702
+	// (get) Token: 0x06007ABD RID: 31421 RVA: 0x002E7EFB File Offset: 0x002E60FB
+	// (set) Token: 0x06007ABE RID: 31422 RVA: 0x002E7F03 File Offset: 0x002E6103
 	public string Category
 	{
 		get
@@ -22,7 +22,7 @@ public class XUiC_GameEventsList : XUiC_List<XUiC_GameEventsList.GameEventEntry>
 		}
 	}
 
-	// Token: 0x06007A9A RID: 31386 RVA: 0x002E6820 File Offset: 0x002E4A20
+	// Token: 0x06007ABF RID: 31423 RVA: 0x002E7F14 File Offset: 0x002E6114
 	public override void RebuildList(bool _resetFilter = false)
 	{
 		this.allEntries.Clear();
@@ -37,7 +37,7 @@ public class XUiC_GameEventsList : XUiC_List<XUiC_GameEventsList.GameEventEntry>
 		base.RebuildList(_resetFilter);
 	}
 
-	// Token: 0x06007A9B RID: 31387 RVA: 0x002E68E8 File Offset: 0x002E4AE8
+	// Token: 0x06007AC0 RID: 31424 RVA: 0x002E7FDC File Offset: 0x002E61DC
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -47,21 +47,21 @@ public class XUiC_GameEventsList : XUiC_List<XUiC_GameEventsList.GameEventEntry>
 		}
 	}
 
-	// Token: 0x04005AE8 RID: 23272
+	// Token: 0x04005AFD RID: 23293
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string category = "";
 
-	// Token: 0x02000F56 RID: 3926
+	// Token: 0x02000F58 RID: 3928
 	[Preserve]
 	public class GameEventEntry : XUiListEntry<XUiC_GameEventsList.GameEventEntry>
 	{
-		// Token: 0x06007A9D RID: 31389 RVA: 0x002E6917 File Offset: 0x002E4B17
+		// Token: 0x06007AC2 RID: 31426 RVA: 0x002E800B File Offset: 0x002E620B
 		public GameEventEntry(string _name)
 		{
 			this.name = _name;
 		}
 
-		// Token: 0x06007A9E RID: 31390 RVA: 0x002E6926 File Offset: 0x002E4B26
+		// Token: 0x06007AC3 RID: 31427 RVA: 0x002E801A File Offset: 0x002E621A
 		public override int CompareTo(XUiC_GameEventsList.GameEventEntry _otherEntry)
 		{
 			if (_otherEntry == null)
@@ -71,25 +71,25 @@ public class XUiC_GameEventsList : XUiC_List<XUiC_GameEventsList.GameEventEntry>
 			return string.Compare(this.name, _otherEntry.name, StringComparison.OrdinalIgnoreCase);
 		}
 
-		// Token: 0x06007A9F RID: 31391 RVA: 0x002E693F File Offset: 0x002E4B3F
+		// Token: 0x06007AC4 RID: 31428 RVA: 0x002E8033 File Offset: 0x002E6233
 		public override bool MatchesSearch(string _searchString)
 		{
 			return this.name.IndexOf(_searchString, StringComparison.OrdinalIgnoreCase) >= 0;
 		}
 
-		// Token: 0x04005AE9 RID: 23273
+		// Token: 0x04005AFE RID: 23294
 		public readonly string name;
 
-		// Token: 0x04005AEA RID: 23274
+		// Token: 0x04005AFF RID: 23295
 		public readonly string camelCase;
 	}
 
-	// Token: 0x02000F57 RID: 3927
+	// Token: 0x02000F59 RID: 3929
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public class EntryController : XUiC_List<XUiC_GameEventsList.GameEventEntry>.XUiC_ListEntry
 	{
-		// Token: 0x06007AA0 RID: 31392 RVA: 0x002E6954 File Offset: 0x002E4B54
+		// Token: 0x06007AC5 RID: 31429 RVA: 0x002E8048 File Offset: 0x002E6248
 		[XuiXmlBinding("name")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingName()

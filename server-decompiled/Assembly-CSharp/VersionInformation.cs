@@ -2,10 +2,10 @@
 using System.IO;
 using System.Text.RegularExpressions;
 
-// Token: 0x0200132C RID: 4908
+// Token: 0x02001331 RID: 4913
 public class VersionInformation : IComparable<VersionInformation>
 {
-	// Token: 0x06009AD7 RID: 39639 RVA: 0x003AABD8 File Offset: 0x003A8DD8
+	// Token: 0x06009B10 RID: 39696 RVA: 0x003AD100 File Offset: 0x003AB300
 	public VersionInformation(VersionInformation.EGameReleaseType _releaseType, int _major, int _minor, int _build)
 	{
 		this.ReleaseType = _releaseType;
@@ -63,7 +63,7 @@ public class VersionInformation : IComparable<VersionInformation>
 		this.IsValid = this.Major > 0;
 	}
 
-	// Token: 0x06009AD8 RID: 39640 RVA: 0x003AAF04 File Offset: 0x003A9104
+	// Token: 0x06009B11 RID: 39697 RVA: 0x003AD42C File Offset: 0x003AB62C
 	public int CompareTo(VersionInformation _other)
 	{
 		int num = this.ReleaseType.CompareTo(_other.ReleaseType);
@@ -84,19 +84,19 @@ public class VersionInformation : IComparable<VersionInformation>
 		return this.Build.CompareTo(_other.Build);
 	}
 
-	// Token: 0x06009AD9 RID: 39641 RVA: 0x003AAF7B File Offset: 0x003A917B
+	// Token: 0x06009B12 RID: 39698 RVA: 0x003AD4A3 File Offset: 0x003AB6A3
 	public bool EqualsMinor(VersionInformation _other)
 	{
 		return this.ReleaseType == _other.ReleaseType && this.Major == _other.Major && this.Minor == _other.Minor;
 	}
 
-	// Token: 0x06009ADA RID: 39642 RVA: 0x003AAFA9 File Offset: 0x003A91A9
+	// Token: 0x06009B13 RID: 39699 RVA: 0x003AD4D1 File Offset: 0x003AB6D1
 	public bool EqualsMajor(VersionInformation _other)
 	{
 		return this.ReleaseType == _other.ReleaseType && this.Major == _other.Major;
 	}
 
-	// Token: 0x06009ADB RID: 39643 RVA: 0x003AAFCC File Offset: 0x003A91CC
+	// Token: 0x06009B14 RID: 39700 RVA: 0x003AD4F4 File Offset: 0x003AB6F4
 	public VersionInformation.EVersionComparisonResult CompareToRunningBuild()
 	{
 		VersionInformation cVersionInformation = Constants.cVersionInformation;
@@ -119,7 +119,7 @@ public class VersionInformation : IComparable<VersionInformation>
 		return VersionInformation.EVersionComparisonResult.SameBuild;
 	}
 
-	// Token: 0x06009ADC RID: 39644 RVA: 0x003AB030 File Offset: 0x003A9230
+	// Token: 0x06009B15 RID: 39701 RVA: 0x003AD558 File Offset: 0x003AB758
 	public static bool TryParseSerializedString(string _serializedVersionInformation, out VersionInformation _result)
 	{
 		_result = null;
@@ -152,7 +152,7 @@ public class VersionInformation : IComparable<VersionInformation>
 		return true;
 	}
 
-	// Token: 0x06009ADD RID: 39645 RVA: 0x003AB098 File Offset: 0x003A9298
+	// Token: 0x06009B16 RID: 39702 RVA: 0x003AD5C0 File Offset: 0x003AB7C0
 	public static bool TryParseLegacyString(string _legacyVersionString, out VersionInformation _verInfo)
 	{
 		Match match = VersionInformation.legacyVersionStringMatcher.Match(_legacyVersionString);
@@ -187,7 +187,7 @@ public class VersionInformation : IComparable<VersionInformation>
 		return true;
 	}
 
-	// Token: 0x06009ADE RID: 39646 RVA: 0x003AB133 File Offset: 0x003A9333
+	// Token: 0x06009B17 RID: 39703 RVA: 0x003AD65B File Offset: 0x003AB85B
 	public void Write(BinaryWriter _writer)
 	{
 		_writer.Write((byte)this.ReleaseType);
@@ -196,7 +196,7 @@ public class VersionInformation : IComparable<VersionInformation>
 		_writer.Write(this.Build);
 	}
 
-	// Token: 0x06009ADF RID: 39647 RVA: 0x003AB168 File Offset: 0x003A9368
+	// Token: 0x06009B18 RID: 39704 RVA: 0x003AD690 File Offset: 0x003AB890
 	public static VersionInformation Read(BinaryReader _reader)
 	{
 		VersionInformation.EGameReleaseType egameReleaseType = (VersionInformation.EGameReleaseType)_reader.ReadByte();
@@ -206,64 +206,64 @@ public class VersionInformation : IComparable<VersionInformation>
 		return new VersionInformation(egameReleaseType, num, num2, num3);
 	}
 
-	// Token: 0x040074AA RID: 29866
+	// Token: 0x040074CE RID: 29902
 	public readonly VersionInformation.EGameReleaseType ReleaseType;
 
-	// Token: 0x040074AB RID: 29867
+	// Token: 0x040074CF RID: 29903
 	public readonly int Major;
 
-	// Token: 0x040074AC RID: 29868
+	// Token: 0x040074D0 RID: 29904
 	public readonly int Minor;
 
-	// Token: 0x040074AD RID: 29869
+	// Token: 0x040074D1 RID: 29905
 	public readonly int Build;
 
-	// Token: 0x040074AE RID: 29870
+	// Token: 0x040074D2 RID: 29906
 	public readonly bool IsValid;
 
-	// Token: 0x040074AF RID: 29871
+	// Token: 0x040074D3 RID: 29907
 	public readonly int NumericalRepresentation;
 
-	// Token: 0x040074B0 RID: 29872
+	// Token: 0x040074D4 RID: 29908
 	public readonly string ShortString;
 
-	// Token: 0x040074B1 RID: 29873
+	// Token: 0x040074D5 RID: 29909
 	public readonly string LongStringNoBuild;
 
-	// Token: 0x040074B2 RID: 29874
+	// Token: 0x040074D6 RID: 29910
 	public readonly string LongString;
 
-	// Token: 0x040074B3 RID: 29875
+	// Token: 0x040074D7 RID: 29911
 	public readonly string SerializableString;
 
-	// Token: 0x040074B4 RID: 29876
+	// Token: 0x040074D8 RID: 29912
 	public readonly Version Version;
 
-	// Token: 0x040074B5 RID: 29877
+	// Token: 0x040074D9 RID: 29913
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Regex legacyVersionStringMatcher = new Regex("^\\s*Alpha\\s*(\\d+)(?:\\.(\\d+))?\\s*(?:\\(b(\\d+)\\))?\\s*$");
 
-	// Token: 0x0200132D RID: 4909
+	// Token: 0x02001332 RID: 4914
 	public enum EGameReleaseType
 	{
-		// Token: 0x040074B7 RID: 29879
+		// Token: 0x040074DB RID: 29915
 		Alpha,
-		// Token: 0x040074B8 RID: 29880
+		// Token: 0x040074DC RID: 29916
 		V
 	}
 
-	// Token: 0x0200132E RID: 4910
+	// Token: 0x02001333 RID: 4915
 	public enum EVersionComparisonResult
 	{
-		// Token: 0x040074BA RID: 29882
+		// Token: 0x040074DE RID: 29918
 		SameBuild,
-		// Token: 0x040074BB RID: 29883
+		// Token: 0x040074DF RID: 29919
 		SameMinor,
-		// Token: 0x040074BC RID: 29884
+		// Token: 0x040074E0 RID: 29920
 		NewerMinor,
-		// Token: 0x040074BD RID: 29885
+		// Token: 0x040074E1 RID: 29921
 		OlderMinor,
-		// Token: 0x040074BE RID: 29886
+		// Token: 0x040074E2 RID: 29922
 		DifferentMajor
 	}
 }

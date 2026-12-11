@@ -2,10 +2,10 @@
 using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
 
-// Token: 0x02001452 RID: 5202
+// Token: 0x02001457 RID: 5207
 public static class IncrementalHashExtensions
 {
-	// Token: 0x0600A2ED RID: 41709 RVA: 0x003D28AE File Offset: 0x003D0AAE
+	// Token: 0x0600A326 RID: 41766 RVA: 0x003D4F32 File Offset: 0x003D3132
 	public unsafe static void AppendDataNoAlloc(this IncrementalHash hash, short value)
 	{
 		*Unsafe.As<byte, short>(ref IncrementalHashExtensions.scratch[0]) = value;
@@ -16,7 +16,7 @@ public static class IncrementalHashExtensions
 		hash.AppendData(IncrementalHashExtensions.scratch, 0, 2);
 	}
 
-	// Token: 0x0600A2EE RID: 41710 RVA: 0x003D28E2 File Offset: 0x003D0AE2
+	// Token: 0x0600A327 RID: 41767 RVA: 0x003D4F66 File Offset: 0x003D3166
 	public unsafe static void AppendDataNoAlloc(this IncrementalHash hash, ushort value)
 	{
 		*Unsafe.As<byte, ushort>(ref IncrementalHashExtensions.scratch[0]) = value;
@@ -27,7 +27,7 @@ public static class IncrementalHashExtensions
 		hash.AppendData(IncrementalHashExtensions.scratch, 0, 2);
 	}
 
-	// Token: 0x0600A2EF RID: 41711 RVA: 0x003D2916 File Offset: 0x003D0B16
+	// Token: 0x0600A328 RID: 41768 RVA: 0x003D4F9A File Offset: 0x003D319A
 	public unsafe static void AppendDataNoAlloc(this IncrementalHash hash, int value)
 	{
 		*Unsafe.As<byte, int>(ref IncrementalHashExtensions.scratch[0]) = value;
@@ -38,7 +38,7 @@ public static class IncrementalHashExtensions
 		hash.AppendData(IncrementalHashExtensions.scratch, 0, 4);
 	}
 
-	// Token: 0x0600A2F0 RID: 41712 RVA: 0x003D294A File Offset: 0x003D0B4A
+	// Token: 0x0600A329 RID: 41769 RVA: 0x003D4FCE File Offset: 0x003D31CE
 	public unsafe static void AppendDataNoAlloc(this IncrementalHash hash, uint value)
 	{
 		*Unsafe.As<byte, uint>(ref IncrementalHashExtensions.scratch[0]) = value;
@@ -49,7 +49,7 @@ public static class IncrementalHashExtensions
 		hash.AppendData(IncrementalHashExtensions.scratch, 0, 4);
 	}
 
-	// Token: 0x0600A2F1 RID: 41713 RVA: 0x003D297E File Offset: 0x003D0B7E
+	// Token: 0x0600A32A RID: 41770 RVA: 0x003D5002 File Offset: 0x003D3202
 	public unsafe static void AppendDataNoAlloc(this IncrementalHash hash, long value)
 	{
 		*Unsafe.As<byte, long>(ref IncrementalHashExtensions.scratch[0]) = value;
@@ -60,7 +60,7 @@ public static class IncrementalHashExtensions
 		hash.AppendData(IncrementalHashExtensions.scratch, 0, 8);
 	}
 
-	// Token: 0x0600A2F2 RID: 41714 RVA: 0x003D29B2 File Offset: 0x003D0BB2
+	// Token: 0x0600A32B RID: 41771 RVA: 0x003D5036 File Offset: 0x003D3236
 	public unsafe static void AppendDataNoAlloc(this IncrementalHash hash, ulong value)
 	{
 		*Unsafe.As<byte, ulong>(ref IncrementalHashExtensions.scratch[0]) = value;
@@ -71,7 +71,7 @@ public static class IncrementalHashExtensions
 		hash.AppendData(IncrementalHashExtensions.scratch, 0, 8);
 	}
 
-	// Token: 0x0600A2F3 RID: 41715 RVA: 0x003D29E6 File Offset: 0x003D0BE6
+	// Token: 0x0600A32C RID: 41772 RVA: 0x003D506A File Offset: 0x003D326A
 	public unsafe static void AppendDataNoAlloc(this IncrementalHash hash, float value)
 	{
 		*Unsafe.As<byte, float>(ref IncrementalHashExtensions.scratch[0]) = value;
@@ -82,14 +82,14 @@ public static class IncrementalHashExtensions
 		hash.AppendData(IncrementalHashExtensions.scratch, 0, 4);
 	}
 
-	// Token: 0x0600A2F4 RID: 41716 RVA: 0x003D2A1A File Offset: 0x003D0C1A
+	// Token: 0x0600A32D RID: 41773 RVA: 0x003D509E File Offset: 0x003D329E
 	public static void AppendDataNoAlloc(this IncrementalHash hash, bool value)
 	{
 		IncrementalHashExtensions.scratch[0] = (value ? 1 : 0);
 		hash.AppendData(IncrementalHashExtensions.scratch, 0, 1);
 	}
 
-	// Token: 0x04007A6B RID: 31339
+	// Token: 0x04007A8F RID: 31375
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly byte[] scratch = new byte[8];
 }

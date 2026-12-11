@@ -2,12 +2,12 @@
 using Audio;
 using UnityEngine;
 
-// Token: 0x02000922 RID: 2338
+// Token: 0x02000923 RID: 2339
 public class PowerSource : PowerItem
 {
-	// Token: 0x17000749 RID: 1865
-	// (get) Token: 0x0600430B RID: 17163 RVA: 0x001A4C7C File Offset: 0x001A2E7C
-	// (set) Token: 0x0600430C RID: 17164 RVA: 0x001A4C84 File Offset: 0x001A2E84
+	// Token: 0x17000748 RID: 1864
+	// (get) Token: 0x0600432A RID: 17194 RVA: 0x001A558C File Offset: 0x001A378C
+	// (set) Token: 0x0600432B RID: 17195 RVA: 0x001A5594 File Offset: 0x001A3794
 	public bool IsOn
 	{
 		get
@@ -34,7 +34,7 @@ public class PowerSource : PowerItem
 		}
 	}
 
-	// Token: 0x0600430D RID: 17165 RVA: 0x001A4CDC File Offset: 0x001A2EDC
+	// Token: 0x0600432C RID: 17196 RVA: 0x001A55EC File Offset: 0x001A37EC
 	public PowerSource()
 	{
 		this.Stacks = new ItemStack[6];
@@ -44,8 +44,8 @@ public class PowerSource : PowerItem
 		}
 	}
 
-	// Token: 0x1700074A RID: 1866
-	// (get) Token: 0x0600430E RID: 17166 RVA: 0x001A4C7C File Offset: 0x001A2E7C
+	// Token: 0x17000749 RID: 1865
+	// (get) Token: 0x0600432D RID: 17197 RVA: 0x001A558C File Offset: 0x001A378C
 	public override bool IsPowered
 	{
 		get
@@ -54,8 +54,8 @@ public class PowerSource : PowerItem
 		}
 	}
 
-	// Token: 0x1700074B RID: 1867
-	// (get) Token: 0x0600430F RID: 17167 RVA: 0x000321FF File Offset: 0x000303FF
+	// Token: 0x1700074A RID: 1866
+	// (get) Token: 0x0600432E RID: 17198 RVA: 0x00032197 File Offset: 0x00030397
 	public virtual string OnSound
 	{
 		get
@@ -64,8 +64,8 @@ public class PowerSource : PowerItem
 		}
 	}
 
-	// Token: 0x1700074C RID: 1868
-	// (get) Token: 0x06004310 RID: 17168 RVA: 0x000321FF File Offset: 0x000303FF
+	// Token: 0x1700074B RID: 1867
+	// (get) Token: 0x0600432F RID: 17199 RVA: 0x00032197 File Offset: 0x00030397
 	public virtual string OffSound
 	{
 		get
@@ -74,7 +74,7 @@ public class PowerSource : PowerItem
 		}
 	}
 
-	// Token: 0x06004311 RID: 17169 RVA: 0x001A4D26 File Offset: 0x001A2F26
+	// Token: 0x06004330 RID: 17200 RVA: 0x001A5636 File Offset: 0x001A3836
 	public void Refresh()
 	{
 		if (this.TileEntity != null)
@@ -83,13 +83,13 @@ public class PowerSource : PowerItem
 		}
 	}
 
-	// Token: 0x06004312 RID: 17170 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06004331 RID: 17201 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool CanParent(PowerItem newParent)
 	{
 		return false;
 	}
 
-	// Token: 0x06004313 RID: 17171 RVA: 0x001A4D44 File Offset: 0x001A2F44
+	// Token: 0x06004332 RID: 17202 RVA: 0x001A5654 File Offset: 0x001A3854
 	public override void read(PooledBinaryReader _br, byte _version)
 	{
 		base.read(_br, _version);
@@ -99,7 +99,7 @@ public class PowerSource : PowerItem
 		this.hasChangesLocal = true;
 	}
 
-	// Token: 0x06004314 RID: 17172 RVA: 0x001A4D8D File Offset: 0x001A2F8D
+	// Token: 0x06004333 RID: 17203 RVA: 0x001A569D File Offset: 0x001A389D
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -108,7 +108,7 @@ public class PowerSource : PowerItem
 		GameUtils.WriteItemStack(_bw, this.Stacks);
 	}
 
-	// Token: 0x06004315 RID: 17173 RVA: 0x001A4DBC File Offset: 0x001A2FBC
+	// Token: 0x06004334 RID: 17204 RVA: 0x001A56CC File Offset: 0x001A38CC
 	public virtual void Update()
 	{
 		this.HandleSendPower();
@@ -122,7 +122,7 @@ public class PowerSource : PowerItem
 		}
 	}
 
-	// Token: 0x06004316 RID: 17174 RVA: 0x001A4E0C File Offset: 0x001A300C
+	// Token: 0x06004335 RID: 17205 RVA: 0x001A571C File Offset: 0x001A391C
 	public virtual void HandleSendPower()
 	{
 		if (this.IsOn)
@@ -157,20 +157,20 @@ public class PowerSource : PowerItem
 		}
 	}
 
-	// Token: 0x06004317 RID: 17175 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06004336 RID: 17206 RVA: 0x00010C96 File Offset: 0x0000EE96
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual bool ShouldAutoTurnOff()
 	{
 		return false;
 	}
 
-	// Token: 0x06004318 RID: 17176 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06004337 RID: 17207 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void TickPowerGeneration()
 	{
 	}
 
-	// Token: 0x06004319 RID: 17177 RVA: 0x001A4EEC File Offset: 0x001A30EC
+	// Token: 0x06004338 RID: 17208 RVA: 0x001A57FC File Offset: 0x001A39FC
 	public override void SetValuesFromBlock()
 	{
 		base.SetValuesFromBlock();
@@ -182,14 +182,14 @@ public class PowerSource : PowerItem
 		this.RequiredPower = (this.MaxPower = (this.MaxOutput = this.OutputPerStack * this.SlotCount));
 	}
 
-	// Token: 0x0600431A RID: 17178 RVA: 0x001A4F69 File Offset: 0x001A3169
+	// Token: 0x06004339 RID: 17209 RVA: 0x001A5879 File Offset: 0x001A3A79
 	public void SetSlots(ItemStack[] _stacks)
 	{
 		this.Stacks = _stacks;
 		this.RefreshPowerStats();
 	}
 
-	// Token: 0x0600431B RID: 17179 RVA: 0x001A4F78 File Offset: 0x001A3178
+	// Token: 0x0600433A RID: 17210 RVA: 0x001A5888 File Offset: 0x001A3A88
 	public bool TryAddItemToSlot(ItemClass itemClass, ItemStack itemStack)
 	{
 		if (!this.IsOn)
@@ -207,7 +207,7 @@ public class PowerSource : PowerItem
 		return false;
 	}
 
-	// Token: 0x0600431C RID: 17180 RVA: 0x001A4FC4 File Offset: 0x001A31C4
+	// Token: 0x0600433B RID: 17211 RVA: 0x001A58D4 File Offset: 0x001A3AD4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void RefreshPowerStats()
 	{
@@ -237,7 +237,7 @@ public class PowerSource : PowerItem
 		}
 	}
 
-	// Token: 0x0600431D RID: 17181 RVA: 0x001A50CA File Offset: 0x001A32CA
+	// Token: 0x0600433C RID: 17212 RVA: 0x001A59DA File Offset: 0x001A3BDA
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void HandleOnOffSound()
 	{
@@ -247,34 +247,34 @@ public class PowerSource : PowerItem
 		}
 	}
 
-	// Token: 0x04003672 RID: 13938
+	// Token: 0x04003684 RID: 13956
 	public ushort OutputPerStack;
 
-	// Token: 0x04003673 RID: 13939
+	// Token: 0x04003685 RID: 13957
 	public ushort SlotCount;
 
-	// Token: 0x04003674 RID: 13940
+	// Token: 0x04003686 RID: 13958
 	public ushort MaxOutput;
 
-	// Token: 0x04003675 RID: 13941
+	// Token: 0x04003687 RID: 13959
 	public ushort MaxPower = 60000;
 
-	// Token: 0x04003676 RID: 13942
+	// Token: 0x04003688 RID: 13960
 	public ushort LastPowerUsed;
 
-	// Token: 0x04003677 RID: 13943
+	// Token: 0x04003689 RID: 13961
 	public ushort CurrentPower;
 
-	// Token: 0x04003678 RID: 13944
+	// Token: 0x0400368A RID: 13962
 	public ushort LastCurrentPower;
 
-	// Token: 0x04003679 RID: 13945
+	// Token: 0x0400368B RID: 13963
 	public ItemStack[] Stacks;
 
-	// Token: 0x0400367A RID: 13946
+	// Token: 0x0400368C RID: 13964
 	public static float PowerOutputModifier = 1f;
 
-	// Token: 0x0400367B RID: 13947
+	// Token: 0x0400368D RID: 13965
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool isOn;
 }

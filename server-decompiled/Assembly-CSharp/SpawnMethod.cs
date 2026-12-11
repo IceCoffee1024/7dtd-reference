@@ -1,20 +1,20 @@
 ﻿using System;
 
-// Token: 0x0200109B RID: 4251
+// Token: 0x0200109D RID: 4253
 public enum SpawnMethod
 {
-	// Token: 0x04006411 RID: 25617
+	// Token: 0x04006426 RID: 25638
 	Invalid,
-	// Token: 0x04006412 RID: 25618
+	// Token: 0x04006427 RID: 25639
 	NewRandomSpawn,
-	// Token: 0x04006413 RID: 25619
+	// Token: 0x04006428 RID: 25640
 	NearDeath,
-	// Token: 0x04006414 RID: 25620
+	// Token: 0x04006429 RID: 25641
 	OnBedRoll,
-	// Token: 0x04006415 RID: 25621
+	// Token: 0x0400642A RID: 25642
 	NearBedroll,
-	// Token: 0x04006416 RID: 25622
+	// Token: 0x0400642B RID: 25643
 	NearBackpack,
-	// Token: 0x04006417 RID: 25623
+	// Token: 0x0400642C RID: 25644
 	NearFriend
 }

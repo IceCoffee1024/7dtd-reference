@@ -4,10 +4,10 @@ using System.Linq;
 
 namespace DynamicMusic.Legacy.ObjectModel
 {
-	// Token: 0x02001AFA RID: 6906
+	// Token: 0x02001B0C RID: 6924
 	public class Layer : Dictionary<int, InstrumentID>
 	{
-		// Token: 0x0600D016 RID: 53270 RVA: 0x004B4695 File Offset: 0x004B2895
+		// Token: 0x0600D086 RID: 53382 RVA: 0x004B79CD File Offset: 0x004B5BCD
 		public Layer()
 		{
 			if (Layer.Random == null)
@@ -16,7 +16,7 @@ namespace DynamicMusic.Legacy.ObjectModel
 			}
 		}
 
-		// Token: 0x0600D017 RID: 53271 RVA: 0x004B46B3 File Offset: 0x004B28B3
+		// Token: 0x0600D087 RID: 53383 RVA: 0x004B79EB File Offset: 0x004B5BEB
 		public InstrumentID GetInstrumentID()
 		{
 			if (this.idQ == null || this.idQ.Count < 3)
@@ -27,7 +27,7 @@ namespace DynamicMusic.Legacy.ObjectModel
 			return this.idQ.Dequeue();
 		}
 
-		// Token: 0x0600D018 RID: 53272 RVA: 0x004B46F0 File Offset: 0x004B28F0
+		// Token: 0x0600D088 RID: 53384 RVA: 0x004B7A28 File Offset: 0x004B5C28
 		public void PopulateQueue()
 		{
 			if (this.idQ == null)
@@ -39,7 +39,7 @@ namespace DynamicMusic.Legacy.ObjectModel
 			this.RefillQueue();
 		}
 
-		// Token: 0x0600D019 RID: 53273 RVA: 0x004B4751 File Offset: 0x004B2951
+		// Token: 0x0600D089 RID: 53385 RVA: 0x004B7A89 File Offset: 0x004B5C89
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void RefillQueue()
 		{
@@ -53,11 +53,11 @@ namespace DynamicMusic.Legacy.ObjectModel
 			}).ToArray<InstrumentID>(), new Action<InstrumentID>(this.idQ.Enqueue));
 		}
 
-		// Token: 0x04009D84 RID: 40324
+		// Token: 0x04009DEF RID: 40431
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Queue<InstrumentID> idQ;
 
-		// Token: 0x04009D85 RID: 40325
+		// Token: 0x04009DF0 RID: 40432
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static GameRandom Random;
 	}

@@ -5,13 +5,13 @@ using InControl;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F50 RID: 3920
+// Token: 0x02000F52 RID: 3922
 [global::UnityEngine.Scripting.Preserve]
 public class XUiC_EquipmentStack : XUiC_SelectableEntry
 {
-	// Token: 0x17000E6B RID: 3691
-	// (get) Token: 0x06007A53 RID: 31315 RVA: 0x002E4D46 File Offset: 0x002E2F46
-	// (set) Token: 0x06007A54 RID: 31316 RVA: 0x002E4D4E File Offset: 0x002E2F4E
+	// Token: 0x17000E6D RID: 3693
+	// (get) Token: 0x06007A78 RID: 31352 RVA: 0x002E643A File Offset: 0x002E463A
+	// (set) Token: 0x06007A79 RID: 31353 RVA: 0x002E6442 File Offset: 0x002E4642
 	public EquipmentSlots EquipSlot
 	{
 		get
@@ -24,8 +24,8 @@ public class XUiC_EquipmentStack : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x17000E6C RID: 3692
-	// (get) Token: 0x06007A55 RID: 31317 RVA: 0x002E4D57 File Offset: 0x002E2F57
+	// Token: 0x17000E6E RID: 3694
+	// (get) Token: 0x06007A7A RID: 31354 RVA: 0x002E644B File Offset: 0x002E464B
 	public int SlotNumber
 	{
 		get
@@ -35,22 +35,22 @@ public class XUiC_EquipmentStack : XUiC_SelectableEntry
 	}
 
 	// Token: 0x140000D0 RID: 208
-	// (add) Token: 0x06007A56 RID: 31318 RVA: 0x002E4D60 File Offset: 0x002E2F60
-	// (remove) Token: 0x06007A57 RID: 31319 RVA: 0x002E4D98 File Offset: 0x002E2F98
+	// (add) Token: 0x06007A7B RID: 31355 RVA: 0x002E6454 File Offset: 0x002E4654
+	// (remove) Token: 0x06007A7C RID: 31356 RVA: 0x002E648C File Offset: 0x002E468C
 	public event XUiEvent_SlotChangedEventHandler SlotChangedEvent;
 
-	// Token: 0x17000E6D RID: 3693
-	// (get) Token: 0x06007A58 RID: 31320 RVA: 0x002E4DCD File Offset: 0x002E2FCD
-	// (set) Token: 0x06007A59 RID: 31321 RVA: 0x002E4DD5 File Offset: 0x002E2FD5
+	// Token: 0x17000E6F RID: 3695
+	// (get) Token: 0x06007A7D RID: 31357 RVA: 0x002E64C1 File Offset: 0x002E46C1
+	// (set) Token: 0x06007A7E RID: 31358 RVA: 0x002E64C9 File Offset: 0x002E46C9
 	public float HoverIconGrow
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x17000E6E RID: 3694
-	// (get) Token: 0x06007A5A RID: 31322 RVA: 0x002E4DDE File Offset: 0x002E2FDE
-	// (set) Token: 0x06007A5B RID: 31323 RVA: 0x002E4DE8 File Offset: 0x002E2FE8
+	// Token: 0x17000E70 RID: 3696
+	// (get) Token: 0x06007A7F RID: 31359 RVA: 0x002E64D2 File Offset: 0x002E46D2
+	// (set) Token: 0x06007A80 RID: 31360 RVA: 0x002E64DC File Offset: 0x002E46DC
 	public ItemValue ItemValue
 	{
 		get
@@ -86,9 +86,9 @@ public class XUiC_EquipmentStack : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x17000E6F RID: 3695
-	// (get) Token: 0x06007A5C RID: 31324 RVA: 0x002E4E82 File Offset: 0x002E3082
-	// (set) Token: 0x06007A5D RID: 31325 RVA: 0x002E4E8A File Offset: 0x002E308A
+	// Token: 0x17000E71 RID: 3697
+	// (get) Token: 0x06007A81 RID: 31361 RVA: 0x002E6576 File Offset: 0x002E4776
+	// (set) Token: 0x06007A82 RID: 31362 RVA: 0x002E657E File Offset: 0x002E477E
 	public ItemStack ItemStack
 	{
 		get
@@ -106,31 +106,31 @@ public class XUiC_EquipmentStack : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x17000E70 RID: 3696
-	// (get) Token: 0x06007A5E RID: 31326 RVA: 0x002E4EBE File Offset: 0x002E30BE
-	// (set) Token: 0x06007A5F RID: 31327 RVA: 0x002E4EC6 File Offset: 0x002E30C6
+	// Token: 0x17000E72 RID: 3698
+	// (get) Token: 0x06007A83 RID: 31363 RVA: 0x002E65B2 File Offset: 0x002E47B2
+	// (set) Token: 0x06007A84 RID: 31364 RVA: 0x002E65BA File Offset: 0x002E47BA
 	public XUiC_ItemInfoWindow InfoWindow { get; set; }
 
-	// Token: 0x17000E71 RID: 3697
-	// (get) Token: 0x06007A60 RID: 31328 RVA: 0x002E4ECF File Offset: 0x002E30CF
-	// (set) Token: 0x06007A61 RID: 31329 RVA: 0x002E4ED7 File Offset: 0x002E30D7
+	// Token: 0x17000E73 RID: 3699
+	// (get) Token: 0x06007A85 RID: 31365 RVA: 0x002E65C3 File Offset: 0x002E47C3
+	// (set) Token: 0x06007A86 RID: 31366 RVA: 0x002E65CB File Offset: 0x002E47CB
 	public XUiC_CharacterFrameWindow FrameWindow { get; set; }
 
-	// Token: 0x06007A62 RID: 31330 RVA: 0x002E4EE0 File Offset: 0x002E30E0
+	// Token: 0x06007A87 RID: 31367 RVA: 0x002E65D4 File Offset: 0x002E47D4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void SelectedChanged(bool _isSelected)
 	{
 		this.SetBorderColor(_isSelected ? this.selectedBorderColor : this.normalBorderColor);
 	}
 
-	// Token: 0x06007A63 RID: 31331 RVA: 0x002E4EF9 File Offset: 0x002E30F9
+	// Token: 0x06007A88 RID: 31368 RVA: 0x002E65ED File Offset: 0x002E47ED
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetBorderColor(Color32 _color)
 	{
 		this.background.Color = _color;
 	}
 
-	// Token: 0x06007A64 RID: 31332 RVA: 0x002E4F0C File Offset: 0x002E310C
+	// Token: 0x06007A89 RID: 31369 RVA: 0x002E6600 File Offset: 0x002E4800
 	public override void Init()
 	{
 		base.Init();
@@ -155,13 +155,13 @@ public class XUiC_EquipmentStack : XUiC_SelectableEntry
 		base.ViewComponent.UseSelectionBox = false;
 	}
 
-	// Token: 0x06007A65 RID: 31333 RVA: 0x002E5054 File Offset: 0x002E3254
+	// Token: 0x06007A8A RID: 31370 RVA: 0x002E6748 File Offset: 0x002E4948
 	public XUiC_EquipmentStack()
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007A66 RID: 31334 RVA: 0x002E5114 File Offset: 0x002E3314
+	// Token: 0x06007A8B RID: 31371 RVA: 0x002E6808 File Offset: 0x002E4A08
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -354,7 +354,7 @@ public class XUiC_EquipmentStack : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x06007A67 RID: 31335 RVA: 0x002E5763 File Offset: 0x002E3963
+	// Token: 0x06007A8C RID: 31372 RVA: 0x002E6E57 File Offset: 0x002E5057
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleItemInspect()
 	{
@@ -366,7 +366,7 @@ public class XUiC_EquipmentStack : XUiC_SelectableEntry
 		this.HandleClickComplete();
 	}
 
-	// Token: 0x06007A68 RID: 31336 RVA: 0x002E5794 File Offset: 0x002E3994
+	// Token: 0x06007A8D RID: 31373 RVA: 0x002E6E88 File Offset: 0x002E5088
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleStackSwap()
 	{
@@ -384,7 +384,7 @@ public class XUiC_EquipmentStack : XUiC_SelectableEntry
 		this.HandleClickComplete();
 	}
 
-	// Token: 0x06007A69 RID: 31337 RVA: 0x002E57EB File Offset: 0x002E39EB
+	// Token: 0x06007A8E RID: 31374 RVA: 0x002E6EDF File Offset: 0x002E50DF
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleClickComplete()
 	{
@@ -395,7 +395,7 @@ public class XUiC_EquipmentStack : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x06007A6A RID: 31338 RVA: 0x002E5810 File Offset: 0x002E3A10
+	// Token: 0x06007A8F RID: 31375 RVA: 0x002E6F04 File Offset: 0x002E5104
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnHovered(bool _isOver)
 	{
@@ -443,7 +443,7 @@ public class XUiC_EquipmentStack : XUiC_SelectableEntry
 		base.OnHovered(_isOver);
 	}
 
-	// Token: 0x06007A6B RID: 31339 RVA: 0x002E59D4 File Offset: 0x002E3BD4
+	// Token: 0x06007A90 RID: 31376 RVA: 0x002E70C8 File Offset: 0x002E52C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SwapItem()
 	{
@@ -483,7 +483,7 @@ public class XUiC_EquipmentStack : XUiC_SelectableEntry
 		slotChangedEvent(this.SlotNumber, this.itemStack);
 	}
 
-	// Token: 0x06007A6C RID: 31340 RVA: 0x002E5AD0 File Offset: 0x002E3CD0
+	// Token: 0x06007A91 RID: 31377 RVA: 0x002E71C4 File Offset: 0x002E53C4
 	public void HandleMoveToPreferredLocation()
 	{
 		if (!this.AllowRemoveItem)
@@ -522,7 +522,7 @@ public class XUiC_EquipmentStack : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x06007A6D RID: 31341 RVA: 0x002E5BC8 File Offset: 0x002E3DC8
+	// Token: 0x06007A92 RID: 31378 RVA: 0x002E72BC File Offset: 0x002E54BC
 	public override bool ParseAttribute(string _name, string _value)
 	{
 		uint num = <PrivateImplementationDetails>.ComputeStringHash(_name);
@@ -606,104 +606,104 @@ public class XUiC_EquipmentStack : XUiC_SelectableEntry
 		return base.ParseAttribute(_name, _value);
 	}
 
-	// Token: 0x06007A6E RID: 31342 RVA: 0x0029A895 File Offset: 0x00298A95
+	// Token: 0x06007A93 RID: 31379 RVA: 0x0029BD05 File Offset: 0x00299F05
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.IsDirty = true;
 	}
 
-	// Token: 0x04005ABA RID: 23226
+	// Token: 0x04005ACF RID: 23247
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemStack itemStack = ItemStack.Empty;
 
-	// Token: 0x04005ABB RID: 23227
+	// Token: 0x04005AD0 RID: 23248
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemValue itemValue = new ItemValue();
 
-	// Token: 0x04005ABC RID: 23228
+	// Token: 0x04005AD1 RID: 23249
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bHighlightEnabled;
 
-	// Token: 0x04005ABD RID: 23229
+	// Token: 0x04005AD2 RID: 23250
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bDropEnabled = true;
 
-	// Token: 0x04005ABE RID: 23230
+	// Token: 0x04005AD3 RID: 23251
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bDisabled;
 
-	// Token: 0x04005ABF RID: 23231
+	// Token: 0x04005AD4 RID: 23252
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isOver;
 
-	// Token: 0x04005AC0 RID: 23232
+	// Token: 0x04005AD5 RID: 23253
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color32 selectedBorderColor = new Color32(222, 206, 163, byte.MaxValue);
 
-	// Token: 0x04005AC1 RID: 23233
+	// Token: 0x04005AD6 RID: 23254
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color32 hoverBorderColor = new Color32(182, 166, 123, byte.MaxValue);
 
-	// Token: 0x04005AC2 RID: 23234
+	// Token: 0x04005AD7 RID: 23255
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color32 normalBorderColor = new Color32(96, 96, 96, byte.MaxValue);
 
-	// Token: 0x04005AC3 RID: 23235
+	// Token: 0x04005AD8 RID: 23256
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool lastClicked;
 
-	// Token: 0x04005AC4 RID: 23236
+	// Token: 0x04005AD9 RID: 23257
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string emptySpriteName = "";
 
-	// Token: 0x04005AC5 RID: 23237
+	// Token: 0x04005ADA RID: 23258
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string emptyTooltipName = "";
 
-	// Token: 0x04005AC6 RID: 23238
+	// Token: 0x04005ADB RID: 23259
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EquipmentSlots equipSlot = EquipmentSlots.Count;
 
-	// Token: 0x04005AC7 RID: 23239
+	// Token: 0x04005ADC RID: 23260
 	public int PickupSnapDistance = 4;
 
-	// Token: 0x04005AC8 RID: 23240
+	// Token: 0x04005ADD RID: 23261
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label stackValue;
 
-	// Token: 0x04005AC9 RID: 23241
+	// Token: 0x04005ADE RID: 23262
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite itemIcon;
 
-	// Token: 0x04005ACA RID: 23242
+	// Token: 0x04005ADF RID: 23263
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite durability;
 
-	// Token: 0x04005ACB RID: 23243
+	// Token: 0x04005AE0 RID: 23264
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite durabilityRemoveBackground;
 
-	// Token: 0x04005ACC RID: 23244
+	// Token: 0x04005AE1 RID: 23265
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite durabilityBackground;
 
-	// Token: 0x04005ACD RID: 23245
+	// Token: 0x04005AE2 RID: 23266
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite lockTypeIcon;
 
-	// Token: 0x04005ACE RID: 23246
+	// Token: 0x04005AE3 RID: 23267
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite background;
 
-	// Token: 0x04005AD1 RID: 23249
+	// Token: 0x04005AE6 RID: 23270
 	public bool AllowRemoveItem = true;
 
-	// Token: 0x04005AD4 RID: 23252
+	// Token: 0x04005AE9 RID: 23273
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TweenScale tweenScale;
 
-	// Token: 0x04005AD5 RID: 23253
+	// Token: 0x04005AEA RID: 23274
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 startMousePos = Vector3.zero;
 }

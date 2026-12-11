@@ -3,20 +3,20 @@ using Twitch;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020010CD RID: 4301
+// Token: 0x020010CF RID: 4303
 [Preserve]
 public class XUiC_TwitchWindow : XUiController
 {
-	// Token: 0x1700101E RID: 4126
-	// (get) Token: 0x060088AD RID: 34989 RVA: 0x00344CA1 File Offset: 0x00342EA1
-	// (set) Token: 0x060088AE RID: 34990 RVA: 0x00344CA9 File Offset: 0x00342EA9
+	// Token: 0x17001021 RID: 4129
+	// (get) Token: 0x060088D3 RID: 35027 RVA: 0x003465E1 File Offset: 0x003447E1
+	// (set) Token: 0x060088D4 RID: 35028 RVA: 0x003465E9 File Offset: 0x003447E9
 	public EntityPlayerLocal localPlayer
 	{
 		get; [PublicizedFrom(EAccessModifier.Internal)]
 		set;
 	}
 
-	// Token: 0x060088AF RID: 34991 RVA: 0x00344CB4 File Offset: 0x00342EB4
+	// Token: 0x060088D5 RID: 35029 RVA: 0x003465F4 File Offset: 0x003447F4
 	public override void Init()
 	{
 		base.Init();
@@ -65,7 +65,7 @@ public class XUiC_TwitchWindow : XUiController
 		this.lblPointsSP = Localization.Get("TwitchPoints_SP", false, null);
 	}
 
-	// Token: 0x060088B0 RID: 34992 RVA: 0x00344F90 File Offset: 0x00343190
+	// Token: 0x060088D6 RID: 35030 RVA: 0x003468D0 File Offset: 0x00344AD0
 	public void OnVisibilityChanged(XUiController _sender, bool _visibleSelf, bool _visibleInScene)
 	{
 		if (this.progressionButton != null)
@@ -78,28 +78,28 @@ public class XUiC_TwitchWindow : XUiController
 		}
 	}
 
-	// Token: 0x060088B1 RID: 34993 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x060088D7 RID: 35031 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TwitchManager_VoteStarted()
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060088B2 RID: 34994 RVA: 0x00344FDC File Offset: 0x003431DC
+	// Token: 0x060088D8 RID: 35032 RVA: 0x0034691C File Offset: 0x00344B1C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void options_OnPress(XUiController _sender, int _mouseButton)
 	{
 		XUiC_TwitchWindowSelector.OpenSelectorAndWindow(this.xui.playerUI.entityPlayer, "Actions", false);
 	}
 
-	// Token: 0x060088B3 RID: 34995 RVA: 0x00344FF9 File Offset: 0x003431F9
+	// Token: 0x060088D9 RID: 35033 RVA: 0x00346939 File Offset: 0x00344B39
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void history_OnPress(XUiController _sender, int _mouseButton)
 	{
 		XUiC_TwitchWindowSelector.OpenSelectorAndWindow(this.xui.playerUI.entityPlayer, "ActionHistory", false);
 	}
 
-	// Token: 0x060088B4 RID: 34996 RVA: 0x00345016 File Offset: 0x00343216
+	// Token: 0x060088DA RID: 35034 RVA: 0x00346956 File Offset: 0x00344B56
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void cooldown_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -110,21 +110,21 @@ public class XUiC_TwitchWindow : XUiController
 		}
 	}
 
-	// Token: 0x060088B5 RID: 34997 RVA: 0x00345044 File Offset: 0x00343244
+	// Token: 0x060088DB RID: 35035 RVA: 0x00346984 File Offset: 0x00344B84
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Left_OnPress(XUiController _sender, int _mouseButton)
 	{
 		this.CommandListUI.MoveBackward();
 	}
 
-	// Token: 0x060088B6 RID: 34998 RVA: 0x00345051 File Offset: 0x00343251
+	// Token: 0x060088DC RID: 35036 RVA: 0x00346991 File Offset: 0x00344B91
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Right_OnPress(XUiController _sender, int _mouseButton)
 	{
 		this.CommandListUI.MoveForward();
 	}
 
-	// Token: 0x060088B7 RID: 34999 RVA: 0x0034505E File Offset: 0x0034325E
+	// Token: 0x060088DD RID: 35037 RVA: 0x0034699E File Offset: 0x00344B9E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TwitchManager_ConnectionStateChanged(TwitchManager.InitStates oldState, TwitchManager.InitStates newState)
 	{
@@ -132,7 +132,7 @@ public class XUiC_TwitchWindow : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060088B8 RID: 35000 RVA: 0x00345078 File Offset: 0x00343278
+	// Token: 0x060088DE RID: 35038 RVA: 0x003469B8 File Offset: 0x00344BB8
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -199,7 +199,7 @@ public class XUiC_TwitchWindow : XUiController
 		}
 	}
 
-	// Token: 0x060088B9 RID: 35001 RVA: 0x00345293 File Offset: 0x00343493
+	// Token: 0x060088DF RID: 35039 RVA: 0x00346BD3 File Offset: 0x00344DD3
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -209,7 +209,7 @@ public class XUiC_TwitchWindow : XUiController
 		}
 	}
 
-	// Token: 0x060088BA RID: 35002 RVA: 0x003452BC File Offset: 0x003434BC
+	// Token: 0x060088E0 RID: 35040 RVA: 0x00346BFC File Offset: 0x00344DFC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -626,7 +626,7 @@ public class XUiC_TwitchWindow : XUiController
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x060088BB RID: 35003 RVA: 0x00345D77 File Offset: 0x00343F77
+	// Token: 0x060088E1 RID: 35041 RVA: 0x003476B7 File Offset: 0x003458B7
 	public override void Cleanup()
 	{
 		base.Cleanup();
@@ -637,103 +637,103 @@ public class XUiC_TwitchWindow : XUiController
 		}
 	}
 
-	// Token: 0x040065D6 RID: 26070
+	// Token: 0x040065EB RID: 26091
 	public static string ID = "";
 
-	// Token: 0x040065D7 RID: 26071
-	public TwitchManager twitchManager;
-
-	// Token: 0x040065D8 RID: 26072
-	[PublicizedFrom(EAccessModifier.Private)]
-	public Color defaultGearColor;
-
-	// Token: 0x040065D9 RID: 26073
-	[PublicizedFrom(EAccessModifier.Private)]
-	public Vector2 gearSpriteSize;
-
-	// Token: 0x040065DA RID: 26074
-	[PublicizedFrom(EAccessModifier.Private)]
-	public Color gearBlinkColor = new Color32(byte.MaxValue, 180, 0, byte.MaxValue);
-
-	// Token: 0x040065DB RID: 26075
-	[PublicizedFrom(EAccessModifier.Private)]
-	public float lastUpdate;
-
-	// Token: 0x040065DC RID: 26076
-	[PublicizedFrom(EAccessModifier.Private)]
-	public float secondRotation = 5f;
-
-	// Token: 0x040065DD RID: 26077
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiC_TwitchCommandList CommandListUI;
-
-	// Token: 0x040065DE RID: 26078
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiV_Button progressionButton;
-
-	// Token: 0x040065DF RID: 26079
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiV_Button optionsButton;
-
-	// Token: 0x040065E0 RID: 26080
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiV_Button historyButton;
-
-	// Token: 0x040065E1 RID: 26081
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiV_Button pauseButton;
-
-	// Token: 0x040065E2 RID: 26082
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiV_Window window;
-
-	// Token: 0x040065E3 RID: 26083
-	[PublicizedFrom(EAccessModifier.Private)]
-	public bool showingBitPot;
-
-	// Token: 0x040065E5 RID: 26085
-	[PublicizedFrom(EAccessModifier.Private)]
-	public string lblStatusReady;
-
-	// Token: 0x040065E6 RID: 26086
-	[PublicizedFrom(EAccessModifier.Private)]
-	public string lblStatusWaiting;
-
-	// Token: 0x040065E7 RID: 26087
-	[PublicizedFrom(EAccessModifier.Private)]
-	public string lblStatusBloodMoon;
-
-	// Token: 0x040065E8 RID: 26088
-	[PublicizedFrom(EAccessModifier.Private)]
-	public string lblStatusCooldown;
-
-	// Token: 0x040065E9 RID: 26089
-	[PublicizedFrom(EAccessModifier.Private)]
-	public string lblStatusPaused;
-
-	// Token: 0x040065EA RID: 26090
-	[PublicizedFrom(EAccessModifier.Private)]
-	public string lblStatusSafe;
-
-	// Token: 0x040065EB RID: 26091
-	[PublicizedFrom(EAccessModifier.Private)]
-	public string lblStatusVote;
-
 	// Token: 0x040065EC RID: 26092
-	[PublicizedFrom(EAccessModifier.Private)]
-	public string lblStatusQuest;
+	public TwitchManager twitchManager;
 
 	// Token: 0x040065ED RID: 26093
 	[PublicizedFrom(EAccessModifier.Private)]
-	public string lblVoteLocked;
+	public Color defaultGearColor;
 
 	// Token: 0x040065EE RID: 26094
-	public string lblPointsPP;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Vector2 gearSpriteSize;
 
 	// Token: 0x040065EF RID: 26095
-	public string lblPointsSP;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Color gearBlinkColor = new Color32(byte.MaxValue, 180, 0, byte.MaxValue);
 
 	// Token: 0x040065F0 RID: 26096
+	[PublicizedFrom(EAccessModifier.Private)]
+	public float lastUpdate;
+
+	// Token: 0x040065F1 RID: 26097
+	[PublicizedFrom(EAccessModifier.Private)]
+	public float secondRotation = 5f;
+
+	// Token: 0x040065F2 RID: 26098
+	[PublicizedFrom(EAccessModifier.Private)]
+	public XUiC_TwitchCommandList CommandListUI;
+
+	// Token: 0x040065F3 RID: 26099
+	[PublicizedFrom(EAccessModifier.Private)]
+	public XUiV_Button progressionButton;
+
+	// Token: 0x040065F4 RID: 26100
+	[PublicizedFrom(EAccessModifier.Private)]
+	public XUiV_Button optionsButton;
+
+	// Token: 0x040065F5 RID: 26101
+	[PublicizedFrom(EAccessModifier.Private)]
+	public XUiV_Button historyButton;
+
+	// Token: 0x040065F6 RID: 26102
+	[PublicizedFrom(EAccessModifier.Private)]
+	public XUiV_Button pauseButton;
+
+	// Token: 0x040065F7 RID: 26103
+	[PublicizedFrom(EAccessModifier.Private)]
+	public XUiV_Window window;
+
+	// Token: 0x040065F8 RID: 26104
+	[PublicizedFrom(EAccessModifier.Private)]
+	public bool showingBitPot;
+
+	// Token: 0x040065FA RID: 26106
+	[PublicizedFrom(EAccessModifier.Private)]
+	public string lblStatusReady;
+
+	// Token: 0x040065FB RID: 26107
+	[PublicizedFrom(EAccessModifier.Private)]
+	public string lblStatusWaiting;
+
+	// Token: 0x040065FC RID: 26108
+	[PublicizedFrom(EAccessModifier.Private)]
+	public string lblStatusBloodMoon;
+
+	// Token: 0x040065FD RID: 26109
+	[PublicizedFrom(EAccessModifier.Private)]
+	public string lblStatusCooldown;
+
+	// Token: 0x040065FE RID: 26110
+	[PublicizedFrom(EAccessModifier.Private)]
+	public string lblStatusPaused;
+
+	// Token: 0x040065FF RID: 26111
+	[PublicizedFrom(EAccessModifier.Private)]
+	public string lblStatusSafe;
+
+	// Token: 0x04006600 RID: 26112
+	[PublicizedFrom(EAccessModifier.Private)]
+	public string lblStatusVote;
+
+	// Token: 0x04006601 RID: 26113
+	[PublicizedFrom(EAccessModifier.Private)]
+	public string lblStatusQuest;
+
+	// Token: 0x04006602 RID: 26114
+	[PublicizedFrom(EAccessModifier.Private)]
+	public string lblVoteLocked;
+
+	// Token: 0x04006603 RID: 26115
+	public string lblPointsPP;
+
+	// Token: 0x04006604 RID: 26116
+	public string lblPointsSP;
+
+	// Token: 0x04006605 RID: 26117
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt trackerheightFormatter = new CachedStringFormatterInt();
 }

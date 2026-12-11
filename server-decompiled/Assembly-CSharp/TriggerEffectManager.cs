@@ -7,13 +7,13 @@ using UnityEngine;
 using UnityEngine.Scripting;
 using UnityEngine.Serialization;
 
-// Token: 0x0200150F RID: 5391
+// Token: 0x02001514 RID: 5396
 [global::UnityEngine.Scripting.Preserve]
 public class TriggerEffectManager : IDisposable
 {
-	// Token: 0x170013F8 RID: 5112
-	// (get) Token: 0x0600A8BD RID: 43197 RVA: 0x003ED0A7 File Offset: 0x003EB2A7
-	// (set) Token: 0x0600A8BE RID: 43198 RVA: 0x003ED0AF File Offset: 0x003EB2AF
+	// Token: 0x170013FE RID: 5118
+	// (get) Token: 0x0600A8F6 RID: 43254 RVA: 0x003EF81B File Offset: 0x003EDA1B
+	// (set) Token: 0x0600A8F7 RID: 43255 RVA: 0x003EF823 File Offset: 0x003EDA23
 	public bool Enabled
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -29,7 +29,7 @@ public class TriggerEffectManager : IDisposable
 		}
 	}
 
-	// Token: 0x0600A8BF RID: 43199 RVA: 0x003ED0C0 File Offset: 0x003EB2C0
+	// Token: 0x0600A8F8 RID: 43256 RVA: 0x003EF834 File Offset: 0x003EDA34
 	public TriggerEffectManager()
 	{
 		this.PollSetting();
@@ -42,7 +42,7 @@ public class TriggerEffectManager : IDisposable
 		InputManager.OnDeviceAttached += this.OnControllerConnected;
 	}
 
-	// Token: 0x0600A8C0 RID: 43200 RVA: 0x003ED12F File Offset: 0x003EB32F
+	// Token: 0x0600A8F9 RID: 43257 RVA: 0x003EF8A3 File Offset: 0x003EDAA3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnControllerConnected(InputDevice device)
 	{
@@ -53,7 +53,7 @@ public class TriggerEffectManager : IDisposable
 		GameManager.Instance.triggerEffectManager.EnableVibration();
 	}
 
-	// Token: 0x0600A8C1 RID: 43201 RVA: 0x003ED159 File Offset: 0x003EB359
+	// Token: 0x0600A8FA RID: 43258 RVA: 0x003EF8CD File Offset: 0x003EDACD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnGamePrefChanged(EnumGamePrefs _pref)
 	{
@@ -69,7 +69,7 @@ public class TriggerEffectManager : IDisposable
 		TriggerEffectManager.UpdateControllerVibrationStrength();
 	}
 
-	// Token: 0x0600A8C2 RID: 43202 RVA: 0x003ED180 File Offset: 0x003EB380
+	// Token: 0x0600A8FB RID: 43259 RVA: 0x003EF8F4 File Offset: 0x003EDAF4
 	public void Init()
 	{
 		try
@@ -90,34 +90,34 @@ public class TriggerEffectManager : IDisposable
 		GamePrefs.OnGamePrefChanged += this.OnGamePrefChanged;
 	}
 
-	// Token: 0x0600A8C3 RID: 43203 RVA: 0x003ED20C File Offset: 0x003EB40C
+	// Token: 0x0600A8FC RID: 43260 RVA: 0x003EF980 File Offset: 0x003EDB80
 	public void EnableVibration()
 	{
 		TriggerEffectDualsensePC.EnableVibration();
 		TriggerEffectDualsense.EnableVibration();
 	}
 
-	// Token: 0x0600A8C4 RID: 43204 RVA: 0x003ED218 File Offset: 0x003EB418
+	// Token: 0x0600A8FD RID: 43261 RVA: 0x003EF98C File Offset: 0x003EDB8C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitializeLightbarGradient()
 	{
 		TriggerEffectManager.lightbarGradients = Resources.Load<LightbarGradients>("Data/LightBarGradients");
 	}
 
-	// Token: 0x0600A8C5 RID: 43205 RVA: 0x003ED229 File Offset: 0x003EB429
+	// Token: 0x0600A8FE RID: 43262 RVA: 0x003EF99D File Offset: 0x003EDB9D
 	public static void SetEnabled(bool _enabled)
 	{
 		GameManager.Instance.triggerEffectManager.Enabled = _enabled;
 	}
 
-	// Token: 0x0600A8C6 RID: 43206 RVA: 0x003ED23B File Offset: 0x003EB43B
+	// Token: 0x0600A8FF RID: 43263 RVA: 0x003EF9AF File Offset: 0x003EDBAF
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte FloatToByte(float value)
 	{
 		return (byte)(Mathf.Clamp01(value) * 255f);
 	}
 
-	// Token: 0x0600A8C7 RID: 43207 RVA: 0x003ED24C File Offset: 0x003EB44C
+	// Token: 0x0600A900 RID: 43264 RVA: 0x003EF9C0 File Offset: 0x003EDBC0
 	public void Update()
 	{
 		if (GameManager.Instance.World != null && TriggerEffectManager.audioRumbleStrength > 0f && !GameManager.Instance.IsPaused() && PlatformManager.NativePlatform.Input.CurrentInputStyle != PlayerInputManager.InputStyle.Keyboard)
@@ -214,7 +214,7 @@ public class TriggerEffectManager : IDisposable
 		this._stateChanged = false;
 	}
 
-	// Token: 0x0600A8C8 RID: 43208 RVA: 0x003ED5AD File Offset: 0x003EB7AD
+	// Token: 0x0600A901 RID: 43265 RVA: 0x003EFD21 File Offset: 0x003EDF21
 	public void SetGamepadTriggerEffectOff(TriggerEffectManager.GamepadTrigger trigger)
 	{
 		if (trigger != TriggerEffectManager.GamepadTrigger.LeftTrigger)
@@ -232,7 +232,7 @@ public class TriggerEffectManager : IDisposable
 		this._stateChanged = true;
 	}
 
-	// Token: 0x0600A8C9 RID: 43209 RVA: 0x003ED5EB File Offset: 0x003EB7EB
+	// Token: 0x0600A902 RID: 43266 RVA: 0x003EFD5F File Offset: 0x003EDF5F
 	public void SetWeaponEffect(int userID, TriggerEffectManager.GamepadTrigger trigger, byte startPosition, byte endPosition, byte strength)
 	{
 		if (!this.Enabled)
@@ -244,7 +244,7 @@ public class TriggerEffectManager : IDisposable
 		this._stateChanged = true;
 	}
 
-	// Token: 0x0600A8CA RID: 43210 RVA: 0x003ED615 File Offset: 0x003EB815
+	// Token: 0x0600A903 RID: 43267 RVA: 0x003EFD89 File Offset: 0x003EDF89
 	public void ResetControllerIdentification()
 	{
 		TriggerEffectDualsensePC.ResetControllerIdentification();
@@ -252,7 +252,7 @@ public class TriggerEffectManager : IDisposable
 		this._stateChanged = true;
 	}
 
-	// Token: 0x0600A8CB RID: 43211 RVA: 0x003ED628 File Offset: 0x003EB828
+	// Token: 0x0600A904 RID: 43268 RVA: 0x003EFD9C File Offset: 0x003EDF9C
 	public void SetControllerIdentification()
 	{
 		TriggerEffectDualsensePC.SetControllerIdentification();
@@ -260,7 +260,7 @@ public class TriggerEffectManager : IDisposable
 		this._stateChanged = true;
 	}
 
-	// Token: 0x0600A8CC RID: 43212 RVA: 0x003ED63B File Offset: 0x003EB83B
+	// Token: 0x0600A905 RID: 43269 RVA: 0x003EFDAF File Offset: 0x003EDFAF
 	public void SetTriggerEffectVibration(int userID, TriggerEffectManager.GamepadTrigger trigger, byte position, byte amplitude, byte frequency)
 	{
 		if (!this.Enabled)
@@ -272,7 +272,7 @@ public class TriggerEffectManager : IDisposable
 		this._stateChanged = true;
 	}
 
-	// Token: 0x0600A8CD RID: 43213 RVA: 0x003ED665 File Offset: 0x003EB865
+	// Token: 0x0600A906 RID: 43270 RVA: 0x003EFDD9 File Offset: 0x003EDFD9
 	public void SetTriggerEffectVibrationMultiplePosition(int userID, TriggerEffectManager.GamepadTrigger trigger, byte[] amplitudes, byte frequency)
 	{
 		if (!this.Enabled)
@@ -284,7 +284,7 @@ public class TriggerEffectManager : IDisposable
 		this._stateChanged = true;
 	}
 
-	// Token: 0x0600A8CE RID: 43214 RVA: 0x003ED68C File Offset: 0x003EB88C
+	// Token: 0x0600A907 RID: 43271 RVA: 0x003EFE00 File Offset: 0x003EE000
 	public void Shutdown()
 	{
 		this.StopGamepadVibration(true);
@@ -300,29 +300,29 @@ public class TriggerEffectManager : IDisposable
 		this.Enabled = false;
 	}
 
-	// Token: 0x0600A8CF RID: 43215 RVA: 0x003ED6F9 File Offset: 0x003EB8F9
+	// Token: 0x0600A908 RID: 43272 RVA: 0x003EFE6D File Offset: 0x003EE06D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void LibShutdown()
 	{
 		TriggerEffectDualsensePC.LibShutdown();
 	}
 
-	// Token: 0x0600A8D0 RID: 43216 RVA: 0x003ED700 File Offset: 0x003EB900
+	// Token: 0x0600A909 RID: 43273 RVA: 0x003EFE74 File Offset: 0x003EE074
 	public void Dispose()
 	{
 		this.Shutdown();
 		InputManager.OnDeviceAttached -= this.OnControllerConnected;
 	}
 
-	// Token: 0x0600A8D1 RID: 43217 RVA: 0x003ED719 File Offset: 0x003EB919
+	// Token: 0x0600A90A RID: 43274 RVA: 0x003EFE8D File Offset: 0x003EE08D
 	public void PollSetting()
 	{
 		this.Enabled = GamePrefs.GetBool(EnumGamePrefs.OptionsControllerTriggerEffects);
 	}
 
-	// Token: 0x170013F9 RID: 5113
-	// (get) Token: 0x0600A8D2 RID: 43218 RVA: 0x003ED72B File Offset: 0x003EB92B
-	// (set) Token: 0x0600A8D3 RID: 43219 RVA: 0x003ED733 File Offset: 0x003EB933
+	// Token: 0x170013FF RID: 5119
+	// (get) Token: 0x0600A90B RID: 43275 RVA: 0x003EFE9F File Offset: 0x003EE09F
+	// (set) Token: 0x0600A90C RID: 43276 RVA: 0x003EFEA7 File Offset: 0x003EE0A7
 	public bool inUI
 	{
 		get
@@ -339,14 +339,14 @@ public class TriggerEffectManager : IDisposable
 		}
 	}
 
-	// Token: 0x0600A8D4 RID: 43220 RVA: 0x003ED74C File Offset: 0x003EB94C
+	// Token: 0x0600A90D RID: 43277 RVA: 0x003EFEC0 File Offset: 0x003EE0C0
 	public void SetGamepadVibration(float strength)
 	{
 		this._currentControllerVibrationStrength = strength;
 		this._stateChanged = true;
 	}
 
-	// Token: 0x0600A8D5 RID: 43221 RVA: 0x003ED75C File Offset: 0x003EB95C
+	// Token: 0x0600A90E RID: 43278 RVA: 0x003EFED0 File Offset: 0x003EE0D0
 	public void StopGamepadVibration(bool clearSources = false)
 	{
 		if (clearSources)
@@ -363,7 +363,7 @@ public class TriggerEffectManager : IDisposable
 		InputManager.ActiveDevice.StopVibration();
 	}
 
-	// Token: 0x0600A8D6 RID: 43222 RVA: 0x003ED7AD File Offset: 0x003EB9AD
+	// Token: 0x0600A90F RID: 43279 RVA: 0x003EFF21 File Offset: 0x003EE121
 	public void SetTriggerEffect(TriggerEffectManager.ControllerTriggerEffect effect)
 	{
 		if (!this.Enabled)
@@ -374,7 +374,7 @@ public class TriggerEffectManager : IDisposable
 		this.SetTriggerEffect(TriggerEffectManager.GamepadTrigger.RightTrigger, effect, false);
 	}
 
-	// Token: 0x0600A8D7 RID: 43223 RVA: 0x003ED7CC File Offset: 0x003EB9CC
+	// Token: 0x0600A910 RID: 43280 RVA: 0x003EFF40 File Offset: 0x003EE140
 	public void SetTriggerEffect(TriggerEffectManager.GamepadTrigger trigger, TriggerEffectManager.ControllerTriggerEffect effect, bool asap = false)
 	{
 		if (!this.Enabled)
@@ -404,7 +404,7 @@ public class TriggerEffectManager : IDisposable
 		this._triggerSetRight = true;
 	}
 
-	// Token: 0x0600A8D8 RID: 43224 RVA: 0x003ED840 File Offset: 0x003EBA40
+	// Token: 0x0600A911 RID: 43281 RVA: 0x003EFFB4 File Offset: 0x003EE1B4
 	public static TriggerEffectManager.ControllerTriggerEffect GetTriggerEffect(ValueTuple<string, string> triggerEffectNames)
 	{
 		if (string.IsNullOrEmpty(triggerEffectNames.Item1) || string.IsNullOrEmpty(triggerEffectNames.Item2) || (triggerEffectNames.Item1.Contains("NoEffect") && triggerEffectNames.Item2.Contains("NoEffect")) || (triggerEffectNames.Item1.Contains("NoneEffect") && triggerEffectNames.Item2.Contains("NoneEffect")))
@@ -437,7 +437,7 @@ public class TriggerEffectManager : IDisposable
 		return controllerTriggerEffect;
 	}
 
-	// Token: 0x0600A8D9 RID: 43225 RVA: 0x003ED940 File Offset: 0x003EBB40
+	// Token: 0x0600A912 RID: 43282 RVA: 0x003F00B4 File Offset: 0x003EE2B4
 	public static TriggerEffectManager.ControllerTriggerEffect GetTriggerEffect(string dualsenseTrigger, string impulseTrigger)
 	{
 		if (string.IsNullOrEmpty(dualsenseTrigger) || string.IsNullOrEmpty(impulseTrigger) || (dualsenseTrigger.Contains("NoEffect") && impulseTrigger.Contains("NoEffect")) || (dualsenseTrigger.Contains("NoneEffect") && impulseTrigger.Contains("NoneEffect")))
@@ -470,7 +470,7 @@ public class TriggerEffectManager : IDisposable
 		return controllerTriggerEffect;
 	}
 
-	// Token: 0x0600A8DA RID: 43226 RVA: 0x003EDA0C File Offset: 0x003EBC0C
+	// Token: 0x0600A913 RID: 43283 RVA: 0x003F0180 File Offset: 0x003EE380
 	public static ValueTuple<TriggerEffectManager.TriggerEffectDS, TriggerEffectManager.TriggerEffectXB> GetTriggerEffectAsTuple(ValueTuple<string, string> triggerEffectNames)
 	{
 		if (string.IsNullOrEmpty(triggerEffectNames.Item1) || string.IsNullOrEmpty(triggerEffectNames.Item2) || (triggerEffectNames.Item1.Contains("NoEffect") && triggerEffectNames.Item2.Contains("NoEffect")) || (triggerEffectNames.Item1.Contains("NoneEffect") && triggerEffectNames.Item2.Contains("NoneEffect")))
@@ -499,13 +499,13 @@ public class TriggerEffectManager : IDisposable
 		return valueTuple;
 	}
 
-	// Token: 0x0600A8DB RID: 43227 RVA: 0x003EDB16 File Offset: 0x003EBD16
+	// Token: 0x0600A914 RID: 43284 RVA: 0x003F028A File Offset: 0x003EE48A
 	public static bool SettingDefaultValue()
 	{
 		return Application.platform == RuntimePlatform.PS5 || Application.platform == RuntimePlatform.GameCoreXboxSeries || Application.platform == RuntimePlatform.WindowsEditor;
 	}
 
-	// Token: 0x0600A8DC RID: 43228 RVA: 0x003EDB34 File Offset: 0x003EBD34
+	// Token: 0x0600A915 RID: 43285 RVA: 0x003F02A8 File Offset: 0x003EE4A8
 	public void SetAudioRumbleSource(AudioSource _audioSource, float _strengthMultiplier, bool _locationBased)
 	{
 		AudioGamepadRumbleSource audioGamepadRumbleSource = null;
@@ -529,7 +529,7 @@ public class TriggerEffectManager : IDisposable
 		}
 	}
 
-	// Token: 0x0600A8DD RID: 43229 RVA: 0x003EDBA0 File Offset: 0x003EBDA0
+	// Token: 0x0600A916 RID: 43286 RVA: 0x003F0314 File Offset: 0x003EE514
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetDualSenseVibration(byte _smallMotor, byte _largeMotor)
 	{
@@ -537,7 +537,7 @@ public class TriggerEffectManager : IDisposable
 		TriggerEffectDualsensePC.SetDualSenseVibration(_smallMotor, _largeMotor);
 	}
 
-	// Token: 0x0600A8DE RID: 43230 RVA: 0x003EDBB0 File Offset: 0x003EBDB0
+	// Token: 0x0600A917 RID: 43287 RVA: 0x003F0324 File Offset: 0x003EE524
 	public static void UpdateControllerVibrationStrength()
 	{
 		switch (GamePrefs.GetInt(EnumGamePrefs.OptionsControllerVibrationStrength))
@@ -559,7 +559,7 @@ public class TriggerEffectManager : IDisposable
 		}
 	}
 
-	// Token: 0x0600A8DF RID: 43231 RVA: 0x003EDC0A File Offset: 0x003EBE0A
+	// Token: 0x0600A918 RID: 43288 RVA: 0x003F037E File Offset: 0x003EE57E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnLastInputStyleChanged(PlayerInputManager.InputStyle _style)
 	{
@@ -569,7 +569,7 @@ public class TriggerEffectManager : IDisposable
 		}
 	}
 
-	// Token: 0x0600A8E0 RID: 43232 RVA: 0x003EDC18 File Offset: 0x003EBE18
+	// Token: 0x0600A919 RID: 43289 RVA: 0x003F038C File Offset: 0x003EE58C
 	public static void UpdateDualSenseLightFromWeather(WeatherManager.BiomeWeather weather)
 	{
 		if (TriggerEffectManager.lightbarGradients == null || weather == null)
@@ -643,7 +643,7 @@ public class TriggerEffectManager : IDisposable
 		TriggerEffectManager.SetDualSenseLightbarColor(color);
 	}
 
-	// Token: 0x0600A8E1 RID: 43233 RVA: 0x003EDDC4 File Offset: 0x003EBFC4
+	// Token: 0x0600A91A RID: 43290 RVA: 0x003F0538 File Offset: 0x003EE738
 	public static void SetDualSenseLightbarColor(Color color)
 	{
 		for (int i = 1; i < 5; i++)
@@ -653,19 +653,19 @@ public class TriggerEffectManager : IDisposable
 		}
 	}
 
-	// Token: 0x0600A8E2 RID: 43234 RVA: 0x003EDE37 File Offset: 0x003EC037
+	// Token: 0x0600A91B RID: 43291 RVA: 0x003F05AB File Offset: 0x003EE7AB
 	public static void SetMainMenuLightbarColor()
 	{
 		TriggerEffectManager.SetDualSenseLightbarColor(TriggerEffectManager.lightbarGradients.mainMenuColor);
 	}
 
-	// Token: 0x04007D25 RID: 32037
+	// Token: 0x04007D49 RID: 32073
 	public static readonly Dictionary<string, TriggerEffectManager.TriggerEffectDS> ControllerTriggerEffectsDS = new Dictionary<string, TriggerEffectManager.TriggerEffectDS>();
 
-	// Token: 0x04007D26 RID: 32038
+	// Token: 0x04007D4A RID: 32074
 	public static readonly Dictionary<string, TriggerEffectManager.TriggerEffectXB> ControllerTriggerEffectsXb = new Dictionary<string, TriggerEffectManager.TriggerEffectXB>();
 
-	// Token: 0x04007D27 RID: 32039
+	// Token: 0x04007D4B RID: 32075
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static readonly TriggerEffectManager.TriggerEffectDS NoneEffectDs = new TriggerEffectManager.TriggerEffectDS
 	{
@@ -678,7 +678,7 @@ public class TriggerEffectManager : IDisposable
 		Strengths = Array.Empty<byte>()
 	};
 
-	// Token: 0x04007D28 RID: 32040
+	// Token: 0x04007D4C RID: 32076
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly TriggerEffectManager.TriggerEffectXB NoneEffectXb = new TriggerEffectManager.TriggerEffectXB
 	{
@@ -686,192 +686,192 @@ public class TriggerEffectManager : IDisposable
 		Strength = 0f
 	};
 
-	// Token: 0x04007D29 RID: 32041
+	// Token: 0x04007D4D RID: 32077
 	public static readonly TriggerEffectManager.ControllerTriggerEffect NoneEffect = new TriggerEffectManager.ControllerTriggerEffect
 	{
 		DualsenseEffect = TriggerEffectManager.NoneEffectDs,
 		XboxTriggerEffect = TriggerEffectManager.NoneEffectXb
 	};
 
-	// Token: 0x04007D2A RID: 32042
+	// Token: 0x04007D4E RID: 32078
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool[] _controllersConnected = new bool[4];
 
-	// Token: 0x04007D2B RID: 32043
+	// Token: 0x04007D4F RID: 32079
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float _currentControllerVibrationStrength;
 
-	// Token: 0x04007D2C RID: 32044
+	// Token: 0x04007D50 RID: 32080
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool _enabled;
 
-	// Token: 0x04007D2D RID: 32045
+	// Token: 0x04007D51 RID: 32081
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool _triggerSetLeft;
 
-	// Token: 0x04007D2E RID: 32046
+	// Token: 0x04007D52 RID: 32082
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool _triggerSetRight;
 
-	// Token: 0x04007D2F RID: 32047
+	// Token: 0x04007D53 RID: 32083
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool _stateChanged;
 
-	// Token: 0x04007D30 RID: 32048
+	// Token: 0x04007D54 RID: 32084
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TriggerEffectManager.ControllerTriggerEffect _currentEffectLeft;
 
-	// Token: 0x04007D31 RID: 32049
+	// Token: 0x04007D55 RID: 32085
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TriggerEffectManager.ControllerTriggerEffect _currentEffectRight;
 
-	// Token: 0x04007D32 RID: 32050
+	// Token: 0x04007D56 RID: 32086
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cAudioRumbleStrengthSubtle = 0.5f;
 
-	// Token: 0x04007D33 RID: 32051
+	// Token: 0x04007D57 RID: 32087
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cAudioRumbleStrengthStandard = 1f;
 
-	// Token: 0x04007D34 RID: 32052
+	// Token: 0x04007D58 RID: 32088
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cAudioRumbleStrengthStrong = 2f;
 
-	// Token: 0x04007D35 RID: 32053
+	// Token: 0x04007D59 RID: 32089
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cDualSenseRumbleStrengthMultiplier = 0.25f;
 
-	// Token: 0x04007D36 RID: 32054
+	// Token: 0x04007D5A RID: 32090
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float audioRumbleStrength = 1f;
 
-	// Token: 0x04007D37 RID: 32055
+	// Token: 0x04007D5B RID: 32091
 	public AudioGamepadRumbleSource[] vibrationAudioSources = new AudioGamepadRumbleSource[5];
 
-	// Token: 0x04007D38 RID: 32056
+	// Token: 0x04007D5C RID: 32092
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static LightbarGradients lightbarGradients;
 
-	// Token: 0x04007D39 RID: 32057
+	// Token: 0x04007D5D RID: 32093
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float leftAudioStrength;
 
-	// Token: 0x04007D3A RID: 32058
+	// Token: 0x04007D5E RID: 32094
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float rightAudioStrength;
 
-	// Token: 0x04007D3B RID: 32059
+	// Token: 0x04007D5F RID: 32095
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float targetLeftAudioStrength;
 
-	// Token: 0x04007D3C RID: 32060
+	// Token: 0x04007D60 RID: 32096
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float targetRightAudioStrength;
 
-	// Token: 0x04007D3D RID: 32061
+	// Token: 0x04007D61 RID: 32097
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool _inUI;
 
-	// Token: 0x02001510 RID: 5392
+	// Token: 0x02001515 RID: 5397
 	public enum GamepadTrigger
 	{
-		// Token: 0x04007D3F RID: 32063
+		// Token: 0x04007D63 RID: 32099
 		LeftTrigger,
-		// Token: 0x04007D40 RID: 32064
+		// Token: 0x04007D64 RID: 32100
 		RightTrigger
 	}
 
-	// Token: 0x02001511 RID: 5393
+	// Token: 0x02001516 RID: 5398
 	public enum EffectDualsense
 	{
-		// Token: 0x04007D42 RID: 32066
+		// Token: 0x04007D66 RID: 32102
 		Off,
-		// Token: 0x04007D43 RID: 32067
+		// Token: 0x04007D67 RID: 32103
 		WeaponSingle,
-		// Token: 0x04007D44 RID: 32068
+		// Token: 0x04007D68 RID: 32104
 		WeaponMultipoint,
-		// Token: 0x04007D45 RID: 32069
+		// Token: 0x04007D69 RID: 32105
 		FeedbackSingle,
-		// Token: 0x04007D46 RID: 32070
+		// Token: 0x04007D6A RID: 32106
 		VibrationSingle,
-		// Token: 0x04007D47 RID: 32071
+		// Token: 0x04007D6B RID: 32107
 		FeedbackSlope,
-		// Token: 0x04007D48 RID: 32072
+		// Token: 0x04007D6C RID: 32108
 		VibrationSlope,
-		// Token: 0x04007D49 RID: 32073
+		// Token: 0x04007D6D RID: 32109
 		FeedbackMultipoint,
-		// Token: 0x04007D4A RID: 32074
+		// Token: 0x04007D6E RID: 32110
 		VibrationMultipoint
 	}
 
-	// Token: 0x02001512 RID: 5394
+	// Token: 0x02001517 RID: 5399
 	public struct TriggerEffectDS
 	{
-		// Token: 0x04007D4B RID: 32075
+		// Token: 0x04007D6F RID: 32111
 		public TriggerEffectManager.EffectDualsense Effect;
 
-		// Token: 0x04007D4C RID: 32076
+		// Token: 0x04007D70 RID: 32112
 		public byte Position;
 
-		// Token: 0x04007D4D RID: 32077
+		// Token: 0x04007D71 RID: 32113
 		public byte EndPosition;
 
-		// Token: 0x04007D4E RID: 32078
+		// Token: 0x04007D72 RID: 32114
 		public byte Frequency;
 
-		// Token: 0x04007D4F RID: 32079
+		// Token: 0x04007D73 RID: 32115
 		public byte AmplitudeEndStrength;
 
-		// Token: 0x04007D50 RID: 32080
+		// Token: 0x04007D74 RID: 32116
 		public byte Strength;
 
-		// Token: 0x04007D51 RID: 32081
+		// Token: 0x04007D75 RID: 32117
 		public byte[] Strengths;
 	}
 
-	// Token: 0x02001513 RID: 5395
+	// Token: 0x02001518 RID: 5400
 	public enum EffectXbox
 	{
-		// Token: 0x04007D53 RID: 32083
+		// Token: 0x04007D77 RID: 32119
 		Off,
-		// Token: 0x04007D54 RID: 32084
+		// Token: 0x04007D78 RID: 32120
 		FeedbackSingle,
-		// Token: 0x04007D55 RID: 32085
+		// Token: 0x04007D79 RID: 32121
 		VibrationSingle,
-		// Token: 0x04007D56 RID: 32086
+		// Token: 0x04007D7A RID: 32122
 		FeedbackSlope,
-		// Token: 0x04007D57 RID: 32087
+		// Token: 0x04007D7B RID: 32123
 		VibrationSlope
 	}
 
-	// Token: 0x02001514 RID: 5396
+	// Token: 0x02001519 RID: 5401
 	public struct TriggerEffectXB
 	{
-		// Token: 0x04007D58 RID: 32088
+		// Token: 0x04007D7C RID: 32124
 		public TriggerEffectManager.EffectXbox Effect;
 
-		// Token: 0x04007D59 RID: 32089
+		// Token: 0x04007D7D RID: 32125
 		public float Strength;
 
-		// Token: 0x04007D5A RID: 32090
+		// Token: 0x04007D7E RID: 32126
 		[FormerlySerializedAs("endStrength")]
 		[FormerlySerializedAs("Amplitude")]
 		public float EndStrength;
 
-		// Token: 0x04007D5B RID: 32091
+		// Token: 0x04007D7F RID: 32127
 		public float StartPosition;
 
-		// Token: 0x04007D5C RID: 32092
+		// Token: 0x04007D80 RID: 32128
 		public float EndPosition;
 	}
 
-	// Token: 0x02001515 RID: 5397
+	// Token: 0x0200151A RID: 5402
 	public struct ControllerTriggerEffect
 	{
-		// Token: 0x04007D5D RID: 32093
+		// Token: 0x04007D81 RID: 32129
 		public TriggerEffectManager.TriggerEffectDS DualsenseEffect;
 
-		// Token: 0x04007D5E RID: 32094
+		// Token: 0x04007D82 RID: 32130
 		public TriggerEffectManager.TriggerEffectXB XboxTriggerEffect;
 	}
 }

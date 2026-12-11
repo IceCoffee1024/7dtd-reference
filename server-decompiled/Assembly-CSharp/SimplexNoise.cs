@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x02001544 RID: 5444
+// Token: 0x02001549 RID: 5449
 public class SimplexNoise
 {
-	// Token: 0x0600AAA6 RID: 43686 RVA: 0x003FB4DC File Offset: 0x003F96DC
+	// Token: 0x0600AADF RID: 43743 RVA: 0x003FDCBC File Offset: 0x003FBEBC
 	public static float noise(float x, float y, float z)
 	{
 		SimplexNoise.s = (x + y + z) * 0.33333334f;
@@ -20,7 +20,7 @@ public class SimplexNoise
 		return SimplexNoise.K(num) + SimplexNoise.K(3 - num - num2) + SimplexNoise.K(num2) + SimplexNoise.K(0);
 	}
 
-	// Token: 0x0600AAA7 RID: 43687 RVA: 0x003FB61B File Offset: 0x003F981B
+	// Token: 0x0600AAE0 RID: 43744 RVA: 0x003FDDFB File Offset: 0x003FBFFB
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int fastfloor(float n)
 	{
@@ -31,7 +31,7 @@ public class SimplexNoise
 		return (int)n;
 	}
 
-	// Token: 0x0600AAA8 RID: 43688 RVA: 0x003FB62C File Offset: 0x003F982C
+	// Token: 0x0600AAE1 RID: 43745 RVA: 0x003FDE0C File Offset: 0x003FC00C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float K(int a)
 	{
@@ -61,68 +61,68 @@ public class SimplexNoise
 		return 8f * num4 * num4 * (num11 + ((num10 == 0) ? (num12 + num13) : ((num9 == 0) ? num12 : num13)));
 	}
 
-	// Token: 0x0600AAA9 RID: 43689 RVA: 0x003FB7B0 File Offset: 0x003F99B0
+	// Token: 0x0600AAE2 RID: 43746 RVA: 0x003FDF90 File Offset: 0x003FC190
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int shuffle(int i, int j, int k)
 	{
 		return SimplexNoise.b(i, j, k, 0) + SimplexNoise.b(j, k, i, 1) + SimplexNoise.b(k, i, j, 2) + SimplexNoise.b(i, j, k, 3) + SimplexNoise.b(j, k, i, 4) + SimplexNoise.b(k, i, j, 5) + SimplexNoise.b(i, j, k, 6) + SimplexNoise.b(j, k, i, 7);
 	}
 
-	// Token: 0x0600AAAA RID: 43690 RVA: 0x003FB80C File Offset: 0x003F9A0C
+	// Token: 0x0600AAE3 RID: 43747 RVA: 0x003FDFEC File Offset: 0x003FC1EC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int b(int i, int j, int k, int B)
 	{
 		return SimplexNoise.T[(SimplexNoise.b(i, B) << 2) | (SimplexNoise.b(j, B) << 1) | SimplexNoise.b(k, B)];
 	}
 
-	// Token: 0x0600AAAB RID: 43691 RVA: 0x003FB82F File Offset: 0x003F9A2F
+	// Token: 0x0600AAE4 RID: 43748 RVA: 0x003FE00F File Offset: 0x003FC20F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int b(int N, int B)
 	{
 		return (N >> B) & 1;
 	}
 
-	// Token: 0x04007E65 RID: 32357
+	// Token: 0x04007E89 RID: 32393
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int i;
 
-	// Token: 0x04007E66 RID: 32358
+	// Token: 0x04007E8A RID: 32394
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int j;
 
-	// Token: 0x04007E67 RID: 32359
+	// Token: 0x04007E8B RID: 32395
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int k;
 
-	// Token: 0x04007E68 RID: 32360
+	// Token: 0x04007E8C RID: 32396
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int[] A = new int[3];
 
-	// Token: 0x04007E69 RID: 32361
+	// Token: 0x04007E8D RID: 32397
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float u;
 
-	// Token: 0x04007E6A RID: 32362
+	// Token: 0x04007E8E RID: 32398
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float v;
 
-	// Token: 0x04007E6B RID: 32363
+	// Token: 0x04007E8F RID: 32399
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float w;
 
-	// Token: 0x04007E6C RID: 32364
+	// Token: 0x04007E90 RID: 32400
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float s;
 
-	// Token: 0x04007E6D RID: 32365
+	// Token: 0x04007E91 RID: 32401
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float onethird = 0.33333334f;
 
-	// Token: 0x04007E6E RID: 32366
+	// Token: 0x04007E92 RID: 32402
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float onesixth = 0.16666667f;
 
-	// Token: 0x04007E6F RID: 32367
+	// Token: 0x04007E93 RID: 32403
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int[] T = new int[] { 21, 56, 50, 44, 13, 19, 7, 42 };
 }

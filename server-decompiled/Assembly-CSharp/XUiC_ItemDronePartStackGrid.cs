@@ -1,16 +1,16 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F48 RID: 3912
+// Token: 0x02000F4A RID: 3914
 [Preserve]
 public class XUiC_ItemDronePartStackGrid : XUiC_ItemPartStackGrid
 {
-	// Token: 0x17000E65 RID: 3685
-	// (get) Token: 0x06007A1A RID: 31258 RVA: 0x002E30C6 File Offset: 0x002E12C6
-	// (set) Token: 0x06007A1B RID: 31259 RVA: 0x002E30CE File Offset: 0x002E12CE
+	// Token: 0x17000E67 RID: 3687
+	// (get) Token: 0x06007A3F RID: 31295 RVA: 0x002E47BA File Offset: 0x002E29BA
+	// (set) Token: 0x06007A40 RID: 31296 RVA: 0x002E47C2 File Offset: 0x002E29C2
 	public EntityDrone CurrentVehicle { get; set; }
 
-	// Token: 0x06007A1C RID: 31260 RVA: 0x002E30D8 File Offset: 0x002E12D8
+	// Token: 0x06007A41 RID: 31297 RVA: 0x002E47CC File Offset: 0x002E29CC
 	public override void Init()
 	{
 		base.Init();

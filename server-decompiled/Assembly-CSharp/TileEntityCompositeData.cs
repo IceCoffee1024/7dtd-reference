@@ -4,7 +4,7 @@ using System.Collections.Generic;
 // Token: 0x0200018D RID: 397
 public class TileEntityCompositeData
 {
-	// Token: 0x06000C0A RID: 3082 RVA: 0x0004BE3F File Offset: 0x0004A03F
+	// Token: 0x06000C14 RID: 3092 RVA: 0x0004BEB7 File Offset: 0x0004A0B7
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void Init()
 	{
@@ -30,13 +30,13 @@ public class TileEntityCompositeData
 		}, false);
 	}
 
-	// Token: 0x06000C0B RID: 3083 RVA: 0x0004BE7E File Offset: 0x0004A07E
+	// Token: 0x06000C15 RID: 3093 RVA: 0x0004BEF6 File Offset: 0x0004A0F6
 	public static void Cleanup()
 	{
 		TileEntityCompositeData.FeaturesByBlock.Clear();
 	}
 
-	// Token: 0x06000C0C RID: 3084 RVA: 0x0004BE8C File Offset: 0x0004A08C
+	// Token: 0x06000C16 RID: 3094 RVA: 0x0004BF04 File Offset: 0x0004A104
 	public static TileEntityCompositeData ParseBlock(BlockCompositeTileEntity _block)
 	{
 		DynamicProperties dynamicProperties;
@@ -47,7 +47,7 @@ public class TileEntityCompositeData
 		return new TileEntityCompositeData(_block, dynamicProperties);
 	}
 
-	// Token: 0x06000C0D RID: 3085 RVA: 0x0004BED4 File Offset: 0x0004A0D4
+	// Token: 0x06000C17 RID: 3095 RVA: 0x0004BF4C File Offset: 0x0004A14C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TileEntityCompositeData(BlockCompositeTileEntity _block, DynamicProperties _compositeProps)
 	{
@@ -108,19 +108,19 @@ public class TileEntityCompositeData
 		TileEntityCompositeData.FeaturesByBlock[_block] = this;
 	}
 
-	// Token: 0x06000C0E RID: 3086 RVA: 0x0004C0F8 File Offset: 0x0004A2F8
+	// Token: 0x06000C18 RID: 3096 RVA: 0x0004C170 File Offset: 0x0004A370
 	public int GetFeatureIndex(ReadOnlyMemory<char> _featureName)
 	{
 		return this.featureIndexByName.GetValueOrDefault(_featureName, -1);
 	}
 
-	// Token: 0x06000C0F RID: 3087 RVA: 0x0004C107 File Offset: 0x0004A307
+	// Token: 0x06000C19 RID: 3097 RVA: 0x0004C17F File Offset: 0x0004A37F
 	public int GetFeatureIndex(int _featureNameHash)
 	{
 		return this.featureIndexByHash.GetValueOrDefault(_featureNameHash, -1);
 	}
 
-	// Token: 0x06000C10 RID: 3088 RVA: 0x0004C118 File Offset: 0x0004A318
+	// Token: 0x06000C1A RID: 3098 RVA: 0x0004C190 File Offset: 0x0004A390
 	public int GetFeatureIndex<T>() where T : class
 	{
 		Type typeFromHandle = typeof(T);
@@ -142,25 +142,25 @@ public class TileEntityCompositeData
 		return -1;
 	}
 
-	// Token: 0x06000C11 RID: 3089 RVA: 0x0004C190 File Offset: 0x0004A390
+	// Token: 0x06000C1B RID: 3099 RVA: 0x0004C208 File Offset: 0x0004A408
 	public bool HasFeature(ReadOnlyMemory<char> _featureName)
 	{
 		return this.GetFeatureIndex(_featureName) >= 0;
 	}
 
-	// Token: 0x06000C12 RID: 3090 RVA: 0x0004C19F File Offset: 0x0004A39F
+	// Token: 0x06000C1C RID: 3100 RVA: 0x0004C217 File Offset: 0x0004A417
 	public bool HasFeature(int _featureNameHash)
 	{
 		return this.GetFeatureIndex(_featureNameHash) >= 0;
 	}
 
-	// Token: 0x06000C13 RID: 3091 RVA: 0x0004C1AE File Offset: 0x0004A3AE
+	// Token: 0x06000C1D RID: 3101 RVA: 0x0004C226 File Offset: 0x0004A426
 	public bool HasFeature<T>() where T : class
 	{
 		return this.GetFeatureIndex<T>() >= 0;
 	}
 
-	// Token: 0x06000C14 RID: 3092 RVA: 0x0004C1BC File Offset: 0x0004A3BC
+	// Token: 0x06000C1E RID: 3102 RVA: 0x0004C234 File Offset: 0x0004A434
 	public bool TryGetFeatureData<T>(out TileEntityFeatureData featureData) where T : class, ITileEntityFeature
 	{
 		int featureIndex = this.GetFeatureIndex<T>();
@@ -173,7 +173,7 @@ public class TileEntityCompositeData
 		return false;
 	}
 
-	// Token: 0x06000C15 RID: 3093 RVA: 0x0004C1E8 File Offset: 0x0004A3E8
+	// Token: 0x06000C1F RID: 3103 RVA: 0x0004C260 File Offset: 0x0004A460
 	public void PrintConfig()
 	{
 		Log.Out("Composite block: " + this.Block.GetBlockName() + ":");
@@ -207,56 +207,56 @@ public class TileEntityCompositeData
 		}
 	}
 
-	// Token: 0x04000AD9 RID: 2777
+	// Token: 0x04000ADC RID: 2780
 	public static readonly Dictionary<BlockCompositeTileEntity, TileEntityCompositeData> FeaturesByBlock = new Dictionary<BlockCompositeTileEntity, TileEntityCompositeData>();
 
-	// Token: 0x04000ADA RID: 2778
+	// Token: 0x04000ADD RID: 2781
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Dictionary<string, Type> knownFeatures = new Dictionary<string, Type>();
 
-	// Token: 0x04000ADB RID: 2779
+	// Token: 0x04000ADE RID: 2782
 	public readonly BlockCompositeTileEntity Block;
 
-	// Token: 0x04000ADC RID: 2780
+	// Token: 0x04000ADF RID: 2783
 	public readonly DynamicProperties CompositeProps;
 
-	// Token: 0x04000ADD RID: 2781
+	// Token: 0x04000AE0 RID: 2784
 	public readonly List<TileEntityFeatureData> Features = new List<TileEntityFeatureData>();
 
-	// Token: 0x04000ADE RID: 2782
+	// Token: 0x04000AE1 RID: 2785
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<Type, int> featureIndexByType = new Dictionary<Type, int>();
 
-	// Token: 0x04000ADF RID: 2783
+	// Token: 0x04000AE2 RID: 2786
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<ReadOnlyMemory<char>, int> featureIndexByName = new Dictionary<ReadOnlyMemory<char>, int>(TileEntityCompositeData.MemStringEqualityComparer.Instance);
 
-	// Token: 0x04000AE0 RID: 2784
+	// Token: 0x04000AE3 RID: 2787
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<int, int> featureIndexByHash = new Dictionary<int, int>();
 
 	// Token: 0x0200018E RID: 398
 	public class MemStringEqualityComparer : IEqualityComparer<ReadOnlyMemory<char>>
 	{
-		// Token: 0x06000C17 RID: 3095 RVA: 0x0000640C File Offset: 0x0000460C
+		// Token: 0x06000C21 RID: 3105 RVA: 0x0000640C File Offset: 0x0000460C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public MemStringEqualityComparer()
 		{
 		}
 
-		// Token: 0x06000C18 RID: 3096 RVA: 0x0004C396 File Offset: 0x0004A596
+		// Token: 0x06000C22 RID: 3106 RVA: 0x0004C40E File Offset: 0x0004A60E
 		public int GetHashCode(ReadOnlyMemory<char> _obj)
 		{
 			return _obj.Span.GetStableHashCode();
 		}
 
-		// Token: 0x06000C19 RID: 3097 RVA: 0x0004C3A4 File Offset: 0x0004A5A4
+		// Token: 0x06000C23 RID: 3107 RVA: 0x0004C41C File Offset: 0x0004A61C
 		public bool Equals(ReadOnlyMemory<char> _x, ReadOnlyMemory<char> _y)
 		{
 			return _x.Span.Equals(_y.Span, StringComparison.Ordinal);
 		}
 
-		// Token: 0x04000AE1 RID: 2785
+		// Token: 0x04000AE4 RID: 2788
 		public static readonly TileEntityCompositeData.MemStringEqualityComparer Instance = new TileEntityCompositeData.MemStringEqualityComparer();
 	}
 }

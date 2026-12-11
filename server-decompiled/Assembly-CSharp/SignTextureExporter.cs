@@ -2,11 +2,11 @@
 using System.IO;
 using UnityEngine;
 
-// Token: 0x02000AD5 RID: 2773
+// Token: 0x02000AD7 RID: 2775
 public sealed class SignTextureExporter
 {
 	// Token: 0x17000915 RID: 2325
-	// (get) Token: 0x06005296 RID: 21142 RVA: 0x001FA57C File Offset: 0x001F877C
+	// (get) Token: 0x060052B9 RID: 21177 RVA: 0x001FB084 File Offset: 0x001F9284
 	public static SignTextureExporter Instance
 	{
 		get
@@ -15,13 +15,13 @@ public sealed class SignTextureExporter
 		}
 	}
 
-	// Token: 0x06005297 RID: 21143 RVA: 0x0000640C File Offset: 0x0000460C
+	// Token: 0x060052BA RID: 21178 RVA: 0x0000640C File Offset: 0x0000460C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SignTextureExporter()
 	{
 	}
 
-	// Token: 0x06005298 RID: 21144 RVA: 0x001FA584 File Offset: 0x001F8784
+	// Token: 0x060052BB RID: 21179 RVA: 0x001FB08C File Offset: 0x001F928C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Initialize()
 	{
@@ -49,7 +49,7 @@ public sealed class SignTextureExporter
 		this.initialized = true;
 	}
 
-	// Token: 0x06005299 RID: 21145 RVA: 0x001FA654 File Offset: 0x001F8854
+	// Token: 0x060052BC RID: 21180 RVA: 0x001FB15C File Offset: 0x001F935C
 	public void Cleanup()
 	{
 		this.initialized = false;
@@ -75,7 +75,7 @@ public sealed class SignTextureExporter
 		this.readback = null;
 	}
 
-	// Token: 0x0600529A RID: 21146 RVA: 0x001FA6E8 File Offset: 0x001F88E8
+	// Token: 0x060052BD RID: 21181 RVA: 0x001FB1F0 File Offset: 0x001F93F0
 	public string ExportSignToTexture(string signName, GlobalSignId signId)
 	{
 		if (!this.initialized)
@@ -109,43 +109,43 @@ public sealed class SignTextureExporter
 		return text3;
 	}
 
-	// Token: 0x04004036 RID: 16438
+	// Token: 0x0400404A RID: 16458
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly SignTextureExporter m_instance = new SignTextureExporter();
 
-	// Token: 0x04004037 RID: 16439
+	// Token: 0x0400404B RID: 16459
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int kResolutionMultiplier = 4;
 
-	// Token: 0x04004038 RID: 16440
+	// Token: 0x0400404C RID: 16460
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int kWidth = 4096;
 
-	// Token: 0x04004039 RID: 16441
+	// Token: 0x0400404D RID: 16461
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int kHeight = 4096;
 
-	// Token: 0x0400403A RID: 16442
+	// Token: 0x0400404E RID: 16462
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string kShaderName = "Game/SignTech/UI";
 
-	// Token: 0x0400403B RID: 16443
+	// Token: 0x0400404F RID: 16463
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Shader shader;
 
-	// Token: 0x0400403C RID: 16444
+	// Token: 0x04004050 RID: 16464
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Material material;
 
-	// Token: 0x0400403D RID: 16445
+	// Token: 0x04004051 RID: 16465
 	[PublicizedFrom(EAccessModifier.Private)]
 	public RenderTexture rt;
 
-	// Token: 0x0400403E RID: 16446
+	// Token: 0x04004052 RID: 16466
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Texture2D readback;
 
-	// Token: 0x0400403F RID: 16447
+	// Token: 0x04004053 RID: 16467
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool initialized;
 }

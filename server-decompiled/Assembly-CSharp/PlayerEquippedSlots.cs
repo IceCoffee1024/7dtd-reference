@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02000500 RID: 1280
+// Token: 0x020004FF RID: 1279
 public class PlayerEquippedSlots : MonoBehaviour
 {
-	// Token: 0x0600299F RID: 10655 RVA: 0x00106B52 File Offset: 0x00104D52
+	// Token: 0x060029B0 RID: 10672 RVA: 0x00106CD2 File Offset: 0x00104ED2
 	public void Init(Transform outfit)
 	{
 		this.outfitXF = outfit;
@@ -15,7 +15,7 @@ public class PlayerEquippedSlots : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060029A0 RID: 10656 RVA: 0x00106B70 File Offset: 0x00104D70
+	// Token: 0x060029B1 RID: 10673 RVA: 0x00106CF0 File Offset: 0x00104EF0
 	public void ListParts()
 	{
 		int count = this.parts.Count;
@@ -25,7 +25,7 @@ public class PlayerEquippedSlots : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060029A1 RID: 10657 RVA: 0x00106BAC File Offset: 0x00104DAC
+	// Token: 0x060029B2 RID: 10674 RVA: 0x00106D2C File Offset: 0x00104F2C
 	public void ListEquipment()
 	{
 		int count = this.equippedParts.Count;
@@ -35,7 +35,7 @@ public class PlayerEquippedSlots : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060029A2 RID: 10658 RVA: 0x00106BE8 File Offset: 0x00104DE8
+	// Token: 0x060029B3 RID: 10675 RVA: 0x00106D68 File Offset: 0x00104F68
 	public bool IsEquipped(string partName)
 	{
 		int count = this.equippedParts.Count;
@@ -49,7 +49,7 @@ public class PlayerEquippedSlots : MonoBehaviour
 		return false;
 	}
 
-	// Token: 0x060029A3 RID: 10659 RVA: 0x00106C2C File Offset: 0x00104E2C
+	// Token: 0x060029B4 RID: 10676 RVA: 0x00106DAC File Offset: 0x00104FAC
 	public bool Equip(string partName)
 	{
 		if (this.IsEquipped(partName))
@@ -74,7 +74,7 @@ public class PlayerEquippedSlots : MonoBehaviour
 		return false;
 	}
 
-	// Token: 0x060029A4 RID: 10660 RVA: 0x00106CB4 File Offset: 0x00104EB4
+	// Token: 0x060029B5 RID: 10677 RVA: 0x00106E34 File Offset: 0x00105034
 	public bool UnEquip(string partName)
 	{
 		int count = this.equippedParts.Count;
@@ -92,7 +92,7 @@ public class PlayerEquippedSlots : MonoBehaviour
 		return false;
 	}
 
-	// Token: 0x060029A5 RID: 10661 RVA: 0x00106D24 File Offset: 0x00104F24
+	// Token: 0x060029B6 RID: 10678 RVA: 0x00106EA4 File Offset: 0x001050A4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void _RunRules()
 	{
@@ -145,14 +145,14 @@ public class PlayerEquippedSlots : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060029A6 RID: 10662 RVA: 0x00106E8D File Offset: 0x0010508D
+	// Token: 0x060029B7 RID: 10679 RVA: 0x0010700D File Offset: 0x0010520D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Transform _GetNAOutfit()
 	{
 		return this.outfitXF;
 	}
 
-	// Token: 0x060029A7 RID: 10663 RVA: 0x00106E98 File Offset: 0x00105098
+	// Token: 0x060029B8 RID: 10680 RVA: 0x00107018 File Offset: 0x00105218
 	public void _EnableNASubmesh(string submeshName, bool enable)
 	{
 		Transform transform = this._GetNAOutfit();
@@ -175,7 +175,7 @@ public class PlayerEquippedSlots : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060029A8 RID: 10664 RVA: 0x00106F04 File Offset: 0x00105104
+	// Token: 0x060029B9 RID: 10681 RVA: 0x00107084 File Offset: 0x00105284
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void _DisableAllNASubmeshes()
 	{
@@ -195,30 +195,30 @@ public class PlayerEquippedSlots : MonoBehaviour
 		}
 	}
 
-	// Token: 0x04001FAF RID: 8111
+	// Token: 0x04001FB4 RID: 8116
 	public List<PlayerEquippedSlots.PartInfo> parts;
 
-	// Token: 0x04001FB0 RID: 8112
+	// Token: 0x04001FB5 RID: 8117
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public List<PlayerEquippedSlots.EquippedPart> equippedParts = new List<PlayerEquippedSlots.EquippedPart>();
 
-	// Token: 0x04001FB1 RID: 8113
+	// Token: 0x04001FB6 RID: 8118
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Transform outfitXF;
 
-	// Token: 0x02000501 RID: 1281
+	// Token: 0x02000500 RID: 1280
 	[Serializable]
 	public class PartInfo
 	{
-		// Token: 0x060029AA RID: 10666 RVA: 0x00106F6E File Offset: 0x0010516E
+		// Token: 0x060029BB RID: 10683 RVA: 0x001070EE File Offset: 0x001052EE
 		public bool IsInSlot(string slotReference)
 		{
 			return PlayerEquippedSlots.PartInfo.RefMatchesSlot(slotReference, this.slot);
 		}
 
-		// Token: 0x060029AB RID: 10667 RVA: 0x00106F7C File Offset: 0x0010517C
+		// Token: 0x060029BC RID: 10684 RVA: 0x001070FC File Offset: 0x001052FC
 		public static bool RefMatchesSlot(string slotReference, string slotName)
 		{
 			int num = slotReference.IndexOf("*");
@@ -229,30 +229,30 @@ public class PlayerEquippedSlots : MonoBehaviour
 			return string.Compare(slotReference, 0, slotName, 0, num) == 0;
 		}
 
-		// Token: 0x04001FB2 RID: 8114
+		// Token: 0x04001FB7 RID: 8119
 		public string name;
 
-		// Token: 0x04001FB3 RID: 8115
+		// Token: 0x04001FB8 RID: 8120
 		public string slot;
 
-		// Token: 0x04001FB4 RID: 8116
+		// Token: 0x04001FB9 RID: 8121
 		public string rule;
 	}
 
-	// Token: 0x02000502 RID: 1282
+	// Token: 0x02000501 RID: 1281
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class EquippedPart
 	{
-		// Token: 0x04001FB5 RID: 8117
+		// Token: 0x04001FBA RID: 8122
 		public string name;
 
-		// Token: 0x04001FB6 RID: 8118
+		// Token: 0x04001FBB RID: 8123
 		public PlayerEquippedSlots.PartInfo partInfo;
 
-		// Token: 0x04001FB7 RID: 8119
+		// Token: 0x04001FBC RID: 8124
 		public bool wasShowing;
 
-		// Token: 0x04001FB8 RID: 8120
+		// Token: 0x04001FBD RID: 8125
 		public bool isShowing;
 	}
 }

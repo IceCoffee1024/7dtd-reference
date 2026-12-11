@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02000A81 RID: 2689
+// Token: 0x02000A83 RID: 2691
 public class ImposterCanvas
 {
 	// Token: 0x170008DD RID: 2269
-	// (get) Token: 0x060050DD RID: 20701 RVA: 0x001F0A8D File Offset: 0x001EEC8D
-	// (set) Token: 0x060050DE RID: 20702 RVA: 0x001F0AAF File Offset: 0x001EECAF
+	// (get) Token: 0x06005100 RID: 20736 RVA: 0x001F1595 File Offset: 0x001EF795
+	// (set) Token: 0x06005101 RID: 20737 RVA: 0x001F15B7 File Offset: 0x001EF7B7
 	public SignCanvas.CanvasState State
 	{
 		get
@@ -28,7 +28,7 @@ public class ImposterCanvas
 		}
 	}
 
-	// Token: 0x060050DF RID: 20703 RVA: 0x001F0AD4 File Offset: 0x001EECD4
+	// Token: 0x06005102 RID: 20738 RVA: 0x001F15DC File Offset: 0x001EF7DC
 	public ImposterCanvas Clone()
 	{
 		ImposterCanvas imposterCanvas = new ImposterCanvas();
@@ -42,7 +42,7 @@ public class ImposterCanvas
 		return imposterCanvas;
 	}
 
-	// Token: 0x060050E0 RID: 20704 RVA: 0x001F0B3C File Offset: 0x001EED3C
+	// Token: 0x06005103 RID: 20739 RVA: 0x001F1644 File Offset: 0x001EF844
 	public void Write(PooledBinaryWriter _bw)
 	{
 		_bw.Write(2);
@@ -60,7 +60,7 @@ public class ImposterCanvas
 		this.State.Write(_bw);
 	}
 
-	// Token: 0x060050E1 RID: 20705 RVA: 0x001F0C10 File Offset: 0x001EEE10
+	// Token: 0x06005104 RID: 20740 RVA: 0x001F1718 File Offset: 0x001EF918
 	public static ImposterCanvas Read(PooledBinaryReader _br)
 	{
 		ImposterCanvas imposterCanvas = new ImposterCanvas();
@@ -83,29 +83,29 @@ public class ImposterCanvas
 		return imposterCanvas;
 	}
 
-	// Token: 0x04003E5E RID: 15966
+	// Token: 0x04003E72 RID: 15986
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const ushort Version = 2;
 
-	// Token: 0x04003E5F RID: 15967
+	// Token: 0x04003E73 RID: 15987
 	public Vector3 WorldPosition;
 
-	// Token: 0x04003E60 RID: 15968
+	// Token: 0x04003E74 RID: 15988
 	public Quaternion WorldRotation;
 
-	// Token: 0x04003E61 RID: 15969
+	// Token: 0x04003E75 RID: 15989
 	public Vector2 Size;
 
-	// Token: 0x04003E62 RID: 15970
+	// Token: 0x04003E76 RID: 15990
 	public float CanvasAspect;
 
-	// Token: 0x04003E63 RID: 15971
+	// Token: 0x04003E77 RID: 15991
 	public bool IsDecal;
 
-	// Token: 0x04003E64 RID: 15972
+	// Token: 0x04003E78 RID: 15992
 	public SignCanvas Canvas;
 
-	// Token: 0x04003E65 RID: 15973
+	// Token: 0x04003E79 RID: 15993
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SignCanvas.CanvasState pendingCanvasState = new SignCanvas.CanvasState();
 }

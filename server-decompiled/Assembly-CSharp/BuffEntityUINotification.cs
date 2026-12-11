@@ -1,18 +1,18 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020001D8 RID: 472
+// Token: 0x020001D7 RID: 471
 public class BuffEntityUINotification : EntityUINotification
 {
-	// Token: 0x06000E81 RID: 3713 RVA: 0x0005FC70 File Offset: 0x0005DE70
+	// Token: 0x06000E8B RID: 3723 RVA: 0x0005FC4C File Offset: 0x0005DE4C
 	public BuffEntityUINotification(EntityAlive _owner, BuffValue _buff)
 	{
 		this.owner = _owner;
 		this.buff = _buff;
 	}
 
-	// Token: 0x1700010E RID: 270
-	// (get) Token: 0x06000E82 RID: 3714 RVA: 0x0005FC86 File Offset: 0x0005DE86
+	// Token: 0x1700010D RID: 269
+	// (get) Token: 0x06000E8C RID: 3724 RVA: 0x0005FC62 File Offset: 0x0005DE62
 	public BuffValue Buff
 	{
 		get
@@ -21,8 +21,8 @@ public class BuffEntityUINotification : EntityUINotification
 		}
 	}
 
-	// Token: 0x1700010F RID: 271
-	// (get) Token: 0x06000E83 RID: 3715 RVA: 0x0005FC8E File Offset: 0x0005DE8E
+	// Token: 0x1700010E RID: 270
+	// (get) Token: 0x06000E8D RID: 3725 RVA: 0x0005FC6A File Offset: 0x0005DE6A
 	public string Icon
 	{
 		get
@@ -31,14 +31,14 @@ public class BuffEntityUINotification : EntityUINotification
 		}
 	}
 
-	// Token: 0x06000E84 RID: 3716 RVA: 0x0005FCA0 File Offset: 0x0005DEA0
+	// Token: 0x06000E8E RID: 3726 RVA: 0x0005FC7C File Offset: 0x0005DE7C
 	public Color GetColor()
 	{
 		return this.Buff.BuffClass.IconColor;
 	}
 
-	// Token: 0x17000110 RID: 272
-	// (get) Token: 0x06000E85 RID: 3717 RVA: 0x0005FCB4 File Offset: 0x0005DEB4
+	// Token: 0x1700010F RID: 271
+	// (get) Token: 0x06000E8F RID: 3727 RVA: 0x0005FC90 File Offset: 0x0005DE90
 	public float CurrentValue
 	{
 		get
@@ -51,8 +51,8 @@ public class BuffEntityUINotification : EntityUINotification
 		}
 	}
 
-	// Token: 0x17000111 RID: 273
-	// (get) Token: 0x06000E86 RID: 3718 RVA: 0x0005FD10 File Offset: 0x0005DF10
+	// Token: 0x17000110 RID: 272
+	// (get) Token: 0x06000E90 RID: 3728 RVA: 0x0005FCEC File Offset: 0x0005DEEC
 	public string Units
 	{
 		get
@@ -69,8 +69,8 @@ public class BuffEntityUINotification : EntityUINotification
 		}
 	}
 
-	// Token: 0x17000112 RID: 274
-	// (get) Token: 0x06000E87 RID: 3719 RVA: 0x0005FDB8 File Offset: 0x0005DFB8
+	// Token: 0x17000111 RID: 273
+	// (get) Token: 0x06000E91 RID: 3729 RVA: 0x0005FD94 File Offset: 0x0005DF94
 	public EnumEntityUINotificationDisplayMode DisplayMode
 	{
 		get
@@ -84,8 +84,8 @@ public class BuffEntityUINotification : EntityUINotification
 		}
 	}
 
-	// Token: 0x17000113 RID: 275
-	// (get) Token: 0x06000E88 RID: 3720 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x17000112 RID: 274
+	// (get) Token: 0x06000E92 RID: 3730 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public EnumEntityUINotificationSubject Subject
 	{
 		get
@@ -94,11 +94,11 @@ public class BuffEntityUINotification : EntityUINotification
 		}
 	}
 
-	// Token: 0x04000C5D RID: 3165
+	// Token: 0x04000C62 RID: 3170
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityAlive owner;
 
-	// Token: 0x04000C5E RID: 3166
+	// Token: 0x04000C63 RID: 3171
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BuffValue buff;
 }

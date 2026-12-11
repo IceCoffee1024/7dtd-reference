@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019EE RID: 6638
+	// Token: 0x02001A00 RID: 6656
 	[Preserve]
 	public class ActionModifyProgression : ActionBaseClientAction
 	{
-		// Token: 0x0600CB19 RID: 51993 RVA: 0x004A32F4 File Offset: 0x004A14F4
+		// Token: 0x0600CB89 RID: 52105 RVA: 0x004A6604 File Offset: 0x004A4804
 		public override void OnClientPerform(Entity target)
 		{
 			EntityPlayerLocal entityPlayerLocal = target as EntityPlayerLocal;
@@ -34,7 +34,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CB1A RID: 51994 RVA: 0x004A3390 File Offset: 0x004A1590
+		// Token: 0x0600CB8A RID: 52106 RVA: 0x004A66A0 File Offset: 0x004A48A0
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -58,7 +58,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseEnum<ActionModifyProgression.ModifyTypes>(ActionModifyProgression.PropModifyType, ref this.ModifyType);
 		}
 
-		// Token: 0x0600CB1B RID: 51995 RVA: 0x004A344C File Offset: 0x004A164C
+		// Token: 0x0600CB8B RID: 52107 RVA: 0x004A675C File Offset: 0x004A495C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -71,34 +71,34 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x040099AB RID: 39339
+		// Token: 0x04009A16 RID: 39446
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public ActionModifyProgression.ModifyTypes ModifyType;
 
-		// Token: 0x040099AC RID: 39340
+		// Token: 0x04009A17 RID: 39447
 		public string[] ProgressionNames;
 
-		// Token: 0x040099AD RID: 39341
+		// Token: 0x04009A18 RID: 39448
 		public string[] Values;
 
-		// Token: 0x040099AE RID: 39342
+		// Token: 0x04009A19 RID: 39449
 		public static string PropModifyType = "modify_type";
 
-		// Token: 0x040099AF RID: 39343
+		// Token: 0x04009A1A RID: 39450
 		public static string PropProgressionNames = "progression_names";
 
-		// Token: 0x040099B0 RID: 39344
+		// Token: 0x04009A1B RID: 39451
 		public static string PropValues = "values";
 
-		// Token: 0x020019EF RID: 6639
+		// Token: 0x02001A01 RID: 6657
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public enum ModifyTypes
 		{
-			// Token: 0x040099B2 RID: 39346
+			// Token: 0x04009A1D RID: 39453
 			Set,
-			// Token: 0x040099B3 RID: 39347
+			// Token: 0x04009A1E RID: 39454
 			Add,
-			// Token: 0x040099B4 RID: 39348
+			// Token: 0x04009A1F RID: 39455
 			Remove
 		}
 	}

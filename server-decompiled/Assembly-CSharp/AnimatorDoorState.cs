@@ -6,7 +6,7 @@ using UnityEngine;
 // Token: 0x0200009B RID: 155
 public class AnimatorDoorState : StateMachineBehaviour
 {
-	// Token: 0x06000301 RID: 769 RVA: 0x00016F24 File Offset: 0x00015124
+	// Token: 0x06000300 RID: 768 RVA: 0x00016D6C File Offset: 0x00014F6C
 	public override void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
 	{
 		if (this.matchDoorState(animator, stateInfo))
@@ -30,7 +30,7 @@ public class AnimatorDoorState : StateMachineBehaviour
 		}
 	}
 
-	// Token: 0x06000302 RID: 770 RVA: 0x00016FBE File Offset: 0x000151BE
+	// Token: 0x06000301 RID: 769 RVA: 0x00016E06 File Offset: 0x00015006
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool matchDoorState(Animator animator, AnimatorStateInfo stateInfo)
 	{
@@ -39,7 +39,7 @@ public class AnimatorDoorState : StateMachineBehaviour
 		return @bool == this.isOpenAnim;
 	}
 
-	// Token: 0x06000303 RID: 771 RVA: 0x00016FE8 File Offset: 0x000151E8
+	// Token: 0x06000302 RID: 770 RVA: 0x00016E30 File Offset: 0x00015030
 	public override void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
 	{
 		if (this.matchDoorState(animator, stateInfo))
@@ -96,7 +96,7 @@ public class AnimatorDoorState : StateMachineBehaviour
 		}
 	}
 
-	// Token: 0x06000304 RID: 772 RVA: 0x000170B8 File Offset: 0x000152B8
+	// Token: 0x06000303 RID: 771 RVA: 0x00016F00 File Offset: 0x00015100
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void EnableColliders(bool _on)
 	{
@@ -133,7 +133,7 @@ public class AnimatorDoorState : StateMachineBehaviour
 		}
 	}
 
-	// Token: 0x06000305 RID: 773 RVA: 0x0001713C File Offset: 0x0001533C
+	// Token: 0x06000304 RID: 772 RVA: 0x00016F84 File Offset: 0x00015184
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual bool CheckForObstacles()
 	{
@@ -169,7 +169,7 @@ public class AnimatorDoorState : StateMachineBehaviour
 		return false;
 	}
 
-	// Token: 0x06000306 RID: 774 RVA: 0x00017238 File Offset: 0x00015438
+	// Token: 0x06000305 RID: 773 RVA: 0x00017080 File Offset: 0x00015280
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void PushPlayers(float _normalizedTime)
 	{
@@ -218,7 +218,7 @@ public class AnimatorDoorState : StateMachineBehaviour
 		}
 	}
 
-	// Token: 0x06000307 RID: 775 RVA: 0x00017396 File Offset: 0x00015596
+	// Token: 0x06000306 RID: 774 RVA: 0x000171DE File Offset: 0x000153DE
 	[Conditional("DEBUG_DOOR")]
 	public void LogDoor(string _format = "", params object[] _args)
 	{

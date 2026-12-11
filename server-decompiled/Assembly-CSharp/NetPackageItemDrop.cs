@@ -2,12 +2,12 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200080E RID: 2062
+// Token: 0x0200080F RID: 2063
 [Preserve]
 public class NetPackageItemDrop : NetPackage
 {
-	// Token: 0x17000671 RID: 1649
-	// (get) Token: 0x06003C7F RID: 15487 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000670 RID: 1648
+	// (get) Token: 0x06003C9E RID: 15518 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -16,7 +16,7 @@ public class NetPackageItemDrop : NetPackage
 		}
 	}
 
-	// Token: 0x06003C80 RID: 15488 RVA: 0x00183A44 File Offset: 0x00181C44
+	// Token: 0x06003C9F RID: 15519 RVA: 0x001842F0 File Offset: 0x001824F0
 	public NetPackageItemDrop Setup(ItemStack _itemStack, Vector3 _dropPos, Vector3 _initialMotion, Vector3 _randomPosAdd, float _lifetime, int _entityId, bool _bDropPosIsRelativeToHead, int _clientInstanceId)
 	{
 		this.itemStack = _itemStack.Clone();
@@ -30,7 +30,7 @@ public class NetPackageItemDrop : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003C81 RID: 15489 RVA: 0x00183A94 File Offset: 0x00181C94
+	// Token: 0x06003CA0 RID: 15520 RVA: 0x00184340 File Offset: 0x00182540
 	public override void read(PooledBinaryReader _br)
 	{
 		this.itemStack = new ItemStack();
@@ -44,7 +44,7 @@ public class NetPackageItemDrop : NetPackage
 		this.bDropPosIsRelativeToHead = _br.ReadBoolean();
 	}
 
-	// Token: 0x06003C82 RID: 15490 RVA: 0x00183B10 File Offset: 0x00181D10
+	// Token: 0x06003CA1 RID: 15521 RVA: 0x001843BC File Offset: 0x001825BC
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -58,7 +58,7 @@ public class NetPackageItemDrop : NetPackage
 		_bw.Write(this.bDropPosIsRelativeToHead);
 	}
 
-	// Token: 0x06003C83 RID: 15491 RVA: 0x00183B88 File Offset: 0x00181D88
+	// Token: 0x06003CA2 RID: 15522 RVA: 0x00184434 File Offset: 0x00182634
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -68,35 +68,35 @@ public class NetPackageItemDrop : NetPackage
 		_world.GetGameManager().ItemDropServer(this.itemStack, this.dropPos, this.randomPosAdd, this.initialMotion, this.entityId, this.lifetime, this.bDropPosIsRelativeToHead, this.clientInstanceId);
 	}
 
-	// Token: 0x04003134 RID: 12596
+	// Token: 0x04003146 RID: 12614
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemStack itemStack;
 
-	// Token: 0x04003135 RID: 12597
+	// Token: 0x04003147 RID: 12615
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 dropPos;
 
-	// Token: 0x04003136 RID: 12598
+	// Token: 0x04003148 RID: 12616
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 initialMotion;
 
-	// Token: 0x04003137 RID: 12599
+	// Token: 0x04003149 RID: 12617
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 randomPosAdd;
 
-	// Token: 0x04003138 RID: 12600
+	// Token: 0x0400314A RID: 12618
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float lifetime;
 
-	// Token: 0x04003139 RID: 12601
+	// Token: 0x0400314B RID: 12619
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int entityId;
 
-	// Token: 0x0400313A RID: 12602
+	// Token: 0x0400314C RID: 12620
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int clientInstanceId;
 
-	// Token: 0x0400313B RID: 12603
+	// Token: 0x0400314D RID: 12621
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bDropPosIsRelativeToHead;
 }

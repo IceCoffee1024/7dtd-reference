@@ -7,17 +7,17 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Scripting;
 
-// Token: 0x02000517 RID: 1303
+// Token: 0x02000516 RID: 1302
 [Preserve]
 public abstract class EModelBase : MonoBehaviour
 {
-	// Token: 0x17000492 RID: 1170
-	// (get) Token: 0x06002A77 RID: 10871 RVA: 0x0010CB52 File Offset: 0x0010AD52
-	// (set) Token: 0x06002A78 RID: 10872 RVA: 0x0010CB5A File Offset: 0x0010AD5A
+	// Token: 0x17000491 RID: 1169
+	// (get) Token: 0x06002A88 RID: 10888 RVA: 0x0010CCD2 File Offset: 0x0010AED2
+	// (set) Token: 0x06002A89 RID: 10889 RVA: 0x0010CCDA File Offset: 0x0010AEDA
 	public bool IsFPV { get; set; }
 
-	// Token: 0x17000493 RID: 1171
-	// (get) Token: 0x06002A79 RID: 10873 RVA: 0x0010CB63 File Offset: 0x0010AD63
+	// Token: 0x17000492 RID: 1170
+	// (get) Token: 0x06002A8A RID: 10890 RVA: 0x0010CCE3 File Offset: 0x0010AEE3
 	public virtual Transform NeckTransform
 	{
 		get
@@ -26,7 +26,7 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002A7A RID: 10874 RVA: 0x0010CB6C File Offset: 0x0010AD6C
+	// Token: 0x06002A8B RID: 10891 RVA: 0x0010CCEC File Offset: 0x0010AEEC
 	public virtual void Init(World _world, Entity _entity, EModelInstanceAssets _eModelAssets)
 	{
 		EntityClass entityClass = EntityClass.list[_entity.entityClass];
@@ -62,7 +62,7 @@ public abstract class EModelBase : MonoBehaviour
 		this.InitCommon();
 	}
 
-	// Token: 0x06002A7B RID: 10875 RVA: 0x0010CC84 File Offset: 0x0010AE84
+	// Token: 0x06002A8C RID: 10892 RVA: 0x0010CE04 File Offset: 0x0010B004
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitCommon()
 	{
@@ -80,7 +80,7 @@ public abstract class EModelBase : MonoBehaviour
 		this.JiggleInit();
 	}
 
-	// Token: 0x06002A7C RID: 10876 RVA: 0x0010CCEC File Offset: 0x0010AEEC
+	// Token: 0x06002A8D RID: 10893 RVA: 0x0010CE6C File Offset: 0x0010B06C
 	public void InitRigidBodies()
 	{
 		if (!this.bipedRootTransform)
@@ -275,12 +275,12 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002A7D RID: 10877 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06002A8E RID: 10894 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void PostInit()
 	{
 	}
 
-	// Token: 0x06002A7E RID: 10878 RVA: 0x0010D044 File Offset: 0x0010B244
+	// Token: 0x06002A8F RID: 10895 RVA: 0x0010D1C4 File Offset: 0x0010B3C4
 	public static Transform FindModel(Transform _t)
 	{
 		Transform transform = _t.Find("Graphics/Model");
@@ -291,25 +291,25 @@ public abstract class EModelBase : MonoBehaviour
 		return _t;
 	}
 
-	// Token: 0x06002A7F RID: 10879 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06002A90 RID: 10896 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void OnUnload()
 	{
 	}
 
-	// Token: 0x06002A80 RID: 10880 RVA: 0x0010D068 File Offset: 0x0010B268
+	// Token: 0x06002A91 RID: 10897 RVA: 0x0010D1E8 File Offset: 0x0010B3E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDestroy()
 	{
 		this.assets.Release();
 	}
 
-	// Token: 0x06002A81 RID: 10881 RVA: 0x0010D075 File Offset: 0x0010B275
+	// Token: 0x06002A92 RID: 10898 RVA: 0x0010D1F5 File Offset: 0x0010B3F5
 	public void OriginChanged(Vector3 _deltaPos)
 	{
 		this.ragdollPosePelvisPos += _deltaPos;
 	}
 
-	// Token: 0x06002A82 RID: 10882 RVA: 0x0010D08C File Offset: 0x0010B28C
+	// Token: 0x06002A93 RID: 10899 RVA: 0x0010D20C File Offset: 0x0010B40C
 	public virtual Vector3 GetHeadPosition()
 	{
 		if (this.headTransform == null)
@@ -319,7 +319,7 @@ public abstract class EModelBase : MonoBehaviour
 		return this.headTransform.position + Origin.position;
 	}
 
-	// Token: 0x06002A83 RID: 10883 RVA: 0x0010D0E2 File Offset: 0x0010B2E2
+	// Token: 0x06002A94 RID: 10900 RVA: 0x0010D262 File Offset: 0x0010B462
 	public virtual Vector3 GetNavObjectPosition()
 	{
 		if (this.NavObjectTransform == null)
@@ -329,7 +329,7 @@ public abstract class EModelBase : MonoBehaviour
 		return this.NavObjectTransform.position + Origin.position;
 	}
 
-	// Token: 0x06002A84 RID: 10884 RVA: 0x0010D110 File Offset: 0x0010B310
+	// Token: 0x06002A95 RID: 10901 RVA: 0x0010D290 File Offset: 0x0010B490
 	public virtual Vector3 GetHipPosition()
 	{
 		if (this.bipedPelvisTransform == null)
@@ -339,7 +339,7 @@ public abstract class EModelBase : MonoBehaviour
 		return this.bipedPelvisTransform.position + Origin.position;
 	}
 
-	// Token: 0x06002A85 RID: 10885 RVA: 0x0010D16C File Offset: 0x0010B36C
+	// Token: 0x06002A96 RID: 10902 RVA: 0x0010D2EC File Offset: 0x0010B4EC
 	public virtual Quaternion GetFlatHipRotation()
 	{
 		Vector3 vector;
@@ -355,7 +355,7 @@ public abstract class EModelBase : MonoBehaviour
 		return Quaternion.Euler(vector);
 	}
 
-	// Token: 0x06002A86 RID: 10886 RVA: 0x0010D1C0 File Offset: 0x0010B3C0
+	// Token: 0x06002A97 RID: 10903 RVA: 0x0010D340 File Offset: 0x0010B540
 	public virtual Vector3 GetChestPosition()
 	{
 		if (this.bipedPelvisTransform == null || this.headTransform == null)
@@ -365,7 +365,7 @@ public abstract class EModelBase : MonoBehaviour
 		return Vector3.Lerp(this.bipedPelvisTransform.position, this.headTransform.position, 0.6f) + Origin.position;
 	}
 
-	// Token: 0x06002A87 RID: 10887 RVA: 0x0010D22C File Offset: 0x0010B42C
+	// Token: 0x06002A98 RID: 10904 RVA: 0x0010D3AC File Offset: 0x0010B5AC
 	public virtual Vector3 GetBellyPosition()
 	{
 		if (this.bipedPelvisTransform == null || this.headTransform == null)
@@ -375,7 +375,7 @@ public abstract class EModelBase : MonoBehaviour
 		return Vector3.Lerp(this.bipedPelvisTransform.position, this.headTransform.position, 0.2f) + Origin.position;
 	}
 
-	// Token: 0x06002A88 RID: 10888 RVA: 0x0010D298 File Offset: 0x0010B498
+	// Token: 0x06002A99 RID: 10905 RVA: 0x0010D418 File Offset: 0x0010B618
 	public IKController AddIKController()
 	{
 		IKController ikcontroller = null;
@@ -395,7 +395,7 @@ public abstract class EModelBase : MonoBehaviour
 		return ikcontroller;
 	}
 
-	// Token: 0x06002A89 RID: 10889 RVA: 0x0010D2E4 File Offset: 0x0010B4E4
+	// Token: 0x06002A9A RID: 10906 RVA: 0x0010D464 File Offset: 0x0010B664
 	public void RemoveIKController()
 	{
 		Transform transform = this.GetModelTransform();
@@ -410,7 +410,7 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002A8A RID: 10890 RVA: 0x0010D31C File Offset: 0x0010B51C
+	// Token: 0x06002A9B RID: 10907 RVA: 0x0010D49C File Offset: 0x0010B69C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CrouchUpdate(EntityAlive _ea)
 	{
@@ -422,7 +422,7 @@ public abstract class EModelBase : MonoBehaviour
 		parent.localRotation *= quaternion;
 	}
 
-	// Token: 0x06002A8B RID: 10891 RVA: 0x0010D378 File Offset: 0x0010B578
+	// Token: 0x06002A9C RID: 10908 RVA: 0x0010D4F8 File Offset: 0x0010B6F8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void LookAtInit()
 	{
@@ -431,13 +431,13 @@ public abstract class EModelBase : MonoBehaviour
 		this.lookAtEnabled = this.lookAtMaxAngle > 0f;
 	}
 
-	// Token: 0x06002A8C RID: 10892 RVA: 0x0010D3BA File Offset: 0x0010B5BA
+	// Token: 0x06002A9D RID: 10909 RVA: 0x0010D53A File Offset: 0x0010B73A
 	public void ClearLookAt()
 	{
 		this.lookAtBlendPerTarget = 0f;
 	}
 
-	// Token: 0x06002A8D RID: 10893 RVA: 0x0010D3C7 File Offset: 0x0010B5C7
+	// Token: 0x06002A9E RID: 10910 RVA: 0x0010D547 File Offset: 0x0010B747
 	public void SetLookAt(Vector3 _pos)
 	{
 		this.lookAtPos = _pos;
@@ -445,7 +445,7 @@ public abstract class EModelBase : MonoBehaviour
 		this.lookAtIsPos = true;
 	}
 
-	// Token: 0x06002A8E RID: 10894 RVA: 0x0010D3E3 File Offset: 0x0010B5E3
+	// Token: 0x06002A9F RID: 10911 RVA: 0x0010D563 File Offset: 0x0010B763
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ResetLookAt()
 	{
@@ -453,7 +453,7 @@ public abstract class EModelBase : MonoBehaviour
 		this.lookAtBlendPerTarget = 0f;
 	}
 
-	// Token: 0x06002A8F RID: 10895 RVA: 0x0010D3FC File Offset: 0x0010B5FC
+	// Token: 0x06002AA0 RID: 10912 RVA: 0x0010D57C File Offset: 0x0010B77C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LookAtUpdate(EntityAlive e)
 	{
@@ -514,13 +514,13 @@ public abstract class EModelBase : MonoBehaviour
 		transform.rotation = Quaternion.Slerp(rotation2, this.lookAtRot, num);
 	}
 
-	// Token: 0x06002A90 RID: 10896 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06002AA1 RID: 10913 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void FixedUpdate()
 	{
 	}
 
-	// Token: 0x06002A91 RID: 10897 RVA: 0x0010D64A File Offset: 0x0010B84A
+	// Token: 0x06002AA2 RID: 10914 RVA: 0x0010D7CA File Offset: 0x0010B9CA
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Update()
 	{
@@ -531,7 +531,7 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002A92 RID: 10898 RVA: 0x0010D66C File Offset: 0x0010B86C
+	// Token: 0x06002AA3 RID: 10915 RVA: 0x0010D7EC File Offset: 0x0010B9EC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void LateUpdate()
 	{
@@ -553,7 +553,7 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002A93 RID: 10899 RVA: 0x0010D6BD File Offset: 0x0010B8BD
+	// Token: 0x06002AA4 RID: 10916 RVA: 0x0010D83D File Offset: 0x0010BA3D
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public Transform GetModelTransform()
 	{
@@ -564,13 +564,13 @@ public abstract class EModelBase : MonoBehaviour
 		return this.modelTransform;
 	}
 
-	// Token: 0x06002A94 RID: 10900 RVA: 0x0010D6D9 File Offset: 0x0010B8D9
+	// Token: 0x06002AA5 RID: 10917 RVA: 0x0010D859 File Offset: 0x0010BA59
 	public Transform GetModelTransformParent()
 	{
 		return this.modelTransformParent;
 	}
 
-	// Token: 0x06002A95 RID: 10901 RVA: 0x0010D6E4 File Offset: 0x0010B8E4
+	// Token: 0x06002AA6 RID: 10918 RVA: 0x0010D864 File Offset: 0x0010BA64
 	public virtual Transform GetHitTransform(DamageSource _damageSource)
 	{
 		string hitTransformName = _damageSource.getHitTransformName();
@@ -581,7 +581,7 @@ public abstract class EModelBase : MonoBehaviour
 		return null;
 	}
 
-	// Token: 0x06002A96 RID: 10902 RVA: 0x0010D718 File Offset: 0x0010B918
+	// Token: 0x06002AA7 RID: 10919 RVA: 0x0010D898 File Offset: 0x0010BA98
 	public virtual Transform GetHitTransform(BodyPrimaryHit _primary)
 	{
 		if (this.physicsBody != null)
@@ -627,7 +627,7 @@ public abstract class EModelBase : MonoBehaviour
 		return null;
 	}
 
-	// Token: 0x06002A97 RID: 10903 RVA: 0x0010D7C2 File Offset: 0x0010B9C2
+	// Token: 0x06002AA8 RID: 10920 RVA: 0x0010D942 File Offset: 0x0010BB42
 	public virtual Transform GetHeadTransform()
 	{
 		if (!this.headTransform)
@@ -637,19 +637,19 @@ public abstract class EModelBase : MonoBehaviour
 		return this.headTransform;
 	}
 
-	// Token: 0x06002A98 RID: 10904 RVA: 0x0010D7DE File Offset: 0x0010B9DE
+	// Token: 0x06002AA9 RID: 10921 RVA: 0x0010D95E File Offset: 0x0010BB5E
 	public virtual Transform GetPelvisTransform()
 	{
 		return this.bipedPelvisTransform;
 	}
 
-	// Token: 0x06002A99 RID: 10905 RVA: 0x0010D7E6 File Offset: 0x0010B9E6
+	// Token: 0x06002AAA RID: 10922 RVA: 0x0010D966 File Offset: 0x0010BB66
 	public virtual Transform GetThirdPersonCameraTransform()
 	{
 		return base.transform;
 	}
 
-	// Token: 0x06002A9A RID: 10906 RVA: 0x0010D7F0 File Offset: 0x0010B9F0
+	// Token: 0x06002AAB RID: 10923 RVA: 0x0010D970 File Offset: 0x0010BB70
 	public virtual void OnDeath(DamageResponse _dmResponse, ChunkCluster _cc)
 	{
 		EntityAlive entityAlive = this.entity as EntityAlive;
@@ -688,20 +688,20 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002A9B RID: 10907 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06002AAC RID: 10924 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void restoreTPose(PhysicsBodyInstance physicsBody)
 	{
 	}
 
-	// Token: 0x06002A9C RID: 10908 RVA: 0x0010D90E File Offset: 0x0010BB0E
+	// Token: 0x06002AAD RID: 10925 RVA: 0x0010DA8E File Offset: 0x0010BC8E
 	public virtual bool HasRagdoll()
 	{
 		return this.bHasRagdoll && this.physicsBody != null;
 	}
 
-	// Token: 0x17000494 RID: 1172
-	// (get) Token: 0x06002A9D RID: 10909 RVA: 0x0010D923 File Offset: 0x0010BB23
+	// Token: 0x17000493 RID: 1171
+	// (get) Token: 0x06002AAE RID: 10926 RVA: 0x0010DAA3 File Offset: 0x0010BCA3
 	public bool IsRagdollActive
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -711,8 +711,8 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17000495 RID: 1173
-	// (get) Token: 0x06002A9E RID: 10910 RVA: 0x0010D92E File Offset: 0x0010BB2E
+	// Token: 0x17000494 RID: 1172
+	// (get) Token: 0x06002AAF RID: 10927 RVA: 0x0010DAAE File Offset: 0x0010BCAE
 	public bool IsRagdollMovement
 	{
 		get
@@ -721,8 +721,8 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17000496 RID: 1174
-	// (get) Token: 0x06002A9F RID: 10911 RVA: 0x0010D946 File Offset: 0x0010BB46
+	// Token: 0x17000495 RID: 1173
+	// (get) Token: 0x06002AB0 RID: 10928 RVA: 0x0010DAC6 File Offset: 0x0010BCC6
 	public bool IsRagdollOn
 	{
 		get
@@ -731,8 +731,8 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17000497 RID: 1175
-	// (get) Token: 0x06002AA0 RID: 10912 RVA: 0x0010D95C File Offset: 0x0010BB5C
+	// Token: 0x17000496 RID: 1174
+	// (get) Token: 0x06002AB1 RID: 10929 RVA: 0x0010DADC File Offset: 0x0010BCDC
 	public bool IsRagdollDead
 	{
 		get
@@ -741,7 +741,7 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002AA1 RID: 10913 RVA: 0x0010D968 File Offset: 0x0010BB68
+	// Token: 0x06002AB2 RID: 10930 RVA: 0x0010DAE8 File Offset: 0x0010BCE8
 	public void DoRagdoll(EModelBase.RagdollMode _mode, float stunTime, EnumBodyPartHit bodyPart, Vector3 forceVec, Vector3 forceWorldPos, bool isRemote)
 	{
 		if (this.entity.IsFlyMode.Value || this.entity.AttachedToEntity)
@@ -813,7 +813,7 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002AA2 RID: 10914 RVA: 0x0010DB58 File Offset: 0x0010BD58
+	// Token: 0x06002AB3 RID: 10931 RVA: 0x0010DCD8 File Offset: 0x0010BED8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ClampForceForMass(ref Vector3 _force)
 	{
@@ -825,7 +825,7 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002AA3 RID: 10915 RVA: 0x0010DBB4 File Offset: 0x0010BDB4
+	// Token: 0x06002AB4 RID: 10932 RVA: 0x0010DD34 File Offset: 0x0010BF34
 	public void DoRagdoll(in DamageResponse dr, EModelBase.RagdollMode _mode = EModelBase.RagdollMode.Default, float stunTime = 999999f)
 	{
 		EntityAlive entityAlive = this.entity as EntityAlive;
@@ -880,7 +880,7 @@ public abstract class EModelBase : MonoBehaviour
 		this.DoRagdoll(_mode, stunTime, dr.HitBodyPart, Vector3.zero, Vector3.zero, false);
 	}
 
-	// Token: 0x06002AA4 RID: 10916 RVA: 0x0010DD29 File Offset: 0x0010BF29
+	// Token: 0x06002AB5 RID: 10933 RVA: 0x0010DEA9 File Offset: 0x0010C0A9
 	public void SetRagdollState(int newState)
 	{
 		if (this.ragdollState == EModelBase.ERagdollState.On && newState == 2)
@@ -889,7 +889,7 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002AA5 RID: 10917 RVA: 0x0010DD43 File Offset: 0x0010BF43
+	// Token: 0x06002AB6 RID: 10934 RVA: 0x0010DEC3 File Offset: 0x0010C0C3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SpawnWithRagdoll()
 	{
@@ -899,7 +899,7 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002AA6 RID: 10918 RVA: 0x0010DD54 File Offset: 0x0010BF54
+	// Token: 0x06002AB7 RID: 10935 RVA: 0x0010DED4 File Offset: 0x0010C0D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool StartRagdoll(float stunTime)
 	{
@@ -976,7 +976,7 @@ public abstract class EModelBase : MonoBehaviour
 		return true;
 	}
 
-	// Token: 0x06002AA7 RID: 10919 RVA: 0x0010DF3C File Offset: 0x0010C13C
+	// Token: 0x06002AB8 RID: 10936 RVA: 0x0010E0BC File Offset: 0x0010C2BC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetRagdollDead()
 	{
@@ -992,7 +992,7 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002AA8 RID: 10920 RVA: 0x0010DF98 File Offset: 0x0010C198
+	// Token: 0x06002AB9 RID: 10937 RVA: 0x0010E118 File Offset: 0x0010C318
 	public void DisableRagdoll(bool isSetAlive)
 	{
 		if (this.ragdollState == EModelBase.ERagdollState.Off)
@@ -1057,7 +1057,7 @@ public abstract class EModelBase : MonoBehaviour
 		this.SetRagdollOff();
 	}
 
-	// Token: 0x06002AA9 RID: 10921 RVA: 0x0010E174 File Offset: 0x0010C374
+	// Token: 0x06002ABA RID: 10938 RVA: 0x0010E2F4 File Offset: 0x0010C4F4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CaptureRagdollBones()
 	{
@@ -1090,7 +1090,7 @@ public abstract class EModelBase : MonoBehaviour
 		EModelBase.ragdollTempRBs.Clear();
 	}
 
-	// Token: 0x06002AAA RID: 10922 RVA: 0x0010E250 File Offset: 0x0010C450
+	// Token: 0x06002ABB RID: 10939 RVA: 0x0010E3D0 File Offset: 0x0010C5D0
 	public void CaptureRagdollPositions(List<Vector3> positionList)
 	{
 		this.CaptureRagdollBones();
@@ -1101,7 +1101,7 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002AAB RID: 10923 RVA: 0x0010E29C File Offset: 0x0010C49C
+	// Token: 0x06002ABC RID: 10940 RVA: 0x0010E41C File Offset: 0x0010C61C
 	public void ApplyRagdollVelocities(List<Vector3> velocities)
 	{
 		if (velocities.Count == this.ragdollPoses.Count)
@@ -1117,7 +1117,7 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002AAC RID: 10924 RVA: 0x0010E2FC File Offset: 0x0010C4FC
+	// Token: 0x06002ABD RID: 10941 RVA: 0x0010E47C File Offset: 0x0010C67C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetRagdollVelocity(Vector3 _vel)
 	{
@@ -1127,7 +1127,7 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002AAD RID: 10925 RVA: 0x0010E338 File Offset: 0x0010C538
+	// Token: 0x06002ABE RID: 10942 RVA: 0x0010E4B8 File Offset: 0x0010C6B8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CopyRagdollRot()
 	{
@@ -1147,7 +1147,7 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002AAE RID: 10926 RVA: 0x0010E3C0 File Offset: 0x0010C5C0
+	// Token: 0x06002ABF RID: 10943 RVA: 0x0010E540 File Offset: 0x0010C740
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RestoreRagdollStartRot()
 	{
@@ -1157,7 +1157,7 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002AAF RID: 10927 RVA: 0x0010E40C File Offset: 0x0010C60C
+	// Token: 0x06002AC0 RID: 10944 RVA: 0x0010E58C File Offset: 0x0010C78C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CaptureRagdollZeroBones()
 	{
@@ -1185,7 +1185,7 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002AB0 RID: 10928 RVA: 0x0010E4A4 File Offset: 0x0010C6A4
+	// Token: 0x06002AC1 RID: 10945 RVA: 0x0010E624 File Offset: 0x0010C824
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BlendRagdollZeroBones()
 	{
@@ -1201,7 +1201,7 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002AB1 RID: 10929 RVA: 0x0010E510 File Offset: 0x0010C710
+	// Token: 0x06002AC2 RID: 10946 RVA: 0x0010E690 File Offset: 0x0010C890
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BlendRagdoll()
 	{
@@ -1259,7 +1259,7 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002AB2 RID: 10930 RVA: 0x0010E75C File Offset: 0x0010C95C
+	// Token: 0x06002AC3 RID: 10947 RVA: 0x0010E8DC File Offset: 0x0010CADC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void FrameUpdateRagdoll()
 	{
@@ -1383,7 +1383,7 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002AB3 RID: 10931 RVA: 0x0010EAF0 File Offset: 0x0010CCF0
+	// Token: 0x06002AC4 RID: 10948 RVA: 0x0010EC70 File Offset: 0x0010CE70
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetRagdollOff()
 	{
@@ -1400,13 +1400,13 @@ public abstract class EModelBase : MonoBehaviour
 		this.CheckAnimFreeze();
 	}
 
-	// Token: 0x06002AB4 RID: 10932 RVA: 0x0010EB5A File Offset: 0x0010CD5A
+	// Token: 0x06002AC5 RID: 10949 RVA: 0x0010ECDA File Offset: 0x0010CEDA
 	public string GetRagdollDebugInfo()
 	{
 		return string.Format("{0:0.#}/{1:0.#} {2}", this.ragdollTime.ToCultureInvariantString(), this.ragdollDuration.ToCultureInvariantString(), this.ragdollState.ToStringCached<EModelBase.ERagdollState>());
 	}
 
-	// Token: 0x06002AB5 RID: 10933 RVA: 0x0010EB88 File Offset: 0x0010CD88
+	// Token: 0x06002AC6 RID: 10950 RVA: 0x0010ED08 File Offset: 0x0010CF08
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void ClothSimInit()
 	{
@@ -1425,7 +1425,7 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002AB6 RID: 10934 RVA: 0x0010EBE8 File Offset: 0x0010CDE8
+	// Token: 0x06002AC7 RID: 10951 RVA: 0x0010ED68 File Offset: 0x0010CF68
 	public void ClothSimOn(bool _on, bool _force = false)
 	{
 		if (this.clothSim == null || (this.isClothSimOn == _on && !_force))
@@ -1445,7 +1445,7 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002AB7 RID: 10935 RVA: 0x0010EC5C File Offset: 0x0010CE5C
+	// Token: 0x06002AC8 RID: 10952 RVA: 0x0010EDDC File Offset: 0x0010CFDC
 	public void ClearClothMotion()
 	{
 		for (int i = this.clothSim.Length - 1; i >= 0; i--)
@@ -1454,7 +1454,7 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002AB8 RID: 10936 RVA: 0x0010EC8C File Offset: 0x0010CE8C
+	// Token: 0x06002AC9 RID: 10953 RVA: 0x0010EE0C File Offset: 0x0010D00C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void JiggleInit()
 	{
@@ -1469,7 +1469,7 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002AB9 RID: 10937 RVA: 0x0010ECE4 File Offset: 0x0010CEE4
+	// Token: 0x06002ACA RID: 10954 RVA: 0x0010EE64 File Offset: 0x0010D064
 	public void JiggleOn(bool _on)
 	{
 		if (this.jiggles == null || this.isJiggleOn == _on)
@@ -1483,7 +1483,7 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002ABA RID: 10938 RVA: 0x0010ED34 File Offset: 0x0010CF34
+	// Token: 0x06002ACB RID: 10955 RVA: 0x0010EEB4 File Offset: 0x0010D0B4
 	public void LogJiggles()
 	{
 		if (this.jiggles == null || this.jiggles.Length == 0)
@@ -1498,7 +1498,7 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002ABB RID: 10939 RVA: 0x0010EDC4 File Offset: 0x0010CFC4
+	// Token: 0x06002ACC RID: 10956 RVA: 0x0010EF44 File Offset: 0x0010D144
 	public virtual void SwitchModelAndView(bool _bFPV, bool _bMale)
 	{
 		if (this.GetModelTransform() != null)
@@ -1648,7 +1648,7 @@ public abstract class EModelBase : MonoBehaviour
 		this.CheckAnimFreeze();
 	}
 
-	// Token: 0x06002ABC RID: 10940 RVA: 0x0010F2B0 File Offset: 0x0010D4B0
+	// Token: 0x06002ACD RID: 10957 RVA: 0x0010F430 File Offset: 0x0010D630
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void SetColliderLayers(Transform modelT, int layer)
 	{
@@ -1668,7 +1668,7 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002ABD RID: 10941 RVA: 0x0010F324 File Offset: 0x0010D524
+	// Token: 0x06002ACE RID: 10958 RVA: 0x0010F4A4 File Offset: 0x0010D6A4
 	public virtual void SetInRightHand(Transform _transform)
 	{
 		if (this.avatarController != null)
@@ -1677,7 +1677,7 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002ABE RID: 10942 RVA: 0x0010F340 File Offset: 0x0010D540
+	// Token: 0x06002ACF RID: 10959 RVA: 0x0010F4C0 File Offset: 0x0010D6C0
 	public virtual void SetAlive()
 	{
 		this.DisableRagdoll(true);
@@ -1697,7 +1697,7 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002ABF RID: 10943 RVA: 0x0010F3B0 File Offset: 0x0010D5B0
+	// Token: 0x06002AD0 RID: 10960 RVA: 0x0010F530 File Offset: 0x0010D730
 	public virtual void SetDead()
 	{
 		Transform transform = this.GetModelTransform();
@@ -1715,16 +1715,16 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17000498 RID: 1176
-	// (get) Token: 0x06002AC0 RID: 10944 RVA: 0x0010F410 File Offset: 0x0010D610
-	// (set) Token: 0x06002AC1 RID: 10945 RVA: 0x0010F418 File Offset: 0x0010D618
+	// Token: 0x17000497 RID: 1175
+	// (get) Token: 0x06002AD1 RID: 10961 RVA: 0x0010F590 File Offset: 0x0010D790
+	// (set) Token: 0x06002AD2 RID: 10962 RVA: 0x0010F598 File Offset: 0x0010D798
 	public bool visible
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x06002AC2 RID: 10946 RVA: 0x0010F424 File Offset: 0x0010D624
+	// Token: 0x06002AD3 RID: 10963 RVA: 0x0010F5A4 File Offset: 0x0010D7A4
 	public virtual void SetVisible(bool _bVisible, bool _isKeepColliders = false)
 	{
 		this.visible = _bVisible;
@@ -1747,7 +1747,7 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002AC3 RID: 10947 RVA: 0x0010F49C File Offset: 0x0010D69C
+	// Token: 0x06002AD4 RID: 10964 RVA: 0x0010F61C File Offset: 0x0010D81C
 	public void SetFade(float _fade)
 	{
 		if (this.matPropBlock == null)
@@ -1774,7 +1774,7 @@ public abstract class EModelBase : MonoBehaviour
 		EModelBase.rendererList.Clear();
 	}
 
-	// Token: 0x06002AC4 RID: 10948 RVA: 0x0010F572 File Offset: 0x0010D772
+	// Token: 0x06002AD5 RID: 10965 RVA: 0x0010F6F2 File Offset: 0x0010D8F2
 	public virtual Transform GetRightHandTransform()
 	{
 		if (this.avatarController != null)
@@ -1784,12 +1784,12 @@ public abstract class EModelBase : MonoBehaviour
 		return null;
 	}
 
-	// Token: 0x06002AC5 RID: 10949 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06002AD6 RID: 10966 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void SetSkinTexture(string _textureName)
 	{
 	}
 
-	// Token: 0x06002AC6 RID: 10950 RVA: 0x0010F590 File Offset: 0x0010D790
+	// Token: 0x06002AD7 RID: 10967 RVA: 0x0010F710 File Offset: 0x0010D910
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void createModel(World _world, EntityClass _ec)
 	{
@@ -1940,7 +1940,7 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002AC7 RID: 10951 RVA: 0x0010F9EC File Offset: 0x0010DBEC
+	// Token: 0x06002AD8 RID: 10968 RVA: 0x0010FB6C File Offset: 0x0010DD6C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void createAvatarController(EntityClass _ec)
 	{
@@ -1957,7 +1957,7 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002AC8 RID: 10952 RVA: 0x0010FA6C File Offset: 0x0010DC6C
+	// Token: 0x06002AD9 RID: 10969 RVA: 0x0010FBEC File Offset: 0x0010DDEC
 	public virtual void Detach()
 	{
 		for (int i = 0; i < this.modelTransformParent.childCount; i++)
@@ -1969,7 +1969,7 @@ public abstract class EModelBase : MonoBehaviour
 		this.avatarController = null;
 	}
 
-	// Token: 0x06002AC9 RID: 10953 RVA: 0x0010FAC0 File Offset: 0x0010DCC0
+	// Token: 0x06002ADA RID: 10970 RVA: 0x0010FC40 File Offset: 0x0010DE40
 	[Conditional("DEBUG_RAGDOLL")]
 	public void LogRagdoll(string _format = "", params object[] _args)
 	{
@@ -1984,7 +1984,7 @@ public abstract class EModelBase : MonoBehaviour
 		Log.Warning(_format, _args);
 	}
 
-	// Token: 0x06002ACA RID: 10954 RVA: 0x0010FB28 File Offset: 0x0010DD28
+	// Token: 0x06002ADB RID: 10971 RVA: 0x0010FCA8 File Offset: 0x0010DEA8
 	[Conditional("DEBUG_RAGDOLLDO")]
 	public void LogRagdollDo(string _format = "", params object[] _args)
 	{
@@ -2000,7 +2000,7 @@ public abstract class EModelBase : MonoBehaviour
 		Log.Warning(_format, _args);
 	}
 
-	// Token: 0x06002ACB RID: 10955 RVA: 0x0010FB9C File Offset: 0x0010DD9C
+	// Token: 0x06002ADC RID: 10972 RVA: 0x0010FD1C File Offset: 0x0010DF1C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CheckAnimFreeze()
 	{
@@ -2018,7 +2018,7 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002ACC RID: 10956 RVA: 0x0010FBF4 File Offset: 0x0010DDF4
+	// Token: 0x06002ADD RID: 10973 RVA: 0x0010FD74 File Offset: 0x0010DF74
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateHeadState()
 	{
@@ -2078,7 +2078,7 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002ACD RID: 10957 RVA: 0x0010FD7C File Offset: 0x0010DF7C
+	// Token: 0x06002ADE RID: 10974 RVA: 0x0010FEFC File Offset: 0x0010E0FC
 	public void ForceHeadState(EModelBase.HeadStates headState)
 	{
 		if (this.headTransform == null)
@@ -2102,417 +2102,417 @@ public abstract class EModelBase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002ACE RID: 10958 RVA: 0x0010FDDB File Offset: 0x0010DFDB
+	// Token: 0x06002ADF RID: 10975 RVA: 0x0010FF5B File Offset: 0x0010E15B
 	public void SetHeadScale(float standard)
 	{
 		this.HeadStandardSize = standard;
 		this.HeadBigSize = Mathf.Min(4.5f, standard * 3f);
 	}
 
-	// Token: 0x06002ACF RID: 10959 RVA: 0x0010FDFC File Offset: 0x0010DFFC
+	// Token: 0x06002AE0 RID: 10976 RVA: 0x0010FF7C File Offset: 0x0010E17C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public EModelBase()
 	{
 	}
 
-	// Token: 0x0400207C RID: 8316
+	// Token: 0x04002081 RID: 8321
 	public const string ExtFirstPerson = "_FP";
 
-	// Token: 0x0400207D RID: 8317
+	// Token: 0x04002082 RID: 8322
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const string cIsEmissive = "_Emissive";
 
-	// Token: 0x0400207E RID: 8318
+	// Token: 0x04002083 RID: 8323
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const string cEmissiveColor = "_EmissiveColor";
 
-	// Token: 0x0400207F RID: 8319
+	// Token: 0x04002084 RID: 8324
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public EModelInstanceAssets assets;
 
-	// Token: 0x04002080 RID: 8320
+	// Token: 0x04002085 RID: 8325
 	public AvatarController avatarController;
 
-	// Token: 0x04002081 RID: 8321
+	// Token: 0x04002086 RID: 8326
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Transform modelTransformParent;
 
-	// Token: 0x04002082 RID: 8322
+	// Token: 0x04002087 RID: 8327
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Transform modelTransform;
 
-	// Token: 0x04002083 RID: 8323
+	// Token: 0x04002088 RID: 8328
 	public Transform meshTransform;
 
-	// Token: 0x04002084 RID: 8324
+	// Token: 0x04002089 RID: 8329
 	public Transform bipedRootTransform;
 
-	// Token: 0x04002085 RID: 8325
+	// Token: 0x0400208A RID: 8330
 	public Transform bipedPelvisTransform;
 
-	// Token: 0x04002086 RID: 8326
+	// Token: 0x0400208B RID: 8331
 	public Rigidbody pelvisRB;
 
-	// Token: 0x04002087 RID: 8327
+	// Token: 0x0400208C RID: 8332
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Transform headTransform;
 
-	// Token: 0x04002088 RID: 8328
+	// Token: 0x0400208D RID: 8333
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Transform neckTransform;
 
-	// Token: 0x04002089 RID: 8329
+	// Token: 0x0400208E RID: 8334
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Transform neckParentTransform;
 
-	// Token: 0x0400208A RID: 8330
+	// Token: 0x0400208F RID: 8335
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public CharacterGazeController gazeController;
 
-	// Token: 0x0400208B RID: 8331
+	// Token: 0x04002090 RID: 8336
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public PhysicsBodyInstance physicsBody;
 
-	// Token: 0x0400208C RID: 8332
+	// Token: 0x04002091 RID: 8337
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public string modelName;
 
-	// Token: 0x0400208D RID: 8333
+	// Token: 0x04002092 RID: 8338
 	public Material AltMaterial;
 
-	// Token: 0x0400208E RID: 8334
+	// Token: 0x04002093 RID: 8339
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public float ragdollChance;
 
-	// Token: 0x0400208F RID: 8335
+	// Token: 0x04002094 RID: 8340
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public bool bHasRagdoll;
 
-	// Token: 0x04002090 RID: 8336
+	// Token: 0x04002095 RID: 8341
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Cloth[] clothSim;
 
-	// Token: 0x04002091 RID: 8337
+	// Token: 0x04002096 RID: 8342
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool isClothSimOn = true;
 
-	// Token: 0x04002092 RID: 8338
+	// Token: 0x04002097 RID: 8343
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Jiggle[] jiggles;
 
-	// Token: 0x04002093 RID: 8339
+	// Token: 0x04002098 RID: 8344
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool isJiggleOn = true;
 
-	// Token: 0x04002095 RID: 8341
+	// Token: 0x0400209A RID: 8346
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Entity entity;
 
-	// Token: 0x04002096 RID: 8342
-	public EModelBase.HeadStates HeadState;
-
-	// Token: 0x04002097 RID: 8343
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float headScaleSpeed = 2f;
-
-	// Token: 0x04002098 RID: 8344
-	public float HeadStandardSize = 1f;
-
-	// Token: 0x04002099 RID: 8345
-	public float HeadBigSize = 3f;
-
-	// Token: 0x0400209A RID: 8346
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Transform NavObjectTransform;
-
 	// Token: 0x0400209B RID: 8347
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public const float ragdollAlignmentForce = 25f;
+	public EModelBase.HeadStates HeadState;
 
 	// Token: 0x0400209C RID: 8348
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public const float ragdollAlingmentDistance = 0.2f;
+	public float headScaleSpeed = 2f;
 
 	// Token: 0x0400209D RID: 8349
+	public float HeadStandardSize = 1f;
+
+	// Token: 0x0400209E RID: 8350
+	public float HeadBigSize = 3f;
+
+	// Token: 0x0400209F RID: 8351
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Transform NavObjectTransform;
+
+	// Token: 0x040020A0 RID: 8352
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public const float ragdollAlignmentForce = 25f;
+
+	// Token: 0x040020A1 RID: 8353
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public const float ragdollAlingmentDistance = 0.2f;
+
+	// Token: 0x040020A2 RID: 8354
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public const float ragdollBlendPositionSpeed = 10f;
 
-	// Token: 0x0400209E RID: 8350
+	// Token: 0x040020A3 RID: 8355
 	public static float serverPosSpringForce = 50f;
 
-	// Token: 0x0400209F RID: 8351
-	public static float serverPosSpringDamping = 0.1f;
-
-	// Token: 0x040020A0 RID: 8352
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static List<Renderer> rendererList = new List<Renderer>();
-
-	// Token: 0x040020A1 RID: 8353
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static List<SkinnedMeshRenderer> skinnedRendererList = new List<SkinnedMeshRenderer>();
-
-	// Token: 0x040020A2 RID: 8354
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public const float cLookAtSlerpPer = 0.16f;
-
-	// Token: 0x040020A3 RID: 8355
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public const float cLookAtAnimBlend = 0.5f;
-
 	// Token: 0x040020A4 RID: 8356
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public bool lookAtEnabled;
+	public static float serverPosSpringDamping = 0.1f;
 
 	// Token: 0x040020A5 RID: 8357
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float lookAtMaxAngle;
+	public static List<Renderer> rendererList = new List<Renderer>();
 
 	// Token: 0x040020A6 RID: 8358
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool lookAtIsPos;
+	public static List<SkinnedMeshRenderer> skinnedRendererList = new List<SkinnedMeshRenderer>();
 
 	// Token: 0x040020A7 RID: 8359
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Vector3 lookAtPos;
+	public const float cLookAtSlerpPer = 0.16f;
 
 	// Token: 0x040020A8 RID: 8360
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Quaternion lookAtRot;
+	public const float cLookAtAnimBlend = 0.5f;
 
 	// Token: 0x040020A9 RID: 8361
-	[PublicizedFrom(EAccessModifier.Private)]
+	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public float lookAtBlendPer;
+	public bool lookAtEnabled;
 
 	// Token: 0x040020AA RID: 8362
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float lookAtBlendPerTarget;
+	public float lookAtMaxAngle;
 
 	// Token: 0x040020AB RID: 8363
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float lookAtFullChangeTime;
+	public bool lookAtIsPos;
 
 	// Token: 0x040020AC RID: 8364
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float lookAtFullBlendPer = 1f;
+	public Vector3 lookAtPos;
 
 	// Token: 0x040020AD RID: 8365
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const float cRadgollBlendOutGroundTime = 0.25f;
+	public Quaternion lookAtRot;
 
 	// Token: 0x040020AE RID: 8366
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const float cRadgollBlendOutTime = 0.7f;
+	public float lookAtBlendPer;
 
 	// Token: 0x040020AF RID: 8367
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const float cRagdollMinDisableVel = 0.5f;
+	public float lookAtBlendPerTarget;
 
 	// Token: 0x040020B0 RID: 8368
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const float cRagdollDeadMaxDepentrationVel = 2f;
+	public float lookAtFullChangeTime;
 
 	// Token: 0x040020B1 RID: 8369
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const float cRagdollDeadMaxAngularVel = 1f;
+	public float lookAtFullBlendPer = 1f;
 
 	// Token: 0x040020B2 RID: 8370
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const int cRadgollPlayerAnimLayer = 5;
+	public const float cRadgollBlendOutGroundTime = 0.25f;
 
 	// Token: 0x040020B3 RID: 8371
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public EModelBase.ERagdollState ragdollState;
+	public const float cRadgollBlendOutTime = 0.7f;
 
 	// Token: 0x040020B4 RID: 8372
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float ragdollTime;
+	public const float cRagdollMinDisableVel = 0.5f;
 
 	// Token: 0x040020B5 RID: 8373
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float ragdollDuration;
+	public const float cRagdollDeadMaxDepentrationVel = 2f;
 
 	// Token: 0x040020B6 RID: 8374
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Animator ragdollAnimator;
+	public const float cRagdollDeadMaxAngularVel = 1f;
 
 	// Token: 0x040020B7 RID: 8375
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float ragdollRotY;
+	public const int cRadgollPlayerAnimLayer = 5;
 
 	// Token: 0x040020B8 RID: 8376
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool ragdollIsBlending;
+	public EModelBase.ERagdollState ragdollState;
 
 	// Token: 0x040020B9 RID: 8377
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float ragdollAdjustPosDelay;
+	public float ragdollTime;
 
 	// Token: 0x040020BA RID: 8378
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool ragdollIsPlayer;
+	public float ragdollDuration;
 
 	// Token: 0x040020BB RID: 8379
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool ragdollIsAnimal;
+	public Animator ragdollAnimator;
 
 	// Token: 0x040020BC RID: 8380
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool ragdollIsFacingUp;
+	public float ragdollRotY;
 
 	// Token: 0x040020BD RID: 8381
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public readonly List<EModelBase.RagdollPose> ragdollPoses = new List<EModelBase.RagdollPose>();
+	public bool ragdollIsBlending;
 
 	// Token: 0x040020BE RID: 8382
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Vector3 ragdollPosePelvisPos;
+	public float ragdollAdjustPosDelay;
 
 	// Token: 0x040020BF RID: 8383
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Vector3 ragdollPosePelvisLocalPos;
+	public bool ragdollIsPlayer;
 
 	// Token: 0x040020C0 RID: 8384
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static readonly List<Rigidbody> ragdollTempRBs = new List<Rigidbody>();
+	public bool ragdollIsAnimal;
 
 	// Token: 0x040020C1 RID: 8385
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float ragdollZeroTime;
+	public bool ragdollIsFacingUp;
 
 	// Token: 0x040020C2 RID: 8386
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public List<Transform> ragdollZeroBones;
+	public readonly List<EModelBase.RagdollPose> ragdollPoses = new List<EModelBase.RagdollPose>();
 
 	// Token: 0x040020C3 RID: 8387
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static readonly string[] commonBips = new string[] { "Bip001", "Bip01" };
+	public Vector3 ragdollPosePelvisPos;
+
+	// Token: 0x040020C4 RID: 8388
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Vector3 ragdollPosePelvisLocalPos;
 
 	// Token: 0x040020C5 RID: 8389
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public MaterialPropertyBlock matPropBlock;
+	public static readonly List<Rigidbody> ragdollTempRBs = new List<Rigidbody>();
 
 	// Token: 0x040020C6 RID: 8390
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
+	public float ragdollZeroTime;
+
+	// Token: 0x040020C7 RID: 8391
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public List<Transform> ragdollZeroBones;
+
+	// Token: 0x040020C8 RID: 8392
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static readonly string[] commonBips = new string[] { "Bip001", "Bip01" };
+
+	// Token: 0x040020CA RID: 8394
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public MaterialPropertyBlock matPropBlock;
+
+	// Token: 0x040020CB RID: 8395
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
 	public static int fadeId = Shader.PropertyToID("_Fade");
 
-	// Token: 0x02000518 RID: 1304
+	// Token: 0x02000517 RID: 1303
 	public enum HeadStates
 	{
-		// Token: 0x040020C8 RID: 8392
+		// Token: 0x040020CD RID: 8397
 		Standard,
-		// Token: 0x040020C9 RID: 8393
+		// Token: 0x040020CE RID: 8398
 		Growing,
-		// Token: 0x040020CA RID: 8394
+		// Token: 0x040020CF RID: 8399
 		BigHead,
-		// Token: 0x040020CB RID: 8395
+		// Token: 0x040020D0 RID: 8400
 		Shrinking
 	}
 
-	// Token: 0x02000519 RID: 1305
+	// Token: 0x02000518 RID: 1304
 	public enum RagdollMode
 	{
-		// Token: 0x040020CD RID: 8397
+		// Token: 0x040020D2 RID: 8402
 		Default,
-		// Token: 0x040020CE RID: 8398
+		// Token: 0x040020D3 RID: 8403
 		FullForce
 	}
 
-	// Token: 0x0200051A RID: 1306
+	// Token: 0x02000519 RID: 1305
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum ERagdollState
 	{
-		// Token: 0x040020D0 RID: 8400
-		Off,
-		// Token: 0x040020D1 RID: 8401
-		On,
-		// Token: 0x040020D2 RID: 8402
-		BlendOutGround,
-		// Token: 0x040020D3 RID: 8403
-		BlendOutStand,
-		// Token: 0x040020D4 RID: 8404
-		Stand,
 		// Token: 0x040020D5 RID: 8405
-		StandCollide,
+		Off,
 		// Token: 0x040020D6 RID: 8406
-		SpawnWait,
+		On,
 		// Token: 0x040020D7 RID: 8407
+		BlendOutGround,
+		// Token: 0x040020D8 RID: 8408
+		BlendOutStand,
+		// Token: 0x040020D9 RID: 8409
+		Stand,
+		// Token: 0x040020DA RID: 8410
+		StandCollide,
+		// Token: 0x040020DB RID: 8411
+		SpawnWait,
+		// Token: 0x040020DC RID: 8412
 		Dead
 	}
 
-	// Token: 0x0200051B RID: 1307
+	// Token: 0x0200051A RID: 1306
 	public struct RagdollPose
 	{
-		// Token: 0x040020D8 RID: 8408
+		// Token: 0x040020DD RID: 8413
 		public Transform t;
 
-		// Token: 0x040020D9 RID: 8409
+		// Token: 0x040020DE RID: 8414
 		public Rigidbody rb;
 
-		// Token: 0x040020DA RID: 8410
+		// Token: 0x040020DF RID: 8415
 		public Quaternion startRot;
 
-		// Token: 0x040020DB RID: 8411
+		// Token: 0x040020E0 RID: 8416
 		public Quaternion rot;
 	}
 }

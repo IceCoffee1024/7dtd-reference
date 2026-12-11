@@ -5,23 +5,23 @@ using Epic.OnlineServices.Connect;
 
 namespace Platform.EOS
 {
-	// Token: 0x02001D51 RID: 7505
+	// Token: 0x02001D72 RID: 7538
 	public class EosUserIdMapper : IUserIdentifierMappingService
 	{
-		// Token: 0x0600DE50 RID: 56912 RVA: 0x004F1035 File Offset: 0x004EF235
+		// Token: 0x0600DF22 RID: 57122 RVA: 0x004F5589 File Offset: 0x004F3789
 		public EosUserIdMapper(Api _eosApi, User _eosUser)
 		{
 			this.api = _eosApi;
 			this.user = _eosUser;
 		}
 
-		// Token: 0x0600DE51 RID: 56913 RVA: 0x004F104B File Offset: 0x004EF24B
+		// Token: 0x0600DF23 RID: 57123 RVA: 0x004F559F File Offset: 0x004F379F
 		public bool CanQuery(PlatformUserIdentifierAbs _id)
 		{
 			return _id is UserIdentifierEos;
 		}
 
-		// Token: 0x0600DE52 RID: 56914 RVA: 0x004F1058 File Offset: 0x004EF258
+		// Token: 0x0600DF24 RID: 57124 RVA: 0x004F55AC File Offset: 0x004F37AC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool TryValidateUser(out ProductUserId loggedInUser, out MappedAccountQueryResult failureResult)
 		{
@@ -50,7 +50,7 @@ namespace Platform.EOS
 			return true;
 		}
 
-		// Token: 0x0600DE53 RID: 56915 RVA: 0x004F10D0 File Offset: 0x004EF2D0
+		// Token: 0x0600DF25 RID: 57125 RVA: 0x004F5624 File Offset: 0x004F3824
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static bool TryValidateRequest(PlatformUserIdentifierAbs _id, EPlatformIdentifier _platform, out ProductUserId _puid)
 		{
@@ -70,7 +70,7 @@ namespace Platform.EOS
 			return true;
 		}
 
-		// Token: 0x0600DE54 RID: 56916 RVA: 0x004F112C File Offset: 0x004EF32C
+		// Token: 0x0600DF26 RID: 57126 RVA: 0x004F5680 File Offset: 0x004F3880
 		public void QueryMappedAccountDetails(PlatformUserIdentifierAbs _id, EPlatformIdentifier _platform, MappedAccountQueryCallback _callback)
 		{
 			ProductUserId productUserId;
@@ -89,7 +89,7 @@ namespace Platform.EOS
 			this.QueryMappedExternalAccount(productUserId, productUserId2, _platform, _callback);
 		}
 
-		// Token: 0x0600DE55 RID: 56917 RVA: 0x004F1170 File Offset: 0x004EF370
+		// Token: 0x0600DF27 RID: 57127 RVA: 0x004F56C4 File Offset: 0x004F38C4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void QueryMappedExternalAccount(ProductUserId _loggedInUser, ProductUserId _puid, EPlatformIdentifier _platform, MappedAccountQueryCallback _callback)
 		{
@@ -153,7 +153,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DE56 RID: 56918 RVA: 0x004F12BC File Offset: 0x004EF4BC
+		// Token: 0x0600DF28 RID: 57128 RVA: 0x004F5810 File Offset: 0x004F3A10
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool TryCopyResult(CopyProductUserExternalAccountByAccountTypeOptions _copyOptions, out ExternalAccountInfo _externalAccountInfo)
 		{
@@ -180,7 +180,7 @@ namespace Platform.EOS
 			return true;
 		}
 
-		// Token: 0x0600DE57 RID: 56919 RVA: 0x004F1368 File Offset: 0x004EF568
+		// Token: 0x0600DF29 RID: 57129 RVA: 0x004F58BC File Offset: 0x004F3ABC
 		public void QueryMappedAccountsDetails(IReadOnlyList<MappedAccountRequest> _requests, MappedAccountsQueryCallback _callback)
 		{
 			if (_requests.Count == 0)
@@ -202,7 +202,7 @@ namespace Platform.EOS
 			this.QueryMappedExternalAccounts(productUserId, _requests, _callback);
 		}
 
-		// Token: 0x0600DE58 RID: 56920 RVA: 0x004F13DC File Offset: 0x004EF5DC
+		// Token: 0x0600DF2A RID: 57130 RVA: 0x004F5930 File Offset: 0x004F3B30
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void QueryMappedExternalAccounts(ProductUserId _loggedInUser, IReadOnlyList<MappedAccountRequest> _requests, MappedAccountsQueryCallback _callback)
 		{
@@ -310,13 +310,13 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DE59 RID: 56921 RVA: 0x004F15B8 File Offset: 0x004EF7B8
+		// Token: 0x0600DF2B RID: 57131 RVA: 0x004F5B0C File Offset: 0x004F3D0C
 		public bool CanReverseQuery(EPlatformIdentifier _platform, string _platformId)
 		{
 			return EosHelpers.PlatformIdentifierMappings.ContainsKey(_platform);
 		}
 
-		// Token: 0x0600DE5A RID: 56922 RVA: 0x004F15C5 File Offset: 0x004EF7C5
+		// Token: 0x0600DF2C RID: 57132 RVA: 0x004F5B19 File Offset: 0x004F3D19
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static bool TryValidateReverseRequest(EPlatformIdentifier _platform, out ExternalAccountType _externalAccountType)
 		{
@@ -328,7 +328,7 @@ namespace Platform.EOS
 			return true;
 		}
 
-		// Token: 0x0600DE5B RID: 56923 RVA: 0x004F15F0 File Offset: 0x004EF7F0
+		// Token: 0x0600DF2D RID: 57133 RVA: 0x004F5B44 File Offset: 0x004F3D44
 		public void ReverseQueryMappedAccountDetails(EPlatformIdentifier _platform, string _platformId, MappedAccountReverseQueryCallback _callback)
 		{
 			EosUserIdMapper.<>c__DisplayClass13_0 CS$<>8__locals1 = new EosUserIdMapper.<>c__DisplayClass13_0();
@@ -339,7 +339,7 @@ namespace Platform.EOS
 			}, new MappedAccountsReverseQueryCallback(CS$<>8__locals1.<ReverseQueryMappedAccountDetails>g__Callback|0));
 		}
 
-		// Token: 0x0600DE5C RID: 56924 RVA: 0x004F162C File Offset: 0x004EF82C
+		// Token: 0x0600DF2E RID: 57134 RVA: 0x004F5B80 File Offset: 0x004F3D80
 		public void ReverseQueryMappedAccountsDetails(IReadOnlyList<MappedAccountReverseRequest> _requests, MappedAccountsReverseQueryCallback _callback)
 		{
 			if (_requests.Count == 0)
@@ -361,7 +361,7 @@ namespace Platform.EOS
 			this.QueryExternalAccountMappings(productUserId, _requests, _callback);
 		}
 
-		// Token: 0x0600DE5D RID: 56925 RVA: 0x004F16A0 File Offset: 0x004EF8A0
+		// Token: 0x0600DF2F RID: 57135 RVA: 0x004F5BF4 File Offset: 0x004F3DF4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void QueryExternalAccountMappings(ProductUserId _loggedInUser, IReadOnlyList<MappedAccountReverseRequest> _requests, MappedAccountsReverseQueryCallback _callback)
 		{
@@ -428,7 +428,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DE5E RID: 56926 RVA: 0x004F187C File Offset: 0x004EFA7C
+		// Token: 0x0600DF30 RID: 57136 RVA: 0x004F5DD0 File Offset: 0x004F3FD0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void QueryExternalAccountMappings(ProductUserId _loggedInUser, ExternalAccountType _externalAccountType, IReadOnlyList<MappedAccountReverseRequest> _requests, Action _callback)
 		{
@@ -502,11 +502,11 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0400A7DA RID: 42970
+		// Token: 0x0400A870 RID: 43120
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Api api;
 
-		// Token: 0x0400A7DB RID: 42971
+		// Token: 0x0400A871 RID: 43121
 		[PublicizedFrom(EAccessModifier.Private)]
 		public User user;
 	}

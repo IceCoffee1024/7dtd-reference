@@ -1,14 +1,14 @@
 ﻿using System;
 
-// Token: 0x0200120E RID: 4622
+// Token: 0x02001213 RID: 4627
 public enum EnumPlayerKillingMode
 {
-	// Token: 0x04006DEF RID: 28143
+	// Token: 0x04006E0D RID: 28173
 	NoKilling,
-	// Token: 0x04006DF0 RID: 28144
+	// Token: 0x04006E0E RID: 28174
 	KillAlliesOnly,
-	// Token: 0x04006DF1 RID: 28145
+	// Token: 0x04006E0F RID: 28175
 	KillStrangersOnly,
-	// Token: 0x04006DF2 RID: 28146
+	// Token: 0x04006E10 RID: 28176
 	KillEveryone
 }

@@ -4,7 +4,7 @@ using System.Collections.Generic;
 // Token: 0x02000190 RID: 400
 public class TileEntityFeatureData
 {
-	// Token: 0x06000C1E RID: 3102 RVA: 0x0004C46B File Offset: 0x0004A66B
+	// Token: 0x06000C28 RID: 3112 RVA: 0x0004C4E3 File Offset: 0x0004A6E3
 	public TileEntityFeatureData(TileEntityCompositeData _parent, string _name, int _customOrder, Type _type, DynamicProperties _props)
 	{
 		this.Parent = _parent;
@@ -15,40 +15,40 @@ public class TileEntityFeatureData
 		this.Props = _props;
 	}
 
-	// Token: 0x06000C1F RID: 3103 RVA: 0x0004C4A9 File Offset: 0x0004A6A9
+	// Token: 0x06000C29 RID: 3113 RVA: 0x0004C521 File Offset: 0x0004A721
 	public ITileEntityFeature InstantiateModule()
 	{
 		return ReflectionHelpers.Instantiate<ITileEntityFeature>(this.Type);
 	}
 
-	// Token: 0x04000AE4 RID: 2788
+	// Token: 0x04000AE7 RID: 2791
 	public readonly TileEntityCompositeData Parent;
 
-	// Token: 0x04000AE5 RID: 2789
+	// Token: 0x04000AE8 RID: 2792
 	public readonly string Name;
 
-	// Token: 0x04000AE6 RID: 2790
+	// Token: 0x04000AE9 RID: 2793
 	public readonly int NameHash;
 
-	// Token: 0x04000AE7 RID: 2791
+	// Token: 0x04000AEA RID: 2794
 	public readonly int CustomOrder;
 
-	// Token: 0x04000AE8 RID: 2792
+	// Token: 0x04000AEB RID: 2795
 	public readonly Type Type;
 
-	// Token: 0x04000AE9 RID: 2793
+	// Token: 0x04000AEC RID: 2796
 	public readonly DynamicProperties Props;
 
 	// Token: 0x02000191 RID: 401
 	public class FeatureDataSorterByName : IComparer<TileEntityFeatureData>
 	{
-		// Token: 0x06000C20 RID: 3104 RVA: 0x0000640C File Offset: 0x0000460C
+		// Token: 0x06000C2A RID: 3114 RVA: 0x0000640C File Offset: 0x0000460C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public FeatureDataSorterByName()
 		{
 		}
 
-		// Token: 0x06000C21 RID: 3105 RVA: 0x0004C4B6 File Offset: 0x0004A6B6
+		// Token: 0x06000C2B RID: 3115 RVA: 0x0004C52E File Offset: 0x0004A72E
 		public int Compare(TileEntityFeatureData _x, TileEntityFeatureData _y)
 		{
 			if (_x == _y)
@@ -66,7 +66,7 @@ public class TileEntityFeatureData
 			return string.Compare(_x.Name, _y.Name, StringComparison.Ordinal);
 		}
 
-		// Token: 0x04000AEA RID: 2794
+		// Token: 0x04000AED RID: 2797
 		public static readonly TileEntityFeatureData.FeatureDataSorterByName Instance = new TileEntityFeatureData.FeatureDataSorterByName();
 	}
 }

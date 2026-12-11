@@ -4,11 +4,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 
-// Token: 0x02000B89 RID: 2953
+// Token: 0x02000B8A RID: 2954
 [Serializable]
 public class MeshDescription
 {
-	// Token: 0x060058C2 RID: 22722 RVA: 0x00221104 File Offset: 0x0021F304
+	// Token: 0x060058E2 RID: 22754 RVA: 0x002223BC File Offset: 0x002205BC
 	public IEnumerator Init(int _idx, TextureAtlas _ta)
 	{
 		this.textureAtlas = _ta;
@@ -147,7 +147,7 @@ public class MeshDescription
 		yield break;
 	}
 
-	// Token: 0x060058C3 RID: 22723 RVA: 0x00221121 File Offset: 0x0021F321
+	// Token: 0x060058E3 RID: 22755 RVA: 0x002223D9 File Offset: 0x002205D9
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator setupPrefabTerrainMaterials(int _idx, TextureAtlas _ta)
 	{
@@ -233,7 +233,7 @@ public class MeshDescription
 		yield break;
 	}
 
-	// Token: 0x060058C4 RID: 22724 RVA: 0x00221140 File Offset: 0x0021F340
+	// Token: 0x060058E4 RID: 22756 RVA: 0x002223F8 File Offset: 0x002205F8
 	public void ReloadTextureArrays(bool _isSplatmap)
 	{
 		if (_isSplatmap)
@@ -288,8 +288,8 @@ public class MeshDescription
 	}
 
 	// Token: 0x17000976 RID: 2422
-	// (get) Token: 0x060058C5 RID: 22725 RVA: 0x00221451 File Offset: 0x0021F651
-	// (set) Token: 0x060058C6 RID: 22726 RVA: 0x00221465 File Offset: 0x0021F665
+	// (get) Token: 0x060058E5 RID: 22757 RVA: 0x00222709 File Offset: 0x00220909
+	// (set) Token: 0x060058E6 RID: 22758 RVA: 0x0022271D File Offset: 0x0022091D
 	public Material material
 	{
 		get
@@ -310,8 +310,8 @@ public class MeshDescription
 	}
 
 	// Token: 0x17000977 RID: 2423
-	// (get) Token: 0x060058C7 RID: 22727 RVA: 0x00221478 File Offset: 0x0021F678
-	// (set) Token: 0x060058C8 RID: 22728 RVA: 0x0022148C File Offset: 0x0021F68C
+	// (get) Token: 0x060058E7 RID: 22759 RVA: 0x00222730 File Offset: 0x00220930
+	// (set) Token: 0x060058E8 RID: 22760 RVA: 0x00222744 File Offset: 0x00220944
 	public Material prefabPreviewMaterial
 	{
 		get
@@ -331,19 +331,19 @@ public class MeshDescription
 		}
 	}
 
-	// Token: 0x060058C9 RID: 22729 RVA: 0x0022149F File Offset: 0x0021F69F
+	// Token: 0x060058E9 RID: 22761 RVA: 0x00222757 File Offset: 0x00220957
 	public bool IsSplatmap(int _index)
 	{
 		return _index == 5;
 	}
 
-	// Token: 0x060058CA RID: 22730 RVA: 0x002214A5 File Offset: 0x0021F6A5
+	// Token: 0x060058EA RID: 22762 RVA: 0x0022275D File Offset: 0x0022095D
 	public bool UseSplatmap(int _index)
 	{
 		return GameManager.IsSplatMapAvailable() && this.IsSplatmap(_index);
 	}
 
-	// Token: 0x060058CB RID: 22731 RVA: 0x002214B8 File Offset: 0x0021F6B8
+	// Token: 0x060058EB RID: 22763 RVA: 0x00222770 File Offset: 0x00220970
 	public static void SetDebugStabilityShader(bool _bOn)
 	{
 		if (_bOn)
@@ -391,7 +391,7 @@ public class MeshDescription
 		}
 	}
 
-	// Token: 0x060058CC RID: 22732 RVA: 0x002215D0 File Offset: 0x0021F7D0
+	// Token: 0x060058EC RID: 22764 RVA: 0x00222888 File Offset: 0x00220A88
 	public static void SetGrassQuality()
 	{
 		if (GameManager.IsDedicatedServer)
@@ -420,7 +420,7 @@ public class MeshDescription
 		}
 	}
 
-	// Token: 0x060058CD RID: 22733 RVA: 0x0022165C File Offset: 0x0021F85C
+	// Token: 0x060058ED RID: 22765 RVA: 0x00222914 File Offset: 0x00220B14
 	public static void SetWaterQuality()
 	{
 		if (GameManager.IsDedicatedServer)
@@ -444,7 +444,7 @@ public class MeshDescription
 		}
 	}
 
-	// Token: 0x060058CE RID: 22734 RVA: 0x002216D4 File Offset: 0x0021F8D4
+	// Token: 0x060058EE RID: 22766 RVA: 0x0022298C File Offset: 0x00220B8C
 	public static void Cleanup()
 	{
 		foreach (MeshDescription meshDescription in MeshDescription.meshes)
@@ -455,7 +455,7 @@ public class MeshDescription
 		MeshDescription.meshes = new MeshDescription[0];
 	}
 
-	// Token: 0x060058CF RID: 22735 RVA: 0x00221714 File Offset: 0x0021F914
+	// Token: 0x060058EF RID: 22767 RVA: 0x002229CC File Offset: 0x00220BCC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CleanupMats()
 	{
@@ -474,12 +474,12 @@ public class MeshDescription
 		global::UnityEngine.Object.Destroy(this.materialDistant);
 	}
 
-	// Token: 0x060058D0 RID: 22736 RVA: 0x00221783 File Offset: 0x0021F983
+	// Token: 0x060058F0 RID: 22768 RVA: 0x00222A3B File Offset: 0x00220C3B
 	public MeshDescription()
 	{
 	}
 
-	// Token: 0x060058D1 RID: 22737 RVA: 0x002217A0 File Offset: 0x0021F9A0
+	// Token: 0x060058F1 RID: 22769 RVA: 0x00222A58 File Offset: 0x00220C58
 	public MeshDescription(MeshDescription other)
 	{
 		this.Name = other.Name;
@@ -518,7 +518,7 @@ public class MeshDescription
 		this.MetaData = other.MetaData;
 	}
 
-	// Token: 0x060058D2 RID: 22738 RVA: 0x00221980 File Offset: 0x0021FB80
+	// Token: 0x060058F2 RID: 22770 RVA: 0x00222C38 File Offset: 0x00220E38
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void SetupMaterialWithBlendMode(Material material, MeshDescription.EnumRenderMode blendMode)
 	{
@@ -566,7 +566,7 @@ public class MeshDescription
 		MeshDescription.SetMaterialKeywords(material);
 	}
 
-	// Token: 0x060058D3 RID: 22739 RVA: 0x00221B18 File Offset: 0x0021FD18
+	// Token: 0x060058F3 RID: 22771 RVA: 0x00222DD0 File Offset: 0x00220FD0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void SetMaterialKeywords(Material material)
 	{
@@ -591,7 +591,7 @@ public class MeshDescription
 		MeshDescription.SetKeyword(material, "_DETAIL_MULX2", (material.HasProperty(num) && material.GetTexture(num)) || (material.HasProperty(num2) && material.GetTexture(num2)));
 	}
 
-	// Token: 0x060058D4 RID: 22740 RVA: 0x00221BD3 File Offset: 0x0021FDD3
+	// Token: 0x060058F4 RID: 22772 RVA: 0x00222E8B File Offset: 0x0022108B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void SetKeyword(Material m, string keyword, bool state)
 	{
@@ -603,7 +603,7 @@ public class MeshDescription
 		m.DisableKeyword(keyword);
 	}
 
-	// Token: 0x060058D5 RID: 22741 RVA: 0x00221BE8 File Offset: 0x0021FDE8
+	// Token: 0x060058F5 RID: 22773 RVA: 0x00222EA0 File Offset: 0x002210A0
 	public static Material GetOpaqueMaterial()
 	{
 		if (MeshDescription.meshes.Length == 0)
@@ -627,7 +627,7 @@ public class MeshDescription
 		return material;
 	}
 
-	// Token: 0x060058D6 RID: 22742 RVA: 0x00221C84 File Offset: 0x0021FE84
+	// Token: 0x060058F6 RID: 22774 RVA: 0x00222F3C File Offset: 0x0022113C
 	public IEnumerator LoadTextureArraysForQuality(MeshDescriptionCollection _meshDescriptionCollection, int _index, int _quality, bool _isReload = false)
 	{
 		bool isSplatmap = this.IsSplatmap(_index);
@@ -652,7 +652,7 @@ public class MeshDescription
 		yield break;
 	}
 
-	// Token: 0x060058D7 RID: 22743 RVA: 0x00221CB0 File Offset: 0x0021FEB0
+	// Token: 0x060058F7 RID: 22775 RVA: 0x00222F68 File Offset: 0x00221168
 	public void UnloadTextureArrays(int _index)
 	{
 		if (this.IsSplatmap(_index) || this.bTextureArray)
@@ -663,7 +663,7 @@ public class MeshDescription
 		}
 	}
 
-	// Token: 0x060058D8 RID: 22744 RVA: 0x00221CE7 File Offset: 0x0021FEE7
+	// Token: 0x060058F8 RID: 22776 RVA: 0x00222F9F File Offset: 0x0022119F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator loadSingleArray(int _quality, bool _isSplatmap, MeshDescription.ETextureType _texType)
 	{
@@ -714,7 +714,7 @@ public class MeshDescription
 		yield break;
 	}
 
-	// Token: 0x060058D9 RID: 22745 RVA: 0x00221D0C File Offset: 0x0021FF0C
+	// Token: 0x060058F9 RID: 22777 RVA: 0x00222FC4 File Offset: 0x002211C4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string GetFileSuffixForTextureType(MeshDescription.ETextureType _type, bool _isSplatmap)
 	{
@@ -743,7 +743,7 @@ public class MeshDescription
 		}
 	}
 
-	// Token: 0x060058DA RID: 22746 RVA: 0x00221D6B File Offset: 0x0021FF6B
+	// Token: 0x060058FA RID: 22778 RVA: 0x00223023 File Offset: 0x00221223
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string GetFileSuffixForQuality(int _quality, bool _isSplatmap)
 	{
@@ -758,7 +758,7 @@ public class MeshDescription
 		return "";
 	}
 
-	// Token: 0x060058DB RID: 22747 RVA: 0x00221D9C File Offset: 0x0021FF9C
+	// Token: 0x060058FB RID: 22779 RVA: 0x00223054 File Offset: 0x00221254
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Unload(ref Texture tex)
 	{
@@ -771,7 +771,7 @@ public class MeshDescription
 		}
 	}
 
-	// Token: 0x060058DC RID: 22748 RVA: 0x00221DCD File Offset: 0x0021FFCD
+	// Token: 0x060058FC RID: 22780 RVA: 0x00223085 File Offset: 0x00221285
 	public void SetTextureFilter(int _index, int anisoLevel)
 	{
 		if (this.IsSplatmap(_index) || this.bTextureArray)
@@ -782,7 +782,7 @@ public class MeshDescription
 		}
 	}
 
-	// Token: 0x060058DD RID: 22749 RVA: 0x00221E07 File Offset: 0x00220007
+	// Token: 0x060058FD RID: 22781 RVA: 0x002230BF File Offset: 0x002212BF
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetAF(Texture tex, int anisoLevel)
 	{
@@ -792,203 +792,203 @@ public class MeshDescription
 		}
 	}
 
-	// Token: 0x040044DF RID: 17631
+	// Token: 0x040044F0 RID: 17648
 	public const int cIndexOpaque = 0;
 
-	// Token: 0x040044E0 RID: 17632
+	// Token: 0x040044F1 RID: 17649
 	public const int cIndexWater = 1;
 
-	// Token: 0x040044E1 RID: 17633
+	// Token: 0x040044F2 RID: 17650
 	public const int cIndexTransparent = 2;
 
-	// Token: 0x040044E2 RID: 17634
+	// Token: 0x040044F3 RID: 17651
 	public const int cIndexGrass = 3;
 
-	// Token: 0x040044E3 RID: 17635
+	// Token: 0x040044F4 RID: 17652
 	public const int cIndexDecals = 4;
 
-	// Token: 0x040044E4 RID: 17636
+	// Token: 0x040044F5 RID: 17653
 	public const int cIndexTerrain = 5;
 
-	// Token: 0x040044E5 RID: 17637
+	// Token: 0x040044F6 RID: 17654
 	public const int cIndexCount = 6;
 
-	// Token: 0x040044E6 RID: 17638
+	// Token: 0x040044F7 RID: 17655
 	public const int MESH_OPAQUE = 0;
 
-	// Token: 0x040044E7 RID: 17639
+	// Token: 0x040044F8 RID: 17656
 	public const int MESH_WATER = 1;
 
-	// Token: 0x040044E8 RID: 17640
+	// Token: 0x040044F9 RID: 17657
 	public const int MESH_TRANSPARENT = 2;
 
-	// Token: 0x040044E9 RID: 17641
+	// Token: 0x040044FA RID: 17658
 	public const int MESH_GRASS = 3;
 
-	// Token: 0x040044EA RID: 17642
+	// Token: 0x040044FB RID: 17659
 	public const int MESH_DECALS = 4;
 
-	// Token: 0x040044EB RID: 17643
+	// Token: 0x040044FC RID: 17660
 	public const int MESH_TERRAIN = 5;
 
-	// Token: 0x040044EC RID: 17644
+	// Token: 0x040044FD RID: 17661
 	public const int MESH_MODELS = 0;
 
-	// Token: 0x040044ED RID: 17645
+	// Token: 0x040044FE RID: 17662
 	public static MeshDescription[] meshes = new MeshDescription[0];
 
-	// Token: 0x040044EE RID: 17646
+	// Token: 0x040044FF RID: 17663
 	public static int GrassQualityPlanes;
 
-	// Token: 0x040044EF RID: 17647
+	// Token: 0x04004500 RID: 17664
 	public string Name;
 
-	// Token: 0x040044F0 RID: 17648
+	// Token: 0x04004501 RID: 17665
 	public string Tag;
 
-	// Token: 0x040044F1 RID: 17649
+	// Token: 0x04004502 RID: 17666
 	public VoxelMesh.EnumMeshType meshType;
 
-	// Token: 0x040044F2 RID: 17650
+	// Token: 0x04004503 RID: 17667
 	public bool bCastShadows;
 
-	// Token: 0x040044F3 RID: 17651
+	// Token: 0x04004504 RID: 17668
 	public bool bReceiveShadows;
 
-	// Token: 0x040044F4 RID: 17652
+	// Token: 0x04004505 RID: 17669
 	public bool bHasLODs;
 
-	// Token: 0x040044F5 RID: 17653
+	// Token: 0x04004506 RID: 17670
 	public bool bUseDebugStabilityShader;
 
-	// Token: 0x040044F6 RID: 17654
+	// Token: 0x04004507 RID: 17671
 	public bool bTerrain;
 
-	// Token: 0x040044F7 RID: 17655
+	// Token: 0x04004508 RID: 17672
 	public bool bTextureArray;
 
-	// Token: 0x040044F8 RID: 17656
+	// Token: 0x04004509 RID: 17673
 	public bool bSpecularIsBlack;
 
-	// Token: 0x040044F9 RID: 17657
+	// Token: 0x0400450A RID: 17674
 	public bool CreateTextureAtlas = true;
 
-	// Token: 0x040044FA RID: 17658
+	// Token: 0x0400450B RID: 17675
 	public bool CreateSpecularMap = true;
 
-	// Token: 0x040044FB RID: 17659
+	// Token: 0x0400450C RID: 17676
 	public bool CreateNormalMap = true;
 
-	// Token: 0x040044FC RID: 17660
+	// Token: 0x0400450D RID: 17677
 	public bool CreateEmissionMap;
 
-	// Token: 0x040044FD RID: 17661
+	// Token: 0x0400450E RID: 17678
 	public bool CreateHeightMap;
 
-	// Token: 0x040044FE RID: 17662
+	// Token: 0x0400450F RID: 17679
 	public bool CreateOcclusionMap;
 
-	// Token: 0x040044FF RID: 17663
+	// Token: 0x04004510 RID: 17680
 	public string MeshLayerName;
 
-	// Token: 0x04004500 RID: 17664
+	// Token: 0x04004511 RID: 17681
 	public string ColliderLayerName;
 
-	// Token: 0x04004501 RID: 17665
+	// Token: 0x04004512 RID: 17682
 	public AssetReference PrimaryShader;
 
-	// Token: 0x04004502 RID: 17666
+	// Token: 0x04004513 RID: 17683
 	public AssetReference SecondaryShader;
 
-	// Token: 0x04004503 RID: 17667
+	// Token: 0x04004514 RID: 17684
 	public AssetReference DistantShader;
 
-	// Token: 0x04004504 RID: 17668
+	// Token: 0x04004515 RID: 17685
 	public MeshDescription.EnumRenderMode BlendMode;
 
-	// Token: 0x04004505 RID: 17669
+	// Token: 0x04004516 RID: 17686
 	public Material BaseMaterial;
 
-	// Token: 0x04004506 RID: 17670
+	// Token: 0x04004517 RID: 17687
 	public Material SecondaryMaterial;
 
-	// Token: 0x04004507 RID: 17671
+	// Token: 0x04004518 RID: 17688
 	public string TextureAtlasClass;
 
-	// Token: 0x04004508 RID: 17672
+	// Token: 0x04004519 RID: 17689
 	public Texture TexDiffuse;
 
-	// Token: 0x04004509 RID: 17673
+	// Token: 0x0400451A RID: 17690
 	public Texture TexNormal;
 
-	// Token: 0x0400450A RID: 17674
+	// Token: 0x0400451B RID: 17691
 	public Texture TexSpecular;
 
-	// Token: 0x0400450B RID: 17675
+	// Token: 0x0400451C RID: 17692
 	public Texture TexEmission;
 
-	// Token: 0x0400450C RID: 17676
+	// Token: 0x0400451D RID: 17693
 	public Texture TexHeight;
 
-	// Token: 0x0400450D RID: 17677
+	// Token: 0x0400451E RID: 17694
 	public Texture TexOcclusion;
 
-	// Token: 0x0400450E RID: 17678
+	// Token: 0x0400451F RID: 17695
 	public Texture2D TexMask;
 
-	// Token: 0x0400450F RID: 17679
+	// Token: 0x04004520 RID: 17696
 	public Texture2D TexMaskNormal;
 
-	// Token: 0x04004510 RID: 17680
+	// Token: 0x04004521 RID: 17697
 	public TextAsset MetaData;
 
-	// Token: 0x04004511 RID: 17681
+	// Token: 0x04004522 RID: 17698
 	[HideInInspector]
 	public TextureAtlas textureAtlas;
 
-	// Token: 0x04004512 RID: 17682
+	// Token: 0x04004523 RID: 17699
 	[NonSerialized]
 	public Material[] materials;
 
-	// Token: 0x04004513 RID: 17683
+	// Token: 0x04004524 RID: 17700
 	[NonSerialized]
 	public Material materialDistant;
 
-	// Token: 0x04004514 RID: 17684
+	// Token: 0x04004525 RID: 17701
 	[NonSerialized]
 	public Material[] prefabTerrainMaterials;
 
-	// Token: 0x04004515 RID: 17685
+	// Token: 0x04004526 RID: 17702
 	[NonSerialized]
 	public Material prefabTerrainMaterialDistant;
 
-	// Token: 0x04004516 RID: 17686
+	// Token: 0x04004527 RID: 17703
 	public static bool bDebugStability;
 
-	// Token: 0x02000B8A RID: 2954
+	// Token: 0x02000B8B RID: 2955
 	public enum EnumRenderMode
 	{
-		// Token: 0x04004518 RID: 17688
+		// Token: 0x04004529 RID: 17705
 		Default = -1,
-		// Token: 0x04004519 RID: 17689
+		// Token: 0x0400452A RID: 17706
 		Opaque,
-		// Token: 0x0400451A RID: 17690
+		// Token: 0x0400452B RID: 17707
 		Cutout,
-		// Token: 0x0400451B RID: 17691
+		// Token: 0x0400452C RID: 17708
 		Fade,
-		// Token: 0x0400451C RID: 17692
+		// Token: 0x0400452D RID: 17709
 		Transparent
 	}
 
-	// Token: 0x02000B8B RID: 2955
+	// Token: 0x02000B8C RID: 2956
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum ETextureType
 	{
-		// Token: 0x0400451E RID: 17694
+		// Token: 0x0400452F RID: 17711
 		Diffuse,
-		// Token: 0x0400451F RID: 17695
+		// Token: 0x04004530 RID: 17712
 		Normal,
-		// Token: 0x04004520 RID: 17696
+		// Token: 0x04004531 RID: 17713
 		Specular
 	}
 }

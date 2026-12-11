@@ -3,11 +3,11 @@ using Audio;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FDD RID: 4061
+// Token: 0x02000FDF RID: 4063
 [Preserve]
 public class XUiC_PowerTriggerWindowGroup : XUiController
 {
-	// Token: 0x06007FD2 RID: 32722 RVA: 0x0030A6E4 File Offset: 0x003088E4
+	// Token: 0x06007FF8 RID: 32760 RVA: 0x0030BF50 File Offset: 0x0030A150
 	public override void Init()
 	{
 		base.Init();
@@ -29,9 +29,9 @@ public class XUiC_PowerTriggerWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x17000F14 RID: 3860
-	// (get) Token: 0x06007FD3 RID: 32723 RVA: 0x0030A745 File Offset: 0x00308945
-	// (set) Token: 0x06007FD4 RID: 32724 RVA: 0x0030A74D File Offset: 0x0030894D
+	// Token: 0x17000F17 RID: 3863
+	// (get) Token: 0x06007FF9 RID: 32761 RVA: 0x0030BFB1 File Offset: 0x0030A1B1
+	// (set) Token: 0x06007FFA RID: 32762 RVA: 0x0030BFB9 File Offset: 0x0030A1B9
 	public TileEntityPoweredTrigger TileEntity
 	{
 		get
@@ -46,7 +46,7 @@ public class XUiC_PowerTriggerWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06007FD5 RID: 32725 RVA: 0x0030A778 File Offset: 0x00308978
+	// Token: 0x06007FFB RID: 32763 RVA: 0x0030BFE4 File Offset: 0x0030A1E4
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -74,7 +74,7 @@ public class XUiC_PowerTriggerWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06007FD6 RID: 32726 RVA: 0x0030A858 File Offset: 0x00308A58
+	// Token: 0x06007FFC RID: 32764 RVA: 0x0030C0C4 File Offset: 0x0030A2C4
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -88,7 +88,7 @@ public class XUiC_PowerTriggerWindowGroup : XUiController
 		this.TileEntity.Destroyed += this.TileEntity_Destroyed;
 	}
 
-	// Token: 0x06007FD7 RID: 32727 RVA: 0x0030A8E4 File Offset: 0x00308AE4
+	// Token: 0x06007FFD RID: 32765 RVA: 0x0030C150 File Offset: 0x0030A350
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -102,7 +102,7 @@ public class XUiC_PowerTriggerWindowGroup : XUiController
 		this.TileEntity.Destroyed -= this.TileEntity_Destroyed;
 	}
 
-	// Token: 0x06007FD8 RID: 32728 RVA: 0x0030A958 File Offset: 0x00308B58
+	// Token: 0x06007FFE RID: 32766 RVA: 0x0030C1C4 File Offset: 0x0030A3C4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TileEntity_Destroyed(ITileEntity te)
 	{
@@ -121,30 +121,30 @@ public class XUiC_PowerTriggerWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x04005EFA RID: 24314
+	// Token: 0x04005F0F RID: 24335
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_WindowNonPagingHeader nonPagingHeader;
 
-	// Token: 0x04005EFB RID: 24315
+	// Token: 0x04005F10 RID: 24336
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_PowerTriggerOptions triggerWindow;
 
-	// Token: 0x04005EFC RID: 24316
+	// Token: 0x04005F11 RID: 24337
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_CameraWindow cameraWindow;
 
-	// Token: 0x04005EFD RID: 24317
+	// Token: 0x04005F12 RID: 24338
 	public static string ID = "powertrigger";
 
-	// Token: 0x04005EFE RID: 24318
+	// Token: 0x04005F13 RID: 24339
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool activeKeyDown;
 
-	// Token: 0x04005EFF RID: 24319
+	// Token: 0x04005F14 RID: 24340
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool wasReleased;
 
-	// Token: 0x04005F00 RID: 24320
+	// Token: 0x04005F15 RID: 24341
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TileEntityPoweredTrigger tileEntity;
 }

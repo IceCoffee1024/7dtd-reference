@@ -2,18 +2,18 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FBF RID: 4031
+// Token: 0x02000FC1 RID: 4033
 [Preserve]
 public class XUiC_OptionsSelector : XUiController
 {
 	// Token: 0x140000D5 RID: 213
-	// (add) Token: 0x06007EAC RID: 32428 RVA: 0x00302944 File Offset: 0x00300B44
-	// (remove) Token: 0x06007EAD RID: 32429 RVA: 0x0030297C File Offset: 0x00300B7C
+	// (add) Token: 0x06007ED2 RID: 32466 RVA: 0x003041A8 File Offset: 0x003023A8
+	// (remove) Token: 0x06007ED3 RID: 32467 RVA: 0x003041E0 File Offset: 0x003023E0
 	public event XUiEvent_OnOptionSelectionChanged OnSelectionChanged;
 
-	// Token: 0x17000EF0 RID: 3824
-	// (get) Token: 0x06007EAE RID: 32430 RVA: 0x003029B1 File Offset: 0x00300BB1
-	// (set) Token: 0x06007EAF RID: 32431 RVA: 0x003029B9 File Offset: 0x00300BB9
+	// Token: 0x17000EF3 RID: 3827
+	// (get) Token: 0x06007ED4 RID: 32468 RVA: 0x00304215 File Offset: 0x00302415
+	// (set) Token: 0x06007ED5 RID: 32469 RVA: 0x0030421D File Offset: 0x0030241D
 	public int SelectedIndex
 	{
 		get
@@ -27,9 +27,9 @@ public class XUiC_OptionsSelector : XUiController
 		}
 	}
 
-	// Token: 0x17000EF1 RID: 3825
-	// (get) Token: 0x06007EB0 RID: 32432 RVA: 0x003029C9 File Offset: 0x00300BC9
-	// (set) Token: 0x06007EB1 RID: 32433 RVA: 0x003029D6 File Offset: 0x00300BD6
+	// Token: 0x17000EF4 RID: 3828
+	// (get) Token: 0x06007ED6 RID: 32470 RVA: 0x0030422D File Offset: 0x0030242D
+	// (set) Token: 0x06007ED7 RID: 32471 RVA: 0x0030423A File Offset: 0x0030243A
 	public string Title
 	{
 		get
@@ -42,7 +42,7 @@ public class XUiC_OptionsSelector : XUiController
 		}
 	}
 
-	// Token: 0x06007EB2 RID: 32434 RVA: 0x003029E4 File Offset: 0x00300BE4
+	// Token: 0x06007ED8 RID: 32472 RVA: 0x00304248 File Offset: 0x00302448
 	public override void Init()
 	{
 		base.Init();
@@ -58,7 +58,7 @@ public class XUiC_OptionsSelector : XUiController
 		this.textArea.ViewComponent.Size = new Vector2i(base.ViewComponent.Size.x - 80, this.textArea.ViewComponent.Size.y);
 	}
 
-	// Token: 0x06007EB3 RID: 32435 RVA: 0x00302B23 File Offset: 0x00300D23
+	// Token: 0x06007ED9 RID: 32473 RVA: 0x00304387 File Offset: 0x00302587
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void HandleSelectionChangedEvent()
 	{
@@ -68,7 +68,7 @@ public class XUiC_OptionsSelector : XUiController
 		}
 	}
 
-	// Token: 0x06007EB4 RID: 32436 RVA: 0x00302B40 File Offset: 0x00300D40
+	// Token: 0x06007EDA RID: 32474 RVA: 0x003043A4 File Offset: 0x003025A4
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -90,21 +90,21 @@ public class XUiC_OptionsSelector : XUiController
 		}
 	}
 
-	// Token: 0x06007EB5 RID: 32437 RVA: 0x00302BE5 File Offset: 0x00300DE5
+	// Token: 0x06007EDB RID: 32475 RVA: 0x00304449 File Offset: 0x00302649
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void HandleLeftArrowOnPress(XUiController _sender, int _mouseButton)
 	{
 		this.CycleLeft();
 	}
 
-	// Token: 0x06007EB6 RID: 32438 RVA: 0x00302BEE File Offset: 0x00300DEE
+	// Token: 0x06007EDC RID: 32476 RVA: 0x00304452 File Offset: 0x00302652
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void HandleRightArrowOnPress(XUiController _sender, int _mouseButton)
 	{
 		this.CycleRight();
 	}
 
-	// Token: 0x06007EB7 RID: 32439 RVA: 0x00302BF8 File Offset: 0x00300DF8
+	// Token: 0x06007EDD RID: 32477 RVA: 0x0030445C File Offset: 0x0030265C
 	public bool CycleLeft()
 	{
 		this.SelectedIndex -= this.Step;
@@ -124,7 +124,7 @@ public class XUiC_OptionsSelector : XUiController
 		return true;
 	}
 
-	// Token: 0x06007EB8 RID: 32440 RVA: 0x00302C50 File Offset: 0x00300E50
+	// Token: 0x06007EDE RID: 32478 RVA: 0x003044B4 File Offset: 0x003026B4
 	public bool CycleRight()
 	{
 		this.SelectedIndex += this.Step;
@@ -144,7 +144,7 @@ public class XUiC_OptionsSelector : XUiController
 		return true;
 	}
 
-	// Token: 0x06007EB9 RID: 32441 RVA: 0x00302CB2 File Offset: 0x00300EB2
+	// Token: 0x06007EDF RID: 32479 RVA: 0x00304516 File Offset: 0x00302716
 	public void SetIndex(int newIndex)
 	{
 		if (this.SelectedIndex != newIndex)
@@ -154,7 +154,7 @@ public class XUiC_OptionsSelector : XUiController
 		}
 	}
 
-	// Token: 0x06007EBA RID: 32442 RVA: 0x00302CCA File Offset: 0x00300ECA
+	// Token: 0x06007EE0 RID: 32480 RVA: 0x0030452E File Offset: 0x0030272E
 	public void ClearItems()
 	{
 		this.items.Clear();
@@ -163,7 +163,7 @@ public class XUiC_OptionsSelector : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007EBB RID: 32443 RVA: 0x00302CEC File Offset: 0x00300EEC
+	// Token: 0x06007EE1 RID: 32481 RVA: 0x00304550 File Offset: 0x00302750
 	public int AddItem(string item)
 	{
 		this.items.Add(item);
@@ -172,53 +172,53 @@ public class XUiC_OptionsSelector : XUiController
 		return this.items.Count - 1;
 	}
 
-	// Token: 0x04005DF6 RID: 24054
+	// Token: 0x04005E0B RID: 24075
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiController leftArrow;
 
-	// Token: 0x04005DF7 RID: 24055
+	// Token: 0x04005E0C RID: 24076
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiController rightArrow;
 
-	// Token: 0x04005DF8 RID: 24056
+	// Token: 0x04005E0D RID: 24077
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiController textArea;
 
-	// Token: 0x04005DF9 RID: 24057
+	// Token: 0x04005E0E RID: 24078
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiV_Label lblTitle;
 
-	// Token: 0x04005DFA RID: 24058
+	// Token: 0x04005E0F RID: 24079
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiV_Label lblSelected;
 
-	// Token: 0x04005DFB RID: 24059
+	// Token: 0x04005E10 RID: 24080
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiView clickable;
 
-	// Token: 0x04005DFC RID: 24060
+	// Token: 0x04005E11 RID: 24081
 	public XUiC_OptionsSelector.BoundsHandlingTypes BoundsHandling = XUiC_OptionsSelector.BoundsHandlingTypes.Wrap;
 
-	// Token: 0x04005DFD RID: 24061
+	// Token: 0x04005E12 RID: 24082
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int selectedIndex = 1;
 
-	// Token: 0x04005DFE RID: 24062
+	// Token: 0x04005E13 RID: 24083
 	public int MaxCount = 1;
 
-	// Token: 0x04005DFF RID: 24063
+	// Token: 0x04005E14 RID: 24084
 	public int Step = 1;
 
-	// Token: 0x04005E00 RID: 24064
+	// Token: 0x04005E15 RID: 24085
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<string> items = new List<string>();
 
-	// Token: 0x02000FC0 RID: 4032
+	// Token: 0x02000FC2 RID: 4034
 	public enum BoundsHandlingTypes
 	{
-		// Token: 0x04005E02 RID: 24066
+		// Token: 0x04005E17 RID: 24087
 		Clamp,
-		// Token: 0x04005E03 RID: 24067
+		// Token: 0x04005E18 RID: 24088
 		Wrap
 	}
 }

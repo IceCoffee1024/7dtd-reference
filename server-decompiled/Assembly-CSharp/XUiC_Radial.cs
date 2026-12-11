@@ -6,12 +6,12 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200101F RID: 4127
+// Token: 0x02001021 RID: 4129
 [Preserve]
 public class XUiC_Radial : XUiController
 {
-	// Token: 0x17000F47 RID: 3911
-	// (get) Token: 0x060081AE RID: 33198 RVA: 0x003154C8 File Offset: 0x003136C8
+	// Token: 0x17000F4A RID: 3914
+	// (get) Token: 0x060081D4 RID: 33236 RVA: 0x00316D4C File Offset: 0x00314F4C
 	public XUiC_RadialEntry mCurrentlySelectedEntry
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -25,7 +25,7 @@ public class XUiC_Radial : XUiController
 		}
 	}
 
-	// Token: 0x060081AF RID: 33199 RVA: 0x003154F4 File Offset: 0x003136F4
+	// Token: 0x060081D5 RID: 33237 RVA: 0x00316D78 File Offset: 0x00314F78
 	public override void Init()
 	{
 		base.Init();
@@ -42,14 +42,14 @@ public class XUiC_Radial : XUiController
 		this.xui.RadialWindow = this;
 	}
 
-	// Token: 0x060081B0 RID: 33200 RVA: 0x003155A4 File Offset: 0x003137A4
+	// Token: 0x060081D6 RID: 33238 RVA: 0x00316E28 File Offset: 0x00315028
 	public override void Cleanup()
 	{
 		base.Cleanup();
 		this.xui.RadialWindow = null;
 	}
 
-	// Token: 0x060081B1 RID: 33201 RVA: 0x003155B8 File Offset: 0x003137B8
+	// Token: 0x060081D7 RID: 33239 RVA: 0x00316E3C File Offset: 0x0031503C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void XUiC_Radial_OnPress(XUiC_RadialEntry _sender)
 	{
@@ -57,7 +57,7 @@ public class XUiC_Radial : XUiController
 		this.CallContextAction();
 	}
 
-	// Token: 0x060081B2 RID: 33202 RVA: 0x003155CC File Offset: 0x003137CC
+	// Token: 0x060081D8 RID: 33240 RVA: 0x00316E50 File Offset: 0x00315050
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void XUiC_Radial_OnHover(XUiController _sender, bool _isOver)
 	{
@@ -72,14 +72,14 @@ public class XUiC_Radial : XUiController
 		this.selectedIndex = int.MinValue;
 	}
 
-	// Token: 0x060081B3 RID: 33203 RVA: 0x0031560B File Offset: 0x0031380B
+	// Token: 0x060081D9 RID: 33241 RVA: 0x00316E8F File Offset: 0x0031508F
 	public void Open()
 	{
 		this.openTime = Time.time;
 		this.isOpenRequested = true;
 	}
 
-	// Token: 0x060081B4 RID: 33204 RVA: 0x00315620 File Offset: 0x00313820
+	// Token: 0x060081DA RID: 33242 RVA: 0x00316EA4 File Offset: 0x003150A4
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -104,7 +104,7 @@ public class XUiC_Radial : XUiController
 		this.xui.playerUI.entityPlayer.ClearMovementInputs();
 	}
 
-	// Token: 0x060081B5 RID: 33205 RVA: 0x00315738 File Offset: 0x00313938
+	// Token: 0x060081DB RID: 33243 RVA: 0x00316FBC File Offset: 0x003151BC
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -122,7 +122,7 @@ public class XUiC_Radial : XUiController
 		this.xui.playerUI.CursorController.SetCursorHidden(false);
 	}
 
-	// Token: 0x060081B6 RID: 33206 RVA: 0x003157D0 File Offset: 0x003139D0
+	// Token: 0x060081DC RID: 33244 RVA: 0x00317054 File Offset: 0x00315254
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -190,21 +190,21 @@ public class XUiC_Radial : XUiController
 		}
 	}
 
-	// Token: 0x060081B7 RID: 33207 RVA: 0x0031591C File Offset: 0x00313B1C
+	// Token: 0x060081DD RID: 33245 RVA: 0x003171A0 File Offset: 0x003153A0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool radialButtonPressed(PlayerActionsLocal _actionSet)
 	{
 		return _actionSet.Activate.IsPressed || _actionSet.PermanentActions.Activate.IsPressed || _actionSet.Reload.IsPressed || _actionSet.PermanentActions.Reload.IsPressed || _actionSet.ToggleFlashlight.IsPressed || _actionSet.PermanentActions.ToggleFlashlight.IsPressed || _actionSet.Inventory.IsPressed || _actionSet.VehicleActions.Inventory.IsPressed || _actionSet.PermanentActions.Inventory.IsPressed || _actionSet.Swap.IsPressed || _actionSet.PermanentActions.Swap.IsPressed || _actionSet.InventorySlotLeft.IsPressed || _actionSet.InventorySlotRight.IsPressed || _actionSet.QuickMenu.IsPressed || _actionSet.PermanentActions.QuickMenu.IsPressed;
 	}
 
-	// Token: 0x060081B8 RID: 33208 RVA: 0x00315A23 File Offset: 0x00313C23
+	// Token: 0x060081DE RID: 33246 RVA: 0x003172A7 File Offset: 0x003154A7
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool radialButtonIsLeftSide(PlayerActionsLocal _actionSet)
 	{
 		return _actionSet.ToggleFlashlight.IsPressed || _actionSet.PermanentActions.ToggleFlashlight.IsPressed;
 	}
 
-	// Token: 0x060081B9 RID: 33209 RVA: 0x00315A44 File Offset: 0x00313C44
+	// Token: 0x060081DF RID: 33247 RVA: 0x003172C8 File Offset: 0x003154C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CallContextAction()
 	{
@@ -248,7 +248,7 @@ public class XUiC_Radial : XUiController
 		commandHandlerDelegate(this, commandIndex, radialContextAbs);
 	}
 
-	// Token: 0x060081BA RID: 33210 RVA: 0x00315B10 File Offset: 0x00313D10
+	// Token: 0x060081E0 RID: 33248 RVA: 0x00317394 File Offset: 0x00315594
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Close()
 	{
@@ -264,7 +264,7 @@ public class XUiC_Radial : XUiController
 		this.xui.playerUI.windowManager.Close(this.windowGroup, false);
 	}
 
-	// Token: 0x060081BB RID: 33211 RVA: 0x00315B7C File Offset: 0x00313D7C
+	// Token: 0x060081E1 RID: 33249 RVA: 0x00317400 File Offset: 0x00315600
 	public void ResetRadialEntries()
 	{
 		for (int i = 0; i < this.menuItemState.Length; i++)
@@ -274,7 +274,7 @@ public class XUiC_Radial : XUiController
 		}
 	}
 
-	// Token: 0x060081BC RID: 33212 RVA: 0x00315BB4 File Offset: 0x00313DB4
+	// Token: 0x060081E2 RID: 33250 RVA: 0x00317438 File Offset: 0x00315638
 	public void SetCommonData(UIUtils.ButtonIcon _controllerButtonForSelect, XUiC_Radial.CommandHandlerDelegate _commandHandlerFunc, XUiC_Radial.RadialContextAbs _context = null, int _preSelectedCommandIndex = -1, bool _hasSpecialActionPriorToRadialVisibility = false, XUiC_Radial.RadialStillValidDelegate _radialValidityCallback = null)
 	{
 		this.updateRadialButtonPositions();
@@ -324,7 +324,7 @@ public class XUiC_Radial : XUiController
 		}
 	}
 
-	// Token: 0x060081BD RID: 33213 RVA: 0x00315CC5 File Offset: 0x00313EC5
+	// Token: 0x060081E3 RID: 33251 RVA: 0x00317549 File Offset: 0x00315749
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DefaultSelect()
 	{
@@ -332,7 +332,7 @@ public class XUiC_Radial : XUiController
 		this.ResetIconsScale();
 	}
 
-	// Token: 0x060081BE RID: 33214 RVA: 0x00315CD4 File Offset: 0x00313ED4
+	// Token: 0x060081E4 RID: 33252 RVA: 0x00317558 File Offset: 0x00315758
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CalculateSelectionFromController(PlayerActionsLocal _actionSet)
 	{
@@ -369,7 +369,7 @@ public class XUiC_Radial : XUiController
 		}
 	}
 
-	// Token: 0x060081BF RID: 33215 RVA: 0x00315DF4 File Offset: 0x00313FF4
+	// Token: 0x060081E5 RID: 33253 RVA: 0x00317678 File Offset: 0x00315878
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ResetIconsScale()
 	{
@@ -379,7 +379,7 @@ public class XUiC_Radial : XUiController
 		}
 	}
 
-	// Token: 0x060081C0 RID: 33216 RVA: 0x00315E24 File Offset: 0x00314024
+	// Token: 0x060081E6 RID: 33254 RVA: 0x003176A8 File Offset: 0x003158A8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SelectionEffect(XUiC_RadialEntry _entry, bool _selected)
 	{
@@ -405,7 +405,7 @@ public class XUiC_Radial : XUiController
 		this.selectionText.Text = "";
 	}
 
-	// Token: 0x060081C1 RID: 33217 RVA: 0x00315EA2 File Offset: 0x003140A2
+	// Token: 0x060081E7 RID: 33255 RVA: 0x00317726 File Offset: 0x00315926
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetHovered(XUiC_RadialEntry _newSelected)
 	{
@@ -417,7 +417,7 @@ public class XUiC_Radial : XUiController
 		}
 	}
 
-	// Token: 0x060081C2 RID: 33218 RVA: 0x00315EDC File Offset: 0x003140DC
+	// Token: 0x060081E8 RID: 33256 RVA: 0x00317760 File Offset: 0x00315960
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int currentEnabledEntriesCount()
 	{
@@ -432,13 +432,13 @@ public class XUiC_Radial : XUiController
 		return num;
 	}
 
-	// Token: 0x060081C3 RID: 33219 RVA: 0x00315F0D File Offset: 0x0031410D
+	// Token: 0x060081E9 RID: 33257 RVA: 0x00317791 File Offset: 0x00315991
 	public void CreateRadialEntry(int _commandIdx, string _icon, string _atlas = "UIAtlas", string _text = "", string _selectionText = "", bool _highlighted = false)
 	{
 		this.CreateRadialEntry(_commandIdx, _icon, Color.white, _atlas, _text, _selectionText, _highlighted);
 	}
 
-	// Token: 0x060081C4 RID: 33220 RVA: 0x00315F24 File Offset: 0x00314124
+	// Token: 0x060081EA RID: 33258 RVA: 0x003177A8 File Offset: 0x003159A8
 	public void CreateRadialEntry(int _commandIdx, string _icon, Color _iconColor, string _atlas = "UIAtlas", string _text = "", string _selectionText = "", bool _highlighted = false)
 	{
 		int num = this.currentEnabledEntriesCount();
@@ -456,7 +456,7 @@ public class XUiC_Radial : XUiController
 		xuiC_RadialEntry.SelectionText = _selectionText;
 	}
 
-	// Token: 0x060081C5 RID: 33221 RVA: 0x00315F84 File Offset: 0x00314184
+	// Token: 0x060081EB RID: 33259 RVA: 0x00317808 File Offset: 0x00315A08
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void updateRadialButtonPositions()
 	{
@@ -474,14 +474,14 @@ public class XUiC_Radial : XUiController
 		}
 	}
 
-	// Token: 0x060081C6 RID: 33222 RVA: 0x00316034 File Offset: 0x00314234
+	// Token: 0x060081EC RID: 33260 RVA: 0x003178B8 File Offset: 0x00315AB8
 	public static bool RadialValidSameHoldingSlotIndex(XUiC_Radial _sender, XUiC_Radial.RadialContextAbs _context)
 	{
 		XUiC_Radial.RadialContextHoldingSlotIndex radialContextHoldingSlotIndex = _context as XUiC_Radial.RadialContextHoldingSlotIndex;
 		return radialContextHoldingSlotIndex != null && _sender.xui.playerUI.entityPlayer.inventory.holdingItemIdx == radialContextHoldingSlotIndex.ItemSlotIndex;
 	}
 
-	// Token: 0x060081C7 RID: 33223 RVA: 0x00316070 File Offset: 0x00314270
+	// Token: 0x060081ED RID: 33261 RVA: 0x003178F4 File Offset: 0x00315AF4
 	public void SetCurrentBlockData(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityPlayerLocal _entityFocusing)
 	{
 		this.ResetRadialEntries();
@@ -509,7 +509,7 @@ public class XUiC_Radial : XUiController
 		this.SetCommonData(UIUtils.GetButtonIconForAction(this.xui.playerUI.playerInput.Activate), new XUiC_Radial.CommandHandlerDelegate(this.handleBlockCommand), new XUiC_Radial.RadialContextBlock(_blockPos, _blockValue, _entityFocusing, blockActivationCommands, customCmds), -1, false, null);
 	}
 
-	// Token: 0x060081C8 RID: 33224 RVA: 0x003161C4 File Offset: 0x003143C4
+	// Token: 0x060081EE RID: 33262 RVA: 0x00317A48 File Offset: 0x00315C48
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void handleBlockCommand(XUiC_Radial _sender, int _commandIndex, XUiC_Radial.RadialContextAbs _context)
 	{
@@ -537,7 +537,7 @@ public class XUiC_Radial : XUiController
 		GameEventManager.Current.HandleAction(blockActivationCommand.eventName, null, radialContextBlock.EntityFocusing, false, radialContextBlock.BlockPos, "", "", false, true, "", null, null);
 	}
 
-	// Token: 0x060081C9 RID: 33225 RVA: 0x00316300 File Offset: 0x00314500
+	// Token: 0x060081EF RID: 33263 RVA: 0x00317B84 File Offset: 0x00315D84
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void EventData_Event(TimerEventData timerData)
 	{
@@ -548,7 +548,7 @@ public class XUiC_Radial : XUiController
 		GameEventManager.Current.HandleAction(text, null, entityPlayerLocal, false, vector3i, "", "", false, true, "", null, null);
 	}
 
-	// Token: 0x060081CA RID: 33226 RVA: 0x0031635C File Offset: 0x0031455C
+	// Token: 0x060081F0 RID: 33264 RVA: 0x00317BE0 File Offset: 0x00315DE0
 	public void SetCurrentEntityData(Entity _entity, EntityAlive _entityFocusing)
 	{
 		this.ResetRadialEntries();
@@ -572,7 +572,7 @@ public class XUiC_Radial : XUiController
 		this.SetCommonData(UIUtils.GetButtonIconForAction(this.xui.playerUI.playerInput.Activate), new XUiC_Radial.CommandHandlerDelegate(this.handleEntityCommand), new XUiC_Radial.RadialContextEntity(default(Vector3i), _entityFocusing, _entity, list.ToArray()), -1, false, null);
 	}
 
-	// Token: 0x060081CB RID: 33227 RVA: 0x00316444 File Offset: 0x00314644
+	// Token: 0x060081F1 RID: 33265 RVA: 0x00317CC8 File Offset: 0x00315EC8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void handleEntityCommand(XUiC_Radial _sender, int _commandIndex, XUiC_Radial.RadialContextAbs _context)
 	{
@@ -594,7 +594,7 @@ public class XUiC_Radial : XUiController
 		radialContextEntity.EntityFocused.ActivateEntityCommand(entityActivationCommand, entityPlayerLocal);
 	}
 
-	// Token: 0x060081CC RID: 33228 RVA: 0x003164AC File Offset: 0x003146AC
+	// Token: 0x060081F2 RID: 33266 RVA: 0x00317D30 File Offset: 0x00315F30
 	public void SetActivatableItemData(EntityPlayerLocal _epl)
 	{
 		this.ResetRadialEntries();
@@ -607,7 +607,7 @@ public class XUiC_Radial : XUiController
 		this.SetCommonData(UIUtils.GetButtonIconForAction(_epl.playerInput.Activate), new XUiC_Radial.CommandHandlerDelegate(this.handleActivatableItemCommand), new XUiC_Radial.RadialContextHoldingSlotIndex(_epl.inventory.holdingItemIdx), -1, false, new XUiC_Radial.RadialStillValidDelegate(XUiC_Radial.RadialValidSameHoldingSlotIndex));
 	}
 
-	// Token: 0x060081CD RID: 33229 RVA: 0x00316584 File Offset: 0x00314784
+	// Token: 0x060081F3 RID: 33267 RVA: 0x00317E08 File Offset: 0x00316008
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void handleActivatableItemCommand(XUiC_Radial _sender, int _commandIndex, XUiC_Radial.RadialContextAbs _context)
 	{
@@ -632,7 +632,7 @@ public class XUiC_Radial : XUiController
 		entityPlayer.inventory.CallOnToolbeltChangedInternal();
 	}
 
-	// Token: 0x060081CE RID: 33230 RVA: 0x00316678 File Offset: 0x00314878
+	// Token: 0x060081F4 RID: 33268 RVA: 0x00317EFC File Offset: 0x003160FC
 	public void SetupMenuData()
 	{
 		this.ResetRadialEntries();
@@ -662,7 +662,7 @@ public class XUiC_Radial : XUiController
 		this.SetCommonData(UIUtils.GetButtonIconForAction(this.xui.playerUI.playerInput.Inventory), new XUiC_Radial.CommandHandlerDelegate(this.handleMenuCommand), null, -1, false, null);
 	}
 
-	// Token: 0x060081CF RID: 33231 RVA: 0x0031684C File Offset: 0x00314A4C
+	// Token: 0x060081F5 RID: 33269 RVA: 0x003180D0 File Offset: 0x003162D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void handleMenuCommand(XUiC_Radial _sender, int _commandIndex, XUiC_Radial.RadialContextAbs _context)
 	{
@@ -708,7 +708,7 @@ public class XUiC_Radial : XUiController
 		}
 	}
 
-	// Token: 0x060081D0 RID: 33232 RVA: 0x00316938 File Offset: 0x00314B38
+	// Token: 0x060081F6 RID: 33270 RVA: 0x003181BC File Offset: 0x003163BC
 	public void SetupToolbeltMenu(int _direction)
 	{
 		this.toolbeltSwapDirection = _direction;
@@ -729,7 +729,7 @@ public class XUiC_Radial : XUiController
 		this.SetCommonData(UIUtils.GetButtonIconForAction(this.xui.playerUI.playerInput.Swap), new XUiC_Radial.CommandHandlerDelegate(this.HandleToolbeltCommand), null, -1, false, null);
 	}
 
-	// Token: 0x060081D1 RID: 33233 RVA: 0x00316A5C File Offset: 0x00314C5C
+	// Token: 0x060081F7 RID: 33271 RVA: 0x003182E0 File Offset: 0x003164E0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleToolbeltCommand(XUiC_Radial _sender, int _commandIndex, XUiC_Radial.RadialContextAbs _context)
 	{
@@ -773,7 +773,7 @@ public class XUiC_Radial : XUiController
 		}
 	}
 
-	// Token: 0x060081D2 RID: 33234 RVA: 0x00316B84 File Offset: 0x00314D84
+	// Token: 0x060081F8 RID: 33272 RVA: 0x00318408 File Offset: 0x00316608
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool getBasicBlockInfo(out EntityPlayerLocal _epl, out ItemInventoryData _ibid, out Block _blockHolding, out Block _blockSelectedShape, out bool _hasAutoRotation, out bool _onlySimpleRotations, out bool _hasCopyRotation, out bool _allowShapes, out bool _hasCopyAutoShape, out bool _hasCopyShapeLegacy, out bool _allowPainting, out bool _allowProp, out BlockPlacement.EnumPlacement _blockPlacement)
 	{
@@ -818,7 +818,7 @@ public class XUiC_Radial : XUiController
 		return true;
 	}
 
-	// Token: 0x060081D3 RID: 33235 RVA: 0x00316D88 File Offset: 0x00314F88
+	// Token: 0x060081F9 RID: 33273 RVA: 0x0031860C File Offset: 0x0031680C
 	public void SetupBlockShapeData()
 	{
 		this.ResetRadialEntries();
@@ -878,7 +878,7 @@ public class XUiC_Radial : XUiController
 		this.SetCommonData(UIUtils.GetButtonIconForAction(this.xui.playerUI.playerInput.Activate), new XUiC_Radial.CommandHandlerDelegate(this.handleBlockShapeCommand), new XUiC_Radial.RadialContextHoldingSlotIndex(entityPlayerLocal.inventory.holdingItemIdx), -1, true, new XUiC_Radial.RadialStillValidDelegate(XUiC_Radial.RadialValidSameHoldingSlotIndex));
 	}
 
-	// Token: 0x060081D4 RID: 33236 RVA: 0x00316FF4 File Offset: 0x003151F4
+	// Token: 0x060081FA RID: 33274 RVA: 0x00318878 File Offset: 0x00316A78
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void handleBlockShapeCommand(XUiC_Radial _sender, int _commandIndex, XUiC_Radial.RadialContextAbs _context)
 	{
@@ -984,7 +984,7 @@ public class XUiC_Radial : XUiController
 		}
 	}
 
-	// Token: 0x060081D5 RID: 33237 RVA: 0x00317220 File Offset: 0x00315420
+	// Token: 0x060081FB RID: 33275 RVA: 0x00318AA4 File Offset: 0x00316CA4
 	public void SetupQuickActionsMenu(EntityPlayerLocal _epl)
 	{
 		this.ResetRadialEntries();
@@ -1017,7 +1017,7 @@ public class XUiC_Radial : XUiController
 		this.SetCommonData(UIUtils.GetButtonIconForAction(this.xui.playerUI.playerInput.PermanentActions.QuickMenu), new XUiC_Radial.CommandHandlerDelegate(this.HandleQuickActionsCommand), null, -1, false, null);
 	}
 
-	// Token: 0x060081D6 RID: 33238 RVA: 0x00317420 File Offset: 0x00315620
+	// Token: 0x060081FC RID: 33276 RVA: 0x00318CA4 File Offset: 0x00316EA4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleQuickActionsCommand(XUiC_Radial _sender, int _commandIndex, XUiC_Radial.RadialContextAbs _context)
 	{
@@ -1062,7 +1062,7 @@ public class XUiC_Radial : XUiController
 		}
 	}
 
-	// Token: 0x060081D8 RID: 33240 RVA: 0x003174EC File Offset: 0x003156EC
+	// Token: 0x060081FE RID: 33278 RVA: 0x00318D70 File Offset: 0x00316F70
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void <handleBlockShapeCommand>g__copyShape|72_0(EntityPlayerLocal _epl, bool _hasCopyAutoShape, Block _block, Block _targetedBlock, ItemInventoryData _ibid)
@@ -1082,7 +1082,7 @@ public class XUiC_Radial : XUiController
 		}
 	}
 
-	// Token: 0x060081D9 RID: 33241 RVA: 0x00317592 File Offset: 0x00315792
+	// Token: 0x060081FF RID: 33279 RVA: 0x00318E16 File Offset: 0x00317016
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static void <handleBlockShapeCommand>g__copyRotation|72_1(ItemInventoryData _ibid, BlockValue _bvLookingAt)
@@ -1091,144 +1091,144 @@ public class XUiC_Radial : XUiController
 		_ibid.mode = BlockPlacement.EnumRotationMode.Advanced;
 	}
 
-	// Token: 0x04006040 RID: 24640
+	// Token: 0x04006055 RID: 24661
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_RadialEntry[] menuItem;
 
-	// Token: 0x04006041 RID: 24641
+	// Token: 0x04006056 RID: 24662
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool[] menuItemState;
 
-	// Token: 0x04006042 RID: 24642
+	// Token: 0x04006057 RID: 24663
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int selectedIndex;
 
-	// Token: 0x04006043 RID: 24643
+	// Token: 0x04006058 RID: 24664
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hasSpecialActionPriorToRadialVisibility;
 
-	// Token: 0x04006044 RID: 24644
+	// Token: 0x04006059 RID: 24665
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_Radial.RadialContextAbs context;
 
-	// Token: 0x04006045 RID: 24645
+	// Token: 0x0400605A RID: 24666
 	[PublicizedFrom(EAccessModifier.Private)]
 	public UIUtils.ButtonIcon selectionControllerButton;
 
-	// Token: 0x04006046 RID: 24646
+	// Token: 0x0400605B RID: 24667
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_Radial.CommandHandlerDelegate commandHandler;
 
-	// Token: 0x04006047 RID: 24647
+	// Token: 0x0400605C RID: 24668
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_Radial.RadialStillValidDelegate validCheckDelegate;
 
-	// Token: 0x04006048 RID: 24648
+	// Token: 0x0400605D RID: 24669
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isOpenRequested;
 
-	// Token: 0x04006049 RID: 24649
+	// Token: 0x0400605E RID: 24670
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float displayDelay = 0.25f;
 
-	// Token: 0x0400604A RID: 24650
+	// Token: 0x0400605F RID: 24671
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float openTime;
 
-	// Token: 0x0400604B RID: 24651
+	// Token: 0x04006060 RID: 24672
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cRadialSelectedScale = 1.5f;
 
-	// Token: 0x0400604C RID: 24652
+	// Token: 0x04006061 RID: 24673
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool showingCallouts;
 
-	// Token: 0x0400604D RID: 24653
+	// Token: 0x04006062 RID: 24674
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label selectionText;
 
-	// Token: 0x0400604E RID: 24654
+	// Token: 0x04006063 RID: 24675
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<ItemValue> activatableItemPool = new List<ItemValue>();
 
-	// Token: 0x0400604F RID: 24655
+	// Token: 0x04006064 RID: 24676
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int toolbeltSwapDirection;
 
-	// Token: 0x04006050 RID: 24656
+	// Token: 0x04006065 RID: 24677
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int BLOCK_SHAPE_COMMAND_ALL_BLOCKS = 0;
 
-	// Token: 0x04006051 RID: 24657
+	// Token: 0x04006066 RID: 24678
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int BLOCK_SHAPE_COMMAND_COPY_SHAPE = 1;
 
-	// Token: 0x04006052 RID: 24658
+	// Token: 0x04006067 RID: 24679
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int BLOCK_SHAPE_COMMAND_ROTATE_SIMPLE = 2;
 
-	// Token: 0x04006053 RID: 24659
+	// Token: 0x04006068 RID: 24680
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int BLOCK_SHAPE_COMMAND_ROTATE_ADVANCED = 3;
 
-	// Token: 0x04006054 RID: 24660
+	// Token: 0x04006069 RID: 24681
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int BLOCK_SHAPE_COMMAND_ROTATE_ON_FACE = 4;
 
-	// Token: 0x04006055 RID: 24661
+	// Token: 0x0400606A RID: 24682
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int BLOCK_SHAPE_COMMAND_ROTATE_AUTO = 5;
 
-	// Token: 0x04006056 RID: 24662
+	// Token: 0x0400606B RID: 24683
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int BLOCK_SHAPE_COMMAND_PAINT_COPY_BLOCK = 6;
 
-	// Token: 0x04006057 RID: 24663
+	// Token: 0x0400606C RID: 24684
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int BLOCK_SHAPE_COMMAND_PAINT_MATERIALS = 7;
 
-	// Token: 0x04006058 RID: 24664
+	// Token: 0x0400606D RID: 24685
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int BLOCK_SHAPE_COMMAND_COPY_SHAPE_AND_ROTATION = 8;
 
-	// Token: 0x04006059 RID: 24665
+	// Token: 0x0400606E RID: 24686
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int BLOCK_SHAPE_COMMAND_PLACEMENT_VOXEL = 9;
 
-	// Token: 0x0400605A RID: 24666
+	// Token: 0x0400606F RID: 24687
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int BLOCK_SHAPE_COMMAND_PLACEMENT_FREE = 10;
 
-	// Token: 0x02001020 RID: 4128
-	// (Invoke) Token: 0x060081DB RID: 33243
+	// Token: 0x02001022 RID: 4130
+	// (Invoke) Token: 0x06008201 RID: 33281
 	public delegate void CommandHandlerDelegate(XUiC_Radial _xuiRadial, int _commandIndex, XUiC_Radial.RadialContextAbs _context);
 
-	// Token: 0x02001021 RID: 4129
-	// (Invoke) Token: 0x060081DF RID: 33247
+	// Token: 0x02001023 RID: 4131
+	// (Invoke) Token: 0x06008205 RID: 33285
 	public delegate bool RadialStillValidDelegate(XUiC_Radial _xuiRadial, XUiC_Radial.RadialContextAbs _context);
 
-	// Token: 0x02001022 RID: 4130
+	// Token: 0x02001024 RID: 4132
 	public class RadialContextAbs
 	{
 	}
 
-	// Token: 0x02001023 RID: 4131
+	// Token: 0x02001025 RID: 4133
 	public class RadialContextHoldingSlotIndex : XUiC_Radial.RadialContextAbs
 	{
-		// Token: 0x060081E3 RID: 33251 RVA: 0x003175A8 File Offset: 0x003157A8
+		// Token: 0x06008209 RID: 33289 RVA: 0x00318E2C File Offset: 0x0031702C
 		public RadialContextHoldingSlotIndex(int _itemSlotIndex)
 		{
 			this.ItemSlotIndex = _itemSlotIndex;
 		}
 
-		// Token: 0x0400605B RID: 24667
+		// Token: 0x04006070 RID: 24688
 		public readonly int ItemSlotIndex;
 	}
 
-	// Token: 0x02001024 RID: 4132
+	// Token: 0x02001026 RID: 4134
 	public class RadialContextBlock : XUiC_Radial.RadialContextAbs
 	{
-		// Token: 0x060081E4 RID: 33252 RVA: 0x003175B7 File Offset: 0x003157B7
+		// Token: 0x0600820A RID: 33290 RVA: 0x00318E3B File Offset: 0x0031703B
 		public RadialContextBlock(Vector3i _blockPos, BlockValue _blockValue, EntityPlayerLocal _entityFocusing, BlockActivationCommand[] _commands, BlockActivationCommand[] _customCommands)
 		{
 			this.BlockPos = _blockPos;
@@ -1238,26 +1238,26 @@ public class XUiC_Radial : XUiController
 			this.CustomCommands = _customCommands;
 		}
 
-		// Token: 0x0400605C RID: 24668
+		// Token: 0x04006071 RID: 24689
 		public readonly Vector3i BlockPos;
 
-		// Token: 0x0400605D RID: 24669
+		// Token: 0x04006072 RID: 24690
 		public readonly BlockValue BlockValue;
 
-		// Token: 0x0400605E RID: 24670
+		// Token: 0x04006073 RID: 24691
 		public readonly EntityPlayerLocal EntityFocusing;
 
-		// Token: 0x0400605F RID: 24671
+		// Token: 0x04006074 RID: 24692
 		public readonly BlockActivationCommand[] Commands;
 
-		// Token: 0x04006060 RID: 24672
+		// Token: 0x04006075 RID: 24693
 		public readonly BlockActivationCommand[] CustomCommands;
 	}
 
-	// Token: 0x02001025 RID: 4133
+	// Token: 0x02001027 RID: 4135
 	public class RadialContextEntity : XUiC_Radial.RadialContextAbs
 	{
-		// Token: 0x060081E5 RID: 33253 RVA: 0x003175E4 File Offset: 0x003157E4
+		// Token: 0x0600820B RID: 33291 RVA: 0x00318E68 File Offset: 0x00317068
 		public RadialContextEntity(Vector3i _blockPos, EntityAlive _entityFocusing, Entity _entityFocused, EntityActivationCommand[] _commands)
 		{
 			this.BlockPos = _blockPos;
@@ -1266,25 +1266,25 @@ public class XUiC_Radial : XUiController
 			this.Commands = _commands;
 		}
 
-		// Token: 0x04006061 RID: 24673
+		// Token: 0x04006076 RID: 24694
 		public readonly Vector3i BlockPos;
 
-		// Token: 0x04006062 RID: 24674
+		// Token: 0x04006077 RID: 24695
 		public readonly EntityAlive EntityFocusing;
 
-		// Token: 0x04006063 RID: 24675
+		// Token: 0x04006078 RID: 24696
 		public readonly Entity EntityFocused;
 
-		// Token: 0x04006064 RID: 24676
+		// Token: 0x04006079 RID: 24697
 		public readonly EntityActivationCommand[] Commands;
 	}
 
-	// Token: 0x02001026 RID: 4134
+	// Token: 0x02001028 RID: 4136
 	public enum eDefaultQuickAction
 	{
-		// Token: 0x04006066 RID: 24678
+		// Token: 0x0400607B RID: 24699
 		CameraChange,
-		// Token: 0x04006067 RID: 24679
+		// Token: 0x0400607C RID: 24700
 		ToggleAttachment
 	}
 }

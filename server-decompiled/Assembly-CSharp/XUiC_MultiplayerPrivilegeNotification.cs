@@ -4,11 +4,11 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E30 RID: 3632
+// Token: 0x02000E32 RID: 3634
 [Preserve]
 public class XUiC_MultiplayerPrivilegeNotification : XUiController
 {
-	// Token: 0x06006EB3 RID: 28339 RVA: 0x002B2018 File Offset: 0x002B0218
+	// Token: 0x06006ED8 RID: 28376 RVA: 0x002B35C4 File Offset: 0x002B17C4
 	[XuiBindEvent("OnPress", "btnCancel")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnCancel_OnPressed(XUiController _sender, int _mouseButton)
@@ -24,7 +24,7 @@ public class XUiC_MultiplayerPrivilegeNotification : XUiController
 		this.btnCancel.ViewComponent.Enabled = false;
 	}
 
-	// Token: 0x06006EB4 RID: 28340 RVA: 0x002B2047 File Offset: 0x002B0247
+	// Token: 0x06006ED9 RID: 28377 RVA: 0x002B35F3 File Offset: 0x002B17F3
 	[XuiBindEvent("OnPress", "btnClose")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnClose_OnPressed(XUiController _sender, int _mouseButton)
@@ -32,7 +32,7 @@ public class XUiC_MultiplayerPrivilegeNotification : XUiController
 		this.closeWindow(false);
 	}
 
-	// Token: 0x06006EB5 RID: 28341 RVA: 0x002B2050 File Offset: 0x002B0250
+	// Token: 0x06006EDA RID: 28378 RVA: 0x002B35FC File Offset: 0x002B17FC
 	public override void OnClose()
 	{
 		CoroutineCancellationToken coroutineCancellationToken = this.cancellationToken;
@@ -51,7 +51,7 @@ public class XUiC_MultiplayerPrivilegeNotification : XUiController
 		}
 	}
 
-	// Token: 0x06006EB6 RID: 28342 RVA: 0x002B20BC File Offset: 0x002B02BC
+	// Token: 0x06006EDB RID: 28379 RVA: 0x002B3668 File Offset: 0x002B1868
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool resolvePrivilegesWithDialog(EUserPerms _permissions, Action<bool> _resolutionComplete, float _delayDisplay = -1f, bool _usingProgressWindow = false, Action _cancellationCleanupAction = null)
 	{
@@ -95,7 +95,7 @@ public class XUiC_MultiplayerPrivilegeNotification : XUiController
 		return true;
 	}
 
-	// Token: 0x06006EB7 RID: 28343 RVA: 0x002B21EB File Offset: 0x002B03EB
+	// Token: 0x06006EDC RID: 28380 RVA: 0x002B3797 File Offset: 0x002B1997
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator delayPanelVisibility(float _delay)
 	{
@@ -107,8 +107,8 @@ public class XUiC_MultiplayerPrivilegeNotification : XUiController
 		yield break;
 	}
 
-	// Token: 0x17000C6F RID: 3183
-	// (get) Token: 0x06006EB8 RID: 28344 RVA: 0x002B2204 File Offset: 0x002B0404
+	// Token: 0x17000C71 RID: 3185
+	// (get) Token: 0x06006EDD RID: 28381 RVA: 0x002B37B0 File Offset: 0x002B19B0
 	public float DefaultPlatformDelay
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -118,7 +118,7 @@ public class XUiC_MultiplayerPrivilegeNotification : XUiController
 		}
 	}
 
-	// Token: 0x06006EB9 RID: 28345 RVA: 0x002B2218 File Offset: 0x002B0418
+	// Token: 0x06006EDE RID: 28382 RVA: 0x002B37C4 File Offset: 0x002B19C4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator resolvePrivilegesCoroutine(EUserPerms _permissions, Action<bool> _resolutionComplete, bool _usingProgressWindow)
 	{
@@ -194,7 +194,7 @@ public class XUiC_MultiplayerPrivilegeNotification : XUiController
 		yield break;
 	}
 
-	// Token: 0x06006EBA RID: 28346 RVA: 0x002B223C File Offset: 0x002B043C
+	// Token: 0x06006EDF RID: 28383 RVA: 0x002B37E8 File Offset: 0x002B19E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void closeWindow(bool _success)
 	{
@@ -215,7 +215,7 @@ public class XUiC_MultiplayerPrivilegeNotification : XUiController
 		}
 	}
 
-	// Token: 0x06006EBB RID: 28347 RVA: 0x002B22C0 File Offset: 0x002B04C0
+	// Token: 0x06006EE0 RID: 28384 RVA: 0x002B386C File Offset: 0x002B1A6C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setContentVisibility(bool _visible)
 	{
@@ -243,67 +243,67 @@ public class XUiC_MultiplayerPrivilegeNotification : XUiController
 		}
 	}
 
-	// Token: 0x06006EBC RID: 28348 RVA: 0x002B239C File Offset: 0x002B059C
+	// Token: 0x06006EE1 RID: 28385 RVA: 0x002B3948 File Offset: 0x002B1B48
 	public static bool ResolvePrivilegesWithDialog(EUserPerms _permissions, Action<bool> _resolutionComplete, float _delayDisplay = -1f, bool _usingProgressWindow = false, Action _cancellationCleanupAction = null)
 	{
 		return LocalPlayerUI.primaryUI.xui.GetChildByType<XUiC_MultiplayerPrivilegeNotification>().resolvePrivilegesWithDialog(_permissions, _resolutionComplete, _delayDisplay, _usingProgressWindow, _cancellationCleanupAction);
 	}
 
-	// Token: 0x06006EBD RID: 28349 RVA: 0x002B23B8 File Offset: 0x002B05B8
+	// Token: 0x06006EE2 RID: 28386 RVA: 0x002B3964 File Offset: 0x002B1B64
 	public static void Close()
 	{
 		LocalPlayerUI primaryUI = LocalPlayerUI.primaryUI;
 		primaryUI.windowManager.Close(primaryUI.xui.GetChildByType<XUiC_MultiplayerPrivilegeNotification>().windowGroup, false);
 	}
 
-	// Token: 0x0400545C RID: 21596
+	// Token: 0x04005471 RID: 21617
 	[XuiBindComponent("btnCancel", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnCancel;
 
-	// Token: 0x0400545D RID: 21597
+	// Token: 0x04005472 RID: 21618
 	[XuiBindComponent("btnClose", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnClose;
 
-	// Token: 0x0400545E RID: 21598
+	// Token: 0x04005473 RID: 21619
 	[XuiBindComponent("lblResolvingPrivileges", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_Label lblResolvingPrivileges;
 
-	// Token: 0x0400545F RID: 21599
+	// Token: 0x04005474 RID: 21620
 	[XuiBindComponent("lblInvalidPrivileges", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_Label lblInvalidPrivileges;
 
-	// Token: 0x04005460 RID: 21600
+	// Token: 0x04005475 RID: 21621
 	[XuiBindComponent("header", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiView header;
 
-	// Token: 0x04005461 RID: 21601
+	// Token: 0x04005476 RID: 21622
 	[XuiBindComponent("content", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiView content;
 
-	// Token: 0x04005462 RID: 21602
+	// Token: 0x04005477 RID: 21623
 	[XuiBindComponent("buttons", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiView buttons;
 
-	// Token: 0x04005463 RID: 21603
+	// Token: 0x04005478 RID: 21624
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool resolving;
 
-	// Token: 0x04005464 RID: 21604
+	// Token: 0x04005479 RID: 21625
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool eulaAccepted;
 
-	// Token: 0x04005465 RID: 21605
+	// Token: 0x0400547A RID: 21626
 	[PublicizedFrom(EAccessModifier.Private)]
 	public CoroutineCancellationToken cancellationToken;
 
-	// Token: 0x04005466 RID: 21606
+	// Token: 0x0400547B RID: 21627
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Action cancellationCleanupAction;
 }

@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001368 RID: 4968
+// Token: 0x0200136D RID: 4973
 public class FaceSpriteAtCamera : MonoBehaviour
 {
-	// Token: 0x06009C39 RID: 39993 RVA: 0x003B0893 File Offset: 0x003AEA93
+	// Token: 0x06009C72 RID: 40050 RVA: 0x003B2DF7 File Offset: 0x003B0FF7
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Start()
 	{
@@ -14,7 +14,7 @@ public class FaceSpriteAtCamera : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009C3A RID: 39994 RVA: 0x003B0893 File Offset: 0x003AEA93
+	// Token: 0x06009C73 RID: 40051 RVA: 0x003B2DF7 File Offset: 0x003B0FF7
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Awake()
 	{
@@ -24,14 +24,14 @@ public class FaceSpriteAtCamera : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009C3B RID: 39995 RVA: 0x003B08A2 File Offset: 0x003AEAA2
+	// Token: 0x06009C74 RID: 40052 RVA: 0x003B2E06 File Offset: 0x003B1006
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void OnEnable()
 	{
 		this.mainCamera = null;
 	}
 
-	// Token: 0x06009C3C RID: 39996 RVA: 0x003B08AC File Offset: 0x003AEAAC
+	// Token: 0x06009C75 RID: 40053 RVA: 0x003B2E10 File Offset: 0x003B1010
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Update()
 	{
@@ -45,7 +45,7 @@ public class FaceSpriteAtCamera : MonoBehaviour
 		}
 	}
 
-	// Token: 0x040075CF RID: 30159
+	// Token: 0x040075F3 RID: 30195
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Camera mainCamera;

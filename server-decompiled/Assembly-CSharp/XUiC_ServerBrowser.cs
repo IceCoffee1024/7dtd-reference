@@ -1,16 +1,19 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using BhvrAnalyticsServices.Interfaces;
 using Platform;
+using Services;
+using Services.Analytics.GameLog;
 using UnityEngine.Scripting;
 
-// Token: 0x02000DDE RID: 3550
+// Token: 0x02000DDF RID: 3551
 [Preserve]
 public class XUiC_ServerBrowser : XUiC_PlayGameDialogBase
 {
-	// Token: 0x17000BF1 RID: 3057
-	// (get) Token: 0x06006BEB RID: 27627 RVA: 0x002A609F File Offset: 0x002A429F
-	// (set) Token: 0x06006BEC RID: 27628 RVA: 0x002A60A7 File Offset: 0x002A42A7
+	// Token: 0x17000BF3 RID: 3059
+	// (get) Token: 0x06006C0D RID: 27661 RVA: 0x002A750F File Offset: 0x002A570F
+	// (set) Token: 0x06006C0E RID: 27662 RVA: 0x002A7517 File Offset: 0x002A5717
 	[XuiXmlBinding("filtersvisible")]
 	public bool ShowingFilters
 	{
@@ -32,8 +35,8 @@ public class XUiC_ServerBrowser : XUiC_PlayGameDialogBase
 		}
 	}
 
-	// Token: 0x17000BF2 RID: 3058
-	// (get) Token: 0x06006BED RID: 27629 RVA: 0x002A60CF File Offset: 0x002A42CF
+	// Token: 0x17000BF4 RID: 3060
+	// (get) Token: 0x06006C0F RID: 27663 RVA: 0x002A753F File Offset: 0x002A573F
 	[XuiXmlBinding("filtersbuttonselected")]
 	public bool HasActiveFilters
 	{
@@ -44,8 +47,8 @@ public class XUiC_ServerBrowser : XUiC_PlayGameDialogBase
 		}
 	}
 
-	// Token: 0x17000BF3 RID: 3059
-	// (get) Token: 0x06006BEE RID: 27630 RVA: 0x002A60D7 File Offset: 0x002A42D7
+	// Token: 0x17000BF5 RID: 3061
+	// (get) Token: 0x06006C10 RID: 27664 RVA: 0x002A7547 File Offset: 0x002A5747
 	[XuiXmlBinding("selectedlisttype")]
 	public XUiC_ServersList.EnumServerLists SelectedListType
 	{
@@ -61,8 +64,8 @@ public class XUiC_ServerBrowser : XUiC_PlayGameDialogBase
 		}
 	}
 
-	// Token: 0x17000BF4 RID: 3060
-	// (get) Token: 0x06006BEF RID: 27631 RVA: 0x002A60EA File Offset: 0x002A42EA
+	// Token: 0x17000BF6 RID: 3062
+	// (get) Token: 0x06006C11 RID: 27665 RVA: 0x002A755A File Offset: 0x002A575A
 	[XuiXmlBinding("typededicatedcount")]
 	public int ServersCountDedicated
 	{
@@ -78,8 +81,8 @@ public class XUiC_ServerBrowser : XUiC_PlayGameDialogBase
 		}
 	}
 
-	// Token: 0x17000BF5 RID: 3061
-	// (get) Token: 0x06006BF0 RID: 27632 RVA: 0x002A60FE File Offset: 0x002A42FE
+	// Token: 0x17000BF7 RID: 3063
+	// (get) Token: 0x06006C12 RID: 27666 RVA: 0x002A756E File Offset: 0x002A576E
 	[XuiXmlBinding("typepeercount")]
 	public int ServersCountPeer
 	{
@@ -95,8 +98,8 @@ public class XUiC_ServerBrowser : XUiC_PlayGameDialogBase
 		}
 	}
 
-	// Token: 0x17000BF6 RID: 3062
-	// (get) Token: 0x06006BF1 RID: 27633 RVA: 0x002A6112 File Offset: 0x002A4312
+	// Token: 0x17000BF8 RID: 3064
+	// (get) Token: 0x06006C13 RID: 27667 RVA: 0x002A7582 File Offset: 0x002A5782
 	[XuiXmlBinding("typefriendscount")]
 	public int ServersCountFriends
 	{
@@ -112,8 +115,8 @@ public class XUiC_ServerBrowser : XUiC_PlayGameDialogBase
 		}
 	}
 
-	// Token: 0x17000BF7 RID: 3063
-	// (get) Token: 0x06006BF2 RID: 27634 RVA: 0x002A6126 File Offset: 0x002A4326
+	// Token: 0x17000BF9 RID: 3065
+	// (get) Token: 0x06006C14 RID: 27668 RVA: 0x002A7596 File Offset: 0x002A5796
 	[XuiXmlBinding("typehistorycount")]
 	public int ServersCountHistory
 	{
@@ -129,8 +132,8 @@ public class XUiC_ServerBrowser : XUiC_PlayGameDialogBase
 		}
 	}
 
-	// Token: 0x17000BF8 RID: 3064
-	// (get) Token: 0x06006BF3 RID: 27635 RVA: 0x002A613A File Offset: 0x002A433A
+	// Token: 0x17000BFA RID: 3066
+	// (get) Token: 0x06006C15 RID: 27669 RVA: 0x002A75AA File Offset: 0x002A57AA
 	[XuiXmlBinding("typelancount")]
 	public int ServersCountLan
 	{
@@ -146,8 +149,8 @@ public class XUiC_ServerBrowser : XUiC_PlayGameDialogBase
 		}
 	}
 
-	// Token: 0x17000BF9 RID: 3065
-	// (get) Token: 0x06006BF4 RID: 27636 RVA: 0x002A614F File Offset: 0x002A434F
+	// Token: 0x17000BFB RID: 3067
+	// (get) Token: 0x06006C16 RID: 27670 RVA: 0x002A75BF File Offset: 0x002A57BF
 	[XuiXmlBinding("isprefilteredsearch")]
 	public bool IsPrefilteredSearch
 	{
@@ -158,8 +161,8 @@ public class XUiC_ServerBrowser : XUiC_PlayGameDialogBase
 		}
 	}
 
-	// Token: 0x17000BFA RID: 3066
-	// (get) Token: 0x06006BF5 RID: 27637 RVA: 0x002A615B File Offset: 0x002A435B
+	// Token: 0x17000BFC RID: 3068
+	// (get) Token: 0x06006C17 RID: 27671 RVA: 0x002A75CB File Offset: 0x002A57CB
 	[XuiXmlBinding("limitwarningvisible")]
 	public bool SearchLimitReached
 	{
@@ -170,8 +173,8 @@ public class XUiC_ServerBrowser : XUiC_PlayGameDialogBase
 		}
 	}
 
-	// Token: 0x17000BFB RID: 3067
-	// (get) Token: 0x06006BF6 RID: 27638 RVA: 0x002A6163 File Offset: 0x002A4363
+	// Token: 0x17000BFD RID: 3069
+	// (get) Token: 0x06006C18 RID: 27672 RVA: 0x002A75D3 File Offset: 0x002A57D3
 	[XuiXmlBinding("resultlimit")]
 	public int SearchLimit
 	{
@@ -182,7 +185,7 @@ public class XUiC_ServerBrowser : XUiC_PlayGameDialogBase
 		}
 	}
 
-	// Token: 0x06006BF7 RID: 27639 RVA: 0x002A616C File Offset: 0x002A436C
+	// Token: 0x06006C19 RID: 27673 RVA: 0x002A75DC File Offset: 0x002A57DC
 	public override void Init()
 	{
 		base.Init();
@@ -209,7 +212,7 @@ public class XUiC_ServerBrowser : XUiC_PlayGameDialogBase
 		this.setServerListType((DeviceFlag.XBoxSeriesS | DeviceFlag.XBoxSeriesX | DeviceFlag.PS5).IsCurrent() ? XUiC_ServersList.EnumServerLists.Peer : XUiC_ServersList.EnumServerLists.Dedicated);
 	}
 
-	// Token: 0x06006BF8 RID: 27640 RVA: 0x002A6240 File Offset: 0x002A4440
+	// Token: 0x06006C1A RID: 27674 RVA: 0x002A76B0 File Offset: 0x002A58B0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setServerListType(XUiC_ServersList.EnumServerLists _type)
 	{
@@ -218,7 +221,7 @@ public class XUiC_ServerBrowser : XUiC_PlayGameDialogBase
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06006BF9 RID: 27641 RVA: 0x002A6264 File Offset: 0x002A4464
+	// Token: 0x06006C1B RID: 27675 RVA: 0x002A76D4 File Offset: 0x002A58D4
 	[XuiBindEvent("OnPress", "btnDirectConnect")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnDirectConnect_OnPressed(XUiController _sender, int _mouseButton)
@@ -232,7 +235,7 @@ public class XUiC_ServerBrowser : XUiC_PlayGameDialogBase
 		});
 	}
 
-	// Token: 0x06006BFA RID: 27642 RVA: 0x002A62A8 File Offset: 0x002A44A8
+	// Token: 0x06006C1C RID: 27676 RVA: 0x002A7718 File Offset: 0x002A5918
 	[XuiBindEvent("OnPress", "btnConnect")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnConnect_OnPressed(XUiController _sender, int _mouseButton)
@@ -259,6 +262,10 @@ public class XUiC_ServerBrowser : XUiC_PlayGameDialogBase
 		if (CS$<>8__locals1.gsi == null)
 		{
 			return;
+		}
+		if (CS$<>8__locals1.gsi.SessionCount > 1)
+		{
+			ServiceProvider.Instance.Get<IAnalyticsService>().LogGameLogEvent(new DuplicateServerSessionEventData(true, CS$<>8__locals1.gsi.SessionCount, CS$<>8__locals1.gsi.HasServerKey, CS$<>8__locals1.gsi.IsDedicated, CS$<>8__locals1.gsi.GetValue(GameInfoString.IP), CS$<>8__locals1.gsi.GetValue(GameInfoInt.Port), CS$<>8__locals1.gsi.GetValue(GameInfoString.SessionId), CS$<>8__locals1.gsi.GetValue(GameInfoString.UniqueId), CS$<>8__locals1.gsi.GetValue(GameInfoString.GameHost)));
 		}
 		XUiC_MultiplayerPrivilegeNotification.ResolvePrivilegesWithDialog(CS$<>8__locals1.gsi.AllowsCrossplay ? (EUserPerms.Multiplayer | EUserPerms.Crossplay) : EUserPerms.Multiplayer, delegate(bool _result)
 		{
@@ -296,7 +303,7 @@ public class XUiC_ServerBrowser : XUiC_PlayGameDialogBase
 		}, -1f, false, null);
 	}
 
-	// Token: 0x06006BFB RID: 27643 RVA: 0x002A632C File Offset: 0x002A452C
+	// Token: 0x06006C1D RID: 27677 RVA: 0x002A7820 File Offset: 0x002A5A20
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void connectToServer(string _password)
 	{
@@ -309,7 +316,7 @@ public class XUiC_ServerBrowser : XUiC_PlayGameDialogBase
 		SingletonMonoBehaviour<ConnectionManager>.Instance.Connect(SingletonMonoBehaviour<ConnectionManager>.Instance.LastGameServerInfo);
 	}
 
-	// Token: 0x06006BFC RID: 27644 RVA: 0x002A6399 File Offset: 0x002A4599
+	// Token: 0x06006C1E RID: 27678 RVA: 0x002A788D File Offset: 0x002A5A8D
 	[XuiBindEvent("OnFilterChanged", "serverFilters")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnFilterValueChanged(IServerBrowserFilterControl _sender)
@@ -318,14 +325,14 @@ public class XUiC_ServerBrowser : XUiC_PlayGameDialogBase
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06006BFD RID: 27645 RVA: 0x002A63B3 File Offset: 0x002A45B3
+	// Token: 0x06006C1F RID: 27679 RVA: 0x002A78A7 File Offset: 0x002A5AA7
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool anyFilterSet()
 	{
 		return this.serversList != null && this.serversList.GetActiveFilterCount() > 0;
 	}
 
-	// Token: 0x06006BFE RID: 27646 RVA: 0x002A63CD File Offset: 0x002A45CD
+	// Token: 0x06006C20 RID: 27680 RVA: 0x002A78C1 File Offset: 0x002A5AC1
 	[XuiBindEvent("OnPress", "btnShowFilters")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ShowFiltersButton_OnPress(XUiController _sender, int _mouseButton)
@@ -333,7 +340,7 @@ public class XUiC_ServerBrowser : XUiC_PlayGameDialogBase
 		this.showFilters();
 	}
 
-	// Token: 0x06006BFF RID: 27647 RVA: 0x002A63D8 File Offset: 0x002A45D8
+	// Token: 0x06006C21 RID: 27681 RVA: 0x002A78CC File Offset: 0x002A5ACC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void showFilters()
 	{
@@ -349,7 +356,7 @@ public class XUiC_ServerBrowser : XUiC_PlayGameDialogBase
 		}
 	}
 
-	// Token: 0x06006C00 RID: 27648 RVA: 0x002A644C File Offset: 0x002A464C
+	// Token: 0x06006C22 RID: 27682 RVA: 0x002A7940 File Offset: 0x002A5B40
 	public override void OnOpen()
 	{
 		this.IsDirty = true;
@@ -367,7 +374,7 @@ public class XUiC_ServerBrowser : XUiC_PlayGameDialogBase
 		base.GetChildById("btnBack").SelectCursorElement(false, false);
 	}
 
-	// Token: 0x06006C01 RID: 27649 RVA: 0x002A64E9 File Offset: 0x002A46E9
+	// Token: 0x06006C23 RID: 27683 RVA: 0x002A79DD File Offset: 0x002A5BDD
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -375,7 +382,7 @@ public class XUiC_ServerBrowser : XUiC_PlayGameDialogBase
 		ServerListManager.Instance.Disconnect();
 	}
 
-	// Token: 0x06006C02 RID: 27650 RVA: 0x002A6500 File Offset: 0x002A4700
+	// Token: 0x06006C24 RID: 27684 RVA: 0x002A79F4 File Offset: 0x002A5BF4
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -393,14 +400,14 @@ public class XUiC_ServerBrowser : XUiC_PlayGameDialogBase
 		}
 	}
 
-	// Token: 0x06006C03 RID: 27651 RVA: 0x002A65AA File Offset: 0x002A47AA
+	// Token: 0x06006C25 RID: 27685 RVA: 0x002A7A9E File Offset: 0x002A5C9E
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void close()
 	{
 		this.handleBackOrEscape();
 	}
 
-	// Token: 0x06006C04 RID: 27652 RVA: 0x002A65B4 File Offset: 0x002A47B4
+	// Token: 0x06006C26 RID: 27686 RVA: 0x002A7AA8 File Offset: 0x002A5CA8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void onDirtyUpdate()
 	{
@@ -418,7 +425,7 @@ public class XUiC_ServerBrowser : XUiC_PlayGameDialogBase
 		base.GetChildById("btnShowFilters").SelectCursorElement(true, false);
 	}
 
-	// Token: 0x06006C05 RID: 27653 RVA: 0x002A660A File Offset: 0x002A480A
+	// Token: 0x06006C27 RID: 27687 RVA: 0x002A7AFE File Offset: 0x002A5CFE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onGameServerDetailsCallback(bool _success, string _message, GameServerInfo _info)
 	{
@@ -434,7 +441,7 @@ public class XUiC_ServerBrowser : XUiC_PlayGameDialogBase
 		}
 	}
 
-	// Token: 0x06006C06 RID: 27654 RVA: 0x002A6648 File Offset: 0x002A4848
+	// Token: 0x06006C28 RID: 27688 RVA: 0x002A7B3C File Offset: 0x002A5D3C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onGameServerFoundCallback(IPlatform _owner, GameServerInfo _gameServerInfo, EServerRelationType _source)
 	{
@@ -465,7 +472,7 @@ public class XUiC_ServerBrowser : XUiC_PlayGameDialogBase
 		ThreadManager.StartCoroutine(this.resolveBlocksAndAddServerCoroutine(platformUserIdentifierAbs, platformUserIdentifierAbs2, _gameServerInfo, _source));
 	}
 
-	// Token: 0x06006C07 RID: 27655 RVA: 0x002A66F8 File Offset: 0x002A48F8
+	// Token: 0x06006C29 RID: 27689 RVA: 0x002A7BEC File Offset: 0x002A5DEC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator resolveBlocksAndAddServerCoroutine(PlatformUserIdentifierAbs _hostPrimaryId, PlatformUserIdentifierAbs _hostNativeId, GameServerInfo _gameServerInfo, EServerRelationType _source)
 	{
@@ -482,7 +489,7 @@ public class XUiC_ServerBrowser : XUiC_PlayGameDialogBase
 		yield break;
 	}
 
-	// Token: 0x06006C08 RID: 27656 RVA: 0x002A6724 File Offset: 0x002A4924
+	// Token: 0x06006C2A RID: 27690 RVA: 0x002A7C18 File Offset: 0x002A5E18
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void maxResultsCallback(IPlatform _sourcePlatform, bool _maxReached, int _limit)
 	{
@@ -491,14 +498,14 @@ public class XUiC_ServerBrowser : XUiC_PlayGameDialogBase
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06006C09 RID: 27657 RVA: 0x002A673B File Offset: 0x002A493B
+	// Token: 0x06006C2B RID: 27691 RVA: 0x002A7C2F File Offset: 0x002A5E2F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void serverSearchErrorCallback(string _message)
 	{
 		XUiC_MessageBoxWindowGroup.ShowOk(this.xui, Localization.Get("xuiServerBrowserSearchErrorTitle", false, null), _message, "", null, false, false, true);
 	}
 
-	// Token: 0x06006C0A RID: 27658 RVA: 0x002A675E File Offset: 0x002A495E
+	// Token: 0x06006C2C RID: 27692 RVA: 0x002A7C52 File Offset: 0x002A5E52
 	[XuiBindEvent("ListEntryDoubleClicked", "serversList")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ServersList_OnEntryDoubleClicked(XUiC_List<XUiC_ServersList.ListEntry> _list, XUiC_ServersList.ListEntry _entry)
@@ -509,7 +516,7 @@ public class XUiC_ServerBrowser : XUiC_PlayGameDialogBase
 		}
 	}
 
-	// Token: 0x06006C0B RID: 27659 RVA: 0x002A6788 File Offset: 0x002A4988
+	// Token: 0x06006C2D RID: 27693 RVA: 0x002A7C7C File Offset: 0x002A5E7C
 	[XuiBindEvent("SelectionChanged", "serversList")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ServersList_OnSelectionChanged(XUiC_List<XUiC_ServersList.ListEntry> _list, XUiC_ServersList.ListEntry _previousEntry, XUiC_ServersList.ListEntry _newEntry)
@@ -524,7 +531,7 @@ public class XUiC_ServerBrowser : XUiC_PlayGameDialogBase
 		}
 	}
 
-	// Token: 0x06006C0C RID: 27660 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x06006C2E RID: 27694 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	[XuiBindEvent("CountsChanged", "serversList")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ServersList_OnCountsChanged()
@@ -532,7 +539,7 @@ public class XUiC_ServerBrowser : XUiC_PlayGameDialogBase
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06006C0D RID: 27661 RVA: 0x002A67E8 File Offset: 0x002A49E8
+	// Token: 0x06006C2F RID: 27695 RVA: 0x002A7CDC File Offset: 0x002A5EDC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void handleBackOrEscape()
 	{
@@ -562,59 +569,59 @@ public class XUiC_ServerBrowser : XUiC_PlayGameDialogBase
 		}
 	}
 
-	// Token: 0x06006C0E RID: 27662 RVA: 0x0008AA1B File Offset: 0x00088C1B
+	// Token: 0x06006C30 RID: 27696 RVA: 0x0008AB2F File Offset: 0x00088D2F
 	public void CloseBrowser()
 	{
 		this.xui.playerUI.windowManager.Close(this.windowGroup, false);
 		this.xui.playerUI.windowManager.Open(XUiC_MainMenu.ID, true);
 	}
 
-	// Token: 0x040052B1 RID: 21169
+	// Token: 0x040052C4 RID: 21188
 	public static string ID = "";
 
-	// Token: 0x040052B2 RID: 21170
+	// Token: 0x040052C5 RID: 21189
 	[XuiBindComponent("btnConnect", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnConnect;
 
-	// Token: 0x040052B3 RID: 21171
+	// Token: 0x040052C6 RID: 21190
 	[XuiBindComponent("btnDirectConnect", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button[] btnDirectConnect;
 
-	// Token: 0x040052B4 RID: 21172
+	// Token: 0x040052C7 RID: 21191
 	[XuiBindComponent("btnShowFilters", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnShowFilters;
 
-	// Token: 0x040052B5 RID: 21173
+	// Token: 0x040052C8 RID: 21192
 	[XuiBindComponent(true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ServersList serversList;
 
-	// Token: 0x040052B6 RID: 21174
+	// Token: 0x040052C9 RID: 21193
 	[XuiBindComponent(true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ServerFilters serverFilters;
 
-	// Token: 0x040052B7 RID: 21175
+	// Token: 0x040052CA RID: 21194
 	[XuiBindComponent(true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ServerInfo serverInfo;
 
-	// Token: 0x040052B8 RID: 21176
+	// Token: 0x040052CB RID: 21195
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool maxSearchResultsReached;
 
-	// Token: 0x040052B9 RID: 21177
+	// Token: 0x040052CC RID: 21196
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int searchResultLimit;
 
-	// Token: 0x040052BA RID: 21178
+	// Token: 0x040052CD RID: 21197
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool showingFilters;
 
-	// Token: 0x040052BB RID: 21179
+	// Token: 0x040052CE RID: 21198
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool filtersHiddenRefreshRequired;
 }

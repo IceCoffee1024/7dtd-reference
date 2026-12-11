@@ -2,13 +2,13 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x0200100A RID: 4106
+// Token: 0x0200100C RID: 4108
 [Preserve]
 public class XUiC_QuestRewardList : XUiController
 {
-	// Token: 0x17000F31 RID: 3889
-	// (get) Token: 0x060080FE RID: 33022 RVA: 0x00310153 File Offset: 0x0030E353
-	// (set) Token: 0x060080FF RID: 33023 RVA: 0x0031015B File Offset: 0x0030E35B
+	// Token: 0x17000F34 RID: 3892
+	// (get) Token: 0x06008124 RID: 33060 RVA: 0x003119BF File Offset: 0x0030FBBF
+	// (set) Token: 0x06008125 RID: 33061 RVA: 0x003119C7 File Offset: 0x0030FBC7
 	public Quest Quest
 	{
 		get
@@ -22,7 +22,7 @@ public class XUiC_QuestRewardList : XUiController
 		}
 	}
 
-	// Token: 0x06008100 RID: 33024 RVA: 0x0031016C File Offset: 0x0030E36C
+	// Token: 0x06008126 RID: 33062 RVA: 0x003119D8 File Offset: 0x0030FBD8
 	public override void Init()
 	{
 		base.Init();
@@ -37,7 +37,7 @@ public class XUiC_QuestRewardList : XUiController
 		}
 	}
 
-	// Token: 0x06008101 RID: 33025 RVA: 0x003101AC File Offset: 0x0030E3AC
+	// Token: 0x06008127 RID: 33063 RVA: 0x00311A18 File Offset: 0x0030FC18
 	public override void Update(float _dt)
 	{
 		if (this.IsDirty)
@@ -98,11 +98,11 @@ public class XUiC_QuestRewardList : XUiController
 		base.Update(_dt);
 	}
 
-	// Token: 0x04005FB0 RID: 24496
+	// Token: 0x04005FC5 RID: 24517
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Quest quest;
 
-	// Token: 0x04005FB1 RID: 24497
+	// Token: 0x04005FC6 RID: 24518
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<XUiController> rewardEntries = new List<XUiController>();
 }

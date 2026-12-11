@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020014D4 RID: 5332
+// Token: 0x020014D9 RID: 5337
 public class SimpleGraph
 {
-	// Token: 0x0600A6B3 RID: 42675 RVA: 0x003E1210 File Offset: 0x003DF410
+	// Token: 0x0600A6EC RID: 42732 RVA: 0x003E398C File Offset: 0x003E1B8C
 	public void Init(int _texW, int _texH, float _maxValue, float[] _lines = null)
 	{
 		this.maxValue = _maxValue;
@@ -24,13 +24,13 @@ public class SimpleGraph
 		}
 	}
 
-	// Token: 0x0600A6B4 RID: 42676 RVA: 0x003E129D File Offset: 0x003DF49D
+	// Token: 0x0600A6ED RID: 42733 RVA: 0x003E3A19 File Offset: 0x003E1C19
 	public void Cleanup()
 	{
 		global::UnityEngine.Object.Destroy(this.texture);
 	}
 
-	// Token: 0x0600A6B5 RID: 42677 RVA: 0x003E12AC File Offset: 0x003DF4AC
+	// Token: 0x0600A6EE RID: 42734 RVA: 0x003E3A28 File Offset: 0x003E1C28
 	public void Update(float _value, Color _color)
 	{
 		int height = this.texture.height;
@@ -62,18 +62,18 @@ public class SimpleGraph
 		this.curGraphXPos %= this.texture.width - 1;
 	}
 
-	// Token: 0x04007C32 RID: 31794
+	// Token: 0x04007C56 RID: 31830
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float maxValue = 1f;
 
-	// Token: 0x04007C33 RID: 31795
+	// Token: 0x04007C57 RID: 31831
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float[] lines = new float[] { 1f, 0.5f, 0.33333334f, 0.25f, 0.2f, 0.16666667f, 0f };
 
-	// Token: 0x04007C34 RID: 31796
+	// Token: 0x04007C58 RID: 31832
 	public Texture2D texture;
 
-	// Token: 0x04007C35 RID: 31797
+	// Token: 0x04007C59 RID: 31833
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int curGraphXPos;
 }

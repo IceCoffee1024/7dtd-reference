@@ -8,11 +8,11 @@ using System.Xml.Linq;
 using Platform;
 using UnityEngine;
 
-// Token: 0x020012A3 RID: 4771
+// Token: 0x020012A8 RID: 4776
 public class NewsManager
 {
-	// Token: 0x17001235 RID: 4661
-	// (get) Token: 0x06009751 RID: 38737 RVA: 0x003908D4 File Offset: 0x0038EAD4
+	// Token: 0x17001239 RID: 4665
+	// (get) Token: 0x06009786 RID: 38790 RVA: 0x00392B90 File Offset: 0x00390D90
 	public static NewsManager Instance
 	{
 		get
@@ -27,11 +27,11 @@ public class NewsManager
 	}
 
 	// Token: 0x140000FB RID: 251
-	// (add) Token: 0x06009752 RID: 38738 RVA: 0x003908EC File Offset: 0x0038EAEC
-	// (remove) Token: 0x06009753 RID: 38739 RVA: 0x00390924 File Offset: 0x0038EB24
+	// (add) Token: 0x06009787 RID: 38791 RVA: 0x00392BA8 File Offset: 0x00390DA8
+	// (remove) Token: 0x06009788 RID: 38792 RVA: 0x00392BE0 File Offset: 0x00390DE0
 	public event Action<NewsManager> Updated;
 
-	// Token: 0x06009754 RID: 38740 RVA: 0x0039095C File Offset: 0x0038EB5C
+	// Token: 0x06009789 RID: 38793 RVA: 0x00392C18 File Offset: 0x00390E18
 	public void UpdateNews(bool _force = false)
 	{
 		foreach (KeyValuePair<string, NewsManager.NewsSource> keyValuePair in this.sources)
@@ -43,7 +43,7 @@ public class NewsManager
 		}
 	}
 
-	// Token: 0x06009755 RID: 38741 RVA: 0x003909BC File Offset: 0x0038EBBC
+	// Token: 0x0600978A RID: 38794 RVA: 0x00392C78 File Offset: 0x00390E78
 	public void RegisterNewsSource(string _uri)
 	{
 		if (this.sources.ContainsKey(_uri))
@@ -55,7 +55,7 @@ public class NewsManager
 		newsSource.RequestData(false);
 	}
 
-	// Token: 0x06009756 RID: 38742 RVA: 0x003909F4 File Offset: 0x0038EBF4
+	// Token: 0x0600978B RID: 38795 RVA: 0x00392CB0 File Offset: 0x00390EB0
 	public void GetNewsData(List<string> _sources, List<NewsManager.NewsEntry> _target)
 	{
 		_target.Clear();
@@ -70,14 +70,14 @@ public class NewsManager
 		this.sortNewsByAge(_target);
 	}
 
-	// Token: 0x06009757 RID: 38743 RVA: 0x00390A60 File Offset: 0x0038EC60
+	// Token: 0x0600978C RID: 38796 RVA: 0x00392D1C File Offset: 0x00390F1C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void sortNewsByAge(List<NewsManager.NewsEntry> _list)
 	{
 		_list.Sort((NewsManager.NewsEntry _entryA, NewsManager.NewsEntry _entryB) => _entryB.Date.CompareTo(_entryA.Date));
 	}
 
-	// Token: 0x06009758 RID: 38744 RVA: 0x00390A87 File Offset: 0x0038EC87
+	// Token: 0x0600978D RID: 38797 RVA: 0x00392D43 File Offset: 0x00390F43
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void notifyListeners()
 	{
@@ -89,25 +89,25 @@ public class NewsManager
 		updated(this);
 	}
 
-	// Token: 0x0400715A RID: 29018
+	// Token: 0x0400717C RID: 29052
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static NewsManager instance;
 
-	// Token: 0x0400715B RID: 29019
+	// Token: 0x0400717D RID: 29053
 	public static readonly NewsManager.NewsEntry EmptyEntry = new NewsManager.NewsEntry(null, null, null, "- No Entries -", null, "", null, DateTime.Now);
 
-	// Token: 0x0400715C RID: 29020
+	// Token: 0x0400717E RID: 29054
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<string, NewsManager.NewsSource> sources = new CaseInsensitiveStringDictionary<NewsManager.NewsSource>();
 
-	// Token: 0x020012A4 RID: 4772
+	// Token: 0x020012A9 RID: 4777
 	public abstract class NewsSource
 	{
-		// Token: 0x17001236 RID: 4662
-		// (get) Token: 0x0600975B RID: 38747
+		// Token: 0x1700123A RID: 4666
+		// (get) Token: 0x06009790 RID: 38800
 		public abstract bool IsCustom { get; }
 
-		// Token: 0x0600975C RID: 38748 RVA: 0x00390ACD File Offset: 0x0038ECCD
+		// Token: 0x06009791 RID: 38801 RVA: 0x00392D89 File Offset: 0x00390F89
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public NewsSource(NewsManager _owner, string _uri)
 		{
@@ -115,7 +115,7 @@ public class NewsManager
 			this.OrigUri = _uri;
 		}
 
-		// Token: 0x0600975D RID: 38749 RVA: 0x00390AF0 File Offset: 0x0038ECF0
+		// Token: 0x06009792 RID: 38802 RVA: 0x00392DAC File Offset: 0x00390FAC
 		public void RequestData(bool _force)
 		{
 			if (this.isUpdating)
@@ -136,11 +136,11 @@ public class NewsManager
 			ThreadManager.StartCoroutine(this.GetDataCo());
 		}
 
-		// Token: 0x0600975E RID: 38750
+		// Token: 0x06009793 RID: 38803
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public abstract IEnumerator GetDataCo();
 
-		// Token: 0x0600975F RID: 38751 RVA: 0x00390B88 File Offset: 0x0038ED88
+		// Token: 0x06009794 RID: 38804 RVA: 0x00392E44 File Offset: 0x00391044
 		public void GetData(List<NewsManager.NewsEntry> _target)
 		{
 			NewsManager owner = this.Owner;
@@ -150,10 +150,10 @@ public class NewsManager
 			}
 		}
 
-		// Token: 0x06009760 RID: 38752
+		// Token: 0x06009795 RID: 38805
 		public abstract void RequestImage(string _imageRelPath, Action<Texture2D> _callback);
 
-		// Token: 0x06009761 RID: 38753 RVA: 0x00390BD0 File Offset: 0x0038EDD0
+		// Token: 0x06009796 RID: 38806 RVA: 0x00392E8C File Offset: 0x0039108C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public void LoadXml(XmlFile _xml)
 		{
@@ -189,7 +189,7 @@ public class NewsManager
 			this.Owner.notifyListeners();
 		}
 
-		// Token: 0x06009762 RID: 38754 RVA: 0x00390CF8 File Offset: 0x0038EEF8
+		// Token: 0x06009797 RID: 38807 RVA: 0x00392FB4 File Offset: 0x003911B4
 		public static NewsManager.NewsSource FromUri(NewsManager _owner, string _uri)
 		{
 			if (_uri.StartsWith("rfs://"))
@@ -199,43 +199,43 @@ public class NewsManager
 			return new NewsManager.NewsSourceWww(_owner, _uri);
 		}
 
-		// Token: 0x0400715E RID: 29022
+		// Token: 0x04007180 RID: 29056
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public const string RemoteFileStorageProtocol = "rfs://";
 
-		// Token: 0x0400715F RID: 29023
+		// Token: 0x04007181 RID: 29057
 		public readonly NewsManager Owner;
 
-		// Token: 0x04007160 RID: 29024
+		// Token: 0x04007182 RID: 29058
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public readonly string OrigUri;
 
-		// Token: 0x04007161 RID: 29025
+		// Token: 0x04007183 RID: 29059
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool isUpdating;
 
-		// Token: 0x04007162 RID: 29026
+		// Token: 0x04007184 RID: 29060
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public DateTime lastUpdated;
 
-		// Token: 0x04007163 RID: 29027
+		// Token: 0x04007185 RID: 29061
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly List<NewsManager.NewsEntry> entries = new List<NewsManager.NewsEntry>();
 	}
 
-	// Token: 0x020012A5 RID: 4773
+	// Token: 0x020012AA RID: 4778
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class NewsSourceRfs : NewsManager.NewsSource
 	{
-		// Token: 0x06009763 RID: 38755 RVA: 0x00390D16 File Offset: 0x0038EF16
+		// Token: 0x06009798 RID: 38808 RVA: 0x00392FD2 File Offset: 0x003911D2
 		public NewsSourceRfs(NewsManager _owner, string _uri)
 			: base(_owner, _uri)
 		{
 			this.rfsFilename = _uri.Substring("rfs://".Length);
 		}
 
-		// Token: 0x17001237 RID: 4663
-		// (get) Token: 0x06009764 RID: 38756 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x1700123B RID: 4667
+		// (get) Token: 0x06009799 RID: 38809 RVA: 0x00010C96 File Offset: 0x0000EE96
 		public override bool IsCustom
 		{
 			get
@@ -244,7 +244,7 @@ public class NewsManager
 			}
 		}
 
-		// Token: 0x06009765 RID: 38757 RVA: 0x00390D41 File Offset: 0x0038EF41
+		// Token: 0x0600979A RID: 38810 RVA: 0x00392FFD File Offset: 0x003911FD
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override IEnumerator GetDataCo()
 		{
@@ -281,7 +281,7 @@ public class NewsManager
 			yield break;
 		}
 
-		// Token: 0x06009766 RID: 38758 RVA: 0x00390D50 File Offset: 0x0038EF50
+		// Token: 0x0600979B RID: 38811 RVA: 0x0039300C File Offset: 0x0039120C
 		public override void RequestImage(string _imageRelPath, Action<Texture2D> _callback)
 		{
 			Queue<ValueTuple<string, Action<Texture2D>>> queue = this.requestedImagesQueue;
@@ -292,7 +292,7 @@ public class NewsManager
 			this.startNextImageRequest();
 		}
 
-		// Token: 0x06009767 RID: 38759 RVA: 0x00390DA4 File Offset: 0x0038EFA4
+		// Token: 0x0600979C RID: 38812 RVA: 0x00393060 File Offset: 0x00391260
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void startNextImageRequest()
 		{
@@ -307,7 +307,7 @@ public class NewsManager
 			}
 		}
 
-		// Token: 0x06009768 RID: 38760 RVA: 0x00390E10 File Offset: 0x0038F010
+		// Token: 0x0600979D RID: 38813 RVA: 0x003930CC File Offset: 0x003912CC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void imageRequestCompleted()
 		{
@@ -319,7 +319,7 @@ public class NewsManager
 			}
 		}
 
-		// Token: 0x06009769 RID: 38761 RVA: 0x00390E60 File Offset: 0x0038F060
+		// Token: 0x0600979E RID: 38814 RVA: 0x0039311C File Offset: 0x0039131C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator requestFromRemoteStorage(string _imageRelPath, Action<Texture2D> _callback)
 		{
@@ -348,7 +348,7 @@ public class NewsManager
 			yield break;
 		}
 
-		// Token: 0x0600976A RID: 38762 RVA: 0x00390E80 File Offset: 0x0038F080
+		// Token: 0x0600979F RID: 38815 RVA: 0x0039313C File Offset: 0x0039133C
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void <GetDataCo>g__fileDownloadedCallback|4_0(IRemoteFileStorage.EFileDownloadResult _result, string _errorDetails, byte[] _data)
@@ -377,38 +377,37 @@ public class NewsManager
 				}
 				catch (Exception ex)
 				{
-					Log.Error("Failed loading news XML:");
-					Log.Exception(ex);
+					Log.Exception(ex, "Failed loading news XML:", "News", new SdtdErrorCodes?(SdtdErrorCodes.XMLFailedToLoad));
 					return;
 				}
 			}
 			base.LoadXml(xmlFile);
 		}
 
-		// Token: 0x04007164 RID: 29028
+		// Token: 0x04007186 RID: 29062
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly string rfsFilename;
 
-		// Token: 0x04007165 RID: 29029
+		// Token: 0x04007187 RID: 29063
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int MaxParallelImageRequests = 3;
 
-		// Token: 0x04007166 RID: 29030
+		// Token: 0x04007188 RID: 29064
 		[TupleElementNames(new string[] { "imageRelPath", "callback" })]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Queue<ValueTuple<string, Action<Texture2D>>> requestedImagesQueue = new Queue<ValueTuple<string, Action<Texture2D>>>();
 
-		// Token: 0x04007167 RID: 29031
+		// Token: 0x04007189 RID: 29065
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int runningImageRequests;
 	}
 
-	// Token: 0x020012A9 RID: 4777
+	// Token: 0x020012AE RID: 4782
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class NewsSourceWww : NewsManager.NewsSource
 	{
-		// Token: 0x1700123C RID: 4668
-		// (get) Token: 0x06009779 RID: 38777 RVA: 0x00020119 File Offset: 0x0001E319
+		// Token: 0x17001240 RID: 4672
+		// (get) Token: 0x060097AE RID: 38830 RVA: 0x0001FF61 File Offset: 0x0001E161
 		public override bool IsCustom
 		{
 			get
@@ -417,7 +416,7 @@ public class NewsManager
 			}
 		}
 
-		// Token: 0x0600977A RID: 38778 RVA: 0x003911D4 File Offset: 0x0038F3D4
+		// Token: 0x060097AF RID: 38831 RVA: 0x00393498 File Offset: 0x00391698
 		public NewsSourceWww(NewsManager _owner, string _uri)
 			: base(_owner, _uri)
 		{
@@ -441,7 +440,7 @@ public class NewsManager
 			this.baseUri = text.Substring(0, num + 1);
 		}
 
-		// Token: 0x0600977B RID: 38779 RVA: 0x0039127F File Offset: 0x0038F47F
+		// Token: 0x060097B0 RID: 38832 RVA: 0x00393543 File Offset: 0x00391743
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override IEnumerator GetDataCo()
 		{
@@ -450,13 +449,13 @@ public class NewsManager
 			return <GetDataCo>d__;
 		}
 
-		// Token: 0x0600977C RID: 38780 RVA: 0x0039128E File Offset: 0x0038F48E
+		// Token: 0x060097B1 RID: 38833 RVA: 0x00393552 File Offset: 0x00391752
 		public override void RequestImage(string _imageRelPath, Action<Texture2D> _callback)
 		{
 			ThreadManager.StartCoroutine(this.requestFromUri(_imageRelPath, _callback));
 		}
 
-		// Token: 0x0600977D RID: 38781 RVA: 0x0039129E File Offset: 0x0038F49E
+		// Token: 0x060097B2 RID: 38834 RVA: 0x00393562 File Offset: 0x00391762
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator requestFromUri(string _imageRelPath, Action<Texture2D> _callback)
 		{
@@ -467,20 +466,20 @@ public class NewsManager
 			return <requestFromUri>d__;
 		}
 
-		// Token: 0x04007176 RID: 29046
+		// Token: 0x04007198 RID: 29080
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly string patchedUri;
 
-		// Token: 0x04007177 RID: 29047
+		// Token: 0x04007199 RID: 29081
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly string baseUri;
 	}
 
-	// Token: 0x020012AC RID: 4780
+	// Token: 0x020012B1 RID: 4785
 	public class NewsEntry : IEquatable<NewsManager.NewsEntry>
 	{
-		// Token: 0x17001241 RID: 4673
-		// (get) Token: 0x0600978C RID: 38796 RVA: 0x003915AC File Offset: 0x0038F7AC
+		// Token: 0x17001245 RID: 4677
+		// (get) Token: 0x060097C1 RID: 38849 RVA: 0x00393878 File Offset: 0x00391A78
 		public bool IsCustom
 		{
 			get
@@ -489,7 +488,7 @@ public class NewsManager
 			}
 		}
 
-		// Token: 0x0600978D RID: 38797 RVA: 0x003915C4 File Offset: 0x0038F7C4
+		// Token: 0x060097C2 RID: 38850 RVA: 0x00393890 File Offset: 0x00391A90
 		public NewsEntry(NewsManager.NewsSource _owner, string _customListName, string _imageRelPath, string _headline, string _headline2, string _text, string _url, DateTime _date)
 		{
 			this.owner = _owner;
@@ -502,8 +501,8 @@ public class NewsManager
 			this.Date = _date;
 		}
 
-		// Token: 0x17001242 RID: 4674
-		// (get) Token: 0x0600978E RID: 38798 RVA: 0x00391614 File Offset: 0x0038F814
+		// Token: 0x17001246 RID: 4678
+		// (get) Token: 0x060097C3 RID: 38851 RVA: 0x003938E0 File Offset: 0x00391AE0
 		public bool HasImage
 		{
 			get
@@ -512,8 +511,8 @@ public class NewsManager
 			}
 		}
 
-		// Token: 0x17001243 RID: 4675
-		// (get) Token: 0x0600978F RID: 38799 RVA: 0x00391624 File Offset: 0x0038F824
+		// Token: 0x17001247 RID: 4679
+		// (get) Token: 0x060097C4 RID: 38852 RVA: 0x003938F0 File Offset: 0x00391AF0
 		public bool ImageLoaded
 		{
 			get
@@ -522,8 +521,8 @@ public class NewsManager
 			}
 		}
 
-		// Token: 0x17001244 RID: 4676
-		// (get) Token: 0x06009790 RID: 38800 RVA: 0x00391632 File Offset: 0x0038F832
+		// Token: 0x17001248 RID: 4680
+		// (get) Token: 0x060097C5 RID: 38853 RVA: 0x003938FE File Offset: 0x00391AFE
 		public Texture2D Image
 		{
 			get
@@ -532,7 +531,7 @@ public class NewsManager
 			}
 		}
 
-		// Token: 0x06009791 RID: 38801 RVA: 0x0039163A File Offset: 0x0038F83A
+		// Token: 0x060097C6 RID: 38854 RVA: 0x00393906 File Offset: 0x00391B06
 		public void RequestImage()
 		{
 			if (!this.HasImage)
@@ -547,7 +546,7 @@ public class NewsManager
 			this.owner.RequestImage(this.imageRelPath, new Action<Texture2D>(this.setImage));
 		}
 
-		// Token: 0x06009792 RID: 38802 RVA: 0x00391674 File Offset: 0x0038F874
+		// Token: 0x060097C7 RID: 38855 RVA: 0x00393940 File Offset: 0x00391B40
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void setImage(Texture2D _image)
 		{
@@ -558,25 +557,25 @@ public class NewsManager
 			this.owner.Owner.notifyListeners();
 		}
 
-		// Token: 0x06009793 RID: 38803 RVA: 0x003916CC File Offset: 0x0038F8CC
+		// Token: 0x060097C8 RID: 38856 RVA: 0x00393998 File Offset: 0x00391B98
 		public bool Equals(NewsManager.NewsEntry _other)
 		{
 			return _other != null && (this == _other || (this.CustomListName == _other.CustomListName && this.imageRelPath == _other.imageRelPath && this.Headline == _other.Headline && this.Headline2 == _other.Headline2 && this.Text == _other.Text && this.Url == _other.Url && this.Date.Equals(_other.Date)));
 		}
 
-		// Token: 0x06009794 RID: 38804 RVA: 0x0039176C File Offset: 0x0038F96C
+		// Token: 0x060097C9 RID: 38857 RVA: 0x00393A38 File Offset: 0x00391C38
 		public override bool Equals(object _obj)
 		{
 			return _obj != null && (this == _obj || (!(_obj.GetType() != base.GetType()) && this.Equals((NewsManager.NewsEntry)_obj)));
 		}
 
-		// Token: 0x06009795 RID: 38805 RVA: 0x0039179C File Offset: 0x0038F99C
+		// Token: 0x060097CA RID: 38858 RVA: 0x00393A68 File Offset: 0x00391C68
 		public override int GetHashCode()
 		{
 			return (((((((((((((this.CustomListName != null) ? this.CustomListName.GetHashCode() : 0) * 397) ^ ((this.imageRelPath != null) ? this.imageRelPath.GetHashCode() : 0)) * 397) ^ ((this.Headline != null) ? this.Headline.GetHashCode() : 0)) * 397) ^ ((this.Headline2 != null) ? this.Headline2.GetHashCode() : 0)) * 397) ^ ((this.Text != null) ? this.Text.GetHashCode() : 0)) * 397) ^ ((this.Url != null) ? this.Url.GetHashCode() : 0)) * 397) ^ this.Date.GetHashCode();
 		}
 
-		// Token: 0x06009796 RID: 38806 RVA: 0x00391868 File Offset: 0x0038FA68
+		// Token: 0x060097CB RID: 38859 RVA: 0x00393B34 File Offset: 0x00391D34
 		public static NewsManager.NewsEntry FromXml(NewsManager.NewsSource _owner, string _customListName, XElement _element)
 		{
 			string text = null;
@@ -765,37 +764,37 @@ public class NewsManager
 			return new NewsManager.NewsEntry(_owner, _customListName, text, text2, text3, text4, text5, minValue);
 		}
 
-		// Token: 0x04007183 RID: 29059
+		// Token: 0x040071A5 RID: 29093
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly NewsManager.NewsSource owner;
 
-		// Token: 0x04007184 RID: 29060
+		// Token: 0x040071A6 RID: 29094
 		public readonly string CustomListName;
 
-		// Token: 0x04007185 RID: 29061
+		// Token: 0x040071A7 RID: 29095
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly string imageRelPath;
 
-		// Token: 0x04007186 RID: 29062
+		// Token: 0x040071A8 RID: 29096
 		public readonly string Headline;
 
-		// Token: 0x04007187 RID: 29063
+		// Token: 0x040071A9 RID: 29097
 		public readonly string Headline2;
 
-		// Token: 0x04007188 RID: 29064
+		// Token: 0x040071AA RID: 29098
 		public readonly string Text;
 
-		// Token: 0x04007189 RID: 29065
+		// Token: 0x040071AB RID: 29099
 		public readonly string Url;
 
-		// Token: 0x0400718A RID: 29066
+		// Token: 0x040071AC RID: 29100
 		public readonly DateTime Date;
 
-		// Token: 0x0400718B RID: 29067
+		// Token: 0x040071AD RID: 29101
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool requestedImage;
 
-		// Token: 0x0400718C RID: 29068
+		// Token: 0x040071AE RID: 29102
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Texture2D image;
 	}

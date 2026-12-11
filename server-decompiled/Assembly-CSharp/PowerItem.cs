@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x0200091C RID: 2332
+// Token: 0x0200091D RID: 2333
 public class PowerItem
 {
-	// Token: 0x1700073D RID: 1853
-	// (get) Token: 0x060042C6 RID: 17094 RVA: 0x001A3A65 File Offset: 0x001A1C65
+	// Token: 0x1700073C RID: 1852
+	// (get) Token: 0x060042E5 RID: 17125 RVA: 0x001A4361 File Offset: 0x001A2561
 	public virtual bool IsPowered
 	{
 		get
@@ -15,20 +15,20 @@ public class PowerItem
 		}
 	}
 
-	// Token: 0x060042C7 RID: 17095 RVA: 0x001A3A6D File Offset: 0x001A1C6D
+	// Token: 0x060042E6 RID: 17126 RVA: 0x001A4369 File Offset: 0x001A2569
 	public PowerItem()
 	{
 		this.Children = new List<PowerItem>();
 	}
 
-	// Token: 0x060042C8 RID: 17096 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x060042E7 RID: 17127 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public virtual bool CanParent(PowerItem newParent)
 	{
 		return true;
 	}
 
-	// Token: 0x1700073E RID: 1854
-	// (get) Token: 0x060042C9 RID: 17097 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x1700073D RID: 1853
+	// (get) Token: 0x060042E8 RID: 17128 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public virtual int InputCount
 	{
 		get
@@ -37,8 +37,8 @@ public class PowerItem
 		}
 	}
 
-	// Token: 0x1700073F RID: 1855
-	// (get) Token: 0x060042CA RID: 17098 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x1700073E RID: 1854
+	// (get) Token: 0x060042E9 RID: 17129 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public virtual PowerItem.PowerItemTypes PowerItemType
 	{
 		get
@@ -47,7 +47,7 @@ public class PowerItem
 		}
 	}
 
-	// Token: 0x060042CB RID: 17099 RVA: 0x001A3A92 File Offset: 0x001A1C92
+	// Token: 0x060042EA RID: 17130 RVA: 0x001A438E File Offset: 0x001A258E
 	public virtual void AddTileEntity(TileEntityPowered tileEntityPowered)
 	{
 		if (this.TileEntity == null)
@@ -58,7 +58,7 @@ public class PowerItem
 		this.TileEntity.MarkWireDirty();
 	}
 
-	// Token: 0x060042CC RID: 17100 RVA: 0x001A3AB9 File Offset: 0x001A1CB9
+	// Token: 0x060042EB RID: 17131 RVA: 0x001A43B5 File Offset: 0x001A25B5
 	public void RemoveTileEntity(TileEntityPowered tileEntityPowered)
 	{
 		if (this.TileEntity == tileEntityPowered)
@@ -67,7 +67,7 @@ public class PowerItem
 		}
 	}
 
-	// Token: 0x060042CD RID: 17101 RVA: 0x001A3ACB File Offset: 0x001A1CCB
+	// Token: 0x060042EC RID: 17132 RVA: 0x001A43C7 File Offset: 0x001A25C7
 	public virtual PowerItem GetRoot()
 	{
 		if (this.Parent != null)
@@ -77,7 +77,7 @@ public class PowerItem
 		return this;
 	}
 
-	// Token: 0x060042CE RID: 17102 RVA: 0x001A3AE4 File Offset: 0x001A1CE4
+	// Token: 0x060042ED RID: 17133 RVA: 0x001A43E0 File Offset: 0x001A25E0
 	public virtual void read(PooledBinaryReader _br, byte _version)
 	{
 		this.BlockID = _br.ReadUInt16();
@@ -97,13 +97,13 @@ public class PowerItem
 		}
 	}
 
-	// Token: 0x060042CF RID: 17103 RVA: 0x001A3B70 File Offset: 0x001A1D70
+	// Token: 0x060042EE RID: 17134 RVA: 0x001A446C File Offset: 0x001A266C
 	public void RemoveSelfFromParent()
 	{
 		PowerManager.Instance.RemoveParent(this);
 	}
 
-	// Token: 0x060042D0 RID: 17104 RVA: 0x001A3B80 File Offset: 0x001A1D80
+	// Token: 0x060042EF RID: 17135 RVA: 0x001A447C File Offset: 0x001A267C
 	public virtual void write(PooledBinaryWriter _bw)
 	{
 		_bw.Write(this.BlockID);
@@ -121,19 +121,19 @@ public class PowerItem
 		}
 	}
 
-	// Token: 0x060042D1 RID: 17105 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x060042F0 RID: 17136 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public virtual bool PowerChildren()
 	{
 		return true;
 	}
 
-	// Token: 0x060042D2 RID: 17106 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060042F1 RID: 17137 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void IsPoweredChanged(bool newPowered)
 	{
 	}
 
-	// Token: 0x060042D3 RID: 17107 RVA: 0x001A3C20 File Offset: 0x001A1E20
+	// Token: 0x060042F2 RID: 17138 RVA: 0x001A451C File Offset: 0x001A271C
 	public virtual void HandlePowerReceived(ref ushort power)
 	{
 		ushort num = (ushort)Mathf.Min((int)this.RequiredPower, (int)power);
@@ -165,7 +165,7 @@ public class PowerItem
 		}
 	}
 
-	// Token: 0x060042D4 RID: 17108 RVA: 0x001A3CB4 File Offset: 0x001A1EB4
+	// Token: 0x060042F3 RID: 17139 RVA: 0x001A45B0 File Offset: 0x001A27B0
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public PowerItem GetChild(Vector3 childPosition)
 	{
@@ -180,7 +180,7 @@ public class PowerItem
 		return null;
 	}
 
-	// Token: 0x060042D5 RID: 17109 RVA: 0x001A3D08 File Offset: 0x001A1F08
+	// Token: 0x060042F4 RID: 17140 RVA: 0x001A4604 File Offset: 0x001A2804
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public bool HasChild(Vector3 child)
 	{
@@ -195,12 +195,12 @@ public class PowerItem
 		return false;
 	}
 
-	// Token: 0x060042D6 RID: 17110 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060042F5 RID: 17141 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void HandlePowerUpdate(bool isOn)
 	{
 	}
 
-	// Token: 0x060042D7 RID: 17111 RVA: 0x001A3D50 File Offset: 0x001A1F50
+	// Token: 0x060042F6 RID: 17142 RVA: 0x001A464C File Offset: 0x001A284C
 	public virtual void HandleDisconnect()
 	{
 		if (this.isPowered)
@@ -215,7 +215,7 @@ public class PowerItem
 		}
 	}
 
-	// Token: 0x060042D8 RID: 17112 RVA: 0x001A3DA4 File Offset: 0x001A1FA4
+	// Token: 0x060042F7 RID: 17143 RVA: 0x001A46A0 File Offset: 0x001A28A0
 	public static PowerItem CreateItem(PowerItem.PowerItemTypes itemType)
 	{
 		switch (itemType)
@@ -247,7 +247,7 @@ public class PowerItem
 		}
 	}
 
-	// Token: 0x060042D9 RID: 17113 RVA: 0x001A3E30 File Offset: 0x001A2030
+	// Token: 0x060042F8 RID: 17144 RVA: 0x001A472C File Offset: 0x001A292C
 	public virtual void SetValuesFromBlock()
 	{
 		Block block = Block.list[(int)this.BlockID];
@@ -257,7 +257,7 @@ public class PowerItem
 		}
 	}
 
-	// Token: 0x060042DA RID: 17114 RVA: 0x001A3E84 File Offset: 0x001A2084
+	// Token: 0x060042F9 RID: 17145 RVA: 0x001A4780 File Offset: 0x001A2980
 	public void ClearChildren()
 	{
 		for (int i = 0; i < this.Children.Count; i++)
@@ -270,7 +270,7 @@ public class PowerItem
 		}
 	}
 
-	// Token: 0x060042DB RID: 17115 RVA: 0x001A3ED0 File Offset: 0x001A20D0
+	// Token: 0x060042FA RID: 17146 RVA: 0x001A47CC File Offset: 0x001A29CC
 	public void SendHasLocalChangesToRoot()
 	{
 		this.hasChangesLocal = true;
@@ -280,64 +280,64 @@ public class PowerItem
 		}
 	}
 
-	// Token: 0x0400363F RID: 13887
+	// Token: 0x04003651 RID: 13905
 	public PowerItem Parent;
 
-	// Token: 0x04003640 RID: 13888
+	// Token: 0x04003652 RID: 13906
 	public Vector3i Position;
 
-	// Token: 0x04003641 RID: 13889
+	// Token: 0x04003653 RID: 13907
 	public PowerItem Root;
 
-	// Token: 0x04003642 RID: 13890
+	// Token: 0x04003654 RID: 13908
 	public ushort Depth = ushort.MaxValue;
 
-	// Token: 0x04003643 RID: 13891
+	// Token: 0x04003655 RID: 13909
 	public ushort BlockID;
 
-	// Token: 0x04003644 RID: 13892
+	// Token: 0x04003656 RID: 13910
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool hasChangesLocal;
 
-	// Token: 0x04003645 RID: 13893
+	// Token: 0x04003657 RID: 13911
 	public ushort RequiredPower = 5;
 
-	// Token: 0x04003646 RID: 13894
+	// Token: 0x04003658 RID: 13912
 	public List<PowerItem> Children;
 
-	// Token: 0x04003647 RID: 13895
+	// Token: 0x04003659 RID: 13913
 	public TileEntityPowered TileEntity;
 
-	// Token: 0x04003648 RID: 13896
+	// Token: 0x0400365A RID: 13914
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool isPowered;
 
-	// Token: 0x0200091D RID: 2333
+	// Token: 0x0200091E RID: 2334
 	public enum PowerItemTypes
 	{
-		// Token: 0x0400364A RID: 13898
+		// Token: 0x0400365C RID: 13916
 		None,
-		// Token: 0x0400364B RID: 13899
+		// Token: 0x0400365D RID: 13917
 		Consumer,
-		// Token: 0x0400364C RID: 13900
+		// Token: 0x0400365E RID: 13918
 		ConsumerToggle,
-		// Token: 0x0400364D RID: 13901
+		// Token: 0x0400365F RID: 13919
 		Trigger,
-		// Token: 0x0400364E RID: 13902
+		// Token: 0x04003660 RID: 13920
 		Timer,
-		// Token: 0x0400364F RID: 13903
+		// Token: 0x04003661 RID: 13921
 		Generator,
-		// Token: 0x04003650 RID: 13904
+		// Token: 0x04003662 RID: 13922
 		SolarPanel,
-		// Token: 0x04003651 RID: 13905
+		// Token: 0x04003663 RID: 13923
 		BatteryBank,
-		// Token: 0x04003652 RID: 13906
+		// Token: 0x04003664 RID: 13924
 		RangedTrap,
-		// Token: 0x04003653 RID: 13907
+		// Token: 0x04003665 RID: 13925
 		ElectricWireRelay,
-		// Token: 0x04003654 RID: 13908
+		// Token: 0x04003666 RID: 13926
 		TripWireRelay,
-		// Token: 0x04003655 RID: 13909
+		// Token: 0x04003667 RID: 13927
 		PressurePlate
 	}
 }

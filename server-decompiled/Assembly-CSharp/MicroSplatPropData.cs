@@ -4,7 +4,7 @@ using UnityEngine;
 // Token: 0x0200002B RID: 43
 public class MicroSplatPropData : ScriptableObject
 {
-	// Token: 0x06000122 RID: 290 RVA: 0x0000CFD4 File Offset: 0x0000B1D4
+	// Token: 0x06000121 RID: 289 RVA: 0x0000CE08 File Offset: 0x0000B008
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RevisionData()
 	{
@@ -35,21 +35,21 @@ public class MicroSplatPropData : ScriptableObject
 		}
 	}
 
-	// Token: 0x06000123 RID: 291 RVA: 0x0000D09E File Offset: 0x0000B29E
+	// Token: 0x06000122 RID: 290 RVA: 0x0000CED2 File Offset: 0x0000B0D2
 	public Color GetValue(int x, int y)
 	{
 		this.RevisionData();
 		return this.values[y * 32 + x];
 	}
 
-	// Token: 0x06000124 RID: 292 RVA: 0x0000D0B7 File Offset: 0x0000B2B7
+	// Token: 0x06000123 RID: 291 RVA: 0x0000CEEB File Offset: 0x0000B0EB
 	public void SetValue(int x, int y, Color c)
 	{
 		this.RevisionData();
 		this.values[y * 32 + x] = c;
 	}
 
-	// Token: 0x06000125 RID: 293 RVA: 0x0000D0D4 File Offset: 0x0000B2D4
+	// Token: 0x06000124 RID: 292 RVA: 0x0000CF08 File Offset: 0x0000B108
 	public void SetValue(int x, int y, int channel, float value)
 	{
 		this.RevisionData();
@@ -59,7 +59,7 @@ public class MicroSplatPropData : ScriptableObject
 		this.values[num] = color;
 	}
 
-	// Token: 0x06000126 RID: 294 RVA: 0x0000D114 File Offset: 0x0000B314
+	// Token: 0x06000125 RID: 293 RVA: 0x0000CF48 File Offset: 0x0000B148
 	public void SetValue(int x, int y, int channel, Vector2 value)
 	{
 		this.RevisionData();
@@ -78,7 +78,7 @@ public class MicroSplatPropData : ScriptableObject
 		this.values[num] = color;
 	}
 
-	// Token: 0x06000127 RID: 295 RVA: 0x0000D188 File Offset: 0x0000B388
+	// Token: 0x06000126 RID: 294 RVA: 0x0000CFBC File Offset: 0x0000B1BC
 	public void SetValue(int textureIndex, MicroSplatPropData.PerTexFloat channel, float value)
 	{
 		float num = (float)channel / 4f;
@@ -87,14 +87,14 @@ public class MicroSplatPropData : ScriptableObject
 		this.SetValue(textureIndex, num2, num3, value);
 	}
 
-	// Token: 0x06000128 RID: 296 RVA: 0x0000D1BC File Offset: 0x0000B3BC
+	// Token: 0x06000127 RID: 295 RVA: 0x0000CFF0 File Offset: 0x0000B1F0
 	public void SetValue(int textureIndex, MicroSplatPropData.PerTexColor channel, Color value)
 	{
 		int num = (int)((float)channel / 4f);
 		this.SetValue(textureIndex, num, value);
 	}
 
-	// Token: 0x06000129 RID: 297 RVA: 0x0000D1DC File Offset: 0x0000B3DC
+	// Token: 0x06000128 RID: 296 RVA: 0x0000D010 File Offset: 0x0000B210
 	public void SetValue(int textureIndex, MicroSplatPropData.PerTexVector2 channel, Vector2 value)
 	{
 		float num = (float)channel / 4f;
@@ -103,7 +103,7 @@ public class MicroSplatPropData : ScriptableObject
 		this.SetValue(textureIndex, num2, num3, value);
 	}
 
-	// Token: 0x0600012A RID: 298 RVA: 0x0000D210 File Offset: 0x0000B410
+	// Token: 0x06000129 RID: 297 RVA: 0x0000D044 File Offset: 0x0000B244
 	public Texture2D GetTexture()
 	{
 		this.RevisionData();
@@ -131,7 +131,7 @@ public class MicroSplatPropData : ScriptableObject
 		return this.tex;
 	}
 
-	// Token: 0x0600012B RID: 299 RVA: 0x0000D2D0 File Offset: 0x0000B4D0
+	// Token: 0x0600012A RID: 298 RVA: 0x0000D104 File Offset: 0x0000B304
 	public Texture2D GetGeoCurve()
 	{
 		if (this.geoTex == null)
@@ -148,7 +148,7 @@ public class MicroSplatPropData : ScriptableObject
 		return this.geoTex;
 	}
 
-	// Token: 0x0600012C RID: 300 RVA: 0x0000D358 File Offset: 0x0000B558
+	// Token: 0x0600012B RID: 299 RVA: 0x0000D18C File Offset: 0x0000B38C
 	public Texture2D GetGeoSlopeFilter()
 	{
 		if (this.geoSlopeTex == null)
@@ -165,7 +165,7 @@ public class MicroSplatPropData : ScriptableObject
 		return this.geoSlopeTex;
 	}
 
-	// Token: 0x0600012D RID: 301 RVA: 0x0000D3E0 File Offset: 0x0000B5E0
+	// Token: 0x0600012C RID: 300 RVA: 0x0000D214 File Offset: 0x0000B414
 	public Texture2D GetGlobalSlopeFilter()
 	{
 		if (this.globalSlopeTex == null)

@@ -5,12 +5,12 @@ using UnityEngine.Scripting;
 
 namespace Challenges
 {
-	// Token: 0x02001968 RID: 6504
+	// Token: 0x0200197A RID: 6522
 	[Preserve]
 	public class ChallengeObjectiveQuestComplete : BaseChallengeObjective
 	{
-		// Token: 0x17001968 RID: 6504
-		// (get) Token: 0x0600C86A RID: 51306 RVA: 0x00270CBC File Offset: 0x0026EEBC
+		// Token: 0x1700197E RID: 6526
+		// (get) Token: 0x0600C8DA RID: 51418 RVA: 0x0027203C File Offset: 0x0027023C
 		public override ChallengeObjectiveType ObjectiveType
 		{
 			get
@@ -19,8 +19,8 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x17001969 RID: 6505
-		// (get) Token: 0x0600C86B RID: 51307 RVA: 0x004957F0 File Offset: 0x004939F0
+		// Token: 0x1700197F RID: 6527
+		// (get) Token: 0x0600C8DB RID: 51419 RVA: 0x00498ACC File Offset: 0x00496CCC
 		public override string DescriptionText
 		{
 			get
@@ -33,24 +33,24 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C86C RID: 51308 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600C8DC RID: 51420 RVA: 0x000027FC File Offset: 0x000009FC
 		public override void Init()
 		{
 		}
 
-		// Token: 0x0600C86D RID: 51309 RVA: 0x00495842 File Offset: 0x00493A42
+		// Token: 0x0600C8DD RID: 51421 RVA: 0x00498B1E File Offset: 0x00496D1E
 		public override void HandleAddHooks()
 		{
 			QuestEventManager.Current.QuestComplete += this.Current_QuestComplete;
 		}
 
-		// Token: 0x0600C86E RID: 51310 RVA: 0x0049585A File Offset: 0x00493A5A
+		// Token: 0x0600C8DE RID: 51422 RVA: 0x00498B36 File Offset: 0x00496D36
 		public override void HandleRemoveHooks()
 		{
 			QuestEventManager.Current.QuestComplete -= this.Current_QuestComplete;
 		}
 
-		// Token: 0x0600C86F RID: 51311 RVA: 0x00495874 File Offset: 0x00493A74
+		// Token: 0x0600C8DF RID: 51423 RVA: 0x00498B50 File Offset: 0x00496D50
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Current_QuestComplete(FastTags<TagGroup.Global> questTags, QuestClass questClass)
 		{
@@ -70,7 +70,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C870 RID: 51312 RVA: 0x004958D8 File Offset: 0x00493AD8
+		// Token: 0x0600C8E0 RID: 51424 RVA: 0x00498BB4 File Offset: 0x00496DB4
 		public override void ParseElement(XElement e)
 		{
 			base.ParseElement(e);
@@ -93,7 +93,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C871 RID: 51313 RVA: 0x00495991 File Offset: 0x00493B91
+		// Token: 0x0600C8E1 RID: 51425 RVA: 0x00498C6D File Offset: 0x00496E6D
 		public override BaseChallengeObjective Clone()
 		{
 			return new ChallengeObjectiveQuestComplete
@@ -104,19 +104,19 @@ namespace Challenges
 			};
 		}
 
-		// Token: 0x04009715 RID: 38677
+		// Token: 0x04009780 RID: 38784
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string questTagText;
 
-		// Token: 0x04009716 RID: 38678
+		// Token: 0x04009781 RID: 38785
 		[PublicizedFrom(EAccessModifier.Private)]
 		public FastTags<TagGroup.Global> questTag = FastTags<TagGroup.Global>.none;
 
-		// Token: 0x04009717 RID: 38679
+		// Token: 0x04009782 RID: 38786
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int tier;
 
-		// Token: 0x04009718 RID: 38680
+		// Token: 0x04009783 RID: 38787
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string questText = "";
 	}

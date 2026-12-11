@@ -7,8 +7,8 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockGameEvent : Block
 {
-	// Token: 0x17000092 RID: 146
-	// (get) Token: 0x06000793 RID: 1939 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000091 RID: 145
+	// (get) Token: 0x06000798 RID: 1944 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowBlockTriggers
 	{
 		get
@@ -17,7 +17,7 @@ public class BlockGameEvent : Block
 		}
 	}
 
-	// Token: 0x06000795 RID: 1941 RVA: 0x00035C00 File Offset: 0x00033E00
+	// Token: 0x0600079A RID: 1946 RVA: 0x00035B98 File Offset: 0x00033D98
 	public override void Init()
 	{
 		base.Init();
@@ -30,7 +30,7 @@ public class BlockGameEvent : Block
 		base.Properties.ParseFloat(BlockGameEvent.PropActivateTime, ref this.activateTime);
 	}
 
-	// Token: 0x06000796 RID: 1942 RVA: 0x00035CB0 File Offset: 0x00033EB0
+	// Token: 0x0600079B RID: 1947 RVA: 0x00035C48 File Offset: 0x00033E48
 	public override string GetActivationText(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		if (this.onActivateEvent == "" && !_world.IsEditor())
@@ -43,7 +43,7 @@ public class BlockGameEvent : Block
 		return string.Format(Localization.Get("questBlockActivate", false, null), text, localizedBlockName);
 	}
 
-	// Token: 0x06000797 RID: 1943 RVA: 0x00035D34 File Offset: 0x00033F34
+	// Token: 0x0600079C RID: 1948 RVA: 0x00035CCC File Offset: 0x00033ECC
 	public override void OnBlockAdded(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue, PlatformUserIdentifierAbs _addedByPlayer)
 	{
 		base.OnBlockAdded(_world, _chunk, _blockPos, _blockValue, _addedByPlayer);
@@ -54,7 +54,7 @@ public class BlockGameEvent : Block
 		}
 	}
 
-	// Token: 0x06000798 RID: 1944 RVA: 0x00035DAC File Offset: 0x00033FAC
+	// Token: 0x0600079D RID: 1949 RVA: 0x00035D44 File Offset: 0x00033F44
 	public override bool OnBlockActivated(string _commandName, WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityPlayerLocal _player)
 	{
 		if (_commandName == "activate")
@@ -89,7 +89,7 @@ public class BlockGameEvent : Block
 		return true;
 	}
 
-	// Token: 0x06000799 RID: 1945 RVA: 0x00035ED4 File Offset: 0x000340D4
+	// Token: 0x0600079E RID: 1950 RVA: 0x00035E6C File Offset: 0x0003406C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void EventData_Event(TimerEventData timerData)
 	{
@@ -99,13 +99,13 @@ public class BlockGameEvent : Block
 		GameEventManager.Current.HandleAction(this.onActivateEvent, null, entityPlayerLocal, false, vector3i, "", "", false, true, "", null, null);
 	}
 
-	// Token: 0x0600079A RID: 1946 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x0600079F RID: 1951 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool HasBlockActivationCommands(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		return true;
 	}
 
-	// Token: 0x0600079B RID: 1947 RVA: 0x00035F2C File Offset: 0x0003412C
+	// Token: 0x060007A0 RID: 1952 RVA: 0x00035EC4 File Offset: 0x000340C4
 	public override BlockActivationCommand[] GetBlockActivationCommands(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		this.cmds[0].enabled = !_world.IsEditor() && this.onActivateEvent != "";
@@ -113,7 +113,7 @@ public class BlockGameEvent : Block
 		return this.cmds;
 	}
 
-	// Token: 0x0600079C RID: 1948 RVA: 0x00035F90 File Offset: 0x00034190
+	// Token: 0x060007A1 RID: 1953 RVA: 0x00035F28 File Offset: 0x00034128
 	public override int OnBlockDamaged(WorldBase _world, BlockValueRef _bvRef, BlockValue _blockValue, int _damagePoints, int _entityIdThatDamaged, ItemActionAttack.AttackHitInfo _attackHitInfo, bool _bUseHarvestTool, bool _bBypassMaxDamage, int _recDepth = 0)
 	{
 		if (this.onDamageEvent != "")
@@ -150,7 +150,7 @@ public class BlockGameEvent : Block
 		return num;
 	}
 
-	// Token: 0x0600079D RID: 1949 RVA: 0x000360BC File Offset: 0x000342BC
+	// Token: 0x060007A2 RID: 1954 RVA: 0x00036054 File Offset: 0x00034254
 	public override void OnTriggered(EntityPlayer _player, WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, List<BlockChangeInfo> _blockChanges, BlockTrigger _triggeredBy)
 	{
 		base.OnTriggered(_player, _world, _blockPos, _blockValue, _blockChanges, _triggeredBy);
@@ -169,63 +169,63 @@ public class BlockGameEvent : Block
 		}
 	}
 
-	// Token: 0x040008ED RID: 2285
+	// Token: 0x040008EF RID: 2287
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static string PropOnActivateEvent = "ActivateEvent";
 
-	// Token: 0x040008EE RID: 2286
+	// Token: 0x040008F0 RID: 2288
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static string PropOnDamageEvent = "DamageEvent";
 
-	// Token: 0x040008EF RID: 2287
+	// Token: 0x040008F1 RID: 2289
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static string PropOnTriggeredEvent = "TriggeredEvent";
 
-	// Token: 0x040008F0 RID: 2288
+	// Token: 0x040008F2 RID: 2290
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static string PropOnAddedEvent = "AddedEvent";
 
-	// Token: 0x040008F1 RID: 2289
+	// Token: 0x040008F3 RID: 2291
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static string PropDestroyOnEvent = "DestroyOnEvent";
 
-	// Token: 0x040008F2 RID: 2290
+	// Token: 0x040008F4 RID: 2292
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static string PropSendDamageUpdate = "SendDamageUpdate";
 
-	// Token: 0x040008F3 RID: 2291
+	// Token: 0x040008F5 RID: 2293
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static string PropActivateTime = "ActivateTime";
 
-	// Token: 0x040008F4 RID: 2292
+	// Token: 0x040008F6 RID: 2294
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string onActivateEvent = "";
 
-	// Token: 0x040008F5 RID: 2293
+	// Token: 0x040008F7 RID: 2295
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string onDamageEvent = "";
 
-	// Token: 0x040008F6 RID: 2294
+	// Token: 0x040008F8 RID: 2296
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string onTriggeredEvent = "";
 
-	// Token: 0x040008F7 RID: 2295
+	// Token: 0x040008F9 RID: 2297
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string onAddedEvent = "";
 
-	// Token: 0x040008F8 RID: 2296
+	// Token: 0x040008FA RID: 2298
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool destroyOnEvent;
 
-	// Token: 0x040008F9 RID: 2297
+	// Token: 0x040008FB RID: 2299
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool sendDamageUpdate;
 
-	// Token: 0x040008FA RID: 2298
+	// Token: 0x040008FC RID: 2300
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float activateTime;
 
-	// Token: 0x040008FB RID: 2299
+	// Token: 0x040008FD RID: 2301
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new BlockActivationCommand[] cmds = new BlockActivationCommand[]
 	{

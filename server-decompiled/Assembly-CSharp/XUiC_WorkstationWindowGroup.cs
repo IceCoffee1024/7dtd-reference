@@ -3,11 +3,11 @@ using Audio;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020010F8 RID: 4344
+// Token: 0x020010FA RID: 4346
 [Preserve]
 public class XUiC_WorkstationWindowGroup : XUiC_CraftingWindowGroup
 {
-	// Token: 0x060089F1 RID: 35313 RVA: 0x0034B5CF File Offset: 0x003497CF
+	// Token: 0x06008A17 RID: 35351 RVA: 0x0034CF0F File Offset: 0x0034B10F
 	public void SetTileEntity(TileEntityWorkstation _te)
 	{
 		this.WorkstationData = new XUiM_Workstation(_te);
@@ -15,7 +15,7 @@ public class XUiC_WorkstationWindowGroup : XUiC_CraftingWindowGroup
 		base.Workstation = this.workstationBlock.Block.GetBlockName();
 	}
 
-	// Token: 0x060089F2 RID: 35314 RVA: 0x0034B60C File Offset: 0x0034980C
+	// Token: 0x06008A18 RID: 35352 RVA: 0x0034CF4C File Offset: 0x0034B14C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TileEntity_Destroyed(ITileEntity te)
 	{
@@ -27,7 +27,7 @@ public class XUiC_WorkstationWindowGroup : XUiC_CraftingWindowGroup
 		te.Destroyed -= this.TileEntity_Destroyed;
 	}
 
-	// Token: 0x060089F3 RID: 35315 RVA: 0x0034B65E File Offset: 0x0034985E
+	// Token: 0x06008A19 RID: 35353 RVA: 0x0034CF9E File Offset: 0x0034B19E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TileEntity_ToolChanged()
 	{
@@ -38,7 +38,7 @@ public class XUiC_WorkstationWindowGroup : XUiC_CraftingWindowGroup
 		}
 	}
 
-	// Token: 0x060089F4 RID: 35316 RVA: 0x0034B684 File Offset: 0x00349884
+	// Token: 0x06008A1A RID: 35354 RVA: 0x0034CFC4 File Offset: 0x0034B1C4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TileEntity_OutputChanged()
 	{
@@ -49,7 +49,7 @@ public class XUiC_WorkstationWindowGroup : XUiC_CraftingWindowGroup
 		}
 	}
 
-	// Token: 0x060089F5 RID: 35317 RVA: 0x0034B6AA File Offset: 0x003498AA
+	// Token: 0x06008A1B RID: 35355 RVA: 0x0034CFEA File Offset: 0x0034B1EA
 	public void TileEntity_InputChanged()
 	{
 		if (this.inputWindow != null)
@@ -59,7 +59,7 @@ public class XUiC_WorkstationWindowGroup : XUiC_CraftingWindowGroup
 		}
 	}
 
-	// Token: 0x060089F6 RID: 35318 RVA: 0x0034B6D0 File Offset: 0x003498D0
+	// Token: 0x06008A1C RID: 35356 RVA: 0x0034D010 File Offset: 0x0034B210
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TileEntity_FuelChanged()
 	{
@@ -70,7 +70,7 @@ public class XUiC_WorkstationWindowGroup : XUiC_CraftingWindowGroup
 		}
 	}
 
-	// Token: 0x060089F7 RID: 35319 RVA: 0x0034B6F8 File Offset: 0x003498F8
+	// Token: 0x06008A1D RID: 35357 RVA: 0x0034D038 File Offset: 0x0034B238
 	public override void Init()
 	{
 		base.Init();
@@ -111,7 +111,7 @@ public class XUiC_WorkstationWindowGroup : XUiC_CraftingWindowGroup
 		}
 	}
 
-	// Token: 0x060089F8 RID: 35320 RVA: 0x0034B7BC File Offset: 0x003499BC
+	// Token: 0x06008A1E RID: 35358 RVA: 0x0034D0FC File Offset: 0x0034B2FC
 	public override bool CraftingRequirementsValid(Recipe _recipe)
 	{
 		bool flag = true;
@@ -134,7 +134,7 @@ public class XUiC_WorkstationWindowGroup : XUiC_CraftingWindowGroup
 		return flag;
 	}
 
-	// Token: 0x060089F9 RID: 35321 RVA: 0x0034B828 File Offset: 0x00349A28
+	// Token: 0x06008A1F RID: 35359 RVA: 0x0034D168 File Offset: 0x0034B368
 	public override string CraftingRequirementsInvalidMessage(Recipe _recipe)
 	{
 		if (this.toolWindow != null && !this.toolWindow.HasRequirement(_recipe))
@@ -156,7 +156,7 @@ public class XUiC_WorkstationWindowGroup : XUiC_CraftingWindowGroup
 		return "";
 	}
 
-	// Token: 0x060089FA RID: 35322 RVA: 0x0034B8B8 File Offset: 0x00349AB8
+	// Token: 0x06008A20 RID: 35360 RVA: 0x0034D1F8 File Offset: 0x0034B3F8
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -215,7 +215,7 @@ public class XUiC_WorkstationWindowGroup : XUiC_CraftingWindowGroup
 		}
 	}
 
-	// Token: 0x060089FB RID: 35323 RVA: 0x0034BB00 File Offset: 0x00349D00
+	// Token: 0x06008A21 RID: 35361 RVA: 0x0034D440 File Offset: 0x0034B640
 	public override bool AddItemToQueue(Recipe _recipe)
 	{
 		if (this.fuelWindow != null)
@@ -225,7 +225,7 @@ public class XUiC_WorkstationWindowGroup : XUiC_CraftingWindowGroup
 		return base.AddItemToQueue(_recipe);
 	}
 
-	// Token: 0x060089FC RID: 35324 RVA: 0x0034BB1C File Offset: 0x00349D1C
+	// Token: 0x06008A22 RID: 35362 RVA: 0x0034D45C File Offset: 0x0034B65C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void syncTEfromUI()
 	{
@@ -271,7 +271,7 @@ public class XUiC_WorkstationWindowGroup : XUiC_CraftingWindowGroup
 		tileEntity.ResetTickTime();
 	}
 
-	// Token: 0x060089FD RID: 35325 RVA: 0x0034BC7C File Offset: 0x00349E7C
+	// Token: 0x06008A23 RID: 35363 RVA: 0x0034D5BC File Offset: 0x0034B7BC
 	public override void OnOpen()
 	{
 		this.WorkstationData.SetUserAccessing(true);
@@ -326,7 +326,7 @@ public class XUiC_WorkstationWindowGroup : XUiC_CraftingWindowGroup
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060089FE RID: 35326 RVA: 0x0034BEE4 File Offset: 0x0034A0E4
+	// Token: 0x06008A24 RID: 35364 RVA: 0x0034D824 File Offset: 0x0034BA24
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void syncUIfromTE()
 	{
@@ -357,7 +357,7 @@ public class XUiC_WorkstationWindowGroup : XUiC_CraftingWindowGroup
 		base.SetAllChildrenDirty();
 	}
 
-	// Token: 0x060089FF RID: 35327 RVA: 0x0034BFDC File Offset: 0x0034A1DC
+	// Token: 0x06008A25 RID: 35365 RVA: 0x0034D91C File Offset: 0x0034BB1C
 	public override void OnClose()
 	{
 		this.wasReleased = false;
@@ -377,58 +377,58 @@ public class XUiC_WorkstationWindowGroup : XUiC_CraftingWindowGroup
 		this.xui.CalloutWindow.ClearCallouts(XUiC_GamepadCalloutWindow.CalloutType.MenuShortcuts);
 	}
 
-	// Token: 0x04006693 RID: 26259
+	// Token: 0x040066A8 RID: 26280
 	public XUiM_Workstation WorkstationData;
 
-	// Token: 0x04006694 RID: 26260
+	// Token: 0x040066A9 RID: 26281
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockValue workstationBlock;
 
-	// Token: 0x04006695 RID: 26261
+	// Token: 0x040066AA RID: 26282
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_WorkstationToolGrid toolWindow;
 
-	// Token: 0x04006696 RID: 26262
+	// Token: 0x040066AB RID: 26283
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_WorkstationInputGrid inputWindow;
 
-	// Token: 0x04006697 RID: 26263
+	// Token: 0x040066AC RID: 26284
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_WorkstationOutputGrid outputWindow;
 
-	// Token: 0x04006698 RID: 26264
+	// Token: 0x040066AD RID: 26285
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_WorkstationFuelGrid fuelWindow;
 
-	// Token: 0x04006699 RID: 26265
+	// Token: 0x040066AE RID: 26286
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new XUiC_CraftingQueue craftingQueue;
 
-	// Token: 0x0400669A RID: 26266
+	// Token: 0x040066AF RID: 26287
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label burnTimeLeft;
 
-	// Token: 0x0400669B RID: 26267
+	// Token: 0x040066B0 RID: 26288
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_WindowNonPagingHeader nonPagingHeaderWindow;
 
-	// Token: 0x0400669C RID: 26268
+	// Token: 0x040066B1 RID: 26289
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool wasCrafting;
 
-	// Token: 0x0400669D RID: 26269
+	// Token: 0x040066B2 RID: 26290
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool activeKeyDown;
 
-	// Token: 0x0400669E RID: 26270
+	// Token: 0x040066B3 RID: 26291
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool wasReleased;
 
-	// Token: 0x0400669F RID: 26271
+	// Token: 0x040066B4 RID: 26292
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float openTEUpdateTime;
 
-	// Token: 0x040066A0 RID: 26272
+	// Token: 0x040066B5 RID: 26293
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float openTEUpdateTimeMax = 0.5f;
 }

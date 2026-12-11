@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Text;
 
-// Token: 0x0200114E RID: 4430
+// Token: 0x02001151 RID: 4433
 public class XUiM_InGameService : XUiModel
 {
-	// Token: 0x06008B80 RID: 35712 RVA: 0x003532FC File Offset: 0x003514FC
+	// Token: 0x06008BA9 RID: 35753 RVA: 0x00354DB0 File Offset: 0x00352FB0
 	public static string GetServiceStats(XUi _xui, InGameService _service)
 	{
 		if (_service == null)
@@ -21,14 +21,14 @@ public class XUiM_InGameService : XUiModel
 		return stringBuilder.ToString();
 	}
 
-	// Token: 0x06008B81 RID: 35713 RVA: 0x001295C6 File Offset: 0x001277C6
+	// Token: 0x06008BAA RID: 35754 RVA: 0x00129A36 File Offset: 0x00127C36
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string StringFormatHandler(string _title, object _value)
 	{
 		return string.Format("{0}: [REPLACE_COLOR]{1}[-]\n", _title, _value);
 	}
 
-	// Token: 0x06008B82 RID: 35714 RVA: 0x00353393 File Offset: 0x00351593
+	// Token: 0x06008BAB RID: 35755 RVA: 0x00354E47 File Offset: 0x00353047
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string StringFormatHandler(string _title, object _value, string _units)
 	{

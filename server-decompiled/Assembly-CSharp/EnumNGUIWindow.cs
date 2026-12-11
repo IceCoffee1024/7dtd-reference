@@ -1,18 +1,18 @@
 ﻿using System;
 
-// Token: 0x020012D1 RID: 4817
+// Token: 0x020012D6 RID: 4822
 public enum EnumNGUIWindow
 {
-	// Token: 0x04007231 RID: 29233
+	// Token: 0x04007253 RID: 29267
 	InGameHUD,
-	// Token: 0x04007232 RID: 29234
+	// Token: 0x04007254 RID: 29268
 	MainMenuBackground,
-	// Token: 0x04007233 RID: 29235
+	// Token: 0x04007255 RID: 29269
 	PowerInfo,
-	// Token: 0x04007234 RID: 29236
+	// Token: 0x04007256 RID: 29270
 	CriticalHitText,
-	// Token: 0x04007235 RID: 29237
+	// Token: 0x04007257 RID: 29271
 	Version,
-	// Token: 0x04007236 RID: 29238
+	// Token: 0x04007258 RID: 29272
 	Loading
 }

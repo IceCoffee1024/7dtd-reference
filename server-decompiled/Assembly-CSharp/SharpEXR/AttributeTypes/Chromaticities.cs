@@ -2,10 +2,10 @@
 
 namespace SharpEXR.AttributeTypes
 {
-	// Token: 0x0200172D RID: 5933
+	// Token: 0x0200173D RID: 5949
 	public struct Chromaticities
 	{
-		// Token: 0x0600B94F RID: 47439 RVA: 0x00445E83 File Offset: 0x00444083
+		// Token: 0x0600B9B5 RID: 47541 RVA: 0x00448F0B File Offset: 0x0044710B
 		public Chromaticities(float redX, float redY, float greenX, float greenY, float blueX, float blueY, float whiteX, float whiteY)
 		{
 			this.RedX = redX;
@@ -18,28 +18,28 @@ namespace SharpEXR.AttributeTypes
 			this.WhiteY = whiteY;
 		}
 
-		// Token: 0x04008A44 RID: 35396
+		// Token: 0x04008AA6 RID: 35494
 		public readonly float RedX;
 
-		// Token: 0x04008A45 RID: 35397
+		// Token: 0x04008AA7 RID: 35495
 		public readonly float RedY;
 
-		// Token: 0x04008A46 RID: 35398
+		// Token: 0x04008AA8 RID: 35496
 		public readonly float GreenX;
 
-		// Token: 0x04008A47 RID: 35399
+		// Token: 0x04008AA9 RID: 35497
 		public readonly float GreenY;
 
-		// Token: 0x04008A48 RID: 35400
+		// Token: 0x04008AAA RID: 35498
 		public readonly float BlueX;
 
-		// Token: 0x04008A49 RID: 35401
+		// Token: 0x04008AAB RID: 35499
 		public readonly float BlueY;
 
-		// Token: 0x04008A4A RID: 35402
+		// Token: 0x04008AAC RID: 35500
 		public readonly float WhiteX;
 
-		// Token: 0x04008A4B RID: 35403
+		// Token: 0x04008AAD RID: 35501
 		public readonly float WhiteY;
 	}
 }

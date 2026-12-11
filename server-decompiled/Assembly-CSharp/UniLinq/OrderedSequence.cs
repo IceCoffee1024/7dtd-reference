@@ -3,11 +3,11 @@ using System.Collections.Generic;
 
 namespace UniLinq
 {
-	// Token: 0x02001815 RID: 6165
+	// Token: 0x02001825 RID: 6181
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public class OrderedSequence<TElement, TKey> : OrderedEnumerable<TElement>
 	{
-		// Token: 0x0600BF43 RID: 48963 RVA: 0x004674C7 File Offset: 0x004656C7
+		// Token: 0x0600BFA9 RID: 49065 RVA: 0x0046A55B File Offset: 0x0046875B
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public OrderedSequence(IEnumerable<TElement> source, Func<TElement, TKey> key_selector, IComparer<TKey> comparer, SortDirection direction)
 			: base(source)
@@ -17,7 +17,7 @@ namespace UniLinq
 			this.direction = direction;
 		}
 
-		// Token: 0x0600BF44 RID: 48964 RVA: 0x004674EF File Offset: 0x004656EF
+		// Token: 0x0600BFAA RID: 49066 RVA: 0x0046A583 File Offset: 0x00468783
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public OrderedSequence(OrderedEnumerable<TElement> parent, IEnumerable<TElement> source, Func<TElement, TKey> keySelector, IComparer<TKey> comparer, SortDirection direction)
 			: this(source, keySelector, comparer, direction)
@@ -25,13 +25,13 @@ namespace UniLinq
 			this.parent = parent;
 		}
 
-		// Token: 0x0600BF45 RID: 48965 RVA: 0x00467504 File Offset: 0x00465704
+		// Token: 0x0600BFAB RID: 49067 RVA: 0x0046A598 File Offset: 0x00468798
 		public override IEnumerator<TElement> GetEnumerator()
 		{
 			return base.GetEnumerator();
 		}
 
-		// Token: 0x0600BF46 RID: 48966 RVA: 0x0046750C File Offset: 0x0046570C
+		// Token: 0x0600BFAC RID: 49068 RVA: 0x0046A5A0 File Offset: 0x004687A0
 		public override SortContext<TElement> CreateContext(SortContext<TElement> current)
 		{
 			SortContext<TElement> sortContext = new SortSequenceContext<TElement, TKey>(this.selector, this.comparer, this.direction, current);
@@ -42,26 +42,26 @@ namespace UniLinq
 			return sortContext;
 		}
 
-		// Token: 0x0600BF47 RID: 48967 RVA: 0x00467548 File Offset: 0x00465748
+		// Token: 0x0600BFAD RID: 49069 RVA: 0x0046A5DC File Offset: 0x004687DC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override IEnumerable<TElement> Sort(IEnumerable<TElement> source)
 		{
 			return QuickSort<TElement>.Sort(source, this.CreateContext(null));
 		}
 
-		// Token: 0x04008EF0 RID: 36592
+		// Token: 0x04008F52 RID: 36690
 		[PublicizedFrom(EAccessModifier.Private)]
 		public OrderedEnumerable<TElement> parent;
 
-		// Token: 0x04008EF1 RID: 36593
+		// Token: 0x04008F53 RID: 36691
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Func<TElement, TKey> selector;
 
-		// Token: 0x04008EF2 RID: 36594
+		// Token: 0x04008F54 RID: 36692
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IComparer<TKey> comparer;
 
-		// Token: 0x04008EF3 RID: 36595
+		// Token: 0x04008F55 RID: 36693
 		[PublicizedFrom(EAccessModifier.Private)]
 		public SortDirection direction;
 	}

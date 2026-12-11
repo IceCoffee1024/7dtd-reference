@@ -5,11 +5,11 @@ using System.Globalization;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020005A8 RID: 1448
+// Token: 0x020005A7 RID: 1447
 [Preserve]
 public class ItemActionDynamic : ItemAction
 {
-	// Token: 0x06002F87 RID: 12167 RVA: 0x0012DA5C File Offset: 0x0012BC5C
+	// Token: 0x06002F9A RID: 12186 RVA: 0x0012DEF4 File Offset: 0x0012C0F4
 	public override void ReadFrom(DynamicProperties _props)
 	{
 		base.ReadFrom(_props);
@@ -167,12 +167,12 @@ public class ItemActionDynamic : ItemAction
 		this.hitmaskOverride = Voxel.ToHitMask(_props.GetString("Hitmask_override"));
 	}
 
-	// Token: 0x06002F88 RID: 12168 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06002F9B RID: 12187 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void ExecuteAction(ItemActionData _actionData, bool _bReleased)
 	{
 	}
 
-	// Token: 0x06002F89 RID: 12169 RVA: 0x0012E0E8 File Offset: 0x0012C2E8
+	// Token: 0x06002F9C RID: 12188 RVA: 0x0012E580 File Offset: 0x0012C780
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator harvestOnCompletion(ItemActionDynamicMelee.ItemActionDynamicMeleeData dmd, Action callback)
 	{
@@ -187,36 +187,36 @@ public class ItemActionDynamic : ItemAction
 		yield break;
 	}
 
-	// Token: 0x06002F8A RID: 12170 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06002F9D RID: 12189 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void OnHoldingUpdate(ItemActionData _actionData)
 	{
 	}
 
-	// Token: 0x06002F8B RID: 12171 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06002F9E RID: 12190 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool IsActionRunning(ItemActionData _actionData)
 	{
 		return false;
 	}
 
-	// Token: 0x06002F8C RID: 12172 RVA: 0x0012E0FE File Offset: 0x0012C2FE
+	// Token: 0x06002F9F RID: 12191 RVA: 0x0012E596 File Offset: 0x0012C796
 	public override ItemActionData CreateModifierData(ItemInventoryData _invData, int _indexInEntityOfAction)
 	{
 		return new ItemActionDynamic.ItemActionDynamicData(_invData, _indexInEntityOfAction);
 	}
 
-	// Token: 0x06002F8D RID: 12173 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06002FA0 RID: 12192 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public virtual bool GrazeCast(ItemActionDynamic.ItemActionDynamicData _actionData, float normalizedClipTime = -1f)
 	{
 		return false;
 	}
 
-	// Token: 0x06002F8E RID: 12174 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06002FA1 RID: 12193 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public virtual bool Raycast(ItemActionDynamic.ItemActionDynamicData _actionData)
 	{
 		return false;
 	}
 
-	// Token: 0x06002F8F RID: 12175 RVA: 0x0012E108 File Offset: 0x0012C308
+	// Token: 0x06002FA2 RID: 12194 RVA: 0x0012E5A0 File Offset: 0x0012C7A0
 	public override WorldRayHitInfo GetExecuteActionTarget(ItemActionData _actionData)
 	{
 		float sphereRadius = this.SphereRadius;
@@ -275,7 +275,7 @@ public class ItemActionDynamic : ItemAction
 		return _actionData.GetUpdatedHitInfo();
 	}
 
-	// Token: 0x06002F90 RID: 12176 RVA: 0x0012E408 File Offset: 0x0012C608
+	// Token: 0x06002FA3 RID: 12195 RVA: 0x0012E8A0 File Offset: 0x0012CAA0
 	public WorldRayHitInfo[] GetExecuteActionGrazeTarget(ItemActionData _actionData, float normalizedClipTime = -1f)
 	{
 		List<WorldRayHitInfo> list = new List<WorldRayHitInfo>();
@@ -383,7 +383,7 @@ public class ItemActionDynamic : ItemAction
 		return list.ToArray();
 	}
 
-	// Token: 0x06002F91 RID: 12177 RVA: 0x0012EB64 File Offset: 0x0012CD64
+	// Token: 0x06002FA4 RID: 12196 RVA: 0x0012EFFC File Offset: 0x0012D1FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void hitTarget(ItemActionData _actionData, WorldRayHitInfo hitInfo, bool _isGrazingHit = false)
 	{
@@ -529,14 +529,14 @@ public class ItemActionDynamic : ItemAction
 		}
 	}
 
-	// Token: 0x06002F92 RID: 12178 RVA: 0x0012F0C4 File Offset: 0x0012D2C4
+	// Token: 0x06002FA5 RID: 12197 RVA: 0x0012F55C File Offset: 0x0012D75C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float getCriticalChance(ItemActionData _actionData)
 	{
 		return EffectManager.GetValue(PassiveEffects.CriticalChance, _actionData.invData.itemValue, 0f, _actionData.invData.holdingEntity, null, _actionData.ActionTags, true, true, true, true, true, 1, true, false);
 	}
 
-	// Token: 0x06002F93 RID: 12179 RVA: 0x0012F108 File Offset: 0x0012D308
+	// Token: 0x06002FA6 RID: 12198 RVA: 0x0012F5A0 File Offset: 0x0012D7A0
 	public float GetDamageEntity(ItemValue _itemValue, EntityAlive _holdingEntity = null, int actionIndex = 0)
 	{
 		this.tmpTag = ((actionIndex == 0) ? ItemActionAttack.PrimaryTag : ItemActionAttack.SecondaryTag);
@@ -548,7 +548,7 @@ public class ItemActionDynamic : ItemAction
 		return EffectManager.GetValue(PassiveEffects.EntityDamage, _itemValue, 0f, _holdingEntity, null, this.tmpTag, true, true, true, true, true, 1, true, false);
 	}
 
-	// Token: 0x06002F94 RID: 12180 RVA: 0x0012F19C File Offset: 0x0012D39C
+	// Token: 0x06002FA7 RID: 12199 RVA: 0x0012F634 File Offset: 0x0012D834
 	public float GetDamageBlock(ItemValue _itemValue, BlockValue _blockValue, EntityAlive _holdingEntity = null, int actionIndex = 0)
 	{
 		this.tmpTag = ((actionIndex == 0) ? ItemActionAttack.PrimaryTag : ItemActionAttack.SecondaryTag);
@@ -562,7 +562,7 @@ public class ItemActionDynamic : ItemAction
 		return Utils.FastMin((float)_blockValue.Block.blockMaterial.MaxIncomingDamage, value);
 	}
 
-	// Token: 0x06002F95 RID: 12181 RVA: 0x0012F26C File Offset: 0x0012D46C
+	// Token: 0x06002FA8 RID: 12200 RVA: 0x0012F704 File Offset: 0x0012D904
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool isHitValid(WorldRayHitInfo _hitInfo, ItemActionData _actionData, out EntityAlive _hitEntity)
 	{
@@ -601,14 +601,14 @@ public class ItemActionDynamic : ItemAction
 		return true;
 	}
 
-	// Token: 0x06002F96 RID: 12182 RVA: 0x0012F341 File Offset: 0x0012D541
+	// Token: 0x06002FA9 RID: 12201 RVA: 0x0012F7D9 File Offset: 0x0012D9D9
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isValidTarget(Entity _target, Entity _self, bool _deadInvalid = true)
 	{
 		return !this.shouldIgnoreTarget(_target, _self, _deadInvalid);
 	}
 
-	// Token: 0x06002F97 RID: 12183 RVA: 0x0012F350 File Offset: 0x0012D550
+	// Token: 0x06002FAA RID: 12202 RVA: 0x0012F7E8 File Offset: 0x0012D9E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool shouldIgnoreTarget(Entity _target, Entity _self, bool _ignoreDead = true)
 	{
@@ -633,7 +633,7 @@ public class ItemActionDynamic : ItemAction
 		return entityPlayer != null && entityPlayer2 != null && !entityPlayer.FriendlyFireCheck(entityPlayer2);
 	}
 
-	// Token: 0x06002F98 RID: 12184 RVA: 0x0012F3CC File Offset: 0x0012D5CC
+	// Token: 0x06002FAB RID: 12203 RVA: 0x0012F864 File Offset: 0x0012DA64
 	public override ItemClass.EnumCrosshairType GetCrosshairType(ItemActionData _actionData)
 	{
 		EntityPlayerLocal entityPlayerLocal = _actionData.invData.holdingEntity as EntityPlayerLocal;
@@ -648,7 +648,7 @@ public class ItemActionDynamic : ItemAction
 		return ItemClass.EnumCrosshairType.Plus;
 	}
 
-	// Token: 0x06002F99 RID: 12185 RVA: 0x0012F404 File Offset: 0x0012D604
+	// Token: 0x06002FAC RID: 12204 RVA: 0x0012F89C File Offset: 0x0012DA9C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool isShowOverlay(ItemActionData _actionData)
 	{
@@ -697,7 +697,7 @@ public class ItemActionDynamic : ItemAction
 		return true;
 	}
 
-	// Token: 0x06002F9A RID: 12186 RVA: 0x0012F558 File Offset: 0x0012D758
+	// Token: 0x06002FAD RID: 12205 RVA: 0x0012F9F0 File Offset: 0x0012DBF0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isShowOverlayInternal(ItemActionData actionData)
 	{
@@ -723,7 +723,7 @@ public class ItemActionDynamic : ItemAction
 		return hitRootEntity && hitRootEntity == actionData.attackDetails.entityHit;
 	}
 
-	// Token: 0x06002F9B RID: 12187 RVA: 0x0012F5F8 File Offset: 0x0012D7F8
+	// Token: 0x06002FAE RID: 12206 RVA: 0x0012FA90 File Offset: 0x0012DC90
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void getOverlayData(ItemActionData actionData, out float _perc, out string _text)
 	{
@@ -756,7 +756,7 @@ public class ItemActionDynamic : ItemAction
 		_text = string.Format("{0}/{1}", Utils.FastMax(0f, num2 - num).ToCultureInvariantString("0"), num2.ToCultureInvariantString());
 	}
 
-	// Token: 0x06002F9C RID: 12188 RVA: 0x0012F720 File Offset: 0x0012D920
+	// Token: 0x06002FAF RID: 12207 RVA: 0x0012FBB8 File Offset: 0x0012DDB8
 	public override void OnHUD(ItemActionData actionData, int _x, int _y)
 	{
 		if (actionData == null)
@@ -798,111 +798,111 @@ public class ItemActionDynamic : ItemAction
 		}
 	}
 
-	// Token: 0x06002F9D RID: 12189 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x06002FB0 RID: 12208 RVA: 0x0001FF61 File Offset: 0x0001E161
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool canShowOverlay(ItemActionData actionData)
 	{
 		return true;
 	}
 
-	// Token: 0x040024A9 RID: 9385
+	// Token: 0x040024B1 RID: 9393
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public EnumDamageTypes DamageType;
 
-	// Token: 0x040024AA RID: 9386
+	// Token: 0x040024B2 RID: 9394
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Dictionary<string, ItemActionAttack.Bonuses> ToolBonuses = new Dictionary<string, ItemActionAttack.Bonuses>();
 
-	// Token: 0x040024AB RID: 9387
+	// Token: 0x040024B3 RID: 9395
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Dictionary<string, string> HitSoundOverrides;
 
-	// Token: 0x040024AC RID: 9388
+	// Token: 0x040024B4 RID: 9396
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Dictionary<string, string> GrazeSoundOverrides;
 
-	// Token: 0x040024AD RID: 9389
+	// Token: 0x040024B5 RID: 9397
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int lastModelLayer;
 
-	// Token: 0x040024AE RID: 9390
+	// Token: 0x040024B6 RID: 9398
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float RangeDefault;
 
-	// Token: 0x040024AF RID: 9391
+	// Token: 0x040024B7 RID: 9399
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public new float Range;
 
-	// Token: 0x040024B0 RID: 9392
+	// Token: 0x040024B8 RID: 9400
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public new float BlockRange;
 
-	// Token: 0x040024B1 RID: 9393
+	// Token: 0x040024B9 RID: 9401
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool UsePowerAttackAnimation;
 
-	// Token: 0x040024B2 RID: 9394
+	// Token: 0x040024BA RID: 9402
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool UsePowerAttackTriggers;
 
-	// Token: 0x040024B3 RID: 9395
+	// Token: 0x040024BB RID: 9403
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int hitmaskOverride;
 
-	// Token: 0x040024B4 RID: 9396
+	// Token: 0x040024BC RID: 9404
 	public bool UseGrazingHits;
 
-	// Token: 0x040024B5 RID: 9397
+	// Token: 0x040024BD RID: 9405
 	public float GrazeStart;
 
-	// Token: 0x040024B6 RID: 9398
+	// Token: 0x040024BE RID: 9406
 	public float GrazeEnd;
 
-	// Token: 0x040024B7 RID: 9399
+	// Token: 0x040024BF RID: 9407
 	public float GrazeDamagePercentage;
 
-	// Token: 0x040024B8 RID: 9400
+	// Token: 0x040024C0 RID: 9408
 	public float GrazeStaminaPercentage;
 
-	// Token: 0x040024B9 RID: 9401
+	// Token: 0x040024C1 RID: 9409
 	public bool IsVerticalSwing;
 
-	// Token: 0x040024BA RID: 9402
+	// Token: 0x040024C2 RID: 9410
 	public bool IsHorizontalSwing;
 
-	// Token: 0x040024BB RID: 9403
+	// Token: 0x040024C3 RID: 9411
 	public bool InvertSwing;
 
-	// Token: 0x040024BC RID: 9404
+	// Token: 0x040024C4 RID: 9412
 	public float SwingDegrees;
 
-	// Token: 0x040024BD RID: 9405
+	// Token: 0x040024C5 RID: 9413
 	public float SwingAngle;
 
-	// Token: 0x040024BE RID: 9406
+	// Token: 0x040024C6 RID: 9414
 	public int EntityPenetrationCount;
 
-	// Token: 0x040024BF RID: 9407
+	// Token: 0x040024C7 RID: 9415
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool harvestHitEffectOn;
 
-	// Token: 0x040024C0 RID: 9408
+	// Token: 0x040024C8 RID: 9416
 	public float HarvestLength = 0.3f;
 
-	// Token: 0x040024C1 RID: 9409
+	// Token: 0x040024C9 RID: 9417
 	public static bool ShowDebugSwing = false;
 
-	// Token: 0x040024C2 RID: 9410
+	// Token: 0x040024CA RID: 9418
 	public static List<GameObject> DebugDisplayHits = new List<GameObject>();
 
-	// Token: 0x040024C3 RID: 9411
+	// Token: 0x040024CB RID: 9419
 	[PublicizedFrom(EAccessModifier.Private)]
 	public FastTags<TagGroup.Global> tmpTag;
 
-	// Token: 0x020005A9 RID: 1449
+	// Token: 0x020005A8 RID: 1448
 	public class ItemActionDynamicData : ItemActionAttackData
 	{
-		// Token: 0x06002FA0 RID: 12192 RVA: 0x0012F7E4 File Offset: 0x0012D9E4
+		// Token: 0x06002FB3 RID: 12211 RVA: 0x0012FC7C File Offset: 0x0012DE7C
 		public ItemActionDynamicData(ItemInventoryData _invData, int _indexInEntityOfAction)
 			: base(_invData, _indexInEntityOfAction)
 		{
@@ -912,40 +912,40 @@ public class ItemActionDynamic : ItemAction
 			this.waterCollisionParticles.Init(_invData.holdingEntity.entityId, _invData.item.MadeOfMaterial.SurfaceCategory, "water", 16);
 		}
 
-		// Token: 0x040024C4 RID: 9412
+		// Token: 0x040024CC RID: 9420
 		public Ray ray;
 
-		// Token: 0x040024C5 RID: 9413
+		// Token: 0x040024CD RID: 9421
 		public Vector3 rayStartPos;
 
-		// Token: 0x040024C6 RID: 9414
+		// Token: 0x040024CE RID: 9422
 		public bool useExistingRay;
 
-		// Token: 0x040024C7 RID: 9415
+		// Token: 0x040024CF RID: 9423
 		public bool IsHarvesting;
 
-		// Token: 0x040024C8 RID: 9416
+		// Token: 0x040024D0 RID: 9424
 		public List<int> alreadyHitEnts;
 
-		// Token: 0x040024C9 RID: 9417
+		// Token: 0x040024D1 RID: 9425
 		public List<Vector3i> alreadyHitBlocks;
 
-		// Token: 0x040024CA RID: 9418
+		// Token: 0x040024D2 RID: 9426
 		public List<PropRef> alreadyHitProps;
 
-		// Token: 0x040024CB RID: 9419
+		// Token: 0x040024D3 RID: 9427
 		public Vector3 lastWeaponHeadPosition = Vector3.zero;
 
-		// Token: 0x040024CC RID: 9420
+		// Token: 0x040024D4 RID: 9428
 		public Vector3 lastWeaponHeadPositionDebug = Vector3.zero;
 
-		// Token: 0x040024CD RID: 9421
+		// Token: 0x040024D5 RID: 9429
 		public float lastClipPercentage = -1f;
 
-		// Token: 0x040024CE RID: 9422
+		// Token: 0x040024D6 RID: 9430
 		public float attackTime;
 
-		// Token: 0x040024CF RID: 9423
+		// Token: 0x040024D7 RID: 9431
 		public CollisionParticleController waterCollisionParticles = new CollisionParticleController();
 	}
 }

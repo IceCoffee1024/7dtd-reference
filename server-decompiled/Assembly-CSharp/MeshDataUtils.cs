@@ -5,10 +5,10 @@ using Unity.Collections.LowLevel.Unsafe;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Token: 0x02000B84 RID: 2948
+// Token: 0x02000B85 RID: 2949
 public static class MeshDataUtils
 {
-	// Token: 0x0600589D RID: 22685 RVA: 0x002208C0 File Offset: 0x0021EAC0
+	// Token: 0x060058BD RID: 22717 RVA: 0x00221B78 File Offset: 0x0021FD78
 	public static void CopyInterleaved(int elementSize, int offset, int stride, ReadOnlySpan<byte> src, Span<byte> dest)
 	{
 		int num = 0;
@@ -21,7 +21,7 @@ public static class MeshDataUtils
 		}
 	}
 
-	// Token: 0x0600589E RID: 22686 RVA: 0x00220910 File Offset: 0x0021EB10
+	// Token: 0x060058BE RID: 22718 RVA: 0x00221BC8 File Offset: 0x0021FDC8
 	public static MeshDataLayout SetAttributes(Mesh.MeshData meshData, ReadOnlySpan<Vector3> vertices, ReadOnlySpan<int> indices, ReadOnlySpan<Vector3> normals, ReadOnlySpan<Vector4> tangents, ReadOnlySpan<Color> colors, ReadOnlySpan<Vector2> texCoord0s, ReadOnlySpan<Vector2> texCoord1s, NativeList<VertexAttributeDescriptor> vertexAttributesOut)
 	{
 		int num = 0;
@@ -102,7 +102,7 @@ public static class MeshDataUtils
 		return meshDataLayout;
 	}
 
-	// Token: 0x0600589F RID: 22687 RVA: 0x00220ACC File Offset: 0x0021ECCC
+	// Token: 0x060058BF RID: 22719 RVA: 0x00221D84 File Offset: 0x0021FF84
 	public static void SetSubmesh(Mesh.MeshData meshData, int vertexCount, int indexCount, Bounds bounds)
 	{
 		meshData.subMeshCount = 1;
@@ -113,7 +113,7 @@ public static class MeshDataUtils
 		}, MeshUpdateFlags.DontValidateIndices | MeshUpdateFlags.DontResetBoneBounds | MeshUpdateFlags.DontNotifyMeshUsers | MeshUpdateFlags.DontRecalculateBounds);
 	}
 
-	// Token: 0x060058A0 RID: 22688 RVA: 0x00220B08 File Offset: 0x0021ED08
+	// Token: 0x060058C0 RID: 22720 RVA: 0x00221DC0 File Offset: 0x0021FFC0
 	public unsafe static Bounds RecalculateBounds(ReadOnlySpan<Vector3> vertices)
 	{
 		Bounds bounds = new Bounds(*vertices[0], Vector3.zero);
@@ -124,14 +124,14 @@ public static class MeshDataUtils
 		return bounds;
 	}
 
-	// Token: 0x060058A1 RID: 22689 RVA: 0x00220B55 File Offset: 0x0021ED55
+	// Token: 0x060058C1 RID: 22721 RVA: 0x00221E0D File Offset: 0x0022000D
 	public static void ApplyMeshDataCompression(Mesh.MeshData meshData, NativeArray<VertexAttributeDescriptor> vertexAttributes)
 	{
 		GameUtils.ApplyCompressedVertexAttributes(in vertexAttributes, false);
 		meshData.SetVertexBufferParams(meshData.vertexCount, vertexAttributes);
 	}
 
-	// Token: 0x060058A2 RID: 22690 RVA: 0x00220B74 File Offset: 0x0021ED74
+	// Token: 0x060058C2 RID: 22722 RVA: 0x00221E2C File Offset: 0x0022002C
 	public unsafe static void CalculateNormals(ReadOnlySpan<Vector3> vertices, ReadOnlySpan<int> indices, Span<Vector3> normals)
 	{
 		int num = Math.Min(vertices.Length, normals.Length);
@@ -176,7 +176,7 @@ public static class MeshDataUtils
 		}
 	}
 
-	// Token: 0x060058A3 RID: 22691 RVA: 0x00220D5C File Offset: 0x0021EF5C
+	// Token: 0x060058C3 RID: 22723 RVA: 0x00222014 File Offset: 0x00220214
 	[PublicizedFrom(EAccessModifier.Private)]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public unsafe static void AddTriangleNormal(ref Span<Vector3> normals, NativeParallelMultiHashMap<Vector3, int> vertexToIndices, NativeArray<int> normalsAdded, Vector3 vertex, Vector3 normal)
@@ -190,13 +190,13 @@ public static class MeshDataUtils
 		}
 	}
 
-	// Token: 0x060058A4 RID: 22692 RVA: 0x00220DE0 File Offset: 0x0021EFE0
+	// Token: 0x060058C4 RID: 22724 RVA: 0x00222098 File Offset: 0x00220298
 	public unsafe static AtomicSafeHandleScope CreateNativeArray<[IsUnmanaged] T>(T* ptr, int length, out NativeArray<T> array) where T : struct, ValueType
 	{
 		array = NativeArrayUnsafeUtility.ConvertExistingDataToNativeArray<T>((void*)ptr, length, Allocator.None);
 		return default(AtomicSafeHandleScope);
 	}
 
-	// Token: 0x040044D3 RID: 17619
+	// Token: 0x040044E4 RID: 17636
 	public const MeshUpdateFlags DoNothing = MeshUpdateFlags.DontValidateIndices | MeshUpdateFlags.DontResetBoneBounds | MeshUpdateFlags.DontNotifyMeshUsers | MeshUpdateFlags.DontRecalculateBounds;
 }

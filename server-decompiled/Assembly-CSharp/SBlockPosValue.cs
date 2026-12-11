@@ -3,16 +3,16 @@
 // Token: 0x02000197 RID: 407
 public struct SBlockPosValue
 {
-	// Token: 0x06000C54 RID: 3156 RVA: 0x0004CAD3 File Offset: 0x0004ACD3
+	// Token: 0x06000C5E RID: 3166 RVA: 0x0004CB4B File Offset: 0x0004AD4B
 	public SBlockPosValue(Vector3i _blockPosition, BlockValue _blockValue)
 	{
 		this.blockPos = _blockPosition;
 		this.blockValue = _blockValue;
 	}
 
-	// Token: 0x04000B14 RID: 2836
+	// Token: 0x04000B17 RID: 2839
 	public Vector3i blockPos;
 
-	// Token: 0x04000B15 RID: 2837
+	// Token: 0x04000B18 RID: 2840
 	public BlockValue blockValue;
 }

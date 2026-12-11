@@ -6,7 +6,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class MinEventActionSetPartActive : MinEventActionBase
 {
-	// Token: 0x06003728 RID: 14120 RVA: 0x0016B574 File Offset: 0x00169774
+	// Token: 0x06003743 RID: 14147 RVA: 0x0016BC9C File Offset: 0x00169E9C
 	public override void Execute(MinEventParams _params)
 	{
 		bool flag = this.isActive;
@@ -21,13 +21,13 @@ public class MinEventActionSetPartActive : MinEventActionBase
 		_params.Self.SetPartActive(this.partName, flag);
 	}
 
-	// Token: 0x06003729 RID: 14121 RVA: 0x0016B5CB File Offset: 0x001697CB
+	// Token: 0x06003744 RID: 14148 RVA: 0x0016BCF3 File Offset: 0x00169EF3
 	public override bool CanExecute(MinEventTypes _eventType, MinEventParams _params)
 	{
 		return base.CanExecute(_eventType, _params) && _params.Self != null && _params.ItemValue != null && this.partName != null;
 	}
 
-	// Token: 0x0600372A RID: 14122 RVA: 0x0016B5F8 File Offset: 0x001697F8
+	// Token: 0x06003745 RID: 14149 RVA: 0x0016BD20 File Offset: 0x00169F20
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -61,19 +61,19 @@ public class MinEventActionSetPartActive : MinEventActionBase
 		return flag;
 	}
 
-	// Token: 0x04002C52 RID: 11346
+	// Token: 0x04002C60 RID: 11360
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string partName;
 
-	// Token: 0x04002C53 RID: 11347
+	// Token: 0x04002C61 RID: 11361
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isActive;
 
-	// Token: 0x04002C54 RID: 11348
+	// Token: 0x04002C62 RID: 11362
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isInvert;
 
-	// Token: 0x04002C55 RID: 11349
+	// Token: 0x04002C63 RID: 11363
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string cVarName;
 }

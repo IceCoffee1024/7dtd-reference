@@ -4,19 +4,19 @@ using System.Runtime.CompilerServices;
 
 namespace PrefabVolumes
 {
-	// Token: 0x02001909 RID: 6409
+	// Token: 0x0200191B RID: 6427
 	public abstract class PrefabVolumeListAbs<TVolumeList, TVolume> : PrefabVolumeListAbs where TVolumeList : PrefabVolumeListAbs<TVolumeList, TVolume> where TVolume : PrefabVolumeAbs<TVolume>, new()
 	{
-		// Token: 0x170018DE RID: 6366
-		// (get) Token: 0x0600C55E RID: 50526
+		// Token: 0x170018F4 RID: 6388
+		// (get) Token: 0x0600C5CE RID: 50638
 		public abstract SelectionCategory SelectionCategory
 		{
 			[PublicizedFrom(EAccessModifier.Protected)]
 			get;
 		}
 
-		// Token: 0x170018DF RID: 6367
-		// (get) Token: 0x0600C55F RID: 50527 RVA: 0x00488CE8 File Offset: 0x00486EE8
+		// Token: 0x170018F5 RID: 6389
+		// (get) Token: 0x0600C5CF RID: 50639 RVA: 0x0048BFCC File Offset: 0x0048A1CC
 		public override bool AnyUsedEntry
 		{
 			get
@@ -29,8 +29,8 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x170018E0 RID: 6368
-		// (get) Token: 0x0600C560 RID: 50528 RVA: 0x00488D35 File Offset: 0x00486F35
+		// Token: 0x170018F6 RID: 6390
+		// (get) Token: 0x0600C5D0 RID: 50640 RVA: 0x0048C019 File Offset: 0x0048A219
 		public override int Count
 		{
 			get
@@ -39,7 +39,7 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x170018E1 RID: 6369
+		// Token: 0x170018F7 RID: 6391
 		public TVolume this[int _index]
 		{
 			get
@@ -48,20 +48,20 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x0600C562 RID: 50530 RVA: 0x00488D50 File Offset: 0x00486F50
+		// Token: 0x0600C5D2 RID: 50642 RVA: 0x0048C034 File Offset: 0x0048A234
 		public override PrefabVolumeAbs Get(int _index)
 		{
 			return this[_index];
 		}
 
-		// Token: 0x0600C563 RID: 50531 RVA: 0x00488D5E File Offset: 0x00486F5E
+		// Token: 0x0600C5D3 RID: 50643 RVA: 0x0048C042 File Offset: 0x0048A242
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public PrefabVolumeListAbs(Prefab _owner)
 		{
 			this.Owner = _owner;
 		}
 
-		// Token: 0x0600C564 RID: 50532 RVA: 0x00488D78 File Offset: 0x00486F78
+		// Token: 0x0600C5D4 RID: 50644 RVA: 0x0048C05C File Offset: 0x0048A25C
 		public override void CopyFrom(PrefabVolumeListAbs _other)
 		{
 			TVolumeList tvolumeList = _other as TVolumeList;
@@ -83,7 +83,7 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x0600C565 RID: 50533 RVA: 0x00488E24 File Offset: 0x00487024
+		// Token: 0x0600C5D5 RID: 50645 RVA: 0x0048C108 File Offset: 0x0048A308
 		public override void SendAllVolumesToClient(ClientInfo _clientInfo, int _prefabInstanceId)
 		{
 			for (int i = 0; i < this.List.Count; i++)
@@ -92,7 +92,7 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x0600C566 RID: 50534 RVA: 0x00488E6C File Offset: 0x0048706C
+		// Token: 0x0600C5D6 RID: 50646 RVA: 0x0048C150 File Offset: 0x0048A350
 		public override void Move(Vector3i _moveDistance)
 		{
 			foreach (TVolume tvolume in this.List)
@@ -101,7 +101,7 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x0600C567 RID: 50535 RVA: 0x00488EC4 File Offset: 0x004870C4
+		// Token: 0x0600C5D7 RID: 50647 RVA: 0x0048C1A8 File Offset: 0x0048A3A8
 		public override void RotateY(bool _bLeft, Vector3i _prefabSize)
 		{
 			foreach (TVolume tvolume in this.List)
@@ -110,7 +110,7 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x0600C568 RID: 50536 RVA: 0x00488F1C File Offset: 0x0048711C
+		// Token: 0x0600C5D8 RID: 50648 RVA: 0x0048C200 File Offset: 0x0048A400
 		[PublicizedFrom(EAccessModifier.Protected)]
 		[return: TupleElementNames(new string[] { "volume", "index", "name" })]
 		public ValueTuple<TVolume, int, string> PrepareNewEntry(string _prefabInstanceName, Vector3i _startPos, Vector3i _size)
@@ -137,13 +137,13 @@ namespace PrefabVolumes
 			return new ValueTuple<TVolume, int, string>(tvolume, num, string.Format("{0}_{1}", _prefabInstanceName, num));
 		}
 
-		// Token: 0x0600C569 RID: 50537 RVA: 0x00020119 File Offset: 0x0001E319
+		// Token: 0x0600C5D9 RID: 50649 RVA: 0x0001FF61 File Offset: 0x0001E161
 		public override bool CanCreateVolume(string _prefabInstanceName, Vector3i _bbPos, Vector3i _startPos, Vector3i _size)
 		{
 			return true;
 		}
 
-		// Token: 0x0600C56A RID: 50538 RVA: 0x00488FC8 File Offset: 0x004871C8
+		// Token: 0x0600C5DA RID: 50650 RVA: 0x0048C2AC File Offset: 0x0048A4AC
 		[return: TupleElementNames(new string[] { "volumeIndex", "volume", "box" })]
 		public override ValueTuple<int, PrefabVolumeAbs, SelectionBox> AddNewVolume(string _prefabInstanceName, Vector3i _bbPos, Vector3i _startPos, Vector3i _size)
 		{
@@ -156,7 +156,7 @@ namespace PrefabVolumes
 			return new ValueTuple<int, PrefabVolumeAbs, SelectionBox>(item2, item, selectionBox);
 		}
 
-		// Token: 0x0600C56B RID: 50539 RVA: 0x0048901C File Offset: 0x0048721C
+		// Token: 0x0600C5DB RID: 50651 RVA: 0x0048C300 File Offset: 0x0048A500
 		[return: TupleElementNames(new string[] { "volumeIndex", "volume", "box" })]
 		public override ValueTuple<int, PrefabVolumeAbs, SelectionBox> CloneVolume(string _prefabInstanceName, Vector3i _bbPos, int _existingIndex, Vector3i _offset)
 		{
@@ -170,7 +170,7 @@ namespace PrefabVolumes
 			return new ValueTuple<int, PrefabVolumeAbs, SelectionBox>(item, item2, item3);
 		}
 
-		// Token: 0x0600C56C RID: 50540 RVA: 0x00489084 File Offset: 0x00487284
+		// Token: 0x0600C5DC RID: 50652 RVA: 0x0048C368 File Offset: 0x0048A568
 		public override void SetVolume(PrefabInstance _prefabInstance, int _index, PrefabVolumeAbs _volumeSettings)
 		{
 			TVolume tvolume = _volumeSettings as TVolume;
@@ -181,7 +181,7 @@ namespace PrefabVolumes
 			this.SetVolume(_prefabInstance, _index, tvolume);
 		}
 
-		// Token: 0x0600C56D RID: 50541 RVA: 0x004890E0 File Offset: 0x004872E0
+		// Token: 0x0600C5DD RID: 50653 RVA: 0x0048C3C4 File Offset: 0x0048A5C4
 		public virtual void SetVolume(PrefabInstance _prefabInstance, int _index, TVolume _volumeSettings)
 		{
 			while (_index >= this.List.Count)
@@ -211,7 +211,7 @@ namespace PrefabVolumes
 			selectionBox2.UserData = _volumeSettings;
 		}
 
-		// Token: 0x0600C56E RID: 50542 RVA: 0x004891D7 File Offset: 0x004873D7
+		// Token: 0x0600C5DE RID: 50654 RVA: 0x0048C4BB File Offset: 0x0048A6BB
 		public virtual SelectionBox AddSelectionBox(TVolume _volume, string _name, Vector3i _pos)
 		{
 			SelectionBox selectionBox = this.SelectionCategory.AddBox(_name, _pos, _volume.size, false, false);
@@ -219,7 +219,7 @@ namespace PrefabVolumes
 			return selectionBox;
 		}
 
-		// Token: 0x0600C56F RID: 50543 RVA: 0x00489200 File Offset: 0x00487400
+		// Token: 0x0600C5DF RID: 50655 RVA: 0x0048C4E4 File Offset: 0x0048A6E4
 		public override void CreateSelectionBoxes(PrefabInstance _prefabInstance)
 		{
 			for (int i = 0; i < this.List.Count; i++)
@@ -229,7 +229,7 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x0600C570 RID: 50544 RVA: 0x00489268 File Offset: 0x00487468
+		// Token: 0x0600C5E0 RID: 50656 RVA: 0x0048C54C File Offset: 0x0048A74C
 		public override void ApplyVolumesToSelectionBoxes(PrefabInstance _prefabInstance)
 		{
 			for (int i = 0; i < this.List.Count; i++)
@@ -246,7 +246,7 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x0600C571 RID: 50545 RVA: 0x004892F8 File Offset: 0x004874F8
+		// Token: 0x0600C5E1 RID: 50657 RVA: 0x0048C5DC File Offset: 0x0048A7DC
 		public override void RemoveSelectionBoxes(PrefabInstance _prefabInstance)
 		{
 			for (int i = 0; i < this.List.Count; i++)
@@ -258,7 +258,7 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x0600C572 RID: 50546 RVA: 0x00489358 File Offset: 0x00487558
+		// Token: 0x0600C5E2 RID: 50658 RVA: 0x0048C63C File Offset: 0x0048A83C
 		public override void RemoveVolumes(PrefabInstance _prefabInstance)
 		{
 			for (int i = 0; i < this.List.Count; i++)
@@ -269,27 +269,27 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x0600C573 RID: 50547 RVA: 0x00100DD1 File Offset: 0x000FEFD1
+		// Token: 0x0600C5E3 RID: 50659 RVA: 0x00100D71 File Offset: 0x000FEF71
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual int FindWorldVolume(World _world, Vector3i _min, Vector3i _max)
 		{
 			return -1;
 		}
 
-		// Token: 0x0600C574 RID: 50548 RVA: 0x00100DD1 File Offset: 0x000FEFD1
+		// Token: 0x0600C5E4 RID: 50660 RVA: 0x00100D71 File Offset: 0x000FEF71
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual int CreateWorldVolume(int _prefabVolumeIndex, TVolume _prefabVolume, Vector3i _offset, Vector3i _volumeMin, Vector3i _volumeMax, World _world, Vector3i _volumeWorldMin, Vector3i _volumeWorldMax)
 		{
 			return -1;
 		}
 
-		// Token: 0x0600C575 RID: 50549 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600C5E5 RID: 50661 RVA: 0x000027FC File Offset: 0x000009FC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual void AddWorldVolume(Chunk _chunk, int _volumeIndex)
 		{
 		}
 
-		// Token: 0x0600C576 RID: 50550 RVA: 0x0048939C File Offset: 0x0048759C
+		// Token: 0x0600C5E6 RID: 50662 RVA: 0x0048C680 File Offset: 0x0048A880
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public void CopyVolumesIntoWorldCommon(World _world, Chunk _chunk, Vector3i _offset, Vector3i _padding)
 		{
@@ -350,16 +350,16 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x0600C577 RID: 50551 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600C5E7 RID: 50663 RVA: 0x000027FC File Offset: 0x000009FC
 		public override void CopyVolumesIntoWorld(World _world, Chunk _chunk, Vector3i _offset)
 		{
 		}
 
-		// Token: 0x0400957F RID: 38271
+		// Token: 0x040095EA RID: 38378
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public readonly Prefab Owner;
 
-		// Token: 0x04009580 RID: 38272
+		// Token: 0x040095EB RID: 38379
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public readonly List<TVolume> List = new List<TVolume>();
 	}

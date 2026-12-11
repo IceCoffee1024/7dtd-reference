@@ -2,13 +2,13 @@
 
 namespace DynamicMusic
 {
-	// Token: 0x02001ACE RID: 6862
+	// Token: 0x02001AE0 RID: 6880
 	public interface IFadeable
 	{
-		// Token: 0x0600CF4D RID: 53069
+		// Token: 0x0600CFBD RID: 53181
 		void FadeIn();
 
-		// Token: 0x0600CF4E RID: 53070
+		// Token: 0x0600CFBE RID: 53182
 		void FadeOut();
 	}
 }

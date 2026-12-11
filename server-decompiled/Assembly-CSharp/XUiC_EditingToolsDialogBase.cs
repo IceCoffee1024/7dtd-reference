@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E20 RID: 3616
+// Token: 0x02000E22 RID: 3618
 [Preserve]
 public abstract class XUiC_EditingToolsDialogBase : XUiController
 {
-	// Token: 0x06006E14 RID: 28180 RVA: 0x002AF57E File Offset: 0x002AD77E
+	// Token: 0x06006E39 RID: 28217 RVA: 0x002B0B1A File Offset: 0x002AED1A
 	[XuiBindEvent("OnPress", "btnBack")]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Event_BackOnPress(XUiController _sender, int _mouseButton)
@@ -13,7 +13,7 @@ public abstract class XUiC_EditingToolsDialogBase : XUiController
 		this.close();
 	}
 
-	// Token: 0x06006E15 RID: 28181 RVA: 0x002AF588 File Offset: 0x002AD788
+	// Token: 0x06006E3A RID: 28218 RVA: 0x002B0B24 File Offset: 0x002AED24
 	public override void OnOpen()
 	{
 		this.xui.GetChildByType<XUiC_EditingTools>().SetWindow(this.windowGroup.Id);
@@ -23,7 +23,7 @@ public abstract class XUiC_EditingToolsDialogBase : XUiController
 		this.xui.playerUI.windowManager.Open(XUiC_EditingTools.ID, false);
 	}
 
-	// Token: 0x06006E16 RID: 28182 RVA: 0x002AF5F7 File Offset: 0x002AD7F7
+	// Token: 0x06006E3B RID: 28219 RVA: 0x002B0B93 File Offset: 0x002AED93
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -31,7 +31,7 @@ public abstract class XUiC_EditingToolsDialogBase : XUiController
 		this.xui.playerUI.windowManager.Open(XUiC_MainMenu.ID, true);
 	}
 
-	// Token: 0x06006E17 RID: 28183 RVA: 0x002AF634 File Offset: 0x002AD834
+	// Token: 0x06006E3C RID: 28220 RVA: 0x002B0BD0 File Offset: 0x002AEDD0
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -45,26 +45,26 @@ public abstract class XUiC_EditingToolsDialogBase : XUiController
 		}
 	}
 
-	// Token: 0x06006E18 RID: 28184 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06006E3D RID: 28221 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void onDirtyUpdate()
 	{
 	}
 
-	// Token: 0x06006E19 RID: 28185 RVA: 0x00089949 File Offset: 0x00087B49
+	// Token: 0x06006E3E RID: 28222 RVA: 0x00089A5D File Offset: 0x00087C5D
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void close()
 	{
 		this.xui.playerUI.windowManager.Close(this.windowGroup, false);
 	}
 
-	// Token: 0x06006E1A RID: 28186 RVA: 0x00089935 File Offset: 0x00087B35
+	// Token: 0x06006E3F RID: 28223 RVA: 0x00089A49 File Offset: 0x00087C49
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiC_EditingToolsDialogBase()
 	{
 	}
 
-	// Token: 0x04005407 RID: 21511
+	// Token: 0x0400541C RID: 21532
 	[XuiBindComponent("btnBack", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnBack;

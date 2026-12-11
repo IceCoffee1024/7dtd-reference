@@ -3,10 +3,10 @@ using Platform.Shared;
 
 namespace Platform.XBL
 {
-	// Token: 0x02001C9B RID: 7323
+	// Token: 0x02001CAF RID: 7343
 	public class Utils : Platform.Shared.Utils
 	{
-		// Token: 0x0600D8D7 RID: 55511 RVA: 0x004DA016 File Offset: 0x004D8216
+		// Token: 0x0600D953 RID: 55635 RVA: 0x004DD832 File Offset: 0x004DBA32
 		public override string GetCrossplayPlayerIcon(EPlayGroup _playGroup, bool _fetchGenericIcons, EPlatformIdentifier _nativePlatform = EPlatformIdentifier.None)
 		{
 			switch (_playGroup)

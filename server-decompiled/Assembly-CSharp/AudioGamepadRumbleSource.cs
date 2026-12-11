@@ -1,16 +1,16 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001516 RID: 5398
+// Token: 0x0200151B RID: 5403
 public class AudioGamepadRumbleSource
 {
-	// Token: 0x0600A8E4 RID: 43236 RVA: 0x003EDF05 File Offset: 0x003EC105
+	// Token: 0x0600A91D RID: 43293 RVA: 0x003F0679 File Offset: 0x003EE879
 	public AudioGamepadRumbleSource()
 	{
 		this.samples = new float[64];
 	}
 
-	// Token: 0x0600A8E5 RID: 43237 RVA: 0x003EDF1A File Offset: 0x003EC11A
+	// Token: 0x0600A91E RID: 43294 RVA: 0x003F068E File Offset: 0x003EE88E
 	public void SetAudioSource(AudioSource _audioSource, float _strengthMultiplier, bool _locationBased)
 	{
 		this.audioSrc = _audioSource;
@@ -19,7 +19,7 @@ public class AudioGamepadRumbleSource
 		this.timeAdded = Time.time;
 	}
 
-	// Token: 0x0600A8E6 RID: 43238 RVA: 0x003EDF3C File Offset: 0x003EC13C
+	// Token: 0x0600A91F RID: 43295 RVA: 0x003F06B0 File Offset: 0x003EE8B0
 	public float GetSample(int channel)
 	{
 		this.audioSrc.GetOutputData(this.samples, channel);
@@ -31,28 +31,28 @@ public class AudioGamepadRumbleSource
 		return num / 64f;
 	}
 
-	// Token: 0x0600A8E7 RID: 43239 RVA: 0x003EDF82 File Offset: 0x003EC182
+	// Token: 0x0600A920 RID: 43296 RVA: 0x003F06F6 File Offset: 0x003EE8F6
 	public void Clear()
 	{
 		this.audioSrc = null;
 	}
 
-	// Token: 0x04007D5F RID: 32095
+	// Token: 0x04007D83 RID: 32131
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cSampleCount = 64;
 
-	// Token: 0x04007D60 RID: 32096
+	// Token: 0x04007D84 RID: 32132
 	public AudioSource audioSrc;
 
-	// Token: 0x04007D61 RID: 32097
+	// Token: 0x04007D85 RID: 32133
 	public float[] samples;
 
-	// Token: 0x04007D62 RID: 32098
+	// Token: 0x04007D86 RID: 32134
 	public float strengthMultiplier;
 
-	// Token: 0x04007D63 RID: 32099
+	// Token: 0x04007D87 RID: 32135
 	public bool locationBased;
 
-	// Token: 0x04007D64 RID: 32100
+	// Token: 0x04007D88 RID: 32136
 	public float timeAdded;
 }

@@ -6,26 +6,26 @@ using UnityEngine.Scripting;
 
 namespace DynamicMusic
 {
-	// Token: 0x02001A9B RID: 6811
+	// Token: 0x02001AAD RID: 6829
 	[Preserve]
 	public class FixedConfiguration : AbstractConfiguration, IConfiguration<FixedConfigurationLayerData>, IConfiguration
 	{
-		// Token: 0x170019D5 RID: 6613
-		// (get) Token: 0x0600CE3E RID: 52798 RVA: 0x004AFB20 File Offset: 0x004ADD20
-		// (set) Token: 0x0600CE3F RID: 52799 RVA: 0x004AFB28 File Offset: 0x004ADD28
+		// Token: 0x170019EB RID: 6635
+		// (get) Token: 0x0600CEAE RID: 52910 RVA: 0x004B2E58 File Offset: 0x004B1058
+		// (set) Token: 0x0600CEAF RID: 52911 RVA: 0x004B2E60 File Offset: 0x004B1060
 		public Dictionary<LayerType, FixedConfigurationLayerData> Layers
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x0600CE40 RID: 52800 RVA: 0x004AFB31 File Offset: 0x004ADD31
+		// Token: 0x0600CEB0 RID: 52912 RVA: 0x004B2E69 File Offset: 0x004B1069
 		public FixedConfiguration()
 		{
 			this.Layers = new Dictionary<LayerType, FixedConfigurationLayerData>();
 		}
 
-		// Token: 0x0600CE41 RID: 52801 RVA: 0x004AFB44 File Offset: 0x004ADD44
+		// Token: 0x0600CEB1 RID: 52913 RVA: 0x004B2E7C File Offset: 0x004B107C
 		public override int CountFor(LayerType _layer)
 		{
 			FixedConfigurationLayerData fixedConfigurationLayerData;
@@ -36,7 +36,7 @@ namespace DynamicMusic
 			return 0;
 		}
 
-		// Token: 0x0600CE42 RID: 52802 RVA: 0x004AFB6C File Offset: 0x004ADD6C
+		// Token: 0x0600CEB2 RID: 52914 RVA: 0x004B2EA4 File Offset: 0x004B10A4
 		public override void ParseFromXml(XElement _xmlNode)
 		{
 			base.ParseFromXml(_xmlNode);
@@ -46,7 +46,7 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x0600CE43 RID: 52803 RVA: 0x004AFBCC File Offset: 0x004ADDCC
+		// Token: 0x0600CEB3 RID: 52915 RVA: 0x004B2F04 File Offset: 0x004B1104
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void ParseLayers(XElement e)
 		{

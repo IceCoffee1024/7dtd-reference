@@ -9,13 +9,13 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockPowerSource : Block
 {
-	// Token: 0x060008CF RID: 2255 RVA: 0x0003DE70 File Offset: 0x0003C070
+	// Token: 0x060008D4 RID: 2260 RVA: 0x0003DE08 File Offset: 0x0003C008
 	public BlockPowerSource()
 	{
 		this.HasTileEntity = true;
 	}
 
-	// Token: 0x060008D0 RID: 2256 RVA: 0x0003DEEC File Offset: 0x0003C0EC
+	// Token: 0x060008D5 RID: 2261 RVA: 0x0003DE84 File Offset: 0x0003C084
 	public override void Init()
 	{
 		base.Init();
@@ -43,7 +43,7 @@ public class BlockPowerSource : Block
 		this.TakeDelay = 2f;
 	}
 
-	// Token: 0x060008D1 RID: 2257 RVA: 0x0003DFCC File Offset: 0x0003C1CC
+	// Token: 0x060008D6 RID: 2262 RVA: 0x0003DF64 File Offset: 0x0003C164
 	public override string GetActivationText(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		if (!_world.CanPlaceBlockAt(_blockPos, _world.GetGameManager().GetPersistentLocalPlayer(), false))
@@ -61,13 +61,13 @@ public class BlockPowerSource : Block
 		return "";
 	}
 
-	// Token: 0x060008D2 RID: 2258 RVA: 0x0003E05C File Offset: 0x0003C25C
+	// Token: 0x060008D7 RID: 2263 RVA: 0x0003DFF4 File Offset: 0x0003C1F4
 	public override bool HasBlockActivationCommands(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		return _world.GetTileEntity(_blockPos) is TileEntityPowerSource;
 	}
 
-	// Token: 0x060008D3 RID: 2259 RVA: 0x0003E070 File Offset: 0x0003C270
+	// Token: 0x060008D8 RID: 2264 RVA: 0x0003E008 File Offset: 0x0003C208
 	public override BlockActivationCommand[] GetBlockActivationCommands(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		TileEntityPowerSource tileEntityPowerSource = _world.GetTileEntity(_blockPos) as TileEntityPowerSource;
@@ -89,7 +89,7 @@ public class BlockPowerSource : Block
 		return this.cmds;
 	}
 
-	// Token: 0x060008D4 RID: 2260 RVA: 0x0003E130 File Offset: 0x0003C330
+	// Token: 0x060008D9 RID: 2265 RVA: 0x0003E0C8 File Offset: 0x0003C2C8
 	public override void OnBlockAdded(WorldBase world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue, PlatformUserIdentifierAbs _addedByPlayer)
 	{
 		base.OnBlockAdded(world, _chunk, _blockPos, _blockValue, _addedByPlayer);
@@ -121,7 +121,7 @@ public class BlockPowerSource : Block
 		});
 	}
 
-	// Token: 0x060008D5 RID: 2261 RVA: 0x0003E1D0 File Offset: 0x0003C3D0
+	// Token: 0x060008DA RID: 2266 RVA: 0x0003E168 File Offset: 0x0003C368
 	public override void OnBlockRemoved(WorldBase world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		base.OnBlockRemoved(world, _chunk, _blockPos, _blockValue);
@@ -153,7 +153,7 @@ public class BlockPowerSource : Block
 		_chunk.RemoveTileEntityAt<TileEntityPowerSource>((World)world, World.toBlock(_blockPos));
 	}
 
-	// Token: 0x060008D6 RID: 2262 RVA: 0x0003E2BC File Offset: 0x0003C4BC
+	// Token: 0x060008DB RID: 2267 RVA: 0x0003E254 File Offset: 0x0003C454
 	public override Block.DestroyedResult OnBlockDestroyedBy(WorldBase _world, BlockValueRef _bvRef, BlockValue _blockValue, int _entityId, bool _bUseHarvestTool)
 	{
 		TileEntityPowerSource tileEntityPowerSource = _world.GetTileEntity(_bvRef) as TileEntityPowerSource;
@@ -164,7 +164,7 @@ public class BlockPowerSource : Block
 		return Block.DestroyedResult.Downgrade;
 	}
 
-	// Token: 0x060008D7 RID: 2263 RVA: 0x0003E2E0 File Offset: 0x0003C4E0
+	// Token: 0x060008DC RID: 2268 RVA: 0x0003E278 File Offset: 0x0003C478
 	public override bool OnBlockActivated(string _commandName, WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityPlayerLocal _player)
 	{
 		if (_blockValue.ischild)
@@ -220,7 +220,7 @@ public class BlockPowerSource : Block
 		}
 	}
 
-	// Token: 0x060008D8 RID: 2264 RVA: 0x0003E4F4 File Offset: 0x0003C6F4
+	// Token: 0x060008DD RID: 2269 RVA: 0x0003E48C File Offset: 0x0003C68C
 	public override void OnBlockEntityTransformAfterActivated(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, BlockEntityData _ebcd)
 	{
 		base.OnBlockEntityTransformAfterActivated(_world, _blockPos, _blockValue, _ebcd);
@@ -255,7 +255,7 @@ public class BlockPowerSource : Block
 		this.updateState(_world, _blockPos, _blockValue, false);
 	}
 
-	// Token: 0x060008D9 RID: 2265 RVA: 0x0003E5BC File Offset: 0x0003C7BC
+	// Token: 0x060008DE RID: 2270 RVA: 0x0003E554 File Offset: 0x0003C754
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator drawWiresLater(IPowered powered)
 	{
@@ -264,7 +264,7 @@ public class BlockPowerSource : Block
 		yield break;
 	}
 
-	// Token: 0x060008DA RID: 2266 RVA: 0x0003E5CC File Offset: 0x0003C7CC
+	// Token: 0x060008DF RID: 2271 RVA: 0x0003E564 File Offset: 0x0003C764
 	public override void OnBlockValueChanged(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _oldBlockValue, BlockValue _newBlockValue)
 	{
 		base.OnBlockValueChanged(_world, _chunk, _blockPos, _oldBlockValue, _newBlockValue);
@@ -310,7 +310,7 @@ public class BlockPowerSource : Block
 		this.updateState(_world, _blockPos, _newBlockValue, false);
 	}
 
-	// Token: 0x060008DB RID: 2267 RVA: 0x0003E6F4 File Offset: 0x0003C8F4
+	// Token: 0x060008E0 RID: 2272 RVA: 0x0003E68C File Offset: 0x0003C88C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool updateState(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, bool _bSwitchLight = false)
 	{
@@ -344,7 +344,7 @@ public class BlockPowerSource : Block
 		return true;
 	}
 
-	// Token: 0x060008DC RID: 2268 RVA: 0x0003E7B8 File Offset: 0x0003C9B8
+	// Token: 0x060008E1 RID: 2273 RVA: 0x0003E750 File Offset: 0x0003C950
 	public override bool ActivateBlock(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, bool isOn, bool isPowered)
 	{
 		if ((_blockValue.meta & 2) > 0 != isOn)
@@ -356,34 +356,34 @@ public class BlockPowerSource : Block
 		return true;
 	}
 
-	// Token: 0x060008DD RID: 2269 RVA: 0x000200DA File Offset: 0x0001E2DA
+	// Token: 0x060008E2 RID: 2274 RVA: 0x0001FF22 File Offset: 0x0001E122
 	public virtual TileEntityPowerSource CreateTileEntity(Chunk chunk)
 	{
 		return null;
 	}
 
-	// Token: 0x060008DE RID: 2270 RVA: 0x000321FF File Offset: 0x000303FF
+	// Token: 0x060008E3 RID: 2275 RVA: 0x00032197 File Offset: 0x00030397
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual string GetPowerSourceIcon()
 	{
 		return "";
 	}
 
-	// Token: 0x0400098E RID: 2446
+	// Token: 0x04000990 RID: 2448
 	public string SlotItemName;
 
-	// Token: 0x0400098F RID: 2447
+	// Token: 0x04000991 RID: 2449
 	public int OutputPerStack;
 
-	// Token: 0x04000990 RID: 2448
+	// Token: 0x04000992 RID: 2450
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float TakeDelay = 2f;
 
-	// Token: 0x04000991 RID: 2449
+	// Token: 0x04000993 RID: 2451
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public ItemClass slotItem;
 
-	// Token: 0x04000992 RID: 2450
+	// Token: 0x04000994 RID: 2452
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new BlockActivationCommand[] cmds = new BlockActivationCommand[]
 	{

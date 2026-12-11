@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x0200041B RID: 1051
+// Token: 0x0200041A RID: 1050
 public struct AIDirectorPlayerInventory : IEquatable<AIDirectorPlayerInventory>
 {
-	// Token: 0x06002051 RID: 8273 RVA: 0x000C41F4 File Offset: 0x000C23F4
+	// Token: 0x0600205B RID: 8283 RVA: 0x000C42E8 File Offset: 0x000C24E8
 	public static AIDirectorPlayerInventory FromEntity(EntityAlive entity)
 	{
 		AIDirectorPlayerInventory aidirectorPlayerInventory;
@@ -13,25 +13,25 @@ public struct AIDirectorPlayerInventory : IEquatable<AIDirectorPlayerInventory>
 		return aidirectorPlayerInventory;
 	}
 
-	// Token: 0x06002052 RID: 8274 RVA: 0x000C4228 File Offset: 0x000C2428
+	// Token: 0x0600205C RID: 8284 RVA: 0x000C431C File Offset: 0x000C251C
 	public bool Equals(AIDirectorPlayerInventory other)
 	{
 		return this.bag != null == (other.bag != null) && this.belt != null == (other.belt != null) && AIDirectorPlayerInventory.OrderIndependantEquals(this.bag, other.bag) && AIDirectorPlayerInventory.OrderIndependantEquals(this.belt, other.belt);
 	}
 
-	// Token: 0x06002053 RID: 8275 RVA: 0x000200DA File Offset: 0x0001E2DA
+	// Token: 0x0600205D RID: 8285 RVA: 0x0001FF22 File Offset: 0x0001E122
 	public static List<AIDirectorPlayerInventory.ItemId> TrackedItemsFromBag(Bag bag)
 	{
 		return null;
 	}
 
-	// Token: 0x06002054 RID: 8276 RVA: 0x000200DA File Offset: 0x0001E2DA
+	// Token: 0x0600205E RID: 8286 RVA: 0x0001FF22 File Offset: 0x0001E122
 	public static List<AIDirectorPlayerInventory.ItemId> TrackedItemsFromInventory(Inventory inv)
 	{
 		return null;
 	}
 
-	// Token: 0x06002055 RID: 8277 RVA: 0x000C4288 File Offset: 0x000C2488
+	// Token: 0x0600205F RID: 8287 RVA: 0x000C437C File Offset: 0x000C257C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void AppendId(List<AIDirectorPlayerInventory.ItemId> list, AIDirectorPlayerInventory.ItemId id)
 	{
@@ -48,7 +48,7 @@ public struct AIDirectorPlayerInventory : IEquatable<AIDirectorPlayerInventory>
 		list.Add(id);
 	}
 
-	// Token: 0x06002056 RID: 8278 RVA: 0x000C42E0 File Offset: 0x000C24E0
+	// Token: 0x06002060 RID: 8288 RVA: 0x000C43D4 File Offset: 0x000C25D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool OrderIndependantEquals(List<AIDirectorPlayerInventory.ItemId> a, List<AIDirectorPlayerInventory.ItemId> b)
 	{
@@ -75,16 +75,16 @@ public struct AIDirectorPlayerInventory : IEquatable<AIDirectorPlayerInventory>
 		return true;
 	}
 
-	// Token: 0x0400162B RID: 5675
+	// Token: 0x0400162E RID: 5678
 	public List<AIDirectorPlayerInventory.ItemId> bag;
 
-	// Token: 0x0400162C RID: 5676
+	// Token: 0x0400162F RID: 5679
 	public List<AIDirectorPlayerInventory.ItemId> belt;
 
-	// Token: 0x0200041C RID: 1052
+	// Token: 0x0200041B RID: 1051
 	public struct ItemId : IEquatable<AIDirectorPlayerInventory.ItemId>
 	{
-		// Token: 0x06002057 RID: 8279 RVA: 0x000C4334 File Offset: 0x000C2534
+		// Token: 0x06002061 RID: 8289 RVA: 0x000C4428 File Offset: 0x000C2628
 		public static AIDirectorPlayerInventory.ItemId FromStack(ItemStack stack)
 		{
 			AIDirectorPlayerInventory.ItemId itemId;
@@ -93,7 +93,7 @@ public struct AIDirectorPlayerInventory : IEquatable<AIDirectorPlayerInventory>
 			return itemId;
 		}
 
-		// Token: 0x06002058 RID: 8280 RVA: 0x000C4364 File Offset: 0x000C2564
+		// Token: 0x06002062 RID: 8290 RVA: 0x000C4458 File Offset: 0x000C2658
 		public static AIDirectorPlayerInventory.ItemId Read(PooledBinaryReader stream)
 		{
 			AIDirectorPlayerInventory.ItemId itemId;
@@ -102,26 +102,26 @@ public struct AIDirectorPlayerInventory : IEquatable<AIDirectorPlayerInventory>
 			return itemId;
 		}
 
-		// Token: 0x06002059 RID: 8281 RVA: 0x000C438C File Offset: 0x000C258C
+		// Token: 0x06002063 RID: 8291 RVA: 0x000C4480 File Offset: 0x000C2680
 		public void Write(PooledBinaryWriter stream)
 		{
 			stream.Write((short)this.id);
 			stream.Write((short)this.count);
 		}
 
-		// Token: 0x0600205A RID: 8282 RVA: 0x000C43A8 File Offset: 0x000C25A8
+		// Token: 0x06002064 RID: 8292 RVA: 0x000C449C File Offset: 0x000C269C
 		public bool Equals(AIDirectorPlayerInventory.ItemId other)
 		{
 			return this.id == other.id && this.count == other.count;
 		}
 
-		// Token: 0x0400162D RID: 5677
+		// Token: 0x04001630 RID: 5680
 		public const int kNetworkSize = 4;
 
-		// Token: 0x0400162E RID: 5678
+		// Token: 0x04001631 RID: 5681
 		public int id;
 
-		// Token: 0x0400162F RID: 5679
+		// Token: 0x04001632 RID: 5682
 		public int count;
 	}
 }

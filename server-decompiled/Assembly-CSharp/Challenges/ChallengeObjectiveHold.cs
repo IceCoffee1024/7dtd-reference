@@ -4,12 +4,12 @@ using UnityEngine.Scripting;
 
 namespace Challenges
 {
-	// Token: 0x02001963 RID: 6499
+	// Token: 0x02001975 RID: 6517
 	[Preserve]
 	public class ChallengeObjectiveHold : BaseChallengeObjective
 	{
-		// Token: 0x1700195E RID: 6494
-		// (get) Token: 0x0600C83D RID: 51261 RVA: 0x000816C6 File Offset: 0x0007F8C6
+		// Token: 0x17001974 RID: 6516
+		// (get) Token: 0x0600C8AD RID: 51373 RVA: 0x000817BA File Offset: 0x0007F9BA
 		public override ChallengeObjectiveType ObjectiveType
 		{
 			get
@@ -18,8 +18,8 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x1700195F RID: 6495
-		// (get) Token: 0x0600C83E RID: 51262 RVA: 0x00494DD0 File Offset: 0x00492FD0
+		// Token: 0x17001975 RID: 6517
+		// (get) Token: 0x0600C8AE RID: 51374 RVA: 0x004980AC File Offset: 0x004962AC
 		public override string DescriptionText
 		{
 			get
@@ -28,21 +28,21 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C83F RID: 51263 RVA: 0x00494DFC File Offset: 0x00492FFC
+		// Token: 0x0600C8AF RID: 51375 RVA: 0x004980D8 File Offset: 0x004962D8
 		public override void Init()
 		{
 			this.itemClassList = this.itemClassID.Split(',', StringSplitOptions.None);
 			this.expectedItemClass = ItemClass.GetItemClass(this.itemClassList[0], false);
 		}
 
-		// Token: 0x0600C840 RID: 51264 RVA: 0x00494E26 File Offset: 0x00493026
+		// Token: 0x0600C8B0 RID: 51376 RVA: 0x00498102 File Offset: 0x00496302
 		public override void HandleAddHooks()
 		{
 			QuestEventManager.Current.HoldItem -= this.Current_HoldItem;
 			QuestEventManager.Current.HoldItem += this.Current_HoldItem;
 		}
 
-		// Token: 0x0600C841 RID: 51265 RVA: 0x00494E54 File Offset: 0x00493054
+		// Token: 0x0600C8B1 RID: 51377 RVA: 0x00498130 File Offset: 0x00496330
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Current_HoldItem(ItemValue itemValue)
 		{
@@ -57,13 +57,13 @@ namespace Challenges
 			this.CheckObjectiveComplete(true);
 		}
 
-		// Token: 0x0600C842 RID: 51266 RVA: 0x00494E93 File Offset: 0x00493093
+		// Token: 0x0600C8B2 RID: 51378 RVA: 0x0049816F File Offset: 0x0049636F
 		public override void HandleRemoveHooks()
 		{
 			QuestEventManager.Current.HoldItem -= this.Current_HoldItem;
 		}
 
-		// Token: 0x0600C843 RID: 51267 RVA: 0x00494EAC File Offset: 0x004930AC
+		// Token: 0x0600C8B3 RID: 51379 RVA: 0x00498188 File Offset: 0x00496388
 		public override bool HandleCheckStatus()
 		{
 			ItemClass holdingItem = this.Owner.Owner.Player.inventory.holdingItem;
@@ -75,7 +75,7 @@ namespace Challenges
 			return base.Complete;
 		}
 
-		// Token: 0x0600C844 RID: 51268 RVA: 0x00494F0C File Offset: 0x0049310C
+		// Token: 0x0600C8B4 RID: 51380 RVA: 0x004981E8 File Offset: 0x004963E8
 		public override void ParseElement(XElement e)
 		{
 			base.ParseElement(e);
@@ -85,7 +85,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C845 RID: 51269 RVA: 0x00494F3D File Offset: 0x0049313D
+		// Token: 0x0600C8B5 RID: 51381 RVA: 0x00498219 File Offset: 0x00496419
 		public override BaseChallengeObjective Clone()
 		{
 			return new ChallengeObjectiveHold
@@ -96,18 +96,18 @@ namespace Challenges
 			};
 		}
 
-		// Token: 0x04009705 RID: 38661
+		// Token: 0x04009770 RID: 38768
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ItemValue expectedItem = ItemValue.None;
 
-		// Token: 0x04009706 RID: 38662
+		// Token: 0x04009771 RID: 38769
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ItemClass expectedItemClass;
 
-		// Token: 0x04009707 RID: 38663
+		// Token: 0x04009772 RID: 38770
 		public string itemClassID = "";
 
-		// Token: 0x04009708 RID: 38664
+		// Token: 0x04009773 RID: 38771
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string[] itemClassList;
 	}

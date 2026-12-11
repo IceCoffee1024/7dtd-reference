@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using Unity.Profiling;
 
-// Token: 0x02001105 RID: 4357
+// Token: 0x02001108 RID: 4360
 public class BindingInfo : IBindingInstance
 {
-	// Token: 0x06008A35 RID: 35381 RVA: 0x0034CFA4 File Offset: 0x0034B1A4
+	// Token: 0x06008A5E RID: 35422 RVA: 0x0034E980 File Offset: 0x0034CB80
 	public BindingInfo(XUiView _view, string _attribute, string _sourceText)
 	{
 		this.View = _view;
@@ -66,7 +66,7 @@ public class BindingInfo : IBindingInstance
 		this.singleTypedBinding = this.bindingList.Count == 1 && this.sourceText.Equals(this.bindingList[0].SourceText, StringComparison.Ordinal);
 	}
 
-	// Token: 0x06008A36 RID: 35382 RVA: 0x0034D1CC File Offset: 0x0034B3CC
+	// Token: 0x06008A5F RID: 35423 RVA: 0x0034EBA8 File Offset: 0x0034CDA8
 	public void RefreshValue()
 	{
 		using (this.pmRefreshValueComplete.Auto())
@@ -154,7 +154,7 @@ public class BindingInfo : IBindingInstance
 						}
 						catch (Exception ex)
 						{
-							Log.Error(string.Concat(new string[]
+							Log.Exception(ex, string.Concat(new string[]
 							{
 								"[XUi] Exception parsing result of binding. Attribute: '",
 								this.attributeName,
@@ -165,8 +165,7 @@ public class BindingInfo : IBindingInstance
 								"', view hierarchy: ",
 								this.View.GetXuiHierarchy(),
 								":"
-							}));
-							Log.Exception(ex);
+							}), "Engine.XUi", new SdtdErrorCodes?(SdtdErrorCodes.XUiBindingError));
 						}
 					}
 				}
@@ -174,7 +173,7 @@ public class BindingInfo : IBindingInstance
 		}
 	}
 
-	// Token: 0x06008A37 RID: 35383 RVA: 0x0034D608 File Offset: 0x0034B808
+	// Token: 0x06008A60 RID: 35424 RVA: 0x0034EFEC File Offset: 0x0034D1EC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool refreshValueSingleTyped()
 	{
@@ -210,21 +209,20 @@ public class BindingInfo : IBindingInstance
 			}
 			catch (Exception ex)
 			{
-				Log.Error(string.Format("[XUi] Exception parsing result of binding. Attribute: '{0}', binding string: '{1}', binding result: '{2}', view hierarchy: {3}:", new object[]
+				Log.Exception(ex, string.Format("[XUi] Exception parsing result of binding. Attribute: '{0}', binding string: '{1}', binding result: '{2}', view hierarchy: {3}:", new object[]
 				{
 					this.attributeName,
 					this.sourceText,
 					obj,
 					this.View.GetXuiHierarchy()
-				}));
-				Log.Exception(ex);
+				}), "Engine.XUi", new SdtdErrorCodes?(SdtdErrorCodes.XUiBindingError));
 			}
 			flag = true;
 		}
 		return flag;
 	}
 
-	// Token: 0x06008A38 RID: 35384 RVA: 0x0034D708 File Offset: 0x0034B908
+	// Token: 0x06008A61 RID: 35425 RVA: 0x0034F0F4 File Offset: 0x0034D2F4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void resolveSingleTypedParser(Type _resultType)
 	{
@@ -242,82 +240,82 @@ public class BindingInfo : IBindingInstance
 		this.typedParsingDelegate = null;
 	}
 
-	// Token: 0x040066D9 RID: 26329
+	// Token: 0x040066EF RID: 26351
 	public readonly XUiView View;
 
-	// Token: 0x040066DA RID: 26330
+	// Token: 0x040066F0 RID: 26352
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly string attributeName;
 
-	// Token: 0x040066DB RID: 26331
+	// Token: 0x040066F1 RID: 26353
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly string sourceText;
 
-	// Token: 0x040066DC RID: 26332
+	// Token: 0x040066F2 RID: 26354
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool parsersDetected;
 
-	// Token: 0x040066DD RID: 26333
+	// Token: 0x040066F3 RID: 26355
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XuiParsingDelegate parsingDelegateView;
 
-	// Token: 0x040066DE RID: 26334
+	// Token: 0x040066F4 RID: 26356
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XuiParsingDelegate parsingDelegateController;
 
-	// Token: 0x040066DF RID: 26335
+	// Token: 0x040066F5 RID: 26357
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool singleTypedBinding;
 
-	// Token: 0x040066E0 RID: 26336
+	// Token: 0x040066F6 RID: 26358
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool typedParserResolved;
 
-	// Token: 0x040066E1 RID: 26337
+	// Token: 0x040066F7 RID: 26359
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool typedPathDisabled;
 
-	// Token: 0x040066E2 RID: 26338
+	// Token: 0x040066F8 RID: 26360
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IXUiElement typedTargetElement;
 
-	// Token: 0x040066E3 RID: 26339
+	// Token: 0x040066F9 RID: 26361
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XuiParsingDelegate typedParsingDelegate;
 
-	// Token: 0x040066E4 RID: 26340
+	// Token: 0x040066FA RID: 26362
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<BindingItem> bindingList = new List<BindingItem>();
 
-	// Token: 0x040066E5 RID: 26341
+	// Token: 0x040066FB RID: 26363
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<string> cachedBindingValues = new List<string>();
 
-	// Token: 0x040066E6 RID: 26342
+	// Token: 0x040066FC RID: 26364
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string cachedResultValue;
 
-	// Token: 0x040066E7 RID: 26343
+	// Token: 0x040066FD RID: 26365
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly ProfilerMarker pmCtor = new ProfilerMarker("BindingInfo.ctor");
 
-	// Token: 0x040066E8 RID: 26344
+	// Token: 0x040066FE RID: 26366
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly ProfilerMarker pmRefreshValueComplete = new ProfilerMarker("BindingInfo.RefreshValue");
 
-	// Token: 0x040066E9 RID: 26345
+	// Token: 0x040066FF RID: 26367
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly ProfilerMarker pmRefreshValueCompleteSourceText;
 
-	// Token: 0x040066EA RID: 26346
+	// Token: 0x04006700 RID: 26368
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly ProfilerMarker pmGetBindingValues = new ProfilerMarker("GetBindingValues");
 
-	// Token: 0x040066EB RID: 26347
+	// Token: 0x04006701 RID: 26369
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly ProfilerMarker pmBuildAttributeValue = new ProfilerMarker("BuildAttributeValue");
 
-	// Token: 0x040066EC RID: 26348
+	// Token: 0x04006702 RID: 26370
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly ProfilerMarker pmParseAttribute = new ProfilerMarker("ParseAttribute");
 }

@@ -3,11 +3,11 @@ using System.Net.Sockets;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 
-// Token: 0x020008A3 RID: 2211
+// Token: 0x020008A4 RID: 2212
 [PublicizedFrom(EAccessModifier.Internal)]
 public class ServerDateTimeRequest
 {
-	// Token: 0x06003FAB RID: 16299 RVA: 0x00191274 File Offset: 0x0018F474
+	// Token: 0x06003FCA RID: 16330 RVA: 0x00191B3C File Offset: 0x0018FD3C
 	public static void GetNtpTimeAsync(Action<ServerDateTimeResult> _onComplete, string _ntpServer = "pool.ntp.org", int _timeoutMilliseconds = 5000)
 	{
 		ServerDateTimeRequest.<>c__DisplayClass0_0 CS$<>8__locals1 = new ServerDateTimeRequest.<>c__DisplayClass0_0();
@@ -25,7 +25,7 @@ public class ServerDateTimeRequest
 		});
 	}
 
-	// Token: 0x06003FAC RID: 16300 RVA: 0x001912A4 File Offset: 0x0018F4A4
+	// Token: 0x06003FCB RID: 16331 RVA: 0x00191B6C File Offset: 0x0018FD6C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static async Task<ServerDateTimeResult> FetchNtpTimeAsync(string _ntpServer, int _timeoutMilliseconds)
 	{
@@ -49,7 +49,7 @@ public class ServerDateTimeRequest
 			}
 			catch (Exception ex2)
 			{
-				Log.Error("Network error while communicating with NTP server '" + _ntpServer + "': " + ex2.Message, new object[] { ex2 });
+				Log.Error(string.Format("Network error while communicating with NTP server '{0}': {1}\n{2}", _ntpServer, ex2.Message, ex2));
 				return new ServerDateTimeResult(true, true, 0);
 			}
 		}
@@ -73,7 +73,7 @@ public class ServerDateTimeRequest
 		return serverDateTimeResult;
 	}
 
-	// Token: 0x06003FAD RID: 16301 RVA: 0x001912EF File Offset: 0x0018F4EF
+	// Token: 0x06003FCC RID: 16332 RVA: 0x00191BB7 File Offset: 0x0018FDB7
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static uint SwapEndianness(ulong _x)
 	{

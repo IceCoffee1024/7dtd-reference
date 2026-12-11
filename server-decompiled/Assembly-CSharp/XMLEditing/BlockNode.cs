@@ -5,45 +5,45 @@ using UnityEngine;
 
 namespace XMLEditing
 {
-	// Token: 0x02001694 RID: 5780
+	// Token: 0x02001699 RID: 5785
 	public class BlockNode
 	{
-		// Token: 0x170015E2 RID: 5602
-		// (get) Token: 0x0600B4E7 RID: 46311 RVA: 0x0043A38E File Offset: 0x0043858E
-		// (set) Token: 0x0600B4E8 RID: 46312 RVA: 0x0043A396 File Offset: 0x00438596
+		// Token: 0x170015E8 RID: 5608
+		// (get) Token: 0x0600B520 RID: 46368 RVA: 0x0043CB7A File Offset: 0x0043AD7A
+		// (set) Token: 0x0600B521 RID: 46369 RVA: 0x0043CB82 File Offset: 0x0043AD82
 		public string Name { get; set; }
 
-		// Token: 0x170015E3 RID: 5603
-		// (get) Token: 0x0600B4E9 RID: 46313 RVA: 0x0043A39F File Offset: 0x0043859F
-		// (set) Token: 0x0600B4EA RID: 46314 RVA: 0x0043A3A7 File Offset: 0x004385A7
+		// Token: 0x170015E9 RID: 5609
+		// (get) Token: 0x0600B522 RID: 46370 RVA: 0x0043CB8B File Offset: 0x0043AD8B
+		// (set) Token: 0x0600B523 RID: 46371 RVA: 0x0043CB93 File Offset: 0x0043AD93
 		public XElement Element { get; set; }
 
-		// Token: 0x170015E4 RID: 5604
-		// (get) Token: 0x0600B4EB RID: 46315 RVA: 0x0043A3B0 File Offset: 0x004385B0
-		// (set) Token: 0x0600B4EC RID: 46316 RVA: 0x0043A3B8 File Offset: 0x004385B8
+		// Token: 0x170015EA RID: 5610
+		// (get) Token: 0x0600B524 RID: 46372 RVA: 0x0043CB9C File Offset: 0x0043AD9C
+		// (set) Token: 0x0600B525 RID: 46373 RVA: 0x0043CBA4 File Offset: 0x0043ADA4
 		public BlockNode Parent { get; set; }
 
-		// Token: 0x170015E5 RID: 5605
-		// (get) Token: 0x0600B4ED RID: 46317 RVA: 0x0043A3C1 File Offset: 0x004385C1
+		// Token: 0x170015EB RID: 5611
+		// (get) Token: 0x0600B526 RID: 46374 RVA: 0x0043CBAD File Offset: 0x0043ADAD
 		public List<BlockNode> Children { get; } = new List<BlockNode>();
 
-		// Token: 0x170015E6 RID: 5606
-		// (get) Token: 0x0600B4EE RID: 46318 RVA: 0x0043A3C9 File Offset: 0x004385C9
-		// (set) Token: 0x0600B4EF RID: 46319 RVA: 0x0043A3D1 File Offset: 0x004385D1
+		// Token: 0x170015EC RID: 5612
+		// (get) Token: 0x0600B527 RID: 46375 RVA: 0x0043CBB5 File Offset: 0x0043ADB5
+		// (set) Token: 0x0600B528 RID: 46376 RVA: 0x0043CBBD File Offset: 0x0043ADBD
 		public Dictionary<string, BlockNode.ElementInfo> ElementInfos
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		} = new Dictionary<string, BlockNode.ElementInfo>();
 
-		// Token: 0x0600B4F0 RID: 46320 RVA: 0x0043A3DA File Offset: 0x004385DA
+		// Token: 0x0600B529 RID: 46377 RVA: 0x0043CBC6 File Offset: 0x0043ADC6
 		public void AddChild(BlockNode child)
 		{
 			child.Parent = this;
 			this.Children.Add(child);
 		}
 
-		// Token: 0x0600B4F1 RID: 46321 RVA: 0x0043A3F0 File Offset: 0x004385F0
+		// Token: 0x0600B52A RID: 46378 RVA: 0x0043CBDC File Offset: 0x0043ADDC
 		public bool TryGetPropertyParent(string targetPropertyName, out BlockNode propertyParentBlockNode, out BlockNode.ElementInfo propertyElementInfo, out int depth)
 		{
 			depth = 0;
@@ -79,7 +79,7 @@ namespace XMLEditing
 			return false;
 		}
 
-		// Token: 0x0600B4F2 RID: 46322 RVA: 0x0043A464 File Offset: 0x00438664
+		// Token: 0x0600B52B RID: 46379 RVA: 0x0043CC50 File Offset: 0x0043AE50
 		public bool TryGetModelOffset(out Vector3 modelOffset, out int depth, out BlockNode.ModelOffsetType modelOffsetType)
 		{
 			BlockNode blockNode;
@@ -130,7 +130,7 @@ namespace XMLEditing
 			return false;
 		}
 
-		// Token: 0x0600B4F3 RID: 46323 RVA: 0x0043A5C4 File Offset: 0x004387C4
+		// Token: 0x0600B52C RID: 46380 RVA: 0x0043CDB0 File Offset: 0x0043AFB0
 		public bool ShapeSupportsModelOffset()
 		{
 			BlockNode blockNode;
@@ -153,41 +153,41 @@ namespace XMLEditing
 			return true;
 		}
 
-		// Token: 0x02001695 RID: 5781
+		// Token: 0x0200169A RID: 5786
 		public enum ModelOffsetType
 		{
-			// Token: 0x04008793 RID: 34707
+			// Token: 0x040087B7 RID: 34743
 			None,
-			// Token: 0x04008794 RID: 34708
+			// Token: 0x040087B8 RID: 34744
 			Explicit,
-			// Token: 0x04008795 RID: 34709
+			// Token: 0x040087B9 RID: 34745
 			ShapeNew,
-			// Token: 0x04008796 RID: 34710
+			// Token: 0x040087BA RID: 34746
 			ShapeModelEntity,
-			// Token: 0x04008797 RID: 34711
+			// Token: 0x040087BB RID: 34747
 			ShapeExt3dModel,
-			// Token: 0x04008798 RID: 34712
+			// Token: 0x040087BC RID: 34748
 			ShapeOther,
-			// Token: 0x04008799 RID: 34713
+			// Token: 0x040087BD RID: 34749
 			DefaultShapeNew
 		}
 
-		// Token: 0x02001696 RID: 5782
+		// Token: 0x0200169B RID: 5787
 		public class ElementInfo
 		{
-			// Token: 0x170015E7 RID: 5607
-			// (get) Token: 0x0600B4F5 RID: 46325 RVA: 0x0043A675 File Offset: 0x00438875
-			// (set) Token: 0x0600B4F6 RID: 46326 RVA: 0x0043A67D File Offset: 0x0043887D
+			// Token: 0x170015ED RID: 5613
+			// (get) Token: 0x0600B52E RID: 46382 RVA: 0x0043CE61 File Offset: 0x0043B061
+			// (set) Token: 0x0600B52F RID: 46383 RVA: 0x0043CE69 File Offset: 0x0043B069
 			public bool CanInherit { get; set; } = true;
 
-			// Token: 0x170015E8 RID: 5608
-			// (get) Token: 0x0600B4F7 RID: 46327 RVA: 0x0043A686 File Offset: 0x00438886
-			// (set) Token: 0x0600B4F8 RID: 46328 RVA: 0x0043A68E File Offset: 0x0043888E
+			// Token: 0x170015EE RID: 5614
+			// (get) Token: 0x0600B530 RID: 46384 RVA: 0x0043CE72 File Offset: 0x0043B072
+			// (set) Token: 0x0600B531 RID: 46385 RVA: 0x0043CE7A File Offset: 0x0043B07A
 			public bool IsClass { get; set; } = true;
 
-			// Token: 0x170015E9 RID: 5609
-			// (get) Token: 0x0600B4F9 RID: 46329 RVA: 0x0043A697 File Offset: 0x00438897
-			// (set) Token: 0x0600B4FA RID: 46330 RVA: 0x0043A69F File Offset: 0x0043889F
+			// Token: 0x170015EF RID: 5615
+			// (get) Token: 0x0600B532 RID: 46386 RVA: 0x0043CE83 File Offset: 0x0043B083
+			// (set) Token: 0x0600B533 RID: 46387 RVA: 0x0043CE8B File Offset: 0x0043B08B
 			public XElement Element { get; set; }
 		}
 	}

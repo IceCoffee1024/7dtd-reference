@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x0200162E RID: 5678
+// Token: 0x02001633 RID: 5683
 public class vp_FPPistolReloader : vp_FPWeaponReloader
 {
-	// Token: 0x0600B14F RID: 45391 RVA: 0x00422614 File Offset: 0x00420814
+	// Token: 0x0600B188 RID: 45448 RVA: 0x00424DF4 File Offset: 0x00422FF4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnStart_Reload()
 	{
@@ -62,7 +62,7 @@ public class vp_FPPistolReloader : vp_FPWeaponReloader
 		}, this.m_Timer);
 	}
 
-	// Token: 0x04008468 RID: 33896
+	// Token: 0x0400848C RID: 33932
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public vp_Timer.Handle m_Timer = new vp_Timer.Handle();

@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x020002E4 RID: 740
+// Token: 0x020002E3 RID: 739
 public class WorkstationData
 {
-	// Token: 0x06001544 RID: 5444 RVA: 0x00080374 File Offset: 0x0007E574
+	// Token: 0x0600154E RID: 5454 RVA: 0x00080468 File Offset: 0x0007E668
 	public WorkstationData(string blockName, DynamicProperties properties)
 	{
 		if (properties.Values.ContainsKey("WorkstationName"))
@@ -78,30 +78,30 @@ public class WorkstationData
 		this.WorkstationWindow = "";
 	}
 
-	// Token: 0x04000E3B RID: 3643
+	// Token: 0x04000E3E RID: 3646
 	public string WorkstationName;
 
-	// Token: 0x04000E3C RID: 3644
+	// Token: 0x04000E3F RID: 3647
 	public string WorkstationIcon;
 
-	// Token: 0x04000E3D RID: 3645
+	// Token: 0x04000E40 RID: 3648
 	public string CraftIcon;
 
-	// Token: 0x04000E3E RID: 3646
+	// Token: 0x04000E41 RID: 3649
 	public string CraftActionName = "";
 
-	// Token: 0x04000E3F RID: 3647
+	// Token: 0x04000E42 RID: 3650
 	public string WorkstationWindow = "";
 
-	// Token: 0x04000E40 RID: 3648
+	// Token: 0x04000E43 RID: 3651
 	public string OpenSound;
 
-	// Token: 0x04000E41 RID: 3649
+	// Token: 0x04000E44 RID: 3652
 	public string CloseSound;
 
-	// Token: 0x04000E42 RID: 3650
+	// Token: 0x04000E45 RID: 3653
 	public string CraftSound;
 
-	// Token: 0x04000E43 RID: 3651
+	// Token: 0x04000E46 RID: 3654
 	public string CraftCompleteSound;
 }

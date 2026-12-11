@@ -5,30 +5,30 @@ using GameEvent.GameEventHelpers;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020004BC RID: 1212
+// Token: 0x020004BB RID: 1211
 [Preserve]
 public class EntityHomerunGoal : Entity
 {
-	// Token: 0x0600261F RID: 9759 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06002629 RID: 9769 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool CanCollideWithBlocks()
 	{
 		return false;
 	}
 
-	// Token: 0x06002620 RID: 9760 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x0600262A RID: 9770 RVA: 0x0001FF61 File Offset: 0x0001E161
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool isEntityStatic()
 	{
 		return true;
 	}
 
-	// Token: 0x06002621 RID: 9761 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x0600262B RID: 9771 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool CanBePushed()
 	{
 		return false;
 	}
 
-	// Token: 0x06002622 RID: 9762 RVA: 0x000E9638 File Offset: 0x000E7838
+	// Token: 0x0600262C RID: 9772 RVA: 0x000E96E8 File Offset: 0x000E78E8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Update()
 	{
@@ -101,7 +101,7 @@ public class EntityHomerunGoal : Entity
 		}
 	}
 
-	// Token: 0x06002623 RID: 9763 RVA: 0x000E9990 File Offset: 0x000E7B90
+	// Token: 0x0600262D RID: 9773 RVA: 0x000E9A40 File Offset: 0x000E7C40
 	public override void CopyPropertiesFromEntityClass()
 	{
 		base.CopyPropertiesFromEntityClass();
@@ -111,44 +111,44 @@ public class EntityHomerunGoal : Entity
 		entityClass.Properties.ParseBool("IsMoving", ref this.IsMoving);
 	}
 
-	// Token: 0x04001C67 RID: 7271
+	// Token: 0x04001C6A RID: 7274
 	public HomerunData Owner;
 
-	// Token: 0x04001C68 RID: 7272
+	// Token: 0x04001C6B RID: 7275
 	public bool ReadyForDelete;
 
-	// Token: 0x04001C69 RID: 7273
+	// Token: 0x04001C6C RID: 7276
 	public int ScoreAdded = 1;
 
-	// Token: 0x04001C6A RID: 7274
+	// Token: 0x04001C6D RID: 7277
 	public float Size = 2f;
 
-	// Token: 0x04001C6B RID: 7275
+	// Token: 0x04001C6E RID: 7278
 	public Vector3 StartPosition;
 
-	// Token: 0x04001C6C RID: 7276
+	// Token: 0x04001C6F RID: 7279
 	public float TimeRemaining = 20f;
 
-	// Token: 0x04001C6D RID: 7277
+	// Token: 0x04001C70 RID: 7280
 	public bool IsMoving = true;
 
-	// Token: 0x04001C6E RID: 7278
+	// Token: 0x04001C71 RID: 7281
 	public EntityHomerunGoal.Direction direction;
 
-	// Token: 0x020004BD RID: 1213
+	// Token: 0x020004BC RID: 1212
 	public enum Direction
 	{
-		// Token: 0x04001C70 RID: 7280
-		YPositive,
-		// Token: 0x04001C71 RID: 7281
-		XPositive,
-		// Token: 0x04001C72 RID: 7282
-		XNegative,
 		// Token: 0x04001C73 RID: 7283
-		ZPositive,
+		YPositive,
 		// Token: 0x04001C74 RID: 7284
-		ZNegative,
+		XPositive,
 		// Token: 0x04001C75 RID: 7285
+		XNegative,
+		// Token: 0x04001C76 RID: 7286
+		ZPositive,
+		// Token: 0x04001C77 RID: 7287
+		ZNegative,
+		// Token: 0x04001C78 RID: 7288
 		Max
 	}
 }

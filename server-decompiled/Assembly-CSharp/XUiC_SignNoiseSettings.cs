@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200105D RID: 4189
+// Token: 0x0200105F RID: 4191
 [Preserve]
 public class XUiC_SignNoiseSettings : XUiC_SignLayerSettings
 {
-	// Token: 0x06008482 RID: 33922 RVA: 0x003296B0 File Offset: 0x003278B0
+	// Token: 0x060084A8 RID: 33960 RVA: 0x0032AFD8 File Offset: 0x003291D8
 	public override void Init()
 	{
 		base.Init();
@@ -46,7 +46,7 @@ public class XUiC_SignNoiseSettings : XUiC_SignLayerSettings
 		base.SetDefaultValue("cbxFade", noiseSignLayer.fade);
 	}
 
-	// Token: 0x06008483 RID: 33923 RVA: 0x00329880 File Offset: 0x00327A80
+	// Token: 0x060084A9 RID: 33961 RVA: 0x0032B1A8 File Offset: 0x003293A8
 	public override void SetLayer(SignData.SignLayer layer)
 	{
 		this.currentLayer = layer as SignData.NoiseSignLayer;
@@ -69,7 +69,7 @@ public class XUiC_SignNoiseSettings : XUiC_SignLayerSettings
 		this.cbxFade.Value = (double)this.currentLayer.fade;
 	}
 
-	// Token: 0x06008484 RID: 33924 RVA: 0x003299D4 File Offset: 0x00327BD4
+	// Token: 0x060084AA RID: 33962 RVA: 0x0032B2FC File Offset: 0x003294FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnValueChangedGeneric(string _changeDescription)
 	{
@@ -95,39 +95,39 @@ public class XUiC_SignNoiseSettings : XUiC_SignLayerSettings
 		onLayerSettingsChanged();
 	}
 
-	// Token: 0x04006261 RID: 25185
+	// Token: 0x04006276 RID: 25206
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxInt cbxSeed;
 
-	// Token: 0x04006262 RID: 25186
+	// Token: 0x04006277 RID: 25207
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxInt cbxDetail;
 
-	// Token: 0x04006263 RID: 25187
+	// Token: 0x04006278 RID: 25208
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxSoftness;
 
-	// Token: 0x04006264 RID: 25188
+	// Token: 0x04006279 RID: 25209
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxDilate;
 
-	// Token: 0x04006265 RID: 25189
+	// Token: 0x0400627A RID: 25210
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxFade;
 
-	// Token: 0x04006266 RID: 25190
+	// Token: 0x0400627B RID: 25211
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SignData.NoiseSignLayer currentLayer;
 
-	// Token: 0x04006267 RID: 25191
+	// Token: 0x0400627C RID: 25212
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float defaultMaxSoftness;
 
-	// Token: 0x04006268 RID: 25192
+	// Token: 0x0400627D RID: 25213
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float defaultMinDilate;
 
-	// Token: 0x04006269 RID: 25193
+	// Token: 0x0400627E RID: 25214
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float defaultMaxDilate;
 }

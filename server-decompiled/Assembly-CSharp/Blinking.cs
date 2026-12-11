@@ -3,12 +3,12 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000614 RID: 1556
+// Token: 0x02000613 RID: 1555
 [Preserve]
 public class Blinking : LightState
 {
-	// Token: 0x1700054A RID: 1354
-	// (get) Token: 0x060032B8 RID: 12984 RVA: 0x00149FEC File Offset: 0x001481EC
+	// Token: 0x17000549 RID: 1353
+	// (get) Token: 0x060032CD RID: 13005 RVA: 0x0014A54C File Offset: 0x0014874C
 	public override float LODThreshold
 	{
 		get
@@ -17,8 +17,8 @@ public class Blinking : LightState
 		}
 	}
 
-	// Token: 0x1700054B RID: 1355
-	// (get) Token: 0x060032B9 RID: 12985 RVA: 0x00149FF3 File Offset: 0x001481F3
+	// Token: 0x1700054A RID: 1354
+	// (get) Token: 0x060032CE RID: 13006 RVA: 0x0014A553 File Offset: 0x00148753
 	public override bool CanBeOn
 	{
 		get
@@ -27,8 +27,8 @@ public class Blinking : LightState
 		}
 	}
 
-	// Token: 0x1700054C RID: 1356
-	// (get) Token: 0x060032BA RID: 12986 RVA: 0x00149FFB File Offset: 0x001481FB
+	// Token: 0x1700054B RID: 1355
+	// (get) Token: 0x060032CF RID: 13007 RVA: 0x0014A55B File Offset: 0x0014875B
 	public override float Emissive
 	{
 		get
@@ -41,7 +41,7 @@ public class Blinking : LightState
 		}
 	}
 
-	// Token: 0x060032BB RID: 12987 RVA: 0x0014A010 File Offset: 0x00148210
+	// Token: 0x060032D0 RID: 13008 RVA: 0x0014A570 File Offset: 0x00148770
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator blink()
 	{
@@ -53,21 +53,21 @@ public class Blinking : LightState
 		yield break;
 	}
 
-	// Token: 0x060032BC RID: 12988 RVA: 0x0014A01F File Offset: 0x0014821F
+	// Token: 0x060032D1 RID: 13009 RVA: 0x0014A57F File Offset: 0x0014877F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnEnable()
 	{
 		base.StartCoroutine(this.blink());
 	}
 
-	// Token: 0x060032BD RID: 12989 RVA: 0x0014A02E File Offset: 0x0014822E
+	// Token: 0x060032D2 RID: 13010 RVA: 0x0014A58E File Offset: 0x0014878E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDisable()
 	{
 		base.StopAllCoroutines();
 	}
 
-	// Token: 0x0400281B RID: 10267
+	// Token: 0x04002823 RID: 10275
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool switchedOn = true;

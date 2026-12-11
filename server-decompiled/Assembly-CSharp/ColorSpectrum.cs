@@ -2,10 +2,10 @@
 using Unity.Collections;
 using UnityEngine;
 
-// Token: 0x020013F0 RID: 5104
+// Token: 0x020013F5 RID: 5109
 public class ColorSpectrum
 {
-	// Token: 0x0600A003 RID: 40963 RVA: 0x003C6130 File Offset: 0x003C4330
+	// Token: 0x0600A03C RID: 41020 RVA: 0x003C8680 File Offset: 0x003C6880
 	public static ColorSpectrum FromTexture(string _filename)
 	{
 		Texture2D texture2D = DataLoader.LoadAsset<Texture2D>(_filename, false);
@@ -18,14 +18,14 @@ public class ColorSpectrum
 		return colorSpectrum;
 	}
 
-	// Token: 0x0600A004 RID: 40964 RVA: 0x003C615E File Offset: 0x003C435E
+	// Token: 0x0600A03D RID: 41021 RVA: 0x003C86AE File Offset: 0x003C68AE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsSupportedRawTextureFormat(TextureFormat _format)
 	{
 		return _format - TextureFormat.RGB24 <= 2 || _format == TextureFormat.BGRA32;
 	}
 
-	// Token: 0x0600A005 RID: 40965 RVA: 0x003C6170 File Offset: 0x003C4370
+	// Token: 0x0600A03E RID: 41022 RVA: 0x003C86C0 File Offset: 0x003C68C0
 	public ColorSpectrum(string name, Texture2D _tex)
 	{
 		int width = _tex.width;
@@ -86,7 +86,7 @@ public class ColorSpectrum
 		}
 	}
 
-	// Token: 0x0600A006 RID: 40966 RVA: 0x003C62E0 File Offset: 0x003C44E0
+	// Token: 0x0600A03F RID: 41023 RVA: 0x003C8830 File Offset: 0x003C6A30
 	public Color GetValue(float _v)
 	{
 		int num = this.values.Length;
@@ -97,13 +97,13 @@ public class ColorSpectrum
 		return Color.LerpUnclamped(color, color2, num2 - (float)num3);
 	}
 
-	// Token: 0x0600A007 RID: 40967 RVA: 0x003C6325 File Offset: 0x003C4525
+	// Token: 0x0600A040 RID: 41024 RVA: 0x003C8875 File Offset: 0x003C6A75
 	public static bool Exists(string _filename)
 	{
 		return Resources.Load(_filename) != null;
 	}
 
-	// Token: 0x04007934 RID: 31028
+	// Token: 0x04007958 RID: 31064
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color[] values;
 }

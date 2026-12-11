@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x0200112E RID: 4398
+// Token: 0x02001131 RID: 4401
 public class ParentControllerState
 {
-	// Token: 0x06008B0F RID: 35599 RVA: 0x00351330 File Offset: 0x0034F530
+	// Token: 0x06008B38 RID: 35640 RVA: 0x00352D98 File Offset: 0x00350F98
 	public ParentControllerState(XUiController parentController)
 	{
 		if (parentController == null)
@@ -31,7 +31,7 @@ public class ParentControllerState
 		}
 	}
 
-	// Token: 0x06008B10 RID: 35600 RVA: 0x00351410 File Offset: 0x0034F610
+	// Token: 0x06008B39 RID: 35641 RVA: 0x00352E78 File Offset: 0x00351078
 	public void Hide()
 	{
 		if (this.m_parentControllers == null)
@@ -45,7 +45,7 @@ public class ParentControllerState
 		}
 	}
 
-	// Token: 0x06008B11 RID: 35601 RVA: 0x00351460 File Offset: 0x0034F660
+	// Token: 0x06008B3A RID: 35642 RVA: 0x00352EC8 File Offset: 0x003510C8
 	public void Restore()
 	{
 		if (this.m_parentControllers == null)
@@ -59,15 +59,15 @@ public class ParentControllerState
 		}
 	}
 
-	// Token: 0x0400674F RID: 26447
+	// Token: 0x04006765 RID: 26469
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiController[] m_parentControllers;
 
-	// Token: 0x04006750 RID: 26448
+	// Token: 0x04006766 RID: 26470
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly bool[] m_isVisible;
 
-	// Token: 0x04006751 RID: 26449
+	// Token: 0x04006767 RID: 26471
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly bool[] m_isEscClosable;
 }

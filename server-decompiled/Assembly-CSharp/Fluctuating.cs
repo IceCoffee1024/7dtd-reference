@@ -2,12 +2,12 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000616 RID: 1558
+// Token: 0x02000615 RID: 1557
 [Preserve]
 public class Fluctuating : LightState
 {
-	// Token: 0x1700054F RID: 1359
-	// (get) Token: 0x060032C5 RID: 12997 RVA: 0x0014A0C3 File Offset: 0x001482C3
+	// Token: 0x1700054E RID: 1358
+	// (get) Token: 0x060032DA RID: 13018 RVA: 0x0014A623 File Offset: 0x00148823
 	public override float LODThreshold
 	{
 		get
@@ -16,8 +16,8 @@ public class Fluctuating : LightState
 		}
 	}
 
-	// Token: 0x17000550 RID: 1360
-	// (get) Token: 0x060032C6 RID: 12998 RVA: 0x0014A0CA File Offset: 0x001482CA
+	// Token: 0x1700054F RID: 1359
+	// (get) Token: 0x060032DB RID: 13019 RVA: 0x0014A62A File Offset: 0x0014882A
 	public override float Intensity
 	{
 		get
@@ -26,8 +26,8 @@ public class Fluctuating : LightState
 		}
 	}
 
-	// Token: 0x17000551 RID: 1361
-	// (get) Token: 0x060032C7 RID: 12999 RVA: 0x0014A0D2 File Offset: 0x001482D2
+	// Token: 0x17000550 RID: 1360
+	// (get) Token: 0x060032DC RID: 13020 RVA: 0x0014A632 File Offset: 0x00148832
 	public override float Emissive
 	{
 		get
@@ -36,7 +36,7 @@ public class Fluctuating : LightState
 		}
 	}
 
-	// Token: 0x060032C8 RID: 13000 RVA: 0x0014A0DA File Offset: 0x001482DA
+	// Token: 0x060032DD RID: 13021 RVA: 0x0014A63A File Offset: 0x0014883A
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Awake()
 	{
@@ -47,7 +47,7 @@ public class Fluctuating : LightState
 		this.currentEmissive = this.startIntensity;
 	}
 
-	// Token: 0x060032C9 RID: 13001 RVA: 0x0014A118 File Offset: 0x00148318
+	// Token: 0x060032DE RID: 13022 RVA: 0x0014A678 File Offset: 0x00148878
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -103,7 +103,7 @@ public class Fluctuating : LightState
 		this.canSwitchProcess = num2 >= this.numOfFrames;
 	}
 
-	// Token: 0x060032CA RID: 13002 RVA: 0x0014A29C File Offset: 0x0014849C
+	// Token: 0x060032DF RID: 13023 RVA: 0x0014A7FC File Offset: 0x001489FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Slide()
 	{
@@ -119,7 +119,7 @@ public class Fluctuating : LightState
 		this.t -= this.increment;
 	}
 
-	// Token: 0x060032CB RID: 13003 RVA: 0x0014A338 File Offset: 0x00148538
+	// Token: 0x060032E0 RID: 13024 RVA: 0x0014A898 File Offset: 0x00148A98
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Flutter()
 	{
@@ -138,14 +138,14 @@ public class Fluctuating : LightState
 		this.currentEmissive = this.currentIntensity / 1f;
 	}
 
-	// Token: 0x060032CC RID: 13004 RVA: 0x0014A3BC File Offset: 0x001485BC
+	// Token: 0x060032E1 RID: 13025 RVA: 0x0014A91C File Offset: 0x00148B1C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float slideProbability(float intensity)
 	{
 		return (intensity - 0.2f) / 0.8f;
 	}
 
-	// Token: 0x060032CD RID: 13005 RVA: 0x0014A3CC File Offset: 0x001485CC
+	// Token: 0x060032E2 RID: 13026 RVA: 0x0014A92C File Offset: 0x00148B2C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ChangeProcess()
 	{
@@ -163,87 +163,87 @@ public class Fluctuating : LightState
 		this.process++;
 	}
 
-	// Token: 0x0400281F RID: 10271
+	// Token: 0x04002827 RID: 10279
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float unityLightIntensityMax = 8f;
 
-	// Token: 0x04002820 RID: 10272
+	// Token: 0x04002828 RID: 10280
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float hiRange = 1f;
 
-	// Token: 0x04002821 RID: 10273
+	// Token: 0x04002829 RID: 10281
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float loRange = 0.2f;
 
-	// Token: 0x04002822 RID: 10274
+	// Token: 0x0400282A RID: 10282
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float flutterVariance = 0.0625f;
 
-	// Token: 0x04002823 RID: 10275
+	// Token: 0x0400282B RID: 10283
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float increment;
 
-	// Token: 0x04002824 RID: 10276
+	// Token: 0x0400282C RID: 10284
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float startIntensity;
 
-	// Token: 0x04002825 RID: 10277
+	// Token: 0x0400282D RID: 10285
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float fixedFrameRate;
 
-	// Token: 0x04002826 RID: 10278
+	// Token: 0x0400282E RID: 10286
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float currentIntensity;
 
-	// Token: 0x04002827 RID: 10279
+	// Token: 0x0400282F RID: 10287
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float currentEmissive;
 
-	// Token: 0x04002828 RID: 10280
+	// Token: 0x04002830 RID: 10288
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool canSwitchProcess = true;
 
-	// Token: 0x04002829 RID: 10281
+	// Token: 0x04002831 RID: 10289
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int process;
 
-	// Token: 0x0400282A RID: 10282
+	// Token: 0x04002832 RID: 10290
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int numOfFrames;
 
-	// Token: 0x0400282B RID: 10283
+	// Token: 0x04002833 RID: 10291
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int currentFrame;
 
-	// Token: 0x0400282C RID: 10284
+	// Token: 0x04002834 RID: 10292
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float t;
 
-	// Token: 0x0400282D RID: 10285
+	// Token: 0x04002835 RID: 10293
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float preSlideIntenisty;
 
-	// Token: 0x0400282E RID: 10286
+	// Token: 0x04002836 RID: 10294
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float slideTo;
 
-	// Token: 0x0400282F RID: 10287
+	// Token: 0x04002837 RID: 10295
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool up;

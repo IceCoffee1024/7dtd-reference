@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine.Profiling;
 
-// Token: 0x020007AA RID: 1962
+// Token: 0x020007AB RID: 1963
 public static class NetPackageManager
 {
-	// Token: 0x06003A68 RID: 14952 RVA: 0x0017C584 File Offset: 0x0017A784
+	// Token: 0x06003A87 RID: 14983 RVA: 0x0017CE30 File Offset: 0x0017B030
 	[PublicizedFrom(EAccessModifier.Private)]
 	static NetPackageManager()
 	{
@@ -17,7 +17,7 @@ public static class NetPackageManager
 		}, false);
 	}
 
-	// Token: 0x06003A69 RID: 14953 RVA: 0x0017C5D4 File Offset: 0x0017A7D4
+	// Token: 0x06003A88 RID: 14984 RVA: 0x0017CE80 File Offset: 0x0017B080
 	public static void ResetMappings()
 	{
 		NetPackageManager.packageIdToClass = null;
@@ -25,7 +25,7 @@ public static class NetPackageManager
 		NetPackageManager.packageClassToPackageId = null;
 	}
 
-	// Token: 0x06003A6A RID: 14954 RVA: 0x0017C5E8 File Offset: 0x0017A7E8
+	// Token: 0x06003A89 RID: 14985 RVA: 0x0017CE94 File Offset: 0x0017B094
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void AddPackageMapping(int _id, Type _type)
 	{
@@ -35,7 +35,7 @@ public static class NetPackageManager
 		NetPackageManager.packageIdToPackageInformation[_id] = packageInformation;
 	}
 
-	// Token: 0x06003A6B RID: 14955 RVA: 0x0017C641 File Offset: 0x0017A841
+	// Token: 0x06003A8A RID: 14986 RVA: 0x0017CEED File Offset: 0x0017B0ED
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void SetupBaseMapping()
 	{
@@ -45,7 +45,7 @@ public static class NetPackageManager
 		NetPackageManager.AddPackageMapping(0, NetPackageManager.packageIdsType);
 	}
 
-	// Token: 0x06003A6C RID: 14956 RVA: 0x0017C678 File Offset: 0x0017A878
+	// Token: 0x06003A8B RID: 14987 RVA: 0x0017CF24 File Offset: 0x0017B124
 	public static void StartServer()
 	{
 		NetPackageManager.ResetMappings();
@@ -61,14 +61,14 @@ public static class NetPackageManager
 		}
 	}
 
-	// Token: 0x06003A6D RID: 14957 RVA: 0x0017C6F4 File Offset: 0x0017A8F4
+	// Token: 0x06003A8C RID: 14988 RVA: 0x0017CFA0 File Offset: 0x0017B1A0
 	public static void StartClient()
 	{
 		NetPackageManager.ResetMappings();
 		NetPackageManager.SetupBaseMapping();
 	}
 
-	// Token: 0x06003A6E RID: 14958 RVA: 0x0017C700 File Offset: 0x0017A900
+	// Token: 0x06003A8D RID: 14989 RVA: 0x0017CFAC File Offset: 0x0017B1AC
 	public static void IdMappingsReceived(string[] _mappings)
 	{
 		for (int i = 0; i < _mappings.Length; i++)
@@ -88,7 +88,7 @@ public static class NetPackageManager
 		}
 	}
 
-	// Token: 0x06003A6F RID: 14959 RVA: 0x0017C782 File Offset: 0x0017A982
+	// Token: 0x06003A8E RID: 14990 RVA: 0x0017D02E File Offset: 0x0017B22E
 	public static NetPackage ParsePackage(PooledBinaryReader _reader, ClientInfo _sender)
 	{
 		NetPackage rawPackage = NetPackageManager.getPackageInfoByType((int)_reader.ReadUInt16()).GetRawPackage();
@@ -97,13 +97,13 @@ public static class NetPackageManager
 		return rawPackage;
 	}
 
-	// Token: 0x06003A70 RID: 14960 RVA: 0x0017C7A2 File Offset: 0x0017A9A2
+	// Token: 0x06003A8F RID: 14991 RVA: 0x0017D04E File Offset: 0x0017B24E
 	public static void FreePackage(NetPackage _package)
 	{
 		NetPackageManager.getPackageInfoByType(_package.PackageId).FreePackage(_package);
 	}
 
-	// Token: 0x06003A71 RID: 14961 RVA: 0x0017C7B5 File Offset: 0x0017A9B5
+	// Token: 0x06003A90 RID: 14992 RVA: 0x0017D061 File Offset: 0x0017B261
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static NetPackageManager.IPackageInformation getPackageInfoByType(int _packageTypeId)
 	{
@@ -114,26 +114,26 @@ public static class NetPackageManager
 		return NetPackageManager.packageIdToPackageInformation[_packageTypeId];
 	}
 
-	// Token: 0x06003A72 RID: 14962 RVA: 0x0017C7D8 File Offset: 0x0017A9D8
+	// Token: 0x06003A91 RID: 14993 RVA: 0x0017D084 File Offset: 0x0017B284
 	public static TPackage GetPackage<TPackage>() where TPackage : NetPackage
 	{
 		return NetPackageManager.NetPackageInformation<TPackage>.Instance.GetPackage();
 	}
 
-	// Token: 0x06003A73 RID: 14963 RVA: 0x0017C7E4 File Offset: 0x0017A9E4
+	// Token: 0x06003A92 RID: 14994 RVA: 0x0017D090 File Offset: 0x0017B290
 	public static int GetPackageId(Type _type)
 	{
 		return NetPackageManager.packageClassToPackageId[_type];
 	}
 
-	// Token: 0x06003A74 RID: 14964 RVA: 0x0017C7F1 File Offset: 0x0017A9F1
+	// Token: 0x06003A93 RID: 14995 RVA: 0x0017D09D File Offset: 0x0017B29D
 	public static string GetPackageName(int _id)
 	{
 		return NetPackageManager.packageIdToClass[_id].ToString();
 	}
 
-	// Token: 0x17000626 RID: 1574
-	// (get) Token: 0x06003A75 RID: 14965 RVA: 0x0017C7FF File Offset: 0x0017A9FF
+	// Token: 0x17000625 RID: 1573
+	// (get) Token: 0x06003A94 RID: 14996 RVA: 0x0017D0AB File Offset: 0x0017B2AB
 	public static int KnownPackageCount
 	{
 		get
@@ -142,8 +142,8 @@ public static class NetPackageManager
 		}
 	}
 
-	// Token: 0x17000627 RID: 1575
-	// (get) Token: 0x06003A76 RID: 14966 RVA: 0x0017C80B File Offset: 0x0017AA0B
+	// Token: 0x17000626 RID: 1574
+	// (get) Token: 0x06003A95 RID: 14997 RVA: 0x0017D0B7 File Offset: 0x0017B2B7
 	public static Type[] PackageMappings
 	{
 		get
@@ -152,7 +152,7 @@ public static class NetPackageManager
 		}
 	}
 
-	// Token: 0x06003A77 RID: 14967 RVA: 0x0017C814 File Offset: 0x0017AA14
+	// Token: 0x06003A96 RID: 14998 RVA: 0x0017D0C0 File Offset: 0x0017B2C0
 	public static void LogStats()
 	{
 		Log.Out("NetPackage pool stats:");
@@ -179,46 +179,46 @@ public static class NetPackageManager
 		Log.Out("  Total: {0} packages, {1} Bytes", new object[] { num, num2 });
 	}
 
-	// Token: 0x04002FC0 RID: 12224
+	// Token: 0x04002FD2 RID: 12242
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Type[] packageIdToClass;
 
-	// Token: 0x04002FC1 RID: 12225
+	// Token: 0x04002FD3 RID: 12243
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static NetPackageManager.IPackageInformation[] packageIdToPackageInformation;
 
-	// Token: 0x04002FC2 RID: 12226
+	// Token: 0x04002FD4 RID: 12244
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Dictionary<Type, int> packageClassToPackageId;
 
-	// Token: 0x04002FC3 RID: 12227
+	// Token: 0x04002FD5 RID: 12245
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Dictionary<string, Type> knownPackageTypes = new CaseInsensitiveStringDictionary<Type>();
 
-	// Token: 0x04002FC4 RID: 12228
+	// Token: 0x04002FD6 RID: 12246
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Type packageIdsType = typeof(NetPackagePackageIds);
 
-	// Token: 0x020007AB RID: 1963
+	// Token: 0x020007AC RID: 1964
 	[PublicizedFrom(EAccessModifier.Private)]
 	public interface IPackageInformation
 	{
-		// Token: 0x06003A78 RID: 14968
+		// Token: 0x06003A97 RID: 14999
 		NetPackage GetRawPackage();
 
-		// Token: 0x06003A79 RID: 14969
+		// Token: 0x06003A98 RID: 15000
 		void FreePackage(NetPackage _package);
 
-		// Token: 0x06003A7A RID: 14970
+		// Token: 0x06003A99 RID: 15001
 		void GetStats(out int _packages, out int _totalSize);
 	}
 
-	// Token: 0x020007AC RID: 1964
+	// Token: 0x020007AD RID: 1965
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class NetPackageInformation<TPackage> : NetPackageManager.IPackageInformation where TPackage : NetPackage
 	{
-		// Token: 0x17000628 RID: 1576
-		// (get) Token: 0x06003A7B RID: 14971 RVA: 0x0017C8AF File Offset: 0x0017AAAF
+		// Token: 0x17000627 RID: 1575
+		// (get) Token: 0x06003A9A RID: 15002 RVA: 0x0017D15B File Offset: 0x0017B35B
 		public static NetPackageManager.NetPackageInformation<TPackage> Instance
 		{
 			get
@@ -231,7 +231,7 @@ public static class NetPackageManager
 			}
 		}
 
-		// Token: 0x06003A7C RID: 14972 RVA: 0x0017C8C8 File Offset: 0x0017AAC8
+		// Token: 0x06003A9B RID: 15003 RVA: 0x0017D174 File Offset: 0x0017B374
 		[PublicizedFrom(EAccessModifier.Private)]
 		public NetPackageInformation()
 		{
@@ -257,7 +257,7 @@ public static class NetPackageManager
 			}
 		}
 
-		// Token: 0x06003A7D RID: 14973 RVA: 0x0017CA00 File Offset: 0x0017AC00
+		// Token: 0x06003A9C RID: 15004 RVA: 0x0017D2AC File Offset: 0x0017B4AC
 		public TPackage GetPackage()
 		{
 			if (this.pool != null)
@@ -277,13 +277,13 @@ public static class NetPackageManager
 			return (TPackage)((object)this.ctor.Invoke(null));
 		}
 
-		// Token: 0x06003A7E RID: 14974 RVA: 0x0017CA9C File Offset: 0x0017AC9C
+		// Token: 0x06003A9D RID: 15005 RVA: 0x0017D348 File Offset: 0x0017B548
 		public NetPackage GetRawPackage()
 		{
 			return this.GetPackage();
 		}
 
-		// Token: 0x06003A7F RID: 14975 RVA: 0x0017CAAC File Offset: 0x0017ACAC
+		// Token: 0x06003A9E RID: 15006 RVA: 0x0017D358 File Offset: 0x0017B558
 		public void FreePackage(NetPackage _package)
 		{
 			if (this.pool == null)
@@ -307,7 +307,7 @@ public static class NetPackageManager
 			}
 		}
 
-		// Token: 0x06003A80 RID: 14976 RVA: 0x0017CB38 File Offset: 0x0017AD38
+		// Token: 0x06003A9F RID: 15007 RVA: 0x0017D3E4 File Offset: 0x0017B5E4
 		public void GetStats(out int _packages, out int _totalSize)
 		{
 			_packages = 0;
@@ -323,7 +323,7 @@ public static class NetPackageManager
 			}
 		}
 
-		// Token: 0x06003A81 RID: 14977 RVA: 0x0017CB8C File Offset: 0x0017AD8C
+		// Token: 0x06003AA0 RID: 15008 RVA: 0x0017D438 File Offset: 0x0017B638
 		public void Cleanup()
 		{
 			if (this.pool == null)
@@ -340,59 +340,59 @@ public static class NetPackageManager
 			}
 		}
 
-		// Token: 0x04002FC5 RID: 12229
+		// Token: 0x04002FD7 RID: 12247
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static NetPackageManager.NetPackageInformation<TPackage> instance;
 
-		// Token: 0x04002FC6 RID: 12230
+		// Token: 0x04002FD8 RID: 12248
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly TPackage[] pool;
 
-		// Token: 0x04002FC7 RID: 12231
+		// Token: 0x04002FD9 RID: 12249
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int poolSize;
 
-		// Token: 0x04002FC8 RID: 12232
+		// Token: 0x04002FDA RID: 12250
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly int capacity;
 
-		// Token: 0x04002FC9 RID: 12233
+		// Token: 0x04002FDB RID: 12251
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly ConstructorInfo ctor;
 
-		// Token: 0x04002FCA RID: 12234
+		// Token: 0x04002FDC RID: 12252
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly CustomSampler getSampler = CustomSampler.Create("NPM.PI.GetPackage", false);
 
-		// Token: 0x04002FCB RID: 12235
+		// Token: 0x04002FDD RID: 12253
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly CustomSampler getSamplerPool = CustomSampler.Create("Pooled", false);
 
-		// Token: 0x04002FCC RID: 12236
+		// Token: 0x04002FDE RID: 12254
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly CustomSampler getSamplerNew = CustomSampler.Create("New", false);
 
-		// Token: 0x04002FCD RID: 12237
+		// Token: 0x04002FDF RID: 12255
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly CustomSampler getSamplerType = CustomSampler.Create(typeof(TPackage).Name, false);
 
-		// Token: 0x04002FCE RID: 12238
+		// Token: 0x04002FE0 RID: 12256
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly CustomSampler freeSampler = CustomSampler.Create("NPM.PI.FreePackage", false);
 
-		// Token: 0x04002FCF RID: 12239
+		// Token: 0x04002FE1 RID: 12257
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly CustomSampler freeSamplerPool = CustomSampler.Create("ToPool", false);
 
-		// Token: 0x04002FD0 RID: 12240
+		// Token: 0x04002FE2 RID: 12258
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly CustomSampler freeSamplerCleanup = CustomSampler.Create("Cleanup", false);
 	}
 
-	// Token: 0x020007AD RID: 1965
+	// Token: 0x020007AE RID: 1966
 	public class UnknownNetPackageException : Exception
 	{
-		// Token: 0x06003A82 RID: 14978 RVA: 0x0017CBFC File Offset: 0x0017ADFC
+		// Token: 0x06003AA1 RID: 15009 RVA: 0x0017D4A8 File Offset: 0x0017B6A8
 		public UnknownNetPackageException(int _packageId)
 			: base("Unknown NetPackage ID: " + _packageId.ToString())
 		{

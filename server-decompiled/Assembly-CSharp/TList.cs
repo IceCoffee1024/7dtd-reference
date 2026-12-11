@@ -4,12 +4,12 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Threading;
 
-// Token: 0x02001504 RID: 5380
+// Token: 0x02001509 RID: 5385
 public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 {
-	// Token: 0x170013E9 RID: 5097
-	// (get) Token: 0x0600A849 RID: 43081 RVA: 0x003EAF60 File Offset: 0x003E9160
-	// (set) Token: 0x0600A84A RID: 43082 RVA: 0x003EAF70 File Offset: 0x003E9170
+	// Token: 0x170013EF RID: 5103
+	// (get) Token: 0x0600A882 RID: 43138 RVA: 0x003ED6D4 File Offset: 0x003EB8D4
+	// (set) Token: 0x0600A883 RID: 43139 RVA: 0x003ED6E4 File Offset: 0x003EB8E4
 	public bool Disposed
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -24,25 +24,25 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		}
 	}
 
-	// Token: 0x0600A84B RID: 43083 RVA: 0x003EAF84 File Offset: 0x003E9184
+	// Token: 0x0600A884 RID: 43140 RVA: 0x003ED6F8 File Offset: 0x003EB8F8
 	public TList()
 	{
 		this.m_TList = new List<T>();
 	}
 
-	// Token: 0x0600A84C RID: 43084 RVA: 0x003EAFA2 File Offset: 0x003E91A2
+	// Token: 0x0600A885 RID: 43141 RVA: 0x003ED716 File Offset: 0x003EB916
 	public TList(int capacity)
 	{
 		this.m_TList = new List<T>(capacity);
 	}
 
-	// Token: 0x0600A84D RID: 43085 RVA: 0x003EAFC1 File Offset: 0x003E91C1
+	// Token: 0x0600A886 RID: 43142 RVA: 0x003ED735 File Offset: 0x003EB935
 	public TList(IEnumerable<T> collection)
 	{
 		this.m_TList = new List<T>(collection);
 	}
 
-	// Token: 0x0600A84E RID: 43086 RVA: 0x003EAFE0 File Offset: 0x003E91E0
+	// Token: 0x0600A887 RID: 43143 RVA: 0x003ED754 File Offset: 0x003EB954
 	public IEnumerator GetEnumerator()
 	{
 		this.LockList.EnterReadLock();
@@ -64,7 +64,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		yield break;
 	}
 
-	// Token: 0x0600A84F RID: 43087 RVA: 0x003EAFEF File Offset: 0x003E91EF
+	// Token: 0x0600A888 RID: 43144 RVA: 0x003ED763 File Offset: 0x003EB963
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator<T> System.Collections.Generic.IEnumerable<T>.GetEnumerator()
 	{
@@ -87,14 +87,14 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		yield break;
 	}
 
-	// Token: 0x0600A850 RID: 43088 RVA: 0x003EAFFE File Offset: 0x003E91FE
+	// Token: 0x0600A889 RID: 43145 RVA: 0x003ED772 File Offset: 0x003EB972
 	public void Dispose()
 	{
 		this.Dispose(true);
 		GC.SuppressFinalize(this);
 	}
 
-	// Token: 0x0600A851 RID: 43089 RVA: 0x003EB00D File Offset: 0x003E920D
+	// Token: 0x0600A88A RID: 43146 RVA: 0x003ED781 File Offset: 0x003EB981
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Dispose(bool disposing)
 	{
@@ -105,14 +105,14 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		this.Disposed = true;
 	}
 
-	// Token: 0x0600A852 RID: 43090 RVA: 0x003EB024 File Offset: 0x003E9224
+	// Token: 0x0600A88B RID: 43147 RVA: 0x003ED798 File Offset: 0x003EB998
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public ~TList()
 	{
 		this.Dispose(false);
 	}
 
-	// Token: 0x0600A853 RID: 43091 RVA: 0x003EB054 File Offset: 0x003E9254
+	// Token: 0x0600A88C RID: 43148 RVA: 0x003ED7C8 File Offset: 0x003EB9C8
 	public void Add(T item)
 	{
 		this.LockList.EnterWriteLock();
@@ -126,7 +126,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		}
 	}
 
-	// Token: 0x0600A854 RID: 43092 RVA: 0x003EB098 File Offset: 0x003E9298
+	// Token: 0x0600A88D RID: 43149 RVA: 0x003ED80C File Offset: 0x003EBA0C
 	public void AddRange(IEnumerable<T> collection)
 	{
 		this.LockList.EnterWriteLock();
@@ -140,7 +140,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		}
 	}
 
-	// Token: 0x0600A855 RID: 43093 RVA: 0x003EB0DC File Offset: 0x003E92DC
+	// Token: 0x0600A88E RID: 43150 RVA: 0x003ED850 File Offset: 0x003EBA50
 	public bool AddIfNotExist(T item)
 	{
 		this.LockList.EnterWriteLock();
@@ -164,7 +164,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		return flag;
 	}
 
-	// Token: 0x0600A856 RID: 43094 RVA: 0x003EB134 File Offset: 0x003E9334
+	// Token: 0x0600A88F RID: 43151 RVA: 0x003ED8A8 File Offset: 0x003EBAA8
 	public ReadOnlyCollection<T> AsReadOnly()
 	{
 		this.LockList.EnterReadLock();
@@ -180,7 +180,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		return readOnlyCollection;
 	}
 
-	// Token: 0x0600A857 RID: 43095 RVA: 0x003EB178 File Offset: 0x003E9378
+	// Token: 0x0600A890 RID: 43152 RVA: 0x003ED8EC File Offset: 0x003EBAEC
 	public int BinarySearch(T item)
 	{
 		this.LockList.EnterReadLock();
@@ -196,7 +196,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		return num;
 	}
 
-	// Token: 0x0600A858 RID: 43096 RVA: 0x003EB1BC File Offset: 0x003E93BC
+	// Token: 0x0600A891 RID: 43153 RVA: 0x003ED930 File Offset: 0x003EBB30
 	public int BinarySearch(T item, IComparer<T> comparer)
 	{
 		this.LockList.EnterReadLock();
@@ -212,7 +212,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		return num;
 	}
 
-	// Token: 0x0600A859 RID: 43097 RVA: 0x003EB204 File Offset: 0x003E9404
+	// Token: 0x0600A892 RID: 43154 RVA: 0x003ED978 File Offset: 0x003EBB78
 	public int BinarySearch(int index, int count, T item, IComparer<T> comparer)
 	{
 		this.LockList.EnterReadLock();
@@ -228,9 +228,9 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		return num;
 	}
 
-	// Token: 0x170013EA RID: 5098
-	// (get) Token: 0x0600A85A RID: 43098 RVA: 0x003EB24C File Offset: 0x003E944C
-	// (set) Token: 0x0600A85B RID: 43099 RVA: 0x003EB290 File Offset: 0x003E9490
+	// Token: 0x170013F0 RID: 5104
+	// (get) Token: 0x0600A893 RID: 43155 RVA: 0x003ED9C0 File Offset: 0x003EBBC0
+	// (set) Token: 0x0600A894 RID: 43156 RVA: 0x003EDA04 File Offset: 0x003EBC04
 	public int Capacity
 	{
 		get
@@ -261,7 +261,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		}
 	}
 
-	// Token: 0x0600A85C RID: 43100 RVA: 0x003EB2D4 File Offset: 0x003E94D4
+	// Token: 0x0600A895 RID: 43157 RVA: 0x003EDA48 File Offset: 0x003EBC48
 	public void Clear()
 	{
 		this.LockList.EnterReadLock();
@@ -275,7 +275,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		}
 	}
 
-	// Token: 0x0600A85D RID: 43101 RVA: 0x003EB318 File Offset: 0x003E9518
+	// Token: 0x0600A896 RID: 43158 RVA: 0x003EDA8C File Offset: 0x003EBC8C
 	public bool Contains(T item)
 	{
 		this.LockList.EnterReadLock();
@@ -291,7 +291,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		return flag;
 	}
 
-	// Token: 0x0600A85E RID: 43102 RVA: 0x003EB35C File Offset: 0x003E955C
+	// Token: 0x0600A897 RID: 43159 RVA: 0x003EDAD0 File Offset: 0x003EBCD0
 	public List<TOutput> ConvertAll<TOutput>(Converter<T, TOutput> converter)
 	{
 		this.LockList.EnterReadLock();
@@ -307,7 +307,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		return list;
 	}
 
-	// Token: 0x0600A85F RID: 43103 RVA: 0x003EB3A0 File Offset: 0x003E95A0
+	// Token: 0x0600A898 RID: 43160 RVA: 0x003EDB14 File Offset: 0x003EBD14
 	public void CopyTo(T[] array, int arrayIndex)
 	{
 		this.LockList.EnterReadLock();
@@ -321,8 +321,8 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		}
 	}
 
-	// Token: 0x170013EB RID: 5099
-	// (get) Token: 0x0600A860 RID: 43104 RVA: 0x003EB3E4 File Offset: 0x003E95E4
+	// Token: 0x170013F1 RID: 5105
+	// (get) Token: 0x0600A899 RID: 43161 RVA: 0x003EDB58 File Offset: 0x003EBD58
 	public int Count
 	{
 		get
@@ -341,7 +341,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		}
 	}
 
-	// Token: 0x0600A861 RID: 43105 RVA: 0x003EB428 File Offset: 0x003E9628
+	// Token: 0x0600A89A RID: 43162 RVA: 0x003EDB9C File Offset: 0x003EBD9C
 	public bool Exists(Predicate<T> match)
 	{
 		this.LockList.EnterReadLock();
@@ -357,7 +357,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		return flag;
 	}
 
-	// Token: 0x0600A862 RID: 43106 RVA: 0x003EB46C File Offset: 0x003E966C
+	// Token: 0x0600A89B RID: 43163 RVA: 0x003EDBE0 File Offset: 0x003EBDE0
 	public T Find(Predicate<T> match)
 	{
 		this.LockList.EnterReadLock();
@@ -373,7 +373,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		return t;
 	}
 
-	// Token: 0x0600A863 RID: 43107 RVA: 0x003EB4B0 File Offset: 0x003E96B0
+	// Token: 0x0600A89C RID: 43164 RVA: 0x003EDC24 File Offset: 0x003EBE24
 	public List<T> FindAll(Predicate<T> match)
 	{
 		this.LockList.EnterReadLock();
@@ -389,7 +389,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		return list;
 	}
 
-	// Token: 0x0600A864 RID: 43108 RVA: 0x003EB4F4 File Offset: 0x003E96F4
+	// Token: 0x0600A89D RID: 43165 RVA: 0x003EDC68 File Offset: 0x003EBE68
 	public int FindIndex(Predicate<T> match)
 	{
 		this.LockList.EnterReadLock();
@@ -405,7 +405,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		return num;
 	}
 
-	// Token: 0x0600A865 RID: 43109 RVA: 0x003EB538 File Offset: 0x003E9738
+	// Token: 0x0600A89E RID: 43166 RVA: 0x003EDCAC File Offset: 0x003EBEAC
 	public int FindIndex(int startIndex, Predicate<T> match)
 	{
 		this.LockList.EnterReadLock();
@@ -421,7 +421,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		return num;
 	}
 
-	// Token: 0x0600A866 RID: 43110 RVA: 0x003EB580 File Offset: 0x003E9780
+	// Token: 0x0600A89F RID: 43167 RVA: 0x003EDCF4 File Offset: 0x003EBEF4
 	public int FindIndex(int startIndex, int count, Predicate<T> match)
 	{
 		this.LockList.EnterReadLock();
@@ -437,7 +437,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		return num;
 	}
 
-	// Token: 0x0600A867 RID: 43111 RVA: 0x003EB5C8 File Offset: 0x003E97C8
+	// Token: 0x0600A8A0 RID: 43168 RVA: 0x003EDD3C File Offset: 0x003EBF3C
 	public T FindLast(Predicate<T> match)
 	{
 		this.LockList.EnterReadLock();
@@ -453,7 +453,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		return t;
 	}
 
-	// Token: 0x0600A868 RID: 43112 RVA: 0x003EB60C File Offset: 0x003E980C
+	// Token: 0x0600A8A1 RID: 43169 RVA: 0x003EDD80 File Offset: 0x003EBF80
 	public int FindLastIndex(Predicate<T> match)
 	{
 		this.LockList.EnterReadLock();
@@ -469,7 +469,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		return num;
 	}
 
-	// Token: 0x0600A869 RID: 43113 RVA: 0x003EB650 File Offset: 0x003E9850
+	// Token: 0x0600A8A2 RID: 43170 RVA: 0x003EDDC4 File Offset: 0x003EBFC4
 	public int FindLastIndex(int startIndex, Predicate<T> match)
 	{
 		this.LockList.EnterReadLock();
@@ -485,7 +485,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		return num;
 	}
 
-	// Token: 0x0600A86A RID: 43114 RVA: 0x003EB698 File Offset: 0x003E9898
+	// Token: 0x0600A8A3 RID: 43171 RVA: 0x003EDE0C File Offset: 0x003EC00C
 	public int FindLastIndex(int startIndex, int count, Predicate<T> match)
 	{
 		this.LockList.EnterReadLock();
@@ -501,7 +501,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		return num;
 	}
 
-	// Token: 0x0600A86B RID: 43115 RVA: 0x003EB6E0 File Offset: 0x003E98E0
+	// Token: 0x0600A8A4 RID: 43172 RVA: 0x003EDE54 File Offset: 0x003EC054
 	public void ForEach(Action<T> action)
 	{
 		this.LockList.EnterWriteLock();
@@ -515,7 +515,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		}
 	}
 
-	// Token: 0x0600A86C RID: 43116 RVA: 0x003EB724 File Offset: 0x003E9924
+	// Token: 0x0600A8A5 RID: 43173 RVA: 0x003EDE98 File Offset: 0x003EC098
 	public List<T> GetRange(int index, int count)
 	{
 		this.LockList.EnterReadLock();
@@ -531,7 +531,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		return range;
 	}
 
-	// Token: 0x0600A86D RID: 43117 RVA: 0x003EB76C File Offset: 0x003E996C
+	// Token: 0x0600A8A6 RID: 43174 RVA: 0x003EDEE0 File Offset: 0x003EC0E0
 	public int IndexOf(T item)
 	{
 		this.LockList.EnterReadLock();
@@ -547,7 +547,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		return num;
 	}
 
-	// Token: 0x0600A86E RID: 43118 RVA: 0x003EB7B0 File Offset: 0x003E99B0
+	// Token: 0x0600A8A7 RID: 43175 RVA: 0x003EDF24 File Offset: 0x003EC124
 	public int IndexOf(T item, int index)
 	{
 		this.LockList.EnterReadLock();
@@ -563,7 +563,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		return num;
 	}
 
-	// Token: 0x0600A86F RID: 43119 RVA: 0x003EB7F8 File Offset: 0x003E99F8
+	// Token: 0x0600A8A8 RID: 43176 RVA: 0x003EDF6C File Offset: 0x003EC16C
 	public int IndexOf(T item, int index, int count)
 	{
 		this.LockList.EnterReadLock();
@@ -579,7 +579,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		return num;
 	}
 
-	// Token: 0x0600A870 RID: 43120 RVA: 0x003EB840 File Offset: 0x003E9A40
+	// Token: 0x0600A8A9 RID: 43177 RVA: 0x003EDFB4 File Offset: 0x003EC1B4
 	public void Insert(int index, T item)
 	{
 		this.LockList.ExitWriteLock();
@@ -593,7 +593,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		}
 	}
 
-	// Token: 0x0600A871 RID: 43121 RVA: 0x003EB884 File Offset: 0x003E9A84
+	// Token: 0x0600A8AA RID: 43178 RVA: 0x003EDFF8 File Offset: 0x003EC1F8
 	public void InsertRange(int index, IEnumerable<T> range)
 	{
 		this.LockList.EnterWriteLock();
@@ -607,8 +607,8 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		}
 	}
 
-	// Token: 0x170013EC RID: 5100
-	// (get) Token: 0x0600A872 RID: 43122 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x170013F2 RID: 5106
+	// (get) Token: 0x0600A8AB RID: 43179 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public bool IsReadOnly
 	{
 		get
@@ -617,7 +617,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		}
 	}
 
-	// Token: 0x0600A873 RID: 43123 RVA: 0x003EB8C8 File Offset: 0x003E9AC8
+	// Token: 0x0600A8AC RID: 43180 RVA: 0x003EE03C File Offset: 0x003EC23C
 	public int LastIndexOf(T item)
 	{
 		this.LockList.EnterReadLock();
@@ -633,7 +633,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		return num;
 	}
 
-	// Token: 0x0600A874 RID: 43124 RVA: 0x003EB90C File Offset: 0x003E9B0C
+	// Token: 0x0600A8AD RID: 43181 RVA: 0x003EE080 File Offset: 0x003EC280
 	public int LastIndexOf(T item, int index)
 	{
 		this.LockList.EnterReadLock();
@@ -649,7 +649,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		return num;
 	}
 
-	// Token: 0x0600A875 RID: 43125 RVA: 0x003EB954 File Offset: 0x003E9B54
+	// Token: 0x0600A8AE RID: 43182 RVA: 0x003EE0C8 File Offset: 0x003EC2C8
 	public int LastIndexOf(T item, int index, int count)
 	{
 		this.LockList.EnterReadLock();
@@ -665,7 +665,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		return num;
 	}
 
-	// Token: 0x0600A876 RID: 43126 RVA: 0x003EB99C File Offset: 0x003E9B9C
+	// Token: 0x0600A8AF RID: 43183 RVA: 0x003EE110 File Offset: 0x003EC310
 	public bool Remove(T item)
 	{
 		this.LockList.EnterWriteLock();
@@ -681,7 +681,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		return flag;
 	}
 
-	// Token: 0x0600A877 RID: 43127 RVA: 0x003EB9E0 File Offset: 0x003E9BE0
+	// Token: 0x0600A8B0 RID: 43184 RVA: 0x003EE154 File Offset: 0x003EC354
 	public int RemoveAll(Predicate<T> match)
 	{
 		this.LockList.EnterWriteLock();
@@ -697,7 +697,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		return num;
 	}
 
-	// Token: 0x0600A878 RID: 43128 RVA: 0x003EBA24 File Offset: 0x003E9C24
+	// Token: 0x0600A8B1 RID: 43185 RVA: 0x003EE198 File Offset: 0x003EC398
 	public void RemoveAt(int index)
 	{
 		this.LockList.EnterWriteLock();
@@ -711,7 +711,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		}
 	}
 
-	// Token: 0x0600A879 RID: 43129 RVA: 0x003EBA68 File Offset: 0x003E9C68
+	// Token: 0x0600A8B2 RID: 43186 RVA: 0x003EE1DC File Offset: 0x003EC3DC
 	public void RemoveRange(int index, int count)
 	{
 		this.LockList.EnterWriteLock();
@@ -725,7 +725,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		}
 	}
 
-	// Token: 0x0600A87A RID: 43130 RVA: 0x003EBAAC File Offset: 0x003E9CAC
+	// Token: 0x0600A8B3 RID: 43187 RVA: 0x003EE220 File Offset: 0x003EC420
 	public void Reverse()
 	{
 		this.LockList.EnterWriteLock();
@@ -739,7 +739,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		}
 	}
 
-	// Token: 0x0600A87B RID: 43131 RVA: 0x003EBAF0 File Offset: 0x003E9CF0
+	// Token: 0x0600A8B4 RID: 43188 RVA: 0x003EE264 File Offset: 0x003EC464
 	public void Reverse(int index, int count)
 	{
 		this.LockList.EnterWriteLock();
@@ -753,7 +753,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		}
 	}
 
-	// Token: 0x0600A87C RID: 43132 RVA: 0x003EBB34 File Offset: 0x003E9D34
+	// Token: 0x0600A8B5 RID: 43189 RVA: 0x003EE2A8 File Offset: 0x003EC4A8
 	public void Sort()
 	{
 		this.LockList.EnterWriteLock();
@@ -767,7 +767,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		}
 	}
 
-	// Token: 0x0600A87D RID: 43133 RVA: 0x003EBB78 File Offset: 0x003E9D78
+	// Token: 0x0600A8B6 RID: 43190 RVA: 0x003EE2EC File Offset: 0x003EC4EC
 	public void Sort(Comparison<T> comparison)
 	{
 		this.LockList.EnterWriteLock();
@@ -781,7 +781,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		}
 	}
 
-	// Token: 0x0600A87E RID: 43134 RVA: 0x003EBBBC File Offset: 0x003E9DBC
+	// Token: 0x0600A8B7 RID: 43191 RVA: 0x003EE330 File Offset: 0x003EC530
 	public void Sort(IComparer<T> comparer)
 	{
 		this.LockList.EnterWriteLock();
@@ -795,7 +795,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		}
 	}
 
-	// Token: 0x0600A87F RID: 43135 RVA: 0x003EBC00 File Offset: 0x003E9E00
+	// Token: 0x0600A8B8 RID: 43192 RVA: 0x003EE374 File Offset: 0x003EC574
 	public void Sort(int index, int count, IComparer<T> comparer)
 	{
 		this.LockList.EnterWriteLock();
@@ -809,7 +809,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		}
 	}
 
-	// Token: 0x0600A880 RID: 43136 RVA: 0x003EBC44 File Offset: 0x003E9E44
+	// Token: 0x0600A8B9 RID: 43193 RVA: 0x003EE3B8 File Offset: 0x003EC5B8
 	public T[] ToArray()
 	{
 		this.LockList.EnterReadLock();
@@ -825,7 +825,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		return array;
 	}
 
-	// Token: 0x0600A881 RID: 43137 RVA: 0x003EBC88 File Offset: 0x003E9E88
+	// Token: 0x0600A8BA RID: 43194 RVA: 0x003EE3FC File Offset: 0x003EC5FC
 	public void TrimExcess()
 	{
 		this.LockList.EnterWriteLock();
@@ -839,7 +839,7 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		}
 	}
 
-	// Token: 0x0600A882 RID: 43138 RVA: 0x003EBCCC File Offset: 0x003E9ECC
+	// Token: 0x0600A8BB RID: 43195 RVA: 0x003EE440 File Offset: 0x003EC640
 	public bool TrueForAll(Predicate<T> match)
 	{
 		this.LockList.EnterWriteLock();
@@ -855,15 +855,15 @@ public class TList<T> : ICollection<T>, IEnumerable<T>, IEnumerable
 		return flag;
 	}
 
-	// Token: 0x04007CEB RID: 31979
+	// Token: 0x04007D0F RID: 32015
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<T> m_TList;
 
-	// Token: 0x04007CEC RID: 31980
+	// Token: 0x04007D10 RID: 32016
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly ReaderWriterLockSlim LockList = new ReaderWriterLockSlim();
 
-	// Token: 0x04007CED RID: 31981
+	// Token: 0x04007D11 RID: 32017
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int m_Disposed;
 }

@@ -5,24 +5,24 @@ using UnityEngine.Scripting;
 
 namespace RaycastPathing
 {
-	// Token: 0x02001927 RID: 6439
+	// Token: 0x02001939 RID: 6457
 	[Preserve]
 	public class RaycastNodeHierarcy
 	{
-		// Token: 0x0600C651 RID: 50769 RVA: 0x0048C60C File Offset: 0x0048A80C
+		// Token: 0x0600C6C1 RID: 50881 RVA: 0x0048F8F0 File Offset: 0x0048DAF0
 		public void SetWayPoint(RaycastNode node)
 		{
 			this.flowToWaypoint = true;
 			this.waypoint = node;
 		}
 
-		// Token: 0x0600C652 RID: 50770 RVA: 0x0048C61C File Offset: 0x0048A81C
+		// Token: 0x0600C6C2 RID: 50882 RVA: 0x0048F900 File Offset: 0x0048DB00
 		public void SetParent(RaycastNode node)
 		{
 			this.parent = node;
 		}
 
-		// Token: 0x0600C653 RID: 50771 RVA: 0x0048C625 File Offset: 0x0048A825
+		// Token: 0x0600C6C3 RID: 50883 RVA: 0x0048F909 File Offset: 0x0048DB09
 		public void AddNeighbor(RaycastNode node)
 		{
 			if (!this.neighbors.Contains(node))
@@ -31,7 +31,7 @@ namespace RaycastPathing
 			}
 		}
 
-		// Token: 0x0600C654 RID: 50772 RVA: 0x0048C644 File Offset: 0x0048A844
+		// Token: 0x0600C6C4 RID: 50884 RVA: 0x0048F928 File Offset: 0x0048DB28
 		public RaycastNode GetNeighbor(Vector3 pos)
 		{
 			for (int i = 0; i < this.neighbors.Count; i++)
@@ -44,7 +44,7 @@ namespace RaycastPathing
 			return null;
 		}
 
-		// Token: 0x0600C655 RID: 50773 RVA: 0x0048C690 File Offset: 0x0048A890
+		// Token: 0x0600C6C5 RID: 50885 RVA: 0x0048F974 File Offset: 0x0048DB74
 		public void AddChild(RaycastNode node)
 		{
 			if (!this.children.Contains(node))
@@ -65,25 +65,25 @@ namespace RaycastPathing
 			}
 		}
 
-		// Token: 0x040095DF RID: 38367
+		// Token: 0x0400964A RID: 38474
 		public RaycastNode parent;
 
-		// Token: 0x040095E0 RID: 38368
+		// Token: 0x0400964B RID: 38475
 		public List<RaycastNode> neighbors = new List<RaycastNode>();
 
-		// Token: 0x040095E1 RID: 38369
+		// Token: 0x0400964C RID: 38476
 		public List<RaycastNode> children = new List<RaycastNode>();
 
-		// Token: 0x040095E2 RID: 38370
+		// Token: 0x0400964D RID: 38477
 		public List<RaycastNode> childAirBlocks = new List<RaycastNode>();
 
-		// Token: 0x040095E3 RID: 38371
+		// Token: 0x0400964E RID: 38478
 		public List<RaycastNode> childSolidBlocks = new List<RaycastNode>();
 
-		// Token: 0x040095E4 RID: 38372
+		// Token: 0x0400964F RID: 38479
 		public bool flowToWaypoint;
 
-		// Token: 0x040095E5 RID: 38373
+		// Token: 0x04009650 RID: 38480
 		public RaycastNode waypoint;
 	}
 }

@@ -5,10 +5,10 @@ using UnityEngine;
 
 namespace DynamicMusic
 {
-	// Token: 0x02001AB3 RID: 6835
+	// Token: 0x02001AC5 RID: 6853
 	public class MusicTimeTracker : AbstractMusicTimeTracker, IMultiNotifiableFilter, INotifiable, INotifiableFilter<MusicActionType, SectionType>, INotifiable<MusicActionType>, IFilter<SectionType>, IGamePrefsChangedListener
 	{
-		// Token: 0x0600CEC0 RID: 52928 RVA: 0x004B1584 File Offset: 0x004AF784
+		// Token: 0x0600CF30 RID: 53040 RVA: 0x004B48BC File Offset: 0x004B2ABC
 		public MusicTimeTracker()
 		{
 			this.dailyAllottedPlayTime = GamePrefs.GetFloat(EnumGamePrefs.OptionsDynamicMusicDailyTime) * (float)GamePrefs.GetInt(EnumGamePrefs.DayNightLength) * 60f;
@@ -21,7 +21,7 @@ namespace DynamicMusic
 			this.FrequencyLimiter = new FrequencyLimiter();
 		}
 
-		// Token: 0x0600CEC1 RID: 52929 RVA: 0x004B1648 File Offset: 0x004AF848
+		// Token: 0x0600CF31 RID: 53041 RVA: 0x004B4980 File Offset: 0x004B2B80
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnPlay()
 		{
@@ -30,14 +30,14 @@ namespace DynamicMusic
 			this.pauseStartTime = (this.pauseDuration = 0f);
 		}
 
-		// Token: 0x0600CEC2 RID: 52930 RVA: 0x004B167C File Offset: 0x004AF87C
+		// Token: 0x0600CF32 RID: 53042 RVA: 0x004B49B4 File Offset: 0x004B2BB4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnPause()
 		{
 			this.pauseStartTime = (float)AudioSettings.dspTime;
 		}
 
-		// Token: 0x0600CEC3 RID: 52931 RVA: 0x004B168A File Offset: 0x004AF88A
+		// Token: 0x0600CF33 RID: 53043 RVA: 0x004B49C2 File Offset: 0x004B2BC2
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnUnPause()
 		{
@@ -45,7 +45,7 @@ namespace DynamicMusic
 			this.pauseStartTime = 0f;
 		}
 
-		// Token: 0x0600CEC4 RID: 52932 RVA: 0x004B16B4 File Offset: 0x004AF8B4
+		// Token: 0x0600CF34 RID: 53044 RVA: 0x004B49EC File Offset: 0x004B2BEC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnStop()
 		{
@@ -54,7 +54,7 @@ namespace DynamicMusic
 			this.IsMusicPlaying = false;
 		}
 
-		// Token: 0x0600CEC5 RID: 52933 RVA: 0x004B16FD File Offset: 0x004AF8FD
+		// Token: 0x0600CF35 RID: 53045 RVA: 0x004B4A35 File Offset: 0x004B2C35
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnFadeIn()
 		{
@@ -64,7 +64,7 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x0600CEC6 RID: 52934 RVA: 0x004B1713 File Offset: 0x004AF913
+		// Token: 0x0600CF36 RID: 53046 RVA: 0x004B4A4B File Offset: 0x004B2C4B
 		public void OnGamePrefChanged(EnumGamePrefs _enum)
 		{
 			if (_enum == EnumGamePrefs.OptionsDynamicMusicDailyTime || _enum == EnumGamePrefs.DayNightLength)
@@ -73,12 +73,12 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x0600CEC7 RID: 52935 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600CF37 RID: 53047 RVA: 0x000027FC File Offset: 0x000009FC
 		public void Cleanup()
 		{
 		}
 
-		// Token: 0x0600CEC8 RID: 52936 RVA: 0x004B173C File Offset: 0x004AF93C
+		// Token: 0x0600CF38 RID: 53048 RVA: 0x004B4A74 File Offset: 0x004B2C74
 		public override List<SectionType> Filter(List<SectionType> _sectionTypes)
 		{
 			if (!this.IsMusicPlaying)
@@ -98,14 +98,14 @@ namespace DynamicMusic
 			return _sectionTypes;
 		}
 
-		// Token: 0x0600CEC9 RID: 52937 RVA: 0x004B178F File Offset: 0x004AF98F
+		// Token: 0x0600CF39 RID: 53049 RVA: 0x004B4AC7 File Offset: 0x004B2CC7
 		public void Notify()
 		{
 			this.dailyPlayTimeUsed = 0f;
 			this.FrequencyLimiter.Notify();
 		}
 
-		// Token: 0x0600CECA RID: 52938 RVA: 0x004B17A8 File Offset: 0x004AF9A8
+		// Token: 0x0600CF3A RID: 53050 RVA: 0x004B4AE0 File Offset: 0x004B2CE0
 		public void Notify(MusicActionType _state)
 		{
 			Action action;
@@ -116,17 +116,17 @@ namespace DynamicMusic
 			this.FrequencyLimiter.Notify(_state);
 		}
 
-		// Token: 0x0600CECB RID: 52939 RVA: 0x004B17D8 File Offset: 0x004AF9D8
+		// Token: 0x0600CF3B RID: 53051 RVA: 0x004B4B10 File Offset: 0x004B2D10
 		public override string ToString()
 		{
 			return string.Format("Daily Play Time Allotted: {0}\nPlay Time Used: {1}\nIs Music Playing: {2}\nMusic Start Time: {3}\nPause Start Time: {4}\nPause Duration: {5}\n", new object[] { this.dailyAllottedPlayTime, this.dailyPlayTimeUsed, this.IsMusicPlaying, this.musicStartTime, this.pauseStartTime, this.pauseDuration });
 		}
 
-		// Token: 0x04009CED RID: 40173
+		// Token: 0x04009D58 RID: 40280
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IMultiNotifiableFilter FrequencyLimiter;
 
-		// Token: 0x04009CEE RID: 40174
+		// Token: 0x04009D59 RID: 40281
 		[PublicizedFrom(EAccessModifier.Private)]
 		public EnumDictionary<MusicActionType, Action> MusicActions;
 	}

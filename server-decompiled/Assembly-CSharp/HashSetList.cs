@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x0200144B RID: 5195
+// Token: 0x02001450 RID: 5200
 public class HashSetList<T>
 {
-	// Token: 0x0600A2AC RID: 41644 RVA: 0x003D101F File Offset: 0x003CF21F
+	// Token: 0x0600A2E5 RID: 41701 RVA: 0x003D36A3 File Offset: 0x003D18A3
 	public void Add(T _value)
 	{
 		if (this.hashSet.Add(_value))
@@ -13,7 +13,7 @@ public class HashSetList<T>
 		}
 	}
 
-	// Token: 0x0600A2AD RID: 41645 RVA: 0x003D103B File Offset: 0x003CF23B
+	// Token: 0x0600A2E6 RID: 41702 RVA: 0x003D36BF File Offset: 0x003D18BF
 	public void Remove(T _value)
 	{
 		if (this.hashSet.Remove(_value))
@@ -22,16 +22,16 @@ public class HashSetList<T>
 		}
 	}
 
-	// Token: 0x0600A2AE RID: 41646 RVA: 0x003D1058 File Offset: 0x003CF258
+	// Token: 0x0600A2E7 RID: 41703 RVA: 0x003D36DC File Offset: 0x003D18DC
 	public void Clear()
 	{
 		this.list.Clear();
 		this.hashSet.Clear();
 	}
 
-	// Token: 0x04007A61 RID: 31329
+	// Token: 0x04007A85 RID: 31365
 	public HashSet<T> hashSet = new HashSet<T>();
 
-	// Token: 0x04007A62 RID: 31330
+	// Token: 0x04007A86 RID: 31366
 	public List<T> list = new List<T>();
 }

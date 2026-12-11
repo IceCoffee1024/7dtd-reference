@@ -4,13 +4,13 @@ using System.Diagnostics;
 using System.Globalization;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FF1 RID: 4081
+// Token: 0x02000FF3 RID: 4083
 [Preserve]
 public class XUiC_PrefabPropertiesEditor : XUiController
 {
-	// Token: 0x17000F18 RID: 3864
-	// (get) Token: 0x06008047 RID: 32839 RVA: 0x0030C3FA File Offset: 0x0030A5FA
-	// (set) Token: 0x06008048 RID: 32840 RVA: 0x0030C404 File Offset: 0x0030A604
+	// Token: 0x17000F1B RID: 3867
+	// (get) Token: 0x0600806D RID: 32877 RVA: 0x0030DC66 File Offset: 0x0030BE66
+	// (set) Token: 0x0600806E RID: 32878 RVA: 0x0030DC70 File Offset: 0x0030BE70
 	public Prefab Prefab
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -32,7 +32,7 @@ public class XUiC_PrefabPropertiesEditor : XUiController
 		}
 	}
 
-	// Token: 0x06008049 RID: 32841 RVA: 0x0030C44C File Offset: 0x0030A64C
+	// Token: 0x0600806F RID: 32879 RVA: 0x0030DCB8 File Offset: 0x0030BEB8
 	public override void Init()
 	{
 		base.Init();
@@ -65,7 +65,7 @@ public class XUiC_PrefabPropertiesEditor : XUiController
 		((XUiC_SimpleButton)base.GetChildById("btnOpenInEditor")).OnPressed += this.BtnOpenInEditor_OnOnPressed;
 	}
 
-	// Token: 0x0600804A RID: 32842 RVA: 0x0030C5A8 File Offset: 0x0030A7A8
+	// Token: 0x06008070 RID: 32880 RVA: 0x0030DE14 File Offset: 0x0030C014
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void featureChangedCallback(XUiC_PrefabFeatureEditorList _list, string _featureName, bool _selected)
 	{
@@ -75,7 +75,7 @@ public class XUiC_PrefabPropertiesEditor : XUiController
 		}
 	}
 
-	// Token: 0x0600804B RID: 32843 RVA: 0x0030C5BD File Offset: 0x0030A7BD
+	// Token: 0x06008071 RID: 32881 RVA: 0x0030DE29 File Offset: 0x0030C029
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnOpenInEditor_OnOnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -83,14 +83,14 @@ public class XUiC_PrefabPropertiesEditor : XUiController
 		this.xui.playerUI.windowManager.Close(this.windowGroup, false);
 	}
 
-	// Token: 0x0600804C RID: 32844 RVA: 0x00089949 File Offset: 0x00087B49
+	// Token: 0x06008072 RID: 32882 RVA: 0x00089A5D File Offset: 0x00087C5D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnCancel_OnPressed(XUiController _sender, int _mouseButton)
 	{
 		this.xui.playerUI.windowManager.Close(this.windowGroup, false);
 	}
 
-	// Token: 0x0600804D RID: 32845 RVA: 0x0030C5FC File Offset: 0x0030A7FC
+	// Token: 0x06008073 RID: 32883 RVA: 0x0030DE68 File Offset: 0x0030C068
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnSave_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -102,7 +102,7 @@ public class XUiC_PrefabPropertiesEditor : XUiController
 		this.xui.playerUI.windowManager.Close(this.windowGroup, false);
 	}
 
-	// Token: 0x0600804E RID: 32846 RVA: 0x0030C65C File Offset: 0x0030A85C
+	// Token: 0x06008074 RID: 32884 RVA: 0x0030DEC8 File Offset: 0x0030C0C8
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -121,7 +121,7 @@ public class XUiC_PrefabPropertiesEditor : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x0600804F RID: 32847 RVA: 0x0030C6EC File Offset: 0x0030A8EC
+	// Token: 0x06008075 RID: 32885 RVA: 0x0030DF58 File Offset: 0x0030C158
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CbxDifficultyTier_OnValueChanged(XUiController _sender, long _oldvalue, long _newvalue)
 	{
@@ -137,7 +137,7 @@ public class XUiC_PrefabPropertiesEditor : XUiController
 		}
 	}
 
-	// Token: 0x06008050 RID: 32848 RVA: 0x0030C72C File Offset: 0x0030A92C
+	// Token: 0x06008076 RID: 32886 RVA: 0x0030DF98 File Offset: 0x0030C198
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TxtThemeRepeatDistance_OnChangeHandler(XUiController _sender, string _text, bool _changeFromCode)
 	{
@@ -167,7 +167,7 @@ public class XUiC_PrefabPropertiesEditor : XUiController
 		}
 	}
 
-	// Token: 0x06008051 RID: 32849 RVA: 0x0030C7D8 File Offset: 0x0030A9D8
+	// Token: 0x06008077 RID: 32887 RVA: 0x0030E044 File Offset: 0x0030C244
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TxtDuplicateRepeatDistance_OnChangeHandler(XUiController _sender, string _text, bool _changeFromCode)
 	{
@@ -197,7 +197,7 @@ public class XUiC_PrefabPropertiesEditor : XUiController
 		}
 	}
 
-	// Token: 0x06008052 RID: 32850 RVA: 0x0030C883 File Offset: 0x0030AA83
+	// Token: 0x06008078 RID: 32888 RVA: 0x0030E0EF File Offset: 0x0030C2EF
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -205,7 +205,7 @@ public class XUiC_PrefabPropertiesEditor : XUiController
 		this.prefab = null;
 	}
 
-	// Token: 0x06008053 RID: 32851 RVA: 0x0008ABF1 File Offset: 0x00088DF1
+	// Token: 0x06008079 RID: 32889 RVA: 0x0008AD05 File Offset: 0x00088F05
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -216,7 +216,7 @@ public class XUiC_PrefabPropertiesEditor : XUiController
 		}
 	}
 
-	// Token: 0x06008054 RID: 32852 RVA: 0x0030C8B0 File Offset: 0x0030AAB0
+	// Token: 0x0600807A RID: 32890 RVA: 0x0030E11C File Offset: 0x0030C31C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -233,7 +233,7 @@ public class XUiC_PrefabPropertiesEditor : XUiController
 		return true;
 	}
 
-	// Token: 0x06008055 RID: 32853 RVA: 0x0030C92C File Offset: 0x0030AB2C
+	// Token: 0x0600807B RID: 32891 RVA: 0x0030E198 File Offset: 0x0030C398
 	public static void Show(XUi _xui, XUiC_PrefabPropertiesEditor.EPropertiesFrom _from, PathAbstractions.AbstractedLocation _prefabLocation)
 	{
 		XUiC_PrefabPropertiesEditor childByType = ((XUiWindowGroup)_xui.playerUI.windowManager.GetWindow(XUiC_PrefabPropertiesEditor.ID)).Controller.GetChildByType<XUiC_PrefabPropertiesEditor>();
@@ -250,39 +250,39 @@ public class XUiC_PrefabPropertiesEditor : XUiController
 		_xui.playerUI.windowManager.Open(XUiC_PrefabPropertiesEditor.ID, true);
 	}
 
-	// Token: 0x04005F26 RID: 24358
+	// Token: 0x04005F3B RID: 24379
 	public static string ID = "";
 
-	// Token: 0x04005F27 RID: 24359
+	// Token: 0x04005F3C RID: 24380
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<XUiC_PrefabFeatureEditorList> featureLists = new List<XUiC_PrefabFeatureEditorList>();
 
-	// Token: 0x04005F28 RID: 24360
+	// Token: 0x04005F3D RID: 24381
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxInt cbxDifficultyTier;
 
-	// Token: 0x04005F29 RID: 24361
+	// Token: 0x04005F3E RID: 24382
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput txtThemeRepeatDistance;
 
-	// Token: 0x04005F2A RID: 24362
+	// Token: 0x04005F3F RID: 24383
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput txtDuplicateRepeatDistance;
 
-	// Token: 0x04005F2B RID: 24363
+	// Token: 0x04005F40 RID: 24384
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_PrefabPropertiesEditor.EPropertiesFrom propertiesFrom;
 
-	// Token: 0x04005F2C RID: 24364
+	// Token: 0x04005F41 RID: 24385
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Prefab prefab;
 
-	// Token: 0x02000FF2 RID: 4082
+	// Token: 0x02000FF4 RID: 4084
 	public enum EPropertiesFrom
 	{
-		// Token: 0x04005F2E RID: 24366
+		// Token: 0x04005F43 RID: 24387
 		LoadedPrefab,
-		// Token: 0x04005F2F RID: 24367
+		// Token: 0x04005F44 RID: 24388
 		FileBrowserSelection
 	}
 }

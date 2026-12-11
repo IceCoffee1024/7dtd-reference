@@ -2,12 +2,12 @@
 using Unity.Profiling;
 using UnityEngine.Scripting;
 
-// Token: 0x020004C2 RID: 1218
+// Token: 0x020004C1 RID: 1217
 [Preserve]
 public class EntityLootContainer : EntityContainerAbs
 {
-	// Token: 0x17000441 RID: 1089
-	// (get) Token: 0x06002677 RID: 9847 RVA: 0x000EBF9A File Offset: 0x000EA19A
+	// Token: 0x17000440 RID: 1088
+	// (get) Token: 0x06002681 RID: 9857 RVA: 0x000EC04A File Offset: 0x000EA24A
 	public override string LocalizedEntityName
 	{
 		get
@@ -20,7 +20,7 @@ public class EntityLootContainer : EntityContainerAbs
 		}
 	}
 
-	// Token: 0x06002678 RID: 9848 RVA: 0x000EBFBD File Offset: 0x000EA1BD
+	// Token: 0x06002682 RID: 9858 RVA: 0x000EC06D File Offset: 0x000EA26D
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Awake()
 	{
@@ -28,7 +28,7 @@ public class EntityLootContainer : EntityContainerAbs
 		base.Awake();
 	}
 
-	// Token: 0x06002679 RID: 9849 RVA: 0x000EBFD5 File Offset: 0x000EA1D5
+	// Token: 0x06002683 RID: 9859 RVA: 0x000EC085 File Offset: 0x000EA285
 	public override void Write(PooledBinaryWriter _bw, StreamModeWrite _eStreamMode)
 	{
 		base.Write(_bw, _eStreamMode);
@@ -37,7 +37,7 @@ public class EntityLootContainer : EntityContainerAbs
 		this.bag.Write(_bw, _eStreamMode);
 	}
 
-	// Token: 0x0600267A RID: 9850 RVA: 0x000EC004 File Offset: 0x000EA204
+	// Token: 0x06002684 RID: 9860 RVA: 0x000EC0B4 File Offset: 0x000EA2B4
 	public override void Read(byte _version, PooledBinaryReader _br, StreamModeRead _eStreamMode)
 	{
 		base.Read(_version, _br, _eStreamMode);
@@ -88,7 +88,7 @@ public class EntityLootContainer : EntityContainerAbs
 		}
 	}
 
-	// Token: 0x0600267B RID: 9851 RVA: 0x000EC127 File Offset: 0x000EA327
+	// Token: 0x06002685 RID: 9861 RVA: 0x000EC1D7 File Offset: 0x000EA3D7
 	public override string GetLootList()
 	{
 		if (!(this.OverrideLootList != ""))
@@ -98,7 +98,7 @@ public class EntityLootContainer : EntityContainerAbs
 		return this.OverrideLootList;
 	}
 
-	// Token: 0x0600267C RID: 9852 RVA: 0x000EC148 File Offset: 0x000EA348
+	// Token: 0x06002686 RID: 9862 RVA: 0x000EC1F8 File Offset: 0x000EA3F8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void HandleNavObject()
 	{
@@ -108,7 +108,7 @@ public class EntityLootContainer : EntityContainerAbs
 		}
 	}
 
-	// Token: 0x0600267D RID: 9853 RVA: 0x000EC1A4 File Offset: 0x000EA3A4
+	// Token: 0x06002687 RID: 9863 RVA: 0x000EC254 File Offset: 0x000EA454
 	public void SetContent(ItemStack[] _inventory, int _slotCountOverride = 0)
 	{
 		int num = 0;
@@ -141,7 +141,7 @@ public class EntityLootContainer : EntityContainerAbs
 		this.bag.ItemGrid.Touch();
 	}
 
-	// Token: 0x0600267E RID: 9854 RVA: 0x000EC242 File Offset: 0x000EA442
+	// Token: 0x06002688 RID: 9864 RVA: 0x000EC2F2 File Offset: 0x000EA4F2
 	public override int DamageEntity(DamageSource _damageSource, int _strength, bool _criticalHit, float impulseScale = 1f)
 	{
 		if (_strength >= 99999)
@@ -151,7 +151,7 @@ public class EntityLootContainer : EntityContainerAbs
 		return base.DamageEntity(_damageSource, _strength, _criticalHit, impulseScale);
 	}
 
-	// Token: 0x0600267F RID: 9855 RVA: 0x000EC264 File Offset: 0x000EA464
+	// Token: 0x06002689 RID: 9865 RVA: 0x000EC314 File Offset: 0x000EA514
 	public override string ToString()
 	{
 		return string.Concat(new string[]
@@ -164,9 +164,9 @@ public class EntityLootContainer : EntityContainerAbs
 		});
 	}
 
-	// Token: 0x04001CA1 RID: 7329
+	// Token: 0x04001CA4 RID: 7332
 	public string OverrideLootList = "";
 
-	// Token: 0x04001CA2 RID: 7330
+	// Token: 0x04001CA5 RID: 7333
 	public string OverrideName = "";
 }

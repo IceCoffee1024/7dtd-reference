@@ -5,13 +5,13 @@ using GUI_2;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F31 RID: 3889
+// Token: 0x02000F33 RID: 3891
 [Preserve]
 public class XUiC_Creative2Window : XUiController
 {
-	// Token: 0x17000E53 RID: 3667
-	// (get) Token: 0x06007954 RID: 31060 RVA: 0x002DF93A File Offset: 0x002DDB3A
-	// (set) Token: 0x06007955 RID: 31061 RVA: 0x002DF942 File Offset: 0x002DDB42
+	// Token: 0x17000E55 RID: 3669
+	// (get) Token: 0x06007979 RID: 31097 RVA: 0x002E102E File Offset: 0x002DF22E
+	// (set) Token: 0x0600797A RID: 31098 RVA: 0x002E1036 File Offset: 0x002DF236
 	public int Page
 	{
 		get
@@ -34,7 +34,7 @@ public class XUiC_Creative2Window : XUiController
 		}
 	}
 
-	// Token: 0x06007956 RID: 31062 RVA: 0x002DF97C File Offset: 0x002DDB7C
+	// Token: 0x0600797B RID: 31099 RVA: 0x002E1070 File Offset: 0x002DF270
 	public override void Init()
 	{
 		base.Init();
@@ -138,7 +138,7 @@ public class XUiC_Creative2Window : XUiController
 		this.currentCreativeMode = (GameManager.Instance.IsEditMode() ? EnumCreativeMode.Dev : EnumCreativeMode.Player);
 	}
 
-	// Token: 0x06007957 RID: 31063 RVA: 0x002DFC74 File Offset: 0x002DDE74
+	// Token: 0x0600797C RID: 31100 RVA: 0x002E1368 File Offset: 0x002DF568
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Hideshapes_Changed(XUiController _sender, int _mouseButton)
 	{
@@ -147,7 +147,7 @@ public class XUiC_Creative2Window : XUiController
 		this.RefreshList = true;
 	}
 
-	// Token: 0x06007958 RID: 31064 RVA: 0x002DFC9D File Offset: 0x002DDE9D
+	// Token: 0x0600797D RID: 31101 RVA: 0x002E1391 File Offset: 0x002DF591
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleFavoritesChanged(XUiController _sender, int _mouseButton)
 	{
@@ -156,7 +156,7 @@ public class XUiC_Creative2Window : XUiController
 		this.RefreshList = true;
 	}
 
-	// Token: 0x06007959 RID: 31065 RVA: 0x002DFCC8 File Offset: 0x002DDEC8
+	// Token: 0x0600797E RID: 31102 RVA: 0x002E13BC File Offset: 0x002DF5BC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CategoryList_CategoryChanged(XUiC_CategoryEntry _categoryEntry)
 	{
@@ -182,7 +182,7 @@ public class XUiC_Creative2Window : XUiController
 		}
 	}
 
-	// Token: 0x0600795A RID: 31066 RVA: 0x002DFD3D File Offset: 0x002DDF3D
+	// Token: 0x0600797F RID: 31103 RVA: 0x002E1431 File Offset: 0x002DF631
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SubCategory_CategoryChanged(XUiC_CategoryEntry _categoryEntry)
 	{
@@ -197,14 +197,14 @@ public class XUiC_Creative2Window : XUiController
 		this.currentFilterExcludeFuncs[1] = this.buildFilter(this.currentSubCategory);
 	}
 
-	// Token: 0x0600795B RID: 31067 RVA: 0x002DFD7A File Offset: 0x002DDF7A
+	// Token: 0x06007980 RID: 31104 RVA: 0x002E146E File Offset: 0x002DF66E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TxtInput_OnChange(XUiController _sender, string _text, bool _changeFromCode)
 	{
 		this.RefreshList = true;
 	}
 
-	// Token: 0x0600795C RID: 31068 RVA: 0x002DFD83 File Offset: 0x002DDF83
+	// Token: 0x06007981 RID: 31105 RVA: 0x002E1477 File Offset: 0x002DF677
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DevBlockButton_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -213,7 +213,7 @@ public class XUiC_Creative2Window : XUiController
 		this.RefreshList = true;
 	}
 
-	// Token: 0x0600795D RID: 31069 RVA: 0x002DFDAC File Offset: 0x002DDFAC
+	// Token: 0x06007982 RID: 31106 RVA: 0x002E14A0 File Offset: 0x002DF6A0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SimpleClickButton_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -226,7 +226,7 @@ public class XUiC_Creative2Window : XUiController
 		}
 	}
 
-	// Token: 0x0600795E RID: 31070 RVA: 0x002DFE02 File Offset: 0x002DE002
+	// Token: 0x06007983 RID: 31107 RVA: 0x002E14F6 File Offset: 0x002DF6F6
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleOnScroll(XUiController _sender, float _delta)
 	{
@@ -252,7 +252,7 @@ public class XUiC_Creative2Window : XUiController
 		}
 	}
 
-	// Token: 0x0600795F RID: 31071 RVA: 0x002DFE30 File Offset: 0x002DE030
+	// Token: 0x06007984 RID: 31108 RVA: 0x002E1524 File Offset: 0x002DF724
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateHeader()
 	{
@@ -273,7 +273,7 @@ public class XUiC_Creative2Window : XUiController
 		this.filterCrumbs = this.headerNameBuilder.ToString();
 	}
 
-	// Token: 0x06007960 RID: 31072 RVA: 0x002DFED0 File Offset: 0x002DE0D0
+	// Token: 0x06007985 RID: 31109 RVA: 0x002E15C4 File Offset: 0x002DF7C4
 	public void Refresh()
 	{
 		this.updateHeader();
@@ -299,14 +299,14 @@ public class XUiC_Creative2Window : XUiController
 		xuiC_Paging.SetLastPageByElementsAndPageLength(this.itemStacks.Count, this.length);
 	}
 
-	// Token: 0x06007961 RID: 31073 RVA: 0x002DFFD6 File Offset: 0x002DE1D6
+	// Token: 0x06007986 RID: 31110 RVA: 0x002E16CA File Offset: 0x002DF8CA
 	public void RefreshView()
 	{
 		this.IsDirty = true;
 		this.creativeGrid.IsDirty = true;
 	}
 
-	// Token: 0x06007962 RID: 31074 RVA: 0x002DFFEC File Offset: 0x002DE1EC
+	// Token: 0x06007987 RID: 31111 RVA: 0x002E16E0 File Offset: 0x002DF8E0
 	public override void OnOpen()
 	{
 		this.isOpening = true;
@@ -323,7 +323,7 @@ public class XUiC_Creative2Window : XUiController
 		this.xui.CalloutWindow.EnableCallouts(XUiC_GamepadCalloutWindow.CalloutType.MenuCategory, 0f);
 	}
 
-	// Token: 0x06007963 RID: 31075 RVA: 0x002E0093 File Offset: 0x002DE293
+	// Token: 0x06007988 RID: 31112 RVA: 0x002E1787 File Offset: 0x002DF987
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -331,7 +331,7 @@ public class XUiC_Creative2Window : XUiController
 		this.xui.CalloutWindow.DisableCallouts(XUiC_GamepadCalloutWindow.CalloutType.MenuCategory);
 	}
 
-	// Token: 0x06007964 RID: 31076 RVA: 0x002E00C1 File Offset: 0x002DE2C1
+	// Token: 0x06007989 RID: 31113 RVA: 0x002E17B5 File Offset: 0x002DF9B5
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -347,7 +347,7 @@ public class XUiC_Creative2Window : XUiController
 		}
 	}
 
-	// Token: 0x06007965 RID: 31077 RVA: 0x002E00F4 File Offset: 0x002DE2F4
+	// Token: 0x0600798A RID: 31114 RVA: 0x002E17E8 File Offset: 0x002DF9E8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -380,7 +380,7 @@ public class XUiC_Creative2Window : XUiController
 		return true;
 	}
 
-	// Token: 0x06007966 RID: 31078 RVA: 0x002E01C8 File Offset: 0x002DE3C8
+	// Token: 0x0600798B RID: 31115 RVA: 0x002E18BC File Offset: 0x002DFABC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemClass.FilterItem buildFilter(XUiC_CategoryEntry _categoryEntry)
 	{
@@ -492,7 +492,7 @@ public class XUiC_Creative2Window : XUiController
 		}
 	}
 
-	// Token: 0x06007967 RID: 31079 RVA: 0x002E03EC File Offset: 0x002DE5EC
+	// Token: 0x0600798C RID: 31116 RVA: 0x002E1AE0 File Offset: 0x002DFCE0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setupMainCategories(XUiC_CategoryList _categoryList)
 	{
@@ -524,7 +524,7 @@ public class XUiC_Creative2Window : XUiController
 		_categoryList.CategoryChanged += this.CategoryList_CategoryChanged;
 	}
 
-	// Token: 0x06007968 RID: 31080 RVA: 0x002E04F0 File Offset: 0x002DE6F0
+	// Token: 0x0600798D RID: 31117 RVA: 0x002E1BE4 File Offset: 0x002DFDE4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Block categoryIsBlockShapes(XUiC_CategoryEntry _categoryEntry)
 	{
@@ -540,14 +540,14 @@ public class XUiC_Creative2Window : XUiController
 		return Block.GetBlockByName(text + ":" + ShapesFromXml.VariantHelperName, false);
 	}
 
-	// Token: 0x06007969 RID: 31081 RVA: 0x002E053A File Offset: 0x002DE73A
+	// Token: 0x0600798E RID: 31118 RVA: 0x002E1C2E File Offset: 0x002DFE2E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool categoryIsOtherShapes(XUiC_CategoryEntry _categoryEntry)
 	{
 		return "autoshapes".EqualsCaseInsensitive(this.categoryFilterType(_categoryEntry)) && "$other".EqualsCaseInsensitive(this.categoryFilterText(_categoryEntry));
 	}
 
-	// Token: 0x0600796A RID: 31082 RVA: 0x002E0564 File Offset: 0x002DE764
+	// Token: 0x0600798F RID: 31119 RVA: 0x002E1C58 File Offset: 0x002DFE58
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string categoryFilterType(XUiC_CategoryEntry _categoryEntry)
 	{
@@ -560,7 +560,7 @@ public class XUiC_Creative2Window : XUiController
 		return obj.ToString();
 	}
 
-	// Token: 0x0600796B RID: 31083 RVA: 0x002E0590 File Offset: 0x002DE790
+	// Token: 0x06007990 RID: 31120 RVA: 0x002E1C84 File Offset: 0x002DFE84
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string categoryFilterText(XUiC_CategoryEntry _categoryEntry)
 	{
@@ -573,7 +573,7 @@ public class XUiC_Creative2Window : XUiController
 		return obj.ToString();
 	}
 
-	// Token: 0x0600796C RID: 31084 RVA: 0x002E05BC File Offset: 0x002DE7BC
+	// Token: 0x06007991 RID: 31121 RVA: 0x002E1CB0 File Offset: 0x002DFEB0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setupSubcategoriesForShapes(Block _shapesHelper)
 	{
@@ -604,127 +604,127 @@ public class XUiC_Creative2Window : XUiController
 		this.subCategoryListShapes.SetCategory(text);
 	}
 
-	// Token: 0x040059F5 RID: 23029
+	// Token: 0x04005A0A RID: 23050
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string FilterTypeAutoshapes = "autoshapes";
 
-	// Token: 0x040059F6 RID: 23030
+	// Token: 0x04005A0B RID: 23051
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string FilterTextAutoshapesOther = "$other";
 
-	// Token: 0x040059F7 RID: 23031
+	// Token: 0x04005A0C RID: 23052
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string FilterTypeItemgroups = "itemgroups";
 
-	// Token: 0x040059F8 RID: 23032
+	// Token: 0x04005A0D RID: 23053
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string FilterTypeBlocktags = "blockfiltertags";
 
-	// Token: 0x040059F9 RID: 23033
+	// Token: 0x04005A0E RID: 23054
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string FilterTypeShapecategory = "shapecategory";
 
-	// Token: 0x040059FA RID: 23034
+	// Token: 0x04005A0F RID: 23055
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Button simpleClickButton;
 
-	// Token: 0x040059FB RID: 23035
+	// Token: 0x04005A10 RID: 23056
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Button devBlockButton;
 
-	// Token: 0x040059FC RID: 23036
+	// Token: 0x04005A11 RID: 23057
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Button favorites;
 
-	// Token: 0x040059FD RID: 23037
+	// Token: 0x04005A12 RID: 23058
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Button hideshapes;
 
-	// Token: 0x040059FE RID: 23038
+	// Token: 0x04005A13 RID: 23059
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_Creative2StackGrid creativeGrid;
 
-	// Token: 0x040059FF RID: 23039
+	// Token: 0x04005A14 RID: 23060
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput txtInput;
 
-	// Token: 0x04005A00 RID: 23040
+	// Token: 0x04005A15 RID: 23061
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiC_CategoryList subCategoryListShapes;
 
-	// Token: 0x04005A01 RID: 23041
+	// Token: 0x04005A16 RID: 23062
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_Paging pager;
 
-	// Token: 0x04005A02 RID: 23042
+	// Token: 0x04005A17 RID: 23063
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiC_CategoryEntry currentMainCategory;
 
-	// Token: 0x04005A03 RID: 23043
+	// Token: 0x04005A18 RID: 23064
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiC_CategoryEntry currentSubCategory;
 
-	// Token: 0x04005A04 RID: 23044
+	// Token: 0x04005A19 RID: 23065
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isOpening;
 
-	// Token: 0x04005A05 RID: 23045
+	// Token: 0x04005A1A RID: 23066
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int page;
 
-	// Token: 0x04005A06 RID: 23046
+	// Token: 0x04005A1B RID: 23067
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int length;
 
-	// Token: 0x04005A07 RID: 23047
+	// Token: 0x04005A1C RID: 23068
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool simpleClick;
 
-	// Token: 0x04005A08 RID: 23048
+	// Token: 0x04005A1D RID: 23069
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool allowDevBlocks;
 
-	// Token: 0x04005A09 RID: 23049
+	// Token: 0x04005A1E RID: 23070
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool showDevBlocks;
 
-	// Token: 0x04005A0A RID: 23050
+	// Token: 0x04005A1F RID: 23071
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool showFavorites;
 
-	// Token: 0x04005A0B RID: 23051
+	// Token: 0x04005A20 RID: 23072
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hideShapes;
 
-	// Token: 0x04005A0C RID: 23052
+	// Token: 0x04005A21 RID: 23073
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool RefreshList;
 
-	// Token: 0x04005A0D RID: 23053
+	// Token: 0x04005A22 RID: 23074
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly StringBuilder headerNameBuilder = new StringBuilder();
 
-	// Token: 0x04005A0E RID: 23054
+	// Token: 0x04005A23 RID: 23075
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string filterCrumbs;
 
-	// Token: 0x04005A0F RID: 23055
+	// Token: 0x04005A24 RID: 23076
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly ItemClass.FilterItem[] currentFilterExcludeFuncs = new ItemClass.FilterItem[3];
 
-	// Token: 0x04005A10 RID: 23056
+	// Token: 0x04005A25 RID: 23077
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<ItemClass> filteredItems = new List<ItemClass>();
 
-	// Token: 0x04005A11 RID: 23057
+	// Token: 0x04005A26 RID: 23078
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<ItemStack> itemStacks = new List<ItemStack>();
 
-	// Token: 0x04005A12 RID: 23058
+	// Token: 0x04005A27 RID: 23079
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EnumCreativeMode currentCreativeMode = EnumCreativeMode.Player;
 
-	// Token: 0x04005A13 RID: 23059
+	// Token: 0x04005A28 RID: 23080
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<Block> otherShapeBlocks = new List<Block>();
 }

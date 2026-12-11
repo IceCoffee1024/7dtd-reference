@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
-// Token: 0x02000C65 RID: 3173
+// Token: 0x02000C66 RID: 3174
 public class TerrainFromRaw : TerrainGeneratorWithBiomeResource
 {
-	// Token: 0x06005FF2 RID: 24562 RVA: 0x002614AC File Offset: 0x0025F6AC
+	// Token: 0x06006013 RID: 24595 RVA: 0x00262830 File Offset: 0x00260A30
 	public void Init(HeightMap _heightMap, IBiomeProvider _biomeProvider, int _seed)
 	{
 		base.Init(null, _biomeProvider, _seed);
@@ -17,7 +17,7 @@ public class TerrainFromRaw : TerrainGeneratorWithBiomeResource
 		this.terrainHeightHalf = this.terrainHeight / 2;
 	}
 
-	// Token: 0x06005FF3 RID: 24563 RVA: 0x00261525 File Offset: 0x0025F725
+	// Token: 0x06006014 RID: 24596 RVA: 0x002628A9 File Offset: 0x00260AA9
 	[PublicizedFrom(EAccessModifier.Private)]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public bool checkCoordinates(ref int _x, ref int _z)
@@ -31,7 +31,7 @@ public class TerrainFromRaw : TerrainGeneratorWithBiomeResource
 		return (ulong)_z < (ulong)((long)this.terrainHeight);
 	}
 
-	// Token: 0x06005FF4 RID: 24564 RVA: 0x0026155C File Offset: 0x0025F75C
+	// Token: 0x06006015 RID: 24597 RVA: 0x002628E0 File Offset: 0x00260AE0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void fillDensityInBlock(Chunk _chunk, int _x, int _y, int _z, BlockValue _bv)
 	{
@@ -78,7 +78,7 @@ public class TerrainFromRaw : TerrainGeneratorWithBiomeResource
 		_chunk.SetDensity(_x, _y, _z, b);
 	}
 
-	// Token: 0x06005FF5 RID: 24565 RVA: 0x00261615 File Offset: 0x0025F815
+	// Token: 0x06006016 RID: 24598 RVA: 0x00262999 File Offset: 0x00260B99
 	public override sbyte GetDensityAt(int _xWorld, int _yWorld, int _zWorld, BiomeDefinition _bd, float _biomeIntensity)
 	{
 		if (!this.checkCoordinates(ref _xWorld, ref _zWorld))
@@ -92,7 +92,7 @@ public class TerrainFromRaw : TerrainGeneratorWithBiomeResource
 		return MarchingCubes.DensityTerrain;
 	}
 
-	// Token: 0x06005FF6 RID: 24566 RVA: 0x00261645 File Offset: 0x0025F845
+	// Token: 0x06006017 RID: 24599 RVA: 0x002629C9 File Offset: 0x00260BC9
 	public override byte GetTerrainHeightByteAt(int _x, int _z)
 	{
 		if (!this.checkCoordinates(ref _x, ref _z))
@@ -102,7 +102,7 @@ public class TerrainFromRaw : TerrainGeneratorWithBiomeResource
 		return (byte)(this.heightMap.GetAt(_x, _z) + 0.5f);
 	}
 
-	// Token: 0x06005FF7 RID: 24567 RVA: 0x00261669 File Offset: 0x0025F869
+	// Token: 0x06006018 RID: 24600 RVA: 0x002629ED File Offset: 0x00260BED
 	public override float GetTerrainHeightAt(int _x, int _z)
 	{
 		if (!this.checkCoordinates(ref _x, ref _z))
@@ -112,7 +112,7 @@ public class TerrainFromRaw : TerrainGeneratorWithBiomeResource
 		return this.heightMap.GetAt(_x, _z);
 	}
 
-	// Token: 0x06005FF8 RID: 24568 RVA: 0x0026168C File Offset: 0x0025F88C
+	// Token: 0x06006019 RID: 24601 RVA: 0x00262A10 File Offset: 0x00260C10
 	public List<float[,]> ConvertToUnityHeightmap(int _sliceAtWidth)
 	{
 		int width = this.heightMap.GetWidth();
@@ -141,23 +141,23 @@ public class TerrainFromRaw : TerrainGeneratorWithBiomeResource
 		return list;
 	}
 
-	// Token: 0x04004B5D RID: 19293
+	// Token: 0x04004B70 RID: 19312
 	[PublicizedFrom(EAccessModifier.Private)]
 	public HeightMap heightMap;
 
-	// Token: 0x04004B5E RID: 19294
+	// Token: 0x04004B71 RID: 19313
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int terrainWidth;
 
-	// Token: 0x04004B5F RID: 19295
+	// Token: 0x04004B72 RID: 19314
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int terrainHeight;
 
-	// Token: 0x04004B60 RID: 19296
+	// Token: 0x04004B73 RID: 19315
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int terrainWidthHalf;
 
-	// Token: 0x04004B61 RID: 19297
+	// Token: 0x04004B74 RID: 19316
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int terrainHeightHalf;
 }

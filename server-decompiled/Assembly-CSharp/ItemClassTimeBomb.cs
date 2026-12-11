@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000608 RID: 1544
+// Token: 0x02000607 RID: 1543
 [Preserve]
 public class ItemClassTimeBomb : ItemClass
 {
-	// Token: 0x06003265 RID: 12901 RVA: 0x0014694C File Offset: 0x00144B4C
+	// Token: 0x0600327A RID: 12922 RVA: 0x00146EAC File Offset: 0x001450AC
 	public override void Init()
 	{
 		base.Init();
@@ -25,7 +25,7 @@ public class ItemClassTimeBomb : ItemClass
 		this.explodeAfterTicks = (int)(num * 20f);
 	}
 
-	// Token: 0x06003266 RID: 12902 RVA: 0x00146A1D File Offset: 0x00144C1D
+	// Token: 0x0600327B RID: 12923 RVA: 0x00146F7D File Offset: 0x0014517D
 	public override void StartHolding(ItemInventoryData _data, Transform _modelTransform)
 	{
 		base.StartHolding(_data, _modelTransform);
@@ -33,7 +33,7 @@ public class ItemClassTimeBomb : ItemClass
 		this.activateHolding(_data.itemValue, 0, _modelTransform);
 	}
 
-	// Token: 0x06003267 RID: 12903 RVA: 0x00146A3C File Offset: 0x00144C3C
+	// Token: 0x0600327C RID: 12924 RVA: 0x00146F9C File Offset: 0x0014519C
 	public override void OnHoldingItemActivated(ItemInventoryData _data)
 	{
 		ItemValue itemValue = _data.itemValue;
@@ -64,7 +64,7 @@ public class ItemClassTimeBomb : ItemClass
 		}
 	}
 
-	// Token: 0x06003268 RID: 12904 RVA: 0x00146B14 File Offset: 0x00144D14
+	// Token: 0x0600327D RID: 12925 RVA: 0x00147074 File Offset: 0x00145274
 	public override void OnHoldingUpdate(ItemInventoryData _data)
 	{
 		base.OnHoldingUpdate(_data);
@@ -92,7 +92,7 @@ public class ItemClassTimeBomb : ItemClass
 		}
 	}
 
-	// Token: 0x06003269 RID: 12905 RVA: 0x00146C1C File Offset: 0x00144E1C
+	// Token: 0x0600327E RID: 12926 RVA: 0x0014717C File Offset: 0x0014537C
 	public override void OnHoldingReset(ItemInventoryData _data)
 	{
 		_data.itemValue.Meta = 0;
@@ -107,7 +107,7 @@ public class ItemClassTimeBomb : ItemClass
 		}
 	}
 
-	// Token: 0x0600326A RID: 12906 RVA: 0x00146C9C File Offset: 0x00144E9C
+	// Token: 0x0600327F RID: 12927 RVA: 0x001471FC File Offset: 0x001453FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void activateHolding(ItemValue iv, int ticks, Transform _t)
 	{
@@ -126,7 +126,7 @@ public class ItemClassTimeBomb : ItemClass
 		}
 	}
 
-	// Token: 0x0600326B RID: 12907 RVA: 0x00146CE0 File Offset: 0x00144EE0
+	// Token: 0x06003280 RID: 12928 RVA: 0x00147240 File Offset: 0x00145440
 	public override void OnMeshCreated(ItemWorldData _data)
 	{
 		EntityItem entityItem = _data.entityItem;
@@ -134,19 +134,19 @@ public class ItemClassTimeBomb : ItemClass
 		this.setActivationTransformsActive(entityItem.GetModelTransform(), itemValue.Meta != 0);
 	}
 
-	// Token: 0x0600326C RID: 12908 RVA: 0x00146D15 File Offset: 0x00144F15
+	// Token: 0x06003281 RID: 12929 RVA: 0x00147275 File Offset: 0x00145475
 	public override bool CanDrop(ItemValue _iv = null)
 	{
 		return this.bCanDrop && (_iv == null || _iv.Meta == 0);
 	}
 
-	// Token: 0x0600326D RID: 12909 RVA: 0x00146D2F File Offset: 0x00144F2F
+	// Token: 0x06003282 RID: 12930 RVA: 0x0014728F File Offset: 0x0014548F
 	public override void Deactivate(ItemValue _iv)
 	{
 		_iv.Meta = 0;
 	}
 
-	// Token: 0x0600326E RID: 12910 RVA: 0x00146D38 File Offset: 0x00144F38
+	// Token: 0x06003283 RID: 12931 RVA: 0x00147298 File Offset: 0x00145498
 	public override void OnDroppedUpdate(ItemWorldData _data)
 	{
 		EntityItem entityItem = _data.entityItem;
@@ -208,19 +208,19 @@ public class ItemClassTimeBomb : ItemClass
 		}
 	}
 
-	// Token: 0x0600326F RID: 12911 RVA: 0x00146F50 File Offset: 0x00145150
+	// Token: 0x06003284 RID: 12932 RVA: 0x001474B0 File Offset: 0x001456B0
 	public override void OnDamagedByExplosion(ItemWorldData _data)
 	{
 		_data.gameManager.ExplosionServer(_data.entityItem.GetPosition(), World.worldToBlockPos(_data.entityItem.GetPosition()), Quaternion.identity, this.explosion, _data.belongsEntityId, _data.entityItem.rand.RandomRange(0.1f, 0.3f), false, _data.entityItem.itemStack.itemValue.Clone());
 	}
 
-	// Token: 0x06003270 RID: 12912 RVA: 0x00146FC4 File Offset: 0x001451C4
+	// Token: 0x06003285 RID: 12933 RVA: 0x00147524 File Offset: 0x00145724
 	public override bool CanCollect(ItemValue _iv)
 	{
 		return _iv.Meta == 0;
 	}
 
-	// Token: 0x06003271 RID: 12913 RVA: 0x00146FD0 File Offset: 0x001451D0
+	// Token: 0x06003286 RID: 12934 RVA: 0x00147530 File Offset: 0x00145730
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setActivationTransformsActive(Transform item, bool isActive)
 	{
@@ -248,38 +248,38 @@ public class ItemClassTimeBomb : ItemClass
 		}
 	}
 
-	// Token: 0x040027AF RID: 10159
+	// Token: 0x040027B7 RID: 10167
 	public bool bExplodeOnHitGround;
 
-	// Token: 0x040027B0 RID: 10160
+	// Token: 0x040027B8 RID: 10168
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cPrimed = -1;
 
-	// Token: 0x040027B1 RID: 10161
+	// Token: 0x040027B9 RID: 10169
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ExplosionData explosion;
 
-	// Token: 0x040027B2 RID: 10162
+	// Token: 0x040027BA RID: 10170
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool dropStarts;
 
-	// Token: 0x040027B3 RID: 10163
+	// Token: 0x040027BB RID: 10171
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool mustPrime;
 
-	// Token: 0x040027B4 RID: 10164
+	// Token: 0x040027BC RID: 10172
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int explodeAfterTicks;
 
-	// Token: 0x040027B5 RID: 10165
+	// Token: 0x040027BD RID: 10173
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float tickSoundDelay;
 
-	// Token: 0x040027B6 RID: 10166
+	// Token: 0x040027BE RID: 10174
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string[] activationTransformToHide;
 
-	// Token: 0x040027B7 RID: 10167
+	// Token: 0x040027BF RID: 10175
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string activationEmissive;
 }

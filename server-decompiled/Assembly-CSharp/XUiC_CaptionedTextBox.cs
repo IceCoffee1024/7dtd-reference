@@ -1,13 +1,13 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E89 RID: 3721
+// Token: 0x02000E8B RID: 3723
 [Preserve]
 public class XUiC_CaptionedTextBox : XUiController
 {
-	// Token: 0x17000D20 RID: 3360
-	// (get) Token: 0x0600721D RID: 29213 RVA: 0x002BEBA0 File Offset: 0x002BCDA0
-	// (set) Token: 0x0600721E RID: 29214 RVA: 0x002BEBAD File Offset: 0x002BCDAD
+	// Token: 0x17000D22 RID: 3362
+	// (get) Token: 0x06007242 RID: 29250 RVA: 0x002C0160 File Offset: 0x002BE360
+	// (set) Token: 0x06007243 RID: 29251 RVA: 0x002C016D File Offset: 0x002BE36D
 	public string Text
 	{
 		get
@@ -21,16 +21,16 @@ public class XUiC_CaptionedTextBox : XUiController
 	}
 
 	// Token: 0x140000A5 RID: 165
-	// (add) Token: 0x0600721F RID: 29215 RVA: 0x002BEBBC File Offset: 0x002BCDBC
-	// (remove) Token: 0x06007220 RID: 29216 RVA: 0x002BEBF4 File Offset: 0x002BCDF4
+	// (add) Token: 0x06007244 RID: 29252 RVA: 0x002C017C File Offset: 0x002BE37C
+	// (remove) Token: 0x06007245 RID: 29253 RVA: 0x002C01B4 File Offset: 0x002BE3B4
 	public event XUiEvent_InputOnSubmitEventHandler OnSubmitHandler;
 
 	// Token: 0x140000A6 RID: 166
-	// (add) Token: 0x06007221 RID: 29217 RVA: 0x002BEC2C File Offset: 0x002BCE2C
-	// (remove) Token: 0x06007222 RID: 29218 RVA: 0x002BEC64 File Offset: 0x002BCE64
+	// (add) Token: 0x06007246 RID: 29254 RVA: 0x002C01EC File Offset: 0x002BE3EC
+	// (remove) Token: 0x06007247 RID: 29255 RVA: 0x002C0224 File Offset: 0x002BE424
 	public event XUiEvent_InputOnChangedEventHandler OnChangeHandler;
 
-	// Token: 0x06007223 RID: 29219 RVA: 0x002BEC99 File Offset: 0x002BCE99
+	// Token: 0x06007248 RID: 29256 RVA: 0x002C0259 File Offset: 0x002BE459
 	public override void Init()
 	{
 		base.Init();
@@ -38,14 +38,14 @@ public class XUiC_CaptionedTextBox : XUiController
 		this.textInput.UIInputController.OnHover += this.Event_OnHover;
 	}
 
-	// Token: 0x06007224 RID: 29220 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x06007249 RID: 29257 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnCustomAttributeModified(object _sender, DictionaryChangedEventArgs<string, object> _e)
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007225 RID: 29221 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x0600724A RID: 29258 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	[XuiBindEvent("OnInteraction", null)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnAnyEvent(XUiController _sender, EXUiControllerInteractionType _type)
@@ -53,21 +53,21 @@ public class XUiC_CaptionedTextBox : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007226 RID: 29222 RVA: 0x002926AB File Offset: 0x002908AB
+	// Token: 0x0600724B RID: 29259 RVA: 0x00293A3B File Offset: 0x00291C3B
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
 		base.handleDirtyUpdateDefault();
 	}
 
-	// Token: 0x06007227 RID: 29223 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x0600724C RID: 29260 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Event_OnHover(XUiController _sender, bool _isOver)
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007228 RID: 29224 RVA: 0x002BECD4 File Offset: 0x002BCED4
+	// Token: 0x0600724D RID: 29261 RVA: 0x002C0294 File Offset: 0x002BE494
 	[XuiBindEvent("OnInputSelectedHandler", "textInput")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Event_OnInputSelected(XUiController _sender, bool _selected)
@@ -79,7 +79,7 @@ public class XUiC_CaptionedTextBox : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007229 RID: 29225 RVA: 0x002BECE6 File Offset: 0x002BCEE6
+	// Token: 0x0600724E RID: 29262 RVA: 0x002C02A6 File Offset: 0x002BE4A6
 	[XuiBindEvent("OnChangeHandler", "textInput")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Event_OnInputChanged(XUiController _sender, string _text, bool _changeFromCode)
@@ -95,7 +95,7 @@ public class XUiC_CaptionedTextBox : XUiController
 		}
 	}
 
-	// Token: 0x0600722A RID: 29226 RVA: 0x002BED0F File Offset: 0x002BCF0F
+	// Token: 0x0600724F RID: 29263 RVA: 0x002C02CF File Offset: 0x002BE4CF
 	[XuiBindEvent("OnSubmitHandler", "textInput")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Event_OnSubmitChanged(XUiController _sender, string _text)
@@ -108,7 +108,7 @@ public class XUiC_CaptionedTextBox : XUiController
 		onSubmitHandler(_sender, _text);
 	}
 
-	// Token: 0x0600722B RID: 29227 RVA: 0x002BED23 File Offset: 0x002BCF23
+	// Token: 0x06007250 RID: 29264 RVA: 0x002C02E3 File Offset: 0x002BE4E3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void switchToButtonIfEmpty()
 	{
@@ -123,8 +123,8 @@ public class XUiC_CaptionedTextBox : XUiController
 		}, 1);
 	}
 
-	// Token: 0x17000D21 RID: 3361
-	// (get) Token: 0x0600722C RID: 29228 RVA: 0x002BED5A File Offset: 0x002BCF5A
+	// Token: 0x17000D23 RID: 3363
+	// (get) Token: 0x06007251 RID: 29265 RVA: 0x002C031A File Offset: 0x002BE51A
 	[XuiXmlBinding("box_enabled")]
 	public bool BindingEnabled
 	{
@@ -136,8 +136,8 @@ public class XUiC_CaptionedTextBox : XUiController
 		}
 	}
 
-	// Token: 0x17000D22 RID: 3362
-	// (get) Token: 0x0600722D RID: 29229 RVA: 0x002BED6D File Offset: 0x002BCF6D
+	// Token: 0x17000D24 RID: 3364
+	// (get) Token: 0x06007252 RID: 29266 RVA: 0x002C032D File Offset: 0x002BE52D
 	[XuiXmlBinding("box_hovered")]
 	public bool BindingHovered
 	{
@@ -149,8 +149,8 @@ public class XUiC_CaptionedTextBox : XUiController
 		}
 	}
 
-	// Token: 0x17000D23 RID: 3363
-	// (get) Token: 0x0600722E RID: 29230 RVA: 0x002BED8A File Offset: 0x002BCF8A
+	// Token: 0x17000D25 RID: 3365
+	// (get) Token: 0x06007253 RID: 29267 RVA: 0x002C034A File Offset: 0x002BE54A
 	[XuiXmlBinding("box_empty")]
 	public bool BindingEmpty
 	{
@@ -162,8 +162,8 @@ public class XUiC_CaptionedTextBox : XUiController
 		}
 	}
 
-	// Token: 0x17000D24 RID: 3364
-	// (get) Token: 0x0600722F RID: 29231 RVA: 0x002BEDA3 File Offset: 0x002BCFA3
+	// Token: 0x17000D26 RID: 3366
+	// (get) Token: 0x06007254 RID: 29268 RVA: 0x002C0363 File Offset: 0x002BE563
 	[XuiXmlBinding("box_selected")]
 	public bool BindingSelected
 	{
@@ -175,8 +175,8 @@ public class XUiC_CaptionedTextBox : XUiController
 		}
 	}
 
-	// Token: 0x17000D25 RID: 3365
-	// (get) Token: 0x06007230 RID: 29232 RVA: 0x002BEA7A File Offset: 0x002BCC7A
+	// Token: 0x17000D27 RID: 3367
+	// (get) Token: 0x06007255 RID: 29269 RVA: 0x002C003A File Offset: 0x002BE23A
 	[XuiXmlBinding("box_attributes")]
 	public ObservableDictionary<string, object> BindingCustomAttributes
 	{
@@ -187,7 +187,7 @@ public class XUiC_CaptionedTextBox : XUiController
 		}
 	}
 
-	// Token: 0x04005632 RID: 22066
+	// Token: 0x04005647 RID: 22087
 	[XuiBindComponent(true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_TextInput textInput;

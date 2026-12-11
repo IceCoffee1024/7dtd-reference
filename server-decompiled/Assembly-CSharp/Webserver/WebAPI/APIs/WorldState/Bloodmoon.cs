@@ -5,11 +5,11 @@ using Utf8Json;
 
 namespace Webserver.WebAPI.APIs.WorldState
 {
-	// Token: 0x02001B33 RID: 6963
+	// Token: 0x02001B45 RID: 6981
 	[Preserve]
 	public class Bloodmoon : AbsRestApi
 	{
-		// Token: 0x0600D14E RID: 53582 RVA: 0x004BD094 File Offset: 0x004BB294
+		// Token: 0x0600D1BE RID: 53694 RVA: 0x004C03F4 File Offset: 0x004BE5F4
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void HandleRestGet(RequestContext _context)
 		{
@@ -34,25 +34,25 @@ namespace Webserver.WebAPI.APIs.WorldState
 			AbsRestApi.SendEnvelopedResult(_context, ref jsonWriter, HttpStatusCode.OK, null, null, null);
 		}
 
-		// Token: 0x0600D14F RID: 53583 RVA: 0x004B75A4 File Offset: 0x004B57A4
+		// Token: 0x0600D1BF RID: 53695 RVA: 0x004BA8DC File Offset: 0x004B8ADC
 		public Bloodmoon()
 			: base(null)
 		{
 		}
 
-		// Token: 0x04009E9A RID: 40602
+		// Token: 0x04009F05 RID: 40709
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyGameTime = JsonWriter.GetEncodedPropertyNameWithBeginObject("gameTime");
 
-		// Token: 0x04009E9B RID: 40603
+		// Token: 0x04009F06 RID: 40710
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyBloodmoonActive = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("bloodmoonActive");
 
-		// Token: 0x04009E9C RID: 40604
+		// Token: 0x04009F07 RID: 40711
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyNextBloodmoon = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("nextBloodmoon");
 
-		// Token: 0x04009E9D RID: 40605
+		// Token: 0x04009F08 RID: 40712
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyNextBloodmoonEnd = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("nextBloodmoonEnd");
 	}

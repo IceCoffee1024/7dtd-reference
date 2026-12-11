@@ -5,16 +5,16 @@ using System.Net.Sockets;
 using LiteNetLib;
 using UnityEngine.Networking;
 
-// Token: 0x02000898 RID: 2200
+// Token: 0x02000899 RID: 2201
 public class NetworkServerLiteNetLib : INetworkServer
 {
-	// Token: 0x06003F5C RID: 16220 RVA: 0x0018F9AF File Offset: 0x0018DBAF
+	// Token: 0x06003F7B RID: 16251 RVA: 0x00190277 File Offset: 0x0018E477
 	public NetworkServerLiteNetLib(IProtocolManagerProtocolInterface _protoManager)
 	{
 		this.protoManager = _protoManager;
 	}
 
-	// Token: 0x06003F5D RID: 16221 RVA: 0x0018F9D4 File Offset: 0x0018DBD4
+	// Token: 0x06003F7C RID: 16252 RVA: 0x0019029C File Offset: 0x0018E49C
 	public void Update()
 	{
 		ClientInfo clientInfo;
@@ -45,12 +45,12 @@ public class NetworkServerLiteNetLib : INetworkServer
 		liteNetLibAuthWrapperServer.Update();
 	}
 
-	// Token: 0x06003F5E RID: 16222 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06003F7D RID: 16253 RVA: 0x000027FC File Offset: 0x000009FC
 	public void LateUpdate()
 	{
 	}
 
-	// Token: 0x06003F5F RID: 16223 RVA: 0x0018FA5C File Offset: 0x0018DC5C
+	// Token: 0x06003F7E RID: 16254 RVA: 0x00190324 File Offset: 0x0018E524
 	public NetworkConnectionError StartServer(int _basePort, string _password)
 	{
 		this.serverPassword = (string.IsNullOrEmpty(_password) ? "" : _password);
@@ -64,7 +64,7 @@ public class NetworkServerLiteNetLib : INetworkServer
 		eventBasedNetListener.NetworkReceiveEvent += this.authWrapper.OnNetworkReceiveEvent;
 		eventBasedNetListener.NetworkErrorEvent += delegate(IPEndPoint _endpoint, SocketError _code)
 		{
-			Log.Error("NET: LiteNetLib: Network error: {0}", new object[] { _code });
+			Log.Error(string.Format("NET: LiteNetLib: Network error: {0}", _code));
 		};
 		if (this.server.Start(_basePort + 2))
 		{
@@ -75,13 +75,13 @@ public class NetworkServerLiteNetLib : INetworkServer
 		return NetworkConnectionError.CreateSocketOrThreadFailure;
 	}
 
-	// Token: 0x06003F60 RID: 16224 RVA: 0x0018FB54 File Offset: 0x0018DD54
+	// Token: 0x06003F7F RID: 16255 RVA: 0x0019041C File Offset: 0x0018E61C
 	public void SetServerPassword(string _password)
 	{
 		this.serverPassword = _password ?? "";
 	}
 
-	// Token: 0x06003F61 RID: 16225 RVA: 0x0018FB68 File Offset: 0x0018DD68
+	// Token: 0x06003F80 RID: 16256 RVA: 0x00190430 File Offset: 0x0018E630
 	public void StopServer()
 	{
 		NetManager netManager = this.server;
@@ -100,7 +100,7 @@ public class NetworkServerLiteNetLib : INetworkServer
 		Log.Out("NET: LiteNetLib server stopped");
 	}
 
-	// Token: 0x06003F62 RID: 16226 RVA: 0x0018FBE8 File Offset: 0x0018DDE8
+	// Token: 0x06003F81 RID: 16257 RVA: 0x001904B0 File Offset: 0x0018E6B0
 	public void DropClient(ClientInfo _clientInfo, bool _clientDisconnect)
 	{
 		this.OnPlayerDisconnected(_clientInfo.litenetPeerConnectId);
@@ -111,7 +111,7 @@ public class NetworkServerLiteNetLib : INetworkServer
 		}
 	}
 
-	// Token: 0x06003F63 RID: 16227 RVA: 0x0018FC24 File Offset: 0x0018DE24
+	// Token: 0x06003F82 RID: 16258 RVA: 0x001904EC File Offset: 0x0018E6EC
 	public NetworkError SendData(ClientInfo _cInfo, int _channel, ArrayListMP<byte> _data, bool _reliableDelivery = true)
 	{
 		NetPeer peerByConnectId = this.GetPeerByConnectId(_cInfo.litenetPeerConnectId);
@@ -142,7 +142,7 @@ public class NetworkServerLiteNetLib : INetworkServer
 		return NetworkError.Ok;
 	}
 
-	// Token: 0x06003F64 RID: 16228 RVA: 0x0018FD04 File Offset: 0x0018DF04
+	// Token: 0x06003F83 RID: 16259 RVA: 0x001905CC File Offset: 0x0018E7CC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PeerConnectedEvent(NetPeer _peer)
 	{
@@ -161,7 +161,7 @@ public class NetworkServerLiteNetLib : INetworkServer
 		SingletonMonoBehaviour<ConnectionManager>.Instance.Net_PlayerConnected(clientInfo);
 	}
 
-	// Token: 0x06003F65 RID: 16229 RVA: 0x0018FD94 File Offset: 0x0018DF94
+	// Token: 0x06003F84 RID: 16260 RVA: 0x0019065C File Offset: 0x0018E85C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PeerDisconnectedEvent(NetPeer _peer, DisconnectInfo _info)
 	{
@@ -177,7 +177,7 @@ public class NetworkServerLiteNetLib : INetworkServer
 		}, null);
 	}
 
-	// Token: 0x06003F66 RID: 16230 RVA: 0x0018FE38 File Offset: 0x0018E038
+	// Token: 0x06003F85 RID: 16261 RVA: 0x00190700 File Offset: 0x0018E900
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void NetworkReceiveEvent(NetPeer _peer, NetPacketReader _reader, DeliveryMethod _deliveryMethod)
 	{
@@ -209,7 +209,7 @@ public class NetworkServerLiteNetLib : INetworkServer
 		SingletonMonoBehaviour<ConnectionManager>.Instance.Net_DataReceivedServer(clientInfo, (int)array[0], array, availableBytes);
 	}
 
-	// Token: 0x06003F67 RID: 16231 RVA: 0x0018FF08 File Offset: 0x0018E108
+	// Token: 0x06003F86 RID: 16262 RVA: 0x001907D0 File Offset: 0x0018E9D0
 	public string GetIP(ClientInfo _cInfo)
 	{
 		NetPeer peerByConnectId = this.GetPeerByConnectId(_cInfo.litenetPeerConnectId);
@@ -221,7 +221,7 @@ public class NetworkServerLiteNetLib : INetworkServer
 		return peerByConnectId.Address.ToString();
 	}
 
-	// Token: 0x06003F68 RID: 16232 RVA: 0x0018FF50 File Offset: 0x0018E150
+	// Token: 0x06003F87 RID: 16263 RVA: 0x00190818 File Offset: 0x0018EA18
 	public int GetPing(ClientInfo _cInfo)
 	{
 		NetPeer peerByConnectId = this.GetPeerByConnectId(_cInfo.litenetPeerConnectId);
@@ -233,7 +233,7 @@ public class NetworkServerLiteNetLib : INetworkServer
 		return peerByConnectId.Ping;
 	}
 
-	// Token: 0x06003F69 RID: 16233 RVA: 0x0018FF90 File Offset: 0x0018E190
+	// Token: 0x06003F88 RID: 16264 RVA: 0x00190858 File Offset: 0x0018EA58
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnPlayerDisconnected(long _peerConnectId)
 	{
@@ -244,7 +244,7 @@ public class NetworkServerLiteNetLib : INetworkServer
 		}
 	}
 
-	// Token: 0x06003F6A RID: 16234 RVA: 0x0018FFBC File Offset: 0x0018E1BC
+	// Token: 0x06003F89 RID: 16265 RVA: 0x00190884 File Offset: 0x0018EA84
 	[PublicizedFrom(EAccessModifier.Private)]
 	public NetPeer GetPeerByConnectId(long _connectId)
 	{
@@ -267,7 +267,7 @@ public class NetworkServerLiteNetLib : INetworkServer
 		return null;
 	}
 
-	// Token: 0x06003F6B RID: 16235 RVA: 0x00190050 File Offset: 0x0018E250
+	// Token: 0x06003F8A RID: 16266 RVA: 0x00190918 File Offset: 0x0018EB18
 	public int GetBadPacketCount(ClientInfo _cInfo)
 	{
 		NetPeer peerByConnectId = this.GetPeerByConnectId(_cInfo.litenetPeerConnectId);
@@ -278,13 +278,13 @@ public class NetworkServerLiteNetLib : INetworkServer
 		return 0;
 	}
 
-	// Token: 0x06003F6C RID: 16236 RVA: 0x00190078 File Offset: 0x0018E278
+	// Token: 0x06003F8B RID: 16267 RVA: 0x00190940 File Offset: 0x0018EB40
 	public string GetServerPorts(int _basePort)
 	{
 		return (_basePort + 2).ToString() + "/UDP";
 	}
 
-	// Token: 0x06003F6D RID: 16237 RVA: 0x0019009A File Offset: 0x0018E29A
+	// Token: 0x06003F8C RID: 16268 RVA: 0x00190962 File Offset: 0x0018EB62
 	public void SetLatencySimulation(bool _enable, int _minLatency, int _maxLatency)
 	{
 		if (this.server != null)
@@ -295,7 +295,7 @@ public class NetworkServerLiteNetLib : INetworkServer
 		}
 	}
 
-	// Token: 0x06003F6E RID: 16238 RVA: 0x001900C8 File Offset: 0x0018E2C8
+	// Token: 0x06003F8D RID: 16269 RVA: 0x00190990 File Offset: 0x0018EB90
 	public void SetPacketLossSimulation(bool _enable, int _chance)
 	{
 		if (this.server != null)
@@ -305,7 +305,7 @@ public class NetworkServerLiteNetLib : INetworkServer
 		}
 	}
 
-	// Token: 0x06003F6F RID: 16239 RVA: 0x001900EA File Offset: 0x0018E2EA
+	// Token: 0x06003F8E RID: 16270 RVA: 0x001909B2 File Offset: 0x0018EBB2
 	public void EnableStatistics()
 	{
 		if (this.server != null)
@@ -314,7 +314,7 @@ public class NetworkServerLiteNetLib : INetworkServer
 		}
 	}
 
-	// Token: 0x06003F70 RID: 16240 RVA: 0x00190100 File Offset: 0x0018E300
+	// Token: 0x06003F8F RID: 16271 RVA: 0x001909C8 File Offset: 0x0018EBC8
 	public void DisableStatistics()
 	{
 		if (this.server != null)
@@ -323,7 +323,7 @@ public class NetworkServerLiteNetLib : INetworkServer
 		}
 	}
 
-	// Token: 0x06003F71 RID: 16241 RVA: 0x00190116 File Offset: 0x0018E316
+	// Token: 0x06003F90 RID: 16272 RVA: 0x001909DE File Offset: 0x0018EBDE
 	public string PrintNetworkStatistics()
 	{
 		if (this.server != null)
@@ -333,7 +333,7 @@ public class NetworkServerLiteNetLib : INetworkServer
 		return "no server!";
 	}
 
-	// Token: 0x06003F72 RID: 16242 RVA: 0x00190136 File Offset: 0x0018E336
+	// Token: 0x06003F91 RID: 16273 RVA: 0x001909FE File Offset: 0x0018EBFE
 	public void ResetNetworkStatistics()
 	{
 		if (this.server != null)
@@ -342,7 +342,7 @@ public class NetworkServerLiteNetLib : INetworkServer
 		}
 	}
 
-	// Token: 0x06003F73 RID: 16243 RVA: 0x00190150 File Offset: 0x0018E350
+	// Token: 0x06003F92 RID: 16274 RVA: 0x00190A18 File Offset: 0x0018EC18
 	public int GetMaximumPacketSize(ClientInfo _cInfo, bool _reliable = false)
 	{
 		int num = -1;
@@ -354,7 +354,7 @@ public class NetworkServerLiteNetLib : INetworkServer
 		return num;
 	}
 
-	// Token: 0x06003F74 RID: 16244 RVA: 0x00190180 File Offset: 0x0018E380
+	// Token: 0x06003F93 RID: 16275 RVA: 0x00190A48 File Offset: 0x0018EC48
 	// Note: this type is marked as 'beforefieldinit'.
 	[PublicizedFrom(EAccessModifier.Private)]
 	static NetworkServerLiteNetLib()
@@ -373,61 +373,61 @@ public class NetworkServerLiteNetLib : INetworkServer
 		NetworkServerLiteNetLib.disconnectFromClientSide = array4;
 	}
 
-	// Token: 0x04003364 RID: 13156
+	// Token: 0x04003376 RID: 13174
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly byte[] rejectInvalidPassword = new byte[2];
 
-	// Token: 0x04003365 RID: 13157
+	// Token: 0x04003377 RID: 13175
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly byte[] rejectRateLimit;
 
-	// Token: 0x04003366 RID: 13158
+	// Token: 0x04003378 RID: 13176
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly byte[] rejectPendingConnection;
 
-	// Token: 0x04003367 RID: 13159
+	// Token: 0x04003379 RID: 13177
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly byte[] disconnectServerShutdown;
 
-	// Token: 0x04003368 RID: 13160
+	// Token: 0x0400337A RID: 13178
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly byte[] disconnectFromClientSide;
 
-	// Token: 0x04003369 RID: 13161
+	// Token: 0x0400337B RID: 13179
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly IProtocolManagerProtocolInterface protoManager;
 
-	// Token: 0x0400336A RID: 13162
+	// Token: 0x0400337C RID: 13180
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string serverPassword;
 
-	// Token: 0x0400336B RID: 13163
+	// Token: 0x0400337D RID: 13181
 	[PublicizedFrom(EAccessModifier.Private)]
 	public NetManager server;
 
-	// Token: 0x0400336C RID: 13164
+	// Token: 0x0400337E RID: 13182
 	[PublicizedFrom(EAccessModifier.Private)]
 	public NetworkServerLiteNetLib.LiteNetLibAuthWrapperServer authWrapper;
 
-	// Token: 0x0400336D RID: 13165
+	// Token: 0x0400337F RID: 13183
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<ClientInfo> dropClientsQueue = new List<ClientInfo>();
 
-	// Token: 0x0400336E RID: 13166
+	// Token: 0x04003380 RID: 13184
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<NetPeer> getPeersList = new List<NetPeer>();
 
-	// Token: 0x02000899 RID: 2201
+	// Token: 0x0200089A RID: 2202
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class LiteNetLibAuthWrapperServer
 	{
-		// Token: 0x06003F75 RID: 16245 RVA: 0x001901D4 File Offset: 0x0018E3D4
+		// Token: 0x06003F94 RID: 16276 RVA: 0x00190A9C File Offset: 0x0018EC9C
 		public LiteNetLibAuthWrapperServer(NetworkServerLiteNetLib _owner)
 		{
 			this.owner = _owner;
 		}
 
-		// Token: 0x06003F76 RID: 16246 RVA: 0x00190204 File Offset: 0x0018E404
+		// Token: 0x06003F95 RID: 16277 RVA: 0x00190ACC File Offset: 0x0018ECCC
 		public void Update()
 		{
 			DateTime now = DateTime.Now;
@@ -459,7 +459,7 @@ public class NetworkServerLiteNetLib : INetworkServer
 			}
 		}
 
-		// Token: 0x06003F77 RID: 16247 RVA: 0x00190330 File Offset: 0x0018E530
+		// Token: 0x06003F96 RID: 16278 RVA: 0x00190BF8 File Offset: 0x0018EDF8
 		public void ConnectionRequestCheck(ConnectionRequest _request)
 		{
 			string text = _request.RemoteEndPoint.Address.ToString();
@@ -491,7 +491,7 @@ public class NetworkServerLiteNetLib : INetworkServer
 			_request.Accept();
 		}
 
-		// Token: 0x06003F78 RID: 16248 RVA: 0x00190460 File Offset: 0x0018E660
+		// Token: 0x06003F97 RID: 16279 RVA: 0x00190D28 File Offset: 0x0018EF28
 		public void OnPeerConnectedEvent(NetPeer _peer)
 		{
 			Dictionary<int, NetworkServerLiteNetLib.LiteNetLibAuthWrapperServer.LNLAuthConnectionState> dictionary = this.authStates;
@@ -515,7 +515,7 @@ public class NetworkServerLiteNetLib : INetworkServer
 			_peer.Send(array, 0, array.Length, DeliveryMethod.ReliableOrdered);
 		}
 
-		// Token: 0x06003F79 RID: 16249 RVA: 0x00190540 File Offset: 0x0018E740
+		// Token: 0x06003F98 RID: 16280 RVA: 0x00190E08 File Offset: 0x0018F008
 		public void OnPeerDisconnectedEvent(NetPeer _peer, DisconnectInfo _disconnectInfo)
 		{
 			Dictionary<int, NetworkServerLiteNetLib.LiteNetLibAuthWrapperServer.LNLAuthConnectionState> dictionary = this.authStates;
@@ -540,7 +540,7 @@ public class NetworkServerLiteNetLib : INetworkServer
 			this.owner.PeerDisconnectedEvent(_peer, _disconnectInfo);
 		}
 
-		// Token: 0x06003F7A RID: 16250 RVA: 0x00190600 File Offset: 0x0018E800
+		// Token: 0x06003F99 RID: 16281 RVA: 0x00190EC8 File Offset: 0x0018F0C8
 		public void OnNetworkReceiveEvent(NetPeer _peer, NetPacketReader _reader, byte _channel, DeliveryMethod _deliveryMethod)
 		{
 			Dictionary<int, NetworkServerLiteNetLib.LiteNetLibAuthWrapperServer.LNLAuthConnectionState> dictionary = this.authStates;
@@ -595,48 +595,48 @@ public class NetworkServerLiteNetLib : INetworkServer
 			}
 		}
 
-		// Token: 0x0400336F RID: 13167
+		// Token: 0x04003381 RID: 13185
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly TimeSpan ConnectionStateCheckInterval = TimeSpan.FromSeconds(10.0);
 
-		// Token: 0x04003370 RID: 13168
+		// Token: 0x04003382 RID: 13186
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int ConnectionRateLimitMilliseconds = 500;
 
-		// Token: 0x04003371 RID: 13169
+		// Token: 0x04003383 RID: 13187
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly TimeSpan MaxDurationInAuthState = new TimeSpan(0, 0, 0, 10);
 
-		// Token: 0x04003372 RID: 13170
+		// Token: 0x04003384 RID: 13188
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int ChallengePackageSize = 17;
 
-		// Token: 0x04003373 RID: 13171
+		// Token: 0x04003385 RID: 13189
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly NetworkServerLiteNetLib owner;
 
-		// Token: 0x04003374 RID: 13172
+		// Token: 0x04003386 RID: 13190
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Dictionary<string, DateTime> lastConnectAttemptTimes = new Dictionary<string, DateTime>();
 
-		// Token: 0x04003375 RID: 13173
+		// Token: 0x04003387 RID: 13191
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Dictionary<int, NetworkServerLiteNetLib.LiteNetLibAuthWrapperServer.LNLAuthConnectionState> authStates = new Dictionary<int, NetworkServerLiteNetLib.LiteNetLibAuthWrapperServer.LNLAuthConnectionState>();
 
-		// Token: 0x04003376 RID: 13174
+		// Token: 0x04003388 RID: 13192
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly List<int> clearList = new List<int>();
 
-		// Token: 0x04003377 RID: 13175
+		// Token: 0x04003389 RID: 13193
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DateTime nextStateChecksRun;
 
-		// Token: 0x0200089A RID: 2202
+		// Token: 0x0200089B RID: 2203
 		[PublicizedFrom(EAccessModifier.Private)]
 		public class LNLAuthConnectionState
 		{
-			// Token: 0x170006C1 RID: 1729
-			// (get) Token: 0x06003F7C RID: 16252 RVA: 0x001907CC File Offset: 0x0018E9CC
+			// Token: 0x170006C0 RID: 1728
+			// (get) Token: 0x06003F9B RID: 16283 RVA: 0x00191094 File Offset: 0x0018F294
 			public TimeSpan Age
 			{
 				get
@@ -645,21 +645,21 @@ public class NetworkServerLiteNetLib : INetworkServer
 				}
 			}
 
-			// Token: 0x04003378 RID: 13176
+			// Token: 0x0400338A RID: 13194
 			public NetworkServerLiteNetLib.LiteNetLibAuthWrapperServer.LNLAuthConnectionState.EState State;
 
-			// Token: 0x04003379 RID: 13177
+			// Token: 0x0400338B RID: 13195
 			public readonly Guid Challenge = Guid.NewGuid();
 
-			// Token: 0x0400337A RID: 13178
+			// Token: 0x0400338C RID: 13196
 			public readonly DateTime StartTime = DateTime.Now;
 
-			// Token: 0x0200089B RID: 2203
+			// Token: 0x0200089C RID: 2204
 			public enum EState
 			{
-				// Token: 0x0400337C RID: 13180
+				// Token: 0x0400338E RID: 13198
 				Authenticating,
-				// Token: 0x0400337D RID: 13181
+				// Token: 0x0400338F RID: 13199
 				Connected
 			}
 		}

@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x0200150C RID: 5388
+// Token: 0x02001511 RID: 5393
 public class TrajectorySimulation
 {
-	// Token: 0x0600A8B5 RID: 43189 RVA: 0x003EC9D8 File Offset: 0x003EABD8
+	// Token: 0x0600A8EE RID: 43246 RVA: 0x003EF14C File Offset: 0x003ED34C
 	public bool TryGetSolution(out Trajectory.AimTrajectory trajectory)
 	{
 		if (this.TrajectoryState == TrajectorySimulation.State.DoneWithSolution)
@@ -17,7 +17,7 @@ public class TrajectorySimulation
 		return false;
 	}
 
-	// Token: 0x0600A8B6 RID: 43190 RVA: 0x003ECA04 File Offset: 0x003EAC04
+	// Token: 0x0600A8EF RID: 43247 RVA: 0x003EF178 File Offset: 0x003ED378
 	public TrajectorySimulation(EntityAlive owner, EntityAlive target, float maxSimTime, TrajectorySimulation.ProjectileInfo projectile, float renderDuration, Action<TrajectorySimulation> onSimulationComplete)
 	{
 		this.TrajectoryState = TrajectorySimulation.State.ReadyToSimulate;
@@ -32,7 +32,7 @@ public class TrajectorySimulation
 		this.CullPlane = new Plane(Vector3.up, this.TargetPosition - Vector3.up * this.Projectile.ProjectileTargetRadius);
 	}
 
-	// Token: 0x0600A8B7 RID: 43191 RVA: 0x003ECAAC File Offset: 0x003EACAC
+	// Token: 0x0600A8F0 RID: 43248 RVA: 0x003EF220 File Offset: 0x003ED420
 	public bool IsValid()
 	{
 		if (this.TrajectoryState == TrajectorySimulation.State.Invalid)
@@ -60,7 +60,7 @@ public class TrajectorySimulation
 		return true;
 	}
 
-	// Token: 0x0600A8B8 RID: 43192 RVA: 0x003ECB50 File Offset: 0x003EAD50
+	// Token: 0x0600A8F1 RID: 43249 RVA: 0x003EF2C4 File Offset: 0x003ED4C4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TickSimulation(int maxIterations = 20)
 	{
@@ -188,13 +188,13 @@ public class TrajectorySimulation
 		this.OnSimulationComplete(this);
 	}
 
-	// Token: 0x0600A8B9 RID: 43193 RVA: 0x003ED037 File Offset: 0x003EB237
+	// Token: 0x0600A8F2 RID: 43250 RVA: 0x003EF7AB File Offset: 0x003ED9AB
 	public static void Cleanup()
 	{
 		TrajectorySimulation.Trajectories.Clear();
 	}
 
-	// Token: 0x0600A8BA RID: 43194 RVA: 0x003ED043 File Offset: 0x003EB243
+	// Token: 0x0600A8F3 RID: 43251 RVA: 0x003EF7B7 File Offset: 0x003ED9B7
 	public static void Queue(TrajectorySimulation trajectory)
 	{
 		if (!TrajectorySimulation.Trajectories.Contains(trajectory))
@@ -204,7 +204,7 @@ public class TrajectorySimulation
 		trajectory.TrajectoryState = TrajectorySimulation.State.ReadyToSimulate;
 	}
 
-	// Token: 0x0600A8BB RID: 43195 RVA: 0x003ED064 File Offset: 0x003EB264
+	// Token: 0x0600A8F4 RID: 43252 RVA: 0x003EF7D8 File Offset: 0x003ED9D8
 	public static void UpdateSimulationQueue()
 	{
 		TrajectorySimulation trajectorySimulation;
@@ -218,114 +218,114 @@ public class TrajectorySimulation
 		}
 	}
 
-	// Token: 0x04007D05 RID: 32005
+	// Token: 0x04007D29 RID: 32041
 	public TrajectorySimulation.State TrajectoryState;
 
-	// Token: 0x04007D06 RID: 32006
+	// Token: 0x04007D2A RID: 32042
 	public readonly EntityAlive Owner;
 
-	// Token: 0x04007D07 RID: 32007
+	// Token: 0x04007D2B RID: 32043
 	public readonly EntityAlive Target;
 
-	// Token: 0x04007D08 RID: 32008
+	// Token: 0x04007D2C RID: 32044
 	public readonly float MaxSimTime;
 
-	// Token: 0x04007D09 RID: 32009
+	// Token: 0x04007D2D RID: 32045
 	public readonly TrajectorySimulation.ProjectileInfo Projectile;
 
-	// Token: 0x04007D0A RID: 32010
+	// Token: 0x04007D2E RID: 32046
 	public readonly float RenderDuration;
 
-	// Token: 0x04007D0B RID: 32011
+	// Token: 0x04007D2F RID: 32047
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Action<TrajectorySimulation> OnSimulationComplete;
 
-	// Token: 0x04007D0C RID: 32012
+	// Token: 0x04007D30 RID: 32048
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 LaunchPosition;
 
-	// Token: 0x04007D0D RID: 32013
+	// Token: 0x04007D31 RID: 32049
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 TargetPosition;
 
-	// Token: 0x04007D0E RID: 32014
+	// Token: 0x04007D32 RID: 32050
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Trajectory.AimTrajectory[] SimTrajectories = new Trajectory.AimTrajectory[2];
 
-	// Token: 0x04007D0F RID: 32015
+	// Token: 0x04007D33 RID: 32051
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int SimTrajectoryIndex;
 
-	// Token: 0x04007D10 RID: 32016
+	// Token: 0x04007D34 RID: 32052
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int SimTrajectoryCount;
 
-	// Token: 0x04007D11 RID: 32017
+	// Token: 0x04007D35 RID: 32053
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float SimTime;
 
-	// Token: 0x04007D12 RID: 32018
+	// Token: 0x04007D36 RID: 32054
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 SimVelocity;
 
-	// Token: 0x04007D13 RID: 32019
+	// Token: 0x04007D37 RID: 32055
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 SimLastPos;
 
-	// Token: 0x04007D14 RID: 32020
+	// Token: 0x04007D38 RID: 32056
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 SimCurrentPos;
 
-	// Token: 0x04007D15 RID: 32021
+	// Token: 0x04007D39 RID: 32057
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Plane CullPlane;
 
-	// Token: 0x04007D16 RID: 32022
+	// Token: 0x04007D3A RID: 32058
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cMaxOwnerDelta = 16f;
 
-	// Token: 0x04007D17 RID: 32023
+	// Token: 0x04007D3B RID: 32059
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cMaxTargetDelta = 16f;
 
-	// Token: 0x04007D18 RID: 32024
+	// Token: 0x04007D3C RID: 32060
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cSimInterval = 0.05f;
 
-	// Token: 0x04007D19 RID: 32025
+	// Token: 0x04007D3D RID: 32061
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Queue<TrajectorySimulation> Trajectories = new Queue<TrajectorySimulation>();
 
-	// Token: 0x0200150D RID: 5389
+	// Token: 0x02001512 RID: 5394
 	public enum State
 	{
-		// Token: 0x04007D1B RID: 32027
+		// Token: 0x04007D3F RID: 32063
 		Init,
-		// Token: 0x04007D1C RID: 32028
+		// Token: 0x04007D40 RID: 32064
 		Invalid,
-		// Token: 0x04007D1D RID: 32029
+		// Token: 0x04007D41 RID: 32065
 		ReadyToSimulate,
-		// Token: 0x04007D1E RID: 32030
+		// Token: 0x04007D42 RID: 32066
 		Simulating,
-		// Token: 0x04007D1F RID: 32031
+		// Token: 0x04007D43 RID: 32067
 		DoneWithSolution,
-		// Token: 0x04007D20 RID: 32032
+		// Token: 0x04007D44 RID: 32068
 		DoneWithoutSolution
 	}
 
-	// Token: 0x0200150E RID: 5390
+	// Token: 0x02001513 RID: 5395
 	public struct ProjectileInfo
 	{
-		// Token: 0x04007D21 RID: 32033
+		// Token: 0x04007D45 RID: 32069
 		public float ProjectileSpeed;
 
-		// Token: 0x04007D22 RID: 32034
+		// Token: 0x04007D46 RID: 32070
 		public float ProjectileGravity;
 
-		// Token: 0x04007D23 RID: 32035
+		// Token: 0x04007D47 RID: 32071
 		public float ProjectileRadius;
 
-		// Token: 0x04007D24 RID: 32036
+		// Token: 0x04007D48 RID: 32072
 		public float ProjectileTargetRadius;
 	}
 }

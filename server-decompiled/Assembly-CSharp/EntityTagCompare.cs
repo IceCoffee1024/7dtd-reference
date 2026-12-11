@@ -2,11 +2,11 @@
 using System.Xml.Linq;
 using UnityEngine.Scripting;
 
-// Token: 0x02000693 RID: 1683
+// Token: 0x02000692 RID: 1682
 [Preserve]
 public class EntityTagCompare : TargetedCompareRequirementBase
 {
-	// Token: 0x0600357D RID: 13693 RVA: 0x001618CC File Offset: 0x0015FACC
+	// Token: 0x06003594 RID: 13716 RVA: 0x00161EA4 File Offset: 0x001600A4
 	public override bool IsValid(MinEventParams _params)
 	{
 		if (!base.IsValid(_params))
@@ -31,7 +31,7 @@ public class EntityTagCompare : TargetedCompareRequirementBase
 		}
 	}
 
-	// Token: 0x0600357E RID: 13694 RVA: 0x0016194C File Offset: 0x0015FB4C
+	// Token: 0x06003595 RID: 13717 RVA: 0x00161F24 File Offset: 0x00160124
 	public override bool ParseXAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXAttribute(_attribute);
@@ -52,11 +52,11 @@ public class EntityTagCompare : TargetedCompareRequirementBase
 		return flag;
 	}
 
-	// Token: 0x04002B5C RID: 11100
+	// Token: 0x04002B66 RID: 11110
 	[PublicizedFrom(EAccessModifier.Private)]
 	public FastTags<TagGroup.Global> tagsToCompare;
 
-	// Token: 0x04002B5D RID: 11101
+	// Token: 0x04002B67 RID: 11111
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hasAllTags;
 }

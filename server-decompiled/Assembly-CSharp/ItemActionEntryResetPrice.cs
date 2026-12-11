@@ -3,11 +3,11 @@ using Audio;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000D7C RID: 3452
+// Token: 0x02000D7D RID: 3453
 [Preserve]
 public class ItemActionEntryResetPrice : BaseItemActionEntry
 {
-	// Token: 0x06006849 RID: 26697 RVA: 0x00295FCC File Offset: 0x002941CC
+	// Token: 0x0600686B RID: 26731 RVA: 0x002973E4 File Offset: 0x002955E4
 	public ItemActionEntryResetPrice(XUiController _controller)
 		: base(_controller, "lblContextActionReset", "ui_game_symbol_coin", BaseItemActionEntry.GamepadShortCut.None, "", "ui/ui_denied")
 	{
@@ -23,7 +23,7 @@ public class ItemActionEntryResetPrice : BaseItemActionEntry
 		this.isOwner = false;
 	}
 
-	// Token: 0x0600684A RID: 26698 RVA: 0x00296054 File Offset: 0x00294254
+	// Token: 0x0600686C RID: 26732 RVA: 0x0029746C File Offset: 0x0029566C
 	public override void OnActivated()
 	{
 		XUiC_TraderItemEntry xuiC_TraderItemEntry = (XUiC_TraderItemEntry)base.ItemController;
@@ -35,7 +35,7 @@ public class ItemActionEntryResetPrice : BaseItemActionEntry
 		Manager.PlayInsidePlayerHead("ui_tab", -1, 0f, false, false);
 	}
 
-	// Token: 0x04005061 RID: 20577
+	// Token: 0x04005074 RID: 20596
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly bool isOwner;
 }

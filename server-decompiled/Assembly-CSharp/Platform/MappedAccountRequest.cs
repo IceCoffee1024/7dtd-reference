@@ -2,29 +2,29 @@
 
 namespace Platform
 {
-	// Token: 0x02001C22 RID: 7202
+	// Token: 0x02001C34 RID: 7220
 	public class MappedAccountRequest
 	{
-		// Token: 0x0600D621 RID: 54817 RVA: 0x004CFFD2 File Offset: 0x004CE1D2
+		// Token: 0x0600D693 RID: 54931 RVA: 0x004D344E File Offset: 0x004D164E
 		public MappedAccountRequest(PlatformUserIdentifierAbs _id, EPlatformIdentifier _platform)
 		{
 			this.Id = _id;
 			this.Platform = _platform;
 		}
 
-		// Token: 0x0400A2E0 RID: 41696
+		// Token: 0x0400A34C RID: 41804
 		public readonly PlatformUserIdentifierAbs Id;
 
-		// Token: 0x0400A2E1 RID: 41697
+		// Token: 0x0400A34D RID: 41805
 		public readonly EPlatformIdentifier Platform;
 
-		// Token: 0x0400A2E2 RID: 41698
+		// Token: 0x0400A34E RID: 41806
 		public string MappedAccountId;
 
-		// Token: 0x0400A2E3 RID: 41699
+		// Token: 0x0400A34F RID: 41807
 		public string DisplayName;
 
-		// Token: 0x0400A2E4 RID: 41700
+		// Token: 0x0400A350 RID: 41808
 		public MappedAccountQueryResult Result;
 	}
 }

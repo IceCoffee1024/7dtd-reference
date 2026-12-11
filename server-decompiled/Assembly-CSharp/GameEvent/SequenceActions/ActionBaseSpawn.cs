@@ -6,12 +6,12 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019C8 RID: 6600
+	// Token: 0x020019DA RID: 6618
 	[Preserve]
 	public class ActionBaseSpawn : BaseAction
 	{
-		// Token: 0x17001988 RID: 6536
-		// (get) Token: 0x0600CA83 RID: 51843 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x1700199E RID: 6558
+		// (get) Token: 0x0600CAF3 RID: 51955 RVA: 0x00010C96 File Offset: 0x0000EE96
 		public virtual bool UseRepeating
 		{
 			[PublicizedFrom(EAccessModifier.Protected)]
@@ -21,7 +21,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CA84 RID: 51844 RVA: 0x0049DB80 File Offset: 0x0049BD80
+		// Token: 0x0600CAF4 RID: 51956 RVA: 0x004A0E78 File Offset: 0x0049F078
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public int ModifiedCount(Entity target)
 		{
@@ -55,7 +55,7 @@ namespace GameEvent.SequenceActions
 			return this.count;
 		}
 
-		// Token: 0x0600CA85 RID: 51845 RVA: 0x0049DC68 File Offset: 0x0049BE68
+		// Token: 0x0600CAF5 RID: 51957 RVA: 0x004A0F60 File Offset: 0x0049F160
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public int GetPartyAdditionCount(EntityPlayer player)
 		{
@@ -67,7 +67,7 @@ namespace GameEvent.SequenceActions
 			return 0;
 		}
 
-		// Token: 0x0600CA86 RID: 51846 RVA: 0x0049DCA4 File Offset: 0x0049BEA4
+		// Token: 0x0600CAF6 RID: 51958 RVA: 0x004A0F9C File Offset: 0x0049F19C
 		public override bool CanPerform(Entity player)
 		{
 			this.count = GameEventManager.GetIntValue(player as EntityAlive, this.countText, 1);
@@ -98,7 +98,7 @@ namespace GameEvent.SequenceActions
 			return true;
 		}
 
-		// Token: 0x0600CA87 RID: 51847 RVA: 0x0049DD8C File Offset: 0x0049BF8C
+		// Token: 0x0600CAF7 RID: 51959 RVA: 0x004A1084 File Offset: 0x0049F284
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void OnInit()
 		{
@@ -107,7 +107,7 @@ namespace GameEvent.SequenceActions
 			this.AddToGroups = this.AddToGroup.Split(',', StringSplitOptions.None);
 		}
 
-		// Token: 0x0600CA88 RID: 51848 RVA: 0x0049DDB0 File Offset: 0x0049BFB0
+		// Token: 0x0600CAF8 RID: 51960 RVA: 0x004A10A8 File Offset: 0x0049F2A8
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public void SetupEntityIDs()
 		{
@@ -134,7 +134,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CA89 RID: 51849 RVA: 0x0049DE78 File Offset: 0x0049C078
+		// Token: 0x0600CAF9 RID: 51961 RVA: 0x004A1170 File Offset: 0x0049F370
 		public override BaseAction.ActionCompleteStates OnPerformAction()
 		{
 			if (!base.Owner.HasTarget())
@@ -443,31 +443,31 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.InComplete;
 		}
 
-		// Token: 0x0600CA8A RID: 51850 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600CAFA RID: 51962 RVA: 0x000027FC File Offset: 0x000009FC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual void HandleExtraAction()
 		{
 		}
 
-		// Token: 0x0600CA8B RID: 51851 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x0600CAFB RID: 51963 RVA: 0x00010C96 File Offset: 0x0000EE96
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual bool HandleRepeat()
 		{
 			return false;
 		}
 
-		// Token: 0x0600CA8C RID: 51852 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600CAFC RID: 51964 RVA: 0x000027FC File Offset: 0x000009FC
 		public virtual void HandleTargeting(EntityAlive attacker, EntityAlive targetAlive)
 		{
 		}
 
-		// Token: 0x0600CA8D RID: 51853 RVA: 0x0049E870 File Offset: 0x0049CA70
+		// Token: 0x0600CAFD RID: 51965 RVA: 0x004A1B68 File Offset: 0x0049FD68
 		public static bool FindValidPosition(out Vector3 newPoint, Entity entity, float minDistance, float maxDistance, bool spawnInSafe, float yOffset = 0f, bool spawnInAir = false)
 		{
 			return ActionBaseSpawn.FindValidPosition(out newPoint, entity.position, minDistance, maxDistance, spawnInSafe, yOffset, spawnInAir, 0f);
 		}
 
-		// Token: 0x0600CA8E RID: 51854 RVA: 0x0049E88C File Offset: 0x0049CA8C
+		// Token: 0x0600CAFE RID: 51966 RVA: 0x004A1B84 File Offset: 0x0049FD84
 		public static bool FindValidPosition(out Vector3 newPoint, Vector3 startPoint, float minDistance, float maxDistance, bool spawnInSafe, float yOffset = 0f, bool spawnInAir = false, float raycastOffset = 0f)
 		{
 			World world = GameManager.Instance.World;
@@ -512,7 +512,7 @@ namespace GameEvent.SequenceActions
 			return true;
 		}
 
-		// Token: 0x0600CA8F RID: 51855 RVA: 0x0049EA3C File Offset: 0x0049CC3C
+		// Token: 0x0600CAFF RID: 51967 RVA: 0x004A1D34 File Offset: 0x0049FF34
 		public Entity SpawnEntity(int spawnedEntityID, Entity target, Vector3 startPoint, float minDistance, float maxDistance, bool spawnInSafe, float yOffset = 0f)
 		{
 			World world = GameManager.Instance.World;
@@ -537,12 +537,12 @@ namespace GameEvent.SequenceActions
 			return entity;
 		}
 
-		// Token: 0x0600CA90 RID: 51856 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600CB00 RID: 51968 RVA: 0x000027FC File Offset: 0x000009FC
 		public virtual void AddPropertiesToSpawnedEntity(Entity entity)
 		{
 		}
 
-		// Token: 0x0600CA91 RID: 51857 RVA: 0x0049EB3E File Offset: 0x0049CD3E
+		// Token: 0x0600CB01 RID: 51969 RVA: 0x004A1E36 File Offset: 0x004A0036
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void OnReset()
 		{
@@ -551,7 +551,7 @@ namespace GameEvent.SequenceActions
 			this.selectedEntityIndex = -1;
 		}
 
-		// Token: 0x0600CA92 RID: 51858 RVA: 0x0049EB58 File Offset: 0x0049CD58
+		// Token: 0x0600CB02 RID: 51970 RVA: 0x004A1E50 File Offset: 0x004A0050
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -580,232 +580,232 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0400988F RID: 39055
+		// Token: 0x040098FA RID: 39162
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string entityNames = "";
 
-		// Token: 0x04009890 RID: 39056
+		// Token: 0x040098FB RID: 39163
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string countText = "";
 
-		// Token: 0x04009891 RID: 39057
+		// Token: 0x040098FC RID: 39164
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public int count = -1;
 
-		// Token: 0x04009892 RID: 39058
+		// Token: 0x040098FD RID: 39165
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool singleChoice;
 
-		// Token: 0x04009893 RID: 39059
+		// Token: 0x040098FE RID: 39166
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float minDistance = 8f;
 
-		// Token: 0x04009894 RID: 39060
+		// Token: 0x040098FF RID: 39167
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float maxDistance = 12f;
 
-		// Token: 0x04009895 RID: 39061
+		// Token: 0x04009900 RID: 39168
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool safeSpawn;
 
-		// Token: 0x04009896 RID: 39062
+		// Token: 0x04009901 RID: 39169
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string targetGroup = "";
 
-		// Token: 0x04009897 RID: 39063
+		// Token: 0x04009902 RID: 39170
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string AddToGroup = "";
 
-		// Token: 0x04009898 RID: 39064
+		// Token: 0x04009903 RID: 39171
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string[] AddToGroups;
 
-		// Token: 0x04009899 RID: 39065
+		// Token: 0x04009904 RID: 39172
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool attackTarget = true;
 
-		// Token: 0x0400989A RID: 39066
+		// Token: 0x04009905 RID: 39173
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool airSpawn;
 
-		// Token: 0x0400989B RID: 39067
+		// Token: 0x04009906 RID: 39174
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool hasSpawned;
 
-		// Token: 0x0400989C RID: 39068
+		// Token: 0x04009907 RID: 39175
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool clearPositionOnComplete;
 
-		// Token: 0x0400989D RID: 39069
+		// Token: 0x04009908 RID: 39176
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public ActionBaseSpawn.SpawnTypes spawnType;
 
-		// Token: 0x0400989E RID: 39070
+		// Token: 0x04009909 RID: 39177
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float yOffset;
 
-		// Token: 0x0400989F RID: 39071
+		// Token: 0x0400990A RID: 39178
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string partyAdditionText = "";
 
-		// Token: 0x040098A0 RID: 39072
+		// Token: 0x0400990B RID: 39179
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool useEntityGroup;
 
-		// Token: 0x040098A1 RID: 39073
+		// Token: 0x0400990C RID: 39180
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string spawnSound = "";
 
-		// Token: 0x040098A2 RID: 39074
+		// Token: 0x0400990D RID: 39181
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropEntityNames = "entity_names";
 
-		// Token: 0x040098A3 RID: 39075
+		// Token: 0x0400990E RID: 39182
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropEntityGroup = "entity_group";
 
-		// Token: 0x040098A4 RID: 39076
+		// Token: 0x0400990F RID: 39183
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropSingleChoice = "single_choice";
 
-		// Token: 0x040098A5 RID: 39077
+		// Token: 0x04009910 RID: 39184
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropSpawnCount = "spawn_count";
 
-		// Token: 0x040098A6 RID: 39078
+		// Token: 0x04009911 RID: 39185
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropMinDistance = "min_distance";
 
-		// Token: 0x040098A7 RID: 39079
+		// Token: 0x04009912 RID: 39186
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropMaxDistance = "max_distance";
 
-		// Token: 0x040098A8 RID: 39080
+		// Token: 0x04009913 RID: 39187
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropSpawnInSafe = "safe_spawn";
 
-		// Token: 0x040098A9 RID: 39081
+		// Token: 0x04009914 RID: 39188
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropTargetGroup = "target_group";
 
-		// Token: 0x040098AA RID: 39082
+		// Token: 0x04009915 RID: 39189
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropAddToGroup = "add_to_group";
 
-		// Token: 0x040098AB RID: 39083
+		// Token: 0x04009916 RID: 39190
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropAttackTarget = "attack_target";
 
-		// Token: 0x040098AC RID: 39084
+		// Token: 0x04009917 RID: 39191
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropSpawnInAir = "air_spawn";
 
-		// Token: 0x040098AD RID: 39085
+		// Token: 0x04009918 RID: 39192
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropSpawnType = "spawn_type";
 
-		// Token: 0x040098AE RID: 39086
+		// Token: 0x04009919 RID: 39193
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropPartyAddition = "party_addition";
 
-		// Token: 0x040098AF RID: 39087
+		// Token: 0x0400991A RID: 39194
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropClearPositionOnComplete = "clear_position_on_complete";
 
-		// Token: 0x040098B0 RID: 39088
+		// Token: 0x0400991B RID: 39195
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropIgnoreSpawnMultiplier = "ignore_multiplier";
 
-		// Token: 0x040098B1 RID: 39089
+		// Token: 0x0400991C RID: 39196
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropYOffset = "yoffset";
 
-		// Token: 0x040098B2 RID: 39090
+		// Token: 0x0400991D RID: 39197
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropRaycastOffset = "raycast_offset";
 
-		// Token: 0x040098B3 RID: 39091
+		// Token: 0x0400991E RID: 39198
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropIsAggressive = "is_aggressive";
 
-		// Token: 0x040098B4 RID: 39092
+		// Token: 0x0400991F RID: 39199
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropSpawnSound = "spawn_sound";
 
-		// Token: 0x040098B5 RID: 39093
+		// Token: 0x04009920 RID: 39200
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public List<int> entityIDs = new List<int>();
 
-		// Token: 0x040098B6 RID: 39094
+		// Token: 0x04009921 RID: 39201
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public int selectedEntityIndex = -1;
 
-		// Token: 0x040098B7 RID: 39095
+		// Token: 0x04009922 RID: 39202
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public int currentCount = 1;
 
-		// Token: 0x040098B8 RID: 39096
+		// Token: 0x04009923 RID: 39203
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float resetTime = 1f;
 
-		// Token: 0x040098B9 RID: 39097
+		// Token: 0x04009924 RID: 39204
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool ignoreMultiplier;
 
-		// Token: 0x040098BA RID: 39098
+		// Token: 0x04009925 RID: 39205
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public Vector3 position = Vector3.zero;
 
-		// Token: 0x040098BB RID: 39099
+		// Token: 0x04009926 RID: 39206
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float raycastOffset;
 
-		// Token: 0x040098BC RID: 39100
+		// Token: 0x04009927 RID: 39207
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool isAggressive = true;
 
-		// Token: 0x040098BD RID: 39101
+		// Token: 0x04009928 RID: 39208
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public ActionBaseSpawn.SpawnUpdateTypes CurrentState;
 
-		// Token: 0x040098BE RID: 39102
+		// Token: 0x04009929 RID: 39209
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public List<ActionBaseSpawn.SpawnEntry> SpawnEntries;
 
-		// Token: 0x020019C9 RID: 6601
+		// Token: 0x020019DB RID: 6619
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public enum SpawnTypes
 		{
-			// Token: 0x040098C0 RID: 39104
+			// Token: 0x0400992B RID: 39211
 			NearTarget,
-			// Token: 0x040098C1 RID: 39105
+			// Token: 0x0400992C RID: 39212
 			Position,
-			// Token: 0x040098C2 RID: 39106
+			// Token: 0x0400992D RID: 39213
 			NearPosition,
-			// Token: 0x040098C3 RID: 39107
+			// Token: 0x0400992E RID: 39214
 			WanderingHorde
 		}
 
-		// Token: 0x020019CA RID: 6602
+		// Token: 0x020019DC RID: 6620
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public enum SpawnUpdateTypes
 		{
-			// Token: 0x040098C5 RID: 39109
+			// Token: 0x04009930 RID: 39216
 			NeedSpawnEntries,
-			// Token: 0x040098C6 RID: 39110
+			// Token: 0x04009931 RID: 39217
 			NeedPosition,
-			// Token: 0x040098C7 RID: 39111
+			// Token: 0x04009932 RID: 39218
 			SpawnEntities
 		}
 
-		// Token: 0x020019CB RID: 6603
+		// Token: 0x020019DD RID: 6621
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public class SpawnEntry
 		{
-			// Token: 0x040098C8 RID: 39112
+			// Token: 0x04009933 RID: 39219
 			public Entity Target;
 
-			// Token: 0x040098C9 RID: 39113
+			// Token: 0x04009934 RID: 39220
 			public int EntityTypeID;
 		}
 	}

@@ -3,16 +3,16 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Rendering.PostProcessing;
 
-// Token: 0x02001200 RID: 4608
+// Token: 0x02001205 RID: 4613
 public static class GameOptionsPlatforms
 {
-	// Token: 0x06009334 RID: 37684 RVA: 0x003790C1 File Offset: 0x003772C1
+	// Token: 0x06009369 RID: 37737 RVA: 0x0037B169 File Offset: 0x00379369
 	public static float GetStreamingMipmapBudget()
 	{
 		return (float)SystemInfo.graphicsMemorySize * 0.9f;
 	}
 
-	// Token: 0x06009335 RID: 37685 RVA: 0x003790D0 File Offset: 0x003772D0
+	// Token: 0x0600936A RID: 37738 RVA: 0x0037B178 File Offset: 0x00379378
 	public static string GetItemIconFilterString()
 	{
 		string text = "mip0";
@@ -23,7 +23,7 @@ public static class GameOptionsPlatforms
 		return text;
 	}
 
-	// Token: 0x06009336 RID: 37686 RVA: 0x00379104 File Offset: 0x00377304
+	// Token: 0x0600936B RID: 37739 RVA: 0x0037B1AC File Offset: 0x003793AC
 	public static int CalcTextureQualityMin()
 	{
 		int systemMemorySize = SystemInfo.systemMemorySize;
@@ -34,7 +34,7 @@ public static class GameOptionsPlatforms
 		return 0;
 	}
 
-	// Token: 0x06009337 RID: 37687 RVA: 0x00379130 File Offset: 0x00377330
+	// Token: 0x0600936C RID: 37740 RVA: 0x0037B1D8 File Offset: 0x003793D8
 	public static GameOptionsPlatforms.GfxPreset CalcDefaultGfxPreset()
 	{
 		if ((DeviceFlag.StandaloneWindows | DeviceFlag.StandaloneLinux | DeviceFlag.StandaloneOSX).IsCurrent())
@@ -78,8 +78,8 @@ public static class GameOptionsPlatforms
 		return GameOptionsPlatforms.GfxPreset.Medium;
 	}
 
-	// Token: 0x170011C2 RID: 4546
-	// (get) Token: 0x06009338 RID: 37688 RVA: 0x00379205 File Offset: 0x00377405
+	// Token: 0x170011C6 RID: 4550
+	// (get) Token: 0x0600936D RID: 37741 RVA: 0x0037B2AD File Offset: 0x003794AD
 	public static int DefaultUpscalerMode
 	{
 		get
@@ -92,7 +92,7 @@ public static class GameOptionsPlatforms
 		}
 	}
 
-	// Token: 0x06009339 RID: 37689 RVA: 0x00379214 File Offset: 0x00377414
+	// Token: 0x0600936E RID: 37742 RVA: 0x0037B2BC File Offset: 0x003794BC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool FindGfxName(string names)
 	{
@@ -112,7 +112,7 @@ public static class GameOptionsPlatforms
 		return false;
 	}
 
-	// Token: 0x0600933A RID: 37690 RVA: 0x00379261 File Offset: 0x00377461
+	// Token: 0x0600936F RID: 37743 RVA: 0x0037B309 File Offset: 0x00379509
 	public static int ApplyTextureFilterLimit(int filter)
 	{
 		if ((float)SystemInfo.graphicsMemorySize < 3200f)
@@ -122,37 +122,37 @@ public static class GameOptionsPlatforms
 		return filter;
 	}
 
-	// Token: 0x02001201 RID: 4609
+	// Token: 0x02001206 RID: 4614
 	public enum GfxPreset
 	{
-		// Token: 0x04006C8D RID: 27789
+		// Token: 0x04006CAB RID: 27819
 		Lowest,
-		// Token: 0x04006C8E RID: 27790
+		// Token: 0x04006CAC RID: 27820
 		Low,
-		// Token: 0x04006C8F RID: 27791
+		// Token: 0x04006CAD RID: 27821
 		Medium,
-		// Token: 0x04006C90 RID: 27792
+		// Token: 0x04006CAE RID: 27822
 		High,
-		// Token: 0x04006C91 RID: 27793
+		// Token: 0x04006CAF RID: 27823
 		Ultra,
-		// Token: 0x04006C92 RID: 27794
+		// Token: 0x04006CB0 RID: 27824
 		Custom,
-		// Token: 0x04006C93 RID: 27795
+		// Token: 0x04006CB1 RID: 27825
 		ConsolePerformance,
-		// Token: 0x04006C94 RID: 27796
+		// Token: 0x04006CB2 RID: 27826
 		LEGACY_ConsolePerformanceFSR,
-		// Token: 0x04006C95 RID: 27797
+		// Token: 0x04006CB3 RID: 27827
 		ConsoleQuality,
-		// Token: 0x04006C96 RID: 27798
+		// Token: 0x04006CB4 RID: 27828
 		LEGACY_ConsoleQualityFSR,
-		// Token: 0x04006C97 RID: 27799
+		// Token: 0x04006CB5 RID: 27829
 		Simplified = 100
 	}
 
-	// Token: 0x02001202 RID: 4610
+	// Token: 0x02001207 RID: 4615
 	public static class UpscalerMode
 	{
-		// Token: 0x0600933B RID: 37691 RVA: 0x00379274 File Offset: 0x00377474
+		// Token: 0x06009370 RID: 37744 RVA: 0x0037B31C File Offset: 0x0037951C
 		public static string ToString(int upscalerSettingValue)
 		{
 			switch (upscalerSettingValue)
@@ -174,22 +174,22 @@ public static class GameOptionsPlatforms
 			}
 		}
 
-		// Token: 0x04006C98 RID: 27800
+		// Token: 0x04006CB6 RID: 27830
 		public const int Off = 0;
 
-		// Token: 0x04006C99 RID: 27801
+		// Token: 0x04006CB7 RID: 27831
 		public const int FSR2 = 1;
 
-		// Token: 0x04006C9A RID: 27802
+		// Token: 0x04006CB8 RID: 27832
 		public const int FSR3 = 2;
 
-		// Token: 0x04006C9B RID: 27803
+		// Token: 0x04006CB9 RID: 27833
 		public const int DynamicResolution = 3;
 
-		// Token: 0x04006C9C RID: 27804
+		// Token: 0x04006CBA RID: 27834
 		public const int Scale = 4;
 
-		// Token: 0x04006C9D RID: 27805
+		// Token: 0x04006CBB RID: 27835
 		public const int DLSS = 5;
 	}
 }

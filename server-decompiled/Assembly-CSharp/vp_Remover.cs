@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001606 RID: 5638
+// Token: 0x0200160B RID: 5643
 public class vp_Remover : MonoBehaviour
 {
-	// Token: 0x0600AF8E RID: 44942 RVA: 0x00417955 File Offset: 0x00415B55
+	// Token: 0x0600AFC7 RID: 44999 RVA: 0x0041A135 File Offset: 0x00418335
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnEnable()
 	{
@@ -14,17 +14,17 @@ public class vp_Remover : MonoBehaviour
 		}, this.m_DestroyTimer);
 	}
 
-	// Token: 0x0600AF8F RID: 44943 RVA: 0x0041797E File Offset: 0x00415B7E
+	// Token: 0x0600AFC8 RID: 45000 RVA: 0x0041A15E File Offset: 0x0041835E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDisable()
 	{
 		this.m_DestroyTimer.Cancel();
 	}
 
-	// Token: 0x040082DE RID: 33502
+	// Token: 0x04008302 RID: 33538
 	public float LifeTime = 10f;
 
-	// Token: 0x040082DF RID: 33503
+	// Token: 0x04008303 RID: 33539
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_Timer.Handle m_DestroyTimer = new vp_Timer.Handle();

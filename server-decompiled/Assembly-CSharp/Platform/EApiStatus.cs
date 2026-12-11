@@ -2,16 +2,16 @@
 
 namespace Platform
 {
-	// Token: 0x02001BD8 RID: 7128
+	// Token: 0x02001BEA RID: 7146
 	public enum EApiStatus
 	{
-		// Token: 0x0400A260 RID: 41568
+		// Token: 0x0400A2CC RID: 41676
 		Ok,
-		// Token: 0x0400A261 RID: 41569
+		// Token: 0x0400A2CD RID: 41677
 		PermanentError,
-		// Token: 0x0400A262 RID: 41570
+		// Token: 0x0400A2CE RID: 41678
 		TemporaryError,
-		// Token: 0x0400A263 RID: 41571
+		// Token: 0x0400A2CF RID: 41679
 		Uninitialized
 	}
 }

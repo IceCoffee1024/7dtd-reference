@@ -3,17 +3,17 @@ using System.Collections;
 using System.Diagnostics;
 using UnityEngine;
 
-// Token: 0x02000B4F RID: 2895
+// Token: 0x02000B50 RID: 2896
 public class ChunkProviderGenerateWorldFromImage : ChunkProviderGenerateWorld
 {
-	// Token: 0x06005725 RID: 22309 RVA: 0x00219448 File Offset: 0x00217648
+	// Token: 0x06005745 RID: 22341 RVA: 0x0021A6A0 File Offset: 0x002188A0
 	public ChunkProviderGenerateWorldFromImage(string _levelName, PathAbstractions.AbstractedLocation _worldLocation, bool _bLoadDTM = true)
 		: base(_levelName, _worldLocation, false)
 	{
 		this.bLoadDTM = _bLoadDTM;
 	}
 
-	// Token: 0x06005726 RID: 22310 RVA: 0x0021945A File Offset: 0x0021765A
+	// Token: 0x06005746 RID: 22342 RVA: 0x0021A6B2 File Offset: 0x002188B2
 	public override void Cleanup()
 	{
 		HeightMap heightMap = this.heightMap;
@@ -31,7 +31,7 @@ public class ChunkProviderGenerateWorldFromImage : ChunkProviderGenerateWorld
 		base.Cleanup();
 	}
 
-	// Token: 0x06005727 RID: 22311 RVA: 0x00219492 File Offset: 0x00217692
+	// Token: 0x06005747 RID: 22343 RVA: 0x0021A6EA File Offset: 0x002188EA
 	public override IEnumerator Init(World _world)
 	{
 		if (this.bLoadDTM)
@@ -77,7 +77,7 @@ public class ChunkProviderGenerateWorldFromImage : ChunkProviderGenerateWorld
 		yield break;
 	}
 
-	// Token: 0x06005728 RID: 22312 RVA: 0x002194A8 File Offset: 0x002176A8
+	// Token: 0x06005748 RID: 22344 RVA: 0x0021A700 File Offset: 0x00218900
 	[PublicizedFrom(EAccessModifier.Private)]
 	public unsafe void loadDTM()
 	{
@@ -122,7 +122,7 @@ public class ChunkProviderGenerateWorldFromImage : ChunkProviderGenerateWorld
 		Resources.UnloadAsset(texture2D);
 	}
 
-	// Token: 0x06005729 RID: 22313 RVA: 0x002196E8 File Offset: 0x002178E8
+	// Token: 0x06005749 RID: 22345 RVA: 0x0021A940 File Offset: 0x00218B40
 	public override void ReloadAllChunks()
 	{
 		this.loadDTM();
@@ -130,13 +130,13 @@ public class ChunkProviderGenerateWorldFromImage : ChunkProviderGenerateWorld
 		base.ReloadAllChunks();
 	}
 
-	// Token: 0x0600572A RID: 22314 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x0600574A RID: 22346 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override EnumChunkProviderId GetProviderId()
 	{
 		return EnumChunkProviderId.GenerateFromDtm;
 	}
 
-	// Token: 0x0600572B RID: 22315 RVA: 0x0021973C File Offset: 0x0021793C
+	// Token: 0x0600574B RID: 22347 RVA: 0x0021A994 File Offset: 0x00218B94
 	public override bool GetWorldExtent(out Vector3i _minSize, out Vector3i _maxSize)
 	{
 		_minSize = new Vector3i(this.m_Dtm.MinPos.x, 0, this.m_Dtm.MinPos.y);
@@ -144,7 +144,7 @@ public class ChunkProviderGenerateWorldFromImage : ChunkProviderGenerateWorld
 		return true;
 	}
 
-	// Token: 0x0600572C RID: 22316 RVA: 0x002197A8 File Offset: 0x002179A8
+	// Token: 0x0600574C RID: 22348 RVA: 0x0021AA00 File Offset: 0x00218C00
 	public override int GetPOIBlockIdOverride(int _x, int _z)
 	{
 		WorldDecoratorPOIFromImage worldDecoratorPOIFromImage = (WorldDecoratorPOIFromImage)this.m_Decorators[0];
@@ -168,7 +168,7 @@ public class ChunkProviderGenerateWorldFromImage : ChunkProviderGenerateWorld
 		return poiForColor.m_BlockValue.type;
 	}
 
-	// Token: 0x0600572D RID: 22317 RVA: 0x0021982C File Offset: 0x00217A2C
+	// Token: 0x0600574D RID: 22349 RVA: 0x0021AA84 File Offset: 0x00218C84
 	public override float GetPOIHeightOverride(int x, int z)
 	{
 		WorldDecoratorPOIFromImage worldDecoratorPOIFromImage = (WorldDecoratorPOIFromImage)this.m_Decorators[0];
@@ -190,18 +190,18 @@ public class ChunkProviderGenerateWorldFromImage : ChunkProviderGenerateWorld
 		return (float)poiForColor.m_YPosFill;
 	}
 
-	// Token: 0x040043A7 RID: 17319
+	// Token: 0x040043B8 RID: 17336
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ArrayWithOffset<byte> m_Dtm;
 
-	// Token: 0x040043A8 RID: 17320
+	// Token: 0x040043B9 RID: 17337
 	public IBackedArray<ushort> rawdata;
 
-	// Token: 0x040043A9 RID: 17321
+	// Token: 0x040043BA RID: 17338
 	[PublicizedFrom(EAccessModifier.Private)]
 	public HeightMap heightMap;
 
-	// Token: 0x040043AA RID: 17322
+	// Token: 0x040043BB RID: 17339
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bLoadDTM;
 }

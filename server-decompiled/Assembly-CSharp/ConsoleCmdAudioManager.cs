@@ -3,19 +3,19 @@ using System.Collections.Generic;
 using Audio;
 using UnityEngine.Scripting;
 
-// Token: 0x020001EA RID: 490
+// Token: 0x020001E9 RID: 489
 [Preserve]
 public class ConsoleCmdAudioManager : ConsoleCmdAbstract
 {
-	// Token: 0x06000EF3 RID: 3827 RVA: 0x00061797 File Offset: 0x0005F997
+	// Token: 0x06000EFD RID: 3837 RVA: 0x00061773 File Offset: 0x0005F973
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "audio" };
 	}
 
-	// Token: 0x17000132 RID: 306
-	// (get) Token: 0x06000EF4 RID: 3828 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000131 RID: 305
+	// (get) Token: 0x06000EFE RID: 3838 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedInMainMenu
 	{
 		get
@@ -24,28 +24,28 @@ public class ConsoleCmdAudioManager : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06000EF5 RID: 3829 RVA: 0x000617A7 File Offset: 0x0005F9A7
+	// Token: 0x06000EFF RID: 3839 RVA: 0x00061783 File Offset: 0x0005F983
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Watch audio stats";
 	}
 
-	// Token: 0x06000EF6 RID: 3830 RVA: 0x000617AE File Offset: 0x0005F9AE
+	// Token: 0x06000F00 RID: 3840 RVA: 0x0006178A File Offset: 0x0005F98A
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Just type audio and hit enter for the info.\n";
 	}
 
-	// Token: 0x06000EF7 RID: 3831 RVA: 0x000617B5 File Offset: 0x0005F9B5
+	// Token: 0x06000F01 RID: 3841 RVA: 0x00061791 File Offset: 0x0005F991
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DisplayHelp()
 	{
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("No help yet");
 	}
 
-	// Token: 0x06000EF8 RID: 3832 RVA: 0x000617C8 File Offset: 0x0005F9C8
+	// Token: 0x06000F02 RID: 3842 RVA: 0x000617A4 File Offset: 0x0005F9A4
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count == 0)

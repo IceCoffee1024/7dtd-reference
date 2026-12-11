@@ -2,12 +2,12 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F26 RID: 3878
+// Token: 0x02000F28 RID: 3880
 [Preserve]
 public class XUiC_CraftingInfoWindow : XUiC_InfoWindow
 {
-	// Token: 0x17000E47 RID: 3655
-	// (get) Token: 0x060078F2 RID: 30962 RVA: 0x002DD444 File Offset: 0x002DB644
+	// Token: 0x17000E49 RID: 3657
+	// (get) Token: 0x06007917 RID: 30999 RVA: 0x002DEB38 File Offset: 0x002DCD38
 	public int SelectedCraftingTier
 	{
 		get
@@ -16,7 +16,7 @@ public class XUiC_CraftingInfoWindow : XUiC_InfoWindow
 		}
 	}
 
-	// Token: 0x060078F3 RID: 30963 RVA: 0x002DD44C File Offset: 0x002DB64C
+	// Token: 0x06007918 RID: 31000 RVA: 0x002DEB40 File Offset: 0x002DCD40
 	public override void Init()
 	{
 		base.Init();
@@ -54,7 +54,7 @@ public class XUiC_CraftingInfoWindow : XUiC_InfoWindow
 		this.unlockByList = base.GetChildByType<XUiC_UnlockByList>();
 	}
 
-	// Token: 0x060078F4 RID: 30964 RVA: 0x002DD653 File Offset: 0x002DB853
+	// Token: 0x06007919 RID: 31001 RVA: 0x002DED47 File Offset: 0x002DCF47
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SubtractQualityButton_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -65,7 +65,7 @@ public class XUiC_CraftingInfoWindow : XUiC_InfoWindow
 		}
 	}
 
-	// Token: 0x060078F5 RID: 30965 RVA: 0x002DD673 File Offset: 0x002DB873
+	// Token: 0x0600791A RID: 31002 RVA: 0x002DED67 File Offset: 0x002DCF67
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void AddQualityButton_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -76,7 +76,7 @@ public class XUiC_CraftingInfoWindow : XUiC_InfoWindow
 		}
 	}
 
-	// Token: 0x060078F6 RID: 30966 RVA: 0x002DD698 File Offset: 0x002DB898
+	// Token: 0x0600791B RID: 31003 RVA: 0x002DED8C File Offset: 0x002DCF8C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetSelectedButtonByType(XUiC_CraftingInfoWindow.TabTypes tabType)
 	{
@@ -85,7 +85,7 @@ public class XUiC_CraftingInfoWindow : XUiC_InfoWindow
 		((XUiV_Button)this.unlockedByButton.ViewComponent).Selected = tabType == XUiC_CraftingInfoWindow.TabTypes.UnlockedBy;
 	}
 
-	// Token: 0x060078F7 RID: 30967 RVA: 0x002DD6F0 File Offset: 0x002DB8F0
+	// Token: 0x0600791C RID: 31004 RVA: 0x002DEDE4 File Offset: 0x002DCFE4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void IngredientsButton_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -94,7 +94,7 @@ public class XUiC_CraftingInfoWindow : XUiC_InfoWindow
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060078F8 RID: 30968 RVA: 0x002DD70C File Offset: 0x002DB90C
+	// Token: 0x0600791D RID: 31005 RVA: 0x002DEE00 File Offset: 0x002DD000
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DescriptionButton_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -103,7 +103,7 @@ public class XUiC_CraftingInfoWindow : XUiC_InfoWindow
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060078F9 RID: 30969 RVA: 0x002DD728 File Offset: 0x002DB928
+	// Token: 0x0600791E RID: 31006 RVA: 0x002DEE1C File Offset: 0x002DD01C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UnlockedByButton_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -112,7 +112,7 @@ public class XUiC_CraftingInfoWindow : XUiC_InfoWindow
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060078FA RID: 30970 RVA: 0x002DD744 File Offset: 0x002DB944
+	// Token: 0x0600791F RID: 31007 RVA: 0x002DEE38 File Offset: 0x002DD038
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -123,7 +123,7 @@ public class XUiC_CraftingInfoWindow : XUiC_InfoWindow
 		}
 	}
 
-	// Token: 0x060078FB RID: 30971 RVA: 0x002DD79C File Offset: 0x002DB99C
+	// Token: 0x06007920 RID: 31008 RVA: 0x002DEE90 File Offset: 0x002DD090
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -134,14 +134,14 @@ public class XUiC_CraftingInfoWindow : XUiC_InfoWindow
 		}
 	}
 
-	// Token: 0x060078FC RID: 30972 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x06007921 RID: 31009 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PlayerInventory_OnItemsChanged()
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060078FD RID: 30973 RVA: 0x002DD7F4 File Offset: 0x002DB9F4
+	// Token: 0x06007922 RID: 31010 RVA: 0x002DEEE8 File Offset: 0x002DD0E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleOnCountChanged(XUiController _sender, OnCountChangedEventArgs _e)
 	{
@@ -149,7 +149,7 @@ public class XUiC_CraftingInfoWindow : XUiC_InfoWindow
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060078FE RID: 30974 RVA: 0x002DD809 File Offset: 0x002DBA09
+	// Token: 0x06007923 RID: 31011 RVA: 0x002DEEFD File Offset: 0x002DD0FD
 	public override void Deselect()
 	{
 		if (this.selectedEntry != null)
@@ -158,7 +158,7 @@ public class XUiC_CraftingInfoWindow : XUiC_InfoWindow
 		}
 	}
 
-	// Token: 0x060078FF RID: 30975 RVA: 0x002DD820 File Offset: 0x002DBA20
+	// Token: 0x06007924 RID: 31012 RVA: 0x002DEF14 File Offset: 0x002DD114
 	public void SetCategory(string category)
 	{
 		if (this.categoryList != null)
@@ -175,7 +175,7 @@ public class XUiC_CraftingInfoWindow : XUiC_InfoWindow
 		}
 	}
 
-	// Token: 0x06007900 RID: 30976 RVA: 0x002DD888 File Offset: 0x002DBA88
+	// Token: 0x06007925 RID: 31013 RVA: 0x002DEF7C File Offset: 0x002DD17C
 	public override void Update(float _dt)
 	{
 		if (!this.windowGroup.isShowing)
@@ -276,7 +276,7 @@ public class XUiC_CraftingInfoWindow : XUiC_InfoWindow
 		}
 	}
 
-	// Token: 0x06007901 RID: 30977 RVA: 0x002DDC00 File Offset: 0x002DBE00
+	// Token: 0x06007926 RID: 31014 RVA: 0x002DF2F4 File Offset: 0x002DD4F4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -600,7 +600,7 @@ public class XUiC_CraftingInfoWindow : XUiC_InfoWindow
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x06007902 RID: 30978 RVA: 0x002DE3F0 File Offset: 0x002DC5F0
+	// Token: 0x06007927 RID: 31015 RVA: 0x002DFAE4 File Offset: 0x002DDCE4
 	public void SetRecipe(XUiC_RecipeEntry _recipeEntry)
 	{
 		this.selectedEntry = _recipeEntry;
@@ -629,7 +629,7 @@ public class XUiC_CraftingInfoWindow : XUiC_InfoWindow
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007903 RID: 30979 RVA: 0x002DE48E File Offset: 0x002DC68E
+	// Token: 0x06007928 RID: 31016 RVA: 0x002DFB82 File Offset: 0x002DDD82
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleRecipeChanged(Recipe _recipe, XUiC_RecipeEntry _recipeEntry)
 	{
@@ -640,7 +640,7 @@ public class XUiC_CraftingInfoWindow : XUiC_InfoWindow
 		this.SetRecipe(_recipeEntry);
 	}
 
-	// Token: 0x06007904 RID: 30980 RVA: 0x002DE4B0 File Offset: 0x002DC6B0
+	// Token: 0x06007929 RID: 31017 RVA: 0x002DFBA4 File Offset: 0x002DDDA4
 	public override bool ParseAttribute(string attribute, string value)
 	{
 		if (base.ParseAttribute(attribute, value))
@@ -670,7 +670,7 @@ public class XUiC_CraftingInfoWindow : XUiC_InfoWindow
 		return true;
 	}
 
-	// Token: 0x06007905 RID: 30981 RVA: 0x002DE52E File Offset: 0x002DC72E
+	// Token: 0x0600792A RID: 31018 RVA: 0x002DFC22 File Offset: 0x002DDE22
 	public void RefreshRecipe()
 	{
 		if (this.recipeCraftCount != null)
@@ -679,165 +679,165 @@ public class XUiC_CraftingInfoWindow : XUiC_InfoWindow
 		}
 	}
 
-	// Token: 0x040059A1 RID: 22945
+	// Token: 0x040059B6 RID: 22966
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Recipe recipe;
 
-	// Token: 0x040059A2 RID: 22946
+	// Token: 0x040059B7 RID: 22967
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int craftCount;
 
-	// Token: 0x040059A3 RID: 22947
+	// Token: 0x040059B8 RID: 22968
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int selectedCraftingTier = 1;
 
-	// Token: 0x040059A4 RID: 22948
+	// Token: 0x040059B9 RID: 22969
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int selectedMaxCraftingTier = 1;
 
-	// Token: 0x040059A5 RID: 22949
+	// Token: 0x040059BA RID: 22970
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Recipe lastRecipeSelected;
 
-	// Token: 0x040059A6 RID: 22950
-	public XUiC_CraftingInfoWindow.TabTypes TabType;
-
-	// Token: 0x040059A7 RID: 22951
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiC_RecipeEntry selectedEntry;
-
-	// Token: 0x040059A8 RID: 22952
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiController itemPreview;
-
-	// Token: 0x040059A9 RID: 22953
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiController windowName;
-
-	// Token: 0x040059AA RID: 22954
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiController windowIcon;
-
-	// Token: 0x040059AB RID: 22955
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiController description;
-
-	// Token: 0x040059AC RID: 22956
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiController craftingTime;
-
-	// Token: 0x040059AD RID: 22957
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiController requiredToolOverlay;
-
-	// Token: 0x040059AE RID: 22958
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiController requiredToolCheckmark;
-
-	// Token: 0x040059AF RID: 22959
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiController requiredToolText;
-
-	// Token: 0x040059B0 RID: 22960
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiC_IngredientList ingredientList;
-
-	// Token: 0x040059B1 RID: 22961
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiC_UnlockByList unlockByList;
-
-	// Token: 0x040059B2 RID: 22962
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiC_CategoryList categoryList;
-
-	// Token: 0x040059B3 RID: 22963
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiC_ItemActionList actionItemList;
-
-	// Token: 0x040059B4 RID: 22964
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiC_RecipeList recipeList;
-
-	// Token: 0x040059B5 RID: 22965
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiC_InfoWindow emptyInfoWindow;
-
-	// Token: 0x040059B6 RID: 22966
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiC_ItemInfoWindow itemInfoWindow;
-
-	// Token: 0x040059B7 RID: 22967
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiC_RecipeCraftCount recipeCraftCount;
-
-	// Token: 0x040059B8 RID: 22968
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiController ingredientsButton;
-
-	// Token: 0x040059B9 RID: 22969
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiController descriptionButton;
-
-	// Token: 0x040059BA RID: 22970
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiController unlockedByButton;
-
 	// Token: 0x040059BB RID: 22971
-	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiController addQualityButton;
+	public XUiC_CraftingInfoWindow.TabTypes TabType;
 
 	// Token: 0x040059BC RID: 22972
 	[PublicizedFrom(EAccessModifier.Private)]
-	public XUiController subtractQualityButton;
+	public XUiC_RecipeEntry selectedEntry;
 
 	// Token: 0x040059BD RID: 22973
 	[PublicizedFrom(EAccessModifier.Private)]
-	public readonly CachedStringFormatterXuiRgbaColor itemicontintcolorFormatter = new CachedStringFormatterXuiRgbaColor();
+	public XUiController itemPreview;
 
 	// Token: 0x040059BE RID: 22974
 	[PublicizedFrom(EAccessModifier.Private)]
-	public readonly CachedStringFormatter<float> craftingtimeFormatter = new CachedStringFormatter<float>((float _time) => string.Format("{0:00}:{1:00}", (int)(_time / 60f), (int)(_time % 60f)));
+	public XUiController windowName;
 
 	// Token: 0x040059BF RID: 22975
 	[PublicizedFrom(EAccessModifier.Private)]
-	public readonly CachedStringFormatterXuiRgbaColor durabilitycolorFormatter = new CachedStringFormatterXuiRgbaColor();
+	public XUiController windowIcon;
 
 	// Token: 0x040059C0 RID: 22976
 	[PublicizedFrom(EAccessModifier.Private)]
-	public readonly CachedStringFormatterFloat durabilityfillFormatter = new CachedStringFormatterFloat(null);
+	public XUiController description;
 
 	// Token: 0x040059C1 RID: 22977
 	[PublicizedFrom(EAccessModifier.Private)]
-	public readonly CachedStringFormatterInt durabilitytextFormatter = new CachedStringFormatterInt();
+	public XUiController craftingTime;
 
 	// Token: 0x040059C2 RID: 22978
 	[PublicizedFrom(EAccessModifier.Private)]
-	public readonly CachedStringFormatterXuiRgbaColor altitemtypeiconcolorFormatter = new CachedStringFormatterXuiRgbaColor();
+	public XUiController requiredToolOverlay;
 
 	// Token: 0x040059C3 RID: 22979
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Color validColor;
+	public XUiController requiredToolCheckmark;
 
 	// Token: 0x040059C4 RID: 22980
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Color invalidColor;
+	public XUiController requiredToolText;
 
 	// Token: 0x040059C5 RID: 22981
 	[PublicizedFrom(EAccessModifier.Private)]
-	public string validSprite;
+	public XUiC_IngredientList ingredientList;
 
 	// Token: 0x040059C6 RID: 22982
 	[PublicizedFrom(EAccessModifier.Private)]
+	public XUiC_UnlockByList unlockByList;
+
+	// Token: 0x040059C7 RID: 22983
+	[PublicizedFrom(EAccessModifier.Private)]
+	public XUiC_CategoryList categoryList;
+
+	// Token: 0x040059C8 RID: 22984
+	[PublicizedFrom(EAccessModifier.Private)]
+	public XUiC_ItemActionList actionItemList;
+
+	// Token: 0x040059C9 RID: 22985
+	[PublicizedFrom(EAccessModifier.Private)]
+	public XUiC_RecipeList recipeList;
+
+	// Token: 0x040059CA RID: 22986
+	[PublicizedFrom(EAccessModifier.Private)]
+	public XUiC_InfoWindow emptyInfoWindow;
+
+	// Token: 0x040059CB RID: 22987
+	[PublicizedFrom(EAccessModifier.Private)]
+	public XUiC_ItemInfoWindow itemInfoWindow;
+
+	// Token: 0x040059CC RID: 22988
+	[PublicizedFrom(EAccessModifier.Private)]
+	public XUiC_RecipeCraftCount recipeCraftCount;
+
+	// Token: 0x040059CD RID: 22989
+	[PublicizedFrom(EAccessModifier.Private)]
+	public XUiController ingredientsButton;
+
+	// Token: 0x040059CE RID: 22990
+	[PublicizedFrom(EAccessModifier.Private)]
+	public XUiController descriptionButton;
+
+	// Token: 0x040059CF RID: 22991
+	[PublicizedFrom(EAccessModifier.Private)]
+	public XUiController unlockedByButton;
+
+	// Token: 0x040059D0 RID: 22992
+	[PublicizedFrom(EAccessModifier.Private)]
+	public XUiController addQualityButton;
+
+	// Token: 0x040059D1 RID: 22993
+	[PublicizedFrom(EAccessModifier.Private)]
+	public XUiController subtractQualityButton;
+
+	// Token: 0x040059D2 RID: 22994
+	[PublicizedFrom(EAccessModifier.Private)]
+	public readonly CachedStringFormatterXuiRgbaColor itemicontintcolorFormatter = new CachedStringFormatterXuiRgbaColor();
+
+	// Token: 0x040059D3 RID: 22995
+	[PublicizedFrom(EAccessModifier.Private)]
+	public readonly CachedStringFormatter<float> craftingtimeFormatter = new CachedStringFormatter<float>((float _time) => string.Format("{0:00}:{1:00}", (int)(_time / 60f), (int)(_time % 60f)));
+
+	// Token: 0x040059D4 RID: 22996
+	[PublicizedFrom(EAccessModifier.Private)]
+	public readonly CachedStringFormatterXuiRgbaColor durabilitycolorFormatter = new CachedStringFormatterXuiRgbaColor();
+
+	// Token: 0x040059D5 RID: 22997
+	[PublicizedFrom(EAccessModifier.Private)]
+	public readonly CachedStringFormatterFloat durabilityfillFormatter = new CachedStringFormatterFloat(null);
+
+	// Token: 0x040059D6 RID: 22998
+	[PublicizedFrom(EAccessModifier.Private)]
+	public readonly CachedStringFormatterInt durabilitytextFormatter = new CachedStringFormatterInt();
+
+	// Token: 0x040059D7 RID: 22999
+	[PublicizedFrom(EAccessModifier.Private)]
+	public readonly CachedStringFormatterXuiRgbaColor altitemtypeiconcolorFormatter = new CachedStringFormatterXuiRgbaColor();
+
+	// Token: 0x040059D8 RID: 23000
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Color validColor;
+
+	// Token: 0x040059D9 RID: 23001
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Color invalidColor;
+
+	// Token: 0x040059DA RID: 23002
+	[PublicizedFrom(EAccessModifier.Private)]
+	public string validSprite;
+
+	// Token: 0x040059DB RID: 23003
+	[PublicizedFrom(EAccessModifier.Private)]
 	public string invalidSprite;
 
-	// Token: 0x02000F27 RID: 3879
+	// Token: 0x02000F29 RID: 3881
 	public enum TabTypes
 	{
-		// Token: 0x040059C8 RID: 22984
+		// Token: 0x040059DD RID: 23005
 		Ingredients,
-		// Token: 0x040059C9 RID: 22985
+		// Token: 0x040059DE RID: 23006
 		Description,
-		// Token: 0x040059CA RID: 22986
+		// Token: 0x040059DF RID: 23007
 		UnlockedBy
 	}
 }

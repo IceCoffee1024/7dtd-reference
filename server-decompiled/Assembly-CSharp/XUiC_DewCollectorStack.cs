@@ -2,13 +2,13 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F3C RID: 3900
+// Token: 0x02000F3E RID: 3902
 [Preserve]
 public class XUiC_DewCollectorStack : XUiC_RequiredItemStack
 {
-	// Token: 0x17000E57 RID: 3671
-	// (get) Token: 0x060079A8 RID: 31144 RVA: 0x002E1194 File Offset: 0x002DF394
-	// (set) Token: 0x060079A9 RID: 31145 RVA: 0x002E119C File Offset: 0x002DF39C
+	// Token: 0x17000E59 RID: 3673
+	// (get) Token: 0x060079CD RID: 31181 RVA: 0x002E2888 File Offset: 0x002E0A88
+	// (set) Token: 0x060079CE RID: 31182 RVA: 0x002E2890 File Offset: 0x002E0A90
 	public bool IsModded
 	{
 		get
@@ -22,9 +22,9 @@ public class XUiC_DewCollectorStack : XUiC_RequiredItemStack
 		}
 	}
 
-	// Token: 0x17000E58 RID: 3672
-	// (get) Token: 0x060079AA RID: 31146 RVA: 0x002E11C1 File Offset: 0x002DF3C1
-	// (set) Token: 0x060079AB RID: 31147 RVA: 0x002E11C9 File Offset: 0x002DF3C9
+	// Token: 0x17000E5A RID: 3674
+	// (get) Token: 0x060079CF RID: 31183 RVA: 0x002E28B5 File Offset: 0x002E0AB5
+	// (set) Token: 0x060079D0 RID: 31184 RVA: 0x002E28BD File Offset: 0x002E0ABD
 	public float FillAmount
 	{
 		get
@@ -40,7 +40,7 @@ public class XUiC_DewCollectorStack : XUiC_RequiredItemStack
 		}
 	}
 
-	// Token: 0x060079AC RID: 31148 RVA: 0x002E11DC File Offset: 0x002DF3DC
+	// Token: 0x060079D1 RID: 31185 RVA: 0x002E28D0 File Offset: 0x002E0AD0
 	public override void Init()
 	{
 		base.Init();
@@ -51,7 +51,7 @@ public class XUiC_DewCollectorStack : XUiC_RequiredItemStack
 		}
 	}
 
-	// Token: 0x060079AD RID: 31149 RVA: 0x002E1210 File Offset: 0x002DF410
+	// Token: 0x060079D2 RID: 31186 RVA: 0x002E2904 File Offset: 0x002E0B04
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -72,7 +72,7 @@ public class XUiC_DewCollectorStack : XUiC_RequiredItemStack
 		base.ViewComponent.IsNavigatable = !base.ItemStack.IsEmpty();
 	}
 
-	// Token: 0x060079AE RID: 31150 RVA: 0x002E12BC File Offset: 0x002DF4BC
+	// Token: 0x060079D3 RID: 31187 RVA: 0x002E29B0 File Offset: 0x002E0BB0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -115,21 +115,21 @@ public class XUiC_DewCollectorStack : XUiC_RequiredItemStack
 		return true;
 	}
 
-	// Token: 0x060079AF RID: 31151 RVA: 0x002E13CE File Offset: 0x002DF5CE
+	// Token: 0x060079D4 RID: 31188 RVA: 0x002E2AC2 File Offset: 0x002E0CC2
 	public void SetStandardFillColor(string colorString)
 	{
 		this.standardFillColorString = colorString;
 		this.standardFillColor = StringParsers.ParseColor32(this.standardFillColorString);
 	}
 
-	// Token: 0x060079B0 RID: 31152 RVA: 0x002E13E8 File Offset: 0x002DF5E8
+	// Token: 0x060079D5 RID: 31189 RVA: 0x002E2ADC File Offset: 0x002E0CDC
 	public void SetModdedFillColor(string colorString)
 	{
 		this.moddedFillColorString = colorString;
 		this.moddedFillColor = StringParsers.ParseColor32(this.moddedFillColorString);
 	}
 
-	// Token: 0x060079B1 RID: 31153 RVA: 0x002E1404 File Offset: 0x002DF604
+	// Token: 0x060079D6 RID: 31190 RVA: 0x002E2AF8 File Offset: 0x002E0CF8
 	public override bool ParseAttribute(string name, string value)
 	{
 		bool flag = base.ParseAttribute(name, value);
@@ -154,7 +154,7 @@ public class XUiC_DewCollectorStack : XUiC_RequiredItemStack
 		return flag;
 	}
 
-	// Token: 0x060079B2 RID: 31154 RVA: 0x002E1472 File Offset: 0x002DF672
+	// Token: 0x060079D7 RID: 31191 RVA: 0x002E2B66 File Offset: 0x002E0D66
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnHovered(bool _isOver)
 	{
@@ -166,62 +166,62 @@ public class XUiC_DewCollectorStack : XUiC_RequiredItemStack
 		base.OnHovered(_isOver);
 	}
 
-	// Token: 0x060079B3 RID: 31155 RVA: 0x002E1490 File Offset: 0x002DF690
+	// Token: 0x060079D8 RID: 31192 RVA: 0x002E2B84 File Offset: 0x002E0D84
 	public void SetSprite(string sprite)
 	{
 		this.fillIcon.SpriteName = sprite;
 	}
 
-	// Token: 0x04005A28 RID: 23080
+	// Token: 0x04005A3D RID: 23101
 	public bool IsCurrentStack;
 
-	// Token: 0x04005A29 RID: 23081
+	// Token: 0x04005A3E RID: 23102
 	public bool IsBlocked;
 
-	// Token: 0x04005A2A RID: 23082
+	// Token: 0x04005A3F RID: 23103
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isModded;
 
-	// Token: 0x04005A2B RID: 23083
+	// Token: 0x04005A40 RID: 23104
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiV_Sprite fillIcon;
 
-	// Token: 0x04005A2C RID: 23084
+	// Token: 0x04005A41 RID: 23105
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public TileEntityCollector tileEntity;
 
-	// Token: 0x04005A2D RID: 23085
+	// Token: 0x04005A42 RID: 23106
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string standardFillColorString = "202,190,33,255";
 
-	// Token: 0x04005A2E RID: 23086
+	// Token: 0x04005A43 RID: 23107
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color standardFillColor = new Color32(202, 190, 33, byte.MaxValue);
 
-	// Token: 0x04005A2F RID: 23087
+	// Token: 0x04005A44 RID: 23108
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string moddedFillColorString = "0,173,216,255";
 
-	// Token: 0x04005A30 RID: 23088
+	// Token: 0x04005A45 RID: 23109
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color moddedFillColor = new Color32(0, 173, 216, byte.MaxValue);
 
-	// Token: 0x04005A31 RID: 23089
+	// Token: 0x04005A46 RID: 23110
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color disabledColor = new Color32(64, 64, 64, byte.MaxValue);
 
-	// Token: 0x04005A32 RID: 23090
+	// Token: 0x04005A47 RID: 23111
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color blockedColor = new Color32(byte.MaxValue, 0, 0, byte.MaxValue);
 
-	// Token: 0x04005A33 RID: 23091
+	// Token: 0x04005A48 RID: 23112
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color currentFillColor;
 
-	// Token: 0x04005A34 RID: 23092
+	// Token: 0x04005A49 RID: 23113
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float fillAmount = -1f;
 
-	// Token: 0x04005A35 RID: 23093
+	// Token: 0x04005A4A RID: 23114
 	public float MaxFill = 15f;
 }

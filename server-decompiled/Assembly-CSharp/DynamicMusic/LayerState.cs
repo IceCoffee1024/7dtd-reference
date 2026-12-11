@@ -3,11 +3,11 @@ using MusicUtils.Enums;
 
 namespace DynamicMusic
 {
-	// Token: 0x02001A99 RID: 6809
+	// Token: 0x02001AAB RID: 6827
 	public class LayerState : ICountable
 	{
-		// Token: 0x170019D3 RID: 6611
-		// (get) Token: 0x0600CE36 RID: 52790 RVA: 0x00020119 File Offset: 0x0001E319
+		// Token: 0x170019E9 RID: 6633
+		// (get) Token: 0x0600CEA6 RID: 52902 RVA: 0x0001FF61 File Offset: 0x0001E161
 		public int Count
 		{
 			get
@@ -16,13 +16,13 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x0600CE37 RID: 52791 RVA: 0x004AFA07 File Offset: 0x004ADC07
+		// Token: 0x0600CEA7 RID: 52903 RVA: 0x004B2D3F File Offset: 0x004B0F3F
 		public LayerState(Func<float, LayerStateType> _getFunc)
 		{
 			this.Get = _getFunc;
 		}
 
-		// Token: 0x04009C9E RID: 40094
+		// Token: 0x04009D09 RID: 40201
 		public readonly Func<float, LayerStateType> Get;
 	}
 }

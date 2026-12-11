@@ -6,30 +6,30 @@ using UnityEngine;
 
 namespace XMLEditing
 {
-	// Token: 0x02001697 RID: 5783
+	// Token: 0x0200169C RID: 5788
 	public class BlockNodeMap : IEnumerable<KeyValuePair<string, BlockNode>>, IEnumerable
 	{
-		// Token: 0x0600B4FC RID: 46332 RVA: 0x0043A6BE File Offset: 0x004388BE
+		// Token: 0x0600B535 RID: 46389 RVA: 0x0043CEAA File Offset: 0x0043B0AA
 		public IEnumerator<KeyValuePair<string, BlockNode>> GetEnumerator()
 		{
 			return this.blockNodes.GetEnumerator();
 		}
 
-		// Token: 0x0600B4FD RID: 46333 RVA: 0x0043A6BE File Offset: 0x004388BE
+		// Token: 0x0600B536 RID: 46390 RVA: 0x0043CEAA File Offset: 0x0043B0AA
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator System.Collections.IEnumerable.GetEnumerator()
 		{
 			return this.blockNodes.GetEnumerator();
 		}
 
-		// Token: 0x0600B4FE RID: 46334 RVA: 0x0043A6D0 File Offset: 0x004388D0
+		// Token: 0x0600B537 RID: 46391 RVA: 0x0043CEBC File Offset: 0x0043B0BC
 		public bool TryGetValue(string targetName, out BlockNode blockNode)
 		{
 			return this.blockNodes.TryGetValue(targetName, out blockNode);
 		}
 
-		// Token: 0x170015EA RID: 5610
-		// (get) Token: 0x0600B4FF RID: 46335 RVA: 0x0043A6DF File Offset: 0x004388DF
+		// Token: 0x170015F0 RID: 5616
+		// (get) Token: 0x0600B538 RID: 46392 RVA: 0x0043CECB File Offset: 0x0043B0CB
 		public int Count
 		{
 			get
@@ -38,7 +38,7 @@ namespace XMLEditing
 			}
 		}
 
-		// Token: 0x0600B500 RID: 46336 RVA: 0x0043A6EC File Offset: 0x004388EC
+		// Token: 0x0600B539 RID: 46393 RVA: 0x0043CED8 File Offset: 0x0043B0D8
 		public void PopulateFromFile(string blocksFilePath)
 		{
 			XDocument xdocument = XMLUtils.LoadXDocument(blocksFilePath);
@@ -46,14 +46,14 @@ namespace XMLEditing
 			this.Refresh();
 		}
 
-		// Token: 0x0600B501 RID: 46337 RVA: 0x0043A712 File Offset: 0x00438912
+		// Token: 0x0600B53A RID: 46394 RVA: 0x0043CEFE File Offset: 0x0043B0FE
 		public void PopulateFromRoot(XElement root)
 		{
 			this.root = root;
 			this.Refresh();
 		}
 
-		// Token: 0x0600B502 RID: 46338 RVA: 0x0043A724 File Offset: 0x00438924
+		// Token: 0x0600B53B RID: 46395 RVA: 0x0043CF10 File Offset: 0x0043B110
 		public void Refresh()
 		{
 			if (this.root == null)
@@ -137,11 +137,11 @@ namespace XMLEditing
 			}
 		}
 
-		// Token: 0x0400879D RID: 34717
+		// Token: 0x040087C1 RID: 34753
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Dictionary<string, BlockNode> blockNodes = new Dictionary<string, BlockNode>(StringComparer.OrdinalIgnoreCase);
 
-		// Token: 0x0400879E RID: 34718
+		// Token: 0x040087C2 RID: 34754
 		[PublicizedFrom(EAccessModifier.Private)]
 		public XElement root;
 	}

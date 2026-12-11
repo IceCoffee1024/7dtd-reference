@@ -3,11 +3,11 @@ using System.Xml.Linq;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020006EB RID: 1771
+// Token: 0x020006EA RID: 1770
 [Preserve]
 public class MinEventActionAddPart : MinEventActionTargetedBase
 {
-	// Token: 0x060036A6 RID: 13990 RVA: 0x001686AC File Offset: 0x001668AC
+	// Token: 0x060036BE RID: 14014 RVA: 0x00168C50 File Offset: 0x00166E50
 	public override void Execute(MinEventParams _params)
 	{
 		if (_params.Self == null)
@@ -90,13 +90,13 @@ public class MinEventActionAddPart : MinEventActionTargetedBase
 		_params.Self.AddPart(this.partName, transform2);
 	}
 
-	// Token: 0x060036A7 RID: 13991 RVA: 0x00168980 File Offset: 0x00166B80
+	// Token: 0x060036BF RID: 14015 RVA: 0x00168F24 File Offset: 0x00167124
 	public override bool CanExecute(MinEventTypes _eventType, MinEventParams _params)
 	{
 		return base.CanExecute(_eventType, _params) && _params.Self != null && (this.goToInstantiate != null || this.itemPropertyName != null);
 	}
 
-	// Token: 0x060036A8 RID: 13992 RVA: 0x001689B8 File Offset: 0x00166BB8
+	// Token: 0x060036C0 RID: 14016 RVA: 0x00168F5C File Offset: 0x0016715C
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -145,31 +145,31 @@ public class MinEventActionAddPart : MinEventActionTargetedBase
 		return flag;
 	}
 
-	// Token: 0x04002BF3 RID: 11251
+	// Token: 0x04002BFE RID: 11262
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string partName;
 
-	// Token: 0x04002BF4 RID: 11252
+	// Token: 0x04002BFF RID: 11263
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameObject goToInstantiate;
 
-	// Token: 0x04002BF5 RID: 11253
+	// Token: 0x04002C00 RID: 11264
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string itemPropertyName;
 
-	// Token: 0x04002BF6 RID: 11254
+	// Token: 0x04002C01 RID: 11265
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string parentTransformPath;
 
-	// Token: 0x04002BF7 RID: 11255
+	// Token: 0x04002C02 RID: 11266
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 localPos;
 
-	// Token: 0x04002BF8 RID: 11256
+	// Token: 0x04002C03 RID: 11267
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 localRot;
 
-	// Token: 0x04002BF9 RID: 11257
+	// Token: 0x04002C04 RID: 11268
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool colorTint;
 }

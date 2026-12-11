@@ -7,11 +7,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019F1 RID: 6641
+	// Token: 0x02001A03 RID: 6659
 	[Preserve]
 	public class ActionPlaySound : ActionBaseTargetAction
 	{
-		// Token: 0x0600CB25 RID: 52005 RVA: 0x004A3688 File Offset: 0x004A1888
+		// Token: 0x0600CB95 RID: 52117 RVA: 0x004A6998 File Offset: 0x004A4B98
 		public override BaseAction.ActionCompleteStates PerformTargetAction(Entity target)
 		{
 			if (target != null)
@@ -78,7 +78,7 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CB26 RID: 52006 RVA: 0x004A3954 File Offset: 0x004A1B54
+		// Token: 0x0600CB96 RID: 52118 RVA: 0x004A6C64 File Offset: 0x004A4E64
 		public override void OnClientPerform(Entity target)
 		{
 			if (this.duration == 0f)
@@ -91,7 +91,7 @@ namespace GameEvent.SequenceActions
 			GameManager.Instance.StartCoroutine(this.StopInHeadSound(text));
 		}
 
-		// Token: 0x0600CB27 RID: 52007 RVA: 0x004A39D3 File Offset: 0x004A1BD3
+		// Token: 0x0600CB97 RID: 52119 RVA: 0x004A6CE3 File Offset: 0x004A4EE3
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator StopSound(Vector3 position, string soundName)
 		{
@@ -100,7 +100,7 @@ namespace GameEvent.SequenceActions
 			yield break;
 		}
 
-		// Token: 0x0600CB28 RID: 52008 RVA: 0x004A39F0 File Offset: 0x004A1BF0
+		// Token: 0x0600CB98 RID: 52120 RVA: 0x004A6D00 File Offset: 0x004A4F00
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator StopInHeadSound(string soundName)
 		{
@@ -109,7 +109,7 @@ namespace GameEvent.SequenceActions
 			yield break;
 		}
 
-		// Token: 0x0600CB29 RID: 52009 RVA: 0x004A3A08 File Offset: 0x004A1C08
+		// Token: 0x0600CB99 RID: 52121 RVA: 0x004A6D18 File Offset: 0x004A4F18
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -133,7 +133,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseFloat(ActionPlaySound.PropDelay, ref this.delay);
 		}
 
-		// Token: 0x0600CB2A RID: 52010 RVA: 0x004A3B04 File Offset: 0x004A1D04
+		// Token: 0x0600CB9A RID: 52122 RVA: 0x004A6E14 File Offset: 0x004A5014
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -149,51 +149,51 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x040099BB RID: 39355
+		// Token: 0x04009A26 RID: 39462
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool insideHead;
 
-		// Token: 0x040099BC RID: 39356
+		// Token: 0x04009A27 RID: 39463
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool behindPlayer;
 
-		// Token: 0x040099BD RID: 39357
+		// Token: 0x04009A28 RID: 39464
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float duration;
 
-		// Token: 0x040099BE RID: 39358
+		// Token: 0x04009A29 RID: 39465
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float delay;
 
-		// Token: 0x040099BF RID: 39359
+		// Token: 0x04009A2A RID: 39466
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool canDisable = true;
 
-		// Token: 0x040099C0 RID: 39360
+		// Token: 0x04009A2B RID: 39467
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string[] soundNames;
 
-		// Token: 0x040099C1 RID: 39361
+		// Token: 0x04009A2C RID: 39468
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropSound = "sound";
 
-		// Token: 0x040099C2 RID: 39362
+		// Token: 0x04009A2D RID: 39469
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropInsideHead = "inside_head";
 
-		// Token: 0x040099C3 RID: 39363
+		// Token: 0x04009A2E RID: 39470
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropBehindPlayer = "behind_player";
 
-		// Token: 0x040099C4 RID: 39364
+		// Token: 0x04009A2F RID: 39471
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropLoopDuration = "loop_duration";
 
-		// Token: 0x040099C5 RID: 39365
+		// Token: 0x04009A30 RID: 39472
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropDelay = "delay";
 
-		// Token: 0x040099C6 RID: 39366
+		// Token: 0x04009A31 RID: 39473
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropCanDisable = "can_disable";
 	}

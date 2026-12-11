@@ -4,21 +4,21 @@ using MusicUtils.Enums;
 
 namespace DynamicMusic
 {
-	// Token: 0x02001AD3 RID: 6867
+	// Token: 0x02001AE5 RID: 6885
 	public interface ILayerMixer
 	{
-		// Token: 0x17001A08 RID: 6664
-		// (get) Token: 0x0600CF52 RID: 53074
-		// (set) Token: 0x0600CF53 RID: 53075
+		// Token: 0x17001A1E RID: 6686
+		// (get) Token: 0x0600CFC2 RID: 53186
+		// (set) Token: 0x0600CFC3 RID: 53187
 		SectionType Sect { get; set; }
 
-		// Token: 0x17001A09 RID: 6665
+		// Token: 0x17001A1F RID: 6687
 		float this[int _idx] { get; }
 
-		// Token: 0x0600CF55 RID: 53077
+		// Token: 0x0600CFC5 RID: 53189
 		IEnumerator Load();
 
-		// Token: 0x0600CF56 RID: 53078
+		// Token: 0x0600CFC6 RID: 53190
 		void Unload();
 	}
 }

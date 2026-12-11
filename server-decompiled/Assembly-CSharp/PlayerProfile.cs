@@ -1,12 +1,12 @@
 ﻿using System;
 using System.IO;
 
-// Token: 0x02000A5A RID: 2650
+// Token: 0x02000A5C RID: 2652
 public class PlayerProfile
 {
-	// Token: 0x170008A7 RID: 2215
-	// (get) Token: 0x06004F78 RID: 20344 RVA: 0x001E488B File Offset: 0x001E2A8B
-	// (set) Token: 0x06004F79 RID: 20345 RVA: 0x001E4893 File Offset: 0x001E2A93
+	// Token: 0x170008A6 RID: 2214
+	// (get) Token: 0x06004F9A RID: 20378 RVA: 0x001E5413 File Offset: 0x001E3613
+	// (set) Token: 0x06004F9B RID: 20379 RVA: 0x001E541B File Offset: 0x001E361B
 	public bool IsMale
 	{
 		get
@@ -19,9 +19,9 @@ public class PlayerProfile
 		}
 	}
 
-	// Token: 0x170008A8 RID: 2216
-	// (get) Token: 0x06004F7A RID: 20346 RVA: 0x001E489C File Offset: 0x001E2A9C
-	// (set) Token: 0x06004F7B RID: 20347 RVA: 0x001E48A4 File Offset: 0x001E2AA4
+	// Token: 0x170008A7 RID: 2215
+	// (get) Token: 0x06004F9C RID: 20380 RVA: 0x001E5424 File Offset: 0x001E3624
+	// (set) Token: 0x06004F9D RID: 20381 RVA: 0x001E542C File Offset: 0x001E362C
 	public string RaceName
 	{
 		get
@@ -34,9 +34,9 @@ public class PlayerProfile
 		}
 	}
 
-	// Token: 0x170008A9 RID: 2217
-	// (get) Token: 0x06004F7C RID: 20348 RVA: 0x001E48AD File Offset: 0x001E2AAD
-	// (set) Token: 0x06004F7D RID: 20349 RVA: 0x001E48B5 File Offset: 0x001E2AB5
+	// Token: 0x170008A8 RID: 2216
+	// (get) Token: 0x06004F9E RID: 20382 RVA: 0x001E5435 File Offset: 0x001E3635
+	// (set) Token: 0x06004F9F RID: 20383 RVA: 0x001E543D File Offset: 0x001E363D
 	public string EyeColor
 	{
 		get
@@ -49,9 +49,9 @@ public class PlayerProfile
 		}
 	}
 
-	// Token: 0x170008AA RID: 2218
-	// (get) Token: 0x06004F7E RID: 20350 RVA: 0x001E48BE File Offset: 0x001E2ABE
-	// (set) Token: 0x06004F7F RID: 20351 RVA: 0x001E48C6 File Offset: 0x001E2AC6
+	// Token: 0x170008A9 RID: 2217
+	// (get) Token: 0x06004FA0 RID: 20384 RVA: 0x001E5446 File Offset: 0x001E3646
+	// (set) Token: 0x06004FA1 RID: 20385 RVA: 0x001E544E File Offset: 0x001E364E
 	public string HairName
 	{
 		get
@@ -64,9 +64,9 @@ public class PlayerProfile
 		}
 	}
 
-	// Token: 0x170008AB RID: 2219
-	// (get) Token: 0x06004F80 RID: 20352 RVA: 0x001E48CF File Offset: 0x001E2ACF
-	// (set) Token: 0x06004F81 RID: 20353 RVA: 0x001E48D7 File Offset: 0x001E2AD7
+	// Token: 0x170008AA RID: 2218
+	// (get) Token: 0x06004FA2 RID: 20386 RVA: 0x001E5457 File Offset: 0x001E3657
+	// (set) Token: 0x06004FA3 RID: 20387 RVA: 0x001E545F File Offset: 0x001E365F
 	public string HairColor
 	{
 		get
@@ -79,9 +79,9 @@ public class PlayerProfile
 		}
 	}
 
-	// Token: 0x170008AC RID: 2220
-	// (get) Token: 0x06004F82 RID: 20354 RVA: 0x001E48E0 File Offset: 0x001E2AE0
-	// (set) Token: 0x06004F83 RID: 20355 RVA: 0x001E48E8 File Offset: 0x001E2AE8
+	// Token: 0x170008AB RID: 2219
+	// (get) Token: 0x06004FA4 RID: 20388 RVA: 0x001E5468 File Offset: 0x001E3668
+	// (set) Token: 0x06004FA5 RID: 20389 RVA: 0x001E5470 File Offset: 0x001E3670
 	public string MustacheName
 	{
 		get
@@ -94,9 +94,9 @@ public class PlayerProfile
 		}
 	}
 
-	// Token: 0x170008AD RID: 2221
-	// (get) Token: 0x06004F84 RID: 20356 RVA: 0x001E48F1 File Offset: 0x001E2AF1
-	// (set) Token: 0x06004F85 RID: 20357 RVA: 0x001E48F9 File Offset: 0x001E2AF9
+	// Token: 0x170008AC RID: 2220
+	// (get) Token: 0x06004FA6 RID: 20390 RVA: 0x001E5479 File Offset: 0x001E3679
+	// (set) Token: 0x06004FA7 RID: 20391 RVA: 0x001E5481 File Offset: 0x001E3681
 	public string ChopsName
 	{
 		get
@@ -109,9 +109,9 @@ public class PlayerProfile
 		}
 	}
 
-	// Token: 0x170008AE RID: 2222
-	// (get) Token: 0x06004F86 RID: 20358 RVA: 0x001E4902 File Offset: 0x001E2B02
-	// (set) Token: 0x06004F87 RID: 20359 RVA: 0x001E490A File Offset: 0x001E2B0A
+	// Token: 0x170008AD RID: 2221
+	// (get) Token: 0x06004FA8 RID: 20392 RVA: 0x001E548A File Offset: 0x001E368A
+	// (set) Token: 0x06004FA9 RID: 20393 RVA: 0x001E5492 File Offset: 0x001E3692
 	public string BeardName
 	{
 		get
@@ -124,9 +124,9 @@ public class PlayerProfile
 		}
 	}
 
-	// Token: 0x170008AF RID: 2223
-	// (get) Token: 0x06004F88 RID: 20360 RVA: 0x001E4913 File Offset: 0x001E2B13
-	// (set) Token: 0x06004F89 RID: 20361 RVA: 0x001E491B File Offset: 0x001E2B1B
+	// Token: 0x170008AE RID: 2222
+	// (get) Token: 0x06004FAA RID: 20394 RVA: 0x001E549B File Offset: 0x001E369B
+	// (set) Token: 0x06004FAB RID: 20395 RVA: 0x001E54A3 File Offset: 0x001E36A3
 	public int VariantNumber
 	{
 		get
@@ -139,9 +139,9 @@ public class PlayerProfile
 		}
 	}
 
-	// Token: 0x170008B0 RID: 2224
-	// (get) Token: 0x06004F8A RID: 20362 RVA: 0x001E4924 File Offset: 0x001E2B24
-	// (set) Token: 0x06004F8B RID: 20363 RVA: 0x001E4971 File Offset: 0x001E2B71
+	// Token: 0x170008AF RID: 2223
+	// (get) Token: 0x06004FAC RID: 20396 RVA: 0x001E54AC File Offset: 0x001E36AC
+	// (set) Token: 0x06004FAD RID: 20397 RVA: 0x001E54F9 File Offset: 0x001E36F9
 	public string ProfileArchetype
 	{
 		get
@@ -165,7 +165,7 @@ public class PlayerProfile
 		}
 	}
 
-	// Token: 0x06004F8C RID: 20364 RVA: 0x001E497C File Offset: 0x001E2B7C
+	// Token: 0x06004FAE RID: 20398 RVA: 0x001E5504 File Offset: 0x001E3704
 	public Archetype CreateTempArchetype()
 	{
 		if (this.archetype != "BaseMale" && this.archetype != "BaseFemale")
@@ -185,8 +185,8 @@ public class PlayerProfile
 		};
 	}
 
-	// Token: 0x170008B1 RID: 2225
-	// (get) Token: 0x06004F8D RID: 20365 RVA: 0x001E4A2B File Offset: 0x001E2C2B
+	// Token: 0x170008B0 RID: 2224
+	// (get) Token: 0x06004FAF RID: 20399 RVA: 0x001E55B3 File Offset: 0x001E37B3
 	public string EntityClassName
 	{
 		get
@@ -199,7 +199,7 @@ public class PlayerProfile
 		}
 	}
 
-	// Token: 0x06004F8E RID: 20366 RVA: 0x001E4A40 File Offset: 0x001E2C40
+	// Token: 0x06004FB0 RID: 20400 RVA: 0x001E55C8 File Offset: 0x001E37C8
 	public PlayerProfile()
 	{
 		this.raceName = "white";
@@ -207,7 +207,7 @@ public class PlayerProfile
 		this.variantNumber = 1;
 	}
 
-	// Token: 0x06004F8F RID: 20367 RVA: 0x001E4AD4 File Offset: 0x001E2CD4
+	// Token: 0x06004FB1 RID: 20401 RVA: 0x001E565C File Offset: 0x001E385C
 	public PlayerProfile Clone()
 	{
 		return new PlayerProfile
@@ -225,7 +225,7 @@ public class PlayerProfile
 		};
 	}
 
-	// Token: 0x06004F90 RID: 20368 RVA: 0x001E4B60 File Offset: 0x001E2D60
+	// Token: 0x06004FB2 RID: 20402 RVA: 0x001E56E8 File Offset: 0x001E38E8
 	public void Write(BinaryWriter writer)
 	{
 		writer.Write(5);
@@ -241,7 +241,7 @@ public class PlayerProfile
 		writer.Write(this.eyeColor ?? "Blue01");
 	}
 
-	// Token: 0x06004F91 RID: 20369 RVA: 0x001E4C24 File Offset: 0x001E2E24
+	// Token: 0x06004FB3 RID: 20403 RVA: 0x001E57AC File Offset: 0x001E39AC
 	public static PlayerProfile Read(BinaryReader reader)
 	{
 		PlayerProfile playerProfile = new PlayerProfile();
@@ -271,13 +271,13 @@ public class PlayerProfile
 		return playerProfile;
 	}
 
-	// Token: 0x06004F92 RID: 20370 RVA: 0x001E4CC7 File Offset: 0x001E2EC7
+	// Token: 0x06004FB4 RID: 20404 RVA: 0x001E584F File Offset: 0x001E3A4F
 	public static PlayerProfile LoadLocalProfile()
 	{
 		return PlayerProfile.LoadProfile(ProfileSDF.CurrentProfileName());
 	}
 
-	// Token: 0x06004F93 RID: 20371 RVA: 0x001E4CD4 File Offset: 0x001E2ED4
+	// Token: 0x06004FB5 RID: 20405 RVA: 0x001E585C File Offset: 0x001E3A5C
 	public static PlayerProfile LoadProfile(string _profileName)
 	{
 		return new PlayerProfile
@@ -295,47 +295,47 @@ public class PlayerProfile
 		};
 	}
 
-	// Token: 0x04003D57 RID: 15703
+	// Token: 0x04003D6A RID: 15722
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isMale = true;
 
-	// Token: 0x04003D58 RID: 15704
+	// Token: 0x04003D6B RID: 15723
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string raceName = "";
 
-	// Token: 0x04003D59 RID: 15705
+	// Token: 0x04003D6C RID: 15724
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int variantNumber = 1;
 
-	// Token: 0x04003D5A RID: 15706
+	// Token: 0x04003D6D RID: 15725
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string archetype = "";
 
-	// Token: 0x04003D5B RID: 15707
+	// Token: 0x04003D6E RID: 15726
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string eyeColor = "";
 
-	// Token: 0x04003D5C RID: 15708
+	// Token: 0x04003D6F RID: 15727
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string hairName = "";
 
-	// Token: 0x04003D5D RID: 15709
+	// Token: 0x04003D70 RID: 15728
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string hairColor = "";
 
-	// Token: 0x04003D5E RID: 15710
+	// Token: 0x04003D71 RID: 15729
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string mustacheName = "";
 
-	// Token: 0x04003D5F RID: 15711
+	// Token: 0x04003D72 RID: 15730
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string chopsName = "";
 
-	// Token: 0x04003D60 RID: 15712
+	// Token: 0x04003D73 RID: 15731
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string beardName = "";
 
-	// Token: 0x04003D61 RID: 15713
+	// Token: 0x04003D74 RID: 15732
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int version = 5;
 }

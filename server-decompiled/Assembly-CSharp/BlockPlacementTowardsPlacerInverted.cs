@@ -6,7 +6,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockPlacementTowardsPlacerInverted : BlockPlacement
 {
-	// Token: 0x0600064E RID: 1614 RVA: 0x0002CBE8 File Offset: 0x0002ADE8
+	// Token: 0x06000653 RID: 1619 RVA: 0x0002CB78 File Offset: 0x0002AD78
 	public override BlockPlacement.Result OnPlaceBlock(BlockPlacement.EnumPlacement _placement, BlockPlacement.EnumRotationMode _mode, int _localRot, WorldBase _world, BlockValue _blockValue, PropTransform _propTransform, HitInfoDetails _hitInfo, Vector3 _entityPos)
 	{
 		if (_mode != BlockPlacement.EnumRotationMode.Auto)

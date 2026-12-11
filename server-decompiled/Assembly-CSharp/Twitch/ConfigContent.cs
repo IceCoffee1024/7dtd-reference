@@ -2,23 +2,23 @@
 
 namespace Twitch
 {
-	// Token: 0x02001840 RID: 6208
+	// Token: 0x02001850 RID: 6224
 	[Serializable]
 	public class ConfigContent
 	{
-		// Token: 0x04008FB3 RID: 36787
+		// Token: 0x04009017 RID: 36887
 		public string o;
 
-		// Token: 0x04008FB4 RID: 36788
+		// Token: 0x04009018 RID: 36888
 		public string d;
 
-		// Token: 0x04008FB5 RID: 36789
+		// Token: 0x04009019 RID: 36889
 		public string l;
 
-		// Token: 0x04008FB6 RID: 36790
+		// Token: 0x0400901A RID: 36890
 		public string s;
 
-		// Token: 0x04008FB7 RID: 36791
+		// Token: 0x0400901B RID: 36891
 		public string c;
 	}
 }

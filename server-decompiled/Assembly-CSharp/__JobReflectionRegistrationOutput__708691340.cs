@@ -2,12 +2,12 @@
 using Unity.Jobs;
 using UnityEngine;
 
-// Token: 0x02001DF6 RID: 7670
+// Token: 0x02001E1C RID: 7708
 [DOTSCompilerGenerated]
 [PublicizedFrom(EAccessModifier.Internal)]
-public class __JobReflectionRegistrationOutput__1221567004
+public class __JobReflectionRegistrationOutput__708691340
 {
-	// Token: 0x0600E104 RID: 57604 RVA: 0x00502C98 File Offset: 0x00500E98
+	// Token: 0x0600E1E5 RID: 57829 RVA: 0x00507890 File Offset: 0x00505A90
 	public static void CreateJobReflectionData()
 	{
 		try
@@ -23,10 +23,10 @@ public class __JobReflectionRegistrationOutput__1221567004
 		}
 	}
 
-	// Token: 0x0600E105 RID: 57605 RVA: 0x00502CDC File Offset: 0x00500EDC
+	// Token: 0x0600E1E6 RID: 57830 RVA: 0x005078D4 File Offset: 0x00505AD4
 	[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterAssembliesLoaded)]
 	public static void EarlyInit()
 	{
-		__JobReflectionRegistrationOutput__1221567004.CreateJobReflectionData();
+		__JobReflectionRegistrationOutput__708691340.CreateJobReflectionData();
 	}
 }

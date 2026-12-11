@@ -2,19 +2,19 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000218 RID: 536
+// Token: 0x02000217 RID: 535
 [Preserve]
 public class ConsoleCmdExportPrefab : ConsoleCmdAbstract
 {
-	// Token: 0x06001025 RID: 4133 RVA: 0x0006715F File Offset: 0x0006535F
+	// Token: 0x0600102F RID: 4143 RVA: 0x0006713B File Offset: 0x0006533B
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { ConsoleCmdExportPrefab.CommandName };
 	}
 
-	// Token: 0x17000170 RID: 368
-	// (get) Token: 0x06001026 RID: 4134 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x1700016F RID: 367
+	// (get) Token: 0x06001030 RID: 4144 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool AllowedInMainMenu
 	{
 		get
@@ -23,21 +23,21 @@ public class ConsoleCmdExportPrefab : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001027 RID: 4135 RVA: 0x0006716F File Offset: 0x0006536F
+	// Token: 0x06001031 RID: 4145 RVA: 0x0006714B File Offset: 0x0006534B
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Exports a prefab from a world area";
 	}
 
-	// Token: 0x06001028 RID: 4136 RVA: 0x00067176 File Offset: 0x00065376
+	// Token: 0x06001032 RID: 4146 RVA: 0x00067152 File Offset: 0x00065352
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Usage:\n  exportprefab <name> <x1> <y1> <z1> <x2> <y2> <z2> [part]\nExports a prefab with the given name from a box defined by the coordinate pair of two corners\nIf the optional parameter 'part' is 'true' it will export into the 'Parts' subfolder of the prefabs folder";
 	}
 
-	// Token: 0x06001029 RID: 4137 RVA: 0x00067180 File Offset: 0x00065380
+	// Token: 0x06001033 RID: 4147 RVA: 0x0006715C File Offset: 0x0006535C
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count < 7 || _params.Count > 8)
@@ -102,7 +102,7 @@ public class ConsoleCmdExportPrefab : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("Prefab could not be saved");
 	}
 
-	// Token: 0x0600102A RID: 4138 RVA: 0x00067348 File Offset: 0x00065548
+	// Token: 0x06001034 RID: 4148 RVA: 0x00067324 File Offset: 0x00065524
 	public static string BuildCommandString(string _prefabName, Vector3i _startPos, Vector3i _endPos, bool _asPart)
 	{
 		return string.Format("{0} {1} {2} {3} {4} {5} {6} {7} {8}", new object[]
@@ -119,7 +119,7 @@ public class ConsoleCmdExportPrefab : ConsoleCmdAbstract
 		});
 	}
 
-	// Token: 0x04000CAA RID: 3242
+	// Token: 0x04000CAF RID: 3247
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly string CommandName = "exportprefab";
 }

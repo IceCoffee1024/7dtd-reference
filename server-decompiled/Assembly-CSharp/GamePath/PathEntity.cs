@@ -3,10 +3,10 @@ using UnityEngine;
 
 namespace GamePath
 {
-	// Token: 0x02001939 RID: 6457
+	// Token: 0x0200194B RID: 6475
 	public class PathEntity
 	{
-		// Token: 0x0600C6CA RID: 50890 RVA: 0x0048F5B4 File Offset: 0x0048D7B4
+		// Token: 0x0600C73A RID: 51002 RVA: 0x00492898 File Offset: 0x00490A98
 		public void Destruct()
 		{
 			PathPoint[] array = this.points;
@@ -17,32 +17,32 @@ namespace GamePath
 			this.points = null;
 		}
 
-		// Token: 0x0600C6CB RID: 50891 RVA: 0x0048F5E5 File Offset: 0x0048D7E5
+		// Token: 0x0600C73B RID: 51003 RVA: 0x004928C9 File Offset: 0x00490AC9
 		public void SetPoints(PathPoint[] _points)
 		{
 			this.points = _points;
 			this.pathLength = _points.Length;
 		}
 
-		// Token: 0x0600C6CC RID: 50892 RVA: 0x0048F5F7 File Offset: 0x0048D7F7
+		// Token: 0x0600C73C RID: 51004 RVA: 0x004928DB File Offset: 0x00490ADB
 		public bool HasPoints()
 		{
 			return this.points != null;
 		}
 
-		// Token: 0x0600C6CD RID: 50893 RVA: 0x0048F602 File Offset: 0x0048D802
+		// Token: 0x0600C73D RID: 51005 RVA: 0x004928E6 File Offset: 0x00490AE6
 		public bool isFinished()
 		{
 			return this.currentPathIndex >= this.pathLength;
 		}
 
-		// Token: 0x0600C6CE RID: 50894 RVA: 0x0048F615 File Offset: 0x0048D815
+		// Token: 0x0600C73E RID: 51006 RVA: 0x004928F9 File Offset: 0x00490AF9
 		public int NodeCountRemaining()
 		{
 			return this.pathLength - this.currentPathIndex;
 		}
 
-		// Token: 0x0600C6CF RID: 50895 RVA: 0x0048F624 File Offset: 0x0048D824
+		// Token: 0x0600C73F RID: 51007 RVA: 0x00492908 File Offset: 0x00490B08
 		public Vector3 GetEndPos()
 		{
 			if (this.pathLength > 0)
@@ -52,7 +52,7 @@ namespace GamePath
 			return this.rawEndPos;
 		}
 
-		// Token: 0x0600C6D0 RID: 50896 RVA: 0x0048F64A File Offset: 0x0048D84A
+		// Token: 0x0600C740 RID: 51008 RVA: 0x0049292E File Offset: 0x00490B2E
 		public PathPoint GetEndPoint()
 		{
 			if (this.pathLength > 0)
@@ -62,7 +62,7 @@ namespace GamePath
 			return null;
 		}
 
-		// Token: 0x0600C6D1 RID: 50897 RVA: 0x0048F668 File Offset: 0x0048D868
+		// Token: 0x0600C741 RID: 51009 RVA: 0x0049294C File Offset: 0x00490B4C
 		public void ShortenEnd(float _distance)
 		{
 			if (this.pathLength >= 2)
@@ -72,38 +72,38 @@ namespace GamePath
 			}
 		}
 
-		// Token: 0x0600C6D2 RID: 50898 RVA: 0x0048F6A8 File Offset: 0x0048D8A8
+		// Token: 0x0600C742 RID: 51010 RVA: 0x0049298C File Offset: 0x00490B8C
 		public PathPoint getPathPointFromIndex(int _idx)
 		{
 			return this.points[_idx];
 		}
 
-		// Token: 0x0600C6D3 RID: 50899 RVA: 0x0048F6B2 File Offset: 0x0048D8B2
+		// Token: 0x0600C743 RID: 51011 RVA: 0x00492996 File Offset: 0x00490B96
 		public int getCurrentPathLength()
 		{
 			return this.pathLength;
 		}
 
-		// Token: 0x0600C6D4 RID: 50900 RVA: 0x0048F6BA File Offset: 0x0048D8BA
+		// Token: 0x0600C744 RID: 51012 RVA: 0x0049299E File Offset: 0x00490B9E
 		public void setCurrentPathLength(int _length)
 		{
 			this.pathLength = _length;
 		}
 
-		// Token: 0x0600C6D5 RID: 50901 RVA: 0x0048F6C3 File Offset: 0x0048D8C3
+		// Token: 0x0600C745 RID: 51013 RVA: 0x004929A7 File Offset: 0x00490BA7
 		public int getCurrentPathIndex()
 		{
 			return this.currentPathIndex;
 		}
 
-		// Token: 0x0600C6D6 RID: 50902 RVA: 0x0048F6CB File Offset: 0x0048D8CB
+		// Token: 0x0600C746 RID: 51014 RVA: 0x004929AF File Offset: 0x00490BAF
 		public void setCurrentPathIndex(int _idx, Entity entity, Vector3 entityPos)
 		{
 			this.currentPathIndex = _idx;
 		}
 
-		// Token: 0x17001929 RID: 6441
-		// (get) Token: 0x0600C6D7 RID: 50903 RVA: 0x0048F6D4 File Offset: 0x0048D8D4
+		// Token: 0x1700193F RID: 6463
+		// (get) Token: 0x0600C747 RID: 51015 RVA: 0x004929B8 File Offset: 0x00490BB8
 		public PathPoint CurrentPoint
 		{
 			get
@@ -112,8 +112,8 @@ namespace GamePath
 			}
 		}
 
-		// Token: 0x1700192A RID: 6442
-		// (get) Token: 0x0600C6D8 RID: 50904 RVA: 0x0048F6E4 File Offset: 0x0048D8E4
+		// Token: 0x17001940 RID: 6464
+		// (get) Token: 0x0600C748 RID: 51016 RVA: 0x004929C8 File Offset: 0x00490BC8
 		public PathPoint NextPoint
 		{
 			get
@@ -127,7 +127,7 @@ namespace GamePath
 			}
 		}
 
-		// Token: 0x0600C6D9 RID: 50905 RVA: 0x0048F710 File Offset: 0x0048D910
+		// Token: 0x0600C749 RID: 51017 RVA: 0x004929F4 File Offset: 0x00490BF4
 		public override bool Equals(object _other)
 		{
 			if (!(_other is PathEntity) || _other == null)
@@ -149,7 +149,7 @@ namespace GamePath
 			return true;
 		}
 
-		// Token: 0x0600C6DA RID: 50906 RVA: 0x0048F774 File Offset: 0x0048D974
+		// Token: 0x0600C74A RID: 51018 RVA: 0x00492A58 File Offset: 0x00490C58
 		public override int GetHashCode()
 		{
 			if (this.points == null)
@@ -164,20 +164,20 @@ namespace GamePath
 			return num;
 		}
 
-		// Token: 0x04009608 RID: 38408
+		// Token: 0x04009673 RID: 38515
 		public PathPoint[] points;
 
-		// Token: 0x04009609 RID: 38409
+		// Token: 0x04009674 RID: 38516
 		public Vector3 toPos;
 
-		// Token: 0x0400960A RID: 38410
+		// Token: 0x04009675 RID: 38517
 		public Vector3 rawEndPos;
 
-		// Token: 0x0400960B RID: 38411
+		// Token: 0x04009676 RID: 38518
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int currentPathIndex;
 
-		// Token: 0x0400960C RID: 38412
+		// Token: 0x04009677 RID: 38519
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int pathLength;
 	}

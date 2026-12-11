@@ -4,23 +4,23 @@ using Challenges;
 using Twitch;
 using UnityEngine.Scripting;
 
-// Token: 0x02000EEF RID: 3823
+// Token: 0x02000EF1 RID: 3825
 [Preserve]
 public class XUiC_CategoryList : XUiController
 {
 	// Token: 0x140000CD RID: 205
-	// (add) Token: 0x06007719 RID: 30489 RVA: 0x002CEC0C File Offset: 0x002CCE0C
-	// (remove) Token: 0x0600771A RID: 30490 RVA: 0x002CEC44 File Offset: 0x002CCE44
+	// (add) Token: 0x0600773E RID: 30526 RVA: 0x002D0228 File Offset: 0x002CE428
+	// (remove) Token: 0x0600773F RID: 30527 RVA: 0x002D0260 File Offset: 0x002CE460
 	public event XUiEvent_CategoryChangedEventHandler CategoryChanged;
 
 	// Token: 0x140000CE RID: 206
-	// (add) Token: 0x0600771B RID: 30491 RVA: 0x002CEC7C File Offset: 0x002CCE7C
-	// (remove) Token: 0x0600771C RID: 30492 RVA: 0x002CECB4 File Offset: 0x002CCEB4
+	// (add) Token: 0x06007740 RID: 30528 RVA: 0x002D0298 File Offset: 0x002CE498
+	// (remove) Token: 0x06007741 RID: 30529 RVA: 0x002D02D0 File Offset: 0x002CE4D0
 	public event XUiEvent_CategoryChangedEventHandler CategoryClickChanged;
 
-	// Token: 0x17000E22 RID: 3618
-	// (get) Token: 0x0600771D RID: 30493 RVA: 0x002CECE9 File Offset: 0x002CCEE9
-	// (set) Token: 0x0600771E RID: 30494 RVA: 0x002CECF4 File Offset: 0x002CCEF4
+	// Token: 0x17000E24 RID: 3620
+	// (get) Token: 0x06007742 RID: 30530 RVA: 0x002D0305 File Offset: 0x002CE505
+	// (set) Token: 0x06007743 RID: 30531 RVA: 0x002D0310 File Offset: 0x002CE510
 	public XUiC_CategoryEntry CurrentCategory
 	{
 		get
@@ -43,8 +43,8 @@ public class XUiC_CategoryList : XUiController
 		}
 	}
 
-	// Token: 0x17000E23 RID: 3619
-	// (get) Token: 0x0600771F RID: 30495 RVA: 0x002CED4E File Offset: 0x002CCF4E
+	// Token: 0x17000E25 RID: 3621
+	// (get) Token: 0x06007744 RID: 30532 RVA: 0x002D036A File Offset: 0x002CE56A
 	public int MaxCategories
 	{
 		get
@@ -53,7 +53,7 @@ public class XUiC_CategoryList : XUiController
 		}
 	}
 
-	// Token: 0x06007720 RID: 30496 RVA: 0x002CED5C File Offset: 0x002CCF5C
+	// Token: 0x06007745 RID: 30533 RVA: 0x002D0378 File Offset: 0x002CE578
 	public override void Init()
 	{
 		base.Init();
@@ -64,7 +64,7 @@ public class XUiC_CategoryList : XUiController
 		}
 	}
 
-	// Token: 0x06007721 RID: 30497 RVA: 0x002CEDA4 File Offset: 0x002CCFA4
+	// Token: 0x06007746 RID: 30534 RVA: 0x002D03C0 File Offset: 0x002CE5C0
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -89,7 +89,7 @@ public class XUiC_CategoryList : XUiController
 		}
 	}
 
-	// Token: 0x06007722 RID: 30498 RVA: 0x002CEE2C File Offset: 0x002CD02C
+	// Token: 0x06007747 RID: 30535 RVA: 0x002D0448 File Offset: 0x002CE648
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public void HandleCategoryChanged()
 	{
@@ -106,7 +106,7 @@ public class XUiC_CategoryList : XUiController
 		categoryClickChanged(this.CurrentCategory);
 	}
 
-	// Token: 0x06007723 RID: 30499 RVA: 0x002CEE5C File Offset: 0x002CD05C
+	// Token: 0x06007748 RID: 30536 RVA: 0x002D0478 File Offset: 0x002CE678
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_CategoryEntry GetCategoryByName(string _category, out int _index)
 	{
@@ -122,7 +122,7 @@ public class XUiC_CategoryList : XUiController
 		return null;
 	}
 
-	// Token: 0x06007724 RID: 30500 RVA: 0x002CEEAC File Offset: 0x002CD0AC
+	// Token: 0x06007749 RID: 30537 RVA: 0x002D04C8 File Offset: 0x002CE6C8
 	public XUiC_CategoryEntry GetCategoryByIndex(int _index)
 	{
 		if (_index >= this.CategoryButtons.Count)
@@ -132,7 +132,7 @@ public class XUiC_CategoryList : XUiController
 		return this.CategoryButtons[_index];
 	}
 
-	// Token: 0x06007725 RID: 30501 RVA: 0x002CEECA File Offset: 0x002CD0CA
+	// Token: 0x0600774A RID: 30538 RVA: 0x002D04E6 File Offset: 0x002CE6E6
 	public void SetCategoryToFirst()
 	{
 		this.CurrentCategory = this.CategoryButtons[0];
@@ -144,7 +144,7 @@ public class XUiC_CategoryList : XUiController
 		categoryChanged(this.CurrentCategory);
 	}
 
-	// Token: 0x06007726 RID: 30502 RVA: 0x002CEEF4 File Offset: 0x002CD0F4
+	// Token: 0x0600774B RID: 30539 RVA: 0x002D0510 File Offset: 0x002CE710
 	public void SetCategory(string _category)
 	{
 		int num;
@@ -162,7 +162,7 @@ public class XUiC_CategoryList : XUiController
 		categoryChanged(this.CurrentCategory);
 	}
 
-	// Token: 0x06007727 RID: 30503 RVA: 0x002CEF34 File Offset: 0x002CD134
+	// Token: 0x0600774C RID: 30540 RVA: 0x002D0550 File Offset: 0x002CE750
 	public bool TrySetCategory(string _category)
 	{
 		int num;
@@ -180,7 +180,7 @@ public class XUiC_CategoryList : XUiController
 		return true;
 	}
 
-	// Token: 0x06007728 RID: 30504 RVA: 0x002CEF70 File Offset: 0x002CD170
+	// Token: 0x0600774D RID: 30541 RVA: 0x002D058C File Offset: 0x002CE78C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void IncrementCategory(int _offset)
 	{
@@ -205,7 +205,7 @@ public class XUiC_CategoryList : XUiController
 		}
 	}
 
-	// Token: 0x06007729 RID: 30505 RVA: 0x002CF034 File Offset: 0x002CD234
+	// Token: 0x0600774E RID: 30542 RVA: 0x002D0650 File Offset: 0x002CE850
 	public void SetCategoryEmpty(int _index)
 	{
 		XUiC_CategoryEntry xuiC_CategoryEntry = this.CategoryButtons[_index];
@@ -214,7 +214,7 @@ public class XUiC_CategoryList : XUiController
 		xuiC_CategoryEntry.ViewComponent.IsNavigatable = false;
 	}
 
-	// Token: 0x0600772A RID: 30506 RVA: 0x002CF084 File Offset: 0x002CD284
+	// Token: 0x0600774F RID: 30543 RVA: 0x002D06A0 File Offset: 0x002CE8A0
 	public void SetCategoryEntry(int _index, string _categoryName, string _spriteName, string _displayName = null)
 	{
 		XUiC_CategoryEntry xuiC_CategoryEntry = this.CategoryButtons[_index];
@@ -227,7 +227,7 @@ public class XUiC_CategoryList : XUiController
 		xuiC_CategoryEntry.ViewComponent.DisabledToolTip = null;
 	}
 
-	// Token: 0x0600772B RID: 30507 RVA: 0x002CF0F0 File Offset: 0x002CD2F0
+	// Token: 0x06007750 RID: 30544 RVA: 0x002D070C File Offset: 0x002CE90C
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -237,7 +237,7 @@ public class XUiC_CategoryList : XUiController
 		}
 	}
 
-	// Token: 0x0600772C RID: 30508 RVA: 0x002CF116 File Offset: 0x002CD316
+	// Token: 0x06007751 RID: 30545 RVA: 0x002D0732 File Offset: 0x002CE932
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -247,7 +247,7 @@ public class XUiC_CategoryList : XUiController
 		}
 	}
 
-	// Token: 0x0600772D RID: 30509 RVA: 0x002CF138 File Offset: 0x002CD338
+	// Token: 0x06007752 RID: 30546 RVA: 0x002D0754 File Offset: 0x002CE954
 	public override bool ParseAttribute(string _name, string _value)
 	{
 		if (_name == "allow_unselect")
@@ -268,7 +268,7 @@ public class XUiC_CategoryList : XUiController
 		return true;
 	}
 
-	// Token: 0x0600772E RID: 30510 RVA: 0x002CF1AC File Offset: 0x002CD3AC
+	// Token: 0x06007753 RID: 30547 RVA: 0x002D07C8 File Offset: 0x002CE9C8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -287,7 +287,7 @@ public class XUiC_CategoryList : XUiController
 		return true;
 	}
 
-	// Token: 0x0600772F RID: 30511 RVA: 0x002CF21C File Offset: 0x002CD41C
+	// Token: 0x06007754 RID: 30548 RVA: 0x002D0838 File Offset: 0x002CEA38
 	public bool SetupCategoriesByWorkstation(string _workstation)
 	{
 		if (this.currentWorkstation != _workstation)
@@ -331,7 +331,7 @@ public class XUiC_CategoryList : XUiController
 		return false;
 	}
 
-	// Token: 0x06007730 RID: 30512 RVA: 0x002CF390 File Offset: 0x002CD590
+	// Token: 0x06007755 RID: 30549 RVA: 0x002D09AC File Offset: 0x002CEBAC
 	public bool SetupCategoriesBasedOnItems(List<TraderData.Entry> _entries, int _traderStage)
 	{
 		if (_entries == null)
@@ -346,7 +346,7 @@ public class XUiC_CategoryList : XUiController
 			ItemClass itemClass = _entries[i].Item.itemValue.ItemClass;
 			if (itemClass == null)
 			{
-				Log.Error("TraderData.Entry #{0} null", new object[] { i });
+				Log.Error(string.Format("TraderData.Entry #{0} null", i));
 			}
 			else
 			{
@@ -385,7 +385,7 @@ public class XUiC_CategoryList : XUiController
 		return true;
 	}
 
-	// Token: 0x06007731 RID: 30513 RVA: 0x002CF540 File Offset: 0x002CD740
+	// Token: 0x06007756 RID: 30550 RVA: 0x002D0B58 File Offset: 0x002CED58
 	public bool SetupCategoriesDefinedForTraders()
 	{
 		IEnumerable<CraftingCategoryDisplayEntry> traderCategoryDisplayList = UIDisplayInfoManager.Current.GetTraderCategoryDisplayList();
@@ -408,7 +408,7 @@ public class XUiC_CategoryList : XUiController
 		return true;
 	}
 
-	// Token: 0x06007732 RID: 30514 RVA: 0x002CF5DC File Offset: 0x002CD7DC
+	// Token: 0x06007757 RID: 30551 RVA: 0x002D0BF4 File Offset: 0x002CEDF4
 	public bool SetupCategoriesBasedOnTwitchCategories(List<TwitchActionManager.ActionCategory> _items)
 	{
 		List<string> list = new List<string>();
@@ -430,7 +430,7 @@ public class XUiC_CategoryList : XUiController
 		return true;
 	}
 
-	// Token: 0x06007733 RID: 30515 RVA: 0x002CF690 File Offset: 0x002CD890
+	// Token: 0x06007758 RID: 30552 RVA: 0x002D0CA8 File Offset: 0x002CEEA8
 	public bool SetupCategoriesBasedOnTwitchActions(List<TwitchAction> _items)
 	{
 		List<string> list = new List<string>();
@@ -468,7 +468,7 @@ public class XUiC_CategoryList : XUiController
 		return true;
 	}
 
-	// Token: 0x06007734 RID: 30516 RVA: 0x002CF7E4 File Offset: 0x002CD9E4
+	// Token: 0x06007759 RID: 30553 RVA: 0x002D0DFC File Offset: 0x002CEFFC
 	public bool SetupCategoriesBasedOnTwitchVoteCategories(List<TwitchVoteType> _items)
 	{
 		List<string> list = new List<string>();
@@ -490,7 +490,7 @@ public class XUiC_CategoryList : XUiController
 		return true;
 	}
 
-	// Token: 0x06007735 RID: 30517 RVA: 0x002CF898 File Offset: 0x002CDA98
+	// Token: 0x0600775A RID: 30554 RVA: 0x002D0EB0 File Offset: 0x002CF0B0
 	public bool SetupCategoriesBasedOnGameEventCategories(List<GameEventManager.Category> _items)
 	{
 		List<string> list = new List<string>();
@@ -512,7 +512,7 @@ public class XUiC_CategoryList : XUiController
 		return true;
 	}
 
-	// Token: 0x06007736 RID: 30518 RVA: 0x002CF94C File Offset: 0x002CDB4C
+	// Token: 0x0600775B RID: 30555 RVA: 0x002D0F64 File Offset: 0x002CF164
 	public bool SetupCategoriesBasedOnChallengeCategories(List<ChallengeCategory> _items)
 	{
 		List<string> list = new List<string>();
@@ -533,28 +533,28 @@ public class XUiC_CategoryList : XUiController
 		return true;
 	}
 
-	// Token: 0x04005839 RID: 22585
+	// Token: 0x0400584E RID: 22606
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string currentWorkstation = "*";
 
-	// Token: 0x0400583C RID: 22588
+	// Token: 0x04005851 RID: 22609
 	public readonly List<XUiC_CategoryEntry> CategoryButtons = new List<XUiC_CategoryEntry>();
 
-	// Token: 0x0400583D RID: 22589
+	// Token: 0x04005852 RID: 22610
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int currentIndex;
 
-	// Token: 0x0400583E RID: 22590
+	// Token: 0x04005853 RID: 22611
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_CategoryEntry currentCategory;
 
-	// Token: 0x0400583F RID: 22591
+	// Token: 0x04005854 RID: 22612
 	public bool AllowUnselect;
 
-	// Token: 0x04005840 RID: 22592
+	// Token: 0x04005855 RID: 22613
 	public bool AllowKeyPaging = true;
 
-	// Token: 0x04005841 RID: 22593
+	// Token: 0x04005856 RID: 22614
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool HideGamepadCallouts;
 }

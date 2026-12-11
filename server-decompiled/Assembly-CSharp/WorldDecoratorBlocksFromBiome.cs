@@ -2,17 +2,17 @@
 using System.Collections.Generic;
 using System.Threading;
 
-// Token: 0x02000C6C RID: 3180
+// Token: 0x02000C6D RID: 3181
 public class WorldDecoratorBlocksFromBiome : IWorldDecorator
 {
-	// Token: 0x0600603D RID: 24637 RVA: 0x00263824 File Offset: 0x00261A24
+	// Token: 0x0600605E RID: 24670 RVA: 0x00264BA8 File Offset: 0x00262DA8
 	public WorldDecoratorBlocksFromBiome(IBiomeProvider _biomeProvider, DynamicPrefabDecorator _prefabDecorator)
 	{
 		this.biomeProvider = _biomeProvider;
 		this.prefabDecorator = _prefabDecorator;
 	}
 
-	// Token: 0x0600603E RID: 24638 RVA: 0x00263878 File Offset: 0x00261A78
+	// Token: 0x0600605F RID: 24671 RVA: 0x00264BFC File Offset: 0x00262DFC
 	public void DecorateChunkOverlapping(World _world, Chunk _chunk, Chunk cX1Z0, Chunk cX0Z1, Chunk cX1Z1, int seed)
 	{
 		GameRandom gameRandom = null;
@@ -91,12 +91,7 @@ public class WorldDecoratorBlocksFromBiome : IWorldDecorator
 		}
 		catch (Exception ex)
 		{
-			Log.Error("{0} DecorateChunkOverlapping {1}, {2}", new object[]
-			{
-				GameManager.frameCount,
-				_chunk,
-				ex
-			});
+			Log.Error(string.Format("{0} DecorateChunkOverlapping {1}, {2}", GameManager.frameCount, _chunk, ex));
 		}
 		finally
 		{
@@ -105,7 +100,7 @@ public class WorldDecoratorBlocksFromBiome : IWorldDecorator
 		}
 	}
 
-	// Token: 0x0600603F RID: 24639 RVA: 0x00263B0C File Offset: 0x00261D0C
+	// Token: 0x06006060 RID: 24672 RVA: 0x00264E88 File Offset: 0x00263088
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void decoratePrefabs(World _world, Chunk _chunk, Chunk cX1Z0, Chunk cX0Z1, Chunk cX1Z1, bool _chunkOverlapsSuppressArea, GameRandom _random)
 	{
@@ -252,7 +247,7 @@ public class WorldDecoratorBlocksFromBiome : IWorldDecorator
 		}
 	}
 
-	// Token: 0x06006040 RID: 24640 RVA: 0x00263F18 File Offset: 0x00262118
+	// Token: 0x06006061 RID: 24673 RVA: 0x00265294 File Offset: 0x00263494
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void decorateSingleBlocks(World _world, Chunk _chunk, Chunk cX1Z0, Chunk cX0Z1, Chunk cX1Z1, bool _chunkOverlapsSuppressArea, GameRandom _random)
 	{
@@ -273,7 +268,7 @@ public class WorldDecoratorBlocksFromBiome : IWorldDecorator
 		}
 	}
 
-	// Token: 0x06006041 RID: 24641 RVA: 0x00263F80 File Offset: 0x00262180
+	// Token: 0x06006062 RID: 24674 RVA: 0x002652FC File Offset: 0x002634FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void decorateSingleBlock(World _world, Chunk _chunk, Chunk cX1Z0, Chunk cX0Z1, Chunk cX1Z1, GameRandom _random, Vector3i blockPos)
 	{
@@ -315,7 +310,7 @@ public class WorldDecoratorBlocksFromBiome : IWorldDecorator
 		}
 	}
 
-	// Token: 0x06006042 RID: 24642 RVA: 0x002640F4 File Offset: 0x002622F4
+	// Token: 0x06006063 RID: 24675 RVA: 0x00265470 File Offset: 0x00263670
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool decorateSingleBlockTryPlaceDeco(World _world, Chunk _chunk, Chunk cX1Z0, Chunk cX0Z1, Chunk cX1Z1, GameRandom _random, Vector3i blockPos, EnumDecoAllowed decoAllowed, BiomeDefinition bd, BiomeBlockDecoration deco, Vector3i chunkWorldPos, float normalY)
 	{
@@ -400,35 +395,35 @@ public class WorldDecoratorBlocksFromBiome : IWorldDecorator
 		return true;
 	}
 
-	// Token: 0x04004B94 RID: 19348
+	// Token: 0x04004BA7 RID: 19367
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IBiomeProvider biomeProvider;
 
-	// Token: 0x04004B95 RID: 19349
+	// Token: 0x04004BA8 RID: 19368
 	[PublicizedFrom(EAccessModifier.Private)]
 	public DynamicPrefabDecorator prefabDecorator;
 
-	// Token: 0x04004B96 RID: 19350
+	// Token: 0x04004BA9 RID: 19369
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly ReaderWriterLockSlim rwlock = new ReaderWriterLockSlim();
 
-	// Token: 0x04004B97 RID: 19351
+	// Token: 0x04004BAA RID: 19370
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PerlinNoise resourceNoise;
 
-	// Token: 0x04004B98 RID: 19352
+	// Token: 0x04004BAB RID: 19371
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly BiomeDefinition[] chunkBiomes = new BiomeDefinition[256];
 
-	// Token: 0x04004B99 RID: 19353
+	// Token: 0x04004BAC RID: 19372
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cBiomeIdMax = 256;
 
-	// Token: 0x04004B9A RID: 19354
+	// Token: 0x04004BAD RID: 19373
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<Vector2i>[] biomePositions = new List<Vector2i>[256];
 
-	// Token: 0x04004B9B RID: 19355
+	// Token: 0x04004BAE RID: 19374
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int biomePositionsHighId = -1;
 }

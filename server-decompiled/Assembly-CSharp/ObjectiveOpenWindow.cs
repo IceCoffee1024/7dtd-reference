@@ -2,17 +2,17 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x020009AC RID: 2476
+// Token: 0x020009AD RID: 2477
 [Preserve]
 public class ObjectiveOpenWindow : BaseObjective
 {
-	// Token: 0x06004835 RID: 18485 RVA: 0x001C63F9 File Offset: 0x001C45F9
+	// Token: 0x06004854 RID: 18516 RVA: 0x001C6E21 File Offset: 0x001C5021
 	public override void SetupObjective()
 	{
 		this.keyword = Localization.Get("ObjectiveOpenWindow_keyword", false, null);
 	}
 
-	// Token: 0x06004836 RID: 18486 RVA: 0x001C640D File Offset: 0x001C460D
+	// Token: 0x06004855 RID: 18517 RVA: 0x001C6E35 File Offset: 0x001C5035
 	public override void SetupDisplay()
 	{
 		byte currentValue = base.CurrentValue;
@@ -20,19 +20,19 @@ public class ObjectiveOpenWindow : BaseObjective
 		this.StatusText = "";
 	}
 
-	// Token: 0x06004837 RID: 18487 RVA: 0x001C6438 File Offset: 0x001C4638
+	// Token: 0x06004856 RID: 18518 RVA: 0x001C6E60 File Offset: 0x001C5060
 	public override void AddHooks()
 	{
 		QuestEventManager.Current.WindowChanged += this.Current_WindowOpened;
 	}
 
-	// Token: 0x06004838 RID: 18488 RVA: 0x001C6450 File Offset: 0x001C4650
+	// Token: 0x06004857 RID: 18519 RVA: 0x001C6E78 File Offset: 0x001C5078
 	public override void RemoveHooks()
 	{
 		QuestEventManager.Current.WindowChanged -= this.Current_WindowOpened;
 	}
 
-	// Token: 0x06004839 RID: 18489 RVA: 0x001C6468 File Offset: 0x001C4668
+	// Token: 0x06004858 RID: 18520 RVA: 0x001C6E90 File Offset: 0x001C5090
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Current_WindowOpened(string windowName)
 	{
@@ -43,7 +43,7 @@ public class ObjectiveOpenWindow : BaseObjective
 		}
 	}
 
-	// Token: 0x0600483A RID: 18490 RVA: 0x001C6494 File Offset: 0x001C4694
+	// Token: 0x06004859 RID: 18521 RVA: 0x001C6EBC File Offset: 0x001C50BC
 	public override void Refresh()
 	{
 		bool flag = base.CurrentValue == 1;
@@ -54,12 +54,12 @@ public class ObjectiveOpenWindow : BaseObjective
 		}
 	}
 
-	// Token: 0x0600483B RID: 18491 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600485A RID: 18522 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void RemoveObjectives()
 	{
 	}
 
-	// Token: 0x0600483C RID: 18492 RVA: 0x001C64CC File Offset: 0x001C46CC
+	// Token: 0x0600485B RID: 18523 RVA: 0x001C6EF4 File Offset: 0x001C50F4
 	public override BaseObjective Clone()
 	{
 		ObjectiveOpenWindow objectiveOpenWindow = new ObjectiveOpenWindow();
@@ -67,7 +67,7 @@ public class ObjectiveOpenWindow : BaseObjective
 		return objectiveOpenWindow;
 	}
 
-	// Token: 0x0600483D RID: 18493 RVA: 0x001C64E7 File Offset: 0x001C46E7
+	// Token: 0x0600485C RID: 18524 RVA: 0x001C6F0F File Offset: 0x001C510F
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void InternalToParametersDictionary(ref Dictionary<string, object> parameters)
 	{

@@ -5,10 +5,10 @@ using System.Globalization;
 using System.Xml.Linq;
 using Challenges;
 
-// Token: 0x02000D17 RID: 3351
+// Token: 0x02000D18 RID: 3352
 public class ChallengesFromXml
 {
-	// Token: 0x060065C4 RID: 26052 RVA: 0x00280FA4 File Offset: 0x0027F1A4
+	// Token: 0x060065E5 RID: 26085 RVA: 0x0028231C File Offset: 0x0028051C
 	public static IEnumerator CreateChallenges(XmlFile xmlFile)
 	{
 		ChallengeClass.s_Challenges.Clear();
@@ -25,7 +25,7 @@ public class ChallengesFromXml
 		yield break;
 	}
 
-	// Token: 0x060065C5 RID: 26053 RVA: 0x00280FB4 File Offset: 0x0027F1B4
+	// Token: 0x060065E6 RID: 26086 RVA: 0x0028232C File Offset: 0x0028052C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseNode(XElement root)
 	{
@@ -64,7 +64,7 @@ public class ChallengesFromXml
 		}
 	}
 
-	// Token: 0x060065C6 RID: 26054 RVA: 0x00281100 File Offset: 0x0027F300
+	// Token: 0x060065E7 RID: 26087 RVA: 0x00282478 File Offset: 0x00280678
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseChallengeGroup(XElement e)
 	{
@@ -106,7 +106,7 @@ public class ChallengesFromXml
 		challengeGroup.Effects = MinEffectController.ParseXml(e, null, MinEffectController.SourceParentType.ChallengeGroup, challengeGroup.Name);
 	}
 
-	// Token: 0x060065C7 RID: 26055 RVA: 0x00281284 File Offset: 0x0027F484
+	// Token: 0x060065E8 RID: 26088 RVA: 0x002825FC File Offset: 0x002807FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseChallengeCategory(XElement e)
 	{
@@ -124,7 +124,7 @@ public class ChallengesFromXml
 		ChallengeCategory.s_ChallengeCategories.Add(attribute, challengeCategory);
 	}
 
-	// Token: 0x060065C8 RID: 26056 RVA: 0x002812FC File Offset: 0x0027F4FC
+	// Token: 0x060065E9 RID: 26089 RVA: 0x00282674 File Offset: 0x00280874
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseChallenge(XElement e)
 	{
@@ -167,7 +167,7 @@ public class ChallengesFromXml
 		challengeClass.Effects = MinEffectController.ParseXml(e, null, MinEffectController.SourceParentType.ChallengeClass, challengeClass.Name);
 	}
 
-	// Token: 0x060065C9 RID: 26057 RVA: 0x00281438 File Offset: 0x0027F638
+	// Token: 0x060065EA RID: 26090 RVA: 0x002827B0 File Offset: 0x002809B0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseObjective(ChallengeClass Challenge, XElement e)
 	{
@@ -193,13 +193,13 @@ public class ChallengesFromXml
 		}
 	}
 
-	// Token: 0x04004F57 RID: 20311
+	// Token: 0x04004F6A RID: 20330
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Dictionary<ChallengeGroup, ChallengeClass> LastGroupChallenge = new Dictionary<ChallengeGroup, ChallengeClass>();
 
-	// Token: 0x04004F58 RID: 20312
+	// Token: 0x04004F6B RID: 20331
 	public static string DefaultRewardEvent;
 
-	// Token: 0x04004F59 RID: 20313
+	// Token: 0x04004F6C RID: 20332
 	public static string DefaultRewardText;
 }

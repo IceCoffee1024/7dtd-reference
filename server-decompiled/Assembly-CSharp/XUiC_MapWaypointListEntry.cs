@@ -2,13 +2,13 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FB3 RID: 4019
+// Token: 0x02000FB5 RID: 4021
 [Preserve]
 public class XUiC_MapWaypointListEntry : XUiController
 {
-	// Token: 0x17000EE7 RID: 3815
-	// (get) Token: 0x06007E47 RID: 32327 RVA: 0x00300057 File Offset: 0x002FE257
-	// (set) Token: 0x06007E48 RID: 32328 RVA: 0x00300060 File Offset: 0x002FE260
+	// Token: 0x17000EEA RID: 3818
+	// (get) Token: 0x06007E6D RID: 32365 RVA: 0x003018BB File Offset: 0x002FFABB
+	// (set) Token: 0x06007E6E RID: 32366 RVA: 0x003018C4 File Offset: 0x002FFAC4
 	public Waypoint Waypoint
 	{
 		get
@@ -22,9 +22,9 @@ public class XUiC_MapWaypointListEntry : XUiController
 		}
 	}
 
-	// Token: 0x17000EE8 RID: 3816
-	// (get) Token: 0x06007E49 RID: 32329 RVA: 0x00300096 File Offset: 0x002FE296
-	// (set) Token: 0x06007E4A RID: 32330 RVA: 0x0030009E File Offset: 0x002FE29E
+	// Token: 0x17000EEB RID: 3819
+	// (get) Token: 0x06007E6F RID: 32367 RVA: 0x003018FA File Offset: 0x002FFAFA
+	// (set) Token: 0x06007E70 RID: 32368 RVA: 0x00301902 File Offset: 0x002FFB02
 	public new bool Selected
 	{
 		get
@@ -38,7 +38,7 @@ public class XUiC_MapWaypointListEntry : XUiController
 		}
 	}
 
-	// Token: 0x06007E4B RID: 32331 RVA: 0x003000B0 File Offset: 0x002FE2B0
+	// Token: 0x06007E71 RID: 32369 RVA: 0x00301914 File Offset: 0x002FFB14
 	public override void Init()
 	{
 		base.Init();
@@ -54,7 +54,7 @@ public class XUiC_MapWaypointListEntry : XUiController
 		this.Background.IsNavigatable = (this.Background.IsSnappable = false);
 	}
 
-	// Token: 0x06007E4C RID: 32332 RVA: 0x003001D3 File Offset: 0x002FE3D3
+	// Token: 0x06007E72 RID: 32370 RVA: 0x00301A37 File Offset: 0x002FFC37
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Controller_OnScroll(XUiController _sender, float _delta)
 	{
@@ -80,14 +80,14 @@ public class XUiC_MapWaypointListEntry : XUiController
 		}
 	}
 
-	// Token: 0x06007E4D RID: 32333 RVA: 0x0030020A File Offset: 0x002FE40A
+	// Token: 0x06007E73 RID: 32371 RVA: 0x00301A6E File Offset: 0x002FFC6E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Controller_OnHover(XUiController _sender, bool _isOver)
 	{
 		this.updateSelected(this.Waypoint != null && _isOver);
 	}
 
-	// Token: 0x06007E4E RID: 32334 RVA: 0x00300220 File Offset: 0x002FE420
+	// Token: 0x06007E74 RID: 32372 RVA: 0x00301A84 File Offset: 0x002FFC84
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Controller_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -115,14 +115,14 @@ public class XUiC_MapWaypointListEntry : XUiController
 		}
 	}
 
-	// Token: 0x06007E4F RID: 32335 RVA: 0x00300308 File Offset: 0x002FE508
+	// Token: 0x06007E75 RID: 32373 RVA: 0x00301B6C File Offset: 0x002FFD6C
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.Tracking.IsVisible = this.Waypoint != null && this.Waypoint.bTracked;
 	}
 
-	// Token: 0x06007E50 RID: 32336 RVA: 0x00300334 File Offset: 0x002FE534
+	// Token: 0x06007E76 RID: 32374 RVA: 0x00301B98 File Offset: 0x002FFD98
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateSelected(bool _bHover)
 	{
@@ -148,33 +148,33 @@ public class XUiC_MapWaypointListEntry : XUiController
 		this.Tracking.IsVisible = this.Waypoint != null && this.Waypoint.bTracked;
 	}
 
-	// Token: 0x04005DAB RID: 23979
+	// Token: 0x04005DC0 RID: 24000
 	public int Index;
 
-	// Token: 0x04005DAC RID: 23980
+	// Token: 0x04005DC1 RID: 24001
 	public XUiV_Sprite Background;
 
-	// Token: 0x04005DAD RID: 23981
+	// Token: 0x04005DC2 RID: 24002
 	public XUiV_Sprite Sprite;
 
-	// Token: 0x04005DAE RID: 23982
+	// Token: 0x04005DC3 RID: 24003
 	public XUiV_Label Name;
 
-	// Token: 0x04005DAF RID: 23983
+	// Token: 0x04005DC4 RID: 24004
 	public XUiV_Label Distance;
 
-	// Token: 0x04005DB0 RID: 23984
+	// Token: 0x04005DC5 RID: 24005
 	public XUiV_Sprite Tracking;
 
-	// Token: 0x04005DB1 RID: 23985
+	// Token: 0x04005DC6 RID: 24006
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Waypoint _waypoint;
 
-	// Token: 0x04005DB2 RID: 23986
+	// Token: 0x04005DC7 RID: 24007
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool m_bSelected;
 
-	// Token: 0x04005DB3 RID: 23987
+	// Token: 0x04005DC8 RID: 24008
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_MapWaypointList waypointList;
 }

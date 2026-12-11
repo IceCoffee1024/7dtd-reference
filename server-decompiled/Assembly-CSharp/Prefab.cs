@@ -11,11 +11,11 @@ using Unity.Collections;
 using Unity.Collections.LowLevel.Unsafe;
 using UnityEngine;
 
-// Token: 0x0200093A RID: 2362
+// Token: 0x0200093B RID: 2363
 public class Prefab : INeighborBlockCache, IChunkAccess
 {
-	// Token: 0x17000768 RID: 1896
-	// (get) Token: 0x060043E1 RID: 17377 RVA: 0x001AA1E1 File Offset: 0x001A83E1
+	// Token: 0x17000767 RID: 1895
+	// (get) Token: 0x06004400 RID: 17408 RVA: 0x001AAB11 File Offset: 0x001A8D11
 	public string PrefabName
 	{
 		get
@@ -24,8 +24,8 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x17000769 RID: 1897
-	// (get) Token: 0x060043E2 RID: 17378 RVA: 0x001AA1F7 File Offset: 0x001A83F7
+	// Token: 0x17000768 RID: 1896
+	// (get) Token: 0x06004401 RID: 17409 RVA: 0x001AAB27 File Offset: 0x001A8D27
 	public string LocalizedName
 	{
 		get
@@ -34,8 +34,8 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x1700076A RID: 1898
-	// (get) Token: 0x060043E3 RID: 17379 RVA: 0x001AA206 File Offset: 0x001A8406
+	// Token: 0x17000769 RID: 1897
+	// (get) Token: 0x06004402 RID: 17410 RVA: 0x001AAB36 File Offset: 0x001A8D36
 	public string LocalizedEnglishName
 	{
 		get
@@ -44,8 +44,8 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x1700076B RID: 1899
-	// (get) Token: 0x060043E4 RID: 17380 RVA: 0x001AA219 File Offset: 0x001A8419
+	// Token: 0x1700076A RID: 1898
+	// (get) Token: 0x06004403 RID: 17411 RVA: 0x001AAB49 File Offset: 0x001A8D49
 	public float DensityScore
 	{
 		get
@@ -58,9 +58,9 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x1700076C RID: 1900
-	// (get) Token: 0x060043E5 RID: 17381 RVA: 0x001AA23B File Offset: 0x001A843B
-	// (set) Token: 0x060043E6 RID: 17382 RVA: 0x001AA243 File Offset: 0x001A8443
+	// Token: 0x1700076B RID: 1899
+	// (get) Token: 0x06004404 RID: 17412 RVA: 0x001AAB6B File Offset: 0x001A8D6B
+	// (set) Token: 0x06004405 RID: 17413 RVA: 0x001AAB73 File Offset: 0x001A8D73
 	public WorldStats RenderingCostStats
 	{
 		get
@@ -73,9 +73,9 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x1700076D RID: 1901
-	// (get) Token: 0x060043E7 RID: 17383 RVA: 0x001AA24C File Offset: 0x001A844C
-	// (set) Token: 0x060043E8 RID: 17384 RVA: 0x001AA254 File Offset: 0x001A8454
+	// Token: 0x1700076C RID: 1900
+	// (get) Token: 0x06004406 RID: 17414 RVA: 0x001AAB7C File Offset: 0x001A8D7C
+	// (set) Token: 0x06004407 RID: 17415 RVA: 0x001AAB84 File Offset: 0x001A8D84
 	public FastTags<TagGroup.Poi> Tags
 	{
 		get
@@ -88,9 +88,9 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x1700076E RID: 1902
-	// (get) Token: 0x060043E9 RID: 17385 RVA: 0x001AA25D File Offset: 0x001A845D
-	// (set) Token: 0x060043EA RID: 17386 RVA: 0x001AA265 File Offset: 0x001A8465
+	// Token: 0x1700076D RID: 1901
+	// (get) Token: 0x06004408 RID: 17416 RVA: 0x001AAB8D File Offset: 0x001A8D8D
+	// (set) Token: 0x06004409 RID: 17417 RVA: 0x001AAB95 File Offset: 0x001A8D95
 	public FastTags<TagGroup.Poi> ThemeTags
 	{
 		get
@@ -103,9 +103,9 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x1700076F RID: 1903
-	// (get) Token: 0x060043EB RID: 17387 RVA: 0x001AA26E File Offset: 0x001A846E
-	// (set) Token: 0x060043EC RID: 17388 RVA: 0x001AA276 File Offset: 0x001A8476
+	// Token: 0x1700076E RID: 1902
+	// (get) Token: 0x0600440A RID: 17418 RVA: 0x001AAB9E File Offset: 0x001A8D9E
+	// (set) Token: 0x0600440B RID: 17419 RVA: 0x001AABA6 File Offset: 0x001A8DA6
 	public int ThemeRepeatDistance
 	{
 		get
@@ -118,9 +118,9 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x17000770 RID: 1904
-	// (get) Token: 0x060043ED RID: 17389 RVA: 0x001AA27F File Offset: 0x001A847F
-	// (set) Token: 0x060043EE RID: 17390 RVA: 0x001AA287 File Offset: 0x001A8487
+	// Token: 0x1700076F RID: 1903
+	// (get) Token: 0x0600440C RID: 17420 RVA: 0x001AABAF File Offset: 0x001A8DAF
+	// (set) Token: 0x0600440D RID: 17421 RVA: 0x001AABB7 File Offset: 0x001A8DB7
 	public int DuplicateRepeatDistance
 	{
 		get
@@ -133,7 +133,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x060043EF RID: 17391 RVA: 0x001AA290 File Offset: 0x001A8490
+	// Token: 0x0600440E RID: 17422 RVA: 0x001AABC0 File Offset: 0x001A8DC0
 	public static PathAbstractions.AbstractedLocation LocationForNewPrefab(string _name, string _prefabsSubfolder = null)
 	{
 		Mod mod = null;
@@ -154,13 +154,13 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return PathAbstractions.PrefabsSearchPaths.BuildLocation(eabstractedLocationType, _prefabsSubfolder, _name, mod, null).Value;
 	}
 
-	// Token: 0x060043F0 RID: 17392 RVA: 0x001AA2F8 File Offset: 0x001A84F8
+	// Token: 0x0600440F RID: 17423 RVA: 0x001AAC28 File Offset: 0x001A8E28
 	public static bool CanSaveIn(PathAbstractions.AbstractedLocation _location)
 	{
 		return _location.Type != PathAbstractions.EAbstractedLocationType.GameData;
 	}
 
-	// Token: 0x060043F1 RID: 17393 RVA: 0x001AA308 File Offset: 0x001A8508
+	// Token: 0x06004410 RID: 17424 RVA: 0x001AAC38 File Offset: 0x001A8E38
 	public Prefab()
 	{
 		this.SleeperVolumeList = new PrefabSleeperVolumeList(this);
@@ -176,7 +176,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x060043F2 RID: 17394 RVA: 0x001AA4F8 File Offset: 0x001A86F8
+	// Token: 0x06004411 RID: 17425 RVA: 0x001AAE28 File Offset: 0x001A9028
 	public Prefab(Prefab _other, bool _sharedData = false)
 		: this()
 	{
@@ -257,7 +257,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		this.renderingCost = _other.renderingCost;
 	}
 
-	// Token: 0x060043F3 RID: 17395 RVA: 0x001AA8B0 File Offset: 0x001A8AB0
+	// Token: 0x06004412 RID: 17426 RVA: 0x001AB1E0 File Offset: 0x001A93E0
 	public Prefab(Vector3i _size)
 		: this()
 	{
@@ -266,7 +266,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		this.InitData();
 	}
 
-	// Token: 0x060043F4 RID: 17396 RVA: 0x001AA8CC File Offset: 0x001A8ACC
+	// Token: 0x06004413 RID: 17427 RVA: 0x001AB1FC File Offset: 0x001A93FC
 	public int EstimateOwnedBytes()
 	{
 		int num = 0;
@@ -331,14 +331,14 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return num + MemoryTracker.GetSize<byte>(this.TriggerLayers);
 	}
 
-	// Token: 0x060043F5 RID: 17397 RVA: 0x001AA9EF File Offset: 0x001A8BEF
+	// Token: 0x06004414 RID: 17428 RVA: 0x001AB31F File Offset: 0x001A951F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitData()
 	{
 		this.CellsInit();
 	}
 
-	// Token: 0x060043F6 RID: 17398 RVA: 0x001AA9F8 File Offset: 0x001A8BF8
+	// Token: 0x06004415 RID: 17429 RVA: 0x001AB328 File Offset: 0x001A9528
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitTerrainFillers()
 	{
@@ -346,25 +346,25 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		this.terrainFiller2Type = Block.GetBlockValue(Constants.cTerrainFiller2BlockName, false).type;
 	}
 
-	// Token: 0x060043F7 RID: 17399 RVA: 0x001AAA37 File Offset: 0x001A8C37
+	// Token: 0x06004416 RID: 17430 RVA: 0x001AB367 File Offset: 0x001A9567
 	public Prefab Clone(bool _sharedData = false)
 	{
 		return new Prefab(this, _sharedData);
 	}
 
-	// Token: 0x060043F8 RID: 17400 RVA: 0x001AAA40 File Offset: 0x001A8C40
+	// Token: 0x06004417 RID: 17431 RVA: 0x001AB370 File Offset: 0x001A9570
 	public int GetLocalRotation()
 	{
 		return this.localRotation;
 	}
 
-	// Token: 0x060043F9 RID: 17401 RVA: 0x001AAA48 File Offset: 0x001A8C48
+	// Token: 0x06004418 RID: 17432 RVA: 0x001AB378 File Offset: 0x001A9578
 	public void SetLocalRotation(int _rot)
 	{
 		this.localRotation = _rot;
 	}
 
-	// Token: 0x060043FA RID: 17402 RVA: 0x001AAA54 File Offset: 0x001A8C54
+	// Token: 0x06004419 RID: 17433 RVA: 0x001AB384 File Offset: 0x001A9584
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int CoordToOffset(int _localRotation, int _x, int _y, int _z)
 	{
@@ -387,7 +387,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return num;
 	}
 
-	// Token: 0x060043FB RID: 17403 RVA: 0x001AAB68 File Offset: 0x001A8D68
+	// Token: 0x0600441A RID: 17434 RVA: 0x001AB498 File Offset: 0x001A9698
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void offsetToCoord(int _offset, out int _x, out int _y, out int _z)
 	{
@@ -398,7 +398,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		_x = _offset % this.size.x;
 	}
 
-	// Token: 0x060043FC RID: 17404 RVA: 0x001AABB8 File Offset: 0x001A8DB8
+	// Token: 0x0600441B RID: 17435 RVA: 0x001AB4E8 File Offset: 0x001A96E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void offsetToCoordRotated(int _offset, out int _x, out int _y, out int _z)
 	{
@@ -436,7 +436,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x060043FD RID: 17405 RVA: 0x001AAD68 File Offset: 0x001A8F68
+	// Token: 0x0600441C RID: 17436 RVA: 0x001AB698 File Offset: 0x001A9898
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RotateCoords(ref int _x, ref int _z)
 	{
@@ -465,7 +465,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x060043FE RID: 17406 RVA: 0x001AADE8 File Offset: 0x001A8FE8
+	// Token: 0x0600441D RID: 17437 RVA: 0x001AB718 File Offset: 0x001A9918
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RotateCoords(int _rot, ref int _x, ref int _z)
 	{
@@ -494,7 +494,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x060043FF RID: 17407 RVA: 0x001AAE60 File Offset: 0x001A9060
+	// Token: 0x0600441E RID: 17438 RVA: 0x001AB790 File Offset: 0x001A9990
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InverseRotateRelative(ref int _x, ref int _z)
 	{
@@ -523,7 +523,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x06004400 RID: 17408 RVA: 0x001AAEAC File Offset: 0x001A90AC
+	// Token: 0x0600441F RID: 17439 RVA: 0x001AB7DC File Offset: 0x001A99DC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RotateRelative(ref int _x, ref int _z)
 	{
@@ -552,7 +552,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x06004401 RID: 17409 RVA: 0x001AAEF8 File Offset: 0x001A90F8
+	// Token: 0x06004420 RID: 17440 RVA: 0x001AB828 File Offset: 0x001A9A28
 	public void SetBlock(int _x, int _y, int _z, BlockValue _bv)
 	{
 		if (_bv.isWater)
@@ -575,7 +575,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		this.damageCells.SetData(_x, _y, _z, (ushort)_bv.damage);
 	}
 
-	// Token: 0x06004402 RID: 17410 RVA: 0x001AAFA0 File Offset: 0x001A91A0
+	// Token: 0x06004421 RID: 17441 RVA: 0x001AB8D0 File Offset: 0x001A9AD0
 	public float GetHeight(int _x, int _z, bool _terrainOnly = true)
 	{
 		for (int i = this.size.y; i >= 0; i--)
@@ -590,7 +590,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return 0f;
 	}
 
-	// Token: 0x06004403 RID: 17411 RVA: 0x001AB018 File Offset: 0x001A9218
+	// Token: 0x06004422 RID: 17442 RVA: 0x001AB948 File Offset: 0x001A9B48
 	public BlockValue GetBlock(int _x, int _y, int _z)
 	{
 		if ((ulong)_x >= (ulong)((long)this.size.x) || (ulong)_y >= (ulong)((long)this.size.y) || (ulong)_z >= (ulong)((long)this.size.z))
@@ -616,7 +616,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return air;
 	}
 
-	// Token: 0x06004404 RID: 17412 RVA: 0x001AB0E0 File Offset: 0x001A92E0
+	// Token: 0x06004423 RID: 17443 RVA: 0x001ABA10 File Offset: 0x001A9C10
 	public BlockValue GetBlockNoDamage(int _localRotation, int _x, int _y, int _z)
 	{
 		BlockValue air = BlockValue.Air;
@@ -633,13 +633,13 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return air;
 	}
 
-	// Token: 0x06004405 RID: 17413 RVA: 0x001AB147 File Offset: 0x001A9347
+	// Token: 0x06004424 RID: 17444 RVA: 0x001ABA77 File Offset: 0x001A9C77
 	public PropValue GetProp(long chunkKey, int propId)
 	{
 		return this.GetProp(WorldChunkCache.extractX(chunkKey), WorldChunkCache.extractZ(chunkKey), propId);
 	}
 
-	// Token: 0x06004406 RID: 17414 RVA: 0x001AB15C File Offset: 0x001A935C
+	// Token: 0x06004425 RID: 17445 RVA: 0x001ABA8C File Offset: 0x001A9C8C
 	public PropValue GetProp(int chunkX, int chunkZ, int propId)
 	{
 		Dictionary<int, PropValue> dictionary;
@@ -651,7 +651,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return propValue;
 	}
 
-	// Token: 0x06004407 RID: 17415 RVA: 0x001AB194 File Offset: 0x001A9394
+	// Token: 0x06004426 RID: 17446 RVA: 0x001ABAC4 File Offset: 0x001A9CC4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ApplyRotation(ref BlockValue _bv)
 	{
@@ -673,26 +673,26 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x06004408 RID: 17416 RVA: 0x001AB1F9 File Offset: 0x001A93F9
+	// Token: 0x06004427 RID: 17447 RVA: 0x001ABB29 File Offset: 0x001A9D29
 	public BlockValue GetBlockNoDamage(int _offs)
 	{
 		return BlockValue.Air;
 	}
 
-	// Token: 0x06004409 RID: 17417 RVA: 0x001AB200 File Offset: 0x001A9400
+	// Token: 0x06004428 RID: 17448 RVA: 0x001ABB30 File Offset: 0x001A9D30
 	public int GetBlockCount()
 	{
 		return this.size.x * this.size.y * this.size.z;
 	}
 
-	// Token: 0x0600440A RID: 17418 RVA: 0x001AB225 File Offset: 0x001A9425
+	// Token: 0x06004429 RID: 17449 RVA: 0x001ABB55 File Offset: 0x001A9D55
 	public WaterValue GetWater(int _x, int _y, int _z)
 	{
 		this.RotateCoords(ref _x, ref _z);
 		return this.waterCells.GetData(_x, _y, _z);
 	}
 
-	// Token: 0x0600440B RID: 17419 RVA: 0x001AB240 File Offset: 0x001A9440
+	// Token: 0x0600442A RID: 17450 RVA: 0x001ABB70 File Offset: 0x001A9D70
 	public void SetWater(int _x, int _y, int _z, WaterValue _wv)
 	{
 		if ((ulong)_x >= (ulong)((long)this.size.x) || (ulong)_y >= (ulong)((long)this.size.y) || (ulong)_z >= (ulong)((long)this.size.z))
@@ -703,48 +703,48 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		this.waterCells.SetData(_x, _y, _z, _wv);
 	}
 
-	// Token: 0x0600440C RID: 17420 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x0600442B RID: 17451 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public byte GetStab(int _relx, int _absy, int _relz)
 	{
 		return 0;
 	}
 
-	// Token: 0x0600440D RID: 17421 RVA: 0x001AB298 File Offset: 0x001A9498
+	// Token: 0x0600442C RID: 17452 RVA: 0x001ABBC8 File Offset: 0x001A9DC8
 	public void SetDensity(int _x, int _y, int _z, sbyte _density)
 	{
 		this.RotateCoords(ref _x, ref _z);
 		this.densityCells.SetData(_x, _y, _z, _density);
 	}
 
-	// Token: 0x0600440E RID: 17422 RVA: 0x001AB2B4 File Offset: 0x001A94B4
+	// Token: 0x0600442D RID: 17453 RVA: 0x001ABBE4 File Offset: 0x001A9DE4
 	public sbyte GetDensity(int _x, int _y, int _z)
 	{
 		this.RotateCoords(ref _x, ref _z);
 		return this.densityCells.GetData(_x, _y, _z);
 	}
 
-	// Token: 0x0600440F RID: 17423 RVA: 0x001AB2CE File Offset: 0x001A94CE
+	// Token: 0x0600442E RID: 17454 RVA: 0x001ABBFE File Offset: 0x001A9DFE
 	public sbyte GetDensity(int _localRotation, int _x, int _y, int _z)
 	{
 		this.RotateCoords(_localRotation, ref _x, ref _z);
 		return this.densityCells.GetData(_x, _y, _z);
 	}
 
-	// Token: 0x06004410 RID: 17424 RVA: 0x001AB2EA File Offset: 0x001A94EA
+	// Token: 0x0600442F RID: 17455 RVA: 0x001ABC1A File Offset: 0x001A9E1A
 	public void SetTexture(int _x, int _y, int _z, TextureFullArray _fullTexture)
 	{
 		this.RotateCoords(ref _x, ref _z);
 		this.textureCells.SetData(_x, _y, _z, _fullTexture);
 	}
 
-	// Token: 0x06004411 RID: 17425 RVA: 0x001AB306 File Offset: 0x001A9506
+	// Token: 0x06004430 RID: 17456 RVA: 0x001ABC36 File Offset: 0x001A9E36
 	public TextureFullArray GetTexture(int _x, int _y, int _z)
 	{
 		this.RotateCoords(ref _x, ref _z);
 		return this.textureCells.GetData(_x, _y, _z);
 	}
 
-	// Token: 0x06004412 RID: 17426 RVA: 0x001AB320 File Offset: 0x001A9520
+	// Token: 0x06004431 RID: 17457 RVA: 0x001ABC50 File Offset: 0x001A9E50
 	public bool IsInsidePrefab(int _x, int _y, int _z)
 	{
 		int num;
@@ -776,7 +776,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return this.insidePos.Contains(num, num2, num3);
 	}
 
-	// Token: 0x06004413 RID: 17427 RVA: 0x001AB3AE File Offset: 0x001A95AE
+	// Token: 0x06004432 RID: 17458 RVA: 0x001ABCDE File Offset: 0x001A9EDE
 	public void ToggleQuestTag(FastTags<TagGroup.Global> _questTag)
 	{
 		if (this.GetQuestTag(_questTag))
@@ -787,31 +787,31 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		this.questTags |= _questTag;
 	}
 
-	// Token: 0x06004414 RID: 17428 RVA: 0x001AB3DE File Offset: 0x001A95DE
+	// Token: 0x06004433 RID: 17459 RVA: 0x001ABD0E File Offset: 0x001A9F0E
 	public FastTags<TagGroup.Global> GetQuestTags()
 	{
 		return new FastTags<TagGroup.Global>(this.questTags);
 	}
 
-	// Token: 0x06004415 RID: 17429 RVA: 0x001AB3EB File Offset: 0x001A95EB
+	// Token: 0x06004434 RID: 17460 RVA: 0x001ABD1B File Offset: 0x001A9F1B
 	public bool GetQuestTag(FastTags<TagGroup.Global> _questTag)
 	{
 		return this.questTags.Test_AllSet(_questTag);
 	}
 
-	// Token: 0x06004416 RID: 17430 RVA: 0x001AB3F9 File Offset: 0x001A95F9
+	// Token: 0x06004435 RID: 17461 RVA: 0x001ABD29 File Offset: 0x001A9F29
 	public bool HasAnyQuestTag(FastTags<TagGroup.Global> _questTag)
 	{
 		return this.questTags.Test_AnySet(_questTag);
 	}
 
-	// Token: 0x06004417 RID: 17431 RVA: 0x001AB407 File Offset: 0x001A9607
+	// Token: 0x06004436 RID: 17462 RVA: 0x001ABD37 File Offset: 0x001A9F37
 	public bool HasQuestTag()
 	{
 		return !this.questTags.IsEmpty;
 	}
 
-	// Token: 0x06004418 RID: 17432 RVA: 0x001AB418 File Offset: 0x001A9618
+	// Token: 0x06004437 RID: 17463 RVA: 0x001ABD48 File Offset: 0x001A9F48
 	public TileEntity GetTileEntity(Vector3i _blockPos)
 	{
 		switch (this.localRotation)
@@ -843,7 +843,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return null;
 	}
 
-	// Token: 0x06004419 RID: 17433 RVA: 0x001AB4E8 File Offset: 0x001A96E8
+	// Token: 0x06004438 RID: 17464 RVA: 0x001ABE18 File Offset: 0x001AA018
 	public BlockTrigger GetBlockTrigger(Vector3i _blockPos)
 	{
 		switch (this.localRotation)
@@ -875,7 +875,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return null;
 	}
 
-	// Token: 0x0600441A RID: 17434 RVA: 0x001AB5B8 File Offset: 0x001A97B8
+	// Token: 0x06004439 RID: 17465 RVA: 0x001ABEE8 File Offset: 0x001AA0E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ReadFromProperties()
 	{
@@ -982,7 +982,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x0600441B RID: 17435 RVA: 0x001ABC0C File Offset: 0x001A9E0C
+	// Token: 0x0600443A RID: 17466 RVA: 0x001AC53C File Offset: 0x001AA73C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void writeToProperties()
 	{
@@ -1131,19 +1131,19 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x0600441C RID: 17436 RVA: 0x001AC2F0 File Offset: 0x001AA4F0
+	// Token: 0x0600443B RID: 17467 RVA: 0x001ACC20 File Offset: 0x001AAE20
 	public static bool PrefabExists(string _prefabFileName)
 	{
 		return PathAbstractions.PrefabsSearchPaths.GetLocation(_prefabFileName, null, null).Type != PathAbstractions.EAbstractedLocationType.None;
 	}
 
-	// Token: 0x0600441D RID: 17437 RVA: 0x001AC328 File Offset: 0x001AA528
+	// Token: 0x0600443C RID: 17468 RVA: 0x001ACC58 File Offset: 0x001AAE58
 	public bool Load(string _prefabName, bool _applyMapping = true, bool _fixChildBlocks = true, bool _allowMissingBlocks = false, bool _skipLoadingBlockData = false)
 	{
 		return this.Load(PathAbstractions.PrefabsSearchPaths.GetLocation(_prefabName, null, null), _applyMapping, _fixChildBlocks, _allowMissingBlocks, _skipLoadingBlockData);
 	}
 
-	// Token: 0x0600441E RID: 17438 RVA: 0x001AC360 File Offset: 0x001AA560
+	// Token: 0x0600443D RID: 17469 RVA: 0x001ACC90 File Offset: 0x001AAE90
 	public bool Load(PathAbstractions.AbstractedLocation _location, bool _applyMapping = true, bool _fixChildBlocks = true, bool _allowMissingBlocks = false, bool _skipLoadingBlockData = false)
 	{
 		if (_location.Type == PathAbstractions.EAbstractedLocationType.None)
@@ -1154,7 +1154,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 			}
 			else
 			{
-				Log.Error("Prefab loading failed. Prefab '{0}' does not exist!", new object[] { _location.Name });
+				Log.Error("Prefab loading failed. Prefab '" + _location.Name + "' does not exist!");
 			}
 			return false;
 		}
@@ -1174,7 +1174,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return this.LoadXMLData(_location);
 	}
 
-	// Token: 0x0600441F RID: 17439 RVA: 0x001AC404 File Offset: 0x001AA604
+	// Token: 0x0600443E RID: 17470 RVA: 0x001ACD34 File Offset: 0x001AAF34
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool loadSizeDataOnly(PathAbstractions.AbstractedLocation _location, bool _applyMapping, bool _fixChildBlocks, bool _allowMissingBlocks, bool _skipLoadingBlockData = false)
 	{
@@ -1202,7 +1202,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return flag;
 	}
 
-	// Token: 0x06004420 RID: 17440 RVA: 0x001AC4D8 File Offset: 0x001AA6D8
+	// Token: 0x0600443F RID: 17471 RVA: 0x001ACE08 File Offset: 0x001AB008
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool loadBlockData(PathAbstractions.AbstractedLocation _location, bool _applyMapping, bool _fixChildBlocks, bool _allowMissingBlocks, bool _skipLoadingBlockData = false)
 	{
@@ -1247,13 +1247,13 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 		catch (Exception ex)
 		{
-			Log.Exception(ex);
+			Log.Exception(ex, "Failed to load block data", "Engine.Prefabs", new SdtdErrorCodes?(SdtdErrorCodes.PrefabLoadError));
 			flag = false;
 		}
 		return flag;
 	}
 
-	// Token: 0x06004421 RID: 17441 RVA: 0x001AC60C File Offset: 0x001AA80C
+	// Token: 0x06004440 RID: 17472 RVA: 0x001ACF50 File Offset: 0x001AB150
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool loadWorldSignData(PathAbstractions.AbstractedLocation _location)
 	{
@@ -1273,14 +1273,14 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 			}
 			catch (Exception ex)
 			{
-				Log.Exception(ex);
+				Log.Exception(ex, "Failed to load world sign data", "Engine.Prefabs", new SdtdErrorCodes?(SdtdErrorCodes.PrefabLoadError));
 			}
 			return false;
 		}
 		return false;
 	}
 
-	// Token: 0x06004422 RID: 17442 RVA: 0x001AC6AC File Offset: 0x001AA8AC
+	// Token: 0x06004441 RID: 17473 RVA: 0x001AD004 File Offset: 0x001AB204
 	public bool LoadXMLData(PathAbstractions.AbstractedLocation _location)
 	{
 		this.location = _location;
@@ -1296,13 +1296,13 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return true;
 	}
 
-	// Token: 0x06004423 RID: 17443 RVA: 0x001AC6FC File Offset: 0x001AA8FC
+	// Token: 0x06004442 RID: 17474 RVA: 0x001AD054 File Offset: 0x001AB254
 	public bool Save(string _prefabName, bool _createMapping = true)
 	{
 		return this.Save(PathAbstractions.PrefabsSearchPaths.GetLocation(_prefabName, null, null), _createMapping);
 	}
 
-	// Token: 0x06004424 RID: 17444 RVA: 0x001AC730 File Offset: 0x001AA930
+	// Token: 0x06004443 RID: 17475 RVA: 0x001AD088 File Offset: 0x001AB288
 	public bool Save(PathAbstractions.AbstractedLocation _location, bool _createMapping = true)
 	{
 		if (this.saveBlockData(_location, _createMapping) && this.SaveXMLData(_location))
@@ -1318,7 +1318,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return false;
 	}
 
-	// Token: 0x06004425 RID: 17445 RVA: 0x001AC780 File Offset: 0x001AA980
+	// Token: 0x06004444 RID: 17476 RVA: 0x001AD0D8 File Offset: 0x001AB2D8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void AddAllChildBlocks()
 	{
@@ -1401,7 +1401,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x06004426 RID: 17446 RVA: 0x001AC9DC File Offset: 0x001AABDC
+	// Token: 0x06004445 RID: 17477 RVA: 0x001AD334 File Offset: 0x001AB534
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RemoveAllChildAndOldBlocks()
 	{
@@ -1430,14 +1430,14 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x06004427 RID: 17447 RVA: 0x001ACA9C File Offset: 0x001AAC9C
+	// Token: 0x06004446 RID: 17478 RVA: 0x001AD3F4 File Offset: 0x001AB5F4
 	public bool SaveXMLData(PathAbstractions.AbstractedLocation _location)
 	{
 		this.writeToProperties();
 		return this.properties.Save("prefab", _location.Folder, _location.FileNameNoExtension);
 	}
 
-	// Token: 0x06004428 RID: 17448 RVA: 0x001ACAC0 File Offset: 0x001AACC0
+	// Token: 0x06004447 RID: 17479 RVA: 0x001AD418 File Offset: 0x001AB618
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool saveBlockData(PathAbstractions.AbstractedLocation _location, bool _createMapping)
 	{
@@ -1485,18 +1485,18 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 		catch (Exception ex)
 		{
-			Log.Exception(ex);
+			Log.Exception(ex, "Failed to save block data", "Engine.Prefabs", new SdtdErrorCodes?(SdtdErrorCodes.FileWriteError));
 		}
 		return false;
 	}
 
-	// Token: 0x06004429 RID: 17449 RVA: 0x001ACC40 File Offset: 0x001AAE40
+	// Token: 0x06004448 RID: 17480 RVA: 0x001AD5AC File Offset: 0x001AB7AC
 	public bool IsCullThisPrefab()
 	{
 		return !this.bExcludePOICulling;
 	}
 
-	// Token: 0x0600442A RID: 17450 RVA: 0x001ACC4C File Offset: 0x001AAE4C
+	// Token: 0x06004449 RID: 17481 RVA: 0x001AD5B8 File Offset: 0x001AB7B8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void writeBlockData(PooledBinaryWriter _bw)
 	{
@@ -1547,7 +1547,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x0600442B RID: 17451 RVA: 0x001ACE24 File Offset: 0x001AB024
+	// Token: 0x0600444A RID: 17482 RVA: 0x001AD790 File Offset: 0x001AB990
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void writeTileEntities(PooledBinaryWriter _bw)
 	{
@@ -1568,7 +1568,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x0600442C RID: 17452 RVA: 0x001ACF10 File Offset: 0x001AB110
+	// Token: 0x0600444B RID: 17483 RVA: 0x001AD87C File Offset: 0x001ABA7C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void writeTriggerData(PooledBinaryWriter _bw)
 	{
@@ -1589,7 +1589,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x0600442D RID: 17453 RVA: 0x001ACFF0 File Offset: 0x001AB1F0
+	// Token: 0x0600444C RID: 17484 RVA: 0x001AD95C File Offset: 0x001ABB5C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool readBlockData(PooledBinaryReader _br, uint _version, int[] _blockIdMapping, bool _fixChildBlocks)
 	{
@@ -1821,7 +1821,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return true;
 	}
 
-	// Token: 0x0600442E RID: 17454 RVA: 0x001AD66C File Offset: 0x001AB86C
+	// Token: 0x0600444D RID: 17485 RVA: 0x001ADFD8 File Offset: 0x001AC1D8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CellsInit()
 	{
@@ -1838,7 +1838,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		this.waterCells = new Prefab.Cells<WaterValue>(this.size.y, WaterValue.Empty, this.cellPool);
 	}
 
-	// Token: 0x0600442F RID: 17455 RVA: 0x001AD734 File Offset: 0x001AB934
+	// Token: 0x0600444E RID: 17486 RVA: 0x001AE0A0 File Offset: 0x001AC2A0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CellsCleanup()
 	{
@@ -1857,7 +1857,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x06004430 RID: 17456 RVA: 0x001AD79C File Offset: 0x001AB99C
+	// Token: 0x0600444F RID: 17487 RVA: 0x001AE108 File Offset: 0x001AC308
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CellsFromArrays(ref Prefab.Data _data)
 	{
@@ -1899,7 +1899,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x06004431 RID: 17457 RVA: 0x001AD930 File Offset: 0x001ABB30
+	// Token: 0x06004450 RID: 17488 RVA: 0x001AE29C File Offset: 0x001AC49C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Prefab.Data CellsToArrays()
 	{
@@ -1912,7 +1912,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return data;
 	}
 
-	// Token: 0x06004432 RID: 17458 RVA: 0x001AD9C0 File Offset: 0x001ABBC0
+	// Token: 0x06004451 RID: 17489 RVA: 0x001AE32C File Offset: 0x001AC52C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void readTileEntities(PooledBinaryReader _br, int[] _blockIdMapping)
 	{
@@ -1943,13 +1943,12 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 			}
 			catch (Exception ex)
 			{
-				Log.Error("Skipping loading of active block data for " + this.PrefabName + " because of the following exception:");
-				Log.Exception(ex);
+				Log.Exception(ex, "Skipping loading of active block data for " + this.PrefabName + " because of the following exception:", "Engine.Prefabs", new SdtdErrorCodes?(SdtdErrorCodes.EntityLoadError));
 			}
 		}
 	}
 
-	// Token: 0x06004433 RID: 17459 RVA: 0x001ADB18 File Offset: 0x001ABD18
+	// Token: 0x06004452 RID: 17490 RVA: 0x001AE490 File Offset: 0x001AC690
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void readTriggerData(PooledBinaryReader _br)
 	{
@@ -1982,13 +1981,12 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 			}
 			catch (Exception ex)
 			{
-				Log.Error("Skipping loading of active block data for " + this.PrefabName + " because of the following exception:");
-				Log.Exception(ex);
+				Log.Exception(ex, "Skipping loading of active block data for " + this.PrefabName + " because of the following exception:", "Engine.Prefabs", new SdtdErrorCodes?(SdtdErrorCodes.PrefabLoadError));
 			}
 		}
 	}
 
-	// Token: 0x06004434 RID: 17460 RVA: 0x001ADC6C File Offset: 0x001ABE6C
+	// Token: 0x06004453 RID: 17491 RVA: 0x001AE5EC File Offset: 0x001AC7EC
 	public void RotateY(bool _bLeft, int _rotCount)
 	{
 		if (_rotCount == 0)
@@ -2083,7 +2081,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x06004435 RID: 17461 RVA: 0x001AE034 File Offset: 0x001AC234
+	// Token: 0x06004454 RID: 17492 RVA: 0x001AE9B4 File Offset: 0x001ACBB4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void RotatePointOnY(bool _bLeft, ref Vector3i _center)
 	{
@@ -2099,7 +2097,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		_center = new Vector3i(Mathf.RoundToInt(vector.x), Mathf.RoundToInt(vector.y), Mathf.RoundToInt(vector.z));
 	}
 
-	// Token: 0x06004436 RID: 17462 RVA: 0x001AE0A8 File Offset: 0x001AC2A8
+	// Token: 0x06004455 RID: 17493 RVA: 0x001AEA28 File Offset: 0x001ACC28
 	public void Replace(BlockValue _src, BlockValue _dst, bool _bConsiderRotation, int _considerPaintId1 = -1, int _considerPaintId2 = -1)
 	{
 		for (int i = 0; i < this.size.x; i++)
@@ -2140,7 +2138,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x06004437 RID: 17463 RVA: 0x001AE220 File Offset: 0x001AC420
+	// Token: 0x06004456 RID: 17494 RVA: 0x001AEBA0 File Offset: 0x001ACDA0
 	public void Replace(int _searchPaintId, int _replacePaintId, int _blockId = -1)
 	{
 		for (int i = 0; i < this.size.x; i++)
@@ -2175,7 +2173,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x06004438 RID: 17464 RVA: 0x001AE364 File Offset: 0x001AC564
+	// Token: 0x06004457 RID: 17495 RVA: 0x001AECE4 File Offset: 0x001ACEE4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hasTexture(TextureFullArray _fullTexture, int _textureIdx)
 	{
@@ -2192,7 +2190,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return false;
 	}
 
-	// Token: 0x06004439 RID: 17465 RVA: 0x001AE3A8 File Offset: 0x001AC5A8
+	// Token: 0x06004458 RID: 17496 RVA: 0x001AED28 File Offset: 0x001ACF28
 	public int Search(BlockValue _src, bool _bConsiderRotation, int _considerPaintId1 = -1, int _considerPaintId2 = -1)
 	{
 		int num = 0;
@@ -2213,7 +2211,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return num;
 	}
 
-	// Token: 0x0600443A RID: 17466 RVA: 0x001AE470 File Offset: 0x001AC670
+	// Token: 0x06004459 RID: 17497 RVA: 0x001AEDF0 File Offset: 0x001ACFF0
 	public int Search(int _paintId, int _blockId = -1)
 	{
 		int num = 0;
@@ -2234,7 +2232,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return num;
 	}
 
-	// Token: 0x0600443B RID: 17467 RVA: 0x001AE4FC File Offset: 0x001AC6FC
+	// Token: 0x0600445A RID: 17498 RVA: 0x001AEE7C File Offset: 0x001AD07C
 	public void CopyIntoRPC(GameManager _gm, Vector3i _destinationPos, bool _pasteAirBlocks = false)
 	{
 		List<BlockChangeInfo> list = new List<BlockChangeInfo>();
@@ -2360,7 +2358,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x0600443C RID: 17468 RVA: 0x001AE9A0 File Offset: 0x001ACBA0
+	// Token: 0x0600445B RID: 17499 RVA: 0x001AF320 File Offset: 0x001AD520
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CopyVolumesIntoWorld(World _world, Chunk _chunk, Vector3i _offset)
 	{
@@ -2370,7 +2368,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x0600443D RID: 17469 RVA: 0x001AE9F4 File Offset: 0x001ACBF4
+	// Token: 0x0600445C RID: 17500 RVA: 0x001AF374 File Offset: 0x001AD574
 	public void MoveVolumes(Vector3i moveDistance)
 	{
 		foreach (PrefabVolumeListAbs prefabVolumeListAbs in this.AllVolumeLists)
@@ -2379,7 +2377,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x0600443E RID: 17470 RVA: 0x001AEA48 File Offset: 0x001ACC48
+	// Token: 0x0600445D RID: 17501 RVA: 0x001AF3C8 File Offset: 0x001AD5C8
 	public short FindSleeperVolumeFreeGroupId()
 	{
 		int num = 0;
@@ -2394,7 +2392,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return (short)(num + 1);
 	}
 
-	// Token: 0x0600443F RID: 17471 RVA: 0x001AEA90 File Offset: 0x001ACC90
+	// Token: 0x0600445E RID: 17502 RVA: 0x001AF410 File Offset: 0x001AD610
 	public void CopySleeperBlocksContainedInVolume(int _volumeIndex, Vector3i _offset, SleeperVolume _volume, Vector3i _volumeMins, Vector3i _volumeMaxs)
 	{
 		int num = Mathf.Max(_volumeMins.x, 0);
@@ -2430,7 +2428,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x06004440 RID: 17472 RVA: 0x001AEBE8 File Offset: 0x001ACDE8
+	// Token: 0x0600445F RID: 17503 RVA: 0x001AF568 File Offset: 0x001AD768
 	public PrefabSleeperVolume FindSleeperVolume(Vector3i _pos)
 	{
 		PrefabSleeperVolume prefabSleeperVolume = null;
@@ -2449,7 +2447,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return prefabSleeperVolume;
 	}
 
-	// Token: 0x06004441 RID: 17473 RVA: 0x001AEC38 File Offset: 0x001ACE38
+	// Token: 0x06004460 RID: 17504 RVA: 0x001AF5B8 File Offset: 0x001AD7B8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsPosInSleeperPriorityVolume(Vector3i _pos, int _skipIndex)
 	{
@@ -2467,7 +2465,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return false;
 	}
 
-	// Token: 0x06004442 RID: 17474 RVA: 0x001AEC8C File Offset: 0x001ACE8C
+	// Token: 0x06004461 RID: 17505 RVA: 0x001AF60C File Offset: 0x001AD80C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsPosInSleeperVolume(PrefabSleeperVolume _volume, Vector3i _pos)
 	{
@@ -2480,7 +2478,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return _pos.x >= startPos.x && _pos.x < vector3i.x && _pos.y >= startPos.y && _pos.y < vector3i.y && _pos.z >= startPos.z && _pos.z < vector3i.z;
 	}
 
-	// Token: 0x06004443 RID: 17475 RVA: 0x001AED10 File Offset: 0x001ACF10
+	// Token: 0x06004462 RID: 17506 RVA: 0x001AF690 File Offset: 0x001AD890
 	public void CountSleeperSpawnsInVolume(World _world, Vector3i _offset, int _index)
 	{
 		this.Transient_NumSleeperSpawns = 0;
@@ -2515,7 +2513,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x06004444 RID: 17476 RVA: 0x001AEE3C File Offset: 0x001AD03C
+	// Token: 0x06004463 RID: 17507 RVA: 0x001AF7BC File Offset: 0x001AD9BC
 	public static void TransientSleeperBlockIncrement(Vector3i _point, int _c)
 	{
 		SelectionBox selection = SelectionBoxManager.Instance.Selection;
@@ -2545,7 +2543,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		prefab.Transient_NumSleeperSpawns += _c;
 	}
 
-	// Token: 0x06004445 RID: 17477 RVA: 0x001AEEC4 File Offset: 0x001AD0C4
+	// Token: 0x06004464 RID: 17508 RVA: 0x001AF844 File Offset: 0x001ADA44
 	public string CalcSleeperInfo()
 	{
 		int num = 0;
@@ -2581,7 +2579,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return text;
 	}
 
-	// Token: 0x06004446 RID: 17478 RVA: 0x001AEF60 File Offset: 0x001AD160
+	// Token: 0x06004465 RID: 17509 RVA: 0x001AF8E0 File Offset: 0x001ADAE0
 	public void CopyIntoLocal(ChunkCluster _cluster, Vector3i _destinationPos, bool _bOverwriteExistingBlocks, bool _bSetChunkToRegenerate, FastTags<TagGroup.Global> _questTags)
 	{
 		World world = _cluster.GetWorld();
@@ -2827,7 +2825,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		GameRandomManager.Instance.FreeGameRandom(gameRandom2);
 	}
 
-	// Token: 0x06004447 RID: 17479 RVA: 0x001AF678 File Offset: 0x001AD878
+	// Token: 0x06004466 RID: 17510 RVA: 0x001AFFF8 File Offset: 0x001AE1F8
 	public void DestroyAllMultiblocks(ChunkCluster _cluster, Vector3i _destinationPos)
 	{
 		Chunk chunk = _cluster.GetChunkSync(World.toChunkXZ(_destinationPos.x), World.toChunkXZ(_destinationPos.z));
@@ -2879,7 +2877,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x06004448 RID: 17480 RVA: 0x001AF850 File Offset: 0x001ADA50
+	// Token: 0x06004467 RID: 17511 RVA: 0x001B01D0 File Offset: 0x001AE3D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ApplyDecoAllowed(ChunkCluster _cluster, Vector3i _prefabTargetPos)
 	{
@@ -2900,7 +2898,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x06004449 RID: 17481 RVA: 0x001AF8DC File Offset: 0x001ADADC
+	// Token: 0x06004468 RID: 17512 RVA: 0x001B025C File Offset: 0x001AE45C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ProcessMultiBlock(ref BlockValue targetBV, Chunk chunk, Vector3i prefabRelPos, Vector3i chunkRelPos, FastTags<TagGroup.Global> questTags, bool overwriteExistingBlocks)
 	{
@@ -3014,7 +3012,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		targetBV.rotation = blockValue.rotation;
 	}
 
-	// Token: 0x0600444A RID: 17482 RVA: 0x001AFC38 File Offset: 0x001ADE38
+	// Token: 0x06004469 RID: 17513 RVA: 0x001B05B8 File Offset: 0x001AE7B8
 	public void SnapTerrainToArea(ChunkCluster _cluster, Vector3i _destinationPos)
 	{
 		for (int i = -1; i < this.size.x + 1; i++)
@@ -3027,7 +3025,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x0600444B RID: 17483 RVA: 0x001AFCC4 File Offset: 0x001ADEC4
+	// Token: 0x0600446A RID: 17514 RVA: 0x001B0644 File Offset: 0x001AE844
 	public void CopyEntitiesIntoWorld(World _world, Vector3i _destinationPos, ICollection<int> _entityIds, bool _bSpawnEnemies)
 	{
 		if (_entityIds != null)
@@ -3051,7 +3049,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x0600444C RID: 17484 RVA: 0x001AFD58 File Offset: 0x001ADF58
+	// Token: 0x0600446B RID: 17515 RVA: 0x001B06D8 File Offset: 0x001AE8D8
 	public void CopyEntitiesIntoChunkStub(Chunk _chunk, Vector3i _destinationPos, ICollection<int> _entityIds, bool _bSpawnEnemies)
 	{
 		for (int i = 0; i < this.entities.Count; i++)
@@ -3076,7 +3074,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x0600444D RID: 17485 RVA: 0x001AFE74 File Offset: 0x001AE074
+	// Token: 0x0600446C RID: 17516 RVA: 0x001B07F4 File Offset: 0x001AE9F4
 	public static Vector3i SizeFromPositions(Vector3i _posStart, Vector3i _posEnd)
 	{
 		Vector3i vector3i = new Vector3i(Math.Min(_posStart.x, _posEnd.x), Math.Min(_posStart.y, _posEnd.y), Math.Min(_posStart.z, _posEnd.z));
@@ -3084,7 +3082,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return new Vector3i(Math.Abs(vector3i2.x - vector3i.x) + 1, Math.Abs(vector3i2.y - vector3i.y) + 1, Math.Abs(vector3i2.z - vector3i.z) + 1);
 	}
 
-	// Token: 0x0600444E RID: 17486 RVA: 0x001AFF38 File Offset: 0x001AE138
+	// Token: 0x0600446D RID: 17517 RVA: 0x001B08B8 File Offset: 0x001AEAB8
 	public Vector3i copyFromWorld(World _world, Vector3i _posStart, Vector3i _posEnd)
 	{
 		Vector3i vector3i = Vector3i.Min(_posStart, _posEnd);
@@ -3143,7 +3141,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return vector3i;
 	}
 
-	// Token: 0x0600444F RID: 17487 RVA: 0x001B011C File Offset: 0x001AE31C
+	// Token: 0x0600446E RID: 17518 RVA: 0x001B0A9C File Offset: 0x001AEC9C
 	public Vector3i CopyFromWorldWithEntities(World _world, Vector3i _posStart, Vector3i _posEnd, ICollection<int> _entityIds)
 	{
 		this.copyFromWorld(_world, _posStart, _posEnd);
@@ -3225,7 +3223,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return vector3i;
 	}
 
-	// Token: 0x06004450 RID: 17488 RVA: 0x001B0460 File Offset: 0x001AE660
+	// Token: 0x0600446F RID: 17519 RVA: 0x001B0DE0 File Offset: 0x001AEFE0
 	public BlockValue Get(int _absy)
 	{
 		int num = this.currX;
@@ -3237,7 +3235,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return BlockValue.Air;
 	}
 
-	// Token: 0x06004451 RID: 17489 RVA: 0x001B04C4 File Offset: 0x001AE6C4
+	// Token: 0x06004470 RID: 17520 RVA: 0x001B0E44 File Offset: 0x001AF044
 	public BlockValue Get(int _relx, int _absy, int _relz)
 	{
 		int num = this.currX + _relx;
@@ -3249,7 +3247,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return BlockValue.Air;
 	}
 
-	// Token: 0x06004452 RID: 17490 RVA: 0x001B052C File Offset: 0x001AE72C
+	// Token: 0x06004471 RID: 17521 RVA: 0x001B0EAC File Offset: 0x001AF0AC
 	public IChunk GetChunk(int _x, int _z)
 	{
 		long num = WorldChunkCache.MakeChunkKey(_x, _z);
@@ -3262,7 +3260,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return prefabChunk;
 	}
 
-	// Token: 0x06004453 RID: 17491 RVA: 0x001B0568 File Offset: 0x001AE768
+	// Token: 0x06004472 RID: 17522 RVA: 0x001B0EE8 File Offset: 0x001AF0E8
 	public List<IChunk> GetChunks()
 	{
 		if (this.dictChunks.Count == 0)
@@ -3286,13 +3284,13 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return this.dictChunks.Values.ToList<IChunk>();
 	}
 
-	// Token: 0x06004454 RID: 17492 RVA: 0x001B05D9 File Offset: 0x001AE7D9
+	// Token: 0x06004473 RID: 17523 RVA: 0x001B0F59 File Offset: 0x001AF159
 	public IChunk GetNeighborChunk(int _x, int _z)
 	{
 		return this.GetChunk(_x, _z);
 	}
 
-	// Token: 0x06004455 RID: 17493 RVA: 0x001B05E4 File Offset: 0x001AE7E4
+	// Token: 0x06004474 RID: 17524 RVA: 0x001B0F64 File Offset: 0x001AF164
 	public bool IsWater(int _relx, int _absy, int _relz)
 	{
 		int num = this.currX + _relx;
@@ -3300,7 +3298,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return num >= 0 && num < this.size.x && _absy >= 0 && _absy < this.size.y && num2 >= 0 && num2 < this.size.z && this.GetWater(num, _absy, num2).HasMass();
 	}
 
-	// Token: 0x06004456 RID: 17494 RVA: 0x001B0650 File Offset: 0x001AE850
+	// Token: 0x06004475 RID: 17525 RVA: 0x001B0FD0 File Offset: 0x001AF1D0
 	public bool IsAir(int _relx, int _absy, int _relz)
 	{
 		int num = this.currX + _relx;
@@ -3308,7 +3306,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return num >= 0 && num < this.size.x && _absy >= 0 && _absy < this.size.y && num2 >= 0 && num2 < this.size.z && this.GetBlock(num, _absy, num2).isair && !this.GetWater(num, _absy, num2).HasMass();
 	}
 
-	// Token: 0x06004457 RID: 17495 RVA: 0x001B06D3 File Offset: 0x001AE8D3
+	// Token: 0x06004476 RID: 17526 RVA: 0x001B1053 File Offset: 0x001AF253
 	public void Init(int _bX, int _bZ)
 	{
 		this.currX = _bX;
@@ -3316,24 +3314,24 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		this.dictChunks = new Dictionary<long, Prefab.PrefabChunk>();
 	}
 
-	// Token: 0x06004458 RID: 17496 RVA: 0x001B06EE File Offset: 0x001AE8EE
+	// Token: 0x06004477 RID: 17527 RVA: 0x001B106E File Offset: 0x001AF26E
 	public void Clear()
 	{
 		this.CellsCleanup();
 	}
 
-	// Token: 0x06004459 RID: 17497 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06004478 RID: 17528 RVA: 0x000027FC File Offset: 0x000009FC
 	public void Cache()
 	{
 	}
 
-	// Token: 0x0600445A RID: 17498 RVA: 0x001B06F6 File Offset: 0x001AE8F6
+	// Token: 0x06004479 RID: 17529 RVA: 0x001B1076 File Offset: 0x001AF276
 	public void ToMesh(VoxelMesh[] _meshes)
 	{
 		new MeshGenerator(this).GenerateMesh(new Vector3i(-1, -1, -1), this.size + Vector3i.one, _meshes);
 	}
 
-	// Token: 0x0600445B RID: 17499 RVA: 0x001B071C File Offset: 0x001AE91C
+	// Token: 0x0600447A RID: 17530 RVA: 0x001B109C File Offset: 0x001AF29C
 	public Transform ToTransform()
 	{
 		MeshFilter[] array = new MeshFilter[MeshDescription.meshes.Length];
@@ -3401,7 +3399,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return gameObject.transform;
 	}
 
-	// Token: 0x0600445C RID: 17500 RVA: 0x001B0A14 File Offset: 0x001AEC14
+	// Token: 0x0600447B RID: 17531 RVA: 0x001B1394 File Offset: 0x001AF594
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<BiomeDefinition> toBiomeArray(WorldBiomes _biomes, List<string> _biomeStrList)
 	{
@@ -3418,25 +3416,25 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return list;
 	}
 
-	// Token: 0x0600445D RID: 17501 RVA: 0x001B0A53 File Offset: 0x001AEC53
+	// Token: 0x0600447C RID: 17532 RVA: 0x001B13D3 File Offset: 0x001AF5D3
 	public string[] GetAllowedBiomes()
 	{
 		return this.allowedBiomes.ToArray();
 	}
 
-	// Token: 0x0600445E RID: 17502 RVA: 0x001B0A60 File Offset: 0x001AEC60
+	// Token: 0x0600447D RID: 17533 RVA: 0x001B13E0 File Offset: 0x001AF5E0
 	public string[] GetAllowedZones()
 	{
 		return this.allowedZones.ToArray();
 	}
 
-	// Token: 0x0600445F RID: 17503 RVA: 0x001B0A6D File Offset: 0x001AEC6D
+	// Token: 0x0600447E RID: 17534 RVA: 0x001B13ED File Offset: 0x001AF5ED
 	public bool IsAllowedZone(string _zone)
 	{
 		return this.allowedZones.ContainsCaseInsensitive(_zone);
 	}
 
-	// Token: 0x06004460 RID: 17504 RVA: 0x001B0A7B File Offset: 0x001AEC7B
+	// Token: 0x0600447F RID: 17535 RVA: 0x001B13FB File Offset: 0x001AF5FB
 	public void AddAllowedZone(string _zone)
 	{
 		if (!this.IsAllowedZone(_zone))
@@ -3445,7 +3443,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x06004461 RID: 17505 RVA: 0x001B0A94 File Offset: 0x001AEC94
+	// Token: 0x06004480 RID: 17536 RVA: 0x001B1414 File Offset: 0x001AF614
 	public void RemoveAllowedZone(string _zone)
 	{
 		int num = this.allowedZones.FindIndex((string _s) => _s.EqualsCaseInsensitive(_zone));
@@ -3455,25 +3453,25 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x06004462 RID: 17506 RVA: 0x001B0AD6 File Offset: 0x001AECD6
+	// Token: 0x06004481 RID: 17537 RVA: 0x001B1456 File Offset: 0x001AF656
 	public string[] GetAllowedTownships()
 	{
 		return this.allowedTownships.ToArray();
 	}
 
-	// Token: 0x06004463 RID: 17507 RVA: 0x001B0AE3 File Offset: 0x001AECE3
+	// Token: 0x06004482 RID: 17538 RVA: 0x001B1463 File Offset: 0x001AF663
 	public void SetAllowedBiomes(string[] _b)
 	{
 		this.allowedBiomes = new List<string>(_b);
 	}
 
-	// Token: 0x06004464 RID: 17508 RVA: 0x001B0AF1 File Offset: 0x001AECF1
+	// Token: 0x06004483 RID: 17539 RVA: 0x001B1471 File Offset: 0x001AF671
 	public List<BiomeDefinition> GetAllowedBiomes(WorldBiomes _biomes)
 	{
 		return this.toBiomeArray(_biomes, this.allowedBiomes);
 	}
 
-	// Token: 0x06004465 RID: 17509 RVA: 0x001B0B00 File Offset: 0x001AED00
+	// Token: 0x06004484 RID: 17540 RVA: 0x001B1480 File Offset: 0x001AF680
 	public void CopyBlocksIntoChunkNoEntities(World _world, Chunk _chunk, Vector3i _prefabTargetPos, bool _bForceOverwriteBlocks, FastTags<TagGroup.Global> _questTags)
 	{
 		bool flag = this.IsCullThisPrefab() && GameStats.GetInt(EnumGameStats.OptionsPOICulling) > 1;
@@ -3696,7 +3694,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		this.ApplyDecoAllowed(_chunk, _prefabTargetPos);
 	}
 
-	// Token: 0x06004466 RID: 17510 RVA: 0x001B11FC File Offset: 0x001AF3FC
+	// Token: 0x06004485 RID: 17541 RVA: 0x001B1B7C File Offset: 0x001AFD7C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ApplyDecoAllowed(Chunk _chunk, Vector3i _prefabTargetPos)
 	{
@@ -3711,7 +3709,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x06004467 RID: 17511 RVA: 0x001B1278 File Offset: 0x001AF478
+	// Token: 0x06004486 RID: 17542 RVA: 0x001B1BF8 File Offset: 0x001AFDF8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateBlockStatistics(BlockValue _bv, Block _b)
 	{
@@ -3725,19 +3723,19 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		this.statistics.cntSolid = this.statistics.cntSolid + ((!_bv.isair) ? 1 : 0);
 	}
 
-	// Token: 0x06004468 RID: 17512 RVA: 0x001B131E File Offset: 0x001AF51E
+	// Token: 0x06004487 RID: 17543 RVA: 0x001B1C9E File Offset: 0x001AFE9E
 	public Prefab.BlockStatistics GetBlockStatistics()
 	{
 		return this.statistics;
 	}
 
-	// Token: 0x06004469 RID: 17513 RVA: 0x001B1326 File Offset: 0x001AF526
+	// Token: 0x06004488 RID: 17544 RVA: 0x001B1CA6 File Offset: 0x001AFEA6
 	public List<EntityCreationData> GetEntities()
 	{
 		return this.entities;
 	}
 
-	// Token: 0x0600446A RID: 17514 RVA: 0x001B1330 File Offset: 0x001AF530
+	// Token: 0x06004489 RID: 17545 RVA: 0x001B1CB0 File Offset: 0x001AFEB0
 	public void Mirror(EnumMirrorAlong _axis)
 	{
 		Prefab.Data data = this.CellsToArrays();
@@ -3787,7 +3785,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		this.CellsFromArrays(ref data2);
 	}
 
-	// Token: 0x0600446B RID: 17515 RVA: 0x001B15FC File Offset: 0x001AF7FC
+	// Token: 0x0600448A RID: 17546 RVA: 0x001B1F7C File Offset: 0x001B017C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TextureFullArray mirrorTexture(EnumMirrorAlong _axis, BlockShape _shape, int _sourceRot, int _targetRot, TextureFullArray _tex)
 	{
@@ -3810,7 +3808,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return textureFullArray;
 	}
 
-	// Token: 0x0600446C RID: 17516 RVA: 0x001B1684 File Offset: 0x001AF884
+	// Token: 0x0600448B RID: 17547 RVA: 0x001B2004 File Offset: 0x001B0204
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ArrayListMP<int> loadIdMapping(string _directory, string _prefabFileName, bool _allowMissingBlocks)
 	{
@@ -3881,7 +3879,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return arrayListMP;
 	}
 
-	// Token: 0x0600446D RID: 17517 RVA: 0x001B17A4 File Offset: 0x001AF9A4
+	// Token: 0x0600448C RID: 17548 RVA: 0x001B2124 File Offset: 0x001B0324
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool doRaycast(Ray _ray, out RaycastHit _hitInfo, Vector3i _min)
 	{
@@ -3901,7 +3899,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return flag;
 	}
 
-	// Token: 0x0600446E RID: 17518 RVA: 0x001B188C File Offset: 0x001AFA8C
+	// Token: 0x0600448D RID: 17549 RVA: 0x001B220C File Offset: 0x001B040C
 	public EnumInsideOutside[] UpdateInsideOutside(Vector3i _min, Vector3i _max)
 	{
 		EnumInsideOutside[] array = new EnumInsideOutside[this.GetBlockCount()];
@@ -4249,7 +4247,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return array;
 	}
 
-	// Token: 0x0600446F RID: 17519 RVA: 0x001B2404 File Offset: 0x001B0604
+	// Token: 0x0600448E RID: 17550 RVA: 0x001B2D84 File Offset: 0x001B0F84
 	public void RecalcInsideDevices(EnumInsideOutside[] _eInsideOutside)
 	{
 		this.insidePos.Init(this.size);
@@ -4271,7 +4269,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x06004470 RID: 17520 RVA: 0x001B247C File Offset: 0x001B067C
+	// Token: 0x0600448F RID: 17551 RVA: 0x001B2DFC File Offset: 0x001B0FFC
 	public Vector3i? GetFirstIndexedBlockOffsetOfType(string _indexName)
 	{
 		List<Vector3i> list;
@@ -4282,73 +4280,73 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		return null;
 	}
 
-	// Token: 0x06004471 RID: 17521 RVA: 0x001B05D9 File Offset: 0x001AE7D9
+	// Token: 0x06004490 RID: 17552 RVA: 0x001B0F59 File Offset: 0x001AF159
 	public IChunk GetChunkSync(int _chunkX, int _chunkZ)
 	{
 		return this.GetChunk(_chunkX, _chunkZ);
 	}
 
-	// Token: 0x06004472 RID: 17522 RVA: 0x001B24B8 File Offset: 0x001B06B8
+	// Token: 0x06004491 RID: 17553 RVA: 0x001B2E38 File Offset: 0x001B1038
 	public IChunk GetChunkSync(long _chunkKey)
 	{
 		return this.GetChunkSync(WorldChunkCache.extractX(_chunkKey), WorldChunkCache.extractZ(_chunkKey));
 	}
 
-	// Token: 0x06004473 RID: 17523 RVA: 0x001B24CC File Offset: 0x001B06CC
+	// Token: 0x06004492 RID: 17554 RVA: 0x001B2E4C File Offset: 0x001B104C
 	public IChunk GetChunkSync(int chunkX, int chunkY, int chunkZ)
 	{
 		return IChunkAccess.DefaultGetChunkSync(this, chunkX, chunkY, chunkZ);
 	}
 
-	// Token: 0x06004474 RID: 17524 RVA: 0x001B24D7 File Offset: 0x001B06D7
+	// Token: 0x06004493 RID: 17555 RVA: 0x001B2E57 File Offset: 0x001B1057
 	public IChunk GetChunkSync(Vector2i chunkPos)
 	{
 		return IChunkAccess.DefaultGetChunkSync(this, chunkPos);
 	}
 
-	// Token: 0x06004475 RID: 17525 RVA: 0x001B24E0 File Offset: 0x001B06E0
+	// Token: 0x06004494 RID: 17556 RVA: 0x001B2E60 File Offset: 0x001B1060
 	public IChunk GetChunkSync(PropRef propRef)
 	{
 		return IChunkAccess.DefaultGetChunkSync(this, propRef);
 	}
 
-	// Token: 0x06004476 RID: 17526 RVA: 0x001B24E9 File Offset: 0x001B06E9
+	// Token: 0x06004495 RID: 17557 RVA: 0x001B2E69 File Offset: 0x001B1069
 	public IChunk GetChunkSync(BlockValueRef bvRef)
 	{
 		return IChunkAccess.DefaultGetChunkSync(this, bvRef);
 	}
 
-	// Token: 0x06004477 RID: 17527 RVA: 0x001B24F2 File Offset: 0x001B06F2
+	// Token: 0x06004496 RID: 17558 RVA: 0x001B2E72 File Offset: 0x001B1072
 	public IChunk GetChunkFromWorldPos(int x, int z)
 	{
 		return IChunkAccess.DefaultGetChunkFromWorldPos(this, x, z);
 	}
 
-	// Token: 0x06004478 RID: 17528 RVA: 0x001B24FC File Offset: 0x001B06FC
+	// Token: 0x06004497 RID: 17559 RVA: 0x001B2E7C File Offset: 0x001B107C
 	public IChunk GetChunkFromWorldPos(int x, int y, int z)
 	{
 		return IChunkAccess.DefaultGetChunkFromWorldPos(this, x, y, z);
 	}
 
-	// Token: 0x06004479 RID: 17529 RVA: 0x001B2507 File Offset: 0x001B0707
+	// Token: 0x06004498 RID: 17560 RVA: 0x001B2E87 File Offset: 0x001B1087
 	public IChunk GetChunkFromWorldPos(Vector3i blockPos)
 	{
 		return IChunkAccess.DefaultGetChunkFromWorldPos(this, blockPos);
 	}
 
-	// Token: 0x0600447A RID: 17530 RVA: 0x001B2510 File Offset: 0x001B0710
+	// Token: 0x06004499 RID: 17561 RVA: 0x001B2E90 File Offset: 0x001B1090
 	public bool GetChunkFromWorldPos(int x, int z, ref IChunk chunk)
 	{
 		return IChunkAccess.DefaultGetChunkFromWorldPos(this, x, z, ref chunk);
 	}
 
-	// Token: 0x0600447B RID: 17531 RVA: 0x001B251B File Offset: 0x001B071B
+	// Token: 0x0600449A RID: 17562 RVA: 0x001B2E9B File Offset: 0x001B109B
 	public bool GetChunkFromWorldPos(Vector3i blockPos, ref IChunk chunk)
 	{
 		return IChunkAccess.DefaultGetChunkFromWorldPos(this, blockPos, ref chunk);
 	}
 
-	// Token: 0x0600447C RID: 17532 RVA: 0x001B2528 File Offset: 0x001B0728
+	// Token: 0x0600449B RID: 17563 RVA: 0x001B2EA8 File Offset: 0x001B10A8
 	public IEnumerator ToTransform(bool _genBlockModels, bool _genTerrain, bool _genBlockShapes, bool _fillEmptySpace, Transform _parent, string _name, Vector3 _position, int _heightLimit = 0)
 	{
 		MicroStopwatch ms = new MicroStopwatch(true);
@@ -4493,7 +4491,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		yield break;
 	}
 
-	// Token: 0x0600447D RID: 17533 RVA: 0x001B2578 File Offset: 0x001B0778
+	// Token: 0x0600449C RID: 17564 RVA: 0x001B2EF8 File Offset: 0x001B10F8
 	public void HandleAddingTriggerLayers(BlockTrigger _trigger)
 	{
 		for (int i = 0; i < _trigger.TriggersIndices.Count; i++)
@@ -4512,7 +4510,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x0600447E RID: 17534 RVA: 0x001B2614 File Offset: 0x001B0814
+	// Token: 0x0600449D RID: 17565 RVA: 0x001B2F94 File Offset: 0x001B1194
 	public void HandleAddingTriggerLayers(PrefabTriggerVolume _trigger)
 	{
 		for (int i = 0; i < _trigger.TriggersIndices.Count; i++)
@@ -4524,7 +4522,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x0600447F RID: 17535 RVA: 0x001B2668 File Offset: 0x001B0868
+	// Token: 0x0600449E RID: 17566 RVA: 0x001B2FE8 File Offset: 0x001B11E8
 	public void AddInitialTriggerLayers()
 	{
 		for (byte b = 1; b < 6; b += 1)
@@ -4533,7 +4531,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x06004480 RID: 17536 RVA: 0x001B2690 File Offset: 0x001B0890
+	// Token: 0x0600449F RID: 17567 RVA: 0x001B3010 File Offset: 0x001B1210
 	public void AddNewTriggerLayer()
 	{
 		if (this.TriggerLayers.Count > 0)
@@ -4552,7 +4550,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		}
 	}
 
-	// Token: 0x06004481 RID: 17537 RVA: 0x001B26F7 File Offset: 0x001B08F7
+	// Token: 0x060044A0 RID: 17568 RVA: 0x001B3077 File Offset: 0x001B1277
 	[Conditional("DEBUG_PREFABLOG")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void LogPrefab(string _format, params object[] _args)
@@ -4560,400 +4558,400 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 		Log.Warning(string.Format("{0} Prefab {1}", GameManager.frameCount, _format), _args);
 	}
 
-	// Token: 0x04003714 RID: 14100
+	// Token: 0x04003726 RID: 14118
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int CurrentSaveVersion = 19;
 
-	// Token: 0x04003715 RID: 14101
+	// Token: 0x04003727 RID: 14119
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cMinimumSupportedVersion = 13;
 
-	// Token: 0x04003716 RID: 14102
+	// Token: 0x04003728 RID: 14120
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string cProp_CopyAirBlocks = "CopyAirBlocks";
 
-	// Token: 0x04003717 RID: 14103
+	// Token: 0x04003729 RID: 14121
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string cProp_AllowDecorations = "AllowDecorations";
 
-	// Token: 0x04003718 RID: 14104
+	// Token: 0x0400372A RID: 14122
 	public const string cProp_YOffset = "YOffset";
 
-	// Token: 0x04003719 RID: 14105
+	// Token: 0x0400372B RID: 14123
 	public const string cProp_RotationToFaceNorth = "RotationToFaceNorth";
 
-	// Token: 0x0400371A RID: 14106
+	// Token: 0x0400372C RID: 14124
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string cProp_ExcludeDistantPOIMesh = "ExcludeDistantPOIMesh";
 
-	// Token: 0x0400371B RID: 14107
+	// Token: 0x0400372D RID: 14125
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string cProp_ExcludePOICulling = "ExcludePOICulling";
 
-	// Token: 0x0400371C RID: 14108
+	// Token: 0x0400372E RID: 14126
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string cProp_DistantPOIYOffset = "DistantPOIYOffset";
 
-	// Token: 0x0400371D RID: 14109
+	// Token: 0x0400372F RID: 14127
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string cProp_DistantPOIOverride = "DistantPOIOverride";
 
-	// Token: 0x0400371E RID: 14110
+	// Token: 0x04003730 RID: 14128
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string cProp_EditorGroups = "EditorGroups";
 
-	// Token: 0x0400371F RID: 14111
+	// Token: 0x04003731 RID: 14129
 	public const string cProp_IsTraderArea = "TraderArea";
 
-	// Token: 0x04003720 RID: 14112
+	// Token: 0x04003732 RID: 14130
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string cProp_TraderAreaProtect = "TraderAreaProtect";
 
-	// Token: 0x04003721 RID: 14113
+	// Token: 0x04003733 RID: 14131
 	public const string cProp_SleeperVolumeStart = "SleeperVolumeStart";
 
-	// Token: 0x04003722 RID: 14114
+	// Token: 0x04003734 RID: 14132
 	public const string cProp_SleeperVolumeSize = "SleeperVolumeSize";
 
-	// Token: 0x04003723 RID: 14115
+	// Token: 0x04003735 RID: 14133
 	public const string cProp_SleeperVolumeGroup = "SleeperVolumeGroup";
 
-	// Token: 0x04003724 RID: 14116
+	// Token: 0x04003736 RID: 14134
 	public const string cProp_SleeperVolumeGroupId = "SleeperVolumeGroupId";
 
-	// Token: 0x04003725 RID: 14117
+	// Token: 0x04003737 RID: 14135
 	public const string cProp_SleeperIsPriorityVolume = "SleeperIsLootVolume";
 
-	// Token: 0x04003726 RID: 14118
+	// Token: 0x04003738 RID: 14136
 	public const string cProp_SleeperIsQuestExclude = "SleeperIsQuestExclude";
 
-	// Token: 0x04003727 RID: 14119
+	// Token: 0x04003739 RID: 14137
 	public const string cProp_SleeperVolumeFlags = "SleeperVolumeFlags";
 
-	// Token: 0x04003728 RID: 14120
+	// Token: 0x0400373A RID: 14138
 	public const string cProp_SleeperVolumeTriggeredBy = "SleeperVolumeTriggeredBy";
 
-	// Token: 0x04003729 RID: 14121
+	// Token: 0x0400373B RID: 14139
 	public const string cProp_SleeperVolumeScript = "SVS";
 
-	// Token: 0x0400372A RID: 14122
+	// Token: 0x0400373C RID: 14140
 	public const string cProp_TeleportVolumeStart = "TeleportVolumeStart";
 
-	// Token: 0x0400372B RID: 14123
+	// Token: 0x0400373D RID: 14141
 	public const string cProp_TeleportVolumeSize = "TeleportVolumeSize";
 
-	// Token: 0x0400372C RID: 14124
+	// Token: 0x0400373E RID: 14142
 	public const string cProp_InfoVolumeStart = "InfoVolumeStart";
 
-	// Token: 0x0400372D RID: 14125
+	// Token: 0x0400373F RID: 14143
 	public const string cProp_InfoVolumeSize = "InfoVolumeSize";
 
-	// Token: 0x0400372E RID: 14126
+	// Token: 0x04003740 RID: 14144
 	public const string cProp_WallVolumeStart = "WallVolumeStart";
 
-	// Token: 0x0400372F RID: 14127
+	// Token: 0x04003741 RID: 14145
 	public const string cProp_WallVolumeSize = "WallVolumeSize";
 
-	// Token: 0x04003730 RID: 14128
+	// Token: 0x04003742 RID: 14146
 	public const string cProp_TriggerVolumeStart = "TriggerVolumeStart";
 
-	// Token: 0x04003731 RID: 14129
+	// Token: 0x04003743 RID: 14147
 	public const string cProp_TriggerVolumeSize = "TriggerVolumeSize";
 
-	// Token: 0x04003732 RID: 14130
+	// Token: 0x04003744 RID: 14148
 	public const string cProp_TriggerVolumeTriggers = "TriggerVolumeTriggers";
 
-	// Token: 0x04003733 RID: 14131
+	// Token: 0x04003745 RID: 14149
 	public const string cProp_POIMarkerStart = "POIMarkerStart";
 
-	// Token: 0x04003734 RID: 14132
+	// Token: 0x04003746 RID: 14150
 	public const string cProp_POIMarkerSize = "POIMarkerSize";
 
-	// Token: 0x04003735 RID: 14133
+	// Token: 0x04003747 RID: 14151
 	public const string cProp_POIMarkerGroup = "POIMarkerGroup";
 
-	// Token: 0x04003736 RID: 14134
+	// Token: 0x04003748 RID: 14152
 	public const string cProp_POIMarkerTags = "POIMarkerTags";
 
-	// Token: 0x04003737 RID: 14135
+	// Token: 0x04003749 RID: 14153
 	public const string cProp_POIMarkerType = "POIMarkerType";
 
-	// Token: 0x04003738 RID: 14136
+	// Token: 0x0400374A RID: 14154
 	public const string cProp_POIMarkerPartToSpawn = "POIMarkerPartToSpawn";
 
-	// Token: 0x04003739 RID: 14137
+	// Token: 0x0400374B RID: 14155
 	public const string cProp_POIMarkerPartRotations = "POIMarkerPartRotations";
 
-	// Token: 0x0400373A RID: 14138
+	// Token: 0x0400374C RID: 14156
 	public const string cProp_POIMarkerPartSpawnChance = "POIMarkerPartSpawnChance";
 
-	// Token: 0x0400373B RID: 14139
+	// Token: 0x0400374D RID: 14157
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string cProp_Zoning = "Zoning";
 
-	// Token: 0x0400373C RID: 14140
+	// Token: 0x0400374E RID: 14158
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string cProp_AllowedBiomes = "AllowedBiomes";
 
-	// Token: 0x0400373D RID: 14141
+	// Token: 0x0400374F RID: 14159
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string cProp_AllowedTownships = "AllowedTownships";
 
-	// Token: 0x0400373E RID: 14142
+	// Token: 0x04003750 RID: 14160
 	public const string cProp_Tags = "Tags";
 
-	// Token: 0x0400373F RID: 14143
+	// Token: 0x04003751 RID: 14161
 	public const string cProp_ThemeTags = "ThemeTags";
 
-	// Token: 0x04003740 RID: 14144
+	// Token: 0x04003752 RID: 14162
 	public const string cProp_ThemeRepeatDist = "ThemeRepeatDistance";
 
-	// Token: 0x04003741 RID: 14145
+	// Token: 0x04003753 RID: 14163
 	public const string cProp_DuplicateRepeatDist = "DuplicateRepeatDistance";
 
-	// Token: 0x04003742 RID: 14146
+	// Token: 0x04003754 RID: 14164
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string cProp_IndexedBlockOffsets = "IndexedBlockOffsets";
 
-	// Token: 0x04003743 RID: 14147
+	// Token: 0x04003755 RID: 14165
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string cProp_QuestTags = "QuestTags";
 
-	// Token: 0x04003744 RID: 14148
+	// Token: 0x04003756 RID: 14166
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string cProp_ShowQuestClearCount = "ShowQuestClearCount";
 
-	// Token: 0x04003745 RID: 14149
+	// Token: 0x04003757 RID: 14167
 	public const string cProp_DifficultyTier = "DifficultyTier";
 
-	// Token: 0x04003746 RID: 14150
+	// Token: 0x04003758 RID: 14168
 	public const string cProp_PrefabSize = "PrefabSize";
 
-	// Token: 0x04003747 RID: 14151
+	// Token: 0x04003759 RID: 14169
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly string MISSING_BLOCK_NAME = "missingBlock";
 
-	// Token: 0x04003748 RID: 14152
+	// Token: 0x0400375A RID: 14170
 	public Vector3i size;
 
-	// Token: 0x04003749 RID: 14153
+	// Token: 0x0400375B RID: 14171
 	public PathAbstractions.AbstractedLocation location;
 
-	// Token: 0x0400374A RID: 14154
+	// Token: 0x0400375C RID: 14172
 	public bool bCopyAirBlocks = true;
 
-	// Token: 0x0400374B RID: 14155
+	// Token: 0x0400375D RID: 14173
 	public bool bExcludeDistantPOIMesh;
 
-	// Token: 0x0400374C RID: 14156
+	// Token: 0x0400375E RID: 14174
 	public bool bExcludePOICulling;
 
-	// Token: 0x0400374D RID: 14157
+	// Token: 0x0400375F RID: 14175
 	public float distantPOIYOffset;
 
-	// Token: 0x0400374E RID: 14158
+	// Token: 0x04003760 RID: 14176
 	public string distantPOIOverride;
 
-	// Token: 0x0400374F RID: 14159
+	// Token: 0x04003761 RID: 14177
 	public bool bAllowDecorations = true;
 
-	// Token: 0x04003750 RID: 14160
+	// Token: 0x04003762 RID: 14178
 	public bool bTraderArea;
 
-	// Token: 0x04003751 RID: 14161
+	// Token: 0x04003763 RID: 14179
 	public Vector3i TraderAreaProtect;
 
-	// Token: 0x04003752 RID: 14162
+	// Token: 0x04003764 RID: 14180
 	public readonly List<PrefabVolumeListAbs> AllVolumeLists;
 
-	// Token: 0x04003753 RID: 14163
+	// Token: 0x04003765 RID: 14181
 	public readonly Dictionary<PrefabVolumeAbs.EVolumeType, PrefabVolumeListAbs> AllVolumeListsByType = new Dictionary<PrefabVolumeAbs.EVolumeType, PrefabVolumeListAbs>();
 
-	// Token: 0x04003754 RID: 14164
+	// Token: 0x04003766 RID: 14182
 	public readonly PrefabSleeperVolumeList SleeperVolumeList;
 
-	// Token: 0x04003755 RID: 14165
+	// Token: 0x04003767 RID: 14183
 	public readonly PrefabTeleportVolumeList TeleportVolumeList;
 
-	// Token: 0x04003756 RID: 14166
+	// Token: 0x04003768 RID: 14184
 	public readonly PrefabInfoVolumeList InfoVolumeList;
 
-	// Token: 0x04003757 RID: 14167
+	// Token: 0x04003769 RID: 14185
 	public readonly PrefabWallVolumeList WallVolumeList;
 
-	// Token: 0x04003758 RID: 14168
+	// Token: 0x0400376A RID: 14186
 	public readonly PrefabTriggerVolumeList TriggerVolumeList;
 
-	// Token: 0x04003759 RID: 14169
+	// Token: 0x0400376B RID: 14187
 	public readonly PrefabMarkerVolumeList MarkerVolumeList;
 
-	// Token: 0x0400375A RID: 14170
+	// Token: 0x0400376C RID: 14188
 	public int yOffset;
 
-	// Token: 0x0400375B RID: 14171
+	// Token: 0x0400376D RID: 14189
 	public int Transient_NumSleeperSpawns;
 
-	// Token: 0x0400375C RID: 14172
+	// Token: 0x0400376E RID: 14190
 	public List<string> editorGroups = new List<string>();
 
-	// Token: 0x0400375D RID: 14173
-	public int rotationToFaceNorth = 2;
-
-	// Token: 0x0400375E RID: 14174
-	[PublicizedFrom(EAccessModifier.Private)]
-	public List<string> allowedZones = new List<string>();
-
-	// Token: 0x0400375F RID: 14175
-	[PublicizedFrom(EAccessModifier.Private)]
-	public List<string> allowedBiomes = new List<string>();
-
-	// Token: 0x04003760 RID: 14176
-	[PublicizedFrom(EAccessModifier.Private)]
-	public List<string> allowedTownships = new List<string>();
-
-	// Token: 0x04003761 RID: 14177
-	[PublicizedFrom(EAccessModifier.Private)]
-	public FastTags<TagGroup.Poi> tags;
-
-	// Token: 0x04003762 RID: 14178
-	[PublicizedFrom(EAccessModifier.Private)]
-	public FastTags<TagGroup.Poi> themeTags;
-
-	// Token: 0x04003763 RID: 14179
-	[PublicizedFrom(EAccessModifier.Private)]
-	public int themeRepeatDistance = 300;
-
-	// Token: 0x04003764 RID: 14180
-	[PublicizedFrom(EAccessModifier.Private)]
-	public int duplicateRepeatDistance = 1000;
-
-	// Token: 0x04003765 RID: 14181
-	[PublicizedFrom(EAccessModifier.Private)]
-	public List<int> multiBlockParentIndices = new List<int>();
-
-	// Token: 0x04003766 RID: 14182
-	[PublicizedFrom(EAccessModifier.Private)]
-	public List<int> decoAllowedBlockIndices = new List<int>();
-
-	// Token: 0x04003767 RID: 14183
-	public readonly Dictionary<string, List<Vector3i>> indexedBlockOffsets = new CaseInsensitiveStringDictionary<List<Vector3i>>();
-
-	// Token: 0x04003768 RID: 14184
-	[PublicizedFrom(EAccessModifier.Private)]
-	public FastTags<TagGroup.Global> questTags = FastTags<TagGroup.Global>.none;
-
-	// Token: 0x04003769 RID: 14185
-	[PublicizedFrom(EAccessModifier.Private)]
-	public Prefab.BlockStatistics statistics;
-
-	// Token: 0x0400376A RID: 14186
-	[PublicizedFrom(EAccessModifier.Private)]
-	public WorldStats renderingCost;
-
-	// Token: 0x0400376B RID: 14187
-	public int ShowQuestClearCount = 1;
-
-	// Token: 0x0400376C RID: 14188
-	public byte DifficultyTier;
-
-	// Token: 0x0400376D RID: 14189
-	[PublicizedFrom(EAccessModifier.Private)]
-	public int localRotation;
-
-	// Token: 0x0400376E RID: 14190
-	[PublicizedFrom(EAccessModifier.Private)]
-	public readonly bool isCellsDataOwner = true;
-
 	// Token: 0x0400376F RID: 14191
-	[PublicizedFrom(EAccessModifier.Private)]
-	public Prefab.Cells<uint> blockCells;
+	public int rotationToFaceNorth = 2;
 
 	// Token: 0x04003770 RID: 14192
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Prefab.Cells<ushort> damageCells;
+	public List<string> allowedZones = new List<string>();
 
 	// Token: 0x04003771 RID: 14193
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Prefab.Cells<sbyte> densityCells;
+	public List<string> allowedBiomes = new List<string>();
 
 	// Token: 0x04003772 RID: 14194
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Prefab.Cells<TextureFullArray> textureCells;
+	public List<string> allowedTownships = new List<string>();
 
 	// Token: 0x04003773 RID: 14195
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Prefab.Cells<WaterValue> waterCells;
+	public FastTags<TagGroup.Poi> tags;
 
 	// Token: 0x04003774 RID: 14196
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static Prefab.Data sharedData = default(Prefab.Data);
+	public FastTags<TagGroup.Poi> themeTags;
 
 	// Token: 0x04003775 RID: 14197
 	[PublicizedFrom(EAccessModifier.Private)]
-	public List<EntityCreationData> entities = new List<EntityCreationData>();
+	public int themeRepeatDistance = 300;
 
 	// Token: 0x04003776 RID: 14198
-	public DynamicProperties properties = new DynamicProperties();
+	[PublicizedFrom(EAccessModifier.Private)]
+	public int duplicateRepeatDistance = 1000;
 
 	// Token: 0x04003777 RID: 14199
 	[PublicizedFrom(EAccessModifier.Private)]
-	public int terrainFillerType;
+	public List<int> multiBlockParentIndices = new List<int>();
 
 	// Token: 0x04003778 RID: 14200
 	[PublicizedFrom(EAccessModifier.Private)]
-	public int terrainFiller2Type;
+	public List<int> decoAllowedBlockIndices = new List<int>();
 
 	// Token: 0x04003779 RID: 14201
-	[PublicizedFrom(EAccessModifier.Private)]
-	public int blockTypeMissingBlock = -1;
+	public readonly Dictionary<string, List<Vector3i>> indexedBlockOffsets = new CaseInsensitiveStringDictionary<List<Vector3i>>();
 
 	// Token: 0x0400377A RID: 14202
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Dictionary<Vector3i, TileEntity> tileEntities = new Dictionary<Vector3i, TileEntity>();
+	public FastTags<TagGroup.Global> questTags = FastTags<TagGroup.Global>.none;
 
 	// Token: 0x0400377B RID: 14203
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Dictionary<Vector2i, Dictionary<int, PropValue>> propsByChunk = new Dictionary<Vector2i, Dictionary<int, PropValue>>();
+	public Prefab.BlockStatistics statistics;
 
 	// Token: 0x0400377C RID: 14204
 	[PublicizedFrom(EAccessModifier.Private)]
-	public readonly PrefabInsideDataFile insidePos = new PrefabInsideDataFile();
+	public WorldStats renderingCost;
 
 	// Token: 0x0400377D RID: 14205
-	[PublicizedFrom(EAccessModifier.Private)]
-	public Dictionary<Vector3i, BlockTrigger> triggerData = new Dictionary<Vector3i, BlockTrigger>();
+	public int ShowQuestClearCount = 1;
 
 	// Token: 0x0400377E RID: 14206
-	public readonly List<byte> TriggerLayers = new List<byte>();
+	public byte DifficultyTier;
 
 	// Token: 0x0400377F RID: 14207
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static byte[] tempBuf;
+	public int localRotation;
 
 	// Token: 0x04003780 RID: 14208
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static SimpleBitStream simpleBitStreamReader = new SimpleBitStream(1000);
+	public readonly bool isCellsDataOwner = true;
 
 	// Token: 0x04003781 RID: 14209
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Prefab.CellPool cellPool;
+	public Prefab.Cells<uint> blockCells;
 
 	// Token: 0x04003782 RID: 14210
 	[PublicizedFrom(EAccessModifier.Private)]
-	public int currX;
+	public Prefab.Cells<ushort> damageCells;
 
 	// Token: 0x04003783 RID: 14211
 	[PublicizedFrom(EAccessModifier.Private)]
-	public int currZ;
+	public Prefab.Cells<sbyte> densityCells;
 
 	// Token: 0x04003784 RID: 14212
 	[PublicizedFrom(EAccessModifier.Private)]
+	public Prefab.Cells<TextureFullArray> textureCells;
+
+	// Token: 0x04003785 RID: 14213
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Prefab.Cells<WaterValue> waterCells;
+
+	// Token: 0x04003786 RID: 14214
+	[PublicizedFrom(EAccessModifier.Private)]
+	public static Prefab.Data sharedData = default(Prefab.Data);
+
+	// Token: 0x04003787 RID: 14215
+	[PublicizedFrom(EAccessModifier.Private)]
+	public List<EntityCreationData> entities = new List<EntityCreationData>();
+
+	// Token: 0x04003788 RID: 14216
+	public DynamicProperties properties = new DynamicProperties();
+
+	// Token: 0x04003789 RID: 14217
+	[PublicizedFrom(EAccessModifier.Private)]
+	public int terrainFillerType;
+
+	// Token: 0x0400378A RID: 14218
+	[PublicizedFrom(EAccessModifier.Private)]
+	public int terrainFiller2Type;
+
+	// Token: 0x0400378B RID: 14219
+	[PublicizedFrom(EAccessModifier.Private)]
+	public int blockTypeMissingBlock = -1;
+
+	// Token: 0x0400378C RID: 14220
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Dictionary<Vector3i, TileEntity> tileEntities = new Dictionary<Vector3i, TileEntity>();
+
+	// Token: 0x0400378D RID: 14221
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Dictionary<Vector2i, Dictionary<int, PropValue>> propsByChunk = new Dictionary<Vector2i, Dictionary<int, PropValue>>();
+
+	// Token: 0x0400378E RID: 14222
+	[PublicizedFrom(EAccessModifier.Private)]
+	public readonly PrefabInsideDataFile insidePos = new PrefabInsideDataFile();
+
+	// Token: 0x0400378F RID: 14223
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Dictionary<Vector3i, BlockTrigger> triggerData = new Dictionary<Vector3i, BlockTrigger>();
+
+	// Token: 0x04003790 RID: 14224
+	public readonly List<byte> TriggerLayers = new List<byte>();
+
+	// Token: 0x04003791 RID: 14225
+	[PublicizedFrom(EAccessModifier.Private)]
+	public static byte[] tempBuf;
+
+	// Token: 0x04003792 RID: 14226
+	[PublicizedFrom(EAccessModifier.Private)]
+	public static SimpleBitStream simpleBitStreamReader = new SimpleBitStream(1000);
+
+	// Token: 0x04003793 RID: 14227
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Prefab.CellPool cellPool;
+
+	// Token: 0x04003794 RID: 14228
+	[PublicizedFrom(EAccessModifier.Private)]
+	public int currX;
+
+	// Token: 0x04003795 RID: 14229
+	[PublicizedFrom(EAccessModifier.Private)]
+	public int currZ;
+
+	// Token: 0x04003796 RID: 14230
+	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<long, Prefab.PrefabChunk> dictChunks;
 
-	// Token: 0x0200093B RID: 2363
+	// Token: 0x0200093C RID: 2364
 	public struct BlockStatistics
 	{
-		// Token: 0x06004483 RID: 17539 RVA: 0x001B2741 File Offset: 0x001B0941
+		// Token: 0x060044A2 RID: 17570 RVA: 0x001B30C1 File Offset: 0x001B12C1
 		public void Clear()
 		{
 			this.cntWindows = 0;
@@ -4963,32 +4961,32 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 			this.cntBlockModels = 0;
 		}
 
-		// Token: 0x06004484 RID: 17540 RVA: 0x001B2768 File Offset: 0x001B0968
+		// Token: 0x060044A3 RID: 17571 RVA: 0x001B30E8 File Offset: 0x001B12E8
 		public override string ToString()
 		{
 			return string.Format("Blocks: {0} BEnts: {1} BMods: {2} Wdws: {3}", new object[] { this.cntSolid, this.cntBlockEntities, this.cntBlockModels, this.cntWindows });
 		}
 
-		// Token: 0x04003785 RID: 14213
+		// Token: 0x04003797 RID: 14231
 		public int cntWindows;
 
-		// Token: 0x04003786 RID: 14214
+		// Token: 0x04003798 RID: 14232
 		public int cntDoors;
 
-		// Token: 0x04003787 RID: 14215
+		// Token: 0x04003799 RID: 14233
 		public int cntBlockEntities;
 
-		// Token: 0x04003788 RID: 14216
+		// Token: 0x0400379A RID: 14234
 		public int cntBlockModels;
 
-		// Token: 0x04003789 RID: 14217
+		// Token: 0x0400379B RID: 14235
 		public int cntSolid;
 	}
 
-	// Token: 0x0200093C RID: 2364
+	// Token: 0x0200093D RID: 2365
 	public struct Data
 	{
-		// Token: 0x06004485 RID: 17541 RVA: 0x001B27BD File Offset: 0x001B09BD
+		// Token: 0x060044A4 RID: 17572 RVA: 0x001B313D File Offset: 0x001B133D
 		public void Init(int _count)
 		{
 			this.m_Blocks = new uint[_count];
@@ -4998,7 +4996,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 			this.m_Water = new WaterValue[_count];
 		}
 
-		// Token: 0x06004486 RID: 17542 RVA: 0x001B27FC File Offset: 0x001B09FC
+		// Token: 0x060044A5 RID: 17573 RVA: 0x001B317C File Offset: 0x001B137C
 		public void Expand(int _count)
 		{
 			int num = ((this.m_Blocks != null) ? this.m_Blocks.Length : 0);
@@ -5017,32 +5015,32 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 			}
 		}
 
-		// Token: 0x0400378A RID: 14218
+		// Token: 0x0400379C RID: 14236
 		public uint[] m_Blocks;
 
-		// Token: 0x0400378B RID: 14219
+		// Token: 0x0400379D RID: 14237
 		public ushort[] m_Damage;
 
-		// Token: 0x0400378C RID: 14220
+		// Token: 0x0400379E RID: 14238
 		public byte[] m_Density;
 
-		// Token: 0x0400378D RID: 14221
+		// Token: 0x0400379F RID: 14239
 		public TextureFullArray[] m_Textures;
 
-		// Token: 0x0400378E RID: 14222
+		// Token: 0x040037A0 RID: 14240
 		public WaterValue[] m_Water;
 	}
 
-	// Token: 0x0200093D RID: 2365
+	// Token: 0x0200093E RID: 2366
 	public class CellPool
 	{
-		// Token: 0x06004487 RID: 17543 RVA: 0x001B288D File Offset: 0x001B0A8D
+		// Token: 0x060044A6 RID: 17574 RVA: 0x001B320D File Offset: 0x001B140D
 		public CellPool()
 		{
 			this.AllocNative();
 		}
 
-		// Token: 0x06004488 RID: 17544 RVA: 0x001B28A8 File Offset: 0x001B0AA8
+		// Token: 0x060044A7 RID: 17575 RVA: 0x001B3228 File Offset: 0x001B1428
 		public void Cleanup()
 		{
 			for (int i = 0; i < this.dataList.Count; i++)
@@ -5053,7 +5051,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 			this.dataList = null;
 		}
 
-		// Token: 0x06004489 RID: 17545 RVA: 0x001B28F4 File Offset: 0x001B0AF4
+		// Token: 0x060044A8 RID: 17576 RVA: 0x001B3274 File Offset: 0x001B1474
 		public int Alloc<[IsUnmanaged] T>() where T : struct, ValueType
 		{
 			int num = 16 * UnsafeUtility.SizeOf<T>();
@@ -5066,7 +5064,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 			return (this.dataListIndex << 16) | num2;
 		}
 
-		// Token: 0x0600448A RID: 17546 RVA: 0x001B2940 File Offset: 0x001B0B40
+		// Token: 0x060044A9 RID: 17577 RVA: 0x001B32C0 File Offset: 0x001B14C0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void AllocNative()
 		{
@@ -5076,7 +5074,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 			this.dataOffset = 8;
 		}
 
-		// Token: 0x0600448B RID: 17547 RVA: 0x001B2984 File Offset: 0x001B0B84
+		// Token: 0x060044AA RID: 17578 RVA: 0x001B3304 File Offset: 0x001B1504
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public unsafe ref T CellFromOffset<[IsUnmanaged] T>(int _offset, int _index) where T : struct, ValueType
 		{
@@ -5086,7 +5084,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 			return UnsafeUtility.AsRef<T>(ptr);
 		}
 
-		// Token: 0x0600448C RID: 17548 RVA: 0x001B29C4 File Offset: 0x001B0BC4
+		// Token: 0x060044AB RID: 17579 RVA: 0x001B3344 File Offset: 0x001B1544
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public unsafe byte* PtrFromOffset<[IsUnmanaged] T>(int _offset, int _index) where T : struct, ValueType
 		{
@@ -5095,41 +5093,41 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 			return (byte*)((byte*)this.dataList[num].GetUnsafePtr<byte>() + num2) + _index * sizeof(T);
 		}
 
-		// Token: 0x0600448D RID: 17549 RVA: 0x001B29FA File Offset: 0x001B0BFA
+		// Token: 0x060044AC RID: 17580 RVA: 0x001B337A File Offset: 0x001B157A
 		public override string ToString()
 		{
 			return string.Format("pool #{0}, {1}", this.dataList.Count, this.dataOffset);
 		}
 
-		// Token: 0x0400378F RID: 14223
+		// Token: 0x040037A1 RID: 14241
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int cNativeSize = 2048;
 
-		// Token: 0x04003790 RID: 14224
+		// Token: 0x040037A2 RID: 14242
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int cNativeListIndexShift = 16;
 
-		// Token: 0x04003791 RID: 14225
+		// Token: 0x040037A3 RID: 14243
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int cNativeOffsetMask = 65535;
 
-		// Token: 0x04003792 RID: 14226
+		// Token: 0x040037A4 RID: 14244
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<NativeArray<byte>> dataList = new List<NativeArray<byte>>();
 
-		// Token: 0x04003793 RID: 14227
+		// Token: 0x040037A5 RID: 14245
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int dataListIndex;
 
-		// Token: 0x04003794 RID: 14228
+		// Token: 0x040037A6 RID: 14246
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int dataOffset;
 	}
 
-	// Token: 0x0200093E RID: 2366
+	// Token: 0x0200093F RID: 2367
 	public class Cells<[IsUnmanaged] T> where T : struct, ValueType
 	{
-		// Token: 0x0600448E RID: 17550 RVA: 0x001B2A21 File Offset: 0x001B0C21
+		// Token: 0x060044AD RID: 17581 RVA: 0x001B33A1 File Offset: 0x001B15A1
 		public Cells(int _sizeY, T _defaultValue, Prefab.CellPool _pool)
 		{
 			this.sizeY = _sizeY;
@@ -5137,7 +5135,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 			this.pool = _pool;
 		}
 
-		// Token: 0x0600448F RID: 17551 RVA: 0x001B2A3E File Offset: 0x001B0C3E
+		// Token: 0x060044AE RID: 17582 RVA: 0x001B33BE File Offset: 0x001B15BE
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Cells(Prefab.Cells<T> _template)
 		{
@@ -5146,7 +5144,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 			this.pool = _template.pool;
 		}
 
-		// Token: 0x06004490 RID: 17552 RVA: 0x001B2A6C File Offset: 0x001B0C6C
+		// Token: 0x060044AF RID: 17583 RVA: 0x001B33EC File Offset: 0x001B15EC
 		public void Cleanup()
 		{
 			if (this.a != null)
@@ -5173,13 +5171,13 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 			}
 		}
 
-		// Token: 0x06004491 RID: 17553 RVA: 0x000321FF File Offset: 0x000303FF
+		// Token: 0x060044B0 RID: 17584 RVA: 0x00032197 File Offset: 0x00030397
 		public override string ToString()
 		{
 			return "";
 		}
 
-		// Token: 0x06004492 RID: 17554 RVA: 0x001B2AF0 File Offset: 0x001B0CF0
+		// Token: 0x060044B1 RID: 17585 RVA: 0x001B3470 File Offset: 0x001B1670
 		public Prefab.Cells<T>.Cell AllocCell(int _x, int _y, int _z)
 		{
 			if (this.a == null)
@@ -5217,7 +5215,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 			return cell;
 		}
 
-		// Token: 0x06004493 RID: 17555 RVA: 0x001B2BD0 File Offset: 0x001B0DD0
+		// Token: 0x060044B2 RID: 17586 RVA: 0x001B3550 File Offset: 0x001B1750
 		public Prefab.Cells<T>.Cell GetCell(int _x, int _y, int _z)
 		{
 			if (this.a == null)
@@ -5247,7 +5245,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 			return cellsAtX.a[num2];
 		}
 
-		// Token: 0x06004494 RID: 17556 RVA: 0x001B2C58 File Offset: 0x001B0E58
+		// Token: 0x060044B3 RID: 17587 RVA: 0x001B35D8 File Offset: 0x001B17D8
 		public T GetData(int _x, int _y, int _z)
 		{
 			Prefab.Cells<T>.Cell cell = this.GetCell(_x, _y, _z);
@@ -5258,13 +5256,13 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 			return cell.Get(this.pool, _x, _z);
 		}
 
-		// Token: 0x06004495 RID: 17557 RVA: 0x001B2C90 File Offset: 0x001B0E90
+		// Token: 0x060044B4 RID: 17588 RVA: 0x001B3610 File Offset: 0x001B1810
 		public void SetData(int _x, int _y, int _z, T _data)
 		{
 			this.AllocCell(_x, _y, _z).Set(this.pool, _x, _z, _data);
 		}
 
-		// Token: 0x06004496 RID: 17558 RVA: 0x001B2CB8 File Offset: 0x001B0EB8
+		// Token: 0x060044B5 RID: 17589 RVA: 0x001B3638 File Offset: 0x001B1838
 		public unsafe Prefab.Cells<T> Clone(Prefab.CellPool _pool)
 		{
 			Prefab.Cells<T> cells = new Prefab.Cells<T>(this.sizeY, this.defaultValue, _pool);
@@ -5304,7 +5302,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 			return cells;
 		}
 
-		// Token: 0x06004497 RID: 17559 RVA: 0x001B2E00 File Offset: 0x001B1000
+		// Token: 0x060044B6 RID: 17590 RVA: 0x001B3780 File Offset: 0x001B1980
 		public void Stats(out int _arrayCount, out int _arraySize, out int _cellsCount, out int _cellsSize, out int _usedCount)
 		{
 			_arrayCount = 0;
@@ -5345,7 +5343,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 			}
 		}
 
-		// Token: 0x06004498 RID: 17560 RVA: 0x001B2F2B File Offset: 0x001B112B
+		// Token: 0x060044B7 RID: 17591 RVA: 0x001B38AB File Offset: 0x001B1AAB
 		public void Load(PooledBinaryReader _br)
 		{
 			Array.Clear(this.a, 0, this.a.Length);
@@ -5355,7 +5353,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 			}
 		}
 
-		// Token: 0x06004499 RID: 17561 RVA: 0x001B2F5C File Offset: 0x001B115C
+		// Token: 0x060044B8 RID: 17592 RVA: 0x001B38DC File Offset: 0x001B1ADC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void LoadData(PooledBinaryReader _br)
 		{
@@ -5373,7 +5371,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 			}
 		}
 
-		// Token: 0x0600449A RID: 17562 RVA: 0x001B2FB8 File Offset: 0x001B11B8
+		// Token: 0x060044B9 RID: 17593 RVA: 0x001B3938 File Offset: 0x001B1B38
 		public void Save(PooledBinaryWriter _bw)
 		{
 			ushort num = (ushort)((this.a != null) ? this.a.Length : 0);
@@ -5414,7 +5412,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 			_bw.Write(Prefab.Cells<T>.cellBytes, 0, 3);
 		}
 
-		// Token: 0x0600449B RID: 17563 RVA: 0x001B30BC File Offset: 0x001B12BC
+		// Token: 0x060044BA RID: 17594 RVA: 0x001B3A3C File Offset: 0x001B1C3C
 		public T[] ToArray(Prefab prefab, Vector3i _size)
 		{
 			T[] array = new T[_size.x * _size.y * _size.z];
@@ -5456,7 +5454,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 			return array;
 		}
 
-		// Token: 0x0600449C RID: 17564 RVA: 0x001B3204 File Offset: 0x001B1404
+		// Token: 0x060044BB RID: 17595 RVA: 0x001B3B84 File Offset: 0x001B1D84
 		public unsafe void CompareTest(Vector3i size, PooledBinaryReader _br)
 		{
 			Prefab.Cells<T> cells = new Prefab.Cells<T>(this);
@@ -5477,7 +5475,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 						{
 							if (cell2.HasData)
 							{
-								Log.Error("Cells one is null {0} {1} {2}", new object[] { k, i, j });
+								Log.Error(string.Format("Cells one is null {0} {1} {2}", k, i, j));
 							}
 						}
 						else if (cell2.HasData)
@@ -5494,14 +5492,14 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 									{
 										if (ptr[n] != ptr2[n])
 										{
-											Log.Error("Cells data {0} {1} {2}, {3} != {4}", new object[]
+											Log.Error(string.Format("Cells data {0} {1} {2}, {3} != {4}", new object[]
 											{
 												k,
 												i,
 												j,
 												ptr[n],
 												ptr2[n]
-											});
+											}));
 										}
 									}
 								}
@@ -5512,42 +5510,42 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 			}
 		}
 
-		// Token: 0x04003795 RID: 14229
+		// Token: 0x040037A7 RID: 14247
 		public T defaultValue;
 
-		// Token: 0x04003796 RID: 14230
+		// Token: 0x040037A8 RID: 14248
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly int sizeY;
 
-		// Token: 0x04003797 RID: 14231
+		// Token: 0x040037A9 RID: 14249
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Prefab.CellPool pool;
 
-		// Token: 0x04003798 RID: 14232
+		// Token: 0x040037AA RID: 14250
 		public Prefab.Cells<T>.CellsAtZ[] a;
 
-		// Token: 0x04003799 RID: 14233
+		// Token: 0x040037AB RID: 14251
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] cellBytes = new byte[256];
 
-		// Token: 0x0200093F RID: 2367
+		// Token: 0x02000940 RID: 2368
 		public class CellsAtX
 		{
-			// Token: 0x0400379A RID: 14234
+			// Token: 0x040037AC RID: 14252
 			public Prefab.Cells<T>.Cell[] a;
 		}
 
-		// Token: 0x02000940 RID: 2368
+		// Token: 0x02000941 RID: 2369
 		public class CellsAtZ
 		{
-			// Token: 0x0400379B RID: 14235
+			// Token: 0x040037AD RID: 14253
 			public Prefab.Cells<T>.CellsAtX[] a;
 		}
 
-		// Token: 0x02000941 RID: 2369
+		// Token: 0x02000942 RID: 2370
 		public struct Cell
 		{
-			// Token: 0x060044A0 RID: 17568 RVA: 0x001B33C8 File Offset: 0x001B15C8
+			// Token: 0x060044BF RID: 17599 RVA: 0x001B3D44 File Offset: 0x001B1F44
 			public unsafe Cell(Prefab.CellPool _pool, T _defaultValue)
 			{
 				this.offset = _pool.Alloc<T>();
@@ -5557,13 +5555,13 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 				}
 			}
 
-			// Token: 0x060044A1 RID: 17569 RVA: 0x000027FC File Offset: 0x000009FC
+			// Token: 0x060044C0 RID: 17600 RVA: 0x000027FC File Offset: 0x000009FC
 			public void Cleanup()
 			{
 			}
 
-			// Token: 0x17000771 RID: 1905
-			// (get) Token: 0x060044A2 RID: 17570 RVA: 0x001B3401 File Offset: 0x001B1601
+			// Token: 0x17000770 RID: 1904
+			// (get) Token: 0x060044C1 RID: 17601 RVA: 0x001B3D7D File Offset: 0x001B1F7D
 			public bool HasData
 			{
 				[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -5573,19 +5571,19 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 				}
 			}
 
-			// Token: 0x060044A3 RID: 17571 RVA: 0x001B340C File Offset: 0x001B160C
+			// Token: 0x060044C2 RID: 17602 RVA: 0x001B3D88 File Offset: 0x001B1F88
 			public override string ToString()
 			{
 				return string.Format("{0}", this.Size());
 			}
 
-			// Token: 0x060044A4 RID: 17572 RVA: 0x001B3423 File Offset: 0x001B1623
+			// Token: 0x060044C3 RID: 17603 RVA: 0x001B3D9F File Offset: 0x001B1F9F
 			public int Size()
 			{
 				return 16 * sizeof(T);
 			}
 
-			// Token: 0x060044A5 RID: 17573 RVA: 0x001B3430 File Offset: 0x001B1630
+			// Token: 0x060044C4 RID: 17604 RVA: 0x001B3DAC File Offset: 0x001B1FAC
 			public unsafe int UsedCount(Prefab.CellPool _pool, T _defaultValue)
 			{
 				int num = 0;
@@ -5606,39 +5604,39 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 				return num;
 			}
 
-			// Token: 0x060044A6 RID: 17574 RVA: 0x001B348F File Offset: 0x001B168F
+			// Token: 0x060044C5 RID: 17605 RVA: 0x001B3E0B File Offset: 0x001B200B
 			public unsafe readonly void Set(Prefab.CellPool _pool, int _index, T _value)
 			{
 				*_pool.CellFromOffset<T>(this.offset, _index) = _value;
 			}
 
-			// Token: 0x060044A7 RID: 17575 RVA: 0x001B34A4 File Offset: 0x001B16A4
+			// Token: 0x060044C6 RID: 17606 RVA: 0x001B3E20 File Offset: 0x001B2020
 			public unsafe readonly void Set(Prefab.CellPool _pool, int _x, int _z, T _value)
 			{
 				int num = (_x & 3) + ((_z & 3) << 2);
 				*_pool.CellFromOffset<T>(this.offset, num) = _value;
 			}
 
-			// Token: 0x060044A8 RID: 17576 RVA: 0x001B34D0 File Offset: 0x001B16D0
+			// Token: 0x060044C7 RID: 17607 RVA: 0x001B3E4C File Offset: 0x001B204C
 			public unsafe readonly T Get(Prefab.CellPool _pool, int _x, int _z)
 			{
 				int num = (_x & 3) + ((_z & 3) << 2);
 				return *_pool.CellFromOffset<T>(this.offset, num);
 			}
 
-			// Token: 0x060044A9 RID: 17577 RVA: 0x001B34F9 File Offset: 0x001B16F9
+			// Token: 0x060044C8 RID: 17608 RVA: 0x001B3E75 File Offset: 0x001B2075
 			public unsafe readonly byte* GetPtr(Prefab.CellPool _pool)
 			{
 				return _pool.PtrFromOffset<T>(this.offset, 0);
 			}
 
-			// Token: 0x060044AA RID: 17578 RVA: 0x001B3508 File Offset: 0x001B1708
+			// Token: 0x060044C9 RID: 17609 RVA: 0x001B3E84 File Offset: 0x001B2084
 			public unsafe readonly T Get(Prefab.CellPool _pool, int _index)
 			{
 				return *_pool.CellFromOffset<T>(this.offset, _index);
 			}
 
-			// Token: 0x060044AB RID: 17579 RVA: 0x001B351C File Offset: 0x001B171C
+			// Token: 0x060044CA RID: 17610 RVA: 0x001B3E98 File Offset: 0x001B2098
 			public unsafe void Load(PooledBinaryReader _br, Prefab.CellPool _pool)
 			{
 				long position = _br.BaseStream.Position;
@@ -5670,7 +5668,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 				}
 			}
 
-			// Token: 0x060044AC RID: 17580 RVA: 0x001B35C8 File Offset: 0x001B17C8
+			// Token: 0x060044CB RID: 17611 RVA: 0x001B3F44 File Offset: 0x001B2144
 			public unsafe void Save(PooledBinaryWriter _bw, Prefab.CellPool _pool)
 			{
 				byte* ptr = this.GetPtr(_pool);
@@ -5742,40 +5740,40 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 				_bw.Write(Prefab.Cells<T>.cellBytes, 0, num2);
 			}
 
-			// Token: 0x0400379C RID: 14236
+			// Token: 0x040037AE RID: 14254
 			public const int cSizeXZ = 4;
 
-			// Token: 0x0400379D RID: 14237
+			// Token: 0x040037AF RID: 14255
 			public const int cSizeArray = 16;
 
-			// Token: 0x0400379E RID: 14238
+			// Token: 0x040037B0 RID: 14256
 			public const int cSizeXZMask = 3;
 
-			// Token: 0x0400379F RID: 14239
+			// Token: 0x040037B1 RID: 14257
 			public const int cSizeXZShift = 2;
 
-			// Token: 0x040037A0 RID: 14240
+			// Token: 0x040037B2 RID: 14258
 			public static Prefab.Cells<T>.Cell empty;
 
-			// Token: 0x040037A1 RID: 14241
+			// Token: 0x040037B3 RID: 14259
 			public int offset;
 		}
 
-		// Token: 0x02000942 RID: 2370
+		// Token: 0x02000943 RID: 2371
 		[PublicizedFrom(EAccessModifier.Private)]
 		public enum DataFormat
 		{
-			// Token: 0x040037A3 RID: 14243
+			// Token: 0x040037B5 RID: 14261
 			Empty,
-			// Token: 0x040037A4 RID: 14244
+			// Token: 0x040037B6 RID: 14262
 			RLE
 		}
 	}
 
-	// Token: 0x02000943 RID: 2371
+	// Token: 0x02000944 RID: 2372
 	public class PrefabChunk : IChunk, IBlockAccess
 	{
-		// Token: 0x060044AE RID: 17582 RVA: 0x001B3700 File Offset: 0x001B1900
+		// Token: 0x060044CD RID: 17613 RVA: 0x001B407C File Offset: 0x001B227C
 		public PrefabChunk(Prefab _prefab, int _x, int _z)
 		{
 			this.prefab = _prefab;
@@ -5784,33 +5782,33 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 			this.Y = 0;
 		}
 
-		// Token: 0x17000772 RID: 1906
-		// (get) Token: 0x060044AF RID: 17583 RVA: 0x001B3724 File Offset: 0x001B1924
-		// (set) Token: 0x060044B0 RID: 17584 RVA: 0x001B372C File Offset: 0x001B192C
+		// Token: 0x17000771 RID: 1905
+		// (get) Token: 0x060044CE RID: 17614 RVA: 0x001B40A0 File Offset: 0x001B22A0
+		// (set) Token: 0x060044CF RID: 17615 RVA: 0x001B40A8 File Offset: 0x001B22A8
 		public int X { get; set; }
 
-		// Token: 0x17000773 RID: 1907
-		// (get) Token: 0x060044B1 RID: 17585 RVA: 0x001B3735 File Offset: 0x001B1935
-		// (set) Token: 0x060044B2 RID: 17586 RVA: 0x001B373D File Offset: 0x001B193D
+		// Token: 0x17000772 RID: 1906
+		// (get) Token: 0x060044D0 RID: 17616 RVA: 0x001B40B1 File Offset: 0x001B22B1
+		// (set) Token: 0x060044D1 RID: 17617 RVA: 0x001B40B9 File Offset: 0x001B22B9
 		public int Y { get; set; }
 
-		// Token: 0x17000774 RID: 1908
-		// (get) Token: 0x060044B3 RID: 17587 RVA: 0x001B3746 File Offset: 0x001B1946
-		// (set) Token: 0x060044B4 RID: 17588 RVA: 0x001B374E File Offset: 0x001B194E
+		// Token: 0x17000773 RID: 1907
+		// (get) Token: 0x060044D2 RID: 17618 RVA: 0x001B40C2 File Offset: 0x001B22C2
+		// (set) Token: 0x060044D3 RID: 17619 RVA: 0x001B40CA File Offset: 0x001B22CA
 		public int Z { get; set; }
 
-		// Token: 0x17000775 RID: 1909
-		// (get) Token: 0x060044B5 RID: 17589 RVA: 0x001B3757 File Offset: 0x001B1957
-		// (set) Token: 0x060044B6 RID: 17590 RVA: 0x001B375F File Offset: 0x001B195F
+		// Token: 0x17000774 RID: 1908
+		// (get) Token: 0x060044D4 RID: 17620 RVA: 0x001B40D3 File Offset: 0x001B22D3
+		// (set) Token: 0x060044D5 RID: 17621 RVA: 0x001B40DB File Offset: 0x001B22DB
 		public Vector3i ChunkPos { get; set; }
 
-		// Token: 0x060044B7 RID: 17591 RVA: 0x00020119 File Offset: 0x0001E319
+		// Token: 0x060044D6 RID: 17622 RVA: 0x0001FF61 File Offset: 0x0001E161
 		public bool GetAvailable()
 		{
 			return true;
 		}
 
-		// Token: 0x060044B8 RID: 17592 RVA: 0x001B3768 File Offset: 0x001B1968
+		// Token: 0x060044D7 RID: 17623 RVA: 0x001B40E4 File Offset: 0x001B22E4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool checkCoordinates(ref int _x, ref int _y, ref int _z)
 		{
@@ -5820,7 +5818,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 			return _x >= 0 && _x < this.prefab.size.x && _y >= 0 && _y < this.prefab.size.y && _z >= 0 && _z < this.prefab.size.z;
 		}
 
-		// Token: 0x060044B9 RID: 17593 RVA: 0x001B37F0 File Offset: 0x001B19F0
+		// Token: 0x060044D8 RID: 17624 RVA: 0x001B416C File Offset: 0x001B236C
 		public BlockValue GetBlock(int _x, int _y, int _z)
 		{
 			if (!this.checkCoordinates(ref _x, ref _y, ref _z))
@@ -5830,25 +5828,25 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 			return this.prefab.GetBlock(_x, _y, _z);
 		}
 
-		// Token: 0x060044BA RID: 17594 RVA: 0x001B3814 File Offset: 0x001B1A14
+		// Token: 0x060044D9 RID: 17625 RVA: 0x001B4190 File Offset: 0x001B2390
 		public BlockValue GetBlock(Vector3i pos)
 		{
 			return IBlockAccess.DefaultGetBlock(this, pos);
 		}
 
-		// Token: 0x060044BB RID: 17595 RVA: 0x001B381D File Offset: 0x001B1A1D
+		// Token: 0x060044DA RID: 17626 RVA: 0x001B4199 File Offset: 0x001B2399
 		public BlockValue GetBlock(BlockValueRef bvRef)
 		{
 			return IBlockAccess.DefaultGetBlock(this, bvRef);
 		}
 
-		// Token: 0x060044BC RID: 17596 RVA: 0x001B3826 File Offset: 0x001B1A26
+		// Token: 0x060044DB RID: 17627 RVA: 0x001B41A2 File Offset: 0x001B23A2
 		public BlockValue GetBlockNoDamage(int _x, int _y, int _z)
 		{
 			return this.GetBlock(_x, _y, _z);
 		}
 
-		// Token: 0x060044BD RID: 17597 RVA: 0x001B3834 File Offset: 0x001B1A34
+		// Token: 0x060044DC RID: 17628 RVA: 0x001B41B0 File Offset: 0x001B23B0
 		public void GetBlockColumn(int _x, int _y, int _z, BlockValue[] _blocks)
 		{
 			int num = _blocks.Length;
@@ -5858,19 +5856,19 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 			}
 		}
 
-		// Token: 0x060044BE RID: 17598 RVA: 0x001B3865 File Offset: 0x001B1A65
+		// Token: 0x060044DD RID: 17629 RVA: 0x001B41E1 File Offset: 0x001B23E1
 		public BlockValue GetBlock(int _bos, int _y)
 		{
 			return this.GetBlock(ChunkBlockLayerLegacy.OffsetX(_bos), _y, ChunkBlockLayerLegacy.OffsetX(_bos));
 		}
 
-		// Token: 0x060044BF RID: 17599 RVA: 0x001B387C File Offset: 0x001B1A7C
+		// Token: 0x060044DE RID: 17630 RVA: 0x001B41F8 File Offset: 0x001B23F8
 		public bool IsAir(int _x, int _y, int _z)
 		{
 			return this.checkCoordinates(ref _x, ref _y, ref _z) && this.prefab.GetBlock(_x, _y, _z).isair && !this.prefab.GetWater(_x, _y, _z).HasMass();
 		}
 
-		// Token: 0x060044C0 RID: 17600 RVA: 0x001B38CC File Offset: 0x001B1ACC
+		// Token: 0x060044DF RID: 17631 RVA: 0x001B4248 File Offset: 0x001B2448
 		public WaterValue GetWater(int _x, int _y, int _z)
 		{
 			if (!this.checkCoordinates(ref _x, ref _y, ref _z))
@@ -5880,13 +5878,13 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 			return this.prefab.GetWater(_x, _y, _z);
 		}
 
-		// Token: 0x060044C1 RID: 17601 RVA: 0x001B38F0 File Offset: 0x001B1AF0
+		// Token: 0x060044E0 RID: 17632 RVA: 0x001B426C File Offset: 0x001B246C
 		public bool IsWater(int _x, int _y, int _z)
 		{
 			return this.GetWater(_x, _y, _z).HasMass();
 		}
 
-		// Token: 0x060044C2 RID: 17602 RVA: 0x001B3910 File Offset: 0x001B1B10
+		// Token: 0x060044E1 RID: 17633 RVA: 0x001B428C File Offset: 0x001B248C
 		public int GetBlockFaceTexture(int _x, int _y, int _z, BlockFace _blockFace, int _channel)
 		{
 			if (!this.checkCoordinates(ref _x, ref _y, ref _z))
@@ -5896,7 +5894,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 			return (int)((this.prefab.GetTexture(_x, _y, _z)[_channel] >> (int)(_blockFace * BlockFace.Middle)) & 63L);
 		}
 
-		// Token: 0x060044C3 RID: 17603 RVA: 0x001B3954 File Offset: 0x001B1B54
+		// Token: 0x060044E2 RID: 17634 RVA: 0x001B42D0 File Offset: 0x001B24D0
 		public long GetTextureFull(int _x, int _y, int _z, int _channel = 0)
 		{
 			if (!this.checkCoordinates(ref _x, ref _y, ref _z))
@@ -5906,142 +5904,142 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 			return this.prefab.GetTexture(_x, _y, _z)[_channel];
 		}
 
-		// Token: 0x060044C4 RID: 17604 RVA: 0x001B398A File Offset: 0x001B1B8A
+		// Token: 0x060044E3 RID: 17635 RVA: 0x001B4306 File Offset: 0x001B2506
 		public PropValue GetProp(int chunkX, int chunkZ, int propId)
 		{
 			return this.prefab.GetProp(chunkX, chunkZ, propId);
 		}
 
-		// Token: 0x060044C5 RID: 17605 RVA: 0x001B399A File Offset: 0x001B1B9A
+		// Token: 0x060044E4 RID: 17636 RVA: 0x001B4316 File Offset: 0x001B2516
 		public PropValue GetProp(long chunkKey, int propId)
 		{
 			return this.prefab.GetProp(chunkKey, propId);
 		}
 
-		// Token: 0x060044C6 RID: 17606 RVA: 0x001B39A9 File Offset: 0x001B1BA9
+		// Token: 0x060044E5 RID: 17637 RVA: 0x001B4325 File Offset: 0x001B2525
 		public PropValue GetProp(Vector2i chunkPos, int propId)
 		{
 			return IBlockAccess.DefaultGetProp(this, chunkPos, propId);
 		}
 
-		// Token: 0x060044C7 RID: 17607 RVA: 0x001B39B3 File Offset: 0x001B1BB3
+		// Token: 0x060044E6 RID: 17638 RVA: 0x001B432F File Offset: 0x001B252F
 		public PropValue GetProp(PropRef propRef)
 		{
 			return IBlockAccess.DefaultGetProp(this, propRef);
 		}
 
-		// Token: 0x060044C8 RID: 17608 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x060044E7 RID: 17639 RVA: 0x00010C96 File Offset: 0x0000EE96
 		public bool IsOnlyTerrain(int _y)
 		{
 			return false;
 		}
 
-		// Token: 0x060044C9 RID: 17609 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x060044E8 RID: 17640 RVA: 0x00010C96 File Offset: 0x0000EE96
 		public bool IsOnlyTerrainLayer(int _idx)
 		{
 			return false;
 		}
 
-		// Token: 0x060044CA RID: 17610 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x060044E9 RID: 17641 RVA: 0x00010C96 File Offset: 0x0000EE96
 		public bool IsEmpty()
 		{
 			return false;
 		}
 
-		// Token: 0x060044CB RID: 17611 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x060044EA RID: 17642 RVA: 0x00010C96 File Offset: 0x0000EE96
 		public bool IsEmpty(int _y)
 		{
 			return false;
 		}
 
-		// Token: 0x060044CC RID: 17612 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x060044EB RID: 17643 RVA: 0x00010C96 File Offset: 0x0000EE96
 		public bool IsEmptyLayer(int _y)
 		{
 			return false;
 		}
 
-		// Token: 0x060044CD RID: 17613 RVA: 0x001B39BC File Offset: 0x001B1BBC
+		// Token: 0x060044EC RID: 17644 RVA: 0x001B4338 File Offset: 0x001B2538
 		public byte GetStability(int _x, int _y, int _z)
 		{
 			return 15;
 		}
 
-		// Token: 0x060044CE RID: 17614 RVA: 0x001B39BC File Offset: 0x001B1BBC
+		// Token: 0x060044ED RID: 17645 RVA: 0x001B4338 File Offset: 0x001B2538
 		public byte GetStability(int _offs, int _y)
 		{
 			return 15;
 		}
 
-		// Token: 0x060044CF RID: 17615 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x060044EE RID: 17646 RVA: 0x000027FC File Offset: 0x000009FC
 		public void SetStability(int _offs, int _y, byte _v)
 		{
 		}
 
-		// Token: 0x060044D0 RID: 17616 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x060044EF RID: 17647 RVA: 0x000027FC File Offset: 0x000009FC
 		public void SetStability(int _x, int _y, int _z, byte _v)
 		{
 		}
 
-		// Token: 0x060044D1 RID: 17617 RVA: 0x001B39BC File Offset: 0x001B1BBC
+		// Token: 0x060044F0 RID: 17648 RVA: 0x001B4338 File Offset: 0x001B2538
 		public byte GetLight(int _x, int _y, int _z, Chunk.LIGHT_TYPE _type)
 		{
 			return 15;
 		}
 
-		// Token: 0x060044D2 RID: 17618 RVA: 0x001B39BC File Offset: 0x001B1BBC
+		// Token: 0x060044F1 RID: 17649 RVA: 0x001B4338 File Offset: 0x001B2538
 		public int GetLightValue(int _x, int _y, int _z, int _darknessV)
 		{
 			return 15;
 		}
 
-		// Token: 0x060044D3 RID: 17619 RVA: 0x00041024 File Offset: 0x0003F224
+		// Token: 0x060044F2 RID: 17650 RVA: 0x00040FBC File Offset: 0x0003F1BC
 		public float GetLightBrightness(int _x, int _y, int _z, int _darknessV)
 		{
 			return 1f;
 		}
 
-		// Token: 0x060044D4 RID: 17620 RVA: 0x001B39C0 File Offset: 0x001B1BC0
+		// Token: 0x060044F3 RID: 17651 RVA: 0x001B433C File Offset: 0x001B253C
 		public Vector3i GetWorldPos()
 		{
 			return new Vector3i(this.X, this.Y, this.Z);
 		}
 
-		// Token: 0x060044D5 RID: 17621 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x060044F4 RID: 17652 RVA: 0x000027FC File Offset: 0x000009FC
 		public void SetVertexOffset(int _x, int _y, int _z, Vector3 _vertexOffset)
 		{
 		}
 
-		// Token: 0x060044D6 RID: 17622 RVA: 0x001B39D9 File Offset: 0x001B1BD9
+		// Token: 0x060044F5 RID: 17653 RVA: 0x001B4355 File Offset: 0x001B2555
 		public bool GetVertexOffset(int _x, int _y, int _z, out Vector3 _vertexOffset)
 		{
 			_vertexOffset = Vector3.zero;
 			return false;
 		}
 
-		// Token: 0x060044D7 RID: 17623 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x060044F6 RID: 17654 RVA: 0x000027FC File Offset: 0x000009FC
 		public void SetVertexYOffset(int _x, int _y, int _z, float _addYPos)
 		{
 		}
 
-		// Token: 0x060044D8 RID: 17624 RVA: 0x001B39E8 File Offset: 0x001B1BE8
+		// Token: 0x060044F7 RID: 17655 RVA: 0x001B4364 File Offset: 0x001B2564
 		public byte GetHeight(int _blockOffset)
 		{
 			return (byte)this.prefab.size.y;
 		}
 
-		// Token: 0x060044D9 RID: 17625 RVA: 0x001B39E8 File Offset: 0x001B1BE8
+		// Token: 0x060044F8 RID: 17656 RVA: 0x001B4364 File Offset: 0x001B2564
 		public byte GetHeight(int _x, int _z)
 		{
 			return (byte)this.prefab.size.y;
 		}
 
-		// Token: 0x060044DA RID: 17626 RVA: 0x001B39FB File Offset: 0x001B1BFB
+		// Token: 0x060044F9 RID: 17657 RVA: 0x001B4377 File Offset: 0x001B2577
 		public sbyte GetDensity(int _xzOffs, int _y)
 		{
 			return this.GetDensity(ChunkBlockLayerLegacy.OffsetX(_xzOffs), _y, ChunkBlockLayerLegacy.OffsetX(_xzOffs));
 		}
 
-		// Token: 0x060044DB RID: 17627 RVA: 0x001B3A10 File Offset: 0x001B1C10
+		// Token: 0x060044FA RID: 17658 RVA: 0x001B438C File Offset: 0x001B258C
 		public sbyte GetDensity(int _x, int _y, int _z)
 		{
 			if (!this.checkCoordinates(ref _x, ref _y, ref _z))
@@ -6051,48 +6049,48 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 			return this.prefab.GetDensity(_x, _y, _z);
 		}
 
-		// Token: 0x060044DC RID: 17628 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x060044FB RID: 17659 RVA: 0x00010C96 File Offset: 0x0000EE96
 		public sbyte SetDensity(int _xzOffs, int _y, sbyte _density)
 		{
 			return 0;
 		}
 
-		// Token: 0x060044DD RID: 17629 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x060044FC RID: 17660 RVA: 0x00010C96 File Offset: 0x0000EE96
 		public bool HasSameDensityValue(int _y)
 		{
 			return false;
 		}
 
-		// Token: 0x060044DE RID: 17630 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x060044FD RID: 17661 RVA: 0x00010C96 File Offset: 0x0000EE96
 		public sbyte GetSameDensityValue(int _y)
 		{
 			return 0;
 		}
 
-		// Token: 0x060044DF RID: 17631 RVA: 0x000200DA File Offset: 0x0001E2DA
+		// Token: 0x060044FE RID: 17662 RVA: 0x0001FF22 File Offset: 0x0001E122
 		public BlockEntityData GetBlockEntity(Vector3i _blockPos)
 		{
 			return null;
 		}
 
-		// Token: 0x060044E0 RID: 17632 RVA: 0x000200DA File Offset: 0x0001E2DA
+		// Token: 0x060044FF RID: 17663 RVA: 0x0001FF22 File Offset: 0x0001E122
 		public BlockEntityData GetBlockEntity(Transform _transform)
 		{
 			return null;
 		}
 
-		// Token: 0x060044E1 RID: 17633 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x06004500 RID: 17664 RVA: 0x000027FC File Offset: 0x000009FC
 		public void SetTopSoilBroken(int _x, int _z)
 		{
 		}
 
-		// Token: 0x060044E2 RID: 17634 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x06004501 RID: 17665 RVA: 0x00010C96 File Offset: 0x0000EE96
 		public bool IsTopSoil(int _x, int _z)
 		{
 			return false;
 		}
 
-		// Token: 0x060044E3 RID: 17635 RVA: 0x001B3A34 File Offset: 0x001B1C34
+		// Token: 0x06004502 RID: 17666 RVA: 0x001B43B0 File Offset: 0x001B25B0
 		public byte GetTerrainHeight(int _x, int _z)
 		{
 			for (int i = this.prefab.size.y - 1; i >= 0; i--)
@@ -6105,7 +6103,7 @@ public class Prefab : INeighborBlockCache, IChunkAccess
 			return 0;
 		}
 
-		// Token: 0x040037A5 RID: 14245
+		// Token: 0x040037B7 RID: 14263
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Prefab prefab;
 	}

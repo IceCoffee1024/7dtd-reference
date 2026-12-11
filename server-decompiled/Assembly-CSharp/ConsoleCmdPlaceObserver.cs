@@ -3,32 +3,32 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000265 RID: 613
+// Token: 0x02000264 RID: 612
 [Preserve]
 public class ConsoleCmdPlaceObserver : ConsoleCmdAbstract
 {
-	// Token: 0x0600120E RID: 4622 RVA: 0x0007105F File Offset: 0x0006F25F
+	// Token: 0x06001219 RID: 4633 RVA: 0x00071127 File Offset: 0x0006F327
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Place a chunk observer on a given position.";
 	}
 
-	// Token: 0x0600120F RID: 4623 RVA: 0x00071066 File Offset: 0x0006F266
+	// Token: 0x0600121A RID: 4634 RVA: 0x0007112E File Offset: 0x0006F32E
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Usage:\n  1. chunkobserver add <x> <z> [size]\n  2. chunkobserver remove <x> <z>\n  3. chunkobserver list\n1. Place an observer on the chunk that contains the coordinate x/z.\n   Optionally specifying the box radius in chunks, defaulting to 1.\n2. Remove the observer from the chunk with the coordinate, if any.\n3. List all currently placed observers";
 	}
 
-	// Token: 0x06001210 RID: 4624 RVA: 0x0007106D File Offset: 0x0006F26D
+	// Token: 0x0600121B RID: 4635 RVA: 0x00071135 File Offset: 0x0006F335
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "chunkobserver", "co" };
 	}
 
-	// Token: 0x06001211 RID: 4625 RVA: 0x00071088 File Offset: 0x0006F288
+	// Token: 0x0600121C RID: 4636 RVA: 0x00071150 File Offset: 0x0006F350
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count == 1 && _params[0].EqualsCaseInsensitive("list"))
@@ -101,7 +101,7 @@ public class ConsoleCmdPlaceObserver : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001212 RID: 4626 RVA: 0x00071290 File Offset: 0x0006F490
+	// Token: 0x0600121D RID: 4637 RVA: 0x00071358 File Offset: 0x0006F558
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool addObserver(Vector2i _pos, int _radius)
 	{
@@ -115,7 +115,7 @@ public class ConsoleCmdPlaceObserver : ConsoleCmdAbstract
 		return true;
 	}
 
-	// Token: 0x06001213 RID: 4627 RVA: 0x000712EC File Offset: 0x0006F4EC
+	// Token: 0x0600121E RID: 4638 RVA: 0x000713B4 File Offset: 0x0006F5B4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool removeObserver(Vector2i _pos)
 	{
@@ -129,7 +129,7 @@ public class ConsoleCmdPlaceObserver : ConsoleCmdAbstract
 		return true;
 	}
 
-	// Token: 0x06001214 RID: 4628 RVA: 0x0007133C File Offset: 0x0006F53C
+	// Token: 0x0600121F RID: 4639 RVA: 0x00071404 File Offset: 0x0006F604
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void listObservers()
 	{
@@ -141,11 +141,11 @@ public class ConsoleCmdPlaceObserver : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output(num.ToString() + " observers");
 	}
 
-	// Token: 0x04000D04 RID: 3332
+	// Token: 0x04000D09 RID: 3337
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MapVisitor mapVisitor;
 
-	// Token: 0x04000D05 RID: 3333
+	// Token: 0x04000D0A RID: 3338
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly DictionaryList<Vector2i, ChunkManager.ChunkObserver> observers = new DictionaryList<Vector2i, ChunkManager.ChunkObserver>();
 }

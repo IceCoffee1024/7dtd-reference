@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020007CE RID: 1998
+// Token: 0x020007CF RID: 1999
 [Preserve]
 public class NetPackageDebug : NetPackage
 {
-	// Token: 0x06003B39 RID: 15161 RVA: 0x0017EF42 File Offset: 0x0017D142
+	// Token: 0x06003B58 RID: 15192 RVA: 0x0017F7EE File Offset: 0x0017D9EE
 	public NetPackageDebug Setup(NetPackageDebug.Type _type, int _entityId = -1, byte[] _data = null)
 	{
 		this.type = _type;
@@ -14,7 +14,7 @@ public class NetPackageDebug : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003B3A RID: 15162 RVA: 0x0017EF5C File Offset: 0x0017D15C
+	// Token: 0x06003B59 RID: 15193 RVA: 0x0017F808 File Offset: 0x0017DA08
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.type = (NetPackageDebug.Type)_reader.ReadInt16();
@@ -26,7 +26,7 @@ public class NetPackageDebug : NetPackage
 		}
 	}
 
-	// Token: 0x06003B3B RID: 15163 RVA: 0x0017EF9C File Offset: 0x0017D19C
+	// Token: 0x06003B5A RID: 15194 RVA: 0x0017F848 File Offset: 0x0017DA48
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -41,7 +41,7 @@ public class NetPackageDebug : NetPackage
 		_writer.Write(this.data);
 	}
 
-	// Token: 0x06003B3C RID: 15164 RVA: 0x0017EFFC File Offset: 0x0017D1FC
+	// Token: 0x06003B5B RID: 15195 RVA: 0x0017F8A8 File Offset: 0x0017DAA8
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		switch (this.type)
@@ -66,8 +66,8 @@ public class NetPackageDebug : NetPackage
 		}
 	}
 
-	// Token: 0x17000648 RID: 1608
-	// (get) Token: 0x06003B3D RID: 15165 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x17000647 RID: 1607
+	// (get) Token: 0x06003B5C RID: 15196 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -76,30 +76,30 @@ public class NetPackageDebug : NetPackage
 		}
 	}
 
-	// Token: 0x04003048 RID: 12360
+	// Token: 0x0400305A RID: 12378
 	[PublicizedFrom(EAccessModifier.Private)]
 	public NetPackageDebug.Type type;
 
-	// Token: 0x04003049 RID: 12361
+	// Token: 0x0400305B RID: 12379
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int entityId;
 
-	// Token: 0x0400304A RID: 12362
+	// Token: 0x0400305C RID: 12380
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte[] data;
 
-	// Token: 0x020007CF RID: 1999
+	// Token: 0x020007D0 RID: 2000
 	public enum Type
 	{
-		// Token: 0x0400304C RID: 12364
+		// Token: 0x0400305E RID: 12382
 		AILatency,
-		// Token: 0x0400304D RID: 12365
+		// Token: 0x0400305F RID: 12383
 		AILatencyClientOff,
-		// Token: 0x0400304E RID: 12366
+		// Token: 0x04003060 RID: 12384
 		AINameInfo,
-		// Token: 0x0400304F RID: 12367
+		// Token: 0x04003061 RID: 12385
 		AINameInfoClientOff,
-		// Token: 0x04003050 RID: 12368
+		// Token: 0x04003062 RID: 12386
 		AINameInfoServerToggle
 	}
 }

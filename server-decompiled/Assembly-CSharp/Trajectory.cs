@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x0200150A RID: 5386
+// Token: 0x0200150F RID: 5391
 public static class Trajectory
 {
-	// Token: 0x0600A8B3 RID: 43187 RVA: 0x003EC6EC File Offset: 0x003EA8EC
+	// Token: 0x0600A8EC RID: 43244 RVA: 0x003EEE60 File Offset: 0x003ED060
 	public unsafe static int Calculate(Vector3 source, Vector3 target, float projectileSpeed, float gravity, Span<Trajectory.AimTrajectory> trajectories)
 	{
 		Span<float> span = new Span<float>(stackalloc byte[(UIntPtr)8], 2);
@@ -42,7 +42,7 @@ public static class Trajectory
 		return num8;
 	}
 
-	// Token: 0x0600A8B4 RID: 43188 RVA: 0x003EC904 File Offset: 0x003EAB04
+	// Token: 0x0600A8ED RID: 43245 RVA: 0x003EF078 File Offset: 0x003ED278
 	public static bool SuggestVelocity_CustomArc(out Vector3 launchVelocity, Vector3 source, Vector3 target, float projectileGravity, float arcParam = 0.5f)
 	{
 		Vector3 vector = target - source;
@@ -69,19 +69,19 @@ public static class Trajectory
 		return false;
 	}
 
-	// Token: 0x0200150B RID: 5387
+	// Token: 0x02001510 RID: 5392
 	public struct AimTrajectory
 	{
-		// Token: 0x04007D01 RID: 32001
+		// Token: 0x04007D25 RID: 32037
 		public Vector3 Direction;
 
-		// Token: 0x04007D02 RID: 32002
+		// Token: 0x04007D26 RID: 32038
 		public Vector3 LaunchVelocity;
 
-		// Token: 0x04007D03 RID: 32003
+		// Token: 0x04007D27 RID: 32039
 		public float Angle;
 
-		// Token: 0x04007D04 RID: 32004
+		// Token: 0x04007D28 RID: 32040
 		public float Time;
 	}
 }

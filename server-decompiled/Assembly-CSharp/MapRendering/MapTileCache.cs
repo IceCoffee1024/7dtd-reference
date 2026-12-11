@@ -5,10 +5,10 @@ using Webserver.FileCache;
 
 namespace MapRendering
 {
-	// Token: 0x02001B10 RID: 6928
+	// Token: 0x02001B22 RID: 6946
 	public class MapTileCache : AbstractCache
 	{
-		// Token: 0x0600D09E RID: 53406 RVA: 0x004B6FF8 File Offset: 0x004B51F8
+		// Token: 0x0600D10E RID: 53518 RVA: 0x004BA330 File Offset: 0x004B8530
 		public MapTileCache(int _tileSize)
 		{
 			Texture2D texture2D = new Texture2D(_tileSize, _tileSize);
@@ -24,7 +24,7 @@ namespace MapRendering
 			global::UnityEngine.Object.Destroy(texture2D);
 		}
 
-		// Token: 0x0600D09F RID: 53407 RVA: 0x004B7064 File Offset: 0x004B5264
+		// Token: 0x0600D10F RID: 53519 RVA: 0x004BA39C File Offset: 0x004B859C
 		public void SetZoomCount(int _count)
 		{
 			this.cache = new MapTileCache.CurrentZoomFile[_count];
@@ -34,7 +34,7 @@ namespace MapRendering
 			}
 		}
 
-		// Token: 0x0600D0A0 RID: 53408 RVA: 0x004B70A0 File Offset: 0x004B52A0
+		// Token: 0x0600D110 RID: 53520 RVA: 0x004BA3D8 File Offset: 0x004B85D8
 		public byte[] LoadTile(int _zoomlevel, string _filename)
 		{
 			try
@@ -64,7 +64,7 @@ namespace MapRendering
 			return null;
 		}
 
-		// Token: 0x0600D0A1 RID: 53409 RVA: 0x004B7154 File Offset: 0x004B5354
+		// Token: 0x0600D111 RID: 53521 RVA: 0x004BA48C File Offset: 0x004B868C
 		public void SaveTile(int _zoomlevel, byte[] _contentPng)
 		{
 			try
@@ -90,7 +90,7 @@ namespace MapRendering
 			}
 		}
 
-		// Token: 0x0600D0A2 RID: 53410 RVA: 0x004B7208 File Offset: 0x004B5408
+		// Token: 0x0600D112 RID: 53522 RVA: 0x004BA540 File Offset: 0x004B8740
 		public void ResetTile(int _zoomlevel)
 		{
 			try
@@ -108,7 +108,7 @@ namespace MapRendering
 			}
 		}
 
-		// Token: 0x0600D0A3 RID: 53411 RVA: 0x004B7280 File Offset: 0x004B5480
+		// Token: 0x0600D113 RID: 53523 RVA: 0x004BA5B8 File Offset: 0x004B87B8
 		public override byte[] GetFileContent(string _filename)
 		{
 			try
@@ -133,13 +133,13 @@ namespace MapRendering
 			return null;
 		}
 
-		// Token: 0x0600D0A4 RID: 53412 RVA: 0x004B7334 File Offset: 0x004B5534
+		// Token: 0x0600D114 RID: 53524 RVA: 0x004BA66C File Offset: 0x004B886C
 		public override ValueTuple<int, int> Invalidate()
 		{
 			return new ValueTuple<int, int>(0, 0);
 		}
 
-		// Token: 0x0600D0A5 RID: 53413 RVA: 0x004B7340 File Offset: 0x004B5540
+		// Token: 0x0600D115 RID: 53525 RVA: 0x004BA678 File Offset: 0x004B8878
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static byte[] ReadAllBytes(string _path)
 		{
@@ -164,22 +164,22 @@ namespace MapRendering
 			return array2;
 		}
 
-		// Token: 0x04009DDE RID: 40414
+		// Token: 0x04009E49 RID: 40521
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly byte[] transparentTile;
 
-		// Token: 0x04009DDF RID: 40415
+		// Token: 0x04009E4A RID: 40522
 		[PublicizedFrom(EAccessModifier.Private)]
 		public MapTileCache.CurrentZoomFile[] cache;
 
-		// Token: 0x02001B11 RID: 6929
+		// Token: 0x02001B23 RID: 6947
 		[PublicizedFrom(EAccessModifier.Private)]
 		public class CurrentZoomFile
 		{
-			// Token: 0x04009DE0 RID: 40416
+			// Token: 0x04009E4B RID: 40523
 			public string filename;
 
-			// Token: 0x04009DE1 RID: 40417
+			// Token: 0x04009E4C RID: 40524
 			public byte[] pngData;
 		}
 	}

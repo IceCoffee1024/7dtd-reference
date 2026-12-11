@@ -3,23 +3,23 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000460 RID: 1120
+// Token: 0x0200045F RID: 1119
 [Preserve]
 public class EAITerritorial : EAIBase
 {
-	// Token: 0x060021F1 RID: 8689 RVA: 0x000C99F5 File Offset: 0x000C7BF5
+	// Token: 0x060021FB RID: 8699 RVA: 0x000C9AE9 File Offset: 0x000C7CE9
 	public EAITerritorial()
 	{
 		this.MutexBits = 1;
 	}
 
-	// Token: 0x060021F2 RID: 8690 RVA: 0x000C96EC File Offset: 0x000C78EC
+	// Token: 0x060021FC RID: 8700 RVA: 0x000C97E0 File Offset: 0x000C79E0
 	public override void SetData(Dictionary<string, string> data)
 	{
 		base.SetData(data);
 	}
 
-	// Token: 0x060021F3 RID: 8691 RVA: 0x000CDBEC File Offset: 0x000CBDEC
+	// Token: 0x060021FD RID: 8701 RVA: 0x000CDCC8 File Offset: 0x000CBEC8
 	public override bool CanExecute()
 	{
 		if (this.theEntity.isWithinHomeDistanceCurrentPosition())
@@ -36,19 +36,19 @@ public class EAITerritorial : EAIBase
 		return true;
 	}
 
-	// Token: 0x060021F4 RID: 8692 RVA: 0x000CDC47 File Offset: 0x000CBE47
+	// Token: 0x060021FE RID: 8702 RVA: 0x000CDD23 File Offset: 0x000CBF23
 	public override bool Continue()
 	{
 		return !this.theEntity.getNavigator().noPathAndNotPlanningOne();
 	}
 
-	// Token: 0x060021F5 RID: 8693 RVA: 0x000CDC5C File Offset: 0x000CBE5C
+	// Token: 0x060021FF RID: 8703 RVA: 0x000CDD38 File Offset: 0x000CBF38
 	public override void Start()
 	{
 		this.theEntity.FindPath(this.movePos, this.theEntity.GetMoveSpeed(), false, this);
 	}
 
-	// Token: 0x04001783 RID: 6019
+	// Token: 0x04001786 RID: 6022
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 movePos;
 }

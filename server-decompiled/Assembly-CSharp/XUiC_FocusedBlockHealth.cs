@@ -1,13 +1,13 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F53 RID: 3923
+// Token: 0x02000F55 RID: 3925
 [Preserve]
 public class XUiC_FocusedBlockHealth : XUiController
 {
-	// Token: 0x17000E72 RID: 3698
-	// (get) Token: 0x06007A85 RID: 31365 RVA: 0x002E641A File Offset: 0x002E461A
-	// (set) Token: 0x06007A86 RID: 31366 RVA: 0x002E6422 File Offset: 0x002E4622
+	// Token: 0x17000E74 RID: 3700
+	// (get) Token: 0x06007AAA RID: 31402 RVA: 0x002E7B0E File Offset: 0x002E5D0E
+	// (set) Token: 0x06007AAB RID: 31403 RVA: 0x002E7B16 File Offset: 0x002E5D16
 	public string Text
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -26,9 +26,9 @@ public class XUiC_FocusedBlockHealth : XUiController
 		}
 	}
 
-	// Token: 0x17000E73 RID: 3699
-	// (get) Token: 0x06007A87 RID: 31367 RVA: 0x002E6449 File Offset: 0x002E4649
-	// (set) Token: 0x06007A88 RID: 31368 RVA: 0x002E6451 File Offset: 0x002E4651
+	// Token: 0x17000E75 RID: 3701
+	// (get) Token: 0x06007AAC RID: 31404 RVA: 0x002E7B3D File Offset: 0x002E5D3D
+	// (set) Token: 0x06007AAD RID: 31405 RVA: 0x002E7B45 File Offset: 0x002E5D45
 	public float Fill
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -47,14 +47,14 @@ public class XUiC_FocusedBlockHealth : XUiController
 		}
 	}
 
-	// Token: 0x06007A89 RID: 31369 RVA: 0x002E646A File Offset: 0x002E466A
+	// Token: 0x06007AAE RID: 31406 RVA: 0x002E7B5E File Offset: 0x002E5D5E
 	public override void Init()
 	{
 		base.Init();
 		XUiC_FocusedBlockHealth.ID = base.WindowGroup.Id;
 	}
 
-	// Token: 0x06007A8A RID: 31370 RVA: 0x0008ABF1 File Offset: 0x00088DF1
+	// Token: 0x06007AAF RID: 31407 RVA: 0x0008AD05 File Offset: 0x00088F05
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -65,7 +65,7 @@ public class XUiC_FocusedBlockHealth : XUiController
 		}
 	}
 
-	// Token: 0x06007A8B RID: 31371 RVA: 0x002E6482 File Offset: 0x002E4682
+	// Token: 0x06007AB0 RID: 31408 RVA: 0x002E7B76 File Offset: 0x002E5D76
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -82,7 +82,7 @@ public class XUiC_FocusedBlockHealth : XUiController
 		return true;
 	}
 
-	// Token: 0x06007A8C RID: 31372 RVA: 0x002E64C4 File Offset: 0x002E46C4
+	// Token: 0x06007AB1 RID: 31409 RVA: 0x002E7BB8 File Offset: 0x002E5DB8
 	public static void SetData(LocalPlayerUI _playerUi, string _text, float _fill)
 	{
 		if (_playerUi != null && _playerUi.xui != null)
@@ -104,20 +104,20 @@ public class XUiC_FocusedBlockHealth : XUiController
 		}
 	}
 
-	// Token: 0x06007A8D RID: 31373 RVA: 0x002E653C File Offset: 0x002E473C
+	// Token: 0x06007AB2 RID: 31410 RVA: 0x002E7C30 File Offset: 0x002E5E30
 	public static bool IsWindowOpen(LocalPlayerUI _playerUi)
 	{
 		return _playerUi.windowManager.IsWindowOpen(XUiC_FocusedBlockHealth.ID);
 	}
 
-	// Token: 0x04005ADF RID: 23263
+	// Token: 0x04005AF4 RID: 23284
 	public static string ID = "";
 
-	// Token: 0x04005AE0 RID: 23264
+	// Token: 0x04005AF5 RID: 23285
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string text = "";
 
-	// Token: 0x04005AE1 RID: 23265
+	// Token: 0x04005AF6 RID: 23286
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float fill;
 }

@@ -1,14 +1,14 @@
 ﻿using System;
 
-// Token: 0x020002CC RID: 716
+// Token: 0x020002CB RID: 715
 public struct CommandSenderInfo
 {
-	// Token: 0x04000DA7 RID: 3495
+	// Token: 0x04000DAA RID: 3498
 	public bool IsLocalGame;
 
-	// Token: 0x04000DA8 RID: 3496
+	// Token: 0x04000DAB RID: 3499
 	public ClientInfo RemoteClientInfo;
 
-	// Token: 0x04000DA9 RID: 3497
+	// Token: 0x04000DAC RID: 3500
 	public IConsoleConnection NetworkConnection;
 }

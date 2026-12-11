@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using PrefabVolumes;
 using UnityEngine;
 
-// Token: 0x02000BEF RID: 3055
+// Token: 0x02000BF0 RID: 3056
 public class TraderArea : IDesignatedArea
 {
 	// Token: 0x170009B1 RID: 2481
-	// (get) Token: 0x06005B65 RID: 23397 RVA: 0x00234F0D File Offset: 0x0023310D
-	// (set) Token: 0x06005B66 RID: 23398 RVA: 0x00234F15 File Offset: 0x00233115
+	// (get) Token: 0x06005B85 RID: 23429 RVA: 0x00236201 File Offset: 0x00234401
+	// (set) Token: 0x06005B86 RID: 23430 RVA: 0x00236209 File Offset: 0x00234409
 	public BoundsInt AreaBounds
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
@@ -16,7 +16,7 @@ public class TraderArea : IDesignatedArea
 	}
 
 	// Token: 0x170009B2 RID: 2482
-	// (get) Token: 0x06005B67 RID: 23399 RVA: 0x00234F1E File Offset: 0x0023311E
+	// (get) Token: 0x06005B87 RID: 23431 RVA: 0x00236212 File Offset: 0x00234412
 	public bool IsInitialized
 	{
 		get
@@ -25,7 +25,7 @@ public class TraderArea : IDesignatedArea
 		}
 	}
 
-	// Token: 0x06005B68 RID: 23400 RVA: 0x00234F2C File Offset: 0x0023312C
+	// Token: 0x06005B88 RID: 23432 RVA: 0x00236220 File Offset: 0x00234420
 	public TraderArea(Vector3i _pos, Vector3i _size, Vector3i _protectPadding, PrefabTeleportVolumeList _teleportVolumes)
 	{
 		this.Position = _pos;
@@ -38,7 +38,7 @@ public class TraderArea : IDesignatedArea
 		this.TeleportVolumes.CopyFrom(_teleportVolumes);
 	}
 
-	// Token: 0x06005B69 RID: 23401 RVA: 0x00234FE0 File Offset: 0x002331E0
+	// Token: 0x06005B89 RID: 23433 RVA: 0x002362D4 File Offset: 0x002344D4
 	public Vector3i GetProtectPadding()
 	{
 		Vector3i vector3i = this.ProtectSize - this.PrefabSize;
@@ -47,13 +47,13 @@ public class TraderArea : IDesignatedArea
 		return vector3i;
 	}
 
-	// Token: 0x06005B6A RID: 23402 RVA: 0x00235018 File Offset: 0x00233218
+	// Token: 0x06005B8A RID: 23434 RVA: 0x0023630C File Offset: 0x0023450C
 	public bool IsWithinProtectArea(Vector3 _pos)
 	{
 		return (float)this.AreaBounds.xMin <= _pos.x && _pos.x <= (float)this.AreaBounds.xMax && (float)this.AreaBounds.yMin <= _pos.y && _pos.y <= (float)this.AreaBounds.yMax && (float)this.AreaBounds.zMin <= _pos.z && _pos.z <= (float)this.AreaBounds.zMax;
 	}
 
-	// Token: 0x06005B6B RID: 23403 RVA: 0x002350B4 File Offset: 0x002332B4
+	// Token: 0x06005B8B RID: 23435 RVA: 0x002363A8 File Offset: 0x002345A8
 	public bool IsWithinTeleportArea(Vector3 _pos, out PrefabTeleportVolume tpVolume)
 	{
 		if (World.SandboxUseTraderArea != TraderAreaStates.Default)
@@ -75,7 +75,7 @@ public class TraderArea : IDesignatedArea
 		return false;
 	}
 
-	// Token: 0x06005B6C RID: 23404 RVA: 0x00235198 File Offset: 0x00233398
+	// Token: 0x06005B8C RID: 23436 RVA: 0x0023648C File Offset: 0x0023468C
 	public bool SetClosed(World _world, bool _bClosed, EntityTrader _trader, bool playSound = false)
 	{
 		this.owningTrader = _trader;
@@ -161,7 +161,7 @@ public class TraderArea : IDesignatedArea
 		return true;
 	}
 
-	// Token: 0x06005B6D RID: 23405 RVA: 0x002353E8 File Offset: 0x002335E8
+	// Token: 0x06005B8D RID: 23437 RVA: 0x002366DC File Offset: 0x002348DC
 	public void HandleWarning(World _world, EntityTrader _trader)
 	{
 		int num = World.toChunkXZ(this.Position.x - 1);
@@ -197,13 +197,13 @@ public class TraderArea : IDesignatedArea
 		}
 	}
 
-	// Token: 0x06005B6E RID: 23406 RVA: 0x00235509 File Offset: 0x00233709
+	// Token: 0x06005B8E RID: 23438 RVA: 0x002367FD File Offset: 0x002349FD
 	public int GetReadWriteSize()
 	{
 		return 21 + (1 + this.TeleportVolumes.Count * 6);
 	}
 
-	// Token: 0x06005B6F RID: 23407 RVA: 0x00235520 File Offset: 0x00233720
+	// Token: 0x06005B8F RID: 23439 RVA: 0x00236814 File Offset: 0x00234A14
 	public static TraderArea Read(PooledBinaryReader _reader)
 	{
 		Vector3i vector3i;
@@ -237,7 +237,7 @@ public class TraderArea : IDesignatedArea
 		return new TraderArea(vector3i, vector3i2, vector3i3, prefabTeleportVolumeList);
 	}
 
-	// Token: 0x06005B70 RID: 23408 RVA: 0x00235634 File Offset: 0x00233834
+	// Token: 0x06005B90 RID: 23440 RVA: 0x00236928 File Offset: 0x00234B28
 	public void Write(PooledBinaryWriter _writer)
 	{
 		_writer.Write(this.Position.x);
@@ -263,7 +263,7 @@ public class TraderArea : IDesignatedArea
 		}
 	}
 
-	// Token: 0x06005B71 RID: 23409 RVA: 0x0023577C File Offset: 0x0023397C
+	// Token: 0x06005B91 RID: 23441 RVA: 0x00236A70 File Offset: 0x00234C70
 	public EntityTrader GetTrader()
 	{
 		if (this.owningTrader != null)
@@ -285,29 +285,29 @@ public class TraderArea : IDesignatedArea
 		return null;
 	}
 
-	// Token: 0x0400472B RID: 18219
+	// Token: 0x0400473C RID: 18236
 	public Vector3i Position;
 
-	// Token: 0x0400472C RID: 18220
+	// Token: 0x0400473D RID: 18237
 	public Vector3i PrefabSize;
 
-	// Token: 0x0400472D RID: 18221
+	// Token: 0x0400473E RID: 18238
 	public Vector3i ProtectPosition;
 
-	// Token: 0x0400472E RID: 18222
+	// Token: 0x0400473F RID: 18239
 	public Vector3i ProtectSize;
 
-	// Token: 0x04004730 RID: 18224
+	// Token: 0x04004741 RID: 18241
 	public bool IsClosed = true;
 
-	// Token: 0x04004731 RID: 18225
+	// Token: 0x04004742 RID: 18242
 	public readonly PrefabTeleportVolumeList TeleportVolumes = new PrefabTeleportVolumeList(null);
 
-	// Token: 0x04004732 RID: 18226
+	// Token: 0x04004743 RID: 18243
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cPadXZ = 2;
 
-	// Token: 0x04004733 RID: 18227
+	// Token: 0x04004744 RID: 18244
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityTrader owningTrader;
 }

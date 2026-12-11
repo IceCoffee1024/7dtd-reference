@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x0200117B RID: 4475
+// Token: 0x0200117E RID: 4478
 public class XUiV_Empty : XUiView
 {
-	// Token: 0x170010D6 RID: 4310
-	// (get) Token: 0x06008DCF RID: 36303 RVA: 0x000200DA File Offset: 0x0001E2DA
+	// Token: 0x170010D9 RID: 4313
+	// (get) Token: 0x06008DF8 RID: 36344 RVA: 0x0001FF22 File Offset: 0x0001E122
 	public override UIRect UiRect
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -15,14 +15,14 @@ public class XUiV_Empty : XUiView
 		}
 	}
 
-	// Token: 0x06008DD0 RID: 36304 RVA: 0x0035C1E9 File Offset: 0x0035A3E9
+	// Token: 0x06008DF9 RID: 36345 RVA: 0x0035DCC1 File Offset: 0x0035BEC1
 	public XUiV_Empty(XUi _xui, string _id)
 		: base(_xui, _id)
 	{
 	}
 
-	// Token: 0x170010D7 RID: 4311
-	// (get) Token: 0x06008DD1 RID: 36305 RVA: 0x0035CA3D File Offset: 0x0035AC3D
+	// Token: 0x170010DA RID: 4314
+	// (get) Token: 0x06008DFA RID: 36346 RVA: 0x0035E515 File Offset: 0x0035C715
 	public override Vector3[] WorldCorners
 	{
 		get
@@ -31,6 +31,6 @@ public class XUiV_Empty : XUiView
 		}
 	}
 
-	// Token: 0x04006879 RID: 26745
+	// Token: 0x0400688F RID: 26767
 	public static readonly Vector3[] WorldCornersEmpty = new Vector3[4];
 }

@@ -3,17 +3,17 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceRequirements
 {
-	// Token: 0x0200198F RID: 6543
+	// Token: 0x020019A1 RID: 6561
 	[Preserve]
 	public class RequirementHasSpawnedEntities : BaseRequirement
 	{
-		// Token: 0x0600C978 RID: 51576 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600C9E8 RID: 51688 RVA: 0x000027FC File Offset: 0x000009FC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void OnInit()
 		{
 		}
 
-		// Token: 0x0600C979 RID: 51577 RVA: 0x00499050 File Offset: 0x00497250
+		// Token: 0x0600C9E9 RID: 51689 RVA: 0x0049C32C File Offset: 0x0049A52C
 		public override bool CanPerform(Entity target)
 		{
 			FastTags<TagGroup.Global> fastTags = FastTags<TagGroup.Global>.Parse(this.tag);
@@ -28,7 +28,7 @@ namespace GameEvent.SequenceRequirements
 			return false;
 		}
 
-		// Token: 0x0600C97A RID: 51578 RVA: 0x004990C0 File Offset: 0x004972C0
+		// Token: 0x0600C9EA RID: 51690 RVA: 0x0049C39C File Offset: 0x0049A59C
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -42,7 +42,7 @@ namespace GameEvent.SequenceRequirements
 			}
 		}
 
-		// Token: 0x0600C97B RID: 51579 RVA: 0x0049912C File Offset: 0x0049732C
+		// Token: 0x0600C9EB RID: 51691 RVA: 0x0049C408 File Offset: 0x0049A608
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseRequirement CloneChildSettings()
 		{
@@ -53,19 +53,19 @@ namespace GameEvent.SequenceRequirements
 			};
 		}
 
-		// Token: 0x04009799 RID: 38809
+		// Token: 0x04009804 RID: 38916
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string tag;
 
-		// Token: 0x0400979A RID: 38810
+		// Token: 0x04009805 RID: 38917
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool targetOnly;
 
-		// Token: 0x0400979B RID: 38811
+		// Token: 0x04009806 RID: 38918
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropTag = "entity_tags";
 
-		// Token: 0x0400979C RID: 38812
+		// Token: 0x04009807 RID: 38919
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropTargetOnly = "target_only";
 	}

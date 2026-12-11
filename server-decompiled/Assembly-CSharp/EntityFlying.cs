@@ -2,17 +2,17 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020004BB RID: 1211
+// Token: 0x020004BA RID: 1210
 [Preserve]
 public class EntityFlying : EntityEnemy
 {
-	// Token: 0x0600261D RID: 9757 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x06002627 RID: 9767 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsAirBorne()
 	{
 		return true;
 	}
 
-	// Token: 0x0600261E RID: 9758 RVA: 0x000E94AC File Offset: 0x000E76AC
+	// Token: 0x06002628 RID: 9768 RVA: 0x000E955C File Offset: 0x000E775C
 	public override void MoveEntityHeaded(Vector3 _direction, bool _isDirAbsolute)
 	{
 		if (this.AttachedToEntity != null)

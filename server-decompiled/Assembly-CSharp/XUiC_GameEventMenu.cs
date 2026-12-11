@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F54 RID: 3924
+// Token: 0x02000F56 RID: 3926
 [Preserve]
 public class XUiC_GameEventMenu : XUiController
 {
-	// Token: 0x06007A90 RID: 31376 RVA: 0x002E6570 File Offset: 0x002E4770
+	// Token: 0x06007AB5 RID: 31413 RVA: 0x002E7C64 File Offset: 0x002E5E64
 	public override void Init()
 	{
 		base.Init();
@@ -18,7 +18,7 @@ public class XUiC_GameEventMenu : XUiController
 		this.cbxTarget = (XUiC_ComboBoxList<string>)base.GetChildById("cbxTarget");
 	}
 
-	// Token: 0x06007A91 RID: 31377 RVA: 0x002E6603 File Offset: 0x002E4803
+	// Token: 0x06007AB6 RID: 31414 RVA: 0x002E7CF7 File Offset: 0x002E5EF7
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CategoryList_CategoryChanged(XUiC_CategoryEntry _categoryEntry)
 	{
@@ -27,7 +27,7 @@ public class XUiC_GameEventMenu : XUiController
 		base.RefreshBindings();
 	}
 
-	// Token: 0x06007A92 RID: 31378 RVA: 0x002E6628 File Offset: 0x002E4828
+	// Token: 0x06007AB7 RID: 31415 RVA: 0x002E7D1C File Offset: 0x002E5F1C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void EntitiesList_SelectionChanged(XUiC_List<XUiC_GameEventsList.GameEventEntry> _list, XUiC_GameEventsList.GameEventEntry _previousEntry, XUiC_GameEventsList.GameEventEntry _newEntry)
 	{
@@ -38,7 +38,7 @@ public class XUiC_GameEventMenu : XUiController
 		}
 	}
 
-	// Token: 0x06007A93 RID: 31379 RVA: 0x002E6654 File Offset: 0x002E4854
+	// Token: 0x06007AB8 RID: 31416 RVA: 0x002E7D48 File Offset: 0x002E5F48
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnSpawns_OnPress(string _name)
 	{
@@ -50,7 +50,7 @@ public class XUiC_GameEventMenu : XUiController
 		}
 	}
 
-	// Token: 0x06007A94 RID: 31380 RVA: 0x002E66BC File Offset: 0x002E48BC
+	// Token: 0x06007AB9 RID: 31417 RVA: 0x002E7DB0 File Offset: 0x002E5FB0
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -72,7 +72,7 @@ public class XUiC_GameEventMenu : XUiController
 		this.cbxTarget.SelectedIndex = num;
 	}
 
-	// Token: 0x06007A95 RID: 31381 RVA: 0x002E678C File Offset: 0x002E498C
+	// Token: 0x06007ABA RID: 31418 RVA: 0x002E7E80 File Offset: 0x002E6080
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -91,26 +91,26 @@ public class XUiC_GameEventMenu : XUiController
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x04005AE2 RID: 23266
+	// Token: 0x04005AF7 RID: 23287
 	public static string ID = "";
 
-	// Token: 0x04005AE3 RID: 23267
+	// Token: 0x04005AF8 RID: 23288
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_CategoryList categoryList;
 
-	// Token: 0x04005AE4 RID: 23268
+	// Token: 0x04005AF9 RID: 23289
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_GameEventsList gameEventsList;
 
-	// Token: 0x04005AE5 RID: 23269
+	// Token: 0x04005AFA RID: 23290
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string categoryDisplay = "";
 
-	// Token: 0x04005AE6 RID: 23270
+	// Token: 0x04005AFB RID: 23291
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxList<string> cbxTarget;
 
-	// Token: 0x04005AE7 RID: 23271
+	// Token: 0x04005AFC RID: 23292
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<string, EntityPlayer> PlayerList = new Dictionary<string, EntityPlayer>();
 }

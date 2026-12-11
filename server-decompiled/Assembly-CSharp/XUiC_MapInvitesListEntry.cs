@@ -2,13 +2,13 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FA8 RID: 4008
+// Token: 0x02000FAA RID: 4010
 [Preserve]
 public class XUiC_MapInvitesListEntry : XUiController
 {
-	// Token: 0x17000EE3 RID: 3811
-	// (get) Token: 0x06007E05 RID: 32261 RVA: 0x002FE6F3 File Offset: 0x002FC8F3
-	// (set) Token: 0x06007E06 RID: 32262 RVA: 0x002FE6FC File Offset: 0x002FC8FC
+	// Token: 0x17000EE6 RID: 3814
+	// (get) Token: 0x06007E2B RID: 32299 RVA: 0x002FFF57 File Offset: 0x002FE157
+	// (set) Token: 0x06007E2C RID: 32300 RVA: 0x002FFF60 File Offset: 0x002FE160
 	public Waypoint Waypoint
 	{
 		get
@@ -22,9 +22,9 @@ public class XUiC_MapInvitesListEntry : XUiController
 		}
 	}
 
-	// Token: 0x17000EE4 RID: 3812
-	// (get) Token: 0x06007E07 RID: 32263 RVA: 0x002FE732 File Offset: 0x002FC932
-	// (set) Token: 0x06007E08 RID: 32264 RVA: 0x002FE73C File Offset: 0x002FC93C
+	// Token: 0x17000EE7 RID: 3815
+	// (get) Token: 0x06007E2D RID: 32301 RVA: 0x002FFF96 File Offset: 0x002FE196
+	// (set) Token: 0x06007E2E RID: 32302 RVA: 0x002FFFA0 File Offset: 0x002FE1A0
 	public new bool Selected
 	{
 		get
@@ -49,14 +49,14 @@ public class XUiC_MapInvitesListEntry : XUiController
 		}
 	}
 
-	// Token: 0x06007E09 RID: 32265 RVA: 0x002FE844 File Offset: 0x002FCA44
+	// Token: 0x06007E2F RID: 32303 RVA: 0x003000A8 File Offset: 0x002FE2A8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int makeKey()
 	{
 		return int.MaxValue - this.Index;
 	}
 
-	// Token: 0x06007E0A RID: 32266 RVA: 0x002FE854 File Offset: 0x002FCA54
+	// Token: 0x06007E30 RID: 32304 RVA: 0x003000B8 File Offset: 0x002FE2B8
 	public override void Init()
 	{
 		base.Init();
@@ -70,14 +70,14 @@ public class XUiC_MapInvitesListEntry : XUiController
 		this.Background.IsNavigatable = (this.Background.IsSnappable = false);
 	}
 
-	// Token: 0x06007E0B RID: 32267 RVA: 0x002FE940 File Offset: 0x002FCB40
+	// Token: 0x06007E31 RID: 32305 RVA: 0x003001A4 File Offset: 0x002FE3A4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Controller_OnHover(XUiController _sender, bool _isOver)
 	{
 		this.updateSelected(this.Waypoint != null && _isOver);
 	}
 
-	// Token: 0x06007E0C RID: 32268 RVA: 0x002FE954 File Offset: 0x002FCB54
+	// Token: 0x06007E32 RID: 32306 RVA: 0x003001B8 File Offset: 0x002FE3B8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Controller_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -98,7 +98,7 @@ public class XUiC_MapInvitesListEntry : XUiController
 		this.Selected = true;
 	}
 
-	// Token: 0x06007E0D RID: 32269 RVA: 0x002FE9E4 File Offset: 0x002FCBE4
+	// Token: 0x06007E33 RID: 32307 RVA: 0x00300248 File Offset: 0x002FE448
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateSelected(bool _bHover)
 	{
@@ -122,33 +122,33 @@ public class XUiC_MapInvitesListEntry : XUiController
 		}
 	}
 
-	// Token: 0x04005D86 RID: 23942
+	// Token: 0x04005D9B RID: 23963
 	public int Index;
 
-	// Token: 0x04005D87 RID: 23943
+	// Token: 0x04005D9C RID: 23964
 	public XUiV_Sprite Background;
 
-	// Token: 0x04005D88 RID: 23944
+	// Token: 0x04005D9D RID: 23965
 	public XUiV_Sprite Sprite;
 
-	// Token: 0x04005D89 RID: 23945
+	// Token: 0x04005D9E RID: 23966
 	public XUiV_Label Name;
 
-	// Token: 0x04005D8A RID: 23946
+	// Token: 0x04005D9F RID: 23967
 	public XUiV_Label Distance;
 
-	// Token: 0x04005D8B RID: 23947
+	// Token: 0x04005DA0 RID: 23968
 	public Action RefreshNameAction;
 
-	// Token: 0x04005D8C RID: 23948
+	// Token: 0x04005DA1 RID: 23969
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Waypoint _waypoint;
 
-	// Token: 0x04005D8D RID: 23949
+	// Token: 0x04005DA2 RID: 23970
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool m_bSelected;
 
-	// Token: 0x04005D8E RID: 23950
+	// Token: 0x04005DA3 RID: 23971
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_MapInvitesList waypointList;
 }

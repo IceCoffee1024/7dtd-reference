@@ -1,20 +1,20 @@
 ﻿using System;
 
-// Token: 0x020013B5 RID: 5045
+// Token: 0x020013BA RID: 5050
 public class ArrayWithOffset<T>
 {
-	// Token: 0x06009EA4 RID: 40612 RVA: 0x0000640C File Offset: 0x0000460C
+	// Token: 0x06009EDD RID: 40669 RVA: 0x0000640C File Offset: 0x0000460C
 	public ArrayWithOffset()
 	{
 	}
 
-	// Token: 0x06009EA5 RID: 40613 RVA: 0x003C006E File Offset: 0x003BE26E
+	// Token: 0x06009EDE RID: 40670 RVA: 0x003C25CA File Offset: 0x003C07CA
 	public ArrayWithOffset(int _dimX, int _dimY)
 		: this(_dimX, _dimY, 0, 0)
 	{
 	}
 
-	// Token: 0x06009EA6 RID: 40614 RVA: 0x003C007C File Offset: 0x003BE27C
+	// Token: 0x06009EDF RID: 40671 RVA: 0x003C25D8 File Offset: 0x003C07D8
 	public ArrayWithOffset(int _dimX, int _dimY, int _addXOffs, int _addYOffs)
 	{
 		this.DimX = _dimX;
@@ -28,7 +28,7 @@ public class ArrayWithOffset<T>
 		this.addYOffs = _addYOffs + this.sizeXHalf;
 	}
 
-	// Token: 0x170012EF RID: 4847
+	// Token: 0x170012F5 RID: 4853
 	public virtual T this[int _x, int _y]
 	{
 		get
@@ -41,13 +41,13 @@ public class ArrayWithOffset<T>
 		}
 	}
 
-	// Token: 0x06009EA9 RID: 40617 RVA: 0x003C0152 File Offset: 0x003BE352
+	// Token: 0x06009EE2 RID: 40674 RVA: 0x003C26AE File Offset: 0x003C08AE
 	public bool Contains(int _x, int _y)
 	{
 		return _x >= this.MinPos.x && _y >= this.MinPos.y && _x < this.MaxPos.x && _y < this.MaxPos.y;
 	}
 
-	// Token: 0x06009EAA RID: 40618 RVA: 0x003C0190 File Offset: 0x003BE390
+	// Token: 0x06009EE3 RID: 40675 RVA: 0x003C26EC File Offset: 0x003C08EC
 	public void CopyInto(ArrayWithOffset<T> _other)
 	{
 		for (int i = 0; i < this.data.GetLength(0); i++)
@@ -59,35 +59,35 @@ public class ArrayWithOffset<T>
 		}
 	}
 
-	// Token: 0x04007869 RID: 30825
+	// Token: 0x0400788D RID: 30861
 	[PublicizedFrom(EAccessModifier.Private)]
 	public T[,] data;
 
-	// Token: 0x0400786A RID: 30826
+	// Token: 0x0400788E RID: 30862
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int sizeXHalf;
 
-	// Token: 0x0400786B RID: 30827
+	// Token: 0x0400788F RID: 30863
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int sizeYHalf;
 
-	// Token: 0x0400786C RID: 30828
+	// Token: 0x04007890 RID: 30864
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int addXOffs;
 
-	// Token: 0x0400786D RID: 30829
+	// Token: 0x04007891 RID: 30865
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int addYOffs;
 
-	// Token: 0x0400786E RID: 30830
+	// Token: 0x04007892 RID: 30866
 	public int DimX;
 
-	// Token: 0x0400786F RID: 30831
+	// Token: 0x04007893 RID: 30867
 	public int DimY;
 
-	// Token: 0x04007870 RID: 30832
+	// Token: 0x04007894 RID: 30868
 	public Vector2i MinPos;
 
-	// Token: 0x04007871 RID: 30833
+	// Token: 0x04007895 RID: 30869
 	public Vector2i MaxPos;
 }

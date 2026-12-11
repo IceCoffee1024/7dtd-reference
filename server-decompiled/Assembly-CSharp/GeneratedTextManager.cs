@@ -4,10 +4,10 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using Platform;
 
-// Token: 0x02000C73 RID: 3187
+// Token: 0x02000C74 RID: 3188
 public static class GeneratedTextManager
 {
-	// Token: 0x06006060 RID: 24672 RVA: 0x00265698 File Offset: 0x00263898
+	// Token: 0x06006081 RID: 24705 RVA: 0x00266A14 File Offset: 0x00264C14
 	public static string GetDisplayTextImmediately(AuthoredText _authoredText, bool _checkBlockState, GeneratedTextManager.TextFilteringMode _filteringMode = GeneratedTextManager.TextFilteringMode.Filter, GeneratedTextManager.BbCodeSupportMode _bbSupportMode = GeneratedTextManager.BbCodeSupportMode.SupportedAndAddEscapes)
 	{
 		GeneratedTextManager.AuthoredTextDetails orCreateFilterDetails = GeneratedTextManager.GetOrCreateFilterDetails(_authoredText);
@@ -41,7 +41,7 @@ public static class GeneratedTextManager
 		}
 	}
 
-	// Token: 0x06006061 RID: 24673 RVA: 0x0026576C File Offset: 0x0026396C
+	// Token: 0x06006082 RID: 24706 RVA: 0x00266AE8 File Offset: 0x00264CE8
 	public static void GetDisplayText(AuthoredText _authoredText, Action<string> _textReadyCallback, bool _runCallbackIfReadyNow, bool _checkBlockState, GeneratedTextManager.TextFilteringMode _filteringMode = GeneratedTextManager.TextFilteringMode.Filter, GeneratedTextManager.BbCodeSupportMode _bbSupportMode = GeneratedTextManager.BbCodeSupportMode.SupportedAndAddEscapes)
 	{
 		GeneratedTextManager.AuthoredTextDetails orCreateFilterDetails = GeneratedTextManager.GetOrCreateFilterDetails(_authoredText);
@@ -113,7 +113,7 @@ public static class GeneratedTextManager
 		}
 	}
 
-	// Token: 0x06006062 RID: 24674 RVA: 0x0026599C File Offset: 0x00263B9C
+	// Token: 0x06006083 RID: 24707 RVA: 0x00266D18 File Offset: 0x00264F18
 	public static void GetDisplayText(string _text, PlatformUserIdentifierAbs _author, Action<string> _textReadyCallback, bool _checkBlockState, GeneratedTextManager.TextFilteringMode _filteringMode = GeneratedTextManager.TextFilteringMode.Filter, GeneratedTextManager.BbCodeSupportMode _bbSupportMode = GeneratedTextManager.BbCodeSupportMode.SupportedAndAddEscapes)
 	{
 		if (_textReadyCallback == null)
@@ -162,20 +162,20 @@ public static class GeneratedTextManager
 		});
 	}
 
-	// Token: 0x06006063 RID: 24675 RVA: 0x00265B44 File Offset: 0x00263D44
+	// Token: 0x06006084 RID: 24708 RVA: 0x00266EC0 File Offset: 0x002650C0
 	public static void PrefilterText(AuthoredText _authoredText, GeneratedTextManager.TextFilteringMode _filteringMode = GeneratedTextManager.TextFilteringMode.Filter)
 	{
 		GeneratedTextManager.GetDisplayText(_authoredText, null, false, false, _filteringMode, GeneratedTextManager.BbCodeSupportMode.SupportedAndAddEscapes);
 	}
 
-	// Token: 0x06006064 RID: 24676 RVA: 0x00265B54 File Offset: 0x00263D54
+	// Token: 0x06006085 RID: 24709 RVA: 0x00266ED0 File Offset: 0x002650D0
 	public static bool IsFiltered(AuthoredText _authoredText)
 	{
 		GeneratedTextManager.AuthoredTextDetails authoredTextDetails;
 		return _authoredText != null && (PlatformManager.MultiPlatform.TextCensor == null || string.IsNullOrEmpty(_authoredText.Text) || GameManager.IsDedicatedServer || (GeneratedTextManager.authoredTextReferences.TryGetValue(_authoredText, out authoredTextDetails) && authoredTextDetails.IsFiltered()));
 	}
 
-	// Token: 0x06006065 RID: 24677 RVA: 0x00265BA0 File Offset: 0x00263DA0
+	// Token: 0x06006086 RID: 24710 RVA: 0x00266F1C File Offset: 0x0026511C
 	public static bool IsFiltering(AuthoredText _authoredText)
 	{
 		object obj = GeneratedTextManager.lockObj;
@@ -187,7 +187,7 @@ public static class GeneratedTextManager
 		return flag2;
 	}
 
-	// Token: 0x06006066 RID: 24678 RVA: 0x00265BEC File Offset: 0x00263DEC
+	// Token: 0x06006087 RID: 24711 RVA: 0x00266F68 File Offset: 0x00265168
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool ShouldSkipFiltering(PlatformUserIdentifierAbs _author, GeneratedTextManager.TextFilteringMode _mode)
 	{
@@ -208,7 +208,7 @@ public static class GeneratedTextManager
 		}
 	}
 
-	// Token: 0x06006067 RID: 24679 RVA: 0x00265C44 File Offset: 0x00263E44
+	// Token: 0x06006088 RID: 24712 RVA: 0x00266FC0 File Offset: 0x002651C0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static GeneratedTextManager.AuthoredTextDetails GetOrCreateFilterDetails(AuthoredText _authoredText)
 	{
@@ -227,7 +227,7 @@ public static class GeneratedTextManager
 		return authoredTextDetails;
 	}
 
-	// Token: 0x06006068 RID: 24680 RVA: 0x00265C8C File Offset: 0x00263E8C
+	// Token: 0x06006089 RID: 24713 RVA: 0x00267008 File Offset: 0x00265208
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void FilterTextCallback(AuthoredText _authoredText, CensoredTextResult _censorResult, GeneratedTextManager.BbCodeSupportMode _originalBBSupport)
 	{
@@ -282,7 +282,7 @@ public static class GeneratedTextManager
 		}
 	}
 
-	// Token: 0x06006069 RID: 24681 RVA: 0x00265DFC File Offset: 0x00263FFC
+	// Token: 0x0600608A RID: 24714 RVA: 0x00267178 File Offset: 0x00265378
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void FilterTextCallbackStrings(string _text, CensoredTextResult _censorResult)
 	{
@@ -328,7 +328,7 @@ public static class GeneratedTextManager
 		}
 	}
 
-	// Token: 0x0600606A RID: 24682 RVA: 0x00265EF4 File Offset: 0x002640F4
+	// Token: 0x0600608B RID: 24715 RVA: 0x00267270 File Offset: 0x00265470
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string GetTextToFilter(string _baseText, GeneratedTextManager.BbCodeSupportMode _bbSupport)
 	{
@@ -343,7 +343,7 @@ public static class GeneratedTextManager
 		return Utils.GetVisibileTextWithBbCodes(_baseText);
 	}
 
-	// Token: 0x0600606B RID: 24683 RVA: 0x00265F08 File Offset: 0x00264108
+	// Token: 0x0600608C RID: 24716 RVA: 0x00267284 File Offset: 0x00265484
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string ReconstructFilteredTextWithBbCodes(string originalText, string filteredText)
 	{
@@ -377,58 +377,58 @@ public static class GeneratedTextManager
 		return stringBuilder.ToString();
 	}
 
-	// Token: 0x04004BCE RID: 19406
+	// Token: 0x04004BE1 RID: 19425
 	public const string SafeString = "{...}";
 
-	// Token: 0x04004BCF RID: 19407
+	// Token: 0x04004BE2 RID: 19426
 	public const string BlockedString = "";
 
-	// Token: 0x04004BD0 RID: 19408
+	// Token: 0x04004BE3 RID: 19427
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly object lockObj = new object();
 
-	// Token: 0x04004BD1 RID: 19409
+	// Token: 0x04004BE4 RID: 19428
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static ConditionalWeakTable<AuthoredText, GeneratedTextManager.AuthoredTextDetails> authoredTextReferences = new ConditionalWeakTable<AuthoredText, GeneratedTextManager.AuthoredTextDetails>();
 
-	// Token: 0x04004BD2 RID: 19410
+	// Token: 0x04004BE5 RID: 19429
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Dictionary<AuthoredText, List<ValueTuple<GeneratedTextManager.BbCodeSupportMode, Action<string>>>> pendingFilterCallbacks = new Dictionary<AuthoredText, List<ValueTuple<GeneratedTextManager.BbCodeSupportMode, Action<string>>>>();
 
-	// Token: 0x04004BD3 RID: 19411
+	// Token: 0x04004BE6 RID: 19430
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Dictionary<string, List<ValueTuple<GeneratedTextManager.BbCodeSupportMode, Action<string>>>> pendingFilterCallbacksStrings = new Dictionary<string, List<ValueTuple<GeneratedTextManager.BbCodeSupportMode, Action<string>>>>();
 
-	// Token: 0x02000C74 RID: 3188
+	// Token: 0x02000C75 RID: 3189
 	public enum TextFilteringMode
 	{
-		// Token: 0x04004BD5 RID: 19413
+		// Token: 0x04004BE8 RID: 19432
 		None,
-		// Token: 0x04004BD6 RID: 19414
+		// Token: 0x04004BE9 RID: 19433
 		Filter,
-		// Token: 0x04004BD7 RID: 19415
+		// Token: 0x04004BEA RID: 19434
 		FilterOtherPlatforms,
-		// Token: 0x04004BD8 RID: 19416
+		// Token: 0x04004BEB RID: 19435
 		FilterWithSafeString
 	}
 
-	// Token: 0x02000C75 RID: 3189
+	// Token: 0x02000C76 RID: 3190
 	public enum BbCodeSupportMode
 	{
-		// Token: 0x04004BDA RID: 19418
+		// Token: 0x04004BED RID: 19437
 		NotSupported,
-		// Token: 0x04004BDB RID: 19419
+		// Token: 0x04004BEE RID: 19438
 		Supported,
-		// Token: 0x04004BDC RID: 19420
+		// Token: 0x04004BEF RID: 19439
 		SupportedAndAddEscapes
 	}
 
-	// Token: 0x02000C76 RID: 3190
+	// Token: 0x02000C77 RID: 3191
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class AuthoredTextDetails
 	{
-		// Token: 0x170009EE RID: 2542
-		// (get) Token: 0x0600606D RID: 24685 RVA: 0x00265FCF File Offset: 0x002641CF
+		// Token: 0x170009EF RID: 2543
+		// (get) Token: 0x0600608E RID: 24718 RVA: 0x0026734B File Offset: 0x0026554B
 		public string BaseText
 		{
 			get
@@ -437,19 +437,19 @@ public static class GeneratedTextManager
 			}
 		}
 
-		// Token: 0x0600606E RID: 24686 RVA: 0x00265FD7 File Offset: 0x002641D7
+		// Token: 0x0600608F RID: 24719 RVA: 0x00267353 File Offset: 0x00265553
 		public AuthoredTextDetails(string _baseText)
 		{
 			this.SetText(_baseText);
 		}
 
-		// Token: 0x0600606F RID: 24687 RVA: 0x00265FE6 File Offset: 0x002641E6
+		// Token: 0x06006090 RID: 24720 RVA: 0x00267362 File Offset: 0x00265562
 		public bool IsFiltered()
 		{
 			return this.filteredTextBase != null;
 		}
 
-		// Token: 0x06006070 RID: 24688 RVA: 0x00265FF1 File Offset: 0x002641F1
+		// Token: 0x06006091 RID: 24721 RVA: 0x0026736D File Offset: 0x0026556D
 		public void SetText(string _baseText)
 		{
 			if (_baseText != this.baseText)
@@ -462,13 +462,13 @@ public static class GeneratedTextManager
 			}
 		}
 
-		// Token: 0x06006071 RID: 24689 RVA: 0x00266024 File Offset: 0x00264224
+		// Token: 0x06006092 RID: 24722 RVA: 0x002673A0 File Offset: 0x002655A0
 		public void SetFilteredText(string _filteredText)
 		{
 			this.filteredTextBase = _filteredText;
 		}
 
-		// Token: 0x06006072 RID: 24690 RVA: 0x00266030 File Offset: 0x00264230
+		// Token: 0x06006093 RID: 24723 RVA: 0x002673AC File Offset: 0x002655AC
 		public string GetDisplayText(bool _filtered, GeneratedTextManager.BbCodeSupportMode _bbSupportMode)
 		{
 			if (_filtered)
@@ -511,23 +511,23 @@ public static class GeneratedTextManager
 			}
 		}
 
-		// Token: 0x04004BDD RID: 19421
+		// Token: 0x04004BF0 RID: 19440
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string baseText;
 
-		// Token: 0x04004BDE RID: 19422
+		// Token: 0x04004BF1 RID: 19441
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string baseTextEscaped;
 
-		// Token: 0x04004BDF RID: 19423
+		// Token: 0x04004BF2 RID: 19442
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string filteredTextBase;
 
-		// Token: 0x04004BE0 RID: 19424
+		// Token: 0x04004BF3 RID: 19443
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string filteredTextBBSupported;
 
-		// Token: 0x04004BE1 RID: 19425
+		// Token: 0x04004BF4 RID: 19444
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string filteredTextBBEscaped;
 	}

@@ -7,7 +7,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class AvatarSDCSController : LegacyAvatarController
 {
-	// Token: 0x06000528 RID: 1320 RVA: 0x00023450 File Offset: 0x00021650
+	// Token: 0x06000527 RID: 1319 RVA: 0x00023298 File Offset: 0x00021498
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void assignStates()
 	{
@@ -18,7 +18,7 @@ public class AvatarSDCSController : LegacyAvatarController
 		AvatarCharacterController.GetThirdPersonHitStates(this.hitStates = new HashSet<int>());
 	}
 
-	// Token: 0x06000529 RID: 1321 RVA: 0x000234B8 File Offset: 0x000216B8
+	// Token: 0x06000528 RID: 1320 RVA: 0x00023300 File Offset: 0x00021500
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void assignParts(bool _bFPV)
 	{
@@ -67,7 +67,7 @@ public class AvatarSDCSController : LegacyAvatarController
 		}
 	}
 
-	// Token: 0x0600052A RID: 1322 RVA: 0x00022D09 File Offset: 0x00020F09
+	// Token: 0x06000529 RID: 1321 RVA: 0x00022B51 File Offset: 0x00020D51
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Update()
 	{
@@ -78,13 +78,13 @@ public class AvatarSDCSController : LegacyAvatarController
 		base.Update();
 	}
 
-	// Token: 0x0600052B RID: 1323 RVA: 0x000236ED File Offset: 0x000218ED
+	// Token: 0x0600052A RID: 1322 RVA: 0x00023535 File Offset: 0x00021735
 	public override void SetInRightHand(Transform _transform)
 	{
 		base.SetInRightHand(_transform);
 	}
 
-	// Token: 0x0600052C RID: 1324 RVA: 0x000236F8 File Offset: 0x000218F8
+	// Token: 0x0600052B RID: 1323 RVA: 0x00023540 File Offset: 0x00021740
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void setLayerWeights()
 	{
@@ -118,7 +118,7 @@ public class AvatarSDCSController : LegacyAvatarController
 		}
 	}
 
-	// Token: 0x0600052D RID: 1325 RVA: 0x0002382C File Offset: 0x00021A2C
+	// Token: 0x0600052C RID: 1324 RVA: 0x00023674 File Offset: 0x00021874
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void updateLayerStateInfo()
 	{
@@ -130,7 +130,7 @@ public class AvatarSDCSController : LegacyAvatarController
 		}
 	}
 
-	// Token: 0x0600052E RID: 1326 RVA: 0x000238CC File Offset: 0x00021ACC
+	// Token: 0x0600052D RID: 1325 RVA: 0x00023714 File Offset: 0x00021914
 	public override void SwitchModelAndView(string _modelName, bool _bFPV, bool _bMale)
 	{
 		string text = (_bFPV ? "baseRigFP" : _modelName);
@@ -175,7 +175,7 @@ public class AvatarSDCSController : LegacyAvatarController
 		this._setBool(AvatarController.isAliveHash, this.entity.IsAlive(), true);
 	}
 
-	// Token: 0x0600052F RID: 1327 RVA: 0x00023A94 File Offset: 0x00021C94
+	// Token: 0x0600052E RID: 1326 RVA: 0x000238DC File Offset: 0x00021ADC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool HasParameter(string paramName)
 	{
@@ -190,13 +190,13 @@ public class AvatarSDCSController : LegacyAvatarController
 		return false;
 	}
 
-	// Token: 0x06000530 RID: 1328 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600052F RID: 1327 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void updateSpineRotation()
 	{
 	}
 
-	// Token: 0x06000531 RID: 1329 RVA: 0x00023ACE File Offset: 0x00021CCE
+	// Token: 0x06000530 RID: 1328 RVA: 0x00023916 File Offset: 0x00021B16
 	public override Transform GetRightHandTransform()
 	{
 		if (this.rightHand == null)
@@ -206,7 +206,7 @@ public class AvatarSDCSController : LegacyAvatarController
 		return this.rightHand;
 	}
 
-	// Token: 0x06000532 RID: 1330 RVA: 0x00023AFB File Offset: 0x00021CFB
+	// Token: 0x06000531 RID: 1329 RVA: 0x00023943 File Offset: 0x00021B43
 	public override Transform GetMeshTransform()
 	{
 		if (!(this.meshTransform != null))
@@ -216,13 +216,13 @@ public class AvatarSDCSController : LegacyAvatarController
 		return this.meshTransform;
 	}
 
-	// Token: 0x06000533 RID: 1331 RVA: 0x00023B18 File Offset: 0x00021D18
+	// Token: 0x06000532 RID: 1330 RVA: 0x00023960 File Offset: 0x00021B60
 	public override bool IsAnimationHitRunning()
 	{
 		return base.IsAnimationHitRunning() || this.hitStates.Contains(this.painLayer.fullPathHash);
 	}
 
-	// Token: 0x06000534 RID: 1332 RVA: 0x00023B3C File Offset: 0x00021D3C
+	// Token: 0x06000533 RID: 1331 RVA: 0x00023984 File Offset: 0x00021B84
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void LateUpdate()
 	{

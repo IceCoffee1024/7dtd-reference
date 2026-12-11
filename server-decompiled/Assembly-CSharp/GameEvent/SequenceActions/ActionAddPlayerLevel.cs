@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A19 RID: 6681
+	// Token: 0x02001A2B RID: 6699
 	[Preserve]
 	public class ActionAddPlayerLevel : ActionBaseClientAction
 	{
-		// Token: 0x0600CBEB RID: 52203 RVA: 0x004A74D0 File Offset: 0x004A56D0
+		// Token: 0x0600CC5B RID: 52315 RVA: 0x004AA808 File Offset: 0x004A8A08
 		public override void OnClientPerform(Entity target)
 		{
 			EntityPlayer entityPlayer = target as EntityPlayer;
@@ -21,14 +21,14 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CBEC RID: 52204 RVA: 0x004A7527 File Offset: 0x004A5727
+		// Token: 0x0600CC5C RID: 52316 RVA: 0x004AA85F File Offset: 0x004A8A5F
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
 			properties.ParseString(ActionAddPlayerLevel.PropNewLevel, ref this.addedLevelsText);
 		}
 
-		// Token: 0x0600CBED RID: 52205 RVA: 0x004A7541 File Offset: 0x004A5741
+		// Token: 0x0600CC5D RID: 52317 RVA: 0x004AA879 File Offset: 0x004A8A79
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -38,11 +38,11 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009A7F RID: 39551
+		// Token: 0x04009AEA RID: 39658
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string addedLevelsText;
 
-		// Token: 0x04009A80 RID: 39552
+		// Token: 0x04009AEB RID: 39659
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropNewLevel = "levels";
 	}

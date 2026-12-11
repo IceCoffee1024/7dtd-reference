@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Runtime.CompilerServices;
 
-// Token: 0x02001543 RID: 5443
+// Token: 0x02001548 RID: 5448
 public class PerlinNoise
 {
-	// Token: 0x0600AA9D RID: 43677 RVA: 0x003FAFE0 File Offset: 0x003F91E0
+	// Token: 0x0600AAD6 RID: 43734 RVA: 0x003FD7C0 File Offset: 0x003FB9C0
 	public PerlinNoise(int seed)
 	{
 		GameRandom gameRandom = GameRandomManager.Instance.CreateGameRandom(seed);
@@ -20,13 +20,13 @@ public class PerlinNoise
 		GameRandomManager.Instance.FreeGameRandom(gameRandom);
 	}
 
-	// Token: 0x0600AA9E RID: 43678 RVA: 0x003FB0BD File Offset: 0x003F92BD
+	// Token: 0x0600AAD7 RID: 43735 RVA: 0x003FD89D File Offset: 0x003FBA9D
 	public double Noise01(double x, double y)
 	{
 		return (this.Noise(x, y) + 1.0) * 0.5;
 	}
 
-	// Token: 0x0600AA9F RID: 43679 RVA: 0x003FB0DC File Offset: 0x003F92DC
+	// Token: 0x0600AAD8 RID: 43736 RVA: 0x003FD8BC File Offset: 0x003FBABC
 	public double Noise(double x, double y)
 	{
 		int num = (int)Math.Floor(x);
@@ -56,7 +56,7 @@ public class PerlinNoise
 		return num13;
 	}
 
-	// Token: 0x0600AAA0 RID: 43680 RVA: 0x003FB1D8 File Offset: 0x003F93D8
+	// Token: 0x0600AAD9 RID: 43737 RVA: 0x003FD9B8 File Offset: 0x003FBBB8
 	public double Noise(double x, double y, double z)
 	{
 		int num = (int)Math.Floor(x);
@@ -98,7 +98,7 @@ public class PerlinNoise
 		return num19;
 	}
 
-	// Token: 0x0600AAA1 RID: 43681 RVA: 0x003FB39C File Offset: 0x003F959C
+	// Token: 0x0600AADA RID: 43738 RVA: 0x003FDB7C File Offset: 0x003FBD7C
 	public double FBM(double _x, double _y, double _freq)
 	{
 		double num = 0.0;
@@ -116,7 +116,7 @@ public class PerlinNoise
 		return num;
 	}
 
-	// Token: 0x0600AAA2 RID: 43682 RVA: 0x003FB408 File Offset: 0x003F9608
+	// Token: 0x0600AADB RID: 43739 RVA: 0x003FDBE8 File Offset: 0x003FBDE8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public double Lattice(int ix, int iy, double fx, double fy)
 	{
@@ -124,7 +124,7 @@ public class PerlinNoise
 		return this._gradients[num] * fx + this._gradients[num + 1] * fy;
 	}
 
-	// Token: 0x0600AAA3 RID: 43683 RVA: 0x003FB454 File Offset: 0x003F9654
+	// Token: 0x0600AADC RID: 43740 RVA: 0x003FDC34 File Offset: 0x003FBE34
 	[PublicizedFrom(EAccessModifier.Private)]
 	public double Lattice(int ix, int iy, int iz, double fx, double fy, double fz)
 	{
@@ -132,7 +132,7 @@ public class PerlinNoise
 		return this._gradients[num] * fx + this._gradients[num + 1] * fy + this._gradients[num + 2] * fz;
 	}
 
-	// Token: 0x0600AAA4 RID: 43684 RVA: 0x003FB4B7 File Offset: 0x003F96B7
+	// Token: 0x0600AADD RID: 43741 RVA: 0x003FDC97 File Offset: 0x003FBE97
 	[PublicizedFrom(EAccessModifier.Private)]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public double Lerp(double t, double value0, double value1)
@@ -140,7 +140,7 @@ public class PerlinNoise
 		return value0 + t * (value1 - value0);
 	}
 
-	// Token: 0x0600AAA5 RID: 43685 RVA: 0x003FB4C0 File Offset: 0x003F96C0
+	// Token: 0x0600AADE RID: 43742 RVA: 0x003FDCA0 File Offset: 0x003FBEA0
 	[PublicizedFrom(EAccessModifier.Private)]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public double Smooth(double x)
@@ -148,19 +148,19 @@ public class PerlinNoise
 		return x * x * (3.0 - 2.0 * x);
 	}
 
-	// Token: 0x04007E61 RID: 32353
+	// Token: 0x04007E85 RID: 32389
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int GradientSizeTable = 256;
 
-	// Token: 0x04007E62 RID: 32354
+	// Token: 0x04007E86 RID: 32390
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cGradMask = 255;
 
-	// Token: 0x04007E63 RID: 32355
+	// Token: 0x04007E87 RID: 32391
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly double[] _gradients = new double[768];
 
-	// Token: 0x04007E64 RID: 32356
+	// Token: 0x04007E88 RID: 32392
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly byte[] _perm = new byte[]
 	{

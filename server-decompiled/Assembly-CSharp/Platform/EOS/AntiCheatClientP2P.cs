@@ -8,12 +8,12 @@ using Epic.OnlineServices.Connect;
 
 namespace Platform.EOS
 {
-	// Token: 0x02001D41 RID: 7489
+	// Token: 0x02001D62 RID: 7522
 	public class AntiCheatClientP2P
 	{
-		// Token: 0x1400013E RID: 318
-		// (add) Token: 0x0600DDD8 RID: 56792 RVA: 0x004EDA64 File Offset: 0x004EBC64
-		// (remove) Token: 0x0600DDD9 RID: 56793 RVA: 0x004EDAC4 File Offset: 0x004EBCC4
+		// Token: 0x14000141 RID: 321
+		// (add) Token: 0x0600DEAA RID: 57002 RVA: 0x004F1F9C File Offset: 0x004F019C
+		// (remove) Token: 0x0600DEAB RID: 57003 RVA: 0x004F1FFC File Offset: 0x004F01FC
 		public event Action OnRemoteAuthComplete
 		{
 			add
@@ -38,7 +38,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DDDA RID: 56794 RVA: 0x004EDB18 File Offset: 0x004EBD18
+		// Token: 0x0600DEAC RID: 57004 RVA: 0x004F2050 File Offset: 0x004F0250
 		public AntiCheatClientP2P(IPlatform _owner, AntiCheatClientInterface _antiCheatInterface)
 		{
 			this.owner = _owner;
@@ -46,7 +46,7 @@ namespace Platform.EOS
 			this.connectInterface = ((Api)this.owner.Api).ConnectInterface;
 		}
 
-		// Token: 0x0600DDDB RID: 56795 RVA: 0x004EDB78 File Offset: 0x004EBD78
+		// Token: 0x0600DEAD RID: 57005 RVA: 0x004F20B0 File Offset: 0x004F02B0
 		public void Activate()
 		{
 			if (this.handleMessageToPeerID == 0UL)
@@ -78,7 +78,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DDDC RID: 56796 RVA: 0x004EDC94 File Offset: 0x004EBE94
+		// Token: 0x0600DEAE RID: 57006 RVA: 0x004F21CC File Offset: 0x004F03CC
 		public void Deactivate()
 		{
 			object obj = AntiCheatCommon.LockObject;
@@ -102,7 +102,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DDDD RID: 56797 RVA: 0x004EDD30 File Offset: 0x004EBF30
+		// Token: 0x0600DEAF RID: 57007 RVA: 0x004F2268 File Offset: 0x004F0468
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool BeginSession()
 		{
@@ -126,7 +126,7 @@ namespace Platform.EOS
 			return true;
 		}
 
-		// Token: 0x0600DDDE RID: 56798 RVA: 0x004EDDCC File Offset: 0x004EBFCC
+		// Token: 0x0600DEB0 RID: 57008 RVA: 0x004F2304 File Offset: 0x004F0504
 		public void ConnectToServer([TupleElementNames(new string[] { "userId", "token" })] ValueTuple<PlatformUserIdentifierAbs, string> _hostIdentifierAndToken, Action _onConnectionComplete, Action<string> _onConnectionFailed)
 		{
 			AntiCheatClientP2P.<>c__DisplayClass18_0 CS$<>8__locals1 = new AntiCheatClientP2P.<>c__DisplayClass18_0();
@@ -163,13 +163,13 @@ namespace Platform.EOS
 			onConnectionFailed("Invalid EOS Crossplatform ID");
 		}
 
-		// Token: 0x0600DDDF RID: 56799 RVA: 0x004EDEE4 File Offset: 0x004EC0E4
+		// Token: 0x0600DEB1 RID: 57009 RVA: 0x004F241C File Offset: 0x004F061C
 		public bool IsServerAntiCheatProtected()
 		{
 			return this.serverDeviceType.RequiresAntiCheat();
 		}
 
-		// Token: 0x0600DDE0 RID: 56800 RVA: 0x004EDEF4 File Offset: 0x004EC0F4
+		// Token: 0x0600DEB2 RID: 57010 RVA: 0x004F242C File Offset: 0x004F062C
 		public void HandleMessageFromPeer(byte[] _data)
 		{
 			if (!SingletonMonoBehaviour<ConnectionManager>.Instance.IsConnected)
@@ -198,7 +198,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DDE1 RID: 56801 RVA: 0x004EDFB0 File Offset: 0x004EC1B0
+		// Token: 0x0600DEB3 RID: 57011 RVA: 0x004F24E8 File Offset: 0x004F06E8
 		public void DisconnectFromServer()
 		{
 			this.clientAuthStatus = AntiCheatCommonClientAuthStatus.Invalid;
@@ -209,7 +209,7 @@ namespace Platform.EOS
 			Log.Out("[EOS-ACC] Disconnected from game server");
 		}
 
-		// Token: 0x0600DDE2 RID: 56802 RVA: 0x004EDFE0 File Offset: 0x004EC1E0
+		// Token: 0x0600DEB4 RID: 57012 RVA: 0x004F2518 File Offset: 0x004F0718
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void EndSession()
 		{
@@ -227,14 +227,14 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DDE3 RID: 56803 RVA: 0x004EE058 File Offset: 0x004EC258
+		// Token: 0x0600DEB5 RID: 57013 RVA: 0x004F2590 File Offset: 0x004F0790
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void handleMessageToPeer(ref OnMessageToClientCallbackInfo _data)
 		{
 			SingletonMonoBehaviour<ConnectionManager>.Instance.SendToServer(NetPackageManager.GetPackage<NetPackageEAC>().Setup(_data.MessageData.Count, _data.MessageData.Array), false);
 		}
 
-		// Token: 0x0600DDE4 RID: 56804 RVA: 0x004EE098 File Offset: 0x004EC298
+		// Token: 0x0600DEB6 RID: 57014 RVA: 0x004F25D0 File Offset: 0x004F07D0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void handlePeerActionRequired(ref OnClientActionRequiredCallbackInfo _data)
 		{
@@ -274,7 +274,7 @@ namespace Platform.EOS
 			}));
 		}
 
-		// Token: 0x0600DDE5 RID: 56805 RVA: 0x004EE178 File Offset: 0x004EC378
+		// Token: 0x0600DEB7 RID: 57015 RVA: 0x004F26B0 File Offset: 0x004F08B0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator DisconnectOnNextFrame(GameUtils.KickPlayerData _kickPlayerData)
 		{
@@ -286,14 +286,14 @@ namespace Platform.EOS
 			yield break;
 		}
 
-		// Token: 0x0600DDE6 RID: 56806 RVA: 0x004EE18E File Offset: 0x004EC38E
+		// Token: 0x0600DEB8 RID: 57016 RVA: 0x004F26C6 File Offset: 0x004F08C6
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void QueueDisconnectFromServer(GameUtils.KickPlayerData _kickPlayerData)
 		{
 			ThreadManager.StartCoroutine(this.DisconnectOnNextFrame(_kickPlayerData));
 		}
 
-		// Token: 0x0600DDE7 RID: 56807 RVA: 0x004EE1A0 File Offset: 0x004EC3A0
+		// Token: 0x0600DEB9 RID: 57017 RVA: 0x004F26D8 File Offset: 0x004F08D8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void handlePeerAuthStateChange(ref OnClientAuthStatusChangedCallbackInfo _data)
 		{
@@ -315,47 +315,47 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0400A780 RID: 42880
+		// Token: 0x0400A816 RID: 43030
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IPlatform owner;
 
-		// Token: 0x0400A781 RID: 42881
+		// Token: 0x0400A817 RID: 43031
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ConnectInterface connectInterface;
 
-		// Token: 0x0400A782 RID: 42882
+		// Token: 0x0400A818 RID: 43032
 		[PublicizedFrom(EAccessModifier.Private)]
 		public AntiCheatClientInterface antiCheatInterface;
 
-		// Token: 0x0400A783 RID: 42883
+		// Token: 0x0400A819 RID: 43033
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ulong handleMessageToPeerID;
 
-		// Token: 0x0400A784 RID: 42884
+		// Token: 0x0400A81A RID: 43034
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ulong handlePeerAuthStateChangeID;
 
-		// Token: 0x0400A785 RID: 42885
+		// Token: 0x0400A81B RID: 43035
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ulong handlePeerActionRequiredID;
 
-		// Token: 0x0400A786 RID: 42886
+		// Token: 0x0400A81C RID: 43036
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IntPtr serverHandle = new IntPtr(int.MaxValue);
 
-		// Token: 0x0400A787 RID: 42887
+		// Token: 0x0400A81D RID: 43037
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ClientInfo.EDeviceType serverDeviceType = ClientInfo.EDeviceType.Unknown;
 
-		// Token: 0x0400A788 RID: 42888
+		// Token: 0x0400A81E RID: 43038
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly object lockObject = new object();
 
-		// Token: 0x0400A789 RID: 42889
+		// Token: 0x0400A81F RID: 43039
 		[PublicizedFrom(EAccessModifier.Private)]
 		public AntiCheatCommonClientAuthStatus clientAuthStatus;
 
-		// Token: 0x0400A78A RID: 42890
+		// Token: 0x0400A820 RID: 43040
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Action onRemoteAuthComplete;
 	}

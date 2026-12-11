@@ -6,10 +6,10 @@ using System.Xml;
 using System.Xml.Linq;
 using UnityEngine;
 
-// Token: 0x0200152E RID: 5422
+// Token: 0x02001533 RID: 5427
 public static class XmlExtensions
 {
-	// Token: 0x0600AA0A RID: 43530 RVA: 0x003F4534 File Offset: 0x003F2734
+	// Token: 0x0600AA43 RID: 43587 RVA: 0x003F6CE8 File Offset: 0x003F4EE8
 	public static string GetElementString(this XElement _elem)
 	{
 		StringBuilder stringBuilder = new StringBuilder();
@@ -27,7 +27,7 @@ public static class XmlExtensions
 		return stringBuilder.ToString();
 	}
 
-	// Token: 0x0600AA0B RID: 43531 RVA: 0x003F45E0 File Offset: 0x003F27E0
+	// Token: 0x0600AA44 RID: 43588 RVA: 0x003F6D94 File Offset: 0x003F4F94
 	public static string GetXPath(this XElement _elem)
 	{
 		StringBuilder stringBuilder = new StringBuilder();
@@ -35,7 +35,7 @@ public static class XmlExtensions
 		return stringBuilder.ToString();
 	}
 
-	// Token: 0x0600AA0C RID: 43532 RVA: 0x003F45F3 File Offset: 0x003F27F3
+	// Token: 0x0600AA45 RID: 43589 RVA: 0x003F6DA7 File Offset: 0x003F4FA7
 	public static string GetXPath(this XAttribute _attr)
 	{
 		StringBuilder stringBuilder = new StringBuilder();
@@ -46,7 +46,7 @@ public static class XmlExtensions
 		return stringBuilder.ToString();
 	}
 
-	// Token: 0x0600AA0D RID: 43533 RVA: 0x003F462D File Offset: 0x003F282D
+	// Token: 0x0600AA46 RID: 43590 RVA: 0x003F6DE1 File Offset: 0x003F4FE1
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void getXPath(StringBuilder _sb, XElement _current)
 	{
@@ -58,13 +58,13 @@ public static class XmlExtensions
 		_sb.Append(_current.Name);
 	}
 
-	// Token: 0x0600AA0E RID: 43534 RVA: 0x003F4659 File Offset: 0x003F2859
+	// Token: 0x0600AA47 RID: 43591 RVA: 0x003F6E0D File Offset: 0x003F500D
 	public static bool HasAttribute(this XElement _element, XName _name)
 	{
 		return _element.Attribute(_name) != null;
 	}
 
-	// Token: 0x0600AA0F RID: 43535 RVA: 0x003F4668 File Offset: 0x003F2868
+	// Token: 0x0600AA48 RID: 43592 RVA: 0x003F6E1C File Offset: 0x003F501C
 	public static string GetAttribute(this XElement _element, XName _name)
 	{
 		XAttribute xattribute = _element.Attribute(_name);
@@ -75,7 +75,7 @@ public static class XmlExtensions
 		return xattribute.Value;
 	}
 
-	// Token: 0x0600AA10 RID: 43536 RVA: 0x003F468C File Offset: 0x003F288C
+	// Token: 0x0600AA49 RID: 43593 RVA: 0x003F6E40 File Offset: 0x003F5040
 	public static bool TryGetAttribute(this XElement _element, XName _name, out string _result)
 	{
 		XAttribute xattribute = _element.Attribute(_name);
@@ -83,7 +83,7 @@ public static class XmlExtensions
 		return xattribute != null;
 	}
 
-	// Token: 0x0600AA11 RID: 43537 RVA: 0x003F46B4 File Offset: 0x003F28B4
+	// Token: 0x0600AA4A RID: 43594 RVA: 0x003F6E68 File Offset: 0x003F5068
 	public static bool ParseAttribute(this XElement _element, XName _name, ref int _result)
 	{
 		string text;
@@ -95,7 +95,7 @@ public static class XmlExtensions
 		return false;
 	}
 
-	// Token: 0x0600AA12 RID: 43538 RVA: 0x003F46D8 File Offset: 0x003F28D8
+	// Token: 0x0600AA4B RID: 43595 RVA: 0x003F6E8C File Offset: 0x003F508C
 	public static bool ParseAttribute(this XElement _element, XName _name, ref short _result)
 	{
 		string text;
@@ -107,7 +107,7 @@ public static class XmlExtensions
 		return false;
 	}
 
-	// Token: 0x0600AA13 RID: 43539 RVA: 0x003F46FC File Offset: 0x003F28FC
+	// Token: 0x0600AA4C RID: 43596 RVA: 0x003F6EB0 File Offset: 0x003F50B0
 	public static bool ParseAttribute(this XElement _element, XName _name, ref string _result)
 	{
 		string text;
@@ -119,7 +119,7 @@ public static class XmlExtensions
 		return false;
 	}
 
-	// Token: 0x0600AA14 RID: 43540 RVA: 0x003F471C File Offset: 0x003F291C
+	// Token: 0x0600AA4D RID: 43597 RVA: 0x003F6ED0 File Offset: 0x003F50D0
 	public static bool ParseAttribute(this XElement _element, XName _name, ref float _result)
 	{
 		string text;
@@ -131,7 +131,7 @@ public static class XmlExtensions
 		return false;
 	}
 
-	// Token: 0x0600AA15 RID: 43541 RVA: 0x003F4748 File Offset: 0x003F2948
+	// Token: 0x0600AA4E RID: 43598 RVA: 0x003F6EFC File Offset: 0x003F50FC
 	public static bool ParseAttribute(this XElement _element, XName _name, ref Vector2 _result)
 	{
 		string text;
@@ -143,7 +143,7 @@ public static class XmlExtensions
 		return false;
 	}
 
-	// Token: 0x0600AA16 RID: 43542 RVA: 0x003F4770 File Offset: 0x003F2970
+	// Token: 0x0600AA4F RID: 43599 RVA: 0x003F6F24 File Offset: 0x003F5124
 	public static bool ParseAttribute(this XElement _element, XName _name, ref Vector3 _result)
 	{
 		string text;
@@ -155,7 +155,7 @@ public static class XmlExtensions
 		return false;
 	}
 
-	// Token: 0x0600AA17 RID: 43543 RVA: 0x003F479C File Offset: 0x003F299C
+	// Token: 0x0600AA50 RID: 43600 RVA: 0x003F6F50 File Offset: 0x003F5150
 	public static bool ParseAttribute(this XElement _element, XName _name, ref ulong _result)
 	{
 		string text;
@@ -167,7 +167,7 @@ public static class XmlExtensions
 		return false;
 	}
 
-	// Token: 0x0600AA18 RID: 43544 RVA: 0x003F47C0 File Offset: 0x003F29C0
+	// Token: 0x0600AA51 RID: 43601 RVA: 0x003F6F74 File Offset: 0x003F5174
 	public static bool ParseAttribute(this XElement _element, XName _name, ref bool _result)
 	{
 		string text;
@@ -179,7 +179,7 @@ public static class XmlExtensions
 		return false;
 	}
 
-	// Token: 0x0600AA19 RID: 43545 RVA: 0x003F47E4 File Offset: 0x003F29E4
+	// Token: 0x0600AA52 RID: 43602 RVA: 0x003F6F98 File Offset: 0x003F5198
 	public static List<XmlNode> ToList(this XmlNodeList _xmlNodeList)
 	{
 		List<XmlNode> list = new List<XmlNode>(_xmlNodeList.Count);
@@ -191,14 +191,14 @@ public static class XmlExtensions
 		return list;
 	}
 
-	// Token: 0x0600AA1A RID: 43546 RVA: 0x003F4848 File Offset: 0x003F2A48
+	// Token: 0x0600AA53 RID: 43603 RVA: 0x003F6FFC File Offset: 0x003F51FC
 	public static void CreateXmlDeclaration(this XmlDocument _doc)
 	{
 		XmlDeclaration xmlDeclaration = _doc.CreateXmlDeclaration("1.0", "UTF-8", null);
 		_doc.InsertBefore(xmlDeclaration, _doc.DocumentElement);
 	}
 
-	// Token: 0x0600AA1B RID: 43547 RVA: 0x003F4878 File Offset: 0x003F2A78
+	// Token: 0x0600AA54 RID: 43604 RVA: 0x003F702C File Offset: 0x003F522C
 	public static XmlElement AddXmlElement(this XmlNode _node, string _name)
 	{
 		XmlDocument xmlDocument;
@@ -215,7 +215,7 @@ public static class XmlExtensions
 		return xmlElement;
 	}
 
-	// Token: 0x0600AA1C RID: 43548 RVA: 0x003F48B0 File Offset: 0x003F2AB0
+	// Token: 0x0600AA55 RID: 43605 RVA: 0x003F7064 File Offset: 0x003F5264
 	public static XmlComment AddXmlComment(this XmlNode _node, string _content)
 	{
 		XmlDocument xmlDocument;
@@ -232,7 +232,7 @@ public static class XmlExtensions
 		return xmlComment;
 	}
 
-	// Token: 0x0600AA1D RID: 43549 RVA: 0x003F48E8 File Offset: 0x003F2AE8
+	// Token: 0x0600AA56 RID: 43606 RVA: 0x003F709C File Offset: 0x003F529C
 	public static XmlText AddXmlText(this XmlNode _node, string _text)
 	{
 		XmlDocument xmlDocument;
@@ -249,20 +249,20 @@ public static class XmlExtensions
 		return xmlText;
 	}
 
-	// Token: 0x0600AA1E RID: 43550 RVA: 0x003F4920 File Offset: 0x003F2B20
+	// Token: 0x0600AA57 RID: 43607 RVA: 0x003F70D4 File Offset: 0x003F52D4
 	public static XmlElement SetAttrib(this XmlElement _element, string _name, string _value)
 	{
 		_element.SetAttribute(_name, _value);
 		return _element;
 	}
 
-	// Token: 0x0600AA1F RID: 43551 RVA: 0x003F492B File Offset: 0x003F2B2B
+	// Token: 0x0600AA58 RID: 43608 RVA: 0x003F70DF File Offset: 0x003F52DF
 	public static XmlElement AddXmlKeyValueProperty(this XmlNode _node, string _name, string _value)
 	{
 		return _node.AddXmlElement("property").SetAttrib("name", _name).SetAttrib("value", _value);
 	}
 
-	// Token: 0x0600AA20 RID: 43552 RVA: 0x003F494E File Offset: 0x003F2B4E
+	// Token: 0x0600AA59 RID: 43609 RVA: 0x003F7102 File Offset: 0x003F5302
 	public static bool TryGetAttribute(this XmlElement _element, string _name, out string _result)
 	{
 		if (!_element.HasAttribute(_name))

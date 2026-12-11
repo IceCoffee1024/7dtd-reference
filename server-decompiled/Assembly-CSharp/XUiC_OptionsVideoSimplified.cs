@@ -2,11 +2,11 @@
 using System.Runtime.CompilerServices;
 using UnityEngine.Scripting;
 
-// Token: 0x02000DD9 RID: 3545
+// Token: 0x02000DDA RID: 3546
 [Preserve]
 public class XUiC_OptionsVideoSimplified : XUiC_OptionsVideoBase
 {
-	// Token: 0x06006BD5 RID: 27605 RVA: 0x002A5D80 File Offset: 0x002A3F80
+	// Token: 0x06006BF7 RID: 27639 RVA: 0x002A71F0 File Offset: 0x002A53F0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void initUpscalerModeOptions()
 	{
@@ -36,7 +36,7 @@ public class XUiC_OptionsVideoSimplified : XUiC_OptionsVideoBase
 		this.optionUpscaler.IsChangedDelegate = () => this.comboUpscaler.SelectedIndex != XUiC_OptionsVideoSimplified.<initUpscalerModeOptions>g__GamePrefUpscalerModeIndex|3_4();
 	}
 
-	// Token: 0x06006BD6 RID: 27606 RVA: 0x002A5DFC File Offset: 0x002A3FFC
+	// Token: 0x06006BF8 RID: 27640 RVA: 0x002A726C File Offset: 0x002A546C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void initQualityPresetBasedOptions()
 	{
@@ -83,11 +83,11 @@ public class XUiC_OptionsVideoSimplified : XUiC_OptionsVideoBase
 	}
 
 	// Token: 0x14000097 RID: 151
-	// (add) Token: 0x06006BD7 RID: 27607 RVA: 0x002A5E60 File Offset: 0x002A4060
-	// (remove) Token: 0x06006BD8 RID: 27608 RVA: 0x002A5E94 File Offset: 0x002A4094
+	// (add) Token: 0x06006BF9 RID: 27641 RVA: 0x002A72D0 File Offset: 0x002A54D0
+	// (remove) Token: 0x06006BFA RID: 27642 RVA: 0x002A7304 File Offset: 0x002A5504
 	public static event Action OnSettingsChanged;
 
-	// Token: 0x06006BD9 RID: 27609 RVA: 0x002A5EC7 File Offset: 0x002A40C7
+	// Token: 0x06006BFB RID: 27643 RVA: 0x002A7337 File Offset: 0x002A5537
 	public override void Init()
 	{
 		base.Init();
@@ -96,21 +96,21 @@ public class XUiC_OptionsVideoSimplified : XUiC_OptionsVideoBase
 		this.initQualityPresetBasedOptions();
 	}
 
-	// Token: 0x06006BDA RID: 27610 RVA: 0x002A5EEB File Offset: 0x002A40EB
+	// Token: 0x06006BFC RID: 27644 RVA: 0x002A735B File Offset: 0x002A555B
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.updateCustomModeVisibility();
 	}
 
-	// Token: 0x06006BDB RID: 27611 RVA: 0x002A5EF9 File Offset: 0x002A40F9
+	// Token: 0x06006BFD RID: 27645 RVA: 0x002A7369 File Offset: 0x002A5569
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateCustomModeVisibility()
 	{
 		this.comboQualityPreset.MaxIndex = Math.Max(this.comboQualityPreset.SelectedIndex, 1);
 	}
 
-	// Token: 0x06006BDC RID: 27612 RVA: 0x002A5F17 File Offset: 0x002A4117
+	// Token: 0x06006BFE RID: 27646 RVA: 0x002A7387 File Offset: 0x002A5587
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void afterChangesSaved()
 	{
@@ -126,7 +126,7 @@ public class XUiC_OptionsVideoSimplified : XUiC_OptionsVideoBase
 		onSettingsChanged();
 	}
 
-	// Token: 0x06006BE3 RID: 27619 RVA: 0x002A5FE8 File Offset: 0x002A41E8
+	// Token: 0x06006C05 RID: 27653 RVA: 0x002A7458 File Offset: 0x002A5658
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static int <initUpscalerModeOptions>g__GamePrefUpscalerModeIndex|3_4()
@@ -151,7 +151,7 @@ public class XUiC_OptionsVideoSimplified : XUiC_OptionsVideoBase
 		return num;
 	}
 
-	// Token: 0x06006BE4 RID: 27620 RVA: 0x002A6018 File Offset: 0x002A4218
+	// Token: 0x06006C06 RID: 27654 RVA: 0x002A7488 File Offset: 0x002A5688
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int <initUpscalerModeOptions>g__SelectionToUpscalerMode|3_5()
@@ -176,46 +176,46 @@ public class XUiC_OptionsVideoSimplified : XUiC_OptionsVideoBase
 		return num;
 	}
 
-	// Token: 0x040052A1 RID: 21153
+	// Token: 0x040052B4 RID: 21172
 	[XuiBindComponent("OptionConsoleUpscaler", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_OptionEntryCustom optionUpscaler;
 
-	// Token: 0x040052A2 RID: 21154
+	// Token: 0x040052B5 RID: 21173
 	[XuiBindComponent("ConsoleUpscaler", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxList<string> comboUpscaler;
 
-	// Token: 0x040052A3 RID: 21155
+	// Token: 0x040052B6 RID: 21174
 	[XuiBindComponent("OptionQualityPreset", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_OptionEntryGamePrefIntIndex optionQualityPreset;
 
-	// Token: 0x040052A4 RID: 21156
+	// Token: 0x040052B7 RID: 21175
 	[XuiBindComponent("QualityPreset", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxList<string> comboQualityPreset;
 
-	// Token: 0x040052A5 RID: 21157
+	// Token: 0x040052B8 RID: 21176
 	public static string ID = "";
 
-	// Token: 0x02000DDA RID: 3546
+	// Token: 0x02000DDB RID: 3547
 	public enum UpscalerMode
 	{
-		// Token: 0x040052A8 RID: 21160
+		// Token: 0x040052BB RID: 21179
 		FSR3,
-		// Token: 0x040052A9 RID: 21161
+		// Token: 0x040052BC RID: 21180
 		Scale
 	}
 
-	// Token: 0x02000DDB RID: 3547
+	// Token: 0x02000DDC RID: 3548
 	public enum GraphicsMode
 	{
-		// Token: 0x040052AB RID: 21163
+		// Token: 0x040052BE RID: 21182
 		ConsolePerformance,
-		// Token: 0x040052AC RID: 21164
+		// Token: 0x040052BF RID: 21183
 		ConsoleQuality,
-		// Token: 0x040052AD RID: 21165
+		// Token: 0x040052C0 RID: 21184
 		ConsoleCustom
 	}
 }

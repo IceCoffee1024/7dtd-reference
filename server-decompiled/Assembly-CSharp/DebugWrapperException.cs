@@ -1,20 +1,20 @@
 ﻿using System;
 
-// Token: 0x02001405 RID: 5125
+// Token: 0x0200140A RID: 5130
 public class DebugWrapperException : Exception
 {
-	// Token: 0x0600A07B RID: 41083 RVA: 0x003C81BF File Offset: 0x003C63BF
+	// Token: 0x0600A0B4 RID: 41140 RVA: 0x003CA7B7 File Offset: 0x003C89B7
 	public DebugWrapperException()
 	{
 	}
 
-	// Token: 0x0600A07C RID: 41084 RVA: 0x003C81C7 File Offset: 0x003C63C7
+	// Token: 0x0600A0B5 RID: 41141 RVA: 0x003CA7BF File Offset: 0x003C89BF
 	public DebugWrapperException(string message)
 		: base(message)
 	{
 	}
 
-	// Token: 0x0600A07D RID: 41085 RVA: 0x003C81D0 File Offset: 0x003C63D0
+	// Token: 0x0600A0B6 RID: 41142 RVA: 0x003CA7C8 File Offset: 0x003C89C8
 	public DebugWrapperException(string message, Exception innerException)
 		: base(message, innerException)
 	{

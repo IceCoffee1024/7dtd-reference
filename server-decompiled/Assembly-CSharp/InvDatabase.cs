@@ -7,8 +7,8 @@ using UnityEngine;
 [AddComponentMenu("NGUI/Examples/Item Database")]
 public class InvDatabase : MonoBehaviour
 {
-	// Token: 0x1700001B RID: 27
-	// (get) Token: 0x06000176 RID: 374 RVA: 0x0000F498 File Offset: 0x0000D698
+	// Token: 0x1700001A RID: 26
+	// (get) Token: 0x06000175 RID: 373 RVA: 0x0000F2CC File Offset: 0x0000D4CC
 	public static InvDatabase[] list
 	{
 		get
@@ -22,21 +22,21 @@ public class InvDatabase : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06000177 RID: 375 RVA: 0x0000F4B6 File Offset: 0x0000D6B6
+	// Token: 0x06000176 RID: 374 RVA: 0x0000F2EA File Offset: 0x0000D4EA
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnEnable()
 	{
 		InvDatabase.mIsDirty = true;
 	}
 
-	// Token: 0x06000178 RID: 376 RVA: 0x0000F4B6 File Offset: 0x0000D6B6
+	// Token: 0x06000177 RID: 375 RVA: 0x0000F2EA File Offset: 0x0000D4EA
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDisable()
 	{
 		InvDatabase.mIsDirty = true;
 	}
 
-	// Token: 0x06000179 RID: 377 RVA: 0x0000F4C0 File Offset: 0x0000D6C0
+	// Token: 0x06000178 RID: 376 RVA: 0x0000F2F4 File Offset: 0x0000D4F4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public InvBaseItem GetItem(int id16)
 	{
@@ -54,7 +54,7 @@ public class InvDatabase : MonoBehaviour
 		return null;
 	}
 
-	// Token: 0x0600017A RID: 378 RVA: 0x0000F500 File Offset: 0x0000D700
+	// Token: 0x06000179 RID: 377 RVA: 0x0000F334 File Offset: 0x0000D534
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static InvDatabase GetDatabase(int dbID)
 	{
@@ -72,7 +72,7 @@ public class InvDatabase : MonoBehaviour
 		return null;
 	}
 
-	// Token: 0x0600017B RID: 379 RVA: 0x0000F538 File Offset: 0x0000D738
+	// Token: 0x0600017A RID: 378 RVA: 0x0000F36C File Offset: 0x0000D56C
 	public static InvBaseItem FindByID(int id32)
 	{
 		InvDatabase database = InvDatabase.GetDatabase(id32 >> 16);
@@ -83,7 +83,7 @@ public class InvDatabase : MonoBehaviour
 		return database.GetItem(id32 & 65535);
 	}
 
-	// Token: 0x0600017C RID: 380 RVA: 0x0000F568 File Offset: 0x0000D768
+	// Token: 0x0600017B RID: 379 RVA: 0x0000F39C File Offset: 0x0000D59C
 	public static InvBaseItem FindByName(string exact)
 	{
 		int i = 0;
@@ -107,7 +107,7 @@ public class InvDatabase : MonoBehaviour
 		return null;
 	}
 
-	// Token: 0x0600017D RID: 381 RVA: 0x0000F5CC File Offset: 0x0000D7CC
+	// Token: 0x0600017C RID: 380 RVA: 0x0000F400 File Offset: 0x0000D600
 	public static int FindItemID(InvBaseItem item)
 	{
 		int i = 0;

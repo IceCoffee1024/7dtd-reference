@@ -4,7 +4,7 @@ using UnityEngine;
 // Token: 0x020000BD RID: 189
 public class ArchetypePreviewIKController : MonoBehaviour
 {
-	// Token: 0x060003AF RID: 943 RVA: 0x0001AFE0 File Offset: 0x000191E0
+	// Token: 0x060003AE RID: 942 RVA: 0x0001AE28 File Offset: 0x00019028
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
@@ -17,7 +17,7 @@ public class ArchetypePreviewIKController : MonoBehaviour
 		this.rightFootRot = transform2.rotation;
 	}
 
-	// Token: 0x060003B0 RID: 944 RVA: 0x0001B050 File Offset: 0x00019250
+	// Token: 0x060003AF RID: 943 RVA: 0x0001AE98 File Offset: 0x00019098
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnAnimatorIK()
 	{

@@ -3,10 +3,10 @@ using UnityEngine;
 
 namespace JBooth.MicroSplat
 {
-	// Token: 0x02001D9D RID: 7581
+	// Token: 0x02001DC3 RID: 7619
 	public class MicroSplatRuntimeUtil
 	{
-		// Token: 0x0600E030 RID: 57392 RVA: 0x004FCE0C File Offset: 0x004FB00C
+		// Token: 0x0600E111 RID: 57617 RVA: 0x00501A04 File Offset: 0x004FFC04
 		public static Vector2 UnityUVScaleToUVScale(Vector2 uv, Terrain t)
 		{
 			float x = t.terrainData.size.x;
@@ -16,7 +16,7 @@ namespace JBooth.MicroSplat
 			return uv;
 		}
 
-		// Token: 0x0600E031 RID: 57393 RVA: 0x004FCE68 File Offset: 0x004FB068
+		// Token: 0x0600E112 RID: 57618 RVA: 0x00501A60 File Offset: 0x004FFC60
 		public static Vector2 UVScaleToUnityUVScale(Vector2 uv, Terrain t)
 		{
 			float x = t.terrainData.size.x;

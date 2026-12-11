@@ -2,16 +2,16 @@
 using System.IO;
 using Noemax.GZip;
 
-// Token: 0x02000BB3 RID: 2995
+// Token: 0x02000BB4 RID: 2996
 public class RegionFileChunkWriter
 {
-	// Token: 0x060059FB RID: 23035 RVA: 0x0022936B File Offset: 0x0022756B
+	// Token: 0x06005A1B RID: 23067 RVA: 0x0022A66B File Offset: 0x0022886B
 	public RegionFileChunkWriter(RegionFileAccessAbstract regionFileAccess)
 	{
 		this.regionFileAccess = regionFileAccess;
 	}
 
-	// Token: 0x060059FC RID: 23036 RVA: 0x0022938C File Offset: 0x0022758C
+	// Token: 0x06005A1C RID: 23068 RVA: 0x0022A68C File Offset: 0x0022888C
 	public void WriteStreamCompressed(string dir, int chunkX, int chunkZ, string ext, MemoryStream memoryStream)
 	{
 		Stream outputStream = this.regionFileAccess.GetOutputStream(dir, chunkX, chunkZ, ext);
@@ -31,19 +31,19 @@ public class RegionFileChunkWriter
 		outputStream.Close();
 	}
 
-	// Token: 0x040045EB RID: 17899
+	// Token: 0x040045FC RID: 17916
 	[PublicizedFrom(EAccessModifier.Private)]
 	public RegionFileAccessAbstract regionFileAccess;
 
-	// Token: 0x040045EC RID: 17900
+	// Token: 0x040045FD RID: 17917
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Stream innerSaveStream;
 
-	// Token: 0x040045ED RID: 17901
+	// Token: 0x040045FE RID: 17918
 	[PublicizedFrom(EAccessModifier.Private)]
 	public DeflateOutputStream zipSaveStream;
 
-	// Token: 0x040045EE RID: 17902
+	// Token: 0x040045FF RID: 17919
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte[] saveBuffer = new byte[4096];
 }

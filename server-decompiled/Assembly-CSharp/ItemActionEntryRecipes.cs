@@ -2,23 +2,23 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000D79 RID: 3449
+// Token: 0x02000D7A RID: 3450
 [Preserve]
 public class ItemActionEntryRecipes : BaseItemActionEntry
 {
-	// Token: 0x0600683D RID: 26685 RVA: 0x002956F0 File Offset: 0x002938F0
+	// Token: 0x0600685F RID: 26719 RVA: 0x00296AE0 File Offset: 0x00294CE0
 	public ItemActionEntryRecipes(XUiController _controller)
 		: base(_controller, "lblContextActionRecipes", "ui_game_symbol_hammer", BaseItemActionEntry.GamepadShortCut.DPadLeft, "crafting/craft_click_craft", "ui/ui_denied")
 	{
 	}
 
-	// Token: 0x0600683E RID: 26686 RVA: 0x0029570E File Offset: 0x0029390E
+	// Token: 0x06006860 RID: 26720 RVA: 0x00296AFE File Offset: 0x00294CFE
 	public override void RefreshEnabled()
 	{
 		base.Enabled = true;
 	}
 
-	// Token: 0x0600683F RID: 26687 RVA: 0x00295718 File Offset: 0x00293918
+	// Token: 0x06006861 RID: 26721 RVA: 0x00296B08 File Offset: 0x00294D08
 	public override void OnActivated()
 	{
 		XUi xui = base.ItemController.xui;

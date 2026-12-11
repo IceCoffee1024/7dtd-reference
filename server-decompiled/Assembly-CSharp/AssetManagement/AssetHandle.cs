@@ -3,11 +3,11 @@ using UnityEngine;
 
 namespace AssetManagement
 {
-	// Token: 0x02001B85 RID: 7045
+	// Token: 0x02001B97 RID: 7063
 	public class AssetHandle<T> where T : global::UnityEngine.Object
 	{
-		// Token: 0x17001A84 RID: 6788
-		// (get) Token: 0x0600D30F RID: 54031 RVA: 0x004C8ECC File Offset: 0x004C70CC
+		// Token: 0x17001A9A RID: 6810
+		// (get) Token: 0x0600D37F RID: 54143 RVA: 0x004CC2BC File Offset: 0x004CA4BC
 		public T Asset
 		{
 			get
@@ -21,20 +21,20 @@ namespace AssetManagement
 			}
 		}
 
-		// Token: 0x0600D310 RID: 54032 RVA: 0x004C8EF2 File Offset: 0x004C70F2
+		// Token: 0x0600D380 RID: 54144 RVA: 0x004CC2E2 File Offset: 0x004CA4E2
 		public bool IsValid()
 		{
 			return this.loadHandle != null;
 		}
 
-		// Token: 0x0600D311 RID: 54033 RVA: 0x004C8EFD File Offset: 0x004C70FD
+		// Token: 0x0600D381 RID: 54145 RVA: 0x004CC2ED File Offset: 0x004CA4ED
 		public bool IsComplete()
 		{
 			LoadManager.AssetRequestTask<T> assetRequestTask = this.loadHandle;
 			return assetRequestTask == null || assetRequestTask.IsDone;
 		}
 
-		// Token: 0x0600D312 RID: 54034 RVA: 0x004C8F10 File Offset: 0x004C7110
+		// Token: 0x0600D382 RID: 54146 RVA: 0x004CC300 File Offset: 0x004CA500
 		public AssetHandle(AssetManager manager, string uri, LoadManager.AssetRequestTask<T> loadHandle)
 		{
 			this.manager = manager;
@@ -42,7 +42,7 @@ namespace AssetManagement
 			this.loadHandle = loadHandle;
 		}
 
-		// Token: 0x0600D313 RID: 54035 RVA: 0x004C8F2D File Offset: 0x004C712D
+		// Token: 0x0600D383 RID: 54147 RVA: 0x004CC31D File Offset: 0x004CA51D
 		public void WaitForComplete()
 		{
 			if (!this.IsValid())
@@ -52,7 +52,7 @@ namespace AssetManagement
 			this.loadHandle.WaitForComplete();
 		}
 
-		// Token: 0x0600D314 RID: 54036 RVA: 0x004C8F44 File Offset: 0x004C7144
+		// Token: 0x0600D384 RID: 54148 RVA: 0x004CC334 File Offset: 0x004CA534
 		public InstanceHandle<T> CreateInstance()
 		{
 			if (!this.IsValid())
@@ -66,7 +66,7 @@ namespace AssetManagement
 			return this.manager.TrackInstance<T>(this.Uri, global::UnityEngine.Object.Instantiate<T>(this.Asset));
 		}
 
-		// Token: 0x0600D315 RID: 54037 RVA: 0x004C8FB8 File Offset: 0x004C71B8
+		// Token: 0x0600D385 RID: 54149 RVA: 0x004CC3A8 File Offset: 0x004CA5A8
 		public void Release()
 		{
 			if (this.loadHandle == null)
@@ -79,14 +79,14 @@ namespace AssetManagement
 			this.loadHandle = null;
 		}
 
-		// Token: 0x0400A099 RID: 41113
+		// Token: 0x0400A104 RID: 41220
 		public readonly string Uri;
 
-		// Token: 0x0400A09A RID: 41114
+		// Token: 0x0400A105 RID: 41221
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly AssetManager manager;
 
-		// Token: 0x0400A09B RID: 41115
+		// Token: 0x0400A106 RID: 41222
 		[PublicizedFrom(EAccessModifier.Private)]
 		public LoadManager.AssetRequestTask<T> loadHandle;
 	}

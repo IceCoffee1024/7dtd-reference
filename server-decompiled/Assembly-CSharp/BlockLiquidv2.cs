@@ -6,32 +6,32 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockLiquidv2 : Block
 {
-	// Token: 0x06000806 RID: 2054 RVA: 0x00038CC5 File Offset: 0x00036EC5
+	// Token: 0x0600080B RID: 2059 RVA: 0x00038C5D File Offset: 0x00036E5D
 	public BlockLiquidv2()
 	{
 		this.IsRandomlyTick = false;
 	}
 
-	// Token: 0x06000807 RID: 2055 RVA: 0x000337A3 File Offset: 0x000319A3
+	// Token: 0x0600080C RID: 2060 RVA: 0x0003373B File Offset: 0x0003193B
 	public override void LateInit()
 	{
 		base.LateInit();
 	}
 
-	// Token: 0x06000808 RID: 2056 RVA: 0x00038CD4 File Offset: 0x00036ED4
+	// Token: 0x0600080D RID: 2061 RVA: 0x00038C6C File Offset: 0x00036E6C
 	public override int OnBlockDamaged(WorldBase _world, BlockValueRef _bvRef, BlockValue _blockValue, int _damagePoints, int _entityIdThatDamaged, ItemActionAttack.AttackHitInfo _attackHitInfo, bool _bUseHarvestTool, bool _bBypassMaxDamage, int _recDepth = 0)
 	{
 		_damagePoints = 0;
 		return base.OnBlockDamaged(_world, _bvRef, _blockValue, _damagePoints, _entityIdThatDamaged, _attackHitInfo, _bUseHarvestTool, _bBypassMaxDamage, _recDepth);
 	}
 
-	// Token: 0x06000809 RID: 2057 RVA: 0x00038CF9 File Offset: 0x00036EF9
+	// Token: 0x0600080E RID: 2062 RVA: 0x00038C91 File Offset: 0x00036E91
 	public override bool IsHealthShownInUI(HitInfoDetails _hit, BlockValue _bv)
 	{
 		return _bv.damage > 0;
 	}
 
-	// Token: 0x0600080A RID: 2058 RVA: 0x00038D04 File Offset: 0x00036F04
+	// Token: 0x0600080F RID: 2063 RVA: 0x00038C9C File Offset: 0x00036E9C
 	public override void OnNeighborBlockChange(WorldBase world, Vector3i _myBlockPos, BlockValue _myBlockValue, Vector3i _blockPosThatChanged, BlockValue _newNeighborBlockValue, BlockValue _oldNeighborBlockValue)
 	{
 		base.OnNeighborBlockChange(world, _myBlockPos, _myBlockValue, _blockPosThatChanged, _newNeighborBlockValue, _oldNeighborBlockValue);
@@ -71,25 +71,25 @@ public class BlockLiquidv2 : Block
 		this.ChangeThis(world, _myBlockValue, _myBlockPos, BlockLiquidv2.UpdateID.Awake, BlockLiquidv2.Emissions(_myBlockValue), BlockLiquidv2.Evap(_myBlockValue), BlockLiquidv2.FlowDirection.None);
 	}
 
-	// Token: 0x0600080B RID: 2059 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06000810 RID: 2064 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool IsMovementBlocked(IBlockAccess world, Vector3i _blockPos, BlockValue _blockValue, BlockFace crossingFace)
 	{
 		return false;
 	}
 
-	// Token: 0x0600080C RID: 2060 RVA: 0x00038E87 File Offset: 0x00037087
+	// Token: 0x06000811 RID: 2065 RVA: 0x00038E1F File Offset: 0x0003701F
 	public override ulong GetTickRate()
 	{
 		return 1UL;
 	}
 
-	// Token: 0x0600080D RID: 2061 RVA: 0x00038E8B File Offset: 0x0003708B
+	// Token: 0x06000812 RID: 2066 RVA: 0x00038E23 File Offset: 0x00037023
 	public static void UpdateTime()
 	{
 		BlockLiquidv2.currentTime = Time.time;
 	}
 
-	// Token: 0x0600080E RID: 2062 RVA: 0x00038E98 File Offset: 0x00037098
+	// Token: 0x06000813 RID: 2067 RVA: 0x00038E30 File Offset: 0x00037030
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool CheckUpdate()
 	{
@@ -102,21 +102,21 @@ public class BlockLiquidv2 : Block
 		return BlockLiquidv2.blockUpdates <= BlockLiquidv2.blockUpdatesPerSecond / 2;
 	}
 
-	// Token: 0x0600080F RID: 2063 RVA: 0x00038EE4 File Offset: 0x000370E4
+	// Token: 0x06000814 RID: 2068 RVA: 0x00038E7C File Offset: 0x0003707C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ChangeThis(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, BlockLiquidv2.UpdateID _blockState)
 	{
 		this.ChangeThis(_world, _blockValue, _blockPos, _blockState, BlockLiquidv2.Emissions(_blockValue), BlockLiquidv2.Evap(_blockValue), BlockLiquidv2.Flow(_blockValue));
 	}
 
-	// Token: 0x06000810 RID: 2064 RVA: 0x00038F03 File Offset: 0x00037103
+	// Token: 0x06000815 RID: 2069 RVA: 0x00038E9B File Offset: 0x0003709B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ChangeThis(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, BlockLiquidv2.UpdateID _blockState, int _emissions, int _evaporation)
 	{
 		this.ChangeThis(_world, _blockValue, _blockPos, _blockState, _emissions, 0, BlockLiquidv2.Flow(_blockValue));
 	}
 
-	// Token: 0x06000811 RID: 2065 RVA: 0x00038F1C File Offset: 0x0003711C
+	// Token: 0x06000816 RID: 2070 RVA: 0x00038EB4 File Offset: 0x000370B4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ChangeThis(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, BlockLiquidv2.UpdateID _blockState, int _emissions, int _evaporation, BlockLiquidv2.FlowDirection _flowDirection)
 	{
@@ -150,7 +150,7 @@ public class BlockLiquidv2 : Block
 		}
 	}
 
-	// Token: 0x06000812 RID: 2066 RVA: 0x00038FD0 File Offset: 0x000371D0
+	// Token: 0x06000817 RID: 2071 RVA: 0x00038F68 File Offset: 0x00037168
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ChangeToAir(WorldBase _world, Vector3i _blockPos)
 	{
@@ -165,14 +165,14 @@ public class BlockLiquidv2 : Block
 		}
 	}
 
-	// Token: 0x06000813 RID: 2067 RVA: 0x00039040 File Offset: 0x00037240
+	// Token: 0x06000818 RID: 2072 RVA: 0x00038FD8 File Offset: 0x000371D8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockLiquidv2.UpdateID State(BlockValue _blockValue)
 	{
 		return (BlockLiquidv2.UpdateID)_blockValue.meta;
 	}
 
-	// Token: 0x06000814 RID: 2068 RVA: 0x00039049 File Offset: 0x00037249
+	// Token: 0x06000819 RID: 2073 RVA: 0x00038FE1 File Offset: 0x000371E1
 	public static int Emissions(BlockValue _blockValue)
 	{
 		if (_blockValue.rotation != 8)
@@ -182,7 +182,7 @@ public class BlockLiquidv2 : Block
 		return (int)_blockValue.meta2;
 	}
 
-	// Token: 0x06000815 RID: 2069 RVA: 0x00039062 File Offset: 0x00037262
+	// Token: 0x0600081A RID: 2074 RVA: 0x00038FFA File Offset: 0x000371FA
 	public static int Evap(BlockValue _blockValue)
 	{
 		if (_blockValue.damage <= 45)
@@ -192,7 +192,7 @@ public class BlockLiquidv2 : Block
 		return 0;
 	}
 
-	// Token: 0x06000816 RID: 2070 RVA: 0x00039076 File Offset: 0x00037276
+	// Token: 0x0600081B RID: 2075 RVA: 0x0003900E File Offset: 0x0003720E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void IncEvap(ref BlockValue _blockValue)
 	{
@@ -203,7 +203,7 @@ public class BlockLiquidv2 : Block
 		_blockValue.damage++;
 	}
 
-	// Token: 0x06000817 RID: 2071 RVA: 0x00039094 File Offset: 0x00037294
+	// Token: 0x0600081C RID: 2076 RVA: 0x0003902C File Offset: 0x0003722C
 	public static BlockLiquidv2.FlowDirection Flow(BlockValue _blockValue)
 	{
 		if (_blockValue.damage > 50)
@@ -213,7 +213,7 @@ public class BlockLiquidv2 : Block
 		return BlockLiquidv2.FlowDirection.None;
 	}
 
-	// Token: 0x06000818 RID: 2072 RVA: 0x000390AC File Offset: 0x000372AC
+	// Token: 0x0600081D RID: 2077 RVA: 0x00039044 File Offset: 0x00037244
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i GetFlowDirection(BlockLiquidv2.FlowDirection _flowDirection)
 	{
@@ -236,14 +236,14 @@ public class BlockLiquidv2 : Block
 		return zero;
 	}
 
-	// Token: 0x06000819 RID: 2073 RVA: 0x00039100 File Offset: 0x00037300
+	// Token: 0x0600081E RID: 2078 RVA: 0x00039098 File Offset: 0x00037298
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsAir(BlockValue _blockValue)
 	{
 		return _blockValue.isair;
 	}
 
-	// Token: 0x0600081A RID: 2074 RVA: 0x0003910C File Offset: 0x0003730C
+	// Token: 0x0600081F RID: 2079 RVA: 0x000390A4 File Offset: 0x000372A4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsPlant(BlockValue _blockValue)
 	{
@@ -256,7 +256,7 @@ public class BlockLiquidv2 : Block
 		return block.blockMaterial.IsPlant;
 	}
 
-	// Token: 0x0600081B RID: 2075 RVA: 0x00039154 File Offset: 0x00037354
+	// Token: 0x06000820 RID: 2080 RVA: 0x000390EC File Offset: 0x000372EC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool HasHoles(BlockValue _blockValue)
 	{
@@ -289,14 +289,14 @@ public class BlockLiquidv2 : Block
 		return false;
 	}
 
-	// Token: 0x0600081C RID: 2076 RVA: 0x0003926C File Offset: 0x0003746C
+	// Token: 0x06000821 RID: 2081 RVA: 0x00039204 File Offset: 0x00037404
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsWater(BlockValue _blockValue)
 	{
 		return _blockValue.type == this.blockID;
 	}
 
-	// Token: 0x0600081D RID: 2077 RVA: 0x0003927D File Offset: 0x0003747D
+	// Token: 0x06000822 RID: 2082 RVA: 0x00039215 File Offset: 0x00037415
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockLiquidv2.FlowDirection GetFlowDirection(Vector3i _dir)
 	{
@@ -319,7 +319,7 @@ public class BlockLiquidv2 : Block
 		return BlockLiquidv2.FlowDirection.None;
 	}
 
-	// Token: 0x0600081E RID: 2078 RVA: 0x000392AC File Offset: 0x000374AC
+	// Token: 0x06000823 RID: 2083 RVA: 0x00039244 File Offset: 0x00037444
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockValue GetBlock(WorldBase _world, Vector3i _blockPos)
 	{
@@ -331,7 +331,7 @@ public class BlockLiquidv2 : Block
 		return block;
 	}
 
-	// Token: 0x0600081F RID: 2079 RVA: 0x000392EC File Offset: 0x000374EC
+	// Token: 0x06000824 RID: 2084 RVA: 0x00039284 File Offset: 0x00037484
 	public override void DoExchangeAction(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, string _action, int _itemCount)
 	{
 		if (_blockValue.rotation != 8)
@@ -413,7 +413,7 @@ public class BlockLiquidv2 : Block
 		}
 	}
 
-	// Token: 0x06000820 RID: 2080 RVA: 0x000394B4 File Offset: 0x000376B4
+	// Token: 0x06000825 RID: 2085 RVA: 0x0003944C File Offset: 0x0003764C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool CheckDeepWater_Expensive(WorldBase world, Vector3i _blockPos)
 	{
@@ -432,7 +432,7 @@ public class BlockLiquidv2 : Block
 		return num >= 6;
 	}
 
-	// Token: 0x06000821 RID: 2081 RVA: 0x00039524 File Offset: 0x00037724
+	// Token: 0x06000826 RID: 2086 RVA: 0x000394BC File Offset: 0x000376BC
 	public override bool UpdateTick(WorldBase world, Vector3i _blockPos, BlockValue _blockValue, bool _bRandomTick, ulong _ticksIfLoaded, GameRandom _rnd)
 	{
 		if (this.State(_blockValue) == BlockLiquidv2.UpdateID.Sleep)
@@ -756,7 +756,7 @@ public class BlockLiquidv2 : Block
 		return true;
 	}
 
-	// Token: 0x06000822 RID: 2082 RVA: 0x00039EFC File Offset: 0x000380FC
+	// Token: 0x06000827 RID: 2087 RVA: 0x00039E94 File Offset: 0x00038094
 	public override void OnBlockAdded(WorldBase world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue, PlatformUserIdentifierAbs _addedByPlayer)
 	{
 		base.OnBlockAdded(world, _chunk, _blockPos, _blockValue, _addedByPlayer);
@@ -785,7 +785,7 @@ public class BlockLiquidv2 : Block
 		}
 	}
 
-	// Token: 0x06000823 RID: 2083 RVA: 0x00039FB4 File Offset: 0x000381B4
+	// Token: 0x06000828 RID: 2088 RVA: 0x00039F4C File Offset: 0x0003814C
 	public static void WaterDataToPlaceholderBlock(WaterValue _data, out BlockValue _bv)
 	{
 		if ((float)_data.GetMass() > 195f)
@@ -801,7 +801,7 @@ public class BlockLiquidv2 : Block
 		_bv = BlockValue.Air;
 	}
 
-	// Token: 0x06000824 RID: 2084 RVA: 0x0003A010 File Offset: 0x00038210
+	// Token: 0x06000829 RID: 2089 RVA: 0x00039FA8 File Offset: 0x000381A8
 	public static void WaterDataToBlockValue(WaterValue _data, out BlockValue _bv)
 	{
 		if ((float)_data.GetMass() > 195f)
@@ -817,19 +817,19 @@ public class BlockLiquidv2 : Block
 		_bv = BlockValue.Air;
 	}
 
-	// Token: 0x06000825 RID: 2085 RVA: 0x0003A06B File Offset: 0x0003826B
+	// Token: 0x0600082A RID: 2090 RVA: 0x0003A003 File Offset: 0x00038203
 	public static void SetBlockState(ref BlockValue _blockValue, BlockLiquidv2.UpdateID _blockState)
 	{
 		_blockValue.meta = (byte)_blockState;
 	}
 
-	// Token: 0x06000826 RID: 2086 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600082B RID: 2091 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetWaterRPC()
 	{
 	}
 
-	// Token: 0x06000827 RID: 2087 RVA: 0x0003A078 File Offset: 0x00038278
+	// Token: 0x0600082C RID: 2092 RVA: 0x0003A010 File Offset: 0x00038210
 	// Note: this type is marked as 'beforefieldinit'.
 	[PublicizedFrom(EAccessModifier.Private)]
 	static BlockLiquidv2()
@@ -871,70 +871,70 @@ public class BlockLiquidv2 : Block
 		BlockLiquidv2.currentTime = 0f;
 	}
 
-	// Token: 0x04000932 RID: 2354
-	public static Color Color = new Color32(0, 105, 148, byte.MaxValue);
-
-	// Token: 0x04000933 RID: 2355
-	[PublicizedFrom(EAccessModifier.Private)]
-	public static int fallSet = 0;
-
 	// Token: 0x04000934 RID: 2356
-	[PublicizedFrom(EAccessModifier.Private)]
-	public static int MAX_EMISSIONS = 3;
+	public static Color Color = new Color32(0, 105, 148, byte.MaxValue);
 
 	// Token: 0x04000935 RID: 2357
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const int ZERO_EMISSIONS = 0;
+	public static int fallSet = 0;
 
 	// Token: 0x04000936 RID: 2358
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const int ZERO_EVAPORATION = 0;
+	public static int MAX_EMISSIONS = 3;
 
 	// Token: 0x04000937 RID: 2359
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const int AUTO_GENERATED = 8;
+	public const int ZERO_EMISSIONS = 0;
 
 	// Token: 0x04000938 RID: 2360
-	public static int blockUpdatesPerSecond = 16;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public const int ZERO_EVAPORATION = 0;
 
 	// Token: 0x04000939 RID: 2361
-	public static int blockUpdates = 0;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public const int AUTO_GENERATED = 8;
 
 	// Token: 0x0400093A RID: 2362
+	public static int blockUpdatesPerSecond = 16;
+
+	// Token: 0x0400093B RID: 2363
+	public static int blockUpdates = 0;
+
+	// Token: 0x0400093C RID: 2364
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float blockUpdateTimer = 0f;
 
-	// Token: 0x0400093B RID: 2363
+	// Token: 0x0400093D RID: 2365
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Vector3i[,] fallDirsSet;
 
-	// Token: 0x0400093C RID: 2364
+	// Token: 0x0400093E RID: 2366
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float currentTime;
 
 	// Token: 0x0200012F RID: 303
 	public enum UpdateID
 	{
-		// Token: 0x0400093E RID: 2366
-		Sleep,
-		// Token: 0x0400093F RID: 2367
-		Evaporate,
 		// Token: 0x04000940 RID: 2368
+		Sleep,
+		// Token: 0x04000941 RID: 2369
+		Evaporate,
+		// Token: 0x04000942 RID: 2370
 		Awake
 	}
 
 	// Token: 0x02000130 RID: 304
 	public enum FlowDirection
 	{
-		// Token: 0x04000942 RID: 2370
-		None,
-		// Token: 0x04000943 RID: 2371
-		North,
 		// Token: 0x04000944 RID: 2372
-		East,
+		None,
 		// Token: 0x04000945 RID: 2373
-		South,
+		North,
 		// Token: 0x04000946 RID: 2374
+		East,
+		// Token: 0x04000947 RID: 2375
+		South,
+		// Token: 0x04000948 RID: 2376
 		West
 	}
 }

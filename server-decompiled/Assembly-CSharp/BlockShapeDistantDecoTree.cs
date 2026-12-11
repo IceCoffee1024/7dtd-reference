@@ -6,13 +6,13 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockShapeDistantDecoTree : BlockShapeDistantDeco
 {
-	// Token: 0x06000CC6 RID: 3270 RVA: 0x0005080F File Offset: 0x0004EA0F
+	// Token: 0x06000CD0 RID: 3280 RVA: 0x00050887 File Offset: 0x0004EA87
 	public BlockShapeDistantDecoTree()
 	{
 		this.Has45DegreeRotations = true;
 	}
 
-	// Token: 0x06000CC7 RID: 3271 RVA: 0x00050820 File Offset: 0x0004EA20
+	// Token: 0x06000CD1 RID: 3281 RVA: 0x00050898 File Offset: 0x0004EA98
 	public override void OnBlockEntityTransformAfterActivated(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, BlockEntityData _ebcd)
 	{
 		if (!DecoManager.Instance.IsEnabled)
@@ -35,7 +35,7 @@ public class BlockShapeDistantDecoTree : BlockShapeDistantDeco
 		}
 	}
 
-	// Token: 0x06000CC8 RID: 3272 RVA: 0x000508B1 File Offset: 0x0004EAB1
+	// Token: 0x06000CD2 RID: 3282 RVA: 0x00050929 File Offset: 0x0004EB29
 	public override void OnBlockRemoved(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		if (!DecoManager.Instance.IsEnabled)

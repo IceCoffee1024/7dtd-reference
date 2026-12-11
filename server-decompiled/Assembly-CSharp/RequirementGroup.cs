@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x0200066D RID: 1645
+// Token: 0x0200066C RID: 1644
 public sealed class RequirementGroup
 {
-	// Token: 0x0600351E RID: 13598 RVA: 0x0015FF26 File Offset: 0x0015E126
+	// Token: 0x06003535 RID: 13621 RVA: 0x001604FE File Offset: 0x0015E6FE
 	public RequirementGroup(RequirementGroup.Op _op, List<IRequirement> _reqs, List<RequirementGroup> _groups)
 	{
 		this.op = _op;
@@ -12,7 +12,7 @@ public sealed class RequirementGroup
 		this.groups = _groups;
 	}
 
-	// Token: 0x0600351F RID: 13599 RVA: 0x0015FF44 File Offset: 0x0015E144
+	// Token: 0x06003536 RID: 13622 RVA: 0x0016051C File Offset: 0x0015E71C
 	public bool IsValid(MinEventParams _params)
 	{
 		RequirementGroup.Op op = this.op;
@@ -35,7 +35,7 @@ public sealed class RequirementGroup
 		return flag;
 	}
 
-	// Token: 0x06003520 RID: 13600 RVA: 0x0015FF80 File Offset: 0x0015E180
+	// Token: 0x06003537 RID: 13623 RVA: 0x00160558 File Offset: 0x0015E758
 	public void GetInfoStrings(ref List<string> list)
 	{
 		if (this.reqs != null)
@@ -62,7 +62,7 @@ public sealed class RequirementGroup
 		}
 	}
 
-	// Token: 0x06003521 RID: 13601 RVA: 0x00160014 File Offset: 0x0015E214
+	// Token: 0x06003538 RID: 13624 RVA: 0x001605EC File Offset: 0x0015E7EC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool EvalAnd(MinEventParams _params)
 	{
@@ -93,7 +93,7 @@ public sealed class RequirementGroup
 		return true;
 	}
 
-	// Token: 0x06003522 RID: 13602 RVA: 0x001600B8 File Offset: 0x0015E2B8
+	// Token: 0x06003539 RID: 13625 RVA: 0x00160690 File Offset: 0x0015E890
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool EvalOr(MinEventParams _params)
 	{
@@ -123,24 +123,24 @@ public sealed class RequirementGroup
 		return !flag;
 	}
 
-	// Token: 0x04002B23 RID: 11043
+	// Token: 0x04002B2D RID: 11053
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly RequirementGroup.Op op;
 
-	// Token: 0x04002B24 RID: 11044
+	// Token: 0x04002B2E RID: 11054
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<IRequirement> reqs;
 
-	// Token: 0x04002B25 RID: 11045
+	// Token: 0x04002B2F RID: 11055
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<RequirementGroup> groups;
 
-	// Token: 0x0200066E RID: 1646
+	// Token: 0x0200066D RID: 1645
 	public enum Op
 	{
-		// Token: 0x04002B27 RID: 11047
+		// Token: 0x04002B31 RID: 11057
 		And,
-		// Token: 0x04002B28 RID: 11048
+		// Token: 0x04002B32 RID: 11058
 		Or
 	}
 }

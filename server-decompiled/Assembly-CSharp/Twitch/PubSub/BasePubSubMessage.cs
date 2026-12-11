@@ -2,24 +2,24 @@
 
 namespace Twitch.PubSub
 {
-	// Token: 0x020018D5 RID: 6357
+	// Token: 0x020018E5 RID: 6373
 	public class BasePubSubMessage
 	{
-		// Token: 0x17001898 RID: 6296
-		// (get) Token: 0x0600C3C6 RID: 50118 RVA: 0x0048113B File Offset: 0x0047F33B
-		// (set) Token: 0x0600C3C7 RID: 50119 RVA: 0x00481143 File Offset: 0x0047F343
+		// Token: 0x170018AE RID: 6318
+		// (get) Token: 0x0600C42C RID: 50220 RVA: 0x0048424B File Offset: 0x0048244B
+		// (set) Token: 0x0600C42D RID: 50221 RVA: 0x00484253 File Offset: 0x00482453
 		public string type
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001899 RID: 6297
-		// (get) Token: 0x0600C3C8 RID: 50120 RVA: 0x0048114C File Offset: 0x0047F34C
-		// (set) Token: 0x0600C3C9 RID: 50121 RVA: 0x00481154 File Offset: 0x0047F354
+		// Token: 0x170018AF RID: 6319
+		// (get) Token: 0x0600C42E RID: 50222 RVA: 0x0048425C File Offset: 0x0048245C
+		// (set) Token: 0x0600C42F RID: 50223 RVA: 0x00484264 File Offset: 0x00482464
 		public string nonce { get; set; } = Guid.NewGuid().ToString().Replace("-", "");
 
-		// Token: 0x0600C3CA RID: 50122 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600C430 RID: 50224 RVA: 0x000027FC File Offset: 0x000009FC
 		public virtual void ReceiveData(string data)
 		{
 		}

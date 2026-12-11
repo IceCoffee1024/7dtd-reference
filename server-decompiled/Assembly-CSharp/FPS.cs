@@ -1,17 +1,17 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001433 RID: 5171
+// Token: 0x02001438 RID: 5176
 public class FPS
 {
-	// Token: 0x0600A1D7 RID: 41431 RVA: 0x003CD019 File Offset: 0x003CB219
+	// Token: 0x0600A210 RID: 41488 RVA: 0x003CF64D File Offset: 0x003CD84D
 	public FPS(float _restartTime)
 	{
 		this.restartTime = _restartTime;
 		this.timeleft = _restartTime;
 	}
 
-	// Token: 0x0600A1D8 RID: 41432 RVA: 0x003CD03C File Offset: 0x003CB23C
+	// Token: 0x0600A211 RID: 41489 RVA: 0x003CF670 File Offset: 0x003CD870
 	public bool Update()
 	{
 		this.timeleft -= Time.unscaledDeltaTime;
@@ -28,22 +28,22 @@ public class FPS
 		return false;
 	}
 
-	// Token: 0x040079EB RID: 31211
+	// Token: 0x04007A0F RID: 31247
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float accum;
 
-	// Token: 0x040079EC RID: 31212
+	// Token: 0x04007A10 RID: 31248
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int frames;
 
-	// Token: 0x040079ED RID: 31213
+	// Token: 0x04007A11 RID: 31249
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float timeleft;
 
-	// Token: 0x040079EE RID: 31214
+	// Token: 0x04007A12 RID: 31250
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float restartTime = 0.5f;
 
-	// Token: 0x040079EF RID: 31215
+	// Token: 0x04007A13 RID: 31251
 	public float Counter;
 }

@@ -6,32 +6,32 @@ using Webserver.Permissions;
 
 namespace Webserver.Commands
 {
-	// Token: 0x02001B6B RID: 7019
+	// Token: 0x02001B7D RID: 7037
 	[Preserve]
 	public class WebTokens : ConsoleCmdAbstract
 	{
-		// Token: 0x0600D27F RID: 53887 RVA: 0x004C3E0C File Offset: 0x004C200C
+		// Token: 0x0600D2EF RID: 53999 RVA: 0x004C71FC File Offset: 0x004C53FC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override string[] getCommands()
 		{
 			return new string[] { "webtokens" };
 		}
 
-		// Token: 0x0600D280 RID: 53888 RVA: 0x004C3E1C File Offset: 0x004C201C
+		// Token: 0x0600D2F0 RID: 54000 RVA: 0x004C720C File Offset: 0x004C540C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override string getDescription()
 		{
 			return "Manage web tokens";
 		}
 
-		// Token: 0x0600D281 RID: 53889 RVA: 0x004C3E23 File Offset: 0x004C2023
+		// Token: 0x0600D2F1 RID: 54001 RVA: 0x004C7213 File Offset: 0x004C5413
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override string getHelp()
 		{
 			return "Set/get webtoken permission levels. A level of 0 is maximum permission.\nUsage:\n   webtokens add <tokenname> <tokensecret> <level>\n   webtokens remove <tokenname>\n   webtokens list";
 		}
 
-		// Token: 0x0600D282 RID: 53890 RVA: 0x004C3E2C File Offset: 0x004C202C
+		// Token: 0x0600D2F2 RID: 54002 RVA: 0x004C721C File Offset: 0x004C541C
 		public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 		{
 			if (_params.Count < 1)
@@ -57,7 +57,7 @@ namespace Webserver.Commands
 			SingletonMonoBehaviour<SdtdConsole>.Instance.Output("Invalid sub command \"" + _params[0] + "\".");
 		}
 
-		// Token: 0x0600D283 RID: 53891 RVA: 0x004C3EC4 File Offset: 0x004C20C4
+		// Token: 0x0600D2F3 RID: 54003 RVA: 0x004C72B4 File Offset: 0x004C54B4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void ExecuteAdd(List<string> _params)
 		{
@@ -96,7 +96,7 @@ namespace Webserver.Commands
 			SingletonMonoBehaviour<SdtdConsole>.Instance.Output(string.Format("Web API token with name={0} and secret={1} added with permission level of {2}.", _params[1], _params[2], num));
 		}
 
-		// Token: 0x0600D284 RID: 53892 RVA: 0x004C3FE0 File Offset: 0x004C21E0
+		// Token: 0x0600D2F4 RID: 54004 RVA: 0x004C73D0 File Offset: 0x004C55D0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void ExecuteRemove(List<string> _params)
 		{
@@ -119,7 +119,7 @@ namespace Webserver.Commands
 			SingletonMonoBehaviour<SdtdConsole>.Instance.Output(_params[1] + " removed from web API token permissions list.");
 		}
 
-		// Token: 0x0600D285 RID: 53893 RVA: 0x004C4084 File Offset: 0x004C2284
+		// Token: 0x0600D2F5 RID: 54005 RVA: 0x004C7474 File Offset: 0x004C5674
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void ExecuteList()
 		{
@@ -135,7 +135,7 @@ namespace Webserver.Commands
 			}
 		}
 
-		// Token: 0x04009FA1 RID: 40865
+		// Token: 0x0400A00C RID: 40972
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly Regex validNameTokenMatcher = new Regex("^\\w+$");
 	}

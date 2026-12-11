@@ -5,12 +5,12 @@ using UnityEngine.Scripting;
 
 namespace Challenges
 {
-	// Token: 0x02001957 RID: 6487
+	// Token: 0x02001969 RID: 6505
 	[Preserve]
 	public class ChallengeObjectiveBlockUpgrade : BaseChallengeObjective
 	{
-		// Token: 0x17001943 RID: 6467
-		// (get) Token: 0x0600C7A8 RID: 51112 RVA: 0x0002F260 File Offset: 0x0002D460
+		// Token: 0x17001959 RID: 6489
+		// (get) Token: 0x0600C818 RID: 51224 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 		public override ChallengeObjectiveType ObjectiveType
 		{
 			get
@@ -19,8 +19,8 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x17001944 RID: 6468
-		// (get) Token: 0x0600C7A9 RID: 51113 RVA: 0x00492499 File Offset: 0x00490699
+		// Token: 0x1700195A RID: 6490
+		// (get) Token: 0x0600C819 RID: 51225 RVA: 0x00495775 File Offset: 0x00493975
 		public override string DescriptionText
 		{
 			get
@@ -29,14 +29,14 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C7AA RID: 51114 RVA: 0x004924C3 File Offset: 0x004906C3
+		// Token: 0x0600C81A RID: 51226 RVA: 0x0049579F File Offset: 0x0049399F
 		public override void HandleOnCreated()
 		{
 			base.HandleOnCreated();
 			this.CreateRequirements();
 		}
 
-		// Token: 0x0600C7AB RID: 51115 RVA: 0x004924D1 File Offset: 0x004906D1
+		// Token: 0x0600C81B RID: 51227 RVA: 0x004957AD File Offset: 0x004939AD
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void CreateRequirements()
 		{
@@ -47,20 +47,20 @@ namespace Challenges
 			this.Owner.SetRequirementGroup(new RequirementObjectiveGroupBlockUpgrade(this.heldItemID, this.neededResourceID, this.neededResourceCount));
 		}
 
-		// Token: 0x0600C7AC RID: 51116 RVA: 0x004924FE File Offset: 0x004906FE
+		// Token: 0x0600C81C RID: 51228 RVA: 0x004957DA File Offset: 0x004939DA
 		public override void HandleAddHooks()
 		{
 			QuestEventManager.Current.BlockUpgrade -= this.Current_BlockUpgrade;
 			QuestEventManager.Current.BlockUpgrade += this.Current_BlockUpgrade;
 		}
 
-		// Token: 0x0600C7AD RID: 51117 RVA: 0x0049252C File Offset: 0x0049072C
+		// Token: 0x0600C81D RID: 51229 RVA: 0x00495808 File Offset: 0x00493A08
 		public override void HandleRemoveHooks()
 		{
 			QuestEventManager.Current.BlockUpgrade -= this.Current_BlockUpgrade;
 		}
 
-		// Token: 0x0600C7AE RID: 51118 RVA: 0x00492544 File Offset: 0x00490744
+		// Token: 0x0600C81E RID: 51230 RVA: 0x00495820 File Offset: 0x00493A20
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Current_BlockUpgrade(string blockName, Vector3i blockPos)
 		{
@@ -93,7 +93,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C7AF RID: 51119 RVA: 0x00492610 File Offset: 0x00490810
+		// Token: 0x0600C81F RID: 51231 RVA: 0x004958EC File Offset: 0x00493AEC
 		public override void ParseElement(XElement e)
 		{
 			base.ParseElement(e);
@@ -115,7 +115,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C7B0 RID: 51120 RVA: 0x004926CC File Offset: 0x004908CC
+		// Token: 0x0600C820 RID: 51232 RVA: 0x004959A8 File Offset: 0x00493BA8
 		public override BaseChallengeObjective Clone()
 		{
 			return new ChallengeObjectiveBlockUpgrade
@@ -127,16 +127,16 @@ namespace Challenges
 			};
 		}
 
-		// Token: 0x040096D5 RID: 38613
+		// Token: 0x04009740 RID: 38720
 		public string expectedBlock = "";
 
-		// Token: 0x040096D6 RID: 38614
+		// Token: 0x04009741 RID: 38721
 		public string heldItemID = "";
 
-		// Token: 0x040096D7 RID: 38615
+		// Token: 0x04009742 RID: 38722
 		public string neededResourceID = "";
 
-		// Token: 0x040096D8 RID: 38616
+		// Token: 0x04009743 RID: 38723
 		public int neededResourceCount = 1;
 	}
 }

@@ -3,32 +3,32 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000229 RID: 553
+// Token: 0x02000228 RID: 552
 [Preserve]
 public class ConsoleCmdGiveXp : ConsoleCmdAbstract
 {
-	// Token: 0x0600109F RID: 4255 RVA: 0x00069E60 File Offset: 0x00068060
+	// Token: 0x060010A9 RID: 4265 RVA: 0x00069E58 File Offset: 0x00068058
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "givexp" };
 	}
 
-	// Token: 0x060010A0 RID: 4256 RVA: 0x00069E70 File Offset: 0x00068070
+	// Token: 0x060010AA RID: 4266 RVA: 0x00069E68 File Offset: 0x00068068
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Give XP to a player";
 	}
 
-	// Token: 0x060010A1 RID: 4257 RVA: 0x00069E77 File Offset: 0x00068077
+	// Token: 0x060010AB RID: 4267 RVA: 0x00069E6F File Offset: 0x0006806F
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Give a player experience points\nUsage:\n   givexp <entity id / player name / user id> <number>";
 	}
 
-	// Token: 0x060010A2 RID: 4258 RVA: 0x00069E80 File Offset: 0x00068080
+	// Token: 0x060010AC RID: 4268 RVA: 0x00069E78 File Offset: 0x00068078
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count < 2)

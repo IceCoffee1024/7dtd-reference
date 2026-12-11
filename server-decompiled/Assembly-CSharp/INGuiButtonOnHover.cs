@@ -1,9 +1,9 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020012BE RID: 4798
+// Token: 0x020012C3 RID: 4803
 public interface INGuiButtonOnHover
 {
-	// Token: 0x060097F6 RID: 38902
+	// Token: 0x0600982B RID: 38955
 	void NGuiButtonOnHover(Transform _t, bool _isOver);
 }

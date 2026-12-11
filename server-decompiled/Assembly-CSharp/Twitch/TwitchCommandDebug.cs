@@ -4,11 +4,11 @@ using System.Text;
 
 namespace Twitch
 {
-	// Token: 0x02001871 RID: 6257
+	// Token: 0x02001881 RID: 6273
 	public class TwitchCommandDebug : BaseTwitchCommand
 	{
-		// Token: 0x1700181F RID: 6175
-		// (get) Token: 0x0600C104 RID: 49412 RVA: 0x00047076 File Offset: 0x00045276
+		// Token: 0x17001835 RID: 6197
+		// (get) Token: 0x0600C16A RID: 49514 RVA: 0x0004700E File Offset: 0x0004520E
 		public override BaseTwitchCommand.PermissionLevels RequiredPermission
 		{
 			get
@@ -17,8 +17,8 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x17001820 RID: 6176
-		// (get) Token: 0x0600C105 RID: 49413 RVA: 0x0046F598 File Offset: 0x0046D798
+		// Token: 0x17001836 RID: 6198
+		// (get) Token: 0x0600C16B RID: 49515 RVA: 0x004726A8 File Offset: 0x004708A8
 		public override string[] CommandText
 		{
 			get
@@ -27,8 +27,8 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x17001821 RID: 6177
-		// (get) Token: 0x0600C106 RID: 49414 RVA: 0x0046F5A8 File Offset: 0x0046D7A8
+		// Token: 0x17001837 RID: 6199
+		// (get) Token: 0x0600C16C RID: 49516 RVA: 0x004726B8 File Offset: 0x004708B8
 		public override string[] LocalizedCommandNames
 		{
 			get
@@ -37,13 +37,13 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C107 RID: 49415 RVA: 0x0046F5BF File Offset: 0x0046D7BF
+		// Token: 0x0600C16D RID: 49517 RVA: 0x004726CF File Offset: 0x004708CF
 		public override void Execute(ViewerEntry entry, TwitchIRCClient.TwitchChatMessage message)
 		{
 			TwitchManager.Current.DisplayDebug(message.Message);
 		}
 
-		// Token: 0x0600C108 RID: 49416 RVA: 0x0046F5D4 File Offset: 0x0046D7D4
+		// Token: 0x0600C16E RID: 49518 RVA: 0x004726E4 File Offset: 0x004708E4
 		public override void ExecuteConsole(List<string> arguments)
 		{
 			StringBuilder stringBuilder = new StringBuilder();

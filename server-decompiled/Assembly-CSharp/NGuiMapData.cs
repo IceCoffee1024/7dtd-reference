@@ -1,17 +1,17 @@
 ﻿using System;
 
-// Token: 0x020012C4 RID: 4804
+// Token: 0x020012C9 RID: 4809
 public class NGuiMapData
 {
-	// Token: 0x040071D3 RID: 29139
+	// Token: 0x040071F5 RID: 29173
 	public const uint cKeySpawnPoint = 4294967295U;
 
-	// Token: 0x040071D4 RID: 29140
+	// Token: 0x040071F6 RID: 29174
 	public const uint cKeySpawnBackpack = 4294967294U;
 
-	// Token: 0x040071D5 RID: 29141
+	// Token: 0x040071F7 RID: 29175
 	public const uint cKeyPrefabs = 4294967293U;
 
-	// Token: 0x040071D6 RID: 29142
+	// Token: 0x040071F8 RID: 29176
 	public const uint cKeyEntitySpawners = 4294967292U;
 }

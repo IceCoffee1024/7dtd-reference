@@ -1,29 +1,29 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000EAF RID: 3759
+// Token: 0x02000EB1 RID: 3761
 [Preserve]
 public class XUiC_StringList : XUiC_List<XUiC_StringList.Entry>
 {
-	// Token: 0x06007456 RID: 29782 RVA: 0x002C409F File Offset: 0x002C229F
+	// Token: 0x0600747B RID: 29819 RVA: 0x002C566F File Offset: 0x002C386F
 	public void ClearList()
 	{
 		this.allEntries.Clear();
 	}
 
-	// Token: 0x06007457 RID: 29783 RVA: 0x002C40AC File Offset: 0x002C22AC
+	// Token: 0x0600747C RID: 29820 RVA: 0x002C567C File Offset: 0x002C387C
 	public void AddEntry(object _entry, object _tag = null)
 	{
 		this.allEntries.Add(new XUiC_StringList.Entry(this, _entry, _tag));
 	}
 
-	// Token: 0x06007458 RID: 29784 RVA: 0x002C40C1 File Offset: 0x002C22C1
+	// Token: 0x0600747D RID: 29821 RVA: 0x002C5691 File Offset: 0x002C3891
 	public void SortList()
 	{
 		this.allEntries.Sort();
 	}
 
-	// Token: 0x06007459 RID: 29785 RVA: 0x002C40D0 File Offset: 0x002C22D0
+	// Token: 0x0600747E RID: 29822 RVA: 0x002C56A0 File Offset: 0x002C38A0
 	public bool SelectByString(string _toSelect)
 	{
 		int num = this.filteredEntries.FindIndex((XUiC_StringList.Entry _entry) => _entry.DataString.Equals(_toSelect));
@@ -35,7 +35,7 @@ public class XUiC_StringList : XUiC_List<XUiC_StringList.Entry>
 		return true;
 	}
 
-	// Token: 0x0600745A RID: 29786 RVA: 0x002C4110 File Offset: 0x002C2310
+	// Token: 0x0600747F RID: 29823 RVA: 0x002C56E0 File Offset: 0x002C38E0
 	public bool SelectByTag(object _tag)
 	{
 		if (_tag == null)
@@ -51,14 +51,14 @@ public class XUiC_StringList : XUiC_List<XUiC_StringList.Entry>
 		return true;
 	}
 
-	// Token: 0x040056DC RID: 22236
+	// Token: 0x040056F1 RID: 22257
 	public StringComparison SortingMode = StringComparison.OrdinalIgnoreCase;
 
-	// Token: 0x02000EB0 RID: 3760
+	// Token: 0x02000EB2 RID: 3762
 	[Preserve]
 	public class Entry : XUiListEntry<XUiC_StringList.Entry>
 	{
-		// Token: 0x0600745C RID: 29788 RVA: 0x002C4169 File Offset: 0x002C2369
+		// Token: 0x06007481 RID: 29825 RVA: 0x002C5739 File Offset: 0x002C3939
 		public Entry(XUiC_StringList _parentList, object _data, object _tag)
 		{
 			this.parentList = _parentList;
@@ -67,7 +67,7 @@ public class XUiC_StringList : XUiC_List<XUiC_StringList.Entry>
 			this.DataString = this.Data.ToString();
 		}
 
-		// Token: 0x0600745D RID: 29789 RVA: 0x002C4197 File Offset: 0x002C2397
+		// Token: 0x06007482 RID: 29826 RVA: 0x002C5767 File Offset: 0x002C3967
 		public override int CompareTo(XUiC_StringList.Entry _otherEntry)
 		{
 			if (_otherEntry == null)
@@ -77,32 +77,32 @@ public class XUiC_StringList : XUiC_List<XUiC_StringList.Entry>
 			return string.Compare(this.DataString, _otherEntry.DataString, this.parentList.SortingMode);
 		}
 
-		// Token: 0x0600745E RID: 29790 RVA: 0x002C41BA File Offset: 0x002C23BA
+		// Token: 0x06007483 RID: 29827 RVA: 0x002C578A File Offset: 0x002C398A
 		public override bool MatchesSearch(string _searchString)
 		{
 			return this.DataString.IndexOf(_searchString, StringComparison.OrdinalIgnoreCase) >= 0;
 		}
 
-		// Token: 0x040056DD RID: 22237
+		// Token: 0x040056F2 RID: 22258
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly XUiC_StringList parentList;
 
-		// Token: 0x040056DE RID: 22238
+		// Token: 0x040056F3 RID: 22259
 		public readonly object Data;
 
-		// Token: 0x040056DF RID: 22239
+		// Token: 0x040056F4 RID: 22260
 		public readonly string DataString;
 
-		// Token: 0x040056E0 RID: 22240
+		// Token: 0x040056F5 RID: 22261
 		public readonly object Tag;
 	}
 
-	// Token: 0x02000EB1 RID: 3761
+	// Token: 0x02000EB3 RID: 3763
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public class EntryController : XUiC_List<XUiC_StringList.Entry>.XUiC_ListEntry
 	{
-		// Token: 0x0600745F RID: 29791 RVA: 0x002C41CF File Offset: 0x002C23CF
+		// Token: 0x06007484 RID: 29828 RVA: 0x002C579F File Offset: 0x002C399F
 		[XuiXmlBinding("name")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingName()

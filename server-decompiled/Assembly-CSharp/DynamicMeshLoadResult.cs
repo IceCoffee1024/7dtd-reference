@@ -1,12 +1,12 @@
 ﻿using System;
 
-// Token: 0x020003C2 RID: 962
+// Token: 0x020003C1 RID: 961
 public enum DynamicMeshLoadResult
 {
-	// Token: 0x040012BC RID: 4796
+	// Token: 0x040012BF RID: 4799
 	Ok,
-	// Token: 0x040012BD RID: 4797
+	// Token: 0x040012C0 RID: 4800
 	WrongSize,
-	// Token: 0x040012BE RID: 4798
+	// Token: 0x040012C1 RID: 4801
 	Error
 }

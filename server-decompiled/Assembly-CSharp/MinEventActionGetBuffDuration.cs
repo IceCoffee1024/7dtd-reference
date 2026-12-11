@@ -2,11 +2,11 @@
 using System.Xml.Linq;
 using UnityEngine.Scripting;
 
-// Token: 0x020006DE RID: 1758
+// Token: 0x020006DD RID: 1757
 [Preserve]
 public class MinEventActionGetBuffDuration : MinEventActionTargetedBase
 {
-	// Token: 0x0600367B RID: 13947 RVA: 0x001674BD File Offset: 0x001656BD
+	// Token: 0x06003693 RID: 13971 RVA: 0x00167A62 File Offset: 0x00165C62
 	public override bool CanExecute(MinEventTypes _eventType, MinEventParams _params)
 	{
 		if (base.CanExecute(_eventType, _params))
@@ -20,7 +20,7 @@ public class MinEventActionGetBuffDuration : MinEventActionTargetedBase
 		return false;
 	}
 
-	// Token: 0x0600367C RID: 13948 RVA: 0x001674F0 File Offset: 0x001656F0
+	// Token: 0x06003694 RID: 13972 RVA: 0x00167A94 File Offset: 0x00165C94
 	public override void Execute(MinEventParams _params)
 	{
 		for (int i = 0; i < this.targets.Count; i++)
@@ -29,7 +29,7 @@ public class MinEventActionGetBuffDuration : MinEventActionTargetedBase
 		}
 	}
 
-	// Token: 0x0600367D RID: 13949 RVA: 0x00167544 File Offset: 0x00165744
+	// Token: 0x06003695 RID: 13973 RVA: 0x00167AE8 File Offset: 0x00165CE8
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -41,7 +41,7 @@ public class MinEventActionGetBuffDuration : MinEventActionTargetedBase
 		return flag;
 	}
 
-	// Token: 0x04002BCB RID: 11211
+	// Token: 0x04002BD6 RID: 11222
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string reference;
 }

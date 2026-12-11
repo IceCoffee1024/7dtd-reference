@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine.Scripting;
 
-// Token: 0x020015A4 RID: 5540
+// Token: 0x020015A9 RID: 5545
 [Preserve]
 public class vp_Value<V> : vp_Event
 {
-	// Token: 0x0600ACE2 RID: 44258 RVA: 0x0040731C File Offset: 0x0040551C
+	// Token: 0x0600AD1B RID: 44315 RVA: 0x00409AFC File Offset: 0x00407CFC
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static T Empty<T>()
@@ -15,15 +15,15 @@ public class vp_Value<V> : vp_Event
 		return default(T);
 	}
 
-	// Token: 0x0600ACE3 RID: 44259 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600AD1C RID: 44316 RVA: 0x000027FC File Offset: 0x000009FC
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static void Empty<T>(T value)
 	{
 	}
 
-	// Token: 0x17001438 RID: 5176
-	// (get) Token: 0x0600ACE4 RID: 44260 RVA: 0x00407332 File Offset: 0x00405532
+	// Token: 0x1700143E RID: 5182
+	// (get) Token: 0x0600AD1D RID: 44317 RVA: 0x00409B12 File Offset: 0x00407D12
 	[Preserve]
 	public FieldInfo[] Fields
 	{
@@ -34,7 +34,7 @@ public class vp_Value<V> : vp_Event
 		}
 	}
 
-	// Token: 0x0600ACE5 RID: 44261 RVA: 0x00403A11 File Offset: 0x00401C11
+	// Token: 0x0600AD1E RID: 44318 RVA: 0x004061F1 File Offset: 0x004043F1
 	[Preserve]
 	public vp_Value(string name)
 		: base(name)
@@ -42,7 +42,7 @@ public class vp_Value<V> : vp_Event
 		this.InitFields();
 	}
 
-	// Token: 0x0600ACE6 RID: 44262 RVA: 0x0040733C File Offset: 0x0040553C
+	// Token: 0x0600AD1F RID: 44319 RVA: 0x00409B1C File Offset: 0x00407D1C
 	public void DoNotCallAOTCompileFix()
 	{
 		vp_Value<V>.Empty<V>();
@@ -50,7 +50,7 @@ public class vp_Value<V> : vp_Event
 		throw new InvalidOperationException("This method is used for AOT code generation only. Do not call it at runtime.");
 	}
 
-	// Token: 0x0600ACE7 RID: 44263 RVA: 0x00407368 File Offset: 0x00405568
+	// Token: 0x0600AD20 RID: 44320 RVA: 0x00409B48 File Offset: 0x00407D48
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void InitFields()
@@ -86,7 +86,7 @@ public class vp_Value<V> : vp_Event
 		}
 	}
 
-	// Token: 0x0600ACE8 RID: 44264 RVA: 0x004074B2 File Offset: 0x004056B2
+	// Token: 0x0600AD21 RID: 44321 RVA: 0x00409C92 File Offset: 0x00407E92
 	[Preserve]
 	public override void Register(object t, string m, int v)
 	{
@@ -98,7 +98,7 @@ public class vp_Value<V> : vp_Event
 		base.Refresh();
 	}
 
-	// Token: 0x0600ACE9 RID: 44265 RVA: 0x004074DC File Offset: 0x004056DC
+	// Token: 0x0600AD22 RID: 44322 RVA: 0x00409CBC File Offset: 0x00407EBC
 	[Preserve]
 	public override void Unregister(object t)
 	{
@@ -113,21 +113,21 @@ public class vp_Value<V> : vp_Event
 		base.Refresh();
 	}
 
-	// Token: 0x04007FE9 RID: 32745
+	// Token: 0x0400800D RID: 32781
 	[Preserve]
 	public vp_Value<V>.Getter<V> Get;
 
-	// Token: 0x04007FEA RID: 32746
+	// Token: 0x0400800E RID: 32782
 	[Preserve]
 	public vp_Value<V>.Setter<V> Set;
 
-	// Token: 0x020015A5 RID: 5541
-	// (Invoke) Token: 0x0600ACEB RID: 44267
+	// Token: 0x020015AA RID: 5546
+	// (Invoke) Token: 0x0600AD24 RID: 44324
 	[Preserve]
 	public delegate T Getter<T>();
 
-	// Token: 0x020015A6 RID: 5542
-	// (Invoke) Token: 0x0600ACEF RID: 44271
+	// Token: 0x020015AB RID: 5547
+	// (Invoke) Token: 0x0600AD28 RID: 44328
 	[Preserve]
 	public delegate void Setter<T>(T o);
 }

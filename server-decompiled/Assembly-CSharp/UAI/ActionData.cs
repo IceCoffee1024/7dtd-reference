@@ -3,12 +3,12 @@ using UnityEngine.Scripting;
 
 namespace UAI
 {
-	// Token: 0x020017E7 RID: 6119
+	// Token: 0x020017F7 RID: 6135
 	[Preserve]
 	public struct ActionData
 	{
-		// Token: 0x1700178B RID: 6027
-		// (get) Token: 0x0600BD00 RID: 48384 RVA: 0x0045F1D4 File Offset: 0x0045D3D4
+		// Token: 0x170017A1 RID: 6049
+		// (get) Token: 0x0600BD66 RID: 48486 RVA: 0x00462268 File Offset: 0x00460468
 		public UAITaskBase CurrentTask
 		{
 			get
@@ -21,7 +21,7 @@ namespace UAI
 			}
 		}
 
-		// Token: 0x0600BD01 RID: 48385 RVA: 0x0045F22F File Offset: 0x0045D42F
+		// Token: 0x0600BD67 RID: 48487 RVA: 0x004622C3 File Offset: 0x004604C3
 		public void ClearData()
 		{
 			this.Data = null;
@@ -33,34 +33,34 @@ namespace UAI
 			this.Finished = false;
 		}
 
-		// Token: 0x04008D83 RID: 36227
+		// Token: 0x04008DE5 RID: 36325
 		public UAIAction Action;
 
-		// Token: 0x04008D84 RID: 36228
+		// Token: 0x04008DE6 RID: 36326
 		public object Target;
 
-		// Token: 0x04008D85 RID: 36229
+		// Token: 0x04008DE7 RID: 36327
 		public object Data;
 
-		// Token: 0x04008D86 RID: 36230
+		// Token: 0x04008DE8 RID: 36328
 		public int TaskIndex;
 
-		// Token: 0x04008D87 RID: 36231
+		// Token: 0x04008DE9 RID: 36329
 		public ulong TaskStartTimeStamp;
 
-		// Token: 0x04008D88 RID: 36232
+		// Token: 0x04008DEA RID: 36330
 		public bool Initialized;
 
-		// Token: 0x04008D89 RID: 36233
+		// Token: 0x04008DEB RID: 36331
 		public bool Started;
 
-		// Token: 0x04008D8A RID: 36234
+		// Token: 0x04008DEC RID: 36332
 		public bool Executing;
 
-		// Token: 0x04008D8B RID: 36235
+		// Token: 0x04008DED RID: 36333
 		public bool Failed;
 
-		// Token: 0x04008D8C RID: 36236
+		// Token: 0x04008DEE RID: 36334
 		public bool Finished;
 	}
 }

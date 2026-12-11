@@ -4,10 +4,10 @@ using Audio;
 using Unity.Collections;
 using UnityEngine;
 
-// Token: 0x020012D3 RID: 4819
+// Token: 0x020012D8 RID: 4824
 public class Origin : MonoBehaviour
 {
-	// Token: 0x06009879 RID: 39033 RVA: 0x0039840C File Offset: 0x0039660C
+	// Token: 0x060098AE RID: 39086 RVA: 0x0039A6EC File Offset: 0x003988EC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Awake()
 	{
@@ -18,27 +18,27 @@ public class Origin : MonoBehaviour
 		this.physicsCheckT = base.transform.GetChild(0);
 	}
 
-	// Token: 0x0600987A RID: 39034 RVA: 0x0039845E File Offset: 0x0039665E
+	// Token: 0x060098AF RID: 39087 RVA: 0x0039A73E File Offset: 0x0039893E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDestroy()
 	{
 		this.particles.Dispose();
 	}
 
-	// Token: 0x0600987B RID: 39035 RVA: 0x0039846B File Offset: 0x0039666B
+	// Token: 0x060098B0 RID: 39088 RVA: 0x0039A74B File Offset: 0x0039894B
 	public static void Cleanup()
 	{
 		Origin.position = Vector3.zero;
 		Shader.SetGlobalVector("_OriginPos", Origin.position);
 	}
 
-	// Token: 0x0600987C RID: 39036 RVA: 0x0039848B File Offset: 0x0039668B
+	// Token: 0x060098B1 RID: 39089 RVA: 0x0039A76B File Offset: 0x0039896B
 	public static void Add(Transform _t, int _level)
 	{
 		Origin.RepositionObjects.Add(new Origin.TransformLevel(_t, _level));
 	}
 
-	// Token: 0x0600987D RID: 39037 RVA: 0x003984A0 File Offset: 0x003966A0
+	// Token: 0x060098B2 RID: 39090 RVA: 0x0039A780 File Offset: 0x00398980
 	public static void Remove(Transform _t)
 	{
 		for (int i = Origin.RepositionObjects.Count - 1; i >= 0; i--)
@@ -50,7 +50,7 @@ public class Origin : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600987E RID: 39038 RVA: 0x003984E7 File Offset: 0x003966E7
+	// Token: 0x060098B3 RID: 39091 RVA: 0x0039A7C7 File Offset: 0x003989C7
 	public void Reposition(Vector3 _newOrigin)
 	{
 		this.DoReposition(_newOrigin);
@@ -59,7 +59,7 @@ public class Origin : MonoBehaviour
 		Physics.simulationMode = SimulationMode.FixedUpdate;
 	}
 
-	// Token: 0x0600987F RID: 39039 RVA: 0x00398508 File Offset: 0x00396708
+	// Token: 0x060098B4 RID: 39092 RVA: 0x0039A7E8 File Offset: 0x003989E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DoReposition(Vector3 _newOrigin)
 	{
@@ -131,7 +131,7 @@ public class Origin : MonoBehaviour
 		originChanged(_newOrigin);
 	}
 
-	// Token: 0x06009880 RID: 39040 RVA: 0x0039871C File Offset: 0x0039691C
+	// Token: 0x060098B5 RID: 39093 RVA: 0x0039A9FC File Offset: 0x00398BFC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RepositionParticles(Vector3 _deltaV)
 	{
@@ -167,7 +167,7 @@ public class Origin : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009881 RID: 39041 RVA: 0x0039883C File Offset: 0x00396A3C
+	// Token: 0x060098B6 RID: 39094 RVA: 0x0039AB1C File Offset: 0x00398D1C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void RepositionTransform(Vector3 _deltaV, Transform _t, int _level)
 	{
@@ -196,7 +196,7 @@ public class Origin : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009882 RID: 39042 RVA: 0x003988B8 File Offset: 0x00396AB8
+	// Token: 0x060098B7 RID: 39095 RVA: 0x0039AB98 File Offset: 0x00398D98
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void FixedUpdate()
 	{
@@ -302,7 +302,7 @@ public class Origin : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009883 RID: 39043 RVA: 0x00398B78 File Offset: 0x00396D78
+	// Token: 0x060098B8 RID: 39096 RVA: 0x0039AE58 File Offset: 0x00399058
 	public void UpdateLocalPlayer(EntityPlayerLocal player)
 	{
 		if (!this.isAuto)
@@ -315,87 +315,87 @@ public class Origin : MonoBehaviour
 		}
 	}
 
-	// Token: 0x04007240 RID: 29248
+	// Token: 0x04007262 RID: 29282
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float cAutoRepositionDistanceSq = 67600f;
 
-	// Token: 0x04007241 RID: 29249
+	// Token: 0x04007263 RID: 29283
 	public static Origin Instance;
 
-	// Token: 0x04007242 RID: 29250
+	// Token: 0x04007264 RID: 29284
 	public static Action<Vector3> OriginChanged;
 
-	// Token: 0x04007243 RID: 29251
+	// Token: 0x04007265 RID: 29285
 	public static Vector3 position;
 
-	// Token: 0x04007244 RID: 29252
+	// Token: 0x04007266 RID: 29286
 	public bool isAuto;
 
-	// Token: 0x04007245 RID: 29253
+	// Token: 0x04007267 RID: 29287
 	public Vector3 OriginPos;
 
-	// Token: 0x04007246 RID: 29254
+	// Token: 0x04007268 RID: 29288
 	[Tooltip("Force a move every x seconds")]
 	public float timedMove;
 
-	// Token: 0x04007247 RID: 29255
+	// Token: 0x04007269 RID: 29289
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float timedMoveTime;
 
-	// Token: 0x04007248 RID: 29256
+	// Token: 0x0400726A RID: 29290
 	public Vector3 timedMoveDistance = new Vector3(16f, 0f, 0f);
 
-	// Token: 0x04007249 RID: 29257
+	// Token: 0x0400726B RID: 29291
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int timedMoveCount;
 
-	// Token: 0x0400724A RID: 29258
+	// Token: 0x0400726C RID: 29292
 	public Vector3 MoveOriginTo;
 
-	// Token: 0x0400724B RID: 29259
+	// Token: 0x0400726D RID: 29293
 	public bool isMoveOriginNow;
 
-	// Token: 0x0400724C RID: 29260
+	// Token: 0x0400726E RID: 29294
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static readonly List<Origin.TransformLevel> RepositionObjects = new List<Origin.TransformLevel>();
 
-	// Token: 0x0400724D RID: 29261
+	// Token: 0x0400726F RID: 29295
 	public static List<Transform> particleSystemTs = new List<Transform>();
 
-	// Token: 0x0400724E RID: 29262
+	// Token: 0x04007270 RID: 29296
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public List<ParticleSystem> particleSystems = new List<ParticleSystem>();
 
-	// Token: 0x0400724F RID: 29263
+	// Token: 0x04007271 RID: 29297
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public NativeArray<ParticleSystem.Particle> particles;
 
-	// Token: 0x04007250 RID: 29264
+	// Token: 0x04007272 RID: 29298
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Transform physicsCheckT;
 
-	// Token: 0x04007251 RID: 29265
+	// Token: 0x04007273 RID: 29299
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 physicsCheckPos;
 
-	// Token: 0x04007252 RID: 29266
+	// Token: 0x04007274 RID: 29300
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int checkRepositionDelay = -1;
 
-	// Token: 0x020012D4 RID: 4820
+	// Token: 0x020012D9 RID: 4825
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct TransformLevel
 	{
-		// Token: 0x06009886 RID: 39046 RVA: 0x00398C0B File Offset: 0x00396E0B
+		// Token: 0x060098BB RID: 39099 RVA: 0x0039AEEB File Offset: 0x003990EB
 		public TransformLevel(Transform _transform, int _level)
 		{
 			this.transform = _transform;
@@ -403,13 +403,13 @@ public class Origin : MonoBehaviour
 			this.name = this.transform.name;
 		}
 
-		// Token: 0x04007253 RID: 29267
+		// Token: 0x04007275 RID: 29301
 		public readonly Transform transform;
 
-		// Token: 0x04007254 RID: 29268
+		// Token: 0x04007276 RID: 29302
 		public readonly int level;
 
-		// Token: 0x04007255 RID: 29269
+		// Token: 0x04007277 RID: 29303
 		public readonly string name;
 	}
 }

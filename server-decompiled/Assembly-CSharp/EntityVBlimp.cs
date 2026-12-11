@@ -2,18 +2,18 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020004EA RID: 1258
+// Token: 0x020004E9 RID: 1257
 [Preserve]
 public class EntityVBlimp : EntityDriveable
 {
-	// Token: 0x060028C3 RID: 10435 RVA: 0x000FDC3C File Offset: 0x000FBE3C
+	// Token: 0x060028CE RID: 10446 RVA: 0x000FDBDC File Offset: 0x000FBDDC
 	public override void Init(int _entityClass, EntityInstanceAssets _assets, EModelInstanceAssets _eModelAssets)
 	{
 		base.Init(_entityClass, _assets, _eModelAssets);
 		this.vehicleRB.useGravity = false;
 	}
 
-	// Token: 0x060028C4 RID: 10436 RVA: 0x000FDC54 File Offset: 0x000FBE54
+	// Token: 0x060028CF RID: 10447 RVA: 0x000FDBF4 File Offset: 0x000FBDF4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void PhysicsInputMove()
 	{
@@ -50,13 +50,13 @@ public class EntityVBlimp : EntityDriveable
 		}
 	}
 
-	// Token: 0x060028C5 RID: 10437 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060028D0 RID: 10448 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void SetWheelsForces(float motorTorque, float motorTorqueBase, float brakeTorque, float _friction)
 	{
 	}
 
-	// Token: 0x060028C6 RID: 10438 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060028D1 RID: 10449 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void UpdateWheelsSteering()
 	{

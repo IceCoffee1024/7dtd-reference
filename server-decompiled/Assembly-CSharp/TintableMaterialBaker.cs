@@ -3,11 +3,11 @@ using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.Experimental.Rendering;
 
-// Token: 0x02001374 RID: 4980
+// Token: 0x02001379 RID: 4985
 public static class TintableMaterialBaker
 {
-	// Token: 0x170012CF RID: 4815
-	// (get) Token: 0x06009CCD RID: 40141 RVA: 0x003B3BCE File Offset: 0x003B1DCE
+	// Token: 0x170012D5 RID: 4821
+	// (get) Token: 0x06009D06 RID: 40198 RVA: 0x003B6132 File Offset: 0x003B4332
 	public static Shader BakerShader
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -21,8 +21,8 @@ public static class TintableMaterialBaker
 		}
 	}
 
-	// Token: 0x170012D0 RID: 4816
-	// (get) Token: 0x06009CCE RID: 40142 RVA: 0x003B3BF1 File Offset: 0x003B1DF1
+	// Token: 0x170012D6 RID: 4822
+	// (get) Token: 0x06009D07 RID: 40199 RVA: 0x003B6155 File Offset: 0x003B4355
 	public static Material BakerMaterial
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -36,7 +36,7 @@ public static class TintableMaterialBaker
 		}
 	}
 
-	// Token: 0x06009CCF RID: 40143 RVA: 0x003B3C24 File Offset: 0x003B1E24
+	// Token: 0x06009D08 RID: 40200 RVA: 0x003B6188 File Offset: 0x003B4388
 	public static int ProcessGameObject(GameObject gameObject)
 	{
 		if (gameObject == null)
@@ -80,14 +80,14 @@ public static class TintableMaterialBaker
 		return num;
 	}
 
-	// Token: 0x06009CD0 RID: 40144 RVA: 0x003B3CE0 File Offset: 0x003B1EE0
+	// Token: 0x06009D09 RID: 40201 RVA: 0x003B6244 File Offset: 0x003B4444
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool IsTintableMaterial(Material material)
 	{
 		return !(material == null) && !(material.shader == null) && (material.shader.name.Contains("_Tintable") && material.HasProperty("_Albedo") && material.HasProperty("_IndexTex") && material.HasProperty("_TintMask")) && material.HasProperty("_PaletteTex");
 	}
 
-	// Token: 0x06009CD1 RID: 40145 RVA: 0x003B3D54 File Offset: 0x003B1F54
+	// Token: 0x06009D0A RID: 40202 RVA: 0x003B62B8 File Offset: 0x003B44B8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool BakeMaterial(Material material)
 	{
@@ -126,7 +126,7 @@ public static class TintableMaterialBaker
 		return true;
 	}
 
-	// Token: 0x06009CD2 RID: 40146 RVA: 0x003B3E58 File Offset: 0x003B2058
+	// Token: 0x06009D0B RID: 40203 RVA: 0x003B63BC File Offset: 0x003B45BC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Shader GetNonTintableShader(Material material)
 	{
@@ -150,7 +150,7 @@ public static class TintableMaterialBaker
 		return shader;
 	}
 
-	// Token: 0x06009CD3 RID: 40147 RVA: 0x003B3F24 File Offset: 0x003B2124
+	// Token: 0x06009D0C RID: 40204 RVA: 0x003B6488 File Offset: 0x003B4688
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Texture2D BakeAlbedoWithTintsGPU(Material sourceMaterial, Texture albedo, Texture indexTex, Texture tintMask, Texture paletteTex)
 	{
@@ -170,7 +170,7 @@ public static class TintableMaterialBaker
 		return texture2D;
 	}
 
-	// Token: 0x06009CD4 RID: 40148 RVA: 0x003B3FE8 File Offset: 0x003B21E8
+	// Token: 0x06009D0D RID: 40205 RVA: 0x003B654C File Offset: 0x003B474C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Texture2D RenderTextureToTexture2D(RenderTexture renderTexture, int width, int height, bool retainAlphaChannel)
 	{
@@ -192,7 +192,7 @@ public static class TintableMaterialBaker
 		return texture2D;
 	}
 
-	// Token: 0x06009CD5 RID: 40149 RVA: 0x003B4049 File Offset: 0x003B2249
+	// Token: 0x06009D0E RID: 40206 RVA: 0x003B65AD File Offset: 0x003B47AD
 	public static void Cleanup()
 	{
 		if (TintableMaterialBaker._bakerMaterial != null)
@@ -203,11 +203,11 @@ public static class TintableMaterialBaker
 		TintableMaterialBaker._bakerShader = null;
 	}
 
-	// Token: 0x04007646 RID: 30278
+	// Token: 0x0400766A RID: 30314
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Shader _bakerShader;
 
-	// Token: 0x04007647 RID: 30279
+	// Token: 0x0400766B RID: 30315
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Material _bakerMaterial;
 }

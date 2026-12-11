@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x020013AE RID: 5038
+// Token: 0x020013B3 RID: 5043
 public class WireNode : MonoBehaviour, IWireNode
 {
-	// Token: 0x06009E68 RID: 40552 RVA: 0x003BE144 File Offset: 0x003BC344
+	// Token: 0x06009EA1 RID: 40609 RVA: 0x003C06A0 File Offset: 0x003BE8A0
 	public void Init()
 	{
 		if (WireNode.rootShockPrefab == null)
@@ -45,7 +45,7 @@ public class WireNode : MonoBehaviour, IWireNode
 		this.meshRenderer.material = this.personalMaterial;
 	}
 
-	// Token: 0x06009E69 RID: 40553 RVA: 0x003BE2E8 File Offset: 0x003BC4E8
+	// Token: 0x06009EA2 RID: 40610 RVA: 0x003C0844 File Offset: 0x003BEA44
 	public void OnDestroy()
 	{
 		if (this.personalMaterial != null)
@@ -59,20 +59,20 @@ public class WireNode : MonoBehaviour, IWireNode
 		}
 	}
 
-	// Token: 0x06009E6A RID: 40554 RVA: 0x003BE341 File Offset: 0x003BC541
+	// Token: 0x06009EA3 RID: 40611 RVA: 0x003C089D File Offset: 0x003BEA9D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Awake()
 	{
 		this.Init();
 	}
 
-	// Token: 0x06009E6B RID: 40555 RVA: 0x003BE349 File Offset: 0x003BC549
+	// Token: 0x06009EA4 RID: 40612 RVA: 0x003C08A5 File Offset: 0x003BEAA5
 	public void ToggleMeshCollider(bool _bOn)
 	{
 		this.meshCollider.enabled = _bOn;
 	}
 
-	// Token: 0x06009E6C RID: 40556 RVA: 0x003BE357 File Offset: 0x003BC557
+	// Token: 0x06009EA5 RID: 40613 RVA: 0x003C08B3 File Offset: 0x003BEAB3
 	public void SetPulseSpeed(float speed)
 	{
 		if (this.personalMaterial == null)
@@ -82,7 +82,7 @@ public class WireNode : MonoBehaviour, IWireNode
 		this.personalMaterial.SetFloat("_PulseSpeed", speed);
 	}
 
-	// Token: 0x06009E6D RID: 40557 RVA: 0x003BE379 File Offset: 0x003BC579
+	// Token: 0x06009EA6 RID: 40614 RVA: 0x003C08D5 File Offset: 0x003BEAD5
 	public void TogglePulse(bool isOn)
 	{
 		if (this.personalMaterial == null)
@@ -92,13 +92,13 @@ public class WireNode : MonoBehaviour, IWireNode
 		this.personalMaterial.SetColor("_PulseColor", isOn ? this.pulseColor : Color.black);
 	}
 
-	// Token: 0x06009E6E RID: 40558 RVA: 0x003BE3AA File Offset: 0x003BC5AA
+	// Token: 0x06009EA7 RID: 40615 RVA: 0x003C0906 File Offset: 0x003BEB06
 	public void SetPulseColor(Color color)
 	{
 		this.pulseColor = color;
 	}
 
-	// Token: 0x06009E6F RID: 40559 RVA: 0x003BE3B4 File Offset: 0x003BC5B4
+	// Token: 0x06009EA8 RID: 40616 RVA: 0x003C0910 File Offset: 0x003BEB10
 	public void PlayShockAtPosition(Vector3 shockPosition)
 	{
 		if (shockPosition.x < this.min.x - 1f)
@@ -154,7 +154,7 @@ public class WireNode : MonoBehaviour, IWireNode
 		this.shockSpots.Add(shockSpot);
 	}
 
-	// Token: 0x06009E70 RID: 40560 RVA: 0x003BE53C File Offset: 0x003BC73C
+	// Token: 0x06009EA9 RID: 40617 RVA: 0x003C0A98 File Offset: 0x003BEC98
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdatePlayerIntersection()
 	{
@@ -178,7 +178,7 @@ public class WireNode : MonoBehaviour, IWireNode
 		}
 	}
 
-	// Token: 0x06009E71 RID: 40561 RVA: 0x003BE5A8 File Offset: 0x003BC7A8
+	// Token: 0x06009EAA RID: 40618 RVA: 0x003C0B04 File Offset: 0x003BED04
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RayCastHeightAt(ref Vector3 position)
 	{
@@ -189,7 +189,7 @@ public class WireNode : MonoBehaviour, IWireNode
 		}
 	}
 
-	// Token: 0x06009E72 RID: 40562 RVA: 0x003BE624 File Offset: 0x003BC824
+	// Token: 0x06009EAB RID: 40619 RVA: 0x003C0B80 File Offset: 0x003BED80
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateForces()
 	{
@@ -237,7 +237,7 @@ public class WireNode : MonoBehaviour, IWireNode
 		}
 	}
 
-	// Token: 0x06009E73 RID: 40563 RVA: 0x003BE9B0 File Offset: 0x003BCBB0
+	// Token: 0x06009EAC RID: 40620 RVA: 0x003C0F0C File Offset: 0x003BF10C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CreatePoints()
 	{
@@ -282,7 +282,7 @@ public class WireNode : MonoBehaviour, IWireNode
 		}
 	}
 
-	// Token: 0x06009E74 RID: 40564 RVA: 0x003BEB18 File Offset: 0x003BCD18
+	// Token: 0x06009EAD RID: 40621 RVA: 0x003C1074 File Offset: 0x003BF274
 	public void BuildMesh()
 	{
 		if (GameManager.IsDedicatedServer)
@@ -508,12 +508,12 @@ public class WireNode : MonoBehaviour, IWireNode
 		this.meshFilter.mesh = this.mesh;
 	}
 
-	// Token: 0x06009E75 RID: 40565 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06009EAE RID: 40622 RVA: 0x000027FC File Offset: 0x000009FC
 	public void Update()
 	{
 	}
 
-	// Token: 0x06009E76 RID: 40566 RVA: 0x003BF864 File Offset: 0x003BDA64
+	// Token: 0x06009EAF RID: 40623 RVA: 0x003C1DC0 File Offset: 0x003BFFC0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void MyUpdate()
 	{
@@ -532,402 +532,402 @@ public class WireNode : MonoBehaviour, IWireNode
 		}
 	}
 
-	// Token: 0x06009E77 RID: 40567 RVA: 0x003BF8BF File Offset: 0x003BDABF
+	// Token: 0x06009EB0 RID: 40624 RVA: 0x003C1E1B File Offset: 0x003C001B
 	public void FixedUpdate()
 	{
 		this.MyUpdate();
 	}
 
-	// Token: 0x06009E78 RID: 40568 RVA: 0x003BF8BF File Offset: 0x003BDABF
+	// Token: 0x06009EB1 RID: 40625 RVA: 0x003C1E1B File Offset: 0x003C001B
 	public void LateUpdate()
 	{
 		this.MyUpdate();
 	}
 
-	// Token: 0x06009E79 RID: 40569 RVA: 0x003BF8C7 File Offset: 0x003BDAC7
+	// Token: 0x06009EB2 RID: 40626 RVA: 0x003C1E23 File Offset: 0x003C0023
 	public Vector3 GetStartPosition()
 	{
 		return this.SourcePosition;
 	}
 
-	// Token: 0x06009E7A RID: 40570 RVA: 0x003BF8CF File Offset: 0x003BDACF
+	// Token: 0x06009EB3 RID: 40627 RVA: 0x003C1E2B File Offset: 0x003C002B
 	public Vector3 GetStartPositionOffset()
 	{
 		return this.sourceOffset;
 	}
 
-	// Token: 0x06009E7B RID: 40571 RVA: 0x003BF8D7 File Offset: 0x003BDAD7
+	// Token: 0x06009EB4 RID: 40628 RVA: 0x003C1E33 File Offset: 0x003C0033
 	public void SetStartPosition(Vector3 pos)
 	{
 		this.SourcePosition = pos;
 	}
 
-	// Token: 0x06009E7C RID: 40572 RVA: 0x003BF8E0 File Offset: 0x003BDAE0
+	// Token: 0x06009EB5 RID: 40629 RVA: 0x003C1E3C File Offset: 0x003C003C
 	public void SetStartPositionOffset(Vector3 pos)
 	{
 		this.sourceOffset = pos;
 	}
 
-	// Token: 0x06009E7D RID: 40573 RVA: 0x003BF8E9 File Offset: 0x003BDAE9
+	// Token: 0x06009EB6 RID: 40630 RVA: 0x003C1E45 File Offset: 0x003C0045
 	public Vector3 GetEndPosition()
 	{
 		return this.LocalPosition;
 	}
 
-	// Token: 0x06009E7E RID: 40574 RVA: 0x003BF8F1 File Offset: 0x003BDAF1
+	// Token: 0x06009EB7 RID: 40631 RVA: 0x003C1E4D File Offset: 0x003C004D
 	public Vector3 GetEndPositionOffset()
 	{
 		return this.localOffset;
 	}
 
-	// Token: 0x06009E7F RID: 40575 RVA: 0x003BF8F9 File Offset: 0x003BDAF9
+	// Token: 0x06009EB8 RID: 40632 RVA: 0x003C1E55 File Offset: 0x003C0055
 	public void SetEndPosition(Vector3 pos)
 	{
 		this.LocalPosition = pos;
 	}
 
-	// Token: 0x06009E80 RID: 40576 RVA: 0x003BF902 File Offset: 0x003BDB02
+	// Token: 0x06009EB9 RID: 40633 RVA: 0x003C1E5E File Offset: 0x003C005E
 	public void SetEndPositionOffset(Vector3 pos)
 	{
 		this.localOffset = pos;
 	}
 
-	// Token: 0x06009E81 RID: 40577 RVA: 0x003B1391 File Offset: 0x003AF591
+	// Token: 0x06009EBA RID: 40634 RVA: 0x003B38F5 File Offset: 0x003B1AF5
 	public GameObject GetGameObject()
 	{
 		return base.gameObject;
 	}
 
-	// Token: 0x06009E82 RID: 40578 RVA: 0x003BF90B File Offset: 0x003BDB0B
+	// Token: 0x06009EBB RID: 40635 RVA: 0x003C1E67 File Offset: 0x003C0067
 	public Bounds GetBounds()
 	{
 		return this.mesh.bounds;
 	}
 
-	// Token: 0x06009E83 RID: 40579 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06009EBC RID: 40636 RVA: 0x000027FC File Offset: 0x000009FC
 	public void SetWireDip(float _dist)
 	{
 	}
 
-	// Token: 0x06009E84 RID: 40580 RVA: 0x0003D372 File Offset: 0x0003B572
+	// Token: 0x06009EBD RID: 40637 RVA: 0x0003D30A File Offset: 0x0003B50A
 	public float GetWireDip()
 	{
 		return 0f;
 	}
 
-	// Token: 0x06009E85 RID: 40581 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06009EBE RID: 40638 RVA: 0x000027FC File Offset: 0x000009FC
 	public void SetWireRadius(float _radius)
 	{
 	}
 
-	// Token: 0x06009E86 RID: 40582 RVA: 0x003BF918 File Offset: 0x003BDB18
+	// Token: 0x06009EBF RID: 40639 RVA: 0x003C1E74 File Offset: 0x003C0074
 	public void Reset()
 	{
 		this.pulseColor = new Color32(0, 97, byte.MaxValue, byte.MaxValue);
 	}
 
-	// Token: 0x06009E87 RID: 40583 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06009EC0 RID: 40640 RVA: 0x000027FC File Offset: 0x000009FC
 	public void SetWireCanHide(bool _canHide)
 	{
 	}
 
-	// Token: 0x06009E88 RID: 40584 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06009EC1 RID: 40641 RVA: 0x000027FC File Offset: 0x000009FC
 	public void SetVisible(bool _visible)
 	{
 	}
 
-	// Token: 0x0400780B RID: 30731
+	// Token: 0x0400782F RID: 30767
 	public const int cLayerMaskRayCast = 65537;
 
-	// Token: 0x0400780C RID: 30732
+	// Token: 0x04007830 RID: 30768
 	public Vector2[] shocks;
 
-	// Token: 0x0400780D RID: 30733
+	// Token: 0x04007831 RID: 30769
 	public Material material;
 
-	// Token: 0x0400780E RID: 30734
+	// Token: 0x04007832 RID: 30770
 	public GameObject Source;
 
-	// Token: 0x0400780F RID: 30735
+	// Token: 0x04007833 RID: 30771
 	public GameObject parentGO;
 
-	// Token: 0x04007810 RID: 30736
+	// Token: 0x04007834 RID: 30772
 	public Color pulseColor = new Color32(0, 97, byte.MaxValue, byte.MaxValue);
 
-	// Token: 0x04007811 RID: 30737
+	// Token: 0x04007835 RID: 30773
 	public Color wireColor = Color.black;
 
-	// Token: 0x04007812 RID: 30738
+	// Token: 0x04007836 RID: 30774
 	public float size;
 
-	// Token: 0x04007813 RID: 30739
+	// Token: 0x04007837 RID: 30775
 	public float weightMod;
 
-	// Token: 0x04007814 RID: 30740
+	// Token: 0x04007838 RID: 30776
 	public float springMod;
 
-	// Token: 0x04007815 RID: 30741
+	// Token: 0x04007839 RID: 30777
 	public float minSegmentLength = 0.25f;
 
-	// Token: 0x04007816 RID: 30742
+	// Token: 0x0400783A RID: 30778
 	public float snagThreshold = 0.5f;
 
-	// Token: 0x04007817 RID: 30743
+	// Token: 0x0400783B RID: 30779
 	public float tensionMultiplier = 2f;
 
-	// Token: 0x04007818 RID: 30744
+	// Token: 0x0400783C RID: 30780
 	public float playerHeight = 1.8f;
 
-	// Token: 0x04007819 RID: 30745
+	// Token: 0x0400783D RID: 30781
 	public Vector3 SourcePosition = Vector3.zero;
 
-	// Token: 0x0400781A RID: 30746
+	// Token: 0x0400783E RID: 30782
 	public Vector3 LocalPosition = Vector3.one;
 
-	// Token: 0x0400781B RID: 30747
+	// Token: 0x0400783F RID: 30783
 	public Vector3 localOffset = Vector3.zero;
 
-	// Token: 0x0400781C RID: 30748
+	// Token: 0x04007840 RID: 30784
 	public Vector3 sourceOffset = Vector3.zero;
 
-	// Token: 0x0400781D RID: 30749
+	// Token: 0x04007841 RID: 30785
 	public Vector3 cameraOffset;
 
-	// Token: 0x0400781E RID: 30750
-	public bool attatchSoureToCamera;
-
-	// Token: 0x0400781F RID: 30751
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float playerShockTimer;
-
-	// Token: 0x04007820 RID: 30752
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float currentTotalForces = 1000f;
-
-	// Token: 0x04007821 RID: 30753
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Vector3 prevSourcePos;
-
-	// Token: 0x04007822 RID: 30754
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float currentSegmentLength;
-
-	// Token: 0x04007823 RID: 30755
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static GameObject rootShockPrefab;
-
-	// Token: 0x04007824 RID: 30756
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float[] shockTimers = new float[8];
-
-	// Token: 0x04007825 RID: 30757
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public int[] shockIndices = new int[8];
-
-	// Token: 0x04007826 RID: 30758
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public int[] currentShockingVertex = new int[8];
-
-	// Token: 0x04007827 RID: 30759
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public List<WireNode.ShockSpot> shockSpots;
-
-	// Token: 0x04007828 RID: 30760
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Vector3 min = Vector3.one * float.PositiveInfinity;
-
-	// Token: 0x04007829 RID: 30761
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Vector3 max = -Vector3.one * float.PositiveInfinity;
-
-	// Token: 0x0400782A RID: 30762
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Vector3 prevSourcePosition = Vector3.zero;
-
-	// Token: 0x0400782B RID: 30763
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Vector3 prevLocalPosition = Vector3.zero;
-
-	// Token: 0x0400782C RID: 30764
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public GameObject prevParentGO;
-
-	// Token: 0x0400782D RID: 30765
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float prevSize = 0.01f;
-
-	// Token: 0x0400782E RID: 30766
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Material personalMaterial;
-
-	// Token: 0x0400782F RID: 30767
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public int numNodes = 15;
-
-	// Token: 0x04007830 RID: 30768
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Color prevWireColor = Color.black;
-
-	// Token: 0x04007831 RID: 30769
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float prevWeightMod = 1f;
-
-	// Token: 0x04007832 RID: 30770
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float prevSpringMod = 1f;
-
-	// Token: 0x04007833 RID: 30771
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Transform parent;
-
-	// Token: 0x04007834 RID: 30772
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Transform prevParent;
-
-	// Token: 0x04007835 RID: 30773
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Mesh mesh;
-
-	// Token: 0x04007836 RID: 30774
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public MeshFilter meshFilter;
-
-	// Token: 0x04007837 RID: 30775
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public MeshRenderer meshRenderer;
-
-	// Token: 0x04007838 RID: 30776
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public MeshCollider meshCollider;
-
-	// Token: 0x04007839 RID: 30777
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public List<Vector3> points;
-
-	// Token: 0x0400783A RID: 30778
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public List<Vector3> forces;
-
-	// Token: 0x0400783B RID: 30779
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public List<Vector3> verts;
-
-	// Token: 0x0400783C RID: 30780
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public List<Vector2> uvs;
-
-	// Token: 0x0400783D RID: 30781
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public List<Vector2> uvs2;
-
-	// Token: 0x0400783E RID: 30782
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public List<Vector3> normals;
-
-	// Token: 0x0400783F RID: 30783
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public List<bool> shockNodes;
-
-	// Token: 0x04007840 RID: 30784
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public int[] indices;
-
-	// Token: 0x04007841 RID: 30785
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public bool usingLocalPosition = true;
-
 	// Token: 0x04007842 RID: 30786
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public bool usingSourcePosition = true;
+	public bool attatchSoureToCamera;
 
 	// Token: 0x04007843 RID: 30787
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float checkPlayerConnectTime;
+	public float playerShockTimer;
 
 	// Token: 0x04007844 RID: 30788
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public int attachedNode = -1;
+	public float currentTotalForces = 1000f;
 
 	// Token: 0x04007845 RID: 30789
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public int prevAttachedNode = -1;
+	public Vector3 prevSourcePos;
 
 	// Token: 0x04007846 RID: 30790
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float slopeSpeed = 1f;
+	public float currentSegmentLength;
 
 	// Token: 0x04007847 RID: 30791
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Vector3 currLocalPosition;
+	public static GameObject rootShockPrefab;
 
 	// Token: 0x04007848 RID: 30792
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Vector3 currSourcePosition;
+	public float[] shockTimers = new float[8];
 
 	// Token: 0x04007849 RID: 30793
-	public float drag = 0.89f;
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public int[] shockIndices = new int[8];
 
 	// Token: 0x0400784A RID: 30794
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
+	public int[] currentShockingVertex = new int[8];
+
+	// Token: 0x0400784B RID: 30795
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public List<WireNode.ShockSpot> shockSpots;
+
+	// Token: 0x0400784C RID: 30796
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Vector3 min = Vector3.one * float.PositiveInfinity;
+
+	// Token: 0x0400784D RID: 30797
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Vector3 max = -Vector3.one * float.PositiveInfinity;
+
+	// Token: 0x0400784E RID: 30798
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Vector3 prevSourcePosition = Vector3.zero;
+
+	// Token: 0x0400784F RID: 30799
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Vector3 prevLocalPosition = Vector3.zero;
+
+	// Token: 0x04007850 RID: 30800
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public GameObject prevParentGO;
+
+	// Token: 0x04007851 RID: 30801
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float prevSize = 0.01f;
+
+	// Token: 0x04007852 RID: 30802
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Material personalMaterial;
+
+	// Token: 0x04007853 RID: 30803
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public int numNodes = 15;
+
+	// Token: 0x04007854 RID: 30804
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Color prevWireColor = Color.black;
+
+	// Token: 0x04007855 RID: 30805
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float prevWeightMod = 1f;
+
+	// Token: 0x04007856 RID: 30806
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float prevSpringMod = 1f;
+
+	// Token: 0x04007857 RID: 30807
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Transform parent;
+
+	// Token: 0x04007858 RID: 30808
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Transform prevParent;
+
+	// Token: 0x04007859 RID: 30809
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Mesh mesh;
+
+	// Token: 0x0400785A RID: 30810
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public MeshFilter meshFilter;
+
+	// Token: 0x0400785B RID: 30811
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public MeshRenderer meshRenderer;
+
+	// Token: 0x0400785C RID: 30812
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public MeshCollider meshCollider;
+
+	// Token: 0x0400785D RID: 30813
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public List<Vector3> points;
+
+	// Token: 0x0400785E RID: 30814
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public List<Vector3> forces;
+
+	// Token: 0x0400785F RID: 30815
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public List<Vector3> verts;
+
+	// Token: 0x04007860 RID: 30816
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public List<Vector2> uvs;
+
+	// Token: 0x04007861 RID: 30817
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public List<Vector2> uvs2;
+
+	// Token: 0x04007862 RID: 30818
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public List<Vector3> normals;
+
+	// Token: 0x04007863 RID: 30819
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public List<bool> shockNodes;
+
+	// Token: 0x04007864 RID: 30820
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public int[] indices;
+
+	// Token: 0x04007865 RID: 30821
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool usingLocalPosition = true;
+
+	// Token: 0x04007866 RID: 30822
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool usingSourcePosition = true;
+
+	// Token: 0x04007867 RID: 30823
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float checkPlayerConnectTime;
+
+	// Token: 0x04007868 RID: 30824
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public int attachedNode = -1;
+
+	// Token: 0x04007869 RID: 30825
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public int prevAttachedNode = -1;
+
+	// Token: 0x0400786A RID: 30826
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float slopeSpeed = 1f;
+
+	// Token: 0x0400786B RID: 30827
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Vector3 currLocalPosition;
+
+	// Token: 0x0400786C RID: 30828
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Vector3 currSourcePosition;
+
+	// Token: 0x0400786D RID: 30829
+	public float drag = 0.89f;
+
+	// Token: 0x0400786E RID: 30830
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
 	public Vector3 cachedSourcePosition;
 
-	// Token: 0x020013AF RID: 5039
+	// Token: 0x020013B4 RID: 5044
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct ShockSpot
 	{
-		// Token: 0x0400784B RID: 30795
+		// Token: 0x0400786F RID: 30831
 		public float timer;
 
-		// Token: 0x0400784C RID: 30796
+		// Token: 0x04007870 RID: 30832
 		public int shockDataIndex;
 
-		// Token: 0x0400784D RID: 30797
+		// Token: 0x04007871 RID: 30833
 		public int vertex;
 
-		// Token: 0x0400784E RID: 30798
+		// Token: 0x04007872 RID: 30834
 		public GameObject shockPrefab;
 	}
 }

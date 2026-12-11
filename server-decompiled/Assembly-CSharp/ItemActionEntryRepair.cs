@@ -4,11 +4,11 @@ using UnityEngine;
 using UnityEngine.Scripting;
 using XMLData.Item;
 
-// Token: 0x02000D7A RID: 3450
+// Token: 0x02000D7B RID: 3451
 [Preserve]
 public class ItemActionEntryRepair : BaseItemActionEntry
 {
-	// Token: 0x06006840 RID: 26688 RVA: 0x002957DC File Offset: 0x002939DC
+	// Token: 0x06006862 RID: 26722 RVA: 0x00296BCC File Offset: 0x00294DCC
 	public ItemActionEntryRepair(XUiController _controller)
 		: base(_controller, "lblContextActionRepair", "ui_game_symbol_wrench", BaseItemActionEntry.GamepadShortCut.DPadLeft, "crafting/craft_click_craft", "ui/ui_denied")
 	{
@@ -16,7 +16,7 @@ public class ItemActionEntryRepair : BaseItemActionEntry
 		_controller.xui.PlayerInventory.OnToolbeltItemsChanged += this.PlayerInventory_OnToolbeltItemsChanged;
 	}
 
-	// Token: 0x06006841 RID: 26689 RVA: 0x0029583D File Offset: 0x00293A3D
+	// Token: 0x06006863 RID: 26723 RVA: 0x00296C2D File Offset: 0x00294E2D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PlayerInventory_OnToolbeltItemsChanged()
 	{
@@ -29,7 +29,7 @@ public class ItemActionEntryRepair : BaseItemActionEntry
 		parentItem.MarkDirty();
 	}
 
-	// Token: 0x06006842 RID: 26690 RVA: 0x0029583D File Offset: 0x00293A3D
+	// Token: 0x06006864 RID: 26724 RVA: 0x00296C2D File Offset: 0x00294E2D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PlayerInventory_OnBackpackItemsChanged()
 	{
@@ -42,7 +42,7 @@ public class ItemActionEntryRepair : BaseItemActionEntry
 		parentItem.MarkDirty();
 	}
 
-	// Token: 0x06006843 RID: 26691 RVA: 0x00295858 File Offset: 0x00293A58
+	// Token: 0x06006865 RID: 26725 RVA: 0x00296C48 File Offset: 0x00294E48
 	public override void OnDisabledActivate()
 	{
 		switch (this.state)
@@ -110,7 +110,7 @@ public class ItemActionEntryRepair : BaseItemActionEntry
 		}
 	}
 
-	// Token: 0x06006844 RID: 26692 RVA: 0x00295A48 File Offset: 0x00293C48
+	// Token: 0x06006866 RID: 26726 RVA: 0x00296E38 File Offset: 0x00295038
 	public override void RefreshEnabled()
 	{
 		base.RefreshEnabled();
@@ -191,7 +191,7 @@ public class ItemActionEntryRepair : BaseItemActionEntry
 		}
 	}
 
-	// Token: 0x06006845 RID: 26693 RVA: 0x00295C24 File Offset: 0x00293E24
+	// Token: 0x06006867 RID: 26727 RVA: 0x00297014 File Offset: 0x00295214
 	public override void OnActivated()
 	{
 		XUi xui = base.ItemController.xui;
@@ -243,6 +243,10 @@ public class ItemActionEntryRepair : BaseItemActionEntry
 			this.warnQueueFull();
 			return;
 		}
+		if (playerInventory.Toolbelt != null)
+		{
+			playerInventory.Toolbelt.SuppressToolBeltUsageLog = true;
+		}
 		XUiC_EquipmentStack xuiC_EquipmentStack2 = base.ItemController as XUiC_EquipmentStack;
 		if (xuiC_EquipmentStack2 != null)
 		{
@@ -258,9 +262,13 @@ public class ItemActionEntryRepair : BaseItemActionEntry
 			}
 		}
 		playerInventory.RemoveItems(recipe.ingredients, 1, null);
+		if (playerInventory.Toolbelt != null)
+		{
+			playerInventory.Toolbelt.SuppressToolBeltUsageLog = false;
+		}
 	}
 
-	// Token: 0x06006846 RID: 26694 RVA: 0x00295EAC File Offset: 0x002940AC
+	// Token: 0x06006868 RID: 26728 RVA: 0x002972C4 File Offset: 0x002954C4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ItemActionEntryRepair_TimeIntervalElapsedEvent(float _timeLeft, XUiC_ItemStack _uiItemStack)
 	{
@@ -275,7 +283,7 @@ public class ItemActionEntryRepair : BaseItemActionEntry
 		_uiItemStack.UnlockStack();
 	}
 
-	// Token: 0x06006847 RID: 26695 RVA: 0x00295F18 File Offset: 0x00294118
+	// Token: 0x06006869 RID: 26729 RVA: 0x00297330 File Offset: 0x00295530
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void warnQueueFull()
 	{
@@ -288,30 +296,30 @@ public class ItemActionEntryRepair : BaseItemActionEntry
 		Manager.PlayInsidePlayerHead("ui_denied", -1, 0f, false, false);
 	}
 
-	// Token: 0x06006848 RID: 26696 RVA: 0x00295F7C File Offset: 0x0029417C
+	// Token: 0x0600686A RID: 26730 RVA: 0x00297394 File Offset: 0x00295594
 	public override void DisableEvents()
 	{
 		base.ItemController.xui.PlayerInventory.OnBackpackItemsChanged -= this.PlayerInventory_OnBackpackItemsChanged;
 		base.ItemController.xui.PlayerInventory.OnToolbeltItemsChanged -= this.PlayerInventory_OnToolbeltItemsChanged;
 	}
 
-	// Token: 0x0400505A RID: 20570
+	// Token: 0x0400506D RID: 20589
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemActionEntryRepair.StateTypes state;
 
-	// Token: 0x02000D7B RID: 3451
+	// Token: 0x02000D7C RID: 3452
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum StateTypes
 	{
-		// Token: 0x0400505C RID: 20572
+		// Token: 0x0400506F RID: 20591
 		Normal,
-		// Token: 0x0400505D RID: 20573
+		// Token: 0x04005070 RID: 20592
 		RecipeLocked,
-		// Token: 0x0400505E RID: 20574
+		// Token: 0x04005071 RID: 20593
 		NotEnoughMaterials,
-		// Token: 0x0400505F RID: 20575
+		// Token: 0x04005072 RID: 20594
 		NoLongerRepairable,
-		// Token: 0x04005060 RID: 20576
+		// Token: 0x04005073 RID: 20595
 		DurabilityWouldBeReduced
 	}
 }

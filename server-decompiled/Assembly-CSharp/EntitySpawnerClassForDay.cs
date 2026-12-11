@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x02000B04 RID: 2820
+// Token: 0x02000B06 RID: 2822
 public class EntitySpawnerClassForDay
 {
-	// Token: 0x0600538C RID: 21388 RVA: 0x00201AC0 File Offset: 0x001FFCC0
+	// Token: 0x060053AF RID: 21423 RVA: 0x002025D8 File Offset: 0x002007D8
 	public void AddForDay(int _day, EntitySpawnerClass _class)
 	{
 		if (_day != 0 && this.days.Count == 0)
@@ -18,7 +18,7 @@ public class EntitySpawnerClassForDay
 		this.days[_day] = _class;
 	}
 
-	// Token: 0x0600538D RID: 21389 RVA: 0x00201B14 File Offset: 0x001FFD14
+	// Token: 0x060053B0 RID: 21424 RVA: 0x0020262C File Offset: 0x0020082C
 	public EntitySpawnerClass Day(int _day)
 	{
 		if (this.days.Count == 0)
@@ -55,22 +55,22 @@ public class EntitySpawnerClassForDay
 		return this.days[_day];
 	}
 
-	// Token: 0x0600538E RID: 21390 RVA: 0x00201BF2 File Offset: 0x001FFDF2
+	// Token: 0x060053B1 RID: 21425 RVA: 0x0020270A File Offset: 0x0020090A
 	public int Count()
 	{
 		return this.days.Count;
 	}
 
-	// Token: 0x04004156 RID: 16726
+	// Token: 0x0400416A RID: 16746
 	public bool bDynamicSpawner;
 
-	// Token: 0x04004157 RID: 16727
+	// Token: 0x0400416B RID: 16747
 	public bool bWrapDays;
 
-	// Token: 0x04004158 RID: 16728
+	// Token: 0x0400416C RID: 16748
 	public bool bClampDays;
 
-	// Token: 0x04004159 RID: 16729
+	// Token: 0x0400416D RID: 16749
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<EntitySpawnerClass> days = new List<EntitySpawnerClass>();
 }

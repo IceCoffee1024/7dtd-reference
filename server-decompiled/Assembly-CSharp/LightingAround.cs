@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x02000B6D RID: 2925
+// Token: 0x02000B6E RID: 2926
 public class LightingAround
 {
-	// Token: 0x0600581A RID: 22554 RVA: 0x0021D228 File Offset: 0x0021B428
+	// Token: 0x0600583A RID: 22586 RVA: 0x0021E478 File Offset: 0x0021C678
 	public LightingAround(byte _sun, byte _block, byte _stabilityMiddle)
 	{
 		Lighting lighting = new Lighting(_sun, _block, _stabilityMiddle);
@@ -13,7 +13,7 @@ public class LightingAround
 		}
 	}
 
-	// Token: 0x0600581B RID: 22555 RVA: 0x0021D26C File Offset: 0x0021B46C
+	// Token: 0x0600583B RID: 22587 RVA: 0x0021E4BC File Offset: 0x0021C6BC
 	public void SetStab(byte _stab)
 	{
 		for (int i = 0; i < 9; i++)
@@ -35,34 +35,34 @@ public class LightingAround
 		}
 	}
 
-	// Token: 0x04004439 RID: 17465
+	// Token: 0x0400444A RID: 17482
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cCount = 9;
 
-	// Token: 0x0400443A RID: 17466
+	// Token: 0x0400444B RID: 17483
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Lighting[] lights = new Lighting[9];
 
-	// Token: 0x02000B6E RID: 2926
+	// Token: 0x02000B6F RID: 2927
 	public enum Pos
 	{
-		// Token: 0x0400443C RID: 17468
+		// Token: 0x0400444D RID: 17485
 		Middle,
-		// Token: 0x0400443D RID: 17469
+		// Token: 0x0400444E RID: 17486
 		X0Y0Z0,
-		// Token: 0x0400443E RID: 17470
+		// Token: 0x0400444F RID: 17487
 		X1Y0Z0,
-		// Token: 0x0400443F RID: 17471
+		// Token: 0x04004450 RID: 17488
 		X1Y0Z1,
-		// Token: 0x04004440 RID: 17472
+		// Token: 0x04004451 RID: 17489
 		X0Y0Z1,
-		// Token: 0x04004441 RID: 17473
+		// Token: 0x04004452 RID: 17490
 		X0Y1Z0,
-		// Token: 0x04004442 RID: 17474
+		// Token: 0x04004453 RID: 17491
 		X1Y1Z0,
-		// Token: 0x04004443 RID: 17475
+		// Token: 0x04004454 RID: 17492
 		X1Y1Z1,
-		// Token: 0x04004444 RID: 17476
+		// Token: 0x04004455 RID: 17493
 		X0Y1Z1
 	}
 }

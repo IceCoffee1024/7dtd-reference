@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A2F RID: 6703
+	// Token: 0x02001A41 RID: 6721
 	[Preserve]
 	public class ActionTimeChange : BaseAction
 	{
-		// Token: 0x0600CC4D RID: 52301 RVA: 0x004A8C5C File Offset: 0x004A6E5C
+		// Token: 0x0600CCBD RID: 52413 RVA: 0x004ABF94 File Offset: 0x004AA194
 		public override BaseAction.ActionCompleteStates OnPerformAction()
 		{
 			World world = GameManager.Instance.World;
@@ -103,7 +103,7 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CC4E RID: 52302 RVA: 0x004A8E2A File Offset: 0x004A702A
+		// Token: 0x0600CCBE RID: 52414 RVA: 0x004AC162 File Offset: 0x004AA362
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -111,7 +111,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseEnum<ActionTimeChange.TimePresets>(ActionTimeChange.PropTimePreset, ref this.timePreset);
 		}
 
-		// Token: 0x0600CC4F RID: 52303 RVA: 0x004A8E55 File Offset: 0x004A7055
+		// Token: 0x0600CCBF RID: 52415 RVA: 0x004AC18D File Offset: 0x004AA38D
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -122,39 +122,39 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009ADB RID: 39643
+		// Token: 0x04009B46 RID: 39750
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string timeText;
 
-		// Token: 0x04009ADC RID: 39644
+		// Token: 0x04009B47 RID: 39751
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public ActionTimeChange.TimePresets timePreset;
 
-		// Token: 0x04009ADD RID: 39645
+		// Token: 0x04009B48 RID: 39752
 		public static string PropTimePreset = "time_preset";
 
-		// Token: 0x04009ADE RID: 39646
+		// Token: 0x04009B49 RID: 39753
 		public static string PropTime = "time";
 
-		// Token: 0x02001A30 RID: 6704
+		// Token: 0x02001A42 RID: 6722
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public enum TimePresets
 		{
-			// Token: 0x04009AE0 RID: 39648
+			// Token: 0x04009B4B RID: 39755
 			Current,
-			// Token: 0x04009AE1 RID: 39649
+			// Token: 0x04009B4C RID: 39756
 			Morning,
-			// Token: 0x04009AE2 RID: 39650
+			// Token: 0x04009B4D RID: 39757
 			Noon,
-			// Token: 0x04009AE3 RID: 39651
+			// Token: 0x04009B4E RID: 39758
 			Night,
-			// Token: 0x04009AE4 RID: 39652
+			// Token: 0x04009B4F RID: 39759
 			NextMorning,
-			// Token: 0x04009AE5 RID: 39653
+			// Token: 0x04009B50 RID: 39760
 			NextNoon,
-			// Token: 0x04009AE6 RID: 39654
+			// Token: 0x04009B51 RID: 39761
 			NextNight,
-			// Token: 0x04009AE7 RID: 39655
+			// Token: 0x04009B52 RID: 39762
 			HordeNight
 		}
 	}

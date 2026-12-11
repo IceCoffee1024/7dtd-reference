@@ -7,12 +7,12 @@ using Webserver.LiveData;
 
 namespace Webserver.WebAPI.APIs.WorldState
 {
-	// Token: 0x02001B34 RID: 6964
+	// Token: 0x02001B46 RID: 6982
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public class Hostile : AbsRestApi
 	{
-		// Token: 0x0600D151 RID: 53585 RVA: 0x004BD1C0 File Offset: 0x004BB3C0
+		// Token: 0x0600D1C1 RID: 53697 RVA: 0x004C0520 File Offset: 0x004BE720
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void HandleRestGet(RequestContext _context)
 		{
@@ -44,25 +44,25 @@ namespace Webserver.WebAPI.APIs.WorldState
 			AbsRestApi.SendEnvelopedResult(_context, ref jsonWriter, HttpStatusCode.OK, null, null, null);
 		}
 
-		// Token: 0x0600D152 RID: 53586 RVA: 0x004BD2E8 File Offset: 0x004BB4E8
+		// Token: 0x0600D1C2 RID: 53698 RVA: 0x004C0648 File Offset: 0x004BE848
 		public Hostile()
 			: base(null)
 		{
 		}
 
-		// Token: 0x04009E9E RID: 40606
+		// Token: 0x04009F09 RID: 40713
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly List<EntityEnemy> entities = new List<EntityEnemy>();
 
-		// Token: 0x04009E9F RID: 40607
+		// Token: 0x04009F0A RID: 40714
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyId = JsonWriter.GetEncodedPropertyNameWithBeginObject("id");
 
-		// Token: 0x04009EA0 RID: 40608
+		// Token: 0x04009F0B RID: 40715
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyName = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("name");
 
-		// Token: 0x04009EA1 RID: 40609
+		// Token: 0x04009F0C RID: 40716
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyPosition = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("position");
 	}

@@ -2,18 +2,18 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020010F2 RID: 4338
+// Token: 0x020010F4 RID: 4340
 [Preserve]
 public class XUiC_WorkstationMaterialInputGrid : XUiC_WorkstationInputGrid
 {
-	// Token: 0x060089BE RID: 35262 RVA: 0x0034A8BD File Offset: 0x00348ABD
+	// Token: 0x060089E4 RID: 35300 RVA: 0x0034C1FD File Offset: 0x0034A3FD
 	public override void Init()
 	{
 		base.Init();
 		this.materialWindow = this.windowGroup.Controller.GetChildByType<XUiC_WorkstationMaterialInputWindow>();
 	}
 
-	// Token: 0x060089BF RID: 35263 RVA: 0x0034A8DC File Offset: 0x00348ADC
+	// Token: 0x060089E5 RID: 35301 RVA: 0x0034C21C File Offset: 0x0034A41C
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -35,26 +35,26 @@ public class XUiC_WorkstationMaterialInputGrid : XUiC_WorkstationInputGrid
 		this.workstationData.GetIsBurning();
 	}
 
-	// Token: 0x060089C0 RID: 35264 RVA: 0x002F2239 File Offset: 0x002F0439
+	// Token: 0x060089E6 RID: 35302 RVA: 0x002F3A31 File Offset: 0x002F1C31
 	public override ItemStack[] GetSlots()
 	{
 		return this.getUISlots();
 	}
 
-	// Token: 0x060089C1 RID: 35265 RVA: 0x002DF813 File Offset: 0x002DDA13
+	// Token: 0x060089E7 RID: 35303 RVA: 0x002E0F07 File Offset: 0x002DF107
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override ItemStack[] getUISlots()
 	{
 		return this.items;
 	}
 
-	// Token: 0x060089C2 RID: 35266 RVA: 0x0034A9C0 File Offset: 0x00348BC0
+	// Token: 0x060089E8 RID: 35304 RVA: 0x0034C300 File Offset: 0x0034A500
 	public override bool HasRequirement(Recipe recipe)
 	{
 		return this.materialWindow != null && this.materialWindow.HasRequirement(recipe);
 	}
 
-	// Token: 0x060089C3 RID: 35267 RVA: 0x0034A9D8 File Offset: 0x00348BD8
+	// Token: 0x060089E9 RID: 35305 RVA: 0x0034C318 File Offset: 0x0034A518
 	public override void SetSlots(ItemStack[] stackList)
 	{
 		this.items = stackList;
@@ -62,7 +62,7 @@ public class XUiC_WorkstationMaterialInputGrid : XUiC_WorkstationInputGrid
 		this.materialWindow.SetMaterialWeights(this.items);
 	}
 
-	// Token: 0x060089C4 RID: 35268 RVA: 0x0034AA00 File Offset: 0x00348C00
+	// Token: 0x060089EA RID: 35306 RVA: 0x0034C340 File Offset: 0x0034A540
 	public void SetWeight(ItemValue iv, int count)
 	{
 		ItemClass itemClass = iv.ItemClass;
@@ -103,7 +103,7 @@ public class XUiC_WorkstationMaterialInputGrid : XUiC_WorkstationInputGrid
 		this.UpdateBackend(this.items);
 	}
 
-	// Token: 0x060089C5 RID: 35269 RVA: 0x0034AB04 File Offset: 0x00348D04
+	// Token: 0x060089EB RID: 35307 RVA: 0x0034C444 File Offset: 0x0034A644
 	public int GetWeight(string materialName)
 	{
 		int num = 0;
@@ -123,7 +123,7 @@ public class XUiC_WorkstationMaterialInputGrid : XUiC_WorkstationInputGrid
 		return num;
 	}
 
-	// Token: 0x04006682 RID: 26242
+	// Token: 0x04006697 RID: 26263
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_WorkstationMaterialInputWindow materialWindow;
 }

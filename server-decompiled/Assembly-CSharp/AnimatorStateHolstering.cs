@@ -4,7 +4,7 @@ using UnityEngine;
 // Token: 0x020000A5 RID: 165
 public class AnimatorStateHolstering : StateMachineBehaviour
 {
-	// Token: 0x06000335 RID: 821 RVA: 0x00018464 File Offset: 0x00016664
+	// Token: 0x06000334 RID: 820 RVA: 0x000182AC File Offset: 0x000164AC
 	public override void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
 	{
 		EntityAlive componentInParent = animator.GetComponentInParent<EntityAlive>();
@@ -18,7 +18,7 @@ public class AnimatorStateHolstering : StateMachineBehaviour
 		}
 	}
 
-	// Token: 0x06000336 RID: 822 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000335 RID: 821 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
 	{
 	}

@@ -2,16 +2,16 @@
 
 namespace Platform
 {
-	// Token: 0x02001BDC RID: 7132
+	// Token: 0x02001BEE RID: 7150
 	public enum MemoryStatColumn
 	{
-		// Token: 0x0400A272 RID: 41586
+		// Token: 0x0400A2DE RID: 41694
 		Current,
-		// Token: 0x0400A273 RID: 41587
+		// Token: 0x0400A2DF RID: 41695
 		Peak,
-		// Token: 0x0400A274 RID: 41588
+		// Token: 0x0400A2E0 RID: 41696
 		Min,
-		// Token: 0x0400A275 RID: 41589
+		// Token: 0x0400A2E1 RID: 41697
 		Limit
 	}
 }

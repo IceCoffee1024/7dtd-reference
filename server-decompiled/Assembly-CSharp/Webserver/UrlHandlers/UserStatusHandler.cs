@@ -6,16 +6,16 @@ using Webserver.Permissions;
 
 namespace Webserver.UrlHandlers
 {
-	// Token: 0x02001B56 RID: 6998
+	// Token: 0x02001B68 RID: 7016
 	public class UserStatusHandler : AbsHandler
 	{
-		// Token: 0x0600D215 RID: 53781 RVA: 0x004C1BE1 File Offset: 0x004BFDE1
+		// Token: 0x0600D285 RID: 53893 RVA: 0x004C4FA1 File Offset: 0x004C31A1
 		public UserStatusHandler(string _moduleName = null)
 			: base(_moduleName, 0)
 		{
 		}
 
-		// Token: 0x0600D216 RID: 53782 RVA: 0x004C1BEC File Offset: 0x004BFDEC
+		// Token: 0x0600D286 RID: 53894 RVA: 0x004C4FAC File Offset: 0x004C31AC
 		[PublicizedFrom(EAccessModifier.Private)]
 		static UserStatusHandler()
 		{
@@ -26,7 +26,7 @@ namespace Webserver.UrlHandlers
 			}
 		}
 
-		// Token: 0x0600D217 RID: 53783 RVA: 0x004C1C84 File Offset: 0x004BFE84
+		// Token: 0x0600D287 RID: 53895 RVA: 0x004C5044 File Offset: 0x004C3244
 		public override void HandleRequest(RequestContext _context)
 		{
 			JsonWriter jsonWriter;
@@ -86,31 +86,31 @@ namespace Webserver.UrlHandlers
 			WebUtils.SendEnvelopedResult(_context, ref jsonWriter, HttpStatusCode.OK, null, null, null);
 		}
 
-		// Token: 0x04009F69 RID: 40809
+		// Token: 0x04009FD4 RID: 40916
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonLoggedInKey = JsonWriter.GetEncodedPropertyNameWithBeginObject("loggedIn");
 
-		// Token: 0x04009F6A RID: 40810
+		// Token: 0x04009FD5 RID: 40917
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonUsernameKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("username");
 
-		// Token: 0x04009F6B RID: 40811
+		// Token: 0x04009FD6 RID: 40918
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonPermissionLevelKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("permissionLevel");
 
-		// Token: 0x04009F6C RID: 40812
+		// Token: 0x04009FD7 RID: 40919
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonPermissionsKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("permissions");
 
-		// Token: 0x04009F6D RID: 40813
+		// Token: 0x04009FD8 RID: 40920
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonModuleKey = JsonWriter.GetEncodedPropertyNameWithBeginObject("module");
 
-		// Token: 0x04009F6E RID: 40814
+		// Token: 0x04009FD9 RID: 40921
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonAllowedKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("allowed");
 
-		// Token: 0x04009F6F RID: 40815
+		// Token: 0x04009FDA RID: 40922
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[][] jsonMethodNameKeys = new byte[7][];
 	}

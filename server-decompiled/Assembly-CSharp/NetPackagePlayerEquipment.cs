@@ -2,11 +2,11 @@
 using System.IO;
 using UnityEngine.Scripting;
 
-// Token: 0x0200082E RID: 2094
+// Token: 0x0200082F RID: 2095
 [Preserve]
 public class NetPackagePlayerEquipment : NetPackageEntityTargeted
 {
-	// Token: 0x06003D27 RID: 15655 RVA: 0x00186564 File Offset: 0x00184764
+	// Token: 0x06003D46 RID: 15686 RVA: 0x00186E10 File Offset: 0x00185010
 	public NetPackagePlayerEquipment Setup(EntityAlive _entity)
 	{
 		base.Setup(_entity.entityId);
@@ -17,21 +17,21 @@ public class NetPackagePlayerEquipment : NetPackageEntityTargeted
 		return this;
 	}
 
-	// Token: 0x06003D28 RID: 15656 RVA: 0x001865A7 File Offset: 0x001847A7
+	// Token: 0x06003D47 RID: 15687 RVA: 0x00186E53 File Offset: 0x00185053
 	public override void read(PooledBinaryReader _reader)
 	{
 		base.read(_reader);
 		this.equipmentData = StreamUtils.ReadBlob(_reader);
 	}
 
-	// Token: 0x06003D29 RID: 15657 RVA: 0x001865BC File Offset: 0x001847BC
+	// Token: 0x06003D48 RID: 15688 RVA: 0x00186E68 File Offset: 0x00185068
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
 		StreamUtils.WriteBlob(_writer, this.equipmentData);
 	}
 
-	// Token: 0x06003D2A RID: 15658 RVA: 0x001865D4 File Offset: 0x001847D4
+	// Token: 0x06003D49 RID: 15689 RVA: 0x00186E80 File Offset: 0x00185080
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -58,6 +58,6 @@ public class NetPackagePlayerEquipment : NetPackageEntityTargeted
 		}
 	}
 
-	// Token: 0x040031C0 RID: 12736
+	// Token: 0x040031D2 RID: 12754
 	public MemoryStream equipmentData;
 }

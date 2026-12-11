@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020010F9 RID: 4345
+// Token: 0x020010FB RID: 4347
 [Preserve]
 public class XUiC_WorldToolsWindow : XUiController
 {
-	// Token: 0x06008A01 RID: 35329 RVA: 0x0034C0CC File Offset: 0x0034A2CC
+	// Token: 0x06008A27 RID: 35367 RVA: 0x0034DA0C File Offset: 0x0034BC0C
 	public override void Init()
 	{
 		base.Init();
@@ -22,7 +22,7 @@ public class XUiC_WorldToolsWindow : XUiController
 		this.cbxBoxPrefabPreviewLimit.OnValueChanged += this.CbxBoxPrefabPreviewLimit_OnValueChanged;
 	}
 
-	// Token: 0x06008A02 RID: 35330 RVA: 0x0034C1B4 File Offset: 0x0034A3B4
+	// Token: 0x06008A28 RID: 35368 RVA: 0x0034DAF4 File Offset: 0x0034BCF4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnLevelStartPoint_Controller_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -38,28 +38,28 @@ public class XUiC_WorldToolsWindow : XUiController
 		}
 	}
 
-	// Token: 0x06008A03 RID: 35331 RVA: 0x0034C237 File Offset: 0x0034A437
+	// Token: 0x06008A29 RID: 35369 RVA: 0x0034DB77 File Offset: 0x0034BD77
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CbxBoxSelectionCaptions_OnValueChanged(XUiController _sender, bool _oldValue, bool _newValue)
 	{
 		SelectionBoxManager.Instance.CategoryDynamicPrefab.SetCaptionVisibility(_newValue);
 	}
 
-	// Token: 0x06008A04 RID: 35332 RVA: 0x0034C249 File Offset: 0x0034A449
+	// Token: 0x06008A2A RID: 35370 RVA: 0x0034DB89 File Offset: 0x0034BD89
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CbxBoxSideTransparency_OnValueChanged(XUiController _sender, double _oldValue, double _newValue)
 	{
 		SelectionBoxManager.Instance.AlphaMultiplier = (float)_newValue;
 	}
 
-	// Token: 0x06008A05 RID: 35333 RVA: 0x0034C257 File Offset: 0x0034A457
+	// Token: 0x06008A2B RID: 35371 RVA: 0x0034DB97 File Offset: 0x0034BD97
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CbxBoxPrefabPreviewLimit_OnValueChanged(XUiController _sender, long _oldValue, long _newValue)
 	{
 		DynamicPrefabDecorator.PrefabPreviewLimit = (int)_newValue;
 	}
 
-	// Token: 0x06008A06 RID: 35334 RVA: 0x0034C260 File Offset: 0x0034A460
+	// Token: 0x06008A2C RID: 35372 RVA: 0x0034DBA0 File Offset: 0x0034BDA0
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -70,22 +70,22 @@ public class XUiC_WorldToolsWindow : XUiController
 		}
 	}
 
-	// Token: 0x040066A1 RID: 26273
+	// Token: 0x040066B6 RID: 26294
 	public static string ID = "";
 
-	// Token: 0x040066A2 RID: 26274
+	// Token: 0x040066B7 RID: 26295
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController btnLevelStartPoint;
 
-	// Token: 0x040066A3 RID: 26275
+	// Token: 0x040066B8 RID: 26296
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxBoxSideTransparency;
 
-	// Token: 0x040066A4 RID: 26276
+	// Token: 0x040066B9 RID: 26297
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxBool cbxBoxSelectionCaptions;
 
-	// Token: 0x040066A5 RID: 26277
+	// Token: 0x040066BA RID: 26298
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxInt cbxBoxPrefabPreviewLimit;
 }

@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Xml.Linq;
 
-// Token: 0x02000692 RID: 1682
+// Token: 0x02000691 RID: 1681
 public class EntityHasStanceTag : TargetedCompareRequirementBase
 {
-	// Token: 0x0600357A RID: 13690 RVA: 0x001617CC File Offset: 0x0015F9CC
+	// Token: 0x06003591 RID: 13713 RVA: 0x00161DA4 File Offset: 0x0015FFA4
 	public override bool IsValid(MinEventParams _params)
 	{
 		if (!base.IsValid(_params))
@@ -29,7 +29,7 @@ public class EntityHasStanceTag : TargetedCompareRequirementBase
 		}
 	}
 
-	// Token: 0x0600357B RID: 13691 RVA: 0x00161860 File Offset: 0x0015FA60
+	// Token: 0x06003592 RID: 13714 RVA: 0x00161E38 File Offset: 0x00160038
 	public override bool ParseXAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXAttribute(_attribute);
@@ -50,11 +50,11 @@ public class EntityHasStanceTag : TargetedCompareRequirementBase
 		return flag;
 	}
 
-	// Token: 0x04002B5A RID: 11098
+	// Token: 0x04002B64 RID: 11108
 	[PublicizedFrom(EAccessModifier.Private)]
 	public FastTags<TagGroup.Global> tagsToCompare;
 
-	// Token: 0x04002B5B RID: 11099
+	// Token: 0x04002B65 RID: 11109
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hasAllTags;
 }

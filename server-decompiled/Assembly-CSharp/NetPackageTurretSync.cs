@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000869 RID: 2153
+// Token: 0x0200086A RID: 2154
 [Preserve]
 public class NetPackageTurretSync : NetPackage
 {
-	// Token: 0x06003E57 RID: 15959 RVA: 0x0018BF29 File Offset: 0x0018A129
+	// Token: 0x06003E76 RID: 15990 RVA: 0x0018C7F1 File Offset: 0x0018A9F1
 	public NetPackageTurretSync Setup(int _entityId, int _targetEntityId, bool _isOn, ItemValue _originalItemValue)
 	{
 		this.entityId = _entityId;
@@ -15,7 +15,7 @@ public class NetPackageTurretSync : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003E58 RID: 15960 RVA: 0x0018BF49 File Offset: 0x0018A149
+	// Token: 0x06003E77 RID: 15991 RVA: 0x0018C811 File Offset: 0x0018AA11
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.entityId = _reader.ReadInt32();
@@ -25,7 +25,7 @@ public class NetPackageTurretSync : NetPackage
 		this.itemValue.Read(_reader);
 	}
 
-	// Token: 0x06003E59 RID: 15961 RVA: 0x0018BF86 File Offset: 0x0018A186
+	// Token: 0x06003E78 RID: 15992 RVA: 0x0018C84E File Offset: 0x0018AA4E
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -35,7 +35,7 @@ public class NetPackageTurretSync : NetPackage
 		this.itemValue.Write(_writer);
 	}
 
-	// Token: 0x06003E5A RID: 15962 RVA: 0x0018BFC0 File Offset: 0x0018A1C0
+	// Token: 0x06003E79 RID: 15993 RVA: 0x0018C888 File Offset: 0x0018AA88
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -51,8 +51,8 @@ public class NetPackageTurretSync : NetPackage
 		}
 	}
 
-	// Token: 0x170006A4 RID: 1700
-	// (get) Token: 0x06003E5B RID: 15963 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x170006A3 RID: 1699
+	// (get) Token: 0x06003E7A RID: 15994 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -61,15 +61,15 @@ public class NetPackageTurretSync : NetPackage
 		}
 	}
 
-	// Token: 0x040032AD RID: 12973
+	// Token: 0x040032BF RID: 12991
 	public int entityId;
 
-	// Token: 0x040032AE RID: 12974
+	// Token: 0x040032C0 RID: 12992
 	public int targetEntityId;
 
-	// Token: 0x040032AF RID: 12975
+	// Token: 0x040032C1 RID: 12993
 	public bool isOn;
 
-	// Token: 0x040032B0 RID: 12976
+	// Token: 0x040032C2 RID: 12994
 	public ItemValue itemValue;
 }

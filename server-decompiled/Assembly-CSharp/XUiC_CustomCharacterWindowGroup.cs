@@ -2,13 +2,13 @@
 using System.Globalization;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E18 RID: 3608
+// Token: 0x02000E1A RID: 3610
 [Preserve]
 [PublicizedFrom(EAccessModifier.Internal)]
 public class XUiC_CustomCharacterWindowGroup : XUiController
 {
-	// Token: 0x17000C4B RID: 3147
-	// (get) Token: 0x06006DBB RID: 28091 RVA: 0x002ADB32 File Offset: 0x002ABD32
+	// Token: 0x17000C4D RID: 3149
+	// (get) Token: 0x06006DE0 RID: 28128 RVA: 0x002AF08A File Offset: 0x002AD28A
 	[XuiXmlBinding("ismale")]
 	public bool IsMale
 	{
@@ -19,7 +19,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06006DBC RID: 28092 RVA: 0x002ADB4C File Offset: 0x002ABD4C
+	// Token: 0x06006DE1 RID: 28129 RVA: 0x002AF0A4 File Offset: 0x002AD2A4
 	public override void Init()
 	{
 		base.Init();
@@ -27,7 +27,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		SDCSDataUtils.SetupData();
 	}
 
-	// Token: 0x06006DBD RID: 28093 RVA: 0x002ADB6C File Offset: 0x002ABD6C
+	// Token: 0x06006DE2 RID: 28130 RVA: 0x002AF0C4 File Offset: 0x002AD2C4
 	public override void OnOpen()
 	{
 		this.windowGroup.openWindowOnEsc = XUiC_PlayerProfile.ID;
@@ -47,7 +47,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		this.setInitialOptions();
 	}
 
-	// Token: 0x06006DBE RID: 28094 RVA: 0x002ADBE5 File Offset: 0x002ABDE5
+	// Token: 0x06006DE3 RID: 28131 RVA: 0x002AF13D File Offset: 0x002AD33D
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -59,7 +59,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		this.onClosed = null;
 	}
 
-	// Token: 0x06006DBF RID: 28095 RVA: 0x002ADC08 File Offset: 0x002ABE08
+	// Token: 0x06006DE4 RID: 28132 RVA: 0x002AF160 File Offset: 0x002AD360
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -83,7 +83,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06006DC0 RID: 28096 RVA: 0x002ADC98 File Offset: 0x002ABE98
+	// Token: 0x06006DE5 RID: 28133 RVA: 0x002AF1F0 File Offset: 0x002AD3F0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setInitialOptions()
 	{
@@ -113,7 +113,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		Log.Error("PlayerProfile is null");
 	}
 
-	// Token: 0x06006DC1 RID: 28097 RVA: 0x002ADE60 File Offset: 0x002AC060
+	// Token: 0x06006DE6 RID: 28134 RVA: 0x002AF3B8 File Offset: 0x002AD5B8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void resetLocks()
 	{
@@ -128,7 +128,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		this.btnLockBeards.IsSelected = false;
 	}
 
-	// Token: 0x06006DC2 RID: 28098 RVA: 0x002ADEDC File Offset: 0x002AC0DC
+	// Token: 0x06006DE7 RID: 28135 RVA: 0x002AF434 File Offset: 0x002AD634
 	[XuiBindEvent("OnPress", "btnApply")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnApply_OnPress(XUiController _sender, int _mouseButton)
@@ -149,7 +149,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		this.close();
 	}
 
-	// Token: 0x06006DC3 RID: 28099 RVA: 0x002ADF9B File Offset: 0x002AC19B
+	// Token: 0x06006DE8 RID: 28136 RVA: 0x002AF4F3 File Offset: 0x002AD6F3
 	[XuiBindEvent("OnPress", "btnBack")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnBack_OnPress(XUiController _sender, int _mouseButton)
@@ -157,7 +157,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		this.close();
 	}
 
-	// Token: 0x06006DC4 RID: 28100 RVA: 0x002ADFA4 File Offset: 0x002AC1A4
+	// Token: 0x06006DE9 RID: 28137 RVA: 0x002AF4FC File Offset: 0x002AD6FC
 	[XuiBindEvent("OnPress", "btnRandomize")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnRandomize_OnPressed(XUiController _sender, int _mouseButton)
@@ -209,14 +209,14 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06006DC5 RID: 28101 RVA: 0x00089949 File Offset: 0x00087B49
+	// Token: 0x06006DEA RID: 28138 RVA: 0x00089A5D File Offset: 0x00087C5D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void close()
 	{
 		this.xui.playerUI.windowManager.Close(this.windowGroup, false);
 	}
 
-	// Token: 0x06006DC6 RID: 28102 RVA: 0x002AE269 File Offset: 0x002AC469
+	// Token: 0x06006DEB RID: 28139 RVA: 0x002AF7C1 File Offset: 0x002AD9C1
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updatePreview(bool _zoomToHead = true)
 	{
@@ -229,7 +229,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06006DC7 RID: 28103 RVA: 0x002AE294 File Offset: 0x002AC494
+	// Token: 0x06006DEC RID: 28140 RVA: 0x002AF7EC File Offset: 0x002AD9EC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setSelectedGeneric(string _name, XUiC_ComboBoxList<XUiC_CustomCharacterWindowGroup.NameData> _combo, Action<string> _applyFunc, bool _applyToPreview = false)
 	{
@@ -251,7 +251,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06006DC8 RID: 28104 RVA: 0x002AE2FC File Offset: 0x002AC4FC
+	// Token: 0x06006DED RID: 28141 RVA: 0x002AF854 File Offset: 0x002ADA54
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setupGenders()
 	{
@@ -260,7 +260,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		this.cbxGender.Elements.Add(new XUiC_CustomCharacterWindowGroup.NameData("male", Localization.Get("xuiBoolMaleOn", false, null)));
 	}
 
-	// Token: 0x06006DC9 RID: 28105 RVA: 0x002AE368 File Offset: 0x002AC568
+	// Token: 0x06006DEE RID: 28142 RVA: 0x002AF8C0 File Offset: 0x002ADAC0
 	[XuiBindEvent("OnValueChanged", "cbxGender")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void cbxGenderOnValueChanged(XUiController _sender, XUiC_CustomCharacterWindowGroup.NameData _oldValue, XUiC_CustomCharacterWindowGroup.NameData _newValue)
@@ -288,7 +288,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		this.updatePreview(false);
 	}
 
-	// Token: 0x06006DCA RID: 28106 RVA: 0x002AE484 File Offset: 0x002AC684
+	// Token: 0x06006DEF RID: 28143 RVA: 0x002AF9DC File Offset: 0x002ADBDC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setupRaces(bool _isMale)
 	{
@@ -299,7 +299,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06006DCB RID: 28107 RVA: 0x002AE510 File Offset: 0x002AC710
+	// Token: 0x06006DF0 RID: 28144 RVA: 0x002AFA68 File Offset: 0x002ADC68
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setSelectedRace(string _raceName, bool _applyToPreview = false)
 	{
@@ -321,7 +321,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06006DCC RID: 28108 RVA: 0x002AE590 File Offset: 0x002AC790
+	// Token: 0x06006DF1 RID: 28145 RVA: 0x002AFAE8 File Offset: 0x002ADCE8
 	[XuiBindEvent("OnValueChanged", "cbxRace")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void cbxRaceOnValueChanged(XUiController _sender, XUiC_CustomCharacterWindowGroup.NameData _oldValue, XUiC_CustomCharacterWindowGroup.NameData _newValue)
@@ -333,7 +333,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		this.updatePreview(false);
 	}
 
-	// Token: 0x06006DCD RID: 28109 RVA: 0x002AE5F7 File Offset: 0x002AC7F7
+	// Token: 0x06006DF2 RID: 28146 RVA: 0x002AFB4F File Offset: 0x002ADD4F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void applyRace(string _name)
 	{
@@ -344,7 +344,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06006DCE RID: 28110 RVA: 0x002AE620 File Offset: 0x002AC820
+	// Token: 0x06006DF3 RID: 28147 RVA: 0x002AFB78 File Offset: 0x002ADD78
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setupVariants(bool _isMale, string _raceName)
 	{
@@ -357,7 +357,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06006DCF RID: 28111 RVA: 0x002AE6B8 File Offset: 0x002AC8B8
+	// Token: 0x06006DF4 RID: 28148 RVA: 0x002AFC10 File Offset: 0x002ADE10
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setSelectedVariant(int _variant, bool _applyToPreview = false)
 	{
@@ -379,7 +379,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06006DD0 RID: 28112 RVA: 0x002AE73F File Offset: 0x002AC93F
+	// Token: 0x06006DF5 RID: 28149 RVA: 0x002AFC97 File Offset: 0x002ADE97
 	[XuiBindEvent("OnValueChanged", "cbxVariant")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void cbxVariantOnValueChanged(XUiController _sender, XUiC_CustomCharacterWindowGroup.NameData _oldValue, XUiC_CustomCharacterWindowGroup.NameData _newValue)
@@ -388,7 +388,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		this.updatePreview(true);
 	}
 
-	// Token: 0x06006DD1 RID: 28113 RVA: 0x002AE75C File Offset: 0x002AC95C
+	// Token: 0x06006DF6 RID: 28150 RVA: 0x002AFCB4 File Offset: 0x002ADEB4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void applyVariant(int _variant)
 	{
@@ -399,7 +399,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06006DD2 RID: 28114 RVA: 0x002AE784 File Offset: 0x002AC984
+	// Token: 0x06006DF7 RID: 28151 RVA: 0x002AFCDC File Offset: 0x002ADEDC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setupEyeColors()
 	{
@@ -412,7 +412,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06006DD3 RID: 28115 RVA: 0x002AE818 File Offset: 0x002ACA18
+	// Token: 0x06006DF8 RID: 28152 RVA: 0x002AFD70 File Offset: 0x002ADF70
 	[XuiBindEvent("OnValueChanged", "cbxEyeColor")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void cbxEyeColorOnValueChanged(XUiController _sender, XUiC_CustomCharacterWindowGroup.NameData _oldValue, XUiC_CustomCharacterWindowGroup.NameData _newValue)
@@ -421,7 +421,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		this.updatePreview(true);
 	}
 
-	// Token: 0x06006DD4 RID: 28116 RVA: 0x002AE82D File Offset: 0x002ACA2D
+	// Token: 0x06006DF9 RID: 28153 RVA: 0x002AFD85 File Offset: 0x002ADF85
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void applyEyeColor(string _name)
 	{
@@ -432,7 +432,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06006DD5 RID: 28117 RVA: 0x002AE854 File Offset: 0x002ACA54
+	// Token: 0x06006DFA RID: 28154 RVA: 0x002AFDAC File Offset: 0x002ADFAC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setupHairStyles(bool _isMale)
 	{
@@ -446,7 +446,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06006DD6 RID: 28118 RVA: 0x002AE91C File Offset: 0x002ACB1C
+	// Token: 0x06006DFB RID: 28155 RVA: 0x002AFE74 File Offset: 0x002AE074
 	[XuiBindEvent("OnValueChanged", "cbxHairStyle")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void cbxHairsOnValueChanged(XUiController _sender, XUiC_CustomCharacterWindowGroup.NameData _oldValue, XUiC_CustomCharacterWindowGroup.NameData _newValue)
@@ -455,7 +455,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		this.updatePreview(true);
 	}
 
-	// Token: 0x06006DD7 RID: 28119 RVA: 0x002AE931 File Offset: 0x002ACB31
+	// Token: 0x06006DFC RID: 28156 RVA: 0x002AFE89 File Offset: 0x002AE089
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void applyHairStyle(string _name)
 	{
@@ -466,7 +466,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06006DD8 RID: 28120 RVA: 0x002AE958 File Offset: 0x002ACB58
+	// Token: 0x06006DFD RID: 28157 RVA: 0x002AFEB0 File Offset: 0x002AE0B0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setupHairColors()
 	{
@@ -479,7 +479,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06006DD9 RID: 28121 RVA: 0x002AE9F0 File Offset: 0x002ACBF0
+	// Token: 0x06006DFE RID: 28158 RVA: 0x002AFF48 File Offset: 0x002AE148
 	[XuiBindEvent("OnValueChanged", "cbxHairColor")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void cbxHairColorOnValueChanged(XUiController _sender, XUiC_CustomCharacterWindowGroup.NameData _oldValue, XUiC_CustomCharacterWindowGroup.NameData _newValue)
@@ -488,7 +488,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		this.updatePreview(true);
 	}
 
-	// Token: 0x06006DDA RID: 28122 RVA: 0x002AEA05 File Offset: 0x002ACC05
+	// Token: 0x06006DFF RID: 28159 RVA: 0x002AFF5D File Offset: 0x002AE15D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void applyHairColor(string _name)
 	{
@@ -499,7 +499,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06006DDB RID: 28123 RVA: 0x002AEA2C File Offset: 0x002ACC2C
+	// Token: 0x06006E00 RID: 28160 RVA: 0x002AFF84 File Offset: 0x002AE184
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setupMustaches(bool _isMale)
 	{
@@ -516,7 +516,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06006DDC RID: 28124 RVA: 0x002AEB08 File Offset: 0x002ACD08
+	// Token: 0x06006E01 RID: 28161 RVA: 0x002B0060 File Offset: 0x002AE260
 	[XuiBindEvent("OnValueChanged", "cbxMustaches")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void cbxMustachesOnValueChanged(XUiController _sender, XUiC_CustomCharacterWindowGroup.NameData _oldValue, XUiC_CustomCharacterWindowGroup.NameData _newValue)
@@ -525,7 +525,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		this.updatePreview(true);
 	}
 
-	// Token: 0x06006DDD RID: 28125 RVA: 0x002AEB1D File Offset: 0x002ACD1D
+	// Token: 0x06006E02 RID: 28162 RVA: 0x002B0075 File Offset: 0x002AE275
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void applyMustache(string _name)
 	{
@@ -536,7 +536,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06006DDE RID: 28126 RVA: 0x002AEB44 File Offset: 0x002ACD44
+	// Token: 0x06006E03 RID: 28163 RVA: 0x002B009C File Offset: 0x002AE29C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setupChops(bool _isMale)
 	{
@@ -553,7 +553,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06006DDF RID: 28127 RVA: 0x002AEC20 File Offset: 0x002ACE20
+	// Token: 0x06006E04 RID: 28164 RVA: 0x002B0178 File Offset: 0x002AE378
 	[XuiBindEvent("OnValueChanged", "cbxChops")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void cbxChopsOnValueChanged(XUiController _sender, XUiC_CustomCharacterWindowGroup.NameData _oldValue, XUiC_CustomCharacterWindowGroup.NameData _newValue)
@@ -562,7 +562,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		this.updatePreview(true);
 	}
 
-	// Token: 0x06006DE0 RID: 28128 RVA: 0x002AEC35 File Offset: 0x002ACE35
+	// Token: 0x06006E05 RID: 28165 RVA: 0x002B018D File Offset: 0x002AE38D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void applyChops(string _name)
 	{
@@ -573,7 +573,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06006DE1 RID: 28129 RVA: 0x002AEC5C File Offset: 0x002ACE5C
+	// Token: 0x06006E06 RID: 28166 RVA: 0x002B01B4 File Offset: 0x002AE3B4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setupBeards(bool _isMale)
 	{
@@ -590,7 +590,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06006DE2 RID: 28130 RVA: 0x002AED38 File Offset: 0x002ACF38
+	// Token: 0x06006E07 RID: 28167 RVA: 0x002B0290 File Offset: 0x002AE490
 	[XuiBindEvent("OnValueChanged", "cbxBeards")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void cbxBeardsOnValueChanged(XUiController _sender, XUiC_CustomCharacterWindowGroup.NameData _oldValue, XUiC_CustomCharacterWindowGroup.NameData _newValue)
@@ -599,7 +599,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		this.updatePreview(true);
 	}
 
-	// Token: 0x06006DE3 RID: 28131 RVA: 0x002AED4D File Offset: 0x002ACF4D
+	// Token: 0x06006E08 RID: 28168 RVA: 0x002B02A5 File Offset: 0x002AE4A5
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void applyBeard(string _name)
 	{
@@ -610,7 +610,7 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06006DE4 RID: 28132 RVA: 0x002AED74 File Offset: 0x002ACF74
+	// Token: 0x06006E09 RID: 28169 RVA: 0x002B02CC File Offset: 0x002AE4CC
 	public static void Open(XUi _xui, Action _onClosed)
 	{
 		XUiC_CustomCharacterWindowGroup childByType = _xui.GetChildByType<XUiC_CustomCharacterWindowGroup>();
@@ -618,155 +618,155 @@ public class XUiC_CustomCharacterWindowGroup : XUiController
 		_xui.playerUI.windowManager.Open(childByType.WindowGroup, false);
 	}
 
-	// Token: 0x040053DB RID: 21467
+	// Token: 0x040053F0 RID: 21488
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hasChanges;
 
-	// Token: 0x040053DC RID: 21468
+	// Token: 0x040053F1 RID: 21489
 	public PlayerProfile PlayerProfile;
 
-	// Token: 0x040053DD RID: 21469
+	// Token: 0x040053F2 RID: 21490
 	public Archetype Archetype;
 
-	// Token: 0x040053DE RID: 21470
+	// Token: 0x040053F3 RID: 21491
 	[XuiBindComponent("cbxRace", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxList<XUiC_CustomCharacterWindowGroup.NameData> cbxRace;
 
-	// Token: 0x040053DF RID: 21471
+	// Token: 0x040053F4 RID: 21492
 	[XuiBindComponent("cbxGender", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxList<XUiC_CustomCharacterWindowGroup.NameData> cbxGender;
 
-	// Token: 0x040053E0 RID: 21472
+	// Token: 0x040053F5 RID: 21493
 	[XuiBindComponent("cbxEyeColor", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxList<XUiC_CustomCharacterWindowGroup.NameData> cbxEyeColor;
 
-	// Token: 0x040053E1 RID: 21473
+	// Token: 0x040053F6 RID: 21494
 	[XuiBindComponent("cbxHairStyle", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxList<XUiC_CustomCharacterWindowGroup.NameData> cbxHairStyle;
 
-	// Token: 0x040053E2 RID: 21474
+	// Token: 0x040053F7 RID: 21495
 	[XuiBindComponent("cbxHairColor", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxList<XUiC_CustomCharacterWindowGroup.NameData> cbxHairColor;
 
-	// Token: 0x040053E3 RID: 21475
+	// Token: 0x040053F8 RID: 21496
 	[XuiBindComponent("cbxMustaches", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxList<XUiC_CustomCharacterWindowGroup.NameData> cbxMustaches;
 
-	// Token: 0x040053E4 RID: 21476
+	// Token: 0x040053F9 RID: 21497
 	[XuiBindComponent("cbxChops", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxList<XUiC_CustomCharacterWindowGroup.NameData> cbxChops;
 
-	// Token: 0x040053E5 RID: 21477
+	// Token: 0x040053FA RID: 21498
 	[XuiBindComponent("cbxBeards", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxList<XUiC_CustomCharacterWindowGroup.NameData> cbxBeards;
 
-	// Token: 0x040053E6 RID: 21478
+	// Token: 0x040053FB RID: 21499
 	[XuiBindComponent("cbxFace", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxList<XUiC_CustomCharacterWindowGroup.NameData> cbxVariant;
 
-	// Token: 0x040053E7 RID: 21479
+	// Token: 0x040053FC RID: 21500
 	[XuiBindComponent(true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_SDCSPreviewWindow previewWindow;
 
-	// Token: 0x040053E8 RID: 21480
+	// Token: 0x040053FD RID: 21501
 	[XuiBindComponent("btnBack", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnBack;
 
-	// Token: 0x040053E9 RID: 21481
+	// Token: 0x040053FE RID: 21502
 	[XuiBindComponent("btnApply", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnApply;
 
-	// Token: 0x040053EA RID: 21482
+	// Token: 0x040053FF RID: 21503
 	[XuiBindComponent("btnRandomize", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnRandomize;
 
-	// Token: 0x040053EB RID: 21483
+	// Token: 0x04005400 RID: 21504
 	[XuiBindComponent("btnLockRace", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ButtonSelectable btnLockRace;
 
-	// Token: 0x040053EC RID: 21484
+	// Token: 0x04005401 RID: 21505
 	[XuiBindComponent("btnLockGender", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ButtonSelectable btnLockGender;
 
-	// Token: 0x040053ED RID: 21485
+	// Token: 0x04005402 RID: 21506
 	[XuiBindComponent("btnLockFace", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ButtonSelectable btnLockFace;
 
-	// Token: 0x040053EE RID: 21486
+	// Token: 0x04005403 RID: 21507
 	[XuiBindComponent("btnLockEyeColor", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ButtonSelectable btnLockEyeColor;
 
-	// Token: 0x040053EF RID: 21487
+	// Token: 0x04005404 RID: 21508
 	[XuiBindComponent("btnLockHairStyle", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ButtonSelectable btnLockHairStyle;
 
-	// Token: 0x040053F0 RID: 21488
+	// Token: 0x04005405 RID: 21509
 	[XuiBindComponent("btnLockHairColor", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ButtonSelectable btnLockHairColor;
 
-	// Token: 0x040053F1 RID: 21489
+	// Token: 0x04005406 RID: 21510
 	[XuiBindComponent("btnLockMustaches", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ButtonSelectable btnLockMustaches;
 
-	// Token: 0x040053F2 RID: 21490
+	// Token: 0x04005407 RID: 21511
 	[XuiBindComponent("btnLockChops", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ButtonSelectable btnLockChops;
 
-	// Token: 0x040053F3 RID: 21491
+	// Token: 0x04005408 RID: 21512
 	[XuiBindComponent("btnLockBeards", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ButtonSelectable btnLockBeards;
 
-	// Token: 0x040053F4 RID: 21492
+	// Token: 0x04005409 RID: 21513
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameRandom gr;
 
-	// Token: 0x040053F5 RID: 21493
+	// Token: 0x0400540A RID: 21514
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Action onClosed;
 
-	// Token: 0x02000E19 RID: 3609
+	// Token: 0x02000E1B RID: 3611
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly struct NameData
 	{
-		// Token: 0x06006DE8 RID: 28136 RVA: 0x002AEDBA File Offset: 0x002ACFBA
+		// Token: 0x06006E0D RID: 28173 RVA: 0x002B0312 File Offset: 0x002AE512
 		public NameData(string _internalName, string _formattedName)
 		{
 			this.InternalName = _internalName;
 			this.formattedName = _formattedName;
 		}
 
-		// Token: 0x06006DE9 RID: 28137 RVA: 0x002AEDCA File Offset: 0x002ACFCA
+		// Token: 0x06006E0E RID: 28174 RVA: 0x002B0322 File Offset: 0x002AE522
 		public override string ToString()
 		{
 			return this.formattedName;
 		}
 
-		// Token: 0x040053F6 RID: 21494
+		// Token: 0x0400540B RID: 21515
 		public readonly string InternalName;
 
-		// Token: 0x040053F7 RID: 21495
+		// Token: 0x0400540C RID: 21516
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly string formattedName;
 	}

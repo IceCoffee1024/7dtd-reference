@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x02000BEB RID: 3051
+// Token: 0x02000BEC RID: 3052
 public class TileAreaSimple<T> : ITileArea<T> where T : class
 {
-	// Token: 0x06005B56 RID: 23382 RVA: 0x00234BBF File Offset: 0x00232DBF
+	// Token: 0x06005B76 RID: 23414 RVA: 0x00235EB3 File Offset: 0x002340B3
 	public TileAreaSimple(T[,] _data = null)
 	{
 		this.data = _data;
@@ -28,7 +28,7 @@ public class TileAreaSimple<T> : ITileArea<T> where T : class
 	}
 
 	// Token: 0x170009AD RID: 2477
-	// (get) Token: 0x06005B59 RID: 23385 RVA: 0x00234BE0 File Offset: 0x00232DE0
+	// (get) Token: 0x06005B79 RID: 23417 RVA: 0x00235ED4 File Offset: 0x002340D4
 	public TileAreaConfig Config
 	{
 		get
@@ -37,7 +37,7 @@ public class TileAreaSimple<T> : ITileArea<T> where T : class
 		}
 	}
 
-	// Token: 0x0400471C RID: 18204
+	// Token: 0x0400472D RID: 18221
 	[PublicizedFrom(EAccessModifier.Private)]
 	public T[,] data;
 }

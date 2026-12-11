@@ -2,10 +2,10 @@
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
-// Token: 0x02001528 RID: 5416
+// Token: 0x0200152D RID: 5421
 public struct Vector3i : IEquatable<Vector3i>
 {
-	// Token: 0x17001406 RID: 5126
+	// Token: 0x1700140C RID: 5132
 	public int this[int _index]
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -43,7 +43,7 @@ public struct Vector3i : IEquatable<Vector3i>
 		}
 	}
 
-	// Token: 0x0600A9CA RID: 43466 RVA: 0x003F3423 File Offset: 0x003F1623
+	// Token: 0x0600AA03 RID: 43523 RVA: 0x003F5BD7 File Offset: 0x003F3DD7
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public Vector3i(int _x, int _y, int _z)
 	{
@@ -52,7 +52,7 @@ public struct Vector3i : IEquatable<Vector3i>
 		this.z = _z;
 	}
 
-	// Token: 0x0600A9CB RID: 43467 RVA: 0x003F343A File Offset: 0x003F163A
+	// Token: 0x0600AA04 RID: 43524 RVA: 0x003F5BEE File Offset: 0x003F3DEE
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public Vector3i(Vector3 _v)
 	{
@@ -61,7 +61,7 @@ public struct Vector3i : IEquatable<Vector3i>
 		this.z = (int)_v.z;
 	}
 
-	// Token: 0x0600A9CC RID: 43468 RVA: 0x003F3463 File Offset: 0x003F1663
+	// Token: 0x0600AA05 RID: 43525 RVA: 0x003F5C17 File Offset: 0x003F3E17
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public Vector3i(Vector3Int _v)
 	{
@@ -70,7 +70,7 @@ public struct Vector3i : IEquatable<Vector3i>
 		this.z = _v.z;
 	}
 
-	// Token: 0x0600A9CD RID: 43469 RVA: 0x003F348C File Offset: 0x003F168C
+	// Token: 0x0600AA06 RID: 43526 RVA: 0x003F5C40 File Offset: 0x003F3E40
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public Vector3i(float _x, float _y, float _z)
 	{
@@ -79,7 +79,7 @@ public struct Vector3i : IEquatable<Vector3i>
 		this.z = (int)_z;
 	}
 
-	// Token: 0x0600A9CE RID: 43470 RVA: 0x003F34A6 File Offset: 0x003F16A6
+	// Token: 0x0600AA07 RID: 43527 RVA: 0x003F5C5A File Offset: 0x003F3E5A
 	public void FloorToInt(Vector3 _v)
 	{
 		this.x = Utils.Fastfloor(_v.x);
@@ -87,7 +87,7 @@ public struct Vector3i : IEquatable<Vector3i>
 		this.z = Utils.Fastfloor(_v.z);
 	}
 
-	// Token: 0x0600A9CF RID: 43471 RVA: 0x003F34DB File Offset: 0x003F16DB
+	// Token: 0x0600AA08 RID: 43528 RVA: 0x003F5C8F File Offset: 0x003F3E8F
 	public void RoundToInt(Vector3 _v)
 	{
 		this.x = Mathf.RoundToInt(_v.x);
@@ -95,14 +95,14 @@ public struct Vector3i : IEquatable<Vector3i>
 		this.z = Mathf.RoundToInt(_v.z);
 	}
 
-	// Token: 0x0600A9D0 RID: 43472 RVA: 0x003F3510 File Offset: 0x003F1710
+	// Token: 0x0600AA09 RID: 43529 RVA: 0x003F5CC4 File Offset: 0x003F3EC4
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public bool Equals(int _x, int _y, int _z)
 	{
 		return this.x == _x && this.y == _y && this.z == _z;
 	}
 
-	// Token: 0x0600A9D1 RID: 43473 RVA: 0x003F3530 File Offset: 0x003F1730
+	// Token: 0x0600AA0A RID: 43530 RVA: 0x003F5CE4 File Offset: 0x003F3EE4
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public override bool Equals(object obj)
 	{
@@ -110,138 +110,138 @@ public struct Vector3i : IEquatable<Vector3i>
 		return this.Equals(vector3i);
 	}
 
-	// Token: 0x0600A9D2 RID: 43474 RVA: 0x003F354B File Offset: 0x003F174B
+	// Token: 0x0600AA0B RID: 43531 RVA: 0x003F5CFF File Offset: 0x003F3EFF
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public bool Equals(Vector3i other)
 	{
 		return other.x == this.x && other.y == this.y && other.z == this.z;
 	}
 
-	// Token: 0x0600A9D3 RID: 43475 RVA: 0x003F3579 File Offset: 0x003F1779
+	// Token: 0x0600AA0C RID: 43532 RVA: 0x003F5D2D File Offset: 0x003F3F2D
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator ==(Vector3i one, Vector3i other)
 	{
 		return one.x == other.x && one.y == other.y && one.z == other.z;
 	}
 
-	// Token: 0x0600A9D4 RID: 43476 RVA: 0x003F35A7 File Offset: 0x003F17A7
+	// Token: 0x0600AA0D RID: 43533 RVA: 0x003F5D5B File Offset: 0x003F3F5B
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public override int GetHashCode()
 	{
 		return this.x * 8976890 + this.y * 981131 + this.z;
 	}
 
-	// Token: 0x0600A9D5 RID: 43477 RVA: 0x003F35C9 File Offset: 0x003F17C9
+	// Token: 0x0600AA0E RID: 43534 RVA: 0x003F5D7D File Offset: 0x003F3F7D
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool operator !=(Vector3i one, Vector3i other)
 	{
 		return !(one == other);
 	}
 
-	// Token: 0x0600A9D6 RID: 43478 RVA: 0x003F35D5 File Offset: 0x003F17D5
+	// Token: 0x0600AA0F RID: 43535 RVA: 0x003F5D89 File Offset: 0x003F3F89
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector3i operator -(Vector3i one, Vector3i other)
 	{
 		return new Vector3i(one.x - other.x, one.y - other.y, one.z - other.z);
 	}
 
-	// Token: 0x0600A9D7 RID: 43479 RVA: 0x003F3603 File Offset: 0x003F1803
+	// Token: 0x0600AA10 RID: 43536 RVA: 0x003F5DB7 File Offset: 0x003F3FB7
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector3i operator +(Vector3i one, Vector3i other)
 	{
 		return new Vector3i(one.x + other.x, one.y + other.y, one.z + other.z);
 	}
 
-	// Token: 0x0600A9D8 RID: 43480 RVA: 0x003F3631 File Offset: 0x003F1831
+	// Token: 0x0600AA11 RID: 43537 RVA: 0x003F5DE5 File Offset: 0x003F3FE5
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector3i operator *(Vector3i a, float d)
 	{
 		return new Vector3i((float)a.x * d, (float)a.y * d, (float)a.z * d);
 	}
 
-	// Token: 0x0600A9D9 RID: 43481 RVA: 0x003F3653 File Offset: 0x003F1853
+	// Token: 0x0600AA12 RID: 43538 RVA: 0x003F5E07 File Offset: 0x003F4007
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector3i operator *(float d, Vector3i a)
 	{
 		return new Vector3i((float)a.x * d, (float)a.y * d, (float)a.z * d);
 	}
 
-	// Token: 0x0600A9DA RID: 43482 RVA: 0x003F3675 File Offset: 0x003F1875
+	// Token: 0x0600AA13 RID: 43539 RVA: 0x003F5E29 File Offset: 0x003F4029
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector3i operator *(Vector3i a, int i)
 	{
 		return new Vector3i(a.x * i, a.y * i, a.z * i);
 	}
 
-	// Token: 0x0600A9DB RID: 43483 RVA: 0x003F3694 File Offset: 0x003F1894
+	// Token: 0x0600AA14 RID: 43540 RVA: 0x003F5E48 File Offset: 0x003F4048
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector3i operator *(int i, Vector3i a)
 	{
 		return new Vector3i(a.x * i, a.y * i, a.z * i);
 	}
 
-	// Token: 0x0600A9DC RID: 43484 RVA: 0x003F36B3 File Offset: 0x003F18B3
+	// Token: 0x0600AA15 RID: 43541 RVA: 0x003F5E67 File Offset: 0x003F4067
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector3i operator /(Vector3i a, int i)
 	{
 		return new Vector3i(a.x / i, a.y / i, a.z / i);
 	}
 
-	// Token: 0x0600A9DD RID: 43485 RVA: 0x003F36D2 File Offset: 0x003F18D2
+	// Token: 0x0600AA16 RID: 43542 RVA: 0x003F5E86 File Offset: 0x003F4086
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector3i operator &(Vector3i a, int i)
 	{
 		return new Vector3i(a.x & i, a.y & i, a.z & i);
 	}
 
-	// Token: 0x0600A9DE RID: 43486 RVA: 0x003F36F1 File Offset: 0x003F18F1
+	// Token: 0x0600AA17 RID: 43543 RVA: 0x003F5EA5 File Offset: 0x003F40A5
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector3i operator &(int i, Vector3i a)
 	{
 		return new Vector3i(a.x & i, a.y & i, a.z & i);
 	}
 
-	// Token: 0x0600A9DF RID: 43487 RVA: 0x003F3710 File Offset: 0x003F1910
+	// Token: 0x0600AA18 RID: 43544 RVA: 0x003F5EC4 File Offset: 0x003F40C4
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public int Volume()
 	{
 		return this.x * this.y * this.z;
 	}
 
-	// Token: 0x0600A9E0 RID: 43488 RVA: 0x003F3726 File Offset: 0x003F1926
+	// Token: 0x0600AA19 RID: 43545 RVA: 0x003F5EDA File Offset: 0x003F40DA
 	public override string ToString()
 	{
 		return string.Format("{0}, {1}, {2}", this.x, this.y, this.z);
 	}
 
-	// Token: 0x0600A9E1 RID: 43489 RVA: 0x003F3753 File Offset: 0x003F1953
+	// Token: 0x0600AA1A RID: 43546 RVA: 0x003F5F07 File Offset: 0x003F4107
 	public string ToStringNoBlanks()
 	{
 		return string.Format("{0},{1},{2}", this.x, this.y, this.z);
 	}
 
-	// Token: 0x0600A9E2 RID: 43490 RVA: 0x003F3780 File Offset: 0x003F1980
+	// Token: 0x0600AA1B RID: 43547 RVA: 0x003F5F34 File Offset: 0x003F4134
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly Vector3 ToVector3()
 	{
 		return new Vector3((float)this.x, (float)this.y, (float)this.z);
 	}
 
-	// Token: 0x0600A9E3 RID: 43491 RVA: 0x003F379C File Offset: 0x003F199C
+	// Token: 0x0600AA1C RID: 43548 RVA: 0x003F5F50 File Offset: 0x003F4150
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly Vector3 ToVector3Center()
 	{
 		return new Vector3((float)this.x + 0.5f, (float)this.y + 0.5f, (float)this.z + 0.5f);
 	}
 
-	// Token: 0x0600A9E4 RID: 43492 RVA: 0x00241DE0 File Offset: 0x0023FFE0
+	// Token: 0x0600AA1D RID: 43549 RVA: 0x00243128 File Offset: 0x00241328
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public readonly Vector3 ToVector3CenterXZ()
 	{
 		return new Vector3((float)this.x + 0.5f, (float)this.y, (float)this.z + 0.5f);
 	}
 
-	// Token: 0x0600A9E5 RID: 43493 RVA: 0x003F37CC File Offset: 0x003F19CC
+	// Token: 0x0600AA1E RID: 43550 RVA: 0x003F5F80 File Offset: 0x003F4180
 	public static Vector3i Parse(string _s)
 	{
 		string[] array = _s.Split(',', StringSplitOptions.None);
@@ -252,35 +252,35 @@ public struct Vector3i : IEquatable<Vector3i>
 		return new Vector3i(int.Parse(array[0]), int.Parse(array[1]), int.Parse(array[2]));
 	}
 
-	// Token: 0x0600A9E6 RID: 43494 RVA: 0x003F380C File Offset: 0x003F1A0C
+	// Token: 0x0600AA1F RID: 43551 RVA: 0x003F5FC0 File Offset: 0x003F41C0
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector3i Cross(Vector3i _a, Vector3i _b)
 	{
 		return new Vector3i(_a.y * _b.z - _a.z * _b.y, _a.z * _b.x - _a.x * _b.z, _a.x * _b.y - _a.y * _b.x);
 	}
 
-	// Token: 0x0600A9E7 RID: 43495 RVA: 0x003F386F File Offset: 0x003F1A6F
+	// Token: 0x0600AA20 RID: 43552 RVA: 0x003F6023 File Offset: 0x003F4223
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector3i FromVector3Rounded(Vector3 _v)
 	{
 		return new Vector3i(Mathf.RoundToInt(_v.x), Mathf.RoundToInt(_v.y), Mathf.RoundToInt(_v.z));
 	}
 
-	// Token: 0x0600A9E8 RID: 43496 RVA: 0x003F3897 File Offset: 0x003F1A97
+	// Token: 0x0600AA21 RID: 43553 RVA: 0x003F604B File Offset: 0x003F424B
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector3i Min(Vector3i v1, Vector3i v2)
 	{
 		return new Vector3i(Math.Min(v1.x, v2.x), Math.Min(v1.y, v2.y), Math.Min(v1.z, v2.z));
 	}
 
-	// Token: 0x0600A9E9 RID: 43497 RVA: 0x003F38D1 File Offset: 0x003F1AD1
+	// Token: 0x0600AA22 RID: 43554 RVA: 0x003F6085 File Offset: 0x003F4285
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Vector3i Max(Vector3i v1, Vector3i v2)
 	{
 		return new Vector3i(Math.Max(v1.x, v2.x), Math.Max(v1.y, v2.y), Math.Max(v1.z, v2.z));
 	}
 
-	// Token: 0x0600A9EA RID: 43498 RVA: 0x003F390C File Offset: 0x003F1B0C
+	// Token: 0x0600AA23 RID: 43555 RVA: 0x003F60C0 File Offset: 0x003F42C0
 	public static void SortBoundingBoxEdges(ref Vector3i _minEdge, ref Vector3i _maxEdge)
 	{
 		Vector3i vector3i = _minEdge;
@@ -289,8 +289,8 @@ public struct Vector3i : IEquatable<Vector3i>
 		_maxEdge = new Vector3i(Math.Max(vector3i.x, vector3i2.x), Math.Max(vector3i.y, vector3i2.y), Math.Max(vector3i.z, vector3i2.z));
 	}
 
-	// Token: 0x17001407 RID: 5127
-	// (get) Token: 0x0600A9EB RID: 43499 RVA: 0x003F39A3 File Offset: 0x003F1BA3
+	// Token: 0x1700140D RID: 5133
+	// (get) Token: 0x0600AA24 RID: 43556 RVA: 0x003F6157 File Offset: 0x003F4357
 	public bool IsValid
 	{
 		get
@@ -299,7 +299,7 @@ public struct Vector3i : IEquatable<Vector3i>
 		}
 	}
 
-	// Token: 0x0600A9EC RID: 43500 RVA: 0x003F39B8 File Offset: 0x003F1BB8
+	// Token: 0x0600AA25 RID: 43557 RVA: 0x003F616C File Offset: 0x003F436C
 	public static Vector3i Floor(Vector3 _v)
 	{
 		Vector3i vector3i;
@@ -309,61 +309,61 @@ public struct Vector3i : IEquatable<Vector3i>
 		return vector3i;
 	}
 
-	// Token: 0x0600A9ED RID: 43501 RVA: 0x003F39FC File Offset: 0x003F1BFC
+	// Token: 0x0600AA26 RID: 43558 RVA: 0x003F61B0 File Offset: 0x003F43B0
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static implicit operator Vector3(Vector3i _v3i)
 	{
 		return _v3i.ToVector3();
 	}
 
-	// Token: 0x0600A9EE RID: 43502 RVA: 0x003F3A05 File Offset: 0x003F1C05
+	// Token: 0x0600AA27 RID: 43559 RVA: 0x003F61B9 File Offset: 0x003F43B9
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static implicit operator Vector3Int(Vector3i _v3i)
 	{
 		return new Vector3Int(_v3i.x, _v3i.y, _v3i.z);
 	}
 
-	// Token: 0x0600A9EF RID: 43503 RVA: 0x003F3A1E File Offset: 0x003F1C1E
+	// Token: 0x0600AA28 RID: 43560 RVA: 0x003F61D2 File Offset: 0x003F43D2
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static implicit operator Vector3i(Vector3Int _v3i)
 	{
 		return new Vector3i(_v3i.x, _v3i.y, _v3i.z);
 	}
 
-	// Token: 0x04007DAF RID: 32175
+	// Token: 0x04007DD3 RID: 32211
 	public static readonly Vector3i invalid = new Vector3i(int.MinValue, int.MinValue, int.MinValue);
 
-	// Token: 0x04007DB0 RID: 32176
+	// Token: 0x04007DD4 RID: 32212
 	public static readonly Vector3i up = new Vector3i(0, 1, 0);
 
-	// Token: 0x04007DB1 RID: 32177
+	// Token: 0x04007DD5 RID: 32213
 	public static readonly Vector3i down = new Vector3i(0, -1, 0);
 
-	// Token: 0x04007DB2 RID: 32178
+	// Token: 0x04007DD6 RID: 32214
 	public static readonly Vector3i zero = new Vector3i(0, 0, 0);
 
-	// Token: 0x04007DB3 RID: 32179
+	// Token: 0x04007DD7 RID: 32215
 	public static readonly Vector3i left = new Vector3i(-1, 0, 0);
 
-	// Token: 0x04007DB4 RID: 32180
+	// Token: 0x04007DD8 RID: 32216
 	public static readonly Vector3i right = new Vector3i(1, 0, 0);
 
-	// Token: 0x04007DB5 RID: 32181
+	// Token: 0x04007DD9 RID: 32217
 	public static readonly Vector3i forward = new Vector3i(0, 0, 1);
 
-	// Token: 0x04007DB6 RID: 32182
+	// Token: 0x04007DDA RID: 32218
 	public static readonly Vector3i back = new Vector3i(0, 0, -1);
 
-	// Token: 0x04007DB7 RID: 32183
+	// Token: 0x04007DDB RID: 32219
 	public static readonly Vector3i one = new Vector3i(1, 1, 1);
 
-	// Token: 0x04007DB8 RID: 32184
+	// Token: 0x04007DDC RID: 32220
 	public static readonly Vector3i min = new Vector3i(int.MinValue, int.MinValue, int.MinValue);
 
-	// Token: 0x04007DB9 RID: 32185
+	// Token: 0x04007DDD RID: 32221
 	public static readonly Vector3i max = new Vector3i(int.MaxValue, int.MaxValue, int.MaxValue);
 
-	// Token: 0x04007DBA RID: 32186
+	// Token: 0x04007DDE RID: 32222
 	public static readonly Vector3i[] MIDDLE_AND_ADJACENT_DIRECTIONS = new Vector3i[]
 	{
 		Vector3i.zero,
@@ -375,7 +375,7 @@ public struct Vector3i : IEquatable<Vector3i>
 		new Vector3i(0, 0, -1)
 	};
 
-	// Token: 0x04007DBB RID: 32187
+	// Token: 0x04007DDF RID: 32223
 	public static readonly Vector3i[] AllDirections = new Vector3i[]
 	{
 		Vector3i.right,
@@ -386,7 +386,7 @@ public struct Vector3i : IEquatable<Vector3i>
 		Vector3i.back
 	};
 
-	// Token: 0x04007DBC RID: 32188
+	// Token: 0x04007DE0 RID: 32224
 	public static readonly Vector3i[] AllDirectionsShuffled = new Vector3i[]
 	{
 		Vector3i.right,
@@ -397,7 +397,7 @@ public struct Vector3i : IEquatable<Vector3i>
 		Vector3i.back
 	};
 
-	// Token: 0x04007DBD RID: 32189
+	// Token: 0x04007DE1 RID: 32225
 	public static readonly Vector3i[] MIDDLE_AND_HORIZONTAL_DIRECTIONS = new Vector3i[]
 	{
 		Vector3i.zero,
@@ -407,7 +407,7 @@ public struct Vector3i : IEquatable<Vector3i>
 		new Vector3i(0, 0, -1)
 	};
 
-	// Token: 0x04007DBE RID: 32190
+	// Token: 0x04007DE2 RID: 32226
 	public static readonly Vector3i[] HORIZONTAL_DIRECTIONS = new Vector3i[]
 	{
 		new Vector3i(1, 0, 0),
@@ -416,7 +416,7 @@ public struct Vector3i : IEquatable<Vector3i>
 		new Vector3i(0, 0, -1)
 	};
 
-	// Token: 0x04007DBF RID: 32191
+	// Token: 0x04007DE3 RID: 32227
 	public static readonly Vector3i[] MIDDLE_AND_HORIZONTAL_DIRECTIONS_DIAGONAL = new Vector3i[]
 	{
 		Vector3i.zero,
@@ -430,12 +430,12 @@ public struct Vector3i : IEquatable<Vector3i>
 		new Vector3i(1, 0, 1)
 	};
 
-	// Token: 0x04007DC0 RID: 32192
+	// Token: 0x04007DE4 RID: 32228
 	public int x;
 
-	// Token: 0x04007DC1 RID: 32193
+	// Token: 0x04007DE5 RID: 32229
 	public int y;
 
-	// Token: 0x04007DC2 RID: 32194
+	// Token: 0x04007DE6 RID: 32230
 	public int z;
 }

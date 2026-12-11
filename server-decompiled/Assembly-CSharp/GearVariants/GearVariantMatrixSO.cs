@@ -4,11 +4,11 @@ using UnityEngine;
 
 namespace GearVariants
 {
-	// Token: 0x0200174E RID: 5966
+	// Token: 0x0200175E RID: 5982
 	public class GearVariantMatrixSO : ScriptableObject
 	{
-		// Token: 0x1700174E RID: 5966
-		// (get) Token: 0x0600B9B6 RID: 47542 RVA: 0x004478F0 File Offset: 0x00445AF0
+		// Token: 0x17001764 RID: 5988
+		// (get) Token: 0x0600BA1C RID: 47644 RVA: 0x0044A978 File Offset: 0x00448B78
 		public static GearVariantMatrixSO Instance
 		{
 			get
@@ -25,7 +25,7 @@ namespace GearVariants
 			}
 		}
 
-		// Token: 0x0600B9B7 RID: 47543 RVA: 0x00447920 File Offset: 0x00445B20
+		// Token: 0x0600BA1D RID: 47645 RVA: 0x0044A9A8 File Offset: 0x00448BA8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void EnsureIndex(GearVariantMatrixSO.Sex sex)
 		{
@@ -66,7 +66,7 @@ namespace GearVariants
 			}
 		}
 
-		// Token: 0x0600B9B8 RID: 47544 RVA: 0x00447A06 File Offset: 0x00445C06
+		// Token: 0x0600BA1E RID: 47646 RVA: 0x0044AA8E File Offset: 0x00448C8E
 		[PublicizedFrom(EAccessModifier.Private)]
 		public SexGearTables GetSexTables(GearVariantMatrixSO.Sex sex)
 		{
@@ -77,7 +77,7 @@ namespace GearVariants
 			return this.male;
 		}
 
-		// Token: 0x0600B9B9 RID: 47545 RVA: 0x00447A18 File Offset: 0x00445C18
+		// Token: 0x0600BA1F RID: 47647 RVA: 0x0044AAA0 File Offset: 0x00448CA0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static bool TryParseSex(string sexName, out GearVariantMatrixSO.Sex sex)
 		{
@@ -96,7 +96,7 @@ namespace GearVariants
 			return true;
 		}
 
-		// Token: 0x0600B9BA RID: 47546 RVA: 0x00447A58 File Offset: 0x00445C58
+		// Token: 0x0600BA20 RID: 47648 RVA: 0x0044AAE0 File Offset: 0x00448CE0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static bool TryParsePart(string partName, out GearVariantMatrixSO.GearPart part)
 		{
@@ -135,7 +135,7 @@ namespace GearVariants
 			return true;
 		}
 
-		// Token: 0x0600B9BB RID: 47547 RVA: 0x00447AEB File Offset: 0x00445CEB
+		// Token: 0x0600BA21 RID: 47649 RVA: 0x0044AB73 File Offset: 0x00448D73
 		[PublicizedFrom(EAccessModifier.Private)]
 		public StringTable2D GetTable(GearVariantMatrixSO.Sex sex, GearVariantMatrixSO.GearPart part)
 		{
@@ -147,7 +147,7 @@ namespace GearVariants
 			return sexTables.GetTable(part);
 		}
 
-		// Token: 0x0600B9BC RID: 47548 RVA: 0x00447B00 File Offset: 0x00445D00
+		// Token: 0x0600BA22 RID: 47650 RVA: 0x0044AB88 File Offset: 0x00448D88
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool TryGetIndices(GearVariantMatrixSO.Sex sex, string sourceGearPath, string targetBodyPath, out int row, out int col)
 		{
@@ -162,7 +162,7 @@ namespace GearVariants
 			return dictionary != null && dictionary.TryGetValue(sourceGearPath, out row) && dictionary.TryGetValue(targetBodyPath, out col);
 		}
 
-		// Token: 0x0600B9BD RID: 47549 RVA: 0x00447B5C File Offset: 0x00445D5C
+		// Token: 0x0600BA23 RID: 47651 RVA: 0x0044ABE4 File Offset: 0x00448DE4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string GetVariantOrEmpty(GearVariantMatrixSO.Sex sex, GearVariantMatrixSO.GearPart part, string sourceGearPath, string targetBodyPath)
 		{
@@ -198,7 +198,7 @@ namespace GearVariants
 			return string.Empty;
 		}
 
-		// Token: 0x0600B9BE RID: 47550 RVA: 0x00447BF8 File Offset: 0x00445DF8
+		// Token: 0x0600BA24 RID: 47652 RVA: 0x0044AC80 File Offset: 0x00448E80
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool TryGetVariant(GearVariantMatrixSO.Sex sex, GearVariantMatrixSO.GearPart part, string sourceGearPath, string targetBodyPath, out string variant)
 		{
@@ -231,7 +231,7 @@ namespace GearVariants
 			return true;
 		}
 
-		// Token: 0x0600B9BF RID: 47551 RVA: 0x00447C84 File Offset: 0x00445E84
+		// Token: 0x0600BA25 RID: 47653 RVA: 0x0044AD0C File Offset: 0x00448F0C
 		public string GetVariantOrEmpty(string sex, string part, string sourceGearPath, string targetBodyPath)
 		{
 			GearVariantMatrixSO.GearPart gearPart;
@@ -247,7 +247,7 @@ namespace GearVariants
 			return this.GetVariantOrEmpty(sex2, gearPart, sourceGearPath, targetBodyPath);
 		}
 
-		// Token: 0x0600B9C0 RID: 47552 RVA: 0x00447CBC File Offset: 0x00445EBC
+		// Token: 0x0600BA26 RID: 47654 RVA: 0x0044AD44 File Offset: 0x00448F44
 		public bool TryGetVariant(string sex, string part, string sourceGearPath, string targetBodyPath, out string variant)
 		{
 			GearVariantMatrixSO.GearPart gearPart;
@@ -265,7 +265,7 @@ namespace GearVariants
 			return this.TryGetVariant(sex2, gearPart, sourceGearPath, targetBodyPath, out variant);
 		}
 
-		// Token: 0x0600B9C1 RID: 47553 RVA: 0x00447CFE File Offset: 0x00445EFE
+		// Token: 0x0600BA27 RID: 47655 RVA: 0x0044AD86 File Offset: 0x00448F86
 		public void EnsureShapes()
 		{
 			SexGearTables sexGearTables = this.male;
@@ -281,56 +281,56 @@ namespace GearVariants
 			sexGearTables2.EnsureShapes();
 		}
 
-		// Token: 0x04008AAB RID: 35499
+		// Token: 0x04008B0D RID: 35597
 		[Header("Sex: Male")]
 		public SexGearTables male = new SexGearTables();
 
-		// Token: 0x04008AAC RID: 35500
+		// Token: 0x04008B0E RID: 35598
 		[Header("Sex: Female")]
 		public SexGearTables female = new SexGearTables();
 
-		// Token: 0x04008AAD RID: 35501
+		// Token: 0x04008B0F RID: 35599
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public static GearVariantMatrixSO _instance;
 
-		// Token: 0x04008AAE RID: 35502
+		// Token: 0x04008B10 RID: 35600
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public Dictionary<string, int> _maleIndex;
 
-		// Token: 0x04008AAF RID: 35503
+		// Token: 0x04008B11 RID: 35601
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int _maleIndexVersionRow;
 
-		// Token: 0x04008AB0 RID: 35504
+		// Token: 0x04008B12 RID: 35602
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public Dictionary<string, int> _femaleIndex;
 
-		// Token: 0x04008AB1 RID: 35505
+		// Token: 0x04008B13 RID: 35603
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int _femaleIndexVersionRow;
 
-		// Token: 0x0200174F RID: 5967
+		// Token: 0x0200175F RID: 5983
 		public enum GearPart
 		{
-			// Token: 0x04008AB3 RID: 35507
+			// Token: 0x04008B15 RID: 35605
 			Head,
-			// Token: 0x04008AB4 RID: 35508
+			// Token: 0x04008B16 RID: 35606
 			Hands,
-			// Token: 0x04008AB5 RID: 35509
+			// Token: 0x04008B17 RID: 35607
 			Feet
 		}
 
-		// Token: 0x02001750 RID: 5968
+		// Token: 0x02001760 RID: 5984
 		public enum Sex
 		{
-			// Token: 0x04008AB7 RID: 35511
+			// Token: 0x04008B19 RID: 35609
 			Male,
-			// Token: 0x04008AB8 RID: 35512
+			// Token: 0x04008B1A RID: 35610
 			Female
 		}
 	}

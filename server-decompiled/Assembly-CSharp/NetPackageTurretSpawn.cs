@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000868 RID: 2152
+// Token: 0x02000869 RID: 2153
 [Preserve]
 public class NetPackageTurretSpawn : NetPackage
 {
-	// Token: 0x06003E52 RID: 15954 RVA: 0x0018BBDD File Offset: 0x00189DDD
+	// Token: 0x06003E71 RID: 15985 RVA: 0x0018C4A5 File Offset: 0x0018A6A5
 	public NetPackageTurretSpawn Setup(int _entityType, Vector3 _pos, Vector3 _rot, ItemValue _itemValue, int _entityThatPlaced = -1)
 	{
 		this.entityType = _entityType;
@@ -17,7 +17,7 @@ public class NetPackageTurretSpawn : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003E53 RID: 15955 RVA: 0x0018BC08 File Offset: 0x00189E08
+	// Token: 0x06003E72 RID: 15986 RVA: 0x0018C4D0 File Offset: 0x0018A6D0
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.entityType = _reader.ReadInt32();
@@ -28,7 +28,7 @@ public class NetPackageTurretSpawn : NetPackage
 		this.entityThatPlaced = _reader.ReadInt32();
 	}
 
-	// Token: 0x06003E54 RID: 15956 RVA: 0x0018BC5C File Offset: 0x00189E5C
+	// Token: 0x06003E73 RID: 15987 RVA: 0x0018C524 File Offset: 0x0018A724
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -39,7 +39,7 @@ public class NetPackageTurretSpawn : NetPackage
 		_writer.Write(this.entityThatPlaced);
 	}
 
-	// Token: 0x06003E55 RID: 15957 RVA: 0x0018BCAC File Offset: 0x00189EAC
+	// Token: 0x06003E74 RID: 15988 RVA: 0x0018C574 File Offset: 0x0018A774
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -105,18 +105,18 @@ public class NetPackageTurretSpawn : NetPackage
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendPackage(NetPackageManager.GetPackage<NetPackageVehicleCount>().Setup(), false, -1, -1, -1, null, 192, false);
 	}
 
-	// Token: 0x040032A8 RID: 12968
+	// Token: 0x040032BA RID: 12986
 	public int entityType;
 
-	// Token: 0x040032A9 RID: 12969
+	// Token: 0x040032BB RID: 12987
 	public Vector3 pos;
 
-	// Token: 0x040032AA RID: 12970
+	// Token: 0x040032BC RID: 12988
 	public Vector3 rot;
 
-	// Token: 0x040032AB RID: 12971
+	// Token: 0x040032BD RID: 12989
 	public ItemValue itemValue;
 
-	// Token: 0x040032AC RID: 12972
+	// Token: 0x040032BE RID: 12990
 	public int entityThatPlaced;
 }

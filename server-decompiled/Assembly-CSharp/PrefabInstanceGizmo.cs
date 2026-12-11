@@ -1,16 +1,16 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02000557 RID: 1367
+// Token: 0x02000556 RID: 1366
 public class PrefabInstanceGizmo : MonoBehaviour
 {
-	// Token: 0x06002C6C RID: 11372 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06002C7D RID: 11389 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
 	}
 
-	// Token: 0x06002C6D RID: 11373 RVA: 0x0011A640 File Offset: 0x00118840
+	// Token: 0x06002C7E RID: 11390 RVA: 0x0011A7D0 File Offset: 0x001189D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDrawGizmos()
 	{
@@ -74,7 +74,7 @@ public class PrefabInstanceGizmo : MonoBehaviour
 		this.bSelected = false;
 	}
 
-	// Token: 0x06002C6E RID: 11374 RVA: 0x0011AA8B File Offset: 0x00118C8B
+	// Token: 0x06002C7F RID: 11391 RVA: 0x0011AC1B File Offset: 0x00118E1B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDrawGizmosSelected()
 	{
@@ -82,18 +82,18 @@ public class PrefabInstanceGizmo : MonoBehaviour
 		PrefabInstanceGizmo.Selected = this.pi;
 	}
 
-	// Token: 0x04002250 RID: 8784
+	// Token: 0x04002255 RID: 8789
 	public static PrefabInstance Selected;
 
-	// Token: 0x04002251 RID: 8785
+	// Token: 0x04002256 RID: 8790
 	public PrefabInstance pi;
 
-	// Token: 0x04002252 RID: 8786
+	// Token: 0x04002257 RID: 8791
 	public Vector3 pos;
 
-	// Token: 0x04002253 RID: 8787
+	// Token: 0x04002258 RID: 8792
 	public int rot;
 
-	// Token: 0x04002254 RID: 8788
+	// Token: 0x04002259 RID: 8793
 	public bool bSelected;
 }

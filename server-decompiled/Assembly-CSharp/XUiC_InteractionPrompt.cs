@@ -1,13 +1,13 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F6A RID: 3946
+// Token: 0x02000F6C RID: 3948
 [Preserve]
 public class XUiC_InteractionPrompt : XUiController
 {
-	// Token: 0x17000E80 RID: 3712
-	// (get) Token: 0x06007B46 RID: 31558 RVA: 0x002EAF91 File Offset: 0x002E9191
-	// (set) Token: 0x06007B47 RID: 31559 RVA: 0x002EAF99 File Offset: 0x002E9199
+	// Token: 0x17000E82 RID: 3714
+	// (get) Token: 0x06007B6B RID: 31595 RVA: 0x002EC685 File Offset: 0x002EA885
+	// (set) Token: 0x06007B6C RID: 31596 RVA: 0x002EC68D File Offset: 0x002EA88D
 	public string Text
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -26,14 +26,14 @@ public class XUiC_InteractionPrompt : XUiController
 		}
 	}
 
-	// Token: 0x06007B48 RID: 31560 RVA: 0x002EAFB7 File Offset: 0x002E91B7
+	// Token: 0x06007B6D RID: 31597 RVA: 0x002EC6AB File Offset: 0x002EA8AB
 	public override void Init()
 	{
 		base.Init();
 		XUiC_InteractionPrompt.ID = base.WindowGroup.Id;
 	}
 
-	// Token: 0x06007B49 RID: 31561 RVA: 0x0008ABF1 File Offset: 0x00088DF1
+	// Token: 0x06007B6E RID: 31598 RVA: 0x0008AD05 File Offset: 0x00088F05
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -44,7 +44,7 @@ public class XUiC_InteractionPrompt : XUiController
 		}
 	}
 
-	// Token: 0x06007B4A RID: 31562 RVA: 0x002EAFCF File Offset: 0x002E91CF
+	// Token: 0x06007B6F RID: 31599 RVA: 0x002EC6C3 File Offset: 0x002EA8C3
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -56,7 +56,7 @@ public class XUiC_InteractionPrompt : XUiController
 		return base.GetBindingValueInternal(ref _value, _bindingName);
 	}
 
-	// Token: 0x06007B4B RID: 31563 RVA: 0x002EAFF0 File Offset: 0x002E91F0
+	// Token: 0x06007B70 RID: 31600 RVA: 0x002EC6E4 File Offset: 0x002EA8E4
 	public static void SetText(LocalPlayerUI _playerUi, string _text)
 	{
 		if (_playerUi != null && _playerUi.xui != null)
@@ -77,10 +77,10 @@ public class XUiC_InteractionPrompt : XUiController
 		}
 	}
 
-	// Token: 0x04005B7D RID: 23421
+	// Token: 0x04005B92 RID: 23442
 	public static string ID = "";
 
-	// Token: 0x04005B7E RID: 23422
+	// Token: 0x04005B93 RID: 23443
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string text;
 }

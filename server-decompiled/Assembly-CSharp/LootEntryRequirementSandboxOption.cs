@@ -3,11 +3,11 @@ using System.Xml.Linq;
 using SandboxOptions;
 using UnityEngine.Scripting;
 
-// Token: 0x02000633 RID: 1587
+// Token: 0x02000632 RID: 1586
 [Preserve]
 public class LootEntryRequirementSandboxOption : BaseOperationLootEntryRequirement
 {
-	// Token: 0x06003373 RID: 13171 RVA: 0x0014DBFC File Offset: 0x0014BDFC
+	// Token: 0x0600338A RID: 13194 RVA: 0x0014E1C0 File Offset: 0x0014C3C0
 	public override void Init(XElement e)
 	{
 		base.Init(e);
@@ -17,7 +17,7 @@ public class LootEntryRequirementSandboxOption : BaseOperationLootEntryRequireme
 		e.ParseAttribute("value", ref this.value);
 	}
 
-	// Token: 0x06003374 RID: 13172 RVA: 0x0014DC4C File Offset: 0x0014BE4C
+	// Token: 0x0600338B RID: 13195 RVA: 0x0014E210 File Offset: 0x0014C410
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override float LeftSide(EntityPlayer player)
 	{
@@ -28,18 +28,18 @@ public class LootEntryRequirementSandboxOption : BaseOperationLootEntryRequireme
 		return 0f;
 	}
 
-	// Token: 0x06003375 RID: 13173 RVA: 0x0014DC68 File Offset: 0x0014BE68
+	// Token: 0x0600338C RID: 13196 RVA: 0x0014E22C File Offset: 0x0014C42C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override float RightSide(EntityPlayer player)
 	{
 		return this.value;
 	}
 
-	// Token: 0x040028F5 RID: 10485
+	// Token: 0x040028FE RID: 10494
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public global::SandboxOptions.SandboxOptions option;
 
-	// Token: 0x040028F6 RID: 10486
+	// Token: 0x040028FF RID: 10495
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float value;
 }

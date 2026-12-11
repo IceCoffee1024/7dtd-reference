@@ -7,13 +7,13 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockPoweredDoor : BlockPowered
 {
-	// Token: 0x0600089C RID: 2204 RVA: 0x0003CCE0 File Offset: 0x0003AEE0
+	// Token: 0x060008A1 RID: 2209 RVA: 0x0003CC78 File Offset: 0x0003AE78
 	public BlockPoweredDoor()
 	{
 		this.HasTileEntity = true;
 	}
 
-	// Token: 0x0600089D RID: 2205 RVA: 0x0003CD20 File Offset: 0x0003AF20
+	// Token: 0x060008A2 RID: 2210 RVA: 0x0003CCB8 File Offset: 0x0003AEB8
 	public override void Init()
 	{
 		if (base.Properties.GetValue(Block.PropMultiBlockDim) == null)
@@ -31,13 +31,13 @@ public class BlockPoweredDoor : BlockPowered
 		}
 	}
 
-	// Token: 0x0600089E RID: 2206 RVA: 0x0003CDC3 File Offset: 0x0003AFC3
+	// Token: 0x060008A3 RID: 2211 RVA: 0x0003CD5B File Offset: 0x0003AF5B
 	public static bool IsDoorOpen(byte _metadata)
 	{
 		return (_metadata & 1) > 0;
 	}
 
-	// Token: 0x0600089F RID: 2207 RVA: 0x0003CDCC File Offset: 0x0003AFCC
+	// Token: 0x060008A4 RID: 2212 RVA: 0x0003CD64 File Offset: 0x0003AF64
 	public override bool IsMovementBlocked(IBlockAccess _world, Vector3i _blockPos, BlockValue _blockValue, BlockFace _face)
 	{
 		if (!this.isMultiBlock || !_blockValue.ischild)
@@ -64,7 +64,7 @@ public class BlockPoweredDoor : BlockPowered
 		return this.IsMovementBlocked(_world, parentPos, block, _face);
 	}
 
-	// Token: 0x060008A0 RID: 2208 RVA: 0x0003CE78 File Offset: 0x0003B078
+	// Token: 0x060008A5 RID: 2213 RVA: 0x0003CE10 File Offset: 0x0003B010
 	public override bool IsSeeThrough(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		if (!this.isMultiBlock || !_blockValue.ischild)
@@ -91,13 +91,13 @@ public class BlockPoweredDoor : BlockPowered
 		return this.IsSeeThrough(_world, parentPos, block);
 	}
 
-	// Token: 0x060008A1 RID: 2209 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x060008A6 RID: 2214 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool HasBlockActivationCommands(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		return true;
 	}
 
-	// Token: 0x060008A2 RID: 2210 RVA: 0x0003CF1C File Offset: 0x0003B11C
+	// Token: 0x060008A7 RID: 2215 RVA: 0x0003CEB4 File Offset: 0x0003B0B4
 	public override BlockActivationCommand[] GetBlockActivationCommands(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		bool flag = _world.IsMyLandProtectedBlock(_blockPos, _world.GetGameManager().GetPersistentLocalPlayer());
@@ -116,7 +116,7 @@ public class BlockPoweredDoor : BlockPowered
 		return this.cmds;
 	}
 
-	// Token: 0x060008A3 RID: 2211 RVA: 0x0003CFB0 File Offset: 0x0003B1B0
+	// Token: 0x060008A8 RID: 2216 RVA: 0x0003CF48 File Offset: 0x0003B148
 	public override bool OnBlockActivated(string _commandName, WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityPlayerLocal _player)
 	{
 		if (_blockValue.ischild)
@@ -133,7 +133,7 @@ public class BlockPoweredDoor : BlockPowered
 		return false;
 	}
 
-	// Token: 0x060008A4 RID: 2212 RVA: 0x0003D014 File Offset: 0x0003B214
+	// Token: 0x060008A9 RID: 2217 RVA: 0x0003CFAC File Offset: 0x0003B1AC
 	public override void OnBlockValueChanged(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _oldBlockValue, BlockValue _newBlockValue)
 	{
 		base.OnBlockValueChanged(_world, _chunk, _blockPos, _oldBlockValue, _newBlockValue);
@@ -149,7 +149,7 @@ public class BlockPoweredDoor : BlockPowered
 		}
 	}
 
-	// Token: 0x060008A5 RID: 2213 RVA: 0x0003D09C File Offset: 0x0003B29C
+	// Token: 0x060008AA RID: 2218 RVA: 0x0003D034 File Offset: 0x0003B234
 	public override bool OnBlockActivated(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityPlayerLocal _player)
 	{
 		bool flag = !BlockPoweredDoor.IsDoorOpen(_blockValue.meta);
@@ -161,7 +161,7 @@ public class BlockPoweredDoor : BlockPowered
 		return true;
 	}
 
-	// Token: 0x060008A6 RID: 2214 RVA: 0x0003D100 File Offset: 0x0003B300
+	// Token: 0x060008AB RID: 2219 RVA: 0x0003D098 File Offset: 0x0003B298
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateAnimState(WorldBase _world, Vector3i _blockPos, bool _bOpen)
 	{
@@ -183,7 +183,7 @@ public class BlockPoweredDoor : BlockPowered
 		this.updateAnimState(blockEntity, _bOpen);
 	}
 
-	// Token: 0x060008A7 RID: 2215 RVA: 0x0003D160 File Offset: 0x0003B360
+	// Token: 0x060008AC RID: 2220 RVA: 0x0003D0F8 File Offset: 0x0003B2F8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateAnimState(BlockEntityData _ebcd, bool _bOpen)
 	{
@@ -203,7 +203,7 @@ public class BlockPoweredDoor : BlockPowered
 		}
 	}
 
-	// Token: 0x060008A8 RID: 2216 RVA: 0x0003D1B8 File Offset: 0x0003B3B8
+	// Token: 0x060008AD RID: 2221 RVA: 0x0003D150 File Offset: 0x0003B350
 	public override bool ActivateBlock(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, bool isOn, bool isPowered)
 	{
 		byte meta = _blockValue.meta;
@@ -224,7 +224,7 @@ public class BlockPoweredDoor : BlockPowered
 		return true;
 	}
 
-	// Token: 0x060008A9 RID: 2217 RVA: 0x0003D25C File Offset: 0x0003B45C
+	// Token: 0x060008AE RID: 2222 RVA: 0x0003D1F4 File Offset: 0x0003B3F4
 	public override TileEntityPowered CreateTileEntity(Chunk chunk)
 	{
 		PowerItem.PowerItemTypes powerItemTypes = PowerItem.PowerItemTypes.Consumer;
@@ -234,7 +234,7 @@ public class BlockPoweredDoor : BlockPowered
 		};
 	}
 
-	// Token: 0x060008AA RID: 2218 RVA: 0x0003D278 File Offset: 0x0003B478
+	// Token: 0x060008AF RID: 2223 RVA: 0x0003D210 File Offset: 0x0003B410
 	public override void ForceAnimationState(BlockValue _blockValue, BlockEntityData _ebcd)
 	{
 		if (_ebcd != null && _ebcd.bHasTransform)
@@ -255,7 +255,7 @@ public class BlockPoweredDoor : BlockPowered
 		}
 	}
 
-	// Token: 0x060008AB RID: 2219 RVA: 0x0003D2F4 File Offset: 0x0003B4F4
+	// Token: 0x060008B0 RID: 2224 RVA: 0x0003D28C File Offset: 0x0003B48C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void updateOpenCloseState(bool _bOpen, WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, bool _bOnlyLocal)
 	{
@@ -273,7 +273,7 @@ public class BlockPoweredDoor : BlockPowered
 		chunkCache.SetBlockRaw(_blockPos, _blockValue);
 	}
 
-	// Token: 0x060008AC RID: 2220 RVA: 0x0003D342 File Offset: 0x0003B542
+	// Token: 0x060008B1 RID: 2225 RVA: 0x0003D2DA File Offset: 0x0003B4DA
 	public override void OnBlockAdded(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue, PlatformUserIdentifierAbs _addedByPlayer)
 	{
 		base.OnBlockAdded(_world, _chunk, _blockPos, _blockValue, _addedByPlayer);
@@ -284,19 +284,19 @@ public class BlockPoweredDoor : BlockPowered
 		this.updateOpenCloseState(BlockPoweredDoor.IsDoorOpen(_blockValue.meta), _world, _blockPos, _blockValue, true);
 	}
 
-	// Token: 0x060008AD RID: 2221 RVA: 0x0003D372 File Offset: 0x0003B572
+	// Token: 0x060008B2 RID: 2226 RVA: 0x0003D30A File Offset: 0x0003B50A
 	public override float GetStepHeight(IBlockAccess world, Vector3i blockPos, BlockValue blockDef, BlockFace stepFace)
 	{
 		return 0f;
 	}
 
-	// Token: 0x060008AE RID: 2222 RVA: 0x0003D37C File Offset: 0x0003B57C
+	// Token: 0x060008B3 RID: 2227 RVA: 0x0003D314 File Offset: 0x0003B514
 	public bool IsOpen(IBlockAccess _blockAccess, int _x, int _y, int _z)
 	{
 		return BlockPoweredDoor.IsDoorOpen(_blockAccess.GetBlock(_x, _y, _z).meta);
 	}
 
-	// Token: 0x060008AF RID: 2223 RVA: 0x0003D3A0 File Offset: 0x0003B5A0
+	// Token: 0x060008B4 RID: 2228 RVA: 0x0003D338 File Offset: 0x0003B538
 	public override void RenderDecorations(Vector3i _worldPos, BlockValue _blockValue, Vector3 _drawPos, Vector3[] _vertices, LightingAround _lightingAround, TextureFullArray _textureFullArray, VoxelMesh[] _meshes, INeighborBlockCache _nBlocks)
 	{
 		if (!(this.shape is BlockShapeModelEntity) || (_blockValue.meta & 2) == 0)
@@ -305,19 +305,19 @@ public class BlockPoweredDoor : BlockPowered
 		}
 	}
 
-	// Token: 0x04000981 RID: 2433
+	// Token: 0x04000983 RID: 2435
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string openSound;
 
-	// Token: 0x04000982 RID: 2434
+	// Token: 0x04000984 RID: 2436
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string closeSound;
 
-	// Token: 0x04000983 RID: 2435
+	// Token: 0x04000985 RID: 2437
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockEntityData ebcd;
 
-	// Token: 0x04000984 RID: 2436
+	// Token: 0x04000986 RID: 2438
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new BlockActivationCommand[] cmds = new BlockActivationCommand[]
 	{

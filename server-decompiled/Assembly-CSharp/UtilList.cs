@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x02000C59 RID: 3161
+// Token: 0x02000C5A RID: 3162
 public class UtilList<T> where T : class
 {
-	// Token: 0x170009DC RID: 2524
-	// (get) Token: 0x06005F99 RID: 24473 RVA: 0x0025FF56 File Offset: 0x0025E156
+	// Token: 0x170009DD RID: 2525
+	// (get) Token: 0x06005FBA RID: 24506 RVA: 0x002612DA File Offset: 0x0025F4DA
 	public int Capacity
 	{
 		get
@@ -14,8 +14,8 @@ public class UtilList<T> where T : class
 		}
 	}
 
-	// Token: 0x170009DD RID: 2525
-	// (get) Token: 0x06005F9A RID: 24474 RVA: 0x0025FF5E File Offset: 0x0025E15E
+	// Token: 0x170009DE RID: 2526
+	// (get) Token: 0x06005FBB RID: 24507 RVA: 0x002612E2 File Offset: 0x0025F4E2
 	public int Count
 	{
 		get
@@ -24,7 +24,7 @@ public class UtilList<T> where T : class
 		}
 	}
 
-	// Token: 0x06005F9B RID: 24475 RVA: 0x0025FF68 File Offset: 0x0025E168
+	// Token: 0x06005FBC RID: 24508 RVA: 0x002612EC File Offset: 0x0025F4EC
 	public UtilList(int _capacity, T _NullValue)
 	{
 		this.capacity = _capacity;
@@ -37,7 +37,7 @@ public class UtilList<T> where T : class
 		this.NullValue = _NullValue;
 	}
 
-	// Token: 0x06005F9C RID: 24476 RVA: 0x0025FFB8 File Offset: 0x0025E1B8
+	// Token: 0x06005FBD RID: 24509 RVA: 0x0026133C File Offset: 0x0025F53C
 	public void Clear()
 	{
 		this.StartId = 0;
@@ -47,7 +47,7 @@ public class UtilList<T> where T : class
 		this.IsStandardState = true;
 	}
 
-	// Token: 0x06005F9D RID: 24477 RVA: 0x0025FFE0 File Offset: 0x0025E1E0
+	// Token: 0x06005FBE RID: 24510 RVA: 0x00261364 File Offset: 0x0025F564
 	public void Add(T NewItem)
 	{
 		if (this.IsFull)
@@ -69,13 +69,13 @@ public class UtilList<T> where T : class
 		this.count++;
 	}
 
-	// Token: 0x06005F9E RID: 24478 RVA: 0x0026005C File Offset: 0x0025E25C
+	// Token: 0x06005FBF RID: 24511 RVA: 0x002613E0 File Offset: 0x0025F5E0
 	public T Peek()
 	{
 		return this.InternArray[this.StartId];
 	}
 
-	// Token: 0x06005F9F RID: 24479 RVA: 0x00260070 File Offset: 0x0025E270
+	// Token: 0x06005FC0 RID: 24512 RVA: 0x002613F4 File Offset: 0x0025F5F4
 	public T Dequeue()
 	{
 		if (this.StartId == this.EndId && !this.IsFull)
@@ -94,7 +94,7 @@ public class UtilList<T> where T : class
 		return this.InternArray[startId];
 	}
 
-	// Token: 0x06005FA0 RID: 24480 RVA: 0x002600F0 File Offset: 0x0025E2F0
+	// Token: 0x06005FC1 RID: 24513 RVA: 0x00261474 File Offset: 0x0025F674
 	public void RemoveNFirst(int N)
 	{
 		if (this.count < N)
@@ -111,7 +111,7 @@ public class UtilList<T> where T : class
 		this.IsFull = this.count == this.capacity;
 	}
 
-	// Token: 0x06005FA1 RID: 24481 RVA: 0x0026016C File Offset: 0x0025E36C
+	// Token: 0x06005FC2 RID: 24514 RVA: 0x002614F0 File Offset: 0x0025F6F0
 	public void RemoveAt(List<int> IdList)
 	{
 		int num = IdList.Count;
@@ -141,7 +141,7 @@ public class UtilList<T> where T : class
 		this.IsFull = this.count == this.capacity;
 	}
 
-	// Token: 0x170009DE RID: 2526
+	// Token: 0x170009DF RID: 2527
 	public T this[int Id]
 	{
 		get
@@ -194,35 +194,35 @@ public class UtilList<T> where T : class
 		}
 	}
 
-	// Token: 0x04004B2E RID: 19246
+	// Token: 0x04004B41 RID: 19265
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int capacity;
 
-	// Token: 0x04004B2F RID: 19247
+	// Token: 0x04004B42 RID: 19266
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int StartId;
 
-	// Token: 0x04004B30 RID: 19248
+	// Token: 0x04004B43 RID: 19267
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int EndId;
 
-	// Token: 0x04004B31 RID: 19249
+	// Token: 0x04004B44 RID: 19268
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int count;
 
-	// Token: 0x04004B32 RID: 19250
+	// Token: 0x04004B45 RID: 19269
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsStandardState;
 
-	// Token: 0x04004B33 RID: 19251
+	// Token: 0x04004B46 RID: 19270
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsFull;
 
-	// Token: 0x04004B34 RID: 19252
+	// Token: 0x04004B47 RID: 19271
 	[PublicizedFrom(EAccessModifier.Private)]
 	public T[] InternArray;
 
-	// Token: 0x04004B35 RID: 19253
+	// Token: 0x04004B48 RID: 19272
 	[PublicizedFrom(EAccessModifier.Private)]
 	public T NullValue;
 }

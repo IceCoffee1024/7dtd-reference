@@ -4,11 +4,11 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-// Token: 0x020003A6 RID: 934
+// Token: 0x020003A5 RID: 933
 public class DynamicMeshClientConnection
 {
-	// Token: 0x1700033E RID: 830
-	// (get) Token: 0x06001BB1 RID: 7089 RVA: 0x000A4BD4 File Offset: 0x000A2DD4
+	// Token: 0x1700033D RID: 829
+	// (get) Token: 0x06001BBB RID: 7099 RVA: 0x000A4CE8 File Offset: 0x000A2EE8
 	public bool TriggerSend
 	{
 		get
@@ -17,8 +17,8 @@ public class DynamicMeshClientConnection
 		}
 	}
 
-	// Token: 0x1700033F RID: 831
-	// (get) Token: 0x06001BB2 RID: 7090 RVA: 0x000A4C04 File Offset: 0x000A2E04
+	// Token: 0x1700033E RID: 830
+	// (get) Token: 0x06001BBC RID: 7100 RVA: 0x000A4D18 File Offset: 0x000A2F18
 	public bool HasMessage
 	{
 		get
@@ -27,13 +27,13 @@ public class DynamicMeshClientConnection
 		}
 	}
 
-	// Token: 0x06001BB3 RID: 7091 RVA: 0x000A4C14 File Offset: 0x000A2E14
+	// Token: 0x06001BBD RID: 7101 RVA: 0x000A4D28 File Offset: 0x000A2F28
 	public DynamicMeshClientConnection(int entityId)
 	{
 		this.EntityId = entityId;
 	}
 
-	// Token: 0x06001BB4 RID: 7092 RVA: 0x000A4CA4 File Offset: 0x000A2EA4
+	// Token: 0x06001BBE RID: 7102 RVA: 0x000A4DB8 File Offset: 0x000A2FB8
 	public void AddToQueue(DynamicMeshSyncRequest package)
 	{
 		ValueTuple<int, int> valueTuple = new ValueTuple<int, int>(DynamicMeshUnity.RoundRegion(package.Item.WorldPosition.x), DynamicMeshUnity.RoundRegion(package.Item.WorldPosition.z));
@@ -42,7 +42,7 @@ public class DynamicMeshClientConnection
 		this.SendMessage = DynamicMeshServer.AutoSend || this.SendMessage || orAdd.Count == 1;
 	}
 
-	// Token: 0x06001BB5 RID: 7093 RVA: 0x000A4D1C File Offset: 0x000A2F1C
+	// Token: 0x06001BBF RID: 7103 RVA: 0x000A4E30 File Offset: 0x000A3030
 	public bool RequestChunk()
 	{
 		if (this.CurrentRequestedChunk != 9223372036854775807L)
@@ -58,13 +58,13 @@ public class DynamicMeshClientConnection
 		return true;
 	}
 
-	// Token: 0x06001BB6 RID: 7094 RVA: 0x000A4D68 File Offset: 0x000A2F68
+	// Token: 0x06001BC0 RID: 7104 RVA: 0x000A4E7C File Offset: 0x000A307C
 	public void UpdateItemsToSend(NetPackageDynamicClientArrive package)
 	{
 		DynamicMeshClientConnection.UpdateItemsToSend(this, package);
 	}
 
-	// Token: 0x06001BB7 RID: 7095 RVA: 0x000A4D74 File Offset: 0x000A2F74
+	// Token: 0x06001BC1 RID: 7105 RVA: 0x000A4E88 File Offset: 0x000A3088
 	public static void UpdateItemsToSend(DynamicMeshClientConnection data, NetPackageDynamicClientArrive package)
 	{
 		if (DynamicMeshManager.Instance == null || DynamicMeshManager.Instance.ItemsDictionary == null)
@@ -111,7 +111,7 @@ public class DynamicMeshClientConnection
 		data.SendMessage = data.ItemsToSend.Count > 0;
 	}
 
-	// Token: 0x06001BB8 RID: 7096 RVA: 0x000A5054 File Offset: 0x000A3254
+	// Token: 0x06001BC2 RID: 7106 RVA: 0x000A5168 File Offset: 0x000A3368
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int ProcessItem(DynamicMeshClientConnection conn, DynamicMeshRegion r, List<DynamicMeshItem> items, NetPackageDynamicClientArrive package, NetPackageRegionMetaData allChunkData)
 	{
@@ -139,30 +139,30 @@ public class DynamicMeshClientConnection
 		return num;
 	}
 
-	// Token: 0x040011E4 RID: 4580
+	// Token: 0x040011E7 RID: 4583
 	public int EntityId;
 
-	// Token: 0x040011E5 RID: 4581
+	// Token: 0x040011E8 RID: 4584
 	public ConcurrentDictionary<ValueTuple<int, int>, ConcurrentQueue<DynamicMeshSyncRequest>> ItemsToSend = new ConcurrentDictionary<ValueTuple<int, int>, ConcurrentQueue<DynamicMeshSyncRequest>>();
 
-	// Token: 0x040011E6 RID: 4582
+	// Token: 0x040011E9 RID: 4585
 	public ConcurrentQueue<long> RequestedChunks = new ConcurrentQueue<long>();
 
-	// Token: 0x040011E7 RID: 4583
+	// Token: 0x040011EA RID: 4586
 	public List<long> FinalChunks = new List<long>();
 
-	// Token: 0x040011E8 RID: 4584
+	// Token: 0x040011EB RID: 4587
 	public long CurrentRequestedChunk = long.MaxValue;
 
-	// Token: 0x040011E9 RID: 4585
+	// Token: 0x040011EC RID: 4588
 	public DateTime RequestTime = DateTime.Now.AddDays(-1.0);
 
-	// Token: 0x040011EA RID: 4586
+	// Token: 0x040011ED RID: 4589
 	public DateTime LastSend = DateTime.Now.AddDays(-1.0);
 
-	// Token: 0x040011EB RID: 4587
+	// Token: 0x040011EE RID: 4590
 	public bool SendMessage;
 
-	// Token: 0x040011EC RID: 4588
+	// Token: 0x040011EF RID: 4591
 	public ValueTuple<int, int> LastKey = ValueTuple.Create<int, int>(0, 0);
 }

@@ -4,10 +4,10 @@ using UnityEngine;
 
 namespace Challenges
 {
-	// Token: 0x0200197D RID: 6525
+	// Token: 0x0200198F RID: 6543
 	public class ChallengeTrackingHandler
 	{
-		// Token: 0x0600C910 RID: 51472 RVA: 0x00498374 File Offset: 0x00496574
+		// Token: 0x0600C980 RID: 51584 RVA: 0x0049B650 File Offset: 0x00499850
 		public bool Update(float deltaTime)
 		{
 			if (this.LocalPlayer == null)
@@ -32,7 +32,7 @@ namespace Challenges
 			return true;
 		}
 
-		// Token: 0x0600C911 RID: 51473 RVA: 0x00498418 File Offset: 0x00496618
+		// Token: 0x0600C981 RID: 51585 RVA: 0x0049B6F4 File Offset: 0x004998F4
 		public void AddTrackingEntry(TrackingEntry track)
 		{
 			if (!this.trackingEntries.Contains(track))
@@ -43,7 +43,7 @@ namespace Challenges
 			this.NeedsRefresh = true;
 		}
 
-		// Token: 0x0600C912 RID: 51474 RVA: 0x00498446 File Offset: 0x00496646
+		// Token: 0x0600C982 RID: 51586 RVA: 0x0049B722 File Offset: 0x00499922
 		public void RemoveTrackingEntry(TrackingEntry track)
 		{
 			if (this.trackingEntries.Contains(track))
@@ -57,7 +57,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C913 RID: 51475 RVA: 0x00498484 File Offset: 0x00496684
+		// Token: 0x0600C983 RID: 51587 RVA: 0x0049B760 File Offset: 0x00499960
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public void HandleTracking()
 		{
@@ -83,26 +83,26 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0400975A RID: 38746
+		// Token: 0x040097C5 RID: 38853
 		public Challenge Owner;
 
-		// Token: 0x0400975B RID: 38747
+		// Token: 0x040097C6 RID: 38854
 		public EntityPlayerLocal LocalPlayer;
 
-		// Token: 0x0400975C RID: 38748
+		// Token: 0x040097C7 RID: 38855
 		public List<TrackingEntry> trackingEntries = new List<TrackingEntry>();
 
-		// Token: 0x0400975D RID: 38749
+		// Token: 0x040097C8 RID: 38856
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public Vector3 LastCheckedPosition = new Vector3(0f, 9999f, 0f);
 
-		// Token: 0x0400975E RID: 38750
+		// Token: 0x040097C9 RID: 38857
 		public float RefreshDistance = 5f;
 
-		// Token: 0x0400975F RID: 38751
+		// Token: 0x040097CA RID: 38858
 		public bool NeedsRefresh;
 
-		// Token: 0x04009760 RID: 38752
+		// Token: 0x040097CB RID: 38859
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool lastInTrader;
 	}

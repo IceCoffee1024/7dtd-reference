@@ -3,13 +3,13 @@ using Challenges;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000EF0 RID: 3824
+// Token: 0x02000EF2 RID: 3826
 [Preserve]
 public class XUiC_ChallengeEntry : XUiController
 {
-	// Token: 0x17000E24 RID: 3620
-	// (get) Token: 0x06007738 RID: 30520 RVA: 0x002CFA1B File Offset: 0x002CDC1B
-	// (set) Token: 0x06007739 RID: 30521 RVA: 0x002CFA24 File Offset: 0x002CDC24
+	// Token: 0x17000E26 RID: 3622
+	// (get) Token: 0x0600775D RID: 30557 RVA: 0x002D1033 File Offset: 0x002CF233
+	// (set) Token: 0x0600775E RID: 30558 RVA: 0x002D103C File Offset: 0x002CF23C
 	public Challenge Entry
 	{
 		get
@@ -33,17 +33,17 @@ public class XUiC_ChallengeEntry : XUiController
 		}
 	}
 
-	// Token: 0x17000E25 RID: 3621
-	// (get) Token: 0x0600773A RID: 30522 RVA: 0x002CFAA1 File Offset: 0x002CDCA1
-	// (set) Token: 0x0600773B RID: 30523 RVA: 0x002CFAA9 File Offset: 0x002CDCA9
+	// Token: 0x17000E27 RID: 3623
+	// (get) Token: 0x0600775F RID: 30559 RVA: 0x002D10B9 File Offset: 0x002CF2B9
+	// (set) Token: 0x06007760 RID: 30560 RVA: 0x002D10C1 File Offset: 0x002CF2C1
 	public XUiC_ChallengeWindowGroup JournalUIHandler { get; set; }
 
-	// Token: 0x17000E26 RID: 3622
-	// (get) Token: 0x0600773C RID: 30524 RVA: 0x002CFAB2 File Offset: 0x002CDCB2
-	// (set) Token: 0x0600773D RID: 30525 RVA: 0x002CFABA File Offset: 0x002CDCBA
+	// Token: 0x17000E28 RID: 3624
+	// (get) Token: 0x06007761 RID: 30561 RVA: 0x002D10CA File Offset: 0x002CF2CA
+	// (set) Token: 0x06007762 RID: 30562 RVA: 0x002D10D2 File Offset: 0x002CF2D2
 	public bool Tracked { get; set; }
 
-	// Token: 0x0600773E RID: 30526 RVA: 0x002CFAC4 File Offset: 0x002CDCC4
+	// Token: 0x06007763 RID: 30563 RVA: 0x002D10DC File Offset: 0x002CF2DC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -170,7 +170,7 @@ public class XUiC_ChallengeEntry : XUiController
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x0600773F RID: 30527 RVA: 0x002CFD48 File Offset: 0x002CDF48
+	// Token: 0x06007764 RID: 30564 RVA: 0x002D1360 File Offset: 0x002CF560
 	public override void Init()
 	{
 		base.Init();
@@ -184,14 +184,14 @@ public class XUiC_ChallengeEntry : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007740 RID: 30528 RVA: 0x002CFDAE File Offset: 0x002CDFAE
+	// Token: 0x06007765 RID: 30565 RVA: 0x002D13C6 File Offset: 0x002CF5C6
 	public override void OnCursorSelected(bool _isActualElement)
 	{
 		base.OnCursorSelected(_isActualElement);
 		XUiC_ChallengeEntryList.SelectedEntry = this;
 	}
 
-	// Token: 0x06007741 RID: 30529 RVA: 0x002CFDBD File Offset: 0x002CDFBD
+	// Token: 0x06007766 RID: 30566 RVA: 0x002D13D5 File Offset: 0x002CF5D5
 	public override void OnCursorUnSelected()
 	{
 		base.OnCursorUnSelected();
@@ -199,7 +199,7 @@ public class XUiC_ChallengeEntry : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007742 RID: 30530 RVA: 0x002CFDD4 File Offset: 0x002CDFD4
+	// Token: 0x06007767 RID: 30567 RVA: 0x002D13EC File Offset: 0x002CF5EC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnHovered(bool _isOver)
 	{
@@ -238,7 +238,7 @@ public class XUiC_ChallengeEntry : XUiController
 		}
 	}
 
-	// Token: 0x06007743 RID: 30531 RVA: 0x002CFEC8 File Offset: 0x002CE0C8
+	// Token: 0x06007768 RID: 30568 RVA: 0x002D14E0 File Offset: 0x002CF6E0
 	public override void Update(float _dt)
 	{
 		if (this.IsDirty || (this.entry != null && this.entry.NeedsUIUpdate))
@@ -275,7 +275,7 @@ public class XUiC_ChallengeEntry : XUiController
 		}
 	}
 
-	// Token: 0x06007744 RID: 30532 RVA: 0x002CFFF0 File Offset: 0x002CE1F0
+	// Token: 0x06007769 RID: 30569 RVA: 0x002D1608 File Offset: 0x002CF808
 	public override bool ParseAttribute(string name, string value)
 	{
 		if (name == "enabled_color")
@@ -306,66 +306,66 @@ public class XUiC_ChallengeEntry : XUiController
 		return true;
 	}
 
-	// Token: 0x04005842 RID: 22594
+	// Token: 0x04005857 RID: 22615
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string enabledColor;
 
-	// Token: 0x04005843 RID: 22595
+	// Token: 0x04005858 RID: 22616
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string disabledColor;
 
-	// Token: 0x04005844 RID: 22596
+	// Token: 0x04005859 RID: 22617
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string rowColor;
 
-	// Token: 0x04005845 RID: 22597
+	// Token: 0x0400585A RID: 22618
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string hoverColor;
 
-	// Token: 0x04005846 RID: 22598
+	// Token: 0x0400585B RID: 22619
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string selectedColor;
 
-	// Token: 0x04005847 RID: 22599
+	// Token: 0x0400585C RID: 22620
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string trackedColor = "255, 180, 0, 255";
 
-	// Token: 0x04005848 RID: 22600
+	// Token: 0x0400585D RID: 22621
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string redeemableColor = "0,255,0,255";
 
-	// Token: 0x04005849 RID: 22601
+	// Token: 0x0400585E RID: 22622
 	public new bool Selected;
 
-	// Token: 0x0400584A RID: 22602
+	// Token: 0x0400585F RID: 22623
 	public bool IsHovered;
 
-	// Token: 0x0400584B RID: 22603
+	// Token: 0x04005860 RID: 22624
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiV_Sprite itemIconSprite;
 
-	// Token: 0x0400584C RID: 22604
+	// Token: 0x04005861 RID: 22625
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector2i iconSize;
 
-	// Token: 0x0400584D RID: 22605
+	// Token: 0x04005862 RID: 22626
 	public bool IsRedeemBlinking;
 
-	// Token: 0x0400584E RID: 22606
+	// Token: 0x04005863 RID: 22627
 	public bool IsChallengeVisible;
 
-	// Token: 0x0400584F RID: 22607
+	// Token: 0x04005864 RID: 22628
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Challenge entry;
 
-	// Token: 0x04005850 RID: 22608
+	// Token: 0x04005865 RID: 22629
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ChallengeClass challengeClass;
 
-	// Token: 0x04005851 RID: 22609
+	// Token: 0x04005866 RID: 22630
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public TweenScale tweenScale;
 
-	// Token: 0x04005853 RID: 22611
+	// Token: 0x04005868 RID: 22632
 	public XUiC_ChallengeEntryList Owner;
 }

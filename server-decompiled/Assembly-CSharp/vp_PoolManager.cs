@@ -4,12 +4,12 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020015BB RID: 5563
+// Token: 0x020015C0 RID: 5568
 [Preserve]
 public class vp_PoolManager : MonoBehaviour
 {
-	// Token: 0x1700143C RID: 5180
-	// (get) Token: 0x0600AD71 RID: 44401 RVA: 0x0040A0F0 File Offset: 0x004082F0
+	// Token: 0x17001442 RID: 5186
+	// (get) Token: 0x0600ADAA RID: 44458 RVA: 0x0040C8D0 File Offset: 0x0040AAD0
 	[Preserve]
 	public static vp_PoolManager Instance
 	{
@@ -19,7 +19,7 @@ public class vp_PoolManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AD72 RID: 44402 RVA: 0x0040A0F7 File Offset: 0x004082F7
+	// Token: 0x0600ADAB RID: 44459 RVA: 0x0040C8D7 File Offset: 0x0040AAD7
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Awake()
 	{
@@ -27,7 +27,7 @@ public class vp_PoolManager : MonoBehaviour
 		this.m_Transform = base.transform;
 	}
 
-	// Token: 0x0600AD73 RID: 44403 RVA: 0x0040A10C File Offset: 0x0040830C
+	// Token: 0x0600ADAC RID: 44460 RVA: 0x0040C8EC File Offset: 0x0040AAEC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Start()
 	{
@@ -37,7 +37,7 @@ public class vp_PoolManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AD74 RID: 44404 RVA: 0x0040A174 File Offset: 0x00408374
+	// Token: 0x0600ADAD RID: 44461 RVA: 0x0040C954 File Offset: 0x0040AB54
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnEnable()
 	{
@@ -45,7 +45,7 @@ public class vp_PoolManager : MonoBehaviour
 		vp_GlobalEvent<global::UnityEngine.Object, float>.Register("vp_PoolManager Destroy", new vp_GlobalCallback<global::UnityEngine.Object, float>(this.DestroyInternal));
 	}
 
-	// Token: 0x0600AD75 RID: 44405 RVA: 0x0040A1A4 File Offset: 0x004083A4
+	// Token: 0x0600ADAE RID: 44462 RVA: 0x0040C984 File Offset: 0x0040AB84
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnDisable()
 	{
@@ -53,7 +53,7 @@ public class vp_PoolManager : MonoBehaviour
 		vp_GlobalEvent<global::UnityEngine.Object, float>.Unregister("vp_PoolManager Destroy", new vp_GlobalCallback<global::UnityEngine.Object, float>(this.DestroyInternal));
 	}
 
-	// Token: 0x0600AD76 RID: 44406 RVA: 0x0040A1D4 File Offset: 0x004083D4
+	// Token: 0x0600ADAF RID: 44463 RVA: 0x0040C9B4 File Offset: 0x0040ABB4
 	public virtual void AddObjects(global::UnityEngine.Object obj, Vector3 position, Quaternion rotation, int amount = 1)
 	{
 		if (obj == null)
@@ -75,7 +75,7 @@ public class vp_PoolManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AD77 RID: 44407 RVA: 0x0040A280 File Offset: 0x00408480
+	// Token: 0x0600ADB0 RID: 44464 RVA: 0x0040CA60 File Offset: 0x0040AC60
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual global::UnityEngine.Object InstantiateInternal(global::UnityEngine.Object original, Vector3 position, Quaternion rotation)
 	{
@@ -131,7 +131,7 @@ public class vp_PoolManager : MonoBehaviour
 		return this.InstantiateInternal(original, position, rotation);
 	}
 
-	// Token: 0x0600AD78 RID: 44408 RVA: 0x0040A400 File Offset: 0x00408600
+	// Token: 0x0600ADB1 RID: 44465 RVA: 0x0040CBE0 File Offset: 0x0040ADE0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void DestroyInternal(global::UnityEngine.Object obj, float t)
 	{
@@ -172,50 +172,50 @@ public class vp_PoolManager : MonoBehaviour
 		list.Add(gameObject);
 	}
 
-	// Token: 0x04008057 RID: 32855
+	// Token: 0x0400807B RID: 32891
 	public int MaxAmount = 25;
 
-	// Token: 0x04008058 RID: 32856
+	// Token: 0x0400807C RID: 32892
 	public bool PoolOnDestroy = true;
 
-	// Token: 0x04008059 RID: 32857
+	// Token: 0x0400807D RID: 32893
 	public List<GameObject> IgnoredPrefabs = new List<GameObject>();
 
-	// Token: 0x0400805A RID: 32858
+	// Token: 0x0400807E RID: 32894
 	public List<vp_PoolManager.vp_CustomPooledObject> CustomPrefabs = new List<vp_PoolManager.vp_CustomPooledObject>();
 
-	// Token: 0x0400805B RID: 32859
+	// Token: 0x0400807F RID: 32895
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Transform m_Transform;
 
-	// Token: 0x0400805C RID: 32860
+	// Token: 0x04008080 RID: 32896
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Dictionary<string, List<global::UnityEngine.Object>> m_AvailableObjects = new Dictionary<string, List<global::UnityEngine.Object>>();
 
-	// Token: 0x0400805D RID: 32861
+	// Token: 0x04008081 RID: 32897
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Dictionary<string, List<global::UnityEngine.Object>> m_UsedObjects = new Dictionary<string, List<global::UnityEngine.Object>>();
 
-	// Token: 0x0400805E RID: 32862
+	// Token: 0x04008082 RID: 32898
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public static vp_PoolManager m_Instance;
 
-	// Token: 0x020015BC RID: 5564
+	// Token: 0x020015C1 RID: 5569
 	[Serializable]
 	public class vp_CustomPooledObject
 	{
-		// Token: 0x0400805F RID: 32863
+		// Token: 0x04008083 RID: 32899
 		public GameObject Prefab;
 
-		// Token: 0x04008060 RID: 32864
+		// Token: 0x04008084 RID: 32900
 		public int Buffer = 15;
 
-		// Token: 0x04008061 RID: 32865
+		// Token: 0x04008085 RID: 32901
 		public int MaxAmount = 25;
 	}
 }

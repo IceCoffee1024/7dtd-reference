@@ -4,12 +4,12 @@ using System.Globalization;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020009BA RID: 2490
+// Token: 0x020009BB RID: 2491
 [Preserve]
 public class ObjectiveRandomGotoNPC : ObjectiveRandomGoto
 {
-	// Token: 0x170007E0 RID: 2016
-	// (get) Token: 0x060048C8 RID: 18632 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170007DF RID: 2015
+	// (get) Token: 0x060048E7 RID: 18663 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool NeedsNPCSetPosition
 	{
 		get
@@ -18,13 +18,13 @@ public class ObjectiveRandomGotoNPC : ObjectiveRandomGoto
 		}
 	}
 
-	// Token: 0x060048C9 RID: 18633 RVA: 0x001C99E0 File Offset: 0x001C7BE0
+	// Token: 0x060048E8 RID: 18664 RVA: 0x001CA408 File Offset: 0x001C8608
 	public override bool SetupPosition(EntityNPC ownerNPC = null, EntityPlayer player = null, List<Vector2> usedPOILocations = null, int entityIDforQuests = -1)
 	{
 		return this.GetPosition(ownerNPC) != Vector3.zero;
 	}
 
-	// Token: 0x060048CA RID: 18634 RVA: 0x001C99F4 File Offset: 0x001C7BF4
+	// Token: 0x060048E9 RID: 18665 RVA: 0x001CA41C File Offset: 0x001C861C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Vector3 GetPosition(EntityNPC ownerNPC)
 	{
@@ -79,7 +79,7 @@ public class ObjectiveRandomGotoNPC : ObjectiveRandomGoto
 		return Vector3.zero;
 	}
 
-	// Token: 0x060048CB RID: 18635 RVA: 0x001C9C40 File Offset: 0x001C7E40
+	// Token: 0x060048EA RID: 18666 RVA: 0x001CA668 File Offset: 0x001C8868
 	public override BaseObjective Clone()
 	{
 		ObjectiveRandomGotoNPC objectiveRandomGotoNPC = new ObjectiveRandomGotoNPC();

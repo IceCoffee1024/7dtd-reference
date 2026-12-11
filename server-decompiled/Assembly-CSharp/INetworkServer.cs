@@ -1,60 +1,60 @@
 ﻿using System;
 using UnityEngine.Networking;
 
-// Token: 0x02000891 RID: 2193
+// Token: 0x02000892 RID: 2194
 public interface INetworkServer
 {
-	// Token: 0x06003F2F RID: 16175
+	// Token: 0x06003F4E RID: 16206
 	void Update();
 
-	// Token: 0x06003F30 RID: 16176
+	// Token: 0x06003F4F RID: 16207
 	void LateUpdate();
 
-	// Token: 0x06003F31 RID: 16177
+	// Token: 0x06003F50 RID: 16208
 	NetworkConnectionError StartServer(int _basePort, string _password);
 
-	// Token: 0x06003F32 RID: 16178
+	// Token: 0x06003F51 RID: 16209
 	void SetServerPassword(string _password);
 
-	// Token: 0x06003F33 RID: 16179
+	// Token: 0x06003F52 RID: 16210
 	void StopServer();
 
-	// Token: 0x06003F34 RID: 16180
+	// Token: 0x06003F53 RID: 16211
 	void DropClient(ClientInfo _clientInfo, bool _clientDisconnect);
 
-	// Token: 0x06003F35 RID: 16181
+	// Token: 0x06003F54 RID: 16212
 	NetworkError SendData(ClientInfo _clientInfo, int _channel, ArrayListMP<byte> _data, bool reliableDelivery = true);
 
-	// Token: 0x06003F36 RID: 16182
+	// Token: 0x06003F55 RID: 16213
 	string GetIP(ClientInfo _cInfo);
 
-	// Token: 0x06003F37 RID: 16183
+	// Token: 0x06003F56 RID: 16214
 	int GetPing(ClientInfo _cInfo);
 
-	// Token: 0x06003F38 RID: 16184
+	// Token: 0x06003F57 RID: 16215
 	string GetServerPorts(int _basePort);
 
-	// Token: 0x06003F39 RID: 16185
+	// Token: 0x06003F58 RID: 16216
 	void SetLatencySimulation(bool _enable, int _min, int _max);
 
-	// Token: 0x06003F3A RID: 16186
+	// Token: 0x06003F59 RID: 16217
 	void SetPacketLossSimulation(bool _enable, int _chance);
 
-	// Token: 0x06003F3B RID: 16187
+	// Token: 0x06003F5A RID: 16218
 	void EnableStatistics();
 
-	// Token: 0x06003F3C RID: 16188
+	// Token: 0x06003F5B RID: 16219
 	void DisableStatistics();
 
-	// Token: 0x06003F3D RID: 16189
+	// Token: 0x06003F5C RID: 16220
 	string PrintNetworkStatistics();
 
-	// Token: 0x06003F3E RID: 16190
+	// Token: 0x06003F5D RID: 16221
 	void ResetNetworkStatistics();
 
-	// Token: 0x06003F3F RID: 16191
+	// Token: 0x06003F5E RID: 16222
 	int GetMaximumPacketSize(ClientInfo _cInfo, bool reliable = false);
 
-	// Token: 0x06003F40 RID: 16192
+	// Token: 0x06003F5F RID: 16223
 	int GetBadPacketCount(ClientInfo _cInfo);
 }

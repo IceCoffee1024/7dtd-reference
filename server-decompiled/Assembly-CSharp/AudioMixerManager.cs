@@ -6,7 +6,7 @@ using UnityEngine.Audio;
 // Token: 0x020000B3 RID: 179
 public class AudioMixerManager : MonoBehaviour
 {
-	// Token: 0x06000372 RID: 882 RVA: 0x00018E60 File Offset: 0x00017060
+	// Token: 0x06000371 RID: 881 RVA: 0x00018CA8 File Offset: 0x00016EA8
 	public void Update()
 	{
 		if (GameManager.Instance == null)
@@ -51,7 +51,7 @@ public class AudioMixerManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06000373 RID: 883 RVA: 0x00018F60 File Offset: 0x00017160
+	// Token: 0x06000372 RID: 882 RVA: 0x00018DA8 File Offset: 0x00016FA8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void transitionTo(AudioMixerManager.SnapshotController _snapshot)
 	{

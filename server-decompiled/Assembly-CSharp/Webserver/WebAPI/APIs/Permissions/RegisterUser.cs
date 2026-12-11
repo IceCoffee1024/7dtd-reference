@@ -10,17 +10,17 @@ using Webserver.UrlHandlers;
 
 namespace Webserver.WebAPI.APIs.Permissions
 {
-	// Token: 0x02001B41 RID: 6977
+	// Token: 0x02001B53 RID: 6995
 	[Preserve]
 	public class RegisterUser : AbsRestApi
 	{
-		// Token: 0x0600D18E RID: 53646 RVA: 0x004BCEB4 File Offset: 0x004BB0B4
+		// Token: 0x0600D1FE RID: 53758 RVA: 0x004C0214 File Offset: 0x004BE414
 		public RegisterUser(Web _parentWeb)
 			: base(_parentWeb, null)
 		{
 		}
 
-		// Token: 0x0600D18F RID: 53647 RVA: 0x004BE8AC File Offset: 0x004BCAAC
+		// Token: 0x0600D1FF RID: 53759 RVA: 0x004C1C0C File Offset: 0x004BFE0C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void HandleRestGet(RequestContext _context)
 		{
@@ -46,7 +46,7 @@ namespace Webserver.WebAPI.APIs.Permissions
 			AbsRestApi.SendEnvelopedResult(_context, ref jsonWriter, HttpStatusCode.OK, null, null, null);
 		}
 
-		// Token: 0x0600D190 RID: 53648 RVA: 0x004BE954 File Offset: 0x004BCB54
+		// Token: 0x0600D200 RID: 53760 RVA: 0x004C1CB4 File Offset: 0x004BFEB4
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void HandleRestPost(RequestContext _context, IDictionary<string, object> _jsonInput, byte[] _jsonInputData)
 		{
@@ -114,25 +114,25 @@ namespace Webserver.WebAPI.APIs.Permissions
 			_context.Response.ContentLength64 = 0L;
 		}
 
-		// Token: 0x0600D191 RID: 53649 RVA: 0x004BCF21 File Offset: 0x004BB121
+		// Token: 0x0600D201 RID: 53761 RVA: 0x004C0281 File Offset: 0x004BE481
 		public override int DefaultPermissionLevel()
 		{
 			return 2000;
 		}
 
-		// Token: 0x04009EE3 RID: 40675
+		// Token: 0x04009F4E RID: 40782
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonPlayerNameKey = JsonWriter.GetEncodedPropertyNameWithBeginObject("playerName");
 
-		// Token: 0x04009EE4 RID: 40676
+		// Token: 0x04009F4F RID: 40783
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonExpirationKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("expirationSeconds");
 
-		// Token: 0x04009EE5 RID: 40677
+		// Token: 0x04009F50 RID: 40784
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly Regex userValidationRegex = new Regex("^\\w{4,16}$", RegexOptions.Compiled | RegexOptions.ECMAScript);
 
-		// Token: 0x04009EE6 RID: 40678
+		// Token: 0x04009F51 RID: 40785
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly Regex passValidationRegex = new Regex("^\\w{4,16}$", RegexOptions.Compiled | RegexOptions.ECMAScript);
 	}

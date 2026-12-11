@@ -10,18 +10,18 @@ using Unity.Burst;
 using Unity.Collections;
 using UnityEngine;
 
-// Token: 0x02000B51 RID: 2897
+// Token: 0x02000B52 RID: 2898
 [BurstCompile(CompileSynchronously = true)]
 public class ChunkProviderGenerateWorldFromRaw : ChunkProviderGenerateWorld
 {
-	// Token: 0x06005735 RID: 22325 RVA: 0x00219B9C File Offset: 0x00217D9C
+	// Token: 0x06005755 RID: 22357 RVA: 0x0021ADF4 File Offset: 0x00218FF4
 	public ChunkProviderGenerateWorldFromRaw(string _levelName, PathAbstractions.AbstractedLocation _worldLocation, bool _bClientMode = false, bool _bFixedWaterLevel = false)
 		: base(_levelName, _worldLocation, _bClientMode)
 	{
 		this.bFixedWaterLevel = _bFixedWaterLevel;
 	}
 
-	// Token: 0x06005736 RID: 22326 RVA: 0x00219BF9 File Offset: 0x00217DF9
+	// Token: 0x06005756 RID: 22358 RVA: 0x0021AE51 File Offset: 0x00219051
 	public override IEnumerator Init(World _world)
 	{
 		ChunkProviderGenerateWorldFromRaw.<>c__DisplayClass17_0 CS$<>8__locals1 = new ChunkProviderGenerateWorldFromRaw.<>c__DisplayClass17_0();
@@ -256,7 +256,7 @@ public class ChunkProviderGenerateWorldFromRaw : ChunkProviderGenerateWorld
 		yield break;
 	}
 
-	// Token: 0x06005737 RID: 22327 RVA: 0x00219C0F File Offset: 0x00217E0F
+	// Token: 0x06005757 RID: 22359 RVA: 0x0021AE67 File Offset: 0x00219067
 	[PublicizedFrom(EAccessModifier.Private)]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Color32 ARGB32ToColor(TextureUtils.ColorARGB32 _color)
@@ -264,7 +264,7 @@ public class ChunkProviderGenerateWorldFromRaw : ChunkProviderGenerateWorld
 		return new Color32(_color.r, _color.g, _color.b, _color.a);
 	}
 
-	// Token: 0x06005738 RID: 22328 RVA: 0x00219C2E File Offset: 0x00217E2E
+	// Token: 0x06005758 RID: 22360 RVA: 0x0021AE86 File Offset: 0x00219086
 	public static IEnumerator RoadSmooth(Texture2D _tex, Texture2D _smoothedTex)
 	{
 		int width = _tex.width;
@@ -297,14 +297,14 @@ public class ChunkProviderGenerateWorldFromRaw : ChunkProviderGenerateWorld
 		yield break;
 	}
 
-	// Token: 0x06005739 RID: 22329 RVA: 0x00219C44 File Offset: 0x00217E44
+	// Token: 0x06005759 RID: 22361 RVA: 0x0021AE9C File Offset: 0x0021909C
 	[BurstCompile(CompileSynchronously = true)]
 	public static void RoadSmooth(in NativeArray<Color32> _colors, ref NativeArray<Color32> _colorsOut, int width, int height)
 	{
-		ChunkProviderGenerateWorldFromRaw.RoadSmooth_00005739$BurstDirectCall.Invoke(in _colors, ref _colorsOut, width, height);
+		ChunkProviderGenerateWorldFromRaw.RoadSmooth_00005759$BurstDirectCall.Invoke(in _colors, ref _colorsOut, width, height);
 	}
 
-	// Token: 0x0600573A RID: 22330 RVA: 0x00219C50 File Offset: 0x00217E50
+	// Token: 0x0600575A RID: 22362 RVA: 0x0021AEA8 File Offset: 0x002190A8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void loadDTM(string _dtmFilename = null)
 	{
@@ -320,7 +320,7 @@ public class ChunkProviderGenerateWorldFromRaw : ChunkProviderGenerateWorld
 		this.heightData = HeightMapUtils.LoadHeightMapRAW(_dtmFilename + ".raw", this.heightMapWidth, this.heightMapHeight, 1f, 250);
 	}
 
-	// Token: 0x0600573B RID: 22331 RVA: 0x00219CA8 File Offset: 0x00217EA8
+	// Token: 0x0600575B RID: 22363 RVA: 0x0021AF00 File Offset: 0x00219100
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool filesNeedProcessing(string _worldPath, string _dtmFilename)
 	{
@@ -328,15 +328,15 @@ public class ChunkProviderGenerateWorldFromRaw : ChunkProviderGenerateWorld
 	}
 
 	// Token: 0x17000960 RID: 2400
-	// (get) Token: 0x0600573C RID: 22332 RVA: 0x00219D16 File Offset: 0x00217F16
-	// (set) Token: 0x0600573D RID: 22333 RVA: 0x00219D1E File Offset: 0x00217F1E
+	// (get) Token: 0x0600575C RID: 22364 RVA: 0x0021AF6E File Offset: 0x0021916E
+	// (set) Token: 0x0600575D RID: 22365 RVA: 0x0021AF76 File Offset: 0x00219176
 	public long worldFileTotalSize
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x0600573E RID: 22334 RVA: 0x00219D27 File Offset: 0x00217F27
+	// Token: 0x0600575E RID: 22366 RVA: 0x0021AF7F File Offset: 0x0021917F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator calcWorldFileCrcs(string _worldPath)
 	{
@@ -364,7 +364,7 @@ public class ChunkProviderGenerateWorldFromRaw : ChunkProviderGenerateWorld
 		yield break;
 	}
 
-	// Token: 0x0600573F RID: 22335 RVA: 0x00219D40 File Offset: 0x00217F40
+	// Token: 0x0600575F RID: 22367 RVA: 0x0021AF98 File Offset: 0x00219198
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void saveFileHashes(string _worldPath, Dictionary<string, uint> _worldFileCrcs)
 	{
@@ -382,7 +382,7 @@ public class ChunkProviderGenerateWorldFromRaw : ChunkProviderGenerateWorld
 		}
 	}
 
-	// Token: 0x06005740 RID: 22336 RVA: 0x00219DFC File Offset: 0x00217FFC
+	// Token: 0x06005760 RID: 22368 RVA: 0x0021B054 File Offset: 0x00219254
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<string, uint> loadStoredFileHashes(string _worldPath)
 	{
@@ -412,7 +412,7 @@ public class ChunkProviderGenerateWorldFromRaw : ChunkProviderGenerateWorld
 		return dictionary;
 	}
 
-	// Token: 0x06005741 RID: 22337 RVA: 0x00219EA0 File Offset: 0x002180A0
+	// Token: 0x06005761 RID: 22369 RVA: 0x0021B0F8 File Offset: 0x002192F8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool verifyFileHashes(string _worldPath)
 	{
@@ -437,7 +437,7 @@ public class ChunkProviderGenerateWorldFromRaw : ChunkProviderGenerateWorld
 		return true;
 	}
 
-	// Token: 0x06005742 RID: 22338 RVA: 0x00219F30 File Offset: 0x00218130
+	// Token: 0x06005762 RID: 22370 RVA: 0x0021B188 File Offset: 0x00219388
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator processFiles(string _worldPath, ChunkProviderGenerateWorldFromRaw.ProcessFilesCallback _callback)
 	{
@@ -680,7 +680,7 @@ public class ChunkProviderGenerateWorldFromRaw : ChunkProviderGenerateWorld
 		yield break;
 	}
 
-	// Token: 0x06005743 RID: 22339 RVA: 0x00219F50 File Offset: 0x00218150
+	// Token: 0x06005763 RID: 22371 RVA: 0x0021B1A8 File Offset: 0x002193A8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Texture2D generateHalfResTexture(Texture2D _tex)
 	{
@@ -695,7 +695,7 @@ public class ChunkProviderGenerateWorldFromRaw : ChunkProviderGenerateWorld
 		return texture2D;
 	}
 
-	// Token: 0x06005744 RID: 22340 RVA: 0x00219F9C File Offset: 0x0021819C
+	// Token: 0x06005764 RID: 22372 RVA: 0x0021B1F4 File Offset: 0x002193F4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string getFilenameDTM()
 	{
@@ -707,7 +707,7 @@ public class ChunkProviderGenerateWorldFromRaw : ChunkProviderGenerateWorld
 		return fullPath + "/dtm";
 	}
 
-	// Token: 0x06005745 RID: 22341 RVA: 0x00219FDE File Offset: 0x002181DE
+	// Token: 0x06005765 RID: 22373 RVA: 0x0021B236 File Offset: 0x00219436
 	public override void ReloadAllChunks()
 	{
 		this.loadDTM(null);
@@ -715,13 +715,13 @@ public class ChunkProviderGenerateWorldFromRaw : ChunkProviderGenerateWorld
 		base.ReloadAllChunks();
 	}
 
-	// Token: 0x06005746 RID: 22342 RVA: 0x000809D4 File Offset: 0x0007EBD4
+	// Token: 0x06005766 RID: 22374 RVA: 0x00080AC8 File Offset: 0x0007ECC8
 	public override EnumChunkProviderId GetProviderId()
 	{
 		return EnumChunkProviderId.ChunkDataDriven;
 	}
 
-	// Token: 0x06005747 RID: 22343 RVA: 0x0021A014 File Offset: 0x00218214
+	// Token: 0x06005767 RID: 22375 RVA: 0x0021B26C File Offset: 0x0021946C
 	public override bool GetWorldExtent(out Vector3i _minSize, out Vector3i _maxSize)
 	{
 		_minSize = new Vector3i(-this.heightMapWidth * this.heightMapScale / 2, 0, -this.heightMapHeight * this.heightMapScale / 2);
@@ -729,13 +729,13 @@ public class ChunkProviderGenerateWorldFromRaw : ChunkProviderGenerateWorld
 		return true;
 	}
 
-	// Token: 0x06005748 RID: 22344 RVA: 0x0021A07C File Offset: 0x0021827C
+	// Token: 0x06005768 RID: 22376 RVA: 0x0021B2D4 File Offset: 0x002194D4
 	public override Vector2i GetWorldSize()
 	{
 		return new Vector2i(this.heightMapWidth * this.heightMapScale, this.heightMapHeight * this.heightMapScale);
 	}
 
-	// Token: 0x06005749 RID: 22345 RVA: 0x0021A0A0 File Offset: 0x002182A0
+	// Token: 0x06005769 RID: 22377 RVA: 0x0021B2F8 File Offset: 0x002194F8
 	public override int GetPOIBlockIdOverride(int x, int z)
 	{
 		if (this.poiFromImage == null)
@@ -756,7 +756,7 @@ public class ChunkProviderGenerateWorldFromRaw : ChunkProviderGenerateWorld
 		return poiForColor.m_BlockValue.type;
 	}
 
-	// Token: 0x0600574A RID: 22346 RVA: 0x0021A126 File Offset: 0x00218326
+	// Token: 0x0600576A RID: 22378 RVA: 0x0021B37E File Offset: 0x0021957E
 	public unsafe override IEnumerator FillOccupiedMap(int width, int height, DecoOccupiedMap _occupiedMap, List<PrefabInstance> overridePOIList = null)
 	{
 		MicroStopwatch mswYields = new MicroStopwatch();
@@ -952,7 +952,7 @@ public class ChunkProviderGenerateWorldFromRaw : ChunkProviderGenerateWorld
 		yield break;
 	}
 
-	// Token: 0x0600574B RID: 22347 RVA: 0x0021A154 File Offset: 0x00218354
+	// Token: 0x0600576B RID: 22379 RVA: 0x0021B3AC File Offset: 0x002195AC
 	public override float GetPOIHeightOverride(int x, int z)
 	{
 		WorldDecoratorPOIFromImage worldDecoratorPOIFromImage = this.m_Decorators[0] as WorldDecoratorPOIFromImage;
@@ -978,7 +978,7 @@ public class ChunkProviderGenerateWorldFromRaw : ChunkProviderGenerateWorld
 		return (float)poiForColor.m_YPosFill;
 	}
 
-	// Token: 0x0600574C RID: 22348 RVA: 0x0021A204 File Offset: 0x00218404
+	// Token: 0x0600576C RID: 22380 RVA: 0x0021B45C File Offset: 0x0021965C
 	public float GetHeight(int x, int z)
 	{
 		float num;
@@ -988,13 +988,13 @@ public class ChunkProviderGenerateWorldFromRaw : ChunkProviderGenerateWorld
 		}
 		catch (Exception)
 		{
-			Log.Error("Get Height Error x: {0} z: {1}", new object[] { x, z });
+			Log.Error(string.Format("Get Height Error x: {0} z: {1}", x, z));
 			num = 0f;
 		}
 		return num;
 	}
 
-	// Token: 0x0600574D RID: 22349 RVA: 0x0021A260 File Offset: 0x00218460
+	// Token: 0x0600576D RID: 22381 RVA: 0x0021B4B0 File Offset: 0x002196B0
 	public override void Cleanup()
 	{
 		base.Cleanup();
@@ -1024,7 +1024,7 @@ public class ChunkProviderGenerateWorldFromRaw : ChunkProviderGenerateWorld
 		biomeProvider.Cleanup();
 	}
 
-	// Token: 0x0600574E RID: 22350 RVA: 0x0021A2EC File Offset: 0x002184EC
+	// Token: 0x0600576E RID: 22382 RVA: 0x0021B53C File Offset: 0x0021973C
 	public void GetWaterChunks16x16(out int _water16x16ChunksW, out byte[] _water16x16Chunks)
 	{
 		WorldDecoratorPOIFromImage worldDecoratorPOIFromImage = this.m_Decorators[0] as WorldDecoratorPOIFromImage;
@@ -1037,13 +1037,13 @@ public class ChunkProviderGenerateWorldFromRaw : ChunkProviderGenerateWorld
 		worldDecoratorPOIFromImage.GetWaterChunks16x16(out _water16x16ChunksW, out _water16x16Chunks);
 	}
 
-	// Token: 0x0600574F RID: 22351 RVA: 0x00219278 File Offset: 0x00217478
+	// Token: 0x0600576F RID: 22383 RVA: 0x0021A3FC File Offset: 0x002185FC
 	public override ChunkProtectionLevel GetChunkProtectionLevel(Vector3i worldPos)
 	{
 		return this.m_RegionFileManager.GetChunkProtectionLevelForWorldPos(worldPos);
 	}
 
-	// Token: 0x06005752 RID: 22354 RVA: 0x0021A370 File Offset: 0x00218570
+	// Token: 0x06005772 RID: 22386 RVA: 0x0021B5C0 File Offset: 0x002197C0
 	[BurstCompile(CompileSynchronously = true)]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1092,69 +1092,69 @@ public class ChunkProviderGenerateWorldFromRaw : ChunkProviderGenerateWorld
 		}
 	}
 
-	// Token: 0x040043B0 RID: 17328
+	// Token: 0x040043C1 RID: 17345
 	public const string cRawProcessed = "_processed";
 
-	// Token: 0x040043B1 RID: 17329
+	// Token: 0x040043C2 RID: 17346
 	public const string cHalf = "_half";
 
-	// Token: 0x040043B2 RID: 17330
+	// Token: 0x040043C3 RID: 17347
 	public const int cMaxHeight = 255;
 
-	// Token: 0x040043B3 RID: 17331
+	// Token: 0x040043C4 RID: 17348
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int heightMapWidth = 4096;
 
-	// Token: 0x040043B4 RID: 17332
+	// Token: 0x040043C5 RID: 17349
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int heightMapHeight = 4096;
 
-	// Token: 0x040043B5 RID: 17333
+	// Token: 0x040043C6 RID: 17350
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int heightMapScale = 1;
 
-	// Token: 0x040043B6 RID: 17334
+	// Token: 0x040043C7 RID: 17351
 	public const float hmFac = 0.0038910506f;
 
-	// Token: 0x040043B7 RID: 17335
+	// Token: 0x040043C8 RID: 17352
 	public IBackedArray<ushort> heightData;
 
-	// Token: 0x040043B8 RID: 17336
+	// Token: 0x040043C9 RID: 17353
 	public WorldDecoratorPOIFromImage poiFromImage;
 
-	// Token: 0x040043B9 RID: 17337
+	// Token: 0x040043CA RID: 17354
 	[PublicizedFrom(EAccessModifier.Private)]
 	public HeightMap heightMap;
 
-	// Token: 0x040043BA RID: 17338
+	// Token: 0x040043CB RID: 17355
 	public Texture2D[] splats = new Texture2D[7];
 
-	// Token: 0x040043BB RID: 17339
+	// Token: 0x040043CC RID: 17356
 	public Texture2D procBiomeMask1;
 
-	// Token: 0x040043BC RID: 17340
+	// Token: 0x040043CD RID: 17357
 	public Texture2D procBiomeMask2;
 
-	// Token: 0x040043BD RID: 17341
+	// Token: 0x040043CE RID: 17358
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<string, ChunkProviderGenerateWorldFromRaw.Bluff> bluffs = new Dictionary<string, ChunkProviderGenerateWorldFromRaw.Bluff>();
 
-	// Token: 0x040043BE RID: 17342
+	// Token: 0x040043CF RID: 17359
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bFixedWaterLevel;
 
-	// Token: 0x040043BF RID: 17343
+	// Token: 0x040043D0 RID: 17360
 	public readonly Dictionary<string, uint> worldFileCrcs = new CaseInsensitiveStringDictionary<uint>();
 
-	// Token: 0x040043C1 RID: 17345
+	// Token: 0x040043D2 RID: 17362
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly string[] FilesUsedForProcessing = new string[] { "prefabs.xml", "dtm.raw", "splat3.tga", "splat3.png", "water_info.xml", "main.ttw", "biomes.png" };
 
-	// Token: 0x02000B52 RID: 2898
+	// Token: 0x02000B53 RID: 2899
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class Bluff
 	{
-		// Token: 0x06005753 RID: 22355 RVA: 0x0021A50C File Offset: 0x0021870C
+		// Token: 0x06005773 RID: 22387 RVA: 0x0021B75C File Offset: 0x0021995C
 		public static ChunkProviderGenerateWorldFromRaw.Bluff Load(string _name)
 		{
 			Texture2D texture2D = TextureUtils.LoadTexture(GameIO.GetGameDir("Data/Bluffs") + "/" + _name + ".tga", FilterMode.Point, false, false, null);
@@ -1171,76 +1171,76 @@ public class ChunkProviderGenerateWorldFromRaw : ChunkProviderGenerateWorld
 			return bluff;
 		}
 
-		// Token: 0x040043C2 RID: 17346
+		// Token: 0x040043D3 RID: 17363
 		public int width;
 
-		// Token: 0x040043C3 RID: 17347
+		// Token: 0x040043D4 RID: 17364
 		public int height;
 
-		// Token: 0x040043C4 RID: 17348
+		// Token: 0x040043D5 RID: 17365
 		public float[] data;
 	}
 
-	// Token: 0x02000B53 RID: 2899
-	// (Invoke) Token: 0x06005756 RID: 22358
+	// Token: 0x02000B54 RID: 2900
+	// (Invoke) Token: 0x06005776 RID: 22390
 	[PublicizedFrom(EAccessModifier.Private)]
 	public delegate void ProcessFilesCallback(Texture2D _splat3Tex, Texture2D _splat3Visual, Texture2D _splat4Tex, Texture2D _splat4Visual, WorldDecoratorPOIFromImage _decoratorPoiFromImage);
 
-	// Token: 0x02000B5C RID: 2908
-	// (Invoke) Token: 0x0600577E RID: 22398
-	[PublicizedFrom(EAccessModifier.Internal)]
-	public delegate void RoadSmooth_00005739$PostfixBurstDelegate(in NativeArray<Color32> _colors, ref NativeArray<Color32> _colorsOut, int width, int height);
-
 	// Token: 0x02000B5D RID: 2909
+	// (Invoke) Token: 0x0600579E RID: 22430
 	[PublicizedFrom(EAccessModifier.Internal)]
-	public static class RoadSmooth_00005739$BurstDirectCall
+	public delegate void RoadSmooth_00005759$PostfixBurstDelegate(in NativeArray<Color32> _colors, ref NativeArray<Color32> _colorsOut, int width, int height);
+
+	// Token: 0x02000B5E RID: 2910
+	[PublicizedFrom(EAccessModifier.Internal)]
+	public static class RoadSmooth_00005759$BurstDirectCall
 	{
-		// Token: 0x06005781 RID: 22401 RVA: 0x0021C867 File Offset: 0x0021AA67
+		// Token: 0x060057A1 RID: 22433 RVA: 0x0021DAB7 File Offset: 0x0021BCB7
 		[BurstDiscard]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void GetFunctionPointerDiscard(ref IntPtr A_0)
 		{
-			if (ChunkProviderGenerateWorldFromRaw.RoadSmooth_00005739$BurstDirectCall.Pointer == 0)
+			if (ChunkProviderGenerateWorldFromRaw.RoadSmooth_00005759$BurstDirectCall.Pointer == 0)
 			{
-				ChunkProviderGenerateWorldFromRaw.RoadSmooth_00005739$BurstDirectCall.Pointer = BurstCompiler.GetILPPMethodFunctionPointer2(ChunkProviderGenerateWorldFromRaw.RoadSmooth_00005739$BurstDirectCall.DeferredCompilation, methodof(ChunkProviderGenerateWorldFromRaw.RoadSmooth$BurstManaged(ref NativeArray<Color32>, ref NativeArray<Color32>, int, int)).MethodHandle, typeof(ChunkProviderGenerateWorldFromRaw.RoadSmooth_00005739$PostfixBurstDelegate).TypeHandle);
+				ChunkProviderGenerateWorldFromRaw.RoadSmooth_00005759$BurstDirectCall.Pointer = BurstCompiler.GetILPPMethodFunctionPointer2(ChunkProviderGenerateWorldFromRaw.RoadSmooth_00005759$BurstDirectCall.DeferredCompilation, methodof(ChunkProviderGenerateWorldFromRaw.RoadSmooth$BurstManaged(ref NativeArray<Color32>, ref NativeArray<Color32>, int, int)).MethodHandle, typeof(ChunkProviderGenerateWorldFromRaw.RoadSmooth_00005759$PostfixBurstDelegate).TypeHandle);
 			}
-			A_0 = ChunkProviderGenerateWorldFromRaw.RoadSmooth_00005739$BurstDirectCall.Pointer;
+			A_0 = ChunkProviderGenerateWorldFromRaw.RoadSmooth_00005759$BurstDirectCall.Pointer;
 		}
 
-		// Token: 0x06005782 RID: 22402 RVA: 0x0021C894 File Offset: 0x0021AA94
+		// Token: 0x060057A2 RID: 22434 RVA: 0x0021DAE4 File Offset: 0x0021BCE4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static IntPtr GetFunctionPointer()
 		{
 			IntPtr intPtr = (IntPtr)0;
-			ChunkProviderGenerateWorldFromRaw.RoadSmooth_00005739$BurstDirectCall.GetFunctionPointerDiscard(ref intPtr);
+			ChunkProviderGenerateWorldFromRaw.RoadSmooth_00005759$BurstDirectCall.GetFunctionPointerDiscard(ref intPtr);
 			return intPtr;
 		}
 
-		// Token: 0x06005783 RID: 22403 RVA: 0x0021C8AC File Offset: 0x0021AAAC
+		// Token: 0x060057A3 RID: 22435 RVA: 0x0021DAFC File Offset: 0x0021BCFC
 		public static void Constructor()
 		{
-			ChunkProviderGenerateWorldFromRaw.RoadSmooth_00005739$BurstDirectCall.DeferredCompilation = BurstCompiler.CompileILPPMethod2(methodof(ChunkProviderGenerateWorldFromRaw.RoadSmooth(ref NativeArray<Color32>, ref NativeArray<Color32>, int, int)).MethodHandle);
+			ChunkProviderGenerateWorldFromRaw.RoadSmooth_00005759$BurstDirectCall.DeferredCompilation = BurstCompiler.CompileILPPMethod2(methodof(ChunkProviderGenerateWorldFromRaw.RoadSmooth(ref NativeArray<Color32>, ref NativeArray<Color32>, int, int)).MethodHandle);
 		}
 
-		// Token: 0x06005784 RID: 22404 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x060057A4 RID: 22436 RVA: 0x000027FC File Offset: 0x000009FC
 		public static void Initialize()
 		{
 		}
 
-		// Token: 0x06005785 RID: 22405 RVA: 0x0021C8BD File Offset: 0x0021AABD
+		// Token: 0x060057A5 RID: 22437 RVA: 0x0021DB0D File Offset: 0x0021BD0D
 		// Note: this type is marked as 'beforefieldinit'.
 		[PublicizedFrom(EAccessModifier.Private)]
-		static RoadSmooth_00005739$BurstDirectCall()
+		static RoadSmooth_00005759$BurstDirectCall()
 		{
-			ChunkProviderGenerateWorldFromRaw.RoadSmooth_00005739$BurstDirectCall.Constructor();
+			ChunkProviderGenerateWorldFromRaw.RoadSmooth_00005759$BurstDirectCall.Constructor();
 		}
 
-		// Token: 0x06005786 RID: 22406 RVA: 0x0021C8C4 File Offset: 0x0021AAC4
+		// Token: 0x060057A6 RID: 22438 RVA: 0x0021DB14 File Offset: 0x0021BD14
 		public static void Invoke(in NativeArray<Color32> _colors, ref NativeArray<Color32> _colorsOut, int width, int height)
 		{
 			if (BurstCompiler.IsEnabled)
 			{
-				IntPtr functionPointer = ChunkProviderGenerateWorldFromRaw.RoadSmooth_00005739$BurstDirectCall.GetFunctionPointer();
+				IntPtr functionPointer = ChunkProviderGenerateWorldFromRaw.RoadSmooth_00005759$BurstDirectCall.GetFunctionPointer();
 				if (functionPointer != 0)
 				{
 					calli(System.Void(Unity.Collections.NativeArray`1<UnityEngine.Color32>&,Unity.Collections.NativeArray`1<UnityEngine.Color32>&,System.Int32,System.Int32), ref _colors, ref _colorsOut, width, height, functionPointer);
@@ -1250,11 +1250,11 @@ public class ChunkProviderGenerateWorldFromRaw : ChunkProviderGenerateWorld
 			ChunkProviderGenerateWorldFromRaw.RoadSmooth$BurstManaged(in _colors, ref _colorsOut, width, height);
 		}
 
-		// Token: 0x04004411 RID: 17425
+		// Token: 0x04004422 RID: 17442
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static IntPtr Pointer;
 
-		// Token: 0x04004412 RID: 17426
+		// Token: 0x04004423 RID: 17443
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static IntPtr DeferredCompilation;
 	}

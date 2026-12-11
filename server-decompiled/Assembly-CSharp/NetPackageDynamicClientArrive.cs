@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000399 RID: 921
+// Token: 0x02000398 RID: 920
 [Preserve]
 public class NetPackageDynamicClientArrive : NetPackage
 {
-	// Token: 0x06001B2E RID: 6958 RVA: 0x000A17F4 File Offset: 0x0009F9F4
+	// Token: 0x06001B38 RID: 6968 RVA: 0x000A1908 File Offset: 0x0009FB08
 	public void BuildData()
 	{
 		foreach (DynamicMeshItem dynamicMeshItem in DynamicMeshManager.Instance.ItemsDictionary.Values)
@@ -16,14 +16,14 @@ public class NetPackageDynamicClientArrive : NetPackage
 		Log.Out("Client package items: " + this.Items.Count.ToString());
 	}
 
-	// Token: 0x06001B2F RID: 6959 RVA: 0x000A1878 File Offset: 0x0009FA78
+	// Token: 0x06001B39 RID: 6969 RVA: 0x000A198C File Offset: 0x0009FB8C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public RegionItemData FromPool(DynamicMeshItem i)
 	{
 		return new RegionItemData(i.WorldPosition.x, i.WorldPosition.z, i.UpdateTime);
 	}
 
-	// Token: 0x06001B30 RID: 6960 RVA: 0x000A189C File Offset: 0x0009FA9C
+	// Token: 0x06001B3A RID: 6970 RVA: 0x000A19B0 File Offset: 0x0009FBB0
 	public override void read(PooledBinaryReader reader)
 	{
 		int num = reader.ReadInt32();
@@ -37,8 +37,8 @@ public class NetPackageDynamicClientArrive : NetPackage
 		}
 	}
 
-	// Token: 0x1700032E RID: 814
-	// (get) Token: 0x06001B31 RID: 6961 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x1700032D RID: 813
+	// (get) Token: 0x06001B3B RID: 6971 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -47,7 +47,7 @@ public class NetPackageDynamicClientArrive : NetPackage
 		}
 	}
 
-	// Token: 0x06001B32 RID: 6962 RVA: 0x000A18F4 File Offset: 0x0009FAF4
+	// Token: 0x06001B3C RID: 6972 RVA: 0x000A1A08 File Offset: 0x0009FC08
 	public override void write(PooledBinaryWriter writer)
 	{
 		base.write(writer);
@@ -60,7 +60,7 @@ public class NetPackageDynamicClientArrive : NetPackage
 		}
 	}
 
-	// Token: 0x06001B33 RID: 6963 RVA: 0x000A1974 File Offset: 0x0009FB74
+	// Token: 0x06001B3D RID: 6973 RVA: 0x000A1A88 File Offset: 0x0009FC88
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (DynamicMeshManager.CONTENT_ENABLED)
@@ -69,8 +69,8 @@ public class NetPackageDynamicClientArrive : NetPackage
 		}
 	}
 
-	// Token: 0x1700032F RID: 815
-	// (get) Token: 0x06001B34 RID: 6964 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x1700032E RID: 814
+	// (get) Token: 0x06001B3E RID: 6974 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override int Channel
 	{
 		get
@@ -79,8 +79,8 @@ public class NetPackageDynamicClientArrive : NetPackage
 		}
 	}
 
-	// Token: 0x17000330 RID: 816
-	// (get) Token: 0x06001B35 RID: 6965 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x1700032F RID: 815
+	// (get) Token: 0x06001B3F RID: 6975 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool Compress
 	{
 		get
@@ -89,6 +89,6 @@ public class NetPackageDynamicClientArrive : NetPackage
 		}
 	}
 
-	// Token: 0x04001191 RID: 4497
+	// Token: 0x04001194 RID: 4500
 	public List<RegionItemData> Items = new List<RegionItemData>();
 }

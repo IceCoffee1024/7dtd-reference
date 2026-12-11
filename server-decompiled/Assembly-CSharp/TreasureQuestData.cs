@@ -2,38 +2,38 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000989 RID: 2441
+// Token: 0x0200098A RID: 2442
 [Preserve]
 public class TreasureQuestData : BaseQuestData
 {
-	// Token: 0x1700079D RID: 1949
-	// (get) Token: 0x060046A9 RID: 18089 RVA: 0x001C062D File Offset: 0x001BE82D
-	// (set) Token: 0x060046AA RID: 18090 RVA: 0x001C0635 File Offset: 0x001BE835
+	// Token: 0x1700079C RID: 1948
+	// (get) Token: 0x060046C8 RID: 18120 RVA: 0x001C1015 File Offset: 0x001BF215
+	// (set) Token: 0x060046C9 RID: 18121 RVA: 0x001C101D File Offset: 0x001BF21D
 	public int BlocksPerReduction
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x1700079E RID: 1950
-	// (get) Token: 0x060046AB RID: 18091 RVA: 0x001C063E File Offset: 0x001BE83E
-	// (set) Token: 0x060046AC RID: 18092 RVA: 0x001C0646 File Offset: 0x001BE846
+	// Token: 0x1700079D RID: 1949
+	// (get) Token: 0x060046CA RID: 18122 RVA: 0x001C1026 File Offset: 0x001BF226
+	// (set) Token: 0x060046CB RID: 18123 RVA: 0x001C102E File Offset: 0x001BF22E
 	public Vector3i Position
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x1700079F RID: 1951
-	// (get) Token: 0x060046AD RID: 18093 RVA: 0x001C064F File Offset: 0x001BE84F
-	// (set) Token: 0x060046AE RID: 18094 RVA: 0x001C0657 File Offset: 0x001BE857
+	// Token: 0x1700079E RID: 1950
+	// (get) Token: 0x060046CC RID: 18124 RVA: 0x001C1037 File Offset: 0x001BF237
+	// (set) Token: 0x060046CD RID: 18125 RVA: 0x001C103F File Offset: 0x001BF23F
 	public Vector3 TreasureOffset
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x060046AF RID: 18095 RVA: 0x001C0660 File Offset: 0x001BE860
+	// Token: 0x060046CE RID: 18126 RVA: 0x001C1048 File Offset: 0x001BF248
 	public TreasureQuestData(int _questCode, int _entityID, int _blocksPerReduction, Vector3i _position, Vector3 _treasureOffset)
 	{
 		this.questCode = _questCode;
@@ -43,7 +43,7 @@ public class TreasureQuestData : BaseQuestData
 		this.BlocksPerReduction = _blocksPerReduction;
 	}
 
-	// Token: 0x060046B0 RID: 18096 RVA: 0x001C0692 File Offset: 0x001BE892
+	// Token: 0x060046CF RID: 18127 RVA: 0x001C107A File Offset: 0x001BF27A
 	public void AddSharedQuester(int _entityID, int _blocksPerReduction)
 	{
 		if (_blocksPerReduction < this.BlocksPerReduction)
@@ -53,7 +53,7 @@ public class TreasureQuestData : BaseQuestData
 		base.AddSharedQuester(_entityID);
 	}
 
-	// Token: 0x060046B1 RID: 18097 RVA: 0x001C06B0 File Offset: 0x001BE8B0
+	// Token: 0x060046D0 RID: 18128 RVA: 0x001C1098 File Offset: 0x001BF298
 	public void SendBlocksPerReductionUpdate(int _newBlocksPerReduction)
 	{
 		this.BlocksPerReduction = _newBlocksPerReduction;
@@ -76,20 +76,20 @@ public class TreasureQuestData : BaseQuestData
 		}
 	}
 
-	// Token: 0x060046B2 RID: 18098 RVA: 0x001C076D File Offset: 0x001BE96D
+	// Token: 0x060046D1 RID: 18129 RVA: 0x001C1155 File Offset: 0x001BF355
 	public void UpdatePosition(Vector3i _pos)
 	{
 		this.Position = _pos;
 	}
 
-	// Token: 0x060046B3 RID: 18099 RVA: 0x001C0776 File Offset: 0x001BE976
+	// Token: 0x060046D2 RID: 18130 RVA: 0x001C115E File Offset: 0x001BF35E
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void RemoveFromDictionary()
 	{
 		QuestEventManager.Current.TreasureQuestDictionary.Remove(this.questCode);
 	}
 
-	// Token: 0x060046B4 RID: 18100 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060046D3 RID: 18131 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnRemove(EntityPlayer player)
 	{

@@ -2,11 +2,11 @@
 using System.Xml.Linq;
 using UnityEngine.Scripting;
 
-// Token: 0x02000687 RID: 1671
+// Token: 0x02000686 RID: 1670
 [Preserve]
 public class CompareItemMetaFloat : TargetedCompareRequirementBase
 {
-	// Token: 0x06003554 RID: 13652 RVA: 0x00160EEC File Offset: 0x0015F0EC
+	// Token: 0x0600356B RID: 13675 RVA: 0x001614C4 File Offset: 0x0015F6C4
 	public override bool IsValid(MinEventParams _params)
 	{
 		if (!base.IsValid(_params))
@@ -30,7 +30,7 @@ public class CompareItemMetaFloat : TargetedCompareRequirementBase
 		return RequirementBase.compareValues(num, this.operation, this.value);
 	}
 
-	// Token: 0x06003555 RID: 13653 RVA: 0x00160F60 File Offset: 0x0015F160
+	// Token: 0x0600356C RID: 13676 RVA: 0x00161538 File Offset: 0x0015F738
 	public override bool ParseXAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXAttribute(_attribute);
@@ -42,7 +42,7 @@ public class CompareItemMetaFloat : TargetedCompareRequirementBase
 		return flag;
 	}
 
-	// Token: 0x04002B4B RID: 11083
+	// Token: 0x04002B55 RID: 11093
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string metaKey;
 }

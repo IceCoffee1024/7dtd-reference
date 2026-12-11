@@ -2,16 +2,16 @@
 
 namespace Platform
 {
-	// Token: 0x02001BBA RID: 7098
+	// Token: 0x02001BCC RID: 7116
 	public enum ApplicationState
 	{
-		// Token: 0x0400A233 RID: 41523
+		// Token: 0x0400A29F RID: 41631
 		Foreground,
-		// Token: 0x0400A234 RID: 41524
+		// Token: 0x0400A2A0 RID: 41632
 		ConstrainedBackground,
-		// Token: 0x0400A235 RID: 41525
+		// Token: 0x0400A2A1 RID: 41633
 		UnconstrainedBackground,
-		// Token: 0x0400A236 RID: 41526
+		// Token: 0x0400A2A2 RID: 41634
 		Suspended
 	}
 }

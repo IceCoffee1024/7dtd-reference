@@ -3,13 +3,13 @@ using Audio;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020010D2 RID: 4306
+// Token: 0x020010D4 RID: 4308
 [Preserve]
 public class XUiC_VehicleFrameWindow : XUiC_AssembleWindow
 {
-	// Token: 0x17001025 RID: 4133
-	// (get) Token: 0x060088E6 RID: 35046 RVA: 0x00346865 File Offset: 0x00344A65
-	// (set) Token: 0x060088E7 RID: 35047 RVA: 0x0034686D File Offset: 0x00344A6D
+	// Token: 0x17001028 RID: 4136
+	// (get) Token: 0x0600890C RID: 35084 RVA: 0x003481A5 File Offset: 0x003463A5
+	// (set) Token: 0x0600890D RID: 35085 RVA: 0x003481AD File Offset: 0x003463AD
 	public EntityVehicle Vehicle
 	{
 		get
@@ -24,7 +24,7 @@ public class XUiC_VehicleFrameWindow : XUiC_AssembleWindow
 		}
 	}
 
-	// Token: 0x060088E8 RID: 35048 RVA: 0x00346884 File Offset: 0x00344A84
+	// Token: 0x0600890E RID: 35086 RVA: 0x003481C4 File Offset: 0x003463C4
 	public override void Init()
 	{
 		base.Init();
@@ -43,7 +43,7 @@ public class XUiC_VehicleFrameWindow : XUiC_AssembleWindow
 		}
 	}
 
-	// Token: 0x060088E9 RID: 35049 RVA: 0x0034693F File Offset: 0x00344B3F
+	// Token: 0x0600890F RID: 35087 RVA: 0x0034827F File Offset: 0x0034647F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnRepair_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -55,7 +55,7 @@ public class XUiC_VehicleFrameWindow : XUiC_AssembleWindow
 		}
 	}
 
-	// Token: 0x060088EA RID: 35050 RVA: 0x0034696E File Offset: 0x00344B6E
+	// Token: 0x06008910 RID: 35088 RVA: 0x003482AE File Offset: 0x003464AE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnRefuel_OnHover(XUiController _sender, bool _isOver)
 	{
@@ -67,7 +67,7 @@ public class XUiC_VehicleFrameWindow : XUiC_AssembleWindow
 		base.RefreshBindings();
 	}
 
-	// Token: 0x060088EB RID: 35051 RVA: 0x003469A0 File Offset: 0x00344BA0
+	// Token: 0x06008911 RID: 35089 RVA: 0x003482E0 File Offset: 0x003464E0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnRefuel_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -81,7 +81,7 @@ public class XUiC_VehicleFrameWindow : XUiC_AssembleWindow
 		}
 	}
 
-	// Token: 0x060088EC RID: 35052 RVA: 0x003469FC File Offset: 0x00344BFC
+	// Token: 0x06008912 RID: 35090 RVA: 0x0034833C File Offset: 0x0034653C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -336,7 +336,7 @@ public class XUiC_VehicleFrameWindow : XUiC_AssembleWindow
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x060088ED RID: 35053 RVA: 0x00347080 File Offset: 0x00345280
+	// Token: 0x06008913 RID: 35091 RVA: 0x003489C0 File Offset: 0x00346BC0
 	public override void Update(float _dt)
 	{
 		if (this.IsDirty)
@@ -346,21 +346,21 @@ public class XUiC_VehicleFrameWindow : XUiC_AssembleWindow
 		base.Update(_dt);
 	}
 
-	// Token: 0x060088EE RID: 35054 RVA: 0x0029A895 File Offset: 0x00298A95
+	// Token: 0x06008914 RID: 35092 RVA: 0x0029BD05 File Offset: 0x00299F05
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060088EF RID: 35055 RVA: 0x002D16E9 File Offset: 0x002CF8E9
+	// Token: 0x06008915 RID: 35093 RVA: 0x002D2D21 File Offset: 0x002D0F21
 	public override void OnClose()
 	{
 		base.OnClose();
 	}
 
-	// Token: 0x17001026 RID: 4134
-	// (set) Token: 0x060088F0 RID: 35056 RVA: 0x003470D6 File Offset: 0x003452D6
+	// Token: 0x17001029 RID: 4137
+	// (set) Token: 0x06008916 RID: 35094 RVA: 0x00348A16 File Offset: 0x00346C16
 	public override ItemStack ItemStack
 	{
 		set
@@ -370,69 +370,69 @@ public class XUiC_VehicleFrameWindow : XUiC_AssembleWindow
 		}
 	}
 
-	// Token: 0x060088F1 RID: 35057 RVA: 0x003470EF File Offset: 0x003452EF
+	// Token: 0x06008917 RID: 35095 RVA: 0x00348A2F File Offset: 0x00346C2F
 	public override void OnChanged()
 	{
 		this.group.OnItemChanged(this.ItemStack);
 		this.IsDirty = true;
 	}
 
-	// Token: 0x04006604 RID: 26116
+	// Token: 0x04006619 RID: 26137
 	public XUiC_VehicleWindowGroup group;
 
-	// Token: 0x04006605 RID: 26117
+	// Token: 0x0400661A RID: 26138
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool RefuelButtonHovered;
 
-	// Token: 0x04006606 RID: 26118
+	// Token: 0x0400661B RID: 26139
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Button btnRepair_Background;
 
-	// Token: 0x04006607 RID: 26119
+	// Token: 0x0400661C RID: 26140
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Button btnRefuel_Background;
 
-	// Token: 0x04006608 RID: 26120
+	// Token: 0x0400661D RID: 26141
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityVehicle vehicle;
 
-	// Token: 0x04006609 RID: 26121
+	// Token: 0x0400661E RID: 26142
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<string, string> vehicleNameQualityFormatter = new CachedStringFormatter<string, string>((string _s1, string _s2) => string.Format(_s1, _s2));
 
-	// Token: 0x0400660A RID: 26122
+	// Token: 0x0400661F RID: 26143
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt vehicleQualityFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x0400660B RID: 26123
+	// Token: 0x04006620 RID: 26144
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor vehicleQualityColorFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x0400660C RID: 26124
+	// Token: 0x04006621 RID: 26145
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<int, int> vehicleDurabilityFormatter = new CachedStringFormatter<int, int>((int _i1, int _i2) => string.Format("{0}/{1}", _i1, _i2));
 
-	// Token: 0x0400660D RID: 26125
+	// Token: 0x04006622 RID: 26146
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt speedFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x0400660E RID: 26126
+	// Token: 0x04006623 RID: 26147
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt protectionFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x0400660F RID: 26127
+	// Token: 0x04006624 RID: 26148
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<int> fuelFormatter = new CachedStringFormatter<int>((int _i) => _i.ToString() + "%");
 
-	// Token: 0x04006610 RID: 26128
+	// Token: 0x04006625 RID: 26149
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt passengersFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x04006611 RID: 26129
+	// Token: 0x04006626 RID: 26150
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterFloat potentialFuelFillFormatter = new CachedStringFormatterFloat(null);
 
-	// Token: 0x04006612 RID: 26130
+	// Token: 0x04006627 RID: 26151
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterFloat fuelFillFormatter = new CachedStringFormatterFloat(null);
 }

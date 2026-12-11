@@ -1,16 +1,16 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x020013DF RID: 5087
+// Token: 0x020013E4 RID: 5092
 public class BucketHashSetList
 {
-	// Token: 0x06009FC6 RID: 40902 RVA: 0x003C555F File Offset: 0x003C375F
+	// Token: 0x06009FFF RID: 40959 RVA: 0x003C7AAF File Offset: 0x003C5CAF
 	public BucketHashSetList()
 	{
 		this.buckets = new OptimizedList<HashSetLong>(4);
 	}
 
-	// Token: 0x06009FC7 RID: 40903 RVA: 0x003C558C File Offset: 0x003C378C
+	// Token: 0x0600A000 RID: 40960 RVA: 0x003C7ADC File Offset: 0x003C5CDC
 	public BucketHashSetList(int _noBuckets)
 	{
 		this.buckets = new OptimizedList<HashSetLong>(_noBuckets);
@@ -20,19 +20,19 @@ public class BucketHashSetList
 		}
 	}
 
-	// Token: 0x06009FC8 RID: 40904 RVA: 0x003C55DD File Offset: 0x003C37DD
+	// Token: 0x0600A001 RID: 40961 RVA: 0x003C7B2D File Offset: 0x003C5D2D
 	public void Add(int _bucketIdx, long _value)
 	{
 		this.buckets.array[_bucketIdx].Add(_value);
 	}
 
-	// Token: 0x06009FC9 RID: 40905 RVA: 0x003C55F3 File Offset: 0x003C37F3
+	// Token: 0x0600A002 RID: 40962 RVA: 0x003C7B43 File Offset: 0x003C5D43
 	public void Add(int _bucketIdx, HashSetLong _otherBucket)
 	{
 		this.buckets.array[_bucketIdx].UnionWithHashSetLong(_otherBucket);
 	}
 
-	// Token: 0x06009FCA RID: 40906 RVA: 0x003C5608 File Offset: 0x003C3808
+	// Token: 0x0600A003 RID: 40963 RVA: 0x003C7B58 File Offset: 0x003C5D58
 	public bool Contains(long _value)
 	{
 		if (!this.IsRecalc)
@@ -49,7 +49,7 @@ public class BucketHashSetList
 		return false;
 	}
 
-	// Token: 0x06009FCB RID: 40907 RVA: 0x003C5650 File Offset: 0x003C3850
+	// Token: 0x0600A004 RID: 40964 RVA: 0x003C7BA0 File Offset: 0x003C5DA0
 	public void Remove(long _value)
 	{
 		this.list.Remove(_value);
@@ -63,7 +63,7 @@ public class BucketHashSetList
 		}
 	}
 
-	// Token: 0x06009FCC RID: 40908 RVA: 0x003C56AC File Offset: 0x003C38AC
+	// Token: 0x0600A005 RID: 40965 RVA: 0x003C7BFC File Offset: 0x003C5DFC
 	public void Clear()
 	{
 		for (int i = 0; i < this.buckets.Count; i++)
@@ -74,7 +74,7 @@ public class BucketHashSetList
 		this.IsRecalc = false;
 	}
 
-	// Token: 0x06009FCD RID: 40909 RVA: 0x003C56F4 File Offset: 0x003C38F4
+	// Token: 0x0600A006 RID: 40966 RVA: 0x003C7C44 File Offset: 0x003C5E44
 	public void ExceptTarget(HashSetLong hash)
 	{
 		if (!this.IsRecalc)
@@ -87,7 +87,7 @@ public class BucketHashSetList
 		}
 	}
 
-	// Token: 0x06009FCE RID: 40910 RVA: 0x003C5734 File Offset: 0x003C3934
+	// Token: 0x0600A007 RID: 40967 RVA: 0x003C7C84 File Offset: 0x003C5E84
 	public void RecalcHashSetList()
 	{
 		this.list.Clear();
@@ -105,7 +105,7 @@ public class BucketHashSetList
 		}
 	}
 
-	// Token: 0x06009FCF RID: 40911 RVA: 0x003C57D4 File Offset: 0x003C39D4
+	// Token: 0x0600A008 RID: 40968 RVA: 0x003C7D24 File Offset: 0x003C5F24
 	public BucketHashSetList Clone()
 	{
 		BucketHashSetList bucketHashSetList = new BucketHashSetList(this.buckets.Count);
@@ -116,16 +116,16 @@ public class BucketHashSetList
 		return bucketHashSetList;
 	}
 
-	// Token: 0x04007904 RID: 30980
+	// Token: 0x04007928 RID: 31016
 	public List<long> list = new List<long>();
 
-	// Token: 0x04007905 RID: 30981
+	// Token: 0x04007929 RID: 31017
 	[PublicizedFrom(EAccessModifier.Private)]
 	public HashSet<long> elementsInList = new HashSet<long>();
 
-	// Token: 0x04007906 RID: 30982
+	// Token: 0x0400792A RID: 31018
 	public OptimizedList<HashSetLong> buckets;
 
-	// Token: 0x04007907 RID: 30983
+	// Token: 0x0400792B RID: 31019
 	public bool IsRecalc;
 }

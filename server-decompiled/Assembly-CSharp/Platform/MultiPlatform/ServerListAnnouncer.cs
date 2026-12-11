@@ -4,21 +4,21 @@ using System.Threading;
 
 namespace Platform.MultiPlatform
 {
-	// Token: 0x02001D22 RID: 7458
+	// Token: 0x02001D36 RID: 7478
 	public class ServerListAnnouncer : IMasterServerAnnouncer
 	{
-		// Token: 0x0600DD11 RID: 56593 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600DD97 RID: 56727 RVA: 0x000027FC File Offset: 0x000009FC
 		public void Init(IPlatform _owner)
 		{
 		}
 
-		// Token: 0x0600DD12 RID: 56594 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600DD98 RID: 56728 RVA: 0x000027FC File Offset: 0x000009FC
 		public void Update()
 		{
 		}
 
-		// Token: 0x17001C38 RID: 7224
-		// (get) Token: 0x0600DD13 RID: 56595 RVA: 0x004EB664 File Offset: 0x004E9864
+		// Token: 0x17001C51 RID: 7249
+		// (get) Token: 0x0600DD99 RID: 56729 RVA: 0x004EF184 File Offset: 0x004ED384
 		public bool GameServerInitialized
 		{
 			get
@@ -43,7 +43,7 @@ namespace Platform.MultiPlatform
 			}
 		}
 
-		// Token: 0x0600DD14 RID: 56596 RVA: 0x004EB6D0 File Offset: 0x004E98D0
+		// Token: 0x0600DD9A RID: 56730 RVA: 0x004EF1F0 File Offset: 0x004ED3F0
 		public string GetServerPorts()
 		{
 			string text = "";
@@ -96,7 +96,7 @@ namespace Platform.MultiPlatform
 			return text;
 		}
 
-		// Token: 0x0600DD15 RID: 56597 RVA: 0x004EB7E8 File Offset: 0x004E99E8
+		// Token: 0x0600DD9B RID: 56731 RVA: 0x004EF308 File Offset: 0x004ED508
 		public void AdvertiseServer(Action _onServerRegistered)
 		{
 			if (PlatformManager.NativePlatform.ServerListAnnouncer != null)
@@ -135,7 +135,7 @@ namespace Platform.MultiPlatform
 			this.onServerRegistered = _onServerRegistered;
 		}
 
-		// Token: 0x0600DD16 RID: 56598 RVA: 0x004EB908 File Offset: 0x004E9B08
+		// Token: 0x0600DD9C RID: 56732 RVA: 0x004EF428 File Offset: 0x004ED628
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void serverRegisteredCallback()
 		{
@@ -150,7 +150,7 @@ namespace Platform.MultiPlatform
 			}
 		}
 
-		// Token: 0x0600DD17 RID: 56599 RVA: 0x004EB930 File Offset: 0x004E9B30
+		// Token: 0x0600DD9D RID: 56733 RVA: 0x004EF450 File Offset: 0x004ED650
 		public void StopServer()
 		{
 			foreach (KeyValuePair<EPlatformIdentifier, IPlatform> keyValuePair in PlatformManager.ServerPlatforms)
@@ -181,11 +181,11 @@ namespace Platform.MultiPlatform
 			serverListAnnouncer3.StopServer();
 		}
 
-		// Token: 0x0400A723 RID: 42787
+		// Token: 0x0400A79F RID: 42911
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int platformsAdvertising;
 
-		// Token: 0x0400A724 RID: 42788
+		// Token: 0x0400A7A0 RID: 42912
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Action onServerRegistered;
 	}

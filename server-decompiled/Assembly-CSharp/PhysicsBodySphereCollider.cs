@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02000912 RID: 2322
+// Token: 0x02000913 RID: 2323
 public class PhysicsBodySphereCollider : PhysicsBodyColliderBase
 {
-	// Token: 0x06004289 RID: 17033 RVA: 0x001A2572 File Offset: 0x001A0772
+	// Token: 0x060042A8 RID: 17064 RVA: 0x001A2E6E File Offset: 0x001A106E
 	public PhysicsBodySphereCollider(SphereCollider _collider, PhysicsBodyColliderConfiguration _config)
 		: base(_collider.transform, _config)
 	{
@@ -13,8 +13,8 @@ public class PhysicsBodySphereCollider : PhysicsBodyColliderBase
 		this.collider = _collider;
 	}
 
-	// Token: 0x1700072E RID: 1838
-	// (set) Token: 0x0600428A RID: 17034 RVA: 0x001A25A0 File Offset: 0x001A07A0
+	// Token: 0x1700072D RID: 1837
+	// (set) Token: 0x060042A9 RID: 17065 RVA: 0x001A2E9C File Offset: 0x001A109C
 	public override EnumColliderMode ColliderMode
 	{
 		set
@@ -63,15 +63,15 @@ public class PhysicsBodySphereCollider : PhysicsBodyColliderBase
 		}
 	}
 
-	// Token: 0x0400361C RID: 13852
+	// Token: 0x0400362E RID: 13870
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 center;
 
-	// Token: 0x0400361D RID: 13853
+	// Token: 0x0400362F RID: 13871
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float radius;
 
-	// Token: 0x0400361E RID: 13854
+	// Token: 0x04003630 RID: 13872
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SphereCollider collider;
 }

@@ -2,16 +2,16 @@
 
 namespace Platform
 {
-	// Token: 0x02001C28 RID: 7208
+	// Token: 0x02001C3A RID: 7226
 	public interface IVirtualKeyboard
 	{
-		// Token: 0x0600D63A RID: 54842
+		// Token: 0x0600D6AC RID: 54956
 		void Init(IPlatform _owner);
 
-		// Token: 0x0600D63B RID: 54843
+		// Token: 0x0600D6AD RID: 54957
 		string Open(string _title, string _defaultText, Action<bool, string> _onTextReceived, UIInput.InputType _mode = UIInput.InputType.Standard, bool _multiLine = false, uint singleLineLength = 200U);
 
-		// Token: 0x0600D63C RID: 54844
+		// Token: 0x0600D6AE RID: 54958
 		void Destroy();
 	}
 }

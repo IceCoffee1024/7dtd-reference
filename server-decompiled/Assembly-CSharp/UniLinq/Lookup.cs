@@ -4,11 +4,11 @@ using System.Collections.Generic;
 
 namespace UniLinq
 {
-	// Token: 0x02001811 RID: 6161
+	// Token: 0x02001821 RID: 6177
 	public class Lookup<TKey, TElement> : IEnumerable<IGrouping<TKey, TElement>>, IEnumerable, ILookup<TKey, TElement>
 	{
-		// Token: 0x170017D4 RID: 6100
-		// (get) Token: 0x0600BF26 RID: 48934 RVA: 0x00466FF7 File Offset: 0x004651F7
+		// Token: 0x170017EA RID: 6122
+		// (get) Token: 0x0600BF8C RID: 49036 RVA: 0x0046A08B File Offset: 0x0046828B
 		public int Count
 		{
 			get
@@ -21,7 +21,7 @@ namespace UniLinq
 			}
 		}
 
-		// Token: 0x170017D5 RID: 6101
+		// Token: 0x170017EB RID: 6123
 		public IEnumerable<TElement> this[TKey key]
 		{
 			get
@@ -39,7 +39,7 @@ namespace UniLinq
 			}
 		}
 
-		// Token: 0x0600BF28 RID: 48936 RVA: 0x00467060 File Offset: 0x00465260
+		// Token: 0x0600BF8E RID: 49038 RVA: 0x0046A0F4 File Offset: 0x004682F4
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public Lookup(Dictionary<TKey, List<TElement>> lookup, IEnumerable<TElement> nullKeyElements)
 		{
@@ -54,7 +54,7 @@ namespace UniLinq
 			}
 		}
 
-		// Token: 0x0600BF29 RID: 48937 RVA: 0x004670FC File Offset: 0x004652FC
+		// Token: 0x0600BF8F RID: 49039 RVA: 0x0046A190 File Offset: 0x00468390
 		public IEnumerable<TResult> ApplyResultSelector<TResult>(Func<TKey, IEnumerable<TElement>, TResult> resultSelector)
 		{
 			if (this.nullGrouping != null)
@@ -70,7 +70,7 @@ namespace UniLinq
 			yield break;
 		}
 
-		// Token: 0x0600BF2A RID: 48938 RVA: 0x00467113 File Offset: 0x00465313
+		// Token: 0x0600BF90 RID: 49040 RVA: 0x0046A1A7 File Offset: 0x004683A7
 		public bool Contains(TKey key)
 		{
 			if (key == null)
@@ -80,7 +80,7 @@ namespace UniLinq
 			return this.groups.ContainsKey(key);
 		}
 
-		// Token: 0x0600BF2B RID: 48939 RVA: 0x00467133 File Offset: 0x00465333
+		// Token: 0x0600BF91 RID: 49041 RVA: 0x0046A1C7 File Offset: 0x004683C7
 		public IEnumerator<IGrouping<TKey, TElement>> GetEnumerator()
 		{
 			if (this.nullGrouping != null)
@@ -96,18 +96,18 @@ namespace UniLinq
 			yield break;
 		}
 
-		// Token: 0x0600BF2C RID: 48940 RVA: 0x00467142 File Offset: 0x00465342
+		// Token: 0x0600BF92 RID: 49042 RVA: 0x0046A1D6 File Offset: 0x004683D6
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator System.Collections.IEnumerable.GetEnumerator()
 		{
 			return this.GetEnumerator();
 		}
 
-		// Token: 0x04008EE2 RID: 36578
+		// Token: 0x04008F44 RID: 36676
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IGrouping<TKey, TElement> nullGrouping;
 
-		// Token: 0x04008EE3 RID: 36579
+		// Token: 0x04008F45 RID: 36677
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Dictionary<TKey, IGrouping<TKey, TElement>> groups;
 	}

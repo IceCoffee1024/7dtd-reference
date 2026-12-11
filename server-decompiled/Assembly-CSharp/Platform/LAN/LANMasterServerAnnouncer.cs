@@ -6,11 +6,11 @@ using UnityEngine;
 
 namespace Platform.LAN
 {
-	// Token: 0x02001D31 RID: 7473
+	// Token: 0x02001D45 RID: 7493
 	public class LANMasterServerAnnouncer : IMasterServerAnnouncer
 	{
-		// Token: 0x17001C4A RID: 7242
-		// (get) Token: 0x0600DD82 RID: 56706 RVA: 0x00020119 File Offset: 0x0001E319
+		// Token: 0x17001C63 RID: 7267
+		// (get) Token: 0x0600DE0A RID: 56842 RVA: 0x0001FF61 File Offset: 0x0001E161
 		public bool GameServerInitialized
 		{
 			get
@@ -19,18 +19,18 @@ namespace Platform.LAN
 			}
 		}
 
-		// Token: 0x0600DD83 RID: 56707 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600DE0B RID: 56843 RVA: 0x000027FC File Offset: 0x000009FC
 		public void Init(IPlatform _owner)
 		{
 		}
 
-		// Token: 0x0600DD84 RID: 56708 RVA: 0x0004E500 File Offset: 0x0004C700
+		// Token: 0x0600DE0C RID: 56844 RVA: 0x0004E578 File Offset: 0x0004C778
 		public string GetServerPorts()
 		{
 			return string.Empty;
 		}
 
-		// Token: 0x0600DD85 RID: 56709 RVA: 0x004EC5E8 File Offset: 0x004EA7E8
+		// Token: 0x0600DE0D RID: 56845 RVA: 0x004F0110 File Offset: 0x004EE310
 		public void AdvertiseServer(Action _onServerRegistered)
 		{
 			int num = 11000;
@@ -50,12 +50,12 @@ namespace Platform.LAN
 			}
 			catch (Exception ex2)
 			{
-				Log.Exception(ex2);
+				Log.Exception(ex2, "Failed to Advertise Server", "LANMasterServerAnnouncer", new SdtdErrorCodes?(SdtdErrorCodes.NetworkingError));
 			}
 			_onServerRegistered();
 		}
 
-		// Token: 0x0600DD86 RID: 56710 RVA: 0x004EC6CC File Offset: 0x004EA8CC
+		// Token: 0x0600DE0E RID: 56846 RVA: 0x004F0208 File Offset: 0x004EE408
 		public IEnumerator LANServerListReplyTask()
 		{
 			while (this.shouldAnnounce)
@@ -80,7 +80,7 @@ namespace Platform.LAN
 			yield break;
 		}
 
-		// Token: 0x0600DD87 RID: 56711 RVA: 0x004EC6DC File Offset: 0x004EA8DC
+		// Token: 0x0600DE0F RID: 56847 RVA: 0x004F0218 File Offset: 0x004EE418
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void SendReply(IPEndPoint _remoteEP)
 		{
@@ -93,17 +93,16 @@ namespace Platform.LAN
 			}
 			catch (Exception ex)
 			{
-				Log.Error(string.Format("[{0}] could not send reply to {1}", "LANMasterServerAnnouncer", _remoteEP));
-				Log.Exception(ex);
+				Log.Exception(ex, string.Format("Could not send reply to {0}", _remoteEP), "LANMasterServerAnnouncer", new SdtdErrorCodes?(SdtdErrorCodes.NetworkingError));
 			}
 		}
 
-		// Token: 0x0600DD88 RID: 56712 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600DE10 RID: 56848 RVA: 0x000027FC File Offset: 0x000009FC
 		public void Update()
 		{
 		}
 
-		// Token: 0x0600DD89 RID: 56713 RVA: 0x004EC754 File Offset: 0x004EA954
+		// Token: 0x0600DE11 RID: 56849 RVA: 0x004F0294 File Offset: 0x004EE494
 		public void StopServer()
 		{
 			this.shouldAnnounce = false;
@@ -120,27 +119,27 @@ namespace Platform.LAN
 			this.receiveHandler = null;
 		}
 
-		// Token: 0x0400A73E RID: 42814
+		// Token: 0x0400A7BA RID: 42938
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool shouldAnnounce = true;
 
-		// Token: 0x0400A73F RID: 42815
+		// Token: 0x0400A7BB RID: 42939
 		[PublicizedFrom(EAccessModifier.Private)]
 		public UdpClient udpClient;
 
-		// Token: 0x0400A740 RID: 42816
+		// Token: 0x0400A7BC RID: 42940
 		[PublicizedFrom(EAccessModifier.Private)]
 		public UdpClientReceiveHandler receiveHandler;
 
-		// Token: 0x0400A741 RID: 42817
+		// Token: 0x0400A7BD RID: 42941
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Coroutine replyCoroutine;
 
-		// Token: 0x0400A742 RID: 42818
+		// Token: 0x0400A7BE RID: 42942
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static byte[] emptyMessage = new byte[0];
 
-		// Token: 0x0400A743 RID: 42819
+		// Token: 0x0400A7BF RID: 42943
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static byte[] replyBuffer = new byte[4];
 	}

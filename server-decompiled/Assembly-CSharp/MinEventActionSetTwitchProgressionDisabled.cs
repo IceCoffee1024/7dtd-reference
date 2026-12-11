@@ -3,20 +3,20 @@ using System.Xml.Linq;
 using Twitch;
 using UnityEngine.Scripting;
 
-// Token: 0x020006F9 RID: 1785
+// Token: 0x020006F8 RID: 1784
 [Preserve]
 public class MinEventActionSetTwitchProgressionDisabled : MinEventActionTargetedBase
 {
-	// Token: 0x17000592 RID: 1426
-	// (get) Token: 0x060036E9 RID: 14057 RVA: 0x0016A169 File Offset: 0x00168369
-	// (set) Token: 0x060036EA RID: 14058 RVA: 0x0016A171 File Offset: 0x00168371
+	// Token: 0x17000591 RID: 1425
+	// (get) Token: 0x06003701 RID: 14081 RVA: 0x0016A765 File Offset: 0x00168965
+	// (set) Token: 0x06003702 RID: 14082 RVA: 0x0016A76D File Offset: 0x0016896D
 	public bool disabled
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x060036EB RID: 14059 RVA: 0x0016A17C File Offset: 0x0016837C
+	// Token: 0x06003703 RID: 14083 RVA: 0x0016A778 File Offset: 0x00168978
 	public override void Execute(MinEventParams _params)
 	{
 		if (this.targets == null)
@@ -33,7 +33,7 @@ public class MinEventActionSetTwitchProgressionDisabled : MinEventActionTargeted
 		}
 	}
 
-	// Token: 0x060036EC RID: 14060 RVA: 0x0016A1D5 File Offset: 0x001683D5
+	// Token: 0x06003704 RID: 14084 RVA: 0x0016A7D1 File Offset: 0x001689D1
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);

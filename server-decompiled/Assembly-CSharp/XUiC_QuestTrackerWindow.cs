@@ -3,13 +3,13 @@ using Challenges;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02001015 RID: 4117
+// Token: 0x02001017 RID: 4119
 [Preserve]
 public class XUiC_QuestTrackerWindow : XUiController
 {
-	// Token: 0x17000F3E RID: 3902
-	// (get) Token: 0x06008153 RID: 33107 RVA: 0x0031239C File Offset: 0x0031059C
-	// (set) Token: 0x06008154 RID: 33108 RVA: 0x003123A4 File Offset: 0x003105A4
+	// Token: 0x17000F41 RID: 3905
+	// (get) Token: 0x06008179 RID: 33145 RVA: 0x00313C08 File Offset: 0x00311E08
+	// (set) Token: 0x0600817A RID: 33146 RVA: 0x00313C10 File Offset: 0x00311E10
 	public Quest CurrentQuest
 	{
 		get
@@ -33,9 +33,9 @@ public class XUiC_QuestTrackerWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000F3F RID: 3903
-	// (get) Token: 0x06008155 RID: 33109 RVA: 0x0031240A File Offset: 0x0031060A
-	// (set) Token: 0x06008156 RID: 33110 RVA: 0x00312414 File Offset: 0x00310614
+	// Token: 0x17000F42 RID: 3906
+	// (get) Token: 0x0600817B RID: 33147 RVA: 0x00313C76 File Offset: 0x00311E76
+	// (set) Token: 0x0600817C RID: 33148 RVA: 0x00313C80 File Offset: 0x00311E80
 	public Challenge CurrentChallenge
 	{
 		get
@@ -60,14 +60,14 @@ public class XUiC_QuestTrackerWindow : XUiController
 		}
 	}
 
-	// Token: 0x06008157 RID: 33111 RVA: 0x0008B76F File Offset: 0x0008996F
+	// Token: 0x0600817D RID: 33149 RVA: 0x0008B883 File Offset: 0x00089A83
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CurrentChallenge_OnChallengeStateChanged(Challenge challenge)
 	{
 		base.RefreshBindings();
 	}
 
-	// Token: 0x06008158 RID: 33112 RVA: 0x0031248C File Offset: 0x0031068C
+	// Token: 0x0600817E RID: 33150 RVA: 0x00313CF8 File Offset: 0x00311EF8
 	public override void Init()
 	{
 		base.Init();
@@ -76,7 +76,7 @@ public class XUiC_QuestTrackerWindow : XUiController
 		base.registerForInputStyleChanges();
 	}
 
-	// Token: 0x06008159 RID: 33113 RVA: 0x002A069E File Offset: 0x0029E89E
+	// Token: 0x0600817F RID: 33151 RVA: 0x002A1B0E File Offset: 0x0029FD0E
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void inputStyleChanged(PlayerInputManager.InputStyle _oldStyle, PlayerInputManager.InputStyle _newStyle)
 	{
@@ -84,7 +84,7 @@ public class XUiC_QuestTrackerWindow : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x0600815A RID: 33114 RVA: 0x003124B8 File Offset: 0x003106B8
+	// Token: 0x06008180 RID: 33152 RVA: 0x00313D24 File Offset: 0x00311F24
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -120,7 +120,7 @@ public class XUiC_QuestTrackerWindow : XUiController
 		base.ViewComponent.IsVisible = false;
 	}
 
-	// Token: 0x0600815B RID: 33115 RVA: 0x003125D8 File Offset: 0x003107D8
+	// Token: 0x06008181 RID: 33153 RVA: 0x00313E44 File Offset: 0x00312044
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -139,7 +139,7 @@ public class XUiC_QuestTrackerWindow : XUiController
 		}
 	}
 
-	// Token: 0x0600815C RID: 33116 RVA: 0x003126B0 File Offset: 0x003108B0
+	// Token: 0x06008182 RID: 33154 RVA: 0x00313F1C File Offset: 0x0031211C
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -151,7 +151,7 @@ public class XUiC_QuestTrackerWindow : XUiController
 		}
 	}
 
-	// Token: 0x0600815D RID: 33117 RVA: 0x00312723 File Offset: 0x00310923
+	// Token: 0x06008183 RID: 33155 RVA: 0x00313F8F File Offset: 0x0031218F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void QuestTracker_OnTrackedQuestChanged()
 	{
@@ -159,7 +159,7 @@ public class XUiC_QuestTrackerWindow : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x0600815E RID: 33118 RVA: 0x00312742 File Offset: 0x00310942
+	// Token: 0x06008184 RID: 33156 RVA: 0x00313FAE File Offset: 0x003121AE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void QuestTracker_OnTrackedChallengeChanged()
 	{
@@ -167,7 +167,7 @@ public class XUiC_QuestTrackerWindow : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x0600815F RID: 33119 RVA: 0x00312761 File Offset: 0x00310961
+	// Token: 0x06008185 RID: 33157 RVA: 0x00313FCD File Offset: 0x003121CD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void QuestJournal_QuestChanged(Quest q)
 	{
@@ -177,7 +177,7 @@ public class XUiC_QuestTrackerWindow : XUiController
 		}
 	}
 
-	// Token: 0x06008160 RID: 33120 RVA: 0x00312774 File Offset: 0x00310974
+	// Token: 0x06008186 RID: 33158 RVA: 0x00313FE0 File Offset: 0x003121E0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -343,34 +343,34 @@ public class XUiC_QuestTrackerWindow : XUiController
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x04005FF9 RID: 24569
+	// Token: 0x0400600E RID: 24590
 	public static string ID = "";
 
-	// Token: 0x04005FFA RID: 24570
+	// Token: 0x0400600F RID: 24591
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_QuestTrackerObjectiveList objectiveList;
 
-	// Token: 0x04005FFB RID: 24571
+	// Token: 0x04006010 RID: 24592
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityPlayerLocal localPlayer;
 
-	// Token: 0x04005FFC RID: 24572
+	// Token: 0x04006011 RID: 24593
 	[PublicizedFrom(EAccessModifier.Private)]
 	public QuestClass questClass;
 
-	// Token: 0x04005FFD RID: 24573
+	// Token: 0x04006012 RID: 24594
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ChallengeClass challengeClass;
 
-	// Token: 0x04005FFE RID: 24574
+	// Token: 0x04006013 RID: 24595
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Quest currentQuest;
 
-	// Token: 0x04005FFF RID: 24575
+	// Token: 0x04006014 RID: 24596
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Challenge currentChallenge;
 
-	// Token: 0x04006000 RID: 24576
+	// Token: 0x04006015 RID: 24597
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt trackerheightFormatter = new CachedStringFormatterInt();
 }

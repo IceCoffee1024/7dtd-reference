@@ -1,10 +1,10 @@
 ﻿using System;
 using System.IO;
 
-// Token: 0x02000B2C RID: 2860
+// Token: 0x02000B2E RID: 2862
 public class ChunkBlockLayerLegacy : IMemoryPoolableObject
 {
-	// Token: 0x0600559A RID: 21914 RVA: 0x0020EAB5 File Offset: 0x0020CCB5
+	// Token: 0x060055BF RID: 21951 RVA: 0x0020F6B5 File Offset: 0x0020D8B5
 	public ChunkBlockLayerLegacy()
 	{
 		this.wPow = 4;
@@ -13,20 +13,20 @@ public class ChunkBlockLayerLegacy : IMemoryPoolableObject
 		this.m_Stability = new SmartArray(this.wPow, 0, this.hPow);
 	}
 
-	// Token: 0x0600559B RID: 21915 RVA: 0x0020EAF4 File Offset: 0x0020CCF4
+	// Token: 0x060055C0 RID: 21952 RVA: 0x0020F6F4 File Offset: 0x0020D8F4
 	public BlockValue GetAt(int _x, int _y, int _z)
 	{
 		return new BlockValue((uint)((this.m_Upper16Bits != null) ? (((int)this.m_Upper16Bits[_x + (_z << this.wPow)] << 16) | (int)this.m_Lower16Bits[_x + (_z << this.wPow)]) : ((int)this.m_Lower16Bits[_x + (_z << this.wPow)])));
 	}
 
-	// Token: 0x0600559C RID: 21916 RVA: 0x0020EB50 File Offset: 0x0020CD50
+	// Token: 0x060055C1 RID: 21953 RVA: 0x0020F750 File Offset: 0x0020D950
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockValue getAt(int _offs)
 	{
 		return new BlockValue((uint)((this.m_Upper16Bits != null) ? (((int)this.m_Upper16Bits[_offs] << 16) | (int)this.m_Lower16Bits[_offs]) : ((int)this.m_Lower16Bits[_offs])));
 	}
 
-	// Token: 0x0600559D RID: 21917 RVA: 0x0020EB80 File Offset: 0x0020CD80
+	// Token: 0x060055C2 RID: 21954 RVA: 0x0020F780 File Offset: 0x0020D980
 	public void SetAt(int _x, int _y, int _z, uint _fullBlock)
 	{
 		int num = _x + (_z << this.wPow);
@@ -81,19 +81,19 @@ public class ChunkBlockLayerLegacy : IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x0600559E RID: 21918 RVA: 0x0020ECF5 File Offset: 0x0020CEF5
+	// Token: 0x060055C3 RID: 21955 RVA: 0x0020F8F5 File Offset: 0x0020DAF5
 	public byte GetStabilityAt(int _x, int _y)
 	{
 		return this.m_Stability.get(_x, 0, _y);
 	}
 
-	// Token: 0x0600559F RID: 21919 RVA: 0x0020ED05 File Offset: 0x0020CF05
+	// Token: 0x060055C4 RID: 21956 RVA: 0x0020F905 File Offset: 0x0020DB05
 	public void SetStabilityAt(int _x, int _y, byte _v)
 	{
 		this.m_Stability.set(_x, 0, _y, _v);
 	}
 
-	// Token: 0x060055A0 RID: 21920 RVA: 0x0020ED16 File Offset: 0x0020CF16
+	// Token: 0x060055C5 RID: 21957 RVA: 0x0020F916 File Offset: 0x0020DB16
 	public void Reset()
 	{
 		Array.Clear(this.m_Lower16Bits, 0, this.m_Lower16Bits.Length);
@@ -106,30 +106,30 @@ public class ChunkBlockLayerLegacy : IMemoryPoolableObject
 		this.tickRefCount = 0;
 	}
 
-	// Token: 0x060055A1 RID: 21921 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060055C6 RID: 21958 RVA: 0x000027FC File Offset: 0x000009FC
 	public void Cleanup()
 	{
 	}
 
-	// Token: 0x060055A2 RID: 21922 RVA: 0x0020ED54 File Offset: 0x0020CF54
+	// Token: 0x060055C7 RID: 21959 RVA: 0x0020F954 File Offset: 0x0020DB54
 	public static int CalcOffset(int _x, int _z)
 	{
 		return (_x & 15) + ((_z & 15) << 4);
 	}
 
-	// Token: 0x060055A3 RID: 21923 RVA: 0x0020ED61 File Offset: 0x0020CF61
+	// Token: 0x060055C8 RID: 21960 RVA: 0x0020F961 File Offset: 0x0020DB61
 	public static int OffsetX(int _offset)
 	{
 		return _offset & 15;
 	}
 
-	// Token: 0x060055A4 RID: 21924 RVA: 0x0020ED67 File Offset: 0x0020CF67
+	// Token: 0x060055C9 RID: 21961 RVA: 0x0020F967 File Offset: 0x0020DB67
 	public static int OffsetY(int _offset)
 	{
 		return _offset >> 4;
 	}
 
-	// Token: 0x060055A5 RID: 21925 RVA: 0x0020ED6C File Offset: 0x0020CF6C
+	// Token: 0x060055CA RID: 21962 RVA: 0x0020F96C File Offset: 0x0020DB6C
 	public void UpdateRefCounts()
 	{
 		this.blockRefCount = 0;
@@ -148,19 +148,19 @@ public class ChunkBlockLayerLegacy : IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x060055A6 RID: 21926 RVA: 0x0020EDDA File Offset: 0x0020CFDA
+	// Token: 0x060055CB RID: 21963 RVA: 0x0020F9DA File Offset: 0x0020DBDA
 	public int GetTickRefCount()
 	{
 		return this.tickRefCount;
 	}
 
-	// Token: 0x060055A7 RID: 21927 RVA: 0x0020EDE2 File Offset: 0x0020CFE2
+	// Token: 0x060055CC RID: 21964 RVA: 0x0020F9E2 File Offset: 0x0020DBE2
 	public bool IsOnlyTerrain()
 	{
 		return this.bOnlyTerrain;
 	}
 
-	// Token: 0x060055A8 RID: 21928 RVA: 0x0020EDEC File Offset: 0x0020CFEC
+	// Token: 0x060055CD RID: 21965 RVA: 0x0020F9EC File Offset: 0x0020DBEC
 	public void Read(BinaryReader stream, uint _version, bool _bNetworkRead, byte[] _tempReadBuf)
 	{
 		if (_version >= 19U)
@@ -229,7 +229,7 @@ public class ChunkBlockLayerLegacy : IMemoryPoolableObject
 		this.CheckOnlyTerrain();
 	}
 
-	// Token: 0x060055A9 RID: 21929 RVA: 0x0020EFF8 File Offset: 0x0020D1F8
+	// Token: 0x060055CE RID: 21966 RVA: 0x0020FBF8 File Offset: 0x0020DDF8
 	public void Write(BinaryWriter _bw, bool _bNetworkWrite, byte[] _tempSaveBuf)
 	{
 		for (int i = 0; i < this.m_Lower16Bits.Length; i++)
@@ -252,7 +252,7 @@ public class ChunkBlockLayerLegacy : IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x060055AA RID: 21930 RVA: 0x0020F0B4 File Offset: 0x0020D2B4
+	// Token: 0x060055CF RID: 21967 RVA: 0x0020FCB4 File Offset: 0x0020DEB4
 	public void CheckOnlyTerrain()
 	{
 		this.bOnlyTerrain = true;
@@ -268,54 +268,54 @@ public class ChunkBlockLayerLegacy : IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x060055AB RID: 21931 RVA: 0x0020F115 File Offset: 0x0020D315
+	// Token: 0x060055D0 RID: 21968 RVA: 0x0020FD15 File Offset: 0x0020DF15
 	public int GetUsedMem()
 	{
 		return this.m_Lower16Bits.Length * 2 + ((this.m_Upper16Bits != null) ? (this.m_Upper16Bits.Length * 2) : 0) + 20 + 2;
 	}
 
-	// Token: 0x0400429D RID: 17053
+	// Token: 0x040042B1 RID: 17073
 	public ushort[] m_Lower16Bits;
 
-	// Token: 0x0400429E RID: 17054
+	// Token: 0x040042B2 RID: 17074
 	public ushort[] m_Upper16Bits;
 
-	// Token: 0x0400429F RID: 17055
+	// Token: 0x040042B3 RID: 17075
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SmartArray m_Stability;
 
-	// Token: 0x040042A0 RID: 17056
+	// Token: 0x040042B4 RID: 17076
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int wPow;
 
-	// Token: 0x040042A1 RID: 17057
+	// Token: 0x040042B5 RID: 17077
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int hPow;
 
-	// Token: 0x040042A2 RID: 17058
+	// Token: 0x040042B6 RID: 17078
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bOnlyTerrain;
 
-	// Token: 0x040042A3 RID: 17059
+	// Token: 0x040042B7 RID: 17079
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bOnlyBlocks;
 
-	// Token: 0x040042A4 RID: 17060
+	// Token: 0x040042B8 RID: 17080
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int blockRefCount;
 
-	// Token: 0x040042A5 RID: 17061
+	// Token: 0x040042B9 RID: 17081
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int tickRefCount;
 
-	// Token: 0x040042A6 RID: 17062
+	// Token: 0x040042BA RID: 17082
 	public static int InstanceCount;
 
-	// Token: 0x040042A7 RID: 17063
+	// Token: 0x040042BB RID: 17083
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cLayerHeight = 1;
 
-	// Token: 0x040042A8 RID: 17064
+	// Token: 0x040042BC RID: 17084
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cArrSize = 256;
 }

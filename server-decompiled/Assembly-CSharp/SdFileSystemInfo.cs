@@ -1,35 +1,35 @@
 ﻿using System;
 using System.IO;
 
-// Token: 0x02000A1E RID: 2590
+// Token: 0x02000A20 RID: 2592
 public abstract class SdFileSystemInfo
 {
-	// Token: 0x1700085B RID: 2139
-	// (get) Token: 0x06004D3C RID: 19772 RVA: 0x001DCC23 File Offset: 0x001DAE23
-	// (set) Token: 0x06004D3D RID: 19773 RVA: 0x001DCC2B File Offset: 0x001DAE2B
+	// Token: 0x1700085A RID: 2138
+	// (get) Token: 0x06004D5E RID: 19806 RVA: 0x001DD76B File Offset: 0x001DB96B
+	// (set) Token: 0x06004D5F RID: 19807 RVA: 0x001DD773 File Offset: 0x001DB973
 	public bool IsManaged
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x1700085C RID: 2140
-	// (get) Token: 0x06004D3E RID: 19774 RVA: 0x001DCC34 File Offset: 0x001DAE34
-	// (set) Token: 0x06004D3F RID: 19775 RVA: 0x001DCC3C File Offset: 0x001DAE3C
+	// Token: 0x1700085B RID: 2139
+	// (get) Token: 0x06004D60 RID: 19808 RVA: 0x001DD77C File Offset: 0x001DB97C
+	// (set) Token: 0x06004D61 RID: 19809 RVA: 0x001DD784 File Offset: 0x001DB984
 	public SaveDataManagedPath ManagedPath
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x06004D40 RID: 19776 RVA: 0x001DCC45 File Offset: 0x001DAE45
+	// Token: 0x06004D62 RID: 19810 RVA: 0x001DD78D File Offset: 0x001DB98D
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public SdFileSystemInfo(FileSystemInfo fileSystemInfo)
 	{
 		this.Reinitialize(fileSystemInfo);
 	}
 
-	// Token: 0x06004D41 RID: 19777 RVA: 0x001DCC54 File Offset: 0x001DAE54
+	// Token: 0x06004D63 RID: 19811 RVA: 0x001DD79C File Offset: 0x001DB99C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public SdFileSystemInfo(FileSystemInfo fileSystemInfo, SaveDataManagedPath managedPath)
 	{
@@ -38,7 +38,7 @@ public abstract class SdFileSystemInfo
 		this.ManagedPath = managedPath;
 	}
 
-	// Token: 0x06004D42 RID: 19778 RVA: 0x001DCC74 File Offset: 0x001DAE74
+	// Token: 0x06004D64 RID: 19812 RVA: 0x001DD7BC File Offset: 0x001DB9BC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Reinitialize(FileSystemInfo fileSystemInfo)
 	{
@@ -48,8 +48,8 @@ public abstract class SdFileSystemInfo
 		this.ManagedPath = saveDataManagedPath;
 	}
 
-	// Token: 0x1700085D RID: 2141
-	// (get) Token: 0x06004D43 RID: 19779 RVA: 0x001DCCA2 File Offset: 0x001DAEA2
+	// Token: 0x1700085C RID: 2140
+	// (get) Token: 0x06004D65 RID: 19813 RVA: 0x001DD7EA File Offset: 0x001DB9EA
 	public virtual string FullName
 	{
 		get
@@ -58,8 +58,8 @@ public abstract class SdFileSystemInfo
 		}
 	}
 
-	// Token: 0x1700085E RID: 2142
-	// (get) Token: 0x06004D44 RID: 19780 RVA: 0x001DCCAF File Offset: 0x001DAEAF
+	// Token: 0x1700085D RID: 2141
+	// (get) Token: 0x06004D66 RID: 19814 RVA: 0x001DD7F7 File Offset: 0x001DB9F7
 	public string Extension
 	{
 		get
@@ -68,19 +68,19 @@ public abstract class SdFileSystemInfo
 		}
 	}
 
-	// Token: 0x1700085F RID: 2143
-	// (get) Token: 0x06004D45 RID: 19781
+	// Token: 0x1700085E RID: 2142
+	// (get) Token: 0x06004D67 RID: 19815
 	public abstract string Name { get; }
 
-	// Token: 0x17000860 RID: 2144
-	// (get) Token: 0x06004D46 RID: 19782
+	// Token: 0x1700085F RID: 2143
+	// (get) Token: 0x06004D68 RID: 19816
 	public abstract bool Exists { get; }
 
-	// Token: 0x06004D47 RID: 19783
+	// Token: 0x06004D69 RID: 19817
 	public abstract void Delete();
 
-	// Token: 0x17000861 RID: 2145
-	// (get) Token: 0x06004D48 RID: 19784 RVA: 0x001DCCBC File Offset: 0x001DAEBC
+	// Token: 0x17000860 RID: 2144
+	// (get) Token: 0x06004D6A RID: 19818 RVA: 0x001DD804 File Offset: 0x001DBA04
 	public DateTime LastWriteTime
 	{
 		get
@@ -89,8 +89,8 @@ public abstract class SdFileSystemInfo
 		}
 	}
 
-	// Token: 0x17000862 RID: 2146
-	// (get) Token: 0x06004D49 RID: 19785 RVA: 0x001DCCD7 File Offset: 0x001DAED7
+	// Token: 0x17000861 RID: 2145
+	// (get) Token: 0x06004D6B RID: 19819 RVA: 0x001DD81F File Offset: 0x001DBA1F
 	public DateTime LastWriteTimeUtc
 	{
 		get
@@ -107,14 +107,14 @@ public abstract class SdFileSystemInfo
 		}
 	}
 
-	// Token: 0x06004D4A RID: 19786 RVA: 0x001DCD11 File Offset: 0x001DAF11
+	// Token: 0x06004D6C RID: 19820 RVA: 0x001DD859 File Offset: 0x001DBA59
 	public void Refresh()
 	{
 		this.m_fileSystemInfo.Refresh();
 		this.Reinitialize(this.m_fileSystemInfo);
 	}
 
-	// Token: 0x04003C39 RID: 15417
+	// Token: 0x04003C4C RID: 15436
 	[PublicizedFrom(EAccessModifier.Private)]
 	public FileSystemInfo m_fileSystemInfo;
 }

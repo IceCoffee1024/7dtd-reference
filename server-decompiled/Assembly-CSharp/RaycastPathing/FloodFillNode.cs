@@ -4,27 +4,27 @@ using UnityEngine.Scripting;
 
 namespace RaycastPathing
 {
-	// Token: 0x0200192B RID: 6443
+	// Token: 0x0200193D RID: 6461
 	[Preserve]
 	public class FloodFillNode : RaycastNode
 	{
-		// Token: 0x0600C660 RID: 50784 RVA: 0x0048C89B File Offset: 0x0048AA9B
+		// Token: 0x0600C6D0 RID: 50896 RVA: 0x0048FB7F File Offset: 0x0048DD7F
 		public FloodFillNode(Vector3 pos, float scale = 1f, int depth = 0)
 			: base(pos, scale, depth)
 		{
 			this.score = new FloodFillNodeScore();
 		}
 
-		// Token: 0x0600C661 RID: 50785 RVA: 0x0048C8B1 File Offset: 0x0048AAB1
+		// Token: 0x0600C6D1 RID: 50897 RVA: 0x0048FB95 File Offset: 0x0048DD95
 		public FloodFillNode(Vector3 min, Vector3 max, float scale = 1f, int depth = 0)
 			: base(min, max, scale, depth)
 		{
 			this.score = new FloodFillNodeScore();
 		}
 
-		// Token: 0x17001923 RID: 6435
-		// (get) Token: 0x0600C662 RID: 50786 RVA: 0x0048C8C9 File Offset: 0x0048AAC9
-		// (set) Token: 0x0600C663 RID: 50787 RVA: 0x0048C8D6 File Offset: 0x0048AAD6
+		// Token: 0x17001939 RID: 6457
+		// (get) Token: 0x0600C6D2 RID: 50898 RVA: 0x0048FBAD File Offset: 0x0048DDAD
+		// (set) Token: 0x0600C6D3 RID: 50899 RVA: 0x0048FBBA File Offset: 0x0048DDBA
 		public float G
 		{
 			get
@@ -37,9 +37,9 @@ namespace RaycastPathing
 			}
 		}
 
-		// Token: 0x17001924 RID: 6436
-		// (get) Token: 0x0600C664 RID: 50788 RVA: 0x0048C8E4 File Offset: 0x0048AAE4
-		// (set) Token: 0x0600C665 RID: 50789 RVA: 0x0048C8F1 File Offset: 0x0048AAF1
+		// Token: 0x1700193A RID: 6458
+		// (get) Token: 0x0600C6D4 RID: 50900 RVA: 0x0048FBC8 File Offset: 0x0048DDC8
+		// (set) Token: 0x0600C6D5 RID: 50901 RVA: 0x0048FBD5 File Offset: 0x0048DDD5
 		public float Heuristic
 		{
 			get
@@ -52,8 +52,8 @@ namespace RaycastPathing
 			}
 		}
 
-		// Token: 0x17001925 RID: 6437
-		// (get) Token: 0x0600C666 RID: 50790 RVA: 0x0048C8FF File Offset: 0x0048AAFF
+		// Token: 0x1700193B RID: 6459
+		// (get) Token: 0x0600C6D6 RID: 50902 RVA: 0x0048FBE3 File Offset: 0x0048DDE3
 		public float F
 		{
 			get
@@ -62,7 +62,7 @@ namespace RaycastPathing
 			}
 		}
 
-		// Token: 0x040095EA RID: 38378
+		// Token: 0x04009655 RID: 38485
 		[PublicizedFrom(EAccessModifier.Private)]
 		public FloodFillNodeScore score;
 	}

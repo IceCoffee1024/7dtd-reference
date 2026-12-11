@@ -3,19 +3,19 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000240 RID: 576
+// Token: 0x0200023F RID: 575
 [Preserve]
 public class ConsoleCmdLogGameState : ConsoleCmdAbstract
 {
-	// Token: 0x06001126 RID: 4390 RVA: 0x0006CEA9 File Offset: 0x0006B0A9
+	// Token: 0x06001131 RID: 4401 RVA: 0x0006CF70 File Offset: 0x0006B170
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "loggamestate", "lgs" };
 	}
 
-	// Token: 0x170001A8 RID: 424
-	// (get) Token: 0x06001127 RID: 4391 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170001A7 RID: 423
+	// (get) Token: 0x06001132 RID: 4402 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedInMainMenu
 	{
 		get
@@ -24,21 +24,21 @@ public class ConsoleCmdLogGameState : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001128 RID: 4392 RVA: 0x0006CEC1 File Offset: 0x0006B0C1
+	// Token: 0x06001133 RID: 4403 RVA: 0x0006CF88 File Offset: 0x0006B188
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Log the current state of the game";
 	}
 
-	// Token: 0x06001129 RID: 4393 RVA: 0x0006CEC8 File Offset: 0x0006B0C8
+	// Token: 0x06001134 RID: 4404 RVA: 0x0006CF8F File Offset: 0x0006B18F
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Writes information on the current state of the game (like memory usage,\nentities) to the log file. The section will use the message parameter\nin its header.\nUsage:\n   loggamestate <message> [true/false]\nMessage is a string that will be included in the header of the generated\nlog section. The optional boolean parameter specifies if this command\nshould be run on the client (true) instead of the server (false) which\nis the default.";
 	}
 
-	// Token: 0x0600112A RID: 4394 RVA: 0x0006CED0 File Offset: 0x0006B0D0
+	// Token: 0x06001135 RID: 4405 RVA: 0x0006CF98 File Offset: 0x0006B198
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count < 1 || _params.Count > 2)
@@ -86,7 +86,7 @@ public class ConsoleCmdLogGameState : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x0600112B RID: 4395 RVA: 0x0006D010 File Offset: 0x0006B210
+	// Token: 0x06001136 RID: 4406 RVA: 0x0006D0D8 File Offset: 0x0006B2D8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void WriteGeneric()
 	{
@@ -110,7 +110,7 @@ public class ConsoleCmdLogGameState : ConsoleCmdAbstract
 		});
 	}
 
-	// Token: 0x0600112C RID: 4396 RVA: 0x0006D174 File Offset: 0x0006B374
+	// Token: 0x06001137 RID: 4407 RVA: 0x0006D23C File Offset: 0x0006B43C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void WriteCounts()
 	{
@@ -134,7 +134,7 @@ public class ConsoleCmdLogGameState : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x0600112D RID: 4397 RVA: 0x0006D320 File Offset: 0x0006B520
+	// Token: 0x06001138 RID: 4408 RVA: 0x0006D3E8 File Offset: 0x0006B5E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void WriteEntities()
 	{
@@ -159,7 +159,7 @@ public class ConsoleCmdLogGameState : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x0600112E RID: 4398 RVA: 0x0006D404 File Offset: 0x0006B604
+	// Token: 0x06001139 RID: 4409 RVA: 0x0006D4CC File Offset: 0x0006B6CC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void WritePlayers()
 	{
@@ -195,7 +195,7 @@ public class ConsoleCmdLogGameState : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x0600112F RID: 4399 RVA: 0x0006D584 File Offset: 0x0006B784
+	// Token: 0x0600113A RID: 4410 RVA: 0x0006D64C File Offset: 0x0006B84C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void WriteThreads()
 	{
@@ -211,7 +211,7 @@ public class ConsoleCmdLogGameState : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001130 RID: 4400 RVA: 0x0006D604 File Offset: 0x0006B804
+	// Token: 0x0600113B RID: 4411 RVA: 0x0006D6CC File Offset: 0x0006B8CC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void WriteUnityObjects()
 	{
@@ -239,7 +239,7 @@ public class ConsoleCmdLogGameState : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001131 RID: 4401 RVA: 0x0006D6D8 File Offset: 0x0006B8D8
+	// Token: 0x0600113C RID: 4412 RVA: 0x0006D7A0 File Offset: 0x0006B9A0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void WriteGameObjects()
 	{
@@ -255,7 +255,7 @@ public class ConsoleCmdLogGameState : ConsoleCmdAbstract
 		this.PrintGameObjectHierarchy(hierarchyElement, 0, "");
 	}
 
-	// Token: 0x06001132 RID: 4402 RVA: 0x0006D74C File Offset: 0x0006B94C
+	// Token: 0x0600113D RID: 4413 RVA: 0x0006D814 File Offset: 0x0006BA14
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int TraverseScene(ConsoleCmdLogGameState.HierarchyElement _parent, GameObject _go)
 	{
@@ -269,7 +269,7 @@ public class ConsoleCmdLogGameState : ConsoleCmdAbstract
 		return hierarchyElement.childCount + 1;
 	}
 
-	// Token: 0x06001133 RID: 4403 RVA: 0x0006D7E0 File Offset: 0x0006B9E0
+	// Token: 0x0600113E RID: 4414 RVA: 0x0006D8A8 File Offset: 0x0006BAA8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PrintGameObjectHierarchy(ConsoleCmdLogGameState.HierarchyElement _he, int _indentation, string _prefix)
 	{
@@ -297,7 +297,7 @@ public class ConsoleCmdLogGameState : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001134 RID: 4404 RVA: 0x0006D89B File Offset: 0x0006BA9B
+	// Token: 0x0600113F RID: 4415 RVA: 0x0006D963 File Offset: 0x0006BB63
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void WriteHeader(string _message)
 	{
@@ -306,7 +306,7 @@ public class ConsoleCmdLogGameState : ConsoleCmdAbstract
 		Console.Out.WriteLine("WRITING GAME STATE: " + _message);
 	}
 
-	// Token: 0x06001135 RID: 4405 RVA: 0x0006D8CB File Offset: 0x0006BACB
+	// Token: 0x06001140 RID: 4416 RVA: 0x0006D993 File Offset: 0x0006BB93
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void WriteFooter(string _message)
 	{
@@ -316,7 +316,7 @@ public class ConsoleCmdLogGameState : ConsoleCmdAbstract
 		Console.Out.WriteLine();
 	}
 
-	// Token: 0x06001136 RID: 4406 RVA: 0x0006D905 File Offset: 0x0006BB05
+	// Token: 0x06001141 RID: 4417 RVA: 0x0006D9CD File Offset: 0x0006BBCD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void newSection(string _sectionName)
 	{
@@ -326,61 +326,61 @@ public class ConsoleCmdLogGameState : ConsoleCmdAbstract
 		Console.Out.WriteLine();
 	}
 
-	// Token: 0x06001137 RID: 4407 RVA: 0x0006D93F File Offset: 0x0006BB3F
+	// Token: 0x06001142 RID: 4418 RVA: 0x0006DA07 File Offset: 0x0006BC07
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void print(string _format, params object[] _args)
 	{
 		Console.Out.Write(string.Format(_format, _args));
 	}
 
-	// Token: 0x06001138 RID: 4408 RVA: 0x0006D952 File Offset: 0x0006BB52
+	// Token: 0x06001143 RID: 4419 RVA: 0x0006DA1A File Offset: 0x0006BC1A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void printLine(string _format, params object[] _args)
 	{
 		Console.Out.WriteLine(string.Format(_format, _args));
 	}
 
-	// Token: 0x04000CC8 RID: 3272
+	// Token: 0x04000CCD RID: 3277
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<int, string> prefixPerLevel = new Dictionary<int, string>();
 
-	// Token: 0x04000CC9 RID: 3273
+	// Token: 0x04000CCE RID: 3278
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly string indentationNormal = "   |  ";
 
-	// Token: 0x04000CCA RID: 3274
+	// Token: 0x04000CCF RID: 3279
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly string indentationLastLevel = "   +- ";
 
-	// Token: 0x04000CCB RID: 3275
+	// Token: 0x04000CD0 RID: 3280
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly string startEndSep = new string('*', 100);
 
-	// Token: 0x04000CCC RID: 3276
+	// Token: 0x04000CD1 RID: 3281
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly string sectionSep = new string('-', 50);
 
-	// Token: 0x02000241 RID: 577
+	// Token: 0x02000240 RID: 576
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class HierarchyElement
 	{
-		// Token: 0x0600113B RID: 4411 RVA: 0x0006D9AA File Offset: 0x0006BBAA
+		// Token: 0x06001146 RID: 4422 RVA: 0x0006DA72 File Offset: 0x0006BC72
 		public HierarchyElement(string _name, bool _active)
 		{
 			this.name = _name;
 			this.active = _active;
 		}
 
-		// Token: 0x04000CCD RID: 3277
+		// Token: 0x04000CD2 RID: 3282
 		public string name;
 
-		// Token: 0x04000CCE RID: 3278
+		// Token: 0x04000CD3 RID: 3283
 		public bool active;
 
-		// Token: 0x04000CCF RID: 3279
+		// Token: 0x04000CD4 RID: 3284
 		public int childCount;
 
-		// Token: 0x04000CD0 RID: 3280
+		// Token: 0x04000CD5 RID: 3285
 		public List<ConsoleCmdLogGameState.HierarchyElement> children = new List<ConsoleCmdLogGameState.HierarchyElement>();
 	}
 }

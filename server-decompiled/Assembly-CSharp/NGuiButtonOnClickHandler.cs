@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020012C0 RID: 4800
+// Token: 0x020012C5 RID: 4805
 public class NGuiButtonOnClickHandler : MonoBehaviour
 {
-	// Token: 0x060097F8 RID: 38904 RVA: 0x00393002 File Offset: 0x00391202
+	// Token: 0x0600982D RID: 38957 RVA: 0x003952A6 File Offset: 0x003934A6
 	public virtual void OnClick()
 	{
 		if (this.OnClickDelegate != null)
@@ -13,7 +13,7 @@ public class NGuiButtonOnClickHandler : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060097F9 RID: 38905 RVA: 0x0039301D File Offset: 0x0039121D
+	// Token: 0x0600982E RID: 38958 RVA: 0x003952C1 File Offset: 0x003934C1
 	public virtual void OnDoubleClick()
 	{
 		if (this.OnDoubleClickDelegate != null)
@@ -22,7 +22,7 @@ public class NGuiButtonOnClickHandler : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060097FA RID: 38906 RVA: 0x00393038 File Offset: 0x00391238
+	// Token: 0x0600982F RID: 38959 RVA: 0x003952DC File Offset: 0x003934DC
 	public void OnHover(bool _isOver)
 	{
 		if (this.OnHoverDelegate != null)
@@ -31,7 +31,7 @@ public class NGuiButtonOnClickHandler : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060097FB RID: 38907 RVA: 0x00393054 File Offset: 0x00391254
+	// Token: 0x06009830 RID: 38960 RVA: 0x003952F8 File Offset: 0x003934F8
 	public void OnIsHeld()
 	{
 		if (this.OnIsHeldDelegate != null)
@@ -40,15 +40,15 @@ public class NGuiButtonOnClickHandler : MonoBehaviour
 		}
 	}
 
-	// Token: 0x040071B6 RID: 29110
+	// Token: 0x040071D8 RID: 29144
 	public INGuiButtonOnClick OnClickDelegate;
 
-	// Token: 0x040071B7 RID: 29111
+	// Token: 0x040071D9 RID: 29145
 	public INGuiButtonOnDoubleClick OnDoubleClickDelegate;
 
-	// Token: 0x040071B8 RID: 29112
+	// Token: 0x040071DA RID: 29146
 	public INGuiButtonOnHover OnHoverDelegate;
 
-	// Token: 0x040071B9 RID: 29113
+	// Token: 0x040071DB RID: 29147
 	public INGuiButtonOnIsHeld OnIsHeldDelegate;
 }

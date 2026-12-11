@@ -2,18 +2,18 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x0200085E RID: 2142
+// Token: 0x0200085F RID: 2143
 [Preserve]
 public class NetPackageSimpleChat : NetPackage
 {
-	// Token: 0x06003E1F RID: 15903 RVA: 0x0018AFE1 File Offset: 0x001891E1
+	// Token: 0x06003E3E RID: 15934 RVA: 0x0018B8A9 File Offset: 0x00189AA9
 	public NetPackageSimpleChat Setup(string _msg)
 	{
 		this.msg = (string.IsNullOrEmpty(_msg) ? string.Empty : _msg);
 		return this;
 	}
 
-	// Token: 0x06003E20 RID: 15904 RVA: 0x0018AFFA File Offset: 0x001891FA
+	// Token: 0x06003E3F RID: 15935 RVA: 0x0018B8C2 File Offset: 0x00189AC2
 	public NetPackageSimpleChat Setup(string _msg, List<int> _recipientEntityIds)
 	{
 		this.msg = (string.IsNullOrEmpty(_msg) ? string.Empty : _msg);
@@ -21,7 +21,7 @@ public class NetPackageSimpleChat : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003E21 RID: 15905 RVA: 0x0018B01C File Offset: 0x0018921C
+	// Token: 0x06003E40 RID: 15936 RVA: 0x0018B8E4 File Offset: 0x00189AE4
 	public override void read(PooledBinaryReader _br)
 	{
 		this.msg = _br.ReadString();
@@ -36,7 +36,7 @@ public class NetPackageSimpleChat : NetPackage
 		}
 	}
 
-	// Token: 0x06003E22 RID: 15906 RVA: 0x0018B068 File Offset: 0x00189268
+	// Token: 0x06003E41 RID: 15937 RVA: 0x0018B930 File Offset: 0x00189B30
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -51,7 +51,7 @@ public class NetPackageSimpleChat : NetPackage
 		}
 	}
 
-	// Token: 0x06003E23 RID: 15907 RVA: 0x0018B0E4 File Offset: 0x001892E4
+	// Token: 0x06003E42 RID: 15938 RVA: 0x0018B9AC File Offset: 0x00189BAC
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -101,11 +101,11 @@ public class NetPackageSimpleChat : NetPackage
 		}
 	}
 
-	// Token: 0x0400328D RID: 12941
+	// Token: 0x0400329F RID: 12959
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<int> recipientEntityIds;
 
-	// Token: 0x0400328E RID: 12942
+	// Token: 0x040032A0 RID: 12960
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string msg;
 }

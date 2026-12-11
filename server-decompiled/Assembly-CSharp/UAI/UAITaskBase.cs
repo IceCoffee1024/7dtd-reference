@@ -4,16 +4,16 @@ using UnityEngine.Scripting;
 
 namespace UAI
 {
-	// Token: 0x020017DC RID: 6108
+	// Token: 0x020017EC RID: 6124
 	[Preserve]
 	public class UAITaskBase
 	{
-		// Token: 0x17001787 RID: 6023
-		// (get) Token: 0x0600BCCF RID: 48335 RVA: 0x0045E770 File Offset: 0x0045C970
-		// (set) Token: 0x0600BCD0 RID: 48336 RVA: 0x0045E778 File Offset: 0x0045C978
+		// Token: 0x1700179D RID: 6045
+		// (get) Token: 0x0600BD35 RID: 48437 RVA: 0x00461804 File Offset: 0x0045FA04
+		// (set) Token: 0x0600BD36 RID: 48438 RVA: 0x0046180C File Offset: 0x0045FA0C
 		public string Name { get; set; }
 
-		// Token: 0x0600BCD1 RID: 48337 RVA: 0x0045E781 File Offset: 0x0045C981
+		// Token: 0x0600BD37 RID: 48439 RVA: 0x00461815 File Offset: 0x0045FA15
 		public virtual void Init(Context _context)
 		{
 			_context.ActionData.Initialized = true;
@@ -26,40 +26,40 @@ namespace UAI
 			}
 		}
 
-		// Token: 0x0600BCD2 RID: 48338 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600BD38 RID: 48440 RVA: 0x000027FC File Offset: 0x000009FC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual void initializeParameters()
 		{
 		}
 
-		// Token: 0x0600BCD3 RID: 48339 RVA: 0x0045E7BC File Offset: 0x0045C9BC
+		// Token: 0x0600BD39 RID: 48441 RVA: 0x00461850 File Offset: 0x0045FA50
 		public virtual void Start(Context _context)
 		{
 			_context.ActionData.Started = true;
 			_context.ActionData.Executing = true;
 		}
 
-		// Token: 0x0600BCD4 RID: 48340 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600BD3A RID: 48442 RVA: 0x000027FC File Offset: 0x000009FC
 		public virtual void Update(Context _context)
 		{
 		}
 
-		// Token: 0x0600BCD5 RID: 48341 RVA: 0x0045E7D6 File Offset: 0x0045C9D6
+		// Token: 0x0600BD3B RID: 48443 RVA: 0x0046186A File Offset: 0x0045FA6A
 		public virtual void Stop(Context _context)
 		{
 			_context.ActionData.Executing = false;
 		}
 
-		// Token: 0x0600BCD6 RID: 48342 RVA: 0x0045E7E4 File Offset: 0x0045C9E4
+		// Token: 0x0600BD3C RID: 48444 RVA: 0x00461878 File Offset: 0x0045FA78
 		public virtual void Reset(Context _context)
 		{
 			_context.ActionData.ClearData();
 		}
 
-		// Token: 0x04008D6B RID: 36203
+		// Token: 0x04008DCD RID: 36301
 		public Dictionary<string, string> Parameters = new Dictionary<string, string>();
 
-		// Token: 0x04008D6C RID: 36204
+		// Token: 0x04008DCE RID: 36302
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool parmsInitialized;
 	}

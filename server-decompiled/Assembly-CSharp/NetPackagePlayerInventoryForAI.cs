@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000834 RID: 2100
+// Token: 0x02000835 RID: 2101
 [Preserve]
 public class NetPackagePlayerInventoryForAI : NetPackage
 {
-	// Token: 0x1700068C RID: 1676
-	// (get) Token: 0x06003D40 RID: 15680 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x1700068B RID: 1675
+	// (get) Token: 0x06003D5F RID: 15711 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -16,7 +16,7 @@ public class NetPackagePlayerInventoryForAI : NetPackage
 		}
 	}
 
-	// Token: 0x06003D41 RID: 15681 RVA: 0x001869E8 File Offset: 0x00184BE8
+	// Token: 0x06003D60 RID: 15712 RVA: 0x00187294 File Offset: 0x00185494
 	public NetPackagePlayerInventoryForAI Setup(EntityAlive entity, AIDirectorPlayerInventory inventory)
 	{
 		this.m_entityId = entity.entityId;
@@ -24,7 +24,7 @@ public class NetPackagePlayerInventoryForAI : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003D42 RID: 15682 RVA: 0x001869FE File Offset: 0x00184BFE
+	// Token: 0x06003D61 RID: 15713 RVA: 0x001872AA File Offset: 0x001854AA
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.m_entityId = _reader.ReadInt32();
@@ -32,7 +32,7 @@ public class NetPackagePlayerInventoryForAI : NetPackage
 		this.m_inventory.belt = NetPackagePlayerInventoryForAI.ReadInventorySet(_reader);
 	}
 
-	// Token: 0x06003D43 RID: 15683 RVA: 0x00186A2E File Offset: 0x00184C2E
+	// Token: 0x06003D62 RID: 15714 RVA: 0x001872DA File Offset: 0x001854DA
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -41,7 +41,7 @@ public class NetPackagePlayerInventoryForAI : NetPackage
 		NetPackagePlayerInventoryForAI.WriteInventorySet(_writer, this.m_inventory.belt);
 	}
 
-	// Token: 0x06003D44 RID: 15684 RVA: 0x00186A68 File Offset: 0x00184C68
+	// Token: 0x06003D63 RID: 15715 RVA: 0x00187314 File Offset: 0x00185514
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null || _world.aiDirector == null)
@@ -54,7 +54,7 @@ public class NetPackagePlayerInventoryForAI : NetPackage
 		_world.aiDirector.UpdatePlayerInventory(this.m_entityId, aidirectorPlayerInventory);
 	}
 
-	// Token: 0x06003D45 RID: 15685 RVA: 0x00186AB8 File Offset: 0x00184CB8
+	// Token: 0x06003D64 RID: 15716 RVA: 0x00187364 File Offset: 0x00185564
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<AIDirectorPlayerInventory.ItemId> ReadInventorySet(PooledBinaryReader stream)
 	{
@@ -71,7 +71,7 @@ public class NetPackagePlayerInventoryForAI : NetPackage
 		return list;
 	}
 
-	// Token: 0x06003D46 RID: 15686 RVA: 0x00186AF0 File Offset: 0x00184CF0
+	// Token: 0x06003D65 RID: 15717 RVA: 0x0018739C File Offset: 0x0018559C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void WriteInventorySet(PooledBinaryWriter stream, List<AIDirectorPlayerInventory.ItemId> items)
 	{
@@ -86,11 +86,11 @@ public class NetPackagePlayerInventoryForAI : NetPackage
 		}
 	}
 
-	// Token: 0x040031CC RID: 12748
+	// Token: 0x040031DE RID: 12766
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int m_entityId;
 
-	// Token: 0x040031CD RID: 12749
+	// Token: 0x040031DF RID: 12767
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AIDirectorPlayerInventory m_inventory;
 }

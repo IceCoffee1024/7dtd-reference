@@ -7,7 +7,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockCactus : BlockDamage
 {
-	// Token: 0x06000745 RID: 1861 RVA: 0x0003422F File Offset: 0x0003242F
+	// Token: 0x0600074A RID: 1866 RVA: 0x000341C7 File Offset: 0x000323C7
 	public override void Init()
 	{
 		base.Init();
@@ -15,7 +15,7 @@ public class BlockCactus : BlockDamage
 		this.CanDecorateOnSlopes = false;
 	}
 
-	// Token: 0x06000746 RID: 1862 RVA: 0x00034248 File Offset: 0x00032448
+	// Token: 0x0600074B RID: 1867 RVA: 0x000341E0 File Offset: 0x000323E0
 	public override void GetCollisionAABB(BlockValue _blockValue, int _x, int _y, int _z, float _distortedY, List<Bounds> _result)
 	{
 		base.GetCollisionAABB(_blockValue, _x, _y, _z, _distortedY, _result);

@@ -2,17 +2,17 @@
 using System.Diagnostics;
 using System.Threading;
 
-// Token: 0x02000368 RID: 872
+// Token: 0x02000367 RID: 871
 [DebuggerDisplay("{X},{Z} {StateInfo}")]
 public class DynamicMeshChunkDataWrapper
 {
-	// Token: 0x06001969 RID: 6505 RVA: 0x0008F734 File Offset: 0x0008D934
+	// Token: 0x06001973 RID: 6515 RVA: 0x0008F848 File Offset: 0x0008DA48
 	public void Reset()
 	{
 		this.StateInfo = DynamicMeshStates.None;
 	}
 
-	// Token: 0x0600196A RID: 6506 RVA: 0x0008F740 File Offset: 0x0008D940
+	// Token: 0x06001974 RID: 6516 RVA: 0x0008F854 File Offset: 0x0008DA54
 	public bool IsReadyForRelease()
 	{
 		if (this.StateInfo.HasFlag(DynamicMeshStates.SaveRequired))
@@ -34,25 +34,25 @@ public class DynamicMeshChunkDataWrapper
 		return true;
 	}
 
-	// Token: 0x0600196B RID: 6507 RVA: 0x0008F7F6 File Offset: 0x0008D9F6
+	// Token: 0x06001975 RID: 6517 RVA: 0x0008F90A File Offset: 0x0008DB0A
 	public string Path()
 	{
 		return DynamicMeshFile.MeshLocation + string.Format("{0}.update", WorldChunkCache.MakeChunkKey(World.toChunkXZ(this.X), World.toChunkXZ(this.Z)));
 	}
 
-	// Token: 0x0600196C RID: 6508 RVA: 0x0008F82C File Offset: 0x0008DA2C
+	// Token: 0x06001976 RID: 6518 RVA: 0x0008F940 File Offset: 0x0008DB40
 	public string RawPath()
 	{
 		return DynamicMeshFile.MeshLocation + string.Format("{0}.raw", WorldChunkCache.MakeChunkKey(World.toChunkXZ(this.X), World.toChunkXZ(this.Z)));
 	}
 
-	// Token: 0x0600196D RID: 6509 RVA: 0x0008F862 File Offset: 0x0008DA62
+	// Token: 0x06001977 RID: 6519 RVA: 0x0008F976 File Offset: 0x0008DB76
 	public bool Exists()
 	{
 		return SdFile.Exists(this.Path());
 	}
 
-	// Token: 0x0600196E RID: 6510 RVA: 0x0008F870 File Offset: 0x0008DA70
+	// Token: 0x06001978 RID: 6520 RVA: 0x0008F984 File Offset: 0x0008DB84
 	public bool GetLock(string debug)
 	{
 		int num = 0;
@@ -77,13 +77,13 @@ public class DynamicMeshChunkDataWrapper
 		return true;
 	}
 
-	// Token: 0x0600196F RID: 6511 RVA: 0x0008F930 File Offset: 0x0008DB30
+	// Token: 0x06001979 RID: 6521 RVA: 0x0008FA44 File Offset: 0x0008DC44
 	public bool ReleaseLock()
 	{
 		return this.TryExit("releaseLock");
 	}
 
-	// Token: 0x06001970 RID: 6512 RVA: 0x0008F940 File Offset: 0x0008DB40
+	// Token: 0x0600197A RID: 6522 RVA: 0x0008FA54 File Offset: 0x0008DC54
 	public bool TryTakeLock(string debug)
 	{
 		bool flag = false;
@@ -119,13 +119,13 @@ public class DynamicMeshChunkDataWrapper
 		return flag;
 	}
 
-	// Token: 0x06001971 RID: 6513 RVA: 0x0008F9F6 File Offset: 0x0008DBF6
+	// Token: 0x0600197B RID: 6523 RVA: 0x0008FB0A File Offset: 0x0008DD0A
 	public bool ThreadHasLock()
 	{
 		return Monitor.IsEntered(this._lock);
 	}
 
-	// Token: 0x06001972 RID: 6514 RVA: 0x0008FA03 File Offset: 0x0008DC03
+	// Token: 0x0600197C RID: 6524 RVA: 0x0008FB17 File Offset: 0x0008DD17
 	public bool TryGetData(out DynamicMeshChunkData data, string debug)
 	{
 		if (this.TryTakeLock(debug))
@@ -137,7 +137,7 @@ public class DynamicMeshChunkDataWrapper
 		return false;
 	}
 
-	// Token: 0x06001973 RID: 6515 RVA: 0x0008FA1C File Offset: 0x0008DC1C
+	// Token: 0x0600197D RID: 6525 RVA: 0x0008FB30 File Offset: 0x0008DD30
 	public bool TryExit(string debug)
 	{
 		if (!Monitor.IsEntered(this._lock))
@@ -156,19 +156,19 @@ public class DynamicMeshChunkDataWrapper
 		return true;
 	}
 
-	// Token: 0x06001974 RID: 6516 RVA: 0x0008FA84 File Offset: 0x0008DC84
+	// Token: 0x0600197E RID: 6526 RVA: 0x0008FB98 File Offset: 0x0008DD98
 	public bool IsAvailableToLoad()
 	{
 		return this.Data != null && !this.StateInfo.HasFlag(DynamicMeshStates.MarkedForDelete) && !this.StateInfo.HasFlag(DynamicMeshStates.ThreadUpdating) && !this.StateInfo.HasFlag(DynamicMeshStates.LoadRequired);
 	}
 
-	// Token: 0x06001975 RID: 6517 RVA: 0x0008FAE5 File Offset: 0x0008DCE5
+	// Token: 0x0600197F RID: 6527 RVA: 0x0008FBF9 File Offset: 0x0008DDF9
 	public string ToDebugLocation()
 	{
 		return string.Format("{0},{1}", this.X, this.Z);
 	}
 
-	// Token: 0x06001976 RID: 6518 RVA: 0x0008FB07 File Offset: 0x0008DD07
+	// Token: 0x06001980 RID: 6528 RVA: 0x0008FC1B File Offset: 0x0008DE1B
 	public void ClearUnloadMarks()
 	{
 		this.StateInfo &= ~DynamicMeshStates.UnloadMark1;
@@ -176,7 +176,7 @@ public class DynamicMeshChunkDataWrapper
 		this.StateInfo &= ~DynamicMeshStates.UnloadMark3;
 	}
 
-	// Token: 0x06001977 RID: 6519 RVA: 0x0008FB36 File Offset: 0x0008DD36
+	// Token: 0x06001981 RID: 6529 RVA: 0x0008FC4A File Offset: 0x0008DE4A
 	public static DynamicMeshChunkDataWrapper Create(long key)
 	{
 		return new DynamicMeshChunkDataWrapper
@@ -187,25 +187,25 @@ public class DynamicMeshChunkDataWrapper
 		};
 	}
 
-	// Token: 0x04001023 RID: 4131
+	// Token: 0x04001026 RID: 4134
 	public DynamicMeshChunkData Data;
 
-	// Token: 0x04001024 RID: 4132
+	// Token: 0x04001027 RID: 4135
 	[PublicizedFrom(EAccessModifier.Private)]
 	public object _lock = new object();
 
-	// Token: 0x04001025 RID: 4133
+	// Token: 0x04001028 RID: 4136
 	public string lastLock;
 
-	// Token: 0x04001026 RID: 4134
+	// Token: 0x04001029 RID: 4137
 	public DynamicMeshStates StateInfo;
 
-	// Token: 0x04001027 RID: 4135
+	// Token: 0x0400102A RID: 4138
 	public int X;
 
-	// Token: 0x04001028 RID: 4136
+	// Token: 0x0400102B RID: 4139
 	public int Z;
 
-	// Token: 0x04001029 RID: 4137
+	// Token: 0x0400102C RID: 4140
 	public long Key;
 }

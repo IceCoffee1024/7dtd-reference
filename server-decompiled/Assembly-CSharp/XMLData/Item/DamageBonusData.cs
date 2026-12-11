@@ -8,13 +8,13 @@ using XMLData.Parsers;
 
 namespace XMLData.Item
 {
-	// Token: 0x0200166E RID: 5742
+	// Token: 0x02001673 RID: 5747
 	[Preserve]
 	public class DamageBonusData : IXMLData
 	{
-		// Token: 0x1700155E RID: 5470
-		// (get) Token: 0x0600B396 RID: 45974 RVA: 0x0042F7F7 File Offset: 0x0042D9F7
-		// (set) Token: 0x0600B397 RID: 45975 RVA: 0x0042F7FF File Offset: 0x0042D9FF
+		// Token: 0x17001564 RID: 5476
+		// (get) Token: 0x0600B3CF RID: 46031 RVA: 0x00431FD7 File Offset: 0x004301D7
+		// (set) Token: 0x0600B3D0 RID: 46032 RVA: 0x00431FDF File Offset: 0x004301DF
 		public DataItem<float> Head
 		{
 			get
@@ -27,9 +27,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x1700155F RID: 5471
-		// (get) Token: 0x0600B398 RID: 45976 RVA: 0x0042F808 File Offset: 0x0042DA08
-		// (set) Token: 0x0600B399 RID: 45977 RVA: 0x0042F810 File Offset: 0x0042DA10
+		// Token: 0x17001565 RID: 5477
+		// (get) Token: 0x0600B3D1 RID: 46033 RVA: 0x00431FE8 File Offset: 0x004301E8
+		// (set) Token: 0x0600B3D2 RID: 46034 RVA: 0x00431FF0 File Offset: 0x004301F0
 		public DataItem<float> Glass
 		{
 			get
@@ -42,9 +42,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001560 RID: 5472
-		// (get) Token: 0x0600B39A RID: 45978 RVA: 0x0042F819 File Offset: 0x0042DA19
-		// (set) Token: 0x0600B39B RID: 45979 RVA: 0x0042F821 File Offset: 0x0042DA21
+		// Token: 0x17001566 RID: 5478
+		// (get) Token: 0x0600B3D3 RID: 46035 RVA: 0x00431FF9 File Offset: 0x004301F9
+		// (set) Token: 0x0600B3D4 RID: 46036 RVA: 0x00432001 File Offset: 0x00430201
 		public DataItem<float> Stone
 		{
 			get
@@ -57,9 +57,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001561 RID: 5473
-		// (get) Token: 0x0600B39C RID: 45980 RVA: 0x0042F82A File Offset: 0x0042DA2A
-		// (set) Token: 0x0600B39D RID: 45981 RVA: 0x0042F832 File Offset: 0x0042DA32
+		// Token: 0x17001567 RID: 5479
+		// (get) Token: 0x0600B3D5 RID: 46037 RVA: 0x0043200A File Offset: 0x0043020A
+		// (set) Token: 0x0600B3D6 RID: 46038 RVA: 0x00432012 File Offset: 0x00430212
 		public DataItem<float> Cloth
 		{
 			get
@@ -72,9 +72,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001562 RID: 5474
-		// (get) Token: 0x0600B39E RID: 45982 RVA: 0x0042F83B File Offset: 0x0042DA3B
-		// (set) Token: 0x0600B39F RID: 45983 RVA: 0x0042F843 File Offset: 0x0042DA43
+		// Token: 0x17001568 RID: 5480
+		// (get) Token: 0x0600B3D7 RID: 46039 RVA: 0x0043201B File Offset: 0x0043021B
+		// (set) Token: 0x0600B3D8 RID: 46040 RVA: 0x00432023 File Offset: 0x00430223
 		public DataItem<float> Concrete
 		{
 			get
@@ -87,9 +87,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001563 RID: 5475
-		// (get) Token: 0x0600B3A0 RID: 45984 RVA: 0x0042F84C File Offset: 0x0042DA4C
-		// (set) Token: 0x0600B3A1 RID: 45985 RVA: 0x0042F854 File Offset: 0x0042DA54
+		// Token: 0x17001569 RID: 5481
+		// (get) Token: 0x0600B3D9 RID: 46041 RVA: 0x0043202C File Offset: 0x0043022C
+		// (set) Token: 0x0600B3DA RID: 46042 RVA: 0x00432034 File Offset: 0x00430234
 		public DataItem<float> Boulder
 		{
 			get
@@ -102,9 +102,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001564 RID: 5476
-		// (get) Token: 0x0600B3A2 RID: 45986 RVA: 0x0042F85D File Offset: 0x0042DA5D
-		// (set) Token: 0x0600B3A3 RID: 45987 RVA: 0x0042F865 File Offset: 0x0042DA65
+		// Token: 0x1700156A RID: 5482
+		// (get) Token: 0x0600B3DB RID: 46043 RVA: 0x0043203D File Offset: 0x0043023D
+		// (set) Token: 0x0600B3DC RID: 46044 RVA: 0x00432045 File Offset: 0x00430245
 		public DataItem<float> Metal
 		{
 			get
@@ -117,9 +117,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001565 RID: 5477
-		// (get) Token: 0x0600B3A4 RID: 45988 RVA: 0x0042F86E File Offset: 0x0042DA6E
-		// (set) Token: 0x0600B3A5 RID: 45989 RVA: 0x0042F876 File Offset: 0x0042DA76
+		// Token: 0x1700156B RID: 5483
+		// (get) Token: 0x0600B3DD RID: 46045 RVA: 0x0043204E File Offset: 0x0043024E
+		// (set) Token: 0x0600B3DE RID: 46046 RVA: 0x00432056 File Offset: 0x00430256
 		public DataItem<float> Wood
 		{
 			get
@@ -132,9 +132,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001566 RID: 5478
-		// (get) Token: 0x0600B3A6 RID: 45990 RVA: 0x0042F87F File Offset: 0x0042DA7F
-		// (set) Token: 0x0600B3A7 RID: 45991 RVA: 0x0042F887 File Offset: 0x0042DA87
+		// Token: 0x1700156C RID: 5484
+		// (get) Token: 0x0600B3DF RID: 46047 RVA: 0x0043205F File Offset: 0x0043025F
+		// (set) Token: 0x0600B3E0 RID: 46048 RVA: 0x00432067 File Offset: 0x00430267
 		public DataItem<float> Earth
 		{
 			get
@@ -147,9 +147,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001567 RID: 5479
-		// (get) Token: 0x0600B3A8 RID: 45992 RVA: 0x0042F890 File Offset: 0x0042DA90
-		// (set) Token: 0x0600B3A9 RID: 45993 RVA: 0x0042F898 File Offset: 0x0042DA98
+		// Token: 0x1700156D RID: 5485
+		// (get) Token: 0x0600B3E1 RID: 46049 RVA: 0x00432070 File Offset: 0x00430270
+		// (set) Token: 0x0600B3E2 RID: 46050 RVA: 0x00432078 File Offset: 0x00430278
 		public DataItem<float> Snow
 		{
 			get
@@ -162,9 +162,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001568 RID: 5480
-		// (get) Token: 0x0600B3AA RID: 45994 RVA: 0x0042F8A1 File Offset: 0x0042DAA1
-		// (set) Token: 0x0600B3AB RID: 45995 RVA: 0x0042F8A9 File Offset: 0x0042DAA9
+		// Token: 0x1700156E RID: 5486
+		// (get) Token: 0x0600B3E3 RID: 46051 RVA: 0x00432081 File Offset: 0x00430281
+		// (set) Token: 0x0600B3E4 RID: 46052 RVA: 0x00432089 File Offset: 0x00430289
 		public DataItem<float> Plants
 		{
 			get
@@ -177,9 +177,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001569 RID: 5481
-		// (get) Token: 0x0600B3AC RID: 45996 RVA: 0x0042F8B2 File Offset: 0x0042DAB2
-		// (set) Token: 0x0600B3AD RID: 45997 RVA: 0x0042F8BA File Offset: 0x0042DABA
+		// Token: 0x1700156F RID: 5487
+		// (get) Token: 0x0600B3E5 RID: 46053 RVA: 0x00432092 File Offset: 0x00430292
+		// (set) Token: 0x0600B3E6 RID: 46054 RVA: 0x0043209A File Offset: 0x0043029A
 		public DataItem<float> Leaves
 		{
 			get
@@ -192,64 +192,64 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x0600B3AE RID: 45998 RVA: 0x0042E73B File Offset: 0x0042C93B
+		// Token: 0x0600B3E7 RID: 46055 RVA: 0x00430F1B File Offset: 0x0042F11B
 		public List<IDataItem> GetDisplayValues(bool _recursive = true)
 		{
 			return new List<IDataItem>();
 		}
 
-		// Token: 0x040086CB RID: 34507
+		// Token: 0x040086EF RID: 34543
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pHead;
 
-		// Token: 0x040086CC RID: 34508
+		// Token: 0x040086F0 RID: 34544
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pGlass;
 
-		// Token: 0x040086CD RID: 34509
+		// Token: 0x040086F1 RID: 34545
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pStone;
 
-		// Token: 0x040086CE RID: 34510
+		// Token: 0x040086F2 RID: 34546
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pCloth;
 
-		// Token: 0x040086CF RID: 34511
+		// Token: 0x040086F3 RID: 34547
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pConcrete;
 
-		// Token: 0x040086D0 RID: 34512
+		// Token: 0x040086F4 RID: 34548
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pBoulder;
 
-		// Token: 0x040086D1 RID: 34513
+		// Token: 0x040086F5 RID: 34549
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pMetal;
 
-		// Token: 0x040086D2 RID: 34514
+		// Token: 0x040086F6 RID: 34550
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pWood;
 
-		// Token: 0x040086D3 RID: 34515
+		// Token: 0x040086F7 RID: 34551
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pEarth;
 
-		// Token: 0x040086D4 RID: 34516
+		// Token: 0x040086F8 RID: 34552
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pSnow;
 
-		// Token: 0x040086D5 RID: 34517
+		// Token: 0x040086F9 RID: 34553
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pPlants;
 
-		// Token: 0x040086D6 RID: 34518
+		// Token: 0x040086FA RID: 34554
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pLeaves;
 
-		// Token: 0x0200166F RID: 5743
+		// Token: 0x02001674 RID: 5748
 		public static class Parser
 		{
-			// Token: 0x0600B3B0 RID: 46000 RVA: 0x0042F8C4 File Offset: 0x0042DAC4
+			// Token: 0x0600B3E9 RID: 46057 RVA: 0x004320A4 File Offset: 0x004302A4
 			public static DamageBonusData Parse(PositionXmlElement _elem, Dictionary<PositionXmlElement, DataItem<ItemClass>> _updateLater)
 			{
 				string text = (_elem.HasAttribute("class") ? _elem.GetAttribute("class") : "DamageBonusData");
@@ -610,7 +610,7 @@ namespace XMLData.Item
 				return damageBonusData;
 			}
 
-			// Token: 0x040086D7 RID: 34519
+			// Token: 0x040086FB RID: 34555
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static Dictionary<string, Range<int>> knownAttributesMultiplicity = new Dictionary<string, Range<int>>
 			{

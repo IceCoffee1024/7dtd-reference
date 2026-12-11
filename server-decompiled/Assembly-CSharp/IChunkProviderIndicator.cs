@@ -1,8 +1,8 @@
 ﻿using System;
 
-// Token: 0x02000B62 RID: 2914
+// Token: 0x02000B63 RID: 2915
 public interface IChunkProviderIndicator
 {
-	// Token: 0x060057B1 RID: 22449
+	// Token: 0x060057D1 RID: 22481
 	long GetNextChunkToProvide();
 }

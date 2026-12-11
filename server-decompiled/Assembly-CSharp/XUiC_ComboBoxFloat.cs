@@ -2,28 +2,28 @@
 using System.Globalization;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E98 RID: 3736
+// Token: 0x02000E9A RID: 3738
 [Preserve]
 public class XUiC_ComboBoxFloat : XUiC_ComboBoxOrdinal<double>
 {
-	// Token: 0x17000D61 RID: 3425
-	// (get) Token: 0x0600730B RID: 29451 RVA: 0x002C0E93 File Offset: 0x002BF093
-	// (set) Token: 0x0600730C RID: 29452 RVA: 0x002C0E9B File Offset: 0x002BF09B
+	// Token: 0x17000D63 RID: 3427
+	// (get) Token: 0x06007330 RID: 29488 RVA: 0x002C2453 File Offset: 0x002C0653
+	// (set) Token: 0x06007331 RID: 29489 RVA: 0x002C245B File Offset: 0x002C065B
 	public override long ValueGeneric { get; set; }
 
-	// Token: 0x17000D62 RID: 3426
-	// (get) Token: 0x0600730D RID: 29453 RVA: 0x002C0EA4 File Offset: 0x002BF0A4
-	// (set) Token: 0x0600730E RID: 29454 RVA: 0x002C0EAC File Offset: 0x002BF0AC
+	// Token: 0x17000D64 RID: 3428
+	// (get) Token: 0x06007332 RID: 29490 RVA: 0x002C2464 File Offset: 0x002C0664
+	// (set) Token: 0x06007333 RID: 29491 RVA: 0x002C246C File Offset: 0x002C066C
 	public override long ValueMinGeneric { get; set; }
 
-	// Token: 0x17000D63 RID: 3427
-	// (get) Token: 0x0600730F RID: 29455 RVA: 0x002C0EB5 File Offset: 0x002BF0B5
-	// (set) Token: 0x06007310 RID: 29456 RVA: 0x002C0EBD File Offset: 0x002BF0BD
+	// Token: 0x17000D65 RID: 3429
+	// (get) Token: 0x06007334 RID: 29492 RVA: 0x002C2475 File Offset: 0x002C0675
+	// (set) Token: 0x06007335 RID: 29493 RVA: 0x002C247D File Offset: 0x002C067D
 	public override long ValueMaxGeneric { get; set; }
 
-	// Token: 0x17000D64 RID: 3428
-	// (get) Token: 0x06007311 RID: 29457 RVA: 0x002C0EC6 File Offset: 0x002BF0C6
-	// (set) Token: 0x06007312 RID: 29458 RVA: 0x002C0EE3 File Offset: 0x002BF0E3
+	// Token: 0x17000D66 RID: 3430
+	// (get) Token: 0x06007336 RID: 29494 RVA: 0x002C2486 File Offset: 0x002C0686
+	// (set) Token: 0x06007337 RID: 29495 RVA: 0x002C24A3 File Offset: 0x002C06A3
 	public override double RelativeValue
 	{
 		get
@@ -36,14 +36,14 @@ public class XUiC_ComboBoxFloat : XUiC_ComboBoxOrdinal<double>
 		}
 	}
 
-	// Token: 0x06007313 RID: 29459 RVA: 0x002C0F01 File Offset: 0x002BF101
+	// Token: 0x06007338 RID: 29496 RVA: 0x002C24C1 File Offset: 0x002C06C1
 	public XUiC_ComboBoxFloat()
 	{
 		this.Max = 1.0;
 		this.Min = 0.0;
 	}
 
-	// Token: 0x06007314 RID: 29460 RVA: 0x002C0F36 File Offset: 0x002BF136
+	// Token: 0x06007339 RID: 29497 RVA: 0x002C24F6 File Offset: 0x002C06F6
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void BackPressed()
 	{
@@ -51,7 +51,7 @@ public class XUiC_ComboBoxFloat : XUiC_ComboBoxOrdinal<double>
 		base.BackPressed();
 	}
 
-	// Token: 0x06007315 RID: 29461 RVA: 0x002C0F51 File Offset: 0x002BF151
+	// Token: 0x0600733A RID: 29498 RVA: 0x002C2511 File Offset: 0x002C0711
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void ForwardPressed()
 	{
@@ -59,7 +59,7 @@ public class XUiC_ComboBoxFloat : XUiC_ComboBoxOrdinal<double>
 		base.ForwardPressed();
 	}
 
-	// Token: 0x06007316 RID: 29462 RVA: 0x002C0F6C File Offset: 0x002BF16C
+	// Token: 0x0600733B RID: 29499 RVA: 0x002C252C File Offset: 0x002C072C
 	[XuiXmlAttribute("value_min", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void attributeValueMin(string _value)
@@ -70,7 +70,7 @@ public class XUiC_ComboBoxFloat : XUiC_ComboBoxOrdinal<double>
 		}
 	}
 
-	// Token: 0x06007317 RID: 29463 RVA: 0x002C0F8E File Offset: 0x002BF18E
+	// Token: 0x0600733C RID: 29500 RVA: 0x002C254E File Offset: 0x002C074E
 	[XuiXmlAttribute("value_max", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void attributeValueMax(string _value)
@@ -81,7 +81,7 @@ public class XUiC_ComboBoxFloat : XUiC_ComboBoxOrdinal<double>
 		}
 	}
 
-	// Token: 0x06007318 RID: 29464 RVA: 0x002C0FB0 File Offset: 0x002BF1B0
+	// Token: 0x0600733D RID: 29501 RVA: 0x002C2570 File Offset: 0x002C0770
 	[XuiXmlAttribute("value_increment", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void attributeValueIncrement(string _value)
@@ -92,7 +92,7 @@ public class XUiC_ComboBoxFloat : XUiC_ComboBoxOrdinal<double>
 		}
 	}
 
-	// Token: 0x06007319 RID: 29465 RVA: 0x002C0FD4 File Offset: 0x002BF1D4
+	// Token: 0x0600733E RID: 29502 RVA: 0x002C2594 File Offset: 0x002C0794
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void incrementalChangeValue(double _value)
 	{
@@ -119,7 +119,7 @@ public class XUiC_ComboBoxFloat : XUiC_ComboBoxOrdinal<double>
 		base.TriggerValueChangedEvent(value);
 	}
 
-	// Token: 0x04005676 RID: 22134
+	// Token: 0x0400568B RID: 22155
 	[PublicizedFrom(EAccessModifier.Private)]
 	public double incrementSize = 1.0;
 }

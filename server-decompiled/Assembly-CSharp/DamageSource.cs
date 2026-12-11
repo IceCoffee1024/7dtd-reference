@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x0200054B RID: 1355
+// Token: 0x0200054A RID: 1354
 public class DamageSource
 {
-	// Token: 0x170004A8 RID: 1192
-	// (get) Token: 0x06002C2B RID: 11307 RVA: 0x00117F98 File Offset: 0x00116198
+	// Token: 0x170004A7 RID: 1191
+	// (get) Token: 0x06002C3C RID: 11324 RVA: 0x00118124 File Offset: 0x00116324
 	public ItemClass ItemClass
 	{
 		get
@@ -18,7 +18,7 @@ public class DamageSource
 		}
 	}
 
-	// Token: 0x06002C2C RID: 11308 RVA: 0x00117FB0 File Offset: 0x001161B0
+	// Token: 0x06002C3D RID: 11325 RVA: 0x0011813C File Offset: 0x0011633C
 	public DamageSource(EnumDamageSource _dsn, EnumDamageTypes _damageType)
 	{
 		this.damageSource = _dsn;
@@ -26,7 +26,7 @@ public class DamageSource
 		this.DamageTypeTag = FastTags<TagGroup.Global>.Parse(_damageType.ToStringCached<EnumDamageTypes>());
 	}
 
-	// Token: 0x06002C2D RID: 11309 RVA: 0x00118008 File Offset: 0x00116208
+	// Token: 0x06002C3E RID: 11326 RVA: 0x00118194 File Offset: 0x00116394
 	public DamageSource(EnumDamageSource _dsn, EnumDamageTypes _damageType, Vector3 _direction)
 	{
 		this.damageSource = _dsn;
@@ -35,13 +35,13 @@ public class DamageSource
 		this.DamageTypeTag = FastTags<TagGroup.Global>.Parse(_damageType.ToStringCached<EnumDamageTypes>());
 	}
 
-	// Token: 0x06002C2E RID: 11310 RVA: 0x00118065 File Offset: 0x00116265
+	// Token: 0x06002C3F RID: 11327 RVA: 0x001181F1 File Offset: 0x001163F1
 	public bool AffectedByArmor()
 	{
 		return this.damageSource == EnumDamageSource.External;
 	}
 
-	// Token: 0x06002C2F RID: 11311 RVA: 0x00118070 File Offset: 0x00116270
+	// Token: 0x06002C40 RID: 11328 RVA: 0x001181FC File Offset: 0x001163FC
 	public EquipmentSlots GetEntityDamageEquipmentSlot(Entity entity)
 	{
 		if (entity.emodel)
@@ -79,7 +79,7 @@ public class DamageSource
 		return EquipmentSlots.Count;
 	}
 
-	// Token: 0x06002C30 RID: 11312 RVA: 0x00118104 File Offset: 0x00116304
+	// Token: 0x06002C41 RID: 11329 RVA: 0x00118290 File Offset: 0x00116490
 	public EquipmentSlotGroups GetEntityDamageEquipmentSlotGroup(Entity entity)
 	{
 		if (entity.emodel)
@@ -115,7 +115,7 @@ public class DamageSource
 		return EquipmentSlotGroups.UpperBody;
 	}
 
-	// Token: 0x06002C31 RID: 11313 RVA: 0x00118194 File Offset: 0x00116394
+	// Token: 0x06002C42 RID: 11330 RVA: 0x00118320 File Offset: 0x00116520
 	public EnumBodyPartHit GetEntityDamageBodyPart(Entity entity)
 	{
 		if (this.bodyParts != EnumBodyPartHit.None)
@@ -133,7 +133,7 @@ public class DamageSource
 		return EnumBodyPartHit.None;
 	}
 
-	// Token: 0x06002C32 RID: 11314 RVA: 0x001181E0 File Offset: 0x001163E0
+	// Token: 0x06002C43 RID: 11331 RVA: 0x0011836C File Offset: 0x0011656C
 	public static EnumBodyPartHit TagToBodyPart(string _name)
 	{
 		uint num = <PrivateImplementationDetails>.ComputeStringHash(_name);
@@ -226,7 +226,7 @@ public class DamageSource
 		return EnumBodyPartHit.None;
 	}
 
-	// Token: 0x06002C33 RID: 11315 RVA: 0x00118374 File Offset: 0x00116574
+	// Token: 0x06002C44 RID: 11332 RVA: 0x00118500 File Offset: 0x00116700
 	public void GetEntityDamageBodyPartAndEquipmentSlot(Entity entity, out EnumBodyPartHit bodyPartHit, out EquipmentSlots damageSlot)
 	{
 		damageSlot = EquipmentSlots.Count;
@@ -312,7 +312,7 @@ public class DamageSource
 		}
 	}
 
-	// Token: 0x06002C34 RID: 11316 RVA: 0x001184AC File Offset: 0x001166AC
+	// Token: 0x06002C45 RID: 11333 RVA: 0x00118638 File Offset: 0x00116838
 	public EquipmentSlots GetDamagedEquipmentSlot(Entity entity)
 	{
 		if (entity.emodel)
@@ -411,50 +411,50 @@ public class DamageSource
 		return EquipmentSlots.Chest;
 	}
 
-	// Token: 0x06002C35 RID: 11317 RVA: 0x0011863C File Offset: 0x0011683C
+	// Token: 0x06002C46 RID: 11334 RVA: 0x001187C8 File Offset: 0x001169C8
 	public virtual Vector3 getDirection()
 	{
 		return this.direction;
 	}
 
-	// Token: 0x06002C36 RID: 11318 RVA: 0x00118644 File Offset: 0x00116844
+	// Token: 0x06002C47 RID: 11335 RVA: 0x001187D0 File Offset: 0x001169D0
 	public virtual int getEntityId()
 	{
 		return this.ownerEntityId;
 	}
 
-	// Token: 0x06002C37 RID: 11319 RVA: 0x000200DA File Offset: 0x0001E2DA
+	// Token: 0x06002C48 RID: 11336 RVA: 0x0001FF22 File Offset: 0x0001E122
 	public virtual string getHitTransformName()
 	{
 		return null;
 	}
 
-	// Token: 0x06002C38 RID: 11320 RVA: 0x0004E452 File Offset: 0x0004C652
+	// Token: 0x06002C49 RID: 11337 RVA: 0x0004E4CA File Offset: 0x0004C6CA
 	public virtual Vector3 getHitTransformPosition()
 	{
 		return Vector3.zero;
 	}
 
-	// Token: 0x06002C39 RID: 11321 RVA: 0x0004E4BE File Offset: 0x0004C6BE
+	// Token: 0x06002C4A RID: 11338 RVA: 0x0004E536 File Offset: 0x0004C736
 	public virtual Vector2 getUVHit()
 	{
 		return Vector2.zero;
 	}
 
-	// Token: 0x06002C3A RID: 11322 RVA: 0x0011864C File Offset: 0x0011684C
+	// Token: 0x06002C4B RID: 11339 RVA: 0x001187D8 File Offset: 0x001169D8
 	public virtual EnumDamageSource GetSource()
 	{
 		return this.damageSource;
 	}
 
-	// Token: 0x06002C3B RID: 11323 RVA: 0x00118654 File Offset: 0x00116854
+	// Token: 0x06002C4C RID: 11340 RVA: 0x001187E0 File Offset: 0x001169E0
 	public virtual EnumDamageTypes GetDamageType()
 	{
 		return this.damageType;
 	}
 
-	// Token: 0x170004A9 RID: 1193
-	// (get) Token: 0x06002C3C RID: 11324 RVA: 0x0011865C File Offset: 0x0011685C
+	// Token: 0x170004A8 RID: 1192
+	// (get) Token: 0x06002C4D RID: 11341 RVA: 0x001187E8 File Offset: 0x001169E8
 	public bool CanStun
 	{
 		get
@@ -463,21 +463,21 @@ public class DamageSource
 		}
 	}
 
-	// Token: 0x06002C3D RID: 11325 RVA: 0x0011868E File Offset: 0x0011688E
+	// Token: 0x06002C4E RID: 11342 RVA: 0x0011881A File Offset: 0x00116A1A
 	public void SetIgnoreConsecutiveDamages(bool _b)
 	{
 		this.bIgnoreConsecutiveDamages = _b;
 	}
 
-	// Token: 0x06002C3E RID: 11326 RVA: 0x00118697 File Offset: 0x00116897
+	// Token: 0x06002C4F RID: 11343 RVA: 0x00118823 File Offset: 0x00116A23
 	public virtual bool IsIgnoreConsecutiveDamages()
 	{
 		return this.bIgnoreConsecutiveDamages;
 	}
 
-	// Token: 0x170004AA RID: 1194
-	// (get) Token: 0x06002C3F RID: 11327 RVA: 0x0011869F File Offset: 0x0011689F
-	// (set) Token: 0x06002C40 RID: 11328 RVA: 0x001186A7 File Offset: 0x001168A7
+	// Token: 0x170004A9 RID: 1193
+	// (get) Token: 0x06002C50 RID: 11344 RVA: 0x0011882B File Offset: 0x00116A2B
+	// (set) Token: 0x06002C51 RID: 11345 RVA: 0x00118833 File Offset: 0x00116A33
 	public float DamageMultiplier
 	{
 		get
@@ -490,88 +490,88 @@ public class DamageSource
 		}
 	}
 
-	// Token: 0x040021EA RID: 8682
+	// Token: 0x040021EF RID: 8687
 	public static readonly DamageSource eat = new DamageSource(EnumDamageSource.External, EnumDamageTypes.Slashing);
 
-	// Token: 0x040021EB RID: 8683
+	// Token: 0x040021F0 RID: 8688
 	public static readonly DamageSource fallingBlock = new DamageSource(EnumDamageSource.External, EnumDamageTypes.Crushing);
 
-	// Token: 0x040021EC RID: 8684
+	// Token: 0x040021F1 RID: 8689
 	public static readonly DamageSource radiation = new DamageSource(EnumDamageSource.External, EnumDamageTypes.Radiation);
 
-	// Token: 0x040021ED RID: 8685
+	// Token: 0x040021F2 RID: 8690
 	public static readonly DamageSource fall = new DamageSource(EnumDamageSource.Internal, EnumDamageTypes.Falling);
 
-	// Token: 0x040021EE RID: 8686
+	// Token: 0x040021F3 RID: 8691
 	public static readonly DamageSource starve = new DamageSource(EnumDamageSource.Internal, EnumDamageTypes.Starvation);
 
-	// Token: 0x040021EF RID: 8687
+	// Token: 0x040021F4 RID: 8692
 	public static readonly DamageSource dehydrate = new DamageSource(EnumDamageSource.Internal, EnumDamageTypes.Dehydration);
 
-	// Token: 0x040021F0 RID: 8688
+	// Token: 0x040021F5 RID: 8693
 	public static readonly DamageSource radiationSickness = new DamageSource(EnumDamageSource.Internal, EnumDamageTypes.Radiation);
 
-	// Token: 0x040021F1 RID: 8689
+	// Token: 0x040021F6 RID: 8694
 	public static readonly DamageSource disease = new DamageSource(EnumDamageSource.Internal, EnumDamageTypes.Disease);
 
-	// Token: 0x040021F2 RID: 8690
+	// Token: 0x040021F7 RID: 8695
 	public static readonly DamageSource suffocating = new DamageSource(EnumDamageSource.Internal, EnumDamageTypes.Suffocation);
 
-	// Token: 0x040021F3 RID: 8691
+	// Token: 0x040021F8 RID: 8696
 	public BuffClass BuffClass;
 
-	// Token: 0x040021F4 RID: 8692
+	// Token: 0x040021F9 RID: 8697
 	public ItemValue AttackingItem;
 
-	// Token: 0x040021F5 RID: 8693
+	// Token: 0x040021FA RID: 8698
 	public EnumDamageSource damageSource;
 
-	// Token: 0x040021F6 RID: 8694
+	// Token: 0x040021FB RID: 8699
 	public readonly EnumDamageTypes damageType;
 
-	// Token: 0x040021F7 RID: 8695
+	// Token: 0x040021FC RID: 8700
 	public EnumBodyPartHit bodyParts;
 
-	// Token: 0x040021F8 RID: 8696
+	// Token: 0x040021FD RID: 8701
 	public float DismemberChance;
 
-	// Token: 0x040021F9 RID: 8697
+	// Token: 0x040021FE RID: 8702
 	public EnumDamageBonusType BonusDamageType;
 
-	// Token: 0x040021FA RID: 8698
+	// Token: 0x040021FF RID: 8703
 	public bool canHitSpecialBodyParts;
 
-	// Token: 0x040021FB RID: 8699
+	// Token: 0x04002200 RID: 8704
 	public bool bIgnorePartyShare;
 
-	// Token: 0x040021FC RID: 8700
+	// Token: 0x04002201 RID: 8705
 	public bool bTrapKillXP;
 
-	// Token: 0x040021FD RID: 8701
+	// Token: 0x04002202 RID: 8706
 	public float KillXPScale = 1f;
 
-	// Token: 0x040021FE RID: 8702
+	// Token: 0x04002203 RID: 8707
 	public FastTags<TagGroup.Global> DamageTypeTag;
 
-	// Token: 0x040021FF RID: 8703
+	// Token: 0x04002204 RID: 8708
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bIgnoreConsecutiveDamages;
 
-	// Token: 0x04002200 RID: 8704
+	// Token: 0x04002205 RID: 8709
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float damageMultiplier = 1f;
 
-	// Token: 0x04002201 RID: 8705
+	// Token: 0x04002206 RID: 8710
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int ownerEntityId = -1;
 
-	// Token: 0x04002202 RID: 8706
+	// Token: 0x04002207 RID: 8711
 	public int CreatorEntityId = -1;
 
-	// Token: 0x04002203 RID: 8707
+	// Token: 0x04002208 RID: 8712
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 direction;
 
-	// Token: 0x04002204 RID: 8708
+	// Token: 0x04002209 RID: 8713
 	public Vector3i BlockPosition;
 }

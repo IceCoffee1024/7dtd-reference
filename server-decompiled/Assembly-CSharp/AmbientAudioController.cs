@@ -5,8 +5,8 @@ using UnityEngine.Audio;
 // Token: 0x020000B0 RID: 176
 public class AmbientAudioController : IGamePrefsChangedListener
 {
-	// Token: 0x17000048 RID: 72
-	// (get) Token: 0x06000357 RID: 855 RVA: 0x000188AE File Offset: 0x00016AAE
+	// Token: 0x17000047 RID: 71
+	// (get) Token: 0x06000356 RID: 854 RVA: 0x000186F6 File Offset: 0x000168F6
 	public static AmbientAudioController Instance
 	{
 		get
@@ -19,14 +19,14 @@ public class AmbientAudioController : IGamePrefsChangedListener
 		}
 	}
 
-	// Token: 0x06000358 RID: 856 RVA: 0x000188C6 File Offset: 0x00016AC6
+	// Token: 0x06000357 RID: 855 RVA: 0x0001870E File Offset: 0x0001690E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AmbientAudioController()
 	{
 		GamePrefs.AddChangeListener(this);
 	}
 
-	// Token: 0x0600035A RID: 858 RVA: 0x00018921 File Offset: 0x00016B21
+	// Token: 0x06000359 RID: 857 RVA: 0x00018769 File Offset: 0x00016969
 	public void SetAmbientVolume(float _val)
 	{
 		if (AmbientAudioController.master)
@@ -35,7 +35,7 @@ public class AmbientAudioController : IGamePrefsChangedListener
 		}
 	}
 
-	// Token: 0x0600035B RID: 859 RVA: 0x0001894A File Offset: 0x00016B4A
+	// Token: 0x0600035A RID: 858 RVA: 0x00018792 File Offset: 0x00016992
 	public void OnGamePrefChanged(EnumGamePrefs _enum)
 	{
 		if (_enum == EnumGamePrefs.OptionsAmbientVolumeLevel)

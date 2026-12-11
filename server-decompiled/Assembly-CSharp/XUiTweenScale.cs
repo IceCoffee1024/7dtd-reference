@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001174 RID: 4468
+// Token: 0x02001177 RID: 4471
 public class XUiTweenScale : XUiTweenAbs
 {
-	// Token: 0x17001073 RID: 4211
-	// (get) Token: 0x06008CD0 RID: 36048 RVA: 0x00359E34 File Offset: 0x00358034
-	// (set) Token: 0x06008CD1 RID: 36049 RVA: 0x00359E3C File Offset: 0x0035803C
+	// Token: 0x17001076 RID: 4214
+	// (get) Token: 0x06008CF9 RID: 36089 RVA: 0x0035B90C File Offset: 0x00359B0C
+	// (set) Token: 0x06008CFA RID: 36090 RVA: 0x0035B914 File Offset: 0x00359B14
 	[XuiXmlAttribute("start", false)]
 	public Vector3 Start
 	{
@@ -24,9 +24,9 @@ public class XUiTweenScale : XUiTweenAbs
 		}
 	}
 
-	// Token: 0x17001074 RID: 4212
-	// (get) Token: 0x06008CD2 RID: 36050 RVA: 0x00359E64 File Offset: 0x00358064
-	// (set) Token: 0x06008CD3 RID: 36051 RVA: 0x00359E6C File Offset: 0x0035806C
+	// Token: 0x17001077 RID: 4215
+	// (get) Token: 0x06008CFB RID: 36091 RVA: 0x0035B93C File Offset: 0x00359B3C
+	// (set) Token: 0x06008CFC RID: 36092 RVA: 0x0035B944 File Offset: 0x00359B44
 	[XuiXmlAttribute("end", false)]
 	public Vector3 End
 	{
@@ -44,7 +44,7 @@ public class XUiTweenScale : XUiTweenAbs
 		}
 	}
 
-	// Token: 0x06008CD4 RID: 36052 RVA: 0x00359E94 File Offset: 0x00358094
+	// Token: 0x06008CFD RID: 36093 RVA: 0x0035B96C File Offset: 0x00359B6C
 	[XuiXmlAttribute("play_to", false)]
 	public void AttributePlayToEnd(Vector3 _value)
 	{
@@ -63,13 +63,13 @@ public class XUiTweenScale : XUiTweenAbs
 		this.tween.PlayForward();
 	}
 
-	// Token: 0x06008CD5 RID: 36053 RVA: 0x00359F0A File Offset: 0x0035810A
+	// Token: 0x06008CFE RID: 36094 RVA: 0x0035B9E2 File Offset: 0x00359BE2
 	public XUiTweenScale(XUiView _targetView)
 		: base(_targetView)
 	{
 	}
 
-	// Token: 0x06008CD6 RID: 36054 RVA: 0x00359F38 File Offset: 0x00358138
+	// Token: 0x06008CFF RID: 36095 RVA: 0x0035BA10 File Offset: 0x00359C10
 	public override void CreateTween(GameObject _uiGameObject)
 	{
 		this.tween = _uiGameObject.AddMissingComponent<TweenScale>();
@@ -78,15 +78,15 @@ public class XUiTweenScale : XUiTweenAbs
 		base.setCommonTweenValues(this.tween);
 	}
 
-	// Token: 0x04006808 RID: 26632
+	// Token: 0x0400681E RID: 26654
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TweenScale tween;
 
-	// Token: 0x04006809 RID: 26633
+	// Token: 0x0400681F RID: 26655
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 start = Vector3.one;
 
-	// Token: 0x0400680A RID: 26634
+	// Token: 0x04006820 RID: 26656
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 end = new Vector3(1.25f, 1.25f, 1f);
 }

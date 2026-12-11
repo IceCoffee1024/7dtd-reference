@@ -6,13 +6,13 @@ using System.Reflection;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200156C RID: 5484
+// Token: 0x02001571 RID: 5489
 [Preserve]
 public sealed class vp_ComponentPreset
 {
-	// Token: 0x17001428 RID: 5160
-	// (get) Token: 0x0600ABA8 RID: 43944 RVA: 0x00401303 File Offset: 0x003FF503
-	// (set) Token: 0x0600ABA9 RID: 43945 RVA: 0x0040130B File Offset: 0x003FF50B
+	// Token: 0x1700142E RID: 5166
+	// (get) Token: 0x0600ABE1 RID: 44001 RVA: 0x00403AE3 File Offset: 0x00401CE3
+	// (set) Token: 0x0600ABE2 RID: 44002 RVA: 0x00403AEB File Offset: 0x00401CEB
 	public Type ComponentType
 	{
 		get
@@ -25,7 +25,7 @@ public sealed class vp_ComponentPreset
 		}
 	}
 
-	// Token: 0x0600ABAA RID: 43946 RVA: 0x00401314 File Offset: 0x003FF514
+	// Token: 0x0600ABE3 RID: 44003 RVA: 0x00403AF4 File Offset: 0x00401CF4
 	public static string Save(Component component, string fullPath)
 	{
 		vp_ComponentPreset vp_ComponentPreset = new vp_ComponentPreset();
@@ -33,7 +33,7 @@ public sealed class vp_ComponentPreset
 		return vp_ComponentPreset.Save(vp_ComponentPreset, fullPath, false);
 	}
 
-	// Token: 0x0600ABAB RID: 43947 RVA: 0x0040132C File Offset: 0x003FF52C
+	// Token: 0x0600ABE4 RID: 44004 RVA: 0x00403B0C File Offset: 0x00401D0C
 	public static string Save(vp_ComponentPreset savePreset, string fullPath, bool isDifference = false)
 	{
 		vp_ComponentPreset.m_FullPath = fullPath;
@@ -143,7 +143,7 @@ public sealed class vp_ComponentPreset
 		return null;
 	}
 
-	// Token: 0x0600ABAC RID: 43948 RVA: 0x00401788 File Offset: 0x003FF988
+	// Token: 0x0600ABE5 RID: 44005 RVA: 0x00403F68 File Offset: 0x00402168
 	public static string SaveDifference(vp_ComponentPreset initialStatePreset, Component modifiedComponent, string fullPath, vp_ComponentPreset diskPreset)
 	{
 		if (initialStatePreset.ComponentType != modifiedComponent.GetType())
@@ -192,7 +192,7 @@ public sealed class vp_ComponentPreset
 		return vp_ComponentPreset.Save(vp_ComponentPreset2, fullPath, true);
 	}
 
-	// Token: 0x0600ABAD RID: 43949 RVA: 0x00401940 File Offset: 0x003FFB40
+	// Token: 0x0600ABE6 RID: 44006 RVA: 0x00404120 File Offset: 0x00402320
 	public void InitFromComponent(Component component)
 	{
 		this.m_ComponentType = component.GetType();
@@ -206,7 +206,7 @@ public sealed class vp_ComponentPreset
 		}
 	}
 
-	// Token: 0x0600ABAE RID: 43950 RVA: 0x00401A54 File Offset: 0x003FFC54
+	// Token: 0x0600ABE7 RID: 44007 RVA: 0x00404234 File Offset: 0x00402434
 	public static vp_ComponentPreset CreateFromComponent(Component component)
 	{
 		vp_ComponentPreset vp_ComponentPreset = new vp_ComponentPreset();
@@ -221,7 +221,7 @@ public sealed class vp_ComponentPreset
 		return vp_ComponentPreset;
 	}
 
-	// Token: 0x0600ABAF RID: 43951 RVA: 0x00401B64 File Offset: 0x003FFD64
+	// Token: 0x0600ABE8 RID: 44008 RVA: 0x00404344 File Offset: 0x00402544
 	public int TryMakeCompatibleWithComponent(vp_Component component)
 	{
 		this.m_ComponentType = component.GetType();
@@ -251,7 +251,7 @@ public sealed class vp_ComponentPreset
 		return this.m_Fields.Count;
 	}
 
-	// Token: 0x0600ABB0 RID: 43952 RVA: 0x00401C50 File Offset: 0x003FFE50
+	// Token: 0x0600ABE9 RID: 44009 RVA: 0x00404430 File Offset: 0x00402630
 	public bool LoadTextStream(string fullPath)
 	{
 		vp_ComponentPreset.m_FullPath = fullPath;
@@ -278,7 +278,7 @@ public sealed class vp_ComponentPreset
 		return true;
 	}
 
-	// Token: 0x0600ABB1 RID: 43953 RVA: 0x00401CE8 File Offset: 0x003FFEE8
+	// Token: 0x0600ABEA RID: 44010 RVA: 0x004044C8 File Offset: 0x004026C8
 	public static bool Load(vp_Component component, string fullPath)
 	{
 		vp_ComponentPreset vp_ComponentPreset = new vp_ComponentPreset();
@@ -286,7 +286,7 @@ public sealed class vp_ComponentPreset
 		return vp_ComponentPreset.Apply(component, vp_ComponentPreset);
 	}
 
-	// Token: 0x0600ABB2 RID: 43954 RVA: 0x00401D0C File Offset: 0x003FFF0C
+	// Token: 0x0600ABEB RID: 44011 RVA: 0x004044EC File Offset: 0x004026EC
 	public bool LoadFromResources(string resourcePath)
 	{
 		vp_ComponentPreset.m_FullPath = resourcePath;
@@ -299,7 +299,7 @@ public sealed class vp_ComponentPreset
 		return this.LoadFromTextAsset(textAsset);
 	}
 
-	// Token: 0x0600ABB3 RID: 43955 RVA: 0x00401D5C File Offset: 0x003FFF5C
+	// Token: 0x0600ABEC RID: 44012 RVA: 0x0040453C File Offset: 0x0040273C
 	public static vp_ComponentPreset LoadFromResources(vp_Component component, string resourcePath)
 	{
 		vp_ComponentPreset vp_ComponentPreset = new vp_ComponentPreset();
@@ -308,7 +308,7 @@ public sealed class vp_ComponentPreset
 		return vp_ComponentPreset;
 	}
 
-	// Token: 0x0600ABB4 RID: 43956 RVA: 0x00401D80 File Offset: 0x003FFF80
+	// Token: 0x0600ABED RID: 44013 RVA: 0x00404560 File Offset: 0x00402760
 	public bool LoadFromTextAsset(TextAsset file)
 	{
 		vp_ComponentPreset.m_FullPath = file.name;
@@ -326,7 +326,7 @@ public sealed class vp_ComponentPreset
 		return true;
 	}
 
-	// Token: 0x0600ABB5 RID: 43957 RVA: 0x00401DEC File Offset: 0x003FFFEC
+	// Token: 0x0600ABEE RID: 44014 RVA: 0x004045CC File Offset: 0x004027CC
 	public static vp_ComponentPreset LoadFromTextAsset(vp_Component component, TextAsset file)
 	{
 		vp_ComponentPreset vp_ComponentPreset = new vp_ComponentPreset();
@@ -335,7 +335,7 @@ public sealed class vp_ComponentPreset
 		return vp_ComponentPreset;
 	}
 
-	// Token: 0x0600ABB6 RID: 43958 RVA: 0x00401E10 File Offset: 0x00400010
+	// Token: 0x0600ABEF RID: 44015 RVA: 0x004045F0 File Offset: 0x004027F0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void Append(string str)
 	{
@@ -360,7 +360,7 @@ public sealed class vp_ComponentPreset
 		}
 	}
 
-	// Token: 0x0600ABB7 RID: 43959 RVA: 0x00401E84 File Offset: 0x00400084
+	// Token: 0x0600ABF0 RID: 44016 RVA: 0x00404664 File Offset: 0x00402864
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ClearTextFile()
 	{
@@ -383,7 +383,7 @@ public sealed class vp_ComponentPreset
 		}
 	}
 
-	// Token: 0x0600ABB8 RID: 43960 RVA: 0x00401EE0 File Offset: 0x004000E0
+	// Token: 0x0600ABF1 RID: 44017 RVA: 0x004046C0 File Offset: 0x004028C0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ParseLines(List<string> lines)
 	{
@@ -400,7 +400,7 @@ public sealed class vp_ComponentPreset
 		vp_ComponentPreset.m_LineNumber = 0;
 	}
 
-	// Token: 0x0600ABB9 RID: 43961 RVA: 0x00401F58 File Offset: 0x00400158
+	// Token: 0x0600ABF2 RID: 44018 RVA: 0x00404738 File Offset: 0x00402938
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool Parse(string line)
 	{
@@ -514,7 +514,7 @@ public sealed class vp_ComponentPreset
 		}
 	}
 
-	// Token: 0x0600ABBA RID: 43962 RVA: 0x00402284 File Offset: 0x00400484
+	// Token: 0x0600ABF3 RID: 44019 RVA: 0x00404A64 File Offset: 0x00402C64
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string[] FindMovedParameter(string type, string field)
 	{
@@ -526,7 +526,7 @@ public sealed class vp_ComponentPreset
 		return array;
 	}
 
-	// Token: 0x0600ABBB RID: 43963 RVA: 0x004022B0 File Offset: 0x004004B0
+	// Token: 0x0600ABF4 RID: 44020 RVA: 0x00404A90 File Offset: 0x00402C90
 	public static bool Apply(vp_Component component, vp_ComponentPreset preset)
 	{
 		if (preset == null)
@@ -578,7 +578,7 @@ public sealed class vp_ComponentPreset
 		return true;
 	}
 
-	// Token: 0x0600ABBC RID: 43964 RVA: 0x0040244C File Offset: 0x0040064C
+	// Token: 0x0600ABF5 RID: 44021 RVA: 0x00404C2C File Offset: 0x00402E2C
 	public static Type GetFileType(string fullPath)
 	{
 		bool logErrors = vp_ComponentPreset.LogErrors;
@@ -593,7 +593,7 @@ public sealed class vp_ComponentPreset
 		return null;
 	}
 
-	// Token: 0x0600ABBD RID: 43965 RVA: 0x00402490 File Offset: 0x00400690
+	// Token: 0x0600ABF6 RID: 44022 RVA: 0x00404C70 File Offset: 0x00402E70
 	public static Type GetFileTypeFromAsset(TextAsset asset)
 	{
 		bool logErrors = vp_ComponentPreset.LogErrors;
@@ -608,7 +608,7 @@ public sealed class vp_ComponentPreset
 		return null;
 	}
 
-	// Token: 0x0600ABBE RID: 43966 RVA: 0x004024D4 File Offset: 0x004006D4
+	// Token: 0x0600ABF7 RID: 44023 RVA: 0x00404CB4 File Offset: 0x00402EB4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static object TokensToObject(FieldInfo field, string[] tokens)
 	{
@@ -643,7 +643,7 @@ public sealed class vp_ComponentPreset
 		return null;
 	}
 
-	// Token: 0x0600ABBF RID: 43967 RVA: 0x004025D4 File Offset: 0x004007D4
+	// Token: 0x0600ABF8 RID: 44024 RVA: 0x00404DB4 File Offset: 0x00402FB4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string RemoveComments(string str)
 	{
@@ -686,7 +686,7 @@ public sealed class vp_ComponentPreset
 		return text;
 	}
 
-	// Token: 0x0600ABC0 RID: 43968 RVA: 0x004026B4 File Offset: 0x004008B4
+	// Token: 0x0600ABF9 RID: 44025 RVA: 0x00404E94 File Offset: 0x00403094
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Vector4 ArgsToVector4(string[] args)
 	{
@@ -719,7 +719,7 @@ public sealed class vp_ComponentPreset
 		return vector;
 	}
 
-	// Token: 0x0600ABC1 RID: 43969 RVA: 0x00402790 File Offset: 0x00400990
+	// Token: 0x0600ABFA RID: 44026 RVA: 0x00404F70 File Offset: 0x00403170
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Vector3 ArgsToVector3(string[] args)
 	{
@@ -750,7 +750,7 @@ public sealed class vp_ComponentPreset
 		return vector;
 	}
 
-	// Token: 0x0600ABC2 RID: 43970 RVA: 0x00402850 File Offset: 0x00400A50
+	// Token: 0x0600ABFB RID: 44027 RVA: 0x00405030 File Offset: 0x00403230
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Vector2 ArgsToVector2(string[] args)
 	{
@@ -779,7 +779,7 @@ public sealed class vp_ComponentPreset
 		return vector;
 	}
 
-	// Token: 0x0600ABC3 RID: 43971 RVA: 0x004028F8 File Offset: 0x00400AF8
+	// Token: 0x0600ABFC RID: 44028 RVA: 0x004050D8 File Offset: 0x004032D8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float ArgsToFloat(string[] args)
 	{
@@ -801,7 +801,7 @@ public sealed class vp_ComponentPreset
 		return num;
 	}
 
-	// Token: 0x0600ABC4 RID: 43972 RVA: 0x00402970 File Offset: 0x00400B70
+	// Token: 0x0600ABFD RID: 44029 RVA: 0x00405150 File Offset: 0x00403350
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int ArgsToInt(string[] args)
 	{
@@ -823,7 +823,7 @@ public sealed class vp_ComponentPreset
 		return num;
 	}
 
-	// Token: 0x0600ABC5 RID: 43973 RVA: 0x004029E0 File Offset: 0x00400BE0
+	// Token: 0x0600ABFE RID: 44030 RVA: 0x004051C0 File Offset: 0x004033C0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool ArgsToBool(string[] args)
 	{
@@ -844,7 +844,7 @@ public sealed class vp_ComponentPreset
 		return false;
 	}
 
-	// Token: 0x0600ABC6 RID: 43974 RVA: 0x00402A54 File Offset: 0x00400C54
+	// Token: 0x0600ABFF RID: 44031 RVA: 0x00405234 File Offset: 0x00403434
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string ArgsToString(string[] args)
 	{
@@ -860,7 +860,7 @@ public sealed class vp_ComponentPreset
 		return text;
 	}
 
-	// Token: 0x0600ABC7 RID: 43975 RVA: 0x00402A94 File Offset: 0x00400C94
+	// Token: 0x0600AC00 RID: 44032 RVA: 0x00405274 File Offset: 0x00403474
 	public Type GetFieldType(string fieldName)
 	{
 		Type type = null;
@@ -875,7 +875,7 @@ public sealed class vp_ComponentPreset
 		return type;
 	}
 
-	// Token: 0x0600ABC8 RID: 43976 RVA: 0x00402B04 File Offset: 0x00400D04
+	// Token: 0x0600AC01 RID: 44033 RVA: 0x004052E4 File Offset: 0x004034E4
 	public object GetFieldValue(string fieldName)
 	{
 		object obj = null;
@@ -889,7 +889,7 @@ public sealed class vp_ComponentPreset
 		return obj;
 	}
 
-	// Token: 0x0600ABC9 RID: 43977 RVA: 0x00402B74 File Offset: 0x00400D74
+	// Token: 0x0600AC02 RID: 44034 RVA: 0x00405354 File Offset: 0x00403554
 	public void SetFieldValue(string fieldName, object value)
 	{
 		foreach (vp_ComponentPreset.Field field in this.m_Fields)
@@ -902,7 +902,7 @@ public sealed class vp_ComponentPreset
 		}
 	}
 
-	// Token: 0x0600ABCA RID: 43978 RVA: 0x00402BE4 File Offset: 0x00400DE4
+	// Token: 0x0600AC03 RID: 44035 RVA: 0x004053C4 File Offset: 0x004035C4
 	public static string ExtractFilenameFromPath(string path)
 	{
 		int num = Math.Max(path.LastIndexOf('/'), path.LastIndexOf('\\'));
@@ -917,7 +917,7 @@ public sealed class vp_ComponentPreset
 		return path.Substring(num + 1, path.Length - num - 1);
 	}
 
-	// Token: 0x0600ABCB RID: 43979 RVA: 0x00402C34 File Offset: 0x00400E34
+	// Token: 0x0600AC04 RID: 44036 RVA: 0x00405414 File Offset: 0x00403614
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void PresetError(string message)
 	{
@@ -936,7 +936,7 @@ public sealed class vp_ComponentPreset
 		}));
 	}
 
-	// Token: 0x0600ABCC RID: 43980 RVA: 0x00402C8C File Offset: 0x00400E8C
+	// Token: 0x0600AC05 RID: 44037 RVA: 0x0040546C File Offset: 0x0040366C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void PresetWarning(string message)
 	{
@@ -955,7 +955,7 @@ public sealed class vp_ComponentPreset
 		}));
 	}
 
-	// Token: 0x0600ABCD RID: 43981 RVA: 0x00402CE2 File Offset: 0x00400EE2
+	// Token: 0x0600AC06 RID: 44038 RVA: 0x004054C2 File Offset: 0x004036C2
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void Error(string message)
 	{
@@ -966,34 +966,34 @@ public sealed class vp_ComponentPreset
 		Debug.LogError("Error: " + message);
 	}
 
-	// Token: 0x04007F95 RID: 32661
+	// Token: 0x04007FB9 RID: 32697
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string m_FullPath = null;
 
-	// Token: 0x04007F96 RID: 32662
+	// Token: 0x04007FBA RID: 32698
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int m_LineNumber = 0;
 
-	// Token: 0x04007F97 RID: 32663
+	// Token: 0x04007FBB RID: 32699
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Type m_Type = null;
 
-	// Token: 0x04007F98 RID: 32664
+	// Token: 0x04007FBC RID: 32700
 	public static bool LogErrors = true;
 
-	// Token: 0x04007F99 RID: 32665
+	// Token: 0x04007FBD RID: 32701
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static vp_ComponentPreset.ReadMode m_ReadMode = vp_ComponentPreset.ReadMode.Normal;
 
-	// Token: 0x04007F9A RID: 32666
+	// Token: 0x04007FBE RID: 32702
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Type m_ComponentType;
 
-	// Token: 0x04007F9B RID: 32667
+	// Token: 0x04007FBF RID: 32703
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<vp_ComponentPreset.Field> m_Fields = new List<vp_ComponentPreset.Field>();
 
-	// Token: 0x04007F9C RID: 32668
+	// Token: 0x04007FC0 RID: 32704
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<string, string[]> MovedParameters = new Dictionary<string, string[]>
 	{
@@ -1023,33 +1023,33 @@ public sealed class vp_ComponentPreset
 		}
 	};
 
-	// Token: 0x0200156D RID: 5485
+	// Token: 0x02001572 RID: 5490
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum ReadMode
 	{
-		// Token: 0x04007F9E RID: 32670
+		// Token: 0x04007FC2 RID: 32706
 		Normal,
-		// Token: 0x04007F9F RID: 32671
+		// Token: 0x04007FC3 RID: 32707
 		LineComment,
-		// Token: 0x04007FA0 RID: 32672
+		// Token: 0x04007FC4 RID: 32708
 		BlockComment
 	}
 
-	// Token: 0x0200156E RID: 5486
+	// Token: 0x02001573 RID: 5491
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class Field
 	{
-		// Token: 0x0600ABD0 RID: 43984 RVA: 0x00402E0D File Offset: 0x0040100D
+		// Token: 0x0600AC09 RID: 44041 RVA: 0x004055ED File Offset: 0x004037ED
 		public Field(RuntimeFieldHandle fieldHandle, object args)
 		{
 			this.FieldHandle = fieldHandle;
 			this.Args = args;
 		}
 
-		// Token: 0x04007FA1 RID: 32673
+		// Token: 0x04007FC5 RID: 32709
 		public RuntimeFieldHandle FieldHandle;
 
-		// Token: 0x04007FA2 RID: 32674
+		// Token: 0x04007FC6 RID: 32710
 		public object Args;
 	}
 }

@@ -5,8 +5,8 @@ using UnityEngine;
 // Token: 0x0200075F RID: 1887
 public class NavObjectCompassSettings : NavObjectSettings
 {
-	// Token: 0x170005B7 RID: 1463
-	// (get) Token: 0x0600384A RID: 14410 RVA: 0x001713EE File Offset: 0x0016F5EE
+	// Token: 0x170005B6 RID: 1462
+	// (get) Token: 0x06003865 RID: 14437 RVA: 0x00171B66 File Offset: 0x0016FD66
 	public bool ShowVerticalCompassIcons
 	{
 		get
@@ -15,7 +15,7 @@ public class NavObjectCompassSettings : NavObjectSettings
 		}
 	}
 
-	// Token: 0x0600384B RID: 14411 RVA: 0x00171414 File Offset: 0x0016F614
+	// Token: 0x06003866 RID: 14438 RVA: 0x00171B8C File Offset: 0x0016FD8C
 	public override void Init()
 	{
 		base.Init();
@@ -61,62 +61,62 @@ public class NavObjectCompassSettings : NavObjectSettings
 		}
 	}
 
-	// Token: 0x04002E16 RID: 11798
+	// Token: 0x04002E24 RID: 11812
 	public bool IconClamped;
 
-	// Token: 0x04002E17 RID: 11799
+	// Token: 0x04002E25 RID: 11813
 	public float MinCompassIconScale = 0.5f;
 
-	// Token: 0x04002E18 RID: 11800
+	// Token: 0x04002E26 RID: 11814
 	public float MaxCompassIconScale = 1.25f;
 
-	// Token: 0x04002E19 RID: 11801
+	// Token: 0x04002E27 RID: 11815
 	public float MaxScaleDistance = -1f;
 
-	// Token: 0x04002E1A RID: 11802
+	// Token: 0x04002E28 RID: 11816
 	public float MinFadePercent = -1f;
 
-	// Token: 0x04002E1B RID: 11803
+	// Token: 0x04002E29 RID: 11817
 	public string UpSpriteName = "";
 
-	// Token: 0x04002E1C RID: 11804
+	// Token: 0x04002E2A RID: 11818
 	public string DownSpriteName = "";
 
-	// Token: 0x04002E1D RID: 11805
+	// Token: 0x04002E2B RID: 11819
 	public float ShowUpOffset = 3f;
 
-	// Token: 0x04002E1E RID: 11806
+	// Token: 0x04002E2C RID: 11820
 	public float ShowDownOffset = -2f;
 
-	// Token: 0x04002E1F RID: 11807
+	// Token: 0x04002E2D RID: 11821
 	public int DepthOffset;
 
-	// Token: 0x04002E20 RID: 11808
+	// Token: 0x04002E2E RID: 11822
 	public NavObjectCompassSettings.HotZoneSettings HotZone;
 
 	// Token: 0x02000760 RID: 1888
 	public class HotZoneSettings
 	{
-		// Token: 0x04002E21 RID: 11809
+		// Token: 0x04002E2F RID: 11823
 		public NavObjectCompassSettings.HotZoneSettings.HotZoneTypes HotZoneType;
 
-		// Token: 0x04002E22 RID: 11810
+		// Token: 0x04002E30 RID: 11824
 		public string SpriteName = "";
 
-		// Token: 0x04002E23 RID: 11811
+		// Token: 0x04002E31 RID: 11825
 		public Color Color = Color.white;
 
-		// Token: 0x04002E24 RID: 11812
+		// Token: 0x04002E32 RID: 11826
 		public float CustomDistance = -1f;
 
 		// Token: 0x02000761 RID: 1889
 		public enum HotZoneTypes
 		{
-			// Token: 0x04002E26 RID: 11814
+			// Token: 0x04002E34 RID: 11828
 			None,
-			// Token: 0x04002E27 RID: 11815
+			// Token: 0x04002E35 RID: 11829
 			Treasure,
-			// Token: 0x04002E28 RID: 11816
+			// Token: 0x04002E36 RID: 11830
 			Custom
 		}
 	}

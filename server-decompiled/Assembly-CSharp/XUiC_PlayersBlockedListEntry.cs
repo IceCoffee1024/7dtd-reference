@@ -2,11 +2,11 @@
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E45 RID: 3653
+// Token: 0x02000E47 RID: 3655
 [Preserve]
 public class XUiC_PlayersBlockedListEntry : XUiC_PlayersBlockedListEntryBase
 {
-	// Token: 0x06006FAE RID: 28590 RVA: 0x002B5A1C File Offset: 0x002B3C1C
+	// Token: 0x06006FD3 RID: 28627 RVA: 0x002B6FC8 File Offset: 0x002B51C8
 	[XuiBindEvent("OnPress", "btnUnblockPlayer")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void unblockPlayerPressed(XUiController _sender, int _mouseButton)
@@ -24,7 +24,7 @@ public class XUiC_PlayersBlockedListEntry : XUiC_PlayersBlockedListEntryBase
 		this.BlockList.IsDirty = true;
 	}
 
-	// Token: 0x040054D0 RID: 21712
+	// Token: 0x040054E5 RID: 21733
 	[XuiBindComponent("unblockBtn", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnUnblockPlayer;

@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x0200162F RID: 5679
+// Token: 0x02001634 RID: 5684
 [RequireComponent(typeof(vp_FPPlayerEventHandler))]
 public class vp_FPPlayerDamageHandler : vp_PlayerDamageHandler
 {
-	// Token: 0x170014D3 RID: 5331
-	// (get) Token: 0x0600B155 RID: 45397 RVA: 0x00422822 File Offset: 0x00420A22
+	// Token: 0x170014D9 RID: 5337
+	// (get) Token: 0x0600B18E RID: 45454 RVA: 0x00425002 File Offset: 0x00423202
 	public vp_FPPlayerEventHandler FPPlayer
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -20,8 +20,8 @@ public class vp_FPPlayerDamageHandler : vp_PlayerDamageHandler
 		}
 	}
 
-	// Token: 0x170014D4 RID: 5332
-	// (get) Token: 0x0600B156 RID: 45398 RVA: 0x00422849 File Offset: 0x00420A49
+	// Token: 0x170014DA RID: 5338
+	// (get) Token: 0x0600B18F RID: 45455 RVA: 0x00425029 File Offset: 0x00423229
 	public vp_FPCamera FPCamera
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -35,8 +35,8 @@ public class vp_FPPlayerDamageHandler : vp_PlayerDamageHandler
 		}
 	}
 
-	// Token: 0x170014D5 RID: 5333
-	// (get) Token: 0x0600B157 RID: 45399 RVA: 0x00422870 File Offset: 0x00420A70
+	// Token: 0x170014DB RID: 5339
+	// (get) Token: 0x0600B190 RID: 45456 RVA: 0x00425050 File Offset: 0x00423250
 	public CharacterController CharacterController
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -50,7 +50,7 @@ public class vp_FPPlayerDamageHandler : vp_PlayerDamageHandler
 		}
 	}
 
-	// Token: 0x0600B158 RID: 45400 RVA: 0x0042289C File Offset: 0x00420A9C
+	// Token: 0x0600B191 RID: 45457 RVA: 0x0042507C File Offset: 0x0042327C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnEnable()
 	{
@@ -61,7 +61,7 @@ public class vp_FPPlayerDamageHandler : vp_PlayerDamageHandler
 		this.RefreshColliders();
 	}
 
-	// Token: 0x0600B159 RID: 45401 RVA: 0x004228BE File Offset: 0x00420ABE
+	// Token: 0x0600B192 RID: 45458 RVA: 0x0042509E File Offset: 0x0042329E
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnDisable()
 	{
@@ -71,7 +71,7 @@ public class vp_FPPlayerDamageHandler : vp_PlayerDamageHandler
 		}
 	}
 
-	// Token: 0x0600B15A RID: 45402 RVA: 0x004228DA File Offset: 0x00420ADA
+	// Token: 0x0600B193 RID: 45459 RVA: 0x004250BA File Offset: 0x004232BA
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Update()
 	{
@@ -81,7 +81,7 @@ public class vp_FPPlayerDamageHandler : vp_PlayerDamageHandler
 		}
 	}
 
-	// Token: 0x0600B15B RID: 45403 RVA: 0x0042290C File Offset: 0x00420B0C
+	// Token: 0x0600B194 RID: 45460 RVA: 0x004250EC File Offset: 0x004232EC
 	public override void Damage(float damage)
 	{
 		if (!base.enabled)
@@ -97,7 +97,7 @@ public class vp_FPPlayerDamageHandler : vp_PlayerDamageHandler
 		this.FPPlayer.HeadImpact.Send((global::UnityEngine.Random.value < 0.5f) ? (damage * this.CameraShakeFactor) : (-(damage * this.CameraShakeFactor)));
 	}
 
-	// Token: 0x0600B15C RID: 45404 RVA: 0x00422988 File Offset: 0x00420B88
+	// Token: 0x0600B195 RID: 45461 RVA: 0x00425168 File Offset: 0x00423368
 	public override void Damage(vp_DamageInfo damageInfo)
 	{
 		if (!base.enabled)
@@ -118,7 +118,7 @@ public class vp_FPPlayerDamageHandler : vp_PlayerDamageHandler
 		}
 	}
 
-	// Token: 0x0600B15D RID: 45405 RVA: 0x00422A8B File Offset: 0x00420C8B
+	// Token: 0x0600B196 RID: 45462 RVA: 0x0042526B File Offset: 0x0042346B
 	public override void Die()
 	{
 		base.Die();
@@ -129,7 +129,7 @@ public class vp_FPPlayerDamageHandler : vp_PlayerDamageHandler
 		this.FPPlayer.InputAllowGameplay.Set(false);
 	}
 
-	// Token: 0x0600B15E RID: 45406 RVA: 0x00422AC0 File Offset: 0x00420CC0
+	// Token: 0x0600B197 RID: 45463 RVA: 0x004252A0 File Offset: 0x004234A0
 	public virtual void RefreshColliders()
 	{
 		if (this.CharacterController != null && this.CharacterController.enabled)
@@ -144,7 +144,7 @@ public class vp_FPPlayerDamageHandler : vp_PlayerDamageHandler
 		}
 	}
 
-	// Token: 0x0600B15F RID: 45407 RVA: 0x00422B3C File Offset: 0x00420D3C
+	// Token: 0x0600B198 RID: 45464 RVA: 0x0042531C File Offset: 0x0042351C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Reset()
 	{
@@ -158,44 +158,44 @@ public class vp_FPPlayerDamageHandler : vp_PlayerDamageHandler
 		this.RefreshColliders();
 	}
 
-	// Token: 0x0600B160 RID: 45408 RVA: 0x00422B89 File Offset: 0x00420D89
+	// Token: 0x0600B199 RID: 45465 RVA: 0x00425369 File Offset: 0x00423569
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnStart_Crouch()
 	{
 		this.RefreshColliders();
 	}
 
-	// Token: 0x0600B161 RID: 45409 RVA: 0x00422B89 File Offset: 0x00420D89
+	// Token: 0x0600B19A RID: 45466 RVA: 0x00425369 File Offset: 0x00423569
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnStop_Crouch()
 	{
 		this.RefreshColliders();
 	}
 
-	// Token: 0x04008469 RID: 33897
+	// Token: 0x0400848D RID: 33933
 	public float CameraShakeFactor = 0.02f;
 
-	// Token: 0x0400846A RID: 33898
+	// Token: 0x0400848E RID: 33934
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public float m_DamageAngle;
 
-	// Token: 0x0400846B RID: 33899
+	// Token: 0x0400848F RID: 33935
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float m_DamageAngleFactor = 1f;
 
-	// Token: 0x0400846C RID: 33900
+	// Token: 0x04008490 RID: 33936
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_FPPlayerEventHandler m_FPPlayer;
 
-	// Token: 0x0400846D RID: 33901
+	// Token: 0x04008491 RID: 33937
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_FPCamera m_FPCamera;
 
-	// Token: 0x0400846E RID: 33902
+	// Token: 0x04008492 RID: 33938
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public CharacterController m_CharacterController;

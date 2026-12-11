@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020015DA RID: 5594
+// Token: 0x020015DF RID: 5599
 public class vp_MuzzleFlash : MonoBehaviour
 {
-	// Token: 0x1700145D RID: 5213
-	// (get) Token: 0x0600AE73 RID: 44659 RVA: 0x004118A8 File Offset: 0x0040FAA8
-	// (set) Token: 0x0600AE74 RID: 44660 RVA: 0x004118B0 File Offset: 0x0040FAB0
+	// Token: 0x17001463 RID: 5219
+	// (get) Token: 0x0600AEAC RID: 44716 RVA: 0x00414088 File Offset: 0x00412288
+	// (set) Token: 0x0600AEAD RID: 44717 RVA: 0x00414090 File Offset: 0x00412290
 	public float FadeSpeed
 	{
 		get
@@ -19,9 +19,9 @@ public class vp_MuzzleFlash : MonoBehaviour
 		}
 	}
 
-	// Token: 0x1700145E RID: 5214
-	// (get) Token: 0x0600AE75 RID: 44661 RVA: 0x004118B9 File Offset: 0x0040FAB9
-	// (set) Token: 0x0600AE76 RID: 44662 RVA: 0x004118C1 File Offset: 0x0040FAC1
+	// Token: 0x17001464 RID: 5220
+	// (get) Token: 0x0600AEAE RID: 44718 RVA: 0x00414099 File Offset: 0x00412299
+	// (set) Token: 0x0600AEAF RID: 44719 RVA: 0x004140A1 File Offset: 0x004122A1
 	public bool ForceShow
 	{
 		get
@@ -34,7 +34,7 @@ public class vp_MuzzleFlash : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AE77 RID: 44663 RVA: 0x004118CC File Offset: 0x0040FACC
+	// Token: 0x0600AEB0 RID: 44720 RVA: 0x004140AC File Offset: 0x004122AC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Awake()
 	{
@@ -58,7 +58,7 @@ public class vp_MuzzleFlash : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AE78 RID: 44664 RVA: 0x00411988 File Offset: 0x0040FB88
+	// Token: 0x0600AEB1 RID: 44721 RVA: 0x00414168 File Offset: 0x00412368
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
@@ -69,7 +69,7 @@ public class vp_MuzzleFlash : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AE79 RID: 44665 RVA: 0x004119D4 File Offset: 0x0040FBD4
+	// Token: 0x0600AEB2 RID: 44722 RVA: 0x004141B4 File Offset: 0x004123B4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -99,7 +99,7 @@ public class vp_MuzzleFlash : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AE7A RID: 44666 RVA: 0x00411AB4 File Offset: 0x0040FCB4
+	// Token: 0x0600AEB3 RID: 44723 RVA: 0x00414294 File Offset: 0x00412494
 	public void Show()
 	{
 		this.m_Renderer.enabled = true;
@@ -111,19 +111,19 @@ public class vp_MuzzleFlash : MonoBehaviour
 		this.m_Color.a = 0.5f;
 	}
 
-	// Token: 0x0600AE7B RID: 44667 RVA: 0x00411B08 File Offset: 0x0040FD08
+	// Token: 0x0600AEB4 RID: 44724 RVA: 0x004142E8 File Offset: 0x004124E8
 	public void Shoot()
 	{
 		this.ShootInternal(true);
 	}
 
-	// Token: 0x0600AE7C RID: 44668 RVA: 0x00411B11 File Offset: 0x0040FD11
+	// Token: 0x0600AEB5 RID: 44725 RVA: 0x004142F1 File Offset: 0x004124F1
 	public void ShootLightOnly()
 	{
 		this.ShootInternal(false);
 	}
 
-	// Token: 0x0600AE7D RID: 44669 RVA: 0x00411B1C File Offset: 0x0040FD1C
+	// Token: 0x0600AEB6 RID: 44726 RVA: 0x004142FC File Offset: 0x004124FC
 	public void ShootInternal(bool showMesh)
 	{
 		this.m_Color.a = 0.5f;
@@ -139,48 +139,48 @@ public class vp_MuzzleFlash : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AE7E RID: 44670 RVA: 0x00411B94 File Offset: 0x0040FD94
+	// Token: 0x0600AEB7 RID: 44727 RVA: 0x00414374 File Offset: 0x00412574
 	public void SetFadeSpeed(float fadeSpeed)
 	{
 		this.FadeSpeed = fadeSpeed;
 	}
 
-	// Token: 0x040081B0 RID: 33200
+	// Token: 0x040081D4 RID: 33236
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public float m_FadeSpeed = 0.075f;
 
-	// Token: 0x040081B1 RID: 33201
+	// Token: 0x040081D5 RID: 33237
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public bool m_ForceShow;
 
-	// Token: 0x040081B2 RID: 33202
+	// Token: 0x040081D6 RID: 33238
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Color m_Color = new Color(1f, 1f, 1f, 0f);
 
-	// Token: 0x040081B3 RID: 33203
+	// Token: 0x040081D7 RID: 33239
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Transform m_Transform;
 
-	// Token: 0x040081B4 RID: 33204
+	// Token: 0x040081D8 RID: 33240
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Light m_Light;
 
-	// Token: 0x040081B5 RID: 33205
+	// Token: 0x040081D9 RID: 33241
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public float m_LightIntensity;
 
-	// Token: 0x040081B6 RID: 33206
+	// Token: 0x040081DA RID: 33242
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Renderer m_Renderer;
 
-	// Token: 0x040081B7 RID: 33207
+	// Token: 0x040081DB RID: 33243
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Material m_Material;

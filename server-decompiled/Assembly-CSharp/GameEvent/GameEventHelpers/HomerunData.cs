@@ -6,12 +6,12 @@ using UnityEngine;
 
 namespace GameEvent.GameEventHelpers
 {
-	// Token: 0x020019AE RID: 6574
+	// Token: 0x020019C0 RID: 6592
 	public class HomerunData
 	{
-		// Token: 0x17001986 RID: 6534
-		// (get) Token: 0x0600CA09 RID: 51721 RVA: 0x0049AB2C File Offset: 0x00498D2C
-		// (set) Token: 0x0600CA0A RID: 51722 RVA: 0x0049AB34 File Offset: 0x00498D34
+		// Token: 0x1700199C RID: 6556
+		// (get) Token: 0x0600CA79 RID: 51833 RVA: 0x0049DE08 File Offset: 0x0049C008
+		// (set) Token: 0x0600CA7A RID: 51834 RVA: 0x0049DE10 File Offset: 0x0049C010
 		public int Score
 		{
 			get
@@ -25,7 +25,7 @@ namespace GameEvent.GameEventHelpers
 			}
 		}
 
-		// Token: 0x0600CA0B RID: 51723 RVA: 0x0049AB50 File Offset: 0x00498D50
+		// Token: 0x0600CA7B RID: 51835 RVA: 0x0049DE2C File Offset: 0x0049C02C
 		public HomerunData(EntityPlayer player, float gameTime, string goalEntityNames, List<int> rewardLevels, List<string> rewardEvents, HomerunManager manager, Action completeCallback)
 		{
 			this.Player = player;
@@ -41,7 +41,7 @@ namespace GameEvent.GameEventHelpers
 					EntityPlayer entityPlayer = player.Party.MemberList[i];
 					if (!entityPlayer.Buffs.HasBuff("twitch_buffHomeRun"))
 					{
-						entityPlayer.Buffs.AddBuff("twitch_buffHomeRun", -1, true, false, -1f);
+						entityPlayer.Buffs.AddBuff("twitch_buffHomeRun", -1, true, false, -1f, null);
 					}
 					if (player != entityPlayer)
 					{
@@ -51,7 +51,7 @@ namespace GameEvent.GameEventHelpers
 			}
 			else if (!player.Buffs.HasBuff("twitch_buffHomeRun"))
 			{
-				player.Buffs.AddBuff("twitch_buffHomeRun", -1, true, false, -1f);
+				player.Buffs.AddBuff("twitch_buffHomeRun", -1, true, false, -1f, null);
 			}
 			this.gr = GameEventManager.Current.Random;
 			this.timeRemaining = gameTime;
@@ -59,7 +59,7 @@ namespace GameEvent.GameEventHelpers
 			this.world = GameManager.Instance.World;
 		}
 
-		// Token: 0x0600CA0C RID: 51724 RVA: 0x0049ACA4 File Offset: 0x00498EA4
+		// Token: 0x0600CA7C RID: 51836 RVA: 0x0049DF84 File Offset: 0x0049C184
 		public void SetupEntityIDs(string entityNames)
 		{
 			string[] array = entityNames.Split(',', StringSplitOptions.None);
@@ -80,7 +80,7 @@ namespace GameEvent.GameEventHelpers
 			}
 		}
 
-		// Token: 0x0600CA0D RID: 51725 RVA: 0x0049AD54 File Offset: 0x00498F54
+		// Token: 0x0600CA7D RID: 51837 RVA: 0x0049E034 File Offset: 0x0049C234
 		public bool Update(float deltaTime)
 		{
 			for (int i = this.ScoreDisplays.Count - 1; i >= 0; i--)
@@ -108,7 +108,7 @@ namespace GameEvent.GameEventHelpers
 			{
 				if (!this.Player.Buffs.HasBuff("twitch_buffHomeRunEnding"))
 				{
-					this.Player.Buffs.AddBuff("twitch_buffHomeRunEnding", -1, true, false, -1f);
+					this.Player.Buffs.AddBuff("twitch_buffHomeRunEnding", -1, true, false, -1f, null);
 				}
 				if (this.BuffedPlayers != null)
 				{
@@ -116,7 +116,7 @@ namespace GameEvent.GameEventHelpers
 					{
 						if (!this.BuffedPlayers[k].Buffs.HasBuff("twitch_buffHomeRunEnding"))
 						{
-							this.BuffedPlayers[k].Buffs.AddBuff("twitch_buffHomeRunEnding", -1, true, false, -1f);
+							this.BuffedPlayers[k].Buffs.AddBuff("twitch_buffHomeRunEnding", -1, true, false, -1f, null);
 						}
 					}
 				}
@@ -195,7 +195,7 @@ namespace GameEvent.GameEventHelpers
 			return false;
 		}
 
-		// Token: 0x0600CA0E RID: 51726 RVA: 0x0049B1D4 File Offset: 0x004993D4
+		// Token: 0x0600CA7E RID: 51838 RVA: 0x0049E4B8 File Offset: 0x0049C6B8
 		public void Cleanup()
 		{
 			for (int i = this.ScoreDisplays.Count - 1; i >= 0; i--)
@@ -224,7 +224,7 @@ namespace GameEvent.GameEventHelpers
 			this.GoalControllers.Clear();
 		}
 
-		// Token: 0x0600CA0F RID: 51727 RVA: 0x0049B2C8 File Offset: 0x004994C8
+		// Token: 0x0600CA7F RID: 51839 RVA: 0x0049E5AC File Offset: 0x0049C7AC
 		public void AddScoreDisplay(Vector3 position)
 		{
 			Color tierColor = QualityInfo.GetTierColor(this.currentScoreIndex);
@@ -245,7 +245,7 @@ namespace GameEvent.GameEventHelpers
 			});
 		}
 
-		// Token: 0x0600CA10 RID: 51728 RVA: 0x0049B3C4 File Offset: 0x004995C4
+		// Token: 0x0600CA80 RID: 51840 RVA: 0x0049E6A8 File Offset: 0x0049C8A8
 		public void RemoveScoreDisplay(Vector3 position)
 		{
 			if (this.Player.isEntityRemote)
@@ -261,7 +261,7 @@ namespace GameEvent.GameEventHelpers
 			}
 		}
 
-		// Token: 0x0600CA11 RID: 51729 RVA: 0x0049B480 File Offset: 0x00499680
+		// Token: 0x0600CA81 RID: 51841 RVA: 0x0049E764 File Offset: 0x0049C964
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int GetRewardIndex(int currentIndex, int newScore)
 		{
@@ -274,66 +274,66 @@ namespace GameEvent.GameEventHelpers
 			return currentIndex;
 		}
 
-		// Token: 0x040097F5 RID: 38901
+		// Token: 0x04009860 RID: 39008
 		public List<EntityHomerunGoal> GoalControllers = new List<EntityHomerunGoal>();
 
-		// Token: 0x040097F6 RID: 38902
+		// Token: 0x04009861 RID: 39009
 		public EntityPlayer Player;
 
-		// Token: 0x040097F7 RID: 38903
+		// Token: 0x04009862 RID: 39010
 		public List<EntityPlayer> BuffedPlayers;
 
-		// Token: 0x040097F8 RID: 38904
+		// Token: 0x04009863 RID: 39011
 		public HomerunManager Owner;
 
-		// Token: 0x040097F9 RID: 38905
+		// Token: 0x04009864 RID: 39012
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<int> rewardLevels;
 
-		// Token: 0x040097FA RID: 38906
+		// Token: 0x04009865 RID: 39013
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<string> rewardEvents;
 
-		// Token: 0x040097FB RID: 38907
+		// Token: 0x04009866 RID: 39014
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<int> entityIDs = new List<int>();
 
-		// Token: 0x040097FC RID: 38908
+		// Token: 0x04009867 RID: 39015
 		public float timeRemaining = 120f;
 
-		// Token: 0x040097FD RID: 38909
+		// Token: 0x04009868 RID: 39016
 		public int ExpectedCount = 3;
 
-		// Token: 0x040097FE RID: 38910
+		// Token: 0x04009869 RID: 39017
 		public Action CompleteCallback;
 
-		// Token: 0x040097FF RID: 38911
+		// Token: 0x0400986A RID: 39018
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int currentScoreIndex;
 
-		// Token: 0x04009800 RID: 38912
+		// Token: 0x0400986B RID: 39019
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int score;
 
-		// Token: 0x04009801 RID: 38913
+		// Token: 0x0400986C RID: 39020
 		public List<HomerunData.ScoreDisplay> ScoreDisplays = new List<HomerunData.ScoreDisplay>();
 
-		// Token: 0x04009802 RID: 38914
+		// Token: 0x0400986D RID: 39021
 		[PublicizedFrom(EAccessModifier.Private)]
 		public World world;
 
-		// Token: 0x04009803 RID: 38915
+		// Token: 0x0400986E RID: 39022
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float createTime = 1f;
 
-		// Token: 0x04009804 RID: 38916
+		// Token: 0x0400986F RID: 39023
 		[PublicizedFrom(EAccessModifier.Private)]
 		public GameRandom gr;
 
-		// Token: 0x020019AF RID: 6575
+		// Token: 0x020019C1 RID: 6593
 		public class ScoreDisplay
 		{
-			// Token: 0x0600CA12 RID: 51730 RVA: 0x0049B4BC File Offset: 0x004996BC
+			// Token: 0x0600CA82 RID: 51842 RVA: 0x0049E7A0 File Offset: 0x0049C9A0
 			public ScoreDisplay(int score, Vector3 position, Color color)
 			{
 				this.NavObject = NavObjectManager.Instance.RegisterNavObject("twitch_score", position, "", false, -1, null);
@@ -343,7 +343,7 @@ namespace GameEvent.GameEventHelpers
 				this.NavObject.OverrideColor = color;
 			}
 
-			// Token: 0x0600CA13 RID: 51731 RVA: 0x0049B52E File Offset: 0x0049972E
+			// Token: 0x0600CA83 RID: 51843 RVA: 0x0049E812 File Offset: 0x0049CA12
 			public bool Update(float deltaTime)
 			{
 				this.TimeRemaining -= deltaTime;
@@ -355,7 +355,7 @@ namespace GameEvent.GameEventHelpers
 				return true;
 			}
 
-			// Token: 0x0600CA14 RID: 51732 RVA: 0x0049B554 File Offset: 0x00499754
+			// Token: 0x0600CA84 RID: 51844 RVA: 0x0049E838 File Offset: 0x0049CA38
 			public void Cleanup()
 			{
 				if (this.NavObject != null)
@@ -364,7 +364,7 @@ namespace GameEvent.GameEventHelpers
 				}
 			}
 
-			// Token: 0x0600CA15 RID: 51733 RVA: 0x0049B564 File Offset: 0x00499764
+			// Token: 0x0600CA85 RID: 51845 RVA: 0x0049E848 File Offset: 0x0049CA48
 			[PublicizedFrom(EAccessModifier.Private)]
 			public void RemoveNavObject()
 			{
@@ -373,16 +373,16 @@ namespace GameEvent.GameEventHelpers
 				this.NavObject = null;
 			}
 
-			// Token: 0x04009805 RID: 38917
+			// Token: 0x04009870 RID: 39024
 			public int Score;
 
-			// Token: 0x04009806 RID: 38918
+			// Token: 0x04009871 RID: 39025
 			public NavObject NavObject;
 
-			// Token: 0x04009807 RID: 38919
+			// Token: 0x04009872 RID: 39026
 			public float TimeRemaining = 3f;
 
-			// Token: 0x04009808 RID: 38920
+			// Token: 0x04009873 RID: 39027
 			public HomerunData Owner;
 		}
 	}

@@ -3,11 +3,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02000C2B RID: 3115
+// Token: 0x02000C2C RID: 3116
 public class WorldStats
 {
-	// Token: 0x170009CA RID: 2506
-	// (get) Token: 0x06005E71 RID: 24177 RVA: 0x0024F1A4 File Offset: 0x0024D3A4
+	// Token: 0x170009CB RID: 2507
+	// (get) Token: 0x06005E92 RID: 24210 RVA: 0x00250528 File Offset: 0x0024E728
 	public int TotalVertices
 	{
 		get
@@ -31,8 +31,8 @@ public class WorldStats
 		}
 	}
 
-	// Token: 0x170009CB RID: 2507
-	// (get) Token: 0x06005E72 RID: 24178 RVA: 0x0024F1F8 File Offset: 0x0024D3F8
+	// Token: 0x170009CC RID: 2508
+	// (get) Token: 0x06005E93 RID: 24211 RVA: 0x0025057C File Offset: 0x0024E77C
 	public int TotalTriangles
 	{
 		get
@@ -56,7 +56,7 @@ public class WorldStats
 		}
 	}
 
-	// Token: 0x06005E73 RID: 24179 RVA: 0x0024F249 File Offset: 0x0024D449
+	// Token: 0x06005E94 RID: 24212 RVA: 0x002505CD File Offset: 0x0024E7CD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public WorldStats(WorldStats.MeshStats _blockEntities, WorldStats.MeshStats[] _chunkMeshes, float _lightsVolume)
 	{
@@ -65,7 +65,7 @@ public class WorldStats
 		this.LightsVolume = _lightsVolume;
 	}
 
-	// Token: 0x06005E74 RID: 24180 RVA: 0x0024F268 File Offset: 0x0024D468
+	// Token: 0x06005E95 RID: 24213 RVA: 0x002505EC File Offset: 0x0024E7EC
 	public static WorldStats FromProperties(DynamicProperties _props)
 	{
 		WorldStats.MeshStats meshStats = null;
@@ -91,7 +91,7 @@ public class WorldStats
 		return new WorldStats(meshStats, array, num);
 	}
 
-	// Token: 0x06005E75 RID: 24181 RVA: 0x0024F32C File Offset: 0x0024D52C
+	// Token: 0x06005E96 RID: 24214 RVA: 0x002506B0 File Offset: 0x0024E8B0
 	public DynamicProperties ToProperties()
 	{
 		DynamicProperties dynamicProperties = new DynamicProperties();
@@ -115,7 +115,7 @@ public class WorldStats
 		return dynamicProperties;
 	}
 
-	// Token: 0x06005E76 RID: 24182 RVA: 0x0024F408 File Offset: 0x0024D608
+	// Token: 0x06005E97 RID: 24215 RVA: 0x0025078C File Offset: 0x0024E98C
 	public static WorldStats CaptureWorldStats()
 	{
 		MicroStopwatch microStopwatch = new MicroStopwatch(true);
@@ -176,7 +176,7 @@ public class WorldStats
 		return worldStats;
 	}
 
-	// Token: 0x06005E77 RID: 24183 RVA: 0x0024F648 File Offset: 0x0024D848
+	// Token: 0x06005E98 RID: 24216 RVA: 0x002509CC File Offset: 0x0024EBCC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void calcLightsVolume(GameObject _go, ref float _lightsVolume)
 	{
@@ -192,7 +192,7 @@ public class WorldStats
 		_lightsVolume += 4.1887903f * Mathf.Pow(componentInChildren.lightRange, 3f);
 	}
 
-	// Token: 0x06005E78 RID: 24184 RVA: 0x0024F68C File Offset: 0x0024D88C
+	// Token: 0x06005E99 RID: 24217 RVA: 0x00250A10 File Offset: 0x0024EC10
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void calcComplexityGameObject(GameObject _go, ref int _verts, ref int _tris, bool _onlyActive = true, Chunk _onChunk = null)
 	{
@@ -289,7 +289,7 @@ public class WorldStats
 		_tris += num2;
 	}
 
-	// Token: 0x06005E79 RID: 24185 RVA: 0x0024F8F6 File Offset: 0x0024DAF6
+	// Token: 0x06005E9A RID: 24218 RVA: 0x00250C7A File Offset: 0x0024EE7A
 	public static IEnumerator CaptureCameraStatsCo(XUi _xui)
 	{
 		PrefabEditModeManager.Instance.UpdateMinMax();
@@ -339,26 +339,26 @@ public class WorldStats
 		yield break;
 	}
 
-	// Token: 0x0400497D RID: 18813
+	// Token: 0x04004990 RID: 18832
 	public readonly WorldStats.MeshStats BlockEntities;
 
-	// Token: 0x0400497E RID: 18814
+	// Token: 0x04004991 RID: 18833
 	public readonly WorldStats.MeshStats[] ChunkMeshes;
 
-	// Token: 0x0400497F RID: 18815
+	// Token: 0x04004992 RID: 18834
 	public readonly float LightsVolume;
 
-	// Token: 0x02000C2C RID: 3116
+	// Token: 0x02000C2D RID: 3117
 	public class MeshStats
 	{
-		// Token: 0x06005E7A RID: 24186 RVA: 0x0024F905 File Offset: 0x0024DB05
+		// Token: 0x06005E9B RID: 24219 RVA: 0x00250C89 File Offset: 0x0024EE89
 		public MeshStats(int _vertices, int _triangles)
 		{
 			this.Vertices = _vertices;
 			this.Triangles = _triangles;
 		}
 
-		// Token: 0x06005E7B RID: 24187 RVA: 0x0024F91C File Offset: 0x0024DB1C
+		// Token: 0x06005E9C RID: 24220 RVA: 0x00250CA0 File Offset: 0x0024EEA0
 		public static WorldStats.MeshStats FromProperties(DynamicProperties _props)
 		{
 			int @int = _props.GetInt("Vertices");
@@ -366,7 +366,7 @@ public class WorldStats
 			return new WorldStats.MeshStats(@int, int2);
 		}
 
-		// Token: 0x06005E7C RID: 24188 RVA: 0x0024F948 File Offset: 0x0024DB48
+		// Token: 0x06005E9D RID: 24221 RVA: 0x00250CCC File Offset: 0x0024EECC
 		public DynamicProperties ToProperties()
 		{
 			DynamicProperties dynamicProperties = new DynamicProperties();
@@ -375,10 +375,10 @@ public class WorldStats
 			return dynamicProperties;
 		}
 
-		// Token: 0x04004980 RID: 18816
+		// Token: 0x04004993 RID: 18835
 		public readonly int Vertices;
 
-		// Token: 0x04004981 RID: 18817
+		// Token: 0x04004994 RID: 18836
 		public readonly int Triangles;
 	}
 }

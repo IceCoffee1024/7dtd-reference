@@ -1,16 +1,16 @@
 ﻿using System;
 using System.Diagnostics;
 
-// Token: 0x02000003 RID: 3
+// Token: 0x02000004 RID: 4
 public class MicroStopwatch : Stopwatch
 {
-	// Token: 0x06000016 RID: 22 RVA: 0x000027EA File Offset: 0x000009EA
+	// Token: 0x0600001E RID: 30 RVA: 0x00002A13 File Offset: 0x00000C13
 	public MicroStopwatch()
 		: this(true)
 	{
 	}
 
-	// Token: 0x06000017 RID: 23 RVA: 0x000027F3 File Offset: 0x000009F3
+	// Token: 0x0600001F RID: 31 RVA: 0x00002A1C File Offset: 0x00000C1C
 	public MicroStopwatch(bool _bStart)
 	{
 		if (!Stopwatch.IsHighResolution)
@@ -24,7 +24,7 @@ public class MicroStopwatch : Stopwatch
 	}
 
 	// Token: 0x17000001 RID: 1
-	// (get) Token: 0x06000018 RID: 24 RVA: 0x0000282C File Offset: 0x00000A2C
+	// (get) Token: 0x06000020 RID: 32 RVA: 0x00002A55 File Offset: 0x00000C55
 	public long ElapsedMicroseconds
 	{
 		get
@@ -33,7 +33,7 @@ public class MicroStopwatch : Stopwatch
 		}
 	}
 
-	// Token: 0x06000019 RID: 25 RVA: 0x0000283D File Offset: 0x00000A3D
+	// Token: 0x06000021 RID: 33 RVA: 0x00002A66 File Offset: 0x00000C66
 	public static MicroStopwatch a()
 	{
 		MicroStopwatch microStopwatch = new MicroStopwatch();
@@ -41,13 +41,13 @@ public class MicroStopwatch : Stopwatch
 		return microStopwatch;
 	}
 
-	// Token: 0x0600001A RID: 26 RVA: 0x0000284A File Offset: 0x00000A4A
+	// Token: 0x06000022 RID: 34 RVA: 0x00002A73 File Offset: 0x00000C73
 	public void ResetAndRestart()
 	{
 		base.Reset();
 		base.Start();
 	}
 
-	// Token: 0x04000008 RID: 8
+	// Token: 0x0400000C RID: 12
 	private readonly double microSecPerTick = 1000000.0 / (double)Stopwatch.Frequency;
 }

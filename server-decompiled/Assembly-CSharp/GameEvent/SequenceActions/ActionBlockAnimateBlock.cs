@@ -6,11 +6,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A39 RID: 6713
+	// Token: 0x02001A4B RID: 6731
 	[Preserve]
 	public class ActionBlockAnimateBlock : ActionBaseBlockAction
 	{
-		// Token: 0x0600CC92 RID: 52370 RVA: 0x004A9F5A File Offset: 0x004A815A
+		// Token: 0x0600CD02 RID: 52482 RVA: 0x004AD292 File Offset: 0x004AB492
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BlockChangeInfo UpdateBlock(World world, Vector3i currentPos, BlockValue blockValue)
 		{
@@ -21,7 +21,7 @@ namespace GameEvent.SequenceActions
 			return null;
 		}
 
-		// Token: 0x0600CC93 RID: 52371 RVA: 0x004A9F74 File Offset: 0x004A8174
+		// Token: 0x0600CD03 RID: 52483 RVA: 0x004AD2AC File Offset: 0x004AB4AC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void ProcessChanges(World world, List<BlockChangeInfo> blockChanges)
 		{
@@ -46,7 +46,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CC94 RID: 52372 RVA: 0x004A9FF5 File Offset: 0x004A81F5
+		// Token: 0x0600CD04 RID: 52484 RVA: 0x004AD32D File Offset: 0x004AB52D
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator WaitForBEDTransform(BlockEntityData bed)
 		{
@@ -68,7 +68,7 @@ namespace GameEvent.SequenceActions
 			yield break;
 		}
 
-		// Token: 0x0600CC95 RID: 52373 RVA: 0x004AA00C File Offset: 0x004A820C
+		// Token: 0x0600CD05 RID: 52485 RVA: 0x004AD344 File Offset: 0x004AB544
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void AnimateBlock(BlockEntityData bed)
 		{
@@ -98,7 +98,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CC96 RID: 52374 RVA: 0x004AA13C File Offset: 0x004A833C
+		// Token: 0x0600CD06 RID: 52486 RVA: 0x004AD474 File Offset: 0x004AB674
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -109,7 +109,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseString(ActionBlockAnimateBlock.PropAnimationTrigger, ref this.animationTrigger);
 		}
 
-		// Token: 0x0600CC97 RID: 52375 RVA: 0x004AA1A8 File Offset: 0x004A83A8
+		// Token: 0x0600CD07 RID: 52487 RVA: 0x004AD4E0 File Offset: 0x004AB6E0
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -123,43 +123,43 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009B23 RID: 39715
+		// Token: 0x04009B8E RID: 39822
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string animationBool;
 
-		// Token: 0x04009B24 RID: 39716
+		// Token: 0x04009B8F RID: 39823
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string animationInteger;
 
-		// Token: 0x04009B25 RID: 39717
+		// Token: 0x04009B90 RID: 39824
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string animationTrigger;
 
-		// Token: 0x04009B26 RID: 39718
+		// Token: 0x04009B91 RID: 39825
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool animationBoolValue = true;
 
-		// Token: 0x04009B27 RID: 39719
+		// Token: 0x04009B92 RID: 39826
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public int animationIntegerValue;
 
-		// Token: 0x04009B28 RID: 39720
+		// Token: 0x04009B93 RID: 39827
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropAnimationBool = "animation_bool";
 
-		// Token: 0x04009B29 RID: 39721
+		// Token: 0x04009B94 RID: 39828
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropAnimationBoolValue = "animation_bool_value";
 
-		// Token: 0x04009B2A RID: 39722
+		// Token: 0x04009B95 RID: 39829
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropAnimationInteger = "animation_integer";
 
-		// Token: 0x04009B2B RID: 39723
+		// Token: 0x04009B96 RID: 39830
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropAnimationIntegerValue = "animation_integer_value";
 
-		// Token: 0x04009B2C RID: 39724
+		// Token: 0x04009B97 RID: 39831
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropAnimationTrigger = "animation_trigger";
 	}

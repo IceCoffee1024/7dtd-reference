@@ -4,10 +4,10 @@ using System.Collections.Generic;
 using System.Xml.Linq;
 using UnityEngine;
 
-// Token: 0x02000D3F RID: 3391
+// Token: 0x02000D40 RID: 3392
 public class QualityInfoFromXml : MonoBehaviour
 {
-	// Token: 0x060066A8 RID: 26280 RVA: 0x0028A320 File Offset: 0x00288520
+	// Token: 0x060066C9 RID: 26313 RVA: 0x0028B6B0 File Offset: 0x002898B0
 	public static IEnumerator CreateQualityInfo(XmlFile _xmlFile)
 	{
 		XElement root = _xmlFile.XmlDoc.Root;

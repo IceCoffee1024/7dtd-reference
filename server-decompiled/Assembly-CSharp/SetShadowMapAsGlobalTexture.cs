@@ -2,12 +2,12 @@
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Token: 0x0200139D RID: 5021
+// Token: 0x020013A2 RID: 5026
 [ExecuteInEditMode]
 [RequireComponent(typeof(Light))]
 public class SetShadowMapAsGlobalTexture : MonoBehaviour
 {
-	// Token: 0x06009D92 RID: 40338 RVA: 0x003B8BD8 File Offset: 0x003B6DD8
+	// Token: 0x06009DCB RID: 40395 RVA: 0x003BB134 File Offset: 0x003B9334
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnEnable()
 	{
@@ -15,7 +15,7 @@ public class SetShadowMapAsGlobalTexture : MonoBehaviour
 		this.SetupCommandBuffer();
 	}
 
-	// Token: 0x06009D93 RID: 40339 RVA: 0x003B8BEC File Offset: 0x003B6DEC
+	// Token: 0x06009DCC RID: 40396 RVA: 0x003BB148 File Offset: 0x003B9348
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDisable()
 	{
@@ -23,7 +23,7 @@ public class SetShadowMapAsGlobalTexture : MonoBehaviour
 		this.ReleaseCommandBuffer();
 	}
 
-	// Token: 0x06009D94 RID: 40340 RVA: 0x003B8C08 File Offset: 0x003B6E08
+	// Token: 0x06009DCD RID: 40397 RVA: 0x003BB164 File Offset: 0x003B9364
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetupCommandBuffer()
 	{
@@ -34,27 +34,27 @@ public class SetShadowMapAsGlobalTexture : MonoBehaviour
 		this.lightComponent.AddCommandBuffer(LightEvent.AfterShadowMap, this.commandBuffer);
 	}
 
-	// Token: 0x06009D95 RID: 40341 RVA: 0x003B8C5B File Offset: 0x003B6E5B
+	// Token: 0x06009DCE RID: 40398 RVA: 0x003BB1B7 File Offset: 0x003B93B7
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ReleaseCommandBuffer()
 	{
 		this.commandBuffer.Clear();
 	}
 
-	// Token: 0x04007711 RID: 30481
+	// Token: 0x04007735 RID: 30517
 	public string textureSemanticName = "_SunCascadedShadowMap";
 
-	// Token: 0x04007712 RID: 30482
+	// Token: 0x04007736 RID: 30518
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public RenderTexture shadowMapRenderTexture;
 
-	// Token: 0x04007713 RID: 30483
+	// Token: 0x04007737 RID: 30519
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public CommandBuffer commandBuffer;
 
-	// Token: 0x04007714 RID: 30484
+	// Token: 0x04007738 RID: 30520
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Light lightComponent;

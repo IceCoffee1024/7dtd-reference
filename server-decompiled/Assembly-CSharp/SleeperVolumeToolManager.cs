@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using PrefabVolumes;
 using UnityEngine;
 
-// Token: 0x020013A0 RID: 5024
+// Token: 0x020013A5 RID: 5029
 public static class SleeperVolumeToolManager
 {
-	// Token: 0x170012E4 RID: 4836
-	// (get) Token: 0x06009DDC RID: 40412 RVA: 0x003BA758 File Offset: 0x003B8958
+	// Token: 0x170012EA RID: 4842
+	// (get) Token: 0x06009E15 RID: 40469 RVA: 0x003BCCB4 File Offset: 0x003BAEB4
 	public static SelectionBox SelectedSleeperBox
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -26,7 +26,7 @@ public static class SleeperVolumeToolManager
 		}
 	}
 
-	// Token: 0x06009DDD RID: 40413 RVA: 0x003BA790 File Offset: 0x003B8990
+	// Token: 0x06009E16 RID: 40470 RVA: 0x003BCCEC File Offset: 0x003BAEEC
 	public static void RegisterSleeperBlock(BlockValue _bv, Transform _prefabTrans, Vector3i _position)
 	{
 		BlockSleeper blockSleeper = _bv.Block as BlockSleeper;
@@ -70,7 +70,7 @@ public static class SleeperVolumeToolManager
 		SleeperVolumeToolManager.UpdateSleeperBlockVisuals(blockData, SleeperVolumeToolManager.SelectedSleeperBox);
 	}
 
-	// Token: 0x06009DDE RID: 40414 RVA: 0x003BA910 File Offset: 0x003B8B10
+	// Token: 0x06009E17 RID: 40471 RVA: 0x003BCE6C File Offset: 0x003BB06C
 	public static void UnRegisterSleeperBlock(Vector3i _position)
 	{
 		if (SleeperVolumeToolManager.sleepers == null)
@@ -93,7 +93,7 @@ public static class SleeperVolumeToolManager
 		}
 	}
 
-	// Token: 0x06009DDF RID: 40415 RVA: 0x003BA994 File Offset: 0x003B8B94
+	// Token: 0x06009E18 RID: 40472 RVA: 0x003BCEF0 File Offset: 0x003BB0F0
 	public static void CleanUp()
 	{
 		if (SleeperVolumeToolManager.sleepers != null)
@@ -117,7 +117,7 @@ public static class SleeperVolumeToolManager
 		SleeperVolumeToolManager.ClearSleeperVolumes();
 	}
 
-	// Token: 0x06009DE0 RID: 40416 RVA: 0x003BAA58 File Offset: 0x003B8C58
+	// Token: 0x06009E19 RID: 40473 RVA: 0x003BCFB4 File Offset: 0x003BB1B4
 	public static void RegisterSleeperVolume(SelectionBox _selBox)
 	{
 		if (_selBox == null)
@@ -134,19 +134,19 @@ public static class SleeperVolumeToolManager
 		}
 	}
 
-	// Token: 0x06009DE1 RID: 40417 RVA: 0x003BAA8A File Offset: 0x003B8C8A
+	// Token: 0x06009E1A RID: 40474 RVA: 0x003BCFE6 File Offset: 0x003BB1E6
 	public static void UnRegisterSleeperVolume(SelectionBox _selBox)
 	{
 		SleeperVolumeToolManager.registeredSleeperVolumes.Remove(_selBox);
 	}
 
-	// Token: 0x06009DE2 RID: 40418 RVA: 0x003BAA98 File Offset: 0x003B8C98
+	// Token: 0x06009E1B RID: 40475 RVA: 0x003BCFF4 File Offset: 0x003BB1F4
 	public static void ClearSleeperVolumes()
 	{
 		SleeperVolumeToolManager.registeredSleeperVolumes.Clear();
 	}
 
-	// Token: 0x06009DE3 RID: 40419 RVA: 0x003BAAA4 File Offset: 0x003B8CA4
+	// Token: 0x06009E1C RID: 40476 RVA: 0x003BD000 File Offset: 0x003BB200
 	public static void CheckKeys()
 	{
 		if (!Input.GetKeyDown(KeyCode.RightBracket))
@@ -203,7 +203,7 @@ public static class SleeperVolumeToolManager
 		}
 	}
 
-	// Token: 0x06009DE4 RID: 40420 RVA: 0x003BAC1B File Offset: 0x003B8E1B
+	// Token: 0x06009E1D RID: 40477 RVA: 0x003BD177 File Offset: 0x003BB377
 	public static void SetVisible(bool _visible)
 	{
 		if (_visible)
@@ -214,7 +214,7 @@ public static class SleeperVolumeToolManager
 		SleeperVolumeToolManager.hideSleeperBlocks();
 	}
 
-	// Token: 0x06009DE5 RID: 40421 RVA: 0x003BAC2C File Offset: 0x003B8E2C
+	// Token: 0x06009E1E RID: 40478 RVA: 0x003BD188 File Offset: 0x003BB388
 	public static void SelectionChanged(SelectionBox _selBox)
 	{
 		if (_selBox)
@@ -228,14 +228,14 @@ public static class SleeperVolumeToolManager
 		SleeperVolumeToolManager.UpdateAllVisuals();
 	}
 
-	// Token: 0x06009DE6 RID: 40422 RVA: 0x003BAC64 File Offset: 0x003B8E64
+	// Token: 0x06009E1F RID: 40479 RVA: 0x003BD1C0 File Offset: 0x003BB3C0
 	public static void UpdateAllVisuals()
 	{
 		SleeperVolumeToolManager.UpdateAllSleeperBlockVisuals();
 		SleeperVolumeToolManager.UpdateSleeperVolumeColors();
 	}
 
-	// Token: 0x06009DE7 RID: 40423 RVA: 0x003BAC70 File Offset: 0x003B8E70
+	// Token: 0x06009E20 RID: 40480 RVA: 0x003BD1CC File Offset: 0x003BB3CC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void UpdateSleeperVolumeColors()
 	{
@@ -270,7 +270,7 @@ public static class SleeperVolumeToolManager
 		}
 	}
 
-	// Token: 0x06009DE8 RID: 40424 RVA: 0x003BAD64 File Offset: 0x003B8F64
+	// Token: 0x06009E21 RID: 40481 RVA: 0x003BD2C0 File Offset: 0x003BB4C0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void hideSleeperBlocks()
 	{
@@ -294,7 +294,7 @@ public static class SleeperVolumeToolManager
 		}
 	}
 
-	// Token: 0x06009DE9 RID: 40425 RVA: 0x003BAE18 File Offset: 0x003B9018
+	// Token: 0x06009E22 RID: 40482 RVA: 0x003BD374 File Offset: 0x003BB574
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void UpdateAllSleeperBlockVisuals()
 	{
@@ -315,7 +315,7 @@ public static class SleeperVolumeToolManager
 		}
 	}
 
-	// Token: 0x06009DEA RID: 40426 RVA: 0x003BAEBC File Offset: 0x003B90BC
+	// Token: 0x06009E23 RID: 40483 RVA: 0x003BD418 File Offset: 0x003BB618
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void UpdateSleeperBlockVisuals(SleeperVolumeToolManager.BlockData _data, SelectionBox _selectedBox)
 	{
@@ -384,7 +384,7 @@ public static class SleeperVolumeToolManager
 		}
 	}
 
-	// Token: 0x06009DEB RID: 40427 RVA: 0x003BB0D0 File Offset: 0x003B92D0
+	// Token: 0x06009E24 RID: 40484 RVA: 0x003BD62C File Offset: 0x003BB82C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool InAnyVolume(Vector3i _pos)
 	{
@@ -402,7 +402,7 @@ public static class SleeperVolumeToolManager
 		return false;
 	}
 
-	// Token: 0x06009DEC RID: 40428 RVA: 0x003BB1B0 File Offset: 0x003B93B0
+	// Token: 0x06009E25 RID: 40485 RVA: 0x003BD70C File Offset: 0x003BB90C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void SetMats(Transform _t, Material _mat)
 	{
@@ -415,9 +415,9 @@ public static class SleeperVolumeToolManager
 		}
 	}
 
-	// Token: 0x170012E5 RID: 4837
-	// (get) Token: 0x06009DED RID: 40429 RVA: 0x003BB1FB File Offset: 0x003B93FB
-	// (set) Token: 0x06009DEE RID: 40430 RVA: 0x003BB204 File Offset: 0x003B9404
+	// Token: 0x170012EB RID: 4843
+	// (get) Token: 0x06009E26 RID: 40486 RVA: 0x003BD757 File Offset: 0x003BB957
+	// (set) Token: 0x06009E27 RID: 40487 RVA: 0x003BD760 File Offset: 0x003BB960
 	public static bool XRayMode
 	{
 		get
@@ -440,47 +440,47 @@ public static class SleeperVolumeToolManager
 		}
 	}
 
-	// Token: 0x04007771 RID: 30577
+	// Token: 0x04007795 RID: 30613
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static GameObject GroupGameObject;
 
-	// Token: 0x04007772 RID: 30578
+	// Token: 0x04007796 RID: 30614
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Dictionary<Vector3i, List<SleeperVolumeToolManager.BlockData>> sleepers = new Dictionary<Vector3i, List<SleeperVolumeToolManager.BlockData>>();
 
-	// Token: 0x04007773 RID: 30579
+	// Token: 0x04007797 RID: 30615
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly List<SelectionBox> registeredSleeperVolumes = new List<SelectionBox>();
 
-	// Token: 0x04007774 RID: 30580
+	// Token: 0x04007798 RID: 30616
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool xRayOn = true;
 
-	// Token: 0x04007775 RID: 30581
+	// Token: 0x04007799 RID: 30617
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cActiveIndex = 0;
 
-	// Token: 0x04007776 RID: 30582
+	// Token: 0x0400779A RID: 30618
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cPriorityIndex = 1;
 
-	// Token: 0x04007777 RID: 30583
+	// Token: 0x0400779B RID: 30619
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cNoVolumeIndex = 2;
 
-	// Token: 0x04007778 RID: 30584
+	// Token: 0x0400779C RID: 30620
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cDarkIndex = 3;
 
-	// Token: 0x04007779 RID: 30585
+	// Token: 0x0400779D RID: 30621
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cBanditIndex = 4;
 
-	// Token: 0x0400777A RID: 30586
+	// Token: 0x0400779E RID: 30622
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cInfestedIndex = 5;
 
-	// Token: 0x0400777B RID: 30587
+	// Token: 0x0400779F RID: 30623
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Color[] typeColors = new Color[]
 	{
@@ -492,15 +492,15 @@ public static class SleeperVolumeToolManager
 		new Color(1f, 0.1f, 0.1f)
 	};
 
-	// Token: 0x0400777C RID: 30588
+	// Token: 0x040077A0 RID: 30624
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly List<Material> typeMats = new List<Material>();
 
-	// Token: 0x0400777D RID: 30589
+	// Token: 0x040077A1 RID: 30625
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Color groupSelectedColor = new Color(0.9f, 0.9f, 1f, 0.4f);
 
-	// Token: 0x0400777E RID: 30590
+	// Token: 0x040077A2 RID: 30626
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Color[] groupColors = new Color[]
 	{
@@ -514,25 +514,25 @@ public static class SleeperVolumeToolManager
 		new Color(0.2f, 0.6f, 1f, 0.4f)
 	};
 
-	// Token: 0x0400777F RID: 30591
+	// Token: 0x040077A3 RID: 30627
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static SelectionBox currentSelectionBox;
 
-	// Token: 0x04007780 RID: 30592
+	// Token: 0x040077A4 RID: 30628
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static SelectionBox previousSelectionBox;
 
-	// Token: 0x020013A1 RID: 5025
+	// Token: 0x020013A6 RID: 5030
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class BlockData
 	{
-		// Token: 0x04007781 RID: 30593
+		// Token: 0x040077A5 RID: 30629
 		public BlockSleeper block;
 
-		// Token: 0x04007782 RID: 30594
+		// Token: 0x040077A6 RID: 30630
 		public Transform prefabT;
 
-		// Token: 0x04007783 RID: 30595
+		// Token: 0x040077A7 RID: 30631
 		public Vector3i position;
 	}
 }

@@ -3,8 +3,8 @@
 // Token: 0x02000065 RID: 101
 public class LastAccessHelper
 {
-	// Token: 0x1700002F RID: 47
-	// (get) Token: 0x060001FB RID: 507 RVA: 0x000112B8 File Offset: 0x0000F4B8
+	// Token: 0x1700002E RID: 46
+	// (get) Token: 0x060001FA RID: 506 RVA: 0x000110EC File Offset: 0x0000F2EC
 	public DateTime Time
 	{
 		get
@@ -19,13 +19,13 @@ public class LastAccessHelper
 		}
 	}
 
-	// Token: 0x060001FC RID: 508 RVA: 0x0001130C File Offset: 0x0000F50C
+	// Token: 0x060001FB RID: 507 RVA: 0x00011140 File Offset: 0x0000F340
 	public LastAccessHelper.Scope CreateScope()
 	{
 		return new LastAccessHelper.Scope(this);
 	}
 
-	// Token: 0x060001FD RID: 509 RVA: 0x00011314 File Offset: 0x0000F514
+	// Token: 0x060001FC RID: 508 RVA: 0x00011148 File Offset: 0x0000F348
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Increment()
 	{
@@ -36,7 +36,7 @@ public class LastAccessHelper
 		}
 	}
 
-	// Token: 0x060001FE RID: 510 RVA: 0x0001135C File Offset: 0x0000F55C
+	// Token: 0x060001FD RID: 509 RVA: 0x00011190 File Offset: 0x0000F390
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Decrement()
 	{
@@ -66,14 +66,14 @@ public class LastAccessHelper
 	// Token: 0x02000066 RID: 102
 	public struct Scope : IDisposable
 	{
-		// Token: 0x06000200 RID: 512 RVA: 0x000113DA File Offset: 0x0000F5DA
+		// Token: 0x060001FF RID: 511 RVA: 0x0001120E File Offset: 0x0000F40E
 		public Scope(LastAccessHelper parent)
 		{
 			this.m_parent = parent;
 			this.m_parent.Increment();
 		}
 
-		// Token: 0x06000201 RID: 513 RVA: 0x000113EE File Offset: 0x0000F5EE
+		// Token: 0x06000200 RID: 512 RVA: 0x00011222 File Offset: 0x0000F422
 		public void Dispose()
 		{
 			LastAccessHelper parent = this.m_parent;

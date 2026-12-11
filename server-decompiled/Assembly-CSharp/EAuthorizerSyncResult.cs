@@ -1,14 +1,14 @@
 ﻿using System;
 
-// Token: 0x02000787 RID: 1927
+// Token: 0x02000788 RID: 1928
 public enum EAuthorizerSyncResult
 {
-	// Token: 0x04002F6F RID: 12143
+	// Token: 0x04002F81 RID: 12161
 	WaitAsync,
-	// Token: 0x04002F70 RID: 12144
+	// Token: 0x04002F82 RID: 12162
 	SyncAllow,
-	// Token: 0x04002F71 RID: 12145
+	// Token: 0x04002F83 RID: 12163
 	SyncDeny,
-	// Token: 0x04002F72 RID: 12146
+	// Token: 0x04002F84 RID: 12164
 	SyncFinalAllow
 }

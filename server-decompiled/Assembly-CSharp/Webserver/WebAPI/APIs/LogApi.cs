@@ -7,17 +7,17 @@ using Utf8Json;
 
 namespace Webserver.WebAPI.APIs
 {
-	// Token: 0x02001B30 RID: 6960
+	// Token: 0x02001B42 RID: 6978
 	[Preserve]
 	public class LogApi : AbsRestApi
 	{
-		// Token: 0x0600D144 RID: 53572 RVA: 0x004BCC1F File Offset: 0x004BAE1F
+		// Token: 0x0600D1B4 RID: 53684 RVA: 0x004BFF7F File Offset: 0x004BE17F
 		public LogApi()
 			: base("Log")
 		{
 		}
 
-		// Token: 0x0600D145 RID: 53573 RVA: 0x004BCC2C File Offset: 0x004BAE2C
+		// Token: 0x0600D1B5 RID: 53685 RVA: 0x004BFF8C File Offset: 0x004BE18C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void HandleRestGet(RequestContext _context)
 		{
@@ -67,7 +67,7 @@ namespace Webserver.WebAPI.APIs
 			AbsRestApi.SendEnvelopedResult(_context, ref jsonWriter, HttpStatusCode.OK, null, null, null);
 		}
 
-		// Token: 0x0600D146 RID: 53574 RVA: 0x004BCD74 File Offset: 0x004BAF74
+		// Token: 0x0600D1B6 RID: 53686 RVA: 0x004C00D4 File Offset: 0x004BE2D4
 		public static void WriteLogMessageObject(ref JsonWriter _writer, LogBuffer.LogEntry _logEntry)
 		{
 			_writer.WriteRaw(LogApi.jsonIdKey);
@@ -85,43 +85,43 @@ namespace Webserver.WebAPI.APIs
 			_writer.WriteEndObject();
 		}
 
-		// Token: 0x04009E8C RID: 40588
+		// Token: 0x04009EF7 RID: 40695
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int maxCount = 1000;
 
-		// Token: 0x04009E8D RID: 40589
+		// Token: 0x04009EF8 RID: 40696
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyEntries = JsonWriter.GetEncodedPropertyNameWithBeginObject("entries");
 
-		// Token: 0x04009E8E RID: 40590
+		// Token: 0x04009EF9 RID: 40697
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyFirstLine = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("firstLine");
 
-		// Token: 0x04009E8F RID: 40591
+		// Token: 0x04009EFA RID: 40698
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyLastLine = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("lastLine");
 
-		// Token: 0x04009E90 RID: 40592
+		// Token: 0x04009EFB RID: 40699
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonIdKey = JsonWriter.GetEncodedPropertyNameWithBeginObject("id");
 
-		// Token: 0x04009E91 RID: 40593
+		// Token: 0x04009EFC RID: 40700
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonMsgKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("msg");
 
-		// Token: 0x04009E92 RID: 40594
+		// Token: 0x04009EFD RID: 40701
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonTypeKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("type");
 
-		// Token: 0x04009E93 RID: 40595
+		// Token: 0x04009EFE RID: 40702
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonTraceKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("trace");
 
-		// Token: 0x04009E94 RID: 40596
+		// Token: 0x04009EFF RID: 40703
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonIsotimeKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("isotime");
 
-		// Token: 0x04009E95 RID: 40597
+		// Token: 0x04009F00 RID: 40704
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonUptimeKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("uptime");
 	}

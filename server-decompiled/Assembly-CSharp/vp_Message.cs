@@ -3,18 +3,18 @@ using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine.Scripting;
 
-// Token: 0x02001591 RID: 5521
+// Token: 0x02001596 RID: 5526
 [Preserve]
 public class vp_Message : vp_Event
 {
-	// Token: 0x0600AC86 RID: 44166 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600ACBF RID: 44223 RVA: 0x000027FC File Offset: 0x000009FC
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static void Empty()
 	{
 	}
 
-	// Token: 0x0600AC87 RID: 44167 RVA: 0x00403A11 File Offset: 0x00401C11
+	// Token: 0x0600ACC0 RID: 44224 RVA: 0x004061F1 File Offset: 0x004043F1
 	[Preserve]
 	public vp_Message(string name)
 		: base(name)
@@ -22,7 +22,7 @@ public class vp_Message : vp_Event
 		this.InitFields();
 	}
 
-	// Token: 0x0600AC88 RID: 44168 RVA: 0x00405E00 File Offset: 0x00404000
+	// Token: 0x0600ACC1 RID: 44225 RVA: 0x004085E0 File Offset: 0x004067E0
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void InitFields()
@@ -35,7 +35,7 @@ public class vp_Message : vp_Event
 		this.Send = new vp_Message.Sender(vp_Message.Empty);
 	}
 
-	// Token: 0x0600AC89 RID: 44169 RVA: 0x00405E93 File Offset: 0x00404093
+	// Token: 0x0600ACC2 RID: 44226 RVA: 0x00408673 File Offset: 0x00406873
 	[Preserve]
 	public override void Register(object t, string m, int v)
 	{
@@ -43,7 +43,7 @@ public class vp_Message : vp_Event
 		base.Refresh();
 	}
 
-	// Token: 0x0600AC8A RID: 44170 RVA: 0x00405EC5 File Offset: 0x004040C5
+	// Token: 0x0600ACC3 RID: 44227 RVA: 0x004086A5 File Offset: 0x004068A5
 	[Preserve]
 	public override void Unregister(object t)
 	{
@@ -51,12 +51,12 @@ public class vp_Message : vp_Event
 		base.Refresh();
 	}
 
-	// Token: 0x04007FDC RID: 32732
+	// Token: 0x04008000 RID: 32768
 	[Preserve]
 	public vp_Message.Sender Send;
 
-	// Token: 0x02001592 RID: 5522
-	// (Invoke) Token: 0x0600AC8C RID: 44172
+	// Token: 0x02001597 RID: 5527
+	// (Invoke) Token: 0x0600ACC5 RID: 44229
 	[Preserve]
 	public delegate void Sender();
 }

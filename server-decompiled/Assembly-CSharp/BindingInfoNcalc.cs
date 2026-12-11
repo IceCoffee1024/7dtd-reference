@@ -5,10 +5,10 @@ using System.Text.RegularExpressions;
 using NCalc;
 using Unity.Profiling;
 
-// Token: 0x02001106 RID: 4358
+// Token: 0x02001109 RID: 4361
 public class BindingInfoNcalc : IBindingInstance, IBindingNcalc
 {
-	// Token: 0x06008A39 RID: 35385 RVA: 0x0034D7A0 File Offset: 0x0034B9A0
+	// Token: 0x06008A62 RID: 35426 RVA: 0x0034F18C File Offset: 0x0034D38C
 	public static bool IsFullNcalcBinding(string _input)
 	{
 		if (!BindingInfoNcalc.fullBinding.IsMatch(_input))
@@ -34,7 +34,7 @@ public class BindingInfoNcalc : IBindingInstance, IBindingNcalc
 		return num <= 0;
 	}
 
-	// Token: 0x06008A3A RID: 35386 RVA: 0x0034D800 File Offset: 0x0034BA00
+	// Token: 0x06008A63 RID: 35427 RVA: 0x0034F1EC File Offset: 0x0034D3EC
 	public BindingInfoNcalc(IXUiElement _targetViewOrTween, string _attribute, string _sourceString)
 	{
 		this.targetViewOrTween = _targetViewOrTween;
@@ -150,7 +150,7 @@ public class BindingInfoNcalc : IBindingInstance, IBindingNcalc
 		}
 	}
 
-	// Token: 0x06008A3B RID: 35387 RVA: 0x0034DBAC File Offset: 0x0034BDAC
+	// Token: 0x06008A64 RID: 35428 RVA: 0x0034F598 File Offset: 0x0034D798
 	public void RefreshValue()
 	{
 		if ((this.singleIdentifierBinding && this.variables.Count == 0) || (this.expression == null && !this.singleIdentifierBinding))
@@ -230,14 +230,13 @@ public class BindingInfoNcalc : IBindingInstance, IBindingNcalc
 					object obj2 = this.currentValue;
 					array[num] = ((obj2 != null) ? obj2.GetType().FullName : null);
 					array[4] = this.xuiHierarchy();
-					Log.Error(string.Format(text2, array));
-					Log.Exception(ex);
+					Log.Exception(ex, string.Format(text2, array), "Engine.XUi", new SdtdErrorCodes?(SdtdErrorCodes.XUiBindingError));
 				}
 			}
 		}
 	}
 
-	// Token: 0x06008A3C RID: 35388 RVA: 0x0034DE90 File Offset: 0x0034C090
+	// Token: 0x06008A65 RID: 35429 RVA: 0x0034F884 File Offset: 0x0034DA84
 	[PublicizedFrom(EAccessModifier.Private)]
 	public object evaluateExpression()
 	{
@@ -248,7 +247,7 @@ public class BindingInfoNcalc : IBindingInstance, IBindingNcalc
 		}
 		catch (Exception ex)
 		{
-			Log.Error(string.Concat(new string[]
+			Log.Exception(ex, string.Concat(new string[]
 			{
 				"[XUi] Binding expression can not be evaluated. Binding ",
 				this.attributeName,
@@ -256,14 +255,13 @@ public class BindingInfoNcalc : IBindingInstance, IBindingNcalc
 				this.sourceString,
 				"\" --- hierarchy: ",
 				this.xuiHierarchy()
-			}));
-			Log.Exception(ex);
+			}), "Engine.XUi", new SdtdErrorCodes?(SdtdErrorCodes.XUiBindingError));
 			obj = null;
 		}
 		return obj;
 	}
 
-	// Token: 0x06008A3D RID: 35389 RVA: 0x0034DF0C File Offset: 0x0034C10C
+	// Token: 0x06008A66 RID: 35430 RVA: 0x0034F908 File Offset: 0x0034DB08
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void nCalcEvaluateParameter(string _name, ParameterArgs _args)
 	{
@@ -274,14 +272,14 @@ public class BindingInfoNcalc : IBindingInstance, IBindingNcalc
 		}
 	}
 
-	// Token: 0x06008A3E RID: 35390 RVA: 0x0034DF2B File Offset: 0x0034C12B
+	// Token: 0x06008A67 RID: 35431 RVA: 0x0034F927 File Offset: 0x0034DB27
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void nCalcEvaluateFunction(string _name, FunctionArgs _args, bool _ignoreCase)
 	{
 		BindingNcalcFunctions.EvaluateFunc(this, _name, _args);
 	}
 
-	// Token: 0x06008A3F RID: 35391 RVA: 0x0034DF38 File Offset: 0x0034C138
+	// Token: 0x06008A68 RID: 35432 RVA: 0x0034F934 File Offset: 0x0034DB34
 	public bool FindParameter(string _name, out object _value)
 	{
 		if (this.expressionParamDict.TryGetValue(_name, out _value))
@@ -326,15 +324,15 @@ public class BindingInfoNcalc : IBindingInstance, IBindingNcalc
 		return false;
 	}
 
-	// Token: 0x06008A40 RID: 35392 RVA: 0x0034E033 File Offset: 0x0034C233
+	// Token: 0x06008A69 RID: 35433 RVA: 0x0034FA2F File Offset: 0x0034DC2F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string xuiHierarchy()
 	{
 		return this.targetViewOrTween.GetXuiHierarchy();
 	}
 
-	// Token: 0x17001033 RID: 4147
-	// (get) Token: 0x06008A41 RID: 35393 RVA: 0x0034E040 File Offset: 0x0034C240
+	// Token: 0x17001036 RID: 4150
+	// (get) Token: 0x06008A6A RID: 35434 RVA: 0x0034FA3C File Offset: 0x0034DC3C
 	public string SourceText
 	{
 		get
@@ -343,8 +341,8 @@ public class BindingInfoNcalc : IBindingInstance, IBindingNcalc
 		}
 	}
 
-	// Token: 0x17001034 RID: 4148
-	// (get) Token: 0x06008A42 RID: 35394 RVA: 0x0034E048 File Offset: 0x0034C248
+	// Token: 0x17001037 RID: 4151
+	// (get) Token: 0x06008A6B RID: 35435 RVA: 0x0034FA44 File Offset: 0x0034DC44
 	public IXUiElement TargetElement
 	{
 		get
@@ -353,24 +351,24 @@ public class BindingInfoNcalc : IBindingInstance, IBindingNcalc
 		}
 	}
 
-	// Token: 0x17001035 RID: 4149
-	// (get) Token: 0x06008A43 RID: 35395 RVA: 0x0034E050 File Offset: 0x0034C250
+	// Token: 0x17001038 RID: 4152
+	// (get) Token: 0x06008A6C RID: 35436 RVA: 0x0034FA4C File Offset: 0x0034DC4C
 	public bool IsInitializing { get; }
 
-	// Token: 0x06008A44 RID: 35396 RVA: 0x0034E058 File Offset: 0x0034C258
+	// Token: 0x06008A6D RID: 35437 RVA: 0x0034FA54 File Offset: 0x0034DC54
 	public void SetIndeterministic()
 	{
 		this.usesIndeterministicFunctions = true;
 	}
 
-	// Token: 0x06008A45 RID: 35397 RVA: 0x0034E061 File Offset: 0x0034C261
+	// Token: 0x06008A6E RID: 35438 RVA: 0x0034FA5D File Offset: 0x0034DC5D
 	public bool RegisterVariable(BindingInfoNcalc.VariableStateAbs _var)
 	{
 		this.variables.Add(_var);
 		return true;
 	}
 
-	// Token: 0x06008A47 RID: 35399 RVA: 0x0034E09C File Offset: 0x0034C29C
+	// Token: 0x06008A70 RID: 35440 RVA: 0x0034FA98 File Offset: 0x0034DC98
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void <.ctor>g__BindToController|16_0()
@@ -389,107 +387,107 @@ public class BindingInfoNcalc : IBindingInstance, IBindingNcalc
 		}
 	}
 
-	// Token: 0x040066ED RID: 26349
+	// Token: 0x04006703 RID: 26371
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly IXUiElement targetViewOrTween;
 
-	// Token: 0x040066EE RID: 26350
+	// Token: 0x04006704 RID: 26372
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly string attributeName;
 
-	// Token: 0x040066EF RID: 26351
+	// Token: 0x04006705 RID: 26373
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly string sourceString;
 
-	// Token: 0x040066F0 RID: 26352
+	// Token: 0x04006706 RID: 26374
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly IXUiElement targetParsingElement;
 
-	// Token: 0x040066F1 RID: 26353
+	// Token: 0x04006707 RID: 26375
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XuiParsingDelegate targetParsingDelegate;
 
-	// Token: 0x040066F2 RID: 26354
+	// Token: 0x04006708 RID: 26376
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<BindingInfoNcalc.VariableStateAbs> variables = new List<BindingInfoNcalc.VariableStateAbs>();
 
-	// Token: 0x040066F3 RID: 26355
+	// Token: 0x04006709 RID: 26377
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<string, object> expressionParamDict = new Dictionary<string, object>(StringComparer.Ordinal);
 
-	// Token: 0x040066F4 RID: 26356
+	// Token: 0x0400670A RID: 26378
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Expression expression;
 
-	// Token: 0x040066F5 RID: 26357
+	// Token: 0x0400670B RID: 26379
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly bool singleIdentifierBinding;
 
-	// Token: 0x040066F6 RID: 26358
+	// Token: 0x0400670C RID: 26380
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool usesIndeterministicFunctions;
 
-	// Token: 0x040066F7 RID: 26359
+	// Token: 0x0400670D RID: 26381
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int boundToControllers;
 
-	// Token: 0x040066F8 RID: 26360
+	// Token: 0x0400670E RID: 26382
 	[PublicizedFrom(EAccessModifier.Private)]
 	public object currentValue;
 
-	// Token: 0x040066F9 RID: 26361
+	// Token: 0x0400670F RID: 26383
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Regex fullBinding = new Regex("^\\{%.*\\}$", RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
-	// Token: 0x040066FA RID: 26362
+	// Token: 0x04006710 RID: 26384
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Regex singleIdentifierExpression = new Regex("^\\s*([a-zA-Z]\\w*)\\s*$", RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
-	// Token: 0x040066FB RID: 26363
+	// Token: 0x04006711 RID: 26385
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly ProfilerMarker pmCtor = new ProfilerMarker("BindingInfoNcalc.ctor");
 
-	// Token: 0x040066FC RID: 26364
+	// Token: 0x04006712 RID: 26386
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly ProfilerMarker pmRefreshValueComplete = new ProfilerMarker("BindingInfoNcalc.RefreshValue");
 
-	// Token: 0x040066FD RID: 26365
+	// Token: 0x04006713 RID: 26387
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly ProfilerMarker pmRefreshValueCompleteSourceText;
 
-	// Token: 0x040066FE RID: 26366
+	// Token: 0x04006714 RID: 26388
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly ProfilerMarker pmRefreshBindings = new ProfilerMarker("Refresh Bindings");
 
-	// Token: 0x040066FF RID: 26367
+	// Token: 0x04006715 RID: 26389
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly ProfilerMarker pmNcalcEval = new ProfilerMarker("NCalc.Evaluate");
 
-	// Token: 0x04006700 RID: 26368
+	// Token: 0x04006716 RID: 26390
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly ProfilerMarker pmApplyAttribute = new ProfilerMarker("Apply Attribute");
 
-	// Token: 0x02001107 RID: 4359
+	// Token: 0x0200110A RID: 4362
 	public abstract class VariableStateAbs
 	{
-		// Token: 0x17001036 RID: 4150
-		// (get) Token: 0x06008A48 RID: 35400
+		// Token: 0x17001039 RID: 4153
+		// (get) Token: 0x06008A71 RID: 35441
 		public abstract object CurrentValue { get; }
 
-		// Token: 0x06008A49 RID: 35401
+		// Token: 0x06008A72 RID: 35442
 		public abstract bool RefreshValue();
 
-		// Token: 0x06008A4A RID: 35402 RVA: 0x0000640C File Offset: 0x0000460C
+		// Token: 0x06008A73 RID: 35443 RVA: 0x0000640C File Offset: 0x0000460C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public VariableStateAbs()
 		{
 		}
 	}
 
-	// Token: 0x02001108 RID: 4360
+	// Token: 0x0200110B RID: 4363
 	public abstract class VariableStateBinding : BindingInfoNcalc.VariableStateAbs
 	{
-		// Token: 0x06008A4B RID: 35403 RVA: 0x0034E0F6 File Offset: 0x0034C2F6
+		// Token: 0x06008A74 RID: 35444 RVA: 0x0034FAF2 File Offset: 0x0034DCF2
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public VariableStateBinding(string _name, XUiController _controller, Dictionary<string, object> _expressionParamDict)
 		{
@@ -498,23 +496,23 @@ public class BindingInfoNcalc : IBindingInstance, IBindingNcalc
 			this.ExpressionParamDict = _expressionParamDict;
 		}
 
-		// Token: 0x04006702 RID: 26370
+		// Token: 0x04006718 RID: 26392
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public readonly XUiController Controller;
 
-		// Token: 0x04006703 RID: 26371
+		// Token: 0x04006719 RID: 26393
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public readonly string BindingName;
 
-		// Token: 0x04006704 RID: 26372
+		// Token: 0x0400671A RID: 26394
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public readonly Dictionary<string, object> ExpressionParamDict;
 	}
 
-	// Token: 0x02001109 RID: 4361
+	// Token: 0x0200110C RID: 4364
 	public class VariableStateParamBinding : BindingInfoNcalc.VariableStateBinding
 	{
-		// Token: 0x06008A4C RID: 35404 RVA: 0x0034E113 File Offset: 0x0034C313
+		// Token: 0x06008A75 RID: 35445 RVA: 0x0034FB0F File Offset: 0x0034DD0F
 		public VariableStateParamBinding(string _name, XUiController _controller, object _initialValue, XuiBindingDelegate _bindingDelegate, Dictionary<string, object> _expressionParamDict)
 			: base(_name, _controller, _expressionParamDict)
 		{
@@ -523,7 +521,7 @@ public class BindingInfoNcalc : IBindingInstance, IBindingNcalc
 			this.ExpressionParamDict[this.BindingName] = _initialValue;
 		}
 
-		// Token: 0x06008A4D RID: 35405 RVA: 0x0034E140 File Offset: 0x0034C340
+		// Token: 0x06008A76 RID: 35446 RVA: 0x0034FB3C File Offset: 0x0034DD3C
 		public override bool RefreshValue()
 		{
 			object obj = this.bindingDelegate(this.Controller);
@@ -549,14 +547,14 @@ public class BindingInfoNcalc : IBindingInstance, IBindingNcalc
 			return true;
 		}
 
-		// Token: 0x06008A4E RID: 35406 RVA: 0x0034E1E0 File Offset: 0x0034C3E0
+		// Token: 0x06008A77 RID: 35447 RVA: 0x0034FBDC File Offset: 0x0034DDDC
 		public override string ToString()
 		{
 			return string.Format("ParamBinding: {0}='{1}'", this.BindingName, this.currentValue);
 		}
 
-		// Token: 0x17001037 RID: 4151
-		// (get) Token: 0x06008A4F RID: 35407 RVA: 0x0034E1F8 File Offset: 0x0034C3F8
+		// Token: 0x1700103A RID: 4154
+		// (get) Token: 0x06008A78 RID: 35448 RVA: 0x0034FBF4 File Offset: 0x0034DDF4
 		public override object CurrentValue
 		{
 			get
@@ -565,19 +563,19 @@ public class BindingInfoNcalc : IBindingInstance, IBindingNcalc
 			}
 		}
 
-		// Token: 0x04006705 RID: 26373
+		// Token: 0x0400671B RID: 26395
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly XuiBindingDelegate bindingDelegate;
 
-		// Token: 0x04006706 RID: 26374
+		// Token: 0x0400671C RID: 26396
 		[PublicizedFrom(EAccessModifier.Private)]
 		public object currentValue;
 	}
 
-	// Token: 0x0200110A RID: 4362
+	// Token: 0x0200110D RID: 4365
 	public class VariableStateLegacyBinding : BindingInfoNcalc.VariableStateBinding
 	{
-		// Token: 0x06008A50 RID: 35408 RVA: 0x0034E200 File Offset: 0x0034C400
+		// Token: 0x06008A79 RID: 35449 RVA: 0x0034FBFC File Offset: 0x0034DDFC
 		public VariableStateLegacyBinding(string _name, XUiController _controller, string _initialValue, Dictionary<string, object> _expressionParamDict)
 			: base(_name, _controller, _expressionParamDict)
 		{
@@ -585,7 +583,7 @@ public class BindingInfoNcalc : IBindingInstance, IBindingNcalc
 			this.ExpressionParamDict[this.BindingName] = _initialValue;
 		}
 
-		// Token: 0x06008A51 RID: 35409 RVA: 0x0034E228 File Offset: 0x0034C428
+		// Token: 0x06008A7A RID: 35450 RVA: 0x0034FC24 File Offset: 0x0034DE24
 		public override bool RefreshValue()
 		{
 			string text = "";
@@ -610,14 +608,14 @@ public class BindingInfoNcalc : IBindingInstance, IBindingNcalc
 			return true;
 		}
 
-		// Token: 0x06008A52 RID: 35410 RVA: 0x0034E2BC File Offset: 0x0034C4BC
+		// Token: 0x06008A7B RID: 35451 RVA: 0x0034FCB8 File Offset: 0x0034DEB8
 		public override string ToString()
 		{
 			return string.Concat(new string[] { "LegacyBinding: ", this.BindingName, "='", this.currentValue, "'" });
 		}
 
-		// Token: 0x17001038 RID: 4152
-		// (get) Token: 0x06008A53 RID: 35411 RVA: 0x0034E2F3 File Offset: 0x0034C4F3
+		// Token: 0x1700103B RID: 4155
+		// (get) Token: 0x06008A7C RID: 35452 RVA: 0x0034FCEF File Offset: 0x0034DEEF
 		public override object CurrentValue
 		{
 			get
@@ -626,22 +624,22 @@ public class BindingInfoNcalc : IBindingInstance, IBindingNcalc
 			}
 		}
 
-		// Token: 0x04006707 RID: 26375
+		// Token: 0x0400671D RID: 26397
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string currentValue;
 	}
 
-	// Token: 0x0200110B RID: 4363
+	// Token: 0x0200110E RID: 4366
 	public class VariableStateCVar : BindingInfoNcalc.VariableStateAbs
 	{
-		// Token: 0x06008A54 RID: 35412 RVA: 0x0034E2FB File Offset: 0x0034C4FB
+		// Token: 0x06008A7D RID: 35453 RVA: 0x0034FCF7 File Offset: 0x0034DEF7
 		public VariableStateCVar(string _name)
 		{
 			this.cVarName = _name;
 			this.currentValue = 0f;
 		}
 
-		// Token: 0x06008A55 RID: 35413 RVA: 0x0034E318 File Offset: 0x0034C518
+		// Token: 0x06008A7E RID: 35454 RVA: 0x0034FD14 File Offset: 0x0034DF14
 		public override bool RefreshValue()
 		{
 			GameManager instance = GameManager.Instance;
@@ -664,14 +662,14 @@ public class BindingInfoNcalc : IBindingInstance, IBindingNcalc
 			return true;
 		}
 
-		// Token: 0x06008A56 RID: 35414 RVA: 0x0034E37A File Offset: 0x0034C57A
+		// Token: 0x06008A7F RID: 35455 RVA: 0x0034FD76 File Offset: 0x0034DF76
 		public override string ToString()
 		{
 			return string.Format("cVar: {0}={1}", this.cVarName, this.currentValue);
 		}
 
-		// Token: 0x17001039 RID: 4153
-		// (get) Token: 0x06008A57 RID: 35415 RVA: 0x0034E397 File Offset: 0x0034C597
+		// Token: 0x1700103C RID: 4156
+		// (get) Token: 0x06008A80 RID: 35456 RVA: 0x0034FD93 File Offset: 0x0034DF93
 		public override object CurrentValue
 		{
 			get
@@ -680,39 +678,39 @@ public class BindingInfoNcalc : IBindingInstance, IBindingNcalc
 			}
 		}
 
-		// Token: 0x04006708 RID: 26376
+		// Token: 0x0400671E RID: 26398
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly string cVarName;
 
-		// Token: 0x04006709 RID: 26377
+		// Token: 0x0400671F RID: 26399
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float currentValue;
 	}
 
-	// Token: 0x0200110C RID: 4364
+	// Token: 0x0200110F RID: 4367
 	public abstract class VariableStateSimpleLookupAbs : BindingInfoNcalc.VariableStateAbs
 	{
-		// Token: 0x06008A58 RID: 35416
+		// Token: 0x06008A81 RID: 35457
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public abstract object getCurrentValue();
 
-		// Token: 0x1700103A RID: 4154
-		// (get) Token: 0x06008A59 RID: 35417
+		// Token: 0x1700103D RID: 4157
+		// (get) Token: 0x06008A82 RID: 35458
 		public abstract string VarType
 		{
 			[PublicizedFrom(EAccessModifier.Protected)]
 			get;
 		}
 
-		// Token: 0x1700103B RID: 4155
-		// (get) Token: 0x06008A5A RID: 35418
+		// Token: 0x1700103E RID: 4158
+		// (get) Token: 0x06008A83 RID: 35459
 		public abstract string VarName
 		{
 			[PublicizedFrom(EAccessModifier.Protected)]
 			get;
 		}
 
-		// Token: 0x06008A5B RID: 35419 RVA: 0x0034E3A4 File Offset: 0x0034C5A4
+		// Token: 0x06008A84 RID: 35460 RVA: 0x0034FDA0 File Offset: 0x0034DFA0
 		public override bool RefreshValue()
 		{
 			object obj = this.getCurrentValue();
@@ -729,14 +727,14 @@ public class BindingInfoNcalc : IBindingInstance, IBindingNcalc
 			return true;
 		}
 
-		// Token: 0x06008A5C RID: 35420 RVA: 0x0034E40F File Offset: 0x0034C60F
+		// Token: 0x06008A85 RID: 35461 RVA: 0x0034FE0B File Offset: 0x0034E00B
 		public override string ToString()
 		{
 			return string.Format("{0}: {1}={2}", this.VarType, this.VarName, this.currentValue);
 		}
 
-		// Token: 0x1700103C RID: 4156
-		// (get) Token: 0x06008A5D RID: 35421 RVA: 0x0034E42D File Offset: 0x0034C62D
+		// Token: 0x1700103F RID: 4159
+		// (get) Token: 0x06008A86 RID: 35462 RVA: 0x0034FE29 File Offset: 0x0034E029
 		public override object CurrentValue
 		{
 			get
@@ -745,36 +743,36 @@ public class BindingInfoNcalc : IBindingInstance, IBindingNcalc
 			}
 		}
 
-		// Token: 0x06008A5E RID: 35422 RVA: 0x0034E435 File Offset: 0x0034C635
+		// Token: 0x06008A87 RID: 35463 RVA: 0x0034FE31 File Offset: 0x0034E031
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public VariableStateSimpleLookupAbs()
 		{
 		}
 
-		// Token: 0x0400670A RID: 26378
+		// Token: 0x04006720 RID: 26400
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public object currentValue;
 	}
 
-	// Token: 0x0200110D RID: 4365
+	// Token: 0x02001110 RID: 4368
 	public class VariableStateGamePref : BindingInfoNcalc.VariableStateSimpleLookupAbs
 	{
-		// Token: 0x06008A5F RID: 35423 RVA: 0x0034E43D File Offset: 0x0034C63D
+		// Token: 0x06008A88 RID: 35464 RVA: 0x0034FE39 File Offset: 0x0034E039
 		public VariableStateGamePref(EnumGamePrefs _pref)
 		{
 			this.pref = _pref;
 			this.currentValue = this.getCurrentValue();
 		}
 
-		// Token: 0x06008A60 RID: 35424 RVA: 0x0034E458 File Offset: 0x0034C658
+		// Token: 0x06008A89 RID: 35465 RVA: 0x0034FE54 File Offset: 0x0034E054
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override object getCurrentValue()
 		{
 			return GamePrefs.GetObject(this.pref);
 		}
 
-		// Token: 0x1700103D RID: 4157
-		// (get) Token: 0x06008A61 RID: 35425 RVA: 0x0034E465 File Offset: 0x0034C665
+		// Token: 0x17001040 RID: 4160
+		// (get) Token: 0x06008A8A RID: 35466 RVA: 0x0034FE61 File Offset: 0x0034E061
 		public override string VarType
 		{
 			[PublicizedFrom(EAccessModifier.Protected)]
@@ -784,8 +782,8 @@ public class BindingInfoNcalc : IBindingInstance, IBindingNcalc
 			}
 		}
 
-		// Token: 0x1700103E RID: 4158
-		// (get) Token: 0x06008A62 RID: 35426 RVA: 0x0034E46C File Offset: 0x0034C66C
+		// Token: 0x17001041 RID: 4161
+		// (get) Token: 0x06008A8B RID: 35467 RVA: 0x0034FE68 File Offset: 0x0034E068
 		public override string VarName
 		{
 			[PublicizedFrom(EAccessModifier.Protected)]
@@ -795,30 +793,30 @@ public class BindingInfoNcalc : IBindingInstance, IBindingNcalc
 			}
 		}
 
-		// Token: 0x0400670B RID: 26379
+		// Token: 0x04006721 RID: 26401
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly EnumGamePrefs pref;
 	}
 
-	// Token: 0x0200110E RID: 4366
+	// Token: 0x02001111 RID: 4369
 	public class VariableStateGameStat : BindingInfoNcalc.VariableStateSimpleLookupAbs
 	{
-		// Token: 0x06008A63 RID: 35427 RVA: 0x0034E479 File Offset: 0x0034C679
+		// Token: 0x06008A8C RID: 35468 RVA: 0x0034FE75 File Offset: 0x0034E075
 		public VariableStateGameStat(EnumGameStats _stat)
 		{
 			this.stat = _stat;
 			this.currentValue = this.getCurrentValue();
 		}
 
-		// Token: 0x06008A64 RID: 35428 RVA: 0x0034E494 File Offset: 0x0034C694
+		// Token: 0x06008A8D RID: 35469 RVA: 0x0034FE90 File Offset: 0x0034E090
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override object getCurrentValue()
 		{
 			return GameStats.GetObject(this.stat);
 		}
 
-		// Token: 0x1700103F RID: 4159
-		// (get) Token: 0x06008A65 RID: 35429 RVA: 0x0034E4A1 File Offset: 0x0034C6A1
+		// Token: 0x17001042 RID: 4162
+		// (get) Token: 0x06008A8E RID: 35470 RVA: 0x0034FE9D File Offset: 0x0034E09D
 		public override string VarType
 		{
 			[PublicizedFrom(EAccessModifier.Protected)]
@@ -828,8 +826,8 @@ public class BindingInfoNcalc : IBindingInstance, IBindingNcalc
 			}
 		}
 
-		// Token: 0x17001040 RID: 4160
-		// (get) Token: 0x06008A66 RID: 35430 RVA: 0x0034E4A8 File Offset: 0x0034C6A8
+		// Token: 0x17001043 RID: 4163
+		// (get) Token: 0x06008A8F RID: 35471 RVA: 0x0034FEA4 File Offset: 0x0034E0A4
 		public override string VarName
 		{
 			[PublicizedFrom(EAccessModifier.Protected)]
@@ -839,30 +837,30 @@ public class BindingInfoNcalc : IBindingInstance, IBindingNcalc
 			}
 		}
 
-		// Token: 0x0400670C RID: 26380
+		// Token: 0x04006722 RID: 26402
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly EnumGameStats stat;
 	}
 
-	// Token: 0x0200110F RID: 4367
+	// Token: 0x02001112 RID: 4370
 	public class VariableStateGameInfoInt : BindingInfoNcalc.VariableStateSimpleLookupAbs
 	{
-		// Token: 0x06008A67 RID: 35431 RVA: 0x0034E4B5 File Offset: 0x0034C6B5
+		// Token: 0x06008A90 RID: 35472 RVA: 0x0034FEB1 File Offset: 0x0034E0B1
 		public VariableStateGameInfoInt(GameInfoInt _name)
 		{
 			this.name = _name;
 			this.currentValue = this.getCurrentValue();
 		}
 
-		// Token: 0x06008A68 RID: 35432 RVA: 0x0034E4D0 File Offset: 0x0034C6D0
+		// Token: 0x06008A91 RID: 35473 RVA: 0x0034FECC File Offset: 0x0034E0CC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override object getCurrentValue()
 		{
 			return (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer ? SingletonMonoBehaviour<ConnectionManager>.Instance.LocalServerInfo : SingletonMonoBehaviour<ConnectionManager>.Instance.LastGameServerInfo).GetValue(this.name);
 		}
 
-		// Token: 0x17001041 RID: 4161
-		// (get) Token: 0x06008A69 RID: 35433 RVA: 0x0034E504 File Offset: 0x0034C704
+		// Token: 0x17001044 RID: 4164
+		// (get) Token: 0x06008A92 RID: 35474 RVA: 0x0034FF00 File Offset: 0x0034E100
 		public override string VarType
 		{
 			[PublicizedFrom(EAccessModifier.Protected)]
@@ -872,8 +870,8 @@ public class BindingInfoNcalc : IBindingInstance, IBindingNcalc
 			}
 		}
 
-		// Token: 0x17001042 RID: 4162
-		// (get) Token: 0x06008A6A RID: 35434 RVA: 0x0034E50B File Offset: 0x0034C70B
+		// Token: 0x17001045 RID: 4165
+		// (get) Token: 0x06008A93 RID: 35475 RVA: 0x0034FF07 File Offset: 0x0034E107
 		public override string VarName
 		{
 			[PublicizedFrom(EAccessModifier.Protected)]
@@ -883,30 +881,30 @@ public class BindingInfoNcalc : IBindingInstance, IBindingNcalc
 			}
 		}
 
-		// Token: 0x0400670D RID: 26381
+		// Token: 0x04006723 RID: 26403
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly GameInfoInt name;
 	}
 
-	// Token: 0x02001110 RID: 4368
+	// Token: 0x02001113 RID: 4371
 	public class VariableStateGameInfoBool : BindingInfoNcalc.VariableStateSimpleLookupAbs
 	{
-		// Token: 0x06008A6B RID: 35435 RVA: 0x0034E518 File Offset: 0x0034C718
+		// Token: 0x06008A94 RID: 35476 RVA: 0x0034FF14 File Offset: 0x0034E114
 		public VariableStateGameInfoBool(GameInfoBool _name)
 		{
 			this.name = _name;
 			this.currentValue = this.getCurrentValue();
 		}
 
-		// Token: 0x06008A6C RID: 35436 RVA: 0x0034E533 File Offset: 0x0034C733
+		// Token: 0x06008A95 RID: 35477 RVA: 0x0034FF2F File Offset: 0x0034E12F
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override object getCurrentValue()
 		{
 			return (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer ? SingletonMonoBehaviour<ConnectionManager>.Instance.LocalServerInfo : SingletonMonoBehaviour<ConnectionManager>.Instance.LastGameServerInfo).GetValue(this.name);
 		}
 
-		// Token: 0x17001043 RID: 4163
-		// (get) Token: 0x06008A6D RID: 35437 RVA: 0x0034E567 File Offset: 0x0034C767
+		// Token: 0x17001046 RID: 4166
+		// (get) Token: 0x06008A96 RID: 35478 RVA: 0x0034FF63 File Offset: 0x0034E163
 		public override string VarType
 		{
 			[PublicizedFrom(EAccessModifier.Protected)]
@@ -916,8 +914,8 @@ public class BindingInfoNcalc : IBindingInstance, IBindingNcalc
 			}
 		}
 
-		// Token: 0x17001044 RID: 4164
-		// (get) Token: 0x06008A6E RID: 35438 RVA: 0x0034E56E File Offset: 0x0034C76E
+		// Token: 0x17001047 RID: 4167
+		// (get) Token: 0x06008A97 RID: 35479 RVA: 0x0034FF6A File Offset: 0x0034E16A
 		public override string VarName
 		{
 			[PublicizedFrom(EAccessModifier.Protected)]
@@ -927,30 +925,30 @@ public class BindingInfoNcalc : IBindingInstance, IBindingNcalc
 			}
 		}
 
-		// Token: 0x0400670E RID: 26382
+		// Token: 0x04006724 RID: 26404
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly GameInfoBool name;
 	}
 
-	// Token: 0x02001111 RID: 4369
+	// Token: 0x02001114 RID: 4372
 	public class VariableStateGameInfoString : BindingInfoNcalc.VariableStateSimpleLookupAbs
 	{
-		// Token: 0x06008A6F RID: 35439 RVA: 0x0034E57B File Offset: 0x0034C77B
+		// Token: 0x06008A98 RID: 35480 RVA: 0x0034FF77 File Offset: 0x0034E177
 		public VariableStateGameInfoString(GameInfoString _name)
 		{
 			this.name = _name;
 			this.currentValue = this.getCurrentValue();
 		}
 
-		// Token: 0x06008A70 RID: 35440 RVA: 0x0034E596 File Offset: 0x0034C796
+		// Token: 0x06008A99 RID: 35481 RVA: 0x0034FF92 File Offset: 0x0034E192
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override object getCurrentValue()
 		{
 			return (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer ? SingletonMonoBehaviour<ConnectionManager>.Instance.LocalServerInfo : SingletonMonoBehaviour<ConnectionManager>.Instance.LastGameServerInfo).GetValue(this.name);
 		}
 
-		// Token: 0x17001045 RID: 4165
-		// (get) Token: 0x06008A71 RID: 35441 RVA: 0x0034E5C5 File Offset: 0x0034C7C5
+		// Token: 0x17001048 RID: 4168
+		// (get) Token: 0x06008A9A RID: 35482 RVA: 0x0034FFC1 File Offset: 0x0034E1C1
 		public override string VarType
 		{
 			[PublicizedFrom(EAccessModifier.Protected)]
@@ -960,8 +958,8 @@ public class BindingInfoNcalc : IBindingInstance, IBindingNcalc
 			}
 		}
 
-		// Token: 0x17001046 RID: 4166
-		// (get) Token: 0x06008A72 RID: 35442 RVA: 0x0034E5CC File Offset: 0x0034C7CC
+		// Token: 0x17001049 RID: 4169
+		// (get) Token: 0x06008A9B RID: 35483 RVA: 0x0034FFC8 File Offset: 0x0034E1C8
 		public override string VarName
 		{
 			[PublicizedFrom(EAccessModifier.Protected)]
@@ -971,7 +969,7 @@ public class BindingInfoNcalc : IBindingInstance, IBindingNcalc
 			}
 		}
 
-		// Token: 0x0400670F RID: 26383
+		// Token: 0x04006725 RID: 26405
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly GameInfoString name;
 	}

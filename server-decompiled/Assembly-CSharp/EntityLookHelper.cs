@@ -1,15 +1,15 @@
 ﻿using System;
 
-// Token: 0x0200050F RID: 1295
+// Token: 0x0200050E RID: 1294
 public class EntityLookHelper
 {
-	// Token: 0x06002A24 RID: 10788 RVA: 0x00108B8F File Offset: 0x00106D8F
+	// Token: 0x06002A35 RID: 10805 RVA: 0x00108D0F File Offset: 0x00106F0F
 	public EntityLookHelper(EntityAlive _e)
 	{
 		this.entity = _e;
 	}
 
-	// Token: 0x06002A25 RID: 10789 RVA: 0x00108BA0 File Offset: 0x00106DA0
+	// Token: 0x06002A36 RID: 10806 RVA: 0x00108D20 File Offset: 0x00106F20
 	public void onUpdateLook()
 	{
 		if (this.entity.rotation.x > 1f)
@@ -25,7 +25,7 @@ public class EntityLookHelper
 		}
 	}
 
-	// Token: 0x0400200D RID: 8205
+	// Token: 0x04002012 RID: 8210
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityAlive entity;
 }

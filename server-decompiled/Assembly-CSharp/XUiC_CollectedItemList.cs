@@ -4,11 +4,11 @@ using Audio;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F0E RID: 3854
+// Token: 0x02000F10 RID: 3856
 [Preserve]
 public class XUiC_CollectedItemList : XUiController
 {
-	// Token: 0x0600782C RID: 30764 RVA: 0x002D75BC File Offset: 0x002D57BC
+	// Token: 0x06007851 RID: 30801 RVA: 0x002D8C98 File Offset: 0x002D6E98
 	public override void Init()
 	{
 		base.Init();
@@ -18,20 +18,20 @@ public class XUiC_CollectedItemList : XUiController
 		this.xui.CollectedItemList = this;
 	}
 
-	// Token: 0x0600782D RID: 30765 RVA: 0x002D7611 File Offset: 0x002D5811
+	// Token: 0x06007852 RID: 30802 RVA: 0x002D8CED File Offset: 0x002D6EED
 	public override void Cleanup()
 	{
 		base.Cleanup();
 		this.xui.CollectedItemList = null;
 	}
 
-	// Token: 0x0600782E RID: 30766 RVA: 0x002D7625 File Offset: 0x002D5825
+	// Token: 0x06007853 RID: 30803 RVA: 0x002D8D01 File Offset: 0x002D6F01
 	public void AddRemoveItemQueueEntry(ItemStack stack)
 	{
 		this.removeItemQueue.Add(stack);
 	}
 
-	// Token: 0x0600782F RID: 30767 RVA: 0x002D7634 File Offset: 0x002D5834
+	// Token: 0x06007854 RID: 30804 RVA: 0x002D8D10 File Offset: 0x002D6F10
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -62,14 +62,14 @@ public class XUiC_CollectedItemList : XUiController
 		}
 	}
 
-	// Token: 0x06007830 RID: 30768 RVA: 0x002D772C File Offset: 0x002D592C
+	// Token: 0x06007855 RID: 30805 RVA: 0x002D8E08 File Offset: 0x002D7008
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.PrefabItems.gameObject.SetActive(false);
 	}
 
-	// Token: 0x06007831 RID: 30769 RVA: 0x002D7748 File Offset: 0x002D5948
+	// Token: 0x06007856 RID: 30806 RVA: 0x002D8E24 File Offset: 0x002D7024
 	public void AddIconNotification(string iconNotifier, int count = 1, bool _bAddOnlyIfNotExisting = false)
 	{
 		if (iconNotifier == string.Empty)
@@ -149,7 +149,7 @@ public class XUiC_CollectedItemList : XUiController
 		}
 	}
 
-	// Token: 0x06007832 RID: 30770 RVA: 0x002D7A48 File Offset: 0x002D5C48
+	// Token: 0x06007857 RID: 30807 RVA: 0x002D9124 File Offset: 0x002D7324
 	public void AddCraftingSkillNotification(ProgressionValue craftingSkill, bool _bAddOnlyIfNotExisting = false)
 	{
 		if (craftingSkill == null)
@@ -225,7 +225,7 @@ public class XUiC_CollectedItemList : XUiController
 		}
 	}
 
-	// Token: 0x06007833 RID: 30771 RVA: 0x002D7D38 File Offset: 0x002D5F38
+	// Token: 0x06007858 RID: 30808 RVA: 0x002D9414 File Offset: 0x002D7614
 	public void AddItemStack(ItemStack _is, bool _bAddOnlyIfNotExisting = false)
 	{
 		if (_is == null)
@@ -351,7 +351,7 @@ public class XUiC_CollectedItemList : XUiController
 		}
 	}
 
-	// Token: 0x06007834 RID: 30772 RVA: 0x002D82B4 File Offset: 0x002D64B4
+	// Token: 0x06007859 RID: 30809 RVA: 0x002D9990 File Offset: 0x002D7B90
 	public void RemoveItemStack(ItemStack _is)
 	{
 		if (_is == null || _is.IsEmpty())
@@ -425,7 +425,7 @@ public class XUiC_CollectedItemList : XUiController
 		}
 	}
 
-	// Token: 0x06007835 RID: 30773 RVA: 0x002D86EC File Offset: 0x002D68EC
+	// Token: 0x0600785A RID: 30810 RVA: 0x002D9DC8 File Offset: 0x002D7FC8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void removeLastEntry(int index = 0)
 	{
@@ -453,7 +453,7 @@ public class XUiC_CollectedItemList : XUiController
 		this.updateEntries();
 	}
 
-	// Token: 0x06007836 RID: 30774 RVA: 0x002D87E8 File Offset: 0x002D69E8
+	// Token: 0x0600785B RID: 30811 RVA: 0x002D9EC4 File Offset: 0x002D80C4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateEntries()
 	{
@@ -479,7 +479,7 @@ public class XUiC_CollectedItemList : XUiController
 		}
 	}
 
-	// Token: 0x06007837 RID: 30775 RVA: 0x002D889E File Offset: 0x002D6A9E
+	// Token: 0x0600785C RID: 30812 RVA: 0x002D9F7A File Offset: 0x002D817A
 	public void SetYOffset(int _yOffset)
 	{
 		if (_yOffset != this.yOffset)
@@ -489,59 +489,59 @@ public class XUiC_CollectedItemList : XUiController
 		}
 	}
 
-	// Token: 0x04005921 RID: 22817
+	// Token: 0x04005936 RID: 22838
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityPlayer localPlayer;
 
-	// Token: 0x04005922 RID: 22818
+	// Token: 0x04005937 RID: 22839
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float height;
 
-	// Token: 0x04005923 RID: 22819
+	// Token: 0x04005938 RID: 22840
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int yOffset;
 
-	// Token: 0x04005924 RID: 22820
+	// Token: 0x04005939 RID: 22841
 	public Transform PrefabItems;
 
-	// Token: 0x04005925 RID: 22821
+	// Token: 0x0400593A RID: 22842
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cItemMax = 12;
 
-	// Token: 0x04005926 RID: 22822
+	// Token: 0x0400593B RID: 22843
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<XUiC_CollectedItemList.Data> items = new List<XUiC_CollectedItemList.Data>();
 
-	// Token: 0x04005927 RID: 22823
+	// Token: 0x0400593C RID: 22844
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<ItemStack> removeItemQueue = new List<ItemStack>();
 
-	// Token: 0x02000F0F RID: 3855
+	// Token: 0x02000F11 RID: 3857
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class Data
 	{
-		// Token: 0x04005928 RID: 22824
+		// Token: 0x0400593D RID: 22845
 		public GameObject Item;
 
-		// Token: 0x04005929 RID: 22825
+		// Token: 0x0400593E RID: 22846
 		public float TimeAdded;
 
-		// Token: 0x0400592A RID: 22826
+		// Token: 0x0400593F RID: 22847
 		public ItemStack ItemStack;
 
-		// Token: 0x0400592B RID: 22827
+		// Token: 0x04005940 RID: 22848
 		public ProgressionValue CraftingSkill;
 
-		// Token: 0x0400592C RID: 22828
+		// Token: 0x04005941 RID: 22849
 		public string uiAtlasIcon;
 
-		// Token: 0x0400592D RID: 22829
+		// Token: 0x04005942 RID: 22850
 		public int count;
 
-		// Token: 0x0400592E RID: 22830
+		// Token: 0x04005943 RID: 22851
 		public bool isNegative;
 
-		// Token: 0x0400592F RID: 22831
+		// Token: 0x04005944 RID: 22852
 		public bool isMissingNotifier;
 	}
 }

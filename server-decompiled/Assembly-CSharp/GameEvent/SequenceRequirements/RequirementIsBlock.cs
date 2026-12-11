@@ -4,23 +4,23 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceRequirements
 {
-	// Token: 0x02001996 RID: 6550
+	// Token: 0x020019A8 RID: 6568
 	[Preserve]
 	public class RequirementIsBlock : BaseRequirement
 	{
-		// Token: 0x0600C995 RID: 51605 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600CA05 RID: 51717 RVA: 0x000027FC File Offset: 0x000009FC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void OnInit()
 		{
 		}
 
-		// Token: 0x0600C996 RID: 51606 RVA: 0x004994CF File Offset: 0x004976CF
+		// Token: 0x0600CA06 RID: 51718 RVA: 0x0049C7AB File Offset: 0x0049A9AB
 		public override bool CanPerform(Entity target)
 		{
 			return this.CheckBlock();
 		}
 
-		// Token: 0x0600C997 RID: 51607 RVA: 0x004994DC File Offset: 0x004976DC
+		// Token: 0x0600CA07 RID: 51719 RVA: 0x0049C7B8 File Offset: 0x0049A9B8
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool CheckBlock()
 		{
@@ -37,7 +37,7 @@ namespace GameEvent.SequenceRequirements
 			return this.Invert;
 		}
 
-		// Token: 0x0600C998 RID: 51608 RVA: 0x00499582 File Offset: 0x00497782
+		// Token: 0x0600CA08 RID: 51720 RVA: 0x0049C85E File Offset: 0x0049AA5E
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -47,7 +47,7 @@ namespace GameEvent.SequenceRequirements
 			}
 		}
 
-		// Token: 0x0600C999 RID: 51609 RVA: 0x004995B3 File Offset: 0x004977B3
+		// Token: 0x0600CA09 RID: 51721 RVA: 0x0049C88F File Offset: 0x0049AA8F
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseRequirement CloneChildSettings()
 		{
@@ -58,11 +58,11 @@ namespace GameEvent.SequenceRequirements
 			};
 		}
 
-		// Token: 0x040097A6 RID: 38822
+		// Token: 0x04009811 RID: 38929
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string BlockName = "";
 
-		// Token: 0x040097A7 RID: 38823
+		// Token: 0x04009812 RID: 38930
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropBlockName = "block_name";
 	}

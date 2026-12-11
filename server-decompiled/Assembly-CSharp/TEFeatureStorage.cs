@@ -10,25 +10,25 @@ using UnityEngine.Scripting;
 [Preserve]
 public class TEFeatureStorage : TEFeatureAbs, IInventory, IItemStackGridHolder, IHasWorldAddress
 {
-	// Token: 0x170000E3 RID: 227
-	// (get) Token: 0x06000BA5 RID: 2981 RVA: 0x00049CB5 File Offset: 0x00047EB5
-	// (set) Token: 0x06000BA6 RID: 2982 RVA: 0x00049CBD File Offset: 0x00047EBD
+	// Token: 0x170000E2 RID: 226
+	// (get) Token: 0x06000BAF RID: 2991 RVA: 0x00049D1D File Offset: 0x00047F1D
+	// (set) Token: 0x06000BB0 RID: 2992 RVA: 0x00049D25 File Offset: 0x00047F25
 	public float LootStageMod
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x170000E4 RID: 228
-	// (get) Token: 0x06000BA7 RID: 2983 RVA: 0x00049CC6 File Offset: 0x00047EC6
-	// (set) Token: 0x06000BA8 RID: 2984 RVA: 0x00049CCE File Offset: 0x00047ECE
+	// Token: 0x170000E3 RID: 227
+	// (get) Token: 0x06000BB1 RID: 2993 RVA: 0x00049D2E File Offset: 0x00047F2E
+	// (set) Token: 0x06000BB2 RID: 2994 RVA: 0x00049D36 File Offset: 0x00047F36
 	public float LootStageBonus
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x06000BA9 RID: 2985 RVA: 0x00049CD8 File Offset: 0x00047ED8
+	// Token: 0x06000BB3 RID: 2995 RVA: 0x00049D40 File Offset: 0x00047F40
 	public override void Init(TileEntityComposite _parent, TileEntityFeatureData _featureData)
 	{
 		base.Init(_parent, _featureData);
@@ -82,7 +82,7 @@ public class TEFeatureStorage : TEFeatureAbs, IInventory, IItemStackGridHolder, 
 		this.itemGrid.SlotChanged += this.OnSlotChanged;
 	}
 
-	// Token: 0x06000BAA RID: 2986 RVA: 0x00049EB0 File Offset: 0x000480B0
+	// Token: 0x06000BB4 RID: 2996 RVA: 0x00049F18 File Offset: 0x00048118
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnSlotChanged(int _index)
 	{
@@ -93,7 +93,7 @@ public class TEFeatureStorage : TEFeatureAbs, IInventory, IItemStackGridHolder, 
 		base.SetModified();
 	}
 
-	// Token: 0x06000BAB RID: 2987 RVA: 0x00049EC4 File Offset: 0x000480C4
+	// Token: 0x06000BB5 RID: 2997 RVA: 0x00049F2C File Offset: 0x0004812C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void CopyFromInternal(TileEntityComposite _other)
 	{
@@ -105,7 +105,7 @@ public class TEFeatureStorage : TEFeatureAbs, IInventory, IItemStackGridHolder, 
 		}
 	}
 
-	// Token: 0x06000BAC RID: 2988 RVA: 0x00049EF9 File Offset: 0x000480F9
+	// Token: 0x06000BB6 RID: 2998 RVA: 0x00049F61 File Offset: 0x00048161
 	public override void OnDestroy()
 	{
 		base.OnDestroy();
@@ -115,7 +115,7 @@ public class TEFeatureStorage : TEFeatureAbs, IInventory, IItemStackGridHolder, 
 		}
 	}
 
-	// Token: 0x06000BAD RID: 2989 RVA: 0x00049F14 File Offset: 0x00048114
+	// Token: 0x06000BB7 RID: 2999 RVA: 0x00049F7C File Offset: 0x0004817C
 	public override void OnAdded(Vector3i _blockPos, BlockValue _blockValue)
 	{
 		base.OnAdded(_blockPos, _blockValue);
@@ -127,7 +127,7 @@ public class TEFeatureStorage : TEFeatureAbs, IInventory, IItemStackGridHolder, 
 		}
 	}
 
-	// Token: 0x06000BAE RID: 2990 RVA: 0x00049F54 File Offset: 0x00048154
+	// Token: 0x06000BB8 RID: 3000 RVA: 0x00049FBC File Offset: 0x000481BC
 	public override void UpgradeDowngradeFrom(TileEntityComposite _other)
 	{
 		base.UpgradeDowngradeFrom(_other);
@@ -155,7 +155,7 @@ public class TEFeatureStorage : TEFeatureAbs, IInventory, IItemStackGridHolder, 
 		}
 	}
 
-	// Token: 0x06000BAF RID: 2991 RVA: 0x00049FFC File Offset: 0x000481FC
+	// Token: 0x06000BB9 RID: 3001 RVA: 0x0004A064 File Offset: 0x00048264
 	public override void ReplacedBy(BlockValue _bvOld, BlockValue _bvNew, TileEntity _teNew)
 	{
 		base.ReplacedBy(_bvOld, _bvNew, _teNew);
@@ -166,7 +166,7 @@ public class TEFeatureStorage : TEFeatureAbs, IInventory, IItemStackGridHolder, 
 		}
 	}
 
-	// Token: 0x06000BB0 RID: 2992 RVA: 0x0004A030 File Offset: 0x00048230
+	// Token: 0x06000BBA RID: 3002 RVA: 0x0004A098 File Offset: 0x00048298
 	public override void Reset(FastTags<TagGroup.Global> _questTags)
 	{
 		base.Reset(_questTags);
@@ -187,7 +187,7 @@ public class TEFeatureStorage : TEFeatureAbs, IInventory, IItemStackGridHolder, 
 		}
 	}
 
-	// Token: 0x06000BB1 RID: 2993 RVA: 0x0004A0A8 File Offset: 0x000482A8
+	// Token: 0x06000BBB RID: 3003 RVA: 0x0004A110 File Offset: 0x00048310
 	public override void UpdateTick(World _world)
 	{
 		base.UpdateTick(_world);
@@ -223,7 +223,7 @@ public class TEFeatureStorage : TEFeatureAbs, IInventory, IItemStackGridHolder, 
 		}
 	}
 
-	// Token: 0x06000BB2 RID: 2994 RVA: 0x0004A1B0 File Offset: 0x000483B0
+	// Token: 0x06000BBC RID: 3004 RVA: 0x0004A218 File Offset: 0x00048418
 	public override string GetActivationText(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityAlive _entityFocusing, string _activateHotkeyMarkup, string _focusedTileEntityName)
 	{
 		base.GetActivationText(_world, _blockPos, _blockValue, _entityFocusing, _activateHotkeyMarkup, _focusedTileEntityName);
@@ -254,14 +254,14 @@ public class TEFeatureStorage : TEFeatureAbs, IInventory, IItemStackGridHolder, 
 		return string.Format(Localization.Get("lootTooltipTouched", false, null), _activateHotkeyMarkup, _focusedTileEntityName);
 	}
 
-	// Token: 0x06000BB3 RID: 2995 RVA: 0x0004A2C7 File Offset: 0x000484C7
+	// Token: 0x06000BBD RID: 3005 RVA: 0x0004A32F File Offset: 0x0004852F
 	public override void InitBlockActivationCommands(Action<BlockActivationCommand, TileEntityComposite.EBlockCommandOrder, TileEntityFeatureData> _addCallback)
 	{
 		base.InitBlockActivationCommands(_addCallback);
 		_addCallback(new BlockActivationCommand("Search", "search", true, false, null), TileEntityComposite.EBlockCommandOrder.Normal, base.FeatureData);
 	}
 
-	// Token: 0x06000BB4 RID: 2996 RVA: 0x0004A2F0 File Offset: 0x000484F0
+	// Token: 0x06000BBE RID: 3006 RVA: 0x0004A358 File Offset: 0x00048558
 	public override bool OnBlockActivated(ReadOnlySpan<char> _commandName, WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityPlayerLocal _player)
 	{
 		base.OnBlockActivated(_commandName, _world, _blockPos, _blockValue, _player);
@@ -279,13 +279,13 @@ public class TEFeatureStorage : TEFeatureAbs, IInventory, IItemStackGridHolder, 
 		return true;
 	}
 
-	// Token: 0x170000E5 RID: 229
-	// (get) Token: 0x06000BB5 RID: 2997 RVA: 0x0004A386 File Offset: 0x00048586
-	// (set) Token: 0x06000BB6 RID: 2998 RVA: 0x0004A38E File Offset: 0x0004858E
+	// Token: 0x170000E4 RID: 228
+	// (get) Token: 0x06000BBF RID: 3007 RVA: 0x0004A3EE File Offset: 0x000485EE
+	// (set) Token: 0x06000BC0 RID: 3008 RVA: 0x0004A3F6 File Offset: 0x000485F6
 	public string lootListName { get; set; }
 
-	// Token: 0x170000E6 RID: 230
-	// (get) Token: 0x06000BB7 RID: 2999 RVA: 0x0004A397 File Offset: 0x00048597
+	// Token: 0x170000E5 RID: 229
+	// (get) Token: 0x06000BC1 RID: 3009 RVA: 0x0004A3FF File Offset: 0x000485FF
 	public ItemStackGrid ItemGrid
 	{
 		get
@@ -294,26 +294,26 @@ public class TEFeatureStorage : TEFeatureAbs, IInventory, IItemStackGridHolder, 
 		}
 	}
 
-	// Token: 0x06000BB8 RID: 3000 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06000BC2 RID: 3010 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public byte GetItemStackGridKey(ItemStackGrid _grid)
 	{
 		return 0;
 	}
 
-	// Token: 0x06000BB9 RID: 3001 RVA: 0x0004A397 File Offset: 0x00048597
+	// Token: 0x06000BC3 RID: 3011 RVA: 0x0004A3FF File Offset: 0x000485FF
 	public ItemStackGrid GetItemStackGrid(byte _key)
 	{
 		return this.itemGrid;
 	}
 
-	// Token: 0x06000BBA RID: 3002 RVA: 0x0004A39F File Offset: 0x0004859F
+	// Token: 0x06000BC4 RID: 3012 RVA: 0x0004A407 File Offset: 0x00048607
 	public void UpdateSlot(int _idx, ItemStack _item)
 	{
 		this.ItemGrid[_idx] = _item;
 		base.Parent.NotifyListeners();
 	}
 
-	// Token: 0x06000BBB RID: 3003 RVA: 0x0004A3BC File Offset: 0x000485BC
+	// Token: 0x06000BC5 RID: 3013 RVA: 0x0004A424 File Offset: 0x00048624
 	public void RemoveItem(ItemValue _itemValue)
 	{
 		for (int i = 0; i < this.ItemGrid.Length; i++)
@@ -325,7 +325,7 @@ public class TEFeatureStorage : TEFeatureAbs, IInventory, IItemStackGridHolder, 
 		}
 	}
 
-	// Token: 0x06000BBC RID: 3004 RVA: 0x0004A40C File Offset: 0x0004860C
+	// Token: 0x06000BC6 RID: 3014 RVA: 0x0004A474 File Offset: 0x00048674
 	public int RemoveItems(ItemValue _itemValue, int _count)
 	{
 		int num = _count;
@@ -357,7 +357,7 @@ public class TEFeatureStorage : TEFeatureAbs, IInventory, IItemStackGridHolder, 
 		return num - _count;
 	}
 
-	// Token: 0x06000BBD RID: 3005 RVA: 0x0004A4F0 File Offset: 0x000486F0
+	// Token: 0x06000BC7 RID: 3015 RVA: 0x0004A558 File Offset: 0x00048758
 	public bool IsEmpty()
 	{
 		for (int i = 0; i < this.ItemGrid.Length; i++)
@@ -370,7 +370,7 @@ public class TEFeatureStorage : TEFeatureAbs, IInventory, IItemStackGridHolder, 
 		return true;
 	}
 
-	// Token: 0x06000BBE RID: 3006 RVA: 0x0004A529 File Offset: 0x00048729
+	// Token: 0x06000BC8 RID: 3016 RVA: 0x0004A591 File Offset: 0x00048791
 	public void SetEmpty()
 	{
 		this.ItemGrid.Clear();
@@ -379,14 +379,14 @@ public class TEFeatureStorage : TEFeatureAbs, IInventory, IItemStackGridHolder, 
 		base.SetModified();
 	}
 
-	// Token: 0x06000BBF RID: 3007 RVA: 0x0004A554 File Offset: 0x00048754
+	// Token: 0x06000BC9 RID: 3017 RVA: 0x0004A5BC File Offset: 0x000487BC
 	public bool ShouldDestroyOnClose()
 	{
 		LootContainer.DestroyOnClose destroyOnClose = LootContainer.GetLootContainer(this.lootListName, true).destroyOnClose;
 		return destroyOnClose == LootContainer.DestroyOnClose.True || (destroyOnClose == LootContainer.DestroyOnClose.Empty && this.IsEmpty());
 	}
 
-	// Token: 0x06000BC0 RID: 3008 RVA: 0x0004A588 File Offset: 0x00048788
+	// Token: 0x06000BCA RID: 3018 RVA: 0x0004A5F0 File Offset: 0x000487F0
 	public bool AddItem(ItemStack _itemStack)
 	{
 		for (int i = 0; i < this.ItemGrid.Length; i++)
@@ -401,7 +401,7 @@ public class TEFeatureStorage : TEFeatureAbs, IInventory, IItemStackGridHolder, 
 		return false;
 	}
 
-	// Token: 0x06000BC1 RID: 3009 RVA: 0x0004A5D0 File Offset: 0x000487D0
+	// Token: 0x06000BCB RID: 3019 RVA: 0x0004A638 File Offset: 0x00048838
 	[return: TupleElementNames(new string[] { "anyMoved", "allMoved" })]
 	public ValueTuple<bool, bool> TryStackItem(int _startIndex, ItemStack _itemStack)
 	{
@@ -429,7 +429,7 @@ public class TEFeatureStorage : TEFeatureAbs, IInventory, IItemStackGridHolder, 
 		return new ValueTuple<bool, bool>(flag, _itemStack.count == 0);
 	}
 
-	// Token: 0x06000BC2 RID: 3010 RVA: 0x0004A698 File Offset: 0x00048898
+	// Token: 0x06000BCC RID: 3020 RVA: 0x0004A700 File Offset: 0x00048900
 	public bool HasItem(ItemValue _item)
 	{
 		for (int i = 0; i < this.ItemGrid.Length; i++)
@@ -442,7 +442,7 @@ public class TEFeatureStorage : TEFeatureAbs, IInventory, IItemStackGridHolder, 
 		return false;
 	}
 
-	// Token: 0x06000BC3 RID: 3011 RVA: 0x0004A6DC File Offset: 0x000488DC
+	// Token: 0x06000BCD RID: 3021 RVA: 0x0004A744 File Offset: 0x00048944
 	public int CountItem(ItemClass _itemClass)
 	{
 		int num = 0;
@@ -456,7 +456,7 @@ public class TEFeatureStorage : TEFeatureAbs, IInventory, IItemStackGridHolder, 
 		return num;
 	}
 
-	// Token: 0x06000BC4 RID: 3012 RVA: 0x0004A730 File Offset: 0x00048930
+	// Token: 0x06000BCE RID: 3022 RVA: 0x0004A798 File Offset: 0x00048998
 	public override void Read(PooledBinaryReader _br, StreamModeRead _eStreamMode)
 	{
 		this.isReading = true;
@@ -470,7 +470,7 @@ public class TEFeatureStorage : TEFeatureAbs, IInventory, IItemStackGridHolder, 
 		}
 	}
 
-	// Token: 0x06000BC5 RID: 3013 RVA: 0x0004A768 File Offset: 0x00048968
+	// Token: 0x06000BCF RID: 3023 RVA: 0x0004A7D0 File Offset: 0x000489D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void readInternal(PooledBinaryReader _br, StreamModeRead _eStreamMode)
 	{
@@ -557,7 +557,7 @@ public class TEFeatureStorage : TEFeatureAbs, IInventory, IItemStackGridHolder, 
 		this.itemGrid.ReadInto(_br, _eStreamMode);
 	}
 
-	// Token: 0x06000BC6 RID: 3014 RVA: 0x0004A94C File Offset: 0x00048B4C
+	// Token: 0x06000BD0 RID: 3024 RVA: 0x0004A9B4 File Offset: 0x00048BB4
 	public override void Write(PooledBinaryWriter _bw, StreamModeWrite _eStreamMode)
 	{
 		base.Write(_bw, _eStreamMode);
@@ -574,7 +574,7 @@ public class TEFeatureStorage : TEFeatureAbs, IInventory, IItemStackGridHolder, 
 		this.itemGrid.Write(_bw, _eStreamMode);
 	}
 
-	// Token: 0x06000BC7 RID: 3015 RVA: 0x0004A9A0 File Offset: 0x00048BA0
+	// Token: 0x06000BD1 RID: 3025 RVA: 0x0004AA08 File Offset: 0x00048C08
 	public override bool OnLockRequestServer(int _lockingPlayerID, PooledBinaryReader _brLocalContext, ushort _channel)
 	{
 		if (!this.itemGrid.PlayerOwned && !this.itemGrid.Touched)
@@ -585,7 +585,7 @@ public class TEFeatureStorage : TEFeatureAbs, IInventory, IItemStackGridHolder, 
 		return true;
 	}
 
-	// Token: 0x06000BC8 RID: 3016 RVA: 0x0004A9FC File Offset: 0x00048BFC
+	// Token: 0x06000BD2 RID: 3026 RVA: 0x0004AA64 File Offset: 0x00048C64
 	public override void OnLockResponseServer(int _lockingPlayerID, PooledBinaryWriter _bwServerContext, ushort _channel)
 	{
 		bool flag = !this.itemGrid.PlayerOwned && !this.itemGrid.Touched;
@@ -598,7 +598,7 @@ public class TEFeatureStorage : TEFeatureAbs, IInventory, IItemStackGridHolder, 
 		this.itemGrid.Write(_bwServerContext, StreamModeWrite.ToClient);
 	}
 
-	// Token: 0x06000BC9 RID: 3017 RVA: 0x0004AA50 File Offset: 0x00048C50
+	// Token: 0x06000BD3 RID: 3027 RVA: 0x0004AAB8 File Offset: 0x00048CB8
 	public override bool OnLockResponseLocal(bool _success, PooledBinaryReader _brServerContext, ushort _channel)
 	{
 		LocalPlayerUI uiforPrimaryPlayer = LocalPlayerUI.GetUIForPrimaryPlayer();
@@ -627,72 +627,72 @@ public class TEFeatureStorage : TEFeatureAbs, IInventory, IItemStackGridHolder, 
 		return true;
 	}
 
-	// Token: 0x06000BCA RID: 3018 RVA: 0x0004AB5A File Offset: 0x00048D5A
+	// Token: 0x06000BD4 RID: 3028 RVA: 0x0004ABC2 File Offset: 0x00048DC2
 	public override void OnUnlockedServer(int _unlockingPlayerId, ushort _channel)
 	{
 		GameManager.Instance.CheckDestroyTileEntity(this, base.ToWorldPos());
 	}
 
-	// Token: 0x04000AAA RID: 2730
+	// Token: 0x04000AAD RID: 2733
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int Version = 20;
 
-	// Token: 0x04000AAB RID: 2731
+	// Token: 0x04000AAE RID: 2734
 	public static string PropLootList = "LootList";
 
-	// Token: 0x04000AAC RID: 2732
+	// Token: 0x04000AAF RID: 2735
 	public static string PropAlternateLootList = "AlternateLootList";
 
-	// Token: 0x04000AAD RID: 2733
+	// Token: 0x04000AB0 RID: 2736
 	public static string PropLootStageMod = "LootStageMod";
 
-	// Token: 0x04000AAE RID: 2734
+	// Token: 0x04000AB1 RID: 2737
 	public static string PropLootStageBonus = "LootStageBonus";
 
-	// Token: 0x04000AAF RID: 2735
+	// Token: 0x04000AB2 RID: 2738
 	public static string PropIsJammed = "IsJammed";
 
-	// Token: 0x04000AB0 RID: 2736
+	// Token: 0x04000AB3 RID: 2739
 	public static string PropIsQuestLoot = "IsQuestLoot";
 
-	// Token: 0x04000AB1 RID: 2737
+	// Token: 0x04000AB4 RID: 2740
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TEFeatureLockable lockFeature;
 
-	// Token: 0x04000AB2 RID: 2738
+	// Token: 0x04000AB5 RID: 2741
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TEFeatureLockPickable lockpickFeature;
 
-	// Token: 0x04000AB5 RID: 2741
+	// Token: 0x04000AB8 RID: 2744
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isJammed;
 
-	// Token: 0x04000AB6 RID: 2742
+	// Token: 0x04000AB9 RID: 2745
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isQuestLoot;
 
-	// Token: 0x04000AB7 RID: 2743
+	// Token: 0x04000ABA RID: 2746
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isReading;
 
-	// Token: 0x04000AB8 RID: 2744
+	// Token: 0x04000ABB RID: 2747
 	public List<TEFeatureStorage.AlternateLootEntry> AlternateLootList;
 
-	// Token: 0x04000AB9 RID: 2745
+	// Token: 0x04000ABC RID: 2748
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<Entity> entityTempList;
 
-	// Token: 0x04000ABB RID: 2747
+	// Token: 0x04000ABE RID: 2750
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemStackGrid itemGrid;
 
 	// Token: 0x02000187 RID: 391
 	public struct AlternateLootEntry
 	{
-		// Token: 0x04000ABC RID: 2748
+		// Token: 0x04000ABF RID: 2751
 		public FastTags<TagGroup.Global> tag;
 
-		// Token: 0x04000ABD RID: 2749
+		// Token: 0x04000AC0 RID: 2752
 		public string lootEntry;
 	}
 }

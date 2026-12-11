@@ -5,8 +5,8 @@ using UnityEngine;
 [AddComponentMenu("NGUI/Examples/UI Equipment Slot")]
 public class UIEquipmentSlot : UIItemSlot
 {
-	// Token: 0x17000017 RID: 23
-	// (get) Token: 0x0600015F RID: 351 RVA: 0x0000ED38 File Offset: 0x0000CF38
+	// Token: 0x17000016 RID: 22
+	// (get) Token: 0x0600015E RID: 350 RVA: 0x0000EB6C File Offset: 0x0000CD6C
 	public override InvGameItem observedItem
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -20,7 +20,7 @@ public class UIEquipmentSlot : UIItemSlot
 		}
 	}
 
-	// Token: 0x06000160 RID: 352 RVA: 0x0000ED5B File Offset: 0x0000CF5B
+	// Token: 0x0600015F RID: 351 RVA: 0x0000EB8F File Offset: 0x0000CD8F
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override InvGameItem Replace(InvGameItem item)
 	{

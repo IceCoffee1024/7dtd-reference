@@ -5,22 +5,22 @@ using SandboxOptions;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E35 RID: 3637
+// Token: 0x02000E37 RID: 3639
 [Preserve]
 public class XUiC_NewContinueGameSettings : XUiController
 {
 	// Token: 0x1400009B RID: 155
-	// (add) Token: 0x06006EE4 RID: 28388 RVA: 0x002B2900 File Offset: 0x002B0B00
-	// (remove) Token: 0x06006EE5 RID: 28389 RVA: 0x002B2938 File Offset: 0x002B0B38
+	// (add) Token: 0x06006F09 RID: 28425 RVA: 0x002B3EAC File Offset: 0x002B20AC
+	// (remove) Token: 0x06006F0A RID: 28426 RVA: 0x002B3EE4 File Offset: 0x002B20E4
 	public event Action SettingsChanged;
 
 	// Token: 0x1400009C RID: 156
-	// (add) Token: 0x06006EE6 RID: 28390 RVA: 0x002B2970 File Offset: 0x002B0B70
-	// (remove) Token: 0x06006EE7 RID: 28391 RVA: 0x002B29A8 File Offset: 0x002B0BA8
+	// (add) Token: 0x06006F0B RID: 28427 RVA: 0x002B3F1C File Offset: 0x002B211C
+	// (remove) Token: 0x06006F0C RID: 28428 RVA: 0x002B3F54 File Offset: 0x002B2154
 	public event Action OpenSandboxSettingsRequested;
 
-	// Token: 0x17000C79 RID: 3193
-	// (get) Token: 0x06006EE8 RID: 28392 RVA: 0x002B29E0 File Offset: 0x002B0BE0
+	// Token: 0x17000C7B RID: 3195
+	// (get) Token: 0x06006F0D RID: 28429 RVA: 0x002B3F8C File Offset: 0x002B218C
 	[XuiXmlBinding("crossplayTooltip")]
 	public string CrossplayTooltip
 	{
@@ -41,9 +41,9 @@ public class XUiC_NewContinueGameSettings : XUiController
 		}
 	}
 
-	// Token: 0x17000C7A RID: 3194
-	// (get) Token: 0x06006EE9 RID: 28393 RVA: 0x002B2A4C File Offset: 0x002B0C4C
-	// (set) Token: 0x06006EEA RID: 28394 RVA: 0x002B2A54 File Offset: 0x002B0C54
+	// Token: 0x17000C7C RID: 3196
+	// (get) Token: 0x06006F0E RID: 28430 RVA: 0x002B3FF8 File Offset: 0x002B21F8
+	// (set) Token: 0x06006F0F RID: 28431 RVA: 0x002B4000 File Offset: 0x002B2200
 	[XuiXmlBinding("port_valid")]
 	public bool PortValid
 	{
@@ -62,7 +62,7 @@ public class XUiC_NewContinueGameSettings : XUiController
 		}
 	}
 
-	// Token: 0x06006EEB RID: 28395 RVA: 0x002B2A70 File Offset: 0x002B0C70
+	// Token: 0x06006F10 RID: 28432 RVA: 0x002B401C File Offset: 0x002B221C
 	public override void Init()
 	{
 		base.Init();
@@ -121,7 +121,7 @@ public class XUiC_NewContinueGameSettings : XUiController
 		}
 	}
 
-	// Token: 0x06006EEC RID: 28396 RVA: 0x002B2BB0 File Offset: 0x002B0DB0
+	// Token: 0x06006F11 RID: 28433 RVA: 0x002B415C File Offset: 0x002B235C
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -145,16 +145,16 @@ public class XUiC_NewContinueGameSettings : XUiController
 		}
 	}
 
-	// Token: 0x06006EED RID: 28397 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x06006F12 RID: 28434 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Option_OnValueChanged(XUiC_GamePrefSelector _uiElement, EnumGamePrefs _gamePref)
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x17000C7B RID: 3195
-	// (get) Token: 0x06006EEE RID: 28398 RVA: 0x002B2CAC File Offset: 0x002B0EAC
-	// (set) Token: 0x06006EEF RID: 28399 RVA: 0x002B2CB4 File Offset: 0x002B0EB4
+	// Token: 0x17000C7D RID: 3197
+	// (get) Token: 0x06006F13 RID: 28435 RVA: 0x002B4258 File Offset: 0x002B2458
+	// (set) Token: 0x06006F14 RID: 28436 RVA: 0x002B4260 File Offset: 0x002B2460
 	[XuiXmlAttribute("sandbox_values_columns", false)]
 	public int SandboxValuesColumns
 	{
@@ -164,9 +164,9 @@ public class XUiC_NewContinueGameSettings : XUiController
 		set;
 	}
 
-	// Token: 0x17000C7C RID: 3196
-	// (get) Token: 0x06006EF0 RID: 28400 RVA: 0x002B2CBD File Offset: 0x002B0EBD
-	// (set) Token: 0x06006EF1 RID: 28401 RVA: 0x002B2CC5 File Offset: 0x002B0EC5
+	// Token: 0x17000C7E RID: 3198
+	// (get) Token: 0x06006F15 RID: 28437 RVA: 0x002B4269 File Offset: 0x002B2469
+	// (set) Token: 0x06006F16 RID: 28438 RVA: 0x002B4271 File Offset: 0x002B2471
 	[XuiXmlAttribute("sandbox_values_template", false)]
 	public string SandBoxValuesTemplate
 	{
@@ -187,9 +187,9 @@ public class XUiC_NewContinueGameSettings : XUiController
 		}
 	}
 
-	// Token: 0x17000C7D RID: 3197
-	// (get) Token: 0x06006EF2 RID: 28402 RVA: 0x002B2CFB File Offset: 0x002B0EFB
-	// (set) Token: 0x06006EF3 RID: 28403 RVA: 0x002B2D03 File Offset: 0x002B0F03
+	// Token: 0x17000C7F RID: 3199
+	// (get) Token: 0x06006F17 RID: 28439 RVA: 0x002B42A7 File Offset: 0x002B24A7
+	// (set) Token: 0x06006F18 RID: 28440 RVA: 0x002B42AF File Offset: 0x002B24AF
 	[XuiXmlAttribute("sandbox_values_template_defaults", false)]
 	public string SandBoxValuesTemplateDefaults
 	{
@@ -210,8 +210,8 @@ public class XUiC_NewContinueGameSettings : XUiController
 		}
 	}
 
-	// Token: 0x17000C7E RID: 3198
-	// (get) Token: 0x06006EF4 RID: 28404 RVA: 0x002B2D39 File Offset: 0x002B0F39
+	// Token: 0x17000C80 RID: 3200
+	// (get) Token: 0x06006F19 RID: 28441 RVA: 0x002B42E5 File Offset: 0x002B24E5
 	[XuiXmlBinding("sandboxvalues")]
 	public Dictionary<string, string> SandboxValues
 	{
@@ -219,7 +219,7 @@ public class XUiC_NewContinueGameSettings : XUiController
 		get;
 	} = new Dictionary<string, string>();
 
-	// Token: 0x06006EF5 RID: 28405 RVA: 0x002B2D41 File Offset: 0x002B0F41
+	// Token: 0x06006F1A RID: 28442 RVA: 0x002B42ED File Offset: 0x002B24ED
 	[XuiBindEvent("OnPress", "btnSandboxOptions")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnSandboxOptions_OnPressed(XUiController _sender, int _mouseButton)
@@ -232,13 +232,13 @@ public class XUiC_NewContinueGameSettings : XUiController
 		openSandboxSettingsRequested();
 	}
 
-	// Token: 0x06006EF6 RID: 28406 RVA: 0x002B2D53 File Offset: 0x002B0F53
+	// Token: 0x06006F1B RID: 28443 RVA: 0x002B42FF File Offset: 0x002B24FF
 	public void ResetSandboxPresetToDefault()
 	{
 		this.sandboxPresetSelector.SelectPresetByName("", null, false);
 	}
 
-	// Token: 0x06006EF7 RID: 28407 RVA: 0x002B2D68 File Offset: 0x002B0F68
+	// Token: 0x06006F1C RID: 28444 RVA: 0x002B4314 File Offset: 0x002B2514
 	public void UpdateSandboxPresetGroups()
 	{
 		string @string = GamePrefs.GetString(EnumGamePrefs.SandboxPreset);
@@ -254,7 +254,7 @@ public class XUiC_NewContinueGameSettings : XUiController
 		this.updateSandboxData();
 	}
 
-	// Token: 0x06006EF8 RID: 28408 RVA: 0x002B2DDE File Offset: 0x002B0FDE
+	// Token: 0x06006F1D RID: 28445 RVA: 0x002B438A File Offset: 0x002B258A
 	[XuiBindEvent("SandboxPresetSelectionChanged", "sandboxPresetSelector")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SandboxPresetSelector_OnValueChanged(SandboxPresetInfo _oldPreset, SandboxPresetInfo _newPreset)
@@ -262,7 +262,7 @@ public class XUiC_NewContinueGameSettings : XUiController
 		this.updateSandboxData();
 	}
 
-	// Token: 0x06006EF9 RID: 28409 RVA: 0x002B2DE8 File Offset: 0x002B0FE8
+	// Token: 0x06006F1E RID: 28446 RVA: 0x002B4394 File Offset: 0x002B2594
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateSandboxData()
 	{
@@ -282,14 +282,14 @@ public class XUiC_NewContinueGameSettings : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06006EFA RID: 28410 RVA: 0x002B2E72 File Offset: 0x002B1072
+	// Token: 0x06006F1F RID: 28447 RVA: 0x002B441E File Offset: 0x002B261E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CmbBloodMoonFrequency_OnChangeHandler(XUiC_GamePrefSelector _prefSelector, EnumGamePrefs _gamePref)
 	{
 		this.gameOptions[EnumGamePrefs.BloodMoonRange].Enabled = GamePrefs.GetInt(_gamePref) != 0;
 	}
 
-	// Token: 0x06006EFB RID: 28411 RVA: 0x002B2E90 File Offset: 0x002B1090
+	// Token: 0x06006F20 RID: 28448 RVA: 0x002B443C File Offset: 0x002B263C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TxtPort_OnChangeHandler(XUiController _sender, string _text, bool _changeFromCode)
 	{
@@ -311,7 +311,7 @@ public class XUiC_NewContinueGameSettings : XUiController
 		settingsChanged();
 	}
 
-	// Token: 0x06006EFC RID: 28412 RVA: 0x002B2EF4 File Offset: 0x002B10F4
+	// Token: 0x06006F21 RID: 28449 RVA: 0x002B44A0 File Offset: 0x002B26A0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void validatePort(XUiC_TextInput _txtPort)
 	{
@@ -323,7 +323,7 @@ public class XUiC_NewContinueGameSettings : XUiController
 		}
 	}
 
-	// Token: 0x06006EFD RID: 28413 RVA: 0x002B2F40 File Offset: 0x002B1140
+	// Token: 0x06006F22 RID: 28450 RVA: 0x002B44EC File Offset: 0x002B26EC
 	public void WatchForServerEnabledChanges(bool _doWatch)
 	{
 		if (_doWatch)
@@ -336,7 +336,7 @@ public class XUiC_NewContinueGameSettings : XUiController
 		xuiC_GamePrefSelector2.OnValueChanged = (Action<XUiC_GamePrefSelector, EnumGamePrefs>)Delegate.Remove(xuiC_GamePrefSelector2.OnValueChanged, new Action<XUiC_GamePrefSelector, EnumGamePrefs>(this.CmbServerEnabled_OnChangeHandler));
 	}
 
-	// Token: 0x06006EFE RID: 28414 RVA: 0x002B2FA0 File Offset: 0x002B11A0
+	// Token: 0x06006F23 RID: 28451 RVA: 0x002B454C File Offset: 0x002B274C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CmbServerEnabled_OnChangeHandler(XUiC_GamePrefSelector _prefSelector, EnumGamePrefs _gamePref)
 	{
@@ -352,7 +352,7 @@ public class XUiC_NewContinueGameSettings : XUiController
 		}
 	}
 
-	// Token: 0x06006EFF RID: 28415 RVA: 0x002B2FEC File Offset: 0x002B11EC
+	// Token: 0x06006F24 RID: 28452 RVA: 0x002B4598 File Offset: 0x002B2798
 	public void RefreshMultiplayerOptionStates(bool _enabled)
 	{
 		IPlatform crossplatformPlatform = PlatformManager.CrossplatformPlatform;
@@ -410,7 +410,7 @@ public class XUiC_NewContinueGameSettings : XUiController
 		this.gameOptions[EnumGamePrefs.ServerMaxPlayerCount].CheckDefaultValue();
 	}
 
-	// Token: 0x06006F00 RID: 28416 RVA: 0x002B3204 File Offset: 0x002B1404
+	// Token: 0x06006F25 RID: 28453 RVA: 0x002B47B0 File Offset: 0x002B29B0
 	public void ApplyMaxPlayerCountOptions()
 	{
 		if (GamePrefs.GetString(EnumGamePrefs.GameMode) != "GameMode" + EnumGameMode.Survival.ToStringCached<EnumGameMode>() || GameModeSurvival.OverrideMaxPlayerCount < 2)
@@ -425,7 +425,7 @@ public class XUiC_NewContinueGameSettings : XUiController
 		this.gameOptions[EnumGamePrefs.ServerMaxPlayerCount].OverrideValues(list);
 	}
 
-	// Token: 0x06006F01 RID: 28417 RVA: 0x002B3270 File Offset: 0x002B1470
+	// Token: 0x06006F26 RID: 28454 RVA: 0x002B481C File Offset: 0x002B2A1C
 	public void ApplyInitialServerEnabledState()
 	{
 		bool flag = GamePrefs.GetBool(EnumGamePrefs.ServerEnabled) && PermissionsManager.IsMultiplayerAllowed() && PermissionsManager.CanHostMultiplayer();
@@ -442,25 +442,25 @@ public class XUiC_NewContinueGameSettings : XUiController
 		this.RefreshMultiplayerOptionStates(flag);
 	}
 
-	// Token: 0x06006F02 RID: 28418 RVA: 0x002B32DD File Offset: 0x002B14DD
+	// Token: 0x06006F27 RID: 28455 RVA: 0x002B4889 File Offset: 0x002B2A89
 	public void UpdateServerEnabledState()
 	{
 		this.serverEnabledSelector.SetCurrentValue();
 	}
 
-	// Token: 0x06006F03 RID: 28419 RVA: 0x002B32EA File Offset: 0x002B14EA
+	// Token: 0x06006F28 RID: 28456 RVA: 0x002B4896 File Offset: 0x002B2A96
 	public void UpdateCrossplayEnabledState()
 	{
 		this.gameOptions[EnumGamePrefs.ServerAllowCrossplay].SetCurrentValue();
 	}
 
-	// Token: 0x06006F04 RID: 28420 RVA: 0x002B32FE File Offset: 0x002B14FE
+	// Token: 0x06006F29 RID: 28457 RVA: 0x002B48AA File Offset: 0x002B2AAA
 	public void ApplyCreativeModeChangeAllowed(bool _allowed)
 	{
 		this.gameOptions[EnumGamePrefs.BuildCreate].Enabled = _allowed;
 	}
 
-	// Token: 0x06006F05 RID: 28421 RVA: 0x002B3314 File Offset: 0x002B1514
+	// Token: 0x06006F2A RID: 28458 RVA: 0x002B48C0 File Offset: 0x002B2AC0
 	public void SaveGameOptions(bool _saveAsLastUsed)
 	{
 		List<EnumGamePrefs> list = new List<EnumGamePrefs>(this.gameOptions.Count);
@@ -474,7 +474,7 @@ public class XUiC_NewContinueGameSettings : XUiController
 		}
 	}
 
-	// Token: 0x06006F06 RID: 28422 RVA: 0x002B338C File Offset: 0x002B158C
+	// Token: 0x06006F2B RID: 28459 RVA: 0x002B4938 File Offset: 0x002B2B38
 	public void UpdateOptionVisibilityForGameMode(GameMode _gameMode)
 	{
 		foreach (KeyValuePair<EnumGamePrefs, XUiC_GamePrefSelector> keyValuePair in this.gameOptions)
@@ -483,7 +483,7 @@ public class XUiC_NewContinueGameSettings : XUiController
 		}
 	}
 
-	// Token: 0x06006F07 RID: 28423 RVA: 0x002B33E8 File Offset: 0x002B15E8
+	// Token: 0x06006F2C RID: 28460 RVA: 0x002B4994 File Offset: 0x002B2B94
 	public void UpdateOptionValuesFromGamePrefs()
 	{
 		this.UpdateSandboxPresetGroups();
@@ -493,7 +493,7 @@ public class XUiC_NewContinueGameSettings : XUiController
 		}
 	}
 
-	// Token: 0x06006F08 RID: 28424 RVA: 0x002B3448 File Offset: 0x002B1648
+	// Token: 0x06006F2D RID: 28461 RVA: 0x002B49F4 File Offset: 0x002B2BF4
 	public void SetGamePrefsToDefaults()
 	{
 		foreach (KeyValuePair<EnumGamePrefs, XUiC_GamePrefSelector> keyValuePair in this.gameOptions)
@@ -502,56 +502,56 @@ public class XUiC_NewContinueGameSettings : XUiController
 		}
 	}
 
-	// Token: 0x04005479 RID: 21625
+	// Token: 0x0400548E RID: 21646
 	[XuiBindComponent(false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_TabSelector tabSelector;
 
-	// Token: 0x0400547A RID: 21626
+	// Token: 0x0400548F RID: 21647
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<EnumGamePrefs, XUiC_GamePrefSelector> gameOptions = new EnumDictionary<EnumGamePrefs, XUiC_GamePrefSelector>();
 
-	// Token: 0x0400547B RID: 21627
+	// Token: 0x04005490 RID: 21648
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_GamePrefSelector serverEnabledSelector;
 
-	// Token: 0x0400547E RID: 21630
+	// Token: 0x04005493 RID: 21651
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool portValid;
 
-	// Token: 0x0400547F RID: 21631
+	// Token: 0x04005494 RID: 21652
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<XUiC_GamePrefSelector> tabPrefsTmp = new List<XUiC_GamePrefSelector>();
 
-	// Token: 0x04005480 RID: 21632
+	// Token: 0x04005495 RID: 21653
 	[XuiBindComponent(true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_SandboxPresetSelector sandboxPresetSelector;
 
-	// Token: 0x04005481 RID: 21633
+	// Token: 0x04005496 RID: 21654
 	[XuiBindComponent(true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_SandboxSettingsDisplay sandboxDisplay;
 
-	// Token: 0x04005482 RID: 21634
+	// Token: 0x04005497 RID: 21655
 	[XuiBindComponent("btnSandboxOptions", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnSandboxOptions;
 
-	// Token: 0x04005483 RID: 21635
+	// Token: 0x04005498 RID: 21656
 	[XuiBindComponent("sandboxPresetValues.", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_ScrollView sandboxPresetValues;
 
-	// Token: 0x04005484 RID: 21636
+	// Token: 0x04005499 RID: 21657
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly SandboxOptionManager sandboxManager = SandboxOptionManager.Current;
 
-	// Token: 0x04005485 RID: 21637
+	// Token: 0x0400549A RID: 21658
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string sandBoxValuesTemplate;
 
-	// Token: 0x04005486 RID: 21638
+	// Token: 0x0400549B RID: 21659
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string sandBoxValuesTemplateDefaults;
 }

@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000838 RID: 2104
+// Token: 0x02000839 RID: 2105
 [Preserve]
 public class NetPackagePlayerQuestPositions : NetPackage
 {
-	// Token: 0x17000691 RID: 1681
-	// (get) Token: 0x06003D5C RID: 15708 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000690 RID: 1680
+	// (get) Token: 0x06003D7B RID: 15739 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -16,7 +16,7 @@ public class NetPackagePlayerQuestPositions : NetPackage
 		}
 	}
 
-	// Token: 0x06003D5D RID: 15709 RVA: 0x00187011 File Offset: 0x00185211
+	// Token: 0x06003D7C RID: 15740 RVA: 0x001878BD File Offset: 0x00185ABD
 	public NetPackagePlayerQuestPositions Setup(int entityId, PersistentPlayerData ppd)
 	{
 		this.entityId = entityId;
@@ -24,7 +24,7 @@ public class NetPackagePlayerQuestPositions : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003D5E RID: 15710 RVA: 0x0018702C File Offset: 0x0018522C
+	// Token: 0x06003D7D RID: 15741 RVA: 0x001878D8 File Offset: 0x00185AD8
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.entityId = _reader.ReadInt32();
@@ -36,7 +36,7 @@ public class NetPackagePlayerQuestPositions : NetPackage
 		}
 	}
 
-	// Token: 0x06003D5F RID: 15711 RVA: 0x00187074 File Offset: 0x00185274
+	// Token: 0x06003D7E RID: 15742 RVA: 0x00187920 File Offset: 0x00185B20
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -48,7 +48,7 @@ public class NetPackagePlayerQuestPositions : NetPackage
 		}
 	}
 
-	// Token: 0x06003D60 RID: 15712 RVA: 0x001870EC File Offset: 0x001852EC
+	// Token: 0x06003D7F RID: 15743 RVA: 0x00187998 File Offset: 0x00185B98
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (!base.ValidEntityIdForSender(this.entityId, false))
@@ -63,11 +63,11 @@ public class NetPackagePlayerQuestPositions : NetPackage
 		}
 	}
 
-	// Token: 0x040031DD RID: 12765
+	// Token: 0x040031EF RID: 12783
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int entityId;
 
-	// Token: 0x040031DE RID: 12766
+	// Token: 0x040031F0 RID: 12784
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<QuestPositionData> questPositions;
 }

@@ -3,18 +3,18 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A3B RID: 6715
+	// Token: 0x02001A4D RID: 6733
 	[Preserve]
 	public class ActionBlockDoorState : ActionBaseBlockAction
 	{
-		// Token: 0x0600CCA0 RID: 52384 RVA: 0x004AA2E6 File Offset: 0x004A84E6
+		// Token: 0x0600CD10 RID: 52496 RVA: 0x004AD61E File Offset: 0x004AB81E
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override bool AllowInTrader()
 		{
 			return this.traderOnly;
 		}
 
-		// Token: 0x0600CCA1 RID: 52385 RVA: 0x004AA2F0 File Offset: 0x004A84F0
+		// Token: 0x0600CD11 RID: 52497 RVA: 0x004AD628 File Offset: 0x004AB828
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BlockChangeInfo UpdateBlock(World world, Vector3i currentPos, BlockValue blockValue)
 		{
@@ -43,7 +43,7 @@ namespace GameEvent.SequenceActions
 			return null;
 		}
 
-		// Token: 0x0600CCA2 RID: 52386 RVA: 0x004AA398 File Offset: 0x004A8598
+		// Token: 0x0600CD12 RID: 52498 RVA: 0x004AD6D0 File Offset: 0x004AB8D0
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -57,7 +57,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CCA3 RID: 52387 RVA: 0x004AA404 File Offset: 0x004A8604
+		// Token: 0x0600CD13 RID: 52499 RVA: 0x004AD73C File Offset: 0x004AB93C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -70,50 +70,50 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009B32 RID: 39730
+		// Token: 0x04009B9D RID: 39837
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public ActionBlockDoorState.OpenDoorStates setOpen;
 
-		// Token: 0x04009B33 RID: 39731
+		// Token: 0x04009B9E RID: 39838
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool setLocked;
 
-		// Token: 0x04009B34 RID: 39732
+		// Token: 0x04009B9F RID: 39839
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool traderOnly;
 
-		// Token: 0x04009B35 RID: 39733
+		// Token: 0x04009BA0 RID: 39840
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool animate = true;
 
-		// Token: 0x04009B36 RID: 39734
+		// Token: 0x04009BA1 RID: 39841
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool handleLock;
 
-		// Token: 0x04009B37 RID: 39735
+		// Token: 0x04009BA2 RID: 39842
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropSetOpenState = "set_open";
 
-		// Token: 0x04009B38 RID: 39736
+		// Token: 0x04009BA3 RID: 39843
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropSetLockState = "set_lock";
 
-		// Token: 0x04009B39 RID: 39737
+		// Token: 0x04009BA4 RID: 39844
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropAnimate = "animate";
 
-		// Token: 0x04009B3A RID: 39738
+		// Token: 0x04009BA5 RID: 39845
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropTraderOnly = "trader_only";
 
-		// Token: 0x02001A3C RID: 6716
+		// Token: 0x02001A4E RID: 6734
 		public enum OpenDoorStates
 		{
-			// Token: 0x04009B3C RID: 39740
+			// Token: 0x04009BA7 RID: 39847
 			Open,
-			// Token: 0x04009B3D RID: 39741
+			// Token: 0x04009BA8 RID: 39848
 			Close,
-			// Token: 0x04009B3E RID: 39742
+			// Token: 0x04009BA9 RID: 39849
 			Toggle
 		}
 	}

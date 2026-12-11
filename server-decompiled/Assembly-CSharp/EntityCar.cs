@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000491 RID: 1169
+// Token: 0x02000490 RID: 1168
 [Preserve]
 public class EntityCar : EntityAlive
 {
-	// Token: 0x0600241D RID: 9245 RVA: 0x000DACE1 File Offset: 0x000D8EE1
+	// Token: 0x06002427 RID: 9255 RVA: 0x000DADBD File Offset: 0x000D8FBD
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Awake()
 	{
@@ -15,7 +15,7 @@ public class EntityCar : EntityAlive
 		this.updateLightOnAllMaterials = base.transform.GetComponent<UpdateLightOnAllMaterials>();
 	}
 
-	// Token: 0x0600241E RID: 9246 RVA: 0x000DAD08 File Offset: 0x000D8F08
+	// Token: 0x06002428 RID: 9256 RVA: 0x000DADE4 File Offset: 0x000D8FE4
 	public override void Init(int _entityClass, EntityInstanceAssets _assets, EModelInstanceAssets _eModelAssets)
 	{
 		base.Init(_entityClass, _assets, _eModelAssets);
@@ -50,7 +50,7 @@ public class EntityCar : EntityAlive
 		}
 	}
 
-	// Token: 0x0600241F RID: 9247 RVA: 0x000DAE30 File Offset: 0x000D9030
+	// Token: 0x06002429 RID: 9257 RVA: 0x000DAF0C File Offset: 0x000D910C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Update()
 	{
@@ -68,7 +68,7 @@ public class EntityCar : EntityAlive
 		}
 	}
 
-	// Token: 0x06002420 RID: 9248 RVA: 0x000DAF18 File Offset: 0x000D9118
+	// Token: 0x0600242A RID: 9258 RVA: 0x000DAFF4 File Offset: 0x000D91F4
 	public override void OnUpdateLive()
 	{
 		this.updateDamageModel();
@@ -97,7 +97,7 @@ public class EntityCar : EntityAlive
 		}
 	}
 
-	// Token: 0x06002421 RID: 9249 RVA: 0x000DAFE4 File Offset: 0x000D91E4
+	// Token: 0x0600242B RID: 9259 RVA: 0x000DB0C0 File Offset: 0x000D92C0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool pushOutOfBlocks(float _x, float _y, float _z)
 	{
@@ -177,7 +177,7 @@ public class EntityCar : EntityAlive
 		return false;
 	}
 
-	// Token: 0x06002422 RID: 9250 RVA: 0x000DB25C File Offset: 0x000D945C
+	// Token: 0x0600242C RID: 9260 RVA: 0x000DB338 File Offset: 0x000D9538
 	public override void SetRotation(Vector3 _rot)
 	{
 		if (this.isEntityRemote)
@@ -196,7 +196,7 @@ public class EntityCar : EntityAlive
 		this.bBoundingBoxNeedsUpdate = true;
 	}
 
-	// Token: 0x06002423 RID: 9251 RVA: 0x000DB2E8 File Offset: 0x000D94E8
+	// Token: 0x0600242D RID: 9261 RVA: 0x000DB3C4 File Offset: 0x000D95C4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateDamageModel()
 	{
@@ -215,7 +215,7 @@ public class EntityCar : EntityAlive
 		}
 	}
 
-	// Token: 0x06002424 RID: 9252 RVA: 0x000DB384 File Offset: 0x000D9584
+	// Token: 0x0600242E RID: 9262 RVA: 0x000DB460 File Offset: 0x000D9660
 	public override int DamageEntity(DamageSource _damageSource, int _strength, bool _criticalHit, float impuleScale)
 	{
 		if (_strength < 10)
@@ -233,7 +233,7 @@ public class EntityCar : EntityAlive
 		return _strength;
 	}
 
-	// Token: 0x06002425 RID: 9253 RVA: 0x000DB434 File Offset: 0x000D9634
+	// Token: 0x0600242F RID: 9263 RVA: 0x000DB510 File Offset: 0x000D9710
 	public override void OnEntityDeath()
 	{
 		base.OnEntityDeath();
@@ -248,63 +248,63 @@ public class EntityCar : EntityAlive
 		base.SetDeathTime(int.MaxValue);
 	}
 
-	// Token: 0x06002426 RID: 9254 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06002430 RID: 9264 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool CanCollideWithBlocks()
 	{
 		return false;
 	}
 
-	// Token: 0x06002427 RID: 9255 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06002431 RID: 9265 RVA: 0x00010C96 File Offset: 0x0000EE96
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool isGameMessageOnDeath()
 	{
 		return false;
 	}
 
-	// Token: 0x06002428 RID: 9256 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x06002432 RID: 9266 RVA: 0x0001FF61 File Offset: 0x0001E161
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool isEntityStatic()
 	{
 		return true;
 	}
 
-	// Token: 0x06002429 RID: 9257 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06002433 RID: 9267 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool CanBePushed()
 	{
 		return false;
 	}
 
-	// Token: 0x040019A2 RID: 6562
+	// Token: 0x040019A5 RID: 6565
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool bBoundingBoxNeedsUpdate;
 
-	// Token: 0x040019A3 RID: 6563
+	// Token: 0x040019A6 RID: 6566
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static string PropDamagedModel = "Model-Damage-";
 
-	// Token: 0x040019A4 RID: 6564
+	// Token: 0x040019A7 RID: 6567
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int curModelIdx;
 
-	// Token: 0x040019A5 RID: 6565
+	// Token: 0x040019A8 RID: 6568
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int modelCount;
 
-	// Token: 0x040019A6 RID: 6566
+	// Token: 0x040019A9 RID: 6569
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool bPrimed;
 
-	// Token: 0x040019A7 RID: 6567
+	// Token: 0x040019AA RID: 6570
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int explosionTimer;
 
-	// Token: 0x040019A8 RID: 6568
+	// Token: 0x040019AB RID: 6571
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public UpdateLightOnAllMaterials updateLightOnAllMaterials;

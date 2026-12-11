@@ -2,19 +2,19 @@
 
 namespace Platform
 {
-	// Token: 0x02001C10 RID: 7184
+	// Token: 0x02001C22 RID: 7202
 	[Flags]
 	public enum EUserPerms
 	{
-		// Token: 0x0400A2C1 RID: 41665
+		// Token: 0x0400A32D RID: 41773
 		Multiplayer = 1,
-		// Token: 0x0400A2C2 RID: 41666
+		// Token: 0x0400A32E RID: 41774
 		Communication = 2,
-		// Token: 0x0400A2C3 RID: 41667
+		// Token: 0x0400A32F RID: 41775
 		Crossplay = 4,
-		// Token: 0x0400A2C4 RID: 41668
+		// Token: 0x0400A330 RID: 41776
 		HostMultiplayer = 8,
-		// Token: 0x0400A2C5 RID: 41669
+		// Token: 0x0400A331 RID: 41777
 		All = 15
 	}
 }

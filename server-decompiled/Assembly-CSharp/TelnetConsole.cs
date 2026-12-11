@@ -4,10 +4,10 @@ using System.Net;
 using System.Net.Sockets;
 using UnityEngine;
 
-// Token: 0x020002D5 RID: 725
+// Token: 0x020002D4 RID: 724
 public class TelnetConsole : IConsoleServer
 {
-	// Token: 0x060014CA RID: 5322 RVA: 0x0007DE80 File Offset: 0x0007C080
+	// Token: 0x060014D4 RID: 5332 RVA: 0x0007DF6C File Offset: 0x0007C16C
 	public TelnetConsole()
 	{
 		try
@@ -29,7 +29,7 @@ public class TelnetConsole : IConsoleServer
 		}
 	}
 
-	// Token: 0x060014CB RID: 5323 RVA: 0x0007DF70 File Offset: 0x0007C170
+	// Token: 0x060014D5 RID: 5333 RVA: 0x0007E05C File Offset: 0x0007C25C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void AcceptClient(IAsyncResult _asyncResult)
 	{
@@ -81,7 +81,7 @@ public class TelnetConsole : IConsoleServer
 		this.listener.BeginAcceptTcpClient(new AsyncCallback(this.AcceptClient), null);
 	}
 
-	// Token: 0x060014CC RID: 5324 RVA: 0x0007E0E4 File Offset: 0x0007C2E4
+	// Token: 0x060014D6 RID: 5334 RVA: 0x0007E1D0 File Offset: 0x0007C3D0
 	public bool RegisterFailedLogin(TelnetConnection _con)
 	{
 		Dictionary<int, TelnetConsole.LoginAttempts> dictionary = this.loginAttemptsPerIP;
@@ -93,7 +93,7 @@ public class TelnetConsole : IConsoleServer
 		return flag2;
 	}
 
-	// Token: 0x060014CD RID: 5325 RVA: 0x0007E138 File Offset: 0x0007C338
+	// Token: 0x060014D7 RID: 5335 RVA: 0x0007E224 File Offset: 0x0007C424
 	public void ConnectionClosed(TelnetConnection _con)
 	{
 		List<TelnetConnection> list = this.connections;
@@ -103,7 +103,7 @@ public class TelnetConsole : IConsoleServer
 		}
 	}
 
-	// Token: 0x060014CE RID: 5326 RVA: 0x0007E180 File Offset: 0x0007C380
+	// Token: 0x060014D8 RID: 5336 RVA: 0x0007E26C File Offset: 0x0007C46C
 	public void Disconnect()
 	{
 		try
@@ -132,7 +132,7 @@ public class TelnetConsole : IConsoleServer
 		}
 	}
 
-	// Token: 0x060014CF RID: 5327 RVA: 0x0007E24C File Offset: 0x0007C44C
+	// Token: 0x060014D9 RID: 5337 RVA: 0x0007E338 File Offset: 0x0007C538
 	public void SendLine(string _line)
 	{
 		if (_line == null)
@@ -149,7 +149,7 @@ public class TelnetConsole : IConsoleServer
 		}
 	}
 
-	// Token: 0x060014D0 RID: 5328 RVA: 0x0007E2C8 File Offset: 0x0007C4C8
+	// Token: 0x060014DA RID: 5338 RVA: 0x0007E3B4 File Offset: 0x0007C5B4
 	public void SendLog(string _formattedMessage, string _plainMessage, string _trace, LogType _type, DateTime _timestamp, long _uptime)
 	{
 		List<TelnetConnection> list = this.connections;
@@ -162,35 +162,35 @@ public class TelnetConsole : IConsoleServer
 		}
 	}
 
-	// Token: 0x04000DC7 RID: 3527
+	// Token: 0x04000DCA RID: 3530
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int maxLoginAttempts;
 
-	// Token: 0x04000DC8 RID: 3528
+	// Token: 0x04000DCB RID: 3531
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int blockTimeSeconds;
 
-	// Token: 0x04000DC9 RID: 3529
+	// Token: 0x04000DCC RID: 3532
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TcpListener listener;
 
-	// Token: 0x04000DCA RID: 3530
+	// Token: 0x04000DCD RID: 3533
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly bool authEnabled;
 
-	// Token: 0x04000DCB RID: 3531
+	// Token: 0x04000DCE RID: 3534
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<TelnetConnection> connections = new List<TelnetConnection>();
 
-	// Token: 0x04000DCC RID: 3532
+	// Token: 0x04000DCF RID: 3535
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<int, TelnetConsole.LoginAttempts> loginAttemptsPerIP = new Dictionary<int, TelnetConsole.LoginAttempts>();
 
-	// Token: 0x020002D6 RID: 726
+	// Token: 0x020002D5 RID: 725
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class LoginAttempts
 	{
-		// Token: 0x060014D1 RID: 5329 RVA: 0x0007E348 File Offset: 0x0007C548
+		// Token: 0x060014DB RID: 5339 RVA: 0x0007E434 File Offset: 0x0007C634
 		public bool LogAttempt()
 		{
 			this.lastAttempt = DateTime.Now;
@@ -198,7 +198,7 @@ public class TelnetConsole : IConsoleServer
 			return this.count < TelnetConsole.maxLoginAttempts;
 		}
 
-		// Token: 0x060014D2 RID: 5330 RVA: 0x0007E370 File Offset: 0x0007C570
+		// Token: 0x060014DC RID: 5340 RVA: 0x0007E45C File Offset: 0x0007C65C
 		public bool IsBanned()
 		{
 			if ((DateTime.Now - this.lastAttempt).TotalSeconds > (double)TelnetConsole.blockTimeSeconds)
@@ -208,11 +208,11 @@ public class TelnetConsole : IConsoleServer
 			return this.count >= TelnetConsole.maxLoginAttempts;
 		}
 
-		// Token: 0x04000DCD RID: 3533
+		// Token: 0x04000DD0 RID: 3536
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int count;
 
-		// Token: 0x04000DCE RID: 3534
+		// Token: 0x04000DD1 RID: 3537
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DateTime lastAttempt = new DateTime(0L);
 	}

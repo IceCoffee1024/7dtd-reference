@@ -2,12 +2,12 @@
 using TMPro;
 using UnityEngine;
 
-// Token: 0x02000C72 RID: 3186
+// Token: 0x02000C73 RID: 3187
 public class DamageText : MonoBehaviour
 {
-	// Token: 0x170009ED RID: 2541
-	// (get) Token: 0x0600605B RID: 24667 RVA: 0x002654C9 File Offset: 0x002636C9
-	// (set) Token: 0x0600605C RID: 24668 RVA: 0x002654D9 File Offset: 0x002636D9
+	// Token: 0x170009EE RID: 2542
+	// (get) Token: 0x0600607C RID: 24700 RVA: 0x00266845 File Offset: 0x00264A45
+	// (set) Token: 0x0600607D RID: 24701 RVA: 0x00266855 File Offset: 0x00264A55
 	public static bool Enabled
 	{
 		get
@@ -20,7 +20,7 @@ public class DamageText : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600605D RID: 24669 RVA: 0x002654E4 File Offset: 0x002636E4
+	// Token: 0x0600607E RID: 24702 RVA: 0x00266860 File Offset: 0x00264A60
 	public static void Create(string _text, Color _color, Vector3 _worldPos, Vector3 _velocity, float _scale = 1f)
 	{
 		GameObject gameObject = (GameObject)global::UnityEngine.Object.Instantiate(Resources.Load("Prefabs/DamageText"));
@@ -35,7 +35,7 @@ public class DamageText : MonoBehaviour
 		component.cameraT = Camera.main.transform;
 	}
 
-	// Token: 0x0600605E RID: 24670 RVA: 0x0026555C File Offset: 0x0026375C
+	// Token: 0x0600607F RID: 24703 RVA: 0x002668D8 File Offset: 0x00264AD8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LateUpdate()
 	{
@@ -57,38 +57,38 @@ public class DamageText : MonoBehaviour
 		base.transform.SetPositionAndRotation(Vector3.MoveTowards(this.worldPos - Origin.position, this.cameraT.position + this.cameraT.forward * 0.18f, 0.25f), this.cameraT.rotation);
 	}
 
-	// Token: 0x04004BC6 RID: 19398
+	// Token: 0x04004BD9 RID: 19417
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public new static bool enabled;
 
-	// Token: 0x04004BC7 RID: 19399
+	// Token: 0x04004BDA RID: 19418
 	public static bool SandboxEnabled;
 
-	// Token: 0x04004BC8 RID: 19400
+	// Token: 0x04004BDB RID: 19419
 	public float TimeDuration = 1.5f;
 
-	// Token: 0x04004BC9 RID: 19401
+	// Token: 0x04004BDC RID: 19420
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public TextMeshPro textMeshPro;
 
-	// Token: 0x04004BCA RID: 19402
+	// Token: 0x04004BDD RID: 19421
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 worldPos;
 
-	// Token: 0x04004BCB RID: 19403
+	// Token: 0x04004BDE RID: 19422
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3 velocity;
 
-	// Token: 0x04004BCC RID: 19404
+	// Token: 0x04004BDF RID: 19423
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float velocityDecayDelay = 0.2f;
 
-	// Token: 0x04004BCD RID: 19405
+	// Token: 0x04004BE0 RID: 19424
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Transform cameraT;

@@ -8,17 +8,17 @@ using UnityEngine.Scripting;
 
 namespace Challenges
 {
-	// Token: 0x02001948 RID: 6472
+	// Token: 0x0200195A RID: 6490
 	[Preserve]
 	public class Challenge
 	{
-		// Token: 0x1700192B RID: 6443
-		// (get) Token: 0x0600C713 RID: 50963 RVA: 0x0048FC46 File Offset: 0x0048DE46
-		// (set) Token: 0x0600C714 RID: 50964 RVA: 0x0048FC4E File Offset: 0x0048DE4E
+		// Token: 0x17001941 RID: 6465
+		// (get) Token: 0x0600C783 RID: 51075 RVA: 0x00492F2A File Offset: 0x0049112A
+		// (set) Token: 0x0600C784 RID: 51076 RVA: 0x00492F32 File Offset: 0x00491132
 		public byte CurrentFileVersion { get; set; }
 
-		// Token: 0x1700192C RID: 6444
-		// (get) Token: 0x0600C715 RID: 50965 RVA: 0x0048FC57 File Offset: 0x0048DE57
+		// Token: 0x17001942 RID: 6466
+		// (get) Token: 0x0600C785 RID: 51077 RVA: 0x00492F3B File Offset: 0x0049113B
 		public bool IsActive
 		{
 			get
@@ -28,13 +28,13 @@ namespace Challenges
 		}
 
 		// Token: 0x14000116 RID: 278
-		// (add) Token: 0x0600C716 RID: 50966 RVA: 0x0048FC64 File Offset: 0x0048DE64
-		// (remove) Token: 0x0600C717 RID: 50967 RVA: 0x0048FC9C File Offset: 0x0048DE9C
+		// (add) Token: 0x0600C786 RID: 51078 RVA: 0x00492F48 File Offset: 0x00491148
+		// (remove) Token: 0x0600C787 RID: 51079 RVA: 0x00492F80 File Offset: 0x00491180
 		public event ChallengeStateChanged OnChallengeStateChanged;
 
-		// Token: 0x1700192D RID: 6445
-		// (get) Token: 0x0600C718 RID: 50968 RVA: 0x0048FCD1 File Offset: 0x0048DED1
-		// (set) Token: 0x0600C719 RID: 50969 RVA: 0x0048FCD9 File Offset: 0x0048DED9
+		// Token: 0x17001943 RID: 6467
+		// (get) Token: 0x0600C788 RID: 51080 RVA: 0x00492FB5 File Offset: 0x004911B5
+		// (set) Token: 0x0600C789 RID: 51081 RVA: 0x00492FBD File Offset: 0x004911BD
 		public bool NeedsPreRequisites
 		{
 			get
@@ -51,15 +51,15 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C71A RID: 50970 RVA: 0x0048FCF6 File Offset: 0x0048DEF6
+		// Token: 0x0600C78A RID: 51082 RVA: 0x00492FDA File Offset: 0x004911DA
 		public void SetRequirementGroup(BaseRequirementObjectiveGroup requirementObjectiveGroup)
 		{
 			requirementObjectiveGroup.Owner = this;
 			this.RequirementObjectiveGroup = requirementObjectiveGroup;
 		}
 
-		// Token: 0x1700192E RID: 6446
-		// (get) Token: 0x0600C71B RID: 50971 RVA: 0x0048FD06 File Offset: 0x0048DF06
+		// Token: 0x17001944 RID: 6468
+		// (get) Token: 0x0600C78B RID: 51083 RVA: 0x00492FEA File Offset: 0x004911EA
 		public bool ReadyToComplete
 		{
 			get
@@ -68,8 +68,8 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x1700192F RID: 6447
-		// (get) Token: 0x0600C71C RID: 50972 RVA: 0x0048FD2C File Offset: 0x0048DF2C
+		// Token: 0x17001945 RID: 6469
+		// (get) Token: 0x0600C78C RID: 51084 RVA: 0x00493010 File Offset: 0x00491210
 		public float FillAmount
 		{
 			get
@@ -83,8 +83,8 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x17001930 RID: 6448
-		// (get) Token: 0x0600C71D RID: 50973 RVA: 0x0048FD77 File Offset: 0x0048DF77
+		// Token: 0x17001946 RID: 6470
+		// (get) Token: 0x0600C78D RID: 51085 RVA: 0x0049305B File Offset: 0x0049125B
 		public int ActiveObjectives
 		{
 			get
@@ -97,8 +97,8 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x17001931 RID: 6449
-		// (get) Token: 0x0600C71E RID: 50974 RVA: 0x0048FD98 File Offset: 0x0048DF98
+		// Token: 0x17001947 RID: 6471
+		// (get) Token: 0x0600C78E RID: 51086 RVA: 0x0049307C File Offset: 0x0049127C
 		public bool NeedsUIUpdate
 		{
 			get
@@ -107,7 +107,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C71F RID: 50975 RVA: 0x0048FDB0 File Offset: 0x0048DFB0
+		// Token: 0x0600C78F RID: 51087 RVA: 0x00493094 File Offset: 0x00491294
 		public virtual void Read(PooledBinaryReader _br)
 		{
 			this.CurrentFileVersion = _br.ReadByte();
@@ -131,7 +131,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C720 RID: 50976 RVA: 0x0048FE58 File Offset: 0x0048E058
+		// Token: 0x0600C790 RID: 51088 RVA: 0x0049313C File Offset: 0x0049133C
 		public ChallengeObjectiveChallengeComplete GetChallengeCompleteObjective()
 		{
 			for (int i = 0; i < this.ObjectiveList.Count; i++)
@@ -145,7 +145,7 @@ namespace Challenges
 			return null;
 		}
 
-		// Token: 0x0600C721 RID: 50977 RVA: 0x0048FE93 File Offset: 0x0048E093
+		// Token: 0x0600C791 RID: 51089 RVA: 0x00493177 File Offset: 0x00491377
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public Recipe GetRecipeFromRequirements()
 		{
@@ -156,7 +156,7 @@ namespace Challenges
 			return null;
 		}
 
-		// Token: 0x0600C722 RID: 50978 RVA: 0x0048FEAC File Offset: 0x0048E0AC
+		// Token: 0x0600C792 RID: 51090 RVA: 0x00493190 File Offset: 0x00491390
 		public virtual void Write(PooledBinaryWriter _bw)
 		{
 			_bw.Write(Challenge.FileVersion);
@@ -171,13 +171,13 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C723 RID: 50979 RVA: 0x0048FF31 File Offset: 0x0048E131
+		// Token: 0x0600C793 RID: 51091 RVA: 0x00493215 File Offset: 0x00491415
 		public bool ResetToChallengeClass()
 		{
 			return this.ChallengeClass != null && this.ChallengeClass.ResetObjectives(this);
 		}
 
-		// Token: 0x0600C724 RID: 50980 RVA: 0x0048FF49 File Offset: 0x0048E149
+		// Token: 0x0600C794 RID: 51092 RVA: 0x0049322D File Offset: 0x0049142D
 		public List<BaseChallengeObjective> GetObjectiveList()
 		{
 			if (!this.NeedsPreRequisites)
@@ -187,7 +187,7 @@ namespace Challenges
 			return this.RequirementObjectiveGroup.CurrentObjectiveList;
 		}
 
-		// Token: 0x0600C725 RID: 50981 RVA: 0x0048FF68 File Offset: 0x0048E168
+		// Token: 0x0600C795 RID: 51093 RVA: 0x0049324C File Offset: 0x0049144C
 		public List<Recipe> CraftedRecipes()
 		{
 			List<Recipe> list = null;
@@ -209,7 +209,7 @@ namespace Challenges
 			return list;
 		}
 
-		// Token: 0x0600C726 RID: 50982 RVA: 0x0048FFC8 File Offset: 0x0048E1C8
+		// Token: 0x0600C796 RID: 51094 RVA: 0x004932AC File Offset: 0x004914AC
 		public void StartChallenge()
 		{
 			if (!this.ChallengeClass.HandleResourceRequirement())
@@ -234,7 +234,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C727 RID: 50983 RVA: 0x00490058 File Offset: 0x0048E258
+		// Token: 0x0600C797 RID: 51095 RVA: 0x0049333C File Offset: 0x0049153C
 		public void EndChallenge(bool isCompleted)
 		{
 			for (int i = 0; i < this.ObjectiveList.Count; i++)
@@ -255,7 +255,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C728 RID: 50984 RVA: 0x004900E4 File Offset: 0x0048E2E4
+		// Token: 0x0600C798 RID: 51096 RVA: 0x004933C8 File Offset: 0x004915C8
 		public void HandleComplete(bool showTooltip = true, bool forceComplete = false)
 		{
 			bool flag = false;
@@ -267,7 +267,7 @@ namespace Challenges
 					break;
 				}
 			}
-			if (flag || this.ChallengeState == Challenge.ChallengeStates.Completed)
+			if (flag || this.ChallengeState != Challenge.ChallengeStates.Active)
 			{
 				if (this.IsTracked)
 				{
@@ -275,10 +275,7 @@ namespace Challenges
 				}
 				return;
 			}
-			if (this.ChallengeState == Challenge.ChallengeStates.Active)
-			{
-				this.ChallengeState = Challenge.ChallengeStates.Completed;
-			}
+			this.ChallengeState = Challenge.ChallengeStates.Completed;
 			this.EndChallenge(true);
 			QuestEventManager.Current.ChallengeCompleted(this.ChallengeClass, false);
 			if (this.ChallengeClass.ChallengeGroup.IsVisible(this.Owner.Player) && showTooltip)
@@ -302,7 +299,7 @@ namespace Challenges
 			ServiceProvider.Instance.Get<IAnalyticsService>().LogEvent(challengeCompletedEventData);
 		}
 
-		// Token: 0x0600C729 RID: 50985 RVA: 0x004902B0 File Offset: 0x0048E4B0
+		// Token: 0x0600C799 RID: 51097 RVA: 0x0049358C File Offset: 0x0049178C
 		public void Redeem()
 		{
 			GameEventManager.Current.HandleAction(this.ChallengeClass.RewardEvent, null, this.Owner.Player, false, "", "", false, true, "", null);
@@ -326,7 +323,7 @@ namespace Challenges
 			ServiceProvider.Instance.Get<IAnalyticsService>().LogEvent(challengeClaimedEventData);
 		}
 
-		// Token: 0x0600C72A RID: 50986 RVA: 0x0049041C File Offset: 0x0048E61C
+		// Token: 0x0600C79A RID: 51098 RVA: 0x004936F8 File Offset: 0x004918F8
 		public void HandleTrackingStarted()
 		{
 			for (int i = 0; i < this.ObjectiveList.Count; i++)
@@ -338,7 +335,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C72B RID: 50987 RVA: 0x00490464 File Offset: 0x0048E664
+		// Token: 0x0600C79B RID: 51099 RVA: 0x00493740 File Offset: 0x00491940
 		public void HandleTrackingEnded()
 		{
 			for (int i = 0; i < this.ObjectiveList.Count; i++)
@@ -347,7 +344,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C72C RID: 50988 RVA: 0x00490498 File Offset: 0x0048E698
+		// Token: 0x0600C79C RID: 51100 RVA: 0x00493774 File Offset: 0x00491974
 		public ChallengeTrackingHandler GetTrackingHelper()
 		{
 			if (this.TrackingHandler == null)
@@ -361,7 +358,7 @@ namespace Challenges
 			return this.TrackingHandler;
 		}
 
-		// Token: 0x0600C72D RID: 50989 RVA: 0x004904CB File Offset: 0x0048E6CB
+		// Token: 0x0600C79D RID: 51101 RVA: 0x004937A7 File Offset: 0x004919A7
 		public void AddTrackingEntry(TrackingEntry entry)
 		{
 			if (this.TrackingHandler == null)
@@ -375,7 +372,7 @@ namespace Challenges
 			this.TrackingHandler.AddTrackingEntry(entry);
 		}
 
-		// Token: 0x0600C72E RID: 50990 RVA: 0x00490504 File Offset: 0x0048E704
+		// Token: 0x0600C79E RID: 51102 RVA: 0x004937E0 File Offset: 0x004919E0
 		public void RemoveTrackingEntry(TrackingEntry entry)
 		{
 			if (this.TrackingHandler == null)
@@ -385,7 +382,7 @@ namespace Challenges
 			this.TrackingHandler.RemoveTrackingEntry(entry);
 		}
 
-		// Token: 0x0600C72F RID: 50991 RVA: 0x0049051C File Offset: 0x0048E71C
+		// Token: 0x0600C79F RID: 51103 RVA: 0x004937F8 File Offset: 0x004919F8
 		public Challenge Clone()
 		{
 			Challenge challenge = new Challenge();
@@ -411,7 +408,7 @@ namespace Challenges
 			return challenge;
 		}
 
-		// Token: 0x0600C730 RID: 50992 RVA: 0x004905ED File Offset: 0x0048E7ED
+		// Token: 0x0600C7A0 RID: 51104 RVA: 0x004938C9 File Offset: 0x00491AC9
 		public void RemovePrerequisiteHooks()
 		{
 			if (this.RequirementObjectiveGroup != null)
@@ -420,7 +417,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C731 RID: 50993 RVA: 0x00490604 File Offset: 0x0048E804
+		// Token: 0x0600C7A1 RID: 51105 RVA: 0x004938E0 File Offset: 0x00491AE0
 		public void CheckPrerequisites()
 		{
 			bool flag = false;
@@ -444,7 +441,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C732 RID: 50994 RVA: 0x0049068D File Offset: 0x0048E88D
+		// Token: 0x0600C7A2 RID: 51106 RVA: 0x00493969 File Offset: 0x00491B69
 		public void AddPrerequisiteHooks()
 		{
 			if (this.RequirementObjectiveGroup != null)
@@ -454,7 +451,7 @@ namespace Challenges
 			this.CheckPrerequisites();
 		}
 
-		// Token: 0x0600C733 RID: 50995 RVA: 0x004906A8 File Offset: 0x0048E8A8
+		// Token: 0x0600C7A3 RID: 51107 RVA: 0x00493984 File Offset: 0x00491B84
 		public BaseChallengeObjective GetNavObjective()
 		{
 			for (int i = 0; i < this.ObjectiveList.Count; i++)
@@ -468,7 +465,7 @@ namespace Challenges
 			return null;
 		}
 
-		// Token: 0x0600C734 RID: 50996 RVA: 0x004906E4 File Offset: 0x0048E8E4
+		// Token: 0x0600C7A4 RID: 51108 RVA: 0x004939C0 File Offset: 0x00491BC0
 		public void CompleteChallenge(bool forceRedeem = false, bool giveReward = true, bool forceComplete = false)
 		{
 			if (!this.IsActive && (!forceRedeem || this.ChallengeState != Challenge.ChallengeStates.Completed))
@@ -492,51 +489,51 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0400964F RID: 38479
+		// Token: 0x040096BA RID: 38586
 		public static byte FileVersion = 2;
 
-		// Token: 0x04009651 RID: 38481
+		// Token: 0x040096BC RID: 38588
 		public Challenge.ChallengeStates ChallengeState;
 
-		// Token: 0x04009652 RID: 38482
+		// Token: 0x040096BD RID: 38589
 		public bool IsTracked;
 
-		// Token: 0x04009653 RID: 38483
+		// Token: 0x040096BE RID: 38590
 		public bool UIDirty;
 
-		// Token: 0x04009654 RID: 38484
+		// Token: 0x040096BF RID: 38591
 		public bool AutoCompleted;
 
-		// Token: 0x04009655 RID: 38485
+		// Token: 0x040096C0 RID: 38592
 		public ChallengeClass ChallengeClass;
 
-		// Token: 0x04009656 RID: 38486
+		// Token: 0x040096C1 RID: 38593
 		public ChallengeGroup ChallengeGroup;
 
-		// Token: 0x04009657 RID: 38487
+		// Token: 0x040096C2 RID: 38594
 		public BaseRequirementObjectiveGroup RequirementObjectiveGroup;
 
-		// Token: 0x04009658 RID: 38488
+		// Token: 0x040096C3 RID: 38595
 		public List<BaseChallengeObjective> ObjectiveList = new List<BaseChallengeObjective>();
 
-		// Token: 0x0400965A RID: 38490
+		// Token: 0x040096C5 RID: 38597
 		public ChallengeTrackingHandler TrackingHandler;
 
-		// Token: 0x0400965B RID: 38491
+		// Token: 0x040096C6 RID: 38598
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool needsPrerequisites;
 
-		// Token: 0x0400965C RID: 38492
+		// Token: 0x040096C7 RID: 38599
 		public ChallengeJournal Owner;
 
-		// Token: 0x02001949 RID: 6473
+		// Token: 0x0200195B RID: 6491
 		public enum ChallengeStates : byte
 		{
-			// Token: 0x0400965E RID: 38494
+			// Token: 0x040096C9 RID: 38601
 			Active,
-			// Token: 0x0400965F RID: 38495
+			// Token: 0x040096CA RID: 38602
 			Completed,
-			// Token: 0x04009660 RID: 38496
+			// Token: 0x040096CB RID: 38603
 			Redeemed
 		}
 	}

@@ -4,10 +4,10 @@ using UnityEngine;
 
 namespace Audio
 {
-	// Token: 0x02001B74 RID: 7028
+	// Token: 0x02001B86 RID: 7046
 	public class PlayAndCleanup
 	{
-		// Token: 0x0600D291 RID: 53905 RVA: 0x004C43EC File Offset: 0x004C25EC
+		// Token: 0x0600D301 RID: 54017 RVA: 0x004C77DC File Offset: 0x004C59DC
 		public PlayAndCleanup(LoopingPair _lp, string _soundGroupName)
 		{
 			this.lp = _lp;
@@ -24,7 +24,7 @@ namespace Audio
 			GameManager.Instance.StartCoroutine(this.StopBeginWhenDone(this.lp.sgoBegin.src.clip.length, _soundGroupName));
 		}
 
-		// Token: 0x0600D292 RID: 53906 RVA: 0x004C44F2 File Offset: 0x004C26F2
+		// Token: 0x0600D302 RID: 54018 RVA: 0x004C78E2 File Offset: 0x004C5AE2
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator StopBeginWhenDone(float waitTime, string soundGroupName)
 		{
@@ -57,7 +57,7 @@ namespace Audio
 			yield break;
 		}
 
-		// Token: 0x0600D293 RID: 53907 RVA: 0x004C4510 File Offset: 0x004C2710
+		// Token: 0x0600D303 RID: 54019 RVA: 0x004C7900 File Offset: 0x004C5B00
 		public PlayAndCleanup(GameObject _go, AudioSource _source, float _occlusion = 0f, float delay = 0f, bool isLooping = false, bool hasLoopingAnalog = false, string soundGroupName = "")
 		{
 			this.go = _go;
@@ -90,7 +90,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D294 RID: 53908 RVA: 0x004C463C File Offset: 0x004C283C
+		// Token: 0x0600D304 RID: 54020 RVA: 0x004C7A2C File Offset: 0x004C5C2C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator StopWhenDone(float waitTime, string soundGroupName)
 		{
@@ -111,15 +111,15 @@ namespace Audio
 			yield break;
 		}
 
-		// Token: 0x0400A03F RID: 41023
+		// Token: 0x0400A0AA RID: 41130
 		[PublicizedFrom(EAccessModifier.Private)]
 		public GameObject go;
 
-		// Token: 0x0400A040 RID: 41024
+		// Token: 0x0400A0AB RID: 41131
 		[PublicizedFrom(EAccessModifier.Private)]
 		public AudioSource src;
 
-		// Token: 0x0400A041 RID: 41025
+		// Token: 0x0400A0AC RID: 41132
 		[PublicizedFrom(EAccessModifier.Private)]
 		public LoopingPair lp;
 	}

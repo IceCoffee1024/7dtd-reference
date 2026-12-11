@@ -3,21 +3,21 @@ using System.Collections.Generic;
 
 namespace Platform
 {
-	// Token: 0x02001C4B RID: 7243
+	// Token: 0x02001C5D RID: 7261
 	public interface IPlatformUserData : IPlatformUser
 	{
-		// Token: 0x17001B4C RID: 6988
-		// (get) Token: 0x0600D719 RID: 55065
+		// Token: 0x17001B64 RID: 7012
+		// (get) Token: 0x0600D790 RID: 55184
 		IReadOnlyDictionary<EBlockType, IPlatformUserBlockedData> Blocked { get; }
 
-		// Token: 0x0600D71A RID: 55066
+		// Token: 0x0600D791 RID: 55185
 		void MarkBlockedStateChanged();
 
-		// Token: 0x17001B4D RID: 6989
-		// (get) Token: 0x0600D71B RID: 55067
+		// Token: 0x17001B65 RID: 7013
+		// (get) Token: 0x0600D792 RID: 55186
 		string Name { get; }
 
-		// Token: 0x0600D71C RID: 55068
+		// Token: 0x0600D793 RID: 55187
 		void RequestUserDetailsUpdate();
 	}
 }

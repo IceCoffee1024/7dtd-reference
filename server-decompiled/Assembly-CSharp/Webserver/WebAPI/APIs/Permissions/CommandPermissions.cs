@@ -6,12 +6,12 @@ using Utf8Json;
 
 namespace Webserver.WebAPI.APIs.Permissions
 {
-	// Token: 0x02001B3F RID: 6975
+	// Token: 0x02001B51 RID: 6993
 	[Preserve]
 	public class CommandPermissions : AbsRestApi
 	{
-		// Token: 0x17001A66 RID: 6758
-		// (get) Token: 0x0600D184 RID: 53636 RVA: 0x004BE552 File Offset: 0x004BC752
+		// Token: 0x17001A7C RID: 6780
+		// (get) Token: 0x0600D1F4 RID: 53748 RVA: 0x004C18B2 File Offset: 0x004BFAB2
 		public static AdminCommands CommandsInstance
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -21,7 +21,7 @@ namespace Webserver.WebAPI.APIs.Permissions
 			}
 		}
 
-		// Token: 0x0600D185 RID: 53637 RVA: 0x004BE564 File Offset: 0x004BC764
+		// Token: 0x0600D1F5 RID: 53749 RVA: 0x004C18C4 File Offset: 0x004BFAC4
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void HandleRestGet(RequestContext _context)
 		{
@@ -55,7 +55,7 @@ namespace Webserver.WebAPI.APIs.Permissions
 			AbsRestApi.SendEnvelopedResult(_context, ref jsonWriter, HttpStatusCode.BadRequest, null, null, null);
 		}
 
-		// Token: 0x0600D186 RID: 53638 RVA: 0x004BE668 File Offset: 0x004BC868
+		// Token: 0x0600D1F6 RID: 53750 RVA: 0x004C19C8 File Offset: 0x004BFBC8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void writeCommandJson(ref JsonWriter _writer, AdminCommands.CommandPermission _commandPermission, bool _isDefault)
 		{
@@ -68,7 +68,7 @@ namespace Webserver.WebAPI.APIs.Permissions
 			_writer.WriteEndObject();
 		}
 
-		// Token: 0x0600D187 RID: 53639 RVA: 0x004BE6BC File Offset: 0x004BC8BC
+		// Token: 0x0600D1F7 RID: 53751 RVA: 0x004C1A1C File Offset: 0x004BFC1C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void HandleRestPost(RequestContext _context, IDictionary<string, object> _jsonInput, byte[] _jsonInputData)
 		{
@@ -94,7 +94,7 @@ namespace Webserver.WebAPI.APIs.Permissions
 			AbsRestApi.SendEmptyResponse(_context, HttpStatusCode.Created, null, null, null);
 		}
 
-		// Token: 0x0600D188 RID: 53640 RVA: 0x004BE748 File Offset: 0x004BC948
+		// Token: 0x0600D1F8 RID: 53752 RVA: 0x004C1AA8 File Offset: 0x004BFCA8
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void HandleRestDelete(RequestContext _context)
 		{
@@ -108,8 +108,8 @@ namespace Webserver.WebAPI.APIs.Permissions
 			AbsRestApi.SendEmptyResponse(_context, CommandPermissions.CommandsInstance.RemoveCommand(command.GetCommands()) ? HttpStatusCode.NoContent : HttpStatusCode.NotFound, null, null, null);
 		}
 
-		// Token: 0x17001A67 RID: 6759
-		// (get) Token: 0x0600D189 RID: 53641 RVA: 0x00020119 File Offset: 0x0001E319
+		// Token: 0x17001A7D RID: 6781
+		// (get) Token: 0x0600D1F9 RID: 53753 RVA: 0x0001FF61 File Offset: 0x0001E161
 		public override bool AllowPostWithId
 		{
 			[PublicizedFrom(EAccessModifier.Protected)]
@@ -119,39 +119,39 @@ namespace Webserver.WebAPI.APIs.Permissions
 			}
 		}
 
-		// Token: 0x0600D18A RID: 53642 RVA: 0x004BE501 File Offset: 0x004BC701
+		// Token: 0x0600D1FA RID: 53754 RVA: 0x004C1861 File Offset: 0x004BFA61
 		public override int[] DefaultMethodPermissionLevels()
 		{
 			return new int[] { -2147483647, int.MinValue, int.MinValue, -2147483647, int.MinValue };
 		}
 
-		// Token: 0x0600D18B RID: 53643 RVA: 0x004B75A4 File Offset: 0x004B57A4
+		// Token: 0x0600D1FB RID: 53755 RVA: 0x004BA8DC File Offset: 0x004B8ADC
 		public CommandPermissions()
 			: base(null)
 		{
 		}
 
-		// Token: 0x04009EDD RID: 40669
+		// Token: 0x04009F48 RID: 40776
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string propertyCommand = "command";
 
-		// Token: 0x04009EDE RID: 40670
+		// Token: 0x04009F49 RID: 40777
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string propertyPermissionLevel = "permissionLevel";
 
-		// Token: 0x04009EDF RID: 40671
+		// Token: 0x04009F4A RID: 40778
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string propertyIsDefault = "default";
 
-		// Token: 0x04009EE0 RID: 40672
+		// Token: 0x04009F4B RID: 40779
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyCommand = JsonWriter.GetEncodedPropertyNameWithBeginObject("command");
 
-		// Token: 0x04009EE1 RID: 40673
+		// Token: 0x04009F4C RID: 40780
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyPermissionLevel = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("permissionLevel");
 
-		// Token: 0x04009EE2 RID: 40674
+		// Token: 0x04009F4D RID: 40781
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyIsDefault = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("default");
 	}

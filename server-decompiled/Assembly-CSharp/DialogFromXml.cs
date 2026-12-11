@@ -3,10 +3,10 @@ using System.Collections;
 using System.Globalization;
 using System.Xml.Linq;
 
-// Token: 0x02000D1B RID: 3355
+// Token: 0x02000D1C RID: 3356
 public class DialogFromXml
 {
-	// Token: 0x060065DA RID: 26074 RVA: 0x002816F0 File Offset: 0x0027F8F0
+	// Token: 0x060065FB RID: 26107 RVA: 0x00282A68 File Offset: 0x00280C68
 	public static IEnumerator Load(XmlFile _xmlFile)
 	{
 		Dialog.DialogList.Clear();
@@ -14,12 +14,12 @@ public class DialogFromXml
 		yield break;
 	}
 
-	// Token: 0x060065DB RID: 26075 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060065FC RID: 26108 RVA: 0x000027FC File Offset: 0x000009FC
 	public static void Reload()
 	{
 	}
 
-	// Token: 0x060065DC RID: 26076 RVA: 0x002816FF File Offset: 0x0027F8FF
+	// Token: 0x060065FD RID: 26109 RVA: 0x00282A77 File Offset: 0x00280C77
 	public static bool CreateDialogs(XmlFile xmlFile)
 	{
 		Dialog.DialogList.Clear();
@@ -32,7 +32,7 @@ public class DialogFromXml
 		return true;
 	}
 
-	// Token: 0x060065DD RID: 26077 RVA: 0x00281730 File Offset: 0x0027F930
+	// Token: 0x060065FE RID: 26110 RVA: 0x00282AA8 File Offset: 0x00280CA8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseNode(XElement root)
 	{
@@ -43,7 +43,7 @@ public class DialogFromXml
 		}
 	}
 
-	// Token: 0x060065DE RID: 26078 RVA: 0x00281798 File Offset: 0x0027F998
+	// Token: 0x060065FF RID: 26111 RVA: 0x00282B10 File Offset: 0x00280D10
 	public static Dialog ParseDialog(XElement e)
 	{
 		if (!e.HasAttribute("id"))
@@ -88,7 +88,7 @@ public class DialogFromXml
 		return dialog;
 	}
 
-	// Token: 0x060065DF RID: 26079 RVA: 0x0028190C File Offset: 0x0027FB0C
+	// Token: 0x06006600 RID: 26112 RVA: 0x00282C84 File Offset: 0x00280E84
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParsePhase(Dialog dialog, XElement e)
 	{
@@ -113,7 +113,7 @@ public class DialogFromXml
 		}
 	}
 
-	// Token: 0x060065E0 RID: 26080 RVA: 0x002819E8 File Offset: 0x0027FBE8
+	// Token: 0x06006601 RID: 26113 RVA: 0x00282D60 File Offset: 0x00280F60
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseStatement(Dialog dialog, XElement e)
 	{
@@ -191,7 +191,7 @@ public class DialogFromXml
 		}
 	}
 
-	// Token: 0x060065E1 RID: 26081 RVA: 0x00281CB8 File Offset: 0x0027FEB8
+	// Token: 0x06006602 RID: 26114 RVA: 0x00283030 File Offset: 0x00281230
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseResponse(Dialog dialog, XElement e)
 	{
@@ -235,7 +235,7 @@ public class DialogFromXml
 		}
 	}
 
-	// Token: 0x060065E2 RID: 26082 RVA: 0x00281E10 File Offset: 0x00280010
+	// Token: 0x06006603 RID: 26115 RVA: 0x00283188 File Offset: 0x00281388
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static BaseDialogAction ParseAction(XElement e)
 	{
@@ -264,7 +264,7 @@ public class DialogFromXml
 		return baseDialogAction;
 	}
 
-	// Token: 0x060065E3 RID: 26083 RVA: 0x00281EE0 File Offset: 0x002800E0
+	// Token: 0x06006604 RID: 26116 RVA: 0x00283258 File Offset: 0x00281458
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static BaseDialogRequirement ParseRequirement(XElement e)
 	{

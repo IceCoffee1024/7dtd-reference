@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
 
-// Token: 0x0200159B RID: 5531
+// Token: 0x020015A0 RID: 5536
 [PublicizedFrom(EAccessModifier.Internal)]
 public static class vp_TargetEventHandler
 {
-	// Token: 0x17001437 RID: 5175
-	// (get) Token: 0x0600ACAE RID: 44206 RVA: 0x004064B4 File Offset: 0x004046B4
+	// Token: 0x1700143D RID: 5181
+	// (get) Token: 0x0600ACE7 RID: 44263 RVA: 0x00408C94 File Offset: 0x00406E94
 	public static List<Dictionary<object, Dictionary<string, Delegate>>> TargetDict
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -26,7 +26,7 @@ public static class vp_TargetEventHandler
 		}
 	}
 
-	// Token: 0x0600ACAF RID: 44207 RVA: 0x004064F8 File Offset: 0x004046F8
+	// Token: 0x0600ACE8 RID: 44264 RVA: 0x00408CD8 File Offset: 0x00406ED8
 	public static void Register(object target, string eventName, Delegate callback, int dictionary)
 	{
 		if (target == null)
@@ -80,7 +80,7 @@ public static class vp_TargetEventHandler
 		}
 	}
 
-	// Token: 0x0600ACB0 RID: 44208 RVA: 0x00406630 File Offset: 0x00404830
+	// Token: 0x0600ACE9 RID: 44265 RVA: 0x00408E10 File Offset: 0x00407010
 	public static void Unregister(object target, string eventName = null, Delegate callback = null)
 	{
 		if (eventName == null && callback != null)
@@ -97,7 +97,7 @@ public static class vp_TargetEventHandler
 		}
 	}
 
-	// Token: 0x0600ACB1 RID: 44209 RVA: 0x00406660 File Offset: 0x00404860
+	// Token: 0x0600ACEA RID: 44266 RVA: 0x00408E40 File Offset: 0x00407040
 	public static void Unregister(Component component)
 	{
 		if (component == null)
@@ -110,7 +110,7 @@ public static class vp_TargetEventHandler
 		}
 	}
 
-	// Token: 0x0600ACB2 RID: 44210 RVA: 0x0040668C File Offset: 0x0040488C
+	// Token: 0x0600ACEB RID: 44267 RVA: 0x00408E6C File Offset: 0x0040706C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void Unregister(int dictionary, Component component)
 	{
@@ -157,7 +157,7 @@ public static class vp_TargetEventHandler
 		}
 	}
 
-	// Token: 0x0600ACB3 RID: 44211 RVA: 0x004067B0 File Offset: 0x004049B0
+	// Token: 0x0600ACEC RID: 44268 RVA: 0x00408F90 File Offset: 0x00407190
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void Unregister(object target, int dictionary, string eventName, Delegate callback)
 	{
@@ -200,13 +200,13 @@ public static class vp_TargetEventHandler
 		vp_TargetEventHandler.TargetDict[dictionary].Remove(target);
 	}
 
-	// Token: 0x0600ACB4 RID: 44212 RVA: 0x00406853 File Offset: 0x00404A53
+	// Token: 0x0600ACED RID: 44269 RVA: 0x00409033 File Offset: 0x00407233
 	public static void UnregisterAll()
 	{
 		vp_TargetEventHandler.m_TargetDict = null;
 	}
 
-	// Token: 0x0600ACB5 RID: 44213 RVA: 0x0040685C File Offset: 0x00404A5C
+	// Token: 0x0600ACEE RID: 44270 RVA: 0x0040903C File Offset: 0x0040723C
 	public static Delegate GetCallback(object target, string eventName, bool upwards, int d, vp_TargetEventOptions options)
 	{
 		if (target == null)
@@ -287,7 +287,7 @@ public static class vp_TargetEventHandler
 		return null;
 	}
 
-	// Token: 0x0600ACB6 RID: 44214 RVA: 0x00406910 File Offset: 0x00404B10
+	// Token: 0x0600ACEF RID: 44271 RVA: 0x004090F0 File Offset: 0x004072F0
 	public static void OnNoReceiver(string eventName, vp_TargetEventOptions options)
 	{
 		if ((options & vp_TargetEventOptions.RequireReceiver) != vp_TargetEventOptions.RequireReceiver)
@@ -304,7 +304,7 @@ public static class vp_TargetEventHandler
 		}));
 	}
 
-	// Token: 0x0600ACB7 RID: 44215 RVA: 0x00406950 File Offset: 0x00404B50
+	// Token: 0x0600ACF0 RID: 44272 RVA: 0x00409130 File Offset: 0x00407330
 	public static string Dump()
 	{
 		Dictionary<object, string> dictionary = new Dictionary<object, string>();
@@ -397,7 +397,7 @@ public static class vp_TargetEventHandler
 		return text8;
 	}
 
-	// Token: 0x04007FE8 RID: 32744
+	// Token: 0x0400800C RID: 32780
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<Dictionary<object, Dictionary<string, Delegate>>> m_TargetDict;
 }

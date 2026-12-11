@@ -5,11 +5,11 @@ using Unity.Collections.LowLevel.Unsafe;
 using Unity.Jobs;
 using Unity.Mathematics;
 
-// Token: 0x02000CE7 RID: 3303
+// Token: 0x02000CE8 RID: 3304
 [BurstCompile(CompileSynchronously = true)]
 public struct WaterSimulationApplyFlows : IJobParallelFor
 {
-	// Token: 0x060064C4 RID: 25796 RVA: 0x0027A234 File Offset: 0x00278434
+	// Token: 0x060064E5 RID: 25829 RVA: 0x0027B5AC File Offset: 0x002797AC
 	public unsafe void Execute(int chunkIndex)
 	{
 		this.neighborCache = WaterNeighborCacheNative.InitializeCache(this.waterDataHandles);
@@ -62,7 +62,7 @@ public struct WaterSimulationApplyFlows : IJobParallelFor
 		this.waterStats[chunkIndex] = this.stats;
 	}
 
-	// Token: 0x060064C5 RID: 25797 RVA: 0x0027A3D8 File Offset: 0x002785D8
+	// Token: 0x060064E6 RID: 25830 RVA: 0x0027B750 File Offset: 0x00279950
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void WakeNeighbor(int _yOffset)
 	{
@@ -75,7 +75,7 @@ public struct WaterSimulationApplyFlows : IJobParallelFor
 		this.stats.NumVoxelsWokeUp = this.stats.NumVoxelsWokeUp + 1;
 	}
 
-	// Token: 0x060064C6 RID: 25798 RVA: 0x0027A438 File Offset: 0x00278638
+	// Token: 0x060064E7 RID: 25831 RVA: 0x0027B7B0 File Offset: 0x002799B0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void WakeNeighbor(int2 _xzOffset)
 	{
@@ -99,26 +99,26 @@ public struct WaterSimulationApplyFlows : IJobParallelFor
 		}
 	}
 
-	// Token: 0x04004EA0 RID: 20128
+	// Token: 0x04004EB3 RID: 20147
 	public NativeArray<ChunkKey> processingChunks;
 
-	// Token: 0x04004EA1 RID: 20129
+	// Token: 0x04004EB4 RID: 20148
 	public NativeList<ChunkKey>.ParallelWriter nonFlowingChunks;
 
-	// Token: 0x04004EA2 RID: 20130
+	// Token: 0x04004EB5 RID: 20149
 	public UnsafeParallelHashSet<ChunkKey>.ParallelWriter activeChunkSet;
 
-	// Token: 0x04004EA3 RID: 20131
+	// Token: 0x04004EB6 RID: 20150
 	public UnsafeParallelHashMap<ChunkKey, WaterDataHandle> waterDataHandles;
 
-	// Token: 0x04004EA4 RID: 20132
+	// Token: 0x04004EB7 RID: 20151
 	public NativeArray<WaterStats> waterStats;
 
-	// Token: 0x04004EA5 RID: 20133
+	// Token: 0x04004EB8 RID: 20152
 	[PublicizedFrom(EAccessModifier.Private)]
 	public WaterNeighborCacheNative neighborCache;
 
-	// Token: 0x04004EA6 RID: 20134
+	// Token: 0x04004EB9 RID: 20153
 	[PublicizedFrom(EAccessModifier.Private)]
 	public WaterStats stats;
 }

@@ -2,10 +2,10 @@
 
 namespace SandboxOptions
 {
-	// Token: 0x020018FD RID: 6397
+	// Token: 0x0200190F RID: 6415
 	public class SandboxOptionValueSetFloat : SandboxOptionValueSet
 	{
-		// Token: 0x0600C509 RID: 50441 RVA: 0x004881DC File Offset: 0x004863DC
+		// Token: 0x0600C579 RID: 50553 RVA: 0x0048B4C0 File Offset: 0x004896C0
 		public override bool GetValue(int index, out object val)
 		{
 			float num;
@@ -14,7 +14,7 @@ namespace SandboxOptions
 			return floatValue;
 		}
 
-		// Token: 0x0600C50A RID: 50442 RVA: 0x004881FA File Offset: 0x004863FA
+		// Token: 0x0600C57A RID: 50554 RVA: 0x0048B4DE File Offset: 0x004896DE
 		public override bool GetFloatValue(int index, out float val)
 		{
 			if (index >= 0 && index < this.FloatValues.Length)
@@ -26,7 +26,7 @@ namespace SandboxOptions
 			return false;
 		}
 
-		// Token: 0x0600C50B RID: 50443 RVA: 0x0048821F File Offset: 0x0048641F
+		// Token: 0x0600C57B RID: 50555 RVA: 0x0048B503 File Offset: 0x00489703
 		public override bool GetIntValue(int index, out int val)
 		{
 			if (index >= 0 && index < this.FloatValues.Length)
@@ -38,7 +38,7 @@ namespace SandboxOptions
 			return false;
 		}
 
-		// Token: 0x0600C50C RID: 50444 RVA: 0x00488248 File Offset: 0x00486448
+		// Token: 0x0600C57C RID: 50556 RVA: 0x0048B52C File Offset: 0x0048972C
 		public override int GetFloatIndex(float val)
 		{
 			for (int i = 0; i < this.FloatValues.Length; i++)
@@ -51,19 +51,19 @@ namespace SandboxOptions
 			return -1;
 		}
 
-		// Token: 0x0600C50D RID: 50445 RVA: 0x00488276 File Offset: 0x00486476
+		// Token: 0x0600C57D RID: 50557 RVA: 0x0048B55A File Offset: 0x0048975A
 		public override bool IsValidIndex(int index)
 		{
 			return index >= 0 && index < this.FloatValues.Length;
 		}
 
-		// Token: 0x0600C50E RID: 50446 RVA: 0x00488289 File Offset: 0x00486489
+		// Token: 0x0600C57E RID: 50558 RVA: 0x0048B56D File Offset: 0x0048976D
 		public override int GetValueCount()
 		{
 			return this.FloatValues.Length;
 		}
 
-		// Token: 0x0600C50F RID: 50447 RVA: 0x00488294 File Offset: 0x00486494
+		// Token: 0x0600C57F RID: 50559 RVA: 0x0048B578 File Offset: 0x00489778
 		public override string GetDisplayAtIndex(int index, string languageName = null)
 		{
 			if (index < 0 || index >= this.FloatValues.Length)
@@ -91,13 +91,13 @@ namespace SandboxOptions
 			return string.Format(text2, (text != "") ? text : (this.FloatValues[index] * 100f));
 		}
 
-		// Token: 0x0600C510 RID: 50448 RVA: 0x0048834E File Offset: 0x0048654E
+		// Token: 0x0600C580 RID: 50560 RVA: 0x0048B632 File Offset: 0x00489832
 		public override string GetValueListString()
 		{
 			return string.Join<float>(", ", this.FloatValues);
 		}
 
-		// Token: 0x0400955E RID: 38238
+		// Token: 0x040095C9 RID: 38345
 		public float[] FloatValues;
 	}
 }

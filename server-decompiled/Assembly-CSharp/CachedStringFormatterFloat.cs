@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x020013EA RID: 5098
+// Token: 0x020013EF RID: 5103
 public class CachedStringFormatterFloat : CachedStringFormatter<float>
 {
-	// Token: 0x06009FEF RID: 40943 RVA: 0x003C5CF8 File Offset: 0x003C3EF8
+	// Token: 0x0600A028 RID: 41000 RVA: 0x003C8248 File Offset: 0x003C6448
 	public CachedStringFormatterFloat(string _format = null)
 		: base(null)
 	{
@@ -11,14 +11,14 @@ public class CachedStringFormatterFloat : CachedStringFormatter<float>
 		this.format = _format;
 	}
 
-	// Token: 0x06009FF0 RID: 40944 RVA: 0x003C5D1A File Offset: 0x003C3F1A
+	// Token: 0x0600A029 RID: 41001 RVA: 0x003C826A File Offset: 0x003C646A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string formatterFunc(float _f)
 	{
 		return _f.ToCultureInvariantString(this.format);
 	}
 
-	// Token: 0x04007930 RID: 31024
+	// Token: 0x04007954 RID: 31060
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly string format;
 }

@@ -5,10 +5,10 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Token: 0x02000C4B RID: 3147
+// Token: 0x02000C4C RID: 3148
 public class DistantTerrain
 {
-	// Token: 0x06005F36 RID: 24374 RVA: 0x0025B4B0 File Offset: 0x002596B0
+	// Token: 0x06005F57 RID: 24407 RVA: 0x0025C834 File Offset: 0x0025AA34
 	public void Init()
 	{
 		DistantTerrain.cShiftMidResChunks = DistantTerrain.cShiftHiResChunks + new Vector3(0f, -0.2f, 0f);
@@ -106,7 +106,7 @@ public class DistantTerrain
 		this.EdgeResFactor = new float[] { 1f, 1f, 1f, 1f };
 	}
 
-	// Token: 0x06005F37 RID: 24375 RVA: 0x0025BA88 File Offset: 0x00259C88
+	// Token: 0x06005F58 RID: 24408 RVA: 0x0025CE0C File Offset: 0x0025B00C
 	public void Cleanup()
 	{
 		this.MainChunkMap[this.CurMapId].wcd = null;
@@ -136,7 +136,7 @@ public class DistantTerrain
 		DistantTerrain.Instance = null;
 	}
 
-	// Token: 0x06005F38 RID: 24376 RVA: 0x0025BB61 File Offset: 0x00259D61
+	// Token: 0x06005F59 RID: 24409 RVA: 0x0025CEE5 File Offset: 0x0025B0E5
 	public void Configure(DelegateGetTerrainHeight _delegate, WorldCreationData _wcd, float _size = 0f)
 	{
 		DistantChunkMap.TGHeightFunc = _delegate;
@@ -146,14 +146,14 @@ public class DistantTerrain
 		this.ChunkToActivateList.Clear();
 	}
 
-	// Token: 0x06005F39 RID: 24377 RVA: 0x0025BB9D File Offset: 0x00259D9D
+	// Token: 0x06005F5A RID: 24410 RVA: 0x0025CF21 File Offset: 0x0025B121
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setTerrainGOState(bool IsTerrainActive)
 	{
 		this.MainChunkMap[this.CurMapId].ParentGameObject.SetActive(IsTerrainActive);
 	}
 
-	// Token: 0x06005F3A RID: 24378 RVA: 0x0025BBB8 File Offset: 0x00259DB8
+	// Token: 0x06005F5B RID: 24411 RVA: 0x0025CF3C File Offset: 0x0025B13C
 	public void UpdateTerrain(Vector3 InCenterPosXZ)
 	{
 		if (this.PlPosCache.Count > this.PlPosCache.Capacity - 2)
@@ -239,7 +239,7 @@ public class DistantTerrain
 		this.threadManagementUpdate();
 	}
 
-	// Token: 0x06005F3B RID: 24379 RVA: 0x0025BF10 File Offset: 0x0025A110
+	// Token: 0x06005F5C RID: 24412 RVA: 0x0025D294 File Offset: 0x0025B494
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ManagePlayerPos(Vector3 InCenterPosXZ)
 	{
@@ -254,13 +254,13 @@ public class DistantTerrain
 		this.setPlayerCurrentPosition(InCenterPosXZ.x, InCenterPosXZ.z);
 	}
 
-	// Token: 0x06005F3C RID: 24380 RVA: 0x0025BFE3 File Offset: 0x0025A1E3
+	// Token: 0x06005F5D RID: 24413 RVA: 0x0025D367 File Offset: 0x0025B567
 	public void RedrawTerrain()
 	{
 		this.RedrawTerrain(this.CurrentPlayerPosVec, this.ChunkBackGroundMapId, this.ChunkDataListBackGround[0]);
 	}
 
-	// Token: 0x06005F3D RID: 24381 RVA: 0x0025C008 File Offset: 0x0025A208
+	// Token: 0x06005F5E RID: 24414 RVA: 0x0025D38C File Offset: 0x0025B58C
 	public void RedrawTerrain(Vector3 PlayerPos, int _CurMapId, OptimizedList<DistantChunk>[] CurChunkDataList)
 	{
 		int nbResLevel = this.MainChunkMap[_CurMapId].NbResLevel;
@@ -317,7 +317,7 @@ public class DistantTerrain
 		}
 	}
 
-	// Token: 0x06005F3E RID: 24382 RVA: 0x0025C2E0 File Offset: 0x0025A4E0
+	// Token: 0x06005F5F RID: 24415 RVA: 0x0025D664 File Offset: 0x0025B864
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void clearThreadProcess()
 	{
@@ -362,7 +362,7 @@ public class DistantTerrain
 		this.DebugYieldResLevel = -1;
 	}
 
-	// Token: 0x06005F3F RID: 24383 RVA: 0x0025C528 File Offset: 0x0025A728
+	// Token: 0x06005F60 RID: 24416 RVA: 0x0025D8AC File Offset: 0x0025BAAC
 	public void SetTerrainVisible(bool IsTerrainVisible)
 	{
 		if (Camera.main != null)
@@ -397,7 +397,7 @@ public class DistantTerrain
 		this.setAllCollidersOnOff(IsTerrainVisible);
 	}
 
-	// Token: 0x06005F40 RID: 24384 RVA: 0x0025C5F6 File Offset: 0x0025A7F6
+	// Token: 0x06005F61 RID: 24417 RVA: 0x0025D97A File Offset: 0x0025BB7A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setPlayerCurrentPosition(float _posX, float _posY)
 	{
@@ -405,13 +405,13 @@ public class DistantTerrain
 		this.CurrentPlayerExtendedPosVec.Set(_posX, _posY);
 	}
 
-	// Token: 0x06005F41 RID: 24385 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06005F62 RID: 24418 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setAllCollidersOnOff(bool _bColliderEnabled)
 	{
 	}
 
-	// Token: 0x06005F42 RID: 24386 RVA: 0x0025C614 File Offset: 0x0025A814
+	// Token: 0x06005F63 RID: 24419 RVA: 0x0025D998 File Offset: 0x0025BB98
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setResLevelIdCollidersOnOff(int ResLevelId, bool IsColliderEnabled)
 	{
@@ -422,7 +422,7 @@ public class DistantTerrain
 		}
 	}
 
-	// Token: 0x06005F43 RID: 24387 RVA: 0x0025C674 File Offset: 0x0025A874
+	// Token: 0x06005F64 RID: 24420 RVA: 0x0025D9F8 File Offset: 0x0025BBF8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void GetDistantChunkFromStack(DistantChunkMap _BaseChunkMap, int _ResLevel, Vector2i _CellIdVector, Vector2 _TerrainOriginCoor, float[] _EdgeResFactor, Stack<GameObject>[] _WaterPlaneGameObjStack)
 	{
@@ -440,7 +440,7 @@ public class DistantTerrain
 		this.ChunkDataList[_ResLevel].Add(distantChunk);
 	}
 
-	// Token: 0x06005F44 RID: 24388 RVA: 0x0025C6DC File Offset: 0x0025A8DC
+	// Token: 0x06005F65 RID: 24421 RVA: 0x0025DA60 File Offset: 0x0025BC60
 	[PublicizedFrom(EAccessModifier.Private)]
 	public DistantChunk GetDistantChunkFromStack(DistantChunkMap _BaseChunkMap, int _ResLevel, Vector2i _CellIdVector, Vector2 _TerrainOriginCoor, float[] _EdgeResFactor, Stack<GameObject>[] _WaterPlaneGameObjStack, OptimizedList<DistantChunk>[] CurChunkDataList)
 	{
@@ -469,7 +469,7 @@ public class DistantTerrain
 		return distantChunk;
 	}
 
-	// Token: 0x06005F45 RID: 24389 RVA: 0x0025C7B0 File Offset: 0x0025A9B0
+	// Token: 0x06005F66 RID: 24422 RVA: 0x0025DB34 File Offset: 0x0025BD34
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetDefaultNewGameObj(DistantChunk CurChunk)
 	{
@@ -497,7 +497,7 @@ public class DistantTerrain
 		mesh.subMeshCount = 1;
 	}
 
-	// Token: 0x06005F46 RID: 24390 RVA: 0x0025C8A0 File Offset: 0x0025AAA0
+	// Token: 0x06005F67 RID: 24423 RVA: 0x0025DC24 File Offset: 0x0025BE24
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void putDistantChunkOnStack(DistantChunk _DistantChunk, bool _AlsoRemoveInChunkDataList)
 	{
@@ -520,7 +520,7 @@ public class DistantTerrain
 		}
 	}
 
-	// Token: 0x06005F47 RID: 24391 RVA: 0x0025C914 File Offset: 0x0025AB14
+	// Token: 0x06005F68 RID: 24424 RVA: 0x0025DC98 File Offset: 0x0025BE98
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void putDistantChunkOnStack(int _ResLevel, int _DistantChunkListId)
 	{
@@ -536,7 +536,7 @@ public class DistantTerrain
 		this.ChunkDataList[_ResLevel].RemoveAt(_DistantChunkListId);
 	}
 
-	// Token: 0x06005F48 RID: 24392 RVA: 0x0025C9BC File Offset: 0x0025ABBC
+	// Token: 0x06005F69 RID: 24425 RVA: 0x0025DD40 File Offset: 0x0025BF40
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void putDistantChunkOnStack(int _ResLevel, int _DistantChunkListId, OptimizedList<DistantChunk>[] CurChunkDataList)
 	{
@@ -555,7 +555,7 @@ public class DistantTerrain
 		CurChunkDataList[_ResLevel].RemoveAt(_DistantChunkListId);
 	}
 
-	// Token: 0x06005F49 RID: 24393 RVA: 0x0025CA6C File Offset: 0x0025AC6C
+	// Token: 0x06005F6A RID: 24426 RVA: 0x0025DDF0 File Offset: 0x0025BFF0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void putDistantChunkOnStack(DistantChunk _DistantChunk, bool _AlsoRemoveInChunkDataList, OptimizedList<DistantChunk>[] CurChunkDataList)
 	{
@@ -577,7 +577,7 @@ public class DistantTerrain
 		}
 	}
 
-	// Token: 0x06005F4A RID: 24394 RVA: 0x0025CADC File Offset: 0x0025ACDC
+	// Token: 0x06005F6B RID: 24427 RVA: 0x0025DE60 File Offset: 0x0025C060
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ResetChunkDataList(int _MapId)
 	{
@@ -595,7 +595,7 @@ public class DistantTerrain
 		}
 	}
 
-	// Token: 0x06005F4B RID: 24395 RVA: 0x0025CB5C File Offset: 0x0025AD5C
+	// Token: 0x06005F6C RID: 24428 RVA: 0x0025DEE0 File Offset: 0x0025C0E0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ResetChunkDataList(OptimizedList<DistantChunk>[] ChunkDataListBackground)
 	{
@@ -614,7 +614,7 @@ public class DistantTerrain
 		}
 	}
 
-	// Token: 0x06005F4C RID: 24396 RVA: 0x0025CBCC File Offset: 0x0025ADCC
+	// Token: 0x06005F6D RID: 24429 RVA: 0x0025DF50 File Offset: 0x0025C150
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateCurrentPosOnMap()
 	{
@@ -750,7 +750,7 @@ public class DistantTerrain
 		}
 	}
 
-	// Token: 0x06005F4D RID: 24397 RVA: 0x0025D3FC File Offset: 0x0025B5FC
+	// Token: 0x06005F6E RID: 24430 RVA: 0x0025E780 File Offset: 0x0025C980
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void threadManagementUpdate()
 	{
@@ -789,14 +789,14 @@ public class DistantTerrain
 		}
 	}
 
-	// Token: 0x06005F4E RID: 24398 RVA: 0x0025D56A File Offset: 0x0025B76A
+	// Token: 0x06005F6F RID: 24431 RVA: 0x0025E8EE File Offset: 0x0025CAEE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsSpwaningProcessOngoing()
 	{
 		return this.MetaThreadContList.Count != 0 || this.MetaCoroutineContList.Count != 0 || this.ThProcessing != null;
 	}
 
-	// Token: 0x06005F4F RID: 24399 RVA: 0x0025D594 File Offset: 0x0025B794
+	// Token: 0x06005F70 RID: 24432 RVA: 0x0025E918 File Offset: 0x0025CB18
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateCurrentPosOnMapAsync(int _mapId, int _chunkDataListBGId)
 	{
@@ -869,7 +869,7 @@ public class DistantTerrain
 		}
 	}
 
-	// Token: 0x06005F50 RID: 24400 RVA: 0x0025D948 File Offset: 0x0025BB48
+	// Token: 0x06005F71 RID: 24433 RVA: 0x0025ECCC File Offset: 0x0025CECC
 	public void ThreadExtraWork(DistantChunk DChunk, DistantChunkBasicMesh BMesh, bool WasReset)
 	{
 		if (!DChunk.IsOnActivationProcess)
@@ -879,7 +879,7 @@ public class DistantTerrain
 		DChunk.ActivateObject(WasReset);
 	}
 
-	// Token: 0x06005F51 RID: 24401 RVA: 0x0025D95A File Offset: 0x0025BB5A
+	// Token: 0x06005F72 RID: 24434 RVA: 0x0025ECDE File Offset: 0x0025CEDE
 	public void MainExtraWork(DistantChunk DChunk, DistantChunkBasicMesh BMesh)
 	{
 		if (!DChunk.IsOnActivationProcess)
@@ -889,7 +889,7 @@ public class DistantTerrain
 		DChunk.ActivateUnityMeshGameObject(BMesh);
 	}
 
-	// Token: 0x06005F52 RID: 24402 RVA: 0x0025D96C File Offset: 0x0025BB6C
+	// Token: 0x06005F73 RID: 24435 RVA: 0x0025ECF0 File Offset: 0x0025CEF0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator UpdateMetaListCoroutine(ThreadInfoParam threadInfoParam)
 	{
@@ -1056,7 +1056,7 @@ public class DistantTerrain
 		yield break;
 	}
 
-	// Token: 0x06005F53 RID: 24403 RVA: 0x0025D984 File Offset: 0x0025BB84
+	// Token: 0x06005F74 RID: 24436 RVA: 0x0025ED08 File Offset: 0x0025CF08
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int findDistantChunkInList(long _CellKey, int _ResLevel)
 	{
@@ -1072,7 +1072,7 @@ public class DistantTerrain
 		return -1;
 	}
 
-	// Token: 0x06005F54 RID: 24404 RVA: 0x0025D9D4 File Offset: 0x0025BBD4
+	// Token: 0x06005F75 RID: 24437 RVA: 0x0025ED58 File Offset: 0x0025CF58
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int findDistantChunkInList(Vector2i _IntPosVec, int _ResLevel)
 	{
@@ -1089,7 +1089,7 @@ public class DistantTerrain
 		return -1;
 	}
 
-	// Token: 0x06005F55 RID: 24405 RVA: 0x0025DA2C File Offset: 0x0025BC2C
+	// Token: 0x06005F76 RID: 24438 RVA: 0x0025EDB0 File Offset: 0x0025CFB0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int findDistantChunkInList(Vector2i _IntPosVec, int _ResLevel, OptimizedList<DistantChunk>[] CurChunkDataList)
 	{
@@ -1106,7 +1106,7 @@ public class DistantTerrain
 		return -1;
 	}
 
-	// Token: 0x06005F56 RID: 24406 RVA: 0x0025DA74 File Offset: 0x0025BC74
+	// Token: 0x06005F77 RID: 24439 RVA: 0x0025EDF8 File Offset: 0x0025CFF8
 	public bool ActivateChunk(int _chunkX, int _chunkZ, bool IsActive)
 	{
 		int num = _chunkX - this.TerrainOriginIntCoor.x;
@@ -1144,7 +1144,7 @@ public class DistantTerrain
 		return true;
 	}
 
-	// Token: 0x06005F57 RID: 24407 RVA: 0x0025DB50 File Offset: 0x0025BD50
+	// Token: 0x06005F78 RID: 24440 RVA: 0x0025EED4 File Offset: 0x0025D0D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateChunkActivationCache(Vector2i LocPosId, bool IsActive, bool IsChunkFound)
 	{
@@ -1158,7 +1158,7 @@ public class DistantTerrain
 		this.ChunkActivationCacheDic.Add(hashCode, new DistantTerrain.ChunkStateHelper(LocPosId.x, LocPosId.y, IsActive));
 	}
 
-	// Token: 0x06005F58 RID: 24408 RVA: 0x0025DBA4 File Offset: 0x0025BDA4
+	// Token: 0x06005F79 RID: 24441 RVA: 0x0025EF28 File Offset: 0x0025D128
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ProcessChunkActivationCache(Vector3 PlayerPos)
 	{
@@ -1207,185 +1207,185 @@ public class DistantTerrain
 		}
 	}
 
-	// Token: 0x06005F59 RID: 24409 RVA: 0x0025DE80 File Offset: 0x0025C080
+	// Token: 0x06005F7A RID: 24442 RVA: 0x0025F204 File Offset: 0x0025D404
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsPlayerPosCacheEmpty()
 	{
 		return this.PlPosCache.Count == 0;
 	}
 
-	// Token: 0x04004AB6 RID: 19126
+	// Token: 0x04004AC9 RID: 19145
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int NbChunkToBeUpdated = 15;
 
-	// Token: 0x04004AB7 RID: 19127
+	// Token: 0x04004ACA RID: 19146
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int DT_ViewDistance = 2000;
 
-	// Token: 0x04004AB8 RID: 19128
+	// Token: 0x04004ACB RID: 19147
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int MaxNbDChunkOnAsyncUpdate = 50;
 
-	// Token: 0x04004AB9 RID: 19129
+	// Token: 0x04004ACC RID: 19148
 	public OptimizedList<DistantChunk>[] ChunkDataList;
 
-	// Token: 0x04004ABA RID: 19130
-	public List<OptimizedList<DistantChunk>[]> ChunkDataListBackGround;
-
-	// Token: 0x04004ABB RID: 19131
-	[PublicizedFrom(EAccessModifier.Private)]
-	public DistantChunk[] ChunkDataProxyArray;
-
-	// Token: 0x04004ABC RID: 19132
-	[PublicizedFrom(EAccessModifier.Private)]
-	public UtilList<DistantTerrain.PlayerPosHelper> PlPosCache;
-
-	// Token: 0x04004ABD RID: 19133
-	[PublicizedFrom(EAccessModifier.Private)]
-	public Dictionary<int, DistantTerrain.ChunkStateHelper> ChunkActivationCacheDic;
-
-	// Token: 0x04004ABE RID: 19134
-	[PublicizedFrom(EAccessModifier.Private)]
-	public OptimizedList<DistantTerrain.ChunkStateHelper> ChunkToActivateList;
-
-	// Token: 0x04004ABF RID: 19135
-	[PublicizedFrom(EAccessModifier.Private)]
-	public int ProcessCacheCnt;
-
-	// Token: 0x04004AC0 RID: 19136
-	public List<ThreadInfoParam> MetaThreadContList;
-
-	// Token: 0x04004AC1 RID: 19137
-	public List<ThreadInfoParam> MetaCoroutineContList;
-
-	// Token: 0x04004AC2 RID: 19138
-	[PublicizedFrom(EAccessModifier.Private)]
-	public ThreadProcessing ThProcessing;
-
-	// Token: 0x04004AC3 RID: 19139
-	[PublicizedFrom(EAccessModifier.Private)]
-	public bool IsOnMapSyncProcess;
-
-	// Token: 0x04004AC4 RID: 19140
-	public bool IsTerrainReady;
-
-	// Token: 0x04004AC5 RID: 19141
-	[PublicizedFrom(EAccessModifier.Private)]
-	public DistantChunkBasicMesh[] BaseMesh;
-
-	// Token: 0x04004AC6 RID: 19142
-	[PublicizedFrom(EAccessModifier.Private)]
-	public DistantChunkMap[] MainChunkMap;
-
-	// Token: 0x04004AC7 RID: 19143
-	[PublicizedFrom(EAccessModifier.Private)]
-	public int CurMapId;
-
-	// Token: 0x04004AC8 RID: 19144
-	[PublicizedFrom(EAccessModifier.Private)]
-	public int ChunkBackGroundMapId;
-
-	// Token: 0x04004AC9 RID: 19145
-	[PublicizedFrom(EAccessModifier.Private)]
-	public int NbResLevel;
-
-	// Token: 0x04004ACA RID: 19146
-	[PublicizedFrom(EAccessModifier.Private)]
-	public int MaxNbResLevel;
-
-	// Token: 0x04004ACB RID: 19147
-	[PublicizedFrom(EAccessModifier.Private)]
-	public const int cWorldSizeX = 20000;
-
-	// Token: 0x04004ACC RID: 19148
-	[PublicizedFrom(EAccessModifier.Private)]
-	public const int cWorldSizeZ = 20000;
-
 	// Token: 0x04004ACD RID: 19149
-	public Vector2 CurrentPlayerPosVec;
+	public List<OptimizedList<DistantChunk>[]> ChunkDataListBackGround;
 
 	// Token: 0x04004ACE RID: 19150
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Vector2 CurrentPlayerExtendedPosVec;
+	public DistantChunk[] ChunkDataProxyArray;
 
 	// Token: 0x04004ACF RID: 19151
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Vector2i TerrainOriginIntCoor;
+	public UtilList<DistantTerrain.PlayerPosHelper> PlPosCache;
 
 	// Token: 0x04004AD0 RID: 19152
 	[PublicizedFrom(EAccessModifier.Private)]
-	public float[] EdgeResFactor;
+	public Dictionary<int, DistantTerrain.ChunkStateHelper> ChunkActivationCacheDic;
 
 	// Token: 0x04004AD1 RID: 19153
 	[PublicizedFrom(EAccessModifier.Private)]
-	public IEnumerator YieldCoroutine;
+	public OptimizedList<DistantTerrain.ChunkStateHelper> ChunkToActivateList;
 
 	// Token: 0x04004AD2 RID: 19154
 	[PublicizedFrom(EAccessModifier.Private)]
-	public OptimizedList<DistantChunk>[] DistantChunkStack;
+	public int ProcessCacheCnt;
 
 	// Token: 0x04004AD3 RID: 19155
-	[PublicizedFrom(EAccessModifier.Private)]
-	public Stack<GameObject>[] WaterPlaneGameObjStack;
+	public List<ThreadInfoParam> MetaThreadContList;
 
 	// Token: 0x04004AD4 RID: 19156
-	[PublicizedFrom(EAccessModifier.Private)]
-	public ThreadInfoParamPool ThInfoParamPool;
+	public List<ThreadInfoParam> MetaCoroutineContList;
 
 	// Token: 0x04004AD5 RID: 19157
 	[PublicizedFrom(EAccessModifier.Private)]
-	public ThreadProcessingPool ThProcessingPool;
+	public ThreadProcessing ThProcessing;
 
 	// Token: 0x04004AD6 RID: 19158
 	[PublicizedFrom(EAccessModifier.Private)]
-	public ThreadContainerPool ThContainerPool;
+	public bool IsOnMapSyncProcess;
 
 	// Token: 0x04004AD7 RID: 19159
-	public int DebugYieldResLevel = -1;
+	public bool IsTerrainReady;
 
 	// Token: 0x04004AD8 RID: 19160
 	[PublicizedFrom(EAccessModifier.Private)]
-	public DistantTerrainQuadTree TerExQuadTree;
+	public DistantChunkBasicMesh[] BaseMesh;
 
 	// Token: 0x04004AD9 RID: 19161
-	public static Vector3 cShiftHiResChunks;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public DistantChunkMap[] MainChunkMap;
 
 	// Token: 0x04004ADA RID: 19162
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static Vector3 cShiftMidResChunks;
+	public int CurMapId;
 
 	// Token: 0x04004ADB RID: 19163
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static Vector3 cShiftLowResChunks;
+	public int ChunkBackGroundMapId;
 
 	// Token: 0x04004ADC RID: 19164
 	[PublicizedFrom(EAccessModifier.Private)]
-	public GameObject goDistantTerrain;
+	public int NbResLevel;
 
 	// Token: 0x04004ADD RID: 19165
-	public static DistantTerrain Instance;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public int MaxNbResLevel;
 
 	// Token: 0x04004ADE RID: 19166
 	[PublicizedFrom(EAccessModifier.Private)]
+	public const int cWorldSizeX = 20000;
+
+	// Token: 0x04004ADF RID: 19167
+	[PublicizedFrom(EAccessModifier.Private)]
+	public const int cWorldSizeZ = 20000;
+
+	// Token: 0x04004AE0 RID: 19168
+	public Vector2 CurrentPlayerPosVec;
+
+	// Token: 0x04004AE1 RID: 19169
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Vector2 CurrentPlayerExtendedPosVec;
+
+	// Token: 0x04004AE2 RID: 19170
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Vector2i TerrainOriginIntCoor;
+
+	// Token: 0x04004AE3 RID: 19171
+	[PublicizedFrom(EAccessModifier.Private)]
+	public float[] EdgeResFactor;
+
+	// Token: 0x04004AE4 RID: 19172
+	[PublicizedFrom(EAccessModifier.Private)]
+	public IEnumerator YieldCoroutine;
+
+	// Token: 0x04004AE5 RID: 19173
+	[PublicizedFrom(EAccessModifier.Private)]
+	public OptimizedList<DistantChunk>[] DistantChunkStack;
+
+	// Token: 0x04004AE6 RID: 19174
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Stack<GameObject>[] WaterPlaneGameObjStack;
+
+	// Token: 0x04004AE7 RID: 19175
+	[PublicizedFrom(EAccessModifier.Private)]
+	public ThreadInfoParamPool ThInfoParamPool;
+
+	// Token: 0x04004AE8 RID: 19176
+	[PublicizedFrom(EAccessModifier.Private)]
+	public ThreadProcessingPool ThProcessingPool;
+
+	// Token: 0x04004AE9 RID: 19177
+	[PublicizedFrom(EAccessModifier.Private)]
+	public ThreadContainerPool ThContainerPool;
+
+	// Token: 0x04004AEA RID: 19178
+	public int DebugYieldResLevel = -1;
+
+	// Token: 0x04004AEB RID: 19179
+	[PublicizedFrom(EAccessModifier.Private)]
+	public DistantTerrainQuadTree TerExQuadTree;
+
+	// Token: 0x04004AEC RID: 19180
+	public static Vector3 cShiftHiResChunks;
+
+	// Token: 0x04004AED RID: 19181
+	[PublicizedFrom(EAccessModifier.Private)]
+	public static Vector3 cShiftMidResChunks;
+
+	// Token: 0x04004AEE RID: 19182
+	[PublicizedFrom(EAccessModifier.Private)]
+	public static Vector3 cShiftLowResChunks;
+
+	// Token: 0x04004AEF RID: 19183
+	[PublicizedFrom(EAccessModifier.Private)]
+	public GameObject goDistantTerrain;
+
+	// Token: 0x04004AF0 RID: 19184
+	public static DistantTerrain Instance;
+
+	// Token: 0x04004AF1 RID: 19185
+	[PublicizedFrom(EAccessModifier.Private)]
 	public int[] IdToRemove = new int[20];
 
-	// Token: 0x02000C4C RID: 3148
+	// Token: 0x02000C4D RID: 3149
 	public class PlayerPosHelper
 	{
-		// Token: 0x06005F5B RID: 24411 RVA: 0x0025DEAC File Offset: 0x0025C0AC
+		// Token: 0x06005F7C RID: 24444 RVA: 0x0025F230 File Offset: 0x0025D430
 		public PlayerPosHelper(Vector3 _PlayerPos)
 		{
 			this.PlayerPos = _PlayerPos;
 		}
 
-		// Token: 0x04004ADF RID: 19167
+		// Token: 0x04004AF2 RID: 19186
 		public Vector3 PlayerPos;
 	}
 
-	// Token: 0x02000C4D RID: 3149
+	// Token: 0x02000C4E RID: 3150
 	public class ChunkStateHelper
 	{
-		// Token: 0x06005F5C RID: 24412 RVA: 0x0025DEBB File Offset: 0x0025C0BB
+		// Token: 0x06005F7D RID: 24445 RVA: 0x0025F23F File Offset: 0x0025D43F
 		public ChunkStateHelper(int _PosX, int _PosZ, bool _IsActive)
 		{
 			this.PosX = _PosX;
@@ -1393,13 +1393,13 @@ public class DistantTerrain
 			this.IsActive = _IsActive;
 		}
 
-		// Token: 0x04004AE0 RID: 19168
+		// Token: 0x04004AF3 RID: 19187
 		public bool IsActive;
 
-		// Token: 0x04004AE1 RID: 19169
+		// Token: 0x04004AF4 RID: 19188
 		public int PosX;
 
-		// Token: 0x04004AE2 RID: 19170
+		// Token: 0x04004AF5 RID: 19189
 		public int PosZ;
 	}
 }

@@ -2,16 +2,16 @@
 
 namespace PrefabVolumes
 {
-	// Token: 0x02001919 RID: 6425
+	// Token: 0x0200192B RID: 6443
 	public abstract class PrefabVolumeAbs<T> : PrefabVolumeAbs where T : PrefabVolumeAbs<T>, new()
 	{
-		// Token: 0x0600C5DE RID: 50654 RVA: 0x0048B5B9 File Offset: 0x004897B9
+		// Token: 0x0600C64E RID: 50766 RVA: 0x0048E89D File Offset: 0x0048CA9D
 		public override PrefabVolumeAbs Clone()
 		{
 			return this.CloneGeneric();
 		}
 
-		// Token: 0x0600C5DF RID: 50655 RVA: 0x0048B5C8 File Offset: 0x004897C8
+		// Token: 0x0600C64F RID: 50767 RVA: 0x0048E8AC File Offset: 0x0048CAAC
 		public virtual T CloneGeneric()
 		{
 			T t = new T();
@@ -19,7 +19,7 @@ namespace PrefabVolumes
 			return t;
 		}
 
-		// Token: 0x0600C5E0 RID: 50656 RVA: 0x0048B5EC File Offset: 0x004897EC
+		// Token: 0x0600C650 RID: 50768 RVA: 0x0048E8D0 File Offset: 0x0048CAD0
 		public override void CopyValues(PrefabVolumeAbs _target, bool _nonBasicOnly = false)
 		{
 			T t = _target as T;
@@ -30,7 +30,7 @@ namespace PrefabVolumes
 			this.CopyValues(t, _nonBasicOnly);
 		}
 
-		// Token: 0x0600C5E1 RID: 50657 RVA: 0x0048B64A File Offset: 0x0048984A
+		// Token: 0x0600C651 RID: 50769 RVA: 0x0048E92E File Offset: 0x0048CB2E
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual void CopyValues(PrefabVolumeAbs<T> _target, bool _nonBasicOnly = false)
 		{
@@ -39,7 +39,7 @@ namespace PrefabVolumes
 			_target.size = this.size;
 		}
 
-		// Token: 0x0600C5E2 RID: 50658 RVA: 0x0048B670 File Offset: 0x00489870
+		// Token: 0x0600C652 RID: 50770 RVA: 0x0048E954 File Offset: 0x0048CB54
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public PrefabVolumeAbs()
 		{

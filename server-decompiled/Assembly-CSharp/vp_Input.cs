@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x020015B6 RID: 5558
+// Token: 0x020015BB RID: 5563
 public class vp_Input : MonoBehaviour
 {
-	// Token: 0x1700143B RID: 5179
-	// (get) Token: 0x0600AD4C RID: 44364 RVA: 0x004096B8 File Offset: 0x004078B8
+	// Token: 0x17001441 RID: 5185
+	// (get) Token: 0x0600AD85 RID: 44421 RVA: 0x0040BE98 File Offset: 0x0040A098
 	public static vp_Input Instance
 	{
 		get
@@ -39,12 +39,12 @@ public class vp_Input : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AD4D RID: 44365 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600AD86 RID: 44422 RVA: 0x000027FC File Offset: 0x000009FC
 	public static void CreateIfNoExist()
 	{
 	}
 
-	// Token: 0x0600AD4E RID: 44366 RVA: 0x0040974C File Offset: 0x0040794C
+	// Token: 0x0600AD87 RID: 44423 RVA: 0x0040BF2C File Offset: 0x0040A12C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Awake()
 	{
@@ -54,13 +54,13 @@ public class vp_Input : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AD4F RID: 44367 RVA: 0x00409765 File Offset: 0x00407965
+	// Token: 0x0600AD88 RID: 44424 RVA: 0x0040BF45 File Offset: 0x0040A145
 	public virtual void SetDirty(bool dirty)
 	{
 		vp_Input.mIsDirty = dirty;
 	}
 
-	// Token: 0x0600AD50 RID: 44368 RVA: 0x00409770 File Offset: 0x00407970
+	// Token: 0x0600AD89 RID: 44425 RVA: 0x0040BF50 File Offset: 0x0040A150
 	public virtual void SetupDefaults(string type = "")
 	{
 		if ((type == "" || type == "Buttons") && this.ButtonKeys.Count == 0)
@@ -93,7 +93,7 @@ public class vp_Input : MonoBehaviour
 		this.UpdateDictionaries();
 	}
 
-	// Token: 0x0600AD51 RID: 44369 RVA: 0x004098F4 File Offset: 0x00407AF4
+	// Token: 0x0600AD8A RID: 44426 RVA: 0x0040C0D4 File Offset: 0x0040A2D4
 	public virtual void AddButton(string n, KeyCode k = KeyCode.None)
 	{
 		if (this.ButtonKeys.Contains(n))
@@ -105,7 +105,7 @@ public class vp_Input : MonoBehaviour
 		this.ButtonValues.Add(k);
 	}
 
-	// Token: 0x0600AD52 RID: 44370 RVA: 0x00409940 File Offset: 0x00407B40
+	// Token: 0x0600AD8B RID: 44427 RVA: 0x0040C120 File Offset: 0x0040A320
 	public virtual void AddAxis(string n, KeyCode pk = KeyCode.None, KeyCode nk = KeyCode.None)
 	{
 		if (this.AxisKeys.Contains(n))
@@ -125,7 +125,7 @@ public class vp_Input : MonoBehaviour
 		});
 	}
 
-	// Token: 0x0600AD53 RID: 44371 RVA: 0x004099B0 File Offset: 0x00407BB0
+	// Token: 0x0600AD8C RID: 44428 RVA: 0x0040C190 File Offset: 0x0040A390
 	public virtual void AddUnityAxis(string n)
 	{
 		if (this.UnityAxis.Contains(n))
@@ -136,7 +136,7 @@ public class vp_Input : MonoBehaviour
 		this.UnityAxis.Add(n);
 	}
 
-	// Token: 0x0600AD54 RID: 44372 RVA: 0x004099E8 File Offset: 0x00407BE8
+	// Token: 0x0600AD8D RID: 44429 RVA: 0x0040C1C8 File Offset: 0x0040A3C8
 	public virtual void UpdateDictionaries()
 	{
 		if (!Application.isPlaying)
@@ -159,13 +159,13 @@ public class vp_Input : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AD55 RID: 44373 RVA: 0x00409AAC File Offset: 0x00407CAC
+	// Token: 0x0600AD8E RID: 44430 RVA: 0x0040C28C File Offset: 0x0040A48C
 	public static bool GetButtonAny(string button)
 	{
 		return vp_Input.Instance.DoGetButtonAny(button);
 	}
 
-	// Token: 0x0600AD56 RID: 44374 RVA: 0x00409ABC File Offset: 0x00407CBC
+	// Token: 0x0600AD8F RID: 44431 RVA: 0x0040C29C File Offset: 0x0040A49C
 	public virtual bool DoGetButtonAny(string button)
 	{
 		if (this.Buttons.ContainsKey(button))
@@ -176,13 +176,13 @@ public class vp_Input : MonoBehaviour
 		return false;
 	}
 
-	// Token: 0x0600AD57 RID: 44375 RVA: 0x00409B27 File Offset: 0x00407D27
+	// Token: 0x0600AD90 RID: 44432 RVA: 0x0040C307 File Offset: 0x0040A507
 	public static bool GetButton(string button)
 	{
 		return vp_Input.Instance.DoGetButton(button);
 	}
 
-	// Token: 0x0600AD58 RID: 44376 RVA: 0x00409B34 File Offset: 0x00407D34
+	// Token: 0x0600AD91 RID: 44433 RVA: 0x0040C314 File Offset: 0x0040A514
 	public virtual bool DoGetButton(string button)
 	{
 		if (this.Buttons.ContainsKey(button))
@@ -193,13 +193,13 @@ public class vp_Input : MonoBehaviour
 		return false;
 	}
 
-	// Token: 0x0600AD59 RID: 44377 RVA: 0x00409B6C File Offset: 0x00407D6C
+	// Token: 0x0600AD92 RID: 44434 RVA: 0x0040C34C File Offset: 0x0040A54C
 	public static bool GetButtonDown(string button)
 	{
 		return vp_Input.Instance.DoGetButtonDown(button);
 	}
 
-	// Token: 0x0600AD5A RID: 44378 RVA: 0x00409B79 File Offset: 0x00407D79
+	// Token: 0x0600AD93 RID: 44435 RVA: 0x0040C359 File Offset: 0x0040A559
 	public virtual bool DoGetButtonDown(string button)
 	{
 		if (this.Buttons.ContainsKey(button))
@@ -210,13 +210,13 @@ public class vp_Input : MonoBehaviour
 		return false;
 	}
 
-	// Token: 0x0600AD5B RID: 44379 RVA: 0x00409BB1 File Offset: 0x00407DB1
+	// Token: 0x0600AD94 RID: 44436 RVA: 0x0040C391 File Offset: 0x0040A591
 	public static bool GetButtonUp(string button)
 	{
 		return vp_Input.Instance.DoGetButtonUp(button);
 	}
 
-	// Token: 0x0600AD5C RID: 44380 RVA: 0x00409BBE File Offset: 0x00407DBE
+	// Token: 0x0600AD95 RID: 44437 RVA: 0x0040C39E File Offset: 0x0040A59E
 	public virtual bool DoGetButtonUp(string button)
 	{
 		if (this.Buttons.ContainsKey(button))
@@ -227,13 +227,13 @@ public class vp_Input : MonoBehaviour
 		return false;
 	}
 
-	// Token: 0x0600AD5D RID: 44381 RVA: 0x00409BF6 File Offset: 0x00407DF6
+	// Token: 0x0600AD96 RID: 44438 RVA: 0x0040C3D6 File Offset: 0x0040A5D6
 	public static float GetAxisRaw(string axis)
 	{
 		return vp_Input.Instance.DoGetAxisRaw(axis);
 	}
 
-	// Token: 0x0600AD5E RID: 44382 RVA: 0x00409C04 File Offset: 0x00407E04
+	// Token: 0x0600AD97 RID: 44439 RVA: 0x0040C3E4 File Offset: 0x0040A5E4
 	public virtual float DoGetAxisRaw(string axis)
 	{
 		if (this.Axis.ContainsKey(axis) && this.ControlType == 0)
@@ -257,7 +257,7 @@ public class vp_Input : MonoBehaviour
 		return 0f;
 	}
 
-	// Token: 0x0600AD5F RID: 44383 RVA: 0x00409C9C File Offset: 0x00407E9C
+	// Token: 0x0600AD98 RID: 44440 RVA: 0x0040C47C File Offset: 0x0040A67C
 	public static void ChangeButtonKey(string button, KeyCode keyCode, bool save = false)
 	{
 		if (!vp_Input.Instance.Buttons.ContainsKey(button))
@@ -272,7 +272,7 @@ public class vp_Input : MonoBehaviour
 		vp_Input.Instance.Buttons[button] = keyCode;
 	}
 
-	// Token: 0x0600AD60 RID: 44384 RVA: 0x00409D08 File Offset: 0x00407F08
+	// Token: 0x0600AD99 RID: 44441 RVA: 0x0040C4E8 File Offset: 0x0040A6E8
 	public static void ChangeAxis(string n, KeyCode pk = KeyCode.None, KeyCode nk = KeyCode.None, bool save = false)
 	{
 		if (!vp_Input.Instance.AxisKeys.Contains(n))
@@ -295,56 +295,56 @@ public class vp_Input : MonoBehaviour
 		};
 	}
 
-	// Token: 0x04008035 RID: 32821
+	// Token: 0x04008059 RID: 32857
 	public int ControlType;
 
-	// Token: 0x04008036 RID: 32822
+	// Token: 0x0400805A RID: 32858
 	public Dictionary<string, KeyCode> Buttons = new Dictionary<string, KeyCode>();
 
-	// Token: 0x04008037 RID: 32823
+	// Token: 0x0400805B RID: 32859
 	public List<string> ButtonKeys = new List<string>();
 
-	// Token: 0x04008038 RID: 32824
+	// Token: 0x0400805C RID: 32860
 	public List<KeyCode> ButtonValues = new List<KeyCode>();
 
-	// Token: 0x04008039 RID: 32825
+	// Token: 0x0400805D RID: 32861
 	public Dictionary<string, vp_Input.vp_InputAxis> Axis = new Dictionary<string, vp_Input.vp_InputAxis>();
 
-	// Token: 0x0400803A RID: 32826
+	// Token: 0x0400805E RID: 32862
 	public List<string> AxisKeys = new List<string>();
 
-	// Token: 0x0400803B RID: 32827
+	// Token: 0x0400805F RID: 32863
 	public List<vp_Input.vp_InputAxis> AxisValues = new List<vp_Input.vp_InputAxis>();
 
-	// Token: 0x0400803C RID: 32828
+	// Token: 0x04008060 RID: 32864
 	public List<string> UnityAxis = new List<string>();
 
-	// Token: 0x0400803D RID: 32829
+	// Token: 0x04008061 RID: 32865
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public static string m_FolderPath = "UltimateFPS/Content/Resources/Input";
 
-	// Token: 0x0400803E RID: 32830
+	// Token: 0x04008062 RID: 32866
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public static string m_PrefabPath = "Assets/UltimateFPS/Content/Resources/Input/vp_Input.prefab";
 
-	// Token: 0x0400803F RID: 32831
+	// Token: 0x04008063 RID: 32867
 	public static bool mIsDirty = true;
 
-	// Token: 0x04008040 RID: 32832
+	// Token: 0x04008064 RID: 32868
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public static vp_Input m_Instance;
 
-	// Token: 0x020015B7 RID: 5559
+	// Token: 0x020015BC RID: 5564
 	[Serializable]
 	public class vp_InputAxis
 	{
-		// Token: 0x04008041 RID: 32833
+		// Token: 0x04008065 RID: 32869
 		public KeyCode Positive;
 
-		// Token: 0x04008042 RID: 32834
+		// Token: 0x04008066 RID: 32870
 		public KeyCode Negative;
 	}
 }

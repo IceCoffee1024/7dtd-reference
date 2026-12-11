@@ -2,32 +2,32 @@
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
-// Token: 0x02000A0D RID: 2573
+// Token: 0x02000A0F RID: 2575
 public class GameRandom : IMemoryPoolableObject
 {
-	// Token: 0x06004C1F RID: 19487 RVA: 0x001DA6AC File Offset: 0x001D88AC
+	// Token: 0x06004C41 RID: 19521 RVA: 0x001DB1F4 File Offset: 0x001D93F4
 	public void SetSeed(int _seed)
 	{
 		this.InternalSetSeed(_seed);
 	}
 
-	// Token: 0x06004C20 RID: 19488 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06004C42 RID: 19522 RVA: 0x000027FC File Offset: 0x000009FC
 	public void SetLock()
 	{
 	}
 
-	// Token: 0x06004C21 RID: 19489 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06004C43 RID: 19523 RVA: 0x000027FC File Offset: 0x000009FC
 	public void Cleanup()
 	{
 	}
 
-	// Token: 0x06004C22 RID: 19490 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06004C44 RID: 19524 RVA: 0x000027FC File Offset: 0x000009FC
 	public void Reset()
 	{
 	}
 
-	// Token: 0x1700083F RID: 2111
-	// (get) Token: 0x06004C23 RID: 19491 RVA: 0x001DA6B5 File Offset: 0x001D88B5
+	// Token: 0x1700083E RID: 2110
+	// (get) Token: 0x06004C45 RID: 19525 RVA: 0x001DB1FD File Offset: 0x001D93FD
 	public double RandomDouble
 	{
 		get
@@ -36,8 +36,8 @@ public class GameRandom : IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x17000840 RID: 2112
-	// (get) Token: 0x06004C24 RID: 19492 RVA: 0x001DA6BD File Offset: 0x001D88BD
+	// Token: 0x1700083F RID: 2111
+	// (get) Token: 0x06004C46 RID: 19526 RVA: 0x001DB205 File Offset: 0x001D9405
 	public float RandomFloat
 	{
 		get
@@ -46,8 +46,8 @@ public class GameRandom : IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x17000841 RID: 2113
-	// (get) Token: 0x06004C25 RID: 19493 RVA: 0x001DA6C6 File Offset: 0x001D88C6
+	// Token: 0x17000840 RID: 2112
+	// (get) Token: 0x06004C47 RID: 19527 RVA: 0x001DB20E File Offset: 0x001D940E
 	public int RandomInt
 	{
 		get
@@ -56,8 +56,8 @@ public class GameRandom : IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x17000842 RID: 2114
-	// (get) Token: 0x06004C26 RID: 19494 RVA: 0x001DA6D0 File Offset: 0x001D88D0
+	// Token: 0x17000841 RID: 2113
+	// (get) Token: 0x06004C48 RID: 19528 RVA: 0x001DB218 File Offset: 0x001D9418
 	public Vector2 RandomInsideUnitCircle
 	{
 		get
@@ -67,8 +67,8 @@ public class GameRandom : IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x17000843 RID: 2115
-	// (get) Token: 0x06004C27 RID: 19495 RVA: 0x001DA710 File Offset: 0x001D8910
+	// Token: 0x17000842 RID: 2114
+	// (get) Token: 0x06004C49 RID: 19529 RVA: 0x001DB258 File Offset: 0x001D9458
 	public Vector2 RandomOnUnitCircle
 	{
 		get
@@ -78,8 +78,8 @@ public class GameRandom : IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x17000844 RID: 2116
-	// (get) Token: 0x06004C28 RID: 19496 RVA: 0x001DA73C File Offset: 0x001D893C
+	// Token: 0x17000843 RID: 2115
+	// (get) Token: 0x06004C4A RID: 19530 RVA: 0x001DB284 File Offset: 0x001D9484
 	public Vector3 RandomOnUnitCircleXZ
 	{
 		get
@@ -89,8 +89,8 @@ public class GameRandom : IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x17000845 RID: 2117
-	// (get) Token: 0x06004C29 RID: 19497 RVA: 0x001DA770 File Offset: 0x001D8970
+	// Token: 0x17000844 RID: 2116
+	// (get) Token: 0x06004C4B RID: 19531 RVA: 0x001DB2B8 File Offset: 0x001D94B8
 	public Vector3 RandomInsideUnitSphere
 	{
 		get
@@ -99,8 +99,8 @@ public class GameRandom : IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x17000846 RID: 2118
-	// (get) Token: 0x06004C2A RID: 19498 RVA: 0x001DA7D0 File Offset: 0x001D89D0
+	// Token: 0x17000845 RID: 2117
+	// (get) Token: 0x06004C4C RID: 19532 RVA: 0x001DB318 File Offset: 0x001D9518
 	public Vector3 RandomOnUnitSphere
 	{
 		get
@@ -109,8 +109,8 @@ public class GameRandom : IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x17000847 RID: 2119
-	// (get) Token: 0x06004C2B RID: 19499 RVA: 0x001DA820 File Offset: 0x001D8A20
+	// Token: 0x17000846 RID: 2118
+	// (get) Token: 0x06004C4D RID: 19533 RVA: 0x001DB368 File Offset: 0x001D9568
 	public float RandomGaussian
 	{
 		get
@@ -129,38 +129,38 @@ public class GameRandom : IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x06004C2C RID: 19500 RVA: 0x001DA898 File Offset: 0x001D8A98
+	// Token: 0x06004C4E RID: 19534 RVA: 0x001DB3E0 File Offset: 0x001D95E0
 	public float RandomRange(float _maxExclusive)
 	{
 		return (float)(this.NextDouble() * (double)_maxExclusive);
 	}
 
-	// Token: 0x06004C2D RID: 19501 RVA: 0x001DA8A4 File Offset: 0x001D8AA4
+	// Token: 0x06004C4F RID: 19535 RVA: 0x001DB3EC File Offset: 0x001D95EC
 	public float RandomRange(float _min, float _maxExclusive)
 	{
 		return (float)(this.NextDouble() * (double)(_maxExclusive - _min) + (double)_min);
 	}
 
-	// Token: 0x06004C2E RID: 19502 RVA: 0x001DA8B5 File Offset: 0x001D8AB5
+	// Token: 0x06004C50 RID: 19536 RVA: 0x001DB3FD File Offset: 0x001D95FD
 	public int RandomRange(int _maxExclusive)
 	{
 		return this.Next(_maxExclusive);
 	}
 
-	// Token: 0x06004C2F RID: 19503 RVA: 0x001DA8BE File Offset: 0x001D8ABE
+	// Token: 0x06004C51 RID: 19537 RVA: 0x001DB406 File Offset: 0x001D9606
 	public int RandomRange(int _min, int _maxExclusive)
 	{
 		return this.Next(_maxExclusive - _min) + _min;
 	}
 
-	// Token: 0x06004C30 RID: 19504 RVA: 0x001DA8CB File Offset: 0x001D8ACB
+	// Token: 0x06004C52 RID: 19538 RVA: 0x001DB413 File Offset: 0x001D9613
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void log(string _format, params object[] _values)
 	{
 		Log.Warning(string.Format("{0} GameRandom ", Time.time.ToCultureInvariantString()) + _format, _values);
 	}
 
-	// Token: 0x06004C31 RID: 19505 RVA: 0x001DA8F0 File Offset: 0x001D8AF0
+	// Token: 0x06004C53 RID: 19539 RVA: 0x001DB438 File Offset: 0x001D9638
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InternalSetSeed(int Seed)
 	{
@@ -195,7 +195,7 @@ public class GameRandom : IMemoryPoolableObject
 		Seed = 1;
 	}
 
-	// Token: 0x06004C32 RID: 19506 RVA: 0x001DA9DA File Offset: 0x001D8BDA
+	// Token: 0x06004C54 RID: 19540 RVA: 0x001DB522 File Offset: 0x001D9722
 	[PublicizedFrom(EAccessModifier.Private)]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public double Sample()
@@ -203,7 +203,7 @@ public class GameRandom : IMemoryPoolableObject
 		return (double)this.InternalSample() * 4.656612875245797E-10;
 	}
 
-	// Token: 0x06004C33 RID: 19507 RVA: 0x001DA9F0 File Offset: 0x001D8BF0
+	// Token: 0x06004C55 RID: 19541 RVA: 0x001DB538 File Offset: 0x001D9738
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int InternalSample()
 	{
@@ -232,7 +232,7 @@ public class GameRandom : IMemoryPoolableObject
 		return num3;
 	}
 
-	// Token: 0x06004C34 RID: 19508 RVA: 0x001DAA64 File Offset: 0x001D8C64
+	// Token: 0x06004C56 RID: 19542 RVA: 0x001DB5AC File Offset: 0x001D97AC
 	public int PeekSample()
 	{
 		int num = this.inext;
@@ -257,7 +257,7 @@ public class GameRandom : IMemoryPoolableObject
 		return num3;
 	}
 
-	// Token: 0x06004C35 RID: 19509 RVA: 0x001DAAC0 File Offset: 0x001D8CC0
+	// Token: 0x06004C57 RID: 19543 RVA: 0x001DB608 File Offset: 0x001D9808
 	[PublicizedFrom(EAccessModifier.Private)]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public int Next()
@@ -265,7 +265,7 @@ public class GameRandom : IMemoryPoolableObject
 		return this.InternalSample();
 	}
 
-	// Token: 0x06004C36 RID: 19510 RVA: 0x001DAAC8 File Offset: 0x001D8CC8
+	// Token: 0x06004C58 RID: 19544 RVA: 0x001DB610 File Offset: 0x001D9810
 	[PublicizedFrom(EAccessModifier.Private)]
 	public double GetSampleForLargeRange()
 	{
@@ -277,7 +277,7 @@ public class GameRandom : IMemoryPoolableObject
 		return ((double)num + 2147483646.0) / 4294967293.0;
 	}
 
-	// Token: 0x06004C37 RID: 19511 RVA: 0x001DAB08 File Offset: 0x001D8D08
+	// Token: 0x06004C59 RID: 19545 RVA: 0x001DB650 File Offset: 0x001D9850
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int Next(int minValue, int maxValue)
 	{
@@ -293,7 +293,7 @@ public class GameRandom : IMemoryPoolableObject
 		return (int)((long)(this.GetSampleForLargeRange() * (double)num) + (long)minValue);
 	}
 
-	// Token: 0x06004C38 RID: 19512 RVA: 0x001DAB53 File Offset: 0x001D8D53
+	// Token: 0x06004C5A RID: 19546 RVA: 0x001DB69B File Offset: 0x001D989B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int Next(int maxValue)
 	{
@@ -304,7 +304,7 @@ public class GameRandom : IMemoryPoolableObject
 		return (int)(this.Sample() * (double)maxValue);
 	}
 
-	// Token: 0x06004C39 RID: 19513 RVA: 0x001DAB73 File Offset: 0x001D8D73
+	// Token: 0x06004C5B RID: 19547 RVA: 0x001DB6BB File Offset: 0x001D98BB
 	[PublicizedFrom(EAccessModifier.Private)]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public double NextDouble()
@@ -312,7 +312,7 @@ public class GameRandom : IMemoryPoolableObject
 		return this.Sample();
 	}
 
-	// Token: 0x06004C3A RID: 19514 RVA: 0x001DAB7C File Offset: 0x001D8D7C
+	// Token: 0x06004C5C RID: 19548 RVA: 0x001DB6C4 File Offset: 0x001D98C4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void NextBytes(byte[] buffer)
 	{
@@ -326,27 +326,27 @@ public class GameRandom : IMemoryPoolableObject
 		}
 	}
 
-	// Token: 0x04003BFF RID: 15359
+	// Token: 0x04003C12 RID: 15378
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int MBIG = 2147483647;
 
-	// Token: 0x04003C00 RID: 15360
+	// Token: 0x04003C13 RID: 15379
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int MSEED = 161803398;
 
-	// Token: 0x04003C01 RID: 15361
+	// Token: 0x04003C14 RID: 15380
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int MZ = 0;
 
-	// Token: 0x04003C02 RID: 15362
+	// Token: 0x04003C15 RID: 15381
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int inext;
 
-	// Token: 0x04003C03 RID: 15363
+	// Token: 0x04003C16 RID: 15382
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int inextp;
 
-	// Token: 0x04003C04 RID: 15364
+	// Token: 0x04003C17 RID: 15383
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int[] SeedArray = new int[56];
 }

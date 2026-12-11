@@ -2,18 +2,18 @@
 using System.Collections.Generic;
 using System.IO;
 
-// Token: 0x020014D3 RID: 5331
+// Token: 0x020014D8 RID: 5336
 [PublicizedFrom(EAccessModifier.Internal)]
 public class SimpleBitStream
 {
-	// Token: 0x0600A6AC RID: 42668 RVA: 0x003E0FA2 File Offset: 0x003DF1A2
+	// Token: 0x0600A6E5 RID: 42725 RVA: 0x003E371E File Offset: 0x003E191E
 	public SimpleBitStream(int _initialCapacity = 1000)
 	{
 		this.data = new List<byte>(_initialCapacity);
 		this.Reset();
 	}
 
-	// Token: 0x0600A6AD RID: 42669 RVA: 0x003E0FBC File Offset: 0x003DF1BC
+	// Token: 0x0600A6E6 RID: 42726 RVA: 0x003E3738 File Offset: 0x003E1938
 	public void Reset()
 	{
 		this.data.Clear();
@@ -22,7 +22,7 @@ public class SimpleBitStream
 		this.curByteData = 0;
 	}
 
-	// Token: 0x0600A6AE RID: 42670 RVA: 0x003E0FE0 File Offset: 0x003DF1E0
+	// Token: 0x0600A6E7 RID: 42727 RVA: 0x003E375C File Offset: 0x003E195C
 	public void Add(bool _b)
 	{
 		if (_b)
@@ -39,7 +39,7 @@ public class SimpleBitStream
 		}
 	}
 
-	// Token: 0x0600A6AF RID: 42671 RVA: 0x003E1050 File Offset: 0x003DF250
+	// Token: 0x0600A6E8 RID: 42728 RVA: 0x003E37CC File Offset: 0x003E19CC
 	public bool GetNext()
 	{
 		if (this.curBitIdx > 7)
@@ -56,7 +56,7 @@ public class SimpleBitStream
 		return flag;
 	}
 
-	// Token: 0x0600A6B0 RID: 42672 RVA: 0x003E10B8 File Offset: 0x003DF2B8
+	// Token: 0x0600A6E9 RID: 42729 RVA: 0x003E3834 File Offset: 0x003E1A34
 	public int GetNextOffset()
 	{
 		bool flag = false;
@@ -92,7 +92,7 @@ public class SimpleBitStream
 		return this.curByteIdx * 8 + this.curBitIdx - 1;
 	}
 
-	// Token: 0x0600A6B1 RID: 42673 RVA: 0x003E1164 File Offset: 0x003DF364
+	// Token: 0x0600A6EA RID: 42730 RVA: 0x003E38E0 File Offset: 0x003E1AE0
 	public void Write(BinaryWriter _bw)
 	{
 		if (this.curBitIdx > 0)
@@ -106,7 +106,7 @@ public class SimpleBitStream
 		}
 	}
 
-	// Token: 0x0600A6B2 RID: 42674 RVA: 0x003E11C4 File Offset: 0x003DF3C4
+	// Token: 0x0600A6EB RID: 42731 RVA: 0x003E3940 File Offset: 0x003E1B40
 	public void Read(BinaryReader _br)
 	{
 		int num = _br.ReadInt32();
@@ -119,19 +119,19 @@ public class SimpleBitStream
 		}
 	}
 
-	// Token: 0x04007C2E RID: 31790
+	// Token: 0x04007C52 RID: 31826
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<byte> data;
 
-	// Token: 0x04007C2F RID: 31791
+	// Token: 0x04007C53 RID: 31827
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int curBitIdx;
 
-	// Token: 0x04007C30 RID: 31792
+	// Token: 0x04007C54 RID: 31828
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int curByteIdx;
 
-	// Token: 0x04007C31 RID: 31793
+	// Token: 0x04007C55 RID: 31829
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte curByteData;
 }

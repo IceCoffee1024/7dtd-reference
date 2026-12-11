@@ -5,7 +5,7 @@ using UnityEngine;
 [AddComponentMenu("NGUI/Examples/Equip Items")]
 public class EquipItems : MonoBehaviour
 {
-	// Token: 0x06000154 RID: 340 RVA: 0x0000E984 File Offset: 0x0000CB84
+	// Token: 0x06000153 RID: 339 RVA: 0x0000E7B8 File Offset: 0x0000C9B8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{

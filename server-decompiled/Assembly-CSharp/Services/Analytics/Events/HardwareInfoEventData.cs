@@ -6,12 +6,12 @@ using UnityEngine;
 
 namespace Services.Analytics.Events
 {
-	// Token: 0x020016BE RID: 5822
+	// Token: 0x020016CC RID: 5836
 	[EventTitle("Hardware Info")]
 	public class HardwareInfoEventData : BaseEventData
 	{
-		// Token: 0x17001631 RID: 5681
-		// (get) Token: 0x0600B5E2 RID: 46562 RVA: 0x0043DAA3 File Offset: 0x0043BCA3
+		// Token: 0x17001650 RID: 5712
+		// (get) Token: 0x0600B658 RID: 46680 RVA: 0x00440B84 File Offset: 0x0043ED84
 		public override string EventType
 		{
 			get
@@ -20,9 +20,9 @@ namespace Services.Analytics.Events
 			}
 		}
 
-		// Token: 0x17001632 RID: 5682
-		// (get) Token: 0x0600B5E3 RID: 46563 RVA: 0x0043DAAA File Offset: 0x0043BCAA
-		// (set) Token: 0x0600B5E4 RID: 46564 RVA: 0x0043DAB2 File Offset: 0x0043BCB2
+		// Token: 0x17001651 RID: 5713
+		// (get) Token: 0x0600B659 RID: 46681 RVA: 0x00440B8B File Offset: 0x0043ED8B
+		// (set) Token: 0x0600B65A RID: 46682 RVA: 0x00440B93 File Offset: 0x0043ED93
 		[JsonProperty(PropertyName = "os")]
 		public string OperatingSystem
 		{
@@ -30,9 +30,9 @@ namespace Services.Analytics.Events
 			set;
 		} = SystemInfo.operatingSystem;
 
-		// Token: 0x17001633 RID: 5683
-		// (get) Token: 0x0600B5E5 RID: 46565 RVA: 0x0043DABB File Offset: 0x0043BCBB
-		// (set) Token: 0x0600B5E6 RID: 46566 RVA: 0x0043DAC3 File Offset: 0x0043BCC3
+		// Token: 0x17001652 RID: 5714
+		// (get) Token: 0x0600B65B RID: 46683 RVA: 0x00440B9C File Offset: 0x0043ED9C
+		// (set) Token: 0x0600B65C RID: 46684 RVA: 0x00440BA4 File Offset: 0x0043EDA4
 		[JsonProperty(PropertyName = "cpu_data")]
 		public Dictionary<string, string> CpuData
 		{
@@ -50,9 +50,9 @@ namespace Services.Analytics.Events
 			}
 		};
 
-		// Token: 0x17001634 RID: 5684
-		// (get) Token: 0x0600B5E7 RID: 46567 RVA: 0x0043DACC File Offset: 0x0043BCCC
-		// (set) Token: 0x0600B5E8 RID: 46568 RVA: 0x0043DAD4 File Offset: 0x0043BCD4
+		// Token: 0x17001653 RID: 5715
+		// (get) Token: 0x0600B65D RID: 46685 RVA: 0x00440BAD File Offset: 0x0043EDAD
+		// (set) Token: 0x0600B65E RID: 46686 RVA: 0x00440BB5 File Offset: 0x0043EDB5
 		[JsonProperty(PropertyName = "gpu_data")]
 		public Dictionary<string, string> GpuData
 		{
@@ -82,9 +82,9 @@ namespace Services.Analytics.Events
 			}
 		};
 
-		// Token: 0x17001635 RID: 5685
-		// (get) Token: 0x0600B5E9 RID: 46569 RVA: 0x0043DADD File Offset: 0x0043BCDD
-		// (set) Token: 0x0600B5EA RID: 46570 RVA: 0x0043DAE5 File Offset: 0x0043BCE5
+		// Token: 0x17001654 RID: 5716
+		// (get) Token: 0x0600B65F RID: 46687 RVA: 0x00440BBE File Offset: 0x0043EDBE
+		// (set) Token: 0x0600B660 RID: 46688 RVA: 0x00440BC6 File Offset: 0x0043EDC6
 		[JsonProperty(PropertyName = "memory_ram")]
 		public int MemoryRam
 		{

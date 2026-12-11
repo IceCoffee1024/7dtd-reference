@@ -2,12 +2,12 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02001066 RID: 4198
+// Token: 0x02001068 RID: 4200
 [Preserve]
 public class XUiC_PerspectiveWarpSettings : XUiC_SignWarpSettings
 {
-	// Token: 0x17000F9C RID: 3996
-	// (get) Token: 0x060084CA RID: 33994 RVA: 0x0032AFD7 File Offset: 0x003291D7
+	// Token: 0x17000F9F RID: 3999
+	// (get) Token: 0x060084F0 RID: 34032 RVA: 0x0032C8FF File Offset: 0x0032AAFF
 	public override SignData.SignWarp CurrentWarp
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -17,7 +17,7 @@ public class XUiC_PerspectiveWarpSettings : XUiC_SignWarpSettings
 		}
 	}
 
-	// Token: 0x060084CB RID: 33995 RVA: 0x0032AFE0 File Offset: 0x003291E0
+	// Token: 0x060084F1 RID: 34033 RVA: 0x0032C908 File Offset: 0x0032AB08
 	public override void Init()
 	{
 		base.Init();
@@ -48,7 +48,7 @@ public class XUiC_PerspectiveWarpSettings : XUiC_SignWarpSettings
 		base.SetDefaultValue("cbxStrength", perspectiveWarp.strength);
 	}
 
-	// Token: 0x060084CC RID: 33996 RVA: 0x0032B13C File Offset: 0x0032933C
+	// Token: 0x060084F2 RID: 34034 RVA: 0x0032CA64 File Offset: 0x0032AC64
 	public override void SetWarp(SignData.SignWarp warp)
 	{
 		this.currentWarp = warp as SignData.PerspectiveWarp;
@@ -66,7 +66,7 @@ public class XUiC_PerspectiveWarpSettings : XUiC_SignWarpSettings
 		this.cbxStrength.Value = (double)this.currentWarp.strength;
 	}
 
-	// Token: 0x060084CD RID: 33997 RVA: 0x0032B21C File Offset: 0x0032941C
+	// Token: 0x060084F3 RID: 34035 RVA: 0x0032CB44 File Offset: 0x0032AD44
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnValueChangedGeneric(string _changeDescription)
 	{
@@ -89,23 +89,23 @@ public class XUiC_PerspectiveWarpSettings : XUiC_SignWarpSettings
 		onLayerSettingsChanged();
 	}
 
-	// Token: 0x04006294 RID: 25236
+	// Token: 0x040062A9 RID: 25257
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SignData.PerspectiveWarp currentWarp;
 
-	// Token: 0x04006295 RID: 25237
+	// Token: 0x040062AA RID: 25258
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxRotationX;
 
-	// Token: 0x04006296 RID: 25238
+	// Token: 0x040062AB RID: 25259
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxRotationY;
 
-	// Token: 0x04006297 RID: 25239
+	// Token: 0x040062AC RID: 25260
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxRotationZ;
 
-	// Token: 0x04006298 RID: 25240
+	// Token: 0x040062AD RID: 25261
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxStrength;
 }

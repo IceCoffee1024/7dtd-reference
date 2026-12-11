@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x02000AFA RID: 2810
+// Token: 0x02000AFC RID: 2812
 public class EntityGroups
 {
-	// Token: 0x06005361 RID: 21345 RVA: 0x002009B8 File Offset: 0x001FEBB8
+	// Token: 0x06005384 RID: 21380 RVA: 0x002014D0 File Offset: 0x001FF6D0
 	public static int GetRandomEntityFromGroupMaxTier(string _sEntityGroupName, EntityClass.EntityTierTypes maxTier, ref int lastClassId, bool isEnemy = false, bool isAnimal = false, GameRandom random = null)
 	{
 		List<SEntityClassAndProb> list = EntityGroups.list[_sEntityGroupName];
@@ -61,7 +61,7 @@ public class EntityGroups
 		return num;
 	}
 
-	// Token: 0x06005362 RID: 21346 RVA: 0x00200B24 File Offset: 0x001FED24
+	// Token: 0x06005385 RID: 21381 RVA: 0x0020163C File Offset: 0x001FF83C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void NormalizeWorkingList(List<SEntityClassAndProb> list)
 	{
@@ -82,7 +82,7 @@ public class EntityGroups
 		}
 	}
 
-	// Token: 0x06005363 RID: 21347 RVA: 0x00200B90 File Offset: 0x001FED90
+	// Token: 0x06005386 RID: 21382 RVA: 0x002016A8 File Offset: 0x001FF8A8
 	public static int GetRandomFromGroup(string _sEntityGroupName, ref int lastClassId, GameRandom random = null)
 	{
 		List<SEntityClassAndProb> list = EntityGroups.list[_sEntityGroupName];
@@ -103,7 +103,7 @@ public class EntityGroups
 		return num;
 	}
 
-	// Token: 0x06005364 RID: 21348 RVA: 0x00200BE0 File Offset: 0x001FEDE0
+	// Token: 0x06005387 RID: 21383 RVA: 0x002016F8 File Offset: 0x001FF8F8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int GetRandomFromGroupList(List<SEntityClassAndProb> grpList, GameRandom random)
 	{
@@ -121,14 +121,14 @@ public class EntityGroups
 		return -1;
 	}
 
-	// Token: 0x06005365 RID: 21349 RVA: 0x00200C38 File Offset: 0x001FEE38
+	// Token: 0x06005388 RID: 21384 RVA: 0x00201750 File Offset: 0x001FF950
 	public static bool IsEnemyGroup(string _sEntityGroupName)
 	{
 		List<SEntityClassAndProb> list = EntityGroups.list[_sEntityGroupName];
 		return list != null && list.Count >= 1 && EntityClass.list[list[0].entityClassId].bIsEnemyEntity;
 	}
 
-	// Token: 0x06005366 RID: 21350 RVA: 0x00200C7C File Offset: 0x001FEE7C
+	// Token: 0x06005389 RID: 21385 RVA: 0x00201794 File Offset: 0x001FF994
 	public static void Normalize(string _sEntityGroupName, float totalp)
 	{
 		List<SEntityClassAndProb> list = EntityGroups.list[_sEntityGroupName];
@@ -140,7 +140,7 @@ public class EntityGroups
 		}
 	}
 
-	// Token: 0x06005367 RID: 21351 RVA: 0x00200CC2 File Offset: 0x001FEEC2
+	// Token: 0x0600538A RID: 21386 RVA: 0x002017DA File Offset: 0x001FF9DA
 	public static void Cleanup()
 	{
 		if (EntityGroups.list != null)
@@ -149,10 +149,10 @@ public class EntityGroups
 		}
 	}
 
-	// Token: 0x04004134 RID: 16692
+	// Token: 0x04004148 RID: 16712
 	public static DictionarySave<string, List<SEntityClassAndProb>> list = new DictionarySave<string, List<SEntityClassAndProb>>();
 
-	// Token: 0x04004135 RID: 16693
+	// Token: 0x04004149 RID: 16713
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<SEntityClassAndProb> workingGroupList;
 }

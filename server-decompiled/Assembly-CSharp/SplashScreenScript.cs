@@ -4,10 +4,10 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Video;
 
-// Token: 0x02001307 RID: 4871
+// Token: 0x0200130C RID: 4876
 public class SplashScreenScript : MonoBehaviour
 {
-	// Token: 0x06009A1D RID: 39453 RVA: 0x003A77B0 File Offset: 0x003A59B0
+	// Token: 0x06009A54 RID: 39508 RVA: 0x003A9BB0 File Offset: 0x003A7DB0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Awake()
 	{
@@ -34,7 +34,7 @@ public class SplashScreenScript : MonoBehaviour
 		this.videoPlayer.Prepare();
 	}
 
-	// Token: 0x06009A1E RID: 39454 RVA: 0x003A7886 File Offset: 0x003A5A86
+	// Token: 0x06009A55 RID: 39509 RVA: 0x003A9C86 File Offset: 0x003A7E86
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Update()
 	{
@@ -44,14 +44,14 @@ public class SplashScreenScript : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009A1F RID: 39455 RVA: 0x003A78AE File Offset: 0x003A5AAE
+	// Token: 0x06009A56 RID: 39510 RVA: 0x003A9CAE File Offset: 0x003A7EAE
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void OnVideoPrepared(VideoPlayer player)
 	{
 		base.StartCoroutine(this.DelayVideoRoutine());
 	}
 
-	// Token: 0x06009A20 RID: 39456 RVA: 0x003A78BD File Offset: 0x003A5ABD
+	// Token: 0x06009A57 RID: 39511 RVA: 0x003A9CBD File Offset: 0x003A7EBD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator DelayVideoRoutine()
 	{
@@ -60,14 +60,14 @@ public class SplashScreenScript : MonoBehaviour
 		yield break;
 	}
 
-	// Token: 0x06009A21 RID: 39457 RVA: 0x003A78CC File Offset: 0x003A5ACC
+	// Token: 0x06009A58 RID: 39512 RVA: 0x003A9CCC File Offset: 0x003A7ECC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void OnVideoFinished(VideoPlayer player)
 	{
 		this.videoFinished = true;
 	}
 
-	// Token: 0x06009A22 RID: 39458 RVA: 0x003A78D5 File Offset: 0x003A5AD5
+	// Token: 0x06009A59 RID: 39513 RVA: 0x003A9CD5 File Offset: 0x003A7ED5
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnVideoErrorReceived(VideoPlayer player, string message)
 	{
@@ -75,7 +75,7 @@ public class SplashScreenScript : MonoBehaviour
 		this.videoFinished = true;
 	}
 
-	// Token: 0x06009A23 RID: 39459 RVA: 0x003A78EE File Offset: 0x003A5AEE
+	// Token: 0x06009A5A RID: 39514 RVA: 0x003A9CEE File Offset: 0x003A7EEE
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void OnGUI()
 	{
@@ -83,21 +83,21 @@ public class SplashScreenScript : MonoBehaviour
 		GUILayout.Label("Test", Array.Empty<GUILayoutOption>());
 	}
 
-	// Token: 0x040073D7 RID: 29655
+	// Token: 0x040073F9 RID: 29689
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static readonly string MainSceneName = "SceneGame";
 
-	// Token: 0x040073D8 RID: 29656
+	// Token: 0x040073FA RID: 29690
 	public Transform wdwSplashScreen;
 
-	// Token: 0x040073D9 RID: 29657
+	// Token: 0x040073FB RID: 29691
 	public UILabel labelEaWarning;
 
-	// Token: 0x040073DA RID: 29658
+	// Token: 0x040073FC RID: 29692
 	public VideoPlayer videoPlayer;
 
-	// Token: 0x040073DB RID: 29659
+	// Token: 0x040073FD RID: 29693
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool videoFinished;

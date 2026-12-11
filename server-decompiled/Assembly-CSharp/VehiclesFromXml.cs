@@ -3,10 +3,10 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Xml.Linq;
 
-// Token: 0x02000D5A RID: 3418
+// Token: 0x02000D5B RID: 3419
 public class VehiclesFromXml
 {
-	// Token: 0x06006762 RID: 26466 RVA: 0x0029203D File Offset: 0x0029023D
+	// Token: 0x06006783 RID: 26499 RVA: 0x002933CD File Offset: 0x002915CD
 	public static IEnumerator Load(XmlFile _xmlFile)
 	{
 		XElement root = _xmlFile.XmlDoc.Root;
@@ -37,7 +37,7 @@ public class VehiclesFromXml
 		yield break;
 	}
 
-	// Token: 0x06006763 RID: 26467 RVA: 0x0029204C File Offset: 0x0029024C
+	// Token: 0x06006784 RID: 26500 RVA: 0x002933DC File Offset: 0x002915DC
 	public static void Reload(XmlFile xmlFile)
 	{
 		ThreadManager.RunCoroutineSync(VehiclesFromXml.Load(xmlFile));

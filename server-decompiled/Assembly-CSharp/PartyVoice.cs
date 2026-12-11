@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using Platform;
 
-// Token: 0x020008E0 RID: 2272
+// Token: 0x020008E1 RID: 2273
 public class PartyVoice
 {
-	// Token: 0x170006FC RID: 1788
-	// (get) Token: 0x0600412A RID: 16682 RVA: 0x0019972A File Offset: 0x0019792A
+	// Token: 0x170006FB RID: 1787
+	// (get) Token: 0x06004149 RID: 16713 RVA: 0x0019A026 File Offset: 0x00198226
 	public static PartyVoice Instance
 	{
 		get
@@ -20,7 +20,7 @@ public class PartyVoice
 		}
 	}
 
-	// Token: 0x0600412B RID: 16683 RVA: 0x00199740 File Offset: 0x00197940
+	// Token: 0x0600414A RID: 16714 RVA: 0x0019A03C File Offset: 0x0019823C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PartyVoice()
 	{
@@ -31,7 +31,7 @@ public class PartyVoice
 		}
 	}
 
-	// Token: 0x0600412C RID: 16684 RVA: 0x00199790 File Offset: 0x00197990
+	// Token: 0x0600414B RID: 16715 RVA: 0x0019A08C File Offset: 0x0019828C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnPlatformPartyVoiceInitialized()
 	{
@@ -52,7 +52,7 @@ public class PartyVoice
 		GamePrefs.OnGamePrefChanged += this.gamePrefChanged;
 	}
 
-	// Token: 0x0600412D RID: 16685 RVA: 0x0019984F File Offset: 0x00197A4F
+	// Token: 0x0600414C RID: 16716 RVA: 0x0019A14B File Offset: 0x0019834B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void localPlayerChangedEvent(EntityPlayerLocal _newLocalPlayer)
 	{
@@ -64,7 +64,7 @@ public class PartyVoice
 		this.gameStarted(_newLocalPlayer);
 	}
 
-	// Token: 0x0600412E RID: 16686 RVA: 0x00199868 File Offset: 0x00197A68
+	// Token: 0x0600414D RID: 16717 RVA: 0x0019A164 File Offset: 0x00198364
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void gameStarted(EntityPlayerLocal _newLocalPlayer)
 	{
@@ -78,7 +78,7 @@ public class PartyVoice
 		this.localPlayer.PartyLeave += this.playerLeftParty;
 	}
 
-	// Token: 0x0600412F RID: 16687 RVA: 0x001998D4 File Offset: 0x00197AD4
+	// Token: 0x0600414E RID: 16718 RVA: 0x0019A1D0 File Offset: 0x001983D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void gameEnded()
 	{
@@ -93,7 +93,7 @@ public class PartyVoice
 		this.playerVoiceStates.Clear();
 	}
 
-	// Token: 0x06004130 RID: 16688 RVA: 0x00199954 File Offset: 0x00197B54
+	// Token: 0x0600414F RID: 16719 RVA: 0x0019A250 File Offset: 0x00198450
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void playerJoinedParty(Party _affectedParty, EntityPlayer _player)
 	{
@@ -125,7 +125,7 @@ public class PartyVoice
 		}
 	}
 
-	// Token: 0x06004131 RID: 16689 RVA: 0x001999EC File Offset: 0x00197BEC
+	// Token: 0x06004150 RID: 16720 RVA: 0x0019A2E8 File Offset: 0x001984E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void playerLeftParty(Party _affectedParty, EntityPlayer _player)
 	{
@@ -139,7 +139,7 @@ public class PartyVoice
 		this.playerVoiceStates.Clear();
 	}
 
-	// Token: 0x06004132 RID: 16690 RVA: 0x00199A50 File Offset: 0x00197C50
+	// Token: 0x06004151 RID: 16721 RVA: 0x0019A34C File Offset: 0x0019854C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void promoteLeader(Party _affectedParty)
 	{
@@ -153,7 +153,7 @@ public class PartyVoice
 		this.platformPartyVoice.PromoteLeader(playerDataFromEntityID.PrimaryId);
 	}
 
-	// Token: 0x06004133 RID: 16691 RVA: 0x00199AA4 File Offset: 0x00197CA4
+	// Token: 0x06004152 RID: 16722 RVA: 0x0019A3A0 File Offset: 0x001985A0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PlatformPartyVoice_OnRemotePlayerStateChanged(PlatformUserIdentifierAbs _userIdentifier, IPartyVoice.EVoiceChannelAction _memberChannelAction)
 	{
@@ -171,14 +171,14 @@ public class PartyVoice
 		this.playerVoiceStates.Remove(_userIdentifier);
 	}
 
-	// Token: 0x06004134 RID: 16692 RVA: 0x00199AFD File Offset: 0x00197CFD
+	// Token: 0x06004153 RID: 16723 RVA: 0x0019A3F9 File Offset: 0x001985F9
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PlatformPartyVoice_OnRemotePlayerVoiceStateChanged(PlatformUserIdentifierAbs _userIdentifier, IPartyVoice.EVoiceMemberState _voiceState)
 	{
 		this.playerVoiceStates[_userIdentifier] = _voiceState;
 	}
 
-	// Token: 0x06004135 RID: 16693 RVA: 0x00199B0C File Offset: 0x00197D0C
+	// Token: 0x06004154 RID: 16724 RVA: 0x0019A408 File Offset: 0x00198608
 	public IPartyVoice.EVoiceMemberState GetVoiceMemberState(PlatformUserIdentifierAbs _userIdentifier)
 	{
 		IPartyVoice.EVoiceMemberState evoiceMemberState;
@@ -189,7 +189,7 @@ public class PartyVoice
 		return evoiceMemberState;
 	}
 
-	// Token: 0x06004136 RID: 16694 RVA: 0x00199B2C File Offset: 0x00197D2C
+	// Token: 0x06004155 RID: 16725 RVA: 0x0019A428 File Offset: 0x00198628
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void playerBlockStateChanged(IPlatformUserData _ppd, EBlockType _blockType, EUserBlockState _blockState)
 	{
@@ -200,7 +200,7 @@ public class PartyVoice
 		this.platformPartyVoice.BlockUser(_ppd.PrimaryId, _blockState.IsBlocked());
 	}
 
-	// Token: 0x06004137 RID: 16695 RVA: 0x00199B60 File Offset: 0x00197D60
+	// Token: 0x06004156 RID: 16726 RVA: 0x0019A45C File Offset: 0x0019865C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void gamePrefChanged(EnumGamePrefs _pref)
 	{
@@ -221,7 +221,7 @@ public class PartyVoice
 		this.platformPartyVoice.SetOutputDevice(GamePrefs.GetString(EnumGamePrefs.OptionsVoiceOutputDevice));
 	}
 
-	// Token: 0x06004138 RID: 16696 RVA: 0x00199BC4 File Offset: 0x00197DC4
+	// Token: 0x06004157 RID: 16727 RVA: 0x0019A4C0 File Offset: 0x001986C0
 	public void Update()
 	{
 		if (!this.platformPartyVoiceInitialized)
@@ -240,8 +240,8 @@ public class PartyVoice
 		this.platformPartyVoice.MuteOthers = !VoiceHelpers.PlatformVoiceEnabled;
 	}
 
-	// Token: 0x170006FD RID: 1789
-	// (get) Token: 0x06004139 RID: 16697 RVA: 0x00199C28 File Offset: 0x00197E28
+	// Token: 0x170006FC RID: 1788
+	// (get) Token: 0x06004158 RID: 16728 RVA: 0x0019A524 File Offset: 0x00198724
 	public bool InVoice
 	{
 		get
@@ -259,8 +259,8 @@ public class PartyVoice
 		}
 	}
 
-	// Token: 0x170006FE RID: 1790
-	// (get) Token: 0x0600413A RID: 16698 RVA: 0x00199C79 File Offset: 0x00197E79
+	// Token: 0x170006FD RID: 1789
+	// (get) Token: 0x06004159 RID: 16729 RVA: 0x0019A575 File Offset: 0x00198775
 	public bool SendingVoice
 	{
 		get
@@ -269,23 +269,23 @@ public class PartyVoice
 		}
 	}
 
-	// Token: 0x04003514 RID: 13588
+	// Token: 0x04003526 RID: 13606
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static PartyVoice instance;
 
-	// Token: 0x04003515 RID: 13589
+	// Token: 0x04003527 RID: 13607
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly IPartyVoice platformPartyVoice;
 
-	// Token: 0x04003516 RID: 13590
+	// Token: 0x04003528 RID: 13608
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool platformPartyVoiceInitialized;
 
-	// Token: 0x04003517 RID: 13591
+	// Token: 0x04003529 RID: 13609
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityPlayerLocal localPlayer;
 
-	// Token: 0x04003518 RID: 13592
+	// Token: 0x0400352A RID: 13610
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<PlatformUserIdentifierAbs, IPartyVoice.EVoiceMemberState> playerVoiceStates = new Dictionary<PlatformUserIdentifierAbs, IPartyVoice.EVoiceMemberState>();
 }

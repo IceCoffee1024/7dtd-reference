@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020012FA RID: 4858
+// Token: 0x020012FF RID: 4863
 public class SkinnedCollisionHelper : MonoBehaviour
 {
-	// Token: 0x0600997A RID: 39290 RVA: 0x003A4DBC File Offset: 0x003A2FBC
+	// Token: 0x060099B1 RID: 39345 RVA: 0x003A71BC File Offset: 0x003A53BC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Start()
 	{
@@ -58,7 +58,7 @@ public class SkinnedCollisionHelper : MonoBehaviour
 		Log.Error(base.gameObject.name + ": SkinnedCollisionHelper: this object either has no SkinnedMeshRenderer or has no MeshCollider!");
 	}
 
-	// Token: 0x0600997B RID: 39291 RVA: 0x003A5068 File Offset: 0x003A3268
+	// Token: 0x060099B2 RID: 39346 RVA: 0x003A7468 File Offset: 0x003A5668
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateCollisionMesh()
 	{
@@ -87,7 +87,7 @@ public class SkinnedCollisionHelper : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600997C RID: 39292 RVA: 0x003A51E4 File Offset: 0x003A33E4
+	// Token: 0x060099B3 RID: 39347 RVA: 0x003A75E4 File Offset: 0x003A57E4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Update()
 	{
@@ -98,25 +98,25 @@ public class SkinnedCollisionHelper : MonoBehaviour
 		}
 	}
 
-	// Token: 0x04007364 RID: 29540
+	// Token: 0x04007386 RID: 29574
 	public bool forceUpdate;
 
-	// Token: 0x04007365 RID: 29541
+	// Token: 0x04007387 RID: 29575
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public CWeightList[] nodeWeights;
 
-	// Token: 0x04007366 RID: 29542
+	// Token: 0x04007388 RID: 29576
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector3[] newVert;
 
-	// Token: 0x04007367 RID: 29543
+	// Token: 0x04007389 RID: 29577
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Mesh mesh;
 
-	// Token: 0x04007368 RID: 29544
+	// Token: 0x0400738A RID: 29578
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public MeshCollider collide;

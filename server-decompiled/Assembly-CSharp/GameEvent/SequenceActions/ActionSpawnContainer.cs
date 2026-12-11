@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A23 RID: 6691
+	// Token: 0x02001A35 RID: 6709
 	[Preserve]
 	public class ActionSpawnContainer : ActionBaseSpawn
 	{
-		// Token: 0x0600CC1A RID: 52250 RVA: 0x004A7D88 File Offset: 0x004A5F88
+		// Token: 0x0600CC8A RID: 52362 RVA: 0x004AB0C0 File Offset: 0x004A92C0
 		public override void AddPropertiesToSpawnedEntity(Entity entity)
 		{
 			base.AddPropertiesToSpawnedEntity(entity);
@@ -24,7 +24,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CC1B RID: 52251 RVA: 0x004A7DFA File Offset: 0x004A5FFA
+		// Token: 0x0600CC8B RID: 52363 RVA: 0x004AB132 File Offset: 0x004A9332
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -32,7 +32,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseString(ActionSpawnContainer.PropOverrideName, ref this.overrideName);
 		}
 
-		// Token: 0x0600CC1C RID: 52252 RVA: 0x004A7E28 File Offset: 0x004A6028
+		// Token: 0x0600CC8C RID: 52364 RVA: 0x004AB160 File Offset: 0x004A9360
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -63,19 +63,19 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009AA4 RID: 39588
+		// Token: 0x04009B0F RID: 39695
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string overrideLootList = "";
 
-		// Token: 0x04009AA5 RID: 39589
+		// Token: 0x04009B10 RID: 39696
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string overrideName = "";
 
-		// Token: 0x04009AA6 RID: 39590
+		// Token: 0x04009B11 RID: 39697
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropOverrideLootList = "override_loot_list";
 
-		// Token: 0x04009AA7 RID: 39591
+		// Token: 0x04009B12 RID: 39698
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropOverrideName = "override_name";
 	}

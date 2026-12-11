@@ -3,11 +3,11 @@ using InControl;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F4E RID: 3918
+// Token: 0x02000F50 RID: 3920
 [UnityEngine.Scripting.Preserve]
 public class XUiC_EmptyInfoWindow : XUiC_InfoWindow
 {
-	// Token: 0x06007A44 RID: 31300 RVA: 0x002E40ED File Offset: 0x002E22ED
+	// Token: 0x06007A69 RID: 31337 RVA: 0x002E57E1 File Offset: 0x002E39E1
 	public override void Init()
 	{
 		base.Init();
@@ -15,14 +15,14 @@ public class XUiC_EmptyInfoWindow : XUiC_InfoWindow
 		base.registerForInputStyleChanges();
 	}
 
-	// Token: 0x06007A45 RID: 31301 RVA: 0x002E4116 File Offset: 0x002E2316
+	// Token: 0x06007A6A RID: 31338 RVA: 0x002E580A File Offset: 0x002E3A0A
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.UpdateDescriptionText();
 	}
 
-	// Token: 0x06007A46 RID: 31302 RVA: 0x002E4124 File Offset: 0x002E2324
+	// Token: 0x06007A6B RID: 31339 RVA: 0x002E5818 File Offset: 0x002E3A18
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void inputStyleChanged(PlayerInputManager.InputStyle _oldStyle, PlayerInputManager.InputStyle _newStyle)
 	{
@@ -30,7 +30,7 @@ public class XUiC_EmptyInfoWindow : XUiC_InfoWindow
 		this.UpdateDescriptionText();
 	}
 
-	// Token: 0x06007A47 RID: 31303 RVA: 0x002E4134 File Offset: 0x002E2334
+	// Token: 0x06007A6C RID: 31340 RVA: 0x002E5828 File Offset: 0x002E3A28
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateDescriptionText()
 	{
@@ -58,7 +58,7 @@ public class XUiC_EmptyInfoWindow : XUiC_InfoWindow
 		this.descriptionText.Text = text;
 	}
 
-	// Token: 0x04005AA2 RID: 23202
+	// Token: 0x04005AB7 RID: 23223
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label descriptionText;
 }

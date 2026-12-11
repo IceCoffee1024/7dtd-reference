@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace UAI
 {
-	// Token: 0x020017D2 RID: 6098
+	// Token: 0x020017E2 RID: 6114
 	[Preserve]
 	public class UAIConsiderationPathBlocked : UAIConsiderationBase
 	{
-		// Token: 0x0600BCAD RID: 48301 RVA: 0x0045DAE4 File Offset: 0x0045BCE4
+		// Token: 0x0600BD13 RID: 48403 RVA: 0x00460B78 File Offset: 0x0045ED78
 		public override float GetScore(Context _context, object target)
 		{
 			Vector3i zero = Vector3i.zero;
@@ -20,7 +20,7 @@ namespace UAI
 			return 0f;
 		}
 
-		// Token: 0x0600BCAE RID: 48302 RVA: 0x0045DB34 File Offset: 0x0045BD34
+		// Token: 0x0600BD14 RID: 48404 RVA: 0x00460BC8 File Offset: 0x0045EDC8
 		public bool IsPathUsageBlocked(Context _context)
 		{
 			EntityAlive self = _context.Self;
@@ -44,7 +44,7 @@ namespace UAI
 			return self.GetDistanceSq(targetPos) < 256f || distanceSq > distanceSq2;
 		}
 
-		// Token: 0x0600BCAF RID: 48303 RVA: 0x0045DBC0 File Offset: 0x0045BDC0
+		// Token: 0x0600BD15 RID: 48405 RVA: 0x00460C54 File Offset: 0x0045EE54
 		public static bool CanAttackBlocks(EntityAlive theEntity, out Vector3i attackPos)
 		{
 			float num;
@@ -52,7 +52,7 @@ namespace UAI
 			return UAIConsiderationPathBlocked.CanAttackBlocks(theEntity, UAIConsiderationPathBlocked.GetTargetYaw(theEntity), out num, out attackPos, out blockValue);
 		}
 
-		// Token: 0x0600BCB0 RID: 48304 RVA: 0x0045DBE0 File Offset: 0x0045BDE0
+		// Token: 0x0600BD16 RID: 48406 RVA: 0x00460C74 File Offset: 0x0045EE74
 		public static bool CanAttackBlocks(EntityAlive theEntity, float yawAngle, out float attackAngle, out Vector3i attackAddPos, out BlockValue attackBlockValue)
 		{
 			int num = Utils.Fastfloor(theEntity.position.x);
@@ -131,7 +131,7 @@ namespace UAI
 			return flag;
 		}
 
-		// Token: 0x0600BCB1 RID: 48305 RVA: 0x0045DE5A File Offset: 0x0045C05A
+		// Token: 0x0600BD17 RID: 48407 RVA: 0x00460EEE File Offset: 0x0045F0EE
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static bool isPosBlocked(EntityAlive theEntity, int _x, int _y, int _z, out BlockValue attackBlockValue)
 		{
@@ -139,7 +139,7 @@ namespace UAI
 			return attackBlockValue.Block.IsMovementBlocked(theEntity.world, new Vector3i(_x, _y, _z), attackBlockValue, BlockFace.None);
 		}
 
-		// Token: 0x0600BCB2 RID: 48306 RVA: 0x0045DE97 File Offset: 0x0045C097
+		// Token: 0x0600BD18 RID: 48408 RVA: 0x00460F2B File Offset: 0x0045F12B
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static float GetTargetYaw(EntityAlive theEntity)
 		{
@@ -150,7 +150,7 @@ namespace UAI
 			return theEntity.YawForTarget(UAIConsiderationPathBlocked.GetTargetPos(theEntity));
 		}
 
-		// Token: 0x0600BCB3 RID: 48307 RVA: 0x0045DEC0 File Offset: 0x0045C0C0
+		// Token: 0x0600BD19 RID: 48409 RVA: 0x00460F54 File Offset: 0x0045F154
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static Vector3 GetTargetPos(EntityAlive theEntity)
 		{

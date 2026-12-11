@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000804 RID: 2052
+// Token: 0x02000805 RID: 2053
 [Preserve]
 public class NetPackageGameEventResponse : NetPackage
 {
-	// Token: 0x06003C48 RID: 15432 RVA: 0x00182D38 File Offset: 0x00180F38
+	// Token: 0x06003C67 RID: 15463 RVA: 0x001835E4 File Offset: 0x001817E4
 	public NetPackageGameEventResponse Setup(string _event, int _targetEntityID, string _extraData, string _tag, NetPackageGameEventResponse.ResponseTypes _responseType, int _entitySpawnedID = -1, int _index = -1, bool _isDespawn = false, string _actionKey = "")
 	{
 		this.eventName = _event;
@@ -21,7 +21,7 @@ public class NetPackageGameEventResponse : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003C49 RID: 15433 RVA: 0x00182D8C File Offset: 0x00180F8C
+	// Token: 0x06003C68 RID: 15464 RVA: 0x00183638 File Offset: 0x00181838
 	public NetPackageGameEventResponse Setup(NetPackageGameEventResponse.ResponseTypes _responseType, int _entitySpawnedID = -1, int _index = -1, string _tag = "", bool _isDespawn = false)
 	{
 		this.eventName = "";
@@ -35,7 +35,7 @@ public class NetPackageGameEventResponse : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003C4A RID: 15434 RVA: 0x00182DDC File Offset: 0x00180FDC
+	// Token: 0x06003C69 RID: 15465 RVA: 0x00183688 File Offset: 0x00181888
 	public NetPackageGameEventResponse Setup(NetPackageGameEventResponse.ResponseTypes _responseType, string _event, int _blockGroupID, List<Vector3i> _blockList, string _tag = "", bool _isDespawn = false)
 	{
 		this.eventName = _event;
@@ -49,7 +49,7 @@ public class NetPackageGameEventResponse : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003C4B RID: 15435 RVA: 0x00182E29 File Offset: 0x00181029
+	// Token: 0x06003C6A RID: 15466 RVA: 0x001836D5 File Offset: 0x001818D5
 	public NetPackageGameEventResponse Setup(NetPackageGameEventResponse.ResponseTypes _responseType, Vector3i _blockPos)
 	{
 		this.eventName = "";
@@ -61,7 +61,7 @@ public class NetPackageGameEventResponse : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003C4C RID: 15436 RVA: 0x00182E64 File Offset: 0x00181064
+	// Token: 0x06003C6B RID: 15467 RVA: 0x00183710 File Offset: 0x00181910
 	public override void read(PooledBinaryReader _br)
 	{
 		this.eventName = _br.ReadString();
@@ -98,7 +98,7 @@ public class NetPackageGameEventResponse : NetPackage
 		}
 	}
 
-	// Token: 0x06003C4D RID: 15437 RVA: 0x00182F58 File Offset: 0x00181158
+	// Token: 0x06003C6C RID: 15468 RVA: 0x00183804 File Offset: 0x00181A04
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -144,7 +144,7 @@ public class NetPackageGameEventResponse : NetPackage
 		}
 	}
 
-	// Token: 0x06003C4E RID: 15438 RVA: 0x00183070 File Offset: 0x00181270
+	// Token: 0x06003C6D RID: 15469 RVA: 0x0018391C File Offset: 0x00181B1C
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -201,8 +201,8 @@ public class NetPackageGameEventResponse : NetPackage
 		}
 	}
 
-	// Token: 0x1700066A RID: 1642
-	// (get) Token: 0x06003C4F RID: 15439 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x17000669 RID: 1641
+	// (get) Token: 0x06003C6E RID: 15470 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -211,80 +211,80 @@ public class NetPackageGameEventResponse : NetPackage
 		}
 	}
 
-	// Token: 0x04003104 RID: 12548
+	// Token: 0x04003116 RID: 12566
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string eventName;
 
-	// Token: 0x04003105 RID: 12549
+	// Token: 0x04003117 RID: 12567
 	[PublicizedFrom(EAccessModifier.Private)]
 	public NetPackageGameEventResponse.ResponseTypes responseType;
 
-	// Token: 0x04003106 RID: 12550
+	// Token: 0x04003118 RID: 12568
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int entitySpawnedID = -1;
 
-	// Token: 0x04003107 RID: 12551
+	// Token: 0x04003119 RID: 12569
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int targetEntityID = -1;
 
-	// Token: 0x04003108 RID: 12552
+	// Token: 0x0400311A RID: 12570
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string extraData;
 
-	// Token: 0x04003109 RID: 12553
+	// Token: 0x0400311B RID: 12571
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string tag = "";
 
-	// Token: 0x0400310A RID: 12554
+	// Token: 0x0400311C RID: 12572
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int index = -1;
 
-	// Token: 0x0400310B RID: 12555
+	// Token: 0x0400311D RID: 12573
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string actionKey = "";
 
-	// Token: 0x0400310C RID: 12556
+	// Token: 0x0400311E RID: 12574
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isDespawn;
 
-	// Token: 0x0400310D RID: 12557
+	// Token: 0x0400311F RID: 12575
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<Vector3i> blockList;
 
-	// Token: 0x0400310E RID: 12558
+	// Token: 0x04003120 RID: 12576
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i blockPos;
 
-	// Token: 0x02000805 RID: 2053
+	// Token: 0x02000806 RID: 2054
 	public enum ResponseTypes
 	{
-		// Token: 0x04003110 RID: 12560
+		// Token: 0x04003122 RID: 12578
 		Denied,
-		// Token: 0x04003111 RID: 12561
+		// Token: 0x04003123 RID: 12579
 		Approved,
-		// Token: 0x04003112 RID: 12562
+		// Token: 0x04003124 RID: 12580
 		TwitchPartyActionApproved,
-		// Token: 0x04003113 RID: 12563
+		// Token: 0x04003125 RID: 12581
 		TwitchRefundNeeded,
-		// Token: 0x04003114 RID: 12564
+		// Token: 0x04003126 RID: 12582
 		TwitchSetOwner,
-		// Token: 0x04003115 RID: 12565
+		// Token: 0x04003127 RID: 12583
 		EntitySpawned,
-		// Token: 0x04003116 RID: 12566
+		// Token: 0x04003128 RID: 12584
 		EntityDespawned,
-		// Token: 0x04003117 RID: 12567
+		// Token: 0x04003129 RID: 12585
 		EntityKilled,
-		// Token: 0x04003118 RID: 12568
+		// Token: 0x0400312A RID: 12586
 		BlocksAdded,
-		// Token: 0x04003119 RID: 12569
+		// Token: 0x0400312B RID: 12587
 		BlocksRemoved,
-		// Token: 0x0400311A RID: 12570
+		// Token: 0x0400312C RID: 12588
 		BlockRemoved,
-		// Token: 0x0400311B RID: 12571
+		// Token: 0x0400312D RID: 12589
 		BlockDamaged,
-		// Token: 0x0400311C RID: 12572
+		// Token: 0x0400312E RID: 12590
 		ClientSequenceAction,
-		// Token: 0x0400311D RID: 12573
+		// Token: 0x0400312F RID: 12591
 		Completed
 	}
 }

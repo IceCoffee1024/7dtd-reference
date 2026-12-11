@@ -4,11 +4,11 @@ using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F87 RID: 3975
+// Token: 0x02000F89 RID: 3977
 [Preserve]
 public class XUiC_LevelToolsGenericWindow : XUiController
 {
-	// Token: 0x06007CA7 RID: 31911 RVA: 0x002F3B13 File Offset: 0x002F1D13
+	// Token: 0x06007CCD RID: 31949 RVA: 0x002F530B File Offset: 0x002F350B
 	public override void Init()
 	{
 		base.Init();
@@ -17,21 +17,21 @@ public class XUiC_LevelToolsGenericWindow : XUiController
 		this.initSpecialFeatures();
 	}
 
-	// Token: 0x06007CA8 RID: 31912 RVA: 0x002F3B37 File Offset: 0x002F1D37
+	// Token: 0x06007CCE RID: 31950 RVA: 0x002F532F File Offset: 0x002F352F
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.onOpenSpecialFeatures();
 	}
 
-	// Token: 0x06007CA9 RID: 31913 RVA: 0x002F3B45 File Offset: 0x002F1D45
+	// Token: 0x06007CCF RID: 31951 RVA: 0x002F533D File Offset: 0x002F353D
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
 		this.updateGenericButtons();
 	}
 
-	// Token: 0x06007CAA RID: 31914 RVA: 0x002F3B54 File Offset: 0x002F1D54
+	// Token: 0x06007CD0 RID: 31952 RVA: 0x002F534C File Offset: 0x002F354C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void initGenericButtons()
 	{
@@ -57,7 +57,7 @@ public class XUiC_LevelToolsGenericWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007CAB RID: 31915 RVA: 0x002F3BF0 File Offset: 0x002F1DF0
+	// Token: 0x06007CD1 RID: 31953 RVA: 0x002F53E8 File Offset: 0x002F35E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateGenericButtons()
 	{
@@ -76,7 +76,7 @@ public class XUiC_LevelToolsGenericWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007CAC RID: 31916 RVA: 0x002F3CB8 File Offset: 0x002F1EB8
+	// Token: 0x06007CD2 RID: 31954 RVA: 0x002F54B0 File Offset: 0x002F36B0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setToggle(XUiC_ToggleButton _toggle, NGuiAction _action)
 	{
@@ -89,7 +89,7 @@ public class XUiC_LevelToolsGenericWindow : XUiController
 		this.toggleList.Add(new ValueTuple<XUiC_ToggleButton, NGuiAction>(_toggle, _action));
 	}
 
-	// Token: 0x06007CAD RID: 31917 RVA: 0x002F3D20 File Offset: 0x002F1F20
+	// Token: 0x06007CD3 RID: 31955 RVA: 0x002F5518 File Offset: 0x002F3718
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setButton(XUiC_SimpleButton _button, NGuiAction _action)
 	{
@@ -102,14 +102,14 @@ public class XUiC_LevelToolsGenericWindow : XUiController
 		this.buttonList.Add(new ValueTuple<XUiC_SimpleButton, NGuiAction>(_button, _action));
 	}
 
-	// Token: 0x06007CAE RID: 31918 RVA: 0x002F3D85 File Offset: 0x002F1F85
+	// Token: 0x06007CD4 RID: 31956 RVA: 0x002F557D File Offset: 0x002F377D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string buildCaption(NGuiAction _action)
 	{
 		return _action.GetText() + " " + _action.GetHotkey().GetBindingXuiMarkupString(XUiUtils.EmptyBindingStyle.EmptyString, XUiUtils.DisplayStyle.KeyboardWithParentheses, null);
 	}
 
-	// Token: 0x06007CAF RID: 31919 RVA: 0x002F3DA5 File Offset: 0x002F1FA5
+	// Token: 0x06007CD5 RID: 31957 RVA: 0x002F559D File Offset: 0x002F379D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void initSpecialFeatures()
 	{
@@ -118,7 +118,7 @@ public class XUiC_LevelToolsGenericWindow : XUiController
 		this.initShapeMaterialReplacer();
 	}
 
-	// Token: 0x06007CB0 RID: 31920 RVA: 0x002F3DBC File Offset: 0x002F1FBC
+	// Token: 0x06007CD6 RID: 31958 RVA: 0x002F55B4 File Offset: 0x002F37B4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onOpenSpecialFeatures()
 	{
@@ -140,7 +140,7 @@ public class XUiC_LevelToolsGenericWindow : XUiController
 		this.onOpenShapeMaterialReplacer(list);
 	}
 
-	// Token: 0x06007CB1 RID: 31921 RVA: 0x002F3E1C File Offset: 0x002F201C
+	// Token: 0x06007CD7 RID: 31959 RVA: 0x002F5614 File Offset: 0x002F3814
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void initBlockHighlighter()
 	{
@@ -153,7 +153,7 @@ public class XUiC_LevelToolsGenericWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007CB2 RID: 31922 RVA: 0x002F3E7C File Offset: 0x002F207C
+	// Token: 0x06007CD8 RID: 31960 RVA: 0x002F5674 File Offset: 0x002F3874
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onOpenBlockHighlighter(List<string> _allBlockNames)
 	{
@@ -164,7 +164,7 @@ public class XUiC_LevelToolsGenericWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007CB3 RID: 31923 RVA: 0x002F3EA8 File Offset: 0x002F20A8
+	// Token: 0x06007CD9 RID: 31961 RVA: 0x002F56A0 File Offset: 0x002F38A0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HighlightBlock_OnChangeHandler(XUiController _sender, string _text, bool _validInput, bool _changeFromCode)
 	{
@@ -172,7 +172,7 @@ public class XUiC_LevelToolsGenericWindow : XUiController
 		this.dropdownHighlightBlockName.TextInput.ActiveTextColor = (flag ? Color.white : Color.red);
 	}
 
-	// Token: 0x06007CB4 RID: 31924 RVA: 0x002F3EEC File Offset: 0x002F20EC
+	// Token: 0x06007CDA RID: 31962 RVA: 0x002F56E4 File Offset: 0x002F38E4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HighlightBlock_OnSubmitHandler(XUiController _sender, string _text)
 	{
@@ -183,7 +183,7 @@ public class XUiC_LevelToolsGenericWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007CB5 RID: 31925 RVA: 0x002F3F1C File Offset: 0x002F211C
+	// Token: 0x06007CDB RID: 31963 RVA: 0x002F5714 File Offset: 0x002F3914
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void initBlockReplacer()
 	{
@@ -214,7 +214,7 @@ public class XUiC_LevelToolsGenericWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007CB6 RID: 31926 RVA: 0x002F4048 File Offset: 0x002F2248
+	// Token: 0x06007CDC RID: 31964 RVA: 0x002F5840 File Offset: 0x002F3A40
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onOpenBlockReplacer(List<string> _allBlockNames)
 	{
@@ -234,7 +234,7 @@ public class XUiC_LevelToolsGenericWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007CB7 RID: 31927 RVA: 0x002F40AC File Offset: 0x002F22AC
+	// Token: 0x06007CDD RID: 31965 RVA: 0x002F58A4 File Offset: 0x002F3AA4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ReplaceBlockIds_OnChangeHandler(XUiController _sender, string _text, bool _validInput, bool _changeFromCode)
 	{
@@ -249,13 +249,13 @@ public class XUiC_LevelToolsGenericWindow : XUiController
 		this.btnReplaceBlockIds.Enabled = flag && flag2;
 	}
 
-	// Token: 0x06007CB8 RID: 31928 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06007CDE RID: 31966 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ReplaceBlockIds_OnSubmitHandler(XUiController _sender, string _text)
 	{
 	}
 
-	// Token: 0x06007CB9 RID: 31929 RVA: 0x002F4148 File Offset: 0x002F2348
+	// Token: 0x06007CDF RID: 31967 RVA: 0x002F5940 File Offset: 0x002F3B40
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnReplaceBlockIds_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -272,7 +272,7 @@ public class XUiC_LevelToolsGenericWindow : XUiController
 		XUiC_LevelToolsHelpers.ReplaceBlockId(blockByName, blockByName2);
 	}
 
-	// Token: 0x06007CBA RID: 31930 RVA: 0x002F4188 File Offset: 0x002F2388
+	// Token: 0x06007CE0 RID: 31968 RVA: 0x002F5980 File Offset: 0x002F3B80
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void initShapeMaterialReplacer()
 	{
@@ -322,7 +322,7 @@ public class XUiC_LevelToolsGenericWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007CBB RID: 31931 RVA: 0x002F42EC File Offset: 0x002F24EC
+	// Token: 0x06007CE1 RID: 31969 RVA: 0x002F5AE4 File Offset: 0x002F3CE4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onOpenShapeMaterialReplacer(List<string> _allBlockNames)
 	{
@@ -343,7 +343,7 @@ public class XUiC_LevelToolsGenericWindow : XUiController
 		}
 	}
 
-	// Token: 0x06007CBC RID: 31932 RVA: 0x002F4354 File Offset: 0x002F2554
+	// Token: 0x06007CE2 RID: 31970 RVA: 0x002F5B4C File Offset: 0x002F3D4C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ReplaceShapeMaterial_OnChangeHandler(XUiController _sender, string _text, bool _validInput, bool _changefromcode)
 	{
@@ -359,13 +359,13 @@ public class XUiC_LevelToolsGenericWindow : XUiController
 		this.btnReplaceShapeMaterials.Enabled = flag && flag2;
 	}
 
-	// Token: 0x06007CBD RID: 31933 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06007CE3 RID: 31971 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ReplaceShapeMaterial_OnSubmitHandler(XUiController _sender, string _text)
 	{
 	}
 
-	// Token: 0x06007CBE RID: 31934 RVA: 0x002F43F0 File Offset: 0x002F25F0
+	// Token: 0x06007CE4 RID: 31972 RVA: 0x002F5BE8 File Offset: 0x002F3DE8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnReplaceShapeMaterial_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -383,48 +383,48 @@ public class XUiC_LevelToolsGenericWindow : XUiController
 		XUiC_LevelToolsHelpers.ReplaceBlockShapeMaterials(text, text2);
 	}
 
-	// Token: 0x04005C4B RID: 23627
+	// Token: 0x04005C60 RID: 23648
 	public static string ID = "";
 
-	// Token: 0x04005C4C RID: 23628
+	// Token: 0x04005C61 RID: 23649
 	[TupleElementNames(new string[] { "toggle", "action" })]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<ValueTuple<XUiC_ToggleButton, NGuiAction>> toggleList = new List<ValueTuple<XUiC_ToggleButton, NGuiAction>>();
 
-	// Token: 0x04005C4D RID: 23629
+	// Token: 0x04005C62 RID: 23650
 	[TupleElementNames(new string[] { "button", "action" })]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<ValueTuple<XUiC_SimpleButton, NGuiAction>> buttonList = new List<ValueTuple<XUiC_SimpleButton, NGuiAction>>();
 
-	// Token: 0x04005C4E RID: 23630
+	// Token: 0x04005C63 RID: 23651
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool blockListsInitDone;
 
-	// Token: 0x04005C4F RID: 23631
+	// Token: 0x04005C64 RID: 23652
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_DropDown dropdownHighlightBlockName;
 
-	// Token: 0x04005C50 RID: 23632
+	// Token: 0x04005C65 RID: 23653
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_DropDown txtOldBlockId;
 
-	// Token: 0x04005C51 RID: 23633
+	// Token: 0x04005C66 RID: 23654
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_DropDown txtNewBlockId;
 
-	// Token: 0x04005C52 RID: 23634
+	// Token: 0x04005C67 RID: 23655
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SimpleButton btnReplaceBlockIds;
 
-	// Token: 0x04005C53 RID: 23635
+	// Token: 0x04005C68 RID: 23656
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_DropDown txtOldShapeMaterial;
 
-	// Token: 0x04005C54 RID: 23636
+	// Token: 0x04005C69 RID: 23657
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_DropDown txtNewShapeMaterial;
 
-	// Token: 0x04005C55 RID: 23637
+	// Token: 0x04005C6A RID: 23658
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SimpleButton btnReplaceShapeMaterials;
 }

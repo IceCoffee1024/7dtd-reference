@@ -1,11 +1,11 @@
 ﻿using System;
 
-// Token: 0x02000EAD RID: 3757
+// Token: 0x02000EAF RID: 3759
 public class XUiC_SelectableEntry : XUiController
 {
-	// Token: 0x17000DAE RID: 3502
-	// (get) Token: 0x0600743E RID: 29758 RVA: 0x002C3CE3 File Offset: 0x002C1EE3
-	// (set) Token: 0x0600743F RID: 29759 RVA: 0x002C3CEC File Offset: 0x002C1EEC
+	// Token: 0x17000DB0 RID: 3504
+	// (get) Token: 0x06007463 RID: 29795 RVA: 0x002C52B3 File Offset: 0x002C34B3
+	// (set) Token: 0x06007464 RID: 29796 RVA: 0x002C52BC File Offset: 0x002C34BC
 	public bool IsSelected
 	{
 		get
@@ -37,13 +37,13 @@ public class XUiC_SelectableEntry : XUiController
 		}
 	}
 
-	// Token: 0x06007440 RID: 29760 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06007465 RID: 29797 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void SelectedChanged(bool _isSelected)
 	{
 	}
 
-	// Token: 0x040056D4 RID: 22228
+	// Token: 0x040056E9 RID: 22249
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isSelected;
 }

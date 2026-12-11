@@ -5,11 +5,11 @@ using System.Net.Sockets;
 
 namespace Twitch
 {
-	// Token: 0x0200189A RID: 6298
+	// Token: 0x020018AA RID: 6314
 	public class TwitchIRCClient
 	{
-		// Token: 0x17001867 RID: 6247
-		// (get) Token: 0x0600C1CC RID: 49612 RVA: 0x00471CF0 File Offset: 0x0046FEF0
+		// Token: 0x1700187D RID: 6269
+		// (get) Token: 0x0600C232 RID: 49714 RVA: 0x00474E00 File Offset: 0x00473000
 		public bool IsConnected
 		{
 			get
@@ -18,7 +18,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C1CD RID: 49613 RVA: 0x00471D00 File Offset: 0x0046FF00
+		// Token: 0x0600C233 RID: 49715 RVA: 0x00474E10 File Offset: 0x00473010
 		public TwitchIRCClient(string ip, int port, string channel, string password)
 		{
 			this.userName = channel;
@@ -29,7 +29,7 @@ namespace Twitch
 			this.Reconnect();
 		}
 
-		// Token: 0x0600C1CE RID: 49614 RVA: 0x00471D54 File Offset: 0x0046FF54
+		// Token: 0x0600C234 RID: 49716 RVA: 0x00474E64 File Offset: 0x00473064
 		public void Reconnect()
 		{
 			this.tcpClient = new TcpClient(this.ip, this.port);
@@ -42,7 +42,7 @@ namespace Twitch
 			this.outputStream.Flush();
 		}
 
-		// Token: 0x0600C1CF RID: 49615 RVA: 0x00471E07 File Offset: 0x00470007
+		// Token: 0x0600C235 RID: 49717 RVA: 0x00474F17 File Offset: 0x00473117
 		public void Disconnect()
 		{
 			if (this.tcpClient != null)
@@ -59,7 +59,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C1D0 RID: 49616 RVA: 0x00471E44 File Offset: 0x00470044
+		// Token: 0x0600C236 RID: 49718 RVA: 0x00474F54 File Offset: 0x00473154
 		public bool Update(float deltaTime)
 		{
 			if (this.pingTimerRunning)
@@ -88,7 +88,7 @@ namespace Twitch
 			return true;
 		}
 
-		// Token: 0x0600C1D1 RID: 49617 RVA: 0x00471EE4 File Offset: 0x004700E4
+		// Token: 0x0600C237 RID: 49719 RVA: 0x00474FF4 File Offset: 0x004731F4
 		public void SendIrcMessage(string message, bool useQueue)
 		{
 			if (!this.tcpClient.Connected)
@@ -104,7 +104,7 @@ namespace Twitch
 			this.outputStream.Flush();
 		}
 
-		// Token: 0x0600C1D2 RID: 49618 RVA: 0x00471F20 File Offset: 0x00470120
+		// Token: 0x0600C238 RID: 49720 RVA: 0x00475030 File Offset: 0x00473230
 		public void SendIrcMessages(List<string> messages, bool useQueue)
 		{
 			if (useQueue)
@@ -119,7 +119,7 @@ namespace Twitch
 			this.outputStream.Flush();
 		}
 
-		// Token: 0x0600C1D3 RID: 49619 RVA: 0x00471F6C File Offset: 0x0047016C
+		// Token: 0x0600C239 RID: 49721 RVA: 0x0047507C File Offset: 0x0047327C
 		public void SendChannelMessage(string message, bool useQueue)
 		{
 			if (useQueue)
@@ -131,7 +131,7 @@ namespace Twitch
 			this.outputStream.Flush();
 		}
 
-		// Token: 0x0600C1D4 RID: 49620 RVA: 0x00471FCC File Offset: 0x004701CC
+		// Token: 0x0600C23A RID: 49722 RVA: 0x004750DC File Offset: 0x004732DC
 		public void SendChannelMessages(List<string> messages, bool useQueue)
 		{
 			if (useQueue)
@@ -149,114 +149,114 @@ namespace Twitch
 			this.outputStream.Flush();
 		}
 
-		// Token: 0x0600C1D5 RID: 49621 RVA: 0x00472058 File Offset: 0x00470258
+		// Token: 0x0600C23B RID: 49723 RVA: 0x00475168 File Offset: 0x00473368
 		public bool AvailableMessage()
 		{
 			return this.tcpClient.Available > 0;
 		}
 
-		// Token: 0x0600C1D6 RID: 49622 RVA: 0x00472068 File Offset: 0x00470268
+		// Token: 0x0600C23C RID: 49724 RVA: 0x00475178 File Offset: 0x00473378
 		public TwitchIRCClient.TwitchChatMessage ReadMessage()
 		{
 			return this.ParseMessage();
 		}
 
-		// Token: 0x0600C1D7 RID: 49623 RVA: 0x00472070 File Offset: 0x00470270
+		// Token: 0x0600C23D RID: 49725 RVA: 0x00475180 File Offset: 0x00473380
 		public TwitchIRCClient.TwitchChatMessage ParseMessage()
 		{
 			return new TwitchIRCClient.TwitchChatMessage(this.inputStream.ReadLine());
 		}
 
-		// Token: 0x0600C1D8 RID: 49624 RVA: 0x00472082 File Offset: 0x00470282
+		// Token: 0x0600C23E RID: 49726 RVA: 0x00475192 File Offset: 0x00473392
 		public void SendChatMessage(string message)
 		{
 			this.SendIrcMessage(string.Format(":{0}!{0}@{0}.tmi.twitch.tv PRIVMSG #{1} :{2}", this.userName, this.channel, message), true);
 		}
 
-		// Token: 0x04009181 RID: 37249
+		// Token: 0x040091E5 RID: 37349
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string userName;
 
-		// Token: 0x04009182 RID: 37250
+		// Token: 0x040091E6 RID: 37350
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string channel;
 
-		// Token: 0x04009183 RID: 37251
+		// Token: 0x040091E7 RID: 37351
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string password;
 
-		// Token: 0x04009184 RID: 37252
+		// Token: 0x040091E8 RID: 37352
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string ip;
 
-		// Token: 0x04009185 RID: 37253
+		// Token: 0x040091E9 RID: 37353
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int port;
 
-		// Token: 0x04009186 RID: 37254
+		// Token: 0x040091EA RID: 37354
 		[PublicizedFrom(EAccessModifier.Private)]
 		public TcpClient tcpClient;
 
-		// Token: 0x04009187 RID: 37255
+		// Token: 0x040091EB RID: 37355
 		[PublicizedFrom(EAccessModifier.Private)]
 		public StreamReader inputStream;
 
-		// Token: 0x04009188 RID: 37256
+		// Token: 0x040091EC RID: 37356
 		[PublicizedFrom(EAccessModifier.Private)]
 		public StreamWriter outputStream;
 
-		// Token: 0x04009189 RID: 37257
+		// Token: 0x040091ED RID: 37357
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static float pingMaxTimer = 100f;
 
-		// Token: 0x0400918A RID: 37258
+		// Token: 0x040091EE RID: 37358
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float PingTimer = TwitchIRCClient.pingMaxTimer;
 
-		// Token: 0x0400918B RID: 37259
+		// Token: 0x040091EF RID: 37359
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool pingTimerRunning;
 
-		// Token: 0x0400918C RID: 37260
+		// Token: 0x040091F0 RID: 37360
 		public List<string> outputQueue = new List<string>();
 
-		// Token: 0x0400918D RID: 37261
+		// Token: 0x040091F1 RID: 37361
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static string TWITCH_SYSTEM_STRING = "tmi.twitch.tv";
 
-		// Token: 0x0400918E RID: 37262
+		// Token: 0x040091F2 RID: 37362
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static string TWITCH_CONNECTION_STRING = ":tmi.twitch.tv 001";
 
-		// Token: 0x0400918F RID: 37263
+		// Token: 0x040091F3 RID: 37363
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static string PRIV_MSG_STRING = "PRIVMSG";
 
-		// Token: 0x04009190 RID: 37264
+		// Token: 0x040091F4 RID: 37364
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static string PRIV_MSG_STRING_PARSE = "PRIVMSG #";
 
-		// Token: 0x04009191 RID: 37265
+		// Token: 0x040091F5 RID: 37365
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static string MSG_RAID_STRING = "msg-id=raid";
 
-		// Token: 0x04009192 RID: 37266
+		// Token: 0x040091F6 RID: 37366
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static string MSG_CHARITY_STRING = "msg-id=charitydonation";
 
-		// Token: 0x0200189B RID: 6299
+		// Token: 0x020018AB RID: 6315
 		public class TwitchChatMessage
 		{
-			// Token: 0x17001868 RID: 6248
-			// (get) Token: 0x0600C1DA RID: 49626 RVA: 0x004720F7 File Offset: 0x004702F7
-			// (set) Token: 0x0600C1DB RID: 49627 RVA: 0x004720FF File Offset: 0x004702FF
+			// Token: 0x1700187E RID: 6270
+			// (get) Token: 0x0600C240 RID: 49728 RVA: 0x00475207 File Offset: 0x00473407
+			// (set) Token: 0x0600C241 RID: 49729 RVA: 0x0047520F File Offset: 0x0047340F
 			public virtual TwitchIRCClient.TwitchChatMessage.MessageTypes MessageType
 			{
 				get; [PublicizedFrom(EAccessModifier.Private)]
 				set;
 			}
 
-			// Token: 0x0600C1DC RID: 49628 RVA: 0x00472108 File Offset: 0x00470308
+			// Token: 0x0600C242 RID: 49730 RVA: 0x00475218 File Offset: 0x00473418
 			public TwitchChatMessage(string message)
 			{
 				if (message.IndexOf(TwitchIRCClient.TWITCH_SYSTEM_STRING) != -1)
@@ -396,44 +396,44 @@ namespace Twitch
 				this.MessageType = TwitchIRCClient.TwitchChatMessage.MessageTypes.Output;
 			}
 
-			// Token: 0x04009194 RID: 37268
+			// Token: 0x040091F8 RID: 37368
 			public bool isMod;
 
-			// Token: 0x04009195 RID: 37269
+			// Token: 0x040091F9 RID: 37369
 			public bool isVIP;
 
-			// Token: 0x04009196 RID: 37270
+			// Token: 0x040091FA RID: 37370
 			public bool isSub;
 
-			// Token: 0x04009197 RID: 37271
+			// Token: 0x040091FB RID: 37371
 			public bool isBroadcaster;
 
-			// Token: 0x04009198 RID: 37272
+			// Token: 0x040091FC RID: 37372
 			public string UserName;
 
-			// Token: 0x04009199 RID: 37273
+			// Token: 0x040091FD RID: 37373
 			public int UserID;
 
-			// Token: 0x0400919A RID: 37274
+			// Token: 0x040091FE RID: 37374
 			public string UserNameColor = "FFFFFF";
 
-			// Token: 0x0400919B RID: 37275
+			// Token: 0x040091FF RID: 37375
 			public string Message;
 
-			// Token: 0x0200189C RID: 6300
+			// Token: 0x020018AC RID: 6316
 			public enum MessageTypes
 			{
-				// Token: 0x0400919D RID: 37277
+				// Token: 0x04009201 RID: 37377
 				Invalid = -1,
-				// Token: 0x0400919E RID: 37278
+				// Token: 0x04009202 RID: 37378
 				Message,
-				// Token: 0x0400919F RID: 37279
+				// Token: 0x04009203 RID: 37379
 				Output,
-				// Token: 0x040091A0 RID: 37280
+				// Token: 0x04009204 RID: 37380
 				Authenticated,
-				// Token: 0x040091A1 RID: 37281
+				// Token: 0x04009205 RID: 37381
 				Raid,
-				// Token: 0x040091A2 RID: 37282
+				// Token: 0x04009206 RID: 37382
 				Charity
 			}
 		}

@@ -3,10 +3,10 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Xml.Linq;
 
-// Token: 0x02000D39 RID: 3385
+// Token: 0x02000D3A RID: 3386
 public class NavObjectClassesFromXml
 {
-	// Token: 0x06006685 RID: 26245 RVA: 0x002895F4 File Offset: 0x002877F4
+	// Token: 0x060066A6 RID: 26278 RVA: 0x0028A984 File Offset: 0x00288B84
 	public static IEnumerator Load(XmlFile xmlFile)
 	{
 		XElement root = xmlFile.XmlDoc.Root;
@@ -20,7 +20,7 @@ public class NavObjectClassesFromXml
 		yield break;
 	}
 
-	// Token: 0x06006686 RID: 26246 RVA: 0x00289604 File Offset: 0x00287804
+	// Token: 0x060066A7 RID: 26279 RVA: 0x0028A994 File Offset: 0x00288B94
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseNode(XElement root)
 	{
@@ -30,7 +30,7 @@ public class NavObjectClassesFromXml
 		}
 	}
 
-	// Token: 0x06006687 RID: 26247 RVA: 0x00289658 File Offset: 0x00287858
+	// Token: 0x060066A8 RID: 26280 RVA: 0x0028A9E8 File Offset: 0x00288BE8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseNavObjectClass(XElement e)
 	{
@@ -115,7 +115,7 @@ public class NavObjectClassesFromXml
 		navObjectClass.Init();
 	}
 
-	// Token: 0x06006688 RID: 26248 RVA: 0x00289900 File Offset: 0x00287B00
+	// Token: 0x060066A9 RID: 26281 RVA: 0x0028AC90 File Offset: 0x00288E90
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseSettings(NavObjectSettings entry, XElement e)
 	{
@@ -128,7 +128,7 @@ public class NavObjectClassesFromXml
 		entry.Init();
 	}
 
-	// Token: 0x06006689 RID: 26249 RVA: 0x0028997C File Offset: 0x00287B7C
+	// Token: 0x060066AA RID: 26282 RVA: 0x0028AD0C File Offset: 0x00288F0C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void HandleExtends(NavObjectClass navClass, NavObjectClass extendedClass)
 	{

@@ -6,11 +6,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A06 RID: 6662
+	// Token: 0x02001A18 RID: 6680
 	[Preserve]
 	public class ActionReplaceEntities : ActionBaseTargetAction
 	{
-		// Token: 0x0600CB8D RID: 52109 RVA: 0x004A528C File Offset: 0x004A348C
+		// Token: 0x0600CBFD RID: 52221 RVA: 0x004A85A0 File Offset: 0x004A67A0
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void OnInit()
 		{
@@ -36,13 +36,13 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CB8E RID: 52110 RVA: 0x004A5364 File Offset: 0x004A3564
+		// Token: 0x0600CBFE RID: 52222 RVA: 0x004A8678 File Offset: 0x004A6878
 		public override void StartTargetAction()
 		{
 			this.newList = new List<Entity>();
 		}
 
-		// Token: 0x0600CB8F RID: 52111 RVA: 0x004A5371 File Offset: 0x004A3571
+		// Token: 0x0600CBFF RID: 52223 RVA: 0x004A8685 File Offset: 0x004A6885
 		public override void EndTargetAction()
 		{
 			if (this.targetGroup != "")
@@ -51,7 +51,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CB90 RID: 52112 RVA: 0x004A53A0 File Offset: 0x004A35A0
+		// Token: 0x0600CC00 RID: 52224 RVA: 0x004A86B4 File Offset: 0x004A68B4
 		public override BaseAction.ActionCompleteStates PerformTargetAction(Entity target)
 		{
 			World world = GameManager.Instance.World;
@@ -94,13 +94,13 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CB91 RID: 52113 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600CC01 RID: 52225 RVA: 0x000027FC File Offset: 0x000009FC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual void HandleRemoveData(Entity ent)
 		{
 		}
 
-		// Token: 0x0600CB92 RID: 52114 RVA: 0x004A55AE File Offset: 0x004A37AE
+		// Token: 0x0600CC02 RID: 52226 RVA: 0x004A88C2 File Offset: 0x004A6AC2
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public IEnumerator removeLater(Entity e)
 		{
@@ -113,7 +113,7 @@ namespace GameEvent.SequenceActions
 			yield break;
 		}
 
-		// Token: 0x0600CB93 RID: 52115 RVA: 0x004A55C0 File Offset: 0x004A37C0
+		// Token: 0x0600CC03 RID: 52227 RVA: 0x004A88D4 File Offset: 0x004A6AD4
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -128,7 +128,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseBool(ActionReplaceEntities.PropAttackTarget, ref this.attackTarget);
 		}
 
-		// Token: 0x0600CB94 RID: 52116 RVA: 0x004A5640 File Offset: 0x004A3840
+		// Token: 0x0600CC04 RID: 52228 RVA: 0x004A8954 File Offset: 0x004A6B54
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -143,39 +143,39 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009A0F RID: 39439
+		// Token: 0x04009A7A RID: 39546
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string entityNames = "";
 
-		// Token: 0x04009A10 RID: 39440
+		// Token: 0x04009A7B RID: 39547
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool singleChoice;
 
-		// Token: 0x04009A11 RID: 39441
+		// Token: 0x04009A7C RID: 39548
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropEntityNames = "entity_names";
 
-		// Token: 0x04009A12 RID: 39442
+		// Token: 0x04009A7D RID: 39549
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropSingleChoice = "single_choice";
 
-		// Token: 0x04009A13 RID: 39443
+		// Token: 0x04009A7E RID: 39550
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropAttackTarget = "attack_target";
 
-		// Token: 0x04009A14 RID: 39444
+		// Token: 0x04009A7F RID: 39551
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public List<int> entityIDs = new List<int>();
 
-		// Token: 0x04009A15 RID: 39445
+		// Token: 0x04009A80 RID: 39552
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public int selectedEntityIndex = -1;
 
-		// Token: 0x04009A16 RID: 39446
+		// Token: 0x04009A81 RID: 39553
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public List<Entity> newList;
 
-		// Token: 0x04009A17 RID: 39447
+		// Token: 0x04009A82 RID: 39554
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool attackTarget = true;
 	}

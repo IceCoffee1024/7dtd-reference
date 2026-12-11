@@ -3,15 +3,15 @@ using System.Globalization;
 using System.IO;
 using SandboxOptions;
 
-// Token: 0x0200122B RID: 4651
+// Token: 0x02001230 RID: 4656
 public class GameStats
 {
 	// Token: 0x140000F9 RID: 249
-	// (add) Token: 0x0600941E RID: 37918 RVA: 0x0037FFAC File Offset: 0x0037E1AC
-	// (remove) Token: 0x0600941F RID: 37919 RVA: 0x0037FFE0 File Offset: 0x0037E1E0
+	// (add) Token: 0x06009453 RID: 37971 RVA: 0x00382084 File Offset: 0x00380284
+	// (remove) Token: 0x06009454 RID: 37972 RVA: 0x003820B8 File Offset: 0x003802B8
 	public static event GameStats.OnChangedDelegate OnChangedDelegates;
 
-	// Token: 0x06009420 RID: 37920 RVA: 0x00380014 File Offset: 0x0037E214
+	// Token: 0x06009455 RID: 37973 RVA: 0x003820EC File Offset: 0x003802EC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void initPropertyDecl()
 	{
@@ -98,8 +98,8 @@ public class GameStats
 		};
 	}
 
-	// Token: 0x170011DB RID: 4571
-	// (get) Token: 0x06009421 RID: 37921 RVA: 0x0038072E File Offset: 0x0037E92E
+	// Token: 0x170011DF RID: 4575
+	// (get) Token: 0x06009456 RID: 37974 RVA: 0x00382806 File Offset: 0x00380A06
 	public static GameStats Instance
 	{
 		get
@@ -114,7 +114,7 @@ public class GameStats
 		}
 	}
 
-	// Token: 0x06009422 RID: 37922 RVA: 0x0038075C File Offset: 0x0037E95C
+	// Token: 0x06009457 RID: 37975 RVA: 0x00382834 File Offset: 0x00380A34
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void initDefault()
 	{
@@ -125,7 +125,7 @@ public class GameStats
 		}
 	}
 
-	// Token: 0x06009423 RID: 37923 RVA: 0x0038079C File Offset: 0x0037E99C
+	// Token: 0x06009458 RID: 37976 RVA: 0x00382874 File Offset: 0x00380A74
 	public void Write(BinaryWriter _write)
 	{
 		foreach (GameStats.PropertyDecl propertyDecl in this.propertyList)
@@ -154,7 +154,7 @@ public class GameStats
 		}
 	}
 
-	// Token: 0x06009424 RID: 37924 RVA: 0x00380860 File Offset: 0x0037EA60
+	// Token: 0x06009459 RID: 37977 RVA: 0x00382938 File Offset: 0x00380B38
 	public void Read(BinaryReader _reader)
 	{
 		foreach (GameStats.PropertyDecl propertyDecl in this.propertyList)
@@ -184,7 +184,7 @@ public class GameStats
 		}
 	}
 
-	// Token: 0x06009425 RID: 37925 RVA: 0x0038092C File Offset: 0x0037EB2C
+	// Token: 0x0600945A RID: 37978 RVA: 0x00382A04 File Offset: 0x00380C04
 	public static object Parse(EnumGameStats _enum, string _val)
 	{
 		int num = GameStats.find(_enum);
@@ -209,7 +209,7 @@ public class GameStats
 		}
 	}
 
-	// Token: 0x06009426 RID: 37926 RVA: 0x003809AC File Offset: 0x0037EBAC
+	// Token: 0x0600945B RID: 37979 RVA: 0x00382A84 File Offset: 0x00380C84
 	public static string GetString(EnumGameStats _eProperty)
 	{
 		string text;
@@ -225,7 +225,7 @@ public class GameStats
 		return text;
 	}
 
-	// Token: 0x06009427 RID: 37927 RVA: 0x003809FC File Offset: 0x0037EBFC
+	// Token: 0x0600945C RID: 37980 RVA: 0x00382AD4 File Offset: 0x00380CD4
 	public static float GetFloat(EnumGameStats _eProperty)
 	{
 		float num;
@@ -249,7 +249,7 @@ public class GameStats
 		return num;
 	}
 
-	// Token: 0x06009428 RID: 37928 RVA: 0x00380A74 File Offset: 0x0037EC74
+	// Token: 0x0600945D RID: 37981 RVA: 0x00382B4C File Offset: 0x00380D4C
 	public static int GetInt(EnumGameStats _eProperty)
 	{
 		int num;
@@ -273,7 +273,7 @@ public class GameStats
 		return num;
 	}
 
-	// Token: 0x06009429 RID: 37929 RVA: 0x00380AE8 File Offset: 0x0037ECE8
+	// Token: 0x0600945E RID: 37982 RVA: 0x00382BC0 File Offset: 0x00380DC0
 	public static bool GetBool(EnumGameStats _eProperty)
 	{
 		bool flag;
@@ -297,7 +297,7 @@ public class GameStats
 		return flag;
 	}
 
-	// Token: 0x0600942A RID: 37930 RVA: 0x00380B5C File Offset: 0x0037ED5C
+	// Token: 0x0600945F RID: 37983 RVA: 0x00382C34 File Offset: 0x00380E34
 	public static void SetupSandboxReferences()
 	{
 		GameStats.Instance.sandboxReferences = new BaseSandboxOption[81];
@@ -327,13 +327,13 @@ public class GameStats
 		}
 	}
 
-	// Token: 0x0600942B RID: 37931 RVA: 0x00380C26 File Offset: 0x0037EE26
+	// Token: 0x06009460 RID: 37984 RVA: 0x00382CFE File Offset: 0x00380EFE
 	public static object GetObject(EnumGameStats _eProperty)
 	{
 		return GameStats.Instance.propertyValues[(int)_eProperty];
 	}
 
-	// Token: 0x0600942C RID: 37932 RVA: 0x00380C34 File Offset: 0x0037EE34
+	// Token: 0x06009461 RID: 37985 RVA: 0x00382D0C File Offset: 0x00380F0C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int find(EnumGameStats _eProperty)
 	{
@@ -347,7 +347,7 @@ public class GameStats
 		return -1;
 	}
 
-	// Token: 0x0600942D RID: 37933 RVA: 0x00380C73 File Offset: 0x0037EE73
+	// Token: 0x06009462 RID: 37986 RVA: 0x00382D4B File Offset: 0x00380F4B
 	public static void SetObject(EnumGameStats _eProperty, object _value)
 	{
 		GameStats.Instance.propertyValues[(int)_eProperty] = _value;
@@ -357,37 +357,37 @@ public class GameStats
 		}
 	}
 
-	// Token: 0x0600942E RID: 37934 RVA: 0x00380C95 File Offset: 0x0037EE95
+	// Token: 0x06009463 RID: 37987 RVA: 0x00382D6D File Offset: 0x00380F6D
 	public static void Set(EnumGameStats _eProperty, int _value)
 	{
 		GameStats.SetObject(_eProperty, _value);
 	}
 
-	// Token: 0x0600942F RID: 37935 RVA: 0x00380CA3 File Offset: 0x0037EEA3
+	// Token: 0x06009464 RID: 37988 RVA: 0x00382D7B File Offset: 0x00380F7B
 	public static void Set(EnumGameStats _eProperty, float _value)
 	{
 		GameStats.SetObject(_eProperty, _value);
 	}
 
-	// Token: 0x06009430 RID: 37936 RVA: 0x00380CB1 File Offset: 0x0037EEB1
+	// Token: 0x06009465 RID: 37989 RVA: 0x00382D89 File Offset: 0x00380F89
 	public static void Set(EnumGameStats _eProperty, string _value)
 	{
 		GameStats.SetObject(_eProperty, _value);
 	}
 
-	// Token: 0x06009431 RID: 37937 RVA: 0x00380CBA File Offset: 0x0037EEBA
+	// Token: 0x06009466 RID: 37990 RVA: 0x00382D92 File Offset: 0x00380F92
 	public static void Set(EnumGameStats _eProperty, bool _value)
 	{
 		GameStats.SetObject(_eProperty, _value);
 	}
 
-	// Token: 0x06009432 RID: 37938 RVA: 0x00380CC8 File Offset: 0x0037EEC8
+	// Token: 0x06009467 RID: 37991 RVA: 0x00382DA0 File Offset: 0x00380FA0
 	public static bool IsDefault(EnumGameStats _eProperty)
 	{
 		return GameStats.Instance.propertyValues[(int)_eProperty] != null && GameStats.Instance.propertyValues[(int)_eProperty].Equals(GameStats.Instance.propertyList[(int)_eProperty].defaultValue);
 	}
 
-	// Token: 0x06009433 RID: 37939 RVA: 0x00380D00 File Offset: 0x0037EF00
+	// Token: 0x06009468 RID: 37992 RVA: 0x00382DD8 File Offset: 0x00380FD8
 	public static GameStats.EnumType? GetStatType(EnumGameStats _eProperty)
 	{
 		foreach (GameStats.PropertyDecl propertyDecl in GameStats.Instance.propertyList)
@@ -400,46 +400,46 @@ public class GameStats
 		return null;
 	}
 
-	// Token: 0x04006EE8 RID: 28392
+	// Token: 0x04006F06 RID: 28422
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameStats.PropertyDecl[] propertyList;
 
-	// Token: 0x04006EE9 RID: 28393
+	// Token: 0x04006F07 RID: 28423
 	[PublicizedFrom(EAccessModifier.Private)]
 	public object[] propertyValues = new object[81];
 
-	// Token: 0x04006EEA RID: 28394
+	// Token: 0x04006F08 RID: 28424
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BaseSandboxOption[] sandboxReferences;
 
-	// Token: 0x04006EEB RID: 28395
+	// Token: 0x04006F09 RID: 28425
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static GameStats m_Instance;
 
-	// Token: 0x0200122C RID: 4652
-	// (Invoke) Token: 0x06009436 RID: 37942
+	// Token: 0x02001231 RID: 4657
+	// (Invoke) Token: 0x0600946B RID: 37995
 	public delegate void OnChangedDelegate(EnumGameStats _gameState, object _newValue);
 
-	// Token: 0x0200122D RID: 4653
+	// Token: 0x02001232 RID: 4658
 	public enum EnumType
 	{
-		// Token: 0x04006EED RID: 28397
+		// Token: 0x04006F0B RID: 28427
 		Int,
-		// Token: 0x04006EEE RID: 28398
+		// Token: 0x04006F0C RID: 28428
 		Float,
-		// Token: 0x04006EEF RID: 28399
+		// Token: 0x04006F0D RID: 28429
 		String,
-		// Token: 0x04006EF0 RID: 28400
+		// Token: 0x04006F0E RID: 28430
 		Bool,
-		// Token: 0x04006EF1 RID: 28401
+		// Token: 0x04006F0F RID: 28431
 		Binary
 	}
 
-	// Token: 0x0200122E RID: 4654
+	// Token: 0x02001233 RID: 4659
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct PropertyDecl
 	{
-		// Token: 0x06009439 RID: 37945 RVA: 0x00380D61 File Offset: 0x0037EF61
+		// Token: 0x0600946E RID: 37998 RVA: 0x00382E39 File Offset: 0x00381039
 		public PropertyDecl(EnumGameStats _name, bool _bPersistent, GameStats.EnumType _type, object _defaultValue)
 		{
 			this.name = _name;
@@ -448,16 +448,16 @@ public class GameStats
 			this.bPersistent = _bPersistent;
 		}
 
-		// Token: 0x04006EF2 RID: 28402
+		// Token: 0x04006F10 RID: 28432
 		public EnumGameStats name;
 
-		// Token: 0x04006EF3 RID: 28403
+		// Token: 0x04006F11 RID: 28433
 		public GameStats.EnumType type;
 
-		// Token: 0x04006EF4 RID: 28404
+		// Token: 0x04006F12 RID: 28434
 		public object defaultValue;
 
-		// Token: 0x04006EF5 RID: 28405
+		// Token: 0x04006F13 RID: 28435
 		public bool bPersistent;
 	}
 }

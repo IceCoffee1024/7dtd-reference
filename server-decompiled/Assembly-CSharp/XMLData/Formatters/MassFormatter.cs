@@ -2,10 +2,10 @@
 
 namespace XMLData.Formatters
 {
-	// Token: 0x0200168A RID: 5770
+	// Token: 0x0200168F RID: 5775
 	public class MassFormatter : ValueFormatter<float>
 	{
-		// Token: 0x0600B4CF RID: 46287 RVA: 0x00113039 File Offset: 0x00111239
+		// Token: 0x0600B508 RID: 46344 RVA: 0x001131B9 File Offset: 0x001113B9
 		public override string FormatValue(float _value)
 		{
 			return _value.ToCultureInvariantString();

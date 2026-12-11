@@ -6,11 +6,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019D8 RID: 6616
+	// Token: 0x020019EA RID: 6634
 	[Preserve]
 	public class ActionDropItems : ActionBaseItemAction
 	{
-		// Token: 0x0600CAD2 RID: 51922 RVA: 0x004A035D File Offset: 0x0049E55D
+		// Token: 0x0600CB42 RID: 52034 RVA: 0x004A366D File Offset: 0x004A186D
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void OnClientActionStarted(EntityPlayer player)
 		{
@@ -18,7 +18,7 @@ namespace GameEvent.SequenceActions
 			this.replaceItemTag = ((this.itemTags == "") ? FastTags<TagGroup.Global>.none : FastTags<TagGroup.Global>.Parse(this.itemTags));
 		}
 
-		// Token: 0x0600CAD3 RID: 51923 RVA: 0x004A0394 File Offset: 0x0049E594
+		// Token: 0x0600CB43 RID: 52035 RVA: 0x004A36A4 File Offset: 0x004A18A4
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void OnClientActionEnded(EntityPlayer player)
 		{
@@ -33,7 +33,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CAD4 RID: 51924 RVA: 0x004A0408 File Offset: 0x0049E608
+		// Token: 0x0600CB44 RID: 52036 RVA: 0x004A3718 File Offset: 0x004A1918
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override bool HandleItemStackChange(ref ItemStack stack, EntityPlayer player)
 		{
@@ -104,7 +104,7 @@ namespace GameEvent.SequenceActions
 			return false;
 		}
 
-		// Token: 0x0600CAD5 RID: 51925 RVA: 0x004A061A File Offset: 0x0049E81A
+		// Token: 0x0600CB45 RID: 52037 RVA: 0x004A392A File Offset: 0x004A1B2A
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -112,7 +112,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseString(ActionDropItems.PropDropSound, ref this.DropSound);
 		}
 
-		// Token: 0x0600CAD6 RID: 51926 RVA: 0x004A0645 File Offset: 0x0049E845
+		// Token: 0x0600CB46 RID: 52038 RVA: 0x004A3955 File Offset: 0x004A1B55
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -123,23 +123,23 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009905 RID: 39173
+		// Token: 0x04009970 RID: 39280
 		public string ReplacedByItem = "";
 
-		// Token: 0x04009906 RID: 39174
+		// Token: 0x04009971 RID: 39281
 		public string DropSound = "";
 
-		// Token: 0x04009907 RID: 39175
+		// Token: 0x04009972 RID: 39282
 		public static string PropReplacedByItem = "replaced_by_item";
 
-		// Token: 0x04009908 RID: 39176
+		// Token: 0x04009973 RID: 39283
 		public static string PropDropSound = "drop_sound";
 
-		// Token: 0x04009909 RID: 39177
+		// Token: 0x04009974 RID: 39284
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<ItemStack> droppedItems;
 
-		// Token: 0x0400990A RID: 39178
+		// Token: 0x04009975 RID: 39285
 		[PublicizedFrom(EAccessModifier.Private)]
 		public FastTags<TagGroup.Global> replaceItemTag = FastTags<TagGroup.Global>.none;
 	}

@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x020013D7 RID: 5079
+// Token: 0x020013DC RID: 5084
 public class BlendCycleTimer
 {
-	// Token: 0x06009F9A RID: 40858 RVA: 0x003C4303 File Offset: 0x003C2503
+	// Token: 0x06009FD3 RID: 40915 RVA: 0x003C6853 File Offset: 0x003C4A53
 	public BlendCycleTimer(float inTime, float holdTime, float outTime)
 	{
 		this.m_inTime = inTime;
@@ -13,7 +13,7 @@ public class BlendCycleTimer
 		this.m_dir = BlendCycleTimer.Dir.Done;
 	}
 
-	// Token: 0x06009F9B RID: 40859 RVA: 0x003C4344 File Offset: 0x003C2544
+	// Token: 0x06009FD4 RID: 40916 RVA: 0x003C6894 File Offset: 0x003C4A94
 	public void Tick(float dt)
 	{
 		this.m_blendTimer.Tick(dt);
@@ -55,7 +55,7 @@ public class BlendCycleTimer
 		}
 	}
 
-	// Token: 0x06009F9C RID: 40860 RVA: 0x003C4422 File Offset: 0x003C2622
+	// Token: 0x06009FD5 RID: 40917 RVA: 0x003C6972 File Offset: 0x003C4B72
 	public void FadeIn()
 	{
 		this.m_dir = BlendCycleTimer.Dir.In;
@@ -63,7 +63,7 @@ public class BlendCycleTimer
 		this.m_blendTimer.BlendTo(1f, this.m_inTime);
 	}
 
-	// Token: 0x06009F9D RID: 40861 RVA: 0x003C4454 File Offset: 0x003C2654
+	// Token: 0x06009FD6 RID: 40918 RVA: 0x003C69A4 File Offset: 0x003C4BA4
 	public void FadeOut()
 	{
 		this.m_dir = BlendCycleTimer.Dir.Out;
@@ -71,7 +71,7 @@ public class BlendCycleTimer
 		this.m_blendTimer.BlendTo(0f, this.m_outTime);
 	}
 
-	// Token: 0x06009F9E RID: 40862 RVA: 0x003C448C File Offset: 0x003C268C
+	// Token: 0x06009FD7 RID: 40919 RVA: 0x003C69DC File Offset: 0x003C4BDC
 	public void Restart()
 	{
 		this.m_time = 0f;
@@ -80,8 +80,8 @@ public class BlendCycleTimer
 		this.m_blendTimer.BlendTo(1f, this.m_inTime);
 	}
 
-	// Token: 0x17001315 RID: 4885
-	// (get) Token: 0x06009F9F RID: 40863 RVA: 0x003C44CB File Offset: 0x003C26CB
+	// Token: 0x1700131B RID: 4891
+	// (get) Token: 0x06009FD8 RID: 40920 RVA: 0x003C6A1B File Offset: 0x003C4C1B
 	public BlendCycleTimer.Dir Direction
 	{
 		get
@@ -90,8 +90,8 @@ public class BlendCycleTimer
 		}
 	}
 
-	// Token: 0x17001316 RID: 4886
-	// (get) Token: 0x06009FA0 RID: 40864 RVA: 0x003C44D3 File Offset: 0x003C26D3
+	// Token: 0x1700131C RID: 4892
+	// (get) Token: 0x06009FD9 RID: 40921 RVA: 0x003C6A23 File Offset: 0x003C4C23
 	public float Value
 	{
 		get
@@ -100,40 +100,40 @@ public class BlendCycleTimer
 		}
 	}
 
-	// Token: 0x040078DE RID: 30942
+	// Token: 0x04007902 RID: 30978
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlendTimer m_blendTimer = new BlendTimer(0f);
 
-	// Token: 0x040078DF RID: 30943
+	// Token: 0x04007903 RID: 30979
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float m_inTime;
 
-	// Token: 0x040078E0 RID: 30944
+	// Token: 0x04007904 RID: 30980
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float m_outTime;
 
-	// Token: 0x040078E1 RID: 30945
+	// Token: 0x04007905 RID: 30981
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float m_holdTime;
 
-	// Token: 0x040078E2 RID: 30946
+	// Token: 0x04007906 RID: 30982
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float m_time;
 
-	// Token: 0x040078E3 RID: 30947
+	// Token: 0x04007907 RID: 30983
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlendCycleTimer.Dir m_dir;
 
-	// Token: 0x020013D8 RID: 5080
+	// Token: 0x020013DD RID: 5085
 	public enum Dir
 	{
-		// Token: 0x040078E5 RID: 30949
+		// Token: 0x04007909 RID: 30985
 		In,
-		// Token: 0x040078E6 RID: 30950
+		// Token: 0x0400790A RID: 30986
 		Hold,
-		// Token: 0x040078E7 RID: 30951
+		// Token: 0x0400790B RID: 30987
 		Out,
-		// Token: 0x040078E8 RID: 30952
+		// Token: 0x0400790C RID: 30988
 		Done
 	}
 }

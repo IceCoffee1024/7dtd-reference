@@ -3,18 +3,18 @@ using System.Collections.Generic;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000DFB RID: 3579
+// Token: 0x02000DFC RID: 3580
 [Preserve]
 public class XUiC_ServerFilters : XUiController
 {
 	// Token: 0x14000098 RID: 152
-	// (add) Token: 0x06006CCA RID: 27850 RVA: 0x002A9DF4 File Offset: 0x002A7FF4
-	// (remove) Token: 0x06006CCB RID: 27851 RVA: 0x002A9E2C File Offset: 0x002A802C
+	// (add) Token: 0x06006CEC RID: 27884 RVA: 0x002AB310 File Offset: 0x002A9510
+	// (remove) Token: 0x06006CED RID: 27885 RVA: 0x002AB348 File Offset: 0x002A9548
 	public event Action<IServerBrowserFilterControl> OnFilterChanged;
 
-	// Token: 0x17000C20 RID: 3104
-	// (get) Token: 0x06006CCC RID: 27852 RVA: 0x002A9E61 File Offset: 0x002A8061
-	// (set) Token: 0x06006CCD RID: 27853 RVA: 0x002A9E69 File Offset: 0x002A8069
+	// Token: 0x17000C22 RID: 3106
+	// (get) Token: 0x06006CEE RID: 27886 RVA: 0x002AB37D File Offset: 0x002A957D
+	// (set) Token: 0x06006CEF RID: 27887 RVA: 0x002AB385 File Offset: 0x002A9585
 	[XuiXmlBinding("results")]
 	public int ResultCount
 	{
@@ -24,8 +24,8 @@ public class XUiC_ServerFilters : XUiController
 		set;
 	}
 
-	// Token: 0x17000C21 RID: 3105
-	// (get) Token: 0x06006CCE RID: 27854 RVA: 0x002A9E72 File Offset: 0x002A8072
+	// Token: 0x17000C23 RID: 3107
+	// (get) Token: 0x06006CF0 RID: 27888 RVA: 0x002AB38E File Offset: 0x002A958E
 	[XuiXmlBinding("crossplaytooltip")]
 	public string CrossplayTooltip
 	{
@@ -36,7 +36,7 @@ public class XUiC_ServerFilters : XUiController
 		}
 	}
 
-	// Token: 0x06006CCF RID: 27855 RVA: 0x002A9E8C File Offset: 0x002A808C
+	// Token: 0x06006CF1 RID: 27889 RVA: 0x002AB3A8 File Offset: 0x002A95A8
 	public override void Init()
 	{
 		base.Init();
@@ -112,14 +112,14 @@ public class XUiC_ServerFilters : XUiController
 		base.OnVisiblity += this.OnVisibilityChanged;
 	}
 
-	// Token: 0x06006CD0 RID: 27856 RVA: 0x002AA05A File Offset: 0x002A825A
+	// Token: 0x06006CF2 RID: 27890 RVA: 0x002AB576 File Offset: 0x002A9776
 	public override void Cleanup()
 	{
 		base.Cleanup();
 		base.OnVisiblity -= this.OnVisibilityChanged;
 	}
 
-	// Token: 0x06006CD1 RID: 27857 RVA: 0x002AA074 File Offset: 0x002A8274
+	// Token: 0x06006CF3 RID: 27891 RVA: 0x002AB590 File Offset: 0x002A9790
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -137,7 +137,7 @@ public class XUiC_ServerFilters : XUiController
 		}
 	}
 
-	// Token: 0x06006CD2 RID: 27858 RVA: 0x002AA103 File Offset: 0x002A8303
+	// Token: 0x06006CF4 RID: 27892 RVA: 0x002AB61F File Offset: 0x002A981F
 	[XuiBindEvent("OnPress", "fullScreenCollider")]
 	[XuiBindEvent("OnPress", "btnCloseFilters")]
 	[PublicizedFrom(EAccessModifier.Private)]
@@ -146,7 +146,7 @@ public class XUiC_ServerFilters : XUiController
 		this.CloseFilters();
 	}
 
-	// Token: 0x06006CD3 RID: 27859 RVA: 0x002AA10B File Offset: 0x002A830B
+	// Token: 0x06006CF5 RID: 27893 RVA: 0x002AB627 File Offset: 0x002A9827
 	[XuiBindEvent("OnPress", "btnResetFilters")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ResetFiltersButton_OnPress(XUiController _sender, int _mouseButton)
@@ -154,7 +154,7 @@ public class XUiC_ServerFilters : XUiController
 		this.resetFilters();
 	}
 
-	// Token: 0x06006CD4 RID: 27860 RVA: 0x002AA113 File Offset: 0x002A8313
+	// Token: 0x06006CF6 RID: 27894 RVA: 0x002AB62F File Offset: 0x002A982F
 	[XuiBindEvent("OnPress", "btnBack")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BackButton_OnPress(XUiController _sender, int _mouseButton)
@@ -162,7 +162,7 @@ public class XUiC_ServerFilters : XUiController
 		this.parentBrowser.CloseBrowser();
 	}
 
-	// Token: 0x06006CD5 RID: 27861 RVA: 0x002AA120 File Offset: 0x002A8320
+	// Token: 0x06006CF7 RID: 27895 RVA: 0x002AB63C File Offset: 0x002A983C
 	[XuiBindEvent("OnPress", "btnStartSearch")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void StartSearchButton_OnPress(XUiController _sender, int _mouseButton)
@@ -180,7 +180,7 @@ public class XUiC_ServerFilters : XUiController
 		ServerListManager.Instance.StartSearch(list);
 	}
 
-	// Token: 0x06006CD6 RID: 27862 RVA: 0x002AA198 File Offset: 0x002A8398
+	// Token: 0x06006CF8 RID: 27896 RVA: 0x002AB6B4 File Offset: 0x002A98B4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void backShortcutPressed()
 	{
@@ -192,7 +192,7 @@ public class XUiC_ServerFilters : XUiController
 		this.CloseFiltersButton_OnPress(null, 0);
 	}
 
-	// Token: 0x06006CD7 RID: 27863 RVA: 0x002AA1BD File Offset: 0x002A83BD
+	// Token: 0x06006CF9 RID: 27897 RVA: 0x002AB6D9 File Offset: 0x002A98D9
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void startShortcutPressed()
 	{
@@ -204,7 +204,7 @@ public class XUiC_ServerFilters : XUiController
 		this.CloseFiltersButton_OnPress(null, 0);
 	}
 
-	// Token: 0x06006CD8 RID: 27864 RVA: 0x002AA1E4 File Offset: 0x002A83E4
+	// Token: 0x06006CFA RID: 27898 RVA: 0x002AB700 File Offset: 0x002A9900
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void resetFilters()
 	{
@@ -225,7 +225,7 @@ public class XUiC_ServerFilters : XUiController
 		this.applyForcedSettings();
 	}
 
-	// Token: 0x06006CD9 RID: 27865 RVA: 0x002AA290 File Offset: 0x002A8490
+	// Token: 0x06006CFB RID: 27899 RVA: 0x002AB7AC File Offset: 0x002A99AC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void applyForcedSettings()
 	{
@@ -256,20 +256,20 @@ public class XUiC_ServerFilters : XUiController
 		this.ignoreSanctionsFilter.ViewComponent.IsVisible = false;
 	}
 
-	// Token: 0x06006CDA RID: 27866 RVA: 0x002AA36E File Offset: 0x002A856E
+	// Token: 0x06006CFC RID: 27900 RVA: 0x002AB88A File Offset: 0x002A9A8A
 	public void CloseFilters()
 	{
 		this.windowGroup.Controller.GetChildByType<XUiC_ServerBrowser>().ShowingFilters = false;
 		this.xui.playerUI.CursorController.SetNavigationLockView(null, null);
 	}
 
-	// Token: 0x06006CDB RID: 27867 RVA: 0x002AA39D File Offset: 0x002A859D
+	// Token: 0x06006CFD RID: 27901 RVA: 0x002AB8B9 File Offset: 0x002A9AB9
 	public void SetServersList(XUiC_ServersList _serversList)
 	{
 		_serversList.OnFilterResultsChanged += this.ServersList_OnFilterResultsChanged;
 	}
 
-	// Token: 0x06006CDC RID: 27868 RVA: 0x002AA3B1 File Offset: 0x002A85B1
+	// Token: 0x06006CFE RID: 27902 RVA: 0x002AB8CD File Offset: 0x002A9ACD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ServersList_OnFilterResultsChanged(int _count)
 	{
@@ -277,7 +277,7 @@ public class XUiC_ServerFilters : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06006CDD RID: 27869 RVA: 0x002AA3C1 File Offset: 0x002A85C1
+	// Token: 0x06006CFF RID: 27903 RVA: 0x002AB8DD File Offset: 0x002A9ADD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnFilterValueChanged(IServerBrowserFilterControl _sender)
 	{
@@ -289,7 +289,7 @@ public class XUiC_ServerFilters : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06006CDE RID: 27870 RVA: 0x002AA3DC File Offset: 0x002A85DC
+	// Token: 0x06006D00 RID: 27904 RVA: 0x002AB8F8 File Offset: 0x002A9AF8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnVisibilityChanged(XUiController _sender, bool _visibleSelf, bool _visibleInScene)
 	{
@@ -299,7 +299,7 @@ public class XUiC_ServerFilters : XUiController
 		}
 	}
 
-	// Token: 0x06006CDF RID: 27871 RVA: 0x002AA3E7 File Offset: 0x002A85E7
+	// Token: 0x06006D01 RID: 27905 RVA: 0x002AB903 File Offset: 0x002A9B03
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -315,20 +315,20 @@ public class XUiC_ServerFilters : XUiController
 		base.RefreshBindings();
 	}
 
-	// Token: 0x06006CE0 RID: 27872 RVA: 0x002AA412 File Offset: 0x002A8612
+	// Token: 0x06006D02 RID: 27906 RVA: 0x002AB92E File Offset: 0x002A9B2E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void selectInitialElement()
 	{
 		this.GetInitialSelectedElement().Controller.SelectCursorElement(true, false);
 	}
 
-	// Token: 0x06006CE1 RID: 27873 RVA: 0x002AA427 File Offset: 0x002A8627
+	// Token: 0x06006D03 RID: 27907 RVA: 0x002AB943 File Offset: 0x002A9B43
 	public XUiView GetInitialSelectedElement()
 	{
 		return base.GetChildById(ServerListManager.Instance.IsPrefilteredSearch ? "btnStartSearch" : "btnResetFilters").ViewComponent;
 	}
 
-	// Token: 0x06006CE2 RID: 27874 RVA: 0x002AA44C File Offset: 0x002A864C
+	// Token: 0x06006D04 RID: 27908 RVA: 0x002AB968 File Offset: 0x002A9B68
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -348,68 +348,68 @@ public class XUiC_ServerFilters : XUiController
 		GamePrefs.Set(EnumGamePrefs.IgnoreEOSSanctions, false);
 	}
 
-	// Token: 0x04005340 RID: 21312
+	// Token: 0x04005353 RID: 21331
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<IServerBrowserFilterControl> allFilterControls = new List<IServerBrowserFilterControl>();
 
-	// Token: 0x04005342 RID: 21314
+	// Token: 0x04005355 RID: 21333
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ServerBrowserGamePrefSelectorCombo regionFilter;
 
-	// Token: 0x04005343 RID: 21315
+	// Token: 0x04005356 RID: 21334
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ServerBrowserGamePrefString languageFilter;
 
-	// Token: 0x04005344 RID: 21316
+	// Token: 0x04005357 RID: 21335
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ServerBrowserGamePrefSelectorCombo crossplayFilter;
 
-	// Token: 0x04005345 RID: 21317
+	// Token: 0x04005358 RID: 21336
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ServerBrowserGamePrefSelectorCombo moddedConfigsFilter;
 
-	// Token: 0x04005346 RID: 21318
+	// Token: 0x04005359 RID: 21337
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ServerBrowserGamePrefSelectorCombo requiresModsFilter;
 
-	// Token: 0x04005347 RID: 21319
+	// Token: 0x0400535A RID: 21338
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ServerBrowserGamePrefSelectorCombo eacFilter;
 
-	// Token: 0x04005348 RID: 21320
+	// Token: 0x0400535B RID: 21339
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ServerBrowserGamePrefSelectorCombo ignoreSanctionsFilter;
 
-	// Token: 0x04005349 RID: 21321
+	// Token: 0x0400535C RID: 21340
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool openedBefore;
 
-	// Token: 0x0400534A RID: 21322
+	// Token: 0x0400535D RID: 21341
 	[XuiBindParent(true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ServerBrowser parentBrowser;
 
-	// Token: 0x0400534B RID: 21323
+	// Token: 0x0400535E RID: 21342
 	[XuiBindComponent(true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_FullScreenCollider fullScreenCollider;
 
-	// Token: 0x0400534C RID: 21324
+	// Token: 0x0400535F RID: 21343
 	[XuiBindComponent("btnStartSearch", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnStartSearch;
 
-	// Token: 0x0400534D RID: 21325
+	// Token: 0x04005360 RID: 21344
 	[XuiBindComponent("btnResetFilters", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnResetFilters;
 
-	// Token: 0x0400534E RID: 21326
+	// Token: 0x04005361 RID: 21345
 	[XuiBindComponent("btnBack", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnBack;
 
-	// Token: 0x0400534F RID: 21327
+	// Token: 0x04005362 RID: 21346
 	[XuiBindComponent("btnCloseFilters", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnCloseFilters;

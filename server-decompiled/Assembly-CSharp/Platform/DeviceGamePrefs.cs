@@ -3,10 +3,10 @@ using System.IO;
 
 namespace Platform
 {
-	// Token: 0x02001BA8 RID: 7080
+	// Token: 0x02001BBA RID: 7098
 	public static class DeviceGamePrefs
 	{
-		// Token: 0x0600D3BA RID: 54202 RVA: 0x004CD924 File Offset: 0x004CBB24
+		// Token: 0x0600D42A RID: 54314 RVA: 0x004D0D14 File Offset: 0x004CEF14
 		public static void Apply()
 		{
 			if ((DeviceFlag.XBoxSeriesS | DeviceFlag.XBoxSeriesX | DeviceFlag.PS5).IsCurrent())
@@ -28,13 +28,13 @@ namespace Platform
 			DeviceGamePrefs.ApplyConfigFilePrefs();
 		}
 
-		// Token: 0x0600D3BB RID: 54203 RVA: 0x004CD9B8 File Offset: 0x004CBBB8
+		// Token: 0x0600D42B RID: 54315 RVA: 0x004D0DA8 File Offset: 0x004CEFA8
 		public static string ConfigFilename(string _deviceName)
 		{
 			return "gameprefs_" + _deviceName;
 		}
 
-		// Token: 0x0600D3BC RID: 54204 RVA: 0x004CD9C8 File Offset: 0x004CBBC8
+		// Token: 0x0600D42C RID: 54316 RVA: 0x004D0DB8 File Offset: 0x004CEFB8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void ApplyConfigFilePrefs()
 		{
@@ -51,7 +51,7 @@ namespace Platform
 			}
 		}
 
-		// Token: 0x0600D3BD RID: 54205 RVA: 0x004CDA30 File Offset: 0x004CBC30
+		// Token: 0x0600D42D RID: 54317 RVA: 0x004D0E20 File Offset: 0x004CF020
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void ApplyGamePrefs(DynamicProperties properties)
 		{
@@ -72,12 +72,12 @@ namespace Platform
 					}
 					else
 					{
-						Log.Error("[DeviceGamePrefs] Invalid value for GamePref: {0}", new object[] { text });
+						Log.Error("[DeviceGamePrefs] Invalid value for GamePref: " + text);
 					}
 				}
 				else
 				{
-					Log.Error("[DeviceGamePrefs] Unknown GamePref: {0}", new object[] { text });
+					Log.Error("[DeviceGamePrefs] Unknown GamePref: " + text);
 				}
 			}
 		}

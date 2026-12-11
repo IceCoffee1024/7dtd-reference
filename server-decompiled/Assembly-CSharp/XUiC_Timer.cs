@@ -2,11 +2,11 @@
 using GUI_2;
 using UnityEngine.Scripting;
 
-// Token: 0x020010A4 RID: 4260
+// Token: 0x020010A6 RID: 4262
 [Preserve]
 public class XUiC_Timer : XUiController
 {
-	// Token: 0x060086E4 RID: 34532 RVA: 0x00338AD8 File Offset: 0x00336CD8
+	// Token: 0x0600870A RID: 34570 RVA: 0x0033A418 File Offset: 0x00338618
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -16,7 +16,7 @@ public class XUiC_Timer : XUiController
 		this.xui.CalloutWindow.EnableCallouts(XUiC_GamepadCalloutWindow.CalloutType.Menu, 0f);
 	}
 
-	// Token: 0x060086E5 RID: 34533 RVA: 0x00338B40 File Offset: 0x00336D40
+	// Token: 0x0600870B RID: 34571 RVA: 0x0033A480 File Offset: 0x00338680
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -37,7 +37,7 @@ public class XUiC_Timer : XUiController
 		CursorControllerAbs.SetCursor(CursorControllerAbs.ECursorType.Default);
 	}
 
-	// Token: 0x060086E6 RID: 34534 RVA: 0x00338BD1 File Offset: 0x00336DD1
+	// Token: 0x0600870C RID: 34572 RVA: 0x0033A511 File Offset: 0x00338711
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateTimer(float _timeLeft, float _fillAmount)
 	{
@@ -46,7 +46,7 @@ public class XUiC_Timer : XUiController
 		base.RefreshBindings();
 	}
 
-	// Token: 0x060086E7 RID: 34535 RVA: 0x00338BE8 File Offset: 0x00336DE8
+	// Token: 0x0600870D RID: 34573 RVA: 0x0033A528 File Offset: 0x00338728
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void timeReachedNull()
 	{
@@ -64,7 +64,7 @@ public class XUiC_Timer : XUiController
 		this.eventData = null;
 	}
 
-	// Token: 0x060086E8 RID: 34536 RVA: 0x00338C60 File Offset: 0x00336E60
+	// Token: 0x0600870E RID: 34574 RVA: 0x0033A5A0 File Offset: 0x003387A0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void alternateTimeReached()
 	{
@@ -82,7 +82,7 @@ public class XUiC_Timer : XUiController
 		this.eventData = null;
 	}
 
-	// Token: 0x060086E9 RID: 34537 RVA: 0x00338CD8 File Offset: 0x00336ED8
+	// Token: 0x0600870F RID: 34575 RVA: 0x0033A618 File Offset: 0x00338818
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -119,7 +119,7 @@ public class XUiC_Timer : XUiController
 		}
 	}
 
-	// Token: 0x060086EA RID: 34538 RVA: 0x00338E48 File Offset: 0x00337048
+	// Token: 0x06008710 RID: 34576 RVA: 0x0033A788 File Offset: 0x00338988
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setTimer(float _fullTime, TimerEventData _eventData, float _startTime = -1f, string _labelText = "")
 	{
@@ -135,7 +135,7 @@ public class XUiC_Timer : XUiController
 		this.updateTimer(this.timeLeft, num);
 	}
 
-	// Token: 0x060086EB RID: 34539 RVA: 0x00338EBC File Offset: 0x003370BC
+	// Token: 0x06008711 RID: 34577 RVA: 0x0033A7FC File Offset: 0x003389FC
 	public static void OpenTimer(XUi _xui, float _fullTime, TimerEventData _eventData, float _startTime = -1f, string _labelText = "", bool _modal = true)
 	{
 		XUiC_Timer childByType = _xui.GetChildByType<XUiC_Timer>();
@@ -143,7 +143,7 @@ public class XUiC_Timer : XUiController
 		childByType.setTimer(_fullTime, _eventData, _startTime, _labelText);
 	}
 
-	// Token: 0x060086EC RID: 34540 RVA: 0x00338EF4 File Offset: 0x003370F4
+	// Token: 0x06008712 RID: 34578 RVA: 0x0033A834 File Offset: 0x00338A34
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -165,31 +165,31 @@ public class XUiC_Timer : XUiController
 		return true;
 	}
 
-	// Token: 0x0400644F RID: 25679
+	// Token: 0x04006464 RID: 25700
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float fullTime;
 
-	// Token: 0x04006450 RID: 25680
+	// Token: 0x04006465 RID: 25701
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float timeLeft;
 
-	// Token: 0x04006451 RID: 25681
+	// Token: 0x04006466 RID: 25702
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string currentOpenEventText;
 
-	// Token: 0x04006452 RID: 25682
+	// Token: 0x04006467 RID: 25703
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float currentFillAmount;
 
-	// Token: 0x04006453 RID: 25683
+	// Token: 0x04006468 RID: 25704
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float currentTimeLeft;
 
-	// Token: 0x04006454 RID: 25684
+	// Token: 0x04006469 RID: 25705
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TimerEventData eventData;
 
-	// Token: 0x04006455 RID: 25685
+	// Token: 0x0400646A RID: 25706
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool skipCloseEvent;
 }

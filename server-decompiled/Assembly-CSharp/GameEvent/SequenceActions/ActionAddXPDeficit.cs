@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019C3 RID: 6595
+	// Token: 0x020019D5 RID: 6613
 	[Preserve]
 	public class ActionAddXPDeficit : ActionBaseClientAction
 	{
-		// Token: 0x0600CA70 RID: 51824 RVA: 0x0049D5F0 File Offset: 0x0049B7F0
+		// Token: 0x0600CAE0 RID: 51936 RVA: 0x004A08E8 File Offset: 0x0049EAE8
 		public override void OnClientPerform(Entity target)
 		{
 			EntityPlayer entityPlayer = target as EntityPlayer;
@@ -23,14 +23,14 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CA71 RID: 51825 RVA: 0x0049D646 File Offset: 0x0049B846
+		// Token: 0x0600CAE1 RID: 51937 RVA: 0x004A093E File Offset: 0x0049EB3E
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
 			properties.ParseString(ActionAddXPDeficit.PropXPAmount, ref this.xpAmountText);
 		}
 
-		// Token: 0x0600CA72 RID: 51826 RVA: 0x0049D660 File Offset: 0x0049B860
+		// Token: 0x0600CAE2 RID: 51938 RVA: 0x004A0958 File Offset: 0x0049EB58
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -40,15 +40,15 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009878 RID: 39032
+		// Token: 0x040098E3 RID: 39139
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string xpAmountText;
 
-		// Token: 0x04009879 RID: 39033
+		// Token: 0x040098E4 RID: 39140
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public int xpAmount;
 
-		// Token: 0x0400987A RID: 39034
+		// Token: 0x040098E5 RID: 39141
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropXPAmount = "xp_amount";
 	}

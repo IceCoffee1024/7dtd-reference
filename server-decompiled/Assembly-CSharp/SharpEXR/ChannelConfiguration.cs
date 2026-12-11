@@ -2,12 +2,12 @@
 
 namespace SharpEXR
 {
-	// Token: 0x0200170C RID: 5900
+	// Token: 0x0200171C RID: 5916
 	public enum ChannelConfiguration
 	{
-		// Token: 0x040089C9 RID: 35273
+		// Token: 0x04008A2B RID: 35371
 		BGR,
-		// Token: 0x040089CA RID: 35274
+		// Token: 0x04008A2C RID: 35372
 		RGB
 	}
 }

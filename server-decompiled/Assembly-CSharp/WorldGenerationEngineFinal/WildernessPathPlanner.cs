@@ -5,16 +5,16 @@ using UnityEngine;
 
 namespace WorldGenerationEngineFinal
 {
-	// Token: 0x0200175D RID: 5981
+	// Token: 0x0200176D RID: 5997
 	public class WildernessPathPlanner
 	{
-		// Token: 0x0600B9EB RID: 47595 RVA: 0x004497D9 File Offset: 0x004479D9
+		// Token: 0x0600BA51 RID: 47697 RVA: 0x0044C861 File Offset: 0x0044AA61
 		public WildernessPathPlanner(WorldBuilder _worldBuilder)
 		{
 			this.worldBuilder = _worldBuilder;
 		}
 
-		// Token: 0x0600B9EC RID: 47596 RVA: 0x004497E8 File Offset: 0x004479E8
+		// Token: 0x0600BA52 RID: 47698 RVA: 0x0044C870 File Offset: 0x0044AA70
 		public void Plan(int worldSeed)
 		{
 			MicroStopwatch microStopwatch = new MicroStopwatch(true);
@@ -131,7 +131,7 @@ namespace WorldGenerationEngineFinal
 			Log.Out(string.Format("WildernessPathPlanner Plan #{0} in {1}, r={2:x}", wildernessPathInfos.Count, (float)microStopwatch.ElapsedMilliseconds * 0.001f, Rand.Instance.PeekSample()));
 		}
 
-		// Token: 0x0600B9ED RID: 47597 RVA: 0x00449CA8 File Offset: 0x00447EA8
+		// Token: 0x0600BA53 RID: 47699 RVA: 0x0044CD30 File Offset: 0x0044AF30
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool FindShortestPathPointToPathTo(NativeList<Vector2> _path, Vector2 _startPos, out Vector2 _destPoint, out int _cost)
 		{
@@ -151,7 +151,7 @@ namespace WorldGenerationEngineFinal
 			return false;
 		}
 
-		// Token: 0x0600B9EE RID: 47598 RVA: 0x00449D20 File Offset: 0x00447F20
+		// Token: 0x0600BA54 RID: 47700 RVA: 0x0044CDA8 File Offset: 0x0044AFA8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void createTraderSpawnIfAble(NativeList<Vector2> pathPoints)
 		{
@@ -206,14 +206,14 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600B9EF RID: 47599 RVA: 0x00449E90 File Offset: 0x00448090
+		// Token: 0x0600BA55 RID: 47701 RVA: 0x0044CF18 File Offset: 0x0044B118
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int getMaxTraderDistance()
 		{
 			return (int)(0.1f * (float)this.worldBuilder.WorldSize);
 		}
 
-		// Token: 0x04008ADF RID: 35551
+		// Token: 0x04008B41 RID: 35649
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly WorldBuilder worldBuilder;
 	}

@@ -1,22 +1,22 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02000555 RID: 1365
+// Token: 0x02000554 RID: 1364
 public class POIBoundsSideHelper : MonoBehaviour
 {
-	// Token: 0x06002C66 RID: 11366 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06002C77 RID: 11383 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Awake()
 	{
 	}
 
-	// Token: 0x06002C67 RID: 11367 RVA: 0x0011A4B2 File Offset: 0x001186B2
+	// Token: 0x06002C78 RID: 11384 RVA: 0x0011A642 File Offset: 0x00118842
 	public void Setup()
 	{
 		this.MeshRenderer = base.GetComponent<MeshRenderer>();
 	}
 
-	// Token: 0x06002C68 RID: 11368 RVA: 0x0011A4C0 File Offset: 0x001186C0
+	// Token: 0x06002C79 RID: 11385 RVA: 0x0011A650 File Offset: 0x00118850
 	public void SetSize(Vector3 size)
 	{
 		switch (this.SideType)
@@ -42,7 +42,7 @@ public class POIBoundsSideHelper : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002C69 RID: 11369 RVA: 0x0011A606 File Offset: 0x00118806
+	// Token: 0x06002C7A RID: 11386 RVA: 0x0011A796 File Offset: 0x00118996
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnTriggerEnter(Collider other)
 	{
@@ -52,7 +52,7 @@ public class POIBoundsSideHelper : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002C6A RID: 11370 RVA: 0x0011A623 File Offset: 0x00118823
+	// Token: 0x06002C7B RID: 11387 RVA: 0x0011A7B3 File Offset: 0x001189B3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnTriggerExit(Collider other)
 	{
@@ -62,25 +62,25 @@ public class POIBoundsSideHelper : MonoBehaviour
 		}
 	}
 
-	// Token: 0x04002248 RID: 8776
+	// Token: 0x0400224D RID: 8781
 	public POIBoundsSideHelper.SideTypes SideType;
 
-	// Token: 0x04002249 RID: 8777
+	// Token: 0x0400224E RID: 8782
 	public POIBoundsHelper Owner;
 
-	// Token: 0x0400224A RID: 8778
+	// Token: 0x0400224F RID: 8783
 	public MeshRenderer MeshRenderer;
 
-	// Token: 0x02000556 RID: 1366
+	// Token: 0x02000555 RID: 1365
 	public enum SideTypes
 	{
-		// Token: 0x0400224C RID: 8780
+		// Token: 0x04002251 RID: 8785
 		PositiveX,
-		// Token: 0x0400224D RID: 8781
+		// Token: 0x04002252 RID: 8786
 		NegativeX,
-		// Token: 0x0400224E RID: 8782
+		// Token: 0x04002253 RID: 8787
 		PositiveZ,
-		// Token: 0x0400224F RID: 8783
+		// Token: 0x04002254 RID: 8788
 		NegativeZ
 	}
 }

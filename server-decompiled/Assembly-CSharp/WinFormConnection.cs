@@ -5,10 +5,10 @@ using System.Drawing;
 using System.Windows.Forms;
 using UnityEngine;
 
-// Token: 0x020002D8 RID: 728
+// Token: 0x020002D7 RID: 727
 public class WinFormConnection : Form, IConsoleConnection
 {
-	// Token: 0x060014DA RID: 5338 RVA: 0x0007E544 File Offset: 0x0007C744
+	// Token: 0x060014E4 RID: 5348 RVA: 0x0007E638 File Offset: 0x0007C838
 	public WinFormConnection(WinFormInstance _owner)
 	{
 		this.initialize();
@@ -16,7 +16,7 @@ public class WinFormConnection : Form, IConsoleConnection
 		ModEvents.GameAwake.RegisterHandler(new ModEvents.ModEventHandlerDelegate<ModEvents.SGameAwakeData>(this.OnGameAwake));
 	}
 
-	// Token: 0x060014DB RID: 5339 RVA: 0x0007E5D6 File Offset: 0x0007C7D6
+	// Token: 0x060014E5 RID: 5349 RVA: 0x0007E6CA File Offset: 0x0007C8CA
 	public void CloseTerminal()
 	{
 		if (base.InvokeRequired)
@@ -29,7 +29,7 @@ public class WinFormConnection : Form, IConsoleConnection
 		global::System.Windows.Forms.Application.Exit();
 	}
 
-	// Token: 0x060014DC RID: 5340 RVA: 0x0007E608 File Offset: 0x0007C808
+	// Token: 0x060014E6 RID: 5350 RVA: 0x0007E6FC File Offset: 0x0007C8FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnClosing(CancelEventArgs _e)
 	{
@@ -55,7 +55,7 @@ public class WinFormConnection : Form, IConsoleConnection
 		}, null);
 	}
 
-	// Token: 0x060014DD RID: 5341 RVA: 0x0007E686 File Offset: 0x0007C886
+	// Token: 0x060014E7 RID: 5351 RVA: 0x0007E77A File Offset: 0x0007C97A
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnClosed(EventArgs _e)
 	{
@@ -64,7 +64,7 @@ public class WinFormConnection : Form, IConsoleConnection
 		ModEvents.GameAwake.UnregisterHandler(new ModEvents.ModEventHandlerDelegate<ModEvents.SGameAwakeData>(this.OnGameAwake));
 	}
 
-	// Token: 0x060014DE RID: 5342 RVA: 0x0007E6BC File Offset: 0x0007C8BC
+	// Token: 0x060014E8 RID: 5352 RVA: 0x0007E7B0 File Offset: 0x0007C9B0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void initialize()
 	{
@@ -108,7 +108,7 @@ public class WinFormConnection : Form, IConsoleConnection
 		base.PerformLayout();
 	}
 
-	// Token: 0x060014DF RID: 5343 RVA: 0x0007E844 File Offset: 0x0007CA44
+	// Token: 0x060014E9 RID: 5353 RVA: 0x0007E938 File Offset: 0x0007CB38
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnGameAwake(ref ModEvents.SGameAwakeData _data)
 	{
@@ -119,7 +119,7 @@ public class WinFormConnection : Form, IConsoleConnection
 		}
 	}
 
-	// Token: 0x060014E0 RID: 5344 RVA: 0x0007E8C8 File Offset: 0x0007CAC8
+	// Token: 0x060014EA RID: 5354 RVA: 0x0007E9BC File Offset: 0x0007CBBC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnGameStartDone(ref ModEvents.SGameStartDoneData _data)
 	{
@@ -129,7 +129,7 @@ public class WinFormConnection : Form, IConsoleConnection
 		this.commandInputBox.Focus();
 	}
 
-	// Token: 0x060014E1 RID: 5345 RVA: 0x0007E91B File Offset: 0x0007CB1B
+	// Token: 0x060014EB RID: 5355 RVA: 0x0007EA0F File Offset: 0x0007CC0F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CommandInputBoxOnKeyDown(object _sender, KeyEventArgs _keyEventArgs)
 	{
@@ -139,7 +139,7 @@ public class WinFormConnection : Form, IConsoleConnection
 		}
 	}
 
-	// Token: 0x060014E2 RID: 5346 RVA: 0x0007E930 File Offset: 0x0007CB30
+	// Token: 0x060014EC RID: 5356 RVA: 0x0007EA24 File Offset: 0x0007CC24
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void execCommand()
 	{
@@ -150,7 +150,7 @@ public class WinFormConnection : Form, IConsoleConnection
 		}
 	}
 
-	// Token: 0x060014E3 RID: 5347 RVA: 0x0007E980 File Offset: 0x0007CB80
+	// Token: 0x060014ED RID: 5357 RVA: 0x0007EA74 File Offset: 0x0007CC74
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void AddLine(string _text, global::System.Drawing.Color _color)
 	{
@@ -182,13 +182,13 @@ public class WinFormConnection : Form, IConsoleConnection
 		this.consoleOutputBox.ScrollToCaret();
 	}
 
-	// Token: 0x060014E4 RID: 5348 RVA: 0x0007EAB1 File Offset: 0x0007CCB1
+	// Token: 0x060014EE RID: 5358 RVA: 0x0007EBA5 File Offset: 0x0007CDA5
 	public void SendLine(string _line)
 	{
 		this.AddLine(_line, WinFormConnection.logColorCommandReply);
 	}
 
-	// Token: 0x060014E5 RID: 5349 RVA: 0x0007EAC0 File Offset: 0x0007CCC0
+	// Token: 0x060014EF RID: 5359 RVA: 0x0007EBB4 File Offset: 0x0007CDB4
 	public void SendLines(List<string> _output)
 	{
 		foreach (string text in _output)
@@ -197,7 +197,7 @@ public class WinFormConnection : Form, IConsoleConnection
 		}
 	}
 
-	// Token: 0x060014E6 RID: 5350 RVA: 0x0007EB10 File Offset: 0x0007CD10
+	// Token: 0x060014F0 RID: 5360 RVA: 0x0007EC04 File Offset: 0x0007CE04
 	public void SendLog(string _formattedMessage, string _plainMessage, string _trace, LogType _type, DateTime _timestamp, long _uptime)
 	{
 		if (this.IsLogLevelEnabled(_type))
@@ -218,7 +218,7 @@ public class WinFormConnection : Form, IConsoleConnection
 		}
 	}
 
-	// Token: 0x060014E7 RID: 5351 RVA: 0x0007EB60 File Offset: 0x0007CD60
+	// Token: 0x060014F1 RID: 5361 RVA: 0x0007EC54 File Offset: 0x0007CE54
 	public void EnableLogLevel(LogType _type, bool _enable)
 	{
 		if (_enable)
@@ -229,24 +229,24 @@ public class WinFormConnection : Form, IConsoleConnection
 		this.enabledLogLevels.Remove(_type);
 	}
 
-	// Token: 0x060014E8 RID: 5352 RVA: 0x0007EB80 File Offset: 0x0007CD80
+	// Token: 0x060014F2 RID: 5362 RVA: 0x0007EC74 File Offset: 0x0007CE74
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsLogLevelEnabled(LogType _type)
 	{
 		return this.enabledLogLevels.Contains(_type);
 	}
 
-	// Token: 0x060014E9 RID: 5353 RVA: 0x0007EB8E File Offset: 0x0007CD8E
+	// Token: 0x060014F3 RID: 5363 RVA: 0x0007EC82 File Offset: 0x0007CE82
 	public string GetDescription()
 	{
 		return "Terminal Window";
 	}
 
-	// Token: 0x04000DD2 RID: 3538
+	// Token: 0x04000DD5 RID: 3541
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly string iconPath = GameIO.GetGameDir("Data") + "/7dtd_icon.ico";
 
-	// Token: 0x04000DD3 RID: 3539
+	// Token: 0x04000DD6 RID: 3542
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly HashSet<LogType> enabledLogLevels = new HashSet<LogType>
 	{
@@ -257,43 +257,43 @@ public class WinFormConnection : Form, IConsoleConnection
 		LogType.Assert
 	};
 
-	// Token: 0x04000DD4 RID: 3540
+	// Token: 0x04000DD7 RID: 3543
 	[PublicizedFrom(EAccessModifier.Private)]
 	public RichTextBox consoleOutputBox;
 
-	// Token: 0x04000DD5 RID: 3541
+	// Token: 0x04000DD8 RID: 3544
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TextBox commandInputBox;
 
-	// Token: 0x04000DD6 RID: 3542
+	// Token: 0x04000DD9 RID: 3545
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool forceClose;
 
-	// Token: 0x04000DD7 RID: 3543
+	// Token: 0x04000DDA RID: 3546
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool shutdownRequested;
 
-	// Token: 0x04000DD8 RID: 3544
+	// Token: 0x04000DDB RID: 3547
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int lineLimit = 500;
 
-	// Token: 0x04000DD9 RID: 3545
+	// Token: 0x04000DDC RID: 3548
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly global::System.Drawing.Color logColorCommandReply = global::System.Drawing.Color.LightCyan;
 
-	// Token: 0x04000DDA RID: 3546
+	// Token: 0x04000DDD RID: 3549
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly global::System.Drawing.Color logColorNormal = global::System.Drawing.Color.LimeGreen;
 
-	// Token: 0x04000DDB RID: 3547
+	// Token: 0x04000DDE RID: 3550
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly global::System.Drawing.Color logColorWarning = global::System.Drawing.Color.Yellow;
 
-	// Token: 0x04000DDC RID: 3548
+	// Token: 0x04000DDF RID: 3551
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly global::System.Drawing.Color logColorError = global::System.Drawing.Color.Red;
 
-	// Token: 0x04000DDD RID: 3549
+	// Token: 0x04000DE0 RID: 3552
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Action<string, global::System.Drawing.Color> addLineDelegate;
 }

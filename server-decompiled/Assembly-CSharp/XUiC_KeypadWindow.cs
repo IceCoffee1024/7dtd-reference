@@ -3,11 +3,11 @@ using Audio;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F83 RID: 3971
+// Token: 0x02000F85 RID: 3973
 [Preserve]
 public class XUiC_KeypadWindow : XUiController
 {
-	// Token: 0x06007C8B RID: 31883 RVA: 0x002F3194 File Offset: 0x002F1394
+	// Token: 0x06007CB1 RID: 31921 RVA: 0x002F498C File Offset: 0x002F2B8C
 	public override void Init()
 	{
 		XUiC_KeypadWindow.ID = this.windowGroup.Id;
@@ -23,21 +23,21 @@ public class XUiC_KeypadWindow : XUiController
 		this.txtPassword.ViewComponent.NavDownTarget = xuiC_SimpleButton.ViewComponent;
 	}
 
-	// Token: 0x06007C8C RID: 31884 RVA: 0x002AC36D File Offset: 0x002AA56D
+	// Token: 0x06007CB2 RID: 31922 RVA: 0x002AD889 File Offset: 0x002ABA89
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TextInput_OnInputAbortedHandler(XUiController _sender)
 	{
 		this.xui.playerUI.windowManager.Close(base.WindowGroup, false);
 	}
 
-	// Token: 0x06007C8D RID: 31885 RVA: 0x002F326A File Offset: 0x002F146A
+	// Token: 0x06007CB3 RID: 31923 RVA: 0x002F4A62 File Offset: 0x002F2C62
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TxtPassword_OnSubmitHandler(XUiController _sender, string _text)
 	{
 		this.BtnOk_OnPressed(_sender, -1);
 	}
 
-	// Token: 0x06007C8E RID: 31886 RVA: 0x002F3274 File Offset: 0x002F1474
+	// Token: 0x06007CB4 RID: 31924 RVA: 0x002F4A6C File Offset: 0x002F2C6C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnOk_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -73,14 +73,14 @@ public class XUiC_KeypadWindow : XUiController
 		GameManager.ShowTooltip(this.xui.playerUI.entityPlayer, "passcodeRejected", false, false, 0f);
 	}
 
-	// Token: 0x06007C8F RID: 31887 RVA: 0x002AC36D File Offset: 0x002AA56D
+	// Token: 0x06007CB5 RID: 31925 RVA: 0x002AD889 File Offset: 0x002ABA89
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnCancel_OnPressed(XUiController _sender, int _mouseButton)
 	{
 		this.xui.playerUI.windowManager.Close(base.WindowGroup, false);
 	}
 
-	// Token: 0x06007C90 RID: 31888 RVA: 0x002F33D4 File Offset: 0x002F15D4
+	// Token: 0x06007CB6 RID: 31926 RVA: 0x002F4BCC File Offset: 0x002F2DCC
 	public static void Open(LocalPlayerUI _playerUi, ILockable _lockedItem, Action _onClose = null, Func<bool> _interactionCheck = null)
 	{
 		XUiC_KeypadWindow childByType = _playerUi.xui.FindWindowGroupByName(XUiC_KeypadWindow.ID).GetChildByType<XUiC_KeypadWindow>();
@@ -90,7 +90,7 @@ public class XUiC_KeypadWindow : XUiController
 		_playerUi.windowManager.Open(XUiC_KeypadWindow.ID, true);
 	}
 
-	// Token: 0x06007C91 RID: 31889 RVA: 0x002F3410 File Offset: 0x002F1610
+	// Token: 0x06007CB7 RID: 31927 RVA: 0x002F4C08 File Offset: 0x002F2E08
 	public override void Update(float _dt)
 	{
 		if (this.checkInteraction != null && !this.checkInteraction())
@@ -100,14 +100,14 @@ public class XUiC_KeypadWindow : XUiController
 		base.Update(_dt);
 	}
 
-	// Token: 0x06007C92 RID: 31890 RVA: 0x002F3448 File Offset: 0x002F1648
+	// Token: 0x06007CB8 RID: 31928 RVA: 0x002F4C40 File Offset: 0x002F2E40
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.xui.playerUI.entityPlayer.PlayOneShot("open_sign", false, false, false, null, 1f);
 	}
 
-	// Token: 0x06007C93 RID: 31891 RVA: 0x002F3474 File Offset: 0x002F1674
+	// Token: 0x06007CB9 RID: 31929 RVA: 0x002F4C6C File Offset: 0x002F2E6C
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -122,22 +122,22 @@ public class XUiC_KeypadWindow : XUiController
 		this.checkInteraction = null;
 	}
 
-	// Token: 0x04005C3B RID: 23611
+	// Token: 0x04005C50 RID: 23632
 	public static string ID = "";
 
-	// Token: 0x04005C3C RID: 23612
+	// Token: 0x04005C51 RID: 23633
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput txtPassword;
 
-	// Token: 0x04005C3D RID: 23613
+	// Token: 0x04005C52 RID: 23634
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ILockable LockedItem;
 
-	// Token: 0x04005C3E RID: 23614
+	// Token: 0x04005C53 RID: 23635
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Action onCloseCallback;
 
-	// Token: 0x04005C3F RID: 23615
+	// Token: 0x04005C54 RID: 23636
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Func<bool> checkInteraction;
 }

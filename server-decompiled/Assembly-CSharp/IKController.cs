@@ -6,7 +6,7 @@ using UnityEngine.Animations.Rigging;
 // Token: 0x020000E8 RID: 232
 public class IKController : MonoBehaviour
 {
-	// Token: 0x060005D6 RID: 1494 RVA: 0x0002A018 File Offset: 0x00028218
+	// Token: 0x060005D5 RID: 1493 RVA: 0x00029E60 File Offset: 0x00028060
 	public unsafe void Start()
 	{
 		this.animator = base.GetComponent<Animator>();
@@ -40,7 +40,7 @@ public class IKController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060005D7 RID: 1495 RVA: 0x0002A0E8 File Offset: 0x000282E8
+	// Token: 0x060005D6 RID: 1494 RVA: 0x00029F30 File Offset: 0x00028130
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int NameToIndex(string name)
 	{
@@ -54,13 +54,13 @@ public class IKController : MonoBehaviour
 		return -1;
 	}
 
-	// Token: 0x060005D8 RID: 1496 RVA: 0x0002A119 File Offset: 0x00028319
+	// Token: 0x060005D7 RID: 1495 RVA: 0x00029F61 File Offset: 0x00028161
 	public void SetTargets(List<IKController.Target> _targets)
 	{
 		this.targets = _targets;
 	}
 
-	// Token: 0x060005D9 RID: 1497 RVA: 0x0002A122 File Offset: 0x00028322
+	// Token: 0x060005D8 RID: 1496 RVA: 0x00029F6A File Offset: 0x0002816A
 	public void Cleanup()
 	{
 		this.targets = null;
@@ -70,7 +70,7 @@ public class IKController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060005DA RID: 1498 RVA: 0x0002A140 File Offset: 0x00028340
+	// Token: 0x060005D9 RID: 1497 RVA: 0x00029F88 File Offset: 0x00028188
 	public void ModifyRig()
 	{
 		if (this.targets == null)
@@ -117,7 +117,7 @@ public class IKController : MonoBehaviour
 		base.GetComponent<RigBuilder>().Build();
 	}
 
-	// Token: 0x060005DB RID: 1499 RVA: 0x0002A29C File Offset: 0x0002849C
+	// Token: 0x060005DA RID: 1498 RVA: 0x0002A0E4 File Offset: 0x000282E4
 	public void OnAnimatorIK()
 	{
 		if (!this.animator)

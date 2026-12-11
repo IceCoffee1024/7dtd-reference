@@ -6,8 +6,8 @@ using UnityEngine;
 // Token: 0x02000765 RID: 1893
 public class NavObjectManager
 {
-	// Token: 0x170005B8 RID: 1464
-	// (get) Token: 0x06003850 RID: 14416 RVA: 0x00171892 File Offset: 0x0016FA92
+	// Token: 0x170005B7 RID: 1463
+	// (get) Token: 0x0600386B RID: 14443 RVA: 0x0017200A File Offset: 0x0017020A
 	public static NavObjectManager Instance
 	{
 		get
@@ -20,8 +20,8 @@ public class NavObjectManager
 		}
 	}
 
-	// Token: 0x170005B9 RID: 1465
-	// (get) Token: 0x06003851 RID: 14417 RVA: 0x001718AA File Offset: 0x0016FAAA
+	// Token: 0x170005B8 RID: 1464
+	// (get) Token: 0x0600386C RID: 14444 RVA: 0x00172022 File Offset: 0x00170222
 	public static bool HasInstance
 	{
 		get
@@ -30,14 +30,14 @@ public class NavObjectManager
 		}
 	}
 
-	// Token: 0x06003852 RID: 14418 RVA: 0x001718B4 File Offset: 0x0016FAB4
+	// Token: 0x0600386D RID: 14445 RVA: 0x0017202C File Offset: 0x0017022C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public NavObjectManager()
 	{
 		NavObjectManager.instance = this;
 	}
 
-	// Token: 0x06003853 RID: 14419 RVA: 0x001718EE File Offset: 0x0016FAEE
+	// Token: 0x0600386E RID: 14446 RVA: 0x00172066 File Offset: 0x00170266
 	public void Cleanup()
 	{
 		NavObjectManager.instance = null;
@@ -47,21 +47,21 @@ public class NavObjectManager
 	}
 
 	// Token: 0x1400003F RID: 63
-	// (add) Token: 0x06003854 RID: 14420 RVA: 0x00171918 File Offset: 0x0016FB18
-	// (remove) Token: 0x06003855 RID: 14421 RVA: 0x00171950 File Offset: 0x0016FB50
+	// (add) Token: 0x0600386F RID: 14447 RVA: 0x00172090 File Offset: 0x00170290
+	// (remove) Token: 0x06003870 RID: 14448 RVA: 0x001720C8 File Offset: 0x001702C8
 	public event NavObjectManager.NavObjectChangedDelegate OnNavObjectAdded;
 
 	// Token: 0x14000040 RID: 64
-	// (add) Token: 0x06003856 RID: 14422 RVA: 0x00171988 File Offset: 0x0016FB88
-	// (remove) Token: 0x06003857 RID: 14423 RVA: 0x001719C0 File Offset: 0x0016FBC0
+	// (add) Token: 0x06003871 RID: 14449 RVA: 0x00172100 File Offset: 0x00170300
+	// (remove) Token: 0x06003872 RID: 14450 RVA: 0x00172138 File Offset: 0x00170338
 	public event NavObjectManager.NavObjectChangedDelegate OnNavObjectRemoved;
 
 	// Token: 0x14000041 RID: 65
-	// (add) Token: 0x06003858 RID: 14424 RVA: 0x001719F8 File Offset: 0x0016FBF8
-	// (remove) Token: 0x06003859 RID: 14425 RVA: 0x00171A30 File Offset: 0x0016FC30
+	// (add) Token: 0x06003873 RID: 14451 RVA: 0x00172170 File Offset: 0x00170370
+	// (remove) Token: 0x06003874 RID: 14452 RVA: 0x001721A8 File Offset: 0x001703A8
 	public event NavObjectManager.NavObjectChangedDelegate OnNavObjectRefreshed;
 
-	// Token: 0x0600385A RID: 14426 RVA: 0x00171A68 File Offset: 0x0016FC68
+	// Token: 0x06003875 RID: 14453 RVA: 0x001721E0 File Offset: 0x001703E0
 	public NavObject RegisterNavObject(string className, Transform trackedTransform, string overrideSprite = "", bool hiddenOnCompass = false)
 	{
 		for (int i = 0; i < this.NavObjectList.Count; i++)
@@ -100,7 +100,7 @@ public class NavObjectManager
 		return navObject;
 	}
 
-	// Token: 0x0600385B RID: 14427 RVA: 0x00171B4C File Offset: 0x0016FD4C
+	// Token: 0x06003876 RID: 14454 RVA: 0x001722C4 File Offset: 0x001704C4
 	public NavObject RegisterNavObject(string className, Vector3 trackedPosition, string overrideSprite = "", bool hiddenOnCompass = false, int entityId = -1, Entity ownerEntity = null)
 	{
 		for (int i = 0; i < this.NavObjectList.Count; i++)
@@ -148,7 +148,7 @@ public class NavObjectManager
 		return navObject;
 	}
 
-	// Token: 0x0600385C RID: 14428 RVA: 0x00171CC4 File Offset: 0x0016FEC4
+	// Token: 0x06003877 RID: 14455 RVA: 0x0017243C File Offset: 0x0017063C
 	public NavObject RegisterNavObject(string className, Entity trackedEntity, string overrideSprite = "", bool hiddenOnCompass = false)
 	{
 		for (int i = 0; i < this.NavObjectList.Count; i++)
@@ -188,7 +188,7 @@ public class NavObjectManager
 		return navObject;
 	}
 
-	// Token: 0x0600385D RID: 14429 RVA: 0x00171DEC File Offset: 0x0016FFEC
+	// Token: 0x06003878 RID: 14456 RVA: 0x00172564 File Offset: 0x00170764
 	public void UnRegisterNavObject(NavObject navObject)
 	{
 		if (navObject == null)
@@ -215,37 +215,37 @@ public class NavObjectManager
 		}
 	}
 
-	// Token: 0x0600385E RID: 14430 RVA: 0x00171E54 File Offset: 0x00170054
+	// Token: 0x06003879 RID: 14457 RVA: 0x001725CC File Offset: 0x001707CC
 	public void UnRegisterNavObjectByPosition(Vector3 position, string navObjectClass)
 	{
 		this.unRegisterNavObjects((NavObject navObject) => navObject.IsTrackedPosition(position) && navObject.NavObjectClass != null && navObject.NavObjectClass.NavObjectClassName == navObjectClass, string.Format("UnRegisterNavObjectByOwnerEntity {0}", position));
 	}
 
-	// Token: 0x0600385F RID: 14431 RVA: 0x00171E9C File Offset: 0x0017009C
+	// Token: 0x0600387A RID: 14458 RVA: 0x00172614 File Offset: 0x00170814
 	public void UnRegisterNavObjectByOwnerEntity(Entity ownerEntity, string navObjectClass)
 	{
 		this.unRegisterNavObjects((NavObject navObject) => navObject.OwnerEntity == ownerEntity && navObject.NavObjectClass != null && navObject.NavObjectClass.NavObjectClassName == navObjectClass, string.Format("\"UnRegisterNavObjectByOwnerEntity {0}", ownerEntity));
 	}
 
-	// Token: 0x06003860 RID: 14432 RVA: 0x00171EE0 File Offset: 0x001700E0
+	// Token: 0x0600387B RID: 14459 RVA: 0x00172658 File Offset: 0x00170858
 	public void UnRegisterNavObjectByEntityID(int entityId)
 	{
 		this.unRegisterNavObjects((NavObject navObject) => navObject.EntityID == entityId, string.Format("UnRegisterNavObjectByEntityID {0}", entityId));
 	}
 
-	// Token: 0x06003861 RID: 14433 RVA: 0x00171F24 File Offset: 0x00170124
+	// Token: 0x0600387C RID: 14460 RVA: 0x0017269C File Offset: 0x0017089C
 	public void UnRegisterNavObjectByClass(string className)
 	{
 		this.unRegisterNavObjects((NavObject navObject) => navObject.NavObjectClass != null && navObject.NavObjectClass.NavObjectClassName == className, string.Format("UnRegisterNavObjectByClass {0}", className));
 	}
 
-	// Token: 0x06003862 RID: 14434 RVA: 0x00171F60 File Offset: 0x00170160
+	// Token: 0x0600387D RID: 14461 RVA: 0x001726D8 File Offset: 0x001708D8
 	public void UnRegisterNavObjectByClass(int classId)
 	{
 		this.unRegisterNavObjects((NavObject navObject) => navObject.NavObjectClass != null && navObject.NavObjectClass.NavObjectClassName.GetHashCode() == classId, string.Format("UnRegisterNavObjectByClass {0}", EntityClass.GetEntityClassName(classId)));
 	}
 
-	// Token: 0x06003863 RID: 14435 RVA: 0x00171FA4 File Offset: 0x001701A4
+	// Token: 0x0600387E RID: 14462 RVA: 0x0017271C File Offset: 0x0017091C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void unRegisterNavObjects(NavObjectManager.includeInList includeTest, string logStringPrefix)
 	{
@@ -273,7 +273,7 @@ public class NavObjectManager
 		this.removeList.Clear();
 	}
 
-	// Token: 0x06003864 RID: 14436 RVA: 0x0017208C File Offset: 0x0017028C
+	// Token: 0x0600387F RID: 14463 RVA: 0x00172804 File Offset: 0x00170A04
 	public void AddNavObjectTag(NavObject navObject)
 	{
 		for (int i = 0; i < navObject.NavObjectClassList.Count; i++)
@@ -289,7 +289,7 @@ public class NavObjectManager
 		}
 	}
 
-	// Token: 0x06003865 RID: 14437 RVA: 0x0017212C File Offset: 0x0017032C
+	// Token: 0x06003880 RID: 14464 RVA: 0x001728A4 File Offset: 0x00170AA4
 	public void RemoveNavObjectTag(NavObject navObject)
 	{
 		for (int i = 0; i < navObject.NavObjectClassList.Count; i++)
@@ -305,7 +305,7 @@ public class NavObjectManager
 		}
 	}
 
-	// Token: 0x06003866 RID: 14438 RVA: 0x001721CC File Offset: 0x001703CC
+	// Token: 0x06003881 RID: 14465 RVA: 0x00172944 File Offset: 0x00170B44
 	public bool HasNavObjectTag(string tag)
 	{
 		if (this.tagList.ContainsKey(tag))
@@ -321,7 +321,7 @@ public class NavObjectManager
 		return false;
 	}
 
-	// Token: 0x06003867 RID: 14439 RVA: 0x00172244 File Offset: 0x00170444
+	// Token: 0x06003882 RID: 14466 RVA: 0x001729BC File Offset: 0x00170BBC
 	public NavObject GetNavObjectByEntityID(int entityId)
 	{
 		for (int i = this.NavObjectList.Count - 1; i >= 0; i--)
@@ -335,7 +335,7 @@ public class NavObjectManager
 		return null;
 	}
 
-	// Token: 0x06003868 RID: 14440 RVA: 0x00172294 File Offset: 0x00170494
+	// Token: 0x06003883 RID: 14467 RVA: 0x00172A0C File Offset: 0x00170C0C
 	public void RefreshNavObjects()
 	{
 		for (int i = 0; i < this.NavObjectList.Count; i++)
@@ -361,7 +361,7 @@ public class NavObjectManager
 		}
 	}
 
-	// Token: 0x06003869 RID: 14441 RVA: 0x00172394 File Offset: 0x00170594
+	// Token: 0x06003884 RID: 14468 RVA: 0x00172B0C File Offset: 0x00170D0C
 	public void Update()
 	{
 		if (GameManager.Instance.World == null)
@@ -383,7 +383,7 @@ public class NavObjectManager
 		}
 	}
 
-	// Token: 0x0600386A RID: 14442 RVA: 0x00172404 File Offset: 0x00170604
+	// Token: 0x06003885 RID: 14469 RVA: 0x00172B7C File Offset: 0x00170D7C
 	[Conditional("DEBUG_NAV")]
 	public static void LogNav(string _format = "", params object[] _args)
 	{
@@ -391,30 +391,30 @@ public class NavObjectManager
 		Log.Out(_format, _args);
 	}
 
-	// Token: 0x04002E3F RID: 11839
+	// Token: 0x04002E4D RID: 11853
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static NavObjectManager instance;
 
-	// Token: 0x04002E43 RID: 11843
+	// Token: 0x04002E51 RID: 11857
 	public List<NavObject> NavObjectList = new List<NavObject>();
 
-	// Token: 0x04002E44 RID: 11844
+	// Token: 0x04002E52 RID: 11858
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<NavObject> removedNavObjectPool = new List<NavObject>();
 
-	// Token: 0x04002E45 RID: 11845
+	// Token: 0x04002E53 RID: 11859
 	public Dictionary<string, List<NavObject>> tagList = new Dictionary<string, List<NavObject>>();
 
-	// Token: 0x04002E46 RID: 11846
+	// Token: 0x04002E54 RID: 11860
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<NavObject> removeList = new List<NavObject>();
 
 	// Token: 0x02000766 RID: 1894
-	// (Invoke) Token: 0x0600386C RID: 14444
+	// (Invoke) Token: 0x06003887 RID: 14471
 	public delegate void NavObjectChangedDelegate(NavObject newNavObject);
 
 	// Token: 0x02000767 RID: 1895
-	// (Invoke) Token: 0x06003870 RID: 14448
+	// (Invoke) Token: 0x0600388B RID: 14475
 	[PublicizedFrom(EAccessModifier.Private)]
 	public delegate bool includeInList(NavObject navObject);
 }

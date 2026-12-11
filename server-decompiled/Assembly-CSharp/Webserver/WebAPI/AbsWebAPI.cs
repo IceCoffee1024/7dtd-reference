@@ -3,17 +3,17 @@ using Webserver.Permissions;
 
 namespace Webserver.WebAPI
 {
-	// Token: 0x02001B29 RID: 6953
+	// Token: 0x02001B3B RID: 6971
 	public abstract class AbsWebAPI
 	{
-		// Token: 0x0600D118 RID: 53528 RVA: 0x004BBC65 File Offset: 0x004B9E65
+		// Token: 0x0600D188 RID: 53640 RVA: 0x004BEFC5 File Offset: 0x004BD1C5
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public AbsWebAPI(string _name = null)
 			: this(null, _name)
 		{
 		}
 
-		// Token: 0x0600D119 RID: 53529 RVA: 0x004BBC70 File Offset: 0x004B9E70
+		// Token: 0x0600D189 RID: 53641 RVA: 0x004BEFD0 File Offset: 0x004BD1D0
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public AbsWebAPI(Web _parentWeb, string _name = null)
 		{
@@ -23,36 +23,36 @@ namespace Webserver.WebAPI
 			this.RegisterPermissions();
 		}
 
-		// Token: 0x0600D11A RID: 53530 RVA: 0x004BBCBC File Offset: 0x004B9EBC
+		// Token: 0x0600D18A RID: 53642 RVA: 0x004BF01C File Offset: 0x004BD21C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual void RegisterPermissions()
 		{
 			AdminWebModules.Instance.AddKnownModule(new AdminWebModules.WebModule(this.CachedApiModuleName, this.DefaultPermissionLevel(), true));
 		}
 
-		// Token: 0x0600D11B RID: 53531
+		// Token: 0x0600D18B RID: 53643
 		public abstract void HandleRequest(RequestContext _context);
 
-		// Token: 0x0600D11C RID: 53532 RVA: 0x004BBCDA File Offset: 0x004B9EDA
+		// Token: 0x0600D18C RID: 53644 RVA: 0x004BF03A File Offset: 0x004BD23A
 		public virtual bool Authorized(RequestContext _context)
 		{
 			return AdminWebModules.Instance.GetModule(this.CachedApiModuleName).LevelGlobal >= _context.PermissionLevel;
 		}
 
-		// Token: 0x0600D11D RID: 53533 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x0600D18D RID: 53645 RVA: 0x00010C96 File Offset: 0x0000EE96
 		public virtual int DefaultPermissionLevel()
 		{
 			return 0;
 		}
 
-		// Token: 0x04009E51 RID: 40529
+		// Token: 0x04009EBC RID: 40636
 		public readonly string Name;
 
-		// Token: 0x04009E52 RID: 40530
+		// Token: 0x04009EBD RID: 40637
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public readonly Web ParentWeb;
 
-		// Token: 0x04009E53 RID: 40531
+		// Token: 0x04009EBE RID: 40638
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public readonly string CachedApiModuleName;
 	}

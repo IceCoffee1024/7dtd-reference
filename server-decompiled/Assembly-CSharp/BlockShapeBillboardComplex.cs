@@ -6,7 +6,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockShapeBillboardComplex : BlockShapeBillboardAbstract
 {
-	// Token: 0x06000C9F RID: 3231 RVA: 0x0004E60C File Offset: 0x0004C80C
+	// Token: 0x06000CA9 RID: 3241 RVA: 0x0004E684 File Offset: 0x0004C884
 	public override void renderFull(Vector3i _worldPos, BlockValue _blockValue, Vector3 _drawPos, Vector3[] _vertices, LightingAround _lightingAround, TextureFullArray _textureFullArray, VoxelMesh[] _meshes, BlockShape.MeshPurpose _purpose = BlockShape.MeshPurpose.World)
 	{
 		byte sun = _lightingAround[LightingAround.Pos.Middle].sun;
@@ -33,7 +33,7 @@ public class BlockShapeBillboardComplex : BlockShapeBillboardAbstract
 		voxelMesh.AddBlockSide(this.v[11], this.v[10], this.v[9], this.v[8], _blockValue, VoxelMesh.COLOR_TOP, BlockFace.Top, sun, block, (int)block2.MeshIndex);
 	}
 
-	// Token: 0x04000B56 RID: 2902
+	// Token: 0x04000B59 RID: 2905
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3[] v = new Vector3[12];
 }

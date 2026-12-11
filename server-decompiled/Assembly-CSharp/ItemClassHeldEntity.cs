@@ -5,10 +5,10 @@ using Audio;
 using UnityEngine;
 using UnityEngine.Events;
 
-// Token: 0x02000603 RID: 1539
+// Token: 0x02000602 RID: 1538
 public class ItemClassHeldEntity : ItemClass
 {
-	// Token: 0x06003236 RID: 12854 RVA: 0x00145884 File Offset: 0x00143A84
+	// Token: 0x0600324B RID: 12875 RVA: 0x00145DE0 File Offset: 0x00143FE0
 	public override void Init()
 	{
 		base.Init();
@@ -30,14 +30,14 @@ public class ItemClassHeldEntity : ItemClass
 		this.Properties.ParseString(ItemClassHeldEntity.PropFullStressEvent, ref this.FullStressEvent);
 	}
 
-	// Token: 0x06003237 RID: 12855 RVA: 0x001459F7 File Offset: 0x00143BF7
+	// Token: 0x0600324C RID: 12876 RVA: 0x00145F53 File Offset: 0x00144153
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool isMaxStress()
 	{
 		return GameManager.Instance.World.GetPrimaryPlayer().GetCVar(ItemClassHeldEntity.CVarEntityStress) >= 100f;
 	}
 
-	// Token: 0x06003238 RID: 12856 RVA: 0x00145A1C File Offset: 0x00143C1C
+	// Token: 0x0600324D RID: 12877 RVA: 0x00145F78 File Offset: 0x00144178
 	public void PlayStressSound()
 	{
 		if (this.isMaxStress())
@@ -48,7 +48,7 @@ public class ItemClassHeldEntity : ItemClass
 		Manager.PlayInsidePlayerHead(this.StressSound, -1, 0f, false, false);
 	}
 
-	// Token: 0x06003239 RID: 12857 RVA: 0x00145A50 File Offset: 0x00143C50
+	// Token: 0x0600324E RID: 12878 RVA: 0x00145FAC File Offset: 0x001441AC
 	public override void OnPlacedAsCatalyst(ItemInventoryData _data)
 	{
 		EntityPlayerLocal primaryPlayer = GameManager.Instance.World.GetPrimaryPlayer();
@@ -57,7 +57,7 @@ public class ItemClassHeldEntity : ItemClass
 		primaryPlayer.MountEvent.RemoveListener(new UnityAction<bool>(this.handleMountEvent));
 	}
 
-	// Token: 0x0600323A RID: 12858 RVA: 0x00145A9C File Offset: 0x00143C9C
+	// Token: 0x0600324F RID: 12879 RVA: 0x00145FF8 File Offset: 0x001441F8
 	public override bool CanMoveToSlot(XUiC_ItemStack.StackLocationTypes locationType, int slot)
 	{
 		bool flag = true;
@@ -72,7 +72,7 @@ public class ItemClassHeldEntity : ItemClass
 		return flag;
 	}
 
-	// Token: 0x0600323B RID: 12859 RVA: 0x00145AE0 File Offset: 0x00143CE0
+	// Token: 0x06003250 RID: 12880 RVA: 0x0014603C File Offset: 0x0014423C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityPlayerLocal getLocalPlayer(ItemInventoryData _data)
 	{
@@ -84,7 +84,7 @@ public class ItemClassHeldEntity : ItemClass
 		return entityPlayerLocal;
 	}
 
-	// Token: 0x0600323C RID: 12860 RVA: 0x00145B18 File Offset: 0x00143D18
+	// Token: 0x06003251 RID: 12881 RVA: 0x00146074 File Offset: 0x00144274
 	public override void OnHoldingUpdate(ItemInventoryData _data)
 	{
 		base.OnHoldingUpdate(_data);
@@ -95,7 +95,7 @@ public class ItemClassHeldEntity : ItemClass
 		}
 	}
 
-	// Token: 0x0600323D RID: 12861 RVA: 0x00145B4C File Offset: 0x00143D4C
+	// Token: 0x06003252 RID: 12882 RVA: 0x001460A8 File Offset: 0x001442A8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual bool HandleFullStress(EntityPlayerLocal epl)
 	{
@@ -106,7 +106,7 @@ public class ItemClassHeldEntity : ItemClass
 		return false;
 	}
 
-	// Token: 0x0600323E RID: 12862 RVA: 0x00145B94 File Offset: 0x00143D94
+	// Token: 0x06003253 RID: 12883 RVA: 0x001460F0 File Offset: 0x001442F0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void updateTimer(EntityPlayerLocal epl, float deltaTime, bool ignoreMove)
 	{
@@ -179,7 +179,7 @@ public class ItemClassHeldEntity : ItemClass
 		epl.emodel.avatarController.GetRightHandTransform();
 	}
 
-	// Token: 0x0600323F RID: 12863 RVA: 0x00145DFC File Offset: 0x00143FFC
+	// Token: 0x06003254 RID: 12884 RVA: 0x00146358 File Offset: 0x00144558
 	public override void StartHolding(ItemInventoryData _data, Transform _modelTransform)
 	{
 		base.StartHolding(_data, _modelTransform);
@@ -200,17 +200,17 @@ public class ItemClassHeldEntity : ItemClass
 		}
 	}
 
-	// Token: 0x06003240 RID: 12864 RVA: 0x00145EA6 File Offset: 0x001440A6
+	// Token: 0x06003255 RID: 12885 RVA: 0x00146402 File Offset: 0x00144602
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void addBuff(EntityPlayerLocal epl)
 	{
 		if (!this.hasBuff(epl))
 		{
-			epl.Buffs.AddBuff(this.PickupPlayerBuff, -1, true, false, -1f);
+			epl.Buffs.AddBuff(this.PickupPlayerBuff, -1, true, false, -1f, null);
 		}
 	}
 
-	// Token: 0x06003241 RID: 12865 RVA: 0x00145ECB File Offset: 0x001440CB
+	// Token: 0x06003256 RID: 12886 RVA: 0x00146428 File Offset: 0x00144628
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void removeBuff(EntityPlayerLocal epl)
 	{
@@ -220,14 +220,14 @@ public class ItemClassHeldEntity : ItemClass
 		}
 	}
 
-	// Token: 0x06003242 RID: 12866 RVA: 0x00145EE9 File Offset: 0x001440E9
+	// Token: 0x06003257 RID: 12887 RVA: 0x00146446 File Offset: 0x00144646
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool hasBuff(EntityPlayerLocal epl)
 	{
 		return epl.Buffs.HasBuff(this.PickupPlayerBuff);
 	}
 
-	// Token: 0x06003243 RID: 12867 RVA: 0x00145EFC File Offset: 0x001440FC
+	// Token: 0x06003258 RID: 12888 RVA: 0x0014645C File Offset: 0x0014465C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void handleMountEvent(bool mounted)
 	{
@@ -242,7 +242,7 @@ public class ItemClassHeldEntity : ItemClass
 		}
 	}
 
-	// Token: 0x06003244 RID: 12868 RVA: 0x00145F44 File Offset: 0x00144144
+	// Token: 0x06003259 RID: 12889 RVA: 0x001464A4 File Offset: 0x001446A4
 	public void DropEntity(bool forceFullStress = false)
 	{
 		XUiC_DragAndDropWindow dragAndDropWindow = LocalPlayerUI.GetUIForPrimaryPlayer().xui.DragAndDropWindow;
@@ -279,7 +279,7 @@ public class ItemClassHeldEntity : ItemClass
 		primaryPlayer.RequestToSpawnEntityServer(entityCreationData, new Action<Entity>(ItemClassHeldEntity.entitySpawned), true);
 	}
 
-	// Token: 0x06003245 RID: 12869 RVA: 0x001460D4 File Offset: 0x001442D4
+	// Token: 0x0600325A RID: 12890 RVA: 0x00146634 File Offset: 0x00144834
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void entitySpawned(Entity requestedEntity)
 	{
@@ -300,7 +300,7 @@ public class ItemClassHeldEntity : ItemClass
 		}
 	}
 
-	// Token: 0x06003246 RID: 12870 RVA: 0x00146140 File Offset: 0x00144340
+	// Token: 0x0600325B RID: 12891 RVA: 0x001466A0 File Offset: 0x001448A0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string getItemValueName(ItemValue itemValue)
 	{
@@ -313,7 +313,7 @@ public class ItemClassHeldEntity : ItemClass
 		return text;
 	}
 
-	// Token: 0x06003247 RID: 12871 RVA: 0x00146164 File Offset: 0x00144364
+	// Token: 0x0600325C RID: 12892 RVA: 0x001466C4 File Offset: 0x001448C4
 	public override void StopHolding(ItemInventoryData _data, Transform _modelTransform)
 	{
 		base.StopHolding(_data, _modelTransform);
@@ -344,7 +344,7 @@ public class ItemClassHeldEntity : ItemClass
 		}
 	}
 
-	// Token: 0x06003248 RID: 12872 RVA: 0x00146230 File Offset: 0x00144430
+	// Token: 0x0600325D RID: 12893 RVA: 0x00146790 File Offset: 0x00144990
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void cleanupWaypoints(EntityPlayerLocal epl)
 	{
@@ -369,19 +369,19 @@ public class ItemClassHeldEntity : ItemClass
 		epl.SetCVar(ItemClassHeldEntity.CVarLastDroppedEntityId, -1f);
 	}
 
-	// Token: 0x06003249 RID: 12873 RVA: 0x00146338 File Offset: 0x00144538
+	// Token: 0x0600325E RID: 12894 RVA: 0x00146898 File Offset: 0x00144A98
 	public static void CheckSpawnValues(EntityPlayerLocal epl)
 	{
 		ItemClassHeldEntity.cleanupWaypoints(epl);
 	}
 
-	// Token: 0x0600324A RID: 12874 RVA: 0x00146338 File Offset: 0x00144538
+	// Token: 0x0600325F RID: 12895 RVA: 0x00146898 File Offset: 0x00144A98
 	public static void CleanupOnPlayerRemove(EntityPlayerLocal epl)
 	{
 		ItemClassHeldEntity.cleanupWaypoints(epl);
 	}
 
-	// Token: 0x0600324B RID: 12875 RVA: 0x00146340 File Offset: 0x00144540
+	// Token: 0x06003260 RID: 12896 RVA: 0x001468A0 File Offset: 0x00144AA0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void waitForBuff(EntityPlayerLocal epl)
 	{
@@ -391,7 +391,7 @@ public class ItemClassHeldEntity : ItemClass
 		}
 	}
 
-	// Token: 0x0600324C RID: 12876 RVA: 0x00146365 File Offset: 0x00144565
+	// Token: 0x06003261 RID: 12897 RVA: 0x001468C5 File Offset: 0x00144AC5
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public IEnumerator waitForBuffCoroutine()
 	{
@@ -429,170 +429,170 @@ public class ItemClassHeldEntity : ItemClass
 		yield break;
 	}
 
-	// Token: 0x04002774 RID: 10100
+	// Token: 0x0400277C RID: 10108
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cMaxFreakLevel = 10;
 
-	// Token: 0x04002775 RID: 10101
+	// Token: 0x0400277D RID: 10109
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float RunModifier = 3f;
 
-	// Token: 0x04002776 RID: 10102
+	// Token: 0x0400277E RID: 10110
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float SneakModifier = -0.1f;
 
-	// Token: 0x04002777 RID: 10103
+	// Token: 0x0400277F RID: 10111
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float DecayModifier = 1f;
 
-	// Token: 0x04002778 RID: 10104
+	// Token: 0x04002780 RID: 10112
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float FreakoutTime = 5000f;
 
-	// Token: 0x04002779 RID: 10105
+	// Token: 0x04002781 RID: 10113
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int StressMaxLevel = 10;
 
-	// Token: 0x0400277A RID: 10106
+	// Token: 0x04002782 RID: 10114
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string PickupPlayerBuff;
 
-	// Token: 0x0400277B RID: 10107
+	// Token: 0x04002783 RID: 10115
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string PickedUpEntityName;
 
-	// Token: 0x0400277C RID: 10108
+	// Token: 0x04002784 RID: 10116
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string PickedUpAltEntityName;
 
-	// Token: 0x0400277D RID: 10109
+	// Token: 0x04002785 RID: 10117
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string PickupSound = "chickenpickupdrop";
 
-	// Token: 0x0400277E RID: 10110
+	// Token: 0x04002786 RID: 10118
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string DropSound = "chickenpickupdrop";
 
-	// Token: 0x0400277F RID: 10111
+	// Token: 0x04002787 RID: 10119
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string DropSoundMaxStress = "chickenpickupdrop";
 
-	// Token: 0x04002780 RID: 10112
+	// Token: 0x04002788 RID: 10120
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string StressSound = "";
 
-	// Token: 0x04002781 RID: 10113
+	// Token: 0x04002789 RID: 10121
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string MaxStressSound = "";
 
-	// Token: 0x04002782 RID: 10114
+	// Token: 0x0400278A RID: 10122
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string PickupStressTimer = "stressTimer";
 
-	// Token: 0x04002783 RID: 10115
+	// Token: 0x0400278B RID: 10123
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string DropEntityBuff;
 
-	// Token: 0x04002784 RID: 10116
+	// Token: 0x0400278C RID: 10124
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string FullStressEvent = "";
 
-	// Token: 0x04002785 RID: 10117
+	// Token: 0x0400278D RID: 10125
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float FullStressDropStress = 40000f;
 
-	// Token: 0x04002786 RID: 10118
-	public static string CVarEntityStress = "%stressAmount";
-
-	// Token: 0x04002787 RID: 10119
-	[PublicizedFrom(EAccessModifier.Protected)]
-	public static string PropFreakoutTime = "FreakoutTime";
-
-	// Token: 0x04002788 RID: 10120
-	[PublicizedFrom(EAccessModifier.Protected)]
-	public static string PropStressMaxLevel = "StressMaxLevel";
-
-	// Token: 0x04002789 RID: 10121
-	[PublicizedFrom(EAccessModifier.Protected)]
-	public static string PropSneakModifier = "SneakModifier";
-
-	// Token: 0x0400278A RID: 10122
-	[PublicizedFrom(EAccessModifier.Protected)]
-	public static string PropRunModifier = "RunModifier";
-
-	// Token: 0x0400278B RID: 10123
-	[PublicizedFrom(EAccessModifier.Protected)]
-	public static string PropDecayModifier = "DecayModifier";
-
-	// Token: 0x0400278C RID: 10124
-	[PublicizedFrom(EAccessModifier.Protected)]
-	public static string PropPickedUpEntityName = "PickedUpEntityName";
-
-	// Token: 0x0400278D RID: 10125
-	[PublicizedFrom(EAccessModifier.Protected)]
-	public static string PropPickedUpAltEntityName = "PickedUpAltEntityName";
-
 	// Token: 0x0400278E RID: 10126
-	[PublicizedFrom(EAccessModifier.Protected)]
-	public static string PropPickupStressCvar = "PickupStressCVar";
+	public static string CVarEntityStress = "%stressAmount";
 
 	// Token: 0x0400278F RID: 10127
 	[PublicizedFrom(EAccessModifier.Protected)]
-	public static string PropPickupSound = "PickupSound";
+	public static string PropFreakoutTime = "FreakoutTime";
 
 	// Token: 0x04002790 RID: 10128
 	[PublicizedFrom(EAccessModifier.Protected)]
-	public static string PropDropSound = "DropSound";
+	public static string PropStressMaxLevel = "StressMaxLevel";
 
 	// Token: 0x04002791 RID: 10129
 	[PublicizedFrom(EAccessModifier.Protected)]
-	public static string PropDropSoundMaxStress = "DropSoundMaxStress";
+	public static string PropSneakModifier = "SneakModifier";
 
 	// Token: 0x04002792 RID: 10130
 	[PublicizedFrom(EAccessModifier.Protected)]
-	public static string PropStressSound = "StressSound";
+	public static string PropRunModifier = "RunModifier";
 
 	// Token: 0x04002793 RID: 10131
 	[PublicizedFrom(EAccessModifier.Protected)]
-	public static string PropMaxStressSound = "MaxStressSound";
+	public static string PropDecayModifier = "DecayModifier";
 
 	// Token: 0x04002794 RID: 10132
 	[PublicizedFrom(EAccessModifier.Protected)]
-	public static string PropPickupPlayerBuff = "PickupPlayerBuff";
+	public static string PropPickedUpEntityName = "PickedUpEntityName";
 
 	// Token: 0x04002795 RID: 10133
 	[PublicizedFrom(EAccessModifier.Protected)]
-	public static string PropDropEntityBuff = "DropEntityBuff";
+	public static string PropPickedUpAltEntityName = "PickedUpAltEntityName";
 
 	// Token: 0x04002796 RID: 10134
 	[PublicizedFrom(EAccessModifier.Protected)]
-	public static string PropFullStressEvent = "FullStressEvent";
+	public static string PropPickupStressCvar = "PickupStressCVar";
 
 	// Token: 0x04002797 RID: 10135
 	[PublicizedFrom(EAccessModifier.Protected)]
-	public static string PropFullStressDropStress = "FullStressDropStress";
+	public static string PropPickupSound = "PickupSound";
 
 	// Token: 0x04002798 RID: 10136
 	[PublicizedFrom(EAccessModifier.Protected)]
-	public static string PropEntityStressCVar = "EntityStressCVar";
+	public static string PropDropSound = "DropSound";
 
 	// Token: 0x04002799 RID: 10137
 	[PublicizedFrom(EAccessModifier.Protected)]
-	public string CVarLastHeldEntitySlot = "_lastHeldEntitySlot";
+	public static string PropDropSoundMaxStress = "DropSoundMaxStress";
 
 	// Token: 0x0400279A RID: 10138
 	[PublicizedFrom(EAccessModifier.Protected)]
-	public string CVarIsFullStress = ".isFullStress";
+	public static string PropStressSound = "StressSound";
 
 	// Token: 0x0400279B RID: 10139
 	[PublicizedFrom(EAccessModifier.Protected)]
-	public string CVarUseAltVersion = ".UseAltEntity";
+	public static string PropMaxStressSound = "MaxStressSound";
 
 	// Token: 0x0400279C RID: 10140
 	[PublicizedFrom(EAccessModifier.Protected)]
-	public static string CVarLastDroppedEntityId = "_lastDroppedEntityId";
+	public static string PropPickupPlayerBuff = "PickupPlayerBuff";
 
 	// Token: 0x0400279D RID: 10141
+	[PublicizedFrom(EAccessModifier.Protected)]
+	public static string PropDropEntityBuff = "DropEntityBuff";
+
+	// Token: 0x0400279E RID: 10142
+	[PublicizedFrom(EAccessModifier.Protected)]
+	public static string PropFullStressEvent = "FullStressEvent";
+
+	// Token: 0x0400279F RID: 10143
+	[PublicizedFrom(EAccessModifier.Protected)]
+	public static string PropFullStressDropStress = "FullStressDropStress";
+
+	// Token: 0x040027A0 RID: 10144
+	[PublicizedFrom(EAccessModifier.Protected)]
+	public static string PropEntityStressCVar = "EntityStressCVar";
+
+	// Token: 0x040027A1 RID: 10145
+	[PublicizedFrom(EAccessModifier.Protected)]
+	public string CVarLastHeldEntitySlot = "_lastHeldEntitySlot";
+
+	// Token: 0x040027A2 RID: 10146
+	[PublicizedFrom(EAccessModifier.Protected)]
+	public string CVarIsFullStress = ".isFullStress";
+
+	// Token: 0x040027A3 RID: 10147
+	[PublicizedFrom(EAccessModifier.Protected)]
+	public string CVarUseAltVersion = ".UseAltEntity";
+
+	// Token: 0x040027A4 RID: 10148
+	[PublicizedFrom(EAccessModifier.Protected)]
+	public static string CVarLastDroppedEntityId = "_lastDroppedEntityId";
+
+	// Token: 0x040027A5 RID: 10149
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color darkerRed = new Color32(100, 0, 0, byte.MaxValue);
 }

@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020007CD RID: 1997
+// Token: 0x020007CE RID: 1998
 [Preserve]
 public class NetPackageDamageEntity : NetPackage
 {
-	// Token: 0x06003B34 RID: 15156 RVA: 0x0017E708 File Offset: 0x0017C908
+	// Token: 0x06003B53 RID: 15187 RVA: 0x0017EFB4 File Offset: 0x0017D1B4
 	public NetPackageDamageEntity Setup(int _targetEntityId, DamageResponse _dmResponse)
 	{
 		this.entityId = _targetEntityId;
@@ -53,7 +53,7 @@ public class NetPackageDamageEntity : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003B35 RID: 15157 RVA: 0x0017E978 File Offset: 0x0017CB78
+	// Token: 0x06003B54 RID: 15188 RVA: 0x0017F224 File Offset: 0x0017D424
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.entityId = _reader.ReadInt32();
@@ -91,7 +91,7 @@ public class NetPackageDamageEntity : NetPackage
 		}
 	}
 
-	// Token: 0x06003B36 RID: 15158 RVA: 0x0017EB1C File Offset: 0x0017CD1C
+	// Token: 0x06003B55 RID: 15189 RVA: 0x0017F3C8 File Offset: 0x0017D5C8
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -130,7 +130,7 @@ public class NetPackageDamageEntity : NetPackage
 		}
 	}
 
-	// Token: 0x06003B37 RID: 15159 RVA: 0x0017ECD4 File Offset: 0x0017CED4
+	// Token: 0x06003B56 RID: 15190 RVA: 0x0017F580 File Offset: 0x0017D780
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -190,143 +190,143 @@ public class NetPackageDamageEntity : NetPackage
 		}
 	}
 
-	// Token: 0x04003025 RID: 12325
+	// Token: 0x04003037 RID: 12343
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int entityId;
 
-	// Token: 0x04003026 RID: 12326
+	// Token: 0x04003038 RID: 12344
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cFlagsCanHitSpecialBodyParts = 1;
 
-	// Token: 0x04003027 RID: 12327
+	// Token: 0x04003039 RID: 12345
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cFlagsCrippleLegs = 2;
 
-	// Token: 0x04003028 RID: 12328
+	// Token: 0x0400303A RID: 12346
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cFlagsCritical = 4;
 
-	// Token: 0x04003029 RID: 12329
+	// Token: 0x0400303B RID: 12347
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cFlagsDismember = 8;
 
-	// Token: 0x0400302A RID: 12330
+	// Token: 0x0400303C RID: 12348
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cFlagsFatal = 16;
 
-	// Token: 0x0400302B RID: 12331
+	// Token: 0x0400303D RID: 12349
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cFlagsFromBuff = 32;
 
-	// Token: 0x0400302C RID: 12332
+	// Token: 0x0400303E RID: 12350
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cFlagsIgnoreConsecutiveDamages = 64;
 
-	// Token: 0x0400302D RID: 12333
+	// Token: 0x0400303F RID: 12351
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cFlagsIgnorePartyShare = 128;
 
-	// Token: 0x0400302E RID: 12334
+	// Token: 0x04003040 RID: 12352
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cFlagsPainHit = 256;
 
-	// Token: 0x0400302F RID: 12335
+	// Token: 0x04003041 RID: 12353
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cFlagsTurnIntoCrawler = 512;
 
-	// Token: 0x04003030 RID: 12336
+	// Token: 0x04003042 RID: 12354
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cFlagsTrapKillXP = 1024;
 
-	// Token: 0x04003031 RID: 12337
+	// Token: 0x04003043 RID: 12355
 	[PublicizedFrom(EAccessModifier.Private)]
 	public uint flags;
 
-	// Token: 0x04003032 RID: 12338
+	// Token: 0x04003044 RID: 12356
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int attackerEntityId;
 
-	// Token: 0x04003033 RID: 12339
+	// Token: 0x04003045 RID: 12357
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EnumDamageSource damageSrc;
 
-	// Token: 0x04003034 RID: 12340
+	// Token: 0x04003046 RID: 12358
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EnumDamageTypes damageTyp;
 
-	// Token: 0x04003035 RID: 12341
+	// Token: 0x04003047 RID: 12359
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ushort strength;
 
-	// Token: 0x04003036 RID: 12342
+	// Token: 0x04003048 RID: 12360
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int hitDirection;
 
-	// Token: 0x04003037 RID: 12343
+	// Token: 0x04003049 RID: 12361
 	[PublicizedFrom(EAccessModifier.Private)]
 	public short hitBodyPart;
 
-	// Token: 0x04003038 RID: 12344
+	// Token: 0x0400304A RID: 12362
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int movementState;
 
-	// Token: 0x04003039 RID: 12345
+	// Token: 0x0400304B RID: 12363
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 dirV;
 
-	// Token: 0x0400303A RID: 12346
+	// Token: 0x0400304C RID: 12364
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i blockPos;
 
-	// Token: 0x0400303B RID: 12347
+	// Token: 0x0400304D RID: 12365
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string hitTransformName;
 
-	// Token: 0x0400303C RID: 12348
+	// Token: 0x0400304E RID: 12366
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 hitTransformPosition;
 
-	// Token: 0x0400303D RID: 12349
+	// Token: 0x0400304F RID: 12367
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector2 uvHit;
 
-	// Token: 0x0400303E RID: 12350
+	// Token: 0x04003050 RID: 12368
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float damageMultiplier;
 
-	// Token: 0x0400303F RID: 12351
+	// Token: 0x04003051 RID: 12369
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float random;
 
-	// Token: 0x04003040 RID: 12352
+	// Token: 0x04003052 RID: 12370
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte bonusDamageType;
 
-	// Token: 0x04003041 RID: 12353
+	// Token: 0x04003053 RID: 12371
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte StunType;
 
-	// Token: 0x04003042 RID: 12354
+	// Token: 0x04003054 RID: 12372
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float StunDuration;
 
-	// Token: 0x04003043 RID: 12355
+	// Token: 0x04003055 RID: 12373
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EquipmentSlots ArmorSlot;
 
-	// Token: 0x04003044 RID: 12356
+	// Token: 0x04003056 RID: 12374
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EquipmentSlotGroups ArmorSlotGroup;
 
-	// Token: 0x04003045 RID: 12357
+	// Token: 0x04003057 RID: 12375
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int ArmorDamage;
 
-	// Token: 0x04003046 RID: 12358
+	// Token: 0x04003058 RID: 12376
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemValue attackingItem;
 
-	// Token: 0x04003047 RID: 12359
+	// Token: 0x04003059 RID: 12377
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float KillXPScale;
 }

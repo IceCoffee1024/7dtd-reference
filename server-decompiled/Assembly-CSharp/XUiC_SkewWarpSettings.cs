@@ -2,12 +2,12 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02001062 RID: 4194
+// Token: 0x02001064 RID: 4196
 [Preserve]
 public class XUiC_SkewWarpSettings : XUiC_SignWarpSettings
 {
-	// Token: 0x17000F98 RID: 3992
-	// (get) Token: 0x060084A7 RID: 33959 RVA: 0x0032A47C File Offset: 0x0032867C
+	// Token: 0x17000F9B RID: 3995
+	// (get) Token: 0x060084CD RID: 33997 RVA: 0x0032BDA4 File Offset: 0x00329FA4
 	public override SignData.SignWarp CurrentWarp
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -17,7 +17,7 @@ public class XUiC_SkewWarpSettings : XUiC_SignWarpSettings
 		}
 	}
 
-	// Token: 0x060084A8 RID: 33960 RVA: 0x0032A484 File Offset: 0x00328684
+	// Token: 0x060084CE RID: 33998 RVA: 0x0032BDAC File Offset: 0x00329FAC
 	public override void Init()
 	{
 		base.Init();
@@ -42,7 +42,7 @@ public class XUiC_SkewWarpSettings : XUiC_SignWarpSettings
 		base.SetDefaultValue("cbxRotation", skewWarp.rotation);
 	}
 
-	// Token: 0x060084A9 RID: 33961 RVA: 0x0032A590 File Offset: 0x00328790
+	// Token: 0x060084CF RID: 33999 RVA: 0x0032BEB8 File Offset: 0x0032A0B8
 	public override void SetWarp(SignData.SignWarp warp)
 	{
 		this.currentWarp = warp as SignData.SkewWarp;
@@ -58,7 +58,7 @@ public class XUiC_SkewWarpSettings : XUiC_SignWarpSettings
 		this.cbxRotation.Value = (double)this.currentWarp.rotation;
 	}
 
-	// Token: 0x060084AA RID: 33962 RVA: 0x0032A640 File Offset: 0x00328840
+	// Token: 0x060084D0 RID: 34000 RVA: 0x0032BF68 File Offset: 0x0032A168
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnValueChangedGeneric(string _changeDescription)
 	{
@@ -81,19 +81,19 @@ public class XUiC_SkewWarpSettings : XUiC_SignWarpSettings
 		onLayerSettingsChanged();
 	}
 
-	// Token: 0x04006281 RID: 25217
+	// Token: 0x04006296 RID: 25238
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SignData.SkewWarp currentWarp;
 
-	// Token: 0x04006282 RID: 25218
+	// Token: 0x04006297 RID: 25239
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxSkewX;
 
-	// Token: 0x04006283 RID: 25219
+	// Token: 0x04006298 RID: 25240
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxSkewY;
 
-	// Token: 0x04006284 RID: 25220
+	// Token: 0x04006299 RID: 25241
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxRotation;
 }

@@ -1,18 +1,18 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020007FB RID: 2043
+// Token: 0x020007FC RID: 2044
 [Preserve]
 public class NetPackageEntityTeleport : NetPackageEntityPosAndRot
 {
-	// Token: 0x06003C22 RID: 15394 RVA: 0x0018204D File Offset: 0x0018024D
+	// Token: 0x06003C41 RID: 15425 RVA: 0x001828F9 File Offset: 0x00180AF9
 	public new NetPackageEntityTeleport Setup(Entity _entity)
 	{
 		base.Setup(_entity);
 		return this;
 	}
 
-	// Token: 0x06003C23 RID: 15395 RVA: 0x00182058 File Offset: 0x00180258
+	// Token: 0x06003C42 RID: 15426 RVA: 0x00182904 File Offset: 0x00180B04
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)

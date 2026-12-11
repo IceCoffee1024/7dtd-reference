@@ -5,10 +5,10 @@ using System.Globalization;
 using System.Xml;
 using System.Xml.Linq;
 
-// Token: 0x02000D21 RID: 3361
+// Token: 0x02000D22 RID: 3362
 public class EntityGroupsFromXml
 {
-	// Token: 0x06006600 RID: 26112 RVA: 0x00282BB0 File Offset: 0x00280DB0
+	// Token: 0x06006621 RID: 26145 RVA: 0x00283F28 File Offset: 0x00282128
 	public static IEnumerator LoadEntityGroups(XmlFile _xmlFile)
 	{
 		XElement root = _xmlFile.XmlDoc.Root;
@@ -29,7 +29,7 @@ public class EntityGroupsFromXml
 		yield break;
 	}
 
-	// Token: 0x06006601 RID: 26113 RVA: 0x00282BC0 File Offset: 0x00280DC0
+	// Token: 0x06006622 RID: 26146 RVA: 0x00283F38 File Offset: 0x00282138
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void parseGroup(XElement _elementGroup, ref int _count)
 	{
@@ -66,7 +66,7 @@ public class EntityGroupsFromXml
 		}
 	}
 
-	// Token: 0x06006602 RID: 26114 RVA: 0x00282CE0 File Offset: 0x00280EE0
+	// Token: 0x06006623 RID: 26147 RVA: 0x00284058 File Offset: 0x00282258
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void parseTextBasedList(string _nodeText, List<SEntityClassAndProb> _targetList, ref float _totalProb, ref int _count)
 	{
@@ -108,7 +108,7 @@ public class EntityGroupsFromXml
 		}
 	}
 
-	// Token: 0x06006603 RID: 26115 RVA: 0x00282D94 File Offset: 0x00280F94
+	// Token: 0x06006624 RID: 26148 RVA: 0x0028410C File Offset: 0x0028230C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void parseElementBased(XElement _entityElement, string _groupName, List<SEntityClassAndProb> _targetList, ref float _totalProb, ref int _count)
 	{
@@ -130,7 +130,7 @@ public class EntityGroupsFromXml
 		EntityGroupsFromXml.addEntity(text, num, _targetList, ref _totalProb, ref _count);
 	}
 
-	// Token: 0x06006604 RID: 26116 RVA: 0x00282E44 File Offset: 0x00281044
+	// Token: 0x06006625 RID: 26149 RVA: 0x002841BC File Offset: 0x002823BC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void addEntity(string _entityName, float _prob, List<SEntityClassAndProb> _targetList, ref float _totalProb, ref int _count)
 	{

@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x020008B2 RID: 2226
+// Token: 0x020008B3 RID: 2227
 public readonly struct WorldAddress
 {
-	// Token: 0x06003FFB RID: 16379 RVA: 0x00192E19 File Offset: 0x00191019
+	// Token: 0x0600401A RID: 16410 RVA: 0x00193715 File Offset: 0x00191915
 	[PublicizedFrom(EAccessModifier.Private)]
 	public WorldAddress(WorldAddress.WorldObjectType _type, Vector3i _pos, string _featureName, int _entityId)
 	{
@@ -13,7 +13,7 @@ public readonly struct WorldAddress
 		this.entityId = _entityId;
 	}
 
-	// Token: 0x06003FFC RID: 16380 RVA: 0x00192E38 File Offset: 0x00191038
+	// Token: 0x0600401B RID: 16411 RVA: 0x00193734 File Offset: 0x00191934
 	public static WorldAddress Create(IHasWorldAddress _target)
 	{
 		if (_target == null)
@@ -23,25 +23,25 @@ public readonly struct WorldAddress
 		return _target.GetAddress();
 	}
 
-	// Token: 0x06003FFD RID: 16381 RVA: 0x00192E58 File Offset: 0x00191058
+	// Token: 0x0600401C RID: 16412 RVA: 0x00193754 File Offset: 0x00191954
 	public static WorldAddress CreateForTileEntity(Vector3i _pos)
 	{
 		return new WorldAddress(WorldAddress.WorldObjectType.TileEntity, _pos, null, -1);
 	}
 
-	// Token: 0x06003FFE RID: 16382 RVA: 0x00192E63 File Offset: 0x00191063
+	// Token: 0x0600401D RID: 16413 RVA: 0x0019375F File Offset: 0x0019195F
 	public static WorldAddress CreateForTEFeature(Vector3i _pos, string _featureName)
 	{
 		return new WorldAddress(WorldAddress.WorldObjectType.TEFeature, _pos, _featureName ?? string.Empty, -1);
 	}
 
-	// Token: 0x06003FFF RID: 16383 RVA: 0x00192E77 File Offset: 0x00191077
+	// Token: 0x0600401E RID: 16414 RVA: 0x00193773 File Offset: 0x00191973
 	public static WorldAddress CreateForEntity(int _entityId)
 	{
 		return new WorldAddress(WorldAddress.WorldObjectType.Entity, Vector3i.zero, null, _entityId);
 	}
 
-	// Token: 0x06004000 RID: 16384 RVA: 0x00192E88 File Offset: 0x00191088
+	// Token: 0x0600401F RID: 16415 RVA: 0x00193784 File Offset: 0x00191984
 	public T Resolve<T>() where T : class, IHasWorldAddress
 	{
 		object obj = null;
@@ -86,7 +86,7 @@ public readonly struct WorldAddress
 		return default(T);
 	}
 
-	// Token: 0x06004001 RID: 16385 RVA: 0x0019302C File Offset: 0x0019122C
+	// Token: 0x06004020 RID: 16416 RVA: 0x00193928 File Offset: 0x00191B28
 	public void Write(PooledBinaryWriter _bw)
 	{
 		_bw.Write((byte)this.type);
@@ -107,7 +107,7 @@ public readonly struct WorldAddress
 		}
 	}
 
-	// Token: 0x06004002 RID: 16386 RVA: 0x0019309C File Offset: 0x0019129C
+	// Token: 0x06004021 RID: 16417 RVA: 0x00193998 File Offset: 0x00191B98
 	public static WorldAddress Read(PooledBinaryReader _br)
 	{
 		WorldAddress.WorldObjectType worldObjectType = (WorldAddress.WorldObjectType)_br.ReadByte();
@@ -130,32 +130,32 @@ public readonly struct WorldAddress
 		}
 	}
 
-	// Token: 0x040033E9 RID: 13289
+	// Token: 0x040033FB RID: 13307
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly WorldAddress.WorldObjectType type;
 
-	// Token: 0x040033EA RID: 13290
+	// Token: 0x040033FC RID: 13308
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Vector3i pos;
 
-	// Token: 0x040033EB RID: 13291
+	// Token: 0x040033FD RID: 13309
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly string featureName;
 
-	// Token: 0x040033EC RID: 13292
+	// Token: 0x040033FE RID: 13310
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly int entityId;
 
-	// Token: 0x020008B3 RID: 2227
+	// Token: 0x020008B4 RID: 2228
 	public enum WorldObjectType : byte
 	{
-		// Token: 0x040033EE RID: 13294
+		// Token: 0x04003400 RID: 13312
 		None,
-		// Token: 0x040033EF RID: 13295
+		// Token: 0x04003401 RID: 13313
 		TileEntity,
-		// Token: 0x040033F0 RID: 13296
+		// Token: 0x04003402 RID: 13314
 		TEFeature,
-		// Token: 0x040033F1 RID: 13297
+		// Token: 0x04003403 RID: 13315
 		Entity
 	}
 }

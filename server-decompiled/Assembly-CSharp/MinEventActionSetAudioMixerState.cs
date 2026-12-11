@@ -2,29 +2,29 @@
 using System.Xml.Linq;
 using UnityEngine.Scripting;
 
-// Token: 0x020006FA RID: 1786
+// Token: 0x020006F9 RID: 1785
 [Preserve]
 public class MinEventActionSetAudioMixerState : MinEventActionTargetedBase
 {
-	// Token: 0x17000593 RID: 1427
-	// (get) Token: 0x060036EE RID: 14062 RVA: 0x0016A20C File Offset: 0x0016840C
-	// (set) Token: 0x060036EF RID: 14063 RVA: 0x0016A214 File Offset: 0x00168414
+	// Token: 0x17000592 RID: 1426
+	// (get) Token: 0x06003706 RID: 14086 RVA: 0x0016A808 File Offset: 0x00168A08
+	// (set) Token: 0x06003707 RID: 14087 RVA: 0x0016A810 File Offset: 0x00168A10
 	public MinEventActionSetAudioMixerState.AudioMixerStates State
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x17000594 RID: 1428
-	// (get) Token: 0x060036F0 RID: 14064 RVA: 0x0016A21D File Offset: 0x0016841D
-	// (set) Token: 0x060036F1 RID: 14065 RVA: 0x0016A225 File Offset: 0x00168425
+	// Token: 0x17000593 RID: 1427
+	// (get) Token: 0x06003708 RID: 14088 RVA: 0x0016A819 File Offset: 0x00168A19
+	// (set) Token: 0x06003709 RID: 14089 RVA: 0x0016A821 File Offset: 0x00168A21
 	public bool Value
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x060036F2 RID: 14066 RVA: 0x0016A230 File Offset: 0x00168430
+	// Token: 0x0600370A RID: 14090 RVA: 0x0016A82C File Offset: 0x00168A2C
 	public override void Execute(MinEventParams _params)
 	{
 		if (this.targets == null)
@@ -52,7 +52,7 @@ public class MinEventActionSetAudioMixerState : MinEventActionTargetedBase
 		}
 	}
 
-	// Token: 0x060036F3 RID: 14067 RVA: 0x0016A2A0 File Offset: 0x001684A0
+	// Token: 0x0600370B RID: 14091 RVA: 0x0016A89C File Offset: 0x00168A9C
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -74,12 +74,12 @@ public class MinEventActionSetAudioMixerState : MinEventActionTargetedBase
 		return flag;
 	}
 
-	// Token: 0x020006FB RID: 1787
+	// Token: 0x020006FA RID: 1786
 	public enum AudioMixerStates
 	{
-		// Token: 0x04002C29 RID: 11305
+		// Token: 0x04002C34 RID: 11316
 		Stunned,
-		// Token: 0x04002C2A RID: 11306
+		// Token: 0x04002C35 RID: 11317
 		Deafened
 	}
 }

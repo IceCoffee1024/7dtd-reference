@@ -4,18 +4,18 @@ using System.Globalization;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200098D RID: 2445
+// Token: 0x0200098E RID: 2446
 [Preserve]
 public class ObjectiveModifierTrackBlocks : BaseObjectiveModifier
 {
-	// Token: 0x060046CE RID: 18126 RVA: 0x001C0D96 File Offset: 0x001BEF96
+	// Token: 0x060046ED RID: 18157 RVA: 0x001C177E File Offset: 0x001BF97E
 	public override void AddHooks()
 	{
 		base.OwnerObjective.OwnerQuest.TrackingHelper.AddTrackingEntry(this);
 		QuestEventManager.Current.BlockChange += this.Current_BlockChange;
 	}
 
-	// Token: 0x060046CF RID: 18127 RVA: 0x001C0DC4 File Offset: 0x001BEFC4
+	// Token: 0x060046EE RID: 18158 RVA: 0x001C17AC File Offset: 0x001BF9AC
 	public override void RemoveHooks()
 	{
 		base.OwnerObjective.OwnerQuest.TrackingHelper.RemoveTrackingEntry(this);
@@ -28,7 +28,7 @@ public class ObjectiveModifierTrackBlocks : BaseObjectiveModifier
 		}
 	}
 
-	// Token: 0x060046D0 RID: 18128 RVA: 0x001C0E40 File Offset: 0x001BF040
+	// Token: 0x060046EF RID: 18159 RVA: 0x001C1828 File Offset: 0x001BFA28
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Current_BlockChange(Block blockOld, Block blockNew, Vector3i blockPos)
 	{
@@ -46,7 +46,7 @@ public class ObjectiveModifierTrackBlocks : BaseObjectiveModifier
 		}
 	}
 
-	// Token: 0x060046D1 RID: 18129 RVA: 0x001C0EB8 File Offset: 0x001BF0B8
+	// Token: 0x060046F0 RID: 18160 RVA: 0x001C18A0 File Offset: 0x001BFAA0
 	public void StartUpdate()
 	{
 		if (this.localPlayer == null)
@@ -59,7 +59,7 @@ public class ObjectiveModifierTrackBlocks : BaseObjectiveModifier
 		}
 	}
 
-	// Token: 0x060046D2 RID: 18130 RVA: 0x001C0F18 File Offset: 0x001BF118
+	// Token: 0x060046F1 RID: 18161 RVA: 0x001C1900 File Offset: 0x001BFB00
 	public void HandleTrack(Chunk c)
 	{
 		List<Vector3i> list;
@@ -79,7 +79,7 @@ public class ObjectiveModifierTrackBlocks : BaseObjectiveModifier
 		}
 	}
 
-	// Token: 0x060046D3 RID: 18131 RVA: 0x001C0FC4 File Offset: 0x001BF1C4
+	// Token: 0x060046F2 RID: 18162 RVA: 0x001C19AC File Offset: 0x001BFBAC
 	public void EndUpdate()
 	{
 		NavObjectManager instance = NavObjectManager.Instance;
@@ -93,7 +93,7 @@ public class ObjectiveModifierTrackBlocks : BaseObjectiveModifier
 		}
 	}
 
-	// Token: 0x060046D4 RID: 18132 RVA: 0x001C1028 File Offset: 0x001BF228
+	// Token: 0x060046F3 RID: 18163 RVA: 0x001C1A10 File Offset: 0x001BFC10
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void HandleAddTrackedBlock(Vector3i pos)
 	{
@@ -107,7 +107,7 @@ public class ObjectiveModifierTrackBlocks : BaseObjectiveModifier
 		this.TrackedBlocks.Add(new ObjectiveModifierTrackBlocks.TrackedBlock(pos, this.navObjectName));
 	}
 
-	// Token: 0x060046D5 RID: 18133 RVA: 0x001C1090 File Offset: 0x001BF290
+	// Token: 0x060046F4 RID: 18164 RVA: 0x001C1A78 File Offset: 0x001BFC78
 	public override void ParseProperties(DynamicProperties properties)
 	{
 		base.ParseProperties(properties);
@@ -125,7 +125,7 @@ public class ObjectiveModifierTrackBlocks : BaseObjectiveModifier
 		}
 	}
 
-	// Token: 0x060046D6 RID: 18134 RVA: 0x001C1128 File Offset: 0x001BF328
+	// Token: 0x060046F5 RID: 18165 RVA: 0x001C1B10 File Offset: 0x001BFD10
 	public override BaseObjectiveModifier Clone()
 	{
 		return new ObjectiveModifierTrackBlocks
@@ -136,38 +136,38 @@ public class ObjectiveModifierTrackBlocks : BaseObjectiveModifier
 		};
 	}
 
-	// Token: 0x04003927 RID: 14631
+	// Token: 0x04003939 RID: 14649
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string blockIndexName = "questTracked";
 
-	// Token: 0x04003928 RID: 14632
+	// Token: 0x0400393A RID: 14650
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string navObjectName = "quest_resource";
 
-	// Token: 0x04003929 RID: 14633
+	// Token: 0x0400393B RID: 14651
 	public float trackDistance = 20f;
 
-	// Token: 0x0400392A RID: 14634
+	// Token: 0x0400393C RID: 14652
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityPlayerLocal localPlayer;
 
-	// Token: 0x0400392B RID: 14635
+	// Token: 0x0400393D RID: 14653
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public List<ObjectiveModifierTrackBlocks.TrackedBlock> TrackedBlocks = new List<ObjectiveModifierTrackBlocks.TrackedBlock>();
 
-	// Token: 0x0400392C RID: 14636
+	// Token: 0x0400393E RID: 14654
 	public static string PropBlockIndexName = "block_index_name";
 
-	// Token: 0x0400392D RID: 14637
+	// Token: 0x0400393F RID: 14655
 	public static string PropNavObjectName = "nav_object";
 
-	// Token: 0x0400392E RID: 14638
+	// Token: 0x04003940 RID: 14656
 	public static string PropTrackDistance = "track_distance";
 
-	// Token: 0x0200098E RID: 2446
+	// Token: 0x0200098F RID: 2447
 	public class TrackedBlock
 	{
-		// Token: 0x060046D9 RID: 18137 RVA: 0x001C11A7 File Offset: 0x001BF3A7
+		// Token: 0x060046F8 RID: 18168 RVA: 0x001C1B8F File Offset: 0x001BFD8F
 		public TrackedBlock(Vector3i worldPos, string NavObjectName)
 		{
 			this.WorldPos = worldPos;
@@ -175,13 +175,13 @@ public class ObjectiveModifierTrackBlocks : BaseObjectiveModifier
 			this.KeepAlive = true;
 		}
 
-		// Token: 0x0400392F RID: 14639
+		// Token: 0x04003941 RID: 14657
 		public Vector3i WorldPos;
 
-		// Token: 0x04003930 RID: 14640
+		// Token: 0x04003942 RID: 14658
 		public NavObject NavObject;
 
-		// Token: 0x04003931 RID: 14641
+		// Token: 0x04003943 RID: 14659
 		public bool KeepAlive;
 	}
 }

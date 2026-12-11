@@ -5,14 +5,14 @@ using UnityEngine;
 // Token: 0x020000E4 RID: 228
 public class DismemberedPart
 {
-	// Token: 0x060005C2 RID: 1474 RVA: 0x00029663 File Offset: 0x00027863
+	// Token: 0x060005C1 RID: 1473 RVA: 0x000294AB File Offset: 0x000276AB
 	public void SetDetachedTransform(Transform _detach, Transform _group)
 	{
 		this.detachT = _detach;
 		this.detachRenderer = _group.GetComponentInChildren<MeshRenderer>();
 	}
 
-	// Token: 0x060005C3 RID: 1475 RVA: 0x00029678 File Offset: 0x00027878
+	// Token: 0x060005C2 RID: 1474 RVA: 0x000294C0 File Offset: 0x000276C0
 	public void FadeDetached(float value)
 	{
 		if (this.detachRenderer)
@@ -35,7 +35,7 @@ public class DismemberedPart
 		}
 	}
 
-	// Token: 0x060005C4 RID: 1476 RVA: 0x00029710 File Offset: 0x00027910
+	// Token: 0x060005C3 RID: 1475 RVA: 0x00029558 File Offset: 0x00027758
 	public DismemberedPart(DismemberedPartData _data, uint _bodyDamageFlag, EnumDamageTypes _damageType)
 	{
 		this.Data = _data;
@@ -43,8 +43,8 @@ public class DismemberedPart
 		this.damageType = _damageType;
 	}
 
-	// Token: 0x17000061 RID: 97
-	// (get) Token: 0x060005C5 RID: 1477 RVA: 0x00029764 File Offset: 0x00027964
+	// Token: 0x17000060 RID: 96
+	// (get) Token: 0x060005C4 RID: 1476 RVA: 0x000295AC File Offset: 0x000277AC
 	public string prefabPath
 	{
 		get
@@ -53,7 +53,7 @@ public class DismemberedPart
 		}
 	}
 
-	// Token: 0x060005C6 RID: 1478 RVA: 0x00029774 File Offset: 0x00027974
+	// Token: 0x060005C5 RID: 1477 RVA: 0x000295BC File Offset: 0x000277BC
 	public void Update()
 	{
 		this.elapsedTime += Time.deltaTime;
@@ -83,7 +83,7 @@ public class DismemberedPart
 		}
 	}
 
-	// Token: 0x060005C7 RID: 1479 RVA: 0x0002987E File Offset: 0x00027A7E
+	// Token: 0x060005C6 RID: 1478 RVA: 0x000296C6 File Offset: 0x000278C6
 	public void Hide()
 	{
 		if (this.prefabT)
@@ -92,7 +92,7 @@ public class DismemberedPart
 		}
 	}
 
-	// Token: 0x060005C8 RID: 1480 RVA: 0x0002989E File Offset: 0x00027A9E
+	// Token: 0x060005C7 RID: 1479 RVA: 0x000296E6 File Offset: 0x000278E6
 	public void CleanupDetached()
 	{
 		if (this.detachT)

@@ -2,13 +2,13 @@
 
 namespace Audio
 {
-	// Token: 0x02001B73 RID: 7027
+	// Token: 0x02001B85 RID: 7045
 	public struct LoopingPair
 	{
-		// Token: 0x0400A03D RID: 41021
+		// Token: 0x0400A0A8 RID: 41128
 		public SourceGameObjectPair sgoBegin;
 
-		// Token: 0x0400A03E RID: 41022
+		// Token: 0x0400A0A9 RID: 41129
 		public SourceGameObjectPair sgoLoop;
 	}
 }

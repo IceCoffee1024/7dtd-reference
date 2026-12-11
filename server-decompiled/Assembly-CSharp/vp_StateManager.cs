@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02001570 RID: 5488
+// Token: 0x02001575 RID: 5493
 [Preserve]
 public class vp_StateManager
 {
-	// Token: 0x0600ABD9 RID: 43993 RVA: 0x00402EF0 File Offset: 0x004010F0
+	// Token: 0x0600AC12 RID: 44050 RVA: 0x004056D0 File Offset: 0x004038D0
 	public vp_StateManager(vp_Component component, List<vp_State> states)
 	{
 		this.m_States = states;
@@ -48,7 +48,7 @@ public class vp_StateManager
 		this.m_DefaultId = this.m_States.Count - 1;
 	}
 
-	// Token: 0x0600ABDA RID: 43994 RVA: 0x00403088 File Offset: 0x00401288
+	// Token: 0x0600AC13 RID: 44051 RVA: 0x00405868 File Offset: 0x00403A68
 	public void ImposeBlockingList(vp_State blocker)
 	{
 		if (blocker == null)
@@ -69,7 +69,7 @@ public class vp_StateManager
 		}
 	}
 
-	// Token: 0x0600ABDB RID: 43995 RVA: 0x004030FC File Offset: 0x004012FC
+	// Token: 0x0600AC14 RID: 44052 RVA: 0x004058DC File Offset: 0x00403ADC
 	public void RelaxBlockingList(vp_State blocker)
 	{
 		if (blocker == null)
@@ -90,7 +90,7 @@ public class vp_StateManager
 		}
 	}
 
-	// Token: 0x0600ABDC RID: 43996 RVA: 0x00403170 File Offset: 0x00401370
+	// Token: 0x0600AC15 RID: 44053 RVA: 0x00405950 File Offset: 0x00403B50
 	public void SetState(string state, bool setEnabled = true)
 	{
 		if (!vp_StateManager.AppPlaying())
@@ -111,7 +111,7 @@ public class vp_StateManager
 		this.m_Component.Refresh();
 	}
 
-	// Token: 0x0600ABDD RID: 43997 RVA: 0x004031E0 File Offset: 0x004013E0
+	// Token: 0x0600AC16 RID: 44054 RVA: 0x004059C0 File Offset: 0x00403BC0
 	public void Reset()
 	{
 		if (!vp_StateManager.AppPlaying())
@@ -127,7 +127,7 @@ public class vp_StateManager
 		this.CombineStates();
 	}
 
-	// Token: 0x0600ABDE RID: 43998 RVA: 0x00403264 File Offset: 0x00401464
+	// Token: 0x0600AC17 RID: 44055 RVA: 0x00405A44 File Offset: 0x00403C44
 	public void CombineStates()
 	{
 		for (int i = this.m_States.Count - 1; i > -1; i--)
@@ -139,45 +139,45 @@ public class vp_StateManager
 		}
 	}
 
-	// Token: 0x0600ABDF RID: 43999 RVA: 0x00403325 File Offset: 0x00401525
+	// Token: 0x0600AC18 RID: 44056 RVA: 0x00405B05 File Offset: 0x00403D05
 	public bool IsEnabled(string state)
 	{
 		return vp_StateManager.AppPlaying() && this.m_StateIds.TryGetValue(state, out this.m_TargetId) && this.m_States[this.m_TargetId].Enabled;
 	}
 
-	// Token: 0x0600ABE0 RID: 44000 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x0600AC19 RID: 44057 RVA: 0x0001FF61 File Offset: 0x0001E161
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool AppPlaying()
 	{
 		return true;
 	}
 
-	// Token: 0x04007FAB RID: 32683
+	// Token: 0x04007FCF RID: 32719
 	[PublicizedFrom(EAccessModifier.Private)]
 	public vp_Component m_Component;
 
-	// Token: 0x04007FAC RID: 32684
+	// Token: 0x04007FD0 RID: 32720
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public List<vp_State> m_States;
 
-	// Token: 0x04007FAD RID: 32685
+	// Token: 0x04007FD1 RID: 32721
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<string, int> m_StateIds;
 
-	// Token: 0x04007FAE RID: 32686
+	// Token: 0x04007FD2 RID: 32722
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string m_AppNotPlayingMessage = "Error: StateManager can only be accessed while application is playing.";
 
-	// Token: 0x04007FAF RID: 32687
+	// Token: 0x04007FD3 RID: 32723
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string m_DefaultStateNoDisableMessage = "Warning: The 'Default' state cannot be disabled.";
 
-	// Token: 0x04007FB0 RID: 32688
+	// Token: 0x04007FD4 RID: 32724
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int m_DefaultId;
 
-	// Token: 0x04007FB1 RID: 32689
+	// Token: 0x04007FD5 RID: 32725
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int m_TargetId;
 }

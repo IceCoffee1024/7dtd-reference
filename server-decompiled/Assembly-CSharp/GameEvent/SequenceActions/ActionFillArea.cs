@@ -5,12 +5,12 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019DE RID: 6622
+	// Token: 0x020019F0 RID: 6640
 	[Preserve]
 	public class ActionFillArea : BaseAction
 	{
-		// Token: 0x1700198A RID: 6538
-		// (get) Token: 0x0600CAEE RID: 51950 RVA: 0x004A0E39 File Offset: 0x0049F039
+		// Token: 0x170019A0 RID: 6560
+		// (get) Token: 0x0600CB5E RID: 52062 RVA: 0x004A4149 File Offset: 0x004A2349
 		public string ModifiedName
 		{
 			[PublicizedFrom(EAccessModifier.Protected)]
@@ -20,7 +20,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CAEF RID: 51951 RVA: 0x004A0E48 File Offset: 0x0049F048
+		// Token: 0x0600CB5F RID: 52063 RVA: 0x004A4158 File Offset: 0x004A2358
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override string ParseTextElement(string element)
 		{
@@ -35,7 +35,7 @@ namespace GameEvent.SequenceActions
 			return base.Owner.ExtraData.Insert(12, "\n");
 		}
 
-		// Token: 0x0600CAF0 RID: 51952 RVA: 0x004A0E9C File Offset: 0x0049F09C
+		// Token: 0x0600CB60 RID: 52064 RVA: 0x004A41AC File Offset: 0x004A23AC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void OnInit()
 		{
@@ -48,7 +48,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CAF1 RID: 51953 RVA: 0x004A0EF0 File Offset: 0x0049F0F0
+		// Token: 0x0600CB61 RID: 52065 RVA: 0x004A4200 File Offset: 0x004A2400
 		public override BaseAction.ActionCompleteStates OnPerformAction()
 		{
 			World world = GameManager.Instance.World;
@@ -320,7 +320,7 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.InComplete;
 		}
 
-		// Token: 0x0600CAF2 RID: 51954 RVA: 0x004A1A1C File Offset: 0x0049FC1C
+		// Token: 0x0600CB62 RID: 52066 RVA: 0x004A4D2C File Offset: 0x004A2F2C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void TeleportPlayers()
 		{
@@ -330,7 +330,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CAF3 RID: 51955 RVA: 0x004A1A90 File Offset: 0x0049FC90
+		// Token: 0x0600CB63 RID: 52067 RVA: 0x004A4DA0 File Offset: 0x004A2FA0
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -344,7 +344,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseBool(ActionFillArea.PropMaxDensity, ref this.maxDensity);
 		}
 
-		// Token: 0x0600CAF4 RID: 51956 RVA: 0x004A1B2C File Offset: 0x0049FD2C
+		// Token: 0x0600CB64 RID: 52068 RVA: 0x004A4E3C File Offset: 0x004A303C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -362,147 +362,147 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x0400992F RID: 39215
+		// Token: 0x0400999A RID: 39322
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public ActionFillArea.FillSafeZoneStates currentState;
 
-		// Token: 0x04009930 RID: 39216
+		// Token: 0x0400999B RID: 39323
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public ActionFillArea.FillTypes FillType = ActionFillArea.FillTypes.Sphere;
 
-		// Token: 0x04009931 RID: 39217
+		// Token: 0x0400999C RID: 39324
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string fillTypeNames = "Sphere";
 
-		// Token: 0x04009932 RID: 39218
+		// Token: 0x0400999D RID: 39325
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public List<ActionFillArea.FillTypes> FillTypeList = new List<ActionFillArea.FillTypes>();
 
-		// Token: 0x04009933 RID: 39219
+		// Token: 0x0400999E RID: 39326
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool destroyClaim;
 
-		// Token: 0x04009934 RID: 39220
+		// Token: 0x0400999F RID: 39327
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string newName = "";
 
-		// Token: 0x04009935 RID: 39221
+		// Token: 0x040099A0 RID: 39328
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string blockTags;
 
-		// Token: 0x04009936 RID: 39222
+		// Token: 0x040099A1 RID: 39329
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string excludeBlockTags;
 
-		// Token: 0x04009937 RID: 39223
+		// Token: 0x040099A2 RID: 39330
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool replaceAll;
 
-		// Token: 0x04009938 RID: 39224
+		// Token: 0x040099A3 RID: 39331
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool maxDensity;
 
-		// Token: 0x04009939 RID: 39225
+		// Token: 0x040099A4 RID: 39332
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropFillType = "fill_type";
 
-		// Token: 0x0400993A RID: 39226
+		// Token: 0x040099A5 RID: 39333
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropBlock = "block";
 
-		// Token: 0x0400993B RID: 39227
+		// Token: 0x040099A6 RID: 39334
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropDestroyClaim = "destroy_claim";
 
-		// Token: 0x0400993C RID: 39228
+		// Token: 0x040099A7 RID: 39335
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropBlockTags = "block_tags";
 
-		// Token: 0x0400993D RID: 39229
+		// Token: 0x040099A8 RID: 39336
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropExcludeBlockTags = "exclude_block_tags";
 
-		// Token: 0x0400993E RID: 39230
+		// Token: 0x040099A9 RID: 39337
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropReplaceAll = "replace_all";
 
-		// Token: 0x0400993F RID: 39231
+		// Token: 0x040099AA RID: 39338
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropNewName = "new_name";
 
-		// Token: 0x04009940 RID: 39232
+		// Token: 0x040099AB RID: 39339
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropMaxDensity = "max_density";
 
-		// Token: 0x04009941 RID: 39233
+		// Token: 0x040099AC RID: 39340
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string blockName = "terrDirtTwitch";
 
-		// Token: 0x04009942 RID: 39234
+		// Token: 0x040099AD RID: 39341
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Vector3i claimPos = Vector3i.zero;
 
-		// Token: 0x04009943 RID: 39235
+		// Token: 0x040099AE RID: 39342
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<BlockChangeInfo> blockChanges = new List<BlockChangeInfo>();
 
-		// Token: 0x04009944 RID: 39236
+		// Token: 0x040099AF RID: 39343
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<Chunk> chunkList = new List<Chunk>();
 
-		// Token: 0x04009945 RID: 39237
+		// Token: 0x040099B0 RID: 39344
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int claimSize = 10;
 
-		// Token: 0x04009946 RID: 39238
+		// Token: 0x040099B1 RID: 39345
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int halfClaimSize = 5;
 
-		// Token: 0x04009947 RID: 39239
+		// Token: 0x040099B2 RID: 39346
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int distanceSq = 25;
 
-		// Token: 0x04009948 RID: 39240
+		// Token: 0x040099B3 RID: 39347
 		[PublicizedFrom(EAccessModifier.Private)]
 		public HashSet<Vector3i> blockedPositions = new HashSet<Vector3i>();
 
-		// Token: 0x04009949 RID: 39241
+		// Token: 0x040099B4 RID: 39348
 		[PublicizedFrom(EAccessModifier.Private)]
 		public HashSetLong chunkHash = new HashSetLong();
 
-		// Token: 0x0400994A RID: 39242
+		// Token: 0x040099B5 RID: 39349
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Dictionary<EntityPlayer, Vector3> playerDictionary = new Dictionary<EntityPlayer, Vector3>();
 
-		// Token: 0x0400994B RID: 39243
+		// Token: 0x040099B6 RID: 39350
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<Vector3i> signPositions;
 
-		// Token: 0x020019DF RID: 6623
+		// Token: 0x020019F1 RID: 6641
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public enum FillSafeZoneStates
 		{
-			// Token: 0x0400994D RID: 39245
+			// Token: 0x040099B8 RID: 39352
 			HandleChunks,
-			// Token: 0x0400994E RID: 39246
+			// Token: 0x040099B9 RID: 39353
 			SetupChanges,
-			// Token: 0x0400994F RID: 39247
+			// Token: 0x040099BA RID: 39354
 			AddSigns,
-			// Token: 0x04009950 RID: 39248
+			// Token: 0x040099BB RID: 39355
 			Action,
-			// Token: 0x04009951 RID: 39249
+			// Token: 0x040099BC RID: 39356
 			ResetChunks
 		}
 
-		// Token: 0x020019E0 RID: 6624
+		// Token: 0x020019F2 RID: 6642
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public enum FillTypes
 		{
-			// Token: 0x04009953 RID: 39251
+			// Token: 0x040099BE RID: 39358
 			Cube,
-			// Token: 0x04009954 RID: 39252
+			// Token: 0x040099BF RID: 39359
 			Sphere,
-			// Token: 0x04009955 RID: 39253
+			// Token: 0x040099C0 RID: 39360
 			Cylinder
 		}
 	}

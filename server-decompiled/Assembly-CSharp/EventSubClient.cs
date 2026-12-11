@@ -9,15 +9,15 @@ using Newtonsoft.Json.Linq;
 using UnityEngine;
 using UnityEngine.Networking;
 
-// Token: 0x02000CA0 RID: 3232
+// Token: 0x02000CA1 RID: 3233
 public class EventSubClient
 {
 	// Token: 0x1400008A RID: 138
-	// (add) Token: 0x060062A7 RID: 25255 RVA: 0x0027163C File Offset: 0x0026F83C
-	// (remove) Token: 0x060062A8 RID: 25256 RVA: 0x00271674 File Offset: 0x0026F874
+	// (add) Token: 0x060062C8 RID: 25288 RVA: 0x002729B0 File Offset: 0x00270BB0
+	// (remove) Token: 0x060062C9 RID: 25289 RVA: 0x002729E8 File Offset: 0x00270BE8
 	public event Action<JObject> OnEventReceived;
 
-	// Token: 0x060062A9 RID: 25257 RVA: 0x002716A9 File Offset: 0x0026F8A9
+	// Token: 0x060062CA RID: 25290 RVA: 0x00272A1D File Offset: 0x00270C1D
 	public EventSubClient(string broadcasterID, string accessToken, string clientId)
 	{
 		this.broadcasterUserID = broadcasterID;
@@ -25,7 +25,7 @@ public class EventSubClient
 		this.clientId = clientId;
 	}
 
-	// Token: 0x060062AA RID: 25258 RVA: 0x002716E4 File Offset: 0x0026F8E4
+	// Token: 0x060062CB RID: 25291 RVA: 0x00272A58 File Offset: 0x00270C58
 	public void Connect()
 	{
 		if (this.isRunning)
@@ -39,7 +39,7 @@ public class EventSubClient
 		this.receiveCoroutine = GameManager.Instance.StartCoroutine(this.ReceiveLoopCoroutine());
 	}
 
-	// Token: 0x060062AB RID: 25259 RVA: 0x00271747 File Offset: 0x0026F947
+	// Token: 0x060062CC RID: 25292 RVA: 0x00272ABB File Offset: 0x00270CBB
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator ReceiveLoopCoroutine()
 	{
@@ -81,7 +81,7 @@ public class EventSubClient
 		yield break;
 	}
 
-	// Token: 0x060062AC RID: 25260 RVA: 0x00271758 File Offset: 0x0026F958
+	// Token: 0x060062CD RID: 25293 RVA: 0x00272ACC File Offset: 0x00270CCC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleMessage(string json)
 	{
@@ -156,7 +156,7 @@ public class EventSubClient
 		}
 	}
 
-	// Token: 0x060062AD RID: 25261 RVA: 0x002718B5 File Offset: 0x0026FAB5
+	// Token: 0x060062CE RID: 25294 RVA: 0x00272C29 File Offset: 0x00270E29
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator SubscribeToEvents()
 	{
@@ -171,7 +171,7 @@ public class EventSubClient
 		yield break;
 	}
 
-	// Token: 0x060062AE RID: 25262 RVA: 0x002718C4 File Offset: 0x0026FAC4
+	// Token: 0x060062CF RID: 25295 RVA: 0x00272C38 File Offset: 0x00270E38
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator CreateEventSubSubscription(string eventType)
 	{
@@ -215,7 +215,7 @@ public class EventSubClient
 		yield break;
 	}
 
-	// Token: 0x060062AF RID: 25263 RVA: 0x002718DC File Offset: 0x0026FADC
+	// Token: 0x060062D0 RID: 25296 RVA: 0x00272C50 File Offset: 0x00270E50
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Reconnect(string newUrl)
 	{
@@ -231,7 +231,7 @@ public class EventSubClient
 		this.receiveCoroutine = GameManager.Instance.StartCoroutine(this.ReceiveLoopCoroutine());
 	}
 
-	// Token: 0x060062B0 RID: 25264 RVA: 0x00271948 File Offset: 0x0026FB48
+	// Token: 0x060062D1 RID: 25297 RVA: 0x00272CBC File Offset: 0x00270EBC
 	public void Disconnect()
 	{
 		if (!this.isRunning)
@@ -250,7 +250,7 @@ public class EventSubClient
 		Log.Out("Disconnected from Twitch EventSub WebSocket");
 	}
 
-	// Token: 0x060062B1 RID: 25265 RVA: 0x002719B4 File Offset: 0x0026FBB4
+	// Token: 0x060062D2 RID: 25298 RVA: 0x00272D28 File Offset: 0x00270F28
 	public void Cleanup()
 	{
 		if (this.cleanedUp)
@@ -267,39 +267,39 @@ public class EventSubClient
 		Log.Out("EventSubClient resources cleaned up.");
 	}
 
-	// Token: 0x04004D05 RID: 19717
+	// Token: 0x04004D18 RID: 19736
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ClientWebSocket ws;
 
-	// Token: 0x04004D06 RID: 19718
+	// Token: 0x04004D19 RID: 19737
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Uri twitchWsUri = new Uri("wss://eventsub.wss.twitch.tv/ws");
 
-	// Token: 0x04004D07 RID: 19719
+	// Token: 0x04004D1A RID: 19738
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Coroutine receiveCoroutine;
 
-	// Token: 0x04004D08 RID: 19720
+	// Token: 0x04004D1B RID: 19739
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isRunning;
 
-	// Token: 0x04004D09 RID: 19721
+	// Token: 0x04004D1C RID: 19740
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string sessionID = string.Empty;
 
-	// Token: 0x04004D0A RID: 19722
+	// Token: 0x04004D1D RID: 19741
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string broadcasterUserID;
 
-	// Token: 0x04004D0B RID: 19723
+	// Token: 0x04004D1E RID: 19742
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string accessToken;
 
-	// Token: 0x04004D0C RID: 19724
+	// Token: 0x04004D1F RID: 19743
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string clientId;
 
-	// Token: 0x04004D0D RID: 19725
+	// Token: 0x04004D20 RID: 19744
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool cleanedUp;
 }

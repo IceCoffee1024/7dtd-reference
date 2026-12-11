@@ -5,14 +5,14 @@ using System.Text;
 // Token: 0x02000770 RID: 1904
 public class AntiCheatEncryptionAuthClient
 {
-	// Token: 0x0600388E RID: 14478 RVA: 0x000882A0 File Offset: 0x000864A0
+	// Token: 0x060038A9 RID: 14505 RVA: 0x000883A8 File Offset: 0x000865A8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public RSA GetSigningKey()
 	{
 		throw new NotImplementedException();
 	}
 
-	// Token: 0x0600388F RID: 14479 RVA: 0x00172844 File Offset: 0x00170A44
+	// Token: 0x060038AA RID: 14506 RVA: 0x00172FBC File Offset: 0x001711BC
 	public void StartKeyExchange()
 	{
 		Log.Out("[EncryptionAgreement] checking signing key");
@@ -23,7 +23,7 @@ public class AntiCheatEncryptionAuthClient
 		}
 		catch (Exception ex)
 		{
-			Log.Exception(ex);
+			Log.Exception(ex, "Failed to get Signing Key", "EncryptionAgreement", new SdtdErrorCodes?(SdtdErrorCodes.AntiCheatEncryptionError));
 			SingletonMonoBehaviour<ConnectionManager>.Instance.SendToServer(NetPackageManager.GetPackage<NetPackageKeyExchangeComplete>().Setup(false), false);
 			return;
 		}
@@ -43,7 +43,7 @@ public class AntiCheatEncryptionAuthClient
 		}
 	}
 
-	// Token: 0x06003890 RID: 14480 RVA: 0x00172938 File Offset: 0x00170B38
+	// Token: 0x060038AB RID: 14507 RVA: 0x001730C4 File Offset: 0x001712C4
 	public void CompleteKeyExchange(byte[] protectedEncryptionKey, byte[] protectedIntegrityKey)
 	{
 		Log.Out("[EncryptionAgreement] received shared keys");
@@ -65,7 +65,7 @@ public class AntiCheatEncryptionAuthClient
 		this.keyExchangeSessionPair = null;
 	}
 
-	// Token: 0x04002E52 RID: 11858
+	// Token: 0x04002E60 RID: 11872
 	[PublicizedFrom(EAccessModifier.Private)]
 	public RSA keyExchangeSessionPair;
 }

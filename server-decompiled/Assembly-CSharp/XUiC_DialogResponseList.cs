@@ -2,13 +2,13 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F42 RID: 3906
+// Token: 0x02000F44 RID: 3908
 [Preserve]
 public class XUiC_DialogResponseList : XUiController
 {
-	// Token: 0x17000E5E RID: 3678
-	// (get) Token: 0x060079E4 RID: 31204 RVA: 0x002E249A File Offset: 0x002E069A
-	// (set) Token: 0x060079E5 RID: 31205 RVA: 0x002E24A2 File Offset: 0x002E06A2
+	// Token: 0x17000E60 RID: 3680
+	// (get) Token: 0x06007A09 RID: 31241 RVA: 0x002E3B8E File Offset: 0x002E1D8E
+	// (set) Token: 0x06007A0A RID: 31242 RVA: 0x002E3B96 File Offset: 0x002E1D96
 	public Dialog CurrentDialog
 	{
 		get
@@ -23,7 +23,7 @@ public class XUiC_DialogResponseList : XUiController
 		}
 	}
 
-	// Token: 0x060079E6 RID: 31206 RVA: 0x002E24B8 File Offset: 0x002E06B8
+	// Token: 0x06007A0B RID: 31243 RVA: 0x002E3BAC File Offset: 0x002E1DAC
 	public override void Init()
 	{
 		base.Init();
@@ -41,14 +41,14 @@ public class XUiC_DialogResponseList : XUiController
 		}
 	}
 
-	// Token: 0x060079E7 RID: 31207 RVA: 0x002E2549 File Offset: 0x002E0749
+	// Token: 0x06007A0C RID: 31244 RVA: 0x002E3C3D File Offset: 0x002E1E3D
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.lblResponderName.Text = Localization.Get(this.xui.Dialog.Respondent.EntityName, false, null);
 	}
 
-	// Token: 0x060079E8 RID: 31208 RVA: 0x002E2578 File Offset: 0x002E0778
+	// Token: 0x06007A0D RID: 31245 RVA: 0x002E3C6C File Offset: 0x002E1E6C
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -104,7 +104,7 @@ public class XUiC_DialogResponseList : XUiController
 		}
 	}
 
-	// Token: 0x060079E9 RID: 31209 RVA: 0x002E26F4 File Offset: 0x002E08F4
+	// Token: 0x06007A0E RID: 31246 RVA: 0x002E3DE8 File Offset: 0x002E1FE8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnPressResponse(XUiController _sender, int _mouseButton)
 	{
@@ -116,38 +116,38 @@ public class XUiC_DialogResponseList : XUiController
 		}
 	}
 
-	// Token: 0x060079EA RID: 31210 RVA: 0x002E274B File Offset: 0x002E094B
+	// Token: 0x06007A0F RID: 31247 RVA: 0x002E3E3F File Offset: 0x002E203F
 	public void Refresh()
 	{
 		this.IsDirty = true;
 		base.RefreshBindings();
 	}
 
-	// Token: 0x04005A5E RID: 23134
+	// Token: 0x04005A73 RID: 23155
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dialog conversation;
 
-	// Token: 0x04005A5F RID: 23135
+	// Token: 0x04005A74 RID: 23156
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string xuiQuestDescriptionLabel;
 
-	// Token: 0x04005A60 RID: 23136
+	// Token: 0x04005A75 RID: 23157
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<XUiC_DialogResponseEntry> entryList = new List<XUiC_DialogResponseEntry>();
 
-	// Token: 0x04005A61 RID: 23137
+	// Token: 0x04005A76 RID: 23158
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int length;
 
-	// Token: 0x04005A62 RID: 23138
+	// Token: 0x04005A77 RID: 23159
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<string> uniqueResponseIDs = new List<string>();
 
-	// Token: 0x04005A63 RID: 23139
+	// Token: 0x04005A78 RID: 23160
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dialog currentDialog;
 
-	// Token: 0x04005A64 RID: 23140
+	// Token: 0x04005A79 RID: 23161
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label lblResponderName;
 }

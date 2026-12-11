@@ -5,11 +5,11 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000344 RID: 836
+// Token: 0x02000343 RID: 835
 [Preserve]
 public class XUiC_DiscordFriendsList : XUiC_List<XUiC_DiscordFriendsList.FriendEntry>
 {
-	// Token: 0x06001806 RID: 6150 RVA: 0x00089CDC File Offset: 0x00087EDC
+	// Token: 0x06001810 RID: 6160 RVA: 0x00089DF0 File Offset: 0x00087FF0
 	public override void Init()
 	{
 		base.Init();
@@ -21,7 +21,7 @@ public class XUiC_DiscordFriendsList : XUiC_List<XUiC_DiscordFriendsList.FriendE
 		}
 	}
 
-	// Token: 0x06001807 RID: 6151 RVA: 0x00089D35 File Offset: 0x00087F35
+	// Token: 0x06001811 RID: 6161 RVA: 0x00089E49 File Offset: 0x00088049
 	[XuiBindEvent("OnPress", "btnDiscordLinkAccount")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnDiscordLinkAccount_OnPress(XUiController _sender, int _mouseButton)
@@ -32,7 +32,7 @@ public class XUiC_DiscordFriendsList : XUiC_List<XUiC_DiscordFriendsList.FriendE
 		DiscordManager.Instance.AuthManager.LoginDiscordUser();
 	}
 
-	// Token: 0x06001808 RID: 6152 RVA: 0x00089D75 File Offset: 0x00087F75
+	// Token: 0x06001812 RID: 6162 RVA: 0x00089E89 File Offset: 0x00088089
 	public override void Cleanup()
 	{
 		base.Cleanup();
@@ -40,28 +40,28 @@ public class XUiC_DiscordFriendsList : XUiC_List<XUiC_DiscordFriendsList.FriendE
 		DiscordManager.Instance.StatusChanged -= this.discordStatusChanged;
 	}
 
-	// Token: 0x06001809 RID: 6153 RVA: 0x00089DA9 File Offset: 0x00087FA9
+	// Token: 0x06001813 RID: 6163 RVA: 0x00089EBD File Offset: 0x000880BD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void discordFriendsListChanged()
 	{
 		this.UpdateList();
 	}
 
-	// Token: 0x0600180A RID: 6154 RVA: 0x00089DA9 File Offset: 0x00087FA9
+	// Token: 0x06001814 RID: 6164 RVA: 0x00089EBD File Offset: 0x000880BD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void discordStatusChanged(DiscordManager.EDiscordStatus _obj)
 	{
 		this.UpdateList();
 	}
 
-	// Token: 0x0600180B RID: 6155 RVA: 0x00089DB1 File Offset: 0x00087FB1
+	// Token: 0x06001815 RID: 6165 RVA: 0x00089EC5 File Offset: 0x000880C5
 	public void ToggleSectionVisibility(XUiC_DiscordFriendsList.FriendEntry.ESection _section)
 	{
 		XUiC_DiscordFriendsList.sectionsOpened[(int)_section] = !XUiC_DiscordFriendsList.sectionsOpened[(int)_section];
 		this.UpdateList();
 	}
 
-	// Token: 0x0600180C RID: 6156 RVA: 0x00089DCC File Offset: 0x00087FCC
+	// Token: 0x06001816 RID: 6166 RVA: 0x00089EE0 File Offset: 0x000880E0
 	public void UpdateList()
 	{
 		int page = base.Page;
@@ -69,7 +69,7 @@ public class XUiC_DiscordFriendsList : XUiC_List<XUiC_DiscordFriendsList.FriendE
 		base.Page = page;
 	}
 
-	// Token: 0x0600180D RID: 6157 RVA: 0x00089DF0 File Offset: 0x00087FF0
+	// Token: 0x06001817 RID: 6167 RVA: 0x00089F04 File Offset: 0x00088104
 	public override void RebuildList(bool _resetFilter = false)
 	{
 		this.allEntries.Clear();
@@ -92,7 +92,7 @@ public class XUiC_DiscordFriendsList : XUiC_List<XUiC_DiscordFriendsList.FriendE
 		base.RebuildList(_resetFilter);
 	}
 
-	// Token: 0x0600180E RID: 6158 RVA: 0x00089F0C File Offset: 0x0008810C
+	// Token: 0x06001818 RID: 6168 RVA: 0x0008A020 File Offset: 0x00088220
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void FilterResults(string _textMatch)
 	{
@@ -107,7 +107,7 @@ public class XUiC_DiscordFriendsList : XUiC_List<XUiC_DiscordFriendsList.FriendE
 		}
 	}
 
-	// Token: 0x0600180F RID: 6159 RVA: 0x00089F5C File Offset: 0x0008815C
+	// Token: 0x06001819 RID: 6169 RVA: 0x0008A070 File Offset: 0x00088270
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -135,7 +135,7 @@ public class XUiC_DiscordFriendsList : XUiC_List<XUiC_DiscordFriendsList.FriendE
 		return true;
 	}
 
-	// Token: 0x06001810 RID: 6160 RVA: 0x0008A00E File Offset: 0x0008820E
+	// Token: 0x0600181A RID: 6170 RVA: 0x0008A122 File Offset: 0x00088322
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -145,49 +145,49 @@ public class XUiC_DiscordFriendsList : XUiC_List<XUiC_DiscordFriendsList.FriendE
 		}
 	}
 
-	// Token: 0x04000F8C RID: 3980
+	// Token: 0x04000F8F RID: 3983
 	[XuiBindComponent("btnDiscordLinkAccount", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnDiscordLinkAccount;
 
-	// Token: 0x04000F8D RID: 3981
+	// Token: 0x04000F90 RID: 3984
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly bool[] sectionsOpened = new bool[4];
 
-	// Token: 0x04000F8E RID: 3982
+	// Token: 0x04000F91 RID: 3985
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly int[] sectionUserCounts = new int[4];
 
-	// Token: 0x04000F8F RID: 3983
+	// Token: 0x04000F92 RID: 3986
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly HashSet<DiscordManager.DiscordUser> users = new HashSet<DiscordManager.DiscordUser>();
 
-	// Token: 0x04000F90 RID: 3984
+	// Token: 0x04000F93 RID: 3987
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_DiscordFriendsList.FriendEntry entryHeaderInServer = new XUiC_DiscordFriendsList.FriendEntry(XUiC_DiscordFriendsList.FriendEntry.ESection.InServer);
 
-	// Token: 0x04000F91 RID: 3985
+	// Token: 0x04000F94 RID: 3988
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_DiscordFriendsList.FriendEntry entryHeaderInGame = new XUiC_DiscordFriendsList.FriendEntry(XUiC_DiscordFriendsList.FriendEntry.ESection.OnlineInGame);
 
-	// Token: 0x04000F92 RID: 3986
+	// Token: 0x04000F95 RID: 3989
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_DiscordFriendsList.FriendEntry entryHeaderOnline = new XUiC_DiscordFriendsList.FriendEntry(XUiC_DiscordFriendsList.FriendEntry.ESection.Online);
 
-	// Token: 0x04000F93 RID: 3987
+	// Token: 0x04000F96 RID: 3990
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_DiscordFriendsList.FriendEntry entryHeaderOffline = new XUiC_DiscordFriendsList.FriendEntry(XUiC_DiscordFriendsList.FriendEntry.ESection.Offline);
 
-	// Token: 0x02000345 RID: 837
+	// Token: 0x02000344 RID: 836
 	[Preserve]
 	public class FriendEntry : XUiListEntry<XUiC_DiscordFriendsList.FriendEntry>
 	{
-		// Token: 0x170002DA RID: 730
-		// (get) Token: 0x06001813 RID: 6163 RVA: 0x0008A092 File Offset: 0x00088292
+		// Token: 0x170002D9 RID: 729
+		// (get) Token: 0x0600181D RID: 6173 RVA: 0x0008A1A6 File Offset: 0x000883A6
 		public XUiC_DiscordFriendsList.FriendEntry.EEntryType EntryType { get; }
 
-		// Token: 0x170002DB RID: 731
-		// (get) Token: 0x06001814 RID: 6164 RVA: 0x0008A09A File Offset: 0x0008829A
+		// Token: 0x170002DA RID: 730
+		// (get) Token: 0x0600181E RID: 6174 RVA: 0x0008A1AE File Offset: 0x000883AE
 		public XUiC_DiscordFriendsList.FriendEntry.ESection SectionType
 		{
 			get
@@ -200,7 +200,7 @@ public class XUiC_DiscordFriendsList : XUiC_List<XUiC_DiscordFriendsList.FriendE
 			}
 		}
 
-		// Token: 0x06001815 RID: 6165 RVA: 0x0008A0B4 File Offset: 0x000882B4
+		// Token: 0x0600181F RID: 6175 RVA: 0x0008A1C8 File Offset: 0x000883C8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public XUiC_DiscordFriendsList.FriendEntry.ESection getUserSectionType()
 		{
@@ -249,21 +249,21 @@ public class XUiC_DiscordFriendsList : XUiC_List<XUiC_DiscordFriendsList.FriendE
 			return esection;
 		}
 
-		// Token: 0x06001816 RID: 6166 RVA: 0x0008A144 File Offset: 0x00088344
+		// Token: 0x06001820 RID: 6176 RVA: 0x0008A258 File Offset: 0x00088458
 		public FriendEntry(XUiC_DiscordFriendsList.FriendEntry.ESection _sectionHeaderType)
 		{
 			this.EntryType = XUiC_DiscordFriendsList.FriendEntry.EEntryType.SectionHeader;
 			this.sectionHeaderType = _sectionHeaderType;
 		}
 
-		// Token: 0x06001817 RID: 6167 RVA: 0x0008A15A File Offset: 0x0008835A
+		// Token: 0x06001821 RID: 6177 RVA: 0x0008A26E File Offset: 0x0008846E
 		public FriendEntry(DiscordManager.DiscordUser _discordUser)
 		{
 			this.User = _discordUser;
 			this.EntryType = XUiC_DiscordFriendsList.FriendEntry.EEntryType.User;
 		}
 
-		// Token: 0x06001818 RID: 6168 RVA: 0x0008A170 File Offset: 0x00088370
+		// Token: 0x06001822 RID: 6178 RVA: 0x0008A284 File Offset: 0x00088484
 		public override int CompareTo(XUiC_DiscordFriendsList.FriendEntry _otherEntry)
 		{
 			if (_otherEntry == null)
@@ -306,7 +306,7 @@ public class XUiC_DiscordFriendsList : XUiC_List<XUiC_DiscordFriendsList.FriendE
 			return string.Compare(this.User.DisplayName, _otherEntry.User.DisplayName, StringComparison.OrdinalIgnoreCase);
 		}
 
-		// Token: 0x06001819 RID: 6169 RVA: 0x0008A276 File Offset: 0x00088476
+		// Token: 0x06001823 RID: 6179 RVA: 0x0008A38A File Offset: 0x0008858A
 		public override bool MatchesSearch(string _searchString)
 		{
 			if (this.EntryType == XUiC_DiscordFriendsList.FriendEntry.EEntryType.SectionHeader)
@@ -321,44 +321,44 @@ public class XUiC_DiscordFriendsList : XUiC_List<XUiC_DiscordFriendsList.FriendE
 			return user != null && user.DisplayName.ContainsCaseInsensitive(_searchString);
 		}
 
-		// Token: 0x04000F95 RID: 3989
+		// Token: 0x04000F98 RID: 3992
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly XUiC_DiscordFriendsList.FriendEntry.ESection sectionHeaderType;
 
-		// Token: 0x04000F96 RID: 3990
+		// Token: 0x04000F99 RID: 3993
 		public readonly DiscordManager.DiscordUser User;
 
-		// Token: 0x02000346 RID: 838
+		// Token: 0x02000345 RID: 837
 		public enum EEntryType
 		{
-			// Token: 0x04000F98 RID: 3992
+			// Token: 0x04000F9B RID: 3995
 			SectionHeader,
-			// Token: 0x04000F99 RID: 3993
+			// Token: 0x04000F9C RID: 3996
 			User
 		}
 
-		// Token: 0x02000347 RID: 839
+		// Token: 0x02000346 RID: 838
 		public enum ESection
 		{
-			// Token: 0x04000F9B RID: 3995
-			InServer,
-			// Token: 0x04000F9C RID: 3996
-			OnlineInGame,
-			// Token: 0x04000F9D RID: 3997
-			Online,
 			// Token: 0x04000F9E RID: 3998
-			Offline,
+			InServer,
 			// Token: 0x04000F9F RID: 3999
+			OnlineInGame,
+			// Token: 0x04000FA0 RID: 4000
+			Online,
+			// Token: 0x04000FA1 RID: 4001
+			Offline,
+			// Token: 0x04000FA2 RID: 4002
 			Count
 		}
 	}
 
-	// Token: 0x02000348 RID: 840
+	// Token: 0x02000347 RID: 839
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public class DiscordFriendsListEntryController : XUiC_List<XUiC_DiscordFriendsList.FriendEntry>.XUiC_ListEntry
 	{
-		// Token: 0x0600181A RID: 6170 RVA: 0x0008A2A4 File Offset: 0x000884A4
+		// Token: 0x06001824 RID: 6180 RVA: 0x0008A3B8 File Offset: 0x000885B8
 		public override void Init()
 		{
 			base.Init();
@@ -448,7 +448,7 @@ public class XUiC_DiscordFriendsList : XUiC_List<XUiC_DiscordFriendsList.FriendE
 			}
 		}
 
-		// Token: 0x0600181B RID: 6171 RVA: 0x0008A2FD File Offset: 0x000884FD
+		// Token: 0x06001825 RID: 6181 RVA: 0x0008A411 File Offset: 0x00088611
 		public override void SetEntry(XUiC_DiscordFriendsList.FriendEntry _data)
 		{
 			base.SetEntry(_data);
@@ -470,7 +470,7 @@ public class XUiC_DiscordFriendsList : XUiC_List<XUiC_DiscordFriendsList.FriendE
 			xuiV_TextureBased.Texture = texture;
 		}
 
-		// Token: 0x0600181C RID: 6172 RVA: 0x0008A332 File Offset: 0x00088532
+		// Token: 0x06001826 RID: 6182 RVA: 0x0008A446 File Offset: 0x00088646
 		[XuiXmlBinding("displayname")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingDisplayName()
@@ -489,7 +489,7 @@ public class XUiC_DiscordFriendsList : XUiC_List<XUiC_DiscordFriendsList.FriendE
 			return text ?? "";
 		}
 
-		// Token: 0x0600181D RID: 6173 RVA: 0x0008A35C File Offset: 0x0008855C
+		// Token: 0x06001827 RID: 6183 RVA: 0x0008A470 File Offset: 0x00088670
 		[XuiXmlBinding("discordstate_icon")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingDiscordStateIcon()
@@ -532,7 +532,7 @@ public class XUiC_DiscordFriendsList : XUiC_List<XUiC_DiscordFriendsList.FriendE
 			return text;
 		}
 
-		// Token: 0x0600181E RID: 6174 RVA: 0x0008A404 File Offset: 0x00088604
+		// Token: 0x06001828 RID: 6184 RVA: 0x0008A518 File Offset: 0x00088718
 		[XuiXmlBinding("statustext")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingStatusText()
@@ -574,7 +574,7 @@ public class XUiC_DiscordFriendsList : XUiC_List<XUiC_DiscordFriendsList.FriendE
 			}
 		}
 
-		// Token: 0x0600181F RID: 6175 RVA: 0x0008A49B File Offset: 0x0008869B
+		// Token: 0x06001829 RID: 6185 RVA: 0x0008A5AF File Offset: 0x000887AF
 		[XuiXmlBinding("entry_type")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public XUiC_DiscordFriendsList.FriendEntry.EEntryType bindingEntryType()
@@ -587,7 +587,7 @@ public class XUiC_DiscordFriendsList : XUiC_List<XUiC_DiscordFriendsList.FriendE
 			return entryData.EntryType;
 		}
 
-		// Token: 0x06001820 RID: 6176 RVA: 0x0008A4AE File Offset: 0x000886AE
+		// Token: 0x0600182A RID: 6186 RVA: 0x0008A5C2 File Offset: 0x000887C2
 		[XuiXmlBinding("section_type")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public XUiC_DiscordFriendsList.FriendEntry.ESection bindingSectionType()
@@ -600,7 +600,7 @@ public class XUiC_DiscordFriendsList : XUiC_List<XUiC_DiscordFriendsList.FriendE
 			return entryData.SectionType;
 		}
 
-		// Token: 0x06001821 RID: 6177 RVA: 0x0008A4C4 File Offset: 0x000886C4
+		// Token: 0x0600182B RID: 6187 RVA: 0x0008A5D8 File Offset: 0x000887D8
 		[XuiXmlBinding("has_joinable_activity")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool bindingHasJoinableActivity()
@@ -620,7 +620,7 @@ public class XUiC_DiscordFriendsList : XUiC_List<XUiC_DiscordFriendsList.FriendE
 			return flag2.GetValueOrDefault();
 		}
 
-		// Token: 0x06001822 RID: 6178 RVA: 0x0008A50C File Offset: 0x0008870C
+		// Token: 0x0600182C RID: 6188 RVA: 0x0008A620 File Offset: 0x00088820
 		[XuiXmlBinding("section_open")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool bindingSectionOpen()
@@ -628,7 +628,7 @@ public class XUiC_DiscordFriendsList : XUiC_List<XUiC_DiscordFriendsList.FriendE
 			return this.entryData == null || XUiC_DiscordFriendsList.sectionsOpened[(int)this.entryData.SectionType];
 		}
 
-		// Token: 0x06001823 RID: 6179 RVA: 0x0008A529 File Offset: 0x00088729
+		// Token: 0x0600182D RID: 6189 RVA: 0x0008A63D File Offset: 0x0008883D
 		[XuiXmlBinding("section_user_count")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int bindingUserCount()
@@ -640,7 +640,7 @@ public class XUiC_DiscordFriendsList : XUiC_List<XUiC_DiscordFriendsList.FriendE
 			return 0;
 		}
 
-		// Token: 0x04000FA0 RID: 4000
+		// Token: 0x04000FA3 RID: 4003
 		[PublicizedFrom(EAccessModifier.Private)]
 		public XUiV_Texture avatarTexture;
 	}

@@ -4,10 +4,10 @@ using System.Globalization;
 using System.Xml.Linq;
 using UnityEngine;
 
-// Token: 0x020006CD RID: 1741
+// Token: 0x020006CC RID: 1740
 public class PassiveEffect
 {
-	// Token: 0x06003648 RID: 13896 RVA: 0x001653F4 File Offset: 0x001635F4
+	// Token: 0x0600365F RID: 13919 RVA: 0x001659CC File Offset: 0x00163BCC
 	public void ModifyValue(EntityAlive _ea, float _level, ref float _base_value, ref float _perc_value, FastTags<TagGroup.Global> _tags = default(FastTags<TagGroup.Global>), int _stackEffectMultiplier = 1)
 	{
 		if (this.CVarValues != null)
@@ -32,7 +32,7 @@ public class PassiveEffect
 		PassiveEffect.ModValue(this.Modifier, _level, ref _base_value, ref _perc_value, this.Levels, this.Values, (float)_stackEffectMultiplier, 0);
 	}
 
-	// Token: 0x06003649 RID: 13897 RVA: 0x0016548C File Offset: 0x0016368C
+	// Token: 0x06003660 RID: 13920 RVA: 0x00165A64 File Offset: 0x00163C64
 	public void GetModifiedValueData(List<EffectManager.ModifierValuesAndSources> _modValueSource, EffectManager.ModifierValuesAndSources.ValueSourceType _sourceType, MinEffectController.SourceParentType _parentType, EntityAlive _ea, float _level, ref float _base_value, ref float _perc_value, FastTags<TagGroup.Global> _tags = default(FastTags<TagGroup.Global>), int _stackEffectMultiplier = 1, object _parentPointer = null)
 	{
 		float num = 0f;
@@ -79,13 +79,13 @@ public class PassiveEffect
 		_modValueSource.Add(modifierValuesAndSources);
 	}
 
-	// Token: 0x0600364A RID: 13898 RVA: 0x001655A9 File Offset: 0x001637A9
+	// Token: 0x06003661 RID: 13921 RVA: 0x00165B81 File Offset: 0x00163D81
 	public bool RequirementsMet(MinEventParams _params)
 	{
 		return this.hasMatchingTag(_params.Tags) && (this.Requirements == null || this.Requirements.IsValid(_params));
 	}
 
-	// Token: 0x0600364B RID: 13899 RVA: 0x001655D4 File Offset: 0x001637D4
+	// Token: 0x06003662 RID: 13922 RVA: 0x00165BAC File Offset: 0x00163DAC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hasMatchingTag(FastTags<TagGroup.Global> _tags)
 	{
@@ -115,7 +115,7 @@ public class PassiveEffect
 		}
 	}
 
-	// Token: 0x0600364C RID: 13900 RVA: 0x00165668 File Offset: 0x00163868
+	// Token: 0x06003663 RID: 13923 RVA: 0x00165C40 File Offset: 0x00163E40
 	public static PassiveEffect ParsePassiveEffect(XElement _element)
 	{
 		string attribute = _element.GetAttribute("name");
@@ -263,7 +263,7 @@ public class PassiveEffect
 		return passiveEffect;
 	}
 
-	// Token: 0x0600364D RID: 13901 RVA: 0x00165AAC File Offset: 0x00163CAC
+	// Token: 0x06003664 RID: 13924 RVA: 0x00166084 File Offset: 0x00164284
 	public static PassiveEffect CreateEmptyPassiveEffect(PassiveEffects type)
 	{
 		return new PassiveEffect
@@ -274,7 +274,7 @@ public class PassiveEffect
 		};
 	}
 
-	// Token: 0x0600364E RID: 13902 RVA: 0x00165ADC File Offset: 0x00163CDC
+	// Token: 0x06003665 RID: 13925 RVA: 0x001660B4 File Offset: 0x001642B4
 	public void AddColoredInfoStrings(ref List<string> _infoList, float _level = -1f)
 	{
 		if (this.Levels == null)
@@ -293,7 +293,7 @@ public class PassiveEffect
 		_infoList.Add(this.GetDisplayValue(_level, 0f, 1f, 1f));
 	}
 
-	// Token: 0x0600364F RID: 13903 RVA: 0x00165B70 File Offset: 0x00163D70
+	// Token: 0x06003666 RID: 13926 RVA: 0x00166148 File Offset: 0x00164348
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ModValue(PassiveEffect.ValueModifierTypes _modifier, float _level, ref float _base_value, ref float _perc_value, float[] _levels, float[] _values, float _multiplier = 1f, int _seed = 0)
 	{
@@ -539,14 +539,14 @@ public class PassiveEffect
 		}
 	}
 
-	// Token: 0x06003650 RID: 13904 RVA: 0x00164F05 File Offset: 0x00163105
+	// Token: 0x06003667 RID: 13927 RVA: 0x001654DD File Offset: 0x001636DD
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static bool InLevelRange(float _level, float _min, float _max)
 	{
 		return _level >= _min && _level <= _max;
 	}
 
-	// Token: 0x06003651 RID: 13905 RVA: 0x001660FC File Offset: 0x001642FC
+	// Token: 0x06003668 RID: 13928 RVA: 0x001666D4 File Offset: 0x001648D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string GetDisplayValue(float _level, float _base_value = 0f, float _perc_value = 1f, float _multiplier = 1f)
 	{
@@ -671,49 +671,49 @@ public class PassiveEffect
 		return null;
 	}
 
-	// Token: 0x04002BA3 RID: 11171
+	// Token: 0x04002BAD RID: 11181
 	public PassiveEffects Type;
 
-	// Token: 0x04002BA4 RID: 11172
+	// Token: 0x04002BAE RID: 11182
 	public PassiveEffect.ValueModifierTypes Modifier;
 
-	// Token: 0x04002BA5 RID: 11173
+	// Token: 0x04002BAF RID: 11183
 	public string[] CVarValues;
 
-	// Token: 0x04002BA6 RID: 11174
+	// Token: 0x04002BB0 RID: 11184
 	public float[] Values;
 
-	// Token: 0x04002BA7 RID: 11175
+	// Token: 0x04002BB1 RID: 11185
 	public float[] Levels;
 
-	// Token: 0x04002BA8 RID: 11176
+	// Token: 0x04002BB2 RID: 11186
 	public RequirementGroup Requirements;
 
-	// Token: 0x04002BA9 RID: 11177
+	// Token: 0x04002BB3 RID: 11187
 	public FastTags<TagGroup.Global> Tags;
 
-	// Token: 0x04002BAA RID: 11178
+	// Token: 0x04002BB4 RID: 11188
 	public bool MatchAnyTags = true;
 
-	// Token: 0x04002BAB RID: 11179
+	// Token: 0x04002BB5 RID: 11189
 	public bool InvertTagCheck;
 
-	// Token: 0x020006CE RID: 1742
+	// Token: 0x020006CD RID: 1741
 	public enum ValueModifierTypes
 	{
-		// Token: 0x04002BAD RID: 11181
+		// Token: 0x04002BB7 RID: 11191
 		base_set,
-		// Token: 0x04002BAE RID: 11182
+		// Token: 0x04002BB8 RID: 11192
 		base_add,
-		// Token: 0x04002BAF RID: 11183
+		// Token: 0x04002BB9 RID: 11193
 		base_subtract,
-		// Token: 0x04002BB0 RID: 11184
+		// Token: 0x04002BBA RID: 11194
 		perc_set,
-		// Token: 0x04002BB1 RID: 11185
+		// Token: 0x04002BBB RID: 11195
 		perc_add,
-		// Token: 0x04002BB2 RID: 11186
+		// Token: 0x04002BBC RID: 11196
 		perc_subtract,
-		// Token: 0x04002BB3 RID: 11187
+		// Token: 0x04002BBD RID: 11197
 		COUNT
 	}
 }

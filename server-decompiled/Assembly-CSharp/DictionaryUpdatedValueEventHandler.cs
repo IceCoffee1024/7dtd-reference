@@ -1,5 +1,5 @@
 ﻿using System;
 
-// Token: 0x02001488 RID: 5256
-// (Invoke) Token: 0x0600A45D RID: 42077
+// Token: 0x0200148D RID: 5261
+// (Invoke) Token: 0x0600A496 RID: 42134
 public delegate void DictionaryUpdatedValueEventHandler<TKey, TValue>(object sender, DictionaryChangedEventArgs<TKey, TValue> e);

@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace RaycastPathing
 {
-	// Token: 0x02001926 RID: 6438
+	// Token: 0x02001938 RID: 6456
 	[Preserve]
 	public class RaycastNodeInfo
 	{
-		// Token: 0x0600C64F RID: 50767 RVA: 0x0048C510 File Offset: 0x0048A710
+		// Token: 0x0600C6BF RID: 50879 RVA: 0x0048F7F4 File Offset: 0x0048D9F4
 		public RaycastNodeInfo(Vector3 pos, float scale = 1f, int depth = 0)
 		{
 			this.Position = pos;
@@ -20,7 +20,7 @@ namespace RaycastPathing
 			this.Center = (this.Min + this.Max) * 0.5f;
 		}
 
-		// Token: 0x0600C650 RID: 50768 RVA: 0x0048C5A8 File Offset: 0x0048A7A8
+		// Token: 0x0600C6C0 RID: 50880 RVA: 0x0048F88C File Offset: 0x0048DA8C
 		public RaycastNodeInfo(Vector3 min, Vector3 max, float scale = 1f, int depth = 0)
 		{
 			this.Position = (min + max) * 0.5f;
@@ -32,25 +32,25 @@ namespace RaycastPathing
 			this.Center = this.Position;
 		}
 
-		// Token: 0x040095D8 RID: 38360
+		// Token: 0x04009643 RID: 38467
 		public readonly Vector3 Position;
 
-		// Token: 0x040095D9 RID: 38361
+		// Token: 0x04009644 RID: 38468
 		public readonly Vector3i BlockPos;
 
-		// Token: 0x040095DA RID: 38362
+		// Token: 0x04009645 RID: 38469
 		public readonly float Scale;
 
-		// Token: 0x040095DB RID: 38363
+		// Token: 0x04009646 RID: 38470
 		public readonly int Depth;
 
-		// Token: 0x040095DC RID: 38364
+		// Token: 0x04009647 RID: 38471
 		public readonly Vector3 Min;
 
-		// Token: 0x040095DD RID: 38365
+		// Token: 0x04009648 RID: 38472
 		public readonly Vector3 Max;
 
-		// Token: 0x040095DE RID: 38366
+		// Token: 0x04009649 RID: 38473
 		public readonly Vector3 Center;
 	}
 }

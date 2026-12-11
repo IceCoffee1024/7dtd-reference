@@ -1,15 +1,15 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x0200061F RID: 1567
+// Token: 0x0200061E RID: 1566
 public class LocalPlayerManager
 {
 	// Token: 0x1400003B RID: 59
-	// (add) Token: 0x06003302 RID: 13058 RVA: 0x0014AA10 File Offset: 0x00148C10
-	// (remove) Token: 0x06003303 RID: 13059 RVA: 0x0014AA44 File Offset: 0x00148C44
+	// (add) Token: 0x06003317 RID: 13079 RVA: 0x0014AF70 File Offset: 0x00149170
+	// (remove) Token: 0x06003318 RID: 13080 RVA: 0x0014AFA4 File Offset: 0x001491A4
 	public static event Action OnLocalPlayersChanged;
 
-	// Token: 0x06003304 RID: 13060 RVA: 0x0014AA77 File Offset: 0x00148C77
+	// Token: 0x06003319 RID: 13081 RVA: 0x0014AFD7 File Offset: 0x001491D7
 	public static void LocalPlayersChanged()
 	{
 		Action onLocalPlayersChanged = LocalPlayerManager.OnLocalPlayersChanged;
@@ -20,19 +20,19 @@ public class LocalPlayerManager
 		onLocalPlayersChanged();
 	}
 
-	// Token: 0x06003305 RID: 13061 RVA: 0x0014AA88 File Offset: 0x00148C88
+	// Token: 0x0600331A RID: 13082 RVA: 0x0014AFE8 File Offset: 0x001491E8
 	public static void Init()
 	{
 		GameManager.Instance.OnLocalPlayerChanged += LocalPlayerManager.HandleLocalPlayerChanged;
 	}
 
-	// Token: 0x06003306 RID: 13062 RVA: 0x0014AAA0 File Offset: 0x00148CA0
+	// Token: 0x0600331B RID: 13083 RVA: 0x0014B000 File Offset: 0x00149200
 	public static void Destroy()
 	{
 		GameManager.Instance.OnLocalPlayerChanged -= LocalPlayerManager.HandleLocalPlayerChanged;
 	}
 
-	// Token: 0x06003307 RID: 13063 RVA: 0x0014AAB8 File Offset: 0x00148CB8
+	// Token: 0x0600331C RID: 13084 RVA: 0x0014B018 File Offset: 0x00149218
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void HandleLocalPlayerChanged(EntityPlayerLocal localPlayer)
 	{

@@ -3,22 +3,22 @@ using InControl;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FB6 RID: 4022
+// Token: 0x02000FB8 RID: 4024
 [global::UnityEngine.Scripting.Preserve]
 public class XUiC_MaterialStack : XUiC_SelectableEntry
 {
-	// Token: 0x17000EE9 RID: 3817
-	// (get) Token: 0x06007E5B RID: 32347 RVA: 0x00300914 File Offset: 0x002FEB14
-	// (set) Token: 0x06007E5C RID: 32348 RVA: 0x0030091C File Offset: 0x002FEB1C
+	// Token: 0x17000EEC RID: 3820
+	// (get) Token: 0x06007E81 RID: 32385 RVA: 0x00302178 File Offset: 0x00300378
+	// (set) Token: 0x06007E82 RID: 32386 RVA: 0x00302180 File Offset: 0x00300380
 	public bool IsLocked
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x17000EEA RID: 3818
-	// (get) Token: 0x06007E5D RID: 32349 RVA: 0x00300925 File Offset: 0x002FEB25
-	// (set) Token: 0x06007E5E RID: 32350 RVA: 0x00300930 File Offset: 0x002FEB30
+	// Token: 0x17000EED RID: 3821
+	// (get) Token: 0x06007E83 RID: 32387 RVA: 0x00302189 File Offset: 0x00300389
+	// (set) Token: 0x06007E84 RID: 32388 RVA: 0x00302194 File Offset: 0x00300394
 	public BlockTextureData TextureData
 	{
 		get
@@ -78,12 +78,12 @@ public class XUiC_MaterialStack : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x17000EEB RID: 3819
-	// (get) Token: 0x06007E5F RID: 32351 RVA: 0x00300ADA File Offset: 0x002FECDA
-	// (set) Token: 0x06007E60 RID: 32352 RVA: 0x00300AE2 File Offset: 0x002FECE2
+	// Token: 0x17000EEE RID: 3822
+	// (get) Token: 0x06007E85 RID: 32389 RVA: 0x0030233E File Offset: 0x0030053E
+	// (set) Token: 0x06007E86 RID: 32390 RVA: 0x00302346 File Offset: 0x00300546
 	public XUiC_MaterialInfoWindow InfoWindow { get; set; }
 
-	// Token: 0x06007E61 RID: 32353 RVA: 0x00300AEB File Offset: 0x002FECEB
+	// Token: 0x06007E87 RID: 32391 RVA: 0x0030234F File Offset: 0x0030054F
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void SelectedChanged(bool isSelected)
 	{
@@ -102,14 +102,14 @@ public class XUiC_MaterialStack : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x06007E62 RID: 32354 RVA: 0x00300B27 File Offset: 0x002FED27
+	// Token: 0x06007E88 RID: 32392 RVA: 0x0030238B File Offset: 0x0030058B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetColor(Color32 color)
 	{
 		this.background.Color = color;
 	}
 
-	// Token: 0x06007E63 RID: 32355 RVA: 0x00300B3C File Offset: 0x002FED3C
+	// Token: 0x06007E89 RID: 32393 RVA: 0x003023A0 File Offset: 0x003005A0
 	public override void Init()
 	{
 		base.Init();
@@ -120,13 +120,13 @@ public class XUiC_MaterialStack : XUiC_SelectableEntry
 		this.textMaterial.CreateMaterial("Unlit/Transparent Colored Emissive TextureArray");
 	}
 
-	// Token: 0x06007E64 RID: 32356 RVA: 0x00300BC4 File Offset: 0x002FEDC4
+	// Token: 0x06007E8A RID: 32394 RVA: 0x00302428 File Offset: 0x00300628
 	public XUiC_MaterialStack()
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007E65 RID: 32357 RVA: 0x00300C30 File Offset: 0x002FEE30
+	// Token: 0x06007E8B RID: 32395 RVA: 0x00302494 File Offset: 0x00300694
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -183,7 +183,7 @@ public class XUiC_MaterialStack : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x06007E66 RID: 32358 RVA: 0x00300DA4 File Offset: 0x002FEFA4
+	// Token: 0x06007E8C RID: 32396 RVA: 0x00302608 File Offset: 0x00300808
 	public void SetSelectedTextureForItem()
 	{
 		if (!this.IsLocked)
@@ -201,7 +201,7 @@ public class XUiC_MaterialStack : XUiC_SelectableEntry
 		base.IsSelected = true;
 	}
 
-	// Token: 0x06007E67 RID: 32359 RVA: 0x00300E7B File Offset: 0x002FF07B
+	// Token: 0x06007E8D RID: 32397 RVA: 0x003026DF File Offset: 0x003008DF
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleItemInspect()
 	{
@@ -211,14 +211,14 @@ public class XUiC_MaterialStack : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x06007E68 RID: 32360 RVA: 0x00300E94 File Offset: 0x002FF094
+	// Token: 0x06007E8E RID: 32398 RVA: 0x003026F8 File Offset: 0x003008F8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetItemNameText(string name)
 	{
 		this.viewComponent.ToolTip = ((this.textureData != null) ? name : string.Empty);
 	}
 
-	// Token: 0x06007E69 RID: 32361 RVA: 0x00300EB4 File Offset: 0x002FF0B4
+	// Token: 0x06007E8F RID: 32399 RVA: 0x00302718 File Offset: 0x00300918
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnHovered(bool _isOver)
 	{
@@ -237,7 +237,7 @@ public class XUiC_MaterialStack : XUiC_SelectableEntry
 		base.OnHovered(_isOver);
 	}
 
-	// Token: 0x06007E6A RID: 32362 RVA: 0x00300F06 File Offset: 0x002FF106
+	// Token: 0x06007E90 RID: 32400 RVA: 0x0030276A File Offset: 0x0030096A
 	public void ClearSelectedInfoWindow()
 	{
 		if (base.IsSelected)
@@ -246,7 +246,7 @@ public class XUiC_MaterialStack : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x06007E6B RID: 32363 RVA: 0x00300F1C File Offset: 0x002FF11C
+	// Token: 0x06007E91 RID: 32401 RVA: 0x00302780 File Offset: 0x00300980
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -258,7 +258,7 @@ public class XUiC_MaterialStack : XUiC_SelectableEntry
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x06007E6C RID: 32364 RVA: 0x00300F50 File Offset: 0x002FF150
+	// Token: 0x06007E92 RID: 32402 RVA: 0x003027B4 File Offset: 0x003009B4
 	public override bool ParseAttribute(string name, string value)
 	{
 		bool flag = base.ParseAttribute(name, value);
@@ -305,73 +305,73 @@ public class XUiC_MaterialStack : XUiC_SelectableEntry
 		return flag;
 	}
 
-	// Token: 0x04005DBB RID: 23995
+	// Token: 0x04005DD0 RID: 24016
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bHighlightEnabled;
 
-	// Token: 0x04005DBC RID: 23996
+	// Token: 0x04005DD1 RID: 24017
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bDropEnabled = true;
 
-	// Token: 0x04005DBD RID: 23997
+	// Token: 0x04005DD2 RID: 24018
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AudioClip selectSound;
 
-	// Token: 0x04005DBE RID: 23998
+	// Token: 0x04005DD3 RID: 24019
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AudioClip placeSound;
 
-	// Token: 0x04005DBF RID: 23999
+	// Token: 0x04005DD4 RID: 24020
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isOver;
 
-	// Token: 0x04005DC0 RID: 24000
+	// Token: 0x04005DD5 RID: 24021
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color32 currentColor;
 
-	// Token: 0x04005DC1 RID: 24001
+	// Token: 0x04005DD6 RID: 24022
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color32 selectColor = new Color32(byte.MaxValue, byte.MaxValue, byte.MaxValue, byte.MaxValue);
 
-	// Token: 0x04005DC2 RID: 24002
+	// Token: 0x04005DD7 RID: 24023
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color32 pressColor = new Color32(byte.MaxValue, byte.MaxValue, byte.MaxValue, byte.MaxValue);
 
-	// Token: 0x04005DC3 RID: 24003
+	// Token: 0x04005DD8 RID: 24024
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool lastClicked;
 
-	// Token: 0x04005DC4 RID: 24004
+	// Token: 0x04005DD9 RID: 24025
 	public static Color32 backgroundColor = new Color32(96, 96, 96, byte.MaxValue);
 
-	// Token: 0x04005DC5 RID: 24005
+	// Token: 0x04005DDA RID: 24026
 	public static Color32 highlightColor = new Color32(222, 206, 163, byte.MaxValue);
 
-	// Token: 0x04005DC6 RID: 24006
+	// Token: 0x04005DDB RID: 24027
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController tintedOverlay;
 
-	// Token: 0x04005DC7 RID: 24007
+	// Token: 0x04005DDC RID: 24028
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label stackValue;
 
-	// Token: 0x04005DC8 RID: 24008
+	// Token: 0x04005DDD RID: 24029
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite highlightOverlay;
 
-	// Token: 0x04005DC9 RID: 24009
+	// Token: 0x04005DDE RID: 24030
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite background;
 
-	// Token: 0x04005DCA RID: 24010
+	// Token: 0x04005DDF RID: 24031
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Texture textMaterial;
 
-	// Token: 0x04005DCC RID: 24012
+	// Token: 0x04005DE1 RID: 24033
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockTextureData textureData;
 
-	// Token: 0x04005DCE RID: 24014
+	// Token: 0x04005DE3 RID: 24035
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 startMousePos = Vector3.zero;
 }

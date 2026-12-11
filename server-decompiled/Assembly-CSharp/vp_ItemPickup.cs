@@ -2,13 +2,13 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x020015F8 RID: 5624
+// Token: 0x020015FD RID: 5629
 [RequireComponent(typeof(SphereCollider))]
 [Serializable]
 public class vp_ItemPickup : MonoBehaviour
 {
-	// Token: 0x17001473 RID: 5235
-	// (get) Token: 0x0600AF52 RID: 44882 RVA: 0x00415C9F File Offset: 0x00413E9F
+	// Token: 0x17001479 RID: 5241
+	// (get) Token: 0x0600AF8B RID: 44939 RVA: 0x0041847F File Offset: 0x0041667F
 	public Type ItemType
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -22,8 +22,8 @@ public class vp_ItemPickup : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17001474 RID: 5236
-	// (get) Token: 0x0600AF53 RID: 44883 RVA: 0x00415CCB File Offset: 0x00413ECB
+	// Token: 0x1700147A RID: 5242
+	// (get) Token: 0x0600AF8C RID: 44940 RVA: 0x004184AB File Offset: 0x004166AB
 	public vp_ItemType ItemTypeObject
 	{
 		get
@@ -36,8 +36,8 @@ public class vp_ItemPickup : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17001475 RID: 5237
-	// (get) Token: 0x0600AF54 RID: 44884 RVA: 0x00415CF2 File Offset: 0x00413EF2
+	// Token: 0x1700147B RID: 5243
+	// (get) Token: 0x0600AF8D RID: 44941 RVA: 0x004184D2 File Offset: 0x004166D2
 	public AudioSource Audio
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -55,7 +55,7 @@ public class vp_ItemPickup : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AF55 RID: 44885 RVA: 0x00415D30 File Offset: 0x00413F30
+	// Token: 0x0600AF8E RID: 44942 RVA: 0x00418510 File Offset: 0x00416710
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Awake()
 	{
@@ -73,7 +73,7 @@ public class vp_ItemPickup : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AF56 RID: 44886 RVA: 0x00415DD4 File Offset: 0x00413FD4
+	// Token: 0x0600AF8F RID: 44943 RVA: 0x004185B4 File Offset: 0x004167B4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Update()
 	{
@@ -97,7 +97,7 @@ public class vp_ItemPickup : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AF57 RID: 44887 RVA: 0x00415E4C File Offset: 0x0041404C
+	// Token: 0x0600AF90 RID: 44944 RVA: 0x0041862C File Offset: 0x0041682C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnEnable()
 	{
@@ -118,7 +118,7 @@ public class vp_ItemPickup : MonoBehaviour
 		vp_GlobalEvent<vp_ItemPickup>.Send("NetworkRespawnPickup", this);
 	}
 
-	// Token: 0x0600AF58 RID: 44888 RVA: 0x00415EC0 File Offset: 0x004140C0
+	// Token: 0x0600AF91 RID: 44945 RVA: 0x004186A0 File Offset: 0x004168A0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnTriggerEnter(Collider col)
 	{
@@ -137,7 +137,7 @@ public class vp_ItemPickup : MonoBehaviour
 		this.TryGiveTo(col);
 	}
 
-	// Token: 0x0600AF59 RID: 44889 RVA: 0x00415EF0 File Offset: 0x004140F0
+	// Token: 0x0600AF92 RID: 44946 RVA: 0x004186D0 File Offset: 0x004168D0
 	public void TryGiveTo(Collider col)
 	{
 		if (this.m_Depleted)
@@ -193,14 +193,14 @@ public class vp_ItemPickup : MonoBehaviour
 		this.OnFail(col.transform);
 	}
 
-	// Token: 0x0600AF5A RID: 44890 RVA: 0x00416141 File Offset: 0x00414341
+	// Token: 0x0600AF93 RID: 44947 RVA: 0x00418921 File Offset: 0x00416B21
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnTriggerExit()
 	{
 		this.m_AlreadyFailed = false;
 	}
 
-	// Token: 0x0600AF5B RID: 44891 RVA: 0x0041614C File Offset: 0x0041434C
+	// Token: 0x0600AF94 RID: 44948 RVA: 0x0041892C File Offset: 0x00416B2C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnSuccess(Transform recipient)
 	{
@@ -241,14 +241,14 @@ public class vp_ItemPickup : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AF5C RID: 44892 RVA: 0x004011DF File Offset: 0x003FF3DF
+	// Token: 0x0600AF95 RID: 44949 RVA: 0x004039BF File Offset: 0x00401BBF
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Die()
 	{
 		vp_Utility.Activate(base.gameObject, false);
 	}
 
-	// Token: 0x0600AF5D RID: 44893 RVA: 0x004162FC File Offset: 0x004144FC
+	// Token: 0x0600AF96 RID: 44950 RVA: 0x00418ADC File Offset: 0x00416CDC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnFail(Transform recipient)
 	{
@@ -284,129 +284,129 @@ public class vp_ItemPickup : MonoBehaviour
 		vp_GlobalEvent<Transform, string>.Send("HUDText", recipient, text);
 	}
 
-	// Token: 0x04008277 RID: 33399
+	// Token: 0x0400829B RID: 33435
 	public int ID;
 
-	// Token: 0x04008278 RID: 33400
+	// Token: 0x0400829C RID: 33436
 	public int Amount;
 
-	// Token: 0x04008279 RID: 33401
+	// Token: 0x0400829D RID: 33437
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Type m_ItemType;
 
-	// Token: 0x0400827A RID: 33402
+	// Token: 0x0400829E RID: 33438
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_ItemType m_ItemTypeObject;
 
-	// Token: 0x0400827B RID: 33403
+	// Token: 0x0400829F RID: 33439
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public AudioSource m_Audio;
 
-	// Token: 0x0400827C RID: 33404
+	// Token: 0x040082A0 RID: 33440
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public vp_ItemPickup.ItemSection m_Item;
 
-	// Token: 0x0400827D RID: 33405
+	// Token: 0x040082A1 RID: 33441
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public vp_ItemPickup.RecipientTagsSection m_Recipient;
 
-	// Token: 0x0400827E RID: 33406
+	// Token: 0x040082A2 RID: 33442
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public vp_ItemPickup.SoundSection m_Sound;
 
-	// Token: 0x0400827F RID: 33407
+	// Token: 0x040082A3 RID: 33443
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public vp_ItemPickup.MessageSection m_Messages;
 
-	// Token: 0x04008280 RID: 33408
+	// Token: 0x040082A4 RID: 33444
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public bool m_Depleted;
 
-	// Token: 0x04008281 RID: 33409
+	// Token: 0x040082A5 RID: 33445
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public int m_PickedUpAmount;
 
-	// Token: 0x04008282 RID: 33410
+	// Token: 0x040082A6 RID: 33446
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Rigidbody m_Rigidbody;
 
-	// Token: 0x04008283 RID: 33411
+	// Token: 0x040082A7 RID: 33447
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Transform m_Transform;
 
-	// Token: 0x04008284 RID: 33412
+	// Token: 0x040082A8 RID: 33448
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public string MissingItemTypeError = "Warning: {0} has no ItemType object!";
 
-	// Token: 0x04008285 RID: 33413
+	// Token: 0x040082A9 RID: 33449
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public bool m_AlreadyFailed;
 
-	// Token: 0x04008286 RID: 33414
+	// Token: 0x040082AA RID: 33450
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static Dictionary<Collider, vp_Inventory> m_ColliderInventories = new Dictionary<Collider, vp_Inventory>();
 
-	// Token: 0x020015F9 RID: 5625
+	// Token: 0x020015FE RID: 5630
 	[Serializable]
 	public class ItemSection
 	{
-		// Token: 0x04008287 RID: 33415
+		// Token: 0x040082AB RID: 33451
 		public vp_ItemType Type;
 	}
 
-	// Token: 0x020015FA RID: 5626
+	// Token: 0x020015FF RID: 5631
 	[Serializable]
 	public class RecipientTagsSection
 	{
-		// Token: 0x04008288 RID: 33416
+		// Token: 0x040082AC RID: 33452
 		public List<string> Tags = new List<string>();
 	}
 
-	// Token: 0x020015FB RID: 5627
+	// Token: 0x02001600 RID: 5632
 	[Serializable]
 	public class SoundSection
 	{
-		// Token: 0x04008289 RID: 33417
+		// Token: 0x040082AD RID: 33453
 		public AudioClip PickupSound;
 
-		// Token: 0x0400828A RID: 33418
+		// Token: 0x040082AE RID: 33454
 		public bool PickupSoundSlomo = true;
 
-		// Token: 0x0400828B RID: 33419
+		// Token: 0x040082AF RID: 33455
 		public AudioClip PickupFailSound;
 
-		// Token: 0x0400828C RID: 33420
+		// Token: 0x040082B0 RID: 33456
 		public bool FailSoundSlomo = true;
 	}
 
-	// Token: 0x020015FC RID: 5628
+	// Token: 0x02001601 RID: 5633
 	[Serializable]
 	public class MessageSection
 	{
-		// Token: 0x0400828D RID: 33421
+		// Token: 0x040082B1 RID: 33457
 		public string SuccessSingle = "Picked up {2}.";
 
-		// Token: 0x0400828E RID: 33422
+		// Token: 0x040082B2 RID: 33458
 		public string SuccessMultiple = "Picked up {4} {1}s.";
 
-		// Token: 0x0400828F RID: 33423
+		// Token: 0x040082B3 RID: 33459
 		public string FailSingle = "Can't pick up {2} right now.";
 
-		// Token: 0x04008290 RID: 33424
+		// Token: 0x040082B4 RID: 33460
 		public string FailMultiple = "Can't pick up {4} {1}s right now.";
 	}
 }

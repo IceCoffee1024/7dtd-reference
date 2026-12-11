@@ -2,11 +2,11 @@
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FBB RID: 4027
+// Token: 0x02000FBD RID: 4029
 [Preserve]
 public class XUiC_MultiplayerWindows : XUiController
 {
-	// Token: 0x06007E8E RID: 32398 RVA: 0x003019E3 File Offset: 0x002FFBE3
+	// Token: 0x06007EB4 RID: 32436 RVA: 0x00303247 File Offset: 0x00301447
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -18,7 +18,7 @@ public class XUiC_MultiplayerWindows : XUiController
 		this.UpdateInput();
 	}
 
-	// Token: 0x06007E8F RID: 32399 RVA: 0x00301A08 File Offset: 0x002FFC08
+	// Token: 0x06007EB5 RID: 32437 RVA: 0x0030326C File Offset: 0x0030146C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -40,7 +40,7 @@ public class XUiC_MultiplayerWindows : XUiController
 		return true;
 	}
 
-	// Token: 0x06007E90 RID: 32400 RVA: 0x00301A8C File Offset: 0x002FFC8C
+	// Token: 0x06007EB6 RID: 32438 RVA: 0x003032F0 File Offset: 0x003014F0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateInput()
 	{

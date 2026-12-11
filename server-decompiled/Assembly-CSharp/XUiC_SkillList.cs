@@ -2,13 +2,13 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02001080 RID: 4224
+// Token: 0x02001082 RID: 4226
 [Preserve]
 public class XUiC_SkillList : XUiController
 {
-	// Token: 0x17000FC8 RID: 4040
-	// (get) Token: 0x060085C5 RID: 34245 RVA: 0x00330F0B File Offset: 0x0032F10B
-	// (set) Token: 0x060085C6 RID: 34246 RVA: 0x00330F14 File Offset: 0x0032F114
+	// Token: 0x17000FCB RID: 4043
+	// (get) Token: 0x060085EB RID: 34283 RVA: 0x00332833 File Offset: 0x00330A33
+	// (set) Token: 0x060085EC RID: 34284 RVA: 0x0033283C File Offset: 0x00330A3C
 	public XUiC_SkillEntry SelectedEntry
 	{
 		get
@@ -30,19 +30,19 @@ public class XUiC_SkillList : XUiController
 		}
 	}
 
-	// Token: 0x17000FC9 RID: 4041
-	// (get) Token: 0x060085C7 RID: 34247 RVA: 0x00330F66 File Offset: 0x0032F166
-	// (set) Token: 0x060085C8 RID: 34248 RVA: 0x00330F6E File Offset: 0x0032F16E
+	// Token: 0x17000FCC RID: 4044
+	// (get) Token: 0x060085ED RID: 34285 RVA: 0x0033288E File Offset: 0x00330A8E
+	// (set) Token: 0x060085EE RID: 34286 RVA: 0x00332896 File Offset: 0x00330A96
 	public XUiC_CategoryList CategoryList { get; set; }
 
-	// Token: 0x17000FCA RID: 4042
-	// (get) Token: 0x060085C9 RID: 34249 RVA: 0x00330F77 File Offset: 0x0032F177
-	// (set) Token: 0x060085CA RID: 34250 RVA: 0x00330F7F File Offset: 0x0032F17F
+	// Token: 0x17000FCD RID: 4045
+	// (get) Token: 0x060085EF RID: 34287 RVA: 0x0033289F File Offset: 0x00330A9F
+	// (set) Token: 0x060085F0 RID: 34288 RVA: 0x003328A7 File Offset: 0x00330AA7
 	public XUiC_SkillListWindow SkillListWindow { get; set; }
 
-	// Token: 0x17000FCB RID: 4043
-	// (get) Token: 0x060085CB RID: 34251 RVA: 0x00330F88 File Offset: 0x0032F188
-	// (set) Token: 0x060085CC RID: 34252 RVA: 0x00330F90 File Offset: 0x0032F190
+	// Token: 0x17000FCE RID: 4046
+	// (get) Token: 0x060085F1 RID: 34289 RVA: 0x003328B0 File Offset: 0x00330AB0
+	// (set) Token: 0x060085F2 RID: 34290 RVA: 0x003328B8 File Offset: 0x00330AB8
 	public string Category
 	{
 		get
@@ -62,8 +62,8 @@ public class XUiC_SkillList : XUiController
 		}
 	}
 
-	// Token: 0x17000FCC RID: 4044
-	// (get) Token: 0x060085CD RID: 34253 RVA: 0x00330FCF File Offset: 0x0032F1CF
+	// Token: 0x17000FCF RID: 4047
+	// (get) Token: 0x060085F3 RID: 34291 RVA: 0x003328F7 File Offset: 0x00330AF7
 	public ProgressionClass.DisplayTypes DisplayType
 	{
 		get
@@ -76,8 +76,8 @@ public class XUiC_SkillList : XUiController
 		}
 	}
 
-	// Token: 0x17000FCD RID: 4045
-	// (get) Token: 0x060085CE RID: 34254 RVA: 0x00330FE6 File Offset: 0x0032F1E6
+	// Token: 0x17000FD0 RID: 4048
+	// (get) Token: 0x060085F4 RID: 34292 RVA: 0x0033290E File Offset: 0x00330B0E
 	public int PageCount
 	{
 		get
@@ -90,7 +90,7 @@ public class XUiC_SkillList : XUiController
 		}
 	}
 
-	// Token: 0x060085CF RID: 34255 RVA: 0x00331000 File Offset: 0x0032F200
+	// Token: 0x060085F5 RID: 34293 RVA: 0x00332928 File Offset: 0x00330B28
 	public override void Init()
 	{
 		base.Init();
@@ -116,7 +116,7 @@ public class XUiC_SkillList : XUiController
 		}
 	}
 
-	// Token: 0x060085D0 RID: 34256 RVA: 0x003310F0 File Offset: 0x0032F2F0
+	// Token: 0x060085F6 RID: 34294 RVA: 0x00332A18 File Offset: 0x00330C18
 	public void SetSelectedByUnlockData(RecipeUnlockData unlockData)
 	{
 		switch (unlockData.UnlockType)
@@ -149,14 +149,14 @@ public class XUiC_SkillList : XUiController
 		}
 	}
 
-	// Token: 0x060085D1 RID: 34257 RVA: 0x003311C9 File Offset: 0x0032F3C9
+	// Token: 0x060085F7 RID: 34295 RVA: 0x00332AF1 File Offset: 0x00330CF1
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public int GetActiveCount()
 	{
 		return this.currentSkills.Count;
 	}
 
-	// Token: 0x060085D2 RID: 34258 RVA: 0x003311D8 File Offset: 0x0032F3D8
+	// Token: 0x060085F8 RID: 34296 RVA: 0x00332B00 File Offset: 0x00330D00
 	public void SetFilterText(string _text)
 	{
 		if (this.txtInput != null)
@@ -168,21 +168,21 @@ public class XUiC_SkillList : XUiController
 		}
 	}
 
-	// Token: 0x060085D3 RID: 34259 RVA: 0x0033122E File Offset: 0x0032F42E
+	// Token: 0x060085F9 RID: 34297 RVA: 0x00332B56 File Offset: 0x00330D56
 	public void SelectFirstEntry()
 	{
 		this.SelectedEntry = this.skillEntries[0];
 		this.SelectedEntry.SelectCursorElement(true, false);
 	}
 
-	// Token: 0x060085D4 RID: 34260 RVA: 0x0033124C File Offset: 0x0032F44C
+	// Token: 0x060085FA RID: 34298 RVA: 0x00332B74 File Offset: 0x00330D74
 	public void SetSelected(XUiC_SkillEntry _entry)
 	{
 		this.SelectedEntry = _entry;
 		this.selectName = "";
 	}
 
-	// Token: 0x060085D5 RID: 34261 RVA: 0x00331260 File Offset: 0x0032F460
+	// Token: 0x060085FB RID: 34299 RVA: 0x00332B88 File Offset: 0x00330D88
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void XUiC_SkillEntry_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -194,7 +194,7 @@ public class XUiC_SkillList : XUiController
 		this.SetSelected(xuiC_SkillEntry);
 	}
 
-	// Token: 0x060085D6 RID: 34262 RVA: 0x00331297 File Offset: 0x0032F497
+	// Token: 0x060085FC RID: 34300 RVA: 0x00332BBF File Offset: 0x00330DBF
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TxtInput_OnChangeHandler(XUiController _sender, string _text, bool _changeFromCode)
 	{
@@ -202,7 +202,7 @@ public class XUiC_SkillList : XUiController
 		this.RefreshSkillList();
 	}
 
-	// Token: 0x060085D7 RID: 34263 RVA: 0x003312AB File Offset: 0x0032F4AB
+	// Token: 0x060085FD RID: 34301 RVA: 0x00332BD3 File Offset: 0x00330DD3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PagingControl_OnPageChanged()
 	{
@@ -210,7 +210,7 @@ public class XUiC_SkillList : XUiController
 		this.listSkills((xuiC_Paging != null) ? xuiC_Paging.GetPage() : 0);
 	}
 
-	// Token: 0x060085D8 RID: 34264 RVA: 0x003312C5 File Offset: 0x0032F4C5
+	// Token: 0x060085FE RID: 34302 RVA: 0x00332BED File Offset: 0x00330DED
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleOnScroll(XUiController _sender, float _delta)
 	{
@@ -222,7 +222,7 @@ public class XUiC_SkillList : XUiController
 		this.HandlePageUp(this, new EventArgs());
 	}
 
-	// Token: 0x060085D9 RID: 34265 RVA: 0x003312E8 File Offset: 0x0032F4E8
+	// Token: 0x060085FF RID: 34303 RVA: 0x00332C10 File Offset: 0x00330E10
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandlePageDown(XUiController _sender, EventArgs _e)
 	{
@@ -234,7 +234,7 @@ public class XUiC_SkillList : XUiController
 		xuiC_Paging.PageDown();
 	}
 
-	// Token: 0x060085DA RID: 34266 RVA: 0x003312FB File Offset: 0x0032F4FB
+	// Token: 0x06008600 RID: 34304 RVA: 0x00332C23 File Offset: 0x00330E23
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandlePageUp(XUiController _sender, EventArgs _e)
 	{
@@ -246,7 +246,7 @@ public class XUiC_SkillList : XUiController
 		xuiC_Paging.PageUp();
 	}
 
-	// Token: 0x060085DB RID: 34267 RVA: 0x0033130E File Offset: 0x0032F50E
+	// Token: 0x06008601 RID: 34305 RVA: 0x00332C36 File Offset: 0x00330E36
 	public void RefreshSkillList()
 	{
 		XUiC_Paging xuiC_Paging = this.pagingControl;
@@ -258,7 +258,7 @@ public class XUiC_SkillList : XUiController
 		this.PagingControl_OnPageChanged();
 	}
 
-	// Token: 0x060085DC RID: 34268 RVA: 0x00331330 File Offset: 0x0032F530
+	// Token: 0x06008602 RID: 34306 RVA: 0x00332C58 File Offset: 0x00330E58
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateFilteredList()
 	{
@@ -344,7 +344,7 @@ public class XUiC_SkillList : XUiController
 		xuiC_Paging3.SetPage(0);
 	}
 
-	// Token: 0x060085DD RID: 34269 RVA: 0x00331608 File Offset: 0x0032F808
+	// Token: 0x06008603 RID: 34307 RVA: 0x00332F30 File Offset: 0x00331130
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void listSkills(int page)
 	{
@@ -430,7 +430,7 @@ public class XUiC_SkillList : XUiController
 		this.SkillListWindow.RefreshBindings();
 	}
 
-	// Token: 0x060085DE RID: 34270 RVA: 0x00331994 File Offset: 0x0032FB94
+	// Token: 0x06008604 RID: 34308 RVA: 0x003332BC File Offset: 0x003314BC
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -440,14 +440,14 @@ public class XUiC_SkillList : XUiController
 		this.PagingControl_OnPageChanged();
 	}
 
-	// Token: 0x060085DF RID: 34271 RVA: 0x003319E3 File Offset: 0x0032FBE3
+	// Token: 0x06008605 RID: 34309 RVA: 0x0033330B File Offset: 0x0033150B
 	public override void OnClose()
 	{
 		base.OnClose();
 		this.selectName = "";
 	}
 
-	// Token: 0x060085E0 RID: 34272 RVA: 0x003319F8 File Offset: 0x0032FBF8
+	// Token: 0x06008606 RID: 34310 RVA: 0x00333320 File Offset: 0x00331520
 	public XUiC_SkillEntry GetEntryForSkill(ProgressionValue _skill)
 	{
 		foreach (XUiC_SkillEntry xuiC_SkillEntry in this.skillEntries)
@@ -460,43 +460,43 @@ public class XUiC_SkillList : XUiController
 		return null;
 	}
 
-	// Token: 0x04006363 RID: 25443
+	// Token: 0x04006378 RID: 25464
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<ProgressionValue> skills = new List<ProgressionValue>();
 
-	// Token: 0x04006364 RID: 25444
+	// Token: 0x04006379 RID: 25465
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<ProgressionValue> currentSkills = new List<ProgressionValue>();
 
-	// Token: 0x04006365 RID: 25445
+	// Token: 0x0400637A RID: 25466
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SkillEntry[] skillEntries;
 
-	// Token: 0x04006366 RID: 25446
+	// Token: 0x0400637B RID: 25467
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_Paging pagingControl;
 
-	// Token: 0x04006367 RID: 25447
+	// Token: 0x0400637C RID: 25468
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string filterText = "";
 
-	// Token: 0x04006368 RID: 25448
+	// Token: 0x0400637D RID: 25469
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string selectName;
 
-	// Token: 0x04006369 RID: 25449
+	// Token: 0x0400637E RID: 25470
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SkillEntry selectedEntry;
 
-	// Token: 0x0400636C RID: 25452
+	// Token: 0x04006381 RID: 25473
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput txtInput;
 
-	// Token: 0x0400636D RID: 25453
+	// Token: 0x04006382 RID: 25474
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ProgressionClass attributeClass;
 
-	// Token: 0x0400636E RID: 25454
+	// Token: 0x04006383 RID: 25475
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string category = "";
 }

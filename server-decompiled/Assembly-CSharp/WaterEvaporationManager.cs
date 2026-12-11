@@ -5,17 +5,17 @@ using UnityEngine;
 // Token: 0x02000199 RID: 409
 public class WaterEvaporationManager : MonoBehaviour
 {
-	// Token: 0x06000C58 RID: 3160 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000C62 RID: 3170 RVA: 0x000027FC File Offset: 0x000009FC
 	public void Start()
 	{
 	}
 
-	// Token: 0x06000C59 RID: 3161 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000C63 RID: 3171 RVA: 0x000027FC File Offset: 0x000009FC
 	public void Update()
 	{
 	}
 
-	// Token: 0x06000C5A RID: 3162 RVA: 0x0004CB0C File Offset: 0x0004AD0C
+	// Token: 0x06000C64 RID: 3172 RVA: 0x0004CB84 File Offset: 0x0004AD84
 	public static void UpdateEvaporation()
 	{
 		if (GameManager.Instance == null)
@@ -114,7 +114,7 @@ public class WaterEvaporationManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06000C5B RID: 3163 RVA: 0x0004CF94 File Offset: 0x0004B194
+	// Token: 0x06000C65 RID: 3173 RVA: 0x0004D00C File Offset: 0x0004B20C
 	public static void ClearAll()
 	{
 		DictionaryList<int, DictionaryList<int, DictionaryList<int, WaterEvaporationManager.BlockData>>> dictionaryList = WaterEvaporationManager.restingList;
@@ -139,7 +139,7 @@ public class WaterEvaporationManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06000C5C RID: 3164 RVA: 0x0004D070 File Offset: 0x0004B270
+	// Token: 0x06000C66 RID: 3174 RVA: 0x0004D0E8 File Offset: 0x0004B2E8
 	public static void AddToRestList(Vector3i _blockPos)
 	{
 		DictionaryList<int, DictionaryList<int, DictionaryList<int, WaterEvaporationManager.BlockData>>> dictionaryList = WaterEvaporationManager.restingList;
@@ -185,7 +185,7 @@ public class WaterEvaporationManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06000C5D RID: 3165 RVA: 0x0004D30C File Offset: 0x0004B50C
+	// Token: 0x06000C67 RID: 3175 RVA: 0x0004D384 File Offset: 0x0004B584
 	public static void RemoveFromRestList(Vector3i _blockPos)
 	{
 		DictionaryList<int, DictionaryList<int, DictionaryList<int, WaterEvaporationManager.BlockData>>> dictionaryList = WaterEvaporationManager.restingList;
@@ -203,7 +203,7 @@ public class WaterEvaporationManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06000C5E RID: 3166 RVA: 0x0004D47C File Offset: 0x0004B67C
+	// Token: 0x06000C68 RID: 3176 RVA: 0x0004D4F4 File Offset: 0x0004B6F4
 	public static ulong GetRestTime(Vector3i _blockPos)
 	{
 		DictionaryList<int, DictionaryList<int, DictionaryList<int, WaterEvaporationManager.BlockData>>> dictionaryList = WaterEvaporationManager.restingList;
@@ -217,7 +217,7 @@ public class WaterEvaporationManager : MonoBehaviour
 		return 0UL;
 	}
 
-	// Token: 0x06000C5F RID: 3167 RVA: 0x0004D570 File Offset: 0x0004B770
+	// Token: 0x06000C69 RID: 3177 RVA: 0x0004D5E8 File Offset: 0x0004B7E8
 	public static void AddToEvapList(Vector3i _blockPos)
 	{
 		DictionaryList<int, DictionaryList<int, DictionaryList<int, WaterEvaporationManager.BlockData>>> dictionaryList = WaterEvaporationManager.evaporationList;
@@ -263,7 +263,7 @@ public class WaterEvaporationManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06000C60 RID: 3168 RVA: 0x0004D80C File Offset: 0x0004BA0C
+	// Token: 0x06000C6A RID: 3178 RVA: 0x0004D884 File Offset: 0x0004BA84
 	public static void RemoveFromEvapList(Vector3i _blockPos)
 	{
 		DictionaryList<int, DictionaryList<int, DictionaryList<int, WaterEvaporationManager.BlockData>>> dictionaryList = WaterEvaporationManager.evaporationList;
@@ -281,7 +281,7 @@ public class WaterEvaporationManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06000C61 RID: 3169 RVA: 0x0004D97C File Offset: 0x0004BB7C
+	// Token: 0x06000C6B RID: 3179 RVA: 0x0004D9F4 File Offset: 0x0004BBF4
 	public static ulong GetEvapTime(Vector3i _blockPos)
 	{
 		DictionaryList<int, DictionaryList<int, DictionaryList<int, WaterEvaporationManager.BlockData>>> dictionaryList = WaterEvaporationManager.evaporationList;
@@ -295,52 +295,52 @@ public class WaterEvaporationManager : MonoBehaviour
 		return 0UL;
 	}
 
-	// Token: 0x04000B18 RID: 2840
+	// Token: 0x04000B1B RID: 2843
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static int evapWalkIndex = 0;
 
-	// Token: 0x04000B19 RID: 2841
+	// Token: 0x04000B1C RID: 2844
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static ulong uniqueIndex = 0UL;
 
-	// Token: 0x04000B1A RID: 2842
+	// Token: 0x04000B1D RID: 2845
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static int restWalkIndex = 0;
 
-	// Token: 0x04000B1B RID: 2843
+	// Token: 0x04000B1E RID: 2846
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static DictionaryList<ulong, WaterEvaporationManager.BlockData> evapWalkList = new DictionaryList<ulong, WaterEvaporationManager.BlockData>();
 
-	// Token: 0x04000B1C RID: 2844
+	// Token: 0x04000B1F RID: 2847
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static DictionaryList<int, DictionaryList<int, DictionaryList<int, WaterEvaporationManager.BlockData>>> evaporationList = new DictionaryList<int, DictionaryList<int, DictionaryList<int, WaterEvaporationManager.BlockData>>>();
 
-	// Token: 0x04000B1D RID: 2845
+	// Token: 0x04000B20 RID: 2848
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static DictionaryList<ulong, WaterEvaporationManager.BlockData> restWalkList = new DictionaryList<ulong, WaterEvaporationManager.BlockData>();
 
-	// Token: 0x04000B1E RID: 2846
+	// Token: 0x04000B21 RID: 2849
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static DictionaryList<int, DictionaryList<int, DictionaryList<int, WaterEvaporationManager.BlockData>>> restingList = new DictionaryList<int, DictionaryList<int, DictionaryList<int, WaterEvaporationManager.BlockData>>>();
 
-	// Token: 0x04000B1F RID: 2847
+	// Token: 0x04000B22 RID: 2850
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static int waterBlockID = -1;
 
-	// Token: 0x04000B20 RID: 2848
+	// Token: 0x04000B23 RID: 2851
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static List<Vector3i> vRemovalList = new List<Vector3i>();
 
-	// Token: 0x04000B21 RID: 2849
+	// Token: 0x04000B24 RID: 2852
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static List<ulong> uRemovalList = new List<ulong>();
@@ -349,7 +349,7 @@ public class WaterEvaporationManager : MonoBehaviour
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class BlockData
 	{
-		// Token: 0x06000C64 RID: 3172 RVA: 0x0004DAD2 File Offset: 0x0004BCD2
+		// Token: 0x06000C6E RID: 3182 RVA: 0x0004DB4A File Offset: 0x0004BD4A
 		public BlockData(Vector3i _pos)
 		{
 			this.time = GameManager.Instance.World.GetWorldTime();
@@ -359,13 +359,13 @@ public class WaterEvaporationManager : MonoBehaviour
 			this.pos = _pos;
 		}
 
-		// Token: 0x04000B22 RID: 2850
+		// Token: 0x04000B25 RID: 2853
 		public ulong time;
 
-		// Token: 0x04000B23 RID: 2851
+		// Token: 0x04000B26 RID: 2854
 		public ulong ID;
 
-		// Token: 0x04000B24 RID: 2852
+		// Token: 0x04000B27 RID: 2855
 		public Vector3i pos;
 	}
 }

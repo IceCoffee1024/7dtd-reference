@@ -1,16 +1,16 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020013D6 RID: 5078
+// Token: 0x020013DB RID: 5083
 public class BlendTimer
 {
-	// Token: 0x06009F93 RID: 40851 RVA: 0x003C4164 File Offset: 0x003C2364
+	// Token: 0x06009FCC RID: 40908 RVA: 0x003C66B4 File Offset: 0x003C48B4
 	public BlendTimer()
 		: this(1f)
 	{
 	}
 
-	// Token: 0x06009F94 RID: 40852 RVA: 0x003C4174 File Offset: 0x003C2374
+	// Token: 0x06009FCD RID: 40909 RVA: 0x003C66C4 File Offset: 0x003C48C4
 	public BlendTimer(float initialValue)
 	{
 		this.m_time[0] = (this.m_time[1] = 0f);
@@ -22,7 +22,7 @@ public class BlendTimer
 		value[num] = (value2[num2] = initialValue);
 	}
 
-	// Token: 0x06009F95 RID: 40853 RVA: 0x003C41D8 File Offset: 0x003C23D8
+	// Token: 0x06009FCE RID: 40910 RVA: 0x003C6728 File Offset: 0x003C4928
 	public void Tick(float dt)
 	{
 		if (this.m_time[1] != 0f)
@@ -38,7 +38,7 @@ public class BlendTimer
 		}
 	}
 
-	// Token: 0x06009F96 RID: 40854 RVA: 0x003C4264 File Offset: 0x003C2464
+	// Token: 0x06009FCF RID: 40911 RVA: 0x003C67B4 File Offset: 0x003C49B4
 	public void BlendTo(float value, float time)
 	{
 		if (time > 0f)
@@ -58,14 +58,14 @@ public class BlendTimer
 		this.m_time[1] = 0f;
 	}
 
-	// Token: 0x06009F97 RID: 40855 RVA: 0x003C42D5 File Offset: 0x003C24D5
+	// Token: 0x06009FD0 RID: 40912 RVA: 0x003C6825 File Offset: 0x003C4A25
 	public void BlendToRate(float value, float unitsPerSecond)
 	{
 		this.BlendTo(value, Mathf.Abs(value - this.m_value[0]) / unitsPerSecond);
 	}
 
-	// Token: 0x17001313 RID: 4883
-	// (get) Token: 0x06009F98 RID: 40856 RVA: 0x003C42EF File Offset: 0x003C24EF
+	// Token: 0x17001319 RID: 4889
+	// (get) Token: 0x06009FD1 RID: 40913 RVA: 0x003C683F File Offset: 0x003C4A3F
 	public float Value
 	{
 		get
@@ -74,8 +74,8 @@ public class BlendTimer
 		}
 	}
 
-	// Token: 0x17001314 RID: 4884
-	// (get) Token: 0x06009F99 RID: 40857 RVA: 0x003C42F9 File Offset: 0x003C24F9
+	// Token: 0x1700131A RID: 4890
+	// (get) Token: 0x06009FD2 RID: 40914 RVA: 0x003C6849 File Offset: 0x003C4A49
 	public float Target
 	{
 		get
@@ -84,11 +84,11 @@ public class BlendTimer
 		}
 	}
 
-	// Token: 0x040078DC RID: 30940
+	// Token: 0x04007900 RID: 30976
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float[] m_value = new float[3];
 
-	// Token: 0x040078DD RID: 30941
+	// Token: 0x04007901 RID: 30977
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float[] m_time = new float[2];
 }

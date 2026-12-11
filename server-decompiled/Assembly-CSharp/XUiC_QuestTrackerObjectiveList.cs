@@ -4,13 +4,13 @@ using Challenges;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02001014 RID: 4116
+// Token: 0x02001016 RID: 4118
 [Preserve]
 public class XUiC_QuestTrackerObjectiveList : XUiController
 {
-	// Token: 0x17000F3C RID: 3900
-	// (get) Token: 0x0600814A RID: 33098 RVA: 0x00311EDB File Offset: 0x003100DB
-	// (set) Token: 0x0600814B RID: 33099 RVA: 0x00311EE3 File Offset: 0x003100E3
+	// Token: 0x17000F3F RID: 3903
+	// (get) Token: 0x06008170 RID: 33136 RVA: 0x00313747 File Offset: 0x00311947
+	// (set) Token: 0x06008171 RID: 33137 RVA: 0x0031374F File Offset: 0x0031194F
 	public Quest Quest
 	{
 		get
@@ -24,9 +24,9 @@ public class XUiC_QuestTrackerObjectiveList : XUiController
 		}
 	}
 
-	// Token: 0x17000F3D RID: 3901
-	// (get) Token: 0x0600814C RID: 33100 RVA: 0x00311EF3 File Offset: 0x003100F3
-	// (set) Token: 0x0600814D RID: 33101 RVA: 0x00311EFC File Offset: 0x003100FC
+	// Token: 0x17000F40 RID: 3904
+	// (get) Token: 0x06008172 RID: 33138 RVA: 0x0031375F File Offset: 0x0031195F
+	// (set) Token: 0x06008173 RID: 33139 RVA: 0x00313768 File Offset: 0x00311968
 	public Challenge Challenge
 	{
 		get
@@ -48,14 +48,14 @@ public class XUiC_QuestTrackerObjectiveList : XUiController
 		}
 	}
 
-	// Token: 0x0600814E RID: 33102 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x06008174 RID: 33140 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CurrentChallenge_OnChallengeStateChanged(Challenge challenge)
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x0600814F RID: 33103 RVA: 0x00311F58 File Offset: 0x00310158
+	// Token: 0x06008175 RID: 33141 RVA: 0x003137C4 File Offset: 0x003119C4
 	public override void Init()
 	{
 		base.Init();
@@ -70,7 +70,7 @@ public class XUiC_QuestTrackerObjectiveList : XUiController
 		}
 	}
 
-	// Token: 0x06008150 RID: 33104 RVA: 0x00311F98 File Offset: 0x00310198
+	// Token: 0x06008176 RID: 33142 RVA: 0x00313804 File Offset: 0x00311A04
 	public override void Update(float _dt)
 	{
 		if (this.IsDirty)
@@ -171,7 +171,7 @@ public class XUiC_QuestTrackerObjectiveList : XUiController
 		base.Update(_dt);
 	}
 
-	// Token: 0x06008151 RID: 33105 RVA: 0x003121E0 File Offset: 0x003103E0
+	// Token: 0x06008177 RID: 33143 RVA: 0x00313A4C File Offset: 0x00311C4C
 	public override bool ParseAttribute(string name, string value)
 	{
 		if (name == "complete_icon")
@@ -201,45 +201,45 @@ public class XUiC_QuestTrackerObjectiveList : XUiController
 		return true;
 	}
 
-	// Token: 0x04005FEC RID: 24556
+	// Token: 0x04006001 RID: 24577
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Quest quest;
 
-	// Token: 0x04005FED RID: 24557
+	// Token: 0x04006002 RID: 24578
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Challenge challenge;
 
-	// Token: 0x04005FEE RID: 24558
+	// Token: 0x04006003 RID: 24579
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<XUiController> objectiveEntries = new List<XUiController>();
 
-	// Token: 0x04005FEF RID: 24559
+	// Token: 0x04006004 RID: 24580
 	public string completeIconName = "";
 
-	// Token: 0x04005FF0 RID: 24560
+	// Token: 0x04006005 RID: 24581
 	public string incompleteIconName = "";
 
-	// Token: 0x04005FF1 RID: 24561
+	// Token: 0x04006006 RID: 24582
 	public string completeHexColor = "FF00FF00";
 
-	// Token: 0x04005FF2 RID: 24562
+	// Token: 0x04006007 RID: 24583
 	public string incompleteHexColor = "FFB400";
 
-	// Token: 0x04005FF3 RID: 24563
+	// Token: 0x04006008 RID: 24584
 	public string warningHexColor = "FFFF00FF";
 
-	// Token: 0x04005FF4 RID: 24564
+	// Token: 0x04006009 RID: 24585
 	public string inactiveHexColor = "888888FF";
 
-	// Token: 0x04005FF5 RID: 24565
+	// Token: 0x0400600A RID: 24586
 	public string activeHexColor = "FFFFFFFF";
 
-	// Token: 0x04005FF6 RID: 24566
+	// Token: 0x0400600B RID: 24587
 	public string completeColor = "0,255,0,255";
 
-	// Token: 0x04005FF7 RID: 24567
+	// Token: 0x0400600C RID: 24588
 	public string incompleteColor = "255, 180, 0, 255";
 
-	// Token: 0x04005FF8 RID: 24568
+	// Token: 0x0400600D RID: 24589
 	public string warningColor = "255,255,0,255";
 }

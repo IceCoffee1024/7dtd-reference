@@ -1,114 +1,114 @@
 ﻿using System;
 
-// Token: 0x02000785 RID: 1925
+// Token: 0x02000786 RID: 1926
 public enum GameInfoInt
 {
-	// Token: 0x04002F26 RID: 12070
-	Port,
-	// Token: 0x04002F27 RID: 12071
-	CurrentPlayers,
-	// Token: 0x04002F28 RID: 12072
-	MaxPlayers,
-	// Token: 0x04002F29 RID: 12073
-	FreePlayerSlots,
-	// Token: 0x04002F2A RID: 12074
-	GameDifficulty,
-	// Token: 0x04002F2B RID: 12075
-	DayNightLength,
-	// Token: 0x04002F2C RID: 12076
-	BloodMoonFrequency,
-	// Token: 0x04002F2D RID: 12077
-	BloodMoonRange,
-	// Token: 0x04002F2E RID: 12078
-	BloodMoonWarning,
-	// Token: 0x04002F2F RID: 12079
-	ZombiesRun,
-	// Token: 0x04002F30 RID: 12080
-	ZombieFeralSense,
-	// Token: 0x04002F31 RID: 12081
-	ZombieMove,
-	// Token: 0x04002F32 RID: 12082
-	ZombieMoveNight,
-	// Token: 0x04002F33 RID: 12083
-	ZombieFeralMove,
-	// Token: 0x04002F34 RID: 12084
-	ZombieBMMove,
-	// Token: 0x04002F35 RID: 12085
-	XPMultiplier,
-	// Token: 0x04002F36 RID: 12086
-	DayCount,
-	// Token: 0x04002F37 RID: 12087
-	Ping,
 	// Token: 0x04002F38 RID: 12088
-	DropOnDeath,
+	Port,
 	// Token: 0x04002F39 RID: 12089
-	DropOnQuit,
+	CurrentPlayers,
 	// Token: 0x04002F3A RID: 12090
-	BloodMoonEnemyCount,
+	MaxPlayers,
 	// Token: 0x04002F3B RID: 12091
-	EnemyDifficulty,
+	FreePlayerSlots,
 	// Token: 0x04002F3C RID: 12092
-	PlayerKillingMode,
+	GameDifficulty,
 	// Token: 0x04002F3D RID: 12093
-	CurrentServerTime,
+	DayNightLength,
 	// Token: 0x04002F3E RID: 12094
-	DayLightLength,
+	BloodMoonFrequency,
 	// Token: 0x04002F3F RID: 12095
-	BlockDurabilityModifier,
+	BloodMoonRange,
 	// Token: 0x04002F40 RID: 12096
-	BlockDamagePlayer,
+	BloodMoonWarning,
 	// Token: 0x04002F41 RID: 12097
-	BlockDamageAI,
+	ZombiesRun,
 	// Token: 0x04002F42 RID: 12098
-	BlockDamageAIBM,
+	ZombieFeralSense,
 	// Token: 0x04002F43 RID: 12099
-	AirDropFrequency,
+	ZombieMove,
 	// Token: 0x04002F44 RID: 12100
-	LootAbundance,
+	ZombieMoveNight,
 	// Token: 0x04002F45 RID: 12101
-	LootRespawnDays,
+	ZombieFeralMove,
 	// Token: 0x04002F46 RID: 12102
-	MaxSpawnedZombies,
+	ZombieBMMove,
 	// Token: 0x04002F47 RID: 12103
-	LandClaimCount,
+	XPMultiplier,
 	// Token: 0x04002F48 RID: 12104
-	LandClaimSize,
+	DayCount,
 	// Token: 0x04002F49 RID: 12105
-	LandClaimDeadZone,
+	Ping,
 	// Token: 0x04002F4A RID: 12106
-	LandClaimExpiryTime,
+	DropOnDeath,
 	// Token: 0x04002F4B RID: 12107
-	LandClaimDecayMode,
+	DropOnQuit,
 	// Token: 0x04002F4C RID: 12108
-	LandClaimOnlineDurabilityModifier,
+	BloodMoonEnemyCount,
 	// Token: 0x04002F4D RID: 12109
-	LandClaimOfflineDurabilityModifier,
+	EnemyDifficulty,
 	// Token: 0x04002F4E RID: 12110
-	LandClaimOfflineDelay,
+	PlayerKillingMode,
 	// Token: 0x04002F4F RID: 12111
-	PartySharedKillRange,
+	CurrentServerTime,
 	// Token: 0x04002F50 RID: 12112
-	MaxSpawnedAnimals,
+	DayLightLength,
 	// Token: 0x04002F51 RID: 12113
-	ServerVisibility,
+	BlockDurabilityModifier,
 	// Token: 0x04002F52 RID: 12114
-	BedrollExpiryTime,
+	BlockDamagePlayer,
 	// Token: 0x04002F53 RID: 12115
-	BedrollDeadZoneSize,
+	BlockDamageAI,
 	// Token: 0x04002F54 RID: 12116
-	WorldSize,
+	BlockDamageAIBM,
 	// Token: 0x04002F55 RID: 12117
-	MaxChunkAge,
+	AirDropFrequency,
 	// Token: 0x04002F56 RID: 12118
-	DeathPenalty,
+	LootAbundance,
 	// Token: 0x04002F57 RID: 12119
-	QuestProgressionDailyLimit,
+	LootRespawnDays,
 	// Token: 0x04002F58 RID: 12120
-	AllowSpawnNearFriend,
+	MaxSpawnedZombies,
 	// Token: 0x04002F59 RID: 12121
-	StormFreq,
+	LandClaimCount,
 	// Token: 0x04002F5A RID: 12122
-	AISmellMode,
+	LandClaimSize,
 	// Token: 0x04002F5B RID: 12123
+	LandClaimDeadZone,
+	// Token: 0x04002F5C RID: 12124
+	LandClaimExpiryTime,
+	// Token: 0x04002F5D RID: 12125
+	LandClaimDecayMode,
+	// Token: 0x04002F5E RID: 12126
+	LandClaimOnlineDurabilityModifier,
+	// Token: 0x04002F5F RID: 12127
+	LandClaimOfflineDurabilityModifier,
+	// Token: 0x04002F60 RID: 12128
+	LandClaimOfflineDelay,
+	// Token: 0x04002F61 RID: 12129
+	PartySharedKillRange,
+	// Token: 0x04002F62 RID: 12130
+	MaxSpawnedAnimals,
+	// Token: 0x04002F63 RID: 12131
+	ServerVisibility,
+	// Token: 0x04002F64 RID: 12132
+	BedrollExpiryTime,
+	// Token: 0x04002F65 RID: 12133
+	BedrollDeadZoneSize,
+	// Token: 0x04002F66 RID: 12134
+	WorldSize,
+	// Token: 0x04002F67 RID: 12135
+	MaxChunkAge,
+	// Token: 0x04002F68 RID: 12136
+	DeathPenalty,
+	// Token: 0x04002F69 RID: 12137
+	QuestProgressionDailyLimit,
+	// Token: 0x04002F6A RID: 12138
+	AllowSpawnNearFriend,
+	// Token: 0x04002F6B RID: 12139
+	StormFreq,
+	// Token: 0x04002F6C RID: 12140
+	AISmellMode,
+	// Token: 0x04002F6D RID: 12141
 	JarRefund
 }

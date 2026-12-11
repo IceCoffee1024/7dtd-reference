@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x020009F8 RID: 2552
+// Token: 0x020009FA RID: 2554
 public class QuestLockInstance
 {
-	// Token: 0x06004B49 RID: 19273 RVA: 0x001D60BD File Offset: 0x001D42BD
+	// Token: 0x06004B6B RID: 19307 RVA: 0x001D6C05 File Offset: 0x001D4E05
 	public QuestLockInstance(int lockedByEntityID)
 	{
 		this.AddQuester(lockedByEntityID);
@@ -12,7 +12,7 @@ public class QuestLockInstance
 		this.IsLocked = true;
 	}
 
-	// Token: 0x06004B4A RID: 19274 RVA: 0x001D60ED File Offset: 0x001D42ED
+	// Token: 0x06004B6C RID: 19308 RVA: 0x001D6C35 File Offset: 0x001D4E35
 	public void AddQuester(int entityID)
 	{
 		if (!this.LockedByEntities.Contains(entityID))
@@ -21,7 +21,7 @@ public class QuestLockInstance
 		}
 	}
 
-	// Token: 0x06004B4B RID: 19275 RVA: 0x001D610C File Offset: 0x001D430C
+	// Token: 0x06004B6D RID: 19309 RVA: 0x001D6C54 File Offset: 0x001D4E54
 	public void AddQuesters(int[] entityIDs)
 	{
 		for (int i = 0; i < entityIDs.Length; i++)
@@ -33,7 +33,7 @@ public class QuestLockInstance
 		}
 	}
 
-	// Token: 0x06004B4C RID: 19276 RVA: 0x001D6145 File Offset: 0x001D4345
+	// Token: 0x06004B6E RID: 19310 RVA: 0x001D6C8D File Offset: 0x001D4E8D
 	public void RemoveQuester(int entityID)
 	{
 		if (this.LockedByEntities.Contains(entityID))
@@ -46,7 +46,7 @@ public class QuestLockInstance
 		}
 	}
 
-	// Token: 0x06004B4D RID: 19277 RVA: 0x001D6175 File Offset: 0x001D4375
+	// Token: 0x06004B6F RID: 19311 RVA: 0x001D6CBD File Offset: 0x001D4EBD
 	public void SetUnlocked()
 	{
 		if (this.IsLocked)
@@ -59,18 +59,18 @@ public class QuestLockInstance
 		}
 	}
 
-	// Token: 0x06004B4E RID: 19278 RVA: 0x001D61A9 File Offset: 0x001D43A9
+	// Token: 0x06004B70 RID: 19312 RVA: 0x001D6CF1 File Offset: 0x001D4EF1
 	public bool CheckQuestLock()
 	{
 		return !this.IsLocked && GameManager.Instance.World.GetWorldTime() > this.LockedOutUntil;
 	}
 
-	// Token: 0x04003BA4 RID: 15268
+	// Token: 0x04003BB7 RID: 15287
 	public bool IsLocked = true;
 
-	// Token: 0x04003BA5 RID: 15269
+	// Token: 0x04003BB8 RID: 15288
 	public List<int> LockedByEntities = new List<int>();
 
-	// Token: 0x04003BA6 RID: 15270
+	// Token: 0x04003BB9 RID: 15289
 	public ulong LockedOutUntil;
 }

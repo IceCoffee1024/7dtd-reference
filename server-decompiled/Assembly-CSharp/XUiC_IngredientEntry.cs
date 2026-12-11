@@ -2,18 +2,18 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F68 RID: 3944
+// Token: 0x02000F6A RID: 3946
 [Preserve]
 public class XUiC_IngredientEntry : XUiController
 {
-	// Token: 0x17000E7C RID: 3708
-	// (get) Token: 0x06007B32 RID: 31538 RVA: 0x002EA71E File Offset: 0x002E891E
-	// (set) Token: 0x06007B33 RID: 31539 RVA: 0x002EA726 File Offset: 0x002E8926
+	// Token: 0x17000E7E RID: 3710
+	// (get) Token: 0x06007B57 RID: 31575 RVA: 0x002EBE12 File Offset: 0x002EA012
+	// (set) Token: 0x06007B58 RID: 31576 RVA: 0x002EBE1A File Offset: 0x002EA01A
 	public Recipe Recipe { get; set; }
 
-	// Token: 0x17000E7D RID: 3709
-	// (get) Token: 0x06007B34 RID: 31540 RVA: 0x002EA72F File Offset: 0x002E892F
-	// (set) Token: 0x06007B35 RID: 31541 RVA: 0x002EA738 File Offset: 0x002E8938
+	// Token: 0x17000E7F RID: 3711
+	// (get) Token: 0x06007B59 RID: 31577 RVA: 0x002EBE23 File Offset: 0x002EA023
+	// (set) Token: 0x06007B5A RID: 31578 RVA: 0x002EBE2C File Offset: 0x002EA02C
 	public ItemStack Ingredient
 	{
 		get
@@ -39,7 +39,7 @@ public class XUiC_IngredientEntry : XUiController
 		}
 	}
 
-	// Token: 0x06007B36 RID: 31542 RVA: 0x002EA7BC File Offset: 0x002E89BC
+	// Token: 0x06007B5B RID: 31579 RVA: 0x002EBEB0 File Offset: 0x002EA0B0
 	public override void Init()
 	{
 		base.Init();
@@ -68,7 +68,7 @@ public class XUiC_IngredientEntry : XUiController
 		this.IsDirty = false;
 	}
 
-	// Token: 0x06007B37 RID: 31543 RVA: 0x002EA884 File Offset: 0x002E8A84
+	// Token: 0x06007B5C RID: 31580 RVA: 0x002EBF78 File Offset: 0x002EA178
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -174,14 +174,14 @@ public class XUiC_IngredientEntry : XUiController
 		return true;
 	}
 
-	// Token: 0x06007B38 RID: 31544 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x06007B5D RID: 31581 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleOnCountChanged(XUiController _sender, OnCountChangedEventArgs _e)
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007B39 RID: 31545 RVA: 0x002EAC62 File Offset: 0x002E8E62
+	// Token: 0x06007B5E RID: 31582 RVA: 0x002EC356 File Offset: 0x002EA556
 	public override void Update(float _dt)
 	{
 		if (this.IsDirty)
@@ -193,47 +193,47 @@ public class XUiC_IngredientEntry : XUiController
 		base.Update(_dt);
 	}
 
-	// Token: 0x04005B6E RID: 23406
+	// Token: 0x04005B83 RID: 23427
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemStack ingredient;
 
-	// Token: 0x04005B6F RID: 23407
+	// Token: 0x04005B84 RID: 23428
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool materialBased;
 
-	// Token: 0x04005B70 RID: 23408
+	// Token: 0x04005B85 RID: 23429
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string material = "";
 
-	// Token: 0x04005B71 RID: 23409
+	// Token: 0x04005B86 RID: 23430
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite icoItem;
 
-	// Token: 0x04005B72 RID: 23410
+	// Token: 0x04005B87 RID: 23431
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label lblName;
 
-	// Token: 0x04005B73 RID: 23411
+	// Token: 0x04005B88 RID: 23432
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label lblHaveCount;
 
-	// Token: 0x04005B74 RID: 23412
+	// Token: 0x04005B89 RID: 23433
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label lblNeedCount;
 
-	// Token: 0x04005B75 RID: 23413
+	// Token: 0x04005B8A RID: 23434
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_RecipeCraftCount craftCountControl;
 
-	// Token: 0x04005B77 RID: 23415
+	// Token: 0x04005B8C RID: 23436
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor itemicontintcolorFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x04005B78 RID: 23416
+	// Token: 0x04005B8D RID: 23437
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt havecountFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x04005B79 RID: 23417
+	// Token: 0x04005B8E RID: 23438
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt needcountFormatter = new CachedStringFormatterInt();
 }

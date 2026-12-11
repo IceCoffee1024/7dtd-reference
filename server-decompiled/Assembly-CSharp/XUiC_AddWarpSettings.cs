@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02001060 RID: 4192
+// Token: 0x02001062 RID: 4194
 [Preserve]
 public class XUiC_AddWarpSettings : XUiC_SignLayerSettings
 {
-	// Token: 0x06008495 RID: 33941 RVA: 0x0032A06C File Offset: 0x0032826C
+	// Token: 0x060084BB RID: 33979 RVA: 0x0032B994 File Offset: 0x00329B94
 	public override void Init()
 	{
 		base.Init();
@@ -59,7 +59,7 @@ public class XUiC_AddWarpSettings : XUiC_SignLayerSettings
 		}));
 	}
 
-	// Token: 0x06008496 RID: 33942 RVA: 0x0032A268 File Offset: 0x00328468
+	// Token: 0x060084BC RID: 33980 RVA: 0x0032BB90 File Offset: 0x00329D90
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void AddWarp<T>(T warp) where T : SignData.SignWarp
 	{
@@ -93,48 +93,48 @@ public class XUiC_AddWarpSettings : XUiC_SignLayerSettings
 		onWarpAdded(name);
 	}
 
-	// Token: 0x06008497 RID: 33943 RVA: 0x0032A305 File Offset: 0x00328505
+	// Token: 0x060084BD RID: 33981 RVA: 0x0032BC2D File Offset: 0x00329E2D
 	public override void SetLayer(SignData.SignLayer layer)
 	{
 		this.currentLayer = layer;
 	}
 
-	// Token: 0x04006274 RID: 25204
+	// Token: 0x04006289 RID: 25225
 	public Action<string> OnWarpAdded;
 
-	// Token: 0x04006275 RID: 25205
+	// Token: 0x0400628A RID: 25226
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SignData.SignLayer currentLayer;
 
-	// Token: 0x04006276 RID: 25206
+	// Token: 0x0400628B RID: 25227
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SignLayerType warpTypeSkew;
 
-	// Token: 0x04006277 RID: 25207
+	// Token: 0x0400628C RID: 25228
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SignLayerType warpTypeBulge;
 
-	// Token: 0x04006278 RID: 25208
+	// Token: 0x0400628D RID: 25229
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SignLayerType warpTypeTwirl;
 
-	// Token: 0x04006279 RID: 25209
+	// Token: 0x0400628E RID: 25230
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SignLayerType warpTypeKaleido;
 
-	// Token: 0x0400627A RID: 25210
+	// Token: 0x0400628F RID: 25231
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SignLayerType warpTypePerspective;
 
-	// Token: 0x0400627B RID: 25211
+	// Token: 0x04006290 RID: 25232
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SignLayerType warpTypeArc;
 
-	// Token: 0x0400627C RID: 25212
+	// Token: 0x04006291 RID: 25233
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SignLayerType warpTypeStretch;
 
-	// Token: 0x0400627D RID: 25213
+	// Token: 0x04006292 RID: 25234
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SignLayerType warpTypeGrid;
 }

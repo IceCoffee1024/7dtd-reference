@@ -5,11 +5,11 @@ using Epic.OnlineServices.Reports;
 
 namespace Platform.EOS
 {
-	// Token: 0x02001D61 RID: 7521
+	// Token: 0x02001D82 RID: 7554
 	public class PlayerReporting : IPlayerReporting
 	{
-		// Token: 0x17001C60 RID: 7264
-		// (get) Token: 0x0600DEBA RID: 57018 RVA: 0x004F3DA0 File Offset: 0x004F1FA0
+		// Token: 0x17001C82 RID: 7298
+		// (get) Token: 0x0600DF8C RID: 57228 RVA: 0x004F82F4 File Offset: 0x004F64F4
 		public ReportsInterface reportsInterface
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -19,8 +19,8 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x17001C61 RID: 7265
-		// (get) Token: 0x0600DEBB RID: 57019 RVA: 0x004F3DBC File Offset: 0x004F1FBC
+		// Token: 0x17001C83 RID: 7299
+		// (get) Token: 0x0600DF8D RID: 57229 RVA: 0x004F8310 File Offset: 0x004F6510
 		public ProductUserId localProductUserId
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -30,13 +30,13 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DEBC RID: 57020 RVA: 0x004F3DD8 File Offset: 0x004F1FD8
+		// Token: 0x0600DF8E RID: 57230 RVA: 0x004F832C File Offset: 0x004F652C
 		public void Init(IPlatform _owner)
 		{
 			this.owner = _owner;
 		}
 
-		// Token: 0x0600DEBD RID: 57021 RVA: 0x004F3DE4 File Offset: 0x004F1FE4
+		// Token: 0x0600DF8F RID: 57231 RVA: 0x004F8338 File Offset: 0x004F6538
 		public IList<IPlayerReporting.PlayerReportCategory> ReportCategories()
 		{
 			if (this.reportCategories != null)
@@ -54,7 +54,7 @@ namespace Platform.EOS
 			return this.reportCategories.list;
 		}
 
-		// Token: 0x0600DEBE RID: 57022 RVA: 0x004F3E80 File Offset: 0x004F2080
+		// Token: 0x0600DF90 RID: 57232 RVA: 0x004F83D4 File Offset: 0x004F65D4
 		public void ReportPlayer(PlatformUserIdentifierAbs _reportedUserCross, IPlayerReporting.PlayerReportCategory _reportCategory, string _message, Action<bool> _reportCompleteCallback)
 		{
 			if (_message != null && _message.Length > 256)
@@ -86,7 +86,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DEBF RID: 57023 RVA: 0x004F3F50 File Offset: 0x004F2150
+		// Token: 0x0600DF91 RID: 57233 RVA: 0x004F84A4 File Offset: 0x004F66A4
 		public IPlayerReporting.PlayerReportCategory GetPlayerReportCategoryMapping(EnumReportCategory _reportCategory)
 		{
 			PlayerReportsCategory playerReportsCategory;
@@ -114,35 +114,35 @@ namespace Platform.EOS
 			return playerReportCategory;
 		}
 
-		// Token: 0x0400A82A RID: 43050
+		// Token: 0x0400A8C0 RID: 43200
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IPlatform owner;
 
-		// Token: 0x0400A82B RID: 43051
+		// Token: 0x0400A8C1 RID: 43201
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DictionaryList<PlayerReportsCategory, IPlayerReporting.PlayerReportCategory> reportCategories;
 
-		// Token: 0x02001D62 RID: 7522
+		// Token: 0x02001D83 RID: 7555
 		[PublicizedFrom(EAccessModifier.Private)]
 		public class PlayerReportCategoryEos : IPlayerReporting.PlayerReportCategory
 		{
-			// Token: 0x0600DEC1 RID: 57025 RVA: 0x004F3F8B File Offset: 0x004F218B
+			// Token: 0x0600DF93 RID: 57235 RVA: 0x004F84DF File Offset: 0x004F66DF
 			public PlayerReportCategoryEos(PlayerReportsCategory _category, string _displayString)
 			{
 				this.Category = _category;
 				this.displayString = _displayString;
 			}
 
-			// Token: 0x0600DEC2 RID: 57026 RVA: 0x004F3FA1 File Offset: 0x004F21A1
+			// Token: 0x0600DF94 RID: 57236 RVA: 0x004F84F5 File Offset: 0x004F66F5
 			public override string ToString()
 			{
 				return this.displayString;
 			}
 
-			// Token: 0x0400A82C RID: 43052
+			// Token: 0x0400A8C2 RID: 43202
 			public readonly PlayerReportsCategory Category;
 
-			// Token: 0x0400A82D RID: 43053
+			// Token: 0x0400A8C3 RID: 43203
 			[PublicizedFrom(EAccessModifier.Private)]
 			public readonly string displayString;
 		}

@@ -2,10 +2,10 @@
 using System.IO;
 using UnityEngine;
 
-// Token: 0x02000C37 RID: 3127
+// Token: 0x02000C38 RID: 3128
 public class DecoObject : IEquatable<DecoObject>
 {
-	// Token: 0x06005ED4 RID: 24276 RVA: 0x00252C2A File Offset: 0x00250E2A
+	// Token: 0x06005EF5 RID: 24309 RVA: 0x00253FAE File Offset: 0x002521AE
 	public void Init(Vector3i _pos, float _realYPos, BlockValue _bv, DecoState _state)
 	{
 		this.pos = _pos;
@@ -16,7 +16,7 @@ public class DecoObject : IEquatable<DecoObject>
 		this.go = null;
 	}
 
-	// Token: 0x06005ED5 RID: 24277 RVA: 0x00252C58 File Offset: 0x00250E58
+	// Token: 0x06005EF6 RID: 24310 RVA: 0x00253FDC File Offset: 0x002521DC
 	public string GetModelName()
 	{
 		Block block = this.bv.Block;
@@ -34,7 +34,7 @@ public class DecoObject : IEquatable<DecoObject>
 		return GameIO.GetFilenameFromPathWithoutExtension(value);
 	}
 
-	// Token: 0x06005ED6 RID: 24278 RVA: 0x00252CCC File Offset: 0x00250ECC
+	// Token: 0x06005EF7 RID: 24311 RVA: 0x00254050 File Offset: 0x00252250
 	public void CreateGameObject(DecoChunk _decoChunk, Transform _parent)
 	{
 		string modelName = this.GetModelName();
@@ -45,7 +45,7 @@ public class DecoObject : IEquatable<DecoObject>
 		}
 	}
 
-	// Token: 0x06005ED7 RID: 24279 RVA: 0x00252CF8 File Offset: 0x00250EF8
+	// Token: 0x06005EF8 RID: 24312 RVA: 0x0025407C File Offset: 0x0025227C
 	public void CreateGameObjectCallback(GameObject _obj, Transform _parent, bool _isAsync)
 	{
 		this.go = _obj;
@@ -59,7 +59,7 @@ public class DecoObject : IEquatable<DecoObject>
 		BlockShapeDistantDeco blockShapeDistantDeco = block.shape as BlockShapeDistantDeco;
 		if (blockShapeDistantDeco == null)
 		{
-			Log.Error("Block '{0}' needs a deco shape assigned but has not!", new object[] { block.GetBlockName() });
+			Log.Error("Block '" + block.GetBlockName() + "' needs a deco shape assigned but has not!");
 			return;
 		}
 		Transform transform = this.go.transform;
@@ -78,7 +78,7 @@ public class DecoObject : IEquatable<DecoObject>
 		blockShapeDistantDeco.OnBlockEntityTransformAfterActivated(null, this.pos, this.bv, blockEntityData);
 	}
 
-	// Token: 0x06005ED8 RID: 24280 RVA: 0x00252E1D File Offset: 0x0025101D
+	// Token: 0x06005EF9 RID: 24313 RVA: 0x002541A2 File Offset: 0x002523A2
 	public void Destroy()
 	{
 		this.asyncItem = null;
@@ -89,7 +89,7 @@ public class DecoObject : IEquatable<DecoObject>
 		}
 	}
 
-	// Token: 0x06005ED9 RID: 24281 RVA: 0x00252E4C File Offset: 0x0025104C
+	// Token: 0x06005EFA RID: 24314 RVA: 0x002541D0 File Offset: 0x002523D0
 	public void Write(BinaryWriter _bw, NameIdMapping _blockMap = null)
 	{
 		_bw.Write(GameUtils.Vector3iToUInt64(this.pos));
@@ -108,7 +108,7 @@ public class DecoObject : IEquatable<DecoObject>
 		}
 	}
 
-	// Token: 0x06005EDA RID: 24282 RVA: 0x00252ED5 File Offset: 0x002510D5
+	// Token: 0x06005EFB RID: 24315 RVA: 0x00254259 File Offset: 0x00252459
 	public void Read(BinaryReader _br)
 	{
 		this.pos = GameUtils.UInt64ToVector3i(_br.ReadUInt64());
@@ -117,13 +117,13 @@ public class DecoObject : IEquatable<DecoObject>
 		this.state = (DecoState)_br.ReadByte();
 	}
 
-	// Token: 0x06005EDB RID: 24283 RVA: 0x00252F11 File Offset: 0x00251111
+	// Token: 0x06005EFC RID: 24316 RVA: 0x00254295 File Offset: 0x00252495
 	public override int GetHashCode()
 	{
 		return HashCode.Combine<int, DecoState, int>(this.pos.GetHashCode(), this.state, this.bv.GetHashCode());
 	}
 
-	// Token: 0x06005EDC RID: 24284 RVA: 0x00252F40 File Offset: 0x00251140
+	// Token: 0x06005EFD RID: 24317 RVA: 0x002542C4 File Offset: 0x002524C4
 	public override bool Equals(object _obj)
 	{
 		if (_obj == null)
@@ -138,27 +138,27 @@ public class DecoObject : IEquatable<DecoObject>
 		return decoObject != null && this.Equals(decoObject);
 	}
 
-	// Token: 0x06005EDD RID: 24285 RVA: 0x00252F6C File Offset: 0x0025116C
+	// Token: 0x06005EFE RID: 24318 RVA: 0x002542F0 File Offset: 0x002524F0
 	public bool Equals(DecoObject _other)
 	{
 		return _other != null && (this == _other || (_other.pos.Equals(this.pos) && _other.state == this.state && _other.bv.Equals(this.bv)));
 	}
 
-	// Token: 0x040049EB RID: 18923
+	// Token: 0x040049FE RID: 18942
 	public Vector3i pos;
 
-	// Token: 0x040049EC RID: 18924
+	// Token: 0x040049FF RID: 18943
 	public float realYPos;
 
-	// Token: 0x040049ED RID: 18925
+	// Token: 0x04004A00 RID: 18944
 	public BlockValue bv;
 
-	// Token: 0x040049EE RID: 18926
+	// Token: 0x04004A01 RID: 18945
 	public DecoState state;
 
-	// Token: 0x040049EF RID: 18927
+	// Token: 0x04004A02 RID: 18946
 	public GameObjectPool.AsyncItem asyncItem;
 
-	// Token: 0x040049F0 RID: 18928
+	// Token: 0x04004A03 RID: 18947
 	public GameObject go;
 }

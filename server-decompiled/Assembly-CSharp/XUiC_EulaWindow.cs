@@ -6,12 +6,12 @@ using System.Xml.Linq;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E22 RID: 3618
+// Token: 0x02000E24 RID: 3620
 [Preserve]
 public class XUiC_EulaWindow : XUiController
 {
-	// Token: 0x17000C4E RID: 3150
-	// (get) Token: 0x06006E20 RID: 28192 RVA: 0x002AF750 File Offset: 0x002AD950
+	// Token: 0x17000C50 RID: 3152
+	// (get) Token: 0x06006E45 RID: 28229 RVA: 0x002B0CEC File Offset: 0x002AEEEC
 	[XuiXmlBinding("pages")]
 	public Dictionary<string, string> PagesDict
 	{
@@ -22,8 +22,8 @@ public class XUiC_EulaWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000C4F RID: 3151
-	// (get) Token: 0x06006E21 RID: 28193 RVA: 0x002AF758 File Offset: 0x002AD958
+	// Token: 0x17000C51 RID: 3153
+	// (get) Token: 0x06006E46 RID: 28230 RVA: 0x002B0CF4 File Offset: 0x002AEEF4
 	[XuiXmlBinding("pagecount")]
 	public int PageCount
 	{
@@ -34,8 +34,8 @@ public class XUiC_EulaWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000C50 RID: 3152
-	// (get) Token: 0x06006E22 RID: 28194 RVA: 0x002AF765 File Offset: 0x002AD965
+	// Token: 0x17000C52 RID: 3154
+	// (get) Token: 0x06006E47 RID: 28231 RVA: 0x002B0D01 File Offset: 0x002AEF01
 	[XuiXmlBinding("viewmode")]
 	public bool ViewMode
 	{
@@ -46,9 +46,9 @@ public class XUiC_EulaWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000C51 RID: 3153
-	// (get) Token: 0x06006E23 RID: 28195 RVA: 0x002AF76C File Offset: 0x002AD96C
-	// (set) Token: 0x06006E24 RID: 28196 RVA: 0x002AF774 File Offset: 0x002AD974
+	// Token: 0x17000C53 RID: 3155
+	// (get) Token: 0x06006E48 RID: 28232 RVA: 0x002B0D08 File Offset: 0x002AEF08
+	// (set) Token: 0x06006E49 RID: 28233 RVA: 0x002B0D10 File Offset: 0x002AEF10
 	[XuiXmlBinding("allowaccept")]
 	public bool AllowAccept
 	{
@@ -69,9 +69,9 @@ public class XUiC_EulaWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000C52 RID: 3154
-	// (get) Token: 0x06006E25 RID: 28197 RVA: 0x002AF78E File Offset: 0x002AD98E
-	// (set) Token: 0x06006E26 RID: 28198 RVA: 0x002AF796 File Offset: 0x002AD996
+	// Token: 0x17000C54 RID: 3156
+	// (get) Token: 0x06006E4A RID: 28234 RVA: 0x002B0D2A File Offset: 0x002AEF2A
+	// (set) Token: 0x06006E4B RID: 28235 RVA: 0x002B0D32 File Offset: 0x002AEF32
 	[XuiXmlBinding("uivisible")]
 	public bool UIVisible
 	{
@@ -90,7 +90,7 @@ public class XUiC_EulaWindow : XUiController
 		}
 	}
 
-	// Token: 0x06006E27 RID: 28199 RVA: 0x002AF7B0 File Offset: 0x002AD9B0
+	// Token: 0x06006E4C RID: 28236 RVA: 0x002B0D4C File Offset: 0x002AEF4C
 	public override void Init()
 	{
 		base.Init();
@@ -104,14 +104,14 @@ public class XUiC_EulaWindow : XUiController
 		Log.Error("Could not load default EULA text asset");
 	}
 
-	// Token: 0x06006E28 RID: 28200 RVA: 0x002AF80D File Offset: 0x002ADA0D
+	// Token: 0x06006E4D RID: 28237 RVA: 0x002B0DA9 File Offset: 0x002AEFA9
 	public static void Open(XUi _xui, bool _viewMode = false)
 	{
 		XUiC_EulaWindow.viewMode = _viewMode;
 		_xui.playerUI.windowManager.Open(XUiC_EulaWindow.id, true, true);
 	}
 
-	// Token: 0x06006E29 RID: 28201 RVA: 0x002AF82C File Offset: 0x002ADA2C
+	// Token: 0x06006E4E RID: 28238 RVA: 0x002B0DC8 File Offset: 0x002AEFC8
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -125,7 +125,7 @@ public class XUiC_EulaWindow : XUiController
 		}
 	}
 
-	// Token: 0x06006E2A RID: 28202 RVA: 0x002AF879 File Offset: 0x002ADA79
+	// Token: 0x06006E4F RID: 28239 RVA: 0x002B0E15 File Offset: 0x002AF015
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -133,7 +133,7 @@ public class XUiC_EulaWindow : XUiController
 		this.scrollView.ResetPosition();
 	}
 
-	// Token: 0x06006E2B RID: 28203 RVA: 0x002AF89C File Offset: 0x002ADA9C
+	// Token: 0x06006E50 RID: 28240 RVA: 0x002B0E38 File Offset: 0x002AF038
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void close()
 	{
@@ -146,7 +146,7 @@ public class XUiC_EulaWindow : XUiController
 		XUiC_MainMenu.Open(this.xui);
 	}
 
-	// Token: 0x06006E2C RID: 28204 RVA: 0x002AF8F4 File Offset: 0x002ADAF4
+	// Token: 0x06006E51 RID: 28241 RVA: 0x002B0E90 File Offset: 0x002AF090
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void loadDefaultXML(byte[] _data)
 	{
@@ -157,7 +157,7 @@ public class XUiC_EulaWindow : XUiController
 		}
 		catch (Exception ex)
 		{
-			Log.Error("Failed loading default EULA XML: {0}", new object[] { ex.Message });
+			Log.Error("Failed loading default EULA XML: " + ex.Message);
 			return;
 		}
 		XElement root = xmlFile.XmlDoc.Root;
@@ -174,7 +174,7 @@ public class XUiC_EulaWindow : XUiController
 		Log.Out("Loaded default EULA");
 	}
 
-	// Token: 0x06006E2D RID: 28205 RVA: 0x002AF9A0 File Offset: 0x002ADBA0
+	// Token: 0x06006E52 RID: 28242 RVA: 0x002B0F38 File Offset: 0x002AF138
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -203,7 +203,7 @@ public class XUiC_EulaWindow : XUiController
 		}
 	}
 
-	// Token: 0x06006E2E RID: 28206 RVA: 0x002AFA88 File Offset: 0x002ADC88
+	// Token: 0x06006E53 RID: 28243 RVA: 0x002B1020 File Offset: 0x002AF220
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void displayEulaOrClose()
 	{
@@ -220,7 +220,7 @@ public class XUiC_EulaWindow : XUiController
 		ThreadManager.StartCoroutine(this.updateScrolling());
 	}
 
-	// Token: 0x06006E2F RID: 28207 RVA: 0x002AFAFE File Offset: 0x002ADCFE
+	// Token: 0x06006E54 RID: 28244 RVA: 0x002B1096 File Offset: 0x002AF296
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator updateScrolling()
 	{
@@ -238,7 +238,7 @@ public class XUiC_EulaWindow : XUiController
 		yield break;
 	}
 
-	// Token: 0x06006E30 RID: 28208 RVA: 0x002AFB10 File Offset: 0x002ADD10
+	// Token: 0x06006E55 RID: 28245 RVA: 0x002B10A8 File Offset: 0x002AF2A8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void formatPages(string _content)
 	{
@@ -275,7 +275,7 @@ public class XUiC_EulaWindow : XUiController
 		}
 	}
 
-	// Token: 0x06006E31 RID: 28209 RVA: 0x002AFC1B File Offset: 0x002ADE1B
+	// Token: 0x06006E56 RID: 28246 RVA: 0x002B11B3 File Offset: 0x002AF3B3
 	[XuiBindEvent("OnPress", "btnAccept")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnAccept_OnPressed(XUiController _sender, int _mouseButton)
@@ -289,7 +289,7 @@ public class XUiC_EulaWindow : XUiController
 		this.close();
 	}
 
-	// Token: 0x06006E32 RID: 28210 RVA: 0x002AFC54 File Offset: 0x002ADE54
+	// Token: 0x06006E57 RID: 28247 RVA: 0x002B11EC File Offset: 0x002AF3EC
 	[XuiBindEvent("OnPress", "btnDecline")]
 	[XuiBindEvent("OnPress", "btnDone")]
 	[PublicizedFrom(EAccessModifier.Private)]
@@ -298,76 +298,76 @@ public class XUiC_EulaWindow : XUiController
 		this.close();
 	}
 
-	// Token: 0x0400540A RID: 21514
+	// Token: 0x0400541F RID: 21535
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int AlphanumericPageCharacterLimit = 2000;
 
-	// Token: 0x0400540B RID: 21515
+	// Token: 0x04005420 RID: 21536
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int ScriptPageCharacterLimit = 1000;
 
-	// Token: 0x0400540C RID: 21516
+	// Token: 0x04005421 RID: 21537
 	public static string RetrievedEula;
 
-	// Token: 0x0400540D RID: 21517
+	// Token: 0x04005422 RID: 21538
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string id;
 
-	// Token: 0x0400540E RID: 21518
+	// Token: 0x04005423 RID: 21539
 	[XuiBindComponent("btnAccept", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnAccept;
 
-	// Token: 0x0400540F RID: 21519
+	// Token: 0x04005424 RID: 21540
 	[XuiBindComponent("btnDecline", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnDecline;
 
-	// Token: 0x04005410 RID: 21520
+	// Token: 0x04005425 RID: 21541
 	[XuiBindComponent("btnDone", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnDone;
 
-	// Token: 0x04005411 RID: 21521
+	// Token: 0x04005426 RID: 21542
 	[XuiBindComponent(true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_ScrollView scrollView;
 
-	// Token: 0x04005412 RID: 21522
+	// Token: 0x04005427 RID: 21543
 	[XuiBindComponent(true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_ScrollBar scrollBar;
 
-	// Token: 0x04005413 RID: 21523
+	// Token: 0x04005428 RID: 21544
 	[XuiBindComponent(true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_Table textTable;
 
-	// Token: 0x04005414 RID: 21524
+	// Token: 0x04005429 RID: 21545
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string defaultEula;
 
-	// Token: 0x04005415 RID: 21525
+	// Token: 0x0400542A RID: 21546
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int defaultEulaVersion = -1;
 
-	// Token: 0x04005416 RID: 21526
+	// Token: 0x0400542B RID: 21547
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<string, string> pagesDict = new Dictionary<string, string>();
 
-	// Token: 0x04005417 RID: 21527
+	// Token: 0x0400542C RID: 21548
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool pageFormatted;
 
-	// Token: 0x04005418 RID: 21528
+	// Token: 0x0400542D RID: 21549
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool viewMode;
 
-	// Token: 0x04005419 RID: 21529
+	// Token: 0x0400542E RID: 21550
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool allowAccept;
 
-	// Token: 0x0400541A RID: 21530
+	// Token: 0x0400542F RID: 21551
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool uiVisible;
 }

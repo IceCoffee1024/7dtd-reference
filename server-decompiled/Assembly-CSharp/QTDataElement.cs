@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x02000C56 RID: 3158
+// Token: 0x02000C57 RID: 3159
 public class QTDataElement
 {
-	// Token: 0x06005F87 RID: 24455 RVA: 0x0025F5D0 File Offset: 0x0025D7D0
+	// Token: 0x06005FA8 RID: 24488 RVA: 0x00260954 File Offset: 0x0025EB54
 	public QTDataElement()
 	{
 		this.Data = null;
@@ -12,7 +12,7 @@ public class QTDataElement
 		this.LLPosY = 0;
 	}
 
-	// Token: 0x06005F88 RID: 24456 RVA: 0x0025F5F5 File Offset: 0x0025D7F5
+	// Token: 0x06005FA9 RID: 24489 RVA: 0x00260979 File Offset: 0x0025EB79
 	public QTDataElement(int _LLPosX, int _LLPosY, byte[] _Data)
 	{
 		this.LLPosX = _LLPosX;
@@ -20,15 +20,15 @@ public class QTDataElement
 		this.Data = _Data;
 	}
 
-	// Token: 0x04004B1C RID: 19228
+	// Token: 0x04004B2F RID: 19247
 	public byte[] Data;
 
-	// Token: 0x04004B1D RID: 19229
+	// Token: 0x04004B30 RID: 19248
 	public long Key;
 
-	// Token: 0x04004B1E RID: 19230
+	// Token: 0x04004B31 RID: 19249
 	public int LLPosX;
 
-	// Token: 0x04004B1F RID: 19231
+	// Token: 0x04004B32 RID: 19250
 	public int LLPosY;
 }

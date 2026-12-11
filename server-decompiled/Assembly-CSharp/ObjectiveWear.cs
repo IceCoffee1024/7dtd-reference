@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x020009C9 RID: 2505
+// Token: 0x020009CA RID: 2506
 [Preserve]
 public class ObjectiveWear : BaseObjective
 {
-	// Token: 0x06004968 RID: 18792 RVA: 0x001CD6DF File Offset: 0x001CB8DF
+	// Token: 0x06004987 RID: 18823 RVA: 0x001CE107 File Offset: 0x001CC307
 	public override void SetupObjective()
 	{
 		this.keyword = Localization.Get("ObjectiveWear_keyword", false, null);
@@ -14,7 +14,7 @@ public class ObjectiveWear : BaseObjective
 		this.expectedItemClass = ItemClass.GetItemClass(this.ID, false);
 	}
 
-	// Token: 0x06004969 RID: 18793 RVA: 0x001CD717 File Offset: 0x001CB917
+	// Token: 0x06004988 RID: 18824 RVA: 0x001CE13F File Offset: 0x001CC33F
 	public override void SetupDisplay()
 	{
 		byte currentValue = base.CurrentValue;
@@ -22,7 +22,7 @@ public class ObjectiveWear : BaseObjective
 		this.StatusText = "";
 	}
 
-	// Token: 0x0600496A RID: 18794 RVA: 0x001CD748 File Offset: 0x001CB948
+	// Token: 0x06004989 RID: 18825 RVA: 0x001CE170 File Offset: 0x001CC370
 	public override void AddHooks()
 	{
 		QuestEventManager.Current.WearItem += this.Current_WearItem;
@@ -35,13 +35,13 @@ public class ObjectiveWear : BaseObjective
 		}
 	}
 
-	// Token: 0x0600496B RID: 18795 RVA: 0x001CD7B8 File Offset: 0x001CB9B8
+	// Token: 0x0600498A RID: 18826 RVA: 0x001CE1E0 File Offset: 0x001CC3E0
 	public override void RemoveHooks()
 	{
 		QuestEventManager.Current.WearItem -= this.Current_WearItem;
 	}
 
-	// Token: 0x0600496C RID: 18796 RVA: 0x001CD7D0 File Offset: 0x001CB9D0
+	// Token: 0x0600498B RID: 18827 RVA: 0x001CE1F8 File Offset: 0x001CC3F8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Current_WearItem(ItemValue itemValue)
 	{
@@ -52,7 +52,7 @@ public class ObjectiveWear : BaseObjective
 		}
 	}
 
-	// Token: 0x0600496D RID: 18797 RVA: 0x001CD800 File Offset: 0x001CBA00
+	// Token: 0x0600498C RID: 18828 RVA: 0x001CE228 File Offset: 0x001CC428
 	public override void Refresh()
 	{
 		if (base.Complete)
@@ -67,7 +67,7 @@ public class ObjectiveWear : BaseObjective
 		}
 	}
 
-	// Token: 0x0600496E RID: 18798 RVA: 0x001CD840 File Offset: 0x001CBA40
+	// Token: 0x0600498D RID: 18829 RVA: 0x001CE268 File Offset: 0x001CC468
 	public override BaseObjective Clone()
 	{
 		ObjectiveWear objectiveWear = new ObjectiveWear();
@@ -75,18 +75,18 @@ public class ObjectiveWear : BaseObjective
 		return objectiveWear;
 	}
 
-	// Token: 0x0600496F RID: 18799 RVA: 0x001CD85B File Offset: 0x001CBA5B
+	// Token: 0x0600498E RID: 18830 RVA: 0x001CE283 File Offset: 0x001CC483
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void InternalToParametersDictionary(ref Dictionary<string, object> parameters)
 	{
 		parameters.Add("expected_item_id", this.expectedItem.ItemClass.Name);
 	}
 
-	// Token: 0x04003A94 RID: 14996
+	// Token: 0x04003AA6 RID: 15014
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemValue expectedItem = ItemValue.None;
 
-	// Token: 0x04003A95 RID: 14997
+	// Token: 0x04003AA7 RID: 15015
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemClass expectedItemClass;
 }

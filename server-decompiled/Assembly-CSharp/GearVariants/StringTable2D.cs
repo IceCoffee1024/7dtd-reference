@@ -3,11 +3,11 @@ using System.Collections.Generic;
 
 namespace GearVariants
 {
-	// Token: 0x0200174B RID: 5963
+	// Token: 0x0200175B RID: 5979
 	[Serializable]
 	public class StringTable2D
 	{
-		// Token: 0x0600B9AB RID: 47531 RVA: 0x004471C8 File Offset: 0x004453C8
+		// Token: 0x0600BA11 RID: 47633 RVA: 0x0044A250 File Offset: 0x00448450
 		public void EnsureShapeSymmetric(IReadOnlyList<string> keys, IReadOnlyList<string> guids)
 		{
 			IReadOnlyList<string> readOnlyList = keys ?? Array.Empty<string>();
@@ -77,19 +77,19 @@ namespace GearVariants
 			this.rows = list;
 		}
 
-		// Token: 0x0600B9AC RID: 47532 RVA: 0x0044740C File Offset: 0x0044560C
+		// Token: 0x0600BA12 RID: 47634 RVA: 0x0044A494 File Offset: 0x00448694
 		public string Get(int rowIdx, int colIdx)
 		{
 			return this.rows[rowIdx].cellValues[colIdx];
 		}
 
-		// Token: 0x0600B9AD RID: 47533 RVA: 0x00447425 File Offset: 0x00445625
+		// Token: 0x0600BA13 RID: 47635 RVA: 0x0044A4AD File Offset: 0x004486AD
 		public void Set(int rowIdx, int colIdx, string value)
 		{
 			this.rows[rowIdx].cellValues[colIdx] = value ?? string.Empty;
 		}
 
-		// Token: 0x0600B9AE RID: 47534 RVA: 0x00447448 File Offset: 0x00445648
+		// Token: 0x0600BA14 RID: 47636 RVA: 0x0044A4D0 File Offset: 0x004486D0
 		public void ClampValuesToValidOptions(Func<string, HashSet<string>> getValidOptionsForRowKey)
 		{
 			for (int i = 0; i < this.rows.Count; i++)
@@ -110,7 +110,7 @@ namespace GearVariants
 			}
 		}
 
-		// Token: 0x0600B9AF RID: 47535 RVA: 0x004474D8 File Offset: 0x004456D8
+		// Token: 0x0600BA15 RID: 47637 RVA: 0x0044A560 File Offset: 0x00448760
 		public void ApplyReorder(IReadOnlyList<int> newToOld)
 		{
 			int count = this.rowKeys.Count;
@@ -154,26 +154,26 @@ namespace GearVariants
 			this.columnKeys = list7;
 		}
 
-		// Token: 0x04008AA0 RID: 35488
+		// Token: 0x04008B02 RID: 35586
 		public List<string> rowKeys = new List<string>();
 
-		// Token: 0x04008AA1 RID: 35489
+		// Token: 0x04008B03 RID: 35587
 		public List<string> columnKeys = new List<string>();
 
-		// Token: 0x04008AA2 RID: 35490
+		// Token: 0x04008B04 RID: 35588
 		public List<StringTable2D.Row> rows = new List<StringTable2D.Row>();
 
-		// Token: 0x0200174C RID: 5964
+		// Token: 0x0200175C RID: 5980
 		[Serializable]
 		public class Row
 		{
-			// Token: 0x04008AA3 RID: 35491
+			// Token: 0x04008B05 RID: 35589
 			public string rowKey;
 
-			// Token: 0x04008AA4 RID: 35492
+			// Token: 0x04008B06 RID: 35590
 			public string rowGuid;
 
-			// Token: 0x04008AA5 RID: 35493
+			// Token: 0x04008B07 RID: 35591
 			public List<string> cellValues = new List<string>();
 		}
 	}

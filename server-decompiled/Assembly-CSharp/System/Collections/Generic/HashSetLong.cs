@@ -5,13 +5,13 @@ using System.Security.Permissions;
 
 namespace System.Collections.Generic
 {
-	// Token: 0x02001703 RID: 5891
+	// Token: 0x02001713 RID: 5907
 	[DebuggerDisplay("Count={Count}")]
 	[Serializable]
 	public class HashSetLong : ICollection<long>, IEnumerable<long>, IEnumerable, ISerializable, IDeserializationCallback
 	{
-		// Token: 0x17001712 RID: 5906
-		// (get) Token: 0x0600B7E7 RID: 47079 RVA: 0x0044010F File Offset: 0x0043E30F
+		// Token: 0x17001728 RID: 5928
+		// (get) Token: 0x0600B84D RID: 47181 RVA: 0x00443197 File Offset: 0x00441397
 		public int Count
 		{
 			get
@@ -20,25 +20,25 @@ namespace System.Collections.Generic
 			}
 		}
 
-		// Token: 0x0600B7E8 RID: 47080 RVA: 0x00440117 File Offset: 0x0043E317
+		// Token: 0x0600B84E RID: 47182 RVA: 0x0044319F File Offset: 0x0044139F
 		public HashSetLong()
 		{
 			this.Init(10, null);
 		}
 
-		// Token: 0x0600B7E9 RID: 47081 RVA: 0x00440128 File Offset: 0x0043E328
+		// Token: 0x0600B84F RID: 47183 RVA: 0x004431B0 File Offset: 0x004413B0
 		public HashSetLong(IEqualityComparer<long> comparer)
 		{
 			this.Init(10, comparer);
 		}
 
-		// Token: 0x0600B7EA RID: 47082 RVA: 0x00440139 File Offset: 0x0043E339
+		// Token: 0x0600B850 RID: 47184 RVA: 0x004431C1 File Offset: 0x004413C1
 		public HashSetLong(IEnumerable<long> collection)
 			: this(collection, null)
 		{
 		}
 
-		// Token: 0x0600B7EB RID: 47083 RVA: 0x00440144 File Offset: 0x0043E344
+		// Token: 0x0600B851 RID: 47185 RVA: 0x004431CC File Offset: 0x004413CC
 		public HashSetLong(IEnumerable<long> collection, IEqualityComparer<long> comparer)
 		{
 			if (collection == null)
@@ -58,14 +58,14 @@ namespace System.Collections.Generic
 			}
 		}
 
-		// Token: 0x0600B7EC RID: 47084 RVA: 0x004401BC File Offset: 0x0043E3BC
+		// Token: 0x0600B852 RID: 47186 RVA: 0x00443244 File Offset: 0x00441444
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public HashSetLong(SerializationInfo info, StreamingContext context)
 		{
 			this.si = info;
 		}
 
-		// Token: 0x0600B7ED RID: 47085 RVA: 0x004401CC File Offset: 0x0043E3CC
+		// Token: 0x0600B853 RID: 47187 RVA: 0x00443254 File Offset: 0x00441454
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Init(int capacity, IEqualityComparer<long> comparer)
 		{
@@ -83,7 +83,7 @@ namespace System.Collections.Generic
 			this.generation = 0;
 		}
 
-		// Token: 0x0600B7EE RID: 47086 RVA: 0x0044021C File Offset: 0x0043E41C
+		// Token: 0x0600B854 RID: 47188 RVA: 0x004432A4 File Offset: 0x004414A4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void InitArrays(int size)
 		{
@@ -99,7 +99,7 @@ namespace System.Collections.Generic
 			}
 		}
 
-		// Token: 0x0600B7EF RID: 47087 RVA: 0x0044028C File Offset: 0x0043E48C
+		// Token: 0x0600B855 RID: 47189 RVA: 0x00443314 File Offset: 0x00441514
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool SlotsContainsAt(int index, int hash, long item)
 		{
@@ -115,19 +115,19 @@ namespace System.Collections.Generic
 			return false;
 		}
 
-		// Token: 0x0600B7F0 RID: 47088 RVA: 0x004402D5 File Offset: 0x0043E4D5
+		// Token: 0x0600B856 RID: 47190 RVA: 0x0044335D File Offset: 0x0044155D
 		public void CopyTo(long[] array)
 		{
 			this.CopyTo(array, 0, this.count);
 		}
 
-		// Token: 0x0600B7F1 RID: 47089 RVA: 0x004402E5 File Offset: 0x0043E4E5
+		// Token: 0x0600B857 RID: 47191 RVA: 0x0044336D File Offset: 0x0044156D
 		public void CopyTo(long[] array, int arrayIndex)
 		{
 			this.CopyTo(array, arrayIndex, this.count);
 		}
 
-		// Token: 0x0600B7F2 RID: 47090 RVA: 0x004402F8 File Offset: 0x0043E4F8
+		// Token: 0x0600B858 RID: 47192 RVA: 0x00443380 File Offset: 0x00441580
 		public void CopyTo(long[] array, int arrayIndex, int count)
 		{
 			if (array == null)
@@ -158,7 +158,7 @@ namespace System.Collections.Generic
 			}
 		}
 
-		// Token: 0x0600B7F3 RID: 47091 RVA: 0x00440378 File Offset: 0x0043E578
+		// Token: 0x0600B859 RID: 47193 RVA: 0x00443400 File Offset: 0x00441600
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Resize()
 		{
@@ -182,14 +182,14 @@ namespace System.Collections.Generic
 			this.threshold = (int)((float)num * 0.9f);
 		}
 
-		// Token: 0x0600B7F4 RID: 47092 RVA: 0x0044047E File Offset: 0x0043E67E
+		// Token: 0x0600B85A RID: 47194 RVA: 0x00443506 File Offset: 0x00441706
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int GetLinkHashCode(int index)
 		{
 			return this.links[index].HashCode & int.MinValue;
 		}
 
-		// Token: 0x0600B7F5 RID: 47093 RVA: 0x00440498 File Offset: 0x0043E698
+		// Token: 0x0600B85B RID: 47195 RVA: 0x00443520 File Offset: 0x00441720
 		public bool Add(long item)
 		{
 			int num = ((int)item ^ (int)(item >> 32)) | int.MinValue;
@@ -224,8 +224,8 @@ namespace System.Collections.Generic
 			return true;
 		}
 
-		// Token: 0x17001713 RID: 5907
-		// (get) Token: 0x0600B7F6 RID: 47094 RVA: 0x00440588 File Offset: 0x0043E788
+		// Token: 0x17001729 RID: 5929
+		// (get) Token: 0x0600B85C RID: 47196 RVA: 0x00443610 File Offset: 0x00441810
 		public IEqualityComparer<long> Comparer
 		{
 			get
@@ -234,7 +234,7 @@ namespace System.Collections.Generic
 			}
 		}
 
-		// Token: 0x0600B7F7 RID: 47095 RVA: 0x00440590 File Offset: 0x0043E790
+		// Token: 0x0600B85D RID: 47197 RVA: 0x00443618 File Offset: 0x00441818
 		public void Clear()
 		{
 			this.count = 0;
@@ -246,7 +246,7 @@ namespace System.Collections.Generic
 			this.generation++;
 		}
 
-		// Token: 0x0600B7F8 RID: 47096 RVA: 0x004405FC File Offset: 0x0043E7FC
+		// Token: 0x0600B85E RID: 47198 RVA: 0x00443684 File Offset: 0x00441884
 		public bool Contains(long item)
 		{
 			int num = ((int)item ^ (int)(item >> 32)) | int.MinValue;
@@ -254,7 +254,7 @@ namespace System.Collections.Generic
 			return this.SlotsContainsAt(num2, num, item);
 		}
 
-		// Token: 0x0600B7F9 RID: 47097 RVA: 0x00440634 File Offset: 0x0043E834
+		// Token: 0x0600B85F RID: 47199 RVA: 0x004436BC File Offset: 0x004418BC
 		public bool Remove(long item)
 		{
 			int num = ((int)item ^ (int)(item >> 32)) | int.MinValue;
@@ -297,7 +297,7 @@ namespace System.Collections.Generic
 			return true;
 		}
 
-		// Token: 0x0600B7FA RID: 47098 RVA: 0x00440748 File Offset: 0x0043E948
+		// Token: 0x0600B860 RID: 47200 RVA: 0x004437D0 File Offset: 0x004419D0
 		public int RemoveWhere(Predicate<long> match)
 		{
 			if (match == null)
@@ -319,13 +319,13 @@ namespace System.Collections.Generic
 			return list.Count;
 		}
 
-		// Token: 0x0600B7FB RID: 47099 RVA: 0x004407FC File Offset: 0x0043E9FC
+		// Token: 0x0600B861 RID: 47201 RVA: 0x00443884 File Offset: 0x00441A84
 		public void TrimExcess()
 		{
 			this.Resize();
 		}
 
-		// Token: 0x0600B7FC RID: 47100 RVA: 0x00440804 File Offset: 0x0043EA04
+		// Token: 0x0600B862 RID: 47202 RVA: 0x0044388C File Offset: 0x00441A8C
 		public void IntersectWith(IEnumerable<long> other)
 		{
 			if (other == null)
@@ -336,7 +336,7 @@ namespace System.Collections.Generic
 			this.RemoveWhere((long item) => !other_set.Contains(item));
 		}
 
-		// Token: 0x0600B7FD RID: 47101 RVA: 0x00440848 File Offset: 0x0043EA48
+		// Token: 0x0600B863 RID: 47203 RVA: 0x004438D0 File Offset: 0x00441AD0
 		public void ExceptWithHashSetLong(HashSetLong other)
 		{
 			if (other == null)
@@ -349,7 +349,7 @@ namespace System.Collections.Generic
 			}
 		}
 
-		// Token: 0x0600B7FE RID: 47102 RVA: 0x004408A8 File Offset: 0x0043EAA8
+		// Token: 0x0600B864 RID: 47204 RVA: 0x00443930 File Offset: 0x00441B30
 		public void ExceptWith(IEnumerable<long> other)
 		{
 			if (other == null)
@@ -362,7 +362,7 @@ namespace System.Collections.Generic
 			}
 		}
 
-		// Token: 0x0600B7FF RID: 47103 RVA: 0x00440900 File Offset: 0x0043EB00
+		// Token: 0x0600B865 RID: 47205 RVA: 0x00443988 File Offset: 0x00441B88
 		public bool Overlaps(IEnumerable<long> other)
 		{
 			if (other == null)
@@ -379,7 +379,7 @@ namespace System.Collections.Generic
 			return false;
 		}
 
-		// Token: 0x0600B800 RID: 47104 RVA: 0x00440960 File Offset: 0x0043EB60
+		// Token: 0x0600B866 RID: 47206 RVA: 0x004439E8 File Offset: 0x00441BE8
 		public bool SetEquals(IEnumerable<long> other)
 		{
 			if (other == null)
@@ -401,7 +401,7 @@ namespace System.Collections.Generic
 			return true;
 		}
 
-		// Token: 0x0600B801 RID: 47105 RVA: 0x004409E0 File Offset: 0x0043EBE0
+		// Token: 0x0600B867 RID: 47207 RVA: 0x00443A68 File Offset: 0x00441C68
 		public void SymmetricExceptWith(IEnumerable<long> other)
 		{
 			if (other == null)
@@ -417,7 +417,7 @@ namespace System.Collections.Generic
 			}
 		}
 
-		// Token: 0x0600B802 RID: 47106 RVA: 0x00440A4C File Offset: 0x0043EC4C
+		// Token: 0x0600B868 RID: 47208 RVA: 0x00443AD4 File Offset: 0x00441CD4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public HashSetLong ToSet(IEnumerable<long> enumerable)
 		{
@@ -429,7 +429,7 @@ namespace System.Collections.Generic
 			return hashSetLong;
 		}
 
-		// Token: 0x0600B803 RID: 47107 RVA: 0x00440A84 File Offset: 0x0043EC84
+		// Token: 0x0600B869 RID: 47209 RVA: 0x00443B0C File Offset: 0x00441D0C
 		public void UnionWithHashSetLong(HashSetLong other)
 		{
 			if (other == null)
@@ -442,7 +442,7 @@ namespace System.Collections.Generic
 			}
 		}
 
-		// Token: 0x0600B804 RID: 47108 RVA: 0x00440AE4 File Offset: 0x0043ECE4
+		// Token: 0x0600B86A RID: 47210 RVA: 0x00443B6C File Offset: 0x00441D6C
 		public void UnionWith(IEnumerable<long> other)
 		{
 			if (other == null)
@@ -455,7 +455,7 @@ namespace System.Collections.Generic
 			}
 		}
 
-		// Token: 0x0600B805 RID: 47109 RVA: 0x00440B3C File Offset: 0x0043ED3C
+		// Token: 0x0600B86B RID: 47211 RVA: 0x00443BC4 File Offset: 0x00441DC4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool CheckIsSubsetOf(HashSetLong other)
 		{
@@ -473,7 +473,7 @@ namespace System.Collections.Generic
 			return true;
 		}
 
-		// Token: 0x0600B806 RID: 47110 RVA: 0x00440BA4 File Offset: 0x0043EDA4
+		// Token: 0x0600B86C RID: 47212 RVA: 0x00443C2C File Offset: 0x00441E2C
 		public bool IsSubsetOf(IEnumerable<long> other)
 		{
 			if (other == null)
@@ -488,7 +488,7 @@ namespace System.Collections.Generic
 			return this.count <= hashSetLong.Count && this.CheckIsSubsetOf(hashSetLong);
 		}
 
-		// Token: 0x0600B807 RID: 47111 RVA: 0x00440BE8 File Offset: 0x0043EDE8
+		// Token: 0x0600B86D RID: 47213 RVA: 0x00443C70 File Offset: 0x00441E70
 		public bool IsProperSubsetOf(IEnumerable<long> other)
 		{
 			if (other == null)
@@ -503,7 +503,7 @@ namespace System.Collections.Generic
 			return this.count < hashSetLong.Count && this.CheckIsSubsetOf(hashSetLong);
 		}
 
-		// Token: 0x0600B808 RID: 47112 RVA: 0x00440C2C File Offset: 0x0043EE2C
+		// Token: 0x0600B86E RID: 47214 RVA: 0x00443CB4 File Offset: 0x00441EB4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool CheckIsSupersetOf(HashSetLong other)
 		{
@@ -521,7 +521,7 @@ namespace System.Collections.Generic
 			return true;
 		}
 
-		// Token: 0x0600B809 RID: 47113 RVA: 0x00440C94 File Offset: 0x0043EE94
+		// Token: 0x0600B86F RID: 47215 RVA: 0x00443D1C File Offset: 0x00441F1C
 		public bool IsSupersetOf(IEnumerable<long> other)
 		{
 			if (other == null)
@@ -532,7 +532,7 @@ namespace System.Collections.Generic
 			return this.count >= hashSetLong.Count && this.CheckIsSupersetOf(hashSetLong);
 		}
 
-		// Token: 0x0600B80A RID: 47114 RVA: 0x00440CD0 File Offset: 0x0043EED0
+		// Token: 0x0600B870 RID: 47216 RVA: 0x00443D58 File Offset: 0x00441F58
 		public bool IsProperSupersetOf(IEnumerable<long> other)
 		{
 			if (other == null)
@@ -543,13 +543,13 @@ namespace System.Collections.Generic
 			return this.count > hashSetLong.Count && this.CheckIsSupersetOf(hashSetLong);
 		}
 
-		// Token: 0x0600B80B RID: 47115 RVA: 0x00440D0A File Offset: 0x0043EF0A
+		// Token: 0x0600B871 RID: 47217 RVA: 0x00443D92 File Offset: 0x00441F92
 		public static IEqualityComparer<HashSetLong> CreateSetComparer()
 		{
 			return HashSetLong.setComparer;
 		}
 
-		// Token: 0x0600B80C RID: 47116 RVA: 0x00440D14 File Offset: 0x0043EF14
+		// Token: 0x0600B872 RID: 47218 RVA: 0x00443D9C File Offset: 0x00441F9C
 		[SecurityPermission(SecurityAction.LinkDemand, Flags = SecurityPermissionFlag.SerializationFormatter)]
 		public virtual void GetObjectData(SerializationInfo info, StreamingContext context)
 		{
@@ -568,7 +568,7 @@ namespace System.Collections.Generic
 			}
 		}
 
-		// Token: 0x0600B80D RID: 47117 RVA: 0x00440DAC File Offset: 0x0043EFAC
+		// Token: 0x0600B873 RID: 47219 RVA: 0x00443E34 File Offset: 0x00442034
 		public virtual void OnDeserialization(object sender)
 		{
 			if (this.si != null)
@@ -599,15 +599,15 @@ namespace System.Collections.Generic
 			}
 		}
 
-		// Token: 0x0600B80E RID: 47118 RVA: 0x00440EA7 File Offset: 0x0043F0A7
+		// Token: 0x0600B874 RID: 47220 RVA: 0x00443F2F File Offset: 0x0044212F
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator<long> System.Collections.Generic.IEnumerable<System.Int64>.GetEnumerator()
 		{
 			return new HashSetLong.Enumerator(this);
 		}
 
-		// Token: 0x17001714 RID: 5908
-		// (get) Token: 0x0600B80F RID: 47119 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x1700172A RID: 5930
+		// (get) Token: 0x0600B875 RID: 47221 RVA: 0x00010C96 File Offset: 0x0000EE96
 		public bool System.Collections.Generic.ICollection<System.Int64>.IsReadOnly
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -617,117 +617,117 @@ namespace System.Collections.Generic
 			}
 		}
 
-		// Token: 0x0600B810 RID: 47120 RVA: 0x00440EB4 File Offset: 0x0043F0B4
+		// Token: 0x0600B876 RID: 47222 RVA: 0x00443F3C File Offset: 0x0044213C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void System.Collections.Generic.ICollection<System.Int64>.Add(long item)
 		{
 			this.Add(item);
 		}
 
-		// Token: 0x0600B811 RID: 47121 RVA: 0x00440EA7 File Offset: 0x0043F0A7
+		// Token: 0x0600B877 RID: 47223 RVA: 0x00443F2F File Offset: 0x0044212F
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator System.Collections.IEnumerable.GetEnumerator()
 		{
 			return new HashSetLong.Enumerator(this);
 		}
 
-		// Token: 0x0600B812 RID: 47122 RVA: 0x00440EBE File Offset: 0x0043F0BE
+		// Token: 0x0600B878 RID: 47224 RVA: 0x00443F46 File Offset: 0x00442146
 		public HashSetLong.Enumerator GetEnumerator()
 		{
 			return new HashSetLong.Enumerator(this);
 		}
 
-		// Token: 0x04008983 RID: 35203
+		// Token: 0x040089E5 RID: 35301
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public const int INITIAL_SIZE = 10;
 
-		// Token: 0x04008984 RID: 35204
+		// Token: 0x040089E6 RID: 35302
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public const float DEFAULT_LOAD_FACTOR = 0.9f;
 
-		// Token: 0x04008985 RID: 35205
+		// Token: 0x040089E7 RID: 35303
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public const int NO_SLOT = -1;
 
-		// Token: 0x04008986 RID: 35206
+		// Token: 0x040089E8 RID: 35304
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public const int HASH_FLAG = -2147483648;
 
-		// Token: 0x04008987 RID: 35207
+		// Token: 0x040089E9 RID: 35305
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int[] table;
 
-		// Token: 0x04008988 RID: 35208
+		// Token: 0x040089EA RID: 35306
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public HashSetLong.Link[] links;
 
-		// Token: 0x04008989 RID: 35209
+		// Token: 0x040089EB RID: 35307
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public long[] slots;
 
-		// Token: 0x0400898A RID: 35210
+		// Token: 0x040089EC RID: 35308
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int touched;
 
-		// Token: 0x0400898B RID: 35211
+		// Token: 0x040089ED RID: 35309
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int empty_slot;
 
-		// Token: 0x0400898C RID: 35212
+		// Token: 0x040089EE RID: 35310
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int count;
 
-		// Token: 0x0400898D RID: 35213
+		// Token: 0x040089EF RID: 35311
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int threshold;
 
-		// Token: 0x0400898E RID: 35214
+		// Token: 0x040089F0 RID: 35312
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public IEqualityComparer<long> comparer;
 
-		// Token: 0x0400898F RID: 35215
+		// Token: 0x040089F1 RID: 35313
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public SerializationInfo si;
 
-		// Token: 0x04008990 RID: 35216
+		// Token: 0x040089F2 RID: 35314
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int generation;
 
-		// Token: 0x04008991 RID: 35217
+		// Token: 0x040089F3 RID: 35315
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public static readonly HashSetLong.HashSetEqualityComparer setComparer = new HashSetLong.HashSetEqualityComparer();
 
-		// Token: 0x02001704 RID: 5892
+		// Token: 0x02001714 RID: 5908
 		[PublicizedFrom(EAccessModifier.Private)]
 		public struct Link
 		{
-			// Token: 0x04008992 RID: 35218
+			// Token: 0x040089F4 RID: 35316
 			public int HashCode;
 
-			// Token: 0x04008993 RID: 35219
+			// Token: 0x040089F5 RID: 35317
 			public int Next;
 		}
 
-		// Token: 0x02001705 RID: 5893
+		// Token: 0x02001715 RID: 5909
 		[PublicizedFrom(EAccessModifier.Private)]
 		public class HashSetEqualityComparer : IEqualityComparer<HashSetLong>
 		{
-			// Token: 0x0600B814 RID: 47124 RVA: 0x00440ED4 File Offset: 0x0043F0D4
+			// Token: 0x0600B87A RID: 47226 RVA: 0x00443F5C File Offset: 0x0044215C
 			public bool Equals(HashSetLong lhs, HashSetLong rhs)
 			{
 				if (lhs == rhs)
@@ -748,7 +748,7 @@ namespace System.Collections.Generic
 				return true;
 			}
 
-			// Token: 0x0600B815 RID: 47125 RVA: 0x00440F48 File Offset: 0x0043F148
+			// Token: 0x0600B87B RID: 47227 RVA: 0x00443FD0 File Offset: 0x004421D0
 			public int GetHashCode(HashSetLong hashset)
 			{
 				if (hashset == null)
@@ -765,11 +765,11 @@ namespace System.Collections.Generic
 			}
 		}
 
-		// Token: 0x02001706 RID: 5894
+		// Token: 0x02001716 RID: 5910
 		[Serializable]
 		public struct Enumerator : IEnumerator<long>, IEnumerator, IDisposable
 		{
-			// Token: 0x0600B817 RID: 47127 RVA: 0x00440FA8 File Offset: 0x0043F1A8
+			// Token: 0x0600B87D RID: 47229 RVA: 0x00444030 File Offset: 0x00442230
 			[PublicizedFrom(EAccessModifier.Internal)]
 			public Enumerator(HashSetLong hashset)
 			{
@@ -778,7 +778,7 @@ namespace System.Collections.Generic
 				this.stamp = hashset.generation;
 			}
 
-			// Token: 0x0600B818 RID: 47128 RVA: 0x00440FC4 File Offset: 0x0043F1C4
+			// Token: 0x0600B87E RID: 47230 RVA: 0x0044404C File Offset: 0x0044224C
 			public bool MoveNext()
 			{
 				this.CheckState();
@@ -801,8 +801,8 @@ namespace System.Collections.Generic
 				return false;
 			}
 
-			// Token: 0x17001715 RID: 5909
-			// (get) Token: 0x0600B819 RID: 47129 RVA: 0x00441032 File Offset: 0x0043F232
+			// Token: 0x1700172B RID: 5931
+			// (get) Token: 0x0600B87F RID: 47231 RVA: 0x004440BA File Offset: 0x004422BA
 			public long Current
 			{
 				get
@@ -811,8 +811,8 @@ namespace System.Collections.Generic
 				}
 			}
 
-			// Token: 0x17001716 RID: 5910
-			// (get) Token: 0x0600B81A RID: 47130 RVA: 0x0044103A File Offset: 0x0043F23A
+			// Token: 0x1700172C RID: 5932
+			// (get) Token: 0x0600B880 RID: 47232 RVA: 0x004440C2 File Offset: 0x004422C2
 			public object System.Collections.IEnumerator.Current
 			{
 				[PublicizedFrom(EAccessModifier.Private)]
@@ -827,7 +827,7 @@ namespace System.Collections.Generic
 				}
 			}
 
-			// Token: 0x0600B81B RID: 47131 RVA: 0x00441061 File Offset: 0x0043F261
+			// Token: 0x0600B881 RID: 47233 RVA: 0x004440E9 File Offset: 0x004422E9
 			[PublicizedFrom(EAccessModifier.Private)]
 			public void System.Collections.IEnumerator.Reset()
 			{
@@ -835,13 +835,13 @@ namespace System.Collections.Generic
 				this.next = 0;
 			}
 
-			// Token: 0x0600B81C RID: 47132 RVA: 0x00441070 File Offset: 0x0043F270
+			// Token: 0x0600B882 RID: 47234 RVA: 0x004440F8 File Offset: 0x004422F8
 			public void Dispose()
 			{
 				this.hashset = null;
 			}
 
-			// Token: 0x0600B81D RID: 47133 RVA: 0x00441079 File Offset: 0x0043F279
+			// Token: 0x0600B883 RID: 47235 RVA: 0x00444101 File Offset: 0x00442301
 			[PublicizedFrom(EAccessModifier.Private)]
 			public void CheckState()
 			{
@@ -855,32 +855,32 @@ namespace System.Collections.Generic
 				}
 			}
 
-			// Token: 0x04008994 RID: 35220
+			// Token: 0x040089F6 RID: 35318
 			[PublicizedFrom(EAccessModifier.Private)]
 			[NonSerialized]
 			public HashSetLong hashset;
 
-			// Token: 0x04008995 RID: 35221
+			// Token: 0x040089F7 RID: 35319
 			[PublicizedFrom(EAccessModifier.Private)]
 			[NonSerialized]
 			public int next;
 
-			// Token: 0x04008996 RID: 35222
+			// Token: 0x040089F8 RID: 35320
 			[PublicizedFrom(EAccessModifier.Private)]
 			[NonSerialized]
 			public int stamp;
 
-			// Token: 0x04008997 RID: 35223
+			// Token: 0x040089F9 RID: 35321
 			[PublicizedFrom(EAccessModifier.Private)]
 			[NonSerialized]
 			public long current;
 		}
 
-		// Token: 0x02001707 RID: 5895
+		// Token: 0x02001717 RID: 5911
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static class PrimeHelper
 		{
-			// Token: 0x0600B81E RID: 47134 RVA: 0x004410A8 File Offset: 0x0043F2A8
+			// Token: 0x0600B884 RID: 47236 RVA: 0x00444130 File Offset: 0x00442330
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static bool TestPrime(int x)
 			{
@@ -899,7 +899,7 @@ namespace System.Collections.Generic
 				return x == 2;
 			}
 
-			// Token: 0x0600B81F RID: 47135 RVA: 0x004410DC File Offset: 0x0043F2DC
+			// Token: 0x0600B885 RID: 47237 RVA: 0x00444164 File Offset: 0x00442364
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static int CalcPrime(int x)
 			{
@@ -913,7 +913,7 @@ namespace System.Collections.Generic
 				return x;
 			}
 
-			// Token: 0x0600B820 RID: 47136 RVA: 0x0044110C File Offset: 0x0043F30C
+			// Token: 0x0600B886 RID: 47238 RVA: 0x00444194 File Offset: 0x00442394
 			public static int ToPrime(int x)
 			{
 				for (int i = 0; i < HashSetLong.PrimeHelper.primes_table.Length; i++)
@@ -926,7 +926,7 @@ namespace System.Collections.Generic
 				return HashSetLong.PrimeHelper.CalcPrime(x);
 			}
 
-			// Token: 0x04008998 RID: 35224
+			// Token: 0x040089FA RID: 35322
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static readonly int[] primes_table = new int[]
 			{

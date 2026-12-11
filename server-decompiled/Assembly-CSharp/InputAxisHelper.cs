@@ -1,6 +1,6 @@
 ﻿using System;
 
-// Token: 0x02001257 RID: 4695
+// Token: 0x0200125C RID: 4700
 public class InputAxisHelper
 {
 }

@@ -1,15 +1,15 @@
 ﻿using System;
 using System.Runtime.CompilerServices;
 
-// Token: 0x020001DD RID: 477
+// Token: 0x020001DC RID: 476
 public sealed class Stat
 {
-	// Token: 0x06000E92 RID: 3730 RVA: 0x0000640C File Offset: 0x0000460C
+	// Token: 0x06000E9C RID: 3740 RVA: 0x0000640C File Offset: 0x0000460C
 	public Stat()
 	{
 	}
 
-	// Token: 0x06000E93 RID: 3731 RVA: 0x0005FE20 File Offset: 0x0005E020
+	// Token: 0x06000E9D RID: 3741 RVA: 0x0005FDFC File Offset: 0x0005DFFC
 	public Stat(Stat.StatTypes _statType, EntityAlive _entity, float _value, float _baseMax)
 	{
 		this.StatType = _statType;
@@ -25,7 +25,7 @@ public sealed class Stat
 		this.m_changed = false;
 	}
 
-	// Token: 0x06000E94 RID: 3732 RVA: 0x0005FE90 File Offset: 0x0005E090
+	// Token: 0x06000E9E RID: 3742 RVA: 0x0005FE6C File Offset: 0x0005E06C
 	public void Tick(float dt)
 	{
 		if (this.MaxPassive != PassiveEffects.None)
@@ -67,7 +67,7 @@ public sealed class Stat
 		this.m_lastValue = this.m_value;
 	}
 
-	// Token: 0x06000E95 RID: 3733 RVA: 0x000601A3 File Offset: 0x0005E3A3
+	// Token: 0x06000E9F RID: 3743 RVA: 0x0006017F File Offset: 0x0005E37F
 	public void ResetValue()
 	{
 		this.m_value = this.m_originalValue;
@@ -76,7 +76,7 @@ public sealed class Stat
 		this.m_changed = true;
 	}
 
-	// Token: 0x06000E96 RID: 3734 RVA: 0x000601D0 File Offset: 0x0005E3D0
+	// Token: 0x06000EA0 RID: 3744 RVA: 0x000601AC File Offset: 0x0005E3AC
 	public void CopyFrom(Stat _stat)
 	{
 		this.m_value = _stat.m_value;
@@ -87,9 +87,9 @@ public sealed class Stat
 		this.m_changed = false;
 	}
 
-	// Token: 0x1700011A RID: 282
-	// (get) Token: 0x06000E97 RID: 3735 RVA: 0x00060220 File Offset: 0x0005E420
-	// (set) Token: 0x06000E98 RID: 3736 RVA: 0x00060228 File Offset: 0x0005E428
+	// Token: 0x17000119 RID: 281
+	// (get) Token: 0x06000EA1 RID: 3745 RVA: 0x000601FC File Offset: 0x0005E3FC
+	// (set) Token: 0x06000EA2 RID: 3746 RVA: 0x00060204 File Offset: 0x0005E404
 	public float RegenerationAmount
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -104,9 +104,9 @@ public sealed class Stat
 		}
 	}
 
-	// Token: 0x1700011B RID: 283
-	// (get) Token: 0x06000E99 RID: 3737 RVA: 0x00060231 File Offset: 0x0005E431
-	// (set) Token: 0x06000E9A RID: 3738 RVA: 0x00060239 File Offset: 0x0005E439
+	// Token: 0x1700011A RID: 282
+	// (get) Token: 0x06000EA3 RID: 3747 RVA: 0x0006020D File Offset: 0x0005E40D
+	// (set) Token: 0x06000EA4 RID: 3748 RVA: 0x00060215 File Offset: 0x0005E415
 	public float RegenerationAmountUI
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -115,8 +115,8 @@ public sealed class Stat
 		set;
 	}
 
-	// Token: 0x1700011C RID: 284
-	// (get) Token: 0x06000E9B RID: 3739 RVA: 0x00060242 File Offset: 0x0005E442
+	// Token: 0x1700011B RID: 283
+	// (get) Token: 0x06000EA5 RID: 3749 RVA: 0x0006021E File Offset: 0x0005E41E
 	public float Max
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -126,9 +126,9 @@ public sealed class Stat
 		}
 	}
 
-	// Token: 0x1700011D RID: 285
-	// (get) Token: 0x06000E9C RID: 3740 RVA: 0x00060242 File Offset: 0x0005E442
-	// (set) Token: 0x06000E9D RID: 3741 RVA: 0x0006024A File Offset: 0x0005E44A
+	// Token: 0x1700011C RID: 284
+	// (get) Token: 0x06000EA6 RID: 3750 RVA: 0x0006021E File Offset: 0x0005E41E
+	// (set) Token: 0x06000EA7 RID: 3751 RVA: 0x00060226 File Offset: 0x0005E426
 	public float BaseMax
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -146,8 +146,8 @@ public sealed class Stat
 		}
 	}
 
-	// Token: 0x1700011E RID: 286
-	// (get) Token: 0x06000E9E RID: 3742 RVA: 0x00060269 File Offset: 0x0005E469
+	// Token: 0x1700011D RID: 285
+	// (get) Token: 0x06000EA8 RID: 3752 RVA: 0x00060245 File Offset: 0x0005E445
 	public float ModifiedMax
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -157,9 +157,9 @@ public sealed class Stat
 		}
 	}
 
-	// Token: 0x1700011F RID: 287
-	// (get) Token: 0x06000E9F RID: 3743 RVA: 0x00060278 File Offset: 0x0005E478
-	// (set) Token: 0x06000EA0 RID: 3744 RVA: 0x000602A0 File Offset: 0x0005E4A0
+	// Token: 0x1700011E RID: 286
+	// (get) Token: 0x06000EA9 RID: 3753 RVA: 0x00060254 File Offset: 0x0005E454
+	// (set) Token: 0x06000EAA RID: 3754 RVA: 0x0006027C File Offset: 0x0005E47C
 	public float Value
 	{
 		get
@@ -181,8 +181,8 @@ public sealed class Stat
 		}
 	}
 
-	// Token: 0x17000120 RID: 288
-	// (get) Token: 0x06000EA1 RID: 3745 RVA: 0x000602DC File Offset: 0x0005E4DC
+	// Token: 0x1700011F RID: 287
+	// (get) Token: 0x06000EAB RID: 3755 RVA: 0x000602B8 File Offset: 0x0005E4B8
 	public float ValuePercent
 	{
 		get
@@ -191,8 +191,8 @@ public sealed class Stat
 		}
 	}
 
-	// Token: 0x17000121 RID: 289
-	// (get) Token: 0x06000EA2 RID: 3746 RVA: 0x000602F0 File Offset: 0x0005E4F0
+	// Token: 0x17000120 RID: 288
+	// (get) Token: 0x06000EAC RID: 3756 RVA: 0x000602CC File Offset: 0x0005E4CC
 	public float ValuePercentUI
 	{
 		get
@@ -201,8 +201,8 @@ public sealed class Stat
 		}
 	}
 
-	// Token: 0x17000122 RID: 290
-	// (get) Token: 0x06000EA3 RID: 3747 RVA: 0x00060304 File Offset: 0x0005E504
+	// Token: 0x17000121 RID: 289
+	// (get) Token: 0x06000EAD RID: 3757 RVA: 0x000602E0 File Offset: 0x0005E4E0
 	public float ModifiedMaxPercent
 	{
 		get
@@ -211,9 +211,9 @@ public sealed class Stat
 		}
 	}
 
-	// Token: 0x17000123 RID: 291
-	// (get) Token: 0x06000EA4 RID: 3748 RVA: 0x00060318 File Offset: 0x0005E518
-	// (set) Token: 0x06000EA5 RID: 3749 RVA: 0x00060320 File Offset: 0x0005E520
+	// Token: 0x17000122 RID: 290
+	// (get) Token: 0x06000EAE RID: 3758 RVA: 0x000602F4 File Offset: 0x0005E4F4
+	// (set) Token: 0x06000EAF RID: 3759 RVA: 0x000602FC File Offset: 0x0005E4FC
 	public float MaxModifier
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -227,9 +227,9 @@ public sealed class Stat
 		}
 	}
 
-	// Token: 0x17000124 RID: 292
-	// (get) Token: 0x06000EA6 RID: 3750 RVA: 0x00060340 File Offset: 0x0005E540
-	// (set) Token: 0x06000EA7 RID: 3751 RVA: 0x00060348 File Offset: 0x0005E548
+	// Token: 0x17000123 RID: 291
+	// (get) Token: 0x06000EB0 RID: 3760 RVA: 0x0006031C File Offset: 0x0005E51C
+	// (set) Token: 0x06000EB1 RID: 3761 RVA: 0x00060324 File Offset: 0x0005E524
 	public float OriginalValue
 	{
 		get
@@ -242,9 +242,9 @@ public sealed class Stat
 		}
 	}
 
-	// Token: 0x17000125 RID: 293
-	// (get) Token: 0x06000EA8 RID: 3752 RVA: 0x00060351 File Offset: 0x0005E551
-	// (set) Token: 0x06000EA9 RID: 3753 RVA: 0x00060359 File Offset: 0x0005E559
+	// Token: 0x17000124 RID: 292
+	// (get) Token: 0x06000EB2 RID: 3762 RVA: 0x0006032D File Offset: 0x0005E52D
+	// (set) Token: 0x06000EB3 RID: 3763 RVA: 0x00060335 File Offset: 0x0005E535
 	public float OriginalMax
 	{
 		get
@@ -257,9 +257,9 @@ public sealed class Stat
 		}
 	}
 
-	// Token: 0x17000126 RID: 294
-	// (get) Token: 0x06000EAA RID: 3754 RVA: 0x00060362 File Offset: 0x0005E562
-	// (set) Token: 0x06000EAB RID: 3755 RVA: 0x0006036A File Offset: 0x0005E56A
+	// Token: 0x17000125 RID: 293
+	// (get) Token: 0x06000EB4 RID: 3764 RVA: 0x0006033E File Offset: 0x0005E53E
+	// (set) Token: 0x06000EB5 RID: 3765 RVA: 0x00060346 File Offset: 0x0005E546
 	public bool Changed
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -274,7 +274,7 @@ public sealed class Stat
 		}
 	}
 
-	// Token: 0x06000EAC RID: 3756 RVA: 0x00060374 File Offset: 0x0005E574
+	// Token: 0x06000EB6 RID: 3766 RVA: 0x00060350 File Offset: 0x0005E550
 	public void Write(PooledBinaryWriter stream)
 	{
 		stream.Write(6);
@@ -285,7 +285,7 @@ public sealed class Stat
 		stream.Write(this.m_originalValue);
 	}
 
-	// Token: 0x06000EAD RID: 3757 RVA: 0x000603C4 File Offset: 0x0005E5C4
+	// Token: 0x06000EB7 RID: 3767 RVA: 0x000603A0 File Offset: 0x0005E5A0
 	public void Read(PooledBinaryReader stream)
 	{
 		int num = stream.ReadInt32();
@@ -301,88 +301,88 @@ public sealed class Stat
 		this.m_lastValue = this.m_value;
 	}
 
-	// Token: 0x06000EAE RID: 3758 RVA: 0x00060429 File Offset: 0x0005E629
+	// Token: 0x06000EB8 RID: 3768 RVA: 0x00060405 File Offset: 0x0005E605
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool GodModeEntity()
 	{
 		return this.Entity && this.Entity.entityId == this.Entity.world.GetPrimaryPlayerId() && !GameStats.GetBool(EnumGameStats.IsPlayerDamageEnabled);
 	}
 
-	// Token: 0x06000EAF RID: 3759 RVA: 0x00060461 File Offset: 0x0005E661
+	// Token: 0x06000EB9 RID: 3769 RVA: 0x0006043D File Offset: 0x0005E63D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetChangedFlag(float newValue, float oldValue)
 	{
 		this.m_changed = this.m_changed || Utils.Fastfloor(newValue) != Utils.Fastfloor(oldValue);
 	}
 
-	// Token: 0x04000C68 RID: 3176
+	// Token: 0x04000C6D RID: 3181
 	public const int cBinaryVersion = 6;
 
-	// Token: 0x04000C69 RID: 3177
+	// Token: 0x04000C6E RID: 3182
 	public Stat.StatTypes StatType;
 
-	// Token: 0x04000C6A RID: 3178
+	// Token: 0x04000C6F RID: 3183
 	public PassiveEffects GainPassive;
 
-	// Token: 0x04000C6B RID: 3179
+	// Token: 0x04000C70 RID: 3184
 	public PassiveEffects LossPassive;
 
-	// Token: 0x04000C6C RID: 3180
+	// Token: 0x04000C71 RID: 3185
 	public PassiveEffects MaxPassive;
 
-	// Token: 0x04000C6D RID: 3181
-	public EntityAlive Entity;
-
-	// Token: 0x04000C6E RID: 3182
-	[PublicizedFrom(EAccessModifier.Private)]
-	public float m_value;
-
-	// Token: 0x04000C6F RID: 3183
-	[PublicizedFrom(EAccessModifier.Private)]
-	public float m_originalValue;
-
-	// Token: 0x04000C70 RID: 3184
-	[PublicizedFrom(EAccessModifier.Private)]
-	public float m_lastValue;
-
-	// Token: 0x04000C71 RID: 3185
-	[PublicizedFrom(EAccessModifier.Private)]
-	public float m_baseMax;
-
 	// Token: 0x04000C72 RID: 3186
-	[PublicizedFrom(EAccessModifier.Private)]
-	public float m_originalBaseMax;
+	public EntityAlive Entity;
 
 	// Token: 0x04000C73 RID: 3187
 	[PublicizedFrom(EAccessModifier.Private)]
-	public float m_maxModifier;
+	public float m_value;
 
 	// Token: 0x04000C74 RID: 3188
-	public float GainSandboxModifier;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public float m_originalValue;
 
 	// Token: 0x04000C75 RID: 3189
-	public float LossSandboxModifier;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public float m_lastValue;
 
 	// Token: 0x04000C76 RID: 3190
 	[PublicizedFrom(EAccessModifier.Private)]
-	public bool m_changed;
+	public float m_baseMax;
 
 	// Token: 0x04000C77 RID: 3191
 	[PublicizedFrom(EAccessModifier.Private)]
+	public float m_originalBaseMax;
+
+	// Token: 0x04000C78 RID: 3192
+	[PublicizedFrom(EAccessModifier.Private)]
+	public float m_maxModifier;
+
+	// Token: 0x04000C79 RID: 3193
+	public float GainSandboxModifier;
+
+	// Token: 0x04000C7A RID: 3194
+	public float LossSandboxModifier;
+
+	// Token: 0x04000C7B RID: 3195
+	[PublicizedFrom(EAccessModifier.Private)]
+	public bool m_changed;
+
+	// Token: 0x04000C7C RID: 3196
+	[PublicizedFrom(EAccessModifier.Private)]
 	public float regenAmount;
 
-	// Token: 0x020001DE RID: 478
+	// Token: 0x020001DD RID: 477
 	public enum StatTypes
 	{
-		// Token: 0x04000C7A RID: 3194
+		// Token: 0x04000C7F RID: 3199
 		Health,
-		// Token: 0x04000C7B RID: 3195
+		// Token: 0x04000C80 RID: 3200
 		Stamina,
-		// Token: 0x04000C7C RID: 3196
+		// Token: 0x04000C81 RID: 3201
 		Food,
-		// Token: 0x04000C7D RID: 3197
+		// Token: 0x04000C82 RID: 3202
 		Water,
-		// Token: 0x04000C7E RID: 3198
+		// Token: 0x04000C83 RID: 3203
 		CoreTemp
 	}
 }

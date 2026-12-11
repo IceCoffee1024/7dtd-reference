@@ -4,13 +4,13 @@ using UnityEngine.Rendering;
 
 namespace PI.NGSS
 {
-	// Token: 0x02001B89 RID: 7049
+	// Token: 0x02001B9B RID: 7067
 	[RequireComponent(typeof(Light))]
 	[ExecuteInEditMode]
 	public class NGSS_Directional : MonoBehaviour
 	{
-		// Token: 0x17001A86 RID: 6790
-		// (get) Token: 0x0600D323 RID: 54051 RVA: 0x004C945A File Offset: 0x004C765A
+		// Token: 0x17001A9C RID: 6812
+		// (get) Token: 0x0600D393 RID: 54163 RVA: 0x004CC84A File Offset: 0x004CAA4A
 		public Light DirLight
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -24,9 +24,9 @@ namespace PI.NGSS
 			}
 		}
 
-		// Token: 0x17001A87 RID: 6791
-		// (get) Token: 0x0600D325 RID: 54053 RVA: 0x004C9488 File Offset: 0x004C7688
-		// (set) Token: 0x0600D324 RID: 54052 RVA: 0x004C947C File Offset: 0x004C767C
+		// Token: 0x17001A9D RID: 6813
+		// (get) Token: 0x0600D395 RID: 54165 RVA: 0x004CC878 File Offset: 0x004CAA78
+		// (set) Token: 0x0600D394 RID: 54164 RVA: 0x004CC86C File Offset: 0x004CAA6C
 		public Material mMaterial
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -56,7 +56,7 @@ namespace PI.NGSS
 			}
 		}
 
-		// Token: 0x0600D326 RID: 54054 RVA: 0x004C9504 File Offset: 0x004C7704
+		// Token: 0x0600D396 RID: 54166 RVA: 0x004CC8F4 File Offset: 0x004CAAF4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnDisable()
 		{
@@ -79,7 +79,7 @@ namespace PI.NGSS
 			this.RemoveCommandBuffer();
 		}
 
-		// Token: 0x0600D327 RID: 54055 RVA: 0x004C956C File Offset: 0x004C776C
+		// Token: 0x0600D397 RID: 54167 RVA: 0x004CC95C File Offset: 0x004CAB5C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void RemoveCommandBuffer()
 		{
@@ -107,7 +107,7 @@ namespace PI.NGSS
 			this._blendDenoiseCB = null;
 		}
 
-		// Token: 0x0600D328 RID: 54056 RVA: 0x004C962A File Offset: 0x004C782A
+		// Token: 0x0600D398 RID: 54168 RVA: 0x004CCA1A File Offset: 0x004CAC1A
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnEnable()
 		{
@@ -120,7 +120,7 @@ namespace PI.NGSS
 			this.Init();
 		}
 
-		// Token: 0x0600D329 RID: 54057 RVA: 0x004C9650 File Offset: 0x004C7850
+		// Token: 0x0600D399 RID: 54169 RVA: 0x004CCA40 File Offset: 0x004CAC40
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Init()
 		{
@@ -147,7 +147,7 @@ namespace PI.NGSS
 			this.isInitialized = true;
 		}
 
-		// Token: 0x0600D32A RID: 54058 RVA: 0x004C96D4 File Offset: 0x004C78D4
+		// Token: 0x0600D39A RID: 54170 RVA: 0x004CCAC4 File Offset: 0x004CACC4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void AddCommandBuffer()
 		{
@@ -213,14 +213,14 @@ namespace PI.NGSS
 			}
 		}
 
-		// Token: 0x0600D32B RID: 54059 RVA: 0x004C994E File Offset: 0x004C7B4E
+		// Token: 0x0600D39B RID: 54171 RVA: 0x004CCD3E File Offset: 0x004CAF3E
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool IsNotSupported()
 		{
 			return SystemInfo.graphicsDeviceType == GraphicsDeviceType.OpenGLES2;
 		}
 
-		// Token: 0x0600D32C RID: 54060 RVA: 0x004C9958 File Offset: 0x004C7B58
+		// Token: 0x0600D39C RID: 54172 RVA: 0x004CCD48 File Offset: 0x004CAF48
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Update()
 		{
@@ -312,260 +312,260 @@ namespace PI.NGSS
 			this.isSetup = true;
 		}
 
-		// Token: 0x0400A0A8 RID: 41128
+		// Token: 0x0400A113 RID: 41235
 		[Header("MAIN SETTINGS")]
 		public Shader denoiserShader;
 
-		// Token: 0x0400A0A9 RID: 41129
+		// Token: 0x0400A114 RID: 41236
 		[Tooltip("If disabled, NGSS Directional shadows replacement will be removed from Graphics settings when OnDisable is called in this component.")]
 		public bool NGSS_KEEP_ONDISABLE = true;
 
-		// Token: 0x0400A0AA RID: 41130
+		// Token: 0x0400A115 RID: 41237
 		[Tooltip("Check this option if you don't need to update shadows variables at runtime, only once when scene loads.\nUseful to save some CPU cycles.")]
 		public bool NGSS_NO_UPDATE_ON_PLAY;
 
-		// Token: 0x0400A0AB RID: 41131
+		// Token: 0x0400A116 RID: 41238
 		[Tooltip("Shadows resolution.\nUseQualitySettings = From Quality Settings, SuperLow = 512, Low = 1024, Med = 2048, High = 4096, Ultra = 8192, Mega = 16384.")]
 		public NGSS_Directional.ShadowMapResolution NGSS_SHADOWS_RESOLUTION = NGSS_Directional.ShadowMapResolution.UseQualitySettings;
 
-		// Token: 0x0400A0AC RID: 41132
+		// Token: 0x0400A117 RID: 41239
 		[Header("BASE SAMPLING")]
 		[Tooltip("Used to test blocker search and early bail out algorithms. Keep it as low as possible, might lead to white noise if too low.\nRecommended values: Mobile = 8, Consoles & VR = 16, Desktop = 24")]
 		[Range(4f, 32f)]
 		public int NGSS_SAMPLING_TEST = 16;
 
-		// Token: 0x0400A0AD RID: 41133
+		// Token: 0x0400A118 RID: 41240
 		[Tooltip("Number of samplers per pixel used for PCF and PCSS shadows algorithms.\nRecommended values: Mobile = 16, Consoles & VR = 32, Desktop Med = 48, Desktop High = 64, Desktop Ultra = 128")]
 		[Range(8f, 128f)]
 		public int NGSS_SAMPLING_FILTER = 48;
 
-		// Token: 0x0400A0AE RID: 41134
+		// Token: 0x0400A119 RID: 41241
 		[Tooltip("New optimization that reduces sampling over distance. Interpolates current sampling set (TEST and FILTER) down to 4spp when reaching this distance.")]
 		[Range(0f, 500f)]
 		public float NGSS_SAMPLING_DISTANCE = 75f;
 
-		// Token: 0x0400A0AF RID: 41135
+		// Token: 0x0400A11A RID: 41242
 		[Header("SHADOW SOFTNESS")]
 		[Tooltip("Overall shadows softness.")]
 		[Range(0f, 3f)]
 		public float NGSS_SHADOWS_SOFTNESS = 1f;
 
-		// Token: 0x0400A0B0 RID: 41136
+		// Token: 0x0400A11B RID: 41243
 		[Header("PCSS")]
 		[Tooltip("PCSS Requires inline sampling and SM3.5.\nProvides Area Light soft-shadows.\nDisable it if you are looking for PCF filtering (uniform soft-shadows) which runs with SM3.0.")]
 		public bool NGSS_PCSS_ENABLED;
 
-		// Token: 0x0400A0B1 RID: 41137
+		// Token: 0x0400A11C RID: 41244
 		[Tooltip("How soft shadows are when close to caster.")]
 		[Range(0f, 2f)]
 		public float NGSS_PCSS_SOFTNESS_NEAR = 0.125f;
 
-		// Token: 0x0400A0B2 RID: 41138
+		// Token: 0x0400A11D RID: 41245
 		[Tooltip("How soft shadows are when far from caster.")]
 		[Range(0f, 2f)]
 		public float NGSS_PCSS_SOFTNESS_FAR = 1f;
 
-		// Token: 0x0400A0B3 RID: 41139
+		// Token: 0x0400A11E RID: 41246
 		[Header("NOISE")]
 		[Tooltip("If zero = 100% noise.\nIf one = 100% dithering.\nUseful when fighting banding.")]
 		[Range(0f, 1f)]
 		public int NGSS_NOISE_TO_DITHERING_SCALE;
 
-		// Token: 0x0400A0B4 RID: 41140
+		// Token: 0x0400A11F RID: 41247
 		[Tooltip("If you set the noise scale value to something less than 1 you need to input a noise texture.\nRecommended noise textures are blue noise signals.")]
 		public Texture2D NGSS_NOISE_TEXTURE;
 
-		// Token: 0x0400A0B5 RID: 41141
+		// Token: 0x0400A120 RID: 41248
 		[Header("DENOISER")]
 		[Tooltip("Separable low pass filter that help fight artifacts and noise in shadows.\nRequires Cascaded Shadows to be enabled in the Editor Graphics Settings.")]
 		public bool NGSS_DENOISER_ENABLED = true;
 
-		// Token: 0x0400A0B6 RID: 41142
+		// Token: 0x0400A121 RID: 41249
 		[Tooltip("How many iterations the Denoiser algorithm should do.")]
 		[Range(1f, 4f)]
 		public int NGSS_DENOISER_PASSES = 1;
 
-		// Token: 0x0400A0B7 RID: 41143
+		// Token: 0x0400A122 RID: 41250
 		[Tooltip("Overall Denoiser softness.")]
 		[Range(0.01f, 1f)]
 		public float NGSS_DENOISER_SOFTNESS = 1f;
 
-		// Token: 0x0400A0B8 RID: 41144
+		// Token: 0x0400A123 RID: 41251
 		[Tooltip("The amount of shadow edges the Denoiser can tolerate during denoising.")]
 		[Range(0.01f, 1f)]
 		public float NGSS_DENOISER_EDGE_SOFTNESS = 1f;
 
-		// Token: 0x0400A0B9 RID: 41145
+		// Token: 0x0400A124 RID: 41252
 		[Header("BIAS")]
 		[Tooltip("This estimates receiver slope using derivatives and tries to tilt the filtering kernel along it.\nHowever, when doing it in screenspace from the depth texture can leads to shadow artifacts.\nThus it is disabled by default.")]
 		public bool NGSS_RECEIVER_PLANE_BIAS;
 
-		// Token: 0x0400A0BA RID: 41146
+		// Token: 0x0400A125 RID: 41253
 		[Header("CASCADES")]
 		[Tooltip("Blends cascades at seams intersection.\nAdditional overhead required for this option.")]
 		public bool NGSS_CASCADES_BLENDING = true;
 
-		// Token: 0x0400A0BB RID: 41147
+		// Token: 0x0400A126 RID: 41254
 		[Tooltip("Tweak this value to adjust the blending transition between cascades.")]
 		[Range(0f, 2f)]
 		public float NGSS_CASCADES_BLENDING_VALUE = 1f;
 
-		// Token: 0x0400A0BC RID: 41148
+		// Token: 0x0400A127 RID: 41255
 		[Range(0f, 1f)]
 		[Tooltip("If one, softness across cascades will be matched using splits distribution, resulting in realistic soft-ness over distance.\nIf zero the softness distribution will be based on cascade index, resulting in blurrier shadows over distance thus less realistic.")]
 		public float NGSS_CASCADES_SOFTNESS_NORMALIZATION = 1f;
 
-		// Token: 0x0400A0BD RID: 41149
+		// Token: 0x0400A128 RID: 41256
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int _ngssDirSamplingDistanceid = Shader.PropertyToID("NGSS_DIR_SAMPLING_DISTANCE");
 
-		// Token: 0x0400A0BE RID: 41150
+		// Token: 0x0400A129 RID: 41257
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int _ngssTestSamplersDirid = Shader.PropertyToID("NGSS_TEST_SAMPLERS_DIR");
 
-		// Token: 0x0400A0BF RID: 41151
+		// Token: 0x0400A12A RID: 41258
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int _ngssFilterSamplersDirid = Shader.PropertyToID("NGSS_FILTER_SAMPLERS_DIR");
 
-		// Token: 0x0400A0C0 RID: 41152
+		// Token: 0x0400A12B RID: 41259
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int _ngssGlobalSoftnessid = Shader.PropertyToID("NGSS_GLOBAL_SOFTNESS");
 
-		// Token: 0x0400A0C1 RID: 41153
+		// Token: 0x0400A12C RID: 41260
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int _ngssGlobalSoftnessOptimizedid = Shader.PropertyToID("NGSS_GLOBAL_SOFTNESS_OPTIMIZED");
 
-		// Token: 0x0400A0C2 RID: 41154
+		// Token: 0x0400A12D RID: 41261
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int _ngssOptimizedIterationsid = Shader.PropertyToID("NGSS_OPTIMIZED_ITERATIONS");
 
-		// Token: 0x0400A0C3 RID: 41155
+		// Token: 0x0400A12E RID: 41262
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int _ngssOptimizedSamplersid = Shader.PropertyToID("NGSS_OPTIMIZED_SAMPLERS");
 
-		// Token: 0x0400A0C4 RID: 41156
+		// Token: 0x0400A12F RID: 41263
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int _ngssNoiseToDitheringScaleDirid = Shader.PropertyToID("NGSS_NOISE_TO_DITHERING_SCALE_DIR");
 
-		// Token: 0x0400A0C5 RID: 41157
+		// Token: 0x0400A130 RID: 41264
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int _ngssPcssFilterDirMinid = Shader.PropertyToID("NGSS_PCSS_FILTER_DIR_MIN");
 
-		// Token: 0x0400A0C6 RID: 41158
+		// Token: 0x0400A131 RID: 41265
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int _ngssPcssFilterDirMaxid = Shader.PropertyToID("NGSS_PCSS_FILTER_DIR_MAX");
 
-		// Token: 0x0400A0C7 RID: 41159
+		// Token: 0x0400A132 RID: 41266
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int _ngssCascadesSoftnessNormalizationid = Shader.PropertyToID("NGSS_CASCADES_SOFTNESS_NORMALIZATION");
 
-		// Token: 0x0400A0C8 RID: 41160
+		// Token: 0x0400A133 RID: 41267
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int _ngssCascadesCountid = Shader.PropertyToID("NGSS_CASCADES_COUNT");
 
-		// Token: 0x0400A0C9 RID: 41161
+		// Token: 0x0400A134 RID: 41268
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int _ngssCascadesSplitsid = Shader.PropertyToID("NGSS_CASCADES_SPLITS");
 
-		// Token: 0x0400A0CA RID: 41162
+		// Token: 0x0400A135 RID: 41269
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int _ngssCascadeBlendDistanceid = Shader.PropertyToID("NGSS_CASCADE_BLEND_DISTANCE");
 
-		// Token: 0x0400A0CB RID: 41163
+		// Token: 0x0400A136 RID: 41270
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int _denoiseKernelID = Shader.PropertyToID("DenoiseKernel");
 
-		// Token: 0x0400A0CC RID: 41164
+		// Token: 0x0400A137 RID: 41271
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int _denoiseSoftnessID = Shader.PropertyToID("DenoiseSoftness");
 
-		// Token: 0x0400A0CD RID: 41165
+		// Token: 0x0400A138 RID: 41272
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int _denoiseTextureID = Shader.PropertyToID("NGSS_DenoiseTexture");
 
-		// Token: 0x0400A0CE RID: 41166
+		// Token: 0x0400A139 RID: 41273
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int _denoiseEdgeToleranceID = Shader.PropertyToID("DenoiseEdgeTolerance");
 
-		// Token: 0x0400A0CF RID: 41167
+		// Token: 0x0400A13A RID: 41274
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public CommandBuffer _computeDenoiseCB;
 
-		// Token: 0x0400A0D0 RID: 41168
+		// Token: 0x0400A13B RID: 41275
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public CommandBuffer _blendDenoiseCB;
 
-		// Token: 0x0400A0D1 RID: 41169
+		// Token: 0x0400A13C RID: 41276
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public bool _DENOISER_ENABLED;
 
-		// Token: 0x0400A0D2 RID: 41170
+		// Token: 0x0400A13D RID: 41277
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int _DENOISER_PASSES = 1;
 
-		// Token: 0x0400A0D3 RID: 41171
+		// Token: 0x0400A13E RID: 41278
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public bool isSetup;
 
-		// Token: 0x0400A0D4 RID: 41172
+		// Token: 0x0400A13F RID: 41279
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public bool isInitialized;
 
-		// Token: 0x0400A0D5 RID: 41173
+		// Token: 0x0400A140 RID: 41280
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public bool isGraphicSet;
 
-		// Token: 0x0400A0D6 RID: 41174
+		// Token: 0x0400A141 RID: 41281
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public Light _DirLight;
 
-		// Token: 0x0400A0D7 RID: 41175
+		// Token: 0x0400A142 RID: 41282
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public Material _mMaterial;
 
-		// Token: 0x02001B8A RID: 7050
+		// Token: 0x02001B9C RID: 7068
 		public enum ShadowMapResolution
 		{
-			// Token: 0x0400A0D9 RID: 41177
+			// Token: 0x0400A144 RID: 41284
 			UseQualitySettings = 256,
-			// Token: 0x0400A0DA RID: 41178
+			// Token: 0x0400A145 RID: 41285
 			VeryLow = 512,
-			// Token: 0x0400A0DB RID: 41179
+			// Token: 0x0400A146 RID: 41286
 			Low = 1024,
-			// Token: 0x0400A0DC RID: 41180
+			// Token: 0x0400A147 RID: 41287
 			Med = 2048,
-			// Token: 0x0400A0DD RID: 41181
+			// Token: 0x0400A148 RID: 41288
 			High = 4096,
-			// Token: 0x0400A0DE RID: 41182
+			// Token: 0x0400A149 RID: 41289
 			Ultra = 8192,
-			// Token: 0x0400A0DF RID: 41183
+			// Token: 0x0400A14A RID: 41290
 			Mega = 16384
 		}
 	}

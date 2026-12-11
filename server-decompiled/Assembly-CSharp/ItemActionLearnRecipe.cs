@@ -4,17 +4,17 @@ using Audio;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020005BD RID: 1469
+// Token: 0x020005BC RID: 1468
 [Preserve]
 public class ItemActionLearnRecipe : ItemAction
 {
-	// Token: 0x06003004 RID: 12292 RVA: 0x001326FF File Offset: 0x001308FF
+	// Token: 0x06003019 RID: 12313 RVA: 0x00132C57 File Offset: 0x00130E57
 	public override ItemActionData CreateModifierData(ItemInventoryData _invData, int _indexInEntityOfAction)
 	{
 		return new ItemActionLearnRecipe.MyInventoryData(_invData, _indexInEntityOfAction);
 	}
 
-	// Token: 0x06003005 RID: 12293 RVA: 0x00132708 File Offset: 0x00130908
+	// Token: 0x0600301A RID: 12314 RVA: 0x00132C60 File Offset: 0x00130E60
 	public override void ReadFrom(DynamicProperties _props)
 	{
 		base.ReadFrom(_props);
@@ -48,14 +48,14 @@ public class ItemActionLearnRecipe : ItemAction
 		}
 	}
 
-	// Token: 0x06003006 RID: 12294 RVA: 0x001327F4 File Offset: 0x001309F4
+	// Token: 0x0600301B RID: 12315 RVA: 0x00132D4C File Offset: 0x00130F4C
 	public override void StopHolding(ItemActionData _data)
 	{
 		base.StopHolding(_data);
 		((ItemActionLearnRecipe.MyInventoryData)_data).bReadingStarted = false;
 	}
 
-	// Token: 0x06003007 RID: 12295 RVA: 0x0013280C File Offset: 0x00130A0C
+	// Token: 0x0600301C RID: 12316 RVA: 0x00132D64 File Offset: 0x00130F64
 	public override void ExecuteAction(ItemActionData _actionData, bool _bReleased)
 	{
 		if (!_bReleased)
@@ -71,14 +71,14 @@ public class ItemActionLearnRecipe : ItemAction
 		((ItemActionLearnRecipe.MyInventoryData)_actionData).bReadingStarted = true;
 	}
 
-	// Token: 0x06003008 RID: 12296 RVA: 0x0013285C File Offset: 0x00130A5C
+	// Token: 0x0600301D RID: 12317 RVA: 0x00132DB4 File Offset: 0x00130FB4
 	public override bool IsActionRunning(ItemActionData _actionData)
 	{
 		ItemActionLearnRecipe.MyInventoryData myInventoryData = (ItemActionLearnRecipe.MyInventoryData)_actionData;
 		return myInventoryData.bReadingStarted && Time.time - myInventoryData.lastUseTime < 2f * AnimationDelayData.AnimationDelay[myInventoryData.invData.item.HoldType.Value].RayCast;
 	}
 
-	// Token: 0x06003009 RID: 12297 RVA: 0x001328B4 File Offset: 0x00130AB4
+	// Token: 0x0600301E RID: 12318 RVA: 0x00132E0C File Offset: 0x0013100C
 	public override void OnHoldingUpdate(ItemActionData _actionData)
 	{
 		EntityPlayerLocal entityPlayerLocal = _actionData.invData.holdingEntity as EntityPlayerLocal;
@@ -113,7 +113,7 @@ public class ItemActionLearnRecipe : ItemAction
 		}
 	}
 
-	// Token: 0x0600300A RID: 12298 RVA: 0x00132A14 File Offset: 0x00130C14
+	// Token: 0x0600301F RID: 12319 RVA: 0x00132F6C File Offset: 0x0013116C
 	public override void GetItemValueActionInfo(ref List<string> _infoList, ItemValue _itemValue, XUi _xui, int _actionIndex = 0)
 	{
 		for (int i = 0; i < this.RecipesToLearn.Length; i++)
@@ -129,29 +129,29 @@ public class ItemActionLearnRecipe : ItemAction
 		}
 	}
 
-	// Token: 0x04002506 RID: 9478
+	// Token: 0x0400250E RID: 9486
 	public new string[] RecipesToLearn;
 
-	// Token: 0x04002507 RID: 9479
+	// Token: 0x0400250F RID: 9487
 	public string[] SkillsToGain;
 
-	// Token: 0x04002508 RID: 9480
+	// Token: 0x04002510 RID: 9488
 	public new string Title;
 
-	// Token: 0x04002509 RID: 9481
+	// Token: 0x04002511 RID: 9489
 	public new string Description;
 
-	// Token: 0x020005BE RID: 1470
+	// Token: 0x020005BD RID: 1469
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class MyInventoryData : ItemActionAttackData
 	{
-		// Token: 0x0600300C RID: 12300 RVA: 0x0012BE18 File Offset: 0x0012A018
+		// Token: 0x06003021 RID: 12321 RVA: 0x0012C2B0 File Offset: 0x0012A4B0
 		public MyInventoryData(ItemInventoryData _invData, int _indexInEntityOfAction)
 			: base(_invData, _indexInEntityOfAction)
 		{
 		}
 
-		// Token: 0x0400250A RID: 9482
+		// Token: 0x04002512 RID: 9490
 		public bool bReadingStarted;
 	}
 }

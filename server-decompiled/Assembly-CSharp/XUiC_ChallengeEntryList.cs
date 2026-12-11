@@ -4,13 +4,13 @@ using Challenges;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000EF3 RID: 3827
+// Token: 0x02000EF5 RID: 3829
 [Preserve]
 public class XUiC_ChallengeEntryList : XUiController
 {
-	// Token: 0x17000E28 RID: 3624
-	// (get) Token: 0x0600775C RID: 30556 RVA: 0x002D1249 File Offset: 0x002CF449
-	// (set) Token: 0x0600775D RID: 30557 RVA: 0x002D1250 File Offset: 0x002CF450
+	// Token: 0x17000E2A RID: 3626
+	// (get) Token: 0x06007781 RID: 30593 RVA: 0x002D2881 File Offset: 0x002D0A81
+	// (set) Token: 0x06007782 RID: 30594 RVA: 0x002D2888 File Offset: 0x002D0A88
 	public static XUiC_ChallengeEntry SelectedEntry
 	{
 		get
@@ -37,7 +37,7 @@ public class XUiC_ChallengeEntryList : XUiController
 		}
 	}
 
-	// Token: 0x0600775E RID: 30558 RVA: 0x002D12AC File Offset: 0x002CF4AC
+	// Token: 0x06007783 RID: 30595 RVA: 0x002D28E4 File Offset: 0x002D0AE4
 	public override void Init()
 	{
 		base.Init();
@@ -54,7 +54,7 @@ public class XUiC_ChallengeEntryList : XUiController
 		}
 	}
 
-	// Token: 0x0600775F RID: 30559 RVA: 0x002D1330 File Offset: 0x002CF530
+	// Token: 0x06007784 RID: 30596 RVA: 0x002D2968 File Offset: 0x002D0B68
 	public override void Update(float _dt)
 	{
 		if (this.IsDirty)
@@ -156,19 +156,19 @@ public class XUiC_ChallengeEntryList : XUiController
 		base.Update(_dt);
 	}
 
-	// Token: 0x06007760 RID: 30560 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x06007785 RID: 30597 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	public void MarkDirty()
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007761 RID: 30561 RVA: 0x002D15F4 File Offset: 0x002CF7F4
+	// Token: 0x06007786 RID: 30598 RVA: 0x002D2C2C File Offset: 0x002D0E2C
 	public void UnSelect()
 	{
 		XUiC_ChallengeEntryList.SelectedEntry = null;
 	}
 
-	// Token: 0x06007762 RID: 30562 RVA: 0x002D15FC File Offset: 0x002CF7FC
+	// Token: 0x06007787 RID: 30599 RVA: 0x002D2C34 File Offset: 0x002D0E34
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnPressEntry(XUiController _sender, int _mouseButton)
 	{
@@ -191,14 +191,14 @@ public class XUiC_ChallengeEntryList : XUiController
 		}
 	}
 
-	// Token: 0x06007763 RID: 30563 RVA: 0x002D1675 File Offset: 0x002CF875
+	// Token: 0x06007788 RID: 30600 RVA: 0x002D2CAD File Offset: 0x002D0EAD
 	public void SetChallengeEntryList(List<Challenge> newChallengeList)
 	{
 		this.challengeList = newChallengeList;
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007764 RID: 30564 RVA: 0x002D1688 File Offset: 0x002CF888
+	// Token: 0x06007789 RID: 30601 RVA: 0x002D2CC0 File Offset: 0x002D0EC0
 	public void SetEntryByChallenge(Challenge newChallenge)
 	{
 		for (int i = 0; i < this.entryList.Count; i++)
@@ -212,42 +212,42 @@ public class XUiC_ChallengeEntryList : XUiController
 		}
 	}
 
-	// Token: 0x06007765 RID: 30565 RVA: 0x002D16CB File Offset: 0x002CF8CB
+	// Token: 0x0600778A RID: 30602 RVA: 0x002D2D03 File Offset: 0x002D0F03
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.player = this.xui.playerUI.entityPlayer;
 	}
 
-	// Token: 0x06007766 RID: 30566 RVA: 0x002D16E9 File Offset: 0x002CF8E9
+	// Token: 0x0600778B RID: 30603 RVA: 0x002D2D21 File Offset: 0x002D0F21
 	public override void OnClose()
 	{
 		base.OnClose();
 	}
 
-	// Token: 0x0400585F RID: 22623
+	// Token: 0x04005874 RID: 22644
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityPlayerLocal player;
 
-	// Token: 0x04005860 RID: 22624
+	// Token: 0x04005875 RID: 22645
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<XUiC_ChallengeEntry> entryList = new List<XUiC_ChallengeEntry>();
 
-	// Token: 0x04005861 RID: 22625
+	// Token: 0x04005876 RID: 22646
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static XUiC_ChallengeEntry selectedEntry;
 
-	// Token: 0x04005862 RID: 22626
+	// Token: 0x04005877 RID: 22647
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<Challenge> challengeList;
 
-	// Token: 0x04005863 RID: 22627
+	// Token: 0x04005878 RID: 22648
 	public XUiC_ChallengeEntryListWindow ChallengeEntryListWindow;
 
-	// Token: 0x04005864 RID: 22628
+	// Token: 0x04005879 RID: 22649
 	public XUiC_ChallengeGroupEntry Owner;
 
-	// Token: 0x04005865 RID: 22629
+	// Token: 0x0400587A RID: 22650
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static XUiC_ChallengeWindowGroup journalWindowGroup;
 }

@@ -4,17 +4,17 @@ using System.Text;
 
 namespace PrefabVolumes
 {
-	// Token: 0x0200190D RID: 6413
+	// Token: 0x0200191F RID: 6431
 	public class PrefabTeleportVolumeList : PrefabVolumeListAbs<PrefabTeleportVolumeList, PrefabTeleportVolume>
 	{
-		// Token: 0x0600C58F RID: 50575 RVA: 0x00489FCF File Offset: 0x004881CF
+		// Token: 0x0600C5FF RID: 50687 RVA: 0x0048D2B3 File Offset: 0x0048B4B3
 		public PrefabTeleportVolumeList(Prefab _owner)
 			: base(_owner)
 		{
 		}
 
-		// Token: 0x170018E4 RID: 6372
-		// (get) Token: 0x0600C590 RID: 50576 RVA: 0x00020119 File Offset: 0x0001E319
+		// Token: 0x170018FA RID: 6394
+		// (get) Token: 0x0600C600 RID: 50688 RVA: 0x0001FF61 File Offset: 0x0001E161
 		public override PrefabVolumeAbs.EVolumeType VolumeType
 		{
 			get
@@ -23,8 +23,8 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x170018E5 RID: 6373
-		// (get) Token: 0x0600C591 RID: 50577 RVA: 0x00489FD8 File Offset: 0x004881D8
+		// Token: 0x170018FB RID: 6395
+		// (get) Token: 0x0600C601 RID: 50689 RVA: 0x0048D2BC File Offset: 0x0048B4BC
 		public override SelectionCategory SelectionCategory
 		{
 			[PublicizedFrom(EAccessModifier.Protected)]
@@ -34,7 +34,7 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x0600C592 RID: 50578 RVA: 0x00489FE4 File Offset: 0x004881E4
+		// Token: 0x0600C602 RID: 50690 RVA: 0x0048D2C8 File Offset: 0x0048B4C8
 		public override void ReadFromProperties(DynamicProperties _properties)
 		{
 			this.List.Clear();
@@ -55,7 +55,7 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x0600C593 RID: 50579 RVA: 0x0048A0D4 File Offset: 0x004882D4
+		// Token: 0x0600C603 RID: 50691 RVA: 0x0048D3B8 File Offset: 0x0048B5B8
 		public override void WriteToProperties(DynamicProperties _properties)
 		{
 			StringBuilder stringBuilder = new StringBuilder();
@@ -84,7 +84,7 @@ namespace PrefabVolumes
 			_properties.Values.Remove("TeleportVolumeStart");
 		}
 
-		// Token: 0x0600C594 RID: 50580 RVA: 0x0048A204 File Offset: 0x00488404
+		// Token: 0x0600C604 RID: 50692 RVA: 0x0048D4E8 File Offset: 0x0048B6E8
 		public override bool CanCreateVolume(string _prefabInstanceName, Vector3i _bbPos, Vector3i _startPos, Vector3i _size)
 		{
 			if (this.Owner.bTraderArea)
@@ -95,7 +95,7 @@ namespace PrefabVolumes
 			return false;
 		}
 
-		// Token: 0x0600C595 RID: 50581 RVA: 0x0048A251 File Offset: 0x00488451
+		// Token: 0x0600C605 RID: 50693 RVA: 0x0048D535 File Offset: 0x0048B735
 		public void AddExistingVolume(PrefabTeleportVolume _volume)
 		{
 			this.List.Add(_volume);

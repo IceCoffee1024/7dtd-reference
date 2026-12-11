@@ -4,10 +4,10 @@ using UnityEngine;
 
 namespace GamePath
 {
-	// Token: 0x0200193E RID: 6462
+	// Token: 0x02001950 RID: 6480
 	public class PathInfoSingleTarget : PathInfo
 	{
-		// Token: 0x0600C6EC RID: 50924 RVA: 0x0048F828 File Offset: 0x0048DA28
+		// Token: 0x0600C75C RID: 51036 RVA: 0x00492B0C File Offset: 0x00490D0C
 		public PathInfoSingleTarget(EntityAlive _entity, Vector3 _targetPos, bool _canBreakBlocks, float _speed, EAIBase _aiTask)
 			: base(_entity, _canBreakBlocks, _speed, _aiTask)
 		{
@@ -21,10 +21,10 @@ namespace GamePath
 			this.calculatePartial = true;
 		}
 
-		// Token: 0x04009621 RID: 38433
+		// Token: 0x0400968C RID: 38540
 		public Vector3 targetPos;
 
-		// Token: 0x04009622 RID: 38434
+		// Token: 0x0400968D RID: 38541
 		public PathEndingCondition endingCondition;
 	}
 }

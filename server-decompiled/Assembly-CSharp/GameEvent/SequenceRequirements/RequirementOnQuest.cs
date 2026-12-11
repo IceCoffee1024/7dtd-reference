@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceRequirements
 {
-	// Token: 0x0200199D RID: 6557
+	// Token: 0x020019AF RID: 6575
 	[Preserve]
 	public class RequirementOnQuest : BaseRequirement
 	{
-		// Token: 0x0600C9AE RID: 51630 RVA: 0x00499948 File Offset: 0x00497B48
+		// Token: 0x0600CA1E RID: 51742 RVA: 0x0049CC24 File Offset: 0x0049AE24
 		public override bool CanPerform(Entity target)
 		{
 			bool flag = false;
@@ -34,14 +34,14 @@ namespace GameEvent.SequenceRequirements
 			return !flag;
 		}
 
-		// Token: 0x0600C9AF RID: 51631 RVA: 0x004999B7 File Offset: 0x00497BB7
+		// Token: 0x0600CA1F RID: 51743 RVA: 0x0049CC93 File Offset: 0x0049AE93
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
 			properties.ParseString(RequirementOnQuest.PropQuest, ref this.QuestID);
 		}
 
-		// Token: 0x0600C9B0 RID: 51632 RVA: 0x004999D1 File Offset: 0x00497BD1
+		// Token: 0x0600CA20 RID: 51744 RVA: 0x0049CCAD File Offset: 0x0049AEAD
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseRequirement CloneChildSettings()
 		{
@@ -52,11 +52,11 @@ namespace GameEvent.SequenceRequirements
 			};
 		}
 
-		// Token: 0x040097B3 RID: 38835
+		// Token: 0x0400981E RID: 38942
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string QuestID = "";
 
-		// Token: 0x040097B4 RID: 38836
+		// Token: 0x0400981F RID: 38943
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropQuest = "quest";
 	}

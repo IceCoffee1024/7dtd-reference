@@ -1,16 +1,16 @@
 ﻿using System;
 using InControl;
 
-// Token: 0x0200056F RID: 1391
+// Token: 0x0200056E RID: 1390
 public class PlayerActionsVehicle : PlayerActionsBase
 {
-	// Token: 0x06002CE0 RID: 11488 RVA: 0x0011F785 File Offset: 0x0011D985
+	// Token: 0x06002CF1 RID: 11505 RVA: 0x0011F915 File Offset: 0x0011DB15
 	public PlayerActionsVehicle()
 	{
 		base.Name = "vehicle";
 	}
 
-	// Token: 0x06002CE1 RID: 11489 RVA: 0x0011F798 File Offset: 0x0011D998
+	// Token: 0x06002CF2 RID: 11506 RVA: 0x0011F928 File Offset: 0x0011DB28
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void CreateActions()
 	{
@@ -66,7 +66,7 @@ public class PlayerActionsVehicle : PlayerActionsBase
 		this.LeftStick = base.CreateTwoAxisPlayerAction(this.LeftStickLeft, this.LeftStickRight, this.LeftStickBack, this.LeftStickForward);
 	}
 
-	// Token: 0x06002CE2 RID: 11490 RVA: 0x0011FC74 File Offset: 0x0011DE74
+	// Token: 0x06002CF3 RID: 11507 RVA: 0x0011FE04 File Offset: 0x0011E004
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void CreateDefaultJoystickBindings()
 	{
@@ -114,7 +114,7 @@ public class PlayerActionsVehicle : PlayerActionsBase
 		this.ControllerRebindableActions.Add(this.ScrollDown);
 	}
 
-	// Token: 0x06002CE3 RID: 11491 RVA: 0x0011FECC File Offset: 0x0011E0CC
+	// Token: 0x06002CF4 RID: 11508 RVA: 0x0012005C File Offset: 0x0011E25C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void CreateDefaultKeyboardBindings()
 	{
@@ -139,87 +139,87 @@ public class PlayerActionsVehicle : PlayerActionsBase
 		this.ScrollDown.AddDefaultBinding(Mouse.NegativeScrollWheel);
 	}
 
-	// Token: 0x04002340 RID: 9024
+	// Token: 0x04002345 RID: 9029
 	public PlayerTwoAxisAction Move;
 
-	// Token: 0x04002341 RID: 9025
+	// Token: 0x04002346 RID: 9030
 	public PlayerAction MoveLeft;
 
-	// Token: 0x04002342 RID: 9026
+	// Token: 0x04002347 RID: 9031
 	public PlayerAction MoveRight;
 
-	// Token: 0x04002343 RID: 9027
+	// Token: 0x04002348 RID: 9032
 	public PlayerAction MoveForward;
 
-	// Token: 0x04002344 RID: 9028
+	// Token: 0x04002349 RID: 9033
 	public PlayerAction MoveBack;
 
-	// Token: 0x04002345 RID: 9029
+	// Token: 0x0400234A RID: 9034
 	public PlayerTwoAxisAction Look;
 
-	// Token: 0x04002346 RID: 9030
+	// Token: 0x0400234B RID: 9035
 	public PlayerAction LookLeft;
 
-	// Token: 0x04002347 RID: 9031
+	// Token: 0x0400234C RID: 9036
 	public PlayerAction LookRight;
 
-	// Token: 0x04002348 RID: 9032
+	// Token: 0x0400234D RID: 9037
 	public PlayerAction LookUp;
 
-	// Token: 0x04002349 RID: 9033
+	// Token: 0x0400234E RID: 9038
 	public PlayerAction LookDown;
 
-	// Token: 0x0400234A RID: 9034
+	// Token: 0x0400234F RID: 9039
 	public PlayerAction Turbo;
 
-	// Token: 0x0400234B RID: 9035
+	// Token: 0x04002350 RID: 9040
 	public PlayerAction Brake;
 
-	// Token: 0x0400234C RID: 9036
+	// Token: 0x04002351 RID: 9041
 	public PlayerAction Hop;
 
-	// Token: 0x0400234D RID: 9037
+	// Token: 0x04002352 RID: 9042
 	public PlayerAction Activate;
 
-	// Token: 0x0400234E RID: 9038
+	// Token: 0x04002353 RID: 9043
 	public PlayerAction ToggleFlashlight;
 
-	// Token: 0x0400234F RID: 9039
+	// Token: 0x04002354 RID: 9044
 	public PlayerAction HonkHorn;
 
-	// Token: 0x04002350 RID: 9040
+	// Token: 0x04002355 RID: 9045
 	public PlayerAction Menu;
 
-	// Token: 0x04002351 RID: 9041
+	// Token: 0x04002356 RID: 9046
 	public PlayerAction Inventory;
 
-	// Token: 0x04002352 RID: 9042
+	// Token: 0x04002357 RID: 9047
 	public PlayerAction Scoreboard;
 
-	// Token: 0x04002353 RID: 9043
+	// Token: 0x04002358 RID: 9048
 	public PlayerAction ToggleTurnMode;
 
-	// Token: 0x04002354 RID: 9044
+	// Token: 0x04002359 RID: 9049
 	public PlayerAction ScrollUp;
 
-	// Token: 0x04002355 RID: 9045
+	// Token: 0x0400235A RID: 9050
 	public PlayerAction ScrollDown;
 
-	// Token: 0x04002356 RID: 9046
+	// Token: 0x0400235B RID: 9051
 	public PlayerOneAxisAction Scroll;
 
-	// Token: 0x04002357 RID: 9047
+	// Token: 0x0400235C RID: 9052
 	public PlayerTwoAxisAction LeftStick;
 
-	// Token: 0x04002358 RID: 9048
+	// Token: 0x0400235D RID: 9053
 	public PlayerAction LeftStickLeft;
 
-	// Token: 0x04002359 RID: 9049
+	// Token: 0x0400235E RID: 9054
 	public PlayerAction LeftStickRight;
 
-	// Token: 0x0400235A RID: 9050
+	// Token: 0x0400235F RID: 9055
 	public PlayerAction LeftStickForward;
 
-	// Token: 0x0400235B RID: 9051
+	// Token: 0x04002360 RID: 9056
 	public PlayerAction LeftStickBack;
 }

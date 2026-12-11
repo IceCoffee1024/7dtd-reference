@@ -3,29 +3,29 @@ using UnityEngine.Scripting;
 
 namespace Twitch
 {
-	// Token: 0x020018B5 RID: 6325
+	// Token: 0x020018C5 RID: 6341
 	[Preserve]
 	public class BaseTwitchRequirement
 	{
-		// Token: 0x0600C2FB RID: 49915 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600C361 RID: 50017 RVA: 0x000027FC File Offset: 0x000009FC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual void OnInit()
 		{
 		}
 
-		// Token: 0x0600C2FC RID: 49916 RVA: 0x0047C60B File Offset: 0x0047A80B
+		// Token: 0x0600C362 RID: 50018 RVA: 0x0047F71B File Offset: 0x0047D91B
 		public void Init()
 		{
 			this.OnInit();
 		}
 
-		// Token: 0x0600C2FD RID: 49917 RVA: 0x00020119 File Offset: 0x0001E319
+		// Token: 0x0600C363 RID: 50019 RVA: 0x0001FF61 File Offset: 0x0001E161
 		public virtual bool CanPerform(Entity player)
 		{
 			return true;
 		}
 
-		// Token: 0x0600C2FE RID: 49918 RVA: 0x0047C613 File Offset: 0x0047A813
+		// Token: 0x0600C364 RID: 50020 RVA: 0x0047F723 File Offset: 0x0047D923
 		public virtual void ParseProperties(DynamicProperties properties)
 		{
 			this.Properties = properties;
@@ -33,41 +33,41 @@ namespace Twitch
 			properties.ParseBool(BaseTwitchRequirement.PropHidesAction, ref this.HideAction);
 		}
 
-		// Token: 0x040092DF RID: 37599
+		// Token: 0x04009343 RID: 37699
 		public BaseTwitchRequirement.OwnerTypes OwnerType;
 
-		// Token: 0x040092E0 RID: 37600
+		// Token: 0x04009344 RID: 37700
 		public TwitchAction OwnerAction;
 
-		// Token: 0x040092E1 RID: 37601
+		// Token: 0x04009345 RID: 37701
 		public TwitchVote OwnerVote;
 
-		// Token: 0x040092E2 RID: 37602
+		// Token: 0x04009346 RID: 37702
 		public BaseTwitchEventEntry OwnerEvent;
 
-		// Token: 0x040092E3 RID: 37603
+		// Token: 0x04009347 RID: 37703
 		public DynamicProperties Properties;
 
-		// Token: 0x040092E4 RID: 37604
+		// Token: 0x04009348 RID: 37704
 		public bool HideAction;
 
-		// Token: 0x040092E5 RID: 37605
+		// Token: 0x04009349 RID: 37705
 		public bool Invert;
 
-		// Token: 0x040092E6 RID: 37606
+		// Token: 0x0400934A RID: 37706
 		public static string PropInvert = "invert";
 
-		// Token: 0x040092E7 RID: 37607
+		// Token: 0x0400934B RID: 37707
 		public static string PropHidesAction = "hide_action";
 
-		// Token: 0x020018B6 RID: 6326
+		// Token: 0x020018C6 RID: 6342
 		public enum OwnerTypes
 		{
-			// Token: 0x040092E9 RID: 37609
+			// Token: 0x0400934D RID: 37709
 			Action,
-			// Token: 0x040092EA RID: 37610
+			// Token: 0x0400934E RID: 37710
 			Vote,
-			// Token: 0x040092EB RID: 37611
+			// Token: 0x0400934F RID: 37711
 			Event
 		}
 	}

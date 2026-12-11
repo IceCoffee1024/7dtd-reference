@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02000C86 RID: 3206
+// Token: 0x02000C87 RID: 3207
 public class TileEntityForge : TileEntity
 {
-	// Token: 0x06006124 RID: 24868 RVA: 0x00269464 File Offset: 0x00267664
+	// Token: 0x06006145 RID: 24901 RVA: 0x0026A7E4 File Offset: 0x002689E4
 	public TileEntityForge(Chunk _chunk)
 		: base(_chunk)
 	{
@@ -17,13 +17,13 @@ public class TileEntityForge : TileEntity
 		this.fuelInForgeInTicks = 0;
 	}
 
-	// Token: 0x06006125 RID: 24869 RVA: 0x002694D9 File Offset: 0x002676D9
+	// Token: 0x06006146 RID: 24902 RVA: 0x0026A859 File Offset: 0x00268A59
 	public bool CanOperate(ulong _worldTimeInTicks)
 	{
 		return this.GetFuelLeft(_worldTimeInTicks) + this.GetFuelInStorage() > 0 && this.outputWeight > 0 && this.metalInForge > 0;
 	}
 
-	// Token: 0x06006126 RID: 24870 RVA: 0x00269500 File Offset: 0x00267700
+	// Token: 0x06006147 RID: 24903 RVA: 0x0026A880 File Offset: 0x00268A80
 	public override void UpdateTick(World world)
 	{
 		base.UpdateTick(world);
@@ -109,7 +109,7 @@ public class TileEntityForge : TileEntity
 		}
 	}
 
-	// Token: 0x06006127 RID: 24871 RVA: 0x00269848 File Offset: 0x00267A48
+	// Token: 0x06006148 RID: 24904 RVA: 0x0026ABC8 File Offset: 0x00268DC8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateLightState(World world)
 	{
@@ -127,7 +127,7 @@ public class TileEntityForge : TileEntity
 		}
 	}
 
-	// Token: 0x06006128 RID: 24872 RVA: 0x002698C8 File Offset: 0x00267AC8
+	// Token: 0x06006149 RID: 24905 RVA: 0x0026AC48 File Offset: 0x00268E48
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool moveDown(ItemStack[] _items)
 	{
@@ -148,7 +148,7 @@ public class TileEntityForge : TileEntity
 		return flag;
 	}
 
-	// Token: 0x06006129 RID: 24873 RVA: 0x00269920 File Offset: 0x00267B20
+	// Token: 0x0600614A RID: 24906 RVA: 0x0026ACA0 File Offset: 0x00268EA0
 	public int GetFuelLeft(ulong _worldTimeInTicks)
 	{
 		if (_worldTimeInTicks == 0UL || this.lastTickTimeDataCalculated == 0UL)
@@ -159,25 +159,25 @@ public class TileEntityForge : TileEntity
 		return (int)Math.Max((float)this.fuelInForgeInTicks - num, 0f) / 20;
 	}
 
-	// Token: 0x0600612A RID: 24874 RVA: 0x0026996C File Offset: 0x00267B6C
+	// Token: 0x0600614B RID: 24907 RVA: 0x0026ACEC File Offset: 0x00268EEC
 	public override bool IsActive(World world)
 	{
 		return world.GetBlock(base.ToWorldPos()).meta > 0;
 	}
 
-	// Token: 0x0600612B RID: 24875 RVA: 0x00269990 File Offset: 0x00267B90
+	// Token: 0x0600614C RID: 24908 RVA: 0x0026AD10 File Offset: 0x00268F10
 	public int GetInputWeight()
 	{
 		return this.inputMetal;
 	}
 
-	// Token: 0x0600612C RID: 24876 RVA: 0x00269998 File Offset: 0x00267B98
+	// Token: 0x0600614D RID: 24909 RVA: 0x0026AD18 File Offset: 0x00268F18
 	public int GetFuelInStorage()
 	{
 		return this.fuelInStorageInTicks / 20;
 	}
 
-	// Token: 0x0600612D RID: 24877 RVA: 0x002699A4 File Offset: 0x00267BA4
+	// Token: 0x0600614E RID: 24910 RVA: 0x0026AD24 File Offset: 0x00268F24
 	public int GetMetalForgedSoFar(ulong _currentTickTime)
 	{
 		if (_currentTickTime == 0UL || this.lastTickTimeDataCalculated == 0UL || !this.CanOperate(_currentTickTime))
@@ -192,13 +192,13 @@ public class TileEntityForge : TileEntity
 		return Math.Min(this.moldedMetalSoFar + num, this.outputWeight);
 	}
 
-	// Token: 0x0600612E RID: 24878 RVA: 0x00269A15 File Offset: 0x00267C15
+	// Token: 0x0600614F RID: 24911 RVA: 0x0026AD95 File Offset: 0x00268F95
 	public int GetOutputWeight()
 	{
 		return this.outputWeight;
 	}
 
-	// Token: 0x0600612F RID: 24879 RVA: 0x00269A20 File Offset: 0x00267C20
+	// Token: 0x06006150 RID: 24912 RVA: 0x0026ADA0 File Offset: 0x00268FA0
 	public int GetCurrentMetalInForge(ulong _currentTickTime)
 	{
 		if (_currentTickTime == 0UL || this.lastTickTimeDataCalculated == 0UL || !this.CanOperate(_currentTickTime))
@@ -209,32 +209,32 @@ public class TileEntityForge : TileEntity
 		return Math.Max(this.metalInForge - num, 0);
 	}
 
-	// Token: 0x06006130 RID: 24880 RVA: 0x00269A68 File Offset: 0x00267C68
+	// Token: 0x06006151 RID: 24913 RVA: 0x0026ADE8 File Offset: 0x00268FE8
 	public float GetMoldTimeNeeded(ulong _currentTickTime)
 	{
 		return (float)(this.GetInputWeight() + this.GetCurrentMetalInForge(_currentTickTime)) / 2f;
 	}
 
-	// Token: 0x06006131 RID: 24881 RVA: 0x00269A7F File Offset: 0x00267C7F
+	// Token: 0x06006152 RID: 24914 RVA: 0x0026ADFF File Offset: 0x00268FFF
 	public ItemStack[] GetFuel()
 	{
 		return this.fuel;
 	}
 
-	// Token: 0x06006132 RID: 24882 RVA: 0x00269A87 File Offset: 0x00267C87
+	// Token: 0x06006153 RID: 24915 RVA: 0x0026AE07 File Offset: 0x00269007
 	public void SetFuel(ItemStack[] _fuel)
 	{
 		this.fuel = ItemStack.Clone(_fuel);
 		this.setModified();
 	}
 
-	// Token: 0x06006133 RID: 24883 RVA: 0x00269A9B File Offset: 0x00267C9B
+	// Token: 0x06006154 RID: 24916 RVA: 0x0026AE1B File Offset: 0x0026901B
 	public ItemStack[] GetInput()
 	{
 		return this.input;
 	}
 
-	// Token: 0x06006134 RID: 24884 RVA: 0x00269AA3 File Offset: 0x00267CA3
+	// Token: 0x06006155 RID: 24917 RVA: 0x0026AE23 File Offset: 0x00269023
 	public void SetInput(ItemStack[] _input, bool _bSetModified = true)
 	{
 		this.input = ItemStack.Clone(_input);
@@ -244,13 +244,13 @@ public class TileEntityForge : TileEntity
 		}
 	}
 
-	// Token: 0x06006135 RID: 24885 RVA: 0x00269ABA File Offset: 0x00267CBA
+	// Token: 0x06006156 RID: 24918 RVA: 0x0026AE3A File Offset: 0x0026903A
 	public ItemStack GetMold()
 	{
 		return this.mold;
 	}
 
-	// Token: 0x06006136 RID: 24886 RVA: 0x00269AC2 File Offset: 0x00267CC2
+	// Token: 0x06006157 RID: 24919 RVA: 0x0026AE42 File Offset: 0x00269042
 	public void SetMold(ItemStack _mold)
 	{
 		this.mold = _mold;
@@ -259,19 +259,19 @@ public class TileEntityForge : TileEntity
 		this.setModified();
 	}
 
-	// Token: 0x06006137 RID: 24887 RVA: 0x00269ADF File Offset: 0x00267CDF
+	// Token: 0x06006158 RID: 24920 RVA: 0x0026AE5F File Offset: 0x0026905F
 	public ItemStack GetOutput()
 	{
 		return this.output;
 	}
 
-	// Token: 0x06006138 RID: 24888 RVA: 0x00269AE7 File Offset: 0x00267CE7
+	// Token: 0x06006159 RID: 24921 RVA: 0x0026AE67 File Offset: 0x00269067
 	public ItemValue GetBurningItemValue()
 	{
 		return this.burningItemValue;
 	}
 
-	// Token: 0x06006139 RID: 24889 RVA: 0x00269AEF File Offset: 0x00267CEF
+	// Token: 0x0600615A RID: 24922 RVA: 0x0026AE6F File Offset: 0x0026906F
 	public void SetOutput(ItemStack _output, bool _bSetModified = true)
 	{
 		this.output = _output;
@@ -281,7 +281,7 @@ public class TileEntityForge : TileEntity
 		}
 	}
 
-	// Token: 0x0600613A RID: 24890 RVA: 0x00269B01 File Offset: 0x00267D01
+	// Token: 0x0600615B RID: 24923 RVA: 0x0026AE81 File Offset: 0x00269081
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void setModified()
 	{
@@ -289,7 +289,7 @@ public class TileEntityForge : TileEntity
 		base.setModified();
 	}
 
-	// Token: 0x0600613B RID: 24891 RVA: 0x00269B10 File Offset: 0x00267D10
+	// Token: 0x0600615C RID: 24924 RVA: 0x0026AE90 File Offset: 0x00269090
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void recalcStats()
 	{
@@ -319,7 +319,7 @@ public class TileEntityForge : TileEntity
 		}
 	}
 
-	// Token: 0x0600613C RID: 24892 RVA: 0x00269C34 File Offset: 0x00267E34
+	// Token: 0x0600615D RID: 24925 RVA: 0x0026AFB4 File Offset: 0x002691B4
 	public override void read(PooledBinaryReader _br, StreamModeRead _eStreamMode)
 	{
 		base.read(_br, _eStreamMode);
@@ -497,7 +497,7 @@ public class TileEntityForge : TileEntity
 		this.recalcStats();
 	}
 
-	// Token: 0x0600613D RID: 24893 RVA: 0x0026A0AC File Offset: 0x002682AC
+	// Token: 0x0600615E RID: 24926 RVA: 0x0026B42C File Offset: 0x0026962C
 	public override void write(PooledBinaryWriter _bw, StreamModeWrite _eStreamMode)
 	{
 		base.write(_bw, _eStreamMode);
@@ -563,93 +563,93 @@ public class TileEntityForge : TileEntity
 		}
 	}
 
-	// Token: 0x0600613E RID: 24894 RVA: 0x000816F5 File Offset: 0x0007F8F5
+	// Token: 0x0600615F RID: 24927 RVA: 0x000817E9 File Offset: 0x0007F9E9
 	public override TileEntityType GetTileEntityType()
 	{
 		return TileEntityType.Forge;
 	}
 
-	// Token: 0x04004C4A RID: 19530
+	// Token: 0x04004C5D RID: 19549
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new const int Version = 18;
 
-	// Token: 0x04004C4B RID: 19531
+	// Token: 0x04004C5E RID: 19550
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cFuelBurnPerTick = 1f;
 
-	// Token: 0x04004C4C RID: 19532
+	// Token: 0x04004C5F RID: 19551
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cMoldPerTick = 0.1f;
 
-	// Token: 0x04004C4D RID: 19533
+	// Token: 0x04004C60 RID: 19552
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemStack[] fuel;
 
-	// Token: 0x04004C4E RID: 19534
+	// Token: 0x04004C61 RID: 19553
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemStack[] input;
 
-	// Token: 0x04004C4F RID: 19535
+	// Token: 0x04004C62 RID: 19554
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemStack mold;
 
-	// Token: 0x04004C50 RID: 19536
+	// Token: 0x04004C63 RID: 19555
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemStack output;
 
-	// Token: 0x04004C51 RID: 19537
+	// Token: 0x04004C64 RID: 19556
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int fuelInForgeInTicks;
 
-	// Token: 0x04004C52 RID: 19538
+	// Token: 0x04004C65 RID: 19557
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int moldedMetalSoFar;
 
-	// Token: 0x04004C53 RID: 19539
+	// Token: 0x04004C66 RID: 19558
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int metalInForge;
 
-	// Token: 0x04004C54 RID: 19540
+	// Token: 0x04004C67 RID: 19559
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemValue burningItemValue;
 
-	// Token: 0x04004C55 RID: 19541
+	// Token: 0x04004C68 RID: 19560
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ulong lastTickTime;
 
-	// Token: 0x04004C56 RID: 19542
+	// Token: 0x04004C69 RID: 19561
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ulong lastTickTimeDataCalculated;
 
-	// Token: 0x04004C57 RID: 19543
+	// Token: 0x04004C6A RID: 19562
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int inputMetal;
 
-	// Token: 0x04004C58 RID: 19544
+	// Token: 0x04004C6B RID: 19563
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int outputWeight;
 
-	// Token: 0x04004C59 RID: 19545
+	// Token: 0x04004C6C RID: 19564
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int fuelInStorageInTicks;
 
-	// Token: 0x04004C5A RID: 19546
+	// Token: 0x04004C6D RID: 19565
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemValue outputItem;
 
-	// Token: 0x04004C5B RID: 19547
+	// Token: 0x04004C6E RID: 19566
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemStack[] lastServerFuel;
 
-	// Token: 0x04004C5C RID: 19548
+	// Token: 0x04004C6F RID: 19567
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemStack[] lastServerInput;
 
-	// Token: 0x04004C5D RID: 19549
+	// Token: 0x04004C70 RID: 19568
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemStack lastServerMold = ItemStack.Empty;
 
-	// Token: 0x04004C5E RID: 19550
+	// Token: 0x04004C71 RID: 19569
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemStack lastServerOutput = ItemStack.Empty;
 }

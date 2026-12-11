@@ -2,19 +2,19 @@
 
 namespace Platform
 {
-	// Token: 0x02001BC9 RID: 7113
+	// Token: 0x02001BDB RID: 7131
 	public interface IGameplayNotifier
 	{
-		// Token: 0x0600D489 RID: 54409
+		// Token: 0x0600D4FA RID: 54522
 		void Init(IPlatform platform);
 
-		// Token: 0x0600D48A RID: 54410
+		// Token: 0x0600D4FB RID: 54523
 		void GameplayStart(bool isOnlineMultiplayer, bool isCrossplayEnabled);
 
-		// Token: 0x0600D48B RID: 54411
+		// Token: 0x0600D4FC RID: 54524
 		void EndOnlineMultiplayer();
 
-		// Token: 0x0600D48C RID: 54412
+		// Token: 0x0600D4FD RID: 54525
 		void GameplayEnd();
 	}
 }

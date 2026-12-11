@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000EE9 RID: 3817
+// Token: 0x02000EEB RID: 3819
 [Preserve]
 public class XUiC_CamPositionAdd : XUiController
 {
-	// Token: 0x060076DF RID: 30431 RVA: 0x002CE28C File Offset: 0x002CC48C
+	// Token: 0x06007704 RID: 30468 RVA: 0x002CF8A8 File Offset: 0x002CDAA8
 	public override void Init()
 	{
 		base.Init();
@@ -37,14 +37,14 @@ public class XUiC_CamPositionAdd : XUiController
 		base.OnVisiblity += this.OnVisibilityChanged;
 	}
 
-	// Token: 0x060076E0 RID: 30432 RVA: 0x002CE3AB File Offset: 0x002CC5AB
+	// Token: 0x06007705 RID: 30469 RVA: 0x002CF9C7 File Offset: 0x002CDBC7
 	public override void Cleanup()
 	{
 		base.Cleanup();
 		base.OnVisiblity -= this.OnVisibilityChanged;
 	}
 
-	// Token: 0x060076E1 RID: 30433 RVA: 0x002CE3C5 File Offset: 0x002CC5C5
+	// Token: 0x06007706 RID: 30470 RVA: 0x002CF9E1 File Offset: 0x002CDBE1
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Name_OnChangeHandler(XUiController _sender, string _text, bool _changeFromCode)
 	{
@@ -52,7 +52,7 @@ public class XUiC_CamPositionAdd : XUiController
 		base.RefreshBindings();
 	}
 
-	// Token: 0x060076E2 RID: 30434 RVA: 0x002CE3D4 File Offset: 0x002CC5D4
+	// Token: 0x06007707 RID: 30471 RVA: 0x002CF9F0 File Offset: 0x002CDBF0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Comment_OnChangeHandler(XUiController _sender, string _text, bool _changeFromCode)
 	{
@@ -60,14 +60,14 @@ public class XUiC_CamPositionAdd : XUiController
 		base.RefreshBindings();
 	}
 
-	// Token: 0x060076E3 RID: 30435 RVA: 0x002CE3E3 File Offset: 0x002CC5E3
+	// Token: 0x06007708 RID: 30472 RVA: 0x002CF9FF File Offset: 0x002CDBFF
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Inputs_OnSubmitHandler(XUiController _sender, string _text)
 	{
 		this.add();
 	}
 
-	// Token: 0x060076E4 RID: 30436 RVA: 0x002CE3EB File Offset: 0x002CC5EB
+	// Token: 0x06007709 RID: 30473 RVA: 0x002CFA07 File Offset: 0x002CDC07
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void clear()
 	{
@@ -81,7 +81,7 @@ public class XUiC_CamPositionAdd : XUiController
 		}
 	}
 
-	// Token: 0x060076E5 RID: 30437 RVA: 0x002CE41D File Offset: 0x002CC61D
+	// Token: 0x0600770A RID: 30474 RVA: 0x002CFA39 File Offset: 0x002CDC39
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void add()
 	{
@@ -94,14 +94,14 @@ public class XUiC_CamPositionAdd : XUiController
 		this.clear();
 	}
 
-	// Token: 0x060076E6 RID: 30438 RVA: 0x002CE451 File Offset: 0x002CC651
+	// Token: 0x0600770B RID: 30475 RVA: 0x002CFA6D File Offset: 0x002CDC6D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool validateInput()
 	{
 		return this.name.Trim().Length > 0;
 	}
 
-	// Token: 0x060076E7 RID: 30439 RVA: 0x002CE468 File Offset: 0x002CC668
+	// Token: 0x0600770C RID: 30476 RVA: 0x002CFA84 File Offset: 0x002CDC84
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -113,7 +113,7 @@ public class XUiC_CamPositionAdd : XUiController
 		return base.GetBindingValueInternal(ref _value, _bindingName);
 	}
 
-	// Token: 0x060076E8 RID: 30440 RVA: 0x002CE49C File Offset: 0x002CC69C
+	// Token: 0x0600770D RID: 30477 RVA: 0x002CFAB8 File Offset: 0x002CDCB8
 	public void OnVisibilityChanged(XUiController _sender, bool _visibleSelf, bool _visibleInScene)
 	{
 		GUIWindow modalWindow = this.xui.playerUI.windowManager.GetModalWindow();
@@ -139,21 +139,21 @@ public class XUiC_CamPositionAdd : XUiController
 		xuiC_TextInput.SelectOrVirtualKeyboard(false);
 	}
 
-	// Token: 0x060076E9 RID: 30441 RVA: 0x002CE50E File Offset: 0x002CC70E
+	// Token: 0x0600770E RID: 30478 RVA: 0x002CFB2A File Offset: 0x002CDD2A
 	public override void OnClose()
 	{
 		base.OnClose();
 		this.modalWindowGroupEscCloseableBefore = null;
 	}
 
-	// Token: 0x060076EA RID: 30442 RVA: 0x002CE522 File Offset: 0x002CC722
+	// Token: 0x0600770F RID: 30479 RVA: 0x002CFB3E File Offset: 0x002CDD3E
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
 		this.UpdateInput();
 	}
 
-	// Token: 0x060076EB RID: 30443 RVA: 0x002CE534 File Offset: 0x002CC734
+	// Token: 0x06007710 RID: 30480 RVA: 0x002CFB50 File Offset: 0x002CDD50
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateInput()
 	{
@@ -167,27 +167,27 @@ public class XUiC_CamPositionAdd : XUiController
 		}
 	}
 
-	// Token: 0x04005829 RID: 22569
+	// Token: 0x0400583E RID: 22590
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_CamPositionsList parentListWindow;
 
-	// Token: 0x0400582A RID: 22570
+	// Token: 0x0400583F RID: 22591
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput txtName;
 
-	// Token: 0x0400582B RID: 22571
+	// Token: 0x04005840 RID: 22592
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput txtComment;
 
-	// Token: 0x0400582C RID: 22572
+	// Token: 0x04005841 RID: 22593
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool? modalWindowGroupEscCloseableBefore;
 
-	// Token: 0x0400582D RID: 22573
+	// Token: 0x04005842 RID: 22594
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string name = string.Empty;
 
-	// Token: 0x0400582E RID: 22574
+	// Token: 0x04005843 RID: 22595
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string comment = string.Empty;
 }

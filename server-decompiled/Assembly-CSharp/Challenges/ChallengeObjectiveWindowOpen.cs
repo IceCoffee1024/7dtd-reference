@@ -3,12 +3,12 @@ using UnityEngine.Scripting;
 
 namespace Challenges
 {
-	// Token: 0x02001972 RID: 6514
+	// Token: 0x02001984 RID: 6532
 	[Preserve]
 	public class ChallengeObjectiveWindowOpen : BaseChallengeObjective
 	{
-		// Token: 0x17001980 RID: 6528
-		// (get) Token: 0x0600C8C5 RID: 51397 RVA: 0x000EDD14 File Offset: 0x000EBF14
+		// Token: 0x17001996 RID: 6550
+		// (get) Token: 0x0600C935 RID: 51509 RVA: 0x000EDDC4 File Offset: 0x000EBFC4
 		public override ChallengeObjectiveType ObjectiveType
 		{
 			get
@@ -17,8 +17,8 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x17001981 RID: 6529
-		// (get) Token: 0x0600C8C6 RID: 51398 RVA: 0x00496A1B File Offset: 0x00494C1B
+		// Token: 0x17001997 RID: 6551
+		// (get) Token: 0x0600C936 RID: 51510 RVA: 0x00499CF7 File Offset: 0x00497EF7
 		public override string DescriptionText
 		{
 			get
@@ -27,19 +27,19 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C8C7 RID: 51399 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600C937 RID: 51511 RVA: 0x000027FC File Offset: 0x000009FC
 		public override void Init()
 		{
 		}
 
-		// Token: 0x0600C8C8 RID: 51400 RVA: 0x00496A4F File Offset: 0x00494C4F
+		// Token: 0x0600C938 RID: 51512 RVA: 0x00499D2B File Offset: 0x00497F2B
 		public override void HandleAddHooks()
 		{
 			QuestEventManager.Current.WindowChanged -= this.Current_WindowChanged;
 			QuestEventManager.Current.WindowChanged += this.Current_WindowChanged;
 		}
 
-		// Token: 0x0600C8C9 RID: 51401 RVA: 0x00496A7D File Offset: 0x00494C7D
+		// Token: 0x0600C939 RID: 51513 RVA: 0x00499D59 File Offset: 0x00497F59
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Current_WindowChanged(string _windowName)
 		{
@@ -57,13 +57,13 @@ namespace Challenges
 			this.Parent.CheckPrerequisites();
 		}
 
-		// Token: 0x0600C8CA RID: 51402 RVA: 0x00496AB6 File Offset: 0x00494CB6
+		// Token: 0x0600C93A RID: 51514 RVA: 0x00499D92 File Offset: 0x00497F92
 		public override void HandleRemoveHooks()
 		{
 			QuestEventManager.Current.WindowChanged -= this.Current_WindowChanged;
 		}
 
-		// Token: 0x0600C8CB RID: 51403 RVA: 0x00496ACE File Offset: 0x00494CCE
+		// Token: 0x0600C93B RID: 51515 RVA: 0x00499DAA File Offset: 0x00497FAA
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void HandleUpdatingCurrent()
 		{
@@ -74,7 +74,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C8CC RID: 51404 RVA: 0x00496AFB File Offset: 0x00494CFB
+		// Token: 0x0600C93C RID: 51516 RVA: 0x00499DD7 File Offset: 0x00497FD7
 		public override BaseChallengeObjective Clone()
 		{
 			return new ChallengeObjectiveWindowOpen
@@ -83,7 +83,7 @@ namespace Challenges
 			};
 		}
 
-		// Token: 0x0600C8CD RID: 51405 RVA: 0x00492267 File Offset: 0x00490467
+		// Token: 0x0600C93D RID: 51517 RVA: 0x00495543 File Offset: 0x00493743
 		public override void CompleteObjective(bool handleComplete = true)
 		{
 			base.Current = this.MaxCount;
@@ -94,14 +94,14 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0400973A RID: 38714
+		// Token: 0x040097A5 RID: 38821
 		public string WindowName = "";
 
-		// Token: 0x0400973B RID: 38715
+		// Token: 0x040097A6 RID: 38822
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string currentOpenWindow = "";
 
-		// Token: 0x0400973C RID: 38716
+		// Token: 0x040097A7 RID: 38823
 		public RequirementObjectiveGroupWindowOpen Parent;
 	}
 }

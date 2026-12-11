@@ -2,19 +2,19 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x020001E1 RID: 481
+// Token: 0x020001E0 RID: 480
 [Preserve]
 public class ConsoleCmdAccDecay : ConsoleCmdAbstract
 {
-	// Token: 0x06000EC0 RID: 3776 RVA: 0x00060532 File Offset: 0x0005E732
+	// Token: 0x06000ECA RID: 3786 RVA: 0x0006050E File Offset: 0x0005E70E
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "AccDecay", "SetAccDecay", "SetAccuracyDecay", "sad" };
 	}
 
-	// Token: 0x1700012D RID: 301
-	// (get) Token: 0x06000EC1 RID: 3777 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x1700012C RID: 300
+	// (get) Token: 0x06000ECB RID: 3787 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool AllowedInMainMenu
 	{
 		get
@@ -23,21 +23,21 @@ public class ConsoleCmdAccDecay : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06000EC2 RID: 3778 RVA: 0x0006055A File Offset: 0x0005E75A
+	// Token: 0x06000ECC RID: 3788 RVA: 0x00060536 File Offset: 0x0005E736
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Accuracy Decay for guns, show/hide/reset/<Decimal value>";
 	}
 
-	// Token: 0x06000EC3 RID: 3779 RVA: 0x00060561 File Offset: 0x0005E761
+	// Token: 0x06000ECD RID: 3789 RVA: 0x0006053D File Offset: 0x0005E73D
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "reset - apply the default settings for this command\n<Decimal Value> - Sets the decay constant for accuracy calculations using ItemActionRanged";
 	}
 
-	// Token: 0x06000EC4 RID: 3780 RVA: 0x00060568 File Offset: 0x0005E768
+	// Token: 0x06000ECE RID: 3790 RVA: 0x00060544 File Offset: 0x0005E744
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count != 1)

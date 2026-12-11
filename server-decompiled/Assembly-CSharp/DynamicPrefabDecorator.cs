@@ -10,31 +10,31 @@ using System.Xml.Linq;
 using PrefabVolumes;
 using UnityEngine;
 
-// Token: 0x0200092D RID: 2349
+// Token: 0x0200092E RID: 2350
 public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 {
 	// Token: 0x1400004E RID: 78
-	// (add) Token: 0x06004355 RID: 17237 RVA: 0x001A5EA0 File Offset: 0x001A40A0
-	// (remove) Token: 0x06004356 RID: 17238 RVA: 0x001A5ED8 File Offset: 0x001A40D8
+	// (add) Token: 0x06004374 RID: 17268 RVA: 0x001A67B0 File Offset: 0x001A49B0
+	// (remove) Token: 0x06004375 RID: 17269 RVA: 0x001A67E8 File Offset: 0x001A49E8
 	public event Action<PrefabInstance> OnPrefabLoaded;
 
 	// Token: 0x1400004F RID: 79
-	// (add) Token: 0x06004357 RID: 17239 RVA: 0x001A5F10 File Offset: 0x001A4110
-	// (remove) Token: 0x06004358 RID: 17240 RVA: 0x001A5F48 File Offset: 0x001A4148
+	// (add) Token: 0x06004376 RID: 17270 RVA: 0x001A6820 File Offset: 0x001A4A20
+	// (remove) Token: 0x06004377 RID: 17271 RVA: 0x001A6858 File Offset: 0x001A4A58
 	public event Action<PrefabInstance> OnPrefabChanged;
 
 	// Token: 0x14000050 RID: 80
-	// (add) Token: 0x06004359 RID: 17241 RVA: 0x001A5F80 File Offset: 0x001A4180
-	// (remove) Token: 0x0600435A RID: 17242 RVA: 0x001A5FB8 File Offset: 0x001A41B8
+	// (add) Token: 0x06004378 RID: 17272 RVA: 0x001A6890 File Offset: 0x001A4A90
+	// (remove) Token: 0x06004379 RID: 17273 RVA: 0x001A68C8 File Offset: 0x001A4AC8
 	public event Action<PrefabInstance> OnPrefabRemoved;
 
-	// Token: 0x0600435B RID: 17243 RVA: 0x001A5FF0 File Offset: 0x001A41F0
+	// Token: 0x0600437A RID: 17274 RVA: 0x001A6900 File Offset: 0x001A4B00
 	public DynamicPrefabDecorator(PrefabCache _prefabCache)
 	{
 		this.prefabCache = _prefabCache;
 	}
 
-	// Token: 0x0600435C RID: 17244 RVA: 0x001A60AD File Offset: 0x001A42AD
+	// Token: 0x0600437B RID: 17275 RVA: 0x001A69BD File Offset: 0x001A4BBD
 	public IEnumerator Load(string _path, bool _skipBlockData = false)
 	{
 		if (!SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -54,8 +54,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		}
 		catch (Exception ex)
 		{
-			Log.Error("Loading prefabs xml file for level '" + Path.GetFileName(_path) + "': " + ex.Message);
-			Log.Exception(ex);
+			Log.Exception(ex, "Loading prefabs xml file for level '" + Path.GetFileName(_path) + "': " + ex.Message, "Engine.Prefabs", new SdtdErrorCodes?(SdtdErrorCodes.XMLFailedToLoad));
 			yield break;
 		}
 		int i = 0;
@@ -107,8 +106,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 			}
 			catch (Exception ex2)
 			{
-				Log.Error("Loading prefabs xml file for level '" + Path.GetFileName(_path) + "': " + ex2.Message);
-				Log.Exception(ex2);
+				Log.Exception(ex2, "Loading prefabs xml file for level '" + Path.GetFileName(_path) + "': " + ex2.Message, "Engine.Prefabs", new SdtdErrorCodes?(SdtdErrorCodes.XMLFailedToLoad));
 			}
 			if (msw.ElapsedMilliseconds > (long)Constants.cMaxLoadTimePerFrameMillis)
 			{
@@ -133,7 +131,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		yield break;
 	}
 
-	// Token: 0x0600435D RID: 17245 RVA: 0x001A60CC File Offset: 0x001A42CC
+	// Token: 0x0600437C RID: 17276 RVA: 0x001A69DC File Offset: 0x001A4BDC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SortPrefabs()
 	{
@@ -147,7 +145,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		}
 	}
 
-	// Token: 0x0600435E RID: 17246 RVA: 0x001A6154 File Offset: 0x001A4354
+	// Token: 0x0600437D RID: 17277 RVA: 0x001A6A64 File Offset: 0x001A4C64
 	public int GetNextId()
 	{
 		int num = this.id;
@@ -155,7 +153,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		return num;
 	}
 
-	// Token: 0x0600435F RID: 17247 RVA: 0x001A6174 File Offset: 0x001A4374
+	// Token: 0x0600437E RID: 17278 RVA: 0x001A6A84 File Offset: 0x001A4C84
 	public bool Save(string _path)
 	{
 		bool flag;
@@ -198,13 +196,13 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		return flag;
 	}
 
-	// Token: 0x06004360 RID: 17248 RVA: 0x001A62DC File Offset: 0x001A44DC
+	// Token: 0x0600437F RID: 17279 RVA: 0x001A6BEC File Offset: 0x001A4DEC
 	public void Cleanup()
 	{
 		this.prefabMeshExisting.Clear();
 	}
 
-	// Token: 0x06004361 RID: 17249 RVA: 0x001A62EC File Offset: 0x001A44EC
+	// Token: 0x06004380 RID: 17280 RVA: 0x001A6BFC File Offset: 0x001A4DFC
 	public void GetAllPrefabs(List<PrefabInstance> _prefabs)
 	{
 		object obj = this.listsLock;
@@ -214,7 +212,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		}
 	}
 
-	// Token: 0x06004362 RID: 17250 RVA: 0x001A6334 File Offset: 0x001A4534
+	// Token: 0x06004381 RID: 17281 RVA: 0x001A6C44 File Offset: 0x001A4E44
 	public void GetPOIPrefabs(List<PrefabInstance> _prefabs)
 	{
 		object obj = this.listsLock;
@@ -224,7 +222,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		}
 	}
 
-	// Token: 0x06004363 RID: 17251 RVA: 0x001A637C File Offset: 0x001A457C
+	// Token: 0x06004382 RID: 17282 RVA: 0x001A6C8C File Offset: 0x001A4E8C
 	public void GetWorldPrefabs(List<PrefabInstance> _prefabs)
 	{
 		object obj = this.listsLock;
@@ -234,7 +232,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		}
 	}
 
-	// Token: 0x06004364 RID: 17252 RVA: 0x001A63C4 File Offset: 0x001A45C4
+	// Token: 0x06004383 RID: 17283 RVA: 0x001A6CD4 File Offset: 0x001A4ED4
 	public void AddWorldPrefab(PrefabInstance _pi, bool _isPOI = false)
 	{
 		object obj = this.listsLock;
@@ -250,7 +248,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		}
 	}
 
-	// Token: 0x06004365 RID: 17253 RVA: 0x001A642C File Offset: 0x001A462C
+	// Token: 0x06004384 RID: 17284 RVA: 0x001A6D3C File Offset: 0x001A4F3C
 	public IEnumerator RequestWorldPOIMetadataFromServer()
 	{
 		if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -276,7 +274,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		yield break;
 	}
 
-	// Token: 0x06004366 RID: 17254 RVA: 0x001A643C File Offset: 0x001A463C
+	// Token: 0x06004385 RID: 17285 RVA: 0x001A6D4C File Offset: 0x001A4F4C
 	public void SendPOIMetadataToClient(ClientInfo _client)
 	{
 		if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsClient)
@@ -289,7 +287,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		_client.SendPackage(NetPackageManager.GetPackage<NetPackagePOIMetadataResponse>().Setup(list));
 	}
 
-	// Token: 0x06004367 RID: 17255 RVA: 0x001A6480 File Offset: 0x001A4680
+	// Token: 0x06004386 RID: 17286 RVA: 0x001A6D90 File Offset: 0x001A4F90
 	public void ProcessPOIMetadataReceived(List<PrefabInstance.POIMetadata> _poiMetadatas)
 	{
 		if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -312,7 +310,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		this.SortPrefabs();
 	}
 
-	// Token: 0x06004368 RID: 17256 RVA: 0x001A64F8 File Offset: 0x001A46F8
+	// Token: 0x06004387 RID: 17287 RVA: 0x001A6E08 File Offset: 0x001A5008
 	public void RemoveWorldPrefab(PrefabInstance _pi)
 	{
 		object obj = this.listsLock;
@@ -328,7 +326,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		}
 	}
 
-	// Token: 0x06004369 RID: 17257 RVA: 0x001A6578 File Offset: 0x001A4778
+	// Token: 0x06004388 RID: 17288 RVA: 0x001A6E88 File Offset: 0x001A5088
 	public void AddEventPrefab(PrefabInstance _pi)
 	{
 		object obj = this.listsLock;
@@ -339,7 +337,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		}
 	}
 
-	// Token: 0x0600436A RID: 17258 RVA: 0x001A65C8 File Offset: 0x001A47C8
+	// Token: 0x06004389 RID: 17289 RVA: 0x001A6ED8 File Offset: 0x001A50D8
 	public void RemoveEventPrefab(PrefabInstance _pi)
 	{
 		object obj = this.listsLock;
@@ -350,67 +348,67 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		}
 	}
 
-	// Token: 0x0600436B RID: 17259 RVA: 0x001A661C File Offset: 0x001A481C
+	// Token: 0x0600438A RID: 17290 RVA: 0x001A6F2C File Offset: 0x001A512C
 	public void ClearTraders()
 	{
 		this.traderStore.Clear();
 	}
 
-	// Token: 0x0600436C RID: 17260 RVA: 0x001A6629 File Offset: 0x001A4829
+	// Token: 0x0600438B RID: 17291 RVA: 0x001A6F39 File Offset: 0x001A5139
 	public void AddTrader(TraderArea _ta)
 	{
 		this.traderStore.Add(_ta);
 	}
 
-	// Token: 0x0600436D RID: 17261 RVA: 0x001A6637 File Offset: 0x001A4837
+	// Token: 0x0600438C RID: 17292 RVA: 0x001A6F47 File Offset: 0x001A5147
 	public List<TraderArea> GetTraderAreas()
 	{
 		return this.traderStore.Areas;
 	}
 
-	// Token: 0x0600436E RID: 17262 RVA: 0x001A6644 File Offset: 0x001A4844
+	// Token: 0x0600438D RID: 17293 RVA: 0x001A6F54 File Offset: 0x001A5154
 	public bool IsWithinTraderArea(Vector3i _minPos, Vector3i _maxPos)
 	{
 		return this.traderStore.OverlapsBounds(_minPos, _maxPos);
 	}
 
-	// Token: 0x0600436F RID: 17263 RVA: 0x001A6653 File Offset: 0x001A4853
+	// Token: 0x0600438E RID: 17294 RVA: 0x001A6F63 File Offset: 0x001A5163
 	public TraderArea GetTraderAtPosition(Vector3i _pos, int _padding)
 	{
 		return this.traderStore.GetAt(_pos.x, _pos.z, _padding);
 	}
 
-	// Token: 0x06004370 RID: 17264 RVA: 0x001A666D File Offset: 0x001A486D
+	// Token: 0x0600438F RID: 17295 RVA: 0x001A6F7D File Offset: 0x001A517D
 	public TraderArea GetTraderOuterAtPosition(Vector3i _pos, int _depth)
 	{
 		return this.traderStore.GetOuterAt(_pos.x, _pos.z, _depth);
 	}
 
-	// Token: 0x06004371 RID: 17265 RVA: 0x001A6687 File Offset: 0x001A4887
+	// Token: 0x06004390 RID: 17296 RVA: 0x001A6F97 File Offset: 0x001A5197
 	public void ClearDecoSuppressAreas()
 	{
 		this.decoSuppressStore.Clear();
 	}
 
-	// Token: 0x06004372 RID: 17266 RVA: 0x001A6694 File Offset: 0x001A4894
+	// Token: 0x06004391 RID: 17297 RVA: 0x001A6FA4 File Offset: 0x001A51A4
 	public void AddDecoSuppressArea(Vector3i _pos, Vector3i _size)
 	{
 		this.decoSuppressStore.Add(new DecoSuppressArea(_pos, _size));
 	}
 
-	// Token: 0x06004373 RID: 17267 RVA: 0x001A66A8 File Offset: 0x001A48A8
+	// Token: 0x06004392 RID: 17298 RVA: 0x001A6FB8 File Offset: 0x001A51B8
 	public bool IsWithinDecoSuppressArea(Vector3i _minPos, Vector3i _maxPos)
 	{
 		return this.decoSuppressStore.OverlapsBounds(_minPos, _maxPos);
 	}
 
-	// Token: 0x06004374 RID: 17268 RVA: 0x001A66B7 File Offset: 0x001A48B7
+	// Token: 0x06004393 RID: 17299 RVA: 0x001A6FC7 File Offset: 0x001A51C7
 	public bool IsDecorationSuppressedAt(int _x, int _z)
 	{
 		return this.decoSuppressStore.ContainsPoint(_x, _z, 0);
 	}
 
-	// Token: 0x06004375 RID: 17269 RVA: 0x001A66C8 File Offset: 0x001A48C8
+	// Token: 0x06004394 RID: 17300 RVA: 0x001A6FD8 File Offset: 0x001A51D8
 	public void CopyAllPrefabsIntoWorld(World _world, bool _bOverwriteExistingBlocks = false)
 	{
 		object obj = this.listsLock;
@@ -430,7 +428,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		}
 	}
 
-	// Token: 0x06004376 RID: 17270 RVA: 0x001A6770 File Offset: 0x001A4970
+	// Token: 0x06004395 RID: 17301 RVA: 0x001A7080 File Offset: 0x001A5280
 	public void CleanAllPrefabsFromWorld(World _world)
 	{
 		object obj = this.listsLock;
@@ -443,7 +441,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		}
 	}
 
-	// Token: 0x06004377 RID: 17271 RVA: 0x001A67D4 File Offset: 0x001A49D4
+	// Token: 0x06004396 RID: 17302 RVA: 0x001A70E4 File Offset: 0x001A52E4
 	public void ClearAllPrefabs()
 	{
 		object obj = this.listsLock;
@@ -460,7 +458,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		}
 	}
 
-	// Token: 0x06004378 RID: 17272 RVA: 0x001A687C File Offset: 0x001A4A7C
+	// Token: 0x06004397 RID: 17303 RVA: 0x001A718C File Offset: 0x001A538C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CallPrefabRemovedEvent(PrefabInstance _prefabInstance)
 	{
@@ -470,7 +468,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		}
 	}
 
-	// Token: 0x06004379 RID: 17273 RVA: 0x001A6894 File Offset: 0x001A4A94
+	// Token: 0x06004398 RID: 17304 RVA: 0x001A71A4 File Offset: 0x001A53A4
 	public void CallPrefabChangedEvent(PrefabInstance _prefabInstance)
 	{
 		object obj = this.listsLock;
@@ -484,7 +482,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		}
 	}
 
-	// Token: 0x0600437A RID: 17274 RVA: 0x001A68EC File Offset: 0x001A4AEC
+	// Token: 0x06004399 RID: 17305 RVA: 0x001A71FC File Offset: 0x001A53FC
 	public void CreateBoundingBoxes()
 	{
 		object obj = this.listsLock;
@@ -497,7 +495,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		}
 	}
 
-	// Token: 0x0600437B RID: 17275 RVA: 0x001A6950 File Offset: 0x001A4B50
+	// Token: 0x0600439A RID: 17306 RVA: 0x001A7260 File Offset: 0x001A5460
 	public PrefabInstance GetPrefab(int _id)
 	{
 		object obj = this.listsLock;
@@ -514,14 +512,14 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		return null;
 	}
 
-	// Token: 0x0600437C RID: 17276 RVA: 0x001A69C8 File Offset: 0x001A4BC8
+	// Token: 0x0600439B RID: 17307 RVA: 0x001A72D8 File Offset: 0x001A54D8
 	public bool IsActivePrefab(int _id)
 	{
 		PrefabInstance prefab = this.GetPrefab(_id);
 		return prefab != null && prefab == this.ActivePrefab;
 	}
 
-	// Token: 0x0600437D RID: 17277 RVA: 0x001A69EC File Offset: 0x001A4BEC
+	// Token: 0x0600439C RID: 17308 RVA: 0x001A72FC File Offset: 0x001A54FC
 	public PrefabInstance CreateNewPrefabAndActivate(PathAbstractions.AbstractedLocation _location, Vector3i _position, Prefab _bad, bool _bSetActive = true)
 	{
 		if (_bad == null)
@@ -544,7 +542,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		return prefabInstance;
 	}
 
-	// Token: 0x0600437E RID: 17278 RVA: 0x001A6A68 File Offset: 0x001A4C68
+	// Token: 0x0600439D RID: 17309 RVA: 0x001A7378 File Offset: 0x001A5578
 	public PrefabInstance RemoveActivePrefab(World _world)
 	{
 		if (this.ActivePrefab == null)
@@ -557,7 +555,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		return activePrefab;
 	}
 
-	// Token: 0x0600437F RID: 17279 RVA: 0x001A6A98 File Offset: 0x001A4C98
+	// Token: 0x0600439E RID: 17310 RVA: 0x001A73A8 File Offset: 0x001A55A8
 	public void RemovePrefabAndSelection(World _world, PrefabInstance _prefab, bool _bCleanFromWorld)
 	{
 		if (_bCleanFromWorld)
@@ -574,13 +572,13 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		this.CallPrefabRemovedEvent(_prefab);
 	}
 
-	// Token: 0x06004380 RID: 17280 RVA: 0x001A6B34 File Offset: 0x001A4D34
+	// Token: 0x0600439F RID: 17311 RVA: 0x001A7444 File Offset: 0x001A5644
 	public virtual void DecorateChunk(World _world, Chunk _chunk)
 	{
 		this.DecorateChunk(_world, _chunk, false);
 	}
 
-	// Token: 0x06004381 RID: 17281 RVA: 0x001A6B40 File Offset: 0x001A4D40
+	// Token: 0x060043A0 RID: 17312 RVA: 0x001A7450 File Offset: 0x001A5650
 	public void DecorateChunk(World _world, Chunk _chunk, bool _bForceOverwriteBlocks = false)
 	{
 		List<PrefabInstance> value = this.decorateChunkPIs.Value;
@@ -602,7 +600,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		}
 	}
 
-	// Token: 0x06004382 RID: 17282 RVA: 0x001A6BFC File Offset: 0x001A4DFC
+	// Token: 0x060043A1 RID: 17313 RVA: 0x001A750C File Offset: 0x001A570C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int prefabInstanceSizeComparison(PrefabInstance _a, PrefabInstance _b)
 	{
@@ -610,7 +608,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		return (_b.boundingBoxSize.x * _b.boundingBoxSize.z).CompareTo(num);
 	}
 
-	// Token: 0x06004383 RID: 17283 RVA: 0x001A6C44 File Offset: 0x001A4E44
+	// Token: 0x060043A2 RID: 17314 RVA: 0x001A7554 File Offset: 0x001A5754
 	public bool IsEntityInPrefab(int _entityId)
 	{
 		object obj = this.listsLock;
@@ -627,7 +625,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		return false;
 	}
 
-	// Token: 0x06004384 RID: 17284 RVA: 0x001A6CB0 File Offset: 0x001A4EB0
+	// Token: 0x060043A3 RID: 17315 RVA: 0x001A75C0 File Offset: 0x001A57C0
 	public bool OnSelectionBoxActivated(SelectionBox _box, bool _bActivated)
 	{
 		if (!_bActivated)
@@ -654,7 +652,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		return true;
 	}
 
-	// Token: 0x06004385 RID: 17285 RVA: 0x001A6D3E File Offset: 0x001A4F3E
+	// Token: 0x060043A4 RID: 17316 RVA: 0x001A764E File Offset: 0x001A584E
 	public void OnSelectionBoxMoved(SelectionBox _box, Vector3 _moveVector)
 	{
 		if (this.ActivePrefab != null)
@@ -664,7 +662,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		}
 	}
 
-	// Token: 0x06004386 RID: 17286 RVA: 0x001A6D64 File Offset: 0x001A4F64
+	// Token: 0x060043A5 RID: 17317 RVA: 0x001A7674 File Offset: 0x001A5874
 	public void OnSelectionBoxSized(SelectionBox _box, int _dTop, int _dBottom, int _dNorth, int _dSouth, int _dEast, int _dWest)
 	{
 		if (GameManager.Instance.IsEditMode() && !PrefabEditModeManager.Instance.IsActive())
@@ -678,12 +676,12 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		}
 	}
 
-	// Token: 0x06004387 RID: 17287 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060043A6 RID: 17318 RVA: 0x000027FC File Offset: 0x000009FC
 	public void OnSelectionBoxMirrored(Vector3i _axis)
 	{
 	}
 
-	// Token: 0x06004388 RID: 17288 RVA: 0x001A6DC7 File Offset: 0x001A4FC7
+	// Token: 0x060043A7 RID: 17319 RVA: 0x001A76D7 File Offset: 0x001A58D7
 	public bool OnSelectionBoxDelete(SelectionBox _box, bool _checkCanDeleteOnly)
 	{
 		PrefabInstance prefabInstance = _box.UserData as PrefabInstance;
@@ -694,7 +692,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		return false;
 	}
 
-	// Token: 0x06004389 RID: 17289 RVA: 0x001A6DE0 File Offset: 0x001A4FE0
+	// Token: 0x060043A8 RID: 17320 RVA: 0x001A76F0 File Offset: 0x001A58F0
 	public bool OnSelectionBoxIsAvailable(EnumSelectionBoxAvailabilities _criteria)
 	{
 		if (_criteria == EnumSelectionBoxAvailabilities.CanResize)
@@ -704,7 +702,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		return _criteria == EnumSelectionBoxAvailabilities.CanShowProperties;
 	}
 
-	// Token: 0x0600438A RID: 17290 RVA: 0x001A6DF8 File Offset: 0x001A4FF8
+	// Token: 0x060043A9 RID: 17321 RVA: 0x001A7708 File Offset: 0x001A5908
 	public void OnSelectionBoxShowProperties(bool _bVisible, GUIWindowManager _windowManager)
 	{
 		XUiC_EditorPanelSelector childByType = _windowManager.playerUI.xui.FindWindowGroupByName(XUiC_EditorPanelSelector.ID).GetChildByType<XUiC_EditorPanelSelector>();
@@ -716,19 +714,19 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		_windowManager.SwitchVisible(XUiC_InGameMenuWindow.ID, true);
 	}
 
-	// Token: 0x0600438B RID: 17291 RVA: 0x001A6E3B File Offset: 0x001A503B
+	// Token: 0x060043AA RID: 17322 RVA: 0x001A774B File Offset: 0x001A594B
 	public void OnSelectionBoxRotated(SelectionBox _box)
 	{
 		this.ActivePrefab.RotateAroundY();
 		this.ActivePrefab.UpdateImposterView();
 	}
 
-	// Token: 0x0600438C RID: 17292 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060043AB RID: 17323 RVA: 0x000027FC File Offset: 0x000009FC
 	public void OnSelectionBoxUserDataChanged(SelectionBox _box)
 	{
 	}
 
-	// Token: 0x0600438D RID: 17293 RVA: 0x001A6E54 File Offset: 0x001A5054
+	// Token: 0x060043AC RID: 17324 RVA: 0x001A7764 File Offset: 0x001A5964
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int PrefabBinarySearch(int x)
 	{
@@ -760,7 +758,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		return num4;
 	}
 
-	// Token: 0x0600438E RID: 17294 RVA: 0x001A6EEC File Offset: 0x001A50EC
+	// Token: 0x060043AD RID: 17325 RVA: 0x001A77FC File Offset: 0x001A59FC
 	public PrefabInstance GetPrefabAtPosition(Vector3 _position, FastTags<TagGroup.Poi>? _excludeTags = null, FastTags<TagGroup.Poi>? _requiredTags = null)
 	{
 		FastTags<TagGroup.Poi> fastTags = _excludeTags.GetValueOrDefault();
@@ -839,7 +837,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		return prefabInstance3;
 	}
 
-	// Token: 0x0600438F RID: 17295 RVA: 0x001A71FC File Offset: 0x001A53FC
+	// Token: 0x060043AE RID: 17326 RVA: 0x001A7B0C File Offset: 0x001A5D0C
 	public void GetPrefabsAtXZ(int _xMin, int _xMax, int _zMin, int _zMax, List<PrefabInstance> _list)
 	{
 		object obj = this.listsLock;
@@ -863,7 +861,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		}
 	}
 
-	// Token: 0x06004390 RID: 17296 RVA: 0x001A72CC File Offset: 0x001A54CC
+	// Token: 0x060043AF RID: 17327 RVA: 0x001A7BDC File Offset: 0x001A5DDC
 	public bool HasPrefabsAtXZ(int _xMin, int _xMax, int _zMin, int _zMax)
 	{
 		object obj = this.listsLock;
@@ -885,7 +883,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		return false;
 	}
 
-	// Token: 0x06004391 RID: 17297 RVA: 0x001A738C File Offset: 0x001A558C
+	// Token: 0x060043B0 RID: 17328 RVA: 0x001A7C9C File Offset: 0x001A5E9C
 	public virtual void GetPrefabsAround(Vector3 _position, float _nearDistance, float _farDistance, Dictionary<int, PrefabInstance> _prefabsFar, Dictionary<int, PrefabInstance> _prefabsNear)
 	{
 		object obj = this.listsLock;
@@ -951,7 +949,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		}
 	}
 
-	// Token: 0x06004392 RID: 17298 RVA: 0x001A768C File Offset: 0x001A588C
+	// Token: 0x060043B1 RID: 17329 RVA: 0x001A7F9C File Offset: 0x001A619C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool ValidPrefabForQuest(EntityTrader trader, PrefabInstance prefab, FastTags<TagGroup.Global> questTag, List<Vector2> usedPOILocations = null, int entityIDforQuests = -1, BiomeFilterTypes biomeFilterType = BiomeFilterTypes.SameBiome, string biomeFilter = "")
 	{
@@ -1013,7 +1011,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		return true;
 	}
 
-	// Token: 0x06004393 RID: 17299 RVA: 0x001A7820 File Offset: 0x001A5A20
+	// Token: 0x060043B2 RID: 17330 RVA: 0x001A8130 File Offset: 0x001A6330
 	public static PrefabInstance GetRandomPOINearTrader(EntityTrader trader, FastTags<TagGroup.Global> questTag, byte difficulty, List<Vector2> usedPOILocations = null, int entityIDforQuests = -1, BiomeFilterTypes biomeFilterType = BiomeFilterTypes.SameBiome, string biomeFilter = "")
 	{
 		QuestEventManager questEventManager = QuestEventManager.Current;
@@ -1039,7 +1037,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		return null;
 	}
 
-	// Token: 0x06004394 RID: 17300 RVA: 0x001A78AC File Offset: 0x001A5AAC
+	// Token: 0x060043B3 RID: 17331 RVA: 0x001A81BC File Offset: 0x001A63BC
 	public static PrefabInstance GetRandomPOINearWorldPos(Vector2 worldPos, int minSearchDistance, int maxSearchDistance, FastTags<TagGroup.Global> questTag, byte difficulty, List<Vector2> usedPOILocations = null, int entityIDforQuests = -1, BiomeFilterTypes biomeFilterType = BiomeFilterTypes.SameBiome, string biomeFilter = "")
 	{
 		List<PrefabInstance> prefabsByDifficultyTier = QuestEventManager.Current.GetPrefabsByDifficultyTier((int)difficulty);
@@ -1108,7 +1106,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		return null;
 	}
 
-	// Token: 0x06004395 RID: 17301 RVA: 0x001A7AC8 File Offset: 0x001A5CC8
+	// Token: 0x060043B4 RID: 17332 RVA: 0x001A83D8 File Offset: 0x001A65D8
 	public virtual PrefabInstance GetClosestPOIToWorldPos(FastTags<TagGroup.Global> questTag, Vector2 worldPos, List<Vector2> excludeList = null, int maxSearchDistanceSquared = -1, bool ignoreCurrentPOI = false, BiomeFilterTypes biomeFilterType = BiomeFilterTypes.SameBiome, string biomeFilter = "", string questKey = "")
 	{
 		object obj = this.listsLock;
@@ -1191,7 +1189,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		return prefabInstance3;
 	}
 
-	// Token: 0x06004396 RID: 17302 RVA: 0x001A7D50 File Offset: 0x001A5F50
+	// Token: 0x060043B5 RID: 17333 RVA: 0x001A8660 File Offset: 0x001A6860
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PrefabInstance chooseClosestPrefab(List<Tuple<PrefabInstance, Vector2>> prefabCandidates, Vector2 worldPos, float maxSearchDistanceSquared)
 	{
@@ -1208,7 +1206,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		return prefabInstance;
 	}
 
-	// Token: 0x06004397 RID: 17303 RVA: 0x001A7DC0 File Offset: 0x001A5FC0
+	// Token: 0x060043B6 RID: 17334 RVA: 0x001A86D0 File Offset: 0x001A68D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PrefabInstance chooseBestTrader(List<Tuple<PrefabInstance, Vector2>> prefabCandidates, Vector2 worldPos, float maxSearchDistanceSquared)
 	{
@@ -1233,7 +1231,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		return prefabInstance;
 	}
 
-	// Token: 0x06004398 RID: 17304 RVA: 0x001A7E70 File Offset: 0x001A6070
+	// Token: 0x060043B7 RID: 17335 RVA: 0x001A8780 File Offset: 0x001A6980
 	public virtual PrefabInstance GetPrefabFromWorldPos(int x, int z)
 	{
 		object obj = this.listsLock;
@@ -1252,7 +1250,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		return prefabInstance;
 	}
 
-	// Token: 0x06004399 RID: 17305 RVA: 0x001A7F50 File Offset: 0x001A6150
+	// Token: 0x060043B8 RID: 17336 RVA: 0x001A8860 File Offset: 0x001A6A60
 	public virtual PrefabInstance GetPrefabFromWorldPosInside(int _x, int _z)
 	{
 		object obj = this.listsLock;
@@ -1274,7 +1272,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		return prefabInstance2;
 	}
 
-	// Token: 0x0600439A RID: 17306 RVA: 0x001A8008 File Offset: 0x001A6208
+	// Token: 0x060043B9 RID: 17337 RVA: 0x001A8918 File Offset: 0x001A6B18
 	public virtual PrefabInstance GetPrefabFromWorldPosInsideWithOffset(int _x, int _z, int _offset)
 	{
 		object obj = this.listsLock;
@@ -1298,7 +1296,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		return prefabInstance2;
 	}
 
-	// Token: 0x0600439B RID: 17307 RVA: 0x001A80E4 File Offset: 0x001A62E4
+	// Token: 0x060043BA RID: 17338 RVA: 0x001A89F4 File Offset: 0x001A6BF4
 	public virtual PrefabInstance GetPrefabFromWorldPosInside(int _x, int _y, int _z)
 	{
 		object obj = this.listsLock;
@@ -1321,7 +1319,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		return prefabInstance2;
 	}
 
-	// Token: 0x0600439C RID: 17308 RVA: 0x001A81C8 File Offset: 0x001A63C8
+	// Token: 0x060043BB RID: 17339 RVA: 0x001A8AD8 File Offset: 0x001A6CD8
 	public virtual List<PrefabInstance> GetPrefabsFromWorldPosInside(Vector3 _pos, FastTags<TagGroup.Global> _questTags)
 	{
 		_pos += this.boundsPad;
@@ -1347,7 +1345,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		return list;
 	}
 
-	// Token: 0x0600439D RID: 17309 RVA: 0x001A82D4 File Offset: 0x001A64D4
+	// Token: 0x060043BC RID: 17340 RVA: 0x001A8BE4 File Offset: 0x001A6DE4
 	public virtual List<PrefabInstance> GetPrefabsIntersecting(PrefabInstance parentPI)
 	{
 		List<PrefabInstance> list = new List<PrefabInstance>();
@@ -1376,7 +1374,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		return list;
 	}
 
-	// Token: 0x0600439E RID: 17310 RVA: 0x001A844C File Offset: 0x001A664C
+	// Token: 0x060043BD RID: 17341 RVA: 0x001A8D5C File Offset: 0x001A6F5C
 	public PrefabInstance FindVolumeOwner(PrefabVolumeAbs.EVolumeType _volumeType, Vector3i _worldMin, Vector3i _worldMax)
 	{
 		object obj = this.listsLock;
@@ -1410,7 +1408,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		return prefabInstance2;
 	}
 
-	// Token: 0x0600439F RID: 17311 RVA: 0x001A85E4 File Offset: 0x001A67E4
+	// Token: 0x060043BE RID: 17342 RVA: 0x001A8EF4 File Offset: 0x001A70F4
 	public IEnumerator CopyWorldPrefabHeightsIntoHeightMap(int _heightMapWidth, int _heightMapHeight, IBackedArray<ushort> _heightData, int _heightMapScale = 1, ushort[] _topTextures = null)
 	{
 		MicroStopwatch yieldMs = new MicroStopwatch(true);
@@ -1437,7 +1435,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		yield break;
 	}
 
-	// Token: 0x060043A0 RID: 17312 RVA: 0x001A8618 File Offset: 0x001A6818
+	// Token: 0x060043BF RID: 17343 RVA: 0x001A8F28 File Offset: 0x001A7128
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void copyPrefabsIntoHeightMap(PrefabInstance _pi, int _heightMapWidth, int _heightMapHeight, IBackedArray<ushort> _heightData, int _heightMapScale, ushort[] _topTextures = null)
 	{
@@ -1509,7 +1507,7 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		}
 	}
 
-	// Token: 0x060043A1 RID: 17313 RVA: 0x001A8930 File Offset: 0x001A6B30
+	// Token: 0x060043C0 RID: 17344 RVA: 0x001A9240 File Offset: 0x001A7440
 	public void CalculateStats(out int basePrefabCount, out int rotatedPrefabsCount, out int activePrefabCount, out int basePrefabBytes, out int rotatedPrefabBytes, out int activePrefabBytes)
 	{
 		ChunkCluster chunkCache = GameManager.Instance.World.ChunkCache;
@@ -1547,80 +1545,80 @@ public class DynamicPrefabDecorator : IDynamicDecorator, ISelectionBoxCallback
 		}
 	}
 
-	// Token: 0x040036BB RID: 14011
+	// Token: 0x040036CD RID: 14029
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cPrefabMaxRadius = 200;
 
-	// Token: 0x040036BC RID: 14012
+	// Token: 0x040036CE RID: 14030
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PrefabCache prefabCache;
 
-	// Token: 0x040036BD RID: 14013
+	// Token: 0x040036CF RID: 14031
 	[PublicizedFrom(EAccessModifier.Private)]
 	public object listsLock = new object();
 
-	// Token: 0x040036BE RID: 14014
+	// Token: 0x040036D0 RID: 14032
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<PrefabInstance> allPrefabs = new List<PrefabInstance>();
 
-	// Token: 0x040036BF RID: 14015
+	// Token: 0x040036D1 RID: 14033
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<PrefabInstance> poiPrefabs = new List<PrefabInstance>();
 
-	// Token: 0x040036C0 RID: 14016
+	// Token: 0x040036D2 RID: 14034
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<PrefabInstance> worldPrefabs = new List<PrefabInstance>();
 
-	// Token: 0x040036C1 RID: 14017
+	// Token: 0x040036D3 RID: 14035
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<PrefabInstance> allPrefabsSorted = new List<PrefabInstance>();
 
-	// Token: 0x040036C2 RID: 14018
+	// Token: 0x040036D4 RID: 14036
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isSortNeeded = true;
 
-	// Token: 0x040036C3 RID: 14019
+	// Token: 0x040036D5 RID: 14037
 	[PublicizedFrom(EAccessModifier.Private)]
 	public DesignatedAreaStore<TraderArea> traderStore = new DesignatedAreaStore<TraderArea>();
 
-	// Token: 0x040036C4 RID: 14020
+	// Token: 0x040036D6 RID: 14038
 	[PublicizedFrom(EAccessModifier.Private)]
 	public DesignatedAreaStore<DecoSuppressArea> decoSuppressStore = new DesignatedAreaStore<DecoSuppressArea>();
 
-	// Token: 0x040036C5 RID: 14021
+	// Token: 0x040036D7 RID: 14039
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int id;
 
-	// Token: 0x040036C6 RID: 14022
+	// Token: 0x040036D8 RID: 14040
 	public PrefabInstance ActivePrefab;
 
-	// Token: 0x040036C7 RID: 14023
+	// Token: 0x040036D9 RID: 14041
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<string, bool> prefabMeshExisting = new Dictionary<string, bool>();
 
-	// Token: 0x040036CB RID: 14027
+	// Token: 0x040036DD RID: 14045
 	public static readonly FastTags<TagGroup.Poi> streetTileTag = FastTags<TagGroup.Poi>.Parse("streettile");
 
-	// Token: 0x040036CC RID: 14028
+	// Token: 0x040036DE RID: 14046
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool poiMetadataRequestPending;
 
-	// Token: 0x040036CD RID: 14029
+	// Token: 0x040036DF RID: 14047
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ThreadLocal<List<PrefabInstance>> decorateChunkPIs = new ThreadLocal<List<PrefabInstance>>(() => new List<PrefabInstance>());
 
-	// Token: 0x040036CE RID: 14030
+	// Token: 0x040036E0 RID: 14048
 	public static int PrefabPreviewLimit = 0;
 
-	// Token: 0x040036CF RID: 14031
+	// Token: 0x040036E1 RID: 14049
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Vector3 boundsPad = new Vector3(0.001f, 0.001f, 0.001f);
 
-	// Token: 0x040036D0 RID: 14032
+	// Token: 0x040036E2 RID: 14050
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockValue blockValueTerrainFiller;
 
-	// Token: 0x040036D1 RID: 14033
+	// Token: 0x040036E3 RID: 14051
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockValue blockValueTerrainFiller2;
 }

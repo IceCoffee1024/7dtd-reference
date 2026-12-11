@@ -2,16 +2,16 @@
 
 namespace Platform
 {
-	// Token: 0x02001C08 RID: 7176
+	// Token: 0x02001C1A RID: 7194
 	public interface ITextCensor
 	{
-		// Token: 0x0600D5C7 RID: 54727
+		// Token: 0x0600D638 RID: 54840
 		void Init(IPlatform _owner);
 
-		// Token: 0x0600D5C8 RID: 54728
+		// Token: 0x0600D639 RID: 54841
 		void Update();
 
-		// Token: 0x0600D5C9 RID: 54729
+		// Token: 0x0600D63A RID: 54842
 		void CensorProfanity(string _input, PlatformUserIdentifierAbs _author, Action<CensoredTextResult> _censoredCallback);
 	}
 }

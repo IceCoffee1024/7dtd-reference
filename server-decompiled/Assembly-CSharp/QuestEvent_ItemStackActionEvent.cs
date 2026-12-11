@@ -1,5 +1,5 @@
 ﻿using System;
 
-// Token: 0x020009DC RID: 2524
-// (Invoke) Token: 0x06004A46 RID: 19014
+// Token: 0x020009DE RID: 2526
+// (Invoke) Token: 0x06004A68 RID: 19048
 public delegate void QuestEvent_ItemStackActionEvent(ItemStack stack);

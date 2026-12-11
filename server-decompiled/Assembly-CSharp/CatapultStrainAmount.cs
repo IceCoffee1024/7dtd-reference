@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x0200068E RID: 1678
+// Token: 0x0200068D RID: 1677
 [Preserve]
 public class CatapultStrainAmount : TargetedCompareRequirementBase
 {
-	// Token: 0x0600356D RID: 13677 RVA: 0x00161468 File Offset: 0x0015F668
+	// Token: 0x06003584 RID: 13700 RVA: 0x00161A40 File Offset: 0x0015FC40
 	public override bool IsValid(MinEventParams _params)
 	{
 		if (!base.IsValid(_params))

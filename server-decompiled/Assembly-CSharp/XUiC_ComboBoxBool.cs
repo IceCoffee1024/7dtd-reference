@@ -1,19 +1,19 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E99 RID: 3737
+// Token: 0x02000E9B RID: 3739
 [Preserve]
 public class XUiC_ComboBoxBool : XUiC_ComboBox<bool>
 {
-	// Token: 0x17000D65 RID: 3429
-	// (get) Token: 0x0600731A RID: 29466 RVA: 0x002C1087 File Offset: 0x002BF287
-	// (set) Token: 0x0600731B RID: 29467 RVA: 0x002C108F File Offset: 0x002BF28F
+	// Token: 0x17000D67 RID: 3431
+	// (get) Token: 0x0600733F RID: 29503 RVA: 0x002C2647 File Offset: 0x002C0847
+	// (set) Token: 0x06007340 RID: 29504 RVA: 0x002C264F File Offset: 0x002C084F
 	[XuiXmlAttribute("localization_prefix", false)]
 	public string LocalizationPrefix { get; set; }
 
-	// Token: 0x17000D66 RID: 3430
-	// (get) Token: 0x0600731C RID: 29468 RVA: 0x002C1098 File Offset: 0x002BF298
-	// (set) Token: 0x0600731D RID: 29469 RVA: 0x002C10A0 File Offset: 0x002BF2A0
+	// Token: 0x17000D68 RID: 3432
+	// (get) Token: 0x06007341 RID: 29505 RVA: 0x002C2658 File Offset: 0x002C0858
+	// (set) Token: 0x06007342 RID: 29506 RVA: 0x002C2660 File Offset: 0x002C0860
 	public override bool Value
 	{
 		get
@@ -31,9 +31,9 @@ public class XUiC_ComboBoxBool : XUiC_ComboBox<bool>
 		}
 	}
 
-	// Token: 0x17000D67 RID: 3431
-	// (get) Token: 0x0600731E RID: 29470 RVA: 0x002C10BF File Offset: 0x002BF2BF
-	// (set) Token: 0x0600731F RID: 29471 RVA: 0x002C10CE File Offset: 0x002BF2CE
+	// Token: 0x17000D69 RID: 3433
+	// (get) Token: 0x06007343 RID: 29507 RVA: 0x002C267F File Offset: 0x002C087F
+	// (set) Token: 0x06007344 RID: 29508 RVA: 0x002C268E File Offset: 0x002C088E
 	public override double RelativeValue
 	{
 		get
@@ -50,9 +50,9 @@ public class XUiC_ComboBoxBool : XUiC_ComboBox<bool>
 		}
 	}
 
-	// Token: 0x17000D68 RID: 3432
-	// (get) Token: 0x06007320 RID: 29472 RVA: 0x002C10EE File Offset: 0x002BF2EE
-	// (set) Token: 0x06007321 RID: 29473 RVA: 0x002C10FD File Offset: 0x002BF2FD
+	// Token: 0x17000D6A RID: 3434
+	// (get) Token: 0x06007345 RID: 29509 RVA: 0x002C26AE File Offset: 0x002C08AE
+	// (set) Token: 0x06007346 RID: 29510 RVA: 0x002C26BD File Offset: 0x002C08BD
 	public override long ValueGeneric
 	{
 		get
@@ -65,9 +65,9 @@ public class XUiC_ComboBoxBool : XUiC_ComboBox<bool>
 		}
 	}
 
-	// Token: 0x17000D69 RID: 3433
-	// (get) Token: 0x06007322 RID: 29474 RVA: 0x002C110A File Offset: 0x002BF30A
-	// (set) Token: 0x06007323 RID: 29475 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x17000D6B RID: 3435
+	// (get) Token: 0x06007347 RID: 29511 RVA: 0x002C26CA File Offset: 0x002C08CA
+	// (set) Token: 0x06007348 RID: 29512 RVA: 0x000027FC File Offset: 0x000009FC
 	public override long ValueMinGeneric
 	{
 		get
@@ -79,9 +79,9 @@ public class XUiC_ComboBoxBool : XUiC_ComboBox<bool>
 		}
 	}
 
-	// Token: 0x17000D6A RID: 3434
-	// (get) Token: 0x06007324 RID: 29476 RVA: 0x00038E87 File Offset: 0x00037087
-	// (set) Token: 0x06007325 RID: 29477 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x17000D6C RID: 3436
+	// (get) Token: 0x06007349 RID: 29513 RVA: 0x00038E1F File Offset: 0x0003701F
+	// (set) Token: 0x0600734A RID: 29514 RVA: 0x000027FC File Offset: 0x000009FC
 	public override long ValueMaxGeneric
 	{
 		get
@@ -93,8 +93,8 @@ public class XUiC_ComboBoxBool : XUiC_ComboBox<bool>
 		}
 	}
 
-	// Token: 0x17000D6B RID: 3435
-	// (get) Token: 0x06007326 RID: 29478 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x17000D6D RID: 3437
+	// (get) Token: 0x0600734B RID: 29515 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override int IndexElementCount
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -104,8 +104,8 @@ public class XUiC_ComboBoxBool : XUiC_ComboBox<bool>
 		}
 	}
 
-	// Token: 0x17000D6C RID: 3436
-	// (get) Token: 0x06007327 RID: 29479 RVA: 0x002C110E File Offset: 0x002BF30E
+	// Token: 0x17000D6E RID: 3438
+	// (get) Token: 0x0600734C RID: 29516 RVA: 0x002C26CE File Offset: 0x002C08CE
 	public override int IndexMarkerIndex
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -119,7 +119,7 @@ public class XUiC_ComboBoxBool : XUiC_ComboBox<bool>
 		}
 	}
 
-	// Token: 0x06007328 RID: 29480 RVA: 0x002C111C File Offset: 0x002BF31C
+	// Token: 0x0600734D RID: 29517 RVA: 0x002C26DC File Offset: 0x002C08DC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void UpdateLabel()
 	{
@@ -131,49 +131,49 @@ public class XUiC_ComboBoxBool : XUiC_ComboBox<bool>
 		base.ValueText = ((!string.IsNullOrEmpty(this.LocalizationPrefix)) ? Localization.Get(this.LocalizationPrefix + (this.currentValue ? "On" : "Off"), false, null) : (this.currentValue ? "Yes" : "No"));
 	}
 
-	// Token: 0x06007329 RID: 29481 RVA: 0x002C1198 File Offset: 0x002BF398
+	// Token: 0x0600734E RID: 29518 RVA: 0x002C2758 File Offset: 0x002C0958
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool isDifferentValue(bool _oldVal, bool _currentValue)
 	{
 		return _oldVal != _currentValue;
 	}
 
-	// Token: 0x0600732A RID: 29482 RVA: 0x002C11A1 File Offset: 0x002BF3A1
+	// Token: 0x0600734F RID: 29519 RVA: 0x002C2761 File Offset: 0x002C0961
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void BackPressed()
 	{
 		this.currentValue = !this.currentValue;
 	}
 
-	// Token: 0x0600732B RID: 29483 RVA: 0x002C11A1 File Offset: 0x002BF3A1
+	// Token: 0x06007350 RID: 29520 RVA: 0x002C2761 File Offset: 0x002C0961
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void ForwardPressed()
 	{
 		this.currentValue = !this.currentValue;
 	}
 
-	// Token: 0x0600732C RID: 29484 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06007351 RID: 29521 RVA: 0x00010C96 File Offset: 0x0000EE96
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool isMax()
 	{
 		return false;
 	}
 
-	// Token: 0x0600732D RID: 29485 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06007352 RID: 29522 RVA: 0x00010C96 File Offset: 0x0000EE96
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool isMin()
 	{
 		return false;
 	}
 
-	// Token: 0x0600732E RID: 29486 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06007353 RID: 29523 RVA: 0x00010C96 File Offset: 0x0000EE96
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool isEmpty()
 	{
 		return false;
 	}
 
-	// Token: 0x0600732F RID: 29487 RVA: 0x002BFF83 File Offset: 0x002BE183
+	// Token: 0x06007354 RID: 29524 RVA: 0x002C1543 File Offset: 0x002BF743
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void incrementalChangeValue(double _value)
 	{

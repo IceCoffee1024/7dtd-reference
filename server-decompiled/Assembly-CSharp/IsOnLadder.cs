@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x020006B6 RID: 1718
+// Token: 0x020006B5 RID: 1717
 [Preserve]
 public class IsOnLadder : TargetedCompareRequirementBase
 {
-	// Token: 0x060035EA RID: 13802 RVA: 0x0016302B File Offset: 0x0016122B
+	// Token: 0x06003601 RID: 13825 RVA: 0x00163603 File Offset: 0x00161803
 	public override bool IsValid(MinEventParams _params)
 	{
 		if (!base.IsValid(_params))
@@ -20,7 +20,7 @@ public class IsOnLadder : TargetedCompareRequirementBase
 		return !this.target.IsInElevator();
 	}
 
-	// Token: 0x060035EB RID: 13803 RVA: 0x0016305A File Offset: 0x0016125A
+	// Token: 0x06003602 RID: 13826 RVA: 0x00163632 File Offset: 0x00161832
 	public override void GetInfoStrings(ref List<string> list)
 	{
 		list.Add(string.Format("Is {0} On Ladder", this.invert ? "NOT " : ""));

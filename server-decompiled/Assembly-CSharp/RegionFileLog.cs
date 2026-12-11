@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Diagnostics;
 
-// Token: 0x02000BB7 RID: 2999
+// Token: 0x02000BB8 RID: 3000
 public static class RegionFileLog
 {
-	// Token: 0x06005A02 RID: 23042 RVA: 0x002294E7 File Offset: 0x002276E7
+	// Token: 0x06005A22 RID: 23074 RVA: 0x0022A7E7 File Offset: 0x002289E7
 	[Conditional("DEBUG_REGIONLOG")]
 	public static void Region(string _format = "", params object[] _args)
 	{

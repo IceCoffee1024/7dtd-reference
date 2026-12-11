@@ -4,29 +4,29 @@ using UnityEngine.Scripting;
 
 namespace UAI
 {
-	// Token: 0x020017E8 RID: 6120
+	// Token: 0x020017F8 RID: 6136
 	[Preserve]
 	public class UAIPackage
 	{
-		// Token: 0x1700178C RID: 6028
-		// (get) Token: 0x0600BD02 RID: 48386 RVA: 0x0045F263 File Offset: 0x0045D463
-		// (set) Token: 0x0600BD03 RID: 48387 RVA: 0x0045F26B File Offset: 0x0045D46B
+		// Token: 0x170017A2 RID: 6050
+		// (get) Token: 0x0600BD68 RID: 48488 RVA: 0x004622F7 File Offset: 0x004604F7
+		// (set) Token: 0x0600BD69 RID: 48489 RVA: 0x004622FF File Offset: 0x004604FF
 		public string Name
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x1700178D RID: 6029
-		// (get) Token: 0x0600BD04 RID: 48388 RVA: 0x0045F274 File Offset: 0x0045D474
-		// (set) Token: 0x0600BD05 RID: 48389 RVA: 0x0045F27C File Offset: 0x0045D47C
+		// Token: 0x170017A3 RID: 6051
+		// (get) Token: 0x0600BD6A RID: 48490 RVA: 0x00462308 File Offset: 0x00460508
+		// (set) Token: 0x0600BD6B RID: 48491 RVA: 0x00462310 File Offset: 0x00460510
 		public float Weight
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x0600BD06 RID: 48390 RVA: 0x0045F285 File Offset: 0x0045D485
+		// Token: 0x0600BD6C RID: 48492 RVA: 0x00462319 File Offset: 0x00460519
 		public UAIPackage(string _name = "", float _weight = 1f)
 		{
 			this.Name = _name;
@@ -34,7 +34,7 @@ namespace UAI
 			this.actionList = new List<UAIAction>();
 		}
 
-		// Token: 0x0600BD07 RID: 48391 RVA: 0x0045F2A8 File Offset: 0x0045D4A8
+		// Token: 0x0600BD6D RID: 48493 RVA: 0x0046233C File Offset: 0x0046053C
 		public float DecideAction(Context _context, out UAIAction _chosenAction, out object _chosenTarget)
 		{
 			float num = 0f;
@@ -72,19 +72,19 @@ namespace UAI
 			return num;
 		}
 
-		// Token: 0x0600BD08 RID: 48392 RVA: 0x0045F3E4 File Offset: 0x0045D5E4
+		// Token: 0x0600BD6E RID: 48494 RVA: 0x00462478 File Offset: 0x00460678
 		public List<UAIAction> GetActions()
 		{
 			return this.actionList;
 		}
 
-		// Token: 0x0600BD09 RID: 48393 RVA: 0x0045F3EC File Offset: 0x0045D5EC
+		// Token: 0x0600BD6F RID: 48495 RVA: 0x00462480 File Offset: 0x00460680
 		public void AddAction(UAIAction _action)
 		{
 			this.actionList.Add(_action);
 		}
 
-		// Token: 0x04008D8F RID: 36239
+		// Token: 0x04008DF1 RID: 36337
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<UAIAction> actionList;
 	}

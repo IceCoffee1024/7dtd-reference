@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Xml.Linq;
 
-// Token: 0x02000D23 RID: 3363
+// Token: 0x02000D24 RID: 3364
 public class EntitySpawnerClassesFromXml
 {
-	// Token: 0x0600660C RID: 26124 RVA: 0x00282F68 File Offset: 0x00281168
+	// Token: 0x0600662D RID: 26157 RVA: 0x002842E0 File Offset: 0x002824E0
 	public static bool LoadEntitySpawnerClasses(XDocument _spawnXml)
 	{
 		XElement root = _spawnXml.Root;

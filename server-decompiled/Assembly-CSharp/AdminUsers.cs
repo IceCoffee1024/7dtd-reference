@@ -5,20 +5,20 @@ using System.Xml;
 // Token: 0x0200008F RID: 143
 public class AdminUsers : AdminSectionAbs
 {
-	// Token: 0x060002CC RID: 716 RVA: 0x00015B44 File Offset: 0x00013D44
+	// Token: 0x060002CB RID: 715 RVA: 0x0001598C File Offset: 0x00013B8C
 	public AdminUsers(AdminTools _parent)
 		: base(_parent, "users")
 	{
 	}
 
-	// Token: 0x060002CD RID: 717 RVA: 0x00015B68 File Offset: 0x00013D68
+	// Token: 0x060002CC RID: 716 RVA: 0x000159B0 File Offset: 0x00013BB0
 	public override void Clear()
 	{
 		this.userPermissions.Clear();
 		this.groupPermissions.Clear();
 	}
 
-	// Token: 0x060002CE RID: 718 RVA: 0x00015B80 File Offset: 0x00013D80
+	// Token: 0x060002CD RID: 717 RVA: 0x000159C8 File Offset: 0x00013BC8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void ParseElement(XmlElement _childElement)
 	{
@@ -38,7 +38,7 @@ public class AdminUsers : AdminSectionAbs
 		}
 	}
 
-	// Token: 0x060002CF RID: 719 RVA: 0x00015BD8 File Offset: 0x00013DD8
+	// Token: 0x060002CE RID: 718 RVA: 0x00015A20 File Offset: 0x00013C20
 	public override void Save(XmlElement _root)
 	{
 		XmlElement xmlElement = _root.AddXmlElement(this.SectionTypeName);
@@ -54,7 +54,7 @@ public class AdminUsers : AdminSectionAbs
 		}
 	}
 
-	// Token: 0x060002D0 RID: 720 RVA: 0x00015CA8 File Offset: 0x00013EA8
+	// Token: 0x060002CF RID: 719 RVA: 0x00015AF0 File Offset: 0x00013CF0
 	public void AddUser(string _name, PlatformUserIdentifierAbs _identifier, int _permissionLevel)
 	{
 		AdminTools parent = this.Parent;
@@ -66,7 +66,7 @@ public class AdminUsers : AdminSectionAbs
 		}
 	}
 
-	// Token: 0x060002D1 RID: 721 RVA: 0x00015D04 File Offset: 0x00013F04
+	// Token: 0x060002D0 RID: 720 RVA: 0x00015B4C File Offset: 0x00013D4C
 	public bool RemoveUser(PlatformUserIdentifierAbs _identifier, bool _save = true)
 	{
 		AdminTools parent = this.Parent;
@@ -83,7 +83,7 @@ public class AdminUsers : AdminSectionAbs
 		return flag3;
 	}
 
-	// Token: 0x060002D2 RID: 722 RVA: 0x00015D5C File Offset: 0x00013F5C
+	// Token: 0x060002D1 RID: 721 RVA: 0x00015BA4 File Offset: 0x00013DA4
 	public bool HasEntry(ClientInfo _clientInfo)
 	{
 		AdminTools parent = this.Parent;
@@ -95,7 +95,7 @@ public class AdminUsers : AdminSectionAbs
 		return flag2;
 	}
 
-	// Token: 0x060002D3 RID: 723 RVA: 0x00015DC0 File Offset: 0x00013FC0
+	// Token: 0x060002D2 RID: 722 RVA: 0x00015C08 File Offset: 0x00013E08
 	public Dictionary<PlatformUserIdentifierAbs, AdminUsers.UserPermission> GetUsers()
 	{
 		AdminTools parent = this.Parent;
@@ -107,7 +107,7 @@ public class AdminUsers : AdminSectionAbs
 		return dictionary;
 	}
 
-	// Token: 0x060002D4 RID: 724 RVA: 0x00015E04 File Offset: 0x00014004
+	// Token: 0x060002D3 RID: 723 RVA: 0x00015C4C File Offset: 0x00013E4C
 	public void AddGroup(string _name, string _steamId, int _permissionLevelDefault, int _permissionLevelMod)
 	{
 		AdminTools parent = this.Parent;
@@ -119,7 +119,7 @@ public class AdminUsers : AdminSectionAbs
 		}
 	}
 
-	// Token: 0x060002D5 RID: 725 RVA: 0x00015E64 File Offset: 0x00014064
+	// Token: 0x060002D4 RID: 724 RVA: 0x00015CAC File Offset: 0x00013EAC
 	public bool RemoveGroup(string _steamId)
 	{
 		AdminTools parent = this.Parent;
@@ -136,7 +136,7 @@ public class AdminUsers : AdminSectionAbs
 		return flag3;
 	}
 
-	// Token: 0x060002D6 RID: 726 RVA: 0x00015EBC File Offset: 0x000140BC
+	// Token: 0x060002D5 RID: 725 RVA: 0x00015D04 File Offset: 0x00013F04
 	public Dictionary<string, AdminUsers.GroupPermission> GetGroups()
 	{
 		AdminTools parent = this.Parent;
@@ -148,7 +148,7 @@ public class AdminUsers : AdminSectionAbs
 		return dictionary;
 	}
 
-	// Token: 0x060002D7 RID: 727 RVA: 0x00015F00 File Offset: 0x00014100
+	// Token: 0x060002D6 RID: 726 RVA: 0x00015D48 File Offset: 0x00013F48
 	public int GetUserPermissionLevel(PlatformUserIdentifierAbs _userId)
 	{
 		AdminTools parent = this.Parent;
@@ -168,7 +168,7 @@ public class AdminUsers : AdminSectionAbs
 		return num;
 	}
 
-	// Token: 0x060002D8 RID: 728 RVA: 0x00015F5C File Offset: 0x0001415C
+	// Token: 0x060002D7 RID: 727 RVA: 0x00015DA4 File Offset: 0x00013FA4
 	public int GetUserPermissionLevel(ClientInfo _clientInfo)
 	{
 		AdminTools parent = this.Parent;
@@ -215,7 +215,7 @@ public class AdminUsers : AdminSectionAbs
 	// Token: 0x02000090 RID: 144
 	public readonly struct UserPermission
 	{
-		// Token: 0x060002D9 RID: 729 RVA: 0x00016090 File Offset: 0x00014290
+		// Token: 0x060002D8 RID: 728 RVA: 0x00015ED8 File Offset: 0x000140D8
 		public UserPermission(string _name, PlatformUserIdentifierAbs _userIdentifier, int _permissionLevel)
 		{
 			this.Name = _name;
@@ -223,7 +223,7 @@ public class AdminUsers : AdminSectionAbs
 			this.PermissionLevel = _permissionLevel;
 		}
 
-		// Token: 0x060002DA RID: 730 RVA: 0x000160A8 File Offset: 0x000142A8
+		// Token: 0x060002D9 RID: 729 RVA: 0x00015EF0 File Offset: 0x000140F0
 		public void ToXml(XmlElement _parent)
 		{
 			XmlElement xmlElement = _parent.AddXmlElement("user");
@@ -235,7 +235,7 @@ public class AdminUsers : AdminSectionAbs
 			xmlElement.SetAttrib("permission_level", this.PermissionLevel.ToString());
 		}
 
-		// Token: 0x060002DB RID: 731 RVA: 0x00016108 File Offset: 0x00014308
+		// Token: 0x060002DA RID: 730 RVA: 0x00015F50 File Offset: 0x00014150
 		public static bool TryParse(XmlElement _element, out AdminUsers.UserPermission _result)
 		{
 			_result = default(AdminUsers.UserPermission);
@@ -277,7 +277,7 @@ public class AdminUsers : AdminSectionAbs
 	// Token: 0x02000091 RID: 145
 	public readonly struct GroupPermission
 	{
-		// Token: 0x060002DC RID: 732 RVA: 0x0001619C File Offset: 0x0001439C
+		// Token: 0x060002DB RID: 731 RVA: 0x00015FE4 File Offset: 0x000141E4
 		public GroupPermission(string _name, string _steamIdGroup, int _permissionLevelNormal, int _permissionLevelMods)
 		{
 			this.Name = _name;
@@ -286,7 +286,7 @@ public class AdminUsers : AdminSectionAbs
 			this.PermissionLevelMods = _permissionLevelMods;
 		}
 
-		// Token: 0x060002DD RID: 733 RVA: 0x000161BC File Offset: 0x000143BC
+		// Token: 0x060002DC RID: 732 RVA: 0x00016004 File Offset: 0x00014204
 		public void ToXml(XmlElement _parent)
 		{
 			XmlElement xmlElement = _parent.AddXmlElement("group");
@@ -299,7 +299,7 @@ public class AdminUsers : AdminSectionAbs
 			xmlElement.SetAttrib("permission_level_mod", this.PermissionLevelMods.ToString());
 		}
 
-		// Token: 0x060002DE RID: 734 RVA: 0x00016238 File Offset: 0x00014438
+		// Token: 0x060002DD RID: 733 RVA: 0x00016080 File Offset: 0x00014280
 		public static bool TryParse(XmlElement _element, out AdminUsers.GroupPermission _result)
 		{
 			_result = default(AdminUsers.GroupPermission);

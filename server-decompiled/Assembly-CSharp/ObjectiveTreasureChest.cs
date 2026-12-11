@@ -5,18 +5,18 @@ using Audio;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020009C4 RID: 2500
+// Token: 0x020009C5 RID: 2501
 [Preserve]
 public class ObjectiveTreasureChest : BaseObjective
 {
-	// Token: 0x06004935 RID: 18741 RVA: 0x001C2FFB File Offset: 0x001C11FB
+	// Token: 0x06004954 RID: 18772 RVA: 0x001C39E3 File Offset: 0x001C1BE3
 	public override void SetupQuestTag()
 	{
 		base.OwnerQuest.AddQuestTag(QuestEventManager.craftingTag);
 	}
 
-	// Token: 0x170007F0 RID: 2032
-	// (get) Token: 0x06004936 RID: 18742 RVA: 0x001CB264 File Offset: 0x001C9464
+	// Token: 0x170007EF RID: 2031
+	// (get) Token: 0x06004955 RID: 18773 RVA: 0x001CBC8C File Offset: 0x001C9E8C
 	public override BaseObjective.ObjectiveValueTypes ObjectiveValueType
 	{
 		get
@@ -29,8 +29,8 @@ public class ObjectiveTreasureChest : BaseObjective
 		}
 	}
 
-	// Token: 0x170007F1 RID: 2033
-	// (get) Token: 0x06004937 RID: 18743 RVA: 0x001C27D4 File Offset: 0x001C09D4
+	// Token: 0x170007F0 RID: 2032
+	// (get) Token: 0x06004956 RID: 18774 RVA: 0x001C31BC File Offset: 0x001C13BC
 	public override bool UpdateUI
 	{
 		get
@@ -39,8 +39,8 @@ public class ObjectiveTreasureChest : BaseObjective
 		}
 	}
 
-	// Token: 0x170007F2 RID: 2034
-	// (get) Token: 0x06004938 RID: 18744 RVA: 0x001CB272 File Offset: 0x001C9472
+	// Token: 0x170007F1 RID: 2033
+	// (get) Token: 0x06004957 RID: 18775 RVA: 0x001CBC9A File Offset: 0x001C9E9A
 	public override bool NeedsNPCSetPosition
 	{
 		get
@@ -49,7 +49,7 @@ public class ObjectiveTreasureChest : BaseObjective
 		}
 	}
 
-	// Token: 0x06004939 RID: 18745 RVA: 0x001CB280 File Offset: 0x001C9480
+	// Token: 0x06004958 RID: 18776 RVA: 0x001CBCA8 File Offset: 0x001C9EA8
 	public override void SetupObjective()
 	{
 		this.keyword = ((this.containerType == ObjectiveTreasureChest.ContainerTypes.TreasureChest) ? Localization.Get("ObjectiveTreasureChest_keyword", false, null) : Localization.Get("ObjectiveLocateSupplies_keyword", false, null));
@@ -66,15 +66,15 @@ public class ObjectiveTreasureChest : BaseObjective
 		this.altExpectedBlockValue = BlockValue.Air;
 	}
 
-	// Token: 0x0600493A RID: 18746 RVA: 0x001C27E2 File Offset: 0x001C09E2
+	// Token: 0x06004959 RID: 18777 RVA: 0x001C31CA File Offset: 0x001C13CA
 	public override void SetupDisplay()
 	{
 		base.Description = this.keyword;
 		this.StatusText = "";
 	}
 
-	// Token: 0x170007F3 RID: 2035
-	// (get) Token: 0x0600493B RID: 18747 RVA: 0x001CB310 File Offset: 0x001C9510
+	// Token: 0x170007F2 RID: 2034
+	// (get) Token: 0x0600495A RID: 18778 RVA: 0x001CBD38 File Offset: 0x001C9F38
 	public override string StatusText
 	{
 		get
@@ -106,7 +106,7 @@ public class ObjectiveTreasureChest : BaseObjective
 		}
 	}
 
-	// Token: 0x0600493C RID: 18748 RVA: 0x001CB398 File Offset: 0x001C9598
+	// Token: 0x0600495B RID: 18779 RVA: 0x001CBDC0 File Offset: 0x001C9FC0
 	public override void AddHooks()
 	{
 		QuestEventManager questEventManager = QuestEventManager.Current;
@@ -116,7 +116,7 @@ public class ObjectiveTreasureChest : BaseObjective
 		questEventManager.ExplosionDetected += this.Current_ExplosionDetected;
 	}
 
-	// Token: 0x0600493D RID: 18749 RVA: 0x001CB3E8 File Offset: 0x001C95E8
+	// Token: 0x0600495C RID: 18780 RVA: 0x001CBE10 File Offset: 0x001CA010
 	public override void RemoveHooks()
 	{
 		QuestEventManager questEventManager = QuestEventManager.Current;
@@ -131,26 +131,26 @@ public class ObjectiveTreasureChest : BaseObjective
 		}
 	}
 
-	// Token: 0x0600493E RID: 18750 RVA: 0x001CB45B File Offset: 0x001C965B
+	// Token: 0x0600495D RID: 18781 RVA: 0x001CBE83 File Offset: 0x001CA083
 	public override bool SetLocation(Vector3 pos, Vector3 size)
 	{
 		this.FinalizePoint((int)pos.x, (int)pos.y, (int)pos.z);
 		return true;
 	}
 
-	// Token: 0x0600493F RID: 18751 RVA: 0x001CB479 File Offset: 0x001C9679
+	// Token: 0x0600495E RID: 18782 RVA: 0x001CBEA1 File Offset: 0x001CA0A1
 	public override void SetPosition(Vector3 position, Vector3 size)
 	{
 		this.FinalizePoint((int)position.x, (int)position.y, (int)position.z);
 	}
 
-	// Token: 0x06004940 RID: 18752 RVA: 0x001CB496 File Offset: 0x001C9696
+	// Token: 0x0600495F RID: 18783 RVA: 0x001CBEBE File Offset: 0x001CA0BE
 	public override bool SetupPosition(EntityNPC ownerNPC = null, EntityPlayer player = null, List<Vector2> usedPOILocations = null, int entityIDforQuests = -1)
 	{
 		return !this.useNearby && this.GetPosition(ownerNPC);
 	}
 
-	// Token: 0x06004941 RID: 18753 RVA: 0x001CB4AC File Offset: 0x001C96AC
+	// Token: 0x06004960 RID: 18784 RVA: 0x001CBED4 File Offset: 0x001CA0D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool GetPosition(EntityNPC ownerNPC = null)
 	{
@@ -207,7 +207,7 @@ public class ObjectiveTreasureChest : BaseObjective
 		return false;
 	}
 
-	// Token: 0x06004942 RID: 18754 RVA: 0x001CB870 File Offset: 0x001C9A70
+	// Token: 0x06004961 RID: 18785 RVA: 0x001CC298 File Offset: 0x001CA498
 	public static bool CalculateTreasurePoint(Vector3 startPosition, float distance, int offset, float treasureRadius, bool useNearby, out Vector3i position, out Vector3 treasureOffset)
 	{
 		World world = GameManager.Instance.World;
@@ -246,14 +246,14 @@ public class ObjectiveTreasureChest : BaseObjective
 		return true;
 	}
 
-	// Token: 0x06004943 RID: 18755 RVA: 0x001CB9C4 File Offset: 0x001C9BC4
+	// Token: 0x06004962 RID: 18786 RVA: 0x001CC3EC File Offset: 0x001CA5EC
 	public static Vector3 GetTreasureOffset(World world)
 	{
 		Vector2 randomInsideUnitCircle = world.GetGameRandom().RandomInsideUnitCircle;
 		return new Vector3(randomInsideUnitCircle.x, 0f, randomInsideUnitCircle.y);
 	}
 
-	// Token: 0x06004944 RID: 18756 RVA: 0x001CB9F4 File Offset: 0x001C9BF4
+	// Token: 0x06004963 RID: 18787 RVA: 0x001CC41C File Offset: 0x001CA61C
 	public void FinalizePoint(int x, int y, int z)
 	{
 		if (!SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer && base.CurrentValue != 1)
@@ -331,7 +331,7 @@ public class ObjectiveTreasureChest : BaseObjective
 		base.OwnerQuest.Position = this.position;
 	}
 
-	// Token: 0x06004945 RID: 18757 RVA: 0x001CBDE8 File Offset: 0x001C9FE8
+	// Token: 0x06004964 RID: 18788 RVA: 0x001CC810 File Offset: 0x001CAA10
 	public void FinalizePointFromServer(int _blocksPerReduction, Vector3i _chestPos, Vector3 _treasureOffset)
 	{
 		this.CurrentBlocksPerReduction = _blocksPerReduction;
@@ -364,7 +364,7 @@ public class ObjectiveTreasureChest : BaseObjective
 		this.offset = _treasureOffset;
 	}
 
-	// Token: 0x06004946 RID: 18758 RVA: 0x001CBFB8 File Offset: 0x001CA1B8
+	// Token: 0x06004965 RID: 18789 RVA: 0x001CC9E0 File Offset: 0x001CABE0
 	public override void Update(float updateTime)
 	{
 		if (this.projector == null)
@@ -512,7 +512,7 @@ public class ObjectiveTreasureChest : BaseObjective
 		}
 	}
 
-	// Token: 0x06004947 RID: 18759 RVA: 0x001CC5AC File Offset: 0x001CA7AC
+	// Token: 0x06004966 RID: 18790 RVA: 0x001CCFD4 File Offset: 0x001CB1D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleNavObjects(EntityPlayer player)
 	{
@@ -547,7 +547,7 @@ public class ObjectiveTreasureChest : BaseObjective
 		base.OwnerQuest.NavObject.ForceDisabled = false;
 	}
 
-	// Token: 0x06004948 RID: 18760 RVA: 0x001CC6EC File Offset: 0x001CA8EC
+	// Token: 0x06004967 RID: 18791 RVA: 0x001CD114 File Offset: 0x001CB314
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RadiusBoundsChanged()
 	{
@@ -563,7 +563,7 @@ public class ObjectiveTreasureChest : BaseObjective
 		this.ResetProjectorPosition(num);
 	}
 
-	// Token: 0x06004949 RID: 18761 RVA: 0x001CC764 File Offset: 0x001CA964
+	// Token: 0x06004968 RID: 18792 RVA: 0x001CD18C File Offset: 0x001CB38C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ResetProjectorPosition(float radius)
 	{
@@ -571,7 +571,7 @@ public class ObjectiveTreasureChest : BaseObjective
 		this.originPos = Origin.position;
 	}
 
-	// Token: 0x0600494A RID: 18762 RVA: 0x001CC7C4 File Offset: 0x001CA9C4
+	// Token: 0x06004969 RID: 18793 RVA: 0x001CD1EC File Offset: 0x001CB3EC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Current_ContainerOpened(Vector3i containerLocation, TEFeatureStorage lootTE, bool firstTimeTouched)
 	{
@@ -592,7 +592,7 @@ public class ObjectiveTreasureChest : BaseObjective
 		}
 	}
 
-	// Token: 0x0600494B RID: 18763 RVA: 0x001CC864 File Offset: 0x001CAA64
+	// Token: 0x0600496A RID: 18794 RVA: 0x001CD28C File Offset: 0x001CB48C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Current_BlockDestroy(Block block, Vector3i blockPos)
 	{
@@ -615,7 +615,7 @@ public class ObjectiveTreasureChest : BaseObjective
 		}
 	}
 
-	// Token: 0x0600494C RID: 18764 RVA: 0x001CC900 File Offset: 0x001CAB00
+	// Token: 0x0600496B RID: 18795 RVA: 0x001CD328 File Offset: 0x001CB528
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Current_ExplosionDetected(Vector3 pos, int entityID, float blockDamage)
 	{
@@ -634,7 +634,7 @@ public class ObjectiveTreasureChest : BaseObjective
 		}
 	}
 
-	// Token: 0x0600494D RID: 18765 RVA: 0x001CC9C8 File Offset: 0x001CABC8
+	// Token: 0x0600496C RID: 18796 RVA: 0x001CD3F0 File Offset: 0x001CB5F0
 	public bool AddToDestroyCount()
 	{
 		if (this.CurrentRadius != 0)
@@ -678,7 +678,7 @@ public class ObjectiveTreasureChest : BaseObjective
 		return false;
 	}
 
-	// Token: 0x0600494E RID: 18766 RVA: 0x001CCB98 File Offset: 0x001CAD98
+	// Token: 0x0600496D RID: 18797 RVA: 0x001CD5C0 File Offset: 0x001CB7C0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleParty()
 	{
@@ -695,7 +695,7 @@ public class ObjectiveTreasureChest : BaseObjective
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendToServer(NetPackageManager.GetPackage<NetPackageQuestObjectiveUpdate>().Setup(NetPackageQuestObjectiveUpdate.QuestObjectiveEventTypes.TreasureRadiusBreak, ownerPlayer.entityId, base.OwnerQuest.QuestCode), false);
 	}
 
-	// Token: 0x0600494F RID: 18767 RVA: 0x001CCC2C File Offset: 0x001CAE2C
+	// Token: 0x0600496E RID: 18798 RVA: 0x001CD654 File Offset: 0x001CB854
 	public override void Refresh()
 	{
 		bool flag = base.CurrentValue == 5;
@@ -706,7 +706,7 @@ public class ObjectiveTreasureChest : BaseObjective
 		}
 	}
 
-	// Token: 0x06004950 RID: 18768 RVA: 0x001CCC64 File Offset: 0x001CAE64
+	// Token: 0x0600496F RID: 18799 RVA: 0x001CD68C File Offset: 0x001CB88C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void CopyValues(BaseObjective objective)
 	{
@@ -730,7 +730,7 @@ public class ObjectiveTreasureChest : BaseObjective
 		objectiveTreasureChest.explosionEvent = this.explosionEvent;
 	}
 
-	// Token: 0x06004951 RID: 18769 RVA: 0x001CCD40 File Offset: 0x001CAF40
+	// Token: 0x06004970 RID: 18800 RVA: 0x001CD768 File Offset: 0x001CB968
 	public override BaseObjective Clone()
 	{
 		ObjectiveTreasureChest objectiveTreasureChest = new ObjectiveTreasureChest();
@@ -738,7 +738,7 @@ public class ObjectiveTreasureChest : BaseObjective
 		return objectiveTreasureChest;
 	}
 
-	// Token: 0x06004952 RID: 18770 RVA: 0x001CCD5C File Offset: 0x001CAF5C
+	// Token: 0x06004971 RID: 18801 RVA: 0x001CD784 File Offset: 0x001CB984
 	public override void ParseProperties(DynamicProperties properties)
 	{
 		base.ParseProperties(properties);
@@ -785,7 +785,7 @@ public class ObjectiveTreasureChest : BaseObjective
 		properties.ParseString(ObjectiveTreasureChest.PropExplosionEvent, ref this.explosionEvent);
 	}
 
-	// Token: 0x06004953 RID: 18771 RVA: 0x001CCF44 File Offset: 0x001CB144
+	// Token: 0x06004972 RID: 18802 RVA: 0x001CD96C File Offset: 0x001CBB6C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void InternalToParametersDictionary(ref Dictionary<string, object> parameters)
 	{
@@ -794,7 +794,7 @@ public class ObjectiveTreasureChest : BaseObjective
 		parameters.Add("destroyed_block_count", this.destroyCount);
 	}
 
-	// Token: 0x06004954 RID: 18772 RVA: 0x001CCFA4 File Offset: 0x001CB1A4
+	// Token: 0x06004973 RID: 18803 RVA: 0x001CD9CC File Offset: 0x001CBBCC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public GameObject CreateProjector()
 	{
@@ -808,7 +808,7 @@ public class ObjectiveTreasureChest : BaseObjective
 		return gameObject;
 	}
 
-	// Token: 0x06004955 RID: 18773 RVA: 0x001CD004 File Offset: 0x001CB204
+	// Token: 0x06004974 RID: 18804 RVA: 0x001CDA2C File Offset: 0x001CBC2C
 	public override void HandleCompleted()
 	{
 		base.HandleCompleted();
@@ -833,7 +833,7 @@ public class ObjectiveTreasureChest : BaseObjective
 		base.OwnerQuest.OwnerJournal.OwnerPlayer.FireEvent(MinEventTypes.onTreasureRadiusCompleted, true);
 	}
 
-	// Token: 0x06004956 RID: 18774 RVA: 0x001CD0DC File Offset: 0x001CB2DC
+	// Token: 0x06004975 RID: 18805 RVA: 0x001CDB04 File Offset: 0x001CBD04
 	public override void HandleFailed()
 	{
 		base.HandleFailed();
@@ -858,7 +858,7 @@ public class ObjectiveTreasureChest : BaseObjective
 		base.OwnerQuest.OwnerJournal.OwnerPlayer.FireEvent(MinEventTypes.onTreasureRadiusCompleted, true);
 	}
 
-	// Token: 0x06004957 RID: 18775 RVA: 0x001CD1B4 File Offset: 0x001CB3B4
+	// Token: 0x06004976 RID: 18806 RVA: 0x001CDBDC File Offset: 0x001CBDDC
 	public override void Read(PooledBinaryReader _br)
 	{
 		this.destroyCount = _br.ReadInt32();
@@ -866,14 +866,14 @@ public class ObjectiveTreasureChest : BaseObjective
 		this.lastRadius = this.CurrentRadius;
 	}
 
-	// Token: 0x06004958 RID: 18776 RVA: 0x001CD1DA File Offset: 0x001CB3DA
+	// Token: 0x06004977 RID: 18807 RVA: 0x001CDC02 File Offset: 0x001CBE02
 	public override void Write(PooledBinaryWriter _bw)
 	{
 		_bw.Write(this.destroyCount);
 		_bw.Write(this.CurrentRadius);
 	}
 
-	// Token: 0x06004959 RID: 18777 RVA: 0x001CD1F4 File Offset: 0x001CB3F4
+	// Token: 0x06004978 RID: 18808 RVA: 0x001CDC1C File Offset: 0x001CBE1C
 	public override string ParseBinding(string bindingName)
 	{
 		string id = this.ID;
@@ -928,183 +928,183 @@ public class ObjectiveTreasureChest : BaseObjective
 		return "";
 	}
 
-	// Token: 0x04003A58 RID: 14936
+	// Token: 0x04003A6A RID: 14954
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ObjectiveTreasureChest.ContainerTypes containerType;
 
-	// Token: 0x04003A59 RID: 14937
+	// Token: 0x04003A6B RID: 14955
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool positionSet;
 
-	// Token: 0x04003A5A RID: 14938
+	// Token: 0x04003A6C RID: 14956
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockValue expectedBlockValue;
 
-	// Token: 0x04003A5B RID: 14939
+	// Token: 0x04003A6D RID: 14957
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockValue altExpectedBlockValue;
 
-	// Token: 0x04003A5C RID: 14940
+	// Token: 0x04003A6E RID: 14958
 	public static int TreasureRadiusInitial = 9;
 
-	// Token: 0x04003A5D RID: 14941
+	// Token: 0x04003A6F RID: 14959
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float lastDistance = -1f;
 
-	// Token: 0x04003A5E RID: 14942
+	// Token: 0x04003A70 RID: 14960
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float distance = 50f;
 
-	// Token: 0x04003A5F RID: 14943
+	// Token: 0x04003A71 RID: 14961
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float currentDistance;
 
-	// Token: 0x04003A60 RID: 14944
+	// Token: 0x04003A72 RID: 14962
 	public int DefaultTreasureRadius = 9;
 
-	// Token: 0x04003A61 RID: 14945
+	// Token: 0x04003A73 RID: 14963
 	public int CurrentRadius = 9;
 
-	// Token: 0x04003A62 RID: 14946
+	// Token: 0x04003A74 RID: 14964
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string DirectNavObjectName = "";
 
-	// Token: 0x04003A63 RID: 14947
+	// Token: 0x04003A75 RID: 14965
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string altBlockName = "";
 
-	// Token: 0x04003A64 RID: 14948
+	// Token: 0x04003A76 RID: 14966
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string radiusReductionSound = "";
 
-	// Token: 0x04003A65 RID: 14949
+	// Token: 0x04003A77 RID: 14967
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string radiusReductionMessage = "ttTreasureRadiusReduced";
 
-	// Token: 0x04003A66 RID: 14950
+	// Token: 0x04003A78 RID: 14968
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int blocksPerReduction = 1;
 
-	// Token: 0x04003A67 RID: 14951
-	public int CurrentBlocksPerReduction = 1;
-
-	// Token: 0x04003A68 RID: 14952
-	[PublicizedFrom(EAccessModifier.Private)]
-	public int destroyCount;
-
-	// Token: 0x04003A69 RID: 14953
-	[PublicizedFrom(EAccessModifier.Private)]
-	public int lastRadius;
-
-	// Token: 0x04003A6A RID: 14954
-	[PublicizedFrom(EAccessModifier.Private)]
-	public float lastExplosionTime = -1f;
-
-	// Token: 0x04003A6B RID: 14955
-	[PublicizedFrom(EAccessModifier.Private)]
-	public float explosionEventDelay = 2f;
-
-	// Token: 0x04003A6C RID: 14956
-	[PublicizedFrom(EAccessModifier.Private)]
-	public string explosionEvent = "";
-
-	// Token: 0x04003A6D RID: 14957
-	public static string PropBlock = "block";
-
-	// Token: 0x04003A6E RID: 14958
-	public static string PropAltBlock = "alt_block";
-
-	// Token: 0x04003A6F RID: 14959
-	public static string PropDistance = "distance";
-
-	// Token: 0x04003A70 RID: 14960
-	public static string PropContainerType = "container_type";
-
-	// Token: 0x04003A71 RID: 14961
-	public static string PropDefaultRadius = "default_radius";
-
-	// Token: 0x04003A72 RID: 14962
-	public static string PropDirectNavObject = "direct_nav_object";
-
-	// Token: 0x04003A73 RID: 14963
-	public static string PropBlocksPerReduction = "blocks_per_reduction";
-
-	// Token: 0x04003A74 RID: 14964
-	public static string PropRadiusReductionSound = "radius_reduction_sound";
-
-	// Token: 0x04003A75 RID: 14965
-	public static string PropUseNearby = "use_nearby";
-
-	// Token: 0x04003A76 RID: 14966
-	public static string PropExplosionEventDelay = "explosion_event_delay";
-
-	// Token: 0x04003A77 RID: 14967
-	public static string PropExplosionEvent = "explosion_event";
-
-	// Token: 0x04003A78 RID: 14968
-	public static string PropRadiusReductionMessage = "radius_reduction_message";
-
 	// Token: 0x04003A79 RID: 14969
-	[PublicizedFrom(EAccessModifier.Private)]
-	public bool useNearby;
+	public int CurrentBlocksPerReduction = 1;
 
 	// Token: 0x04003A7A RID: 14970
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Vector3i neededContainerLocation = new Vector3i(-5000, -5000, -5000);
+	public int destroyCount;
 
 	// Token: 0x04003A7B RID: 14971
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Vector3 position;
+	public int lastRadius;
 
 	// Token: 0x04003A7C RID: 14972
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Vector3 originPos = Vector3.zero;
+	public float lastExplosionTime = -1f;
 
 	// Token: 0x04003A7D RID: 14973
 	[PublicizedFrom(EAccessModifier.Private)]
-	public bool positionAdjusted;
+	public float explosionEventDelay = 2f;
 
 	// Token: 0x04003A7E RID: 14974
 	[PublicizedFrom(EAccessModifier.Private)]
-	public NavObject directNavObject;
+	public string explosionEvent = "";
 
 	// Token: 0x04003A7F RID: 14975
+	public static string PropBlock = "block";
+
+	// Token: 0x04003A80 RID: 14976
+	public static string PropAltBlock = "alt_block";
+
+	// Token: 0x04003A81 RID: 14977
+	public static string PropDistance = "distance";
+
+	// Token: 0x04003A82 RID: 14978
+	public static string PropContainerType = "container_type";
+
+	// Token: 0x04003A83 RID: 14979
+	public static string PropDefaultRadius = "default_radius";
+
+	// Token: 0x04003A84 RID: 14980
+	public static string PropDirectNavObject = "direct_nav_object";
+
+	// Token: 0x04003A85 RID: 14981
+	public static string PropBlocksPerReduction = "blocks_per_reduction";
+
+	// Token: 0x04003A86 RID: 14982
+	public static string PropRadiusReductionSound = "radius_reduction_sound";
+
+	// Token: 0x04003A87 RID: 14983
+	public static string PropUseNearby = "use_nearby";
+
+	// Token: 0x04003A88 RID: 14984
+	public static string PropExplosionEventDelay = "explosion_event_delay";
+
+	// Token: 0x04003A89 RID: 14985
+	public static string PropExplosionEvent = "explosion_event";
+
+	// Token: 0x04003A8A RID: 14986
+	public static string PropRadiusReductionMessage = "radius_reduction_message";
+
+	// Token: 0x04003A8B RID: 14987
+	[PublicizedFrom(EAccessModifier.Private)]
+	public bool useNearby;
+
+	// Token: 0x04003A8C RID: 14988
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Vector3i neededContainerLocation = new Vector3i(-5000, -5000, -5000);
+
+	// Token: 0x04003A8D RID: 14989
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Vector3 position;
+
+	// Token: 0x04003A8E RID: 14990
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Vector3 originPos = Vector3.zero;
+
+	// Token: 0x04003A8F RID: 14991
+	[PublicizedFrom(EAccessModifier.Private)]
+	public bool positionAdjusted;
+
+	// Token: 0x04003A90 RID: 14992
+	[PublicizedFrom(EAccessModifier.Private)]
+	public NavObject directNavObject;
+
+	// Token: 0x04003A91 RID: 14993
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BoundaryProjectorTreasure projector;
 
-	// Token: 0x04003A80 RID: 14976
+	// Token: 0x04003A92 RID: 14994
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 offset;
 
-	// Token: 0x04003A81 RID: 14977
+	// Token: 0x04003A93 RID: 14995
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static GameObject prefabProjector;
 
-	// Token: 0x020009C5 RID: 2501
+	// Token: 0x020009C6 RID: 2502
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum ContainerTypes
 	{
-		// Token: 0x04003A83 RID: 14979
+		// Token: 0x04003A95 RID: 14997
 		TreasureChest,
-		// Token: 0x04003A84 RID: 14980
+		// Token: 0x04003A96 RID: 14998
 		Supplies
 	}
 
-	// Token: 0x020009C6 RID: 2502
+	// Token: 0x020009C7 RID: 2503
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum TreasureChestStates
 	{
-		// Token: 0x04003A86 RID: 14982
+		// Token: 0x04003A98 RID: 15000
 		NoPosition,
-		// Token: 0x04003A87 RID: 14983
+		// Token: 0x04003A99 RID: 15001
 		WaitingForPoint,
-		// Token: 0x04003A88 RID: 14984
+		// Token: 0x04003A9A RID: 15002
 		TryCreate,
-		// Token: 0x04003A89 RID: 14985
+		// Token: 0x04003A9B RID: 15003
 		ValidateCreation,
-		// Token: 0x04003A8A RID: 14986
+		// Token: 0x04003A9C RID: 15004
 		Created,
-		// Token: 0x04003A8B RID: 14987
+		// Token: 0x04003A9D RID: 15005
 		Completed
 	}
 }

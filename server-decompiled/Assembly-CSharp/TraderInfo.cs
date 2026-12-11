@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x020008BB RID: 2235
+// Token: 0x020008BC RID: 2236
 public class TraderInfo
 {
-	// Token: 0x170006DC RID: 1756
-	// (get) Token: 0x0600402B RID: 16427 RVA: 0x0019385F File Offset: 0x00191A5F
-	// (set) Token: 0x0600402C RID: 16428 RVA: 0x00193866 File Offset: 0x00191A66
+	// Token: 0x170006DB RID: 1755
+	// (get) Token: 0x0600404A RID: 16458 RVA: 0x0019415B File Offset: 0x0019235B
+	// (set) Token: 0x0600404B RID: 16459 RVA: 0x00194162 File Offset: 0x00192362
 	public static float BuyMarkup
 	{
 		get
@@ -20,9 +20,9 @@ public class TraderInfo
 		}
 	}
 
-	// Token: 0x170006DD RID: 1757
-	// (get) Token: 0x0600402D RID: 16429 RVA: 0x0019386E File Offset: 0x00191A6E
-	// (set) Token: 0x0600402E RID: 16430 RVA: 0x00193875 File Offset: 0x00191A75
+	// Token: 0x170006DC RID: 1756
+	// (get) Token: 0x0600404C RID: 16460 RVA: 0x0019416A File Offset: 0x0019236A
+	// (set) Token: 0x0600404D RID: 16461 RVA: 0x00194171 File Offset: 0x00192371
 	public static float SellMarkdown
 	{
 		get
@@ -35,9 +35,9 @@ public class TraderInfo
 		}
 	}
 
-	// Token: 0x170006DE RID: 1758
-	// (get) Token: 0x0600402F RID: 16431 RVA: 0x0019387D File Offset: 0x00191A7D
-	// (set) Token: 0x06004030 RID: 16432 RVA: 0x00193884 File Offset: 0x00191A84
+	// Token: 0x170006DD RID: 1757
+	// (get) Token: 0x0600404E RID: 16462 RVA: 0x00194179 File Offset: 0x00192379
+	// (set) Token: 0x0600404F RID: 16463 RVA: 0x00194180 File Offset: 0x00192380
 	public static float QualityMinMod
 	{
 		get
@@ -50,9 +50,9 @@ public class TraderInfo
 		}
 	}
 
-	// Token: 0x170006DF RID: 1759
-	// (get) Token: 0x06004031 RID: 16433 RVA: 0x0019388C File Offset: 0x00191A8C
-	// (set) Token: 0x06004032 RID: 16434 RVA: 0x00193893 File Offset: 0x00191A93
+	// Token: 0x170006DE RID: 1758
+	// (get) Token: 0x06004050 RID: 16464 RVA: 0x00194188 File Offset: 0x00192388
+	// (set) Token: 0x06004051 RID: 16465 RVA: 0x0019418F File Offset: 0x0019238F
 	public static float QualityMaxMod
 	{
 		get
@@ -65,14 +65,14 @@ public class TraderInfo
 		}
 	}
 
-	// Token: 0x170006E0 RID: 1760
-	// (get) Token: 0x06004033 RID: 16435 RVA: 0x0019389B File Offset: 0x00191A9B
-	// (set) Token: 0x06004034 RID: 16436 RVA: 0x001938A2 File Offset: 0x00191AA2
+	// Token: 0x170006DF RID: 1759
+	// (get) Token: 0x06004052 RID: 16466 RVA: 0x00194197 File Offset: 0x00192397
+	// (set) Token: 0x06004053 RID: 16467 RVA: 0x0019419E File Offset: 0x0019239E
 	public static string CurrencyItem { get; set; }
 
-	// Token: 0x170006E1 RID: 1761
-	// (get) Token: 0x06004035 RID: 16437 RVA: 0x001938AA File Offset: 0x00191AAA
-	// (set) Token: 0x06004036 RID: 16438 RVA: 0x001938E8 File Offset: 0x00191AE8
+	// Token: 0x170006E0 RID: 1760
+	// (get) Token: 0x06004054 RID: 16468 RVA: 0x001941A6 File Offset: 0x001923A6
+	// (set) Token: 0x06004055 RID: 16469 RVA: 0x001941E4 File Offset: 0x001923E4
 	public int ResetInterval
 	{
 		get
@@ -100,9 +100,9 @@ public class TraderInfo
 		}
 	}
 
-	// Token: 0x170006E2 RID: 1762
-	// (get) Token: 0x06004037 RID: 16439 RVA: 0x001938F1 File Offset: 0x00191AF1
-	// (set) Token: 0x06004038 RID: 16440 RVA: 0x0019392F File Offset: 0x00191B2F
+	// Token: 0x170006E1 RID: 1761
+	// (get) Token: 0x06004056 RID: 16470 RVA: 0x001941ED File Offset: 0x001923ED
+	// (set) Token: 0x06004057 RID: 16471 RVA: 0x0019422B File Offset: 0x0019242B
 	public int ResetIntervalInTicks
 	{
 		get
@@ -130,9 +130,9 @@ public class TraderInfo
 		}
 	}
 
-	// Token: 0x170006E3 RID: 1763
-	// (get) Token: 0x06004039 RID: 16441 RVA: 0x00193938 File Offset: 0x00191B38
-	// (set) Token: 0x0600403A RID: 16442 RVA: 0x00193940 File Offset: 0x00191B40
+	// Token: 0x170006E2 RID: 1762
+	// (get) Token: 0x06004058 RID: 16472 RVA: 0x00194234 File Offset: 0x00192434
+	// (set) Token: 0x06004059 RID: 16473 RVA: 0x0019423C File Offset: 0x0019243C
 	public static TraderInfo.TraderHourPresets TraderHoursPreset
 	{
 		get
@@ -177,8 +177,8 @@ public class TraderInfo
 		}
 	}
 
-	// Token: 0x170006E4 RID: 1764
-	// (get) Token: 0x0600403B RID: 16443 RVA: 0x00193A48 File Offset: 0x00191C48
+	// Token: 0x170006E3 RID: 1763
+	// (get) Token: 0x0600405A RID: 16474 RVA: 0x00194344 File Offset: 0x00192544
 	public int RentTimeInSeconds
 	{
 		get
@@ -187,8 +187,8 @@ public class TraderInfo
 		}
 	}
 
-	// Token: 0x170006E5 RID: 1765
-	// (get) Token: 0x0600403C RID: 16444 RVA: 0x00193A5B File Offset: 0x00191C5B
+	// Token: 0x170006E4 RID: 1764
+	// (get) Token: 0x0600405B RID: 16475 RVA: 0x00194357 File Offset: 0x00192557
 	public int RentTimeInTicks
 	{
 		get
@@ -197,7 +197,7 @@ public class TraderInfo
 		}
 	}
 
-	// Token: 0x0600403D RID: 16445 RVA: 0x00193A69 File Offset: 0x00191C69
+	// Token: 0x0600405C RID: 16476 RVA: 0x00194365 File Offset: 0x00192565
 	public ulong GetOpenTime()
 	{
 		if (TraderInfo.traderHoursPreset != TraderInfo.TraderHourPresets.Default)
@@ -207,7 +207,7 @@ public class TraderInfo
 		return this.OpenTime;
 	}
 
-	// Token: 0x0600403E RID: 16446 RVA: 0x00193A7E File Offset: 0x00191C7E
+	// Token: 0x0600405D RID: 16477 RVA: 0x0019437A File Offset: 0x0019257A
 	public ulong GetCloseTime()
 	{
 		if (TraderInfo.traderHoursPreset != TraderInfo.TraderHourPresets.Default)
@@ -217,7 +217,7 @@ public class TraderInfo
 		return this.CloseTime;
 	}
 
-	// Token: 0x0600403F RID: 16447 RVA: 0x00193A93 File Offset: 0x00191C93
+	// Token: 0x0600405E RID: 16478 RVA: 0x0019438F File Offset: 0x0019258F
 	public ulong GetWarningTime()
 	{
 		if (TraderInfo.traderHoursPreset != TraderInfo.TraderHourPresets.Default)
@@ -227,8 +227,8 @@ public class TraderInfo
 		return this.WarningTime;
 	}
 
-	// Token: 0x170006E6 RID: 1766
-	// (get) Token: 0x06004040 RID: 16448 RVA: 0x00193AA8 File Offset: 0x00191CA8
+	// Token: 0x170006E5 RID: 1765
+	// (get) Token: 0x0600405F RID: 16479 RVA: 0x001943A4 File Offset: 0x001925A4
 	public bool IsOpen
 	{
 		get
@@ -257,8 +257,8 @@ public class TraderInfo
 		}
 	}
 
-	// Token: 0x170006E7 RID: 1767
-	// (get) Token: 0x06004041 RID: 16449 RVA: 0x00193B7C File Offset: 0x00191D7C
+	// Token: 0x170006E6 RID: 1766
+	// (get) Token: 0x06004060 RID: 16480 RVA: 0x00194478 File Offset: 0x00192678
 	public bool IsTraderActivitiesOpen
 	{
 		get
@@ -278,8 +278,8 @@ public class TraderInfo
 		}
 	}
 
-	// Token: 0x170006E8 RID: 1768
-	// (get) Token: 0x06004042 RID: 16450 RVA: 0x00193BE4 File Offset: 0x00191DE4
+	// Token: 0x170006E7 RID: 1767
+	// (get) Token: 0x06004061 RID: 16481 RVA: 0x001944E0 File Offset: 0x001926E0
 	public bool ShouldPlayOpenSound
 	{
 		get
@@ -303,8 +303,8 @@ public class TraderInfo
 		}
 	}
 
-	// Token: 0x170006E9 RID: 1769
-	// (get) Token: 0x06004043 RID: 16451 RVA: 0x00193C58 File Offset: 0x00191E58
+	// Token: 0x170006E8 RID: 1768
+	// (get) Token: 0x06004062 RID: 16482 RVA: 0x00194554 File Offset: 0x00192754
 	public bool ShouldPlayCloseSound
 	{
 		get
@@ -319,8 +319,8 @@ public class TraderInfo
 		}
 	}
 
-	// Token: 0x170006EA RID: 1770
-	// (get) Token: 0x06004044 RID: 16452 RVA: 0x00193CB8 File Offset: 0x00191EB8
+	// Token: 0x170006E9 RID: 1769
+	// (get) Token: 0x06004063 RID: 16483 RVA: 0x001945B4 File Offset: 0x001927B4
 	public bool IsWarningTime
 	{
 		get
@@ -348,27 +348,27 @@ public class TraderInfo
 		}
 	}
 
-	// Token: 0x06004046 RID: 16454 RVA: 0x00193DEB File Offset: 0x00191FEB
+	// Token: 0x06004065 RID: 16485 RVA: 0x001946E7 File Offset: 0x001928E7
 	public static void InitStatic()
 	{
 		TraderInfo.traderInfoList = new TraderInfo[256];
 		TraderInfo.traderItemGroups = new Dictionary<string, TraderInfo.TraderItemGroup>();
 	}
 
-	// Token: 0x06004047 RID: 16455 RVA: 0x00193E06 File Offset: 0x00192006
+	// Token: 0x06004066 RID: 16486 RVA: 0x00194702 File Offset: 0x00192902
 	public void Init()
 	{
 		TraderInfo.traderInfoList[this.Id] = this;
 	}
 
-	// Token: 0x06004048 RID: 16456 RVA: 0x00193E15 File Offset: 0x00192015
+	// Token: 0x06004067 RID: 16487 RVA: 0x00194711 File Offset: 0x00192911
 	public static void Cleanup()
 	{
 		TraderInfo.traderInfoList = null;
 		TraderInfo.traderItemGroups = null;
 	}
 
-	// Token: 0x06004049 RID: 16457 RVA: 0x00193E23 File Offset: 0x00192023
+	// Token: 0x06004068 RID: 16488 RVA: 0x0019471F File Offset: 0x0019291F
 	public static string GetNextTraderTime()
 	{
 		if (TraderInfo.traderDisplayInfo == null)
@@ -383,7 +383,7 @@ public class TraderInfo
 		return TraderInfo.traderDisplayInfo.GetTimeText();
 	}
 
-	// Token: 0x0600404A RID: 16458 RVA: 0x00193E58 File Offset: 0x00192058
+	// Token: 0x06004069 RID: 16489 RVA: 0x00194754 File Offset: 0x00192954
 	public static string GetNextTraderText()
 	{
 		if (TraderInfo.traderDisplayInfo == null)
@@ -398,7 +398,7 @@ public class TraderInfo
 		return TraderInfo.traderDisplayInfo.GetTimeTitle();
 	}
 
-	// Token: 0x0600404B RID: 16459 RVA: 0x00193E90 File Offset: 0x00192090
+	// Token: 0x0600406A RID: 16490 RVA: 0x0019478C File Offset: 0x0019298C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void applyRandomDegradation(ref ItemValue _itemValue)
 	{
@@ -412,7 +412,7 @@ public class TraderInfo
 		_itemValue.UseTimes = (float)((int)((float)maxUseTimes * num));
 	}
 
-	// Token: 0x0600404C RID: 16460 RVA: 0x00193EF4 File Offset: 0x001920F4
+	// Token: 0x0600406B RID: 16491 RVA: 0x001947F0 File Offset: 0x001929F0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void applyQuality(ref ItemValue _itemValue, int minQuality = 1, int maxQuality = 6)
 	{
@@ -422,7 +422,7 @@ public class TraderInfo
 		}
 	}
 
-	// Token: 0x0600404D RID: 16461 RVA: 0x00193F48 File Offset: 0x00192148
+	// Token: 0x0600406C RID: 16492 RVA: 0x00194844 File Offset: 0x00192A44
 	public List<ItemStack> Spawn(GameRandom random)
 	{
 		List<ItemStack> list = new List<ItemStack>();
@@ -430,7 +430,7 @@ public class TraderInfo
 		return list;
 	}
 
-	// Token: 0x0600404E RID: 16462 RVA: 0x00193F6C File Offset: 0x0019216C
+	// Token: 0x0600406D RID: 16493 RVA: 0x00194868 File Offset: 0x00192A68
 	public List<ItemStack> SpawnTierGroup(GameRandom random, int tierGroupIndex)
 	{
 		List<ItemStack> list = new List<ItemStack>();
@@ -440,7 +440,7 @@ public class TraderInfo
 		return list;
 	}
 
-	// Token: 0x0600404F RID: 16463 RVA: 0x00193FC8 File Offset: 0x001921C8
+	// Token: 0x0600406E RID: 16494 RVA: 0x001948C4 File Offset: 0x00192AC4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SpawnItem(GameRandom random, TraderInfo.TraderItemEntry template, ItemValue item, int countToSpawn, List<ItemStack> spawnedItems)
 	{
@@ -546,7 +546,7 @@ public class TraderInfo
 		spawnedItems.Add(itemStack2);
 	}
 
-	// Token: 0x06004050 RID: 16464 RVA: 0x00194220 File Offset: 0x00192420
+	// Token: 0x0600406F RID: 16495 RVA: 0x00194B1C File Offset: 0x00192D1C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int RandomSpawnCount(GameRandom random, int min, int max)
 	{
@@ -572,7 +572,7 @@ public class TraderInfo
 		return num2;
 	}
 
-	// Token: 0x06004051 RID: 16465 RVA: 0x00194270 File Offset: 0x00192470
+	// Token: 0x06004070 RID: 16496 RVA: 0x00194B6C File Offset: 0x00192D6C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SpawnAllItemsFromList(GameRandom random, List<TraderInfo.TraderItemEntry> itemSet, List<ItemStack> spawnedItems)
 	{
@@ -593,7 +593,7 @@ public class TraderInfo
 		}
 	}
 
-	// Token: 0x06004052 RID: 16466 RVA: 0x00194304 File Offset: 0x00192504
+	// Token: 0x06004071 RID: 16497 RVA: 0x00194C00 File Offset: 0x00192E00
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SpawnItemsFromGroup(GameRandom random, TraderInfo.TraderItemGroup group, int numToSpawn, List<ItemStack> spawnedItems, bool uniqueOnly)
 	{
@@ -609,7 +609,7 @@ public class TraderInfo
 		}
 	}
 
-	// Token: 0x06004053 RID: 16467 RVA: 0x00194358 File Offset: 0x00192558
+	// Token: 0x06004072 RID: 16498 RVA: 0x00194C54 File Offset: 0x00192E54
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SpawnLootItemsFromList(GameRandom random, List<TraderInfo.TraderItemEntry> itemSet, int numToSpawn, List<ItemStack> spawnedItems, List<int> usedIndices)
 	{
@@ -664,288 +664,288 @@ public class TraderInfo
 		}
 	}
 
-	// Token: 0x0400340F RID: 13327
+	// Token: 0x04003421 RID: 13345
 	public static TraderInfo[] traderInfoList;
 
-	// Token: 0x04003410 RID: 13328
+	// Token: 0x04003422 RID: 13346
 	public static Dictionary<string, TraderInfo.TraderItemGroup> traderItemGroups;
 
-	// Token: 0x04003411 RID: 13329
+	// Token: 0x04003423 RID: 13347
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float buyMarkup;
 
-	// Token: 0x04003412 RID: 13330
+	// Token: 0x04003424 RID: 13348
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float sellMarkdown;
 
-	// Token: 0x04003413 RID: 13331
+	// Token: 0x04003425 RID: 13349
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float qualityMinMod;
 
-	// Token: 0x04003414 RID: 13332
+	// Token: 0x04003426 RID: 13350
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float qualityMaxMod;
 
-	// Token: 0x04003416 RID: 13334
+	// Token: 0x04003428 RID: 13352
 	public int Id;
 
-	// Token: 0x04003417 RID: 13335
+	// Token: 0x04003429 RID: 13353
 	public float SalesMarkup;
 
-	// Token: 0x04003418 RID: 13336
+	// Token: 0x0400342A RID: 13354
 	public static bool TraderDialog = true;
 
-	// Token: 0x04003419 RID: 13337
+	// Token: 0x0400342B RID: 13355
 	public static int GlobalResetInterval = -1;
 
-	// Token: 0x0400341A RID: 13338
+	// Token: 0x0400342C RID: 13356
 	public static int GlobalResetIntervalInTicks = -1;
 
-	// Token: 0x0400341B RID: 13339
+	// Token: 0x0400342D RID: 13357
 	public static int VendingResetInterval = -1;
 
-	// Token: 0x0400341C RID: 13340
+	// Token: 0x0400342E RID: 13358
 	public static int VendingResetIntervalInTicks = -1;
 
-	// Token: 0x0400341D RID: 13341
+	// Token: 0x0400342F RID: 13359
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int resetInterval = 1;
 
-	// Token: 0x0400341E RID: 13342
+	// Token: 0x04003430 RID: 13360
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int resetIntervalInTicks = 24000;
 
-	// Token: 0x0400341F RID: 13343
+	// Token: 0x04003431 RID: 13361
 	public int MaxItems = 50;
 
-	// Token: 0x04003420 RID: 13344
+	// Token: 0x04003432 RID: 13362
 	public int minCount;
 
-	// Token: 0x04003421 RID: 13345
+	// Token: 0x04003433 RID: 13363
 	public int maxCount;
 
-	// Token: 0x04003422 RID: 13346
+	// Token: 0x04003434 RID: 13364
 	public bool AllowBuy = true;
 
-	// Token: 0x04003423 RID: 13347
+	// Token: 0x04003435 RID: 13365
 	public bool AllowSell = true;
 
-	// Token: 0x04003424 RID: 13348
+	// Token: 0x04003436 RID: 13366
 	public bool IsVendingMachine;
 
-	// Token: 0x04003425 RID: 13349
+	// Token: 0x04003437 RID: 13367
 	public float OverrideBuyMarkup = -1f;
 
-	// Token: 0x04003426 RID: 13350
+	// Token: 0x04003438 RID: 13368
 	public float OverrideSellMarkdown = -1f;
 
-	// Token: 0x04003427 RID: 13351
+	// Token: 0x04003439 RID: 13369
 	public bool UseOpenHours;
 
-	// Token: 0x04003428 RID: 13352
+	// Token: 0x0400343A RID: 13370
 	public ulong OpenTime;
 
-	// Token: 0x04003429 RID: 13353
+	// Token: 0x0400343B RID: 13371
 	public ulong CloseTime;
 
-	// Token: 0x0400342A RID: 13354
+	// Token: 0x0400343C RID: 13372
 	public ulong WarningTime;
 
-	// Token: 0x0400342B RID: 13355
+	// Token: 0x0400343D RID: 13373
 	public bool PlayerOwned;
 
-	// Token: 0x0400342C RID: 13356
+	// Token: 0x0400343E RID: 13374
 	public bool Rentable;
 
-	// Token: 0x0400342D RID: 13357
+	// Token: 0x0400343F RID: 13375
 	public int RentCost;
 
-	// Token: 0x0400342E RID: 13358
+	// Token: 0x04003440 RID: 13376
 	public int RentTimeInDays;
 
-	// Token: 0x0400342F RID: 13359
+	// Token: 0x04003441 RID: 13377
 	public static int TraderMaxTier = 6;
 
-	// Token: 0x04003430 RID: 13360
+	// Token: 0x04003442 RID: 13378
 	public static int TraderBuyLimit = 3;
 
-	// Token: 0x04003431 RID: 13361
+	// Token: 0x04003443 RID: 13379
 	public static float TraderItemAbundance = 1f;
 
-	// Token: 0x04003432 RID: 13362
+	// Token: 0x04003444 RID: 13380
 	public static float VendingItemAbundance = 1f;
 
-	// Token: 0x04003433 RID: 13363
+	// Token: 0x04003445 RID: 13381
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool lastClosedBM;
 
-	// Token: 0x04003434 RID: 13364
+	// Token: 0x04003446 RID: 13382
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static TraderInfo.TraderHourPresets traderHoursPreset;
 
-	// Token: 0x04003435 RID: 13365
+	// Token: 0x04003447 RID: 13383
 	public static TraderInfo.TraderDaysPresets TraderDayPreset;
 
-	// Token: 0x04003436 RID: 13366
+	// Token: 0x04003448 RID: 13384
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static ulong GlobalOpenTime;
 
-	// Token: 0x04003437 RID: 13367
+	// Token: 0x04003449 RID: 13385
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static ulong GlobalCloseTime;
 
-	// Token: 0x04003438 RID: 13368
+	// Token: 0x0400344A RID: 13386
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static ulong GlobalWarningTime;
 
-	// Token: 0x04003439 RID: 13369
+	// Token: 0x0400344B RID: 13387
 	public List<TraderInfo.TierItemGroup> TierItemGroups = new List<TraderInfo.TierItemGroup>();
 
-	// Token: 0x0400343A RID: 13370
+	// Token: 0x0400344C RID: 13388
 	public List<TraderInfo.TraderItemEntry> traderItems = new List<TraderInfo.TraderItemEntry>();
 
-	// Token: 0x0400343B RID: 13371
+	// Token: 0x0400344D RID: 13389
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float lastTime = 0f;
 
-	// Token: 0x0400343C RID: 13372
+	// Token: 0x0400344E RID: 13390
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static TraderInfo.TraderDisplayInfo traderDisplayInfo = null;
 
-	// Token: 0x020008BC RID: 2236
+	// Token: 0x020008BD RID: 2237
 	public enum TraderHourPresets
 	{
-		// Token: 0x0400343E RID: 13374
+		// Token: 0x04003450 RID: 13392
 		Default,
-		// Token: 0x0400343F RID: 13375
+		// Token: 0x04003451 RID: 13393
 		MorningOnly,
-		// Token: 0x04003440 RID: 13376
+		// Token: 0x04003452 RID: 13394
 		MidDayOnly,
-		// Token: 0x04003441 RID: 13377
+		// Token: 0x04003453 RID: 13395
 		EveningOnly,
-		// Token: 0x04003442 RID: 13378
+		// Token: 0x04003454 RID: 13396
 		NightOnly,
-		// Token: 0x04003443 RID: 13379
+		// Token: 0x04003455 RID: 13397
 		OnlyClosedOnBM,
-		// Token: 0x04003444 RID: 13380
+		// Token: 0x04003456 RID: 13398
 		AlwaysOpen
 	}
 
-	// Token: 0x020008BD RID: 2237
+	// Token: 0x020008BE RID: 2238
 	public enum TraderDaysPresets
 	{
-		// Token: 0x04003446 RID: 13382
+		// Token: 0x04003458 RID: 13400
 		Default,
-		// Token: 0x04003447 RID: 13383
+		// Token: 0x04003459 RID: 13401
 		Everyday,
-		// Token: 0x04003448 RID: 13384
+		// Token: 0x0400345A RID: 13402
 		EveryOtherDay,
-		// Token: 0x04003449 RID: 13385
+		// Token: 0x0400345B RID: 13403
 		EveryThreeDays,
-		// Token: 0x0400344A RID: 13386
+		// Token: 0x0400345C RID: 13404
 		EveryFourDays,
-		// Token: 0x0400344B RID: 13387
+		// Token: 0x0400345D RID: 13405
 		EveryFiveDays
 	}
 
-	// Token: 0x020008BE RID: 2238
+	// Token: 0x020008BF RID: 2239
 	public class TraderItem
 	{
-		// Token: 0x0400344C RID: 13388
+		// Token: 0x0400345E RID: 13406
 		public ItemValue itemValue;
 	}
 
-	// Token: 0x020008BF RID: 2239
+	// Token: 0x020008C0 RID: 2240
 	public class TraderItemGroup
 	{
-		// Token: 0x0400344D RID: 13389
+		// Token: 0x0400345F RID: 13407
 		public string name;
 
-		// Token: 0x0400344E RID: 13390
+		// Token: 0x04003460 RID: 13408
 		public int minCount;
 
-		// Token: 0x0400344F RID: 13391
+		// Token: 0x04003461 RID: 13409
 		public int maxCount;
 
-		// Token: 0x04003450 RID: 13392
+		// Token: 0x04003462 RID: 13410
 		public int minQuality = -1;
 
-		// Token: 0x04003451 RID: 13393
+		// Token: 0x04003463 RID: 13411
 		public int maxQuality = -1;
 
-		// Token: 0x04003452 RID: 13394
+		// Token: 0x04003464 RID: 13412
 		public string[] modsToInstall;
 
-		// Token: 0x04003453 RID: 13395
+		// Token: 0x04003465 RID: 13413
 		public float modChance = 1f;
 
-		// Token: 0x04003454 RID: 13396
+		// Token: 0x04003466 RID: 13414
 		public bool uniqueOnly;
 
-		// Token: 0x04003455 RID: 13397
+		// Token: 0x04003467 RID: 13415
 		public List<TraderInfo.TraderItemEntry> items = new List<TraderInfo.TraderItemEntry>();
 	}
 
-	// Token: 0x020008C0 RID: 2240
+	// Token: 0x020008C1 RID: 2241
 	public class TraderItemEntry
 	{
-		// Token: 0x04003456 RID: 13398
+		// Token: 0x04003468 RID: 13416
 		public int minCount;
 
-		// Token: 0x04003457 RID: 13399
+		// Token: 0x04003469 RID: 13417
 		public int maxCount;
 
-		// Token: 0x04003458 RID: 13400
+		// Token: 0x0400346A RID: 13418
 		public int minQuality;
 
-		// Token: 0x04003459 RID: 13401
+		// Token: 0x0400346B RID: 13419
 		public int maxQuality;
 
-		// Token: 0x0400345A RID: 13402
+		// Token: 0x0400346C RID: 13420
 		public float prob;
 
-		// Token: 0x0400345B RID: 13403
+		// Token: 0x0400346D RID: 13421
 		public string[] modsToInstall;
 
-		// Token: 0x0400345C RID: 13404
+		// Token: 0x0400346E RID: 13422
 		public float modChance = 1f;
 
-		// Token: 0x0400345D RID: 13405
+		// Token: 0x0400346F RID: 13423
 		public bool uniqueOnly;
 
-		// Token: 0x0400345E RID: 13406
+		// Token: 0x04003470 RID: 13424
 		public TraderInfo.TraderItem item;
 
-		// Token: 0x0400345F RID: 13407
+		// Token: 0x04003471 RID: 13425
 		public TraderInfo.TraderItemGroup group;
 
-		// Token: 0x04003460 RID: 13408
+		// Token: 0x04003472 RID: 13426
 		public TraderInfo.TraderItemGroup parentGroup;
 	}
 
-	// Token: 0x020008C1 RID: 2241
+	// Token: 0x020008C2 RID: 2242
 	public class TierItemGroup
 	{
-		// Token: 0x04003461 RID: 13409
+		// Token: 0x04003473 RID: 13427
 		public int minLevel;
 
-		// Token: 0x04003462 RID: 13410
+		// Token: 0x04003474 RID: 13428
 		public int maxLevel;
 
-		// Token: 0x04003463 RID: 13411
+		// Token: 0x04003475 RID: 13429
 		public int minCount;
 
-		// Token: 0x04003464 RID: 13412
+		// Token: 0x04003476 RID: 13430
 		public int maxCount;
 
-		// Token: 0x04003465 RID: 13413
+		// Token: 0x04003477 RID: 13431
 		public List<TraderInfo.TraderItemEntry> traderItems = new List<TraderInfo.TraderItemEntry>();
 	}
 
-	// Token: 0x020008C2 RID: 2242
+	// Token: 0x020008C3 RID: 2243
 	public class TraderDisplayInfo
 	{
-		// Token: 0x0600405A RID: 16474 RVA: 0x00194534 File Offset: 0x00192734
+		// Token: 0x06004079 RID: 16505 RVA: 0x00194E30 File Offset: 0x00193030
 		public void Refresh()
 		{
 			if (GameManager.Instance.World == null)
@@ -979,7 +979,7 @@ public class TraderInfo
 			}
 		}
 
-		// Token: 0x0600405B RID: 16475 RVA: 0x0019462B File Offset: 0x0019282B
+		// Token: 0x0600407A RID: 16506 RVA: 0x00194F27 File Offset: 0x00193127
 		public string GetTimeTitle()
 		{
 			if (!this.IsOpen)
@@ -989,7 +989,7 @@ public class TraderInfo
 			return "Closes at";
 		}
 
-		// Token: 0x0600405C RID: 16476 RVA: 0x00194640 File Offset: 0x00192840
+		// Token: 0x0600407B RID: 16507 RVA: 0x00194F3C File Offset: 0x0019313C
 		public string GetTimeText()
 		{
 			if (!this.IsOpen)
@@ -999,26 +999,26 @@ public class TraderInfo
 			return this.CloseTimeText;
 		}
 
-		// Token: 0x04003466 RID: 13414
+		// Token: 0x04003478 RID: 13432
 		public ulong OpenTime;
 
-		// Token: 0x04003467 RID: 13415
+		// Token: 0x04003479 RID: 13433
 		public ulong CloseTime;
 
-		// Token: 0x04003468 RID: 13416
+		// Token: 0x0400347A RID: 13434
 		public string OpenTimeText;
 
-		// Token: 0x04003469 RID: 13417
+		// Token: 0x0400347B RID: 13435
 		public string CloseTimeText;
 
-		// Token: 0x0400346A RID: 13418
+		// Token: 0x0400347C RID: 13436
 		public bool IsOpen;
 
-		// Token: 0x0400346B RID: 13419
+		// Token: 0x0400347D RID: 13437
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float lastUpdate;
 
-		// Token: 0x0400346C RID: 13420
+		// Token: 0x0400347E RID: 13438
 		[PublicizedFrom(EAccessModifier.Private)]
 		public TraderInfo info;
 	}

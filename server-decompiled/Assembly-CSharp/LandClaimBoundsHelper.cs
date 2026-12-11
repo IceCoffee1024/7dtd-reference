@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02000551 RID: 1361
+// Token: 0x02000550 RID: 1360
 public static class LandClaimBoundsHelper
 {
-	// Token: 0x06002C56 RID: 11350 RVA: 0x00119D2C File Offset: 0x00117F2C
+	// Token: 0x06002C67 RID: 11367 RVA: 0x00119EBC File Offset: 0x001180BC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static LandClaimBoundsHelper.BoundsHelperEntry GetEntryFromList(Vector3 _worldPos)
 	{
@@ -19,7 +19,7 @@ public static class LandClaimBoundsHelper
 		return null;
 	}
 
-	// Token: 0x06002C57 RID: 11351 RVA: 0x00119D74 File Offset: 0x00117F74
+	// Token: 0x06002C68 RID: 11368 RVA: 0x00119F04 File Offset: 0x00118104
 	public static void RemoveBoundsHelper(Vector3 _worldPos)
 	{
 		Transform transform = null;
@@ -40,7 +40,7 @@ public static class LandClaimBoundsHelper
 		}
 	}
 
-	// Token: 0x06002C58 RID: 11352 RVA: 0x00119E08 File Offset: 0x00118008
+	// Token: 0x06002C69 RID: 11369 RVA: 0x00119F98 File Offset: 0x00118198
 	public static Transform GetBoundsHelper(Vector3 _worldPos)
 	{
 		if (LandClaimBoundsHelper.goRoot == null)
@@ -91,7 +91,7 @@ public static class LandClaimBoundsHelper
 		return transform;
 	}
 
-	// Token: 0x06002C59 RID: 11353 RVA: 0x00119FBC File Offset: 0x001181BC
+	// Token: 0x06002C6A RID: 11370 RVA: 0x0011A14C File Offset: 0x0011834C
 	public static void InitHelpers()
 	{
 		if (LandClaimBoundsHelper.goRoot == null)
@@ -103,7 +103,7 @@ public static class LandClaimBoundsHelper
 		}
 	}
 
-	// Token: 0x06002C5A RID: 11354 RVA: 0x0011A02C File Offset: 0x0011822C
+	// Token: 0x06002C6B RID: 11371 RVA: 0x0011A1BC File Offset: 0x001183BC
 	public static void CleanupHelpers()
 	{
 		for (int i = 0; i < LandClaimBoundsHelper.list.Count; i++)
@@ -114,25 +114,25 @@ public static class LandClaimBoundsHelper
 		LandClaimBoundsHelper.list.Clear();
 	}
 
-	// Token: 0x04002236 RID: 8758
+	// Token: 0x0400223B RID: 8763
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string landClaimBoundaryMaterialPath = "Materials/LandClaimBoundary";
 
-	// Token: 0x04002237 RID: 8759
+	// Token: 0x0400223C RID: 8764
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Transform goRoot;
 
-	// Token: 0x04002238 RID: 8760
+	// Token: 0x0400223D RID: 8765
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Transform goPool;
 
-	// Token: 0x04002239 RID: 8761
+	// Token: 0x0400223E RID: 8766
 	public static List<LandClaimBoundsHelper.BoundsHelperEntry> list = new List<LandClaimBoundsHelper.BoundsHelperEntry>();
 
-	// Token: 0x02000552 RID: 1362
+	// Token: 0x02000551 RID: 1361
 	public class BoundsHelperEntry
 	{
-		// Token: 0x06002C5C RID: 11356 RVA: 0x0011A089 File Offset: 0x00118289
+		// Token: 0x06002C6D RID: 11373 RVA: 0x0011A219 File Offset: 0x00118419
 		public BoundsHelperEntry(Vector3 _position, Transform _helper)
 		{
 			this.Position = _position;
@@ -140,23 +140,23 @@ public static class LandClaimBoundsHelper
 			Origin.OriginChanged = (Action<Vector3>)Delegate.Combine(Origin.OriginChanged, new Action<Vector3>(this.OnOriginChanged));
 		}
 
-		// Token: 0x06002C5D RID: 11357 RVA: 0x0011A0BF File Offset: 0x001182BF
+		// Token: 0x06002C6E RID: 11374 RVA: 0x0011A24F File Offset: 0x0011844F
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnOriginChanged(Vector3 _newOrigin)
 		{
 			this.Helper.localPosition = this.Position - Origin.position + new Vector3(0.5f, 0.5f, 0.5f);
 		}
 
-		// Token: 0x06002C5E RID: 11358 RVA: 0x0011A0F5 File Offset: 0x001182F5
+		// Token: 0x06002C6F RID: 11375 RVA: 0x0011A285 File Offset: 0x00118485
 		public void Remove()
 		{
 			Origin.OriginChanged = (Action<Vector3>)Delegate.Remove(Origin.OriginChanged, new Action<Vector3>(this.OnOriginChanged));
 		}
 
-		// Token: 0x0400223A RID: 8762
+		// Token: 0x0400223F RID: 8767
 		public Vector3 Position;
 
-		// Token: 0x0400223B RID: 8763
+		// Token: 0x04002240 RID: 8768
 		public Transform Helper;
 	}
 }

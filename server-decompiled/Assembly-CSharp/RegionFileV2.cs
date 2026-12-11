@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using System.IO;
 
-// Token: 0x02000BC6 RID: 3014
+// Token: 0x02000BC7 RID: 3015
 public class RegionFileV2 : RegionFileSectorBased
 {
-	// Token: 0x06005A8B RID: 23179 RVA: 0x0022EF48 File Offset: 0x0022D148
+	// Token: 0x06005AAB RID: 23211 RVA: 0x00230240 File Offset: 0x0022E440
 	public RegionFileV2(string _fullFilePath, int _rX, int _rZ, Stream _fileStream, int _version)
 		: base(_fullFilePath, _rX, _rZ, _version)
 	{
@@ -37,7 +37,7 @@ public class RegionFileV2 : RegionFileSectorBased
 		}
 	}
 
-	// Token: 0x06005A8C RID: 23180 RVA: 0x0022F028 File Offset: 0x0022D228
+	// Token: 0x06005AAC RID: 23212 RVA: 0x00230320 File Offset: 0x0022E520
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void initSectorInfo()
 	{
@@ -56,7 +56,7 @@ public class RegionFileV2 : RegionFileSectorBased
 		}
 	}
 
-	// Token: 0x06005A8D RID: 23181 RVA: 0x0022F06C File Offset: 0x0022D26C
+	// Token: 0x06005AAD RID: 23213 RVA: 0x00230364 File Offset: 0x0022E564
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int findFreeSectorOfSize(int _sectorLength)
 	{
@@ -77,7 +77,7 @@ public class RegionFileV2 : RegionFileSectorBased
 		return num2;
 	}
 
-	// Token: 0x06005A8E RID: 23182 RVA: 0x0022F108 File Offset: 0x0022D308
+	// Token: 0x06005AAE RID: 23214 RVA: 0x00230400 File Offset: 0x0022E600
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void SetLocationInfo(int _cX, int _cZ, short _sectorOffset, byte _sectorLength)
 	{
@@ -88,7 +88,7 @@ public class RegionFileV2 : RegionFileSectorBased
 		}
 	}
 
-	// Token: 0x06005A8F RID: 23183 RVA: 0x0022F158 File Offset: 0x0022D358
+	// Token: 0x06005AAF RID: 23215 RVA: 0x00230450 File Offset: 0x0022E650
 	public override void SaveHeaderData()
 	{
 		lock (this)
@@ -103,7 +103,7 @@ public class RegionFileV2 : RegionFileSectorBased
 		}
 	}
 
-	// Token: 0x06005A90 RID: 23184 RVA: 0x0022F1F0 File Offset: 0x0022D3F0
+	// Token: 0x06005AB0 RID: 23216 RVA: 0x002304E8 File Offset: 0x0022E6E8
 	public override void ReadData(int _cX, int _cZ, Stream _targetStream)
 	{
 		lock (this)
@@ -175,7 +175,7 @@ public class RegionFileV2 : RegionFileSectorBased
 		}
 	}
 
-	// Token: 0x06005A91 RID: 23185 RVA: 0x0022F45C File Offset: 0x0022D65C
+	// Token: 0x06005AB1 RID: 23217 RVA: 0x00230754 File Offset: 0x0022E954
 	public override void WriteData(int _cX, int _cZ, int _dataLength, byte _compression, byte[] _data, bool _saveHeaderToFile)
 	{
 		lock (this)
@@ -228,7 +228,7 @@ public class RegionFileV2 : RegionFileSectorBased
 		}
 	}
 
-	// Token: 0x06005A92 RID: 23186 RVA: 0x0022F6C8 File Offset: 0x0022D8C8
+	// Token: 0x06005AB2 RID: 23218 RVA: 0x002309C0 File Offset: 0x0022EBC0
 	public override void RemoveChunk(int _cX, int _cZ)
 	{
 		lock (this)
@@ -244,7 +244,7 @@ public class RegionFileV2 : RegionFileSectorBased
 		}
 	}
 
-	// Token: 0x06005A93 RID: 23187 RVA: 0x0022F728 File Offset: 0x0022D928
+	// Token: 0x06005AB3 RID: 23219 RVA: 0x00230A20 File Offset: 0x0022EC20
 	public override void OptimizeLayout()
 	{
 		lock (this)
@@ -288,7 +288,7 @@ public class RegionFileV2 : RegionFileSectorBased
 		}
 	}
 
-	// Token: 0x06005A94 RID: 23188 RVA: 0x0022F910 File Offset: 0x0022DB10
+	// Token: 0x06005AB4 RID: 23220 RVA: 0x00230C08 File Offset: 0x0022EE08
 	public override int ChunkCount()
 	{
 		int num = 0;
@@ -305,23 +305,23 @@ public class RegionFileV2 : RegionFileSectorBased
 		return num;
 	}
 
-	// Token: 0x0400466E RID: 18030
+	// Token: 0x0400467F RID: 18047
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly SortedDictionary<int, int> usedSectors = new SortedDictionary<int, int>();
 
-	// Token: 0x0400466F RID: 18031
+	// Token: 0x04004680 RID: 18048
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int ReservedSectors = 3;
 
-	// Token: 0x04004670 RID: 18032
+	// Token: 0x04004681 RID: 18049
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int ReservedBytesPerEntry = 16;
 
-	// Token: 0x04004671 RID: 18033
+	// Token: 0x04004682 RID: 18050
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly byte[] emptyBytes = new byte[4096];
 
-	// Token: 0x04004672 RID: 18034
+	// Token: 0x04004683 RID: 18051
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static MemoryStream optimizerMemoryStream = new MemoryStream(16789504);
 }

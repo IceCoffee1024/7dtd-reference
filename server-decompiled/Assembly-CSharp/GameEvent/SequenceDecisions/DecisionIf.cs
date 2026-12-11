@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceDecisions
 {
-	// Token: 0x020019B1 RID: 6577
+	// Token: 0x020019C3 RID: 6595
 	[Preserve]
 	public class DecisionIf : BaseDecision
 	{
-		// Token: 0x0600CA1E RID: 51742 RVA: 0x0049B93D File Offset: 0x00499B3D
+		// Token: 0x0600CA8E RID: 51854 RVA: 0x0049EC21 File Offset: 0x0049CE21
 		public override BaseAction.ActionCompleteStates OnPerformAction()
 		{
 			if (!this.runActions)
@@ -27,7 +27,7 @@ namespace GameEvent.SequenceDecisions
 			return BaseAction.ActionCompleteStates.InComplete;
 		}
 
-		// Token: 0x0600CA1F RID: 51743 RVA: 0x0049B970 File Offset: 0x00499B70
+		// Token: 0x0600CA8F RID: 51855 RVA: 0x0049EC54 File Offset: 0x0049CE54
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool CheckCondition()
 		{
@@ -61,14 +61,14 @@ namespace GameEvent.SequenceDecisions
 			return true;
 		}
 
-		// Token: 0x0600CA20 RID: 51744 RVA: 0x0049BA10 File Offset: 0x00499C10
+		// Token: 0x0600CA90 RID: 51856 RVA: 0x0049ECF4 File Offset: 0x0049CEF4
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
 			properties.ParseEnum<DecisionIf.ConditionTypes>(DecisionIf.PropConditionType, ref this.ConditionType);
 		}
 
-		// Token: 0x0600CA21 RID: 51745 RVA: 0x0049BA2A File Offset: 0x00499C2A
+		// Token: 0x0600CA91 RID: 51857 RVA: 0x0049ED0E File Offset: 0x0049CF0E
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -78,23 +78,23 @@ namespace GameEvent.SequenceDecisions
 			};
 		}
 
-		// Token: 0x0400980C RID: 38924
+		// Token: 0x04009877 RID: 39031
 		public DecisionIf.ConditionTypes ConditionType = DecisionIf.ConditionTypes.All;
 
-		// Token: 0x0400980D RID: 38925
+		// Token: 0x04009878 RID: 39032
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropConditionType = "condition_type";
 
-		// Token: 0x0400980E RID: 38926
+		// Token: 0x04009879 RID: 39033
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool runActions;
 
-		// Token: 0x020019B2 RID: 6578
+		// Token: 0x020019C4 RID: 6596
 		public enum ConditionTypes
 		{
-			// Token: 0x04009810 RID: 38928
+			// Token: 0x0400987B RID: 39035
 			Any,
-			// Token: 0x04009811 RID: 38929
+			// Token: 0x0400987C RID: 39036
 			All
 		}
 	}

@@ -5,8 +5,8 @@ using UnityEngine;
 [AddComponentMenu("NGUI/Examples/Equipment")]
 public class InvEquipment : MonoBehaviour
 {
-	// Token: 0x1700001C RID: 28
-	// (get) Token: 0x06000180 RID: 384 RVA: 0x0000F628 File Offset: 0x0000D828
+	// Token: 0x1700001B RID: 27
+	// (get) Token: 0x0600017F RID: 383 RVA: 0x0000F45C File Offset: 0x0000D65C
 	public InvGameItem[] equippedItems
 	{
 		get
@@ -15,7 +15,7 @@ public class InvEquipment : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06000181 RID: 385 RVA: 0x0000F630 File Offset: 0x0000D830
+	// Token: 0x06000180 RID: 384 RVA: 0x0000F464 File Offset: 0x0000D664
 	public InvGameItem Replace(InvBaseItem.Slot slot, InvGameItem item)
 	{
 		InvBaseItem invBaseItem = ((item != null) ? item.baseItem : null);
@@ -64,7 +64,7 @@ public class InvEquipment : MonoBehaviour
 		return invGameItem;
 	}
 
-	// Token: 0x06000182 RID: 386 RVA: 0x0000F730 File Offset: 0x0000D930
+	// Token: 0x06000181 RID: 385 RVA: 0x0000F564 File Offset: 0x0000D764
 	public InvGameItem Equip(InvGameItem item)
 	{
 		if (item != null)
@@ -79,7 +79,7 @@ public class InvEquipment : MonoBehaviour
 		return item;
 	}
 
-	// Token: 0x06000183 RID: 387 RVA: 0x0000F778 File Offset: 0x0000D978
+	// Token: 0x06000182 RID: 386 RVA: 0x0000F5AC File Offset: 0x0000D7AC
 	public InvGameItem Unequip(InvGameItem item)
 	{
 		if (item != null)
@@ -93,13 +93,13 @@ public class InvEquipment : MonoBehaviour
 		return item;
 	}
 
-	// Token: 0x06000184 RID: 388 RVA: 0x0000F7A1 File Offset: 0x0000D9A1
+	// Token: 0x06000183 RID: 387 RVA: 0x0000F5D5 File Offset: 0x0000D7D5
 	public InvGameItem Unequip(InvBaseItem.Slot slot)
 	{
 		return this.Replace(slot, null);
 	}
 
-	// Token: 0x06000185 RID: 389 RVA: 0x0000F7AC File Offset: 0x0000D9AC
+	// Token: 0x06000184 RID: 388 RVA: 0x0000F5E0 File Offset: 0x0000D7E0
 	public bool HasEquipped(InvGameItem item)
 	{
 		if (this.mItems != null)
@@ -118,7 +118,7 @@ public class InvEquipment : MonoBehaviour
 		return false;
 	}
 
-	// Token: 0x06000186 RID: 390 RVA: 0x0000F7E4 File Offset: 0x0000D9E4
+	// Token: 0x06000185 RID: 389 RVA: 0x0000F618 File Offset: 0x0000D818
 	public bool HasEquipped(InvBaseItem.Slot slot)
 	{
 		if (this.mItems != null)
@@ -138,7 +138,7 @@ public class InvEquipment : MonoBehaviour
 		return false;
 	}
 
-	// Token: 0x06000187 RID: 391 RVA: 0x0000F82C File Offset: 0x0000DA2C
+	// Token: 0x06000186 RID: 390 RVA: 0x0000F660 File Offset: 0x0000D860
 	public InvGameItem GetItem(InvBaseItem.Slot slot)
 	{
 		if (slot != InvBaseItem.Slot.None)

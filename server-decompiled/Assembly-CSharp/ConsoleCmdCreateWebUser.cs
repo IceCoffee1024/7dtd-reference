@@ -5,33 +5,33 @@ using Platform;
 using UnityEngine.Scripting;
 using Webserver;
 
-// Token: 0x02000201 RID: 513
+// Token: 0x02000200 RID: 512
 [Preserve]
 public class ConsoleCmdCreateWebUser : ConsoleCmdAbstract
 {
-	// Token: 0x06000F99 RID: 3993 RVA: 0x000657CC File Offset: 0x000639CC
+	// Token: 0x06000FA3 RID: 4003 RVA: 0x000657A8 File Offset: 0x000639A8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "createwebuser" };
 	}
 
-	// Token: 0x06000F9A RID: 3994 RVA: 0x000657DC File Offset: 0x000639DC
+	// Token: 0x06000FA4 RID: 4004 RVA: 0x000657B8 File Offset: 0x000639B8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Create a web dashboard user account";
 	}
 
-	// Token: 0x06000F9B RID: 3995 RVA: 0x000321FF File Offset: 0x000303FF
+	// Token: 0x06000FA5 RID: 4005 RVA: 0x00032197 File Offset: 0x00030397
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "";
 	}
 
-	// Token: 0x17000151 RID: 337
-	// (get) Token: 0x06000F9C RID: 3996 RVA: 0x00061906 File Offset: 0x0005FB06
+	// Token: 0x17000150 RID: 336
+	// (get) Token: 0x06000FA6 RID: 4006 RVA: 0x000618E2 File Offset: 0x0005FAE2
 	public override int DefaultPermissionLevel
 	{
 		get
@@ -40,7 +40,7 @@ public class ConsoleCmdCreateWebUser : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06000F9D RID: 3997 RVA: 0x000657E4 File Offset: 0x000639E4
+	// Token: 0x06000FA7 RID: 4007 RVA: 0x000657C0 File Offset: 0x000639C0
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_senderInfo.NetworkConnection != null)
@@ -88,7 +88,7 @@ public class ConsoleCmdCreateWebUser : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06000F9E RID: 3998 RVA: 0x00065910 File Offset: 0x00063B10
+	// Token: 0x06000FA8 RID: 4008 RVA: 0x000658EC File Offset: 0x00063AEC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void openUserRegistrationPage(string _url)
 	{
@@ -97,7 +97,7 @@ public class ConsoleCmdCreateWebUser : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("Requested browser for user creation at " + _url);
 	}
 
-	// Token: 0x06000F9F RID: 3999 RVA: 0x00065968 File Offset: 0x00063B68
+	// Token: 0x06000FA9 RID: 4009 RVA: 0x00065944 File Offset: 0x00063B44
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string createRegistrationPageUrl(string _token, bool _isLocalOnListenServer = false)
 	{
@@ -125,14 +125,14 @@ public class ConsoleCmdCreateWebUser : ConsoleCmdAbstract
 		return text + "app/createuser?token=" + _token;
 	}
 
-	// Token: 0x06000FA0 RID: 4000 RVA: 0x00065A0C File Offset: 0x00063C0C
+	// Token: 0x06000FAA RID: 4010 RVA: 0x000659E8 File Offset: 0x00063BE8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string createToken(string _playerName, PlatformUserIdentifierAbs _platformUserId, PlatformUserIdentifierAbs _crossPlatformUserId)
 	{
 		return UserRegistrationTokens.CreateToken(_playerName, _platformUserId, _crossPlatformUserId);
 	}
 
-	// Token: 0x04000C9E RID: 3230
+	// Token: 0x04000CA3 RID: 3235
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string registrationPagePath = "app/createuser";
 }

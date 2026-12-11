@@ -2,16 +2,16 @@
 
 namespace Twitch
 {
-	// Token: 0x020018CF RID: 6351
+	// Token: 0x020018DF RID: 6367
 	public class BaseTwitchVoteOperationRequirement : BaseTwitchVoteRequirement
 	{
-		// Token: 0x0600C3AA RID: 50090 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600C410 RID: 50192 RVA: 0x000027FC File Offset: 0x000009FC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void OnInit()
 		{
 		}
 
-		// Token: 0x0600C3AB RID: 50091 RVA: 0x00480EB0 File Offset: 0x0047F0B0
+		// Token: 0x0600C411 RID: 50193 RVA: 0x00483FC0 File Offset: 0x004821C0
 		public override bool CanPerform(EntityPlayer player)
 		{
 			float num = this.LeftSide(player);
@@ -47,76 +47,76 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C3AC RID: 50092 RVA: 0x0003D372 File Offset: 0x0003B572
+		// Token: 0x0600C412 RID: 50194 RVA: 0x0003D30A File Offset: 0x0003B50A
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual float LeftSide(EntityPlayer player)
 		{
 			return 0f;
 		}
 
-		// Token: 0x0600C3AD RID: 50093 RVA: 0x0003D372 File Offset: 0x0003B572
+		// Token: 0x0600C413 RID: 50195 RVA: 0x0003D30A File Offset: 0x0003B50A
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual float RightSide(EntityPlayer player)
 		{
 			return 0f;
 		}
 
-		// Token: 0x0600C3AE RID: 50094 RVA: 0x00480F4E File Offset: 0x0047F14E
+		// Token: 0x0600C414 RID: 50196 RVA: 0x0048405E File Offset: 0x0048225E
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
 			properties.ParseEnum<BaseTwitchVoteOperationRequirement.OperationTypes>(BaseTwitchVoteOperationRequirement.PropOperation, ref this.operation);
 		}
 
-		// Token: 0x040093F1 RID: 37873
+		// Token: 0x04009455 RID: 37973
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public BaseTwitchVoteOperationRequirement.OperationTypes operation;
 
-		// Token: 0x040093F2 RID: 37874
+		// Token: 0x04009456 RID: 37974
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropOperation = "operation";
 
-		// Token: 0x020018D0 RID: 6352
+		// Token: 0x020018E0 RID: 6368
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public enum OperationTypes
 		{
-			// Token: 0x040093F4 RID: 37876
+			// Token: 0x04009458 RID: 37976
 			None,
-			// Token: 0x040093F5 RID: 37877
+			// Token: 0x04009459 RID: 37977
 			Equals,
-			// Token: 0x040093F6 RID: 37878
+			// Token: 0x0400945A RID: 37978
 			EQ,
-			// Token: 0x040093F7 RID: 37879
+			// Token: 0x0400945B RID: 37979
 			E,
-			// Token: 0x040093F8 RID: 37880
+			// Token: 0x0400945C RID: 37980
 			NotEquals,
-			// Token: 0x040093F9 RID: 37881
+			// Token: 0x0400945D RID: 37981
 			NEQ,
-			// Token: 0x040093FA RID: 37882
+			// Token: 0x0400945E RID: 37982
 			NE,
-			// Token: 0x040093FB RID: 37883
+			// Token: 0x0400945F RID: 37983
 			Less,
-			// Token: 0x040093FC RID: 37884
+			// Token: 0x04009460 RID: 37984
 			LessThan,
-			// Token: 0x040093FD RID: 37885
+			// Token: 0x04009461 RID: 37985
 			LT,
-			// Token: 0x040093FE RID: 37886
+			// Token: 0x04009462 RID: 37986
 			Greater,
-			// Token: 0x040093FF RID: 37887
+			// Token: 0x04009463 RID: 37987
 			GreaterThan,
-			// Token: 0x04009400 RID: 37888
+			// Token: 0x04009464 RID: 37988
 			GT,
-			// Token: 0x04009401 RID: 37889
+			// Token: 0x04009465 RID: 37989
 			LessOrEqual,
-			// Token: 0x04009402 RID: 37890
+			// Token: 0x04009466 RID: 37990
 			LessThanOrEqualTo,
-			// Token: 0x04009403 RID: 37891
+			// Token: 0x04009467 RID: 37991
 			LTE,
-			// Token: 0x04009404 RID: 37892
+			// Token: 0x04009468 RID: 37992
 			GreaterOrEqual,
-			// Token: 0x04009405 RID: 37893
+			// Token: 0x04009469 RID: 37993
 			GreaterThanOrEqualTo,
-			// Token: 0x04009406 RID: 37894
+			// Token: 0x0400946A RID: 37994
 			GTE
 		}
 	}

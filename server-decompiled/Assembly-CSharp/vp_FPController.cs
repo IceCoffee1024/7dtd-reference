@@ -3,14 +3,14 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02001626 RID: 5670
+// Token: 0x0200162B RID: 5675
 [RequireComponent(typeof(vp_FPPlayerEventHandler))]
 [RequireComponent(typeof(CharacterController))]
 [Preserve]
 public class vp_FPController : vp_Component
 {
-	// Token: 0x170014A1 RID: 5281
-	// (get) Token: 0x0600B08F RID: 45199 RVA: 0x0041DE55 File Offset: 0x0041C055
+	// Token: 0x170014A7 RID: 5287
+	// (get) Token: 0x0600B0C8 RID: 45256 RVA: 0x00420635 File Offset: 0x0041E835
 	public vp_FPPlayerEventHandler Player
 	{
 		get
@@ -23,8 +23,8 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x170014A2 RID: 5282
-	// (get) Token: 0x0600B090 RID: 45200 RVA: 0x0041DE8A File Offset: 0x0041C08A
+	// Token: 0x170014A8 RID: 5288
+	// (get) Token: 0x0600B0C9 RID: 45257 RVA: 0x0042066A File Offset: 0x0041E86A
 	public CharacterController CharacterController
 	{
 		get
@@ -37,8 +37,8 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x170014A3 RID: 5283
-	// (get) Token: 0x0600B091 RID: 45201 RVA: 0x0041DEB1 File Offset: 0x0041C0B1
+	// Token: 0x170014A9 RID: 5289
+	// (get) Token: 0x0600B0CA RID: 45258 RVA: 0x00420691 File Offset: 0x0041E891
 	public Vector3 SmoothPosition
 	{
 		get
@@ -47,8 +47,8 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x170014A4 RID: 5284
-	// (get) Token: 0x0600B092 RID: 45202 RVA: 0x0041DEB9 File Offset: 0x0041C0B9
+	// Token: 0x170014AA RID: 5290
+	// (get) Token: 0x0600B0CB RID: 45259 RVA: 0x00420699 File Offset: 0x0041E899
 	public Vector3 Velocity
 	{
 		get
@@ -57,9 +57,9 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x170014A5 RID: 5285
-	// (get) Token: 0x0600B093 RID: 45203 RVA: 0x0041DEC6 File Offset: 0x0041C0C6
-	// (set) Token: 0x0600B094 RID: 45204 RVA: 0x0041DECE File Offset: 0x0041C0CE
+	// Token: 0x170014AB RID: 5291
+	// (get) Token: 0x0600B0CC RID: 45260 RVA: 0x004206A6 File Offset: 0x0041E8A6
+	// (set) Token: 0x0600B0CD RID: 45261 RVA: 0x004206AE File Offset: 0x0041E8AE
 	public float SpeedModifier
 	{
 		get
@@ -72,15 +72,15 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x0600B095 RID: 45205 RVA: 0x0041DED7 File Offset: 0x0041C0D7
+	// Token: 0x0600B0CE RID: 45262 RVA: 0x004206B7 File Offset: 0x0041E8B7
 	public void Reposition(Vector3 _deltaVec)
 	{
 		this.m_SmoothPosition += _deltaVec;
 		this.SetPosition(this.m_SmoothPosition);
 	}
 
-	// Token: 0x170014A6 RID: 5286
-	// (get) Token: 0x0600B096 RID: 45206 RVA: 0x0041DEF7 File Offset: 0x0041C0F7
+	// Token: 0x170014AC RID: 5292
+	// (get) Token: 0x0600B0CF RID: 45263 RVA: 0x004206D7 File Offset: 0x0041E8D7
 	public bool Grounded
 	{
 		get
@@ -89,8 +89,8 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x170014A7 RID: 5287
-	// (get) Token: 0x0600B097 RID: 45207 RVA: 0x0041DEFF File Offset: 0x0041C0FF
+	// Token: 0x170014AD RID: 5293
+	// (get) Token: 0x0600B0D0 RID: 45264 RVA: 0x004206DF File Offset: 0x0041E8DF
 	public bool HeadContact
 	{
 		get
@@ -99,8 +99,8 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x170014A8 RID: 5288
-	// (get) Token: 0x0600B098 RID: 45208 RVA: 0x0041DF07 File Offset: 0x0041C107
+	// Token: 0x170014AE RID: 5294
+	// (get) Token: 0x0600B0D1 RID: 45265 RVA: 0x004206E7 File Offset: 0x0041E8E7
 	public Vector3 GroundNormal
 	{
 		get
@@ -109,8 +109,8 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x170014A9 RID: 5289
-	// (get) Token: 0x0600B099 RID: 45209 RVA: 0x0041DF14 File Offset: 0x0041C114
+	// Token: 0x170014AF RID: 5295
+	// (get) Token: 0x0600B0D2 RID: 45266 RVA: 0x004206F4 File Offset: 0x0041E8F4
 	public float GroundAngle
 	{
 		get
@@ -119,8 +119,8 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x170014AA RID: 5290
-	// (get) Token: 0x0600B09A RID: 45210 RVA: 0x0041DF2B File Offset: 0x0041C12B
+	// Token: 0x170014B0 RID: 5296
+	// (get) Token: 0x0600B0D3 RID: 45267 RVA: 0x0042070B File Offset: 0x0041E90B
 	public Transform GroundTransform
 	{
 		get
@@ -129,8 +129,8 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x170014AB RID: 5291
-	// (get) Token: 0x0600B09B RID: 45211 RVA: 0x0041DF38 File Offset: 0x0041C138
+	// Token: 0x170014B1 RID: 5297
+	// (get) Token: 0x0600B0D4 RID: 45268 RVA: 0x00420718 File Offset: 0x0041E918
 	public bool IsCollidingWall
 	{
 		get
@@ -139,8 +139,8 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x170014AC RID: 5292
-	// (get) Token: 0x0600B09C RID: 45212 RVA: 0x0041DF4B File Offset: 0x0041C14B
+	// Token: 0x170014B2 RID: 5298
+	// (get) Token: 0x0600B0D5 RID: 45269 RVA: 0x0042072B File Offset: 0x0041E92B
 	public float ProjectedWallMove
 	{
 		get
@@ -153,8 +153,8 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x170014AD RID: 5293
-	// (get) Token: 0x0600B09D RID: 45213 RVA: 0x0041DF6C File Offset: 0x0041C16C
+	// Token: 0x170014B3 RID: 5299
+	// (get) Token: 0x0600B0D6 RID: 45270 RVA: 0x0042074C File Offset: 0x0041E94C
 	public Vector3 FixedPosition
 	{
 		get
@@ -163,8 +163,8 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x170014AE RID: 5294
-	// (get) Token: 0x0600B09E RID: 45214 RVA: 0x0041DF74 File Offset: 0x0041C174
+	// Token: 0x170014B4 RID: 5300
+	// (get) Token: 0x0600B0D7 RID: 45271 RVA: 0x00420754 File Offset: 0x0041E954
 	public float SkinWidth
 	{
 		get
@@ -173,7 +173,7 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x0600B09F RID: 45215 RVA: 0x0041DF7C File Offset: 0x0041C17C
+	// Token: 0x0600B0D8 RID: 45272 RVA: 0x0042075C File Offset: 0x0041E95C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Awake()
 	{
@@ -185,7 +185,7 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x0600B0A0 RID: 45216 RVA: 0x0041DFA4 File Offset: 0x0041C1A4
+	// Token: 0x0600B0D9 RID: 45273 RVA: 0x00420784 File Offset: 0x0041E984
 	public void SyncCharacterController()
 	{
 		this.m_NormalHeight = this.CharacterController.height;
@@ -196,7 +196,7 @@ public class vp_FPController : vp_Component
 		this.m_StepHeight = this.CharacterController.stepOffset;
 	}
 
-	// Token: 0x0600B0A1 RID: 45217 RVA: 0x0041E043 File Offset: 0x0041C243
+	// Token: 0x0600B0DA RID: 45274 RVA: 0x00420823 File Offset: 0x0041EA23
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnEnable()
 	{
@@ -204,7 +204,7 @@ public class vp_FPController : vp_Component
 		vp_TargetEvent<Vector3>.Register(this.m_Transform, "ForceImpact", new Action<Vector3>(this.AddForce));
 	}
 
-	// Token: 0x0600B0A2 RID: 45218 RVA: 0x0041E068 File Offset: 0x0041C268
+	// Token: 0x0600B0DB RID: 45275 RVA: 0x00420848 File Offset: 0x0041EA48
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnDisable()
 	{
@@ -212,7 +212,7 @@ public class vp_FPController : vp_Component
 		vp_TargetEvent<Vector3>.Unregister(this.m_Root, "ForceImpact", new Action<Vector3>(this.AddForce));
 	}
 
-	// Token: 0x0600B0A3 RID: 45219 RVA: 0x0041E08D File Offset: 0x0041C28D
+	// Token: 0x0600B0DC RID: 45276 RVA: 0x0042086D File Offset: 0x0041EA6D
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Start()
 	{
@@ -220,7 +220,7 @@ public class vp_FPController : vp_Component
 		this.SetPosition(base.Transform.position);
 	}
 
-	// Token: 0x0600B0A4 RID: 45220 RVA: 0x0041E0A6 File Offset: 0x0041C2A6
+	// Token: 0x0600B0DD RID: 45277 RVA: 0x00420886 File Offset: 0x0041EA86
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Update()
 	{
@@ -228,7 +228,7 @@ public class vp_FPController : vp_Component
 		this.SmoothMove();
 	}
 
-	// Token: 0x0600B0A5 RID: 45221 RVA: 0x0041E0B4 File Offset: 0x0041C2B4
+	// Token: 0x0600B0DE RID: 45278 RVA: 0x00420894 File Offset: 0x0041EA94
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void FixedUpdate()
 	{
@@ -255,7 +255,7 @@ public class vp_FPController : vp_Component
 		this.m_FixedPosition = base.Transform.position;
 	}
 
-	// Token: 0x0600B0A6 RID: 45222 RVA: 0x0041E161 File Offset: 0x0041C361
+	// Token: 0x0600B0DF RID: 45279 RVA: 0x00420941 File Offset: 0x0041EB41
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void UpdateMotor()
 	{
@@ -268,7 +268,7 @@ public class vp_FPController : vp_Component
 		this.localPlayer.SwimModeUpdateThrottle();
 	}
 
-	// Token: 0x0600B0A7 RID: 45223 RVA: 0x0041E194 File Offset: 0x0041C394
+	// Token: 0x0600B0E0 RID: 45280 RVA: 0x00420974 File Offset: 0x0041EB74
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void UpdateThrottleWalk()
 	{
@@ -297,7 +297,7 @@ public class vp_FPController : vp_Component
 		this.m_MotorThrottle.z = this.m_MotorThrottle.z / (1f + this.MotorDamping * this.m_MotorAirSpeedModifier * Time.timeScale);
 	}
 
-	// Token: 0x0600B0A8 RID: 45224 RVA: 0x0041E338 File Offset: 0x0041C538
+	// Token: 0x0600B0E1 RID: 45281 RVA: 0x00420B18 File Offset: 0x0041ED18
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void UpdateThrottleFree()
 	{
@@ -310,7 +310,7 @@ public class vp_FPController : vp_Component
 		this.m_MotorThrottle.z = this.m_MotorThrottle.z / (1f + this.MotorDamping * Time.timeScale);
 	}
 
-	// Token: 0x0600B0A9 RID: 45225 RVA: 0x0041E448 File Offset: 0x0041C648
+	// Token: 0x0600B0E2 RID: 45282 RVA: 0x00420C28 File Offset: 0x0041EE28
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void UpdateJump()
 	{
@@ -331,7 +331,7 @@ public class vp_FPController : vp_Component
 		this.m_MotorThrottle.y = this.m_MotorThrottle.y / (1f + this.MotorJumpForceDamping * Time.timeScale);
 	}
 
-	// Token: 0x0600B0AA RID: 45226 RVA: 0x0041E4E4 File Offset: 0x0041C6E4
+	// Token: 0x0600B0E3 RID: 45283 RVA: 0x00420CC4 File Offset: 0x0041EEC4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void UpdateJumpForceWalk()
 	{
@@ -352,7 +352,7 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x0600B0AB RID: 45227 RVA: 0x0041E558 File Offset: 0x0041C758
+	// Token: 0x0600B0E4 RID: 45284 RVA: 0x00420D38 File Offset: 0x0041EF38
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void UpdateJumpForceFree()
 	{
@@ -372,7 +372,7 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x0600B0AC RID: 45228 RVA: 0x0041E600 File Offset: 0x0041C800
+	// Token: 0x0600B0E5 RID: 45285 RVA: 0x00420DE0 File Offset: 0x0041EFE0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void UpdateForces()
 	{
@@ -400,7 +400,7 @@ public class vp_FPController : vp_Component
 		this.m_ExternalForce /= 1f + this.PhysicsForceDamping * vp_TimeUtility.AdjustedTimeScale;
 	}
 
-	// Token: 0x0600B0AD RID: 45229 RVA: 0x0041E700 File Offset: 0x0041C900
+	// Token: 0x0600B0E6 RID: 45286 RVA: 0x00420EE0 File Offset: 0x0041F0E0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void UpdateSliding()
 	{
@@ -474,7 +474,7 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x0600B0AE RID: 45230 RVA: 0x0041E990 File Offset: 0x0041CB90
+	// Token: 0x0600B0E7 RID: 45287 RVA: 0x00421170 File Offset: 0x0041F370
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateOutOfControl()
 	{
@@ -489,7 +489,7 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x0600B0AF RID: 45231 RVA: 0x0041EA04 File Offset: 0x0041CC04
+	// Token: 0x0600B0E8 RID: 45288 RVA: 0x004211E4 File Offset: 0x0041F3E4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void FixedMove()
 	{
@@ -595,7 +595,7 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x0600B0B0 RID: 45232 RVA: 0x0041F038 File Offset: 0x0041D238
+	// Token: 0x0600B0E9 RID: 45289 RVA: 0x00421818 File Offset: 0x0041FA18
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void SmoothMove()
 	{
@@ -625,7 +625,7 @@ public class vp_FPController : vp_Component
 		this.m_SmoothPosition = Vector3.Lerp(this.m_SmoothPosition, this.m_FixedPosition, Time.deltaTime);
 	}
 
-	// Token: 0x0600B0B1 RID: 45233 RVA: 0x0041F1B8 File Offset: 0x0041D3B8
+	// Token: 0x0600B0EA RID: 45290 RVA: 0x00421998 File Offset: 0x0041FB98
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void UpdateCollisions()
 	{
@@ -698,7 +698,7 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x0600B0B2 RID: 45234 RVA: 0x0041F490 File Offset: 0x0041D690
+	// Token: 0x0600B0EB RID: 45291 RVA: 0x00421C70 File Offset: 0x0041FE70
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void UpdateSlopeFactor()
 	{
@@ -738,7 +738,7 @@ public class vp_FPController : vp_Component
 		this.m_SlopeFactor *= this.MotorSlopeSpeedDown;
 	}
 
-	// Token: 0x0600B0B3 RID: 45235 RVA: 0x0041F5CC File Offset: 0x0041D7CC
+	// Token: 0x0600B0EC RID: 45292 RVA: 0x00421DAC File Offset: 0x0041FFAC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void UpdatePlatformMove()
 	{
@@ -753,7 +753,7 @@ public class vp_FPController : vp_Component
 		this.m_SmoothPosition = base.Transform.position;
 	}
 
-	// Token: 0x0600B0B4 RID: 45236 RVA: 0x0041F6A6 File Offset: 0x0041D8A6
+	// Token: 0x0600B0ED RID: 45293 RVA: 0x00421E86 File Offset: 0x00420086
 	public virtual void SetPosition(Vector3 position)
 	{
 		base.Transform.position = position;
@@ -763,20 +763,20 @@ public class vp_FPController : vp_Component
 		Physics.SyncTransforms();
 	}
 
-	// Token: 0x0600B0B5 RID: 45237 RVA: 0x0041F6CE File Offset: 0x0041D8CE
+	// Token: 0x0600B0EE RID: 45294 RVA: 0x00421EAE File Offset: 0x004200AE
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void AddForceInternal(Vector3 force)
 	{
 		this.m_ExternalForce += force;
 	}
 
-	// Token: 0x0600B0B6 RID: 45238 RVA: 0x0041F6E2 File Offset: 0x0041D8E2
+	// Token: 0x0600B0EF RID: 45295 RVA: 0x00421EC2 File Offset: 0x004200C2
 	public virtual void AddForce(float x, float y, float z)
 	{
 		this.AddForce(new Vector3(x, y, z));
 	}
 
-	// Token: 0x0600B0B7 RID: 45239 RVA: 0x0041F6F2 File Offset: 0x0041D8F2
+	// Token: 0x0600B0F0 RID: 45296 RVA: 0x00421ED2 File Offset: 0x004200D2
 	public virtual void AddForce(Vector3 force)
 	{
 		if (Time.timeScale >= 1f)
@@ -787,7 +787,7 @@ public class vp_FPController : vp_Component
 		this.AddSoftForce(force, 1f);
 	}
 
-	// Token: 0x0600B0B8 RID: 45240 RVA: 0x0041F714 File Offset: 0x0041D914
+	// Token: 0x0600B0F1 RID: 45297 RVA: 0x00421EF4 File Offset: 0x004200F4
 	public virtual void AddSoftForce(Vector3 force, float frames)
 	{
 		force /= Time.timeScale;
@@ -799,7 +799,7 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x0600B0B9 RID: 45241 RVA: 0x0041F784 File Offset: 0x0041D984
+	// Token: 0x0600B0F2 RID: 45298 RVA: 0x00421F64 File Offset: 0x00420164
 	public virtual void StopSoftForce()
 	{
 		int num = 0;
@@ -810,7 +810,7 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x0600B0BA RID: 45242 RVA: 0x0041F7C8 File Offset: 0x0041D9C8
+	// Token: 0x0600B0F3 RID: 45299 RVA: 0x00421FA8 File Offset: 0x004201A8
 	public virtual void Stop()
 	{
 		this.Player.Move.Send(Vector3.zero);
@@ -826,7 +826,7 @@ public class vp_FPController : vp_Component
 		this.m_MaxHeightInitialFallSpeed = 0f;
 	}
 
-	// Token: 0x0600B0BB RID: 45243 RVA: 0x0041F86C File Offset: 0x0041DA6C
+	// Token: 0x0600B0F4 RID: 45300 RVA: 0x0042204C File Offset: 0x0042024C
 	public virtual void DeflectDownForce()
 	{
 		if (this.GroundAngle > this.PhysicsSlopeSlideLimit)
@@ -840,7 +840,7 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x0600B0BC RID: 45244 RVA: 0x0041F8DC File Offset: 0x0041DADC
+	// Token: 0x0600B0F5 RID: 45301 RVA: 0x004220BC File Offset: 0x004202BC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void DeflectUpForce()
 	{
@@ -860,7 +860,7 @@ public class vp_FPController : vp_Component
 		this.Player.HeadImpact.Send((this.m_NewDir.x < 0f || (this.m_NewDir.x == 0f && global::UnityEngine.Random.value < 0.5f)) ? (-this.m_ForceImpact) : this.m_ForceImpact);
 	}
 
-	// Token: 0x0600B0BD RID: 45245 RVA: 0x0041FA34 File Offset: 0x0041DC34
+	// Token: 0x0600B0F6 RID: 45302 RVA: 0x00422214 File Offset: 0x00420414
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void DeflectHorizontalForce()
 	{
@@ -902,7 +902,7 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x0600B0BE RID: 45246 RVA: 0x0041FD5C File Offset: 0x0041DF5C
+	// Token: 0x0600B0F7 RID: 45303 RVA: 0x0042253C File Offset: 0x0042073C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void RefreshColliders()
 	{
@@ -924,7 +924,7 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x0600B0BF RID: 45247 RVA: 0x0041FE38 File Offset: 0x0041E038
+	// Token: 0x0600B0F8 RID: 45304 RVA: 0x00422618 File Offset: 0x00420818
 	public float CalculateMaxSpeed(string stateName = "Default", float accelDuration = 5f)
 	{
 		if (stateName != "Default")
@@ -982,7 +982,7 @@ public class vp_FPController : vp_Component
 		return num;
 	}
 
-	// Token: 0x0600B0C0 RID: 45248 RVA: 0x00420000 File Offset: 0x0041E200
+	// Token: 0x0600B0F9 RID: 45305 RVA: 0x004227E0 File Offset: 0x004209E0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnControllerColliderHit(ControllerColliderHit hit)
 	{
@@ -999,21 +999,21 @@ public class vp_FPController : vp_Component
 		attachedRigidbody.velocity = vector * (this.PhysicsPushForce / attachedRigidbody.mass);
 	}
 
-	// Token: 0x0600B0C1 RID: 45249 RVA: 0x00420079 File Offset: 0x0041E279
+	// Token: 0x0600B0FA RID: 45306 RVA: 0x00422859 File Offset: 0x00420A59
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual bool CanStart_Jump()
 	{
 		return this.MotorFreeFly || (this.m_Grounded && this.m_MotorJumpDone);
 	}
 
-	// Token: 0x0600B0C2 RID: 45250 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x0600B0FB RID: 45307 RVA: 0x0001FF61 File Offset: 0x0001E161
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual bool CanStart_Swim()
 	{
 		return true;
 	}
 
-	// Token: 0x0600B0C3 RID: 45251 RVA: 0x0042009A File Offset: 0x0041E29A
+	// Token: 0x0600B0FC RID: 45308 RVA: 0x0042287A File Offset: 0x00420A7A
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnStart_Swim()
 	{
@@ -1021,14 +1021,14 @@ public class vp_FPController : vp_Component
 		this.m_FallSpeed = 0f;
 	}
 
-	// Token: 0x0600B0C4 RID: 45252 RVA: 0x004200C2 File Offset: 0x0041E2C2
+	// Token: 0x0600B0FD RID: 45309 RVA: 0x004228A2 File Offset: 0x00420AA2
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual bool CanStart_Run()
 	{
 		return !this.Player.Crouch.Active;
 	}
 
-	// Token: 0x0600B0C5 RID: 45253 RVA: 0x004200DC File Offset: 0x0041E2DC
+	// Token: 0x0600B0FE RID: 45310 RVA: 0x004228BC File Offset: 0x00420ABC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnStart_Jump()
 	{
@@ -1042,14 +1042,14 @@ public class vp_FPController : vp_Component
 		this.m_SmoothPosition.y = base.Transform.position.y;
 	}
 
-	// Token: 0x0600B0C6 RID: 45254 RVA: 0x00420145 File Offset: 0x0041E345
+	// Token: 0x0600B0FF RID: 45311 RVA: 0x00422925 File Offset: 0x00420B25
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnStop_Jump()
 	{
 		this.m_MotorJumpDone = true;
 	}
 
-	// Token: 0x0600B0C7 RID: 45255 RVA: 0x00420150 File Offset: 0x0041E350
+	// Token: 0x0600B100 RID: 45312 RVA: 0x00422930 File Offset: 0x00420B30
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual bool CanStop_Crouch()
 	{
@@ -1061,7 +1061,7 @@ public class vp_FPController : vp_Component
 		return true;
 	}
 
-	// Token: 0x0600B0C8 RID: 45256 RVA: 0x004201D3 File Offset: 0x0041E3D3
+	// Token: 0x0600B101 RID: 45313 RVA: 0x004229B3 File Offset: 0x00420BB3
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnStart_Crouch()
 	{
@@ -1069,30 +1069,30 @@ public class vp_FPController : vp_Component
 		this.RefreshColliders();
 	}
 
-	// Token: 0x0600B0C9 RID: 45257 RVA: 0x004201F0 File Offset: 0x0041E3F0
+	// Token: 0x0600B102 RID: 45314 RVA: 0x004229D0 File Offset: 0x00420BD0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnStop_Crouch()
 	{
 		this.RefreshColliders();
 	}
 
-	// Token: 0x0600B0CA RID: 45258 RVA: 0x004201F8 File Offset: 0x0041E3F8
+	// Token: 0x0600B103 RID: 45315 RVA: 0x004229D8 File Offset: 0x00420BD8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnMessage_ForceImpact(Vector3 force)
 	{
 		this.AddForce(force);
 	}
 
-	// Token: 0x0600B0CB RID: 45259 RVA: 0x00420201 File Offset: 0x0041E401
+	// Token: 0x0600B104 RID: 45316 RVA: 0x004229E1 File Offset: 0x00420BE1
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnMessage_Stop()
 	{
 		this.Stop();
 	}
 
-	// Token: 0x170014AF RID: 5295
-	// (get) Token: 0x0600B0CC RID: 45260 RVA: 0x00420209 File Offset: 0x0041E409
-	// (set) Token: 0x0600B0CD RID: 45261 RVA: 0x00420216 File Offset: 0x0041E416
+	// Token: 0x170014B5 RID: 5301
+	// (get) Token: 0x0600B105 RID: 45317 RVA: 0x004229E9 File Offset: 0x00420BE9
+	// (set) Token: 0x0600B106 RID: 45318 RVA: 0x004229F6 File Offset: 0x00420BF6
 	public virtual Vector3 OnValue_Position
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -1107,8 +1107,8 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x170014B0 RID: 5296
-	// (get) Token: 0x0600B0CE RID: 45262 RVA: 0x0042021F File Offset: 0x0041E41F
+	// Token: 0x170014B6 RID: 5302
+	// (get) Token: 0x0600B107 RID: 45319 RVA: 0x004229FF File Offset: 0x00420BFF
 	public virtual Vector3 OnValue_Velocity
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -1118,8 +1118,8 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x170014B1 RID: 5297
-	// (get) Token: 0x0600B0CF RID: 45263 RVA: 0x0042022C File Offset: 0x0041E42C
+	// Token: 0x170014B7 RID: 5303
+	// (get) Token: 0x0600B108 RID: 45320 RVA: 0x00422A0C File Offset: 0x00420C0C
 	public virtual float OnValue_StepOffset
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -1129,8 +1129,8 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x170014B2 RID: 5298
-	// (get) Token: 0x0600B0D0 RID: 45264 RVA: 0x00420239 File Offset: 0x0041E439
+	// Token: 0x170014B8 RID: 5304
+	// (get) Token: 0x0600B109 RID: 45321 RVA: 0x00422A19 File Offset: 0x00420C19
 	public virtual float OnValue_SlopeLimit
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -1140,8 +1140,8 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x170014B3 RID: 5299
-	// (get) Token: 0x0600B0D1 RID: 45265 RVA: 0x00420246 File Offset: 0x0041E446
+	// Token: 0x170014B9 RID: 5305
+	// (get) Token: 0x0600B10A RID: 45322 RVA: 0x00422A26 File Offset: 0x00420C26
 	public virtual float OnValue_Radius
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -1151,8 +1151,8 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x170014B4 RID: 5300
-	// (get) Token: 0x0600B0D2 RID: 45266 RVA: 0x00420253 File Offset: 0x0041E453
+	// Token: 0x170014BA RID: 5306
+	// (get) Token: 0x0600B10B RID: 45323 RVA: 0x00422A33 File Offset: 0x00420C33
 	public virtual float OnValue_Height
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -1162,7 +1162,7 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x0600B0D3 RID: 45267 RVA: 0x00420260 File Offset: 0x0041E460
+	// Token: 0x0600B10C RID: 45324 RVA: 0x00422A40 File Offset: 0x00420C40
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnMessage_Move(Vector3 direction)
 	{
@@ -1172,9 +1172,9 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x170014B5 RID: 5301
-	// (get) Token: 0x0600B0D4 RID: 45268 RVA: 0x00420281 File Offset: 0x0041E481
-	// (set) Token: 0x0600B0D5 RID: 45269 RVA: 0x00420289 File Offset: 0x0041E489
+	// Token: 0x170014BB RID: 5307
+	// (get) Token: 0x0600B10D RID: 45325 RVA: 0x00422A61 File Offset: 0x00420C61
+	// (set) Token: 0x0600B10E RID: 45326 RVA: 0x00422A69 File Offset: 0x00420C69
 	public virtual Vector3 OnValue_MotorThrottle
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -1189,8 +1189,8 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x170014B6 RID: 5302
-	// (get) Token: 0x0600B0D6 RID: 45270 RVA: 0x00420292 File Offset: 0x0041E492
+	// Token: 0x170014BC RID: 5308
+	// (get) Token: 0x0600B10F RID: 45327 RVA: 0x00422A72 File Offset: 0x00420C72
 	public virtual bool OnValue_MotorJumpDone
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -1200,9 +1200,9 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x170014B7 RID: 5303
-	// (get) Token: 0x0600B0D7 RID: 45271 RVA: 0x0042029A File Offset: 0x0041E49A
-	// (set) Token: 0x0600B0D8 RID: 45272 RVA: 0x004202A2 File Offset: 0x0041E4A2
+	// Token: 0x170014BD RID: 5309
+	// (get) Token: 0x0600B110 RID: 45328 RVA: 0x00422A7A File Offset: 0x00420C7A
+	// (set) Token: 0x0600B111 RID: 45329 RVA: 0x00422A82 File Offset: 0x00420C82
 	public virtual float OnValue_FallSpeed
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -1217,9 +1217,9 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x170014B8 RID: 5304
-	// (get) Token: 0x0600B0D9 RID: 45273 RVA: 0x004202AB File Offset: 0x0041E4AB
-	// (set) Token: 0x0600B0DA RID: 45274 RVA: 0x004202B3 File Offset: 0x0041E4B3
+	// Token: 0x170014BE RID: 5310
+	// (get) Token: 0x0600B112 RID: 45330 RVA: 0x00422A8B File Offset: 0x00420C8B
+	// (set) Token: 0x0600B113 RID: 45331 RVA: 0x00422A93 File Offset: 0x00420C93
 	public virtual Transform OnValue_Platform
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -1234,8 +1234,8 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x170014B9 RID: 5305
-	// (get) Token: 0x0600B0DB RID: 45275 RVA: 0x004202BC File Offset: 0x0041E4BC
+	// Token: 0x170014BF RID: 5311
+	// (get) Token: 0x0600B114 RID: 45332 RVA: 0x00422A9C File Offset: 0x00420C9C
 	public virtual Texture OnValue_GroundTexture
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -1266,8 +1266,8 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x170014BA RID: 5306
-	// (get) Token: 0x0600B0DC RID: 45276 RVA: 0x00420381 File Offset: 0x0041E581
+	// Token: 0x170014C0 RID: 5312
+	// (get) Token: 0x0600B115 RID: 45333 RVA: 0x00422B61 File Offset: 0x00420D61
 	public virtual vp_SurfaceIdentifier OnValue_SurfaceType
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -1277,14 +1277,14 @@ public class vp_FPController : vp_Component
 		}
 	}
 
-	// Token: 0x0600B0DD RID: 45277 RVA: 0x00420389 File Offset: 0x0041E589
+	// Token: 0x0600B116 RID: 45334 RVA: 0x00422B69 File Offset: 0x00420D69
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnStop_Dead()
 	{
 		this.Player.OutOfControl.Stop(0f);
 	}
 
-	// Token: 0x0600B0DE RID: 45278 RVA: 0x004203A0 File Offset: 0x0041E5A0
+	// Token: 0x0600B117 RID: 45335 RVA: 0x00422B80 File Offset: 0x00420D80
 	public void ScaleFallSpeed(float scale)
 	{
 		this.m_FallSpeed *= scale;
@@ -1293,342 +1293,342 @@ public class vp_FPController : vp_Component
 		this.m_MaxHeight = num + scale * scale * (this.m_MaxHeight - num);
 	}
 
-	// Token: 0x040083E3 RID: 33763
+	// Token: 0x04008407 RID: 33799
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public vp_FPPlayerEventHandler m_Player;
 
-	// Token: 0x040083E4 RID: 33764
+	// Token: 0x04008408 RID: 33800
 	public EntityPlayerLocal localPlayer;
 
-	// Token: 0x040083E5 RID: 33765
+	// Token: 0x04008409 RID: 33801
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public CharacterController m_CharacterController;
 
-	// Token: 0x040083E6 RID: 33766
+	// Token: 0x0400840A RID: 33802
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Vector3 m_FixedPosition = Vector3.zero;
 
-	// Token: 0x040083E7 RID: 33767
+	// Token: 0x0400840B RID: 33803
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Vector3 m_SmoothPosition = Vector3.zero;
 
-	// Token: 0x040083E8 RID: 33768
+	// Token: 0x0400840C RID: 33804
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public float m_SpeedModifier = 1f;
 
-	// Token: 0x040083E9 RID: 33769
+	// Token: 0x0400840D RID: 33805
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public bool m_Grounded;
 
-	// Token: 0x040083EA RID: 33770
+	// Token: 0x0400840E RID: 33806
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public bool m_HeadContact;
 
-	// Token: 0x040083EB RID: 33771
+	// Token: 0x0400840F RID: 33807
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public RaycastHit m_GroundHit;
 
-	// Token: 0x040083EC RID: 33772
+	// Token: 0x04008410 RID: 33808
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public RaycastHit m_LastGroundHit;
 
-	// Token: 0x040083ED RID: 33773
+	// Token: 0x04008411 RID: 33809
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public RaycastHit m_CeilingHit;
 
-	// Token: 0x040083EE RID: 33774
+	// Token: 0x04008412 RID: 33810
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public RaycastHit m_WallHit;
 
-	// Token: 0x040083EF RID: 33775
+	// Token: 0x04008413 RID: 33811
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public float m_FallImpact;
 
-	// Token: 0x040083F0 RID: 33776
+	// Token: 0x04008414 RID: 33812
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Terrain m_CurrentTerrain;
 
-	// Token: 0x040083F1 RID: 33777
+	// Token: 0x04008415 RID: 33813
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_SurfaceIdentifier m_CurrentSurface;
 
-	// Token: 0x040083F2 RID: 33778
+	// Token: 0x04008416 RID: 33814
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public CollisionFlags LastMoveCollisionFlags;
 
-	// Token: 0x040083F3 RID: 33779
+	// Token: 0x04008417 RID: 33815
 	public float MotorAcceleration = 0.18f;
 
-	// Token: 0x040083F4 RID: 33780
+	// Token: 0x04008418 RID: 33816
 	public float MotorDamping = 0.17f;
 
-	// Token: 0x040083F5 RID: 33781
+	// Token: 0x04008419 RID: 33817
 	public float MotorBackwardsSpeed = 0.65f;
 
-	// Token: 0x040083F6 RID: 33782
+	// Token: 0x0400841A RID: 33818
 	public float MotorSidewaysSpeed = 0.65f;
 
-	// Token: 0x040083F7 RID: 33783
+	// Token: 0x0400841B RID: 33819
 	public float MotorAirSpeed = 0.35f;
 
-	// Token: 0x040083F8 RID: 33784
+	// Token: 0x0400841C RID: 33820
 	public float MotorSlopeSpeedUp = 1f;
 
-	// Token: 0x040083F9 RID: 33785
+	// Token: 0x0400841D RID: 33821
 	public float MotorSlopeSpeedDown = 1f;
 
-	// Token: 0x040083FA RID: 33786
-	public bool MotorFreeFly;
-
-	// Token: 0x040083FB RID: 33787
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public Vector3 m_MoveDirection = Vector3.zero;
-
-	// Token: 0x040083FC RID: 33788
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float m_SlopeFactor = 1f;
-
-	// Token: 0x040083FD RID: 33789
-	public Vector3 m_MotorThrottle = Vector3.zero;
-
-	// Token: 0x040083FE RID: 33790
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float m_MotorAirSpeedModifier = 1f;
-
-	// Token: 0x040083FF RID: 33791
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float m_CurrentAntiBumpOffset;
-
-	// Token: 0x04008400 RID: 33792
-	public float originalMotorJumpForce = -1f;
-
-	// Token: 0x04008401 RID: 33793
-	public float MotorJumpForce = 0.18f;
-
-	// Token: 0x04008402 RID: 33794
-	public float MotorJumpForceDamping = 0.08f;
-
-	// Token: 0x04008403 RID: 33795
-	public float MotorJumpForceHold = 0.003f;
-
-	// Token: 0x04008404 RID: 33796
-	public float MotorJumpForceHoldDamping = 0.5f;
-
-	// Token: 0x04008405 RID: 33797
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public int m_MotorJumpForceHoldSkipFrames;
-
-	// Token: 0x04008406 RID: 33798
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float m_MotorJumpForceAcc;
-
-	// Token: 0x04008407 RID: 33799
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public bool m_MotorJumpDone = true;
-
-	// Token: 0x04008408 RID: 33800
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float m_FallSpeed;
-
-	// Token: 0x04008409 RID: 33801
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float m_MaxHeight = float.MinValue;
-
-	// Token: 0x0400840A RID: 33802
-	public float m_MaxHeightInitialFallSpeed;
-
-	// Token: 0x0400840B RID: 33803
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float m_GravityForce;
-
-	// Token: 0x0400840C RID: 33804
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Vector3 slideLastGroundN;
-
-	// Token: 0x0400840D RID: 33805
-	public float PhysicsForceDamping = 0.05f;
-
-	// Token: 0x0400840E RID: 33806
-	public float PhysicsPushForce = 5f;
-
-	// Token: 0x0400840F RID: 33807
-	public float PhysicsGravityModifier = 0.2f;
-
-	// Token: 0x04008410 RID: 33808
-	public float PhysicsSlopeSlideLimit = 30f;
-
-	// Token: 0x04008411 RID: 33809
-	public float PhysicsSlopeSlidiness = 0.15f;
-
-	// Token: 0x04008412 RID: 33810
-	public float PhysicsWallBounce;
-
-	// Token: 0x04008413 RID: 33811
-	public float PhysicsWallFriction;
-
-	// Token: 0x04008414 RID: 33812
-	public float PhysicsCrouchHeightModifier = 0.5f;
-
-	// Token: 0x04008415 RID: 33813
-	public bool PhysicsHasCollisionTrigger = true;
-
-	// Token: 0x04008416 RID: 33814
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public GameObject m_Trigger;
-
-	// Token: 0x04008417 RID: 33815
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public CapsuleCollider m_TriggerCollider;
-
-	// Token: 0x04008418 RID: 33816
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public Vector3 m_ExternalForce = Vector3.zero;
-
-	// Token: 0x04008419 RID: 33817
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public Vector3[] m_SmoothForceFrame = new Vector3[120];
-
-	// Token: 0x0400841A RID: 33818
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public bool m_Slide;
-
-	// Token: 0x0400841B RID: 33819
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public bool m_SlideFast;
-
-	// Token: 0x0400841C RID: 33820
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float m_SlideFallSpeed;
-
-	// Token: 0x0400841D RID: 33821
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float m_OnSteepGroundSince;
-
 	// Token: 0x0400841E RID: 33822
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float m_SlopeSlideSpeed;
+	public bool MotorFreeFly;
 
 	// Token: 0x0400841F RID: 33823
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public Vector3 m_PredictedPos = Vector3.zero;
+	public Vector3 m_MoveDirection = Vector3.zero;
 
 	// Token: 0x04008420 RID: 33824
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public Vector3 m_PrevPos = Vector3.zero;
+	public float m_SlopeFactor = 1f;
 
 	// Token: 0x04008421 RID: 33825
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public Vector3 m_PrevDir = Vector3.zero;
+	public Vector3 m_MotorThrottle = Vector3.zero;
 
 	// Token: 0x04008422 RID: 33826
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public Vector3 m_NewDir = Vector3.zero;
+	public float m_MotorAirSpeedModifier = 1f;
 
 	// Token: 0x04008423 RID: 33827
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public float m_ForceImpact;
+	public float m_CurrentAntiBumpOffset;
 
 	// Token: 0x04008424 RID: 33828
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float m_ForceMultiplier;
+	public float originalMotorJumpForce = -1f;
 
 	// Token: 0x04008425 RID: 33829
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public Vector3 CapsuleBottom = Vector3.zero;
+	public float MotorJumpForce = 0.18f;
 
 	// Token: 0x04008426 RID: 33830
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public Vector3 CapsuleTop = Vector3.zero;
+	public float MotorJumpForceDamping = 0.08f;
 
 	// Token: 0x04008427 RID: 33831
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float m_StepHeight = 0.7f;
+	public float MotorJumpForceHold = 0.003f;
 
 	// Token: 0x04008428 RID: 33832
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float m_SkinWidth = 0.08f;
+	public float MotorJumpForceHoldDamping = 0.5f;
 
 	// Token: 0x04008429 RID: 33833
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public Transform m_Platform;
+	public int m_MotorJumpForceHoldSkipFrames;
 
 	// Token: 0x0400842A RID: 33834
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public Vector3 m_PositionOnPlatform = Vector3.zero;
+	public float m_MotorJumpForceAcc;
 
 	// Token: 0x0400842B RID: 33835
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public float m_LastPlatformAngle;
+	public bool m_MotorJumpDone = true;
 
 	// Token: 0x0400842C RID: 33836
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public Vector3 m_LastPlatformPos = Vector3.zero;
+	public float m_FallSpeed;
 
 	// Token: 0x0400842D RID: 33837
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public float m_NormalHeight;
+	public float m_MaxHeight = float.MinValue;
 
 	// Token: 0x0400842E RID: 33838
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public Vector3 m_NormalCenter = Vector3.zero;
+	public float m_MaxHeightInitialFallSpeed;
 
 	// Token: 0x0400842F RID: 33839
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public float m_CrouchHeight;
+	public float m_GravityForce;
 
 	// Token: 0x04008430 RID: 33840
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Vector3 slideLastGroundN;
+
+	// Token: 0x04008431 RID: 33841
+	public float PhysicsForceDamping = 0.05f;
+
+	// Token: 0x04008432 RID: 33842
+	public float PhysicsPushForce = 5f;
+
+	// Token: 0x04008433 RID: 33843
+	public float PhysicsGravityModifier = 0.2f;
+
+	// Token: 0x04008434 RID: 33844
+	public float PhysicsSlopeSlideLimit = 30f;
+
+	// Token: 0x04008435 RID: 33845
+	public float PhysicsSlopeSlidiness = 0.15f;
+
+	// Token: 0x04008436 RID: 33846
+	public float PhysicsWallBounce;
+
+	// Token: 0x04008437 RID: 33847
+	public float PhysicsWallFriction;
+
+	// Token: 0x04008438 RID: 33848
+	public float PhysicsCrouchHeightModifier = 0.5f;
+
+	// Token: 0x04008439 RID: 33849
+	public bool PhysicsHasCollisionTrigger = true;
+
+	// Token: 0x0400843A RID: 33850
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public GameObject m_Trigger;
+
+	// Token: 0x0400843B RID: 33851
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public CapsuleCollider m_TriggerCollider;
+
+	// Token: 0x0400843C RID: 33852
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Vector3 m_ExternalForce = Vector3.zero;
+
+	// Token: 0x0400843D RID: 33853
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Vector3[] m_SmoothForceFrame = new Vector3[120];
+
+	// Token: 0x0400843E RID: 33854
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public bool m_Slide;
+
+	// Token: 0x0400843F RID: 33855
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public bool m_SlideFast;
+
+	// Token: 0x04008440 RID: 33856
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public float m_SlideFallSpeed;
+
+	// Token: 0x04008441 RID: 33857
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public float m_OnSteepGroundSince;
+
+	// Token: 0x04008442 RID: 33858
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public float m_SlopeSlideSpeed;
+
+	// Token: 0x04008443 RID: 33859
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Vector3 m_PredictedPos = Vector3.zero;
+
+	// Token: 0x04008444 RID: 33860
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Vector3 m_PrevPos = Vector3.zero;
+
+	// Token: 0x04008445 RID: 33861
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Vector3 m_PrevDir = Vector3.zero;
+
+	// Token: 0x04008446 RID: 33862
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Vector3 m_NewDir = Vector3.zero;
+
+	// Token: 0x04008447 RID: 33863
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public float m_ForceImpact;
+
+	// Token: 0x04008448 RID: 33864
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public float m_ForceMultiplier;
+
+	// Token: 0x04008449 RID: 33865
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Vector3 CapsuleBottom = Vector3.zero;
+
+	// Token: 0x0400844A RID: 33866
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Vector3 CapsuleTop = Vector3.zero;
+
+	// Token: 0x0400844B RID: 33867
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public float m_StepHeight = 0.7f;
+
+	// Token: 0x0400844C RID: 33868
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public float m_SkinWidth = 0.08f;
+
+	// Token: 0x0400844D RID: 33869
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Transform m_Platform;
+
+	// Token: 0x0400844E RID: 33870
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Vector3 m_PositionOnPlatform = Vector3.zero;
+
+	// Token: 0x0400844F RID: 33871
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public float m_LastPlatformAngle;
+
+	// Token: 0x04008450 RID: 33872
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Vector3 m_LastPlatformPos = Vector3.zero;
+
+	// Token: 0x04008451 RID: 33873
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public float m_NormalHeight;
+
+	// Token: 0x04008452 RID: 33874
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Vector3 m_NormalCenter = Vector3.zero;
+
+	// Token: 0x04008453 RID: 33875
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public float m_CrouchHeight;
+
+	// Token: 0x04008454 RID: 33876
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Vector3 m_CrouchCenter = Vector3.zero;

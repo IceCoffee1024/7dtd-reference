@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020002FC RID: 764
+// Token: 0x020002FB RID: 763
 [Preserve]
 public class DialogRequirementDroneState : BaseDialogRequirement
 {
-	// Token: 0x1700026A RID: 618
-	// (get) Token: 0x060015AF RID: 5551 RVA: 0x000816F5 File Offset: 0x0007F8F5
+	// Token: 0x17000269 RID: 617
+	// (get) Token: 0x060015B9 RID: 5561 RVA: 0x000817E9 File Offset: 0x0007F9E9
 	public override BaseDialogRequirement.RequirementTypes RequirementType
 	{
 		get
@@ -15,7 +15,7 @@ public class DialogRequirementDroneState : BaseDialogRequirement
 		}
 	}
 
-	// Token: 0x060015B0 RID: 5552 RVA: 0x000816F8 File Offset: 0x0007F8F8
+	// Token: 0x060015BA RID: 5562 RVA: 0x000817EC File Offset: 0x0007F9EC
 	public override bool CheckRequirement(EntityPlayer player, EntityNPC talkingTo)
 	{
 		EntityDrone entityDrone = talkingTo as EntityDrone;

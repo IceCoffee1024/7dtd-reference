@@ -4,10 +4,10 @@ using System.Diagnostics;
 using System.Linq;
 using System.Text;
 
-// Token: 0x020013D0 RID: 5072
+// Token: 0x020013D5 RID: 5077
 public class BenchmarkObject
 {
-	// Token: 0x06009F73 RID: 40819 RVA: 0x003C3A80 File Offset: 0x003C1C80
+	// Token: 0x06009FAC RID: 40876 RVA: 0x003C5FD0 File Offset: 0x003C41D0
 	[Conditional("PROFILEx")]
 	public static void StartTimer(string _benchmarkName, object _watchObject)
 	{
@@ -20,7 +20,7 @@ public class BenchmarkObject
 		benchmarkContainer.startTick = DateTime.Now.Ticks;
 	}
 
-	// Token: 0x06009F74 RID: 40820 RVA: 0x003C3AE0 File Offset: 0x003C1CE0
+	// Token: 0x06009FAD RID: 40877 RVA: 0x003C6030 File Offset: 0x003C4230
 	[Conditional("PROFILEx")]
 	public static void SwitchObject(object _old, object _new)
 	{
@@ -40,7 +40,7 @@ public class BenchmarkObject
 		}
 	}
 
-	// Token: 0x06009F75 RID: 40821 RVA: 0x003C3B58 File Offset: 0x003C1D58
+	// Token: 0x06009FAE RID: 40878 RVA: 0x003C60A8 File Offset: 0x003C42A8
 	[Conditional("PROFILEx")]
 	public static void UpdateName(object _watchObject, string _nameAppend)
 	{
@@ -62,7 +62,7 @@ public class BenchmarkObject
 		Log.Out("UPDATENAME: Object not found: " + _nameAppend);
 	}
 
-	// Token: 0x06009F76 RID: 40822 RVA: 0x003C3BD4 File Offset: 0x003C1DD4
+	// Token: 0x06009FAF RID: 40879 RVA: 0x003C6124 File Offset: 0x003C4324
 	[Conditional("PROFILEx")]
 	public static void StopTimer(object _watchObject)
 	{
@@ -81,7 +81,7 @@ public class BenchmarkObject
 		}
 	}
 
-	// Token: 0x06009F77 RID: 40823 RVA: 0x003C3C48 File Offset: 0x003C1E48
+	// Token: 0x06009FB0 RID: 40880 RVA: 0x003C6198 File Offset: 0x003C4398
 	[Conditional("PROFILEx")]
 	public static void PrintAll()
 	{
@@ -114,16 +114,16 @@ public class BenchmarkObject
 		}
 	}
 
-	// Token: 0x040078D4 RID: 30932
+	// Token: 0x040078F8 RID: 30968
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Dictionary<object, BenchmarkObject.BenchmarkContainer> benchmarks = new Dictionary<object, BenchmarkObject.BenchmarkContainer>();
 
-	// Token: 0x020013D1 RID: 5073
+	// Token: 0x020013D6 RID: 5078
 	public class BenchmarkContainer
 	{
-		// Token: 0x17001311 RID: 4881
-		// (get) Token: 0x06009F7A RID: 40826 RVA: 0x003C3E00 File Offset: 0x003C2000
-		// (set) Token: 0x06009F7B RID: 40827 RVA: 0x003C3E08 File Offset: 0x003C2008
+		// Token: 0x17001317 RID: 4887
+		// (get) Token: 0x06009FB3 RID: 40883 RVA: 0x003C6350 File Offset: 0x003C4550
+		// (set) Token: 0x06009FB4 RID: 40884 RVA: 0x003C6358 File Offset: 0x003C4558
 		public string name
 		{
 			get
@@ -136,8 +136,8 @@ public class BenchmarkObject
 			}
 		}
 
-		// Token: 0x17001312 RID: 4882
-		// (get) Token: 0x06009F7C RID: 40828 RVA: 0x003C3E11 File Offset: 0x003C2011
+		// Token: 0x17001318 RID: 4888
+		// (get) Token: 0x06009FB5 RID: 40885 RVA: 0x003C6361 File Offset: 0x003C4561
 		public long ticks
 		{
 			get
@@ -146,20 +146,20 @@ public class BenchmarkObject
 			}
 		}
 
-		// Token: 0x06009F7D RID: 40829 RVA: 0x003C3E20 File Offset: 0x003C2020
+		// Token: 0x06009FB6 RID: 40886 RVA: 0x003C6370 File Offset: 0x003C4570
 		public BenchmarkContainer(string _name)
 		{
 			this.pName = _name;
 		}
 
-		// Token: 0x040078D5 RID: 30933
+		// Token: 0x040078F9 RID: 30969
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string pName;
 
-		// Token: 0x040078D6 RID: 30934
+		// Token: 0x040078FA RID: 30970
 		public long startTick;
 
-		// Token: 0x040078D7 RID: 30935
+		// Token: 0x040078FB RID: 30971
 		public long endTick;
 	}
 }

@@ -2,17 +2,17 @@
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Token: 0x02000514 RID: 1300
+// Token: 0x02000513 RID: 1299
 [RequireComponent(typeof(ReflectionProbe))]
 public class PlayerReflectionProbe : MonoBehaviour
 {
-	// Token: 0x06002A5B RID: 10843 RVA: 0x0010BD3F File Offset: 0x00109F3F
+	// Token: 0x06002A6C RID: 10860 RVA: 0x0010BEBF File Offset: 0x0010A0BF
 	public static void UpdateCamera(Camera _mainCamera)
 	{
 		PlayerReflectionProbe.mainCamera = _mainCamera;
 	}
 
-	// Token: 0x06002A5C RID: 10844 RVA: 0x0010BD47 File Offset: 0x00109F47
+	// Token: 0x06002A6D RID: 10861 RVA: 0x0010BEC7 File Offset: 0x0010A0C7
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Start()
 	{
@@ -22,7 +22,7 @@ public class PlayerReflectionProbe : MonoBehaviour
 		PlayerReflectionProbe.SetReflectionSettings(GamePrefs.GetInt(EnumGamePrefs.OptionsGfxReflectQuality), GamePrefs.GetBool(EnumGamePrefs.OptionsGfxReflectShadows));
 	}
 
-	// Token: 0x06002A5D RID: 10845 RVA: 0x0010BD87 File Offset: 0x00109F87
+	// Token: 0x06002A6E RID: 10862 RVA: 0x0010BF07 File Offset: 0x0010A107
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Destroy()
 	{
@@ -31,7 +31,7 @@ public class PlayerReflectionProbe : MonoBehaviour
 		this.allReflectionProbes = null;
 	}
 
-	// Token: 0x06002A5E RID: 10846 RVA: 0x0010BDA0 File Offset: 0x00109FA0
+	// Token: 0x06002A6F RID: 10863 RVA: 0x0010BF20 File Offset: 0x0010A120
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Update()
 	{
@@ -80,7 +80,7 @@ public class PlayerReflectionProbe : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06002A5F RID: 10847 RVA: 0x0010BF65 File Offset: 0x0010A165
+	// Token: 0x06002A70 RID: 10864 RVA: 0x0010C0E5 File Offset: 0x0010A2E5
 	public static void SetReflectionSettings(int qualityLevel, bool bReflectedShadows)
 	{
 		if (!PlayerReflectionProbe.playerReflectionProbe)
@@ -90,7 +90,7 @@ public class PlayerReflectionProbe : MonoBehaviour
 		PlayerReflectionProbe.playerReflectionProbe.setReflectionSettings(qualityLevel, bReflectedShadows);
 	}
 
-	// Token: 0x06002A60 RID: 10848 RVA: 0x0010BF80 File Offset: 0x0010A180
+	// Token: 0x06002A71 RID: 10865 RVA: 0x0010C100 File Offset: 0x0010A300
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setReflectionSettings(int qualityLevel, bool bReflectedShadows)
 	{
@@ -186,83 +186,83 @@ public class PlayerReflectionProbe : MonoBehaviour
 		this.SetOptions(array6);
 	}
 
-	// Token: 0x06002A61 RID: 10849 RVA: 0x0010C30F File Offset: 0x0010A50F
+	// Token: 0x06002A72 RID: 10866 RVA: 0x0010C48F File Offset: 0x0010A68F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetOptions(string[] cullingMasks)
 	{
 		this.reflectionProbe.cullingMask = LayerMask.GetMask(cullingMasks);
 	}
 
-	// Token: 0x04002069 RID: 8297
-	public int RefreshRate = 30;
-
-	// Token: 0x0400206A RID: 8298
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static PlayerReflectionProbe playerReflectionProbe = null;
-
-	// Token: 0x0400206B RID: 8299
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public ReflectionProbe[] allReflectionProbes;
-
-	// Token: 0x0400206C RID: 8300
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public ReflectionProbe reflectionProbe;
-
-	// Token: 0x0400206D RID: 8301
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static bool hasReflections = true;
-
 	// Token: 0x0400206E RID: 8302
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public int lastRenderID = -1;
+	public int RefreshRate = 30;
 
 	// Token: 0x0400206F RID: 8303
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float nextUpdate;
+	public static PlayerReflectionProbe playerReflectionProbe = null;
 
 	// Token: 0x04002070 RID: 8304
-	public float fWaterDisCheck = 2f;
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public ReflectionProbe[] allReflectionProbes;
 
 	// Token: 0x04002071 RID: 8305
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public ReflectionProbeTimeSlicingMode timeSlicingMode = ReflectionProbeTimeSlicingMode.IndividualFaces;
+	public ReflectionProbe reflectionProbe;
 
 	// Token: 0x04002072 RID: 8306
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool bEyeNearWaterSurface;
+	public static bool hasReflections = true;
 
 	// Token: 0x04002073 RID: 8307
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const int raycastMask = 16;
+	public int lastRenderID = -1;
 
 	// Token: 0x04002074 RID: 8308
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float updateEyeNearWaterTimer;
+	public float nextUpdate;
 
 	// Token: 0x04002075 RID: 8309
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float eyeNearWaterUpdateFreq = 1.25f;
+	public float fWaterDisCheck = 2f;
 
 	// Token: 0x04002076 RID: 8310
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float lastTimeUpdatedProbe;
+	public ReflectionProbeTimeSlicingMode timeSlicingMode = ReflectionProbeTimeSlicingMode.IndividualFaces;
 
 	// Token: 0x04002077 RID: 8311
-	public float updateProbeWhileEyeNearWaterFreq = 3f;
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool bEyeNearWaterSurface;
 
 	// Token: 0x04002078 RID: 8312
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public const int raycastMask = 16;
+
+	// Token: 0x04002079 RID: 8313
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float updateEyeNearWaterTimer;
+
+	// Token: 0x0400207A RID: 8314
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float eyeNearWaterUpdateFreq = 1.25f;
+
+	// Token: 0x0400207B RID: 8315
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float lastTimeUpdatedProbe;
+
+	// Token: 0x0400207C RID: 8316
+	public float updateProbeWhileEyeNearWaterFreq = 3f;
+
+	// Token: 0x0400207D RID: 8317
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static int[] viewDistantToWaterTransparencyDistance = new int[]
@@ -271,17 +271,17 @@ public class PlayerReflectionProbe : MonoBehaviour
 		52, 56, 60
 	};
 
-	// Token: 0x04002079 RID: 8313
+	// Token: 0x0400207E RID: 8318
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static Camera mainCamera = null;
 
-	// Token: 0x0400207A RID: 8314
+	// Token: 0x0400207F RID: 8319
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int catchUpFrameCount;
 
-	// Token: 0x0400207B RID: 8315
+	// Token: 0x04002080 RID: 8320
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const int cMaxFramesToUpdate = 14;

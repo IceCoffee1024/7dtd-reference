@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020005B3 RID: 1459
+// Token: 0x020005B2 RID: 1458
 [Preserve]
 public class ItemActionDumpWater : ItemAction
 {
-	// Token: 0x06002FC9 RID: 12233 RVA: 0x00130B2E File Offset: 0x0012ED2E
+	// Token: 0x06002FDC RID: 12252 RVA: 0x00130FC6 File Offset: 0x0012F1C6
 	public override void ReadFrom(DynamicProperties _props)
 	{
 		base.ReadFrom(_props);
@@ -16,13 +16,13 @@ public class ItemActionDumpWater : ItemAction
 		}
 	}
 
-	// Token: 0x06002FCA RID: 12234 RVA: 0x00130B5F File Offset: 0x0012ED5F
+	// Token: 0x06002FDD RID: 12253 RVA: 0x00130FF7 File Offset: 0x0012F1F7
 	public override ItemActionData CreateModifierData(ItemInventoryData _invData, int _indexInEntityOfAction)
 	{
 		return new ItemActionDumpWater.DumpWaterActionData(_invData, _indexInEntityOfAction);
 	}
 
-	// Token: 0x06002FCB RID: 12235 RVA: 0x00130B68 File Offset: 0x0012ED68
+	// Token: 0x06002FDE RID: 12254 RVA: 0x00131000 File Offset: 0x0012F200
 	public override void ExecuteAction(ItemActionData _actionData, bool _bReleased)
 	{
 		if (!_bReleased)
@@ -74,7 +74,7 @@ public class ItemActionDumpWater : ItemAction
 		}
 	}
 
-	// Token: 0x06002FCC RID: 12236 RVA: 0x00130CF4 File Offset: 0x0012EEF4
+	// Token: 0x06002FDF RID: 12255 RVA: 0x0013118C File Offset: 0x0012F38C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool TryFindDumpPosition(WorldRayHitInfo hitInfo, out Vector3i blockPos)
 	{
@@ -126,13 +126,13 @@ public class ItemActionDumpWater : ItemAction
 		return WaterUtils.CanWaterFlowThrough(GameManager.Instance.World.GetBlock(blockPos));
 	}
 
-	// Token: 0x06002FCD RID: 12237 RVA: 0x0012BD98 File Offset: 0x00129F98
+	// Token: 0x06002FE0 RID: 12256 RVA: 0x0012C230 File Offset: 0x0012A430
 	public override bool IsActionRunning(ItemActionData _actionData)
 	{
 		return _actionData.lastUseTime != 0f && Time.time - _actionData.lastUseTime < this.Delay;
 	}
 
-	// Token: 0x06002FCE RID: 12238 RVA: 0x00130E68 File Offset: 0x0012F068
+	// Token: 0x06002FE1 RID: 12257 RVA: 0x00131300 File Offset: 0x0012F500
 	public override void OnHoldingUpdate(ItemActionData _actionData)
 	{
 		if (_actionData.lastUseTime == 0f || this.IsActionRunning(_actionData))
@@ -159,25 +159,25 @@ public class ItemActionDumpWater : ItemAction
 		}
 	}
 
-	// Token: 0x040024E6 RID: 9446
+	// Token: 0x040024EE RID: 9454
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string PropChangeItemTo = "Change_item_to";
 
-	// Token: 0x040024E7 RID: 9447
+	// Token: 0x040024EF RID: 9455
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string changeItemToItem;
 
-	// Token: 0x020005B4 RID: 1460
+	// Token: 0x020005B3 RID: 1459
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class DumpWaterActionData : ItemActionAttackData
 	{
-		// Token: 0x06002FD0 RID: 12240 RVA: 0x0012BE18 File Offset: 0x0012A018
+		// Token: 0x06002FE3 RID: 12259 RVA: 0x0012C2B0 File Offset: 0x0012A4B0
 		public DumpWaterActionData(ItemInventoryData _invData, int _indexInEntityOfAction)
 			: base(_invData, _indexInEntityOfAction)
 		{
 		}
 
-		// Token: 0x040024E8 RID: 9448
+		// Token: 0x040024F0 RID: 9456
 		public Vector3i targetPosition;
 	}
 }

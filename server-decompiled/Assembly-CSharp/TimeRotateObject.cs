@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x0200055B RID: 1371
+// Token: 0x0200055A RID: 1370
 public class TimeRotateObject : MonoBehaviour
 {
-	// Token: 0x06002C7F RID: 11391 RVA: 0x0011ADC4 File Offset: 0x00118FC4
+	// Token: 0x06002C90 RID: 11408 RVA: 0x0011AF54 File Offset: 0x00119154
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -27,9 +27,9 @@ public class TimeRotateObject : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0400225D RID: 8797
+	// Token: 0x04002262 RID: 8802
 	public Transform hourTransform;
 
-	// Token: 0x0400225E RID: 8798
+	// Token: 0x04002263 RID: 8803
 	public Transform minuteTransform;
 }

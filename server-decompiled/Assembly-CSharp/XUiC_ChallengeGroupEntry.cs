@@ -4,13 +4,13 @@ using Challenges;
 using UniLinq;
 using UnityEngine.Scripting;
 
-// Token: 0x02000EF5 RID: 3829
+// Token: 0x02000EF7 RID: 3831
 [Preserve]
 public class XUiC_ChallengeGroupEntry : XUiController
 {
-	// Token: 0x17000E29 RID: 3625
-	// (get) Token: 0x06007770 RID: 30576 RVA: 0x002D1A14 File Offset: 0x002CFC14
-	// (set) Token: 0x06007771 RID: 30577 RVA: 0x002D1A1C File Offset: 0x002CFC1C
+	// Token: 0x17000E2B RID: 3627
+	// (get) Token: 0x06007795 RID: 30613 RVA: 0x002D304C File Offset: 0x002D124C
+	// (set) Token: 0x06007796 RID: 30614 RVA: 0x002D3054 File Offset: 0x002D1254
 	public ChallengeGroupEntry Entry
 	{
 		get
@@ -26,7 +26,7 @@ public class XUiC_ChallengeGroupEntry : XUiController
 		}
 	}
 
-	// Token: 0x06007772 RID: 30578 RVA: 0x002D1A57 File Offset: 0x002CFC57
+	// Token: 0x06007797 RID: 30615 RVA: 0x002D308F File Offset: 0x002D128F
 	public override void Init()
 	{
 		base.Init();
@@ -34,7 +34,7 @@ public class XUiC_ChallengeGroupEntry : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007773 RID: 30579 RVA: 0x002D1A74 File Offset: 0x002CFC74
+	// Token: 0x06007798 RID: 30616 RVA: 0x002D30AC File Offset: 0x002D12AC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -116,7 +116,7 @@ public class XUiC_ChallengeGroupEntry : XUiController
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x06007774 RID: 30580 RVA: 0x002D1C74 File Offset: 0x002CFE74
+	// Token: 0x06007799 RID: 30617 RVA: 0x002D32AC File Offset: 0x002D14AC
 	public override void Update(float _dt)
 	{
 		if (this.group != null && this.group.UIDirty)
@@ -138,18 +138,18 @@ public class XUiC_ChallengeGroupEntry : XUiController
 		base.Update(_dt);
 	}
 
-	// Token: 0x06007775 RID: 30581 RVA: 0x002D1D16 File Offset: 0x002CFF16
+	// Token: 0x0600779A RID: 30618 RVA: 0x002D334E File Offset: 0x002D154E
 	public void Select()
 	{
 		this.Owner.SelectedGroup = this;
 	}
 
-	// Token: 0x06007776 RID: 30582 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600779B RID: 30619 RVA: 0x000027FC File Offset: 0x000009FC
 	public void UnSelect()
 	{
 	}
 
-	// Token: 0x06007777 RID: 30583 RVA: 0x002D1D24 File Offset: 0x002CFF24
+	// Token: 0x0600779C RID: 30620 RVA: 0x002D335C File Offset: 0x002D155C
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -157,34 +157,34 @@ public class XUiC_ChallengeGroupEntry : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007778 RID: 30584 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x0600779D RID: 30621 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	public void Refresh()
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x0400586D RID: 22637
+	// Token: 0x04005882 RID: 22658
 	public bool IsHovered;
 
-	// Token: 0x0400586E RID: 22638
+	// Token: 0x04005883 RID: 22659
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityPlayerLocal player;
 
-	// Token: 0x0400586F RID: 22639
+	// Token: 0x04005884 RID: 22660
 	public XUiC_ChallengeEntryList ChallengeList;
 
-	// Token: 0x04005870 RID: 22640
+	// Token: 0x04005885 RID: 22661
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<Challenge> currentItems;
 
-	// Token: 0x04005871 RID: 22641
+	// Token: 0x04005886 RID: 22662
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ChallengeGroup group;
 
-	// Token: 0x04005872 RID: 22642
+	// Token: 0x04005887 RID: 22663
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ChallengeGroupEntry entry;
 
-	// Token: 0x04005873 RID: 22643
+	// Token: 0x04005888 RID: 22664
 	public XUiC_ChallengeGroupList Owner;
 }

@@ -3,17 +3,15 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Xml.Linq;
-using BhvrAnalyticsServices.Interfaces;
-using Services;
 using Services.Analytics;
 using Services.Analytics.Events;
 using UnityEngine.Scripting;
 
-// Token: 0x020006DA RID: 1754
+// Token: 0x020006D9 RID: 1753
 [Preserve]
 public class MinEventActionAddBuff : MinEventActionBuffModifierBase
 {
-	// Token: 0x06003671 RID: 13937 RVA: 0x00167018 File Offset: 0x00165218
+	// Token: 0x06003688 RID: 13960 RVA: 0x001675F0 File Offset: 0x001657F0
 	public override void Execute(MinEventParams _params)
 	{
 		bool flag = !_params.Self.isEntityRemote | _params.IsLocal;
@@ -26,6 +24,7 @@ public class MinEventActionAddBuff : MinEventActionBuffModifierBase
 		{
 			num = _params.Self.entityId;
 		}
+		ItemValue itemValue = _params.ItemValue;
 		for (int i = 0; i < this.targets.Count; i++)
 		{
 			string[] array = this.buffNames;
@@ -74,11 +73,43 @@ public class MinEventActionAddBuff : MinEventActionBuffModifierBase
 					}
 					if (this.durationAltered)
 					{
-						this.targets[i].Buffs.AddBuff(text, num, flag, false, this.duration);
+						EntityBuffs buffs = this.targets[i].Buffs;
+						string text2 = text;
+						int num3 = num;
+						bool flag2 = flag;
+						bool flag3 = false;
+						float num4 = this.duration;
+						string text3;
+						if (itemValue == null)
+						{
+							text3 = null;
+						}
+						else
+						{
+							ItemClass itemClass = itemValue.ItemClass;
+							text3 = ((itemClass != null) ? itemClass.Name : null);
+						}
+						buffs.AddBuff(text2, num3, flag2, flag3, num4, text3);
 					}
 					else
 					{
-						this.targets[i].Buffs.AddBuff(text, num, flag, false, -1f);
+						EntityBuffs buffs2 = this.targets[i].Buffs;
+						string text4 = text;
+						int num5 = num;
+						bool flag4 = flag;
+						bool flag5 = false;
+						float num6 = -1f;
+						string text5;
+						if (itemValue == null)
+						{
+							text5 = null;
+						}
+						else
+						{
+							ItemClass itemClass2 = itemValue.ItemClass;
+							text5 = ((itemClass2 != null) ? itemClass2.Name : null);
+						}
+						buffs2.AddBuff(text4, num5, flag4, flag5, num6, text5);
 						EntityPlayerLocal entityPlayerLocal = _params.Self as EntityPlayerLocal;
 						BuffValue buff2 = _params.Buff;
 						if (entityPlayerLocal != null && buff2 != null && !Helper.IsEditingOrPlaytesting())
@@ -90,27 +121,19 @@ public class MinEventActionAddBuff : MinEventActionBuffModifierBase
 							BuffClass buffClass = buff2.BuffClass;
 							IEnumerable<PlayerStateEventData.ActiveConditionData> enumerable = entityPlayerLocal.Buffs.ActiveBuffs.Select<BuffValue, PlayerStateEventData.ActiveConditionData>((BuffValue buff) => new PlayerStateEventData.ActiveConditionData
 							{
-								ConditionName = buff.BuffName,
-								MaxDuration = buffClass.DurationMax,
-								CurrentDuration = buff.DurationInSeconds,
-								DamageType = buffClass.DamageType.ToString(),
-								StackType = buffClass.StackType.ToString(),
-								UpdateRate = buffClass.UpdateRateTicks
+								ConditionName = buff.BuffName
 							});
-							PlayerStateEventData playerStateEventData = new PlayerStateEventData
-							{
-								ServerId = Helper.GetServerId(),
-								SaveId = Helper.GetSaveID(),
-								StateTimestamp = DateTime.UtcNow.ToString("O"),
-								ElapsedTime = (int)(entityPlayerLocal.totalTimePlayed * 60f),
-								TriggerReason = PlayerStateEventData.triggerReasons.ConditionReset.ToString(),
-								TriggerSource = buffClass.DamageType.ToString(),
-								ConditionsAdded = null,
-								ConditionsRemoved = null,
-								ActiveConditions = enumerable
-							};
+							PlayerStateEventData playerStateEventData = new PlayerStateEventData();
+							playerStateEventData.ServerId = Helper.GetServerId();
+							playerStateEventData.SaveId = Helper.GetSaveID();
+							playerStateEventData.StateTimestamp = DateTime.UtcNow.ToString("O");
+							playerStateEventData.ElapsedTime = (int)(entityPlayerLocal.totalTimePlayed * 60f);
+							playerStateEventData.TriggerReason = PlayerStateEventData.triggerReasons.ConditionReset.ToString();
+							playerStateEventData.TriggerSource = buffClass.DamageType.ToString();
+							playerStateEventData.ConditionsAdded = null;
+							playerStateEventData.ConditionsRemoved = null;
+							playerStateEventData.ActiveConditions = enumerable;
 							Helper.SetUseDateTimeForBuff(buff2, DateTime.UtcNow);
-							ServiceProvider.Instance.Get<IAnalyticsService>().LogEvent(playerStateEventData);
 						}
 					}
 				}
@@ -118,7 +141,7 @@ public class MinEventActionAddBuff : MinEventActionBuffModifierBase
 		}
 	}
 
-	// Token: 0x06003672 RID: 13938 RVA: 0x00167358 File Offset: 0x00165558
+	// Token: 0x06003689 RID: 13961 RVA: 0x0016795C File Offset: 0x00165B5C
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -139,19 +162,19 @@ public class MinEventActionAddBuff : MinEventActionBuffModifierBase
 		return flag;
 	}
 
-	// Token: 0x04002BC5 RID: 11205
+	// Token: 0x04002BCF RID: 11215
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float duration;
 
-	// Token: 0x04002BC6 RID: 11206
+	// Token: 0x04002BD0 RID: 11216
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool durationAltered;
 
-	// Token: 0x04002BC7 RID: 11207
+	// Token: 0x04002BD1 RID: 11217
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool cvarRef;
 
-	// Token: 0x04002BC8 RID: 11208
+	// Token: 0x04002BD2 RID: 11218
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string refCvarName = string.Empty;
 }

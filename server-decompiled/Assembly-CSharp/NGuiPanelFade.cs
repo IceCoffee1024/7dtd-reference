@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020012C5 RID: 4805
+// Token: 0x020012CA RID: 4810
 public class NGuiPanelFade : MonoBehaviour
 {
-	// Token: 0x06009812 RID: 38930 RVA: 0x00393CAC File Offset: 0x00391EAC
+	// Token: 0x06009847 RID: 38983 RVA: 0x00395F50 File Offset: 0x00394150
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Awake()
 	{
@@ -16,13 +16,13 @@ public class NGuiPanelFade : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009813 RID: 38931 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06009848 RID: 38984 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Start()
 	{
 	}
 
-	// Token: 0x06009814 RID: 38932 RVA: 0x00393D05 File Offset: 0x00391F05
+	// Token: 0x06009849 RID: 38985 RVA: 0x00395FA9 File Offset: 0x003941A9
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void OnEnable()
 	{
@@ -30,14 +30,14 @@ public class NGuiPanelFade : MonoBehaviour
 		this.init();
 	}
 
-	// Token: 0x06009815 RID: 38933 RVA: 0x00393D14 File Offset: 0x00391F14
+	// Token: 0x0600984A RID: 38986 RVA: 0x00395FB8 File Offset: 0x003941B8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void OnDisable()
 	{
 		this.reset();
 	}
 
-	// Token: 0x06009816 RID: 38934 RVA: 0x00393D1C File Offset: 0x00391F1C
+	// Token: 0x0600984B RID: 38987 RVA: 0x00395FC0 File Offset: 0x003941C0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void reset()
 	{
@@ -49,7 +49,7 @@ public class NGuiPanelFade : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009817 RID: 38935 RVA: 0x00393D68 File Offset: 0x00391F68
+	// Token: 0x0600984C RID: 38988 RVA: 0x0039600C File Offset: 0x0039420C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void init()
 	{
@@ -75,7 +75,7 @@ public class NGuiPanelFade : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009818 RID: 38936 RVA: 0x00393E1C File Offset: 0x0039201C
+	// Token: 0x0600984D RID: 38989 RVA: 0x003960C0 File Offset: 0x003942C0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Update()
 	{
@@ -110,40 +110,40 @@ public class NGuiPanelFade : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009819 RID: 38937 RVA: 0x00393F24 File Offset: 0x00392124
+	// Token: 0x0600984E RID: 38990 RVA: 0x003961C8 File Offset: 0x003943C8
 	public void StartFadeOut()
 	{
 		this.bFadeOut = true;
 		this.mStart = Time.time;
 	}
 
-	// Token: 0x040071D7 RID: 29143
+	// Token: 0x040071F9 RID: 29177
 	public float duration = 0.3f;
 
-	// Token: 0x040071D8 RID: 29144
+	// Token: 0x040071FA RID: 29178
 	public bool bFadeInWhenEnabled = true;
 
-	// Token: 0x040071D9 RID: 29145
+	// Token: 0x040071FB RID: 29179
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float mStart;
 
-	// Token: 0x040071DA RID: 29146
+	// Token: 0x040071FC RID: 29180
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public UIWidget[] mWidgets;
 
-	// Token: 0x040071DB RID: 29147
+	// Token: 0x040071FD RID: 29181
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float[] alpha;
 
-	// Token: 0x040071DC RID: 29148
+	// Token: 0x040071FE RID: 29182
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool bFadeIn;
 
-	// Token: 0x040071DD RID: 29149
+	// Token: 0x040071FF RID: 29183
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool bFadeOut;

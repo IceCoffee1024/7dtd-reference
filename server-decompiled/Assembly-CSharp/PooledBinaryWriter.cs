@@ -6,12 +6,12 @@ using System.Threading;
 using JetBrains.Annotations;
 using UnityEngine;
 
-// Token: 0x020014B1 RID: 5297
+// Token: 0x020014B6 RID: 5302
 public class PooledBinaryWriter : BinaryWriter, IBinaryReaderOrWriter, IMemoryPoolableObject, IDisposable
 {
-	// Token: 0x170013AC RID: 5036
-	// (get) Token: 0x0600A5C3 RID: 42435 RVA: 0x003DD18B File Offset: 0x003DB38B
-	// (set) Token: 0x0600A5C4 RID: 42436 RVA: 0x003DD193 File Offset: 0x003DB393
+	// Token: 0x170013B2 RID: 5042
+	// (get) Token: 0x0600A5FC RID: 42492 RVA: 0x003DF84F File Offset: 0x003DDA4F
+	// (set) Token: 0x0600A5FD RID: 42493 RVA: 0x003DF857 File Offset: 0x003DDA57
 	public Encoding Encoding
 	{
 		get
@@ -30,7 +30,7 @@ public class PooledBinaryWriter : BinaryWriter, IBinaryReaderOrWriter, IMemoryPo
 		}
 	}
 
-	// Token: 0x0600A5C5 RID: 42437 RVA: 0x003DD1C4 File Offset: 0x003DB3C4
+	// Token: 0x0600A5FE RID: 42494 RVA: 0x003DF888 File Offset: 0x003DDA88
 	public PooledBinaryWriter()
 	{
 		this.Encoding = new UTF8Encoding(false, false);
@@ -42,14 +42,14 @@ public class PooledBinaryWriter : BinaryWriter, IBinaryReaderOrWriter, IMemoryPo
 		}
 	}
 
-	// Token: 0x0600A5C6 RID: 42438 RVA: 0x003DD238 File Offset: 0x003DB438
+	// Token: 0x0600A5FF RID: 42495 RVA: 0x003DF8FC File Offset: 0x003DDAFC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public ~PooledBinaryWriter()
 	{
 		Interlocked.Decrement(ref PooledBinaryWriter.INSTANCES_LIVE);
 	}
 
-	// Token: 0x0600A5C7 RID: 42439 RVA: 0x003DD26C File Offset: 0x003DB46C
+	// Token: 0x0600A600 RID: 42496 RVA: 0x003DF930 File Offset: 0x003DDB30
 	public void SetBaseStream(Stream _stream)
 	{
 		if (_stream != null && !_stream.CanWrite)
@@ -60,8 +60,8 @@ public class PooledBinaryWriter : BinaryWriter, IBinaryReaderOrWriter, IMemoryPo
 		this.encoder = null;
 	}
 
-	// Token: 0x170013AD RID: 5037
-	// (get) Token: 0x0600A5C8 RID: 42440 RVA: 0x003DD292 File Offset: 0x003DB492
+	// Token: 0x170013B3 RID: 5043
+	// (get) Token: 0x0600A601 RID: 42497 RVA: 0x003DF956 File Offset: 0x003DDB56
 	public override Stream BaseStream
 	{
 		get
@@ -70,32 +70,32 @@ public class PooledBinaryWriter : BinaryWriter, IBinaryReaderOrWriter, IMemoryPo
 		}
 	}
 
-	// Token: 0x0600A5C9 RID: 42441 RVA: 0x003DD29A File Offset: 0x003DB49A
+	// Token: 0x0600A602 RID: 42498 RVA: 0x003DF95E File Offset: 0x003DDB5E
 	public override void Flush()
 	{
 		this.OutStream.Flush();
 	}
 
-	// Token: 0x0600A5CA RID: 42442 RVA: 0x003DD2A7 File Offset: 0x003DB4A7
+	// Token: 0x0600A603 RID: 42499 RVA: 0x003DF96B File Offset: 0x003DDB6B
 	public override long Seek(int _offset, SeekOrigin _origin)
 	{
 		return this.OutStream.Seek((long)_offset, _origin);
 	}
 
-	// Token: 0x0600A5CB RID: 42443 RVA: 0x003DD2B7 File Offset: 0x003DB4B7
+	// Token: 0x0600A604 RID: 42500 RVA: 0x003DF97B File Offset: 0x003DDB7B
 	public override void Write(bool _value)
 	{
 		this.buffer[0] = ((!_value) ? 0 : 1);
 		this.OutStream.Write(this.buffer, 0, 1);
 	}
 
-	// Token: 0x0600A5CC RID: 42444 RVA: 0x003DD2DC File Offset: 0x003DB4DC
+	// Token: 0x0600A605 RID: 42501 RVA: 0x003DF9A0 File Offset: 0x003DDBA0
 	public override void Write(byte _value)
 	{
 		this.OutStream.WriteByte(_value);
 	}
 
-	// Token: 0x0600A5CD RID: 42445 RVA: 0x003DD2EA File Offset: 0x003DB4EA
+	// Token: 0x0600A606 RID: 42502 RVA: 0x003DF9AE File Offset: 0x003DDBAE
 	public override void Write(byte[] _buffer)
 	{
 		if (_buffer == null)
@@ -105,7 +105,7 @@ public class PooledBinaryWriter : BinaryWriter, IBinaryReaderOrWriter, IMemoryPo
 		this.OutStream.Write(_buffer, 0, _buffer.Length);
 	}
 
-	// Token: 0x0600A5CE RID: 42446 RVA: 0x003DD30A File Offset: 0x003DB50A
+	// Token: 0x0600A607 RID: 42503 RVA: 0x003DF9CE File Offset: 0x003DDBCE
 	public override void Write(byte[] _buffer, int _index, int _count)
 	{
 		if (_buffer == null)
@@ -115,13 +115,13 @@ public class PooledBinaryWriter : BinaryWriter, IBinaryReaderOrWriter, IMemoryPo
 		this.OutStream.Write(_buffer, _index, _count);
 	}
 
-	// Token: 0x0600A5CF RID: 42447 RVA: 0x003DD328 File Offset: 0x003DB528
+	// Token: 0x0600A608 RID: 42504 RVA: 0x003DF9EC File Offset: 0x003DDBEC
 	public override void Write(ReadOnlySpan<byte> _buffer)
 	{
 		this.OutStream.Write(_buffer);
 	}
 
-	// Token: 0x0600A5D0 RID: 42448 RVA: 0x003DD338 File Offset: 0x003DB538
+	// Token: 0x0600A609 RID: 42505 RVA: 0x003DF9FC File Offset: 0x003DDBFC
 	public override void Write(char _ch)
 	{
 		this.charBuffer[0] = _ch;
@@ -129,13 +129,13 @@ public class PooledBinaryWriter : BinaryWriter, IBinaryReaderOrWriter, IMemoryPo
 		this.OutStream.Write(this.buffer, 0, bytes);
 	}
 
-	// Token: 0x0600A5D1 RID: 42449 RVA: 0x003DD37C File Offset: 0x003DB57C
+	// Token: 0x0600A60A RID: 42506 RVA: 0x003DFA40 File Offset: 0x003DDC40
 	public override void Write(char[] _chars)
 	{
 		this.Write(_chars, 0, _chars.Length);
 	}
 
-	// Token: 0x0600A5D2 RID: 42450 RVA: 0x003DD389 File Offset: 0x003DB589
+	// Token: 0x0600A60B RID: 42507 RVA: 0x003DFA4D File Offset: 0x003DDC4D
 	public override void Write(char[] _chars, int _index, int _count)
 	{
 		if (_chars == null)
@@ -145,7 +145,7 @@ public class PooledBinaryWriter : BinaryWriter, IBinaryReaderOrWriter, IMemoryPo
 		this.Write(_chars.AsSpan<char>(_index, _count));
 	}
 
-	// Token: 0x0600A5D3 RID: 42451 RVA: 0x003DD3AC File Offset: 0x003DB5AC
+	// Token: 0x0600A60C RID: 42508 RVA: 0x003DFA70 File Offset: 0x003DDC70
 	public override void Write(ReadOnlySpan<char> _chars)
 	{
 		int num;
@@ -157,7 +157,7 @@ public class PooledBinaryWriter : BinaryWriter, IBinaryReaderOrWriter, IMemoryPo
 		}
 	}
 
-	// Token: 0x0600A5D4 RID: 42452 RVA: 0x003DD41C File Offset: 0x003DB61C
+	// Token: 0x0600A60D RID: 42509 RVA: 0x003DFAE0 File Offset: 0x003DDCE0
 	public unsafe override void Write(decimal _value)
 	{
 		byte* ptr = (byte*)(&_value);
@@ -208,14 +208,14 @@ public class PooledBinaryWriter : BinaryWriter, IBinaryReaderOrWriter, IMemoryPo
 		this.OutStream.Write(this.buffer, 0, 16);
 	}
 
-	// Token: 0x0600A5D5 RID: 42453 RVA: 0x003DD4FF File Offset: 0x003DB6FF
+	// Token: 0x0600A60E RID: 42510 RVA: 0x003DFBC3 File Offset: 0x003DDDC3
 	public override void Write(double _value)
 	{
 		BitConverterLE.GetBytes(_value, this.buffer);
 		this.OutStream.Write(this.buffer, 0, 8);
 	}
 
-	// Token: 0x0600A5D6 RID: 42454 RVA: 0x003DD520 File Offset: 0x003DB720
+	// Token: 0x0600A60F RID: 42511 RVA: 0x003DFBE4 File Offset: 0x003DDDE4
 	public override void Write(short _value)
 	{
 		this.buffer[0] = (byte)_value;
@@ -223,7 +223,7 @@ public class PooledBinaryWriter : BinaryWriter, IBinaryReaderOrWriter, IMemoryPo
 		this.OutStream.Write(this.buffer, 0, 2);
 	}
 
-	// Token: 0x0600A5D7 RID: 42455 RVA: 0x003DD54C File Offset: 0x003DB74C
+	// Token: 0x0600A610 RID: 42512 RVA: 0x003DFC10 File Offset: 0x003DDE10
 	public override void Write(int _value)
 	{
 		this.buffer[0] = (byte)_value;
@@ -233,7 +233,7 @@ public class PooledBinaryWriter : BinaryWriter, IBinaryReaderOrWriter, IMemoryPo
 		this.OutStream.Write(this.buffer, 0, 4);
 	}
 
-	// Token: 0x0600A5D8 RID: 42456 RVA: 0x003DD59C File Offset: 0x003DB79C
+	// Token: 0x0600A611 RID: 42513 RVA: 0x003DFC60 File Offset: 0x003DDE60
 	public override void Write(long _value)
 	{
 		int i = 0;
@@ -247,21 +247,21 @@ public class PooledBinaryWriter : BinaryWriter, IBinaryReaderOrWriter, IMemoryPo
 		this.OutStream.Write(this.buffer, 0, 8);
 	}
 
-	// Token: 0x0600A5D9 RID: 42457 RVA: 0x003DD5DD File Offset: 0x003DB7DD
+	// Token: 0x0600A612 RID: 42514 RVA: 0x003DFCA1 File Offset: 0x003DDEA1
 	public override void Write(sbyte _value)
 	{
 		this.buffer[0] = (byte)_value;
 		this.OutStream.Write(this.buffer, 0, 1);
 	}
 
-	// Token: 0x0600A5DA RID: 42458 RVA: 0x003DD5FC File Offset: 0x003DB7FC
+	// Token: 0x0600A613 RID: 42515 RVA: 0x003DFCC0 File Offset: 0x003DDEC0
 	public override void Write(float _value)
 	{
 		BitConverterLE.GetBytes(_value, this.buffer);
 		this.OutStream.Write(this.buffer, 0, 4);
 	}
 
-	// Token: 0x0600A5DB RID: 42459 RVA: 0x003DD620 File Offset: 0x003DB820
+	// Token: 0x0600A614 RID: 42516 RVA: 0x003DFCE4 File Offset: 0x003DDEE4
 	public unsafe override void Write(string _value)
 	{
 		if (_value == null)
@@ -315,7 +315,7 @@ public class PooledBinaryWriter : BinaryWriter, IBinaryReaderOrWriter, IMemoryPo
 		}
 	}
 
-	// Token: 0x0600A5DC RID: 42460 RVA: 0x003DD520 File Offset: 0x003DB720
+	// Token: 0x0600A615 RID: 42517 RVA: 0x003DFBE4 File Offset: 0x003DDDE4
 	public override void Write(ushort _value)
 	{
 		this.buffer[0] = (byte)_value;
@@ -323,7 +323,7 @@ public class PooledBinaryWriter : BinaryWriter, IBinaryReaderOrWriter, IMemoryPo
 		this.OutStream.Write(this.buffer, 0, 2);
 	}
 
-	// Token: 0x0600A5DD RID: 42461 RVA: 0x003DD744 File Offset: 0x003DB944
+	// Token: 0x0600A616 RID: 42518 RVA: 0x003DFE08 File Offset: 0x003DE008
 	public override void Write(uint _value)
 	{
 		this.buffer[0] = (byte)_value;
@@ -333,7 +333,7 @@ public class PooledBinaryWriter : BinaryWriter, IBinaryReaderOrWriter, IMemoryPo
 		this.OutStream.Write(this.buffer, 0, 4);
 	}
 
-	// Token: 0x0600A5DE RID: 42462 RVA: 0x003DD794 File Offset: 0x003DB994
+	// Token: 0x0600A617 RID: 42519 RVA: 0x003DFE58 File Offset: 0x003DE058
 	public override void Write(ulong _value)
 	{
 		int i = 0;
@@ -347,7 +347,7 @@ public class PooledBinaryWriter : BinaryWriter, IBinaryReaderOrWriter, IMemoryPo
 		this.OutStream.Write(this.buffer, 0, 8);
 	}
 
-	// Token: 0x0600A5DF RID: 42463 RVA: 0x003DD7D8 File Offset: 0x003DB9D8
+	// Token: 0x0600A618 RID: 42520 RVA: 0x003DFE9C File Offset: 0x003DE09C
 	public void Write7BitEncodedSignedInt(int _value)
 	{
 		long num = (long)_value;
@@ -376,7 +376,7 @@ public class PooledBinaryWriter : BinaryWriter, IBinaryReaderOrWriter, IMemoryPo
 		}
 	}
 
-	// Token: 0x0600A5E0 RID: 42464 RVA: 0x003DD850 File Offset: 0x003DBA50
+	// Token: 0x0600A619 RID: 42521 RVA: 0x003DFF14 File Offset: 0x003DE114
 	public new void Write7BitEncodedInt(int _value)
 	{
 		do
@@ -393,7 +393,7 @@ public class PooledBinaryWriter : BinaryWriter, IBinaryReaderOrWriter, IMemoryPo
 		while (_value != 0);
 	}
 
-	// Token: 0x0600A5E1 RID: 42465 RVA: 0x003DD884 File Offset: 0x003DBA84
+	// Token: 0x0600A61A RID: 42522 RVA: 0x003DFF48 File Offset: 0x003DE148
 	[MustUseReturnValue]
 	public PooledBinaryWriter.StreamWriteSizeMarker ReserveSizeMarker(PooledBinaryWriter.EMarkerSize _markerSize)
 	{
@@ -403,7 +403,7 @@ public class PooledBinaryWriter : BinaryWriter, IBinaryReaderOrWriter, IMemoryPo
 		return new PooledBinaryWriter.StreamWriteSizeMarker(position, _markerSize);
 	}
 
-	// Token: 0x0600A5E2 RID: 42466 RVA: 0x003DD8B8 File Offset: 0x003DBAB8
+	// Token: 0x0600A61B RID: 42523 RVA: 0x003DFF7C File Offset: 0x003DE17C
 	public void FinalizeSizeMarker(ref PooledBinaryWriter.StreamWriteSizeMarker _sizeMarker)
 	{
 		long position = this.OutStream.Position;
@@ -448,141 +448,141 @@ public class PooledBinaryWriter : BinaryWriter, IBinaryReaderOrWriter, IMemoryPo
 		this.OutStream.Position = position;
 	}
 
-	// Token: 0x0600A5E3 RID: 42467 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600A61C RID: 42524 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void Close()
 	{
 	}
 
-	// Token: 0x0600A5E4 RID: 42468 RVA: 0x003DD9CC File Offset: 0x003DBBCC
+	// Token: 0x0600A61D RID: 42525 RVA: 0x003E0090 File Offset: 0x003DE290
 	public void Reset()
 	{
 		this.SetBaseStream(null);
 	}
 
-	// Token: 0x0600A5E5 RID: 42469 RVA: 0x003DD9D5 File Offset: 0x003DBBD5
+	// Token: 0x0600A61E RID: 42526 RVA: 0x003E0099 File Offset: 0x003DE299
 	public void Cleanup()
 	{
 		this.Reset();
 	}
 
-	// Token: 0x0600A5E6 RID: 42470 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600A61F RID: 42527 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Dispose(bool _disposing)
 	{
 	}
 
-	// Token: 0x0600A5E7 RID: 42471 RVA: 0x003DD9DD File Offset: 0x003DBBDD
+	// Token: 0x0600A620 RID: 42528 RVA: 0x003E00A1 File Offset: 0x003DE2A1
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void System.IDisposable.Dispose()
 	{
 		MemoryPools.poolBinaryWriter.FreeSync(this);
 	}
 
-	// Token: 0x0600A5E8 RID: 42472 RVA: 0x003DD9EA File Offset: 0x003DBBEA
+	// Token: 0x0600A621 RID: 42529 RVA: 0x003E00AE File Offset: 0x003DE2AE
 	public bool ReadWrite(bool _value)
 	{
 		this.Write(_value);
 		return _value;
 	}
 
-	// Token: 0x0600A5E9 RID: 42473 RVA: 0x003DD9F4 File Offset: 0x003DBBF4
+	// Token: 0x0600A622 RID: 42530 RVA: 0x003E00B8 File Offset: 0x003DE2B8
 	public byte ReadWrite(byte _value)
 	{
 		this.Write(_value);
 		return _value;
 	}
 
-	// Token: 0x0600A5EA RID: 42474 RVA: 0x003DD9FE File Offset: 0x003DBBFE
+	// Token: 0x0600A623 RID: 42531 RVA: 0x003E00C2 File Offset: 0x003DE2C2
 	public sbyte ReadWrite(sbyte _value)
 	{
 		this.Write(_value);
 		return _value;
 	}
 
-	// Token: 0x0600A5EB RID: 42475 RVA: 0x003DDA08 File Offset: 0x003DBC08
+	// Token: 0x0600A624 RID: 42532 RVA: 0x003E00CC File Offset: 0x003DE2CC
 	public char ReadWrite(char _value)
 	{
 		this.Write(_value);
 		return _value;
 	}
 
-	// Token: 0x0600A5EC RID: 42476 RVA: 0x003DDA12 File Offset: 0x003DBC12
+	// Token: 0x0600A625 RID: 42533 RVA: 0x003E00D6 File Offset: 0x003DE2D6
 	public short ReadWrite(short _value)
 	{
 		this.Write(_value);
 		return _value;
 	}
 
-	// Token: 0x0600A5ED RID: 42477 RVA: 0x003DDA1C File Offset: 0x003DBC1C
+	// Token: 0x0600A626 RID: 42534 RVA: 0x003E00E0 File Offset: 0x003DE2E0
 	public ushort ReadWrite(ushort _value)
 	{
 		this.Write(_value);
 		return _value;
 	}
 
-	// Token: 0x0600A5EE RID: 42478 RVA: 0x003DDA26 File Offset: 0x003DBC26
+	// Token: 0x0600A627 RID: 42535 RVA: 0x003E00EA File Offset: 0x003DE2EA
 	public int ReadWrite(int _value)
 	{
 		this.Write(_value);
 		return _value;
 	}
 
-	// Token: 0x0600A5EF RID: 42479 RVA: 0x003DDA30 File Offset: 0x003DBC30
+	// Token: 0x0600A628 RID: 42536 RVA: 0x003E00F4 File Offset: 0x003DE2F4
 	public uint ReadWrite(uint _value)
 	{
 		this.Write(_value);
 		return _value;
 	}
 
-	// Token: 0x0600A5F0 RID: 42480 RVA: 0x003DDA3A File Offset: 0x003DBC3A
+	// Token: 0x0600A629 RID: 42537 RVA: 0x003E00FE File Offset: 0x003DE2FE
 	public long ReadWrite(long _value)
 	{
 		this.Write(_value);
 		return _value;
 	}
 
-	// Token: 0x0600A5F1 RID: 42481 RVA: 0x003DDA44 File Offset: 0x003DBC44
+	// Token: 0x0600A62A RID: 42538 RVA: 0x003E0108 File Offset: 0x003DE308
 	public ulong ReadWrite(ulong _value)
 	{
 		this.Write(_value);
 		return _value;
 	}
 
-	// Token: 0x0600A5F2 RID: 42482 RVA: 0x003DDA4E File Offset: 0x003DBC4E
+	// Token: 0x0600A62B RID: 42539 RVA: 0x003E0112 File Offset: 0x003DE312
 	public float ReadWrite(float _value)
 	{
 		this.Write(_value);
 		return _value;
 	}
 
-	// Token: 0x0600A5F3 RID: 42483 RVA: 0x003DDA58 File Offset: 0x003DBC58
+	// Token: 0x0600A62C RID: 42540 RVA: 0x003E011C File Offset: 0x003DE31C
 	public double ReadWrite(double _value)
 	{
 		this.Write(_value);
 		return _value;
 	}
 
-	// Token: 0x0600A5F4 RID: 42484 RVA: 0x003DDA62 File Offset: 0x003DBC62
+	// Token: 0x0600A62D RID: 42541 RVA: 0x003E0126 File Offset: 0x003DE326
 	public decimal ReadWrite(decimal _value)
 	{
 		this.Write(_value);
 		return _value;
 	}
 
-	// Token: 0x0600A5F5 RID: 42485 RVA: 0x003DDA6C File Offset: 0x003DBC6C
+	// Token: 0x0600A62E RID: 42542 RVA: 0x003E0130 File Offset: 0x003DE330
 	public string ReadWrite(string _value)
 	{
 		this.Write(_value);
 		return _value;
 	}
 
-	// Token: 0x0600A5F6 RID: 42486 RVA: 0x003DDA76 File Offset: 0x003DBC76
+	// Token: 0x0600A62F RID: 42543 RVA: 0x003E013A File Offset: 0x003DE33A
 	public void ReadWrite(byte[] _buffer, int _index, int _count)
 	{
 		this.Write(_buffer, _index, _count);
 	}
 
-	// Token: 0x0600A5F7 RID: 42487 RVA: 0x003DDA81 File Offset: 0x003DBC81
+	// Token: 0x0600A630 RID: 42544 RVA: 0x003E0145 File Offset: 0x003DE345
 	public Vector3 ReadWrite(Vector3 _value)
 	{
 		this.Write(_value.x);
@@ -591,68 +591,68 @@ public class PooledBinaryWriter : BinaryWriter, IBinaryReaderOrWriter, IMemoryPo
 		return _value;
 	}
 
-	// Token: 0x04007BB6 RID: 31670
+	// Token: 0x04007BDA RID: 31706
 	public static int INSTANCES_LIVE;
 
-	// Token: 0x04007BB7 RID: 31671
+	// Token: 0x04007BDB RID: 31707
 	public static int INSTANCES_MAX;
 
-	// Token: 0x04007BB8 RID: 31672
+	// Token: 0x04007BDC RID: 31708
 	public static int INSTANCES_CREATED;
 
-	// Token: 0x04007BB9 RID: 31673
+	// Token: 0x04007BDD RID: 31709
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int BYTE_BUFFER_SIZE = 128;
 
-	// Token: 0x04007BBA RID: 31674
+	// Token: 0x04007BDE RID: 31710
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int CHAR_BUFFER_SIZE = 128;
 
-	// Token: 0x04007BBB RID: 31675
+	// Token: 0x04007BDF RID: 31711
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly byte[] buffer = new byte[128];
 
-	// Token: 0x04007BBC RID: 31676
+	// Token: 0x04007BE0 RID: 31712
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly char[] charBuffer = new char[128];
 
-	// Token: 0x04007BBD RID: 31677
+	// Token: 0x04007BE1 RID: 31713
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int maxBytesPerChar;
 
-	// Token: 0x04007BBE RID: 31678
+	// Token: 0x04007BE2 RID: 31714
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Encoder encoder;
 
-	// Token: 0x04007BBF RID: 31679
+	// Token: 0x04007BE3 RID: 31715
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Encoding encoding;
 
-	// Token: 0x020014B2 RID: 5298
+	// Token: 0x020014B7 RID: 5303
 	public enum EMarkerSize
 	{
-		// Token: 0x04007BC1 RID: 31681
+		// Token: 0x04007BE5 RID: 31717
 		UInt8 = 1,
-		// Token: 0x04007BC2 RID: 31682
+		// Token: 0x04007BE6 RID: 31718
 		UInt16,
-		// Token: 0x04007BC3 RID: 31683
+		// Token: 0x04007BE7 RID: 31719
 		UInt32 = 4
 	}
 
-	// Token: 0x020014B3 RID: 5299
+	// Token: 0x020014B8 RID: 5304
 	public readonly struct StreamWriteSizeMarker
 	{
-		// Token: 0x0600A5F8 RID: 42488 RVA: 0x003DDAA8 File Offset: 0x003DBCA8
+		// Token: 0x0600A631 RID: 42545 RVA: 0x003E016C File Offset: 0x003DE36C
 		public StreamWriteSizeMarker(long _position, PooledBinaryWriter.EMarkerSize _markerSize)
 		{
 			this.Position = _position;
 			this.MarkerSize = _markerSize;
 		}
 
-		// Token: 0x04007BC4 RID: 31684
+		// Token: 0x04007BE8 RID: 31720
 		public readonly long Position;
 
-		// Token: 0x04007BC5 RID: 31685
+		// Token: 0x04007BE9 RID: 31721
 		public readonly PooledBinaryWriter.EMarkerSize MarkerSize;
 	}
 }

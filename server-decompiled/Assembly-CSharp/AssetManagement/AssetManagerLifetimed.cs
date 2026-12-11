@@ -4,11 +4,11 @@ using UnityEngine;
 
 namespace AssetManagement
 {
-	// Token: 0x02001B87 RID: 7047
+	// Token: 0x02001B99 RID: 7065
 	public class AssetManagerLifetimed : AssetManager
 	{
-		// Token: 0x17001A85 RID: 6789
-		// (get) Token: 0x0600D31B RID: 54043 RVA: 0x004C90C0 File Offset: 0x004C72C0
+		// Token: 0x17001A9B RID: 6811
+		// (get) Token: 0x0600D38B RID: 54155 RVA: 0x004CC4B0 File Offset: 0x004CA6B0
 		public override int ActiveAssetCount
 		{
 			get
@@ -17,7 +17,7 @@ namespace AssetManagement
 			}
 		}
 
-		// Token: 0x0600D31C RID: 54044 RVA: 0x004C90D0 File Offset: 0x004C72D0
+		// Token: 0x0600D38C RID: 54156 RVA: 0x004CC4C0 File Offset: 0x004CA6C0
 		public AssetManagerLifetimed(int softMax, double timeout, int hardMax = 2147483647)
 		{
 			if (softMax < 0 || timeout < 0.0 || hardMax < 0)
@@ -33,7 +33,7 @@ namespace AssetManagement
 			this.hardMax = hardMax;
 		}
 
-		// Token: 0x0600D31D RID: 54045 RVA: 0x004C91C8 File Offset: 0x004C73C8
+		// Token: 0x0600D38D RID: 54157 RVA: 0x004CC5B8 File Offset: 0x004CA7B8
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public override AssetHandle<T> TrackAsset<T>(string uri, LoadManager.AssetRequestTask<T> loadTask)
 		{
@@ -53,7 +53,7 @@ namespace AssetManagement
 			return new AssetHandle<T>(this, uri, loadTask);
 		}
 
-		// Token: 0x0600D31E RID: 54046 RVA: 0x004C9234 File Offset: 0x004C7434
+		// Token: 0x0600D38E RID: 54158 RVA: 0x004CC624 File Offset: 0x004CA824
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public override InstanceHandle<T> TrackInstance<T>(string uri, T instance)
 		{
@@ -68,7 +68,7 @@ namespace AssetManagement
 			return new InstanceHandle<T>(this, uri, instance);
 		}
 
-		// Token: 0x0600D31F RID: 54047 RVA: 0x004C9280 File Offset: 0x004C7480
+		// Token: 0x0600D38F RID: 54159 RVA: 0x004CC670 File Offset: 0x004CA870
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public override void Release(string uri)
 		{
@@ -88,7 +88,7 @@ namespace AssetManagement
 			linkedListNode.Value = value;
 		}
 
-		// Token: 0x0600D320 RID: 54048 RVA: 0x004C92E4 File Offset: 0x004C74E4
+		// Token: 0x0600D390 RID: 54160 RVA: 0x004CC6D4 File Offset: 0x004CA8D4
 		public void Update()
 		{
 			if (this.assets.Count < this.softMax)
@@ -121,7 +121,7 @@ namespace AssetManagement
 			goto IL_00C2;
 		}
 
-		// Token: 0x0600D321 RID: 54049 RVA: 0x004C93C8 File Offset: 0x004C75C8
+		// Token: 0x0600D391 RID: 54161 RVA: 0x004CC7B8 File Offset: 0x004CA9B8
 		public override void Cleanup()
 		{
 			foreach (AssetManagerLifetimed.Entry entry in this.assets)
@@ -132,31 +132,31 @@ namespace AssetManagement
 			this.uriToEntryMap.Clear();
 		}
 
-		// Token: 0x0400A09F RID: 41119
+		// Token: 0x0400A10A RID: 41226
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly int softMax;
 
-		// Token: 0x0400A0A0 RID: 41120
+		// Token: 0x0400A10B RID: 41227
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly int hardMax;
 
-		// Token: 0x0400A0A1 RID: 41121
+		// Token: 0x0400A10C RID: 41228
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly double timeout;
 
-		// Token: 0x0400A0A2 RID: 41122
+		// Token: 0x0400A10D RID: 41229
 		[PublicizedFrom(EAccessModifier.Private)]
 		public LinkedList<AssetManagerLifetimed.Entry> assets = new LinkedList<AssetManagerLifetimed.Entry>();
 
-		// Token: 0x0400A0A3 RID: 41123
+		// Token: 0x0400A10E RID: 41230
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Dictionary<string, LinkedListNode<AssetManagerLifetimed.Entry>> uriToEntryMap = new Dictionary<string, LinkedListNode<AssetManagerLifetimed.Entry>>();
 
-		// Token: 0x02001B88 RID: 7048
+		// Token: 0x02001B9A RID: 7066
 		[PublicizedFrom(EAccessModifier.Private)]
 		public struct Entry
 		{
-			// Token: 0x0600D322 RID: 54050 RVA: 0x004C9434 File Offset: 0x004C7634
+			// Token: 0x0600D392 RID: 54162 RVA: 0x004CC824 File Offset: 0x004CAA24
 			public Entry(string uri, LoadManager.IAssetHandle handle)
 			{
 				this.Uri = uri;
@@ -165,16 +165,16 @@ namespace AssetManagement
 				this.DereferencedTime = 0.0;
 			}
 
-			// Token: 0x0400A0A4 RID: 41124
+			// Token: 0x0400A10F RID: 41231
 			public readonly string Uri;
 
-			// Token: 0x0400A0A5 RID: 41125
+			// Token: 0x0400A110 RID: 41232
 			public readonly LoadManager.IAssetHandle Handle;
 
-			// Token: 0x0400A0A6 RID: 41126
+			// Token: 0x0400A111 RID: 41233
 			public int UsageCount;
 
-			// Token: 0x0400A0A7 RID: 41127
+			// Token: 0x0400A112 RID: 41234
 			public double DereferencedTime;
 		}
 	}

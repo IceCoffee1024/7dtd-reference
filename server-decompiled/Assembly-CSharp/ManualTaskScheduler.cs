@@ -4,17 +4,17 @@ using System.Threading;
 using System.Threading.Tasks;
 using Unity.Profiling;
 
-// Token: 0x02001464 RID: 5220
+// Token: 0x02001469 RID: 5225
 public sealed class ManualTaskScheduler : TaskScheduler, IDisposable
 {
-	// Token: 0x0600A36E RID: 41838 RVA: 0x003D40D2 File Offset: 0x003D22D2
+	// Token: 0x0600A3A7 RID: 41895 RVA: 0x003D6756 File Offset: 0x003D4956
 	public ManualTaskScheduler()
 	{
 		this.m_taskCancellationSource = new CancellationTokenSource();
 		this.m_taskFactory = new TaskFactory(this.m_taskCancellationSource.Token, TaskCreationOptions.None, TaskContinuationOptions.None, this);
 	}
 
-	// Token: 0x0600A36F RID: 41839 RVA: 0x003D4109 File Offset: 0x003D2309
+	// Token: 0x0600A3A8 RID: 41896 RVA: 0x003D678D File Offset: 0x003D498D
 	public void Dispose()
 	{
 		this.m_taskFactory = null;
@@ -26,7 +26,7 @@ public sealed class ManualTaskScheduler : TaskScheduler, IDisposable
 		this.m_taskCancellationSource = null;
 	}
 
-	// Token: 0x0600A370 RID: 41840 RVA: 0x003D412C File Offset: 0x003D232C
+	// Token: 0x0600A3A9 RID: 41897 RVA: 0x003D67B0 File Offset: 0x003D49B0
 	public void ProcessTasks()
 	{
 		try
@@ -64,8 +64,8 @@ public sealed class ManualTaskScheduler : TaskScheduler, IDisposable
 		}
 	}
 
-	// Token: 0x17001363 RID: 4963
-	// (get) Token: 0x0600A371 RID: 41841 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17001369 RID: 4969
+	// (get) Token: 0x0600A3AA RID: 41898 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override int MaximumConcurrencyLevel
 	{
 		get
@@ -74,8 +74,8 @@ public sealed class ManualTaskScheduler : TaskScheduler, IDisposable
 		}
 	}
 
-	// Token: 0x17001364 RID: 4964
-	// (get) Token: 0x0600A372 RID: 41842 RVA: 0x003D41C4 File Offset: 0x003D23C4
+	// Token: 0x1700136A RID: 4970
+	// (get) Token: 0x0600A3AB RID: 41899 RVA: 0x003D6848 File Offset: 0x003D4A48
 	public TaskFactory Factory
 	{
 		get
@@ -84,14 +84,14 @@ public sealed class ManualTaskScheduler : TaskScheduler, IDisposable
 		}
 	}
 
-	// Token: 0x0600A373 RID: 41843 RVA: 0x003D41CC File Offset: 0x003D23CC
+	// Token: 0x0600A3AC RID: 41900 RVA: 0x003D6850 File Offset: 0x003D4A50
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool TryExecuteTaskInline(Task task, bool taskWasPreviouslyQueued)
 	{
 		return (!taskWasPreviouslyQueued || this.TryDequeue(task)) && base.TryExecuteTask(task);
 	}
 
-	// Token: 0x0600A374 RID: 41844 RVA: 0x003D41E4 File Offset: 0x003D23E4
+	// Token: 0x0600A3AD RID: 41901 RVA: 0x003D6868 File Offset: 0x003D4A68
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void QueueTask(Task task)
 	{
@@ -102,7 +102,7 @@ public sealed class ManualTaskScheduler : TaskScheduler, IDisposable
 		}
 	}
 
-	// Token: 0x0600A375 RID: 41845 RVA: 0x003D422C File Offset: 0x003D242C
+	// Token: 0x0600A3AE RID: 41902 RVA: 0x003D68B0 File Offset: 0x003D4AB0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool TryDequeue(Task task)
 	{
@@ -115,7 +115,7 @@ public sealed class ManualTaskScheduler : TaskScheduler, IDisposable
 		return flag2;
 	}
 
-	// Token: 0x0600A376 RID: 41846 RVA: 0x003D4274 File Offset: 0x003D2474
+	// Token: 0x0600A3AF RID: 41903 RVA: 0x003D68F8 File Offset: 0x003D4AF8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override IEnumerable<Task> GetScheduledTasks()
 	{
@@ -140,27 +140,27 @@ public sealed class ManualTaskScheduler : TaskScheduler, IDisposable
 		return tasks;
 	}
 
-	// Token: 0x04007AAF RID: 31407
+	// Token: 0x04007AD3 RID: 31443
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ProfilerMarker s_ProcessTasksMarker = new ProfilerMarker("ManualTaskScheduler.ProcessTasks");
 
-	// Token: 0x04007AB0 RID: 31408
+	// Token: 0x04007AD4 RID: 31444
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ProfilerMarker s_TryGetTaskMarker = new ProfilerMarker("ManualTaskScheduler.TryGetTask");
 
-	// Token: 0x04007AB1 RID: 31409
+	// Token: 0x04007AD5 RID: 31445
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ProfilerMarker s_ExecuteTaskMarker = new ProfilerMarker("ManualTaskScheduler.ExecuteTask");
 
-	// Token: 0x04007AB2 RID: 31410
+	// Token: 0x04007AD6 RID: 31446
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly LinkedList<Task> m_tasks = new LinkedList<Task>();
 
-	// Token: 0x04007AB3 RID: 31411
+	// Token: 0x04007AD7 RID: 31447
 	[PublicizedFrom(EAccessModifier.Private)]
 	public CancellationTokenSource m_taskCancellationSource;
 
-	// Token: 0x04007AB4 RID: 31412
+	// Token: 0x04007AD8 RID: 31448
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TaskFactory m_taskFactory;
 }

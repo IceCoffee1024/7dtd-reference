@@ -3,10 +3,10 @@ using UnityEngine;
 
 namespace JBooth.MicroSplat
 {
-	// Token: 0x02001DAD RID: 7597
+	// Token: 0x02001DD3 RID: 7635
 	public class MicroSplatProceduralTextureUtil
 	{
-		// Token: 0x0600E04B RID: 57419 RVA: 0x004FDB00 File Offset: 0x004FBD00
+		// Token: 0x0600E12C RID: 57644 RVA: 0x005026F8 File Offset: 0x005008F8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static float PCFilter(int index, float height, float slope, float cavity, float flow, Vector3 worldPos, Vector2 uv, Color bMask, Color bMask2, out int texIndex, Vector3 pN, MicroSplatProceduralTextureConfig config, Texture2D procTexNoise, MicroSplatProceduralTextureUtil.NoiseUVMode noiseMode)
 		{
@@ -64,7 +64,7 @@ namespace JBooth.MicroSplat
 			return Mathf.Clamp01(num * num2 * num3 * num4 * layer.weight * num5 * num6);
 		}
 
-		// Token: 0x0600E04C RID: 57420 RVA: 0x004FDF0C File Offset: 0x004FC10C
+		// Token: 0x0600E12D RID: 57645 RVA: 0x00502B04 File Offset: 0x00500D04
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void PCProcessLayer(ref Vector4 weights, ref MicroSplatProceduralTextureUtil.Int4 indexes, ref float totalWeight, int curIdx, float height, float slope, float cavity, float flow, Vector3 worldPos, Vector2 uv, Color biomeMask, Color biomeMask2, Vector3 pN, MicroSplatProceduralTextureConfig config, Texture2D noiseMap, MicroSplatProceduralTextureUtil.NoiseUVMode noiseMode)
 		{
@@ -109,7 +109,7 @@ namespace JBooth.MicroSplat
 			}
 		}
 
-		// Token: 0x0600E04D RID: 57421 RVA: 0x004FE03C File Offset: 0x004FC23C
+		// Token: 0x0600E12E RID: 57646 RVA: 0x00502C34 File Offset: 0x00500E34
 		public static void Sample(Vector2 uv, Vector3 worldPos, Vector3 worldNormal, Vector3 up, MicroSplatProceduralTextureUtil.NoiseUVMode noiseUVMode, Material mat, MicroSplatProceduralTextureConfig config, out Vector4 weights, out MicroSplatProceduralTextureUtil.Int4 indexes)
 		{
 			weights = new Vector4(0f, 0f, 0f, 0f);
@@ -170,30 +170,30 @@ namespace JBooth.MicroSplat
 			}
 		}
 
-		// Token: 0x02001DAE RID: 7598
+		// Token: 0x02001DD4 RID: 7636
 		public enum NoiseUVMode
 		{
-			// Token: 0x0400A9A4 RID: 43428
+			// Token: 0x0400AA44 RID: 43588
 			UV,
-			// Token: 0x0400A9A5 RID: 43429
+			// Token: 0x0400AA45 RID: 43589
 			World,
-			// Token: 0x0400A9A6 RID: 43430
+			// Token: 0x0400AA46 RID: 43590
 			Triplanar
 		}
 
-		// Token: 0x02001DAF RID: 7599
+		// Token: 0x02001DD5 RID: 7637
 		public struct Int4
 		{
-			// Token: 0x0400A9A7 RID: 43431
+			// Token: 0x0400AA47 RID: 43591
 			public int x;
 
-			// Token: 0x0400A9A8 RID: 43432
+			// Token: 0x0400AA48 RID: 43592
 			public int y;
 
-			// Token: 0x0400A9A9 RID: 43433
+			// Token: 0x0400AA49 RID: 43593
 			public int z;
 
-			// Token: 0x0400A9AA RID: 43434
+			// Token: 0x0400AA4A RID: 43594
 			public int w;
 		}
 	}

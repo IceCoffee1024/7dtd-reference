@@ -3,16 +3,16 @@ using SandboxOptions;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020010A0 RID: 4256
+// Token: 0x020010A2 RID: 4258
 [Preserve]
 public class XUiC_TargetBar : XUiController
 {
-	// Token: 0x17000FE4 RID: 4068
-	// (get) Token: 0x060086D3 RID: 34515 RVA: 0x003382DD File Offset: 0x003364DD
-	// (set) Token: 0x060086D4 RID: 34516 RVA: 0x003382E5 File Offset: 0x003364E5
+	// Token: 0x17000FE7 RID: 4071
+	// (get) Token: 0x060086F9 RID: 34553 RVA: 0x00339C1D File Offset: 0x00337E1D
+	// (set) Token: 0x060086FA RID: 34554 RVA: 0x00339C25 File Offset: 0x00337E25
 	public EntityAlive Target { get; set; }
 
-	// Token: 0x060086D5 RID: 34517 RVA: 0x002E0967 File Offset: 0x002DEB67
+	// Token: 0x060086FB RID: 34555 RVA: 0x002E205B File Offset: 0x002E025B
 	public override void Init()
 	{
 		base.Init();
@@ -20,7 +20,7 @@ public class XUiC_TargetBar : XUiController
 		this.viewComponent.IsVisible = false;
 	}
 
-	// Token: 0x060086D6 RID: 34518 RVA: 0x003382F0 File Offset: 0x003364F0
+	// Token: 0x060086FC RID: 34556 RVA: 0x00339C30 File Offset: 0x00337E30
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -136,7 +136,7 @@ public class XUiC_TargetBar : XUiController
 		this.IsDirty = false;
 	}
 
-	// Token: 0x060086D7 RID: 34519 RVA: 0x003385F8 File Offset: 0x003367F8
+	// Token: 0x060086FD RID: 34557 RVA: 0x00339F38 File Offset: 0x00338138
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -267,7 +267,7 @@ public class XUiC_TargetBar : XUiController
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x060086D8 RID: 34520 RVA: 0x00338973 File Offset: 0x00336B73
+	// Token: 0x060086FE RID: 34558 RVA: 0x0033A2B3 File Offset: 0x003384B3
 	public override bool ParseAttribute(string _name, string _value)
 	{
 		if (_name == "visibility")
@@ -283,68 +283,68 @@ public class XUiC_TargetBar : XUiController
 		return true;
 	}
 
-	// Token: 0x0400643A RID: 25658
+	// Token: 0x0400644F RID: 25679
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float lastValue;
 
-	// Token: 0x0400643B RID: 25659
+	// Token: 0x04006450 RID: 25680
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float deltaTime;
 
-	// Token: 0x0400643C RID: 25660
+	// Token: 0x04006451 RID: 25681
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float noTargetFadeTime;
 
-	// Token: 0x0400643D RID: 25661
+	// Token: 0x04006452 RID: 25682
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float noTargetFadeTimeMax = 3f;
 
-	// Token: 0x0400643E RID: 25662
+	// Token: 0x04006453 RID: 25683
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TargetBar.EVisibility visibility;
 
-	// Token: 0x0400643F RID: 25663
+	// Token: 0x04006454 RID: 25684
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string defaultBossIcon = "ui_game_symbol_twitch_boss_bar_default";
 
-	// Token: 0x04006440 RID: 25664
+	// Token: 0x04006455 RID: 25685
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameEventManager gameEventManager;
 
-	// Token: 0x04006441 RID: 25665
+	// Token: 0x04006456 RID: 25686
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BossGroup CurrentBossGroup;
 
-	// Token: 0x04006442 RID: 25666
+	// Token: 0x04006457 RID: 25687
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float checkSandboxOption;
 
-	// Token: 0x04006443 RID: 25667
+	// Token: 0x04006458 RID: 25688
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool sandboxForceShow;
 
-	// Token: 0x04006444 RID: 25668
+	// Token: 0x04006459 RID: 25689
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt statcurrentFormatterInt = new CachedStringFormatterInt();
 
-	// Token: 0x04006445 RID: 25669
+	// Token: 0x0400645A RID: 25690
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<int, int> statcurrentWMaxFormatterAOfB = new CachedStringFormatter<int, int>((int _i, int _i1) => string.Format("{0}/{1}", _i, _i1));
 
-	// Token: 0x04006446 RID: 25670
+	// Token: 0x0400645B RID: 25691
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterFloat statfillFormatter = new CachedStringFormatterFloat(null);
 
-	// Token: 0x020010A1 RID: 4257
+	// Token: 0x020010A3 RID: 4259
 	public enum EVisibility
 	{
-		// Token: 0x04006448 RID: 25672
+		// Token: 0x0400645D RID: 25693
 		Never,
-		// Token: 0x04006449 RID: 25673
+		// Token: 0x0400645E RID: 25694
 		GodMode,
-		// Token: 0x0400644A RID: 25674
+		// Token: 0x0400645F RID: 25695
 		Always,
-		// Token: 0x0400644B RID: 25675
+		// Token: 0x04006460 RID: 25696
 		Boss
 	}
 }

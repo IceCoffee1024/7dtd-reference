@@ -1,6 +1,6 @@
 ﻿using System;
 using Challenges;
 
-// Token: 0x020009ED RID: 2541
-// (Invoke) Token: 0x06004A8A RID: 19082
+// Token: 0x020009EF RID: 2543
+// (Invoke) Token: 0x06004AAC RID: 19116
 public delegate void QuestEvent_TwitchEvent(TwitchObjectiveTypes action, string param);

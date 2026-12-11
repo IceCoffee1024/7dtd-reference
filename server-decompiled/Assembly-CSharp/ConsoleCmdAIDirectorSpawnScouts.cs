@@ -3,18 +3,18 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020001E8 RID: 488
+// Token: 0x020001E7 RID: 487
 [Preserve]
 public class ConsoleCmdAIDirectorSpawnScouts : ConsoleCmdAbstract
 {
-	// Token: 0x06000EEA RID: 3818 RVA: 0x0006142E File Offset: 0x0005F62E
+	// Token: 0x06000EF4 RID: 3828 RVA: 0x0006140A File Offset: 0x0005F60A
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "spawnscouts" };
 	}
 
-	// Token: 0x06000EEB RID: 3819 RVA: 0x00061440 File Offset: 0x0005F640
+	// Token: 0x06000EF5 RID: 3829 RVA: 0x0006141C File Offset: 0x0005F61C
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count > 1 && _params.Count != 3)
@@ -81,14 +81,14 @@ public class ConsoleCmdAIDirectorSpawnScouts : ConsoleCmdAbstract
 		GameManager.Instance.World.aiDirector.GetComponent<AIDirectorChunkEventComponent>().SpawnScouts(vector);
 	}
 
-	// Token: 0x06000EEC RID: 3820 RVA: 0x000616C4 File Offset: 0x0005F8C4
+	// Token: 0x06000EF6 RID: 3830 RVA: 0x000616A0 File Offset: 0x0005F8A0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Spawns zombie scouts";
 	}
 
-	// Token: 0x06000EED RID: 3821 RVA: 0x000616CB File Offset: 0x0005F8CB
+	// Token: 0x06000EF7 RID: 3831 RVA: 0x000616A7 File Offset: 0x0005F8A7
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{

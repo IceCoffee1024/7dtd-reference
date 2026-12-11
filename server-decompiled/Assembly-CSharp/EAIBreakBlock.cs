@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200043A RID: 1082
+// Token: 0x02000439 RID: 1081
 [Preserve]
 public class EAIBreakBlock : EAIBase
 {
-	// Token: 0x06002102 RID: 8450 RVA: 0x000C770E File Offset: 0x000C590E
+	// Token: 0x0600210C RID: 8460 RVA: 0x000C7802 File Offset: 0x000C5A02
 	public override void Init(EntityAlive _theEntity)
 	{
 		base.Init(_theEntity);
@@ -15,7 +15,7 @@ public class EAIBreakBlock : EAIBase
 		this.executeDelay = 0.15f;
 	}
 
-	// Token: 0x06002103 RID: 8451 RVA: 0x000C772C File Offset: 0x000C592C
+	// Token: 0x0600210D RID: 8461 RVA: 0x000C7820 File Offset: 0x000C5A20
 	public override bool CanExecute()
 	{
 		if (this.theEntity.bodyDamage.CurrentStun != EnumEntityStunType.None)
@@ -49,7 +49,7 @@ public class EAIBreakBlock : EAIBase
 		return false;
 	}
 
-	// Token: 0x06002104 RID: 8452 RVA: 0x000C780C File Offset: 0x000C5A0C
+	// Token: 0x0600210E RID: 8462 RVA: 0x000C7900 File Offset: 0x000C5B00
 	public override void Start()
 	{
 		this.attackDelay = 1;
@@ -61,13 +61,13 @@ public class EAIBreakBlock : EAIBase
 		}
 	}
 
-	// Token: 0x06002105 RID: 8453 RVA: 0x000C7876 File Offset: 0x000C5A76
+	// Token: 0x0600210F RID: 8463 RVA: 0x000C796A File Offset: 0x000C5B6A
 	public override bool Continue()
 	{
 		return (this.theEntity.onGround || this.theEntity.IsInElevator()) && this.CanExecute();
 	}
 
-	// Token: 0x06002106 RID: 8454 RVA: 0x000C789A File Offset: 0x000C5A9A
+	// Token: 0x06002110 RID: 8464 RVA: 0x000C798E File Offset: 0x000C5B8E
 	public override void Update()
 	{
 		EntityMoveHelper moveHelper = this.theEntity.moveHelper;
@@ -81,14 +81,14 @@ public class EAIBreakBlock : EAIBase
 		}
 	}
 
-	// Token: 0x06002107 RID: 8455 RVA: 0x000C78CE File Offset: 0x000C5ACE
+	// Token: 0x06002111 RID: 8465 RVA: 0x000C79C2 File Offset: 0x000C5BC2
 	public override void Reset()
 	{
 		this.theEntity.IsBreakingBlocks = false;
 		this.theEntity.IsBreakingDoors = false;
 	}
 
-	// Token: 0x06002108 RID: 8456 RVA: 0x000C78E8 File Offset: 0x000C5AE8
+	// Token: 0x06002112 RID: 8466 RVA: 0x000C79DC File Offset: 0x000C5BDC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void AttackBlock()
 	{
@@ -126,7 +126,7 @@ public class EAIBreakBlock : EAIBase
 		}
 	}
 
-	// Token: 0x06002109 RID: 8457 RVA: 0x000C7A5C File Offset: 0x000C5C5C
+	// Token: 0x06002113 RID: 8467 RVA: 0x000C7B50 File Offset: 0x000C5D50
 	[PublicizedFrom(EAccessModifier.Private)]
 	public WorldRayHitInfo GetHitInfo(out float damageScale)
 	{
@@ -135,19 +135,19 @@ public class EAIBreakBlock : EAIBase
 		return moveHelper.HitInfo;
 	}
 
-	// Token: 0x040016B6 RID: 5814
+	// Token: 0x040016B9 RID: 5817
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cDamageBoostPerAlly = 0.2f;
 
-	// Token: 0x040016B7 RID: 5815
+	// Token: 0x040016BA RID: 5818
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int attackDelay;
 
-	// Token: 0x040016B8 RID: 5816
+	// Token: 0x040016BB RID: 5819
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float damageBoostPercent;
 
-	// Token: 0x040016B9 RID: 5817
+	// Token: 0x040016BC RID: 5820
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<Entity> allies = new List<Entity>();
 }

@@ -2,10 +2,10 @@
 
 namespace DynamicMusic
 {
-	// Token: 0x02001AD6 RID: 6870
+	// Token: 0x02001AE8 RID: 6888
 	public interface INotifiable<T>
 	{
-		// Token: 0x0600CF58 RID: 53080
+		// Token: 0x0600CFC8 RID: 53192
 		void Notify(T _state);
 	}
 }

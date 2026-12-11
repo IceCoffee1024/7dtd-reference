@@ -2,18 +2,18 @@
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x0200034C RID: 844
+// Token: 0x0200034B RID: 843
 [Preserve]
 public class XUiC_DiscordInfo : XUiController
 {
-	// Token: 0x06001834 RID: 6196 RVA: 0x0008A9AC File Offset: 0x00088BAC
+	// Token: 0x0600183E RID: 6206 RVA: 0x0008AAC0 File Offset: 0x00088CC0
 	public override void Init()
 	{
 		base.Init();
 		XUiC_DiscordInfo.ID = base.WindowGroup.Id;
 	}
 
-	// Token: 0x06001835 RID: 6197 RVA: 0x0008A9C4 File Offset: 0x00088BC4
+	// Token: 0x0600183F RID: 6207 RVA: 0x0008AAD8 File Offset: 0x00088CD8
 	[XuiBindEvent("OnPress", "btnFullAccount")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnFullAccount_OnPressed(XUiController _sender, int _mouseButton)
@@ -22,7 +22,7 @@ public class XUiC_DiscordInfo : XUiController
 		DiscordManager.Instance.AuthManager.LoginDiscordUser();
 	}
 
-	// Token: 0x06001836 RID: 6198 RVA: 0x0008A9DB File Offset: 0x00088BDB
+	// Token: 0x06001840 RID: 6208 RVA: 0x0008AAEF File Offset: 0x00088CEF
 	[XuiBindEvent("OnPress", "btnOk")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnOk_OnPressed(XUiController _sender, int _mouseButton)
@@ -30,7 +30,7 @@ public class XUiC_DiscordInfo : XUiController
 		this.closeAndOpenMainMenu();
 	}
 
-	// Token: 0x06001837 RID: 6199 RVA: 0x0008A9DB File Offset: 0x00088BDB
+	// Token: 0x06001841 RID: 6209 RVA: 0x0008AAEF File Offset: 0x00088CEF
 	[XuiBindEvent("OnPress", "btnNotNow")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnNotNow_OnPressed(XUiController _sender, int _mouseButton)
@@ -38,7 +38,7 @@ public class XUiC_DiscordInfo : XUiController
 		this.closeAndOpenMainMenu();
 	}
 
-	// Token: 0x06001838 RID: 6200 RVA: 0x0008A9E3 File Offset: 0x00088BE3
+	// Token: 0x06001842 RID: 6210 RVA: 0x0008AAF7 File Offset: 0x00088CF7
 	[XuiBindEvent("OnPress", "btnSettings")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnSettings_OnPressed(XUiController _sender, int _mouseButton)
@@ -52,7 +52,7 @@ public class XUiC_DiscordInfo : XUiController
 		childByType.OpenAtTab("xuiOptionsAudioDiscord");
 	}
 
-	// Token: 0x06001839 RID: 6201 RVA: 0x0008AA1B File Offset: 0x00088C1B
+	// Token: 0x06001843 RID: 6211 RVA: 0x0008AB2F File Offset: 0x00088D2F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void closeAndOpenMainMenu()
 	{
@@ -60,7 +60,7 @@ public class XUiC_DiscordInfo : XUiController
 		this.xui.playerUI.windowManager.Open(XUiC_MainMenu.ID, true);
 	}
 
-	// Token: 0x0600183A RID: 6202 RVA: 0x0008AA54 File Offset: 0x00088C54
+	// Token: 0x06001844 RID: 6212 RVA: 0x0008AB68 File Offset: 0x00088D68
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void closeAndOpenLoginWindow()
 	{
@@ -68,7 +68,7 @@ public class XUiC_DiscordInfo : XUiController
 		XUiC_DiscordLogin.Open(null, true, false, false, true, (DeviceFlag.XBoxSeriesS | DeviceFlag.XBoxSeriesX | DeviceFlag.PS5).IsCurrent());
 	}
 
-	// Token: 0x0600183B RID: 6203 RVA: 0x0008AA83 File Offset: 0x00088C83
+	// Token: 0x06001845 RID: 6213 RVA: 0x0008AB97 File Offset: 0x00088D97
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -77,8 +77,8 @@ public class XUiC_DiscordInfo : XUiController
 		DiscordManager.Instance.Settings.Save();
 	}
 
-	// Token: 0x170002DC RID: 732
-	// (get) Token: 0x0600183C RID: 6204 RVA: 0x0008AAB6 File Offset: 0x00088CB6
+	// Token: 0x170002DB RID: 731
+	// (get) Token: 0x06001846 RID: 6214 RVA: 0x0008ABCA File Offset: 0x00088DCA
 	[XuiXmlBinding("supports_full_accounts")]
 	public bool SupportsFullAccounts
 	{
@@ -89,8 +89,8 @@ public class XUiC_DiscordInfo : XUiController
 		}
 	}
 
-	// Token: 0x170002DD RID: 733
-	// (get) Token: 0x0600183D RID: 6205 RVA: 0x0008AABD File Offset: 0x00088CBD
+	// Token: 0x170002DC RID: 732
+	// (get) Token: 0x06001847 RID: 6215 RVA: 0x0008ABD1 File Offset: 0x00088DD1
 	[XuiXmlBinding("supports_provisional_accounts")]
 	public bool SupportsProvisionalAccounts
 	{
@@ -101,25 +101,25 @@ public class XUiC_DiscordInfo : XUiController
 		}
 	}
 
-	// Token: 0x04000FA6 RID: 4006
+	// Token: 0x04000FA9 RID: 4009
 	public static string ID = "";
 
-	// Token: 0x04000FA7 RID: 4007
+	// Token: 0x04000FAA RID: 4010
 	[XuiBindComponent("btnFullAccount", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnFullAccount;
 
-	// Token: 0x04000FA8 RID: 4008
+	// Token: 0x04000FAB RID: 4011
 	[XuiBindComponent("btnOk", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnOk;
 
-	// Token: 0x04000FA9 RID: 4009
+	// Token: 0x04000FAC RID: 4012
 	[XuiBindComponent("btnNotNow", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnNotNow;
 
-	// Token: 0x04000FAA RID: 4010
+	// Token: 0x04000FAD RID: 4013
 	[XuiBindComponent("btnSettings", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnSettings;

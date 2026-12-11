@@ -7,12 +7,12 @@ using System.Threading;
 
 namespace ConcurrentCollections
 {
-	// Token: 0x02001B04 RID: 6916
+	// Token: 0x02001B16 RID: 6934
 	[DebuggerDisplay("Count = {Count}")]
 	public class ConcurrentHashSet<T> : IReadOnlyCollection<T>, IEnumerable<T>, IEnumerable, ICollection<T>
 	{
-		// Token: 0x17001A49 RID: 6729
-		// (get) Token: 0x0600D040 RID: 53312 RVA: 0x004B4EE3 File Offset: 0x004B30E3
+		// Token: 0x17001A5F RID: 6751
+		// (get) Token: 0x0600D0B0 RID: 53424 RVA: 0x004B821B File Offset: 0x004B641B
 		public static int DefaultConcurrencyLevel
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -22,8 +22,8 @@ namespace ConcurrentCollections
 			}
 		}
 
-		// Token: 0x17001A4A RID: 6730
-		// (get) Token: 0x0600D041 RID: 53313 RVA: 0x004B4EF0 File Offset: 0x004B30F0
+		// Token: 0x17001A60 RID: 6752
+		// (get) Token: 0x0600D0B1 RID: 53425 RVA: 0x004B8228 File Offset: 0x004B6428
 		public int Count
 		{
 			get
@@ -46,8 +46,8 @@ namespace ConcurrentCollections
 			}
 		}
 
-		// Token: 0x17001A4B RID: 6731
-		// (get) Token: 0x0600D042 RID: 53314 RVA: 0x004B4F58 File Offset: 0x004B3158
+		// Token: 0x17001A61 RID: 6753
+		// (get) Token: 0x0600D0B2 RID: 53426 RVA: 0x004B8290 File Offset: 0x004B6490
 		public bool IsEmpty
 		{
 			get
@@ -72,38 +72,38 @@ namespace ConcurrentCollections
 			}
 		}
 
-		// Token: 0x0600D043 RID: 53315 RVA: 0x004B4FC0 File Offset: 0x004B31C0
+		// Token: 0x0600D0B3 RID: 53427 RVA: 0x004B82F8 File Offset: 0x004B64F8
 		public ConcurrentHashSet()
 			: this(ConcurrentHashSet<T>.DefaultConcurrencyLevel, 31, true, null)
 		{
 		}
 
-		// Token: 0x0600D044 RID: 53316 RVA: 0x004B4FD1 File Offset: 0x004B31D1
+		// Token: 0x0600D0B4 RID: 53428 RVA: 0x004B8309 File Offset: 0x004B6509
 		public ConcurrentHashSet(Action<T> onRemovalFaiuire)
 			: this(ConcurrentHashSet<T>.DefaultConcurrencyLevel, 31, true, null)
 		{
 			this.OnRemovalFailure = onRemovalFaiuire;
 		}
 
-		// Token: 0x0600D045 RID: 53317 RVA: 0x004B4FE9 File Offset: 0x004B31E9
+		// Token: 0x0600D0B5 RID: 53429 RVA: 0x004B8321 File Offset: 0x004B6521
 		public ConcurrentHashSet(int concurrencyLevel, int capacity)
 			: this(concurrencyLevel, capacity, false, null)
 		{
 		}
 
-		// Token: 0x0600D046 RID: 53318 RVA: 0x004B4FF5 File Offset: 0x004B31F5
+		// Token: 0x0600D0B6 RID: 53430 RVA: 0x004B832D File Offset: 0x004B652D
 		public ConcurrentHashSet(IEnumerable<T> collection)
 			: this(collection, null)
 		{
 		}
 
-		// Token: 0x0600D047 RID: 53319 RVA: 0x004B4FFF File Offset: 0x004B31FF
+		// Token: 0x0600D0B7 RID: 53431 RVA: 0x004B8337 File Offset: 0x004B6537
 		public ConcurrentHashSet(IEqualityComparer<T> comparer)
 			: this(ConcurrentHashSet<T>.DefaultConcurrencyLevel, 31, true, comparer)
 		{
 		}
 
-		// Token: 0x0600D048 RID: 53320 RVA: 0x004B5010 File Offset: 0x004B3210
+		// Token: 0x0600D0B8 RID: 53432 RVA: 0x004B8348 File Offset: 0x004B6548
 		public ConcurrentHashSet(IEnumerable<T> collection, IEqualityComparer<T> comparer)
 			: this(comparer)
 		{
@@ -114,7 +114,7 @@ namespace ConcurrentCollections
 			this.InitializeFromCollection(collection);
 		}
 
-		// Token: 0x0600D049 RID: 53321 RVA: 0x004B502E File Offset: 0x004B322E
+		// Token: 0x0600D0B9 RID: 53433 RVA: 0x004B8366 File Offset: 0x004B6566
 		public ConcurrentHashSet(int concurrencyLevel, IEnumerable<T> collection, IEqualityComparer<T> comparer)
 			: this(concurrencyLevel, 31, false, comparer)
 		{
@@ -125,13 +125,13 @@ namespace ConcurrentCollections
 			this.InitializeFromCollection(collection);
 		}
 
-		// Token: 0x0600D04A RID: 53322 RVA: 0x004B5050 File Offset: 0x004B3250
+		// Token: 0x0600D0BA RID: 53434 RVA: 0x004B8388 File Offset: 0x004B6588
 		public ConcurrentHashSet(int concurrencyLevel, int capacity, IEqualityComparer<T> comparer)
 			: this(concurrencyLevel, capacity, false, comparer)
 		{
 		}
 
-		// Token: 0x0600D04B RID: 53323 RVA: 0x004B505C File Offset: 0x004B325C
+		// Token: 0x0600D0BB RID: 53435 RVA: 0x004B8394 File Offset: 0x004B6594
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ConcurrentHashSet(int concurrencyLevel, int capacity, bool growLockArray, IEqualityComparer<T> comparer)
 		{
@@ -160,13 +160,13 @@ namespace ConcurrentCollections
 			this._comparer = comparer ?? EqualityComparer<T>.Default;
 		}
 
-		// Token: 0x0600D04C RID: 53324 RVA: 0x004B50F6 File Offset: 0x004B32F6
+		// Token: 0x0600D0BC RID: 53436 RVA: 0x004B842E File Offset: 0x004B662E
 		public bool Add(T item)
 		{
 			return this.AddInternal(item, this._comparer.GetHashCode(item), true);
 		}
 
-		// Token: 0x0600D04D RID: 53325 RVA: 0x004B510C File Offset: 0x004B330C
+		// Token: 0x0600D0BD RID: 53437 RVA: 0x004B8444 File Offset: 0x004B6644
 		public void Clear()
 		{
 			int num = 0;
@@ -183,7 +183,7 @@ namespace ConcurrentCollections
 			}
 		}
 
-		// Token: 0x0600D04E RID: 53326 RVA: 0x004B5194 File Offset: 0x004B3394
+		// Token: 0x0600D0BE RID: 53438 RVA: 0x004B84CC File Offset: 0x004B66CC
 		public bool Contains(T item)
 		{
 			int hashCode = this._comparer.GetHashCode(item);
@@ -199,7 +199,7 @@ namespace ConcurrentCollections
 			return false;
 		}
 
-		// Token: 0x0600D04F RID: 53327 RVA: 0x004B5208 File Offset: 0x004B3408
+		// Token: 0x0600D0BF RID: 53439 RVA: 0x004B8540 File Offset: 0x004B6740
 		public bool TryRemove(T item)
 		{
 			int hashCode = this._comparer.GetHashCode(item);
@@ -245,14 +245,14 @@ namespace ConcurrentCollections
 			return false;
 		}
 
-		// Token: 0x0600D050 RID: 53328 RVA: 0x004B5328 File Offset: 0x004B3528
+		// Token: 0x0600D0C0 RID: 53440 RVA: 0x004B8660 File Offset: 0x004B6860
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator System.Collections.IEnumerable.GetEnumerator()
 		{
 			return this.GetEnumerator();
 		}
 
-		// Token: 0x0600D051 RID: 53329 RVA: 0x004B5330 File Offset: 0x004B3530
+		// Token: 0x0600D0C1 RID: 53441 RVA: 0x004B8668 File Offset: 0x004B6868
 		public IEnumerator<T> GetEnumerator()
 		{
 			ConcurrentHashSet<T>.Node[] buckets = this._tables.Buckets;
@@ -270,15 +270,15 @@ namespace ConcurrentCollections
 			yield break;
 		}
 
-		// Token: 0x0600D052 RID: 53330 RVA: 0x004B533F File Offset: 0x004B353F
+		// Token: 0x0600D0C2 RID: 53442 RVA: 0x004B8677 File Offset: 0x004B6877
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void System.Collections.Generic.ICollection<T>.Add(T item)
 		{
 			this.Add(item);
 		}
 
-		// Token: 0x17001A4C RID: 6732
-		// (get) Token: 0x0600D053 RID: 53331 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x17001A62 RID: 6754
+		// (get) Token: 0x0600D0C3 RID: 53443 RVA: 0x00010C96 File Offset: 0x0000EE96
 		public bool System.Collections.Generic.ICollection<T>.IsReadOnly
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -288,7 +288,7 @@ namespace ConcurrentCollections
 			}
 		}
 
-		// Token: 0x0600D054 RID: 53332 RVA: 0x004B534C File Offset: 0x004B354C
+		// Token: 0x0600D0C4 RID: 53444 RVA: 0x004B8684 File Offset: 0x004B6884
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void System.Collections.Generic.ICollection<T>.CopyTo(T[] array, int arrayIndex)
 		{
@@ -323,14 +323,14 @@ namespace ConcurrentCollections
 			}
 		}
 
-		// Token: 0x0600D055 RID: 53333 RVA: 0x004B53F0 File Offset: 0x004B35F0
+		// Token: 0x0600D0C5 RID: 53445 RVA: 0x004B8728 File Offset: 0x004B6928
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool System.Collections.Generic.ICollection<T>.Remove(T item)
 		{
 			return this.TryRemove(item);
 		}
 
-		// Token: 0x0600D056 RID: 53334 RVA: 0x004B53FC File Offset: 0x004B35FC
+		// Token: 0x0600D0C6 RID: 53446 RVA: 0x004B8734 File Offset: 0x004B6934
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void InitializeFromCollection(IEnumerable<T> collection)
 		{
@@ -344,7 +344,7 @@ namespace ConcurrentCollections
 			}
 		}
 
-		// Token: 0x0600D057 RID: 53335 RVA: 0x004B5480 File Offset: 0x004B3680
+		// Token: 0x0600D0C7 RID: 53447 RVA: 0x004B87B8 File Offset: 0x004B69B8
 		public bool TryFirst(out T returnValue)
 		{
 			if (this._tables == null || this._tables.Buckets == null || this._tables.Buckets.Length == 0)
@@ -362,7 +362,7 @@ namespace ConcurrentCollections
 			return true;
 		}
 
-		// Token: 0x0600D058 RID: 53336 RVA: 0x004B550C File Offset: 0x004B370C
+		// Token: 0x0600D0C8 RID: 53448 RVA: 0x004B8844 File Offset: 0x004B6A44
 		public bool TryRemoveFirst(out T returnValue)
 		{
 			if (this._tables == null || this._tables.Buckets == null || this._tables.Buckets.Length == 0)
@@ -381,7 +381,7 @@ namespace ConcurrentCollections
 			return true;
 		}
 
-		// Token: 0x0600D059 RID: 53337 RVA: 0x004B55A4 File Offset: 0x004B37A4
+		// Token: 0x0600D0C9 RID: 53449 RVA: 0x004B88DC File Offset: 0x004B6ADC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool AddInternal(T item, int hashcode, bool acquireLock)
 		{
@@ -438,14 +438,14 @@ namespace ConcurrentCollections
 			}
 		}
 
-		// Token: 0x0600D05A RID: 53338 RVA: 0x004B56B0 File Offset: 0x004B38B0
+		// Token: 0x0600D0CA RID: 53450 RVA: 0x004B89E8 File Offset: 0x004B6BE8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static int GetBucket(int hashcode, int bucketCount)
 		{
 			return (hashcode & int.MaxValue) % bucketCount;
 		}
 
-		// Token: 0x0600D05B RID: 53339 RVA: 0x004B56BB File Offset: 0x004B38BB
+		// Token: 0x0600D0CB RID: 53451 RVA: 0x004B89F3 File Offset: 0x004B6BF3
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void GetBucketAndLockNo(int hashcode, out int bucketNo, out int lockNo, int bucketCount, int lockCount)
 		{
@@ -453,7 +453,7 @@ namespace ConcurrentCollections
 			lockNo = bucketNo % lockCount;
 		}
 
-		// Token: 0x0600D05C RID: 53340 RVA: 0x004B56D0 File Offset: 0x004B38D0
+		// Token: 0x0600D0CC RID: 53452 RVA: 0x004B8A08 File Offset: 0x004B6C08
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void GrowTable(ConcurrentHashSet<T>.Tables tables)
 		{
@@ -545,7 +545,7 @@ namespace ConcurrentCollections
 			}
 		}
 
-		// Token: 0x0600D05D RID: 53341 RVA: 0x004B5910 File Offset: 0x004B3B10
+		// Token: 0x0600D0CD RID: 53453 RVA: 0x004B8C48 File Offset: 0x004B6E48
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void AcquireAllLocks(ref int locksAcquired)
 		{
@@ -553,7 +553,7 @@ namespace ConcurrentCollections
 			this.AcquireLocks(1, this._tables.Locks.Length, ref locksAcquired);
 		}
 
-		// Token: 0x0600D05E RID: 53342 RVA: 0x004B5934 File Offset: 0x004B3B34
+		// Token: 0x0600D0CE RID: 53454 RVA: 0x004B8C6C File Offset: 0x004B6E6C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void AcquireLocks(int fromInclusive, int toExclusive, ref int locksAcquired)
 		{
@@ -575,7 +575,7 @@ namespace ConcurrentCollections
 			}
 		}
 
-		// Token: 0x0600D05F RID: 53343 RVA: 0x004B5984 File Offset: 0x004B3B84
+		// Token: 0x0600D0CF RID: 53455 RVA: 0x004B8CBC File Offset: 0x004B6EBC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void ReleaseLocks(int fromInclusive, int toExclusive)
 		{
@@ -585,7 +585,7 @@ namespace ConcurrentCollections
 			}
 		}
 
-		// Token: 0x0600D060 RID: 53344 RVA: 0x004B59B4 File Offset: 0x004B3BB4
+		// Token: 0x0600D0D0 RID: 53456 RVA: 0x004B8CEC File Offset: 0x004B6EEC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void CopyToItems(T[] array, int index)
 		{
@@ -600,38 +600,38 @@ namespace ConcurrentCollections
 			}
 		}
 
-		// Token: 0x04009DA4 RID: 40356
+		// Token: 0x04009E0F RID: 40463
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int DefaultCapacity = 31;
 
-		// Token: 0x04009DA5 RID: 40357
+		// Token: 0x04009E10 RID: 40464
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int MaxLockNumber = 1024;
 
-		// Token: 0x04009DA6 RID: 40358
+		// Token: 0x04009E11 RID: 40465
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly IEqualityComparer<T> _comparer;
 
-		// Token: 0x04009DA7 RID: 40359
+		// Token: 0x04009E12 RID: 40466
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly bool _growLockArray;
 
-		// Token: 0x04009DA8 RID: 40360
+		// Token: 0x04009E13 RID: 40467
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int _budget;
 
-		// Token: 0x04009DA9 RID: 40361
+		// Token: 0x04009E14 RID: 40468
 		[PublicizedFrom(EAccessModifier.Private)]
 		public volatile ConcurrentHashSet<T>.Tables _tables;
 
-		// Token: 0x04009DAA RID: 40362
+		// Token: 0x04009E15 RID: 40469
 		public Action<T> OnRemovalFailure;
 
-		// Token: 0x02001B05 RID: 6917
+		// Token: 0x02001B17 RID: 6935
 		[PublicizedFrom(EAccessModifier.Private)]
 		public class Tables
 		{
-			// Token: 0x0600D061 RID: 53345 RVA: 0x004B5A01 File Offset: 0x004B3C01
+			// Token: 0x0600D0D1 RID: 53457 RVA: 0x004B8D39 File Offset: 0x004B6F39
 			public Tables(ConcurrentHashSet<T>.Node[] buckets, object[] locks, int[] countPerLock)
 			{
 				this.Buckets = buckets;
@@ -639,21 +639,21 @@ namespace ConcurrentCollections
 				this.CountPerLock = countPerLock;
 			}
 
-			// Token: 0x04009DAB RID: 40363
+			// Token: 0x04009E16 RID: 40470
 			public readonly ConcurrentHashSet<T>.Node[] Buckets;
 
-			// Token: 0x04009DAC RID: 40364
+			// Token: 0x04009E17 RID: 40471
 			public readonly object[] Locks;
 
-			// Token: 0x04009DAD RID: 40365
+			// Token: 0x04009E18 RID: 40472
 			public volatile int[] CountPerLock;
 		}
 
-		// Token: 0x02001B06 RID: 6918
+		// Token: 0x02001B18 RID: 6936
 		[PublicizedFrom(EAccessModifier.Private)]
 		public class Node
 		{
-			// Token: 0x0600D062 RID: 53346 RVA: 0x004B5A20 File Offset: 0x004B3C20
+			// Token: 0x0600D0D2 RID: 53458 RVA: 0x004B8D58 File Offset: 0x004B6F58
 			public Node(T item, int hashcode, ConcurrentHashSet<T>.Node next)
 			{
 				this.Item = item;
@@ -661,13 +661,13 @@ namespace ConcurrentCollections
 				this.Next = next;
 			}
 
-			// Token: 0x04009DAE RID: 40366
+			// Token: 0x04009E19 RID: 40473
 			public readonly T Item;
 
-			// Token: 0x04009DAF RID: 40367
+			// Token: 0x04009E1A RID: 40474
 			public readonly int Hashcode;
 
-			// Token: 0x04009DB0 RID: 40368
+			// Token: 0x04009E1B RID: 40475
 			public volatile ConcurrentHashSet<T>.Node Next;
 		}
 	}

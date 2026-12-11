@@ -2,25 +2,25 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x020002C5 RID: 709
+// Token: 0x020002C4 RID: 708
 [Preserve]
 public class ConsoleCmdWeatherSurvival : ConsoleCmdAbstract
 {
-	// Token: 0x06001450 RID: 5200 RVA: 0x0007B7AF File Offset: 0x000799AF
+	// Token: 0x0600145A RID: 5210 RVA: 0x0007B837 File Offset: 0x00079A37
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "weathersurvival" };
 	}
 
-	// Token: 0x06001451 RID: 5201 RVA: 0x0007B7BF File Offset: 0x000799BF
+	// Token: 0x0600145B RID: 5211 RVA: 0x0007B847 File Offset: 0x00079A47
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Enables/disables weather survival";
 	}
 
-	// Token: 0x06001452 RID: 5202 RVA: 0x0007B7C8 File Offset: 0x000799C8
+	// Token: 0x0600145C RID: 5212 RVA: 0x0007B850 File Offset: 0x00079A50
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count > 0)

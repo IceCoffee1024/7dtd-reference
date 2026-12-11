@@ -1,31 +1,31 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x0200080F RID: 2063
+// Token: 0x02000810 RID: 2064
 [Preserve]
 public class NetPackageItemReload : NetPackage
 {
-	// Token: 0x06003C85 RID: 15493 RVA: 0x00183BD4 File Offset: 0x00181DD4
+	// Token: 0x06003CA4 RID: 15524 RVA: 0x00184480 File Offset: 0x00182680
 	public NetPackageItemReload Setup(int _entityId)
 	{
 		this.entityId = _entityId;
 		return this;
 	}
 
-	// Token: 0x06003C86 RID: 15494 RVA: 0x00183BDE File Offset: 0x00181DDE
+	// Token: 0x06003CA5 RID: 15525 RVA: 0x0018448A File Offset: 0x0018268A
 	public override void read(PooledBinaryReader _br)
 	{
 		this.entityId = _br.ReadInt32();
 	}
 
-	// Token: 0x06003C87 RID: 15495 RVA: 0x00183BEC File Offset: 0x00181DEC
+	// Token: 0x06003CA6 RID: 15526 RVA: 0x00184498 File Offset: 0x00182698
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
 		_bw.Write(this.entityId);
 	}
 
-	// Token: 0x06003C88 RID: 15496 RVA: 0x00183C01 File Offset: 0x00181E01
+	// Token: 0x06003CA7 RID: 15527 RVA: 0x001844AD File Offset: 0x001826AD
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -40,7 +40,7 @@ public class NetPackageItemReload : NetPackage
 		_world.GetGameManager().ItemReloadClient(this.entityId);
 	}
 
-	// Token: 0x0400313C RID: 12604
+	// Token: 0x0400314E RID: 12622
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int entityId;
 }

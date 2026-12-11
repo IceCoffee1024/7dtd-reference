@@ -5,8 +5,8 @@ using UnityEngine;
 // Token: 0x02000060 RID: 96
 public static class PlatformOptimizations
 {
-	// Token: 0x17000024 RID: 36
-	// (get) Token: 0x060001D7 RID: 471 RVA: 0x00010CBB File Offset: 0x0000EEBB
+	// Token: 0x17000023 RID: 35
+	// (get) Token: 0x060001D6 RID: 470 RVA: 0x00010AEF File Offset: 0x0000ECEF
 	public static int MaxWorldSizeHost
 	{
 		get
@@ -15,8 +15,8 @@ public static class PlatformOptimizations
 		}
 	}
 
-	// Token: 0x17000025 RID: 37
-	// (get) Token: 0x060001D8 RID: 472 RVA: 0x00010CC7 File Offset: 0x0000EEC7
+	// Token: 0x17000024 RID: 36
+	// (get) Token: 0x060001D7 RID: 471 RVA: 0x00010AFB File Offset: 0x0000ECFB
 	public static bool EnforceMaxWorldSizeHost
 	{
 		get
@@ -25,8 +25,8 @@ public static class PlatformOptimizations
 		}
 	}
 
-	// Token: 0x17000026 RID: 38
-	// (get) Token: 0x060001D9 RID: 473 RVA: 0x00010CD4 File Offset: 0x0000EED4
+	// Token: 0x17000025 RID: 37
+	// (get) Token: 0x060001D8 RID: 472 RVA: 0x00010B08 File Offset: 0x0000ED08
 	public static int MaxWorldSizeClient
 	{
 		get
@@ -35,8 +35,8 @@ public static class PlatformOptimizations
 		}
 	}
 
-	// Token: 0x17000027 RID: 39
-	// (get) Token: 0x060001DA RID: 474 RVA: 0x00010CE0 File Offset: 0x0000EEE0
+	// Token: 0x17000026 RID: 38
+	// (get) Token: 0x060001D9 RID: 473 RVA: 0x00010B14 File Offset: 0x0000ED14
 	public static bool EnforceMaxWorldSizeClient
 	{
 		get
@@ -45,8 +45,8 @@ public static class PlatformOptimizations
 		}
 	}
 
-	// Token: 0x17000028 RID: 40
-	// (get) Token: 0x060001DB RID: 475 RVA: 0x00010CED File Offset: 0x0000EEED
+	// Token: 0x17000027 RID: 39
+	// (get) Token: 0x060001DA RID: 474 RVA: 0x00010B21 File Offset: 0x0000ED21
 	public static XUiC_WorldGenerationWindow.PreviewQuality MaxRWGPreviewQuality
 	{
 		get
@@ -63,7 +63,7 @@ public static class PlatformOptimizations
 		}
 	}
 
-	// Token: 0x060001DC RID: 476 RVA: 0x00010D14 File Offset: 0x0000EF14
+	// Token: 0x060001DB RID: 475 RVA: 0x00010B48 File Offset: 0x0000ED48
 	public static void ConfigureGameObjectPoolForPlatform(GameObjectPool pool)
 	{
 		if (!(DeviceFlag.XBoxSeriesS | DeviceFlag.XBoxSeriesX | DeviceFlag.PS5).IsCurrent())
@@ -76,7 +76,7 @@ public static class PlatformOptimizations
 		pool.ShrinkThresholdMedium = new GameObjectPool.ShrinkThreshold(50, 2, 0.1f);
 	}
 
-	// Token: 0x060001DD RID: 477 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060001DC RID: 476 RVA: 0x000027FC File Offset: 0x000009FC
 	public static void Init()
 	{
 	}

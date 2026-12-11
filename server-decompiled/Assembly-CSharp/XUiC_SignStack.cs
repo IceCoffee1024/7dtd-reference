@@ -4,13 +4,13 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200106E RID: 4206
+// Token: 0x02001070 RID: 4208
 [global::UnityEngine.Scripting.Preserve]
 public class XUiC_SignStack : XUiC_SelectableEntry
 {
-	// Token: 0x17000FA1 RID: 4001
-	// (get) Token: 0x0600850A RID: 34058 RVA: 0x0032C207 File Offset: 0x0032A407
-	// (set) Token: 0x0600850B RID: 34059 RVA: 0x0032C20F File Offset: 0x0032A40F
+	// Token: 0x17000FA4 RID: 4004
+	// (get) Token: 0x06008530 RID: 34096 RVA: 0x0032DB2F File Offset: 0x0032BD2F
+	// (set) Token: 0x06008531 RID: 34097 RVA: 0x0032DB37 File Offset: 0x0032BD37
 	[XuiXmlAttribute("select_color", false)]
 	public Color32 SelectColor
 	{
@@ -20,9 +20,9 @@ public class XUiC_SignStack : XUiC_SelectableEntry
 		set;
 	} = new Color32(byte.MaxValue, byte.MaxValue, byte.MaxValue, byte.MaxValue);
 
-	// Token: 0x17000FA2 RID: 4002
-	// (get) Token: 0x0600850C RID: 34060 RVA: 0x0032C218 File Offset: 0x0032A418
-	// (set) Token: 0x0600850D RID: 34061 RVA: 0x0032C220 File Offset: 0x0032A420
+	// Token: 0x17000FA5 RID: 4005
+	// (get) Token: 0x06008532 RID: 34098 RVA: 0x0032DB40 File Offset: 0x0032BD40
+	// (set) Token: 0x06008533 RID: 34099 RVA: 0x0032DB48 File Offset: 0x0032BD48
 	[XuiXmlAttribute("background_color", false)]
 	public Color32 BackgroundColor
 	{
@@ -32,9 +32,9 @@ public class XUiC_SignStack : XUiC_SelectableEntry
 		set;
 	} = new Color32(96, 96, 96, byte.MaxValue);
 
-	// Token: 0x17000FA3 RID: 4003
-	// (get) Token: 0x0600850E RID: 34062 RVA: 0x0032C229 File Offset: 0x0032A429
-	// (set) Token: 0x0600850F RID: 34063 RVA: 0x0032C231 File Offset: 0x0032A431
+	// Token: 0x17000FA6 RID: 4006
+	// (get) Token: 0x06008534 RID: 34100 RVA: 0x0032DB51 File Offset: 0x0032BD51
+	// (set) Token: 0x06008535 RID: 34101 RVA: 0x0032DB59 File Offset: 0x0032BD59
 	[XuiXmlAttribute("highlight_color", false)]
 	public Color32 HighlightColor
 	{
@@ -44,9 +44,9 @@ public class XUiC_SignStack : XUiC_SelectableEntry
 		set;
 	} = new Color32(222, 206, 163, byte.MaxValue);
 
-	// Token: 0x17000FA4 RID: 4004
-	// (get) Token: 0x06008510 RID: 34064 RVA: 0x0032C23A File Offset: 0x0032A43A
-	// (set) Token: 0x06008511 RID: 34065 RVA: 0x0032C242 File Offset: 0x0032A442
+	// Token: 0x17000FA7 RID: 4007
+	// (get) Token: 0x06008536 RID: 34102 RVA: 0x0032DB62 File Offset: 0x0032BD62
+	// (set) Token: 0x06008537 RID: 34103 RVA: 0x0032DB6A File Offset: 0x0032BD6A
 	[XuiXmlAttribute("lib_marker_color_default", false)]
 	public Color32 LibraryMarkerColorDefault
 	{
@@ -56,9 +56,9 @@ public class XUiC_SignStack : XUiC_SelectableEntry
 		set;
 	}
 
-	// Token: 0x17000FA5 RID: 4005
-	// (get) Token: 0x06008512 RID: 34066 RVA: 0x0032C24B File Offset: 0x0032A44B
-	// (set) Token: 0x06008513 RID: 34067 RVA: 0x0032C253 File Offset: 0x0032A453
+	// Token: 0x17000FA8 RID: 4008
+	// (get) Token: 0x06008538 RID: 34104 RVA: 0x0032DB73 File Offset: 0x0032BD73
+	// (set) Token: 0x06008539 RID: 34105 RVA: 0x0032DB7B File Offset: 0x0032BD7B
 	[XuiXmlAttribute("lib_marker_color_own", false)]
 	public Color32 LibraryMarkerColorOwn
 	{
@@ -68,9 +68,9 @@ public class XUiC_SignStack : XUiC_SelectableEntry
 		set;
 	}
 
-	// Token: 0x17000FA6 RID: 4006
-	// (get) Token: 0x06008514 RID: 34068 RVA: 0x0032C25C File Offset: 0x0032A45C
-	// (set) Token: 0x06008515 RID: 34069 RVA: 0x0032C264 File Offset: 0x0032A464
+	// Token: 0x17000FA9 RID: 4009
+	// (get) Token: 0x0600853A RID: 34106 RVA: 0x0032DB84 File Offset: 0x0032BD84
+	// (set) Token: 0x0600853B RID: 34107 RVA: 0x0032DB8C File Offset: 0x0032BD8C
 	[XuiXmlAttribute("lib_marker_color_allies", false)]
 	public Color32 LibraryMarkerColorAllies
 	{
@@ -80,9 +80,9 @@ public class XUiC_SignStack : XUiC_SelectableEntry
 		set;
 	}
 
-	// Token: 0x17000FA7 RID: 4007
-	// (get) Token: 0x06008516 RID: 34070 RVA: 0x0032C26D File Offset: 0x0032A46D
-	// (set) Token: 0x06008517 RID: 34071 RVA: 0x0032C275 File Offset: 0x0032A475
+	// Token: 0x17000FAA RID: 4010
+	// (get) Token: 0x0600853C RID: 34108 RVA: 0x0032DB95 File Offset: 0x0032BD95
+	// (set) Token: 0x0600853D RID: 34109 RVA: 0x0032DB9D File Offset: 0x0032BD9D
 	[XuiXmlAttribute("lib_marker_color_prefab", false)]
 	public Color32 LibraryMarkerColorPrefab
 	{
@@ -92,9 +92,9 @@ public class XUiC_SignStack : XUiC_SelectableEntry
 		set;
 	}
 
-	// Token: 0x17000FA8 RID: 4008
-	// (get) Token: 0x06008518 RID: 34072 RVA: 0x0032C27E File Offset: 0x0032A47E
-	// (set) Token: 0x06008519 RID: 34073 RVA: 0x0032C286 File Offset: 0x0032A486
+	// Token: 0x17000FAB RID: 4011
+	// (get) Token: 0x0600853E RID: 34110 RVA: 0x0032DBA6 File Offset: 0x0032BDA6
+	// (set) Token: 0x0600853F RID: 34111 RVA: 0x0032DBAE File Offset: 0x0032BDAE
 	[XuiXmlAttribute("lib_marker_color_all_prefabs", false)]
 	public Color32 LibraryMarkerColorAllPrefabs
 	{
@@ -104,8 +104,8 @@ public class XUiC_SignStack : XUiC_SelectableEntry
 		set;
 	}
 
-	// Token: 0x17000FA9 RID: 4009
-	// (get) Token: 0x0600851A RID: 34074 RVA: 0x0032C28F File Offset: 0x0032A48F
+	// Token: 0x17000FAC RID: 4012
+	// (get) Token: 0x06008540 RID: 34112 RVA: 0x0032DBB7 File Offset: 0x0032BDB7
 	public SignData SignData
 	{
 		get
@@ -114,8 +114,8 @@ public class XUiC_SignStack : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x17000FAA RID: 4010
-	// (get) Token: 0x0600851B RID: 34075 RVA: 0x0032C297 File Offset: 0x0032A497
+	// Token: 0x17000FAD RID: 4013
+	// (get) Token: 0x06008541 RID: 34113 RVA: 0x0032DBBF File Offset: 0x0032BDBF
 	public string LibraryName
 	{
 		get
@@ -124,15 +124,15 @@ public class XUiC_SignStack : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x0600851C RID: 34076 RVA: 0x0032C2A0 File Offset: 0x0032A4A0
+	// Token: 0x06008542 RID: 34114 RVA: 0x0032DBC8 File Offset: 0x0032BDC8
 	public XUiC_SignStack()
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x17000FAB RID: 4011
-	// (get) Token: 0x0600851D RID: 34077 RVA: 0x0032C30E File Offset: 0x0032A50E
-	// (set) Token: 0x0600851E RID: 34078 RVA: 0x0032C318 File Offset: 0x0032A518
+	// Token: 0x17000FAE RID: 4014
+	// (get) Token: 0x06008543 RID: 34115 RVA: 0x0032DC36 File Offset: 0x0032BE36
+	// (set) Token: 0x06008544 RID: 34116 RVA: 0x0032DC40 File Offset: 0x0032BE40
 	public GlobalSignId SignId
 	{
 		get
@@ -173,7 +173,7 @@ public class XUiC_SignStack : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x0600851F RID: 34079 RVA: 0x0032C450 File Offset: 0x0032A650
+	// Token: 0x06008545 RID: 34117 RVA: 0x0032DD78 File Offset: 0x0032BF78
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color32 GetLibraryMarkerColor(string libraryId)
 	{
@@ -196,7 +196,7 @@ public class XUiC_SignStack : XUiC_SelectableEntry
 		return this.LibraryMarkerColorPrefab;
 	}
 
-	// Token: 0x06008520 RID: 34080 RVA: 0x0032C4C0 File Offset: 0x0032A6C0
+	// Token: 0x06008546 RID: 34118 RVA: 0x0032DDE8 File Offset: 0x0032BFE8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string GetCurrentPrefabName()
 	{
@@ -222,7 +222,7 @@ public class XUiC_SignStack : XUiC_SelectableEntry
 		return prefab.location.FileNameNoExtension;
 	}
 
-	// Token: 0x06008521 RID: 34081 RVA: 0x0032C519 File Offset: 0x0032A719
+	// Token: 0x06008547 RID: 34119 RVA: 0x0032DE41 File Offset: 0x0032C041
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void SelectedChanged(bool isSelected)
 	{
@@ -240,14 +240,14 @@ public class XUiC_SignStack : XUiC_SelectableEntry
 		onBecameSelected(this);
 	}
 
-	// Token: 0x06008522 RID: 34082 RVA: 0x0032C548 File Offset: 0x0032A748
+	// Token: 0x06008548 RID: 34120 RVA: 0x0032DE70 File Offset: 0x0032C070
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetColor(Color32 color)
 	{
 		this.background.Color = color;
 	}
 
-	// Token: 0x06008523 RID: 34083 RVA: 0x0032C55C File Offset: 0x0032A75C
+	// Token: 0x06008549 RID: 34121 RVA: 0x0032DE84 File Offset: 0x0032C084
 	public override void Init()
 	{
 		base.Init();
@@ -260,14 +260,14 @@ public class XUiC_SignStack : XUiC_SelectableEntry
 		this.signMaterial.Texture = Texture2D.whiteTexture;
 	}
 
-	// Token: 0x06008524 RID: 34084 RVA: 0x0032C607 File Offset: 0x0032A807
+	// Token: 0x0600854A RID: 34122 RVA: 0x0032DF2F File Offset: 0x0032C12F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnWillRender(Material mat)
 	{
 		SignDataManager.Instance.TryApplyRenderingData(this.signId, 1f, mat, null, SignUIStyle.Standard);
 	}
 
-	// Token: 0x06008525 RID: 34085 RVA: 0x0032C624 File Offset: 0x0032A824
+	// Token: 0x0600854B RID: 34123 RVA: 0x0032DF4C File Offset: 0x0032C14C
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -321,7 +321,7 @@ public class XUiC_SignStack : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x06008526 RID: 34086 RVA: 0x0032C76A File Offset: 0x0032A96A
+	// Token: 0x0600854C RID: 34124 RVA: 0x0032E092 File Offset: 0x0032C292
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetItemNameText(string name)
 	{
@@ -330,7 +330,7 @@ public class XUiC_SignStack : XUiC_SelectableEntry
 		viewComponent.ToolTip = name;
 	}
 
-	// Token: 0x06008527 RID: 34087 RVA: 0x0032C780 File Offset: 0x0032A980
+	// Token: 0x0600854D RID: 34125 RVA: 0x0032E0A8 File Offset: 0x0032C2A8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnHovered(bool _isOver)
 	{
@@ -349,47 +349,47 @@ public class XUiC_SignStack : XUiC_SelectableEntry
 		base.OnHovered(_isOver);
 	}
 
-	// Token: 0x06008528 RID: 34088 RVA: 0x0008BB50 File Offset: 0x00089D50
+	// Token: 0x0600854E RID: 34126 RVA: 0x0008BC64 File Offset: 0x00089E64
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x040062BA RID: 25274
+	// Token: 0x040062CF RID: 25295
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isOver;
 
-	// Token: 0x040062BB RID: 25275
+	// Token: 0x040062D0 RID: 25296
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color32 currentColor;
 
-	// Token: 0x040062C4 RID: 25284
+	// Token: 0x040062D9 RID: 25305
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite highlightOverlay;
 
-	// Token: 0x040062C5 RID: 25285
+	// Token: 0x040062DA RID: 25306
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite background;
 
-	// Token: 0x040062C6 RID: 25286
+	// Token: 0x040062DB RID: 25307
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Texture signMaterial;
 
-	// Token: 0x040062C7 RID: 25287
+	// Token: 0x040062DC RID: 25308
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color32 libraryColor;
 
-	// Token: 0x040062C8 RID: 25288
+	// Token: 0x040062DD RID: 25309
 	public SignData signData;
 
-	// Token: 0x040062C9 RID: 25289
+	// Token: 0x040062DE RID: 25310
 	public string libraryName;
 
-	// Token: 0x040062CA RID: 25290
+	// Token: 0x040062DF RID: 25311
 	public Action<XUiC_SignStack> OnBecameSelected;
 
-	// Token: 0x040062CB RID: 25291
+	// Token: 0x040062E0 RID: 25312
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GlobalSignId signId;
 }

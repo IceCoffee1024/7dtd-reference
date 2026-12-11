@@ -3,11 +3,11 @@ using GamePath;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000433 RID: 1075
+// Token: 0x02000432 RID: 1074
 [Preserve]
 public class EAIApproachSpot : EAIBase
 {
-	// Token: 0x060020DC RID: 8412 RVA: 0x000C5C93 File Offset: 0x000C3E93
+	// Token: 0x060020E6 RID: 8422 RVA: 0x000C5D87 File Offset: 0x000C3F87
 	public override void Init(EntityAlive _theEntity)
 	{
 		base.Init(_theEntity);
@@ -15,7 +15,7 @@ public class EAIApproachSpot : EAIBase
 		this.executeDelay = 0.1f;
 	}
 
-	// Token: 0x060020DD RID: 8413 RVA: 0x000C7154 File Offset: 0x000C5354
+	// Token: 0x060020E7 RID: 8423 RVA: 0x000C7248 File Offset: 0x000C5448
 	public override bool CanExecute()
 	{
 		if (!this.theEntity.HasInvestigatePosition)
@@ -31,14 +31,14 @@ public class EAIApproachSpot : EAIBase
 		return true;
 	}
 
-	// Token: 0x060020DE RID: 8414 RVA: 0x000C71AD File Offset: 0x000C53AD
+	// Token: 0x060020E8 RID: 8424 RVA: 0x000C72A1 File Offset: 0x000C54A1
 	public override void Start()
 	{
 		this.hadPath = false;
 		this.updatePath();
 	}
 
-	// Token: 0x060020DF RID: 8415 RVA: 0x000C71BC File Offset: 0x000C53BC
+	// Token: 0x060020E9 RID: 8425 RVA: 0x000C72B0 File Offset: 0x000C54B0
 	public override bool Continue()
 	{
 		PathEntity path = this.theEntity.navigator.getPath();
@@ -68,7 +68,7 @@ public class EAIApproachSpot : EAIBase
 		return true;
 	}
 
-	// Token: 0x060020E0 RID: 8416 RVA: 0x000C7278 File Offset: 0x000C5478
+	// Token: 0x060020EA RID: 8426 RVA: 0x000C736C File Offset: 0x000C556C
 	public override void Update()
 	{
 		if (this.theEntity.navigator.getPath() != null)
@@ -87,7 +87,7 @@ public class EAIApproachSpot : EAIBase
 		}
 	}
 
-	// Token: 0x060020E1 RID: 8417 RVA: 0x000C72EC File Offset: 0x000C54EC
+	// Token: 0x060020EB RID: 8427 RVA: 0x000C73E0 File Offset: 0x000C55E0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updatePath()
 	{
@@ -103,7 +103,7 @@ public class EAIApproachSpot : EAIBase
 		this.theEntity.FindPath(this.seekPos, this.theEntity.GetMoveSpeedAggro(), true, this);
 	}
 
-	// Token: 0x060020E2 RID: 8418 RVA: 0x000C736C File Offset: 0x000C556C
+	// Token: 0x060020EC RID: 8428 RVA: 0x000C7460 File Offset: 0x000C5660
 	public override void Reset()
 	{
 		this.theEntity.moveHelper.Stop();
@@ -112,45 +112,45 @@ public class EAIApproachSpot : EAIBase
 		this.manager.interestDistance = 2f;
 	}
 
-	// Token: 0x060020E3 RID: 8419 RVA: 0x000C73C8 File Offset: 0x000C55C8
+	// Token: 0x060020ED RID: 8429 RVA: 0x000C74BC File Offset: 0x000C56BC
 	public override string ToString()
 	{
 		return string.Format("{0}, {1} dist{2}", base.ToString(), this.theEntity.navigator.noPathAndNotPlanningOne() ? "(-path)" : (this.theEntity.navigator.noPath() ? "(!path)" : ""), (this.theEntity.position - this.seekPos).magnitude.ToCultureInvariantString());
 	}
 
-	// Token: 0x04001698 RID: 5784
+	// Token: 0x0400169B RID: 5787
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cInvestigateChangeDist = 2f;
 
-	// Token: 0x04001699 RID: 5785
+	// Token: 0x0400169C RID: 5788
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cCloseDist = 2f;
 
-	// Token: 0x0400169A RID: 5786
+	// Token: 0x0400169D RID: 5789
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cLookTimeMin = 5f;
 
-	// Token: 0x0400169B RID: 5787
+	// Token: 0x0400169E RID: 5790
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cLookTimeMax = 8f;
 
-	// Token: 0x0400169C RID: 5788
+	// Token: 0x0400169F RID: 5791
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 investigatePos;
 
-	// Token: 0x0400169D RID: 5789
+	// Token: 0x040016A0 RID: 5792
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 seekPos;
 
-	// Token: 0x0400169E RID: 5790
+	// Token: 0x040016A1 RID: 5793
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hadPath;
 
-	// Token: 0x0400169F RID: 5791
+	// Token: 0x040016A2 RID: 5794
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int investigateTicks;
 
-	// Token: 0x040016A0 RID: 5792
+	// Token: 0x040016A3 RID: 5795
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int pathRecalculateTicks;
 }

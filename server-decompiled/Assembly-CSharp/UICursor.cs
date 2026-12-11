@@ -6,21 +6,21 @@ using UnityEngine;
 [AddComponentMenu("NGUI/Examples/UI Cursor")]
 public class UICursor : MonoBehaviour
 {
-	// Token: 0x06000158 RID: 344 RVA: 0x0000EAD7 File Offset: 0x0000CCD7
+	// Token: 0x06000157 RID: 343 RVA: 0x0000E90B File Offset: 0x0000CB0B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Awake()
 	{
 		UICursor.instance = this;
 	}
 
-	// Token: 0x06000159 RID: 345 RVA: 0x0000EADF File Offset: 0x0000CCDF
+	// Token: 0x06000158 RID: 344 RVA: 0x0000E913 File Offset: 0x0000CB13
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDestroy()
 	{
 		UICursor.instance = null;
 	}
 
-	// Token: 0x0600015A RID: 346 RVA: 0x0000EAE8 File Offset: 0x0000CCE8
+	// Token: 0x06000159 RID: 345 RVA: 0x0000E91C File Offset: 0x0000CB1C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
@@ -41,7 +41,7 @@ public class UICursor : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600015B RID: 347 RVA: 0x0000EB80 File Offset: 0x0000CD80
+	// Token: 0x0600015A RID: 346 RVA: 0x0000E9B4 File Offset: 0x0000CBB4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -70,7 +70,7 @@ public class UICursor : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600015C RID: 348 RVA: 0x0000EC98 File Offset: 0x0000CE98
+	// Token: 0x0600015B RID: 347 RVA: 0x0000EACC File Offset: 0x0000CCCC
 	public static void Clear()
 	{
 		if (UICursor.instance != null && UICursor.instance.mSprite != null)
@@ -79,7 +79,7 @@ public class UICursor : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600015D RID: 349 RVA: 0x0000ECD4 File Offset: 0x0000CED4
+	// Token: 0x0600015C RID: 348 RVA: 0x0000EB08 File Offset: 0x0000CD08
 	public static void Set(INGUIAtlas atlas, string sprite)
 	{
 		if (UICursor.instance != null && UICursor.instance.mSprite)

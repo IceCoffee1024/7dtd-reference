@@ -7,7 +7,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class MinEventActionAttachPrefabToHeldItem : MinEventActionBase
 {
-	// Token: 0x06003724 RID: 14116 RVA: 0x0016B1CC File Offset: 0x001693CC
+	// Token: 0x0600373F RID: 14143 RVA: 0x0016B8F4 File Offset: 0x00169AF4
 	public override void Execute(MinEventParams _params)
 	{
 		Transform transform = null;
@@ -65,13 +65,13 @@ public class MinEventActionAttachPrefabToHeldItem : MinEventActionBase
 		}
 	}
 
-	// Token: 0x06003725 RID: 14117 RVA: 0x0016B3E8 File Offset: 0x001695E8
+	// Token: 0x06003740 RID: 14144 RVA: 0x0016BB10 File Offset: 0x00169D10
 	public override bool CanExecute(MinEventTypes _eventType, MinEventParams _params)
 	{
 		return base.CanExecute(_eventType, _params) && (_params.Self != null || _params.Transform != null) && (this.goToInstantiate != null || this.itemPropertyName != null);
 	}
 
-	// Token: 0x06003726 RID: 14118 RVA: 0x0016B438 File Offset: 0x00169638
+	// Token: 0x06003741 RID: 14145 RVA: 0x0016BB60 File Offset: 0x00169D60
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -110,27 +110,27 @@ public class MinEventActionAttachPrefabToHeldItem : MinEventActionBase
 		return flag;
 	}
 
-	// Token: 0x04002C4C RID: 11340
+	// Token: 0x04002C5A RID: 11354
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameObject goToInstantiate;
 
-	// Token: 0x04002C4D RID: 11341
+	// Token: 0x04002C5B RID: 11355
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string itemPropertyName;
 
-	// Token: 0x04002C4E RID: 11342
+	// Token: 0x04002C5C RID: 11356
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string prefab;
 
-	// Token: 0x04002C4F RID: 11343
+	// Token: 0x04002C5D RID: 11357
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string parent_transform = "";
 
-	// Token: 0x04002C50 RID: 11344
+	// Token: 0x04002C5E RID: 11358
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 local_offset = new Vector3(0f, 0f, 0f);
 
-	// Token: 0x04002C51 RID: 11345
+	// Token: 0x04002C5F RID: 11359
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 local_rotation = new Vector3(0f, 0f, 0f);
 }

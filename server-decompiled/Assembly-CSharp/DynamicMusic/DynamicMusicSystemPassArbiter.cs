@@ -3,12 +3,12 @@ using UnityEngine.Scripting;
 
 namespace DynamicMusic
 {
-	// Token: 0x02001AE6 RID: 6886
+	// Token: 0x02001AF8 RID: 6904
 	[Preserve]
 	public struct DynamicMusicSystemPassArbiter : IPassArbiter, IGamePrefsChangedListener, IPauseable
 	{
-		// Token: 0x17001A16 RID: 6678
-		// (get) Token: 0x0600CF74 RID: 53108 RVA: 0x004B2BC3 File Offset: 0x004B0DC3
+		// Token: 0x17001A2C RID: 6700
+		// (get) Token: 0x0600CFE4 RID: 53220 RVA: 0x004B5EFB File Offset: 0x004B40FB
 		public bool WillAllowPass
 		{
 			get
@@ -17,8 +17,8 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x17001A17 RID: 6679
-		// (set) Token: 0x0600CF75 RID: 53109 RVA: 0x004B2BD5 File Offset: 0x004B0DD5
+		// Token: 0x17001A2D RID: 6701
+		// (set) Token: 0x0600CFE5 RID: 53221 RVA: 0x004B5F0D File Offset: 0x004B410D
 		public bool DoesPlayerExist
 		{
 			set
@@ -27,8 +27,8 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x17001A18 RID: 6680
-		// (set) Token: 0x0600CF76 RID: 53110 RVA: 0x004B2BE0 File Offset: 0x004B0DE0
+		// Token: 0x17001A2E RID: 6702
+		// (set) Token: 0x0600CFE6 RID: 53222 RVA: 0x004B5F18 File Offset: 0x004B4118
 		public bool IsGameUnPaused
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -38,8 +38,8 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x17001A19 RID: 6681
-		// (set) Token: 0x0600CF77 RID: 53111 RVA: 0x004B2BEB File Offset: 0x004B0DEB
+		// Token: 0x17001A2F RID: 6703
+		// (set) Token: 0x0600CFE7 RID: 53223 RVA: 0x004B5F23 File Offset: 0x004B4123
 		public bool IsDynamicMusicEnabled
 		{
 			set
@@ -48,7 +48,7 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x0600CF78 RID: 53112 RVA: 0x004B2BF9 File Offset: 0x004B0DF9
+		// Token: 0x0600CFE8 RID: 53224 RVA: 0x004B5F31 File Offset: 0x004B4131
 		public DynamicMusicSystemPassArbiter(bool _enabled)
 		{
 			this.BoolContainer = 0;
@@ -56,7 +56,7 @@ namespace DynamicMusic
 			GamePrefs.AddChangeListener(this);
 		}
 
-		// Token: 0x0600CF79 RID: 53113 RVA: 0x004B2C19 File Offset: 0x004B0E19
+		// Token: 0x0600CFE9 RID: 53225 RVA: 0x004B5F51 File Offset: 0x004B4151
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void SetBoolContainer(bool _value, byte _place)
 		{
@@ -68,7 +68,7 @@ namespace DynamicMusic
 			this.BoolContainer &= ~_place;
 		}
 
-		// Token: 0x0600CF7A RID: 53114 RVA: 0x004B2C3F File Offset: 0x004B0E3F
+		// Token: 0x0600CFEA RID: 53226 RVA: 0x004B5F77 File Offset: 0x004B4177
 		public void OnGamePrefChanged(EnumGamePrefs _enum)
 		{
 			if (_enum == EnumGamePrefs.OptionsDynamicMusicEnabled)
@@ -77,19 +77,19 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x0600CF7B RID: 53115 RVA: 0x004B2C55 File Offset: 0x004B0E55
+		// Token: 0x0600CFEB RID: 53227 RVA: 0x004B5F8D File Offset: 0x004B418D
 		public void OnPause()
 		{
 			this.IsGameUnPaused = false;
 		}
 
-		// Token: 0x0600CF7C RID: 53116 RVA: 0x004B2C5E File Offset: 0x004B0E5E
+		// Token: 0x0600CFEC RID: 53228 RVA: 0x004B5F96 File Offset: 0x004B4196
 		public void OnUnPause()
 		{
 			this.IsGameUnPaused = true;
 		}
 
-		// Token: 0x04009D25 RID: 40229
+		// Token: 0x04009D90 RID: 40336
 		[PublicizedFrom(EAccessModifier.Private)]
 		public byte BoolContainer;
 	}

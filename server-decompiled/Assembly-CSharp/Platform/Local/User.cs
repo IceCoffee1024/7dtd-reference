@@ -5,12 +5,12 @@ using System.Linq;
 
 namespace Platform.Local
 {
-	// Token: 0x02001D2D RID: 7469
+	// Token: 0x02001D41 RID: 7489
 	public class User : IUserClient
 	{
-		// Token: 0x17001C43 RID: 7235
-		// (get) Token: 0x0600DD5F RID: 56671 RVA: 0x004EC420 File Offset: 0x004EA620
-		// (set) Token: 0x0600DD60 RID: 56672 RVA: 0x004EC428 File Offset: 0x004EA628
+		// Token: 0x17001C5C RID: 7260
+		// (get) Token: 0x0600DDE6 RID: 56806 RVA: 0x004EFF48 File Offset: 0x004EE148
+		// (set) Token: 0x0600DDE7 RID: 56807 RVA: 0x004EFF50 File Offset: 0x004EE150
 		public EUserStatus UserStatus
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
@@ -18,8 +18,8 @@ namespace Platform.Local
 		}
 
 		// Token: 0x1400013C RID: 316
-		// (add) Token: 0x0600DD61 RID: 56673 RVA: 0x004EC434 File Offset: 0x004EA634
-		// (remove) Token: 0x0600DD62 RID: 56674 RVA: 0x000027FC File Offset: 0x000009FC
+		// (add) Token: 0x0600DDE8 RID: 56808 RVA: 0x004EFF5C File Offset: 0x004EE15C
+		// (remove) Token: 0x0600DDE9 RID: 56809 RVA: 0x000027FC File Offset: 0x000009FC
 		public event Action<IPlatform> UserLoggedIn
 		{
 			add
@@ -35,8 +35,8 @@ namespace Platform.Local
 		}
 
 		// Token: 0x1400013D RID: 317
-		// (add) Token: 0x0600DD63 RID: 56675 RVA: 0x000027FC File Offset: 0x000009FC
-		// (remove) Token: 0x0600DD64 RID: 56676 RVA: 0x000027FC File Offset: 0x000009FC
+		// (add) Token: 0x0600DDEA RID: 56810 RVA: 0x000027FC File Offset: 0x000009FC
+		// (remove) Token: 0x0600DDEB RID: 56811 RVA: 0x000027FC File Offset: 0x000009FC
 		public event UserBlocksChangedCallback UserBlocksChanged
 		{
 			add
@@ -47,7 +47,7 @@ namespace Platform.Local
 			}
 		}
 
-		// Token: 0x0600DD65 RID: 56677 RVA: 0x004EC478 File Offset: 0x004EA678
+		// Token: 0x0600DDEC RID: 56812 RVA: 0x004EFFA0 File Offset: 0x004EE1A0
 		public void Init(IPlatform _owner)
 		{
 			this.owner = _owner;
@@ -60,8 +60,8 @@ namespace Platform.Local
 			};
 		}
 
-		// Token: 0x17001C44 RID: 7236
-		// (get) Token: 0x0600DD66 RID: 56678 RVA: 0x004EC492 File Offset: 0x004EA692
+		// Token: 0x17001C5D RID: 7261
+		// (get) Token: 0x0600DDED RID: 56813 RVA: 0x004EFFBA File Offset: 0x004EE1BA
 		public PlatformUserIdentifierAbs PlatformUserId
 		{
 			get
@@ -70,50 +70,56 @@ namespace Platform.Local
 			}
 		}
 
-		// Token: 0x0600DD67 RID: 56679 RVA: 0x004EC49A File Offset: 0x004EA69A
+		// Token: 0x0600DDEE RID: 56814 RVA: 0x004EFFC2 File Offset: 0x004EE1C2
 		public void Login(LoginUserCallback _delegate)
 		{
 			this.platformUserId = new UserIdentifierLocal(GamePrefs.GetString(EnumGamePrefs.PlayerName));
 			_delegate(this.owner, EApiStatusReason.Ok, null);
 		}
 
-		// Token: 0x0600DD68 RID: 56680 RVA: 0x004EC4BD File Offset: 0x004EA6BD
+		// Token: 0x0600DDEF RID: 56815 RVA: 0x004EFFE5 File Offset: 0x004EE1E5
 		public void PlayOffline(LoginUserCallback _delegate)
 		{
 			this.UserStatus = EUserStatus.OfflineMode;
 			_delegate(this.owner, EApiStatusReason.Ok, null);
 		}
 
-		// Token: 0x0600DD69 RID: 56681 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600DDF0 RID: 56816 RVA: 0x000027FC File Offset: 0x000009FC
 		public void StartAdvertisePlaying(GameServerInfo _serverInfo)
 		{
 		}
 
-		// Token: 0x0600DD6A RID: 56682 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600DDF1 RID: 56817 RVA: 0x000027FC File Offset: 0x000009FC
 		public void StopAdvertisePlaying()
 		{
 		}
 
-		// Token: 0x0600DD6B RID: 56683 RVA: 0x000882A0 File Offset: 0x000864A0
+		// Token: 0x0600DDF2 RID: 56818 RVA: 0x000883A8 File Offset: 0x000865A8
 		public void GetLoginTicket(Action<bool, byte[], string> _callback)
 		{
 			throw new NotImplementedException();
 		}
 
-		// Token: 0x0600DD6C RID: 56684 RVA: 0x000200DA File Offset: 0x0001E2DA
+		// Token: 0x0600DDF3 RID: 56819 RVA: 0x000883A8 File Offset: 0x000865A8
+		public void GetLoginTicketForWebApi(string _identity, Action<bool, byte[], string> _callback)
+		{
+			throw new NotImplementedException();
+		}
+
+		// Token: 0x0600DDF4 RID: 56820 RVA: 0x0001FF22 File Offset: 0x0001E122
 		public string GetFriendName(PlatformUserIdentifierAbs _playerId)
 		{
 			return null;
 		}
 
-		// Token: 0x0600DD6D RID: 56685 RVA: 0x00020119 File Offset: 0x0001E319
+		// Token: 0x0600DDF5 RID: 56821 RVA: 0x0001FF61 File Offset: 0x0001E161
 		public bool IsFriend(PlatformUserIdentifierAbs _playerId)
 		{
 			return true;
 		}
 
-		// Token: 0x17001C45 RID: 7237
-		// (get) Token: 0x0600DD6E RID: 56686 RVA: 0x001B39BC File Offset: 0x001B1BBC
+		// Token: 0x17001C5E RID: 7262
+		// (get) Token: 0x0600DDF6 RID: 56822 RVA: 0x001B4338 File Offset: 0x001B2538
 		public EUserPerms Permissions
 		{
 			get
@@ -122,39 +128,39 @@ namespace Platform.Local
 			}
 		}
 
-		// Token: 0x0600DD6F RID: 56687 RVA: 0x000200DA File Offset: 0x0001E2DA
+		// Token: 0x0600DDF7 RID: 56823 RVA: 0x0001FF22 File Offset: 0x0001E122
 		public string GetPermissionDenyReason(EUserPerms _perms)
 		{
 			return null;
 		}
 
-		// Token: 0x0600DD70 RID: 56688 RVA: 0x004E946C File Offset: 0x004E766C
+		// Token: 0x0600DDF8 RID: 56824 RVA: 0x004ECF48 File Offset: 0x004EB148
 		public IEnumerator ResolvePermissions(EUserPerms _perms, bool _canPrompt, CoroutineCancellationToken _cancellationToken = null)
 		{
 			return Enumerable.Empty<object>().GetEnumerator();
 		}
 
-		// Token: 0x0600DD71 RID: 56689 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600DDF9 RID: 56825 RVA: 0x000027FC File Offset: 0x000009FC
 		public void UserAdded(PlatformUserIdentifierAbs _userId, bool _isPrimary)
 		{
 		}
 
-		// Token: 0x0600DD72 RID: 56690 RVA: 0x004E946C File Offset: 0x004E766C
+		// Token: 0x0600DDFA RID: 56826 RVA: 0x004ECF48 File Offset: 0x004EB148
 		public IEnumerator ResolveUserBlocks(IReadOnlyList<IPlatformUserBlockedResults> _results)
 		{
 			return Enumerable.Empty<object>().GetEnumerator();
 		}
 
-		// Token: 0x0600DD73 RID: 56691 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600DDFB RID: 56827 RVA: 0x000027FC File Offset: 0x000009FC
 		public void Destroy()
 		{
 		}
 
-		// Token: 0x0400A736 RID: 42806
+		// Token: 0x0400A7B2 RID: 42930
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IPlatform owner;
 
-		// Token: 0x0400A737 RID: 42807
+		// Token: 0x0400A7B3 RID: 42931
 		[PublicizedFrom(EAccessModifier.Private)]
 		public UserIdentifierLocal platformUserId;
 	}

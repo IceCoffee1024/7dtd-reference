@@ -3,26 +3,26 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
-// Token: 0x0200065D RID: 1629
+// Token: 0x0200065C RID: 1628
 public class BuffValue
 {
-	// Token: 0x17000572 RID: 1394
-	// (get) Token: 0x060034BA RID: 13498 RVA: 0x0015D7F8 File Offset: 0x0015B9F8
+	// Token: 0x17000571 RID: 1393
+	// (get) Token: 0x060034D1 RID: 13521 RVA: 0x0015DDA8 File Offset: 0x0015BFA8
 	public BuffClass BuffClass
 	{
 		get
 		{
 			if (this.cachedBuff == null && !BuffManager.Buffs.TryGetValue(this.buffName, out this.cachedBuff))
 			{
-				Log.Error("Buff Class not found for '{0}'", new object[] { this.buffName });
+				Log.Error("Buff Class not found for '" + this.buffName + "'");
 			}
 			return this.cachedBuff;
 		}
 	}
 
-	// Token: 0x17000573 RID: 1395
-	// (get) Token: 0x060034BB RID: 13499 RVA: 0x0015D844 File Offset: 0x0015BA44
-	// (set) Token: 0x060034BC RID: 13500 RVA: 0x0015D851 File Offset: 0x0015BA51
+	// Token: 0x17000572 RID: 1394
+	// (get) Token: 0x060034D2 RID: 13522 RVA: 0x0015DDF5 File Offset: 0x0015BFF5
+	// (set) Token: 0x060034D3 RID: 13523 RVA: 0x0015DE02 File Offset: 0x0015C002
 	public bool Remove
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -41,9 +41,9 @@ public class BuffValue
 		}
 	}
 
-	// Token: 0x17000574 RID: 1396
-	// (get) Token: 0x060034BD RID: 13501 RVA: 0x0015D877 File Offset: 0x0015BA77
-	// (set) Token: 0x060034BE RID: 13502 RVA: 0x0015D884 File Offset: 0x0015BA84
+	// Token: 0x17000573 RID: 1395
+	// (get) Token: 0x060034D4 RID: 13524 RVA: 0x0015DE28 File Offset: 0x0015C028
+	// (set) Token: 0x060034D5 RID: 13525 RVA: 0x0015DE35 File Offset: 0x0015C035
 	public bool Finished
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -62,9 +62,9 @@ public class BuffValue
 		}
 	}
 
-	// Token: 0x17000575 RID: 1397
-	// (get) Token: 0x060034BF RID: 13503 RVA: 0x0015D8AA File Offset: 0x0015BAAA
-	// (set) Token: 0x060034C0 RID: 13504 RVA: 0x0015D8B7 File Offset: 0x0015BAB7
+	// Token: 0x17000574 RID: 1396
+	// (get) Token: 0x060034D6 RID: 13526 RVA: 0x0015DE5B File Offset: 0x0015C05B
+	// (set) Token: 0x060034D7 RID: 13527 RVA: 0x0015DE68 File Offset: 0x0015C068
 	public bool Started
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -83,9 +83,9 @@ public class BuffValue
 		}
 	}
 
-	// Token: 0x17000576 RID: 1398
-	// (get) Token: 0x060034C1 RID: 13505 RVA: 0x0015D8DD File Offset: 0x0015BADD
-	// (set) Token: 0x060034C2 RID: 13506 RVA: 0x0015D8EB File Offset: 0x0015BAEB
+	// Token: 0x17000575 RID: 1397
+	// (get) Token: 0x060034D8 RID: 13528 RVA: 0x0015DE8E File Offset: 0x0015C08E
+	// (set) Token: 0x060034D9 RID: 13529 RVA: 0x0015DE9C File Offset: 0x0015C09C
 	public bool Invalid
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -104,9 +104,9 @@ public class BuffValue
 		}
 	}
 
-	// Token: 0x17000577 RID: 1399
-	// (get) Token: 0x060034C3 RID: 13507 RVA: 0x0015D912 File Offset: 0x0015BB12
-	// (set) Token: 0x060034C4 RID: 13508 RVA: 0x0015D91F File Offset: 0x0015BB1F
+	// Token: 0x17000576 RID: 1398
+	// (get) Token: 0x060034DA RID: 13530 RVA: 0x0015DEC3 File Offset: 0x0015C0C3
+	// (set) Token: 0x060034DB RID: 13531 RVA: 0x0015DED0 File Offset: 0x0015C0D0
 	public bool Update
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -125,9 +125,9 @@ public class BuffValue
 		}
 	}
 
-	// Token: 0x17000578 RID: 1400
-	// (get) Token: 0x060034C5 RID: 13509 RVA: 0x0015D945 File Offset: 0x0015BB45
-	// (set) Token: 0x060034C6 RID: 13510 RVA: 0x0015D953 File Offset: 0x0015BB53
+	// Token: 0x17000577 RID: 1399
+	// (get) Token: 0x060034DC RID: 13532 RVA: 0x0015DEF6 File Offset: 0x0015C0F6
+	// (set) Token: 0x060034DD RID: 13533 RVA: 0x0015DF04 File Offset: 0x0015C104
 	public bool Paused
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -146,9 +146,9 @@ public class BuffValue
 		}
 	}
 
-	// Token: 0x17000579 RID: 1401
-	// (get) Token: 0x060034C7 RID: 13511 RVA: 0x0015D97A File Offset: 0x0015BB7A
-	// (set) Token: 0x060034C8 RID: 13512 RVA: 0x0015D982 File Offset: 0x0015BB82
+	// Token: 0x17000578 RID: 1400
+	// (get) Token: 0x060034DE RID: 13534 RVA: 0x0015DF2B File Offset: 0x0015C12B
+	// (set) Token: 0x060034DF RID: 13535 RVA: 0x0015DF33 File Offset: 0x0015C133
 	public int StackEffectMultiplier
 	{
 		get
@@ -161,8 +161,8 @@ public class BuffValue
 		}
 	}
 
-	// Token: 0x1700057A RID: 1402
-	// (get) Token: 0x060034C9 RID: 13513 RVA: 0x0015D997 File Offset: 0x0015BB97
+	// Token: 0x17000579 RID: 1401
+	// (get) Token: 0x060034E0 RID: 13536 RVA: 0x0015DF48 File Offset: 0x0015C148
 	public float DurationInSeconds
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -172,9 +172,9 @@ public class BuffValue
 		}
 	}
 
-	// Token: 0x1700057B RID: 1403
-	// (get) Token: 0x060034CA RID: 13514 RVA: 0x0015D9A7 File Offset: 0x0015BBA7
-	// (set) Token: 0x060034CB RID: 13515 RVA: 0x0015D9AF File Offset: 0x0015BBAF
+	// Token: 0x1700057A RID: 1402
+	// (get) Token: 0x060034E1 RID: 13537 RVA: 0x0015DF58 File Offset: 0x0015C158
+	// (set) Token: 0x060034E2 RID: 13538 RVA: 0x0015DF60 File Offset: 0x0015C160
 	public uint DurationInTicks
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -189,7 +189,7 @@ public class BuffValue
 		}
 	}
 
-	// Token: 0x060034CC RID: 13516 RVA: 0x0015D9C0 File Offset: 0x0015BBC0
+	// Token: 0x060034E3 RID: 13539 RVA: 0x0015DF74 File Offset: 0x0015C174
 	public void DurationTick()
 	{
 		this.durationTicks += 1U;
@@ -202,14 +202,14 @@ public class BuffValue
 		}
 	}
 
-	// Token: 0x060034CD RID: 13517 RVA: 0x0015DA08 File Offset: 0x0015BC08
+	// Token: 0x060034E4 RID: 13540 RVA: 0x0015DFBC File Offset: 0x0015C1BC
 	public void DurationTriggerUpdate()
 	{
 		this.updateTicks = 32767;
 	}
 
-	// Token: 0x1700057C RID: 1404
-	// (get) Token: 0x060034CE RID: 13518 RVA: 0x0015DA15 File Offset: 0x0015BC15
+	// Token: 0x1700057B RID: 1403
+	// (get) Token: 0x060034E5 RID: 13541 RVA: 0x0015DFC9 File Offset: 0x0015C1C9
 	public string BuffName
 	{
 		get
@@ -218,8 +218,8 @@ public class BuffValue
 		}
 	}
 
-	// Token: 0x1700057D RID: 1405
-	// (get) Token: 0x060034CF RID: 13519 RVA: 0x0015DA1D File Offset: 0x0015BC1D
+	// Token: 0x1700057C RID: 1404
+	// (get) Token: 0x060034E6 RID: 13542 RVA: 0x0015DFD1 File Offset: 0x0015C1D1
 	public int InstigatorId
 	{
 		get
@@ -228,8 +228,8 @@ public class BuffValue
 		}
 	}
 
-	// Token: 0x1700057E RID: 1406
-	// (get) Token: 0x060034D0 RID: 13520 RVA: 0x0015DA25 File Offset: 0x0015BC25
+	// Token: 0x1700057D RID: 1405
+	// (get) Token: 0x060034E7 RID: 13543 RVA: 0x0015DFD9 File Offset: 0x0015C1D9
 	public Vector3i InstigatorPos
 	{
 		get
@@ -238,12 +238,12 @@ public class BuffValue
 		}
 	}
 
-	// Token: 0x060034D1 RID: 13521 RVA: 0x0000640C File Offset: 0x0000460C
+	// Token: 0x060034E8 RID: 13544 RVA: 0x0000640C File Offset: 0x0000460C
 	public BuffValue()
 	{
 	}
 
-	// Token: 0x060034D2 RID: 13522 RVA: 0x0015DA30 File Offset: 0x0015BC30
+	// Token: 0x060034E9 RID: 13545 RVA: 0x0015DFE4 File Offset: 0x0015C1E4
 	public BuffValue(string _buffEffectGroupId, Vector3i _instigatorPos, int _instigatorId = -1, BuffClass _buffClass = null)
 	{
 		this.buffName = _buffEffectGroupId;
@@ -261,13 +261,13 @@ public class BuffValue
 		this.cachedBuff = _buffClass;
 	}
 
-	// Token: 0x060034D3 RID: 13523 RVA: 0x0015DA87 File Offset: 0x0015BC87
+	// Token: 0x060034EA RID: 13546 RVA: 0x0015E03B File Offset: 0x0015C23B
 	public void ClearBuffClassLink()
 	{
 		this.cachedBuff = null;
 	}
 
-	// Token: 0x060034D4 RID: 13524 RVA: 0x0015DA90 File Offset: 0x0015BC90
+	// Token: 0x060034EB RID: 13547 RVA: 0x0015E044 File Offset: 0x0015C244
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void cacheBuffClassPointer()
 	{
@@ -277,7 +277,7 @@ public class BuffValue
 		}
 	}
 
-	// Token: 0x060034D5 RID: 13525 RVA: 0x0015DAB4 File Offset: 0x0015BCB4
+	// Token: 0x060034EC RID: 13548 RVA: 0x0015E068 File Offset: 0x0015C268
 	public void Tick()
 	{
 		BuffClass buffClass = this.BuffClass;
@@ -289,7 +289,7 @@ public class BuffValue
 		this.Remove = true;
 	}
 
-	// Token: 0x060034D6 RID: 13526 RVA: 0x0015DADC File Offset: 0x0015BCDC
+	// Token: 0x060034ED RID: 13549 RVA: 0x0015E090 File Offset: 0x0015C290
 	public void Write(PooledBinaryWriter _bw)
 	{
 		_bw.Write(this.buffName);
@@ -301,7 +301,7 @@ public class BuffValue
 		StreamUtils.Write(_bw, this.instigatorPos);
 	}
 
-	// Token: 0x060034D7 RID: 13527 RVA: 0x0015DB40 File Offset: 0x0015BD40
+	// Token: 0x060034EE RID: 13550 RVA: 0x0015E0F4 File Offset: 0x0015C2F4
 	public void Read(PooledBinaryReader _br, int _version)
 	{
 		if (_version < 2)
@@ -342,55 +342,58 @@ public class BuffValue
 		this.cacheBuffClassPointer();
 	}
 
-	// Token: 0x040029DE RID: 10718
+	// Token: 0x040029E7 RID: 10727
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BuffClass cachedBuff;
 
-	// Token: 0x040029DF RID: 10719
+	// Token: 0x040029E8 RID: 10728
+	public string InstigatorItemName;
+
+	// Token: 0x040029E9 RID: 10729
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string buffName;
 
-	// Token: 0x040029E0 RID: 10720
+	// Token: 0x040029EA RID: 10730
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte stackEffectMultiplier;
 
-	// Token: 0x040029E1 RID: 10721
+	// Token: 0x040029EB RID: 10731
 	[PublicizedFrom(EAccessModifier.Private)]
 	public uint durationTicks;
 
-	// Token: 0x040029E2 RID: 10722
+	// Token: 0x040029EC RID: 10732
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int instigatorId;
 
-	// Token: 0x040029E3 RID: 10723
+	// Token: 0x040029ED RID: 10733
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BuffValue.BuffFlags buffFlags;
 
-	// Token: 0x040029E4 RID: 10724
+	// Token: 0x040029EE RID: 10734
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ushort updateTicks;
 
-	// Token: 0x040029E5 RID: 10725
+	// Token: 0x040029EF RID: 10735
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i instigatorPos;
 
-	// Token: 0x0200065E RID: 1630
+	// Token: 0x0200065D RID: 1629
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum BuffFlags : byte
 	{
-		// Token: 0x040029E7 RID: 10727
+		// Token: 0x040029F1 RID: 10737
 		None,
-		// Token: 0x040029E8 RID: 10728
+		// Token: 0x040029F2 RID: 10738
 		Started,
-		// Token: 0x040029E9 RID: 10729
+		// Token: 0x040029F3 RID: 10739
 		Finished,
-		// Token: 0x040029EA RID: 10730
+		// Token: 0x040029F4 RID: 10740
 		Remove = 4,
-		// Token: 0x040029EB RID: 10731
+		// Token: 0x040029F5 RID: 10741
 		Update = 8,
-		// Token: 0x040029EC RID: 10732
+		// Token: 0x040029F6 RID: 10742
 		Invalid = 16,
-		// Token: 0x040029ED RID: 10733
+		// Token: 0x040029F7 RID: 10743
 		Paused = 32
 	}
 }

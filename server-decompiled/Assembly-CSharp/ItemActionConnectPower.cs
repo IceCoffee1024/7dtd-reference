@@ -4,17 +4,17 @@ using Audio;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020005A6 RID: 1446
+// Token: 0x020005A5 RID: 1445
 [Preserve]
 public class ItemActionConnectPower : ItemAction
 {
-	// Token: 0x06002F77 RID: 12151 RVA: 0x0012C747 File Offset: 0x0012A947
+	// Token: 0x06002F8A RID: 12170 RVA: 0x0012CBDF File Offset: 0x0012ADDF
 	public override ItemActionData CreateModifierData(ItemInventoryData _invData, int _indexInEntityOfAction)
 	{
 		return new ItemActionConnectPower.ConnectPowerData(_invData, _indexInEntityOfAction);
 	}
 
-	// Token: 0x06002F78 RID: 12152 RVA: 0x0012C750 File Offset: 0x0012A950
+	// Token: 0x06002F8B RID: 12171 RVA: 0x0012CBE8 File Offset: 0x0012ADE8
 	public override void ReadFrom(DynamicProperties _props)
 	{
 		base.ReadFrom(_props);
@@ -28,7 +28,7 @@ public class ItemActionConnectPower : ItemAction
 		}
 	}
 
-	// Token: 0x06002F79 RID: 12153 RVA: 0x0012C7C4 File Offset: 0x0012A9C4
+	// Token: 0x06002F8C RID: 12172 RVA: 0x0012CC5C File Offset: 0x0012AE5C
 	public override void StopHolding(ItemActionData _data)
 	{
 		base.StopHolding(_data);
@@ -59,7 +59,7 @@ public class ItemActionConnectPower : ItemAction
 		WireManager.Instance.ToggleAllWirePulse(false);
 	}
 
-	// Token: 0x06002F7A RID: 12154 RVA: 0x0012C8E8 File Offset: 0x0012AAE8
+	// Token: 0x06002F8D RID: 12173 RVA: 0x0012CD80 File Offset: 0x0012AF80
 	public override void StartHolding(ItemActionData _data)
 	{
 		base.StartHolding(_data);
@@ -71,7 +71,7 @@ public class ItemActionConnectPower : ItemAction
 		WireManager.Instance.ToggleAllWirePulse(true);
 	}
 
-	// Token: 0x06002F7B RID: 12155 RVA: 0x0012C93A File Offset: 0x0012AB3A
+	// Token: 0x06002F8E RID: 12174 RVA: 0x0012CDD2 File Offset: 0x0012AFD2
 	public override void ExecuteAction(ItemActionData _actionData, bool _bReleased)
 	{
 		if (!_bReleased)
@@ -86,14 +86,14 @@ public class ItemActionConnectPower : ItemAction
 		((ItemActionConnectPower.ConnectPowerData)_actionData).StartLink = true;
 	}
 
-	// Token: 0x06002F7C RID: 12156 RVA: 0x0012C96C File Offset: 0x0012AB6C
+	// Token: 0x06002F8F RID: 12175 RVA: 0x0012CE04 File Offset: 0x0012B004
 	public override bool IsActionRunning(ItemActionData _actionData)
 	{
 		ItemActionConnectPower.ConnectPowerData connectPowerData = (ItemActionConnectPower.ConnectPowerData)_actionData;
 		return connectPowerData.StartLink && Time.time - connectPowerData.lastUseTime < 2f * AnimationDelayData.AnimationDelay[connectPowerData.invData.item.HoldType.Value].RayCast;
 	}
 
-	// Token: 0x06002F7D RID: 12157 RVA: 0x0012C9C4 File Offset: 0x0012ABC4
+	// Token: 0x06002F90 RID: 12176 RVA: 0x0012CE5C File Offset: 0x0012B05C
 	public override void OnHoldingUpdate(ItemActionData _actionData)
 	{
 		ItemActionConnectPower.ConnectPowerData connectPowerData = (ItemActionConnectPower.ConnectPowerData)_actionData;
@@ -335,7 +335,7 @@ public class ItemActionConnectPower : ItemAction
 		}
 	}
 
-	// Token: 0x06002F7E RID: 12158 RVA: 0x0012D428 File Offset: 0x0012B628
+	// Token: 0x06002F91 RID: 12177 RVA: 0x0012D8C0 File Offset: 0x0012BAC0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Transform GetHandTransform(EntityAlive holdingEntity)
 	{
@@ -360,7 +360,7 @@ public class ItemActionConnectPower : ItemAction
 		return transform2;
 	}
 
-	// Token: 0x06002F7F RID: 12159 RVA: 0x0012D4AC File Offset: 0x0012B6AC
+	// Token: 0x06002F92 RID: 12178 RVA: 0x0012D944 File Offset: 0x0012BB44
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public void CheckForWireRemoveNeeded(EntityAlive _player, Vector3i _blockPos)
 	{
@@ -371,7 +371,7 @@ public class ItemActionConnectPower : ItemAction
 		}
 	}
 
-	// Token: 0x06002F80 RID: 12160 RVA: 0x0012D4F4 File Offset: 0x0012B6F4
+	// Token: 0x06002F93 RID: 12179 RVA: 0x0012D98C File Offset: 0x0012BB8C
 	public override ItemClass.EnumCrosshairType GetCrosshairType(ItemActionData _actionData)
 	{
 		WorldRayHitInfo hitInfo = ((EntityPlayerLocal)_actionData.invData.holdingEntity).HitInfo;
@@ -395,7 +395,7 @@ public class ItemActionConnectPower : ItemAction
 		return ItemClass.EnumCrosshairType.Plus;
 	}
 
-	// Token: 0x06002F81 RID: 12161 RVA: 0x0012D588 File Offset: 0x0012B788
+	// Token: 0x06002F94 RID: 12180 RVA: 0x0012DA20 File Offset: 0x0012BC20
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TileEntityPowered GetPoweredBlock(ItemInventoryData data)
 	{
@@ -439,7 +439,7 @@ public class ItemActionConnectPower : ItemAction
 		return tileEntity as TileEntityPowered;
 	}
 
-	// Token: 0x06002F82 RID: 12162 RVA: 0x0012D6B8 File Offset: 0x0012B8B8
+	// Token: 0x06002F95 RID: 12181 RVA: 0x0012DB50 File Offset: 0x0012BD50
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TileEntityPowered GetPoweredBlock(Vector3i tileEntityPos)
 	{
@@ -477,7 +477,7 @@ public class ItemActionConnectPower : ItemAction
 		return tileEntity as TileEntityPowered;
 	}
 
-	// Token: 0x06002F83 RID: 12163 RVA: 0x0012D7A0 File Offset: 0x0012B9A0
+	// Token: 0x06002F96 RID: 12182 RVA: 0x0012DC38 File Offset: 0x0012BE38
 	public bool DisconnectWire(ItemActionConnectPower.ConnectPowerData _actionData)
 	{
 		if (!_actionData.HasStartPoint)
@@ -517,7 +517,7 @@ public class ItemActionConnectPower : ItemAction
 		return true;
 	}
 
-	// Token: 0x06002F84 RID: 12164 RVA: 0x0012D978 File Offset: 0x0012BB78
+	// Token: 0x06002F97 RID: 12183 RVA: 0x0012DE10 File Offset: 0x0012C010
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DecreaseDurability(ItemActionConnectPower.ConnectPowerData _actionData)
 	{
@@ -533,42 +533,42 @@ public class ItemActionConnectPower : ItemAction
 		}
 	}
 
-	// Token: 0x040024A0 RID: 9376
+	// Token: 0x040024A8 RID: 9384
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 wireOffset = Vector3.zero;
 
-	// Token: 0x040024A1 RID: 9377
+	// Token: 0x040024A9 RID: 9385
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int maxWireLength = 15;
 
-	// Token: 0x020005A7 RID: 1447
+	// Token: 0x020005A6 RID: 1446
 	public class ConnectPowerData : ItemActionAttackData
 	{
-		// Token: 0x06002F86 RID: 12166 RVA: 0x0012BE18 File Offset: 0x0012A018
+		// Token: 0x06002F99 RID: 12185 RVA: 0x0012C2B0 File Offset: 0x0012A4B0
 		public ConnectPowerData(ItemInventoryData _invData, int _indexInEntityOfAction)
 			: base(_invData, _indexInEntityOfAction)
 		{
 		}
 
-		// Token: 0x040024A2 RID: 9378
+		// Token: 0x040024AA RID: 9386
 		public bool StartLink;
 
-		// Token: 0x040024A3 RID: 9379
+		// Token: 0x040024AB RID: 9387
 		public bool HasStartPoint;
 
-		// Token: 0x040024A4 RID: 9380
+		// Token: 0x040024AC RID: 9388
 		public LocalPlayerUI playerUI;
 
-		// Token: 0x040024A5 RID: 9381
+		// Token: 0x040024AD RID: 9389
 		public Vector3i startPoint;
 
-		// Token: 0x040024A6 RID: 9382
+		// Token: 0x040024AE RID: 9390
 		public bool inRange;
 
-		// Token: 0x040024A7 RID: 9383
+		// Token: 0x040024AF RID: 9391
 		public bool isFriendly;
 
-		// Token: 0x040024A8 RID: 9384
+		// Token: 0x040024B0 RID: 9392
 		public WireNode wireNode;
 	}
 }

@@ -4,16 +4,16 @@ using System.Runtime.CompilerServices;
 using Unity.Profiling;
 using UnityEngine;
 
-// Token: 0x0200064C RID: 1612
+// Token: 0x0200064B RID: 1611
 public class MeshGenerator : IMeshGenerator
 {
-	// Token: 0x0600344C RID: 13388 RVA: 0x0014EBF0 File Offset: 0x0014CDF0
+	// Token: 0x06003463 RID: 13411 RVA: 0x0014F1B4 File Offset: 0x0014D3B4
 	public MeshGenerator(INeighborBlockCache _nBlocks)
 	{
 		this.nBlocks = _nBlocks;
 	}
 
-	// Token: 0x0600344D RID: 13389 RVA: 0x0014EC8C File Offset: 0x0014CE8C
+	// Token: 0x06003464 RID: 13412 RVA: 0x0014F250 File Offset: 0x0014D450
 	public void GenerateMesh(Vector3i _chunkPos, int _layerIdx, VoxelMesh[] _meshes)
 	{
 		Vector3i vector3i = new Vector3i(0, Utils.FastMax(0, _layerIdx * 16), 0);
@@ -30,7 +30,7 @@ public class MeshGenerator : IMeshGenerator
 		}
 	}
 
-	// Token: 0x0600344E RID: 13390 RVA: 0x0014ED1C File Offset: 0x0014CF1C
+	// Token: 0x06003465 RID: 13413 RVA: 0x0014F2E0 File Offset: 0x0014D4E0
 	public void GenerateMesh(Vector3i _worldStartPos, Vector3i _worldEndPos, VoxelMesh[] _meshes)
 	{
 		this.CreateMesh(Vector3i.zero, Vector3.zero, _worldStartPos, _worldEndPos, _meshes, true, false);
@@ -40,19 +40,19 @@ public class MeshGenerator : IMeshGenerator
 		}
 	}
 
-	// Token: 0x0600344F RID: 13391 RVA: 0x0014ED54 File Offset: 0x0014CF54
+	// Token: 0x06003466 RID: 13414 RVA: 0x0014F318 File Offset: 0x0014D518
 	public virtual bool IsLayerEmpty(int _layerIdx)
 	{
 		return this.IsLayerEmpty(_layerIdx, _layerIdx);
 	}
 
-	// Token: 0x06003450 RID: 13392 RVA: 0x0014ED5E File Offset: 0x0014CF5E
+	// Token: 0x06003467 RID: 13415 RVA: 0x0014F322 File Offset: 0x0014D522
 	public virtual bool IsLayerEmpty(int _startLayerIdx, int _endLayerIdx)
 	{
 		return this.mcLayerIsEmpty(_startLayerIdx, _endLayerIdx);
 	}
 
-	// Token: 0x06003451 RID: 13393 RVA: 0x0014ED68 File Offset: 0x0014CF68
+	// Token: 0x06003468 RID: 13416 RVA: 0x0014F32C File Offset: 0x0014D52C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool mcLayerIsEmpty(int _startLayerIdx, int _endLayerIdx)
 	{
@@ -78,7 +78,7 @@ public class MeshGenerator : IMeshGenerator
 		return false;
 	}
 
-	// Token: 0x06003452 RID: 13394 RVA: 0x0014EE70 File Offset: 0x0014D070
+	// Token: 0x06003469 RID: 13417 RVA: 0x0014F434 File Offset: 0x0014D634
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Lighting maxLight(Lighting _lMiddle, Lighting _lL1N1, Lighting _lL1N2, Lighting _lL1C, Lighting _lL2, Lighting _lL2N1, Lighting _lL2N2, Lighting _lL2C)
 	{
@@ -131,7 +131,7 @@ public class MeshGenerator : IMeshGenerator
 		return lighting;
 	}
 
-	// Token: 0x06003453 RID: 13395 RVA: 0x0014EF54 File Offset: 0x0014D154
+	// Token: 0x0600346A RID: 13418 RVA: 0x0014F518 File Offset: 0x0014D718
 	[PublicizedFrom(EAccessModifier.Private)]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public void SwizzleCopy(ref Vector3[] to, int index0, int index1, int index2, int index3)
@@ -142,7 +142,7 @@ public class MeshGenerator : IMeshGenerator
 		to[3] = this.verticesCube[index3];
 	}
 
-	// Token: 0x06003454 RID: 13396 RVA: 0x0014EFB4 File Offset: 0x0014D1B4
+	// Token: 0x0600346B RID: 13419 RVA: 0x0014F578 File Offset: 0x0014D778
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RenderLiquidTriNorth(Vector3[] v4Arr, VoxelMesh[] _meshes, int y)
 	{
@@ -185,7 +185,7 @@ public class MeshGenerator : IMeshGenerator
 		}
 	}
 
-	// Token: 0x06003455 RID: 13397 RVA: 0x0014F148 File Offset: 0x0014D348
+	// Token: 0x0600346C RID: 13420 RVA: 0x0014F70C File Offset: 0x0014D90C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RenderLiquidTriSouth(Vector3[] v4Arr, VoxelMesh[] _meshes, int y)
 	{
@@ -228,7 +228,7 @@ public class MeshGenerator : IMeshGenerator
 		}
 	}
 
-	// Token: 0x06003456 RID: 13398 RVA: 0x0014F2DC File Offset: 0x0014D4DC
+	// Token: 0x0600346D RID: 13421 RVA: 0x0014F8A0 File Offset: 0x0014DAA0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RenderLiquidTriEast(Vector3[] v4Arr, VoxelMesh[] _meshes, int y)
 	{
@@ -271,7 +271,7 @@ public class MeshGenerator : IMeshGenerator
 		}
 	}
 
-	// Token: 0x06003457 RID: 13399 RVA: 0x0014F470 File Offset: 0x0014D670
+	// Token: 0x0600346E RID: 13422 RVA: 0x0014FA34 File Offset: 0x0014DC34
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RenderLiquidTriWest(Vector3[] v4Arr, VoxelMesh[] _meshes, int y)
 	{
@@ -314,7 +314,7 @@ public class MeshGenerator : IMeshGenerator
 		}
 	}
 
-	// Token: 0x06003458 RID: 13400 RVA: 0x0014F604 File Offset: 0x0014D804
+	// Token: 0x0600346F RID: 13423 RVA: 0x0014FBC8 File Offset: 0x0014DDC8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RenderLiquidFaceNorth(Vector3[] v4Arr, VoxelMesh[] _meshes, int cpyX, int cpyZ)
 	{
@@ -334,7 +334,7 @@ public class MeshGenerator : IMeshGenerator
 		WaterMeshUtils.RenderFace(this.cpyVerts, this.lightingAround, 0L, _meshes, vector, false);
 	}
 
-	// Token: 0x06003459 RID: 13401 RVA: 0x0014F7F4 File Offset: 0x0014D9F4
+	// Token: 0x06003470 RID: 13424 RVA: 0x0014FDB8 File Offset: 0x0014DFB8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RenderLiquidFaceSouth(Vector3[] v4Arr, VoxelMesh[] _meshes, int cpyX, int cpyZ)
 	{
@@ -354,7 +354,7 @@ public class MeshGenerator : IMeshGenerator
 		WaterMeshUtils.RenderFace(this.cpyVerts, this.lightingAround, 0L, _meshes, vector, false);
 	}
 
-	// Token: 0x0600345A RID: 13402 RVA: 0x0014F9E4 File Offset: 0x0014DBE4
+	// Token: 0x06003471 RID: 13425 RVA: 0x0014FFA8 File Offset: 0x0014E1A8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RenderLiquidFaceEast(Vector3[] v4Arr, VoxelMesh[] _meshes, int cpyX, int cpyZ)
 	{
@@ -374,7 +374,7 @@ public class MeshGenerator : IMeshGenerator
 		WaterMeshUtils.RenderFace(this.cpyVerts, this.lightingAround, 0L, _meshes, vector, false);
 	}
 
-	// Token: 0x0600345B RID: 13403 RVA: 0x0014FBD4 File Offset: 0x0014DDD4
+	// Token: 0x06003472 RID: 13426 RVA: 0x00150198 File Offset: 0x0014E398
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RenderLiquidFaceWest(Vector3[] v4Arr, VoxelMesh[] _meshes, int cpyX, int cpyZ)
 	{
@@ -394,14 +394,14 @@ public class MeshGenerator : IMeshGenerator
 		WaterMeshUtils.RenderFace(this.cpyVerts, this.lightingAround, 0L, _meshes, vector, false);
 	}
 
-	// Token: 0x0600345C RID: 13404 RVA: 0x0014FDC2 File Offset: 0x0014DFC2
+	// Token: 0x06003473 RID: 13427 RVA: 0x00150386 File Offset: 0x0014E586
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsAir(int type)
 	{
 		return type == 0;
 	}
 
-	// Token: 0x0600345D RID: 13405 RVA: 0x0014FDC8 File Offset: 0x0014DFC8
+	// Token: 0x06003474 RID: 13428 RVA: 0x0015038C File Offset: 0x0014E58C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsPlant(int type)
 	{
@@ -409,7 +409,7 @@ public class MeshGenerator : IMeshGenerator
 		return block != null && block.blockMaterial != null && block.blockMaterial.IsPlant;
 	}
 
-	// Token: 0x0600345E RID: 13406 RVA: 0x0014FDF8 File Offset: 0x0014DFF8
+	// Token: 0x06003475 RID: 13429 RVA: 0x001503BC File Offset: 0x0014E5BC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsTerrain(int type)
 	{
@@ -417,7 +417,7 @@ public class MeshGenerator : IMeshGenerator
 		return block != null && block.shape != null && block.shape.IsTerrain();
 	}
 
-	// Token: 0x0600345F RID: 13407 RVA: 0x0014FE28 File Offset: 0x0014E028
+	// Token: 0x06003476 RID: 13430 RVA: 0x001503EC File Offset: 0x0014E5EC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsSolidCube(int type)
 	{
@@ -425,7 +425,7 @@ public class MeshGenerator : IMeshGenerator
 		return block != null && block.shape != null && block.shape.IsSolidCube;
 	}
 
-	// Token: 0x06003460 RID: 13408 RVA: 0x0014FE58 File Offset: 0x0014E058
+	// Token: 0x06003477 RID: 13431 RVA: 0x0015041C File Offset: 0x0014E61C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DrawSide(ref MeshGenerator.DrawSideParams p)
 	{
@@ -556,7 +556,7 @@ public class MeshGenerator : IMeshGenerator
 		}
 	}
 
-	// Token: 0x06003461 RID: 13409 RVA: 0x001502AD File Offset: 0x0014E4AD
+	// Token: 0x06003478 RID: 13432 RVA: 0x00150871 File Offset: 0x0014EA71
 	[PublicizedFrom(EAccessModifier.Private)]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool FacePermitsFlow(BlockValue bv, BlockFace worldspaceFace)
@@ -564,7 +564,7 @@ public class MeshGenerator : IMeshGenerator
 		return (bv.rotatedWaterFlowMask & BlockFaceFlags.FromBlockFace(worldspaceFace)) == BlockFaceFlag.None;
 	}
 
-	// Token: 0x06003462 RID: 13410 RVA: 0x001502C0 File Offset: 0x0014E4C0
+	// Token: 0x06003479 RID: 13433 RVA: 0x00150884 File Offset: 0x0014EA84
 	[PublicizedFrom(EAccessModifier.Private)]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool FacePermitsFlow(BlockFaceFlag flags, BlockFace worldspaceFace)
@@ -572,7 +572,7 @@ public class MeshGenerator : IMeshGenerator
 		return (flags & BlockFaceFlags.FromBlockFace(worldspaceFace)) == BlockFaceFlag.None;
 	}
 
-	// Token: 0x06003463 RID: 13411 RVA: 0x001502D0 File Offset: 0x0014E4D0
+	// Token: 0x0600347A RID: 13434 RVA: 0x00150894 File Offset: 0x0014EA94
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void CreateMesh(Vector3i _worldPos, Vector3 _drawPosOffset, Vector3i _start, Vector3i _end, VoxelMesh[] _meshes, bool _bCalcAmbientLight, bool _bOnlyDistortVertices)
 	{
@@ -761,47 +761,47 @@ public class MeshGenerator : IMeshGenerator
 		}
 	}
 
-	// Token: 0x06003464 RID: 13412 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600347B RID: 13435 RVA: 0x000027FC File Offset: 0x000009FC
 	public void Test()
 	{
 	}
 
-	// Token: 0x06003465 RID: 13413 RVA: 0x00150DA4 File Offset: 0x0014EFA4
+	// Token: 0x0600347C RID: 13436 RVA: 0x00151368 File Offset: 0x0014F568
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsRaisable(int type)
 	{
 		return type != 0 && (this.IsSolidCube(type) || !this.IsPlant(type));
 	}
 
-	// Token: 0x06003466 RID: 13414 RVA: 0x00150DC0 File Offset: 0x0014EFC0
+	// Token: 0x0600347D RID: 13437 RVA: 0x00151384 File Offset: 0x0014F584
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsRaisableNeighbor(int _y, int _x, int _z)
 	{
 		return this.neighborIsWater[_y, _x, _z] || this.IsRaisable(this.neighborType[_y, _x, _z]);
 	}
 
-	// Token: 0x06003467 RID: 13415 RVA: 0x00150DE8 File Offset: 0x0014EFE8
+	// Token: 0x0600347E RID: 13438 RVA: 0x001513AC File Offset: 0x0014F5AC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool CanWaterTaper(int type)
 	{
 		return type == 0 || this.IsPlant(type);
 	}
 
-	// Token: 0x06003468 RID: 13416 RVA: 0x00150DF6 File Offset: 0x0014EFF6
+	// Token: 0x0600347F RID: 13439 RVA: 0x001513BA File Offset: 0x0014F5BA
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsSolid(int type)
 	{
 		return this.IsTerrain(type) || (this.IsSolidCube(type) && type != 0);
 	}
 
-	// Token: 0x06003469 RID: 13417 RVA: 0x00150E12 File Offset: 0x0014F012
+	// Token: 0x06003480 RID: 13440 RVA: 0x001513D6 File Offset: 0x0014F5D6
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsAirNeighbor(int _y, int _x, int _z)
 	{
 		return this.IsAir(this.neighborType[_y, _x, _z]) && !this.neighborIsWater[_y, _x, _z];
 	}
 
-	// Token: 0x0600346A RID: 13418 RVA: 0x00150E3D File Offset: 0x0014F03D
+	// Token: 0x06003481 RID: 13441 RVA: 0x00151401 File Offset: 0x0014F601
 	[Conditional("NEW_WATER_MESH_DEBUG")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void WatermeshDebugLog(string message)
@@ -809,7 +809,7 @@ public class MeshGenerator : IMeshGenerator
 		global::UnityEngine.Debug.Log("[watermesh] " + message);
 	}
 
-	// Token: 0x0600346B RID: 13419 RVA: 0x00150E50 File Offset: 0x0014F050
+	// Token: 0x06003482 RID: 13442 RVA: 0x00151414 File Offset: 0x0014F614
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RenderTopWater(BlockValue _middleBV, Vector3[] v4Arr, VoxelMesh[] _meshes, Vector3i _blockPos, Vector3i _worldPos, bool isInsideTerrain = false)
 	{
@@ -958,7 +958,7 @@ public class MeshGenerator : IMeshGenerator
 		}
 	}
 
-	// Token: 0x0600346D RID: 13421 RVA: 0x001517D8 File Offset: 0x0014F9D8
+	// Token: 0x06003484 RID: 13444 RVA: 0x00151D9C File Offset: 0x0014FF9C
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool <RenderTopWater>g__NeighborBlocksFlow|63_0(int x, int z, BlockFace face)
@@ -966,7 +966,7 @@ public class MeshGenerator : IMeshGenerator
 		return !this.IsTerrain(this.neighborType[0, x, z]) && !MeshGenerator.FacePermitsFlow(this.neighborFlags[x, z], face);
 	}
 
-	// Token: 0x0600346E RID: 13422 RVA: 0x00151808 File Offset: 0x0014FA08
+	// Token: 0x06003485 RID: 13445 RVA: 0x00151DCC File Offset: 0x0014FFCC
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool <RenderTopWater>g__CheckSolidWall|63_1(int x, int z, bool isTerrain, BlockFace blockFace)
@@ -980,7 +980,7 @@ public class MeshGenerator : IMeshGenerator
 		return this.<RenderTopWater>g__NeighborBlocksFlow|63_0(x + vector3i.x, z + vector3i.z, blockFace2);
 	}
 
-	// Token: 0x0600346F RID: 13423 RVA: 0x0015185C File Offset: 0x0014FA5C
+	// Token: 0x06003486 RID: 13446 RVA: 0x00151E20 File Offset: 0x00150020
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool <RenderTopWater>g__CheckRaisableSide|63_2(bool centerIsWater, int x, int z, bool otherNeighborIsWater)
@@ -992,7 +992,7 @@ public class MeshGenerator : IMeshGenerator
 		return this.neighborIsWater[0, x, z] || (this.IsRaisable(this.neighborType[0, x, z]) && otherNeighborIsWater);
 	}
 
-	// Token: 0x06003470 RID: 13424 RVA: 0x00151894 File Offset: 0x0014FA94
+	// Token: 0x06003487 RID: 13447 RVA: 0x00151E58 File Offset: 0x00150058
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool <RenderTopWater>g__CheckRaisableCorner|63_3(int x, int z, BlockFace xFace, BlockFace zFace, bool solidWallX, bool solidWallZ)
@@ -1024,7 +1024,7 @@ public class MeshGenerator : IMeshGenerator
 		return false;
 	}
 
-	// Token: 0x06003471 RID: 13425 RVA: 0x00151978 File Offset: 0x0014FB78
+	// Token: 0x06003488 RID: 13448 RVA: 0x00151F3C File Offset: 0x0015013C
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool <RenderTopWater>g__CheckNeighborHasRaisableCorner|63_4(int x, int z, BlockFace xFace, BlockFace zFace)
@@ -1047,7 +1047,7 @@ public class MeshGenerator : IMeshGenerator
 		return (this.<RenderTopWater>g__CheckSolidWall|63_1(x, z, flag, zFace) || this.<RenderTopWater>g__NeighborBlocksFlow|63_0(x, num4, xFace) || this.<RenderTopWater>g__NeighborBlocksFlow|63_0(num3, num4, blockFace)) && (this.<RenderTopWater>g__CheckSolidWall|63_1(x, z, flag, xFace) || this.<RenderTopWater>g__NeighborBlocksFlow|63_0(num3, z, zFace) || this.<RenderTopWater>g__NeighborBlocksFlow|63_0(num3, num4, blockFace2));
 	}
 
-	// Token: 0x06003472 RID: 13426 RVA: 0x00151A88 File Offset: 0x0014FC88
+	// Token: 0x06003489 RID: 13449 RVA: 0x0015204C File Offset: 0x0015024C
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool <RenderTopWater>g__NeighborIsVisualWater|63_5(int x, int z, int offsetX, int offsetZ)
@@ -1055,7 +1055,7 @@ public class MeshGenerator : IMeshGenerator
 		return this.neighborIsWater[0, x, z] || (this.IsRaisable(this.neighborType[0, x, z]) && (this.neighborIsWater[0, x + offsetX, z + offsetZ] || this.neighborIsWater[0, x - offsetX, z - offsetZ] || this.neighborIsWater[0, 1, 1]));
 	}
 
-	// Token: 0x06003473 RID: 13427 RVA: 0x00151AFC File Offset: 0x0014FCFC
+	// Token: 0x0600348A RID: 13450 RVA: 0x001520C0 File Offset: 0x001502C0
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool <RenderTopWater>g__TryPrepareWaterClippingVolume|63_6(BlockValue _waterClippingBV)
@@ -1145,115 +1145,115 @@ public class MeshGenerator : IMeshGenerator
 		return true;
 	}
 
-	// Token: 0x04002931 RID: 10545
+	// Token: 0x0400293A RID: 10554
 	[PublicizedFrom(EAccessModifier.Private)]
 	public INeighborBlockCache nBlocks;
 
-	// Token: 0x04002932 RID: 10546
+	// Token: 0x0400293B RID: 10555
 	[PublicizedFrom(EAccessModifier.Private)]
 	public LightingAround lightingAround = new LightingAround(0, 0, 0);
 
-	// Token: 0x04002933 RID: 10547
+	// Token: 0x0400293C RID: 10556
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Lighting3DArray lightCube = new Lighting3DArray();
 
-	// Token: 0x04002934 RID: 10548
+	// Token: 0x0400293D RID: 10557
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3[] verticesCube = new Vector3[8];
 
-	// Token: 0x04002935 RID: 10549
+	// Token: 0x0400293E RID: 10558
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int[] heights = new int[9];
 
-	// Token: 0x04002936 RID: 10550
+	// Token: 0x0400293F RID: 10559
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cWaterDensity = 4;
 
-	// Token: 0x04002937 RID: 10551
+	// Token: 0x04002940 RID: 10560
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cWaterSize = 0.25f;
 
-	// Token: 0x04002938 RID: 10552
+	// Token: 0x04002941 RID: 10561
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cWaterFloatHeight = -1.5f;
 
-	// Token: 0x04002939 RID: 10553
+	// Token: 0x04002942 RID: 10562
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3[] cpyVerts = new Vector3[4];
 
-	// Token: 0x0400293A RID: 10554
+	// Token: 0x04002943 RID: 10563
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ProfilerMarker drawSideMarker = new ProfilerMarker("DrawSide");
 
-	// Token: 0x0400293B RID: 10555
+	// Token: 0x04002944 RID: 10564
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ProfilerMarker sboMarker = new ProfilerMarker("sbo");
 
-	// Token: 0x0400293C RID: 10556
+	// Token: 0x04002945 RID: 10565
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ProfilerMarker blockGetMarker = new ProfilerMarker("blockGet");
 
-	// Token: 0x0400293D RID: 10557
+	// Token: 0x04002946 RID: 10566
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ProfilerMarker stabMarker = new ProfilerMarker("Stab");
 
-	// Token: 0x0400293E RID: 10558
+	// Token: 0x04002947 RID: 10567
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ProfilerMarker isWaterMarker = new ProfilerMarker("IsWater");
 
-	// Token: 0x0400293F RID: 10559
+	// Token: 0x04002948 RID: 10568
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ProfilerMarker swizzleCopyMarker = new ProfilerMarker("SwizzleCopy");
 
-	// Token: 0x04002940 RID: 10560
+	// Token: 0x04002949 RID: 10569
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ProfilerMarker isRenderFaceMarker = new ProfilerMarker("isRenderFace");
 
-	// Token: 0x04002941 RID: 10561
+	// Token: 0x0400294A RID: 10570
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ProfilerMarker getChunkTexMarker = new ProfilerMarker("GetChunkTex");
 
-	// Token: 0x04002942 RID: 10562
+	// Token: 0x0400294B RID: 10571
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ProfilerMarker renderFaceMarker = new ProfilerMarker("renderFace");
 
-	// Token: 0x04002943 RID: 10563
+	// Token: 0x0400294C RID: 10572
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ProfilerMarker waterMarker = new ProfilerMarker("water");
 
-	// Token: 0x04002944 RID: 10564
+	// Token: 0x0400294D RID: 10573
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float ringHeight1 = 0.9f;
 
-	// Token: 0x04002945 RID: 10565
+	// Token: 0x0400294E RID: 10574
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float ringHeight1c = 0.796f;
 
-	// Token: 0x04002946 RID: 10566
+	// Token: 0x0400294F RID: 10575
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float ringHeight2 = 1f;
 
-	// Token: 0x04002947 RID: 10567
+	// Token: 0x04002950 RID: 10576
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int[,,] neighborType = new int[2, 3, 3];
 
-	// Token: 0x04002948 RID: 10568
+	// Token: 0x04002951 RID: 10577
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool[,,] neighborIsWater = new bool[2, 3, 3];
 
-	// Token: 0x04002949 RID: 10569
+	// Token: 0x04002952 RID: 10578
 	[PublicizedFrom(EAccessModifier.Private)]
 	public WaterClippingVolume waterClippingVolume = new WaterClippingVolume();
 
-	// Token: 0x0400294A RID: 10570
+	// Token: 0x04002953 RID: 10579
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cVertRes = 5;
 
-	// Token: 0x0400294B RID: 10571
+	// Token: 0x04002954 RID: 10580
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Vector3[] vertexPositions = new Vector3[25];
 
-	// Token: 0x0400294C RID: 10572
+	// Token: 0x04002955 RID: 10581
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly float[] cRingHeights = new float[]
 	{
@@ -1262,53 +1262,53 @@ public class MeshGenerator : IMeshGenerator
 		0f, 0f, 0f, 0f, 0f
 	};
 
-	// Token: 0x0400294D RID: 10573
+	// Token: 0x04002956 RID: 10582
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ProfilerMarker renderTopWaterNewMarker = new ProfilerMarker("MeshGenerator.RenderTopWaterNew");
 
-	// Token: 0x0400294E RID: 10574
+	// Token: 0x04002957 RID: 10583
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ProfilerMarker raisableSidesAndCornersMarker = new ProfilerMarker("MeshGenerator.RaisableSidesAndCorners");
 
-	// Token: 0x0400294F RID: 10575
+	// Token: 0x04002958 RID: 10584
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockFaceFlag[,] neighborFlags = new BlockFaceFlag[3, 3];
 
-	// Token: 0x0200064D RID: 1613
+	// Token: 0x0200064C RID: 1612
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct DrawSideParams
 	{
-		// Token: 0x04002950 RID: 10576
+		// Token: 0x04002959 RID: 10585
 		public BlockFace face;
 
-		// Token: 0x04002951 RID: 10577
+		// Token: 0x0400295A RID: 10586
 		public BlockValue midBV;
 
-		// Token: 0x04002952 RID: 10578
+		// Token: 0x0400295B RID: 10587
 		public INeighborBlockCache nBlocks;
 
-		// Token: 0x04002953 RID: 10579
+		// Token: 0x0400295C RID: 10588
 		public Vector3[] v4Arr;
 
-		// Token: 0x04002954 RID: 10580
+		// Token: 0x0400295D RID: 10589
 		public float biomeTemperature;
 
-		// Token: 0x04002955 RID: 10581
+		// Token: 0x0400295E RID: 10590
 		public bool isWaterTopDrawn;
 
-		// Token: 0x04002956 RID: 10582
+		// Token: 0x0400295F RID: 10591
 		public bool isWaterLayerStarted;
 
-		// Token: 0x04002957 RID: 10583
+		// Token: 0x04002960 RID: 10592
 		public Vector3 drawPos;
 
-		// Token: 0x04002958 RID: 10584
+		// Token: 0x04002961 RID: 10593
 		public VoxelMesh[] _meshes;
 
-		// Token: 0x04002959 RID: 10585
+		// Token: 0x04002962 RID: 10594
 		public Vector3i posI;
 
-		// Token: 0x0400295A RID: 10586
+		// Token: 0x04002963 RID: 10595
 		public Vector3i _worldPos;
 	}
 }

@@ -6,13 +6,13 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockTorchHeatMap : BlockTorch
 {
-	// Token: 0x0600099B RID: 2459 RVA: 0x000422DD File Offset: 0x000404DD
+	// Token: 0x060009A0 RID: 2464 RVA: 0x00042275 File Offset: 0x00040475
 	public BlockTorchHeatMap()
 	{
 		this.IsRandomlyTick = true;
 	}
 
-	// Token: 0x0600099C RID: 2460 RVA: 0x000422EC File Offset: 0x000404EC
+	// Token: 0x060009A1 RID: 2465 RVA: 0x00042284 File Offset: 0x00040484
 	public override bool UpdateTick(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, bool _bRandomTick, ulong _ticksIfLoaded, GameRandom _rnd)
 	{
 		base.UpdateTick(_world, _blockPos, _blockValue, _bRandomTick, _ticksIfLoaded, _rnd);
@@ -29,7 +29,7 @@ public class BlockTorchHeatMap : BlockTorch
 		return true;
 	}
 
-	// Token: 0x0600099D RID: 2461 RVA: 0x00042344 File Offset: 0x00040544
+	// Token: 0x060009A2 RID: 2466 RVA: 0x000422DC File Offset: 0x000404DC
 	public override void OnBlockEntityTransformAfterActivated(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, BlockEntityData _ebcd)
 	{
 		base.OnBlockEntityTransformAfterActivated(_world, _blockPos, _blockValue, _ebcd);

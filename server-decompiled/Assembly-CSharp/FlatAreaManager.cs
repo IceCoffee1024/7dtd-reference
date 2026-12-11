@@ -3,10 +3,10 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02000D08 RID: 3336
+// Token: 0x02000D09 RID: 3337
 public class FlatAreaManager
 {
-	// Token: 0x06006574 RID: 25972 RVA: 0x0027DCB8 File Offset: 0x0027BEB8
+	// Token: 0x06006595 RID: 26005 RVA: 0x0027F030 File Offset: 0x0027D230
 	public IEnumerator DefineFlatAreas(World world)
 	{
 		this.areaList16x16.Clear();
@@ -102,7 +102,7 @@ public class FlatAreaManager
 		yield break;
 	}
 
-	// Token: 0x06006575 RID: 25973 RVA: 0x0027DCD0 File Offset: 0x0027BED0
+	// Token: 0x06006596 RID: 26006 RVA: 0x0027F048 File Offset: 0x0027D248
 	public bool IsPositionValid(int _x, int _z)
 	{
 		World world = GameManager.Instance.World;
@@ -110,20 +110,20 @@ public class FlatAreaManager
 		return decoOccupiedFromMap == EnumDecoOccupied.Free || decoOccupiedFromMap == EnumDecoOccupied.Perimeter || decoOccupiedFromMap == EnumDecoOccupied.Deco;
 	}
 
-	// Token: 0x06006576 RID: 25974 RVA: 0x0027DD03 File Offset: 0x0027BF03
+	// Token: 0x06006597 RID: 26007 RVA: 0x0027F07B File Offset: 0x0027D27B
 	public void Cleanup()
 	{
 		this.areaList16x16.Clear();
 		this.areaList32x32.Clear();
 	}
 
-	// Token: 0x06006577 RID: 25975 RVA: 0x0027DD1B File Offset: 0x0027BF1B
+	// Token: 0x06006598 RID: 26008 RVA: 0x0027F093 File Offset: 0x0027D293
 	public List<FlatArea> GetAreasWithinRange(Vector3 worldPos, float distance, eFlatAreaSizeFilter searchMode = eFlatAreaSizeFilter.All, BiomeFilterTypes biomeFilter = BiomeFilterTypes.AnyBiome, string[] biomeNames = null, ChunkProtectionLevel maxAllowedChunkProtectionLevel = ChunkProtectionLevel.NearLandClaim)
 	{
 		return this.GetAreasWithinRange(worldPos, 0f, distance, searchMode, biomeFilter, biomeNames, maxAllowedChunkProtectionLevel);
 	}
 
-	// Token: 0x06006578 RID: 25976 RVA: 0x0027DD34 File Offset: 0x0027BF34
+	// Token: 0x06006599 RID: 26009 RVA: 0x0027F0AC File Offset: 0x0027D2AC
 	public List<FlatArea> GetAreasWithinRange(Vector3 worldPos, float minDistance, float maxDistance, eFlatAreaSizeFilter searchMode = eFlatAreaSizeFilter.All, BiomeFilterTypes biomeFilter = BiomeFilterTypes.AnyBiome, string[] biomeNames = null, ChunkProtectionLevel maxAllowedChunkProtectionLevel = ChunkProtectionLevel.NearLandClaim)
 	{
 		if (minDistance > maxDistance)
@@ -186,7 +186,7 @@ public class FlatAreaManager
 		return list;
 	}
 
-	// Token: 0x06006579 RID: 25977 RVA: 0x0027DF08 File Offset: 0x0027C108
+	// Token: 0x0600659A RID: 26010 RVA: 0x0027F280 File Offset: 0x0027D480
 	public List<FlatArea> GetAllFlatAreas()
 	{
 		List<FlatArea> list = new List<FlatArea>();
@@ -195,19 +195,19 @@ public class FlatAreaManager
 		return list;
 	}
 
-	// Token: 0x04004F2E RID: 20270
+	// Token: 0x04004F41 RID: 20289
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cHeightDifferenceThreshold = 1f;
 
-	// Token: 0x04004F2F RID: 20271
+	// Token: 0x04004F42 RID: 20290
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cYieldMS = 250;
 
-	// Token: 0x04004F30 RID: 20272
+	// Token: 0x04004F43 RID: 20291
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<FlatArea> areaList16x16 = new List<FlatArea>();
 
-	// Token: 0x04004F31 RID: 20273
+	// Token: 0x04004F44 RID: 20292
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<FlatArea> areaList32x32 = new List<FlatArea>();
 }

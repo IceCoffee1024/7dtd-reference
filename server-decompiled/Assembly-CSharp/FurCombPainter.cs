@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x0200136C RID: 4972
+// Token: 0x02001371 RID: 4977
 public class FurCombPainter
 {
-	// Token: 0x06009C88 RID: 40072 RVA: 0x003B1778 File Offset: 0x003AF978
+	// Token: 0x06009CC1 RID: 40129 RVA: 0x003B3CDC File Offset: 0x003B1EDC
 	public void Paint(Texture2D texture, Vector2 uv, Vector3 tangentDirection, BrushSettings brushSettings, FurCombPainter.PaintMode paintMode)
 	{
 		if (this.texturePaintComputeShader == null)
@@ -88,27 +88,27 @@ public class FurCombPainter
 		renderTexture.Release();
 	}
 
-	// Token: 0x040075F2 RID: 30194
+	// Token: 0x04007616 RID: 30230
 	public ComputeShader texturePaintComputeShader;
 
-	// Token: 0x0200136D RID: 4973
+	// Token: 0x02001372 RID: 4978
 	public enum PaintMode
 	{
-		// Token: 0x040075F4 RID: 30196
+		// Token: 0x04007618 RID: 30232
 		Albedo,
-		// Token: 0x040075F5 RID: 30197
+		// Token: 0x04007619 RID: 30233
 		Direction,
-		// Token: 0x040075F6 RID: 30198
+		// Token: 0x0400761A RID: 30234
 		Matting,
-		// Token: 0x040075F7 RID: 30199
+		// Token: 0x0400761B RID: 30235
 		DirectionAndMatting,
-		// Token: 0x040075F8 RID: 30200
+		// Token: 0x0400761C RID: 30236
 		Length,
-		// Token: 0x040075F9 RID: 30201
+		// Token: 0x0400761D RID: 30237
 		Roughness,
-		// Token: 0x040075FA RID: 30202
+		// Token: 0x0400761E RID: 30238
 		Metallic,
-		// Token: 0x040075FB RID: 30203
+		// Token: 0x0400761F RID: 30239
 		Occlusion
 	}
 }

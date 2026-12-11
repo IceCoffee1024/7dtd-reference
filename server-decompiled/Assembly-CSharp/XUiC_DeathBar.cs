@@ -2,16 +2,16 @@
 using Twitch;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F38 RID: 3896
+// Token: 0x02000F3A RID: 3898
 [Preserve]
 public class XUiC_DeathBar : XUiController
 {
-	// Token: 0x17000E54 RID: 3668
-	// (get) Token: 0x06007983 RID: 31107 RVA: 0x002E0956 File Offset: 0x002DEB56
-	// (set) Token: 0x06007984 RID: 31108 RVA: 0x002E095E File Offset: 0x002DEB5E
+	// Token: 0x17000E56 RID: 3670
+	// (get) Token: 0x060079A8 RID: 31144 RVA: 0x002E204A File Offset: 0x002E024A
+	// (set) Token: 0x060079A9 RID: 31145 RVA: 0x002E2052 File Offset: 0x002E0252
 	public EntityAlive Target { get; set; }
 
-	// Token: 0x06007985 RID: 31109 RVA: 0x002E0967 File Offset: 0x002DEB67
+	// Token: 0x060079AA RID: 31146 RVA: 0x002E205B File Offset: 0x002E025B
 	public override void Init()
 	{
 		base.Init();
@@ -19,7 +19,7 @@ public class XUiC_DeathBar : XUiController
 		this.viewComponent.IsVisible = false;
 	}
 
-	// Token: 0x06007986 RID: 31110 RVA: 0x002E0984 File Offset: 0x002DEB84
+	// Token: 0x060079AB RID: 31147 RVA: 0x002E2078 File Offset: 0x002E0278
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -43,7 +43,7 @@ public class XUiC_DeathBar : XUiController
 		}
 	}
 
-	// Token: 0x06007987 RID: 31111 RVA: 0x002E0A44 File Offset: 0x002DEC44
+	// Token: 0x060079AC RID: 31148 RVA: 0x002E2138 File Offset: 0x002E0338
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -83,11 +83,11 @@ public class XUiC_DeathBar : XUiController
 		}
 	}
 
-	// Token: 0x04005A1F RID: 23071
+	// Token: 0x04005A34 RID: 23092
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string deathText = "";
 
-	// Token: 0x04005A20 RID: 23072
+	// Token: 0x04005A35 RID: 23093
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityPlayerLocal LocalPlayer;
 }

@@ -2,22 +2,22 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02001045 RID: 4165
+// Token: 0x02001047 RID: 4167
 [Preserve]
 public class XUiC_ShapeStackGrid : XUiController
 {
-	// Token: 0x17000F71 RID: 3953
-	// (get) Token: 0x06008317 RID: 33559 RVA: 0x0031E4CE File Offset: 0x0031C6CE
-	// (set) Token: 0x06008318 RID: 33560 RVA: 0x0031E4D6 File Offset: 0x0031C6D6
+	// Token: 0x17000F74 RID: 3956
+	// (get) Token: 0x0600833D RID: 33597 RVA: 0x0031FDF6 File Offset: 0x0031DFF6
+	// (set) Token: 0x0600833E RID: 33598 RVA: 0x0031FDFE File Offset: 0x0031DFFE
 	public int Length
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x17000F72 RID: 3954
-	// (get) Token: 0x06008319 RID: 33561 RVA: 0x0031E4DF File Offset: 0x0031C6DF
-	// (set) Token: 0x0600831A RID: 33562 RVA: 0x0031E4E7 File Offset: 0x0031C6E7
+	// Token: 0x17000F75 RID: 3957
+	// (get) Token: 0x0600833F RID: 33599 RVA: 0x0031FE07 File Offset: 0x0031E007
+	// (set) Token: 0x06008340 RID: 33600 RVA: 0x0031FE0F File Offset: 0x0031E00F
 	public int Page
 	{
 		get
@@ -31,7 +31,7 @@ public class XUiC_ShapeStackGrid : XUiController
 		}
 	}
 
-	// Token: 0x0600831B RID: 33563 RVA: 0x0031E4F8 File Offset: 0x0031C6F8
+	// Token: 0x06008341 RID: 33601 RVA: 0x0031FE20 File Offset: 0x0031E020
 	public override void Init()
 	{
 		base.Init();
@@ -43,7 +43,7 @@ public class XUiC_ShapeStackGrid : XUiController
 		this.IsDirty = false;
 	}
 
-	// Token: 0x0600831C RID: 33564 RVA: 0x0031E558 File Offset: 0x0031C758
+	// Token: 0x06008342 RID: 33602 RVA: 0x0031FE80 File Offset: 0x0031E080
 	public void SetShapes(List<XUiC_ShapeStackGrid.ShapeData> shapeIndexList, int newSelectedBlock = -1)
 	{
 		if (GameStats.GetBool(EnumGameStats.IsCreativeMenuEnabled))
@@ -100,7 +100,7 @@ public class XUiC_ShapeStackGrid : XUiController
 		this.IsDirty = false;
 	}
 
-	// Token: 0x0600831D RID: 33565 RVA: 0x003012C2 File Offset: 0x002FF4C2
+	// Token: 0x06008343 RID: 33603 RVA: 0x00302B26 File Offset: 0x00300D26
 	public override void OnOpen()
 	{
 		if (base.ViewComponent != null && !base.ViewComponent.IsVisible)
@@ -109,7 +109,7 @@ public class XUiC_ShapeStackGrid : XUiController
 		}
 	}
 
-	// Token: 0x0600831E RID: 33566 RVA: 0x002EE8C1 File Offset: 0x002ECAC1
+	// Token: 0x06008344 RID: 33604 RVA: 0x002EFFC9 File Offset: 0x002EE1C9
 	public override void OnClose()
 	{
 		if (base.ViewComponent != null && base.ViewComponent.IsVisible)
@@ -118,7 +118,7 @@ public class XUiC_ShapeStackGrid : XUiController
 		}
 	}
 
-	// Token: 0x0600831F RID: 33567 RVA: 0x0031E6D2 File Offset: 0x0031C8D2
+	// Token: 0x06008345 RID: 33605 RVA: 0x0031FFFA File Offset: 0x0031E1FA
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -129,44 +129,44 @@ public class XUiC_ShapeStackGrid : XUiController
 		}
 	}
 
-	// Token: 0x0400613B RID: 24891
+	// Token: 0x04006150 RID: 24912
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int curPageIdx;
 
-	// Token: 0x0400613C RID: 24892
+	// Token: 0x04006151 RID: 24913
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int numPages;
 
-	// Token: 0x0400613D RID: 24893
+	// Token: 0x04006152 RID: 24914
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int page;
 
-	// Token: 0x0400613F RID: 24895
+	// Token: 0x04006154 RID: 24916
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiController[] shapeControllers;
 
-	// Token: 0x04006140 RID: 24896
+	// Token: 0x04006155 RID: 24917
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bAwakeCalled;
 
-	// Token: 0x04006141 RID: 24897
+	// Token: 0x04006156 RID: 24918
 	public XUiC_ShapesWindow Owner;
 
-	// Token: 0x04006142 RID: 24898
+	// Token: 0x04006157 RID: 24919
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Block selectedBlock;
 
-	// Token: 0x04006143 RID: 24899
+	// Token: 0x04006158 RID: 24920
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<XUiC_ShapeStackGrid.ShapeData> currentList;
 
-	// Token: 0x02001046 RID: 4166
+	// Token: 0x02001048 RID: 4168
 	public class ShapeData
 	{
-		// Token: 0x04006144 RID: 24900
+		// Token: 0x04006159 RID: 24921
 		public Block Block;
 
-		// Token: 0x04006145 RID: 24901
+		// Token: 0x0400615A RID: 24922
 		public int Index;
 	}
 }

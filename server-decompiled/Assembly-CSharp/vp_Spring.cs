@@ -1,17 +1,17 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020015B0 RID: 5552
+// Token: 0x020015B5 RID: 5557
 public class vp_Spring
 {
-	// Token: 0x17001439 RID: 5177
-	// (get) Token: 0x0600AD1C RID: 44316 RVA: 0x004088A6 File Offset: 0x00406AA6
-	// (set) Token: 0x0600AD1D RID: 44317 RVA: 0x004088AE File Offset: 0x00406AAE
+	// Token: 0x1700143F RID: 5183
+	// (get) Token: 0x0600AD55 RID: 44373 RVA: 0x0040B086 File Offset: 0x00409286
+	// (set) Token: 0x0600AD56 RID: 44374 RVA: 0x0040B08E File Offset: 0x0040928E
 	public bool SdtdStopping { get; set; }
 
-	// Token: 0x1700143A RID: 5178
-	// (get) Token: 0x0600AD1E RID: 44318 RVA: 0x004088B7 File Offset: 0x00406AB7
-	// (set) Token: 0x0600AD1F RID: 44319 RVA: 0x004088BF File Offset: 0x00406ABF
+	// Token: 0x17001440 RID: 5184
+	// (get) Token: 0x0600AD57 RID: 44375 RVA: 0x0040B097 File Offset: 0x00409297
+	// (set) Token: 0x0600AD58 RID: 44376 RVA: 0x0040B09F File Offset: 0x0040929F
 	public Transform Transform
 	{
 		get
@@ -25,7 +25,7 @@ public class vp_Spring
 		}
 	}
 
-	// Token: 0x0600AD20 RID: 44320 RVA: 0x004088D0 File Offset: 0x00406AD0
+	// Token: 0x0600AD59 RID: 44377 RVA: 0x0040B0B0 File Offset: 0x004092B0
 	public vp_Spring(Transform transform, vp_Spring.UpdateMode mode, bool autoUpdate = true)
 	{
 		this.Mode = mode;
@@ -33,7 +33,7 @@ public class vp_Spring
 		this.m_AutoUpdate = autoUpdate;
 	}
 
-	// Token: 0x0600AD21 RID: 44321 RVA: 0x004089C4 File Offset: 0x00406BC4
+	// Token: 0x0600AD5A RID: 44378 RVA: 0x0040B1A4 File Offset: 0x004093A4
 	public void FixedUpdate()
 	{
 		if (this.m_VelocityFadeInEndTime > Time.time)
@@ -60,76 +60,76 @@ public class vp_Spring
 		this.m_UpdateFunc();
 	}
 
-	// Token: 0x0600AD22 RID: 44322 RVA: 0x00408A95 File Offset: 0x00406C95
+	// Token: 0x0600AD5B RID: 44379 RVA: 0x0040B275 File Offset: 0x00409475
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Position()
 	{
 		this.m_Transform.localPosition = this.State;
 	}
 
-	// Token: 0x0600AD23 RID: 44323 RVA: 0x00408AA8 File Offset: 0x00406CA8
+	// Token: 0x0600AD5C RID: 44380 RVA: 0x0040B288 File Offset: 0x00409488
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Rotation()
 	{
 		this.m_Transform.localEulerAngles = this.State;
 	}
 
-	// Token: 0x0600AD24 RID: 44324 RVA: 0x00408ABB File Offset: 0x00406CBB
+	// Token: 0x0600AD5D RID: 44381 RVA: 0x0040B29B File Offset: 0x0040949B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Scale()
 	{
 		this.m_Transform.localScale = this.State;
 	}
 
-	// Token: 0x0600AD25 RID: 44325 RVA: 0x00408ACE File Offset: 0x00406CCE
+	// Token: 0x0600AD5E RID: 44382 RVA: 0x0040B2AE File Offset: 0x004094AE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PositionAdditiveLocal()
 	{
 		this.m_Transform.localPosition += this.State;
 	}
 
-	// Token: 0x0600AD26 RID: 44326 RVA: 0x00408AEC File Offset: 0x00406CEC
+	// Token: 0x0600AD5F RID: 44383 RVA: 0x0040B2CC File Offset: 0x004094CC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PositionAdditiveGlobal()
 	{
 		this.m_Transform.position += this.State;
 	}
 
-	// Token: 0x0600AD27 RID: 44327 RVA: 0x00408B0A File Offset: 0x00406D0A
+	// Token: 0x0600AD60 RID: 44384 RVA: 0x0040B2EA File Offset: 0x004094EA
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PositionAdditiveSelf()
 	{
 		this.m_Transform.Translate(this.State, this.m_Transform);
 	}
 
-	// Token: 0x0600AD28 RID: 44328 RVA: 0x00408B23 File Offset: 0x00406D23
+	// Token: 0x0600AD61 RID: 44385 RVA: 0x0040B303 File Offset: 0x00409503
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RotationAdditiveLocal()
 	{
 		this.m_Transform.localEulerAngles += this.State;
 	}
 
-	// Token: 0x0600AD29 RID: 44329 RVA: 0x00408B41 File Offset: 0x00406D41
+	// Token: 0x0600AD62 RID: 44386 RVA: 0x0040B321 File Offset: 0x00409521
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RotationAdditiveGlobal()
 	{
 		this.m_Transform.eulerAngles += this.State;
 	}
 
-	// Token: 0x0600AD2A RID: 44330 RVA: 0x00408B5F File Offset: 0x00406D5F
+	// Token: 0x0600AD63 RID: 44387 RVA: 0x0040B33F File Offset: 0x0040953F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ScaleAdditiveLocal()
 	{
 		this.m_Transform.localScale += this.State;
 	}
 
-	// Token: 0x0600AD2B RID: 44331 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600AD64 RID: 44388 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void None()
 	{
 	}
 
-	// Token: 0x0600AD2C RID: 44332 RVA: 0x00408B80 File Offset: 0x00406D80
+	// Token: 0x0600AD65 RID: 44389 RVA: 0x0040B360 File Offset: 0x00409560
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void RefreshUpdateMode()
 	{
@@ -203,7 +203,7 @@ public class vp_Spring
 		this.RestState = this.State;
 	}
 
-	// Token: 0x0600AD2D RID: 44333 RVA: 0x00408D98 File Offset: 0x00406F98
+	// Token: 0x0600AD66 RID: 44390 RVA: 0x0040B578 File Offset: 0x00409778
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Calculate()
 	{
@@ -222,7 +222,7 @@ public class vp_Spring
 		this.Reset();
 	}
 
-	// Token: 0x0600AD2E RID: 44334 RVA: 0x00408EBD File Offset: 0x004070BD
+	// Token: 0x0600AD67 RID: 44391 RVA: 0x0040B69D File Offset: 0x0040989D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void AddForceInternal(Vector3 force)
 	{
@@ -232,7 +232,7 @@ public class vp_Spring
 		this.Move();
 	}
 
-	// Token: 0x0600AD2F RID: 44335 RVA: 0x00408EFC File Offset: 0x004070FC
+	// Token: 0x0600AD68 RID: 44392 RVA: 0x0040B6DC File Offset: 0x004098DC
 	public void AddForce(Vector3 force)
 	{
 		if (Time.timeScale < 1f)
@@ -243,7 +243,7 @@ public class vp_Spring
 		this.AddForceInternal(force);
 	}
 
-	// Token: 0x0600AD30 RID: 44336 RVA: 0x00408F20 File Offset: 0x00407120
+	// Token: 0x0600AD69 RID: 44393 RVA: 0x0040B700 File Offset: 0x00409900
 	public void AddSoftForce(Vector3 force, float frames)
 	{
 		force /= Time.timeScale;
@@ -255,7 +255,7 @@ public class vp_Spring
 		}
 	}
 
-	// Token: 0x0600AD31 RID: 44337 RVA: 0x00408F90 File Offset: 0x00407190
+	// Token: 0x0600AD6A RID: 44394 RVA: 0x0040B770 File Offset: 0x00409970
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Move()
 	{
@@ -265,14 +265,14 @@ public class vp_Spring
 		this.State.z = Mathf.Clamp(this.State.z, this.MinState.z, this.MaxState.z);
 	}
 
-	// Token: 0x0600AD32 RID: 44338 RVA: 0x00409051 File Offset: 0x00407251
+	// Token: 0x0600AD6B RID: 44395 RVA: 0x0040B831 File Offset: 0x00409A31
 	public void Reset()
 	{
 		this.m_Velocity = Vector3.zero;
 		this.State = this.RestState;
 	}
 
-	// Token: 0x0600AD33 RID: 44339 RVA: 0x0040906A File Offset: 0x0040726A
+	// Token: 0x0600AD6C RID: 44396 RVA: 0x0040B84A File Offset: 0x00409A4A
 	public void Stop(bool includeSoftForce = false)
 	{
 		this.m_Velocity = Vector3.zero;
@@ -282,7 +282,7 @@ public class vp_Spring
 		}
 	}
 
-	// Token: 0x0600AD34 RID: 44340 RVA: 0x00409080 File Offset: 0x00407280
+	// Token: 0x0600AD6D RID: 44397 RVA: 0x0040B860 File Offset: 0x00409A60
 	public void StopSoftForce()
 	{
 		for (int i = 0; i < 120; i++)
@@ -291,7 +291,7 @@ public class vp_Spring
 		}
 	}
 
-	// Token: 0x0600AD35 RID: 44341 RVA: 0x004090AB File Offset: 0x004072AB
+	// Token: 0x0600AD6E RID: 44398 RVA: 0x0040B88B File Offset: 0x00409A8B
 	public void ForceVelocityFadeIn(float seconds)
 	{
 		this.m_VelocityFadeInLength = seconds;
@@ -299,94 +299,94 @@ public class vp_Spring
 		this.m_VelocityFadeInCap = 0f;
 	}
 
-	// Token: 0x04008016 RID: 32790
+	// Token: 0x0400803A RID: 32826
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public vp_Spring.UpdateMode Mode;
 
-	// Token: 0x04008017 RID: 32791
+	// Token: 0x0400803B RID: 32827
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool m_AutoUpdate = true;
 
-	// Token: 0x04008018 RID: 32792
+	// Token: 0x0400803C RID: 32828
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public vp_Spring.UpdateDelegate m_UpdateFunc;
 
-	// Token: 0x04008019 RID: 32793
+	// Token: 0x0400803D RID: 32829
 	public Vector3 State = Vector3.zero;
 
-	// Token: 0x0400801A RID: 32794
+	// Token: 0x0400803E RID: 32830
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Vector3 m_Velocity = Vector3.zero;
 
-	// Token: 0x0400801B RID: 32795
+	// Token: 0x0400803F RID: 32831
 	public Vector3 RestState = Vector3.zero;
 
-	// Token: 0x0400801C RID: 32796
+	// Token: 0x04008040 RID: 32832
 	public Vector3 Stiffness = new Vector3(0.5f, 0.5f, 0.5f);
 
-	// Token: 0x0400801D RID: 32797
+	// Token: 0x04008041 RID: 32833
 	public Vector3 Damping = new Vector3(0.75f, 0.75f, 0.75f);
 
-	// Token: 0x0400801E RID: 32798
+	// Token: 0x04008042 RID: 32834
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float m_VelocityFadeInCap = 1f;
 
-	// Token: 0x0400801F RID: 32799
+	// Token: 0x04008043 RID: 32835
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float m_VelocityFadeInEndTime;
 
-	// Token: 0x04008020 RID: 32800
+	// Token: 0x04008044 RID: 32836
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float m_VelocityFadeInLength;
 
-	// Token: 0x04008021 RID: 32801
+	// Token: 0x04008045 RID: 32837
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Vector3[] m_SoftForceFrame = new Vector3[120];
 
-	// Token: 0x04008022 RID: 32802
+	// Token: 0x04008046 RID: 32838
 	public float MaxVelocity = 10000f;
 
-	// Token: 0x04008023 RID: 32803
+	// Token: 0x04008047 RID: 32839
 	public float MinVelocity = 1E-07f;
 
-	// Token: 0x04008024 RID: 32804
+	// Token: 0x04008048 RID: 32840
 	public Vector3 MaxState = new Vector3(10000f, 10000f, 10000f);
 
-	// Token: 0x04008025 RID: 32805
+	// Token: 0x04008049 RID: 32841
 	public Vector3 MinState = new Vector3(-10000f, -10000f, -10000f);
 
-	// Token: 0x04008026 RID: 32806
+	// Token: 0x0400804A RID: 32842
 	public float SdtdMinDeltaState = 0.0001f;
 
-	// Token: 0x04008028 RID: 32808
+	// Token: 0x0400804C RID: 32844
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Transform m_Transform;
 
-	// Token: 0x020015B1 RID: 5553
+	// Token: 0x020015B6 RID: 5558
 	public enum UpdateMode
 	{
-		// Token: 0x0400802A RID: 32810
+		// Token: 0x0400804E RID: 32846
 		Position,
-		// Token: 0x0400802B RID: 32811
+		// Token: 0x0400804F RID: 32847
 		PositionAdditiveLocal,
-		// Token: 0x0400802C RID: 32812
+		// Token: 0x04008050 RID: 32848
 		PositionAdditiveGlobal,
-		// Token: 0x0400802D RID: 32813
+		// Token: 0x04008051 RID: 32849
 		PositionAdditiveSelf,
-		// Token: 0x0400802E RID: 32814
+		// Token: 0x04008052 RID: 32850
 		Rotation,
-		// Token: 0x0400802F RID: 32815
+		// Token: 0x04008053 RID: 32851
 		RotationAdditiveLocal,
-		// Token: 0x04008030 RID: 32816
+		// Token: 0x04008054 RID: 32852
 		RotationAdditiveGlobal,
-		// Token: 0x04008031 RID: 32817
+		// Token: 0x04008055 RID: 32853
 		Scale,
-		// Token: 0x04008032 RID: 32818
+		// Token: 0x04008056 RID: 32854
 		ScaleAdditiveLocal
 	}
 
-	// Token: 0x020015B2 RID: 5554
-	// (Invoke) Token: 0x0600AD37 RID: 44343
+	// Token: 0x020015B7 RID: 5559
+	// (Invoke) Token: 0x0600AD70 RID: 44400
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public delegate void UpdateDelegate();
 }

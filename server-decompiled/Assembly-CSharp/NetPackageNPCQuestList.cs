@@ -4,11 +4,11 @@ using System.IO;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200081D RID: 2077
+// Token: 0x0200081E RID: 2078
 [Preserve]
 public class NetPackageNPCQuestList : NetPackage
 {
-	// Token: 0x06003CDA RID: 15578 RVA: 0x00184D2D File Offset: 0x00182F2D
+	// Token: 0x06003CF9 RID: 15609 RVA: 0x001855D9 File Offset: 0x001837D9
 	public NetPackageNPCQuestList Setup(int _npcEntityID, int _playerEntityID)
 	{
 		this.npcEntityID = _npcEntityID;
@@ -17,7 +17,7 @@ public class NetPackageNPCQuestList : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003CDB RID: 15579 RVA: 0x00184D45 File Offset: 0x00182F45
+	// Token: 0x06003CFA RID: 15610 RVA: 0x001855F1 File Offset: 0x001837F1
 	public NetPackageNPCQuestList Setup(int _playerEntityID, Vector2 _questGiverPos, int _tierLevel, Vector2 _prefabPos)
 	{
 		this.playerEntityID = _playerEntityID;
@@ -28,7 +28,7 @@ public class NetPackageNPCQuestList : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003CDC RID: 15580 RVA: 0x00184D6C File Offset: 0x00182F6C
+	// Token: 0x06003CFB RID: 15611 RVA: 0x00185618 File Offset: 0x00183818
 	public NetPackageNPCQuestList SetupClear(int _playerEntityID, Vector2 _questGiverPos, int _tierLevel)
 	{
 		this.playerEntityID = _playerEntityID;
@@ -38,7 +38,7 @@ public class NetPackageNPCQuestList : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003CDD RID: 15581 RVA: 0x00184D8B File Offset: 0x00182F8B
+	// Token: 0x06003CFC RID: 15612 RVA: 0x00185637 File Offset: 0x00183837
 	public NetPackageNPCQuestList Setup(int _npcEntityID, int _playerEntityID, int _tierLevel)
 	{
 		this.npcEntityID = _npcEntityID;
@@ -48,7 +48,7 @@ public class NetPackageNPCQuestList : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003CDE RID: 15582 RVA: 0x00184DAA File Offset: 0x00182FAA
+	// Token: 0x06003CFD RID: 15613 RVA: 0x00185656 File Offset: 0x00183856
 	public NetPackageNPCQuestList Setup(int _npcEntityID, int _playerEntityID, int _tierLevel, byte _removeIndex)
 	{
 		this.npcEntityID = _npcEntityID;
@@ -59,7 +59,7 @@ public class NetPackageNPCQuestList : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003CDF RID: 15583 RVA: 0x00184DD1 File Offset: 0x00182FD1
+	// Token: 0x06003CFE RID: 15614 RVA: 0x0018567D File Offset: 0x0018387D
 	public NetPackageNPCQuestList Setup(int _npcEntityID, int _playerEntityID, NetPackageNPCQuestList.QuestPacketEntry[] _questPacketEntries)
 	{
 		this.npcEntityID = _npcEntityID;
@@ -69,7 +69,7 @@ public class NetPackageNPCQuestList : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003CE0 RID: 15584 RVA: 0x00184DF0 File Offset: 0x00182FF0
+	// Token: 0x06003CFF RID: 15615 RVA: 0x0018569C File Offset: 0x0018389C
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.npcEntityID = _reader.ReadInt32();
@@ -115,7 +115,7 @@ public class NetPackageNPCQuestList : NetPackage
 		}
 	}
 
-	// Token: 0x06003CE1 RID: 15585 RVA: 0x00184EE4 File Offset: 0x001830E4
+	// Token: 0x06003D00 RID: 15616 RVA: 0x00185790 File Offset: 0x00183990
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -161,7 +161,7 @@ public class NetPackageNPCQuestList : NetPackage
 		}
 	}
 
-	// Token: 0x06003CE2 RID: 15586 RVA: 0x00184FE8 File Offset: 0x001831E8
+	// Token: 0x06003D01 RID: 15617 RVA: 0x00185894 File Offset: 0x00183A94
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -231,7 +231,7 @@ public class NetPackageNPCQuestList : NetPackage
 		}
 	}
 
-	// Token: 0x06003CE3 RID: 15587 RVA: 0x001851DC File Offset: 0x001833DC
+	// Token: 0x06003D02 RID: 15618 RVA: 0x00185A88 File Offset: 0x00183C88
 	public static void SendQuestPacketsToPlayer(EntityTrader npc, int playerEntityID)
 	{
 		if (npc.activeQuests != null)
@@ -252,51 +252,51 @@ public class NetPackageNPCQuestList : NetPackage
 		}
 	}
 
-	// Token: 0x04003170 RID: 12656
+	// Token: 0x04003182 RID: 12674
 	public int npcEntityID;
 
-	// Token: 0x04003171 RID: 12657
+	// Token: 0x04003183 RID: 12675
 	public int playerEntityID;
 
-	// Token: 0x04003172 RID: 12658
+	// Token: 0x04003184 RID: 12676
 	[PublicizedFrom(EAccessModifier.Private)]
 	public NetPackageNPCQuestList.NPCQuestEventTypes eventType;
 
-	// Token: 0x04003173 RID: 12659
+	// Token: 0x04003185 RID: 12677
 	public NetPackageNPCQuestList.QuestPacketEntry[] questPacketEntries;
 
-	// Token: 0x04003174 RID: 12660
+	// Token: 0x04003186 RID: 12678
 	public int tierLevel = -1;
 
-	// Token: 0x04003175 RID: 12661
+	// Token: 0x04003187 RID: 12679
 	public byte removeIndex;
 
-	// Token: 0x04003176 RID: 12662
+	// Token: 0x04003188 RID: 12680
 	public Vector2 questGiverPos;
 
-	// Token: 0x04003177 RID: 12663
+	// Token: 0x04003189 RID: 12681
 	public Vector2 prefabPos;
 
-	// Token: 0x0200081E RID: 2078
+	// Token: 0x0200081F RID: 2079
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum NPCQuestEventTypes
 	{
-		// Token: 0x04003179 RID: 12665
+		// Token: 0x0400318B RID: 12683
 		FetchList,
-		// Token: 0x0400317A RID: 12666
+		// Token: 0x0400318C RID: 12684
 		RemoveQuest,
-		// Token: 0x0400317B RID: 12667
+		// Token: 0x0400318D RID: 12685
 		ResetQuests,
-		// Token: 0x0400317C RID: 12668
+		// Token: 0x0400318E RID: 12686
 		AddUsedPOI,
-		// Token: 0x0400317D RID: 12669
+		// Token: 0x0400318F RID: 12687
 		ClearUsedPOI
 	}
 
-	// Token: 0x0200081F RID: 2079
+	// Token: 0x02000820 RID: 2080
 	public struct QuestPacketEntry
 	{
-		// Token: 0x06003CE5 RID: 15589 RVA: 0x001852F6 File Offset: 0x001834F6
+		// Token: 0x06003D04 RID: 15620 RVA: 0x00185BA2 File Offset: 0x00183DA2
 		public void read(BinaryReader _reader)
 		{
 			this.QuestID = _reader.ReadString();
@@ -306,7 +306,7 @@ public class NetPackageNPCQuestList : NetPackage
 			this.TraderPos = StreamUtils.ReadVector3(_reader);
 		}
 
-		// Token: 0x06003CE6 RID: 15590 RVA: 0x00185334 File Offset: 0x00183534
+		// Token: 0x06003D05 RID: 15621 RVA: 0x00185BE0 File Offset: 0x00183DE0
 		public void write(BinaryWriter _writer)
 		{
 			_writer.Write(this.QuestID);
@@ -316,19 +316,19 @@ public class NetPackageNPCQuestList : NetPackage
 			StreamUtils.Write(_writer, this.TraderPos);
 		}
 
-		// Token: 0x0400317E RID: 12670
+		// Token: 0x04003190 RID: 12688
 		public string QuestID;
 
-		// Token: 0x0400317F RID: 12671
+		// Token: 0x04003191 RID: 12689
 		public Vector3 QuestLocation;
 
-		// Token: 0x04003180 RID: 12672
+		// Token: 0x04003192 RID: 12690
 		public Vector3 QuestSize;
 
-		// Token: 0x04003181 RID: 12673
+		// Token: 0x04003193 RID: 12691
 		public Vector3 TraderPos;
 
-		// Token: 0x04003182 RID: 12674
+		// Token: 0x04003194 RID: 12692
 		public string POIName;
 	}
 }

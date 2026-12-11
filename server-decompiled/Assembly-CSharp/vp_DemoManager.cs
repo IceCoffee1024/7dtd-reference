@@ -2,10 +2,10 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Token: 0x020015C9 RID: 5577
+// Token: 0x020015CE RID: 5582
 public class vp_DemoManager
 {
-	// Token: 0x0600ADED RID: 44525 RVA: 0x0040BB78 File Offset: 0x00409D78
+	// Token: 0x0600AE26 RID: 44582 RVA: 0x0040E358 File Offset: 0x0040C558
 	public vp_DemoManager()
 	{
 		this.DesktopResolution = Screen.currentResolution;
@@ -13,7 +13,7 @@ public class vp_DemoManager
 		this.m_FullScreenFadeTexture = new Texture2D(1, 1, TextureFormat.RGB24, false);
 	}
 
-	// Token: 0x0600ADEE RID: 44526 RVA: 0x0040BC2C File Offset: 0x00409E2C
+	// Token: 0x0600AE27 RID: 44583 RVA: 0x0040E40C File Offset: 0x0040C60C
 	public virtual void Update()
 	{
 		if (double.IsNaN((double)Camera.main.fieldOfView))
@@ -40,7 +40,7 @@ public class vp_DemoManager
 		}
 	}
 
-	// Token: 0x0600ADEF RID: 44527 RVA: 0x0040BCE0 File Offset: 0x00409EE0
+	// Token: 0x0600AE28 RID: 44584 RVA: 0x0040E4C0 File Offset: 0x0040C6C0
 	public bool ButtonToggle(Rect rect, string label, bool state, bool arrow, Texture imageUpPointer)
 	{
 		if (!this.ShowGUI)
@@ -72,7 +72,7 @@ public class vp_DemoManager
 		return state;
 	}
 
-	// Token: 0x0600ADF0 RID: 44528 RVA: 0x0040BE38 File Offset: 0x0040A038
+	// Token: 0x0600AE29 RID: 44585 RVA: 0x0040E618 File Offset: 0x0040C818
 	public void DrawBoxes(string caption, string description, Texture imageLeftArrow, Texture imageRightArrow, vp_DemoManager.LoadLevelCallback nextLevelCallback = null, vp_DemoManager.LoadLevelCallback prevLevelCallback = null, bool drawBox = true)
 	{
 		if (!this.ShowGUI)
@@ -139,7 +139,7 @@ public class vp_DemoManager
 		GUI.color = new Color(1f, 1f, 1f, this.m_TextAlpha * this.GlobalAlpha);
 	}
 
-	// Token: 0x0600ADF1 RID: 44529 RVA: 0x0040C12C File Offset: 0x0040A32C
+	// Token: 0x0600AE2A RID: 44586 RVA: 0x0040E90C File Offset: 0x0040CB0C
 	public int ToggleColumn(int width, int y, int sel, string[] strings, bool center, bool arrow, Texture imageRightPointer, Texture imageLeftPointer)
 	{
 		if (!this.ShowGUI)
@@ -207,7 +207,7 @@ public class vp_DemoManager
 		return sel;
 	}
 
-	// Token: 0x0600ADF2 RID: 44530 RVA: 0x0040C310 File Offset: 0x0040A510
+	// Token: 0x0600AE2B RID: 44587 RVA: 0x0040EAF0 File Offset: 0x0040CCF0
 	public int ButtonColumn(int y, int sel, string[] strings, Texture imagePointer)
 	{
 		if (!this.ShowGUI)
@@ -240,7 +240,7 @@ public class vp_DemoManager
 		return sel;
 	}
 
-	// Token: 0x0600ADF3 RID: 44531 RVA: 0x0040C465 File Offset: 0x0040A665
+	// Token: 0x0600AE2C RID: 44588 RVA: 0x0040EC45 File Offset: 0x0040CE45
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Reset()
 	{
@@ -249,7 +249,7 @@ public class vp_DemoManager
 		this.LastInputTime = Time.time;
 	}
 
-	// Token: 0x0600ADF4 RID: 44532 RVA: 0x0040C480 File Offset: 0x0040A680
+	// Token: 0x0600AE2D RID: 44589 RVA: 0x0040EC60 File Offset: 0x0040CE60
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitGUIStyles()
 	{
@@ -263,7 +263,7 @@ public class vp_DemoManager
 		this.m_StylesInitialized = true;
 	}
 
-	// Token: 0x0600ADF5 RID: 44533 RVA: 0x0040C518 File Offset: 0x0040A718
+	// Token: 0x0600AE2E RID: 44590 RVA: 0x0040ECF8 File Offset: 0x0040CEF8
 	public void DrawImage(Texture image, float xOffset, float yOffset)
 	{
 		if (!this.ShowGUI)
@@ -280,13 +280,13 @@ public class vp_DemoManager
 		GUI.DrawTexture(new Rect(num - num2 / 2f + xOffset, 140f + yOffset, num2, num2 * num3), image);
 	}
 
-	// Token: 0x0600ADF6 RID: 44534 RVA: 0x0040C582 File Offset: 0x0040A782
+	// Token: 0x0600AE2F RID: 44591 RVA: 0x0040ED62 File Offset: 0x0040CF62
 	public void DrawImage(Texture image)
 	{
 		this.DrawImage(image, 0f, 0f);
 	}
 
-	// Token: 0x0600ADF7 RID: 44535 RVA: 0x0040C598 File Offset: 0x0040A798
+	// Token: 0x0600AE30 RID: 44592 RVA: 0x0040ED78 File Offset: 0x0040CF78
 	public void DrawEditorPreview(Texture section, Texture imageEditorPreview, Texture imageEditorScreenshot)
 	{
 		if (!this.ShowGUI)
@@ -329,7 +329,7 @@ public class vp_DemoManager
 		GUI.color = color;
 	}
 
-	// Token: 0x0600ADF8 RID: 44536 RVA: 0x0040C79C File Offset: 0x0040A99C
+	// Token: 0x0600AE31 RID: 44593 RVA: 0x0040EF7C File Offset: 0x0040D17C
 	public void DrawFullScreenText(Texture imageFullScreen)
 	{
 		if (!this.ShowGUI)
@@ -349,7 +349,7 @@ public class vp_DemoManager
 		GUI.color = new Color(1f, 1f, 1f, 1f * this.GlobalAlpha);
 	}
 
-	// Token: 0x0600ADF9 RID: 44537 RVA: 0x0040C860 File Offset: 0x0040AA60
+	// Token: 0x0600AE32 RID: 44594 RVA: 0x0040F040 File Offset: 0x0040D240
 	public void DoScreenTransition()
 	{
 		if (!this.ShowGUI)
@@ -379,14 +379,14 @@ public class vp_DemoManager
 		}
 	}
 
-	// Token: 0x0600ADFA RID: 44538 RVA: 0x0040C907 File Offset: 0x0040AB07
+	// Token: 0x0600AE33 RID: 44595 RVA: 0x0040F0E7 File Offset: 0x0040D2E7
 	public void SetScreen(int screen)
 	{
 		this.m_FadeToScreen = screen;
 		this.m_FadeState = vp_DemoManager.FadeState.FadeOut;
 	}
 
-	// Token: 0x0600ADFB RID: 44539 RVA: 0x0040C918 File Offset: 0x0040AB18
+	// Token: 0x0600AE34 RID: 44596 RVA: 0x0040F0F8 File Offset: 0x0040D2F8
 	public void OnGUI()
 	{
 		if (!this.m_StylesInitialized)
@@ -418,7 +418,7 @@ public class vp_DemoManager
 		}
 	}
 
-	// Token: 0x0600ADFC RID: 44540 RVA: 0x0040CA68 File Offset: 0x0040AC68
+	// Token: 0x0600AE35 RID: 44597 RVA: 0x0040F248 File Offset: 0x0040D448
 	public void LoadLevel(int level)
 	{
 		this.ClosingDown = true;
@@ -432,121 +432,121 @@ public class vp_DemoManager
 		}, null);
 	}
 
-	// Token: 0x0400808A RID: 32906
+	// Token: 0x040080AE RID: 32942
 	public GUIStyle UpStyle;
 
-	// Token: 0x0400808B RID: 32907
+	// Token: 0x040080AF RID: 32943
 	public GUIStyle LabelStyle;
 
-	// Token: 0x0400808C RID: 32908
+	// Token: 0x040080B0 RID: 32944
 	public GUIStyle DownStyle;
 
-	// Token: 0x0400808D RID: 32909
+	// Token: 0x040080B1 RID: 32945
 	public GUIStyle CenterStyle;
 
-	// Token: 0x0400808E RID: 32910
+	// Token: 0x040080B2 RID: 32946
 	public int CurrentScreen = 1;
 
-	// Token: 0x0400808F RID: 32911
+	// Token: 0x040080B3 RID: 32947
 	public Resolution DesktopResolution;
 
-	// Token: 0x04008090 RID: 32912
+	// Token: 0x040080B4 RID: 32948
 	public bool FirstFrame = true;
 
-	// Token: 0x04008091 RID: 32913
+	// Token: 0x040080B5 RID: 32949
 	public bool EditorPreviewSectionExpanded = true;
 
-	// Token: 0x04008092 RID: 32914
+	// Token: 0x040080B6 RID: 32950
 	public bool ShowGUI = true;
 
-	// Token: 0x04008093 RID: 32915
+	// Token: 0x040080B7 RID: 32951
 	public float ButtonColumnClickTime;
 
-	// Token: 0x04008094 RID: 32916
+	// Token: 0x040080B8 RID: 32952
 	public float ButtonColumnArrowY = -100f;
 
-	// Token: 0x04008095 RID: 32917
+	// Token: 0x040080B9 RID: 32953
 	public float ButtonColumnArrowFadeoutTime;
 
-	// Token: 0x04008096 RID: 32918
+	// Token: 0x040080BA RID: 32954
 	public int ButtonSelection;
 
-	// Token: 0x04008097 RID: 32919
+	// Token: 0x040080BB RID: 32955
 	public float LastInputTime;
 
-	// Token: 0x04008098 RID: 32920
+	// Token: 0x040080BC RID: 32956
 	public bool FadeGUIOnCursorLock = true;
 
-	// Token: 0x04008099 RID: 32921
+	// Token: 0x040080BD RID: 32957
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float m_FadeSpeed = 0.03f;
 
-	// Token: 0x0400809A RID: 32922
+	// Token: 0x040080BE RID: 32958
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int m_FadeToScreen;
 
-	// Token: 0x0400809B RID: 32923
+	// Token: 0x040080BF RID: 32959
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool m_StylesInitialized;
 
-	// Token: 0x0400809C RID: 32924
+	// Token: 0x040080C0 RID: 32960
 	[PublicizedFrom(EAccessModifier.Private)]
 	public vp_DemoManager.FadeState m_FadeState;
 
-	// Token: 0x0400809D RID: 32925
+	// Token: 0x040080C1 RID: 32961
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Texture2D m_FullScreenFadeTexture;
 
-	// Token: 0x0400809E RID: 32926
+	// Token: 0x040080C2 RID: 32962
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float m_FullScreenFadeOutDuration = 0.5f;
 
-	// Token: 0x0400809F RID: 32927
+	// Token: 0x040080C3 RID: 32963
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float m_FullScreenFadeInDuration = 0.75f;
 
-	// Token: 0x040080A0 RID: 32928
+	// Token: 0x040080C4 RID: 32964
 	public float CurrentFullScreenFadeTime;
 
-	// Token: 0x040080A1 RID: 32929
+	// Token: 0x040080C5 RID: 32965
 	public bool ClosingDown;
 
-	// Token: 0x040080A2 RID: 32930
+	// Token: 0x040080C6 RID: 32966
 	public float GlobalAlpha = 0.35f;
 
-	// Token: 0x040080A3 RID: 32931
+	// Token: 0x040080C7 RID: 32967
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float m_TextAlpha = 1f;
 
-	// Token: 0x040080A4 RID: 32932
+	// Token: 0x040080C8 RID: 32968
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float m_EditorPreviewScreenshotTextAlpha;
 
-	// Token: 0x040080A5 RID: 32933
+	// Token: 0x040080C9 RID: 32969
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float m_FullScreenTextAlpha = 1f;
 
-	// Token: 0x040080A6 RID: 32934
+	// Token: 0x040080CA RID: 32970
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float m_BigArrowFadeAlpha = 1f;
 
-	// Token: 0x040080A7 RID: 32935
+	// Token: 0x040080CB RID: 32971
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool m_SimulateLowFPS;
 
-	// Token: 0x020015CA RID: 5578
+	// Token: 0x020015CF RID: 5583
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum FadeState
 	{
-		// Token: 0x040080A9 RID: 32937
+		// Token: 0x040080CD RID: 32973
 		None,
-		// Token: 0x040080AA RID: 32938
+		// Token: 0x040080CE RID: 32974
 		FadeOut,
-		// Token: 0x040080AB RID: 32939
+		// Token: 0x040080CF RID: 32975
 		FadeIn
 	}
 
-	// Token: 0x020015CB RID: 5579
-	// (Invoke) Token: 0x0600ADFE RID: 44542
+	// Token: 0x020015D0 RID: 5584
+	// (Invoke) Token: 0x0600AE37 RID: 44599
 	public delegate void LoadLevelCallback();
 }

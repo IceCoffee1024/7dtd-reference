@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FA3 RID: 4003
+// Token: 0x02000FA5 RID: 4005
 [Preserve]
 public class XUiC_MapEnterWaypoint : XUiController
 {
-	// Token: 0x06007DEF RID: 32239 RVA: 0x002FDFB4 File Offset: 0x002FC1B4
+	// Token: 0x06007E15 RID: 32277 RVA: 0x002FF818 File Offset: 0x002FDA18
 	public override void Init()
 	{
 		base.Init();
@@ -20,21 +20,21 @@ public class XUiC_MapEnterWaypoint : XUiController
 		}
 	}
 
-	// Token: 0x06007DF0 RID: 32240 RVA: 0x002FE01E File Offset: 0x002FC21E
+	// Token: 0x06007E16 RID: 32278 RVA: 0x002FF882 File Offset: 0x002FDA82
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void waypointOnInputAbortedHandler(XUiController _sender)
 	{
 		((XUiC_MapArea)this.xui.GetWindow("mapArea").Controller).closeAllPopups();
 	}
 
-	// Token: 0x06007DF1 RID: 32241 RVA: 0x002FE03F File Offset: 0x002FC23F
+	// Token: 0x06007E17 RID: 32279 RVA: 0x002FF8A3 File Offset: 0x002FDAA3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void waypointOnSubmitHandler(XUiController _sender, string _text)
 	{
 		((XUiC_MapArea)this.xui.GetWindow("mapArea").Controller).OnWaypointCreated(_text);
 	}
 
-	// Token: 0x06007DF2 RID: 32242 RVA: 0x002FE061 File Offset: 0x002FC261
+	// Token: 0x06007E18 RID: 32280 RVA: 0x002FF8C5 File Offset: 0x002FDAC5
 	public void Show(Vector2i _position)
 	{
 		XUiV_Window window = this.xui.GetWindow("mapAreaEnterWaypointName");
@@ -44,7 +44,7 @@ public class XUiC_MapEnterWaypoint : XUiController
 		this.txtInput.SelectOrVirtualKeyboard(true);
 	}
 
-	// Token: 0x04005D7A RID: 23930
+	// Token: 0x04005D8F RID: 23951
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput txtInput;
 }

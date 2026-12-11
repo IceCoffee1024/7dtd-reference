@@ -9,10 +9,10 @@ using UnityEngine.Networking;
 
 namespace Twitch
 {
-	// Token: 0x02001823 RID: 6179
+	// Token: 0x02001833 RID: 6195
 	public class ExtensionCommandPoller
 	{
-		// Token: 0x0600BF7F RID: 49023 RVA: 0x00467F5C File Offset: 0x0046615C
+		// Token: 0x0600BFE5 RID: 49125 RVA: 0x0046B06C File Offset: 0x0046926C
 		public void Init()
 		{
 			this.commandQueue = new Queue<ExtensionAction>();
@@ -22,14 +22,14 @@ namespace Twitch
 			GameManager.Instance.StartCoroutine(this.CreateQueue());
 		}
 
-		// Token: 0x0600BF80 RID: 49024 RVA: 0x00467FB0 File Offset: 0x004661B0
+		// Token: 0x0600BFE6 RID: 49126 RVA: 0x0046B0C0 File Offset: 0x004692C0
 		public void Cleanup()
 		{
 			this.commandQueue.Clear();
 			this.commandQueue = null;
 		}
 
-		// Token: 0x0600BF81 RID: 49025 RVA: 0x00467FC4 File Offset: 0x004661C4
+		// Token: 0x0600BFE7 RID: 49127 RVA: 0x0046B0D4 File Offset: 0x004692D4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool isInCooldown()
 		{
@@ -44,14 +44,14 @@ namespace Twitch
 			return false;
 		}
 
-		// Token: 0x0600BF82 RID: 49026 RVA: 0x00468005 File Offset: 0x00466205
+		// Token: 0x0600BFE8 RID: 49128 RVA: 0x0046B115 File Offset: 0x00469315
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool cooldownUpdateable()
 		{
 			return (TwitchManager.Current.CooldownType == TwitchManager.CooldownTypes.Startup || TwitchManager.Current.CooldownType == TwitchManager.CooldownTypes.Time) && Time.realtimeSinceStartup - this.lastPollTime > 30f;
 		}
 
-		// Token: 0x0600BF83 RID: 49027 RVA: 0x00468038 File Offset: 0x00466238
+		// Token: 0x0600BFE9 RID: 49129 RVA: 0x0046B148 File Offset: 0x00469348
 		public void Update()
 		{
 			if (this.queueExists && TwitchManager.Current.AllowActions && Time.realtimeSinceStartup - this.lastPollTime > 3f && !this.isInCooldown() && TwitchManager.Current.Authentication.oauth != "")
@@ -61,7 +61,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600BF84 RID: 49028 RVA: 0x004680AB File Offset: 0x004662AB
+		// Token: 0x0600BFEA RID: 49130 RVA: 0x0046B1BB File Offset: 0x004693BB
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator PollQueue()
 		{
@@ -146,7 +146,7 @@ namespace Twitch
 			yield break;
 		}
 
-		// Token: 0x0600BF85 RID: 49029 RVA: 0x004680BA File Offset: 0x004662BA
+		// Token: 0x0600BFEB RID: 49131 RVA: 0x0046B1CA File Offset: 0x004693CA
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator CreateQueue()
 		{
@@ -175,14 +175,14 @@ namespace Twitch
 			yield break;
 		}
 
-		// Token: 0x0600BF86 RID: 49030 RVA: 0x004680C9 File Offset: 0x004662C9
+		// Token: 0x0600BFEC RID: 49132 RVA: 0x0046B1D9 File Offset: 0x004693D9
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void DeleteTransactionFromTable(List<string> transactions)
 		{
 			GameManager.Instance.StartCoroutine(this.DeleteTransactionFromTableCoroutine(transactions));
 		}
 
-		// Token: 0x0600BF87 RID: 49031 RVA: 0x004680DD File Offset: 0x004662DD
+		// Token: 0x0600BFED RID: 49133 RVA: 0x0046B1ED File Offset: 0x004693ED
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator DeleteTransactionFromTableCoroutine(List<string> transactions)
 		{
@@ -206,39 +206,39 @@ namespace Twitch
 			yield break;
 		}
 
-		// Token: 0x0600BF88 RID: 49032 RVA: 0x004680EC File Offset: 0x004662EC
+		// Token: 0x0600BFEE RID: 49134 RVA: 0x0046B1FC File Offset: 0x004693FC
 		public bool HasCommand()
 		{
 			return this.commandQueue.Count > 0;
 		}
 
-		// Token: 0x0600BF89 RID: 49033 RVA: 0x004680FC File Offset: 0x004662FC
+		// Token: 0x0600BFEF RID: 49135 RVA: 0x0046B20C File Offset: 0x0046940C
 		public ExtensionAction GetCommand()
 		{
 			return this.commandQueue.Dequeue();
 		}
 
-		// Token: 0x04008F21 RID: 36641
+		// Token: 0x04008F85 RID: 36741
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const long BIT_ACTION_TIMEOUT_MS = 30000L;
 
-		// Token: 0x04008F22 RID: 36642
+		// Token: 0x04008F86 RID: 36742
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Queue<ExtensionAction> commandQueue;
 
-		// Token: 0x04008F23 RID: 36643
+		// Token: 0x04008F87 RID: 36743
 		[PublicizedFrom(EAccessModifier.Private)]
 		public HashSet<string> transactionHistory;
 
-		// Token: 0x04008F24 RID: 36644
+		// Token: 0x04008F88 RID: 36744
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string login;
 
-		// Token: 0x04008F25 RID: 36645
+		// Token: 0x04008F89 RID: 36745
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float lastPollTime;
 
-		// Token: 0x04008F26 RID: 36646
+		// Token: 0x04008F8A RID: 36746
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool queueExists;
 	}

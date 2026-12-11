@@ -4,16 +4,16 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Token: 0x02000B3E RID: 2878
+// Token: 0x02000B3F RID: 2879
 public class ChunkGameObject : MonoBehaviour
 {
-	// Token: 0x06005657 RID: 22103 RVA: 0x00212E8B File Offset: 0x0021108B
+	// Token: 0x06005676 RID: 22134 RVA: 0x0021379B File Offset: 0x0021199B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ChunkGameObject()
 	{
 	}
 
-	// Token: 0x06005658 RID: 22104 RVA: 0x00212EAC File Offset: 0x002110AC
+	// Token: 0x06005677 RID: 22135 RVA: 0x002137BC File Offset: 0x002119BC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Awake()
 	{
@@ -21,13 +21,13 @@ public class ChunkGameObject : MonoBehaviour
 		this.blockEntitiesParentT.SetParent(base.transform, false);
 	}
 
-	// Token: 0x06005659 RID: 22105 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06005678 RID: 22136 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void OnEnable()
 	{
 	}
 
-	// Token: 0x0600565A RID: 22106 RVA: 0x00212ED5 File Offset: 0x002110D5
+	// Token: 0x06005679 RID: 22137 RVA: 0x002137E5 File Offset: 0x002119E5
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void OnDisable()
 	{
@@ -42,7 +42,7 @@ public class ChunkGameObject : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600565B RID: 22107 RVA: 0x00212F08 File Offset: 0x00211108
+	// Token: 0x0600567A RID: 22138 RVA: 0x00213818 File Offset: 0x00211A18
 	public void SetStatic(bool _bStatic)
 	{
 		for (int i = 0; i < this.layers.Length; i++)
@@ -65,13 +65,13 @@ public class ChunkGameObject : MonoBehaviour
 		base.transform.gameObject.isStatic = _bStatic;
 	}
 
-	// Token: 0x0600565C RID: 22108 RVA: 0x00212FBB File Offset: 0x002111BB
+	// Token: 0x0600567B RID: 22139 RVA: 0x002138CB File Offset: 0x00211ACB
 	public Chunk GetChunk()
 	{
 		return this.chunk;
 	}
 
-	// Token: 0x0600565D RID: 22109 RVA: 0x00212FC4 File Offset: 0x002111C4
+	// Token: 0x0600567C RID: 22140 RVA: 0x002138D4 File Offset: 0x00211AD4
 	public void SetChunk(Chunk _chunk, ChunkCluster _chunkCluster)
 	{
 		if (this.chunk != null && this.chunk != _chunk)
@@ -110,7 +110,7 @@ public class ChunkGameObject : MonoBehaviour
 		this.RemoveWallVolumes();
 	}
 
-	// Token: 0x0600565E RID: 22110 RVA: 0x0021312C File Offset: 0x0021132C
+	// Token: 0x0600567D RID: 22141 RVA: 0x00213A3C File Offset: 0x00211C3C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RemoveWallVolumes()
 	{
@@ -120,7 +120,7 @@ public class ChunkGameObject : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600565F RID: 22111 RVA: 0x0021314B File Offset: 0x0021134B
+	// Token: 0x0600567E RID: 22142 RVA: 0x00213A5B File Offset: 0x00211C5B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator HandleWallVolumes(Chunk _chunk, ChunkCluster _chunkCluster)
 	{
@@ -156,7 +156,7 @@ public class ChunkGameObject : MonoBehaviour
 		yield break;
 	}
 
-	// Token: 0x06005660 RID: 22112 RVA: 0x00213168 File Offset: 0x00211368
+	// Token: 0x0600567F RID: 22143 RVA: 0x00213A78 File Offset: 0x00211C78
 	public int StartCopyMeshLayer()
 	{
 		this.currentlyCopiedMeshIdx = 0;
@@ -196,7 +196,7 @@ public class ChunkGameObject : MonoBehaviour
 		return this.vml.idx;
 	}
 
-	// Token: 0x06005661 RID: 22113 RVA: 0x00213278 File Offset: 0x00211478
+	// Token: 0x06005680 RID: 22144 RVA: 0x00213B88 File Offset: 0x00211D88
 	public void EndCopyMeshLayer()
 	{
 		if (this.vml == null)
@@ -213,7 +213,7 @@ public class ChunkGameObject : MonoBehaviour
 		this.vml = null;
 	}
 
-	// Token: 0x06005662 RID: 22114 RVA: 0x002132D0 File Offset: 0x002114D0
+	// Token: 0x06005681 RID: 22145 RVA: 0x00213BE0 File Offset: 0x00211DE0
 	public bool CreateFromChunkNext(out int _startIdx, out int _endIdx, out int _triangles, out int _colliderTriangles)
 	{
 		this.nextMS.ResetAndRestart();
@@ -242,7 +242,7 @@ public class ChunkGameObject : MonoBehaviour
 		return this.currentlyCopiedMeshIdx < MeshDescription.meshes.Length;
 	}
 
-	// Token: 0x06005663 RID: 22115 RVA: 0x0021338C File Offset: 0x0021158C
+	// Token: 0x06005682 RID: 22146 RVA: 0x00213C9C File Offset: 0x00211E9C
 	public void CreateMeshAll(out int triangles, out int colliderTriangles)
 	{
 		triangles = 0;
@@ -260,7 +260,7 @@ public class ChunkGameObject : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06005664 RID: 22116 RVA: 0x002133EC File Offset: 0x002115EC
+	// Token: 0x06005683 RID: 22147 RVA: 0x00213CFC File Offset: 0x00211EFC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int copyToMesh(int _meshIdx)
 	{
@@ -284,7 +284,7 @@ public class ChunkGameObject : MonoBehaviour
 		return num;
 	}
 
-	// Token: 0x06005665 RID: 22117 RVA: 0x00213458 File Offset: 0x00211658
+	// Token: 0x06005684 RID: 22148 RVA: 0x00213D68 File Offset: 0x00211F68
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int copyToColliders(int _meshIdx)
 	{
@@ -313,7 +313,7 @@ public class ChunkGameObject : MonoBehaviour
 		return num;
 	}
 
-	// Token: 0x06005666 RID: 22118 RVA: 0x002134DC File Offset: 0x002116DC
+	// Token: 0x06005685 RID: 22149 RVA: 0x00213DEC File Offset: 0x00211FEC
 	public void Cleanup()
 	{
 		base.gameObject.SetActive(false);
@@ -338,7 +338,7 @@ public class ChunkGameObject : MonoBehaviour
 		this.RemoveWallVolumes();
 	}
 
-	// Token: 0x06005667 RID: 22119 RVA: 0x00213584 File Offset: 0x00211784
+	// Token: 0x06005686 RID: 22150 RVA: 0x00213E94 File Offset: 0x00212094
 	public void CheckLODs(int _limitToMesh = -1)
 	{
 		if (this.chunk == null)
@@ -420,7 +420,7 @@ public class ChunkGameObject : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06005668 RID: 22120 RVA: 0x00213760 File Offset: 0x00211960
+	// Token: 0x06005687 RID: 22151 RVA: 0x00214070 File Offset: 0x00212270
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetLOD(int _meshIdx, int _lodLevel)
 	{
@@ -454,55 +454,55 @@ public class ChunkGameObject : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06005669 RID: 22121 RVA: 0x002137F6 File Offset: 0x002119F6
+	// Token: 0x06005688 RID: 22152 RVA: 0x00214106 File Offset: 0x00212306
 	public ChunkGameObjectLayer GetLayer(int _layer)
 	{
 		return this.layers[_layer];
 	}
 
-	// Token: 0x040042EF RID: 17135
+	// Token: 0x040042FE RID: 17150
 	public Transform blockEntitiesParentT;
 
-	// Token: 0x040042F0 RID: 17136
+	// Token: 0x040042FF RID: 17151
 	public static int InstanceCount;
 
-	// Token: 0x040042F1 RID: 17137
+	// Token: 0x04004300 RID: 17152
 	public Chunk chunk;
 
-	// Token: 0x040042F2 RID: 17138
+	// Token: 0x04004301 RID: 17153
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public ChunkCluster chunkCluster;
 
-	// Token: 0x040042F3 RID: 17139
+	// Token: 0x04004302 RID: 17154
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly ChunkGameObjectLayer[] layers = new ChunkGameObjectLayer[16];
 
-	// Token: 0x040042F4 RID: 17140
+	// Token: 0x04004303 RID: 17155
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public VoxelMeshLayer vml;
 
-	// Token: 0x040042F5 RID: 17141
+	// Token: 0x04004304 RID: 17156
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int currentlyCopiedMeshIdx;
 
-	// Token: 0x040042F6 RID: 17142
+	// Token: 0x04004305 RID: 17157
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool isCopyCollidersThisCall;
 
-	// Token: 0x040042F7 RID: 17143
+	// Token: 0x04004306 RID: 17158
 	public Transform wallVolumesParentT;
 
-	// Token: 0x040042F8 RID: 17144
+	// Token: 0x04004307 RID: 17159
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public GameObject[] wallVolumes;
 
-	// Token: 0x040042F9 RID: 17145
+	// Token: 0x04004308 RID: 17160
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public MicroStopwatch nextMS = new MicroStopwatch(false);

@@ -3,11 +3,11 @@ using Audio;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000597 RID: 1431
+// Token: 0x02000596 RID: 1430
 [Preserve]
 public class ItemActionActivate : ItemAction
 {
-	// Token: 0x06002F2F RID: 12079 RVA: 0x0012996C File Offset: 0x00127B6C
+	// Token: 0x06002F42 RID: 12098 RVA: 0x00129DDC File Offset: 0x00127FDC
 	public override void ExecuteAction(ItemActionData _actionData, bool _bReleased)
 	{
 		if (!_bReleased)
@@ -33,19 +33,19 @@ public class ItemActionActivate : ItemAction
 		_actionData.invData.holdingEntity.inventory.holdingItem.OnHoldingItemActivated(_actionData.invData.holdingEntity.inventory.holdingItemData);
 	}
 
-	// Token: 0x06002F30 RID: 12080 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06002F43 RID: 12099 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool AllowConcurrentActions()
 	{
 		return false;
 	}
 
-	// Token: 0x06002F31 RID: 12081 RVA: 0x00129A63 File Offset: 0x00127C63
+	// Token: 0x06002F44 RID: 12100 RVA: 0x00129ED3 File Offset: 0x001280D3
 	public override bool IsActionRunning(ItemActionData _actionData)
 	{
 		return _actionData.HasExecuted;
 	}
 
-	// Token: 0x06002F32 RID: 12082 RVA: 0x00129A6B File Offset: 0x00127C6B
+	// Token: 0x06002F45 RID: 12101 RVA: 0x00129EDB File Offset: 0x001280DB
 	public override void CancelAction(ItemActionData _actionData)
 	{
 		base.CancelAction(_actionData);

@@ -3,16 +3,16 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using ConcurrentCollections;
 
-// Token: 0x02000363 RID: 867
+// Token: 0x02000362 RID: 866
 public class DynamicMeshBlockSwap
 {
-	// Token: 0x060018F9 RID: 6393 RVA: 0x0008CFC4 File Offset: 0x0008B1C4
+	// Token: 0x06001903 RID: 6403 RVA: 0x0008D0D8 File Offset: 0x0008B2D8
 	public static bool IsValidBlock(int type)
 	{
 		return DynamicMeshBlockSwap.OpaqueBlocks.Contains(type) || DynamicMeshBlockSwap.TerrainBlocks.Contains(type);
 	}
 
-	// Token: 0x060018FA RID: 6394 RVA: 0x0008CFE0 File Offset: 0x0008B1E0
+	// Token: 0x06001904 RID: 6404 RVA: 0x0008D0F4 File Offset: 0x0008B2F4
 	public static void Init()
 	{
 		DynamicMeshBlockSwap.BlockSwaps.Clear();
@@ -67,24 +67,24 @@ public class DynamicMeshBlockSwap
 		}
 	}
 
-	// Token: 0x04000FF3 RID: 4083
+	// Token: 0x04000FF6 RID: 4086
 	public static BlockValue DoorReplacement;
 
-	// Token: 0x04000FF4 RID: 4084
+	// Token: 0x04000FF7 RID: 4087
 	public static ConcurrentHashSet<int> DoorBlocks = new ConcurrentHashSet<int>();
 
-	// Token: 0x04000FF5 RID: 4085
+	// Token: 0x04000FF8 RID: 4088
 	public static ConcurrentHashSet<int> OpaqueBlocks = new ConcurrentHashSet<int>();
 
-	// Token: 0x04000FF6 RID: 4086
+	// Token: 0x04000FF9 RID: 4089
 	public static ConcurrentHashSet<int> TerrainBlocks = new ConcurrentHashSet<int>();
 
-	// Token: 0x04000FF7 RID: 4087
+	// Token: 0x04000FFA RID: 4090
 	public static ConcurrentDictionary<int, int> BlockSwaps = new ConcurrentDictionary<int, int>();
 
-	// Token: 0x04000FF8 RID: 4088
+	// Token: 0x04000FFB RID: 4091
 	public static ConcurrentDictionary<int, long> TextureSwaps = new ConcurrentDictionary<int, long>();
 
-	// Token: 0x04000FF9 RID: 4089
+	// Token: 0x04000FFC RID: 4092
 	public static HashSet<int> InvalidPaintIds = new HashSet<int>();
 }

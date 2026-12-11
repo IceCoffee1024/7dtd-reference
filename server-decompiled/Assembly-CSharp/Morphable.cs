@@ -1,17 +1,17 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001386 RID: 4998
+// Token: 0x0200138B RID: 5003
 [RequireComponent(typeof(SkinnedMeshRenderer))]
 public class Morphable : MonoBehaviour
 {
-	// Token: 0x06009D23 RID: 40227 RVA: 0x003B5FB8 File Offset: 0x003B41B8
+	// Token: 0x06009D5C RID: 40284 RVA: 0x003B851C File Offset: 0x003B671C
 	public void MorphHeadgear(Archetype archetype, bool _ignoreDlcEntitlements)
 	{
 		SkinnedMeshRenderer component = base.GetComponent<SkinnedMeshRenderer>();
 		if (component == null || component.sharedMesh == null)
 		{
-			Log.Error("Morphable: SkinnedMeshRenderer not found", new object[] { this });
+			Log.Error(string.Format("Morphable: SkinnedMeshRenderer not found {0}", this));
 			return;
 		}
 		LoadManager.AssetRequestTask<MeshMorph> assetRequestTask = LoadManager.LoadAsset<MeshMorph>(string.Concat(new string[]
@@ -27,7 +27,7 @@ public class Morphable : MonoBehaviour
 		MeshMorph asset = assetRequestTask.Asset;
 		if (asset == null || asset.Vertices == null || asset.Vertices.Length == 0)
 		{
-			Log.Error("Morphable: MeshMorph not found", new object[] { this });
+			Log.Error(string.Format("Morphable: MeshMorph not found {0}", this));
 			return;
 		}
 		Mesh mesh = global::UnityEngine.Object.Instantiate<Mesh>(component.sharedMesh);
@@ -38,13 +38,13 @@ public class Morphable : MonoBehaviour
 		assetRequestTask.Release();
 	}
 
-	// Token: 0x0400769D RID: 30365
+	// Token: 0x040076C1 RID: 30401
 	public string MorphSetPath;
 
-	// Token: 0x0400769E RID: 30366
+	// Token: 0x040076C2 RID: 30402
 	public string MorphName;
 
-	// Token: 0x0400769F RID: 30367
+	// Token: 0x040076C3 RID: 30403
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static string cMeshPrefix = "MeshMorph-";

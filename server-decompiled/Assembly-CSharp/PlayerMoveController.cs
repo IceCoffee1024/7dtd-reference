@@ -5,13 +5,14 @@ using System.Runtime.CompilerServices;
 using Audio;
 using InControl;
 using Platform;
+using Services.Analytics.Events;
 using UnityEngine;
 
-// Token: 0x020012E8 RID: 4840
+// Token: 0x020012ED RID: 4845
 public class PlayerMoveController : MonoBehaviour
 {
-	// Token: 0x17001252 RID: 4690
-	// (get) Token: 0x060098DB RID: 39131 RVA: 0x0039B38C File Offset: 0x0039958C
+	// Token: 0x17001256 RID: 4694
+	// (get) Token: 0x06009910 RID: 39184 RVA: 0x0039D66C File Offset: 0x0039B86C
 	public bool RunToggleActive
 	{
 		get
@@ -20,8 +21,8 @@ public class PlayerMoveController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17001253 RID: 4691
-	// (get) Token: 0x060098DC RID: 39132 RVA: 0x000EFAED File Offset: 0x000EDCED
+	// Token: 0x17001257 RID: 4695
+	// (get) Token: 0x06009911 RID: 39185 RVA: 0x000EFBC5 File Offset: 0x000EDDC5
 	public PlayerActionsLocal playerInput
 	{
 		get
@@ -30,7 +31,7 @@ public class PlayerMoveController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060098DD RID: 39133 RVA: 0x0039B394 File Offset: 0x00399594
+	// Token: 0x06009912 RID: 39186 RVA: 0x0039D674 File Offset: 0x0039B874
 	public void Init()
 	{
 		PlayerMoveController.Instance = this;
@@ -53,7 +54,7 @@ public class PlayerMoveController : MonoBehaviour
 			this.entityPlayerLocal.IsFlyMode.Value = this.entityPlayerLocal.IsGodMode.Value;
 			if (this.entityPlayerLocal.IsGodMode.Value)
 			{
-				this.entityPlayerLocal.Buffs.AddBuff("god", -1, true, false, -1f);
+				this.entityPlayerLocal.Buffs.AddBuff("god", -1, true, false, -1f, null);
 				return;
 			}
 			if (!GameManager.Instance.World.IsEditor() && !GameModeCreative.TypeName.Equals(GamePrefs.GetString(EnumGamePrefs.GameMode)))
@@ -365,7 +366,7 @@ public class PlayerMoveController : MonoBehaviour
 		EAIManager.isAnimFreeze = false;
 	}
 
-	// Token: 0x060098DE RID: 39134 RVA: 0x0039BD38 File Offset: 0x00399F38
+	// Token: 0x06009913 RID: 39187 RVA: 0x0039E018 File Offset: 0x0039C218
 	public static void UpdateControlsOptions()
 	{
 		if (PlayerMoveController.Instance != null)
@@ -384,19 +385,19 @@ public class PlayerMoveController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060098DF RID: 39135 RVA: 0x0039BE67 File Offset: 0x0039A067
+	// Token: 0x06009914 RID: 39188 RVA: 0x0039E147 File Offset: 0x0039C347
 	public static void SetDeadzones()
 	{
 		PlayerMoveController.Instance.playerInput.SetDeadzones(GamePrefs.GetFloat(EnumGamePrefs.OptionsControllerLookAxisDeadzone), GamePrefs.GetFloat(EnumGamePrefs.OptionsControllerMoveAxisDeadzone));
 	}
 
-	// Token: 0x060098E0 RID: 39136 RVA: 0x0039BE8C File Offset: 0x0039A08C
+	// Token: 0x06009915 RID: 39189 RVA: 0x0039E16C File Offset: 0x0039C36C
 	public void UpdateInvertMouse(bool _invertMouse)
 	{
 		this.invertMouse = (_invertMouse ? (-1) : 1);
 	}
 
-	// Token: 0x060098E1 RID: 39137 RVA: 0x0039BE9C File Offset: 0x0039A09C
+	// Token: 0x06009916 RID: 39190 RVA: 0x0039E17C File Offset: 0x0039C37C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateLookSensitivity(float _sensitivity, float _zoomSensitivity, float _zoomAccel, float _vehicleSensitivity, Vector2 _controllerLookSensitivity)
 	{
@@ -407,7 +408,7 @@ public class PlayerMoveController : MonoBehaviour
 		this.controllerLookSensitivity = _controllerLookSensitivity * 10f;
 	}
 
-	// Token: 0x060098E2 RID: 39138 RVA: 0x0039BEFD File Offset: 0x0039A0FD
+	// Token: 0x06009917 RID: 39191 RVA: 0x0039E1DD File Offset: 0x0039C3DD
 	public Vector2 GetCameraInputSensitivity()
 	{
 		if (this.playerInput.LastInputType == BindingSourceType.DeviceBindingSource)
@@ -417,19 +418,19 @@ public class PlayerMoveController : MonoBehaviour
 		return this.mouseLookSensitivity;
 	}
 
-	// Token: 0x060098E3 RID: 39139 RVA: 0x0039BF1A File Offset: 0x0039A11A
+	// Token: 0x06009918 RID: 39192 RVA: 0x0039E1FA File Offset: 0x0039C3FA
 	public bool GetControllerVibration()
 	{
 		return this.bControllerVibration;
 	}
 
-	// Token: 0x060098E4 RID: 39140 RVA: 0x0039BF22 File Offset: 0x0039A122
+	// Token: 0x06009919 RID: 39193 RVA: 0x0039E202 File Offset: 0x0039C402
 	public void UpdateControllerVibration(bool _controllerVibration)
 	{
 		this.bControllerVibration = _controllerVibration;
 	}
 
-	// Token: 0x060098E5 RID: 39141 RVA: 0x0039BF2C File Offset: 0x0039A12C
+	// Token: 0x0600991A RID: 39194 RVA: 0x0039E20C File Offset: 0x0039C40C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void OnDestroy()
 	{
@@ -444,7 +445,7 @@ public class PlayerMoveController : MonoBehaviour
 		this.nguiWindowManager = null;
 	}
 
-	// Token: 0x060098E6 RID: 39142 RVA: 0x0039BF8C File Offset: 0x0039A18C
+	// Token: 0x0600991B RID: 39195 RVA: 0x0039E26C File Offset: 0x0039C46C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void OnGUI()
 	{
@@ -481,7 +482,7 @@ public class PlayerMoveController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060098E7 RID: 39143 RVA: 0x0039C104 File Offset: 0x0039A304
+	// Token: 0x0600991C RID: 39196 RVA: 0x0039E3E4 File Offset: 0x0039C5E4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Start()
 	{
@@ -492,7 +493,7 @@ public class PlayerMoveController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060098E8 RID: 39144 RVA: 0x0039C16C File Offset: 0x0039A36C
+	// Token: 0x0600991D RID: 39197 RVA: 0x0039E44C File Offset: 0x0039C64C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateRespawn()
 	{
@@ -636,7 +637,7 @@ public class PlayerMoveController : MonoBehaviour
 					}
 					if (!this.respawnChunkWaitTimer.HasLogged)
 					{
-						Log.Out(string.Format("Respawn stuck waiting for chunks at spawn position {0}", this.spawnPosition.position));
+						this.LogRespawnPositionStuck(this.spawnPosition.position);
 						this.respawnChunkWaitTimer.LogTimeoutReached();
 					}
 				}
@@ -676,6 +677,12 @@ public class PlayerMoveController : MonoBehaviour
 			this.respawnStateHistory.Add(RespawnProgress.RetryingRespawn);
 			return;
 		}
+		if (!this.CheckWorldReadyForSpawn())
+		{
+			XUiC_ProgressWindow.SetText(LocalPlayerUI.primaryUI, Localization.Get("msgBuildingEnvironment", false, null), true);
+			this.respawnStateHistory.Add(RespawnProgress.WaitingForWorld);
+			return;
+		}
 		RaycastHit raycastHit;
 		float num3;
 		if (Physics.Raycast(new Ray(this.spawnPosition.position + Vector3.up - Origin.position, Vector3.down), out raycastHit, 3f, 1342242816))
@@ -695,12 +702,6 @@ public class PlayerMoveController : MonoBehaviour
 			}
 			Log.Warning(string.Format("[FELLTHROUGHWORLD] collider not live after {0}s; using density fallback", 5f));
 			num3 = this.gameManager.World.GetTerrainOffset(World.worldToBlockPos(this.spawnPosition.position)) + 0.05f;
-		}
-		if (!this.CheckWorldReadyForSpawn())
-		{
-			XUiC_ProgressWindow.SetText(LocalPlayerUI.primaryUI, Localization.Get("msgBuildingEnvironment", false, null), true);
-			this.respawnStateHistory.Add(RespawnProgress.WaitingForWorld);
-			return;
 		}
 		Log.Out("Respawn almost done");
 		this.gameManager.ClearTooltips(this.nguiWindowManager);
@@ -831,7 +832,7 @@ public class PlayerMoveController : MonoBehaviour
 		this.bLastRespawnActive = false;
 	}
 
-	// Token: 0x060098E9 RID: 39145 RVA: 0x0039D0D8 File Offset: 0x0039B2D8
+	// Token: 0x0600991E RID: 39198 RVA: 0x0039F3AC File Offset: 0x0039D5AC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool CheckWorldReadyForSpawn()
 	{
@@ -842,11 +843,7 @@ public class PlayerMoveController : MonoBehaviour
 		{
 			if (!this.respawnWorldWaitTimer.HasLogged)
 			{
-				string text = "Respawn stuck waiting for world. Displayed ChunkGameObjects: {0}, waiting for: {1}. Distant terrain: {2}";
-				object obj = displayedChunkGameObjectsCount;
-				object obj2 = num;
-				DistantTerrain instance = DistantTerrain.Instance;
-				Log.Out(string.Format(text, obj, obj2, ((instance != null) ? instance.IsTerrainReady.ToString() : null) ?? "null"));
+				this.LogRespawnWorldStuck(displayedChunkGameObjectsCount, num);
 				this.respawnWorldWaitTimer.LogTimeoutReached();
 			}
 			return true;
@@ -854,7 +851,7 @@ public class PlayerMoveController : MonoBehaviour
 		return displayedChunkGameObjectsCount >= num && (DistantTerrain.Instance == null || DistantTerrain.Instance.IsTerrainReady);
 	}
 
-	// Token: 0x060098EA RID: 39146 RVA: 0x0039D1A2 File Offset: 0x0039B3A2
+	// Token: 0x0600991F RID: 39199 RVA: 0x0039F444 File Offset: 0x0039D644
 	public void LogCurrentRespawnState()
 	{
 		string text = "[FELLTHROUGHWORLD] Respawn State for player {0} ('{1}'): {2}";
@@ -863,7 +860,52 @@ public class PlayerMoveController : MonoBehaviour
 		Log.Out(string.Format(text, obj, (entityPlayerLocal != null) ? entityPlayerLocal.EntityName : null, this.respawnStateHistory));
 	}
 
-	// Token: 0x060098EB RID: 39147 RVA: 0x0039D1DB File Offset: 0x0039B3DB
+	// Token: 0x06009920 RID: 39200 RVA: 0x0039F480 File Offset: 0x0039D680
+	public void LogRespawnPositionStuck(Vector3 _position)
+	{
+		Log.Out(string.Format("[RespawnStuck] waiting for chunks at spawn position {0}", _position));
+		Vector3i vector3i = World.worldToBlockPos(_position);
+		Vector2i vector2i = World.toChunkXZ(_position);
+		long num = WorldChunkCache.MakeChunkKey(vector2i.x, vector2i.y);
+		World world = GameManager.Instance.World;
+		ChunkCluster chunkCache = world.ChunkCache;
+		Chunk chunk = ((chunkCache != null) ? chunkCache.GetChunkSync(num) : null);
+		if (chunk == null)
+		{
+			Log.Error(string.Format("[RespawnStuck] Local player blockPos: {0}, Chunk is null.", vector3i));
+		}
+		else
+		{
+			chunk.LogChunkState();
+		}
+		world.m_ChunkManager.LogCurrentGenerationState();
+		ChunkCluster chunkCache2 = world.ChunkCache;
+		ChunkProviderGenerateWorld chunkProviderGenerateWorld = ((chunkCache2 != null) ? chunkCache2.ChunkProvider : null) as ChunkProviderGenerateWorld;
+		if (chunkProviderGenerateWorld != null)
+		{
+			chunkProviderGenerateWorld.LogCurrentChunkGeneration();
+		}
+	}
+
+	// Token: 0x06009921 RID: 39201 RVA: 0x0039F530 File Offset: 0x0039D730
+	public void LogRespawnWorldStuck(int displayedChunks, int waitingForCount)
+	{
+		string text = "[RespawnStuck] waiting for world. Displayed ChunkGameObjects: {0}, waiting for: {1}. Distant terrain: {2}";
+		object obj = displayedChunks;
+		object obj2 = waitingForCount;
+		DistantTerrain instance = DistantTerrain.Instance;
+		Log.Out(string.Format(text, obj, obj2, ((instance != null) ? instance.IsTerrainReady.ToString() : null) ?? "null"));
+		World world = GameManager.Instance.World;
+		world.m_ChunkManager.LogCurrentGenerationState();
+		ChunkCluster chunkCache = world.ChunkCache;
+		ChunkProviderGenerateWorld chunkProviderGenerateWorld = ((chunkCache != null) ? chunkCache.ChunkProvider : null) as ChunkProviderGenerateWorld;
+		if (chunkProviderGenerateWorld != null)
+		{
+			chunkProviderGenerateWorld.LogCurrentChunkGeneration();
+		}
+	}
+
+	// Token: 0x06009922 RID: 39202 RVA: 0x0039F5AC File Offset: 0x0039D7AC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public IEnumerator initializeHoldingItemLater(float _time)
 	{
@@ -875,7 +917,7 @@ public class PlayerMoveController : MonoBehaviour
 		yield break;
 	}
 
-	// Token: 0x060098EC RID: 39148 RVA: 0x0039D1F1 File Offset: 0x0039B3F1
+	// Token: 0x06009923 RID: 39203 RVA: 0x0039F5C2 File Offset: 0x0039D7C2
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public IEnumerator showUILater()
 	{
@@ -892,7 +934,7 @@ public class PlayerMoveController : MonoBehaviour
 		yield break;
 	}
 
-	// Token: 0x060098ED RID: 39149 RVA: 0x0039D200 File Offset: 0x0039B400
+	// Token: 0x06009924 RID: 39204 RVA: 0x0039F5D4 File Offset: 0x0039D7D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void openSpawnWindow(RespawnType _respawnReason)
 	{
@@ -905,7 +947,7 @@ public class PlayerMoveController : MonoBehaviour
 		this.spawnWindowOpened = true;
 	}
 
-	// Token: 0x060098EE RID: 39150 RVA: 0x0039D268 File Offset: 0x0039B468
+	// Token: 0x06009925 RID: 39205 RVA: 0x0039F63C File Offset: 0x0039D83C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SpawnPosition findSpawnPosition(SpawnMethod _spawnMethod, SpawnPosition _spawnTarget)
 	{
@@ -990,7 +1032,7 @@ public class PlayerMoveController : MonoBehaviour
 		return spawnPosition;
 	}
 
-	// Token: 0x060098EF RID: 39151 RVA: 0x0039D5FB File Offset: 0x0039B7FB
+	// Token: 0x06009926 RID: 39206 RVA: 0x0039F9CF File Offset: 0x0039DBCF
 	public IEnumerator FindRespawnSpawnPointRoutine(SpawnMethod _method, SpawnPosition _spawnTarget)
 	{
 		this.waitingForSpawnPointSelection = true;
@@ -1012,7 +1054,7 @@ public class PlayerMoveController : MonoBehaviour
 		yield break;
 	}
 
-	// Token: 0x060098F0 RID: 39152 RVA: 0x0039D618 File Offset: 0x0039B818
+	// Token: 0x06009927 RID: 39207 RVA: 0x0039F9EC File Offset: 0x0039DBEC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void stopMoving()
 	{
@@ -1022,7 +1064,7 @@ public class PlayerMoveController : MonoBehaviour
 		this.entityPlayerLocal.MoveByInput();
 	}
 
-	// Token: 0x060098F1 RID: 39153 RVA: 0x0039D658 File Offset: 0x0039B858
+	// Token: 0x06009928 RID: 39208 RVA: 0x0039FA2C File Offset: 0x0039DC2C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateDebugKeys()
 	{
@@ -1120,7 +1162,7 @@ public class PlayerMoveController : MonoBehaviour
 				EAIManager.ToggleAnimFreeze();
 				if (EAIManager.isAnimFreeze)
 				{
-					this.entityPlayerLocal.Buffs.AddBuff("buffShowAnimationDisabled", -1, true, false, -1f);
+					this.entityPlayerLocal.Buffs.AddBuff("buffShowAnimationDisabled", -1, true, false, -1f, null);
 					return;
 				}
 				this.entityPlayerLocal.Buffs.RemoveBuff("buffShowAnimationDisabled", -1, true);
@@ -1137,7 +1179,7 @@ public class PlayerMoveController : MonoBehaviour
 				GamePrefs.Set(EnumGamePrefs.DebugStopEnemiesMoving, flag4);
 				if (flag4)
 				{
-					this.entityPlayerLocal.Buffs.AddBuff("buffShowAIDisabled", -1, true, false, -1f);
+					this.entityPlayerLocal.Buffs.AddBuff("buffShowAIDisabled", -1, true, false, -1f, null);
 					return;
 				}
 				this.entityPlayerLocal.Buffs.RemoveBuff("buffShowAIDisabled", -1, true);
@@ -1145,7 +1187,7 @@ public class PlayerMoveController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060098F2 RID: 39154 RVA: 0x0039D970 File Offset: 0x0039BB70
+	// Token: 0x06009929 RID: 39209 RVA: 0x0039FD44 File Offset: 0x0039DF44
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool canSwapHeldItem()
 	{
@@ -1158,7 +1200,7 @@ public class PlayerMoveController : MonoBehaviour
 		return !this.entityPlayerLocal.inventory.IsHandSwitching() && !flag;
 	}
 
-	// Token: 0x060098F3 RID: 39155 RVA: 0x0039D9E0 File Offset: 0x0039BBE0
+	// Token: 0x0600992A RID: 39210 RVA: 0x0039FDB4 File Offset: 0x0039DFB4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Update()
 	{
@@ -2038,11 +2080,11 @@ public class PlayerMoveController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060098F4 RID: 39156 RVA: 0x0039FC40 File Offset: 0x0039DE40
+	// Token: 0x0600992B RID: 39211 RVA: 0x003A2014 File Offset: 0x003A0214
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleInteraction(WorldRayHitInfo _hitInfo, Vector3i _blockPosInside, bool _bAlternativeBlockPos, bool _bHitWorldAndEntities, bool _bItemHit, bool _bBackpackHit, RaycastHit _raycastHitItems, bool _activate)
 	{
-		PlayerMoveController.<>c__DisplayClass113_0 CS$<>8__locals1;
+		PlayerMoveController.<>c__DisplayClass115_0 CS$<>8__locals1;
 		CS$<>8__locals1._hitInfo = _hitInfo;
 		CS$<>8__locals1._blockPosInside = _blockPosInside;
 		CS$<>8__locals1.<>4__this = this;
@@ -2086,7 +2128,7 @@ public class PlayerMoveController : MonoBehaviour
 		bool flag3 = false;
 		if (this.entityPlayerLocal.AttachedToEntity == null && flag && !flag2)
 		{
-			if (!this.<HandleInteraction>g__TryHandleBlock|113_0(out text, ref CS$<>8__locals1) && !this.<HandleInteraction>g__TryHandleItem|113_1(out text, ref CS$<>8__locals1) && !this.<HandleInteraction>g__TryHandleEntity|113_2(out text, ref CS$<>8__locals1))
+			if (!this.<HandleInteraction>g__TryHandleBlock|115_0(out text, ref CS$<>8__locals1) && !this.<HandleInteraction>g__TryHandleItem|115_1(out text, ref CS$<>8__locals1) && !this.<HandleInteraction>g__TryHandleEntity|115_2(out text, ref CS$<>8__locals1))
 			{
 				this.InteractName = null;
 				if (this.entityPlayerLocal.IsMoveStateStill() && (!this.entityPlayerLocal.IsSwimming() || this.entityPlayerLocal.cameraTransform.up.y < 0.7f))
@@ -2147,7 +2189,7 @@ public class PlayerMoveController : MonoBehaviour
 		this.focusBoxScript.Update(CS$<>8__locals1.bMeshSelected, this.gameManager.World, CS$<>8__locals1._hitInfo, this.FocusBoxPosition, this.entityPlayerLocal, this.gameManager.persistentLocalPlayer, _bAlternativeBlockPos);
 	}
 
-	// Token: 0x060098F5 RID: 39157 RVA: 0x003A0130 File Offset: 0x0039E330
+	// Token: 0x0600992C RID: 39212 RVA: 0x003A2504 File Offset: 0x003A0704
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void swapItem(int inventoryItemToSet)
 	{
@@ -2163,7 +2205,7 @@ public class PlayerMoveController : MonoBehaviour
 		}, true));
 	}
 
-	// Token: 0x060098F6 RID: 39158 RVA: 0x003A017C File Offset: 0x0039E37C
+	// Token: 0x0600992D RID: 39213 RVA: 0x003A2550 File Offset: 0x003A0750
 	public void DropHeldItem()
 	{
 		if (!this.gameManager.IsEditMode() && !BlockToolSelection.Instance.SelectionActive && this.entityPlayerLocal.inventory != null && !this.entityPlayerLocal.inventory.IsHandBusy() && !this.entityPlayerLocal.AimingGun)
@@ -2177,24 +2219,26 @@ public class PlayerMoveController : MonoBehaviour
 				this.gameManager.ItemDropServer(this.entityPlayerLocal.inventory.holdingItemStack.Clone(), dropPosition, Vector3.zero, this.entityPlayerLocal.entityId, ItemClass.GetForId(holdingItemItemValue.type).GetLifetimeOnDrop(), false);
 				this.entityPlayerLocal.AddUIHarvestingItem(new ItemStack(holdingItemItemValue.Clone(), -count), false);
 				Manager.BroadcastPlay(this.entityPlayerLocal, "itemdropped", false, 1f);
+				this.entityPlayerLocal.inventory.ToolBeltChangeType = new ToolBeltUsageEventData.ChangeTypes?(ToolBeltUsageEventData.ChangeTypes.RemovedDropped);
 				this.entityPlayerLocal.inventory.DecHoldingItem(count);
+				this.entityPlayerLocal.inventory.ToolBeltChangeType = null;
 			}
 		}
 	}
 
-	// Token: 0x060098F7 RID: 39159 RVA: 0x003A02E4 File Offset: 0x0039E4E4
+	// Token: 0x0600992E RID: 39214 RVA: 0x003A26E4 File Offset: 0x003A08E4
 	public void SkipMouseLookNextFrame()
 	{
 		this.skipMouseLookNextFrame = 3;
 	}
 
-	// Token: 0x060098F8 RID: 39160 RVA: 0x003A02ED File Offset: 0x0039E4ED
+	// Token: 0x0600992F RID: 39215 RVA: 0x003A26ED File Offset: 0x003A08ED
 	public void SetControllableOverride(bool _b)
 	{
 		this.bCanControlOverride = _b;
 	}
 
-	// Token: 0x060098F9 RID: 39161 RVA: 0x003A02F8 File Offset: 0x0039E4F8
+	// Token: 0x06009930 RID: 39216 RVA: 0x003A26F8 File Offset: 0x003A08F8
 	public void Respawn(RespawnType _type)
 	{
 		this.gameManager.World.GetPrimaryPlayer().Spawned = false;
@@ -2216,13 +2260,13 @@ public class PlayerMoveController : MonoBehaviour
 		this.respawnWorldWaitTimer.Reset();
 	}
 
-	// Token: 0x060098FA RID: 39162 RVA: 0x003A037C File Offset: 0x0039E57C
+	// Token: 0x06009931 RID: 39217 RVA: 0x003A277C File Offset: 0x003A097C
 	public void AllowPlayerInput(bool allow)
 	{
 		this.bAllowPlayerInput = allow;
 	}
 
-	// Token: 0x060098FB RID: 39163 RVA: 0x003A0388 File Offset: 0x0039E588
+	// Token: 0x06009932 RID: 39218 RVA: 0x003A2788 File Offset: 0x003A0988
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DrawChunkBoundary()
 	{
@@ -2257,7 +2301,7 @@ public class PlayerMoveController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060098FC RID: 39164 RVA: 0x003A0514 File Offset: 0x0039E714
+	// Token: 0x06009933 RID: 39219 RVA: 0x003A2914 File Offset: 0x003A0B14
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DrawChunkDensities()
 	{
@@ -2313,7 +2357,7 @@ public class PlayerMoveController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060098FD RID: 39165 RVA: 0x003A072C File Offset: 0x0039E92C
+	// Token: 0x06009934 RID: 39220 RVA: 0x003A2B2C File Offset: 0x003A0D2C
 	public void FindCameraSnapTarget(eCameraSnapMode snapMode, float maxDistance)
 	{
 		PlayerMoveController.cameraSnapTargets.Clear();
@@ -2359,7 +2403,7 @@ public class PlayerMoveController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060098FE RID: 39166 RVA: 0x003A095C File Offset: 0x0039EB5C
+	// Token: 0x06009935 RID: 39221 RVA: 0x003A2D5C File Offset: 0x003A0F5C
 	public void SetCameraSnapEntity(EntityAlive _target, eCameraSnapMode _snapMode)
 	{
 		this.cameraSnapTargetEntity = _target;
@@ -2375,24 +2419,24 @@ public class PlayerMoveController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060098FF RID: 39167 RVA: 0x003A0A13 File Offset: 0x0039EC13
+	// Token: 0x06009936 RID: 39222 RVA: 0x003A2E13 File Offset: 0x003A1013
 	public void ForceStopRunning()
 	{
 		this.entityPlayerLocal.movementInput.running = false;
 		this.runToggleActive = false;
 	}
 
-	// Token: 0x06009900 RID: 39168 RVA: 0x003A0A2D File Offset: 0x0039EC2D
+	// Token: 0x06009937 RID: 39223 RVA: 0x003A2E2D File Offset: 0x003A102D
 	public void SetInventoryIdxFromScroll(int _idx)
 	{
 		this.inventoryScrollPressed = true;
 		this.inventoryScrollIdxToSelect = _idx;
 	}
 
-	// Token: 0x06009903 RID: 39171 RVA: 0x003A0B40 File Offset: 0x0039ED40
+	// Token: 0x0600993A RID: 39226 RVA: 0x003A2F40 File Offset: 0x003A1140
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
-	public bool <HandleInteraction>g__TryHandleBlock|113_0(out string _tooltip, ref PlayerMoveController.<>c__DisplayClass113_0 A_2)
+	public bool <HandleInteraction>g__TryHandleBlock|115_0(out string _tooltip, ref PlayerMoveController.<>c__DisplayClass115_0 A_2)
 	{
 		_tooltip = null;
 		if (!A_2._hitInfo.bHitValid || !(A_2.bMeshSelected |= GameUtils.IsBlockOrTerrain(A_2._hitInfo.tag)))
@@ -2454,10 +2498,10 @@ public class PlayerMoveController : MonoBehaviour
 		return false;
 	}
 
-	// Token: 0x06009904 RID: 39172 RVA: 0x003A0D6C File Offset: 0x0039EF6C
+	// Token: 0x0600993B RID: 39227 RVA: 0x003A316C File Offset: 0x003A136C
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
-	public bool <HandleInteraction>g__TryHandleItem|113_1(out string _tooltip, ref PlayerMoveController.<>c__DisplayClass113_0 A_2)
+	public bool <HandleInteraction>g__TryHandleItem|115_1(out string _tooltip, ref PlayerMoveController.<>c__DisplayClass115_0 A_2)
 	{
 		_tooltip = null;
 		if (!A_2._hitInfo.bHitValid || !A_2._hitInfo.tag.Equals("Item") || A_2._hitInfo.hit.distanceSq >= Constants.cCollectItemDistance * Constants.cCollectItemDistance)
@@ -2472,7 +2516,7 @@ public class PlayerMoveController : MonoBehaviour
 		}
 		if (!(entity != null))
 		{
-			return this.<HandleInteraction>g__TryHandleProjectile|113_3(A_2._hitInfo.transform, out _tooltip, ref A_2);
+			return this.<HandleInteraction>g__TryHandleProjectile|115_3(A_2._hitInfo.transform, out _tooltip, ref A_2);
 		}
 		if (!entity.HasEnabledActivationCommands(this.entityPlayerLocal))
 		{
@@ -2489,10 +2533,10 @@ public class PlayerMoveController : MonoBehaviour
 		return true;
 	}
 
-	// Token: 0x06009905 RID: 39173 RVA: 0x003A0E98 File Offset: 0x0039F098
+	// Token: 0x0600993C RID: 39228 RVA: 0x003A3298 File Offset: 0x003A1498
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
-	public bool <HandleInteraction>g__TryHandleEntity|113_2(out string _tooltip, ref PlayerMoveController.<>c__DisplayClass113_0 A_2)
+	public bool <HandleInteraction>g__TryHandleEntity|115_2(out string _tooltip, ref PlayerMoveController.<>c__DisplayClass115_0 A_2)
 	{
 		_tooltip = null;
 		if (!A_2._hitInfo.bHitValid || !A_2._hitInfo.tag.StartsWith("E_") || A_2._hitInfo.hit.distanceSq >= Constants.cCollectItemDistance * Constants.cCollectItemDistance)
@@ -2525,7 +2569,7 @@ public class PlayerMoveController : MonoBehaviour
 		}
 		flag = true;
 		IL_00C0:
-		if (flag && this.<HandleInteraction>g__TryHandleProjectile|113_3(hitRootTransform, out _tooltip, ref A_2))
+		if (flag && this.<HandleInteraction>g__TryHandleProjectile|115_3(hitRootTransform, out _tooltip, ref A_2))
 		{
 			return true;
 		}
@@ -2544,10 +2588,10 @@ public class PlayerMoveController : MonoBehaviour
 		return true;
 	}
 
-	// Token: 0x06009906 RID: 39174 RVA: 0x003A0FE4 File Offset: 0x0039F1E4
+	// Token: 0x0600993D RID: 39229 RVA: 0x003A33E4 File Offset: 0x003A15E4
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
-	public bool <HandleInteraction>g__TryHandleProjectile|113_3(Transform _transform, out string _tooltip, ref PlayerMoveController.<>c__DisplayClass113_0 A_3)
+	public bool <HandleInteraction>g__TryHandleProjectile|115_3(Transform _transform, out string _tooltip, ref PlayerMoveController.<>c__DisplayClass115_0 A_3)
 	{
 		_tooltip = null;
 		int num = -1;
@@ -2587,427 +2631,427 @@ public class PlayerMoveController : MonoBehaviour
 		return true;
 	}
 
-	// Token: 0x040072AF RID: 29359
+	// Token: 0x040072D1 RID: 29393
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool bAllowPlayerInput = true;
 
-	// Token: 0x040072B0 RID: 29360
+	// Token: 0x040072D2 RID: 29394
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static FastTags<TagGroup.Global> BowTag = FastTags<TagGroup.Global>.Parse("bow");
 
-	// Token: 0x040072B1 RID: 29361
+	// Token: 0x040072D3 RID: 29395
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static PlayerMoveController Instance = null;
 
-	// Token: 0x040072B2 RID: 29362
+	// Token: 0x040072D4 RID: 29396
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public List<NGuiAction> globalActions = new List<NGuiAction>();
 
-	// Token: 0x040072B3 RID: 29363
+	// Token: 0x040072D5 RID: 29397
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector2 mouseLookSensitivity;
 
-	// Token: 0x040072B4 RID: 29364
+	// Token: 0x040072D6 RID: 29398
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float mouseZoomSensitivity;
 
-	// Token: 0x040072B5 RID: 29365
+	// Token: 0x040072D7 RID: 29399
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float zoomAccel;
 
-	// Token: 0x040072B6 RID: 29366
+	// Token: 0x040072D8 RID: 29400
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float vehicleLookSensitivity;
 
-	// Token: 0x040072B7 RID: 29367
+	// Token: 0x040072D9 RID: 29401
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Vector2 controllerLookSensitivity;
 
-	// Token: 0x040072B8 RID: 29368
+	// Token: 0x040072DA RID: 29402
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public GameManager gameManager;
 
-	// Token: 0x040072B9 RID: 29369
+	// Token: 0x040072DB RID: 29403
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public NGuiWdwInGameHUD guiInGame;
 
-	// Token: 0x040072BA RID: 29370
+	// Token: 0x040072DC RID: 29404
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public bool bCanControlOverride;
 
-	// Token: 0x040072BB RID: 29371
+	// Token: 0x040072DD RID: 29405
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public bool bLastRespawnActive;
 
-	// Token: 0x040072BC RID: 29372
+	// Token: 0x040072DE RID: 29406
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public float respawnTime;
 
-	// Token: 0x040072BD RID: 29373
+	// Token: 0x040072DF RID: 29407
 	public RespawnType respawnReason;
 
-	// Token: 0x040072BE RID: 29374
+	// Token: 0x040072E0 RID: 29408
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly StateHistory<RespawnProgress> respawnStateHistory = new StateHistory<RespawnProgress>(16, true, false);
 
-	// Token: 0x040072BF RID: 29375
+	// Token: 0x040072E1 RID: 29409
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public bool spawnWindowOpened;
 
-	// Token: 0x040072C0 RID: 29376
+	// Token: 0x040072E2 RID: 29410
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public EntityPlayerLocal entityPlayerLocal;
 
-	// Token: 0x040072C1 RID: 29377
+	// Token: 0x040072E3 RID: 29411
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public LocalPlayerUI playerUI;
 
-	// Token: 0x040072C2 RID: 29378
+	// Token: 0x040072E4 RID: 29412
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public GUIWindowManager windowManager;
 
-	// Token: 0x040072C3 RID: 29379
+	// Token: 0x040072E5 RID: 29413
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public NGUIWindowManager nguiWindowManager;
 
-	// Token: 0x040072C4 RID: 29380
+	// Token: 0x040072E6 RID: 29414
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int invertMouse;
 
-	// Token: 0x040072C5 RID: 29381
+	// Token: 0x040072E7 RID: 29415
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int invertController;
 
-	// Token: 0x040072C6 RID: 29382
+	// Token: 0x040072E8 RID: 29416
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool bControllerVibration;
 
-	// Token: 0x040072C7 RID: 29383
+	// Token: 0x040072E9 RID: 29417
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public RenderDisplacedCube focusBoxScript;
 
-	// Token: 0x040072C8 RID: 29384
+	// Token: 0x040072EA RID: 29418
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public string strTextLabelPointingTo;
 
-	// Token: 0x040072C9 RID: 29385
+	// Token: 0x040072EB RID: 29419
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float inventoryItemSwitchTimeout;
 
-	// Token: 0x040072CA RID: 29386
+	// Token: 0x040072EC RID: 29420
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int inventoryItemToSetAfterTimeout = int.MinValue;
 
-	// Token: 0x040072CB RID: 29387
+	// Token: 0x040072ED RID: 29421
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public PlayerAutoPilotControllor playerAutoPilotControllor;
 
-	// Token: 0x040072CC RID: 29388
+	// Token: 0x040072EE RID: 29422
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public string InteractName;
 
-	// Token: 0x040072CD RID: 29389
+	// Token: 0x040072EF RID: 29423
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float InteractWaitTime;
 
-	// Token: 0x040072CE RID: 29390
+	// Token: 0x040072F0 RID: 29424
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float timeActivatePressed;
 
-	// Token: 0x040072CF RID: 29391
+	// Token: 0x040072F1 RID: 29425
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool bIgnoreLeftMouseUntilReleased;
 
-	// Token: 0x040072D0 RID: 29392
+	// Token: 0x040072F2 RID: 29426
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int skipMouseLookNextFrame;
 
-	// Token: 0x040072D1 RID: 29393
+	// Token: 0x040072F3 RID: 29427
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool wasCameraChangeUsedWithWheel;
 
-	// Token: 0x040072D2 RID: 29394
+	// Token: 0x040072F4 RID: 29428
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float cameraChangePressTime = -1f;
 
-	// Token: 0x040072D3 RID: 29395
+	// Token: 0x040072F5 RID: 29429
 	public int drawChunkMode;
 
-	// Token: 0x040072D4 RID: 29396
+	// Token: 0x040072F6 RID: 29430
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AnimationCurve lookAccelerationCurve;
 
-	// Token: 0x040072D5 RID: 29397
+	// Token: 0x040072F7 RID: 29431
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float lookAccelerationRate;
 
-	// Token: 0x040072D6 RID: 29398
+	// Token: 0x040072F8 RID: 29432
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float currentLookAcceleration;
 
-	// Token: 0x040072D7 RID: 29399
+	// Token: 0x040072F9 RID: 29433
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float controllerZoomSensitivity;
 
-	// Token: 0x040072D8 RID: 29400
+	// Token: 0x040072FA RID: 29434
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float controllerVehicleSensitivity;
 
-	// Token: 0x040072D9 RID: 29401
+	// Token: 0x040072FB RID: 29435
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool controllerAimAssistsEnabled = true;
 
-	// Token: 0x040072DA RID: 29402
+	// Token: 0x040072FC RID: 29436
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const int cSprintModeHold = 0;
 
-	// Token: 0x040072DB RID: 29403
+	// Token: 0x040072FD RID: 29437
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const int cSprintModeToggle = 1;
 
-	// Token: 0x040072DC RID: 29404
+	// Token: 0x040072FE RID: 29438
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const int cSprintModeAutorun = 2;
 
-	// Token: 0x040072DD RID: 29405
+	// Token: 0x040072FF RID: 29439
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int sprintMode;
 
-	// Token: 0x040072DE RID: 29406
+	// Token: 0x04007300 RID: 29440
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float aimAssistSlowAmount = 1f;
 
-	// Token: 0x040072DF RID: 29407
+	// Token: 0x04007301 RID: 29441
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool bAimAssistTargetingItem;
 
-	// Token: 0x040072E0 RID: 29408
-	public Vector3i FocusBoxPosition;
-
-	// Token: 0x040072E1 RID: 29409
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public EntityAlive cameraSnapTargetEntity;
-
-	// Token: 0x040072E2 RID: 29410
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public bool snapTargetingHead;
-
-	// Token: 0x040072E3 RID: 29411
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public eCameraSnapMode cameraSnapMode;
-
-	// Token: 0x040072E4 RID: 29412
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float cameraSnapTime;
-
-	// Token: 0x040072E5 RID: 29413
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static List<Entity> cameraSnapTargets = new List<Entity>();
-
-	// Token: 0x040072E6 RID: 29414
-	[SerializeField]
-	[PublicizedFrom(EAccessModifier.Private)]
-	public AnimationCurve targetSnapFalloffCurve;
-
-	// Token: 0x040072E7 RID: 29415
-	public Action toggleGodMode;
-
-	// Token: 0x040072E8 RID: 29416
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Action teleportPlayer;
-
-	// Token: 0x040072E9 RID: 29417
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public const int cGuiClosedInputWaitUpdates = 3;
-
-	// Token: 0x040072EA RID: 29418
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public bool wasGuiClosedThisUpdate;
-
-	// Token: 0x040072EB RID: 29419
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public bool guiOpenLastUpdate;
-
-	// Token: 0x040072EC RID: 29420
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public bool guiOpenThisUpdate;
-
-	// Token: 0x040072ED RID: 29421
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public int guiClosedUpdateCount;
-
-	// Token: 0x040072EE RID: 29422
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public bool wasVehicle;
-
-	// Token: 0x040072EF RID: 29423
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public bool runToggleActive;
-
-	// Token: 0x040072F0 RID: 29424
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float runInputTime;
-
-	// Token: 0x040072F1 RID: 29425
-	public bool isAutorun;
-
-	// Token: 0x040072F2 RID: 29426
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public bool isAutorunInvalid;
-
-	// Token: 0x040072F3 RID: 29427
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public bool inventoryScrollPressed;
-
-	// Token: 0x040072F4 RID: 29428
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public int inventoryScrollIdxToSelect = -1;
-
-	// Token: 0x040072F5 RID: 29429
-	public bool cameraChangeRequested;
-
-	// Token: 0x040072F6 RID: 29430
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public SpawnPosition spawnPosition = SpawnPosition.Undef;
-
-	// Token: 0x040072F7 RID: 29431
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public bool waitingForSpawnPointSelection;
-
-	// Token: 0x040072F8 RID: 29432
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float colliderWaitTime;
-
-	// Token: 0x040072F9 RID: 29433
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public const float cMaxColliderWaitSeconds = 5f;
-
-	// Token: 0x040072FA RID: 29434
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public PlayerMoveController.RespawnConditionTimer respawnChunkWaitTimer = new PlayerMoveController.RespawnConditionTimer("Waiting for respawn chunk", 10f);
-
-	// Token: 0x040072FB RID: 29435
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public PlayerMoveController.RespawnConditionTimer respawnUIWaitTimer = new PlayerMoveController.RespawnConditionTimer("Waiting for player xui", 10f);
-
-	// Token: 0x040072FC RID: 29436
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public PlayerMoveController.RespawnConditionTimer respawnWorldWaitTimer = new PlayerMoveController.RespawnConditionTimer("Waiting for world", 15f);
-
-	// Token: 0x040072FD RID: 29437
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public bool wasUIInputActive;
-
-	// Token: 0x040072FE RID: 29438
-	public static bool useScaledMouseLook = false;
-
-	// Token: 0x040072FF RID: 29439
-	public static float lookDeltaTimeScale = 100f;
-
-	// Token: 0x04007300 RID: 29440
-	public static float mouseDeltaTimeScale = 75f;
-
-	// Token: 0x04007301 RID: 29441
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Vector2 previousMouseInput = Vector2.zero;
-
 	// Token: 0x04007302 RID: 29442
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public bool runPressedWhileActive;
+	public Vector3i FocusBoxPosition;
 
 	// Token: 0x04007303 RID: 29443
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
+	public EntityAlive cameraSnapTargetEntity;
+
+	// Token: 0x04007304 RID: 29444
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool snapTargetingHead;
+
+	// Token: 0x04007305 RID: 29445
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public eCameraSnapMode cameraSnapMode;
+
+	// Token: 0x04007306 RID: 29446
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float cameraSnapTime;
+
+	// Token: 0x04007307 RID: 29447
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static List<Entity> cameraSnapTargets = new List<Entity>();
+
+	// Token: 0x04007308 RID: 29448
+	[SerializeField]
+	[PublicizedFrom(EAccessModifier.Private)]
+	public AnimationCurve targetSnapFalloffCurve;
+
+	// Token: 0x04007309 RID: 29449
+	public Action toggleGodMode;
+
+	// Token: 0x0400730A RID: 29450
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Action teleportPlayer;
+
+	// Token: 0x0400730B RID: 29451
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public const int cGuiClosedInputWaitUpdates = 3;
+
+	// Token: 0x0400730C RID: 29452
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool wasGuiClosedThisUpdate;
+
+	// Token: 0x0400730D RID: 29453
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool guiOpenLastUpdate;
+
+	// Token: 0x0400730E RID: 29454
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool guiOpenThisUpdate;
+
+	// Token: 0x0400730F RID: 29455
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public int guiClosedUpdateCount;
+
+	// Token: 0x04007310 RID: 29456
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool wasVehicle;
+
+	// Token: 0x04007311 RID: 29457
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool runToggleActive;
+
+	// Token: 0x04007312 RID: 29458
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float runInputTime;
+
+	// Token: 0x04007313 RID: 29459
+	public bool isAutorun;
+
+	// Token: 0x04007314 RID: 29460
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool isAutorunInvalid;
+
+	// Token: 0x04007315 RID: 29461
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool inventoryScrollPressed;
+
+	// Token: 0x04007316 RID: 29462
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public int inventoryScrollIdxToSelect = -1;
+
+	// Token: 0x04007317 RID: 29463
+	public bool cameraChangeRequested;
+
+	// Token: 0x04007318 RID: 29464
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public SpawnPosition spawnPosition = SpawnPosition.Undef;
+
+	// Token: 0x04007319 RID: 29465
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool waitingForSpawnPointSelection;
+
+	// Token: 0x0400731A RID: 29466
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float colliderWaitTime;
+
+	// Token: 0x0400731B RID: 29467
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public const float cMaxColliderWaitSeconds = 5f;
+
+	// Token: 0x0400731C RID: 29468
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public PlayerMoveController.RespawnConditionTimer respawnChunkWaitTimer = new PlayerMoveController.RespawnConditionTimer("Waiting for respawn chunk", 10f);
+
+	// Token: 0x0400731D RID: 29469
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public PlayerMoveController.RespawnConditionTimer respawnUIWaitTimer = new PlayerMoveController.RespawnConditionTimer("Waiting for player xui", 10f);
+
+	// Token: 0x0400731E RID: 29470
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public PlayerMoveController.RespawnConditionTimer respawnWorldWaitTimer = new PlayerMoveController.RespawnConditionTimer("Waiting for world", 15f);
+
+	// Token: 0x0400731F RID: 29471
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool wasUIInputActive;
+
+	// Token: 0x04007320 RID: 29472
+	public static bool useScaledMouseLook = false;
+
+	// Token: 0x04007321 RID: 29473
+	public static float lookDeltaTimeScale = 100f;
+
+	// Token: 0x04007322 RID: 29474
+	public static float mouseDeltaTimeScale = 75f;
+
+	// Token: 0x04007323 RID: 29475
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Vector2 previousMouseInput = Vector2.zero;
+
+	// Token: 0x04007324 RID: 29476
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool runPressedWhileActive;
+
+	// Token: 0x04007325 RID: 29477
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
 	public List<int> nextHeldItem = new List<int>();
 
-	// Token: 0x020012E9 RID: 4841
+	// Token: 0x020012EE RID: 4846
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct RespawnConditionTimer
 	{
-		// Token: 0x17001254 RID: 4692
-		// (get) Token: 0x06009907 RID: 39175 RVA: 0x003A10D3 File Offset: 0x0039F2D3
-		// (set) Token: 0x06009908 RID: 39176 RVA: 0x003A10DB File Offset: 0x0039F2DB
+		// Token: 0x17001258 RID: 4696
+		// (get) Token: 0x0600993E RID: 39230 RVA: 0x003A34D3 File Offset: 0x003A16D3
+		// (set) Token: 0x0600993F RID: 39231 RVA: 0x003A34DB File Offset: 0x003A16DB
 		public bool HasLogged
 		{
 			readonly get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x06009909 RID: 39177 RVA: 0x003A10E4 File Offset: 0x0039F2E4
+		// Token: 0x06009940 RID: 39232 RVA: 0x003A34E4 File Offset: 0x003A16E4
 		public RespawnConditionTimer(string _name, float _timeoutSeconds)
 		{
 			this.name = _name;
@@ -3016,7 +3060,7 @@ public class PlayerMoveController : MonoBehaviour
 			this.HasLogged = false;
 		}
 
-		// Token: 0x0600990A RID: 39178 RVA: 0x003A1106 File Offset: 0x0039F306
+		// Token: 0x06009941 RID: 39233 RVA: 0x003A3506 File Offset: 0x003A1706
 		public bool HasReachedTimeout(float _deltaTime)
 		{
 			if (this.timer < this.timeoutSeconds)
@@ -3027,28 +3071,28 @@ public class PlayerMoveController : MonoBehaviour
 			return true;
 		}
 
-		// Token: 0x0600990B RID: 39179 RVA: 0x003A1127 File Offset: 0x0039F327
+		// Token: 0x06009942 RID: 39234 RVA: 0x003A3527 File Offset: 0x003A1727
 		public void LogTimeoutReached()
 		{
-			Log.Warning(string.Format("Respawning stuck on {0} for {1:F2}s, forcing continue", this.name, this.timer));
+			Log.Warning(string.Format("[RespawnStuck] {0} for {1:F2}s, forcing continue", this.name, this.timer));
 			this.HasLogged = true;
 		}
 
-		// Token: 0x0600990C RID: 39180 RVA: 0x003A1150 File Offset: 0x0039F350
+		// Token: 0x06009943 RID: 39235 RVA: 0x003A3550 File Offset: 0x003A1750
 		public void Reset()
 		{
 			this.timer = 0f;
 			this.HasLogged = false;
 		}
 
-		// Token: 0x04007304 RID: 29444
+		// Token: 0x04007326 RID: 29478
 		public readonly string name;
 
-		// Token: 0x04007305 RID: 29445
+		// Token: 0x04007327 RID: 29479
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float timer;
 
-		// Token: 0x04007306 RID: 29446
+		// Token: 0x04007328 RID: 29480
 		public readonly float timeoutSeconds;
 	}
 }

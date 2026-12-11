@@ -2,7 +2,7 @@
 
 namespace Platform
 {
-	// Token: 0x02001BC4 RID: 7108
-	// (Invoke) Token: 0x0600D47A RID: 54394
+	// Token: 0x02001BD6 RID: 7126
+	// (Invoke) Token: 0x0600D4EB RID: 54507
 	public delegate void AuthenticationSuccessfulCallbackDelegate(ClientInfo _cInfo);
 }

@@ -5,13 +5,13 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000D8D RID: 3469
+// Token: 0x02000D8E RID: 3470
 [global::UnityEngine.Scripting.Preserve]
 public class XUiC_ItemActionEntry : XUiController
 {
-	// Token: 0x17000B3B RID: 2875
-	// (get) Token: 0x06006883 RID: 26755 RVA: 0x0029829E File Offset: 0x0029649E
-	// (set) Token: 0x06006884 RID: 26756 RVA: 0x002982A8 File Offset: 0x002964A8
+	// Token: 0x17000B3D RID: 2877
+	// (get) Token: 0x060068A5 RID: 26789 RVA: 0x0029970E File Offset: 0x0029790E
+	// (set) Token: 0x060068A6 RID: 26790 RVA: 0x00299718 File Offset: 0x00297918
 	public BaseItemActionEntry ItemActionEntry
 	{
 		get
@@ -59,8 +59,8 @@ public class XUiC_ItemActionEntry : XUiController
 		}
 	}
 
-	// Token: 0x17000B3C RID: 2876
-	// (get) Token: 0x06006885 RID: 26757 RVA: 0x002983E0 File Offset: 0x002965E0
+	// Token: 0x17000B3E RID: 2878
+	// (get) Token: 0x060068A7 RID: 26791 RVA: 0x00299850 File Offset: 0x00297A50
 	public XUiController Background
 	{
 		get
@@ -69,8 +69,8 @@ public class XUiC_ItemActionEntry : XUiController
 		}
 	}
 
-	// Token: 0x17000B3D RID: 2877
-	// (get) Token: 0x06006886 RID: 26758 RVA: 0x002983ED File Offset: 0x002965ED
+	// Token: 0x17000B3F RID: 2879
+	// (get) Token: 0x060068A8 RID: 26792 RVA: 0x0029985D File Offset: 0x00297A5D
 	public XUiV_GamepadIcon GamepadIcon
 	{
 		get
@@ -79,7 +79,7 @@ public class XUiC_ItemActionEntry : XUiController
 		}
 	}
 
-	// Token: 0x06006887 RID: 26759 RVA: 0x002983F8 File Offset: 0x002965F8
+	// Token: 0x060068A9 RID: 26793 RVA: 0x00299868 File Offset: 0x00297A68
 	public override void Init()
 	{
 		base.Init();
@@ -94,7 +94,7 @@ public class XUiC_ItemActionEntry : XUiController
 		base.registerForInputStyleChanges();
 	}
 
-	// Token: 0x06006888 RID: 26760 RVA: 0x002984D8 File Offset: 0x002966D8
+	// Token: 0x060068AA RID: 26794 RVA: 0x00299948 File Offset: 0x00297B48
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new void OnHover(XUiController _sender, bool _isOver)
 	{
@@ -119,7 +119,7 @@ public class XUiC_ItemActionEntry : XUiController
 		}
 	}
 
-	// Token: 0x06006889 RID: 26761 RVA: 0x00298558 File Offset: 0x00296758
+	// Token: 0x060068AB RID: 26795 RVA: 0x002999C8 File Offset: 0x00297BC8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnPressAction(XUiController _sender, int _mouseButton)
 	{
@@ -142,7 +142,7 @@ public class XUiC_ItemActionEntry : XUiController
 		}
 	}
 
-	// Token: 0x0600688A RID: 26762 RVA: 0x00298604 File Offset: 0x00296804
+	// Token: 0x060068AC RID: 26796 RVA: 0x00299A74 File Offset: 0x00297C74
 	public override void Update(float _dt)
 	{
 		if (this.isOver && !this.background.UiTransformIsHovered)
@@ -166,7 +166,7 @@ public class XUiC_ItemActionEntry : XUiController
 		base.Update(_dt);
 	}
 
-	// Token: 0x0600688B RID: 26763 RVA: 0x002986B4 File Offset: 0x002968B4
+	// Token: 0x060068AD RID: 26797 RVA: 0x00299B24 File Offset: 0x00297D24
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void inputStyleChanged(PlayerInputManager.InputStyle _oldStyle, PlayerInputManager.InputStyle _newStyle)
 	{
@@ -174,7 +174,7 @@ public class XUiC_ItemActionEntry : XUiController
 		this.UpdateBindingsVisibility();
 	}
 
-	// Token: 0x0600688C RID: 26764 RVA: 0x002986C4 File Offset: 0x002968C4
+	// Token: 0x060068AE RID: 26798 RVA: 0x00299B34 File Offset: 0x00297D34
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -206,13 +206,13 @@ public class XUiC_ItemActionEntry : XUiController
 		return true;
 	}
 
-	// Token: 0x0600688D RID: 26765 RVA: 0x002987C2 File Offset: 0x002969C2
+	// Token: 0x060068AF RID: 26799 RVA: 0x00299C32 File Offset: 0x00297E32
 	public void StartTimedAction(float time)
 	{
 		GameManager.Instance.gameObject.AddComponent<XUiC_ItemActionEntry.TimedAction>().InitiateTimer(this.itemActionEntry, time);
 	}
 
-	// Token: 0x0600688E RID: 26766 RVA: 0x002987E0 File Offset: 0x002969E0
+	// Token: 0x060068B0 RID: 26800 RVA: 0x00299C50 File Offset: 0x00297E50
 	public override bool ParseAttribute(string name, string value)
 	{
 		bool flag = base.ParseAttribute(name, value);
@@ -242,7 +242,7 @@ public class XUiC_ItemActionEntry : XUiController
 		return flag;
 	}
 
-	// Token: 0x0600688F RID: 26767 RVA: 0x00298860 File Offset: 0x00296A60
+	// Token: 0x060068B1 RID: 26801 RVA: 0x00299CD0 File Offset: 0x00297ED0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateBindingsVisibility()
 	{
@@ -252,71 +252,71 @@ public class XUiC_ItemActionEntry : XUiController
 		this.keyboardButton.IsVisible = flag && flag2;
 	}
 
-	// Token: 0x06006890 RID: 26768 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x060068B2 RID: 26802 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	public void MarkDirty()
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x0400508E RID: 20622
+	// Token: 0x040050A1 RID: 20641
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public BaseItemActionEntry itemActionEntry;
 
-	// Token: 0x0400508F RID: 20623
+	// Token: 0x040050A2 RID: 20642
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiV_Label lblName;
 
-	// Token: 0x04005090 RID: 20624
+	// Token: 0x040050A3 RID: 20643
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiV_Sprite icoIcon;
 
-	// Token: 0x04005091 RID: 20625
+	// Token: 0x040050A4 RID: 20644
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiV_Sprite background;
 
-	// Token: 0x04005092 RID: 20626
+	// Token: 0x040050A5 RID: 20645
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiV_GamepadIcon gamepadIcon;
 
-	// Token: 0x04005093 RID: 20627
+	// Token: 0x040050A6 RID: 20646
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiV_Label keyboardButton;
 
-	// Token: 0x04005094 RID: 20628
+	// Token: 0x040050A7 RID: 20647
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Color32 defaultBackgroundColor = Color.gray;
 
-	// Token: 0x04005095 RID: 20629
+	// Token: 0x040050A8 RID: 20648
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Color32 disabledFontColor = Color.gray;
 
-	// Token: 0x04005096 RID: 20630
+	// Token: 0x040050A9 RID: 20649
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Color32 defaultFontColor = Color.white;
 
-	// Token: 0x04005097 RID: 20631
+	// Token: 0x040050AA RID: 20650
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool isOver;
 
-	// Token: 0x04005098 RID: 20632
+	// Token: 0x040050AB RID: 20651
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor statuscolorFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x04005099 RID: 20633
+	// Token: 0x040050AC RID: 20652
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool wasPressed;
 
-	// Token: 0x02000D8E RID: 3470
+	// Token: 0x02000D8F RID: 3471
 	public class TimedAction : MonoBehaviour
 	{
-		// Token: 0x06006892 RID: 26770 RVA: 0x00298902 File Offset: 0x00296B02
+		// Token: 0x060068B4 RID: 26804 RVA: 0x00299D72 File Offset: 0x00297F72
 		public void InitiateTimer(BaseItemActionEntry itemActionEntry, float _amount)
 		{
 			this.itemActionEntry = itemActionEntry;
 			this.waitTime = Time.realtimeSinceStartup + _amount;
 		}
 
-		// Token: 0x06006893 RID: 26771 RVA: 0x00298918 File Offset: 0x00296B18
+		// Token: 0x060068B5 RID: 26805 RVA: 0x00299D88 File Offset: 0x00297F88
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Update()
 		{
@@ -328,12 +328,12 @@ public class XUiC_ItemActionEntry : XUiController
 			}
 		}
 
-		// Token: 0x0400509A RID: 20634
+		// Token: 0x040050AD RID: 20653
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public BaseItemActionEntry itemActionEntry;
 
-		// Token: 0x0400509B RID: 20635
+		// Token: 0x040050AE RID: 20654
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public float waitTime;

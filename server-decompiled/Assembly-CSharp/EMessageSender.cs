@@ -1,12 +1,12 @@
 ﻿using System;
 
-// Token: 0x020007C1 RID: 1985
+// Token: 0x020007C2 RID: 1986
 public enum EMessageSender
 {
-	// Token: 0x04003003 RID: 12291
+	// Token: 0x04003015 RID: 12309
 	None,
-	// Token: 0x04003004 RID: 12292
+	// Token: 0x04003016 RID: 12310
 	Server,
-	// Token: 0x04003005 RID: 12293
+	// Token: 0x04003017 RID: 12311
 	SenderIdAsPlayer
 }

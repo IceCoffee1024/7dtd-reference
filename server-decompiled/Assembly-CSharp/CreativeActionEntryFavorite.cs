@@ -1,18 +1,18 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000D6E RID: 3438
+// Token: 0x02000D6F RID: 3439
 [Preserve]
 public class CreativeActionEntryFavorite : BaseItemActionEntry
 {
-	// Token: 0x0600681C RID: 26652 RVA: 0x00293CCA File Offset: 0x00291ECA
+	// Token: 0x0600683E RID: 26686 RVA: 0x0029505A File Offset: 0x0029325A
 	public CreativeActionEntryFavorite(XUiController _controller, int _stackID)
 		: base(_controller, "lblContextActionFavorite", "server_favorite", BaseItemActionEntry.GamepadShortCut.DPadRight, "crafting/craft_click_craft", "ui/ui_denied")
 	{
 		this.stackID = (ushort)_stackID;
 	}
 
-	// Token: 0x0600681D RID: 26653 RVA: 0x00293CF0 File Offset: 0x00291EF0
+	// Token: 0x0600683F RID: 26687 RVA: 0x00295080 File Offset: 0x00293280
 	public override void OnActivated()
 	{
 		EntityPlayer entityPlayer = base.ItemController.xui.playerUI.entityPlayer;
@@ -32,7 +32,7 @@ public class CreativeActionEntryFavorite : BaseItemActionEntry
 		childByType.RefreshView();
 	}
 
-	// Token: 0x04005048 RID: 20552
+	// Token: 0x0400505B RID: 20571
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly ushort stackID;
 }

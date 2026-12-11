@@ -2,12 +2,12 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020009A5 RID: 2469
+// Token: 0x020009A6 RID: 2470
 [Preserve]
 public class ObjectiveFetchFromContainer : ObjectiveBaseFetchContainer
 {
-	// Token: 0x170007C1 RID: 1985
-	// (get) Token: 0x060047CF RID: 18383 RVA: 0x001C413D File Offset: 0x001C233D
+	// Token: 0x170007C0 RID: 1984
+	// (get) Token: 0x060047EE RID: 18414 RVA: 0x001C4B65 File Offset: 0x001C2D65
 	public override BaseObjective.ObjectiveValueTypes ObjectiveValueType
 	{
 		get
@@ -20,8 +20,8 @@ public class ObjectiveFetchFromContainer : ObjectiveBaseFetchContainer
 		}
 	}
 
-	// Token: 0x170007C2 RID: 1986
-	// (get) Token: 0x060047D0 RID: 18384 RVA: 0x001C414B File Offset: 0x001C234B
+	// Token: 0x170007C1 RID: 1985
+	// (get) Token: 0x060047EF RID: 18415 RVA: 0x001C4B73 File Offset: 0x001C2D73
 	public override bool UpdateUI
 	{
 		get
@@ -30,13 +30,13 @@ public class ObjectiveFetchFromContainer : ObjectiveBaseFetchContainer
 		}
 	}
 
-	// Token: 0x060047D1 RID: 18385 RVA: 0x001C4164 File Offset: 0x001C2364
+	// Token: 0x060047F0 RID: 18416 RVA: 0x001C4B8C File Offset: 0x001C2D8C
 	public override void SetupQuestTag()
 	{
 		base.OwnerQuest.AddQuestTag((this.FetchMode == ObjectiveFetchFromContainer.FetchModeTypes.Standard) ? QuestEventManager.fetchTag : FastTags<TagGroup.Global>.Parse("hidden_cache"));
 	}
 
-	// Token: 0x060047D2 RID: 18386 RVA: 0x001C418C File Offset: 0x001C238C
+	// Token: 0x060047F1 RID: 18417 RVA: 0x001C4BB4 File Offset: 0x001C2DB4
 	public override void SetupObjective()
 	{
 		this.keyword = Localization.Get("ObjectiveFetchContainer_keyword", false, null);
@@ -47,7 +47,7 @@ public class ObjectiveFetchFromContainer : ObjectiveBaseFetchContainer
 		base.OwnerQuest.AddQuestTag((this.FetchMode == ObjectiveFetchFromContainer.FetchModeTypes.Standard) ? QuestEventManager.fetchTag : FastTags<TagGroup.Global>.Parse("hidden_cache"));
 	}
 
-	// Token: 0x060047D3 RID: 18387 RVA: 0x001C41DD File Offset: 0x001C23DD
+	// Token: 0x060047F2 RID: 18418 RVA: 0x001C4C05 File Offset: 0x001C2E05
 	public override void SetupDisplay()
 	{
 		base.Description = string.Format(this.keyword, this.expectedItemClass.GetLocalizedItemName());
@@ -55,8 +55,8 @@ public class ObjectiveFetchFromContainer : ObjectiveBaseFetchContainer
 		this.nearbyKeyword = Localization.Get("ObjectiveNearby_keyword", false, null);
 	}
 
-	// Token: 0x170007C3 RID: 1987
-	// (get) Token: 0x060047D4 RID: 18388 RVA: 0x001C4218 File Offset: 0x001C2418
+	// Token: 0x170007C2 RID: 1986
+	// (get) Token: 0x060047F3 RID: 18419 RVA: 0x001C4C40 File Offset: 0x001C2E40
 	public override string StatusText
 	{
 		get
@@ -84,7 +84,7 @@ public class ObjectiveFetchFromContainer : ObjectiveBaseFetchContainer
 		}
 	}
 
-	// Token: 0x060047D5 RID: 18389 RVA: 0x001C4290 File Offset: 0x001C2490
+	// Token: 0x060047F4 RID: 18420 RVA: 0x001C4CB8 File Offset: 0x001C2EB8
 	public override void HandleFailed()
 	{
 		base.HandleFailed();
@@ -92,7 +92,7 @@ public class ObjectiveFetchFromContainer : ObjectiveBaseFetchContainer
 		base.OwnerQuest.RemoveMapObject();
 	}
 
-	// Token: 0x060047D6 RID: 18390 RVA: 0x001C42BC File Offset: 0x001C24BC
+	// Token: 0x060047F5 RID: 18421 RVA: 0x001C4CE4 File Offset: 0x001C2EE4
 	public override void AddHooks()
 	{
 		base.CurrentValue = 0;
@@ -105,14 +105,14 @@ public class ObjectiveFetchFromContainer : ObjectiveBaseFetchContainer
 		QuestEventManager.Current.ContainerClosed += this.Current_ContainerClosed;
 	}
 
-	// Token: 0x060047D7 RID: 18391 RVA: 0x001C4369 File Offset: 0x001C2569
+	// Token: 0x060047F6 RID: 18422 RVA: 0x001C4D91 File Offset: 0x001C2F91
 	public override void RemoveObjectives()
 	{
 		QuestEventManager.Current.ContainerOpened -= this.Current_ContainerOpened;
 		QuestEventManager.Current.ContainerClosed -= this.Current_ContainerClosed;
 	}
 
-	// Token: 0x060047D8 RID: 18392 RVA: 0x001C4398 File Offset: 0x001C2598
+	// Token: 0x060047F7 RID: 18423 RVA: 0x001C4DC0 File Offset: 0x001C2FC0
 	public override void RemoveHooks()
 	{
 		QuestEventManager.Current.RemoveObjectiveToBeUpdated(this);
@@ -124,7 +124,7 @@ public class ObjectiveFetchFromContainer : ObjectiveBaseFetchContainer
 		}
 	}
 
-	// Token: 0x060047D9 RID: 18393 RVA: 0x001C4404 File Offset: 0x001C2604
+	// Token: 0x060047F8 RID: 18424 RVA: 0x001C4E2C File Offset: 0x001C302C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Backpack_OnBackpackItemsChangedInternal()
 	{
@@ -136,7 +136,7 @@ public class ObjectiveFetchFromContainer : ObjectiveBaseFetchContainer
 		this.Refresh();
 	}
 
-	// Token: 0x060047DA RID: 18394 RVA: 0x001C4444 File Offset: 0x001C2644
+	// Token: 0x060047F9 RID: 18425 RVA: 0x001C4E6C File Offset: 0x001C306C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Toolbelt_OnToolbeltItemsChangedInternal()
 	{
@@ -148,7 +148,7 @@ public class ObjectiveFetchFromContainer : ObjectiveBaseFetchContainer
 		this.Refresh();
 	}
 
-	// Token: 0x060047DB RID: 18395 RVA: 0x001C4483 File Offset: 0x001C2683
+	// Token: 0x060047FA RID: 18426 RVA: 0x001C4EAB File Offset: 0x001C30AB
 	public override void SetPosition(Quest.PositionDataTypes dataType, Vector3i position)
 	{
 		if (base.Phase == base.OwnerQuest.CurrentPhase && ((this.FetchMode == ObjectiveFetchFromContainer.FetchModeTypes.Standard) ? Quest.PositionDataTypes.FetchContainer : Quest.PositionDataTypes.HiddenCache) == dataType)
@@ -157,7 +157,7 @@ public class ObjectiveFetchFromContainer : ObjectiveBaseFetchContainer
 		}
 	}
 
-	// Token: 0x060047DC RID: 18396 RVA: 0x001C44B0 File Offset: 0x001C26B0
+	// Token: 0x060047FB RID: 18427 RVA: 0x001C4ED8 File Offset: 0x001C30D8
 	public override void ResetObjective()
 	{
 		base.ResetObjective();
@@ -165,7 +165,7 @@ public class ObjectiveFetchFromContainer : ObjectiveBaseFetchContainer
 		base.OwnerQuest.RemovePositionData(positionDataTypes);
 	}
 
-	// Token: 0x060047DD RID: 18397 RVA: 0x001C44DC File Offset: 0x001C26DC
+	// Token: 0x060047FC RID: 18428 RVA: 0x001C4F04 File Offset: 0x001C3104
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 GetPosition()
 	{
@@ -197,7 +197,7 @@ public class ObjectiveFetchFromContainer : ObjectiveBaseFetchContainer
 		return Vector3.zero;
 	}
 
-	// Token: 0x060047DE RID: 18398 RVA: 0x001C45EC File Offset: 0x001C27EC
+	// Token: 0x060047FD RID: 18429 RVA: 0x001C5014 File Offset: 0x001C3214
 	public void FinalizePoint(Vector3i containerPos)
 	{
 		Quest.PositionDataTypes positionDataTypes = ((this.FetchMode == ObjectiveFetchFromContainer.FetchModeTypes.Standard) ? Quest.PositionDataTypes.FetchContainer : Quest.PositionDataTypes.HiddenCache);
@@ -208,7 +208,7 @@ public class ObjectiveFetchFromContainer : ObjectiveBaseFetchContainer
 		base.CurrentValue = 2;
 	}
 
-	// Token: 0x060047DF RID: 18399 RVA: 0x001C4646 File Offset: 0x001C2846
+	// Token: 0x060047FE RID: 18430 RVA: 0x001C506E File Offset: 0x001C326E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Current_ContainerOpened(Vector3i containerLocation, TEFeatureStorage lootTE, bool firstTimeTouched)
 	{
@@ -222,7 +222,7 @@ public class ObjectiveFetchFromContainer : ObjectiveBaseFetchContainer
 		}
 	}
 
-	// Token: 0x060047E0 RID: 18400 RVA: 0x001C4686 File Offset: 0x001C2886
+	// Token: 0x060047FF RID: 18431 RVA: 0x001C50AE File Offset: 0x001C32AE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Current_ContainerClosed(Vector3i containerLocation, TEFeatureStorage lootTE)
 	{
@@ -233,7 +233,7 @@ public class ObjectiveFetchFromContainer : ObjectiveBaseFetchContainer
 		}
 	}
 
-	// Token: 0x060047E1 RID: 18401 RVA: 0x001C46AC File Offset: 0x001C28AC
+	// Token: 0x06004800 RID: 18432 RVA: 0x001C50D4 File Offset: 0x001C32D4
 	public override void Refresh()
 	{
 		if (base.Complete)
@@ -257,7 +257,7 @@ public class ObjectiveFetchFromContainer : ObjectiveBaseFetchContainer
 		}
 	}
 
-	// Token: 0x060047E2 RID: 18402 RVA: 0x001C4738 File Offset: 0x001C2938
+	// Token: 0x06004801 RID: 18433 RVA: 0x001C5160 File Offset: 0x001C3360
 	public override BaseObjective Clone()
 	{
 		ObjectiveFetchFromContainer objectiveFetchFromContainer = new ObjectiveFetchFromContainer();
@@ -265,7 +265,7 @@ public class ObjectiveFetchFromContainer : ObjectiveBaseFetchContainer
 		return objectiveFetchFromContainer;
 	}
 
-	// Token: 0x060047E3 RID: 18403 RVA: 0x001C4753 File Offset: 0x001C2953
+	// Token: 0x06004802 RID: 18434 RVA: 0x001C517B File Offset: 0x001C337B
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void CopyValues(BaseObjective objective)
 	{
@@ -275,14 +275,14 @@ public class ObjectiveFetchFromContainer : ObjectiveBaseFetchContainer
 		objectiveFetchFromContainer.defaultContainer = this.defaultContainer;
 	}
 
-	// Token: 0x060047E4 RID: 18404 RVA: 0x001C4779 File Offset: 0x001C2979
+	// Token: 0x06004803 RID: 18435 RVA: 0x001C51A1 File Offset: 0x001C33A1
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void UpdateState_NeedSetup()
 	{
 		this.GetPosition();
 	}
 
-	// Token: 0x060047E5 RID: 18405 RVA: 0x001C4784 File Offset: 0x001C2984
+	// Token: 0x06004804 RID: 18436 RVA: 0x001C51AC File Offset: 0x001C33AC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void UpdateState_Update()
 	{
@@ -305,7 +305,7 @@ public class ObjectiveFetchFromContainer : ObjectiveBaseFetchContainer
 		}
 	}
 
-	// Token: 0x060047E6 RID: 18406 RVA: 0x001C4854 File Offset: 0x001C2A54
+	// Token: 0x06004805 RID: 18437 RVA: 0x001C527C File Offset: 0x001C347C
 	public override void ParseProperties(DynamicProperties properties)
 	{
 		base.ParseProperties(properties);
@@ -315,29 +315,29 @@ public class ObjectiveFetchFromContainer : ObjectiveBaseFetchContainer
 		}
 	}
 
-	// Token: 0x040039A8 RID: 14760
+	// Token: 0x040039BA RID: 14778
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Vector3 position;
 
-	// Token: 0x040039A9 RID: 14761
+	// Token: 0x040039BB RID: 14779
 	public string nearbyKeyword = "";
 
-	// Token: 0x040039AA RID: 14762
+	// Token: 0x040039BC RID: 14780
 	public static string PropFetchMode = "fetch_mode";
 
-	// Token: 0x040039AB RID: 14763
+	// Token: 0x040039BD RID: 14781
 	public ObjectiveFetchFromContainer.FetchModeTypes FetchMode;
 
-	// Token: 0x040039AC RID: 14764
+	// Token: 0x040039BE RID: 14782
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i lootContainerPos;
 
-	// Token: 0x020009A6 RID: 2470
+	// Token: 0x020009A7 RID: 2471
 	public enum FetchModeTypes
 	{
-		// Token: 0x040039AE RID: 14766
+		// Token: 0x040039C0 RID: 14784
 		Standard,
-		// Token: 0x040039AF RID: 14767
+		// Token: 0x040039C1 RID: 14785
 		Hidden
 	}
 }

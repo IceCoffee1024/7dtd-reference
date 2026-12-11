@@ -4,16 +4,16 @@ using System.Net.Sockets;
 
 namespace Platform.LAN
 {
-	// Token: 0x02001D3B RID: 7483
+	// Token: 0x02001D4F RID: 7503
 	public class UdpClientReceiveHandler
 	{
-		// Token: 0x0600DDB8 RID: 56760 RVA: 0x004ECF90 File Offset: 0x004EB190
+		// Token: 0x0600DE40 RID: 56896 RVA: 0x004F0B00 File Offset: 0x004EED00
 		public UdpClientReceiveHandler(UdpClient _udpClient)
 		{
 			this.udpClient = _udpClient;
 		}
 
-		// Token: 0x0600DDB9 RID: 56761 RVA: 0x004ECFA0 File Offset: 0x004EB1A0
+		// Token: 0x0600DE41 RID: 56897 RVA: 0x004F0B10 File Offset: 0x004EED10
 		public bool BeginReceive()
 		{
 			this.remoteEP = null;
@@ -30,20 +30,20 @@ namespace Platform.LAN
 			}
 			catch (Exception ex2)
 			{
-				Log.Exception(ex2);
+				Log.Exception(ex2, "LAN receive handler unable to start receive", "LAN", new SdtdErrorCodes?(SdtdErrorCodes.NetworkingError));
 			}
 			this.isComplete = true;
 			return false;
 		}
 
-		// Token: 0x0600DDBA RID: 56762 RVA: 0x004ED030 File Offset: 0x004EB230
+		// Token: 0x0600DE42 RID: 56898 RVA: 0x004F0BB4 File Offset: 0x004EEDB4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void CompleteReceiveAsync(IAsyncResult _result)
 		{
 			((UdpClientReceiveHandler)_result.AsyncState).CompleteReceive(_result);
 		}
 
-		// Token: 0x0600DDBB RID: 56763 RVA: 0x004ED044 File Offset: 0x004EB244
+		// Token: 0x0600DE43 RID: 56899 RVA: 0x004F0BC8 File Offset: 0x004EEDC8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void CompleteReceive(IAsyncResult _result)
 		{
@@ -63,7 +63,7 @@ namespace Platform.LAN
 			}
 			catch (Exception ex2)
 			{
-				Log.Exception(ex2);
+				Log.Exception(ex2, "LAN receive handler unable to complete receive", "LAN", new SdtdErrorCodes?(SdtdErrorCodes.NetworkingError));
 			}
 			this.remoteEP = null;
 			this.message = null;
@@ -71,19 +71,19 @@ namespace Platform.LAN
 			this.isComplete = true;
 		}
 
-		// Token: 0x0400A767 RID: 42855
+		// Token: 0x0400A7E3 RID: 42979
 		public readonly UdpClient udpClient;
 
-		// Token: 0x0400A768 RID: 42856
+		// Token: 0x0400A7E4 RID: 42980
 		public IPEndPoint remoteEP;
 
-		// Token: 0x0400A769 RID: 42857
+		// Token: 0x0400A7E5 RID: 42981
 		public byte[] message;
 
-		// Token: 0x0400A76A RID: 42858
+		// Token: 0x0400A7E6 RID: 42982
 		public int length;
 
-		// Token: 0x0400A76B RID: 42859
+		// Token: 0x0400A7E7 RID: 42983
 		public bool isComplete;
 	}
 }

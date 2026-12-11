@@ -5,11 +5,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A4D RID: 6733
+	// Token: 0x02001A5F RID: 6751
 	[Preserve]
 	public class ActionRenameSigns : ActionBaseContainersAction
 	{
-		// Token: 0x0600CCEA RID: 52458 RVA: 0x004AB6A4 File Offset: 0x004A98A4
+		// Token: 0x0600CD5A RID: 52570 RVA: 0x004AE9DC File Offset: 0x004ACBDC
 		public override bool CheckValidTileEntity(TileEntity te, out bool isEmpty)
 		{
 			isEmpty = true;
@@ -22,7 +22,7 @@ namespace GameEvent.SequenceActions
 			return false;
 		}
 
-		// Token: 0x0600CCEB RID: 52459 RVA: 0x004AB6DC File Offset: 0x004A98DC
+		// Token: 0x0600CD5B RID: 52571 RVA: 0x004AEA14 File Offset: 0x004ACC14
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override bool HandleContainerAction(List<TileEntity> tileEntityList)
 		{
@@ -39,7 +39,7 @@ namespace GameEvent.SequenceActions
 			return flag;
 		}
 
-		// Token: 0x0600CCEC RID: 52460 RVA: 0x004AB72C File Offset: 0x004A992C
+		// Token: 0x0600CD5C RID: 52572 RVA: 0x004AEA64 File Offset: 0x004ACC64
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{

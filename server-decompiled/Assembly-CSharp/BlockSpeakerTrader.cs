@@ -6,7 +6,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockSpeakerTrader : Block
 {
-	// Token: 0x06000956 RID: 2390 RVA: 0x00040D88 File Offset: 0x0003EF88
+	// Token: 0x0600095B RID: 2395 RVA: 0x00040D20 File Offset: 0x0003EF20
 	public override void Init()
 	{
 		base.Init();
@@ -24,7 +24,7 @@ public class BlockSpeakerTrader : Block
 		}
 	}
 
-	// Token: 0x06000957 RID: 2391 RVA: 0x00040E34 File Offset: 0x0003F034
+	// Token: 0x0600095C RID: 2396 RVA: 0x00040DCC File Offset: 0x0003EFCC
 	public void PlayOpen(Vector3i _blockPos, EntityTrader _trader)
 	{
 		string text = this.openSound;
@@ -38,7 +38,7 @@ public class BlockSpeakerTrader : Block
 		}
 	}
 
-	// Token: 0x06000958 RID: 2392 RVA: 0x00040E98 File Offset: 0x0003F098
+	// Token: 0x0600095D RID: 2397 RVA: 0x00040E30 File Offset: 0x0003F030
 	public void PlayClose(Vector3i _blockPos, EntityTrader _trader)
 	{
 		string text = this.closeSound;
@@ -52,7 +52,7 @@ public class BlockSpeakerTrader : Block
 		}
 	}
 
-	// Token: 0x06000959 RID: 2393 RVA: 0x00040EFC File Offset: 0x0003F0FC
+	// Token: 0x0600095E RID: 2398 RVA: 0x00040E94 File Offset: 0x0003F094
 	public void PlayWarning(Vector3i _blockPos, EntityTrader _trader)
 	{
 		string text = this.warningSound;
@@ -66,15 +66,15 @@ public class BlockSpeakerTrader : Block
 		}
 	}
 
-	// Token: 0x040009BC RID: 2492
+	// Token: 0x040009BE RID: 2494
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string openSound;
 
-	// Token: 0x040009BD RID: 2493
+	// Token: 0x040009BF RID: 2495
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string closeSound;
 
-	// Token: 0x040009BE RID: 2494
+	// Token: 0x040009C0 RID: 2496
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string warningSound;
 }

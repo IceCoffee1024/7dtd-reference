@@ -5,12 +5,12 @@ using System.Text;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02001085 RID: 4229
+// Token: 0x02001087 RID: 4231
 [Preserve]
 public class XUiC_SkillPerkInfoWindow : XUiC_InfoWindow
 {
-	// Token: 0x17000FD1 RID: 4049
-	// (get) Token: 0x06008600 RID: 34304 RVA: 0x00332FE3 File Offset: 0x003311E3
+	// Token: 0x17000FD4 RID: 4052
+	// (get) Token: 0x06008626 RID: 34342 RVA: 0x0033490B File Offset: 0x00332B0B
 	public ProgressionValue CurrentSkill
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -24,9 +24,9 @@ public class XUiC_SkillPerkInfoWindow : XUiC_InfoWindow
 		}
 	}
 
-	// Token: 0x17000FD2 RID: 4050
-	// (get) Token: 0x06008601 RID: 34305 RVA: 0x00333016 File Offset: 0x00331216
-	// (set) Token: 0x06008602 RID: 34306 RVA: 0x0033301E File Offset: 0x0033121E
+	// Token: 0x17000FD5 RID: 4053
+	// (get) Token: 0x06008627 RID: 34343 RVA: 0x0033493E File Offset: 0x00332B3E
+	// (set) Token: 0x06008628 RID: 34344 RVA: 0x00334946 File Offset: 0x00332B46
 	public int HoveredLevel
 	{
 		get
@@ -43,7 +43,7 @@ public class XUiC_SkillPerkInfoWindow : XUiC_InfoWindow
 		}
 	}
 
-	// Token: 0x06008603 RID: 34307 RVA: 0x00333038 File Offset: 0x00331238
+	// Token: 0x06008629 RID: 34345 RVA: 0x00334960 File Offset: 0x00332B60
 	public override void Init()
 	{
 		base.Init();
@@ -68,7 +68,7 @@ public class XUiC_SkillPerkInfoWindow : XUiC_InfoWindow
 		}
 	}
 
-	// Token: 0x06008604 RID: 34308 RVA: 0x00333158 File Offset: 0x00331358
+	// Token: 0x0600862A RID: 34346 RVA: 0x00334A80 File Offset: 0x00332C80
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Entry_OnHover(XUiController _sender, bool _isOver)
 	{
@@ -85,7 +85,7 @@ public class XUiC_SkillPerkInfoWindow : XUiC_InfoWindow
 		this.HoveredLevel = -1;
 	}
 
-	// Token: 0x06008605 RID: 34309 RVA: 0x00333198 File Offset: 0x00331398
+	// Token: 0x0600862B RID: 34347 RVA: 0x00334AC0 File Offset: 0x00332CC0
 	public void SkillChanged()
 	{
 		XUiC_Paging xuiC_Paging = this.pager;
@@ -101,7 +101,7 @@ public class XUiC_SkillPerkInfoWindow : XUiC_InfoWindow
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06008606 RID: 34310 RVA: 0x00333210 File Offset: 0x00331410
+	// Token: 0x0600862C RID: 34348 RVA: 0x00334B38 File Offset: 0x00332D38
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateSkill()
 	{
@@ -123,14 +123,14 @@ public class XUiC_SkillPerkInfoWindow : XUiC_InfoWindow
 		}
 	}
 
-	// Token: 0x06008607 RID: 34311 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x0600862D RID: 34349 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Pager_OnPageChanged()
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06008608 RID: 34312 RVA: 0x003332D8 File Offset: 0x003314D8
+	// Token: 0x0600862E RID: 34350 RVA: 0x00334C00 File Offset: 0x00332E00
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Entry_OnScroll(XUiController _sender, float _delta)
 	{
@@ -156,7 +156,7 @@ public class XUiC_SkillPerkInfoWindow : XUiC_InfoWindow
 		}
 	}
 
-	// Token: 0x06008609 RID: 34313 RVA: 0x00333305 File Offset: 0x00331505
+	// Token: 0x0600862F RID: 34351 RVA: 0x00334C2D File Offset: 0x00332E2D
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -167,7 +167,7 @@ public class XUiC_SkillPerkInfoWindow : XUiC_InfoWindow
 		this.IsDirty = true;
 	}
 
-	// Token: 0x0600860A RID: 34314 RVA: 0x0033332C File Offset: 0x0033152C
+	// Token: 0x06008630 RID: 34352 RVA: 0x00334C54 File Offset: 0x00332E54
 	public override void Update(float _dt)
 	{
 		if (this.IsDirty)
@@ -190,7 +190,7 @@ public class XUiC_SkillPerkInfoWindow : XUiC_InfoWindow
 		base.Update(_dt);
 	}
 
-	// Token: 0x0600860B RID: 34315 RVA: 0x00333468 File Offset: 0x00331668
+	// Token: 0x06008631 RID: 34353 RVA: 0x00334D90 File Offset: 0x00332F90
 	public override bool ParseAttribute(string _name, string _value)
 	{
 		if (_name == "hidden_entries_with_paging")
@@ -209,7 +209,7 @@ public class XUiC_SkillPerkInfoWindow : XUiC_InfoWindow
 		return base.ParseAttribute(_name, _value);
 	}
 
-	// Token: 0x0600860C RID: 34316 RVA: 0x00333504 File Offset: 0x00331704
+	// Token: 0x06008632 RID: 34354 RVA: 0x00334E2C File Offset: 0x0033302C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -340,55 +340,55 @@ public class XUiC_SkillPerkInfoWindow : XUiC_InfoWindow
 		return base.GetBindingValueInternal(ref _value, _bindingName);
 	}
 
-	// Token: 0x04006394 RID: 25492
+	// Token: 0x040063A9 RID: 25513
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ItemActionList actionItemList;
 
-	// Token: 0x04006395 RID: 25493
+	// Token: 0x040063AA RID: 25514
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int hiddenEntriesWithPaging = 1;
 
-	// Token: 0x04006396 RID: 25494
+	// Token: 0x040063AB RID: 25515
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<XUiC_SkillPerkLevel> levelEntries = new List<XUiC_SkillPerkLevel>();
 
-	// Token: 0x04006397 RID: 25495
+	// Token: 0x040063AC RID: 25516
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_Paging pager;
 
-	// Token: 0x04006398 RID: 25496
+	// Token: 0x040063AD RID: 25517
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int skillsPerPage;
 
-	// Token: 0x04006399 RID: 25497
+	// Token: 0x040063AE RID: 25518
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int hoveredLevel = -1;
 
-	// Token: 0x0400639A RID: 25498
+	// Token: 0x040063AF RID: 25519
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterFloat skillLevelFormatter = new CachedStringFormatterFloat(null);
 
-	// Token: 0x0400639B RID: 25499
+	// Token: 0x040063B0 RID: 25520
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterFloat maxSkillLevelFormatter = new CachedStringFormatterFloat(null);
 
-	// Token: 0x0400639C RID: 25500
+	// Token: 0x040063B1 RID: 25521
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<int> buyCostFormatter = new CachedStringFormatter<int>((int _i) => _i.ToString() + " " + Localization.Get("xuiSkillPoints", false, null));
 
-	// Token: 0x0400639D RID: 25501
+	// Token: 0x040063B2 RID: 25522
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<int> expCostFormatter = new CachedStringFormatter<int>((int _i) => _i.ToString() + " " + Localization.Get("RewardExp_keyword", false, null));
 
-	// Token: 0x0400639E RID: 25502
+	// Token: 0x040063B3 RID: 25523
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<string, float, bool> attributeSubtractionFormatter = new CachedStringFormatter<string, float, bool>((string _s, float _f, bool _b) => _s + ": " + _f.ToCultureInvariantString("0.#") + (_b ? "%" : ""));
 
-	// Token: 0x0400639F RID: 25503
+	// Token: 0x040063B4 RID: 25524
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<string, float> attributeSetValueFormatter = new CachedStringFormatter<string, float>((string _s, float _f) => _s + ": " + _f.ToCultureInvariantString("0.#"));
 
-	// Token: 0x040063A0 RID: 25504
+	// Token: 0x040063B5 RID: 25525
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly StringBuilder effectsStringBuilder = new StringBuilder();
 }

@@ -1,17 +1,17 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x02000C52 RID: 3154
+// Token: 0x02000C53 RID: 3155
 public class ThreadProcessing
 {
-	// Token: 0x06005F6F RID: 24431 RVA: 0x0025EEA4 File Offset: 0x0025D0A4
+	// Token: 0x06005F90 RID: 24464 RVA: 0x00260228 File Offset: 0x0025E428
 	public ThreadProcessing(List<ThreadInfoParam> _JobList)
 	{
 		this.JobList = new List<ThreadInfoParam>(100);
 		this.Init(_JobList);
 	}
 
-	// Token: 0x06005F70 RID: 24432 RVA: 0x0025EEC0 File Offset: 0x0025D0C0
+	// Token: 0x06005F91 RID: 24465 RVA: 0x00260244 File Offset: 0x0025E444
 	public ThreadProcessing()
 	{
 		this.JobList = new List<ThreadInfoParam>(100);
@@ -19,7 +19,7 @@ public class ThreadProcessing
 		this.IsFinished = false;
 	}
 
-	// Token: 0x06005F71 RID: 24433 RVA: 0x0025EEE4 File Offset: 0x0025D0E4
+	// Token: 0x06005F92 RID: 24466 RVA: 0x00260268 File Offset: 0x0025E468
 	public void Init(List<ThreadInfoParam> _JobList)
 	{
 		this.RemoveTreatedElement(_JobList);
@@ -41,7 +41,7 @@ public class ThreadProcessing
 		this.TaskInfo = ThreadManager.AddSingleTask(new ThreadManager.TaskFunctionDelegate(this.ThreadJob), this.JobList, null, true);
 	}
 
-	// Token: 0x06005F72 RID: 24434 RVA: 0x0025EFA4 File Offset: 0x0025D1A4
+	// Token: 0x06005F93 RID: 24467 RVA: 0x00260328 File Offset: 0x0025E528
 	public void RemoveTreatedElement(List<ThreadInfoParam> _JobList)
 	{
 		this.JobList.Clear();
@@ -54,7 +54,7 @@ public class ThreadProcessing
 		}
 	}
 
-	// Token: 0x06005F73 RID: 24435 RVA: 0x0025EFF0 File Offset: 0x0025D1F0
+	// Token: 0x06005F94 RID: 24468 RVA: 0x00260374 File Offset: 0x0025E574
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ThreadJob(ThreadManager.TaskInfo _InfoJob)
 	{
@@ -91,7 +91,7 @@ public class ThreadProcessing
 		}
 	}
 
-	// Token: 0x06005F74 RID: 24436 RVA: 0x0025F0F4 File Offset: 0x0025D2F4
+	// Token: 0x06005F95 RID: 24469 RVA: 0x00260478 File Offset: 0x0025E678
 	public void CancelThread()
 	{
 		object lockObjectThread = ThreadProcessing.LockObjectThread;
@@ -101,7 +101,7 @@ public class ThreadProcessing
 		}
 	}
 
-	// Token: 0x06005F75 RID: 24437 RVA: 0x0025F134 File Offset: 0x0025D334
+	// Token: 0x06005F96 RID: 24470 RVA: 0x002604B8 File Offset: 0x0025E6B8
 	public long CancelThreadAndWaitFinished()
 	{
 		object lockObjectThread = ThreadProcessing.LockObjectThread;
@@ -116,13 +116,13 @@ public class ThreadProcessing
 		return 0L;
 	}
 
-	// Token: 0x06005F76 RID: 24438 RVA: 0x0025F18C File Offset: 0x0025D38C
+	// Token: 0x06005F97 RID: 24471 RVA: 0x00260510 File Offset: 0x0025E710
 	public bool IsThreadFinished()
 	{
 		return this.IsFinished;
 	}
 
-	// Token: 0x06005F77 RID: 24439 RVA: 0x0025F194 File Offset: 0x0025D394
+	// Token: 0x06005F98 RID: 24472 RVA: 0x00260518 File Offset: 0x0025E718
 	public bool IsThreadDone(int ThreadInfoParamId)
 	{
 		object lockObjectThread = ThreadProcessing.LockObjectThread;
@@ -134,20 +134,20 @@ public class ThreadProcessing
 		return isThreadDone;
 	}
 
-	// Token: 0x04004B0E RID: 19214
+	// Token: 0x04004B21 RID: 19233
 	public bool IsFinished;
 
-	// Token: 0x04004B0F RID: 19215
+	// Token: 0x04004B22 RID: 19234
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsCancelled;
 
-	// Token: 0x04004B10 RID: 19216
+	// Token: 0x04004B23 RID: 19235
 	public ThreadManager.TaskInfo TaskInfo;
 
-	// Token: 0x04004B11 RID: 19217
+	// Token: 0x04004B24 RID: 19236
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static object LockObjectThread = new object();
 
-	// Token: 0x04004B12 RID: 19218
+	// Token: 0x04004B25 RID: 19237
 	public List<ThreadInfoParam> JobList;
 }

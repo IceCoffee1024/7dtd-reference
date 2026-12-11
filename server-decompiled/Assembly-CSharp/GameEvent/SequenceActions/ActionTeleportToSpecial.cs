@@ -5,11 +5,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A2A RID: 6698
+	// Token: 0x02001A3C RID: 6716
 	[Preserve]
 	public class ActionTeleportToSpecial : ActionBaseClientAction
 	{
-		// Token: 0x0600CC3B RID: 52283 RVA: 0x004A8754 File Offset: 0x004A6954
+		// Token: 0x0600CCAB RID: 52395 RVA: 0x004ABA8C File Offset: 0x004A9C8C
 		public override void OnClientPerform(Entity target)
 		{
 			EntityPlayer entityPlayer = target as EntityPlayer;
@@ -51,7 +51,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CC3C RID: 52284 RVA: 0x004A8841 File Offset: 0x004A6A41
+		// Token: 0x0600CCAC RID: 52396 RVA: 0x004ABB79 File Offset: 0x004A9D79
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator handleTeleport(EntityPlayer player)
 		{
@@ -72,7 +72,7 @@ namespace GameEvent.SequenceActions
 			yield break;
 		}
 
-		// Token: 0x0600CC3D RID: 52285 RVA: 0x004A8857 File Offset: 0x004A6A57
+		// Token: 0x0600CCAD RID: 52397 RVA: 0x004ABB8F File Offset: 0x004A9D8F
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -80,7 +80,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseFloat(ActionTeleportToSpecial.PropTeleportDelay, ref this.teleportDelay);
 		}
 
-		// Token: 0x0600CC3E RID: 52286 RVA: 0x004A8882 File Offset: 0x004A6A82
+		// Token: 0x0600CCAE RID: 52398 RVA: 0x004ABBBA File Offset: 0x004A9DBA
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -92,35 +92,35 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009ABE RID: 39614
+		// Token: 0x04009B29 RID: 39721
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Vector3 position;
 
-		// Token: 0x04009ABF RID: 39615
+		// Token: 0x04009B2A RID: 39722
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float teleportDelay = 0.1f;
 
-		// Token: 0x04009AC0 RID: 39616
+		// Token: 0x04009B2B RID: 39723
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public ActionTeleportToSpecial.SpecialPointTypes pointType;
 
-		// Token: 0x04009AC1 RID: 39617
+		// Token: 0x04009B2C RID: 39724
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropSpecialType = "special_type";
 
-		// Token: 0x04009AC2 RID: 39618
+		// Token: 0x04009B2D RID: 39725
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropTeleportDelay = "teleport_delay";
 
-		// Token: 0x02001A2B RID: 6699
+		// Token: 0x02001A3D RID: 6717
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public enum SpecialPointTypes
 		{
-			// Token: 0x04009AC4 RID: 39620
+			// Token: 0x04009B2F RID: 39727
 			Bedroll,
-			// Token: 0x04009AC5 RID: 39621
+			// Token: 0x04009B30 RID: 39728
 			Landclaim,
-			// Token: 0x04009AC6 RID: 39622
+			// Token: 0x04009B31 RID: 39729
 			Backpack
 		}
 	}

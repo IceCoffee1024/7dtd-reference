@@ -4,19 +4,19 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Scripting;
 
-// Token: 0x020002AF RID: 687
+// Token: 0x020002AE RID: 686
 [Preserve]
 public class ConsoleCmdSystemInfo : ConsoleCmdAbstract
 {
-	// Token: 0x060013BD RID: 5053 RVA: 0x0007888F File Offset: 0x00076A8F
+	// Token: 0x060013C8 RID: 5064 RVA: 0x0007896B File Offset: 0x00076B6B
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "SystemInfo" };
 	}
 
-	// Token: 0x17000219 RID: 537
-	// (get) Token: 0x060013BE RID: 5054 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000218 RID: 536
+	// (get) Token: 0x060013C9 RID: 5065 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedInMainMenu
 	{
 		get
@@ -25,21 +25,21 @@ public class ConsoleCmdSystemInfo : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x060013BF RID: 5055 RVA: 0x0007889F File Offset: 0x00076A9F
+	// Token: 0x060013CA RID: 5066 RVA: 0x0007897B File Offset: 0x00076B7B
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "List SystemInfo";
 	}
 
-	// Token: 0x060013C0 RID: 5056 RVA: 0x000321FF File Offset: 0x000303FF
+	// Token: 0x060013CB RID: 5067 RVA: 0x00032197 File Offset: 0x00030397
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "";
 	}
 
-	// Token: 0x060013C1 RID: 5057 RVA: 0x000788A8 File Offset: 0x00076AA8
+	// Token: 0x060013CC RID: 5068 RVA: 0x00078984 File Offset: 0x00076B84
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("Device Model                   :" + SystemInfo.deviceModel);

@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 [AddComponentMenu("NGUI/Examples/Load Level On Click")]
 public class LoadLevelOnClick : MonoBehaviour
 {
-	// Token: 0x060001B2 RID: 434 RVA: 0x000102D6 File Offset: 0x0000E4D6
+	// Token: 0x060001B1 RID: 433 RVA: 0x0001010A File Offset: 0x0000E30A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnClick()
 	{

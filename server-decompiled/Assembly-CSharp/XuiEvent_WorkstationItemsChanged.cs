@@ -1,5 +1,5 @@
 ﻿using System;
 
-// Token: 0x020010F3 RID: 4339
-// (Invoke) Token: 0x060089C8 RID: 35272
+// Token: 0x020010F5 RID: 4341
+// (Invoke) Token: 0x060089EE RID: 35310
 public delegate void XuiEvent_WorkstationItemsChanged();

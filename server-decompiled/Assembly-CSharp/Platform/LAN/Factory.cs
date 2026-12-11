@@ -3,12 +3,12 @@ using UnityEngine.Scripting;
 
 namespace Platform.LAN
 {
-	// Token: 0x02001D30 RID: 7472
+	// Token: 0x02001D44 RID: 7492
 	[Preserve]
 	[PlatformFactory(EPlatformIdentifier.LAN)]
 	public class Factory : AbsPlatform
 	{
-		// Token: 0x0600DD80 RID: 56704 RVA: 0x004EC5C5 File Offset: 0x004EA7C5
+		// Token: 0x0600DE08 RID: 56840 RVA: 0x004F00ED File Offset: 0x004EE2ED
 		public override void CreateInstances()
 		{
 			if (!base.AsServerOnly)

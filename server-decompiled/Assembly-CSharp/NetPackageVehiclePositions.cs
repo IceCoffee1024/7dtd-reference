@@ -4,18 +4,18 @@ using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000870 RID: 2160
+// Token: 0x02000871 RID: 2161
 [Preserve]
 public class NetPackageVehiclePositions : NetPackage
 {
-	// Token: 0x06003E78 RID: 15992 RVA: 0x0018C647 File Offset: 0x0018A847
+	// Token: 0x06003E97 RID: 16023 RVA: 0x0018CF0B File Offset: 0x0018B10B
 	public NetPackageVehiclePositions Setup([TupleElementNames(new string[] { "entityId", "position" })] List<ValueTuple<int, Vector3>> _positions)
 	{
 		this.positions = new List<ValueTuple<int, Vector3>>(_positions);
 		return this;
 	}
 
-	// Token: 0x06003E79 RID: 15993 RVA: 0x0018C658 File Offset: 0x0018A858
+	// Token: 0x06003E98 RID: 16024 RVA: 0x0018CF1C File Offset: 0x0018B11C
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		EntityPlayerLocal primaryPlayer = _world.GetPrimaryPlayer();
@@ -25,7 +25,7 @@ public class NetPackageVehiclePositions : NetPackage
 		}
 	}
 
-	// Token: 0x06003E7A RID: 15994 RVA: 0x0018C688 File Offset: 0x0018A888
+	// Token: 0x06003E99 RID: 16025 RVA: 0x0018CF4C File Offset: 0x0018B14C
 	public override void read(PooledBinaryReader _reader)
 	{
 		int num = _reader.ReadInt32();
@@ -36,7 +36,7 @@ public class NetPackageVehiclePositions : NetPackage
 		}
 	}
 
-	// Token: 0x06003E7B RID: 15995 RVA: 0x0018C6D0 File Offset: 0x0018A8D0
+	// Token: 0x06003E9A RID: 16026 RVA: 0x0018CF94 File Offset: 0x0018B194
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -48,7 +48,7 @@ public class NetPackageVehiclePositions : NetPackage
 		}
 	}
 
-	// Token: 0x040032C2 RID: 12994
+	// Token: 0x040032D4 RID: 13012
 	[TupleElementNames(new string[] { "entityId", "position" })]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<ValueTuple<int, Vector3>> positions;

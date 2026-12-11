@@ -1,5 +1,5 @@
 ﻿using System;
 
-// Token: 0x02000E58 RID: 3672
-// (Invoke) Token: 0x06007036 RID: 28726
+// Token: 0x02000E5A RID: 3674
+// (Invoke) Token: 0x0600705B RID: 28763
 public delegate void SandboxPresetSelectionChangedDelegate(SandboxPresetInfo _oldPreset, SandboxPresetInfo _newPreset);

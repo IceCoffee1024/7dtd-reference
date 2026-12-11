@@ -5,16 +5,16 @@ using UnityEngine;
 
 namespace WorldGenerationEngineFinal
 {
-	// Token: 0x02001755 RID: 5973
+	// Token: 0x02001765 RID: 5989
 	public class DistrictPlanner
 	{
-		// Token: 0x0600B9CB RID: 47563 RVA: 0x00447F8C File Offset: 0x0044618C
+		// Token: 0x0600BA31 RID: 47665 RVA: 0x0044B014 File Offset: 0x00449214
 		public DistrictPlanner(WorldBuilder _worldBuilder)
 		{
 			this.worldBuilder = _worldBuilder;
 		}
 
-		// Token: 0x0600B9CC RID: 47564 RVA: 0x00447F9C File Offset: 0x0044619C
+		// Token: 0x0600BA32 RID: 47666 RVA: 0x0044B024 File Offset: 0x00449224
 		public void PlanTownship(Township _township)
 		{
 			if (_township.IsRoadside())
@@ -39,7 +39,7 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600B9CD RID: 47565 RVA: 0x00448008 File Offset: 0x00446208
+		// Token: 0x0600BA33 RID: 47667 RVA: 0x0044B090 File Offset: 0x00449290
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void GenerateDistricts(Township _township)
 		{
@@ -151,7 +151,7 @@ namespace WorldGenerationEngineFinal
 			GameRandomManager.Instance.FreeGameRandom(gameRandom);
 		}
 
-		// Token: 0x0600B9CE RID: 47566 RVA: 0x004483E0 File Offset: 0x004465E0
+		// Token: 0x0600BA34 RID: 47668 RVA: 0x0044B468 File Offset: 0x00449668
 		[PublicizedFrom(EAccessModifier.Private)]
 		public StreetTile FindFreeWithNeighbor(List<StreetTile> _streetTiles, District _district)
 		{
@@ -184,7 +184,7 @@ namespace WorldGenerationEngineFinal
 			return null;
 		}
 
-		// Token: 0x0600B9CF RID: 47567 RVA: 0x004484F8 File Offset: 0x004466F8
+		// Token: 0x0600BA35 RID: 47669 RVA: 0x0044B580 File Offset: 0x00449780
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool HasAvoidNeighbor(StreetTile _st, District _district)
 		{
@@ -201,7 +201,7 @@ namespace WorldGenerationEngineFinal
 			return false;
 		}
 
-		// Token: 0x0600B9D0 RID: 47568 RVA: 0x00448550 File Offset: 0x00446750
+		// Token: 0x0600BA36 RID: 47670 RVA: 0x0044B5D8 File Offset: 0x004497D8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void GenerateGateway(Township _township)
 		{
@@ -214,7 +214,7 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600B9D1 RID: 47569 RVA: 0x004485D0 File Offset: 0x004467D0
+		// Token: 0x0600BA37 RID: 47671 RVA: 0x0044B658 File Offset: 0x00449858
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void GenerateGatewayDir(Township _township, int _baseDir)
 		{
@@ -265,7 +265,7 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x04008ACE RID: 35534
+		// Token: 0x04008B30 RID: 35632
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly WorldBuilder worldBuilder;
 	}

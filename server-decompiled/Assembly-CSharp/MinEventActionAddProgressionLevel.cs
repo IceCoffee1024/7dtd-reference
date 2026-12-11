@@ -8,29 +8,29 @@ using Services.Analytics;
 using Services.Analytics.Events;
 using UnityEngine.Scripting;
 
-// Token: 0x020006F6 RID: 1782
+// Token: 0x020006F5 RID: 1781
 [Preserve]
 public class MinEventActionAddProgressionLevel : MinEventActionTargetedBase
 {
-	// Token: 0x1700058F RID: 1423
-	// (get) Token: 0x060036D9 RID: 14041 RVA: 0x00169BAF File Offset: 0x00167DAF
-	// (set) Token: 0x060036DA RID: 14042 RVA: 0x00169BB7 File Offset: 0x00167DB7
+	// Token: 0x1700058E RID: 1422
+	// (get) Token: 0x060036F1 RID: 14065 RVA: 0x0016A177 File Offset: 0x00168377
+	// (set) Token: 0x060036F2 RID: 14066 RVA: 0x0016A17F File Offset: 0x0016837F
 	public string progressionName
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x17000590 RID: 1424
-	// (get) Token: 0x060036DB RID: 14043 RVA: 0x00169BC0 File Offset: 0x00167DC0
-	// (set) Token: 0x060036DC RID: 14044 RVA: 0x00169BC8 File Offset: 0x00167DC8
+	// Token: 0x1700058F RID: 1423
+	// (get) Token: 0x060036F3 RID: 14067 RVA: 0x0016A188 File Offset: 0x00168388
+	// (set) Token: 0x060036F4 RID: 14068 RVA: 0x0016A190 File Offset: 0x00168390
 	public int level
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x060036DD RID: 14045 RVA: 0x00169BD4 File Offset: 0x00167DD4
+	// Token: 0x060036F5 RID: 14069 RVA: 0x0016A19C File Offset: 0x0016839C
 	public override void Execute(MinEventParams _params)
 	{
 		if (this.targets == null)
@@ -95,13 +95,13 @@ public class MinEventActionAddProgressionLevel : MinEventActionTargetedBase
 		}
 	}
 
-	// Token: 0x060036DE RID: 14046 RVA: 0x00169E3F File Offset: 0x0016803F
+	// Token: 0x060036F6 RID: 14070 RVA: 0x0016A407 File Offset: 0x00168607
 	public override bool CanExecute(MinEventTypes _eventType, MinEventParams _params)
 	{
 		return base.CanExecute(_eventType, _params) && this.progressionName != null && this.level >= -1;
 	}
 
-	// Token: 0x060036DF RID: 14047 RVA: 0x00169E64 File Offset: 0x00168064
+	// Token: 0x060036F7 RID: 14071 RVA: 0x0016A42C File Offset: 0x0016862C
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -130,7 +130,7 @@ public class MinEventActionAddProgressionLevel : MinEventActionTargetedBase
 		return flag;
 	}
 
-	// Token: 0x04002C1F RID: 11295
+	// Token: 0x04002C2A RID: 11306
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool showMessage = true;
 }

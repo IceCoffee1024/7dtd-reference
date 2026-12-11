@@ -2,22 +2,22 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x020002CD RID: 717
+// Token: 0x020002CC RID: 716
 public abstract class ConsoleConnectionAbstract : IConsoleConnection
 {
-	// Token: 0x0600148D RID: 5261
+	// Token: 0x06001497 RID: 5271
 	public abstract void SendLines(List<string> _output);
 
-	// Token: 0x0600148E RID: 5262
+	// Token: 0x06001498 RID: 5272
 	public abstract void SendLine(string _text);
 
-	// Token: 0x0600148F RID: 5263
+	// Token: 0x06001499 RID: 5273
 	public abstract void SendLog(string _formattedMessage, string _plainMessage, string _trace, LogType _type, DateTime _timestamp, long _uptime);
 
-	// Token: 0x06001490 RID: 5264
+	// Token: 0x0600149A RID: 5274
 	public abstract string GetDescription();
 
-	// Token: 0x06001491 RID: 5265 RVA: 0x0007CAF2 File Offset: 0x0007ACF2
+	// Token: 0x0600149B RID: 5275 RVA: 0x0007CB7A File Offset: 0x0007AD7A
 	public void EnableLogLevel(LogType _type, bool _enable)
 	{
 		if (_enable)
@@ -28,19 +28,19 @@ public abstract class ConsoleConnectionAbstract : IConsoleConnection
 		this.enabledLogLevels.Remove(_type);
 	}
 
-	// Token: 0x06001492 RID: 5266 RVA: 0x0007CB12 File Offset: 0x0007AD12
+	// Token: 0x0600149C RID: 5276 RVA: 0x0007CB9A File Offset: 0x0007AD9A
 	public bool IsLogLevelEnabled(LogType _type)
 	{
 		return this.enabledLogLevels.Contains(_type);
 	}
 
-	// Token: 0x06001493 RID: 5267 RVA: 0x0007CB20 File Offset: 0x0007AD20
+	// Token: 0x0600149D RID: 5277 RVA: 0x0007CBA8 File Offset: 0x0007ADA8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public ConsoleConnectionAbstract()
 	{
 	}
 
-	// Token: 0x04000DAA RID: 3498
+	// Token: 0x04000DAD RID: 3501
 	[PublicizedFrom(EAccessModifier.Private)]
 	public HashSet<LogType> enabledLogLevels = new HashSet<LogType>
 	{

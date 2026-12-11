@@ -2,11 +2,11 @@
 using GUI_2;
 using UnityEngine.Scripting;
 
-// Token: 0x02001083 RID: 4227
+// Token: 0x02001085 RID: 4229
 [Preserve]
 public class XUiC_SkillListWindow : XUiController
 {
-	// Token: 0x060085F6 RID: 34294 RVA: 0x00332B24 File Offset: 0x00330D24
+	// Token: 0x0600861C RID: 34332 RVA: 0x0033444C File Offset: 0x0033264C
 	public override void Init()
 	{
 		base.Init();
@@ -26,7 +26,7 @@ public class XUiC_SkillListWindow : XUiController
 		this.skillList.SkillListWindow = this;
 	}
 
-	// Token: 0x060085F7 RID: 34295 RVA: 0x00332BE7 File Offset: 0x00330DE7
+	// Token: 0x0600861D RID: 34333 RVA: 0x0033450F File Offset: 0x0033270F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CategoryList_CategoryChanged(XUiC_CategoryEntry _categoryEntry)
 	{
@@ -36,7 +36,7 @@ public class XUiC_SkillListWindow : XUiController
 		base.RefreshBindings();
 	}
 
-	// Token: 0x060085F8 RID: 34296 RVA: 0x00332C18 File Offset: 0x00330E18
+	// Token: 0x0600861E RID: 34334 RVA: 0x00334540 File Offset: 0x00332740
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -45,14 +45,14 @@ public class XUiC_SkillListWindow : XUiController
 		this.xui.CalloutWindow.EnableCallouts(XUiC_GamepadCalloutWindow.CalloutType.MenuShortcuts, 0f);
 	}
 
-	// Token: 0x060085F9 RID: 34297 RVA: 0x00332C69 File Offset: 0x00330E69
+	// Token: 0x0600861F RID: 34335 RVA: 0x00334591 File Offset: 0x00332791
 	public override void OnClose()
 	{
 		base.OnClose();
 		this.xui.CalloutWindow.ClearCallouts(XUiC_GamepadCalloutWindow.CalloutType.MenuShortcuts);
 	}
 
-	// Token: 0x060085FA RID: 34298 RVA: 0x00332C84 File Offset: 0x00330E84
+	// Token: 0x06008620 RID: 34336 RVA: 0x003345AC File Offset: 0x003327AC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -169,51 +169,51 @@ public class XUiC_SkillListWindow : XUiController
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x04006385 RID: 25477
+	// Token: 0x0400639A RID: 25498
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string totalItems = "";
 
-	// Token: 0x04006386 RID: 25478
+	// Token: 0x0400639B RID: 25499
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int count;
 
-	// Token: 0x04006387 RID: 25479
+	// Token: 0x0400639C RID: 25500
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string categoryName = "Intellect";
 
-	// Token: 0x04006388 RID: 25480
+	// Token: 0x0400639D RID: 25501
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string categoryIcon = "";
 
-	// Token: 0x04006389 RID: 25481
+	// Token: 0x0400639E RID: 25502
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string pointsAvailable;
 
-	// Token: 0x0400638A RID: 25482
+	// Token: 0x0400639F RID: 25503
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string skillsTitle = "";
 
-	// Token: 0x0400638B RID: 25483
+	// Token: 0x040063A0 RID: 25504
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string booksTitle = "";
 
-	// Token: 0x0400638C RID: 25484
+	// Token: 0x040063A1 RID: 25505
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string craftingTitle;
 
-	// Token: 0x0400638D RID: 25485
+	// Token: 0x040063A2 RID: 25506
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_CategoryList categoryList;
 
-	// Token: 0x0400638E RID: 25486
+	// Token: 0x040063A3 RID: 25507
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SkillList skillList;
 
-	// Token: 0x0400638F RID: 25487
+	// Token: 0x040063A4 RID: 25508
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<string, int> totalSkillsFormatter = new CachedStringFormatter<string, int>((string _s, int _i) => string.Format(_s, _i));
 
-	// Token: 0x04006390 RID: 25488
+	// Token: 0x040063A5 RID: 25509
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<string, int> skillPointsAvailableFormatter = new CachedStringFormatter<string, int>((string _s, int _i) => string.Format("{0} {1}", _s, _i));
 }

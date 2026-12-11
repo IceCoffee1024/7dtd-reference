@@ -3,7 +3,7 @@ using System.Text;
 
 namespace Platform
 {
-	// Token: 0x02001BE0 RID: 7136
-	// (Invoke) Token: 0x0600D513 RID: 54547
+	// Token: 0x02001BF2 RID: 7154
+	// (Invoke) Token: 0x0600D584 RID: 54660
 	public delegate void PlatformMemoryRenderDelta<in T>(StringBuilder builder, T current, T last);
 }

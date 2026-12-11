@@ -5,10 +5,10 @@ using System.Runtime.CompilerServices;
 using System.Xml.Linq;
 using UnityEngine;
 
-// Token: 0x02000C20 RID: 3104
+// Token: 0x02000C21 RID: 3105
 public class WorldBiomes
 {
-	// Token: 0x06005DF4 RID: 24052 RVA: 0x0024A4E8 File Offset: 0x002486E8
+	// Token: 0x06005E15 RID: 24085 RVA: 0x0024B868 File Offset: 0x00249A68
 	public WorldBiomes(XDocument _genxml, bool _instantiateReferences)
 	{
 		WorldBiomes.Instance = this;
@@ -19,12 +19,12 @@ public class WorldBiomes
 		this.readXML(_genxml, _instantiateReferences);
 	}
 
-	// Token: 0x06005DF5 RID: 24053 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06005E16 RID: 24086 RVA: 0x000027FC File Offset: 0x000009FC
 	public void Cleanup()
 	{
 	}
 
-	// Token: 0x06005DF6 RID: 24054 RVA: 0x0024A53A File Offset: 0x0024873A
+	// Token: 0x06005E17 RID: 24087 RVA: 0x0024B8BA File Offset: 0x00249ABA
 	public static void CleanupStatic()
 	{
 		if (WorldBiomes.Instance != null)
@@ -33,7 +33,7 @@ public class WorldBiomes
 		}
 	}
 
-	// Token: 0x06005DF7 RID: 24055 RVA: 0x0024A54D File Offset: 0x0024874D
+	// Token: 0x06005E18 RID: 24088 RVA: 0x0024B8CD File Offset: 0x00249ACD
 	public int GetBiomeCount()
 	{
 		if (this.m_Color2BiomeMap == null)
@@ -43,14 +43,14 @@ public class WorldBiomes
 		return this.m_Color2BiomeMap.Count;
 	}
 
-	// Token: 0x06005DF8 RID: 24056 RVA: 0x0024A564 File Offset: 0x00248764
+	// Token: 0x06005E19 RID: 24089 RVA: 0x0024B8E4 File Offset: 0x00249AE4
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public Dictionary<uint, BiomeDefinition> GetBiomeMap()
 	{
 		return this.m_Color2BiomeMap;
 	}
 
-	// Token: 0x06005DF9 RID: 24057 RVA: 0x0024A56C File Offset: 0x0024876C
+	// Token: 0x06005E1A RID: 24090 RVA: 0x0024B8EC File Offset: 0x00249AEC
 	public BiomeDefinition GetBiome(Color32 _color)
 	{
 		if (this.m_Color2BiomeMap.ContainsKey((uint)(((int)_color.r << 16) | ((int)_color.g << 8) | (int)_color.b)))
@@ -60,14 +60,14 @@ public class WorldBiomes
 		return null;
 	}
 
-	// Token: 0x06005DFA RID: 24058 RVA: 0x0024A5C5 File Offset: 0x002487C5
+	// Token: 0x06005E1B RID: 24091 RVA: 0x0024B945 File Offset: 0x00249B45
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public BiomeDefinition GetBiome(byte _id)
 	{
 		return this.m_Id2BiomeArr[(int)_id];
 	}
 
-	// Token: 0x06005DFB RID: 24059 RVA: 0x0024A5CF File Offset: 0x002487CF
+	// Token: 0x06005E1C RID: 24092 RVA: 0x0024B94F File Offset: 0x00249B4F
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public bool TryGetBiome(byte _id, out BiomeDefinition _bd)
 	{
@@ -75,7 +75,7 @@ public class WorldBiomes
 		return _bd != null;
 	}
 
-	// Token: 0x06005DFC RID: 24060 RVA: 0x0024A5E0 File Offset: 0x002487E0
+	// Token: 0x06005E1D RID: 24093 RVA: 0x0024B960 File Offset: 0x00249B60
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public BiomeDefinition GetBiome(string _name)
 	{
@@ -86,7 +86,7 @@ public class WorldBiomes
 		return this.m_Name2BiomeMap[_name];
 	}
 
-	// Token: 0x06005DFD RID: 24061 RVA: 0x0024A600 File Offset: 0x00248800
+	// Token: 0x06005E1E RID: 24094 RVA: 0x0024B980 File Offset: 0x00249B80
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void readXML(XDocument _xml, bool _instantiateReferences)
 	{
@@ -183,7 +183,7 @@ public class WorldBiomes
 		}
 	}
 
-	// Token: 0x06005DFE RID: 24062 RVA: 0x0024AB98 File Offset: 0x00248D98
+	// Token: 0x06005E1F RID: 24095 RVA: 0x0024BF18 File Offset: 0x0024A118
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BiomeDefinition parseBiome(byte id, byte subId, string name, XElement biomeElement, bool _instantiateReferences)
 	{
@@ -377,7 +377,7 @@ public class WorldBiomes
 		return biomeDefinition;
 	}
 
-	// Token: 0x06005DFF RID: 24063 RVA: 0x0024B528 File Offset: 0x00249728
+	// Token: 0x06005E20 RID: 24096 RVA: 0x0024C8A8 File Offset: 0x0024AAA8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ParseWeather(BiomeDefinition _bd, XElement _xe)
 	{
@@ -443,7 +443,7 @@ public class WorldBiomes
 		}
 	}
 
-	// Token: 0x06005E00 RID: 24064 RVA: 0x0024B7F4 File Offset: 0x002499F4
+	// Token: 0x06005E21 RID: 24097 RVA: 0x0024CB74 File Offset: 0x0024AD74
 	public static BlockValue GetBlockValueForName(string blockname)
 	{
 		ItemValue item = ItemClass.GetItem(blockname, false);
@@ -454,7 +454,7 @@ public class WorldBiomes
 		return item.ToBlockValue(false);
 	}
 
-	// Token: 0x06005E01 RID: 24065 RVA: 0x0024B824 File Offset: 0x00249A24
+	// Token: 0x06005E22 RID: 24098 RVA: 0x0024CBA4 File Offset: 0x0024ADA4
 	public PoiMapElement getPoiForColor(uint uiColor)
 	{
 		PoiMapElement poiMapElement;
@@ -465,7 +465,7 @@ public class WorldBiomes
 		return null;
 	}
 
-	// Token: 0x06005E02 RID: 24066 RVA: 0x0024B844 File Offset: 0x00249A44
+	// Token: 0x06005E23 RID: 24099 RVA: 0x0024CBC4 File Offset: 0x0024ADC4
 	public void AddPoiMapElement(PoiMapElement _newElement)
 	{
 		if (!this.m_PoiMap.ContainsKey(_newElement.m_uColorId))
@@ -474,7 +474,7 @@ public class WorldBiomes
 		}
 	}
 
-	// Token: 0x06005E03 RID: 24067 RVA: 0x0024B86C File Offset: 0x00249A6C
+	// Token: 0x06005E24 RID: 24100 RVA: 0x0024CBEC File Offset: 0x0024ADEC
 	public int GetTotalBluffsCount()
 	{
 		int num = 0;
@@ -488,22 +488,22 @@ public class WorldBiomes
 		return num;
 	}
 
-	// Token: 0x040048FA RID: 18682
+	// Token: 0x0400490C RID: 18700
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<uint, BiomeDefinition> m_Color2BiomeMap;
 
-	// Token: 0x040048FB RID: 18683
+	// Token: 0x0400490D RID: 18701
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BiomeDefinition[] m_Id2BiomeArr;
 
-	// Token: 0x040048FC RID: 18684
+	// Token: 0x0400490E RID: 18702
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<string, BiomeDefinition> m_Name2BiomeMap;
 
-	// Token: 0x040048FD RID: 18685
+	// Token: 0x0400490F RID: 18703
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<uint, PoiMapElement> m_PoiMap;
 
-	// Token: 0x040048FE RID: 18686
+	// Token: 0x04004910 RID: 18704
 	public static WorldBiomes Instance;
 }

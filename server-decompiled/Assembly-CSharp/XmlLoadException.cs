@@ -2,22 +2,22 @@
 using System.Xml;
 using System.Xml.Linq;
 
-// Token: 0x0200152D RID: 5421
+// Token: 0x02001532 RID: 5426
 public class XmlLoadException : Exception
 {
-	// Token: 0x0600AA05 RID: 43525 RVA: 0x003F44CC File Offset: 0x003F26CC
+	// Token: 0x0600AA3E RID: 43582 RVA: 0x003F6C80 File Offset: 0x003F4E80
 	public XmlLoadException(string _xmlName, XElement _element, string _message)
 		: this(XmlLoadException.buildMessage(_element, _xmlName, _message))
 	{
 	}
 
-	// Token: 0x0600AA06 RID: 43526 RVA: 0x003F44DC File Offset: 0x003F26DC
+	// Token: 0x0600AA3F RID: 43583 RVA: 0x003F6C90 File Offset: 0x003F4E90
 	public XmlLoadException(string _xmlName, XElement _element, string _message, Exception _innerException)
 		: this(XmlLoadException.buildMessage(_element, _xmlName, _message), _innerException)
 	{
 	}
 
-	// Token: 0x0600AA07 RID: 43527 RVA: 0x003F44F0 File Offset: 0x003F26F0
+	// Token: 0x0600AA40 RID: 43584 RVA: 0x003F6CA4 File Offset: 0x003F4EA4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string buildMessage(XElement _element, string _xmlName, string _message)
 	{
@@ -30,14 +30,14 @@ public class XmlLoadException : Exception
 		});
 	}
 
-	// Token: 0x0600AA08 RID: 43528 RVA: 0x003C81C7 File Offset: 0x003C63C7
+	// Token: 0x0600AA41 RID: 43585 RVA: 0x003CA7BF File Offset: 0x003C89BF
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XmlLoadException(string _message)
 		: base(_message)
 	{
 	}
 
-	// Token: 0x0600AA09 RID: 43529 RVA: 0x003C81D0 File Offset: 0x003C63D0
+	// Token: 0x0600AA42 RID: 43586 RVA: 0x003CA7C8 File Offset: 0x003C89C8
 	public XmlLoadException(string _message, Exception _innerException)
 		: base(_message, _innerException)
 	{

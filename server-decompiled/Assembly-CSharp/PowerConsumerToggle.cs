@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x0200091A RID: 2330
+// Token: 0x0200091B RID: 2331
 public class PowerConsumerToggle : PowerConsumer
 {
-	// Token: 0x17000738 RID: 1848
-	// (get) Token: 0x060042B5 RID: 17077 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x17000737 RID: 1847
+	// (get) Token: 0x060042D4 RID: 17108 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override PowerItem.PowerItemTypes PowerItemType
 	{
 		get
@@ -14,9 +14,9 @@ public class PowerConsumerToggle : PowerConsumer
 		}
 	}
 
-	// Token: 0x17000739 RID: 1849
-	// (get) Token: 0x060042B6 RID: 17078 RVA: 0x001A377B File Offset: 0x001A197B
-	// (set) Token: 0x060042B7 RID: 17079 RVA: 0x001A3783 File Offset: 0x001A1983
+	// Token: 0x17000738 RID: 1848
+	// (get) Token: 0x060042D5 RID: 17109 RVA: 0x001A4077 File Offset: 0x001A2277
+	// (set) Token: 0x060042D6 RID: 17110 RVA: 0x001A407F File Offset: 0x001A227F
 	public bool IsToggled
 	{
 		get
@@ -30,7 +30,7 @@ public class PowerConsumerToggle : PowerConsumer
 		}
 	}
 
-	// Token: 0x060042B8 RID: 17080 RVA: 0x001A3794 File Offset: 0x001A1994
+	// Token: 0x060042D7 RID: 17111 RVA: 0x001A4090 File Offset: 0x001A2290
 	public override void HandlePowerUpdate(bool isOn)
 	{
 		bool flag = this.isPowered && isOn && this.isToggled;
@@ -52,7 +52,7 @@ public class PowerConsumerToggle : PowerConsumer
 		}
 	}
 
-	// Token: 0x060042B9 RID: 17081 RVA: 0x001A381C File Offset: 0x001A1A1C
+	// Token: 0x060042D8 RID: 17112 RVA: 0x001A4118 File Offset: 0x001A2318
 	public override void HandlePowerReceived(ref ushort power)
 	{
 		ushort num = (ushort)Mathf.Min((int)this.RequiredPower, (int)power);
@@ -84,21 +84,21 @@ public class PowerConsumerToggle : PowerConsumer
 		}
 	}
 
-	// Token: 0x060042BA RID: 17082 RVA: 0x001A38AF File Offset: 0x001A1AAF
+	// Token: 0x060042D9 RID: 17113 RVA: 0x001A41AB File Offset: 0x001A23AB
 	public override void read(PooledBinaryReader _br, byte _version)
 	{
 		base.read(_br, _version);
 		this.isToggled = _br.ReadBoolean();
 	}
 
-	// Token: 0x060042BB RID: 17083 RVA: 0x001A38C5 File Offset: 0x001A1AC5
+	// Token: 0x060042DA RID: 17114 RVA: 0x001A41C1 File Offset: 0x001A23C1
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
 		_bw.Write(this.isToggled);
 	}
 
-	// Token: 0x0400363B RID: 13883
+	// Token: 0x0400364D RID: 13901
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool isToggled = true;
 }

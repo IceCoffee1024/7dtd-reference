@@ -8,10 +8,10 @@ using Pathfinding.Util;
 
 namespace Platform.EOS
 {
-	// Token: 0x02001D6A RID: 7530
+	// Token: 0x02001D8B RID: 7563
 	public class SanctionsCheck
 	{
-		// Token: 0x0600DEF2 RID: 57074 RVA: 0x004F53AE File Offset: 0x004F35AE
+		// Token: 0x0600DFC4 RID: 57284 RVA: 0x004F9902 File Offset: 0x004F7B02
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator WaitUntilSanctionsCheck(CoroutineCancellationToken _cancellationToken = null)
 		{
@@ -26,7 +26,7 @@ namespace Platform.EOS
 			yield break;
 		}
 
-		// Token: 0x0600DEF3 RID: 57075 RVA: 0x004F53C4 File Offset: 0x004F35C4
+		// Token: 0x0600DFC5 RID: 57285 RVA: 0x004F9918 File Offset: 0x004F7B18
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public IEnumerator CheckSanctionsEnumerator(SanctionsInterface _sanctionsInterface, ProductUserId _productUserId, [CanBeNull] ProductUserId _localUser, Action<SanctionsCheckResult> callback, CoroutineCancellationToken _cancellationToken = null)
 		{
@@ -64,7 +64,7 @@ namespace Platform.EOS
 			yield break;
 		}
 
-		// Token: 0x0600DEF4 RID: 57076 RVA: 0x004F53F8 File Offset: 0x004F35F8
+		// Token: 0x0600DFC6 RID: 57286 RVA: 0x004F994C File Offset: 0x004F7B4C
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public void CheckSanctions(SanctionsInterface _sanctionsInterface, ProductUserId _productUserId, [CanBeNull] ProductUserId _localUser, Action<SanctionsCheckResult> callback)
 		{
@@ -91,7 +91,7 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0600DEF5 RID: 57077 RVA: 0x004F54B8 File Offset: 0x004F36B8
+		// Token: 0x0600DFC7 RID: 57287 RVA: 0x004F9A0C File Offset: 0x004F7C0C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnSanctionsQueryResolveAndGatherSanctions(ref QueryActivePlayerSanctionsCallbackInfo data, Action<SanctionsCheckResult> callback)
 		{
@@ -184,19 +184,19 @@ namespace Platform.EOS
 			}
 		}
 
-		// Token: 0x0400A850 RID: 43088
+		// Token: 0x0400A8E6 RID: 43238
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ProductUserId productUserId;
 
-		// Token: 0x0400A851 RID: 43089
+		// Token: 0x0400A8E7 RID: 43239
 		[PublicizedFrom(EAccessModifier.Private)]
 		public SanctionsInterface sanctionsInterface;
 
-		// Token: 0x0400A852 RID: 43090
+		// Token: 0x0400A8E8 RID: 43240
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool queryInProgress;
 
-		// Token: 0x0400A853 RID: 43091
+		// Token: 0x0400A8E9 RID: 43241
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<EOSSanction> CurrentCheckSanctions;
 	}

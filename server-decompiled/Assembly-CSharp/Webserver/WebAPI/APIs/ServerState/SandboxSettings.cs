@@ -8,17 +8,17 @@ using Utf8Json.Resolvers;
 
 namespace Webserver.WebAPI.APIs.ServerState
 {
-	// Token: 0x02001B39 RID: 6969
+	// Token: 0x02001B4B RID: 6987
 	[Preserve]
 	public class SandboxSettings : AbsRestApi
 	{
-		// Token: 0x0600D16E RID: 53614 RVA: 0x004BDD45 File Offset: 0x004BBF45
+		// Token: 0x0600D1DE RID: 53726 RVA: 0x004C10A5 File Offset: 0x004BF2A5
 		public SandboxSettings()
 			: base("SandboxSettings")
 		{
 		}
 
-		// Token: 0x0600D16F RID: 53615 RVA: 0x004BDD54 File Offset: 0x004BBF54
+		// Token: 0x0600D1DF RID: 53727 RVA: 0x004C10B4 File Offset: 0x004BF2B4
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void HandleRestGet(RequestContext _context)
 		{
@@ -51,7 +51,7 @@ namespace Webserver.WebAPI.APIs.ServerState
 			AbsRestApi.SendEnvelopedResult(_context, ref jsonWriter, HttpStatusCode.OK, null, null, null);
 		}
 
-		// Token: 0x0600D170 RID: 53616 RVA: 0x004BDE58 File Offset: 0x004BC058
+		// Token: 0x0600D1E0 RID: 53728 RVA: 0x004C11B8 File Offset: 0x004BF3B8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void logSandbox(ref JsonWriter _writer, SandboxOptionPreset _preset, bool _onlyChanged, bool _detailed)
 		{
@@ -124,7 +124,7 @@ namespace Webserver.WebAPI.APIs.ServerState
 			}
 		}
 
-		// Token: 0x0600D171 RID: 53617 RVA: 0x004BE02C File Offset: 0x004BC22C
+		// Token: 0x0600D1E1 RID: 53729 RVA: 0x004C138C File Offset: 0x004BF58C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void logValue(ref JsonWriter _writer, int _index, object _value, string _localizedValue)
 		{
@@ -135,84 +135,84 @@ namespace Webserver.WebAPI.APIs.ServerState
 			JsonSerializer.Serialize<SandboxSettings.SandboxOptionValue>(ref _writer, sandboxOptionValue);
 		}
 
-		// Token: 0x04009EBF RID: 40639
+		// Token: 0x04009F2A RID: 40746
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string QueryParamCode = "code";
 
-		// Token: 0x04009EC0 RID: 40640
+		// Token: 0x04009F2B RID: 40747
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string QueryParamOnlyChanged = "onlyChanged";
 
-		// Token: 0x04009EC1 RID: 40641
+		// Token: 0x04009F2C RID: 40748
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string QueryParamDetailed = "detailed";
 
-		// Token: 0x04009EC2 RID: 40642
+		// Token: 0x04009F2D RID: 40749
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonCodeKey = JsonWriter.GetEncodedPropertyNameWithBeginObject("code");
 
-		// Token: 0x04009EC3 RID: 40643
+		// Token: 0x04009F2E RID: 40750
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonOptionsKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("options");
 
-		// Token: 0x04009EC4 RID: 40644
+		// Token: 0x04009F2F RID: 40751
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonOptInternalKey = JsonWriter.GetEncodedPropertyNameWithBeginObject("key");
 
-		// Token: 0x04009EC5 RID: 40645
+		// Token: 0x04009F30 RID: 40752
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonOptDetailsKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("details");
 
-		// Token: 0x04009EC6 RID: 40646
+		// Token: 0x04009F31 RID: 40753
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonOptTypeKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("type");
 
-		// Token: 0x04009EC7 RID: 40647
+		// Token: 0x04009F32 RID: 40754
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonOptActiveValueKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("activeValue");
 
-		// Token: 0x04009EC8 RID: 40648
+		// Token: 0x04009F33 RID: 40755
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonOptDefaultValueKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("defaultValue");
 
-		// Token: 0x04009EC9 RID: 40649
+		// Token: 0x04009F34 RID: 40756
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonOptValueSetKey = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("valueSet");
 
-		// Token: 0x02001B3A RID: 6970
+		// Token: 0x02001B4C RID: 6988
 		[PublicizedFrom(EAccessModifier.Private)]
 		public struct SandboxOptionInfo
 		{
-			// Token: 0x04009ECA RID: 40650
+			// Token: 0x04009F35 RID: 40757
 			[UsedImplicitly]
 			public string CategoryName;
 
-			// Token: 0x04009ECB RID: 40651
+			// Token: 0x04009F36 RID: 40758
 			[UsedImplicitly]
 			public string InternalName;
 
-			// Token: 0x04009ECC RID: 40652
+			// Token: 0x04009F37 RID: 40759
 			[UsedImplicitly]
 			public string LocalizedName;
 
-			// Token: 0x04009ECD RID: 40653
+			// Token: 0x04009F38 RID: 40760
 			[UsedImplicitly]
 			public string Description;
 		}
 
-		// Token: 0x02001B3B RID: 6971
+		// Token: 0x02001B4D RID: 6989
 		[PublicizedFrom(EAccessModifier.Private)]
 		public struct SandboxOptionValue
 		{
-			// Token: 0x04009ECE RID: 40654
+			// Token: 0x04009F39 RID: 40761
 			[UsedImplicitly]
 			public int Index;
 
-			// Token: 0x04009ECF RID: 40655
+			// Token: 0x04009F3A RID: 40762
 			[UsedImplicitly]
 			public object Value;
 
-			// Token: 0x04009ED0 RID: 40656
+			// Token: 0x04009F3B RID: 40763
 			[UsedImplicitly]
 			public string LocalizedName;
 		}

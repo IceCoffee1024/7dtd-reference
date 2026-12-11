@@ -1,10 +1,10 @@
 ﻿using System;
 
-// Token: 0x0200092A RID: 2346
+// Token: 0x0200092B RID: 2347
 public class PowerTripWireRelay : PowerTrigger
 {
-	// Token: 0x17000758 RID: 1880
-	// (get) Token: 0x0600434C RID: 17228 RVA: 0x000816C6 File Offset: 0x0007F8C6
+	// Token: 0x17000757 RID: 1879
+	// (get) Token: 0x0600436B RID: 17259 RVA: 0x000817BA File Offset: 0x0007F9BA
 	public override PowerItem.PowerItemTypes PowerItemType
 	{
 		get

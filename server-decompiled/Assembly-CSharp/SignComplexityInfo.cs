@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x02000AAB RID: 2731
+// Token: 0x02000AAD RID: 2733
 public struct SignComplexityInfo
 {
 	// Token: 0x17000904 RID: 2308
-	// (get) Token: 0x060051CC RID: 20940 RVA: 0x001F54CD File Offset: 0x001F36CD
+	// (get) Token: 0x060051EF RID: 20975 RVA: 0x001F5FD5 File Offset: 0x001F41D5
 	public bool IsValid
 	{
 		get
@@ -15,7 +15,7 @@ public struct SignComplexityInfo
 	}
 
 	// Token: 0x17000905 RID: 2309
-	// (get) Token: 0x060051CD RID: 20941 RVA: 0x001F54D8 File Offset: 0x001F36D8
+	// (get) Token: 0x060051F0 RID: 20976 RVA: 0x001F5FE0 File Offset: 0x001F41E0
 	public static SignComplexityInfo Invalid
 	{
 		get
@@ -24,7 +24,7 @@ public struct SignComplexityInfo
 		}
 	}
 
-	// Token: 0x060051CE RID: 20942 RVA: 0x001F54F9 File Offset: 0x001F36F9
+	// Token: 0x060051F1 RID: 20977 RVA: 0x001F6001 File Offset: 0x001F4201
 	public SignComplexityInfo(float totalComplexity, Dictionary<SignData.SignLayer, LayerComplexityInfo> complexityByLayer, LayerStackInfo stackInfo)
 	{
 		this.TotalComplexity = totalComplexity;
@@ -32,20 +32,20 @@ public struct SignComplexityInfo
 		this.StackInfo = stackInfo;
 	}
 
-	// Token: 0x060051CF RID: 20943 RVA: 0x001F5510 File Offset: 0x001F3710
+	// Token: 0x060051F2 RID: 20978 RVA: 0x001F6018 File Offset: 0x001F4218
 	public bool TryGetLayerComplexityInfo(SignData.SignLayer layer, out LayerComplexityInfo layerComplexityInfo)
 	{
 		layerComplexityInfo = default(LayerComplexityInfo);
 		return layer != null && this.ComplexityByLayer != null && this.ComplexityByLayer.TryGetValue(layer, out layerComplexityInfo);
 	}
 
-	// Token: 0x04003F40 RID: 16192
+	// Token: 0x04003F54 RID: 16212
 	public readonly float TotalComplexity;
 
-	// Token: 0x04003F41 RID: 16193
+	// Token: 0x04003F55 RID: 16213
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<SignData.SignLayer, LayerComplexityInfo> ComplexityByLayer;
 
-	// Token: 0x04003F42 RID: 16194
+	// Token: 0x04003F56 RID: 16214
 	public readonly LayerStackInfo StackInfo;
 }

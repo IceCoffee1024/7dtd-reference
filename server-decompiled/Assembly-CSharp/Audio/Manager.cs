@@ -5,11 +5,11 @@ using UnityEngine;
 
 namespace Audio
 {
-	// Token: 0x02001B79 RID: 7033
+	// Token: 0x02001B8B RID: 7051
 	public class Manager : IDisposable
 	{
-		// Token: 0x17001A81 RID: 6785
-		// (get) Token: 0x0600D2A8 RID: 53928 RVA: 0x004C4A8E File Offset: 0x004C2C8E
+		// Token: 0x17001A97 RID: 6807
+		// (get) Token: 0x0600D318 RID: 54040 RVA: 0x004C7E7E File Offset: 0x004C607E
 		public static Manager Instance
 		{
 			get
@@ -22,7 +22,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2A9 RID: 53929 RVA: 0x004C4AA6 File Offset: 0x004C2CA6
+		// Token: 0x0600D319 RID: 54041 RVA: 0x004C7E96 File Offset: 0x004C6096
 		public Manager()
 		{
 			this.PositionalSoundsPlaying = new GameObject("PositionalSoundsPlaying");
@@ -30,7 +30,7 @@ namespace Audio
 			Origin.Add(this.PositionalSoundsPlayingT, 0);
 		}
 
-		// Token: 0x0600D2AA RID: 53930 RVA: 0x004C4ADC File Offset: 0x004C2CDC
+		// Token: 0x0600D31A RID: 54042 RVA: 0x004C7ECC File Offset: 0x004C60CC
 		public static void Init()
 		{
 			Manager.audioData = new Dictionary<string, XmlData>(StringComparer.OrdinalIgnoreCase);
@@ -47,7 +47,7 @@ namespace Audio
 			Manager.random = GameRandomManager.Instance.CreateGameRandom();
 		}
 
-		// Token: 0x0600D2AB RID: 53931 RVA: 0x004C4B70 File Offset: 0x004C2D70
+		// Token: 0x0600D31B RID: 54043 RVA: 0x004C7F60 File Offset: 0x004C6160
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static EntityPlayerLocal LocalPlayer()
 		{
@@ -58,7 +58,7 @@ namespace Audio
 			return Manager.localPlayer;
 		}
 
-		// Token: 0x0600D2AC RID: 53932 RVA: 0x004C4B98 File Offset: 0x004C2D98
+		// Token: 0x0600D31C RID: 54044 RVA: 0x004C7F88 File Offset: 0x004C6188
 		public static void OriginChanged(Vector3 offset)
 		{
 			Manager.updateCurrentListener();
@@ -92,7 +92,7 @@ namespace Audio
 			Manager.DopplerCheckForMove();
 		}
 
-		// Token: 0x0600D2AD RID: 53933 RVA: 0x004C4CA0 File Offset: 0x004C2EA0
+		// Token: 0x0600D31D RID: 54045 RVA: 0x004C8090 File Offset: 0x004C6290
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void DopplerCheckForMove()
 		{
@@ -123,7 +123,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2AE RID: 53934 RVA: 0x004C4D4C File Offset: 0x004C2F4C
+		// Token: 0x0600D31E RID: 54046 RVA: 0x004C813C File Offset: 0x004C633C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void DopplerRestore()
 		{
@@ -142,7 +142,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2AF RID: 53935 RVA: 0x004C4DAD File Offset: 0x004C2FAD
+		// Token: 0x0600D31F RID: 54047 RVA: 0x004C819D File Offset: 0x004C639D
 		public static void AddSoundToIgnoreDistanceCheckList(string soundGroupName)
 		{
 			if (Manager.ignoreDistanceCheckSounds == null)
@@ -155,7 +155,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2B0 RID: 53936 RVA: 0x004C4DD9 File Offset: 0x004C2FD9
+		// Token: 0x0600D320 RID: 54048 RVA: 0x004C81C9 File Offset: 0x004C63C9
 		public static bool IgnoresDistanceCheck(string soundGroupName)
 		{
 			Manager.StripOffDirectories(ref soundGroupName);
@@ -166,13 +166,13 @@ namespace Audio
 			return Manager.ignoreDistanceCheckSounds.ContainsKey(soundGroupName);
 		}
 
-		// Token: 0x0600D2B1 RID: 53937 RVA: 0x004C4DFE File Offset: 0x004C2FFE
+		// Token: 0x0600D321 RID: 54049 RVA: 0x004C81EE File Offset: 0x004C63EE
 		public static void Reset()
 		{
 			Manager.Init();
 		}
 
-		// Token: 0x0600D2B2 RID: 53938 RVA: 0x004C4E05 File Offset: 0x004C3005
+		// Token: 0x0600D322 RID: 54050 RVA: 0x004C81F5 File Offset: 0x004C63F5
 		public static void CleanUp()
 		{
 			if (Manager.Instance.PositionalSoundsPlaying != null)
@@ -183,7 +183,7 @@ namespace Audio
 			Manager.instance = null;
 		}
 
-		// Token: 0x0600D2B3 RID: 53939 RVA: 0x004C4E40 File Offset: 0x004C3040
+		// Token: 0x0600D323 RID: 54051 RVA: 0x004C8230 File Offset: 0x004C6430
 		public static void AddAudioData(XmlData _data)
 		{
 			Manager.StripOffDirectories(ref _data.soundGroupName);
@@ -213,7 +213,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2B4 RID: 53940 RVA: 0x004C4F40 File Offset: 0x004C3140
+		// Token: 0x0600D324 RID: 54052 RVA: 0x004C8330 File Offset: 0x004C6530
 		public static void AddSubtitleData(List<SubtitleData> subtitleDatas, List<SubtitleSpeakerColor> speakerColors)
 		{
 			Manager.subtitleCache = new Dictionary<string, SubtitleData>();
@@ -229,7 +229,7 @@ namespace Audio
 			Log.Out(string.Format("Added {0} subtitle data entries and {1} speaker colors", Manager.subtitleCache.Count, Manager.subtitleSpeakerColorCache.Count));
 		}
 
-		// Token: 0x0600D2B5 RID: 53941 RVA: 0x004C5028 File Offset: 0x004C3228
+		// Token: 0x0600D325 RID: 54053 RVA: 0x004C8418 File Offset: 0x004C6618
 		public static void PauseGameplayAudio()
 		{
 			List<AudioSource> list = Manager.playingAudioSources;
@@ -249,7 +249,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2B6 RID: 53942 RVA: 0x004C50A8 File Offset: 0x004C32A8
+		// Token: 0x0600D326 RID: 54054 RVA: 0x004C8498 File Offset: 0x004C6698
 		public static void UnPauseGameplayAudio()
 		{
 			List<AudioSource> list = Manager.playingAudioSources;
@@ -269,7 +269,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2B7 RID: 53943 RVA: 0x004C5128 File Offset: 0x004C3328
+		// Token: 0x0600D327 RID: 54055 RVA: 0x004C8518 File Offset: 0x004C6718
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static AudioSource LoadAudio(bool _forcedLooping, float _listenerDistance, string _clipName, string _audioSourceName)
 		{
@@ -346,7 +346,7 @@ namespace Audio
 			return audioSource;
 		}
 
-		// Token: 0x0600D2B8 RID: 53944 RVA: 0x004C52CC File Offset: 0x004C34CC
+		// Token: 0x0600D328 RID: 54056 RVA: 0x004C86BC File Offset: 0x004C68BC
 		public static void BroadcastPlay(string soundGroupName)
 		{
 			if (soundGroupName == null)
@@ -369,7 +369,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2B9 RID: 53945 RVA: 0x004C5354 File Offset: 0x004C3554
+		// Token: 0x0600D329 RID: 54057 RVA: 0x004C8744 File Offset: 0x004C6944
 		public static void BroadcastPlay(Entity entity, string soundGroupName, bool signalOnly = false, float volumeScale = 1f)
 		{
 			if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsClient && signalOnly)
@@ -401,13 +401,13 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2BA RID: 53946 RVA: 0x004C53F5 File Offset: 0x004C35F5
+		// Token: 0x0600D32A RID: 54058 RVA: 0x004C87E5 File Offset: 0x004C69E5
 		public static void BroadcastPlayByLocalPlayer(Vector3 position, string soundGroupName)
 		{
 			Manager.BroadcastPlay(Manager.LocalPlayer(), position, soundGroupName);
 		}
 
-		// Token: 0x0600D2BB RID: 53947 RVA: 0x004C5404 File Offset: 0x004C3604
+		// Token: 0x0600D32B RID: 54059 RVA: 0x004C87F4 File Offset: 0x004C69F4
 		public static void BroadcastPlay(Entity entity, Vector3 position, string soundGroupName)
 		{
 			if (soundGroupName == null)
@@ -430,7 +430,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2BC RID: 53948 RVA: 0x004C54A0 File Offset: 0x004C36A0
+		// Token: 0x0600D32C RID: 54060 RVA: 0x004C8890 File Offset: 0x004C6A90
 		public static void BroadcastPlay(Vector3 position, string soundGroupName, float _occlusion = 0f)
 		{
 			if (soundGroupName == null)
@@ -453,7 +453,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2BD RID: 53949 RVA: 0x004C5510 File Offset: 0x004C3710
+		// Token: 0x0600D32D RID: 54061 RVA: 0x004C8900 File Offset: 0x004C6B00
 		public static void BroadcastStop(int entityId, string soundGroupName)
 		{
 			if (soundGroupName == null)
@@ -476,7 +476,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2BE RID: 53950 RVA: 0x004C5574 File Offset: 0x004C3774
+		// Token: 0x0600D32E RID: 54062 RVA: 0x004C8964 File Offset: 0x004C6B64
 		public static void BroadcastStop(Vector3 position, string soundGroupName)
 		{
 			if (soundGroupName == null)
@@ -499,7 +499,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2BF RID: 53951 RVA: 0x004C55D8 File Offset: 0x004C37D8
+		// Token: 0x0600D32F RID: 54063 RVA: 0x004C89C8 File Offset: 0x004C6BC8
 		public static Handle Play(Vector3 position, string soundGroupName, int entityId = -1, bool wantHandle = false, float _volumeScale = 1f)
 		{
 			Entity entity = null;
@@ -668,7 +668,7 @@ namespace Audio
 			return null;
 		}
 
-		// Token: 0x0600D2C0 RID: 53952 RVA: 0x004C5B34 File Offset: 0x004C3D34
+		// Token: 0x0600D330 RID: 54064 RVA: 0x004C8F24 File Offset: 0x004C7124
 		public static Handle Play(Entity _entity, string soundGroupName, float volumeScale = 1f, bool wantHandle = false)
 		{
 			Manager.ConvertName(ref soundGroupName, _entity);
@@ -978,7 +978,7 @@ namespace Audio
 			return handle;
 		}
 
-		// Token: 0x0600D2C1 RID: 53953 RVA: 0x004C63E0 File Offset: 0x004C45E0
+		// Token: 0x0600D331 RID: 54065 RVA: 0x004C97D0 File Offset: 0x004C79D0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void SetPitch(AudioSource _src, XmlData _data, float _shift)
 		{
@@ -991,7 +991,7 @@ namespace Audio
 			_src.pitch = num;
 		}
 
-		// Token: 0x0600D2C2 RID: 53954 RVA: 0x004C6420 File Offset: 0x004C4620
+		// Token: 0x0600D332 RID: 54066 RVA: 0x004C9810 File Offset: 0x004C7A10
 		public static void StopAllLocal()
 		{
 			if (Manager.playingAudioSources != null)
@@ -1006,7 +1006,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2C3 RID: 53955 RVA: 0x004C646C File Offset: 0x004C466C
+		// Token: 0x0600D333 RID: 54067 RVA: 0x004C985C File Offset: 0x004C7A5C
 		public static void AddPlayingAudioSource(AudioSource _src)
 		{
 			List<AudioSource> list = Manager.playingAudioSources;
@@ -1016,7 +1016,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2C4 RID: 53956 RVA: 0x004C64B0 File Offset: 0x004C46B0
+		// Token: 0x0600D334 RID: 54068 RVA: 0x004C98A0 File Offset: 0x004C7AA0
 		public static void AddPlayAndCleanupAudioSource(string soundGroupName, AudioSource _src)
 		{
 			DictionaryList<string, List<AudioSource>> dictionaryList = Manager.playAndCleanupSources;
@@ -1035,7 +1035,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2C5 RID: 53957 RVA: 0x004C651C File Offset: 0x004C471C
+		// Token: 0x0600D335 RID: 54069 RVA: 0x004C990C File Offset: 0x004C7B0C
 		public static void RemovePlayingAudioSource(AudioSource _src)
 		{
 			List<AudioSource> list = Manager.playingAudioSources;
@@ -1045,7 +1045,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2C6 RID: 53958 RVA: 0x004C6564 File Offset: 0x004C4764
+		// Token: 0x0600D336 RID: 54070 RVA: 0x004C9954 File Offset: 0x004C7B54
 		public static void RemovePlayAndCleanupAudioSource(string soundGroupName, AudioSource _src)
 		{
 			DictionaryList<string, List<AudioSource>> dictionaryList = Manager.playAndCleanupSources;
@@ -1067,7 +1067,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2C7 RID: 53959 RVA: 0x004C65D8 File Offset: 0x004C47D8
+		// Token: 0x0600D337 RID: 54071 RVA: 0x004C99C8 File Offset: 0x004C7BC8
 		public static void FadeOut(int entityId, string soundGroupName)
 		{
 			if (!Manager.CheckGlobalPlayRequirements(soundGroupName))
@@ -1100,7 +1100,7 @@ namespace Audio
 			dictionary.Add(soundGroupName, nearAndFarGO);
 		}
 
-		// Token: 0x0600D2C8 RID: 53960 RVA: 0x004C6648 File Offset: 0x004C4848
+		// Token: 0x0600D338 RID: 54072 RVA: 0x004C9A38 File Offset: 0x004C7C38
 		public static void Stop(int entityId, string soundGroupName)
 		{
 			if (!Manager.CheckGlobalPlayRequirements(soundGroupName))
@@ -1144,7 +1144,7 @@ namespace Audio
 			Manager.StopPlayAndCleanupSource(soundGroupName);
 		}
 
-		// Token: 0x0600D2C9 RID: 53961 RVA: 0x004C674C File Offset: 0x004C494C
+		// Token: 0x0600D339 RID: 54073 RVA: 0x004C9B3C File Offset: 0x004C7D3C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void StopGroupLoop(Dictionary<string, Manager.NearAndFarGO> soundGroup, string soundGroupName)
 		{
@@ -1175,7 +1175,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2CA RID: 53962 RVA: 0x004C67E0 File Offset: 0x004C49E0
+		// Token: 0x0600D33A RID: 54074 RVA: 0x004C9BD0 File Offset: 0x004C7DD0
 		public static void Stop(Vector3 position, string soundGroupName)
 		{
 			if (!Manager.CheckGlobalPlayRequirements(soundGroupName))
@@ -1216,7 +1216,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2CB RID: 53963 RVA: 0x004C68BC File Offset: 0x004C4ABC
+		// Token: 0x0600D33B RID: 54075 RVA: 0x004C9CAC File Offset: 0x004C7EAC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void StopPlayAndCleanupSource(string soundGroupName)
 		{
@@ -1240,7 +1240,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2CC RID: 53964 RVA: 0x004C6944 File Offset: 0x004C4B44
+		// Token: 0x0600D33C RID: 54076 RVA: 0x004C9D34 File Offset: 0x004C7F34
 		public static void PlayInsidePlayerHead(string soundGroupNameBegin, int entityID)
 		{
 			string text = soundGroupNameBegin + "_lp";
@@ -1326,7 +1326,7 @@ namespace Audio
 			new PlayAndCleanup(loopingPair, text);
 		}
 
-		// Token: 0x0600D2CD RID: 53965 RVA: 0x004C6B24 File Offset: 0x004C4D24
+		// Token: 0x0600D33D RID: 54077 RVA: 0x004C9F14 File Offset: 0x004C8114
 		public static void PlayInsidePlayerHead(string soundGroupName, int entityID = -1, float delay = 0f, bool isLooping = false, bool isUnique = false)
 		{
 			if (!Manager.CheckGlobalPlayRequirements(soundGroupName))
@@ -1410,7 +1410,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2CE RID: 53966 RVA: 0x004C6D20 File Offset: 0x004C4F20
+		// Token: 0x0600D33E RID: 54078 RVA: 0x004CA110 File Offset: 0x004C8310
 		public static void StopLoopInsidePlayerHead(string soundGroupName, int entityID = -1, bool stopImmediately = false)
 		{
 			if (!Manager.CheckGlobalPlayRequirements(soundGroupName))
@@ -1435,7 +1435,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2CF RID: 53967 RVA: 0x004C6DA8 File Offset: 0x004C4FA8
+		// Token: 0x0600D33F RID: 54079 RVA: 0x004CA198 File Offset: 0x004C8398
 		public static void ConvertName(ref string soundGroupName, Entity _entity = null)
 		{
 			if (soundGroupName == null)
@@ -1463,7 +1463,7 @@ namespace Audio
 			Manager.StripOffDirectories(ref soundGroupName);
 		}
 
-		// Token: 0x0600D2D0 RID: 53968 RVA: 0x004C6E34 File Offset: 0x004C5034
+		// Token: 0x0600D340 RID: 54080 RVA: 0x004CA224 File Offset: 0x004C8424
 		public static float CalculateOcclusion(Vector3 positionOfSound, Vector3 positionOfEars)
 		{
 			if (!Manager.occlusionsOn)
@@ -1491,7 +1491,7 @@ namespace Audio
 			return 1f;
 		}
 
-		// Token: 0x0600D2D1 RID: 53969 RVA: 0x004C6F3C File Offset: 0x004C513C
+		// Token: 0x0600D341 RID: 54081 RVA: 0x004CA32C File Offset: 0x004C852C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static bool CheckGlobalPlayRequirements(string soundGroupName)
 		{
@@ -1507,7 +1507,7 @@ namespace Audio
 			return world != null && world.GetPrimaryPlayer() && soundGroupName != null;
 		}
 
-		// Token: 0x0600D2D2 RID: 53970 RVA: 0x004C6F84 File Offset: 0x004C5184
+		// Token: 0x0600D342 RID: 54082 RVA: 0x004CA374 File Offset: 0x004C8574
 		public static void PlaySequence(Entity entity, string soundGroupName)
 		{
 			Manager.ConvertName(ref soundGroupName, entity);
@@ -1688,7 +1688,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2D3 RID: 53971 RVA: 0x004C7544 File Offset: 0x004C5744
+		// Token: 0x0600D343 RID: 54083 RVA: 0x004CA934 File Offset: 0x004C8B34
 		public static bool IsASequence(Entity entity, string soundGroupName)
 		{
 			if (soundGroupName == null)
@@ -1700,7 +1700,7 @@ namespace Audio
 			return Manager.audioData.TryGetValue(soundGroupName, out xmlData) && xmlData.sequence;
 		}
 
-		// Token: 0x0600D2D4 RID: 53972 RVA: 0x004C7578 File Offset: 0x004C5778
+		// Token: 0x0600D344 RID: 54084 RVA: 0x004CA968 File Offset: 0x004C8B68
 		public static void RestartSequence(Entity entity, string soundGroupName)
 		{
 			if (GameManager.IsDedicatedServer)
@@ -1805,7 +1805,7 @@ namespace Audio
 			Manager.PlaySequence(entity, soundGroupName);
 		}
 
-		// Token: 0x0600D2D5 RID: 53973 RVA: 0x004C7804 File Offset: 0x004C5A04
+		// Token: 0x0600D345 RID: 54085 RVA: 0x004CABF4 File Offset: 0x004C8DF4
 		public static void StopAllSequencesOnEntity(Entity entity)
 		{
 			if (GameManager.IsDedicatedServer)
@@ -1913,7 +1913,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2D6 RID: 53974 RVA: 0x004C7B68 File Offset: 0x004C5D68
+		// Token: 0x0600D346 RID: 54086 RVA: 0x004CAF58 File Offset: 0x004C9158
 		public static void StopSequence(Entity entity, string soundGroupName)
 		{
 			if (GameManager.IsDedicatedServer || soundGroupName == null)
@@ -2019,7 +2019,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2D7 RID: 53975 RVA: 0x004C7E6C File Offset: 0x004C606C
+		// Token: 0x0600D347 RID: 54087 RVA: 0x004CB25C File Offset: 0x004C945C
 		public static void DestroySoundsForEntity(int entityId)
 		{
 			Manager.Channels channels;
@@ -2097,7 +2097,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2D8 RID: 53976 RVA: 0x004C815C File Offset: 0x004C635C
+		// Token: 0x0600D348 RID: 54088 RVA: 0x004CB54C File Offset: 0x004C974C
 		public static void SignalAI(Entity _entity, Vector3 _position, string _soundName, float volumeScale)
 		{
 			if (!(_entity is EntityPlayer))
@@ -2114,14 +2114,14 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2D9 RID: 53977 RVA: 0x004C81A9 File Offset: 0x004C63A9
+		// Token: 0x0600D349 RID: 54089 RVA: 0x004CB599 File Offset: 0x004C9799
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void StripOffDirectories(ref string _name)
 		{
 			_name = Path.GetFileName(_name).ToLower();
 		}
 
-		// Token: 0x0600D2DA RID: 53978 RVA: 0x004C81B9 File Offset: 0x004C63B9
+		// Token: 0x0600D34A RID: 54090 RVA: 0x004CB5A9 File Offset: 0x004C97A9
 		public static void CameraChanged()
 		{
 			if (Manager.mainCamera)
@@ -2130,12 +2130,12 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2DB RID: 53979 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600D34B RID: 54091 RVA: 0x000027FC File Offset: 0x000009FC
 		public static void FrameUpdate()
 		{
 		}
 
-		// Token: 0x0600D2DC RID: 53980 RVA: 0x004C81CC File Offset: 0x004C63CC
+		// Token: 0x0600D34C RID: 54092 RVA: 0x004CB5BC File Offset: 0x004C97BC
 		public static void PlayButtonClick()
 		{
 			if (GameManager.Instance != null && GameManager.Instance.World != null)
@@ -2144,7 +2144,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2DD RID: 53981 RVA: 0x004C81FC File Offset: 0x004C63FC
+		// Token: 0x0600D34D RID: 54093 RVA: 0x004CB5EC File Offset: 0x004C97EC
 		public static void PlayXUiSound(AudioClip _sound, float _volume)
 		{
 			if (GameManager.Instance.UIAudioSource == null)
@@ -2162,7 +2162,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2DE RID: 53982 RVA: 0x004C82B5 File Offset: 0x004C64B5
+		// Token: 0x0600D34E RID: 54094 RVA: 0x004CB6A5 File Offset: 0x004C98A5
 		public static void PlaySource(AudioSource src)
 		{
 			if (src)
@@ -2171,7 +2171,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2DF RID: 53983 RVA: 0x004C82C5 File Offset: 0x004C64C5
+		// Token: 0x0600D34F RID: 54095 RVA: 0x004CB6B5 File Offset: 0x004C98B5
 		public static void StopSource(AudioSource src)
 		{
 			if (src)
@@ -2180,7 +2180,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2E0 RID: 53984 RVA: 0x004C82D8 File Offset: 0x004C64D8
+		// Token: 0x0600D350 RID: 54096 RVA: 0x004CB6C8 File Offset: 0x004C98C8
 		public void StopDistantLoopingPositionalSounds(Vector3 localPlayerPosition)
 		{
 			foreach (AudioSource audioSource in this.PositionalSoundsPlaying.GetComponentsInChildren<AudioSource>())
@@ -2192,7 +2192,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2E1 RID: 53985 RVA: 0x004C8334 File Offset: 0x004C6534
+		// Token: 0x0600D351 RID: 54097 RVA: 0x004CB724 File Offset: 0x004C9924
 		public void RestartNearbyLoopingPositionalSounds(Vector3 localPlayerPosition)
 		{
 			foreach (AudioSource audioSource in this.PositionalSoundsPlaying.GetComponentsInChildren<AudioSource>())
@@ -2204,7 +2204,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2E2 RID: 53986 RVA: 0x004C8396 File Offset: 0x004C6596
+		// Token: 0x0600D352 RID: 54098 RVA: 0x004CB786 File Offset: 0x004C9986
 		public void Dispose()
 		{
 			if (Manager.ServerAudio != null)
@@ -2214,7 +2214,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2E3 RID: 53987 RVA: 0x004C83AF File Offset: 0x004C65AF
+		// Token: 0x0600D353 RID: 54099 RVA: 0x004CB79F File Offset: 0x004C999F
 		public void AttachLocalPlayer(EntityPlayerLocal localPlayer, World world)
 		{
 			if (Manager.ServerAudio != null)
@@ -2223,7 +2223,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2E4 RID: 53988 RVA: 0x004C83C3 File Offset: 0x004C65C3
+		// Token: 0x0600D354 RID: 54100 RVA: 0x004CB7B3 File Offset: 0x004C99B3
 		public void EntityAddedToWorld(Entity entity, World world)
 		{
 			if (Manager.ServerAudio != null)
@@ -2232,7 +2232,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2E5 RID: 53989 RVA: 0x004C83D8 File Offset: 0x004C65D8
+		// Token: 0x0600D355 RID: 54101 RVA: 0x004CB7C8 File Offset: 0x004C99C8
 		public void EntityRemovedFromWorld(Entity entity, World world)
 		{
 			if (entity == null)
@@ -2245,7 +2245,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2E6 RID: 53990 RVA: 0x004C83F7 File Offset: 0x004C65F7
+		// Token: 0x0600D356 RID: 54102 RVA: 0x004CB7E7 File Offset: 0x004C99E7
 		public static void CreateServer()
 		{
 			if (Manager.ServerAudio == null && SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -2254,7 +2254,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2E7 RID: 53991 RVA: 0x004C8418 File Offset: 0x004C6618
+		// Token: 0x0600D357 RID: 54103 RVA: 0x004CB808 File Offset: 0x004C9A08
 		public static string GetFormattedSubtitleSpeaker(string subtitleId)
 		{
 			string text = "";
@@ -2271,7 +2271,7 @@ namespace Audio
 			return text;
 		}
 
-		// Token: 0x0600D2E8 RID: 53992 RVA: 0x004C8478 File Offset: 0x004C6678
+		// Token: 0x0600D358 RID: 54104 RVA: 0x004CB868 File Offset: 0x004C9A68
 		public static string GetFormattedSubtitle(string subtitleId)
 		{
 			string text = "";
@@ -2283,7 +2283,7 @@ namespace Audio
 			return text;
 		}
 
-		// Token: 0x0600D2E9 RID: 53993 RVA: 0x004C84A4 File Offset: 0x004C66A4
+		// Token: 0x0600D359 RID: 54105 RVA: 0x004CB894 File Offset: 0x004C9A94
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static SubtitleData GetSubtitleData(string subtitleId)
 		{
@@ -2296,7 +2296,7 @@ namespace Audio
 			return null;
 		}
 
-		// Token: 0x0600D2EA RID: 53994 RVA: 0x004C84D4 File Offset: 0x004C66D4
+		// Token: 0x0600D35A RID: 54106 RVA: 0x004CB8C4 File Offset: 0x004C9AC4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static string GetSubtitleSpeakerColor(string speaker)
 		{
@@ -2309,242 +2309,242 @@ namespace Audio
 			return "#FFFFFF";
 		}
 
-		// Token: 0x0600D2EB RID: 53995 RVA: 0x004C8507 File Offset: 0x004C6707
+		// Token: 0x0600D35B RID: 54107 RVA: 0x004CB8F7 File Offset: 0x004C9AF7
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void updateCurrentListener()
 		{
 			Manager.currentListenerPosition = Manager.mainCamera.transform.position;
 		}
 
-		// Token: 0x0400A056 RID: 41046
+		// Token: 0x0400A0C1 RID: 41153
 		public static Dictionary<string, AudioClip> audioClipAssetCache = new Dictionary<string, AudioClip>();
 
-		// Token: 0x0400A057 RID: 41047
+		// Token: 0x0400A0C2 RID: 41154
 		public static Dictionary<string, GameObject> audioSrcObjAssetCache = new Dictionary<string, GameObject>();
 
-		// Token: 0x0400A058 RID: 41048
+		// Token: 0x0400A0C3 RID: 41155
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static Dictionary<string, bool> ignoreDistanceCheckSounds = new Dictionary<string, bool>();
 
-		// Token: 0x0400A059 RID: 41049
+		// Token: 0x0400A0C4 RID: 41156
 		public static Dictionary<string, SubtitleData> subtitleCache = new Dictionary<string, SubtitleData>();
 
-		// Token: 0x0400A05A RID: 41050
+		// Token: 0x0400A0C5 RID: 41157
 		public static Dictionary<string, string> subtitleSpeakerColorCache = new Dictionary<string, string>();
 
-		// Token: 0x0400A05B RID: 41051
+		// Token: 0x0400A0C6 RID: 41158
 		public static GameRandom random;
 
-		// Token: 0x0400A05C RID: 41052
+		// Token: 0x0400A0C7 RID: 41159
 		public static bool occlusionsOn;
 
-		// Token: 0x0400A05D RID: 41053
+		// Token: 0x0400A0C8 RID: 41160
 		public const float OccludedVolumeMultiplier = 0.5f;
 
-		// Token: 0x0400A05E RID: 41054
+		// Token: 0x0400A0C9 RID: 41161
 		public static Server ServerAudio;
 
-		// Token: 0x0400A05F RID: 41055
+		// Token: 0x0400A0CA RID: 41162
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static bool bCameraWasUnderwater;
 
-		// Token: 0x0400A060 RID: 41056
+		// Token: 0x0400A0CB RID: 41163
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static int underwaterSoundID = -1;
 
-		// Token: 0x0400A061 RID: 41057
+		// Token: 0x0400A0CC RID: 41164
 		public static Vector3 currentListenerPosition;
 
-		// Token: 0x0400A062 RID: 41058
+		// Token: 0x0400A0CD RID: 41165
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static float fadeOutUpdateTime;
 
-		// Token: 0x0400A063 RID: 41059
+		// Token: 0x0400A0CE RID: 41166
 		[PublicizedFrom(EAccessModifier.Private)]
 		public GameObject PositionalSoundsPlaying;
 
-		// Token: 0x0400A064 RID: 41060
+		// Token: 0x0400A0CF RID: 41167
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Transform PositionalSoundsPlayingT;
 
-		// Token: 0x0400A065 RID: 41061
+		// Token: 0x0400A0D0 RID: 41168
 		public bool bUseAltSounds;
 
-		// Token: 0x0400A066 RID: 41062
+		// Token: 0x0400A0D1 RID: 41169
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static Manager instance;
 
-		// Token: 0x0400A067 RID: 41063
+		// Token: 0x0400A0D2 RID: 41170
 		public static Dictionary<string, XmlData> audioData;
 
-		// Token: 0x0400A068 RID: 41064
+		// Token: 0x0400A0D3 RID: 41171
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static Dictionary<int, Dictionary<string, Manager.NearAndFarGO>> loopingOnEntity;
 
-		// Token: 0x0400A069 RID: 41065
+		// Token: 0x0400A0D4 RID: 41172
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static Dictionary<int, Dictionary<string, Manager.NearAndFarGO>> fadingOutOnEntity;
 
-		// Token: 0x0400A06A RID: 41066
+		// Token: 0x0400A0D5 RID: 41173
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static Dictionary<Vector3, Dictionary<string, Manager.NearAndFarGO>> loopingOnPosition;
 
-		// Token: 0x0400A06B RID: 41067
+		// Token: 0x0400A0D6 RID: 41174
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static Dictionary<int, Dictionary<string, Manager.SequenceGOs>> sequenceOnEntity;
 
-		// Token: 0x0400A06C RID: 41068
+		// Token: 0x0400A0D7 RID: 41175
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static Dictionary<int, Dictionary<string, Manager.SequenceStopper>> stoppedEntitySequences;
 
-		// Token: 0x0400A06D RID: 41069
+		// Token: 0x0400A0D8 RID: 41176
 		public static DictionaryList<string, List<AudioSource>> playAndCleanupSources;
 
-		// Token: 0x0400A06E RID: 41070
+		// Token: 0x0400A0D9 RID: 41177
 		public static List<AudioSource> playingAudioSources;
 
-		// Token: 0x0400A06F RID: 41071
+		// Token: 0x0400A0DA RID: 41178
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static Dictionary<int, Manager.Channels> playingOnEntity;
 
-		// Token: 0x0400A070 RID: 41072
+		// Token: 0x0400A0DB RID: 41179
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static int dopplerDelay;
 
-		// Token: 0x0400A071 RID: 41073
+		// Token: 0x0400A0DC RID: 41180
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static List<Manager.DopplerItem> playingAudioSourceDopplers;
 
-		// Token: 0x0400A072 RID: 41074
+		// Token: 0x0400A0DD RID: 41181
 		public static Dictionary<string, Manager.AudioSourceData> audioSourceDatas;
 
-		// Token: 0x0400A073 RID: 41075
+		// Token: 0x0400A0DE RID: 41182
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static EntityPlayerLocal localPlayer;
 
-		// Token: 0x0400A074 RID: 41076
+		// Token: 0x0400A0DF RID: 41183
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const float cDopplerDist = 20f;
 
-		// Token: 0x0400A075 RID: 41077
+		// Token: 0x0400A0E0 RID: 41184
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const float cPlayerPitchShift = 0.05f;
 
-		// Token: 0x0400A076 RID: 41078
+		// Token: 0x0400A0E1 RID: 41185
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static AudioSource uniqueSrc;
 
-		// Token: 0x0400A077 RID: 41079
+		// Token: 0x0400A0E2 RID: 41186
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static char[] convertChars = new char[] { '*', '#' };
 
-		// Token: 0x0400A078 RID: 41080
+		// Token: 0x0400A0E3 RID: 41187
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int raycastMask = 65537;
 
-		// Token: 0x0400A079 RID: 41081
+		// Token: 0x0400A0E4 RID: 41188
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static List<int> listIntRemove = new List<int>();
 
-		// Token: 0x0400A07A RID: 41082
+		// Token: 0x0400A0E5 RID: 41189
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static List<string> listStringRemove = new List<string>();
 
-		// Token: 0x0400A07B RID: 41083
+		// Token: 0x0400A0E6 RID: 41190
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static List<string> removeSequenceStopper = new List<string>();
 
-		// Token: 0x0400A07C RID: 41084
+		// Token: 0x0400A0E7 RID: 41191
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static Camera mainCamera;
 
-		// Token: 0x0400A07D RID: 41085
+		// Token: 0x0400A0E8 RID: 41192
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static Vector3 cameraPos;
 
-		// Token: 0x02001B7A RID: 7034
+		// Token: 0x02001B8C RID: 7052
 		[PublicizedFrom(EAccessModifier.Private)]
 		public struct SequenceGOs
 		{
-			// Token: 0x0400A07E RID: 41086
+			// Token: 0x0400A0E9 RID: 41193
 			public GameObject nearStart;
 
-			// Token: 0x0400A07F RID: 41087
+			// Token: 0x0400A0EA RID: 41194
 			public GameObject nearLoop;
 
-			// Token: 0x0400A080 RID: 41088
+			// Token: 0x0400A0EB RID: 41195
 			public GameObject nearEnd;
 
-			// Token: 0x0400A081 RID: 41089
+			// Token: 0x0400A0EC RID: 41196
 			public GameObject farStart;
 
-			// Token: 0x0400A082 RID: 41090
+			// Token: 0x0400A0ED RID: 41197
 			public GameObject farLoop;
 
-			// Token: 0x0400A083 RID: 41091
+			// Token: 0x0400A0EE RID: 41198
 			public GameObject farEnd;
 
-			// Token: 0x0400A084 RID: 41092
+			// Token: 0x0400A0EF RID: 41199
 			public float longestClipLength;
 		}
 
-		// Token: 0x02001B7B RID: 7035
+		// Token: 0x02001B8D RID: 7053
 		[PublicizedFrom(EAccessModifier.Private)]
 		public struct NearAndFarGO
 		{
-			// Token: 0x0400A085 RID: 41093
+			// Token: 0x0400A0F0 RID: 41200
 			public GameObject near;
 
-			// Token: 0x0400A086 RID: 41094
+			// Token: 0x0400A0F1 RID: 41201
 			public GameObject far;
 		}
 
-		// Token: 0x02001B7C RID: 7036
+		// Token: 0x02001B8E RID: 7054
 		[PublicizedFrom(EAccessModifier.Private)]
 		public struct Channels
 		{
-			// Token: 0x0400A087 RID: 41095
+			// Token: 0x0400A0F2 RID: 41202
 			public int currentMouthPriority;
 
-			// Token: 0x0400A088 RID: 41096
+			// Token: 0x0400A0F3 RID: 41203
 			public List<AudioSource> mouth;
 
-			// Token: 0x0400A089 RID: 41097
+			// Token: 0x0400A0F4 RID: 41204
 			public DictionaryList<string, List<AudioSource>> environment;
 		}
 
-		// Token: 0x02001B7D RID: 7037
+		// Token: 0x02001B8F RID: 7055
 		[PublicizedFrom(EAccessModifier.Private)]
 		public struct DopplerItem
 		{
-			// Token: 0x0400A08A RID: 41098
+			// Token: 0x0400A0F5 RID: 41205
 			public AudioSource src;
 
-			// Token: 0x0400A08B RID: 41099
+			// Token: 0x0400A0F6 RID: 41206
 			public float doppler;
 		}
 
-		// Token: 0x02001B7E RID: 7038
+		// Token: 0x02001B90 RID: 7056
 		public struct AudioSourceData
 		{
-			// Token: 0x0400A08C RID: 41100
+			// Token: 0x0400A0F7 RID: 41207
 			public float maxVolume;
 		}
 
-		// Token: 0x02001B7F RID: 7039
+		// Token: 0x02001B91 RID: 7057
 		public class SequenceStopper
 		{
-			// Token: 0x0600D2ED RID: 53997 RVA: 0x004C8598 File Offset: 0x004C6798
+			// Token: 0x0600D35D RID: 54109 RVA: 0x004CB988 File Offset: 0x004C9B88
 			public SequenceStopper(List<GameObject> audioSourceObjs, float _stopTime)
 			{
 				this.sequenceObjs = audioSourceObjs;
 				this.stopTime = _stopTime;
 			}
 
-			// Token: 0x0400A08D RID: 41101
+			// Token: 0x0400A0F8 RID: 41208
 			public List<GameObject> sequenceObjs;
 
-			// Token: 0x0400A08E RID: 41102
+			// Token: 0x0400A0F9 RID: 41209
 			public float stopTime;
 		}
 	}

@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A15 RID: 6677
+	// Token: 0x02001A27 RID: 6695
 	[Preserve]
 	public class ActionSetHordeNight : BaseAction
 	{
-		// Token: 0x0600CBDC RID: 52188 RVA: 0x004A7051 File Offset: 0x004A5251
+		// Token: 0x0600CC4C RID: 52300 RVA: 0x004AA389 File Offset: 0x004A8589
 		public override BaseAction.ActionCompleteStates OnPerformAction()
 		{
 			if (GameManager.Instance != null && GameManager.Instance.World != null)
@@ -17,14 +17,14 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CBDD RID: 52189 RVA: 0x004A708D File Offset: 0x004A528D
+		// Token: 0x0600CC4D RID: 52301 RVA: 0x004AA3C5 File Offset: 0x004A85C5
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
 			properties.ParseBool(ActionSetHordeNight.PropKeepBMDay, ref this.keepBMDay);
 		}
 
-		// Token: 0x0600CBDE RID: 52190 RVA: 0x004A70A7 File Offset: 0x004A52A7
+		// Token: 0x0600CC4E RID: 52302 RVA: 0x004AA3DF File Offset: 0x004A85DF
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -34,11 +34,11 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009A6D RID: 39533
+		// Token: 0x04009AD8 RID: 39640
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool keepBMDay = true;
 
-		// Token: 0x04009A6E RID: 39534
+		// Token: 0x04009AD9 RID: 39641
 		public static string PropKeepBMDay = "keep_bm_day";
 	}
 }

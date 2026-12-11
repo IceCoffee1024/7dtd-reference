@@ -7,13 +7,13 @@ using XMLData.Exceptions;
 
 namespace XMLData.Item
 {
-	// Token: 0x0200167A RID: 5754
+	// Token: 0x0200167F RID: 5759
 	[Preserve]
 	public class PartsData : IXMLData
 	{
-		// Token: 0x170015D2 RID: 5586
-		// (get) Token: 0x0600B494 RID: 46228 RVA: 0x00438A61 File Offset: 0x00436C61
-		// (set) Token: 0x0600B495 RID: 46229 RVA: 0x00438A69 File Offset: 0x00436C69
+		// Token: 0x170015D8 RID: 5592
+		// (get) Token: 0x0600B4CD RID: 46285 RVA: 0x0043B24D File Offset: 0x0043944D
+		// (set) Token: 0x0600B4CE RID: 46286 RVA: 0x0043B255 File Offset: 0x00439455
 		public DataItem<ItemClass> Stock
 		{
 			get
@@ -26,9 +26,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015D3 RID: 5587
-		// (get) Token: 0x0600B496 RID: 46230 RVA: 0x00438A72 File Offset: 0x00436C72
-		// (set) Token: 0x0600B497 RID: 46231 RVA: 0x00438A7A File Offset: 0x00436C7A
+		// Token: 0x170015D9 RID: 5593
+		// (get) Token: 0x0600B4CF RID: 46287 RVA: 0x0043B25E File Offset: 0x0043945E
+		// (set) Token: 0x0600B4D0 RID: 46288 RVA: 0x0043B266 File Offset: 0x00439466
 		public DataItem<ItemClass> Receiver
 		{
 			get
@@ -41,9 +41,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015D4 RID: 5588
-		// (get) Token: 0x0600B498 RID: 46232 RVA: 0x00438A83 File Offset: 0x00436C83
-		// (set) Token: 0x0600B499 RID: 46233 RVA: 0x00438A8B File Offset: 0x00436C8B
+		// Token: 0x170015DA RID: 5594
+		// (get) Token: 0x0600B4D1 RID: 46289 RVA: 0x0043B26F File Offset: 0x0043946F
+		// (set) Token: 0x0600B4D2 RID: 46290 RVA: 0x0043B277 File Offset: 0x00439477
 		public DataItem<ItemClass> Pump
 		{
 			get
@@ -56,9 +56,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015D5 RID: 5589
-		// (get) Token: 0x0600B49A RID: 46234 RVA: 0x00438A94 File Offset: 0x00436C94
-		// (set) Token: 0x0600B49B RID: 46235 RVA: 0x00438A9C File Offset: 0x00436C9C
+		// Token: 0x170015DB RID: 5595
+		// (get) Token: 0x0600B4D3 RID: 46291 RVA: 0x0043B280 File Offset: 0x00439480
+		// (set) Token: 0x0600B4D4 RID: 46292 RVA: 0x0043B288 File Offset: 0x00439488
 		public DataItem<ItemClass> Barrel
 		{
 			get
@@ -71,32 +71,32 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x0600B49C RID: 46236 RVA: 0x0042E73B File Offset: 0x0042C93B
+		// Token: 0x0600B4D5 RID: 46293 RVA: 0x00430F1B File Offset: 0x0042F11B
 		public List<IDataItem> GetDisplayValues(bool _recursive = true)
 		{
 			return new List<IDataItem>();
 		}
 
-		// Token: 0x04008772 RID: 34674
+		// Token: 0x04008796 RID: 34710
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<ItemClass> pStock;
 
-		// Token: 0x04008773 RID: 34675
+		// Token: 0x04008797 RID: 34711
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<ItemClass> pReceiver;
 
-		// Token: 0x04008774 RID: 34676
+		// Token: 0x04008798 RID: 34712
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<ItemClass> pPump;
 
-		// Token: 0x04008775 RID: 34677
+		// Token: 0x04008799 RID: 34713
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<ItemClass> pBarrel;
 
-		// Token: 0x0200167B RID: 5755
+		// Token: 0x02001680 RID: 5760
 		public static class Parser
 		{
-			// Token: 0x0600B49E RID: 46238 RVA: 0x00438AA8 File Offset: 0x00436CA8
+			// Token: 0x0600B4D7 RID: 46295 RVA: 0x0043B294 File Offset: 0x00439494
 			public static PartsData Parse(PositionXmlElement _elem, Dictionary<PositionXmlElement, DataItem<ItemClass>> _updateLater)
 			{
 				string text = (_elem.HasAttribute("class") ? _elem.GetAttribute("class") : "PartsData");
@@ -256,7 +256,7 @@ namespace XMLData.Item
 				return partsData;
 			}
 
-			// Token: 0x04008776 RID: 34678
+			// Token: 0x0400879A RID: 34714
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static Dictionary<string, Range<int>> knownAttributesMultiplicity = new Dictionary<string, Range<int>>
 			{

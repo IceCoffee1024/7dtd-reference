@@ -2,11 +2,11 @@
 using System.Text;
 using System.Text.RegularExpressions;
 
-// Token: 0x020014F6 RID: 5366
+// Token: 0x020014FB RID: 5371
 public class TextEllipsisAnimator
 {
-	// Token: 0x170013E8 RID: 5096
-	// (get) Token: 0x0600A803 RID: 43011 RVA: 0x003E85B2 File Offset: 0x003E67B2
+	// Token: 0x170013EE RID: 5102
+	// (get) Token: 0x0600A83C RID: 43068 RVA: 0x003EAD2E File Offset: 0x003E8F2E
 	public int animationStates
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -20,7 +20,7 @@ public class TextEllipsisAnimator
 		}
 	}
 
-	// Token: 0x0600A804 RID: 43012 RVA: 0x003E85C0 File Offset: 0x003E67C0
+	// Token: 0x0600A83D RID: 43069 RVA: 0x003EAD3C File Offset: 0x003E8F3C
 	public TextEllipsisAnimator(string _input, UILabel _uiLabel)
 	{
 		this.uiLabel = _uiLabel;
@@ -29,7 +29,7 @@ public class TextEllipsisAnimator
 		this.Init(_input);
 	}
 
-	// Token: 0x0600A805 RID: 43013 RVA: 0x003E8640 File Offset: 0x003E6840
+	// Token: 0x0600A83E RID: 43070 RVA: 0x003EADBC File Offset: 0x003E8FBC
 	public TextEllipsisAnimator(string _input, XUiV_Label _label, UILabel _uiLabel)
 	{
 		this.uiLabel = _uiLabel;
@@ -39,7 +39,7 @@ public class TextEllipsisAnimator
 		this.Init(_input);
 	}
 
-	// Token: 0x0600A806 RID: 43014 RVA: 0x003E86C8 File Offset: 0x003E68C8
+	// Token: 0x0600A83F RID: 43071 RVA: 0x003EAE44 File Offset: 0x003E9044
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Init(string _input)
 	{
@@ -52,7 +52,7 @@ public class TextEllipsisAnimator
 		this.SetBaseString(_input, TextEllipsisAnimator.AnimationMode.All);
 	}
 
-	// Token: 0x0600A807 RID: 43015 RVA: 0x003E8720 File Offset: 0x003E6920
+	// Token: 0x0600A840 RID: 43072 RVA: 0x003EAE9C File Offset: 0x003E909C
 	public void GetNextAnimatedString(float _dt)
 	{
 		if (this.totalEllipsis == 0 || this.baseString == null || this.uiLabel == null)
@@ -68,7 +68,7 @@ public class TextEllipsisAnimator
 		}
 	}
 
-	// Token: 0x0600A808 RID: 43016 RVA: 0x003E8790 File Offset: 0x003E6990
+	// Token: 0x0600A841 RID: 43073 RVA: 0x003EAF0C File Offset: 0x003E910C
 	public void SetBaseString(string _input, TextEllipsisAnimator.AnimationMode _mode = TextEllipsisAnimator.AnimationMode.All)
 	{
 		if (_input == null || this.uiLabel == null || (this.xuiLabel != null && !this.xuiLabel.SupportBbCode) || _mode == TextEllipsisAnimator.AnimationMode.Off)
@@ -219,7 +219,7 @@ public class TextEllipsisAnimator
 		this.UpdateLabel();
 	}
 
-	// Token: 0x0600A809 RID: 43017 RVA: 0x003E8D54 File Offset: 0x003E6F54
+	// Token: 0x0600A842 RID: 43074 RVA: 0x003EB4D0 File Offset: 0x003E96D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateLabel()
 	{
@@ -257,89 +257,89 @@ public class TextEllipsisAnimator
 		}
 	}
 
-	// Token: 0x0600A80A RID: 43018 RVA: 0x003E8E4C File Offset: 0x003E704C
+	// Token: 0x0600A843 RID: 43075 RVA: 0x003EB5C8 File Offset: 0x003E97C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsHexDigit(char c)
 	{
 		return char.IsDigit(c) || (char.ToLower(c) >= 'a' && char.ToLower(c) <= 'f');
 	}
 
-	// Token: 0x04007CA1 RID: 31905
+	// Token: 0x04007CC5 RID: 31941
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly string[] ellipsisEndings = new string[] { "[00]...", ".[00]..", "..[00].", "..." };
 
-	// Token: 0x04007CA2 RID: 31906
+	// Token: 0x04007CC6 RID: 31942
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly string[] ellipsisEndingsChinese = new string[] { "[00]……", "…[00]…", "……" };
 
-	// Token: 0x04007CA3 RID: 31907
+	// Token: 0x04007CC7 RID: 31943
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly bool isChinese;
 
-	// Token: 0x04007CA4 RID: 31908
+	// Token: 0x04007CC8 RID: 31944
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly string lastEllipsisState;
 
-	// Token: 0x04007CA5 RID: 31909
+	// Token: 0x04007CC9 RID: 31945
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Regex ellipsisBreakPatternEastern = null;
 
-	// Token: 0x04007CA6 RID: 31910
+	// Token: 0x04007CCA RID: 31946
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Regex ellipsisBreakPattern = new Regex("(\\b\\w+\\b)(\\n\\.\\.\\.|\\.\\n\\.\\.|\\.\\.\\n\\.)");
 
-	// Token: 0x04007CA7 RID: 31911
+	// Token: 0x04007CCB RID: 31947
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const char ellipsisChar = '…';
 
-	// Token: 0x04007CA8 RID: 31912
+	// Token: 0x04007CCC RID: 31948
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label xuiLabel;
 
-	// Token: 0x04007CA9 RID: 31913
+	// Token: 0x04007CCD RID: 31949
 	[PublicizedFrom(EAccessModifier.Private)]
 	public UILabel uiLabel;
 
-	// Token: 0x04007CAA RID: 31914
+	// Token: 0x04007CCE RID: 31950
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int currentEllipsisState;
 
-	// Token: 0x04007CAB RID: 31915
+	// Token: 0x04007CCF RID: 31951
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float ellipsisTimer;
 
-	// Token: 0x04007CAC RID: 31916
+	// Token: 0x04007CD0 RID: 31952
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int cycles;
 
-	// Token: 0x04007CAD RID: 31917
+	// Token: 0x04007CD1 RID: 31953
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string baseString;
 
-	// Token: 0x04007CAE RID: 31918
+	// Token: 0x04007CD2 RID: 31954
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int totalEllipsis;
 
-	// Token: 0x04007CAF RID: 31919
+	// Token: 0x04007CD3 RID: 31955
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string[] animatedStrings = new string[4];
 
-	// Token: 0x04007CB0 RID: 31920
+	// Token: 0x04007CD4 RID: 31956
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string mostRecentAlphaBB = "[FF]";
 
-	// Token: 0x04007CB1 RID: 31921
+	// Token: 0x04007CD5 RID: 31957
 	[PublicizedFrom(EAccessModifier.Private)]
 	public StringBuilder sb;
 
-	// Token: 0x020014F7 RID: 5367
+	// Token: 0x020014FC RID: 5372
 	public enum AnimationMode
 	{
-		// Token: 0x04007CB3 RID: 31923
+		// Token: 0x04007CD7 RID: 31959
 		Off,
-		// Token: 0x04007CB4 RID: 31924
+		// Token: 0x04007CD8 RID: 31960
 		Final,
-		// Token: 0x04007CB5 RID: 31925
+		// Token: 0x04007CD9 RID: 31961
 		All
 	}
 }

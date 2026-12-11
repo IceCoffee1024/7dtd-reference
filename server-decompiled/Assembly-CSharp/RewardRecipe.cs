@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000A08 RID: 2568
+// Token: 0x02000A0A RID: 2570
 [Preserve]
 public class RewardRecipe : BaseReward
 {
-	// Token: 0x06004C06 RID: 19462 RVA: 0x001DA16E File Offset: 0x001D836E
+	// Token: 0x06004C28 RID: 19496 RVA: 0x001DACB6 File Offset: 0x001D8EB6
 	public override void SetupReward()
 	{
 		base.Description = Localization.Get("RewardRecipe_keyword", false, null);
@@ -13,7 +13,7 @@ public class RewardRecipe : BaseReward
 		base.Icon = "ui_game_symbol_hammer";
 	}
 
-	// Token: 0x06004C07 RID: 19463 RVA: 0x001DA19C File Offset: 0x001D839C
+	// Token: 0x06004C29 RID: 19497 RVA: 0x001DACE4 File Offset: 0x001D8EE4
 	public override void GiveReward(EntityPlayer player)
 	{
 		LocalPlayerUI uiforPlayer = LocalPlayerUI.GetUIForPlayer(player as EntityPlayerLocal);
@@ -23,7 +23,7 @@ public class RewardRecipe : BaseReward
 		}
 	}
 
-	// Token: 0x06004C08 RID: 19464 RVA: 0x001DA1DC File Offset: 0x001D83DC
+	// Token: 0x06004C2A RID: 19498 RVA: 0x001DAD24 File Offset: 0x001D8F24
 	public override BaseReward Clone()
 	{
 		RewardRecipe rewardRecipe = new RewardRecipe();
@@ -31,7 +31,7 @@ public class RewardRecipe : BaseReward
 		return rewardRecipe;
 	}
 
-	// Token: 0x06004C09 RID: 19465 RVA: 0x001DA1F7 File Offset: 0x001D83F7
+	// Token: 0x06004C2B RID: 19499 RVA: 0x001DAD3F File Offset: 0x001D8F3F
 	public override void SetupGlobalRewardSettings()
 	{
 		CraftingManager.LockRecipe(base.ID, CraftingManager.RecipeLockTypes.Quest);

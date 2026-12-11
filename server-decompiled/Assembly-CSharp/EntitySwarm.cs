@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020004E3 RID: 1251
+// Token: 0x020004E2 RID: 1250
 [Preserve]
 public class EntitySwarm : EntityVulture
 {
-	// Token: 0x06002873 RID: 10355 RVA: 0x000FB510 File Offset: 0x000F9710
+	// Token: 0x0600287E RID: 10366 RVA: 0x000FB4B0 File Offset: 0x000F96B0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Init()
 	{
@@ -18,7 +18,7 @@ public class EntitySwarm : EntityVulture
 		this.dissipateDelay = 24f;
 	}
 
-	// Token: 0x06002874 RID: 10356 RVA: 0x000FB560 File Offset: 0x000F9760
+	// Token: 0x0600287F RID: 10367 RVA: 0x000FB500 File Offset: 0x000F9700
 	public override void OnUpdateLive()
 	{
 		base.OnUpdateLive();
@@ -36,7 +36,7 @@ public class EntitySwarm : EntityVulture
 		}
 	}
 
-	// Token: 0x04001E6D RID: 7789
+	// Token: 0x04001E70 RID: 7792
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float dissipateDelay;

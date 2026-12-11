@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02001053 RID: 4179
+// Token: 0x02001055 RID: 4181
 [Preserve]
 public class XUiC_SignInstanceWindow : XUiController, ISignRenderingDataUpdateListener
 {
-	// Token: 0x060083EF RID: 33775 RVA: 0x00325DB4 File Offset: 0x00323FB4
+	// Token: 0x06008415 RID: 33813 RVA: 0x003276DC File Offset: 0x003258DC
 	public override void Init()
 	{
 		base.Init();
@@ -22,7 +22,7 @@ public class XUiC_SignInstanceWindow : XUiController, ISignRenderingDataUpdateLi
 		base.GetChildById("btnToggleLight").OnPress += this.HandleToggleLight;
 	}
 
-	// Token: 0x060083F0 RID: 33776 RVA: 0x00325E7B File Offset: 0x0032407B
+	// Token: 0x06008416 RID: 33814 RVA: 0x003277A3 File Offset: 0x003259A3
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -37,7 +37,7 @@ public class XUiC_SignInstanceWindow : XUiController, ISignRenderingDataUpdateLi
 		}
 	}
 
-	// Token: 0x060083F1 RID: 33777 RVA: 0x00325EB5 File Offset: 0x003240B5
+	// Token: 0x06008417 RID: 33815 RVA: 0x003277DD File Offset: 0x003259DD
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -46,7 +46,7 @@ public class XUiC_SignInstanceWindow : XUiController, ISignRenderingDataUpdateLi
 		this.CleanupPreview();
 	}
 
-	// Token: 0x060083F2 RID: 33778 RVA: 0x00325EF4 File Offset: 0x003240F4
+	// Token: 0x06008418 RID: 33816 RVA: 0x0032781C File Offset: 0x00325A1C
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -57,7 +57,7 @@ public class XUiC_SignInstanceWindow : XUiController, ISignRenderingDataUpdateLi
 		base.RefreshBindings();
 	}
 
-	// Token: 0x060083F3 RID: 33779 RVA: 0x00325F6C File Offset: 0x0032416C
+	// Token: 0x06008419 RID: 33817 RVA: 0x00327894 File Offset: 0x00325A94
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ComboBlendMode_OnValueChanged(XUiController _sender, SignCanvas.SignBlendMode _oldValue, SignCanvas.SignBlendMode _newValue)
 	{
@@ -75,7 +75,7 @@ public class XUiC_SignInstanceWindow : XUiController, ISignRenderingDataUpdateLi
 		}
 	}
 
-	// Token: 0x060083F4 RID: 33780 RVA: 0x00325FBA File Offset: 0x003241BA
+	// Token: 0x0600841A RID: 33818 RVA: 0x003278E2 File Offset: 0x00325AE2
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ToggleShowOnImposter_OnValueChanged(XUiC_ToggleButton _sender, bool _newValue)
 	{
@@ -92,7 +92,7 @@ public class XUiC_SignInstanceWindow : XUiController, ISignRenderingDataUpdateLi
 		}
 	}
 
-	// Token: 0x060083F5 RID: 33781 RVA: 0x00325FF8 File Offset: 0x003241F8
+	// Token: 0x0600841B RID: 33819 RVA: 0x00327920 File Offset: 0x00325B20
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -116,7 +116,7 @@ public class XUiC_SignInstanceWindow : XUiController, ISignRenderingDataUpdateLi
 		return true;
 	}
 
-	// Token: 0x060083F6 RID: 33782 RVA: 0x003260D4 File Offset: 0x003242D4
+	// Token: 0x0600841C RID: 33820 RVA: 0x003279FC File Offset: 0x00325BFC
 	public void InitialiseTo(TEFeatureCanvas sign)
 	{
 		this.signTileEntity = sign;
@@ -141,7 +141,7 @@ public class XUiC_SignInstanceWindow : XUiController, ISignRenderingDataUpdateLi
 		this.SetupPreview(sign);
 	}
 
-	// Token: 0x060083F7 RID: 33783 RVA: 0x003261D8 File Offset: 0x003243D8
+	// Token: 0x0600841D RID: 33821 RVA: 0x00327B00 File Offset: 0x00325D00
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetupPreview(TEFeatureCanvas sign)
 	{
@@ -221,7 +221,7 @@ public class XUiC_SignInstanceWindow : XUiController, ISignRenderingDataUpdateLi
 		this.RefreshPreviewRenderers();
 	}
 
-	// Token: 0x060083F8 RID: 33784 RVA: 0x0032664C File Offset: 0x0032484C
+	// Token: 0x0600841E RID: 33822 RVA: 0x00327F74 File Offset: 0x00326174
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitializeDecalBackgroundMesh()
 	{
@@ -235,7 +235,7 @@ public class XUiC_SignInstanceWindow : XUiController, ISignRenderingDataUpdateLi
 		this.decalBackgroundMesh.GetComponent<Collider>().enabled = false;
 	}
 
-	// Token: 0x060083F9 RID: 33785 RVA: 0x003266F5 File Offset: 0x003248F5
+	// Token: 0x0600841F RID: 33823 RVA: 0x0032801D File Offset: 0x0032621D
 	public void RefreshPreviewRenderers()
 	{
 		if (this.signTileEntity == null || this.previewSignRenderers.Count == 0)
@@ -246,19 +246,19 @@ public class XUiC_SignInstanceWindow : XUiController, ISignRenderingDataUpdateLi
 		this.ApplyRenderingDataToPreview();
 	}
 
-	// Token: 0x060083FA RID: 33786 RVA: 0x0032672F File Offset: 0x0032492F
+	// Token: 0x06008420 RID: 33824 RVA: 0x00328057 File Offset: 0x00326257
 	public void HandleRenderingDataUpdate()
 	{
 		this.ApplyRenderingDataToPreview();
 	}
 
-	// Token: 0x060083FB RID: 33787 RVA: 0x00326737 File Offset: 0x00324937
+	// Token: 0x06008421 RID: 33825 RVA: 0x0032805F File Offset: 0x0032625F
 	public void HandleSignDataRemoved()
 	{
 		this.previewRefreshPending = true;
 	}
 
-	// Token: 0x060083FC RID: 33788 RVA: 0x00326740 File Offset: 0x00324940
+	// Token: 0x06008422 RID: 33826 RVA: 0x00328068 File Offset: 0x00326268
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ApplyRenderingDataToPreview()
 	{
@@ -274,7 +274,7 @@ public class XUiC_SignInstanceWindow : XUiController, ISignRenderingDataUpdateLi
 		}, this.previewSignRenderers, this.signTileEntity.Canvas.BlendMode, this.renderCamera);
 	}
 
-	// Token: 0x060083FD RID: 33789 RVA: 0x003267A8 File Offset: 0x003249A8
+	// Token: 0x06008423 RID: 33827 RVA: 0x003280D0 File Offset: 0x003262D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Bounds ComputeBounds(GameObject go)
 	{
@@ -296,7 +296,7 @@ public class XUiC_SignInstanceWindow : XUiController, ISignRenderingDataUpdateLi
 		return bounds;
 	}
 
-	// Token: 0x060083FE RID: 33790 RVA: 0x0032682C File Offset: 0x00324A2C
+	// Token: 0x06008424 RID: 33828 RVA: 0x00328154 File Offset: 0x00326354
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CleanupPreview()
 	{
@@ -320,7 +320,7 @@ public class XUiC_SignInstanceWindow : XUiController, ISignRenderingDataUpdateLi
 		}
 	}
 
-	// Token: 0x060083FF RID: 33791 RVA: 0x003268C0 File Offset: 0x00324AC0
+	// Token: 0x06008425 RID: 33829 RVA: 0x003281E8 File Offset: 0x003263E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandlePreviewDragged(XUiController _sender, EDragType _dragType, Vector2 _mousePositionDelta)
 	{
@@ -341,14 +341,14 @@ public class XUiC_SignInstanceWindow : XUiController, ISignRenderingDataUpdateLi
 		this.ZoomCamera(_mousePositionDelta.y * 0.005f);
 	}
 
-	// Token: 0x06008400 RID: 33792 RVA: 0x0032690F File Offset: 0x00324B0F
+	// Token: 0x06008426 RID: 33830 RVA: 0x00328237 File Offset: 0x00326437
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandlePreviewScrolled(XUiController _sender, float _delta)
 	{
 		this.ZoomCamera(_delta);
 	}
 
-	// Token: 0x06008401 RID: 33793 RVA: 0x00326918 File Offset: 0x00324B18
+	// Token: 0x06008427 RID: 33831 RVA: 0x00328240 File Offset: 0x00326440
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OrbitCamera(Vector2 _mousePositionDelta)
 	{
@@ -362,7 +362,7 @@ public class XUiC_SignInstanceWindow : XUiController, ISignRenderingDataUpdateLi
 		}
 	}
 
-	// Token: 0x06008402 RID: 33794 RVA: 0x003269A4 File Offset: 0x00324BA4
+	// Token: 0x06008428 RID: 33832 RVA: 0x003282CC File Offset: 0x003264CC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ZoomCamera(float _zoomDelta)
 	{
@@ -374,7 +374,7 @@ public class XUiC_SignInstanceWindow : XUiController, ISignRenderingDataUpdateLi
 		this.renderCamera.transform.position = this.renderCamera.transform.position.normalized * this.currentDistance;
 	}
 
-	// Token: 0x06008403 RID: 33795 RVA: 0x00326A19 File Offset: 0x00324C19
+	// Token: 0x06008429 RID: 33833 RVA: 0x00328341 File Offset: 0x00326541
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleToggleLight(XUiController _sender, int _mouseButton)
 	{
@@ -384,7 +384,7 @@ public class XUiC_SignInstanceWindow : XUiController, ISignRenderingDataUpdateLi
 		}
 	}
 
-	// Token: 0x06008404 RID: 33796 RVA: 0x00326A44 File Offset: 0x00324C44
+	// Token: 0x0600842A RID: 33834 RVA: 0x0032836C File Offset: 0x0032656C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleRotationChanged(XUiController _sender)
 	{
@@ -402,62 +402,62 @@ public class XUiC_SignInstanceWindow : XUiController, ISignRenderingDataUpdateLi
 		}
 	}
 
-	// Token: 0x04006200 RID: 25088
+	// Token: 0x04006215 RID: 25109
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TEFeatureCanvas signTileEntity;
 
-	// Token: 0x04006201 RID: 25089
+	// Token: 0x04006216 RID: 25110
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxEnum<SignCanvas.SignBlendMode> comboBlendMode;
 
-	// Token: 0x04006202 RID: 25090
+	// Token: 0x04006217 RID: 25111
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxInt cbxRotation;
 
-	// Token: 0x04006203 RID: 25091
+	// Token: 0x04006218 RID: 25112
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ToggleButton toggleShowOnImposter;
 
-	// Token: 0x04006204 RID: 25092
+	// Token: 0x04006219 RID: 25113
 	[PublicizedFrom(EAccessModifier.Private)]
 	public RenderTextureSystem renderTextureSystem;
 
-	// Token: 0x04006205 RID: 25093
+	// Token: 0x0400621A RID: 25114
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Camera renderCamera;
 
-	// Token: 0x04006206 RID: 25094
+	// Token: 0x0400621B RID: 25115
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Texture previewTexture;
 
-	// Token: 0x04006207 RID: 25095
+	// Token: 0x0400621C RID: 25116
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<SignRenderer> previewSignRenderers = new List<SignRenderer>();
 
-	// Token: 0x04006208 RID: 25096
+	// Token: 0x0400621D RID: 25117
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Light previewLight;
 
-	// Token: 0x04006209 RID: 25097
+	// Token: 0x0400621E RID: 25118
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float maxDistance;
 
-	// Token: 0x0400620A RID: 25098
+	// Token: 0x0400621F RID: 25119
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float minDistance;
 
-	// Token: 0x0400620B RID: 25099
+	// Token: 0x04006220 RID: 25120
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float currentDistance;
 
-	// Token: 0x0400620C RID: 25100
+	// Token: 0x04006221 RID: 25121
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameObject decalBackgroundMesh;
 
-	// Token: 0x0400620D RID: 25101
+	// Token: 0x04006222 RID: 25122
 	public Action OnSettingsChanged;
 
-	// Token: 0x0400620E RID: 25102
+	// Token: 0x04006223 RID: 25123
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool previewRefreshPending;
 }

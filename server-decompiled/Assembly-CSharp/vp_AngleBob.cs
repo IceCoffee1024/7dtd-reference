@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020015A7 RID: 5543
+// Token: 0x020015AC RID: 5548
 public class vp_AngleBob : MonoBehaviour
 {
-	// Token: 0x0600ACF2 RID: 44274 RVA: 0x00407557 File Offset: 0x00405757
+	// Token: 0x0600AD2B RID: 44331 RVA: 0x00409D37 File Offset: 0x00407F37
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Awake()
 	{
@@ -12,7 +12,7 @@ public class vp_AngleBob : MonoBehaviour
 		this.m_InitialRotation = this.m_Transform.eulerAngles;
 	}
 
-	// Token: 0x0600ACF3 RID: 44275 RVA: 0x00407576 File Offset: 0x00405776
+	// Token: 0x0600AD2C RID: 44332 RVA: 0x00409D56 File Offset: 0x00407F56
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnEnable()
 	{
@@ -23,7 +23,7 @@ public class vp_AngleBob : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600ACF4 RID: 44276 RVA: 0x0040759C File Offset: 0x0040579C
+	// Token: 0x0600AD2D RID: 44333 RVA: 0x00409D7C File Offset: 0x00407F7C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Update()
 	{
@@ -53,35 +53,35 @@ public class vp_AngleBob : MonoBehaviour
 		this.m_Transform.eulerAngles = this.m_InitialRotation + this.m_Offset + Vector3.up * this.YOffset;
 	}
 
-	// Token: 0x04007FEB RID: 32747
+	// Token: 0x0400800F RID: 32783
 	public Vector3 BobAmp = new Vector3(0f, 0.1f, 0f);
 
-	// Token: 0x04007FEC RID: 32748
+	// Token: 0x04008010 RID: 32784
 	public Vector3 BobRate = new Vector3(0f, 4f, 0f);
 
-	// Token: 0x04007FED RID: 32749
+	// Token: 0x04008011 RID: 32785
 	public float YOffset;
 
-	// Token: 0x04007FEE RID: 32750
+	// Token: 0x04008012 RID: 32786
 	public bool RandomizeBobOffset;
 
-	// Token: 0x04007FEF RID: 32751
+	// Token: 0x04008013 RID: 32787
 	public bool LocalMotion;
 
-	// Token: 0x04007FF0 RID: 32752
+	// Token: 0x04008014 RID: 32788
 	public bool FadeToTarget;
 
-	// Token: 0x04007FF1 RID: 32753
+	// Token: 0x04008015 RID: 32789
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Transform m_Transform;
 
-	// Token: 0x04007FF2 RID: 32754
+	// Token: 0x04008016 RID: 32790
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Vector3 m_InitialRotation;
 
-	// Token: 0x04007FF3 RID: 32755
+	// Token: 0x04008017 RID: 32791
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Vector3 m_Offset;

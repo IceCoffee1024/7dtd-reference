@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x020006A4 RID: 1700
+// Token: 0x020006A3 RID: 1699
 [Preserve]
 public class IsNight : TargetedCompareRequirementBase
 {
-	// Token: 0x060035B5 RID: 13749 RVA: 0x00162550 File Offset: 0x00160750
+	// Token: 0x060035CC RID: 13772 RVA: 0x00162B28 File Offset: 0x00160D28
 	public override bool IsValid(MinEventParams _params)
 	{
 		if (!base.IsValid(_params))
@@ -20,7 +20,7 @@ public class IsNight : TargetedCompareRequirementBase
 		return GameManager.Instance.World.IsDaytime();
 	}
 
-	// Token: 0x060035B6 RID: 13750 RVA: 0x00162529 File Offset: 0x00160729
+	// Token: 0x060035CD RID: 13773 RVA: 0x00162B01 File Offset: 0x00160D01
 	public override void GetInfoStrings(ref List<string> list)
 	{
 		list.Add(string.Format("Is {0} night time", this.invert ? "NOT " : ""));

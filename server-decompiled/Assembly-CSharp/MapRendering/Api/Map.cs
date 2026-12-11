@@ -7,11 +7,11 @@ using Webserver.WebAPI;
 
 namespace MapRendering.Api
 {
-	// Token: 0x02001B14 RID: 6932
+	// Token: 0x02001B26 RID: 6950
 	[Preserve]
 	public class Map : AbsRestApi
 	{
-		// Token: 0x0600D0B0 RID: 53424 RVA: 0x004B74B8 File Offset: 0x004B56B8
+		// Token: 0x0600D120 RID: 53536 RVA: 0x004BA7F0 File Offset: 0x004B89F0
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void HandleRestGet(RequestContext _context)
 		{
@@ -27,7 +27,7 @@ namespace MapRendering.Api
 			AbsRestApi.SendEmptyResponse(_context, HttpStatusCode.NotImplemented, null, "INVALID_ID", null);
 		}
 
-		// Token: 0x0600D0B1 RID: 53425 RVA: 0x004B750C File Offset: 0x004B570C
+		// Token: 0x0600D121 RID: 53537 RVA: 0x004BA844 File Offset: 0x004B8A44
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void writeConfig(ref JsonWriter writer)
 		{
@@ -46,31 +46,31 @@ namespace MapRendering.Api
 			writer.WriteEndObject();
 		}
 
-		// Token: 0x0600D0B2 RID: 53426 RVA: 0x004B7591 File Offset: 0x004B5791
+		// Token: 0x0600D122 RID: 53538 RVA: 0x004BA8C9 File Offset: 0x004B8AC9
 		public override int[] DefaultMethodPermissionLevels()
 		{
 			return new int[] { -2147483647, 2000, int.MinValue, int.MinValue, int.MinValue };
 		}
 
-		// Token: 0x0600D0B3 RID: 53427 RVA: 0x004B75A4 File Offset: 0x004B57A4
+		// Token: 0x0600D123 RID: 53539 RVA: 0x004BA8DC File Offset: 0x004B8ADC
 		public Map()
 			: base(null)
 		{
 		}
 
-		// Token: 0x04009DE2 RID: 40418
+		// Token: 0x04009E4D RID: 40525
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyEnabled = JsonWriter.GetEncodedPropertyNameWithBeginObject("enabled");
 
-		// Token: 0x04009DE3 RID: 40419
+		// Token: 0x04009E4E RID: 40526
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyMapBlockSize = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("mapBlockSize");
 
-		// Token: 0x04009DE4 RID: 40420
+		// Token: 0x04009E4F RID: 40527
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyMaxZoom = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("maxZoom");
 
-		// Token: 0x04009DE5 RID: 40421
+		// Token: 0x04009E50 RID: 40528
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyMapSize = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("mapSize");
 	}

@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x020009A0 RID: 2464
+// Token: 0x020009A1 RID: 2465
 [Preserve]
 public class ObjectiveEntityKill : BaseObjective
 {
-	// Token: 0x170007BC RID: 1980
-	// (get) Token: 0x06004797 RID: 18327 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170007BB RID: 1979
+	// (get) Token: 0x060047B6 RID: 18358 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override BaseObjective.ObjectiveValueTypes ObjectiveValueType
 	{
 		get
@@ -16,8 +16,8 @@ public class ObjectiveEntityKill : BaseObjective
 		}
 	}
 
-	// Token: 0x170007BD RID: 1981
-	// (get) Token: 0x06004798 RID: 18328 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170007BC RID: 1980
+	// (get) Token: 0x060047B7 RID: 18359 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool RequiresZombies
 	{
 		get
@@ -26,7 +26,7 @@ public class ObjectiveEntityKill : BaseObjective
 		}
 	}
 
-	// Token: 0x06004799 RID: 18329 RVA: 0x001C3290 File Offset: 0x001C1490
+	// Token: 0x060047B8 RID: 18360 RVA: 0x001C3C78 File Offset: 0x001C1E78
 	public override void SetupObjective()
 	{
 		this.neededKillCount = Convert.ToInt32(this.Value);
@@ -45,7 +45,7 @@ public class ObjectiveEntityKill : BaseObjective
 		}
 	}
 
-	// Token: 0x0600479A RID: 18330 RVA: 0x001C3300 File Offset: 0x001C1500
+	// Token: 0x060047B9 RID: 18361 RVA: 0x001C3CE8 File Offset: 0x001C1EE8
 	public override void SetupDisplay()
 	{
 		this.keyword = Localization.Get("ObjectiveZombieKill_keyword", false, null);
@@ -57,19 +57,19 @@ public class ObjectiveEntityKill : BaseObjective
 		this.StatusText = string.Format("{0}/{1}", base.CurrentValue, this.neededKillCount);
 	}
 
-	// Token: 0x0600479B RID: 18331 RVA: 0x001C33A2 File Offset: 0x001C15A2
+	// Token: 0x060047BA RID: 18362 RVA: 0x001C3D8A File Offset: 0x001C1F8A
 	public override void AddHooks()
 	{
 		QuestEventManager.Current.EntityKill += this.Current_EntityKill;
 	}
 
-	// Token: 0x0600479C RID: 18332 RVA: 0x001C33BA File Offset: 0x001C15BA
+	// Token: 0x060047BB RID: 18363 RVA: 0x001C3DA2 File Offset: 0x001C1FA2
 	public override void RemoveHooks()
 	{
 		QuestEventManager.Current.EntityKill -= this.Current_EntityKill;
 	}
 
-	// Token: 0x0600479D RID: 18333 RVA: 0x001C33D4 File Offset: 0x001C15D4
+	// Token: 0x060047BC RID: 18364 RVA: 0x001C3DBC File Offset: 0x001C1FBC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Current_EntityKill(EntityAlive killedBy, EntityAlive killedEntity)
 	{
@@ -109,7 +109,7 @@ public class ObjectiveEntityKill : BaseObjective
 		}
 	}
 
-	// Token: 0x0600479E RID: 18334 RVA: 0x001C348F File Offset: 0x001C168F
+	// Token: 0x060047BD RID: 18365 RVA: 0x001C3E77 File Offset: 0x001C2077
 	public override void Refresh()
 	{
 		if (base.Complete)
@@ -123,7 +123,7 @@ public class ObjectiveEntityKill : BaseObjective
 		}
 	}
 
-	// Token: 0x0600479F RID: 18335 RVA: 0x001C34C8 File Offset: 0x001C16C8
+	// Token: 0x060047BE RID: 18366 RVA: 0x001C3EB0 File Offset: 0x001C20B0
 	public override BaseObjective Clone()
 	{
 		ObjectiveEntityKill objectiveEntityKill = new ObjectiveEntityKill();
@@ -133,7 +133,7 @@ public class ObjectiveEntityKill : BaseObjective
 		return objectiveEntityKill;
 	}
 
-	// Token: 0x060047A0 RID: 18336 RVA: 0x001C34FC File Offset: 0x001C16FC
+	// Token: 0x060047BF RID: 18367 RVA: 0x001C3EE4 File Offset: 0x001C20E4
 	public override void ParseProperties(DynamicProperties properties)
 	{
 		base.ParseProperties(properties);
@@ -148,18 +148,26 @@ public class ObjectiveEntityKill : BaseObjective
 		this.targetTags = FastTags<TagGroup.Global>.Parse(text);
 	}
 
-	// Token: 0x060047A1 RID: 18337 RVA: 0x001C3580 File Offset: 0x001C1780
+	// Token: 0x060047C0 RID: 18368 RVA: 0x001C3F68 File Offset: 0x001C2168
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void InternalToParametersDictionary(ref Dictionary<string, object> parameters)
 	{
-		Dictionary<string, object> dictionary = parameters;
-		string text = "target_ids";
-		object obj = this.entityNames.Clone();
-		dictionary.Add(text, ((obj != null) ? obj.ToString() : null) + this.ID);
+		string text = this.ID ?? "";
+		if (this.entityNames != null)
+		{
+			for (int i = 0; i < this.entityNames.Length; i++)
+			{
+				if (!string.IsNullOrEmpty(this.entityNames[i]))
+				{
+					text = ((text.Length > 0) ? (text + "," + this.entityNames[i]) : this.entityNames[i]);
+				}
+			}
+		}
+		parameters.Add("target_ids", text);
 		parameters.Add("count", this.neededKillCount);
 	}
 
-	// Token: 0x060047A2 RID: 18338 RVA: 0x001C35D4 File Offset: 0x001C17D4
+	// Token: 0x060047C1 RID: 18369 RVA: 0x001C3FFC File Offset: 0x001C21FC
 	public override string ParseBinding(string bindingName)
 	{
 		string id = this.ID;
@@ -179,31 +187,31 @@ public class ObjectiveEntityKill : BaseObjective
 		return Convert.ToInt32(value).ToString() + " " + this.localizedName;
 	}
 
-	// Token: 0x04003997 RID: 14743
+	// Token: 0x040039A9 RID: 14761
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string localizedName = "";
 
-	// Token: 0x04003998 RID: 14744
+	// Token: 0x040039AA RID: 14762
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int neededKillCount;
 
-	// Token: 0x04003999 RID: 14745
+	// Token: 0x040039AB RID: 14763
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string[] entityNames;
 
-	// Token: 0x0400399A RID: 14746
+	// Token: 0x040039AC RID: 14764
 	[PublicizedFrom(EAccessModifier.Private)]
 	public FastTags<TagGroup.Global> targetTags = FastTags<TagGroup.Global>.none;
 
-	// Token: 0x0400399B RID: 14747
+	// Token: 0x040039AD RID: 14765
 	public static string PropObjectiveKey = "objective_name_key";
 
-	// Token: 0x0400399C RID: 14748
+	// Token: 0x040039AE RID: 14766
 	public static string PropNeededCount = "needed_count";
 
-	// Token: 0x0400399D RID: 14749
+	// Token: 0x040039AF RID: 14767
 	public static string PropEntityNames = "entity_names";
 
-	// Token: 0x0400399E RID: 14750
+	// Token: 0x040039B0 RID: 14768
 	public static string PropTargetTags = "target_tags";
 }

@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x0200058D RID: 1421
+// Token: 0x0200058C RID: 1420
 public class ItemWorldData
 {
-	// Token: 0x06002EA0 RID: 11936 RVA: 0x001276BE File Offset: 0x001258BE
+	// Token: 0x06002EB3 RID: 11955 RVA: 0x00127B2E File Offset: 0x00125D2E
 	public ItemWorldData(IGameManager _gm, ItemValue _itemValue, EntityItem _entityItem, int _belongsEntityId)
 	{
 		this.gameManager = _gm;
@@ -12,15 +12,15 @@ public class ItemWorldData
 		this.belongsEntityId = _belongsEntityId;
 	}
 
-	// Token: 0x04002402 RID: 9218
+	// Token: 0x0400240A RID: 9226
 	public IGameManager gameManager;
 
-	// Token: 0x04002403 RID: 9219
+	// Token: 0x0400240B RID: 9227
 	public WorldBase world;
 
-	// Token: 0x04002404 RID: 9220
+	// Token: 0x0400240C RID: 9228
 	public EntityItem entityItem;
 
-	// Token: 0x04002405 RID: 9221
+	// Token: 0x0400240D RID: 9229
 	public int belongsEntityId;
 }

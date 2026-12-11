@@ -1,23 +1,23 @@
 ﻿using System;
 using System.IO;
 
-// Token: 0x02000A1D RID: 2589
+// Token: 0x02000A1F RID: 2591
 public class SdFileInfo : SdFileSystemInfo
 {
-	// Token: 0x06004D25 RID: 19749 RVA: 0x001DC91B File Offset: 0x001DAB1B
+	// Token: 0x06004D47 RID: 19783 RVA: 0x001DD463 File Offset: 0x001DB663
 	public SdFileInfo(string fileName)
 		: this(new FileInfo(fileName))
 	{
 	}
 
-	// Token: 0x06004D26 RID: 19750 RVA: 0x001DC929 File Offset: 0x001DAB29
+	// Token: 0x06004D48 RID: 19784 RVA: 0x001DD471 File Offset: 0x001DB671
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public SdFileInfo(SaveDataManagedPath managedPath)
 		: this(new FileInfo(managedPath.GetOriginalPath()), managedPath)
 	{
 	}
 
-	// Token: 0x06004D27 RID: 19751 RVA: 0x001DC93D File Offset: 0x001DAB3D
+	// Token: 0x06004D49 RID: 19785 RVA: 0x001DD485 File Offset: 0x001DB685
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public SdFileInfo(FileInfo fileInfo)
 		: base(fileInfo)
@@ -25,7 +25,7 @@ public class SdFileInfo : SdFileSystemInfo
 		this.m_fileInfo = fileInfo;
 	}
 
-	// Token: 0x06004D28 RID: 19752 RVA: 0x001DC94D File Offset: 0x001DAB4D
+	// Token: 0x06004D4A RID: 19786 RVA: 0x001DD495 File Offset: 0x001DB695
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SdFileInfo(FileInfo fileInfo, SaveDataManagedPath managedPath)
 		: base(fileInfo, managedPath)
@@ -33,7 +33,7 @@ public class SdFileInfo : SdFileSystemInfo
 		this.m_fileInfo = fileInfo;
 	}
 
-	// Token: 0x06004D29 RID: 19753 RVA: 0x001DC95E File Offset: 0x001DAB5E
+	// Token: 0x06004D4B RID: 19787 RVA: 0x001DD4A6 File Offset: 0x001DB6A6
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Reinitialize(FileInfo fileInfo)
 	{
@@ -41,8 +41,8 @@ public class SdFileInfo : SdFileSystemInfo
 		this.m_fileInfo = fileInfo;
 	}
 
-	// Token: 0x17000856 RID: 2134
-	// (get) Token: 0x06004D2A RID: 19754 RVA: 0x001DC96E File Offset: 0x001DAB6E
+	// Token: 0x17000855 RID: 2133
+	// (get) Token: 0x06004D4C RID: 19788 RVA: 0x001DD4B6 File Offset: 0x001DB6B6
 	public override string Name
 	{
 		get
@@ -51,8 +51,8 @@ public class SdFileInfo : SdFileSystemInfo
 		}
 	}
 
-	// Token: 0x17000857 RID: 2135
-	// (get) Token: 0x06004D2B RID: 19755 RVA: 0x001DC97B File Offset: 0x001DAB7B
+	// Token: 0x17000856 RID: 2134
+	// (get) Token: 0x06004D4D RID: 19789 RVA: 0x001DD4C3 File Offset: 0x001DB6C3
 	public long Length
 	{
 		get
@@ -65,8 +65,8 @@ public class SdFileInfo : SdFileSystemInfo
 		}
 	}
 
-	// Token: 0x17000858 RID: 2136
-	// (get) Token: 0x06004D2C RID: 19756 RVA: 0x001DC9A1 File Offset: 0x001DABA1
+	// Token: 0x17000857 RID: 2135
+	// (get) Token: 0x06004D4E RID: 19790 RVA: 0x001DD4E9 File Offset: 0x001DB6E9
 	public string DirectoryName
 	{
 		get
@@ -75,8 +75,8 @@ public class SdFileInfo : SdFileSystemInfo
 		}
 	}
 
-	// Token: 0x17000859 RID: 2137
-	// (get) Token: 0x06004D2D RID: 19757 RVA: 0x001DC9AE File Offset: 0x001DABAE
+	// Token: 0x17000858 RID: 2136
+	// (get) Token: 0x06004D4F RID: 19791 RVA: 0x001DD4F6 File Offset: 0x001DB6F6
 	public SdDirectoryInfo Directory
 	{
 		get
@@ -85,7 +85,7 @@ public class SdFileInfo : SdFileSystemInfo
 		}
 	}
 
-	// Token: 0x06004D2E RID: 19758 RVA: 0x001DC9C0 File Offset: 0x001DABC0
+	// Token: 0x06004D50 RID: 19792 RVA: 0x001DD508 File Offset: 0x001DB708
 	public StreamReader OpenText()
 	{
 		if (!base.IsManaged)
@@ -95,7 +95,7 @@ public class SdFileInfo : SdFileSystemInfo
 		return SdFile.ManagedOpenText(base.ManagedPath);
 	}
 
-	// Token: 0x06004D2F RID: 19759 RVA: 0x001DC9E1 File Offset: 0x001DABE1
+	// Token: 0x06004D51 RID: 19793 RVA: 0x001DD529 File Offset: 0x001DB729
 	public StreamWriter CreateText()
 	{
 		if (!base.IsManaged)
@@ -105,7 +105,7 @@ public class SdFileInfo : SdFileSystemInfo
 		return SdFile.ManagedCreateText(base.ManagedPath);
 	}
 
-	// Token: 0x06004D30 RID: 19760 RVA: 0x001DCA02 File Offset: 0x001DAC02
+	// Token: 0x06004D52 RID: 19794 RVA: 0x001DD54A File Offset: 0x001DB74A
 	public StreamWriter AppendText()
 	{
 		if (!base.IsManaged)
@@ -115,7 +115,7 @@ public class SdFileInfo : SdFileSystemInfo
 		return SdFile.ManagedAppendText(base.ManagedPath);
 	}
 
-	// Token: 0x06004D31 RID: 19761 RVA: 0x001DCA24 File Offset: 0x001DAC24
+	// Token: 0x06004D53 RID: 19795 RVA: 0x001DD56C File Offset: 0x001DB76C
 	public SdFileInfo CopyTo(string destFileName)
 	{
 		bool isManaged = base.IsManaged;
@@ -140,7 +140,7 @@ public class SdFileInfo : SdFileSystemInfo
 		return new SdFileInfo(destFileName);
 	}
 
-	// Token: 0x06004D32 RID: 19762 RVA: 0x001DCA90 File Offset: 0x001DAC90
+	// Token: 0x06004D54 RID: 19796 RVA: 0x001DD5D8 File Offset: 0x001DB7D8
 	public SdFileInfo CopyTo(string destFileName, bool overwrite)
 	{
 		bool isManaged = base.IsManaged;
@@ -165,7 +165,7 @@ public class SdFileInfo : SdFileSystemInfo
 		return new SdFileInfo(destFileName);
 	}
 
-	// Token: 0x06004D33 RID: 19763 RVA: 0x001DCAF9 File Offset: 0x001DACF9
+	// Token: 0x06004D55 RID: 19797 RVA: 0x001DD641 File Offset: 0x001DB841
 	public Stream Create()
 	{
 		if (!base.IsManaged)
@@ -175,7 +175,7 @@ public class SdFileInfo : SdFileSystemInfo
 		return SdFile.ManagedCreate(base.ManagedPath);
 	}
 
-	// Token: 0x06004D34 RID: 19764 RVA: 0x001DCB1A File Offset: 0x001DAD1A
+	// Token: 0x06004D56 RID: 19798 RVA: 0x001DD662 File Offset: 0x001DB862
 	public override void Delete()
 	{
 		if (base.IsManaged)
@@ -186,8 +186,8 @@ public class SdFileInfo : SdFileSystemInfo
 		this.m_fileInfo.Delete();
 	}
 
-	// Token: 0x1700085A RID: 2138
-	// (get) Token: 0x06004D35 RID: 19765 RVA: 0x001DCB3B File Offset: 0x001DAD3B
+	// Token: 0x17000859 RID: 2137
+	// (get) Token: 0x06004D57 RID: 19799 RVA: 0x001DD683 File Offset: 0x001DB883
 	public override bool Exists
 	{
 		get
@@ -200,7 +200,7 @@ public class SdFileInfo : SdFileSystemInfo
 		}
 	}
 
-	// Token: 0x06004D36 RID: 19766 RVA: 0x001DCB5C File Offset: 0x001DAD5C
+	// Token: 0x06004D58 RID: 19800 RVA: 0x001DD6A4 File Offset: 0x001DB8A4
 	public Stream Open(FileMode mode)
 	{
 		if (base.IsManaged)
@@ -210,7 +210,7 @@ public class SdFileInfo : SdFileSystemInfo
 		return this.m_fileInfo.Open(mode);
 	}
 
-	// Token: 0x06004D37 RID: 19767 RVA: 0x001DCB81 File Offset: 0x001DAD81
+	// Token: 0x06004D59 RID: 19801 RVA: 0x001DD6C9 File Offset: 0x001DB8C9
 	public Stream Open(FileMode mode, FileAccess access)
 	{
 		if (base.IsManaged)
@@ -220,7 +220,7 @@ public class SdFileInfo : SdFileSystemInfo
 		return this.m_fileInfo.Open(mode, access);
 	}
 
-	// Token: 0x06004D38 RID: 19768 RVA: 0x001DCBA7 File Offset: 0x001DADA7
+	// Token: 0x06004D5A RID: 19802 RVA: 0x001DD6EF File Offset: 0x001DB8EF
 	public Stream Open(FileMode mode, FileAccess access, FileShare share)
 	{
 		if (base.IsManaged)
@@ -230,7 +230,7 @@ public class SdFileInfo : SdFileSystemInfo
 		return this.m_fileInfo.Open(mode, access, share);
 	}
 
-	// Token: 0x06004D39 RID: 19769 RVA: 0x001DCBCE File Offset: 0x001DADCE
+	// Token: 0x06004D5B RID: 19803 RVA: 0x001DD716 File Offset: 0x001DB916
 	public Stream OpenRead()
 	{
 		if (base.IsManaged)
@@ -240,7 +240,7 @@ public class SdFileInfo : SdFileSystemInfo
 		return this.m_fileInfo.OpenRead();
 	}
 
-	// Token: 0x06004D3A RID: 19770 RVA: 0x001DCBF2 File Offset: 0x001DADF2
+	// Token: 0x06004D5C RID: 19804 RVA: 0x001DD73A File Offset: 0x001DB93A
 	public Stream OpenWrite()
 	{
 		if (base.IsManaged)
@@ -250,13 +250,13 @@ public class SdFileInfo : SdFileSystemInfo
 		return this.m_fileInfo.OpenWrite();
 	}
 
-	// Token: 0x06004D3B RID: 19771 RVA: 0x001DCC16 File Offset: 0x001DAE16
+	// Token: 0x06004D5D RID: 19805 RVA: 0x001DD75E File Offset: 0x001DB95E
 	public override string ToString()
 	{
 		return this.m_fileInfo.ToString();
 	}
 
-	// Token: 0x04003C38 RID: 15416
+	// Token: 0x04003C4B RID: 15435
 	[PublicizedFrom(EAccessModifier.Private)]
 	public FileInfo m_fileInfo;
 }

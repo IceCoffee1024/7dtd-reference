@@ -4,12 +4,12 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000D95 RID: 3477
+// Token: 0x02000D96 RID: 3478
 [Preserve]
 public class XUiC_DataManagementBar : XUiController
 {
-	// Token: 0x17000B47 RID: 2887
-	// (get) Token: 0x060068E7 RID: 26855 RVA: 0x0029A7DA File Offset: 0x002989DA
+	// Token: 0x17000B49 RID: 2889
+	// (get) Token: 0x06006909 RID: 26889 RVA: 0x0029BC4A File Offset: 0x00299E4A
 	[XuiXmlBinding("isroamingoptional")]
 	public bool IsRoamingOptional
 	{
@@ -20,8 +20,8 @@ public class XUiC_DataManagementBar : XUiController
 		}
 	}
 
-	// Token: 0x17000B48 RID: 2888
-	// (get) Token: 0x060068E8 RID: 26856 RVA: 0x0029A7EC File Offset: 0x002989EC
+	// Token: 0x17000B4A RID: 2890
+	// (get) Token: 0x0600690A RID: 26890 RVA: 0x0029BC5C File Offset: 0x00299E5C
 	[XuiXmlBinding("warningtext")]
 	public string WarningText
 	{
@@ -38,7 +38,7 @@ public class XUiC_DataManagementBar : XUiController
 		}
 	}
 
-	// Token: 0x060068E9 RID: 26857 RVA: 0x0029A840 File Offset: 0x00298A40
+	// Token: 0x0600690B RID: 26891 RVA: 0x0029BCB0 File Offset: 0x00299EB0
 	public override void Init()
 	{
 		base.Init();
@@ -47,14 +47,14 @@ public class XUiC_DataManagementBar : XUiController
 		this.fullHeight = this.background.Size.y;
 	}
 
-	// Token: 0x060068EA RID: 26858 RVA: 0x0029A895 File Offset: 0x00298A95
+	// Token: 0x0600690C RID: 26892 RVA: 0x0029BD05 File Offset: 0x00299F05
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060068EB RID: 26859 RVA: 0x0029A8A4 File Offset: 0x00298AA4
+	// Token: 0x0600690D RID: 26893 RVA: 0x0029BD14 File Offset: 0x00299F14
 	public void SetDisplayMode(XUiC_DataManagementBar.DisplayMode _displayMode)
 	{
 		if (this.displayMode == _displayMode)
@@ -65,19 +65,19 @@ public class XUiC_DataManagementBar : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060068EC RID: 26860 RVA: 0x0029A8BE File Offset: 0x00298ABE
+	// Token: 0x0600690E RID: 26894 RVA: 0x0029BD2E File Offset: 0x00299F2E
 	public void SetSelectedByteRegion(XUiC_DataManagementBar.BarRegion _primaryRegion)
 	{
 		this.SetSelectedByteRegion(_primaryRegion, XUiC_DataManagementBar.BarRegion.None, XUiC_DataManagementBar.BarRegion.None);
 	}
 
-	// Token: 0x060068ED RID: 26861 RVA: 0x0029A8D1 File Offset: 0x00298AD1
+	// Token: 0x0600690F RID: 26895 RVA: 0x0029BD41 File Offset: 0x00299F41
 	public void SetSelectedByteRegion(XUiC_DataManagementBar.BarRegion _primaryRegion, XUiC_DataManagementBar.BarRegion _secondaryRegion)
 	{
 		this.SetSelectedByteRegion(_primaryRegion, _secondaryRegion, XUiC_DataManagementBar.BarRegion.None);
 	}
 
-	// Token: 0x060068EE RID: 26862 RVA: 0x0029A8E0 File Offset: 0x00298AE0
+	// Token: 0x06006910 RID: 26896 RVA: 0x0029BD50 File Offset: 0x00299F50
 	public void SetSelectedByteRegion(XUiC_DataManagementBar.BarRegion _primaryRegion, XUiC_DataManagementBar.BarRegion _secondaryRegion, XUiC_DataManagementBar.BarRegion _tertiaryRegion)
 	{
 		if (!this.primaryByteRegion.Equals(_primaryRegion))
@@ -97,7 +97,7 @@ public class XUiC_DataManagementBar : XUiController
 		}
 	}
 
-	// Token: 0x060068EF RID: 26863 RVA: 0x0029A941 File Offset: 0x00298B41
+	// Token: 0x06006911 RID: 26897 RVA: 0x0029BDB1 File Offset: 0x00299FB1
 	public void SetHoveredByteRegion(XUiC_DataManagementBar.BarRegion _region)
 	{
 		if (!this.hoveredByteRegion.Equals(_region))
@@ -107,7 +107,7 @@ public class XUiC_DataManagementBar : XUiController
 		}
 	}
 
-	// Token: 0x060068F0 RID: 26864 RVA: 0x0029A95F File Offset: 0x00298B5F
+	// Token: 0x06006912 RID: 26898 RVA: 0x0029BDCF File Offset: 0x00299FCF
 	public void SetArchivePreviewRegion(XUiC_DataManagementBar.BarRegion _region)
 	{
 		if (!this.archivePreviewByteRegion.Equals(_region))
@@ -117,7 +117,7 @@ public class XUiC_DataManagementBar : XUiController
 		}
 	}
 
-	// Token: 0x060068F1 RID: 26865 RVA: 0x0029A97D File Offset: 0x00298B7D
+	// Token: 0x06006913 RID: 26899 RVA: 0x0029BDED File Offset: 0x00299FED
 	public void SetSelectionDepth(XUiC_DataManagementBar.SelectionDepth _selectionDepth)
 	{
 		if (this.focusedSelectionDepth != _selectionDepth)
@@ -127,7 +127,7 @@ public class XUiC_DataManagementBar : XUiController
 		}
 	}
 
-	// Token: 0x060068F2 RID: 26866 RVA: 0x0029A996 File Offset: 0x00298B96
+	// Token: 0x06006914 RID: 26900 RVA: 0x0029BE06 File Offset: 0x0029A006
 	public void SetDeleteHovered(bool _hovered)
 	{
 		if (this.deleteHovered != _hovered)
@@ -137,7 +137,7 @@ public class XUiC_DataManagementBar : XUiController
 		}
 	}
 
-	// Token: 0x060068F3 RID: 26867 RVA: 0x0029A9AF File Offset: 0x00298BAF
+	// Token: 0x06006915 RID: 26901 RVA: 0x0029BE1F File Offset: 0x0029A01F
 	public void SetDeleteWindowDisplayed(bool _displayed)
 	{
 		if (this.deleteWindowDisplayed != _displayed)
@@ -147,7 +147,7 @@ public class XUiC_DataManagementBar : XUiController
 		}
 	}
 
-	// Token: 0x060068F4 RID: 26868 RVA: 0x0029A9C8 File Offset: 0x00298BC8
+	// Token: 0x06006916 RID: 26902 RVA: 0x0029BE38 File Offset: 0x0029A038
 	public void SetUsedBytes(long _usedBytes)
 	{
 		if (this.usedBytes == _usedBytes)
@@ -158,7 +158,7 @@ public class XUiC_DataManagementBar : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060068F5 RID: 26869 RVA: 0x0029A9E2 File Offset: 0x00298BE2
+	// Token: 0x06006917 RID: 26903 RVA: 0x0029BE52 File Offset: 0x0029A052
 	public void SetAllowanceBytes(long _allowanceBytes)
 	{
 		if (this.allowanceBytes == _allowanceBytes)
@@ -170,7 +170,7 @@ public class XUiC_DataManagementBar : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060068F6 RID: 26870 RVA: 0x0029AA1C File Offset: 0x00298C1C
+	// Token: 0x06006918 RID: 26904 RVA: 0x0029BE8C File Offset: 0x0029A08C
 	public void SetPendingBytes(long _pendingBytes)
 	{
 		if (this.pendingBytes == _pendingBytes)
@@ -181,13 +181,13 @@ public class XUiC_DataManagementBar : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060068F7 RID: 26871 RVA: 0x0029AA36 File Offset: 0x00298C36
+	// Token: 0x06006919 RID: 26905 RVA: 0x0029BEA6 File Offset: 0x0029A0A6
 	public long GetPendingBytes()
 	{
 		return this.pendingBytes;
 	}
 
-	// Token: 0x060068F8 RID: 26872 RVA: 0x0029AA3E File Offset: 0x00298C3E
+	// Token: 0x0600691A RID: 26906 RVA: 0x0029BEAE File Offset: 0x0029A0AE
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -197,7 +197,7 @@ public class XUiC_DataManagementBar : XUiController
 		}
 	}
 
-	// Token: 0x060068F9 RID: 26873 RVA: 0x0029AA58 File Offset: 0x00298C58
+	// Token: 0x0600691B RID: 26907 RVA: 0x0029BEC8 File Offset: 0x0029A0C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void refresh()
 	{
@@ -224,7 +224,7 @@ public class XUiC_DataManagementBar : XUiController
 		this.IsDirty = false;
 	}
 
-	// Token: 0x060068FA RID: 26874 RVA: 0x0029AB08 File Offset: 0x00298D08
+	// Token: 0x0600691C RID: 26908 RVA: 0x0029BF78 File Offset: 0x0029A178
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void refreshPreviewMode()
 	{
@@ -275,7 +275,7 @@ public class XUiC_DataManagementBar : XUiController
 		}
 	}
 
-	// Token: 0x060068FB RID: 26875 RVA: 0x0029AC70 File Offset: 0x00298E70
+	// Token: 0x0600691D RID: 26909 RVA: 0x0029C0E0 File Offset: 0x0029A2E0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void refreshSelectionMode()
 	{
@@ -294,7 +294,7 @@ public class XUiC_DataManagementBar : XUiController
 		this.<refreshSelectionMode>g__UpdateRegion|55_1(this.tertiaryByteRegion, this.barSelectedTertiaryFill, this.barSelectedTertiaryOutline, XUiC_DataManagementBar.SelectionDepth.Tertiary, ref CS$<>8__locals1);
 	}
 
-	// Token: 0x060068FE RID: 26878 RVA: 0x0029ADD2 File Offset: 0x00298FD2
+	// Token: 0x06006920 RID: 26912 RVA: 0x0029C242 File Offset: 0x0029A442
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void <refreshSelectionMode>g__GetPixelValues|55_0(XUiC_DataManagementBar.BarRegion _byteRegion, int _maxPosition, out int _position, out int _width, ref XUiC_DataManagementBar.<>c__DisplayClass55_0 A_5)
@@ -303,7 +303,7 @@ public class XUiC_DataManagementBar : XUiController
 		_width = Mathf.Max(Mathf.CeilToInt(this.bytesToPixels * (float)_byteRegion.Size), 8);
 	}
 
-	// Token: 0x060068FF RID: 26879 RVA: 0x0029AE10 File Offset: 0x00299010
+	// Token: 0x06006921 RID: 26913 RVA: 0x0029C280 File Offset: 0x0029A480
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void <refreshSelectionMode>g__UpdateRegion|55_1(XUiC_DataManagementBar.BarRegion _byteRegion, XUiV_Sprite _fillSprite, XUiV_Sprite _outlineSprite, XUiC_DataManagementBar.SelectionDepth _depth, ref XUiC_DataManagementBar.<>c__DisplayClass55_0 A_5)
@@ -368,152 +368,152 @@ public class XUiC_DataManagementBar : XUiController
 		A_5.maxPosition = num3 + num4;
 	}
 
-	// Token: 0x040050D3 RID: 20691
+	// Token: 0x040050E6 RID: 20710
 	[XuiBindComponent("background", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_Sprite background;
 
-	// Token: 0x040050D4 RID: 20692
+	// Token: 0x040050E7 RID: 20711
 	[XuiBindComponent("bar_used", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_Sprite barUsed;
 
-	// Token: 0x040050D5 RID: 20693
+	// Token: 0x040050E8 RID: 20712
 	[XuiBindComponent("bar_required", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_Sprite barRequired;
 
-	// Token: 0x040050D6 RID: 20694
+	// Token: 0x040050E9 RID: 20713
 	[XuiBindComponent("bar_pending", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_Sprite barPending;
 
-	// Token: 0x040050D7 RID: 20695
+	// Token: 0x040050EA RID: 20714
 	[XuiBindComponent("bar_selected_primary_fill", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_Sprite barSelectedPrimaryFill;
 
-	// Token: 0x040050D8 RID: 20696
+	// Token: 0x040050EB RID: 20715
 	[XuiBindComponent("bar_selected_secondary_fill", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_Sprite barSelectedSecondaryFill;
 
-	// Token: 0x040050D9 RID: 20697
+	// Token: 0x040050EC RID: 20716
 	[XuiBindComponent("bar_selected_tertiary_fill", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_Sprite barSelectedTertiaryFill;
 
-	// Token: 0x040050DA RID: 20698
+	// Token: 0x040050ED RID: 20717
 	[XuiBindComponent("bar_selected_primary_outline", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_Sprite barSelectedPrimaryOutline;
 
-	// Token: 0x040050DB RID: 20699
+	// Token: 0x040050EE RID: 20718
 	[XuiBindComponent("bar_selected_secondary_outline", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_Sprite barSelectedSecondaryOutline;
 
-	// Token: 0x040050DC RID: 20700
+	// Token: 0x040050EF RID: 20719
 	[XuiBindComponent("bar_selected_tertiary_outline", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_Sprite barSelectedTertiaryOutline;
 
-	// Token: 0x040050DD RID: 20701
+	// Token: 0x040050F0 RID: 20720
 	[XuiBindComponent("bar_hovered_outline", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_Sprite barHoveredOutline;
 
-	// Token: 0x040050DE RID: 20702
+	// Token: 0x040050F1 RID: 20721
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_DataManagementBar.DisplayMode displayMode;
 
-	// Token: 0x040050DF RID: 20703
+	// Token: 0x040050F2 RID: 20722
 	[PublicizedFrom(EAccessModifier.Private)]
 	public long usedBytes;
 
-	// Token: 0x040050E0 RID: 20704
+	// Token: 0x040050F3 RID: 20723
 	[PublicizedFrom(EAccessModifier.Private)]
 	public long pendingBytes;
 
-	// Token: 0x040050E1 RID: 20705
+	// Token: 0x040050F4 RID: 20724
 	[PublicizedFrom(EAccessModifier.Private)]
 	public long allowanceBytes;
 
-	// Token: 0x040050E2 RID: 20706
+	// Token: 0x040050F5 RID: 20725
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_DataManagementBar.BarRegion primaryByteRegion = XUiC_DataManagementBar.BarRegion.None;
 
-	// Token: 0x040050E3 RID: 20707
+	// Token: 0x040050F6 RID: 20726
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_DataManagementBar.BarRegion secondaryByteRegion = XUiC_DataManagementBar.BarRegion.None;
 
-	// Token: 0x040050E4 RID: 20708
+	// Token: 0x040050F7 RID: 20727
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_DataManagementBar.BarRegion tertiaryByteRegion = XUiC_DataManagementBar.BarRegion.None;
 
-	// Token: 0x040050E5 RID: 20709
+	// Token: 0x040050F8 RID: 20728
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_DataManagementBar.BarRegion hoveredByteRegion = XUiC_DataManagementBar.BarRegion.None;
 
-	// Token: 0x040050E6 RID: 20710
+	// Token: 0x040050F9 RID: 20729
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_DataManagementBar.BarRegion archivePreviewByteRegion = XUiC_DataManagementBar.BarRegion.None;
 
-	// Token: 0x040050E7 RID: 20711
+	// Token: 0x040050FA RID: 20730
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_DataManagementBar.SelectionDepth focusedSelectionDepth;
 
-	// Token: 0x040050E8 RID: 20712
+	// Token: 0x040050FB RID: 20731
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool deleteHovered;
 
-	// Token: 0x040050E9 RID: 20713
+	// Token: 0x040050FC RID: 20732
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool deleteWindowDisplayed;
 
-	// Token: 0x040050EA RID: 20714
+	// Token: 0x040050FD RID: 20733
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int fullWidth;
 
-	// Token: 0x040050EB RID: 20715
+	// Token: 0x040050FE RID: 20734
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int fullHeight;
 
-	// Token: 0x040050EC RID: 20716
+	// Token: 0x040050FF RID: 20735
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float bytesToPixels;
 
-	// Token: 0x040050ED RID: 20717
+	// Token: 0x04005100 RID: 20736
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Color32 selectionOutlineColor = new Color32(250, byte.MaxValue, 163, 193);
 
-	// Token: 0x040050EE RID: 20718
+	// Token: 0x04005101 RID: 20737
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Color32 selectionOutlineColorFade = new Color32(250, byte.MaxValue, 163, 86);
 
-	// Token: 0x040050EF RID: 20719
+	// Token: 0x04005102 RID: 20738
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Color32 selectionOutlineColorDelete = new Color32(234, 67, 53, byte.MaxValue);
 
-	// Token: 0x040050F0 RID: 20720
+	// Token: 0x04005103 RID: 20739
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color32 selectionFillColor;
 
-	// Token: 0x02000D96 RID: 3478
+	// Token: 0x02000D97 RID: 3479
 	public enum SelectionDepth
 	{
-		// Token: 0x040050F2 RID: 20722
+		// Token: 0x04005105 RID: 20741
 		Primary,
-		// Token: 0x040050F3 RID: 20723
+		// Token: 0x04005106 RID: 20742
 		Secondary,
-		// Token: 0x040050F4 RID: 20724
+		// Token: 0x04005107 RID: 20743
 		Tertiary
 	}
 
-	// Token: 0x02000D97 RID: 3479
+	// Token: 0x02000D98 RID: 3480
 	public readonly struct BarRegion : IEquatable<XUiC_DataManagementBar.BarRegion>
 	{
-		// Token: 0x06006900 RID: 26880 RVA: 0x0029B03B File Offset: 0x0029923B
+		// Token: 0x06006922 RID: 26914 RVA: 0x0029C4AB File Offset: 0x0029A6AB
 		public BarRegion(long _offset, long _size)
 		{
 			this.Start = _offset;
@@ -521,31 +521,31 @@ public class XUiC_DataManagementBar : XUiController
 			this.End = this.Start + this.Size;
 		}
 
-		// Token: 0x06006901 RID: 26881 RVA: 0x0029B05E File Offset: 0x0029925E
+		// Token: 0x06006923 RID: 26915 RVA: 0x0029C4CE File Offset: 0x0029A6CE
 		public bool Equals(XUiC_DataManagementBar.BarRegion _other)
 		{
 			return this.Start == _other.Start && this.Size == _other.Size;
 		}
 
-		// Token: 0x040050F5 RID: 20725
+		// Token: 0x04005108 RID: 20744
 		public readonly long Start;
 
-		// Token: 0x040050F6 RID: 20726
+		// Token: 0x04005109 RID: 20745
 		public readonly long Size;
 
-		// Token: 0x040050F7 RID: 20727
+		// Token: 0x0400510A RID: 20746
 		public readonly long End;
 
-		// Token: 0x040050F8 RID: 20728
+		// Token: 0x0400510B RID: 20747
 		public static readonly XUiC_DataManagementBar.BarRegion None = new XUiC_DataManagementBar.BarRegion(0L, 0L);
 	}
 
-	// Token: 0x02000D98 RID: 3480
+	// Token: 0x02000D99 RID: 3481
 	public enum DisplayMode
 	{
-		// Token: 0x040050FA RID: 20730
+		// Token: 0x0400510D RID: 20749
 		Selection,
-		// Token: 0x040050FB RID: 20731
+		// Token: 0x0400510E RID: 20750
 		Preview
 	}
 }

@@ -2,19 +2,19 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x020002A0 RID: 672
+// Token: 0x0200029F RID: 671
 [Preserve]
 public class ConsoleCmdSmoothPOI : ConsoleCmdAbstract
 {
-	// Token: 0x0600136F RID: 4975 RVA: 0x00076D90 File Offset: 0x00074F90
+	// Token: 0x0600137A RID: 4986 RVA: 0x00076E58 File Offset: 0x00075058
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "smoothpoi" };
 	}
 
-	// Token: 0x17000210 RID: 528
-	// (get) Token: 0x06001370 RID: 4976 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x1700020F RID: 527
+	// (get) Token: 0x0600137B RID: 4987 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool AllowedInMainMenu
 	{
 		get
@@ -23,7 +23,7 @@ public class ConsoleCmdSmoothPOI : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001371 RID: 4977 RVA: 0x00076DA0 File Offset: 0x00074FA0
+	// Token: 0x0600137C RID: 4988 RVA: 0x00076E68 File Offset: 0x00075068
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (!PrefabEditModeManager.Instance.IsActive())
@@ -54,14 +54,14 @@ public class ConsoleCmdSmoothPOI : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output(string.Format("Smoothing action took {0} ms", (DateTime.Now - now).TotalMilliseconds));
 	}
 
-	// Token: 0x06001372 RID: 4978 RVA: 0x00076E87 File Offset: 0x00075087
+	// Token: 0x0600137D RID: 4989 RVA: 0x00076F4F File Offset: 0x0007514F
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Smoothens the POI";
 	}
 
-	// Token: 0x06001373 RID: 4979 RVA: 0x00076E8E File Offset: 0x0007508E
+	// Token: 0x0600137E RID: 4990 RVA: 0x00076F56 File Offset: 0x00075156
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{

@@ -4,12 +4,12 @@ using SandboxOptions;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E53 RID: 3667
+// Token: 0x02000E55 RID: 3669
 [Preserve]
 public class XUiC_SandboxOptions : XUiController
 {
-	// Token: 0x17000CBC RID: 3260
-	// (get) Token: 0x06007002 RID: 28674 RVA: 0x002B6BDA File Offset: 0x002B4DDA
+	// Token: 0x17000CBE RID: 3262
+	// (get) Token: 0x06007027 RID: 28711 RVA: 0x002B819A File Offset: 0x002B639A
 	[XuiXmlBinding("gamename")]
 	public string GameName
 	{
@@ -25,8 +25,8 @@ public class XUiC_SandboxOptions : XUiController
 		}
 	}
 
-	// Token: 0x17000CBD RID: 3261
-	// (get) Token: 0x06007003 RID: 28675 RVA: 0x002B6C06 File Offset: 0x002B4E06
+	// Token: 0x17000CBF RID: 3263
+	// (get) Token: 0x06007028 RID: 28712 RVA: 0x002B81C6 File Offset: 0x002B63C6
 	[XuiXmlBinding("worldname")]
 	public string WorldName
 	{
@@ -38,8 +38,8 @@ public class XUiC_SandboxOptions : XUiController
 		}
 	}
 
-	// Token: 0x17000CBE RID: 3262
-	// (get) Token: 0x06007004 RID: 28676 RVA: 0x002B6C23 File Offset: 0x002B4E23
+	// Token: 0x17000CC0 RID: 3264
+	// (get) Token: 0x06007029 RID: 28713 RVA: 0x002B81E3 File Offset: 0x002B63E3
 	[XuiXmlBinding("is_custom")]
 	public bool CurrentIsCustom
 	{
@@ -50,8 +50,8 @@ public class XUiC_SandboxOptions : XUiController
 		}
 	}
 
-	// Token: 0x17000CBF RID: 3263
-	// (get) Token: 0x06007005 RID: 28677 RVA: 0x002B6C30 File Offset: 0x002B4E30
+	// Token: 0x17000CC1 RID: 3265
+	// (get) Token: 0x0600702A RID: 28714 RVA: 0x002B81F0 File Offset: 0x002B63F0
 	[XuiXmlBinding("is_userpreset")]
 	public bool CurrentIsUserPreset
 	{
@@ -62,8 +62,8 @@ public class XUiC_SandboxOptions : XUiController
 		}
 	}
 
-	// Token: 0x17000CC0 RID: 3264
-	// (get) Token: 0x06007006 RID: 28678 RVA: 0x002B6C40 File Offset: 0x002B4E40
+	// Token: 0x17000CC2 RID: 3266
+	// (get) Token: 0x0600702B RID: 28715 RVA: 0x002B8200 File Offset: 0x002B6400
 	[XuiXmlBinding("has_changes")]
 	public bool HasChanges
 	{
@@ -84,8 +84,8 @@ public class XUiC_SandboxOptions : XUiController
 		}
 	}
 
-	// Token: 0x17000CC1 RID: 3265
-	// (get) Token: 0x06007007 RID: 28679 RVA: 0x002B6CA8 File Offset: 0x002B4EA8
+	// Token: 0x17000CC3 RID: 3267
+	// (get) Token: 0x0600702C RID: 28716 RVA: 0x002B8268 File Offset: 0x002B6468
 	[XuiXmlBinding("sandboxcode")]
 	public string SandBoxCode
 	{
@@ -100,14 +100,14 @@ public class XUiC_SandboxOptions : XUiController
 		}
 	}
 
-	// Token: 0x06007008 RID: 28680 RVA: 0x002B6CCD File Offset: 0x002B4ECD
+	// Token: 0x0600702D RID: 28717 RVA: 0x002B828D File Offset: 0x002B648D
 	public override void Init()
 	{
 		base.Init();
 		this.setupOptions();
 	}
 
-	// Token: 0x06007009 RID: 28681 RVA: 0x002B6CDB File Offset: 0x002B4EDB
+	// Token: 0x0600702E RID: 28718 RVA: 0x002B829B File Offset: 0x002B649B
 	[XuiBindEvent("OnTabChanged", "tabSelector")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TabSelector_OnTabChanged(int _tabIndex, XUiC_TabSelectorTab _tab)
@@ -115,7 +115,7 @@ public class XUiC_SandboxOptions : XUiController
 		this.resetTabHeaders();
 	}
 
-	// Token: 0x0600700A RID: 28682 RVA: 0x002B6CE3 File Offset: 0x002B4EE3
+	// Token: 0x0600702F RID: 28719 RVA: 0x002B82A3 File Offset: 0x002B64A3
 	[XuiBindEvent("OnPress", "btnCopyCode")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnCopyCode_OnPressed(XUiController _sender, int _mouseButton)
@@ -124,7 +124,7 @@ public class XUiC_SandboxOptions : XUiController
 		GUIUtility.systemCopyBuffer = this.currentPreset.SandboxCode;
 	}
 
-	// Token: 0x0600700B RID: 28683 RVA: 0x002B6CFB File Offset: 0x002B4EFB
+	// Token: 0x06007030 RID: 28720 RVA: 0x002B82BB File Offset: 0x002B64BB
 	[XuiBindEvent("OnPress", "btnPasteCode")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnPasteCode_OnPressed(XUiController _sender, int _mouseButton)
@@ -137,7 +137,7 @@ public class XUiC_SandboxOptions : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x0600700C RID: 28684 RVA: 0x002B6D2E File Offset: 0x002B4F2E
+	// Token: 0x06007031 RID: 28721 RVA: 0x002B82EE File Offset: 0x002B64EE
 	[XuiBindEvent("OnPress", "btnCopy")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnCopy_OnPressed(XUiController _sender, int _mouseButton)
@@ -146,7 +146,7 @@ public class XUiC_SandboxOptions : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x0600700D RID: 28685 RVA: 0x002B6D3D File Offset: 0x002B4F3D
+	// Token: 0x06007032 RID: 28722 RVA: 0x002B82FD File Offset: 0x002B64FD
 	[XuiBindEvent("OnPress", "btnCreatePreset")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnCreatePreset_OnPressed(XUiController _sender, int _mouseButton)
@@ -157,7 +157,7 @@ public class XUiC_SandboxOptions : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x0600700E RID: 28686 RVA: 0x002B6D74 File Offset: 0x002B4F74
+	// Token: 0x06007033 RID: 28723 RVA: 0x002B8334 File Offset: 0x002B6534
 	[XuiBindEvent("OnPress", "btnSavePreset")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnSave_OnPressed(XUiController _sender, int _mouseButton)
@@ -186,7 +186,7 @@ public class XUiC_SandboxOptions : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x0600700F RID: 28687 RVA: 0x002B6E38 File Offset: 0x002B5038
+	// Token: 0x06007034 RID: 28724 RVA: 0x002B83F8 File Offset: 0x002B65F8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void applyPresetSettings()
 	{
@@ -194,7 +194,7 @@ public class XUiC_SandboxOptions : XUiController
 		GamePrefs.Set(EnumGamePrefs.SandboxCode, this.currentPreset.IsCustomPreset ? this.currentPreset.SandboxCode : "");
 	}
 
-	// Token: 0x06007010 RID: 28688 RVA: 0x002B6E78 File Offset: 0x002B5078
+	// Token: 0x06007035 RID: 28725 RVA: 0x002B8438 File Offset: 0x002B6638
 	[XuiBindEvent("OnPress", "btnDelete")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnDelete_OnPressed(XUiController _sender, int _mouseButton)
@@ -213,7 +213,7 @@ public class XUiC_SandboxOptions : XUiController
 		}, false, false, -1, -1);
 	}
 
-	// Token: 0x06007011 RID: 28689 RVA: 0x002B6ED0 File Offset: 0x002B50D0
+	// Token: 0x06007036 RID: 28726 RVA: 0x002B8490 File Offset: 0x002B6690
 	[XuiBindEvent("OnPress", "btnDefaults")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnDefaults_OnOnPressed(XUiController _sender, int _mouseButton)
@@ -232,7 +232,7 @@ public class XUiC_SandboxOptions : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007012 RID: 28690 RVA: 0x00089949 File Offset: 0x00087B49
+	// Token: 0x06007037 RID: 28727 RVA: 0x00089A5D File Offset: 0x00087C5D
 	[XuiBindEvent("OnPress", "btnBack")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnBack_OnPressed(XUiController _sender, int _mouseButton)
@@ -240,7 +240,7 @@ public class XUiC_SandboxOptions : XUiController
 		this.xui.playerUI.windowManager.Close(this.windowGroup, false);
 	}
 
-	// Token: 0x06007013 RID: 28691 RVA: 0x002B6F5C File Offset: 0x002B515C
+	// Token: 0x06007038 RID: 28728 RVA: 0x002B851C File Offset: 0x002B671C
 	[XuiBindEvent("SandboxPresetSelectionChanged", "presetSelector")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Presets_OnValueChanged(SandboxPresetInfo _oldValue, SandboxPresetInfo _newValue)
@@ -258,7 +258,7 @@ public class XUiC_SandboxOptions : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007014 RID: 28692 RVA: 0x002B6FC4 File Offset: 0x002B51C4
+	// Token: 0x06007039 RID: 28729 RVA: 0x002B8584 File Offset: 0x002B6784
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SandboxOptionEntry_OnChangeHandler(XUiC_SandBoxOptionEntry _entry, global::SandboxOptions.SandboxOptions _option)
 	{
@@ -273,7 +273,7 @@ public class XUiC_SandboxOptions : XUiController
 		this.resetTabHeaders();
 	}
 
-	// Token: 0x06007015 RID: 28693 RVA: 0x002B7012 File Offset: 0x002B5212
+	// Token: 0x0600703A RID: 28730 RVA: 0x002B85D2 File Offset: 0x002B67D2
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void duplicateCurrentSettingsToCustomPreset()
 	{
@@ -282,7 +282,7 @@ public class XUiC_SandboxOptions : XUiController
 		this.presetSelector.SelectPresetByName("Custom", null, false);
 	}
 
-	// Token: 0x06007016 RID: 28694 RVA: 0x002B7040 File Offset: 0x002B5240
+	// Token: 0x0600703B RID: 28731 RVA: 0x002B8600 File Offset: 0x002B6800
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateCode()
 	{
@@ -295,7 +295,7 @@ public class XUiC_SandboxOptions : XUiController
 		}
 	}
 
-	// Token: 0x06007017 RID: 28695 RVA: 0x002B7090 File Offset: 0x002B5290
+	// Token: 0x0600703C RID: 28732 RVA: 0x002B8650 File Offset: 0x002B6850
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setupOptions()
 	{
@@ -377,7 +377,7 @@ public class XUiC_SandboxOptions : XUiController
 		this.resetTabHeaders();
 	}
 
-	// Token: 0x06007018 RID: 28696 RVA: 0x002B72CC File Offset: 0x002B54CC
+	// Token: 0x0600703D RID: 28733 RVA: 0x002B888C File Offset: 0x002B6A8C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void applyEntryChanges(bool _forceChange)
 	{
@@ -387,7 +387,7 @@ public class XUiC_SandboxOptions : XUiController
 		}
 	}
 
-	// Token: 0x06007019 RID: 28697 RVA: 0x002B7324 File Offset: 0x002B5524
+	// Token: 0x0600703E RID: 28734 RVA: 0x002B88E4 File Offset: 0x002B6AE4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setEntriesDirty()
 	{
@@ -397,7 +397,7 @@ public class XUiC_SandboxOptions : XUiController
 		}
 	}
 
-	// Token: 0x0600701A RID: 28698 RVA: 0x002B737C File Offset: 0x002B557C
+	// Token: 0x0600703F RID: 28735 RVA: 0x002B893C File Offset: 0x002B6B3C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateOptionsToPreset(SandboxOptionPreset _preset)
 	{
@@ -419,7 +419,7 @@ public class XUiC_SandboxOptions : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x0600701B RID: 28699 RVA: 0x002B74CC File Offset: 0x002B56CC
+	// Token: 0x06007040 RID: 28736 RVA: 0x002B8A8C File Offset: 0x002B6C8C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void resetTabHeaders()
 	{
@@ -429,7 +429,7 @@ public class XUiC_SandboxOptions : XUiController
 		}
 	}
 
-	// Token: 0x0600701C RID: 28700 RVA: 0x002B7524 File Offset: 0x002B5724
+	// Token: 0x06007041 RID: 28737 RVA: 0x002B8AE4 File Offset: 0x002B6CE4
 	public override void OnOpen()
 	{
 		this.windowGroup.isEscClosable = false;
@@ -440,7 +440,7 @@ public class XUiC_SandboxOptions : XUiController
 		this.tabSelector.SelectedTabIndex = 0;
 	}
 
-	// Token: 0x0600701D RID: 28701 RVA: 0x002B756E File Offset: 0x002B576E
+	// Token: 0x06007042 RID: 28738 RVA: 0x002B8B2E File Offset: 0x002B6D2E
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -452,7 +452,7 @@ public class XUiC_SandboxOptions : XUiController
 		this.onClose = null;
 	}
 
-	// Token: 0x0600701E RID: 28702 RVA: 0x002B7590 File Offset: 0x002B5790
+	// Token: 0x06007043 RID: 28739 RVA: 0x002B8B50 File Offset: 0x002B6D50
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -474,7 +474,7 @@ public class XUiC_SandboxOptions : XUiController
 		base.handleDirtyUpdateDefault();
 	}
 
-	// Token: 0x0600701F RID: 28703 RVA: 0x002B761C File Offset: 0x002B581C
+	// Token: 0x06007044 RID: 28740 RVA: 0x002B8BDC File Offset: 0x002B6DDC
 	public static void Open(XUi _xui, Action _onClose)
 	{
 		XUiC_SandboxOptions childByType = _xui.GetChildByType<XUiC_SandboxOptions>();
@@ -482,86 +482,86 @@ public class XUiC_SandboxOptions : XUiController
 		_xui.playerUI.windowManager.Open(childByType.windowGroup, false);
 	}
 
-	// Token: 0x040054F9 RID: 21753
+	// Token: 0x0400550E RID: 21774
 	[XuiBindComponent(true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_TabSelector tabSelector;
 
-	// Token: 0x040054FA RID: 21754
+	// Token: 0x0400550F RID: 21775
 	[XuiBindComponent(true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_TabSelectorTab[] tabs;
 
-	// Token: 0x040054FB RID: 21755
+	// Token: 0x04005510 RID: 21776
 	[XuiBindComponent(true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_SandboxPresetSelector presetSelector;
 
-	// Token: 0x040054FC RID: 21756
+	// Token: 0x04005511 RID: 21777
 	[XuiBindComponent("btnSave", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnSavePreset;
 
-	// Token: 0x040054FD RID: 21757
+	// Token: 0x04005512 RID: 21778
 	[XuiBindComponent("btnCopyCode", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnCopyCode;
 
-	// Token: 0x040054FE RID: 21758
+	// Token: 0x04005513 RID: 21779
 	[XuiBindComponent("btnCopy", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnCopy;
 
-	// Token: 0x040054FF RID: 21759
+	// Token: 0x04005514 RID: 21780
 	[XuiBindComponent("btnCreatePreset", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnCreatePreset;
 
-	// Token: 0x04005500 RID: 21760
+	// Token: 0x04005515 RID: 21781
 	[XuiBindComponent("btnDelete", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnDelete;
 
-	// Token: 0x04005501 RID: 21761
+	// Token: 0x04005516 RID: 21782
 	[XuiBindComponent("btnPasteCode", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnPasteCode;
 
-	// Token: 0x04005502 RID: 21762
+	// Token: 0x04005517 RID: 21783
 	[XuiBindComponent("btnBack", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnBack;
 
-	// Token: 0x04005503 RID: 21763
+	// Token: 0x04005518 RID: 21784
 	[XuiBindComponent("btnDefaults", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnDefaults;
 
-	// Token: 0x04005504 RID: 21764
+	// Token: 0x04005519 RID: 21785
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<global::SandboxOptions.SandboxOptions, XUiC_SandBoxOptionEntry> sandboxOptionDict = new Dictionary<global::SandboxOptions.SandboxOptions, XUiC_SandBoxOptionEntry>();
 
-	// Token: 0x04005505 RID: 21765
+	// Token: 0x0400551A RID: 21786
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly SandboxOptionManager sandboxManager = SandboxOptionManager.Current;
 
-	// Token: 0x04005506 RID: 21766
+	// Token: 0x0400551B RID: 21787
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<string, XUiC_SandboxOptions.TabChangeHelper> tabHelpers = new Dictionary<string, XUiC_SandboxOptions.TabChangeHelper>();
 
-	// Token: 0x04005507 RID: 21767
+	// Token: 0x0400551C RID: 21788
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SandboxPresetInfo currentPreset;
 
-	// Token: 0x04005508 RID: 21768
+	// Token: 0x0400551D RID: 21789
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Action onClose;
 
-	// Token: 0x02000E54 RID: 3668
+	// Token: 0x02000E56 RID: 3670
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class TabChangeHelper
 	{
-		// Token: 0x06007024 RID: 28708 RVA: 0x002B7739 File Offset: 0x002B5939
+		// Token: 0x06007049 RID: 28745 RVA: 0x002B8CF9 File Offset: 0x002B6EF9
 		public TabChangeHelper(XUiC_TabSelectorTab _tab, XUiC_SandBoxOptionEntry[] _tabOptions, string _localizationKey)
 		{
 			this.tab = _tab;
@@ -569,7 +569,7 @@ public class XUiC_SandboxOptions : XUiController
 			this.localizationKey = _localizationKey;
 		}
 
-		// Token: 0x06007025 RID: 28709 RVA: 0x002B7758 File Offset: 0x002B5958
+		// Token: 0x0600704A RID: 28746 RVA: 0x002B8D18 File Offset: 0x002B6F18
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool hasAnyNonDefault()
 		{
@@ -583,7 +583,7 @@ public class XUiC_SandboxOptions : XUiController
 			return false;
 		}
 
-		// Token: 0x06007026 RID: 28710 RVA: 0x002B778C File Offset: 0x002B598C
+		// Token: 0x0600704B RID: 28747 RVA: 0x002B8D4C File Offset: 0x002B6F4C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool hasAnyUnsavedChange()
 		{
@@ -597,22 +597,22 @@ public class XUiC_SandboxOptions : XUiController
 			return false;
 		}
 
-		// Token: 0x06007027 RID: 28711 RVA: 0x002B77C0 File Offset: 0x002B59C0
+		// Token: 0x0600704C RID: 28748 RVA: 0x002B8D80 File Offset: 0x002B6F80
 		public void UpdateTab()
 		{
 			this.tab.TabHighlight = this.hasAnyNonDefault();
 			this.tab.TabHeaderText = Localization.Get(this.localizationKey, false, null) + (this.hasAnyUnsavedChange() ? "[FF]" : "[00]") + "*[FF]";
 		}
 
-		// Token: 0x04005509 RID: 21769
+		// Token: 0x0400551E RID: 21790
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly XUiC_TabSelectorTab tab;
 
-		// Token: 0x0400550A RID: 21770
+		// Token: 0x0400551F RID: 21791
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly XUiC_SandBoxOptionEntry[] tabOptions;
 
-		// Token: 0x0400550B RID: 21771
+		// Token: 0x04005520 RID: 21792
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly string localizationKey;
 	}

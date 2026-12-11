@@ -2,18 +2,18 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02001002 RID: 4098
+// Token: 0x02001004 RID: 4100
 [Preserve]
 public class XUiC_QuestObjectiveEntry : XUiController
 {
-	// Token: 0x17000F21 RID: 3873
-	// (get) Token: 0x060080BA RID: 32954 RVA: 0x0030E5C0 File Offset: 0x0030C7C0
-	// (set) Token: 0x060080BB RID: 32955 RVA: 0x0030E5C8 File Offset: 0x0030C7C8
+	// Token: 0x17000F24 RID: 3876
+	// (get) Token: 0x060080E0 RID: 32992 RVA: 0x0030FE2C File Offset: 0x0030E02C
+	// (set) Token: 0x060080E1 RID: 32993 RVA: 0x0030FE34 File Offset: 0x0030E034
 	public XUiC_QuestObjectiveList Owner { get; set; }
 
-	// Token: 0x17000F22 RID: 3874
-	// (get) Token: 0x060080BC RID: 32956 RVA: 0x0030E5D1 File Offset: 0x0030C7D1
-	// (set) Token: 0x060080BD RID: 32957 RVA: 0x0030E5DC File Offset: 0x0030C7DC
+	// Token: 0x17000F25 RID: 3877
+	// (get) Token: 0x060080E2 RID: 32994 RVA: 0x0030FE3D File Offset: 0x0030E03D
+	// (set) Token: 0x060080E3 RID: 32995 RVA: 0x0030FE48 File Offset: 0x0030E048
 	public BaseObjective Objective
 	{
 		get
@@ -36,14 +36,14 @@ public class XUiC_QuestObjectiveEntry : XUiController
 		}
 	}
 
-	// Token: 0x060080BE RID: 32958 RVA: 0x0008B76F File Offset: 0x0008996F
+	// Token: 0x060080E4 RID: 32996 RVA: 0x0008B883 File Offset: 0x00089A83
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Objective_ValueChanged()
 	{
 		base.RefreshBindings();
 	}
 
-	// Token: 0x060080BF RID: 32959 RVA: 0x0030E63B File Offset: 0x0030C83B
+	// Token: 0x060080E5 RID: 32997 RVA: 0x0030FEA7 File Offset: 0x0030E0A7
 	public void SetIsTracker()
 	{
 		this.isTracker = true;
@@ -51,8 +51,8 @@ public class XUiC_QuestObjectiveEntry : XUiController
 		this.incompleteColor = Utils.ColorToHex(StringParsers.ParseColor(this.incompleteColor));
 	}
 
-	// Token: 0x17000F23 RID: 3875
-	// (get) Token: 0x060080C0 RID: 32960 RVA: 0x0030E67A File Offset: 0x0030C87A
+	// Token: 0x17000F26 RID: 3878
+	// (get) Token: 0x060080E6 RID: 32998 RVA: 0x0030FEE6 File Offset: 0x0030E0E6
 	public static string OptionalKeyword
 	{
 		get
@@ -65,7 +65,7 @@ public class XUiC_QuestObjectiveEntry : XUiController
 		}
 	}
 
-	// Token: 0x060080C1 RID: 32961 RVA: 0x0030E6A4 File Offset: 0x0030C8A4
+	// Token: 0x060080E7 RID: 32999 RVA: 0x0030FF10 File Offset: 0x0030E110
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -224,14 +224,14 @@ public class XUiC_QuestObjectiveEntry : XUiController
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x060080C2 RID: 32962 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x060080E8 RID: 33000 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleOnCountChanged(XUiController _sender, OnCountChangedEventArgs _e)
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060080C3 RID: 32963 RVA: 0x0030EA38 File Offset: 0x0030CC38
+	// Token: 0x060080E9 RID: 33001 RVA: 0x003102A4 File Offset: 0x0030E4A4
 	public override void Update(float _dt)
 	{
 		if (this.objective != null && this.objective.OwnerQuest.CurrentState == Quest.QuestState.InProgress && this.objective.UpdateUI && Time.time > this.updateTime)
@@ -243,7 +243,7 @@ public class XUiC_QuestObjectiveEntry : XUiController
 		base.Update(_dt);
 	}
 
-	// Token: 0x060080C4 RID: 32964 RVA: 0x0030EAA0 File Offset: 0x0030CCA0
+	// Token: 0x060080EA RID: 33002 RVA: 0x0031030C File Offset: 0x0030E50C
 	public override bool ParseAttribute(string name, string value)
 	{
 		uint num = <PrivateImplementationDetails>.ComputeStringHash(name);
@@ -323,55 +323,55 @@ public class XUiC_QuestObjectiveEntry : XUiController
 		return base.ParseAttribute(name, value);
 	}
 
-	// Token: 0x04005F72 RID: 24434
+	// Token: 0x04005F87 RID: 24455
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string notstartedIconName = "";
 
-	// Token: 0x04005F73 RID: 24435
+	// Token: 0x04005F88 RID: 24456
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string completeIconName = "";
 
-	// Token: 0x04005F74 RID: 24436
+	// Token: 0x04005F89 RID: 24457
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string incompleteIconName = "";
 
-	// Token: 0x04005F75 RID: 24437
+	// Token: 0x04005F8A RID: 24458
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string completeColor = "0,255,0,255";
 
-	// Token: 0x04005F76 RID: 24438
+	// Token: 0x04005F8B RID: 24459
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string incompleteColor = "255,0,0,255";
 
-	// Token: 0x04005F77 RID: 24439
+	// Token: 0x04005F8C RID: 24460
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string warningColor = "255,255,0,255";
 
-	// Token: 0x04005F78 RID: 24440
+	// Token: 0x04005F8D RID: 24461
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string inactiveColor = "160,160,160,255";
 
-	// Token: 0x04005F79 RID: 24441
+	// Token: 0x04005F8E RID: 24462
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string originalColor = "255,255,255,255";
 
-	// Token: 0x04005F7A RID: 24442
+	// Token: 0x04005F8F RID: 24463
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BaseObjective objective;
 
-	// Token: 0x04005F7B RID: 24443
+	// Token: 0x04005F90 RID: 24464
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isTracker;
 
-	// Token: 0x04005F7C RID: 24444
+	// Token: 0x04005F91 RID: 24465
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string optionalKeyword = "";
 
-	// Token: 0x04005F7E RID: 24446
+	// Token: 0x04005F93 RID: 24467
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<string> objectiveOptionalFormatter = new CachedStringFormatter<string>((string _s) => "(" + _s + ") ");
 
-	// Token: 0x04005F7F RID: 24447
+	// Token: 0x04005F94 RID: 24468
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float updateTime;
 }

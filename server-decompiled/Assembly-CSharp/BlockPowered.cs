@@ -8,8 +8,8 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockPowered : Block
 {
-	// Token: 0x17000097 RID: 151
-	// (get) Token: 0x0600088A RID: 2186 RVA: 0x0003C854 File Offset: 0x0003AA54
+	// Token: 0x17000096 RID: 150
+	// (get) Token: 0x0600088F RID: 2191 RVA: 0x0003C7EC File Offset: 0x0003A9EC
 	public int RequiredPower
 	{
 		get
@@ -18,13 +18,13 @@ public class BlockPowered : Block
 		}
 	}
 
-	// Token: 0x0600088B RID: 2187 RVA: 0x0003C85C File Offset: 0x0003AA5C
+	// Token: 0x06000890 RID: 2192 RVA: 0x0003C7F4 File Offset: 0x0003A9F4
 	public BlockPowered()
 	{
 		this.HasTileEntity = true;
 	}
 
-	// Token: 0x0600088C RID: 2188 RVA: 0x0003C8B8 File Offset: 0x0003AAB8
+	// Token: 0x06000891 RID: 2193 RVA: 0x0003C850 File Offset: 0x0003AA50
 	public override void Init()
 	{
 		base.Init();
@@ -48,7 +48,7 @@ public class BlockPowered : Block
 		this.TakeDelay = 2f;
 	}
 
-	// Token: 0x0600088D RID: 2189 RVA: 0x0003C988 File Offset: 0x0003AB88
+	// Token: 0x06000892 RID: 2194 RVA: 0x0003C920 File Offset: 0x0003AB20
 	public override void OnBlockLoaded(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		base.OnBlockLoaded(_world, _blockPos, _blockValue);
@@ -72,7 +72,7 @@ public class BlockPowered : Block
 		});
 	}
 
-	// Token: 0x0600088E RID: 2190 RVA: 0x0003C9DC File Offset: 0x0003ABDC
+	// Token: 0x06000893 RID: 2195 RVA: 0x0003C974 File Offset: 0x0003AB74
 	public override void OnBlockEntityTransformAfterActivated(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, BlockEntityData _ebcd)
 	{
 		base.OnBlockEntityTransformAfterActivated(_world, _blockPos, _blockValue, _ebcd);
@@ -96,7 +96,7 @@ public class BlockPowered : Block
 		}
 	}
 
-	// Token: 0x0600088F RID: 2191 RVA: 0x0003CA66 File Offset: 0x0003AC66
+	// Token: 0x06000894 RID: 2196 RVA: 0x0003C9FE File Offset: 0x0003ABFE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator drawWiresLater(IPowered powered)
 	{
@@ -105,7 +105,7 @@ public class BlockPowered : Block
 		yield break;
 	}
 
-	// Token: 0x06000890 RID: 2192 RVA: 0x0003CA78 File Offset: 0x0003AC78
+	// Token: 0x06000895 RID: 2197 RVA: 0x0003CA10 File Offset: 0x0003AC10
 	public override void OnBlockRemoved(WorldBase world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		base.OnBlockRemoved(world, _chunk, _blockPos, _blockValue);
@@ -141,19 +141,19 @@ public class BlockPowered : Block
 		_chunk.RemoveTileEntityAt<TileEntityPowered>((World)world, World.toBlock(_blockPos));
 	}
 
-	// Token: 0x06000891 RID: 2193 RVA: 0x0003CB6D File Offset: 0x0003AD6D
+	// Token: 0x06000896 RID: 2198 RVA: 0x0003CB05 File Offset: 0x0003AD05
 	public virtual TileEntityPowered CreateTileEntity(Chunk chunk)
 	{
 		return new TileEntityPoweredBlock(chunk);
 	}
 
-	// Token: 0x06000892 RID: 2194 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x06000897 RID: 2199 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool HasBlockActivationCommands(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		return true;
 	}
 
-	// Token: 0x06000893 RID: 2195 RVA: 0x0003CB78 File Offset: 0x0003AD78
+	// Token: 0x06000898 RID: 2200 RVA: 0x0003CB10 File Offset: 0x0003AD10
 	public override BlockActivationCommand[] GetBlockActivationCommands(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		bool flag = _world.IsMyLandProtectedBlock(_blockPos, _world.GetGameManager().GetPersistentLocalPlayer());
@@ -161,7 +161,7 @@ public class BlockPowered : Block
 		return this.cmds;
 	}
 
-	// Token: 0x06000894 RID: 2196 RVA: 0x0003CBC4 File Offset: 0x0003ADC4
+	// Token: 0x06000899 RID: 2201 RVA: 0x0003CB5C File Offset: 0x0003AD5C
 	public override string GetActivationText(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		if (!_world.IsMyLandProtectedBlock(_blockPos, _world.GetGameManager().GetPersistentLocalPlayer()) || this.TakeDelay <= 0f)
@@ -172,7 +172,7 @@ public class BlockPowered : Block
 		return string.Format(Localization.Get("pickupPrompt", false, null), block.GetLocalizedBlockName());
 	}
 
-	// Token: 0x06000895 RID: 2197 RVA: 0x0003CC18 File Offset: 0x0003AE18
+	// Token: 0x0600089A RID: 2202 RVA: 0x0003CBB0 File Offset: 0x0003ADB0
 	public override bool OnBlockActivated(string _commandName, WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityPlayerLocal _player)
 	{
 		if (_blockValue.ischild)
@@ -189,19 +189,19 @@ public class BlockPowered : Block
 		return false;
 	}
 
-	// Token: 0x0400097A RID: 2426
+	// Token: 0x0400097C RID: 2428
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int requiredPower = -1;
 
-	// Token: 0x0400097B RID: 2427
+	// Token: 0x0400097D RID: 2429
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string poweredType = "";
 
-	// Token: 0x0400097C RID: 2428
+	// Token: 0x0400097E RID: 2430
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float TakeDelay = 2f;
 
-	// Token: 0x0400097D RID: 2429
+	// Token: 0x0400097F RID: 2431
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new BlockActivationCommand[] cmds = new BlockActivationCommand[]
 	{

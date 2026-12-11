@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x020006AA RID: 1706
+// Token: 0x020006A9 RID: 1705
 [Preserve]
 public class IsSleeping : TargetedCompareRequirementBase
 {
-	// Token: 0x060035C6 RID: 13766 RVA: 0x00162824 File Offset: 0x00160A24
+	// Token: 0x060035DD RID: 13789 RVA: 0x00162DFC File Offset: 0x00160FFC
 	public override bool IsValid(MinEventParams _params)
 	{
 		if (!base.IsValid(_params))
@@ -25,7 +25,7 @@ public class IsSleeping : TargetedCompareRequirementBase
 		return !entityEnemy.IsSleeping;
 	}
 
-	// Token: 0x060035C7 RID: 13767 RVA: 0x0016286B File Offset: 0x00160A6B
+	// Token: 0x060035DE RID: 13790 RVA: 0x00162E43 File Offset: 0x00161043
 	public override void GetInfoStrings(ref List<string> list)
 	{
 		list.Add(string.Format("{0}sleeping", this.invert ? "NOT " : ""));

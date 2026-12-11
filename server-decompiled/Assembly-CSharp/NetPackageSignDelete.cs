@@ -1,31 +1,31 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x0200085D RID: 2141
+// Token: 0x0200085E RID: 2142
 [Preserve]
 public class NetPackageSignDelete : NetPackage
 {
-	// Token: 0x06003E1A RID: 15898 RVA: 0x0018ADF2 File Offset: 0x00188FF2
+	// Token: 0x06003E39 RID: 15929 RVA: 0x0018B6BA File Offset: 0x001898BA
 	public NetPackageSignDelete Setup(GlobalSignId _signId)
 	{
 		this.signId = _signId;
 		return this;
 	}
 
-	// Token: 0x06003E1B RID: 15899 RVA: 0x0018ADFC File Offset: 0x00188FFC
+	// Token: 0x06003E3A RID: 15930 RVA: 0x0018B6C4 File Offset: 0x001898C4
 	public override void read(PooledBinaryReader _br)
 	{
 		this.signId = GlobalSignId.FromStream(_br);
 	}
 
-	// Token: 0x06003E1C RID: 15900 RVA: 0x0018AE0A File Offset: 0x0018900A
+	// Token: 0x06003E3B RID: 15931 RVA: 0x0018B6D2 File Offset: 0x001898D2
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
 		this.signId.ToStream(_bw);
 	}
 
-	// Token: 0x06003E1D RID: 15901 RVA: 0x0018AE20 File Offset: 0x00189020
+	// Token: 0x06003E3C RID: 15932 RVA: 0x0018B6E8 File Offset: 0x001898E8
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (!this.signId.IsValid)
@@ -68,7 +68,7 @@ public class NetPackageSignDelete : NetPackage
 		}
 	}
 
-	// Token: 0x0400328C RID: 12940
+	// Token: 0x0400329E RID: 12958
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GlobalSignId signId;
 }

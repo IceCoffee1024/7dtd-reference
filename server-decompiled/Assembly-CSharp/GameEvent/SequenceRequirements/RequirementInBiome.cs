@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceRequirements
 {
-	// Token: 0x02001990 RID: 6544
+	// Token: 0x020019A2 RID: 6562
 	[Preserve]
 	public class RequirementInBiome : BaseRequirement
 	{
-		// Token: 0x0600C97E RID: 51582 RVA: 0x00499164 File Offset: 0x00497364
+		// Token: 0x0600C9EE RID: 51694 RVA: 0x0049C440 File Offset: 0x0049A640
 		public override bool CanPerform(Entity target)
 		{
 			EntityAlive entityAlive = target as EntityAlive;
@@ -23,7 +23,7 @@ namespace GameEvent.SequenceRequirements
 			return !flag;
 		}
 
-		// Token: 0x0600C97F RID: 51583 RVA: 0x004991A2 File Offset: 0x004973A2
+		// Token: 0x0600C9EF RID: 51695 RVA: 0x0049C47E File Offset: 0x0049A67E
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -34,7 +34,7 @@ namespace GameEvent.SequenceRequirements
 			}
 		}
 
-		// Token: 0x0600C980 RID: 51584 RVA: 0x004991DD File Offset: 0x004973DD
+		// Token: 0x0600C9F0 RID: 51696 RVA: 0x0049C4B9 File Offset: 0x0049A6B9
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseRequirement CloneChildSettings()
 		{
@@ -45,15 +45,15 @@ namespace GameEvent.SequenceRequirements
 			};
 		}
 
-		// Token: 0x0400979D RID: 38813
+		// Token: 0x04009808 RID: 38920
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string biomes;
 
-		// Token: 0x0400979E RID: 38814
+		// Token: 0x04009809 RID: 38921
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string[] biomeList;
 
-		// Token: 0x0400979F RID: 38815
+		// Token: 0x0400980A RID: 38922
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropBiome = "biomes";
 	}

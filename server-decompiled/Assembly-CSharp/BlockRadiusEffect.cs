@@ -3,9 +3,9 @@
 // Token: 0x02000107 RID: 263
 public struct BlockRadiusEffect
 {
-	// Token: 0x04000711 RID: 1809
+	// Token: 0x04000713 RID: 1811
 	public string variable;
 
-	// Token: 0x04000712 RID: 1810
+	// Token: 0x04000714 RID: 1812
 	public float radiusSq;
 }

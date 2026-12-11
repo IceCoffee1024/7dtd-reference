@@ -1,13 +1,10 @@
 {
-  "gameVersion": "v3.4.0-b6",
-  "gameBuild": "3.4.0 build 6",
+  "gameVersion": "v3.5.0-b16",
+  "gameBuild": "3.5.0 build 16",
   "targetFramework": "net48",
   "decompiler": "dnSpy-generated project",
-  "extractedAt": "2026-10-27",
+  "extractedAt": "2026-12-11",
   "status": "reference-only",
-  "referenceCommit": "see Git tag v3.4.0-b6",
-  "archive": {
-    "asset": "7dtd-reference-v3.4.0-b6.zip",
-    "sha256": "895ccce23f0436fc7dc1e16c3bf72d7a75540fdfb75c45deacb44c188780be2d"
-  }
+  "referenceCommit": "see Git tag v3.5.0-b16",
+  "archive": null
 }

@@ -3,11 +3,11 @@ using System.Collections.Generic;
 
 namespace GearVariants
 {
-	// Token: 0x0200174A RID: 5962
+	// Token: 0x0200175A RID: 5978
 	[Serializable]
 	public class GenderFitTables
 	{
-		// Token: 0x0600B9A6 RID: 47526 RVA: 0x00447068 File Offset: 0x00445268
+		// Token: 0x0600BA0C RID: 47628 RVA: 0x0044A0F0 File Offset: 0x004482F0
 		public PartFitTable GetTable(GearFitMatrixSO.GearPart part)
 		{
 			PartFitTable partFitTable;
@@ -29,7 +29,7 @@ namespace GearVariants
 			return partFitTable;
 		}
 
-		// Token: 0x0600B9A7 RID: 47527 RVA: 0x004470AC File Offset: 0x004452AC
+		// Token: 0x0600BA0D RID: 47629 RVA: 0x0044A134 File Offset: 0x00448334
 		public bool IsKnownGear(string path)
 		{
 			if (string.IsNullOrEmpty(path))
@@ -43,7 +43,7 @@ namespace GearVariants
 			return this._known.Contains(path);
 		}
 
-		// Token: 0x0600B9A8 RID: 47528 RVA: 0x004470E2 File Offset: 0x004452E2
+		// Token: 0x0600BA0E RID: 47630 RVA: 0x0044A16A File Offset: 0x0044836A
 		public void InvalidateIndexes()
 		{
 			this._known = null;
@@ -52,7 +52,7 @@ namespace GearVariants
 			this.feet.InvalidateIndex();
 		}
 
-		// Token: 0x0600B9A9 RID: 47529 RVA: 0x0044710C File Offset: 0x0044530C
+		// Token: 0x0600BA0F RID: 47631 RVA: 0x0044A194 File Offset: 0x00448394
 		public void EnsureRegistry()
 		{
 			while (this.gearGuids.Count < this.gearPaths.Count)
@@ -65,22 +65,22 @@ namespace GearVariants
 			}
 		}
 
-		// Token: 0x04008A9A RID: 35482
+		// Token: 0x04008AFC RID: 35580
 		public List<string> gearPaths = new List<string>();
 
-		// Token: 0x04008A9B RID: 35483
+		// Token: 0x04008AFD RID: 35581
 		public List<string> gearGuids = new List<string>();
 
-		// Token: 0x04008A9C RID: 35484
+		// Token: 0x04008AFE RID: 35582
 		public PartFitTable head = new PartFitTable();
 
-		// Token: 0x04008A9D RID: 35485
+		// Token: 0x04008AFF RID: 35583
 		public PartFitTable hands = new PartFitTable();
 
-		// Token: 0x04008A9E RID: 35486
+		// Token: 0x04008B00 RID: 35584
 		public PartFitTable feet = new PartFitTable();
 
-		// Token: 0x04008A9F RID: 35487
+		// Token: 0x04008B01 RID: 35585
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public HashSet<string> _known;

@@ -1,11 +1,11 @@
 ﻿using System;
 
-// Token: 0x02001330 RID: 4912
+// Token: 0x02001335 RID: 4917
 public class Waypoint
 {
-	// Token: 0x17001284 RID: 4740
-	// (get) Token: 0x06009AE1 RID: 39649 RVA: 0x003AB1A9 File Offset: 0x003A93A9
-	// (set) Token: 0x06009AE2 RID: 39650 RVA: 0x003AB1B4 File Offset: 0x003A93B4
+	// Token: 0x1700128A RID: 4746
+	// (get) Token: 0x06009B1A RID: 39706 RVA: 0x003AD6D1 File Offset: 0x003AB8D1
+	// (set) Token: 0x06009B1B RID: 39707 RVA: 0x003AD6DC File Offset: 0x003AB8DC
 	public int InviterEntityId
 	{
 		get
@@ -20,9 +20,9 @@ public class Waypoint
 		}
 	}
 
-	// Token: 0x17001285 RID: 4741
-	// (get) Token: 0x06009AE3 RID: 39651 RVA: 0x003AB1F5 File Offset: 0x003A93F5
-	// (set) Token: 0x06009AE4 RID: 39652 RVA: 0x003AB1FD File Offset: 0x003A93FD
+	// Token: 0x1700128B RID: 4747
+	// (get) Token: 0x06009B1C RID: 39708 RVA: 0x003AD71D File Offset: 0x003AB91D
+	// (set) Token: 0x06009B1D RID: 39709 RVA: 0x003AD725 File Offset: 0x003AB925
 	public bool HiddenOnMap
 	{
 		get
@@ -36,13 +36,13 @@ public class Waypoint
 		}
 	}
 
-	// Token: 0x06009AE5 RID: 39653 RVA: 0x003AB217 File Offset: 0x003A9417
+	// Token: 0x06009B1E RID: 39710 RVA: 0x003AD73F File Offset: 0x003AB93F
 	public Waypoint()
 	{
 		this.name = new AuthoredText();
 	}
 
-	// Token: 0x06009AE6 RID: 39654 RVA: 0x003AB238 File Offset: 0x003A9438
+	// Token: 0x06009B1F RID: 39711 RVA: 0x003AD760 File Offset: 0x003AB960
 	public Waypoint Clone()
 	{
 		Waypoint waypoint = new Waypoint();
@@ -64,7 +64,7 @@ public class Waypoint
 		return waypoint;
 	}
 
-	// Token: 0x06009AE7 RID: 39655 RVA: 0x003AB300 File Offset: 0x003A9500
+	// Token: 0x06009B20 RID: 39712 RVA: 0x003AD828 File Offset: 0x003ABA28
 	public void Read(PooledBinaryReader _br, int version = 7)
 	{
 		this.pos = StreamUtils.ReadVector3i(_br);
@@ -104,7 +104,7 @@ public class Waypoint
 		}
 	}
 
-	// Token: 0x06009AE8 RID: 39656 RVA: 0x003AB3C8 File Offset: 0x003A95C8
+	// Token: 0x06009B21 RID: 39713 RVA: 0x003AD8F0 File Offset: 0x003ABAF0
 	public void Write(PooledBinaryWriter _bw)
 	{
 		StreamUtils.Write(_bw, this.pos);
@@ -128,14 +128,14 @@ public class Waypoint
 		_bw.Write((int)this.lastKnownPositionEntityType);
 	}
 
-	// Token: 0x06009AE9 RID: 39657 RVA: 0x003AB47C File Offset: 0x003A967C
+	// Token: 0x06009B22 RID: 39714 RVA: 0x003AD9A4 File Offset: 0x003ABBA4
 	public override bool Equals(object obj)
 	{
 		Waypoint waypoint = obj as Waypoint;
 		return waypoint != null && (waypoint.pos.Equals(this.pos) && waypoint.icon == this.icon && waypoint.name.Text == this.name.Text && object.Equals(waypoint.ownerId, this.ownerId)) && waypoint.lastKnownPositionEntityId == this.lastKnownPositionEntityId;
 	}
 
-	// Token: 0x06009AEA RID: 39658 RVA: 0x003AB4FC File Offset: 0x003A96FC
+	// Token: 0x06009B23 RID: 39715 RVA: 0x003ADA24 File Offset: 0x003ABC24
 	public override int GetHashCode()
 	{
 		int num = (((17 * 31 + this.pos.GetHashCode()) * 31 + this.icon.GetHashCode()) * 31 + this.name.Text.GetHashCode()) * 31;
@@ -143,13 +143,13 @@ public class Waypoint
 		return (num + ((platformUserIdentifierAbs != null) ? platformUserIdentifierAbs.GetHashCode() : 0)) * 31 + this.lastKnownPositionEntityId.GetHashCode();
 	}
 
-	// Token: 0x06009AEB RID: 39659 RVA: 0x003AB568 File Offset: 0x003A9768
+	// Token: 0x06009B24 RID: 39716 RVA: 0x003ADA90 File Offset: 0x003ABC90
 	public bool CanBeViewedBy(PlatformUserIdentifierAbs _userIdentifier)
 	{
 		return this.lastKnownPositionEntityId == -1 || (_userIdentifier != null && _userIdentifier.Equals(this.ownerId));
 	}
 
-	// Token: 0x06009AEC RID: 39660 RVA: 0x003AB588 File Offset: 0x003A9788
+	// Token: 0x06009B25 RID: 39717 RVA: 0x003ADAB0 File Offset: 0x003ABCB0
 	public override string ToString()
 	{
 		string[] array = new string[6];
@@ -164,50 +164,50 @@ public class Waypoint
 		return string.Concat(array);
 	}
 
-	// Token: 0x040074C4 RID: 29892
+	// Token: 0x040074E8 RID: 29928
 	public Vector3i pos;
 
-	// Token: 0x040074C5 RID: 29893
+	// Token: 0x040074E9 RID: 29929
 	public string icon;
 
-	// Token: 0x040074C6 RID: 29894
+	// Token: 0x040074EA RID: 29930
 	public AuthoredText name;
 
-	// Token: 0x040074C7 RID: 29895
+	// Token: 0x040074EB RID: 29931
 	public bool bTracked;
 
-	// Token: 0x040074C8 RID: 29896
+	// Token: 0x040074EC RID: 29932
 	public PlatformUserIdentifierAbs ownerId;
 
-	// Token: 0x040074C9 RID: 29897
+	// Token: 0x040074ED RID: 29933
 	public int lastKnownPositionEntityId = -1;
 
-	// Token: 0x040074CA RID: 29898
+	// Token: 0x040074EE RID: 29934
 	public eLastKnownPositionEntityType lastKnownPositionEntityType;
 
-	// Token: 0x040074CB RID: 29899
+	// Token: 0x040074EF RID: 29935
 	public long MapObjectKey;
 
-	// Token: 0x040074CC RID: 29900
+	// Token: 0x040074F0 RID: 29936
 	public bool hiddenOnCompass;
 
-	// Token: 0x040074CD RID: 29901
+	// Token: 0x040074F1 RID: 29937
 	public NavObject navObject;
 
-	// Token: 0x040074CE RID: 29902
+	// Token: 0x040074F2 RID: 29938
 	public bool bIsAutoWaypoint;
 
-	// Token: 0x040074CF RID: 29903
+	// Token: 0x040074F3 RID: 29939
 	public bool bUsingLocalizationId;
 
-	// Token: 0x040074D0 RID: 29904
+	// Token: 0x040074F4 RID: 29940
 	public bool IsSaved = true;
 
-	// Token: 0x040074D1 RID: 29905
+	// Token: 0x040074F5 RID: 29941
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int inviterEntityId;
 
-	// Token: 0x040074D2 RID: 29906
+	// Token: 0x040074F6 RID: 29942
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hiddenOnMap;
 }

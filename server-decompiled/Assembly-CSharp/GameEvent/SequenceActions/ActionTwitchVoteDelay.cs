@@ -5,11 +5,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A60 RID: 6752
+	// Token: 0x02001A72 RID: 6770
 	[Preserve]
 	public class ActionTwitchVoteDelay : BaseAction
 	{
-		// Token: 0x0600CD41 RID: 52545 RVA: 0x004ACE24 File Offset: 0x004AB024
+		// Token: 0x0600CDB1 RID: 52657 RVA: 0x004B015C File Offset: 0x004AE35C
 		public override BaseAction.ActionCompleteStates OnPerformAction()
 		{
 			TwitchManager twitchManager = TwitchManager.Current;
@@ -25,14 +25,14 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CD42 RID: 52546 RVA: 0x004ACEA1 File Offset: 0x004AB0A1
+		// Token: 0x0600CDB2 RID: 52658 RVA: 0x004B01D9 File Offset: 0x004AE3D9
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
 			properties.ParseString(ActionTwitchVoteDelay.PropTime, ref this.delayTimeText);
 		}
 
-		// Token: 0x0600CD43 RID: 52547 RVA: 0x004ACEBB File Offset: 0x004AB0BB
+		// Token: 0x0600CDB3 RID: 52659 RVA: 0x004B01F3 File Offset: 0x004AE3F3
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -42,11 +42,11 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009BB7 RID: 39863
+		// Token: 0x04009C22 RID: 39970
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string delayTimeText;
 
-		// Token: 0x04009BB8 RID: 39864
+		// Token: 0x04009C23 RID: 39971
 		public static string PropTime = "time";
 	}
 }

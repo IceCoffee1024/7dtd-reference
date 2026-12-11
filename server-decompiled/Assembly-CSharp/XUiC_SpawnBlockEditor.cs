@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x0200108F RID: 4239
+// Token: 0x02001091 RID: 4241
 [Preserve]
 public class XUiC_SpawnBlockEditor : XUiController
 {
-	// Token: 0x06008658 RID: 34392 RVA: 0x00336190 File Offset: 0x00334390
+	// Token: 0x0600867E RID: 34430 RVA: 0x00337AD0 File Offset: 0x00335CD0
 	public override void Init()
 	{
 		base.Init();
@@ -26,7 +26,7 @@ public class XUiC_SpawnBlockEditor : XUiController
 		}
 	}
 
-	// Token: 0x06008659 RID: 34393 RVA: 0x0033620C File Offset: 0x0033440C
+	// Token: 0x0600867F RID: 34431 RVA: 0x00337B4C File Offset: 0x00335D4C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnOk_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -41,7 +41,7 @@ public class XUiC_SpawnBlockEditor : XUiController
 		this.xui.playerUI.windowManager.Close(base.WindowGroup, false);
 	}
 
-	// Token: 0x0600865A RID: 34394 RVA: 0x00336288 File Offset: 0x00334488
+	// Token: 0x06008680 RID: 34432 RVA: 0x00337BC8 File Offset: 0x00335DC8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setBlock(Vector3i _blockPos, BlockValue _blockValue, BlockSpawnEntity _block)
 	{
@@ -63,7 +63,7 @@ public class XUiC_SpawnBlockEditor : XUiController
 		}
 	}
 
-	// Token: 0x0600865B RID: 34395 RVA: 0x00336305 File Offset: 0x00334505
+	// Token: 0x06008681 RID: 34433 RVA: 0x00337C45 File Offset: 0x00335E45
 	public static void Open(LocalPlayerUI _playerUi, Vector3i _blockPos, BlockValue _blockValue, BlockSpawnEntity _block)
 	{
 		XUiC_SpawnBlockEditor childByType = _playerUi.xui.FindWindowGroupByName(XUiC_SpawnBlockEditor.ID).GetChildByType<XUiC_SpawnBlockEditor>();
@@ -71,14 +71,14 @@ public class XUiC_SpawnBlockEditor : XUiController
 		childByType.setBlock(_blockPos, _blockValue, _block);
 	}
 
-	// Token: 0x040063F2 RID: 25586
+	// Token: 0x04006407 RID: 25607
 	public static string ID = "";
 
-	// Token: 0x040063F3 RID: 25587
+	// Token: 0x04006408 RID: 25608
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_StringList list;
 
-	// Token: 0x040063F4 RID: 25588
+	// Token: 0x04006409 RID: 25609
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i blockPos;
 }

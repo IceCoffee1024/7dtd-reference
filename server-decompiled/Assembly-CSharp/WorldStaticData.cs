@@ -11,10 +11,10 @@ using UnityEngine;
 using WorldGenerationEngineFinal;
 using XMLData.Item;
 
-// Token: 0x02001338 RID: 4920
+// Token: 0x0200133D RID: 4925
 public static class WorldStaticData
 {
-	// Token: 0x06009B25 RID: 39717 RVA: 0x003AC730 File Offset: 0x003AA930
+	// Token: 0x06009B5E RID: 39774 RVA: 0x003AEC58 File Offset: 0x003ACE58
 	public static void InitSync(bool _bForce, bool _bDediServer, bool _cleanup = true, string[] _onlyXmls = null)
 	{
 		if (_cleanup)
@@ -25,7 +25,7 @@ public static class WorldStaticData
 		ThreadManager.RunCoroutineSync(WorldStaticData.Init(_bForce, _bDediServer, null, _onlyXmls));
 	}
 
-	// Token: 0x06009B26 RID: 39718 RVA: 0x003AC74D File Offset: 0x003AA94D
+	// Token: 0x06009B5F RID: 39775 RVA: 0x003AEC75 File Offset: 0x003ACE75
 	public static IEnumerator Init(bool _bForce, bool _bDediServer, WorldStaticData.ProgressDelegate _progressDelegate, string[] _onlyXmls = null)
 	{
 		WorldStaticData.isDediServer = _bDediServer;
@@ -82,8 +82,7 @@ public static class WorldStaticData
 			CS$<>8__locals1.coroutineHadException = false;
 			yield return ThreadManager.CoroutineWrapperWithExceptionCallback(WorldStaticData.meshDescCol.LoadTextureArraysForQuality(false), delegate(Exception _exception)
 			{
-				Log.Error("WSD.Init: Initializing MDC failed");
-				Log.Exception(_exception);
+				Log.Exception(_exception, "WSD.Init: Initializing MDC failed", "WorldStaticData", new SdtdErrorCodes?(SdtdErrorCodes.MeshDescCollectionError));
 				CS$<>8__locals1.coroutineHadException = true;
 			});
 			if (CS$<>8__locals1.coroutineHadException)
@@ -121,7 +120,7 @@ public static class WorldStaticData
 		yield break;
 	}
 
-	// Token: 0x06009B27 RID: 39719 RVA: 0x003AC771 File Offset: 0x003AA971
+	// Token: 0x06009B60 RID: 39776 RVA: 0x003AEC99 File Offset: 0x003ACE99
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator LoadTextureAtlases()
 	{
@@ -149,7 +148,7 @@ public static class WorldStaticData
 		yield break;
 	}
 
-	// Token: 0x06009B28 RID: 39720 RVA: 0x003AC779 File Offset: 0x003AA979
+	// Token: 0x06009B61 RID: 39777 RVA: 0x003AECA1 File Offset: 0x003ACEA1
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator LoadMaterials(XmlFile _xmlFile)
 	{
@@ -158,7 +157,7 @@ public static class WorldStaticData
 		yield break;
 	}
 
-	// Token: 0x06009B29 RID: 39721 RVA: 0x003AC788 File Offset: 0x003AA988
+	// Token: 0x06009B62 RID: 39778 RVA: 0x003AECB0 File Offset: 0x003ACEB0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator LoadBlocks(XmlFile _xmlFile)
 	{
@@ -168,7 +167,7 @@ public static class WorldStaticData
 		yield break;
 	}
 
-	// Token: 0x06009B2A RID: 39722 RVA: 0x003AC797 File Offset: 0x003AA997
+	// Token: 0x06009B63 RID: 39779 RVA: 0x003AECBF File Offset: 0x003ACEBF
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator LoadMisc(XmlFile _xmlFile)
 	{
@@ -178,7 +177,7 @@ public static class WorldStaticData
 		yield break;
 	}
 
-	// Token: 0x06009B2B RID: 39723 RVA: 0x003AC7A6 File Offset: 0x003AA9A6
+	// Token: 0x06009B64 RID: 39780 RVA: 0x003AECCE File Offset: 0x003ACECE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ReloadMisc(XmlFile _xmlFile)
 	{
@@ -187,7 +186,7 @@ public static class WorldStaticData
 		ThreadManager.RunCoroutineSync(MiscFromXml.Create(_xmlFile));
 	}
 
-	// Token: 0x06009B2C RID: 39724 RVA: 0x003AC7BD File Offset: 0x003AA9BD
+	// Token: 0x06009B65 RID: 39781 RVA: 0x003AECE5 File Offset: 0x003ACEE5
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ReloadItems(XmlFile _xmlFile)
 	{
@@ -195,14 +194,14 @@ public static class WorldStaticData
 		ThreadManager.RunCoroutineSync(WorldStaticData.LoadItems(_xmlFile));
 	}
 
-	// Token: 0x06009B2D RID: 39725 RVA: 0x003AC7CF File Offset: 0x003AA9CF
+	// Token: 0x06009B66 RID: 39782 RVA: 0x003AECF7 File Offset: 0x003ACEF7
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ReloadItemsAppend(XmlFile _xmlFile)
 	{
 		ThreadManager.RunCoroutineSync(WorldStaticData.LoadItems(_xmlFile));
 	}
 
-	// Token: 0x06009B2E RID: 39726 RVA: 0x003AC7DC File Offset: 0x003AA9DC
+	// Token: 0x06009B67 RID: 39783 RVA: 0x003AED04 File Offset: 0x003ACF04
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ReloadItemModifiers(XmlFile _xmlFile)
 	{
@@ -210,7 +209,7 @@ public static class WorldStaticData
 		ThreadManager.RunCoroutineSync(WorldStaticData.LateInitItems());
 	}
 
-	// Token: 0x06009B2F RID: 39727 RVA: 0x003AC7F3 File Offset: 0x003AA9F3
+	// Token: 0x06009B68 RID: 39784 RVA: 0x003AED1B File Offset: 0x003ACF1B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator LoadItems(XmlFile _xmlFile)
 	{
@@ -224,7 +223,7 @@ public static class WorldStaticData
 		yield break;
 	}
 
-	// Token: 0x06009B30 RID: 39728 RVA: 0x003AC802 File Offset: 0x003AAA02
+	// Token: 0x06009B69 RID: 39785 RVA: 0x003AED2A File Offset: 0x003ACF2A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator LoadItemsAppend(XmlFile _xmlFile)
 	{
@@ -233,7 +232,7 @@ public static class WorldStaticData
 		yield break;
 	}
 
-	// Token: 0x06009B31 RID: 39729 RVA: 0x003AC811 File Offset: 0x003AAA11
+	// Token: 0x06009B6A RID: 39786 RVA: 0x003AED39 File Offset: 0x003ACF39
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator LateInitItems()
 	{
@@ -243,7 +242,7 @@ public static class WorldStaticData
 		yield break;
 	}
 
-	// Token: 0x06009B32 RID: 39730 RVA: 0x003AC819 File Offset: 0x003AAA19
+	// Token: 0x06009B6B RID: 39787 RVA: 0x003AED41 File Offset: 0x003ACF41
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator LoadItemModifiers(XmlFile _xmlFile)
 	{
@@ -251,7 +250,7 @@ public static class WorldStaticData
 		yield break;
 	}
 
-	// Token: 0x06009B33 RID: 39731 RVA: 0x003AC828 File Offset: 0x003AAA28
+	// Token: 0x06009B6C RID: 39788 RVA: 0x003AED50 File Offset: 0x003ACF50
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator LoadRecipes(XmlFile _xmlFile)
 	{
@@ -296,7 +295,7 @@ public static class WorldStaticData
 		yield break;
 	}
 
-	// Token: 0x06009B34 RID: 39732 RVA: 0x003AC837 File Offset: 0x003AAA37
+	// Token: 0x06009B6D RID: 39789 RVA: 0x003AED5F File Offset: 0x003ACF5F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ReloadRecipes(XmlFile _xmlFile)
 	{
@@ -304,7 +303,7 @@ public static class WorldStaticData
 		ThreadManager.RunCoroutineSync(WorldStaticData.LoadRecipes(_xmlFile));
 	}
 
-	// Token: 0x06009B35 RID: 39733 RVA: 0x003AC849 File Offset: 0x003AAA49
+	// Token: 0x06009B6E RID: 39790 RVA: 0x003AED71 File Offset: 0x003ACF71
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator LoadLoot(XmlFile _xmlFile)
 	{
@@ -313,7 +312,7 @@ public static class WorldStaticData
 		yield break;
 	}
 
-	// Token: 0x06009B36 RID: 39734 RVA: 0x003AC858 File Offset: 0x003AAA58
+	// Token: 0x06009B6F RID: 39791 RVA: 0x003AED80 File Offset: 0x003ACF80
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ReloadLoot(XmlFile _xmlFile)
 	{
@@ -321,7 +320,7 @@ public static class WorldStaticData
 		ThreadManager.RunCoroutineSync(WorldStaticData.LoadLoot(_xmlFile));
 	}
 
-	// Token: 0x06009B37 RID: 39735 RVA: 0x003AC86A File Offset: 0x003AAA6A
+	// Token: 0x06009B70 RID: 39792 RVA: 0x003AED92 File Offset: 0x003ACF92
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator LoadWeather(XmlFile _xmlFile)
 	{
@@ -330,7 +329,7 @@ public static class WorldStaticData
 		yield break;
 	}
 
-	// Token: 0x06009B38 RID: 39736 RVA: 0x003AC879 File Offset: 0x003AAA79
+	// Token: 0x06009B71 RID: 39793 RVA: 0x003AEDA1 File Offset: 0x003ACFA1
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator LoadSDCSArchetypes(XmlFile _xmlFile)
 	{
@@ -338,7 +337,7 @@ public static class WorldStaticData
 		yield break;
 	}
 
-	// Token: 0x06009B39 RID: 39737 RVA: 0x003AC888 File Offset: 0x003AAA88
+	// Token: 0x06009B72 RID: 39794 RVA: 0x003AEDB0 File Offset: 0x003ACFB0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator LoadTraders(XmlFile _xmlFile)
 	{
@@ -347,7 +346,7 @@ public static class WorldStaticData
 		yield break;
 	}
 
-	// Token: 0x06009B3A RID: 39738 RVA: 0x003AC897 File Offset: 0x003AAA97
+	// Token: 0x06009B73 RID: 39795 RVA: 0x003AEDBF File Offset: 0x003ACFBF
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator LoadNpc(XmlFile _xmlFile)
 	{
@@ -356,7 +355,7 @@ public static class WorldStaticData
 		yield break;
 	}
 
-	// Token: 0x06009B3B RID: 39739 RVA: 0x003AC8A6 File Offset: 0x003AAAA6
+	// Token: 0x06009B74 RID: 39796 RVA: 0x003AEDCE File Offset: 0x003ACFCE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator LoadMusic(XmlFile _xmlFile)
 	{
@@ -365,7 +364,7 @@ public static class WorldStaticData
 		yield break;
 	}
 
-	// Token: 0x06009B3C RID: 39740 RVA: 0x003AC8B5 File Offset: 0x003AAAB5
+	// Token: 0x06009B75 RID: 39797 RVA: 0x003AEDDD File Offset: 0x003ACFDD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator LoadUIDisplayInfo(XmlFile _xmlFile)
 	{
@@ -374,7 +373,7 @@ public static class WorldStaticData
 		yield break;
 	}
 
-	// Token: 0x06009B3D RID: 39741 RVA: 0x003AC8C4 File Offset: 0x003AAAC4
+	// Token: 0x06009B76 RID: 39798 RVA: 0x003AEDEC File Offset: 0x003ACFEC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator LoadBiomes(XmlFile _xmlFile)
 	{
@@ -382,7 +381,7 @@ public static class WorldStaticData
 		yield break;
 	}
 
-	// Token: 0x06009B3E RID: 39742 RVA: 0x003AC8D3 File Offset: 0x003AAAD3
+	// Token: 0x06009B77 RID: 39799 RVA: 0x003AEDFB File Offset: 0x003ACFFB
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator LoadSpawning(XmlFile _xmlFile)
 	{
@@ -391,7 +390,7 @@ public static class WorldStaticData
 		yield break;
 	}
 
-	// Token: 0x06009B3F RID: 39743 RVA: 0x003AC8E2 File Offset: 0x003AAAE2
+	// Token: 0x06009B78 RID: 39800 RVA: 0x003AEE0A File Offset: 0x003AD00A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void CleanupBlocks()
 	{
@@ -400,7 +399,7 @@ public static class WorldStaticData
 		TileEntityCompositeData.Cleanup();
 	}
 
-	// Token: 0x06009B40 RID: 39744 RVA: 0x003AC8F3 File Offset: 0x003AAAF3
+	// Token: 0x06009B79 RID: 39801 RVA: 0x003AEE1B File Offset: 0x003AD01B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void CleanupGamestages()
 	{
@@ -408,14 +407,14 @@ public static class WorldStaticData
 		GameStageGroup.Clear();
 	}
 
-	// Token: 0x06009B41 RID: 39745 RVA: 0x003AC8FF File Offset: 0x003AAAFF
+	// Token: 0x06009B7A RID: 39802 RVA: 0x003AEE27 File Offset: 0x003AD027
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void CleanupChallenges()
 	{
 		ChallengeClass.Cleanup();
 	}
 
-	// Token: 0x06009B42 RID: 39746 RVA: 0x003AC906 File Offset: 0x003AAB06
+	// Token: 0x06009B7B RID: 39803 RVA: 0x003AEE2E File Offset: 0x003AD02E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void CleanupGameEvents()
 	{
@@ -425,7 +424,7 @@ public static class WorldStaticData
 		}
 	}
 
-	// Token: 0x06009B43 RID: 39747 RVA: 0x003AC919 File Offset: 0x003AAB19
+	// Token: 0x06009B7C RID: 39804 RVA: 0x003AEE41 File Offset: 0x003AD041
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void CleanupTwitch()
 	{
@@ -435,7 +434,7 @@ public static class WorldStaticData
 		}
 	}
 
-	// Token: 0x06009B44 RID: 39748 RVA: 0x003AC92C File Offset: 0x003AAB2C
+	// Token: 0x06009B7D RID: 39805 RVA: 0x003AEE54 File Offset: 0x003AD054
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void CleanupTwitchEvents()
 	{
@@ -445,7 +444,7 @@ public static class WorldStaticData
 		}
 	}
 
-	// Token: 0x06009B45 RID: 39749 RVA: 0x003AC93F File Offset: 0x003AAB3F
+	// Token: 0x06009B7E RID: 39806 RVA: 0x003AEE67 File Offset: 0x003AD067
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void CleanupSpawning()
 	{
@@ -453,25 +452,25 @@ public static class WorldStaticData
 		BiomeSpawningClass.Cleanup();
 	}
 
-	// Token: 0x06009B46 RID: 39750 RVA: 0x003AC94B File Offset: 0x003AAB4B
+	// Token: 0x06009B7F RID: 39807 RVA: 0x003AEE73 File Offset: 0x003AD073
 	public static void LoadPhysicsBodies()
 	{
 		WorldStaticData.Reset("physicsbodies");
 	}
 
-	// Token: 0x06009B47 RID: 39751 RVA: 0x003AC957 File Offset: 0x003AAB57
+	// Token: 0x06009B80 RID: 39808 RVA: 0x003AEE7F File Offset: 0x003AD07F
 	public static void SavePhysicsBodies()
 	{
 		PhysicsBodiesFromXml.Save(GameIO.GetGameDir("Data/Config") + "/physicsbodies.xml");
 	}
 
-	// Token: 0x06009B48 RID: 39752 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06009B81 RID: 39809 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void LinkBuffs()
 	{
 	}
 
-	// Token: 0x06009B49 RID: 39753 RVA: 0x003AC974 File Offset: 0x003AAB74
+	// Token: 0x06009B82 RID: 39810 RVA: 0x003AEE9C File Offset: 0x003AD09C
 	public static void Cleanup(string _xmlNameContaining)
 	{
 		foreach (WorldStaticData.XmlLoadInfo xmlLoadInfo in WorldStaticData.xmlsToLoad)
@@ -487,7 +486,7 @@ public static class WorldStaticData
 		}
 	}
 
-	// Token: 0x06009B4A RID: 39754 RVA: 0x003AC9C0 File Offset: 0x003AABC0
+	// Token: 0x06009B83 RID: 39811 RVA: 0x003AEEE8 File Offset: 0x003AD0E8
 	public static void Cleanup()
 	{
 		WorldStaticData.Cleanup(null);
@@ -501,12 +500,12 @@ public static class WorldStaticData
 		WorldStaticData.bInitDone = false;
 	}
 
-	// Token: 0x06009B4B RID: 39755 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06009B84 RID: 39812 RVA: 0x000027FC File Offset: 0x000009FC
 	public static void QuitCleanup()
 	{
 	}
 
-	// Token: 0x06009B4C RID: 39756 RVA: 0x003AC9F4 File Offset: 0x003AABF4
+	// Token: 0x06009B85 RID: 39813 RVA: 0x003AEF1C File Offset: 0x003AD11C
 	public static void Reset(string _xmlNameContaining)
 	{
 		WorldStaticData.Cleanup(_xmlNameContaining);
@@ -531,7 +530,7 @@ public static class WorldStaticData
 		}
 	}
 
-	// Token: 0x06009B4D RID: 39757 RVA: 0x003ACA7D File Offset: 0x003AAC7D
+	// Token: 0x06009B86 RID: 39814 RVA: 0x003AEFA5 File Offset: 0x003AD1A5
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator cacheSingleXml(WorldStaticData.XmlLoadInfo _loadInfo, XmlFile _origXml, MemoryStream _memStream, DeflateOutputStream _zipStream)
 	{
@@ -549,7 +548,7 @@ public static class WorldStaticData
 		yield break;
 	}
 
-	// Token: 0x06009B4E RID: 39758 RVA: 0x003ACAA1 File Offset: 0x003AACA1
+	// Token: 0x06009B87 RID: 39815 RVA: 0x003AEFC9 File Offset: 0x003AD1C9
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator loadSingleXml(WorldStaticData.XmlLoadInfo _loadInfo, MemoryStream _memStream, DeflateOutputStream _zipStream)
 	{
@@ -602,8 +601,7 @@ public static class WorldStaticData
 		}
 		yield return ThreadManager.CoroutineWrapperWithExceptionCallback(_loadInfo.LoadMethod(xmlFile), delegate(Exception _exception)
 		{
-			Log.Error("XML loader: Loading and parsing '" + xmlFile.Filename + "' failed");
-			Log.Exception(_exception);
+			Log.Exception(_exception, "XML loader: Loading and parsing '" + xmlFile.Filename + "' failed", "WorldStaticData", new SdtdErrorCodes?(SdtdErrorCodes.XMLFailedToLoad));
 			coroutineHadException = true;
 		});
 		if (coroutineHadException)
@@ -619,8 +617,7 @@ public static class WorldStaticData
 			}
 			yield return ThreadManager.CoroutineWrapperWithExceptionCallback(_loadInfo.ExecuteAfterLoad(), delegate(Exception _exception)
 			{
-				Log.Error("XML loader: Executing post load step on '" + xmlFile.Filename + "' failed");
-				Log.Exception(_exception);
+				Log.Exception(_exception, "XML loader: Executing post load step on '" + xmlFile.Filename + "' failed", "WorldStaticData", new SdtdErrorCodes?(SdtdErrorCodes.XMLFailedToParse));
 				coroutineHadException = true;
 			});
 			if (coroutineHadException)
@@ -637,7 +634,7 @@ public static class WorldStaticData
 		yield break;
 	}
 
-	// Token: 0x06009B4F RID: 39759 RVA: 0x003ACABE File Offset: 0x003AACBE
+	// Token: 0x06009B88 RID: 39816 RVA: 0x003AEFE6 File Offset: 0x003AD1E6
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator DumpPatchedXml(WorldStaticData.XmlLoadInfo _loadInfo, XmlFile _xmlFile, MicroStopwatch _timer)
 	{
@@ -668,7 +665,7 @@ public static class WorldStaticData
 		yield break;
 	}
 
-	// Token: 0x06009B50 RID: 39760 RVA: 0x003ACADB File Offset: 0x003AACDB
+	// Token: 0x06009B89 RID: 39817 RVA: 0x003AF003 File Offset: 0x003AD203
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator CachePatchedXml(WorldStaticData.XmlLoadInfo _loadInfo, XmlFile _xmlFile, MicroStopwatch _timer, MemoryStream _memStream, DeflateOutputStream _zipStream, Action _errorCallback)
 	{
@@ -684,8 +681,7 @@ public static class WorldStaticData
 		bool coroutineHadException = false;
 		yield return ThreadManager.CoroutineWrapperWithExceptionCallback(WorldStaticData.cacheSingleXml(_loadInfo, _xmlFile, _memStream, _zipStream), delegate(Exception _exception)
 		{
-			Log.Error("XML loader: Compressing XML data for '" + _xmlFile.Filename + "' failed");
-			Log.Exception(_exception);
+			Log.Exception(_exception, "XML loader: Compressing XML data for '" + _xmlFile.Filename + "' failed", "WorldStaticData", new SdtdErrorCodes?(SdtdErrorCodes.XMLFailedToSave));
 			coroutineHadException = true;
 		});
 		if (coroutineHadException)
@@ -698,7 +694,7 @@ public static class WorldStaticData
 		yield break;
 	}
 
-	// Token: 0x06009B51 RID: 39761 RVA: 0x003ACB0F File Offset: 0x003AAD0F
+	// Token: 0x06009B8A RID: 39818 RVA: 0x003AF037 File Offset: 0x003AD237
 	[Conditional("UNITY_GAMECORE")]
 	[Conditional("UNITY_XBOXONE")]
 	[Conditional("UNITY_PS4")]
@@ -709,7 +705,7 @@ public static class WorldStaticData
 		GC.Collect();
 	}
 
-	// Token: 0x06009B52 RID: 39762 RVA: 0x003ACB16 File Offset: 0x003AAD16
+	// Token: 0x06009B8B RID: 39819 RVA: 0x003AF03E File Offset: 0x003AD23E
 	public static IEnumerator LoadAllXmlsCo(bool _isStartup, WorldStaticData.ProgressDelegate _progressDelegate, string[] _onlyXmls = null)
 	{
 		WorldStaticData.LoadAllXmlsCoComplete = false;
@@ -741,14 +737,14 @@ public static class WorldStaticData
 		yield break;
 	}
 
-	// Token: 0x06009B53 RID: 39763 RVA: 0x003ACB33 File Offset: 0x003AAD33
+	// Token: 0x06009B8C RID: 39820 RVA: 0x003AF05B File Offset: 0x003AD25B
 	public static void ReloadAllXmlsSync()
 	{
 		WorldStaticData.Cleanup(null);
 		ThreadManager.RunCoroutineSync(WorldStaticData.LoadAllXmlsCo(false, null, null));
 	}
 
-	// Token: 0x06009B54 RID: 39764 RVA: 0x003ACB48 File Offset: 0x003AAD48
+	// Token: 0x06009B8D RID: 39821 RVA: 0x003AF070 File Offset: 0x003AD270
 	public static void SendXmlsToClient(ClientInfo _cInfo)
 	{
 		foreach (WorldStaticData.XmlLoadInfo xmlLoadInfo in WorldStaticData.xmlsToLoad)
@@ -760,7 +756,7 @@ public static class WorldStaticData
 		}
 	}
 
-	// Token: 0x06009B55 RID: 39765 RVA: 0x003ACBAC File Offset: 0x003AADAC
+	// Token: 0x06009B8E RID: 39822 RVA: 0x003AF0D4 File Offset: 0x003AD2D4
 	public static void SaveXmlsToFolder(string _exportPath)
 	{
 		foreach (WorldStaticData.XmlLoadInfo xmlLoadInfo in WorldStaticData.xmlsToLoad)
@@ -793,7 +789,7 @@ public static class WorldStaticData
 		}
 	}
 
-	// Token: 0x06009B56 RID: 39766 RVA: 0x003ACCAC File Offset: 0x003AAEAC
+	// Token: 0x06009B8F RID: 39823 RVA: 0x003AF1D4 File Offset: 0x003AD3D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static WorldStaticData.XmlLoadInfo getLoadInfoForName(string _xmlName, out int _arrayIndex)
 	{
@@ -810,7 +806,7 @@ public static class WorldStaticData
 		return null;
 	}
 
-	// Token: 0x06009B57 RID: 39767 RVA: 0x003ACCEA File Offset: 0x003AAEEA
+	// Token: 0x06009B90 RID: 39824 RVA: 0x003AF212 File Offset: 0x003AD412
 	public static void WaitForConfigsFromServer()
 	{
 		if (WorldStaticData.receivedConfigsHandlerCoroutine != null)
@@ -820,7 +816,7 @@ public static class WorldStaticData
 		WorldStaticData.receivedConfigsHandlerCoroutine = ThreadManager.StartCoroutine(WorldStaticData.handleReceivedConfigs());
 	}
 
-	// Token: 0x06009B58 RID: 39768 RVA: 0x003ACD0C File Offset: 0x003AAF0C
+	// Token: 0x06009B91 RID: 39825 RVA: 0x003AF234 File Offset: 0x003AD434
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator handleReceivedConfigs()
 	{
@@ -893,8 +889,7 @@ public static class WorldStaticData
 					}
 					yield return ThreadManager.CoroutineWrapperWithExceptionCallback(CS$<>8__locals1.loadInfo.LoadMethod(xmlFile), delegate(Exception _exception)
 					{
-						Log.Error("XML loader: Loading and parsing '" + CS$<>8__locals1.loadInfo.XmlName + "' failed");
-						Log.Exception(_exception);
+						Log.Exception(_exception, "XML loader: Loading and parsing '" + CS$<>8__locals1.loadInfo.XmlName + "' failed", "WorldStaticData", new SdtdErrorCodes?(SdtdErrorCodes.XMLFailedToLoad));
 						CS$<>8__locals1.coroutineHadException = true;
 					});
 					if (CS$<>8__locals1.coroutineHadException)
@@ -906,8 +901,7 @@ public static class WorldStaticData
 						yield return null;
 						yield return ThreadManager.CoroutineWrapperWithExceptionCallback(CS$<>8__locals1.loadInfo.ExecuteAfterLoad(), delegate(Exception _exception)
 						{
-							Log.Error("XML loader: Executing post load step on '" + CS$<>8__locals1.loadInfo.XmlName + "' failed");
-							Log.Exception(_exception);
+							Log.Exception(_exception, "XML loader: Executing post load step on '" + CS$<>8__locals1.loadInfo.XmlName + "' failed", "WorldStaticData", new SdtdErrorCodes?(SdtdErrorCodes.XMLFailedToParse));
 							CS$<>8__locals1.coroutineHadException = true;
 						});
 						if (CS$<>8__locals1.coroutineHadException)
@@ -926,13 +920,13 @@ public static class WorldStaticData
 		yield break;
 	}
 
-	// Token: 0x06009B59 RID: 39769 RVA: 0x003ACD14 File Offset: 0x003AAF14
+	// Token: 0x06009B92 RID: 39826 RVA: 0x003AF23C File Offset: 0x003AD43C
 	public static bool AllConfigsReceivedAndLoaded()
 	{
 		return WorldStaticData.receivedConfigsHandlerCoroutine == null;
 	}
 
-	// Token: 0x06009B5A RID: 39770 RVA: 0x003ACD20 File Offset: 0x003AAF20
+	// Token: 0x06009B93 RID: 39827 RVA: 0x003AF248 File Offset: 0x003AD448
 	public static void ReceivedConfigFile(string _name, byte[] _data)
 	{
 		if (_data != null)
@@ -955,19 +949,19 @@ public static class WorldStaticData
 		WorldStaticData.highestReceivedIndex = MathUtils.Max(WorldStaticData.highestReceivedIndex, num);
 	}
 
-	// Token: 0x06009B5B RID: 39771 RVA: 0x003ACDA0 File Offset: 0x003AAFA0
+	// Token: 0x06009B94 RID: 39828 RVA: 0x003AF2C8 File Offset: 0x003AD4C8
 	public static void UnloadMeshDescriptionTextureArrays(int _meshIndex)
 	{
 		WorldStaticData.meshDescCol.UnloadTextureArrays(_meshIndex);
 	}
 
-	// Token: 0x06009B5C RID: 39772 RVA: 0x003ACDAD File Offset: 0x003AAFAD
+	// Token: 0x06009B95 RID: 39829 RVA: 0x003AF2D5 File Offset: 0x003AD4D5
 	public static void ReloadTextureArrays()
 	{
 		ThreadManager.RunCoroutineSync(WorldStaticData.meshDescCol.LoadTextureArrays(true));
 	}
 
-	// Token: 0x06009B5D RID: 39773 RVA: 0x003ACDC0 File Offset: 0x003AAFC0
+	// Token: 0x06009B96 RID: 39830 RVA: 0x003AF2E8 File Offset: 0x003AD4E8
 	public static void ReloadInGameXML()
 	{
 		MicroStopwatch microStopwatch = new MicroStopwatch(true);
@@ -999,14 +993,14 @@ public static class WorldStaticData
 		Log.Out("-- ReloadInGameXML {0} seconds --\n", new object[] { ((float)microStopwatch.ElapsedMicroseconds * 1E-06f).ToCultureInvariantString() });
 	}
 
-	// Token: 0x040074ED RID: 29933
+	// Token: 0x04007511 RID: 29969
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cExplosionPrefabMax = 100;
 
-	// Token: 0x040074EE RID: 29934
+	// Token: 0x04007512 RID: 29970
 	public static bool LoadAllXmlsCoComplete;
 
-	// Token: 0x040074EF RID: 29935
+	// Token: 0x04007513 RID: 29971
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly WorldStaticData.XmlLoadInfo[] xmlsToLoad = new WorldStaticData.XmlLoadInfo[]
 	{
@@ -1065,52 +1059,52 @@ public static class WorldStaticData
 		new WorldStaticData.XmlLoadInfo("sandbox_overrides", true, true, new Func<XmlFile, IEnumerator>(SandboxOverridesFromXml.CreateOverrides), null, null, false, null, false, null)
 	};
 
-	// Token: 0x040074F0 RID: 29936
+	// Token: 0x04007514 RID: 29972
 	public static Transform[] prefabExplosions;
 
-	// Token: 0x040074F1 RID: 29937
+	// Token: 0x04007515 RID: 29973
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool bInitDone;
 
-	// Token: 0x040074F2 RID: 29938
+	// Token: 0x04007516 RID: 29974
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static MeshDescriptionCollection meshDescCol;
 
-	// Token: 0x040074F3 RID: 29939
+	// Token: 0x04007517 RID: 29975
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool isDediServer;
 
-	// Token: 0x040074F4 RID: 29940
+	// Token: 0x04007518 RID: 29976
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Coroutine receivedConfigsHandlerCoroutine;
 
-	// Token: 0x040074F5 RID: 29941
+	// Token: 0x04007519 RID: 29977
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int highestReceivedIndex = -1;
 
-	// Token: 0x02001339 RID: 4921
+	// Token: 0x0200133E RID: 4926
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum EClientFileState
 	{
-		// Token: 0x040074F7 RID: 29943
+		// Token: 0x0400751B RID: 29979
 		None,
-		// Token: 0x040074F8 RID: 29944
+		// Token: 0x0400751C RID: 29980
 		Received,
-		// Token: 0x040074F9 RID: 29945
+		// Token: 0x0400751D RID: 29981
 		LoadLocal
 	}
 
-	// Token: 0x0200133A RID: 4922
+	// Token: 0x0200133F RID: 4927
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class XmlLoadInfo
 	{
-		// Token: 0x06009B5F RID: 39775 RVA: 0x003AD72A File Offset: 0x003AB92A
+		// Token: 0x06009B98 RID: 39832 RVA: 0x003AFC52 File Offset: 0x003ADE52
 		public bool XmlFileExists()
 		{
 			return SdFile.Exists(GameIO.GetGameDir("Data/Config") + "/" + this.XmlName + ".xml");
 		}
 
-		// Token: 0x06009B60 RID: 39776 RVA: 0x003AD750 File Offset: 0x003AB950
+		// Token: 0x06009B99 RID: 39833 RVA: 0x003AFC78 File Offset: 0x003ADE78
 		public XmlLoadInfo(string _xmlName, bool _loadAtStartup, bool _sendToClients, Func<XmlFile, IEnumerator> _loadMethod, Action _cleanupMethod, Func<IEnumerator> _executeAfterLoad = null, bool _allowReloadDuringGame = false, Action<XmlFile> _reloadDuringGameMethod = null, bool _ignoreMissingFile = false, string _loadStepLocalizationKey = null)
 		{
 			this.XmlName = _xmlName;
@@ -1129,47 +1123,47 @@ public static class WorldStaticData
 			}
 		}
 
-		// Token: 0x040074FA RID: 29946
+		// Token: 0x0400751E RID: 29982
 		public readonly string XmlName;
 
-		// Token: 0x040074FB RID: 29947
+		// Token: 0x0400751F RID: 29983
 		public readonly string LoadStepLocalizationKey;
 
-		// Token: 0x040074FC RID: 29948
+		// Token: 0x04007520 RID: 29984
 		public readonly bool LoadAtStartup;
 
-		// Token: 0x040074FD RID: 29949
+		// Token: 0x04007521 RID: 29985
 		public readonly bool SendToClients;
 
-		// Token: 0x040074FE RID: 29950
+		// Token: 0x04007522 RID: 29986
 		public readonly bool IgnoreMissingFile;
 
-		// Token: 0x040074FF RID: 29951
+		// Token: 0x04007523 RID: 29987
 		public readonly bool AllowReloadDuringGame;
 
-		// Token: 0x04007500 RID: 29952
+		// Token: 0x04007524 RID: 29988
 		public readonly Func<XmlFile, IEnumerator> LoadMethod;
 
-		// Token: 0x04007501 RID: 29953
+		// Token: 0x04007525 RID: 29989
 		public readonly Action CleanupMethod;
 
-		// Token: 0x04007502 RID: 29954
+		// Token: 0x04007526 RID: 29990
 		public readonly Func<IEnumerator> ExecuteAfterLoad;
 
-		// Token: 0x04007503 RID: 29955
+		// Token: 0x04007527 RID: 29991
 		public readonly Action<XmlFile> ReloadDuringGameMethod;
 
-		// Token: 0x04007504 RID: 29956
+		// Token: 0x04007528 RID: 29992
 		public byte[] CompressedXmlData;
 
-		// Token: 0x04007505 RID: 29957
+		// Token: 0x04007529 RID: 29993
 		public bool LoadClientFile;
 
-		// Token: 0x04007506 RID: 29958
+		// Token: 0x0400752A RID: 29994
 		public WorldStaticData.EClientFileState WasReceivedFromServer;
 	}
 
-	// Token: 0x0200133B RID: 4923
-	// (Invoke) Token: 0x06009B62 RID: 39778
+	// Token: 0x02001340 RID: 4928
+	// (Invoke) Token: 0x06009B9B RID: 39835
 	public delegate void ProgressDelegate(string _progressText, float _percentage);
 }

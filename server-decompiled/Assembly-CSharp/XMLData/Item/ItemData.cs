@@ -10,12 +10,12 @@ using XMLData.Parsers;
 
 namespace XMLData.Item
 {
-	// Token: 0x02001676 RID: 5750
+	// Token: 0x0200167B RID: 5755
 	[Preserve]
 	public class ItemData : IXMLParserBase, IXMLData
 	{
-		// Token: 0x170015C5 RID: 5573
-		// (get) Token: 0x0600B471 RID: 46193 RVA: 0x00435CEF File Offset: 0x00433EEF
+		// Token: 0x170015CB RID: 5579
+		// (get) Token: 0x0600B4AA RID: 46250 RVA: 0x004384CF File Offset: 0x004366CF
 		public string Name
 		{
 			get
@@ -24,8 +24,8 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015C6 RID: 5574
-		// (get) Token: 0x0600B472 RID: 46194 RVA: 0x00435CF7 File Offset: 0x00433EF7
+		// Token: 0x170015CC RID: 5580
+		// (get) Token: 0x0600B4AB RID: 46251 RVA: 0x004384D7 File Offset: 0x004366D7
 		public int Id
 		{
 			get
@@ -34,9 +34,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015C7 RID: 5575
-		// (get) Token: 0x0600B473 RID: 46195 RVA: 0x00435CFF File Offset: 0x00433EFF
-		// (set) Token: 0x0600B474 RID: 46196 RVA: 0x00435D07 File Offset: 0x00433F07
+		// Token: 0x170015CD RID: 5581
+		// (get) Token: 0x0600B4AC RID: 46252 RVA: 0x004384DF File Offset: 0x004366DF
+		// (set) Token: 0x0600B4AD RID: 46253 RVA: 0x004384E7 File Offset: 0x004366E7
 		public DataItem<bool> Active
 		{
 			get
@@ -49,9 +49,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015C8 RID: 5576
-		// (get) Token: 0x0600B475 RID: 46197 RVA: 0x00435D10 File Offset: 0x00433F10
-		// (set) Token: 0x0600B476 RID: 46198 RVA: 0x00435D18 File Offset: 0x00433F18
+		// Token: 0x170015CE RID: 5582
+		// (get) Token: 0x0600B4AE RID: 46254 RVA: 0x004384F0 File Offset: 0x004366F0
+		// (set) Token: 0x0600B4AF RID: 46255 RVA: 0x004384F8 File Offset: 0x004366F8
 		public DataItem<bool> AlwaysActive
 		{
 			get
@@ -64,9 +64,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015C9 RID: 5577
-		// (get) Token: 0x0600B477 RID: 46199 RVA: 0x00435D21 File Offset: 0x00433F21
-		// (set) Token: 0x0600B478 RID: 46200 RVA: 0x00435D29 File Offset: 0x00433F29
+		// Token: 0x170015CF RID: 5583
+		// (get) Token: 0x0600B4B0 RID: 46256 RVA: 0x00438501 File Offset: 0x00436701
+		// (set) Token: 0x0600B4B1 RID: 46257 RVA: 0x00438509 File Offset: 0x00436709
 		public DataItem<int> FuelValue
 		{
 			get
@@ -79,9 +79,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015CA RID: 5578
-		// (get) Token: 0x0600B479 RID: 46201 RVA: 0x00435D32 File Offset: 0x00433F32
-		// (set) Token: 0x0600B47A RID: 46202 RVA: 0x00435D3A File Offset: 0x00433F3A
+		// Token: 0x170015D0 RID: 5584
+		// (get) Token: 0x0600B4B2 RID: 46258 RVA: 0x00438512 File Offset: 0x00436712
+		// (set) Token: 0x0600B4B3 RID: 46259 RVA: 0x0043851A File Offset: 0x0043671A
 		public DataItem<string> ImageEffectOnActive
 		{
 			get
@@ -94,9 +94,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015CB RID: 5579
-		// (get) Token: 0x0600B47B RID: 46203 RVA: 0x00435D43 File Offset: 0x00433F43
-		// (set) Token: 0x0600B47C RID: 46204 RVA: 0x00435D4B File Offset: 0x00433F4B
+		// Token: 0x170015D1 RID: 5585
+		// (get) Token: 0x0600B4B4 RID: 46260 RVA: 0x00438523 File Offset: 0x00436723
+		// (set) Token: 0x0600B4B5 RID: 46261 RVA: 0x0043852B File Offset: 0x0043672B
 		public DataItem<PartsData> PartTypes
 		{
 			get
@@ -109,9 +109,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015CC RID: 5580
-		// (get) Token: 0x0600B47D RID: 46205 RVA: 0x00435D54 File Offset: 0x00433F54
-		// (set) Token: 0x0600B47E RID: 46206 RVA: 0x00435D5C File Offset: 0x00433F5C
+		// Token: 0x170015D2 RID: 5586
+		// (get) Token: 0x0600B4B6 RID: 46262 RVA: 0x00438534 File Offset: 0x00436734
+		// (set) Token: 0x0600B4B7 RID: 46263 RVA: 0x0043853C File Offset: 0x0043673C
 		public DataItem<string> PlaySoundOnActive
 		{
 			get
@@ -124,9 +124,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015CD RID: 5581
-		// (get) Token: 0x0600B47F RID: 46207 RVA: 0x00435D65 File Offset: 0x00433F65
-		// (set) Token: 0x0600B480 RID: 46208 RVA: 0x00435D6D File Offset: 0x00433F6D
+		// Token: 0x170015D3 RID: 5587
+		// (get) Token: 0x0600B4B8 RID: 46264 RVA: 0x00438545 File Offset: 0x00436745
+		// (set) Token: 0x0600B4B9 RID: 46265 RVA: 0x0043854D File Offset: 0x0043674D
 		public DataItem<int> Weight
 		{
 			get
@@ -139,7 +139,7 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x0600B481 RID: 46209 RVA: 0x00435D78 File Offset: 0x00433F78
+		// Token: 0x0600B4BA RID: 46266 RVA: 0x00438558 File Offset: 0x00436758
 		public List<IDataItem> GetDisplayValues(bool _recursive = true)
 		{
 			List<IDataItem> list = new List<IDataItem>();
@@ -177,198 +177,198 @@ namespace XMLData.Item
 			return list;
 		}
 
-		// Token: 0x0400873F RID: 34623
+		// Token: 0x04008763 RID: 34659
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static Dictionary<string, ItemClass> pElementMap = new Dictionary<string, ItemClass>();
 
-		// Token: 0x04008740 RID: 34624
+		// Token: 0x04008764 RID: 34660
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static ItemClass[] pElementIndexed;
 
-		// Token: 0x04008741 RID: 34625
+		// Token: 0x04008765 RID: 34661
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string pName;
 
-		// Token: 0x04008742 RID: 34626
+		// Token: 0x04008766 RID: 34662
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public int pId;
 
-		// Token: 0x04008743 RID: 34627
+		// Token: 0x04008767 RID: 34663
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<bool> pAlwaysActive;
 
-		// Token: 0x04008744 RID: 34628
+		// Token: 0x04008768 RID: 34664
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<bool> pActive;
 
-		// Token: 0x04008745 RID: 34629
+		// Token: 0x04008769 RID: 34665
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pPlaySoundOnActive;
 
-		// Token: 0x04008746 RID: 34630
+		// Token: 0x0400876A RID: 34666
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pImageEffectOnActive;
 
-		// Token: 0x04008747 RID: 34631
+		// Token: 0x0400876B RID: 34667
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pMeshfile;
 
-		// Token: 0x04008748 RID: 34632
+		// Token: 0x0400876C RID: 34668
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pMaterial;
 
-		// Token: 0x04008749 RID: 34633
+		// Token: 0x0400876D RID: 34669
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<int> pHoldType;
 
-		// Token: 0x0400874A RID: 34634
+		// Token: 0x0400876E RID: 34670
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<bool> pCanhold;
 
-		// Token: 0x0400874B RID: 34635
+		// Token: 0x0400876F RID: 34671
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<int> pStacknumber;
 
-		// Token: 0x0400874C RID: 34636
+		// Token: 0x04008770 RID: 34672
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<int> pDegradation;
 
-		// Token: 0x0400874D RID: 34637
+		// Token: 0x04008771 RID: 34673
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<bool> pDegradationBreaksAfter;
 
-		// Token: 0x0400874E RID: 34638
+		// Token: 0x04008772 RID: 34674
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<int> pFuelValue;
 
-		// Token: 0x0400874F RID: 34639
+		// Token: 0x04008773 RID: 34675
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pCritChance;
 
-		// Token: 0x04008750 RID: 34640
+		// Token: 0x04008774 RID: 34676
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pGroup;
 
-		// Token: 0x04008751 RID: 34641
+		// Token: 0x04008775 RID: 34677
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<int> pDamageEntityMin;
 
-		// Token: 0x04008752 RID: 34642
+		// Token: 0x04008776 RID: 34678
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<int> pDamageEntityMax;
 
-		// Token: 0x04008753 RID: 34643
+		// Token: 0x04008777 RID: 34679
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pSmell;
 
-		// Token: 0x04008754 RID: 34644
+		// Token: 0x04008778 RID: 34680
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<int> pDropScale;
 
-		// Token: 0x04008755 RID: 34645
+		// Token: 0x04008779 RID: 34681
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pCustomIcon;
 
-		// Token: 0x04008756 RID: 34646
+		// Token: 0x0400877A RID: 34682
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pCustomIconTint;
 
-		// Token: 0x04008757 RID: 34647
+		// Token: 0x0400877B RID: 34683
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<EPartType> pPartType;
 
-		// Token: 0x04008758 RID: 34648
+		// Token: 0x0400877C RID: 34684
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<int> pWeight;
 
-		// Token: 0x04008759 RID: 34649
+		// Token: 0x0400877D RID: 34685
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<bool> pCandrop;
 
-		// Token: 0x0400875A RID: 34650
+		// Token: 0x0400877E RID: 34686
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<bool> pUserHidden;
 
-		// Token: 0x0400875B RID: 34651
+		// Token: 0x0400877F RID: 34687
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pLightSource;
 
-		// Token: 0x0400875C RID: 34652
+		// Token: 0x04008780 RID: 34688
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<bool> pThrowableDecoy;
 
-		// Token: 0x0400875D RID: 34653
+		// Token: 0x04008781 RID: 34689
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pFuseTime;
 
-		// Token: 0x0400875E RID: 34654
+		// Token: 0x04008782 RID: 34690
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<ItemClass> pMoldTarget;
 
-		// Token: 0x0400875F RID: 34655
+		// Token: 0x04008783 RID: 34691
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<EquipmentSlots> pEquipSlot;
 
-		// Token: 0x04008760 RID: 34656
+		// Token: 0x04008784 RID: 34692
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pActivateObject;
 
-		// Token: 0x04008761 RID: 34657
+		// Token: 0x04008785 RID: 34693
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ItemData.DataItemArrayRepairTools pRepairTools;
 
-		// Token: 0x04008762 RID: 34658
+		// Token: 0x04008786 RID: 34694
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pRepairTime;
 
-		// Token: 0x04008763 RID: 34659
+		// Token: 0x04008787 RID: 34695
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<int> pRepairAmount;
 
-		// Token: 0x04008764 RID: 34660
+		// Token: 0x04008788 RID: 34696
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pSoundDestroy;
 
-		// Token: 0x04008765 RID: 34661
+		// Token: 0x04008789 RID: 34697
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pSoundIdle;
 
-		// Token: 0x04008766 RID: 34662
+		// Token: 0x0400878A RID: 34698
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pSoundJammed;
 
-		// Token: 0x04008767 RID: 34663
+		// Token: 0x0400878B RID: 34699
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<PartsData> pPartTypes;
 
-		// Token: 0x04008768 RID: 34664
+		// Token: 0x0400878C RID: 34700
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ItemData.DataItemArrayAction pAction;
 
-		// Token: 0x04008769 RID: 34665
+		// Token: 0x0400878D RID: 34701
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<ArmorData> pArmor;
 
-		// Token: 0x0400876A RID: 34666
+		// Token: 0x0400878E RID: 34702
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<PreviewData> pPreview;
 
-		// Token: 0x0400876B RID: 34667
+		// Token: 0x0400878F RID: 34703
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<AttributesData> pAttributes;
 
-		// Token: 0x0400876C RID: 34668
+		// Token: 0x04008790 RID: 34704
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<ExplosionData> pExplosion;
 
-		// Token: 0x0400876D RID: 34669
+		// Token: 0x04008791 RID: 34705
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<UMAData> pUMA;
 
-		// Token: 0x02001677 RID: 5751
+		// Token: 0x0200167C RID: 5756
 		public class DataItemArrayRepairTools
 		{
-			// Token: 0x170015CE RID: 5582
+			// Token: 0x170015D4 RID: 5588
 			public DataItem<string> this[int index]
 			{
 				get
@@ -389,8 +389,8 @@ namespace XMLData.Item
 				}
 			}
 
-			// Token: 0x170015CF RID: 5583
-			// (get) Token: 0x0600B486 RID: 46214 RVA: 0x00435F7A File Offset: 0x0043417A
+			// Token: 0x170015D5 RID: 5589
+			// (get) Token: 0x0600B4BF RID: 46271 RVA: 0x0043875A File Offset: 0x0043695A
 			public int Length
 			{
 				get
@@ -399,27 +399,27 @@ namespace XMLData.Item
 				}
 			}
 
-			// Token: 0x0600B487 RID: 46215 RVA: 0x00435F84 File Offset: 0x00434184
+			// Token: 0x0600B4C0 RID: 46272 RVA: 0x00438764 File Offset: 0x00436964
 			public DataItemArrayRepairTools(int _size)
 			{
 				this.pRepairTools = new DataItem<string>[_size];
 			}
 
-			// Token: 0x0600B488 RID: 46216 RVA: 0x00435F98 File Offset: 0x00434198
+			// Token: 0x0600B4C1 RID: 46273 RVA: 0x00438778 File Offset: 0x00436978
 			public DataItemArrayRepairTools(DataItem<string>[] _init)
 			{
 				this.pRepairTools = _init;
 			}
 
-			// Token: 0x0400876E RID: 34670
+			// Token: 0x04008792 RID: 34706
 			[PublicizedFrom(EAccessModifier.Private)]
 			public DataItem<string>[] pRepairTools;
 		}
 
-		// Token: 0x02001678 RID: 5752
+		// Token: 0x0200167D RID: 5757
 		public class DataItemArrayAction
 		{
-			// Token: 0x170015D0 RID: 5584
+			// Token: 0x170015D6 RID: 5590
 			public DataItem<ItemAction> this[int index]
 			{
 				get
@@ -440,8 +440,8 @@ namespace XMLData.Item
 				}
 			}
 
-			// Token: 0x170015D1 RID: 5585
-			// (get) Token: 0x0600B48B RID: 46219 RVA: 0x0043604E File Offset: 0x0043424E
+			// Token: 0x170015D7 RID: 5591
+			// (get) Token: 0x0600B4C4 RID: 46276 RVA: 0x0043882E File Offset: 0x00436A2E
 			public int Length
 			{
 				get
@@ -450,27 +450,27 @@ namespace XMLData.Item
 				}
 			}
 
-			// Token: 0x0600B48C RID: 46220 RVA: 0x00436058 File Offset: 0x00434258
+			// Token: 0x0600B4C5 RID: 46277 RVA: 0x00438838 File Offset: 0x00436A38
 			public DataItemArrayAction(int _size)
 			{
 				this.pAction = new DataItem<ItemAction>[_size];
 			}
 
-			// Token: 0x0600B48D RID: 46221 RVA: 0x0043606C File Offset: 0x0043426C
+			// Token: 0x0600B4C6 RID: 46278 RVA: 0x0043884C File Offset: 0x00436A4C
 			public DataItemArrayAction(DataItem<ItemAction>[] _init)
 			{
 				this.pAction = _init;
 			}
 
-			// Token: 0x0400876F RID: 34671
+			// Token: 0x04008793 RID: 34707
 			[PublicizedFrom(EAccessModifier.Private)]
 			public DataItem<ItemAction>[] pAction;
 		}
 
-		// Token: 0x02001679 RID: 5753
+		// Token: 0x0200167E RID: 5758
 		public static class Parser
 		{
-			// Token: 0x0600B48E RID: 46222 RVA: 0x0043607C File Offset: 0x0043427C
+			// Token: 0x0600B4C7 RID: 46279 RVA: 0x0043885C File Offset: 0x00436A5C
 			public static ItemClass Parse(PositionXmlElement _elem, Dictionary<PositionXmlElement, DataItem<ItemClass>> _updateLater)
 			{
 				string text = ParserUtils.ParseStringAttribute(_elem, "name", true, null);
@@ -1593,7 +1593,7 @@ namespace XMLData.Item
 				return itemClass;
 			}
 
-			// Token: 0x0600B48F RID: 46223 RVA: 0x004382E8 File Offset: 0x004364E8
+			// Token: 0x0600B4C8 RID: 46280 RVA: 0x0043AAC8 File Offset: 0x00438CC8
 			public static List<ItemClass> ParseXml(string _filename, string _content, bool _clearFirst = true, bool _validateOnly = false)
 			{
 				PositionXmlDocument positionXmlDocument = new PositionXmlDocument();
@@ -1610,8 +1610,7 @@ namespace XMLData.Item
 				}
 				catch (XmlException ex)
 				{
-					Log.Error("Failed parsing " + _filename + ":");
-					Log.Exception(ex);
+					Log.Exception(ex, "Failed parsing " + _filename + ":", "XML.ItemData", new SdtdErrorCodes?(SdtdErrorCodes.XMLFailedToParse));
 					return null;
 				}
 				XmlNode documentElement = positionXmlDocument.DocumentElement;
@@ -1649,7 +1648,7 @@ namespace XMLData.Item
 				return list;
 			}
 
-			// Token: 0x0600B490 RID: 46224 RVA: 0x004384A0 File Offset: 0x004366A0
+			// Token: 0x0600B4C9 RID: 46281 RVA: 0x0043AC8C File Offset: 0x00438E8C
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static void Clear()
 			{
@@ -1657,7 +1656,7 @@ namespace XMLData.Item
 				ItemData.pElementIndexed = null;
 			}
 
-			// Token: 0x0600B491 RID: 46225 RVA: 0x004384B4 File Offset: 0x004366B4
+			// Token: 0x0600B4CA RID: 46282 RVA: 0x0043ACA0 File Offset: 0x00438EA0
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static void FillLists(string _filename, List<ItemClass> _entries, bool _clearFirst)
 			{
@@ -1700,7 +1699,7 @@ namespace XMLData.Item
 				}
 			}
 
-			// Token: 0x0600B492 RID: 46226 RVA: 0x00438640 File Offset: 0x00436840
+			// Token: 0x0600B4CB RID: 46283 RVA: 0x0043AE2C File Offset: 0x0043902C
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static void UpdateXmlRefs(string _filename, Dictionary<PositionXmlElement, DataItem<ItemClass>> _updateLater)
 			{
@@ -1722,10 +1721,10 @@ namespace XMLData.Item
 				}
 			}
 
-			// Token: 0x04008770 RID: 34672
+			// Token: 0x04008794 RID: 34708
 			public static int idOffset = 0;
 
-			// Token: 0x04008771 RID: 34673
+			// Token: 0x04008795 RID: 34709
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static Dictionary<string, Range<int>> knownAttributesMultiplicity = new Dictionary<string, Range<int>>
 			{

@@ -1,14 +1,14 @@
 ﻿using System;
 
-// Token: 0x02000AF9 RID: 2809
+// Token: 0x02000AFB RID: 2811
 public struct SEntityClassAndProb
 {
-	// Token: 0x04004131 RID: 16689
+	// Token: 0x04004145 RID: 16709
 	public const int cIdNone = 0;
 
-	// Token: 0x04004132 RID: 16690
+	// Token: 0x04004146 RID: 16710
 	public int entityClassId;
 
-	// Token: 0x04004133 RID: 16691
+	// Token: 0x04004147 RID: 16711
 	public float prob;
 }

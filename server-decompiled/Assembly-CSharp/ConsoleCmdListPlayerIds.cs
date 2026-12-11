@@ -3,19 +3,19 @@ using System.Collections.Generic;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x0200023B RID: 571
+// Token: 0x0200023A RID: 570
 [Preserve]
 public class ConsoleCmdListPlayerIds : ConsoleCmdAbstract
 {
-	// Token: 0x0600110B RID: 4363 RVA: 0x0006C98A File Offset: 0x0006AB8A
+	// Token: 0x06001115 RID: 4373 RVA: 0x0006C982 File Offset: 0x0006AB82
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "listplayerids", "lpi" };
 	}
 
-	// Token: 0x170001A2 RID: 418
-	// (get) Token: 0x0600110C RID: 4364 RVA: 0x00061906 File Offset: 0x0005FB06
+	// Token: 0x170001A1 RID: 417
+	// (get) Token: 0x06001116 RID: 4374 RVA: 0x000618E2 File Offset: 0x0005FAE2
 	public override int DefaultPermissionLevel
 	{
 		get
@@ -24,8 +24,8 @@ public class ConsoleCmdListPlayerIds : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x170001A3 RID: 419
-	// (get) Token: 0x0600110D RID: 4365 RVA: 0x0006064B File Offset: 0x0005E84B
+	// Token: 0x170001A2 RID: 418
+	// (get) Token: 0x06001117 RID: 4375 RVA: 0x00060627 File Offset: 0x0005E827
 	public override DeviceFlag AllowedDeviceTypes
 	{
 		get
@@ -34,14 +34,14 @@ public class ConsoleCmdListPlayerIds : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x0600110E RID: 4366 RVA: 0x0006C9A2 File Offset: 0x0006ABA2
+	// Token: 0x06001118 RID: 4376 RVA: 0x0006C99A File Offset: 0x0006AB9A
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Lists all players with their IDs for ingame commands";
 	}
 
-	// Token: 0x0600110F RID: 4367 RVA: 0x0006C9AC File Offset: 0x0006ABAC
+	// Token: 0x06001119 RID: 4377 RVA: 0x0006C9A4 File Offset: 0x0006ABA4
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		World world = GameManager.Instance.World;

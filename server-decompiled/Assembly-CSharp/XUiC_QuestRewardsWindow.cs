@@ -1,13 +1,13 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x0200100B RID: 4107
+// Token: 0x0200100D RID: 4109
 [Preserve]
 public class XUiC_QuestRewardsWindow : XUiController
 {
-	// Token: 0x17000F32 RID: 3890
-	// (get) Token: 0x06008103 RID: 33027 RVA: 0x003103B9 File Offset: 0x0030E5B9
-	// (set) Token: 0x06008104 RID: 33028 RVA: 0x003103C1 File Offset: 0x0030E5C1
+	// Token: 0x17000F35 RID: 3893
+	// (get) Token: 0x06008129 RID: 33065 RVA: 0x00311C25 File Offset: 0x0030FE25
+	// (set) Token: 0x0600812A RID: 33066 RVA: 0x00311C2D File Offset: 0x0030FE2D
 	public Quest CurrentQuest
 	{
 		get
@@ -22,14 +22,14 @@ public class XUiC_QuestRewardsWindow : XUiController
 		}
 	}
 
-	// Token: 0x06008105 RID: 33029 RVA: 0x003103F1 File Offset: 0x0030E5F1
+	// Token: 0x0600812B RID: 33067 RVA: 0x00311C5D File Offset: 0x0030FE5D
 	public override void Init()
 	{
 		base.Init();
 		this.rewardList = base.GetChildByType<XUiC_QuestRewardList>();
 	}
 
-	// Token: 0x06008106 RID: 33030 RVA: 0x00310408 File Offset: 0x0030E608
+	// Token: 0x0600812C RID: 33068 RVA: 0x00311C74 File Offset: 0x0030FE74
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -190,7 +190,7 @@ public class XUiC_QuestRewardsWindow : XUiController
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x06008107 RID: 33031 RVA: 0x003108A3 File Offset: 0x0030EAA3
+	// Token: 0x0600812D RID: 33069 RVA: 0x0031210F File Offset: 0x0031030F
 	public void SetQuest(XUiC_QuestEntry questEntry)
 	{
 		this.entry = questEntry;
@@ -202,23 +202,23 @@ public class XUiC_QuestRewardsWindow : XUiController
 		this.CurrentQuest = null;
 	}
 
-	// Token: 0x04005FB2 RID: 24498
+	// Token: 0x04005FC7 RID: 24519
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_QuestEntry entry;
 
-	// Token: 0x04005FB3 RID: 24499
+	// Token: 0x04005FC8 RID: 24520
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_QuestRewardList rewardList;
 
-	// Token: 0x04005FB4 RID: 24500
+	// Token: 0x04005FC9 RID: 24521
 	[PublicizedFrom(EAccessModifier.Private)]
 	public QuestClass questClass;
 
-	// Token: 0x04005FB5 RID: 24501
+	// Token: 0x04005FCA RID: 24522
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Quest currentQuest;
 
-	// Token: 0x04005FB6 RID: 24502
+	// Token: 0x04005FCB RID: 24523
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<string, int, int, int> daytimeFormatter = new CachedStringFormatter<string, int, int, int>((string _status, int _day, int _hour, int _min) => string.Format("{0} {1} {2}, {3:00}:{4:00}", new object[]
 	{
@@ -229,19 +229,19 @@ public class XUiC_QuestRewardsWindow : XUiController
 		_min
 	}));
 
-	// Token: 0x04005FB7 RID: 24503
+	// Token: 0x04005FCC RID: 24524
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string rewardNumberFormat = "[DECEA3]{0}[-] {1}";
 
-	// Token: 0x04005FB8 RID: 24504
+	// Token: 0x04005FCD RID: 24525
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string rewardNumberBonusFormat = "[DECEA3]{0}[-] {1} ([DECEA3]{2}[-] {3})";
 
-	// Token: 0x04005FB9 RID: 24505
+	// Token: 0x04005FCE RID: 24526
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string rewardItemFormat = "[DECEA3]{0}[-] {1}";
 
-	// Token: 0x04005FBA RID: 24506
+	// Token: 0x04005FCF RID: 24527
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string rewardItemBonusFormat = "[DECEA3]{0}[-] {1} ([DECEA3]{2}[-] {3})";
 }

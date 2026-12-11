@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000803 RID: 2051
+// Token: 0x02000804 RID: 2052
 [Preserve]
 public class NetPackageGameEventRequest : NetPackage
 {
-	// Token: 0x06003C42 RID: 15426 RVA: 0x0018288C File Offset: 0x00180A8C
+	// Token: 0x06003C61 RID: 15457 RVA: 0x00183138 File Offset: 0x00181338
 	public NetPackageGameEventRequest Setup(string _event, int _entityId, bool _isTwitchEvent, ActionTarget _target, List<Tuple<string, string>> _variables, string _extraData = "", string _tag = "", bool _crateShare = false, bool _allowRefunds = true, string _sequenceLink = "")
 	{
 		this.eventName = _event;
@@ -22,7 +22,7 @@ public class NetPackageGameEventRequest : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003C43 RID: 15427 RVA: 0x001828F0 File Offset: 0x00180AF0
+	// Token: 0x06003C62 RID: 15458 RVA: 0x0018319C File Offset: 0x0018139C
 	public override void read(PooledBinaryReader _br)
 	{
 		this.variables.Clear();
@@ -44,7 +44,7 @@ public class NetPackageGameEventRequest : NetPackage
 		this.target = ActionTarget.Read(_br);
 	}
 
-	// Token: 0x06003C44 RID: 15428 RVA: 0x001829A8 File Offset: 0x00180BA8
+	// Token: 0x06003C63 RID: 15459 RVA: 0x00183254 File Offset: 0x00181454
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -76,7 +76,7 @@ public class NetPackageGameEventRequest : NetPackage
 		this.target.Write(_bw);
 	}
 
-	// Token: 0x06003C45 RID: 15429 RVA: 0x00182A88 File Offset: 0x00180C88
+	// Token: 0x06003C64 RID: 15460 RVA: 0x00183334 File Offset: 0x00181534
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -118,8 +118,8 @@ public class NetPackageGameEventRequest : NetPackage
 		}
 	}
 
-	// Token: 0x17000669 RID: 1641
-	// (get) Token: 0x06003C46 RID: 15430 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000668 RID: 1640
+	// (get) Token: 0x06003C65 RID: 15461 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -128,43 +128,43 @@ public class NetPackageGameEventRequest : NetPackage
 		}
 	}
 
-	// Token: 0x040030FA RID: 12538
+	// Token: 0x0400310C RID: 12556
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string eventName;
 
-	// Token: 0x040030FB RID: 12539
+	// Token: 0x0400310D RID: 12557
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string extraData;
 
-	// Token: 0x040030FC RID: 12540
+	// Token: 0x0400310E RID: 12558
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string tag;
 
-	// Token: 0x040030FD RID: 12541
+	// Token: 0x0400310F RID: 12559
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int entityID = -1;
 
-	// Token: 0x040030FE RID: 12542
+	// Token: 0x04003110 RID: 12560
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isTwitchEvent;
 
-	// Token: 0x040030FF RID: 12543
+	// Token: 0x04003111 RID: 12561
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool crateShare;
 
-	// Token: 0x04003100 RID: 12544
+	// Token: 0x04003112 RID: 12562
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool allowRefunds = true;
 
-	// Token: 0x04003101 RID: 12545
+	// Token: 0x04003113 RID: 12563
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ActionTarget target = ActionTarget.None;
 
-	// Token: 0x04003102 RID: 12546
+	// Token: 0x04003114 RID: 12564
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string sequenceLink = "";
 
-	// Token: 0x04003103 RID: 12547
+	// Token: 0x04003115 RID: 12565
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<Tuple<string, string>> variables = new List<Tuple<string, string>>();
 }

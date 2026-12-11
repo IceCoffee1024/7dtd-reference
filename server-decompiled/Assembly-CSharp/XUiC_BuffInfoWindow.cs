@@ -2,13 +2,13 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000EE5 RID: 3813
+// Token: 0x02000EE7 RID: 3815
 [Preserve]
 public class XUiC_BuffInfoWindow : XUiC_InfoWindow
 {
-	// Token: 0x17000E19 RID: 3609
-	// (get) Token: 0x060076B3 RID: 30387 RVA: 0x002CC304 File Offset: 0x002CA504
-	// (set) Token: 0x060076B4 RID: 30388 RVA: 0x002CC30C File Offset: 0x002CA50C
+	// Token: 0x17000E1B RID: 3611
+	// (get) Token: 0x060076D8 RID: 30424 RVA: 0x002CD920 File Offset: 0x002CBB20
+	// (set) Token: 0x060076D9 RID: 30425 RVA: 0x002CD928 File Offset: 0x002CBB28
 	public EntityUINotification Notification
 	{
 		get
@@ -36,7 +36,7 @@ public class XUiC_BuffInfoWindow : XUiC_InfoWindow
 		}
 	}
 
-	// Token: 0x060076B5 RID: 30389 RVA: 0x002CC3F4 File Offset: 0x002CA5F4
+	// Token: 0x060076DA RID: 30426 RVA: 0x002CDA10 File Offset: 0x002CBC10
 	public override void Init()
 	{
 		base.Init();
@@ -58,7 +58,7 @@ public class XUiC_BuffInfoWindow : XUiC_InfoWindow
 		}
 	}
 
-	// Token: 0x060076B6 RID: 30390 RVA: 0x002CC4D2 File Offset: 0x002CA6D2
+	// Token: 0x060076DB RID: 30427 RVA: 0x002CDAEE File Offset: 0x002CBCEE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DescriptionButton_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -68,7 +68,7 @@ public class XUiC_BuffInfoWindow : XUiC_InfoWindow
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060076B7 RID: 30391 RVA: 0x002CC50E File Offset: 0x002CA70E
+	// Token: 0x060076DC RID: 30428 RVA: 0x002CDB2A File Offset: 0x002CBD2A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void StatButton_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -78,7 +78,7 @@ public class XUiC_BuffInfoWindow : XUiC_InfoWindow
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060076B8 RID: 30392 RVA: 0x002CC54A File Offset: 0x002CA74A
+	// Token: 0x060076DD RID: 30429 RVA: 0x002CDB66 File Offset: 0x002CBD66
 	public override void Deselect()
 	{
 		if (this.selectedEntry != null)
@@ -87,7 +87,7 @@ public class XUiC_BuffInfoWindow : XUiC_InfoWindow
 		}
 	}
 
-	// Token: 0x060076B9 RID: 30393 RVA: 0x0008ABF1 File Offset: 0x00088DF1
+	// Token: 0x060076DE RID: 30430 RVA: 0x0008AD05 File Offset: 0x00088F05
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -98,7 +98,7 @@ public class XUiC_BuffInfoWindow : XUiC_InfoWindow
 		}
 	}
 
-	// Token: 0x060076BA RID: 30394 RVA: 0x002CC560 File Offset: 0x002CA760
+	// Token: 0x060076DF RID: 30431 RVA: 0x002CDB7C File Offset: 0x002CBD7C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -181,7 +181,7 @@ public class XUiC_BuffInfoWindow : XUiC_InfoWindow
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x060076BB RID: 30395 RVA: 0x002CC7F8 File Offset: 0x002CA9F8
+	// Token: 0x060076E0 RID: 30432 RVA: 0x002CDE14 File Offset: 0x002CC014
 	public void SetBuff(XUiC_ActiveBuffEntry buffEntry)
 	{
 		this.ensureReferencesSet();
@@ -204,7 +204,7 @@ public class XUiC_BuffInfoWindow : XUiC_InfoWindow
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060076BC RID: 30396 RVA: 0x002CC87E File Offset: 0x002CAA7E
+	// Token: 0x060076E1 RID: 30433 RVA: 0x002CDE9A File Offset: 0x002CC09A
 	public void SetBuffInfo(XUiC_ActiveBuffEntry buff)
 	{
 		if (buff != null)
@@ -214,7 +214,7 @@ public class XUiC_BuffInfoWindow : XUiC_InfoWindow
 		this.SetBuff(buff);
 	}
 
-	// Token: 0x060076BD RID: 30397 RVA: 0x002CC898 File Offset: 0x002CAA98
+	// Token: 0x060076E2 RID: 30434 RVA: 0x002CDEB4 File Offset: 0x002CC0B4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ensureReferencesSet()
 	{
@@ -228,71 +228,71 @@ public class XUiC_BuffInfoWindow : XUiC_InfoWindow
 		}
 	}
 
-	// Token: 0x040057F8 RID: 22520
+	// Token: 0x0400580D RID: 22541
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityUINotification notification;
 
-	// Token: 0x040057F9 RID: 22521
+	// Token: 0x0400580E RID: 22542
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BuffValue overridenBuff;
 
-	// Token: 0x040057FA RID: 22522
+	// Token: 0x0400580F RID: 22543
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ActiveBuffEntry selectedEntry;
 
-	// Token: 0x040057FB RID: 22523
+	// Token: 0x04005810 RID: 22544
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string buffName = "";
 
-	// Token: 0x040057FC RID: 22524
+	// Token: 0x04005811 RID: 22545
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController itemPreview;
 
-	// Token: 0x040057FD RID: 22525
+	// Token: 0x04005812 RID: 22546
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController windowName;
 
-	// Token: 0x040057FE RID: 22526
+	// Token: 0x04005813 RID: 22547
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController windowIcon;
 
-	// Token: 0x040057FF RID: 22527
+	// Token: 0x04005814 RID: 22548
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController description;
 
-	// Token: 0x04005800 RID: 22528
+	// Token: 0x04005815 RID: 22549
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController stats;
 
-	// Token: 0x04005801 RID: 22529
+	// Token: 0x04005816 RID: 22550
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController craftingTime;
 
-	// Token: 0x04005802 RID: 22530
+	// Token: 0x04005817 RID: 22551
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ItemActionList actionItemList;
 
-	// Token: 0x04005803 RID: 22531
+	// Token: 0x04005818 RID: 22552
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_InfoWindow emptyInfoWindow;
 
-	// Token: 0x04005804 RID: 22532
+	// Token: 0x04005819 RID: 22553
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ItemInfoWindow itemInfoWindow;
 
-	// Token: 0x04005805 RID: 22533
+	// Token: 0x0400581A RID: 22554
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool showStats;
 
-	// Token: 0x04005806 RID: 22534
+	// Token: 0x0400581B RID: 22555
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController statButton;
 
-	// Token: 0x04005807 RID: 22535
+	// Token: 0x0400581C RID: 22556
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController descriptionButton;
 
-	// Token: 0x04005808 RID: 22536
+	// Token: 0x0400581D RID: 22557
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color32 valueColor = new Color32(222, 206, 163, byte.MaxValue);
 }

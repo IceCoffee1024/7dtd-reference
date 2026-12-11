@@ -4,12 +4,12 @@ using System.Collections.ObjectModel;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000234 RID: 564
+// Token: 0x02000233 RID: 563
 [Preserve]
 public class ConsoleCmdKickAll : ConsoleCmdAbstract
 {
-	// Token: 0x1700019C RID: 412
-	// (get) Token: 0x060010E5 RID: 4325 RVA: 0x0006064B File Offset: 0x0005E84B
+	// Token: 0x1700019B RID: 411
+	// (get) Token: 0x060010EF RID: 4335 RVA: 0x00060627 File Offset: 0x0005E827
 	public override DeviceFlag AllowedDeviceTypes
 	{
 		get
@@ -18,21 +18,21 @@ public class ConsoleCmdKickAll : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x060010E6 RID: 4326 RVA: 0x0006BCE2 File Offset: 0x00069EE2
+	// Token: 0x060010F0 RID: 4336 RVA: 0x0006BCDA File Offset: 0x00069EDA
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "kickall" };
 	}
 
-	// Token: 0x060010E7 RID: 4327 RVA: 0x0006BCF2 File Offset: 0x00069EF2
+	// Token: 0x060010F1 RID: 4337 RVA: 0x0006BCEA File Offset: 0x00069EEA
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Kicks all users with optional reason. \"kickall reason\"";
 	}
 
-	// Token: 0x060010E8 RID: 4328 RVA: 0x0006BCFC File Offset: 0x00069EFC
+	// Token: 0x060010F2 RID: 4338 RVA: 0x0006BCF4 File Offset: 0x00069EF4
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		string text = string.Empty;

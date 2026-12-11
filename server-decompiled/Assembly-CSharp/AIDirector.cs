@@ -6,11 +6,11 @@ using Twitch;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000406 RID: 1030
+// Token: 0x02000405 RID: 1029
 [Preserve]
 public class AIDirector
 {
-	// Token: 0x06001FA0 RID: 8096 RVA: 0x000BFD91 File Offset: 0x000BDF91
+	// Token: 0x06001FAA RID: 8106 RVA: 0x000BFE85 File Offset: 0x000BE085
 	public AIDirector(World _world)
 	{
 		this.World = _world;
@@ -18,7 +18,7 @@ public class AIDirector
 		this.Init();
 	}
 
-	// Token: 0x06001FA1 RID: 8097 RVA: 0x000BFDC2 File Offset: 0x000BDFC2
+	// Token: 0x06001FAB RID: 8107 RVA: 0x000BFEB6 File Offset: 0x000BE0B6
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Init()
 	{
@@ -26,7 +26,7 @@ public class AIDirector
 		this.ComponentsInitNewGame();
 	}
 
-	// Token: 0x06001FA2 RID: 8098 RVA: 0x000BFDDC File Offset: 0x000BDFDC
+	// Token: 0x06001FAC RID: 8108 RVA: 0x000BFED0 File Offset: 0x000BE0D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CreateComponents()
 	{
@@ -41,7 +41,7 @@ public class AIDirector
 		this.bloodMoonComponent = this.GetComponent<AIDirectorBloodMoonComponent>();
 	}
 
-	// Token: 0x06001FA3 RID: 8099 RVA: 0x000BFE38 File Offset: 0x000BE038
+	// Token: 0x06001FAD RID: 8109 RVA: 0x000BFF2C File Offset: 0x000BE12C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public T CreateComponent<T>() where T : AIDirectorComponent, new()
 	{
@@ -56,7 +56,7 @@ public class AIDirector
 		return t;
 	}
 
-	// Token: 0x06001FA4 RID: 8100 RVA: 0x000BFE98 File Offset: 0x000BE098
+	// Token: 0x06001FAE RID: 8110 RVA: 0x000BFF8C File Offset: 0x000BE18C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ComponentsInitNewGame()
 	{
@@ -66,7 +66,7 @@ public class AIDirector
 		}
 	}
 
-	// Token: 0x06001FA5 RID: 8101 RVA: 0x000BFED8 File Offset: 0x000BE0D8
+	// Token: 0x06001FAF RID: 8111 RVA: 0x000BFFCC File Offset: 0x000BE1CC
 	public T GetComponent<T>() where T : AIDirectorComponent
 	{
 		string fullName = typeof(T).FullName;
@@ -78,8 +78,8 @@ public class AIDirector
 		return default(T);
 	}
 
-	// Token: 0x170003AB RID: 939
-	// (get) Token: 0x06001FA6 RID: 8102 RVA: 0x000BFF1F File Offset: 0x000BE11F
+	// Token: 0x170003AA RID: 938
+	// (get) Token: 0x06001FB0 RID: 8112 RVA: 0x000C0013 File Offset: 0x000BE213
 	public AIDirectorBloodMoonComponent BloodMoonComponent
 	{
 		get
@@ -88,7 +88,7 @@ public class AIDirector
 		}
 	}
 
-	// Token: 0x06001FA7 RID: 8103 RVA: 0x000BFF28 File Offset: 0x000BE128
+	// Token: 0x06001FB1 RID: 8113 RVA: 0x000C001C File Offset: 0x000BE21C
 	public void Load(PooledBinaryReader stream)
 	{
 		int num = stream.ReadInt32();
@@ -99,14 +99,14 @@ public class AIDirector
 		}
 	}
 
-	// Token: 0x06001FA8 RID: 8104 RVA: 0x000BFF57 File Offset: 0x000BE157
+	// Token: 0x06001FB2 RID: 8114 RVA: 0x000C004B File Offset: 0x000BE24B
 	public void Save(PooledBinaryWriter stream)
 	{
 		stream.Write(10);
 		this.ComponentsSave(stream);
 	}
 
-	// Token: 0x06001FA9 RID: 8105 RVA: 0x000BFF68 File Offset: 0x000BE168
+	// Token: 0x06001FB3 RID: 8115 RVA: 0x000C005C File Offset: 0x000BE25C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ComponentsLoad(PooledBinaryReader reader, int version)
 	{
@@ -116,7 +116,7 @@ public class AIDirector
 		}
 	}
 
-	// Token: 0x06001FAA RID: 8106 RVA: 0x000BFFA8 File Offset: 0x000BE1A8
+	// Token: 0x06001FB4 RID: 8116 RVA: 0x000C009C File Offset: 0x000BE29C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ComponentsSave(PooledBinaryWriter writer)
 	{
@@ -126,14 +126,14 @@ public class AIDirector
 		}
 	}
 
-	// Token: 0x06001FAB RID: 8107 RVA: 0x000BFFE7 File Offset: 0x000BE1E7
+	// Token: 0x06001FB5 RID: 8117 RVA: 0x000C00DB File Offset: 0x000BE2DB
 	public void Tick(double dt)
 	{
 		this.ComponentsTick(dt);
 		this.DebugTick();
 	}
 
-	// Token: 0x06001FAC RID: 8108 RVA: 0x000BFFF8 File Offset: 0x000BE1F8
+	// Token: 0x06001FB6 RID: 8118 RVA: 0x000C00EC File Offset: 0x000BE2EC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ComponentsTick(double _dt)
 	{
@@ -143,13 +143,13 @@ public class AIDirector
 		}
 	}
 
-	// Token: 0x06001FAD RID: 8109 RVA: 0x000C0037 File Offset: 0x000BE237
+	// Token: 0x06001FB7 RID: 8119 RVA: 0x000C012B File Offset: 0x000BE32B
 	public static bool CanSpawn(float _priority = 1f)
 	{
 		return (float)GameStats.GetInt(EnumGameStats.EnemyCount) < (float)GamePrefs.GetInt(EnumGamePrefs.MaxSpawnedZombies) * _priority;
 	}
 
-	// Token: 0x06001FAE RID: 8110 RVA: 0x000C0050 File Offset: 0x000BE250
+	// Token: 0x06001FB8 RID: 8120 RVA: 0x000C0144 File Offset: 0x000BE344
 	public static ulong GetActivityWorldTimeDelay()
 	{
 		float num = (float)GameStats.GetInt(EnumGameStats.TimeOfDayIncPerSec) / 6f;
@@ -157,7 +157,7 @@ public class AIDirector
 		return (ulong)(1000f * num);
 	}
 
-	// Token: 0x06001FAF RID: 8111 RVA: 0x000C0088 File Offset: 0x000BE288
+	// Token: 0x06001FB9 RID: 8121 RVA: 0x000C017C File Offset: 0x000BE37C
 	public void NotifyActivity(EnumAIDirectorChunkEvent type, Vector3i position, float value, float _duration = 720f)
 	{
 		if (value > 0f && GameStats.GetBool(EnumGameStats.ZombieHordeMeter) && GameStats.GetBool(EnumGameStats.IsSpawnEnemies) && AIDirector.HeatMapSensitivityModifier > 0f && !this.BloodMoonComponent.BloodMoonActive && !TwitchManager.BossHordeActive)
@@ -167,7 +167,7 @@ public class AIDirector
 		}
 	}
 
-	// Token: 0x06001FB0 RID: 8112 RVA: 0x000C00EC File Offset: 0x000BE2EC
+	// Token: 0x06001FBA RID: 8122 RVA: 0x000C01E0 File Offset: 0x000BE3E0
 	public void NotifyNoise(Entity instigator, Vector3 position, string clipName, float volumeScale)
 	{
 		AIDirectorData.Noise noise;
@@ -211,24 +211,24 @@ public class AIDirector
 		}
 	}
 
-	// Token: 0x06001FB1 RID: 8113 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06001FBB RID: 8123 RVA: 0x000027FC File Offset: 0x000009FC
 	public void NotifyIntentToAttack(EntityAlive zombie, EntityAlive player)
 	{
 	}
 
-	// Token: 0x06001FB2 RID: 8114 RVA: 0x000C01DC File Offset: 0x000BE3DC
+	// Token: 0x06001FBC RID: 8124 RVA: 0x000C02D0 File Offset: 0x000BE4D0
 	public void UpdatePlayerInventory(EntityPlayerLocal player)
 	{
 		this.playerManagementComponent.UpdatePlayerInventory(player);
 	}
 
-	// Token: 0x06001FB3 RID: 8115 RVA: 0x000C01EA File Offset: 0x000BE3EA
+	// Token: 0x06001FBD RID: 8125 RVA: 0x000C02DE File Offset: 0x000BE4DE
 	public void UpdatePlayerInventory(int entityId, AIDirectorPlayerInventory inventory)
 	{
 		this.playerManagementComponent.UpdatePlayerInventory(entityId, inventory);
 	}
 
-	// Token: 0x06001FB4 RID: 8116 RVA: 0x000C01FC File Offset: 0x000BE3FC
+	// Token: 0x06001FBE RID: 8126 RVA: 0x000C02F0 File Offset: 0x000BE4F0
 	public void OnSoundPlayedAtPosition(int _entityThatCausedSound, Vector3 _position, string clipName, float volumeScale)
 	{
 		Entity entity = null;
@@ -239,7 +239,7 @@ public class AIDirector
 		this.NotifyNoise(entity, _position, clipName, volumeScale);
 	}
 
-	// Token: 0x06001FB5 RID: 8117 RVA: 0x000C0228 File Offset: 0x000BE428
+	// Token: 0x06001FBF RID: 8127 RVA: 0x000C031C File Offset: 0x000BE51C
 	public void AddEntity(Entity entity)
 	{
 		EntityPlayer entityPlayer;
@@ -249,7 +249,7 @@ public class AIDirector
 		}
 	}
 
-	// Token: 0x06001FB6 RID: 8118 RVA: 0x000C024C File Offset: 0x000BE44C
+	// Token: 0x06001FC0 RID: 8128 RVA: 0x000C0340 File Offset: 0x000BE540
 	public void RemoveEntity(Entity entity)
 	{
 		EntityPlayer entityPlayer;
@@ -259,7 +259,7 @@ public class AIDirector
 		}
 	}
 
-	// Token: 0x06001FB7 RID: 8119 RVA: 0x000C026F File Offset: 0x000BE46F
+	// Token: 0x06001FC1 RID: 8129 RVA: 0x000C0363 File Offset: 0x000BE563
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void AddPlayer(EntityPlayer player)
 	{
@@ -267,7 +267,7 @@ public class AIDirector
 		this.BloodMoonComponent.AddPlayer(player);
 	}
 
-	// Token: 0x06001FB8 RID: 8120 RVA: 0x000C0289 File Offset: 0x000BE489
+	// Token: 0x06001FC2 RID: 8130 RVA: 0x000C037D File Offset: 0x000BE57D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RemovePlayer(EntityPlayer player)
 	{
@@ -275,14 +275,14 @@ public class AIDirector
 		this.BloodMoonComponent.RemovePlayer(player);
 	}
 
-	// Token: 0x06001FB9 RID: 8121 RVA: 0x000C02A3 File Offset: 0x000BE4A3
+	// Token: 0x06001FC3 RID: 8131 RVA: 0x000C0397 File Offset: 0x000BE597
 	public static void LogAI(string _format, params object[] _args)
 	{
 		_format = string.Format("AIDirector: {0}", _format);
 		Log.Out(_format, _args);
 	}
 
-	// Token: 0x06001FBA RID: 8122 RVA: 0x000C02B9 File Offset: 0x000BE4B9
+	// Token: 0x06001FC4 RID: 8132 RVA: 0x000C03AD File Offset: 0x000BE5AD
 	public static void LogAIExtra(string _format, params object[] _args)
 	{
 		if (AIDirectorConstants.DebugOutput)
@@ -291,7 +291,7 @@ public class AIDirector
 		}
 	}
 
-	// Token: 0x06001FBB RID: 8123 RVA: 0x000C02C9 File Offset: 0x000BE4C9
+	// Token: 0x06001FC5 RID: 8133 RVA: 0x000C03BD File Offset: 0x000BE5BD
 	public void DebugFrameLateUpdate()
 	{
 		if (AIDirector.debugSendLatencyToPlayerIds.Count > 0)
@@ -300,7 +300,7 @@ public class AIDirector
 		}
 	}
 
-	// Token: 0x06001FBC RID: 8124 RVA: 0x000C02DE File Offset: 0x000BE4DE
+	// Token: 0x06001FC6 RID: 8134 RVA: 0x000C03D2 File Offset: 0x000BE5D2
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DebugTick()
 	{
@@ -310,7 +310,7 @@ public class AIDirector
 		}
 	}
 
-	// Token: 0x06001FBD RID: 8125 RVA: 0x000C02F4 File Offset: 0x000BE4F4
+	// Token: 0x06001FC7 RID: 8135 RVA: 0x000C03E8 File Offset: 0x000BE5E8
 	public static void DebugToggleSendNameInfo(int playerId)
 	{
 		if (AIDirector.debugSendNameInfoToPlayerIds.Remove(playerId))
@@ -324,7 +324,7 @@ public class AIDirector
 		AIDirector.debugSendNameInfoToPlayerIds.Add(playerId);
 	}
 
-	// Token: 0x06001FBE RID: 8126 RVA: 0x000C0378 File Offset: 0x000BE578
+	// Token: 0x06001FC8 RID: 8136 RVA: 0x000C046C File Offset: 0x000BE66C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DebugSendNameInfo()
 	{
@@ -364,7 +364,7 @@ public class AIDirector
 		}
 	}
 
-	// Token: 0x06001FBF RID: 8127 RVA: 0x000C04C4 File Offset: 0x000BE6C4
+	// Token: 0x06001FC9 RID: 8137 RVA: 0x000C05B8 File Offset: 0x000BE7B8
 	public static void DebugReceiveNameInfo(int entityId, byte[] _data)
 	{
 		World world = GameManager.Instance.World;
@@ -381,14 +381,14 @@ public class AIDirector
 		}
 	}
 
-	// Token: 0x06001FC0 RID: 8128 RVA: 0x000C050F File Offset: 0x000BE70F
+	// Token: 0x06001FCA RID: 8138 RVA: 0x000C0603 File Offset: 0x000BE803
 	public static void DebugToggleFreezePos()
 	{
 		AIDirector.debugFreezePos = !AIDirector.debugFreezePos;
 		Log.Out("DebugToggleFreezePos {0}", new object[] { AIDirector.debugFreezePos });
 	}
 
-	// Token: 0x06001FC1 RID: 8129 RVA: 0x000C053C File Offset: 0x000BE73C
+	// Token: 0x06001FCB RID: 8139 RVA: 0x000C0630 File Offset: 0x000BE830
 	public static void DebugToggleSendLatency(int playerId)
 	{
 		if (!AIDirector.debugSendLatencyToPlayerIds.Remove(playerId))
@@ -407,7 +407,7 @@ public class AIDirector
 		AIDirector.DebugLatencyOff();
 	}
 
-	// Token: 0x06001FC2 RID: 8130 RVA: 0x000C05D8 File Offset: 0x000BE7D8
+	// Token: 0x06001FCC RID: 8140 RVA: 0x000C06CC File Offset: 0x000BE8CC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DebugSendLatency()
 	{
@@ -466,7 +466,7 @@ public class AIDirector
 		}
 	}
 
-	// Token: 0x06001FC3 RID: 8131 RVA: 0x000C0838 File Offset: 0x000BEA38
+	// Token: 0x06001FCD RID: 8141 RVA: 0x000C092C File Offset: 0x000BEB2C
 	public static void DebugReceiveLatency(int entityId, byte[] _data)
 	{
 		World world = GameManager.Instance.World;
@@ -523,7 +523,7 @@ public class AIDirector
 		}
 	}
 
-	// Token: 0x06001FC4 RID: 8132 RVA: 0x000C0A2C File Offset: 0x000BEC2C
+	// Token: 0x06001FCE RID: 8142 RVA: 0x000C0B20 File Offset: 0x000BED20
 	public static void DebugLatencyOff()
 	{
 		World world = GameManager.Instance.World;
@@ -545,80 +545,80 @@ public class AIDirector
 		}
 	}
 
-	// Token: 0x04001575 RID: 5493
+	// Token: 0x04001578 RID: 5496
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cActivityDuration = 720f;
 
-	// Token: 0x04001576 RID: 5494
+	// Token: 0x04001579 RID: 5497
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cActivityNoiseDuration = 240f;
 
-	// Token: 0x04001577 RID: 5495
+	// Token: 0x0400157A RID: 5498
 	public readonly World World;
 
-	// Token: 0x04001578 RID: 5496
+	// Token: 0x0400157B RID: 5499
 	public GameRandom random;
 
-	// Token: 0x04001579 RID: 5497
-	public static float HeatMapSensitivityModifier = 1f;
-
-	// Token: 0x0400157A RID: 5498
-	[PublicizedFrom(EAccessModifier.Private)]
-	public DictionaryList<string, AIDirectorComponent> components = new DictionaryList<string, AIDirectorComponent>();
-
-	// Token: 0x0400157B RID: 5499
-	[PublicizedFrom(EAccessModifier.Private)]
-	public AIDirectorPlayerManagementComponent playerManagementComponent;
-
 	// Token: 0x0400157C RID: 5500
-	[PublicizedFrom(EAccessModifier.Private)]
-	public AIDirectorChunkEventComponent chunkEventComponent;
+	public static float HeatMapSensitivityModifier = 1f;
 
 	// Token: 0x0400157D RID: 5501
 	[PublicizedFrom(EAccessModifier.Private)]
-	public AIDirectorBloodMoonComponent bloodMoonComponent;
+	public DictionaryList<string, AIDirectorComponent> components = new DictionaryList<string, AIDirectorComponent>();
 
 	// Token: 0x0400157E RID: 5502
 	[PublicizedFrom(EAccessModifier.Private)]
-	public List<Entity> debugEntities = new List<Entity>();
+	public AIDirectorPlayerManagementComponent playerManagementComponent;
 
 	// Token: 0x0400157F RID: 5503
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const int cDebugSendNameInfoTickRate = 5;
+	public AIDirectorChunkEventComponent chunkEventComponent;
 
 	// Token: 0x04001580 RID: 5504
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static List<int> debugSendNameInfoToPlayerIds = new List<int>();
+	public AIDirectorBloodMoonComponent bloodMoonComponent;
 
 	// Token: 0x04001581 RID: 5505
 	[PublicizedFrom(EAccessModifier.Private)]
-	public int debugNameInfoTicks;
+	public List<Entity> debugEntities = new List<Entity>();
 
 	// Token: 0x04001582 RID: 5506
-	public static bool debugFreezePos;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public const int cDebugSendNameInfoTickRate = 5;
 
 	// Token: 0x04001583 RID: 5507
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const string cLatencyName = "DebugLatency";
+	public static List<int> debugSendNameInfoToPlayerIds = new List<int>();
 
 	// Token: 0x04001584 RID: 5508
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static MemoryStream latencyStream = new MemoryStream();
+	public int debugNameInfoTicks;
 
 	// Token: 0x04001585 RID: 5509
+	public static bool debugFreezePos;
+
+	// Token: 0x04001586 RID: 5510
+	[PublicizedFrom(EAccessModifier.Private)]
+	public const string cLatencyName = "DebugLatency";
+
+	// Token: 0x04001587 RID: 5511
+	[PublicizedFrom(EAccessModifier.Private)]
+	public static MemoryStream latencyStream = new MemoryStream();
+
+	// Token: 0x04001588 RID: 5512
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<int> debugSendLatencyToPlayerIds = new List<int>();
 
-	// Token: 0x02000407 RID: 1031
+	// Token: 0x02000406 RID: 1030
 	public enum HordeEvent
 	{
-		// Token: 0x04001587 RID: 5511
-		None,
-		// Token: 0x04001588 RID: 5512
-		Warn1,
-		// Token: 0x04001589 RID: 5513
-		Warn2,
 		// Token: 0x0400158A RID: 5514
+		None,
+		// Token: 0x0400158B RID: 5515
+		Warn1,
+		// Token: 0x0400158C RID: 5516
+		Warn2,
+		// Token: 0x0400158D RID: 5517
 		Spawn
 	}
 }

@@ -1,26 +1,26 @@
 ﻿using System;
 using System.IO;
 
-// Token: 0x02000BB8 RID: 3000
+// Token: 0x02000BB9 RID: 3001
 public class PooledMemoryStream : MemoryStream, IMemoryPoolableObject
 {
-	// Token: 0x06005A04 RID: 23044 RVA: 0x00229510 File Offset: 0x00227710
+	// Token: 0x06005A24 RID: 23076 RVA: 0x0022A810 File Offset: 0x00228A10
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public ~PooledMemoryStream()
 	{
 	}
 
-	// Token: 0x06005A05 RID: 23045 RVA: 0x00229538 File Offset: 0x00227738
+	// Token: 0x06005A25 RID: 23077 RVA: 0x0022A838 File Offset: 0x00228A38
 	public void Reset()
 	{
 		this.SetLength(0L);
 	}
 
-	// Token: 0x06005A06 RID: 23046 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06005A26 RID: 23078 RVA: 0x000027FC File Offset: 0x000009FC
 	public void Cleanup()
 	{
 	}
 
-	// Token: 0x040045EF RID: 17903
+	// Token: 0x04004600 RID: 17920
 	public static int InstanceCount;
 }

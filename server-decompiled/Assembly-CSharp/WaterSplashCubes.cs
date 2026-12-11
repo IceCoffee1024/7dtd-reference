@@ -6,7 +6,7 @@ using UnityEngine;
 // Token: 0x0200019B RID: 411
 public class WaterSplashCubes
 {
-	// Token: 0x06000C65 RID: 3173 RVA: 0x0004DB0C File Offset: 0x0004BD0C
+	// Token: 0x06000C6F RID: 3183 RVA: 0x0004DB84 File Offset: 0x0004BD84
 	public WaterSplashCubes()
 	{
 		if (WaterSplashCubes.instance == null)
@@ -19,19 +19,19 @@ public class WaterSplashCubes
 		WaterSplashCubes.particleLimiter = GamePrefs.GetFloat(EnumGamePrefs.OptionsGfxWaterPtlLimiter);
 	}
 
-	// Token: 0x06000C66 RID: 3174 RVA: 0x0004DB5E File Offset: 0x0004BD5E
+	// Token: 0x06000C70 RID: 3184 RVA: 0x0004DBD6 File Offset: 0x0004BDD6
 	public static long MakeKey(int x, int z)
 	{
 		return (((long)z & 16777215L) << 24) | ((long)x & 16777215L);
 	}
 
-	// Token: 0x06000C67 RID: 3175 RVA: 0x0004DB76 File Offset: 0x0004BD76
+	// Token: 0x06000C71 RID: 3185 RVA: 0x0004DBEE File Offset: 0x0004BDEE
 	public static object GetSyncRoot()
 	{
 		return ((ICollection)WaterSplashCubes.splashes.dict).SyncRoot;
 	}
 
-	// Token: 0x06000C68 RID: 3176 RVA: 0x0004DB88 File Offset: 0x0004BD88
+	// Token: 0x06000C72 RID: 3186 RVA: 0x0004DC00 File Offset: 0x0004BE00
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static GameObject AddParticleEffect(Vector3i pos, BlockFace face, WaterSplashCubes.SplashType type)
 	{
@@ -75,7 +75,7 @@ public class WaterSplashCubes
 		return gameObject;
 	}
 
-	// Token: 0x06000C69 RID: 3177 RVA: 0x0004DD88 File Offset: 0x0004BF88
+	// Token: 0x06000C73 RID: 3187 RVA: 0x0004DE00 File Offset: 0x0004C000
 	public static void Update()
 	{
 		if (WaterSplashCubes.removeList == null)
@@ -146,7 +146,7 @@ public class WaterSplashCubes
 		WaterSplashCubes.CleanUp();
 	}
 
-	// Token: 0x06000C6A RID: 3178 RVA: 0x0004E02C File Offset: 0x0004C22C
+	// Token: 0x06000C74 RID: 3188 RVA: 0x0004E0A4 File Offset: 0x0004C2A4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void CleanUp()
 	{
@@ -202,7 +202,7 @@ public class WaterSplashCubes
 		}
 	}
 
-	// Token: 0x06000C6B RID: 3179 RVA: 0x0004E1FC File Offset: 0x0004C3FC
+	// Token: 0x06000C75 RID: 3189 RVA: 0x0004E274 File Offset: 0x0004C474
 	public static void RemoveSplashAt(int _x, int _y, int _z)
 	{
 		if (WaterSplashCubes.removeList == null)
@@ -216,7 +216,7 @@ public class WaterSplashCubes
 		}
 	}
 
-	// Token: 0x06000C6C RID: 3180 RVA: 0x0004E250 File Offset: 0x0004C450
+	// Token: 0x06000C76 RID: 3190 RVA: 0x0004E2C8 File Offset: 0x0004C4C8
 	public static void AddSplashAt(int _x, int _y, int _z, BlockFace _dir, WaterSplashCubes.SplashType _type)
 	{
 		if (WaterSplashCubes.particleLimiter <= 0f)
@@ -235,7 +235,7 @@ public class WaterSplashCubes
 		}
 	}
 
-	// Token: 0x06000C6D RID: 3181 RVA: 0x0004E2BC File Offset: 0x0004C4BC
+	// Token: 0x06000C77 RID: 3191 RVA: 0x0004E334 File Offset: 0x0004C534
 	public static void Clear()
 	{
 		object syncRoot = WaterSplashCubes.GetSyncRoot();
@@ -254,63 +254,63 @@ public class WaterSplashCubes
 		}
 	}
 
-	// Token: 0x04000B25 RID: 2853
+	// Token: 0x04000B28 RID: 2856
 	public static WaterSplashCubes instance = null;
 
-	// Token: 0x04000B26 RID: 2854
+	// Token: 0x04000B29 RID: 2857
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static DictionaryList<long, DictionaryList<int, GameObject>> splashes = new DictionaryList<long, DictionaryList<int, GameObject>>();
 
-	// Token: 0x04000B27 RID: 2855
+	// Token: 0x04000B2A RID: 2858
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static GameObject root;
 
-	// Token: 0x04000B28 RID: 2856
+	// Token: 0x04000B2B RID: 2859
 	public static List<WaterSplashCubes.ParticlePlacement> addList;
 
-	// Token: 0x04000B29 RID: 2857
-	public static List<Vector3i> removeList;
-
-	// Token: 0x04000B2A RID: 2858
-	[PublicizedFrom(EAccessModifier.Private)]
-	public static int checkListNum = 0;
-
-	// Token: 0x04000B2B RID: 2859
-	[PublicizedFrom(EAccessModifier.Private)]
-	public static global::UnityEngine.Object[] waterFallSplashCubeEffect = null;
-
 	// Token: 0x04000B2C RID: 2860
-	public static float particleLimiter = 1f;
+	public static List<Vector3i> removeList;
 
 	// Token: 0x04000B2D RID: 2861
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static int particleCount = 0;
+	public static int checkListNum = 0;
 
 	// Token: 0x04000B2E RID: 2862
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static float cleanUpTimer = 0f;
+	public static global::UnityEngine.Object[] waterFallSplashCubeEffect = null;
 
 	// Token: 0x04000B2F RID: 2863
+	public static float particleLimiter = 1f;
+
+	// Token: 0x04000B30 RID: 2864
+	[PublicizedFrom(EAccessModifier.Private)]
+	public static int particleCount = 0;
+
+	// Token: 0x04000B31 RID: 2865
+	[PublicizedFrom(EAccessModifier.Private)]
+	public static float cleanUpTimer = 0f;
+
+	// Token: 0x04000B32 RID: 2866
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int currentCleanupIndex = 15;
 
 	// Token: 0x0200019C RID: 412
 	public enum SplashType
 	{
-		// Token: 0x04000B31 RID: 2865
-		Splash,
-		// Token: 0x04000B32 RID: 2866
-		Slope,
-		// Token: 0x04000B33 RID: 2867
-		Area,
 		// Token: 0x04000B34 RID: 2868
+		Splash,
+		// Token: 0x04000B35 RID: 2869
+		Slope,
+		// Token: 0x04000B36 RID: 2870
+		Area,
+		// Token: 0x04000B37 RID: 2871
 		Mist
 	}
 
 	// Token: 0x0200019D RID: 413
 	public class ParticlePlacement
 	{
-		// Token: 0x06000C6F RID: 3183 RVA: 0x0004E397 File Offset: 0x0004C597
+		// Token: 0x06000C79 RID: 3193 RVA: 0x0004E40F File Offset: 0x0004C60F
 		public ParticlePlacement(Vector3i _pos, BlockFace _dir, WaterSplashCubes.SplashType _type)
 		{
 			this.pos = _pos;
@@ -318,13 +318,13 @@ public class WaterSplashCubes
 			this.type = _type;
 		}
 
-		// Token: 0x04000B35 RID: 2869
+		// Token: 0x04000B38 RID: 2872
 		public Vector3i pos;
 
-		// Token: 0x04000B36 RID: 2870
+		// Token: 0x04000B39 RID: 2873
 		public BlockFace dir;
 
-		// Token: 0x04000B37 RID: 2871
+		// Token: 0x04000B3A RID: 2874
 		public WaterSplashCubes.SplashType type;
 	}
 }

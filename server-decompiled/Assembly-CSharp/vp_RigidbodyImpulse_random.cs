@@ -1,18 +1,18 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020015AE RID: 5550
+// Token: 0x020015B3 RID: 5555
 [RequireComponent(typeof(Rigidbody))]
 public class vp_RigidbodyImpulse_random : MonoBehaviour
 {
-	// Token: 0x0600AD16 RID: 44310 RVA: 0x00408725 File Offset: 0x00406925
+	// Token: 0x0600AD4F RID: 44367 RVA: 0x0040AF05 File Offset: 0x00409105
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Awake()
 	{
 		this.m_Rigidbody = base.GetComponent<Rigidbody>();
 	}
 
-	// Token: 0x0600AD17 RID: 44311 RVA: 0x00408734 File Offset: 0x00406934
+	// Token: 0x0600AD50 RID: 44368 RVA: 0x0040AF14 File Offset: 0x00409114
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnEnable()
 	{
@@ -32,20 +32,20 @@ public class vp_RigidbodyImpulse_random : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0400800F RID: 32783
+	// Token: 0x04008033 RID: 32819
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Rigidbody m_Rigidbody;
 
-	// Token: 0x04008010 RID: 32784
+	// Token: 0x04008034 RID: 32820
 	public float minRigidBodySpin = 0.2f;
 
-	// Token: 0x04008011 RID: 32785
+	// Token: 0x04008035 RID: 32821
 	public float maxRigidBodySpin = 0.2f;
 
-	// Token: 0x04008012 RID: 32786
+	// Token: 0x04008036 RID: 32822
 	public Vector3 minForce = new Vector3(0f, 0f, 0f);
 
-	// Token: 0x04008013 RID: 32787
+	// Token: 0x04008037 RID: 32823
 	public Vector3 maxForce = new Vector3(0f, 0f, 0f);
 }

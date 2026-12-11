@@ -1,8 +1,8 @@
 ﻿using System;
 
-// Token: 0x0200088B RID: 2187
+// Token: 0x0200088C RID: 2188
 public interface IPackageDestinationFilter
 {
-	// Token: 0x06003F1B RID: 16155
+	// Token: 0x06003F3A RID: 16186
 	bool Exclude(ClientInfo _cInfo);
 }

@@ -8,12 +8,12 @@ using UnityEngine.Scripting;
 
 namespace Platform.XBL
 {
-	// Token: 0x02001C98 RID: 7320
+	// Token: 0x02001CAC RID: 7340
 	[Preserve]
 	[PlatformFactory(EPlatformIdentifier.XBL)]
 	public class Factory : AbsPlatform
 	{
-		// Token: 0x0600D8C6 RID: 55494 RVA: 0x004D9CBC File Offset: 0x004D7EBC
+		// Token: 0x0600D942 RID: 55618 RVA: 0x004DD4D8 File Offset: 0x004DB6D8
 		public override void CreateInstances()
 		{
 			if (!base.AsServerOnly)

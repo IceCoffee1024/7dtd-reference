@@ -2,11 +2,11 @@
 using System.Xml.Linq;
 using UnityEngine.Scripting;
 
-// Token: 0x0200070B RID: 1803
+// Token: 0x0200070A RID: 1802
 [Preserve]
 public class MinEventActionRemoveToolbeltMessage : MinEventActionBase
 {
-	// Token: 0x06003721 RID: 14113 RVA: 0x0016B158 File Offset: 0x00169358
+	// Token: 0x06003739 RID: 14137 RVA: 0x0016B754 File Offset: 0x00169954
 	public override void Execute(MinEventParams _params)
 	{
 		base.Execute(_params);
@@ -17,7 +17,7 @@ public class MinEventActionRemoveToolbeltMessage : MinEventActionBase
 		}
 	}
 
-	// Token: 0x06003722 RID: 14114 RVA: 0x0016B187 File Offset: 0x00169387
+	// Token: 0x0600373A RID: 14138 RVA: 0x0016B783 File Offset: 0x00169983
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -28,7 +28,7 @@ public class MinEventActionRemoveToolbeltMessage : MinEventActionBase
 		return flag;
 	}
 
-	// Token: 0x04002C4B RID: 11339
+	// Token: 0x04002C56 RID: 11350
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string messageKey = "";
 }

@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020007F7 RID: 2039
+// Token: 0x020007F8 RID: 2040
 [Preserve]
 public class NetPackageEntitySpawnResponse : NetPackage
 {
-	// Token: 0x06003C09 RID: 15369 RVA: 0x00181ACE File Offset: 0x0017FCCE
+	// Token: 0x06003C28 RID: 15400 RVA: 0x0018237A File Offset: 0x0018057A
 	public NetPackageEntitySpawnResponse Setup(bool _success, ItemValue _itemValue)
 	{
 		this.success = _success;
@@ -13,7 +13,7 @@ public class NetPackageEntitySpawnResponse : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003C0A RID: 15370 RVA: 0x00181ADF File Offset: 0x0017FCDF
+	// Token: 0x06003C29 RID: 15401 RVA: 0x0018238B File Offset: 0x0018058B
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.success = _reader.ReadBoolean();
@@ -21,7 +21,7 @@ public class NetPackageEntitySpawnResponse : NetPackage
 		this.itemValue.Read(_reader);
 	}
 
-	// Token: 0x06003C0B RID: 15371 RVA: 0x00181B04 File Offset: 0x0017FD04
+	// Token: 0x06003C2A RID: 15402 RVA: 0x001823B0 File Offset: 0x001805B0
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -29,7 +29,7 @@ public class NetPackageEntitySpawnResponse : NetPackage
 		this.itemValue.Write(_writer);
 	}
 
-	// Token: 0x06003C0C RID: 15372 RVA: 0x00181B28 File Offset: 0x0017FD28
+	// Token: 0x06003C2B RID: 15403 RVA: 0x001823D4 File Offset: 0x001805D4
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		EntityPlayerLocal primaryPlayer = _world.GetPrimaryPlayer();
@@ -84,9 +84,9 @@ public class NetPackageEntitySpawnResponse : NetPackage
 		}
 	}
 
-	// Token: 0x040030CF RID: 12495
+	// Token: 0x040030E1 RID: 12513
 	public bool success;
 
-	// Token: 0x040030D0 RID: 12496
+	// Token: 0x040030E2 RID: 12514
 	public ItemValue itemValue;
 }

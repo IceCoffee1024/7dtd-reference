@@ -2,10 +2,10 @@
 
 namespace SandboxOptions
 {
-	// Token: 0x020018FC RID: 6396
+	// Token: 0x0200190E RID: 6414
 	public class SandboxOptionValueSetBool : SandboxOptionValueSet
 	{
-		// Token: 0x0600C500 RID: 50432 RVA: 0x00488104 File Offset: 0x00486304
+		// Token: 0x0600C570 RID: 50544 RVA: 0x0048B3E8 File Offset: 0x004895E8
 		public override bool GetValue(int index, out object val)
 		{
 			bool flag;
@@ -14,7 +14,7 @@ namespace SandboxOptions
 			return boolValue;
 		}
 
-		// Token: 0x0600C501 RID: 50433 RVA: 0x00488122 File Offset: 0x00486322
+		// Token: 0x0600C571 RID: 50545 RVA: 0x0048B406 File Offset: 0x00489606
 		public override bool GetBoolValue(int index, out bool val)
 		{
 			if (index >= 0 && index < this.BoolValues.Length)
@@ -26,13 +26,13 @@ namespace SandboxOptions
 			return false;
 		}
 
-		// Token: 0x0600C502 RID: 50434 RVA: 0x00488143 File Offset: 0x00486343
+		// Token: 0x0600C572 RID: 50546 RVA: 0x0048B427 File Offset: 0x00489627
 		public override bool GetBoolValue(int index)
 		{
 			return this.BoolValues[index];
 		}
 
-		// Token: 0x0600C503 RID: 50435 RVA: 0x00488150 File Offset: 0x00486350
+		// Token: 0x0600C573 RID: 50547 RVA: 0x0048B434 File Offset: 0x00489634
 		public override int GetBoolIndex(bool val)
 		{
 			for (int i = 0; i < this.BoolValues.Length; i++)
@@ -45,19 +45,19 @@ namespace SandboxOptions
 			return -1;
 		}
 
-		// Token: 0x0600C504 RID: 50436 RVA: 0x0048817E File Offset: 0x0048637E
+		// Token: 0x0600C574 RID: 50548 RVA: 0x0048B462 File Offset: 0x00489662
 		public override bool IsValidIndex(int index)
 		{
 			return index >= 0 && index < this.BoolValues.Length;
 		}
 
-		// Token: 0x0600C505 RID: 50437 RVA: 0x00488191 File Offset: 0x00486391
+		// Token: 0x0600C575 RID: 50549 RVA: 0x0048B475 File Offset: 0x00489675
 		public override int GetValueCount()
 		{
 			return this.BoolValues.Length;
 		}
 
-		// Token: 0x0600C506 RID: 50438 RVA: 0x0048819B File Offset: 0x0048639B
+		// Token: 0x0600C576 RID: 50550 RVA: 0x0048B47F File Offset: 0x0048967F
 		public override string GetDisplayAtIndex(int index, string languageName = null)
 		{
 			if (index < 0 || index >= this.DisplayValues.Length)
@@ -67,13 +67,13 @@ namespace SandboxOptions
 			return Localization.Get(this.DisplayValues[index], false, languageName);
 		}
 
-		// Token: 0x0600C507 RID: 50439 RVA: 0x004881C1 File Offset: 0x004863C1
+		// Token: 0x0600C577 RID: 50551 RVA: 0x0048B4A5 File Offset: 0x004896A5
 		public override string GetValueListString()
 		{
 			return string.Join<bool>(", ", this.BoolValues);
 		}
 
-		// Token: 0x0400955D RID: 38237
+		// Token: 0x040095C8 RID: 38344
 		public bool[] BoolValues;
 	}
 }

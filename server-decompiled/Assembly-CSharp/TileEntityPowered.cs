@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using Audio;
 using UnityEngine;
 
-// Token: 0x02000C8B RID: 3211
+// Token: 0x02000C8C RID: 3212
 public class TileEntityPowered : TileEntity, IPowered
 {
-	// Token: 0x17000A03 RID: 2563
-	// (get) Token: 0x06006152 RID: 24914 RVA: 0x0026B0D8 File Offset: 0x002692D8
-	// (set) Token: 0x06006153 RID: 24915 RVA: 0x0026B12C File Offset: 0x0026932C
+	// Token: 0x17000A04 RID: 2564
+	// (get) Token: 0x06006173 RID: 24947 RVA: 0x0026C458 File Offset: 0x0026A658
+	// (set) Token: 0x06006174 RID: 24948 RVA: 0x0026C4AC File Offset: 0x0026A6AC
 	public int RequiredPower
 	{
 		get
@@ -28,8 +28,8 @@ public class TileEntityPowered : TileEntity, IPowered
 		}
 	}
 
-	// Token: 0x17000A04 RID: 2564
-	// (get) Token: 0x06006154 RID: 24916 RVA: 0x0026B135 File Offset: 0x00269335
+	// Token: 0x17000A05 RID: 2565
+	// (get) Token: 0x06006175 RID: 24949 RVA: 0x0026C4B5 File Offset: 0x0026A6B5
 	public virtual int PowerUsed
 	{
 		get
@@ -38,8 +38,8 @@ public class TileEntityPowered : TileEntity, IPowered
 		}
 	}
 
-	// Token: 0x17000A05 RID: 2565
-	// (get) Token: 0x06006155 RID: 24917 RVA: 0x0026B13D File Offset: 0x0026933D
+	// Token: 0x17000A06 RID: 2566
+	// (get) Token: 0x06006176 RID: 24950 RVA: 0x0026C4BD File Offset: 0x0026A6BD
 	public int ChildCount
 	{
 		get
@@ -48,9 +48,9 @@ public class TileEntityPowered : TileEntity, IPowered
 		}
 	}
 
-	// Token: 0x17000A06 RID: 2566
-	// (get) Token: 0x06006156 RID: 24918 RVA: 0x0026B14A File Offset: 0x0026934A
-	// (set) Token: 0x06006157 RID: 24919 RVA: 0x0026B152 File Offset: 0x00269352
+	// Token: 0x17000A07 RID: 2567
+	// (get) Token: 0x06006177 RID: 24951 RVA: 0x0026C4CA File Offset: 0x0026A6CA
+	// (set) Token: 0x06006178 RID: 24952 RVA: 0x0026C4D2 File Offset: 0x0026A6D2
 	public bool IsPlayerPlaced
 	{
 		get
@@ -64,8 +64,8 @@ public class TileEntityPowered : TileEntity, IPowered
 		}
 	}
 
-	// Token: 0x17000A07 RID: 2567
-	// (get) Token: 0x06006158 RID: 24920 RVA: 0x0026B161 File Offset: 0x00269361
+	// Token: 0x17000A08 RID: 2568
+	// (get) Token: 0x06006179 RID: 24953 RVA: 0x0026C4E1 File Offset: 0x0026A6E1
 	public bool IsPowered
 	{
 		get
@@ -78,9 +78,9 @@ public class TileEntityPowered : TileEntity, IPowered
 		}
 	}
 
-	// Token: 0x17000A08 RID: 2568
-	// (get) Token: 0x06006159 RID: 24921 RVA: 0x0026B18B File Offset: 0x0026938B
-	// (set) Token: 0x0600615A RID: 24922 RVA: 0x0026B194 File Offset: 0x00269394
+	// Token: 0x17000A09 RID: 2569
+	// (get) Token: 0x0600617A RID: 24954 RVA: 0x0026C50B File Offset: 0x0026A70B
+	// (set) Token: 0x0600617B RID: 24955 RVA: 0x0026C514 File Offset: 0x0026A714
 	public Transform BlockTransform
 	{
 		get
@@ -109,31 +109,31 @@ public class TileEntityPowered : TileEntity, IPowered
 		}
 	}
 
-	// Token: 0x0600615B RID: 24923 RVA: 0x0026B26C File Offset: 0x0026946C
+	// Token: 0x0600617C RID: 24956 RVA: 0x0026C5EC File Offset: 0x0026A7EC
 	public TileEntityPowered(Chunk _chunk)
 		: base(_chunk)
 	{
 	}
 
-	// Token: 0x0600615C RID: 24924 RVA: 0x0026B2CD File Offset: 0x002694CD
+	// Token: 0x0600617D RID: 24957 RVA: 0x0026C64D File Offset: 0x0026A84D
 	public Vector3i GetParent()
 	{
 		return this.parentPosition;
 	}
 
-	// Token: 0x0600615D RID: 24925 RVA: 0x0026B2D5 File Offset: 0x002694D5
+	// Token: 0x0600617E RID: 24958 RVA: 0x0026C655 File Offset: 0x0026A855
 	public bool HasParent()
 	{
 		return this.parentPosition.y != -9999;
 	}
 
-	// Token: 0x0600615E RID: 24926 RVA: 0x0026B2EC File Offset: 0x002694EC
+	// Token: 0x0600617F RID: 24959 RVA: 0x0026C66C File Offset: 0x0026A86C
 	public PowerItem GetPowerItem()
 	{
 		return this.PowerItem;
 	}
 
-	// Token: 0x0600615F RID: 24927 RVA: 0x0026B2F4 File Offset: 0x002694F4
+	// Token: 0x06006180 RID: 24960 RVA: 0x0026C674 File Offset: 0x0026A874
 	public override void OnReadComplete()
 	{
 		base.OnReadComplete();
@@ -141,7 +141,7 @@ public class TileEntityPowered : TileEntity, IPowered
 		this.CheckForNewWires();
 	}
 
-	// Token: 0x06006160 RID: 24928 RVA: 0x0026B308 File Offset: 0x00269508
+	// Token: 0x06006181 RID: 24961 RVA: 0x0026C688 File Offset: 0x0026A888
 	public override void read(PooledBinaryReader _br, StreamModeRead _eStreamMode)
 	{
 		base.read(_br, _eStreamMode);
@@ -192,7 +192,7 @@ public class TileEntityPowered : TileEntity, IPowered
 		}
 	}
 
-	// Token: 0x06006161 RID: 24929 RVA: 0x0026B438 File Offset: 0x00269638
+	// Token: 0x06006182 RID: 24962 RVA: 0x0026C7B8 File Offset: 0x0026A9B8
 	public override void write(PooledBinaryWriter _bw, StreamModeWrite _eStreamMode)
 	{
 		base.write(_bw, _eStreamMode);
@@ -213,7 +213,7 @@ public class TileEntityPowered : TileEntity, IPowered
 		_bw.Write(this.CenteredYaw);
 	}
 
-	// Token: 0x06006162 RID: 24930 RVA: 0x0026B4DC File Offset: 0x002696DC
+	// Token: 0x06006183 RID: 24963 RVA: 0x0026C85C File Offset: 0x0026AA5C
 	public void CheckForNewWires()
 	{
 		if (GameManager.Instance == null)
@@ -234,7 +234,7 @@ public class TileEntityPowered : TileEntity, IPowered
 		}
 	}
 
-	// Token: 0x06006163 RID: 24931 RVA: 0x0026B564 File Offset: 0x00269764
+	// Token: 0x06006184 RID: 24964 RVA: 0x0026C8E4 File Offset: 0x0026AAE4
 	public void DrawWires()
 	{
 		if (this.BlockTransform == null)
@@ -348,14 +348,14 @@ public class TileEntityPowered : TileEntity, IPowered
 		this.wiresDirty = false;
 	}
 
-	// Token: 0x06006164 RID: 24932 RVA: 0x0026BA47 File Offset: 0x00269C47
+	// Token: 0x06006185 RID: 24965 RVA: 0x0026CDC7 File Offset: 0x0026AFC7
 	public void AddWireData(Vector3i child)
 	{
 		this.wireDataList.Add(child);
 		this.SendWireData();
 	}
 
-	// Token: 0x06006165 RID: 24933 RVA: 0x0026BA5C File Offset: 0x00269C5C
+	// Token: 0x06006186 RID: 24966 RVA: 0x0026CDDC File Offset: 0x0026AFDC
 	public void SendWireData()
 	{
 		if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -366,7 +366,7 @@ public class TileEntityPowered : TileEntity, IPowered
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendToServer(NetPackageManager.GetPackage<NetPackageWireActions>().Setup(NetPackageWireActions.WireActions.SendWires, base.ToWorldPos(), this.wireDataList, -1), false);
 	}
 
-	// Token: 0x06006166 RID: 24934 RVA: 0x0026BAD0 File Offset: 0x00269CD0
+	// Token: 0x06006187 RID: 24967 RVA: 0x0026CE50 File Offset: 0x0026B050
 	public void CreateWireDataFromPowerItem()
 	{
 		this.wireDataList.Clear();
@@ -379,7 +379,7 @@ public class TileEntityPowered : TileEntity, IPowered
 		}
 	}
 
-	// Token: 0x06006167 RID: 24935 RVA: 0x0026BB30 File Offset: 0x00269D30
+	// Token: 0x06006188 RID: 24968 RVA: 0x0026CEB0 File Offset: 0x0026B0B0
 	public void RemoveWires()
 	{
 		for (int i = 0; i < this.currentWireNodes.Count; i++)
@@ -389,19 +389,19 @@ public class TileEntityPowered : TileEntity, IPowered
 		this.currentWireNodes.Clear();
 	}
 
-	// Token: 0x06006168 RID: 24936 RVA: 0x0026BB74 File Offset: 0x00269D74
+	// Token: 0x06006189 RID: 24969 RVA: 0x0026CEF4 File Offset: 0x0026B0F4
 	public void MarkWireDirty()
 	{
 		this.wiresDirty = true;
 	}
 
-	// Token: 0x06006169 RID: 24937 RVA: 0x0026BB7D File Offset: 0x00269D7D
+	// Token: 0x0600618A RID: 24970 RVA: 0x0026CEFD File Offset: 0x0026B0FD
 	public void MarkChanged()
 	{
 		base.SetModified();
 	}
 
-	// Token: 0x0600616A RID: 24938 RVA: 0x0026BB88 File Offset: 0x00269D88
+	// Token: 0x0600618B RID: 24971 RVA: 0x0026CF08 File Offset: 0x0026B108
 	public void InitializePowerData()
 	{
 		if (GameManager.Instance == null)
@@ -431,7 +431,7 @@ public class TileEntityPowered : TileEntity, IPowered
 		}
 	}
 
-	// Token: 0x0600616B RID: 24939 RVA: 0x0026BC34 File Offset: 0x00269E34
+	// Token: 0x0600618C RID: 24972 RVA: 0x0026CFB4 File Offset: 0x0026B1B4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void SetValuesFromBlock(ushort blockID)
 	{
@@ -443,7 +443,7 @@ public class TileEntityPowered : TileEntity, IPowered
 		this.RequiredPower = 5;
 	}
 
-	// Token: 0x0600616C RID: 24940 RVA: 0x0026BC8C File Offset: 0x00269E8C
+	// Token: 0x0600618D RID: 24973 RVA: 0x0026D00C File Offset: 0x0026B20C
 	public override void UpdateTick(World world)
 	{
 		base.UpdateTick(world);
@@ -461,7 +461,7 @@ public class TileEntityPowered : TileEntity, IPowered
 		}
 	}
 
-	// Token: 0x0600616D RID: 24941 RVA: 0x0026BCE0 File Offset: 0x00269EE0
+	// Token: 0x0600618E RID: 24974 RVA: 0x0026D060 File Offset: 0x0026B260
 	public PowerItem CreatePowerItemForTileEntity(ushort blockID)
 	{
 		if (this.PowerItem == null)
@@ -475,14 +475,14 @@ public class TileEntityPowered : TileEntity, IPowered
 		return this.PowerItem;
 	}
 
-	// Token: 0x0600616E RID: 24942 RVA: 0x0026BD40 File Offset: 0x00269F40
+	// Token: 0x0600618F RID: 24975 RVA: 0x0026D0C0 File Offset: 0x0026B2C0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual PowerItem CreatePowerItem()
 	{
 		return PowerItem.CreateItem(this.PowerItemType);
 	}
 
-	// Token: 0x0600616F RID: 24943 RVA: 0x0026BD4D File Offset: 0x00269F4D
+	// Token: 0x06006190 RID: 24976 RVA: 0x0026D0CD File Offset: 0x0026B2CD
 	public override void OnUnload(World world)
 	{
 		base.OnUnload(world);
@@ -493,37 +493,37 @@ public class TileEntityPowered : TileEntity, IPowered
 		this.RemoveWires();
 	}
 
-	// Token: 0x06006170 RID: 24944 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06006191 RID: 24977 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public virtual bool Activate(bool activated)
 	{
 		return false;
 	}
 
-	// Token: 0x06006171 RID: 24945 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06006192 RID: 24978 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public virtual bool ActivateOnce()
 	{
 		return false;
 	}
 
-	// Token: 0x06006172 RID: 24946 RVA: 0x0026BD74 File Offset: 0x00269F74
+	// Token: 0x06006193 RID: 24979 RVA: 0x0026D0F4 File Offset: 0x0026B2F4
 	public Vector3 GetWireOffset()
 	{
 		return this.WireOffset;
 	}
 
-	// Token: 0x06006173 RID: 24947 RVA: 0x0026B135 File Offset: 0x00269335
+	// Token: 0x06006194 RID: 24980 RVA: 0x0026C4B5 File Offset: 0x0026A6B5
 	public int GetRequiredPower()
 	{
 		return this.RequiredPower;
 	}
 
-	// Token: 0x06006174 RID: 24948 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x06006195 RID: 24981 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public virtual bool CanHaveParent(IPowered powered)
 	{
 		return true;
 	}
 
-	// Token: 0x06006175 RID: 24949 RVA: 0x0026BD7C File Offset: 0x00269F7C
+	// Token: 0x06006196 RID: 24982 RVA: 0x0026D0FC File Offset: 0x0026B2FC
 	public void SetParentWithWireTool(IPowered newParentTE, int wiringEntityID)
 	{
 		if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -553,7 +553,7 @@ public class TileEntityPowered : TileEntity, IPowered
 		base.SetModified();
 	}
 
-	// Token: 0x06006176 RID: 24950 RVA: 0x0026BEAC File Offset: 0x0026A0AC
+	// Token: 0x06006197 RID: 24983 RVA: 0x0026D22C File Offset: 0x0026B42C
 	public void RemoveParentWithWiringTool(int wiringEntityID)
 	{
 		if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -584,7 +584,7 @@ public class TileEntityPowered : TileEntity, IPowered
 		base.SetModified();
 	}
 
-	// Token: 0x06006177 RID: 24951 RVA: 0x0026BFC9 File Offset: 0x0026A1C9
+	// Token: 0x06006198 RID: 24984 RVA: 0x0026D349 File Offset: 0x0026B549
 	public void SetWireData(List<Vector3i> wireChildren)
 	{
 		this.wireDataList = wireChildren;
@@ -592,13 +592,13 @@ public class TileEntityPowered : TileEntity, IPowered
 		this.DrawWires();
 	}
 
-	// Token: 0x06006178 RID: 24952 RVA: 0x001B39BC File Offset: 0x001B1BBC
+	// Token: 0x06006199 RID: 24985 RVA: 0x001B4338 File Offset: 0x001B2538
 	public override TileEntityType GetTileEntityType()
 	{
 		return TileEntityType.Powered;
 	}
 
-	// Token: 0x06006179 RID: 24953 RVA: 0x0026BFE0 File Offset: 0x0026A1E0
+	// Token: 0x0600619A RID: 24986 RVA: 0x0026D360 File Offset: 0x0026B560
 	public override bool OnLockResponseLocal(bool _success, PooledBinaryReader _brServerContext, ushort _channel)
 	{
 		LocalPlayerUI uiforPrimaryPlayer = LocalPlayerUI.GetUIForPrimaryPlayer();
@@ -612,66 +612,66 @@ public class TileEntityPowered : TileEntity, IPowered
 		return true;
 	}
 
-	// Token: 0x04004C78 RID: 19576
+	// Token: 0x04004C8B RID: 19595
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public const int ver = 1;
 
-	// Token: 0x04004C79 RID: 19577
+	// Token: 0x04004C8C RID: 19596
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool wiresDirty;
 
-	// Token: 0x04004C7A RID: 19578
+	// Token: 0x04004C8D RID: 19597
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool isPlayerPlaced;
 
-	// Token: 0x04004C7B RID: 19579
+	// Token: 0x04004C8E RID: 19598
 	public PowerItem.PowerItemTypes PowerItemType = PowerItem.PowerItemTypes.Consumer;
 
-	// Token: 0x04004C7C RID: 19580
+	// Token: 0x04004C8F RID: 19599
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public PowerItem PowerItem;
 
-	// Token: 0x04004C7D RID: 19581
+	// Token: 0x04004C90 RID: 19600
 	public Vector3 WireOffset = Vector3.zero;
 
-	// Token: 0x04004C7E RID: 19582
+	// Token: 0x04004C91 RID: 19601
 	public float CenteredPitch;
 
-	// Token: 0x04004C7F RID: 19583
+	// Token: 0x04004C92 RID: 19602
 	public float CenteredYaw;
 
-	// Token: 0x04004C80 RID: 19584
+	// Token: 0x04004C93 RID: 19603
 	public string WindowGroupToOpen = string.Empty;
 
-	// Token: 0x04004C81 RID: 19585
+	// Token: 0x04004C94 RID: 19604
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool needBlockData;
 
-	// Token: 0x04004C82 RID: 19586
+	// Token: 0x04004C95 RID: 19605
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int requiredPower;
 
-	// Token: 0x04004C83 RID: 19587
+	// Token: 0x04004C96 RID: 19606
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isPowered;
 
-	// Token: 0x04004C84 RID: 19588
+	// Token: 0x04004C97 RID: 19607
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Transform blockTransform;
 
-	// Token: 0x04004C85 RID: 19589
+	// Token: 0x04004C98 RID: 19608
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<IWireNode> currentWireNodes = new List<IWireNode>();
 
-	// Token: 0x04004C86 RID: 19590
+	// Token: 0x04004C99 RID: 19609
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<Vector3i> wireDataList = new List<Vector3i>();
 
-	// Token: 0x04004C87 RID: 19591
+	// Token: 0x04004C9A RID: 19610
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool activateDirty;
 
-	// Token: 0x04004C88 RID: 19592
+	// Token: 0x04004C9B RID: 19611
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i parentPosition = new Vector3i(-9999, -9999, -9999);
 }

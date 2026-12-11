@@ -2,13 +2,13 @@
 
 namespace Platform.XBL.Save.MasterFileTable.V04
 {
-	// Token: 0x02001CCF RID: 7375
+	// Token: 0x02001CE3 RID: 7395
 	[Flags]
 	public enum NodeAttributes : uint
 	{
-		// Token: 0x0400A5C8 RID: 42440
+		// Token: 0x0400A63B RID: 42555
 		None = 0U,
-		// Token: 0x0400A5C9 RID: 42441
+		// Token: 0x0400A63C RID: 42556
 		Directory = 1U
 	}
 }

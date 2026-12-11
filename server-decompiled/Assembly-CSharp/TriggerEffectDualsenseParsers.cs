@@ -3,11 +3,11 @@ using System.Globalization;
 using System.Xml.Linq;
 using UnityEngine;
 
-// Token: 0x02000D35 RID: 3381
+// Token: 0x02000D36 RID: 3382
 [PublicizedFrom(EAccessModifier.Internal)]
 public static class TriggerEffectDualsenseParsers
 {
-	// Token: 0x06006671 RID: 26225 RVA: 0x002881B4 File Offset: 0x002863B4
+	// Token: 0x06006692 RID: 26258 RVA: 0x00289544 File Offset: 0x00287744
 	public static bool ParseWeaponEffects(string effectType, XElement elementTriggerEffect, string name, out byte[] strengths, out TriggerEffectManager.EffectDualsense effectTypeDualsense, out byte frequency, out byte strength, out byte position, out byte endPosition, out byte amplitude)
 	{
 		effectTypeDualsense = TriggerEffectManager.EffectDualsense.Off;
@@ -26,7 +26,7 @@ public static class TriggerEffectDualsenseParsers
 		return TriggerEffectDualsenseParsers.ParseStartEndPosition(effectType, elementTriggerEffect, name, out position, out endPosition) && TriggerEffectDualsenseParsers.ParseStrength(effectType, elementTriggerEffect, name, out strength);
 	}
 
-	// Token: 0x06006672 RID: 26226 RVA: 0x00288230 File Offset: 0x00286430
+	// Token: 0x06006693 RID: 26259 RVA: 0x002895C0 File Offset: 0x002877C0
 	public static bool ParseStrength(string effectType, XElement elementTriggerEffect, string name, out byte strength)
 	{
 		string text;
@@ -49,7 +49,7 @@ public static class TriggerEffectDualsenseParsers
 		return true;
 	}
 
-	// Token: 0x06006673 RID: 26227 RVA: 0x00288300 File Offset: 0x00286500
+	// Token: 0x06006694 RID: 26260 RVA: 0x00289690 File Offset: 0x00287890
 	public static bool ParseStartEndPosition(string effectType, XElement elementTriggerEffect, string name, out byte startPosition, out byte endPosition)
 	{
 		string text;
@@ -93,7 +93,7 @@ public static class TriggerEffectDualsenseParsers
 		return true;
 	}
 
-	// Token: 0x06006674 RID: 26228 RVA: 0x002884A8 File Offset: 0x002866A8
+	// Token: 0x06006695 RID: 26261 RVA: 0x00289838 File Offset: 0x00287A38
 	public static bool ParseStartEndStrengths(string effectType, XElement elementTriggerEffect, string name, out byte startStrength, out byte endStrength)
 	{
 		string text;
@@ -137,7 +137,7 @@ public static class TriggerEffectDualsenseParsers
 		return true;
 	}
 
-	// Token: 0x06006675 RID: 26229 RVA: 0x00288650 File Offset: 0x00286850
+	// Token: 0x06006696 RID: 26262 RVA: 0x002899E0 File Offset: 0x00287BE0
 	public static bool ParsePosition(string effectType, XElement elementTriggerEffect, string name, out byte position)
 	{
 		string text;
@@ -160,7 +160,7 @@ public static class TriggerEffectDualsenseParsers
 		return true;
 	}
 
-	// Token: 0x06006676 RID: 26230 RVA: 0x00288720 File Offset: 0x00286920
+	// Token: 0x06006697 RID: 26263 RVA: 0x00289AB0 File Offset: 0x00287CB0
 	public static bool ParseAmplitude(string effectType, XElement elementTriggerEffect, string name, out byte amplitude)
 	{
 		string text;
@@ -183,7 +183,7 @@ public static class TriggerEffectDualsenseParsers
 		return true;
 	}
 
-	// Token: 0x06006677 RID: 26231 RVA: 0x002887EC File Offset: 0x002869EC
+	// Token: 0x06006698 RID: 26264 RVA: 0x00289B7C File Offset: 0x00287D7C
 	public static bool ParseFrequency(string effectType, XElement elementTriggerEffect, string name, out byte frequency)
 	{
 		string text;
@@ -201,7 +201,7 @@ public static class TriggerEffectDualsenseParsers
 		return true;
 	}
 
-	// Token: 0x06006678 RID: 26232 RVA: 0x00288880 File Offset: 0x00286A80
+	// Token: 0x06006699 RID: 26265 RVA: 0x00289C10 File Offset: 0x00287E10
 	public static bool ParseEffectStrengths(string effectType, XElement elementTriggerEffect, string name, out byte[] strengths)
 	{
 		string text;

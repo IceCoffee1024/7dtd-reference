@@ -3,10 +3,10 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Token: 0x02001276 RID: 4726
+// Token: 0x0200127B RID: 4731
 public class LaunchSceneScript : MonoBehaviour
 {
-	// Token: 0x060095F6 RID: 38390 RVA: 0x0038A90E File Offset: 0x00388B0E
+	// Token: 0x0600962B RID: 38443 RVA: 0x0038CBCA File Offset: 0x0038ADCA
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Awake()
 	{
@@ -14,7 +14,7 @@ public class LaunchSceneScript : MonoBehaviour
 		base.StartCoroutine(this.GoToNextSceneCo());
 	}
 
-	// Token: 0x060095F7 RID: 38391 RVA: 0x0038A923 File Offset: 0x00388B23
+	// Token: 0x0600962C RID: 38444 RVA: 0x0038CBDF File Offset: 0x0038ADDF
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator GoToNextSceneCo()
 	{
@@ -52,20 +52,20 @@ public class LaunchSceneScript : MonoBehaviour
 		yield break;
 	}
 
-	// Token: 0x0400705F RID: 28767
+	// Token: 0x04007081 RID: 28801
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const string MainSceneName = "SceneGame";
 
-	// Token: 0x04007060 RID: 28768
+	// Token: 0x04007082 RID: 28802
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const string SplashSceneName = "SceneSplash";
 
-	// Token: 0x04007061 RID: 28769
+	// Token: 0x04007083 RID: 28803
 	public UIPanel fadeInUIPanel;
 
-	// Token: 0x04007062 RID: 28770
+	// Token: 0x04007084 RID: 28804
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float fadeInDuration = 0.6f;

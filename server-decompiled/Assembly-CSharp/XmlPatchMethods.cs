@@ -7,12 +7,12 @@ using System.Xml;
 using System.Xml.Linq;
 using UnityEngine.Scripting;
 
-// Token: 0x0200153C RID: 5436
+// Token: 0x02001541 RID: 5441
 [Preserve]
 [XmlPatchMethodsClass]
 public static class XmlPatchMethods
 {
-	// Token: 0x0600AA6D RID: 43629 RVA: 0x003F6344 File Offset: 0x003F4544
+	// Token: 0x0600AAA6 RID: 43686 RVA: 0x003F8B20 File Offset: 0x003F6D20
 	[XmlPatchMethod("append")]
 	public static int AppendByXPath(XmlFile _targetFile, string _xpath, XElement _patchSourceElement, XmlFile _patchFile, Mod _patchingMod = null)
 	{
@@ -81,7 +81,7 @@ public static class XmlPatchMethods
 		return _targetFile.ClearXpathResults();
 	}
 
-	// Token: 0x0600AA6E RID: 43630 RVA: 0x003F6560 File Offset: 0x003F4760
+	// Token: 0x0600AAA7 RID: 43687 RVA: 0x003F8D3C File Offset: 0x003F6F3C
 	[XmlPatchMethod("prepend")]
 	public static int PrependByXPath(XmlFile _targetFile, string _xpath, XElement _patchSourceElement, XmlFile _patchFile, Mod _patchingMod = null)
 	{
@@ -149,7 +149,7 @@ public static class XmlPatchMethods
 		return _targetFile.ClearXpathResults();
 	}
 
-	// Token: 0x0600AA6F RID: 43631 RVA: 0x003F677C File Offset: 0x003F497C
+	// Token: 0x0600AAA8 RID: 43688 RVA: 0x003F8F58 File Offset: 0x003F7158
 	[XmlPatchMethod("insertAfter")]
 	public static int InsertAfterByXPath(XmlFile _targetFile, string _xpath, XElement _patchSourceElement, XmlFile _patchFile, Mod _patchingMod = null)
 	{
@@ -178,7 +178,7 @@ public static class XmlPatchMethods
 		return _targetFile.ClearXpathResults();
 	}
 
-	// Token: 0x0600AA70 RID: 43632 RVA: 0x003F6850 File Offset: 0x003F4A50
+	// Token: 0x0600AAA9 RID: 43689 RVA: 0x003F902C File Offset: 0x003F722C
 	[XmlPatchMethod("insertBefore")]
 	public static int InsertBeforeByXPath(XmlFile _targetFile, string _xpath, XElement _patchSourceElement, XmlFile _patchFile, Mod _patchingMod = null)
 	{
@@ -207,7 +207,7 @@ public static class XmlPatchMethods
 		return _targetFile.ClearXpathResults();
 	}
 
-	// Token: 0x0600AA71 RID: 43633 RVA: 0x003F6920 File Offset: 0x003F4B20
+	// Token: 0x0600AAAA RID: 43690 RVA: 0x003F90FC File Offset: 0x003F72FC
 	[XmlPatchMethod("remove")]
 	public static int RemoveByXPath(XmlFile _targetFile, string _xpath, XElement _patchSourceElement, XmlFile _patchFile, Mod _patchingMod = null)
 	{
@@ -240,7 +240,7 @@ public static class XmlPatchMethods
 		return _targetFile.ClearXpathResults();
 	}
 
-	// Token: 0x0600AA72 RID: 43634 RVA: 0x003F6A5C File Offset: 0x003F4C5C
+	// Token: 0x0600AAAB RID: 43691 RVA: 0x003F9238 File Offset: 0x003F7438
 	[XmlPatchMethod("set")]
 	public static int SetByXPath(XmlFile _targetFile, string _xpath, XElement _patchSourceElement, XmlFile _patchFile, Mod _patchingMod = null)
 	{
@@ -304,7 +304,7 @@ public static class XmlPatchMethods
 		return _targetFile.ClearXpathResults();
 	}
 
-	// Token: 0x0600AA73 RID: 43635 RVA: 0x003F6C70 File Offset: 0x003F4E70
+	// Token: 0x0600AAAC RID: 43692 RVA: 0x003F944C File Offset: 0x003F764C
 	[XmlPatchMethod("setattribute")]
 	public static int SetAttributeByXPath(XmlFile _targetFile, string _xpath, XElement _patchSourceElement, XmlFile _patchFile, Mod _patchingMod)
 	{
@@ -342,7 +342,7 @@ public static class XmlPatchMethods
 		return _targetFile.ClearXpathResults();
 	}
 
-	// Token: 0x0600AA74 RID: 43636 RVA: 0x003F6DC8 File Offset: 0x003F4FC8
+	// Token: 0x0600AAAD RID: 43693 RVA: 0x003F95A4 File Offset: 0x003F77A4
 	[XmlPatchMethod("removeattribute")]
 	public static int RemoveAttributeByXPath(XmlFile _targetFile, string _xpath, XElement _patchSourceElement, XmlFile _patchFile, Mod _patchingMod = null)
 	{
@@ -373,7 +373,7 @@ public static class XmlPatchMethods
 		return _targetFile.ClearXpathResults();
 	}
 
-	// Token: 0x0600AA75 RID: 43637 RVA: 0x003F6EAC File Offset: 0x003F50AC
+	// Token: 0x0600AAAE RID: 43694 RVA: 0x003F9688 File Offset: 0x003F7888
 	[XmlPatchMethod("csv")]
 	public static int CsvOperationsByXPath(XmlFile _targetFile, string _xpath, XElement _patchSourceElement, XmlFile _patchFile, Mod _patchingMod = null)
 	{
@@ -551,7 +551,7 @@ public static class XmlPatchMethods
 		return _targetFile.ClearXpathResults();
 	}
 
-	// Token: 0x0600AA76 RID: 43638 RVA: 0x003F7400 File Offset: 0x003F5600
+	// Token: 0x0600AAAF RID: 43695 RVA: 0x003F9BDC File Offset: 0x003F7DDC
 	[XmlPatchMethod("conditional", false)]
 	public static int Conditional(XmlFile _targetFile, string _xpath, XElement _patchSourceElement, XmlFile _patchFile, Mod _patchingMod = null)
 	{
@@ -571,7 +571,7 @@ public static class XmlPatchMethods
 		return 1;
 	}
 
-	// Token: 0x0600AA77 RID: 43639 RVA: 0x003F7478 File Offset: 0x003F5678
+	// Token: 0x0600AAB0 RID: 43696 RVA: 0x003F9C54 File Offset: 0x003F7E54
 	[XmlPatchMethod("include", false)]
 	public static int Include(XmlFile _targetFile, string _xpath, XElement _patchSourceElement, XmlFile _patchFile, Mod _patchingMod = null)
 	{
@@ -598,33 +598,32 @@ public static class XmlPatchMethods
 		}
 		catch (Exception ex)
 		{
-			Log.Error(string.Concat(new string[] { "XML loader: Patching '", _targetFile.Filename, "' from mod '", _patchingMod.Name, "' failed:" }));
-			Log.Exception(ex);
+			Log.Exception(ex, string.Concat(new string[] { "XML loader: Patching '", _targetFile.Filename, "' from mod '", _patchingMod.Name, "' failed:" }), "XMLPatch", new SdtdErrorCodes?(SdtdErrorCodes.XMLFailedToPatch));
 		}
 		return 0;
 	}
 
-	// Token: 0x0200153D RID: 5437
+	// Token: 0x02001542 RID: 5442
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum ECsvOperation
 	{
-		// Token: 0x04007DF9 RID: 32249
+		// Token: 0x04007E1D RID: 32285
 		Add,
-		// Token: 0x04007DFA RID: 32250
+		// Token: 0x04007E1E RID: 32286
 		Remove
 	}
 
-	// Token: 0x0200153E RID: 5438
+	// Token: 0x02001543 RID: 5443
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum EWildcardPositions
 	{
-		// Token: 0x04007DFC RID: 32252
+		// Token: 0x04007E20 RID: 32288
 		None,
-		// Token: 0x04007DFD RID: 32253
+		// Token: 0x04007E21 RID: 32289
 		Start,
-		// Token: 0x04007DFE RID: 32254
+		// Token: 0x04007E22 RID: 32290
 		End,
-		// Token: 0x04007DFF RID: 32255
+		// Token: 0x04007E23 RID: 32291
 		Both
 	}
 }

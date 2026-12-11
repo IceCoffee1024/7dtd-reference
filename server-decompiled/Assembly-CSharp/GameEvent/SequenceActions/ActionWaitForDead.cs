@@ -5,11 +5,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A33 RID: 6707
+	// Token: 0x02001A45 RID: 6725
 	[Preserve]
 	public class ActionWaitForDead : BaseAction
 	{
-		// Token: 0x0600CC5B RID: 52315 RVA: 0x004A9078 File Offset: 0x004A7278
+		// Token: 0x0600CCCB RID: 52427 RVA: 0x004AC3B0 File Offset: 0x004AA5B0
 		public override BaseAction.ActionCompleteStates OnPerformAction()
 		{
 			if (this.entityList == null)
@@ -67,14 +67,14 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.InComplete;
 		}
 
-		// Token: 0x0600CC5C RID: 52316 RVA: 0x004A919F File Offset: 0x004A739F
+		// Token: 0x0600CCCC RID: 52428 RVA: 0x004AC4D7 File Offset: 0x004AA6D7
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void OnReset()
 		{
 			this.entityList = null;
 		}
 
-		// Token: 0x0600CC5D RID: 52317 RVA: 0x004A91A8 File Offset: 0x004A73A8
+		// Token: 0x0600CCCD RID: 52429 RVA: 0x004AC4E0 File Offset: 0x004AA6E0
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -85,7 +85,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseInt(ActionWaitForDead.PropPhaseOnDespawn, ref this.phaseOnDespawn);
 		}
 
-		// Token: 0x0600CC5E RID: 52318 RVA: 0x004A91F5 File Offset: 0x004A73F5
+		// Token: 0x0600CCCE RID: 52430 RVA: 0x004AC52D File Offset: 0x004AA72D
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -96,27 +96,27 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009AEB RID: 39659
+		// Token: 0x04009B56 RID: 39766
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string targetGroup = "";
 
-		// Token: 0x04009AEC RID: 39660
+		// Token: 0x04009B57 RID: 39767
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public int phaseOnDespawn = -1;
 
-		// Token: 0x04009AED RID: 39661
+		// Token: 0x04009B58 RID: 39768
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropTargetGroup = "target_group";
 
-		// Token: 0x04009AEE RID: 39662
+		// Token: 0x04009B59 RID: 39769
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropPhaseOnDespawn = "phase_on_despawn";
 
-		// Token: 0x04009AEF RID: 39663
+		// Token: 0x04009B5A RID: 39770
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<EntityAlive> entityList;
 
-		// Token: 0x04009AF0 RID: 39664
+		// Token: 0x04009B5B RID: 39771
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float checkTime = 1f;
 	}

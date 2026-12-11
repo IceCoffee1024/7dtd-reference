@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x02000948 RID: 2376
+// Token: 0x02000949 RID: 2377
 public class PrefabCache
 {
-	// Token: 0x060044F2 RID: 17650 RVA: 0x001B41E0 File Offset: 0x001B23E0
+	// Token: 0x06004511 RID: 17681 RVA: 0x001B4B5C File Offset: 0x001B2D5C
 	public Prefab GetPrefabRotated(string _name, int _rotation, bool _applyMapping = true, bool _fixChildblocks = true, bool _allowMissingBlocks = false, bool _skipBlockData = false)
 	{
 		_rotation &= 3;
@@ -44,7 +44,7 @@ public class PrefabCache
 		return prefab2;
 	}
 
-	// Token: 0x060044F3 RID: 17651 RVA: 0x001B428C File Offset: 0x001B248C
+	// Token: 0x06004512 RID: 17682 RVA: 0x001B4C08 File Offset: 0x001B2E08
 	public Prefab GetPrefab(string _name, bool _applyMapping = true, bool _fixChildblocks = true, bool _allowMissingBlocks = false, bool _skipBlockData = false)
 	{
 		Dictionary<string, Prefab> dictionary = this.prefabCache;
@@ -72,7 +72,7 @@ public class PrefabCache
 		return prefab;
 	}
 
-	// Token: 0x060044F4 RID: 17652 RVA: 0x001B430C File Offset: 0x001B250C
+	// Token: 0x06004513 RID: 17683 RVA: 0x001B4C88 File Offset: 0x001B2E88
 	public void Clear()
 	{
 		Dictionary<string, Prefab> dictionary = this.prefabCache;
@@ -98,7 +98,7 @@ public class PrefabCache
 		}
 	}
 
-	// Token: 0x060044F5 RID: 17653 RVA: 0x001B4404 File Offset: 0x001B2604
+	// Token: 0x06004514 RID: 17684 RVA: 0x001B4D80 File Offset: 0x001B2F80
 	public void CalculateStats(out int basePrefabCount, out int rotatedPrefabsCount, out int basePrefabBytes, out int rotatedPrefabBytes)
 	{
 		Dictionary<string, Prefab> dictionary = this.prefabCache;
@@ -127,11 +127,11 @@ public class PrefabCache
 		}
 	}
 
-	// Token: 0x040037C4 RID: 14276
+	// Token: 0x040037D6 RID: 14294
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<string, Prefab> prefabCache = new Dictionary<string, Prefab>();
 
-	// Token: 0x040037C5 RID: 14277
+	// Token: 0x040037D7 RID: 14295
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<string, Prefab[]> prefabCacheRotations = new Dictionary<string, Prefab[]>();
 }

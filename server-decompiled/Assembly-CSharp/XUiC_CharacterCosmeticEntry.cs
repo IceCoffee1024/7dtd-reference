@@ -3,13 +3,13 @@ using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000EF8 RID: 3832
+// Token: 0x02000EFA RID: 3834
 [Preserve]
 public class XUiC_CharacterCosmeticEntry : XUiController
 {
-	// Token: 0x17000E2B RID: 3627
-	// (get) Token: 0x0600778A RID: 30602 RVA: 0x002D2190 File Offset: 0x002D0390
-	// (set) Token: 0x0600778B RID: 30603 RVA: 0x002D2198 File Offset: 0x002D0398
+	// Token: 0x17000E2D RID: 3629
+	// (get) Token: 0x060077AF RID: 30639 RVA: 0x002D37C8 File Offset: 0x002D19C8
+	// (set) Token: 0x060077B0 RID: 30640 RVA: 0x002D37D0 File Offset: 0x002D19D0
 	public ItemClass ItemClass
 	{
 		get
@@ -23,9 +23,9 @@ public class XUiC_CharacterCosmeticEntry : XUiController
 		}
 	}
 
-	// Token: 0x17000E2C RID: 3628
-	// (get) Token: 0x0600778C RID: 30604 RVA: 0x002D21A8 File Offset: 0x002D03A8
-	// (set) Token: 0x0600778D RID: 30605 RVA: 0x002D21B0 File Offset: 0x002D03B0
+	// Token: 0x17000E2E RID: 3630
+	// (get) Token: 0x060077B1 RID: 30641 RVA: 0x002D37E0 File Offset: 0x002D19E0
+	// (set) Token: 0x060077B2 RID: 30642 RVA: 0x002D37E8 File Offset: 0x002D19E8
 	public XUiC_CharacterCosmeticEntry.EntryTypes EntryType
 	{
 		get
@@ -39,9 +39,9 @@ public class XUiC_CharacterCosmeticEntry : XUiController
 		}
 	}
 
-	// Token: 0x17000E2D RID: 3629
-	// (get) Token: 0x0600778E RID: 30606 RVA: 0x002D21C0 File Offset: 0x002D03C0
-	// (set) Token: 0x0600778F RID: 30607 RVA: 0x002D21C8 File Offset: 0x002D03C8
+	// Token: 0x17000E2F RID: 3631
+	// (get) Token: 0x060077B3 RID: 30643 RVA: 0x002D37F8 File Offset: 0x002D19F8
+	// (set) Token: 0x060077B4 RID: 30644 RVA: 0x002D3800 File Offset: 0x002D1A00
 	public int Index
 	{
 		get
@@ -55,9 +55,9 @@ public class XUiC_CharacterCosmeticEntry : XUiController
 		}
 	}
 
-	// Token: 0x17000E2E RID: 3630
-	// (get) Token: 0x06007790 RID: 30608 RVA: 0x002D21D8 File Offset: 0x002D03D8
-	// (set) Token: 0x06007791 RID: 30609 RVA: 0x002D21E0 File Offset: 0x002D03E0
+	// Token: 0x17000E30 RID: 3632
+	// (get) Token: 0x060077B5 RID: 30645 RVA: 0x002D3810 File Offset: 0x002D1A10
+	// (set) Token: 0x060077B6 RID: 30646 RVA: 0x002D3818 File Offset: 0x002D1A18
 	public new bool Selected
 	{
 		get
@@ -70,7 +70,7 @@ public class XUiC_CharacterCosmeticEntry : XUiController
 		}
 	}
 
-	// Token: 0x06007792 RID: 30610 RVA: 0x002D21EC File Offset: 0x002D03EC
+	// Token: 0x060077B7 RID: 30647 RVA: 0x002D3824 File Offset: 0x002D1A24
 	public override void Init()
 	{
 		base.Init();
@@ -91,21 +91,21 @@ public class XUiC_CharacterCosmeticEntry : XUiController
 		}
 	}
 
-	// Token: 0x06007793 RID: 30611 RVA: 0x002D225E File Offset: 0x002D045E
+	// Token: 0x060077B8 RID: 30648 RVA: 0x002D3896 File Offset: 0x002D1A96
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.xui.PlayerEquipment.Equipment.CosmeticUnlocked += this.Equipment_CosmeticUnlocked;
 	}
 
-	// Token: 0x06007794 RID: 30612 RVA: 0x002D2287 File Offset: 0x002D0487
+	// Token: 0x060077B9 RID: 30649 RVA: 0x002D38BF File Offset: 0x002D1ABF
 	public override void OnClose()
 	{
 		base.OnClose();
 		this.xui.PlayerEquipment.Equipment.CosmeticUnlocked -= this.Equipment_CosmeticUnlocked;
 	}
 
-	// Token: 0x06007795 RID: 30613 RVA: 0x002D22B0 File Offset: 0x002D04B0
+	// Token: 0x060077BA RID: 30650 RVA: 0x002D38E8 File Offset: 0x002D1AE8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Equipment_CosmeticUnlocked(string itemName)
 	{
@@ -126,9 +126,9 @@ public class XUiC_CharacterCosmeticEntry : XUiController
 		}
 	}
 
-	// Token: 0x17000E2F RID: 3631
-	// (get) Token: 0x06007796 RID: 30614 RVA: 0x002D2306 File Offset: 0x002D0506
-	// (set) Token: 0x06007797 RID: 30615 RVA: 0x002D230E File Offset: 0x002D050E
+	// Token: 0x17000E31 RID: 3633
+	// (get) Token: 0x060077BB RID: 30651 RVA: 0x002D393E File Offset: 0x002D1B3E
+	// (set) Token: 0x060077BC RID: 30652 RVA: 0x002D3946 File Offset: 0x002D1B46
 	public Color32 SelectionBorderColor
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -147,9 +147,9 @@ public class XUiC_CharacterCosmeticEntry : XUiController
 		}
 	}
 
-	// Token: 0x17000E30 RID: 3632
-	// (get) Token: 0x06007798 RID: 30616 RVA: 0x002D232C File Offset: 0x002D052C
-	// (set) Token: 0x06007799 RID: 30617 RVA: 0x002D2334 File Offset: 0x002D0534
+	// Token: 0x17000E32 RID: 3634
+	// (get) Token: 0x060077BD RID: 30653 RVA: 0x002D3964 File Offset: 0x002D1B64
+	// (set) Token: 0x060077BE RID: 30654 RVA: 0x002D396C File Offset: 0x002D1B6C
 	public bool IsDragAndDrop
 	{
 		get
@@ -168,7 +168,7 @@ public class XUiC_CharacterCosmeticEntry : XUiController
 		}
 	}
 
-	// Token: 0x0600779A RID: 30618 RVA: 0x002D235C File Offset: 0x002D055C
+	// Token: 0x060077BF RID: 30655 RVA: 0x002D3994 File Offset: 0x002D1B94
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateBorderColor()
 	{
@@ -190,7 +190,7 @@ public class XUiC_CharacterCosmeticEntry : XUiController
 		this.SelectionBorderColor = this.backgroundColor;
 	}
 
-	// Token: 0x0600779B RID: 30619 RVA: 0x002D23B8 File Offset: 0x002D05B8
+	// Token: 0x060077C0 RID: 30656 RVA: 0x002D39F0 File Offset: 0x002D1BF0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnHovered(bool _isOver)
 	{
@@ -207,7 +207,7 @@ public class XUiC_CharacterCosmeticEntry : XUiController
 		}
 	}
 
-	// Token: 0x0600779C RID: 30620 RVA: 0x002D23F0 File Offset: 0x002D05F0
+	// Token: 0x060077C1 RID: 30657 RVA: 0x002D3A28 File Offset: 0x002D1C28
 	public override void Update(float _dt)
 	{
 		if (this.IsDirty)
@@ -220,7 +220,7 @@ public class XUiC_CharacterCosmeticEntry : XUiController
 		base.Update(_dt);
 	}
 
-	// Token: 0x0600779D RID: 30621 RVA: 0x002D2457 File Offset: 0x002D0657
+	// Token: 0x060077C2 RID: 30658 RVA: 0x002D3A8F File Offset: 0x002D1C8F
 	[return: TupleElementNames(new string[] { "isUnlocked", "set" })]
 	public ValueTuple<bool, EntitlementSetEnum> IsUnlocked()
 	{
@@ -235,8 +235,8 @@ public class XUiC_CharacterCosmeticEntry : XUiController
 		return this.xui.PlayerEquipment.Equipment.HasCosmeticUnlocked(this.itemClass);
 	}
 
-	// Token: 0x17000E31 RID: 3633
-	// (get) Token: 0x0600779E RID: 30622 RVA: 0x002D2494 File Offset: 0x002D0694
+	// Token: 0x17000E33 RID: 3635
+	// (get) Token: 0x060077C3 RID: 30659 RVA: 0x002D3ACC File Offset: 0x002D1CCC
 	public string Name
 	{
 		get
@@ -258,7 +258,7 @@ public class XUiC_CharacterCosmeticEntry : XUiController
 		}
 	}
 
-	// Token: 0x0600779F RID: 30623 RVA: 0x002D24F8 File Offset: 0x002D06F8
+	// Token: 0x060077C4 RID: 30660 RVA: 0x002D3B30 File Offset: 0x002D1D30
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -354,7 +354,7 @@ public class XUiC_CharacterCosmeticEntry : XUiController
 		return true;
 	}
 
-	// Token: 0x060077A0 RID: 30624 RVA: 0x002D26B4 File Offset: 0x002D08B4
+	// Token: 0x060077C5 RID: 30661 RVA: 0x002D3CEC File Offset: 0x002D1EEC
 	public override bool ParseAttribute(string _name, string _value)
 	{
 		if (_name == "select_color")
@@ -390,85 +390,85 @@ public class XUiC_CharacterCosmeticEntry : XUiController
 		return true;
 	}
 
-	// Token: 0x0400587D RID: 22653
+	// Token: 0x04005892 RID: 22674
 	public XUiC_CharacterCosmeticList Owner;
 
-	// Token: 0x0400587E RID: 22654
+	// Token: 0x04005893 RID: 22675
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemClass itemClass;
 
-	// Token: 0x0400587F RID: 22655
+	// Token: 0x04005894 RID: 22676
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_CharacterCosmeticEntry.EntryTypes entryType;
 
-	// Token: 0x04005880 RID: 22656
+	// Token: 0x04005895 RID: 22677
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int index = -1;
 
-	// Token: 0x04005881 RID: 22657
+	// Token: 0x04005896 RID: 22678
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool selected;
 
-	// Token: 0x04005882 RID: 22658
+	// Token: 0x04005897 RID: 22679
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isHovered;
 
-	// Token: 0x04005883 RID: 22659
+	// Token: 0x04005898 RID: 22680
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiV_Sprite itemIconSprite;
 
-	// Token: 0x04005884 RID: 22660
+	// Token: 0x04005899 RID: 22681
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiV_Texture backgroundTexture;
 
-	// Token: 0x04005885 RID: 22661
+	// Token: 0x0400589A RID: 22682
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Color32 selectionBorderColor;
 
-	// Token: 0x04005886 RID: 22662
+	// Token: 0x0400589B RID: 22683
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color32 selectColor = new Color32(byte.MaxValue, byte.MaxValue, byte.MaxValue, byte.MaxValue);
 
-	// Token: 0x04005887 RID: 22663
+	// Token: 0x0400589C RID: 22684
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color32 pressColor = new Color32(byte.MaxValue, byte.MaxValue, byte.MaxValue, byte.MaxValue);
 
-	// Token: 0x04005888 RID: 22664
+	// Token: 0x0400589D RID: 22685
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Color32 backgroundColor = new Color32(96, 96, 96, byte.MaxValue);
 
-	// Token: 0x04005889 RID: 22665
+	// Token: 0x0400589E RID: 22686
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Color32 lockedBackgroundColor = new Color32(48, 48, 48, byte.MaxValue);
 
-	// Token: 0x0400588A RID: 22666
+	// Token: 0x0400589F RID: 22687
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Color32 highlightColor = new Color32(222, 206, 163, byte.MaxValue);
 
-	// Token: 0x0400588B RID: 22667
+	// Token: 0x040058A0 RID: 22688
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Color32 holdingColor = new Color32(byte.MaxValue, 128, 0, byte.MaxValue);
 
-	// Token: 0x0400588C RID: 22668
+	// Token: 0x040058A1 RID: 22689
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isDragAndDrop;
 
-	// Token: 0x0400588D RID: 22669
+	// Token: 0x040058A2 RID: 22690
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor backgroundcolorFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x0400588E RID: 22670
+	// Token: 0x040058A3 RID: 22691
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor selectionbordercolorFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x02000EF9 RID: 3833
+	// Token: 0x02000EFB RID: 3835
 	public enum EntryTypes
 	{
-		// Token: 0x04005890 RID: 22672
+		// Token: 0x040058A5 RID: 22693
 		Item,
-		// Token: 0x04005891 RID: 22673
+		// Token: 0x040058A6 RID: 22694
 		Empty,
-		// Token: 0x04005892 RID: 22674
+		// Token: 0x040058A7 RID: 22695
 		Hide
 	}
 }

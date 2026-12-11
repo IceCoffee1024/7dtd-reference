@@ -8,10 +8,10 @@ using System.Text.RegularExpressions;
 using Platform;
 using UnityEngine;
 
-// Token: 0x02001434 RID: 5172
+// Token: 0x02001439 RID: 5177
 public static class GameIO
 {
-	// Token: 0x0600A1DA RID: 41434 RVA: 0x003CD11F File Offset: 0x003CB31F
+	// Token: 0x0600A213 RID: 41491 RVA: 0x003CF753 File Offset: 0x003CD953
 	public static SdFileInfo[] GetDirectory(string _path, string _pattern)
 	{
 		if (!SdDirectory.Exists(_path))
@@ -21,7 +21,7 @@ public static class GameIO
 		return new SdDirectoryInfo(_path).GetFiles(_pattern);
 	}
 
-	// Token: 0x0600A1DB RID: 41435 RVA: 0x003CD13C File Offset: 0x003CB33C
+	// Token: 0x0600A214 RID: 41492 RVA: 0x003CF770 File Offset: 0x003CD970
 	public static long FileSize(string _filePath)
 	{
 		SdFileInfo sdFileInfo = new SdFileInfo(_filePath);
@@ -32,19 +32,19 @@ public static class GameIO
 		return sdFileInfo.Length;
 	}
 
-	// Token: 0x0600A1DC RID: 41436 RVA: 0x003CD161 File Offset: 0x003CB361
+	// Token: 0x0600A215 RID: 41493 RVA: 0x003CF795 File Offset: 0x003CD995
 	public static string GetNormalizedPath(string _path)
 	{
 		return Path.GetFullPath(_path).TrimEnd(GameIO.pathTrimCharacters);
 	}
 
-	// Token: 0x0600A1DD RID: 41437 RVA: 0x003CD173 File Offset: 0x003CB373
+	// Token: 0x0600A216 RID: 41494 RVA: 0x003CF7A7 File Offset: 0x003CD9A7
 	public static bool PathsEquals(string _path1, string _path2, bool _ignoreCase)
 	{
 		return string.Equals(GameIO.GetNormalizedPath(_path1), GameIO.GetNormalizedPath(_path2), _ignoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal);
 	}
 
-	// Token: 0x0600A1DE RID: 41438 RVA: 0x003CD190 File Offset: 0x003CB390
+	// Token: 0x0600A217 RID: 41495 RVA: 0x003CF7C4 File Offset: 0x003CD9C4
 	public static string GetFileExtension(string _filename)
 	{
 		int num;
@@ -55,7 +55,7 @@ public static class GameIO
 		return _filename;
 	}
 
-	// Token: 0x0600A1DF RID: 41439 RVA: 0x003CD1BC File Offset: 0x003CB3BC
+	// Token: 0x0600A218 RID: 41496 RVA: 0x003CF7F0 File Offset: 0x003CD9F0
 	public static string RemoveFileExtension(string _filename)
 	{
 		int num;
@@ -66,7 +66,7 @@ public static class GameIO
 		return _filename;
 	}
 
-	// Token: 0x0600A1E0 RID: 41440 RVA: 0x003CD1E9 File Offset: 0x003CB3E9
+	// Token: 0x0600A219 RID: 41497 RVA: 0x003CF81D File Offset: 0x003CDA1D
 	public static string RemoveExtension(string _filename, string _extension)
 	{
 		if (_filename.Length > _extension.Length && _filename.EndsWith(_extension, StringComparison.InvariantCultureIgnoreCase))
@@ -76,7 +76,7 @@ public static class GameIO
 		return _filename;
 	}
 
-	// Token: 0x0600A1E1 RID: 41441 RVA: 0x003CD21C File Offset: 0x003CB41C
+	// Token: 0x0600A21A RID: 41498 RVA: 0x003CF850 File Offset: 0x003CDA50
 	public static string GetFilenameFromPath(string _filepath)
 	{
 		int num = _filepath.LastIndexOfAny(GameIO.ResourcePathSeparators);
@@ -87,7 +87,7 @@ public static class GameIO
 		return _filepath;
 	}
 
-	// Token: 0x0600A1E2 RID: 41442 RVA: 0x003CD250 File Offset: 0x003CB450
+	// Token: 0x0600A21B RID: 41499 RVA: 0x003CF884 File Offset: 0x003CDA84
 	public static string GetFilenameFromPathWithoutExtension(string _filepath)
 	{
 		int num = _filepath.LastIndexOfAny(GameIO.ResourcePathSeparators);
@@ -111,7 +111,7 @@ public static class GameIO
 		return _filepath;
 	}
 
-	// Token: 0x0600A1E3 RID: 41443 RVA: 0x003CD2B0 File Offset: 0x003CB4B0
+	// Token: 0x0600A21C RID: 41500 RVA: 0x003CF8E4 File Offset: 0x003CDAE4
 	public static string GetDirectoryFromPath(string _filepath)
 	{
 		int num = _filepath.LastIndexOf('/');
@@ -122,13 +122,13 @@ public static class GameIO
 		return _filepath;
 	}
 
-	// Token: 0x0600A1E4 RID: 41444 RVA: 0x003CD2DE File Offset: 0x003CB4DE
+	// Token: 0x0600A21D RID: 41501 RVA: 0x003CF912 File Offset: 0x003CDB12
 	public static long GetDirectorySize(string _filepath, bool recursive = true)
 	{
 		return GameIO.GetDirectorySize(new SdDirectoryInfo(_filepath), recursive);
 	}
 
-	// Token: 0x0600A1E5 RID: 41445 RVA: 0x003CD2EC File Offset: 0x003CB4EC
+	// Token: 0x0600A21E RID: 41502 RVA: 0x003CF920 File Offset: 0x003CDB20
 	public static long GetDirectorySize(SdDirectoryInfo directoryInfo, bool recursive = true)
 	{
 		long num = 0L;
@@ -150,13 +150,13 @@ public static class GameIO
 		return num;
 	}
 
-	// Token: 0x0600A1E6 RID: 41446 RVA: 0x003CD357 File Offset: 0x003CB557
+	// Token: 0x0600A21F RID: 41503 RVA: 0x003CF98B File Offset: 0x003CDB8B
 	public static string GetGameDir(string _relDir)
 	{
 		return GameIO.GetApplicationPath() + "/" + _relDir;
 	}
 
-	// Token: 0x0600A1E7 RID: 41447 RVA: 0x003CD36C File Offset: 0x003CB56C
+	// Token: 0x0600A220 RID: 41504 RVA: 0x003CF9A0 File Offset: 0x003CDBA0
 	public static string GetApplicationPath()
 	{
 		if (GameIO.m_ApplicationPath == null)
@@ -195,7 +195,7 @@ public static class GameIO
 		return GameIO.m_ApplicationPath;
 	}
 
-	// Token: 0x0600A1E8 RID: 41448 RVA: 0x003CD3CF File Offset: 0x003CB5CF
+	// Token: 0x0600A221 RID: 41505 RVA: 0x003CFA03 File Offset: 0x003CDC03
 	public static string GetGamePath()
 	{
 		if (GameIO.m_UnityRuntimePlatform != RuntimePlatform.OSXPlayer && GameIO.m_UnityRuntimePlatform != RuntimePlatform.OSXServer)
@@ -205,13 +205,13 @@ public static class GameIO
 		return GameIO.m_UnityDataPath + "/../..";
 	}
 
-	// Token: 0x0600A1E9 RID: 41449 RVA: 0x003CD401 File Offset: 0x003CB601
+	// Token: 0x0600A222 RID: 41506 RVA: 0x003CFA35 File Offset: 0x003CDC35
 	public static string GetGameExecutablePath()
 	{
 		return GameIO.GetGamePath() + "/" + GameIO.GetGameExecutableName();
 	}
 
-	// Token: 0x0600A1EA RID: 41450 RVA: 0x003CD418 File Offset: 0x003CB618
+	// Token: 0x0600A223 RID: 41507 RVA: 0x003CFA4C File Offset: 0x003CDC4C
 	public static string GetGameExecutableName()
 	{
 		RuntimePlatform unityRuntimePlatform = GameIO.m_UnityRuntimePlatform;
@@ -260,13 +260,13 @@ public static class GameIO
 		throw new ArgumentOutOfRangeException("m_UnityRuntimePlatform");
 	}
 
-	// Token: 0x0600A1EB RID: 41451 RVA: 0x003CD552 File Offset: 0x003CB752
+	// Token: 0x0600A224 RID: 41508 RVA: 0x003CFB86 File Offset: 0x003CDD86
 	public static string GetLauncherExecutablePath()
 	{
 		return GameIO.GetGamePath() + "/" + GameIO.GetLauncherExecutableName();
 	}
 
-	// Token: 0x0600A1EC RID: 41452 RVA: 0x003CD568 File Offset: 0x003CB768
+	// Token: 0x0600A225 RID: 41509 RVA: 0x003CFB9C File Offset: 0x003CDD9C
 	public static string GetLauncherExecutableName()
 	{
 		RuntimePlatform unityRuntimePlatform = GameIO.m_UnityRuntimePlatform;
@@ -315,7 +315,7 @@ public static class GameIO
 		throw new ArgumentOutOfRangeException("m_UnityRuntimePlatform");
 	}
 
-	// Token: 0x0600A1ED RID: 41453 RVA: 0x003CD6A4 File Offset: 0x003CB8A4
+	// Token: 0x0600A226 RID: 41510 RVA: 0x003CFCD8 File Offset: 0x003CDED8
 	public static string GetApplicationScratchPath()
 	{
 		if (GameIO.m_ApplicationScratchPath == null)
@@ -354,13 +354,13 @@ public static class GameIO
 		return GameIO.m_ApplicationScratchPath;
 	}
 
-	// Token: 0x0600A1EE RID: 41454 RVA: 0x003CD710 File Offset: 0x003CB910
+	// Token: 0x0600A227 RID: 41511 RVA: 0x003CFD44 File Offset: 0x003CDF44
 	public static string GetApplicationTempPath()
 	{
 		return PlatformApplicationManager.Application.temporaryCachePath;
 	}
 
-	// Token: 0x0600A1EF RID: 41455 RVA: 0x003CD71C File Offset: 0x003CB91C
+	// Token: 0x0600A228 RID: 41512 RVA: 0x003CFD50 File Offset: 0x003CDF50
 	public static IEnumerator PrecacheFile(string _path, int _doYieldEveryMs = -1, Action<float, long, long> _statusUpdateHandler = null)
 	{
 		if (!SdFile.Exists(_path))
@@ -375,8 +375,7 @@ public static class GameIO
 		}
 		catch (Exception ex)
 		{
-			Log.Error("Precaching file failed");
-			Log.Exception(ex);
+			Log.Exception(ex, "Precaching file failed", "GameIO", new SdtdErrorCodes?(SdtdErrorCodes.FileReadError));
 			yield break;
 		}
 		byte[] buf = new byte[16384];
@@ -399,16 +398,14 @@ public static class GameIO
 			}
 			catch (Exception ex2)
 			{
-				Log.Error("Precaching file failed");
-				Log.Exception(ex2);
+				Log.Exception(ex2, "Precaching file failed", "GameIO", new SdtdErrorCodes?(SdtdErrorCodes.FileReadError));
 				try
 				{
 					fs.Dispose();
 				}
 				catch (Exception ex3)
 				{
-					Log.Error("Failed disposing filestream");
-					Log.Exception(ex3);
+					Log.Exception(ex3, "Failed disposing filestream", "GameIO", new SdtdErrorCodes?(SdtdErrorCodes.StreamDisposeFailed));
 				}
 				yield break;
 			}
@@ -418,7 +415,7 @@ public static class GameIO
 		yield break;
 	}
 
-	// Token: 0x0600A1F0 RID: 41456 RVA: 0x003CD73C File Offset: 0x003CB93C
+	// Token: 0x0600A229 RID: 41513 RVA: 0x003CFD70 File Offset: 0x003CDF70
 	public static string GetDocumentPath()
 	{
 		RuntimePlatform unityRuntimePlatform = GameIO.m_UnityRuntimePlatform;
@@ -497,13 +494,13 @@ public static class GameIO
 		return null;
 	}
 
-	// Token: 0x0600A1F1 RID: 41457 RVA: 0x003CD7FD File Offset: 0x003CB9FD
+	// Token: 0x0600A22A RID: 41514 RVA: 0x003CFE31 File Offset: 0x003CE031
 	public static string GetDefaultPersistentDataPath()
 	{
 		return GameIO.GetDocumentPath() + "/" + "7 Days To Die".Replace(" ", "");
 	}
 
-	// Token: 0x0600A1F2 RID: 41458 RVA: 0x003CD824 File Offset: 0x003CBA24
+	// Token: 0x0600A22B RID: 41515 RVA: 0x003CFE58 File Offset: 0x003CE058
 	public static void InitializeUserDataPaths(string _rootPathOverride = null)
 	{
 		string text = GameIO.GetDefaultPersistentDataPath();
@@ -526,7 +523,7 @@ public static class GameIO
 		GameIO.<InitializeUserDataPaths>g__PopulateCache|36_0(UserDataStorageType.Roaming, text2);
 	}
 
-	// Token: 0x0600A1F3 RID: 41459 RVA: 0x003CD8D1 File Offset: 0x003CBAD1
+	// Token: 0x0600A22C RID: 41516 RVA: 0x003CFF05 File Offset: 0x003CE105
 	public static bool IsRoamingUserDataPath(string _path)
 	{
 		if (GameIO.m_isRoamingPathRegex == null)
@@ -536,7 +533,7 @@ public static class GameIO
 		return GameIO.m_isRoamingPathRegex.IsMatch(_path);
 	}
 
-	// Token: 0x0600A1F4 RID: 41460 RVA: 0x003CD8F0 File Offset: 0x003CBAF0
+	// Token: 0x0600A22D RID: 41517 RVA: 0x003CFF24 File Offset: 0x003CE124
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string GetCachedUserDataPath(UserDataStorageType _storage, string _folder = "")
 	{
@@ -547,7 +544,7 @@ public static class GameIO
 		return GameIO.m_cachedUserDataPaths[new ValueTuple<UserDataStorageType, string>(_storage, _folder)];
 	}
 
-	// Token: 0x0600A1F5 RID: 41461 RVA: 0x003CD918 File Offset: 0x003CBB18
+	// Token: 0x0600A22E RID: 41518 RVA: 0x003CFF4C File Offset: 0x003CE14C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string GetDefaultUserGameDataPath(string _folder = "")
 	{
@@ -560,7 +557,7 @@ public static class GameIO
 		return GameIO.GetUserGameDataPath(PlatformManager.MultiPlatform.UserDataRoaming.DefaultSaveStorage, _folder);
 	}
 
-	// Token: 0x0600A1F6 RID: 41462 RVA: 0x003CD95C File Offset: 0x003CBB5C
+	// Token: 0x0600A22F RID: 41519 RVA: 0x003CFF90 File Offset: 0x003CE190
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string GetUserGameDataPath(UserDataStorageType _storage, string _folder = "")
 	{
@@ -581,55 +578,55 @@ public static class GameIO
 		return GameIO.GetCachedUserDataPath(_storage, _folder);
 	}
 
-	// Token: 0x0600A1F7 RID: 41463 RVA: 0x003CD9C2 File Offset: 0x003CBBC2
+	// Token: 0x0600A230 RID: 41520 RVA: 0x003CFFF6 File Offset: 0x003CE1F6
 	public static string GetDeviceLocalUserGameDataDir()
 	{
 		return GameIO.GetUserGameDataPath(UserDataStorageType.DeviceLocal, "");
 	}
 
-	// Token: 0x0600A1F8 RID: 41464 RVA: 0x003CD9CF File Offset: 0x003CBBCF
+	// Token: 0x0600A231 RID: 41521 RVA: 0x003D0003 File Offset: 0x003CE203
 	public static string GetRoamingUserGameDataDir()
 	{
 		return GameIO.GetUserGameDataPath(UserDataStorageType.Roaming, "");
 	}
 
-	// Token: 0x0600A1F9 RID: 41465 RVA: 0x003CD9DC File Offset: 0x003CBBDC
+	// Token: 0x0600A232 RID: 41522 RVA: 0x003D0010 File Offset: 0x003CE210
 	public static string GetUserGameDataDir()
 	{
 		return GameIO.GetDefaultUserGameDataPath("");
 	}
 
-	// Token: 0x0600A1FA RID: 41466 RVA: 0x003CD9E8 File Offset: 0x003CBBE8
+	// Token: 0x0600A233 RID: 41523 RVA: 0x003D001C File Offset: 0x003CE21C
 	public static string GetUserGameDataDir(UserDataStorageType _storage)
 	{
 		return GameIO.GetUserGameDataPath(_storage, "");
 	}
 
-	// Token: 0x0600A1FB RID: 41467 RVA: 0x003CD9F5 File Offset: 0x003CBBF5
+	// Token: 0x0600A234 RID: 41524 RVA: 0x003D0029 File Offset: 0x003CE229
 	public static string GetSaveGameRootDir()
 	{
 		return GameIO.GetDefaultUserGameDataPath("Saves");
 	}
 
-	// Token: 0x0600A1FC RID: 41468 RVA: 0x003CDA01 File Offset: 0x003CBC01
+	// Token: 0x0600A235 RID: 41525 RVA: 0x003D0035 File Offset: 0x003CE235
 	public static string GetSaveGameRootDir(UserDataStorageType _storage)
 	{
 		return GameIO.GetUserGameDataPath(_storage, "Saves");
 	}
 
-	// Token: 0x0600A1FD RID: 41469 RVA: 0x003CDA0E File Offset: 0x003CBC0E
+	// Token: 0x0600A236 RID: 41526 RVA: 0x003D0042 File Offset: 0x003CE242
 	public static string GetSaveGameDir(string _worldName, UserDataStorageType _storage)
 	{
 		return GameIO.GetSaveGameRootDir(_storage) + "/" + _worldName;
 	}
 
-	// Token: 0x0600A1FE RID: 41470 RVA: 0x003CDA21 File Offset: 0x003CBC21
+	// Token: 0x0600A237 RID: 41527 RVA: 0x003D0055 File Offset: 0x003CE255
 	public static string GetSaveGameDir(string _worldName, string _gameName, UserDataStorageType _storage)
 	{
 		return GameIO.GetSaveGameDir(_worldName, _storage) + "/" + _gameName;
 	}
 
-	// Token: 0x0600A1FF RID: 41471 RVA: 0x003CDA35 File Offset: 0x003CBC35
+	// Token: 0x0600A238 RID: 41528 RVA: 0x003D0069 File Offset: 0x003CE269
 	public static IEnumerable<string> GetSaveGameDirs(string _worldName)
 	{
 		if (PlatformManager.MultiPlatform.UserDataRoaming.IsSupported)
@@ -647,19 +644,19 @@ public static class GameIO
 		yield break;
 	}
 
-	// Token: 0x0600A200 RID: 41472 RVA: 0x003CDA45 File Offset: 0x003CBC45
+	// Token: 0x0600A239 RID: 41529 RVA: 0x003D0079 File Offset: 0x003CE279
 	public static string GetSaveGameDir()
 	{
 		return GameIO.GetSaveGameDir(GamePrefs.GetString(EnumGamePrefs.GameWorld), GamePrefs.GetString(EnumGamePrefs.GameName), (UserDataStorageType)GamePrefs.GetInt(EnumGamePrefs.GameSaveStorageType));
 	}
 
-	// Token: 0x0600A201 RID: 41473 RVA: 0x003CDA64 File Offset: 0x003CBC64
+	// Token: 0x0600A23A RID: 41530 RVA: 0x003D0098 File Offset: 0x003CE298
 	public static string GetSaveGameLocalRootDir(UserDataStorageType _storage)
 	{
 		return GameIO.GetUserGameDataPath(_storage, "SavesLocal");
 	}
 
-	// Token: 0x0600A202 RID: 41474 RVA: 0x003CDA74 File Offset: 0x003CBC74
+	// Token: 0x0600A23B RID: 41531 RVA: 0x003D00A8 File Offset: 0x003CE2A8
 	public static void SetSaveGameLocalGuid(string _guid)
 	{
 		GamePrefs.Set(EnumGamePrefs.GameGuidClient, _guid);
@@ -680,7 +677,7 @@ public static class GameIO
 		GamePrefs.Set(EnumGamePrefs.GameSaveStorageType, 1);
 	}
 
-	// Token: 0x0600A203 RID: 41475 RVA: 0x003CDAD8 File Offset: 0x003CBCD8
+	// Token: 0x0600A23C RID: 41532 RVA: 0x003D010C File Offset: 0x003CE30C
 	public static string GetSaveGameLocalDir()
 	{
 		string @string = GamePrefs.GetString(EnumGamePrefs.GameGuidClient);
@@ -691,25 +688,25 @@ public static class GameIO
 		return GameIO.GetSaveGameLocalDir((UserDataStorageType)GamePrefs.GetInt(EnumGamePrefs.GameSaveStorageType), @string);
 	}
 
-	// Token: 0x0600A204 RID: 41476 RVA: 0x003CDB13 File Offset: 0x003CBD13
+	// Token: 0x0600A23D RID: 41533 RVA: 0x003D0147 File Offset: 0x003CE347
 	public static string GetSaveGameLocalDir(UserDataStorageType _storage, string _guid)
 	{
 		return GameIO.GetSaveGameLocalRootDir(_storage) + "/" + _guid;
 	}
 
-	// Token: 0x0600A205 RID: 41477 RVA: 0x003CDB26 File Offset: 0x003CBD26
+	// Token: 0x0600A23E RID: 41534 RVA: 0x003D015A File Offset: 0x003CE35A
 	public static string GetPlayerDataDir()
 	{
 		return Path.Combine(GameIO.GetSaveGameDir(), "Player");
 	}
 
-	// Token: 0x0600A206 RID: 41478 RVA: 0x003CDB37 File Offset: 0x003CBD37
+	// Token: 0x0600A23F RID: 41535 RVA: 0x003D016B File Offset: 0x003CE36B
 	public static string GetPlayerDataLocalDir()
 	{
 		return Path.Combine(GameIO.GetSaveGameLocalDir(), "Player");
 	}
 
-	// Token: 0x0600A207 RID: 41479 RVA: 0x003CDB48 File Offset: 0x003CBD48
+	// Token: 0x0600A240 RID: 41536 RVA: 0x003D017C File Offset: 0x003CE37C
 	public static int GetPlayerSaves(GameIO.FoundSave _foundSave = null, bool includeArchived = false)
 	{
 		GameIO.<>c__DisplayClass58_0 CS$<>8__locals1;
@@ -723,19 +720,19 @@ public static class GameIO
 		return num + GameIO.<GetPlayerSaves>g__SearchSaveDir|58_0(UserDataStorageType.DeviceLocal, ref CS$<>8__locals1);
 	}
 
-	// Token: 0x0600A208 RID: 41480 RVA: 0x003CDB8F File Offset: 0x003CBD8F
+	// Token: 0x0600A241 RID: 41537 RVA: 0x003D01C3 File Offset: 0x003CE3C3
 	public static string GetSaveGameRegionDir()
 	{
 		return Path.Combine(GameIO.GetSaveGameDir(), "Region");
 	}
 
-	// Token: 0x0600A209 RID: 41481 RVA: 0x003CDBA0 File Offset: 0x003CBDA0
+	// Token: 0x0600A242 RID: 41538 RVA: 0x003D01D4 File Offset: 0x003CE3D4
 	public static bool IsWorldGenerated(string _worldName, UserDataStorageType _storage)
 	{
 		return SdDirectory.Exists(Path.Combine(GameIO.GetUserGameDataDir(_storage), "GeneratedWorlds", _worldName));
 	}
 
-	// Token: 0x0600A20A RID: 41482 RVA: 0x003CDBB8 File Offset: 0x003CBDB8
+	// Token: 0x0600A243 RID: 41539 RVA: 0x003D01EC File Offset: 0x003CE3EC
 	public static bool IsAbsolutePath(string _path)
 	{
 		RuntimePlatform unityRuntimePlatform = GameIO.m_UnityRuntimePlatform;
@@ -810,7 +807,7 @@ public static class GameIO
 		throw new ArgumentOutOfRangeException("_path", _path, "Unsupported platform");
 	}
 
-	// Token: 0x0600A20B RID: 41483 RVA: 0x003CDD10 File Offset: 0x003CBF10
+	// Token: 0x0600A244 RID: 41540 RVA: 0x003D0344 File Offset: 0x003CE544
 	public static string MakeAbsolutePath(string _path)
 	{
 		if (GameIO.IsAbsolutePath(_path))
@@ -820,7 +817,7 @@ public static class GameIO
 		return GameIO.GetGamePath() + "/" + _path;
 	}
 
-	// Token: 0x0600A20C RID: 41484 RVA: 0x003CDD2C File Offset: 0x003CBF2C
+	// Token: 0x0600A245 RID: 41541 RVA: 0x003D0360 File Offset: 0x003CE560
 	public static string GetOsStylePath(string _path)
 	{
 		if (GameIO.m_UnityRuntimePlatform != RuntimePlatform.WindowsPlayer && GameIO.m_UnityRuntimePlatform != RuntimePlatform.WindowsServer)
@@ -830,7 +827,7 @@ public static class GameIO
 		return _path.Replace("/", "\\");
 	}
 
-	// Token: 0x0600A20D RID: 41485 RVA: 0x003CDD60 File Offset: 0x003CBF60
+	// Token: 0x0600A246 RID: 41542 RVA: 0x003D0394 File Offset: 0x003CE594
 	public static void CopyDirectory(string _sourceDirectory, string _targetDirectory)
 	{
 		SdDirectoryInfo sdDirectoryInfo = new SdDirectoryInfo(_sourceDirectory);
@@ -838,7 +835,7 @@ public static class GameIO
 		GameIO.CopyAll(sdDirectoryInfo, sdDirectoryInfo2);
 	}
 
-	// Token: 0x0600A20E RID: 41486 RVA: 0x003CDD80 File Offset: 0x003CBF80
+	// Token: 0x0600A247 RID: 41543 RVA: 0x003D03B4 File Offset: 0x003CE5B4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void CopyAll(SdDirectoryInfo _source, SdDirectoryInfo _target)
 	{
@@ -854,7 +851,7 @@ public static class GameIO
 		}
 	}
 
-	// Token: 0x0600A20F RID: 41487 RVA: 0x003CDE00 File Offset: 0x003CC000
+	// Token: 0x0600A248 RID: 41544 RVA: 0x003D0434 File Offset: 0x003CE634
 	public static void SafeDirectoryCopy(string _sourceDirectory, string _targetDirectory)
 	{
 		try
@@ -872,14 +869,13 @@ public static class GameIO
 			}
 			catch (Exception ex)
 			{
-				Log.Error("Failed to cleanup target path " + _targetDirectory + " after failed directory move");
-				Log.Exception(ex);
+				Log.Exception(ex, "Failed to cleanup target path " + _targetDirectory + " after failed directory move", "GameIO", new SdtdErrorCodes?(SdtdErrorCodes.DeleteDirectoryError));
 			}
 			throw;
 		}
 	}
 
-	// Token: 0x0600A210 RID: 41488 RVA: 0x003CDE64 File Offset: 0x003CC064
+	// Token: 0x0600A249 RID: 41545 RVA: 0x003D04A0 File Offset: 0x003CE6A0
 	public static void SafeDirectoryMove(string _sourceDirectory, string _targetDirectory)
 	{
 		GameIO.SafeDirectoryCopy(_sourceDirectory, _targetDirectory);
@@ -889,12 +885,11 @@ public static class GameIO
 		}
 		catch (Exception ex)
 		{
-			Log.Error("Could not remove source directory " + _sourceDirectory);
-			Log.Exception(ex);
+			Log.Exception(ex, "Could not remove source directory " + _sourceDirectory, "GameIO", new SdtdErrorCodes?(SdtdErrorCodes.DeleteDirectoryError));
 		}
 	}
 
-	// Token: 0x0600A211 RID: 41489 RVA: 0x003CDEA8 File Offset: 0x003CC0A8
+	// Token: 0x0600A24A RID: 41546 RVA: 0x003D04F0 File Offset: 0x003CE6F0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void OpenExplorerOnLinux(string _path)
 	{
@@ -913,12 +908,11 @@ public static class GameIO
 		}
 		catch (Exception ex)
 		{
-			Log.Error("Failed opening file browser:");
-			Log.Exception(ex);
+			Log.Exception(ex, "Failed opening file browser:", "GameIO", new SdtdErrorCodes?(SdtdErrorCodes.ExternalProcessFailure));
 		}
 	}
 
-	// Token: 0x0600A212 RID: 41490 RVA: 0x003CDF24 File Offset: 0x003CC124
+	// Token: 0x0600A24B RID: 41547 RVA: 0x003D0578 File Offset: 0x003CE778
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void OpenExplorerOnMac(string _path)
 	{
@@ -938,12 +932,11 @@ public static class GameIO
 		}
 		catch (Exception ex)
 		{
-			Log.Error("Failed opening Finder:");
-			Log.Exception(ex);
+			Log.Exception(ex, "Failed opening Finder:", "GameIO", new SdtdErrorCodes?(SdtdErrorCodes.ExternalProcessFailure));
 		}
 	}
 
-	// Token: 0x0600A213 RID: 41491 RVA: 0x003CDFC4 File Offset: 0x003CC1C4
+	// Token: 0x0600A24C RID: 41548 RVA: 0x003D0620 File Offset: 0x003CE820
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void OpenExplorerOnWin(string _path)
 	{
@@ -955,12 +948,11 @@ public static class GameIO
 		}
 		catch (Exception ex)
 		{
-			Log.Error("Failed opening Explorer:");
-			Log.Exception(ex);
+			Log.Exception(ex, "Failed opening Explorer:", "GameIO", new SdtdErrorCodes?(SdtdErrorCodes.ExternalProcessFailure));
 		}
 	}
 
-	// Token: 0x0600A214 RID: 41492 RVA: 0x003CE034 File Offset: 0x003CC234
+	// Token: 0x0600A24D RID: 41549 RVA: 0x003D0698 File Offset: 0x003CE898
 	public static void OpenExplorer(string _path)
 	{
 		RuntimePlatform platform = Application.platform;
@@ -1001,7 +993,7 @@ public static class GameIO
 		Log.Error("Failed opening file browser: Unsupported OS");
 	}
 
-	// Token: 0x0600A215 RID: 41493 RVA: 0x003CE09C File Offset: 0x003CC29C
+	// Token: 0x0600A24E RID: 41550 RVA: 0x003D0700 File Offset: 0x003CE900
 	public static string IsRunningAsSnap()
 	{
 		if (SystemInfo.operatingSystemFamily != OperatingSystemFamily.Linux)
@@ -1018,7 +1010,7 @@ public static class GameIO
 		return environmentVariable;
 	}
 
-	// Token: 0x0600A216 RID: 41494 RVA: 0x003CE0E4 File Offset: 0x003CC2E4
+	// Token: 0x0600A24F RID: 41551 RVA: 0x003D0748 File Offset: 0x003CE948
 	public static bool IsRunningInSteamRuntime()
 	{
 		if (SystemInfo.operatingSystemFamily != OperatingSystemFamily.Linux)
@@ -1046,7 +1038,7 @@ public static class GameIO
 		return false;
 	}
 
-	// Token: 0x0600A217 RID: 41495 RVA: 0x003CE198 File Offset: 0x003CC398
+	// Token: 0x0600A250 RID: 41552 RVA: 0x003D07FC File Offset: 0x003CE9FC
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static string GetPostTerminationAccessiblePath()
 	{
@@ -1058,7 +1050,7 @@ public static class GameIO
 		return text;
 	}
 
-	// Token: 0x0600A218 RID: 41496 RVA: 0x003CE1EC File Offset: 0x003CC3EC
+	// Token: 0x0600A251 RID: 41553 RVA: 0x003D0850 File Offset: 0x003CEA50
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static void <InitializeUserDataPaths>g__PopulateCache|36_0(UserDataStorageType _storage, string _rootPath)
@@ -1068,7 +1060,7 @@ public static class GameIO
 		GameIO.m_cachedUserDataPaths.Add(new ValueTuple<UserDataStorageType, string>(_storage, "SavesLocal"), Path.Combine(_rootPath, "SavesLocal"));
 	}
 
-	// Token: 0x0600A219 RID: 41497 RVA: 0x003CE250 File Offset: 0x003CC450
+	// Token: 0x0600A252 RID: 41554 RVA: 0x003D08B4 File Offset: 0x003CEAB4
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static int <GetPlayerSaves>g__SearchSaveDir|58_0(UserDataStorageType storage, ref GameIO.<>c__DisplayClass58_0 A_1)
@@ -1123,54 +1115,54 @@ public static class GameIO
 		return num;
 	}
 
-	// Token: 0x040079F0 RID: 31216
+	// Token: 0x04007A14 RID: 31252
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string m_ApplicationScratchPath;
 
-	// Token: 0x040079F1 RID: 31217
+	// Token: 0x04007A15 RID: 31253
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string XB1ScratchPath = "D:";
 
-	// Token: 0x040079F2 RID: 31218
+	// Token: 0x04007A16 RID: 31254
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string PS4ScratchPath = "/hostapp";
 
-	// Token: 0x040079F3 RID: 31219
+	// Token: 0x04007A17 RID: 31255
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static RuntimePlatform m_UnityRuntimePlatform = Application.platform;
 
-	// Token: 0x040079F4 RID: 31220
+	// Token: 0x04007A18 RID: 31256
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string m_UnityDataPath = Application.dataPath;
 
-	// Token: 0x040079F5 RID: 31221
+	// Token: 0x04007A19 RID: 31257
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string m_ApplicationPath;
 
-	// Token: 0x040079F6 RID: 31222
+	// Token: 0x04007A1A RID: 31258
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly char[] pathTrimCharacters = new char[] { '/', '\\' };
 
-	// Token: 0x040079F7 RID: 31223
+	// Token: 0x04007A1B RID: 31259
 	public static readonly char[] ResourcePathSeparators = new char[] { '/', '\\', '?' };
 
-	// Token: 0x040079F8 RID: 31224
+	// Token: 0x04007A1C RID: 31260
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string m_lastDeviceLocalRoot;
 
-	// Token: 0x040079F9 RID: 31225
+	// Token: 0x04007A1D RID: 31261
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Dictionary<ValueTuple<UserDataStorageType, string>, string> m_cachedUserDataPaths;
 
-	// Token: 0x040079FA RID: 31226
+	// Token: 0x04007A1E RID: 31262
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Regex m_isRoamingPathRegex;
 
-	// Token: 0x040079FB RID: 31227
+	// Token: 0x04007A1F RID: 31263
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Regex linuxOsReleaseMatcher = new Regex("^ID=['\"]?([^'\"]+)['\"]?$");
 
-	// Token: 0x02001435 RID: 5173
-	// (Invoke) Token: 0x0600A21B RID: 41499
+	// Token: 0x0200143A RID: 5178
+	// (Invoke) Token: 0x0600A254 RID: 41556
 	public delegate void FoundSave(UserDataStorageType storage, string saveName, string worldName, DateTime lastSaved, WorldState worldState, bool isArchived);
 }

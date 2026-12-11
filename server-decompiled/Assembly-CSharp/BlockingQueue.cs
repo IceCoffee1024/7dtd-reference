@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using System.Threading;
 
-// Token: 0x020013DD RID: 5085
+// Token: 0x020013E2 RID: 5090
 public class BlockingQueue<T>
 {
-	// Token: 0x06009FB0 RID: 40880 RVA: 0x003C4A40 File Offset: 0x003C2C40
+	// Token: 0x06009FE9 RID: 40937 RVA: 0x003C6F90 File Offset: 0x003C5190
 	public void Enqueue(T item)
 	{
 		Queue<T> queue = this.queue;
@@ -16,7 +16,7 @@ public class BlockingQueue<T>
 		}
 	}
 
-	// Token: 0x06009FB1 RID: 40881 RVA: 0x003C4A94 File Offset: 0x003C2C94
+	// Token: 0x06009FEA RID: 40938 RVA: 0x003C6FE4 File Offset: 0x003C51E4
 	public T Dequeue()
 	{
 		Queue<T> queue = this.queue;
@@ -37,7 +37,7 @@ public class BlockingQueue<T>
 		return t;
 	}
 
-	// Token: 0x06009FB2 RID: 40882 RVA: 0x003C4B0C File Offset: 0x003C2D0C
+	// Token: 0x06009FEB RID: 40939 RVA: 0x003C705C File Offset: 0x003C525C
 	public bool HasData()
 	{
 		Queue<T> queue = this.queue;
@@ -49,7 +49,7 @@ public class BlockingQueue<T>
 		return flag2;
 	}
 
-	// Token: 0x06009FB3 RID: 40883 RVA: 0x003C4B58 File Offset: 0x003C2D58
+	// Token: 0x06009FEC RID: 40940 RVA: 0x003C70A8 File Offset: 0x003C52A8
 	public void Close()
 	{
 		Queue<T> queue = this.queue;
@@ -60,7 +60,7 @@ public class BlockingQueue<T>
 		}
 	}
 
-	// Token: 0x06009FB4 RID: 40884 RVA: 0x003C4BA4 File Offset: 0x003C2DA4
+	// Token: 0x06009FED RID: 40941 RVA: 0x003C70F4 File Offset: 0x003C52F4
 	public void Clear()
 	{
 		Queue<T> queue = this.queue;
@@ -70,11 +70,11 @@ public class BlockingQueue<T>
 		}
 	}
 
-	// Token: 0x04007900 RID: 30976
+	// Token: 0x04007924 RID: 31012
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool closing;
 
-	// Token: 0x04007901 RID: 30977
+	// Token: 0x04007925 RID: 31013
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Queue<T> queue = new Queue<T>();
 }

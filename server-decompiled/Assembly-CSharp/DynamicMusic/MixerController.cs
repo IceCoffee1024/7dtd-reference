@@ -4,11 +4,11 @@ using UnityEngine.Audio;
 
 namespace DynamicMusic
 {
-	// Token: 0x02001AB2 RID: 6834
+	// Token: 0x02001AC4 RID: 6852
 	public class MixerController : IGamePrefsChangedListener
 	{
-		// Token: 0x170019EB RID: 6635
-		// (get) Token: 0x0600CEB8 RID: 52920 RVA: 0x004B1418 File Offset: 0x004AF618
+		// Token: 0x17001A01 RID: 6657
+		// (get) Token: 0x0600CF28 RID: 53032 RVA: 0x004B4750 File Offset: 0x004B2950
 		public static MixerController Instance
 		{
 			get
@@ -21,7 +21,7 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x0600CEB9 RID: 52921 RVA: 0x004B1430 File Offset: 0x004AF630
+		// Token: 0x0600CF29 RID: 53033 RVA: 0x004B4768 File Offset: 0x004B2968
 		public void Init()
 		{
 			MixerController.DmsAbsoluteVolumeCurve = new LogarithmicCurve(2.0, 6.0, -80f, 0f, 0f, 1f);
@@ -31,13 +31,13 @@ namespace DynamicMusic
 			GamePrefs.AddChangeListener(this);
 		}
 
-		// Token: 0x0600CEBA RID: 52922 RVA: 0x004B14BF File Offset: 0x004AF6BF
+		// Token: 0x0600CF2A RID: 53034 RVA: 0x004B47F7 File Offset: 0x004B29F7
 		public void Update()
 		{
 			this.SetAllCombatVolume();
 		}
 
-		// Token: 0x0600CEBB RID: 52923 RVA: 0x004B14C7 File Offset: 0x004AF6C7
+		// Token: 0x0600CF2B RID: 53035 RVA: 0x004B47FF File Offset: 0x004B29FF
 		public void OnGamePrefChanged(EnumGamePrefs _enum)
 		{
 			if (_enum.Equals(EnumGamePrefs.OptionsMusicVolumeLevel))
@@ -46,7 +46,7 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x0600CEBC RID: 52924 RVA: 0x004B14EA File Offset: 0x004AF6EA
+		// Token: 0x0600CF2C RID: 53036 RVA: 0x004B4822 File Offset: 0x004B2A22
 		public void SetDynamicMusicVolume(float _vol)
 		{
 			if (MixerController.Master)
@@ -55,14 +55,14 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x0600CEBD RID: 52925 RVA: 0x004B1514 File Offset: 0x004AF714
+		// Token: 0x0600CF2D RID: 53037 RVA: 0x004B484C File Offset: 0x004B2A4C
 		public void OnSnapshotTransition()
 		{
 			float @float = GamePrefs.GetFloat(EnumGamePrefs.OptionsMusicVolumeLevel);
 			this.SetDynamicMusicVolume(@float);
 		}
 
-		// Token: 0x0600CEBE RID: 52926 RVA: 0x004B1530 File Offset: 0x004AF730
+		// Token: 0x0600CF2E RID: 53038 RVA: 0x004B4868 File Offset: 0x004B2A68
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void SetAllCombatVolume()
 		{
@@ -78,19 +78,19 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x04009CE9 RID: 40169
+		// Token: 0x04009D54 RID: 40276
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static MixerController instance;
 
-		// Token: 0x04009CEA RID: 40170
+		// Token: 0x04009D55 RID: 40277
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static AudioMixer Master;
 
-		// Token: 0x04009CEB RID: 40171
+		// Token: 0x04009D56 RID: 40278
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static LogarithmicCurve DmsAbsoluteVolumeCurve;
 
-		// Token: 0x04009CEC RID: 40172
+		// Token: 0x04009D57 RID: 40279
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static LogarithmicCurve AllCombatVolumeCurve;
 	}

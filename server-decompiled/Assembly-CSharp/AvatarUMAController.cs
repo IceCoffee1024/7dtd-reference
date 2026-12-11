@@ -7,7 +7,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class AvatarUMAController : LegacyAvatarController
 {
-	// Token: 0x06000536 RID: 1334 RVA: 0x00023E70 File Offset: 0x00022070
+	// Token: 0x06000535 RID: 1333 RVA: 0x00023CB8 File Offset: 0x00021EB8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void assignStates()
 	{
@@ -21,7 +21,7 @@ public class AvatarUMAController : LegacyAvatarController
 		AvatarCharacterController.GetThirdPersonHitStates(this.hitStates);
 	}
 
-	// Token: 0x06000537 RID: 1335 RVA: 0x00023EE0 File Offset: 0x000220E0
+	// Token: 0x06000536 RID: 1334 RVA: 0x00023D28 File Offset: 0x00021F28
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void assignParts(bool _bFPV)
 	{
@@ -72,7 +72,7 @@ public class AvatarUMAController : LegacyAvatarController
 		}
 	}
 
-	// Token: 0x06000538 RID: 1336 RVA: 0x00022D09 File Offset: 0x00020F09
+	// Token: 0x06000537 RID: 1335 RVA: 0x00022B51 File Offset: 0x00020D51
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Update()
 	{
@@ -83,7 +83,7 @@ public class AvatarUMAController : LegacyAvatarController
 		base.Update();
 	}
 
-	// Token: 0x06000539 RID: 1337 RVA: 0x0002413C File Offset: 0x0002233C
+	// Token: 0x06000538 RID: 1336 RVA: 0x00023F84 File Offset: 0x00022184
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void setLayerWeights()
 	{
@@ -117,7 +117,7 @@ public class AvatarUMAController : LegacyAvatarController
 		}
 	}
 
-	// Token: 0x0600053A RID: 1338 RVA: 0x00024270 File Offset: 0x00022470
+	// Token: 0x06000539 RID: 1337 RVA: 0x000240B8 File Offset: 0x000222B8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void updateLayerStateInfo()
 	{
@@ -129,7 +129,7 @@ public class AvatarUMAController : LegacyAvatarController
 		}
 	}
 
-	// Token: 0x0600053B RID: 1339 RVA: 0x00024310 File Offset: 0x00022510
+	// Token: 0x0600053A RID: 1338 RVA: 0x00024158 File Offset: 0x00022358
 	public override void SwitchModelAndView(string _modelName, bool _bFPV, bool _bMale)
 	{
 		string text = (_bFPV ? (_bMale ? "maleArms_fp" : "femaleArms_fp") : _modelName);
@@ -170,19 +170,19 @@ public class AvatarUMAController : LegacyAvatarController
 		this._setBool(AvatarController.isAliveHash, this.entity.IsAlive(), true);
 	}
 
-	// Token: 0x0600053C RID: 1340 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600053B RID: 1339 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void updateSpineRotation()
 	{
 	}
 
-	// Token: 0x0600053D RID: 1341 RVA: 0x000211C2 File Offset: 0x0001F3C2
+	// Token: 0x0600053C RID: 1340 RVA: 0x0002100A File Offset: 0x0001F20A
 	public override Transform GetRightHandTransform()
 	{
 		return this.rightHand;
 	}
 
-	// Token: 0x0600053E RID: 1342 RVA: 0x000244F0 File Offset: 0x000226F0
+	// Token: 0x0600053D RID: 1341 RVA: 0x00024338 File Offset: 0x00022538
 	public override Transform GetMeshTransform()
 	{
 		if (!(this.meshTransform != null))
@@ -192,13 +192,13 @@ public class AvatarUMAController : LegacyAvatarController
 		return this.meshTransform;
 	}
 
-	// Token: 0x0600053F RID: 1343 RVA: 0x0002450D File Offset: 0x0002270D
+	// Token: 0x0600053E RID: 1342 RVA: 0x00024355 File Offset: 0x00022555
 	public override bool IsAnimationHitRunning()
 	{
 		return base.IsAnimationHitRunning() || this.hitStates.Contains(this.painLayer.fullPathHash);
 	}
 
-	// Token: 0x06000540 RID: 1344 RVA: 0x00024530 File Offset: 0x00022730
+	// Token: 0x0600053F RID: 1343 RVA: 0x00024378 File Offset: 0x00022578
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void LateUpdate()
 	{

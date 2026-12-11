@@ -5,13 +5,13 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FD5 RID: 4053
+// Token: 0x02000FD7 RID: 4055
 [Preserve]
 public class XUiC_PowerRangedAmmoSlots : XUiC_ItemStackGrid
 {
-	// Token: 0x17000F05 RID: 3845
-	// (get) Token: 0x06007F66 RID: 32614 RVA: 0x003078EE File Offset: 0x00305AEE
-	// (set) Token: 0x06007F67 RID: 32615 RVA: 0x003078F6 File Offset: 0x00305AF6
+	// Token: 0x17000F08 RID: 3848
+	// (get) Token: 0x06007F8C RID: 32652 RVA: 0x0030915A File Offset: 0x0030735A
+	// (set) Token: 0x06007F8D RID: 32653 RVA: 0x00309162 File Offset: 0x00307362
 	public TileEntityPoweredRangedTrap TileEntity
 	{
 		get
@@ -25,7 +25,7 @@ public class XUiC_PowerRangedAmmoSlots : XUiC_ItemStackGrid
 		}
 	}
 
-	// Token: 0x06007F68 RID: 32616 RVA: 0x00307910 File Offset: 0x00305B10
+	// Token: 0x06007F8E RID: 32654 RVA: 0x0030917C File Offset: 0x0030737C
 	public override void HandleSlotChangedEvent(int _slotNumber, ItemStack _stack)
 	{
 		base.HandleSlotChangedEvent(_slotNumber, _stack);
@@ -33,7 +33,7 @@ public class XUiC_PowerRangedAmmoSlots : XUiC_ItemStackGrid
 		this.tileEntity.SetModified();
 	}
 
-	// Token: 0x06007F69 RID: 32617 RVA: 0x00307930 File Offset: 0x00305B30
+	// Token: 0x06007F8F RID: 32655 RVA: 0x0030919C File Offset: 0x0030739C
 	public override void Init()
 	{
 		base.Init();
@@ -55,7 +55,7 @@ public class XUiC_PowerRangedAmmoSlots : XUiC_ItemStackGrid
 		this.turnOn = Localization.Get("xuiLockAmmo", false, null);
 	}
 
-	// Token: 0x06007F6A RID: 32618 RVA: 0x00307A1C File Offset: 0x00305C1C
+	// Token: 0x06007F90 RID: 32656 RVA: 0x00309288 File Offset: 0x00307488
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnOn_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -79,7 +79,7 @@ public class XUiC_PowerRangedAmmoSlots : XUiC_ItemStackGrid
 		this.RefreshIsLocked(this.tileEntity.IsLocked);
 	}
 
-	// Token: 0x06007F6B RID: 32619 RVA: 0x00307AD4 File Offset: 0x00305CD4
+	// Token: 0x06007F91 RID: 32657 RVA: 0x00309340 File Offset: 0x00307540
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setRequirements()
 	{
@@ -95,8 +95,8 @@ public class XUiC_PowerRangedAmmoSlots : XUiC_ItemStackGrid
 		}
 	}
 
-	// Token: 0x17000F06 RID: 3846
-	// (get) Token: 0x06007F6C RID: 32620 RVA: 0x00060491 File Offset: 0x0005E691
+	// Token: 0x17000F09 RID: 3849
+	// (get) Token: 0x06007F92 RID: 32658 RVA: 0x0006046D File Offset: 0x0005E66D
 	public override XUiC_ItemStack.StackLocationTypes StackLocation
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -106,19 +106,19 @@ public class XUiC_PowerRangedAmmoSlots : XUiC_ItemStackGrid
 		}
 	}
 
-	// Token: 0x17000F07 RID: 3847
-	// (get) Token: 0x06007F6D RID: 32621 RVA: 0x00307B1A File Offset: 0x00305D1A
-	// (set) Token: 0x06007F6E RID: 32622 RVA: 0x00307B22 File Offset: 0x00305D22
+	// Token: 0x17000F0A RID: 3850
+	// (get) Token: 0x06007F93 RID: 32659 RVA: 0x00309386 File Offset: 0x00307586
+	// (set) Token: 0x06007F94 RID: 32660 RVA: 0x0030938E File Offset: 0x0030758E
 	public XUiC_PowerRangedTrapWindowGroup Owner { get; set; }
 
-	// Token: 0x06007F6F RID: 32623 RVA: 0x00307B2B File Offset: 0x00305D2B
+	// Token: 0x06007F95 RID: 32661 RVA: 0x00309397 File Offset: 0x00307597
 	public virtual void SetSlots(ItemStack[] _stacks)
 	{
 		this.items = _stacks;
 		base.SetStacks(_stacks);
 	}
 
-	// Token: 0x06007F70 RID: 32624 RVA: 0x00307B3C File Offset: 0x00305D3C
+	// Token: 0x06007F96 RID: 32662 RVA: 0x003093A8 File Offset: 0x003075A8
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -136,7 +136,7 @@ public class XUiC_PowerRangedAmmoSlots : XUiC_ItemStackGrid
 		this.xui.CalloutWindow.EnableCallouts(XUiC_GamepadCalloutWindow.CalloutType.MenuShortcuts, 0f);
 	}
 
-	// Token: 0x06007F71 RID: 32625 RVA: 0x00307BE0 File Offset: 0x00305DE0
+	// Token: 0x06007F97 RID: 32663 RVA: 0x0030944C File Offset: 0x0030764C
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -157,7 +157,7 @@ public class XUiC_PowerRangedAmmoSlots : XUiC_ItemStackGrid
 		this.xui.CalloutWindow.ClearCallouts(XUiC_GamepadCalloutWindow.CalloutType.MenuShortcuts);
 	}
 
-	// Token: 0x06007F72 RID: 32626 RVA: 0x00307C74 File Offset: 0x00305E74
+	// Token: 0x06007F98 RID: 32664 RVA: 0x003094E0 File Offset: 0x003076E0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RefreshIsLocked(bool _isOn)
 	{
@@ -190,7 +190,7 @@ public class XUiC_PowerRangedAmmoSlots : XUiC_ItemStackGrid
 		}
 	}
 
-	// Token: 0x06007F73 RID: 32627 RVA: 0x00307D2C File Offset: 0x00305F2C
+	// Token: 0x06007F99 RID: 32665 RVA: 0x00309598 File Offset: 0x00307798
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public void SetLocked(bool _isOn)
 	{
@@ -205,7 +205,7 @@ public class XUiC_PowerRangedAmmoSlots : XUiC_ItemStackGrid
 		}
 	}
 
-	// Token: 0x06007F74 RID: 32628 RVA: 0x00307D61 File Offset: 0x00305F61
+	// Token: 0x06007F9A RID: 32666 RVA: 0x003095CD File Offset: 0x003077CD
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void UpdateBackend(ItemStack[] _stackList)
 	{
@@ -215,7 +215,7 @@ public class XUiC_PowerRangedAmmoSlots : XUiC_ItemStackGrid
 		this.windowGroup.Controller.SetAllChildrenDirty();
 	}
 
-	// Token: 0x06007F75 RID: 32629 RVA: 0x00307D94 File Offset: 0x00305F94
+	// Token: 0x06007F9B RID: 32667 RVA: 0x00309600 File Offset: 0x00307800
 	public override void Update(float _dt)
 	{
 		if (GameManager.Instance == null && GameManager.Instance.World == null)
@@ -243,7 +243,7 @@ public class XUiC_PowerRangedAmmoSlots : XUiC_ItemStackGrid
 		base.RefreshBindings();
 	}
 
-	// Token: 0x06007F76 RID: 32630 RVA: 0x00307E60 File Offset: 0x00306060
+	// Token: 0x06007F9C RID: 32668 RVA: 0x003096CC File Offset: 0x003078CC
 	public bool TryAddItemToSlot(ItemClass _itemClass, ItemStack _itemStack)
 	{
 		XUiC_ItemStack[] itemControllers = this.itemControllers;
@@ -258,43 +258,43 @@ public class XUiC_PowerRangedAmmoSlots : XUiC_ItemStackGrid
 		return _itemStack.count == 0;
 	}
 
-	// Token: 0x04005E9D RID: 24221
+	// Token: 0x04005EB2 RID: 24242
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController btnOn;
 
-	// Token: 0x04005E9E RID: 24222
+	// Token: 0x04005EB3 RID: 24243
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Button btnOn_Background;
 
-	// Token: 0x04005E9F RID: 24223
+	// Token: 0x04005EB4 RID: 24244
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label lblOnOff;
 
-	// Token: 0x04005EA0 RID: 24224
+	// Token: 0x04005EB5 RID: 24245
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite sprOnOff;
 
-	// Token: 0x04005EA1 RID: 24225
+	// Token: 0x04005EB6 RID: 24246
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Color32 onColor = new Color32(250, byte.MaxValue, 163, byte.MaxValue);
 
-	// Token: 0x04005EA2 RID: 24226
+	// Token: 0x04005EB7 RID: 24247
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Color32 offColor = Color.white;
 
-	// Token: 0x04005EA3 RID: 24227
+	// Token: 0x04005EB8 RID: 24248
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool lastLocked;
 
-	// Token: 0x04005EA4 RID: 24228
+	// Token: 0x04005EB9 RID: 24249
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string turnOff;
 
-	// Token: 0x04005EA5 RID: 24229
+	// Token: 0x04005EBA RID: 24250
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string turnOn;
 
-	// Token: 0x04005EA6 RID: 24230
+	// Token: 0x04005EBB RID: 24251
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TileEntityPoweredRangedTrap tileEntity;
 }

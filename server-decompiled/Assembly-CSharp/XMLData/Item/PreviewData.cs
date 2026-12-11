@@ -8,12 +8,12 @@ using XMLData.Parsers;
 
 namespace XMLData.Item
 {
-	// Token: 0x0200167C RID: 5756
+	// Token: 0x02001681 RID: 5761
 	public class PreviewData : IXMLData
 	{
-		// Token: 0x170015D6 RID: 5590
-		// (get) Token: 0x0600B4A0 RID: 46240 RVA: 0x00439067 File Offset: 0x00437267
-		// (set) Token: 0x0600B4A1 RID: 46241 RVA: 0x0043906F File Offset: 0x0043726F
+		// Token: 0x170015DC RID: 5596
+		// (get) Token: 0x0600B4D9 RID: 46297 RVA: 0x0043B853 File Offset: 0x00439A53
+		// (set) Token: 0x0600B4DA RID: 46298 RVA: 0x0043B85B File Offset: 0x00439A5B
 		public DataItem<int> Zoom
 		{
 			get
@@ -26,9 +26,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015D7 RID: 5591
-		// (get) Token: 0x0600B4A2 RID: 46242 RVA: 0x00439078 File Offset: 0x00437278
-		// (set) Token: 0x0600B4A3 RID: 46243 RVA: 0x00439080 File Offset: 0x00437280
+		// Token: 0x170015DD RID: 5597
+		// (get) Token: 0x0600B4DB RID: 46299 RVA: 0x0043B864 File Offset: 0x00439A64
+		// (set) Token: 0x0600B4DC RID: 46300 RVA: 0x0043B86C File Offset: 0x00439A6C
 		public DataItem<Vector2> Pos
 		{
 			get
@@ -41,9 +41,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015D8 RID: 5592
-		// (get) Token: 0x0600B4A4 RID: 46244 RVA: 0x00439089 File Offset: 0x00437289
-		// (set) Token: 0x0600B4A5 RID: 46245 RVA: 0x00439091 File Offset: 0x00437291
+		// Token: 0x170015DE RID: 5598
+		// (get) Token: 0x0600B4DD RID: 46301 RVA: 0x0043B875 File Offset: 0x00439A75
+		// (set) Token: 0x0600B4DE RID: 46302 RVA: 0x0043B87D File Offset: 0x00439A7D
 		public DataItem<Vector3> Rot
 		{
 			get
@@ -56,28 +56,28 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x0600B4A6 RID: 46246 RVA: 0x0042E73B File Offset: 0x0042C93B
+		// Token: 0x0600B4DF RID: 46303 RVA: 0x00430F1B File Offset: 0x0042F11B
 		public List<IDataItem> GetDisplayValues(bool _recursive = true)
 		{
 			return new List<IDataItem>();
 		}
 
-		// Token: 0x04008777 RID: 34679
+		// Token: 0x0400879B RID: 34715
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<int> pZoom;
 
-		// Token: 0x04008778 RID: 34680
+		// Token: 0x0400879C RID: 34716
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<Vector2> pPos;
 
-		// Token: 0x04008779 RID: 34681
+		// Token: 0x0400879D RID: 34717
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<Vector3> pRot;
 
-		// Token: 0x0200167D RID: 5757
+		// Token: 0x02001682 RID: 5762
 		public static class Parser
 		{
-			// Token: 0x0600B4A8 RID: 46248 RVA: 0x0043909C File Offset: 0x0043729C
+			// Token: 0x0600B4E1 RID: 46305 RVA: 0x0043B888 File Offset: 0x00439A88
 			public static PreviewData Parse(PositionXmlElement _elem, Dictionary<PositionXmlElement, DataItem<ItemClass>> _updateLater)
 			{
 				string text = (_elem.HasAttribute("class") ? _elem.GetAttribute("class") : "PreviewData");
@@ -254,7 +254,7 @@ namespace XMLData.Item
 				return previewData;
 			}
 
-			// Token: 0x0400877A RID: 34682
+			// Token: 0x0400879E RID: 34718
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static Dictionary<string, Range<int>> knownAttributesMultiplicity = new Dictionary<string, Range<int>>
 			{

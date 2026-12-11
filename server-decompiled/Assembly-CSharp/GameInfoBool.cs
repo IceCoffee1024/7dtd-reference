@@ -1,40 +1,40 @@
 ﻿using System;
 
-// Token: 0x02000786 RID: 1926
+// Token: 0x02000787 RID: 1927
 public enum GameInfoBool
 {
-	// Token: 0x04002F5D RID: 12125
+	// Token: 0x04002F6F RID: 12143
 	IsDedicated,
-	// Token: 0x04002F5E RID: 12126
+	// Token: 0x04002F70 RID: 12144
 	IsPasswordProtected,
-	// Token: 0x04002F5F RID: 12127
+	// Token: 0x04002F71 RID: 12145
 	ShowFriendPlayerOnMap,
-	// Token: 0x04002F60 RID: 12128
+	// Token: 0x04002F72 RID: 12146
 	BuildCreate,
-	// Token: 0x04002F61 RID: 12129
+	// Token: 0x04002F73 RID: 12147
 	EACEnabled,
-	// Token: 0x04002F62 RID: 12130
+	// Token: 0x04002F74 RID: 12148
 	SanctionsIgnored,
-	// Token: 0x04002F63 RID: 12131
+	// Token: 0x04002F75 RID: 12149
 	Architecture64,
-	// Token: 0x04002F64 RID: 12132
+	// Token: 0x04002F76 RID: 12150
 	StockSettings,
-	// Token: 0x04002F65 RID: 12133
+	// Token: 0x04002F77 RID: 12151
 	StockFiles,
-	// Token: 0x04002F66 RID: 12134
+	// Token: 0x04002F78 RID: 12152
 	ModdedConfig,
-	// Token: 0x04002F67 RID: 12135
+	// Token: 0x04002F79 RID: 12153
 	RequiresMod,
-	// Token: 0x04002F68 RID: 12136
+	// Token: 0x04002F7A RID: 12154
 	AirDropMarker,
-	// Token: 0x04002F69 RID: 12137
+	// Token: 0x04002F7B RID: 12155
 	EnemySpawnMode,
-	// Token: 0x04002F6A RID: 12138
+	// Token: 0x04002F7C RID: 12156
 	IsPublic,
-	// Token: 0x04002F6B RID: 12139
+	// Token: 0x04002F7D RID: 12157
 	AllowSpawnNearBackpack,
-	// Token: 0x04002F6C RID: 12140
+	// Token: 0x04002F7E RID: 12158
 	AllowCrossplay,
-	// Token: 0x04002F6D RID: 12141
+	// Token: 0x04002F7F RID: 12159
 	BiomeProgression
 }

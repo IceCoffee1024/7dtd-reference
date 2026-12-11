@@ -1,24 +1,24 @@
 ﻿using System;
 
-// Token: 0x020010A6 RID: 4262
+// Token: 0x020010A8 RID: 4264
 public class TimerEventData
 {
 	// Token: 0x140000DC RID: 220
-	// (add) Token: 0x060086F2 RID: 34546 RVA: 0x00338F68 File Offset: 0x00337168
-	// (remove) Token: 0x060086F3 RID: 34547 RVA: 0x00338FA0 File Offset: 0x003371A0
+	// (add) Token: 0x06008718 RID: 34584 RVA: 0x0033A8A8 File Offset: 0x00338AA8
+	// (remove) Token: 0x06008719 RID: 34585 RVA: 0x0033A8E0 File Offset: 0x00338AE0
 	public event TimerEventHandler FullTimeFinishEvent;
 
 	// Token: 0x140000DD RID: 221
-	// (add) Token: 0x060086F4 RID: 34548 RVA: 0x00338FD8 File Offset: 0x003371D8
-	// (remove) Token: 0x060086F5 RID: 34549 RVA: 0x00339010 File Offset: 0x00337210
+	// (add) Token: 0x0600871A RID: 34586 RVA: 0x0033A918 File Offset: 0x00338B18
+	// (remove) Token: 0x0600871B RID: 34587 RVA: 0x0033A950 File Offset: 0x00338B50
 	public event TimerEventHandler CloseEvent;
 
 	// Token: 0x140000DE RID: 222
-	// (add) Token: 0x060086F6 RID: 34550 RVA: 0x00339048 File Offset: 0x00337248
-	// (remove) Token: 0x060086F7 RID: 34551 RVA: 0x00339080 File Offset: 0x00337280
+	// (add) Token: 0x0600871C RID: 34588 RVA: 0x0033A988 File Offset: 0x00338B88
+	// (remove) Token: 0x0600871D RID: 34589 RVA: 0x0033A9C0 File Offset: 0x00338BC0
 	public event TimerEventHandler AlternateEvent;
 
-	// Token: 0x060086F8 RID: 34552 RVA: 0x003390B5 File Offset: 0x003372B5
+	// Token: 0x0600871E RID: 34590 RVA: 0x0033A9F5 File Offset: 0x00338BF5
 	public void HandleFullTimeFinished()
 	{
 		TimerEventHandler fullTimeFinishEvent = this.FullTimeFinishEvent;
@@ -29,7 +29,7 @@ public class TimerEventData
 		fullTimeFinishEvent(this);
 	}
 
-	// Token: 0x060086F9 RID: 34553 RVA: 0x003390C8 File Offset: 0x003372C8
+	// Token: 0x0600871F RID: 34591 RVA: 0x0033AA08 File Offset: 0x00338C08
 	public void HandleAlternateEvent()
 	{
 		TimerEventHandler alternateEvent = this.AlternateEvent;
@@ -40,7 +40,7 @@ public class TimerEventData
 		alternateEvent(this);
 	}
 
-	// Token: 0x060086FA RID: 34554 RVA: 0x003390DB File Offset: 0x003372DB
+	// Token: 0x06008720 RID: 34592 RVA: 0x0033AA1B File Offset: 0x00338C1B
 	public void HandleClosed()
 	{
 		TimerEventHandler closeEvent = this.CloseEvent;
@@ -51,18 +51,18 @@ public class TimerEventData
 		closeEvent(this);
 	}
 
-	// Token: 0x04006456 RID: 25686
+	// Token: 0x0400646B RID: 25707
 	public object Data;
 
-	// Token: 0x0400645A RID: 25690
+	// Token: 0x0400646F RID: 25711
 	public bool CancelWithActivateButton;
 
-	// Token: 0x0400645B RID: 25691
+	// Token: 0x04006470 RID: 25712
 	public bool CloseOnHit;
 
-	// Token: 0x0400645C RID: 25692
+	// Token: 0x04006471 RID: 25713
 	public float AlternateTime = -1f;
 
-	// Token: 0x0400645D RID: 25693
+	// Token: 0x04006472 RID: 25714
 	public float Completion = -1f;
 }

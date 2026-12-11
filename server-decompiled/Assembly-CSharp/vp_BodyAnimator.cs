@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02001638 RID: 5688
+// Token: 0x0200163D RID: 5693
 [RequireComponent(typeof(Animator))]
 public class vp_BodyAnimator : MonoBehaviour
 {
-	// Token: 0x170014EA RID: 5354
-	// (get) Token: 0x0600B1D3 RID: 45523 RVA: 0x004268E4 File Offset: 0x00424AE4
+	// Token: 0x170014F0 RID: 5360
+	// (get) Token: 0x0600B20C RID: 45580 RVA: 0x004290C4 File Offset: 0x004272C4
 	public vp_WeaponHandler WeaponHandler
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -21,8 +21,8 @@ public class vp_BodyAnimator : MonoBehaviour
 		}
 	}
 
-	// Token: 0x170014EB RID: 5355
-	// (get) Token: 0x0600B1D4 RID: 45524 RVA: 0x0042691F File Offset: 0x00424B1F
+	// Token: 0x170014F1 RID: 5361
+	// (get) Token: 0x0600B20D RID: 45581 RVA: 0x004290FF File Offset: 0x004272FF
 	public Transform Transform
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -36,8 +36,8 @@ public class vp_BodyAnimator : MonoBehaviour
 		}
 	}
 
-	// Token: 0x170014EC RID: 5356
-	// (get) Token: 0x0600B1D5 RID: 45525 RVA: 0x00426941 File Offset: 0x00424B41
+	// Token: 0x170014F2 RID: 5362
+	// (get) Token: 0x0600B20E RID: 45582 RVA: 0x00429121 File Offset: 0x00427321
 	public vp_PlayerEventHandler Player
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -51,8 +51,8 @@ public class vp_BodyAnimator : MonoBehaviour
 		}
 	}
 
-	// Token: 0x170014ED RID: 5357
-	// (get) Token: 0x0600B1D6 RID: 45526 RVA: 0x0042697C File Offset: 0x00424B7C
+	// Token: 0x170014F3 RID: 5363
+	// (get) Token: 0x0600B20F RID: 45583 RVA: 0x0042915C File Offset: 0x0042735C
 	public SkinnedMeshRenderer Renderer
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -66,8 +66,8 @@ public class vp_BodyAnimator : MonoBehaviour
 		}
 	}
 
-	// Token: 0x170014EE RID: 5358
-	// (get) Token: 0x0600B1D7 RID: 45527 RVA: 0x004269A8 File Offset: 0x00424BA8
+	// Token: 0x170014F4 RID: 5364
+	// (get) Token: 0x0600B210 RID: 45584 RVA: 0x00429188 File Offset: 0x00427388
 	public Animator Animator
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -81,8 +81,8 @@ public class vp_BodyAnimator : MonoBehaviour
 		}
 	}
 
-	// Token: 0x170014EF RID: 5359
-	// (get) Token: 0x0600B1D8 RID: 45528 RVA: 0x004269CA File Offset: 0x00424BCA
+	// Token: 0x170014F5 RID: 5365
+	// (get) Token: 0x0600B211 RID: 45585 RVA: 0x004291AA File Offset: 0x004273AA
 	public Vector3 m_LocalVelocity
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -92,8 +92,8 @@ public class vp_BodyAnimator : MonoBehaviour
 		}
 	}
 
-	// Token: 0x170014F0 RID: 5360
-	// (get) Token: 0x0600B1D9 RID: 45529 RVA: 0x00426A06 File Offset: 0x00424C06
+	// Token: 0x170014F6 RID: 5366
+	// (get) Token: 0x0600B212 RID: 45586 RVA: 0x004291E6 File Offset: 0x004273E6
 	public float m_MaxSpeed
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -111,8 +111,8 @@ public class vp_BodyAnimator : MonoBehaviour
 		}
 	}
 
-	// Token: 0x170014F1 RID: 5361
-	// (get) Token: 0x0600B1DA RID: 45530 RVA: 0x00426A40 File Offset: 0x00424C40
+	// Token: 0x170014F7 RID: 5367
+	// (get) Token: 0x0600B213 RID: 45587 RVA: 0x00429220 File Offset: 0x00427420
 	public GameObject HeadPoint
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -129,8 +129,8 @@ public class vp_BodyAnimator : MonoBehaviour
 		}
 	}
 
-	// Token: 0x170014F2 RID: 5362
-	// (get) Token: 0x0600B1DB RID: 45531 RVA: 0x00426AD1 File Offset: 0x00424CD1
+	// Token: 0x170014F8 RID: 5368
+	// (get) Token: 0x0600B214 RID: 45588 RVA: 0x004292B1 File Offset: 0x004274B1
 	public GameObject DebugLookTarget
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -144,8 +144,8 @@ public class vp_BodyAnimator : MonoBehaviour
 		}
 	}
 
-	// Token: 0x170014F3 RID: 5363
-	// (get) Token: 0x0600B1DC RID: 45532 RVA: 0x00426AF4 File Offset: 0x00424CF4
+	// Token: 0x170014F9 RID: 5369
+	// (get) Token: 0x0600B215 RID: 45589 RVA: 0x004292D4 File Offset: 0x004274D4
 	public GameObject DebugLookArrow
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -163,7 +163,7 @@ public class vp_BodyAnimator : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600B1DD RID: 45533 RVA: 0x00426B6D File Offset: 0x00424D6D
+	// Token: 0x0600B216 RID: 45590 RVA: 0x0042934D File Offset: 0x0042754D
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnEnable()
 	{
@@ -173,7 +173,7 @@ public class vp_BodyAnimator : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600B1DE RID: 45534 RVA: 0x00426B89 File Offset: 0x00424D89
+	// Token: 0x0600B217 RID: 45591 RVA: 0x00429369 File Offset: 0x00427569
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnDisable()
 	{
@@ -183,7 +183,7 @@ public class vp_BodyAnimator : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600B1DF RID: 45535 RVA: 0x00426BA5 File Offset: 0x00424DA5
+	// Token: 0x0600B218 RID: 45592 RVA: 0x00429385 File Offset: 0x00427585
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Awake()
 	{
@@ -196,7 +196,7 @@ public class vp_BodyAnimator : MonoBehaviour
 		this.InitMaxSpeeds();
 	}
 
-	// Token: 0x0600B1E0 RID: 45536 RVA: 0x00426BC4 File Offset: 0x00424DC4
+	// Token: 0x0600B219 RID: 45593 RVA: 0x004293A4 File Offset: 0x004275A4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void LateUpdate()
 	{
@@ -219,7 +219,7 @@ public class vp_BodyAnimator : MonoBehaviour
 		this.UpdateHeadPoint();
 	}
 
-	// Token: 0x0600B1E1 RID: 45537 RVA: 0x00426C20 File Offset: 0x00424E20
+	// Token: 0x0600B21A RID: 45594 RVA: 0x00429400 File Offset: 0x00427600
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void UpdateAnimationSpeeds()
 	{
@@ -255,7 +255,7 @@ public class vp_BodyAnimator : MonoBehaviour
 		this.m_CurrentStrafe = ((Mathf.Abs(this.m_CurrentStrafe) > 0.03f) ? this.m_CurrentStrafe : 0f);
 	}
 
-	// Token: 0x0600B1E2 RID: 45538 RVA: 0x00426E0C File Offset: 0x0042500C
+	// Token: 0x0600B21B RID: 45595 RVA: 0x004295EC File Offset: 0x004277EC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual float GetStrafeDirection()
 	{
@@ -270,7 +270,7 @@ public class vp_BodyAnimator : MonoBehaviour
 		return 0f;
 	}
 
-	// Token: 0x0600B1E3 RID: 45539 RVA: 0x00426E6C File Offset: 0x0042506C
+	// Token: 0x0600B21C RID: 45596 RVA: 0x0042964C File Offset: 0x0042784C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void UpdateAnimator()
 	{
@@ -302,7 +302,7 @@ public class vp_BodyAnimator : MonoBehaviour
 		this.Animator.SetFloat(this.VerticalMoveAmount, this.Player.MotorThrottle.Get().y * 10f);
 	}
 
-	// Token: 0x0600B1E4 RID: 45540 RVA: 0x00427108 File Offset: 0x00425308
+	// Token: 0x0600B21D RID: 45597 RVA: 0x004298E8 File Offset: 0x00427AE8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void UpdateDebugInfo()
 	{
@@ -333,7 +333,7 @@ public class vp_BodyAnimator : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600B1E5 RID: 45541 RVA: 0x004271EC File Offset: 0x004253EC
+	// Token: 0x0600B21E RID: 45598 RVA: 0x004299CC File Offset: 0x00427BCC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateHeadPoint()
 	{
@@ -345,7 +345,7 @@ public class vp_BodyAnimator : MonoBehaviour
 		this.HeadPointDirty = false;
 	}
 
-	// Token: 0x0600B1E6 RID: 45542 RVA: 0x00427228 File Offset: 0x00425428
+	// Token: 0x0600B21F RID: 45599 RVA: 0x00429A08 File Offset: 0x00427C08
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void UpdatePosition()
 	{
@@ -359,7 +359,7 @@ public class vp_BodyAnimator : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600B1E7 RID: 45543 RVA: 0x0042727C File Offset: 0x0042547C
+	// Token: 0x0600B220 RID: 45600 RVA: 0x00429A5C File Offset: 0x00427C5C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void UpdateBody()
 	{
@@ -398,7 +398,7 @@ public class vp_BodyAnimator : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600B1E8 RID: 45544 RVA: 0x0042756C File Offset: 0x0042576C
+	// Token: 0x0600B221 RID: 45601 RVA: 0x00429D4C File Offset: 0x00427F4C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void UpdateSpine()
 	{
@@ -443,14 +443,14 @@ public class vp_BodyAnimator : MonoBehaviour
 		this.m_WasMoving = this.Animator.GetBool(this.IsMoving);
 	}
 
-	// Token: 0x0600B1E9 RID: 45545 RVA: 0x0042794C File Offset: 0x00425B4C
+	// Token: 0x0600B222 RID: 45602 RVA: 0x0042A12C File Offset: 0x0042832C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual bool GetIsMoving()
 	{
 		return Vector3.Scale(this.Player.Velocity.Get(), Vector3.right + Vector3.forward).magnitude > 0.01f;
 	}
 
-	// Token: 0x0600B1EA RID: 45546 RVA: 0x00427994 File Offset: 0x00425B94
+	// Token: 0x0600B223 RID: 45603 RVA: 0x0042A174 File Offset: 0x00428374
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual Vector3 GetLookPoint()
 	{
@@ -461,7 +461,7 @@ public class vp_BodyAnimator : MonoBehaviour
 		return this.m_LookPoint;
 	}
 
-	// Token: 0x0600B1EB RID: 45547 RVA: 0x00427A34 File Offset: 0x00425C34
+	// Token: 0x0600B224 RID: 45604 RVA: 0x0042A214 File Offset: 0x00428414
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual List<float> CalculateBoneFalloffs(List<GameObject> boneList)
 	{
@@ -493,7 +493,7 @@ public class vp_BodyAnimator : MonoBehaviour
 		return list;
 	}
 
-	// Token: 0x0600B1EC RID: 45548 RVA: 0x00427AE8 File Offset: 0x00425CE8
+	// Token: 0x0600B225 RID: 45605 RVA: 0x0042A2C8 File Offset: 0x004284C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void StoreReferenceDirections()
 	{
@@ -505,7 +505,7 @@ public class vp_BodyAnimator : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600B1ED RID: 45549 RVA: 0x00427B88 File Offset: 0x00425D88
+	// Token: 0x0600B226 RID: 45606 RVA: 0x0042A368 File Offset: 0x00428568
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void UpdateGrounding()
 	{
@@ -513,7 +513,7 @@ public class vp_BodyAnimator : MonoBehaviour
 		this.m_Grounded = this.m_GroundHit.collider != null;
 	}
 
-	// Token: 0x0600B1EE RID: 45550 RVA: 0x00427BF0 File Offset: 0x00425DF0
+	// Token: 0x0600B227 RID: 45607 RVA: 0x0042A3D0 File Offset: 0x004285D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RefreshWeaponStates()
 	{
@@ -529,7 +529,7 @@ public class vp_BodyAnimator : MonoBehaviour
 		this.WeaponHandler.CurrentWeapon.SetState("Zoom", this.Player.Zoom.Active, false, false);
 	}
 
-	// Token: 0x0600B1EF RID: 45551 RVA: 0x00427C70 File Offset: 0x00425E70
+	// Token: 0x0600B228 RID: 45608 RVA: 0x0042A450 File Offset: 0x00428650
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitMaxSpeeds()
 	{
@@ -546,7 +546,7 @@ public class vp_BodyAnimator : MonoBehaviour
 		this.m_MaxCrouchSpeed = 1.44f;
 	}
 
-	// Token: 0x0600B1F0 RID: 45552 RVA: 0x00427CF0 File Offset: 0x00425EF0
+	// Token: 0x0600B229 RID: 45609 RVA: 0x0042A4D0 File Offset: 0x004286D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitHashIDs()
 	{
@@ -572,7 +572,7 @@ public class vp_BodyAnimator : MonoBehaviour
 		this.WeaponTypeIndex = Animator.StringToHash("WeaponType");
 	}
 
-	// Token: 0x0600B1F1 RID: 45553 RVA: 0x00427E40 File Offset: 0x00426040
+	// Token: 0x0600B22A RID: 45610 RVA: 0x0042A620 File Offset: 0x00428820
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitHeadLook()
 	{
@@ -595,7 +595,7 @@ public class vp_BodyAnimator : MonoBehaviour
 		this.StoreReferenceDirections();
 	}
 
-	// Token: 0x0600B1F2 RID: 45554 RVA: 0x00427EF4 File Offset: 0x004260F4
+	// Token: 0x0600B22B RID: 45611 RVA: 0x0042A6D4 File Offset: 0x004288D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsValidSetup()
 	{
@@ -628,7 +628,7 @@ public class vp_BodyAnimator : MonoBehaviour
 		return false;
 	}
 
-	// Token: 0x0600B1F3 RID: 45555 RVA: 0x00428010 File Offset: 0x00426210
+	// Token: 0x0600B22C RID: 45612 RVA: 0x0042A7F0 File Offset: 0x004289F0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void NotInSameHierarchyError(GameObject o)
 	{
@@ -642,8 +642,8 @@ public class vp_BodyAnimator : MonoBehaviour
 		}));
 	}
 
-	// Token: 0x170014F4 RID: 5364
-	// (get) Token: 0x0600B1F4 RID: 45556 RVA: 0x00428065 File Offset: 0x00426265
+	// Token: 0x170014FA RID: 5370
+	// (get) Token: 0x0600B22D RID: 45613 RVA: 0x0042A845 File Offset: 0x00428A45
 	public virtual float OnValue_BodyYaw
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -653,7 +653,7 @@ public class vp_BodyAnimator : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600B1F5 RID: 45557 RVA: 0x00428077 File Offset: 0x00426277
+	// Token: 0x0600B22E RID: 45614 RVA: 0x0042A857 File Offset: 0x00428A57
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnStart_Attack()
 	{
@@ -661,7 +661,7 @@ public class vp_BodyAnimator : MonoBehaviour
 		this.Animator.SetBool(this.IsAttacking, true);
 	}
 
-	// Token: 0x0600B1F6 RID: 45558 RVA: 0x00428096 File Offset: 0x00426296
+	// Token: 0x0600B22F RID: 45615 RVA: 0x0042A876 File Offset: 0x00428A76
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnStop_Attack()
 	{
@@ -672,7 +672,7 @@ public class vp_BodyAnimator : MonoBehaviour
 		}, this.m_AttackDoneTimer);
 	}
 
-	// Token: 0x0600B1F7 RID: 45559 RVA: 0x004280B4 File Offset: 0x004262B4
+	// Token: 0x0600B230 RID: 45616 RVA: 0x0042A894 File Offset: 0x00428A94
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnStop_Zoom()
 	{
@@ -686,28 +686,28 @@ public class vp_BodyAnimator : MonoBehaviour
 		}, this.m_AttackDoneTimer);
 	}
 
-	// Token: 0x0600B1F8 RID: 45560 RVA: 0x004280D2 File Offset: 0x004262D2
+	// Token: 0x0600B231 RID: 45617 RVA: 0x0042A8B2 File Offset: 0x00428AB2
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnStart_Reload()
 	{
 		this.Animator.SetTrigger(this.StartReload);
 	}
 
-	// Token: 0x0600B1F9 RID: 45561 RVA: 0x004280E5 File Offset: 0x004262E5
+	// Token: 0x0600B232 RID: 45618 RVA: 0x0042A8C5 File Offset: 0x00428AC5
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnStart_OutOfControl()
 	{
 		this.Animator.SetTrigger(this.StartOutOfControl);
 	}
 
-	// Token: 0x0600B1FA RID: 45562 RVA: 0x004280F8 File Offset: 0x004262F8
+	// Token: 0x0600B233 RID: 45619 RVA: 0x0042A8D8 File Offset: 0x00428AD8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnStart_Climb()
 	{
 		this.Animator.SetTrigger(this.StartClimb);
 	}
 
-	// Token: 0x0600B1FB RID: 45563 RVA: 0x0042810B File Offset: 0x0042630B
+	// Token: 0x0600B234 RID: 45620 RVA: 0x0042A8EB File Offset: 0x00428AEB
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnStart_Dead()
 	{
@@ -717,14 +717,14 @@ public class vp_BodyAnimator : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600B1FC RID: 45564 RVA: 0x00428125 File Offset: 0x00426325
+	// Token: 0x0600B235 RID: 45621 RVA: 0x0042A905 File Offset: 0x00428B05
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnStop_Dead()
 	{
 		this.HeadPointDirty = true;
 	}
 
-	// Token: 0x0600B1FD RID: 45565 RVA: 0x0042812E File Offset: 0x0042632E
+	// Token: 0x0600B236 RID: 45622 RVA: 0x0042A90E File Offset: 0x00428B0E
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnMessage_CameraToggle3rdPerson()
 	{
@@ -732,8 +732,8 @@ public class vp_BodyAnimator : MonoBehaviour
 		this.HeadPointDirty = true;
 	}
 
-	// Token: 0x170014F5 RID: 5365
-	// (get) Token: 0x0600B1FE RID: 45566 RVA: 0x00428148 File Offset: 0x00426348
+	// Token: 0x170014FB RID: 5371
+	// (get) Token: 0x0600B237 RID: 45623 RVA: 0x0042A928 File Offset: 0x00428B28
 	public virtual Vector3 OnValue_HeadLookDirection
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -743,8 +743,8 @@ public class vp_BodyAnimator : MonoBehaviour
 		}
 	}
 
-	// Token: 0x170014F6 RID: 5366
-	// (get) Token: 0x0600B1FF RID: 45567 RVA: 0x0041B822 File Offset: 0x00419A22
+	// Token: 0x170014FC RID: 5372
+	// (get) Token: 0x0600B238 RID: 45624 RVA: 0x0041E002 File Offset: 0x0041C202
 	public virtual Vector3 OnValue_LookPoint
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -754,354 +754,354 @@ public class vp_BodyAnimator : MonoBehaviour
 		}
 	}
 
-	// Token: 0x04008534 RID: 34100
+	// Token: 0x04008558 RID: 34136
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public bool m_IsValid = true;
 
-	// Token: 0x04008535 RID: 34101
+	// Token: 0x04008559 RID: 34137
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Vector3 m_ValidLookPoint = Vector3.zero;
 
-	// Token: 0x04008536 RID: 34102
+	// Token: 0x0400855A RID: 34138
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public float m_ValidLookPointForward;
 
-	// Token: 0x04008537 RID: 34103
+	// Token: 0x0400855B RID: 34139
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public bool HeadPointDirty = true;
 
-	// Token: 0x04008538 RID: 34104
+	// Token: 0x0400855C RID: 34140
 	public GameObject HeadBone;
 
-	// Token: 0x04008539 RID: 34105
+	// Token: 0x0400855D RID: 34141
 	public GameObject LowestSpineBone;
 
-	// Token: 0x0400853A RID: 34106
+	// Token: 0x0400855E RID: 34142
 	[Range(0f, 90f)]
 	public float HeadPitchCap = 45f;
 
-	// Token: 0x0400853B RID: 34107
+	// Token: 0x0400855F RID: 34143
 	[Range(2f, 20f)]
 	public float HeadPitchSpeed = 7f;
 
-	// Token: 0x0400853C RID: 34108
+	// Token: 0x04008560 RID: 34144
 	[Range(0.2f, 20f)]
 	public float HeadYawSpeed = 2f;
 
-	// Token: 0x0400853D RID: 34109
+	// Token: 0x04008561 RID: 34145
 	[Range(0f, 1f)]
 	public float LeaningFactor = 0.25f;
-
-	// Token: 0x0400853E RID: 34110
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public List<GameObject> m_HeadLookBones = new List<GameObject>();
-
-	// Token: 0x0400853F RID: 34111
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public List<Vector3> m_ReferenceUpDirs;
-
-	// Token: 0x04008540 RID: 34112
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public List<Vector3> m_ReferenceLookDirs;
-
-	// Token: 0x04008541 RID: 34113
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float m_CurrentHeadLookYaw;
-
-	// Token: 0x04008542 RID: 34114
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float m_CurrentHeadLookPitch;
-
-	// Token: 0x04008543 RID: 34115
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public List<float> m_HeadLookFalloffs = new List<float>();
-
-	// Token: 0x04008544 RID: 34116
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public List<float> m_HeadLookCurrentFalloffs;
-
-	// Token: 0x04008545 RID: 34117
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public List<float> m_HeadLookTargetFalloffs;
-
-	// Token: 0x04008546 RID: 34118
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public Vector3 m_HeadLookTargetWorldDir;
-
-	// Token: 0x04008547 RID: 34119
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public Vector3 m_HeadLookCurrentWorldDir;
-
-	// Token: 0x04008548 RID: 34120
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public Vector3 m_HeadLookBackup = Vector3.zero;
-
-	// Token: 0x04008549 RID: 34121
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public Vector3 m_LookPoint = Vector3.zero;
-
-	// Token: 0x0400854A RID: 34122
-	public float FeetAdjustAngle = 80f;
-
-	// Token: 0x0400854B RID: 34123
-	public float FeetAdjustSpeedStanding = 10f;
-
-	// Token: 0x0400854C RID: 34124
-	public float FeetAdjustSpeedMoving = 12f;
-
-	// Token: 0x0400854D RID: 34125
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float m_PrevBodyYaw;
-
-	// Token: 0x0400854E RID: 34126
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float m_BodyYaw;
-
-	// Token: 0x0400854F RID: 34127
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float m_CurrentBodyYawTarget;
-
-	// Token: 0x04008550 RID: 34128
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float m_LastYaw;
-
-	// Token: 0x04008551 RID: 34129
-	public Vector3 ClimbOffset = Vector3.forward * 0.6f;
-
-	// Token: 0x04008552 RID: 34130
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float m_CurrentForward;
-
-	// Token: 0x04008553 RID: 34131
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float m_CurrentStrafe;
-
-	// Token: 0x04008554 RID: 34132
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float m_CurrentTurn;
-
-	// Token: 0x04008555 RID: 34133
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float m_CurrentTurnTarget;
-
-	// Token: 0x04008556 RID: 34134
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float m_MaxWalkSpeed = 1f;
-
-	// Token: 0x04008557 RID: 34135
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float m_MaxRunSpeed = 1f;
-
-	// Token: 0x04008558 RID: 34136
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float m_MaxCrouchSpeed = 1f;
-
-	// Token: 0x04008559 RID: 34137
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public bool m_WasMoving;
-
-	// Token: 0x0400855A RID: 34138
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public RaycastHit m_GroundHit;
-
-	// Token: 0x0400855B RID: 34139
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public bool m_Grounded = true;
-
-	// Token: 0x0400855C RID: 34140
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public vp_Timer.Handle m_AttackDoneTimer = new vp_Timer.Handle();
-
-	// Token: 0x0400855D RID: 34141
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float m_NextAllowedUpdateTurnTargetTime;
-
-	// Token: 0x0400855E RID: 34142
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public const float TURNMODIFIER = 0.2f;
-
-	// Token: 0x0400855F RID: 34143
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public const float CROUCHTURNMODIFIER = 100f;
-
-	// Token: 0x04008560 RID: 34144
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public const float MOVEMODIFIER = 100f;
-
-	// Token: 0x04008561 RID: 34145
-	public bool ShowDebugObjects;
 
 	// Token: 0x04008562 RID: 34146
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public int ForwardAmount;
+	public List<GameObject> m_HeadLookBones = new List<GameObject>();
 
 	// Token: 0x04008563 RID: 34147
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public int PitchAmount;
+	public List<Vector3> m_ReferenceUpDirs;
 
 	// Token: 0x04008564 RID: 34148
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public int StrafeAmount;
+	public List<Vector3> m_ReferenceLookDirs;
 
 	// Token: 0x04008565 RID: 34149
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public int TurnAmount;
+	public float m_CurrentHeadLookYaw;
 
 	// Token: 0x04008566 RID: 34150
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public int VerticalMoveAmount;
+	public float m_CurrentHeadLookPitch;
 
 	// Token: 0x04008567 RID: 34151
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public int IsAttacking;
+	public List<float> m_HeadLookFalloffs = new List<float>();
 
 	// Token: 0x04008568 RID: 34152
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public int IsClimbing;
+	public List<float> m_HeadLookCurrentFalloffs;
 
 	// Token: 0x04008569 RID: 34153
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public int IsCrouching;
+	public List<float> m_HeadLookTargetFalloffs;
 
 	// Token: 0x0400856A RID: 34154
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public int IsGrounded;
+	public Vector3 m_HeadLookTargetWorldDir;
 
 	// Token: 0x0400856B RID: 34155
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public int IsMoving;
+	public Vector3 m_HeadLookCurrentWorldDir;
 
 	// Token: 0x0400856C RID: 34156
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public int IsOutOfControl;
+	public Vector3 m_HeadLookBackup = Vector3.zero;
 
 	// Token: 0x0400856D RID: 34157
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public int IsReloading;
+	public Vector3 m_LookPoint = Vector3.zero;
 
 	// Token: 0x0400856E RID: 34158
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public int IsRunning;
+	public float FeetAdjustAngle = 80f;
 
 	// Token: 0x0400856F RID: 34159
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public int IsSettingWeapon;
+	public float FeetAdjustSpeedStanding = 10f;
 
 	// Token: 0x04008570 RID: 34160
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public int IsZooming;
+	public float FeetAdjustSpeedMoving = 12f;
 
 	// Token: 0x04008571 RID: 34161
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public int StartClimb;
+	public float m_PrevBodyYaw;
 
 	// Token: 0x04008572 RID: 34162
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public int StartOutOfControl;
+	public float m_BodyYaw;
 
 	// Token: 0x04008573 RID: 34163
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public int StartReload;
+	public float m_CurrentBodyYawTarget;
 
 	// Token: 0x04008574 RID: 34164
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public int WeaponGripIndex;
+	public float m_LastYaw;
 
 	// Token: 0x04008575 RID: 34165
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public int WeaponTypeIndex;
+	public Vector3 ClimbOffset = Vector3.forward * 0.6f;
 
 	// Token: 0x04008576 RID: 34166
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public vp_WeaponHandler m_WeaponHandler;
+	public float m_CurrentForward;
 
 	// Token: 0x04008577 RID: 34167
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public Transform m_Transform;
+	public float m_CurrentStrafe;
 
 	// Token: 0x04008578 RID: 34168
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public vp_PlayerEventHandler m_Player;
+	public float m_CurrentTurn;
 
 	// Token: 0x04008579 RID: 34169
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public SkinnedMeshRenderer m_Renderer;
+	public float m_CurrentTurnTarget;
 
 	// Token: 0x0400857A RID: 34170
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public Animator m_Animator;
+	public float m_MaxWalkSpeed = 1f;
 
 	// Token: 0x0400857B RID: 34171
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public GameObject m_HeadPoint;
+	public float m_MaxRunSpeed = 1f;
 
 	// Token: 0x0400857C RID: 34172
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
-	public GameObject m_DebugLookTarget;
+	public float m_MaxCrouchSpeed = 1f;
 
 	// Token: 0x0400857D RID: 34173
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public bool m_WasMoving;
+
+	// Token: 0x0400857E RID: 34174
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public RaycastHit m_GroundHit;
+
+	// Token: 0x0400857F RID: 34175
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public bool m_Grounded = true;
+
+	// Token: 0x04008580 RID: 34176
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public vp_Timer.Handle m_AttackDoneTimer = new vp_Timer.Handle();
+
+	// Token: 0x04008581 RID: 34177
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public float m_NextAllowedUpdateTurnTargetTime;
+
+	// Token: 0x04008582 RID: 34178
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public const float TURNMODIFIER = 0.2f;
+
+	// Token: 0x04008583 RID: 34179
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public const float CROUCHTURNMODIFIER = 100f;
+
+	// Token: 0x04008584 RID: 34180
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public const float MOVEMODIFIER = 100f;
+
+	// Token: 0x04008585 RID: 34181
+	public bool ShowDebugObjects;
+
+	// Token: 0x04008586 RID: 34182
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public int ForwardAmount;
+
+	// Token: 0x04008587 RID: 34183
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public int PitchAmount;
+
+	// Token: 0x04008588 RID: 34184
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public int StrafeAmount;
+
+	// Token: 0x04008589 RID: 34185
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public int TurnAmount;
+
+	// Token: 0x0400858A RID: 34186
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public int VerticalMoveAmount;
+
+	// Token: 0x0400858B RID: 34187
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public int IsAttacking;
+
+	// Token: 0x0400858C RID: 34188
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public int IsClimbing;
+
+	// Token: 0x0400858D RID: 34189
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public int IsCrouching;
+
+	// Token: 0x0400858E RID: 34190
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public int IsGrounded;
+
+	// Token: 0x0400858F RID: 34191
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public int IsMoving;
+
+	// Token: 0x04008590 RID: 34192
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public int IsOutOfControl;
+
+	// Token: 0x04008591 RID: 34193
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public int IsReloading;
+
+	// Token: 0x04008592 RID: 34194
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public int IsRunning;
+
+	// Token: 0x04008593 RID: 34195
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public int IsSettingWeapon;
+
+	// Token: 0x04008594 RID: 34196
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public int IsZooming;
+
+	// Token: 0x04008595 RID: 34197
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public int StartClimb;
+
+	// Token: 0x04008596 RID: 34198
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public int StartOutOfControl;
+
+	// Token: 0x04008597 RID: 34199
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public int StartReload;
+
+	// Token: 0x04008598 RID: 34200
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public int WeaponGripIndex;
+
+	// Token: 0x04008599 RID: 34201
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public int WeaponTypeIndex;
+
+	// Token: 0x0400859A RID: 34202
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public vp_WeaponHandler m_WeaponHandler;
+
+	// Token: 0x0400859B RID: 34203
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Transform m_Transform;
+
+	// Token: 0x0400859C RID: 34204
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public vp_PlayerEventHandler m_Player;
+
+	// Token: 0x0400859D RID: 34205
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public SkinnedMeshRenderer m_Renderer;
+
+	// Token: 0x0400859E RID: 34206
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Animator m_Animator;
+
+	// Token: 0x0400859F RID: 34207
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public GameObject m_HeadPoint;
+
+	// Token: 0x040085A0 RID: 34208
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public GameObject m_DebugLookTarget;
+
+	// Token: 0x040085A1 RID: 34209
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public GameObject m_DebugLookArrow;

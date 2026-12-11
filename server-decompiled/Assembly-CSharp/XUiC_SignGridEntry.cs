@@ -3,12 +3,12 @@ using InControl;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02001057 RID: 4183
+// Token: 0x02001059 RID: 4185
 [global::UnityEngine.Scripting.Preserve]
 public class XUiC_SignGridEntry : XUiC_SelectableEntry
 {
-	// Token: 0x17000F8C RID: 3980
-	// (get) Token: 0x06008435 RID: 33845 RVA: 0x00327AC0 File Offset: 0x00325CC0
+	// Token: 0x17000F8F RID: 3983
+	// (get) Token: 0x0600845B RID: 33883 RVA: 0x003293E8 File Offset: 0x003275E8
 	public virtual Color32 BackgroundColor
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -18,8 +18,8 @@ public class XUiC_SignGridEntry : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x17000F8D RID: 3981
-	// (get) Token: 0x06008436 RID: 33846 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000F90 RID: 3984
+	// (get) Token: 0x0600845C RID: 33884 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public virtual bool IsSelectable
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -29,13 +29,13 @@ public class XUiC_SignGridEntry : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x06008437 RID: 33847 RVA: 0x00327AC7 File Offset: 0x00325CC7
+	// Token: 0x0600845D RID: 33885 RVA: 0x003293EF File Offset: 0x003275EF
 	public XUiC_SignGridEntry()
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06008438 RID: 33848 RVA: 0x00327AF5 File Offset: 0x00325CF5
+	// Token: 0x0600845E RID: 33886 RVA: 0x0032941D File Offset: 0x0032761D
 	public override void Init()
 	{
 		base.Init();
@@ -43,7 +43,7 @@ public class XUiC_SignGridEntry : XUiC_SelectableEntry
 		this.background = base.GetChildById("background").ViewComponent as XUiV_Sprite;
 	}
 
-	// Token: 0x06008439 RID: 33849 RVA: 0x00327B34 File Offset: 0x00325D34
+	// Token: 0x0600845F RID: 33887 RVA: 0x0032945C File Offset: 0x0032765C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void SelectedChanged(bool isSelected)
 	{
@@ -62,7 +62,7 @@ public class XUiC_SignGridEntry : XUiC_SelectableEntry
 		onBecameSelected(this);
 	}
 
-	// Token: 0x0600843A RID: 33850 RVA: 0x00327B8C File Offset: 0x00325D8C
+	// Token: 0x06008460 RID: 33888 RVA: 0x003294B4 File Offset: 0x003276B4
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -113,14 +113,14 @@ public class XUiC_SignGridEntry : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x0600843B RID: 33851 RVA: 0x00327CC6 File Offset: 0x00325EC6
+	// Token: 0x06008461 RID: 33889 RVA: 0x003295EE File Offset: 0x003277EE
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void HandleClick()
 	{
 		base.IsSelected = true;
 	}
 
-	// Token: 0x0600843C RID: 33852 RVA: 0x00327CD0 File Offset: 0x00325ED0
+	// Token: 0x06008462 RID: 33890 RVA: 0x003295F8 File Offset: 0x003277F8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnHovered(bool _isOver)
 	{
@@ -139,7 +139,7 @@ public class XUiC_SignGridEntry : XUiC_SelectableEntry
 		base.OnHovered(_isOver);
 	}
 
-	// Token: 0x0600843D RID: 33853 RVA: 0x00327D24 File Offset: 0x00325F24
+	// Token: 0x06008463 RID: 33891 RVA: 0x0032964C File Offset: 0x0032784C
 	public override bool ParseAttribute(string name, string value)
 	{
 		bool flag = base.ParseAttribute(name, value);
@@ -169,28 +169,28 @@ public class XUiC_SignGridEntry : XUiC_SelectableEntry
 		return flag;
 	}
 
-	// Token: 0x0400622D RID: 25133
+	// Token: 0x04006242 RID: 25154
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isOver;
 
-	// Token: 0x0400622E RID: 25134
+	// Token: 0x04006243 RID: 25155
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Color32 selectColor = new Color32(byte.MaxValue, byte.MaxValue, byte.MaxValue, byte.MaxValue);
 
-	// Token: 0x0400622F RID: 25135
+	// Token: 0x04006244 RID: 25156
 	public static Color32 backgroundColor = new Color32(96, 96, 96, byte.MaxValue);
 
-	// Token: 0x04006230 RID: 25136
+	// Token: 0x04006245 RID: 25157
 	public static Color32 highlightColor = new Color32(222, 206, 163, byte.MaxValue);
 
-	// Token: 0x04006231 RID: 25137
+	// Token: 0x04006246 RID: 25158
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite highlightOverlay;
 
-	// Token: 0x04006232 RID: 25138
+	// Token: 0x04006247 RID: 25159
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite background;
 
-	// Token: 0x04006233 RID: 25139
+	// Token: 0x04006248 RID: 25160
 	public Action<XUiC_SignGridEntry> OnBecameSelected;
 }

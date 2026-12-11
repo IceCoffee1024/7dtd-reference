@@ -11,12 +11,12 @@ using UnityEngine.Scripting;
 
 namespace SandboxOptions
 {
-	// Token: 0x020018F7 RID: 6391
+	// Token: 0x02001909 RID: 6409
 	[Preserve]
 	public class SandboxOptionManager
 	{
-		// Token: 0x170018CB RID: 6347
-		// (get) Token: 0x0600C4AC RID: 50348 RVA: 0x00482BF4 File Offset: 0x00480DF4
+		// Token: 0x170018E1 RID: 6369
+		// (get) Token: 0x0600C51C RID: 50460 RVA: 0x00485ED8 File Offset: 0x004840D8
 		public static SandboxOptionManager Current
 		{
 			get
@@ -29,8 +29,8 @@ namespace SandboxOptions
 			}
 		}
 
-		// Token: 0x170018CC RID: 6348
-		// (get) Token: 0x0600C4AD RID: 50349 RVA: 0x00482C0C File Offset: 0x00480E0C
+		// Token: 0x170018E2 RID: 6370
+		// (get) Token: 0x0600C51D RID: 50461 RVA: 0x00485EF0 File Offset: 0x004840F0
 		public static bool HasInstance
 		{
 			get
@@ -39,25 +39,25 @@ namespace SandboxOptions
 			}
 		}
 
-		// Token: 0x0600C4AE RID: 50350 RVA: 0x00482C18 File Offset: 0x00480E18
+		// Token: 0x0600C51E RID: 50462 RVA: 0x00485EFC File Offset: 0x004840FC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public SandboxOptionManager()
 		{
 		}
 
-		// Token: 0x0600C4AF RID: 50351 RVA: 0x00482C6D File Offset: 0x00480E6D
+		// Token: 0x0600C51F RID: 50463 RVA: 0x00485F51 File Offset: 0x00484151
 		public void Cleanup()
 		{
 			SandboxOptionManager.instance = null;
 		}
 
-		// Token: 0x170018CD RID: 6349
-		// (get) Token: 0x0600C4B0 RID: 50352 RVA: 0x00482C75 File Offset: 0x00480E75
-		// (set) Token: 0x0600C4B1 RID: 50353 RVA: 0x00482C7D File Offset: 0x00480E7D
+		// Token: 0x170018E3 RID: 6371
+		// (get) Token: 0x0600C520 RID: 50464 RVA: 0x00485F59 File Offset: 0x00484159
+		// (set) Token: 0x0600C521 RID: 50465 RVA: 0x00485F61 File Offset: 0x00484161
 		public byte CurrentFileVersion { get; set; }
 
-		// Token: 0x170018CE RID: 6350
-		// (get) Token: 0x0600C4B2 RID: 50354 RVA: 0x00482C86 File Offset: 0x00480E86
+		// Token: 0x170018E4 RID: 6372
+		// (get) Token: 0x0600C522 RID: 50466 RVA: 0x00485F6A File Offset: 0x0048416A
 		public bool IsInit
 		{
 			get
@@ -66,7 +66,7 @@ namespace SandboxOptions
 			}
 		}
 
-		// Token: 0x0600C4B3 RID: 50355 RVA: 0x00482C8E File Offset: 0x00480E8E
+		// Token: 0x0600C523 RID: 50467 RVA: 0x00485F72 File Offset: 0x00484172
 		public void Init()
 		{
 			SandboxOptionManager.originalGravity = Physics.gravity;
@@ -80,7 +80,7 @@ namespace SandboxOptions
 			Log.Warning("SandboxOptionManager Init called when it's already init");
 		}
 
-		// Token: 0x0600C4B4 RID: 50356 RVA: 0x00482CC0 File Offset: 0x00480EC0
+		// Token: 0x0600C524 RID: 50468 RVA: 0x00485FA4 File Offset: 0x004841A4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void SetupOptions()
 		{
@@ -760,7 +760,7 @@ namespace SandboxOptions
 			this.InitValueSets();
 		}
 
-		// Token: 0x0600C4B5 RID: 50357 RVA: 0x00485A68 File Offset: 0x00483C68
+		// Token: 0x0600C525 RID: 50469 RVA: 0x00488D4C File Offset: 0x00486F4C
 		public void InitValueSets()
 		{
 			foreach (SandboxOptionValueSet sandboxOptionValueSet in this.ValueSets.Values)
@@ -769,7 +769,7 @@ namespace SandboxOptions
 			}
 		}
 
-		// Token: 0x0600C4B6 RID: 50358 RVA: 0x00485AC0 File Offset: 0x00483CC0
+		// Token: 0x0600C526 RID: 50470 RVA: 0x00488DA4 File Offset: 0x00486FA4
 		public List<string> GetAllPresetGroups()
 		{
 			List<string> list = new List<string>();
@@ -784,7 +784,7 @@ namespace SandboxOptions
 			return list;
 		}
 
-		// Token: 0x0600C4B7 RID: 50359 RVA: 0x00485B0C File Offset: 0x00483D0C
+		// Token: 0x0600C527 RID: 50471 RVA: 0x00488DF0 File Offset: 0x00486FF0
 		public bool GetPresetsForGroup(string presetGroupName)
 		{
 			for (int i = 0; i < this.SandboxPresets.Count; i++)
@@ -797,7 +797,7 @@ namespace SandboxOptions
 			return false;
 		}
 
-		// Token: 0x0600C4B8 RID: 50360 RVA: 0x00485B4B File Offset: 0x00483D4B
+		// Token: 0x0600C528 RID: 50472 RVA: 0x00488E2F File Offset: 0x0048702F
 		public static BaseSandboxOption.OptionTypes GetOptionType(SandboxOptions optionType)
 		{
 			if (SandboxOptionManager.Current.SandboxOptionsDict.ContainsKey(optionType))
@@ -807,7 +807,7 @@ namespace SandboxOptions
 			return BaseSandboxOption.OptionTypes.Invalid;
 		}
 
-		// Token: 0x0600C4B9 RID: 50361 RVA: 0x00485B78 File Offset: 0x00483D78
+		// Token: 0x0600C529 RID: 50473 RVA: 0x00488E5C File Offset: 0x0048705C
 		public static bool GetBool(SandboxOptions optionType)
 		{
 			if (!SandboxOptionManager.Current.SandboxOptionsDict.ContainsKey(optionType))
@@ -821,7 +821,7 @@ namespace SandboxOptions
 			return SandboxOptionManager.Current.SandboxOptionsDict[optionType].GetBoolValue();
 		}
 
-		// Token: 0x0600C4BA RID: 50362 RVA: 0x00485BD8 File Offset: 0x00483DD8
+		// Token: 0x0600C52A RID: 50474 RVA: 0x00488EBC File Offset: 0x004870BC
 		public static float GetFloat(SandboxOptions optionType)
 		{
 			if (!SandboxOptionManager.Current.SandboxOptionsDict.ContainsKey(optionType))
@@ -835,7 +835,7 @@ namespace SandboxOptions
 			return SandboxOptionManager.Current.SandboxOptionsDict[optionType].GetFloatValue();
 		}
 
-		// Token: 0x0600C4BB RID: 50363 RVA: 0x00485C3C File Offset: 0x00483E3C
+		// Token: 0x0600C52B RID: 50475 RVA: 0x00488F20 File Offset: 0x00487120
 		public static int GetInt(SandboxOptions optionType)
 		{
 			if (!SandboxOptionManager.Current.SandboxOptionsDict.ContainsKey(optionType))
@@ -849,7 +849,7 @@ namespace SandboxOptions
 			return SandboxOptionManager.Current.SandboxOptionsDict[optionType].GetIntValue();
 		}
 
-		// Token: 0x0600C4BC RID: 50364 RVA: 0x00485C9C File Offset: 0x00483E9C
+		// Token: 0x0600C52C RID: 50476 RVA: 0x00488F80 File Offset: 0x00487180
 		public static int GetIndex(SandboxOptions optionType)
 		{
 			if (SandboxOptionManager.Current.SandboxOptionsDict.ContainsKey(optionType))
@@ -859,7 +859,7 @@ namespace SandboxOptions
 			return 0;
 		}
 
-		// Token: 0x0600C4BD RID: 50365 RVA: 0x00485CC8 File Offset: 0x00483EC8
+		// Token: 0x0600C52D RID: 50477 RVA: 0x00488FAC File Offset: 0x004871AC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void AddSandboxOption(BaseSandboxOption option)
 		{
@@ -871,7 +871,7 @@ namespace SandboxOptions
 			this.SandboxOptionsDict.Add(option.Option, option);
 		}
 
-		// Token: 0x0600C4BE RID: 50366 RVA: 0x00485D31 File Offset: 0x00483F31
+		// Token: 0x0600C52E RID: 50478 RVA: 0x00489015 File Offset: 0x00487215
 		public static BaseSandboxOption GetOption(SandboxOptions optionType)
 		{
 			if (SandboxOptionManager.Current.SandboxOptionsDict.ContainsKey(optionType))
@@ -881,7 +881,7 @@ namespace SandboxOptions
 			return null;
 		}
 
-		// Token: 0x0600C4BF RID: 50367 RVA: 0x00485D57 File Offset: 0x00483F57
+		// Token: 0x0600C52F RID: 50479 RVA: 0x0048903B File Offset: 0x0048723B
 		public bool SetOption(SandboxOptions optionType, string value)
 		{
 			BaseSandboxOption baseSandboxOption = this.SandboxOptionsDict[optionType];
@@ -889,7 +889,7 @@ namespace SandboxOptions
 			return baseSandboxOption.IsChanged();
 		}
 
-		// Token: 0x0600C4C0 RID: 50368 RVA: 0x00485D74 File Offset: 0x00483F74
+		// Token: 0x0600C530 RID: 50480 RVA: 0x00489058 File Offset: 0x00487258
 		public void SetOption(SandboxOptions optionType, int value)
 		{
 			SandboxOptionInt sandboxOptionInt = this.SandboxOptionsDict[optionType] as SandboxOptionInt;
@@ -932,7 +932,7 @@ namespace SandboxOptions
 			}
 		}
 
-		// Token: 0x0600C4C1 RID: 50369 RVA: 0x00485F18 File Offset: 0x00484118
+		// Token: 0x0600C531 RID: 50481 RVA: 0x004891FC File Offset: 0x004873FC
 		public void SetOption(SandboxOptions optionType, float value)
 		{
 			SandboxOptionFloat sandboxOptionFloat = this.SandboxOptionsDict[optionType] as SandboxOptionFloat;
@@ -954,7 +954,7 @@ namespace SandboxOptions
 			}
 		}
 
-		// Token: 0x0600C4C2 RID: 50370 RVA: 0x00485FE4 File Offset: 0x004841E4
+		// Token: 0x0600C532 RID: 50482 RVA: 0x004892C8 File Offset: 0x004874C8
 		public void SetOption(SandboxOptions optionType, bool value)
 		{
 			SandboxOptionBoolean sandboxOptionBoolean = this.SandboxOptionsDict[optionType] as SandboxOptionBoolean;
@@ -976,13 +976,13 @@ namespace SandboxOptions
 			}
 		}
 
-		// Token: 0x0600C4C3 RID: 50371 RVA: 0x004860AE File Offset: 0x004842AE
+		// Token: 0x0600C533 RID: 50483 RVA: 0x00489392 File Offset: 0x00487592
 		public void SetOptionToDefault(SandboxOptions optionType)
 		{
 			this.SandboxOptionsDict[optionType].SetToDefault();
 		}
 
-		// Token: 0x0600C4C4 RID: 50372 RVA: 0x004860C4 File Offset: 0x004842C4
+		// Token: 0x0600C534 RID: 50484 RVA: 0x004893A8 File Offset: 0x004875A8
 		public void OutputToConsole()
 		{
 			for (int i = 0; i < 165; i++)
@@ -995,7 +995,7 @@ namespace SandboxOptions
 			}
 		}
 
-		// Token: 0x0600C4C5 RID: 50373 RVA: 0x00486128 File Offset: 0x00484328
+		// Token: 0x0600C535 RID: 50485 RVA: 0x0048940C File Offset: 0x0048760C
 		public void ResetAllToDefault()
 		{
 			foreach (BaseSandboxOption baseSandboxOption in this.SandboxOptionsDict.Values)
@@ -1004,14 +1004,14 @@ namespace SandboxOptions
 			}
 		}
 
-		// Token: 0x0600C4C6 RID: 50374 RVA: 0x00486180 File Offset: 0x00484380
+		// Token: 0x0600C536 RID: 50486 RVA: 0x00489464 File Offset: 0x00487664
 		public void SetWorldAndGame(string world, string game)
 		{
 			this.WorldName = world;
 			this.GameName = game;
 		}
 
-		// Token: 0x0600C4C7 RID: 50375 RVA: 0x00486190 File Offset: 0x00484390
+		// Token: 0x0600C537 RID: 50487 RVA: 0x00489474 File Offset: 0x00487674
 		public SandboxOptionPreset GetPreset(string presetName)
 		{
 			for (int i = 0; i < this.SandboxPresets.Count; i++)
@@ -1025,7 +1025,7 @@ namespace SandboxOptions
 			return null;
 		}
 
-		// Token: 0x0600C4C8 RID: 50376 RVA: 0x004861D4 File Offset: 0x004843D4
+		// Token: 0x0600C538 RID: 50488 RVA: 0x004894B8 File Offset: 0x004876B8
 		public SandboxOptionPreset GetPresetByCode(string sandboxCode)
 		{
 			if (string.IsNullOrEmpty(sandboxCode))
@@ -1043,7 +1043,7 @@ namespace SandboxOptions
 			return null;
 		}
 
-		// Token: 0x0600C4C9 RID: 50377 RVA: 0x00486220 File Offset: 0x00484420
+		// Token: 0x0600C539 RID: 50489 RVA: 0x00489504 File Offset: 0x00487704
 		public SandboxOptionPreset GetDefaultPreset()
 		{
 			for (int i = this.SandboxPresets.Count - 1; i >= 0; i--)
@@ -1057,7 +1057,7 @@ namespace SandboxOptions
 			return null;
 		}
 
-		// Token: 0x0600C4CA RID: 50378 RVA: 0x00486260 File Offset: 0x00484460
+		// Token: 0x0600C53A RID: 50490 RVA: 0x00489544 File Offset: 0x00487744
 		public void DeletePreset(string presetName)
 		{
 			for (int i = 0; i < this.SandboxPresets.Count; i++)
@@ -1077,7 +1077,7 @@ namespace SandboxOptions
 			SaveDataUtils.SaveDataManager.CommitAsync();
 		}
 
-		// Token: 0x0600C4CB RID: 50379 RVA: 0x004862E8 File Offset: 0x004844E8
+		// Token: 0x0600C53B RID: 50491 RVA: 0x004895CC File Offset: 0x004877CC
 		public void SaveCurrentToPreset(SandboxOptionPreset preset)
 		{
 			preset.PresetValues.Clear();
@@ -1095,7 +1095,7 @@ namespace SandboxOptions
 			}
 		}
 
-		// Token: 0x0600C4CC RID: 50380 RVA: 0x00486388 File Offset: 0x00484588
+		// Token: 0x0600C53C RID: 50492 RVA: 0x0048966C File Offset: 0x0048786C
 		public SandboxOptionPreset SaveCurrentToNewPreset(string presetName, string groupName, bool isUserPreset = false)
 		{
 			SandboxOptionPreset sandboxOptionPreset = new SandboxOptionPreset();
@@ -1107,7 +1107,7 @@ namespace SandboxOptions
 			return sandboxOptionPreset;
 		}
 
-		// Token: 0x0600C4CD RID: 50381 RVA: 0x004863C4 File Offset: 0x004845C4
+		// Token: 0x0600C53D RID: 50493 RVA: 0x004896A8 File Offset: 0x004878A8
 		public void SavePresetToFile(SandboxOptionPreset preset)
 		{
 			string text = GameIO.GetUserGameDataDir() + "/Presets/";
@@ -1162,7 +1162,7 @@ namespace SandboxOptions
 			}
 		}
 
-		// Token: 0x0600C4CE RID: 50382 RVA: 0x00486644 File Offset: 0x00484844
+		// Token: 0x0600C53E RID: 50494 RVA: 0x00489928 File Offset: 0x00487B28
 		public void SavePresetToDict(SandboxOptionPreset preset)
 		{
 			for (int i = 0; i < this.SandboxPresets.Count; i++)
@@ -1176,7 +1176,7 @@ namespace SandboxOptions
 			this.SandboxPresets.Add(preset);
 		}
 
-		// Token: 0x0600C4CF RID: 50383 RVA: 0x0048669F File Offset: 0x0048489F
+		// Token: 0x0600C53F RID: 50495 RVA: 0x00489983 File Offset: 0x00487B83
 		public void SavePreset(SandboxOptionPreset preset, bool addToDictionary, bool saveToFile)
 		{
 			if (saveToFile)
@@ -1189,7 +1189,7 @@ namespace SandboxOptions
 			}
 		}
 
-		// Token: 0x0600C4D0 RID: 50384 RVA: 0x004866B8 File Offset: 0x004848B8
+		// Token: 0x0600C540 RID: 50496 RVA: 0x0048999C File Offset: 0x00487B9C
 		public SandboxOptionPreset SaveCurrentSettings(string presetName, bool addToDictionary, bool saveToFile, bool isUserPreset = false)
 		{
 			SandboxOptionPreset sandboxOptionPreset = this.SaveCurrentToNewPreset(presetName, "User", isUserPreset);
@@ -1197,7 +1197,7 @@ namespace SandboxOptions
 			return sandboxOptionPreset;
 		}
 
-		// Token: 0x0600C4D1 RID: 50385 RVA: 0x004866E0 File Offset: 0x004848E0
+		// Token: 0x0600C541 RID: 50497 RVA: 0x004899C4 File Offset: 0x00487BC4
 		public void LoadPresets()
 		{
 			this.SandboxPresets.Clear();
@@ -1225,7 +1225,7 @@ namespace SandboxOptions
 			this.SandboxPresets.Add(SandboxOptionManager.CustomPreset);
 		}
 
-		// Token: 0x0600C4D2 RID: 50386 RVA: 0x0048679C File Offset: 0x0048499C
+		// Token: 0x0600C542 RID: 50498 RVA: 0x00489A80 File Offset: 0x00487C80
 		public SandboxOptionPreset LoadPreset(XmlFile _xmlFile)
 		{
 			SandboxOptionPreset sandboxOptionPreset = null;
@@ -1272,7 +1272,7 @@ namespace SandboxOptions
 			return sandboxOptionPreset;
 		}
 
-		// Token: 0x0600C4D3 RID: 50387 RVA: 0x004868F0 File Offset: 0x00484AF0
+		// Token: 0x0600C543 RID: 50499 RVA: 0x00489BD4 File Offset: 0x00487DD4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void LoadInternalPresets()
 		{
@@ -1290,7 +1290,7 @@ namespace SandboxOptions
 			}
 		}
 
-		// Token: 0x0600C4D4 RID: 50388 RVA: 0x00486984 File Offset: 0x00484B84
+		// Token: 0x0600C544 RID: 50500 RVA: 0x00489C68 File Offset: 0x00487E68
 		public void LoadPresetFromXml(XElement childElement, string presetGroupOverride = null, bool isModded = false)
 		{
 			if (childElement.HasAttribute("name") && childElement.HasAttribute("code") && (childElement.HasAttribute("description") || childElement.HasAttribute("description_key")))
@@ -1342,7 +1342,7 @@ namespace SandboxOptions
 			}
 		}
 
-		// Token: 0x0600C4D5 RID: 50389 RVA: 0x00486B74 File Offset: 0x00484D74
+		// Token: 0x0600C545 RID: 50501 RVA: 0x00489E58 File Offset: 0x00488058
 		public void SetValuesFromPreset(SandboxOptionPreset preset)
 		{
 			foreach (SandboxOptions sandboxOptions in preset.PresetValues.Keys)
@@ -1351,7 +1351,7 @@ namespace SandboxOptions
 			}
 		}
 
-		// Token: 0x0600C4D6 RID: 50390 RVA: 0x00486BE4 File Offset: 0x00484DE4
+		// Token: 0x0600C546 RID: 50502 RVA: 0x00489EC8 File Offset: 0x004880C8
 		public void UpdateWorldOptionsWithSandboxOptions()
 		{
 			if (SandboxOptionManager.GetBool(SandboxOptions.SillyBigHeads))
@@ -1364,7 +1364,7 @@ namespace SandboxOptions
 			}
 		}
 
-		// Token: 0x0600C4D7 RID: 50391 RVA: 0x00486C24 File Offset: 0x00484E24
+		// Token: 0x0600C547 RID: 50503 RVA: 0x00489F08 File Offset: 0x00488108
 		public void UpdateInGameValuesWithSandboxOptions(bool forceLoad = false)
 		{
 			GameManager gameManager = GameManager.Instance;
@@ -1587,7 +1587,7 @@ namespace SandboxOptions
 				{
 					if (entityPlayerLocal.Buffs.GetBuff("sandbox_blackandwhite") == null)
 					{
-						entityPlayerLocal.Buffs.AddBuff("sandbox_blackandwhite", -1, true, false, -1f);
+						entityPlayerLocal.Buffs.AddBuff("sandbox_blackandwhite", -1, true, false, -1f, null);
 					}
 				}
 				else if (entityPlayerLocal.Buffs.GetBuff("sandbox_blackandwhite") != null)
@@ -1606,7 +1606,7 @@ namespace SandboxOptions
 			this.UpdateWorldOptionsWithSandboxOptions();
 		}
 
-		// Token: 0x0600C4D8 RID: 50392 RVA: 0x004876D4 File Offset: 0x004858D4
+		// Token: 0x0600C548 RID: 50504 RVA: 0x0048A9B8 File Offset: 0x00488BB8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void SetupBloodMoonWarningTimes()
 		{
@@ -1626,7 +1626,7 @@ namespace SandboxOptions
 			}
 		}
 
-		// Token: 0x0600C4D9 RID: 50393 RVA: 0x00487714 File Offset: 0x00485914
+		// Token: 0x0600C549 RID: 50505 RVA: 0x0048A9F8 File Offset: 0x00488BF8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void SetupAirDropTimeRanges()
 		{
@@ -1699,7 +1699,7 @@ namespace SandboxOptions
 			AIDirectorAirDropComponent.MaxDayCount = num4;
 		}
 
-		// Token: 0x0600C4DA RID: 50394 RVA: 0x00487850 File Offset: 0x00485A50
+		// Token: 0x0600C54A RID: 50506 RVA: 0x0048AB34 File Offset: 0x00488D34
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void SetupLostItemsOnDeathValues()
 		{
@@ -1751,7 +1751,7 @@ namespace SandboxOptions
 			GameStats.Set(EnumGameStats.DropOnQuit, SandboxOptionManager.GetInt(SandboxOptions.DropOnQuit));
 		}
 
-		// Token: 0x0600C4DB RID: 50395 RVA: 0x0048795C File Offset: 0x00485B5C
+		// Token: 0x0600C54B RID: 50507 RVA: 0x0048AC40 File Offset: 0x00488E40
 		public bool TryGetPresetDescription(string presetName, out string description)
 		{
 			SandboxOptionPreset preset = this.GetPreset(presetName);
@@ -1764,14 +1764,14 @@ namespace SandboxOptions
 			return true;
 		}
 
-		// Token: 0x0600C4DC RID: 50396 RVA: 0x00487988 File Offset: 0x00485B88
+		// Token: 0x0600C54C RID: 50508 RVA: 0x0048AC6C File Offset: 0x00488E6C
 		public bool GetChangedPresetOptions(string presetName, [TupleElementNames(new string[] { "name", "value", "isDefault" })] out List<ValueTuple<string, string, bool>> valuesList)
 		{
 			SandboxOptionPreset preset = this.GetPreset(presetName);
 			return this.GetChangedPresetOptions(preset, out valuesList);
 		}
 
-		// Token: 0x0600C4DD RID: 50397 RVA: 0x004879A8 File Offset: 0x00485BA8
+		// Token: 0x0600C54D RID: 50509 RVA: 0x0048AC8C File Offset: 0x00488E8C
 		public bool GetChangedPresetOptions(SandboxOptionPreset preset, [TupleElementNames(new string[] { "name", "value", "isDefault" })] out List<ValueTuple<string, string, bool>> valuesList)
 		{
 			valuesList = null;
@@ -1828,7 +1828,7 @@ namespace SandboxOptions
 			return true;
 		}
 
-		// Token: 0x0600C4DE RID: 50398 RVA: 0x00487B48 File Offset: 0x00485D48
+		// Token: 0x0600C54E RID: 50510 RVA: 0x0048AE2C File Offset: 0x0048902C
 		public bool StoreOptionsInPresetFromCode(SandboxOptionPreset p, string code)
 		{
 			if ((code == "" || code[0] != SandboxOptionManager.currentVersion) && p.IsUserPreset)
@@ -1856,7 +1856,7 @@ namespace SandboxOptions
 			return true;
 		}
 
-		// Token: 0x0600C4DF RID: 50399 RVA: 0x00487C14 File Offset: 0x00485E14
+		// Token: 0x0600C54F RID: 50511 RVA: 0x0048AEF8 File Offset: 0x004890F8
 		public bool LoadOptionsFromCode(string code)
 		{
 			this.ResetAllToDefault();
@@ -1881,7 +1881,7 @@ namespace SandboxOptions
 			return true;
 		}
 
-		// Token: 0x0600C4E0 RID: 50400 RVA: 0x00487CB4 File Offset: 0x00485EB4
+		// Token: 0x0600C550 RID: 50512 RVA: 0x0048AF98 File Offset: 0x00489198
 		public bool LoadOptionsFromCode(string code, SandboxOptionPreset preset)
 		{
 			if (code == "" || code[0] != SandboxOptionManager.currentVersion || preset == null)
@@ -1906,7 +1906,7 @@ namespace SandboxOptions
 			return true;
 		}
 
-		// Token: 0x0600C4E1 RID: 50401 RVA: 0x00487D6F File Offset: 0x00485F6F
+		// Token: 0x0600C551 RID: 50513 RVA: 0x0048B053 File Offset: 0x00489253
 		public static char IndexToAlpha(int index)
 		{
 			if (index < 0 || index > 26)
@@ -1916,7 +1916,7 @@ namespace SandboxOptions
 			return (char)(65 + index % 26);
 		}
 
-		// Token: 0x0600C4E2 RID: 50402 RVA: 0x00487DA0 File Offset: 0x00485FA0
+		// Token: 0x0600C552 RID: 50514 RVA: 0x0048B084 File Offset: 0x00489284
 		public static string IndexToAlpha2(int index)
 		{
 			if (index < 0 || index >= 676)
@@ -1928,7 +1928,7 @@ namespace SandboxOptions
 			return string.Format("{0}{1}", c, c2);
 		}
 
-		// Token: 0x0600C4E3 RID: 50403 RVA: 0x00487DFC File Offset: 0x00485FFC
+		// Token: 0x0600C553 RID: 50515 RVA: 0x0048B0E0 File Offset: 0x004892E0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int AlphaToIndex(char value)
 		{
@@ -1940,7 +1940,7 @@ namespace SandboxOptions
 			return (int)(value - 'A');
 		}
 
-		// Token: 0x0600C4E4 RID: 50404 RVA: 0x00487E20 File Offset: 0x00486020
+		// Token: 0x0600C554 RID: 50516 RVA: 0x0048B104 File Offset: 0x00489304
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int Alpha2ToIndex(string value)
 		{
@@ -1956,7 +1956,7 @@ namespace SandboxOptions
 			return (int)((value[0] - 'A') * '\u001a' + (value[1] - 'A'));
 		}
 
-		// Token: 0x0600C4E5 RID: 50405 RVA: 0x00487EA0 File Offset: 0x004860A0
+		// Token: 0x0600C555 RID: 50517 RVA: 0x0048B184 File Offset: 0x00489384
 		public void RemoveOverrides()
 		{
 			for (int i = this.SandboxPresets.Count - 1; i >= 0; i--)
@@ -1972,19 +1972,19 @@ namespace SandboxOptions
 			}
 		}
 
-		// Token: 0x0600C4E6 RID: 50406 RVA: 0x00487EF1 File Offset: 0x004860F1
+		// Token: 0x0600C556 RID: 50518 RVA: 0x0048B1D5 File Offset: 0x004893D5
 		public bool IsEnabled(SandboxOptions option)
 		{
 			return this.SandboxOptionsDict[option].IsEnabled;
 		}
 
-		// Token: 0x0600C4E7 RID: 50407 RVA: 0x00487F09 File Offset: 0x00486109
+		// Token: 0x0600C557 RID: 50519 RVA: 0x0048B1ED File Offset: 0x004893ED
 		public bool IsOverriden(SandboxOptions option)
 		{
 			return SandboxOptionManager.overrideList != null && SandboxOptionManager.overrideList.Contains(option);
 		}
 
-		// Token: 0x0600C4E8 RID: 50408 RVA: 0x00487F1F File Offset: 0x0048611F
+		// Token: 0x0600C558 RID: 50520 RVA: 0x0048B203 File Offset: 0x00489403
 		public void AddOverride(SandboxOptions option)
 		{
 			if (SandboxOptionManager.overrideList == null)
@@ -1997,44 +1997,44 @@ namespace SandboxOptions
 			}
 		}
 
-		// Token: 0x04009534 RID: 38196
+		// Token: 0x0400959F RID: 38303
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static SandboxOptionManager instance = null;
 
-		// Token: 0x04009535 RID: 38197
+		// Token: 0x040095A0 RID: 38304
 		public const byte FileVersion = 1;
 
-		// Token: 0x04009536 RID: 38198
+		// Token: 0x040095A1 RID: 38305
 		public const string CustomPresetName = "Custom";
 
-		// Token: 0x04009537 RID: 38199
+		// Token: 0x040095A2 RID: 38306
 		public const string CustomGroupName = "Custom";
 
-		// Token: 0x04009538 RID: 38200
+		// Token: 0x040095A3 RID: 38307
 		public const string UserGroupName = "User";
 
-		// Token: 0x04009539 RID: 38201
+		// Token: 0x040095A4 RID: 38308
 		public const string ModdedGroupName = "Modded";
 
-		// Token: 0x0400953A RID: 38202
+		// Token: 0x040095A5 RID: 38309
 		public const string IconCustomPresets = "Data/Sandbox/icons/user_custom";
 
-		// Token: 0x0400953C RID: 38204
+		// Token: 0x040095A7 RID: 38311
 		public List<SandboxOptionCategory> SandboxOptionCategories = new List<SandboxOptionCategory>();
 
-		// Token: 0x0400953D RID: 38205
+		// Token: 0x040095A8 RID: 38312
 		public Dictionary<SandboxOptions, BaseSandboxOption> SandboxOptionsDict = new Dictionary<SandboxOptions, BaseSandboxOption>();
 
-		// Token: 0x0400953E RID: 38206
+		// Token: 0x040095A9 RID: 38313
 		public Dictionary<string, SandboxOptionValueSet> ValueSets = new Dictionary<string, SandboxOptionValueSet>();
 
-		// Token: 0x0400953F RID: 38207
+		// Token: 0x040095AA RID: 38314
 		public DictionaryList<string, List<BaseSandboxOption>> OptionsByCategory = new DictionaryList<string, List<BaseSandboxOption>>();
 
-		// Token: 0x04009540 RID: 38208
+		// Token: 0x040095AB RID: 38315
 		public List<SandboxOptionPreset> SandboxPresets = new List<SandboxOptionPreset>();
 
-		// Token: 0x04009541 RID: 38209
+		// Token: 0x040095AC RID: 38316
 		public static readonly SandboxOptionPreset CustomPreset = new SandboxOptionPreset
 		{
 			Name = "Custom",
@@ -2044,27 +2044,27 @@ namespace SandboxOptions
 			Icon = "Data/Sandbox/icons/user_custom"
 		};
 
-		// Token: 0x04009542 RID: 38210
+		// Token: 0x040095AD RID: 38317
 		public string WorldName;
 
-		// Token: 0x04009543 RID: 38211
+		// Token: 0x040095AE RID: 38318
 		public string GameName;
 
-		// Token: 0x04009544 RID: 38212
+		// Token: 0x040095AF RID: 38319
 		public string CurrentPresetName = "";
 
-		// Token: 0x04009545 RID: 38213
+		// Token: 0x040095B0 RID: 38320
 		public static readonly char currentVersion = 'A';
 
-		// Token: 0x04009546 RID: 38214
+		// Token: 0x040095B1 RID: 38321
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static Vector3 originalGravity = Vector3.zero;
 
-		// Token: 0x04009547 RID: 38215
+		// Token: 0x040095B2 RID: 38322
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static List<SandboxOptions> overrideList;
 
-		// Token: 0x04009548 RID: 38216
+		// Token: 0x040095B3 RID: 38323
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool initRun;
 	}

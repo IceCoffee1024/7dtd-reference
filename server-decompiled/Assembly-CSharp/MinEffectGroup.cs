@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using System.Xml.Linq;
 
-// Token: 0x020006C9 RID: 1737
+// Token: 0x020006C8 RID: 1736
 public class MinEffectGroup
 {
-	// Token: 0x06003630 RID: 13872 RVA: 0x00164B00 File Offset: 0x00162D00
+	// Token: 0x06003647 RID: 13895 RVA: 0x001650D8 File Offset: 0x001632D8
 	public MinEffectGroup()
 	{
 		this.Requirements = null;
@@ -17,7 +17,7 @@ public class MinEffectGroup
 		this.EffectDisplayValues = new CaseInsensitiveStringDictionary<EffectDisplayValue>();
 	}
 
-	// Token: 0x06003631 RID: 13873 RVA: 0x00164B58 File Offset: 0x00162D58
+	// Token: 0x06003648 RID: 13896 RVA: 0x00165130 File Offset: 0x00163330
 	public void ModifyValue(MinEventParams _params, EntityAlive _self, PassiveEffects _effect, ref float _base_value, ref float _perc_value, float level, FastTags<TagGroup.Global> _tags, int _multiplier = 1)
 	{
 		if (!this.canRun(_params))
@@ -35,7 +35,7 @@ public class MinEffectGroup
 		}
 	}
 
-	// Token: 0x06003632 RID: 13874 RVA: 0x00164BB8 File Offset: 0x00162DB8
+	// Token: 0x06003649 RID: 13897 RVA: 0x00165190 File Offset: 0x00163390
 	public void GetModifiedValueData(List<EffectManager.ModifierValuesAndSources> _modValueSource, EffectManager.ModifierValuesAndSources.ValueSourceType _sourceType, MinEffectController.SourceParentType _parentType, EntityAlive _self, PassiveEffects _effect, ref float _base_value, ref float _perc_value, float level, FastTags<TagGroup.Global> _tags, int _multiplier = 1, object _parentPointer = null)
 	{
 		MinEventParams minEventParams;
@@ -63,7 +63,7 @@ public class MinEffectGroup
 		}
 	}
 
-	// Token: 0x06003633 RID: 13875 RVA: 0x00164C48 File Offset: 0x00162E48
+	// Token: 0x0600364A RID: 13898 RVA: 0x00165220 File Offset: 0x00163420
 	public IReadOnlyList<MinEventActionBase> GetTriggeredEffects(MinEventTypes _eventType)
 	{
 		List<MinEventActionBase> list;
@@ -74,7 +74,7 @@ public class MinEffectGroup
 		return list;
 	}
 
-	// Token: 0x06003634 RID: 13876 RVA: 0x00164C6C File Offset: 0x00162E6C
+	// Token: 0x0600364B RID: 13899 RVA: 0x00165244 File Offset: 0x00163444
 	public void AddTriggeredEffect(MinEventActionBase triggeredEffect)
 	{
 		MinEventTypes eventType = triggeredEffect.EventType;
@@ -87,13 +87,13 @@ public class MinEffectGroup
 		list.Add(triggeredEffect);
 	}
 
-	// Token: 0x06003635 RID: 13877 RVA: 0x00164CAA File Offset: 0x00162EAA
+	// Token: 0x0600364C RID: 13900 RVA: 0x00165282 File Offset: 0x00163482
 	public bool HasEvents()
 	{
 		return this.TriggeredEffects.Count > 0;
 	}
 
-	// Token: 0x06003636 RID: 13878 RVA: 0x00164CBC File Offset: 0x00162EBC
+	// Token: 0x0600364D RID: 13901 RVA: 0x00165294 File Offset: 0x00163494
 	public void FireEvent(MinEventTypes _eventType, MinEventParams _eventParms)
 	{
 		if (this.TriggeredEffects.Count <= 0)
@@ -119,20 +119,20 @@ public class MinEffectGroup
 		}
 	}
 
-	// Token: 0x06003637 RID: 13879 RVA: 0x00164D1E File Offset: 0x00162F1E
+	// Token: 0x0600364E RID: 13902 RVA: 0x001652F6 File Offset: 0x001634F6
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool canRun(MinEventParams _params)
 	{
 		return this.Requirements == null || this.Requirements.IsValid(_params);
 	}
 
-	// Token: 0x06003638 RID: 13880 RVA: 0x00164D36 File Offset: 0x00162F36
+	// Token: 0x0600364F RID: 13903 RVA: 0x0016530E File Offset: 0x0016350E
 	public bool HasTrigger(MinEventTypes _eventType)
 	{
 		return this.GetTriggeredEffects(_eventType).Count > 0;
 	}
 
-	// Token: 0x06003639 RID: 13881 RVA: 0x00164D48 File Offset: 0x00162F48
+	// Token: 0x06003650 RID: 13904 RVA: 0x00165320 File Offset: 0x00163520
 	public static MinEffectGroup ParseXml(XElement _element)
 	{
 		MinEffectGroup minEffectGroup = new MinEffectGroup();
@@ -179,32 +179,32 @@ public class MinEffectGroup
 		return minEffectGroup;
 	}
 
-	// Token: 0x0600363A RID: 13882 RVA: 0x00164EA0 File Offset: 0x001630A0
+	// Token: 0x06003651 RID: 13905 RVA: 0x00165478 File Offset: 0x00163678
 	public static void AddPassiveEffectToGroup(MinEffectGroup _effectGroup, PassiveEffect _pe)
 	{
 		_effectGroup.PassivesIndices.Add(_pe.Type);
 		_effectGroup.PassiveEffects.Add(_pe);
 	}
 
-	// Token: 0x04002B92 RID: 11154
+	// Token: 0x04002B9C RID: 11164
 	public RequirementGroup Requirements;
 
-	// Token: 0x04002B93 RID: 11155
+	// Token: 0x04002B9D RID: 11165
 	public List<PassiveEffect> PassiveEffects;
 
-	// Token: 0x04002B94 RID: 11156
+	// Token: 0x04002B9E RID: 11166
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<MinEventTypes, List<MinEventActionBase>> TriggeredEffects;
 
-	// Token: 0x04002B95 RID: 11157
+	// Token: 0x04002B9F RID: 11167
 	public List<EffectGroupDescription> EffectDescriptions;
 
-	// Token: 0x04002B96 RID: 11158
+	// Token: 0x04002BA0 RID: 11168
 	public CaseInsensitiveStringDictionary<EffectDisplayValue> EffectDisplayValues;
 
-	// Token: 0x04002B97 RID: 11159
+	// Token: 0x04002BA1 RID: 11169
 	public bool OwnerTiered;
 
-	// Token: 0x04002B98 RID: 11160
+	// Token: 0x04002BA2 RID: 11170
 	public List<PassiveEffects> PassivesIndices;
 }

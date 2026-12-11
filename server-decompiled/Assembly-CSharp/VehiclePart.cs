@@ -3,16 +3,16 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000CC4 RID: 3268
+// Token: 0x02000CC5 RID: 3269
 [Preserve]
 public class VehiclePart
 {
-	// Token: 0x060063CD RID: 25549 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060063EE RID: 25582 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void InitPrefabConnections()
 	{
 	}
 
-	// Token: 0x060063CE RID: 25550 RVA: 0x002768D0 File Offset: 0x00274AD0
+	// Token: 0x060063EF RID: 25583 RVA: 0x00277C48 File Offset: 0x00275E48
 	public void InitIKTarget(AvatarIKGoal ikGoal, Transform parentT)
 	{
 		string text = IKController.IKNames[(int)ikGoal];
@@ -48,7 +48,7 @@ public class VehiclePart
 		this.ikTargets.Add(target);
 	}
 
-	// Token: 0x060063CF RID: 25551 RVA: 0x002769B3 File Offset: 0x00274BB3
+	// Token: 0x060063F0 RID: 25584 RVA: 0x00277D2B File Offset: 0x00275F2B
 	public virtual void SetProperties(DynamicProperties _properties)
 	{
 		if (_properties == null)
@@ -58,7 +58,7 @@ public class VehiclePart
 		this.properties = _properties;
 	}
 
-	// Token: 0x060063D0 RID: 25552 RVA: 0x002769C9 File Offset: 0x00274BC9
+	// Token: 0x060063F1 RID: 25585 RVA: 0x00277D41 File Offset: 0x00275F41
 	public string GetProperty(string _key)
 	{
 		if (this.properties == null)
@@ -69,7 +69,7 @@ public class VehiclePart
 		return this.properties.GetString(_key);
 	}
 
-	// Token: 0x060063D1 RID: 25553 RVA: 0x002769F0 File Offset: 0x00274BF0
+	// Token: 0x060063F2 RID: 25586 RVA: 0x00277D68 File Offset: 0x00275F68
 	public virtual void SetMods()
 	{
 		this.modInstalled = false;
@@ -101,25 +101,25 @@ public class VehiclePart
 		}
 	}
 
-	// Token: 0x060063D2 RID: 25554 RVA: 0x00276ABC File Offset: 0x00274CBC
+	// Token: 0x060063F3 RID: 25587 RVA: 0x00277E34 File Offset: 0x00276034
 	public void SetVehicle(Vehicle _v)
 	{
 		this.vehicle = _v;
 	}
 
-	// Token: 0x060063D3 RID: 25555 RVA: 0x00276AC5 File Offset: 0x00274CC5
+	// Token: 0x060063F4 RID: 25588 RVA: 0x00277E3D File Offset: 0x0027603D
 	public void SetTag(string _tag)
 	{
 		this.tag = _tag;
 	}
 
-	// Token: 0x060063D4 RID: 25556 RVA: 0x00276ACE File Offset: 0x00274CCE
+	// Token: 0x060063F5 RID: 25589 RVA: 0x00277E46 File Offset: 0x00276046
 	public Transform GetTransform()
 	{
 		return this.GetTransform("transform");
 	}
 
-	// Token: 0x060063D5 RID: 25557 RVA: 0x00276ADC File Offset: 0x00274CDC
+	// Token: 0x060063F6 RID: 25590 RVA: 0x00277E54 File Offset: 0x00276054
 	public Transform GetTransform(string _property)
 	{
 		Transform meshTransform = this.vehicle.GetMeshTransform();
@@ -134,7 +134,7 @@ public class VehiclePart
 		return null;
 	}
 
-	// Token: 0x060063D6 RID: 25558 RVA: 0x00276B18 File Offset: 0x00274D18
+	// Token: 0x060063F7 RID: 25591 RVA: 0x00277E90 File Offset: 0x00276090
 	public void SetTransformActive(string _property, bool _active)
 	{
 		Transform transform = this.vehicle.GetMeshTransform();
@@ -154,7 +154,7 @@ public class VehiclePart
 		}
 	}
 
-	// Token: 0x060063D7 RID: 25559 RVA: 0x00276B7C File Offset: 0x00274D7C
+	// Token: 0x060063F8 RID: 25592 RVA: 0x00277EF4 File Offset: 0x002760F4
 	public void SetPhysicsTransformActive(string _property, bool _active)
 	{
 		Transform transform = this.vehicle.entity.PhysicsTransform;
@@ -174,25 +174,25 @@ public class VehiclePart
 		}
 	}
 
-	// Token: 0x060063D8 RID: 25560 RVA: 0x00276BE4 File Offset: 0x00274DE4
+	// Token: 0x060063F9 RID: 25593 RVA: 0x00277F5C File Offset: 0x0027615C
 	public virtual bool IsBroken()
 	{
 		return this.vehicle.GetHealth() <= 0;
 	}
 
-	// Token: 0x060063D9 RID: 25561 RVA: 0x00276BF7 File Offset: 0x00274DF7
+	// Token: 0x060063FA RID: 25594 RVA: 0x00277F6F File Offset: 0x0027616F
 	public float GetHealthPercentage()
 	{
 		return this.vehicle.GetHealthPercent();
 	}
 
-	// Token: 0x060063DA RID: 25562 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x060063FB RID: 25595 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public bool IsRequired()
 	{
 		return false;
 	}
 
-	// Token: 0x060063DB RID: 25563 RVA: 0x00276C04 File Offset: 0x00274E04
+	// Token: 0x060063FC RID: 25596 RVA: 0x00277F7C File Offset: 0x0027617C
 	public void SetColors(Color _color)
 	{
 		Transform transform = this.GetTransform("paint");
@@ -222,56 +222,56 @@ public class VehiclePart
 		}
 	}
 
-	// Token: 0x060063DC RID: 25564 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060063FD RID: 25597 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void Update(float _dt)
 	{
 	}
 
-	// Token: 0x060063DD RID: 25565 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060063FE RID: 25598 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void HandleEvent(Vehicle.Event _event, float _arg)
 	{
 	}
 
-	// Token: 0x060063DE RID: 25566 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060063FF RID: 25599 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void HandleEvent(VehiclePart.Event _event, VehiclePart _fromPart, float arg)
 	{
 	}
 
-	// Token: 0x04004DE7 RID: 19943
+	// Token: 0x04004DFA RID: 19962
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public DynamicProperties properties;
 
-	// Token: 0x04004DE8 RID: 19944
+	// Token: 0x04004DFB RID: 19963
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Vehicle vehicle;
 
-	// Token: 0x04004DE9 RID: 19945
+	// Token: 0x04004DFC RID: 19964
 	public string tag;
 
-	// Token: 0x04004DEA RID: 19946
+	// Token: 0x04004DFD RID: 19965
 	public bool modInstalled;
 
-	// Token: 0x04004DEB RID: 19947
+	// Token: 0x04004DFE RID: 19966
 	public List<IKController.Target> ikTargets;
 
-	// Token: 0x04004DEC RID: 19948
+	// Token: 0x04004DFF RID: 19967
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<Renderer> renderers = new List<Renderer>();
 
-	// Token: 0x04004DED RID: 19949
+	// Token: 0x04004E00 RID: 19968
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<Material> materials = new List<Material>();
 
-	// Token: 0x02000CC5 RID: 3269
+	// Token: 0x02000CC6 RID: 3270
 	public enum Event
 	{
-		// Token: 0x04004DEF RID: 19951
+		// Token: 0x04004E02 RID: 19970
 		Broken,
-		// Token: 0x04004DF0 RID: 19952
+		// Token: 0x04004E03 RID: 19971
 		LightsOn,
-		// Token: 0x04004DF1 RID: 19953
+		// Token: 0x04004E04 RID: 19972
 		FuelEmpty,
-		// Token: 0x04004DF2 RID: 19954
+		// Token: 0x04004E05 RID: 19973
 		FuelRemove
 	}
 }

@@ -3,22 +3,22 @@ using Audio;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02001006 RID: 4102
+// Token: 0x02001008 RID: 4104
 [Preserve]
 public class XUiC_QuestOfferWindow : XUiController
 {
-	// Token: 0x17000F26 RID: 3878
-	// (get) Token: 0x060080D8 RID: 32984 RVA: 0x0030F4CE File Offset: 0x0030D6CE
-	// (set) Token: 0x060080D9 RID: 32985 RVA: 0x0030F4D6 File Offset: 0x0030D6D6
+	// Token: 0x17000F29 RID: 3881
+	// (get) Token: 0x060080FE RID: 33022 RVA: 0x00310D3A File Offset: 0x0030EF3A
+	// (set) Token: 0x060080FF RID: 33023 RVA: 0x00310D42 File Offset: 0x0030EF42
 	public XUiC_QuestOfferWindow.OfferTypes OfferType
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x17000F27 RID: 3879
-	// (get) Token: 0x060080DA RID: 32986 RVA: 0x0030F4DF File Offset: 0x0030D6DF
-	// (set) Token: 0x060080DB RID: 32987 RVA: 0x0030F4E7 File Offset: 0x0030D6E7
+	// Token: 0x17000F2A RID: 3882
+	// (get) Token: 0x06008100 RID: 33024 RVA: 0x00310D4B File Offset: 0x0030EF4B
+	// (set) Token: 0x06008101 RID: 33025 RVA: 0x00310D53 File Offset: 0x0030EF53
 	public Quest Quest
 	{
 		get
@@ -32,9 +32,9 @@ public class XUiC_QuestOfferWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000F28 RID: 3880
-	// (get) Token: 0x060080DC RID: 32988 RVA: 0x0030F4F7 File Offset: 0x0030D6F7
-	// (set) Token: 0x060080DD RID: 32989 RVA: 0x0030F4FF File Offset: 0x0030D6FF
+	// Token: 0x17000F2B RID: 3883
+	// (get) Token: 0x06008102 RID: 33026 RVA: 0x00310D63 File Offset: 0x0030EF63
+	// (set) Token: 0x06008103 RID: 33027 RVA: 0x00310D6B File Offset: 0x0030EF6B
 	public int Variation
 	{
 		get
@@ -48,21 +48,21 @@ public class XUiC_QuestOfferWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000F29 RID: 3881
-	// (get) Token: 0x060080DE RID: 32990 RVA: 0x0030F50F File Offset: 0x0030D70F
-	// (set) Token: 0x060080DF RID: 32991 RVA: 0x0030F517 File Offset: 0x0030D717
+	// Token: 0x17000F2C RID: 3884
+	// (get) Token: 0x06008104 RID: 33028 RVA: 0x00310D7B File Offset: 0x0030EF7B
+	// (set) Token: 0x06008105 RID: 33029 RVA: 0x00310D83 File Offset: 0x0030EF83
 	public XUiC_ItemStack ItemStackController { get; set; }
 
-	// Token: 0x17000F2A RID: 3882
-	// (get) Token: 0x060080E0 RID: 32992 RVA: 0x0030F520 File Offset: 0x0030D720
-	// (set) Token: 0x060080E1 RID: 32993 RVA: 0x0030F528 File Offset: 0x0030D728
+	// Token: 0x17000F2D RID: 3885
+	// (get) Token: 0x06008106 RID: 33030 RVA: 0x00310D8C File Offset: 0x0030EF8C
+	// (set) Token: 0x06008107 RID: 33031 RVA: 0x00310D94 File Offset: 0x0030EF94
 	public int QuestGiverID
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x060080E2 RID: 32994 RVA: 0x0030F534 File Offset: 0x0030D734
+	// Token: 0x06008108 RID: 33032 RVA: 0x00310DA0 File Offset: 0x0030EFA0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -121,7 +121,7 @@ public class XUiC_QuestOfferWindow : XUiController
 		return true;
 	}
 
-	// Token: 0x060080E3 RID: 32995 RVA: 0x0030F730 File Offset: 0x0030D930
+	// Token: 0x06008109 RID: 33033 RVA: 0x00310F9C File Offset: 0x0030F19C
 	public override void Init()
 	{
 		base.Init();
@@ -135,21 +135,21 @@ public class XUiC_QuestOfferWindow : XUiController
 		this.btnDecline_Background.Controller.OnHover += this.btnDecline_OnHover;
 	}
 
-	// Token: 0x060080E4 RID: 32996 RVA: 0x0008B76F File Offset: 0x0008996F
+	// Token: 0x0600810A RID: 33034 RVA: 0x0008B883 File Offset: 0x00089A83
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnAccept_OnHover(XUiController _sender, bool _isOver)
 	{
 		base.RefreshBindings();
 	}
 
-	// Token: 0x060080E5 RID: 32997 RVA: 0x0008B76F File Offset: 0x0008996F
+	// Token: 0x0600810B RID: 33035 RVA: 0x0008B883 File Offset: 0x00089A83
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnDecline_OnHover(XUiController _sender, bool _isOver)
 	{
 		base.RefreshBindings();
 	}
 
-	// Token: 0x060080E6 RID: 32998 RVA: 0x0030F818 File Offset: 0x0030DA18
+	// Token: 0x0600810C RID: 33036 RVA: 0x00311084 File Offset: 0x0030F284
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnAccept_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -190,7 +190,7 @@ public class XUiC_QuestOfferWindow : XUiController
 		entityPlayer.QuestJournal.AddQuest(quest, (quest.QuestGiverID != -1) ? Quest.QuestSource.Trader : Quest.QuestSource.TreasureMap, true);
 	}
 
-	// Token: 0x060080E7 RID: 32999 RVA: 0x0030F950 File Offset: 0x0030DB50
+	// Token: 0x0600810D RID: 33037 RVA: 0x003111BC File Offset: 0x0030F3BC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnDecline_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -202,7 +202,7 @@ public class XUiC_QuestOfferWindow : XUiController
 		this.xui.playerUI.windowManager.Close(base.WindowGroup, false);
 	}
 
-	// Token: 0x060080E8 RID: 33000 RVA: 0x0008ABF1 File Offset: 0x00088DF1
+	// Token: 0x0600810E RID: 33038 RVA: 0x0008AD05 File Offset: 0x00088F05
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -213,7 +213,7 @@ public class XUiC_QuestOfferWindow : XUiController
 		}
 	}
 
-	// Token: 0x060080E9 RID: 33001 RVA: 0x0030F9B8 File Offset: 0x0030DBB8
+	// Token: 0x0600810F RID: 33039 RVA: 0x00311224 File Offset: 0x0030F424
 	public static XUiC_QuestOfferWindow OpenQuestOfferWindow(XUi xui, Quest q, int listIndex = -1, XUiC_QuestOfferWindow.OfferTypes offerType = XUiC_QuestOfferWindow.OfferTypes.Item, int questGiverID = -1, Action<EntityNPC> onDenied = null)
 	{
 		bool flag = offerType == XUiC_QuestOfferWindow.OfferTypes.Item;
@@ -228,7 +228,7 @@ public class XUiC_QuestOfferWindow : XUiController
 		return childByType;
 	}
 
-	// Token: 0x060080EA RID: 33002 RVA: 0x0030FA1C File Offset: 0x0030DC1C
+	// Token: 0x06008110 RID: 33040 RVA: 0x00311288 File Offset: 0x0030F488
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -248,7 +248,7 @@ public class XUiC_QuestOfferWindow : XUiController
 		}
 	}
 
-	// Token: 0x060080EB RID: 33003 RVA: 0x0030FAFC File Offset: 0x0030DCFC
+	// Token: 0x06008111 RID: 33041 RVA: 0x00311368 File Offset: 0x0030F568
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -300,48 +300,48 @@ public class XUiC_QuestOfferWindow : XUiController
 		}
 	}
 
-	// Token: 0x04005F93 RID: 24467
+	// Token: 0x04005FA8 RID: 24488
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController btnAccept;
 
-	// Token: 0x04005F94 RID: 24468
+	// Token: 0x04005FA9 RID: 24489
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController btnDecline;
 
-	// Token: 0x04005F95 RID: 24469
+	// Token: 0x04005FAA RID: 24490
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Button btnAccept_Background;
 
-	// Token: 0x04005F96 RID: 24470
+	// Token: 0x04005FAB RID: 24491
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Button btnDecline_Background;
 
-	// Token: 0x04005F97 RID: 24471
+	// Token: 0x04005FAC RID: 24492
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool questAccepted;
 
-	// Token: 0x04005F98 RID: 24472
+	// Token: 0x04005FAD RID: 24493
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Action<EntityNPC> OnDenied;
 
-	// Token: 0x04005F99 RID: 24473
+	// Token: 0x04005FAE RID: 24494
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Quest quest;
 
-	// Token: 0x04005F9A RID: 24474
+	// Token: 0x04005FAF RID: 24495
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int variation = -1;
 
-	// Token: 0x04005F9B RID: 24475
+	// Token: 0x04005FB0 RID: 24496
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int listIndex = -1;
 
-	// Token: 0x02001007 RID: 4103
+	// Token: 0x02001009 RID: 4105
 	public enum OfferTypes
 	{
-		// Token: 0x04005F9F RID: 24479
+		// Token: 0x04005FB4 RID: 24500
 		Item,
-		// Token: 0x04005FA0 RID: 24480
+		// Token: 0x04005FB5 RID: 24501
 		Dialog
 	}
 }

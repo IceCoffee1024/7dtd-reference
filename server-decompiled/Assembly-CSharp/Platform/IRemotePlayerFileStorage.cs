@@ -2,19 +2,19 @@
 
 namespace Platform
 {
-	// Token: 0x02001BFA RID: 7162
+	// Token: 0x02001C0C RID: 7180
 	public interface IRemotePlayerFileStorage
 	{
-		// Token: 0x0600D594 RID: 54676
+		// Token: 0x0600D605 RID: 54789
 		void Init(IPlatform _owner);
 
-		// Token: 0x0600D595 RID: 54677
+		// Token: 0x0600D606 RID: 54790
 		void ReadRemoteData(string _filename, bool _overwriteCache, IRemotePlayerFileStorage.FileReadCompleteCallback _callback);
 
-		// Token: 0x0600D596 RID: 54678
+		// Token: 0x0600D607 RID: 54791
 		void WriteRemoteData(string _filename, byte[] _data, bool _overwriteCache, IRemotePlayerFileStorage.FileWriteCompleteCallback _callback);
 
-		// Token: 0x0600D597 RID: 54679 RVA: 0x004CF954 File Offset: 0x004CDB54
+		// Token: 0x0600D608 RID: 54792 RVA: 0x004D2DD0 File Offset: 0x004D0FD0
 		void ReadRemoteObject<T>(string _filename, bool _overwriteCache, IRemotePlayerFileStorage.FileReadObjectCompleteCallback<T> _callback) where T : IRemotePlayerStorageObject, new()
 		{
 			if (_callback == null)
@@ -41,7 +41,7 @@ namespace Platform
 			});
 		}
 
-		// Token: 0x0600D598 RID: 54680 RVA: 0x004CF995 File Offset: 0x004CDB95
+		// Token: 0x0600D609 RID: 54793 RVA: 0x004D2E11 File Offset: 0x004D1011
 		void WriteRemoteObject(string _filename, IRemotePlayerStorageObject _object, bool _overwriteCache, IRemotePlayerFileStorage.FileWriteCompleteCallback _callback)
 		{
 			if (_callback == null)
@@ -52,7 +52,7 @@ namespace Platform
 			this.WriteRemoteData(_filename, IRemotePlayerFileStorage.ObjectToBytes(_object), _overwriteCache, _callback);
 		}
 
-		// Token: 0x0600D599 RID: 54681 RVA: 0x004CF9B8 File Offset: 0x004CDBB8
+		// Token: 0x0600D60A RID: 54794 RVA: 0x004D2E34 File Offset: 0x004D1034
 		public static T BytesToObject<T>(byte[] _data) where T : IRemotePlayerStorageObject, new()
 		{
 			T t;
@@ -85,7 +85,7 @@ namespace Platform
 			return t;
 		}
 
-		// Token: 0x0600D59A RID: 54682 RVA: 0x004CFA88 File Offset: 0x004CDC88
+		// Token: 0x0600D60B RID: 54795 RVA: 0x004D2F04 File Offset: 0x004D1104
 		public static byte[] ObjectToBytes(IRemotePlayerStorageObject _obj)
 		{
 			if (_obj == null)
@@ -115,7 +115,7 @@ namespace Platform
 			return array;
 		}
 
-		// Token: 0x0600D59B RID: 54683 RVA: 0x004CFB30 File Offset: 0x004CDD30
+		// Token: 0x0600D60C RID: 54796 RVA: 0x004D2FAC File Offset: 0x004D11AC
 		public static string GetCacheFolder(IUserClient _user)
 		{
 			if (_user == null || _user.UserStatus > EUserStatus.LoggedIn)
@@ -125,13 +125,13 @@ namespace Platform
 			return GameIO.GetUserGameDataDir() + "/RfsPlayerCache/" + _user.PlatformUserId.ReadablePlatformUserIdentifier;
 		}
 
-		// Token: 0x0600D59C RID: 54684 RVA: 0x004CFB5F File Offset: 0x004CDD5F
+		// Token: 0x0600D60D RID: 54797 RVA: 0x004D2FDB File Offset: 0x004D11DB
 		public static T ReadCachedObject<T>(IUserClient _user, string _filename) where T : IRemotePlayerStorageObject, new()
 		{
 			return IRemotePlayerFileStorage.BytesToObject<T>(IRemotePlayerFileStorage.ReadCachedData(_user, _filename));
 		}
 
-		// Token: 0x0600D59D RID: 54685 RVA: 0x004CFB70 File Offset: 0x004CDD70
+		// Token: 0x0600D60E RID: 54798 RVA: 0x004D2FEC File Offset: 0x004D11EC
 		public static byte[] ReadCachedData(IUserClient _user, string _filename)
 		{
 			object localCacheLock = IRemotePlayerFileStorage.LocalCacheLock;
@@ -152,13 +152,13 @@ namespace Platform
 			return array;
 		}
 
-		// Token: 0x0600D59E RID: 54686 RVA: 0x004CFBE4 File Offset: 0x004CDDE4
+		// Token: 0x0600D60F RID: 54799 RVA: 0x004D3060 File Offset: 0x004D1260
 		public static bool WriteCachedObject(IUserClient _user, string _filename, IRemotePlayerStorageObject _object)
 		{
 			return IRemotePlayerFileStorage.WriteCachedObject(_user, _filename, IRemotePlayerFileStorage.ObjectToBytes(_object));
 		}
 
-		// Token: 0x0600D59F RID: 54687 RVA: 0x004CFBF4 File Offset: 0x004CDDF4
+		// Token: 0x0600D610 RID: 54800 RVA: 0x004D3070 File Offset: 0x004D1270
 		public static bool WriteCachedObject(IUserClient _user, string _filename, byte[] _data)
 		{
 			object localCacheLock = IRemotePlayerFileStorage.LocalCacheLock;
@@ -188,7 +188,7 @@ namespace Platform
 			return flag2;
 		}
 
-		// Token: 0x0600D5A0 RID: 54688 RVA: 0x004CFC88 File Offset: 0x004CDE88
+		// Token: 0x0600D611 RID: 54801 RVA: 0x004D3104 File Offset: 0x004D1304
 		public static void ClearCache(IUserClient _user)
 		{
 			object localCacheLock = IRemotePlayerFileStorage.LocalCacheLock;
@@ -205,34 +205,34 @@ namespace Platform
 			}
 		}
 
-		// Token: 0x0400A293 RID: 41619
+		// Token: 0x0400A2FF RID: 41727
 		public static object LocalCacheLock = new object();
 
-		// Token: 0x02001BFB RID: 7163
+		// Token: 0x02001C0D RID: 7181
 		public enum CallbackResult
 		{
-			// Token: 0x0400A295 RID: 41621
+			// Token: 0x0400A301 RID: 41729
 			Success,
-			// Token: 0x0400A296 RID: 41622
+			// Token: 0x0400A302 RID: 41730
 			FileNotFound,
-			// Token: 0x0400A297 RID: 41623
+			// Token: 0x0400A303 RID: 41731
 			NoConnection,
-			// Token: 0x0400A298 RID: 41624
+			// Token: 0x0400A304 RID: 41732
 			MalformedData,
-			// Token: 0x0400A299 RID: 41625
+			// Token: 0x0400A305 RID: 41733
 			Other
 		}
 
-		// Token: 0x02001BFC RID: 7164
-		// (Invoke) Token: 0x0600D5A3 RID: 54691
+		// Token: 0x02001C0E RID: 7182
+		// (Invoke) Token: 0x0600D614 RID: 54804
 		public delegate void FileReadCompleteCallback(IRemotePlayerFileStorage.CallbackResult _result, byte[] _data);
 
-		// Token: 0x02001BFD RID: 7165
-		// (Invoke) Token: 0x0600D5A7 RID: 54695
+		// Token: 0x02001C0F RID: 7183
+		// (Invoke) Token: 0x0600D618 RID: 54808
 		public delegate void FileReadObjectCompleteCallback<T>(IRemotePlayerFileStorage.CallbackResult _result, T _object) where T : IRemotePlayerStorageObject;
 
-		// Token: 0x02001BFE RID: 7166
-		// (Invoke) Token: 0x0600D5AB RID: 54699
+		// Token: 0x02001C10 RID: 7184
+		// (Invoke) Token: 0x0600D61C RID: 54812
 		public delegate void FileWriteCompleteCallback(IRemotePlayerFileStorage.CallbackResult _result);
 	}
 }

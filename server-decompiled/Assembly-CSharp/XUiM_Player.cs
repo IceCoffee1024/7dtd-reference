@@ -1,166 +1,166 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001153 RID: 4435
+// Token: 0x02001156 RID: 4438
 public class XUiM_Player : XUiModel
 {
-	// Token: 0x06008B98 RID: 35736 RVA: 0x00354F39 File Offset: 0x00353139
+	// Token: 0x06008BC1 RID: 35777 RVA: 0x003569ED File Offset: 0x00354BED
 	public static int GetLevel(EntityPlayer _player)
 	{
 		return _player.Progression.GetLevel();
 	}
 
-	// Token: 0x06008B99 RID: 35737 RVA: 0x00354F46 File Offset: 0x00353146
+	// Token: 0x06008BC2 RID: 35778 RVA: 0x003569FA File Offset: 0x00354BFA
 	public static float GetLevelPercent(EntityPlayer _player)
 	{
 		return _player.Progression.GetLevelProgressPercentage();
 	}
 
-	// Token: 0x06008B9A RID: 35738 RVA: 0x00354F53 File Offset: 0x00353153
+	// Token: 0x06008BC3 RID: 35779 RVA: 0x00356A07 File Offset: 0x00354C07
 	public static int GetXPToNextLevel(EntityPlayer _player)
 	{
 		return _player.Progression.ExpToNextLevel;
 	}
 
-	// Token: 0x06008B9B RID: 35739 RVA: 0x00354F60 File Offset: 0x00353160
+	// Token: 0x06008BC4 RID: 35780 RVA: 0x00356A14 File Offset: 0x00354C14
 	public static float GetFood(EntityPlayer _player)
 	{
 		return _player.Stats.Food.Value;
 	}
 
-	// Token: 0x06008B9C RID: 35740 RVA: 0x00354F72 File Offset: 0x00353172
+	// Token: 0x06008BC5 RID: 35781 RVA: 0x00356A26 File Offset: 0x00354C26
 	public static float GetModifiedCurrentFood(EntityPlayer _player)
 	{
 		return _player.Stats.Food.Value + _player.Buffs.GetCustomVar("$foodAmount");
 	}
 
-	// Token: 0x06008B9D RID: 35741 RVA: 0x00354F95 File Offset: 0x00353195
+	// Token: 0x06008BC6 RID: 35782 RVA: 0x00356A49 File Offset: 0x00354C49
 	public static float GetFoodPercent(EntityPlayer _player)
 	{
 		return 1f - _player.Stats.Food.Value / _player.Stats.Food.ModifiedMax;
 	}
 
-	// Token: 0x06008B9E RID: 35742 RVA: 0x00354FBE File Offset: 0x003531BE
+	// Token: 0x06008BC7 RID: 35783 RVA: 0x00356A72 File Offset: 0x00354C72
 	public static int GetFoodMax(EntityPlayer _player)
 	{
 		return (int)_player.Stats.Food.Max;
 	}
 
-	// Token: 0x06008B9F RID: 35743 RVA: 0x00354FD1 File Offset: 0x003531D1
+	// Token: 0x06008BC8 RID: 35784 RVA: 0x00356A85 File Offset: 0x00354C85
 	public static float GetWater(EntityPlayer _player)
 	{
 		return _player.Stats.Water.Value;
 	}
 
-	// Token: 0x06008BA0 RID: 35744 RVA: 0x00354FE3 File Offset: 0x003531E3
+	// Token: 0x06008BC9 RID: 35785 RVA: 0x00356A97 File Offset: 0x00354C97
 	public static float GetModifiedCurrentWater(EntityPlayer _player)
 	{
 		return _player.Stats.Water.Value + _player.Buffs.GetCustomVar("$waterAmount");
 	}
 
-	// Token: 0x06008BA1 RID: 35745 RVA: 0x00355006 File Offset: 0x00353206
+	// Token: 0x06008BCA RID: 35786 RVA: 0x00356ABA File Offset: 0x00354CBA
 	public static float GetWaterPercent(EntityPlayer _player)
 	{
 		return _player.Stats.Water.ValuePercentUI * 100f;
 	}
 
-	// Token: 0x06008BA2 RID: 35746 RVA: 0x0035501E File Offset: 0x0035321E
+	// Token: 0x06008BCB RID: 35787 RVA: 0x00356AD2 File Offset: 0x00354CD2
 	public static int GetWaterMax(EntityPlayer _player)
 	{
 		return (int)_player.Stats.Water.Max;
 	}
 
-	// Token: 0x06008BA3 RID: 35747 RVA: 0x00355031 File Offset: 0x00353231
+	// Token: 0x06008BCC RID: 35788 RVA: 0x00356AE5 File Offset: 0x00354CE5
 	public static string GetCoreTemp(EntityPlayer _player)
 	{
 		return ValueDisplayFormatters.Temperature(_player.Buffs.GetCustomVar("_coretemp"), -1);
 	}
 
-	// Token: 0x06008BA4 RID: 35748 RVA: 0x00355049 File Offset: 0x00353249
+	// Token: 0x06008BCD RID: 35789 RVA: 0x00356AFD File Offset: 0x00354CFD
 	public static string GetOutsideTemp(EntityPlayer _player)
 	{
 		return ValueDisplayFormatters.Temperature(_player.Buffs.GetCustomVar("_outsidetemp"), -1);
 	}
 
-	// Token: 0x06008BA5 RID: 35749 RVA: 0x00355061 File Offset: 0x00353261
+	// Token: 0x06008BCE RID: 35790 RVA: 0x00356B15 File Offset: 0x00354D15
 	public static int GetZombieKills(EntityPlayer _player)
 	{
 		return _player.KilledZombies;
 	}
 
-	// Token: 0x06008BA6 RID: 35750 RVA: 0x00355069 File Offset: 0x00353269
+	// Token: 0x06008BCF RID: 35791 RVA: 0x00356B1D File Offset: 0x00354D1D
 	public static int GetPlayerKills(EntityPlayer _player)
 	{
 		return _player.KilledPlayers;
 	}
 
-	// Token: 0x06008BA7 RID: 35751 RVA: 0x00355071 File Offset: 0x00353271
+	// Token: 0x06008BD0 RID: 35792 RVA: 0x00356B25 File Offset: 0x00354D25
 	public static int GetDeaths(EntityPlayer _player)
 	{
 		return _player.Died;
 	}
 
-	// Token: 0x06008BA8 RID: 35752 RVA: 0x00355079 File Offset: 0x00353279
+	// Token: 0x06008BD1 RID: 35793 RVA: 0x00356B2D File Offset: 0x00354D2D
 	public static string GetKMTraveled(EntityPlayer _player)
 	{
 		return (_player.distanceWalked / 1000f).ToCultureInvariantString("0.00") + " KM";
 	}
 
-	// Token: 0x06008BA9 RID: 35753 RVA: 0x0035509B File Offset: 0x0035329B
+	// Token: 0x06008BD2 RID: 35794 RVA: 0x00356B4F File Offset: 0x00354D4F
 	public static int GetItemsCrafted(EntityPlayer _player)
 	{
 		return (int)_player.totalItemsCrafted;
 	}
 
-	// Token: 0x06008BAA RID: 35754 RVA: 0x003550A3 File Offset: 0x003532A3
+	// Token: 0x06008BD3 RID: 35795 RVA: 0x00356B57 File Offset: 0x00354D57
 	public static string GetLongestLife(EntityPlayer _player)
 	{
 		return XUiM_PlayerBuffs.GetTimeString((float)((int)_player.longestLife) * 60f);
 	}
 
-	// Token: 0x06008BAB RID: 35755 RVA: 0x003550B8 File Offset: 0x003532B8
+	// Token: 0x06008BD4 RID: 35796 RVA: 0x00356B6C File Offset: 0x00354D6C
 	public static string GetCurrentLife(EntityPlayer _player)
 	{
 		return XUiM_PlayerBuffs.GetTimeString((float)((int)_player.currentLife) * 60f);
 	}
 
-	// Token: 0x06008BAC RID: 35756 RVA: 0x003550CD File Offset: 0x003532CD
+	// Token: 0x06008BD5 RID: 35797 RVA: 0x00356B81 File Offset: 0x00354D81
 	public static float GetHealth(EntityPlayer _player)
 	{
 		return _player.Stats.Health.Value;
 	}
 
-	// Token: 0x06008BAD RID: 35757 RVA: 0x003550DF File Offset: 0x003532DF
+	// Token: 0x06008BD6 RID: 35798 RVA: 0x00356B93 File Offset: 0x00354D93
 	public static float GetStamina(EntityPlayer _player)
 	{
 		return _player.Stats.Stamina.Value;
 	}
 
-	// Token: 0x06008BAE RID: 35758 RVA: 0x003550F1 File Offset: 0x003532F1
+	// Token: 0x06008BD7 RID: 35799 RVA: 0x00356BA5 File Offset: 0x00354DA5
 	public static float GetMaxHealth(EntityPlayer _player)
 	{
 		return _player.Stats.Health.Max;
 	}
 
-	// Token: 0x06008BAF RID: 35759 RVA: 0x00355103 File Offset: 0x00353303
+	// Token: 0x06008BD8 RID: 35800 RVA: 0x00356BB7 File Offset: 0x00354DB7
 	public static float GetMaxStamina(EntityPlayer _player)
 	{
 		return _player.Stats.Stamina.Max;
 	}
 
-	// Token: 0x06008BB0 RID: 35760 RVA: 0x00355115 File Offset: 0x00353315
+	// Token: 0x06008BD9 RID: 35801 RVA: 0x00356BC9 File Offset: 0x00354DC9
 	public static bool GetHasFullHealth(EntityPlayer _player)
 	{
 		return Mathf.Approximately(_player.Stats.Health.Max, _player.Stats.Health.Value);
 	}
 
-	// Token: 0x06008BB1 RID: 35761 RVA: 0x0035513C File Offset: 0x0035333C
+	// Token: 0x06008BDA RID: 35802 RVA: 0x00356BF0 File Offset: 0x00354DF0
 	public static EntityPlayer GetPlayer()
 	{
 		return GameManager.Instance.World.GetPrimaryPlayer();
 	}
 
-	// Token: 0x06008BB2 RID: 35762 RVA: 0x0035514D File Offset: 0x0035334D
+	// Token: 0x06008BDB RID: 35803 RVA: 0x00356C01 File Offset: 0x00354E01
 	public static EntityPlayer GetPlayer(int _id)
 	{
 		if (GameManager.Instance != null && GameManager.Instance.World != null)
@@ -170,13 +170,13 @@ public class XUiM_Player : XUiModel
 		return null;
 	}
 
-	// Token: 0x06008BB3 RID: 35763 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06008BDC RID: 35804 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void CalcDisplayProtectionValues()
 	{
 	}
 
-	// Token: 0x06008BB4 RID: 35764 RVA: 0x00355180 File Offset: 0x00353380
+	// Token: 0x06008BDD RID: 35805 RVA: 0x00356C34 File Offset: 0x00354E34
 	public static string GetStatValue(PassiveEffects _effect, EntityPlayer _player, DisplayInfoEntry _entry, FastTags<TagGroup.Global> _overrideMovementTag)
 	{
 		FastTags<TagGroup.Global> fastTags = _player.generalTags;

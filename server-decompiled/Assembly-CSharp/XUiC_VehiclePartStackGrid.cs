@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020010D5 RID: 4309
+// Token: 0x020010D7 RID: 4311
 [Preserve]
 public class XUiC_VehiclePartStackGrid : XUiC_ItemPartStackGrid
 {
-	// Token: 0x17001027 RID: 4135
-	// (get) Token: 0x060088F9 RID: 35065 RVA: 0x00081CD4 File Offset: 0x0007FED4
+	// Token: 0x1700102A RID: 4138
+	// (get) Token: 0x0600891F RID: 35103 RVA: 0x00081DC8 File Offset: 0x0007FFC8
 	public override XUiC_ItemStack.StackLocationTypes StackLocation
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -16,12 +16,12 @@ public class XUiC_VehiclePartStackGrid : XUiC_ItemPartStackGrid
 		}
 	}
 
-	// Token: 0x17001028 RID: 4136
-	// (get) Token: 0x060088FA RID: 35066 RVA: 0x00347201 File Offset: 0x00345401
-	// (set) Token: 0x060088FB RID: 35067 RVA: 0x00347209 File Offset: 0x00345409
+	// Token: 0x1700102B RID: 4139
+	// (get) Token: 0x06008920 RID: 35104 RVA: 0x00348B41 File Offset: 0x00346D41
+	// (set) Token: 0x06008921 RID: 35105 RVA: 0x00348B49 File Offset: 0x00346D49
 	public Vehicle CurrentVehicle { get; set; }
 
-	// Token: 0x060088FC RID: 35068 RVA: 0x00347212 File Offset: 0x00345412
+	// Token: 0x06008922 RID: 35106 RVA: 0x00348B52 File Offset: 0x00346D52
 	public override void Init()
 	{
 		base.Init();

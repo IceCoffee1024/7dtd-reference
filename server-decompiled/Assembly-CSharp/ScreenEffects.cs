@@ -5,19 +5,19 @@ using Unity.Collections;
 using UnityEngine;
 using UnityEngine.Rendering.PostProcessing;
 
-// Token: 0x02001398 RID: 5016
+// Token: 0x0200139D RID: 5021
 public class ScreenEffects : MonoBehaviour
 {
-	// Token: 0x170012E2 RID: 4834
-	// (get) Token: 0x06009D7A RID: 40314 RVA: 0x003B845F File Offset: 0x003B665F
-	// (set) Token: 0x06009D7B RID: 40315 RVA: 0x003B8466 File Offset: 0x003B6666
+	// Token: 0x170012E8 RID: 4840
+	// (get) Token: 0x06009DB3 RID: 40371 RVA: 0x003BA9BB File Offset: 0x003B8BBB
+	// (set) Token: 0x06009DB4 RID: 40372 RVA: 0x003BA9C2 File Offset: 0x003B8BC2
 	public static ScreenEffects Instance
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x06009D7C RID: 40316 RVA: 0x003B846E File Offset: 0x003B666E
+	// Token: 0x06009DB5 RID: 40373 RVA: 0x003BA9CA File Offset: 0x003B8BCA
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Awake()
 	{
@@ -25,14 +25,14 @@ public class ScreenEffects : MonoBehaviour
 		this.cameraRef = base.GetComponent<Camera>();
 	}
 
-	// Token: 0x06009D7D RID: 40317 RVA: 0x003B8482 File Offset: 0x003B6682
+	// Token: 0x06009DB6 RID: 40374 RVA: 0x003BA9DE File Offset: 0x003B8BDE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
 		this.prevViewProjMatrix = GL.GetGPUProjectionMatrix(this.cameraRef.nonJitteredProjectionMatrix, false) * this.cameraRef.worldToCameraMatrix;
 	}
 
-	// Token: 0x06009D7E RID: 40318 RVA: 0x003B84AC File Offset: 0x003B66AC
+	// Token: 0x06009DB7 RID: 40375 RVA: 0x003BAA08 File Offset: 0x003B8C08
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Init()
 	{
@@ -60,7 +60,7 @@ public class ScreenEffects : MonoBehaviour
 		this.particles = new NativeArray<ParticleSystem.Particle>(64, Allocator.Persistent, NativeArrayOptions.ClearMemory);
 	}
 
-	// Token: 0x06009D7F RID: 40319 RVA: 0x003B854C File Offset: 0x003B674C
+	// Token: 0x06009DB8 RID: 40376 RVA: 0x003BAAA8 File Offset: 0x003B8CA8
 	public void ResetEffects()
 	{
 		Material[] array = Resources.LoadAll<Material>("ScreenEffects/");
@@ -83,14 +83,14 @@ public class ScreenEffects : MonoBehaviour
 		this.SortEffects();
 	}
 
-	// Token: 0x06009D80 RID: 40320 RVA: 0x003B85DE File Offset: 0x003B67DE
+	// Token: 0x06009DB9 RID: 40377 RVA: 0x003BAB3A File Offset: 0x003B8D3A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SortEffects()
 	{
 		this.loadedEffects = this.loadedEffects.OrderBy<ScreenEffects.ScreenEffect, int>((ScreenEffects.ScreenEffect se) => se.Material.renderQueue).ToList<ScreenEffects.ScreenEffect>();
 	}
 
-	// Token: 0x06009D81 RID: 40321 RVA: 0x003B8618 File Offset: 0x003B6818
+	// Token: 0x06009DBA RID: 40378 RVA: 0x003BAB74 File Offset: 0x003B8D74
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDestroy()
 	{
@@ -105,7 +105,7 @@ public class ScreenEffects : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009D82 RID: 40322 RVA: 0x003B8670 File Offset: 0x003B6870
+	// Token: 0x06009DBB RID: 40379 RVA: 0x003BABCC File Offset: 0x003B8DCC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnPreRender()
 	{
@@ -116,7 +116,7 @@ public class ScreenEffects : MonoBehaviour
 		this.prevViewProjMatrix = matrix4x;
 	}
 
-	// Token: 0x06009D83 RID: 40323 RVA: 0x003B86D4 File Offset: 0x003B68D4
+	// Token: 0x06009DBC RID: 40380 RVA: 0x003BAC30 File Offset: 0x003B8E30
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -189,7 +189,7 @@ public class ScreenEffects : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009D84 RID: 40324 RVA: 0x003B88D4 File Offset: 0x003B6AD4
+	// Token: 0x06009DBD RID: 40381 RVA: 0x003BAE30 File Offset: 0x003B9030
 	public void SetScreenEffect(string _name, float _intensity = 1f, float _fadeTime = 4f)
 	{
 		ScreenEffects.ScreenEffect screenEffect = this.Find(_name, this.activeEffects);
@@ -240,7 +240,7 @@ public class ScreenEffects : MonoBehaviour
 		screenEffect.FadeTime = _fadeTime;
 	}
 
-	// Token: 0x06009D85 RID: 40325 RVA: 0x003B8A30 File Offset: 0x003B6C30
+	// Token: 0x06009DBE RID: 40382 RVA: 0x003BAF8C File Offset: 0x003B918C
 	public void DisableScreenEffects()
 	{
 		for (int i = 0; i < this.activeEffects.Count; i++)
@@ -249,13 +249,13 @@ public class ScreenEffects : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009D86 RID: 40326 RVA: 0x003B8A6A File Offset: 0x003B6C6A
+	// Token: 0x06009DBF RID: 40383 RVA: 0x003BAFC6 File Offset: 0x003B91C6
 	public void DisableScreenEffect(string _name)
 	{
 		this.SetScreenEffect(_name, 0f, 0f);
 	}
 
-	// Token: 0x06009D87 RID: 40327 RVA: 0x003B8A80 File Offset: 0x003B6C80
+	// Token: 0x06009DC0 RID: 40384 RVA: 0x003BAFDC File Offset: 0x003B91DC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ScreenEffects.ScreenEffect Find(string _name, List<ScreenEffects.ScreenEffect> _list)
 	{
@@ -270,66 +270,66 @@ public class ScreenEffects : MonoBehaviour
 		return null;
 	}
 
-	// Token: 0x04007700 RID: 30464
+	// Token: 0x04007724 RID: 30500
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float cDefaultFadeTime = 4f;
 
-	// Token: 0x04007701 RID: 30465
+	// Token: 0x04007725 RID: 30501
 	public List<ScreenEffects.ScreenEffect> loadedEffects = new List<ScreenEffects.ScreenEffect>();
 
-	// Token: 0x04007702 RID: 30466
+	// Token: 0x04007726 RID: 30502
 	public List<ScreenEffects.ScreenEffect> activeEffects = new List<ScreenEffects.ScreenEffect>();
 
-	// Token: 0x04007704 RID: 30468
+	// Token: 0x04007728 RID: 30504
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public List<ParticleSystem> particleSystems = new List<ParticleSystem>();
 
-	// Token: 0x04007705 RID: 30469
+	// Token: 0x04007729 RID: 30505
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public NativeArray<ParticleSystem.Particle> particles;
 
-	// Token: 0x04007706 RID: 30470
+	// Token: 0x0400772A RID: 30506
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Matrix4x4 prevViewProjMatrix;
 
-	// Token: 0x04007707 RID: 30471
+	// Token: 0x0400772B RID: 30507
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Camera cameraRef;
 
-	// Token: 0x02001399 RID: 5017
+	// Token: 0x0200139E RID: 5022
 	public class ScreenEffect : PostProcessEffectSubRenderer
 	{
-		// Token: 0x06009D89 RID: 40329 RVA: 0x003B8AE3 File Offset: 0x003B6CE3
+		// Token: 0x06009DC2 RID: 40386 RVA: 0x003BB03F File Offset: 0x003B923F
 		public override void Render(PostProcessRenderContext context)
 		{
 			this.Material.SetFloat("Intensity", Mathf.Clamp01(this.Intensity));
 			context.command.Blit(context.source, context.destination, this.Material);
 		}
 
-		// Token: 0x04007708 RID: 30472
+		// Token: 0x0400772C RID: 30508
 		public string Name;
 
-		// Token: 0x04007709 RID: 30473
+		// Token: 0x0400772D RID: 30509
 		public Material Material;
 
-		// Token: 0x0400770A RID: 30474
+		// Token: 0x0400772E RID: 30510
 		public float Intensity;
 
-		// Token: 0x0400770B RID: 30475
+		// Token: 0x0400772F RID: 30511
 		public float TargetIntensity;
 
-		// Token: 0x0400770C RID: 30476
+		// Token: 0x04007730 RID: 30512
 		public float FadeTime;
 
-		// Token: 0x0400770D RID: 30477
+		// Token: 0x04007731 RID: 30513
 		public GameObject particlePrefab;
 
-		// Token: 0x0400770E RID: 30478
+		// Token: 0x04007732 RID: 30514
 		public ParticleSystem[] particleSystems;
 	}
 }

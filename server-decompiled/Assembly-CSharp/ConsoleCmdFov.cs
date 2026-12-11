@@ -2,19 +2,19 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x0200021C RID: 540
+// Token: 0x0200021B RID: 539
 [Preserve]
 public class ConsoleCmdFov : ConsoleCmdAbstract
 {
-	// Token: 0x06001044 RID: 4164 RVA: 0x000676E0 File Offset: 0x000658E0
+	// Token: 0x0600104E RID: 4174 RVA: 0x000676BC File Offset: 0x000658BC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "fov" };
 	}
 
-	// Token: 0x1700017A RID: 378
-	// (get) Token: 0x06001045 RID: 4165 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000179 RID: 377
+	// (get) Token: 0x0600104F RID: 4175 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedInMainMenu
 	{
 		get
@@ -23,21 +23,21 @@ public class ConsoleCmdFov : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001046 RID: 4166 RVA: 0x000676F0 File Offset: 0x000658F0
+	// Token: 0x06001050 RID: 4176 RVA: 0x000676CC File Offset: 0x000658CC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Camera field of view";
 	}
 
-	// Token: 0x06001047 RID: 4167 RVA: 0x000321FF File Offset: 0x000303FF
+	// Token: 0x06001051 RID: 4177 RVA: 0x00032197 File Offset: 0x00030397
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "";
 	}
 
-	// Token: 0x06001048 RID: 4168 RVA: 0x000676F8 File Offset: 0x000658F8
+	// Token: 0x06001052 RID: 4178 RVA: 0x000676D4 File Offset: 0x000658D4
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		int num;

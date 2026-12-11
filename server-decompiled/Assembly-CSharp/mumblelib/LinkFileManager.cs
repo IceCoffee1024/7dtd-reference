@@ -2,10 +2,10 @@
 
 namespace mumblelib
 {
-	// Token: 0x020016E9 RID: 5865
+	// Token: 0x020016F9 RID: 5881
 	public static class LinkFileManager
 	{
-		// Token: 0x0600B7BC RID: 47036 RVA: 0x0043FBF5 File Offset: 0x0043DDF5
+		// Token: 0x0600B822 RID: 47138 RVA: 0x00442C7D File Offset: 0x00440E7D
 		public static ILinkFile Open()
 		{
 			if (Environment.OSVersion.Platform == PlatformID.Win32NT)

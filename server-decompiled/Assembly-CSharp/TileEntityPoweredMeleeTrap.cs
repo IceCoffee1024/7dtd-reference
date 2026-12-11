@@ -1,17 +1,17 @@
 ﻿using System;
 
-// Token: 0x02000C8E RID: 3214
+// Token: 0x02000C8F RID: 3215
 public class TileEntityPoweredMeleeTrap : TileEntityPoweredBlock
 {
-	// Token: 0x06006196 RID: 24982 RVA: 0x0026C2C3 File Offset: 0x0026A4C3
+	// Token: 0x060061B7 RID: 25015 RVA: 0x0026D643 File Offset: 0x0026B843
 	public TileEntityPoweredMeleeTrap(Chunk _chunk)
 		: base(_chunk)
 	{
 	}
 
-	// Token: 0x17000A0B RID: 2571
-	// (get) Token: 0x06006197 RID: 24983 RVA: 0x0026C2D3 File Offset: 0x0026A4D3
-	// (set) Token: 0x06006198 RID: 24984 RVA: 0x0026C2EA File Offset: 0x0026A4EA
+	// Token: 0x17000A0C RID: 2572
+	// (get) Token: 0x060061B8 RID: 25016 RVA: 0x0026D653 File Offset: 0x0026B853
+	// (set) Token: 0x060061B9 RID: 25017 RVA: 0x0026D66A File Offset: 0x0026B86A
 	public int OwnerEntityID
 	{
 		get
@@ -29,25 +29,25 @@ public class TileEntityPoweredMeleeTrap : TileEntityPoweredBlock
 		}
 	}
 
-	// Token: 0x06006199 RID: 24985 RVA: 0x0026C2F3 File Offset: 0x0026A4F3
+	// Token: 0x060061BA RID: 25018 RVA: 0x0026D673 File Offset: 0x0026B873
 	public override TileEntityType GetTileEntityType()
 	{
 		return TileEntityType.PowerMeleeTrap;
 	}
 
-	// Token: 0x0600619A RID: 24986 RVA: 0x0026C2F7 File Offset: 0x0026A4F7
+	// Token: 0x060061BB RID: 25019 RVA: 0x0026D677 File Offset: 0x0026B877
 	public bool IsOwner(PlatformUserIdentifierAbs _userIdentifier)
 	{
 		return _userIdentifier != null && _userIdentifier.Equals(this.ownerID);
 	}
 
-	// Token: 0x0600619B RID: 24987 RVA: 0x0026C30A File Offset: 0x0026A50A
+	// Token: 0x060061BC RID: 25020 RVA: 0x0026D68A File Offset: 0x0026B88A
 	public PlatformUserIdentifierAbs GetOwner()
 	{
 		return this.ownerID;
 	}
 
-	// Token: 0x0600619C RID: 24988 RVA: 0x0026C312 File Offset: 0x0026A512
+	// Token: 0x060061BD RID: 25021 RVA: 0x0026D692 File Offset: 0x0026B892
 	public void SetOwner(PlatformUserIdentifierAbs _userIdentifier)
 	{
 		this.ownerID = _userIdentifier;
@@ -55,12 +55,12 @@ public class TileEntityPoweredMeleeTrap : TileEntityPoweredBlock
 		this.setModified();
 	}
 
-	// Token: 0x0600619D RID: 24989 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060061BE RID: 25022 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void OnSetLocalChunkPosition()
 	{
 	}
 
-	// Token: 0x0600619E RID: 24990 RVA: 0x0026C328 File Offset: 0x0026A528
+	// Token: 0x060061BF RID: 25023 RVA: 0x0026D6A8 File Offset: 0x0026B8A8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetOwnerEntityID()
 	{
@@ -73,7 +73,7 @@ public class TileEntityPoweredMeleeTrap : TileEntityPoweredBlock
 		}
 	}
 
-	// Token: 0x0600619F RID: 24991 RVA: 0x0026C368 File Offset: 0x0026A568
+	// Token: 0x060061C0 RID: 25024 RVA: 0x0026D6E8 File Offset: 0x0026B8E8
 	public override void read(PooledBinaryReader _br, StreamModeRead _eStreamMode)
 	{
 		base.read(_br, _eStreamMode);
@@ -92,7 +92,7 @@ public class TileEntityPoweredMeleeTrap : TileEntityPoweredBlock
 		this.SetOwnerEntityID();
 	}
 
-	// Token: 0x060061A0 RID: 24992 RVA: 0x0026C3A1 File Offset: 0x0026A5A1
+	// Token: 0x060061C1 RID: 25025 RVA: 0x0026D721 File Offset: 0x0026B921
 	public override void write(PooledBinaryWriter _bw, StreamModeWrite _eStreamMode)
 	{
 		base.write(_bw, _eStreamMode);
@@ -103,15 +103,15 @@ public class TileEntityPoweredMeleeTrap : TileEntityPoweredBlock
 		this.ownerID.ToStream(_bw, false);
 	}
 
-	// Token: 0x04004C8D RID: 19597
+	// Token: 0x04004CA0 RID: 19616
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new const int Version = 18;
 
-	// Token: 0x04004C8E RID: 19598
+	// Token: 0x04004CA1 RID: 19617
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PlatformUserIdentifierAbs ownerID;
 
-	// Token: 0x04004C8F RID: 19599
+	// Token: 0x04004CA2 RID: 19618
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int ownerEntityID = -1;
 }

@@ -2,21 +2,21 @@
 
 namespace Platform.XBL
 {
-	// Token: 0x02001C93 RID: 7315
+	// Token: 0x02001CA7 RID: 7335
 	public class ApplicationStateController : IApplicationStateController
 	{
 		// Token: 0x14000132 RID: 306
-		// (add) Token: 0x0600D8A6 RID: 55462 RVA: 0x004D94D4 File Offset: 0x004D76D4
-		// (remove) Token: 0x0600D8A7 RID: 55463 RVA: 0x004D950C File Offset: 0x004D770C
+		// (add) Token: 0x0600D922 RID: 55586 RVA: 0x004DCCC8 File Offset: 0x004DAEC8
+		// (remove) Token: 0x0600D923 RID: 55587 RVA: 0x004DCD00 File Offset: 0x004DAF00
 		public event IApplicationStateController.ApplicationStateChanged OnApplicationStateChanged;
 
 		// Token: 0x14000133 RID: 307
-		// (add) Token: 0x0600D8A8 RID: 55464 RVA: 0x004D9544 File Offset: 0x004D7744
-		// (remove) Token: 0x0600D8A9 RID: 55465 RVA: 0x004D957C File Offset: 0x004D777C
+		// (add) Token: 0x0600D924 RID: 55588 RVA: 0x004DCD38 File Offset: 0x004DAF38
+		// (remove) Token: 0x0600D925 RID: 55589 RVA: 0x004DCD70 File Offset: 0x004DAF70
 		public event IApplicationStateController.NetworkStateChanged OnNetworkStateChanged;
 
-		// Token: 0x17001B7F RID: 7039
-		// (get) Token: 0x0600D8AA RID: 55466 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x17001B97 RID: 7063
+		// (get) Token: 0x0600D926 RID: 55590 RVA: 0x00010C96 File Offset: 0x0000EE96
 		public ApplicationState CurrentApplicationState
 		{
 			get
@@ -25,8 +25,8 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x17001B80 RID: 7040
-		// (get) Token: 0x0600D8AB RID: 55467 RVA: 0x00020119 File Offset: 0x0001E319
+		// Token: 0x17001B98 RID: 7064
+		// (get) Token: 0x0600D927 RID: 55591 RVA: 0x0001FF61 File Offset: 0x0001E161
 		public bool NetworkConnectionState
 		{
 			get
@@ -35,17 +35,17 @@ namespace Platform.XBL
 			}
 		}
 
-		// Token: 0x0600D8AC RID: 55468 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600D928 RID: 55592 RVA: 0x000027FC File Offset: 0x000009FC
 		public void Init(IPlatform owner)
 		{
 		}
 
-		// Token: 0x0600D8AD RID: 55469 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600D929 RID: 55593 RVA: 0x000027FC File Offset: 0x000009FC
 		public void Destroy()
 		{
 		}
 
-		// Token: 0x0600D8AE RID: 55470 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600D92A RID: 55594 RVA: 0x000027FC File Offset: 0x000009FC
 		public void Update()
 		{
 		}

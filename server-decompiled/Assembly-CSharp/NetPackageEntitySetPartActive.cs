@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020007F4 RID: 2036
+// Token: 0x020007F5 RID: 2037
 [Preserve]
 public class NetPackageEntitySetPartActive : NetPackage
 {
-	// Token: 0x06003BFC RID: 15356 RVA: 0x001818B8 File Offset: 0x0017FAB8
+	// Token: 0x06003C1B RID: 15387 RVA: 0x00182164 File Offset: 0x00180364
 	public NetPackageEntitySetPartActive Setup(Entity entity, string partName, bool active)
 	{
 		this.id = entity.entityId;
@@ -14,7 +14,7 @@ public class NetPackageEntitySetPartActive : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003BFD RID: 15357 RVA: 0x001818D5 File Offset: 0x0017FAD5
+	// Token: 0x06003C1C RID: 15388 RVA: 0x00182181 File Offset: 0x00180381
 	public override void read(PooledBinaryReader _br)
 	{
 		this.id = _br.ReadInt32();
@@ -22,7 +22,7 @@ public class NetPackageEntitySetPartActive : NetPackage
 		this.partName = _br.ReadString();
 	}
 
-	// Token: 0x06003BFE RID: 15358 RVA: 0x001818FB File Offset: 0x0017FAFB
+	// Token: 0x06003C1D RID: 15389 RVA: 0x001821A7 File Offset: 0x001803A7
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -31,7 +31,7 @@ public class NetPackageEntitySetPartActive : NetPackage
 		_bw.Write(this.partName ?? "");
 	}
 
-	// Token: 0x06003BFF RID: 15359 RVA: 0x00181934 File Offset: 0x0017FB34
+	// Token: 0x06003C1E RID: 15390 RVA: 0x001821E0 File Offset: 0x001803E0
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -52,15 +52,15 @@ public class NetPackageEntitySetPartActive : NetPackage
 		entity.SetTransformActive(this.partName, this.active);
 	}
 
-	// Token: 0x040030CA RID: 12490
+	// Token: 0x040030DC RID: 12508
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int id;
 
-	// Token: 0x040030CB RID: 12491
+	// Token: 0x040030DD RID: 12509
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool active;
 
-	// Token: 0x040030CC RID: 12492
+	// Token: 0x040030DE RID: 12510
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string partName;
 }

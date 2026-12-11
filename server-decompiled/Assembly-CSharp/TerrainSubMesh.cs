@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02000BDC RID: 3036
+// Token: 0x02000BDD RID: 3037
 public struct TerrainSubMesh
 {
-	// Token: 0x06005B20 RID: 23328 RVA: 0x00233D17 File Offset: 0x00231F17
+	// Token: 0x06005B40 RID: 23360 RVA: 0x00235003 File Offset: 0x00233203
 	public TerrainSubMesh(List<TerrainSubMesh> _others, int _minSize = 0)
 	{
 		this.others = _others;
@@ -14,7 +14,7 @@ public struct TerrainSubMesh
 		this.needToAdd = new ArrayListMP<int>(MemoryPools.poolInt, 0);
 	}
 
-	// Token: 0x06005B21 RID: 23329 RVA: 0x00233D54 File Offset: 0x00231F54
+	// Token: 0x06005B41 RID: 23361 RVA: 0x00235040 File Offset: 0x00233240
 	public bool Contains(IList<int> _texIds)
 	{
 		for (int i = 0; i < _texIds.Count; i++)
@@ -27,7 +27,7 @@ public struct TerrainSubMesh
 		return true;
 	}
 
-	// Token: 0x06005B22 RID: 23330 RVA: 0x00233D94 File Offset: 0x00231F94
+	// Token: 0x06005B42 RID: 23362 RVA: 0x00235080 File Offset: 0x00233280
 	public bool CanAdd(IList<int> _texIds)
 	{
 		this.needToAdd.Clear();
@@ -50,7 +50,7 @@ public struct TerrainSubMesh
 		return false;
 	}
 
-	// Token: 0x06005B23 RID: 23331 RVA: 0x00233E2C File Offset: 0x0023202C
+	// Token: 0x06005B43 RID: 23363 RVA: 0x00235118 File Offset: 0x00233318
 	public void Add(int[] _texIds)
 	{
 		foreach (int num in _texIds)
@@ -73,7 +73,7 @@ public struct TerrainSubMesh
 		}
 	}
 
-	// Token: 0x06005B24 RID: 23332 RVA: 0x00233EA8 File Offset: 0x002320A8
+	// Token: 0x06005B44 RID: 23364 RVA: 0x00235194 File Offset: 0x00233394
 	public void Add(ArrayListMP<int> _texIds)
 	{
 		for (int i = 0; i < _texIds.Count; i++)
@@ -97,7 +97,7 @@ public struct TerrainSubMesh
 		}
 	}
 
-	// Token: 0x06005B25 RID: 23333 RVA: 0x00233F28 File Offset: 0x00232128
+	// Token: 0x06005B45 RID: 23365 RVA: 0x00235214 File Offset: 0x00233414
 	public Color GetColorForTextureId(int _texId)
 	{
 		int num = this.textureIds.Contains(_texId);
@@ -108,13 +108,13 @@ public struct TerrainSubMesh
 		return TerrainSubMesh.vertexColors[0];
 	}
 
-	// Token: 0x06005B26 RID: 23334 RVA: 0x00233F5D File Offset: 0x0023215D
+	// Token: 0x06005B46 RID: 23366 RVA: 0x00235249 File Offset: 0x00233449
 	public int GetTextureIdCount()
 	{
 		return this.textureIds.Count;
 	}
 
-	// Token: 0x06005B27 RID: 23335 RVA: 0x00233F6C File Offset: 0x0023216C
+	// Token: 0x06005B47 RID: 23367 RVA: 0x00235258 File Offset: 0x00233458
 	public int GetTextureId(int _idx)
 	{
 		for (int i = 0; i < this.textureIds.Size; i++)
@@ -128,7 +128,7 @@ public struct TerrainSubMesh
 		return 0;
 	}
 
-	// Token: 0x040046F1 RID: 18161
+	// Token: 0x04004702 RID: 18178
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Color[] vertexColors = new Color[]
 	{
@@ -137,17 +137,17 @@ public struct TerrainSubMesh
 		new Color(0f, 1f, 0f, 0f)
 	};
 
-	// Token: 0x040046F2 RID: 18162
+	// Token: 0x04004703 RID: 18179
 	public ArrayDynamicFast<int> textureIds;
 
-	// Token: 0x040046F3 RID: 18163
+	// Token: 0x04004704 RID: 18180
 	public ArrayListMP<int> triangles;
 
-	// Token: 0x040046F4 RID: 18164
+	// Token: 0x04004705 RID: 18181
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ArrayListMP<int> needToAdd;
 
-	// Token: 0x040046F5 RID: 18165
+	// Token: 0x04004706 RID: 18182
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<TerrainSubMesh> others;
 }

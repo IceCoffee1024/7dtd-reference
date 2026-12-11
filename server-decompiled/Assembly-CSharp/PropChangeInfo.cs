@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02000BA2 RID: 2978
+// Token: 0x02000BA3 RID: 2979
 public class PropChangeInfo
 {
-	// Token: 0x06005991 RID: 22929 RVA: 0x00227ECE File Offset: 0x002260CE
+	// Token: 0x060059B1 RID: 22961 RVA: 0x002291AA File Offset: 0x002273AA
 	public PropChangeInfo(Vector2i chunkPos, int? propId, Vector3? position, Quaternion? rotation, Vector3? scale, BlockValue? blockValue)
 	{
 		this.ChunkPos = chunkPos;
@@ -15,7 +15,7 @@ public class PropChangeInfo
 		this.BlockValue = blockValue;
 	}
 
-	// Token: 0x06005992 RID: 22930 RVA: 0x00227F04 File Offset: 0x00226104
+	// Token: 0x060059B2 RID: 22962 RVA: 0x002291E0 File Offset: 0x002273E0
 	public static PropChangeInfo Read(PooledBinaryReader br)
 	{
 		PropChangeInfo.Builder builder = new PropChangeInfo.Builder(br.ReadInt32(), br.ReadInt32());
@@ -47,7 +47,7 @@ public class PropChangeInfo
 		return builder.Build();
 	}
 
-	// Token: 0x06005993 RID: 22931 RVA: 0x00227FAC File Offset: 0x002261AC
+	// Token: 0x060059B3 RID: 22963 RVA: 0x00229288 File Offset: 0x00227488
 	public void Write(PooledBinaryWriter bw)
 	{
 		bw.Write(this.ChunkPos.x);
@@ -77,134 +77,134 @@ public class PropChangeInfo
 		}
 	}
 
-	// Token: 0x06005994 RID: 22932 RVA: 0x002280F0 File Offset: 0x002262F0
+	// Token: 0x060059B4 RID: 22964 RVA: 0x002293CC File Offset: 0x002275CC
 	public override string ToString()
 	{
 		return string.Format("ChunkId={0}, PropId={1}, Position={2}, Rotation={3}, Scale={4}, BlockValue={5}", new object[] { this.ChunkPos, this.PropId, this.Position, this.Rotation, this.Scale, this.BlockValue });
 	}
 
-	// Token: 0x040045BB RID: 17851
+	// Token: 0x040045CC RID: 17868
 	public static readonly PropChangeInfo Empty = new PropChangeInfo.Builder(Vector2i.zero).Build();
 
-	// Token: 0x040045BC RID: 17852
+	// Token: 0x040045CD RID: 17869
 	public readonly Vector2i ChunkPos;
 
-	// Token: 0x040045BD RID: 17853
+	// Token: 0x040045CE RID: 17870
 	public readonly int? PropId;
 
-	// Token: 0x040045BE RID: 17854
+	// Token: 0x040045CF RID: 17871
 	public readonly Vector3? Position;
 
-	// Token: 0x040045BF RID: 17855
+	// Token: 0x040045D0 RID: 17872
 	public readonly Quaternion? Rotation;
 
-	// Token: 0x040045C0 RID: 17856
+	// Token: 0x040045D1 RID: 17873
 	public readonly Vector3? Scale;
 
-	// Token: 0x040045C1 RID: 17857
+	// Token: 0x040045D2 RID: 17874
 	public readonly BlockValue? BlockValue;
 
-	// Token: 0x02000BA3 RID: 2979
+	// Token: 0x02000BA4 RID: 2980
 	[Flags]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum Flags : byte
 	{
-		// Token: 0x040045C3 RID: 17859
+		// Token: 0x040045D4 RID: 17876
 		HasPropId = 1,
-		// Token: 0x040045C4 RID: 17860
+		// Token: 0x040045D5 RID: 17877
 		HasPosition = 2,
-		// Token: 0x040045C5 RID: 17861
+		// Token: 0x040045D6 RID: 17878
 		HasRotation = 4,
-		// Token: 0x040045C6 RID: 17862
+		// Token: 0x040045D7 RID: 17879
 		HasScale = 8,
-		// Token: 0x040045C7 RID: 17863
+		// Token: 0x040045D8 RID: 17880
 		HasBlockValue = 16
 	}
 
-	// Token: 0x02000BA4 RID: 2980
+	// Token: 0x02000BA5 RID: 2981
 	public class Builder
 	{
-		// Token: 0x06005996 RID: 22934 RVA: 0x00228177 File Offset: 0x00226377
+		// Token: 0x060059B6 RID: 22966 RVA: 0x00229453 File Offset: 0x00227653
 		public Builder(int chunkX, int chunkZ)
 			: this(new Vector2i(chunkX, chunkZ))
 		{
 		}
 
-		// Token: 0x06005997 RID: 22935 RVA: 0x00228186 File Offset: 0x00226386
+		// Token: 0x060059B7 RID: 22967 RVA: 0x00229462 File Offset: 0x00227662
 		public Builder(Vector2i chunkPos)
 		{
 			this.ChunkPos = chunkPos;
 		}
 
-		// Token: 0x06005998 RID: 22936 RVA: 0x00228195 File Offset: 0x00226395
+		// Token: 0x060059B8 RID: 22968 RVA: 0x00229471 File Offset: 0x00227671
 		public Builder(PropRef propRef)
 		{
 			this.ChunkPos = propRef.ChunkPos;
 			this.PropId = new int?(propRef.PropId);
 		}
 
-		// Token: 0x06005999 RID: 22937 RVA: 0x002281BA File Offset: 0x002263BA
+		// Token: 0x060059B9 RID: 22969 RVA: 0x00229496 File Offset: 0x00227696
 		public PropChangeInfo Build()
 		{
 			return new PropChangeInfo(this.ChunkPos, this.PropId, this.Position, this.Rotation, this.Scale, this.BlockValue);
 		}
 
-		// Token: 0x0600599A RID: 22938 RVA: 0x002281E5 File Offset: 0x002263E5
+		// Token: 0x060059BA RID: 22970 RVA: 0x002294C1 File Offset: 0x002276C1
 		public PropChangeInfo.Builder SetPropId(int propId)
 		{
 			this.PropId = new int?(propId);
 			return this;
 		}
 
-		// Token: 0x0600599B RID: 22939 RVA: 0x002281F4 File Offset: 0x002263F4
+		// Token: 0x060059BB RID: 22971 RVA: 0x002294D0 File Offset: 0x002276D0
 		public PropChangeInfo.Builder SetPosition(Vector3 position)
 		{
 			this.Position = new Vector3?(position);
 			return this;
 		}
 
-		// Token: 0x0600599C RID: 22940 RVA: 0x00228203 File Offset: 0x00226403
+		// Token: 0x060059BC RID: 22972 RVA: 0x002294DF File Offset: 0x002276DF
 		public PropChangeInfo.Builder SetRotation(Quaternion rotation)
 		{
 			this.Rotation = new Quaternion?(rotation);
 			return this;
 		}
 
-		// Token: 0x0600599D RID: 22941 RVA: 0x00228212 File Offset: 0x00226412
+		// Token: 0x060059BD RID: 22973 RVA: 0x002294EE File Offset: 0x002276EE
 		public PropChangeInfo.Builder SetScale(Vector3 scale)
 		{
 			this.Scale = new Vector3?(scale);
 			return this;
 		}
 
-		// Token: 0x0600599E RID: 22942 RVA: 0x00228221 File Offset: 0x00226421
+		// Token: 0x060059BE RID: 22974 RVA: 0x002294FD File Offset: 0x002276FD
 		public PropChangeInfo.Builder SetBlockValue(BlockValue blockValue)
 		{
 			this.BlockValue = new BlockValue?(blockValue);
 			return this;
 		}
 
-		// Token: 0x040045C8 RID: 17864
+		// Token: 0x040045D9 RID: 17881
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Vector2i ChunkPos;
 
-		// Token: 0x040045C9 RID: 17865
+		// Token: 0x040045DA RID: 17882
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int? PropId;
 
-		// Token: 0x040045CA RID: 17866
+		// Token: 0x040045DB RID: 17883
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Vector3? Position;
 
-		// Token: 0x040045CB RID: 17867
+		// Token: 0x040045DC RID: 17884
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Quaternion? Rotation;
 
-		// Token: 0x040045CC RID: 17868
+		// Token: 0x040045DD RID: 17885
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Vector3? Scale;
 
-		// Token: 0x040045CD RID: 17869
+		// Token: 0x040045DE RID: 17886
 		[PublicizedFrom(EAccessModifier.Private)]
 		public BlockValue? BlockValue;
 	}

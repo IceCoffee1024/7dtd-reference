@@ -4,11 +4,11 @@ using Audio;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000CB7 RID: 3255
+// Token: 0x02000CB8 RID: 3256
 [Preserve]
 public class VPEngine : VehiclePart
 {
-	// Token: 0x0600632B RID: 25387 RVA: 0x00273074 File Offset: 0x00271274
+	// Token: 0x0600634C RID: 25420 RVA: 0x002743F4 File Offset: 0x002725F4
 	public override void SetProperties(DynamicProperties _properties)
 	{
 		base.SetProperties(_properties);
@@ -59,13 +59,13 @@ public class VPEngine : VehiclePart
 		}
 	}
 
-	// Token: 0x0600632C RID: 25388 RVA: 0x002732DF File Offset: 0x002714DF
+	// Token: 0x0600634D RID: 25421 RVA: 0x0027465F File Offset: 0x0027285F
 	public override void InitPrefabConnections()
 	{
 		this.ParticleEffectUpdate();
 	}
 
-	// Token: 0x0600632D RID: 25389 RVA: 0x002732E8 File Offset: 0x002714E8
+	// Token: 0x0600634E RID: 25422 RVA: 0x00274668 File Offset: 0x00272868
 	public override void Update(float _dt)
 	{
 		if (this.IsBroken())
@@ -110,7 +110,7 @@ public class VPEngine : VehiclePart
 		this.vehicle.FireEvent(VehiclePart.Event.FuelRemove, this, num2);
 	}
 
-	// Token: 0x0600632E RID: 25390 RVA: 0x002733EC File Offset: 0x002715EC
+	// Token: 0x0600634F RID: 25423 RVA: 0x0027476C File Offset: 0x0027296C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ParticleEffectUpdate()
 	{
@@ -131,7 +131,7 @@ public class VPEngine : VehiclePart
 		base.SetTransformActive("particleDamaged", false);
 	}
 
-	// Token: 0x0600632F RID: 25391 RVA: 0x00273464 File Offset: 0x00271664
+	// Token: 0x06006350 RID: 25424 RVA: 0x002747E4 File Offset: 0x002729E4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateEngineSimulation()
 	{
@@ -225,7 +225,7 @@ public class VPEngine : VehiclePart
 		}
 	}
 
-	// Token: 0x06006330 RID: 25392 RVA: 0x00273714 File Offset: 0x00271914
+	// Token: 0x06006351 RID: 25425 RVA: 0x00274A94 File Offset: 0x00272C94
 	public override void HandleEvent(Vehicle.Event _event, float _arg)
 	{
 		switch (_event)
@@ -265,7 +265,7 @@ public class VPEngine : VehiclePart
 		}
 	}
 
-	// Token: 0x06006331 RID: 25393 RVA: 0x0027379A File Offset: 0x0027199A
+	// Token: 0x06006352 RID: 25426 RVA: 0x00274B1A File Offset: 0x00272D1A
 	public override void HandleEvent(VehiclePart.Event _event, VehiclePart _part, float _arg)
 	{
 		if (_event == VehiclePart.Event.FuelEmpty)
@@ -274,7 +274,7 @@ public class VPEngine : VehiclePart
 		}
 	}
 
-	// Token: 0x06006332 RID: 25394 RVA: 0x002737A8 File Offset: 0x002719A8
+	// Token: 0x06006353 RID: 25427 RVA: 0x00274B28 File Offset: 0x00272D28
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void startEngine()
 	{
@@ -294,7 +294,7 @@ public class VPEngine : VehiclePart
 		this.ParticleEffectUpdate();
 	}
 
-	// Token: 0x06006333 RID: 25395 RVA: 0x00273830 File Offset: 0x00271A30
+	// Token: 0x06006354 RID: 25428 RVA: 0x00274BB0 File Offset: 0x00272DB0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void stopEngine(bool _outOfFuel = false)
 	{
@@ -317,7 +317,7 @@ public class VPEngine : VehiclePart
 		this.ParticleEffectUpdate();
 	}
 
-	// Token: 0x06006334 RID: 25396 RVA: 0x002738A7 File Offset: 0x00271AA7
+	// Token: 0x06006355 RID: 25429 RVA: 0x00274C27 File Offset: 0x00272E27
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void playSound(string _sound)
 	{
@@ -327,7 +327,7 @@ public class VPEngine : VehiclePart
 		}
 	}
 
-	// Token: 0x06006335 RID: 25397 RVA: 0x002738E7 File Offset: 0x00271AE7
+	// Token: 0x06006356 RID: 25430 RVA: 0x00274C67 File Offset: 0x00272E67
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void stopSound(string _sound)
 	{
@@ -337,7 +337,7 @@ public class VPEngine : VehiclePart
 		}
 	}
 
-	// Token: 0x06006336 RID: 25398 RVA: 0x0027391E File Offset: 0x00271B1E
+	// Token: 0x06006357 RID: 25431 RVA: 0x00274C9E File Offset: 0x00272E9E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void changeSoundLoop(string soundName, ref Handle handle)
 	{
@@ -345,7 +345,7 @@ public class VPEngine : VehiclePart
 		this.playSoundLoop(soundName, ref handle);
 	}
 
-	// Token: 0x06006337 RID: 25399 RVA: 0x0027392F File Offset: 0x00271B2F
+	// Token: 0x06006358 RID: 25432 RVA: 0x00274CAF File Offset: 0x00272EAF
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void playSoundLoop(string soundName, ref Handle handle)
 	{
@@ -359,7 +359,7 @@ public class VPEngine : VehiclePart
 		}
 	}
 
-	// Token: 0x06006338 RID: 25400 RVA: 0x00273961 File Offset: 0x00271B61
+	// Token: 0x06006359 RID: 25433 RVA: 0x00274CE1 File Offset: 0x00272EE1
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void stopSoundLoop(ref Handle handle)
 	{
@@ -370,7 +370,7 @@ public class VPEngine : VehiclePart
 		}
 	}
 
-	// Token: 0x06006339 RID: 25401 RVA: 0x00273981 File Offset: 0x00271B81
+	// Token: 0x0600635A RID: 25434 RVA: 0x00274D01 File Offset: 0x00272F01
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void playAccelDecelSound(string name)
 	{
@@ -385,7 +385,7 @@ public class VPEngine : VehiclePart
 		this.accelDecelSoundName = name;
 	}
 
-	// Token: 0x0600633A RID: 25402 RVA: 0x002739B4 File Offset: 0x00271BB4
+	// Token: 0x0600635B RID: 25435 RVA: 0x00274D34 File Offset: 0x00272F34
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateEngineSounds(float rpmPercent)
 	{
@@ -469,7 +469,7 @@ public class VPEngine : VehiclePart
 		}
 	}
 
-	// Token: 0x0600633B RID: 25403 RVA: 0x00273C38 File Offset: 0x00271E38
+	// Token: 0x0600635C RID: 25436 RVA: 0x00274FB8 File Offset: 0x002731B8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void stopEngineSounds()
 	{
@@ -491,136 +491,136 @@ public class VPEngine : VehiclePart
 		this.playAccelDecelSound(null);
 	}
 
-	// Token: 0x04004D4E RID: 19790
+	// Token: 0x04004D61 RID: 19809
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cIdleFuelPercent = 0.1f;
 
-	// Token: 0x04004D4F RID: 19791
+	// Token: 0x04004D62 RID: 19810
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cTurboFuelPercent = 2f;
 
-	// Token: 0x04004D50 RID: 19792
+	// Token: 0x04004D63 RID: 19811
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float fuelKmPerL;
 
-	// Token: 0x04004D51 RID: 19793
+	// Token: 0x04004D64 RID: 19812
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float foodDrain;
 
-	// Token: 0x04004D52 RID: 19794
+	// Token: 0x04004D65 RID: 19813
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float foodDrainTurbo;
 
-	// Token: 0x04004D53 RID: 19795
+	// Token: 0x04004D66 RID: 19814
 	public bool isRunning;
 
-	// Token: 0x04004D54 RID: 19796
+	// Token: 0x04004D67 RID: 19815
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int acceleratePhase;
 
-	// Token: 0x04004D55 RID: 19797
+	// Token: 0x04004D68 RID: 19816
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float rpm;
 
-	// Token: 0x04004D56 RID: 19798
+	// Token: 0x04004D69 RID: 19817
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int gearIndex;
 
-	// Token: 0x04004D57 RID: 19799
+	// Token: 0x04004D6A RID: 19818
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isDecelSoundPlayed;
 
-	// Token: 0x04004D58 RID: 19800
+	// Token: 0x04004D6B RID: 19819
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string accelDecelSoundName;
 
-	// Token: 0x04004D59 RID: 19801
+	// Token: 0x04004D6C RID: 19820
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float pitchRandTime;
 
-	// Token: 0x04004D5A RID: 19802
+	// Token: 0x04004D6D RID: 19821
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float pitchRand;
 
-	// Token: 0x04004D5B RID: 19803
+	// Token: 0x04004D6E RID: 19822
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float pitchAdd;
 
-	// Token: 0x04004D5C RID: 19804
+	// Token: 0x04004D6F RID: 19823
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isTurbo;
 
-	// Token: 0x04004D5D RID: 19805
+	// Token: 0x04004D70 RID: 19824
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<VPEngine.Gear> gears = new List<VPEngine.Gear>();
 
-	// Token: 0x02000CB8 RID: 3256
+	// Token: 0x02000CB9 RID: 3257
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class Gear
 	{
-		// Token: 0x04004D5E RID: 19806
+		// Token: 0x04004D71 RID: 19825
 		public float rpmMin;
 
-		// Token: 0x04004D5F RID: 19807
+		// Token: 0x04004D72 RID: 19826
 		public float rpmMax;
 
-		// Token: 0x04004D60 RID: 19808
+		// Token: 0x04004D73 RID: 19827
 		public float rpmDecel;
 
-		// Token: 0x04004D61 RID: 19809
+		// Token: 0x04004D74 RID: 19828
 		public float rpmAccel;
 
-		// Token: 0x04004D62 RID: 19810
+		// Token: 0x04004D75 RID: 19829
 		public float rpmDownShiftPoint;
 
-		// Token: 0x04004D63 RID: 19811
+		// Token: 0x04004D76 RID: 19830
 		public float rpmUpShiftPoint;
 
-		// Token: 0x04004D64 RID: 19812
+		// Token: 0x04004D77 RID: 19831
 		public float rpmDownShiftTo;
 
-		// Token: 0x04004D65 RID: 19813
+		// Token: 0x04004D78 RID: 19832
 		public float rpmUpShiftTo;
 
-		// Token: 0x04004D66 RID: 19814
+		// Token: 0x04004D79 RID: 19833
 		public string accelSoundName;
 
-		// Token: 0x04004D67 RID: 19815
+		// Token: 0x04004D7A RID: 19834
 		public string decelSoundName;
 
-		// Token: 0x04004D68 RID: 19816
+		// Token: 0x04004D7B RID: 19835
 		public VPEngine.SoundRange[] soundRanges;
 	}
 
-	// Token: 0x02000CB9 RID: 3257
+	// Token: 0x02000CBA RID: 3258
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class SoundRange
 	{
-		// Token: 0x04004D69 RID: 19817
+		// Token: 0x04004D7C RID: 19836
 		public float pitchMin;
 
-		// Token: 0x04004D6A RID: 19818
+		// Token: 0x04004D7D RID: 19837
 		public float pitchMax;
 
-		// Token: 0x04004D6B RID: 19819
+		// Token: 0x04004D7E RID: 19838
 		public float volumeMin;
 
-		// Token: 0x04004D6C RID: 19820
+		// Token: 0x04004D7F RID: 19839
 		public float volumeMax;
 
-		// Token: 0x04004D6D RID: 19821
+		// Token: 0x04004D80 RID: 19840
 		public float pitchFadeMin;
 
-		// Token: 0x04004D6E RID: 19822
+		// Token: 0x04004D81 RID: 19841
 		public float pitchFadeMax;
 
-		// Token: 0x04004D6F RID: 19823
+		// Token: 0x04004D82 RID: 19842
 		public float pitchFadeRange;
 
-		// Token: 0x04004D70 RID: 19824
+		// Token: 0x04004D83 RID: 19843
 		public string name;
 
-		// Token: 0x04004D71 RID: 19825
+		// Token: 0x04004D84 RID: 19844
 		public Handle soundHandle;
 	}
 }

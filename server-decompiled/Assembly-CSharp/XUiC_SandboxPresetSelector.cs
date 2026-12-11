@@ -2,17 +2,17 @@
 using SandboxOptions;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E59 RID: 3673
+// Token: 0x02000E5B RID: 3675
 [Preserve]
 public class XUiC_SandboxPresetSelector : XUiController
 {
 	// Token: 0x1400009E RID: 158
-	// (add) Token: 0x06007039 RID: 28729 RVA: 0x002B7954 File Offset: 0x002B5B54
-	// (remove) Token: 0x0600703A RID: 28730 RVA: 0x002B798C File Offset: 0x002B5B8C
+	// (add) Token: 0x0600705E RID: 28766 RVA: 0x002B8F14 File Offset: 0x002B7114
+	// (remove) Token: 0x0600705F RID: 28767 RVA: 0x002B8F4C File Offset: 0x002B714C
 	public event SandboxPresetSelectionChangedDelegate SandboxPresetSelectionChanged;
 
-	// Token: 0x17000CC2 RID: 3266
-	// (get) Token: 0x0600703B RID: 28731 RVA: 0x002B79C1 File Offset: 0x002B5BC1
+	// Token: 0x17000CC4 RID: 3268
+	// (get) Token: 0x06007060 RID: 28768 RVA: 0x002B8F81 File Offset: 0x002B7181
 	[XuiXmlBinding("description")]
 	public string Description
 	{
@@ -24,8 +24,8 @@ public class XUiC_SandboxPresetSelector : XUiController
 		}
 	}
 
-	// Token: 0x17000CC3 RID: 3267
-	// (get) Token: 0x0600703C RID: 28732 RVA: 0x002B79E3 File Offset: 0x002B5BE3
+	// Token: 0x17000CC5 RID: 3269
+	// (get) Token: 0x06007061 RID: 28769 RVA: 0x002B8FA3 File Offset: 0x002B71A3
 	[XuiXmlBinding("icon")]
 	public string Icon
 	{
@@ -37,8 +37,8 @@ public class XUiC_SandboxPresetSelector : XUiController
 		}
 	}
 
-	// Token: 0x17000CC4 RID: 3268
-	// (get) Token: 0x0600703D RID: 28733 RVA: 0x002B7A05 File Offset: 0x002B5C05
+	// Token: 0x17000CC6 RID: 3270
+	// (get) Token: 0x06007062 RID: 28770 RVA: 0x002B8FC5 File Offset: 0x002B71C5
 	[XuiXmlBinding("difficulty")]
 	public int Difficulty
 	{
@@ -54,8 +54,8 @@ public class XUiC_SandboxPresetSelector : XUiController
 		}
 	}
 
-	// Token: 0x17000CC5 RID: 3269
-	// (get) Token: 0x0600703E RID: 28734 RVA: 0x002B7A1D File Offset: 0x002B5C1D
+	// Token: 0x17000CC7 RID: 3271
+	// (get) Token: 0x06007063 RID: 28771 RVA: 0x002B8FDD File Offset: 0x002B71DD
 	[XuiXmlBinding("userpreset")]
 	public bool IsUserPreset
 	{
@@ -67,8 +67,8 @@ public class XUiC_SandboxPresetSelector : XUiController
 		}
 	}
 
-	// Token: 0x17000CC6 RID: 3270
-	// (get) Token: 0x0600703F RID: 28735 RVA: 0x002B7A35 File Offset: 0x002B5C35
+	// Token: 0x17000CC8 RID: 3272
+	// (get) Token: 0x06007064 RID: 28772 RVA: 0x002B8FF5 File Offset: 0x002B71F5
 	[XuiXmlBinding("custompreset")]
 	public bool IsCustomPreset
 	{
@@ -80,8 +80,8 @@ public class XUiC_SandboxPresetSelector : XUiController
 		}
 	}
 
-	// Token: 0x17000CC7 RID: 3271
-	// (get) Token: 0x06007040 RID: 28736 RVA: 0x002B7A4D File Offset: 0x002B5C4D
+	// Token: 0x17000CC9 RID: 3273
+	// (get) Token: 0x06007065 RID: 28773 RVA: 0x002B900D File Offset: 0x002B720D
 	public SandboxPresetInfo SelectedPreset
 	{
 		get
@@ -90,7 +90,7 @@ public class XUiC_SandboxPresetSelector : XUiController
 		}
 	}
 
-	// Token: 0x06007041 RID: 28737 RVA: 0x002B7A5C File Offset: 0x002B5C5C
+	// Token: 0x06007066 RID: 28774 RVA: 0x002B901C File Offset: 0x002B721C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updatePresetGroups(bool _allowCustom = false)
 	{
@@ -111,7 +111,7 @@ public class XUiC_SandboxPresetSelector : XUiController
 		this.selectGroupByName(text);
 	}
 
-	// Token: 0x06007042 RID: 28738 RVA: 0x002B7B44 File Offset: 0x002B5D44
+	// Token: 0x06007067 RID: 28775 RVA: 0x002B9104 File Offset: 0x002B7304
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updatePresetsForSelectedGroup(string _selectPreset = null, bool _forceChangedCallback = false)
 	{
@@ -139,7 +139,7 @@ public class XUiC_SandboxPresetSelector : XUiController
 		}
 	}
 
-	// Token: 0x06007043 RID: 28739 RVA: 0x002B7C90 File Offset: 0x002B5E90
+	// Token: 0x06007068 RID: 28776 RVA: 0x002B9250 File Offset: 0x002B7450
 	[XuiBindEvent("OnValueChanged", "cbxPresetGroups")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CbxPresetGroups_OnValueChanged(XUiController _sender, SandboxPresetGroupData _oldValue, SandboxPresetGroupData _newValue)
@@ -148,7 +148,7 @@ public class XUiC_SandboxPresetSelector : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007044 RID: 28740 RVA: 0x002B7CA1 File Offset: 0x002B5EA1
+	// Token: 0x06007069 RID: 28777 RVA: 0x002B9261 File Offset: 0x002B7461
 	[XuiBindEvent("OnValueChanged", "cbxPreset")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CbxPreset_OnValueChanged(XUiController _sender, SandboxPresetInfo _oldValue, SandboxPresetInfo _newValue)
@@ -162,14 +162,14 @@ public class XUiC_SandboxPresetSelector : XUiController
 		sandboxPresetSelectionChanged(_oldValue, _newValue);
 	}
 
-	// Token: 0x06007045 RID: 28741 RVA: 0x002B7CBC File Offset: 0x002B5EBC
+	// Token: 0x0600706A RID: 28778 RVA: 0x002B927C File Offset: 0x002B747C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void selectGroupByName(string _groupName)
 	{
 		this.cbxPresetGroups.SelectedIndex = this.cbxPresetGroups.Elements.FindIndex((SandboxPresetGroupData _data) => _data.InternalName == _groupName);
 	}
 
-	// Token: 0x06007046 RID: 28742 RVA: 0x002B7D00 File Offset: 0x002B5F00
+	// Token: 0x0600706B RID: 28779 RVA: 0x002B92C0 File Offset: 0x002B74C0
 	public void SelectPresetByName(string _presetName, string _tryForceGroup = null, bool _forceChangedCallback = false)
 	{
 		SandboxOptionPreset sandboxOptionPreset = this.sandboxManager.GetPreset(_presetName);
@@ -188,7 +188,7 @@ public class XUiC_SandboxPresetSelector : XUiController
 		this.updatePresetsForSelectedGroup(sandboxOptionPreset.Name, _forceChangedCallback);
 	}
 
-	// Token: 0x06007047 RID: 28743 RVA: 0x002B7D5E File Offset: 0x002B5F5E
+	// Token: 0x0600706C RID: 28780 RVA: 0x002B931E File Offset: 0x002B751E
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -196,32 +196,32 @@ public class XUiC_SandboxPresetSelector : XUiController
 		this.updatePresetsForSelectedGroup(null, false);
 	}
 
-	// Token: 0x06007048 RID: 28744 RVA: 0x002926AB File Offset: 0x002908AB
+	// Token: 0x0600706D RID: 28781 RVA: 0x00293A3B File Offset: 0x00291C3B
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
 		base.handleDirtyUpdateDefault();
 	}
 
-	// Token: 0x04005519 RID: 21785
+	// Token: 0x0400552E RID: 21806
 	[XuiBindComponent("cbxPresetGroup", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxList<SandboxPresetGroupData> cbxPresetGroups;
 
-	// Token: 0x0400551A RID: 21786
+	// Token: 0x0400552F RID: 21807
 	[XuiBindComponent("cbxPreset", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxList<SandboxPresetInfo> cbxPreset;
 
-	// Token: 0x0400551B RID: 21787
+	// Token: 0x04005530 RID: 21808
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly SandboxOptionManager sandboxManager = SandboxOptionManager.Current;
 
-	// Token: 0x0400551C RID: 21788
+	// Token: 0x04005531 RID: 21809
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string sandBoxPresetDescription;
 
-	// Token: 0x0400551D RID: 21789
+	// Token: 0x04005532 RID: 21810
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string sandBoxValuesTemplate;
 }

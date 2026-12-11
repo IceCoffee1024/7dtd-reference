@@ -5,11 +5,11 @@ using GamePath;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000430 RID: 1072
+// Token: 0x0200042F RID: 1071
 [Preserve]
 public class EAIApproachAndAttackTarget : EAIBase
 {
-	// Token: 0x060020C9 RID: 8393 RVA: 0x000C5C93 File Offset: 0x000C3E93
+	// Token: 0x060020D3 RID: 8403 RVA: 0x000C5D87 File Offset: 0x000C3F87
 	public override void Init(EntityAlive _theEntity)
 	{
 		base.Init(_theEntity);
@@ -17,7 +17,7 @@ public class EAIApproachAndAttackTarget : EAIBase
 		this.executeDelay = 0.1f;
 	}
 
-	// Token: 0x060020CA RID: 8394 RVA: 0x000C5CB0 File Offset: 0x000C3EB0
+	// Token: 0x060020D4 RID: 8404 RVA: 0x000C5DA4 File Offset: 0x000C3FA4
 	public override void SetData(Dictionary<string, string> data)
 	{
 		base.SetData(data);
@@ -45,7 +45,7 @@ public class EAIApproachAndAttackTarget : EAIBase
 		}
 	}
 
-	// Token: 0x060020CB RID: 8395 RVA: 0x000C5D84 File Offset: 0x000C3F84
+	// Token: 0x060020D5 RID: 8405 RVA: 0x000C5E78 File Offset: 0x000C4078
 	public void SetTargetOnlyPlayers()
 	{
 		this.targetClasses.Clear();
@@ -54,7 +54,7 @@ public class EAIApproachAndAttackTarget : EAIBase
 		this.targetClasses.Add(targetClass);
 	}
 
-	// Token: 0x060020CC RID: 8396 RVA: 0x000C5DC4 File Offset: 0x000C3FC4
+	// Token: 0x060020D6 RID: 8406 RVA: 0x000C5EB8 File Offset: 0x000C40B8
 	public override bool CanExecute()
 	{
 		if (this.theEntity.sleepingOrWakingUp || this.theEntity.bodyDamage.CurrentStun != EnumEntityStunType.None || (this.theEntity.Jumping && !this.theEntity.isSwimming))
@@ -79,7 +79,7 @@ public class EAIApproachAndAttackTarget : EAIBase
 		return false;
 	}
 
-	// Token: 0x060020CD RID: 8397 RVA: 0x000C5E88 File Offset: 0x000C4088
+	// Token: 0x060020D7 RID: 8407 RVA: 0x000C5F7C File Offset: 0x000C417C
 	public override void Start()
 	{
 		this.entityTargetPos = this.entityTarget.position;
@@ -99,7 +99,7 @@ public class EAIApproachAndAttackTarget : EAIBase
 		this.attackTimeout = 5;
 	}
 
-	// Token: 0x060020CE RID: 8398 RVA: 0x000C5F6C File Offset: 0x000C416C
+	// Token: 0x060020D8 RID: 8408 RVA: 0x000C6060 File Offset: 0x000C4260
 	public override bool Continue()
 	{
 		if (this.theEntity.sleepingOrWakingUp || this.theEntity.bodyDamage.CurrentStun != EnumEntityStunType.None)
@@ -114,7 +114,7 @@ public class EAIApproachAndAttackTarget : EAIBase
 		return attackTarget && !(attackTarget != this.entityTarget) && attackTarget.IsDead() == this.isTargetToEat;
 	}
 
-	// Token: 0x060020CF RID: 8399 RVA: 0x000C5FF9 File Offset: 0x000C41F9
+	// Token: 0x060020D9 RID: 8409 RVA: 0x000C60ED File Offset: 0x000C42ED
 	public override void Reset()
 	{
 		this.theEntity.IsEating = false;
@@ -125,7 +125,7 @@ public class EAIApproachAndAttackTarget : EAIBase
 		}
 	}
 
-	// Token: 0x060020D0 RID: 8400 RVA: 0x000C602C File Offset: 0x000C422C
+	// Token: 0x060020DA RID: 8410 RVA: 0x000C6120 File Offset: 0x000C4320
 	public override void Update()
 	{
 		if (this.hasHome && !this.isTargetToEat)
@@ -401,7 +401,7 @@ public class EAIApproachAndAttackTarget : EAIBase
 		}
 	}
 
-	// Token: 0x060020D1 RID: 8401 RVA: 0x000C69FC File Offset: 0x000C4BFC
+	// Token: 0x060020DB RID: 8411 RVA: 0x000C6AF0 File Offset: 0x000C4CF0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float GetTargetXZDistanceSq(float estimatedTicks)
 	{
@@ -416,7 +416,7 @@ public class EAIApproachAndAttackTarget : EAIBase
 		return vector2.sqrMagnitude;
 	}
 
-	// Token: 0x060020D2 RID: 8402 RVA: 0x000C6A78 File Offset: 0x000C4C78
+	// Token: 0x060020DC RID: 8412 RVA: 0x000C6B6C File Offset: 0x000C4D6C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 GetMoveToLocation(float maxDist)
 	{
@@ -484,7 +484,7 @@ public class EAIApproachAndAttackTarget : EAIBase
 		return vector;
 	}
 
-	// Token: 0x060020D3 RID: 8403 RVA: 0x000C6C7C File Offset: 0x000C4E7C
+	// Token: 0x060020DD RID: 8413 RVA: 0x000C6D70 File Offset: 0x000C4F70
 	public override string ToString()
 	{
 		ItemValue holdingItemItemValue = this.theEntity.inventory.holdingItemItemValue;
@@ -514,82 +514,82 @@ public class EAIApproachAndAttackTarget : EAIBase
 		});
 	}
 
-	// Token: 0x04001681 RID: 5761
+	// Token: 0x04001684 RID: 5764
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cSleeperChaseTime = 90f;
 
-	// Token: 0x04001682 RID: 5762
+	// Token: 0x04001685 RID: 5765
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<EAIApproachAndAttackTarget.TargetClass> targetClasses;
 
-	// Token: 0x04001683 RID: 5763
+	// Token: 0x04001686 RID: 5766
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float chaseTimeMax;
 
-	// Token: 0x04001684 RID: 5764
+	// Token: 0x04001687 RID: 5767
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hasHome;
 
-	// Token: 0x04001685 RID: 5765
+	// Token: 0x04001688 RID: 5768
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isGoingHome;
 
-	// Token: 0x04001686 RID: 5766
+	// Token: 0x04001689 RID: 5769
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float homeTimeout;
 
-	// Token: 0x04001687 RID: 5767
+	// Token: 0x0400168A RID: 5770
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityAlive entityTarget;
 
-	// Token: 0x04001688 RID: 5768
+	// Token: 0x0400168B RID: 5771
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 entityTargetPos;
 
-	// Token: 0x04001689 RID: 5769
+	// Token: 0x0400168C RID: 5772
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 entityTargetVel;
 
-	// Token: 0x0400168A RID: 5770
+	// Token: 0x0400168D RID: 5773
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int attackTimeout;
 
-	// Token: 0x0400168B RID: 5771
+	// Token: 0x0400168E RID: 5774
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int pathCounter;
 
-	// Token: 0x0400168C RID: 5772
+	// Token: 0x0400168F RID: 5775
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector2 seekPosOffset;
 
-	// Token: 0x0400168D RID: 5773
+	// Token: 0x04001690 RID: 5776
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isTargetToEat;
 
-	// Token: 0x0400168E RID: 5774
+	// Token: 0x04001691 RID: 5777
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isEating;
 
-	// Token: 0x0400168F RID: 5775
+	// Token: 0x04001692 RID: 5778
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int eatCount;
 
-	// Token: 0x04001690 RID: 5776
+	// Token: 0x04001693 RID: 5779
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EAIBlockingTargetTask blockTargetTask;
 
-	// Token: 0x04001691 RID: 5777
+	// Token: 0x04001694 RID: 5780
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int relocateTicks;
 
-	// Token: 0x02000431 RID: 1073
+	// Token: 0x02000430 RID: 1072
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct TargetClass
 	{
-		// Token: 0x04001692 RID: 5778
+		// Token: 0x04001695 RID: 5781
 		public Type type;
 
-		// Token: 0x04001693 RID: 5779
+		// Token: 0x04001696 RID: 5782
 		public float chaseTimeMax;
 	}
 }

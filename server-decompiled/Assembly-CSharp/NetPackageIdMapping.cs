@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x0200080B RID: 2059
+// Token: 0x0200080C RID: 2060
 [Preserve]
 public class NetPackageIdMapping : NetPackage
 {
-	// Token: 0x1700066E RID: 1646
-	// (get) Token: 0x06003C6E RID: 15470 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x1700066D RID: 1645
+	// (get) Token: 0x06003C8D RID: 15501 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool Compress
 	{
 		get
@@ -15,7 +15,7 @@ public class NetPackageIdMapping : NetPackage
 		}
 	}
 
-	// Token: 0x06003C6F RID: 15471 RVA: 0x001837C6 File Offset: 0x001819C6
+	// Token: 0x06003C8E RID: 15502 RVA: 0x00184072 File Offset: 0x00182272
 	public NetPackageIdMapping Setup(string _name, byte[] _data)
 	{
 		this.name = _name;
@@ -23,7 +23,7 @@ public class NetPackageIdMapping : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003C70 RID: 15472 RVA: 0x001837D8 File Offset: 0x001819D8
+	// Token: 0x06003C8F RID: 15503 RVA: 0x00184084 File Offset: 0x00182284
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.name = _reader.ReadString();
@@ -31,7 +31,7 @@ public class NetPackageIdMapping : NetPackage
 		this.data = _reader.ReadBytes(num);
 	}
 
-	// Token: 0x06003C71 RID: 15473 RVA: 0x00183805 File Offset: 0x00181A05
+	// Token: 0x06003C90 RID: 15504 RVA: 0x001840B1 File Offset: 0x001822B1
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -40,14 +40,14 @@ public class NetPackageIdMapping : NetPackage
 		_writer.Write(this.data);
 	}
 
-	// Token: 0x06003C72 RID: 15474 RVA: 0x00183834 File Offset: 0x00181A34
+	// Token: 0x06003C91 RID: 15505 RVA: 0x001840E0 File Offset: 0x001822E0
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		GameManager.Instance.IdMappingReceived(this.name, this.data);
 	}
 
-	// Token: 0x1700066F RID: 1647
-	// (get) Token: 0x06003C73 RID: 15475 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x1700066E RID: 1646
+	// (get) Token: 0x06003C92 RID: 15506 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -56,11 +56,11 @@ public class NetPackageIdMapping : NetPackage
 		}
 	}
 
-	// Token: 0x0400312B RID: 12587
+	// Token: 0x0400313D RID: 12605
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string name;
 
-	// Token: 0x0400312C RID: 12588
+	// Token: 0x0400313E RID: 12606
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte[] data;
 }

@@ -2,11 +2,11 @@
 using System.IO;
 using UnityEngine.Scripting;
 
-// Token: 0x02000832 RID: 2098
+// Token: 0x02000833 RID: 2099
 [Preserve]
 public class NetPackagePlayerInventory : NetPackage
 {
-	// Token: 0x06003D36 RID: 15670 RVA: 0x001867A4 File Offset: 0x001849A4
+	// Token: 0x06003D55 RID: 15701 RVA: 0x00187050 File Offset: 0x00185250
 	public NetPackagePlayerInventory Setup(EntityPlayerLocal _player, bool _changedToolbelt, bool _changedBag, bool _changedEquipment, bool _changedDragAndDropItem)
 	{
 		if (_changedToolbelt)
@@ -37,8 +37,8 @@ public class NetPackagePlayerInventory : NetPackage
 		return this;
 	}
 
-	// Token: 0x1700068B RID: 1675
-	// (get) Token: 0x06003D37 RID: 15671 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x1700068A RID: 1674
+	// (get) Token: 0x06003D56 RID: 15702 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -47,7 +47,7 @@ public class NetPackagePlayerInventory : NetPackage
 		}
 	}
 
-	// Token: 0x06003D38 RID: 15672 RVA: 0x00186828 File Offset: 0x00184A28
+	// Token: 0x06003D57 RID: 15703 RVA: 0x001870D4 File Offset: 0x001852D4
 	public override void read(PooledBinaryReader _reader)
 	{
 		if (_reader.ReadBoolean())
@@ -72,7 +72,7 @@ public class NetPackagePlayerInventory : NetPackage
 		}
 	}
 
-	// Token: 0x06003D39 RID: 15673 RVA: 0x00186890 File Offset: 0x00184A90
+	// Token: 0x06003D58 RID: 15704 RVA: 0x0018713C File Offset: 0x0018533C
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -98,7 +98,7 @@ public class NetPackagePlayerInventory : NetPackage
 		}
 	}
 
-	// Token: 0x06003D3A RID: 15674 RVA: 0x0018693C File Offset: 0x00184B3C
+	// Token: 0x06003D59 RID: 15705 RVA: 0x001871E8 File Offset: 0x001853E8
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		PlayerDataFile latestPlayerData = base.Sender.latestPlayerData;
@@ -121,19 +121,19 @@ public class NetPackagePlayerInventory : NetPackage
 		latestPlayerData.bModifiedSinceLastSave = true;
 	}
 
-	// Token: 0x040031C7 RID: 12743
+	// Token: 0x040031D9 RID: 12761
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MemoryStream inventoryData;
 
-	// Token: 0x040031C8 RID: 12744
+	// Token: 0x040031DA RID: 12762
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MemoryStream bagData;
 
-	// Token: 0x040031C9 RID: 12745
+	// Token: 0x040031DB RID: 12763
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MemoryStream equipmentData;
 
-	// Token: 0x040031CA RID: 12746
+	// Token: 0x040031DC RID: 12764
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemStack dragAndDropItem;
 }

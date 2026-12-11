@@ -7,8 +7,8 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockCompositeTileEntity : Block
 {
-	// Token: 0x170000CC RID: 204
-	// (get) Token: 0x06000A56 RID: 2646 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170000CB RID: 203
+	// (get) Token: 0x06000A5B RID: 2651 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowBlockTriggers
 	{
 		get
@@ -17,22 +17,22 @@ public class BlockCompositeTileEntity : Block
 		}
 	}
 
-	// Token: 0x170000CD RID: 205
-	// (get) Token: 0x06000A57 RID: 2647 RVA: 0x00044DA8 File Offset: 0x00042FA8
-	// (set) Token: 0x06000A58 RID: 2648 RVA: 0x00044DB0 File Offset: 0x00042FB0
+	// Token: 0x170000CC RID: 204
+	// (get) Token: 0x06000A5C RID: 2652 RVA: 0x00044D40 File Offset: 0x00042F40
+	// (set) Token: 0x06000A5D RID: 2653 RVA: 0x00044D48 File Offset: 0x00042F48
 	public TileEntityCompositeData CompositeData
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x06000A59 RID: 2649 RVA: 0x00044DB9 File Offset: 0x00042FB9
+	// Token: 0x06000A5E RID: 2654 RVA: 0x00044D51 File Offset: 0x00042F51
 	public BlockCompositeTileEntity()
 	{
 		this.HasTileEntity = true;
 	}
 
-	// Token: 0x06000A5A RID: 2650 RVA: 0x00044DC8 File Offset: 0x00042FC8
+	// Token: 0x06000A5F RID: 2655 RVA: 0x00044D60 File Offset: 0x00042F60
 	public override void Init()
 	{
 		base.Init();
@@ -43,7 +43,7 @@ public class BlockCompositeTileEntity : Block
 		}
 	}
 
-	// Token: 0x06000A5B RID: 2651 RVA: 0x00044DF0 File Offset: 0x00042FF0
+	// Token: 0x06000A60 RID: 2656 RVA: 0x00044D88 File Offset: 0x00042F88
 	public override void OnBlockAdded(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue, PlatformUserIdentifierAbs _addedByPlayer)
 	{
 		if (TEFeatureAbs.DebugLogCTE)
@@ -73,7 +73,7 @@ public class BlockCompositeTileEntity : Block
 		_chunk.AddTileEntity(tileEntityComposite);
 	}
 
-	// Token: 0x06000A5C RID: 2652 RVA: 0x00044E90 File Offset: 0x00043090
+	// Token: 0x06000A61 RID: 2657 RVA: 0x00044E28 File Offset: 0x00043028
 	public override void OnBlockRemoved(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		if (TEFeatureAbs.DebugLogCTE)
@@ -94,7 +94,7 @@ public class BlockCompositeTileEntity : Block
 		_chunk.RemoveTileEntityAt<TileEntityComposite>((World)_world, World.toBlock(_blockPos));
 	}
 
-	// Token: 0x06000A5D RID: 2653 RVA: 0x00044F0C File Offset: 0x0004310C
+	// Token: 0x06000A62 RID: 2658 RVA: 0x00044EA4 File Offset: 0x000430A4
 	public override void OnBlockLoaded(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		base.OnBlockLoaded(_world, _blockPos, _blockValue);
@@ -114,7 +114,7 @@ public class BlockCompositeTileEntity : Block
 		}
 	}
 
-	// Token: 0x06000A5E RID: 2654 RVA: 0x00044F79 File Offset: 0x00043179
+	// Token: 0x06000A63 RID: 2659 RVA: 0x00044F11 File Offset: 0x00043111
 	public override void OnBlockUnloaded(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		if (TEFeatureAbs.DebugLogCTE)
@@ -124,7 +124,7 @@ public class BlockCompositeTileEntity : Block
 		base.OnBlockUnloaded(_world, _blockPos, _blockValue);
 	}
 
-	// Token: 0x06000A5F RID: 2655 RVA: 0x00044FAB File Offset: 0x000431AB
+	// Token: 0x06000A64 RID: 2660 RVA: 0x00044F43 File Offset: 0x00043143
 	public override BlockValue OnBlockPlaced(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, GameRandom _rnd)
 	{
 		if (TEFeatureAbs.DebugLogCTE)
@@ -134,7 +134,7 @@ public class BlockCompositeTileEntity : Block
 		return base.OnBlockPlaced(_world, _blockPos, _blockValue, _rnd);
 	}
 
-	// Token: 0x06000A60 RID: 2656 RVA: 0x00044FE0 File Offset: 0x000431E0
+	// Token: 0x06000A65 RID: 2661 RVA: 0x00044F78 File Offset: 0x00043178
 	public override void OnBlockValueChanged(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _oldBlockValue, BlockValue _newBlockValue)
 	{
 		if (TEFeatureAbs.DebugLogCTE)
@@ -156,7 +156,7 @@ public class BlockCompositeTileEntity : Block
 		base.OnBlockValueChanged(_world, _chunk, _blockPos, _oldBlockValue, _newBlockValue);
 	}
 
-	// Token: 0x06000A61 RID: 2657 RVA: 0x00045064 File Offset: 0x00043264
+	// Token: 0x06000A66 RID: 2662 RVA: 0x00044FFC File Offset: 0x000431FC
 	public override void OnBlockReset(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		if (TEFeatureAbs.DebugLogCTE)
@@ -177,7 +177,7 @@ public class BlockCompositeTileEntity : Block
 		base.OnBlockReset(_world, _chunk, _blockPos, _blockValue);
 	}
 
-	// Token: 0x06000A62 RID: 2658 RVA: 0x000450D8 File Offset: 0x000432D8
+	// Token: 0x06000A67 RID: 2663 RVA: 0x00045070 File Offset: 0x00043270
 	public override void OnBlockStartsToFall(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		if (TEFeatureAbs.DebugLogCTE)
@@ -192,7 +192,7 @@ public class BlockCompositeTileEntity : Block
 		base.OnBlockStartsToFall(_world, _blockPos, _blockValue);
 	}
 
-	// Token: 0x06000A63 RID: 2659 RVA: 0x0004512C File Offset: 0x0004332C
+	// Token: 0x06000A68 RID: 2664 RVA: 0x000450C4 File Offset: 0x000432C4
 	public override Block.DestroyedResult OnBlockDestroyedBy(WorldBase _world, BlockValueRef _bvRef, BlockValue _blockValue, int _entityId, bool _bUseHarvestTool)
 	{
 		if (TEFeatureAbs.DebugLogCTE)
@@ -219,7 +219,7 @@ public class BlockCompositeTileEntity : Block
 		return Block.DestroyedResult.Downgrade;
 	}
 
-	// Token: 0x06000A64 RID: 2660 RVA: 0x000451AC File Offset: 0x000433AC
+	// Token: 0x06000A69 RID: 2665 RVA: 0x00045144 File Offset: 0x00043344
 	public override Block.DestroyedResult OnBlockDestroyedByExplosion(WorldBase _world, BlockValueRef _bvRef, BlockValue _blockValue, int _playerThatStartedExpl)
 	{
 		Block.DestroyedResult destroyedResult = base.OnBlockDestroyedByExplosion(_world, _bvRef, _blockValue, _playerThatStartedExpl);
@@ -246,7 +246,7 @@ public class BlockCompositeTileEntity : Block
 		return destroyedResult;
 	}
 
-	// Token: 0x06000A65 RID: 2661 RVA: 0x0004522C File Offset: 0x0004342C
+	// Token: 0x06000A6A RID: 2666 RVA: 0x000451C4 File Offset: 0x000433C4
 	public override int OnBlockDamaged(WorldBase _world, BlockValueRef _bvRef, BlockValue _blockValue, int _damagePoints, int _entityIdThatDamaged, ItemActionAttack.AttackHitInfo _attackHitInfo, bool _bUseHarvestTool, bool _bBypassMaxDamage, int _recDepth = 0)
 	{
 		if (TEFeatureAbs.DebugLogCTE)
@@ -266,7 +266,7 @@ public class BlockCompositeTileEntity : Block
 		return base.OnBlockDamaged(_world, _bvRef, _blockValue, _damagePoints, _entityIdThatDamaged, _attackHitInfo, _bUseHarvestTool, _bBypassMaxDamage, _recDepth);
 	}
 
-	// Token: 0x06000A66 RID: 2662 RVA: 0x000452B8 File Offset: 0x000434B8
+	// Token: 0x06000A6B RID: 2667 RVA: 0x00045250 File Offset: 0x00043450
 	public override void OnBlockEntityTransformAfterActivated(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, BlockEntityData _bed)
 	{
 		if (_bed == null)
@@ -287,7 +287,7 @@ public class BlockCompositeTileEntity : Block
 		base.OnBlockEntityTransformAfterActivated(_world, _blockPos, _blockValue, _bed);
 	}
 
-	// Token: 0x06000A67 RID: 2663 RVA: 0x00045318 File Offset: 0x00043518
+	// Token: 0x06000A6C RID: 2668 RVA: 0x000452B0 File Offset: 0x000434B0
 	public override void OnTriggered(EntityPlayer _player, WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, List<BlockChangeInfo> _blockChanges, BlockTrigger _triggeredBy)
 	{
 		if (TEFeatureAbs.DebugLogCTE)
@@ -309,7 +309,7 @@ public class BlockCompositeTileEntity : Block
 		base.OnTriggered(_player, _world, _blockPos, _blockValue, _blockChanges, _triggeredBy);
 	}
 
-	// Token: 0x06000A68 RID: 2664 RVA: 0x0004539C File Offset: 0x0004359C
+	// Token: 0x06000A6D RID: 2669 RVA: 0x00045334 File Offset: 0x00043534
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool TryGetParentBlockAndTileEntity(ref BlockValueRef _bvRef, ref BlockValue _blockValue, out TileEntityComposite _te)
 	{
@@ -333,7 +333,7 @@ public class BlockCompositeTileEntity : Block
 		}
 	}
 
-	// Token: 0x06000A69 RID: 2665 RVA: 0x000453F4 File Offset: 0x000435F4
+	// Token: 0x06000A6E RID: 2670 RVA: 0x0004538C File Offset: 0x0004358C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool TryGetParentBlockAndTileEntity(ref Vector3i _blockPos, ref BlockValue _blockValue, out TileEntityComposite _te)
 	{
@@ -359,7 +359,7 @@ public class BlockCompositeTileEntity : Block
 		return _te != null;
 	}
 
-	// Token: 0x06000A6A RID: 2666 RVA: 0x000454B0 File Offset: 0x000436B0
+	// Token: 0x06000A6F RID: 2671 RVA: 0x00045448 File Offset: 0x00043648
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool TryGetTileEntity(Vector3i _blockPos, BlockValue _blockValue, out TileEntityComposite _te)
 	{
@@ -383,7 +383,7 @@ public class BlockCompositeTileEntity : Block
 		return _te != null;
 	}
 
-	// Token: 0x06000A6B RID: 2667 RVA: 0x00045550 File Offset: 0x00043750
+	// Token: 0x06000A70 RID: 2672 RVA: 0x000454E8 File Offset: 0x000436E8
 	public override string GetActivationText(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		if (TEFeatureAbs.DebugLogCTE)
@@ -415,7 +415,7 @@ public class BlockCompositeTileEntity : Block
 		return tileEntityComposite.GetActivationText(_world, _blockPos, _blockValue, _entityFocusing, text, localizedBlockName);
 	}
 
-	// Token: 0x06000A6C RID: 2668 RVA: 0x0004561C File Offset: 0x0004381C
+	// Token: 0x06000A71 RID: 2673 RVA: 0x000455B4 File Offset: 0x000437B4
 	public override bool HasBlockActivationCommands(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		if (TEFeatureAbs.DebugLogCTE)
@@ -440,7 +440,7 @@ public class BlockCompositeTileEntity : Block
 		return this.commands.Length != 0 && tileEntityComposite.UpdateBlockActivationCommands(this.commands, _world, _blockPos, _blockValue, _entityFocusing);
 	}
 
-	// Token: 0x06000A6D RID: 2669 RVA: 0x000456A4 File Offset: 0x000438A4
+	// Token: 0x06000A72 RID: 2674 RVA: 0x0004563C File Offset: 0x0004383C
 	public override BlockActivationCommand[] GetBlockActivationCommands(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		if (TEFeatureAbs.DebugLogCTE)
@@ -470,7 +470,7 @@ public class BlockCompositeTileEntity : Block
 		return this.commands;
 	}
 
-	// Token: 0x06000A6E RID: 2670 RVA: 0x0004573C File Offset: 0x0004393C
+	// Token: 0x06000A73 RID: 2675 RVA: 0x000456D4 File Offset: 0x000438D4
 	public override bool OnBlockActivated(string _commandName, WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityPlayerLocal _player)
 	{
 		if (TEFeatureAbs.DebugLogCTE)
@@ -496,7 +496,7 @@ public class BlockCompositeTileEntity : Block
 		return tileEntityComposite.OnBlockActivated(this.commands, _commandName, _world, _blockPos, _blockValue, _player);
 	}
 
-	// Token: 0x06000A6F RID: 2671 RVA: 0x000457C0 File Offset: 0x000439C0
+	// Token: 0x06000A74 RID: 2676 RVA: 0x00045758 File Offset: 0x00043958
 	public override bool IsMovementBlocked(IBlockAccess _world, Vector3i _blockPos, BlockValue _blockValue, BlockFace _face)
 	{
 		TileEntityComposite tileEntityComposite;
@@ -517,7 +517,7 @@ public class BlockCompositeTileEntity : Block
 		return base.IsMovementBlocked(_world, _blockPos, _blockValue, _face);
 	}
 
-	// Token: 0x06000A70 RID: 2672 RVA: 0x00045838 File Offset: 0x00043A38
+	// Token: 0x06000A75 RID: 2677 RVA: 0x000457D0 File Offset: 0x000439D0
 	public override bool IsMovementBlocked(IBlockAccess _world, Vector3i _blockPos, BlockValue _blockValue, BlockFaceFlag _sides)
 	{
 		TileEntityComposite tileEntityComposite;
@@ -538,7 +538,7 @@ public class BlockCompositeTileEntity : Block
 		return base.IsMovementBlocked(_world, _blockPos, _blockValue, _sides);
 	}
 
-	// Token: 0x06000A71 RID: 2673 RVA: 0x000458B0 File Offset: 0x00043AB0
+	// Token: 0x06000A76 RID: 2678 RVA: 0x00045848 File Offset: 0x00043A48
 	public override bool IsSeeThrough(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		TileEntityComposite tileEntityComposite;
@@ -559,7 +559,7 @@ public class BlockCompositeTileEntity : Block
 		return base.IsSeeThrough(_world, _blockPos, _blockValue);
 	}
 
-	// Token: 0x06000A72 RID: 2674 RVA: 0x00045924 File Offset: 0x00043B24
+	// Token: 0x06000A77 RID: 2679 RVA: 0x000458BC File Offset: 0x00043ABC
 	public override float GetStepHeight(IBlockAccess _world, Vector3i _blockPos, BlockValue _blockValue, BlockFace _crossingFace)
 	{
 		TileEntityComposite tileEntityComposite;
@@ -575,13 +575,13 @@ public class BlockCompositeTileEntity : Block
 		return base.GetStepHeight(_world, _blockPos, _blockValue, _crossingFace);
 	}
 
-	// Token: 0x06000A73 RID: 2675 RVA: 0x000459A4 File Offset: 0x00043BA4
+	// Token: 0x06000A78 RID: 2680 RVA: 0x0004593C File Offset: 0x00043B3C
 	public override bool IsTileEntitySavedInPrefab()
 	{
 		return this.CompositeData.HasFeature<IFeatureSavedInPrefab>();
 	}
 
-	// Token: 0x04000A25 RID: 2597
+	// Token: 0x04000A27 RID: 2599
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockActivationCommand[] commands;
 }

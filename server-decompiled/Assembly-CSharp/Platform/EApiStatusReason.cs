@@ -2,32 +2,32 @@
 
 namespace Platform
 {
-	// Token: 0x02001BD9 RID: 7129
+	// Token: 0x02001BEB RID: 7147
 	public enum EApiStatusReason
 	{
-		// Token: 0x0400A265 RID: 41573
+		// Token: 0x0400A2D1 RID: 41681
 		ApiNotLoadable,
-		// Token: 0x0400A266 RID: 41574
+		// Token: 0x0400A2D2 RID: 41682
 		SteamNotRunning,
-		// Token: 0x0400A267 RID: 41575
+		// Token: 0x0400A2D3 RID: 41683
 		NoLicense,
-		// Token: 0x0400A268 RID: 41576
+		// Token: 0x0400A2D4 RID: 41684
 		NoFriendsName,
-		// Token: 0x0400A269 RID: 41577
+		// Token: 0x0400A2D5 RID: 41685
 		NotLoggedOn,
-		// Token: 0x0400A26A RID: 41578
+		// Token: 0x0400A2D6 RID: 41686
 		Other,
-		// Token: 0x0400A26B RID: 41579
+		// Token: 0x0400A2D7 RID: 41687
 		NoLoginTicket,
-		// Token: 0x0400A26C RID: 41580
+		// Token: 0x0400A2D8 RID: 41688
 		NoOnlineStart,
-		// Token: 0x0400A26D RID: 41581
+		// Token: 0x0400A2D9 RID: 41689
 		Unknown,
-		// Token: 0x0400A26E RID: 41582
+		// Token: 0x0400A2DA RID: 41690
 		NoConnection,
-		// Token: 0x0400A26F RID: 41583
+		// Token: 0x0400A2DB RID: 41691
 		ExternalAuthUnavailable,
-		// Token: 0x0400A270 RID: 41584
+		// Token: 0x0400A2DC RID: 41692
 		Ok
 	}
 }

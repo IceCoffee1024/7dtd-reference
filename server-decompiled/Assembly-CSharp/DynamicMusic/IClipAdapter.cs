@@ -5,29 +5,29 @@ using MusicUtils.Enums;
 
 namespace DynamicMusic
 {
-	// Token: 0x02001AC9 RID: 6857
+	// Token: 0x02001ADB RID: 6875
 	public interface IClipAdapter
 	{
-		// Token: 0x0600CF40 RID: 53056
+		// Token: 0x0600CFB0 RID: 53168
 		float GetSample(int idx, params float[] _params);
 
-		// Token: 0x17001A03 RID: 6659
-		// (get) Token: 0x0600CF41 RID: 53057
+		// Token: 0x17001A19 RID: 6681
+		// (get) Token: 0x0600CFB1 RID: 53169
 		bool IsLoaded { get; }
 
-		// Token: 0x0600CF42 RID: 53058
+		// Token: 0x0600CFB2 RID: 53170
 		IEnumerator Load();
 
-		// Token: 0x0600CF43 RID: 53059
+		// Token: 0x0600CFB3 RID: 53171
 		void LoadImmediate();
 
-		// Token: 0x0600CF44 RID: 53060
+		// Token: 0x0600CFB4 RID: 53172
 		void Unload();
 
-		// Token: 0x0600CF45 RID: 53061
+		// Token: 0x0600CFB5 RID: 53173
 		void SetPaths(int _num, PlacementType _placement, SectionType _section, LayerType _layer, string stress = "");
 
-		// Token: 0x0600CF46 RID: 53062
+		// Token: 0x0600CFB6 RID: 53174
 		void ParseXml(XElement _xmlNode);
 	}
 }

@@ -2,32 +2,32 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000283 RID: 643
+// Token: 0x02000282 RID: 642
 [Preserve]
 public class ConsoleCmdSDCS : ConsoleCmdAbstract
 {
-	// Token: 0x060012D5 RID: 4821 RVA: 0x000752CF File Offset: 0x000734CF
+	// Token: 0x060012E0 RID: 4832 RVA: 0x00075397 File Offset: 0x00073597
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Change a player's sex, race, and variant:\n  Usage:\n    sdcs                            : Show current archetype values\n    sdcs <sex|race|variant> <value> : Set the specified value\n  Examples :\n    sdcs sex <male|female>\n    sdcs race <white|black|asian|native>\n    sdcs variant <1|2|3|4>";
 	}
 
-	// Token: 0x060012D6 RID: 4822 RVA: 0x000752D6 File Offset: 0x000734D6
+	// Token: 0x060012E1 RID: 4833 RVA: 0x0007539E File Offset: 0x0007359E
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "sdcs" };
 	}
 
-	// Token: 0x060012D7 RID: 4823 RVA: 0x000752E6 File Offset: 0x000734E6
+	// Token: 0x060012E2 RID: 4834 RVA: 0x000753AE File Offset: 0x000735AE
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Control entity sex, race, and variant";
 	}
 
-	// Token: 0x060012D8 RID: 4824 RVA: 0x000752F0 File Offset: 0x000734F0
+	// Token: 0x060012E3 RID: 4835 RVA: 0x000753B8 File Offset: 0x000735B8
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (GameManager.Instance.World.GetLocalPlayers().Count == 0)
@@ -112,39 +112,39 @@ public class ConsoleCmdSDCS : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x02000284 RID: 644
+	// Token: 0x02000283 RID: 643
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum cTypes
 	{
-		// Token: 0x04000D4D RID: 3405
+		// Token: 0x04000D52 RID: 3410
 		Sex,
-		// Token: 0x04000D4E RID: 3406
+		// Token: 0x04000D53 RID: 3411
 		Race,
-		// Token: 0x04000D4F RID: 3407
+		// Token: 0x04000D54 RID: 3412
 		Variant
+	}
+
+	// Token: 0x02000284 RID: 644
+	[PublicizedFrom(EAccessModifier.Private)]
+	public enum rTypes
+	{
+		// Token: 0x04000D56 RID: 3414
+		White,
+		// Token: 0x04000D57 RID: 3415
+		Black,
+		// Token: 0x04000D58 RID: 3416
+		Asian,
+		// Token: 0x04000D59 RID: 3417
+		Native
 	}
 
 	// Token: 0x02000285 RID: 645
 	[PublicizedFrom(EAccessModifier.Private)]
-	public enum rTypes
-	{
-		// Token: 0x04000D51 RID: 3409
-		White,
-		// Token: 0x04000D52 RID: 3410
-		Black,
-		// Token: 0x04000D53 RID: 3411
-		Asian,
-		// Token: 0x04000D54 RID: 3412
-		Native
-	}
-
-	// Token: 0x02000286 RID: 646
-	[PublicizedFrom(EAccessModifier.Private)]
 	public enum sTypes
 	{
-		// Token: 0x04000D56 RID: 3414
+		// Token: 0x04000D5B RID: 3419
 		Male,
-		// Token: 0x04000D57 RID: 3415
+		// Token: 0x04000D5C RID: 3420
 		Female
 	}
 }

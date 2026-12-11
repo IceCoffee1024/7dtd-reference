@@ -4,17 +4,17 @@ using UnityEngine.Scripting;
 
 namespace Webserver.WebAPI
 {
-	// Token: 0x02001B2C RID: 6956
+	// Token: 0x02001B3E RID: 6974
 	[Preserve]
 	public class Null : AbsWebAPI
 	{
-		// Token: 0x0600D12C RID: 53548 RVA: 0x004BC130 File Offset: 0x004BA330
+		// Token: 0x0600D19C RID: 53660 RVA: 0x004BF490 File Offset: 0x004BD690
 		public Null(string _name)
 			: base(_name)
 		{
 		}
 
-		// Token: 0x0600D12D RID: 53549 RVA: 0x004BC13C File Offset: 0x004BA33C
+		// Token: 0x0600D19D RID: 53661 RVA: 0x004BF49C File Offset: 0x004BD69C
 		public override void HandleRequest(RequestContext _context)
 		{
 			_context.Response.ContentLength64 = 0L;

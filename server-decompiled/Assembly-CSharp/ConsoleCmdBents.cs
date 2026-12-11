@@ -3,32 +3,32 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020001EF RID: 495
+// Token: 0x020001EE RID: 494
 [Preserve]
 public class ConsoleCmdBents : ConsoleCmdAbstract
 {
-	// Token: 0x06000F28 RID: 3880 RVA: 0x00063305 File Offset: 0x00061505
+	// Token: 0x06000F32 RID: 3890 RVA: 0x000632E1 File Offset: 0x000614E1
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "bents" };
 	}
 
-	// Token: 0x06000F29 RID: 3881 RVA: 0x00063315 File Offset: 0x00061515
+	// Token: 0x06000F33 RID: 3891 RVA: 0x000632F1 File Offset: 0x000614F1
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Switches block entities on/off or counts them";
 	}
 
-	// Token: 0x06000F2A RID: 3882 RVA: 0x0006331C File Offset: 0x0006151C
+	// Token: 0x06000F34 RID: 3892 RVA: 0x000632F8 File Offset: 0x000614F8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Use 'on' or 'off', or 'info' to count";
 	}
 
-	// Token: 0x06000F2B RID: 3883 RVA: 0x00063324 File Offset: 0x00061524
+	// Token: 0x06000F35 RID: 3893 RVA: 0x00063300 File Offset: 0x00061500
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count == 0)
@@ -84,7 +84,7 @@ public class ConsoleCmdBents : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("Unknown parameter");
 	}
 
-	// Token: 0x06000F2C RID: 3884 RVA: 0x000635A0 File Offset: 0x000617A0
+	// Token: 0x06000F36 RID: 3894 RVA: 0x0006357C File Offset: 0x0006177C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setAll(bool _bOn, Transform _t = null)
 	{
@@ -110,7 +110,7 @@ public class ConsoleCmdBents : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06000F2D RID: 3885 RVA: 0x00063654 File Offset: 0x00061854
+	// Token: 0x06000F37 RID: 3895 RVA: 0x00063630 File Offset: 0x00061830
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int countAll(Dictionary<string, int> _bentsPerName, Transform _t = null)
 	{
@@ -144,7 +144,7 @@ public class ConsoleCmdBents : ConsoleCmdAbstract
 		return num;
 	}
 
-	// Token: 0x04000C8A RID: 3210
+	// Token: 0x04000C8F RID: 3215
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<string, int> bentsPerName = new Dictionary<string, int>();
 }

@@ -5,24 +5,24 @@ using Unity.XGamingRuntime.Interop;
 
 namespace Platform.XBL.Save.Storage.Files
 {
-	// Token: 0x02001CB5 RID: 7349
+	// Token: 0x02001CC9 RID: 7369
 	public sealed class SaveStorageStorageProviderFiles : ISaveStorageProvider, IDisposable
 	{
-		// Token: 0x0600D967 RID: 55655 RVA: 0x004DD8AC File Offset: 0x004DBAAC
+		// Token: 0x0600D9E3 RID: 55779 RVA: 0x004E10C8 File Offset: 0x004DF2C8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void LogInfo(string text)
 		{
 			Log.Out("[XBL: SaveStorageStorageProviderFiles] " + text);
 		}
 
-		// Token: 0x0600D968 RID: 55656 RVA: 0x004DD8BE File Offset: 0x004DBABE
+		// Token: 0x0600D9E4 RID: 55780 RVA: 0x004E10DA File Offset: 0x004DF2DA
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void LogError(string text)
 		{
 			Log.Error("[XBL: SaveStorageStorageProviderFiles] " + text);
 		}
 
-		// Token: 0x0600D969 RID: 55657 RVA: 0x004DD8D0 File Offset: 0x004DBAD0
+		// Token: 0x0600D9E5 RID: 55781 RVA: 0x004E10EC File Offset: 0x004DF2EC
 		public void Dispose()
 		{
 			SaveStorageStorageContainerFiles rootSaveStorageContainer = this.m_rootSaveStorageContainer;
@@ -45,8 +45,8 @@ namespace Platform.XBL.Save.Storage.Files
 			this.m_isDisposed = true;
 		}
 
-		// Token: 0x17001B8C RID: 7052
-		// (get) Token: 0x0600D96A RID: 55658 RVA: 0x004DD937 File Offset: 0x004DBB37
+		// Token: 0x17001BA4 RID: 7076
+		// (get) Token: 0x0600D9E6 RID: 55782 RVA: 0x004E1153 File Offset: 0x004DF353
 		public SizeTracker SizeTracker
 		{
 			get
@@ -55,8 +55,8 @@ namespace Platform.XBL.Save.Storage.Files
 			}
 		}
 
-		// Token: 0x17001B8D RID: 7053
-		// (get) Token: 0x0600D96B RID: 55659 RVA: 0x004DD93F File Offset: 0x004DBB3F
+		// Token: 0x17001BA5 RID: 7077
+		// (get) Token: 0x0600D9E7 RID: 55783 RVA: 0x004E115B File Offset: 0x004DF35B
 		public ISaveStorageContainer RootSaveStorageContainer
 		{
 			get
@@ -65,7 +65,7 @@ namespace Platform.XBL.Save.Storage.Files
 			}
 		}
 
-		// Token: 0x0600D96C RID: 55660 RVA: 0x004DD948 File Offset: 0x004DBB48
+		// Token: 0x0600D9E8 RID: 55784 RVA: 0x004E1164 File Offset: 0x004DF364
 		public void InitializeAsync(IPlatform owner, long maxSizeBytes, SingleThreadTaskScheduler taskScheduler, OnGameSaveProviderStatusChanged statusChanged)
 		{
 			this.m_api = (XblPlatformApi)owner.Api;
@@ -76,7 +76,7 @@ namespace Platform.XBL.Save.Storage.Files
 			SDK.XGameSaveFilesGetFolderWithUiAsync(this.m_userClient.UserHandle, this.m_api.SCID, new XGameSaveFilesGetFolderWithUiCompleted(this.OnGameSaveFilesGetFolderWithUiCompleted));
 		}
 
-		// Token: 0x0600D96D RID: 55661 RVA: 0x004DD9B5 File Offset: 0x004DBBB5
+		// Token: 0x0600D9E9 RID: 55785 RVA: 0x004E11D1 File Offset: 0x004DF3D1
 		public void Flush(bool waitForFlush)
 		{
 			SaveStorageStorageContainerFiles rootSaveStorageContainer = this.m_rootSaveStorageContainer;
@@ -87,7 +87,7 @@ namespace Platform.XBL.Save.Storage.Files
 			rootSaveStorageContainer.Flush(waitForFlush);
 		}
 
-		// Token: 0x0600D96E RID: 55662 RVA: 0x004DD9C8 File Offset: 0x004DBBC8
+		// Token: 0x0600D9EA RID: 55786 RVA: 0x004E11E4 File Offset: 0x004DF3E4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void GetRemainingQuotaAsync(SizeTrackerGetRemainingQuotaCompleted completionRoutine)
 		{
@@ -99,7 +99,7 @@ namespace Platform.XBL.Save.Storage.Files
 			});
 		}
 
-		// Token: 0x0600D96F RID: 55663 RVA: 0x004DDA04 File Offset: 0x004DBC04
+		// Token: 0x0600D9EB RID: 55787 RVA: 0x004E1220 File Offset: 0x004DF420
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnGameSaveFilesGetFolderWithUiCompleted(int hr, string folderResult)
 		{
@@ -127,7 +127,7 @@ namespace Platform.XBL.Save.Storage.Files
 			this.m_statusChanged(ESaveGameProviderStatus.PermanentError);
 		}
 
-		// Token: 0x0600D970 RID: 55664 RVA: 0x004DDAD0 File Offset: 0x004DBCD0
+		// Token: 0x0600D9EC RID: 55788 RVA: 0x004E12EC File Offset: 0x004DF4EC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnGameSaveDirectoryReady()
 		{
@@ -137,39 +137,39 @@ namespace Platform.XBL.Save.Storage.Files
 			this.m_statusChanged(ESaveGameProviderStatus.Ok);
 		}
 
-		// Token: 0x0400A546 RID: 42310
+		// Token: 0x0400A5B9 RID: 42425
 		[PublicizedFrom(EAccessModifier.Private)]
 		public XblPlatformApi m_api;
 
-		// Token: 0x0400A547 RID: 42311
+		// Token: 0x0400A5BA RID: 42426
 		[PublicizedFrom(EAccessModifier.Private)]
 		public User m_userClient;
 
-		// Token: 0x0400A548 RID: 42312
+		// Token: 0x0400A5BB RID: 42427
 		[PublicizedFrom(EAccessModifier.Private)]
 		public SingleThreadTaskScheduler m_taskScheduler;
 
-		// Token: 0x0400A549 RID: 42313
+		// Token: 0x0400A5BC RID: 42428
 		[PublicizedFrom(EAccessModifier.Private)]
 		public OnGameSaveProviderStatusChanged m_statusChanged;
 
-		// Token: 0x0400A54A RID: 42314
+		// Token: 0x0400A5BD RID: 42429
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string m_gameSaveDirectory;
 
-		// Token: 0x0400A54B RID: 42315
+		// Token: 0x0400A5BE RID: 42430
 		[PublicizedFrom(EAccessModifier.Private)]
 		public long m_maxSizeBytes;
 
-		// Token: 0x0400A54C RID: 42316
+		// Token: 0x0400A5BF RID: 42431
 		[PublicizedFrom(EAccessModifier.Private)]
 		public SizeTracker m_sizeTracker;
 
-		// Token: 0x0400A54D RID: 42317
+		// Token: 0x0400A5C0 RID: 42432
 		[PublicizedFrom(EAccessModifier.Private)]
 		public SaveStorageStorageContainerFiles m_rootSaveStorageContainer;
 
-		// Token: 0x0400A54E RID: 42318
+		// Token: 0x0400A5C1 RID: 42433
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool m_isDisposed;
 	}

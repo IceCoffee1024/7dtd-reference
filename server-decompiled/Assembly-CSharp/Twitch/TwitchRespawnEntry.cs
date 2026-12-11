@@ -3,10 +3,10 @@ using System.Collections.Generic;
 
 namespace Twitch
 {
-	// Token: 0x020018BD RID: 6333
+	// Token: 0x020018CD RID: 6349
 	public class TwitchRespawnEntry
 	{
-		// Token: 0x0600C31E RID: 49950 RVA: 0x0047C96A File Offset: 0x0047AB6A
+		// Token: 0x0600C384 RID: 50052 RVA: 0x0047FA7A File Offset: 0x0047DC7A
 		public TwitchRespawnEntry(string username, int respawnsLeft, EntityPlayer target, TwitchAction action)
 		{
 			this.UserName = username;
@@ -15,13 +15,13 @@ namespace Twitch
 			this.RespawnsLeft = respawnsLeft;
 		}
 
-		// Token: 0x0600C31F RID: 49951 RVA: 0x0047C9A5 File Offset: 0x0047ABA5
+		// Token: 0x0600C385 RID: 50053 RVA: 0x0047FAB5 File Offset: 0x0047DCB5
 		public bool CheckRespawn(string username, EntityPlayer target, TwitchAction action)
 		{
 			return this.UserName == username && this.Target == target && this.Action == action;
 		}
 
-		// Token: 0x0600C320 RID: 49952 RVA: 0x0047C9D0 File Offset: 0x0047ABD0
+		// Token: 0x0600C386 RID: 50054 RVA: 0x0047FAE0 File Offset: 0x0047DCE0
 		public bool RemoveSpawnedEntry(int entityID, bool checkForRemove)
 		{
 			bool flag = false;
@@ -40,7 +40,7 @@ namespace Twitch
 			return flag;
 		}
 
-		// Token: 0x0600C321 RID: 49953 RVA: 0x0047CA20 File Offset: 0x0047AC20
+		// Token: 0x0600C387 RID: 50055 RVA: 0x0047FB30 File Offset: 0x0047DD30
 		public bool RemoveSpawnedBlock(Vector3i pos, bool checkForRemove)
 		{
 			bool flag = false;
@@ -59,7 +59,7 @@ namespace Twitch
 			return flag;
 		}
 
-		// Token: 0x0600C322 RID: 49954 RVA: 0x0047CA74 File Offset: 0x0047AC74
+		// Token: 0x0600C388 RID: 50056 RVA: 0x0047FB84 File Offset: 0x0047DD84
 		public bool RemoveAllSpawnedBlock(bool checkForRemove)
 		{
 			bool flag = false;
@@ -75,7 +75,7 @@ namespace Twitch
 			return flag;
 		}
 
-		// Token: 0x0600C323 RID: 49955 RVA: 0x0047CAA8 File Offset: 0x0047ACA8
+		// Token: 0x0600C389 RID: 50057 RVA: 0x0047FBB8 File Offset: 0x0047DDB8
 		public void CheckReadyForRemove()
 		{
 			TwitchAction.RespawnCountTypes respawnCountType = this.Action.RespawnCountType;
@@ -92,7 +92,7 @@ namespace Twitch
 			this.ReadyForRemove = this.SpawnedEntities.Count == 0 && this.SpawnedBlocks.Count == 0;
 		}
 
-		// Token: 0x0600C324 RID: 49956 RVA: 0x0047CB18 File Offset: 0x0047AD18
+		// Token: 0x0600C38A RID: 50058 RVA: 0x0047FC28 File Offset: 0x0047DE28
 		public TwitchActionEntry RespawnAction()
 		{
 			TwitchActionEntry twitchActionEntry = this.Action.SetupActionEntry();
@@ -110,34 +110,34 @@ namespace Twitch
 			return twitchActionEntry;
 		}
 
-		// Token: 0x0600C325 RID: 49957 RVA: 0x0047CB94 File Offset: 0x0047AD94
+		// Token: 0x0600C38B RID: 50059 RVA: 0x0047FCA4 File Offset: 0x0047DEA4
 		public bool CanRespawn(TwitchManager tm)
 		{
 			return this.NeedsRespawn && tm.CheckCanRespawnEvent(this.Target);
 		}
 
-		// Token: 0x040092FD RID: 37629
+		// Token: 0x04009361 RID: 37729
 		public string UserName;
 
-		// Token: 0x040092FE RID: 37630
+		// Token: 0x04009362 RID: 37730
 		public EntityPlayer Target;
 
-		// Token: 0x040092FF RID: 37631
+		// Token: 0x04009363 RID: 37731
 		public TwitchAction Action;
 
-		// Token: 0x04009300 RID: 37632
+		// Token: 0x04009364 RID: 37732
 		public int RespawnsLeft;
 
-		// Token: 0x04009301 RID: 37633
+		// Token: 0x04009365 RID: 37733
 		public bool NeedsRespawn;
 
-		// Token: 0x04009302 RID: 37634
+		// Token: 0x04009366 RID: 37734
 		public bool ReadyForRemove;
 
-		// Token: 0x04009303 RID: 37635
+		// Token: 0x04009367 RID: 37735
 		public List<int> SpawnedEntities = new List<int>();
 
-		// Token: 0x04009304 RID: 37636
+		// Token: 0x04009368 RID: 37736
 		public List<Vector3i> SpawnedBlocks = new List<Vector3i>();
 	}
 }

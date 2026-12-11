@@ -5,13 +5,13 @@ using UnityEngine;
 // Token: 0x02000028 RID: 40
 public class MicroSplatKeywords : ScriptableObject
 {
-	// Token: 0x06000113 RID: 275 RVA: 0x0000C797 File Offset: 0x0000A997
+	// Token: 0x06000112 RID: 274 RVA: 0x0000C5CB File Offset: 0x0000A7CB
 	public bool IsKeywordEnabled(string k)
 	{
 		return this.keywords.Contains(k);
 	}
 
-	// Token: 0x06000114 RID: 276 RVA: 0x0000C7A5 File Offset: 0x0000A9A5
+	// Token: 0x06000113 RID: 275 RVA: 0x0000C5D9 File Offset: 0x0000A7D9
 	public void EnableKeyword(string k)
 	{
 		if (!this.IsKeywordEnabled(k))
@@ -20,7 +20,7 @@ public class MicroSplatKeywords : ScriptableObject
 		}
 	}
 
-	// Token: 0x06000115 RID: 277 RVA: 0x0000C7BC File Offset: 0x0000A9BC
+	// Token: 0x06000114 RID: 276 RVA: 0x0000C5F0 File Offset: 0x0000A7F0
 	public void DisableKeyword(string k)
 	{
 		if (this.IsKeywordEnabled(k))

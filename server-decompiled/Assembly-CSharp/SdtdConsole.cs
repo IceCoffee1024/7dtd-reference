@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using UnityEngine;
 
-// Token: 0x020002D1 RID: 721
+// Token: 0x020002D0 RID: 720
 public class SdtdConsole : SingletonMonoBehaviour<SdtdConsole>
 {
-	// Token: 0x17000242 RID: 578
-	// (get) Token: 0x060014A5 RID: 5285 RVA: 0x0007CE88 File Offset: 0x0007B088
+	// Token: 0x17000241 RID: 577
+	// (get) Token: 0x060014AF RID: 5295 RVA: 0x0007CF10 File Offset: 0x0007B110
 	public int HideCommandExecutionLog
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -21,18 +21,18 @@ public class SdtdConsole : SingletonMonoBehaviour<SdtdConsole>
 		}
 	}
 
-	// Token: 0x060014A6 RID: 5286 RVA: 0x0007CEA9 File Offset: 0x0007B0A9
+	// Token: 0x060014B0 RID: 5296 RVA: 0x0007CF31 File Offset: 0x0007B131
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void singletonAwake()
 	{
-		Log.LogCallbacksExtended += this.LogCallback;
+		Log.LogCallbacksExtendedData += new Log.LogCallbackExtendedDataDelegate(this.LogCallback);
 		this.m_CommandsReadOnly = new ReadOnlyCollection<IConsoleCommand>(this.m_Commands);
 		PreserveCheckPatch.Enable();
 	}
 
-	// Token: 0x060014A7 RID: 5287 RVA: 0x0007CED4 File Offset: 0x0007B0D4
+	// Token: 0x060014B1 RID: 5297 RVA: 0x0007CF5C File Offset: 0x0007B15C
 	[PublicizedFrom(EAccessModifier.Private)]
-	public void LogCallback(string _formattedMessage, string _plainMessage, string _trace, LogType _type, DateTime _timestamp, long _uptime)
+	public void LogCallback(string _formattedMessage, string _plainMessage, string _trace, LogType _type, DateTime _timestamp, long _uptime, in LoggerData data = null)
 	{
 		if (GameManager.IsDedicatedServer)
 		{
@@ -45,14 +45,13 @@ public class SdtdConsole : SingletonMonoBehaviour<SdtdConsole>
 				}
 				catch (Exception ex)
 				{
-					Log.Error("Error sending to console server:");
-					Log.Exception(ex);
+					Log.Exception(ex, "Error sending to console server:", "SdtdConsole", new SdtdErrorCodes?(SdtdErrorCodes.NetworkSendError));
 				}
 			}
 		}
 	}
 
-	// Token: 0x060014A8 RID: 5288 RVA: 0x0007CF40 File Offset: 0x0007B140
+	// Token: 0x060014B2 RID: 5298 RVA: 0x0007CFD0 File Offset: 0x0007B1D0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Update()
 	{
@@ -74,14 +73,14 @@ public class SdtdConsole : SingletonMonoBehaviour<SdtdConsole>
 				}
 				catch (Exception ex)
 				{
-					Log.Exception(ex);
+					Log.Exception(ex, "Error processing commands:", "SdtdConsole", new SdtdErrorCodes?(SdtdErrorCodes.ThreadException));
 				}
 				this.m_commandsToExecuteAsync.RemoveAt(0);
 			}
 		}
 	}
 
-	// Token: 0x060014A9 RID: 5289 RVA: 0x0007D010 File Offset: 0x0007B210
+	// Token: 0x060014B3 RID: 5299 RVA: 0x0007D0B4 File Offset: 0x0007B2B4
 	public void Output(string _line)
 	{
 		List<string> currentCommandOutputList = this.m_currentCommandOutputList;
@@ -92,13 +91,13 @@ public class SdtdConsole : SingletonMonoBehaviour<SdtdConsole>
 		currentCommandOutputList.Add(_line);
 	}
 
-	// Token: 0x060014AA RID: 5290 RVA: 0x0007D023 File Offset: 0x0007B223
+	// Token: 0x060014B4 RID: 5300 RVA: 0x0007D0C7 File Offset: 0x0007B2C7
 	public void Output(string _format, params object[] _args)
 	{
 		this.Output(string.Format(_format, _args));
 	}
 
-	// Token: 0x060014AB RID: 5291 RVA: 0x0007D034 File Offset: 0x0007B234
+	// Token: 0x060014B5 RID: 5301 RVA: 0x0007D0D8 File Offset: 0x0007B2D8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RegisterCommand(SortedList<string, IConsoleCommand> _commandsList, string _className, IConsoleCommand _command)
 	{
@@ -121,7 +120,7 @@ public class SdtdConsole : SingletonMonoBehaviour<SdtdConsole>
 		}
 	}
 
-	// Token: 0x060014AC RID: 5292 RVA: 0x0007D0E0 File Offset: 0x0007B2E0
+	// Token: 0x060014B6 RID: 5302 RVA: 0x0007D184 File Offset: 0x0007B384
 	public void RegisterCommands()
 	{
 		SortedList<string, IConsoleCommand> commandsList = new SortedList<string, IConsoleCommand>();
@@ -167,8 +166,7 @@ public class SdtdConsole : SingletonMonoBehaviour<SdtdConsole>
 		}
 		catch (Exception ex)
 		{
-			Log.Error("Error registering commands");
-			Log.Exception(ex);
+			Log.Exception(ex, "Error registering commands", "SdtdConsole", new SdtdErrorCodes?(SdtdErrorCodes.GenericError));
 		}
 		AdminTools adminTools = GameManager.Instance.adminTools;
 		if (adminTools == null)
@@ -178,7 +176,7 @@ public class SdtdConsole : SingletonMonoBehaviour<SdtdConsole>
 		adminTools.Save();
 	}
 
-	// Token: 0x060014AD RID: 5293 RVA: 0x0007D240 File Offset: 0x0007B440
+	// Token: 0x060014B7 RID: 5303 RVA: 0x0007D2F0 File Offset: 0x0007B4F0
 	public void RegisterServer(IConsoleServer _server)
 	{
 		if (_server != null)
@@ -187,7 +185,7 @@ public class SdtdConsole : SingletonMonoBehaviour<SdtdConsole>
 		}
 	}
 
-	// Token: 0x060014AE RID: 5294 RVA: 0x0007D254 File Offset: 0x0007B454
+	// Token: 0x060014B8 RID: 5304 RVA: 0x0007D304 File Offset: 0x0007B504
 	public void Cleanup()
 	{
 		for (int i = 0; i < this.m_Servers.Count; i++)
@@ -199,14 +197,13 @@ public class SdtdConsole : SingletonMonoBehaviour<SdtdConsole>
 			}
 			catch (Exception ex)
 			{
-				Log.Error("Error sending to console server:");
-				Log.Exception(ex);
+				Log.Exception(ex, "Error sending to console server", "SdtdConsole", new SdtdErrorCodes?(SdtdErrorCodes.NetworkSendError));
 			}
 		}
 		this.m_Servers.Clear();
 	}
 
-	// Token: 0x060014AF RID: 5295 RVA: 0x0007D2B8 File Offset: 0x0007B4B8
+	// Token: 0x060014B9 RID: 5305 RVA: 0x0007D374 File Offset: 0x0007B574
 	public IConsoleCommand GetCommand(string _command, bool _alreadyTokenized = false)
 	{
 		if (!_alreadyTokenized)
@@ -225,13 +222,13 @@ public class SdtdConsole : SingletonMonoBehaviour<SdtdConsole>
 		return null;
 	}
 
-	// Token: 0x060014B0 RID: 5296 RVA: 0x0007D2F2 File Offset: 0x0007B4F2
+	// Token: 0x060014BA RID: 5306 RVA: 0x0007D3AE File Offset: 0x0007B5AE
 	public IList<IConsoleCommand> GetCommands()
 	{
 		return this.m_CommandsReadOnly;
 	}
 
-	// Token: 0x060014B1 RID: 5297 RVA: 0x0007D2FC File Offset: 0x0007B4FC
+	// Token: 0x060014BB RID: 5307 RVA: 0x0007D3B8 File Offset: 0x0007B5B8
 	public void ExecuteAsync(string _command, IConsoleConnection _sender)
 	{
 		SdtdConsole.CommandInstance commandInstance = new SdtdConsole.CommandInstance(_command, _sender);
@@ -242,7 +239,7 @@ public class SdtdConsole : SingletonMonoBehaviour<SdtdConsole>
 		}
 	}
 
-	// Token: 0x060014B2 RID: 5298 RVA: 0x0007D34C File Offset: 0x0007B54C
+	// Token: 0x060014BC RID: 5308 RVA: 0x0007D408 File Offset: 0x0007B608
 	public List<string> ExecuteSync(string _command, ClientInfo _cInfo)
 	{
 		CommandSenderInfo commandSenderInfo = new CommandSenderInfo
@@ -254,7 +251,7 @@ public class SdtdConsole : SingletonMonoBehaviour<SdtdConsole>
 		return this.executeCommand(_command, commandSenderInfo);
 	}
 
-	// Token: 0x060014B3 RID: 5299 RVA: 0x0007D388 File Offset: 0x0007B588
+	// Token: 0x060014BD RID: 5309 RVA: 0x0007D444 File Offset: 0x0007B644
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<string> executeCommand(string _command, CommandSenderInfo _senderInfo)
 	{
@@ -307,22 +304,22 @@ public class SdtdConsole : SingletonMonoBehaviour<SdtdConsole>
 				try
 				{
 					command.Execute(list.GetRange(1, list.Count - 1), _senderInfo);
-					goto IL_01AE;
+					goto IL_01D3;
 				}
 				catch (Exception ex)
 				{
 					this.m_currentCommandOutputList.Add("*** ERROR: Executing command '" + list[0] + "' failed: " + ex.Message);
-					Log.Exception(ex);
-					goto IL_01AE;
+					Log.Exception(ex, "Error Executiong command " + list[0] + " failed:", "SdtdConsole", new SdtdErrorCodes?(SdtdErrorCodes.CommandExecutionError));
+					goto IL_01D3;
 				}
 			}
 			this.m_currentCommandOutputList.Add("*** ERROR: unknown command '" + list[0] + "'");
 		}
-		IL_01AE:
+		IL_01D3:
 		return this.m_currentCommandOutputList;
 	}
 
-	// Token: 0x060014B4 RID: 5300 RVA: 0x0007D55C File Offset: 0x0007B75C
+	// Token: 0x060014BE RID: 5310 RVA: 0x0007D63C File Offset: 0x0007B83C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<string> tokenizeCommand(string _command)
 	{
@@ -380,61 +377,61 @@ public class SdtdConsole : SingletonMonoBehaviour<SdtdConsole>
 		return list;
 	}
 
-	// Token: 0x04000DAB RID: 3499
+	// Token: 0x04000DAE RID: 3502
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly List<IConsoleCommand> m_Commands = new List<IConsoleCommand>();
 
-	// Token: 0x04000DAC RID: 3500
+	// Token: 0x04000DAF RID: 3503
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly Dictionary<string, IConsoleCommand> m_CommandsAllVariants = new CaseInsensitiveStringDictionary<IConsoleCommand>();
 
-	// Token: 0x04000DAD RID: 3501
+	// Token: 0x04000DB0 RID: 3504
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public ReadOnlyCollection<IConsoleCommand> m_CommandsReadOnly;
 
-	// Token: 0x04000DAE RID: 3502
+	// Token: 0x04000DB1 RID: 3505
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly List<IConsoleServer> m_Servers = new List<IConsoleServer>();
 
-	// Token: 0x04000DAF RID: 3503
+	// Token: 0x04000DB2 RID: 3506
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly List<SdtdConsole.CommandInstance> m_commandsToExecuteAsync = new List<SdtdConsole.CommandInstance>();
 
-	// Token: 0x04000DB0 RID: 3504
+	// Token: 0x04000DB3 RID: 3507
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly List<string> m_currentCommandOutputList = new List<string>();
 
-	// Token: 0x04000DB1 RID: 3505
+	// Token: 0x04000DB4 RID: 3508
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int hideCommandExecutionLog = -1;
 
-	// Token: 0x04000DB2 RID: 3506
+	// Token: 0x04000DB5 RID: 3509
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly List<string> tokenizedCommandList = new List<string>(16);
 
-	// Token: 0x020002D2 RID: 722
+	// Token: 0x020002D1 RID: 721
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class CommandInstance
 	{
-		// Token: 0x060014B6 RID: 5302 RVA: 0x0007D6EE File Offset: 0x0007B8EE
+		// Token: 0x060014C0 RID: 5312 RVA: 0x0007D7CE File Offset: 0x0007B9CE
 		public CommandInstance(string _command, IConsoleConnection _sender)
 		{
 			this.command = _command;
 			this.sender = _sender;
 		}
 
-		// Token: 0x04000DB3 RID: 3507
+		// Token: 0x04000DB6 RID: 3510
 		public readonly string command;
 
-		// Token: 0x04000DB4 RID: 3508
+		// Token: 0x04000DB7 RID: 3511
 		public readonly IConsoleConnection sender;
 	}
 }

@@ -8,9 +8,9 @@ using UnityEngine.Scripting;
 [Preserve]
 public class TEFeatureAreaRepair : TEFeatureAbs
 {
-	// Token: 0x170000D6 RID: 214
-	// (get) Token: 0x06000AC4 RID: 2756 RVA: 0x00045E30 File Offset: 0x00044030
-	// (set) Token: 0x06000AC5 RID: 2757 RVA: 0x00045E38 File Offset: 0x00044038
+	// Token: 0x170000D5 RID: 213
+	// (get) Token: 0x06000AC9 RID: 2761 RVA: 0x00045DC8 File Offset: 0x00043FC8
+	// (set) Token: 0x06000ACA RID: 2762 RVA: 0x00045DD0 File Offset: 0x00043FD0
 	public bool IsRepairing
 	{
 		get
@@ -23,7 +23,7 @@ public class TEFeatureAreaRepair : TEFeatureAbs
 		}
 	}
 
-	// Token: 0x06000AC6 RID: 2758 RVA: 0x00045E41 File Offset: 0x00044041
+	// Token: 0x06000ACB RID: 2763 RVA: 0x00045DD9 File Offset: 0x00043FD9
 	public override void Init(TileEntityComposite _parent, TileEntityFeatureData _featureData)
 	{
 		base.Init(_parent, _featureData);
@@ -31,32 +31,32 @@ public class TEFeatureAreaRepair : TEFeatureAbs
 		this.lockFeature = base.Parent.GetFeature<TEFeatureLockable>();
 	}
 
-	// Token: 0x06000AC7 RID: 2759 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06000ACC RID: 2764 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void CopyFromInternal(TileEntityComposite _other)
 	{
 	}
 
-	// Token: 0x06000AC8 RID: 2760 RVA: 0x00045E6D File Offset: 0x0004406D
+	// Token: 0x06000ACD RID: 2765 RVA: 0x00045E05 File Offset: 0x00044005
 	public override void InitBlockActivationCommands(Action<BlockActivationCommand, TileEntityComposite.EBlockCommandOrder, TileEntityFeatureData> _addCallback)
 	{
 		base.InitBlockActivationCommands(_addCallback);
 	}
 
-	// Token: 0x06000AC9 RID: 2761 RVA: 0x00045E78 File Offset: 0x00044078
+	// Token: 0x06000ACE RID: 2766 RVA: 0x00045E10 File Offset: 0x00044010
 	public override bool AllowBlockActivationCommand(ITileEntityFeature _module, ReadOnlySpan<char> _commandName, WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityAlive _entityFocusing)
 	{
 		return base.AllowBlockActivationCommand(_module, _commandName, _world, _blockPos, _blockValue, _entityFocusing) && !(_module is TEFeatureStorage) && (!this.Equals(_module) || ((this.lockFeature == null || GameManager.Instance.IsEditMode() || !this.lockFeature.IsLocked() || this.lockFeature.IsUserAllowed(PlatformManager.InternalLocalUserIdentifier)) && base.Parent.LocalPlayerIsOwner));
 	}
 
-	// Token: 0x06000ACA RID: 2762 RVA: 0x00045EED File Offset: 0x000440ED
+	// Token: 0x06000ACF RID: 2767 RVA: 0x00045E85 File Offset: 0x00044085
 	public override bool OnBlockActivated(ReadOnlySpan<char> _commandName, WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityPlayerLocal _player)
 	{
 		base.OnBlockActivated(_commandName, _world, _blockPos, _blockValue, _player);
 		return false;
 	}
 
-	// Token: 0x06000ACB RID: 2763 RVA: 0x00045EFE File Offset: 0x000440FE
+	// Token: 0x06000AD0 RID: 2768 RVA: 0x00045E96 File Offset: 0x00044096
 	public override void Read(PooledBinaryReader _br, StreamModeRead _eStreamMode)
 	{
 		base.Read(_br, _eStreamMode);
@@ -71,7 +71,7 @@ public class TEFeatureAreaRepair : TEFeatureAbs
 		}
 	}
 
-	// Token: 0x06000ACC RID: 2764 RVA: 0x00045F2C File Offset: 0x0004412C
+	// Token: 0x06000AD1 RID: 2769 RVA: 0x00045EC4 File Offset: 0x000440C4
 	public override void Write(PooledBinaryWriter _bw, StreamModeWrite _eStreamMode)
 	{
 		base.Write(_bw, _eStreamMode);
@@ -81,13 +81,13 @@ public class TEFeatureAreaRepair : TEFeatureAbs
 		}
 	}
 
-	// Token: 0x06000ACD RID: 2765 RVA: 0x00045F41 File Offset: 0x00044141
+	// Token: 0x06000AD2 RID: 2770 RVA: 0x00045ED9 File Offset: 0x000440D9
 	public void RepairAll(World _world, Vector3i _blockPos, int _requesterId)
 	{
 		GameManager.Instance.StartCoroutine(this.repair(_world, _blockPos, _requesterId));
 	}
 
-	// Token: 0x06000ACE RID: 2766 RVA: 0x00045F57 File Offset: 0x00044157
+	// Token: 0x06000AD3 RID: 2771 RVA: 0x00045EEF File Offset: 0x000440EF
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator repair(World _world, Vector3i _blockPos, int _requesterId)
 	{
@@ -131,7 +131,7 @@ public class TEFeatureAreaRepair : TEFeatureAbs
 		yield break;
 	}
 
-	// Token: 0x06000ACF RID: 2767 RVA: 0x00045F7B File Offset: 0x0004417B
+	// Token: 0x06000AD4 RID: 2772 RVA: 0x00045F13 File Offset: 0x00044113
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator repairChunkCheckBounds(World _world, int cx, int cz, World world, Vector2i blocksMin, Vector2i blocksMax)
 	{
@@ -150,7 +150,7 @@ public class TEFeatureAreaRepair : TEFeatureAbs
 		yield break;
 	}
 
-	// Token: 0x06000AD0 RID: 2768 RVA: 0x00045FB7 File Offset: 0x000441B7
+	// Token: 0x06000AD5 RID: 2773 RVA: 0x00045F4F File Offset: 0x0004414F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator repairChunk(World _world, int cx, int cz, World world)
 	{
@@ -169,7 +169,7 @@ public class TEFeatureAreaRepair : TEFeatureAbs
 		yield break;
 	}
 
-	// Token: 0x06000AD1 RID: 2769 RVA: 0x00045FE4 File Offset: 0x000441E4
+	// Token: 0x06000AD6 RID: 2774 RVA: 0x00045F7C File Offset: 0x0004417C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void repairBlock(World _world, Vector3i worldPos, BlockValue bv)
 	{
@@ -218,19 +218,19 @@ public class TEFeatureAreaRepair : TEFeatureAbs
 		bv.Block.DamageBlock(_world, worldPos, bv, -num, -1, null, false, false);
 	}
 
-	// Token: 0x04000A2E RID: 2606
+	// Token: 0x04000A30 RID: 2608
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int Version = 18;
 
-	// Token: 0x04000A2F RID: 2607
+	// Token: 0x04000A31 RID: 2609
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TEFeatureStorage storageFeature;
 
-	// Token: 0x04000A30 RID: 2608
+	// Token: 0x04000A32 RID: 2610
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TEFeatureLockable lockFeature;
 
-	// Token: 0x04000A31 RID: 2609
+	// Token: 0x04000A33 RID: 2611
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isRepairing;
 }

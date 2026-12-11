@@ -2,12 +2,12 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02001069 RID: 4201
+// Token: 0x0200106B RID: 4203
 [Preserve]
 public class XUiC_GridWarpSettings : XUiC_SignWarpSettings
 {
-	// Token: 0x17000F9F RID: 3999
-	// (get) Token: 0x060084E6 RID: 34022 RVA: 0x0032B95F File Offset: 0x00329B5F
+	// Token: 0x17000FA2 RID: 4002
+	// (get) Token: 0x0600850C RID: 34060 RVA: 0x0032D287 File Offset: 0x0032B487
 	public override SignData.SignWarp CurrentWarp
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -17,7 +17,7 @@ public class XUiC_GridWarpSettings : XUiC_SignWarpSettings
 		}
 	}
 
-	// Token: 0x060084E7 RID: 34023 RVA: 0x0032B968 File Offset: 0x00329B68
+	// Token: 0x0600850D RID: 34061 RVA: 0x0032D290 File Offset: 0x0032B490
 	public override void Init()
 	{
 		base.Init();
@@ -68,14 +68,14 @@ public class XUiC_GridWarpSettings : XUiC_SignWarpSettings
 		base.SetDefaultValue("cbxShift", gridWarp.shift);
 	}
 
-	// Token: 0x060084E8 RID: 34024 RVA: 0x0032BBB4 File Offset: 0x00329DB4
+	// Token: 0x0600850E RID: 34062 RVA: 0x0032D4DC File Offset: 0x0032B6DC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnModeChanged()
 	{
 		this.OnValueChangedGeneric("Changed Grid Mode");
 	}
 
-	// Token: 0x060084E9 RID: 34025 RVA: 0x0032BBC4 File Offset: 0x00329DC4
+	// Token: 0x0600850F RID: 34063 RVA: 0x0032D4EC File Offset: 0x0032B6EC
 	public override void SetWarp(SignData.SignWarp warp)
 	{
 		this.currentWarp = warp as SignData.GridWarp;
@@ -101,7 +101,7 @@ public class XUiC_GridWarpSettings : XUiC_SignWarpSettings
 		this.UpdateConditionalVisibility();
 	}
 
-	// Token: 0x060084EA RID: 34026 RVA: 0x0032BD24 File Offset: 0x00329F24
+	// Token: 0x06008510 RID: 34064 RVA: 0x0032D64C File Offset: 0x0032B84C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnValueChangedGeneric(string _changeDescription)
 	{
@@ -129,7 +129,7 @@ public class XUiC_GridWarpSettings : XUiC_SignWarpSettings
 		onLayerSettingsChanged();
 	}
 
-	// Token: 0x060084EB RID: 34027 RVA: 0x0032BE00 File Offset: 0x0032A000
+	// Token: 0x06008511 RID: 34065 RVA: 0x0032D728 File Offset: 0x0032B928
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateConditionalVisibility()
 	{
@@ -138,43 +138,43 @@ public class XUiC_GridWarpSettings : XUiC_SignWarpSettings
 		this.cbxShiftRow.ViewComponent.IsVisible = flag;
 	}
 
-	// Token: 0x040062A4 RID: 25252
+	// Token: 0x040062B9 RID: 25273
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SignData.GridWarp currentWarp;
 
-	// Token: 0x040062A5 RID: 25253
+	// Token: 0x040062BA RID: 25274
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxList<string> cbxMode;
 
-	// Token: 0x040062A6 RID: 25254
+	// Token: 0x040062BB RID: 25275
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxOffsetX;
 
-	// Token: 0x040062A7 RID: 25255
+	// Token: 0x040062BC RID: 25276
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxOffsetY;
 
-	// Token: 0x040062A8 RID: 25256
+	// Token: 0x040062BD RID: 25277
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxRotation;
 
-	// Token: 0x040062A9 RID: 25257
+	// Token: 0x040062BE RID: 25278
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxScale;
 
-	// Token: 0x040062AA RID: 25258
+	// Token: 0x040062BF RID: 25279
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController cbxAspectRow;
 
-	// Token: 0x040062AB RID: 25259
+	// Token: 0x040062C0 RID: 25280
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxAspect;
 
-	// Token: 0x040062AC RID: 25260
+	// Token: 0x040062C1 RID: 25281
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController cbxShiftRow;
 
-	// Token: 0x040062AD RID: 25261
+	// Token: 0x040062C2 RID: 25282
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxShift;
 }

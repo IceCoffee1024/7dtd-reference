@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A27 RID: 6695
+	// Token: 0x02001A39 RID: 6713
 	[Preserve]
 	public class ActionTeleport : ActionBaseTeleport
 	{
-		// Token: 0x0600CC33 RID: 52275 RVA: 0x004A85E0 File Offset: 0x004A67E0
+		// Token: 0x0600CCA3 RID: 52387 RVA: 0x004AB918 File Offset: 0x004A9B18
 		public override BaseAction.ActionCompleteStates PerformTargetAction(Entity target)
 		{
 			World world = GameManager.Instance.World;
@@ -33,7 +33,7 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.InComplete;
 		}
 
-		// Token: 0x0600CC34 RID: 52276 RVA: 0x004A866B File Offset: 0x004A686B
+		// Token: 0x0600CCA4 RID: 52388 RVA: 0x004AB9A3 File Offset: 0x004A9BA3
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -41,7 +41,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseEnum<ActionTeleport.OffsetTypes>(ActionTeleport.PropOffsetType, ref this.offsetType);
 		}
 
-		// Token: 0x0600CC35 RID: 52277 RVA: 0x004A8696 File Offset: 0x004A6896
+		// Token: 0x0600CCA5 RID: 52389 RVA: 0x004AB9CE File Offset: 0x004A9BCE
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -54,31 +54,31 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009AB6 RID: 39606
+		// Token: 0x04009B21 RID: 39713
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public Vector3 target_position;
 
-		// Token: 0x04009AB7 RID: 39607
+		// Token: 0x04009B22 RID: 39714
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public ActionTeleport.OffsetTypes offsetType;
 
-		// Token: 0x04009AB8 RID: 39608
+		// Token: 0x04009B23 RID: 39715
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropTargetPosition = "target_position";
 
-		// Token: 0x04009AB9 RID: 39609
+		// Token: 0x04009B24 RID: 39716
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropOffsetType = "offset_type";
 
-		// Token: 0x02001A28 RID: 6696
+		// Token: 0x02001A3A RID: 6714
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public enum OffsetTypes
 		{
-			// Token: 0x04009ABB RID: 39611
+			// Token: 0x04009B26 RID: 39718
 			None,
-			// Token: 0x04009ABC RID: 39612
+			// Token: 0x04009B27 RID: 39719
 			Relative,
-			// Token: 0x04009ABD RID: 39613
+			// Token: 0x04009B28 RID: 39720
 			World
 		}
 	}

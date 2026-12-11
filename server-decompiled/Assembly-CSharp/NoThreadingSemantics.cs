@@ -1,21 +1,21 @@
 ﻿using System;
 
-// Token: 0x02000BE6 RID: 3046
+// Token: 0x02000BE7 RID: 3047
 public class NoThreadingSemantics : IThreadingSemantics
 {
-	// Token: 0x06005B43 RID: 23363 RVA: 0x0023494C File Offset: 0x00232B4C
+	// Token: 0x06005B63 RID: 23395 RVA: 0x00235C40 File Offset: 0x00233E40
 	public void Synchronize(AtomicActionDelegate _delegate)
 	{
 		_delegate();
 	}
 
-	// Token: 0x06005B44 RID: 23364 RVA: 0x00234954 File Offset: 0x00232B54
+	// Token: 0x06005B64 RID: 23396 RVA: 0x00235C48 File Offset: 0x00233E48
 	public T Synchronize<T>(Func<T> _delegate)
 	{
 		return _delegate();
 	}
 
-	// Token: 0x06005B45 RID: 23365 RVA: 0x0023495C File Offset: 0x00232B5C
+	// Token: 0x06005B65 RID: 23397 RVA: 0x00235C50 File Offset: 0x00233E50
 	public int InterlockedAdd(ref int _number, int _add)
 	{
 		_number += _add;

@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UniLinq;
 
-// Token: 0x020014DB RID: 5339
+// Token: 0x020014E0 RID: 5344
 public static class StackSortUtil
 {
-	// Token: 0x0600A6EA RID: 42730 RVA: 0x003E247C File Offset: 0x003E067C
+	// Token: 0x0600A723 RID: 42787 RVA: 0x003E4BF8 File Offset: 0x003E2DF8
 	public static ItemStack[] CombineAndSortStacks(ItemStack[] _stacks, int _ignoreSlots = 0, PackedBoolArray _ignoredSlots = null)
 	{
 		ItemStack[] array = new ItemStack[_stacks.Length];
@@ -62,7 +62,7 @@ public static class StackSortUtil
 		return _stacks;
 	}
 
-	// Token: 0x0600A6EB RID: 42731 RVA: 0x003E25EC File Offset: 0x003E07EC
+	// Token: 0x0600A724 RID: 42788 RVA: 0x003E4D68 File Offset: 0x003E2F68
 	public static ItemStack[] SortStacks(ItemStack[] _stacks, int _ignoreSlots = 0, PackedBoolArray _ignoredSlots = null)
 	{
 		ItemStack[] array = new ItemStack[_stacks.Length];
@@ -97,13 +97,13 @@ public static class StackSortUtil
 		return array;
 	}
 
-	// Token: 0x0600A6EC RID: 42732 RVA: 0x003E26EF File Offset: 0x003E08EF
+	// Token: 0x0600A725 RID: 42789 RVA: 0x003E4E6B File Offset: 0x003E306B
 	public static bool IsIgnoredSlot(int _ignoreSlots, PackedBoolArray _ignoredSlots, int _slot)
 	{
 		return _slot < _ignoreSlots || (_ignoredSlots != null && _slot < _ignoredSlots.Length && _ignoredSlots[_slot]);
 	}
 
-	// Token: 0x0600A6ED RID: 42733 RVA: 0x003E270C File Offset: 0x003E090C
+	// Token: 0x0600A726 RID: 42790 RVA: 0x003E4E88 File Offset: 0x003E3088
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string getGroup(ItemStack _stack)
 	{
@@ -119,7 +119,7 @@ public static class StackSortUtil
 		return forId.Groups[0];
 	}
 
-	// Token: 0x0600A6EE RID: 42734 RVA: 0x003E274C File Offset: 0x003E094C
+	// Token: 0x0600A727 RID: 42791 RVA: 0x003E4EC8 File Offset: 0x003E30C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string getName(ItemStack _stack)
 	{

@@ -3,8 +3,8 @@
 // Token: 0x020000E7 RID: 231
 public class GorePrefab : RootTransformRefEntity
 {
-	// Token: 0x17000062 RID: 98
-	// (set) Token: 0x060005D3 RID: 1491 RVA: 0x00029FA9 File Offset: 0x000281A9
+	// Token: 0x17000061 RID: 97
+	// (set) Token: 0x060005D2 RID: 1490 RVA: 0x00029DF1 File Offset: 0x00027FF1
 	public bool restoreState
 	{
 		set
@@ -13,7 +13,7 @@ public class GorePrefab : RootTransformRefEntity
 		}
 	}
 
-	// Token: 0x060005D4 RID: 1492 RVA: 0x00029FB4 File Offset: 0x000281B4
+	// Token: 0x060005D3 RID: 1491 RVA: 0x00029DFC File Offset: 0x00027FFC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Start()
 	{

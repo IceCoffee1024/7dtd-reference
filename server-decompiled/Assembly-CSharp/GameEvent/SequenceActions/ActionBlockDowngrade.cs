@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A3D RID: 6717
+	// Token: 0x02001A4F RID: 6735
 	[Preserve]
 	public class ActionBlockDowngrade : ActionBaseBlockAction
 	{
-		// Token: 0x0600CCA6 RID: 52390 RVA: 0x004AA474 File Offset: 0x004A8674
+		// Token: 0x0600CD16 RID: 52502 RVA: 0x004AD7AC File Offset: 0x004AB9AC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BlockChangeInfo UpdateBlock(World world, Vector3i currentPos, BlockValue blockValue)
 		{
@@ -26,7 +26,7 @@ namespace GameEvent.SequenceActions
 			return null;
 		}
 
-		// Token: 0x0600CCA7 RID: 52391 RVA: 0x004AA4F8 File Offset: 0x004A86F8
+		// Token: 0x0600CD17 RID: 52503 RVA: 0x004AD830 File Offset: 0x004ABA30
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{

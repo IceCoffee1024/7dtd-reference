@@ -1,17 +1,17 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000D70 RID: 3440
+// Token: 0x02000D71 RID: 3441
 [Preserve]
 public class ItemActionEntryCombine : BaseItemActionEntry
 {
-	// Token: 0x06006823 RID: 26659 RVA: 0x00294170 File Offset: 0x00292370
+	// Token: 0x06006845 RID: 26693 RVA: 0x0029553C File Offset: 0x0029373C
 	public ItemActionEntryCombine(XUiController _controller)
 		: base(_controller, "xuiCombine", "ui_game_symbol_add", BaseItemActionEntry.GamepadShortCut.DPadUp, "crafting/craft_click_craft", "ui/ui_denied")
 	{
 	}
 
-	// Token: 0x06006824 RID: 26660 RVA: 0x00294190 File Offset: 0x00292390
+	// Token: 0x06006846 RID: 26694 RVA: 0x0029555C File Offset: 0x0029375C
 	public override void RefreshEnabled()
 	{
 		XUi xui = base.ItemController.xui;
@@ -23,7 +23,7 @@ public class ItemActionEntryCombine : BaseItemActionEntry
 		base.Enabled = xui.CurrentCombineGrid.HasEmptySlot();
 	}
 
-	// Token: 0x06006825 RID: 26661 RVA: 0x002941CC File Offset: 0x002923CC
+	// Token: 0x06006847 RID: 26695 RVA: 0x00295598 File Offset: 0x00293798
 	public override void OnActivated()
 	{
 		XUi xui = base.ItemController.xui;

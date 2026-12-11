@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200040B RID: 1035
+// Token: 0x0200040A RID: 1034
 [Preserve]
 public class AIDirectorBloodMoonComponent : AIDirectorComponent
 {
-	// Token: 0x06001FD7 RID: 8151 RVA: 0x000C1440 File Offset: 0x000BF640
+	// Token: 0x06001FE1 RID: 8161 RVA: 0x000C1534 File Offset: 0x000BF734
 	public override void InitNewGame()
 	{
 		base.InitNewGame();
@@ -17,7 +17,7 @@ public class AIDirectorBloodMoonComponent : AIDirectorComponent
 		this.ComputeDawnAndDuskTimes();
 	}
 
-	// Token: 0x06001FD8 RID: 8152 RVA: 0x000C1484 File Offset: 0x000BF684
+	// Token: 0x06001FE2 RID: 8162 RVA: 0x000C1578 File Offset: 0x000BF778
 	public override void Tick(double _dt)
 	{
 		base.Tick(_dt);
@@ -81,8 +81,8 @@ public class AIDirectorBloodMoonComponent : AIDirectorComponent
 		}
 	}
 
-	// Token: 0x170003AC RID: 940
-	// (get) Token: 0x06001FD9 RID: 8153 RVA: 0x000C1644 File Offset: 0x000BF844
+	// Token: 0x170003AB RID: 939
+	// (get) Token: 0x06001FE3 RID: 8163 RVA: 0x000C1738 File Offset: 0x000BF938
 	public bool BloodMoonActive
 	{
 		get
@@ -91,7 +91,7 @@ public class AIDirectorBloodMoonComponent : AIDirectorComponent
 		}
 	}
 
-	// Token: 0x06001FDA RID: 8154 RVA: 0x000C164C File Offset: 0x000BF84C
+	// Token: 0x06001FE4 RID: 8164 RVA: 0x000C1740 File Offset: 0x000BF940
 	public bool SetForToday(bool _keepNextDay)
 	{
 		int num = GameUtils.WorldTimeToDays(this.Director.World.worldTime);
@@ -107,7 +107,7 @@ public class AIDirectorBloodMoonComponent : AIDirectorComponent
 		return true;
 	}
 
-	// Token: 0x06001FDB RID: 8155 RVA: 0x000C1694 File Offset: 0x000BF894
+	// Token: 0x06001FE5 RID: 8165 RVA: 0x000C1788 File Offset: 0x000BF988
 	public override void Read(PooledBinaryReader _stream, int _version)
 	{
 		base.Read(_stream, _version);
@@ -131,7 +131,7 @@ public class AIDirectorBloodMoonComponent : AIDirectorComponent
 		this.ComputeDawnAndDuskTimes();
 	}
 
-	// Token: 0x06001FDC RID: 8156 RVA: 0x000C16F6 File Offset: 0x000BF8F6
+	// Token: 0x06001FE6 RID: 8166 RVA: 0x000C17EA File Offset: 0x000BF9EA
 	public override void Write(PooledBinaryWriter _stream)
 	{
 		base.Write(_stream);
@@ -141,13 +141,13 @@ public class AIDirectorBloodMoonComponent : AIDirectorComponent
 		_stream.Write((short)AIDirectorBloodMoonComponent.BloodMoonRange);
 	}
 
-	// Token: 0x06001FDD RID: 8157 RVA: 0x000C172F File Offset: 0x000BF92F
+	// Token: 0x06001FE7 RID: 8167 RVA: 0x000C1823 File Offset: 0x000BFA23
 	public void AddPlayer(EntityPlayer _player)
 	{
 		this.players.Add(_player);
 	}
 
-	// Token: 0x06001FDE RID: 8158 RVA: 0x000C1740 File Offset: 0x000BF940
+	// Token: 0x06001FE8 RID: 8168 RVA: 0x000C1834 File Offset: 0x000BFA34
 	public void RemovePlayer(EntityPlayer _player)
 	{
 		if (this.players.Remove(_player))
@@ -159,7 +159,7 @@ public class AIDirectorBloodMoonComponent : AIDirectorComponent
 		}
 	}
 
-	// Token: 0x06001FDF RID: 8159 RVA: 0x000C1784 File Offset: 0x000BF984
+	// Token: 0x06001FE9 RID: 8169 RVA: 0x000C1878 File Offset: 0x000BFA78
 	public void TimeChanged(bool isSeek = false)
 	{
 		if (this.isBloodMoon && !this.IsBloodMoonTime(this.Director.World.worldTime))
@@ -172,7 +172,7 @@ public class AIDirectorBloodMoonComponent : AIDirectorComponent
 		}
 	}
 
-	// Token: 0x06001FE0 RID: 8160 RVA: 0x000C1800 File Offset: 0x000BFA00
+	// Token: 0x06001FEA RID: 8170 RVA: 0x000C18F4 File Offset: 0x000BFAF4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void StartBloodMoon()
 	{
@@ -195,7 +195,7 @@ public class AIDirectorBloodMoonComponent : AIDirectorComponent
 		}
 	}
 
-	// Token: 0x06001FE1 RID: 8161 RVA: 0x000C18C8 File Offset: 0x000BFAC8
+	// Token: 0x06001FEB RID: 8171 RVA: 0x000C19BC File Offset: 0x000BFBBC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void EndBloodMoon()
 	{
@@ -226,7 +226,7 @@ public class AIDirectorBloodMoonComponent : AIDirectorComponent
 		}
 	}
 
-	// Token: 0x06001FE2 RID: 8162 RVA: 0x000C1998 File Offset: 0x000BFB98
+	// Token: 0x06001FEC RID: 8172 RVA: 0x000C1A8C File Offset: 0x000BFC8C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ClearParties()
 	{
@@ -238,7 +238,7 @@ public class AIDirectorBloodMoonComponent : AIDirectorComponent
 		}
 	}
 
-	// Token: 0x06001FE3 RID: 8163 RVA: 0x000C19E0 File Offset: 0x000BFBE0
+	// Token: 0x06001FED RID: 8173 RVA: 0x000C1AD4 File Offset: 0x000BFCD4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void AddPlayerToParty(EntityPlayer _player)
 	{
@@ -265,14 +265,14 @@ public class AIDirectorBloodMoonComponent : AIDirectorComponent
 		}
 	}
 
-	// Token: 0x06001FE4 RID: 8164 RVA: 0x000C1A68 File Offset: 0x000BFC68
+	// Token: 0x06001FEE RID: 8174 RVA: 0x000C1B5C File Offset: 0x000BFD5C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CreateNewParty(EntityPlayer _player)
 	{
 		this.parties.Add(new AIDirectorBloodMoonParty(_player, this, AIDirectorBloodMoonComponent.BloodMoonEnemyCount));
 	}
 
-	// Token: 0x06001FE5 RID: 8165 RVA: 0x000C1A84 File Offset: 0x000BFC84
+	// Token: 0x06001FEF RID: 8175 RVA: 0x000C1B78 File Offset: 0x000BFD78
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ComputeDawnAndDuskTimes()
 	{
@@ -281,14 +281,14 @@ public class AIDirectorBloodMoonComponent : AIDirectorComponent
 		this.dawnHour = valueTuple.Item2;
 	}
 
-	// Token: 0x06001FE6 RID: 8166 RVA: 0x000C1AB6 File Offset: 0x000BFCB6
+	// Token: 0x06001FF0 RID: 8176 RVA: 0x000C1BAA File Offset: 0x000BFDAA
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsBloodMoonTime(ulong worldTime)
 	{
 		return GameUtils.IsBloodMoonTime(worldTime, new ValueTuple<int, int>(this.duskHour, this.dawnHour), this.bmDay);
 	}
 
-	// Token: 0x06001FE7 RID: 8167 RVA: 0x000C1AD8 File Offset: 0x000BFCD8
+	// Token: 0x06001FF1 RID: 8177 RVA: 0x000C1BCC File Offset: 0x000BFDCC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CalcNextDay(bool isSeek = false)
 	{
@@ -326,7 +326,7 @@ public class AIDirectorBloodMoonComponent : AIDirectorComponent
 		this.SetDay(num);
 	}
 
-	// Token: 0x06001FE8 RID: 8168 RVA: 0x000C1B9C File Offset: 0x000BFD9C
+	// Token: 0x06001FF2 RID: 8178 RVA: 0x000C1C90 File Offset: 0x000BFE90
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetDay(int day)
 	{
@@ -347,69 +347,69 @@ public class AIDirectorBloodMoonComponent : AIDirectorComponent
 		}
 	}
 
-	// Token: 0x06001FE9 RID: 8169 RVA: 0x000C1C28 File Offset: 0x000BFE28
+	// Token: 0x06001FF3 RID: 8179 RVA: 0x000C1D1C File Offset: 0x000BFF1C
 	public void LogBM(string format, params object[] args)
 	{
 		format = string.Format("{0} BM {1}", Time.frameCount, format);
 		Log.Warning(format, args);
 	}
 
-	// Token: 0x040015A0 RID: 5536
+	// Token: 0x040015A3 RID: 5539
 	public const int cPartyEnemyMax = 30;
 
-	// Token: 0x040015A1 RID: 5537
-	public const int cTimeStayAfterDeathScale = 3;
-
-	// Token: 0x040015A2 RID: 5538
-	[PublicizedFrom(EAccessModifier.Private)]
-	public const float cSpawnDelay = 1f;
-
-	// Token: 0x040015A3 RID: 5539
-	[PublicizedFrom(EAccessModifier.Private)]
-	public int bmDay;
-
 	// Token: 0x040015A4 RID: 5540
-	[PublicizedFrom(EAccessModifier.Private)]
-	public int bmDayLast;
+	public const int cTimeStayAfterDeathScale = 3;
 
 	// Token: 0x040015A5 RID: 5541
 	[PublicizedFrom(EAccessModifier.Private)]
-	public int bmDayNextOverride;
+	public const float cSpawnDelay = 1f;
 
 	// Token: 0x040015A6 RID: 5542
 	[PublicizedFrom(EAccessModifier.Private)]
-	public int dawnHour;
+	public int bmDay;
 
 	// Token: 0x040015A7 RID: 5543
 	[PublicizedFrom(EAccessModifier.Private)]
-	public int duskHour;
+	public int bmDayLast;
 
 	// Token: 0x040015A8 RID: 5544
 	[PublicizedFrom(EAccessModifier.Private)]
-	public int nextParty;
+	public int bmDayNextOverride;
 
 	// Token: 0x040015A9 RID: 5545
 	[PublicizedFrom(EAccessModifier.Private)]
-	public float delay;
+	public int dawnHour;
 
 	// Token: 0x040015AA RID: 5546
 	[PublicizedFrom(EAccessModifier.Private)]
-	public bool isBloodMoon;
+	public int duskHour;
 
 	// Token: 0x040015AB RID: 5547
 	[PublicizedFrom(EAccessModifier.Private)]
-	public List<AIDirectorBloodMoonParty> parties = new List<AIDirectorBloodMoonParty>();
+	public int nextParty;
 
 	// Token: 0x040015AC RID: 5548
 	[PublicizedFrom(EAccessModifier.Private)]
-	public List<EntityPlayer> players = new List<EntityPlayer>();
+	public float delay;
 
 	// Token: 0x040015AD RID: 5549
-	public static int BloodMoonFrequency;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public bool isBloodMoon;
 
 	// Token: 0x040015AE RID: 5550
-	public static int BloodMoonRange;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public List<AIDirectorBloodMoonParty> parties = new List<AIDirectorBloodMoonParty>();
 
 	// Token: 0x040015AF RID: 5551
+	[PublicizedFrom(EAccessModifier.Private)]
+	public List<EntityPlayer> players = new List<EntityPlayer>();
+
+	// Token: 0x040015B0 RID: 5552
+	public static int BloodMoonFrequency;
+
+	// Token: 0x040015B1 RID: 5553
+	public static int BloodMoonRange;
+
+	// Token: 0x040015B2 RID: 5554
 	public static int BloodMoonEnemyCount;
 }

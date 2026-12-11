@@ -3,10 +3,10 @@ using System.Runtime.CompilerServices;
 using Unity.Collections;
 using Unity.Collections.LowLevel.Unsafe;
 
-// Token: 0x02000B87 RID: 2951
+// Token: 0x02000B88 RID: 2952
 public sealed class PinnedBuffer<[IsUnmanaged] T> : PinnedBuffer where T : struct, ValueType
 {
-	// Token: 0x060058A8 RID: 22696 RVA: 0x00220EB8 File Offset: 0x0021F0B8
+	// Token: 0x060058C8 RID: 22728 RVA: 0x00222170 File Offset: 0x00220370
 	public PinnedBuffer(MemoryPooledArray<T> pool, int length)
 	{
 		if (length <= 0)
@@ -19,13 +19,13 @@ public sealed class PinnedBuffer<[IsUnmanaged] T> : PinnedBuffer where T : struc
 		this.InitBuffer(this.m_poolArray, length);
 	}
 
-	// Token: 0x060058A9 RID: 22697 RVA: 0x00220EF7 File Offset: 0x0021F0F7
+	// Token: 0x060058C9 RID: 22729 RVA: 0x002221AF File Offset: 0x002203AF
 	public PinnedBuffer()
 	{
 		this.InitBuffer(Array.Empty<T>(), 0);
 	}
 
-	// Token: 0x060058AA RID: 22698 RVA: 0x00220F0B File Offset: 0x0021F10B
+	// Token: 0x060058CA RID: 22730 RVA: 0x002221C3 File Offset: 0x002203C3
 	public PinnedBuffer(int length)
 	{
 		if (length <= 0)
@@ -36,7 +36,7 @@ public sealed class PinnedBuffer<[IsUnmanaged] T> : PinnedBuffer where T : struc
 		this.InitBuffer(new T[length], length);
 	}
 
-	// Token: 0x060058AB RID: 22699 RVA: 0x00220F31 File Offset: 0x0021F131
+	// Token: 0x060058CB RID: 22731 RVA: 0x002221E9 File Offset: 0x002203E9
 	public PinnedBuffer(T[] buffer, int length)
 	{
 		if (length <= 0)
@@ -47,7 +47,7 @@ public sealed class PinnedBuffer<[IsUnmanaged] T> : PinnedBuffer where T : struc
 		this.InitBuffer(buffer, length);
 	}
 
-	// Token: 0x060058AC RID: 22700 RVA: 0x00220F52 File Offset: 0x0021F152
+	// Token: 0x060058CC RID: 22732 RVA: 0x0022220A File Offset: 0x0022040A
 	public PinnedBuffer(MemoryPooledArray<T> pool, T[] poolArray, int length)
 	{
 		this.m_pool = pool;
@@ -55,7 +55,7 @@ public sealed class PinnedBuffer<[IsUnmanaged] T> : PinnedBuffer where T : struc
 		this.InitBuffer(poolArray, length);
 	}
 
-	// Token: 0x060058AD RID: 22701 RVA: 0x00220F70 File Offset: 0x0021F170
+	// Token: 0x060058CD RID: 22733 RVA: 0x00222228 File Offset: 0x00220428
 	[PublicizedFrom(EAccessModifier.Private)]
 	public unsafe void InitBuffer(T[] buffer, int length)
 	{
@@ -63,7 +63,7 @@ public sealed class PinnedBuffer<[IsUnmanaged] T> : PinnedBuffer where T : struc
 		this.m_length = length;
 	}
 
-	// Token: 0x060058AE RID: 22702 RVA: 0x00220F8C File Offset: 0x0021F18C
+	// Token: 0x060058CE RID: 22734 RVA: 0x00222244 File Offset: 0x00220444
 	public override void Dispose()
 	{
 		this.m_length = 0;
@@ -82,7 +82,7 @@ public sealed class PinnedBuffer<[IsUnmanaged] T> : PinnedBuffer where T : struc
 	}
 
 	// Token: 0x17000974 RID: 2420
-	// (get) Token: 0x060058AF RID: 22703 RVA: 0x00220FEC File Offset: 0x0021F1EC
+	// (get) Token: 0x060058CF RID: 22735 RVA: 0x002222A4 File Offset: 0x002204A4
 	public unsafe T* Ptr
 	{
 		get
@@ -92,7 +92,7 @@ public sealed class PinnedBuffer<[IsUnmanaged] T> : PinnedBuffer where T : struc
 	}
 
 	// Token: 0x17000975 RID: 2421
-	// (get) Token: 0x060058B0 RID: 22704 RVA: 0x00220FF4 File Offset: 0x0021F1F4
+	// (get) Token: 0x060058D0 RID: 22736 RVA: 0x002222AC File Offset: 0x002204AC
 	public int Length
 	{
 		get
@@ -101,77 +101,77 @@ public sealed class PinnedBuffer<[IsUnmanaged] T> : PinnedBuffer where T : struc
 		}
 	}
 
-	// Token: 0x060058B1 RID: 22705 RVA: 0x00220FFC File Offset: 0x0021F1FC
+	// Token: 0x060058D1 RID: 22737 RVA: 0x002222B4 File Offset: 0x002204B4
 	public PinnedBufferRef<T> AsRef()
 	{
 		return new PinnedBufferRef<T>(this.m_ptr, this.m_length);
 	}
 
-	// Token: 0x060058B2 RID: 22706 RVA: 0x0022100F File Offset: 0x0021F20F
+	// Token: 0x060058D2 RID: 22738 RVA: 0x002222C7 File Offset: 0x002204C7
 	public static implicit operator PinnedBufferRef<T>(PinnedBuffer<T> buffer)
 	{
 		return buffer.AsRef();
 	}
 
-	// Token: 0x060058B3 RID: 22707 RVA: 0x00221018 File Offset: 0x0021F218
+	// Token: 0x060058D3 RID: 22739 RVA: 0x002222D0 File Offset: 0x002204D0
 	public PinnedBufferRef<byte> AsBytes()
 	{
 		return this.AsRef().AsBytes();
 	}
 
-	// Token: 0x060058B4 RID: 22708 RVA: 0x00221033 File Offset: 0x0021F233
+	// Token: 0x060058D4 RID: 22740 RVA: 0x002222EB File Offset: 0x002204EB
 	public static implicit operator PinnedBufferRef<byte>(PinnedBuffer<T> buffer)
 	{
 		return buffer.AsBytes();
 	}
 
-	// Token: 0x060058B5 RID: 22709 RVA: 0x0022103B File Offset: 0x0021F23B
+	// Token: 0x060058D5 RID: 22741 RVA: 0x002222F3 File Offset: 0x002204F3
 	public unsafe Span<T> AsSpan()
 	{
 		return new Span<T>((void*)this.m_ptr, this.m_length);
 	}
 
-	// Token: 0x060058B6 RID: 22710 RVA: 0x0022104E File Offset: 0x0021F24E
+	// Token: 0x060058D6 RID: 22742 RVA: 0x00222306 File Offset: 0x00220506
 	public static implicit operator Span<T>(PinnedBuffer<T> buffer)
 	{
 		return buffer.AsSpan();
 	}
 
-	// Token: 0x060058B7 RID: 22711 RVA: 0x00221056 File Offset: 0x0021F256
+	// Token: 0x060058D7 RID: 22743 RVA: 0x0022230E File Offset: 0x0022050E
 	public unsafe ReadOnlySpan<T> AsReadOnlySpan()
 	{
 		return new ReadOnlySpan<T>((void*)this.m_ptr, this.m_length);
 	}
 
-	// Token: 0x060058B8 RID: 22712 RVA: 0x00221069 File Offset: 0x0021F269
+	// Token: 0x060058D8 RID: 22744 RVA: 0x00222321 File Offset: 0x00220521
 	public static implicit operator ReadOnlySpan<T>(PinnedBuffer<T> buffer)
 	{
 		return buffer.AsReadOnlySpan();
 	}
 
-	// Token: 0x060058B9 RID: 22713 RVA: 0x00221071 File Offset: 0x0021F271
+	// Token: 0x060058D9 RID: 22745 RVA: 0x00222329 File Offset: 0x00220529
 	public AtomicSafeHandleScope CreateNativeArray(out NativeArray<T> array)
 	{
 		return MeshDataUtils.CreateNativeArray<T>(this.m_ptr, this.m_length, out array);
 	}
 
-	// Token: 0x040044D8 RID: 17624
+	// Token: 0x040044E9 RID: 17641
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MemoryPooledArray<T> m_pool;
 
-	// Token: 0x040044D9 RID: 17625
+	// Token: 0x040044EA RID: 17642
 	[PublicizedFrom(EAccessModifier.Private)]
 	public T[] m_poolArray;
 
-	// Token: 0x040044DA RID: 17626
+	// Token: 0x040044EB RID: 17643
 	[PublicizedFrom(EAccessModifier.Private)]
 	public unsafe T* m_ptr;
 
-	// Token: 0x040044DB RID: 17627
+	// Token: 0x040044EC RID: 17644
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int m_length;
 
-	// Token: 0x040044DC RID: 17628
+	// Token: 0x040044ED RID: 17645
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ulong m_gcHandle;
 }

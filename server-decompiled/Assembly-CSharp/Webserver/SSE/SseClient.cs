@@ -8,10 +8,10 @@ using Webserver.UrlHandlers;
 
 namespace Webserver.SSE
 {
-	// Token: 0x02001B5A RID: 7002
+	// Token: 0x02001B6C RID: 7020
 	public class SseClient
 	{
-		// Token: 0x0600D222 RID: 53794 RVA: 0x004C213C File Offset: 0x004C033C
+		// Token: 0x0600D292 RID: 53906 RVA: 0x004C5504 File Offset: 0x004C3704
 		public SseClient(SseHandler _parent, RequestContext _context)
 		{
 			this.parent = _parent;
@@ -22,7 +22,7 @@ namespace Webserver.SSE
 			this.response.OutputStream.Flush();
 		}
 
-		// Token: 0x0600D223 RID: 53795 RVA: 0x004C21B0 File Offset: 0x004C03B0
+		// Token: 0x0600D293 RID: 53907 RVA: 0x004C5578 File Offset: 0x004C3778
 		public ESseClientWriteResult Write(byte[] _bytes, int _bytesToSend)
 		{
 			SpaceWizards.HttpListener.HttpListenerResponse httpListenerResponse = this.response;
@@ -55,14 +55,13 @@ namespace Webserver.SSE
 					}
 					else
 					{
-						Log.Error("[Web] [SSE] SocketError (" + ex2.SocketErrorCode.ToStringCached<SocketError>() + ") while trying to write", new object[] { true });
+						Log.Error("[Web] [SSE] SocketError (" + ex2.SocketErrorCode.ToStringCached<SocketError>() + ") while trying to write");
 						esseClientWriteResult = ESseClientWriteResult.Error;
 					}
 				}
 				else
 				{
-					Log.Error("[Web] [SSE] IOException while trying to write:", new object[] { true });
-					Log.Exception(ex);
+					Log.Exception(ex, "[Web] [SSE] IOException while trying to write:", "WebServer", new SdtdErrorCodes?(SdtdErrorCodes.NetworkIOError));
 					esseClientWriteResult = ESseClientWriteResult.Error;
 				}
 			}
@@ -70,14 +69,13 @@ namespace Webserver.SSE
 			{
 				this.parent.ClientClosed(this);
 				httpListenerResponse.Close();
-				Log.Error("[Web] [SSE] Exception while trying to write:", new object[] { true });
-				Log.Exception(ex3);
+				Log.Exception(ex3, "[Web] [SSE] Exception while trying to write:", "WebServer", new SdtdErrorCodes?(SdtdErrorCodes.NetworkIOError));
 				esseClientWriteResult = ESseClientWriteResult.Error;
 			}
 			return esseClientWriteResult;
 		}
 
-		// Token: 0x0600D224 RID: 53796 RVA: 0x004C22FC File Offset: 0x004C04FC
+		// Token: 0x0600D294 RID: 53908 RVA: 0x004C56A4 File Offset: 0x004C38A4
 		public void HandleKeepAlive()
 		{
 			DateTime now = DateTime.Now;
@@ -89,26 +87,26 @@ namespace Webserver.SSE
 			this.lastMessageSent = now;
 		}
 
-		// Token: 0x04009F7E RID: 40830
+		// Token: 0x04009FE9 RID: 40937
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int keepAliveIntervalSeconds = 10;
 
-		// Token: 0x04009F7F RID: 40831
+		// Token: 0x04009FEA RID: 40938
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] keepAliveData = Encoding.UTF8.GetBytes(": KeepAlive\n\n");
 
-		// Token: 0x04009F80 RID: 40832
+		// Token: 0x04009FEB RID: 40939
 		public readonly IPEndPoint RemoteEndpoint;
 
-		// Token: 0x04009F81 RID: 40833
+		// Token: 0x04009FEC RID: 40940
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly SseHandler parent;
 
-		// Token: 0x04009F82 RID: 40834
+		// Token: 0x04009FED RID: 40941
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly SpaceWizards.HttpListener.HttpListenerResponse response;
 
-		// Token: 0x04009F83 RID: 40835
+		// Token: 0x04009FEE RID: 40942
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DateTime lastMessageSent = DateTime.Now;
 	}

@@ -2,21 +2,21 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020010A8 RID: 4264
+// Token: 0x020010AA RID: 4266
 [Preserve]
 public class XUiC_Toolbelt : XUiC_ItemStackGrid
 {
-	// Token: 0x17000FE9 RID: 4073
-	// (get) Token: 0x06008709 RID: 34569 RVA: 0x003392AA File Offset: 0x003374AA
-	// (set) Token: 0x0600870A RID: 34570 RVA: 0x003392B2 File Offset: 0x003374B2
+	// Token: 0x17000FEC RID: 4076
+	// (get) Token: 0x0600872F RID: 34607 RVA: 0x0033ABEA File Offset: 0x00338DEA
+	// (set) Token: 0x06008730 RID: 34608 RVA: 0x0033ABF2 File Offset: 0x00338DF2
 	public int CurrentPage
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x17000FEA RID: 4074
-	// (get) Token: 0x0600870B RID: 34571 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x17000FED RID: 4077
+	// (get) Token: 0x06008731 RID: 34609 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override XUiC_ItemStack.StackLocationTypes StackLocation
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -26,7 +26,7 @@ public class XUiC_Toolbelt : XUiC_ItemStackGrid
 		}
 	}
 
-	// Token: 0x0600870C RID: 34572 RVA: 0x003392BC File Offset: 0x003374BC
+	// Token: 0x06008732 RID: 34610 RVA: 0x0033ABFC File Offset: 0x00338DFC
 	public override void Init()
 	{
 		base.Init();
@@ -43,7 +43,7 @@ public class XUiC_Toolbelt : XUiC_ItemStackGrid
 		}
 	}
 
-	// Token: 0x0600870D RID: 34573 RVA: 0x00339324 File Offset: 0x00337524
+	// Token: 0x06008733 RID: 34611 RVA: 0x0033AC64 File Offset: 0x00338E64
 	public override ItemStack[] GetSlots()
 	{
 		ItemStack[] toolbeltItemStacks = this.xui.PlayerInventory.GetToolbeltItemStacks();
@@ -58,7 +58,7 @@ public class XUiC_Toolbelt : XUiC_ItemStackGrid
 		return array;
 	}
 
-	// Token: 0x0600870E RID: 34574 RVA: 0x00339394 File Offset: 0x00337594
+	// Token: 0x06008734 RID: 34612 RVA: 0x0033ACD4 File Offset: 0x00338ED4
 	public override void Update(float _dt)
 	{
 		if (!XUi.IsGameRunning())
@@ -122,7 +122,7 @@ public class XUiC_Toolbelt : XUiC_ItemStackGrid
 		base.Update(_dt);
 	}
 
-	// Token: 0x0600870F RID: 34575 RVA: 0x003394FC File Offset: 0x003376FC
+	// Token: 0x06008735 RID: 34613 RVA: 0x0033AE3C File Offset: 0x0033903C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void UpdateBackend(ItemStack[] stackList)
 	{
@@ -137,7 +137,7 @@ public class XUiC_Toolbelt : XUiC_ItemStackGrid
 		this.xui.PlayerInventory.SetToolbeltItemStacks(toolbeltItemStacks);
 	}
 
-	// Token: 0x06008710 RID: 34576 RVA: 0x00339554 File Offset: 0x00337754
+	// Token: 0x06008736 RID: 34614 RVA: 0x0033AE94 File Offset: 0x00339094
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void SetStacks(ItemStack[] stackList)
 	{
@@ -153,7 +153,7 @@ public class XUiC_Toolbelt : XUiC_ItemStackGrid
 		}
 	}
 
-	// Token: 0x06008711 RID: 34577 RVA: 0x003395A4 File Offset: 0x003377A4
+	// Token: 0x06008737 RID: 34615 RVA: 0x0033AEE4 File Offset: 0x003390E4
 	public bool AddItemToCurrentPage(ItemStack itemStack)
 	{
 		XUiC_ItemStack[] itemControllers = this.itemControllers;
@@ -162,7 +162,7 @@ public class XUiC_Toolbelt : XUiC_ItemStackGrid
 		return num > 0 && this.xui.PlayerInventory.Toolbelt.AddItem(itemStack, this.CurrentPage * num, num, out num2);
 	}
 
-	// Token: 0x06008712 RID: 34578 RVA: 0x003395E8 File Offset: 0x003377E8
+	// Token: 0x06008738 RID: 34616 RVA: 0x0033AF28 File Offset: 0x00339128
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool TryAbsoluteToView(int absIdx, out int viewIdx)
 	{
@@ -176,7 +176,7 @@ public class XUiC_Toolbelt : XUiC_ItemStackGrid
 		return viewIdx >= 0 && viewIdx < this.itemControllers.Length;
 	}
 
-	// Token: 0x06008713 RID: 34579 RVA: 0x00339634 File Offset: 0x00337834
+	// Token: 0x06008739 RID: 34617 RVA: 0x0033AF74 File Offset: 0x00339174
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool TryViewToAbsolute(int viewIdx, int page, out int absIdx)
 	{
@@ -190,7 +190,7 @@ public class XUiC_Toolbelt : XUiC_ItemStackGrid
 		return absIdx >= 0;
 	}
 
-	// Token: 0x06008714 RID: 34580 RVA: 0x00339678 File Offset: 0x00337878
+	// Token: 0x0600873A RID: 34618 RVA: 0x0033AFB8 File Offset: 0x003391B8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateQuickSwap()
 	{
@@ -202,7 +202,7 @@ public class XUiC_Toolbelt : XUiC_ItemStackGrid
 		}
 	}
 
-	// Token: 0x06008715 RID: 34581 RVA: 0x003396CC File Offset: 0x003378CC
+	// Token: 0x0600873B RID: 34619 RVA: 0x0033B00C File Offset: 0x0033920C
 	public void GoToPage(int newPage, bool persistFocus = false)
 	{
 		if (newPage == this.CurrentPage || newPage < 0 || newPage >= ToolbeltConfig.CurrentConfig.PageCount)
@@ -231,21 +231,21 @@ public class XUiC_Toolbelt : XUiC_ItemStackGrid
 		}
 	}
 
-	// Token: 0x06008716 RID: 34582 RVA: 0x00339791 File Offset: 0x00337991
+	// Token: 0x0600873C RID: 34620 RVA: 0x0033B0D1 File Offset: 0x003392D1
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnToolbeltPrev_OnPress(XUiController _sender, int _mouseButton)
 	{
 		this.PrevPage();
 	}
 
-	// Token: 0x06008717 RID: 34583 RVA: 0x00339799 File Offset: 0x00337999
+	// Token: 0x0600873D RID: 34621 RVA: 0x0033B0D9 File Offset: 0x003392D9
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnToolbeltNext_OnPress(XUiController _sender, int _mouseButton)
 	{
 		this.NextPage();
 	}
 
-	// Token: 0x06008718 RID: 34584 RVA: 0x003397A4 File Offset: 0x003379A4
+	// Token: 0x0600873E RID: 34622 RVA: 0x0033B0E4 File Offset: 0x003392E4
 	public void PrevPage()
 	{
 		if (ToolbeltConfig.CurrentConfig.PageCount <= 0)
@@ -256,7 +256,7 @@ public class XUiC_Toolbelt : XUiC_ItemStackGrid
 		this.GoToPage(num, true);
 	}
 
-	// Token: 0x06008719 RID: 34585 RVA: 0x003397E8 File Offset: 0x003379E8
+	// Token: 0x0600873F RID: 34623 RVA: 0x0033B128 File Offset: 0x00339328
 	public void NextPage()
 	{
 		if (ToolbeltConfig.CurrentConfig.PageCount <= 0)
@@ -267,7 +267,7 @@ public class XUiC_Toolbelt : XUiC_ItemStackGrid
 		this.GoToPage(num, true);
 	}
 
-	// Token: 0x0600871A RID: 34586 RVA: 0x00339820 File Offset: 0x00337A20
+	// Token: 0x06008740 RID: 34624 RVA: 0x0033B160 File Offset: 0x00339360
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -282,7 +282,7 @@ public class XUiC_Toolbelt : XUiC_ItemStackGrid
 		this.xui.playerUI.windowManager.Open(this.xui.DragAndDropWindow.WindowGroup, false);
 	}
 
-	// Token: 0x0600871B RID: 34587 RVA: 0x002C9B82 File Offset: 0x002C7D82
+	// Token: 0x06008741 RID: 34625 RVA: 0x002CB152 File Offset: 0x002C9352
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PlayerInventory_OnToolbeltItemsChanged()
 	{
@@ -290,7 +290,7 @@ public class XUiC_Toolbelt : XUiC_ItemStackGrid
 		this.IsDirty = true;
 	}
 
-	// Token: 0x0600871C RID: 34588 RVA: 0x003398B4 File Offset: 0x00337AB4
+	// Token: 0x06008742 RID: 34626 RVA: 0x0033B1F4 File Offset: 0x003393F4
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -305,7 +305,7 @@ public class XUiC_Toolbelt : XUiC_ItemStackGrid
 		}
 	}
 
-	// Token: 0x0600871D RID: 34589 RVA: 0x00339930 File Offset: 0x00337B30
+	// Token: 0x06008743 RID: 34627 RVA: 0x0033B270 File Offset: 0x00339470
 	public int ResolveShortcutSlot(int key, bool shiftPressed)
 	{
 		if (key < 0)
@@ -320,7 +320,7 @@ public class XUiC_Toolbelt : XUiC_ItemStackGrid
 		return num + this.CurrentPage * ToolbeltConfig.CurrentConfig.BarsPerPage * ToolbeltConfig.CurrentConfig.SlotsPerBar;
 	}
 
-	// Token: 0x0600871E RID: 34590 RVA: 0x00339984 File Offset: 0x00337B84
+	// Token: 0x06008744 RID: 34628 RVA: 0x0033B2C4 File Offset: 0x003394C4
 	public int WrapFocusWithinPage(int currentFocus, int direction)
 	{
 		XUiC_ItemStack[] itemControllers = this.itemControllers;
@@ -343,7 +343,7 @@ public class XUiC_Toolbelt : XUiC_ItemStackGrid
 		return num4;
 	}
 
-	// Token: 0x0600871F RID: 34591 RVA: 0x003399CC File Offset: 0x00337BCC
+	// Token: 0x06008745 RID: 34629 RVA: 0x0033B30C File Offset: 0x0033950C
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public bool TryGetSlotControl(int slotIdx, out XUiC_ItemStack itemStack)
 	{
@@ -357,7 +357,7 @@ public class XUiC_Toolbelt : XUiC_ItemStackGrid
 		return false;
 	}
 
-	// Token: 0x06008720 RID: 34592 RVA: 0x003399F4 File Offset: 0x00337BF4
+	// Token: 0x06008746 RID: 34630 RVA: 0x0033B334 File Offset: 0x00339534
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -384,22 +384,22 @@ public class XUiC_Toolbelt : XUiC_ItemStackGrid
 		return true;
 	}
 
-	// Token: 0x04006462 RID: 25698
+	// Token: 0x04006477 RID: 25719
 	public static string ID = "";
 
-	// Token: 0x04006463 RID: 25699
+	// Token: 0x04006478 RID: 25720
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int currentHoldingIndex;
 
-	// Token: 0x04006464 RID: 25700
+	// Token: 0x04006479 RID: 25721
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int lastActionSlot;
 
-	// Token: 0x04006465 RID: 25701
+	// Token: 0x0400647A RID: 25722
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool lastActionRunning;
 
-	// Token: 0x04006466 RID: 25702
+	// Token: 0x0400647B RID: 25723
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float updateTime;
 }

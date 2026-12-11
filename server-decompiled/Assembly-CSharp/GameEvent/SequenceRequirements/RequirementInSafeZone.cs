@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceRequirements
 {
-	// Token: 0x02001993 RID: 6547
+	// Token: 0x020019A5 RID: 6565
 	[Preserve]
 	public class RequirementInSafeZone : BaseRequirement
 	{
-		// Token: 0x0600C98B RID: 51595 RVA: 0x004993E4 File Offset: 0x004975E4
+		// Token: 0x0600C9FB RID: 51707 RVA: 0x0049C6C0 File Offset: 0x0049A8C0
 		public override bool CanPerform(Entity target)
 		{
 			if (!GameManager.Instance.World.CanPlaceBlockAt(new Vector3i((target == null) ? this.Owner.TargetPosition : target.position), null, false))
@@ -17,7 +17,7 @@ namespace GameEvent.SequenceRequirements
 			return this.Invert;
 		}
 
-		// Token: 0x0600C98C RID: 51596 RVA: 0x00499435 File Offset: 0x00497635
+		// Token: 0x0600C9FC RID: 51708 RVA: 0x0049C711 File Offset: 0x0049A911
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseRequirement CloneChildSettings()
 		{

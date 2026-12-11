@@ -7,15 +7,15 @@ using UnityEngine;
 
 namespace Platform
 {
-	// Token: 0x02001C2B RID: 7211
+	// Token: 0x02001C3D RID: 7229
 	public interface IPlatformApplication
 	{
-		// Token: 0x17001B1E RID: 6942
-		// (get) Token: 0x0600D645 RID: 54853
+		// Token: 0x17001B34 RID: 6964
+		// (get) Token: 0x0600D6B7 RID: 54967
 		Resolution[] SupportedResolutions { get; }
 
-		// Token: 0x17001B1F RID: 6943
-		// (get) Token: 0x0600D646 RID: 54854
+		// Token: 0x17001B35 RID: 6965
+		// (get) Token: 0x0600D6B8 RID: 54968
 		[TupleElementNames(new string[] { "width", "height", "fullScreenMode" })]
 		ValueTuple<int, int, FullScreenMode> ScreenOptions
 		{
@@ -23,23 +23,23 @@ namespace Platform
 			get;
 		}
 
-		// Token: 0x0600D647 RID: 54855
+		// Token: 0x0600D6B9 RID: 54969
 		void SetResolution(int width, int height, FullScreenMode fullscreen);
 
-		// Token: 0x17001B20 RID: 6944
-		// (get) Token: 0x0600D648 RID: 54856
+		// Token: 0x17001B36 RID: 6966
+		// (get) Token: 0x0600D6BA RID: 54970
 		string temporaryCachePath { get; }
 
-		// Token: 0x0600D649 RID: 54857
+		// Token: 0x0600D6BB RID: 54971
 		void RestartProcess(params string[] argv);
 
-		// Token: 0x0600D64A RID: 54858 RVA: 0x004D0354 File Offset: 0x004CE554
+		// Token: 0x0600D6BC RID: 54972 RVA: 0x004D37D0 File Offset: 0x004D19D0
 		public static IPlatformApplication Create()
 		{
 			return new PlatformApplicationStandalone();
 		}
 
-		// Token: 0x0600D64B RID: 54859 RVA: 0x004D035B File Offset: 0x004CE55B
+		// Token: 0x0600D6BD RID: 54973 RVA: 0x004D37D7 File Offset: 0x004D19D7
 		public static string JoinAndEscapeArgv(params string[] args)
 		{
 			if (args != null)
@@ -49,7 +49,7 @@ namespace Platform
 			return null;
 		}
 
-		// Token: 0x0600D64C RID: 54860 RVA: 0x004D037C File Offset: 0x004CE57C
+		// Token: 0x0600D6BE RID: 54974 RVA: 0x004D37F8 File Offset: 0x004D19F8
 		public static string EscapeArg(string arg)
 		{
 			if (arg.Length > 0 && arg.AsSpan().IndexOfAny<char>(" \t\n\v\"") < 0)
@@ -93,20 +93,20 @@ namespace Platform
 			return stringBuilder.ToString();
 		}
 
-		// Token: 0x0600D64D RID: 54861 RVA: 0x004D045C File Offset: 0x004CE65C
+		// Token: 0x0600D6BF RID: 54975 RVA: 0x004D38D8 File Offset: 0x004D1AD8
 		RefreshRate GetCurrentRefreshRate()
 		{
 			return Screen.currentResolution.refreshRateRatio;
 		}
 
-		// Token: 0x0600D64E RID: 54862 RVA: 0x004D0476 File Offset: 0x004CE676
+		// Token: 0x0600D6C0 RID: 54976 RVA: 0x004D38F2 File Offset: 0x004D1AF2
 		Resolution GetCurrentResolution()
 		{
 			return Screen.currentResolution;
 		}
 
-		// Token: 0x17001B21 RID: 6945
-		// (get) Token: 0x0600D64F RID: 54863 RVA: 0x004D047D File Offset: 0x004CE67D
+		// Token: 0x17001B37 RID: 6967
+		// (get) Token: 0x0600D6C1 RID: 54977 RVA: 0x004D38F9 File Offset: 0x004D1AF9
 		EnumGamePrefs VSyncCountPref
 		{
 			get

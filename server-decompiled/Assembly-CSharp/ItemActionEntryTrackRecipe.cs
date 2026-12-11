@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000D84 RID: 3460
+// Token: 0x02000D85 RID: 3461
 [Preserve]
 public class ItemActionEntryTrackRecipe : BaseItemActionEntry
 {
-	// Token: 0x06006865 RID: 26725 RVA: 0x002973A0 File Offset: 0x002955A0
+	// Token: 0x06006887 RID: 26759 RVA: 0x00298814 File Offset: 0x00296A14
 	public ItemActionEntryTrackRecipe(XUiController _controller, int _craftingTier)
 		: base(_controller, "lblContextActionTrack", "ui_game_symbol_compass", BaseItemActionEntry.GamepadShortCut.DPadLeft, "crafting/craft_click_craft", "ui/ui_denied")
 	{
@@ -14,7 +14,7 @@ public class ItemActionEntryTrackRecipe : BaseItemActionEntry
 		this.selectedCraftingTier = _craftingTier;
 	}
 
-	// Token: 0x06006866 RID: 26726 RVA: 0x002973EC File Offset: 0x002955EC
+	// Token: 0x06006888 RID: 26760 RVA: 0x00298860 File Offset: 0x00296A60
 	public override void OnActivated()
 	{
 		Recipe recipe = ((XUiC_RecipeEntry)base.ItemController).Recipe;
@@ -36,7 +36,7 @@ public class ItemActionEntryTrackRecipe : BaseItemActionEntry
 		xui.Recipes.ResetToPreviousTracked(entityPlayer);
 	}
 
-	// Token: 0x04005071 RID: 20593
+	// Token: 0x04005084 RID: 20612
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly int selectedCraftingTier;
 }

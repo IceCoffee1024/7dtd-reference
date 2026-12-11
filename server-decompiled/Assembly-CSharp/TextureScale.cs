@@ -2,22 +2,22 @@
 using System.Threading;
 using UnityEngine;
 
-// Token: 0x020014FC RID: 5372
+// Token: 0x02001501 RID: 5377
 public class TextureScale
 {
-	// Token: 0x0600A818 RID: 43032 RVA: 0x003E94FA File Offset: 0x003E76FA
+	// Token: 0x0600A851 RID: 43089 RVA: 0x003EBC76 File Offset: 0x003E9E76
 	public static void Point(Texture2D tex, int newWidth, int newHeight)
 	{
 		TextureScale.ThreadedScale(tex, newWidth, newHeight, false);
 	}
 
-	// Token: 0x0600A819 RID: 43033 RVA: 0x003E9505 File Offset: 0x003E7705
+	// Token: 0x0600A852 RID: 43090 RVA: 0x003EBC81 File Offset: 0x003E9E81
 	public static void Bilinear(Texture2D tex, int newWidth, int newHeight)
 	{
 		TextureScale.ThreadedScale(tex, newWidth, newHeight, true);
 	}
 
-	// Token: 0x0600A81A RID: 43034 RVA: 0x003E9510 File Offset: 0x003E7710
+	// Token: 0x0600A853 RID: 43091 RVA: 0x003EBC8C File Offset: 0x003E9E8C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ThreadedScale(Texture2D tex, int newWidth, int newHeight, bool useBilinear)
 	{
@@ -95,7 +95,7 @@ public class TextureScale
 		tex.Apply();
 	}
 
-	// Token: 0x0600A81B RID: 43035 RVA: 0x003E96D0 File Offset: 0x003E78D0
+	// Token: 0x0600A854 RID: 43092 RVA: 0x003EBE4C File Offset: 0x003EA04C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void BilinearScale(object obj)
 	{
@@ -118,7 +118,7 @@ public class TextureScale
 		TextureScale.mutex.ReleaseMutex();
 	}
 
-	// Token: 0x0600A81C RID: 43036 RVA: 0x003E97F4 File Offset: 0x003E79F4
+	// Token: 0x0600A855 RID: 43093 RVA: 0x003EBF70 File Offset: 0x003EA170
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void PointScale(object obj)
 	{
@@ -137,59 +137,59 @@ public class TextureScale
 		TextureScale.mutex.ReleaseMutex();
 	}
 
-	// Token: 0x0600A81D RID: 43037 RVA: 0x003E9890 File Offset: 0x003E7A90
+	// Token: 0x0600A856 RID: 43094 RVA: 0x003EC00C File Offset: 0x003EA20C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Color ColorLerpUnclamped(Color c1, Color c2, float value)
 	{
 		return new Color(c1.r + (c2.r - c1.r) * value, c1.g + (c2.g - c1.g) * value, c1.b + (c2.b - c1.b) * value, c1.a + (c2.a - c1.a) * value);
 	}
 
-	// Token: 0x04007CCF RID: 31951
+	// Token: 0x04007CF3 RID: 31987
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Color[] texColors;
 
-	// Token: 0x04007CD0 RID: 31952
+	// Token: 0x04007CF4 RID: 31988
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Color[] newColors;
 
-	// Token: 0x04007CD1 RID: 31953
+	// Token: 0x04007CF5 RID: 31989
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int w;
 
-	// Token: 0x04007CD2 RID: 31954
+	// Token: 0x04007CF6 RID: 31990
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float ratioX;
 
-	// Token: 0x04007CD3 RID: 31955
+	// Token: 0x04007CF7 RID: 31991
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float ratioY;
 
-	// Token: 0x04007CD4 RID: 31956
+	// Token: 0x04007CF8 RID: 31992
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int w2;
 
-	// Token: 0x04007CD5 RID: 31957
+	// Token: 0x04007CF9 RID: 31993
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int finishCount;
 
-	// Token: 0x04007CD6 RID: 31958
+	// Token: 0x04007CFA RID: 31994
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Mutex mutex;
 
-	// Token: 0x020014FD RID: 5373
+	// Token: 0x02001502 RID: 5378
 	public class ThreadData
 	{
-		// Token: 0x0600A81F RID: 43039 RVA: 0x003E98FA File Offset: 0x003E7AFA
+		// Token: 0x0600A858 RID: 43096 RVA: 0x003EC076 File Offset: 0x003EA276
 		public ThreadData(int s, int e)
 		{
 			this.start = s;
 			this.end = e;
 		}
 
-		// Token: 0x04007CD7 RID: 31959
+		// Token: 0x04007CFB RID: 31995
 		public int start;
 
-		// Token: 0x04007CD8 RID: 31960
+		// Token: 0x04007CFC RID: 31996
 		public int end;
 	}
 }

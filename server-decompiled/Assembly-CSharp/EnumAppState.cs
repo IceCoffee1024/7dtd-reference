@@ -1,18 +1,18 @@
 ﻿using System;
 
-// Token: 0x020011C9 RID: 4553
+// Token: 0x020011CE RID: 4558
 public enum EnumAppState
 {
-	// Token: 0x04006B3D RID: 27453
+	// Token: 0x04006B58 RID: 27480
 	EmptyState,
-	// Token: 0x04006B3E RID: 27454
+	// Token: 0x04006B59 RID: 27481
 	BootingState,
-	// Token: 0x04006B3F RID: 27455
+	// Token: 0x04006B5A RID: 27482
 	MainMenuState,
-	// Token: 0x04006B40 RID: 27456
+	// Token: 0x04006B5B RID: 27483
 	LoadingState,
-	// Token: 0x04006B41 RID: 27457
+	// Token: 0x04006B5C RID: 27484
 	InGameState,
-	// Token: 0x04006B42 RID: 27458
+	// Token: 0x04006B5D RID: 27485
 	UnloadingState
 }

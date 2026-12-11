@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 
-// Token: 0x02001134 RID: 4404
+// Token: 0x02001137 RID: 4407
 public class ParsingMethodCache
 {
-	// Token: 0x1700104E RID: 4174
-	// (get) Token: 0x06008B28 RID: 35624 RVA: 0x0035160D File Offset: 0x0034F80D
+	// Token: 0x17001051 RID: 4177
+	// (get) Token: 0x06008B51 RID: 35665 RVA: 0x00353075 File Offset: 0x00351275
 	public static ParsingMethodCache Instance
 	{
 		get
@@ -21,7 +21,7 @@ public class ParsingMethodCache
 		}
 	}
 
-	// Token: 0x06008B29 RID: 35625 RVA: 0x00351624 File Offset: 0x0034F824
+	// Token: 0x06008B52 RID: 35666 RVA: 0x0035308C File Offset: 0x0035128C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ParsingMethodCache()
 	{
@@ -29,7 +29,7 @@ public class ParsingMethodCache
 		ReflectionHelpers.FindTypesWithAttribute<XuiXmlAttributeConvertersClassAttribute>(new Action<Type, bool, XuiXmlAttributeConvertersClassAttribute>(this.<.ctor>g__TypeFoundCallback|11_0), true);
 	}
 
-	// Token: 0x06008B2A RID: 35626 RVA: 0x003516A0 File Offset: 0x0034F8A0
+	// Token: 0x06008B53 RID: 35667 RVA: 0x00353108 File Offset: 0x00351308
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ParsingMethodCache.ParsingMethodTypeCache getCacheForType(Type _type)
 	{
@@ -44,7 +44,7 @@ public class ParsingMethodCache
 		return parsingMethodTypeCache;
 	}
 
-	// Token: 0x06008B2B RID: 35627 RVA: 0x003516EC File Offset: 0x0034F8EC
+	// Token: 0x06008B54 RID: 35668 RVA: 0x00353154 File Offset: 0x00351354
 	public void RegisterCustomParsingMethod(string _attributeName, MethodInfo _method)
 	{
 		if (string.IsNullOrEmpty(_attributeName))
@@ -113,13 +113,13 @@ public class ParsingMethodCache
 		}
 	}
 
-	// Token: 0x06008B2C RID: 35628 RVA: 0x00351889 File Offset: 0x0034FA89
+	// Token: 0x06008B55 RID: 35669 RVA: 0x003532F1 File Offset: 0x003514F1
 	public bool TryGetParsingDelegate(IXUiElement _target, string _attributeName, out ParsingMethodCache.ParsingMethodData _parsingDelegate)
 	{
 		return this.getCacheForType(_target.GetType()).TryGetParsingDelegate(_attributeName, out _parsingDelegate);
 	}
 
-	// Token: 0x06008B2D RID: 35629 RVA: 0x003518A0 File Offset: 0x0034FAA0
+	// Token: 0x06008B56 RID: 35670 RVA: 0x00353308 File Offset: 0x00351508
 	public bool TryParseDirect(IXUiElement _target, string _attributeName, string _value)
 	{
 		ParsingMethodCache.ParsingMethodData parsingMethodData;
@@ -147,7 +147,7 @@ public class ParsingMethodCache
 		}
 		catch (Exception ex)
 		{
-			Log.Error(string.Concat(new string[]
+			Log.Exception(ex, string.Concat(new string[]
 			{
 				"[XUi] Can not parse input ('",
 				_value,
@@ -158,13 +158,12 @@ public class ParsingMethodCache
 				"' on ",
 				_target.GetType().FullName,
 				": Conversion to target type failed"
-			}));
-			Log.Exception(ex);
+			}), "Engine.XUi", new SdtdErrorCodes?(SdtdErrorCodes.XUiParseError));
 		}
 		return true;
 	}
 
-	// Token: 0x06008B2E RID: 35630 RVA: 0x0035199C File Offset: 0x0034FB9C
+	// Token: 0x06008B57 RID: 35671 RVA: 0x0035340C File Offset: 0x0035160C
 	public bool TryGetTypeConverterFromString(Type _outputType, out XuiParsingConverterFromStringDelegate _converterDelegate)
 	{
 		if (this.convertersFromString.TryGetValue(_outputType, out _converterDelegate))
@@ -184,7 +183,7 @@ public class ParsingMethodCache
 		return true;
 	}
 
-	// Token: 0x06008B2F RID: 35631 RVA: 0x003519F4 File Offset: 0x0034FBF4
+	// Token: 0x06008B58 RID: 35672 RVA: 0x00353464 File Offset: 0x00351664
 	public bool TryGetTypeConverterFromType(Type _outputType, Type _inputType, out XuiParsingConverterTypeToTypeDelegate _converterDelegate)
 	{
 		Dictionary<Type, XuiParsingConverterTypeToTypeDelegate> dictionary;
@@ -196,13 +195,13 @@ public class ParsingMethodCache
 		return dictionary.TryGetValue(_inputType, out _converterDelegate);
 	}
 
-	// Token: 0x06008B30 RID: 35632 RVA: 0x00351A1E File Offset: 0x0034FC1E
+	// Token: 0x06008B59 RID: 35673 RVA: 0x0035348E File Offset: 0x0035168E
 	public void LogInitTotal()
 	{
 		Log.Out(string.Format("[XUi] ParsingMethodCache total init time: {0:F3} ms", (float)this.mswInit.ElapsedMicroseconds / 1000f));
 	}
 
-	// Token: 0x06008B31 RID: 35633 RVA: 0x00351A46 File Offset: 0x0034FC46
+	// Token: 0x06008B5A RID: 35674 RVA: 0x003534B6 File Offset: 0x003516B6
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static object boxBool(bool _value)
 	{
@@ -213,7 +212,7 @@ public class ParsingMethodCache
 		return ParsingMethodCache.boxedTrue;
 	}
 
-	// Token: 0x06008B32 RID: 35634 RVA: 0x00351A58 File Offset: 0x0034FC58
+	// Token: 0x06008B5B RID: 35675 RVA: 0x003534C8 File Offset: 0x003516C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool tryGetParsingObjectDelegate(MethodInfo _method, out XuiParsingDelegate _func, out Type _inputType)
 	{
@@ -249,7 +248,7 @@ public class ParsingMethodCache
 		return true;
 	}
 
-	// Token: 0x06008B33 RID: 35635 RVA: 0x00351B9C File Offset: 0x0034FD9C
+	// Token: 0x06008B5C RID: 35676 RVA: 0x0035360C File Offset: 0x0035180C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool tryGetParsingConverterFromStringDelegate(MethodInfo _method, out XuiParsingConverterFromStringDelegate _func, out Type _outputType)
 	{
@@ -315,7 +314,7 @@ public class ParsingMethodCache
 		return true;
 	}
 
-	// Token: 0x06008B34 RID: 35636 RVA: 0x00351D60 File Offset: 0x0034FF60
+	// Token: 0x06008B5D RID: 35677 RVA: 0x003537D0 File Offset: 0x003519D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool tryGetParsingConverterTypeToTypeDelegate(MethodInfo _method, out XuiParsingConverterTypeToTypeDelegate _func, out Type _outputType, out Type _inputType)
 	{
@@ -371,7 +370,7 @@ public class ParsingMethodCache
 		return true;
 	}
 
-	// Token: 0x06008B36 RID: 35638 RVA: 0x00351EF2 File Offset: 0x003500F2
+	// Token: 0x06008B5F RID: 35679 RVA: 0x00353962 File Offset: 0x00351B62
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void <.ctor>g__TypeFoundCallback|11_0(Type _type, bool _hasMultiple, XuiXmlAttributeConvertersClassAttribute _xmlParsingConvertersClassAttribute)
@@ -379,7 +378,7 @@ public class ParsingMethodCache
 		ReflectionHelpers.GetMethodsWithAttribute<XuiXmlAttributeConverterAttribute>(_type, new Action<MethodInfo, bool, XuiXmlAttributeConverterAttribute>(this.<.ctor>g__MethodFoundCallback|11_1), true, false, true);
 	}
 
-	// Token: 0x06008B37 RID: 35639 RVA: 0x00351F0C File Offset: 0x0035010C
+	// Token: 0x06008B60 RID: 35680 RVA: 0x0035397C File Offset: 0x00351B7C
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void <.ctor>g__MethodFoundCallback|11_1(MethodInfo _method, bool _hasMultiple, XuiXmlAttributeConverterAttribute _xmlParsingConverterAttribute)
@@ -421,7 +420,7 @@ public class ParsingMethodCache
 		this.convertersFromString[type3] = xuiParsingConverterFromStringDelegate;
 	}
 
-	// Token: 0x06008B38 RID: 35640 RVA: 0x00351FF5 File Offset: 0x003501F5
+	// Token: 0x06008B61 RID: 35681 RVA: 0x00353A65 File Offset: 0x00351C65
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static XuiParsingDelegate <tryGetParsingObjectDelegate>g__GetParsingObjectDelegateCore|22_0<TInstance, TValue>(MethodInfo _methodInner) where TInstance : class
@@ -433,7 +432,7 @@ public class ParsingMethodCache
 		};
 	}
 
-	// Token: 0x06008B39 RID: 35641 RVA: 0x00352024 File Offset: 0x00350224
+	// Token: 0x06008B62 RID: 35682 RVA: 0x00353A94 File Offset: 0x00351C94
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static XuiParsingConverterFromStringDelegate <tryGetParsingConverterFromStringDelegate>g__GetParsingConverterDelegateCore|23_0<TValue>(MethodInfo _methodInner)
@@ -469,7 +468,7 @@ public class ParsingMethodCache
 		};
 	}
 
-	// Token: 0x06008B3A RID: 35642 RVA: 0x003520C4 File Offset: 0x003502C4
+	// Token: 0x06008B63 RID: 35683 RVA: 0x00353B34 File Offset: 0x00351D34
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static XuiParsingConverterTypeToTypeDelegate <tryGetParsingConverterTypeToTypeDelegate>g__GetParsingConverterDelegateCore|25_0<TOutput, TInput>(MethodInfo _methodInner)
@@ -505,47 +504,47 @@ public class ParsingMethodCache
 		};
 	}
 
-	// Token: 0x04006754 RID: 26452
+	// Token: 0x0400676A RID: 26474
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly MicroStopwatch mswInit = new MicroStopwatch(false);
 
-	// Token: 0x04006755 RID: 26453
+	// Token: 0x0400676B RID: 26475
 	[TupleElementNames(new string[] { "func", "inputType" })]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<Type, Dictionary<string, ValueTuple<XuiParsingDelegate, Type>>> customParsingDelegates = new Dictionary<Type, Dictionary<string, ValueTuple<XuiParsingDelegate, Type>>>();
 
-	// Token: 0x04006756 RID: 26454
+	// Token: 0x0400676C RID: 26476
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<Type, ParsingMethodCache.ParsingMethodTypeCache> cachePerType = new Dictionary<Type, ParsingMethodCache.ParsingMethodTypeCache>();
 
-	// Token: 0x04006757 RID: 26455
+	// Token: 0x0400676D RID: 26477
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<Type, XuiParsingConverterFromStringDelegate> convertersFromString = new Dictionary<Type, XuiParsingConverterFromStringDelegate>();
 
-	// Token: 0x04006758 RID: 26456
+	// Token: 0x0400676E RID: 26478
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<Type, Dictionary<Type, XuiParsingConverterTypeToTypeDelegate>> convertersTypeToType = new Dictionary<Type, Dictionary<Type, XuiParsingConverterTypeToTypeDelegate>>();
 
-	// Token: 0x04006759 RID: 26457
+	// Token: 0x0400676F RID: 26479
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly MethodInfo genericEnumTryParseMethod;
 
-	// Token: 0x0400675A RID: 26458
+	// Token: 0x04006770 RID: 26480
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static ParsingMethodCache instance;
 
-	// Token: 0x0400675B RID: 26459
+	// Token: 0x04006771 RID: 26481
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly object boxedFalse = false;
 
-	// Token: 0x0400675C RID: 26460
+	// Token: 0x04006772 RID: 26482
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly object boxedTrue = true;
 
-	// Token: 0x02001135 RID: 4405
+	// Token: 0x02001138 RID: 4408
 	public class ParsingMethodData
 	{
-		// Token: 0x06008B3B RID: 35643 RVA: 0x00352163 File Offset: 0x00350363
+		// Token: 0x06008B64 RID: 35684 RVA: 0x00353BD3 File Offset: 0x00351DD3
 		public ParsingMethodData(Type _controllerOrViewType, string _attributeName, string _definingController, Type _nativeParseType, XuiParsingDelegate _nativeParserDelegate)
 		{
 			this.controllerOrViewType = _controllerOrViewType;
@@ -555,7 +554,7 @@ public class ParsingMethodCache
 			this.nativeParserDelegate = _nativeParserDelegate;
 		}
 
-		// Token: 0x06008B3C RID: 35644 RVA: 0x0035219C File Offset: 0x0035039C
+		// Token: 0x06008B65 RID: 35685 RVA: 0x00353C0C File Offset: 0x00351E0C
 		public bool TryGetDelegateForSourceType(Type _sourceType, out XuiParsingDelegate _delegate)
 		{
 			if (_sourceType == this.NativeParseType)
@@ -671,41 +670,41 @@ public class ParsingMethodCache
 			return true;
 		}
 
-		// Token: 0x0400675D RID: 26461
+		// Token: 0x04006773 RID: 26483
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Type controllerOrViewType;
 
-		// Token: 0x0400675E RID: 26462
+		// Token: 0x04006774 RID: 26484
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly string attributeName;
 
-		// Token: 0x0400675F RID: 26463
+		// Token: 0x04006775 RID: 26485
 		public readonly string DefiningController;
 
-		// Token: 0x04006760 RID: 26464
+		// Token: 0x04006776 RID: 26486
 		public readonly Type NativeParseType;
 
-		// Token: 0x04006761 RID: 26465
+		// Token: 0x04006777 RID: 26487
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly XuiParsingDelegate nativeParserDelegate;
 
-		// Token: 0x04006762 RID: 26466
+		// Token: 0x04006778 RID: 26488
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Dictionary<Type, XuiParsingDelegate> sourceTypeDelegates = new Dictionary<Type, XuiParsingDelegate>();
 	}
 
-	// Token: 0x02001137 RID: 4407
+	// Token: 0x0200113A RID: 4410
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class ParsingMethodTypeCache
 	{
-		// Token: 0x06008B41 RID: 35649 RVA: 0x0035251B File Offset: 0x0035071B
+		// Token: 0x06008B6A RID: 35690 RVA: 0x00353F8B File Offset: 0x0035218B
 		public ParsingMethodTypeCache(Type _controllerOrViewType, ParsingMethodCache _owner)
 		{
 			this.controllerOrViewType = _controllerOrViewType;
 			this.initCacheForController(_owner);
 		}
 
-		// Token: 0x06008B42 RID: 35650 RVA: 0x00352544 File Offset: 0x00350744
+		// Token: 0x06008B6B RID: 35691 RVA: 0x00353FB4 File Offset: 0x003521B4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void initCacheForController(ParsingMethodCache _owner)
 		{
@@ -737,7 +736,7 @@ public class ParsingMethodCache
 			}
 		}
 
-		// Token: 0x06008B43 RID: 35651 RVA: 0x00352698 File Offset: 0x00350898
+		// Token: 0x06008B6C RID: 35692 RVA: 0x00354108 File Offset: 0x00352308
 		public bool TryGetParsingDelegate(string _attributeName, out ParsingMethodCache.ParsingMethodData _parsingDelegate)
 		{
 			ParsingMethodCache.ParsingMethodData parsingMethodData;
@@ -750,7 +749,7 @@ public class ParsingMethodCache
 			return false;
 		}
 
-		// Token: 0x06008B44 RID: 35652 RVA: 0x003526C0 File Offset: 0x003508C0
+		// Token: 0x06008B6D RID: 35693 RVA: 0x00354130 File Offset: 0x00352330
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void <initCacheForController>g__PropertyFoundCallback|3_0(PropertyInfo _property, bool _hasMultiple, XuiXmlAttributeAttribute _xmlParsingConverterAttribute)
@@ -770,7 +769,7 @@ public class ParsingMethodCache
 			this.<initCacheForController>g__MethodFoundCallback|3_1(setMethod, _hasMultiple, _xmlParsingConverterAttribute);
 		}
 
-		// Token: 0x06008B45 RID: 35653 RVA: 0x00352728 File Offset: 0x00350928
+		// Token: 0x06008B6E RID: 35694 RVA: 0x00354198 File Offset: 0x00352398
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void <initCacheForController>g__MethodFoundCallback|3_1(MethodInfo _method, bool _hasMultiple, XuiXmlAttributeAttribute _parsingAttribute)
@@ -790,22 +789,22 @@ public class ParsingMethodCache
 			this.methods[_parsingAttribute.AttributeName] = parsingMethodData;
 		}
 
-		// Token: 0x04006766 RID: 26470
+		// Token: 0x0400677C RID: 26492
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Type controllerOrViewType;
 
-		// Token: 0x04006767 RID: 26471
+		// Token: 0x0400677D RID: 26493
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Dictionary<string, ParsingMethodCache.ParsingMethodData> methods = new Dictionary<string, ParsingMethodCache.ParsingMethodData>(64, StringComparer.Ordinal);
 	}
 
-	// Token: 0x02001138 RID: 4408
-	// (Invoke) Token: 0x06008B47 RID: 35655
+	// Token: 0x0200113B RID: 4411
+	// (Invoke) Token: 0x06008B70 RID: 35696
 	[PublicizedFrom(EAccessModifier.Private)]
 	public delegate bool RawConverterFromStringDelegate<T>(string _in, out T _out);
 
-	// Token: 0x02001139 RID: 4409
-	// (Invoke) Token: 0x06008B4B RID: 35659
+	// Token: 0x0200113C RID: 4412
+	// (Invoke) Token: 0x06008B74 RID: 35700
 	[PublicizedFrom(EAccessModifier.Private)]
 	public delegate bool RawConverterTypeToTypeDelegate<TOutput, TInput>(TInput _in, out TOutput _out);
 }

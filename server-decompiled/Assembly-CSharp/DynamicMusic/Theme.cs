@@ -6,11 +6,11 @@ using UnityEngine.Scripting;
 
 namespace DynamicMusic
 {
-	// Token: 0x02001AC3 RID: 6851
+	// Token: 0x02001AD5 RID: 6869
 	[Preserve]
 	public class Theme : SingleClipPlayer, ISection, IPlayable, IFadeable, ICleanable
 	{
-		// Token: 0x0600CF23 RID: 53027 RVA: 0x004B25A4 File Offset: 0x004B07A4
+		// Token: 0x0600CF93 RID: 53139 RVA: 0x004B58DC File Offset: 0x004B3ADC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override IEnumerator InitializationCoroutine()
 		{
@@ -23,7 +23,7 @@ namespace DynamicMusic
 			yield break;
 		}
 
-		// Token: 0x0600CF24 RID: 53028 RVA: 0x004B25B3 File Offset: 0x004B07B3
+		// Token: 0x0600CF94 RID: 53140 RVA: 0x004B58EB File Offset: 0x004B3AEB
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override IEnumerator PlayCoroutine()
 		{

@@ -1,10 +1,10 @@
 ﻿using System;
 
-// Token: 0x0200092B RID: 2347
+// Token: 0x0200092C RID: 2348
 public class PowerElectricWireRelay : PowerConsumer
 {
-	// Token: 0x17000759 RID: 1881
-	// (get) Token: 0x0600434E RID: 17230 RVA: 0x00132DA5 File Offset: 0x00130FA5
+	// Token: 0x17000758 RID: 1880
+	// (get) Token: 0x0600436D RID: 17261 RVA: 0x001332FD File Offset: 0x001314FD
 	public override PowerItem.PowerItemTypes PowerItemType
 	{
 		get

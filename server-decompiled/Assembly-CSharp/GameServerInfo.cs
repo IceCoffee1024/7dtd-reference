@@ -10,27 +10,27 @@ using UnityEngine;
 public class GameServerInfo
 {
 	// Token: 0x14000045 RID: 69
-	// (add) Token: 0x06003945 RID: 14661 RVA: 0x001777C8 File Offset: 0x001759C8
-	// (remove) Token: 0x06003946 RID: 14662 RVA: 0x00177800 File Offset: 0x00175A00
+	// (add) Token: 0x06003960 RID: 14688 RVA: 0x00177FF8 File Offset: 0x001761F8
+	// (remove) Token: 0x06003961 RID: 14689 RVA: 0x00178030 File Offset: 0x00176230
 	public event Action<GameServerInfo> OnChangedAny;
 
 	// Token: 0x14000046 RID: 70
-	// (add) Token: 0x06003947 RID: 14663 RVA: 0x00177838 File Offset: 0x00175A38
-	// (remove) Token: 0x06003948 RID: 14664 RVA: 0x00177870 File Offset: 0x00175A70
+	// (add) Token: 0x06003962 RID: 14690 RVA: 0x00178068 File Offset: 0x00176268
+	// (remove) Token: 0x06003963 RID: 14691 RVA: 0x001780A0 File Offset: 0x001762A0
 	public event Action<GameServerInfo, GameInfoString> OnChangedString;
 
 	// Token: 0x14000047 RID: 71
-	// (add) Token: 0x06003949 RID: 14665 RVA: 0x001778A8 File Offset: 0x00175AA8
-	// (remove) Token: 0x0600394A RID: 14666 RVA: 0x001778E0 File Offset: 0x00175AE0
+	// (add) Token: 0x06003964 RID: 14692 RVA: 0x001780D8 File Offset: 0x001762D8
+	// (remove) Token: 0x06003965 RID: 14693 RVA: 0x00178110 File Offset: 0x00176310
 	public event Action<GameServerInfo, GameInfoInt> OnChangedInt;
 
 	// Token: 0x14000048 RID: 72
-	// (add) Token: 0x0600394B RID: 14667 RVA: 0x00177918 File Offset: 0x00175B18
-	// (remove) Token: 0x0600394C RID: 14668 RVA: 0x00177950 File Offset: 0x00175B50
+	// (add) Token: 0x06003966 RID: 14694 RVA: 0x00178148 File Offset: 0x00176348
+	// (remove) Token: 0x06003967 RID: 14695 RVA: 0x00178180 File Offset: 0x00176380
 	public event Action<GameServerInfo, GameInfoBool> OnChangedBool;
 
-	// Token: 0x170005C9 RID: 1481
-	// (get) Token: 0x0600394D RID: 14669 RVA: 0x00177985 File Offset: 0x00175B85
+	// Token: 0x170005C8 RID: 1480
+	// (get) Token: 0x06003968 RID: 14696 RVA: 0x001781B5 File Offset: 0x001763B5
 	public bool IsValid
 	{
 		get
@@ -39,8 +39,8 @@ public class GameServerInfo
 		}
 	}
 
-	// Token: 0x170005CA RID: 1482
-	// (get) Token: 0x0600394E RID: 14670 RVA: 0x00177990 File Offset: 0x00175B90
+	// Token: 0x170005C9 RID: 1481
+	// (get) Token: 0x06003969 RID: 14697 RVA: 0x001781C0 File Offset: 0x001763C0
 	public bool IsDedicated
 	{
 		get
@@ -49,8 +49,8 @@ public class GameServerInfo
 		}
 	}
 
-	// Token: 0x170005CB RID: 1483
-	// (get) Token: 0x0600394F RID: 14671 RVA: 0x00177999 File Offset: 0x00175B99
+	// Token: 0x170005CA RID: 1482
+	// (get) Token: 0x0600396A RID: 14698 RVA: 0x001781C9 File Offset: 0x001763C9
 	public bool IsDedicatedStock
 	{
 		get
@@ -59,8 +59,8 @@ public class GameServerInfo
 		}
 	}
 
-	// Token: 0x170005CC RID: 1484
-	// (get) Token: 0x06003950 RID: 14672 RVA: 0x001779BA File Offset: 0x00175BBA
+	// Token: 0x170005CB RID: 1483
+	// (get) Token: 0x0600396B RID: 14699 RVA: 0x001781EA File Offset: 0x001763EA
 	public bool IsDedicatedModded
 	{
 		get
@@ -69,8 +69,8 @@ public class GameServerInfo
 		}
 	}
 
-	// Token: 0x170005CD RID: 1485
-	// (get) Token: 0x06003951 RID: 14673 RVA: 0x001779CF File Offset: 0x00175BCF
+	// Token: 0x170005CC RID: 1484
+	// (get) Token: 0x0600396C RID: 14700 RVA: 0x001781FF File Offset: 0x001763FF
 	public bool IsPeerToPeer
 	{
 		get
@@ -79,8 +79,8 @@ public class GameServerInfo
 		}
 	}
 
-	// Token: 0x170005CE RID: 1486
-	// (get) Token: 0x06003952 RID: 14674 RVA: 0x001779E5 File Offset: 0x00175BE5
+	// Token: 0x170005CD RID: 1485
+	// (get) Token: 0x0600396D RID: 14701 RVA: 0x00178215 File Offset: 0x00176415
 	public bool AllowsCrossplay
 	{
 		get
@@ -89,8 +89,8 @@ public class GameServerInfo
 		}
 	}
 
-	// Token: 0x170005CF RID: 1487
-	// (get) Token: 0x06003953 RID: 14675 RVA: 0x001779EF File Offset: 0x00175BEF
+	// Token: 0x170005CE RID: 1486
+	// (get) Token: 0x0600396E RID: 14702 RVA: 0x0017821F File Offset: 0x0017641F
 	public bool EACEnabled
 	{
 		get
@@ -99,8 +99,8 @@ public class GameServerInfo
 		}
 	}
 
-	// Token: 0x170005D0 RID: 1488
-	// (get) Token: 0x06003954 RID: 14676 RVA: 0x001779F8 File Offset: 0x00175BF8
+	// Token: 0x170005CF RID: 1487
+	// (get) Token: 0x0600396F RID: 14703 RVA: 0x00178228 File Offset: 0x00176428
 	public bool IgnoresSanctions
 	{
 		get
@@ -109,8 +109,8 @@ public class GameServerInfo
 		}
 	}
 
-	// Token: 0x170005D1 RID: 1489
-	// (get) Token: 0x06003955 RID: 14677 RVA: 0x00177A04 File Offset: 0x00175C04
+	// Token: 0x170005D0 RID: 1488
+	// (get) Token: 0x06003970 RID: 14704 RVA: 0x00178234 File Offset: 0x00176434
 	public EPlayGroup PlayGroup
 	{
 		get
@@ -124,9 +124,9 @@ public class GameServerInfo
 		}
 	}
 
-	// Token: 0x170005D2 RID: 1490
-	// (get) Token: 0x06003956 RID: 14678 RVA: 0x00177A26 File Offset: 0x00175C26
-	// (set) Token: 0x06003957 RID: 14679 RVA: 0x00177A2E File Offset: 0x00175C2E
+	// Token: 0x170005D1 RID: 1489
+	// (get) Token: 0x06003971 RID: 14705 RVA: 0x00178256 File Offset: 0x00176456
+	// (set) Token: 0x06003972 RID: 14706 RVA: 0x0017825E File Offset: 0x0017645E
 	public bool IsFriends
 	{
 		get
@@ -148,8 +148,8 @@ public class GameServerInfo
 		}
 	}
 
-	// Token: 0x170005D3 RID: 1491
-	// (get) Token: 0x06003958 RID: 14680 RVA: 0x00177A51 File Offset: 0x00175C51
+	// Token: 0x170005D2 RID: 1490
+	// (get) Token: 0x06003973 RID: 14707 RVA: 0x00178281 File Offset: 0x00176481
 	public bool IsFavoriteHistory
 	{
 		get
@@ -158,9 +158,9 @@ public class GameServerInfo
 		}
 	}
 
-	// Token: 0x170005D4 RID: 1492
-	// (get) Token: 0x06003959 RID: 14681 RVA: 0x00177A63 File Offset: 0x00175C63
-	// (set) Token: 0x0600395A RID: 14682 RVA: 0x00177A6B File Offset: 0x00175C6B
+	// Token: 0x170005D3 RID: 1491
+	// (get) Token: 0x06003974 RID: 14708 RVA: 0x00178293 File Offset: 0x00176493
+	// (set) Token: 0x06003975 RID: 14709 RVA: 0x0017829B File Offset: 0x0017649B
 	public bool IsFavorite
 	{
 		get
@@ -182,8 +182,8 @@ public class GameServerInfo
 		}
 	}
 
-	// Token: 0x170005D5 RID: 1493
-	// (get) Token: 0x0600395B RID: 14683 RVA: 0x00177A8E File Offset: 0x00175C8E
+	// Token: 0x170005D4 RID: 1492
+	// (get) Token: 0x06003976 RID: 14710 RVA: 0x001782BE File Offset: 0x001764BE
 	public bool IsHistory
 	{
 		get
@@ -192,9 +192,9 @@ public class GameServerInfo
 		}
 	}
 
-	// Token: 0x170005D6 RID: 1494
-	// (get) Token: 0x0600395C RID: 14684 RVA: 0x00177A99 File Offset: 0x00175C99
-	// (set) Token: 0x0600395D RID: 14685 RVA: 0x00177AA1 File Offset: 0x00175CA1
+	// Token: 0x170005D5 RID: 1493
+	// (get) Token: 0x06003977 RID: 14711 RVA: 0x001782C9 File Offset: 0x001764C9
+	// (set) Token: 0x06003978 RID: 14712 RVA: 0x001782D1 File Offset: 0x001764D1
 	public int LastPlayedLinux
 	{
 		get
@@ -216,9 +216,9 @@ public class GameServerInfo
 		}
 	}
 
-	// Token: 0x170005D7 RID: 1495
-	// (get) Token: 0x0600395E RID: 14686 RVA: 0x00177AC4 File Offset: 0x00175CC4
-	// (set) Token: 0x0600395F RID: 14687 RVA: 0x00177ACC File Offset: 0x00175CCC
+	// Token: 0x170005D6 RID: 1494
+	// (get) Token: 0x06003979 RID: 14713 RVA: 0x001782F4 File Offset: 0x001764F4
+	// (set) Token: 0x0600397A RID: 14714 RVA: 0x001782FC File Offset: 0x001764FC
 	public bool IsLAN
 	{
 		get
@@ -240,9 +240,9 @@ public class GameServerInfo
 		}
 	}
 
-	// Token: 0x170005D8 RID: 1496
-	// (get) Token: 0x06003960 RID: 14688 RVA: 0x00177AEF File Offset: 0x00175CEF
-	// (set) Token: 0x06003961 RID: 14689 RVA: 0x00177AF7 File Offset: 0x00175CF7
+	// Token: 0x170005D7 RID: 1495
+	// (get) Token: 0x0600397B RID: 14715 RVA: 0x0017831F File Offset: 0x0017651F
+	// (set) Token: 0x0600397C RID: 14716 RVA: 0x00178327 File Offset: 0x00176527
 	public bool IsLobby
 	{
 		get
@@ -264,9 +264,9 @@ public class GameServerInfo
 		}
 	}
 
-	// Token: 0x170005D9 RID: 1497
-	// (get) Token: 0x06003962 RID: 14690 RVA: 0x00177B1A File Offset: 0x00175D1A
-	// (set) Token: 0x06003963 RID: 14691 RVA: 0x00177B22 File Offset: 0x00175D22
+	// Token: 0x170005D8 RID: 1496
+	// (get) Token: 0x0600397D RID: 14717 RVA: 0x0017834A File Offset: 0x0017654A
+	// (set) Token: 0x0600397E RID: 14718 RVA: 0x00178352 File Offset: 0x00176552
 	public bool IsNoResponse
 	{
 		get
@@ -288,8 +288,8 @@ public class GameServerInfo
 		}
 	}
 
-	// Token: 0x170005DA RID: 1498
-	// (get) Token: 0x06003964 RID: 14692 RVA: 0x00177B45 File Offset: 0x00175D45
+	// Token: 0x170005D9 RID: 1497
+	// (get) Token: 0x0600397F RID: 14719 RVA: 0x00178375 File Offset: 0x00176575
 	public VersionInformation Version
 	{
 		get
@@ -298,8 +298,8 @@ public class GameServerInfo
 		}
 	}
 
-	// Token: 0x170005DB RID: 1499
-	// (get) Token: 0x06003965 RID: 14693 RVA: 0x00177B4D File Offset: 0x00175D4D
+	// Token: 0x170005DA RID: 1498
+	// (get) Token: 0x06003980 RID: 14720 RVA: 0x0017837D File Offset: 0x0017657D
 	public bool IsCompatibleVersion
 	{
 		get
@@ -308,7 +308,7 @@ public class GameServerInfo
 		}
 	}
 
-	// Token: 0x06003966 RID: 14694 RVA: 0x00177B70 File Offset: 0x00175D70
+	// Token: 0x06003981 RID: 14721 RVA: 0x001783A0 File Offset: 0x001765A0
 	public GameServerInfo()
 	{
 		this.OnChangedAny += this.RefreshServerDisplayTexts;
@@ -317,7 +317,7 @@ public class GameServerInfo
 		this.Bools = new ReadOnlyDictionary<GameInfoBool, bool>(this.tableBools);
 	}
 
-	// Token: 0x06003967 RID: 14695 RVA: 0x00177C40 File Offset: 0x00175E40
+	// Token: 0x06003982 RID: 14722 RVA: 0x00178470 File Offset: 0x00176670
 	public GameServerInfo(GameServerInfo _gsi)
 	{
 		foreach (KeyValuePair<GameInfoString, string> keyValuePair in _gsi.tableStrings)
@@ -343,7 +343,7 @@ public class GameServerInfo
 		this.OnChangedAny += this.RefreshServerDisplayTexts;
 	}
 
-	// Token: 0x06003968 RID: 14696 RVA: 0x00177E2C File Offset: 0x0017602C
+	// Token: 0x06003983 RID: 14723 RVA: 0x0017865C File Offset: 0x0017685C
 	public GameServerInfo(string _serverInfoString)
 	{
 		if (_serverInfoString.Length == 0)
@@ -355,7 +355,7 @@ public class GameServerInfo
 		this.OnChangedAny += this.RefreshServerDisplayTexts;
 	}
 
-	// Token: 0x06003969 RID: 14697 RVA: 0x00177EE0 File Offset: 0x001760E0
+	// Token: 0x06003984 RID: 14724 RVA: 0x00178710 File Offset: 0x00176910
 	public void Merge(GameServerInfo _gameServerInfo, EServerRelationType _source)
 	{
 		this.isFriends |= _gameServerInfo.IsFriends;
@@ -385,7 +385,7 @@ public class GameServerInfo
 		}
 	}
 
-	// Token: 0x0600396A RID: 14698 RVA: 0x00178040 File Offset: 0x00176240
+	// Token: 0x06003985 RID: 14725 RVA: 0x00178870 File Offset: 0x00176A70
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BuildInfoFromString(string _serverInfoString)
 	{
@@ -410,7 +410,7 @@ public class GameServerInfo
 		this.RefreshServerDisplayTexts(this);
 	}
 
-	// Token: 0x0600396B RID: 14699 RVA: 0x001780C8 File Offset: 0x001762C8
+	// Token: 0x06003986 RID: 14726 RVA: 0x001788F8 File Offset: 0x00176AF8
 	public bool ParseAny(string _key, string _value)
 	{
 		bool flag;
@@ -448,7 +448,7 @@ public class GameServerInfo
 		return flag;
 	}
 
-	// Token: 0x0600396C RID: 14700 RVA: 0x0017818C File Offset: 0x0017638C
+	// Token: 0x06003987 RID: 14727 RVA: 0x001789BC File Offset: 0x00176BBC
 	public bool Parse(string _key, string _value)
 	{
 		GameInfoString gameInfoString;
@@ -460,7 +460,7 @@ public class GameServerInfo
 		return false;
 	}
 
-	// Token: 0x0600396D RID: 14701 RVA: 0x001781B4 File Offset: 0x001763B4
+	// Token: 0x06003988 RID: 14728 RVA: 0x001789E4 File Offset: 0x00176BE4
 	public bool Parse(string _key, int _value)
 	{
 		GameInfoInt gameInfoInt;
@@ -472,7 +472,7 @@ public class GameServerInfo
 		return false;
 	}
 
-	// Token: 0x0600396E RID: 14702 RVA: 0x001781DC File Offset: 0x001763DC
+	// Token: 0x06003989 RID: 14729 RVA: 0x00178A0C File Offset: 0x00176C0C
 	public bool Parse(string _key, bool _value)
 	{
 		GameInfoBool gameInfoBool;
@@ -484,7 +484,7 @@ public class GameServerInfo
 		return false;
 	}
 
-	// Token: 0x0600396F RID: 14703 RVA: 0x00178204 File Offset: 0x00176404
+	// Token: 0x0600398A RID: 14730 RVA: 0x00178A34 File Offset: 0x00176C34
 	public void SetValue(GameInfoString _key, string _value)
 	{
 		if (_value == null)
@@ -523,7 +523,7 @@ public class GameServerInfo
 		onChangedAny(this);
 	}
 
-	// Token: 0x06003970 RID: 14704 RVA: 0x001782BC File Offset: 0x001764BC
+	// Token: 0x0600398B RID: 14731 RVA: 0x00178AEC File Offset: 0x00176CEC
 	public string GetValue(GameInfoString _key)
 	{
 		string text;
@@ -534,7 +534,7 @@ public class GameServerInfo
 		return text.Replace('^', ':').Replace('*', ';');
 	}
 
-	// Token: 0x06003971 RID: 14705 RVA: 0x001782F4 File Offset: 0x001764F4
+	// Token: 0x0600398C RID: 14732 RVA: 0x00178B24 File Offset: 0x00176D24
 	public void SetValue(GameInfoInt _key, int _value)
 	{
 		if (_key != GameInfoInt.Ping || !this.tableInts.ContainsKey(GameInfoInt.Ping) || _value >= 0)
@@ -560,7 +560,7 @@ public class GameServerInfo
 		onChangedAny(this);
 	}
 
-	// Token: 0x06003972 RID: 14706 RVA: 0x0017836C File Offset: 0x0017656C
+	// Token: 0x0600398D RID: 14733 RVA: 0x00178B9C File Offset: 0x00176D9C
 	public int GetValue(GameInfoInt _key)
 	{
 		int num;
@@ -571,7 +571,7 @@ public class GameServerInfo
 		return num;
 	}
 
-	// Token: 0x06003973 RID: 14707 RVA: 0x0017838C File Offset: 0x0017658C
+	// Token: 0x0600398E RID: 14734 RVA: 0x00178BBC File Offset: 0x00176DBC
 	public void SetValue(GameInfoBool _key, bool _value)
 	{
 		this.tableBools[_key] = _value;
@@ -590,20 +590,20 @@ public class GameServerInfo
 		onChangedAny(this);
 	}
 
-	// Token: 0x06003974 RID: 14708 RVA: 0x001783D8 File Offset: 0x001765D8
+	// Token: 0x0600398F RID: 14735 RVA: 0x00178C08 File Offset: 0x00176E08
 	public bool GetValue(GameInfoBool _key)
 	{
 		bool flag;
 		return this.tableBools.TryGetValue(_key, out flag) && flag;
 	}
 
-	// Token: 0x06003975 RID: 14709 RVA: 0x001783F5 File Offset: 0x001765F5
+	// Token: 0x06003990 RID: 14736 RVA: 0x00178C25 File Offset: 0x00176E25
 	public override string ToString()
 	{
 		return this.ToString(false);
 	}
 
-	// Token: 0x06003976 RID: 14710 RVA: 0x00178400 File Offset: 0x00176600
+	// Token: 0x06003991 RID: 14737 RVA: 0x00178C30 File Offset: 0x00176E30
 	public string ToString(bool _lineBreaks)
 	{
 		if ((!_lineBreaks && this.cachedToString == null) || (_lineBreaks && this.cachedToStringLineBreaks == null))
@@ -663,7 +663,7 @@ public class GameServerInfo
 		return this.cachedToStringLineBreaks;
 	}
 
-	// Token: 0x06003977 RID: 14711 RVA: 0x00178600 File Offset: 0x00176800
+	// Token: 0x06003992 RID: 14738 RVA: 0x00178E30 File Offset: 0x00177030
 	public override int GetHashCode()
 	{
 		if (this.hashcode == -9223372036854775808L)
@@ -674,7 +674,7 @@ public class GameServerInfo
 		return (int)this.hashcode;
 	}
 
-	// Token: 0x06003978 RID: 14712 RVA: 0x00178650 File Offset: 0x00176850
+	// Token: 0x06003993 RID: 14739 RVA: 0x00178E80 File Offset: 0x00177080
 	public override bool Equals(object _obj)
 	{
 		if (_obj == null)
@@ -685,13 +685,13 @@ public class GameServerInfo
 		return this.Equals(gameServerInfo);
 	}
 
-	// Token: 0x06003979 RID: 14713 RVA: 0x00178670 File Offset: 0x00176870
+	// Token: 0x06003994 RID: 14740 RVA: 0x00178EA0 File Offset: 0x001770A0
 	public bool Equals(GameServerInfo _p)
 	{
 		return _p != null && this.GetValue(GameInfoString.IP) == _p.GetValue(GameInfoString.IP) && this.GetValue(GameInfoInt.Port) == _p.GetValue(GameInfoInt.Port);
 	}
 
-	// Token: 0x0600397A RID: 14714 RVA: 0x001786A0 File Offset: 0x001768A0
+	// Token: 0x06003995 RID: 14741 RVA: 0x00178ED0 File Offset: 0x001770D0
 	public void UpdateGameTimePlayers(ulong _time, int _players)
 	{
 		float unscaledTime = Time.unscaledTime;
@@ -714,7 +714,7 @@ public class GameServerInfo
 		}
 	}
 
-	// Token: 0x0600397B RID: 14715 RVA: 0x00178728 File Offset: 0x00176928
+	// Token: 0x06003996 RID: 14742 RVA: 0x00178F58 File Offset: 0x00177158
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RefreshServerDisplayTexts(GameServerInfo gsi)
 	{
@@ -751,7 +751,7 @@ public class GameServerInfo
 		}
 	}
 
-	// Token: 0x0600397C RID: 14716 RVA: 0x00178867 File Offset: 0x00176A67
+	// Token: 0x06003997 RID: 14743 RVA: 0x00179097 File Offset: 0x00177297
 	public void ClearOnChanged()
 	{
 		this.OnChangedAny = null;
@@ -760,25 +760,25 @@ public class GameServerInfo
 		this.OnChangedBool = null;
 	}
 
-	// Token: 0x0600397D RID: 14717 RVA: 0x00178885 File Offset: 0x00176A85
+	// Token: 0x06003998 RID: 14744 RVA: 0x001790B5 File Offset: 0x001772B5
 	public static bool IsSearchable(GameInfoString _gameInfoKey)
 	{
 		return GameServerInfo.SearchableStringInfosSet.Contains(_gameInfoKey);
 	}
 
-	// Token: 0x0600397E RID: 14718 RVA: 0x00178892 File Offset: 0x00176A92
+	// Token: 0x06003999 RID: 14745 RVA: 0x001790C2 File Offset: 0x001772C2
 	public static bool IsSearchable(GameInfoInt _gameInfoKey)
 	{
 		return GameServerInfo.IntInfosInGameTagsSet.Contains(_gameInfoKey);
 	}
 
-	// Token: 0x0600397F RID: 14719 RVA: 0x0017889F File Offset: 0x00176A9F
+	// Token: 0x0600399A RID: 14746 RVA: 0x001790CF File Offset: 0x001772CF
 	public static bool IsSearchable(GameInfoBool _gameInfoKey)
 	{
 		return GameServerInfo.BoolInfosInGameTagsSet.Contains(_gameInfoKey);
 	}
 
-	// Token: 0x06003980 RID: 14720 RVA: 0x001788AC File Offset: 0x00176AAC
+	// Token: 0x0600399B RID: 14747 RVA: 0x001790DC File Offset: 0x001772DC
 	public static GameServerInfo BuildGameServerInfo()
 	{
 		GameServerInfo gameServerInfo = new GameServerInfo();
@@ -895,13 +895,13 @@ public class GameServerInfo
 		return gameServerInfo;
 	}
 
-	// Token: 0x06003981 RID: 14721 RVA: 0x00178EDD File Offset: 0x001770DD
+	// Token: 0x0600399C RID: 14748 RVA: 0x0017970D File Offset: 0x0017790D
 	public static void PrepareLocalServerInfo()
 	{
 		SingletonMonoBehaviour<ConnectionManager>.Instance.LocalServerInfo = GameServerInfo.BuildGameServerInfo();
 	}
 
-	// Token: 0x06003982 RID: 14722 RVA: 0x00178EF0 File Offset: 0x001770F0
+	// Token: 0x0600399D RID: 14749 RVA: 0x00179720 File Offset: 0x00177920
 	public static void SetLocalServerWorldInfo()
 	{
 		SingletonMonoBehaviour<ConnectionManager>.Instance.LocalServerInfo.SetValue(GameInfoInt.CurrentServerTime, (int)GameManager.Instance.World.worldTime);
@@ -912,99 +912,105 @@ public class GameServerInfo
 		SingletonMonoBehaviour<ConnectionManager>.Instance.LocalServerInfo.SetValue(GameInfoInt.WorldSize, vector3i3.x);
 	}
 
-	// Token: 0x04002EEC RID: 12012
+	// Token: 0x04002EFA RID: 12026
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly DateTime UnixEpoch = new DateTime(1970, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc);
 
-	// Token: 0x04002EED RID: 12013
+	// Token: 0x04002EFB RID: 12027
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<GameInfoString, string> tableStrings = new EnumDictionary<GameInfoString, string>();
 
-	// Token: 0x04002EEE RID: 12014
+	// Token: 0x04002EFC RID: 12028
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<GameInfoInt, int> tableInts = new EnumDictionary<GameInfoInt, int>();
 
-	// Token: 0x04002EEF RID: 12015
+	// Token: 0x04002EFD RID: 12029
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<GameInfoBool, bool> tableBools = new EnumDictionary<GameInfoBool, bool>();
 
-	// Token: 0x04002EF0 RID: 12016
+	// Token: 0x04002EFE RID: 12030
 	public readonly ReadOnlyDictionary<GameInfoString, string> Strings;
 
-	// Token: 0x04002EF1 RID: 12017
+	// Token: 0x04002EFF RID: 12031
 	public readonly ReadOnlyDictionary<GameInfoInt, int> Ints;
 
-	// Token: 0x04002EF2 RID: 12018
+	// Token: 0x04002F00 RID: 12032
 	public readonly ReadOnlyDictionary<GameInfoBool, bool> Bools;
 
-	// Token: 0x04002EF3 RID: 12019
+	// Token: 0x04002F01 RID: 12033
 	public AuthoredText ServerDisplayName = new AuthoredText();
 
-	// Token: 0x04002EF4 RID: 12020
+	// Token: 0x04002F02 RID: 12034
 	public AuthoredText ServerWorldName = new AuthoredText();
 
-	// Token: 0x04002EF5 RID: 12021
+	// Token: 0x04002F03 RID: 12035
 	public AuthoredText ServerDescription = new AuthoredText();
 
-	// Token: 0x04002EF6 RID: 12022
+	// Token: 0x04002F04 RID: 12036
 	public AuthoredText ServerURL = new AuthoredText();
 
-	// Token: 0x04002EF7 RID: 12023
-	public AuthoredText ServerLoginConfirmationText = new AuthoredText();
-
-	// Token: 0x04002EF8 RID: 12024
-	[PublicizedFrom(EAccessModifier.Private)]
-	public bool isBroken;
-
-	// Token: 0x04002EF9 RID: 12025
-	[PublicizedFrom(EAccessModifier.Private)]
-	public bool isFriends;
-
-	// Token: 0x04002EFA RID: 12026
-	[PublicizedFrom(EAccessModifier.Private)]
-	public bool isFavorite;
-
-	// Token: 0x04002EFB RID: 12027
-	[PublicizedFrom(EAccessModifier.Private)]
-	public int lastPlayed;
-
-	// Token: 0x04002EFC RID: 12028
-	[PublicizedFrom(EAccessModifier.Private)]
-	public bool isLan;
-
-	// Token: 0x04002EFD RID: 12029
-	[PublicizedFrom(EAccessModifier.Private)]
-	public bool isLobby;
-
-	// Token: 0x04002EFE RID: 12030
-	[PublicizedFrom(EAccessModifier.Private)]
-	public bool isNoResponse;
-
-	// Token: 0x04002EFF RID: 12031
-	[PublicizedFrom(EAccessModifier.Private)]
-	public long hashcode = long.MinValue;
-
-	// Token: 0x04002F00 RID: 12032
-	[PublicizedFrom(EAccessModifier.Private)]
-	public VersionInformation version = new VersionInformation(VersionInformation.EGameReleaseType.Alpha, -1, -1, -1);
-
 	// Token: 0x04002F05 RID: 12037
-	[PublicizedFrom(EAccessModifier.Private)]
-	public float timeLastWorldTimeUpdate;
+	public AuthoredText ServerLoginConfirmationText = new AuthoredText();
 
 	// Token: 0x04002F06 RID: 12038
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static readonly char[] whiteSpaceChars = new char[] { ' ', '\r', '\n', '\t' };
+	public bool isBroken;
 
 	// Token: 0x04002F07 RID: 12039
 	[PublicizedFrom(EAccessModifier.Private)]
-	public string cachedToString;
+	public bool isFriends;
 
 	// Token: 0x04002F08 RID: 12040
 	[PublicizedFrom(EAccessModifier.Private)]
-	public string cachedToStringLineBreaks;
+	public bool isFavorite;
 
 	// Token: 0x04002F09 RID: 12041
+	[PublicizedFrom(EAccessModifier.Private)]
+	public int lastPlayed;
+
+	// Token: 0x04002F0A RID: 12042
+	[PublicizedFrom(EAccessModifier.Private)]
+	public bool isLan;
+
+	// Token: 0x04002F0B RID: 12043
+	[PublicizedFrom(EAccessModifier.Private)]
+	public bool isLobby;
+
+	// Token: 0x04002F0C RID: 12044
+	[PublicizedFrom(EAccessModifier.Private)]
+	public bool isNoResponse;
+
+	// Token: 0x04002F0D RID: 12045
+	[PublicizedFrom(EAccessModifier.Private)]
+	public long hashcode = long.MinValue;
+
+	// Token: 0x04002F0E RID: 12046
+	public int SessionCount;
+
+	// Token: 0x04002F0F RID: 12047
+	public bool HasServerKey;
+
+	// Token: 0x04002F10 RID: 12048
+	[PublicizedFrom(EAccessModifier.Private)]
+	public VersionInformation version = new VersionInformation(VersionInformation.EGameReleaseType.Alpha, -1, -1, -1);
+
+	// Token: 0x04002F15 RID: 12053
+	[PublicizedFrom(EAccessModifier.Private)]
+	public float timeLastWorldTimeUpdate;
+
+	// Token: 0x04002F16 RID: 12054
+	[PublicizedFrom(EAccessModifier.Private)]
+	public static readonly char[] whiteSpaceChars = new char[] { ' ', '\r', '\n', '\t' };
+
+	// Token: 0x04002F17 RID: 12055
+	[PublicizedFrom(EAccessModifier.Private)]
+	public string cachedToString;
+
+	// Token: 0x04002F18 RID: 12056
+	[PublicizedFrom(EAccessModifier.Private)]
+	public string cachedToStringLineBreaks;
+
+	// Token: 0x04002F19 RID: 12057
 	public static readonly GameInfoString[] SearchableStringInfos = new GameInfoString[]
 	{
 		GameInfoString.LevelName,
@@ -1019,7 +1025,7 @@ public class GameServerInfo
 		GameInfoString.SandboxCode
 	};
 
-	// Token: 0x04002F0A RID: 12042
+	// Token: 0x04002F1A RID: 12058
 	public static readonly GameInfoInt[] IntInfosInGameTags = new GameInfoInt[]
 	{
 		GameInfoInt.DayNightLength,
@@ -1069,7 +1075,7 @@ public class GameServerInfo
 		GameInfoInt.JarRefund
 	};
 
-	// Token: 0x04002F0B RID: 12043
+	// Token: 0x04002F1B RID: 12059
 	public static readonly GameInfoBool[] BoolInfosInGameTags = new GameInfoBool[]
 	{
 		GameInfoBool.IsDedicated,
@@ -1087,40 +1093,65 @@ public class GameServerInfo
 		GameInfoBool.BiomeProgression
 	};
 
-	// Token: 0x04002F0C RID: 12044
+	// Token: 0x04002F1C RID: 12060
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly HashSet<GameInfoString> SearchableStringInfosSet = new HashSet<GameInfoString>(GameServerInfo.SearchableStringInfos);
 
-	// Token: 0x04002F0D RID: 12045
+	// Token: 0x04002F1D RID: 12061
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly HashSet<GameInfoInt> IntInfosInGameTagsSet = new HashSet<GameInfoInt>(GameServerInfo.IntInfosInGameTags);
 
-	// Token: 0x04002F0E RID: 12046
+	// Token: 0x04002F1E RID: 12062
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly HashSet<GameInfoBool> BoolInfosInGameTagsSet = new HashSet<GameInfoBool>(GameServerInfo.BoolInfosInGameTags);
 
 	// Token: 0x02000783 RID: 1923
 	public class UniqueIdEqualityComparer : IEqualityComparer<GameServerInfo>
 	{
-		// Token: 0x06003984 RID: 14724 RVA: 0x0000640C File Offset: 0x0000460C
+		// Token: 0x0600399F RID: 14751 RVA: 0x0000640C File Offset: 0x0000460C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public UniqueIdEqualityComparer()
 		{
 		}
 
-		// Token: 0x06003985 RID: 14725 RVA: 0x00178FFF File Offset: 0x001771FF
+		// Token: 0x060039A0 RID: 14752 RVA: 0x0017982F File Offset: 0x00177A2F
 		public bool Equals(GameServerInfo _x, GameServerInfo _y)
 		{
 			return _x == _y || (_x != null && _y != null && _x.GetValue(GameInfoString.UniqueId) == _y.GetValue(GameInfoString.UniqueId));
 		}
 
-		// Token: 0x06003986 RID: 14726 RVA: 0x00179024 File Offset: 0x00177224
+		// Token: 0x060039A1 RID: 14753 RVA: 0x00179854 File Offset: 0x00177A54
 		public int GetHashCode(GameServerInfo _obj)
 		{
 			return _obj.GetValue(GameInfoString.UniqueId).GetHashCode();
 		}
 
-		// Token: 0x04002F0F RID: 12047
+		// Token: 0x04002F1F RID: 12063
 		public static readonly GameServerInfo.UniqueIdEqualityComparer Instance = new GameServerInfo.UniqueIdEqualityComparer();
+	}
+
+	// Token: 0x02000784 RID: 1924
+	public class IpPortEqualityComparer : IEqualityComparer<GameServerInfo>
+	{
+		// Token: 0x060039A3 RID: 14755 RVA: 0x0000640C File Offset: 0x0000460C
+		[PublicizedFrom(EAccessModifier.Private)]
+		public IpPortEqualityComparer()
+		{
+		}
+
+		// Token: 0x060039A4 RID: 14756 RVA: 0x00179870 File Offset: 0x00177A70
+		public bool Equals(GameServerInfo x, GameServerInfo y)
+		{
+			return x == y || (x != null && y != null && !(x.GetType() != y.GetType()) && x.GetValue(GameInfoInt.Port) == y.GetValue(GameInfoInt.Port) && string.Equals(x.GetValue(GameInfoString.IP), y.GetValue(GameInfoString.IP), StringComparison.Ordinal));
+		}
+
+		// Token: 0x060039A5 RID: 14757 RVA: 0x001798C8 File Offset: 0x00177AC8
+		public int GetHashCode(GameServerInfo obj)
+		{
+			return HashCode.Combine<string, int>(obj.GetValue(GameInfoString.IP), obj.GetValue(GameInfoInt.Port));
+		}
+
+		// Token: 0x04002F20 RID: 12064
+		public static readonly GameServerInfo.IpPortEqualityComparer Instance = new GameServerInfo.IpPortEqualityComparer();
 	}
 }

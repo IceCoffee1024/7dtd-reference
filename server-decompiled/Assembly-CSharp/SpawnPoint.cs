@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02000BD6 RID: 3030
+// Token: 0x02000BD7 RID: 3031
 public class SpawnPoint
 {
-	// Token: 0x06005AFC RID: 23292 RVA: 0x00232917 File Offset: 0x00230B17
+	// Token: 0x06005B1C RID: 23324 RVA: 0x00233C03 File Offset: 0x00231E03
 	public SpawnPoint()
 	{
 		this.spawnPosition = SpawnPosition.Undef;
@@ -12,7 +12,7 @@ public class SpawnPoint
 		this.activeInGameMode = 0;
 	}
 
-	// Token: 0x06005AFD RID: 23293 RVA: 0x00232938 File Offset: 0x00230B38
+	// Token: 0x06005B1D RID: 23325 RVA: 0x00233C24 File Offset: 0x00231E24
 	public SpawnPoint(Vector3i _blockPos)
 	{
 		this.spawnPosition = new SpawnPosition(_blockPos, 0f);
@@ -20,7 +20,7 @@ public class SpawnPoint
 		this.activeInGameMode = -1;
 	}
 
-	// Token: 0x06005AFE RID: 23294 RVA: 0x0023295F File Offset: 0x00230B5F
+	// Token: 0x06005B1E RID: 23326 RVA: 0x00233C4B File Offset: 0x00231E4B
 	public SpawnPoint(Vector3 _position, float _heading)
 	{
 		this.spawnPosition = new SpawnPosition(_position, _heading);
@@ -28,7 +28,7 @@ public class SpawnPoint
 		this.activeInGameMode = -1;
 	}
 
-	// Token: 0x06005AFF RID: 23295 RVA: 0x00232982 File Offset: 0x00230B82
+	// Token: 0x06005B1F RID: 23327 RVA: 0x00233C6E File Offset: 0x00231E6E
 	public void Read(IBinaryReaderOrWriter _readerOrWriter, uint _version)
 	{
 		this.spawnPosition.Read(_readerOrWriter, _version);
@@ -36,7 +36,7 @@ public class SpawnPoint
 		this.activeInGameMode = _readerOrWriter.ReadWrite(0);
 	}
 
-	// Token: 0x06005B00 RID: 23296 RVA: 0x002329AB File Offset: 0x00230BAB
+	// Token: 0x06005B20 RID: 23328 RVA: 0x00233C97 File Offset: 0x00231E97
 	public void Read(PooledBinaryReader _br, uint _version)
 	{
 		this.spawnPosition.Read(_br, _version);
@@ -44,7 +44,7 @@ public class SpawnPoint
 		this.activeInGameMode = _br.ReadInt32();
 	}
 
-	// Token: 0x06005B01 RID: 23297 RVA: 0x002329D2 File Offset: 0x00230BD2
+	// Token: 0x06005B21 RID: 23329 RVA: 0x00233CBE File Offset: 0x00231EBE
 	public void Write(PooledBinaryWriter _bw)
 	{
 		this.spawnPosition.Write(_bw);
@@ -52,18 +52,18 @@ public class SpawnPoint
 		_bw.Write(this.activeInGameMode);
 	}
 
-	// Token: 0x06005B02 RID: 23298 RVA: 0x002329F8 File Offset: 0x00230BF8
+	// Token: 0x06005B22 RID: 23330 RVA: 0x00233CE4 File Offset: 0x00231EE4
 	public override int GetHashCode()
 	{
 		return this.spawnPosition.ToBlockPos().GetHashCode();
 	}
 
-	// Token: 0x040046DA RID: 18138
+	// Token: 0x040046EB RID: 18155
 	public SpawnPosition spawnPosition;
 
-	// Token: 0x040046DB RID: 18139
+	// Token: 0x040046EC RID: 18156
 	public int team;
 
-	// Token: 0x040046DC RID: 18140
+	// Token: 0x040046ED RID: 18157
 	public int activeInGameMode;
 }

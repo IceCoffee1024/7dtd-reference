@@ -2,32 +2,32 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x020002BA RID: 698
+// Token: 0x020002B9 RID: 697
 [Preserve]
 public class ConsoleCmdTrees : ConsoleCmdAbstract
 {
-	// Token: 0x060013FC RID: 5116 RVA: 0x00079E85 File Offset: 0x00078085
+	// Token: 0x06001406 RID: 5126 RVA: 0x00079F0B File Offset: 0x0007810B
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "trees" };
 	}
 
-	// Token: 0x060013FD RID: 5117 RVA: 0x00079E95 File Offset: 0x00078095
+	// Token: 0x06001407 RID: 5127 RVA: 0x00079F1B File Offset: 0x0007811B
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Switches trees on/off";
 	}
 
-	// Token: 0x060013FE RID: 5118 RVA: 0x00079E9C File Offset: 0x0007809C
+	// Token: 0x06001408 RID: 5128 RVA: 0x00079F22 File Offset: 0x00078122
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "trees - toggles\ntrees <value> - (off, on)";
 	}
 
-	// Token: 0x060013FF RID: 5119 RVA: 0x00079EA4 File Offset: 0x000780A4
+	// Token: 0x06001409 RID: 5129 RVA: 0x00079F2C File Offset: 0x0007812C
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count == 0)

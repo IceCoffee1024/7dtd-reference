@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000829 RID: 2089
+// Token: 0x0200082A RID: 2090
 [Preserve]
 public class NetPackagePartyQuestChange : NetPackage
 {
-	// Token: 0x06003D09 RID: 15625 RVA: 0x00186032 File Offset: 0x00184232
+	// Token: 0x06003D28 RID: 15656 RVA: 0x001868DE File Offset: 0x00184ADE
 	public NetPackagePartyQuestChange Setup(int _senderEntityID, byte _objectiveIndex, bool _isComplete, int _questCode)
 	{
 		this.senderEntityID = _senderEntityID;
@@ -16,7 +16,7 @@ public class NetPackagePartyQuestChange : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003D0A RID: 15626 RVA: 0x00186052 File Offset: 0x00184252
+	// Token: 0x06003D29 RID: 15657 RVA: 0x001868FE File Offset: 0x00184AFE
 	public override void read(PooledBinaryReader _br)
 	{
 		this.senderEntityID = _br.ReadInt32();
@@ -25,7 +25,7 @@ public class NetPackagePartyQuestChange : NetPackage
 		this.questCode = _br.ReadInt32();
 	}
 
-	// Token: 0x06003D0B RID: 15627 RVA: 0x00186084 File Offset: 0x00184284
+	// Token: 0x06003D2A RID: 15658 RVA: 0x00186930 File Offset: 0x00184B30
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -35,7 +35,7 @@ public class NetPackagePartyQuestChange : NetPackage
 		_bw.Write(this.questCode);
 	}
 
-	// Token: 0x06003D0C RID: 15628 RVA: 0x001860C0 File Offset: 0x001842C0
+	// Token: 0x06003D2B RID: 15659 RVA: 0x0018696C File Offset: 0x00184B6C
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -70,7 +70,7 @@ public class NetPackagePartyQuestChange : NetPackage
 		}
 	}
 
-	// Token: 0x06003D0D RID: 15629 RVA: 0x001861AC File Offset: 0x001843AC
+	// Token: 0x06003D2C RID: 15660 RVA: 0x00186A58 File Offset: 0x00184C58
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandlePlayer(World _world, EntityPlayerLocal localPlayer)
 	{
@@ -107,19 +107,19 @@ public class NetPackagePartyQuestChange : NetPackage
 		localPlayer.QuestJournal.RemoveSharedQuestEntry(this.questCode);
 	}
 
-	// Token: 0x040031B5 RID: 12725
+	// Token: 0x040031C7 RID: 12743
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int senderEntityID;
 
-	// Token: 0x040031B6 RID: 12726
+	// Token: 0x040031C8 RID: 12744
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte objectiveIndex;
 
-	// Token: 0x040031B7 RID: 12727
+	// Token: 0x040031C9 RID: 12745
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isComplete;
 
-	// Token: 0x040031B8 RID: 12728
+	// Token: 0x040031CA RID: 12746
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int questCode;
 }

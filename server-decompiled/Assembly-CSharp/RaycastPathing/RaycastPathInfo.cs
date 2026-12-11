@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace RaycastPathing
 {
-	// Token: 0x02001923 RID: 6435
+	// Token: 0x02001935 RID: 6453
 	[Preserve]
 	public class RaycastPathInfo
 	{
-		// Token: 0x0600C630 RID: 50736 RVA: 0x0048C31C File Offset: 0x0048A51C
+		// Token: 0x0600C6A0 RID: 50848 RVA: 0x0048F600 File Offset: 0x0048D800
 		public RaycastPathInfo(Vector3 start, Vector3 target)
 		{
 			this.Start = start;
@@ -19,8 +19,8 @@ namespace RaycastPathing
 			this.PathEndsIndoors = RaycastPathWorldUtils.IsUnderground(target);
 		}
 
-		// Token: 0x17001911 RID: 6417
-		// (get) Token: 0x0600C631 RID: 50737 RVA: 0x0048C383 File Offset: 0x0048A583
+		// Token: 0x17001927 RID: 6439
+		// (get) Token: 0x0600C6A1 RID: 50849 RVA: 0x0048F667 File Offset: 0x0048D867
 		public Vector3i StartBlockPos
 		{
 			get
@@ -29,8 +29,8 @@ namespace RaycastPathing
 			}
 		}
 
-		// Token: 0x17001912 RID: 6418
-		// (get) Token: 0x0600C632 RID: 50738 RVA: 0x0048C390 File Offset: 0x0048A590
+		// Token: 0x17001928 RID: 6440
+		// (get) Token: 0x0600C6A2 RID: 50850 RVA: 0x0048F674 File Offset: 0x0048D874
 		public Vector3i TargetBlockPos
 		{
 			get
@@ -39,41 +39,41 @@ namespace RaycastPathing
 			}
 		}
 
-		// Token: 0x17001913 RID: 6419
-		// (get) Token: 0x0600C633 RID: 50739 RVA: 0x0048C39D File Offset: 0x0048A59D
-		// (set) Token: 0x0600C634 RID: 50740 RVA: 0x0048C3A5 File Offset: 0x0048A5A5
+		// Token: 0x17001929 RID: 6441
+		// (get) Token: 0x0600C6A3 RID: 50851 RVA: 0x0048F681 File Offset: 0x0048D881
+		// (set) Token: 0x0600C6A4 RID: 50852 RVA: 0x0048F689 File Offset: 0x0048D889
 		public bool PathStartsIndoors
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x17001914 RID: 6420
-		// (get) Token: 0x0600C635 RID: 50741 RVA: 0x0048C3AE File Offset: 0x0048A5AE
-		// (set) Token: 0x0600C636 RID: 50742 RVA: 0x0048C3B6 File Offset: 0x0048A5B6
+		// Token: 0x1700192A RID: 6442
+		// (get) Token: 0x0600C6A5 RID: 50853 RVA: 0x0048F692 File Offset: 0x0048D892
+		// (set) Token: 0x0600C6A6 RID: 50854 RVA: 0x0048F69A File Offset: 0x0048D89A
 		public bool PathEndsIndoors
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x0600C637 RID: 50743 RVA: 0x0019D88C File Offset: 0x0019BA8C
+		// Token: 0x0600C6A7 RID: 50855 RVA: 0x0019E188 File Offset: 0x0019C388
 		public static implicit operator bool(RaycastPathInfo exists)
 		{
 			return exists != null;
 		}
 
-		// Token: 0x040095C9 RID: 38345
+		// Token: 0x04009634 RID: 38452
 		public readonly Vector3 Start;
 
-		// Token: 0x040095CA RID: 38346
+		// Token: 0x04009635 RID: 38453
 		public readonly Vector3 Target;
 
-		// Token: 0x040095CB RID: 38347
+		// Token: 0x04009636 RID: 38454
 		[PublicizedFrom(EAccessModifier.Private)]
 		public RaycastNode StartNode;
 
-		// Token: 0x040095CC RID: 38348
+		// Token: 0x04009637 RID: 38455
 		[PublicizedFrom(EAccessModifier.Private)]
 		public RaycastNode TargetNode;
 	}

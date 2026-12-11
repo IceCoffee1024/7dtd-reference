@@ -3,10 +3,10 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Xml.Linq;
 
-// Token: 0x02000D0E RID: 3342
+// Token: 0x02000D0F RID: 3343
 public class BlockPlaceholdersFromXml
 {
-	// Token: 0x06006591 RID: 26001 RVA: 0x0027EBF8 File Offset: 0x0027CDF8
+	// Token: 0x060065B2 RID: 26034 RVA: 0x0027FF70 File Offset: 0x0027E170
 	public static IEnumerator Load(XmlFile _xmlFile)
 	{
 		BlockPlaceholderMap.InitStatic();

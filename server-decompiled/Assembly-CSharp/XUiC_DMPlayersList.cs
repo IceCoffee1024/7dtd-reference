@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000D9C RID: 3484
+// Token: 0x02000D9D RID: 3485
 [Preserve]
 public class XUiC_DMPlayersList : XUiC_DMBaseList<XUiC_DMPlayersList.ListEntry>
 {
-	// Token: 0x17000B49 RID: 2889
-	// (get) Token: 0x0600690D RID: 26893 RVA: 0x0029B262 File Offset: 0x00299462
+	// Token: 0x17000B4B RID: 2891
+	// (get) Token: 0x0600692F RID: 26927 RVA: 0x0029C6D2 File Offset: 0x0029A8D2
 	public bool HasBlockedPlayers
 	{
 		get
@@ -17,8 +17,8 @@ public class XUiC_DMPlayersList : XUiC_DMBaseList<XUiC_DMPlayersList.ListEntry>
 		}
 	}
 
-	// Token: 0x17000B4A RID: 2890
-	// (get) Token: 0x0600690E RID: 26894 RVA: 0x0029B26D File Offset: 0x0029946D
+	// Token: 0x17000B4C RID: 2892
+	// (get) Token: 0x06006930 RID: 26928 RVA: 0x0029C6DD File Offset: 0x0029A8DD
 	public int BlockedPlayerCount
 	{
 		get
@@ -27,8 +27,8 @@ public class XUiC_DMPlayersList : XUiC_DMBaseList<XUiC_DMPlayersList.ListEntry>
 		}
 	}
 
-	// Token: 0x17000B4B RID: 2891
-	// (get) Token: 0x0600690F RID: 26895 RVA: 0x0029B27A File Offset: 0x0029947A
+	// Token: 0x17000B4D RID: 2893
+	// (get) Token: 0x06006931 RID: 26929 RVA: 0x0029C6EA File Offset: 0x0029A8EA
 	public IEnumerable<SaveInfoProvider.PlayerEntryInfo> BlockedPlayers
 	{
 		get
@@ -37,7 +37,7 @@ public class XUiC_DMPlayersList : XUiC_DMBaseList<XUiC_DMPlayersList.ListEntry>
 		}
 	}
 
-	// Token: 0x06006910 RID: 26896 RVA: 0x0029B284 File Offset: 0x00299484
+	// Token: 0x06006932 RID: 26930 RVA: 0x0029C6F4 File Offset: 0x0029A8F4
 	public override void Init()
 	{
 		base.Init();
@@ -50,7 +50,7 @@ public class XUiC_DMPlayersList : XUiC_DMBaseList<XUiC_DMPlayersList.ListEntry>
 		}
 	}
 
-	// Token: 0x06006911 RID: 26897 RVA: 0x0029B318 File Offset: 0x00299518
+	// Token: 0x06006933 RID: 26931 RVA: 0x0029C788 File Offset: 0x0029A988
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ProfileButtonOnPress(XUiController _sender, int _mouseButton)
 	{
@@ -63,7 +63,7 @@ public class XUiC_DMPlayersList : XUiC_DMBaseList<XUiC_DMPlayersList.ListEntry>
 		}
 	}
 
-	// Token: 0x06006912 RID: 26898 RVA: 0x0029B354 File Offset: 0x00299554
+	// Token: 0x06006934 RID: 26932 RVA: 0x0029C7C4 File Offset: 0x0029A9C4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void showProfileForEntry(int _index)
 	{
@@ -86,12 +86,12 @@ public class XUiC_DMPlayersList : XUiC_DMBaseList<XUiC_DMPlayersList.ListEntry>
 		PlatformManager.MultiPlatform.User.ShowProfile(entry.NativeUserId);
 	}
 
-	// Token: 0x06006913 RID: 26899 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06006935 RID: 26933 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void RebuildList(bool _resetFilter = false)
 	{
 	}
 
-	// Token: 0x06006914 RID: 26900 RVA: 0x0029B3CC File Offset: 0x002995CC
+	// Token: 0x06006936 RID: 26934 RVA: 0x0029C83C File Offset: 0x0029AA3C
 	public void RebuildList(IReadOnlyCollection<SaveInfoProvider.PlayerEntryInfo> _playerEntryInfos, bool _resetFilter = false)
 	{
 		this.ClearList(false);
@@ -115,7 +115,7 @@ public class XUiC_DMPlayersList : XUiC_DMBaseList<XUiC_DMPlayersList.ListEntry>
 		base.RebuildList(_resetFilter);
 	}
 
-	// Token: 0x06006915 RID: 26901 RVA: 0x0029B4A8 File Offset: 0x002996A8
+	// Token: 0x06006937 RID: 26935 RVA: 0x0029C918 File Offset: 0x0029AB18
 	public void ClearList(bool _resetFilter = false)
 	{
 		this.allEntries.Clear();
@@ -127,35 +127,35 @@ public class XUiC_DMPlayersList : XUiC_DMBaseList<XUiC_DMPlayersList.ListEntry>
 		base.RebuildList(_resetFilter);
 	}
 
-	// Token: 0x06006916 RID: 26902 RVA: 0x0029B4DF File Offset: 0x002996DF
+	// Token: 0x06006938 RID: 26936 RVA: 0x0029C94F File Offset: 0x0029AB4F
 	public void ShowLoading()
 	{
 		this.loadingView.IsVisible = true;
 	}
 
-	// Token: 0x04005100 RID: 20736
+	// Token: 0x04005113 RID: 20755
 	[XuiBindComponent("lblPlayerLimit", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_Label lblPlayerLimit;
 
-	// Token: 0x04005101 RID: 20737
+	// Token: 0x04005114 RID: 20756
 	[XuiBindComponent("loadingOverlay", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiView loadingView;
 
-	// Token: 0x04005102 RID: 20738
+	// Token: 0x04005115 RID: 20757
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<XUiController> profileButtons = new List<XUiController>();
 
-	// Token: 0x04005103 RID: 20739
+	// Token: 0x04005116 RID: 20758
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<SaveInfoProvider.PlayerEntryInfo> blockedPlayers = new List<SaveInfoProvider.PlayerEntryInfo>();
 
-	// Token: 0x02000D9D RID: 3485
+	// Token: 0x02000D9E RID: 3486
 	[Preserve]
 	public class ListEntry : XUiListEntry<XUiC_DMPlayersList.ListEntry>
 	{
-		// Token: 0x06006918 RID: 26904 RVA: 0x0029B50C File Offset: 0x0029970C
+		// Token: 0x0600693A RID: 26938 RVA: 0x0029C97C File Offset: 0x0029AB7C
 		public ListEntry(SaveInfoProvider.PlayerEntryInfo _playerEntryInfo)
 		{
 			this.PlayerEntryInfo = _playerEntryInfo;
@@ -171,13 +171,13 @@ public class XUiC_DMPlayersList : XUiC_DMBaseList<XUiC_DMPlayersList.ListEntry>
 			this.NativeUserId = _playerEntryInfo.NativeUserId;
 		}
 
-		// Token: 0x06006919 RID: 26905 RVA: 0x0029B59E File Offset: 0x0029979E
+		// Token: 0x0600693B RID: 26939 RVA: 0x0029CA0E File Offset: 0x0029AC0E
 		public bool CanShowProfile()
 		{
 			return this.NativeUserId != null && PlatformManager.MultiPlatform.User.CanShowProfile(this.NativeUserId);
 		}
 
-		// Token: 0x0600691A RID: 26906 RVA: 0x0029B5BF File Offset: 0x002997BF
+		// Token: 0x0600693C RID: 26940 RVA: 0x0029CA2F File Offset: 0x0029AC2F
 		public override int CompareTo(XUiC_DMPlayersList.ListEntry _otherEntry)
 		{
 			if (_otherEntry != null)
@@ -187,49 +187,49 @@ public class XUiC_DMPlayersList : XUiC_DMBaseList<XUiC_DMPlayersList.ListEntry>
 			return 1;
 		}
 
-		// Token: 0x0600691B RID: 26907 RVA: 0x0029B5D7 File Offset: 0x002997D7
+		// Token: 0x0600693D RID: 26941 RVA: 0x0029CA47 File Offset: 0x0029AC47
 		public override bool MatchesSearch(string _searchString)
 		{
 			return (this.PlayerName ?? this.CachedName).ContainsCaseInsensitive(_searchString);
 		}
 
-		// Token: 0x04005104 RID: 20740
+		// Token: 0x04005117 RID: 20759
 		public readonly string ID;
 
-		// Token: 0x04005105 RID: 20741
+		// Token: 0x04005118 RID: 20760
 		public readonly string CachedName;
 
-		// Token: 0x04005106 RID: 20742
+		// Token: 0x04005119 RID: 20761
 		public readonly string PlayerName;
 
-		// Token: 0x04005107 RID: 20743
+		// Token: 0x0400511A RID: 20762
 		public readonly string Platform;
 
-		// Token: 0x04005108 RID: 20744
+		// Token: 0x0400511B RID: 20763
 		public readonly DateTime LastPlayed;
 
-		// Token: 0x04005109 RID: 20745
+		// Token: 0x0400511C RID: 20764
 		public readonly int PlayerLevel;
 
-		// Token: 0x0400510A RID: 20746
+		// Token: 0x0400511D RID: 20765
 		public readonly float DistanceWalked;
 
-		// Token: 0x0400510B RID: 20747
+		// Token: 0x0400511E RID: 20766
 		public readonly long SaveSize;
 
-		// Token: 0x0400510C RID: 20748
+		// Token: 0x0400511F RID: 20767
 		public readonly PlatformUserIdentifierAbs NativeUserId;
 
-		// Token: 0x0400510D RID: 20749
+		// Token: 0x04005120 RID: 20768
 		public readonly SaveInfoProvider.PlayerEntryInfo PlayerEntryInfo;
 	}
 
-	// Token: 0x02000D9E RID: 3486
+	// Token: 0x02000D9F RID: 3487
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public class EntryController : XUiC_List<XUiC_DMPlayersList.ListEntry>.XUiC_ListEntry
 	{
-		// Token: 0x0600691C RID: 26908 RVA: 0x0029B5EF File Offset: 0x002997EF
+		// Token: 0x0600693E RID: 26942 RVA: 0x0029CA5F File Offset: 0x0029AC5F
 		[XuiXmlBinding("savename")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingSaveName()
@@ -244,7 +244,7 @@ public class XUiC_DMPlayersList : XUiC_DMBaseList<XUiC_DMPlayersList.ListEntry>
 			return text;
 		}
 
-		// Token: 0x0600691D RID: 26909 RVA: 0x0029B622 File Offset: 0x00299822
+		// Token: 0x0600693F RID: 26943 RVA: 0x0029CA92 File Offset: 0x0029AC92
 		[XuiXmlBinding("platform")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingPlatform()
@@ -253,7 +253,7 @@ public class XUiC_DMPlayersList : XUiC_DMBaseList<XUiC_DMPlayersList.ListEntry>
 			return ((entryData != null) ? entryData.Platform : null) ?? "";
 		}
 
-		// Token: 0x0600691E RID: 26910 RVA: 0x0029B640 File Offset: 0x00299840
+		// Token: 0x06006940 RID: 26944 RVA: 0x0029CAB0 File Offset: 0x0029ACB0
 		[XuiXmlBinding("lastplayed")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingLastPlayed()
@@ -262,7 +262,7 @@ public class XUiC_DMPlayersList : XUiC_DMBaseList<XUiC_DMPlayersList.ListEntry>
 			return ((entryData != null) ? entryData.LastPlayed.ToString("yyyy-MM-dd HH:mm") : null) ?? "";
 		}
 
-		// Token: 0x0600691F RID: 26911 RVA: 0x0029B678 File Offset: 0x00299878
+		// Token: 0x06006941 RID: 26945 RVA: 0x0029CAE8 File Offset: 0x0029ACE8
 		[XuiXmlBinding("lastplayedinfo")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingLastPlayedInfo()
@@ -275,7 +275,7 @@ public class XUiC_DMPlayersList : XUiC_DMBaseList<XUiC_DMPlayersList.ListEntry>
 			return string.Format("{0} {1}", num, Localization.Get("xuiDmDaysAgo", false, null));
 		}
 
-		// Token: 0x06006920 RID: 26912 RVA: 0x0029B6D0 File Offset: 0x002998D0
+		// Token: 0x06006942 RID: 26946 RVA: 0x0029CB40 File Offset: 0x0029AD40
 		[XuiXmlBinding("level")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingLevel()
@@ -291,7 +291,7 @@ public class XUiC_DMPlayersList : XUiC_DMBaseList<XUiC_DMPlayersList.ListEntry>
 			return "-";
 		}
 
-		// Token: 0x06006921 RID: 26913 RVA: 0x0029B728 File Offset: 0x00299928
+		// Token: 0x06006943 RID: 26947 RVA: 0x0029CB98 File Offset: 0x0029AD98
 		[XuiXmlBinding("distance")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingDistance()
@@ -307,7 +307,7 @@ public class XUiC_DMPlayersList : XUiC_DMBaseList<XUiC_DMPlayersList.ListEntry>
 			return "-";
 		}
 
-		// Token: 0x06006922 RID: 26914 RVA: 0x0029B784 File Offset: 0x00299984
+		// Token: 0x06006944 RID: 26948 RVA: 0x0029CBF4 File Offset: 0x0029ADF4
 		[XuiXmlBinding("canShowProfile")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool bindingCanShowProfile()

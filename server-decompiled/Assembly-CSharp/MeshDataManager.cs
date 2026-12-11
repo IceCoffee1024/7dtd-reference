@@ -8,29 +8,29 @@ using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Token: 0x02000B77 RID: 2935
+// Token: 0x02000B78 RID: 2936
 public class MeshDataManager
 {
-	// Token: 0x06005864 RID: 22628 RVA: 0x0021EFE8 File Offset: 0x0021D1E8
+	// Token: 0x06005884 RID: 22660 RVA: 0x00220238 File Offset: 0x0021E438
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MeshDataManager()
 	{
 	}
 
-	// Token: 0x06005865 RID: 22629 RVA: 0x0021F006 File Offset: 0x0021D206
+	// Token: 0x06005885 RID: 22661 RVA: 0x00220256 File Offset: 0x0021E456
 	public static void Init()
 	{
 		MeshDataManager.Enabled = true;
 	}
 
-	// Token: 0x06005866 RID: 22630 RVA: 0x0021F00E File Offset: 0x0021D20E
+	// Token: 0x06005886 RID: 22662 RVA: 0x0022025E File Offset: 0x0021E45E
 	public void LateUpdate()
 	{
 		this.CheckUnstarted();
 		this.CompleteBatches();
 	}
 
-	// Token: 0x06005867 RID: 22631 RVA: 0x0021F01C File Offset: 0x0021D21C
+	// Token: 0x06005887 RID: 22663 RVA: 0x0022026C File Offset: 0x0021E46C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CheckUnstarted()
 	{
@@ -42,7 +42,7 @@ public class MeshDataManager
 		this.StartBatches();
 	}
 
-	// Token: 0x06005868 RID: 22632 RVA: 0x0021F040 File Offset: 0x0021D240
+	// Token: 0x06005888 RID: 22664 RVA: 0x00220290 File Offset: 0x0021E490
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CompleteBatches()
 	{
@@ -89,7 +89,7 @@ public class MeshDataManager
 		}
 	}
 
-	// Token: 0x06005869 RID: 22633 RVA: 0x0021F130 File Offset: 0x0021D330
+	// Token: 0x06005889 RID: 22665 RVA: 0x00220380 File Offset: 0x0021E580
 	[PublicizedFrom(EAccessModifier.Private)]
 	public unsafe static bool PreValidateJobData(Mesh mesh, ReadOnlySpan<Vector3> vertices, ReadOnlySpan<int> indices, ReadOnlySpan<Vector3> normals, ReadOnlySpan<Vector4> tangents, ReadOnlySpan<Color> colors, ReadOnlySpan<Vector2> texCoord0s, ReadOnlySpan<Vector2> texCoord1s)
 	{
@@ -151,7 +151,7 @@ public class MeshDataManager
 		return true;
 	}
 
-	// Token: 0x0600586A RID: 22634 RVA: 0x0021F36C File Offset: 0x0021D56C
+	// Token: 0x0600588A RID: 22666 RVA: 0x002205BC File Offset: 0x0021E7BC
 	public void Add(Mesh mesh, ArrayListMP<Vector3> vertices, ArrayListMP<int> indices, ArrayListMP<Vector3> normals, ArrayListMP<Vector4> tangents, ArrayListMP<Color> colors, ArrayListMP<Vector2> texCoord0s, ArrayListMP<Vector2> texCoord1s, PinnedBuffer.Ownership ownership, bool generateNormals = false, bool generateTangents = false, bool recalculateUvDistributionMetrics = false, bool sameFrameUpload = false, Action onJobComplete = null)
 	{
 		using (MeshDataManager.s_markerAdd.Auto())
@@ -168,7 +168,7 @@ public class MeshDataManager
 		}
 	}
 
-	// Token: 0x0600586B RID: 22635 RVA: 0x0021F420 File Offset: 0x0021D620
+	// Token: 0x0600588B RID: 22667 RVA: 0x00220670 File Offset: 0x0021E870
 	public void StartBatches()
 	{
 		using (MeshDataManager.s_markerStartBatches.Auto())
@@ -188,7 +188,7 @@ public class MeshDataManager
 		}
 	}
 
-	// Token: 0x0600586C RID: 22636 RVA: 0x0021F4E4 File Offset: 0x0021D6E4
+	// Token: 0x0600588C RID: 22668 RVA: 0x00220734 File Offset: 0x0021E934
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void StartBatch(IEnumerable<MeshDataManager.JobState> stateSupplier)
 	{
@@ -206,7 +206,7 @@ public class MeshDataManager
 		}
 		catch (Exception ex)
 		{
-			Log.Exception(ex);
+			Log.Exception(ex, "Failed to start batch", "Engine.Terrain", new SdtdErrorCodes?(SdtdErrorCodes.MeshDataStartError));
 		}
 		finally
 		{
@@ -217,7 +217,7 @@ public class MeshDataManager
 		}
 	}
 
-	// Token: 0x0600586D RID: 22637 RVA: 0x0021F554 File Offset: 0x0021D754
+	// Token: 0x0600588D RID: 22669 RVA: 0x002207B8 File Offset: 0x0021E9B8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static ReadOnlySpan<T> ToReadOnlySpan<T>(ArrayListMP<T> list) where T : new()
 	{
@@ -228,7 +228,7 @@ public class MeshDataManager
 		return ReadOnlySpan<T>.Empty;
 	}
 
-	// Token: 0x0600586E RID: 22638 RVA: 0x0021F578 File Offset: 0x0021D778
+	// Token: 0x0600588E RID: 22670 RVA: 0x002207DC File Offset: 0x0021E9DC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MeshDataManager.JobState CreateJobState(Mesh mesh, ArrayListMP<Vector3> vertices, ArrayListMP<int> indices, ArrayListMP<Vector3> normals, ArrayListMP<Vector4> tangents, ArrayListMP<Color> colors, ArrayListMP<Vector2> texCoord0s, ArrayListMP<Vector2> texCoord1s, PinnedBuffer.Ownership ownership, bool generateNormals, bool generateTangents, bool recalculateUvDistributionMetrics, bool sameFrameUpload, Action onJobComplete)
 	{
@@ -286,37 +286,37 @@ public class MeshDataManager
 		return jobState2;
 	}
 
-	// Token: 0x0400448A RID: 17546
+	// Token: 0x0400449B RID: 17563
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ProfilerMarker s_markerCompleteBatches = new ProfilerMarker("MeshDataManager.CompleteBatches");
 
-	// Token: 0x0400448B RID: 17547
+	// Token: 0x0400449C RID: 17564
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ProfilerMarker s_markerAdd = new ProfilerMarker("MeshDataManager.Add");
 
-	// Token: 0x0400448C RID: 17548
+	// Token: 0x0400449D RID: 17565
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ProfilerMarker s_markerStartBatches = new ProfilerMarker("MeshDataManager.StartBatches");
 
-	// Token: 0x0400448D RID: 17549
+	// Token: 0x0400449E RID: 17566
 	public static readonly MeshDataManager Instance = new MeshDataManager();
 
-	// Token: 0x0400448E RID: 17550
+	// Token: 0x0400449F RID: 17567
 	public static bool Enabled;
 
-	// Token: 0x0400448F RID: 17551
+	// Token: 0x040044A0 RID: 17568
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<MeshDataManager.JobState> m_toStart = new List<MeshDataManager.JobState>();
 
-	// Token: 0x04004490 RID: 17552
+	// Token: 0x040044A1 RID: 17569
 	[PublicizedFrom(EAccessModifier.Private)]
 	public LinkedList<MeshDataManager.JobBatch> m_running = new LinkedList<MeshDataManager.JobBatch>();
 
-	// Token: 0x02000B78 RID: 2936
+	// Token: 0x02000B79 RID: 2937
 	[PublicizedFrom(EAccessModifier.Private)]
 	public sealed class JobBatch : IDisposable
 	{
-		// Token: 0x06005870 RID: 22640 RVA: 0x0021F718 File Offset: 0x0021D918
+		// Token: 0x06005890 RID: 22672 RVA: 0x0022097C File Offset: 0x0021EB7C
 		public JobBatch(IEnumerable<MeshDataManager.JobState> stateSupplier)
 		{
 			this.m_states = stateSupplier.ToArray<MeshDataManager.JobState>();
@@ -331,7 +331,7 @@ public class MeshDataManager
 		}
 
 		// Token: 0x17000973 RID: 2419
-		// (get) Token: 0x06005871 RID: 22641 RVA: 0x0021F792 File Offset: 0x0021D992
+		// (get) Token: 0x06005891 RID: 22673 RVA: 0x002209F6 File Offset: 0x0021EBF6
 		public IReadOnlyList<MeshDataManager.JobState> States
 		{
 			get
@@ -340,7 +340,7 @@ public class MeshDataManager
 			}
 		}
 
-		// Token: 0x06005872 RID: 22642 RVA: 0x0021F79C File Offset: 0x0021D99C
+		// Token: 0x06005892 RID: 22674 RVA: 0x00220A00 File Offset: 0x0021EC00
 		public void Start()
 		{
 			Task[] array = new Task[this.m_states.Length];
@@ -351,7 +351,7 @@ public class MeshDataManager
 			this.m_statesAllComplete = Task.WhenAll(array);
 		}
 
-		// Token: 0x06005873 RID: 22643 RVA: 0x0021F7F4 File Offset: 0x0021D9F4
+		// Token: 0x06005893 RID: 22675 RVA: 0x00220A58 File Offset: 0x0021EC58
 		public bool TryApplyAndDispose()
 		{
 			if (this.m_disposedMeshData || this.m_disposed)
@@ -368,7 +368,7 @@ public class MeshDataManager
 			}
 			catch (Exception ex)
 			{
-				Log.Exception(ex);
+				Log.Exception(ex, "Failed waiting for states to complete", "Engine.Terrain", new SdtdErrorCodes?(SdtdErrorCodes.MeshDataApplyError));
 			}
 			Mesh[] array = this.m_states.Select<MeshDataManager.JobState, Mesh>((MeshDataManager.JobState s) => s.Mesh).ToArray<Mesh>();
 			this.m_disposedMeshData = true;
@@ -382,14 +382,14 @@ public class MeshDataManager
 				}
 				catch (Exception ex2)
 				{
-					Log.Exception(ex2);
+					Log.Exception(ex2, string.Format("Failed on PostApply for state {0}", jobState), "Engine.Terrain", new SdtdErrorCodes?(SdtdErrorCodes.MeshDataApplyError));
 				}
 			}
 			this.Dispose();
 			return true;
 		}
 
-		// Token: 0x06005874 RID: 22644 RVA: 0x0021F8DC File Offset: 0x0021DADC
+		// Token: 0x06005894 RID: 22676 RVA: 0x00220B6C File Offset: 0x0021ED6C
 		public void Dispose()
 		{
 			if (this.m_disposed)
@@ -408,7 +408,7 @@ public class MeshDataManager
 				}
 				catch (Exception ex)
 				{
-					Log.Exception(ex);
+					Log.Exception(ex, "Failed disposing state: {state}", "Engine.Terrain", new SdtdErrorCodes?(SdtdErrorCodes.MeshDataDisposeError));
 				}
 			}
 			if (!this.m_disposedMeshData)
@@ -419,36 +419,36 @@ public class MeshDataManager
 			}
 		}
 
-		// Token: 0x04004491 RID: 17553
+		// Token: 0x040044A2 RID: 17570
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Mesh.MeshDataArray m_meshDataArray;
 
-		// Token: 0x04004492 RID: 17554
+		// Token: 0x040044A3 RID: 17571
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly MeshDataManager.JobState[] m_states;
 
-		// Token: 0x04004493 RID: 17555
+		// Token: 0x040044A4 RID: 17572
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly bool m_sameFrameUpload;
 
-		// Token: 0x04004494 RID: 17556
+		// Token: 0x040044A5 RID: 17573
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Task m_statesAllComplete;
 
-		// Token: 0x04004495 RID: 17557
+		// Token: 0x040044A6 RID: 17574
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool m_disposed;
 
-		// Token: 0x04004496 RID: 17558
+		// Token: 0x040044A7 RID: 17575
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool m_disposedMeshData;
 	}
 
-	// Token: 0x02000B7A RID: 2938
+	// Token: 0x02000B7B RID: 2939
 	[PublicizedFrom(EAccessModifier.Private)]
 	public sealed class JobState : IDisposable
 	{
-		// Token: 0x06005879 RID: 22649 RVA: 0x0021F978 File Offset: 0x0021DB78
+		// Token: 0x06005899 RID: 22681 RVA: 0x00220C1C File Offset: 0x0021EE1C
 		public JobState(Mesh mesh, PinnedBuffer<Vector3> vertices, PinnedBuffer<int> indices, PinnedBuffer<Vector3> normals, PinnedBuffer<Vector4> tangents, PinnedBuffer<Color> colors, PinnedBuffer<Vector2> texCoord0s, PinnedBuffer<Vector2> texCoord1s, bool generateNormals, bool generateTangents, bool recalculateUvDistributionMetrics, bool sameFrameUpload, Action onJobComplete)
 		{
 			this.Mesh = mesh;
@@ -466,7 +466,7 @@ public class MeshDataManager
 			this.OnJobComplete = onJobComplete;
 		}
 
-		// Token: 0x0600587A RID: 22650 RVA: 0x0021F9F0 File Offset: 0x0021DBF0
+		// Token: 0x0600589A RID: 22682 RVA: 0x00220C94 File Offset: 0x0021EE94
 		public void Dispose()
 		{
 			CancellationTokenSource copyTaskCancellation = this.CopyTaskCancellation;
@@ -549,7 +549,7 @@ public class MeshDataManager
 			}
 			catch (Exception ex)
 			{
-				Log.Exception(ex);
+				Log.Exception(ex, "Failed to invoke OnJobComplete", "Engine.Terrain", new SdtdErrorCodes?(SdtdErrorCodes.MeshDataDisposeError));
 			}
 			finally
 			{
@@ -557,14 +557,14 @@ public class MeshDataManager
 			}
 		}
 
-		// Token: 0x0600587B RID: 22651 RVA: 0x0021FB50 File Offset: 0x0021DD50
+		// Token: 0x0600589B RID: 22683 RVA: 0x00220E08 File Offset: 0x0021F008
 		public Task Start(Mesh.MeshData meshData)
 		{
 			this.CopyTaskCancellation = new CancellationTokenSource();
 			return this.CopyTask = Task.Run(() => this.CopyToMeshData(meshData, this.CopyTaskCancellation.Token), this.CopyTaskCancellation.Token);
 		}
 
-		// Token: 0x0600587C RID: 22652 RVA: 0x0021FBA4 File Offset: 0x0021DDA4
+		// Token: 0x0600589C RID: 22684 RVA: 0x00220E5C File Offset: 0x0021F05C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public async Task CopyToMeshData(Mesh.MeshData meshData, CancellationToken cancellationToken)
 		{
@@ -625,7 +625,7 @@ public class MeshDataManager
 			await Task.WhenAll(list);
 		}
 
-		// Token: 0x0600587D RID: 22653 RVA: 0x0021FBF7 File Offset: 0x0021DDF7
+		// Token: 0x0600589D RID: 22685 RVA: 0x00220EAF File Offset: 0x0021F0AF
 		public void PostApply()
 		{
 			this.Mesh.bounds = this.Bounds;
@@ -635,69 +635,69 @@ public class MeshDataManager
 			}
 		}
 
-		// Token: 0x0400449A RID: 17562
+		// Token: 0x040044AB RID: 17579
 		public readonly Mesh Mesh;
 
-		// Token: 0x0400449B RID: 17563
+		// Token: 0x040044AC RID: 17580
 		[PublicizedFrom(EAccessModifier.Private)]
 		public PinnedBuffer<Vector3> Vertices;
 
-		// Token: 0x0400449C RID: 17564
+		// Token: 0x040044AD RID: 17581
 		[PublicizedFrom(EAccessModifier.Private)]
 		public PinnedBuffer<int> Indices;
 
-		// Token: 0x0400449D RID: 17565
+		// Token: 0x040044AE RID: 17582
 		[PublicizedFrom(EAccessModifier.Private)]
 		public PinnedBuffer<Vector3> Normals;
 
-		// Token: 0x0400449E RID: 17566
+		// Token: 0x040044AF RID: 17583
 		[PublicizedFrom(EAccessModifier.Private)]
 		public PinnedBuffer<Vector4> Tangents;
 
-		// Token: 0x0400449F RID: 17567
+		// Token: 0x040044B0 RID: 17584
 		[PublicizedFrom(EAccessModifier.Private)]
 		public PinnedBuffer<Color> Colors;
 
-		// Token: 0x040044A0 RID: 17568
+		// Token: 0x040044B1 RID: 17585
 		[PublicizedFrom(EAccessModifier.Private)]
 		public PinnedBuffer<Vector2> TexCoord0s;
 
-		// Token: 0x040044A1 RID: 17569
+		// Token: 0x040044B2 RID: 17586
 		[PublicizedFrom(EAccessModifier.Private)]
 		public PinnedBuffer<Vector2> TexCoord1s;
 
-		// Token: 0x040044A2 RID: 17570
+		// Token: 0x040044B3 RID: 17587
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly bool GenerateNormals;
 
-		// Token: 0x040044A3 RID: 17571
+		// Token: 0x040044B4 RID: 17588
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly bool GenerateTangents;
 
-		// Token: 0x040044A4 RID: 17572
+		// Token: 0x040044B5 RID: 17589
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly bool RecalculateUvDistributionMetrics;
 
-		// Token: 0x040044A5 RID: 17573
+		// Token: 0x040044B6 RID: 17590
 		public readonly bool SameFrameUpload;
 
-		// Token: 0x040044A6 RID: 17574
+		// Token: 0x040044B7 RID: 17591
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Action OnJobComplete;
 
-		// Token: 0x040044A7 RID: 17575
+		// Token: 0x040044B8 RID: 17592
 		[PublicizedFrom(EAccessModifier.Private)]
 		public CancellationTokenSource CopyTaskCancellation;
 
-		// Token: 0x040044A8 RID: 17576
+		// Token: 0x040044B9 RID: 17593
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Task CopyTask;
 
-		// Token: 0x040044A9 RID: 17577
+		// Token: 0x040044BA RID: 17594
 		[PublicizedFrom(EAccessModifier.Private)]
 		public PinnedBuffer<VertexAttributeDescriptor> VertexAttributes;
 
-		// Token: 0x040044AA RID: 17578
+		// Token: 0x040044BB RID: 17595
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Bounds Bounds;
 	}

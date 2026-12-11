@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000609 RID: 1545
+// Token: 0x02000608 RID: 1544
 [Preserve]
 public class ItemClassTorch : ItemClass
 {
-	// Token: 0x06003273 RID: 12915 RVA: 0x00147078 File Offset: 0x00145278
+	// Token: 0x06003288 RID: 12936 RVA: 0x001475D8 File Offset: 0x001457D8
 	public override void StartHolding(ItemInventoryData _data, Transform _modelTransform)
 	{
 		base.StartHolding(_data, _modelTransform);
@@ -21,7 +21,7 @@ public class ItemClassTorch : ItemClass
 		}
 	}
 
-	// Token: 0x06003274 RID: 12916 RVA: 0x001470B8 File Offset: 0x001452B8
+	// Token: 0x06003289 RID: 12937 RVA: 0x00147618 File Offset: 0x00145818
 	public override void StopHolding(ItemInventoryData _data, Transform _modelTransform)
 	{
 		base.StopHolding(_data, _modelTransform);
@@ -36,7 +36,7 @@ public class ItemClassTorch : ItemClass
 		}
 	}
 
-	// Token: 0x06003275 RID: 12917 RVA: 0x001470F6 File Offset: 0x001452F6
+	// Token: 0x0600328A RID: 12938 RVA: 0x00147656 File Offset: 0x00145856
 	public override BlockValue OnConvertToBlockValue(ItemValue _itemValue, BlockValue _blueprintBlockValue)
 	{
 		_blueprintBlockValue.meta = (byte)((int)_itemValue.UseTimes & 15);
@@ -44,13 +44,13 @@ public class ItemClassTorch : ItemClass
 		return _blueprintBlockValue;
 	}
 
-	// Token: 0x06003276 RID: 12918 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x0600328B RID: 12939 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override RenderCubeType GetFocusType(ItemInventoryData _data)
 	{
 		return RenderCubeType.None;
 	}
 
-	// Token: 0x06003277 RID: 12919 RVA: 0x00147120 File Offset: 0x00145320
+	// Token: 0x0600328C RID: 12940 RVA: 0x00147680 File Offset: 0x00145880
 	public override void OnHoldingUpdate(ItemInventoryData _data)
 	{
 		base.OnHoldingUpdate(_data);

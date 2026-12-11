@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FA9 RID: 4009
+// Token: 0x02000FAB RID: 4011
 [Preserve]
 public class XUiC_MapPopupEntry : XUiController
 {
-	// Token: 0x06007E0F RID: 32271 RVA: 0x002FEA88 File Offset: 0x002FCC88
+	// Token: 0x06007E35 RID: 32309 RVA: 0x003002EC File Offset: 0x002FE4EC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnHovered(bool _isOver)
 	{

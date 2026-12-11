@@ -2,12 +2,12 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200109F RID: 4255
+// Token: 0x020010A1 RID: 4257
 [Preserve]
 public class XUiC_SubtitlesDisplay : XUiController
 {
-	// Token: 0x17000FE2 RID: 4066
-	// (get) Token: 0x060086C9 RID: 34505 RVA: 0x003380CC File Offset: 0x003362CC
+	// Token: 0x17000FE5 RID: 4069
+	// (get) Token: 0x060086EF RID: 34543 RVA: 0x00339A0C File Offset: 0x00337C0C
 	public static NGUIWindowManager PlayerNguiWindowManager
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -25,9 +25,9 @@ public class XUiC_SubtitlesDisplay : XUiController
 		}
 	}
 
-	// Token: 0x17000FE3 RID: 4067
-	// (get) Token: 0x060086CA RID: 34506 RVA: 0x00338105 File Offset: 0x00336305
-	// (set) Token: 0x060086CB RID: 34507 RVA: 0x0033810C File Offset: 0x0033630C
+	// Token: 0x17000FE6 RID: 4070
+	// (get) Token: 0x060086F0 RID: 34544 RVA: 0x00339A45 File Offset: 0x00337C45
+	// (set) Token: 0x060086F1 RID: 34545 RVA: 0x00339A4C File Offset: 0x00337C4C
 	public static bool IsDisplaying
 	{
 		get
@@ -45,7 +45,7 @@ public class XUiC_SubtitlesDisplay : XUiController
 		}
 	}
 
-	// Token: 0x060086CC RID: 34508 RVA: 0x00338130 File Offset: 0x00336330
+	// Token: 0x060086F2 RID: 34546 RVA: 0x00339A70 File Offset: 0x00337C70
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setSubtitle(string _speaker, string _content, float _duration, bool _centerAlign)
 	{
@@ -58,7 +58,7 @@ public class XUiC_SubtitlesDisplay : XUiController
 		XUiC_SubtitlesDisplay.IsDisplaying = true;
 	}
 
-	// Token: 0x060086CD RID: 34509 RVA: 0x0033818C File Offset: 0x0033638C
+	// Token: 0x060086F3 RID: 34547 RVA: 0x00339ACC File Offset: 0x00337CCC
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -71,14 +71,14 @@ public class XUiC_SubtitlesDisplay : XUiController
 		}
 	}
 
-	// Token: 0x060086CE RID: 34510 RVA: 0x0033820C File Offset: 0x0033640C
+	// Token: 0x060086F4 RID: 34548 RVA: 0x00339B4C File Offset: 0x00337D4C
 	public override void OnClose()
 	{
 		base.OnClose();
 		XUiC_SubtitlesDisplay.IsDisplaying = false;
 	}
 
-	// Token: 0x060086CF RID: 34511 RVA: 0x0033821C File Offset: 0x0033641C
+	// Token: 0x060086F5 RID: 34549 RVA: 0x00339B5C File Offset: 0x00337D5C
 	public static void DisplaySubtitle(XUi _xui, string _speakerText, string _contentText, float _duration = 3f, bool _centerAlign = false)
 	{
 		XUiC_SubtitlesDisplay instance = XUiC_SubtitlesDisplay.getInstance(_xui);
@@ -94,7 +94,7 @@ public class XUiC_SubtitlesDisplay : XUiController
 		}
 	}
 
-	// Token: 0x060086D0 RID: 34512 RVA: 0x00338284 File Offset: 0x00336484
+	// Token: 0x060086F6 RID: 34550 RVA: 0x00339BC4 File Offset: 0x00337DC4
 	public static void Close(XUi _xui)
 	{
 		XUiC_SubtitlesDisplay instance = XUiC_SubtitlesDisplay.getInstance(_xui);
@@ -105,64 +105,64 @@ public class XUiC_SubtitlesDisplay : XUiController
 		_xui.playerUI.windowManager.Close(instance.windowGroup, false);
 	}
 
-	// Token: 0x060086D1 RID: 34513 RVA: 0x003382B3 File Offset: 0x003364B3
+	// Token: 0x060086F7 RID: 34551 RVA: 0x00339BF3 File Offset: 0x00337DF3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static XUiC_SubtitlesDisplay getInstance(XUi _xui)
 	{
 		return _xui.GetChildByType<XUiC_SubtitlesDisplay>();
 	}
 
-	// Token: 0x0400642C RID: 25644
+	// Token: 0x04006441 RID: 25665
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float MinDuration = 3f;
 
-	// Token: 0x0400642D RID: 25645
+	// Token: 0x04006442 RID: 25666
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float DurationAdd = 1f;
 
-	// Token: 0x0400642E RID: 25646
+	// Token: 0x04006443 RID: 25667
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int LabelPadding = 28;
 
-	// Token: 0x0400642F RID: 25647
+	// Token: 0x04006444 RID: 25668
 	[XuiBindComponent("lblSpeaker", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_Label speakerLabel;
 
-	// Token: 0x04006430 RID: 25648
+	// Token: 0x04006445 RID: 25669
 	[XuiBindComponent("lblSubtitle", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_Label subtitlesLabel;
 
-	// Token: 0x04006431 RID: 25649
+	// Token: 0x04006446 RID: 25670
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float openTime;
 
-	// Token: 0x04006432 RID: 25650
+	// Token: 0x04006447 RID: 25671
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float duration;
 
-	// Token: 0x04006433 RID: 25651
+	// Token: 0x04006448 RID: 25672
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int targetHeight = 64;
 
-	// Token: 0x04006434 RID: 25652
+	// Token: 0x04006449 RID: 25673
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool pendingUpdate;
 
-	// Token: 0x04006435 RID: 25653
+	// Token: 0x0400644A RID: 25674
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string pendingText = "";
 
-	// Token: 0x04006436 RID: 25654
+	// Token: 0x0400644B RID: 25675
 	[PublicizedFrom(EAccessModifier.Private)]
 	public NGUIText.Alignment alignment = NGUIText.Alignment.Left;
 
-	// Token: 0x04006437 RID: 25655
+	// Token: 0x0400644C RID: 25676
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool isDisplaying;
 
-	// Token: 0x04006438 RID: 25656
+	// Token: 0x0400644D RID: 25677
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static NGUIWindowManager _playerNguiWindowManager;
 }

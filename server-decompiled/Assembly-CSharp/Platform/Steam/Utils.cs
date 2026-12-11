@@ -5,10 +5,10 @@ using Steamworks;
 
 namespace Platform.Steam
 {
-	// Token: 0x02001D07 RID: 7431
+	// Token: 0x02001D1B RID: 7451
 	public class Utils : IUtils
 	{
-		// Token: 0x0600DC0E RID: 56334 RVA: 0x004E975E File Offset: 0x004E795E
+		// Token: 0x0600DC94 RID: 56468 RVA: 0x004ED27E File Offset: 0x004EB47E
 		public void Init(IPlatform _owner)
 		{
 			this.owner = _owner;
@@ -18,7 +18,7 @@ namespace Platform.Steam
 			};
 		}
 
-		// Token: 0x0600DC0F RID: 56335 RVA: 0x004E9784 File Offset: 0x004E7984
+		// Token: 0x0600DC95 RID: 56469 RVA: 0x004ED2A4 File Offset: 0x004EB4A4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void ResolveSteamBranchName()
 		{
@@ -35,7 +35,7 @@ namespace Platform.Steam
 			this.branchName = "public";
 		}
 
-		// Token: 0x0600DC10 RID: 56336 RVA: 0x004E97CD File Offset: 0x004E79CD
+		// Token: 0x0600DC96 RID: 56470 RVA: 0x004ED2ED File Offset: 0x004EB4ED
 		public bool OpenBrowser(string _url)
 		{
 			if (global::Utils.IsValidWebUrl(ref _url))
@@ -45,7 +45,7 @@ namespace Platform.Steam
 			return true;
 		}
 
-		// Token: 0x0600DC11 RID: 56337 RVA: 0x004E97E0 File Offset: 0x004E79E0
+		// Token: 0x0600DC97 RID: 56471 RVA: 0x004ED300 File Offset: 0x004EB500
 		public string GetPlatformLanguage()
 		{
 			if (GameManager.IsDedicatedServer)
@@ -65,7 +65,7 @@ namespace Platform.Steam
 			return "english";
 		}
 
-		// Token: 0x0600DC12 RID: 56338 RVA: 0x004E9838 File Offset: 0x004E7A38
+		// Token: 0x0600DC98 RID: 56472 RVA: 0x004ED358 File Offset: 0x004EB558
 		public string GetAppLanguage()
 		{
 			if (GameManager.IsDedicatedServer)
@@ -89,7 +89,7 @@ namespace Platform.Steam
 			return "english";
 		}
 
-		// Token: 0x0600DC13 RID: 56339 RVA: 0x004E98A1 File Offset: 0x004E7AA1
+		// Token: 0x0600DC99 RID: 56473 RVA: 0x004ED3C1 File Offset: 0x004EB5C1
 		public string GetCountry()
 		{
 			if (GameManager.IsDedicatedServer)
@@ -104,25 +104,25 @@ namespace Platform.Steam
 			return "??";
 		}
 
-		// Token: 0x0600DC14 RID: 56340 RVA: 0x004E98D7 File Offset: 0x004E7AD7
+		// Token: 0x0600DC9A RID: 56474 RVA: 0x004ED3F7 File Offset: 0x004EB5F7
 		public string GetStoreBranchName()
 		{
 			return this.branchName;
 		}
 
-		// Token: 0x0600DC15 RID: 56341 RVA: 0x004E98DF File Offset: 0x004E7ADF
+		// Token: 0x0600DC9B RID: 56475 RVA: 0x004ED3FF File Offset: 0x004EB5FF
 		public void ClearTempFiles()
 		{
 			Platform.Shared.Utils.TryDeleteTempCacheContents();
 		}
 
-		// Token: 0x0600DC16 RID: 56342 RVA: 0x004E98E6 File Offset: 0x004E7AE6
+		// Token: 0x0600DC9C RID: 56476 RVA: 0x004ED406 File Offset: 0x004EB606
 		public string GetTempFileName(string prefix = "", string suffix = "")
 		{
 			return Platform.Shared.Utils.GetRandomTempCacheFileName(prefix, suffix);
 		}
 
-		// Token: 0x0600DC17 RID: 56343 RVA: 0x004E98F0 File Offset: 0x004E7AF0
+		// Token: 0x0600DC9D RID: 56477 RVA: 0x004ED410 File Offset: 0x004EB610
 		public bool? IsFamilyShare()
 		{
 			bool? flag;
@@ -137,12 +137,12 @@ namespace Platform.Steam
 			return flag;
 		}
 
-		// Token: 0x0600DC18 RID: 56344 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600DC9E RID: 56478 RVA: 0x000027FC File Offset: 0x000009FC
 		public void ControllerDisconnected(InputDevice inputDevice)
 		{
 		}
 
-		// Token: 0x0600DC19 RID: 56345 RVA: 0x004E9928 File Offset: 0x004E7B28
+		// Token: 0x0600DC9F RID: 56479 RVA: 0x004ED448 File Offset: 0x004EB648
 		public string GetCrossplayPlayerIcon(EPlayGroup _playGroup, bool _fetchGenericIcons, EPlatformIdentifier _nativePlatform = EPlatformIdentifier.None)
 		{
 			switch (_playGroup)
@@ -169,11 +169,11 @@ namespace Platform.Steam
 			return string.Empty;
 		}
 
-		// Token: 0x0400A6B8 RID: 42680
+		// Token: 0x0400A734 RID: 42804
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IPlatform owner;
 
-		// Token: 0x0400A6B9 RID: 42681
+		// Token: 0x0400A735 RID: 42805
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string branchName = "none";
 	}

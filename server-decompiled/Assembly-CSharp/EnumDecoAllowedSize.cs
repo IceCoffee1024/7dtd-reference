@@ -1,12 +1,12 @@
 ﻿using System;
 
-// Token: 0x02000C3F RID: 3135
+// Token: 0x02000C40 RID: 3136
 public enum EnumDecoAllowedSize : byte
 {
-	// Token: 0x04004A0C RID: 18956
+	// Token: 0x04004A1F RID: 18975
 	Any,
-	// Token: 0x04004A0D RID: 18957
+	// Token: 0x04004A20 RID: 18976
 	OnlySmall,
-	// Token: 0x04004A0E RID: 18958
+	// Token: 0x04004A21 RID: 18977
 	None
 }

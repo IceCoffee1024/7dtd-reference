@@ -4,7 +4,7 @@ using AssetManagement;
 // Token: 0x020000AE RID: 174
 public static class AssetManagers
 {
-	// Token: 0x06000351 RID: 849 RVA: 0x00018780 File Offset: 0x00016980
+	// Token: 0x06000350 RID: 848 RVA: 0x000185C8 File Offset: 0x000167C8
 	public static void Initialize(AssetLoaderManager managerOfManagers)
 	{
 		AssetManagerLifetimed assetManagerLifetimed = new AssetManagerLifetimed(0, 5.0, int.MaxValue);

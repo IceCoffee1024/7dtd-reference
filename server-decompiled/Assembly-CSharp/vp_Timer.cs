@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Token: 0x020015BF RID: 5567
+// Token: 0x020015C4 RID: 5572
 public class vp_Timer : MonoBehaviour
 {
-	// Token: 0x1700143D RID: 5181
-	// (get) Token: 0x0600AD82 RID: 44418 RVA: 0x0040A670 File Offset: 0x00408870
+	// Token: 0x17001443 RID: 5187
+	// (get) Token: 0x0600ADBB RID: 44475 RVA: 0x0040CE50 File Offset: 0x0040B050
 	public bool WasAddedCorrectly
 	{
 		get
@@ -16,7 +16,7 @@ public class vp_Timer : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AD83 RID: 44419 RVA: 0x0040A690 File Offset: 0x00408890
+	// Token: 0x0600ADBC RID: 44476 RVA: 0x0040CE70 File Offset: 0x0040B070
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Awake()
 	{
@@ -27,7 +27,7 @@ public class vp_Timer : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AD84 RID: 44420 RVA: 0x0040A6A4 File Offset: 0x004088A4
+	// Token: 0x0600ADBD RID: 44477 RVA: 0x0040CE84 File Offset: 0x0040B084
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -60,43 +60,43 @@ public class vp_Timer : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AD85 RID: 44421 RVA: 0x0040A7CD File Offset: 0x004089CD
+	// Token: 0x0600ADBE RID: 44478 RVA: 0x0040CFAD File Offset: 0x0040B1AD
 	public static void In(float delay, vp_Timer.Callback callback, vp_Timer.Handle timerHandle = null)
 	{
 		vp_Timer.Schedule(delay, callback, null, null, timerHandle, 1, -1f);
 	}
 
-	// Token: 0x0600AD86 RID: 44422 RVA: 0x0040A7DF File Offset: 0x004089DF
+	// Token: 0x0600ADBF RID: 44479 RVA: 0x0040CFBF File Offset: 0x0040B1BF
 	public static void In(float delay, vp_Timer.Callback callback, int iterations, vp_Timer.Handle timerHandle = null)
 	{
 		vp_Timer.Schedule(delay, callback, null, null, timerHandle, iterations, -1f);
 	}
 
-	// Token: 0x0600AD87 RID: 44423 RVA: 0x0040A7F1 File Offset: 0x004089F1
+	// Token: 0x0600ADC0 RID: 44480 RVA: 0x0040CFD1 File Offset: 0x0040B1D1
 	public static void In(float delay, vp_Timer.Callback callback, int iterations, float interval, vp_Timer.Handle timerHandle = null)
 	{
 		vp_Timer.Schedule(delay, callback, null, null, timerHandle, iterations, interval);
 	}
 
-	// Token: 0x0600AD88 RID: 44424 RVA: 0x0040A800 File Offset: 0x00408A00
+	// Token: 0x0600ADC1 RID: 44481 RVA: 0x0040CFE0 File Offset: 0x0040B1E0
 	public static void In(float delay, vp_Timer.ArgCallback callback, object arguments, vp_Timer.Handle timerHandle = null)
 	{
 		vp_Timer.Schedule(delay, null, callback, arguments, timerHandle, 1, -1f);
 	}
 
-	// Token: 0x0600AD89 RID: 44425 RVA: 0x0040A812 File Offset: 0x00408A12
+	// Token: 0x0600ADC2 RID: 44482 RVA: 0x0040CFF2 File Offset: 0x0040B1F2
 	public static void In(float delay, vp_Timer.ArgCallback callback, object arguments, int iterations, vp_Timer.Handle timerHandle = null)
 	{
 		vp_Timer.Schedule(delay, null, callback, arguments, timerHandle, iterations, -1f);
 	}
 
-	// Token: 0x0600AD8A RID: 44426 RVA: 0x0040A825 File Offset: 0x00408A25
+	// Token: 0x0600ADC3 RID: 44483 RVA: 0x0040D005 File Offset: 0x0040B205
 	public static void In(float delay, vp_Timer.ArgCallback callback, object arguments, int iterations, float interval, vp_Timer.Handle timerHandle = null)
 	{
 		vp_Timer.Schedule(delay, null, callback, arguments, timerHandle, iterations, interval);
 	}
 
-	// Token: 0x0600AD8B RID: 44427 RVA: 0x0040A835 File Offset: 0x00408A35
+	// Token: 0x0600ADC4 RID: 44484 RVA: 0x0040D015 File Offset: 0x0040B215
 	public static void Start(vp_Timer.Handle timerHandle)
 	{
 		vp_Timer.Schedule(315360000f, delegate
@@ -104,7 +104,7 @@ public class vp_Timer : MonoBehaviour
 		}, null, null, timerHandle, 1, -1f);
 	}
 
-	// Token: 0x0600AD8C RID: 44428 RVA: 0x0040A86C File Offset: 0x00408A6C
+	// Token: 0x0600ADC5 RID: 44485 RVA: 0x0040D04C File Offset: 0x0040B24C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void Schedule(float time, vp_Timer.Callback func, vp_Timer.ArgCallback argFunc, object args, vp_Timer.Handle timerHandle, int iterations, float interval)
 	{
@@ -160,7 +160,7 @@ public class vp_Timer : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AD8D RID: 44429 RVA: 0x0040A9F5 File Offset: 0x00408BF5
+	// Token: 0x0600ADC6 RID: 44486 RVA: 0x0040D1D5 File Offset: 0x0040B3D5
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void Cancel(vp_Timer.Handle handle)
 	{
@@ -175,7 +175,7 @@ public class vp_Timer : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AD8E RID: 44430 RVA: 0x0040AA0C File Offset: 0x00408C0C
+	// Token: 0x0600ADC7 RID: 44487 RVA: 0x0040D1EC File Offset: 0x0040B3EC
 	public static void CancelAll()
 	{
 		for (int i = vp_Timer.m_Active.Count - 1; i > -1; i--)
@@ -184,7 +184,7 @@ public class vp_Timer : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AD8F RID: 44431 RVA: 0x0040AA44 File Offset: 0x00408C44
+	// Token: 0x0600ADC8 RID: 44488 RVA: 0x0040D224 File Offset: 0x0040B424
 	public static void CancelAll(string methodName)
 	{
 		for (int i = vp_Timer.m_Active.Count - 1; i > -1; i--)
@@ -196,28 +196,28 @@ public class vp_Timer : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AD90 RID: 44432 RVA: 0x0040AA91 File Offset: 0x00408C91
+	// Token: 0x0600ADC9 RID: 44489 RVA: 0x0040D271 File Offset: 0x0040B471
 	public static void DestroyAll()
 	{
 		vp_Timer.m_Active.Clear();
 		vp_Timer.m_Pool.Clear();
 	}
 
-	// Token: 0x0600AD91 RID: 44433 RVA: 0x0040AAA7 File Offset: 0x00408CA7
+	// Token: 0x0600ADCA RID: 44490 RVA: 0x0040D287 File Offset: 0x0040B487
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnEnable()
 	{
 		SceneManager.sceneLoaded += this.NotifyLevelWasLoaded;
 	}
 
-	// Token: 0x0600AD92 RID: 44434 RVA: 0x0040AABA File Offset: 0x00408CBA
+	// Token: 0x0600ADCB RID: 44491 RVA: 0x0040D29A File Offset: 0x0040B49A
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnDisable()
 	{
 		SceneManager.sceneLoaded -= this.NotifyLevelWasLoaded;
 	}
 
-	// Token: 0x0600AD93 RID: 44435 RVA: 0x0040AAD0 File Offset: 0x00408CD0
+	// Token: 0x0600ADCC RID: 44492 RVA: 0x0040D2B0 File Offset: 0x0040B4B0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void NotifyLevelWasLoaded(Scene scene, LoadSceneMode mode)
 	{
@@ -230,7 +230,7 @@ public class vp_Timer : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AD94 RID: 44436 RVA: 0x0040AB18 File Offset: 0x00408D18
+	// Token: 0x0600ADCD RID: 44493 RVA: 0x0040D2F8 File Offset: 0x0040B4F8
 	public static vp_Timer.Stats EditorGetStats()
 	{
 		vp_Timer.Stats stats;
@@ -240,7 +240,7 @@ public class vp_Timer : MonoBehaviour
 		return stats;
 	}
 
-	// Token: 0x0600AD95 RID: 44437 RVA: 0x0040AB64 File Offset: 0x00408D64
+	// Token: 0x0600ADCE RID: 44494 RVA: 0x0040D344 File Offset: 0x0040B544
 	public static string EditorGetMethodInfo(int eventIndex)
 	{
 		if (eventIndex < 0 || eventIndex > vp_Timer.m_Active.Count - 1)
@@ -250,7 +250,7 @@ public class vp_Timer : MonoBehaviour
 		return vp_Timer.m_Active[eventIndex].MethodInfo;
 	}
 
-	// Token: 0x0600AD96 RID: 44438 RVA: 0x0040AB8F File Offset: 0x00408D8F
+	// Token: 0x0600ADCF RID: 44495 RVA: 0x0040D36F File Offset: 0x0040B56F
 	public static int EditorGetMethodId(int eventIndex)
 	{
 		if (eventIndex < 0 || eventIndex > vp_Timer.m_Active.Count - 1)
@@ -260,70 +260,70 @@ public class vp_Timer : MonoBehaviour
 		return vp_Timer.m_Active[eventIndex].Id;
 	}
 
-	// Token: 0x04008065 RID: 32869
+	// Token: 0x04008089 RID: 32905
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static GameObject m_MainObject = null;
 
-	// Token: 0x04008066 RID: 32870
+	// Token: 0x0400808A RID: 32906
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static List<vp_Timer.Event> m_Active = new List<vp_Timer.Event>();
 
-	// Token: 0x04008067 RID: 32871
+	// Token: 0x0400808B RID: 32907
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static List<vp_Timer.Event> m_Pool = new List<vp_Timer.Event>();
 
-	// Token: 0x04008068 RID: 32872
+	// Token: 0x0400808C RID: 32908
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static vp_Timer.Event m_NewEvent = null;
 
-	// Token: 0x04008069 RID: 32873
+	// Token: 0x0400808D RID: 32909
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static int m_EventCount = 0;
 
-	// Token: 0x0400806A RID: 32874
+	// Token: 0x0400808E RID: 32910
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static int m_EventBatch = 0;
 
-	// Token: 0x0400806B RID: 32875
+	// Token: 0x0400808F RID: 32911
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static int m_EventIterator = 0;
 
-	// Token: 0x0400806C RID: 32876
+	// Token: 0x04008090 RID: 32912
 	public static int MaxEventsPerFrame = 500;
 
-	// Token: 0x020015C0 RID: 5568
-	// (Invoke) Token: 0x0600AD9A RID: 44442
+	// Token: 0x020015C5 RID: 5573
+	// (Invoke) Token: 0x0600ADD3 RID: 44499
 	public delegate void Callback();
 
-	// Token: 0x020015C1 RID: 5569
-	// (Invoke) Token: 0x0600AD9E RID: 44446
+	// Token: 0x020015C6 RID: 5574
+	// (Invoke) Token: 0x0600ADD7 RID: 44503
 	public delegate void ArgCallback(object args);
 
-	// Token: 0x020015C2 RID: 5570
+	// Token: 0x020015C7 RID: 5575
 	public struct Stats
 	{
-		// Token: 0x0400806D RID: 32877
+		// Token: 0x04008091 RID: 32913
 		public int Created;
 
-		// Token: 0x0400806E RID: 32878
+		// Token: 0x04008092 RID: 32914
 		public int Inactive;
 
-		// Token: 0x0400806F RID: 32879
+		// Token: 0x04008093 RID: 32915
 		public int Active;
 	}
 
-	// Token: 0x020015C3 RID: 5571
+	// Token: 0x020015C8 RID: 5576
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class Event
 	{
-		// Token: 0x0600ADA1 RID: 44449 RVA: 0x0040ABF4 File Offset: 0x00408DF4
+		// Token: 0x0600ADDA RID: 44506 RVA: 0x0040D3D4 File Offset: 0x0040B5D4
 		public void Execute()
 		{
 			if (this.Id == 0 || this.DueTime == 0f)
@@ -357,7 +357,7 @@ public class vp_Timer : MonoBehaviour
 			this.DueTime = Time.time + this.Interval;
 		}
 
-		// Token: 0x0600ADA2 RID: 44450 RVA: 0x0040AC98 File Offset: 0x00408E98
+		// Token: 0x0600ADDB RID: 44507 RVA: 0x0040D478 File Offset: 0x0040B678
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Recycle()
 		{
@@ -374,7 +374,7 @@ public class vp_Timer : MonoBehaviour
 			}
 		}
 
-		// Token: 0x0600ADA3 RID: 44451 RVA: 0x0040ACF6 File Offset: 0x00408EF6
+		// Token: 0x0600ADDC RID: 44508 RVA: 0x0040D4D6 File Offset: 0x0040B6D6
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Destroy()
 		{
@@ -382,15 +382,15 @@ public class vp_Timer : MonoBehaviour
 			vp_Timer.m_Pool.Remove(this);
 		}
 
-		// Token: 0x0600ADA4 RID: 44452 RVA: 0x0040AD10 File Offset: 0x00408F10
+		// Token: 0x0600ADDD RID: 44509 RVA: 0x0040D4F0 File Offset: 0x0040B6F0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Error(string message)
 		{
 			Debug.LogError("Error: (" + ((this != null) ? this.ToString() : null) + ") " + message);
 		}
 
-		// Token: 0x1700143E RID: 5182
-		// (get) Token: 0x0600ADA5 RID: 44453 RVA: 0x0040AD34 File Offset: 0x00408F34
+		// Token: 0x17001444 RID: 5188
+		// (get) Token: 0x0600ADDE RID: 44510 RVA: 0x0040D514 File Offset: 0x0040B714
 		public string MethodName
 		{
 			get
@@ -418,8 +418,8 @@ public class vp_Timer : MonoBehaviour
 			}
 		}
 
-		// Token: 0x1700143F RID: 5183
-		// (get) Token: 0x0600ADA6 RID: 44454 RVA: 0x0040ADDC File Offset: 0x00408FDC
+		// Token: 0x17001445 RID: 5189
+		// (get) Token: 0x0600ADDF RID: 44511 RVA: 0x0040D5BC File Offset: 0x0040B7BC
 		public string MethodInfo
 		{
 			get
@@ -459,46 +459,46 @@ public class vp_Timer : MonoBehaviour
 			}
 		}
 
-		// Token: 0x04008070 RID: 32880
+		// Token: 0x04008094 RID: 32916
 		public int Id;
 
-		// Token: 0x04008071 RID: 32881
+		// Token: 0x04008095 RID: 32917
 		public vp_Timer.Callback Function;
 
-		// Token: 0x04008072 RID: 32882
+		// Token: 0x04008096 RID: 32918
 		public vp_Timer.ArgCallback ArgFunction;
 
-		// Token: 0x04008073 RID: 32883
+		// Token: 0x04008097 RID: 32919
 		public object Arguments;
 
-		// Token: 0x04008074 RID: 32884
+		// Token: 0x04008098 RID: 32920
 		public int Iterations = 1;
 
-		// Token: 0x04008075 RID: 32885
+		// Token: 0x04008099 RID: 32921
 		public float Interval = -1f;
 
-		// Token: 0x04008076 RID: 32886
+		// Token: 0x0400809A RID: 32922
 		public float DueTime;
 
-		// Token: 0x04008077 RID: 32887
+		// Token: 0x0400809B RID: 32923
 		public float StartTime;
 
-		// Token: 0x04008078 RID: 32888
+		// Token: 0x0400809C RID: 32924
 		public float LifeTime;
 
-		// Token: 0x04008079 RID: 32889
+		// Token: 0x0400809D RID: 32925
 		public bool Paused;
 
-		// Token: 0x0400807A RID: 32890
+		// Token: 0x0400809E RID: 32926
 		public bool CancelOnLoad = true;
 	}
 
-	// Token: 0x020015C4 RID: 5572
+	// Token: 0x020015C9 RID: 5577
 	public class Handle
 	{
-		// Token: 0x17001440 RID: 5184
-		// (get) Token: 0x0600ADA8 RID: 44456 RVA: 0x0040AEBC File Offset: 0x004090BC
-		// (set) Token: 0x0600ADA9 RID: 44457 RVA: 0x0040AED3 File Offset: 0x004090D3
+		// Token: 0x17001446 RID: 5190
+		// (get) Token: 0x0600ADE1 RID: 44513 RVA: 0x0040D69C File Offset: 0x0040B89C
+		// (set) Token: 0x0600ADE2 RID: 44514 RVA: 0x0040D6B3 File Offset: 0x0040B8B3
 		public bool Paused
 		{
 			get
@@ -514,8 +514,8 @@ public class vp_Timer : MonoBehaviour
 			}
 		}
 
-		// Token: 0x17001441 RID: 5185
-		// (get) Token: 0x0600ADAA RID: 44458 RVA: 0x0040AEE9 File Offset: 0x004090E9
+		// Token: 0x17001447 RID: 5191
+		// (get) Token: 0x0600ADE3 RID: 44515 RVA: 0x0040D6C9 File Offset: 0x0040B8C9
 		public float TimeOfInitiation
 		{
 			get
@@ -528,8 +528,8 @@ public class vp_Timer : MonoBehaviour
 			}
 		}
 
-		// Token: 0x17001442 RID: 5186
-		// (get) Token: 0x0600ADAB RID: 44459 RVA: 0x0040AF04 File Offset: 0x00409104
+		// Token: 0x17001448 RID: 5192
+		// (get) Token: 0x0600ADE4 RID: 44516 RVA: 0x0040D6E4 File Offset: 0x0040B8E4
 		public float TimeOfFirstIteration
 		{
 			get
@@ -542,8 +542,8 @@ public class vp_Timer : MonoBehaviour
 			}
 		}
 
-		// Token: 0x17001443 RID: 5187
-		// (get) Token: 0x0600ADAC RID: 44460 RVA: 0x0040AF1A File Offset: 0x0040911A
+		// Token: 0x17001449 RID: 5193
+		// (get) Token: 0x0600ADE5 RID: 44517 RVA: 0x0040D6FA File Offset: 0x0040B8FA
 		public float TimeOfNextIteration
 		{
 			get
@@ -556,8 +556,8 @@ public class vp_Timer : MonoBehaviour
 			}
 		}
 
-		// Token: 0x17001444 RID: 5188
-		// (get) Token: 0x0600ADAD RID: 44461 RVA: 0x0040AF35 File Offset: 0x00409135
+		// Token: 0x1700144A RID: 5194
+		// (get) Token: 0x0600ADE6 RID: 44518 RVA: 0x0040D715 File Offset: 0x0040B915
 		public float TimeOfLastIteration
 		{
 			get
@@ -570,8 +570,8 @@ public class vp_Timer : MonoBehaviour
 			}
 		}
 
-		// Token: 0x17001445 RID: 5189
-		// (get) Token: 0x0600ADAE RID: 44462 RVA: 0x0040AF51 File Offset: 0x00409151
+		// Token: 0x1700144B RID: 5195
+		// (get) Token: 0x0600ADE7 RID: 44519 RVA: 0x0040D731 File Offset: 0x0040B931
 		public float Delay
 		{
 			get
@@ -580,8 +580,8 @@ public class vp_Timer : MonoBehaviour
 			}
 		}
 
-		// Token: 0x17001446 RID: 5190
-		// (get) Token: 0x0600ADAF RID: 44463 RVA: 0x0040AF71 File Offset: 0x00409171
+		// Token: 0x1700144C RID: 5196
+		// (get) Token: 0x0600ADE8 RID: 44520 RVA: 0x0040D751 File Offset: 0x0040B951
 		public float Interval
 		{
 			get
@@ -594,8 +594,8 @@ public class vp_Timer : MonoBehaviour
 			}
 		}
 
-		// Token: 0x17001447 RID: 5191
-		// (get) Token: 0x0600ADB0 RID: 44464 RVA: 0x0040AF8C File Offset: 0x0040918C
+		// Token: 0x1700144D RID: 5197
+		// (get) Token: 0x0600ADE9 RID: 44521 RVA: 0x0040D76C File Offset: 0x0040B96C
 		public float TimeUntilNextIteration
 		{
 			get
@@ -608,8 +608,8 @@ public class vp_Timer : MonoBehaviour
 			}
 		}
 
-		// Token: 0x17001448 RID: 5192
-		// (get) Token: 0x0600ADB1 RID: 44465 RVA: 0x0040AFAD File Offset: 0x004091AD
+		// Token: 0x1700144E RID: 5198
+		// (get) Token: 0x0600ADEA RID: 44522 RVA: 0x0040D78D File Offset: 0x0040B98D
 		public float DurationLeft
 		{
 			get
@@ -622,8 +622,8 @@ public class vp_Timer : MonoBehaviour
 			}
 		}
 
-		// Token: 0x17001449 RID: 5193
-		// (get) Token: 0x0600ADB2 RID: 44466 RVA: 0x0040AFDE File Offset: 0x004091DE
+		// Token: 0x1700144F RID: 5199
+		// (get) Token: 0x0600ADEB RID: 44523 RVA: 0x0040D7BE File Offset: 0x0040B9BE
 		public float DurationTotal
 		{
 			get
@@ -636,8 +636,8 @@ public class vp_Timer : MonoBehaviour
 			}
 		}
 
-		// Token: 0x1700144A RID: 5194
-		// (get) Token: 0x0600ADB3 RID: 44467 RVA: 0x0040B013 File Offset: 0x00409213
+		// Token: 0x17001450 RID: 5200
+		// (get) Token: 0x0600ADEC RID: 44524 RVA: 0x0040D7F3 File Offset: 0x0040B9F3
 		public float Duration
 		{
 			get
@@ -650,8 +650,8 @@ public class vp_Timer : MonoBehaviour
 			}
 		}
 
-		// Token: 0x1700144B RID: 5195
-		// (get) Token: 0x0600ADB4 RID: 44468 RVA: 0x0040B02E File Offset: 0x0040922E
+		// Token: 0x17001451 RID: 5201
+		// (get) Token: 0x0600ADED RID: 44525 RVA: 0x0040D80E File Offset: 0x0040BA0E
 		public int IterationsTotal
 		{
 			get
@@ -660,8 +660,8 @@ public class vp_Timer : MonoBehaviour
 			}
 		}
 
-		// Token: 0x1700144C RID: 5196
-		// (get) Token: 0x0600ADB5 RID: 44469 RVA: 0x0040B036 File Offset: 0x00409236
+		// Token: 0x17001452 RID: 5202
+		// (get) Token: 0x0600ADEE RID: 44526 RVA: 0x0040D816 File Offset: 0x0040BA16
 		public int IterationsLeft
 		{
 			get
@@ -674,9 +674,9 @@ public class vp_Timer : MonoBehaviour
 			}
 		}
 
-		// Token: 0x1700144D RID: 5197
-		// (get) Token: 0x0600ADB6 RID: 44470 RVA: 0x0040B04D File Offset: 0x0040924D
-		// (set) Token: 0x0600ADB7 RID: 44471 RVA: 0x0040B058 File Offset: 0x00409258
+		// Token: 0x17001453 RID: 5203
+		// (get) Token: 0x0600ADEF RID: 44527 RVA: 0x0040D82D File Offset: 0x0040BA2D
+		// (set) Token: 0x0600ADF0 RID: 44528 RVA: 0x0040D838 File Offset: 0x0040BA38
 		public int Id
 		{
 			get
@@ -716,8 +716,8 @@ public class vp_Timer : MonoBehaviour
 			}
 		}
 
-		// Token: 0x1700144E RID: 5198
-		// (get) Token: 0x0600ADB8 RID: 44472 RVA: 0x0040B13E File Offset: 0x0040933E
+		// Token: 0x17001454 RID: 5204
+		// (get) Token: 0x0600ADF1 RID: 44529 RVA: 0x0040D91E File Offset: 0x0040BB1E
 		public bool Active
 		{
 			get
@@ -726,8 +726,8 @@ public class vp_Timer : MonoBehaviour
 			}
 		}
 
-		// Token: 0x1700144F RID: 5199
-		// (get) Token: 0x0600ADB9 RID: 44473 RVA: 0x0040B172 File Offset: 0x00409372
+		// Token: 0x17001455 RID: 5205
+		// (get) Token: 0x0600ADF2 RID: 44530 RVA: 0x0040D952 File Offset: 0x0040BB52
 		public string MethodName
 		{
 			get
@@ -740,8 +740,8 @@ public class vp_Timer : MonoBehaviour
 			}
 		}
 
-		// Token: 0x17001450 RID: 5200
-		// (get) Token: 0x0600ADBA RID: 44474 RVA: 0x0040B18D File Offset: 0x0040938D
+		// Token: 0x17001456 RID: 5206
+		// (get) Token: 0x0600ADF3 RID: 44531 RVA: 0x0040D96D File Offset: 0x0040BB6D
 		public string MethodInfo
 		{
 			get
@@ -754,9 +754,9 @@ public class vp_Timer : MonoBehaviour
 			}
 		}
 
-		// Token: 0x17001451 RID: 5201
-		// (get) Token: 0x0600ADBB RID: 44475 RVA: 0x0040B1A8 File Offset: 0x004093A8
-		// (set) Token: 0x0600ADBC RID: 44476 RVA: 0x0040B1BF File Offset: 0x004093BF
+		// Token: 0x17001457 RID: 5207
+		// (get) Token: 0x0600ADF4 RID: 44532 RVA: 0x0040D988 File Offset: 0x0040BB88
+		// (set) Token: 0x0600ADF5 RID: 44533 RVA: 0x0040D99F File Offset: 0x0040BB9F
 		public bool CancelOnLoad
 		{
 			get
@@ -774,31 +774,31 @@ public class vp_Timer : MonoBehaviour
 			}
 		}
 
-		// Token: 0x0600ADBD RID: 44477 RVA: 0x0040B1F7 File Offset: 0x004093F7
+		// Token: 0x0600ADF6 RID: 44534 RVA: 0x0040D9D7 File Offset: 0x0040BBD7
 		public void Cancel()
 		{
 			vp_Timer.Cancel(this);
 		}
 
-		// Token: 0x0600ADBE RID: 44478 RVA: 0x0040B1FF File Offset: 0x004093FF
+		// Token: 0x0600ADF7 RID: 44535 RVA: 0x0040D9DF File Offset: 0x0040BBDF
 		public void Execute()
 		{
 			this.m_Event.DueTime = Time.time;
 		}
 
-		// Token: 0x0400807B RID: 32891
+		// Token: 0x0400809F RID: 32927
 		[PublicizedFrom(EAccessModifier.Private)]
 		public vp_Timer.Event m_Event;
 
-		// Token: 0x0400807C RID: 32892
+		// Token: 0x040080A0 RID: 32928
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int m_Id;
 
-		// Token: 0x0400807D RID: 32893
+		// Token: 0x040080A1 RID: 32929
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int m_StartIterations = 1;
 
-		// Token: 0x0400807E RID: 32894
+		// Token: 0x040080A2 RID: 32930
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float m_FirstDueTime;
 	}

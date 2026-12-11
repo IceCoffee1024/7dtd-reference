@@ -2,13 +2,13 @@
 using System.Text;
 using UnityEngine;
 
-// Token: 0x020013A2 RID: 5026
+// Token: 0x020013A7 RID: 5031
 [RequireComponent(typeof(TextMesh))]
 public class SmartTextMesh : MonoBehaviour
 {
-	// Token: 0x170012E6 RID: 4838
-	// (get) Token: 0x06009DF1 RID: 40433 RVA: 0x003BB48B File Offset: 0x003B968B
-	// (set) Token: 0x06009DF2 RID: 40434 RVA: 0x003BB493 File Offset: 0x003B9693
+	// Token: 0x170012EC RID: 4844
+	// (get) Token: 0x06009E2A RID: 40490 RVA: 0x003BD9E7 File Offset: 0x003BBBE7
+	// (set) Token: 0x06009E2B RID: 40491 RVA: 0x003BD9EF File Offset: 0x003BBBEF
 	public string UnwrappedText
 	{
 		get
@@ -25,9 +25,9 @@ public class SmartTextMesh : MonoBehaviour
 		}
 	}
 
-	// Token: 0x170012E7 RID: 4839
-	// (get) Token: 0x06009DF3 RID: 40435 RVA: 0x003BB4BA File Offset: 0x003B96BA
-	// (set) Token: 0x06009DF4 RID: 40436 RVA: 0x003BB4C8 File Offset: 0x003B96C8
+	// Token: 0x170012ED RID: 4845
+	// (get) Token: 0x06009E2C RID: 40492 RVA: 0x003BDA16 File Offset: 0x003BBC16
+	// (set) Token: 0x06009E2D RID: 40493 RVA: 0x003BDA24 File Offset: 0x003BBC24
 	public float MaxWidthReal
 	{
 		get
@@ -40,7 +40,7 @@ public class SmartTextMesh : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009DF5 RID: 40437 RVA: 0x003BB4D8 File Offset: 0x003B96D8
+	// Token: 0x06009E2E RID: 40494 RVA: 0x003BDA34 File Offset: 0x003BBC34
 	public void Start()
 	{
 		this.TheMesh = base.GetComponent<TextMesh>();
@@ -54,7 +54,7 @@ public class SmartTextMesh : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009DF6 RID: 40438 RVA: 0x003BB534 File Offset: 0x003B9734
+	// Token: 0x06009E2F RID: 40495 RVA: 0x003BDA90 File Offset: 0x003BBC90
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LateUpdate()
 	{
@@ -76,7 +76,7 @@ public class SmartTextMesh : MonoBehaviour
 		this.WrapTextToWidth();
 	}
 
-	// Token: 0x06009DF7 RID: 40439 RVA: 0x003BB588 File Offset: 0x003B9788
+	// Token: 0x06009E30 RID: 40496 RVA: 0x003BDAE4 File Offset: 0x003BBCE4
 	public bool CanRenderString(string _text)
 	{
 		foreach (char c in _text.Trim())
@@ -89,7 +89,7 @@ public class SmartTextMesh : MonoBehaviour
 		return true;
 	}
 
-	// Token: 0x06009DF8 RID: 40440 RVA: 0x003BB5D0 File Offset: 0x003B97D0
+	// Token: 0x06009E31 RID: 40497 RVA: 0x003BDB2C File Offset: 0x003BBD2C
 	public unsafe void WrapTextToWidth()
 	{
 		this.TheMesh.font.RequestCharactersInTexture(this.unwrappedText, this.TheMesh.fontSize, this.TheMesh.fontStyle);
@@ -163,7 +163,7 @@ public class SmartTextMesh : MonoBehaviour
 		this.TheMesh.text = this.wrappedText.ToString();
 	}
 
-	// Token: 0x06009DF9 RID: 40441 RVA: 0x003BB85C File Offset: 0x003B9A5C
+	// Token: 0x06009E32 RID: 40498 RVA: 0x003BDDB8 File Offset: 0x003BBFB8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void FormatSeparateLines()
 	{
@@ -202,7 +202,7 @@ public class SmartTextMesh : MonoBehaviour
 		this.TheMesh.text = this.wrappedText.ToString();
 	}
 
-	// Token: 0x06009DFA RID: 40442 RVA: 0x003BB9C0 File Offset: 0x003B9BC0
+	// Token: 0x06009E33 RID: 40499 RVA: 0x003BDF1C File Offset: 0x003BC11C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public unsafe float GetTextWidth(TextMesh _textMesh, ReadOnlySpan<char> _s)
 	{
@@ -227,32 +227,32 @@ public class SmartTextMesh : MonoBehaviour
 		return (float)num * _textMesh.characterSize * Mathf.Abs(_textMesh.transform.lossyScale.x) * 0.1f;
 	}
 
-	// Token: 0x04007784 RID: 30596
+	// Token: 0x040077A8 RID: 30632
 	public TextMesh TheMesh;
 
-	// Token: 0x04007785 RID: 30597
+	// Token: 0x040077A9 RID: 30633
 	[TextArea]
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string unwrappedText;
 
-	// Token: 0x04007786 RID: 30598
+	// Token: 0x040077AA RID: 30634
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly StringBuilder wrappedText = new StringBuilder();
 
-	// Token: 0x04007787 RID: 30599
+	// Token: 0x040077AB RID: 30635
 	public float MaxWidth;
 
-	// Token: 0x04007788 RID: 30600
+	// Token: 0x040077AC RID: 30636
 	public int MaxLines;
 
-	// Token: 0x04007789 RID: 30601
+	// Token: 0x040077AD RID: 30637
 	public bool NeedsLayout = true;
 
-	// Token: 0x0400778A RID: 30602
+	// Token: 0x040077AE RID: 30638
 	public bool ConvertNewLines;
 
-	// Token: 0x0400778B RID: 30603
+	// Token: 0x040077AF RID: 30639
 	public bool SeperatedLinesMode;
 }

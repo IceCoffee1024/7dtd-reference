@@ -2,17 +2,17 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x0200098A RID: 2442
+// Token: 0x0200098B RID: 2443
 [Preserve]
 public class QuestEvent
 {
-	// Token: 0x060046B5 RID: 18101 RVA: 0x001C078E File Offset: 0x001BE98E
+	// Token: 0x060046D4 RID: 18132 RVA: 0x001C1176 File Offset: 0x001BF376
 	public QuestEvent(string type)
 	{
 		this.EventType = type;
 	}
 
-	// Token: 0x060046B6 RID: 18102 RVA: 0x001C07B4 File Offset: 0x001BE9B4
+	// Token: 0x060046D5 RID: 18133 RVA: 0x001C119C File Offset: 0x001BF39C
 	public void HandleEvent(Quest quest)
 	{
 		if (this.IsServerOnly && !SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -28,7 +28,7 @@ public class QuestEvent
 		}
 	}
 
-	// Token: 0x060046B7 RID: 18103 RVA: 0x001C081A File Offset: 0x001BEA1A
+	// Token: 0x060046D6 RID: 18134 RVA: 0x001C1202 File Offset: 0x001BF402
 	public virtual void ParseProperties(DynamicProperties properties)
 	{
 		this.Properties = properties;
@@ -37,7 +37,7 @@ public class QuestEvent
 		properties.ParseBool(QuestEvent.PropServerOnly, ref this.IsServerOnly);
 	}
 
-	// Token: 0x060046B8 RID: 18104 RVA: 0x001C0854 File Offset: 0x001BEA54
+	// Token: 0x060046D7 RID: 18135 RVA: 0x001C123C File Offset: 0x001BF43C
 	public QuestEvent Clone()
 	{
 		QuestEvent questEvent = new QuestEvent(this.EventType);
@@ -60,27 +60,27 @@ public class QuestEvent
 		return questEvent;
 	}
 
-	// Token: 0x04003912 RID: 14610
+	// Token: 0x04003924 RID: 14628
 	public string EventType;
 
-	// Token: 0x04003913 RID: 14611
+	// Token: 0x04003925 RID: 14629
 	public float Chance = 1f;
 
-	// Token: 0x04003914 RID: 14612
+	// Token: 0x04003926 RID: 14630
 	public List<BaseQuestAction> Actions = new List<BaseQuestAction>();
 
-	// Token: 0x04003915 RID: 14613
+	// Token: 0x04003927 RID: 14631
 	public bool IsServerOnly;
 
-	// Token: 0x04003916 RID: 14614
+	// Token: 0x04003928 RID: 14632
 	public static string PropChance = "chance";
 
-	// Token: 0x04003917 RID: 14615
+	// Token: 0x04003929 RID: 14633
 	public static string PropServerOnly = "server_only";
 
-	// Token: 0x04003918 RID: 14616
+	// Token: 0x0400392A RID: 14634
 	public QuestClass Owner;
 
-	// Token: 0x04003919 RID: 14617
+	// Token: 0x0400392B RID: 14635
 	public DynamicProperties Properties;
 }

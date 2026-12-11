@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x0200106C RID: 4204
+// Token: 0x0200106E RID: 4206
 [Preserve]
 public class XUiC_SignSharingPrompt : XUiController
 {
-	// Token: 0x17000FA0 RID: 4000
-	// (get) Token: 0x060084FD RID: 34045 RVA: 0x002DC697 File Offset: 0x002DA897
+	// Token: 0x17000FA3 RID: 4003
+	// (get) Token: 0x06008523 RID: 34083 RVA: 0x002DDD73 File Offset: 0x002DBF73
 	public bool IsVisible
 	{
 		get
@@ -15,7 +15,7 @@ public class XUiC_SignSharingPrompt : XUiController
 		}
 	}
 
-	// Token: 0x060084FE RID: 34046 RVA: 0x0032BFFC File Offset: 0x0032A1FC
+	// Token: 0x06008524 RID: 34084 RVA: 0x0032D924 File Offset: 0x0032BB24
 	public override void Init()
 	{
 		base.Init();
@@ -28,14 +28,14 @@ public class XUiC_SignSharingPrompt : XUiController
 		this.viewComponent.IsVisible = false;
 	}
 
-	// Token: 0x060084FF RID: 34047 RVA: 0x002DC6B8 File Offset: 0x002DA8B8
+	// Token: 0x06008525 RID: 34085 RVA: 0x002DDD94 File Offset: 0x002DBF94
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.viewComponent.IsVisible = false;
 	}
 
-	// Token: 0x06008500 RID: 34048 RVA: 0x0032C0A4 File Offset: 0x0032A2A4
+	// Token: 0x06008526 RID: 34086 RVA: 0x0032D9CC File Offset: 0x0032BBCC
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -46,7 +46,7 @@ public class XUiC_SignSharingPrompt : XUiController
 		base.handleDirtyUpdateDefault();
 	}
 
-	// Token: 0x06008501 RID: 34049 RVA: 0x0032C100 File Offset: 0x0032A300
+	// Token: 0x06008527 RID: 34087 RVA: 0x0032DA28 File Offset: 0x0032BC28
 	public void ShowPrompt(SignData.SignSharing _currentSharing, Action<XUiC_SignSharingPrompt.Result, SignData.SignSharing> _callback)
 	{
 		this.previewedSharing = _currentSharing;
@@ -57,7 +57,7 @@ public class XUiC_SignSharingPrompt : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06008502 RID: 34050 RVA: 0x0032C160 File Offset: 0x0032A360
+	// Token: 0x06008528 RID: 34088 RVA: 0x0032DA88 File Offset: 0x0032BC88
 	public void Save()
 	{
 		if (!this.IsVisible)
@@ -73,7 +73,7 @@ public class XUiC_SignSharingPrompt : XUiController
 		action(XUiC_SignSharingPrompt.Result.Saved, this.previewedSharing);
 	}
 
-	// Token: 0x06008503 RID: 34051 RVA: 0x0032C188 File Offset: 0x0032A388
+	// Token: 0x06008529 RID: 34089 RVA: 0x0032DAB0 File Offset: 0x0032BCB0
 	public void Cancel()
 	{
 		if (!this.IsVisible)
@@ -89,21 +89,21 @@ public class XUiC_SignSharingPrompt : XUiController
 		action(XUiC_SignSharingPrompt.Result.Cancelled, this.previewedSharing);
 	}
 
-	// Token: 0x06008504 RID: 34052 RVA: 0x0032C1B0 File Offset: 0x0032A3B0
+	// Token: 0x0600852A RID: 34090 RVA: 0x0032DAD8 File Offset: 0x0032BCD8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnSave_OnPress(XUiController _sender, int _mouseButton)
 	{
 		this.Save();
 	}
 
-	// Token: 0x06008505 RID: 34053 RVA: 0x0032C1B8 File Offset: 0x0032A3B8
+	// Token: 0x0600852B RID: 34091 RVA: 0x0032DAE0 File Offset: 0x0032BCE0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnCancel_OnPress(XUiController _sender, int _mouseButton)
 	{
 		this.Cancel();
 	}
 
-	// Token: 0x06008506 RID: 34054 RVA: 0x0032C1C0 File Offset: 0x0032A3C0
+	// Token: 0x0600852C RID: 34092 RVA: 0x0032DAE8 File Offset: 0x0032BCE8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CbxSharing_OnValueChanged(XUiController _sender, SignData.SignSharing _oldValue, SignData.SignSharing _newValue)
 	{
@@ -111,7 +111,7 @@ public class XUiC_SignSharingPrompt : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06008507 RID: 34055 RVA: 0x002DC7C6 File Offset: 0x002DA9C6
+	// Token: 0x0600852D RID: 34093 RVA: 0x002DDEA2 File Offset: 0x002DC0A2
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ClosePrompt()
 	{
@@ -119,7 +119,7 @@ public class XUiC_SignSharingPrompt : XUiController
 		this.viewComponent.IsVisible = false;
 	}
 
-	// Token: 0x06008508 RID: 34056 RVA: 0x0032C1D0 File Offset: 0x0032A3D0
+	// Token: 0x0600852E RID: 34094 RVA: 0x0032DAF8 File Offset: 0x0032BCF8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -131,32 +131,32 @@ public class XUiC_SignSharingPrompt : XUiController
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x040062B2 RID: 25266
+	// Token: 0x040062C7 RID: 25287
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxEnum<SignData.SignSharing> cbxSharing;
 
-	// Token: 0x040062B3 RID: 25267
+	// Token: 0x040062C8 RID: 25288
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_Button btnCancel;
 
-	// Token: 0x040062B4 RID: 25268
+	// Token: 0x040062C9 RID: 25289
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_Button btnSave;
 
-	// Token: 0x040062B5 RID: 25269
+	// Token: 0x040062CA RID: 25290
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SignData.SignSharing previewedSharing;
 
-	// Token: 0x040062B6 RID: 25270
+	// Token: 0x040062CB RID: 25291
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Action<XUiC_SignSharingPrompt.Result, SignData.SignSharing> resultHandler;
 
-	// Token: 0x0200106D RID: 4205
+	// Token: 0x0200106F RID: 4207
 	public enum Result
 	{
-		// Token: 0x040062B8 RID: 25272
+		// Token: 0x040062CD RID: 25293
 		Cancelled,
-		// Token: 0x040062B9 RID: 25273
+		// Token: 0x040062CE RID: 25294
 		Saved
 	}
 }

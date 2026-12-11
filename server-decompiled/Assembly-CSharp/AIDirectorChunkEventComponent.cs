@@ -3,18 +3,18 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000412 RID: 1042
+// Token: 0x02000411 RID: 1041
 [Preserve]
 public class AIDirectorChunkEventComponent : AIDirectorHordeComponent
 {
-	// Token: 0x06002010 RID: 8208 RVA: 0x000C2B85 File Offset: 0x000C0D85
+	// Token: 0x0600201A RID: 8218 RVA: 0x000C2C79 File Offset: 0x000C0E79
 	public void Clear()
 	{
 		this.activeChunks.Clear();
 		this.checkChunks.Clear();
 	}
 
-	// Token: 0x06002011 RID: 8209 RVA: 0x000C2BA0 File Offset: 0x000C0DA0
+	// Token: 0x0600201B RID: 8219 RVA: 0x000C2C94 File Offset: 0x000C0E94
 	public override void Tick(double _dt)
 	{
 		base.Tick(_dt);
@@ -43,7 +43,7 @@ public class AIDirectorChunkEventComponent : AIDirectorHordeComponent
 		this.TickActiveSpawns(num);
 	}
 
-	// Token: 0x06002012 RID: 8210 RVA: 0x000C2C98 File Offset: 0x000C0E98
+	// Token: 0x0600201C RID: 8220 RVA: 0x000C2D8C File Offset: 0x000C0F8C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TickActiveSpawns(float dt)
 	{
@@ -66,7 +66,7 @@ public class AIDirectorChunkEventComponent : AIDirectorHordeComponent
 		}
 	}
 
-	// Token: 0x06002013 RID: 8211 RVA: 0x000C2D50 File Offset: 0x000C0F50
+	// Token: 0x0600201D RID: 8221 RVA: 0x000C2E44 File Offset: 0x000C1044
 	public override void Read(PooledBinaryReader _stream, int _outerVersion)
 	{
 		if (_outerVersion >= 5)
@@ -84,7 +84,7 @@ public class AIDirectorChunkEventComponent : AIDirectorHordeComponent
 		}
 	}
 
-	// Token: 0x06002014 RID: 8212 RVA: 0x000C2DAC File Offset: 0x000C0FAC
+	// Token: 0x0600201E RID: 8222 RVA: 0x000C2EA0 File Offset: 0x000C10A0
 	public override void Write(PooledBinaryWriter _stream)
 	{
 		_stream.Write(1);
@@ -96,14 +96,14 @@ public class AIDirectorChunkEventComponent : AIDirectorHordeComponent
 		}
 	}
 
-	// Token: 0x06002015 RID: 8213 RVA: 0x000C2E2C File Offset: 0x000C102C
+	// Token: 0x0600201F RID: 8223 RVA: 0x000C2F20 File Offset: 0x000C1120
 	public int GetActiveCount()
 	{
 		return this.activeChunks.Count;
 	}
 
-	// Token: 0x170003B2 RID: 946
-	// (get) Token: 0x06002016 RID: 8214 RVA: 0x000C2E39 File Offset: 0x000C1039
+	// Token: 0x170003B1 RID: 945
+	// (get) Token: 0x06002020 RID: 8224 RVA: 0x000C2F2D File Offset: 0x000C112D
 	public bool HasAnySpawns
 	{
 		get
@@ -112,7 +112,7 @@ public class AIDirectorChunkEventComponent : AIDirectorHordeComponent
 		}
 	}
 
-	// Token: 0x06002017 RID: 8215 RVA: 0x000C2E4C File Offset: 0x000C104C
+	// Token: 0x06002021 RID: 8225 RVA: 0x000C2F40 File Offset: 0x000C1140
 	public AIDirectorChunkData GetChunkDataFromPosition(Vector3i _position, bool _createIfNeeded)
 	{
 		int num = World.toChunkXZ(_position.x) / 5;
@@ -131,7 +131,7 @@ public class AIDirectorChunkEventComponent : AIDirectorHordeComponent
 		return aidirectorChunkData;
 	}
 
-	// Token: 0x06002018 RID: 8216 RVA: 0x000C2EA4 File Offset: 0x000C10A4
+	// Token: 0x06002022 RID: 8226 RVA: 0x000C2F98 File Offset: 0x000C1198
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void StartCooldownOnNeighbors(Vector3i _position, bool _isLong)
 	{
@@ -150,7 +150,7 @@ public class AIDirectorChunkEventComponent : AIDirectorHordeComponent
 		}
 	}
 
-	// Token: 0x06002019 RID: 8217 RVA: 0x000C2F28 File Offset: 0x000C1128
+	// Token: 0x06002023 RID: 8227 RVA: 0x000C301C File Offset: 0x000C121C
 	public void NotifyEvent(AIDirectorChunkEvent _chunkEvent)
 	{
 		AIDirectorChunkData chunkDataFromPosition = this.GetChunkDataFromPosition(_chunkEvent.Position, true);
@@ -164,7 +164,7 @@ public class AIDirectorChunkEventComponent : AIDirectorHordeComponent
 		}
 	}
 
-	// Token: 0x0600201A RID: 8218 RVA: 0x000C2F6C File Offset: 0x000C116C
+	// Token: 0x06002024 RID: 8228 RVA: 0x000C3060 File Offset: 0x000C1260
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CheckToSpawn()
 	{
@@ -176,7 +176,7 @@ public class AIDirectorChunkEventComponent : AIDirectorHordeComponent
 		}
 	}
 
-	// Token: 0x0600201B RID: 8219 RVA: 0x000C2FA8 File Offset: 0x000C11A8
+	// Token: 0x06002025 RID: 8229 RVA: 0x000C309C File Offset: 0x000C129C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CheckToSpawn(AIDirectorChunkData _chunkData)
 	{
@@ -201,7 +201,7 @@ public class AIDirectorChunkEventComponent : AIDirectorHordeComponent
 		}
 	}
 
-	// Token: 0x0600201C RID: 8220 RVA: 0x000C3038 File Offset: 0x000C1238
+	// Token: 0x06002026 RID: 8230 RVA: 0x000C312C File Offset: 0x000C132C
 	public void SpawnScouts(Vector3 targetPos)
 	{
 		Vector3 vector;
@@ -241,7 +241,7 @@ public class AIDirectorChunkEventComponent : AIDirectorHordeComponent
 		}
 	}
 
-	// Token: 0x0600201D RID: 8221 RVA: 0x000C3108 File Offset: 0x000C1308
+	// Token: 0x06002027 RID: 8231 RVA: 0x000C31FC File Offset: 0x000C13FC
 	public AIScoutHordeSpawner.IHorde CreateHorde(Vector3 startPos)
 	{
 		AIDirectorChunkEventComponent.Horde horde = new AIDirectorChunkEventComponent.Horde(this, startPos);
@@ -249,49 +249,49 @@ public class AIDirectorChunkEventComponent : AIDirectorHordeComponent
 		return horde;
 	}
 
-	// Token: 0x040015E1 RID: 5601
+	// Token: 0x040015E4 RID: 5604
 	public const int cVersion = 1;
 
-	// Token: 0x040015E2 RID: 5602
-	public const int cChunksPerArea = 5;
-
-	// Token: 0x040015E3 RID: 5603
-	[PublicizedFrom(EAccessModifier.Private)]
-	public const float cEventDelay = 5f;
-
-	// Token: 0x040015E4 RID: 5604
-	[PublicizedFrom(EAccessModifier.Private)]
-	public const float cActivityLevelToSpawn = 25f;
-
 	// Token: 0x040015E5 RID: 5605
-	[PublicizedFrom(EAccessModifier.Private)]
-	public const float cSpawnChance = 0.2f;
+	public const int cChunksPerArea = 5;
 
 	// Token: 0x040015E6 RID: 5606
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Dictionary<long, AIDirectorChunkData> activeChunks = new Dictionary<long, AIDirectorChunkData>();
+	public const float cEventDelay = 5f;
 
 	// Token: 0x040015E7 RID: 5607
 	[PublicizedFrom(EAccessModifier.Private)]
-	public List<long> removeChunks = new List<long>();
+	public const float cActivityLevelToSpawn = 25f;
 
 	// Token: 0x040015E8 RID: 5608
 	[PublicizedFrom(EAccessModifier.Private)]
-	public List<AIScoutHordeSpawner> scoutSpawnList = new List<AIScoutHordeSpawner>();
+	public const float cSpawnChance = 0.2f;
 
 	// Token: 0x040015E9 RID: 5609
 	[PublicizedFrom(EAccessModifier.Private)]
-	public List<AIDirectorChunkEventComponent.Horde> hordeSpawnList = new List<AIDirectorChunkEventComponent.Horde>();
+	public Dictionary<long, AIDirectorChunkData> activeChunks = new Dictionary<long, AIDirectorChunkData>();
 
 	// Token: 0x040015EA RID: 5610
 	[PublicizedFrom(EAccessModifier.Private)]
-	public List<AIDirectorChunkData> checkChunks = new List<AIDirectorChunkData>();
+	public List<long> removeChunks = new List<long>();
 
 	// Token: 0x040015EB RID: 5611
 	[PublicizedFrom(EAccessModifier.Private)]
-	public float spawnDelay;
+	public List<AIScoutHordeSpawner> scoutSpawnList = new List<AIScoutHordeSpawner>();
 
 	// Token: 0x040015EC RID: 5612
+	[PublicizedFrom(EAccessModifier.Private)]
+	public List<AIDirectorChunkEventComponent.Horde> hordeSpawnList = new List<AIDirectorChunkEventComponent.Horde>();
+
+	// Token: 0x040015ED RID: 5613
+	[PublicizedFrom(EAccessModifier.Private)]
+	public List<AIDirectorChunkData> checkChunks = new List<AIDirectorChunkData>();
+
+	// Token: 0x040015EE RID: 5614
+	[PublicizedFrom(EAccessModifier.Private)]
+	public float spawnDelay;
+
+	// Token: 0x040015EF RID: 5615
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int[] neighbors = new int[]
 	{
@@ -299,19 +299,19 @@ public class AIDirectorChunkEventComponent : AIDirectorHordeComponent
 		1, -1, -1, 1, 1, 1
 	};
 
-	// Token: 0x02000413 RID: 1043
+	// Token: 0x02000412 RID: 1042
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class Horde : AIScoutHordeSpawner.IHorde
 	{
-		// Token: 0x06002020 RID: 8224 RVA: 0x000C3182 File Offset: 0x000C1382
+		// Token: 0x0600202A RID: 8234 RVA: 0x000C3276 File Offset: 0x000C1476
 		public Horde(AIDirectorChunkEventComponent outer, Vector3 pos)
 		{
 			this._outer = outer;
 			this._pos = pos;
 		}
 
-		// Token: 0x06002021 RID: 8225 RVA: 0x000C3198 File Offset: 0x000C1398
+		// Token: 0x0600202B RID: 8235 RVA: 0x000C328C File Offset: 0x000C148C
 		public void SpawnMore(int size)
 		{
 			int num = this._numSpawned + size;
@@ -326,7 +326,7 @@ public class AIDirectorChunkEventComponent : AIDirectorHordeComponent
 			this._horde.numToSpawn = num2;
 		}
 
-		// Token: 0x06002022 RID: 8226 RVA: 0x000C3211 File Offset: 0x000C1411
+		// Token: 0x0600202C RID: 8236 RVA: 0x000C3305 File Offset: 0x000C1505
 		public void SetSpawnPos(Vector3 pos)
 		{
 			if (this._horde != null)
@@ -336,7 +336,7 @@ public class AIDirectorChunkEventComponent : AIDirectorHordeComponent
 			this._pos = pos;
 		}
 
-		// Token: 0x06002023 RID: 8227 RVA: 0x000C322E File Offset: 0x000C142E
+		// Token: 0x0600202D RID: 8237 RVA: 0x000C3322 File Offset: 0x000C1522
 		public void Destroy()
 		{
 			if (this._horde != null)
@@ -347,7 +347,7 @@ public class AIDirectorChunkEventComponent : AIDirectorHordeComponent
 			this._destroy = true;
 		}
 
-		// Token: 0x06002024 RID: 8228 RVA: 0x000C3251 File Offset: 0x000C1451
+		// Token: 0x0600202E RID: 8238 RVA: 0x000C3345 File Offset: 0x000C1545
 		public bool Tick(double dt)
 		{
 			if (this._destroy)
@@ -362,8 +362,8 @@ public class AIDirectorChunkEventComponent : AIDirectorHordeComponent
 			return false;
 		}
 
-		// Token: 0x170003B3 RID: 947
-		// (get) Token: 0x06002025 RID: 8229 RVA: 0x000C3286 File Offset: 0x000C1486
+		// Token: 0x170003B2 RID: 946
+		// (get) Token: 0x0600202F RID: 8239 RVA: 0x000C337A File Offset: 0x000C157A
 		public bool canSpawnMore
 		{
 			get
@@ -372,8 +372,8 @@ public class AIDirectorChunkEventComponent : AIDirectorHordeComponent
 			}
 		}
 
-		// Token: 0x170003B4 RID: 948
-		// (get) Token: 0x06002026 RID: 8230 RVA: 0x000C3292 File Offset: 0x000C1492
+		// Token: 0x170003B3 RID: 947
+		// (get) Token: 0x06002030 RID: 8240 RVA: 0x000C3386 File Offset: 0x000C1586
 		public bool isSpawning
 		{
 			get
@@ -382,23 +382,23 @@ public class AIDirectorChunkEventComponent : AIDirectorHordeComponent
 			}
 		}
 
-		// Token: 0x040015ED RID: 5613
+		// Token: 0x040015F0 RID: 5616
 		[PublicizedFrom(EAccessModifier.Private)]
 		public AIDirectorChunkEventComponent _outer;
 
-		// Token: 0x040015EE RID: 5614
+		// Token: 0x040015F1 RID: 5617
 		[PublicizedFrom(EAccessModifier.Private)]
 		public AIHordeSpawner _horde;
 
-		// Token: 0x040015EF RID: 5615
+		// Token: 0x040015F2 RID: 5618
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Vector3 _pos;
 
-		// Token: 0x040015F0 RID: 5616
+		// Token: 0x040015F3 RID: 5619
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int _numSpawned;
 
-		// Token: 0x040015F1 RID: 5617
+		// Token: 0x040015F4 RID: 5620
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool _destroy;
 	}

@@ -6,26 +6,26 @@ using UnityEngine.Scripting;
 
 namespace DynamicMusic
 {
-	// Token: 0x02001A97 RID: 6807
+	// Token: 0x02001AA9 RID: 6825
 	[Preserve]
 	public class BloodmoonConfiguration : AbstractConfiguration, IConfiguration<LayerState>, IConfiguration
 	{
-		// Token: 0x170019D2 RID: 6610
-		// (get) Token: 0x0600CE2E RID: 52782 RVA: 0x004AF8E2 File Offset: 0x004ADAE2
-		// (set) Token: 0x0600CE2F RID: 52783 RVA: 0x004AF8EA File Offset: 0x004ADAEA
+		// Token: 0x170019E8 RID: 6632
+		// (get) Token: 0x0600CE9E RID: 52894 RVA: 0x004B2C1A File Offset: 0x004B0E1A
+		// (set) Token: 0x0600CE9F RID: 52895 RVA: 0x004B2C22 File Offset: 0x004B0E22
 		public Dictionary<LayerType, LayerState> Layers
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x0600CE30 RID: 52784 RVA: 0x004AF8F3 File Offset: 0x004ADAF3
+		// Token: 0x0600CEA0 RID: 52896 RVA: 0x004B2C2B File Offset: 0x004B0E2B
 		public BloodmoonConfiguration()
 		{
 			this.Layers = new Dictionary<LayerType, LayerState>();
 		}
 
-		// Token: 0x0600CE31 RID: 52785 RVA: 0x004AF906 File Offset: 0x004ADB06
+		// Token: 0x0600CEA1 RID: 52897 RVA: 0x004B2C3E File Offset: 0x004B0E3E
 		public override int CountFor(LayerType _layer)
 		{
 			if (!this.Layers.ContainsKey(_layer))
@@ -35,7 +35,7 @@ namespace DynamicMusic
 			return 1;
 		}
 
-		// Token: 0x0600CE32 RID: 52786 RVA: 0x004AF91C File Offset: 0x004ADB1C
+		// Token: 0x0600CEA2 RID: 52898 RVA: 0x004B2C54 File Offset: 0x004B0E54
 		public override void ParseFromXml(XElement _xmlNode)
 		{
 			base.ParseFromXml(_xmlNode);
@@ -48,7 +48,7 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x0600CE33 RID: 52787 RVA: 0x004AF9E4 File Offset: 0x004ADBE4
+		// Token: 0x0600CEA3 RID: 52899 RVA: 0x004B2D1C File Offset: 0x004B0F1C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static LayerStateType getState(float _threatLevel, float _enabledThreshold, float _hiThreshold)
 		{

@@ -1,60 +1,60 @@
 ﻿using System;
 
-// Token: 0x02000A13 RID: 2579
+// Token: 0x02000A15 RID: 2581
 public interface ISaveDataPrefs
 {
-	// Token: 0x06004C69 RID: 19561 RVA: 0x001DAD17 File Offset: 0x001D8F17
+	// Token: 0x06004C8B RID: 19595 RVA: 0x001DB85F File Offset: 0x001D9A5F
 	float GetFloat(string key)
 	{
 		return this.GetFloat(key, 0f);
 	}
 
-	// Token: 0x06004C6A RID: 19562
+	// Token: 0x06004C8C RID: 19596
 	float GetFloat(string key, float defaultValue);
 
-	// Token: 0x06004C6B RID: 19563
+	// Token: 0x06004C8D RID: 19597
 	void SetFloat(string key, float value);
 
-	// Token: 0x06004C6C RID: 19564 RVA: 0x001DAD25 File Offset: 0x001D8F25
+	// Token: 0x06004C8E RID: 19598 RVA: 0x001DB86D File Offset: 0x001D9A6D
 	int GetInt(string key)
 	{
 		return this.GetInt(key, 0);
 	}
 
-	// Token: 0x06004C6D RID: 19565
+	// Token: 0x06004C8F RID: 19599
 	int GetInt(string key, int defaultValue);
 
-	// Token: 0x06004C6E RID: 19566
+	// Token: 0x06004C90 RID: 19600
 	void SetInt(string key, int value);
 
-	// Token: 0x06004C6F RID: 19567 RVA: 0x001DAD2F File Offset: 0x001D8F2F
+	// Token: 0x06004C91 RID: 19601 RVA: 0x001DB877 File Offset: 0x001D9A77
 	string GetString(string key)
 	{
 		return this.GetString(key, "");
 	}
 
-	// Token: 0x06004C70 RID: 19568
+	// Token: 0x06004C92 RID: 19602
 	string GetString(string key, string defaultValue);
 
-	// Token: 0x06004C71 RID: 19569
+	// Token: 0x06004C93 RID: 19603
 	void SetString(string key, string value);
 
-	// Token: 0x06004C72 RID: 19570
+	// Token: 0x06004C94 RID: 19604
 	bool HasKey(string key);
 
-	// Token: 0x06004C73 RID: 19571
+	// Token: 0x06004C95 RID: 19605
 	void DeleteKey(string key);
 
-	// Token: 0x06004C74 RID: 19572
+	// Token: 0x06004C96 RID: 19606
 	void DeleteAll();
 
-	// Token: 0x06004C75 RID: 19573
+	// Token: 0x06004C97 RID: 19607
 	void Save();
 
-	// Token: 0x06004C76 RID: 19574
+	// Token: 0x06004C98 RID: 19608
 	void Load();
 
-	// Token: 0x1700084E RID: 2126
-	// (get) Token: 0x06004C77 RID: 19575
+	// Token: 0x1700084D RID: 2125
+	// (get) Token: 0x06004C99 RID: 19609
 	bool CanLoad { get; }
 }

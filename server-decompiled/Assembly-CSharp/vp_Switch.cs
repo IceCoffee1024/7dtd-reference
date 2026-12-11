@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02001616 RID: 5654
+// Token: 0x0200161B RID: 5659
 public class vp_Switch : vp_Interactable
 {
-	// Token: 0x0600AFE6 RID: 45030 RVA: 0x00419A64 File Offset: 0x00417C64
+	// Token: 0x0600B01F RID: 45087 RVA: 0x0041C244 File Offset: 0x0041A444
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Start()
 	{
@@ -16,7 +16,7 @@ public class vp_Switch : vp_Interactable
 		}
 	}
 
-	// Token: 0x0600AFE7 RID: 45031 RVA: 0x00419AA1 File Offset: 0x00417CA1
+	// Token: 0x0600B020 RID: 45088 RVA: 0x0041C281 File Offset: 0x0041A481
 	public override bool TryInteract(vp_FPPlayerEventHandler player)
 	{
 		if (this.Target == null)
@@ -32,7 +32,7 @@ public class vp_Switch : vp_Interactable
 		return true;
 	}
 
-	// Token: 0x0600AFE8 RID: 45032 RVA: 0x00419AE4 File Offset: 0x00417CE4
+	// Token: 0x0600B021 RID: 45089 RVA: 0x0041C2C4 File Offset: 0x0041A4C4
 	public virtual void PlaySound()
 	{
 		if (this.AudioSource == null)
@@ -52,7 +52,7 @@ public class vp_Switch : vp_Interactable
 		this.AudioSource.PlayOneShot(audioClip);
 	}
 
-	// Token: 0x0600AFE9 RID: 45033 RVA: 0x00419B68 File Offset: 0x00417D68
+	// Token: 0x0600B022 RID: 45090 RVA: 0x0041C348 File Offset: 0x0041A548
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnTriggerEnter(Collider col)
 	{
@@ -76,18 +76,18 @@ public class vp_Switch : vp_Interactable
 		this.TryInteract(this.m_Player);
 	}
 
-	// Token: 0x0400834D RID: 33613
+	// Token: 0x04008371 RID: 33649
 	public GameObject Target;
 
-	// Token: 0x0400834E RID: 33614
+	// Token: 0x04008372 RID: 33650
 	public string TargetMessage = "";
 
-	// Token: 0x0400834F RID: 33615
+	// Token: 0x04008373 RID: 33651
 	public AudioSource AudioSource;
 
-	// Token: 0x04008350 RID: 33616
+	// Token: 0x04008374 RID: 33652
 	public Vector2 SwitchPitchRange = new Vector2(1f, 1.5f);
 
-	// Token: 0x04008351 RID: 33617
+	// Token: 0x04008375 RID: 33653
 	public List<AudioClip> SwitchSounds = new List<AudioClip>();
 }

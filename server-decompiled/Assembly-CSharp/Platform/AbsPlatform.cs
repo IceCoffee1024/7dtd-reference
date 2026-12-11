@@ -4,10 +4,10 @@ using InControl;
 
 namespace Platform
 {
-	// Token: 0x02001BB3 RID: 7091
+	// Token: 0x02001BC5 RID: 7109
 	public abstract class AbsPlatform : IPlatform
 	{
-		// Token: 0x0600D3D7 RID: 54231 RVA: 0x004CE3BC File Offset: 0x004CC5BC
+		// Token: 0x0600D448 RID: 54344 RVA: 0x004D1838 File Offset: 0x004CFA38
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public AbsPlatform()
 		{
@@ -21,18 +21,18 @@ namespace Platform
 			this.PlatformIdentifier = platformFactoryAttribute.TargetPlatform;
 		}
 
-		// Token: 0x17001A9E RID: 6814
-		// (get) Token: 0x0600D3D8 RID: 54232 RVA: 0x004CE40C File Offset: 0x004CC60C
-		// (set) Token: 0x0600D3D9 RID: 54233 RVA: 0x004CE414 File Offset: 0x004CC614
+		// Token: 0x17001AB4 RID: 6836
+		// (get) Token: 0x0600D449 RID: 54345 RVA: 0x004D1888 File Offset: 0x004CFA88
+		// (set) Token: 0x0600D44A RID: 54346 RVA: 0x004D1890 File Offset: 0x004CFA90
 		public bool AsServerOnly { get; set; }
 
-		// Token: 0x17001A9F RID: 6815
-		// (get) Token: 0x0600D3DA RID: 54234 RVA: 0x004CE41D File Offset: 0x004CC61D
-		// (set) Token: 0x0600D3DB RID: 54235 RVA: 0x004CE425 File Offset: 0x004CC625
+		// Token: 0x17001AB5 RID: 6837
+		// (get) Token: 0x0600D44B RID: 54347 RVA: 0x004D1899 File Offset: 0x004CFA99
+		// (set) Token: 0x0600D44C RID: 54348 RVA: 0x004D18A1 File Offset: 0x004CFAA1
 		public bool IsCrossplatform { get; set; }
 
-		// Token: 0x17001AA0 RID: 6816
-		// (get) Token: 0x0600D3DC RID: 54236 RVA: 0x004CE42E File Offset: 0x004CC62E
+		// Token: 0x17001AB6 RID: 6838
+		// (get) Token: 0x0600D44D RID: 54349 RVA: 0x004D18AA File Offset: 0x004CFAAA
 		public string PlatformDisplayName
 		{
 			get
@@ -41,7 +41,7 @@ namespace Platform
 			}
 		}
 
-		// Token: 0x0600D3DD RID: 54237 RVA: 0x004CE43C File Offset: 0x004CC63C
+		// Token: 0x0600D44E RID: 54350 RVA: 0x004D18B8 File Offset: 0x004CFAB8
 		public virtual void Init()
 		{
 			Log.Out("[Platform] Initializing " + this.PlatformIdentifier.ToString());
@@ -225,7 +225,7 @@ namespace Platform
 			}
 		}
 
-		// Token: 0x0600D3DE RID: 54238 RVA: 0x004CE770 File Offset: 0x004CC970
+		// Token: 0x0600D44F RID: 54351 RVA: 0x004D1BEC File Offset: 0x004CFDEC
 		public virtual bool HasNetworkingEnabled(IList<string> _disabledProtocolNames)
 		{
 			string networkProtocolName = this.NetworkProtocolName;
@@ -242,21 +242,21 @@ namespace Platform
 			return flag;
 		}
 
-		// Token: 0x0600D3DF RID: 54239 RVA: 0x000200DA File Offset: 0x0001E2DA
+		// Token: 0x0600D450 RID: 54352 RVA: 0x0001FF22 File Offset: 0x0001E122
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual IPlatformNetworkServer instantiateNetworkServer(ProtocolManager _protocolManager)
 		{
 			return null;
 		}
 
-		// Token: 0x0600D3E0 RID: 54240 RVA: 0x000200DA File Offset: 0x0001E2DA
+		// Token: 0x0600D451 RID: 54353 RVA: 0x0001FF22 File Offset: 0x0001E122
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual IPlatformNetworkClient instantiateNetworkClient(ProtocolManager _protocolManager)
 		{
 			return null;
 		}
 
-		// Token: 0x0600D3E1 RID: 54241 RVA: 0x004CE7C8 File Offset: 0x004CC9C8
+		// Token: 0x0600D452 RID: 54354 RVA: 0x004D1C44 File Offset: 0x004CFE44
 		public INetworkServer GetNetworkingServer(ProtocolManager _protocolManager)
 		{
 			IPlatformNetworkServer platformNetworkServer;
@@ -267,7 +267,7 @@ namespace Platform
 			return platformNetworkServer;
 		}
 
-		// Token: 0x0600D3E2 RID: 54242 RVA: 0x004CE7F0 File Offset: 0x004CC9F0
+		// Token: 0x0600D453 RID: 54355 RVA: 0x004D1C6C File Offset: 0x004CFE6C
 		public INetworkClient GetNetworkingClient(ProtocolManager _protocolManager)
 		{
 			IPlatformNetworkClient platformNetworkClient;
@@ -278,21 +278,21 @@ namespace Platform
 			return platformNetworkClient;
 		}
 
-		// Token: 0x0600D3E3 RID: 54243 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600D454 RID: 54356 RVA: 0x000027FC File Offset: 0x000009FC
 		public virtual void UserAdded(PlatformUserIdentifierAbs _id, bool _isPrimary)
 		{
 		}
 
-		// Token: 0x0600D3E4 RID: 54244 RVA: 0x004CE817 File Offset: 0x004CCA17
+		// Token: 0x0600D455 RID: 54357 RVA: 0x004D1C93 File Offset: 0x004CFE93
 		public virtual string[] GetArgumentsForRelaunch()
 		{
 			return new string[0];
 		}
 
-		// Token: 0x0600D3E5 RID: 54245
+		// Token: 0x0600D456 RID: 54358
 		public abstract void CreateInstances();
 
-		// Token: 0x0600D3E6 RID: 54246 RVA: 0x004CE820 File Offset: 0x004CCA20
+		// Token: 0x0600D457 RID: 54359 RVA: 0x004D1C9C File Offset: 0x004CFE9C
 		public virtual void Update()
 		{
 			IPlatformApi api = this.Api;
@@ -328,12 +328,12 @@ namespace Platform
 			applicationState.Update();
 		}
 
-		// Token: 0x0600D3E7 RID: 54247 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600D458 RID: 54360 RVA: 0x000027FC File Offset: 0x000009FC
 		public void LateUpdate()
 		{
 		}
 
-		// Token: 0x0600D3E8 RID: 54248 RVA: 0x004CE894 File Offset: 0x004CCA94
+		// Token: 0x0600D459 RID: 54361 RVA: 0x004D1D10 File Offset: 0x004CFF10
 		public virtual void Destroy()
 		{
 			this.RichPresence = null;
@@ -429,311 +429,311 @@ namespace Platform
 			this.Api = null;
 		}
 
-		// Token: 0x17001AA1 RID: 6817
-		// (get) Token: 0x0600D3E9 RID: 54249 RVA: 0x004CEA34 File Offset: 0x004CCC34
+		// Token: 0x17001AB7 RID: 6839
+		// (get) Token: 0x0600D45A RID: 54362 RVA: 0x004D1EB0 File Offset: 0x004D00B0
 		public EPlatformIdentifier PlatformIdentifier { get; }
 
-		// Token: 0x17001AA2 RID: 6818
-		// (get) Token: 0x0600D3EA RID: 54250 RVA: 0x004CEA3C File Offset: 0x004CCC3C
-		// (set) Token: 0x0600D3EB RID: 54251 RVA: 0x004CEA44 File Offset: 0x004CCC44
+		// Token: 0x17001AB8 RID: 6840
+		// (get) Token: 0x0600D45B RID: 54363 RVA: 0x004D1EB8 File Offset: 0x004D00B8
+		// (set) Token: 0x0600D45C RID: 54364 RVA: 0x004D1EC0 File Offset: 0x004D00C0
 		public IPlatformApi Api
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001AA3 RID: 6819
-		// (get) Token: 0x0600D3EC RID: 54252 RVA: 0x004CEA4D File Offset: 0x004CCC4D
-		// (set) Token: 0x0600D3ED RID: 54253 RVA: 0x004CEA55 File Offset: 0x004CCC55
+		// Token: 0x17001AB9 RID: 6841
+		// (get) Token: 0x0600D45D RID: 54365 RVA: 0x004D1EC9 File Offset: 0x004D00C9
+		// (set) Token: 0x0600D45E RID: 54366 RVA: 0x004D1ED1 File Offset: 0x004D00D1
 		public IUserClient User
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001AA4 RID: 6820
-		// (get) Token: 0x0600D3EE RID: 54254 RVA: 0x004CEA5E File Offset: 0x004CCC5E
-		// (set) Token: 0x0600D3EF RID: 54255 RVA: 0x004CEA66 File Offset: 0x004CCC66
+		// Token: 0x17001ABA RID: 6842
+		// (get) Token: 0x0600D45F RID: 54367 RVA: 0x004D1EDA File Offset: 0x004D00DA
+		// (set) Token: 0x0600D460 RID: 54368 RVA: 0x004D1EE2 File Offset: 0x004D00E2
 		public IUserClient UserServer
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001AA5 RID: 6821
-		// (get) Token: 0x0600D3F0 RID: 54256 RVA: 0x004CEA6F File Offset: 0x004CCC6F
-		// (set) Token: 0x0600D3F1 RID: 54257 RVA: 0x004CEA77 File Offset: 0x004CCC77
+		// Token: 0x17001ABB RID: 6843
+		// (get) Token: 0x0600D461 RID: 54369 RVA: 0x004D1EEB File Offset: 0x004D00EB
+		// (set) Token: 0x0600D462 RID: 54370 RVA: 0x004D1EF3 File Offset: 0x004D00F3
 		public IAuthenticationClient AuthenticationClient
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001AA6 RID: 6822
-		// (get) Token: 0x0600D3F2 RID: 54258 RVA: 0x004CEA80 File Offset: 0x004CCC80
-		// (set) Token: 0x0600D3F3 RID: 54259 RVA: 0x004CEA88 File Offset: 0x004CCC88
+		// Token: 0x17001ABC RID: 6844
+		// (get) Token: 0x0600D463 RID: 54371 RVA: 0x004D1EFC File Offset: 0x004D00FC
+		// (set) Token: 0x0600D464 RID: 54372 RVA: 0x004D1F04 File Offset: 0x004D0104
 		public IAuthenticationServer AuthenticationServer
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001AA7 RID: 6823
-		// (get) Token: 0x0600D3F4 RID: 54260 RVA: 0x004CEA91 File Offset: 0x004CCC91
-		// (set) Token: 0x0600D3F5 RID: 54261 RVA: 0x004CEA99 File Offset: 0x004CCC99
+		// Token: 0x17001ABD RID: 6845
+		// (get) Token: 0x0600D465 RID: 54373 RVA: 0x004D1F0D File Offset: 0x004D010D
+		// (set) Token: 0x0600D466 RID: 54374 RVA: 0x004D1F15 File Offset: 0x004D0115
 		public IList<IServerListInterface> ServerListInterfaces
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001AA8 RID: 6824
-		// (get) Token: 0x0600D3F6 RID: 54262 RVA: 0x004CEAA2 File Offset: 0x004CCCA2
-		// (set) Token: 0x0600D3F7 RID: 54263 RVA: 0x004CEAAA File Offset: 0x004CCCAA
+		// Token: 0x17001ABE RID: 6846
+		// (get) Token: 0x0600D467 RID: 54375 RVA: 0x004D1F1E File Offset: 0x004D011E
+		// (set) Token: 0x0600D468 RID: 54376 RVA: 0x004D1F26 File Offset: 0x004D0126
 		public IServerListInterface ServerLookupInterface
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001AA9 RID: 6825
-		// (get) Token: 0x0600D3F8 RID: 54264 RVA: 0x004CEAB3 File Offset: 0x004CCCB3
-		// (set) Token: 0x0600D3F9 RID: 54265 RVA: 0x004CEABB File Offset: 0x004CCCBB
+		// Token: 0x17001ABF RID: 6847
+		// (get) Token: 0x0600D469 RID: 54377 RVA: 0x004D1F2F File Offset: 0x004D012F
+		// (set) Token: 0x0600D46A RID: 54378 RVA: 0x004D1F37 File Offset: 0x004D0137
 		public IMasterServerAnnouncer ServerListAnnouncer
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001AAA RID: 6826
-		// (get) Token: 0x0600D3FA RID: 54266 RVA: 0x004CEAC4 File Offset: 0x004CCCC4
-		// (set) Token: 0x0600D3FB RID: 54267 RVA: 0x004CEACC File Offset: 0x004CCCCC
+		// Token: 0x17001AC0 RID: 6848
+		// (get) Token: 0x0600D46B RID: 54379 RVA: 0x004D1F40 File Offset: 0x004D0140
+		// (set) Token: 0x0600D46C RID: 54380 RVA: 0x004D1F48 File Offset: 0x004D0148
 		public ILobbyHost LobbyHost
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001AAB RID: 6827
-		// (get) Token: 0x0600D3FC RID: 54268 RVA: 0x004CEAD5 File Offset: 0x004CCCD5
-		// (set) Token: 0x0600D3FD RID: 54269 RVA: 0x004CEADD File Offset: 0x004CCCDD
+		// Token: 0x17001AC1 RID: 6849
+		// (get) Token: 0x0600D46D RID: 54381 RVA: 0x004D1F51 File Offset: 0x004D0151
+		// (set) Token: 0x0600D46E RID: 54382 RVA: 0x004D1F59 File Offset: 0x004D0159
 		public IPlayerInteractionsRecorder PlayerInteractionsRecorder
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001AAC RID: 6828
-		// (get) Token: 0x0600D3FE RID: 54270 RVA: 0x004CEAE6 File Offset: 0x004CCCE6
-		// (set) Token: 0x0600D3FF RID: 54271 RVA: 0x004CEAEE File Offset: 0x004CCCEE
+		// Token: 0x17001AC2 RID: 6850
+		// (get) Token: 0x0600D46F RID: 54383 RVA: 0x004D1F62 File Offset: 0x004D0162
+		// (set) Token: 0x0600D470 RID: 54384 RVA: 0x004D1F6A File Offset: 0x004D016A
 		public IGameplayNotifier GameplayNotifier
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001AAD RID: 6829
-		// (get) Token: 0x0600D400 RID: 54272 RVA: 0x004CEAF7 File Offset: 0x004CCCF7
-		// (set) Token: 0x0600D401 RID: 54273 RVA: 0x004CEAFF File Offset: 0x004CCCFF
+		// Token: 0x17001AC3 RID: 6851
+		// (get) Token: 0x0600D471 RID: 54385 RVA: 0x004D1F73 File Offset: 0x004D0173
+		// (set) Token: 0x0600D472 RID: 54386 RVA: 0x004D1F7B File Offset: 0x004D017B
 		public IList<IJoinSessionGameInviteListener> InviteListeners
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001AAE RID: 6830
-		// (get) Token: 0x0600D402 RID: 54274 RVA: 0x004CEB08 File Offset: 0x004CCD08
-		// (set) Token: 0x0600D403 RID: 54275 RVA: 0x004CEB10 File Offset: 0x004CCD10
+		// Token: 0x17001AC4 RID: 6852
+		// (get) Token: 0x0600D473 RID: 54387 RVA: 0x004D1F84 File Offset: 0x004D0184
+		// (set) Token: 0x0600D474 RID: 54388 RVA: 0x004D1F8C File Offset: 0x004D018C
 		public IMultiplayerInvitationDialog MultiplayerInvitationDialog
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001AAF RID: 6831
-		// (get) Token: 0x0600D404 RID: 54276 RVA: 0x004CEB19 File Offset: 0x004CCD19
-		// (set) Token: 0x0600D405 RID: 54277 RVA: 0x004CEB21 File Offset: 0x004CCD21
+		// Token: 0x17001AC5 RID: 6853
+		// (get) Token: 0x0600D475 RID: 54389 RVA: 0x004D1F95 File Offset: 0x004D0195
+		// (set) Token: 0x0600D476 RID: 54390 RVA: 0x004D1F9D File Offset: 0x004D019D
 		public IPartyVoice PartyVoice
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001AB0 RID: 6832
-		// (get) Token: 0x0600D406 RID: 54278 RVA: 0x004CEB2A File Offset: 0x004CCD2A
-		// (set) Token: 0x0600D407 RID: 54279 RVA: 0x004CEB32 File Offset: 0x004CCD32
+		// Token: 0x17001AC6 RID: 6854
+		// (get) Token: 0x0600D477 RID: 54391 RVA: 0x004D1FA6 File Offset: 0x004D01A6
+		// (set) Token: 0x0600D478 RID: 54392 RVA: 0x004D1FAE File Offset: 0x004D01AE
 		public IUtils Utils
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001AB1 RID: 6833
-		// (get) Token: 0x0600D408 RID: 54280 RVA: 0x004CEB3B File Offset: 0x004CCD3B
-		// (set) Token: 0x0600D409 RID: 54281 RVA: 0x004CEB43 File Offset: 0x004CCD43
+		// Token: 0x17001AC7 RID: 6855
+		// (get) Token: 0x0600D479 RID: 54393 RVA: 0x004D1FB7 File Offset: 0x004D01B7
+		// (set) Token: 0x0600D47A RID: 54394 RVA: 0x004D1FBF File Offset: 0x004D01BF
 		public IPlatformMemory Memory
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001AB2 RID: 6834
-		// (get) Token: 0x0600D40A RID: 54282 RVA: 0x004CEB4C File Offset: 0x004CCD4C
-		// (set) Token: 0x0600D40B RID: 54283 RVA: 0x004CEB54 File Offset: 0x004CCD54
+		// Token: 0x17001AC8 RID: 6856
+		// (get) Token: 0x0600D47B RID: 54395 RVA: 0x004D1FC8 File Offset: 0x004D01C8
+		// (set) Token: 0x0600D47C RID: 54396 RVA: 0x004D1FD0 File Offset: 0x004D01D0
 		public IAntiCheatClient AntiCheatClient
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001AB3 RID: 6835
-		// (get) Token: 0x0600D40C RID: 54284 RVA: 0x004CEB5D File Offset: 0x004CCD5D
-		// (set) Token: 0x0600D40D RID: 54285 RVA: 0x004CEB65 File Offset: 0x004CCD65
+		// Token: 0x17001AC9 RID: 6857
+		// (get) Token: 0x0600D47D RID: 54397 RVA: 0x004D1FD9 File Offset: 0x004D01D9
+		// (set) Token: 0x0600D47E RID: 54398 RVA: 0x004D1FE1 File Offset: 0x004D01E1
 		public IAntiCheatServer AntiCheatServer
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001AB4 RID: 6836
-		// (get) Token: 0x0600D40E RID: 54286 RVA: 0x004CEB6E File Offset: 0x004CCD6E
-		// (set) Token: 0x0600D40F RID: 54287 RVA: 0x004CEB76 File Offset: 0x004CCD76
+		// Token: 0x17001ACA RID: 6858
+		// (get) Token: 0x0600D47F RID: 54399 RVA: 0x004D1FEA File Offset: 0x004D01EA
+		// (set) Token: 0x0600D480 RID: 54400 RVA: 0x004D1FF2 File Offset: 0x004D01F2
 		public IUserIdentifierMappingService IdMappingService
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001AB5 RID: 6837
-		// (get) Token: 0x0600D410 RID: 54288 RVA: 0x004CEB7F File Offset: 0x004CCD7F
-		// (set) Token: 0x0600D411 RID: 54289 RVA: 0x004CEB87 File Offset: 0x004CCD87
+		// Token: 0x17001ACB RID: 6859
+		// (get) Token: 0x0600D481 RID: 54401 RVA: 0x004D1FFB File Offset: 0x004D01FB
+		// (set) Token: 0x0600D482 RID: 54402 RVA: 0x004D2003 File Offset: 0x004D0203
 		public IUserDetailsService UserDetailsService
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001AB6 RID: 6838
-		// (get) Token: 0x0600D412 RID: 54290 RVA: 0x004CEB90 File Offset: 0x004CCD90
-		// (set) Token: 0x0600D413 RID: 54291 RVA: 0x004CEB98 File Offset: 0x004CCD98
+		// Token: 0x17001ACC RID: 6860
+		// (get) Token: 0x0600D483 RID: 54403 RVA: 0x004D200C File Offset: 0x004D020C
+		// (set) Token: 0x0600D484 RID: 54404 RVA: 0x004D2014 File Offset: 0x004D0214
 		public IPlayerReporting PlayerReporting
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001AB7 RID: 6839
-		// (get) Token: 0x0600D414 RID: 54292 RVA: 0x004CEBA1 File Offset: 0x004CCDA1
-		// (set) Token: 0x0600D415 RID: 54293 RVA: 0x004CEBA9 File Offset: 0x004CCDA9
+		// Token: 0x17001ACD RID: 6861
+		// (get) Token: 0x0600D485 RID: 54405 RVA: 0x004D201D File Offset: 0x004D021D
+		// (set) Token: 0x0600D486 RID: 54406 RVA: 0x004D2025 File Offset: 0x004D0225
 		public ITextCensor TextCensor
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001AB8 RID: 6840
-		// (get) Token: 0x0600D416 RID: 54294 RVA: 0x004CEBB2 File Offset: 0x004CCDB2
-		// (set) Token: 0x0600D417 RID: 54295 RVA: 0x004CEBBA File Offset: 0x004CCDBA
+		// Token: 0x17001ACE RID: 6862
+		// (get) Token: 0x0600D487 RID: 54407 RVA: 0x004D202E File Offset: 0x004D022E
+		// (set) Token: 0x0600D488 RID: 54408 RVA: 0x004D2036 File Offset: 0x004D0236
 		public IRemoteFileStorage RemoteFileStorage
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001AB9 RID: 6841
-		// (get) Token: 0x0600D418 RID: 54296 RVA: 0x004CEBC3 File Offset: 0x004CCDC3
-		// (set) Token: 0x0600D419 RID: 54297 RVA: 0x004CEBCB File Offset: 0x004CCDCB
+		// Token: 0x17001ACF RID: 6863
+		// (get) Token: 0x0600D489 RID: 54409 RVA: 0x004D203F File Offset: 0x004D023F
+		// (set) Token: 0x0600D48A RID: 54410 RVA: 0x004D2047 File Offset: 0x004D0247
 		public IRemotePlayerFileStorage RemotePlayerFileStorage
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001ABA RID: 6842
-		// (get) Token: 0x0600D41A RID: 54298 RVA: 0x004CEBD4 File Offset: 0x004CCDD4
-		// (set) Token: 0x0600D41B RID: 54299 RVA: 0x004CEBDC File Offset: 0x004CCDDC
+		// Token: 0x17001AD0 RID: 6864
+		// (get) Token: 0x0600D48B RID: 54411 RVA: 0x004D2050 File Offset: 0x004D0250
+		// (set) Token: 0x0600D48C RID: 54412 RVA: 0x004D2058 File Offset: 0x004D0258
 		public IList<IEntitlementValidator> EntitlementValidators
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001ABB RID: 6843
-		// (get) Token: 0x0600D41C RID: 54300 RVA: 0x004CEBE5 File Offset: 0x004CCDE5
-		// (set) Token: 0x0600D41D RID: 54301 RVA: 0x004CEBED File Offset: 0x004CCDED
+		// Token: 0x17001AD1 RID: 6865
+		// (get) Token: 0x0600D48D RID: 54413 RVA: 0x004D2061 File Offset: 0x004D0261
+		// (set) Token: 0x0600D48E RID: 54414 RVA: 0x004D2069 File Offset: 0x004D0269
 		public PlayerInputManager Input
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001ABC RID: 6844
-		// (get) Token: 0x0600D41E RID: 54302 RVA: 0x004CEBF6 File Offset: 0x004CCDF6
-		// (set) Token: 0x0600D41F RID: 54303 RVA: 0x004CEBFE File Offset: 0x004CCDFE
+		// Token: 0x17001AD2 RID: 6866
+		// (get) Token: 0x0600D48F RID: 54415 RVA: 0x004D2072 File Offset: 0x004D0272
+		// (set) Token: 0x0600D490 RID: 54416 RVA: 0x004D207A File Offset: 0x004D027A
 		public IVirtualKeyboard VirtualKeyboard
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001ABD RID: 6845
-		// (get) Token: 0x0600D420 RID: 54304 RVA: 0x004CEC07 File Offset: 0x004CCE07
-		// (set) Token: 0x0600D421 RID: 54305 RVA: 0x004CEC0F File Offset: 0x004CCE0F
+		// Token: 0x17001AD3 RID: 6867
+		// (get) Token: 0x0600D491 RID: 54417 RVA: 0x004D2083 File Offset: 0x004D0283
+		// (set) Token: 0x0600D492 RID: 54418 RVA: 0x004D208B File Offset: 0x004D028B
 		public IAchievementManager AchievementManager
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001ABE RID: 6846
-		// (get) Token: 0x0600D422 RID: 54306 RVA: 0x004CEC18 File Offset: 0x004CCE18
-		// (set) Token: 0x0600D423 RID: 54307 RVA: 0x004CEC20 File Offset: 0x004CCE20
+		// Token: 0x17001AD4 RID: 6868
+		// (get) Token: 0x0600D493 RID: 54419 RVA: 0x004D2094 File Offset: 0x004D0294
+		// (set) Token: 0x0600D494 RID: 54420 RVA: 0x004D209C File Offset: 0x004D029C
 		public IRichPresence RichPresence
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001ABF RID: 6847
-		// (get) Token: 0x0600D424 RID: 54308 RVA: 0x004CEC29 File Offset: 0x004CCE29
-		// (set) Token: 0x0600D425 RID: 54309 RVA: 0x004CEC31 File Offset: 0x004CCE31
+		// Token: 0x17001AD5 RID: 6869
+		// (get) Token: 0x0600D495 RID: 54421 RVA: 0x004D20A5 File Offset: 0x004D02A5
+		// (set) Token: 0x0600D496 RID: 54422 RVA: 0x004D20AD File Offset: 0x004D02AD
 		public IApplicationStateController ApplicationState
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001AC0 RID: 6848
-		// (get) Token: 0x0600D426 RID: 54310 RVA: 0x004CEC3A File Offset: 0x004CCE3A
-		// (set) Token: 0x0600D427 RID: 54311 RVA: 0x004CEC42 File Offset: 0x004CCE42
+		// Token: 0x17001AD6 RID: 6870
+		// (get) Token: 0x0600D497 RID: 54423 RVA: 0x004D20B6 File Offset: 0x004D02B6
+		// (set) Token: 0x0600D498 RID: 54424 RVA: 0x004D20BE File Offset: 0x004D02BE
 		public IPlatformSaveGameProvider SaveGameProvider
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001AC1 RID: 6849
-		// (get) Token: 0x0600D428 RID: 54312 RVA: 0x004CEC4B File Offset: 0x004CCE4B
-		// (set) Token: 0x0600D429 RID: 54313 RVA: 0x004CEC53 File Offset: 0x004CCE53
+		// Token: 0x17001AD7 RID: 6871
+		// (get) Token: 0x0600D499 RID: 54425 RVA: 0x004D20C7 File Offset: 0x004D02C7
+		// (set) Token: 0x0600D49A RID: 54426 RVA: 0x004D20CF File Offset: 0x004D02CF
 		public IUserDataRoaming UserDataRoaming
 		{
 			get; [PublicizedFrom(EAccessModifier.Protected)]
 			set;
 		}
 
-		// Token: 0x17001AC2 RID: 6850
-		// (get) Token: 0x0600D42A RID: 54314 RVA: 0x004CEC5C File Offset: 0x004CCE5C
+		// Token: 0x17001AD8 RID: 6872
+		// (get) Token: 0x0600D49B RID: 54427 RVA: 0x004D20D8 File Offset: 0x004D02D8
 		public virtual string NetworkProtocolName
 		{
 			[PublicizedFrom(EAccessModifier.Protected)]
 			get;
 		}
 
-		// Token: 0x0400A230 RID: 41520
+		// Token: 0x0400A29C RID: 41628
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public IPlatformNetworkServer NetworkServer;
 
-		// Token: 0x0400A231 RID: 41521
+		// Token: 0x0400A29D RID: 41629
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public IPlatformNetworkClient NetworkClient;
 	}

@@ -5,10 +5,10 @@ using System.Text;
 using System.Text.RegularExpressions;
 using UnityEngine;
 
-// Token: 0x0200142F RID: 5167
+// Token: 0x02001434 RID: 5172
 public static class Extensions
 {
-	// Token: 0x0600A190 RID: 41360 RVA: 0x003CBD00 File Offset: 0x003C9F00
+	// Token: 0x0600A1C9 RID: 41417 RVA: 0x003CE334 File Offset: 0x003CC534
 	public static Transform FindInChildren(this Transform _t, string _name)
 	{
 		int childCount = _t.childCount;
@@ -31,7 +31,7 @@ public static class Extensions
 		return transform;
 	}
 
-	// Token: 0x0600A191 RID: 41361 RVA: 0x003CBD4C File Offset: 0x003C9F4C
+	// Token: 0x0600A1CA RID: 41418 RVA: 0x003CE380 File Offset: 0x003CC580
 	public static Transform FindTagInChildren(this Transform _t, string _tag)
 	{
 		if (!_t)
@@ -58,7 +58,7 @@ public static class Extensions
 		return null;
 	}
 
-	// Token: 0x0600A192 RID: 41362 RVA: 0x003CBDA0 File Offset: 0x003C9FA0
+	// Token: 0x0600A1CB RID: 41419 RVA: 0x003CE3D4 File Offset: 0x003CC5D4
 	public static Transform FindInChilds(this Transform target, string name, bool onlyActive = false)
 	{
 		if (!target || name == null)
@@ -84,19 +84,19 @@ public static class Extensions
 		return null;
 	}
 
-	// Token: 0x0600A193 RID: 41363 RVA: 0x003CBE15 File Offset: 0x003CA015
+	// Token: 0x0600A1CC RID: 41420 RVA: 0x003CE449 File Offset: 0x003CC649
 	public static T GetComponentInChildren<T>(this GameObject o, bool searchInactive, bool avoidGC = false) where T : Component
 	{
 		return o.transform.GetComponentInChildren<T>(searchInactive, avoidGC);
 	}
 
-	// Token: 0x0600A194 RID: 41364 RVA: 0x003CBE24 File Offset: 0x003CA024
+	// Token: 0x0600A1CD RID: 41421 RVA: 0x003CE458 File Offset: 0x003CC658
 	public static T GetComponentInChildren<T>(this Component c, bool searchInactive, bool avoidGC = false) where T : Component
 	{
 		return c.transform.GetComponentInChildren<T>(searchInactive, avoidGC);
 	}
 
-	// Token: 0x0600A195 RID: 41365 RVA: 0x003CBE34 File Offset: 0x003CA034
+	// Token: 0x0600A1CE RID: 41422 RVA: 0x003CE468 File Offset: 0x003CC668
 	public static T GetComponentInChildren<T>(this Transform t, bool searchInactive, bool avoidGC = false) where T : Component
 	{
 		if (!searchInactive)
@@ -127,7 +127,7 @@ public static class Extensions
 		return componentsInChildren[0];
 	}
 
-	// Token: 0x0600A196 RID: 41366 RVA: 0x003CBEB0 File Offset: 0x003CA0B0
+	// Token: 0x0600A1CF RID: 41423 RVA: 0x003CE4E4 File Offset: 0x003CC6E4
 	public static T GetOrAddComponent<T>(this GameObject go) where T : Component
 	{
 		T t = go.GetComponent<T>();
@@ -138,7 +138,7 @@ public static class Extensions
 		return t;
 	}
 
-	// Token: 0x0600A197 RID: 41367 RVA: 0x003CBEDC File Offset: 0x003CA0DC
+	// Token: 0x0600A1D0 RID: 41424 RVA: 0x003CE510 File Offset: 0x003CC710
 	public static string GetGameObjectPath(this GameObject _obj)
 	{
 		string text = "/" + _obj.name;
@@ -150,7 +150,7 @@ public static class Extensions
 		return text;
 	}
 
-	// Token: 0x0600A198 RID: 41368 RVA: 0x003CBF34 File Offset: 0x003CA134
+	// Token: 0x0600A1D1 RID: 41425 RVA: 0x003CE568 File Offset: 0x003CC768
 	public static bool ContainsWithComparer<T>(this List<T> _list, T _item, IEqualityComparer<T> _comparer)
 	{
 		if (_list == null)
@@ -171,7 +171,7 @@ public static class Extensions
 		return false;
 	}
 
-	// Token: 0x0600A199 RID: 41369 RVA: 0x003CBF80 File Offset: 0x003CA180
+	// Token: 0x0600A1D2 RID: 41426 RVA: 0x003CE5B4 File Offset: 0x003CC7B4
 	public static bool ContainsCaseInsensitive(this IList<string> _list, string _item)
 	{
 		if (_item == null)
@@ -195,7 +195,7 @@ public static class Extensions
 		return false;
 	}
 
-	// Token: 0x0600A19A RID: 41370 RVA: 0x003CBFD8 File Offset: 0x003CA1D8
+	// Token: 0x0600A1D3 RID: 41427 RVA: 0x003CE60C File Offset: 0x003CC80C
 	public static void CopyTo<T>(this IList<T> _srcList, IList<T> _dest)
 	{
 		foreach (T t in _srcList)
@@ -204,13 +204,13 @@ public static class Extensions
 		}
 	}
 
-	// Token: 0x0600A19B RID: 41371 RVA: 0x003CC020 File Offset: 0x003CA220
+	// Token: 0x0600A1D4 RID: 41428 RVA: 0x003CE654 File Offset: 0x003CC854
 	public static void Shuffle<T>(this List<T> _list)
 	{
 		_list.Shuffle<T>(GameManager.Instance.World.GetGameRandom());
 	}
 
-	// Token: 0x0600A19C RID: 41372 RVA: 0x003CC038 File Offset: 0x003CA238
+	// Token: 0x0600A1D5 RID: 41429 RVA: 0x003CE66C File Offset: 0x003CC86C
 	public static void Shuffle<T>(this List<T> _list, int _seed)
 	{
 		GameRandom gameRandom = GameRandomManager.Instance.CreateGameRandom(_seed);
@@ -218,7 +218,7 @@ public static class Extensions
 		GameRandomManager.Instance.FreeGameRandom(gameRandom);
 	}
 
-	// Token: 0x0600A19D RID: 41373 RVA: 0x003CC064 File Offset: 0x003CA264
+	// Token: 0x0600A1D6 RID: 41430 RVA: 0x003CE698 File Offset: 0x003CC898
 	public static void Shuffle<T>(this List<T> _list, GameRandom _rand)
 	{
 		int i = _list.Count;
@@ -234,25 +234,25 @@ public static class Extensions
 		}
 	}
 
-	// Token: 0x0600A19E RID: 41374 RVA: 0x003CC0BD File Offset: 0x003CA2BD
+	// Token: 0x0600A1D7 RID: 41431 RVA: 0x003CE6F1 File Offset: 0x003CC8F1
 	public static bool ColorEquals(this Color32 _a, Color32 _b)
 	{
 		return _a.r == _b.r && _a.g == _b.g && _a.b == _b.b && _a.a == _b.a;
 	}
 
-	// Token: 0x0600A19F RID: 41375 RVA: 0x003CC0F9 File Offset: 0x003CA2F9
+	// Token: 0x0600A1D8 RID: 41432 RVA: 0x003CE72D File Offset: 0x003CC92D
 	public static string ToHexCode(this Color _color, bool _includeAlpha = false)
 	{
 		return _color.ToHexCode(_includeAlpha);
 	}
 
-	// Token: 0x0600A1A0 RID: 41376 RVA: 0x003CC107 File Offset: 0x003CA307
+	// Token: 0x0600A1D9 RID: 41433 RVA: 0x003CE73B File Offset: 0x003CC93B
 	public static Color WithAlpha(this Color _color, float _alpha)
 	{
 		return new Color(_color.r, _color.g, _color.b, _alpha);
 	}
 
-	// Token: 0x0600A1A1 RID: 41377 RVA: 0x003CC124 File Offset: 0x003CA324
+	// Token: 0x0600A1DA RID: 41434 RVA: 0x003CE758 File Offset: 0x003CC958
 	public static string ToHexCode(this Color32 _color, bool _includeAlpha = false)
 	{
 		if (!_includeAlpha)
@@ -262,7 +262,7 @@ public static class Extensions
 		return string.Format("{0:X02}{1:X02}{2:X02}{3:X02}", new object[] { _color.r, _color.g, _color.b, _color.a });
 	}
 
-	// Token: 0x0600A1A2 RID: 41378 RVA: 0x003CC1A8 File Offset: 0x003CA3A8
+	// Token: 0x0600A1DB RID: 41435 RVA: 0x003CE7DC File Offset: 0x003CC9DC
 	public unsafe static void WriteToBuffer(this Guid _value, byte[] _dest, int _offset)
 	{
 		if (_dest.Length - _offset < 16)
@@ -287,19 +287,19 @@ public static class Extensions
 		}
 	}
 
-	// Token: 0x0600A1A3 RID: 41379 RVA: 0x003CC1F7 File Offset: 0x003CA3F7
+	// Token: 0x0600A1DC RID: 41436 RVA: 0x003CE82B File Offset: 0x003CCA2B
 	public static Bounds Offset(this Bounds _bounds, Vector3 _offset)
 	{
 		return new Bounds(_bounds.center + _offset, _bounds.size);
 	}
 
-	// Token: 0x0600A1A4 RID: 41380 RVA: 0x003CC214 File Offset: 0x003CA414
+	// Token: 0x0600A1DD RID: 41437 RVA: 0x003CE848 File Offset: 0x003CCA48
 	public static bool ContainsInclusive(this BoundsInt bounds, Vector3Int position)
 	{
 		return position.x >= bounds.min.x && position.y >= bounds.min.y && position.z >= bounds.min.z && position.x <= bounds.max.x && position.y <= bounds.max.y && position.z <= bounds.max.z;
 	}
 
-	// Token: 0x0600A1A5 RID: 41381 RVA: 0x003CC2B8 File Offset: 0x003CA4B8
+	// Token: 0x0600A1DE RID: 41438 RVA: 0x003CE8EC File Offset: 0x003CCAEC
 	public static BoundsInt InitFromPoints(IEnumerable<Vector3i> points)
 	{
 		Vector3i vector3i = new Vector3i(int.MaxValue, int.MaxValue, int.MaxValue);
@@ -314,7 +314,7 @@ public static class Extensions
 		return boundsInt;
 	}
 
-	// Token: 0x0600A1A6 RID: 41382 RVA: 0x003CC354 File Offset: 0x003CA554
+	// Token: 0x0600A1DF RID: 41439 RVA: 0x003CE988 File Offset: 0x003CCB88
 	public static void CalculatePersistableHash(this Bounds _bounds, IncrementalHash calcHash)
 	{
 		calcHash.AppendDataNoAlloc(_bounds.center.x);
@@ -325,25 +325,25 @@ public static class Extensions
 		calcHash.AppendDataNoAlloc(_bounds.size.z);
 	}
 
-	// Token: 0x0600A1A7 RID: 41383 RVA: 0x000063DF File Offset: 0x000045DF
+	// Token: 0x0600A1E0 RID: 41440 RVA: 0x000063DF File Offset: 0x000045DF
 	public static bool EqualsCaseInsensitive(this string _a, string _b)
 	{
 		return string.Equals(_a, _b, StringComparison.OrdinalIgnoreCase);
 	}
 
-	// Token: 0x0600A1A8 RID: 41384 RVA: 0x003CC3CD File Offset: 0x003CA5CD
+	// Token: 0x0600A1E1 RID: 41441 RVA: 0x003CEA01 File Offset: 0x003CCC01
 	public static bool ContainsCaseInsensitive(this string _a, string _b)
 	{
 		return _a.IndexOf(_b, StringComparison.OrdinalIgnoreCase) >= 0;
 	}
 
-	// Token: 0x0600A1A9 RID: 41385 RVA: 0x003CC3DD File Offset: 0x003CA5DD
+	// Token: 0x0600A1E2 RID: 41442 RVA: 0x003CEA11 File Offset: 0x003CCC11
 	public static string SeparateCamelCase(this string _value)
 	{
 		return Extensions.StringSeparationRegex.Replace(_value, " $1").Trim();
 	}
 
-	// Token: 0x0600A1AA RID: 41386 RVA: 0x003CC3F4 File Offset: 0x003CA5F4
+	// Token: 0x0600A1E3 RID: 41443 RVA: 0x003CEA28 File Offset: 0x003CCC28
 	public static string UppercaseFirst(this string _s)
 	{
 		if (string.IsNullOrEmpty(_s))
@@ -353,7 +353,7 @@ public static class Extensions
 		return char.ToUpper(_s[0]).ToString() + _s.Substring(1);
 	}
 
-	// Token: 0x0600A1AB RID: 41387 RVA: 0x003CC42F File Offset: 0x003CA62F
+	// Token: 0x0600A1E4 RID: 41444 RVA: 0x003CEA63 File Offset: 0x003CCC63
 	public unsafe static string ToHexString(this ReadOnlyMemory<byte> bytes)
 	{
 		if (bytes.Length <= 0)
@@ -372,13 +372,13 @@ public static class Extensions
 		});
 	}
 
-	// Token: 0x0600A1AC RID: 41388 RVA: 0x003CC46F File Offset: 0x003CA66F
+	// Token: 0x0600A1E5 RID: 41445 RVA: 0x003CEAA3 File Offset: 0x003CCCA3
 	public static string ToHexString(this byte[] bytes)
 	{
 		return bytes.ToHexString();
 	}
 
-	// Token: 0x0600A1AD RID: 41389 RVA: 0x003CC47C File Offset: 0x003CA67C
+	// Token: 0x0600A1E6 RID: 41446 RVA: 0x003CEAB0 File Offset: 0x003CCCB0
 	public static string ToUnicodeCodepoints(this string _value)
 	{
 		StringBuilder stringBuilder = new StringBuilder();
@@ -389,19 +389,19 @@ public static class Extensions
 		return stringBuilder.ToString();
 	}
 
-	// Token: 0x0600A1AE RID: 41390 RVA: 0x003CC4C2 File Offset: 0x003CA6C2
+	// Token: 0x0600A1E7 RID: 41447 RVA: 0x003CEAF6 File Offset: 0x003CCCF6
 	public static string RemoveLineBreaks(this string _value)
 	{
 		return _value.Replace("\r\n", " ").Replace("\r", " ").Replace("\n", " ");
 	}
 
-	// Token: 0x0600A1AF RID: 41391 RVA: 0x003CC4F2 File Offset: 0x003CA6F2
+	// Token: 0x0600A1E8 RID: 41448 RVA: 0x003CEB26 File Offset: 0x003CCD26
 	public static int GetStableHashCode(this string _str)
 	{
 		return _str.AsSpan().GetStableHashCode();
 	}
 
-	// Token: 0x0600A1B0 RID: 41392 RVA: 0x003CC500 File Offset: 0x003CA700
+	// Token: 0x0600A1E9 RID: 41449 RVA: 0x003CEB34 File Offset: 0x003CCD34
 	public unsafe static int GetStableHashCode(this ReadOnlySpan<char> _str)
 	{
 		int num = 5381;
@@ -420,7 +420,7 @@ public static class Extensions
 		return num + num2 * 1566083941;
 	}
 
-	// Token: 0x0600A1B1 RID: 41393 RVA: 0x003CC578 File Offset: 0x003CA778
+	// Token: 0x0600A1EA RID: 41450 RVA: 0x003CEBAC File Offset: 0x003CCDAC
 	public static string Unindent(this string _indented, bool _trimEmptyLines = true)
 	{
 		if (_trimEmptyLines)
@@ -433,7 +433,7 @@ public static class Extensions
 		return _indented;
 	}
 
-	// Token: 0x0600A1B2 RID: 41394 RVA: 0x003CC5D4 File Offset: 0x003CA7D4
+	// Token: 0x0600A1EB RID: 41451 RVA: 0x003CEC08 File Offset: 0x003CCE08
 	public static StringBuilder TrimEnd(this StringBuilder _sb)
 	{
 		if (_sb == null || _sb.Length == 0)
@@ -452,7 +452,7 @@ public static class Extensions
 		return _sb;
 	}
 
-	// Token: 0x0600A1B3 RID: 41395 RVA: 0x003CC624 File Offset: 0x003CA824
+	// Token: 0x0600A1EC RID: 41452 RVA: 0x003CEC58 File Offset: 0x003CCE58
 	public static StringBuilder TrimStart(this StringBuilder _sb)
 	{
 		if (_sb == null || _sb.Length == 0)
@@ -471,7 +471,7 @@ public static class Extensions
 		return _sb;
 	}
 
-	// Token: 0x0600A1B4 RID: 41396 RVA: 0x003CC66B File Offset: 0x003CA86B
+	// Token: 0x0600A1ED RID: 41453 RVA: 0x003CEC9F File Offset: 0x003CCE9F
 	public static StringBuilder Trim(this StringBuilder _sb)
 	{
 		if (_sb == null || _sb.Length == 0)
@@ -481,49 +481,49 @@ public static class Extensions
 		return _sb.TrimEnd().TrimStart();
 	}
 
-	// Token: 0x0600A1B5 RID: 41397 RVA: 0x003CC685 File Offset: 0x003CA885
+	// Token: 0x0600A1EE RID: 41454 RVA: 0x003CECB9 File Offset: 0x003CCEB9
 	public static string ToCultureInvariantString(this float _value)
 	{
 		return _value.ToString(Utils.StandardCulture);
 	}
 
-	// Token: 0x0600A1B6 RID: 41398 RVA: 0x003CC693 File Offset: 0x003CA893
+	// Token: 0x0600A1EF RID: 41455 RVA: 0x003CECC7 File Offset: 0x003CCEC7
 	public static string ToCultureInvariantString(this double _value)
 	{
 		return _value.ToString(Utils.StandardCulture);
 	}
 
-	// Token: 0x0600A1B7 RID: 41399 RVA: 0x003CC6A1 File Offset: 0x003CA8A1
+	// Token: 0x0600A1F0 RID: 41456 RVA: 0x003CECD5 File Offset: 0x003CCED5
 	public static string ToCultureInvariantString(this float _value, string _format)
 	{
 		return _value.ToString(_format, Utils.StandardCulture);
 	}
 
-	// Token: 0x0600A1B8 RID: 41400 RVA: 0x003CC6B0 File Offset: 0x003CA8B0
+	// Token: 0x0600A1F1 RID: 41457 RVA: 0x003CECE4 File Offset: 0x003CCEE4
 	public static string ToCultureInvariantString(this double _value, string _format)
 	{
 		return _value.ToString(_format, Utils.StandardCulture);
 	}
 
-	// Token: 0x0600A1B9 RID: 41401 RVA: 0x003CC6BF File Offset: 0x003CA8BF
+	// Token: 0x0600A1F2 RID: 41458 RVA: 0x003CECF3 File Offset: 0x003CCEF3
 	public static string ToCultureInvariantString(this decimal _value)
 	{
 		return _value.ToString(Utils.StandardCulture);
 	}
 
-	// Token: 0x0600A1BA RID: 41402 RVA: 0x003CC6CD File Offset: 0x003CA8CD
+	// Token: 0x0600A1F3 RID: 41459 RVA: 0x003CED01 File Offset: 0x003CCF01
 	public static string ToCultureInvariantString(this decimal _value, string _format)
 	{
 		return _value.ToString(_format, Utils.StandardCulture);
 	}
 
-	// Token: 0x0600A1BB RID: 41403 RVA: 0x003CC6DC File Offset: 0x003CA8DC
+	// Token: 0x0600A1F4 RID: 41460 RVA: 0x003CED10 File Offset: 0x003CCF10
 	public static string ToCultureInvariantString(this DateTime _value)
 	{
 		return _value.ToString(Utils.StandardCulture);
 	}
 
-	// Token: 0x0600A1BC RID: 41404 RVA: 0x003CC6EC File Offset: 0x003CA8EC
+	// Token: 0x0600A1F5 RID: 41461 RVA: 0x003CED20 File Offset: 0x003CCF20
 	public static string ToCultureInvariantString(this Vector2 _value)
 	{
 		return string.Concat(new string[]
@@ -536,7 +536,7 @@ public static class Extensions
 		});
 	}
 
-	// Token: 0x0600A1BD RID: 41405 RVA: 0x003CC744 File Offset: 0x003CA944
+	// Token: 0x0600A1F6 RID: 41462 RVA: 0x003CED78 File Offset: 0x003CCF78
 	public static string ToCultureInvariantString(this Vector2 _value, string _format)
 	{
 		return string.Concat(new string[]
@@ -549,7 +549,7 @@ public static class Extensions
 		});
 	}
 
-	// Token: 0x0600A1BE RID: 41406 RVA: 0x003CC794 File Offset: 0x003CA994
+	// Token: 0x0600A1F7 RID: 41463 RVA: 0x003CEDC8 File Offset: 0x003CCFC8
 	public static string ToCultureInvariantString(this Vector3 _value)
 	{
 		return string.Concat(new string[]
@@ -564,7 +564,7 @@ public static class Extensions
 		});
 	}
 
-	// Token: 0x0600A1BF RID: 41407 RVA: 0x003CC808 File Offset: 0x003CAA08
+	// Token: 0x0600A1F8 RID: 41464 RVA: 0x003CEE3C File Offset: 0x003CD03C
 	public static string ToCultureInvariantString(this Vector3 _value, string _format)
 	{
 		return string.Concat(new string[]
@@ -579,7 +579,7 @@ public static class Extensions
 		});
 	}
 
-	// Token: 0x0600A1C0 RID: 41408 RVA: 0x003CC870 File Offset: 0x003CAA70
+	// Token: 0x0600A1F9 RID: 41465 RVA: 0x003CEEA4 File Offset: 0x003CD0A4
 	public static string ToCultureInvariantString(this Vector4 _value)
 	{
 		return string.Concat(new string[]
@@ -596,7 +596,7 @@ public static class Extensions
 		});
 	}
 
-	// Token: 0x0600A1C1 RID: 41409 RVA: 0x003CC900 File Offset: 0x003CAB00
+	// Token: 0x0600A1FA RID: 41466 RVA: 0x003CEF34 File Offset: 0x003CD134
 	public static string ToCultureInvariantString(this Vector4 _value, string _format)
 	{
 		return string.Concat(new string[]
@@ -613,13 +613,13 @@ public static class Extensions
 		});
 	}
 
-	// Token: 0x0600A1C2 RID: 41410 RVA: 0x003CC97D File Offset: 0x003CAB7D
+	// Token: 0x0600A1FB RID: 41467 RVA: 0x003CEFB1 File Offset: 0x003CD1B1
 	public static string ToCultureInvariantString(this Bounds _value)
 	{
 		return "Center: " + _value.center.ToCultureInvariantString() + ", Extents: " + _value.extents.ToCultureInvariantString();
 	}
 
-	// Token: 0x0600A1C3 RID: 41411 RVA: 0x003CC9A8 File Offset: 0x003CABA8
+	// Token: 0x0600A1FC RID: 41468 RVA: 0x003CEFDC File Offset: 0x003CD1DC
 	public static string ToCultureInvariantString(this Rect _value)
 	{
 		return string.Concat(new string[]
@@ -636,7 +636,7 @@ public static class Extensions
 		});
 	}
 
-	// Token: 0x0600A1C4 RID: 41412 RVA: 0x003CCA3C File Offset: 0x003CAC3C
+	// Token: 0x0600A1FD RID: 41469 RVA: 0x003CF070 File Offset: 0x003CD270
 	public static string ToCultureInvariantString(this Quaternion _value)
 	{
 		return string.Concat(new string[]
@@ -653,7 +653,7 @@ public static class Extensions
 		});
 	}
 
-	// Token: 0x0600A1C5 RID: 41413 RVA: 0x003CCACC File Offset: 0x003CACCC
+	// Token: 0x0600A1FE RID: 41470 RVA: 0x003CF100 File Offset: 0x003CD300
 	public static string ToCultureInvariantString(this Matrix4x4 _value)
 	{
 		return string.Concat(new string[]
@@ -693,7 +693,7 @@ public static class Extensions
 		});
 	}
 
-	// Token: 0x0600A1C6 RID: 41414 RVA: 0x003CCCAC File Offset: 0x003CAEAC
+	// Token: 0x0600A1FF RID: 41471 RVA: 0x003CF2E0 File Offset: 0x003CD4E0
 	public static string ToCultureInvariantString(this Color _value)
 	{
 		return string.Concat(new string[]
@@ -710,7 +710,7 @@ public static class Extensions
 		});
 	}
 
-	// Token: 0x0600A1C7 RID: 41415 RVA: 0x003CCD3C File Offset: 0x003CAF3C
+	// Token: 0x0600A200 RID: 41472 RVA: 0x003CF370 File Offset: 0x003CD570
 	public static string ToCultureInvariantString(this Plane _value)
 	{
 		return string.Concat(new string[]
@@ -727,19 +727,19 @@ public static class Extensions
 		});
 	}
 
-	// Token: 0x0600A1C8 RID: 41416 RVA: 0x003CCDDC File Offset: 0x003CAFDC
+	// Token: 0x0600A201 RID: 41473 RVA: 0x003CF410 File Offset: 0x003CD610
 	public static string ToCultureInvariantString(this Ray _value)
 	{
 		return "Origin: " + _value.origin.ToCultureInvariantString() + ", Dir: " + _value.direction.ToCultureInvariantString();
 	}
 
-	// Token: 0x0600A1C9 RID: 41417 RVA: 0x003CCE05 File Offset: 0x003CB005
+	// Token: 0x0600A202 RID: 41474 RVA: 0x003CF439 File Offset: 0x003CD639
 	public static string ToCultureInvariantString(this Ray2D _value)
 	{
 		return "Origin: " + _value.origin.ToCultureInvariantString() + ", Dir: " + _value.direction.ToCultureInvariantString();
 	}
 
-	// Token: 0x0600A1CA RID: 41418 RVA: 0x003CCE2E File Offset: 0x003CB02E
+	// Token: 0x0600A203 RID: 41475 RVA: 0x003CF462 File Offset: 0x003CD662
 	public static Vector3 NormalizeReturnMagnitude(this Vector3 _value, out float magnitude)
 	{
 		magnitude = Vector3.Magnitude(_value);
@@ -754,13 +754,13 @@ public static class Extensions
 		return _value;
 	}
 
-	// Token: 0x0600A1CB RID: 41419 RVA: 0x003CCE5A File Offset: 0x003CB05A
+	// Token: 0x0600A204 RID: 41476 RVA: 0x003CF48E File Offset: 0x003CD68E
 	public static Vector3 Abs(this Vector3 _value)
 	{
 		return new Vector3(Math.Abs(_value.x), Math.Abs(_value.y), Math.Abs(_value.z));
 	}
 
-	// Token: 0x0600A1CC RID: 41420 RVA: 0x003CCE84 File Offset: 0x003CB084
+	// Token: 0x0600A205 RID: 41477 RVA: 0x003CF4B8 File Offset: 0x003CD6B8
 	public static Vector3 Max(this Vector3 _value, params Vector3[] _others)
 	{
 		Vector3 vector = _value;
@@ -771,11 +771,11 @@ public static class Extensions
 		return vector;
 	}
 
-	// Token: 0x040079E1 RID: 31201
+	// Token: 0x04007A05 RID: 31237
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Regex StringSeparationRegex = new Regex("((?<=\\p{Ll})\\p{Lu}|\\p{Lu}(?=\\p{Ll}))", RegexOptions.IgnorePatternWhitespace);
 
-	// Token: 0x040079E2 RID: 31202
+	// Token: 0x04007A06 RID: 31238
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly char[] HexLookup = new char[]
 	{
@@ -783,19 +783,19 @@ public static class Extensions
 		'a', 'b', 'c', 'd', 'e', 'f'
 	};
 
-	// Token: 0x040079E3 RID: 31203
+	// Token: 0x04007A07 RID: 31239
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Regex unindentEmptyBeginning = new Regex("^\\s*\r?\n", RegexOptions.Compiled | RegexOptions.Singleline | RegexOptions.CultureInvariant);
 
-	// Token: 0x040079E4 RID: 31204
+	// Token: 0x04007A08 RID: 31240
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Regex unindentEmptyEnd = new Regex("\r?\n\\s*$", RegexOptions.Compiled | RegexOptions.Singleline | RegexOptions.CultureInvariant);
 
-	// Token: 0x040079E5 RID: 31205
+	// Token: 0x04007A09 RID: 31241
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Regex unindentIndentationNoLinebreak = new Regex("\\s*\r?\n\\s*([^\\s|])", RegexOptions.Multiline | RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
-	// Token: 0x040079E6 RID: 31206
+	// Token: 0x04007A0A RID: 31242
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Regex unindentIndentationRegularLinebreak = new Regex("^\\s*\\|", RegexOptions.Multiline | RegexOptions.Compiled | RegexOptions.CultureInvariant);
 }

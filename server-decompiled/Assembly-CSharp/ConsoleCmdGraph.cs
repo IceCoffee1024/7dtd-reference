@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200022A RID: 554
+// Token: 0x02000229 RID: 553
 [Preserve]
 public class ConsoleCmdGraph : ConsoleCmdAbstract
 {
-	// Token: 0x17000194 RID: 404
-	// (get) Token: 0x060010A4 RID: 4260 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000193 RID: 403
+	// (get) Token: 0x060010AE RID: 4270 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -17,8 +17,8 @@ public class ConsoleCmdGraph : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x17000195 RID: 405
-	// (get) Token: 0x060010A5 RID: 4261 RVA: 0x00061906 File Offset: 0x0005FB06
+	// Token: 0x17000194 RID: 404
+	// (get) Token: 0x060010AF RID: 4271 RVA: 0x000618E2 File Offset: 0x0005FAE2
 	public override int DefaultPermissionLevel
 	{
 		get
@@ -27,28 +27,28 @@ public class ConsoleCmdGraph : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x060010A6 RID: 4262 RVA: 0x00069FC9 File Offset: 0x000681C9
+	// Token: 0x060010B0 RID: 4272 RVA: 0x00069FC1 File Offset: 0x000681C1
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "graph" };
 	}
 
-	// Token: 0x060010A7 RID: 4263 RVA: 0x00069FD9 File Offset: 0x000681D9
+	// Token: 0x060010B1 RID: 4273 RVA: 0x00069FD1 File Offset: 0x000681D1
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Draws graphs on screen";
 	}
 
-	// Token: 0x060010A8 RID: 4264 RVA: 0x00069FE0 File Offset: 0x000681E0
+	// Token: 0x060010B2 RID: 4274 RVA: 0x00069FD8 File Offset: 0x000681D8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Graph commands:\n# - 0 removes all graphs, 1+ sets graphs height\ncvar <name> <count> <max> - show graph of a cvar, line count (0 hides), max graph value (default is 1)\ndr <count> - show dynamic res graph, line count (0 hides)\nfps <count> <fps max> - show fps graph, line count (0 hides), max graph value\npe <name> <count> <max> - show graph of a passive effect (healthmax..), line count (0 hides), max graph value (default is 1)\nspf <count> <spf max> - show seconds per frame graph, line count (0 hides), max graph value\nstat <name> <count> <max> - show graph of a stat (health, stamina..) with line count (0 hides), max graph value (default is 1)\ntex <name> <count> - show texture graph (mem or stream), line count (0 hides)";
 	}
 
-	// Token: 0x060010A9 RID: 4265 RVA: 0x00069FE8 File Offset: 0x000681E8
+	// Token: 0x060010B3 RID: 4275 RVA: 0x00069FE0 File Offset: 0x000681E0
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count == 0)

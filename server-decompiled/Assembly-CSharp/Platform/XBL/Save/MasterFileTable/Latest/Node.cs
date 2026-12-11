@@ -6,29 +6,29 @@ using System.Runtime.CompilerServices;
 
 namespace Platform.XBL.Save.MasterFileTable.Latest
 {
-	// Token: 0x02001CD9 RID: 7385
+	// Token: 0x02001CED RID: 7405
 	public sealed class Node : IDisposable, IMigratable
 	{
-		// Token: 0x17001BB9 RID: 7097
-		// (get) Token: 0x0600DA98 RID: 55960 RVA: 0x004E35AB File Offset: 0x004E17AB
-		// (set) Token: 0x0600DA99 RID: 55961 RVA: 0x004E35B3 File Offset: 0x004E17B3
+		// Token: 0x17001BD1 RID: 7121
+		// (get) Token: 0x0600DB14 RID: 56084 RVA: 0x004E6DC7 File Offset: 0x004E4FC7
+		// (set) Token: 0x0600DB15 RID: 56085 RVA: 0x004E6DCF File Offset: 0x004E4FCF
 		public ushort Version
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		} = 6;
 
-		// Token: 0x17001BBA RID: 7098
-		// (get) Token: 0x0600DA9A RID: 55962 RVA: 0x004E35BC File Offset: 0x004E17BC
-		// (set) Token: 0x0600DA9B RID: 55963 RVA: 0x004E35C4 File Offset: 0x004E17C4
+		// Token: 0x17001BD2 RID: 7122
+		// (get) Token: 0x0600DB16 RID: 56086 RVA: 0x004E6DD8 File Offset: 0x004E4FD8
+		// (set) Token: 0x0600DB17 RID: 56087 RVA: 0x004E6DE0 File Offset: 0x004E4FE0
 		public string Name
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x17001BBB RID: 7099
-		// (get) Token: 0x0600DA9C RID: 55964 RVA: 0x004E35CD File Offset: 0x004E17CD
+		// Token: 0x17001BD3 RID: 7123
+		// (get) Token: 0x0600DB18 RID: 56088 RVA: 0x004E6DE9 File Offset: 0x004E4FE9
 		public IReadOnlyList<BlobRef> BlobRefs
 		{
 			get
@@ -37,17 +37,17 @@ namespace Platform.XBL.Save.MasterFileTable.Latest
 			}
 		}
 
-		// Token: 0x17001BBC RID: 7100
-		// (get) Token: 0x0600DA9D RID: 55965 RVA: 0x004E35D5 File Offset: 0x004E17D5
-		// (set) Token: 0x0600DA9E RID: 55966 RVA: 0x004E35DD File Offset: 0x004E17DD
+		// Token: 0x17001BD4 RID: 7124
+		// (get) Token: 0x0600DB19 RID: 56089 RVA: 0x004E6DF1 File Offset: 0x004E4FF1
+		// (set) Token: 0x0600DB1A RID: 56090 RVA: 0x004E6DF9 File Offset: 0x004E4FF9
 		public byte[] FutureData
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		} = Array.Empty<byte>();
 
-		// Token: 0x17001BBD RID: 7101
-		// (get) Token: 0x0600DA9F RID: 55967 RVA: 0x004E35E6 File Offset: 0x004E17E6
+		// Token: 0x17001BD5 RID: 7125
+		// (get) Token: 0x0600DB1B RID: 56091 RVA: 0x004E6E02 File Offset: 0x004E5002
 		public IReadOnlyDictionary<string, Node> Children
 		{
 			get
@@ -56,7 +56,7 @@ namespace Platform.XBL.Save.MasterFileTable.Latest
 			}
 		}
 
-		// Token: 0x0600DAA0 RID: 55968 RVA: 0x004E35F0 File Offset: 0x004E17F0
+		// Token: 0x0600DB1C RID: 56092 RVA: 0x004E6E0C File Offset: 0x004E500C
 		public Node()
 		{
 			this.Name = string.Empty;
@@ -70,7 +70,7 @@ namespace Platform.XBL.Save.MasterFileTable.Latest
 			this.Parent = null;
 		}
 
-		// Token: 0x0600DAA1 RID: 55969 RVA: 0x004E3678 File Offset: 0x004E1878
+		// Token: 0x0600DB1D RID: 56093 RVA: 0x004E6E94 File Offset: 0x004E5094
 		public void SetBlobRefs(BlobRef[] blobRefs)
 		{
 			object @lock = this.m_lock;
@@ -80,7 +80,7 @@ namespace Platform.XBL.Save.MasterFileTable.Latest
 			}
 		}
 
-		// Token: 0x0600DAA2 RID: 55970 RVA: 0x004E36BC File Offset: 0x004E18BC
+		// Token: 0x0600DB1E RID: 56094 RVA: 0x004E6ED8 File Offset: 0x004E50D8
 		public override string ToString()
 		{
 			object @lock = this.m_lock;
@@ -107,7 +107,7 @@ namespace Platform.XBL.Save.MasterFileTable.Latest
 			return text;
 		}
 
-		// Token: 0x0600DAA3 RID: 55971 RVA: 0x004E37A0 File Offset: 0x004E19A0
+		// Token: 0x0600DB1F RID: 56095 RVA: 0x004E6FBC File Offset: 0x004E51BC
 		public void Write(PooledBinaryWriter writer)
 		{
 			object @lock = this.m_lock;
@@ -145,7 +145,7 @@ namespace Platform.XBL.Save.MasterFileTable.Latest
 			}
 		}
 
-		// Token: 0x0600DAA4 RID: 55972 RVA: 0x004E3930 File Offset: 0x004E1B30
+		// Token: 0x0600DB20 RID: 56096 RVA: 0x004E714C File Offset: 0x004E534C
 		public void Read(PooledBinaryReader reader)
 		{
 			object @lock = this.m_lock;
@@ -185,7 +185,7 @@ namespace Platform.XBL.Save.MasterFileTable.Latest
 			}
 		}
 
-		// Token: 0x0600DAA5 RID: 55973 RVA: 0x004E3ACC File Offset: 0x004E1CCC
+		// Token: 0x0600DB21 RID: 56097 RVA: 0x004E72E8 File Offset: 0x004E54E8
 		public void Dispose()
 		{
 			object @lock = this.m_lock;
@@ -202,19 +202,19 @@ namespace Platform.XBL.Save.MasterFileTable.Latest
 			}
 		}
 
-		// Token: 0x0600DAA6 RID: 55974 RVA: 0x004E3B6C File Offset: 0x004E1D6C
+		// Token: 0x0600DB22 RID: 56098 RVA: 0x004E7388 File Offset: 0x004E5588
 		public bool IsDirectory()
 		{
 			return this.Attributes.HasFlag(NodeAttributes.Directory);
 		}
 
-		// Token: 0x0600DAA7 RID: 55975 RVA: 0x004E3B84 File Offset: 0x004E1D84
+		// Token: 0x0600DB23 RID: 56099 RVA: 0x004E73A0 File Offset: 0x004E55A0
 		public bool IsFile()
 		{
 			return !this.IsDirectory();
 		}
 
-		// Token: 0x0600DAA8 RID: 55976 RVA: 0x004E3B90 File Offset: 0x004E1D90
+		// Token: 0x0600DB24 RID: 56100 RVA: 0x004E73AC File Offset: 0x004E55AC
 		public Node GetChildNode(StringSpan name)
 		{
 			object @lock = this.m_lock;
@@ -234,14 +234,14 @@ namespace Platform.XBL.Save.MasterFileTable.Latest
 			return node2;
 		}
 
-		// Token: 0x0600DAA9 RID: 55977 RVA: 0x004E3BE4 File Offset: 0x004E1DE4
+		// Token: 0x0600DB25 RID: 56101 RVA: 0x004E7400 File Offset: 0x004E5600
 		public Node GetOrCreateChildNode(StringSpan name, bool createDirectory)
 		{
 			bool flag;
 			return this.GetOrCreateChildNode(name, createDirectory, out flag);
 		}
 
-		// Token: 0x0600DAAA RID: 55978 RVA: 0x004E3BFC File Offset: 0x004E1DFC
+		// Token: 0x0600DB26 RID: 56102 RVA: 0x004E7418 File Offset: 0x004E5618
 		public Node GetOrCreateChildNode(StringSpan name, bool createDirectory, out bool wasCreated)
 		{
 			object @lock = this.m_lock;
@@ -276,7 +276,7 @@ namespace Platform.XBL.Save.MasterFileTable.Latest
 			return node2;
 		}
 
-		// Token: 0x0600DAAB RID: 55979 RVA: 0x004E3CBC File Offset: 0x004E1EBC
+		// Token: 0x0600DB27 RID: 56103 RVA: 0x004E74D8 File Offset: 0x004E56D8
 		public Node DeleteChildNode(StringSpan name)
 		{
 			object @lock = this.m_lock;
@@ -297,7 +297,7 @@ namespace Platform.XBL.Save.MasterFileTable.Latest
 			return node2;
 		}
 
-		// Token: 0x0600DAAC RID: 55980 RVA: 0x004E3D28 File Offset: 0x004E1F28
+		// Token: 0x0600DB28 RID: 56104 RVA: 0x004E7544 File Offset: 0x004E5744
 		public IEnumerable<Node> Enumerate(bool includeSelf, bool recursive)
 		{
 			List<Node> list = new List<Node>();
@@ -332,13 +332,13 @@ namespace Platform.XBL.Save.MasterFileTable.Latest
 			return list;
 		}
 
-		// Token: 0x0600DAAD RID: 55981 RVA: 0x004E3DC4 File Offset: 0x004E1FC4
+		// Token: 0x0600DB29 RID: 56105 RVA: 0x004E75E0 File Offset: 0x004E57E0
 		public void MoveChild(Node child)
 		{
 			this.MoveChild(child, child.Name);
 		}
 
-		// Token: 0x0600DAAE RID: 55982 RVA: 0x004E3DD8 File Offset: 0x004E1FD8
+		// Token: 0x0600DB2A RID: 56106 RVA: 0x004E75F4 File Offset: 0x004E57F4
 		public void MoveChild(Node child, StringSpan newName)
 		{
 			object @lock = this.m_lock;
@@ -364,7 +364,7 @@ namespace Platform.XBL.Save.MasterFileTable.Latest
 			}
 		}
 
-		// Token: 0x0600DAB0 RID: 55984 RVA: 0x004E3EA0 File Offset: 0x004E20A0
+		// Token: 0x0600DB2C RID: 56108 RVA: 0x004E76BC File Offset: 0x004E58BC
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void <Enumerate>g__AddNodeChildrenToStack|38_0(Stack<Node> stack, Node currentNode)
@@ -379,7 +379,7 @@ namespace Platform.XBL.Save.MasterFileTable.Latest
 			}
 		}
 
-		// Token: 0x0600DAB1 RID: 55985 RVA: 0x004E3F20 File Offset: 0x004E2120
+		// Token: 0x0600DB2D RID: 56109 RVA: 0x004E773C File Offset: 0x004E593C
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void <MoveChild>g__MoveChildInternal|40_0(Node oldParent, Node newParent, Node child, StringSpan newName)
@@ -409,37 +409,37 @@ namespace Platform.XBL.Save.MasterFileTable.Latest
 			newParent.LastWriteTimeUtc = utcNow;
 		}
 
-		// Token: 0x0400A5F5 RID: 42485
+		// Token: 0x0400A668 RID: 42600
 		public const ushort VERSION = 6;
 
-		// Token: 0x0400A5F6 RID: 42486
+		// Token: 0x0400A669 RID: 42601
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly DateTime DefaultLastWriteTime = new DateTime(0L, DateTimeKind.Utc);
 
-		// Token: 0x0400A5F9 RID: 42489
+		// Token: 0x0400A66C RID: 42604
 		public DateTime LastWriteTimeUtc;
 
-		// Token: 0x0400A5FA RID: 42490
+		// Token: 0x0400A66D RID: 42605
 		public NodeAttributes Attributes;
 
-		// Token: 0x0400A5FB RID: 42491
+		// Token: 0x0400A66E RID: 42606
 		[PublicizedFrom(EAccessModifier.Private)]
 		public BlobRef[] m_blobRefs;
 
-		// Token: 0x0400A5FC RID: 42492
+		// Token: 0x0400A66F RID: 42607
 		public DateTime CreationTimeUtc;
 
-		// Token: 0x0400A5FE RID: 42494
+		// Token: 0x0400A671 RID: 42609
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly StringSpanDictionary<Node> m_children;
 
-		// Token: 0x0400A5FF RID: 42495
+		// Token: 0x0400A672 RID: 42610
 		public readonly object m_blobLock;
 
-		// Token: 0x0400A600 RID: 42496
+		// Token: 0x0400A673 RID: 42611
 		public readonly object m_lock;
 
-		// Token: 0x0400A601 RID: 42497
+		// Token: 0x0400A674 RID: 42612
 		public Node Parent;
 	}
 }

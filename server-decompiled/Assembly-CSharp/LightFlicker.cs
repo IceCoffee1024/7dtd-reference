@@ -2,16 +2,16 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x0200145A RID: 5210
+// Token: 0x0200145F RID: 5215
 public class LightFlicker : MonoBehaviour
 {
-	// Token: 0x0600A327 RID: 41767 RVA: 0x003D3429 File Offset: 0x003D1629
+	// Token: 0x0600A360 RID: 41824 RVA: 0x003D5AAD File Offset: 0x003D3CAD
 	public void Start()
 	{
 		this.Init();
 	}
 
-	// Token: 0x0600A328 RID: 41768 RVA: 0x003D3434 File Offset: 0x003D1634
+	// Token: 0x0600A361 RID: 41825 RVA: 0x003D5AB8 File Offset: 0x003D3CB8
 	public void Update()
 	{
 		this.m_time += Time.deltaTime;
@@ -34,14 +34,14 @@ public class LightFlicker : MonoBehaviour
 		base.GetComponent<Light>().intensity = Mathf.Lerp(this.m_baseLight, interval.Value, this.m_time / interval.Time);
 	}
 
-	// Token: 0x0600A329 RID: 41769 RVA: 0x003D34E7 File Offset: 0x003D16E7
+	// Token: 0x0600A362 RID: 41826 RVA: 0x003D5B6B File Offset: 0x003D3D6B
 	public void Reset()
 	{
 		this.MinLight = 0.1f;
 		this.MaxLight = 0.5f;
 	}
 
-	// Token: 0x0600A32A RID: 41770 RVA: 0x003D3500 File Offset: 0x003D1700
+	// Token: 0x0600A363 RID: 41827 RVA: 0x003D5B84 File Offset: 0x003D3D84
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Init()
 	{
@@ -62,46 +62,46 @@ public class LightFlicker : MonoBehaviour
 		while (num < 5f);
 	}
 
-	// Token: 0x04007A98 RID: 31384
+	// Token: 0x04007ABC RID: 31420
 	public float MinLight;
 
-	// Token: 0x04007A99 RID: 31385
+	// Token: 0x04007ABD RID: 31421
 	public float MaxLight;
 
-	// Token: 0x04007A9A RID: 31386
+	// Token: 0x04007ABE RID: 31422
 	public float IntervalMin;
 
-	// Token: 0x04007A9B RID: 31387
+	// Token: 0x04007ABF RID: 31423
 	public float IntervalMax;
 
-	// Token: 0x04007A9C RID: 31388
+	// Token: 0x04007AC0 RID: 31424
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int m_intervalIdx;
 
-	// Token: 0x04007A9D RID: 31389
+	// Token: 0x04007AC1 RID: 31425
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float m_time;
 
-	// Token: 0x04007A9E RID: 31390
+	// Token: 0x04007AC2 RID: 31426
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float m_baseLight;
 
-	// Token: 0x04007A9F RID: 31391
+	// Token: 0x04007AC3 RID: 31427
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public List<LightFlicker.Interval> m_steps;
 
-	// Token: 0x0200145B RID: 5211
+	// Token: 0x02001460 RID: 5216
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class Interval
 	{
-		// Token: 0x04007AA0 RID: 31392
+		// Token: 0x04007AC4 RID: 31428
 		public float Time;
 
-		// Token: 0x04007AA1 RID: 31393
+		// Token: 0x04007AC5 RID: 31429
 		public float Value;
 	}
 }

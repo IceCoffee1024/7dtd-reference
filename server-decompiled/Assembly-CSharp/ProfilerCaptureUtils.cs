@@ -1,10 +1,10 @@
 ﻿using System;
 using Unity.Profiling;
 
-// Token: 0x0200154E RID: 5454
+// Token: 0x02001553 RID: 5459
 public static class ProfilerCaptureUtils
 {
-	// Token: 0x0600AAEE RID: 43758 RVA: 0x003FDD88 File Offset: 0x003FBF88
+	// Token: 0x0600AB27 RID: 43815 RVA: 0x00400568 File Offset: 0x003FE768
 	public static ProfilingMetricCapture CreateMemoryProfiler()
 	{
 		ProfilingMetricCapture profilingMetricCapture = new ProfilingMetricCapture();

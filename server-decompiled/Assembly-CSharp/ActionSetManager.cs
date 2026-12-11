@@ -6,12 +6,12 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200055D RID: 1373
+// Token: 0x0200055C RID: 1372
 [global::UnityEngine.Scripting.Preserve]
 public class ActionSetManager
 {
-	// Token: 0x170004AD RID: 1197
-	// (get) Token: 0x06002C82 RID: 11394 RVA: 0x0011AE74 File Offset: 0x00119074
+	// Token: 0x170004AC RID: 1196
+	// (get) Token: 0x06002C93 RID: 11411 RVA: 0x0011B004 File Offset: 0x00119204
 	public bool Empty
 	{
 		get
@@ -20,8 +20,8 @@ public class ActionSetManager
 		}
 	}
 
-	// Token: 0x170004AE RID: 1198
-	// (get) Token: 0x06002C83 RID: 11395 RVA: 0x0011AE87 File Offset: 0x00119087
+	// Token: 0x170004AD RID: 1197
+	// (get) Token: 0x06002C94 RID: 11412 RVA: 0x0011B017 File Offset: 0x00119217
 	public PlayerActionSet Top
 	{
 		get
@@ -30,8 +30,8 @@ public class ActionSetManager
 		}
 	}
 
-	// Token: 0x170004AF RID: 1199
-	// (get) Token: 0x06002C84 RID: 11396 RVA: 0x0011AEA1 File Offset: 0x001190A1
+	// Token: 0x170004AE RID: 1198
+	// (get) Token: 0x06002C95 RID: 11413 RVA: 0x0011B031 File Offset: 0x00119231
 	public static ActionSetManager.EDebugLevel DebugLevel
 	{
 		get
@@ -40,7 +40,7 @@ public class ActionSetManager
 		}
 	}
 
-	// Token: 0x06002C85 RID: 11397 RVA: 0x0011AEA8 File Offset: 0x001190A8
+	// Token: 0x06002C96 RID: 11414 RVA: 0x0011B038 File Offset: 0x00119238
 	[PublicizedFrom(EAccessModifier.Private)]
 	static ActionSetManager()
 	{
@@ -56,7 +56,7 @@ public class ActionSetManager
 		}
 	}
 
-	// Token: 0x06002C86 RID: 11398 RVA: 0x0011AEE4 File Offset: 0x001190E4
+	// Token: 0x06002C97 RID: 11415 RVA: 0x0011B074 File Offset: 0x00119274
 	public void Insert(PlayerActionSet _playerAction, int _index, string _windowName = null)
 	{
 		if (ActionSetManager.debug != ActionSetManager.EDebugLevel.Off)
@@ -85,7 +85,7 @@ public class ActionSetManager
 		}
 	}
 
-	// Token: 0x06002C87 RID: 11399 RVA: 0x0011AF8C File Offset: 0x0011918C
+	// Token: 0x06002C98 RID: 11416 RVA: 0x0011B11C File Offset: 0x0011931C
 	public void Remove(PlayerActionSet _playerAction, int _minIndex, string _windowName = null)
 	{
 		if (ActionSetManager.debug != ActionSetManager.EDebugLevel.Off)
@@ -135,7 +135,7 @@ public class ActionSetManager
 		}
 	}
 
-	// Token: 0x06002C88 RID: 11400 RVA: 0x0011B096 File Offset: 0x00119296
+	// Token: 0x06002C99 RID: 11417 RVA: 0x0011B226 File Offset: 0x00119426
 	public void Push(PlayerActionSet _playerAction)
 	{
 		if (_playerAction == null)
@@ -145,7 +145,7 @@ public class ActionSetManager
 		this.PushInternal(_playerAction, null);
 	}
 
-	// Token: 0x06002C89 RID: 11401 RVA: 0x0011B0AD File Offset: 0x001192AD
+	// Token: 0x06002C9A RID: 11418 RVA: 0x0011B23D File Offset: 0x0011943D
 	public void Push(GUIWindow _window)
 	{
 		if (((_window != null) ? _window.GetActionSet() : null) == null)
@@ -155,7 +155,7 @@ public class ActionSetManager
 		this.PushInternal((_window != null) ? _window.GetActionSet() : null, (_window != null) ? _window.Id : null);
 	}
 
-	// Token: 0x06002C8A RID: 11402 RVA: 0x0011B0E8 File Offset: 0x001192E8
+	// Token: 0x06002C9B RID: 11419 RVA: 0x0011B278 File Offset: 0x00119478
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PushInternal(PlayerActionSet _playerAction, string _windowName = null)
 	{
@@ -180,7 +180,7 @@ public class ActionSetManager
 		}
 	}
 
-	// Token: 0x06002C8B RID: 11403 RVA: 0x0011B178 File Offset: 0x00119378
+	// Token: 0x06002C9C RID: 11420 RVA: 0x0011B308 File Offset: 0x00119508
 	public void Pop(GUIWindow _window = null)
 	{
 		if (ActionSetManager.debug != ActionSetManager.EDebugLevel.Off)
@@ -218,7 +218,7 @@ public class ActionSetManager
 		}
 	}
 
-	// Token: 0x06002C8C RID: 11404 RVA: 0x0011B258 File Offset: 0x00119458
+	// Token: 0x06002C9D RID: 11421 RVA: 0x0011B3E8 File Offset: 0x001195E8
 	public void LogActionSets()
 	{
 		string text = "";
@@ -264,7 +264,7 @@ public class ActionSetManager
 		Log.Out("ActionSets: Stack: {0} --- All: {1}", new object[] { text, text2 });
 	}
 
-	// Token: 0x06002C8D RID: 11405 RVA: 0x0011B3BD File Offset: 0x001195BD
+	// Token: 0x06002C9E RID: 11422 RVA: 0x0011B54D File Offset: 0x0011974D
 	public void Reset()
 	{
 		while (!this.Empty)
@@ -273,22 +273,22 @@ public class ActionSetManager
 		}
 	}
 
-	// Token: 0x04002263 RID: 8803
+	// Token: 0x04002268 RID: 8808
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<PlayerActionSet> PlayerActions = new List<PlayerActionSet>();
 
-	// Token: 0x04002264 RID: 8804
+	// Token: 0x04002269 RID: 8809
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ActionSetManager.EDebugLevel debug = ActionSetManager.EDebugLevel.Off;
 
-	// Token: 0x0200055E RID: 1374
+	// Token: 0x0200055D RID: 1373
 	public enum EDebugLevel
 	{
-		// Token: 0x04002266 RID: 8806
+		// Token: 0x0400226B RID: 8811
 		Off,
-		// Token: 0x04002267 RID: 8807
+		// Token: 0x0400226C RID: 8812
 		Normal,
-		// Token: 0x04002268 RID: 8808
+		// Token: 0x0400226D RID: 8813
 		Verbose
 	}
 }

@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001173 RID: 4467
+// Token: 0x02001176 RID: 4470
 public class XUiTweenRotation : XUiTweenAbs
 {
-	// Token: 0x17001071 RID: 4209
-	// (get) Token: 0x06008CC9 RID: 36041 RVA: 0x00359CF4 File Offset: 0x00357EF4
-	// (set) Token: 0x06008CCA RID: 36042 RVA: 0x00359CFC File Offset: 0x00357EFC
+	// Token: 0x17001074 RID: 4212
+	// (get) Token: 0x06008CF2 RID: 36082 RVA: 0x0035B7CC File Offset: 0x003599CC
+	// (set) Token: 0x06008CF3 RID: 36083 RVA: 0x0035B7D4 File Offset: 0x003599D4
 	[XuiXmlAttribute("start", false)]
 	public Vector3 Start
 	{
@@ -24,9 +24,9 @@ public class XUiTweenRotation : XUiTweenAbs
 		}
 	}
 
-	// Token: 0x17001072 RID: 4210
-	// (get) Token: 0x06008CCB RID: 36043 RVA: 0x00359D24 File Offset: 0x00357F24
-	// (set) Token: 0x06008CCC RID: 36044 RVA: 0x00359D2C File Offset: 0x00357F2C
+	// Token: 0x17001075 RID: 4213
+	// (get) Token: 0x06008CF4 RID: 36084 RVA: 0x0035B7FC File Offset: 0x003599FC
+	// (set) Token: 0x06008CF5 RID: 36085 RVA: 0x0035B804 File Offset: 0x00359A04
 	[XuiXmlAttribute("end", false)]
 	public Vector3 End
 	{
@@ -44,7 +44,7 @@ public class XUiTweenRotation : XUiTweenAbs
 		}
 	}
 
-	// Token: 0x06008CCD RID: 36045 RVA: 0x00359D54 File Offset: 0x00357F54
+	// Token: 0x06008CF6 RID: 36086 RVA: 0x0035B82C File Offset: 0x00359A2C
 	[XuiXmlAttribute("play_to", false)]
 	public void AttributePlayToEnd(Vector3 _value)
 	{
@@ -63,13 +63,13 @@ public class XUiTweenRotation : XUiTweenAbs
 		this.tween.PlayForward();
 	}
 
-	// Token: 0x06008CCE RID: 36046 RVA: 0x00359DCA File Offset: 0x00357FCA
+	// Token: 0x06008CF7 RID: 36087 RVA: 0x0035B8A2 File Offset: 0x00359AA2
 	public XUiTweenRotation(XUiView _targetView)
 		: base(_targetView)
 	{
 	}
 
-	// Token: 0x06008CCF RID: 36047 RVA: 0x00359DF8 File Offset: 0x00357FF8
+	// Token: 0x06008CF8 RID: 36088 RVA: 0x0035B8D0 File Offset: 0x00359AD0
 	public override void CreateTween(GameObject _uiGameObject)
 	{
 		this.tween = _uiGameObject.AddMissingComponent<TweenRotation>();
@@ -78,15 +78,15 @@ public class XUiTweenRotation : XUiTweenAbs
 		base.setCommonTweenValues(this.tween);
 	}
 
-	// Token: 0x04006805 RID: 26629
+	// Token: 0x0400681B RID: 26651
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TweenRotation tween;
 
-	// Token: 0x04006806 RID: 26630
+	// Token: 0x0400681C RID: 26652
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 start = Vector3.zero;
 
-	// Token: 0x04006807 RID: 26631
+	// Token: 0x0400681D RID: 26653
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 end = new Vector3(0f, 0f, 360f);
 }

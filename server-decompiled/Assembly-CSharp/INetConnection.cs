@@ -1,36 +1,36 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x0200079D RID: 1949
+// Token: 0x0200079E RID: 1950
 public interface INetConnection
 {
-	// Token: 0x06003A0F RID: 14863
+	// Token: 0x06003A2E RID: 14894
 	void Disconnect(bool _kick);
 
-	// Token: 0x06003A10 RID: 14864
+	// Token: 0x06003A2F RID: 14895
 	bool IsDisconnected();
 
-	// Token: 0x06003A11 RID: 14865
+	// Token: 0x06003A30 RID: 14896
 	void GetPackages(List<NetPackage> _dstBuf);
 
-	// Token: 0x06003A12 RID: 14866
+	// Token: 0x06003A31 RID: 14897
 	void AddToSendQueue(NetPackage _package);
 
-	// Token: 0x06003A13 RID: 14867
+	// Token: 0x06003A32 RID: 14898
 	void AddToSendQueue(List<NetPackage> _packages);
 
-	// Token: 0x06003A14 RID: 14868
+	// Token: 0x06003A33 RID: 14899
 	void FlushSendQueue();
 
-	// Token: 0x06003A15 RID: 14869
+	// Token: 0x06003A34 RID: 14900
 	void AppendToReaderStream(byte[] _data, int _size);
 
-	// Token: 0x06003A16 RID: 14870
+	// Token: 0x06003A35 RID: 14901
 	void UpgradeToFullConnection();
 
-	// Token: 0x06003A17 RID: 14871
+	// Token: 0x06003A36 RID: 14902
 	NetConnectionStatistics GetStats();
 
-	// Token: 0x06003A18 RID: 14872
+	// Token: 0x06003A37 RID: 14903
 	void SetEncryptionModule(IEncryptionModule _module);
 }

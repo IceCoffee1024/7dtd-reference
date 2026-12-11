@@ -2,33 +2,33 @@
 
 namespace Platform
 {
-	// Token: 0x02001C1B RID: 7195
+	// Token: 0x02001C2D RID: 7213
 	public class UserDetailsRequest
 	{
-		// Token: 0x0600D60B RID: 54795 RVA: 0x004CFFA1 File Offset: 0x004CE1A1
+		// Token: 0x0600D67D RID: 54909 RVA: 0x004D341D File Offset: 0x004D161D
 		public UserDetailsRequest(PlatformUserIdentifierAbs id)
 		{
 			this.Id = id;
 			this.NativePlatform = id.PlatformIdentifier;
 		}
 
-		// Token: 0x0600D60C RID: 54796 RVA: 0x004CFFBC File Offset: 0x004CE1BC
+		// Token: 0x0600D67E RID: 54910 RVA: 0x004D3438 File Offset: 0x004D1638
 		public UserDetailsRequest(PlatformUserIdentifierAbs id, EPlatformIdentifier platform)
 		{
 			this.Id = id;
 			this.NativePlatform = platform;
 		}
 
-		// Token: 0x0400A2D7 RID: 41687
+		// Token: 0x0400A343 RID: 41795
 		public readonly PlatformUserIdentifierAbs Id;
 
-		// Token: 0x0400A2D8 RID: 41688
+		// Token: 0x0400A344 RID: 41796
 		public readonly EPlatformIdentifier NativePlatform;
 
-		// Token: 0x0400A2D9 RID: 41689
+		// Token: 0x0400A345 RID: 41797
 		public PlatformUserDetails details;
 
-		// Token: 0x0400A2DA RID: 41690
+		// Token: 0x0400A346 RID: 41798
 		public bool IsSuccess;
 	}
 }

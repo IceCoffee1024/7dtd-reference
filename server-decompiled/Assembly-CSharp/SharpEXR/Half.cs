@@ -4,311 +4,311 @@ using System.Globalization;
 
 namespace SharpEXR
 {
-	// Token: 0x0200171B RID: 5915
+	// Token: 0x0200172B RID: 5931
 	[Serializable]
 	public struct Half : IComparable, IFormattable, IConvertible, IComparable<Half>, IEquatable<Half>
 	{
-		// Token: 0x0600B8B6 RID: 47286 RVA: 0x0044486C File Offset: 0x00442A6C
+		// Token: 0x0600B91C RID: 47388 RVA: 0x004478F4 File Offset: 0x00445AF4
 		public Half(float value)
 		{
 			this = HalfHelper.SingleToHalf(value);
 		}
 
-		// Token: 0x0600B8B7 RID: 47287 RVA: 0x0044487A File Offset: 0x00442A7A
+		// Token: 0x0600B91D RID: 47389 RVA: 0x00447902 File Offset: 0x00445B02
 		public Half(int value)
 		{
 			this = new Half((float)value);
 		}
 
-		// Token: 0x0600B8B8 RID: 47288 RVA: 0x0044487A File Offset: 0x00442A7A
+		// Token: 0x0600B91E RID: 47390 RVA: 0x00447902 File Offset: 0x00445B02
 		public Half(long value)
 		{
 			this = new Half((float)value);
 		}
 
-		// Token: 0x0600B8B9 RID: 47289 RVA: 0x0044487A File Offset: 0x00442A7A
+		// Token: 0x0600B91F RID: 47391 RVA: 0x00447902 File Offset: 0x00445B02
 		public Half(double value)
 		{
 			this = new Half((float)value);
 		}
 
-		// Token: 0x0600B8BA RID: 47290 RVA: 0x00444884 File Offset: 0x00442A84
+		// Token: 0x0600B920 RID: 47392 RVA: 0x0044790C File Offset: 0x00445B0C
 		public Half(decimal value)
 		{
 			this = new Half((float)value);
 		}
 
-		// Token: 0x0600B8BB RID: 47291 RVA: 0x00444893 File Offset: 0x00442A93
+		// Token: 0x0600B921 RID: 47393 RVA: 0x0044791B File Offset: 0x00445B1B
 		public Half(uint value)
 		{
 			this = new Half(value);
 		}
 
-		// Token: 0x0600B8BC RID: 47292 RVA: 0x00444893 File Offset: 0x00442A93
+		// Token: 0x0600B922 RID: 47394 RVA: 0x0044791B File Offset: 0x00445B1B
 		public Half(ulong value)
 		{
 			this = new Half(value);
 		}
 
-		// Token: 0x0600B8BD RID: 47293 RVA: 0x0044489E File Offset: 0x00442A9E
+		// Token: 0x0600B923 RID: 47395 RVA: 0x00447926 File Offset: 0x00445B26
 		public static Half Negate(Half half)
 		{
 			return -half;
 		}
 
-		// Token: 0x0600B8BE RID: 47294 RVA: 0x004448A6 File Offset: 0x00442AA6
+		// Token: 0x0600B924 RID: 47396 RVA: 0x0044792E File Offset: 0x00445B2E
 		public static Half Add(Half half1, Half half2)
 		{
 			return half1 + half2;
 		}
 
-		// Token: 0x0600B8BF RID: 47295 RVA: 0x004448AF File Offset: 0x00442AAF
+		// Token: 0x0600B925 RID: 47397 RVA: 0x00447937 File Offset: 0x00445B37
 		public static Half Subtract(Half half1, Half half2)
 		{
 			return half1 - half2;
 		}
 
-		// Token: 0x0600B8C0 RID: 47296 RVA: 0x004448B8 File Offset: 0x00442AB8
+		// Token: 0x0600B926 RID: 47398 RVA: 0x00447940 File Offset: 0x00445B40
 		public static Half Multiply(Half half1, Half half2)
 		{
 			return half1 * half2;
 		}
 
-		// Token: 0x0600B8C1 RID: 47297 RVA: 0x004448C1 File Offset: 0x00442AC1
+		// Token: 0x0600B927 RID: 47399 RVA: 0x00447949 File Offset: 0x00445B49
 		public static Half Divide(Half half1, Half half2)
 		{
 			return half1 / half2;
 		}
 
-		// Token: 0x0600B8C2 RID: 47298 RVA: 0x0012B879 File Offset: 0x00129A79
+		// Token: 0x0600B928 RID: 47400 RVA: 0x0012BD11 File Offset: 0x00129F11
 		public static Half operator +(Half half)
 		{
 			return half;
 		}
 
-		// Token: 0x0600B8C3 RID: 47299 RVA: 0x004448CA File Offset: 0x00442ACA
+		// Token: 0x0600B929 RID: 47401 RVA: 0x00447952 File Offset: 0x00445B52
 		public static Half operator -(Half half)
 		{
 			return HalfHelper.Negate(half);
 		}
 
-		// Token: 0x0600B8C4 RID: 47300 RVA: 0x004448D2 File Offset: 0x00442AD2
+		// Token: 0x0600B92A RID: 47402 RVA: 0x0044795A File Offset: 0x00445B5A
 		public static Half operator ++(Half half)
 		{
 			return (Half)(half + 1f);
 		}
 
-		// Token: 0x0600B8C5 RID: 47301 RVA: 0x004448E5 File Offset: 0x00442AE5
+		// Token: 0x0600B92B RID: 47403 RVA: 0x0044796D File Offset: 0x00445B6D
 		public static Half operator --(Half half)
 		{
 			return (Half)(half - 1f);
 		}
 
-		// Token: 0x0600B8C6 RID: 47302 RVA: 0x004448F8 File Offset: 0x00442AF8
+		// Token: 0x0600B92C RID: 47404 RVA: 0x00447980 File Offset: 0x00445B80
 		public static Half operator +(Half half1, Half half2)
 		{
 			return (Half)(half1 + half2);
 		}
 
-		// Token: 0x0600B8C7 RID: 47303 RVA: 0x0044490E File Offset: 0x00442B0E
+		// Token: 0x0600B92D RID: 47405 RVA: 0x00447996 File Offset: 0x00445B96
 		public static Half operator -(Half half1, Half half2)
 		{
 			return (Half)(half1 - half2);
 		}
 
-		// Token: 0x0600B8C8 RID: 47304 RVA: 0x00444924 File Offset: 0x00442B24
+		// Token: 0x0600B92E RID: 47406 RVA: 0x004479AC File Offset: 0x00445BAC
 		public static Half operator *(Half half1, Half half2)
 		{
 			return (Half)(half1 * half2);
 		}
 
-		// Token: 0x0600B8C9 RID: 47305 RVA: 0x0044493A File Offset: 0x00442B3A
+		// Token: 0x0600B92F RID: 47407 RVA: 0x004479C2 File Offset: 0x00445BC2
 		public static Half operator /(Half half1, Half half2)
 		{
 			return (Half)(half1 / half2);
 		}
 
-		// Token: 0x0600B8CA RID: 47306 RVA: 0x00444950 File Offset: 0x00442B50
+		// Token: 0x0600B930 RID: 47408 RVA: 0x004479D8 File Offset: 0x00445BD8
 		public static bool operator ==(Half half1, Half half2)
 		{
 			return !Half.IsNaN(half1) && half1.value == half2.value;
 		}
 
-		// Token: 0x0600B8CB RID: 47307 RVA: 0x0044496A File Offset: 0x00442B6A
+		// Token: 0x0600B931 RID: 47409 RVA: 0x004479F2 File Offset: 0x00445BF2
 		public static bool operator !=(Half half1, Half half2)
 		{
 			return half1.value != half2.value;
 		}
 
-		// Token: 0x0600B8CC RID: 47308 RVA: 0x0044497D File Offset: 0x00442B7D
+		// Token: 0x0600B932 RID: 47410 RVA: 0x00447A05 File Offset: 0x00445C05
 		public static bool operator <(Half half1, Half half2)
 		{
 			return half1 < half2;
 		}
 
-		// Token: 0x0600B8CD RID: 47309 RVA: 0x0044498F File Offset: 0x00442B8F
+		// Token: 0x0600B933 RID: 47411 RVA: 0x00447A17 File Offset: 0x00445C17
 		public static bool operator >(Half half1, Half half2)
 		{
 			return half1 > half2;
 		}
 
-		// Token: 0x0600B8CE RID: 47310 RVA: 0x004449A1 File Offset: 0x00442BA1
+		// Token: 0x0600B934 RID: 47412 RVA: 0x00447A29 File Offset: 0x00445C29
 		public static bool operator <=(Half half1, Half half2)
 		{
 			return half1 == half2 || half1 < half2;
 		}
 
-		// Token: 0x0600B8CF RID: 47311 RVA: 0x004449B5 File Offset: 0x00442BB5
+		// Token: 0x0600B935 RID: 47413 RVA: 0x00447A3D File Offset: 0x00445C3D
 		public static bool operator >=(Half half1, Half half2)
 		{
 			return half1 == half2 || half1 > half2;
 		}
 
-		// Token: 0x0600B8D0 RID: 47312 RVA: 0x004449C9 File Offset: 0x00442BC9
+		// Token: 0x0600B936 RID: 47414 RVA: 0x00447A51 File Offset: 0x00445C51
 		public static implicit operator Half(byte value)
 		{
 			return new Half((float)value);
 		}
 
-		// Token: 0x0600B8D1 RID: 47313 RVA: 0x004449C9 File Offset: 0x00442BC9
+		// Token: 0x0600B937 RID: 47415 RVA: 0x00447A51 File Offset: 0x00445C51
 		public static implicit operator Half(short value)
 		{
 			return new Half((float)value);
 		}
 
-		// Token: 0x0600B8D2 RID: 47314 RVA: 0x004449C9 File Offset: 0x00442BC9
+		// Token: 0x0600B938 RID: 47416 RVA: 0x00447A51 File Offset: 0x00445C51
 		public static implicit operator Half(char value)
 		{
 			return new Half((float)value);
 		}
 
-		// Token: 0x0600B8D3 RID: 47315 RVA: 0x004449C9 File Offset: 0x00442BC9
+		// Token: 0x0600B939 RID: 47417 RVA: 0x00447A51 File Offset: 0x00445C51
 		public static implicit operator Half(int value)
 		{
 			return new Half((float)value);
 		}
 
-		// Token: 0x0600B8D4 RID: 47316 RVA: 0x004449C9 File Offset: 0x00442BC9
+		// Token: 0x0600B93A RID: 47418 RVA: 0x00447A51 File Offset: 0x00445C51
 		public static implicit operator Half(long value)
 		{
 			return new Half((float)value);
 		}
 
-		// Token: 0x0600B8D5 RID: 47317 RVA: 0x004449C9 File Offset: 0x00442BC9
+		// Token: 0x0600B93B RID: 47419 RVA: 0x00447A51 File Offset: 0x00445C51
 		public static explicit operator Half(float value)
 		{
 			return new Half(value);
 		}
 
-		// Token: 0x0600B8D6 RID: 47318 RVA: 0x004449C9 File Offset: 0x00442BC9
+		// Token: 0x0600B93C RID: 47420 RVA: 0x00447A51 File Offset: 0x00445C51
 		public static explicit operator Half(double value)
 		{
 			return new Half((float)value);
 		}
 
-		// Token: 0x0600B8D7 RID: 47319 RVA: 0x004449D2 File Offset: 0x00442BD2
+		// Token: 0x0600B93D RID: 47421 RVA: 0x00447A5A File Offset: 0x00445C5A
 		public static explicit operator Half(decimal value)
 		{
 			return new Half((float)value);
 		}
 
-		// Token: 0x0600B8D8 RID: 47320 RVA: 0x004449E0 File Offset: 0x00442BE0
+		// Token: 0x0600B93E RID: 47422 RVA: 0x00447A68 File Offset: 0x00445C68
 		public static explicit operator byte(Half value)
 		{
 			return (byte)value;
 		}
 
-		// Token: 0x0600B8D9 RID: 47321 RVA: 0x004449EA File Offset: 0x00442BEA
+		// Token: 0x0600B93F RID: 47423 RVA: 0x00447A72 File Offset: 0x00445C72
 		public static explicit operator char(Half value)
 		{
 			return (char)value;
 		}
 
-		// Token: 0x0600B8DA RID: 47322 RVA: 0x004449F4 File Offset: 0x00442BF4
+		// Token: 0x0600B940 RID: 47424 RVA: 0x00447A7C File Offset: 0x00445C7C
 		public static explicit operator short(Half value)
 		{
 			return (short)value;
 		}
 
-		// Token: 0x0600B8DB RID: 47323 RVA: 0x004449FE File Offset: 0x00442BFE
+		// Token: 0x0600B941 RID: 47425 RVA: 0x00447A86 File Offset: 0x00445C86
 		public static explicit operator int(Half value)
 		{
 			return (int)value;
 		}
 
-		// Token: 0x0600B8DC RID: 47324 RVA: 0x00444A08 File Offset: 0x00442C08
+		// Token: 0x0600B942 RID: 47426 RVA: 0x00447A90 File Offset: 0x00445C90
 		public static explicit operator long(Half value)
 		{
 			return (long)value;
 		}
 
-		// Token: 0x0600B8DD RID: 47325 RVA: 0x00444A12 File Offset: 0x00442C12
+		// Token: 0x0600B943 RID: 47427 RVA: 0x00447A9A File Offset: 0x00445C9A
 		public static implicit operator float(Half value)
 		{
 			return HalfHelper.HalfToSingle(value);
 		}
 
-		// Token: 0x0600B8DE RID: 47326 RVA: 0x00444A1B File Offset: 0x00442C1B
+		// Token: 0x0600B944 RID: 47428 RVA: 0x00447AA3 File Offset: 0x00445CA3
 		public static implicit operator double(Half value)
 		{
 			return (double)value;
 		}
 
-		// Token: 0x0600B8DF RID: 47327 RVA: 0x00444A25 File Offset: 0x00442C25
+		// Token: 0x0600B945 RID: 47429 RVA: 0x00447AAD File Offset: 0x00445CAD
 		public static explicit operator decimal(Half value)
 		{
 			return (decimal)value;
 		}
 
-		// Token: 0x0600B8E0 RID: 47328 RVA: 0x004449C9 File Offset: 0x00442BC9
+		// Token: 0x0600B946 RID: 47430 RVA: 0x00447A51 File Offset: 0x00445C51
 		public static implicit operator Half(sbyte value)
 		{
 			return new Half((float)value);
 		}
 
-		// Token: 0x0600B8E1 RID: 47329 RVA: 0x004449C9 File Offset: 0x00442BC9
+		// Token: 0x0600B947 RID: 47431 RVA: 0x00447A51 File Offset: 0x00445C51
 		public static implicit operator Half(ushort value)
 		{
 			return new Half((float)value);
 		}
 
-		// Token: 0x0600B8E2 RID: 47330 RVA: 0x00444A33 File Offset: 0x00442C33
+		// Token: 0x0600B948 RID: 47432 RVA: 0x00447ABB File Offset: 0x00445CBB
 		public static implicit operator Half(uint value)
 		{
 			return new Half(value);
 		}
 
-		// Token: 0x0600B8E3 RID: 47331 RVA: 0x00444A33 File Offset: 0x00442C33
+		// Token: 0x0600B949 RID: 47433 RVA: 0x00447ABB File Offset: 0x00445CBB
 		public static implicit operator Half(ulong value)
 		{
 			return new Half(value);
 		}
 
-		// Token: 0x0600B8E4 RID: 47332 RVA: 0x00444A3D File Offset: 0x00442C3D
+		// Token: 0x0600B94A RID: 47434 RVA: 0x00447AC5 File Offset: 0x00445CC5
 		public static explicit operator sbyte(Half value)
 		{
 			return (sbyte)value;
 		}
 
-		// Token: 0x0600B8E5 RID: 47333 RVA: 0x004449EA File Offset: 0x00442BEA
+		// Token: 0x0600B94B RID: 47435 RVA: 0x00447A72 File Offset: 0x00445C72
 		public static explicit operator ushort(Half value)
 		{
 			return (ushort)value;
 		}
 
-		// Token: 0x0600B8E6 RID: 47334 RVA: 0x00444A47 File Offset: 0x00442C47
+		// Token: 0x0600B94C RID: 47436 RVA: 0x00447ACF File Offset: 0x00445CCF
 		public static explicit operator uint(Half value)
 		{
 			return (uint)value;
 		}
 
-		// Token: 0x0600B8E7 RID: 47335 RVA: 0x00444A51 File Offset: 0x00442C51
+		// Token: 0x0600B94D RID: 47437 RVA: 0x00447AD9 File Offset: 0x00445CD9
 		public static explicit operator ulong(Half value)
 		{
 			return (ulong)value;
 		}
 
-		// Token: 0x0600B8E8 RID: 47336 RVA: 0x00444A5C File Offset: 0x00442C5C
+		// Token: 0x0600B94E RID: 47438 RVA: 0x00447AE4 File Offset: 0x00445CE4
 		public int CompareTo(Half other)
 		{
 			int num = 0;
@@ -334,7 +334,7 @@ namespace SharpEXR
 			return num;
 		}
 
-		// Token: 0x0600B8E9 RID: 47337 RVA: 0x00444ABC File Offset: 0x00442CBC
+		// Token: 0x0600B94F RID: 47439 RVA: 0x00447B44 File Offset: 0x00445D44
 		public int CompareTo(object obj)
 		{
 			int num;
@@ -353,13 +353,13 @@ namespace SharpEXR
 			return num;
 		}
 
-		// Token: 0x0600B8EA RID: 47338 RVA: 0x00444AF5 File Offset: 0x00442CF5
+		// Token: 0x0600B950 RID: 47440 RVA: 0x00447B7D File Offset: 0x00445D7D
 		public bool Equals(Half other)
 		{
 			return other == this || (Half.IsNaN(other) && Half.IsNaN(this));
 		}
 
-		// Token: 0x0600B8EB RID: 47339 RVA: 0x00444B1C File Offset: 0x00442D1C
+		// Token: 0x0600B951 RID: 47441 RVA: 0x00447BA4 File Offset: 0x00445DA4
 		public override bool Equals(object obj)
 		{
 			bool flag = false;
@@ -374,37 +374,37 @@ namespace SharpEXR
 			return flag;
 		}
 
-		// Token: 0x0600B8EC RID: 47340 RVA: 0x00444B60 File Offset: 0x00442D60
+		// Token: 0x0600B952 RID: 47442 RVA: 0x00447BE8 File Offset: 0x00445DE8
 		public override int GetHashCode()
 		{
 			return this.value.GetHashCode();
 		}
 
-		// Token: 0x0600B8ED RID: 47341 RVA: 0x0004E48A File Offset: 0x0004C68A
+		// Token: 0x0600B953 RID: 47443 RVA: 0x0004E502 File Offset: 0x0004C702
 		public TypeCode GetTypeCode()
 		{
 			return (TypeCode)255;
 		}
 
-		// Token: 0x0600B8EE RID: 47342 RVA: 0x00444B6D File Offset: 0x00442D6D
+		// Token: 0x0600B954 RID: 47444 RVA: 0x00447BF5 File Offset: 0x00445DF5
 		public static byte[] GetBytes(Half value)
 		{
 			return BitConverter.GetBytes(value.value);
 		}
 
-		// Token: 0x0600B8EF RID: 47343 RVA: 0x00444B7A File Offset: 0x00442D7A
+		// Token: 0x0600B955 RID: 47445 RVA: 0x00447C02 File Offset: 0x00445E02
 		public static ushort GetBits(Half value)
 		{
 			return value.value;
 		}
 
-		// Token: 0x0600B8F0 RID: 47344 RVA: 0x00444B82 File Offset: 0x00442D82
+		// Token: 0x0600B956 RID: 47446 RVA: 0x00447C0A File Offset: 0x00445E0A
 		public static Half ToHalf(byte[] value, int startIndex)
 		{
 			return Half.ToHalf((ushort)BitConverter.ToInt16(value, startIndex));
 		}
 
-		// Token: 0x0600B8F1 RID: 47345 RVA: 0x00444B94 File Offset: 0x00442D94
+		// Token: 0x0600B957 RID: 47447 RVA: 0x00447C1C File Offset: 0x00445E1C
 		public static Half ToHalf(ushort bits)
 		{
 			return new Half
@@ -413,7 +413,7 @@ namespace SharpEXR
 			};
 		}
 
-		// Token: 0x0600B8F2 RID: 47346 RVA: 0x00444BB2 File Offset: 0x00442DB2
+		// Token: 0x0600B958 RID: 47448 RVA: 0x00447C3A File Offset: 0x00445E3A
 		public static int Sign(Half value)
 		{
 			if (value < 0)
@@ -431,13 +431,13 @@ namespace SharpEXR
 			return 0;
 		}
 
-		// Token: 0x0600B8F3 RID: 47347 RVA: 0x00444BEE File Offset: 0x00442DEE
+		// Token: 0x0600B959 RID: 47449 RVA: 0x00447C76 File Offset: 0x00445E76
 		public static Half Abs(Half value)
 		{
 			return HalfHelper.Abs(value);
 		}
 
-		// Token: 0x0600B8F4 RID: 47348 RVA: 0x00444BF6 File Offset: 0x00442DF6
+		// Token: 0x0600B95A RID: 47450 RVA: 0x00447C7E File Offset: 0x00445E7E
 		public static Half Max(Half value1, Half value2)
 		{
 			if (!(value1 < value2))
@@ -447,7 +447,7 @@ namespace SharpEXR
 			return value2;
 		}
 
-		// Token: 0x0600B8F5 RID: 47349 RVA: 0x00444C04 File Offset: 0x00442E04
+		// Token: 0x0600B95B RID: 47451 RVA: 0x00447C8C File Offset: 0x00445E8C
 		public static Half Min(Half value1, Half value2)
 		{
 			if (!(value1 < value2))
@@ -457,55 +457,55 @@ namespace SharpEXR
 			return value1;
 		}
 
-		// Token: 0x0600B8F6 RID: 47350 RVA: 0x00444C12 File Offset: 0x00442E12
+		// Token: 0x0600B95C RID: 47452 RVA: 0x00447C9A File Offset: 0x00445E9A
 		public static bool IsNaN(Half half)
 		{
 			return HalfHelper.IsNaN(half);
 		}
 
-		// Token: 0x0600B8F7 RID: 47351 RVA: 0x00444C1A File Offset: 0x00442E1A
+		// Token: 0x0600B95D RID: 47453 RVA: 0x00447CA2 File Offset: 0x00445EA2
 		public static bool IsInfinity(Half half)
 		{
 			return HalfHelper.IsInfinity(half);
 		}
 
-		// Token: 0x0600B8F8 RID: 47352 RVA: 0x00444C22 File Offset: 0x00442E22
+		// Token: 0x0600B95E RID: 47454 RVA: 0x00447CAA File Offset: 0x00445EAA
 		public static bool IsNegativeInfinity(Half half)
 		{
 			return HalfHelper.IsNegativeInfinity(half);
 		}
 
-		// Token: 0x0600B8F9 RID: 47353 RVA: 0x00444C2A File Offset: 0x00442E2A
+		// Token: 0x0600B95F RID: 47455 RVA: 0x00447CB2 File Offset: 0x00445EB2
 		public static bool IsPositiveInfinity(Half half)
 		{
 			return HalfHelper.IsPositiveInfinity(half);
 		}
 
-		// Token: 0x0600B8FA RID: 47354 RVA: 0x00444C32 File Offset: 0x00442E32
+		// Token: 0x0600B960 RID: 47456 RVA: 0x00447CBA File Offset: 0x00445EBA
 		public static Half Parse(string value)
 		{
 			return (Half)float.Parse(value, CultureInfo.InvariantCulture);
 		}
 
-		// Token: 0x0600B8FB RID: 47355 RVA: 0x00444C44 File Offset: 0x00442E44
+		// Token: 0x0600B961 RID: 47457 RVA: 0x00447CCC File Offset: 0x00445ECC
 		public static Half Parse(string value, IFormatProvider provider)
 		{
 			return (Half)float.Parse(value, provider);
 		}
 
-		// Token: 0x0600B8FC RID: 47356 RVA: 0x00444C52 File Offset: 0x00442E52
+		// Token: 0x0600B962 RID: 47458 RVA: 0x00447CDA File Offset: 0x00445EDA
 		public static Half Parse(string value, NumberStyles style)
 		{
 			return (Half)float.Parse(value, style, CultureInfo.InvariantCulture);
 		}
 
-		// Token: 0x0600B8FD RID: 47357 RVA: 0x00444C65 File Offset: 0x00442E65
+		// Token: 0x0600B963 RID: 47459 RVA: 0x00447CED File Offset: 0x00445EED
 		public static Half Parse(string value, NumberStyles style, IFormatProvider provider)
 		{
 			return (Half)float.Parse(value, style, provider);
 		}
 
-		// Token: 0x0600B8FE RID: 47358 RVA: 0x00444C74 File Offset: 0x00442E74
+		// Token: 0x0600B964 RID: 47460 RVA: 0x00447CFC File Offset: 0x00445EFC
 		public static bool TryParse(string value, out Half result)
 		{
 			float num;
@@ -518,7 +518,7 @@ namespace SharpEXR
 			return false;
 		}
 
-		// Token: 0x0600B8FF RID: 47359 RVA: 0x00444CA4 File Offset: 0x00442EA4
+		// Token: 0x0600B965 RID: 47461 RVA: 0x00447D2C File Offset: 0x00445F2C
 		public static bool TryParse(string value, NumberStyles style, IFormatProvider provider, out Half result)
 		{
 			bool flag = false;
@@ -535,171 +535,171 @@ namespace SharpEXR
 			return flag;
 		}
 
-		// Token: 0x0600B900 RID: 47360 RVA: 0x00444CD8 File Offset: 0x00442ED8
+		// Token: 0x0600B966 RID: 47462 RVA: 0x00447D60 File Offset: 0x00445F60
 		public override string ToString()
 		{
 			return this.ToString(CultureInfo.InvariantCulture);
 		}
 
-		// Token: 0x0600B901 RID: 47361 RVA: 0x00444D00 File Offset: 0x00442F00
+		// Token: 0x0600B967 RID: 47463 RVA: 0x00447D88 File Offset: 0x00445F88
 		public string ToString(IFormatProvider formatProvider)
 		{
 			return this.ToString(formatProvider);
 		}
 
-		// Token: 0x0600B902 RID: 47362 RVA: 0x00444D24 File Offset: 0x00442F24
+		// Token: 0x0600B968 RID: 47464 RVA: 0x00447DAC File Offset: 0x00445FAC
 		public string ToString(string format)
 		{
 			return this.ToString(format, CultureInfo.InvariantCulture);
 		}
 
-		// Token: 0x0600B903 RID: 47363 RVA: 0x00444D4C File Offset: 0x00442F4C
+		// Token: 0x0600B969 RID: 47465 RVA: 0x00447DD4 File Offset: 0x00445FD4
 		public string ToString(string format, IFormatProvider formatProvider)
 		{
 			return this.ToString(format, formatProvider);
 		}
 
-		// Token: 0x0600B904 RID: 47364 RVA: 0x00444D6F File Offset: 0x00442F6F
+		// Token: 0x0600B96A RID: 47466 RVA: 0x00447DF7 File Offset: 0x00445FF7
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float System.IConvertible.ToSingle(IFormatProvider provider)
 		{
 			return this;
 		}
 
-		// Token: 0x0600B905 RID: 47365 RVA: 0x00444D7D File Offset: 0x00442F7D
+		// Token: 0x0600B96B RID: 47467 RVA: 0x00447E05 File Offset: 0x00446005
 		[PublicizedFrom(EAccessModifier.Private)]
 		public TypeCode System.IConvertible.GetTypeCode()
 		{
 			return this.GetTypeCode();
 		}
 
-		// Token: 0x0600B906 RID: 47366 RVA: 0x00444D85 File Offset: 0x00442F85
+		// Token: 0x0600B96C RID: 47468 RVA: 0x00447E0D File Offset: 0x0044600D
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool System.IConvertible.ToBoolean(IFormatProvider provider)
 		{
 			return Convert.ToBoolean(this);
 		}
 
-		// Token: 0x0600B907 RID: 47367 RVA: 0x00444D98 File Offset: 0x00442F98
+		// Token: 0x0600B96D RID: 47469 RVA: 0x00447E20 File Offset: 0x00446020
 		[PublicizedFrom(EAccessModifier.Private)]
 		public byte System.IConvertible.ToByte(IFormatProvider provider)
 		{
 			return Convert.ToByte(this);
 		}
 
-		// Token: 0x0600B908 RID: 47368 RVA: 0x00444DAB File Offset: 0x00442FAB
+		// Token: 0x0600B96E RID: 47470 RVA: 0x00447E33 File Offset: 0x00446033
 		[PublicizedFrom(EAccessModifier.Private)]
 		public char System.IConvertible.ToChar(IFormatProvider provider)
 		{
 			throw new InvalidCastException(string.Format(CultureInfo.CurrentCulture, "Invalid cast from '{0}' to '{1}'.", "Half", "Char"));
 		}
 
-		// Token: 0x0600B909 RID: 47369 RVA: 0x00444DCB File Offset: 0x00442FCB
+		// Token: 0x0600B96F RID: 47471 RVA: 0x00447E53 File Offset: 0x00446053
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DateTime System.IConvertible.ToDateTime(IFormatProvider provider)
 		{
 			throw new InvalidCastException(string.Format(CultureInfo.CurrentCulture, "Invalid cast from '{0}' to '{1}'.", "Half", "DateTime"));
 		}
 
-		// Token: 0x0600B90A RID: 47370 RVA: 0x00444DEB File Offset: 0x00442FEB
+		// Token: 0x0600B970 RID: 47472 RVA: 0x00447E73 File Offset: 0x00446073
 		[PublicizedFrom(EAccessModifier.Private)]
 		public decimal System.IConvertible.ToDecimal(IFormatProvider provider)
 		{
 			return Convert.ToDecimal(this);
 		}
 
-		// Token: 0x0600B90B RID: 47371 RVA: 0x00444DFE File Offset: 0x00442FFE
+		// Token: 0x0600B971 RID: 47473 RVA: 0x00447E86 File Offset: 0x00446086
 		[PublicizedFrom(EAccessModifier.Private)]
 		public double System.IConvertible.ToDouble(IFormatProvider provider)
 		{
 			return Convert.ToDouble(this);
 		}
 
-		// Token: 0x0600B90C RID: 47372 RVA: 0x00444E11 File Offset: 0x00443011
+		// Token: 0x0600B972 RID: 47474 RVA: 0x00447E99 File Offset: 0x00446099
 		[PublicizedFrom(EAccessModifier.Private)]
 		public short System.IConvertible.ToInt16(IFormatProvider provider)
 		{
 			return Convert.ToInt16(this);
 		}
 
-		// Token: 0x0600B90D RID: 47373 RVA: 0x00444E24 File Offset: 0x00443024
+		// Token: 0x0600B973 RID: 47475 RVA: 0x00447EAC File Offset: 0x004460AC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int System.IConvertible.ToInt32(IFormatProvider provider)
 		{
 			return Convert.ToInt32(this);
 		}
 
-		// Token: 0x0600B90E RID: 47374 RVA: 0x00444E37 File Offset: 0x00443037
+		// Token: 0x0600B974 RID: 47476 RVA: 0x00447EBF File Offset: 0x004460BF
 		[PublicizedFrom(EAccessModifier.Private)]
 		public long System.IConvertible.ToInt64(IFormatProvider provider)
 		{
 			return Convert.ToInt64(this);
 		}
 
-		// Token: 0x0600B90F RID: 47375 RVA: 0x00444E4A File Offset: 0x0044304A
+		// Token: 0x0600B975 RID: 47477 RVA: 0x00447ED2 File Offset: 0x004460D2
 		[PublicizedFrom(EAccessModifier.Private)]
 		public sbyte System.IConvertible.ToSByte(IFormatProvider provider)
 		{
 			return Convert.ToSByte(this);
 		}
 
-		// Token: 0x0600B910 RID: 47376 RVA: 0x00444E5D File Offset: 0x0044305D
+		// Token: 0x0600B976 RID: 47478 RVA: 0x00447EE5 File Offset: 0x004460E5
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string System.IConvertible.ToString(IFormatProvider provider)
 		{
 			return Convert.ToString(this, CultureInfo.InvariantCulture);
 		}
 
-		// Token: 0x0600B911 RID: 47377 RVA: 0x00444E75 File Offset: 0x00443075
+		// Token: 0x0600B977 RID: 47479 RVA: 0x00447EFD File Offset: 0x004460FD
 		[PublicizedFrom(EAccessModifier.Private)]
 		public object System.IConvertible.ToType(Type conversionType, IFormatProvider provider)
 		{
 			return ((IConvertible)this).ToType(conversionType, provider);
 		}
 
-		// Token: 0x0600B912 RID: 47378 RVA: 0x00444E8F File Offset: 0x0044308F
+		// Token: 0x0600B978 RID: 47480 RVA: 0x00447F17 File Offset: 0x00446117
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ushort System.IConvertible.ToUInt16(IFormatProvider provider)
 		{
 			return Convert.ToUInt16(this);
 		}
 
-		// Token: 0x0600B913 RID: 47379 RVA: 0x00444EA2 File Offset: 0x004430A2
+		// Token: 0x0600B979 RID: 47481 RVA: 0x00447F2A File Offset: 0x0044612A
 		[PublicizedFrom(EAccessModifier.Private)]
 		public uint System.IConvertible.ToUInt32(IFormatProvider provider)
 		{
 			return Convert.ToUInt32(this);
 		}
 
-		// Token: 0x0600B914 RID: 47380 RVA: 0x00444EB5 File Offset: 0x004430B5
+		// Token: 0x0600B97A RID: 47482 RVA: 0x00447F3D File Offset: 0x0044613D
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ulong System.IConvertible.ToUInt64(IFormatProvider provider)
 		{
 			return Convert.ToUInt64(this);
 		}
 
-		// Token: 0x040089F5 RID: 35317
+		// Token: 0x04008A57 RID: 35415
 		[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		[NonSerialized]
 		public ushort value;
 
-		// Token: 0x040089F6 RID: 35318
+		// Token: 0x04008A58 RID: 35416
 		public static readonly Half Epsilon = Half.ToHalf(1);
 
-		// Token: 0x040089F7 RID: 35319
+		// Token: 0x04008A59 RID: 35417
 		public static readonly Half MaxValue = Half.ToHalf(31743);
 
-		// Token: 0x040089F8 RID: 35320
+		// Token: 0x04008A5A RID: 35418
 		public static readonly Half MinValue = Half.ToHalf(64511);
 
-		// Token: 0x040089F9 RID: 35321
+		// Token: 0x04008A5B RID: 35419
 		public static readonly Half NaN = Half.ToHalf(65024);
 
-		// Token: 0x040089FA RID: 35322
+		// Token: 0x04008A5C RID: 35420
 		public static readonly Half NegativeInfinity = Half.ToHalf(64512);
 
-		// Token: 0x040089FB RID: 35323
+		// Token: 0x04008A5D RID: 35421
 		public static readonly Half PositiveInfinity = Half.ToHalf(31744);
 	}
 }

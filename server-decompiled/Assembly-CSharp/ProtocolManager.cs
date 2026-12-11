@@ -4,29 +4,29 @@ using System.Collections.Generic;
 using Platform;
 using UnityEngine;
 
-// Token: 0x020008A0 RID: 2208
+// Token: 0x020008A1 RID: 2209
 public class ProtocolManager : IProtocolManagerProtocolInterface
 {
-	// Token: 0x170006C4 RID: 1732
-	// (get) Token: 0x06003F88 RID: 16264 RVA: 0x00190861 File Offset: 0x0018EA61
-	// (set) Token: 0x06003F89 RID: 16265 RVA: 0x00190869 File Offset: 0x0018EA69
+	// Token: 0x170006C3 RID: 1731
+	// (get) Token: 0x06003FA7 RID: 16295 RVA: 0x00191129 File Offset: 0x0018F329
+	// (set) Token: 0x06003FA8 RID: 16296 RVA: 0x00191131 File Offset: 0x0018F331
 	public bool HasRunningServers
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x170006C5 RID: 1733
-	// (get) Token: 0x06003F8A RID: 16266 RVA: 0x00190872 File Offset: 0x0018EA72
-	// (set) Token: 0x06003F8B RID: 16267 RVA: 0x0019087A File Offset: 0x0018EA7A
+	// Token: 0x170006C4 RID: 1732
+	// (get) Token: 0x06003FA9 RID: 16297 RVA: 0x0019113A File Offset: 0x0018F33A
+	// (set) Token: 0x06003FAA RID: 16298 RVA: 0x00191142 File Offset: 0x0018F342
 	public ProtocolManager.NetworkType CurrentMode
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x170006C6 RID: 1734
-	// (get) Token: 0x06003F8C RID: 16268 RVA: 0x00190883 File Offset: 0x0018EA83
+	// Token: 0x170006C5 RID: 1733
+	// (get) Token: 0x06003FAB RID: 16299 RVA: 0x0019114B File Offset: 0x0018F34B
 	public bool IsServer
 	{
 		get
@@ -35,8 +35,8 @@ public class ProtocolManager : IProtocolManagerProtocolInterface
 		}
 	}
 
-	// Token: 0x170006C7 RID: 1735
-	// (get) Token: 0x06003F8D RID: 16269 RVA: 0x00190899 File Offset: 0x0018EA99
+	// Token: 0x170006C6 RID: 1734
+	// (get) Token: 0x06003FAC RID: 16300 RVA: 0x00191161 File Offset: 0x0018F361
 	public bool IsClient
 	{
 		get
@@ -45,7 +45,7 @@ public class ProtocolManager : IProtocolManagerProtocolInterface
 		}
 	}
 
-	// Token: 0x06003F8E RID: 16270 RVA: 0x001908A4 File Offset: 0x0018EAA4
+	// Token: 0x06003FAD RID: 16301 RVA: 0x0019116C File Offset: 0x0018F36C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetupProtocols()
 	{
@@ -105,7 +105,7 @@ public class ProtocolManager : IProtocolManagerProtocolInterface
 		}
 	}
 
-	// Token: 0x06003F8F RID: 16271 RVA: 0x00190A64 File Offset: 0x0018EC64
+	// Token: 0x06003FAE RID: 16302 RVA: 0x0019132C File Offset: 0x0018F52C
 	public string GetGamePortsString()
 	{
 		string text = "";
@@ -144,7 +144,7 @@ public class ProtocolManager : IProtocolManagerProtocolInterface
 		return text;
 	}
 
-	// Token: 0x06003F90 RID: 16272 RVA: 0x00190B40 File Offset: 0x0018ED40
+	// Token: 0x06003FAF RID: 16303 RVA: 0x00191408 File Offset: 0x0018F608
 	public void Update()
 	{
 		for (int i = 0; i < this.servers.Count; i++)
@@ -157,7 +157,7 @@ public class ProtocolManager : IProtocolManagerProtocolInterface
 		}
 	}
 
-	// Token: 0x06003F91 RID: 16273 RVA: 0x00190B9C File Offset: 0x0018ED9C
+	// Token: 0x06003FB0 RID: 16304 RVA: 0x00191464 File Offset: 0x0018F664
 	public void LateUpdate()
 	{
 		for (int i = 0; i < this.servers.Count; i++)
@@ -170,14 +170,14 @@ public class ProtocolManager : IProtocolManagerProtocolInterface
 		}
 	}
 
-	// Token: 0x06003F92 RID: 16274 RVA: 0x00190BF7 File Offset: 0x0018EDF7
+	// Token: 0x06003FB1 RID: 16305 RVA: 0x001914BF File Offset: 0x0018F6BF
 	public void StartOfflineServer()
 	{
 		Log.Out("NET: Starting offline server.");
 		this.CurrentMode = ProtocolManager.NetworkType.OfflineServer;
 	}
 
-	// Token: 0x06003F93 RID: 16275 RVA: 0x00190C0C File Offset: 0x0018EE0C
+	// Token: 0x06003FB2 RID: 16306 RVA: 0x001914D4 File Offset: 0x0018F6D4
 	public NetworkConnectionError StartServers(string _password)
 	{
 		if (PlatformManager.MultiPlatform.User.UserStatus == EUserStatus.OfflineMode || !PermissionsManager.IsMultiplayerAllowed() || !PermissionsManager.CanHostMultiplayer())
@@ -218,7 +218,7 @@ public class ProtocolManager : IProtocolManagerProtocolInterface
 		return networkConnectionError;
 	}
 
-	// Token: 0x06003F94 RID: 16276 RVA: 0x00190D43 File Offset: 0x0018EF43
+	// Token: 0x06003FB3 RID: 16307 RVA: 0x0019160B File Offset: 0x0018F80B
 	public void MakeServerOffline()
 	{
 		if (this.CurrentMode != ProtocolManager.NetworkType.Server)
@@ -229,7 +229,7 @@ public class ProtocolManager : IProtocolManagerProtocolInterface
 		this.CurrentMode = ProtocolManager.NetworkType.OfflineServer;
 	}
 
-	// Token: 0x06003F95 RID: 16277 RVA: 0x00190D5C File Offset: 0x0018EF5C
+	// Token: 0x06003FB4 RID: 16308 RVA: 0x00191624 File Offset: 0x0018F824
 	public void SetServerPassword(string _password)
 	{
 		if (this.CurrentMode != ProtocolManager.NetworkType.Server)
@@ -242,7 +242,7 @@ public class ProtocolManager : IProtocolManagerProtocolInterface
 		}
 	}
 
-	// Token: 0x06003F96 RID: 16278 RVA: 0x00190DB8 File Offset: 0x0018EFB8
+	// Token: 0x06003FB5 RID: 16309 RVA: 0x00191680 File Offset: 0x0018F880
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void StopServersOnly()
 	{
@@ -254,14 +254,14 @@ public class ProtocolManager : IProtocolManagerProtocolInterface
 		this.HasRunningServers = false;
 	}
 
-	// Token: 0x06003F97 RID: 16279 RVA: 0x00190E1C File Offset: 0x0018F01C
+	// Token: 0x06003FB6 RID: 16310 RVA: 0x001916E4 File Offset: 0x0018F8E4
 	public void StopServers()
 	{
 		this.StopServersOnly();
 		ThreadManager.StartCoroutine(this.resetStateLater(0.25f));
 	}
 
-	// Token: 0x06003F98 RID: 16280 RVA: 0x00190E35 File Offset: 0x0018F035
+	// Token: 0x06003FB7 RID: 16311 RVA: 0x001916FD File Offset: 0x0018F8FD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator resetStateLater(float _delay)
 	{
@@ -270,7 +270,7 @@ public class ProtocolManager : IProtocolManagerProtocolInterface
 		yield break;
 	}
 
-	// Token: 0x06003F99 RID: 16281 RVA: 0x00190E4B File Offset: 0x0018F04B
+	// Token: 0x06003FB8 RID: 16312 RVA: 0x00191713 File Offset: 0x0018F913
 	public void ConnectToServer(GameServerInfo _gameServerInfo)
 	{
 		this.SetupProtocols();
@@ -279,7 +279,7 @@ public class ProtocolManager : IProtocolManagerProtocolInterface
 		this.clients[this.currentConnectionAttemptIndex].Connect(_gameServerInfo);
 	}
 
-	// Token: 0x06003F9A RID: 16282 RVA: 0x00190E78 File Offset: 0x0018F078
+	// Token: 0x06003FB9 RID: 16313 RVA: 0x00191740 File Offset: 0x0018F940
 	public void InvalidPasswordEv()
 	{
 		this.CurrentMode = ProtocolManager.NetworkType.None;
@@ -287,7 +287,7 @@ public class ProtocolManager : IProtocolManagerProtocolInterface
 		SingletonMonoBehaviour<ConnectionManager>.Instance.Net_InvalidPassword();
 	}
 
-	// Token: 0x06003F9B RID: 16283 RVA: 0x00190E94 File Offset: 0x0018F094
+	// Token: 0x06003FBA RID: 16314 RVA: 0x0019175C File Offset: 0x0018F95C
 	public void ConnectionFailedEv(string _msg)
 	{
 		this.currentConnectionAttemptIndex++;
@@ -302,14 +302,14 @@ public class ProtocolManager : IProtocolManagerProtocolInterface
 		SingletonMonoBehaviour<ConnectionManager>.Instance.Net_ConnectionFailed(_msg);
 	}
 
-	// Token: 0x06003F9C RID: 16284 RVA: 0x00190EFF File Offset: 0x0018F0FF
+	// Token: 0x06003FBB RID: 16315 RVA: 0x001917C7 File Offset: 0x0018F9C7
 	public void DisconnectedFromServerEv(string _msg)
 	{
 		this.CurrentMode = ProtocolManager.NetworkType.None;
 		SingletonMonoBehaviour<ConnectionManager>.Instance.Net_DisconnectedFromServer(_msg);
 	}
 
-	// Token: 0x06003F9D RID: 16285 RVA: 0x00190F14 File Offset: 0x0018F114
+	// Token: 0x06003FBC RID: 16316 RVA: 0x001917DC File Offset: 0x0018F9DC
 	public void Disconnect()
 	{
 		this.currentConnectionAttemptIndex = 0;
@@ -324,7 +324,7 @@ public class ProtocolManager : IProtocolManagerProtocolInterface
 		}
 	}
 
-	// Token: 0x06003F9E RID: 16286 RVA: 0x00190F68 File Offset: 0x0018F168
+	// Token: 0x06003FBD RID: 16317 RVA: 0x00191830 File Offset: 0x0018FA30
 	public void SetLatencySimulation(bool _enable, int _min, int _max)
 	{
 		for (int i = 0; i < this.clients.Count; i++)
@@ -337,7 +337,7 @@ public class ProtocolManager : IProtocolManagerProtocolInterface
 		}
 	}
 
-	// Token: 0x06003F9F RID: 16287 RVA: 0x00190FCC File Offset: 0x0018F1CC
+	// Token: 0x06003FBE RID: 16318 RVA: 0x00191894 File Offset: 0x0018FA94
 	public void SetPacketLossSimulation(bool _enable, int _chance)
 	{
 		for (int i = 0; i < this.clients.Count; i++)
@@ -350,7 +350,7 @@ public class ProtocolManager : IProtocolManagerProtocolInterface
 		}
 	}
 
-	// Token: 0x06003FA0 RID: 16288 RVA: 0x0019102C File Offset: 0x0018F22C
+	// Token: 0x06003FBF RID: 16319 RVA: 0x001918F4 File Offset: 0x0018FAF4
 	public void EnableNetworkStatistics()
 	{
 		for (int i = 0; i < this.clients.Count; i++)
@@ -363,7 +363,7 @@ public class ProtocolManager : IProtocolManagerProtocolInterface
 		}
 	}
 
-	// Token: 0x06003FA1 RID: 16289 RVA: 0x00191088 File Offset: 0x0018F288
+	// Token: 0x06003FC0 RID: 16320 RVA: 0x00191950 File Offset: 0x0018FB50
 	public void DisableNetworkStatistics()
 	{
 		for (int i = 0; i < this.clients.Count; i++)
@@ -376,7 +376,7 @@ public class ProtocolManager : IProtocolManagerProtocolInterface
 		}
 	}
 
-	// Token: 0x06003FA2 RID: 16290 RVA: 0x001910E4 File Offset: 0x0018F2E4
+	// Token: 0x06003FC1 RID: 16321 RVA: 0x001919AC File Offset: 0x0018FBAC
 	public string PrintNetworkStatistics()
 	{
 		string text = "";
@@ -393,7 +393,7 @@ public class ProtocolManager : IProtocolManagerProtocolInterface
 		return text;
 	}
 
-	// Token: 0x06003FA3 RID: 16291 RVA: 0x00191190 File Offset: 0x0018F390
+	// Token: 0x06003FC2 RID: 16322 RVA: 0x00191A58 File Offset: 0x0018FC58
 	public void ResetNetworkStatistics()
 	{
 		for (int i = 0; i < this.clients.Count; i++)
@@ -406,32 +406,32 @@ public class ProtocolManager : IProtocolManagerProtocolInterface
 		}
 	}
 
-	// Token: 0x04003395 RID: 13205
+	// Token: 0x040033A7 RID: 13223
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<INetworkClient> clients = new List<INetworkClient>();
 
-	// Token: 0x04003396 RID: 13206
+	// Token: 0x040033A8 RID: 13224
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<INetworkServer> servers = new List<INetworkServer>();
 
-	// Token: 0x04003399 RID: 13209
+	// Token: 0x040033AB RID: 13227
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameServerInfo currentGameServerInfo;
 
-	// Token: 0x0400339A RID: 13210
+	// Token: 0x040033AC RID: 13228
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int currentConnectionAttemptIndex;
 
-	// Token: 0x020008A1 RID: 2209
+	// Token: 0x020008A2 RID: 2210
 	public enum NetworkType
 	{
-		// Token: 0x0400339C RID: 13212
+		// Token: 0x040033AE RID: 13230
 		None,
-		// Token: 0x0400339D RID: 13213
+		// Token: 0x040033AF RID: 13231
 		Client,
-		// Token: 0x0400339E RID: 13214
+		// Token: 0x040033B0 RID: 13232
 		Server,
-		// Token: 0x0400339F RID: 13215
+		// Token: 0x040033B1 RID: 13233
 		OfflineServer
 	}
 }

@@ -3,16 +3,16 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 
-// Token: 0x02000C21 RID: 3105
+// Token: 0x02000C22 RID: 3106
 public class WorldBlockTicker
 {
-	// Token: 0x06005E04 RID: 24068 RVA: 0x0024B8B0 File Offset: 0x00249AB0
+	// Token: 0x06005E25 RID: 24101 RVA: 0x0024CC30 File Offset: 0x0024AE30
 	public WorldBlockTicker(World _world)
 	{
 		this.world = _world;
 	}
 
-	// Token: 0x06005E05 RID: 24069 RVA: 0x0024B908 File Offset: 0x00249B08
+	// Token: 0x06005E26 RID: 24102 RVA: 0x0024CC88 File Offset: 0x0024AE88
 	public void Cleanup()
 	{
 		object obj = this.lockObject;
@@ -24,7 +24,7 @@ public class WorldBlockTicker
 		}
 	}
 
-	// Token: 0x06005E06 RID: 24070 RVA: 0x0024B964 File Offset: 0x00249B64
+	// Token: 0x06005E27 RID: 24103 RVA: 0x0024CCE4 File Offset: 0x0024AEE4
 	public void Tick(ArraySegment<long> _activeChunks, EntityPlayer _thePlayer, GameRandom _rnd)
 	{
 		if (!GameManager.bTickingActive)
@@ -41,7 +41,7 @@ public class WorldBlockTicker
 		}
 	}
 
-	// Token: 0x06005E07 RID: 24071 RVA: 0x0024B998 File Offset: 0x00249B98
+	// Token: 0x06005E28 RID: 24104 RVA: 0x0024CD18 File Offset: 0x0024AF18
 	public void AddScheduledBlockUpdate(Vector3i _pos, int _blockId, ulong _ticks)
 	{
 		if (_blockId == 0)
@@ -60,7 +60,7 @@ public class WorldBlockTicker
 		}
 	}
 
-	// Token: 0x06005E08 RID: 24072 RVA: 0x0024BA0C File Offset: 0x00249C0C
+	// Token: 0x06005E29 RID: 24105 RVA: 0x0024CD8C File Offset: 0x0024AF8C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void add(WorldBlockTickerEntry _wbte)
 	{
@@ -75,7 +75,7 @@ public class WorldBlockTicker
 		hashSet.Add(_wbte);
 	}
 
-	// Token: 0x06005E09 RID: 24073 RVA: 0x0024BA70 File Offset: 0x00249C70
+	// Token: 0x06005E2A RID: 24106 RVA: 0x0024CDF0 File Offset: 0x0024AFF0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void execute(WorldBlockTickerEntry _wbte, GameRandom _rnd, ulong _ticksIfLoaded)
 	{
@@ -86,7 +86,7 @@ public class WorldBlockTicker
 		}
 	}
 
-	// Token: 0x06005E0A RID: 24074 RVA: 0x0024BABC File Offset: 0x00249CBC
+	// Token: 0x06005E2B RID: 24107 RVA: 0x0024CE3C File Offset: 0x0024B03C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool tickScheduled(GameRandom _rnd)
 	{
@@ -145,7 +145,7 @@ public class WorldBlockTicker
 		return this.scheduledTicksSorted.Count != 0;
 	}
 
-	// Token: 0x06005E0B RID: 24075 RVA: 0x0024BC8C File Offset: 0x00249E8C
+	// Token: 0x06005E2C RID: 24108 RVA: 0x0024D00C File Offset: 0x0024B20C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void tickRandom(ArraySegment<long> _activeChunkSet, GameRandom _rnd)
 	{
@@ -175,7 +175,7 @@ public class WorldBlockTicker
 		}
 	}
 
-	// Token: 0x06005E0C RID: 24076 RVA: 0x0024BD98 File Offset: 0x00249F98
+	// Token: 0x06005E2D RID: 24109 RVA: 0x0024D118 File Offset: 0x0024B318
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void tickChunkRandom(Chunk chunk, GameRandom _rnd)
 	{
@@ -209,7 +209,7 @@ public class WorldBlockTicker
 		}
 	}
 
-	// Token: 0x06005E0D RID: 24077 RVA: 0x0024BEB8 File Offset: 0x0024A0B8
+	// Token: 0x06005E2E RID: 24110 RVA: 0x0024D238 File Offset: 0x0024B438
 	public void OnChunkAdded(WorldBase _world, Chunk _c, GameRandom _rnd)
 	{
 		ChunkCustomData chunkCustomData;
@@ -245,19 +245,19 @@ public class WorldBlockTicker
 		}
 	}
 
-	// Token: 0x06005E0E RID: 24078 RVA: 0x0024BFE0 File Offset: 0x0024A1E0
+	// Token: 0x06005E2F RID: 24111 RVA: 0x0024D360 File Offset: 0x0024B560
 	public void OnChunkRemoved(Chunk _c)
 	{
 		this.addScheduleInformationToChunk(_c, true);
 	}
 
-	// Token: 0x06005E0F RID: 24079 RVA: 0x0024BFEA File Offset: 0x0024A1EA
+	// Token: 0x06005E30 RID: 24112 RVA: 0x0024D36A File Offset: 0x0024B56A
 	public void OnChunkBeforeSave(Chunk _c)
 	{
 		this.addScheduleInformationToChunk(_c, false);
 	}
 
-	// Token: 0x06005E10 RID: 24080 RVA: 0x0024BFF4 File Offset: 0x0024A1F4
+	// Token: 0x06005E31 RID: 24113 RVA: 0x0024D374 File Offset: 0x0024B574
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void addScheduleInformationToChunk(Chunk _c, bool _bChunkIsRemoved)
 	{
@@ -306,7 +306,7 @@ public class WorldBlockTicker
 		_c.isModified = true;
 	}
 
-	// Token: 0x06005E11 RID: 24081 RVA: 0x0024C190 File Offset: 0x0024A390
+	// Token: 0x06005E32 RID: 24114 RVA: 0x0024D510 File Offset: 0x0024B710
 	public int GetCount()
 	{
 		object obj = this.lockObject;
@@ -318,7 +318,7 @@ public class WorldBlockTicker
 		return count;
 	}
 
-	// Token: 0x06005E12 RID: 24082 RVA: 0x0024C1D8 File Offset: 0x0024A3D8
+	// Token: 0x06005E33 RID: 24115 RVA: 0x0024D558 File Offset: 0x0024B758
 	public void InvalidateScheduledBlockUpdate(Vector3i _pos, int _blockID)
 	{
 		if (_blockID == 0)
@@ -328,7 +328,7 @@ public class WorldBlockTicker
 		this.remove(_pos, _blockID);
 	}
 
-	// Token: 0x06005E13 RID: 24083 RVA: 0x0024C1E8 File Offset: 0x0024A3E8
+	// Token: 0x06005E34 RID: 24116 RVA: 0x0024D568 File Offset: 0x0024B768
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void remove(Vector3i _pos, int _blockID)
 	{
@@ -355,43 +355,43 @@ public class WorldBlockTicker
 		}
 	}
 
-	// Token: 0x040048FF RID: 18687
+	// Token: 0x04004911 RID: 18705
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly object lockObject = new object();
 
-	// Token: 0x04004900 RID: 18688
+	// Token: 0x04004912 RID: 18706
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly SortedList scheduledTicksSorted = new SortedList(new WorldBlockTicker.EntryComparer());
 
-	// Token: 0x04004901 RID: 18689
+	// Token: 0x04004913 RID: 18707
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<int, WorldBlockTickerEntry> scheduledTicksDict = new Dictionary<int, WorldBlockTickerEntry>();
 
-	// Token: 0x04004902 RID: 18690
+	// Token: 0x04004914 RID: 18708
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly DictionarySave<long, HashSet<WorldBlockTickerEntry>> chunkToScheduledTicks = new DictionarySave<long, HashSet<WorldBlockTickerEntry>>();
 
-	// Token: 0x04004903 RID: 18691
+	// Token: 0x04004915 RID: 18709
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly World world;
 
-	// Token: 0x04004904 RID: 18692
+	// Token: 0x04004916 RID: 18710
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int randomTickIndex;
 
-	// Token: 0x04004905 RID: 18693
+	// Token: 0x04004917 RID: 18711
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int randomTickCountPerFrame;
 
-	// Token: 0x04004906 RID: 18694
+	// Token: 0x04004918 RID: 18712
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<long> randomTickChunkKeys = new List<long>();
 
-	// Token: 0x02000C22 RID: 3106
+	// Token: 0x02000C23 RID: 3107
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class EntryComparer : IComparer
 	{
-		// Token: 0x06005E14 RID: 24084 RVA: 0x0024C29C File Offset: 0x0024A49C
+		// Token: 0x06005E35 RID: 24117 RVA: 0x0024D61C File Offset: 0x0024B81C
 		public int Compare(object _o1, object _o2)
 		{
 			WorldBlockTickerEntry worldBlockTickerEntry = (WorldBlockTickerEntry)_o1;

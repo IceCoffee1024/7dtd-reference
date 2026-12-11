@@ -4,10 +4,10 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Xml.Linq;
 
-// Token: 0x02000D2A RID: 3370
+// Token: 0x02000D2B RID: 3371
 public class GameStagesFromXml
 {
-	// Token: 0x06006639 RID: 26169 RVA: 0x00284848 File Offset: 0x00282A48
+	// Token: 0x0600665A RID: 26202 RVA: 0x00285BC0 File Offset: 0x00283DC0
 	public static IEnumerator Load(XmlFile _xmlFile)
 	{
 		GameStageGroup.Clear();
@@ -88,7 +88,7 @@ public class GameStagesFromXml
 		yield break;
 	}
 
-	// Token: 0x0600663A RID: 26170 RVA: 0x00284858 File Offset: 0x00282A58
+	// Token: 0x0600665B RID: 26203 RVA: 0x00285BD0 File Offset: 0x00283DD0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static GameStagesFromXml.Group ParseGameStageGroup(XElement root)
 	{
@@ -101,7 +101,7 @@ public class GameStagesFromXml
 		return new GameStagesFromXml.Group(attribute, attribute2, root);
 	}
 
-	// Token: 0x0600663B RID: 26171 RVA: 0x002848A8 File Offset: 0x00282AA8
+	// Token: 0x0600665C RID: 26204 RVA: 0x00285C20 File Offset: 0x00283E20
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseGameStageDef(XElement root)
 	{
@@ -118,7 +118,7 @@ public class GameStagesFromXml
 		GameStageDefinition.AddGameStage(gameStageDefinition);
 	}
 
-	// Token: 0x0600663C RID: 26172 RVA: 0x00284934 File Offset: 0x00282B34
+	// Token: 0x0600665D RID: 26205 RVA: 0x00285CAC File Offset: 0x00283EAC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseStage(GameStageDefinition gsd, XElement root)
 	{
@@ -138,7 +138,7 @@ public class GameStagesFromXml
 		}
 	}
 
-	// Token: 0x0600663D RID: 26173 RVA: 0x002849E0 File Offset: 0x00282BE0
+	// Token: 0x0600665E RID: 26206 RVA: 0x00285D58 File Offset: 0x00283F58
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseSpawn(GameStageDefinition gsd, GameStageDefinition.Stage stage, XElement root)
 	{
@@ -163,15 +163,15 @@ public class GameStagesFromXml
 		stage.AddSpawnGroup(spawnGroup);
 	}
 
-	// Token: 0x04004F83 RID: 20355
+	// Token: 0x04004F96 RID: 20374
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string XMLName = "gamestages.xml";
 
-	// Token: 0x02000D2B RID: 3371
+	// Token: 0x02000D2C RID: 3372
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct Group
 	{
-		// Token: 0x0600663F RID: 26175 RVA: 0x00284AB6 File Offset: 0x00282CB6
+		// Token: 0x06006660 RID: 26208 RVA: 0x00285E2E File Offset: 0x0028402E
 		public Group(string _name, string _spawnerName, XElement _element)
 		{
 			this.name = _name;
@@ -179,13 +179,13 @@ public class GameStagesFromXml
 			this.element = _element;
 		}
 
-		// Token: 0x04004F84 RID: 20356
+		// Token: 0x04004F97 RID: 20375
 		public readonly string name;
 
-		// Token: 0x04004F85 RID: 20357
+		// Token: 0x04004F98 RID: 20376
 		public readonly string spawnerName;
 
-		// Token: 0x04004F86 RID: 20358
+		// Token: 0x04004F99 RID: 20377
 		public readonly XElement element;
 	}
 }

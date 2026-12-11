@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using NCalc;
 using Unity.Profiling;
 
-// Token: 0x02001116 RID: 4374
+// Token: 0x02001119 RID: 4377
 public class BindingItemNcalc : BindingItem, IBindingNcalc
 {
-	// Token: 0x06008A7C RID: 35452 RVA: 0x0034E8B8 File Offset: 0x0034CAB8
+	// Token: 0x06008AA5 RID: 35493 RVA: 0x003502B4 File Offset: 0x0034E4B4
 	public BindingItemNcalc(BindingInfo _parent, string _sourceText)
 		: base(_sourceText)
 	{
@@ -37,7 +37,7 @@ public class BindingItemNcalc : BindingItem, IBindingNcalc
 		}
 	}
 
-	// Token: 0x06008A7D RID: 35453 RVA: 0x0034E9E8 File Offset: 0x0034CBE8
+	// Token: 0x06008AA6 RID: 35494 RVA: 0x003503E4 File Offset: 0x0034E5E4
 	public override string GetValue()
 	{
 		bool flag = this.usesIndeterministicFunctions;
@@ -60,7 +60,7 @@ public class BindingItemNcalc : BindingItem, IBindingNcalc
 		return this.currentValue;
 	}
 
-	// Token: 0x06008A7E RID: 35454 RVA: 0x0034EAB4 File Offset: 0x0034CCB4
+	// Token: 0x06008AA7 RID: 35495 RVA: 0x003504B0 File Offset: 0x0034E6B0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string evaluateExpression()
 	{
@@ -99,19 +99,17 @@ public class BindingItemNcalc : BindingItem, IBindingNcalc
 		}
 		catch (ArgumentException ex)
 		{
-			Log.Error("[XUi] Binding expression can not be evaluated: " + this.SourceText + " --- hierarchy: " + this.Parent.View.GetXuiHierarchy());
-			Log.Exception(ex);
+			Log.Exception(ex, "[XUi] Binding expression can not be evaluated: " + this.SourceText + " --- hierarchy: " + this.Parent.View.GetXuiHierarchy(), "Engine.XUi", new SdtdErrorCodes?(SdtdErrorCodes.XUiBindingError));
 		}
 		catch (Exception ex2)
 		{
-			Log.Error("[XUi] Binding expression can not be evaluated: " + this.SourceText + " --- hierarchy: " + this.Parent.View.GetXuiHierarchy());
-			Log.Exception(ex2);
+			Log.Exception(ex2, "[XUi] Binding expression can not be evaluated: " + this.SourceText + " --- hierarchy: " + this.Parent.View.GetXuiHierarchy(), "Engine.XUi", new SdtdErrorCodes?(SdtdErrorCodes.XUiBindingError));
 			text = "";
 		}
 		return text;
 	}
 
-	// Token: 0x06008A7F RID: 35455 RVA: 0x0034EBC8 File Offset: 0x0034CDC8
+	// Token: 0x06008AA8 RID: 35496 RVA: 0x003505D8 File Offset: 0x0034E7D8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void nCalcEvaluateParameter(string _name, ParameterArgs _args)
 	{
@@ -122,7 +120,7 @@ public class BindingItemNcalc : BindingItem, IBindingNcalc
 		}
 	}
 
-	// Token: 0x06008A80 RID: 35456 RVA: 0x0034EBE8 File Offset: 0x0034CDE8
+	// Token: 0x06008AA9 RID: 35497 RVA: 0x003505F8 File Offset: 0x0034E7F8
 	public bool FindParameter(string _name, out object _value)
 	{
 		BindingItemNcalc.BindingState bindingState;
@@ -162,15 +160,15 @@ public class BindingItemNcalc : BindingItem, IBindingNcalc
 		return false;
 	}
 
-	// Token: 0x06008A81 RID: 35457 RVA: 0x0034DF2B File Offset: 0x0034C12B
+	// Token: 0x06008AAA RID: 35498 RVA: 0x0034F927 File Offset: 0x0034DB27
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void nCalcEvaluateFunction(string _name, FunctionArgs _args, bool _ignoreCase)
 	{
 		BindingNcalcFunctions.EvaluateFunc(this, _name, _args);
 	}
 
-	// Token: 0x17001047 RID: 4167
-	// (get) Token: 0x06008A82 RID: 35458 RVA: 0x0034ECF8 File Offset: 0x0034CEF8
+	// Token: 0x1700104A RID: 4170
+	// (get) Token: 0x06008AAB RID: 35499 RVA: 0x00350708 File Offset: 0x0034E908
 	public new string SourceText
 	{
 		get
@@ -179,8 +177,8 @@ public class BindingItemNcalc : BindingItem, IBindingNcalc
 		}
 	}
 
-	// Token: 0x17001048 RID: 4168
-	// (get) Token: 0x06008A83 RID: 35459 RVA: 0x0034ED00 File Offset: 0x0034CF00
+	// Token: 0x1700104B RID: 4171
+	// (get) Token: 0x06008AAC RID: 35500 RVA: 0x00350710 File Offset: 0x0034E910
 	public IXUiElement TargetElement
 	{
 		get
@@ -189,54 +187,54 @@ public class BindingItemNcalc : BindingItem, IBindingNcalc
 		}
 	}
 
-	// Token: 0x17001049 RID: 4169
-	// (get) Token: 0x06008A84 RID: 35460 RVA: 0x0034ED0D File Offset: 0x0034CF0D
+	// Token: 0x1700104C RID: 4172
+	// (get) Token: 0x06008AAD RID: 35501 RVA: 0x0035071D File Offset: 0x0034E91D
 	public bool IsInitializing { get; }
 
-	// Token: 0x06008A85 RID: 35461 RVA: 0x0034ED15 File Offset: 0x0034CF15
+	// Token: 0x06008AAE RID: 35502 RVA: 0x00350725 File Offset: 0x0034E925
 	public void SetIndeterministic()
 	{
 		this.usesIndeterministicFunctions = true;
 	}
 
-	// Token: 0x06008A86 RID: 35462 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06008AAF RID: 35503 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public bool RegisterVariable(BindingInfoNcalc.VariableStateAbs _var)
 	{
 		return false;
 	}
 
-	// Token: 0x04006718 RID: 26392
+	// Token: 0x0400672E RID: 26414
 	public readonly BindingInfo Parent;
 
-	// Token: 0x04006719 RID: 26393
+	// Token: 0x0400672F RID: 26415
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<string, BindingItemNcalc.BindingState> bindings = new Dictionary<string, BindingItemNcalc.BindingState>(StringComparer.Ordinal);
 
-	// Token: 0x0400671A RID: 26394
+	// Token: 0x04006730 RID: 26416
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<string, object> expressionParamDict = new Dictionary<string, object>(StringComparer.Ordinal);
 
-	// Token: 0x0400671B RID: 26395
+	// Token: 0x04006731 RID: 26417
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Expression expression;
 
-	// Token: 0x0400671C RID: 26396
+	// Token: 0x04006732 RID: 26418
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool usesIndeterministicFunctions;
 
-	// Token: 0x0400671D RID: 26397
+	// Token: 0x04006733 RID: 26419
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string currentValue;
 
-	// Token: 0x0400671E RID: 26398
+	// Token: 0x04006734 RID: 26420
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly ProfilerMarker pmNcalcEval = new ProfilerMarker("NCalc.Evaluate");
 
-	// Token: 0x02001117 RID: 4375
+	// Token: 0x0200111A RID: 4378
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class BindingState
 	{
-		// Token: 0x06008A87 RID: 35463 RVA: 0x0034ED1E File Offset: 0x0034CF1E
+		// Token: 0x06008AB0 RID: 35504 RVA: 0x0035072E File Offset: 0x0034E92E
 		public BindingState(string _bindingName, XUiController _controller, string _initialValue, XuiBindingDelegate _bindingDelegate)
 		{
 			this.bindingName = _bindingName;
@@ -245,7 +243,7 @@ public class BindingItemNcalc : BindingItem, IBindingNcalc
 			this.bindingDelegate = _bindingDelegate;
 		}
 
-		// Token: 0x06008A88 RID: 35464 RVA: 0x0034ED44 File Offset: 0x0034CF44
+		// Token: 0x06008AB1 RID: 35505 RVA: 0x00350754 File Offset: 0x0034E954
 		public bool RefreshValue()
 		{
 			string text = "";
@@ -282,25 +280,25 @@ public class BindingItemNcalc : BindingItem, IBindingNcalc
 			return true;
 		}
 
-		// Token: 0x06008A89 RID: 35465 RVA: 0x0034EE18 File Offset: 0x0034D018
+		// Token: 0x06008AB2 RID: 35506 RVA: 0x00350828 File Offset: 0x0034EA28
 		public override string ToString()
 		{
 			return "Binding:" + this.bindingName + "=" + this.CurrentValue;
 		}
 
-		// Token: 0x04006720 RID: 26400
+		// Token: 0x04006736 RID: 26422
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly string bindingName;
 
-		// Token: 0x04006721 RID: 26401
+		// Token: 0x04006737 RID: 26423
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly XUiController controller;
 
-		// Token: 0x04006722 RID: 26402
+		// Token: 0x04006738 RID: 26424
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly XuiBindingDelegate bindingDelegate;
 
-		// Token: 0x04006723 RID: 26403
+		// Token: 0x04006739 RID: 26425
 		public string CurrentValue;
 	}
 }

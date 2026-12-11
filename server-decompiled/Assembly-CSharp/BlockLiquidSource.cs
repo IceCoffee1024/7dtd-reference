@@ -5,7 +5,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockLiquidSource : Block
 {
-	// Token: 0x060007FF RID: 2047 RVA: 0x00038878 File Offset: 0x00036A78
+	// Token: 0x06000804 RID: 2052 RVA: 0x00038810 File Offset: 0x00036A10
 	public BlockLiquidSource()
 	{
 		Vector3i[,] array = new Vector3i[8, 4];
@@ -46,7 +46,7 @@ public class BlockLiquidSource : Block
 		this.IsRandomlyTick = false;
 	}
 
-	// Token: 0x06000800 RID: 2048 RVA: 0x00038AA0 File Offset: 0x00036CA0
+	// Token: 0x06000805 RID: 2053 RVA: 0x00038A38 File Offset: 0x00036C38
 	public override void LateInit()
 	{
 		base.LateInit();
@@ -59,7 +59,7 @@ public class BlockLiquidSource : Block
 		this.waterBlock = BlockValue.Air;
 	}
 
-	// Token: 0x06000801 RID: 2049 RVA: 0x00038ADC File Offset: 0x00036CDC
+	// Token: 0x06000806 RID: 2054 RVA: 0x00038A74 File Offset: 0x00036C74
 	public override void OnNeighborBlockChange(WorldBase world, Vector3i _myBlockPos, BlockValue _myBlockValue, Vector3i _blockPosThatChanged, BlockValue _newNeighborBlockValue, BlockValue _oldNeighborBlockValue)
 	{
 		base.OnNeighborBlockChange(world, _myBlockPos, _myBlockValue, _blockPosThatChanged, _newNeighborBlockValue, _oldNeighborBlockValue);
@@ -71,19 +71,19 @@ public class BlockLiquidSource : Block
 		}
 	}
 
-	// Token: 0x06000802 RID: 2050 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06000807 RID: 2055 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool IsMovementBlocked(IBlockAccess world, Vector3i _blockPos, BlockValue _blockValue, BlockFace crossingFace)
 	{
 		return false;
 	}
 
-	// Token: 0x06000803 RID: 2051 RVA: 0x00038B33 File Offset: 0x00036D33
+	// Token: 0x06000808 RID: 2056 RVA: 0x00038ACB File Offset: 0x00036CCB
 	public override ulong GetTickRate()
 	{
 		return 20UL;
 	}
 
-	// Token: 0x06000804 RID: 2052 RVA: 0x00038B38 File Offset: 0x00036D38
+	// Token: 0x06000809 RID: 2057 RVA: 0x00038AD0 File Offset: 0x00036CD0
 	public override bool UpdateTick(WorldBase world, Vector3i _blockPos, BlockValue _blockValue, bool _bRandomTick, ulong _ticksIfLoaded, GameRandom _rnd)
 	{
 		BlockValue blockValue;
@@ -116,7 +116,7 @@ public class BlockLiquidSource : Block
 		return true;
 	}
 
-	// Token: 0x06000805 RID: 2053 RVA: 0x00038C74 File Offset: 0x00036E74
+	// Token: 0x0600080A RID: 2058 RVA: 0x00038C0C File Offset: 0x00036E0C
 	public override void OnBlockAdded(WorldBase world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue, PlatformUserIdentifierAbs _addedByPlayer)
 	{
 		base.OnBlockAdded(world, _chunk, _blockPos, _blockValue, _addedByPlayer);
@@ -128,19 +128,19 @@ public class BlockLiquidSource : Block
 		}
 	}
 
-	// Token: 0x0400092E RID: 2350
+	// Token: 0x04000930 RID: 2352
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockValue waterBlock;
 
-	// Token: 0x0400092F RID: 2351
+	// Token: 0x04000931 RID: 2353
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i[,] fallDirsSet;
 
-	// Token: 0x04000930 RID: 2352
+	// Token: 0x04000932 RID: 2354
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int fallSet;
 
-	// Token: 0x04000931 RID: 2353
+	// Token: 0x04000933 RID: 2355
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i emitionPos;
 }

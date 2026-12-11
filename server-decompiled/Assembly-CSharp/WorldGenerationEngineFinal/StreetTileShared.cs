@@ -3,10 +3,10 @@ using System.Collections.Generic;
 
 namespace WorldGenerationEngineFinal
 {
-	// Token: 0x0200178B RID: 6027
+	// Token: 0x0200179B RID: 6043
 	public class StreetTileShared
 	{
-		// Token: 0x0600BAFA RID: 47866 RVA: 0x0044FE04 File Offset: 0x0044E004
+		// Token: 0x0600BB60 RID: 47968 RVA: 0x00452E98 File Offset: 0x00451098
 		public StreetTileShared(WorldBuilder _worldBuilder)
 		{
 			this.worldBuilder = _worldBuilder;
@@ -23,33 +23,33 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x04008B8C RID: 35724
+		// Token: 0x04008BEE RID: 35822
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly WorldBuilder worldBuilder;
 
-		// Token: 0x04008B8D RID: 35725
+		// Token: 0x04008BEF RID: 35823
 		public readonly FastTags<TagGroup.Poi> traderTag = FastTags<TagGroup.Poi>.Parse("trader");
 
-		// Token: 0x04008B8E RID: 35726
+		// Token: 0x04008BF0 RID: 35824
 		public readonly FastTags<TagGroup.Poi> wildernessTag = FastTags<TagGroup.Poi>.Parse("wilderness");
 
-		// Token: 0x04008B8F RID: 35727
+		// Token: 0x04008BF1 RID: 35825
 		public readonly string[] RoadShapes = new string[] { "rwg_tile_straight", "rwg_tile_t", "rwg_tile_intersection", "rwg_tile_cap", "rwg_tile_corner" };
 
-		// Token: 0x04008B90 RID: 35728
+		// Token: 0x04008BF2 RID: 35826
 		public readonly string[] RoadShapesDistrict = new string[] { "rwg_tile_{0}straight", "rwg_tile_{0}t", "rwg_tile_{0}intersection", "rwg_tile_{0}cap", "rwg_tile_{0}corner" };
 
-		// Token: 0x04008B91 RID: 35729
+		// Token: 0x04008BF3 RID: 35827
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int[] RoadShapeExits = new int[] { 5, 7, 15, 4, 6 };
 
-		// Token: 0x04008B92 RID: 35730
+		// Token: 0x04008BF4 RID: 35828
 		public readonly List<int> RoadShapeExitCounts = new List<int> { 2, 3, 4, 1, 2 };
 
-		// Token: 0x04008B93 RID: 35731
+		// Token: 0x04008BF5 RID: 35829
 		public readonly List<int[]> RoadShapeExitsPerRotation = new List<int[]>();
 
-		// Token: 0x04008B94 RID: 35732
+		// Token: 0x04008BF6 RID: 35830
 		public readonly Vector2i[] dir4way = new Vector2i[]
 		{
 			new Vector2i(0, 1),
@@ -58,7 +58,7 @@ namespace WorldGenerationEngineFinal
 			new Vector2i(-1, 0)
 		};
 
-		// Token: 0x04008B95 RID: 35733
+		// Token: 0x04008BF7 RID: 35831
 		public readonly Vector2i[] dirDiagonal = new Vector2i[]
 		{
 			new Vector2i(1, 1),
@@ -67,7 +67,7 @@ namespace WorldGenerationEngineFinal
 			new Vector2i(-1, 1)
 		};
 
-		// Token: 0x04008B96 RID: 35734
+		// Token: 0x04008BF8 RID: 35832
 		public readonly Vector2i[] dir8way = new Vector2i[]
 		{
 			new Vector2i(0, 1),
@@ -80,7 +80,7 @@ namespace WorldGenerationEngineFinal
 			new Vector2i(-1, 1)
 		};
 
-		// Token: 0x04008B97 RID: 35735
+		// Token: 0x04008BF9 RID: 35833
 		public readonly Vector2i[] dir9way = new Vector2i[]
 		{
 			new Vector2i(0, 1),

@@ -1,5 +1,5 @@
 ﻿using System;
 
-// Token: 0x02000EBA RID: 3770
-// (Invoke) Token: 0x060074AD RID: 29869
+// Token: 0x02000EBC RID: 3772
+// (Invoke) Token: 0x060074D2 RID: 29906
 public delegate void XUiEvent_InputOnAbortedEventHandler(XUiController _sender);

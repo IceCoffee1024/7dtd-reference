@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020007D5 RID: 2005
+// Token: 0x020007D6 RID: 2006
 [Preserve]
 public class NetPackageDroneRecoveryResponse : NetPackage
 {
-	// Token: 0x06003B60 RID: 15200 RVA: 0x0017F784 File Offset: 0x0017D984
+	// Token: 0x06003B7F RID: 15231 RVA: 0x00180030 File Offset: 0x0017E230
 	public NetPackageDroneRecoveryResponse Setup(int _playerId, int _droneId)
 	{
 		this.playerId = _playerId;
@@ -13,14 +13,14 @@ public class NetPackageDroneRecoveryResponse : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003B61 RID: 15201 RVA: 0x0017F795 File Offset: 0x0017D995
+	// Token: 0x06003B80 RID: 15232 RVA: 0x00180041 File Offset: 0x0017E241
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.playerId = _reader.ReadInt32();
 		this.droneId = _reader.ReadInt32();
 	}
 
-	// Token: 0x06003B62 RID: 15202 RVA: 0x0017F7AF File Offset: 0x0017D9AF
+	// Token: 0x06003B81 RID: 15233 RVA: 0x0018005B File Offset: 0x0017E25B
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -28,7 +28,7 @@ public class NetPackageDroneRecoveryResponse : NetPackage
 		_writer.Write(this.droneId);
 	}
 
-	// Token: 0x06003B63 RID: 15203 RVA: 0x0017F7D0 File Offset: 0x0017D9D0
+	// Token: 0x06003B82 RID: 15234 RVA: 0x0018007C File Offset: 0x0017E27C
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -49,8 +49,8 @@ public class NetPackageDroneRecoveryResponse : NetPackage
 		}
 	}
 
-	// Token: 0x1700064E RID: 1614
-	// (get) Token: 0x06003B64 RID: 15204 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x1700064D RID: 1613
+	// (get) Token: 0x06003B83 RID: 15235 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -59,11 +59,11 @@ public class NetPackageDroneRecoveryResponse : NetPackage
 		}
 	}
 
-	// Token: 0x0400305B RID: 12379
+	// Token: 0x0400306D RID: 12397
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int playerId;
 
-	// Token: 0x0400305C RID: 12380
+	// Token: 0x0400306E RID: 12398
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int droneId;
 }

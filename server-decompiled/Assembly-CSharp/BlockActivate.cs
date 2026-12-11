@@ -7,8 +7,8 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockActivate : Block
 {
-	// Token: 0x17000077 RID: 119
-	// (get) Token: 0x06000713 RID: 1811 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000076 RID: 118
+	// (get) Token: 0x06000718 RID: 1816 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowBlockTriggers
 	{
 		get
@@ -17,7 +17,7 @@ public class BlockActivate : Block
 		}
 	}
 
-	// Token: 0x06000715 RID: 1813 RVA: 0x00033490 File Offset: 0x00031690
+	// Token: 0x0600071A RID: 1818 RVA: 0x00033428 File Offset: 0x00031628
 	public override void Init()
 	{
 		base.Init();
@@ -27,7 +27,7 @@ public class BlockActivate : Block
 		}
 	}
 
-	// Token: 0x06000716 RID: 1814 RVA: 0x000334CC File Offset: 0x000316CC
+	// Token: 0x0600071B RID: 1819 RVA: 0x00033464 File Offset: 0x00031664
 	public override void LateInit()
 	{
 		base.LateInit();
@@ -38,13 +38,13 @@ public class BlockActivate : Block
 		}
 	}
 
-	// Token: 0x06000717 RID: 1815 RVA: 0x0003351E File Offset: 0x0003171E
+	// Token: 0x0600071C RID: 1820 RVA: 0x000334B6 File Offset: 0x000316B6
 	public override void OnBlockValueChanged(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _oldBlockValue, BlockValue _newBlockValue)
 	{
 		base.OnBlockValueChanged(_world, _chunk, _blockPos, _oldBlockValue, _newBlockValue);
 	}
 
-	// Token: 0x06000718 RID: 1816 RVA: 0x00033530 File Offset: 0x00031730
+	// Token: 0x0600071D RID: 1821 RVA: 0x000334C8 File Offset: 0x000316C8
 	public override string GetActivationText(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		PlayerActionsLocal playerInput = ((EntityPlayerLocal)_entityFocusing).playerInput;
@@ -53,7 +53,7 @@ public class BlockActivate : Block
 		return string.Format(Localization.Get("questBlockActivate", false, null), text, localizedBlockName);
 	}
 
-	// Token: 0x06000719 RID: 1817 RVA: 0x00033594 File Offset: 0x00031794
+	// Token: 0x0600071E RID: 1822 RVA: 0x0003352C File Offset: 0x0003172C
 	public override bool OnBlockActivated(string _commandName, WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityPlayerLocal _player)
 	{
 		if (!(_commandName == "activate"))
@@ -76,13 +76,13 @@ public class BlockActivate : Block
 		return false;
 	}
 
-	// Token: 0x0600071A RID: 1818 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x0600071F RID: 1823 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool HasBlockActivationCommands(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		return true;
 	}
 
-	// Token: 0x0600071B RID: 1819 RVA: 0x00033634 File Offset: 0x00031834
+	// Token: 0x06000720 RID: 1824 RVA: 0x000335CC File Offset: 0x000317CC
 	public override BlockActivationCommand[] GetBlockActivationCommands(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		((Chunk)_world.ChunkCache.GetChunkSync(World.toChunkXZ(_blockPos.x), _blockPos.y, World.toChunkXZ(_blockPos.z))).GetBlockTrigger(World.toBlock(_blockPos));
@@ -91,19 +91,19 @@ public class BlockActivate : Block
 		return this.cmds;
 	}
 
-	// Token: 0x04000864 RID: 2148
+	// Token: 0x04000866 RID: 2150
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string activateSound;
 
-	// Token: 0x04000865 RID: 2149
+	// Token: 0x04000867 RID: 2151
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockValue blockChangeTo = BlockValue.Air;
 
-	// Token: 0x04000866 RID: 2150
+	// Token: 0x04000868 RID: 2152
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool useChangeTo;
 
-	// Token: 0x04000867 RID: 2151
+	// Token: 0x04000869 RID: 2153
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new BlockActivationCommand[] cmds = new BlockActivationCommand[]
 	{
@@ -111,7 +111,7 @@ public class BlockActivate : Block
 		new BlockActivationCommand("trigger", "wrench", true, false, null)
 	};
 
-	// Token: 0x04000868 RID: 2152
+	// Token: 0x0400086A RID: 2154
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static string PropBlockChangeTo = "BlockChangeTo";
 }

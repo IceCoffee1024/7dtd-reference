@@ -3,21 +3,21 @@ using SandboxOptions;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E50 RID: 3664
+// Token: 0x02000E52 RID: 3666
 [Preserve]
 public class XUiC_SandBoxOptionEntry : XUiController
 {
-	// Token: 0x17000CB1 RID: 3249
-	// (get) Token: 0x06006FE0 RID: 28640 RVA: 0x002B61AD File Offset: 0x002B43AD
-	// (set) Token: 0x06006FE1 RID: 28641 RVA: 0x002B61B5 File Offset: 0x002B43B5
+	// Token: 0x17000CB3 RID: 3251
+	// (get) Token: 0x06007005 RID: 28677 RVA: 0x002B7759 File Offset: 0x002B5959
+	// (set) Token: 0x06007006 RID: 28678 RVA: 0x002B7761 File Offset: 0x002B5961
 	public BaseSandboxOption Option
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x17000CB2 RID: 3250
-	// (get) Token: 0x06006FE2 RID: 28642 RVA: 0x002B61BE File Offset: 0x002B43BE
+	// Token: 0x17000CB4 RID: 3252
+	// (get) Token: 0x06007007 RID: 28679 RVA: 0x002B776A File Offset: 0x002B596A
 	public XUiC_SandBoxOptionEntry.SandboxOptionValue OriginalValue
 	{
 		get
@@ -26,8 +26,8 @@ public class XUiC_SandBoxOptionEntry : XUiController
 		}
 	}
 
-	// Token: 0x17000CB3 RID: 3251
-	// (get) Token: 0x06006FE3 RID: 28643 RVA: 0x002B61C6 File Offset: 0x002B43C6
+	// Token: 0x17000CB5 RID: 3253
+	// (get) Token: 0x06007008 RID: 28680 RVA: 0x002B7772 File Offset: 0x002B5972
 	[XuiXmlBinding("option_enabled")]
 	public bool Enabled
 	{
@@ -37,8 +37,8 @@ public class XUiC_SandBoxOptionEntry : XUiController
 		}
 	}
 
-	// Token: 0x17000CB4 RID: 3252
-	// (get) Token: 0x06006FE4 RID: 28644 RVA: 0x002B61F7 File Offset: 0x002B43F7
+	// Token: 0x17000CB6 RID: 3254
+	// (get) Token: 0x06007009 RID: 28681 RVA: 0x002B77A3 File Offset: 0x002B59A3
 	[XuiXmlBinding("option_disabled_by_mod")]
 	public bool DisabledByMod
 	{
@@ -48,8 +48,8 @@ public class XUiC_SandBoxOptionEntry : XUiController
 		}
 	}
 
-	// Token: 0x17000CB5 RID: 3253
-	// (get) Token: 0x06006FE5 RID: 28645 RVA: 0x002B6213 File Offset: 0x002B4413
+	// Token: 0x17000CB7 RID: 3255
+	// (get) Token: 0x0600700A RID: 28682 RVA: 0x002B77BF File Offset: 0x002B59BF
 	[XuiXmlBinding("option_disabled_by_option")]
 	public bool DisabledByOption
 	{
@@ -59,8 +59,8 @@ public class XUiC_SandBoxOptionEntry : XUiController
 		}
 	}
 
-	// Token: 0x17000CB6 RID: 3254
-	// (get) Token: 0x06006FE6 RID: 28646 RVA: 0x002B6232 File Offset: 0x002B4432
+	// Token: 0x17000CB8 RID: 3256
+	// (get) Token: 0x0600700B RID: 28683 RVA: 0x002B77DE File Offset: 0x002B59DE
 	[XuiXmlBinding("option_changed")]
 	public bool IsChanged
 	{
@@ -70,8 +70,8 @@ public class XUiC_SandBoxOptionEntry : XUiController
 		}
 	}
 
-	// Token: 0x17000CB7 RID: 3255
-	// (get) Token: 0x06006FE7 RID: 28647 RVA: 0x002B6257 File Offset: 0x002B4457
+	// Token: 0x17000CB9 RID: 3257
+	// (get) Token: 0x0600700C RID: 28684 RVA: 0x002B7803 File Offset: 0x002B5A03
 	[XuiXmlBinding("title")]
 	public string Title
 	{
@@ -83,8 +83,8 @@ public class XUiC_SandBoxOptionEntry : XUiController
 		}
 	}
 
-	// Token: 0x17000CB8 RID: 3256
-	// (get) Token: 0x06006FE8 RID: 28648 RVA: 0x002B6274 File Offset: 0x002B4474
+	// Token: 0x17000CBA RID: 3258
+	// (get) Token: 0x0600700D RID: 28685 RVA: 0x002B7820 File Offset: 0x002B5A20
 	[XuiXmlBinding("tooltip_key")]
 	public string TooltipKey
 	{
@@ -96,8 +96,8 @@ public class XUiC_SandBoxOptionEntry : XUiController
 		}
 	}
 
-	// Token: 0x17000CB9 RID: 3257
-	// (get) Token: 0x06006FE9 RID: 28649 RVA: 0x002B6291 File Offset: 0x002B4491
+	// Token: 0x17000CBB RID: 3259
+	// (get) Token: 0x0600700E RID: 28686 RVA: 0x002B783D File Offset: 0x002B5A3D
 	[XuiXmlBinding("tooltip_key_disabledoption")]
 	public string TooltipKeyDisabledOption
 	{
@@ -109,9 +109,9 @@ public class XUiC_SandBoxOptionEntry : XUiController
 		}
 	}
 
-	// Token: 0x17000CBA RID: 3258
-	// (get) Token: 0x06006FEA RID: 28650 RVA: 0x002B62AE File Offset: 0x002B44AE
-	// (set) Token: 0x06006FEB RID: 28651 RVA: 0x002B62B6 File Offset: 0x002B44B6
+	// Token: 0x17000CBC RID: 3260
+	// (get) Token: 0x0600700F RID: 28687 RVA: 0x002B785A File Offset: 0x002B5A5A
+	// (set) Token: 0x06007010 RID: 28688 RVA: 0x002B7862 File Offset: 0x002B5A62
 	[XuiXmlBinding("is_separator")]
 	public bool IsSeparator
 	{
@@ -127,8 +127,8 @@ public class XUiC_SandBoxOptionEntry : XUiController
 		}
 	}
 
-	// Token: 0x17000CBB RID: 3259
-	// (get) Token: 0x06006FEC RID: 28652 RVA: 0x002B62BF File Offset: 0x002B44BF
+	// Token: 0x17000CBD RID: 3261
+	// (get) Token: 0x06007011 RID: 28689 RVA: 0x002B786B File Offset: 0x002B5A6B
 	[XuiXmlBinding("has_entry")]
 	public bool HasEntry
 	{
@@ -139,7 +139,7 @@ public class XUiC_SandBoxOptionEntry : XUiController
 		}
 	}
 
-	// Token: 0x06006FED RID: 28653 RVA: 0x002B62CA File Offset: 0x002B44CA
+	// Token: 0x06007012 RID: 28690 RVA: 0x002B7876 File Offset: 0x002B5A76
 	public override void Init()
 	{
 		base.Init();
@@ -147,7 +147,7 @@ public class XUiC_SandBoxOptionEntry : XUiController
 		this.setupOptions();
 	}
 
-	// Token: 0x06006FEE RID: 28654 RVA: 0x002B62EF File Offset: 0x002B44EF
+	// Token: 0x06007013 RID: 28691 RVA: 0x002B789B File Offset: 0x002B5A9B
 	public void setupSeparator()
 	{
 		this.isSeparator = true;
@@ -156,7 +156,7 @@ public class XUiC_SandBoxOptionEntry : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06006FEF RID: 28655 RVA: 0x002B6314 File Offset: 0x002B4514
+	// Token: 0x06007014 RID: 28692 RVA: 0x002B78C0 File Offset: 0x002B5AC0
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public void setupOption(BaseSandboxOption _baseSandboxOption)
 	{
@@ -177,7 +177,7 @@ public class XUiC_SandBoxOptionEntry : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06006FF0 RID: 28656 RVA: 0x002B6387 File Offset: 0x002B4587
+	// Token: 0x06007015 RID: 28693 RVA: 0x002B7933 File Offset: 0x002B5B33
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -187,7 +187,7 @@ public class XUiC_SandBoxOptionEntry : XUiController
 		}
 	}
 
-	// Token: 0x06006FF1 RID: 28657 RVA: 0x002B63C8 File Offset: 0x002B45C8
+	// Token: 0x06007016 RID: 28694 RVA: 0x002B7974 File Offset: 0x002B5B74
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setupOptions()
 	{
@@ -226,7 +226,7 @@ public class XUiC_SandBoxOptionEntry : XUiController
 		}
 	}
 
-	// Token: 0x06006FF2 RID: 28658 RVA: 0x002B64BB File Offset: 0x002B46BB
+	// Token: 0x06007017 RID: 28695 RVA: 0x002B7A67 File Offset: 0x002B5C67
 	[XuiBindEvent("OnValueChanged", "controlCombo")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ControlCombo_OnValueChanged(XUiController _sender, XUiC_SandBoxOptionEntry.SandboxOptionValue _oldValue, XUiC_SandBoxOptionEntry.SandboxOptionValue _newValue)
@@ -239,20 +239,20 @@ public class XUiC_SandBoxOptionEntry : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06006FF3 RID: 28659 RVA: 0x002B64DC File Offset: 0x002B46DC
+	// Token: 0x06007018 RID: 28696 RVA: 0x002B7A88 File Offset: 0x002B5C88
 	public void ForceOriginalValue(XUiC_SandBoxOptionEntry.SandboxOptionValue _value)
 	{
 		this.originalValue = _value;
 	}
 
-	// Token: 0x06006FF4 RID: 28660 RVA: 0x002B64E5 File Offset: 0x002B46E5
+	// Token: 0x06007019 RID: 28697 RVA: 0x002B7A91 File Offset: 0x002B5C91
 	public void ResetToDefault(bool _storeAsOriginal)
 	{
 		SandboxOptionManager.Current.SetOptionToDefault(this.sandboxOption);
 		this.setComboBoxValue(false, _storeAsOriginal);
 	}
 
-	// Token: 0x06006FF5 RID: 28661 RVA: 0x002B6500 File Offset: 0x002B4700
+	// Token: 0x0600701A RID: 28698 RVA: 0x002B7AAC File Offset: 0x002B5CAC
 	public void ApplyChange(bool _forceChange)
 	{
 		if (this.originalValue.Equals(this.controlCombo.Value) && !_forceChange)
@@ -279,7 +279,7 @@ public class XUiC_SandBoxOptionEntry : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06006FF6 RID: 28662 RVA: 0x002B6600 File Offset: 0x002B4800
+	// Token: 0x0600701B RID: 28699 RVA: 0x002B7BAC File Offset: 0x002B5DAC
 	public void SetComboBoxIndex(int _index)
 	{
 		if (this.controlCombo.Elements.Count > _index)
@@ -295,7 +295,7 @@ public class XUiC_SandBoxOptionEntry : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06006FF7 RID: 28663 RVA: 0x002B665C File Offset: 0x002B485C
+	// Token: 0x0600701C RID: 28700 RVA: 0x002B7C08 File Offset: 0x002B5E08
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setComboBoxValue(bool _useCurrent, bool _storeAsOriginal)
 	{
@@ -390,7 +390,7 @@ public class XUiC_SandBoxOptionEntry : XUiController
 		}
 		catch (Exception ex)
 		{
-			Log.Exception(ex);
+			Log.Exception(ex, "Failed to set combo box value", "Engine.XUi", new SdtdErrorCodes?(SdtdErrorCodes.XUiComboBoxError));
 		}
 		if (!_useCurrent && _storeAsOriginal)
 		{
@@ -404,7 +404,7 @@ public class XUiC_SandBoxOptionEntry : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06006FF8 RID: 28664 RVA: 0x002B691C File Offset: 0x002B4B1C
+	// Token: 0x0600701D RID: 28701 RVA: 0x002B7EDC File Offset: 0x002B60DC
 	[XuiXmlBinding("option_default")]
 	public bool IsDefaultValue()
 	{
@@ -438,54 +438,54 @@ public class XUiC_SandBoxOptionEntry : XUiController
 		return flag;
 	}
 
-	// Token: 0x040054E5 RID: 21733
+	// Token: 0x040054FA RID: 21754
 	[XuiBindComponent(true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxList<XUiC_SandBoxOptionEntry.SandboxOptionValue> controlCombo;
 
-	// Token: 0x040054E6 RID: 21734
+	// Token: 0x040054FB RID: 21755
 	public string CategoryName;
 
-	// Token: 0x040054E7 RID: 21735
+	// Token: 0x040054FC RID: 21756
 	[PublicizedFrom(EAccessModifier.Private)]
 	public global::SandboxOptions.SandboxOptions sandboxOption = global::SandboxOptions.SandboxOptions.Max;
 
-	// Token: 0x040054E8 RID: 21736
+	// Token: 0x040054FD RID: 21757
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BaseSandboxOption.OptionTypes valueType;
 
-	// Token: 0x040054EA RID: 21738
+	// Token: 0x040054FF RID: 21759
 	public Action<XUiC_SandBoxOptionEntry, global::SandboxOptions.SandboxOptions> OnValueChanged;
 
-	// Token: 0x040054EB RID: 21739
+	// Token: 0x04005500 RID: 21760
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SandBoxOptionEntry.SandboxOptionValue originalValue;
 
-	// Token: 0x040054EC RID: 21740
+	// Token: 0x04005501 RID: 21761
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isSeparator;
 
-	// Token: 0x02000E51 RID: 3665
+	// Token: 0x02000E53 RID: 3667
 	public enum EOptionValueType
 	{
-		// Token: 0x040054EE RID: 21742
+		// Token: 0x04005503 RID: 21763
 		Null,
-		// Token: 0x040054EF RID: 21743
+		// Token: 0x04005504 RID: 21764
 		Custom,
-		// Token: 0x040054F0 RID: 21744
+		// Token: 0x04005505 RID: 21765
 		Any,
-		// Token: 0x040054F1 RID: 21745
+		// Token: 0x04005506 RID: 21766
 		Int,
-		// Token: 0x040054F2 RID: 21746
+		// Token: 0x04005507 RID: 21767
 		Float,
-		// Token: 0x040054F3 RID: 21747
+		// Token: 0x04005508 RID: 21768
 		String
 	}
 
-	// Token: 0x02000E52 RID: 3666
+	// Token: 0x02000E54 RID: 3668
 	public readonly struct SandboxOptionValue : IEquatable<XUiC_SandBoxOptionEntry.SandboxOptionValue>
 	{
-		// Token: 0x06006FFA RID: 28666 RVA: 0x002B6A25 File Offset: 0x002B4C25
+		// Token: 0x0600701F RID: 28703 RVA: 0x002B7FE5 File Offset: 0x002B61E5
 		public SandboxOptionValue(XUiC_SandBoxOptionEntry.EOptionValueType _type, string _displayName)
 		{
 			this.Type = _type;
@@ -495,7 +495,7 @@ public class XUiC_SandBoxOptionEntry : XUiController
 			this.DisplayName = _displayName;
 		}
 
-		// Token: 0x06006FFB RID: 28667 RVA: 0x002B6A4E File Offset: 0x002B4C4E
+		// Token: 0x06007020 RID: 28704 RVA: 0x002B800E File Offset: 0x002B620E
 		public SandboxOptionValue(int _intValue, string _displayName)
 		{
 			this.Type = XUiC_SandBoxOptionEntry.EOptionValueType.Int;
@@ -505,7 +505,7 @@ public class XUiC_SandBoxOptionEntry : XUiController
 			this.DisplayName = _displayName;
 		}
 
-		// Token: 0x06006FFC RID: 28668 RVA: 0x002B6A77 File Offset: 0x002B4C77
+		// Token: 0x06007021 RID: 28705 RVA: 0x002B8037 File Offset: 0x002B6237
 		public SandboxOptionValue(float _floatValue, string _displayName)
 		{
 			this.Type = XUiC_SandBoxOptionEntry.EOptionValueType.Float;
@@ -515,7 +515,7 @@ public class XUiC_SandBoxOptionEntry : XUiController
 			this.DisplayName = _displayName;
 		}
 
-		// Token: 0x06006FFD RID: 28669 RVA: 0x002B6A9C File Offset: 0x002B4C9C
+		// Token: 0x06007022 RID: 28706 RVA: 0x002B805C File Offset: 0x002B625C
 		public SandboxOptionValue(string _stringValue, string _displayName)
 		{
 			this.Type = XUiC_SandBoxOptionEntry.EOptionValueType.String;
@@ -525,13 +525,13 @@ public class XUiC_SandBoxOptionEntry : XUiController
 			this.DisplayName = _displayName;
 		}
 
-		// Token: 0x06006FFE RID: 28670 RVA: 0x002B6AC5 File Offset: 0x002B4CC5
+		// Token: 0x06007023 RID: 28707 RVA: 0x002B8085 File Offset: 0x002B6285
 		public override string ToString()
 		{
 			return this.DisplayName;
 		}
 
-		// Token: 0x06006FFF RID: 28671 RVA: 0x002B6AD0 File Offset: 0x002B4CD0
+		// Token: 0x06007024 RID: 28708 RVA: 0x002B8090 File Offset: 0x002B6290
 		public bool Equals(XUiC_SandBoxOptionEntry.SandboxOptionValue _other)
 		{
 			if (this.Type != _other.Type)
@@ -563,7 +563,7 @@ public class XUiC_SandBoxOptionEntry : XUiController
 			return flag;
 		}
 
-		// Token: 0x06007000 RID: 28672 RVA: 0x002B6B58 File Offset: 0x002B4D58
+		// Token: 0x06007025 RID: 28709 RVA: 0x002B8118 File Offset: 0x002B6318
 		public override bool Equals(object _obj)
 		{
 			if (_obj is XUiC_SandBoxOptionEntry.SandboxOptionValue)
@@ -574,25 +574,25 @@ public class XUiC_SandBoxOptionEntry : XUiController
 			return false;
 		}
 
-		// Token: 0x06007001 RID: 28673 RVA: 0x002B6B80 File Offset: 0x002B4D80
+		// Token: 0x06007026 RID: 28710 RVA: 0x002B8140 File Offset: 0x002B6340
 		public override int GetHashCode()
 		{
 			return (int)((((((this.Type * (XUiC_SandBoxOptionEntry.EOptionValueType)397) ^ (XUiC_SandBoxOptionEntry.EOptionValueType)this.IntValue) * (XUiC_SandBoxOptionEntry.EOptionValueType)397) ^ (XUiC_SandBoxOptionEntry.EOptionValueType)((this.StringValue != null) ? this.StringValue.GetHashCode() : 0)) * (XUiC_SandBoxOptionEntry.EOptionValueType)397) ^ (XUiC_SandBoxOptionEntry.EOptionValueType)((this.DisplayName != null) ? this.DisplayName.GetHashCode() : 0));
 		}
 
-		// Token: 0x040054F4 RID: 21748
+		// Token: 0x04005509 RID: 21769
 		public readonly XUiC_SandBoxOptionEntry.EOptionValueType Type;
 
-		// Token: 0x040054F5 RID: 21749
+		// Token: 0x0400550A RID: 21770
 		public readonly int IntValue;
 
-		// Token: 0x040054F6 RID: 21750
+		// Token: 0x0400550B RID: 21771
 		public readonly float FloatValue;
 
-		// Token: 0x040054F7 RID: 21751
+		// Token: 0x0400550C RID: 21772
 		public readonly string StringValue;
 
-		// Token: 0x040054F8 RID: 21752
+		// Token: 0x0400550D RID: 21773
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly string DisplayName;
 	}

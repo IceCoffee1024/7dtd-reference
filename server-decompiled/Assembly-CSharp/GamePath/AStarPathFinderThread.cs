@@ -5,34 +5,34 @@ using UnityEngine;
 
 namespace GamePath
 {
-	// Token: 0x02001932 RID: 6450
+	// Token: 0x02001944 RID: 6468
 	public class AStarPathFinderThread : PathFinderThread
 	{
-		// Token: 0x0600C699 RID: 50841 RVA: 0x0048DF6A File Offset: 0x0048C16A
+		// Token: 0x0600C709 RID: 50953 RVA: 0x0049124E File Offset: 0x0048F44E
 		public AStarPathFinderThread()
 		{
 			PathFinderThread.Instance = this;
 		}
 
-		// Token: 0x0600C69A RID: 50842 RVA: 0x0048DF9A File Offset: 0x0048C19A
+		// Token: 0x0600C70A RID: 50954 RVA: 0x0049127E File Offset: 0x0048F47E
 		public override int GetFinishedCount()
 		{
 			return this.finishedPaths.Count;
 		}
 
-		// Token: 0x0600C69B RID: 50843 RVA: 0x0048DFA7 File Offset: 0x0048C1A7
+		// Token: 0x0600C70B RID: 50955 RVA: 0x0049128B File Offset: 0x0048F48B
 		public override int GetQueueCount()
 		{
 			return this.entityWaitQueue.list.Count;
 		}
 
-		// Token: 0x0600C69C RID: 50844 RVA: 0x0048DFBC File Offset: 0x0048C1BC
+		// Token: 0x0600C70C RID: 50956 RVA: 0x004912A0 File Offset: 0x0048F4A0
 		public override void StartWorkerThreads()
 		{
 			this.threadInfo = ThreadManager.StartThread("Pathfinder", null, new ThreadManager.ThreadFunctionLoopDelegate(this.thread_Pathfinder), null, null, null, false, false);
 		}
 
-		// Token: 0x0600C69D RID: 50845 RVA: 0x0048DFEC File Offset: 0x0048C1EC
+		// Token: 0x0600C70D RID: 50957 RVA: 0x004912D0 File Offset: 0x0048F4D0
 		public override void Cleanup()
 		{
 			this.threadInfo.RequestTermination();
@@ -44,7 +44,7 @@ namespace GamePath
 			this.writerThreadWaitHandle = null;
 		}
 
-		// Token: 0x0600C69E RID: 50846 RVA: 0x0048E044 File Offset: 0x0048C244
+		// Token: 0x0600C70E RID: 50958 RVA: 0x00491328 File Offset: 0x0048F528
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public int thread_Pathfinder(ThreadManager.ThreadInfo _threadInfo)
 		{
@@ -95,7 +95,7 @@ namespace GamePath
 			return -1;
 		}
 
-		// Token: 0x0600C69F RID: 50847 RVA: 0x0048E1B0 File Offset: 0x0048C3B0
+		// Token: 0x0600C70F RID: 50959 RVA: 0x00491494 File Offset: 0x0048F694
 		public override bool IsCalculatingPath(int _entityId)
 		{
 			Dictionary<int, PathInfo> dictionary = this.finishedPaths;
@@ -107,7 +107,7 @@ namespace GamePath
 			return flag2;
 		}
 
-		// Token: 0x0600C6A0 RID: 50848 RVA: 0x0048E1F8 File Offset: 0x0048C3F8
+		// Token: 0x0600C710 RID: 50960 RVA: 0x004914DC File Offset: 0x0048F6DC
 		public override void FindPath(EntityAlive _entity, Vector3 _target, float _speed, bool _canBreak, EAIBase _aiTask)
 		{
 			Dictionary<int, PathInfo> dictionary = this.finishedPaths;
@@ -122,7 +122,7 @@ namespace GamePath
 			this.writerThreadWaitHandle.Set();
 		}
 
-		// Token: 0x0600C6A1 RID: 50849 RVA: 0x0048E284 File Offset: 0x0048C484
+		// Token: 0x0600C711 RID: 50961 RVA: 0x00491568 File Offset: 0x0048F768
 		public override PathInfo GetPath(int _entityId)
 		{
 			Dictionary<int, PathInfo> dictionary = this.finishedPaths;
@@ -138,7 +138,7 @@ namespace GamePath
 			return null;
 		}
 
-		// Token: 0x0600C6A2 RID: 50850 RVA: 0x0048E2EC File Offset: 0x0048C4EC
+		// Token: 0x0600C712 RID: 50962 RVA: 0x004915D0 File Offset: 0x0048F7D0
 		public override void RemovePathsFor(int _entityId)
 		{
 			Dictionary<int, PathInfo> dictionary = this.finishedPaths;
@@ -152,19 +152,19 @@ namespace GamePath
 			}
 		}
 
-		// Token: 0x040095F9 RID: 38393
+		// Token: 0x04009664 RID: 38500
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ThreadManager.ThreadInfo threadInfo;
 
-		// Token: 0x040095FA RID: 38394
+		// Token: 0x04009665 RID: 38501
 		[PublicizedFrom(EAccessModifier.Private)]
 		public AutoResetEvent writerThreadWaitHandle = new AutoResetEvent(false);
 
-		// Token: 0x040095FB RID: 38395
+		// Token: 0x04009666 RID: 38502
 		[PublicizedFrom(EAccessModifier.Private)]
 		public HashSetList<int> entityWaitQueue = new HashSetList<int>();
 
-		// Token: 0x040095FC RID: 38396
+		// Token: 0x04009667 RID: 38503
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Dictionary<int, PathInfo> finishedPaths = new Dictionary<int, PathInfo>();
 	}

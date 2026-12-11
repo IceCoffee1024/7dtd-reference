@@ -6,11 +6,11 @@ using System.Runtime.CompilerServices;
 using Platform;
 using UnityEngine;
 
-// Token: 0x02000CC3 RID: 3267
+// Token: 0x02000CC4 RID: 3268
 public class VehicleManager
 {
-	// Token: 0x17000A78 RID: 2680
-	// (get) Token: 0x060063B2 RID: 25522 RVA: 0x00275BE9 File Offset: 0x00273DE9
+	// Token: 0x17000A79 RID: 2681
+	// (get) Token: 0x060063D3 RID: 25555 RVA: 0x00276F69 File Offset: 0x00275169
 	public static VehicleManager Instance
 	{
 		get
@@ -19,20 +19,20 @@ public class VehicleManager
 		}
 	}
 
-	// Token: 0x060063B3 RID: 25523 RVA: 0x00275BF0 File Offset: 0x00273DF0
+	// Token: 0x060063D4 RID: 25556 RVA: 0x00276F70 File Offset: 0x00275170
 	public VehicleManager()
 	{
 		this.vehiclesList = new List<EntityCreationData>();
 	}
 
-	// Token: 0x060063B4 RID: 25524 RVA: 0x00275C24 File Offset: 0x00273E24
+	// Token: 0x060063D5 RID: 25557 RVA: 0x00276FA4 File Offset: 0x002751A4
 	public static void Init()
 	{
 		VehicleManager.instance = new VehicleManager();
 		VehicleManager.instance.Load();
 	}
 
-	// Token: 0x060063B5 RID: 25525 RVA: 0x00275C3A File Offset: 0x00273E3A
+	// Token: 0x060063D6 RID: 25558 RVA: 0x00276FBA File Offset: 0x002751BA
 	public void AddTrackedVehicle(EntityVehicle _vehicle)
 	{
 		if (!_vehicle)
@@ -47,7 +47,7 @@ public class VehicleManager
 		}
 	}
 
-	// Token: 0x060063B6 RID: 25526 RVA: 0x00275C70 File Offset: 0x00273E70
+	// Token: 0x060063D7 RID: 25559 RVA: 0x00276FF0 File Offset: 0x002751F0
 	public void RemoveTrackedVehicle(EntityVehicle _vehicle, EnumRemoveEntityReason _reason)
 	{
 		VehicleManager.VMLog("RemoveTrackedVehicle {0}, {1}", new object[] { _vehicle, _reason });
@@ -61,14 +61,14 @@ public class VehicleManager
 		this.UpdateVehicleWaypoints();
 	}
 
-	// Token: 0x060063B7 RID: 25527 RVA: 0x00275CF0 File Offset: 0x00273EF0
+	// Token: 0x060063D8 RID: 25560 RVA: 0x00277070 File Offset: 0x00275270
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TriggerSave()
 	{
 		this.saveTime = Mathf.Min(this.saveTime, 10f);
 	}
 
-	// Token: 0x060063B8 RID: 25528 RVA: 0x00275D08 File Offset: 0x00273F08
+	// Token: 0x060063D9 RID: 25561 RVA: 0x00277088 File Offset: 0x00275288
 	public void Update()
 	{
 		if (!SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -118,7 +118,7 @@ public class VehicleManager
 			array[num2] = ((ownerId != null) ? ownerId.CombinedString : null);
 			Log.Warning(text, array);
 			this.vehiclesUnloaded.RemoveAt(i);
-			IL_02A5:
+			IL_029B:
 			i--;
 			continue;
 			IL_0135:
@@ -158,17 +158,12 @@ public class VehicleManager
 				}
 				else
 				{
-					Log.Error("VehicleManager load failed #{0}, id {1}, {2}", new object[]
-					{
-						i,
-						entityCreationData.id,
-						EntityClass.GetEntityClassName(entityCreationData.entityClass)
-					});
+					Log.Error(string.Format("VehicleManager load failed #{0}, id {1}, {2}", i, entityCreationData.id, EntityClass.GetEntityClassName(entityCreationData.entityClass)));
 				}
 				this.vehiclesUnloaded.RemoveAt(i);
-				goto IL_02A5;
+				goto IL_029B;
 			}
-			goto IL_02A5;
+			goto IL_029B;
 		}
 		if (num > 0)
 		{
@@ -182,7 +177,7 @@ public class VehicleManager
 		}
 	}
 
-	// Token: 0x060063B9 RID: 25529 RVA: 0x00276028 File Offset: 0x00274228
+	// Token: 0x060063DA RID: 25562 RVA: 0x002773A0 File Offset: 0x002755A0
 	public void PhysicsWakeNear(Vector3 pos)
 	{
 		for (int i = 0; i < this.vehiclesActive.Count; i++)
@@ -195,7 +190,7 @@ public class VehicleManager
 		}
 	}
 
-	// Token: 0x060063BA RID: 25530 RVA: 0x00276088 File Offset: 0x00274288
+	// Token: 0x060063DB RID: 25563 RVA: 0x00277400 File Offset: 0x00275600
 	public void RemoveAllVehiclesFromMap()
 	{
 		for (int i = 0; i < this.vehiclesActive.Count; i++)
@@ -204,7 +199,7 @@ public class VehicleManager
 		}
 	}
 
-	// Token: 0x060063BB RID: 25531 RVA: 0x002760C8 File Offset: 0x002742C8
+	// Token: 0x060063DC RID: 25564 RVA: 0x00277440 File Offset: 0x00275640
 	public void RemoveUnloadedVehicle(int id)
 	{
 		EntityCreationData entityCreationData = null;
@@ -224,7 +219,7 @@ public class VehicleManager
 		}
 	}
 
-	// Token: 0x060063BC RID: 25532 RVA: 0x00276140 File Offset: 0x00274340
+	// Token: 0x060063DD RID: 25565 RVA: 0x002774B8 File Offset: 0x002756B8
 	public void UpdateVehicleWaypoints()
 	{
 		foreach (EntityPlayer entityPlayer in GameManager.Instance.World.GetPlayers())
@@ -233,7 +228,7 @@ public class VehicleManager
 		}
 	}
 
-	// Token: 0x060063BD RID: 25533 RVA: 0x002761A4 File Offset: 0x002743A4
+	// Token: 0x060063DE RID: 25566 RVA: 0x0027751C File Offset: 0x0027571C
 	public void UpdateVehicleWaypointsForPlayer(int entityId)
 	{
 		this.GetVehiclesECDList();
@@ -254,7 +249,7 @@ public class VehicleManager
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendPackage(NetPackageManager.GetPackage<NetPackageEntityWaypointList>().Setup(eWayPointListType.Vehicle, list), false, entityId, -1, -1, null, 192, false);
 	}
 
-	// Token: 0x060063BE RID: 25534 RVA: 0x00276280 File Offset: 0x00274480
+	// Token: 0x060063DF RID: 25567 RVA: 0x002775F8 File Offset: 0x002757F8
 	public static void Cleanup()
 	{
 		if (VehicleManager.instance != null)
@@ -263,7 +258,7 @@ public class VehicleManager
 		}
 	}
 
-	// Token: 0x060063BF RID: 25535 RVA: 0x00276293 File Offset: 0x00274493
+	// Token: 0x060063E0 RID: 25568 RVA: 0x0027760B File Offset: 0x0027580B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SaveAndClear()
 	{
@@ -275,7 +270,7 @@ public class VehicleManager
 		VehicleManager.instance = null;
 	}
 
-	// Token: 0x060063C0 RID: 25536 RVA: 0x002762C3 File Offset: 0x002744C3
+	// Token: 0x060063E1 RID: 25569 RVA: 0x0027763B File Offset: 0x0027583B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void WaitOnSave()
 	{
@@ -286,7 +281,7 @@ public class VehicleManager
 		}
 	}
 
-	// Token: 0x060063C1 RID: 25537 RVA: 0x002762E4 File Offset: 0x002744E4
+	// Token: 0x060063E2 RID: 25570 RVA: 0x0027765C File Offset: 0x0027585C
 	public void Load()
 	{
 		string text = string.Format("{0}/{1}", GameIO.GetSaveGameDir(), "vehicles.dat");
@@ -326,7 +321,7 @@ public class VehicleManager
 		}
 	}
 
-	// Token: 0x060063C2 RID: 25538 RVA: 0x00276414 File Offset: 0x00274614
+	// Token: 0x060063E3 RID: 25571 RVA: 0x0027778C File Offset: 0x0027598C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Save()
 	{
@@ -348,7 +343,7 @@ public class VehicleManager
 		}
 	}
 
-	// Token: 0x060063C3 RID: 25539 RVA: 0x002764F8 File Offset: 0x002746F8
+	// Token: 0x060063E4 RID: 25572 RVA: 0x00277870 File Offset: 0x00275A70
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int SaveThread(ThreadManager.ThreadInfo _threadInfo)
 	{
@@ -365,7 +360,7 @@ public class VehicleManager
 		return -1;
 	}
 
-	// Token: 0x060063C4 RID: 25540 RVA: 0x00276584 File Offset: 0x00274784
+	// Token: 0x060063E5 RID: 25573 RVA: 0x002778FC File Offset: 0x00275AFC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void read(PooledBinaryReader _br)
 	{
@@ -397,7 +392,7 @@ public class VehicleManager
 		}
 	}
 
-	// Token: 0x060063C5 RID: 25541 RVA: 0x00276664 File Offset: 0x00274864
+	// Token: 0x060063E6 RID: 25574 RVA: 0x002779DC File Offset: 0x00275BDC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void write(PooledBinaryWriter _bw)
 	{
@@ -423,7 +418,7 @@ public class VehicleManager
 		}
 	}
 
-	// Token: 0x060063C6 RID: 25542 RVA: 0x00276724 File Offset: 0x00274924
+	// Token: 0x060063E7 RID: 25575 RVA: 0x00277A9C File Offset: 0x00275C9C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<EntityCreationData> GetVehiclesECDList()
 	{
@@ -439,7 +434,7 @@ public class VehicleManager
 		return this.vehiclesList;
 	}
 
-	// Token: 0x060063C7 RID: 25543 RVA: 0x002767A4 File Offset: 0x002749A4
+	// Token: 0x060063E8 RID: 25576 RVA: 0x00277B1C File Offset: 0x00275D1C
 	[return: TupleElementNames(new string[] { "entityId", "position" })]
 	public List<ValueTuple<int, Vector3>> GetVehiclePositionsList()
 	{
@@ -455,7 +450,7 @@ public class VehicleManager
 		return list;
 	}
 
-	// Token: 0x060063C8 RID: 25544 RVA: 0x0027683E File Offset: 0x00274A3E
+	// Token: 0x060063E9 RID: 25577 RVA: 0x00277BB6 File Offset: 0x00275DB6
 	public static int GetServerVehicleCount()
 	{
 		if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -465,7 +460,7 @@ public class VehicleManager
 		return VehicleManager.serverVehicleCount;
 	}
 
-	// Token: 0x060063C9 RID: 25545 RVA: 0x00276871 File Offset: 0x00274A71
+	// Token: 0x060063EA RID: 25578 RVA: 0x00277BE9 File Offset: 0x00275DE9
 	public static void SetServerVehicleCount(int count)
 	{
 		if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -475,13 +470,13 @@ public class VehicleManager
 		VehicleManager.serverVehicleCount = count;
 	}
 
-	// Token: 0x060063CA RID: 25546 RVA: 0x00276886 File Offset: 0x00274A86
+	// Token: 0x060063EB RID: 25579 RVA: 0x00277BFE File Offset: 0x00275DFE
 	public static bool CanAddMoreVehicles()
 	{
 		return !(DeviceFlag.XBoxSeriesS | DeviceFlag.XBoxSeriesX | DeviceFlag.PS5).IsCurrent() || VehicleManager.GetServerVehicleCount() < 500;
 	}
 
-	// Token: 0x060063CB RID: 25547 RVA: 0x002768A0 File Offset: 0x00274AA0
+	// Token: 0x060063EC RID: 25580 RVA: 0x00277C18 File Offset: 0x00275E18
 	[Conditional("DEBUG_VEHICLEMAN")]
 	public static void VMLog(string _format = "", params object[] _args)
 	{
@@ -490,47 +485,47 @@ public class VehicleManager
 		Log.Out(_format, _args);
 	}
 
-	// Token: 0x04004DDC RID: 19932
+	// Token: 0x04004DEF RID: 19951
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cVersion = 1;
 
-	// Token: 0x04004DDD RID: 19933
+	// Token: 0x04004DF0 RID: 19952
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cSaveTime = 120f;
 
-	// Token: 0x04004DDE RID: 19934
+	// Token: 0x04004DF1 RID: 19953
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cChangeSaveDelay = 10f;
 
-	// Token: 0x04004DDF RID: 19935
+	// Token: 0x04004DF2 RID: 19954
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cMaxVehicles = 500;
 
-	// Token: 0x04004DE0 RID: 19936
+	// Token: 0x04004DF3 RID: 19955
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int serverVehicleCount;
 
-	// Token: 0x04004DE1 RID: 19937
+	// Token: 0x04004DF4 RID: 19956
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<EntityVehicle> vehiclesActive = new List<EntityVehicle>();
 
-	// Token: 0x04004DE2 RID: 19938
+	// Token: 0x04004DF5 RID: 19957
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<EntityCreationData> vehiclesUnloaded = new List<EntityCreationData>();
 
-	// Token: 0x04004DE3 RID: 19939
+	// Token: 0x04004DF6 RID: 19958
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float saveTime = 120f;
 
-	// Token: 0x04004DE4 RID: 19940
+	// Token: 0x04004DF7 RID: 19959
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ThreadManager.ThreadInfo saveThread;
 
-	// Token: 0x04004DE5 RID: 19941
+	// Token: 0x04004DF8 RID: 19960
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static VehicleManager instance;
 
-	// Token: 0x04004DE6 RID: 19942
+	// Token: 0x04004DF9 RID: 19961
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<EntityCreationData> vehiclesList;
 }

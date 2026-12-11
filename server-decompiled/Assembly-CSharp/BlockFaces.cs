@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020013DA RID: 5082
+// Token: 0x020013DF RID: 5087
 public static class BlockFaces
 {
-	// Token: 0x06009FA1 RID: 40865 RVA: 0x003C44E0 File Offset: 0x003C26E0
+	// Token: 0x06009FDA RID: 40922 RVA: 0x003C6A30 File Offset: 0x003C4C30
 	public static BlockFace CharToFace(char c)
 	{
 		if (c <= 'W')
@@ -79,7 +79,7 @@ public static class BlockFaces
 		return BlockFace.Top;
 	}
 
-	// Token: 0x06009FA2 RID: 40866 RVA: 0x003C4570 File Offset: 0x003C2770
+	// Token: 0x06009FDB RID: 40923 RVA: 0x003C6AC0 File Offset: 0x003C4CC0
 	public static BlockFace RotateFace(this BlockFace face, int rotation)
 	{
 		Vector3 vector = Vector3.zero;
@@ -132,7 +132,7 @@ public static class BlockFaces
 		return face;
 	}
 
-	// Token: 0x06009FA3 RID: 40867 RVA: 0x003C463C File Offset: 0x003C283C
+	// Token: 0x06009FDC RID: 40924 RVA: 0x003C6B8C File Offset: 0x003C4D8C
 	public static Vector3 GetNormal(this BlockFace face)
 	{
 		Vector3 vector;

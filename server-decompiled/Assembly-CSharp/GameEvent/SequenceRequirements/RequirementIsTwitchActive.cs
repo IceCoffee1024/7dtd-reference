@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceRequirements
 {
-	// Token: 0x02001999 RID: 6553
+	// Token: 0x020019AB RID: 6571
 	[Preserve]
 	public class RequirementIsTwitchActive : BaseRequirement
 	{
-		// Token: 0x0600C9A2 RID: 51618 RVA: 0x0049969C File Offset: 0x0049789C
+		// Token: 0x0600CA12 RID: 51730 RVA: 0x0049C978 File Offset: 0x0049AB78
 		public override bool CanPerform(Entity target)
 		{
 			EntityPlayer entityPlayer = target as EntityPlayer;
@@ -22,7 +22,7 @@ namespace GameEvent.SequenceRequirements
 			return !entityPlayer.TwitchEnabled;
 		}
 
-		// Token: 0x0600C9A3 RID: 51619 RVA: 0x004996CD File Offset: 0x004978CD
+		// Token: 0x0600CA13 RID: 51731 RVA: 0x0049C9A9 File Offset: 0x0049ABA9
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseRequirement CloneChildSettings()
 		{

@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x02000C53 RID: 3155
+// Token: 0x02000C54 RID: 3156
 public class ThreadProcessingPool
 {
-	// Token: 0x170009DA RID: 2522
-	// (get) Token: 0x06005F79 RID: 24441 RVA: 0x0025F1EC File Offset: 0x0025D3EC
+	// Token: 0x170009DB RID: 2523
+	// (get) Token: 0x06005F9A RID: 24474 RVA: 0x00260570 File Offset: 0x0025E770
 	public int Count
 	{
 		get
@@ -20,7 +20,7 @@ public class ThreadProcessingPool
 		}
 	}
 
-	// Token: 0x06005F7A RID: 24442 RVA: 0x0025F234 File Offset: 0x0025D434
+	// Token: 0x06005F9B RID: 24475 RVA: 0x002605B8 File Offset: 0x0025E7B8
 	public ThreadProcessingPool(int initialCapacity, int initialCount)
 	{
 		this._poolLock = new object();
@@ -31,7 +31,7 @@ public class ThreadProcessingPool
 		}
 	}
 
-	// Token: 0x06005F7B RID: 24443 RVA: 0x0025F27C File Offset: 0x0025D47C
+	// Token: 0x06005F9C RID: 24476 RVA: 0x00260600 File Offset: 0x0025E800
 	public ThreadProcessing GetObject(List<ThreadInfoParam> _JobList)
 	{
 		object poolLock = this._poolLock;
@@ -53,7 +53,7 @@ public class ThreadProcessingPool
 		return threadProcessing;
 	}
 
-	// Token: 0x06005F7C RID: 24444 RVA: 0x0025F308 File Offset: 0x0025D508
+	// Token: 0x06005F9D RID: 24477 RVA: 0x0026068C File Offset: 0x0025E88C
 	public void ReturnObject(ThreadProcessing item)
 	{
 		if (item == null)
@@ -71,11 +71,11 @@ public class ThreadProcessingPool
 		}
 	}
 
-	// Token: 0x04004B13 RID: 19219
+	// Token: 0x04004B26 RID: 19238
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<ThreadProcessing> pool;
 
-	// Token: 0x04004B14 RID: 19220
+	// Token: 0x04004B27 RID: 19239
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly object _poolLock;
 }

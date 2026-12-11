@@ -1,14 +1,14 @@
 ﻿using System;
 
-// Token: 0x02000AF8 RID: 2808
+// Token: 0x02000AFA RID: 2810
 public class BiomeSpawningClass
 {
-	// Token: 0x0600535E RID: 21342 RVA: 0x0020099D File Offset: 0x001FEB9D
+	// Token: 0x06005381 RID: 21377 RVA: 0x002014B5 File Offset: 0x001FF6B5
 	public static void Cleanup()
 	{
 		BiomeSpawningClass.list.Clear();
 	}
 
-	// Token: 0x04004130 RID: 16688
+	// Token: 0x04004144 RID: 16708
 	public static DictionarySave<string, BiomeSpawnEntityGroupList> list = new DictionarySave<string, BiomeSpawnEntityGroupList>();
 }

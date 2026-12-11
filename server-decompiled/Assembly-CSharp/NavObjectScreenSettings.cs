@@ -4,7 +4,7 @@ using UnityEngine;
 // Token: 0x02000762 RID: 1890
 public class NavObjectScreenSettings : NavObjectSettings
 {
-	// Token: 0x0600384E RID: 14414 RVA: 0x001716F4 File Offset: 0x0016F8F4
+	// Token: 0x06003869 RID: 14441 RVA: 0x00171E6C File Offset: 0x0017006C
 	public override void Init()
 	{
 		base.Init();
@@ -24,67 +24,67 @@ public class NavObjectScreenSettings : NavObjectSettings
 		this.FadeEndDistance = (this.MaxDistance - this.MinDistance) * this.FadePercent;
 	}
 
-	// Token: 0x04002E29 RID: 11817
+	// Token: 0x04002E37 RID: 11831
 	public NavObjectScreenSettings.ShowTextTypes ShowTextType;
 
-	// Token: 0x04002E2A RID: 11818
+	// Token: 0x04002E38 RID: 11832
 	public int FontSize = 24;
 
-	// Token: 0x04002E2B RID: 11819
+	// Token: 0x04002E39 RID: 11833
 	public Color FontColor = Color.white;
 
-	// Token: 0x04002E2C RID: 11820
+	// Token: 0x04002E3A RID: 11834
 	public float SpriteSize = 32f;
 
-	// Token: 0x04002E2D RID: 11821
+	// Token: 0x04002E3B RID: 11835
 	public float FadePercent = 0.9f;
 
-	// Token: 0x04002E2E RID: 11822
+	// Token: 0x04002E3C RID: 11836
 	public float FadeEndDistance;
 
-	// Token: 0x04002E2F RID: 11823
+	// Token: 0x04002E3D RID: 11837
 	public bool ShowOffScreen;
 
-	// Token: 0x04002E30 RID: 11824
+	// Token: 0x04002E3E RID: 11838
 	public bool UseHeadOffset;
 
-	// Token: 0x04002E31 RID: 11825
+	// Token: 0x04002E3F RID: 11839
 	public NavObjectScreenSettings.SpriteFillTypes SpriteFillType;
 
-	// Token: 0x04002E32 RID: 11826
+	// Token: 0x04002E40 RID: 11840
 	public string SpriteFillName;
 
-	// Token: 0x04002E33 RID: 11827
+	// Token: 0x04002E41 RID: 11841
 	public Color SpriteFillColor = Color.white;
 
-	// Token: 0x04002E34 RID: 11828
+	// Token: 0x04002E42 RID: 11842
 	public string SubSpriteName;
 
-	// Token: 0x04002E35 RID: 11829
+	// Token: 0x04002E43 RID: 11843
 	public Vector2 SubSpriteOffset;
 
-	// Token: 0x04002E36 RID: 11830
+	// Token: 0x04002E44 RID: 11844
 	public float SubSpriteSize = 16f;
 
 	// Token: 0x02000763 RID: 1891
 	public enum ShowTextTypes
 	{
-		// Token: 0x04002E38 RID: 11832
+		// Token: 0x04002E46 RID: 11846
 		None,
-		// Token: 0x04002E39 RID: 11833
+		// Token: 0x04002E47 RID: 11847
 		Distance,
-		// Token: 0x04002E3A RID: 11834
+		// Token: 0x04002E48 RID: 11848
 		Name,
-		// Token: 0x04002E3B RID: 11835
+		// Token: 0x04002E49 RID: 11849
 		SpawnName
 	}
 
 	// Token: 0x02000764 RID: 1892
 	public enum SpriteFillTypes
 	{
-		// Token: 0x04002E3D RID: 11837
+		// Token: 0x04002E4B RID: 11851
 		None,
-		// Token: 0x04002E3E RID: 11838
+		// Token: 0x04002E4C RID: 11852
 		Health
 	}
 }

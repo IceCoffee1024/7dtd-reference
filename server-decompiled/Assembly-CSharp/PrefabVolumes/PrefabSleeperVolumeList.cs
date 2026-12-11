@@ -6,17 +6,17 @@ using System.Text;
 
 namespace PrefabVolumes
 {
-	// Token: 0x0200190B RID: 6411
+	// Token: 0x0200191D RID: 6429
 	public class PrefabSleeperVolumeList : PrefabVolumeListAbs<PrefabSleeperVolumeList, PrefabSleeperVolume>
 	{
-		// Token: 0x0600C57B RID: 50555 RVA: 0x004895E1 File Offset: 0x004877E1
+		// Token: 0x0600C5EB RID: 50667 RVA: 0x0048C8C5 File Offset: 0x0048AAC5
 		public PrefabSleeperVolumeList(Prefab _owner)
 			: base(_owner)
 		{
 		}
 
-		// Token: 0x170018E2 RID: 6370
-		// (get) Token: 0x0600C57C RID: 50556 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x170018F8 RID: 6392
+		// (get) Token: 0x0600C5EC RID: 50668 RVA: 0x00010C96 File Offset: 0x0000EE96
 		public override PrefabVolumeAbs.EVolumeType VolumeType
 		{
 			get
@@ -25,8 +25,8 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x170018E3 RID: 6371
-		// (get) Token: 0x0600C57D RID: 50557 RVA: 0x004895EA File Offset: 0x004877EA
+		// Token: 0x170018F9 RID: 6393
+		// (get) Token: 0x0600C5ED RID: 50669 RVA: 0x0048C8CE File Offset: 0x0048AACE
 		public override SelectionCategory SelectionCategory
 		{
 			[PublicizedFrom(EAccessModifier.Protected)]
@@ -36,7 +36,7 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x0600C57E RID: 50558 RVA: 0x004895F8 File Offset: 0x004877F8
+		// Token: 0x0600C5EE RID: 50670 RVA: 0x0048C8DC File Offset: 0x0048AADC
 		public override void ReadFromProperties(DynamicProperties _properties)
 		{
 			this.List.Clear();
@@ -144,7 +144,7 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x0600C57F RID: 50559 RVA: 0x004899EC File Offset: 0x00487BEC
+		// Token: 0x0600C5EF RID: 50671 RVA: 0x0048CCD0 File Offset: 0x0048AED0
 		public override void WriteToProperties(DynamicProperties _properties)
 		{
 			List<string> list = new List<string>();
@@ -245,7 +245,7 @@ namespace PrefabVolumes
 			_properties.Values.Remove("SleeperVolumeTriggeredBy");
 		}
 
-		// Token: 0x0600C580 RID: 50560 RVA: 0x00489EB0 File Offset: 0x004880B0
+		// Token: 0x0600C5F0 RID: 50672 RVA: 0x0048D194 File Offset: 0x0048B394
 		[return: TupleElementNames(new string[] { "volumeIndex", "volume", "box" })]
 		public override ValueTuple<int, PrefabVolumeAbs, SelectionBox> AddNewVolume(string _prefabInstanceName, Vector3i _bbPos, Vector3i _startPos, Vector3i _size)
 		{
@@ -258,7 +258,7 @@ namespace PrefabVolumes
 			return new ValueTuple<int, PrefabVolumeAbs, SelectionBox>(item2, item, selectionBox);
 		}
 
-		// Token: 0x0600C581 RID: 50561 RVA: 0x00489EFF File Offset: 0x004880FF
+		// Token: 0x0600C5F1 RID: 50673 RVA: 0x0048D1E3 File Offset: 0x0048B3E3
 		public override void SetVolume(PrefabInstance _prefabInstance, int _index, PrefabSleeperVolume _volumeSettings)
 		{
 			base.SetVolume(_prefabInstance, _index, _volumeSettings);
@@ -270,14 +270,14 @@ namespace PrefabVolumes
 			instance.SleeperVolumeChanged(_prefabInstance.id, _index);
 		}
 
-		// Token: 0x0600C582 RID: 50562 RVA: 0x00489F20 File Offset: 0x00488120
+		// Token: 0x0600C5F2 RID: 50674 RVA: 0x0048D204 File Offset: 0x0048B404
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override int FindWorldVolume(World _world, Vector3i _min, Vector3i _max)
 		{
 			return _world.FindSleeperVolume(_min, _max);
 		}
 
-		// Token: 0x0600C583 RID: 50563 RVA: 0x00489F2C File Offset: 0x0048812C
+		// Token: 0x0600C5F3 RID: 50675 RVA: 0x0048D210 File Offset: 0x0048B410
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override int CreateWorldVolume(int _prefabVolumeIndex, PrefabSleeperVolume _prefabVolume, Vector3i _offset, Vector3i _volumeMin, Vector3i _volumeMax, World _world, Vector3i _volumeWorldMin, Vector3i _volumeWorldMax)
 		{
@@ -287,14 +287,14 @@ namespace PrefabVolumes
 			return num;
 		}
 
-		// Token: 0x0600C584 RID: 50564 RVA: 0x00489F5E File Offset: 0x0048815E
+		// Token: 0x0600C5F4 RID: 50676 RVA: 0x0048D242 File Offset: 0x0048B442
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void AddWorldVolume(Chunk _chunk, int _volumeIndex)
 		{
 			_chunk.AddSleeperVolumeId(_volumeIndex);
 		}
 
-		// Token: 0x0600C585 RID: 50565 RVA: 0x00489F67 File Offset: 0x00488167
+		// Token: 0x0600C5F5 RID: 50677 RVA: 0x0048D24B File Offset: 0x0048B44B
 		public override void CopyVolumesIntoWorld(World _world, Chunk _chunk, Vector3i _offset)
 		{
 			base.CopyVolumesIntoWorldCommon(_world, _chunk, _offset, SleeperVolume.chunkPadding);

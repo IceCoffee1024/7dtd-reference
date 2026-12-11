@@ -6,11 +6,11 @@ using Platform;
 using Platform.XBL.Save.Storage;
 using UnityEngine;
 
-// Token: 0x020014CA RID: 5322
+// Token: 0x020014CF RID: 5327
 public class SaveInfoProvider
 {
-	// Token: 0x170013BD RID: 5053
-	// (get) Token: 0x0600A668 RID: 42600 RVA: 0x003DF864 File Offset: 0x003DDA64
+	// Token: 0x170013C3 RID: 5059
+	// (get) Token: 0x0600A6A1 RID: 42657 RVA: 0x003E1FE0 File Offset: 0x003E01E0
 	public static SaveInfoProvider Instance
 	{
 		get
@@ -23,8 +23,8 @@ public class SaveInfoProvider
 		}
 	}
 
-	// Token: 0x170013BE RID: 5054
-	// (get) Token: 0x0600A669 RID: 42601 RVA: 0x003DF87C File Offset: 0x003DDA7C
+	// Token: 0x170013C4 RID: 5060
+	// (get) Token: 0x0600A6A2 RID: 42658 RVA: 0x003E1FF8 File Offset: 0x003E01F8
 	public static bool DataLimitEnabled
 	{
 		get
@@ -33,21 +33,21 @@ public class SaveInfoProvider
 		}
 	}
 
-	// Token: 0x0600A66A RID: 42602 RVA: 0x003DF888 File Offset: 0x003DDA88
+	// Token: 0x0600A6A3 RID: 42659 RVA: 0x003E2004 File Offset: 0x003E0204
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string GetWorldEntryKey(string worldName, string fullPath)
 	{
 		return worldName.ToLowerInvariant() + "_" + GameIO.GetNormalizedPath(fullPath);
 	}
 
-	// Token: 0x0600A66B RID: 42603 RVA: 0x003DF8A0 File Offset: 0x003DDAA0
+	// Token: 0x0600A6A4 RID: 42660 RVA: 0x003E201C File Offset: 0x003E021C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string GetWorldEntryKey(string key)
 	{
 		return key.ToLowerInvariant();
 	}
 
-	// Token: 0x0600A66C RID: 42604 RVA: 0x003DF8A8 File Offset: 0x003DDAA8
+	// Token: 0x0600A6A5 RID: 42661 RVA: 0x003E2024 File Offset: 0x003E0224
 	public static string GetWorldEntryKey(string worldName, UserDataStorageType userStorageType)
 	{
 		if (string.IsNullOrEmpty(worldName))
@@ -64,15 +64,15 @@ public class SaveInfoProvider
 		return SaveInfoProvider.GetWorldEntryKey(worldName, location.FullPath);
 	}
 
-	// Token: 0x0600A66D RID: 42605 RVA: 0x003DF8FA File Offset: 0x003DDAFA
+	// Token: 0x0600A6A6 RID: 42662 RVA: 0x003E2076 File Offset: 0x003E0276
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string GetLocalSaveEntryKey(string worldName, string saveName, UserDataStorageType saveStorage)
 	{
 		return string.Format("{0}/{1}_{2}", worldName, saveName, saveStorage).ToLowerInvariant();
 	}
 
-	// Token: 0x170013BF RID: 5055
-	// (get) Token: 0x0600A66E RID: 42606 RVA: 0x003DF913 File Offset: 0x003DDB13
+	// Token: 0x170013C5 RID: 5061
+	// (get) Token: 0x0600A6A7 RID: 42663 RVA: 0x003E208F File Offset: 0x003E028F
 	public IReadOnlyCollection<SaveInfoProvider.WorldEntryInfo> WorldEntryInfos
 	{
 		get
@@ -82,8 +82,8 @@ public class SaveInfoProvider
 		}
 	}
 
-	// Token: 0x170013C0 RID: 5056
-	// (get) Token: 0x0600A66F RID: 42607 RVA: 0x003DF921 File Offset: 0x003DDB21
+	// Token: 0x170013C6 RID: 5062
+	// (get) Token: 0x0600A6A8 RID: 42664 RVA: 0x003E209D File Offset: 0x003E029D
 	public IReadOnlyCollection<SaveInfoProvider.SaveEntryInfo> SaveEntryInfos
 	{
 		get
@@ -93,8 +93,8 @@ public class SaveInfoProvider
 		}
 	}
 
-	// Token: 0x170013C1 RID: 5057
-	// (get) Token: 0x0600A670 RID: 42608 RVA: 0x003DF92F File Offset: 0x003DDB2F
+	// Token: 0x170013C7 RID: 5063
+	// (get) Token: 0x0600A6A9 RID: 42665 RVA: 0x003E20AB File Offset: 0x003E02AB
 	public long TotalUsedBytes
 	{
 		get
@@ -104,8 +104,8 @@ public class SaveInfoProvider
 		}
 	}
 
-	// Token: 0x170013C2 RID: 5058
-	// (get) Token: 0x0600A671 RID: 42609 RVA: 0x003DF93D File Offset: 0x003DDB3D
+	// Token: 0x170013C8 RID: 5064
+	// (get) Token: 0x0600A6AA RID: 42666 RVA: 0x003E20B9 File Offset: 0x003E02B9
 	public long TotalAllowanceBytes
 	{
 		get
@@ -115,8 +115,8 @@ public class SaveInfoProvider
 		}
 	}
 
-	// Token: 0x170013C3 RID: 5059
-	// (get) Token: 0x0600A672 RID: 42610 RVA: 0x003DF94B File Offset: 0x003DDB4B
+	// Token: 0x170013C9 RID: 5065
+	// (get) Token: 0x0600A6AB RID: 42667 RVA: 0x003E20C7 File Offset: 0x003E02C7
 	public long TotalAvailableBytes
 	{
 		get
@@ -126,13 +126,13 @@ public class SaveInfoProvider
 		}
 	}
 
-	// Token: 0x0600A673 RID: 42611 RVA: 0x003DF960 File Offset: 0x003DDB60
+	// Token: 0x0600A6AC RID: 42668 RVA: 0x003E20DC File Offset: 0x003E02DC
 	public void SetDirty()
 	{
 		this.isDirty = true;
 	}
 
-	// Token: 0x0600A674 RID: 42612 RVA: 0x003DF96C File Offset: 0x003DDB6C
+	// Token: 0x0600A6AD RID: 42669 RVA: 0x003E20E8 File Offset: 0x003E02E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static long GetPlatformReservedSizeBytes(SaveDataSizes sizes)
 	{
@@ -144,7 +144,7 @@ public class SaveInfoProvider
 		return 5242880L;
 	}
 
-	// Token: 0x0600A675 RID: 42613 RVA: 0x003DF9B4 File Offset: 0x003DDBB4
+	// Token: 0x0600A6AE RID: 42670 RVA: 0x003E2130 File Offset: 0x003E0330
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RefreshIfDirty()
 	{
@@ -208,7 +208,7 @@ public class SaveInfoProvider
 		this.totalAllowanceBytes = -1L;
 	}
 
-	// Token: 0x0600A676 RID: 42614 RVA: 0x003DFC14 File Offset: 0x003DDE14
+	// Token: 0x0600A6AF RID: 42671 RVA: 0x003E2390 File Offset: 0x003E0590
 	public void ClearResources()
 	{
 		this.worldEntryInfosByWorldKey.Clear();
@@ -222,7 +222,7 @@ public class SaveInfoProvider
 		this.isDirty = true;
 	}
 
-	// Token: 0x0600A677 RID: 42615 RVA: 0x003DFC80 File Offset: 0x003DDE80
+	// Token: 0x0600A6B0 RID: 42672 RVA: 0x003E23FC File Offset: 0x003E05FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ProcessLocalWorlds()
 	{
@@ -273,7 +273,7 @@ public class SaveInfoProvider
 		}
 	}
 
-	// Token: 0x0600A678 RID: 42616 RVA: 0x003DFE38 File Offset: 0x003DE038
+	// Token: 0x0600A6B1 RID: 42673 RVA: 0x003E25B4 File Offset: 0x003E07B4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ProcessLocalWorldSaves()
 	{
@@ -284,7 +284,7 @@ public class SaveInfoProvider
 		this.ProcessLocalWorldSaves(UserDataStorageType.DeviceLocal);
 	}
 
-	// Token: 0x0600A679 RID: 42617 RVA: 0x003DFE5C File Offset: 0x003DE05C
+	// Token: 0x0600A6B2 RID: 42674 RVA: 0x003E25D8 File Offset: 0x003E07D8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ProcessLocalWorldSaves(UserDataStorageType storageType)
 	{
@@ -381,7 +381,7 @@ public class SaveInfoProvider
 		}
 	}
 
-	// Token: 0x0600A67A RID: 42618 RVA: 0x003E0130 File Offset: 0x003DE330
+	// Token: 0x0600A6B3 RID: 42675 RVA: 0x003E28AC File Offset: 0x003E0AAC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ProcessSaveEntry(SaveInfoProvider.WorldEntryInfo worldEntryInfo, SdDirectoryInfo curSaveFolder, UserDataStorageType storageType)
 	{
@@ -438,7 +438,7 @@ public class SaveInfoProvider
 		this.ProcessPlayerEntries(saveEntryInfo);
 	}
 
-	// Token: 0x0600A67B RID: 42619 RVA: 0x003E037C File Offset: 0x003DE57C
+	// Token: 0x0600A6B4 RID: 42676 RVA: 0x003E2AF8 File Offset: 0x003E0CF8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ProcessPlayerEntries(SaveInfoProvider.SaveEntryInfo saveEntryInfo)
 	{
@@ -517,7 +517,7 @@ public class SaveInfoProvider
 		this.fileNameKeysToPlayerInfos.Clear();
 	}
 
-	// Token: 0x0600A67C RID: 42620 RVA: 0x003E05F4 File Offset: 0x003DE7F4
+	// Token: 0x0600A6B5 RID: 42677 RVA: 0x003E2D70 File Offset: 0x003E0F70
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ProcessRemoteWorldSaves()
 	{
@@ -528,7 +528,7 @@ public class SaveInfoProvider
 		this.ProcessRemoteWorldSaves(UserDataStorageType.DeviceLocal);
 	}
 
-	// Token: 0x0600A67D RID: 42621 RVA: 0x003E0618 File Offset: 0x003DE818
+	// Token: 0x0600A6B6 RID: 42678 RVA: 0x003E2D94 File Offset: 0x003E0F94
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ProcessRemoteWorldSaves(UserDataStorageType storageType)
 	{
@@ -616,7 +616,7 @@ public class SaveInfoProvider
 		}
 	}
 
-	// Token: 0x0600A67E RID: 42622 RVA: 0x003E0968 File Offset: 0x003DEB68
+	// Token: 0x0600A6B7 RID: 42679 RVA: 0x003E30E4 File Offset: 0x003E12E4
 	public bool TryGetLocalSaveEntry(string worldName, string saveName, UserDataStorageType storage, out SaveInfoProvider.SaveEntryInfo saveEntryInfo)
 	{
 		this.RefreshIfDirty();
@@ -624,21 +624,21 @@ public class SaveInfoProvider
 		return this.saveEntryInfosBySaveKey.TryGetValue(localSaveEntryKey, out saveEntryInfo);
 	}
 
-	// Token: 0x0600A67F RID: 42623 RVA: 0x003E0992 File Offset: 0x003DEB92
+	// Token: 0x0600A6B8 RID: 42680 RVA: 0x003E310E File Offset: 0x003E130E
 	public bool TryGetRemoteSaveEntry(string guid, out SaveInfoProvider.SaveEntryInfo saveEntryInfo)
 	{
 		this.RefreshIfDirty();
 		return this.remoteSaveEntryInfosByGuid.TryGetValue(guid, out saveEntryInfo);
 	}
 
-	// Token: 0x0600A680 RID: 42624 RVA: 0x003E09A7 File Offset: 0x003DEBA7
+	// Token: 0x0600A6B9 RID: 42681 RVA: 0x003E3123 File Offset: 0x003E1323
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string NormalizePath(string path)
 	{
 		return Path.GetFullPath(path);
 	}
 
-	// Token: 0x0600A681 RID: 42625 RVA: 0x003E09AF File Offset: 0x003DEBAF
+	// Token: 0x0600A6BA RID: 42682 RVA: 0x003E312B File Offset: 0x003E132B
 	public void SetDirectoryProtected(string path, bool isProtected)
 	{
 		if (isProtected)
@@ -649,100 +649,100 @@ public class SaveInfoProvider
 		this.protectedDirectories.Remove(this.NormalizePath(path));
 	}
 
-	// Token: 0x0600A682 RID: 42626 RVA: 0x003E09DB File Offset: 0x003DEBDB
+	// Token: 0x0600A6BB RID: 42683 RVA: 0x003E3157 File Offset: 0x003E1357
 	public bool IsDirectoryProtected(string path)
 	{
 		return this.protectedDirectories.Contains(this.NormalizePath(path));
 	}
 
-	// Token: 0x04007BE8 RID: 31720
+	// Token: 0x04007C0C RID: 31756
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const long BytesPerMB = 1048576L;
 
-	// Token: 0x04007BE9 RID: 31721
+	// Token: 0x04007C0D RID: 31757
 	public static readonly string RemoteWorldsLabel = "[" + Localization.Get("xuiDmRemoteWorlds", false, null) + "] ";
 
-	// Token: 0x04007BEA RID: 31722
+	// Token: 0x04007C0E RID: 31758
 	public static readonly string RemoteWorldsType = Localization.Get("xuiDmRemote", false, null);
 
-	// Token: 0x04007BEB RID: 31723
+	// Token: 0x04007C0F RID: 31759
 	public static readonly string DeletedWorldsType = Localization.Get("xuiDmDeleted", false, null);
 
-	// Token: 0x04007BEC RID: 31724
+	// Token: 0x04007C10 RID: 31760
 	public static readonly string ConflictedWorldsType = Localization.Get("xuiDmConflicted", false, null);
 
-	// Token: 0x04007BED RID: 31725
+	// Token: 0x04007C11 RID: 31761
 	public static readonly List<string> HideableWorlds = new List<string> { "Empty", "Playtesting" };
 
-	// Token: 0x04007BEE RID: 31726
+	// Token: 0x04007C12 RID: 31762
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static SaveInfoProvider instance;
 
-	// Token: 0x04007BEF RID: 31727
+	// Token: 0x04007C13 RID: 31763
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<string, SaveInfoProvider.WorldEntryInfo> worldEntryInfosByWorldKey = new Dictionary<string, SaveInfoProvider.WorldEntryInfo>();
 
-	// Token: 0x04007BF0 RID: 31728
+	// Token: 0x04007C14 RID: 31764
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<string, SaveInfoProvider.WorldEntryInfo> deletedWorlds = new Dictionary<string, SaveInfoProvider.WorldEntryInfo>();
 
-	// Token: 0x04007BF1 RID: 31729
+	// Token: 0x04007C15 RID: 31765
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<string, SaveInfoProvider.WorldEntryInfo> conflictedWorlds = new Dictionary<string, SaveInfoProvider.WorldEntryInfo>();
 
-	// Token: 0x04007BF2 RID: 31730
+	// Token: 0x04007C16 RID: 31766
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<string, SaveInfoProvider.SaveEntryInfo> saveEntryInfosBySaveKey = new Dictionary<string, SaveInfoProvider.SaveEntryInfo>();
 
-	// Token: 0x04007BF3 RID: 31731
+	// Token: 0x04007C17 RID: 31767
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<string, SaveInfoProvider.SaveEntryInfo> remoteSaveEntryInfosByGuid = new Dictionary<string, SaveInfoProvider.SaveEntryInfo>();
 
-	// Token: 0x04007BF4 RID: 31732
+	// Token: 0x04007C18 RID: 31768
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<SaveInfoProvider.WorldEntryInfo> worldEntryInfos = new List<SaveInfoProvider.WorldEntryInfo>();
 
-	// Token: 0x04007BF5 RID: 31733
+	// Token: 0x04007C19 RID: 31769
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<SaveInfoProvider.SaveEntryInfo> saveEntryInfos = new List<SaveInfoProvider.SaveEntryInfo>();
 
-	// Token: 0x04007BF6 RID: 31734
+	// Token: 0x04007C1A RID: 31770
 	[PublicizedFrom(EAccessModifier.Private)]
 	public HashSet<string> protectedDirectories = new HashSet<string>();
 
-	// Token: 0x04007BF7 RID: 31735
+	// Token: 0x04007C1B RID: 31771
 	[PublicizedFrom(EAccessModifier.Private)]
 	public long localSavesSum;
 
-	// Token: 0x04007BF8 RID: 31736
+	// Token: 0x04007C1C RID: 31772
 	[PublicizedFrom(EAccessModifier.Private)]
 	public long remoteSavesSum;
 
-	// Token: 0x04007BF9 RID: 31737
+	// Token: 0x04007C1D RID: 31773
 	[PublicizedFrom(EAccessModifier.Private)]
 	public long worldsSum;
 
-	// Token: 0x04007BFA RID: 31738
+	// Token: 0x04007C1E RID: 31774
 	[PublicizedFrom(EAccessModifier.Private)]
 	public long totalUsedBytes;
 
-	// Token: 0x04007BFB RID: 31739
+	// Token: 0x04007C1F RID: 31775
 	[PublicizedFrom(EAccessModifier.Private)]
 	public long totalAllowanceBytes;
 
-	// Token: 0x04007BFC RID: 31740
+	// Token: 0x04007C20 RID: 31776
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isDirty = true;
 
-	// Token: 0x04007BFD RID: 31741
+	// Token: 0x04007C21 RID: 31777
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<string, SaveInfoProvider.PlayerEntryInfo> fileNameKeysToPlayerInfos = new Dictionary<string, SaveInfoProvider.PlayerEntryInfo>();
 
-	// Token: 0x020014CB RID: 5323
+	// Token: 0x020014D0 RID: 5328
 	public struct SaveSizeInfo
 	{
-		// Token: 0x170013C4 RID: 5060
-		// (get) Token: 0x0600A685 RID: 42629 RVA: 0x003E0AF0 File Offset: 0x003DECF0
+		// Token: 0x170013CA RID: 5066
+		// (get) Token: 0x0600A6BE RID: 42686 RVA: 0x003E326C File Offset: 0x003E146C
 		public long ReportedSize
 		{
 			get
@@ -755,8 +755,8 @@ public class SaveInfoProvider
 			}
 		}
 
-		// Token: 0x170013C5 RID: 5061
-		// (get) Token: 0x0600A686 RID: 42630 RVA: 0x003E0B0F File Offset: 0x003DED0F
+		// Token: 0x170013CB RID: 5067
+		// (get) Token: 0x0600A6BF RID: 42687 RVA: 0x003E328B File Offset: 0x003E148B
 		public long MaxSize
 		{
 			get
@@ -765,8 +765,8 @@ public class SaveInfoProvider
 			}
 		}
 
-		// Token: 0x170013C6 RID: 5062
-		// (get) Token: 0x0600A687 RID: 42631 RVA: 0x003E0B22 File Offset: 0x003DED22
+		// Token: 0x170013CC RID: 5068
+		// (get) Token: 0x0600A6C0 RID: 42688 RVA: 0x003E329E File Offset: 0x003E149E
 		public bool UsesDataLimit
 		{
 			get
@@ -775,8 +775,8 @@ public class SaveInfoProvider
 			}
 		}
 
-		// Token: 0x170013C7 RID: 5063
-		// (get) Token: 0x0600A688 RID: 42632 RVA: 0x003E0B2F File Offset: 0x003DED2F
+		// Token: 0x170013CD RID: 5069
+		// (get) Token: 0x0600A6C1 RID: 42689 RVA: 0x003E32AB File Offset: 0x003E14AB
 		public bool Archivable
 		{
 			get
@@ -785,24 +785,24 @@ public class SaveInfoProvider
 			}
 		}
 
-		// Token: 0x04007BFE RID: 31742
+		// Token: 0x04007C22 RID: 31778
 		public UserDataStorageType StorageType;
 
-		// Token: 0x04007BFF RID: 31743
+		// Token: 0x04007C23 RID: 31779
 		public long BytesOnDisk;
 
-		// Token: 0x04007C00 RID: 31744
+		// Token: 0x04007C24 RID: 31780
 		public long BytesReserved;
 
-		// Token: 0x04007C01 RID: 31745
+		// Token: 0x04007C25 RID: 31781
 		public bool IsArchived;
 	}
 
-	// Token: 0x020014CC RID: 5324
+	// Token: 0x020014D1 RID: 5329
 	public class WorldEntryInfo : IComparable
 	{
-		// Token: 0x170013C8 RID: 5064
-		// (get) Token: 0x0600A689 RID: 42633 RVA: 0x003E0B4C File Offset: 0x003DED4C
+		// Token: 0x170013CE RID: 5070
+		// (get) Token: 0x0600A6C2 RID: 42690 RVA: 0x003E32C8 File Offset: 0x003E14C8
 		public bool UsesDataLimit
 		{
 			get
@@ -811,8 +811,8 @@ public class SaveInfoProvider
 			}
 		}
 
-		// Token: 0x170013C9 RID: 5065
-		// (get) Token: 0x0600A68A RID: 42634 RVA: 0x003E0B60 File Offset: 0x003DED60
+		// Token: 0x170013CF RID: 5071
+		// (get) Token: 0x0600A6C3 RID: 42691 RVA: 0x003E32DC File Offset: 0x003E14DC
 		public string DisplayName
 		{
 			get
@@ -825,13 +825,13 @@ public class SaveInfoProvider
 			}
 		}
 
-		// Token: 0x0600A68B RID: 42635 RVA: 0x003E0BB8 File Offset: 0x003DEDB8
+		// Token: 0x0600A6C4 RID: 42692 RVA: 0x003E3334 File Offset: 0x003E1534
 		public bool ShouldBeMovedWithSave(UserDataStorageType targetSaveStorage)
 		{
 			return targetSaveStorage.UsesDataLimit() && this.Moveable && targetSaveStorage != this.Location.StorageType;
 		}
 
-		// Token: 0x0600A68C RID: 42636 RVA: 0x003E0BE0 File Offset: 0x003DEDE0
+		// Token: 0x0600A6C5 RID: 42693 RVA: 0x003E335C File Offset: 0x003E155C
 		public int CompareTo(object obj)
 		{
 			SaveInfoProvider.WorldEntryInfo worldEntryInfo = obj as SaveInfoProvider.WorldEntryInfo;
@@ -842,57 +842,57 @@ public class SaveInfoProvider
 			return 1;
 		}
 
-		// Token: 0x04007C02 RID: 31746
+		// Token: 0x04007C26 RID: 31782
 		public string WorldKey;
 
-		// Token: 0x04007C03 RID: 31747
+		// Token: 0x04007C27 RID: 31783
 		public string Name;
 
-		// Token: 0x04007C04 RID: 31748
+		// Token: 0x04007C28 RID: 31784
 		public string Type;
 
-		// Token: 0x04007C05 RID: 31749
+		// Token: 0x04007C29 RID: 31785
 		public PathAbstractions.AbstractedLocation Location;
 
-		// Token: 0x04007C06 RID: 31750
+		// Token: 0x04007C2A RID: 31786
 		public bool Deletable;
 
-		// Token: 0x04007C07 RID: 31751
+		// Token: 0x04007C2B RID: 31787
 		public bool Moveable;
 
-		// Token: 0x04007C08 RID: 31752
+		// Token: 0x04007C2C RID: 31788
 		public long WorldDataSize;
 
-		// Token: 0x04007C09 RID: 31753
+		// Token: 0x04007C2D RID: 31789
 		public VersionInformation Version;
 
-		// Token: 0x04007C0A RID: 31754
+		// Token: 0x04007C2E RID: 31790
 		public Vector2i? WorldSize;
 
-		// Token: 0x04007C0B RID: 31755
+		// Token: 0x04007C2F RID: 31791
 		public long SaveDataSizeForLimit;
 
-		// Token: 0x04007C0C RID: 31756
+		// Token: 0x04007C30 RID: 31792
 		public long SaveDataSizeTotal;
 
-		// Token: 0x04007C0D RID: 31757
+		// Token: 0x04007C31 RID: 31793
 		public int SaveDataCount;
 
-		// Token: 0x04007C0E RID: 31758
+		// Token: 0x04007C32 RID: 31794
 		public long BarStartOffset;
 
-		// Token: 0x04007C0F RID: 31759
+		// Token: 0x04007C33 RID: 31795
 		public bool HideIfEmpty;
 
-		// Token: 0x04007C10 RID: 31760
+		// Token: 0x04007C34 RID: 31796
 		public readonly List<SaveInfoProvider.SaveEntryInfo> SaveEntryInfos = new List<SaveInfoProvider.SaveEntryInfo>();
 	}
 
-	// Token: 0x020014CD RID: 5325
+	// Token: 0x020014D2 RID: 5330
 	public class SaveEntryInfo : IComparable
 	{
-		// Token: 0x170013CA RID: 5066
-		// (get) Token: 0x0600A68E RID: 42638 RVA: 0x003E0C1E File Offset: 0x003DEE1E
+		// Token: 0x170013D0 RID: 5072
+		// (get) Token: 0x0600A6C7 RID: 42695 RVA: 0x003E339A File Offset: 0x003E159A
 		public string DisplayName
 		{
 			get
@@ -905,7 +905,7 @@ public class SaveInfoProvider
 			}
 		}
 
-		// Token: 0x0600A68F RID: 42639 RVA: 0x003E0C58 File Offset: 0x003DEE58
+		// Token: 0x0600A6C8 RID: 42696 RVA: 0x003E33D4 File Offset: 0x003E15D4
 		public int CompareTo(object obj)
 		{
 			SaveInfoProvider.SaveEntryInfo saveEntryInfo = obj as SaveInfoProvider.SaveEntryInfo;
@@ -921,39 +921,39 @@ public class SaveInfoProvider
 			return num;
 		}
 
-		// Token: 0x04007C11 RID: 31761
+		// Token: 0x04007C35 RID: 31797
 		public string Name;
 
-		// Token: 0x04007C12 RID: 31762
+		// Token: 0x04007C36 RID: 31798
 		public UserDataStorageType StorageType;
 
-		// Token: 0x04007C13 RID: 31763
+		// Token: 0x04007C37 RID: 31799
 		public string SaveDir;
 
-		// Token: 0x04007C14 RID: 31764
+		// Token: 0x04007C38 RID: 31800
 		public SaveInfoProvider.SaveSizeInfo SizeInfo;
 
-		// Token: 0x04007C15 RID: 31765
+		// Token: 0x04007C39 RID: 31801
 		public long BarStartOffset;
 
-		// Token: 0x04007C16 RID: 31766
+		// Token: 0x04007C3A RID: 31802
 		public SaveInfoProvider.WorldEntryInfo WorldEntry;
 
-		// Token: 0x04007C17 RID: 31767
+		// Token: 0x04007C3B RID: 31803
 		public DateTime LastSaved;
 
-		// Token: 0x04007C18 RID: 31768
+		// Token: 0x04007C3C RID: 31804
 		public VersionInformation Version;
 
-		// Token: 0x04007C19 RID: 31769
+		// Token: 0x04007C3D RID: 31805
 		public readonly List<SaveInfoProvider.PlayerEntryInfo> PlayerEntryInfos = new List<SaveInfoProvider.PlayerEntryInfo>();
 	}
 
-	// Token: 0x020014CE RID: 5326
+	// Token: 0x020014D3 RID: 5331
 	public class PlayerEntryInfo : IComparable
 	{
-		// Token: 0x170013CB RID: 5067
-		// (get) Token: 0x0600A691 RID: 42641 RVA: 0x003E0CAC File Offset: 0x003DEEAC
+		// Token: 0x170013D1 RID: 5073
+		// (get) Token: 0x0600A6CA RID: 42698 RVA: 0x003E3428 File Offset: 0x003E1628
 		public string PlatformName
 		{
 			get
@@ -963,8 +963,8 @@ public class SaveInfoProvider
 			}
 		}
 
-		// Token: 0x170013CC RID: 5068
-		// (get) Token: 0x0600A692 RID: 42642 RVA: 0x003E0CD4 File Offset: 0x003DEED4
+		// Token: 0x170013D2 RID: 5074
+		// (get) Token: 0x0600A6CB RID: 42699 RVA: 0x003E3450 File Offset: 0x003E1650
 		public IPlatformUserData PlatformUserData
 		{
 			get
@@ -982,7 +982,7 @@ public class SaveInfoProvider
 			}
 		}
 
-		// Token: 0x0600A693 RID: 42643 RVA: 0x003E0D20 File Offset: 0x003DEF20
+		// Token: 0x0600A6CC RID: 42700 RVA: 0x003E349C File Offset: 0x003E169C
 		public int CompareTo(object obj)
 		{
 			SaveInfoProvider.PlayerEntryInfo playerEntryInfo = obj as SaveInfoProvider.PlayerEntryInfo;
@@ -998,61 +998,61 @@ public class SaveInfoProvider
 			return num;
 		}
 
-		// Token: 0x04007C1A RID: 31770
+		// Token: 0x04007C3E RID: 31806
 		public string Id;
 
-		// Token: 0x04007C1B RID: 31771
+		// Token: 0x04007C3F RID: 31807
 		public string CachedName;
 
-		// Token: 0x04007C1C RID: 31772
+		// Token: 0x04007C40 RID: 31808
 		public PlatformUserIdentifierAbs PrimaryUserId;
 
-		// Token: 0x04007C1D RID: 31773
+		// Token: 0x04007C41 RID: 31809
 		public PlatformUserIdentifierAbs NativeUserId;
 
-		// Token: 0x04007C1E RID: 31774
+		// Token: 0x04007C42 RID: 31810
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IPlatformUserData platformUserData;
 
-		// Token: 0x04007C1F RID: 31775
+		// Token: 0x04007C43 RID: 31811
 		public long Size;
 
-		// Token: 0x04007C20 RID: 31776
+		// Token: 0x04007C44 RID: 31812
 		public long BarStartOffset;
 
-		// Token: 0x04007C21 RID: 31777
+		// Token: 0x04007C45 RID: 31813
 		public SaveInfoProvider.SaveEntryInfo SaveEntry;
 
-		// Token: 0x04007C22 RID: 31778
+		// Token: 0x04007C46 RID: 31814
 		public DateTime LastPlayed;
 
-		// Token: 0x04007C23 RID: 31779
+		// Token: 0x04007C47 RID: 31815
 		public int PlayerLevel;
 
-		// Token: 0x04007C24 RID: 31780
+		// Token: 0x04007C48 RID: 31816
 		public float DistanceWalked;
 	}
 
-	// Token: 0x020014CF RID: 5327
+	// Token: 0x020014D4 RID: 5332
 	public class PlayerEntryInfoPlatformDataResolver
 	{
-		// Token: 0x170013CD RID: 5069
-		// (get) Token: 0x0600A695 RID: 42645 RVA: 0x003E0D61 File Offset: 0x003DEF61
-		// (set) Token: 0x0600A696 RID: 42646 RVA: 0x003E0D69 File Offset: 0x003DEF69
+		// Token: 0x170013D3 RID: 5075
+		// (get) Token: 0x0600A6CE RID: 42702 RVA: 0x003E34DD File Offset: 0x003E16DD
+		// (set) Token: 0x0600A6CF RID: 42703 RVA: 0x003E34E5 File Offset: 0x003E16E5
 		public bool IsComplete
 		{
 			get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x0600A697 RID: 42647 RVA: 0x003E0D72 File Offset: 0x003DEF72
+		// Token: 0x0600A6D0 RID: 42704 RVA: 0x003E34EE File Offset: 0x003E16EE
 		[PublicizedFrom(EAccessModifier.Private)]
 		public PlayerEntryInfoPlatformDataResolver(List<SaveInfoProvider.PlayerEntryInfo> playerEntries)
 		{
 			this.pendingPlayerEntries = playerEntries;
 		}
 
-		// Token: 0x0600A698 RID: 42648 RVA: 0x003E0D84 File Offset: 0x003DEF84
+		// Token: 0x0600A6D1 RID: 42705 RVA: 0x003E3500 File Offset: 0x003E1700
 		public static SaveInfoProvider.PlayerEntryInfoPlatformDataResolver StartNew(IEnumerable<SaveInfoProvider.PlayerEntryInfo> playerEntries)
 		{
 			List<SaveInfoProvider.PlayerEntryInfo> list = new List<SaveInfoProvider.PlayerEntryInfo>();
@@ -1085,7 +1085,7 @@ public class SaveInfoProvider
 			return playerEntryInfoPlatformDataResolver;
 		}
 
-		// Token: 0x0600A699 RID: 42649 RVA: 0x003E0E28 File Offset: 0x003DF028
+		// Token: 0x0600A6D2 RID: 42706 RVA: 0x003E35A4 File Offset: 0x003E17A4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator ResolveUserData(List<IPlatformUserData> resolvingPlatformData)
 		{
@@ -1095,7 +1095,7 @@ public class SaveInfoProvider
 			yield break;
 		}
 
-		// Token: 0x04007C25 RID: 31781
+		// Token: 0x04007C49 RID: 31817
 		public readonly List<SaveInfoProvider.PlayerEntryInfo> pendingPlayerEntries;
 	}
 }

@@ -2,18 +2,18 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E65 RID: 3685
+// Token: 0x02000E67 RID: 3687
 [Preserve]
 public class XUiC_UiLimitsWindow : XUiController
 {
-	// Token: 0x060070B3 RID: 28851 RVA: 0x002926AB File Offset: 0x002908AB
+	// Token: 0x060070D8 RID: 28888 RVA: 0x00293A3B File Offset: 0x00291C3B
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
 		base.handleDirtyUpdateDefault();
 	}
 
-	// Token: 0x060070B4 RID: 28852 RVA: 0x002B9968 File Offset: 0x002B7B68
+	// Token: 0x060070D9 RID: 28889 RVA: 0x002BAF28 File Offset: 0x002B9128
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -23,8 +23,8 @@ public class XUiC_UiLimitsWindow : XUiController
 		base.RefreshBindings();
 	}
 
-	// Token: 0x17000CD7 RID: 3287
-	// (get) Token: 0x060070B5 RID: 28853 RVA: 0x002B99A2 File Offset: 0x002B7BA2
+	// Token: 0x17000CD9 RID: 3289
+	// (get) Token: 0x060070DA RID: 28890 RVA: 0x002BAF62 File Offset: 0x002B9162
 	[XuiXmlBinding("height")]
 	public int Height
 	{
@@ -35,8 +35,8 @@ public class XUiC_UiLimitsWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000CD8 RID: 3288
-	// (get) Token: 0x060070B6 RID: 28854 RVA: 0x002B99AF File Offset: 0x002B7BAF
+	// Token: 0x17000CDA RID: 3290
+	// (get) Token: 0x060070DB RID: 28891 RVA: 0x002BAF6F File Offset: 0x002B916F
 	[XuiXmlBinding("width_5_4")]
 	public int Width5x4
 	{
@@ -47,8 +47,8 @@ public class XUiC_UiLimitsWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000CD9 RID: 3289
-	// (get) Token: 0x060070B7 RID: 28855 RVA: 0x002B99B9 File Offset: 0x002B7BB9
+	// Token: 0x17000CDB RID: 3291
+	// (get) Token: 0x060070DC RID: 28892 RVA: 0x002BAF79 File Offset: 0x002B9179
 	[XuiXmlBinding("width_4_3")]
 	public int Width4x3
 	{
@@ -59,8 +59,8 @@ public class XUiC_UiLimitsWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000CDA RID: 3290
-	// (get) Token: 0x060070B8 RID: 28856 RVA: 0x002B99C3 File Offset: 0x002B7BC3
+	// Token: 0x17000CDC RID: 3292
+	// (get) Token: 0x060070DD RID: 28893 RVA: 0x002BAF83 File Offset: 0x002B9183
 	[XuiXmlBinding("width_3_2")]
 	public int Width3x2
 	{
@@ -71,8 +71,8 @@ public class XUiC_UiLimitsWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000CDB RID: 3291
-	// (get) Token: 0x060070B9 RID: 28857 RVA: 0x002B99CD File Offset: 0x002B7BCD
+	// Token: 0x17000CDD RID: 3293
+	// (get) Token: 0x060070DE RID: 28894 RVA: 0x002BAF8D File Offset: 0x002B918D
 	[XuiXmlBinding("width_16_10")]
 	public int Width16x10
 	{
@@ -83,8 +83,8 @@ public class XUiC_UiLimitsWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000CDC RID: 3292
-	// (get) Token: 0x060070BA RID: 28858 RVA: 0x002B99D9 File Offset: 0x002B7BD9
+	// Token: 0x17000CDE RID: 3294
+	// (get) Token: 0x060070DF RID: 28895 RVA: 0x002BAF99 File Offset: 0x002B9199
 	[XuiXmlBinding("width_16_9")]
 	public int Width16x9
 	{
@@ -95,7 +95,7 @@ public class XUiC_UiLimitsWindow : XUiController
 		}
 	}
 
-	// Token: 0x060070BB RID: 28859 RVA: 0x002B99E8 File Offset: 0x002B7BE8
+	// Token: 0x060070E0 RID: 28896 RVA: 0x002BAFA8 File Offset: 0x002B91A8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int calcArWidth(int _ratioWidth, int _ratioHeight)
 	{
@@ -108,7 +108,7 @@ public class XUiC_UiLimitsWindow : XUiController
 		return num;
 	}
 
-	// Token: 0x04005567 RID: 21863
+	// Token: 0x0400557C RID: 21884
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float availableXuiHeight = 1f;
 }

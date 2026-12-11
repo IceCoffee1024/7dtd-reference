@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x020011F4 RID: 4596
+// Token: 0x020011F9 RID: 4601
 public abstract class GameModeAbstract : GameMode
 {
-	// Token: 0x060092A8 RID: 37544 RVA: 0x0037555C File Offset: 0x0037375C
+	// Token: 0x060092DD RID: 37597 RVA: 0x00377604 File Offset: 0x00375804
 	public override void Init()
 	{
 		GameStats.Set(EnumGameStats.IsSpawnEnemies, GamePrefs.GetBool(EnumGamePrefs.EnemySpawnMode));
@@ -61,7 +61,7 @@ public abstract class GameModeAbstract : GameMode
 		GameStats.Set(EnumGameStats.StormFreq, GamePrefs.GetInt(EnumGamePrefs.StormFreq));
 	}
 
-	// Token: 0x060092A9 RID: 37545 RVA: 0x00375828 File Offset: 0x00373A28
+	// Token: 0x060092DE RID: 37598 RVA: 0x003778D0 File Offset: 0x00375AD0
 	public override void ResetGamePrefs()
 	{
 		GameMode.ModeGamePref[] supportedGamePrefsInfo = this.GetSupportedGamePrefsInfo();
@@ -85,7 +85,7 @@ public abstract class GameModeAbstract : GameMode
 		this.Init();
 	}
 
-	// Token: 0x060092AA RID: 37546 RVA: 0x003758C2 File Offset: 0x00373AC2
+	// Token: 0x060092DF RID: 37599 RVA: 0x0037796A File Offset: 0x00375B6A
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public GameModeAbstract()
 	{

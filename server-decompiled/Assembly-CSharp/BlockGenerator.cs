@@ -5,7 +5,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockGenerator : BlockPowerSource
 {
-	// Token: 0x060008E5 RID: 2277 RVA: 0x0003E870 File Offset: 0x0003CA70
+	// Token: 0x060008EA RID: 2282 RVA: 0x0003E808 File Offset: 0x0003CA08
 	public override TileEntityPowerSource CreateTileEntity(Chunk chunk)
 	{
 		if (this.slotItem == null)
@@ -19,13 +19,13 @@ public class BlockGenerator : BlockPowerSource
 		};
 	}
 
-	// Token: 0x060008E6 RID: 2278 RVA: 0x0003E8A5 File Offset: 0x0003CAA5
+	// Token: 0x060008EB RID: 2283 RVA: 0x0003E83D File Offset: 0x0003CA3D
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string GetPowerSourceIcon()
 	{
 		return "electric_generator";
 	}
 
-	// Token: 0x04000996 RID: 2454
+	// Token: 0x04000998 RID: 2456
 	public static FastTags<TagGroup.Global> tag = FastTags<TagGroup.Global>.Parse("gasoline");
 }

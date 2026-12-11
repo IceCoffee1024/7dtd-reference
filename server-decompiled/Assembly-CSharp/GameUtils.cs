@@ -13,10 +13,10 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Token: 0x02001230 RID: 4656
+// Token: 0x02001235 RID: 4661
 public class GameUtils
 {
-	// Token: 0x0600943E RID: 37950 RVA: 0x00380F48 File Offset: 0x0037F148
+	// Token: 0x06009473 RID: 38003 RVA: 0x00383020 File Offset: 0x00381220
 	public static bool FindMasterBlockForEntityModelBlock(World _world, Vector3 _dirNormalized, string _phsxTag, Vector3 _hitPointPos, Transform _hitTransform, WorldRayHitInfo _hitInfo)
 	{
 		ChunkCluster chunkCache = _world.ChunkCache;
@@ -83,7 +83,7 @@ public class GameUtils
 		return false;
 	}
 
-	// Token: 0x0600943F RID: 37951 RVA: 0x003812C8 File Offset: 0x0037F4C8
+	// Token: 0x06009474 RID: 38004 RVA: 0x003833A0 File Offset: 0x003815A0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool checkChunk(ChunkCluster cc, int cX, int cZ, Transform parentTransform, Vector3 localHitPos, Vector3 localDirNormalized, WorldRayHitInfo _hitInfo, out BlockEntityData _ebcd)
 	{
@@ -114,7 +114,7 @@ public class GameUtils
 		return false;
 	}
 
-	// Token: 0x06009440 RID: 37952 RVA: 0x003813D4 File Offset: 0x0037F5D4
+	// Token: 0x06009475 RID: 38005 RVA: 0x003834AC File Offset: 0x003816AC
 	public static void EnableRagdoll(GameObject _model, bool _bEnable, bool _bUseGravity)
 	{
 		foreach (Rigidbody rigidbody in _model.GetComponentsInChildren<Rigidbody>())
@@ -129,7 +129,7 @@ public class GameUtils
 		}
 	}
 
-	// Token: 0x06009441 RID: 37953 RVA: 0x00381428 File Offset: 0x0037F628
+	// Token: 0x06009476 RID: 38006 RVA: 0x00383500 File Offset: 0x00381700
 	public static Entity GetHitRootEntity(string _tag, Transform _hitTransform)
 	{
 		if (_tag.StartsWith("E_BP_"))
@@ -158,7 +158,7 @@ public class GameUtils
 		return null;
 	}
 
-	// Token: 0x06009442 RID: 37954 RVA: 0x00381490 File Offset: 0x0037F690
+	// Token: 0x06009477 RID: 38007 RVA: 0x00383568 File Offset: 0x00381768
 	public static Transform GetHitRootTransform(string _tag, Transform _hitTransform)
 	{
 		if (!_tag.StartsWith("E_BP_"))
@@ -181,7 +181,7 @@ public class GameUtils
 		return RootTransformRefEntity.FindEntityUpwards(_hitTransform);
 	}
 
-	// Token: 0x06009443 RID: 37955 RVA: 0x003814E6 File Offset: 0x0037F6E6
+	// Token: 0x06009478 RID: 38008 RVA: 0x003835BE File Offset: 0x003817BE
 	public static string GetTransformPath(Transform _t)
 	{
 		if (!_t)
@@ -195,7 +195,7 @@ public class GameUtils
 		return GameUtils.GetTransformPath(_t.parent) + "/" + _t.name;
 	}
 
-	// Token: 0x06009444 RID: 37956 RVA: 0x00381528 File Offset: 0x0037F728
+	// Token: 0x06009479 RID: 38009 RVA: 0x00383600 File Offset: 0x00381800
 	public static string GetChildTransformPath(Transform _parent, Transform _child)
 	{
 		if (_child.parent == null)
@@ -209,7 +209,7 @@ public class GameUtils
 		return GameUtils.GetChildTransformPath(_parent, _child.parent) + "/" + _child.name;
 	}
 
-	// Token: 0x06009445 RID: 37957 RVA: 0x003815B0 File Offset: 0x0037F7B0
+	// Token: 0x0600947A RID: 38010 RVA: 0x00383688 File Offset: 0x00381888
 	public static void FindTagInChilds(Transform _parent, string _tag, List<Transform> _list)
 	{
 		int childCount = _parent.childCount;
@@ -224,7 +224,7 @@ public class GameUtils
 		}
 	}
 
-	// Token: 0x06009446 RID: 37958 RVA: 0x003815F0 File Offset: 0x0037F7F0
+	// Token: 0x0600947B RID: 38011 RVA: 0x003836C8 File Offset: 0x003818C8
 	public static Transform FindTagInChilds(Transform _parent, string _tag)
 	{
 		int childCount = _parent.childCount;
@@ -247,7 +247,7 @@ public class GameUtils
 		return null;
 	}
 
-	// Token: 0x06009447 RID: 37959 RVA: 0x0038164C File Offset: 0x0037F84C
+	// Token: 0x0600947C RID: 38012 RVA: 0x00383724 File Offset: 0x00381924
 	public static Transform FindTagInDirectChilds(Transform _parent, string _tag)
 	{
 		int childCount = _parent.childCount;
@@ -262,7 +262,7 @@ public class GameUtils
 		return null;
 	}
 
-	// Token: 0x06009448 RID: 37960 RVA: 0x00381680 File Offset: 0x0037F880
+	// Token: 0x0600947D RID: 38013 RVA: 0x00383758 File Offset: 0x00381958
 	public static Transform FindChildWithPartialName(Transform root, params string[] names)
 	{
 		foreach (string text in names)
@@ -283,7 +283,7 @@ public class GameUtils
 		return null;
 	}
 
-	// Token: 0x06009449 RID: 37961 RVA: 0x003816E0 File Offset: 0x0037F8E0
+	// Token: 0x0600947E RID: 38014 RVA: 0x003837B8 File Offset: 0x003819B8
 	public static void FindDeepChildWithPartialName(Transform root, string name, ref List<Transform> found)
 	{
 		if (root.name.ContainsCaseInsensitive(name))
@@ -296,14 +296,14 @@ public class GameUtils
 		}
 	}
 
-	// Token: 0x0600944A RID: 37962 RVA: 0x00381722 File Offset: 0x0037F922
+	// Token: 0x0600947F RID: 38015 RVA: 0x003837FA File Offset: 0x003819FA
 	[Conditional("UNITY_EDITOR")]
 	public static void HideObjectInEditor(GameObject _obj)
 	{
 		global::UnityEngine.Object.DontDestroyOnLoad(_obj);
 	}
 
-	// Token: 0x0600944B RID: 37963 RVA: 0x0038172C File Offset: 0x0037F92C
+	// Token: 0x06009480 RID: 38016 RVA: 0x00383804 File Offset: 0x00381A04
 	public static bool IsColliderWithinBlock(Vector3i blockPosition, BlockValue blockValue)
 	{
 		int num = 3899400;
@@ -359,13 +359,13 @@ public class GameUtils
 		return false;
 	}
 
-	// Token: 0x0600944C RID: 37964 RVA: 0x00381908 File Offset: 0x0037FB08
+	// Token: 0x06009481 RID: 38017 RVA: 0x003839E0 File Offset: 0x00381BE0
 	public static Vector3 GetMultiBlockBoundsOffset(Vector3 multiBlockDim)
 	{
 		return new Vector3((multiBlockDim.x % 2f == 0f) ? (-0.5f) : 0f, multiBlockDim.y / 2f - 0.5f, (multiBlockDim.z % 2f == 0f) ? (-0.5f) : 0f);
 	}
 
-	// Token: 0x0600944D RID: 37965 RVA: 0x0038196C File Offset: 0x0037FB6C
+	// Token: 0x06009482 RID: 38018 RVA: 0x00383A44 File Offset: 0x00381C44
 	public static Bounds GetBlockPlacementBounds(Block block)
 	{
 		if (block.isOversized)
@@ -380,7 +380,7 @@ public class GameUtils
 		return new Bounds(Vector3.zero, Vector3.one);
 	}
 
-	// Token: 0x0600944E RID: 37966 RVA: 0x003819C0 File Offset: 0x0037FBC0
+	// Token: 0x06009483 RID: 38019 RVA: 0x00383A98 File Offset: 0x00381C98
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool TryFindEntityData(Vector3i entityWorldHitPosition, Transform entityParentTransform, out BlockEntityData ebcd)
 	{
@@ -411,12 +411,12 @@ public class GameUtils
 		return false;
 	}
 
-	// Token: 0x0600944F RID: 37967 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06009484 RID: 38020 RVA: 0x000027FC File Offset: 0x000009FC
 	public static void DebugDrawPathFromEntity(Entity _e, PathEntity _path, Color _color)
 	{
 	}
 
-	// Token: 0x06009450 RID: 37968 RVA: 0x00381A90 File Offset: 0x0037FC90
+	// Token: 0x06009485 RID: 38021 RVA: 0x00383B68 File Offset: 0x00381D68
 	public static void CreateEmptyFlatLevel(string _worldName, PathAbstractions.AbstractedLocation _worldLocation, int _worldSize, int _terrainHeight = 60)
 	{
 		SdDirectory.CreateDirectory(_worldLocation.FullPath);
@@ -428,7 +428,7 @@ public class GameUtils
 		GameUtils.CreateWorldFilesForFlatLevel(_worldName, _worldSize, _worldLocation, _terrainHeight);
 	}
 
-	// Token: 0x06009451 RID: 37969 RVA: 0x00381AE4 File Offset: 0x0037FCE4
+	// Token: 0x06009486 RID: 38022 RVA: 0x00383BBC File Offset: 0x00381DBC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void CreateWorldFilesForFlatLevel(string _worldName, int _worldSize, PathAbstractions.AbstractedLocation _worldLocation, int _terrainHeight)
 	{
@@ -467,7 +467,7 @@ public class GameUtils
 		GameUtils.CreateEmptySplatMap(_worldSize, _worldLocation);
 	}
 
-	// Token: 0x06009452 RID: 37970 RVA: 0x00381C64 File Offset: 0x0037FE64
+	// Token: 0x06009487 RID: 38023 RVA: 0x00383D3C File Offset: 0x00381F3C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void CreateSimpleRadiationMap(int _worldSize, PathAbstractions.AbstractedLocation _worldLocation, int _radiationBorderSize = 128, int _downScale = 16)
 	{
@@ -491,7 +491,7 @@ public class GameUtils
 		SdFile.WriteAllBytes(_worldLocation.FullPath + "/radiation.png", texture2D.EncodeToPNG());
 	}
 
-	// Token: 0x06009453 RID: 37971 RVA: 0x00381D14 File Offset: 0x0037FF14
+	// Token: 0x06009488 RID: 38024 RVA: 0x00383DEC File Offset: 0x00381FEC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void CreateEmptySplatMap(int _worldSize, PathAbstractions.AbstractedLocation _worldLocation)
 	{
@@ -507,7 +507,7 @@ public class GameUtils
 		Log.Out(string.Format("Write tex took {0} ms", microStopwatch.ElapsedMilliseconds));
 	}
 
-	// Token: 0x06009454 RID: 37972 RVA: 0x00381DB8 File Offset: 0x0037FFB8
+	// Token: 0x06009489 RID: 38025 RVA: 0x00383E90 File Offset: 0x00382090
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void CreateForestBiomeMap(int _worldSize, PathAbstractions.AbstractedLocation _worldLocation, BiomeDefinition.BiomeType _biome = BiomeDefinition.BiomeType.PineForest)
 	{
@@ -520,7 +520,7 @@ public class GameUtils
 		Log.Out(string.Format("Write tex took {0} ms", microStopwatch.ElapsedMilliseconds));
 	}
 
-	// Token: 0x06009455 RID: 37973 RVA: 0x00381E30 File Offset: 0x00380030
+	// Token: 0x0600948A RID: 38026 RVA: 0x00383F08 File Offset: 0x00382108
 	public static void DeleteWorld(PathAbstractions.AbstractedLocation _worldLocation)
 	{
 		if (string.IsNullOrEmpty(_worldLocation.Name))
@@ -538,49 +538,49 @@ public class GameUtils
 		PathAbstractions.WorldsSearchPaths.InvalidateCache();
 	}
 
-	// Token: 0x06009456 RID: 37974 RVA: 0x00381EB0 File Offset: 0x003800B0
+	// Token: 0x0600948B RID: 38027 RVA: 0x00383F88 File Offset: 0x00382188
 	public static int WorldTimeToDays(ulong _worldTime)
 	{
 		return (int)(_worldTime / 24000UL + 1UL);
 	}
 
-	// Token: 0x06009457 RID: 37975 RVA: 0x00381EBE File Offset: 0x003800BE
+	// Token: 0x0600948C RID: 38028 RVA: 0x00383F96 File Offset: 0x00382196
 	public static int WorldTimeToHours(ulong _worldTime)
 	{
 		return (int)(_worldTime / 1000UL) % 24;
 	}
 
-	// Token: 0x06009458 RID: 37976 RVA: 0x00381ECC File Offset: 0x003800CC
+	// Token: 0x0600948D RID: 38029 RVA: 0x00383FA4 File Offset: 0x003821A4
 	public static int WorldTimeToMinutes(ulong _worldTime)
 	{
 		return (int)(_worldTime / 1000.0 * 60.0) % 60;
 	}
 
-	// Token: 0x06009459 RID: 37977 RVA: 0x00381EE9 File Offset: 0x003800E9
+	// Token: 0x0600948E RID: 38030 RVA: 0x00383FC1 File Offset: 0x003821C1
 	public static float WorldTimeToTotalSeconds(float _worldTime)
 	{
 		return _worldTime * 3.6f;
 	}
 
-	// Token: 0x0600945A RID: 37978 RVA: 0x00381EF2 File Offset: 0x003800F2
+	// Token: 0x0600948F RID: 38031 RVA: 0x00383FCA File Offset: 0x003821CA
 	public static uint WorldTimeToTotalMinutes(ulong _worldTime)
 	{
 		return (uint)(_worldTime * 0.06);
 	}
 
-	// Token: 0x0600945B RID: 37979 RVA: 0x00381F02 File Offset: 0x00380102
+	// Token: 0x06009490 RID: 38032 RVA: 0x00383FDA File Offset: 0x003821DA
 	public static int WorldTimeToTotalHours(ulong _worldTime)
 	{
 		return (int)(_worldTime / 1000UL);
 	}
 
-	// Token: 0x0600945C RID: 37980 RVA: 0x00381F0D File Offset: 0x0038010D
+	// Token: 0x06009491 RID: 38033 RVA: 0x00383FE5 File Offset: 0x003821E5
 	public static ulong TotalMinutesToWorldTime(uint _totalMinutes)
 	{
 		return (ulong)(_totalMinutes / 0.06);
 	}
 
-	// Token: 0x0600945D RID: 37981 RVA: 0x00381F20 File Offset: 0x00380120
+	// Token: 0x06009492 RID: 38034 RVA: 0x00383FF8 File Offset: 0x003821F8
 	[return: TupleElementNames(new string[] { "Days", "Hours", "Minutes" })]
 	public static ValueTuple<int, int, int> WorldTimeToElements(ulong _worldTime)
 	{
@@ -590,7 +590,7 @@ public class GameUtils
 		return new ValueTuple<int, int, int>(num, num2, num3);
 	}
 
-	// Token: 0x0600945E RID: 37982 RVA: 0x00381F60 File Offset: 0x00380160
+	// Token: 0x06009493 RID: 38035 RVA: 0x00384038 File Offset: 0x00382238
 	public static string WorldTimeToString(ulong _worldTime)
 	{
 		ValueTuple<int, int, int> valueTuple = GameUtils.WorldTimeToElements(_worldTime);
@@ -600,7 +600,7 @@ public class GameUtils
 		return string.Format("{0} {1:D2}:{2:D2}", item, item2, item3);
 	}
 
-	// Token: 0x0600945F RID: 37983 RVA: 0x00381FA4 File Offset: 0x003801A4
+	// Token: 0x06009494 RID: 38036 RVA: 0x0038407C File Offset: 0x0038227C
 	public static string WorldTimeToHourMinutesString(ulong _worldTime)
 	{
 		ValueTuple<int, int, int> valueTuple = GameUtils.WorldTimeToElements(_worldTime);
@@ -609,7 +609,7 @@ public class GameUtils
 		return string.Format("{0:D2}:{1:D2}", item, item2);
 	}
 
-	// Token: 0x06009460 RID: 37984 RVA: 0x00381FDC File Offset: 0x003801DC
+	// Token: 0x06009495 RID: 38037 RVA: 0x003840B4 File Offset: 0x003822B4
 	public static string WorldTimeDeltaToString(ulong _worldTime)
 	{
 		ValueTuple<int, int, int> valueTuple = GameUtils.WorldTimeToElements(_worldTime);
@@ -619,7 +619,7 @@ public class GameUtils
 		return string.Format("{0} {1:D2}:{2:D2}", item - 1, item2, item3);
 	}
 
-	// Token: 0x06009461 RID: 37985 RVA: 0x00382021 File Offset: 0x00380221
+	// Token: 0x06009496 RID: 38038 RVA: 0x003840F9 File Offset: 0x003822F9
 	public static ulong DayTimeToWorldTime(int _day, int _hours, int _minutes)
 	{
 		if (_day < 1)
@@ -629,7 +629,7 @@ public class GameUtils
 		return (ulong)((long)(_day - 1) * 24000L + (long)(_hours * 1000) + (long)(_minutes * 1000 / 60));
 	}
 
-	// Token: 0x06009462 RID: 37986 RVA: 0x0038204A File Offset: 0x0038024A
+	// Token: 0x06009497 RID: 38039 RVA: 0x00384122 File Offset: 0x00382322
 	public static ulong DaysToWorldTime(int _day)
 	{
 		if (_day < 1)
@@ -639,13 +639,13 @@ public class GameUtils
 		return (ulong)(((long)_day - 1L) * 24000L);
 	}
 
-	// Token: 0x06009463 RID: 37987 RVA: 0x0038205F File Offset: 0x0038025F
+	// Token: 0x06009498 RID: 38040 RVA: 0x00384137 File Offset: 0x00382337
 	public static ulong DaysToWorldTimeMidnight(int _day)
 	{
 		return GameUtils.DaysToWorldTime(_day) + 16000UL;
 	}
 
-	// Token: 0x06009464 RID: 37988 RVA: 0x00382070 File Offset: 0x00380270
+	// Token: 0x06009499 RID: 38041 RVA: 0x00384148 File Offset: 0x00382348
 	[return: TupleElementNames(new string[] { "duskHour", "dawnHour" })]
 	public static ValueTuple<int, int> CalcDuskDawnHours(int _dayLightLength)
 	{
@@ -671,7 +671,7 @@ public class GameUtils
 		return valueTuple;
 	}
 
-	// Token: 0x06009465 RID: 37989 RVA: 0x003820E0 File Offset: 0x003802E0
+	// Token: 0x0600949A RID: 38042 RVA: 0x003841B8 File Offset: 0x003823B8
 	public static bool IsBloodMoonTime(ulong _worldTime, [TupleElementNames(new string[] { "duskHour", "dawnHour" })] ValueTuple<int, int> _duskDawnTimes, int _bmDay)
 	{
 		ValueTuple<int, int, int> valueTuple = GameUtils.WorldTimeToElements(_worldTime);
@@ -680,7 +680,7 @@ public class GameUtils
 		return GameUtils.IsBloodMoonTime(_duskDawnTimes, item2, _bmDay, item);
 	}
 
-	// Token: 0x06009466 RID: 37990 RVA: 0x00382109 File Offset: 0x00380309
+	// Token: 0x0600949B RID: 38043 RVA: 0x003841E1 File Offset: 0x003823E1
 	public static bool IsBloodMoonTime([TupleElementNames(new string[] { "duskHour", "dawnHour" })] ValueTuple<int, int> _duskDawnTimes, int _hour, int _bmDay, int _day)
 	{
 		if (_day == _bmDay)
@@ -697,7 +697,7 @@ public class GameUtils
 		return false;
 	}
 
-	// Token: 0x06009467 RID: 37991 RVA: 0x00382130 File Offset: 0x00380330
+	// Token: 0x0600949C RID: 38044 RVA: 0x00384208 File Offset: 0x00382408
 	public static List<string> GetWorldFilesToTransmitToClient(string _worldFolder)
 	{
 		string[] files = SdDirectory.GetFiles(_worldFolder);
@@ -708,7 +708,7 @@ public class GameUtils
 		return GameUtils.GetWorldFilesToTransmitToClient(files);
 	}
 
-	// Token: 0x06009468 RID: 37992 RVA: 0x00382164 File Offset: 0x00380364
+	// Token: 0x0600949D RID: 38045 RVA: 0x0038423C File Offset: 0x0038243C
 	public static List<string> GetWorldFilesToTransmitToClient(ICollection<string> _files)
 	{
 		HashSet<string> hashSet = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -728,7 +728,7 @@ public class GameUtils
 		return list;
 	}
 
-	// Token: 0x06009469 RID: 37993 RVA: 0x00382260 File Offset: 0x00380460
+	// Token: 0x0600949E RID: 38046 RVA: 0x00384338 File Offset: 0x00382538
 	public static void DebugOutputGamePrefs(GameUtils.OutputDelegate _output)
 	{
 		SortedList<string, string> sortedList = new SortedList<string, string>();
@@ -751,7 +751,7 @@ public class GameUtils
 		}
 	}
 
-	// Token: 0x0600946A RID: 37994 RVA: 0x00382320 File Offset: 0x00380520
+	// Token: 0x0600949F RID: 38047 RVA: 0x003843F8 File Offset: 0x003825F8
 	public static void DebugOutputGameStats(GameUtils.OutputDelegate _output)
 	{
 		SortedList<string, string> sortedList = new SortedList<string, string>();
@@ -771,7 +771,7 @@ public class GameUtils
 		}
 	}
 
-	// Token: 0x0600946B RID: 37995 RVA: 0x003823B4 File Offset: 0x003805B4
+	// Token: 0x060094A0 RID: 38048 RVA: 0x0038448C File Offset: 0x0038268C
 	public static void KickPlayerForClientInfo(ClientInfo _cInfo, GameUtils.KickPlayerData _kickData)
 	{
 		_cInfo.SendPackage(NetPackageManager.GetPackage<NetPackagePlayerDenied>().Setup(_kickData));
@@ -782,7 +782,7 @@ public class GameUtils
 		ThreadManager.StartCoroutine(GameUtils.disconnectLater(0.5f, _cInfo));
 	}
 
-	// Token: 0x0600946C RID: 37996 RVA: 0x0038240E File Offset: 0x0038060E
+	// Token: 0x060094A1 RID: 38049 RVA: 0x003844E6 File Offset: 0x003826E6
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static IEnumerator disconnectLater(float _delayInSec, ClientInfo _clientInfo)
 	{
@@ -792,19 +792,19 @@ public class GameUtils
 		yield break;
 	}
 
-	// Token: 0x0600946D RID: 37997 RVA: 0x00382424 File Offset: 0x00380624
+	// Token: 0x060094A2 RID: 38050 RVA: 0x003844FC File Offset: 0x003826FC
 	public static void ForceDisconnect()
 	{
 		GameUtils.ForceDisconnect(new GameUtils.KickPlayerData(GameUtils.EKickReason.InternalNetConnectionError, 0, default(DateTime), ""));
 	}
 
-	// Token: 0x0600946E RID: 37998 RVA: 0x0038244C File Offset: 0x0038064C
+	// Token: 0x060094A3 RID: 38051 RVA: 0x00384524 File Offset: 0x00382724
 	public static void ForceDisconnect(GameUtils.KickPlayerData _kickData)
 	{
 		ThreadManager.StartCoroutine(GameUtils.ForceDisconnectRoutine(0.5f, _kickData));
 	}
 
-	// Token: 0x0600946F RID: 37999 RVA: 0x0038245F File Offset: 0x0038065F
+	// Token: 0x060094A4 RID: 38052 RVA: 0x00384537 File Offset: 0x00382737
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static IEnumerator ForceDisconnectRoutine(float delay, GameUtils.KickPlayerData kickData)
 	{
@@ -818,7 +818,7 @@ public class GameUtils
 		yield break;
 	}
 
-	// Token: 0x06009470 RID: 38000 RVA: 0x00382478 File Offset: 0x00380678
+	// Token: 0x060094A5 RID: 38053 RVA: 0x00384550 File Offset: 0x00382750
 	public static void WriteItemStack(PooledBinaryWriter _bw, IList<ItemStack> _itemStack)
 	{
 		_bw.Write((ushort)_itemStack.Count);
@@ -828,7 +828,7 @@ public class GameUtils
 		}
 	}
 
-	// Token: 0x06009471 RID: 38001 RVA: 0x003824B0 File Offset: 0x003806B0
+	// Token: 0x060094A6 RID: 38054 RVA: 0x00384588 File Offset: 0x00382788
 	public static ItemStack[] ReadItemStackOld(PooledBinaryReader _br)
 	{
 		int num = (int)_br.ReadUInt16();
@@ -844,7 +844,7 @@ public class GameUtils
 		return array;
 	}
 
-	// Token: 0x06009472 RID: 38002 RVA: 0x00382500 File Offset: 0x00380700
+	// Token: 0x060094A7 RID: 38055 RVA: 0x003845D8 File Offset: 0x003827D8
 	public static ItemStack[] ReadItemStack(PooledBinaryReader _br)
 	{
 		int num = (int)_br.ReadUInt16();
@@ -860,7 +860,7 @@ public class GameUtils
 		return array;
 	}
 
-	// Token: 0x06009473 RID: 38003 RVA: 0x00382550 File Offset: 0x00380750
+	// Token: 0x060094A8 RID: 38056 RVA: 0x00384628 File Offset: 0x00382828
 	public static void WriteItemValueArray(PooledBinaryWriter _bw, ItemValue[] _items)
 	{
 		_bw.Write((ushort)_items.Length);
@@ -875,7 +875,7 @@ public class GameUtils
 		}
 	}
 
-	// Token: 0x06009474 RID: 38004 RVA: 0x00382590 File Offset: 0x00380790
+	// Token: 0x060094A9 RID: 38057 RVA: 0x00384668 File Offset: 0x00382868
 	public static ItemValue[] ReadItemValueArray(PooledBinaryReader _br)
 	{
 		ItemValue[] array = new ItemValue[(int)_br.ReadUInt16()];
@@ -890,7 +890,7 @@ public class GameUtils
 		return array;
 	}
 
-	// Token: 0x06009475 RID: 38005 RVA: 0x003825D4 File Offset: 0x003807D4
+	// Token: 0x060094AA RID: 38058 RVA: 0x003846AC File Offset: 0x003828AC
 	public static void HarvestOnAttack(ItemActionData _actionData, Dictionary<string, ItemActionAttack.Bonuses> ToolBonuses)
 	{
 		if (_actionData.invData.world.IsEditor() || !(_actionData.invData.holdingEntity is EntityPlayerLocal) || _actionData.attackDetails == null || _actionData.attackDetails.itemsToDrop == null)
@@ -1063,7 +1063,7 @@ public class GameUtils
 		_actionData.attackDetails.blockBeingDamaged = BlockValue.Air;
 	}
 
-	// Token: 0x06009476 RID: 38006 RVA: 0x00382D20 File Offset: 0x00380F20
+	// Token: 0x060094AB RID: 38059 RVA: 0x00384DF8 File Offset: 0x00382FF8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool collectHarvestedItem(ItemActionData _actionData, ItemValue _iv, int _count, float _prob, bool _bScaleCountOnDamage = true)
 	{
@@ -1100,7 +1100,7 @@ public class GameUtils
 		return false;
 	}
 
-	// Token: 0x06009477 RID: 38007 RVA: 0x00382ED0 File Offset: 0x003810D0
+	// Token: 0x060094AC RID: 38060 RVA: 0x00384FA8 File Offset: 0x003831A8
 	public static void DrawCube(Vector3 _pos, Color _col)
 	{
 		global::UnityEngine.Debug.DrawLine(_pos + new Vector3(0.1f, 0.1f, 0.1f), _pos + new Vector3(0.9f, 0.1f, 0.1f), _col, 10f);
@@ -1117,13 +1117,13 @@ public class GameUtils
 		global::UnityEngine.Debug.DrawLine(_pos + new Vector3(0.9f, 0.1f, 0.9f), _pos + new Vector3(0.9f, 0.9f, 0.9f), _col, 10f);
 	}
 
-	// Token: 0x06009478 RID: 38008 RVA: 0x003831D1 File Offset: 0x003813D1
+	// Token: 0x060094AD RID: 38061 RVA: 0x003852A9 File Offset: 0x003834A9
 	public static string SafeStringFormat(string _s)
 	{
 		return _s.Replace("{", "{{").Replace("}", "}}");
 	}
 
-	// Token: 0x06009479 RID: 38009 RVA: 0x003831F4 File Offset: 0x003813F4
+	// Token: 0x060094AE RID: 38062 RVA: 0x003852CC File Offset: 0x003834CC
 	public static Vector3 GetNormalFromHitInfo(Vector3i _blockPos, Collider _hitCollider, int _hitTriangleIdx, out Vector3 _hitFaceCenter)
 	{
 		_hitFaceCenter = Vector3.zero;
@@ -1155,7 +1155,7 @@ public class GameUtils
 		return vector4;
 	}
 
-	// Token: 0x0600947A RID: 38010 RVA: 0x00383338 File Offset: 0x00381538
+	// Token: 0x060094AF RID: 38063 RVA: 0x00385410 File Offset: 0x00383610
 	public static BlockFace GetBlockFaceFromHitInfo(Vector3i _blockPos, BlockValue _blockValue, Collider _hitCollider, int _hitTriangleIdx, out Vector3 _hitFaceCenter, out Vector3 _hitFaceNormal)
 	{
 		_hitFaceCenter = Vector3.zero;
@@ -1276,7 +1276,7 @@ public class GameUtils
 		return BlockFace.None;
 	}
 
-	// Token: 0x0600947B RID: 38011 RVA: 0x003837A4 File Offset: 0x003819A4
+	// Token: 0x060094B0 RID: 38064 RVA: 0x0038587C File Offset: 0x00383A7C
 	public static string GetLaunchArgument(string _argumentName)
 	{
 		if (GameUtils.arguments == null)
@@ -1311,31 +1311,31 @@ public class GameUtils
 		return null;
 	}
 
-	// Token: 0x0600947C RID: 38012 RVA: 0x00383854 File Offset: 0x00381A54
+	// Token: 0x060094B1 RID: 38065 RVA: 0x0038592C File Offset: 0x00383B2C
 	public static bool IsBlockOrTerrain(string _tag)
 	{
 		return _tag == "B_Mesh" || _tag == "T_Mesh" || _tag == "T_Mesh_B" || _tag == "T_Block" || _tag == "T_Deco";
 	}
 
-	// Token: 0x0600947D RID: 38013 RVA: 0x003838A4 File Offset: 0x00381AA4
+	// Token: 0x060094B2 RID: 38066 RVA: 0x0038597C File Offset: 0x00383B7C
 	public static bool IsBlockOrTerrain(Component component)
 	{
 		return component.CompareTag("B_Mesh") || component.CompareTag("T_Mesh") || component.CompareTag("T_Mesh_B") || component.CompareTag("T_Block") || component.CompareTag("T_Deco");
 	}
 
-	// Token: 0x0600947E RID: 38014 RVA: 0x003838F4 File Offset: 0x00381AF4
+	// Token: 0x060094B3 RID: 38067 RVA: 0x003859CC File Offset: 0x00383BCC
 	public static ulong Vector3iToUInt64(Vector3i _v)
 	{
 		return (ulong)(((long)((_v.x + 32768) & 65535) << 32) | ((long)((_v.y + 32768) & 65535) << 16) | ((long)(_v.z + 32768) & 65535L));
 	}
 
-	// Token: 0x0600947F RID: 38015 RVA: 0x00383943 File Offset: 0x00381B43
+	// Token: 0x060094B4 RID: 38068 RVA: 0x00385A1B File Offset: 0x00383C1B
 	public static Vector3i UInt64ToVector3i(ulong _fullValue)
 	{
 		return new Vector3i((int)((_fullValue >> 32) & 65535UL) - 32768, (int)((_fullValue >> 16) & 65535UL) - 32768, (int)(_fullValue & 65535UL) - 32768);
 	}
 
-	// Token: 0x06009480 RID: 38016 RVA: 0x00383980 File Offset: 0x00381B80
+	// Token: 0x060094B5 RID: 38069 RVA: 0x00385A58 File Offset: 0x00383C58
 	public static char ValidateGameNameInput(string _text, int _charIndex, char _addedChar)
 	{
 		if (_addedChar >= 'Ā')
@@ -1357,7 +1357,7 @@ public class GameUtils
 		return '\0';
 	}
 
-	// Token: 0x06009481 RID: 38017 RVA: 0x003839D4 File Offset: 0x00381BD4
+	// Token: 0x060094B6 RID: 38070 RVA: 0x00385AAC File Offset: 0x00383CAC
 	public static char ValidateHexInput(string _text, int _charIndex, char _addedChar)
 	{
 		if ((_addedChar >= 'a' && _addedChar <= 'f') || (_addedChar >= 'A' && _addedChar <= 'F') || (_addedChar >= '0' && _addedChar <= '9'))
@@ -1367,7 +1367,7 @@ public class GameUtils
 		return '\0';
 	}
 
-	// Token: 0x06009482 RID: 38018 RVA: 0x003839F8 File Offset: 0x00381BF8
+	// Token: 0x060094B7 RID: 38071 RVA: 0x00385AD0 File Offset: 0x00383CD0
 	public static bool ValidateGameName(string _gameName)
 	{
 		string text = _gameName.Trim();
@@ -1385,7 +1385,7 @@ public class GameUtils
 		return !_gameName.EndsWith(".");
 	}
 
-	// Token: 0x06009483 RID: 38019 RVA: 0x00383A58 File Offset: 0x00381C58
+	// Token: 0x060094B8 RID: 38072 RVA: 0x00385B30 File Offset: 0x00383D30
 	public static PrefabInstance FindPrefabForBlockPos(List<PrefabInstance> prefabs, Vector3i hitPointBlockPos)
 	{
 		for (int i = 0; i < prefabs.Count; i++)
@@ -1398,7 +1398,7 @@ public class GameUtils
 		return null;
 	}
 
-	// Token: 0x06009484 RID: 38020 RVA: 0x00383B10 File Offset: 0x00381D10
+	// Token: 0x060094B9 RID: 38073 RVA: 0x00385BE8 File Offset: 0x00383DE8
 	public static int FindPaintIdForBlockFace(BlockValue _bv, BlockFace blockFace, out string _name, int _channel)
 	{
 		int sideTextureId = _bv.Block.GetSideTextureId(_bv, blockFace, _channel);
@@ -1414,7 +1414,7 @@ public class GameUtils
 		return 0;
 	}
 
-	// Token: 0x06009485 RID: 38021 RVA: 0x00383B70 File Offset: 0x00381D70
+	// Token: 0x060094BA RID: 38074 RVA: 0x00385C48 File Offset: 0x00383E48
 	public static Vector3i Mirror(EnumMirrorAlong _axis, Vector3i _pos, Vector3i _prefabSize)
 	{
 		if (_axis == EnumMirrorAlong.XAxis)
@@ -1428,7 +1428,7 @@ public class GameUtils
 		return new Vector3i(_pos.x, _prefabSize.y - _pos.y - 1, _pos.z);
 	}
 
-	// Token: 0x06009486 RID: 38022 RVA: 0x00383BE8 File Offset: 0x00381DE8
+	// Token: 0x060094BB RID: 38075 RVA: 0x00385CC0 File Offset: 0x00383EC0
 	public static Vector3 Mirror(EnumMirrorAlong _axis, Vector3 _pos, Vector3i _prefabSize)
 	{
 		if (_axis == EnumMirrorAlong.XAxis)
@@ -1442,13 +1442,13 @@ public class GameUtils
 		return new Vector3(_pos.x, (float)_prefabSize.y - _pos.y, _pos.z);
 	}
 
-	// Token: 0x06009487 RID: 38023 RVA: 0x00383C5D File Offset: 0x00381E5D
+	// Token: 0x060094BC RID: 38076 RVA: 0x00385D35 File Offset: 0x00383F35
 	public static void TakeScreenShot(GameUtils.EScreenshotMode _screenshotMode, string _overrideScreenshotFilePath = null, float _borderPerc = 0f, bool _b4to3 = false, int _rescaleToW = 0, int _rescaleToH = 0, bool _isSaveTGA = false)
 	{
 		ThreadManager.StartCoroutine(GameUtils.TakeScreenshotEnum(_screenshotMode, _overrideScreenshotFilePath, _borderPerc, _b4to3, _rescaleToW, _rescaleToH, _isSaveTGA));
 	}
 
-	// Token: 0x06009488 RID: 38024 RVA: 0x00383C74 File Offset: 0x00381E74
+	// Token: 0x060094BD RID: 38077 RVA: 0x00385D4C File Offset: 0x00383F4C
 	public static IEnumerator TakeScreenshotEnum(GameUtils.EScreenshotMode _screenshotMode, string _overrideScreenshotFilePath = null, float _borderPerc = 0f, bool _b4to3 = false, int _rescaleToW = 0, int _rescaleToH = 0, bool _isSaveTGA = false)
 	{
 		yield return new WaitForEndOfFrame();
@@ -1503,7 +1503,7 @@ public class GameUtils
 		yield break;
 	}
 
-	// Token: 0x06009489 RID: 38025 RVA: 0x00383CB0 File Offset: 0x00381EB0
+	// Token: 0x060094BE RID: 38078 RVA: 0x00385D88 File Offset: 0x00383F88
 	public static Rect GetScreenshotRect(float _borderPerc = 0f, bool _b4to3 = false)
 	{
 		float num = 0f;
@@ -1527,7 +1527,7 @@ public class GameUtils
 		return new Rect(num, num2, num3, num4);
 	}
 
-	// Token: 0x0600948A RID: 38026 RVA: 0x00383D36 File Offset: 0x00381F36
+	// Token: 0x060094BF RID: 38079 RVA: 0x00385E0E File Offset: 0x0038400E
 	public static void StartPlaytesting(string _prefabName)
 	{
 		if (string.IsNullOrEmpty(_prefabName))
@@ -1539,7 +1539,7 @@ public class GameUtils
 		ThreadManager.StartCoroutine(GameUtils.startPlaytestLater(_prefabName));
 	}
 
-	// Token: 0x0600948B RID: 38027 RVA: 0x00383D5D File Offset: 0x00381F5D
+	// Token: 0x060094C0 RID: 38080 RVA: 0x00385E35 File Offset: 0x00384035
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator startPlaytestLater(string _prefabName)
 	{
@@ -1560,19 +1560,19 @@ public class GameUtils
 		yield break;
 	}
 
-	// Token: 0x0600948C RID: 38028 RVA: 0x00383D6C File Offset: 0x00381F6C
+	// Token: 0x060094C1 RID: 38081 RVA: 0x00385E44 File Offset: 0x00384044
 	public static bool IsPlaytesting()
 	{
 		return GamePrefs.GetString(EnumGamePrefs.GameWorld) == "Playtesting";
 	}
 
-	// Token: 0x0600948D RID: 38029 RVA: 0x00383D7F File Offset: 0x00381F7F
+	// Token: 0x060094C2 RID: 38082 RVA: 0x00385E57 File Offset: 0x00384057
 	public static bool IsWorldEditor()
 	{
 		return GameModeEditWorld.TypeName.Equals(GamePrefs.GetString(EnumGamePrefs.GameMode)) && GamePrefs.GetString(EnumGamePrefs.GameName) == "WorldEditor";
 	}
 
-	// Token: 0x0600948E RID: 38030 RVA: 0x00383DA7 File Offset: 0x00381FA7
+	// Token: 0x060094C3 RID: 38083 RVA: 0x00385E7F File Offset: 0x0038407F
 	public static void StartSinglePrefabEditingWithMessage(XUi _xui = null)
 	{
 		GameUtils.StartSinglePrefabEditing(delegate(NetworkConnectionError _error)
@@ -1584,7 +1584,7 @@ public class GameUtils
 		});
 	}
 
-	// Token: 0x0600948F RID: 38031 RVA: 0x00383DC8 File Offset: 0x00381FC8
+	// Token: 0x060094C4 RID: 38084 RVA: 0x00385EA0 File Offset: 0x003840A0
 	public static void StartSinglePrefabEditing(Action<NetworkConnectionError> _callback = null)
 	{
 		if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -1597,7 +1597,7 @@ public class GameUtils
 		ThreadManager.StartCoroutine(GameUtils.startSinglePrefabEditingLater(0f, _callback));
 	}
 
-	// Token: 0x06009490 RID: 38032 RVA: 0x00383E14 File Offset: 0x00382014
+	// Token: 0x060094C5 RID: 38085 RVA: 0x00385EEC File Offset: 0x003840EC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator startSinglePrefabEditingLater(float _delay, Action<NetworkConnectionError> _callback)
 	{
@@ -1619,19 +1619,19 @@ public class GameUtils
 		yield break;
 	}
 
-	// Token: 0x06009491 RID: 38033 RVA: 0x00383E2A File Offset: 0x0038202A
+	// Token: 0x060094C6 RID: 38086 RVA: 0x00385F02 File Offset: 0x00384102
 	public static float GetOreNoiseAt(PerlinNoise _noise, int _x, int _y, int _z)
 	{
 		return ((float)_noise.Noise((double)((float)_x * 0.05f), (double)((float)_y * 0.05f), (double)((float)_z * 0.05f)) - 0.333f) * 3f;
 	}
 
-	// Token: 0x06009492 RID: 38034 RVA: 0x00383E5A File Offset: 0x0038205A
+	// Token: 0x060094C7 RID: 38087 RVA: 0x00385F32 File Offset: 0x00384132
 	public static bool CheckOreNoiseAt(PerlinNoise _noise, int _x, int _y, int _z)
 	{
 		return GameUtils.GetOreNoiseAt(_noise, _x, _y, _z) > 0f;
 	}
 
-	// Token: 0x06009493 RID: 38035 RVA: 0x00383E6C File Offset: 0x0038206C
+	// Token: 0x060094C8 RID: 38088 RVA: 0x00385F44 File Offset: 0x00384144
 	public static Color32 UIntToColor(uint color, bool _includeAlpha = false)
 	{
 		if (_includeAlpha)
@@ -1641,7 +1641,7 @@ public class GameUtils
 		return new Color32((byte)(color >> 16), (byte)(color >> 8), (byte)color, byte.MaxValue);
 	}
 
-	// Token: 0x06009494 RID: 38036 RVA: 0x00383E9C File Offset: 0x0038209C
+	// Token: 0x060094C9 RID: 38089 RVA: 0x00385F74 File Offset: 0x00384174
 	public static uint ColorToUInt(Color32 color, bool _includeAlpha = false)
 	{
 		if (_includeAlpha)
@@ -1651,7 +1651,7 @@ public class GameUtils
 		return (uint)(((int)color.r << 16) | ((int)color.g << 8) | (int)color.b);
 	}
 
-	// Token: 0x06009495 RID: 38037 RVA: 0x00383EEC File Offset: 0x003820EC
+	// Token: 0x060094CA RID: 38090 RVA: 0x00385FC4 File Offset: 0x003841C4
 	public static void WaterFloodFill(GridCompressedData<byte> _cols, byte[] _waterChunks16x16Height, int _width, HeightMap _heightMap, int _posX, int _maxY, int _posZ, byte _colWater, byte _colBorder, List<Vector2i> _listPos, int _minX = -2147483648, int _maxX = 2147483647, int _minZ = -2147483648, int _maxZ = 2147483647, int _worldScale = 1)
 	{
 		int num = _heightMap.GetHeight() * _worldScale;
@@ -1705,7 +1705,7 @@ public class GameUtils
 		while (_listPos.Count > 0);
 	}
 
-	// Token: 0x06009496 RID: 38038 RVA: 0x00384094 File Offset: 0x00382294
+	// Token: 0x060094CB RID: 38091 RVA: 0x0038616C File Offset: 0x0038436C
 	public static GameUtils.EPlayerHomeType CheckForAnyPlayerHome(World world, Vector3i BoxMin, Vector3i BoxMax)
 	{
 		double num = (double)GameStats.GetInt(EnumGameStats.LandClaimExpiryTime) * 24.0;
@@ -1744,7 +1744,7 @@ public class GameUtils
 		return GameUtils.EPlayerHomeType.None;
 	}
 
-	// Token: 0x06009497 RID: 38039 RVA: 0x00384284 File Offset: 0x00382484
+	// Token: 0x060094CC RID: 38092 RVA: 0x0038635C File Offset: 0x0038455C
 	public static Transform FindDeepChild(Transform _parent, string _transformName)
 	{
 		Transform transform = _parent.Find(_transformName);
@@ -1764,7 +1764,7 @@ public class GameUtils
 		return transform;
 	}
 
-	// Token: 0x06009498 RID: 38040 RVA: 0x003842D4 File Offset: 0x003824D4
+	// Token: 0x060094CD RID: 38093 RVA: 0x003863AC File Offset: 0x003845AC
 	public static Transform FindDeepChildActive(Transform _parent, string _transformName)
 	{
 		Transform transform = _parent.Find(_transformName);
@@ -1788,7 +1788,7 @@ public class GameUtils
 		return transform;
 	}
 
-	// Token: 0x06009499 RID: 38041 RVA: 0x0038433D File Offset: 0x0038253D
+	// Token: 0x060094CE RID: 38094 RVA: 0x00386415 File Offset: 0x00384615
 	public static int GetViewDistance()
 	{
 		if (GamePrefs.GetString(EnumGamePrefs.GameWorld) == "Empty")
@@ -1798,7 +1798,7 @@ public class GameUtils
 		return GameStats.GetInt(EnumGameStats.AllowedViewDistance);
 	}
 
-	// Token: 0x0600949A RID: 38042 RVA: 0x0038435C File Offset: 0x0038255C
+	// Token: 0x060094CF RID: 38095 RVA: 0x00386434 File Offset: 0x00384634
 	public static Vector3 GetUpdatedNormalAtPosition(Vector3i _worldPos, bool _saveNrmToChunk = false)
 	{
 		int terrainHeight = (int)GameManager.Instance.World.GetTerrainHeight(_worldPos.x, _worldPos.z);
@@ -1830,14 +1830,14 @@ public class GameUtils
 		return Vector3.Cross(vector, vector2).normalized;
 	}
 
-	// Token: 0x0600949B RID: 38043 RVA: 0x00384567 File Offset: 0x00382767
+	// Token: 0x060094D0 RID: 38096 RVA: 0x0038663F File Offset: 0x0038483F
 	public static GameUtils.DirEightWay GetDirByNormal(Vector2 _normal)
 	{
 		_normal.Normalize();
 		return GameUtils.GetDirByNormal(new Vector2i(Mathf.RoundToInt(_normal.x), Mathf.RoundToInt(_normal.y)));
 	}
 
-	// Token: 0x0600949C RID: 38044 RVA: 0x00384590 File Offset: 0x00382790
+	// Token: 0x060094D1 RID: 38097 RVA: 0x00386668 File Offset: 0x00384868
 	public static GameUtils.DirEightWay GetDirByNormal(Vector2i _normal)
 	{
 		for (int i = 0; i < GameUtils.NeighborsEightWay.Count; i++)
@@ -1850,7 +1850,7 @@ public class GameUtils
 		return GameUtils.DirEightWay.None;
 	}
 
-	// Token: 0x0600949D RID: 38045 RVA: 0x003845CC File Offset: 0x003827CC
+	// Token: 0x060094D2 RID: 38098 RVA: 0x003866A4 File Offset: 0x003848A4
 	public static GameUtils.DirEightWay GetClosestDirection(float _rotation, bool _limitTo90Degress = false)
 	{
 		_rotation = MathUtils.Mod(_rotation, 360f);
@@ -1904,7 +1904,7 @@ public class GameUtils
 		}
 	}
 
-	// Token: 0x0600949E RID: 38046 RVA: 0x00384688 File Offset: 0x00382888
+	// Token: 0x060094D3 RID: 38099 RVA: 0x00386760 File Offset: 0x00384960
 	public static void DestroyAllChildrenBut(Transform t, string _excluded)
 	{
 		bool isPlaying = Application.isPlaying;
@@ -1929,7 +1929,7 @@ public class GameUtils
 		}
 	}
 
-	// Token: 0x0600949F RID: 38047 RVA: 0x003846F8 File Offset: 0x003828F8
+	// Token: 0x060094D4 RID: 38100 RVA: 0x003867D0 File Offset: 0x003849D0
 	public static void DestroyAllChildrenBut(Transform t, List<string> _excluded)
 	{
 		bool isPlaying = Application.isPlaying;
@@ -1951,7 +1951,7 @@ public class GameUtils
 		}
 	}
 
-	// Token: 0x060094A0 RID: 38048 RVA: 0x00384758 File Offset: 0x00382958
+	// Token: 0x060094D5 RID: 38101 RVA: 0x00386830 File Offset: 0x00384A30
 	public static void DestroyAllChildrenImmediatelyBut(Transform t, List<string> _excluded)
 	{
 		for (int i = t.childCount - 1; i >= 0; i--)
@@ -1964,7 +1964,7 @@ public class GameUtils
 		}
 	}
 
-	// Token: 0x060094A1 RID: 38049 RVA: 0x00384799 File Offset: 0x00382999
+	// Token: 0x060094D6 RID: 38102 RVA: 0x00386871 File Offset: 0x00384A71
 	public static void NullThenDestroy<T>(ref T obj) where T : global::UnityEngine.Object
 	{
 		T t = obj;
@@ -1972,7 +1972,7 @@ public class GameUtils
 		global::UnityEngine.Object.Destroy(t);
 	}
 
-	// Token: 0x060094A2 RID: 38050 RVA: 0x003847B4 File Offset: 0x003829B4
+	// Token: 0x060094D7 RID: 38103 RVA: 0x0038688C File Offset: 0x00384A8C
 	public static void SetMeshVertexAttributes(Mesh mesh, bool compressPosition = true)
 	{
 		VertexAttributeDescriptor[] vertexAttributes = mesh.GetVertexAttributes();
@@ -1980,7 +1980,7 @@ public class GameUtils
 		mesh.SetVertexBufferParams(mesh.vertexCount, vertexAttributes);
 	}
 
-	// Token: 0x060094A3 RID: 38051 RVA: 0x003847E4 File Offset: 0x003829E4
+	// Token: 0x060094D8 RID: 38104 RVA: 0x003868BC File Offset: 0x00384ABC
 	public unsafe static void ApplyCompressedVertexAttributes(Span<VertexAttributeDescriptor> attributes, bool compressPosition = true)
 	{
 		for (int i = 0; i < attributes.Length; i++)
@@ -2011,42 +2011,42 @@ public class GameUtils
 		}
 	}
 
-	// Token: 0x04006EF6 RID: 28406
+	// Token: 0x04006F14 RID: 28436
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Collider[] overlapBoxHits = new Collider[50];
 
-	// Token: 0x04006EF7 RID: 28407
+	// Token: 0x04006F15 RID: 28437
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static GameRandom random;
 
-	// Token: 0x04006EF8 RID: 28408
+	// Token: 0x04006F16 RID: 28438
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static FastTags<TagGroup.Global> oreTag = FastTags<TagGroup.Global>.Parse("ore");
 
-	// Token: 0x04006EF9 RID: 28409
+	// Token: 0x04006F17 RID: 28439
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static FastTags<TagGroup.Global> cropTag = FastTags<TagGroup.Global>.Parse("crops");
 
-	// Token: 0x04006EFA RID: 28410
+	// Token: 0x04006F18 RID: 28440
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static FastTags<TagGroup.Global> seedMultiTag = FastTags<TagGroup.Global>.Parse("seedMulti");
 
-	// Token: 0x04006EFB RID: 28411
+	// Token: 0x04006F19 RID: 28441
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly List<Vector3> tempVertices = new List<Vector3>(16384);
 
-	// Token: 0x04006EFC RID: 28412
+	// Token: 0x04006F1A RID: 28442
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly List<int> tempTriangles = new List<int>(16384);
 
-	// Token: 0x04006EFD RID: 28413
+	// Token: 0x04006F1B RID: 28443
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Dictionary<string, string> arguments;
 
-	// Token: 0x04006EFE RID: 28414
+	// Token: 0x04006F1C RID: 28444
 	public static string lastSavedScreenshotFilename;
 
-	// Token: 0x04006EFF RID: 28415
+	// Token: 0x04006F1D RID: 28445
 	public static List<Vector2i> NeighborsEightWay = new List<Vector2i>
 	{
 		new Vector2i(0, 1),
@@ -2059,11 +2059,11 @@ public class GameUtils
 		new Vector2i(-1, 1)
 	};
 
-	// Token: 0x02001231 RID: 4657
+	// Token: 0x02001236 RID: 4662
 	public class WorldInfo
 	{
-		// Token: 0x170011DC RID: 4572
-		// (get) Token: 0x060094A6 RID: 38054 RVA: 0x0038496E File Offset: 0x00382B6E
+		// Token: 0x170011E0 RID: 4576
+		// (get) Token: 0x060094DB RID: 38107 RVA: 0x00386A46 File Offset: 0x00384C46
 		public Vector2i WorldSize
 		{
 			get
@@ -2072,7 +2072,7 @@ public class GameUtils
 			}
 		}
 
-		// Token: 0x060094A7 RID: 38055 RVA: 0x00384984 File Offset: 0x00382B84
+		// Token: 0x060094DC RID: 38108 RVA: 0x00386A5C File Offset: 0x00384C5C
 		public WorldInfo(string _name, string _description, string[] _modes, Vector2i _heightmapSize, int _scale, bool _fixedWaterLevel, bool _randomGeneratedWorld, VersionInformation _gameVersionCreated, DynamicProperties _dynamicProperties = null)
 		{
 			this.Valid = true;
@@ -2087,7 +2087,7 @@ public class GameUtils
 			this.DynamicProperties = _dynamicProperties;
 		}
 
-		// Token: 0x060094A8 RID: 38056 RVA: 0x003849E4 File Offset: 0x00382BE4
+		// Token: 0x060094DD RID: 38109 RVA: 0x00386ABC File Offset: 0x00384CBC
 		public void Save(PathAbstractions.AbstractedLocation _worldLocation)
 		{
 			if (_worldLocation.Type == PathAbstractions.EAbstractedLocationType.None)
@@ -2109,7 +2109,7 @@ public class GameUtils
 			xmlDocument.SdSave(_worldLocation.FullPath + "/map_info.xml");
 		}
 
-		// Token: 0x060094A9 RID: 38057 RVA: 0x00384BC0 File Offset: 0x00382DC0
+		// Token: 0x060094DE RID: 38110 RVA: 0x00386C98 File Offset: 0x00384E98
 		public static GameUtils.WorldInfo LoadWorldInfo(PathAbstractions.AbstractedLocation _worldLocation)
 		{
 			try
@@ -2210,126 +2210,125 @@ public class GameUtils
 			}
 			catch (Exception ex)
 			{
-				Log.Error("Error reading WorldInfo for " + (_worldLocation.FullPath ?? "<null>"));
-				Log.Exception(ex);
+				Log.Exception(ex, "Error reading WorldInfo for " + (_worldLocation.FullPath ?? "<null>"), "Game", new SdtdErrorCodes?(SdtdErrorCodes.InvalidWorldInfo));
 			}
 			return null;
 		}
 
-		// Token: 0x04006F00 RID: 28416
+		// Token: 0x04006F1E RID: 28446
 		public readonly bool Valid;
 
-		// Token: 0x04006F01 RID: 28417
+		// Token: 0x04006F1F RID: 28447
 		public readonly string Name;
 
-		// Token: 0x04006F02 RID: 28418
+		// Token: 0x04006F20 RID: 28448
 		public readonly string Description;
 
-		// Token: 0x04006F03 RID: 28419
+		// Token: 0x04006F21 RID: 28449
 		public readonly string[] Modes;
 
-		// Token: 0x04006F04 RID: 28420
+		// Token: 0x04006F22 RID: 28450
 		public readonly Vector2i HeightmapSize;
 
-		// Token: 0x04006F05 RID: 28421
+		// Token: 0x04006F23 RID: 28451
 		public readonly int Scale;
 
-		// Token: 0x04006F06 RID: 28422
+		// Token: 0x04006F24 RID: 28452
 		public readonly bool FixedWaterLevel;
 
-		// Token: 0x04006F07 RID: 28423
+		// Token: 0x04006F25 RID: 28453
 		public readonly bool RandomGeneratedWorld;
 
-		// Token: 0x04006F08 RID: 28424
+		// Token: 0x04006F26 RID: 28454
 		public readonly VersionInformation GameVersionCreated;
 
-		// Token: 0x04006F09 RID: 28425
+		// Token: 0x04006F27 RID: 28455
 		public readonly DynamicProperties DynamicProperties;
 	}
 
-	// Token: 0x02001233 RID: 4659
-	// (Invoke) Token: 0x060094AF RID: 38063
+	// Token: 0x02001238 RID: 4664
+	// (Invoke) Token: 0x060094E4 RID: 38116
 	public delegate void OutputDelegate(string _text);
 
-	// Token: 0x02001234 RID: 4660
+	// Token: 0x02001239 RID: 4665
 	public enum EKickReason
 	{
-		// Token: 0x04006F0E RID: 28430
-		EmptyNameOrPlayerID,
-		// Token: 0x04006F0F RID: 28431
-		InvalidUserId,
-		// Token: 0x04006F10 RID: 28432
-		DuplicatePlayerID,
-		// Token: 0x04006F11 RID: 28433
-		InvalidAuthTicket,
-		// Token: 0x04006F12 RID: 28434
-		VersionMismatch,
-		// Token: 0x04006F13 RID: 28435
-		PlayerLimitExceeded,
-		// Token: 0x04006F14 RID: 28436
-		Banned,
-		// Token: 0x04006F15 RID: 28437
-		NotOnWhitelist,
-		// Token: 0x04006F16 RID: 28438
-		PlatformAuthenticationBeginFailed,
-		// Token: 0x04006F17 RID: 28439
-		PlatformAuthenticationFailed,
-		// Token: 0x04006F18 RID: 28440
-		ManualKick,
-		// Token: 0x04006F19 RID: 28441
-		EacViolation,
-		// Token: 0x04006F1A RID: 28442
-		EacBan,
-		// Token: 0x04006F1B RID: 28443
-		PlayerLimitExceededNonVIP,
-		// Token: 0x04006F1C RID: 28444
-		GameStillLoading,
-		// Token: 0x04006F1D RID: 28445
-		GamePaused,
-		// Token: 0x04006F1E RID: 28446
-		ModDecision,
-		// Token: 0x04006F1F RID: 28447
-		FriendsOnly,
-		// Token: 0x04006F20 RID: 28448
-		UnknownNetPackage,
-		// Token: 0x04006F21 RID: 28449
-		EncryptionFailure,
-		// Token: 0x04006F22 RID: 28450
-		UnsupportedPlatform,
-		// Token: 0x04006F23 RID: 28451
-		CrossPlatformAuthenticationBeginFailed,
-		// Token: 0x04006F24 RID: 28452
-		CrossPlatformAuthenticationFailed,
-		// Token: 0x04006F25 RID: 28453
-		WrongCrossPlatform,
-		// Token: 0x04006F26 RID: 28454
-		EosEacViolation,
-		// Token: 0x04006F27 RID: 28455
-		MultiplayerBlockedForHostAccount,
-		// Token: 0x04006F28 RID: 28456
-		BadMTUPackets,
-		// Token: 0x04006F29 RID: 28457
-		CrossplayDisabled,
-		// Token: 0x04006F2A RID: 28458
-		InternalNetConnectionError,
-		// Token: 0x04006F2B RID: 28459
-		InviteOnly,
 		// Token: 0x04006F2C RID: 28460
-		SessionClosed,
+		EmptyNameOrPlayerID,
 		// Token: 0x04006F2D RID: 28461
-		PersistentPlayerDataExceeded,
+		InvalidUserId,
 		// Token: 0x04006F2E RID: 28462
-		PlatformPlayerLimitExceeded,
+		DuplicatePlayerID,
 		// Token: 0x04006F2F RID: 28463
-		EncryptionAgreementInvalidSignature,
+		InvalidAuthTicket,
 		// Token: 0x04006F30 RID: 28464
+		VersionMismatch,
+		// Token: 0x04006F31 RID: 28465
+		PlayerLimitExceeded,
+		// Token: 0x04006F32 RID: 28466
+		Banned,
+		// Token: 0x04006F33 RID: 28467
+		NotOnWhitelist,
+		// Token: 0x04006F34 RID: 28468
+		PlatformAuthenticationBeginFailed,
+		// Token: 0x04006F35 RID: 28469
+		PlatformAuthenticationFailed,
+		// Token: 0x04006F36 RID: 28470
+		ManualKick,
+		// Token: 0x04006F37 RID: 28471
+		EacViolation,
+		// Token: 0x04006F38 RID: 28472
+		EacBan,
+		// Token: 0x04006F39 RID: 28473
+		PlayerLimitExceededNonVIP,
+		// Token: 0x04006F3A RID: 28474
+		GameStillLoading,
+		// Token: 0x04006F3B RID: 28475
+		GamePaused,
+		// Token: 0x04006F3C RID: 28476
+		ModDecision,
+		// Token: 0x04006F3D RID: 28477
+		FriendsOnly,
+		// Token: 0x04006F3E RID: 28478
+		UnknownNetPackage,
+		// Token: 0x04006F3F RID: 28479
+		EncryptionFailure,
+		// Token: 0x04006F40 RID: 28480
+		UnsupportedPlatform,
+		// Token: 0x04006F41 RID: 28481
+		CrossPlatformAuthenticationBeginFailed,
+		// Token: 0x04006F42 RID: 28482
+		CrossPlatformAuthenticationFailed,
+		// Token: 0x04006F43 RID: 28483
+		WrongCrossPlatform,
+		// Token: 0x04006F44 RID: 28484
+		EosEacViolation,
+		// Token: 0x04006F45 RID: 28485
+		MultiplayerBlockedForHostAccount,
+		// Token: 0x04006F46 RID: 28486
+		BadMTUPackets,
+		// Token: 0x04006F47 RID: 28487
+		CrossplayDisabled,
+		// Token: 0x04006F48 RID: 28488
+		InternalNetConnectionError,
+		// Token: 0x04006F49 RID: 28489
+		InviteOnly,
+		// Token: 0x04006F4A RID: 28490
+		SessionClosed,
+		// Token: 0x04006F4B RID: 28491
+		PersistentPlayerDataExceeded,
+		// Token: 0x04006F4C RID: 28492
+		PlatformPlayerLimitExceeded,
+		// Token: 0x04006F4D RID: 28493
+		EncryptionAgreementInvalidSignature,
+		// Token: 0x04006F4E RID: 28494
 		EncryptionAgreementError
 	}
 
-	// Token: 0x02001235 RID: 4661
+	// Token: 0x0200123A RID: 4666
 	public struct KickPlayerData
 	{
-		// Token: 0x060094B2 RID: 38066 RVA: 0x00384FE4 File Offset: 0x003831E4
+		// Token: 0x060094E7 RID: 38119 RVA: 0x003870C4 File Offset: 0x003852C4
 		public KickPlayerData(GameUtils.EKickReason _kickReason, int _apiResponseEnum = 0, DateTime _banUntil = default(DateTime), string _customReason = "")
 		{
 			this.reason = _kickReason;
@@ -2338,7 +2337,7 @@ public class GameUtils
 			this.customReason = _customReason ?? string.Empty;
 		}
 
-		// Token: 0x060094B3 RID: 38067 RVA: 0x0038500C File Offset: 0x0038320C
+		// Token: 0x060094E8 RID: 38120 RVA: 0x003870EC File Offset: 0x003852EC
 		public string LocalizedMessage()
 		{
 			switch (this.reason)
@@ -2467,7 +2466,7 @@ public class GameUtils
 			return Localization.Get("auth_unknown", false, null);
 		}
 
-		// Token: 0x060094B4 RID: 38068 RVA: 0x003855F0 File Offset: 0x003837F0
+		// Token: 0x060094E9 RID: 38121 RVA: 0x003876D0 File Offset: 0x003858D0
 		public override string ToString()
 		{
 			switch (this.reason)
@@ -2534,63 +2533,63 @@ public class GameUtils
 			return "Unknown reason";
 		}
 
-		// Token: 0x04006F31 RID: 28465
+		// Token: 0x04006F4F RID: 28495
 		public GameUtils.EKickReason reason;
 
-		// Token: 0x04006F32 RID: 28466
+		// Token: 0x04006F50 RID: 28496
 		public int apiResponseEnum;
 
-		// Token: 0x04006F33 RID: 28467
+		// Token: 0x04006F51 RID: 28497
 		public DateTime banUntil;
 
-		// Token: 0x04006F34 RID: 28468
+		// Token: 0x04006F52 RID: 28498
 		public string customReason;
 	}
 
-	// Token: 0x02001236 RID: 4662
+	// Token: 0x0200123B RID: 4667
 	public enum EScreenshotMode
 	{
-		// Token: 0x04006F36 RID: 28470
+		// Token: 0x04006F54 RID: 28500
 		File,
-		// Token: 0x04006F37 RID: 28471
+		// Token: 0x04006F55 RID: 28501
 		Clipboard,
-		// Token: 0x04006F38 RID: 28472
+		// Token: 0x04006F56 RID: 28502
 		Both
 	}
 
-	// Token: 0x02001237 RID: 4663
+	// Token: 0x0200123C RID: 4668
 	public enum EPlayerHomeType
 	{
-		// Token: 0x04006F3A RID: 28474
+		// Token: 0x04006F58 RID: 28504
 		None,
-		// Token: 0x04006F3B RID: 28475
+		// Token: 0x04006F59 RID: 28505
 		Landclaim,
-		// Token: 0x04006F3C RID: 28476
+		// Token: 0x04006F5A RID: 28506
 		Bedroll
 	}
 
-	// Token: 0x02001238 RID: 4664
+	// Token: 0x0200123D RID: 4669
 	public enum DirEightWay : sbyte
 	{
-		// Token: 0x04006F3E RID: 28478
+		// Token: 0x04006F5C RID: 28508
 		None = -1,
-		// Token: 0x04006F3F RID: 28479
+		// Token: 0x04006F5D RID: 28509
 		N,
-		// Token: 0x04006F40 RID: 28480
+		// Token: 0x04006F5E RID: 28510
 		NE,
-		// Token: 0x04006F41 RID: 28481
+		// Token: 0x04006F5F RID: 28511
 		E,
-		// Token: 0x04006F42 RID: 28482
+		// Token: 0x04006F60 RID: 28512
 		SE,
-		// Token: 0x04006F43 RID: 28483
+		// Token: 0x04006F61 RID: 28513
 		S,
-		// Token: 0x04006F44 RID: 28484
+		// Token: 0x04006F62 RID: 28514
 		SW,
-		// Token: 0x04006F45 RID: 28485
+		// Token: 0x04006F63 RID: 28515
 		W,
-		// Token: 0x04006F46 RID: 28486
+		// Token: 0x04006F64 RID: 28516
 		NW,
-		// Token: 0x04006F47 RID: 28487
+		// Token: 0x04006F65 RID: 28517
 		COUNT
 	}
 }

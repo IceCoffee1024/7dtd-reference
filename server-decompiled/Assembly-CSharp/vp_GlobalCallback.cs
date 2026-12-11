@@ -1,5 +1,5 @@
 ﻿using System;
 
-// Token: 0x0200157D RID: 5501
-// (Invoke) Token: 0x0600AC3A RID: 44090
+// Token: 0x02001582 RID: 5506
+// (Invoke) Token: 0x0600AC73 RID: 44147
 public delegate void vp_GlobalCallback();

@@ -5,11 +5,11 @@ using UnityEngine.Scripting;
 
 namespace UAI
 {
-	// Token: 0x020017D3 RID: 6099
+	// Token: 0x020017E3 RID: 6115
 	[Preserve]
 	public class UAIConsiderationSelfHealth : UAIConsiderationBase
 	{
-		// Token: 0x0600BCB5 RID: 48309 RVA: 0x0045DEEC File Offset: 0x0045C0EC
+		// Token: 0x0600BD1B RID: 48411 RVA: 0x00460F80 File Offset: 0x0045F180
 		public override void Init(Dictionary<string, string> parameters)
 		{
 			base.Init(parameters);
@@ -29,7 +29,7 @@ namespace UAI
 			this.max = float.NaN;
 		}
 
-		// Token: 0x0600BCB6 RID: 48310 RVA: 0x0045DF70 File Offset: 0x0045C170
+		// Token: 0x0600BD1C RID: 48412 RVA: 0x00461004 File Offset: 0x0045F204
 		public override float GetScore(Context _context, object _target)
 		{
 			if (float.IsNaN(this.max))
@@ -39,11 +39,11 @@ namespace UAI
 			return ((float)_context.Self.Health - this.min) / (this.max - this.min);
 		}
 
-		// Token: 0x04008D61 RID: 36193
+		// Token: 0x04008DC3 RID: 36291
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float min;
 
-		// Token: 0x04008D62 RID: 36194
+		// Token: 0x04008DC4 RID: 36292
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float max;
 	}

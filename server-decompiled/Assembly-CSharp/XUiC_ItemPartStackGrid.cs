@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F73 RID: 3955
+// Token: 0x02000F75 RID: 3957
 [Preserve]
 public class XUiC_ItemPartStackGrid : XUiController
 {
-	// Token: 0x17000E89 RID: 3721
-	// (get) Token: 0x06007B93 RID: 31635 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000E8B RID: 3723
+	// (get) Token: 0x06007BB8 RID: 31672 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public virtual XUiC_ItemStack.StackLocationTypes StackLocation
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -16,9 +16,9 @@ public class XUiC_ItemPartStackGrid : XUiController
 		}
 	}
 
-	// Token: 0x17000E8A RID: 3722
-	// (get) Token: 0x06007B94 RID: 31636 RVA: 0x002EE66F File Offset: 0x002EC86F
-	// (set) Token: 0x06007B95 RID: 31637 RVA: 0x002EE677 File Offset: 0x002EC877
+	// Token: 0x17000E8C RID: 3724
+	// (get) Token: 0x06007BB9 RID: 31673 RVA: 0x002EFD77 File Offset: 0x002EDF77
+	// (set) Token: 0x06007BBA RID: 31674 RVA: 0x002EFD7F File Offset: 0x002EDF7F
 	public ItemStack CurrentItem
 	{
 		get
@@ -32,12 +32,12 @@ public class XUiC_ItemPartStackGrid : XUiController
 		}
 	}
 
-	// Token: 0x17000E8B RID: 3723
-	// (get) Token: 0x06007B96 RID: 31638 RVA: 0x002EE686 File Offset: 0x002EC886
-	// (set) Token: 0x06007B97 RID: 31639 RVA: 0x002EE68E File Offset: 0x002EC88E
+	// Token: 0x17000E8D RID: 3725
+	// (get) Token: 0x06007BBB RID: 31675 RVA: 0x002EFD8E File Offset: 0x002EDF8E
+	// (set) Token: 0x06007BBC RID: 31676 RVA: 0x002EFD96 File Offset: 0x002EDF96
 	public XUiC_AssembleWindow AssembleWindow { get; set; }
 
-	// Token: 0x06007B98 RID: 31640 RVA: 0x002EE698 File Offset: 0x002EC898
+	// Token: 0x06007BBD RID: 31677 RVA: 0x002EFDA0 File Offset: 0x002EDFA0
 	public override void Init()
 	{
 		base.Init();
@@ -46,7 +46,7 @@ public class XUiC_ItemPartStackGrid : XUiController
 		this.IsDirty = false;
 	}
 
-	// Token: 0x06007B99 RID: 31641 RVA: 0x002EE6C1 File Offset: 0x002EC8C1
+	// Token: 0x06007BBE RID: 31678 RVA: 0x002EFDC9 File Offset: 0x002EDFC9
 	public override void Update(float _dt)
 	{
 		if (GameManager.Instance == null && GameManager.Instance.World == null)
@@ -56,7 +56,7 @@ public class XUiC_ItemPartStackGrid : XUiController
 		base.Update(_dt);
 	}
 
-	// Token: 0x06007B9A RID: 31642 RVA: 0x002EE6E4 File Offset: 0x002EC8E4
+	// Token: 0x06007BBF RID: 31679 RVA: 0x002EFDEC File Offset: 0x002EDFEC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetParts()
 	{
@@ -87,7 +87,7 @@ public class XUiC_ItemPartStackGrid : XUiController
 		}
 	}
 
-	// Token: 0x06007B9B RID: 31643 RVA: 0x002EE7E4 File Offset: 0x002EC9E4
+	// Token: 0x06007BC0 RID: 31680 RVA: 0x002EFEEC File Offset: 0x002EE0EC
 	public void HandleSlotChangedEvent(int slotNumber, ItemStack stack)
 	{
 		XUiC_ItemPartStack xuiC_ItemPartStack = (XUiC_ItemPartStack)this.itemControllers[slotNumber];
@@ -113,13 +113,13 @@ public class XUiC_ItemPartStackGrid : XUiController
 		this.xui.AssembleItem.RefreshAssembleItem();
 	}
 
-	// Token: 0x06007B9C RID: 31644 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06007BC1 RID: 31681 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void UpdateBackend(ItemStack[] stackList)
 	{
 	}
 
-	// Token: 0x06007B9D RID: 31645 RVA: 0x002E60CD File Offset: 0x002E42CD
+	// Token: 0x06007BC2 RID: 31682 RVA: 0x002E77C1 File Offset: 0x002E59C1
 	public override void OnOpen()
 	{
 		if (base.ViewComponent != null && !base.ViewComponent.IsVisible)
@@ -129,7 +129,7 @@ public class XUiC_ItemPartStackGrid : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007B9E RID: 31646 RVA: 0x002EE8C1 File Offset: 0x002ECAC1
+	// Token: 0x06007BC3 RID: 31683 RVA: 0x002EFFC9 File Offset: 0x002EE1C9
 	public override void OnClose()
 	{
 		if (base.ViewComponent != null && base.ViewComponent.IsVisible)
@@ -138,23 +138,23 @@ public class XUiC_ItemPartStackGrid : XUiController
 		}
 	}
 
-	// Token: 0x04005BC0 RID: 23488
+	// Token: 0x04005BD5 RID: 23509
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int curPageIdx;
 
-	// Token: 0x04005BC1 RID: 23489
+	// Token: 0x04005BD6 RID: 23510
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int numPages;
 
-	// Token: 0x04005BC2 RID: 23490
+	// Token: 0x04005BD7 RID: 23511
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiController[] itemControllers;
 
-	// Token: 0x04005BC3 RID: 23491
+	// Token: 0x04005BD8 RID: 23512
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public ItemStack[] items;
 
-	// Token: 0x04005BC4 RID: 23492
+	// Token: 0x04005BD9 RID: 23513
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemStack currentItem;
 }

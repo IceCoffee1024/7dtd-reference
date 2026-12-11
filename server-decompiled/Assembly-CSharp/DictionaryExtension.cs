@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using System.Linq;
 
-// Token: 0x0200140D RID: 5133
+// Token: 0x02001412 RID: 5138
 public static class DictionaryExtension
 {
-	// Token: 0x0600A0A1 RID: 41121 RVA: 0x003C8794 File Offset: 0x003C6994
+	// Token: 0x0600A0DA RID: 41178 RVA: 0x003CAD8C File Offset: 0x003C8F8C
 	public static void RemoveAll<TKey, TValue>(this IDictionary<TKey, TValue> dic, Func<TValue, bool> predicate)
 	{
 		foreach (TKey tkey in dic.Keys.Where<TKey>((TKey k) => predicate(dic[k])).ToList<TKey>())
@@ -14,7 +14,7 @@ public static class DictionaryExtension
 		}
 	}
 
-	// Token: 0x0600A0A2 RID: 41122 RVA: 0x003C881C File Offset: 0x003C6A1C
+	// Token: 0x0600A0DB RID: 41179 RVA: 0x003CAE14 File Offset: 0x003C9014
 	public static void RemoveAll<TKey, TValue>(this IDictionary<TKey, TValue> dic, Func<TKey, bool> predicate)
 	{
 		foreach (TKey tkey in dic.Keys.Where<TKey>((TKey k) => predicate(k)).ToList<TKey>())
@@ -23,7 +23,7 @@ public static class DictionaryExtension
 		}
 	}
 
-	// Token: 0x0600A0A3 RID: 41123 RVA: 0x003C8894 File Offset: 0x003C6A94
+	// Token: 0x0600A0DC RID: 41180 RVA: 0x003CAE8C File Offset: 0x003C908C
 	public static void CopyTo<TKey, TValue>(this IDictionary<TKey, TValue> _src, IDictionary<TKey, TValue> _dest, bool _overwriteExisting = false)
 	{
 		if (_overwriteExisting)
@@ -44,7 +44,7 @@ public static class DictionaryExtension
 		}
 	}
 
-	// Token: 0x0600A0A4 RID: 41124 RVA: 0x003C8930 File Offset: 0x003C6B30
+	// Token: 0x0600A0DD RID: 41181 RVA: 0x003CAF28 File Offset: 0x003C9128
 	public static void CopyKeysTo<TKey, TValue>(this IDictionary<TKey, TValue> _src, ICollection<TKey> _dest)
 	{
 		foreach (KeyValuePair<TKey, TValue> keyValuePair in _src)
@@ -53,7 +53,7 @@ public static class DictionaryExtension
 		}
 	}
 
-	// Token: 0x0600A0A5 RID: 41125 RVA: 0x003C8980 File Offset: 0x003C6B80
+	// Token: 0x0600A0DE RID: 41182 RVA: 0x003CAF78 File Offset: 0x003C9178
 	public static void CopyKeysTo<TKey, TValue>(this IDictionary<TKey, TValue> _src, TKey[] _dest)
 	{
 		if (_dest.Length != _src.Count)
@@ -67,7 +67,7 @@ public static class DictionaryExtension
 		}
 	}
 
-	// Token: 0x0600A0A6 RID: 41126 RVA: 0x003C89F0 File Offset: 0x003C6BF0
+	// Token: 0x0600A0DF RID: 41183 RVA: 0x003CAFE8 File Offset: 0x003C91E8
 	public static void CopyValuesTo<TKey, TValue>(this IDictionary<TKey, TValue> _src, IList<TValue> _dest)
 	{
 		foreach (KeyValuePair<TKey, TValue> keyValuePair in _src)
@@ -76,7 +76,7 @@ public static class DictionaryExtension
 		}
 	}
 
-	// Token: 0x0600A0A7 RID: 41127 RVA: 0x003C8A40 File Offset: 0x003C6C40
+	// Token: 0x0600A0E0 RID: 41184 RVA: 0x003CB038 File Offset: 0x003C9238
 	public static void CopyValuesTo<TKey, TValue>(this IDictionary<TKey, TValue> _src, TValue[] _dest)
 	{
 		if (_dest.Length != _src.Count)
@@ -90,7 +90,7 @@ public static class DictionaryExtension
 		}
 	}
 
-	// Token: 0x0600A0A8 RID: 41128 RVA: 0x003C8AB0 File Offset: 0x003C6CB0
+	// Token: 0x0600A0E1 RID: 41185 RVA: 0x003CB0A8 File Offset: 0x003C92A8
 	public static bool ValuesEquals<TKey, TValue>(this IDictionary<TKey, TValue> _src, IDictionary<TKey, TValue> _other)
 	{
 		if (_src.Count != _other.Count)

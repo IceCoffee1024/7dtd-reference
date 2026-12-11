@@ -7,12 +7,12 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F3D RID: 3901
+// Token: 0x02000F3F RID: 3903
 [Preserve]
 public class XUiC_DewCollectorWindow : XUiController
 {
-	// Token: 0x17000E59 RID: 3673
-	// (get) Token: 0x060079B5 RID: 31157 RVA: 0x002E1557 File Offset: 0x002DF757
+	// Token: 0x17000E5B RID: 3675
+	// (get) Token: 0x060079DA RID: 31194 RVA: 0x002E2C4B File Offset: 0x002E0E4B
 	public int ContainerSlotsCount
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -22,7 +22,7 @@ public class XUiC_DewCollectorWindow : XUiController
 		}
 	}
 
-	// Token: 0x060079B6 RID: 31158 RVA: 0x002E1570 File Offset: 0x002DF770
+	// Token: 0x060079DB RID: 31195 RVA: 0x002E2C64 File Offset: 0x002E0E64
 	public override void Init()
 	{
 		base.Init();
@@ -61,7 +61,7 @@ public class XUiC_DewCollectorWindow : XUiController
 		this.lootLabel = base.GetChildById("lootName").ViewComponent as XUiV_Label;
 	}
 
-	// Token: 0x060079B7 RID: 31159 RVA: 0x002E1604 File Offset: 0x002DF804
+	// Token: 0x060079DC RID: 31196 RVA: 0x002E2CF8 File Offset: 0x002E0EF8
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -94,7 +94,7 @@ public class XUiC_DewCollectorWindow : XUiController
 		}
 	}
 
-	// Token: 0x060079B8 RID: 31160 RVA: 0x002E177C File Offset: 0x002DF97C
+	// Token: 0x060079DD RID: 31197 RVA: 0x002E2E70 File Offset: 0x002E1070
 	public void SetTileEntity(TileEntityCollector _te)
 	{
 		this.te = _te;
@@ -111,14 +111,14 @@ public class XUiC_DewCollectorWindow : XUiController
 		}
 	}
 
-	// Token: 0x060079B9 RID: 31161 RVA: 0x002E1870 File Offset: 0x002DFA70
+	// Token: 0x060079DE RID: 31198 RVA: 0x002E2F64 File Offset: 0x002E1164
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.isClosing = false;
 	}
 
-	// Token: 0x060079BA RID: 31162 RVA: 0x002E187F File Offset: 0x002DFA7F
+	// Token: 0x060079DF RID: 31199 RVA: 0x002E2F73 File Offset: 0x002E1173
 	public override void OnClose()
 	{
 		this.wasReleased = false;
@@ -129,7 +129,7 @@ public class XUiC_DewCollectorWindow : XUiController
 		base.OnClose();
 	}
 
-	// Token: 0x060079BB RID: 31163 RVA: 0x002E18C0 File Offset: 0x002DFAC0
+	// Token: 0x060079E0 RID: 31200 RVA: 0x002E2FB4 File Offset: 0x002E11B4
 	public void OpenContainer()
 	{
 		this.container.SetSlots(this.te, this.te.GetItems());
@@ -143,7 +143,7 @@ public class XUiC_DewCollectorWindow : XUiController
 		base.RefreshBindings();
 	}
 
-	// Token: 0x060079BC RID: 31164 RVA: 0x002E196E File Offset: 0x002DFB6E
+	// Token: 0x060079E1 RID: 31201 RVA: 0x002E3062 File Offset: 0x002E1262
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator closeInventoryLater()
 	{
@@ -154,7 +154,7 @@ public class XUiC_DewCollectorWindow : XUiController
 		yield break;
 	}
 
-	// Token: 0x060079BD RID: 31165 RVA: 0x002E197D File Offset: 0x002DFB7D
+	// Token: 0x060079E2 RID: 31202 RVA: 0x002E3071 File Offset: 0x002E1271
 	public override bool ParseAttribute(string _name, string _value)
 	{
 		if (_name == "window_grid_width_difference")
@@ -165,7 +165,7 @@ public class XUiC_DewCollectorWindow : XUiController
 		return base.ParseAttribute(_name, _value);
 	}
 
-	// Token: 0x060079BE RID: 31166 RVA: 0x002E19A8 File Offset: 0x002DFBA8
+	// Token: 0x060079E3 RID: 31203 RVA: 0x002E309C File Offset: 0x002E129C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -197,43 +197,43 @@ public class XUiC_DewCollectorWindow : XUiController
 		return true;
 	}
 
-	// Token: 0x04005A36 RID: 23094
+	// Token: 0x04005A4B RID: 23115
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TileEntityCollector te;
 
-	// Token: 0x04005A37 RID: 23095
+	// Token: 0x04005A4C RID: 23116
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_DewCollectorContainer container;
 
-	// Token: 0x04005A38 RID: 23096
+	// Token: 0x04005A4D RID: 23117
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ContainerStandardControls controls;
 
-	// Token: 0x04005A39 RID: 23097
+	// Token: 0x04005A4E RID: 23118
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector2i containerSlotsSize;
 
-	// Token: 0x04005A3A RID: 23098
+	// Token: 0x04005A4F RID: 23119
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int windowWidth;
 
-	// Token: 0x04005A3B RID: 23099
+	// Token: 0x04005A50 RID: 23120
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int windowGridWidthDifference;
 
-	// Token: 0x04005A3C RID: 23100
+	// Token: 0x04005A51 RID: 23121
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label lootLabel;
 
-	// Token: 0x04005A3D RID: 23101
+	// Token: 0x04005A52 RID: 23122
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isClosing;
 
-	// Token: 0x04005A3E RID: 23102
+	// Token: 0x04005A53 RID: 23123
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool activeKeyDown;
 
-	// Token: 0x04005A3F RID: 23103
+	// Token: 0x04005A54 RID: 23124
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool wasReleased;
 }

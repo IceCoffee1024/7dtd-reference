@@ -4,11 +4,11 @@ using System.Xml.Linq;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000BDD RID: 3037
+// Token: 0x02000BDE RID: 3038
 [Preserve]
 public class TextureAtlasBlocks : TextureAtlas
 {
-	// Token: 0x06005B2A RID: 23338 RVA: 0x00234038 File Offset: 0x00232238
+	// Token: 0x06005B4A RID: 23370 RVA: 0x00235324 File Offset: 0x00233524
 	public override bool LoadTextureAtlas(int _idx, MeshDescriptionCollection _tac, bool _bLoadTextures)
 	{
 		try
@@ -17,7 +17,7 @@ public class TextureAtlasBlocks : TextureAtlas
 		}
 		catch (Exception ex)
 		{
-			Log.Error(string.Concat(new string[]
+			Log.Exception(ex, string.Concat(new string[]
 			{
 				"Parsing file xml file for texture atlas ",
 				_tac.name,
@@ -26,8 +26,7 @@ public class TextureAtlasBlocks : TextureAtlas
 				"): ",
 				ex.Message,
 				")"
-			}));
-			Log.Exception(ex);
+			}), "Engine.Terrain", new SdtdErrorCodes?(SdtdErrorCodes.XMLFailedToParse));
 			Log.Error("Loading of textures aborted due to errors!");
 			return false;
 		}
@@ -35,7 +34,7 @@ public class TextureAtlasBlocks : TextureAtlas
 		return true;
 	}
 
-	// Token: 0x06005B2B RID: 23339 RVA: 0x002340D0 File Offset: 0x002322D0
+	// Token: 0x06005B4B RID: 23371 RVA: 0x002353C4 File Offset: 0x002335C4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LoadTextureAtlasFromMetadata(int _idx, MeshDescriptionCollection _tac)
 	{
@@ -55,7 +54,7 @@ public class TextureAtlasBlocks : TextureAtlas
 		}
 	}
 
-	// Token: 0x06005B2C RID: 23340 RVA: 0x002341E4 File Offset: 0x002323E4
+	// Token: 0x06005B4C RID: 23372 RVA: 0x002354D8 File Offset: 0x002336D8
 	public override void Cleanup()
 	{
 		if (this.diffuseTexture != null)
@@ -100,34 +99,34 @@ public class TextureAtlasBlocks : TextureAtlas
 		}
 	}
 
-	// Token: 0x040046F6 RID: 18166
+	// Token: 0x04004707 RID: 18183
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cTextureArraySize = 512;
 
-	// Token: 0x040046F7 RID: 18167
+	// Token: 0x04004708 RID: 18184
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int cTextureBorder = 34;
 
-	// Token: 0x040046F8 RID: 18168
+	// Token: 0x04004709 RID: 18185
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int cTextureSize = 8192;
 
-	// Token: 0x02000BDE RID: 3038
+	// Token: 0x02000BDF RID: 3039
 	public enum WrapMode
 	{
-		// Token: 0x040046FA RID: 18170
+		// Token: 0x0400470B RID: 18187
 		Mirror,
-		// Token: 0x040046FB RID: 18171
+		// Token: 0x0400470C RID: 18188
 		Wrap,
-		// Token: 0x040046FC RID: 18172
+		// Token: 0x0400470D RID: 18189
 		TransparentEdges
 	}
 
-	// Token: 0x02000BDF RID: 3039
+	// Token: 0x02000BE0 RID: 3040
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct BlockUVRect
 	{
-		// Token: 0x06005B2E RID: 23342 RVA: 0x00234304 File Offset: 0x00232504
+		// Token: 0x06005B4E RID: 23374 RVA: 0x002355F8 File Offset: 0x002337F8
 		public BlockUVRect(int _textureId, int _x, int _y, int _width, int _height, int _blocksW, int _blocksH, Color _color, bool _bGlobalUV)
 		{
 			this.textureId = _textureId;
@@ -141,7 +140,7 @@ public class TextureAtlasBlocks : TextureAtlas
 			this.bGlobalUV = _bGlobalUV;
 		}
 
-		// Token: 0x06005B2F RID: 23343 RVA: 0x00234358 File Offset: 0x00232558
+		// Token: 0x06005B4F RID: 23375 RVA: 0x0023564C File Offset: 0x0023384C
 		public override string ToString()
 		{
 			return string.Concat(new string[]
@@ -163,39 +162,39 @@ public class TextureAtlasBlocks : TextureAtlas
 			});
 		}
 
-		// Token: 0x040046FD RID: 18173
+		// Token: 0x0400470E RID: 18190
 		public int textureId;
 
-		// Token: 0x040046FE RID: 18174
+		// Token: 0x0400470F RID: 18191
 		public int x;
 
-		// Token: 0x040046FF RID: 18175
+		// Token: 0x04004710 RID: 18192
 		public int y;
 
-		// Token: 0x04004700 RID: 18176
+		// Token: 0x04004711 RID: 18193
 		public int width;
 
-		// Token: 0x04004701 RID: 18177
+		// Token: 0x04004712 RID: 18194
 		public int height;
 
-		// Token: 0x04004702 RID: 18178
+		// Token: 0x04004713 RID: 18195
 		public int blocksW;
 
-		// Token: 0x04004703 RID: 18179
+		// Token: 0x04004714 RID: 18196
 		public int blocksH;
 
-		// Token: 0x04004704 RID: 18180
+		// Token: 0x04004715 RID: 18197
 		public Color color;
 
-		// Token: 0x04004705 RID: 18181
+		// Token: 0x04004716 RID: 18198
 		public bool bGlobalUV;
 	}
 
-	// Token: 0x02000BE0 RID: 3040
+	// Token: 0x02000BE1 RID: 3041
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class BlocksTexture
 	{
-		// Token: 0x06005B30 RID: 23344 RVA: 0x00234410 File Offset: 0x00232610
+		// Token: 0x06005B50 RID: 23376 RVA: 0x00235704 File Offset: 0x00233904
 		public override string ToString()
 		{
 			string[] array = new string[7];
@@ -221,34 +220,34 @@ public class TextureAtlasBlocks : TextureAtlas
 			return text;
 		}
 
-		// Token: 0x04004706 RID: 18182
+		// Token: 0x04004717 RID: 18199
 		public List<TextureAtlasBlocks.BlockUVRect> blocks = new List<TextureAtlasBlocks.BlockUVRect>();
 
-		// Token: 0x04004707 RID: 18183
+		// Token: 0x04004718 RID: 18200
 		public string textureName;
 
-		// Token: 0x04004708 RID: 18184
+		// Token: 0x04004719 RID: 18201
 		public Texture2D diffuse;
 
-		// Token: 0x04004709 RID: 18185
+		// Token: 0x0400471A RID: 18202
 		public Texture2D normal;
 
-		// Token: 0x0400470A RID: 18186
+		// Token: 0x0400471B RID: 18203
 		public Texture2D specular;
 
-		// Token: 0x0400470B RID: 18187
+		// Token: 0x0400471C RID: 18204
 		public Texture2D height;
 
-		// Token: 0x0400470C RID: 18188
+		// Token: 0x0400471D RID: 18205
 		public TextureAtlasBlocks.WrapMode wrapMode;
 
-		// Token: 0x0400470D RID: 18189
+		// Token: 0x0400471E RID: 18206
 		public int diffuseW;
 
-		// Token: 0x0400470E RID: 18190
+		// Token: 0x0400471F RID: 18207
 		public int diffuseH;
 
-		// Token: 0x0400470F RID: 18191
+		// Token: 0x04004720 RID: 18208
 		public Color color;
 	}
 }

@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020006E9 RID: 1769
+// Token: 0x020006E8 RID: 1768
 [Preserve]
 public class MinEventActionAddPartFPV : MinEventActionAddPart
 {
-	// Token: 0x060036A2 RID: 13986 RVA: 0x00168624 File Offset: 0x00166824
+	// Token: 0x060036BA RID: 14010 RVA: 0x00168BC8 File Offset: 0x00166DC8
 	public override bool CanExecute(MinEventTypes _eventType, MinEventParams _params)
 	{
 		EntityPlayerLocal entityPlayerLocal = _params.Self as EntityPlayerLocal;

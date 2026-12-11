@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Xml.Linq;
 using UnityEngine.Scripting;
 
-// Token: 0x02000688 RID: 1672
+// Token: 0x02000687 RID: 1671
 [Preserve]
 public class HoldingItemHasTags : TargetedCompareRequirementBase
 {
-	// Token: 0x06003557 RID: 13655 RVA: 0x00160FA0 File Offset: 0x0015F1A0
+	// Token: 0x0600356E RID: 13678 RVA: 0x00161578 File Offset: 0x0015F778
 	public override bool IsValid(MinEventParams _params)
 	{
 		if (!base.IsValid(_params))
@@ -30,13 +30,13 @@ public class HoldingItemHasTags : TargetedCompareRequirementBase
 		return !flag;
 	}
 
-	// Token: 0x06003558 RID: 13656 RVA: 0x00160C3C File Offset: 0x0015EE3C
+	// Token: 0x0600356F RID: 13679 RVA: 0x00161214 File Offset: 0x0015F414
 	public override void GetInfoStrings(ref List<string> list)
 	{
 		list.Add(string.Format("Is {0}Male", this.invert ? "NOT " : ""));
 	}
 
-	// Token: 0x06003559 RID: 13657 RVA: 0x0016100C File Offset: 0x0015F20C
+	// Token: 0x06003570 RID: 13680 RVA: 0x001615E4 File Offset: 0x0015F7E4
 	public override bool ParseXAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXAttribute(_attribute);
@@ -57,11 +57,11 @@ public class HoldingItemHasTags : TargetedCompareRequirementBase
 		return flag;
 	}
 
-	// Token: 0x04002B4C RID: 11084
+	// Token: 0x04002B56 RID: 11094
 	[PublicizedFrom(EAccessModifier.Private)]
 	public FastTags<TagGroup.Global> holdingItemTags;
 
-	// Token: 0x04002B4D RID: 11085
+	// Token: 0x04002B57 RID: 11095
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hasAllTags;
 }

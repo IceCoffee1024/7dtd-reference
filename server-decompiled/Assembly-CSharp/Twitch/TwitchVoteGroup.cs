@@ -4,16 +4,16 @@ using UnityEngine;
 
 namespace Twitch
 {
-	// Token: 0x020018C4 RID: 6340
+	// Token: 0x020018D4 RID: 6356
 	public class TwitchVoteGroup
 	{
-		// Token: 0x0600C35F RID: 50015 RVA: 0x0047EED3 File Offset: 0x0047D0D3
+		// Token: 0x0600C3C5 RID: 50117 RVA: 0x00481FE3 File Offset: 0x004801E3
 		public TwitchVoteGroup(string name)
 		{
 			this.Name = name;
 		}
 
-		// Token: 0x0600C360 RID: 50016 RVA: 0x0047EEF8 File Offset: 0x0047D0F8
+		// Token: 0x0600C3C6 RID: 50118 RVA: 0x00482008 File Offset: 0x00480208
 		public TwitchVoteType GetNextVoteType()
 		{
 			this.index++;
@@ -24,7 +24,7 @@ namespace Twitch
 			return this.VoteTypes[this.index];
 		}
 
-		// Token: 0x0600C361 RID: 50017 RVA: 0x0047EF34 File Offset: 0x0047D134
+		// Token: 0x0600C3C7 RID: 50119 RVA: 0x00482044 File Offset: 0x00480244
 		public void ShuffleVoteTypes()
 		{
 			for (int i = 0; i <= this.VoteTypes.Count * this.VoteTypes.Count; i++)
@@ -40,17 +40,17 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x04009373 RID: 37747
+		// Token: 0x040093D7 RID: 37847
 		public string Name = "";
 
-		// Token: 0x04009374 RID: 37748
+		// Token: 0x040093D8 RID: 37848
 		public List<TwitchVoteType> VoteTypes = new List<TwitchVoteType>();
 
-		// Token: 0x04009375 RID: 37749
+		// Token: 0x040093D9 RID: 37849
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int index;
 
-		// Token: 0x04009376 RID: 37750
+		// Token: 0x040093DA RID: 37850
 		public bool SkippedThisVote;
 	}
 }

@@ -1,25 +1,25 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x020002E1 RID: 737
+// Token: 0x020002E0 RID: 736
 public class Recipe
 {
-	// Token: 0x17000247 RID: 583
-	// (get) Token: 0x0600151E RID: 5406 RVA: 0x0007F8EF File Offset: 0x0007DAEF
-	// (set) Token: 0x0600151F RID: 5407 RVA: 0x0007F8F7 File Offset: 0x0007DAF7
+	// Token: 0x17000246 RID: 582
+	// (get) Token: 0x06001528 RID: 5416 RVA: 0x0007F9E3 File Offset: 0x0007DBE3
+	// (set) Token: 0x06001529 RID: 5417 RVA: 0x0007F9EB File Offset: 0x0007DBEB
 	public bool IsLearnable
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x06001520 RID: 5408 RVA: 0x0007F900 File Offset: 0x0007DB00
+	// Token: 0x0600152A RID: 5418 RVA: 0x0007F9F4 File Offset: 0x0007DBF4
 	public List<ItemStack> GetIngredientsSummedUp()
 	{
 		return this.ingredients;
 	}
 
-	// Token: 0x06001522 RID: 5410 RVA: 0x0007F938 File Offset: 0x0007DB38
+	// Token: 0x0600152C RID: 5420 RVA: 0x0007FA2C File Offset: 0x0007DC2C
 	public void Init()
 	{
 		float num = 0f;
@@ -48,7 +48,7 @@ public class Recipe
 		this.IsLearnable = this.tags.Test_AnySet(Recipe.LearnableRecipe);
 	}
 
-	// Token: 0x06001523 RID: 5411 RVA: 0x0007FA0C File Offset: 0x0007DC0C
+	// Token: 0x0600152D RID: 5421 RVA: 0x0007FB00 File Offset: 0x0007DD00
 	public void AddIngredient(ItemValue _itemValue, int _count)
 	{
 		for (int i = 0; i < this.ingredients.Count - 1; i++)
@@ -62,13 +62,13 @@ public class Recipe
 		this.ingredients.Add(new ItemStack(_itemValue, _count));
 	}
 
-	// Token: 0x06001524 RID: 5412 RVA: 0x0007FA7B File Offset: 0x0007DC7B
+	// Token: 0x0600152E RID: 5422 RVA: 0x0007FB6F File Offset: 0x0007DD6F
 	public void AddIngredients(List<ItemStack> _items)
 	{
 		this.ingredients.AddRange(_items);
 	}
 
-	// Token: 0x06001525 RID: 5413 RVA: 0x0007FA8C File Offset: 0x0007DC8C
+	// Token: 0x0600152F RID: 5423 RVA: 0x0007FB80 File Offset: 0x0007DD80
 	public string GetName()
 	{
 		ItemClass forId = ItemClass.GetForId(this.itemValueType);
@@ -79,7 +79,7 @@ public class Recipe
 		return forId.GetItemName();
 	}
 
-	// Token: 0x06001526 RID: 5414 RVA: 0x0007FAB4 File Offset: 0x0007DCB4
+	// Token: 0x06001530 RID: 5424 RVA: 0x0007FBA8 File Offset: 0x0007DDA8
 	public string GetIcon()
 	{
 		ItemClass forId = ItemClass.GetForId(this.itemValueType);
@@ -90,7 +90,7 @@ public class Recipe
 		return forId.GetIconName();
 	}
 
-	// Token: 0x06001527 RID: 5415 RVA: 0x0007FADC File Offset: 0x0007DCDC
+	// Token: 0x06001531 RID: 5425 RVA: 0x0007FBD0 File Offset: 0x0007DDD0
 	public bool CanCraft(IList<ItemStack> _itemStack, EntityAlive _ea = null, int _craftingTier = -1)
 	{
 		this.craftingTier = this.GetCraftingTier((EntityPlayer)_ea);
@@ -131,7 +131,7 @@ public class Recipe
 		return true;
 	}
 
-	// Token: 0x06001528 RID: 5416 RVA: 0x0007FC08 File Offset: 0x0007DE08
+	// Token: 0x06001532 RID: 5426 RVA: 0x0007FCFC File Offset: 0x0007DEFC
 	public bool CanCraftAny(IList<ItemStack> _itemStack, EntityAlive _ea = null)
 	{
 		for (int i = this.GetCraftingTier((EntityPlayer)_ea); i >= 0; i--)
@@ -179,13 +179,13 @@ public class Recipe
 		return false;
 	}
 
-	// Token: 0x06001529 RID: 5417 RVA: 0x0007FD50 File Offset: 0x0007DF50
+	// Token: 0x06001533 RID: 5427 RVA: 0x0007FE44 File Offset: 0x0007E044
 	public bool IsUnlocked(EntityPlayer _ep)
 	{
 		return !XUiM_Recipes.CraftingProgression || !this.IsLearnable || EffectManager.GetValue(PassiveEffects.RecipeTagUnlocked, null, _ep.GetCVar(this.GetName()), _ep, null, this.tags, true, true, true, true, true, 1, true, false) > 0f;
 	}
 
-	// Token: 0x0600152A RID: 5418 RVA: 0x0007FD9C File Offset: 0x0007DF9C
+	// Token: 0x06001534 RID: 5428 RVA: 0x0007FE90 File Offset: 0x0007E090
 	public int GetCraftingTier(EntityPlayer _ep)
 	{
 		if (!XUiM_Recipes.CraftingProgression)
@@ -195,13 +195,13 @@ public class Recipe
 		return (int)EffectManager.GetValue(PassiveEffects.CraftingTier, null, 1f, _ep, this, this.tags, true, true, true, true, true, 1, true, false);
 	}
 
-	// Token: 0x0600152B RID: 5419 RVA: 0x0007FDD0 File Offset: 0x0007DFD0
+	// Token: 0x06001535 RID: 5429 RVA: 0x0007FEC4 File Offset: 0x0007E0C4
 	public ItemClass GetOutputItemClass()
 	{
 		return ItemClass.GetForId(this.itemValueType);
 	}
 
-	// Token: 0x0600152C RID: 5420 RVA: 0x0007FDE0 File Offset: 0x0007DFE0
+	// Token: 0x06001536 RID: 5430 RVA: 0x0007FED4 File Offset: 0x0007E0D4
 	public bool ContainsIngredients(ItemValue[] _items)
 	{
 		for (int i = 0; i < this.ingredients.Count; i++)
@@ -217,13 +217,13 @@ public class Recipe
 		return false;
 	}
 
-	// Token: 0x0600152D RID: 5421 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06001537 RID: 5431 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public bool CanBeCraftedWith(Dictionary<ItemValue, int> _items)
 	{
 		return false;
 	}
 
-	// Token: 0x0600152E RID: 5422 RVA: 0x0007FE34 File Offset: 0x0007E034
+	// Token: 0x06001538 RID: 5432 RVA: 0x0007FF28 File Offset: 0x0007E128
 	public void Write(PooledBinaryWriter _bw)
 	{
 		_bw.Write(this.Version);
@@ -240,7 +240,7 @@ public class Recipe
 		}
 	}
 
-	// Token: 0x0600152F RID: 5423 RVA: 0x0007FED8 File Offset: 0x0007E0D8
+	// Token: 0x06001539 RID: 5433 RVA: 0x0007FFCC File Offset: 0x0007E1CC
 	public static Recipe Read(PooledBinaryReader _br)
 	{
 		_br.ReadUInt16();
@@ -260,13 +260,13 @@ public class Recipe
 		return recipe;
 	}
 
-	// Token: 0x06001530 RID: 5424 RVA: 0x0007FF70 File Offset: 0x0007E170
+	// Token: 0x0600153A RID: 5434 RVA: 0x00080064 File Offset: 0x0007E264
 	public override string ToString()
 	{
 		return string.Format("[Recipe: " + this.GetName() + "]", Array.Empty<object>());
 	}
 
-	// Token: 0x06001531 RID: 5425 RVA: 0x0007FF91 File Offset: 0x0007E191
+	// Token: 0x0600153B RID: 5435 RVA: 0x00080085 File Offset: 0x0007E285
 	public void ModifyValue(PassiveEffects _passiveEffect, ref float _base_val, ref float _perc_val, FastTags<TagGroup.Global> tags, int _craftingTier = 1)
 	{
 		if (this.Effects != null)
@@ -275,76 +275,76 @@ public class Recipe
 		}
 	}
 
-	// Token: 0x04000E13 RID: 3603
+	// Token: 0x04000E16 RID: 3606
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ushort Version = 1;
 
-	// Token: 0x04000E14 RID: 3604
+	// Token: 0x04000E17 RID: 3607
 	public static FastTags<TagGroup.Global> MaterialBased = FastTags<TagGroup.Global>.Parse("materialbased");
 
-	// Token: 0x04000E15 RID: 3605
+	// Token: 0x04000E18 RID: 3608
 	public static FastTags<TagGroup.Global> LearnableRecipe = FastTags<TagGroup.Global>.Parse("learnable");
 
-	// Token: 0x04000E16 RID: 3606
+	// Token: 0x04000E19 RID: 3609
 	public int itemValueType;
 
-	// Token: 0x04000E17 RID: 3607
+	// Token: 0x04000E1A RID: 3610
 	public int count;
 
-	// Token: 0x04000E18 RID: 3608
+	// Token: 0x04000E1B RID: 3611
 	public List<ItemStack> ingredients = new List<ItemStack>();
 
-	// Token: 0x04000E19 RID: 3609
+	// Token: 0x04000E1C RID: 3612
 	public bool wildcardForgeCategory;
 
-	// Token: 0x04000E1A RID: 3610
+	// Token: 0x04000E1D RID: 3613
 	public bool wildcardCampfireCategory;
 
-	// Token: 0x04000E1B RID: 3611
+	// Token: 0x04000E1E RID: 3614
 	public bool materialBasedRecipe;
 
-	// Token: 0x04000E1C RID: 3612
+	// Token: 0x04000E1F RID: 3615
 	public int craftingToolType;
 
-	// Token: 0x04000E1D RID: 3613
+	// Token: 0x04000E20 RID: 3616
 	public float craftingTime;
 
-	// Token: 0x04000E1E RID: 3614
+	// Token: 0x04000E21 RID: 3617
 	public string craftingArea;
 
-	// Token: 0x04000E1F RID: 3615
+	// Token: 0x04000E22 RID: 3618
 	public string tooltip;
 
-	// Token: 0x04000E20 RID: 3616
+	// Token: 0x04000E23 RID: 3619
 	public int unlockExpGain;
 
-	// Token: 0x04000E21 RID: 3617
+	// Token: 0x04000E24 RID: 3620
 	public int craftExpGain;
 
-	// Token: 0x04000E22 RID: 3618
+	// Token: 0x04000E25 RID: 3621
 	public bool UseIngredientModifier = true;
 
-	// Token: 0x04000E23 RID: 3619
+	// Token: 0x04000E26 RID: 3622
 	public FastTags<TagGroup.Global> tags;
 
-	// Token: 0x04000E24 RID: 3620
+	// Token: 0x04000E27 RID: 3623
 	public bool IsTrackable = true;
 
-	// Token: 0x04000E25 RID: 3621
+	// Token: 0x04000E28 RID: 3624
 	public bool isQuest;
 
-	// Token: 0x04000E26 RID: 3622
+	// Token: 0x04000E29 RID: 3625
 	public bool isChallenge;
 
-	// Token: 0x04000E27 RID: 3623
+	// Token: 0x04000E2A RID: 3626
 	public bool IsTracked;
 
-	// Token: 0x04000E28 RID: 3624
+	// Token: 0x04000E2B RID: 3627
 	public bool IsScrap;
 
-	// Token: 0x04000E29 RID: 3625
+	// Token: 0x04000E2C RID: 3628
 	public int craftingTier = -1;
 
-	// Token: 0x04000E2A RID: 3626
+	// Token: 0x04000E2D RID: 3629
 	public MinEffectController Effects;
 }

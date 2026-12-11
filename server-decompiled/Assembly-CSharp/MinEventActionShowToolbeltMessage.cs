@@ -6,7 +6,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class MinEventActionShowToolbeltMessage : MinEventActionTargetedBase
 {
-	// Token: 0x06003771 RID: 14193 RVA: 0x0016D574 File Offset: 0x0016B774
+	// Token: 0x0600378C RID: 14220 RVA: 0x0016DC9C File Offset: 0x0016BE9C
 	public override void Execute(MinEventParams _params)
 	{
 		for (int i = 0; i < this.targets.Count; i++)
@@ -25,13 +25,13 @@ public class MinEventActionShowToolbeltMessage : MinEventActionTargetedBase
 		}
 	}
 
-	// Token: 0x06003772 RID: 14194 RVA: 0x0016D61C File Offset: 0x0016B81C
+	// Token: 0x0600378D RID: 14221 RVA: 0x0016DD44 File Offset: 0x0016BF44
 	public override bool CanExecute(MinEventTypes _eventType, MinEventParams _params)
 	{
 		return base.CanExecute(_eventType, _params) && this.message != null;
 	}
 
-	// Token: 0x06003773 RID: 14195 RVA: 0x0016D634 File Offset: 0x0016B834
+	// Token: 0x0600378E RID: 14222 RVA: 0x0016DD5C File Offset: 0x0016BF5C
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -74,15 +74,15 @@ public class MinEventActionShowToolbeltMessage : MinEventActionTargetedBase
 		return flag;
 	}
 
-	// Token: 0x04002CBC RID: 11452
+	// Token: 0x04002CCA RID: 11466
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string message;
 
-	// Token: 0x04002CBD RID: 11453
+	// Token: 0x04002CCB RID: 11467
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string sound;
 
-	// Token: 0x04002CBE RID: 11454
+	// Token: 0x04002CCC RID: 11468
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool showImmediately;
 }

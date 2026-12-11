@@ -9,13 +9,13 @@ using UnityEngine;
 // Token: 0x0200072E RID: 1838
 public class MinScript
 {
-	// Token: 0x06003798 RID: 14232 RVA: 0x0016E823 File Offset: 0x0016CA23
+	// Token: 0x060037B3 RID: 14259 RVA: 0x0016EF4B File Offset: 0x0016D14B
 	public static string ConvertFromUIText(string _text)
 	{
 		return _text.Replace("\n", "^");
 	}
 
-	// Token: 0x06003799 RID: 14233 RVA: 0x0016E835 File Offset: 0x0016CA35
+	// Token: 0x060037B4 RID: 14260 RVA: 0x0016EF5D File Offset: 0x0016D15D
 	public static string ConvertToUIText(string _text)
 	{
 		if (_text == null)
@@ -25,7 +25,7 @@ public class MinScript
 		return _text.Replace("^", "\n");
 	}
 
-	// Token: 0x0600379A RID: 14234 RVA: 0x0016E850 File Offset: 0x0016CA50
+	// Token: 0x060037B5 RID: 14261 RVA: 0x0016EF78 File Offset: 0x0016D178
 	public void SetText(string _text)
 	{
 		int num = 0;
@@ -68,20 +68,20 @@ public class MinScript
 		}
 	}
 
-	// Token: 0x0600379B RID: 14235 RVA: 0x0016E927 File Offset: 0x0016CB27
+	// Token: 0x060037B6 RID: 14262 RVA: 0x0016F04F File Offset: 0x0016D24F
 	public void Reset()
 	{
 		this.curIndex = -1;
 	}
 
-	// Token: 0x0600379C RID: 14236 RVA: 0x0016E930 File Offset: 0x0016CB30
+	// Token: 0x060037B7 RID: 14263 RVA: 0x0016F058 File Offset: 0x0016D258
 	public void Restart()
 	{
 		this.curIndex = 0;
 		this.sleep = 0f;
 	}
 
-	// Token: 0x0600379D RID: 14237 RVA: 0x0016E944 File Offset: 0x0016CB44
+	// Token: 0x060037B8 RID: 14264 RVA: 0x0016F06C File Offset: 0x0016D26C
 	public void Run(SleeperVolume _sv, EntityPlayer _player, float _countScale)
 	{
 		if (this.commandList == null)
@@ -94,14 +94,14 @@ public class MinScript
 		this.sleep = 0f;
 	}
 
-	// Token: 0x0600379E RID: 14238 RVA: 0x0016E96F File Offset: 0x0016CB6F
+	// Token: 0x060037B9 RID: 14265 RVA: 0x0016F097 File Offset: 0x0016D297
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public bool IsRunning()
 	{
 		return this.curIndex >= 0;
 	}
 
-	// Token: 0x0600379F RID: 14239 RVA: 0x0016E980 File Offset: 0x0016CB80
+	// Token: 0x060037BA RID: 14266 RVA: 0x0016F0A8 File Offset: 0x0016D2A8
 	public void Tick(SleeperVolume _sv)
 	{
 		if (this.curIndex < 0)
@@ -236,7 +236,7 @@ public class MinScript
 		this.curIndex = -1;
 	}
 
-	// Token: 0x060037A0 RID: 14240 RVA: 0x0016EC4C File Offset: 0x0016CE4C
+	// Token: 0x060037BB RID: 14267 RVA: 0x0016F374 File Offset: 0x0016D574
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int FindLabel(string _name)
 	{
@@ -252,7 +252,7 @@ public class MinScript
 		return -1;
 	}
 
-	// Token: 0x060037A1 RID: 14241 RVA: 0x0016EC98 File Offset: 0x0016CE98
+	// Token: 0x060037BC RID: 14268 RVA: 0x0016F3C0 File Offset: 0x0016D5C0
 	public static MinScript Read(BinaryReader _br)
 	{
 		_br.ReadByte();
@@ -280,13 +280,13 @@ public class MinScript
 		return minScript;
 	}
 
-	// Token: 0x060037A2 RID: 14242 RVA: 0x0016ED52 File Offset: 0x0016CF52
+	// Token: 0x060037BD RID: 14269 RVA: 0x0016F47A File Offset: 0x0016D67A
 	public bool HasData()
 	{
 		return this.commandList.Count > 0;
 	}
 
-	// Token: 0x060037A3 RID: 14243 RVA: 0x0016ED64 File Offset: 0x0016CF64
+	// Token: 0x060037BE RID: 14270 RVA: 0x0016F48C File Offset: 0x0016D68C
 	public void Write(BinaryWriter _bw)
 	{
 		_bw.Write(1);
@@ -299,7 +299,7 @@ public class MinScript
 		if (num >= 1000)
 		{
 			num = 1;
-			Log.Error("MinScript Write error: {0}", new object[] { this });
+			Log.Error(string.Format("MinScript Write error: {0}", this));
 		}
 		_bw.Write((ushort)num);
 		for (int i = 0; i < num; i++)
@@ -323,13 +323,13 @@ public class MinScript
 		}
 	}
 
-	// Token: 0x060037A4 RID: 14244 RVA: 0x0016EE7C File Offset: 0x0016D07C
+	// Token: 0x060037BF RID: 14271 RVA: 0x0016F5A0 File Offset: 0x0016D7A0
 	public override string ToString()
 	{
 		return string.Format("cmds {0}, index {1}, sleep {2}", this.commandList.Count, this.curIndex, this.sleep);
 	}
 
-	// Token: 0x060037A5 RID: 14245 RVA: 0x0016EEAE File Offset: 0x0016D0AE
+	// Token: 0x060037C0 RID: 14272 RVA: 0x0016F5D2 File Offset: 0x0016D7D2
 	[Conditional("DEBUG_MINSCRIPTLOG")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void LogMS(string format, params object[] args)
@@ -338,75 +338,75 @@ public class MinScript
 		Log.Out(format, args);
 	}
 
-	// Token: 0x04002D42 RID: 11586
+	// Token: 0x04002D50 RID: 11600
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const byte cVersion = 1;
 
-	// Token: 0x04002D43 RID: 11587
+	// Token: 0x04002D51 RID: 11601
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const char cLineSepChar = '^';
 
-	// Token: 0x04002D44 RID: 11588
+	// Token: 0x04002D52 RID: 11602
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string cLineSepStr = "^";
 
-	// Token: 0x04002D45 RID: 11589
+	// Token: 0x04002D53 RID: 11603
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<MinScript.CmdLine> commandList = new List<MinScript.CmdLine>();
 
-	// Token: 0x04002D46 RID: 11590
+	// Token: 0x04002D54 RID: 11604
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int curIndex;
 
-	// Token: 0x04002D47 RID: 11591
+	// Token: 0x04002D55 RID: 11605
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float sleep;
 
-	// Token: 0x04002D48 RID: 11592
+	// Token: 0x04002D56 RID: 11606
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int loopCount;
 
-	// Token: 0x04002D49 RID: 11593
+	// Token: 0x04002D57 RID: 11607
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int loopToIndex;
 
-	// Token: 0x04002D4A RID: 11594
+	// Token: 0x04002D58 RID: 11608
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const ushort cCmdNop = 0;
 
-	// Token: 0x04002D4B RID: 11595
+	// Token: 0x04002D59 RID: 11609
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const ushort cCmdLog = 1;
 
-	// Token: 0x04002D4C RID: 11596
+	// Token: 0x04002D5A RID: 11610
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const ushort cCmdLabel = 2;
 
-	// Token: 0x04002D4D RID: 11597
+	// Token: 0x04002D5B RID: 11611
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const ushort cCmdLoop = 3;
 
-	// Token: 0x04002D4E RID: 11598
+	// Token: 0x04002D5C RID: 11612
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const ushort cCmdSleep = 4;
 
-	// Token: 0x04002D4F RID: 11599
+	// Token: 0x04002D5D RID: 11613
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const ushort cCmdSound = 40;
 
-	// Token: 0x04002D50 RID: 11600
+	// Token: 0x04002D5E RID: 11614
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const ushort cCmdSpawn = 50;
 
-	// Token: 0x04002D51 RID: 11601
+	// Token: 0x04002D5F RID: 11615
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const ushort cCmdWaitAlive = 51;
 
-	// Token: 0x04002D52 RID: 11602
+	// Token: 0x04002D60 RID: 11616
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const ushort cCmdTrigger = 52;
 
-	// Token: 0x04002D53 RID: 11603
+	// Token: 0x04002D61 RID: 11617
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Dictionary<string, ushort> nameToCmds = new Dictionary<string, ushort>
 	{
@@ -420,19 +420,19 @@ public class MinScript
 		{ "waitalive", 51 }
 	};
 
-	// Token: 0x04002D54 RID: 11604
+	// Token: 0x04002D62 RID: 11618
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static byte[] tempBytes = new byte[256];
 
-	// Token: 0x04002D55 RID: 11605
+	// Token: 0x04002D63 RID: 11619
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static char[] tempChars = new char[256];
 
-	// Token: 0x04002D56 RID: 11606
+	// Token: 0x04002D64 RID: 11620
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityPlayer player;
 
-	// Token: 0x04002D57 RID: 11607
+	// Token: 0x04002D65 RID: 11621
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float countScale = 1f;
 
@@ -440,10 +440,10 @@ public class MinScript
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct CmdLine
 	{
-		// Token: 0x04002D58 RID: 11608
+		// Token: 0x04002D66 RID: 11622
 		public ushort command;
 
-		// Token: 0x04002D59 RID: 11609
+		// Token: 0x04002D67 RID: 11623
 		public string parameters;
 	}
 }

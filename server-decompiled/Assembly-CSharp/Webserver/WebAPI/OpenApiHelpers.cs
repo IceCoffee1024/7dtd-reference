@@ -9,10 +9,10 @@ using Webserver.UrlHandlers;
 
 namespace Webserver.WebAPI
 {
-	// Token: 0x02001B2D RID: 6957
+	// Token: 0x02001B3F RID: 6975
 	public class OpenApiHelpers
 	{
-		// Token: 0x0600D12E RID: 53550 RVA: 0x004BC18D File Offset: 0x004BA38D
+		// Token: 0x0600D19E RID: 53662 RVA: 0x004BF4ED File Offset: 0x004BD6ED
 		public OpenApiHelpers()
 		{
 			this.loadMainSpec();
@@ -22,7 +22,7 @@ namespace Webserver.WebAPI
 			};
 		}
 
-		// Token: 0x0600D12F RID: 53551 RVA: 0x004BC1B8 File Offset: 0x004BA3B8
+		// Token: 0x0600D19F RID: 53663 RVA: 0x004BF518 File Offset: 0x004BD718
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void loadMainSpec()
 		{
@@ -36,7 +36,7 @@ namespace Webserver.WebAPI
 			this.specs.Add("openapi.yaml", new OpenApiHelpers.OpenApiSpec(text, null));
 		}
 
-		// Token: 0x0600D130 RID: 53552 RVA: 0x004BC20C File Offset: 0x004BA40C
+		// Token: 0x0600D1A0 RID: 53664 RVA: 0x004BF56C File Offset: 0x004BD76C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void buildMainSpecRefs()
 		{
@@ -69,7 +69,7 @@ namespace Webserver.WebAPI
 			Log.Out("[Web] OpenAPI preparation done");
 		}
 
-		// Token: 0x0600D131 RID: 53553 RVA: 0x004BC32C File Offset: 0x004BA52C
+		// Token: 0x0600D1A1 RID: 53665 RVA: 0x004BF68C File Offset: 0x004BD88C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void writePath(StringBuilder _sb, string _apiSpecName, string _exportedPath, string _rebasedPath)
 		{
@@ -79,26 +79,26 @@ namespace Webserver.WebAPI
 			_sb.AppendLine("'");
 		}
 
-		// Token: 0x0600D132 RID: 53554 RVA: 0x004BC381 File Offset: 0x004BA581
+		// Token: 0x0600D1A2 RID: 53666 RVA: 0x004BF6E1 File Offset: 0x004BD8E1
 		public void LoadOpenApiSpec(AbsWebAPI _api)
 		{
 			this.loadOpenApiSpec(_api.GetType().Assembly, _api.Name, null);
 		}
 
-		// Token: 0x0600D133 RID: 53555 RVA: 0x004BC39C File Offset: 0x004BA59C
+		// Token: 0x0600D1A3 RID: 53667 RVA: 0x004BF6FC File Offset: 0x004BD8FC
 		public void LoadOpenApiSpec(AbsHandler _pathHandler)
 		{
 			Type type = _pathHandler.GetType();
 			this.loadOpenApiSpec(type.Assembly, type.Name, _pathHandler.UrlBasePath);
 		}
 
-		// Token: 0x0600D134 RID: 53556 RVA: 0x004BC3C8 File Offset: 0x004BA5C8
+		// Token: 0x0600D1A4 RID: 53668 RVA: 0x004BF728 File Offset: 0x004BD928
 		public void RegisterCustomSpec(Assembly _assembly, string _apiSpecName, string _replaceBasePath = null)
 		{
 			this.loadOpenApiSpec(_assembly, _apiSpecName, _replaceBasePath);
 		}
 
-		// Token: 0x0600D135 RID: 53557 RVA: 0x004BC3D4 File Offset: 0x004BA5D4
+		// Token: 0x0600D1A5 RID: 53669 RVA: 0x004BF734 File Offset: 0x004BD934
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void loadOpenApiSpec(Assembly _containingAssembly, string _apiName, string _basePath)
 		{
@@ -112,7 +112,7 @@ namespace Webserver.WebAPI
 			this.specs.Add(text, openApiSpec);
 		}
 
-		// Token: 0x0600D136 RID: 53558 RVA: 0x004BC418 File Offset: 0x004BA618
+		// Token: 0x0600D1A6 RID: 53670 RVA: 0x004BF778 File Offset: 0x004BD978
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string loadSpecFileForAssembly(Assembly _containingAssembly, string _specFileName)
 		{
@@ -129,7 +129,7 @@ namespace Webserver.WebAPI
 			return textAsset.text;
 		}
 
-		// Token: 0x0600D137 RID: 53559 RVA: 0x004BC46C File Offset: 0x004BA66C
+		// Token: 0x0600D1A7 RID: 53671 RVA: 0x004BF7CC File Offset: 0x004BD9CC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Dictionary<string, string> findExportedPaths(string _spec, string _replaceBasePath = null)
 		{
@@ -168,7 +168,7 @@ namespace Webserver.WebAPI
 			return dictionary2;
 		}
 
-		// Token: 0x0600D138 RID: 53560 RVA: 0x004BC514 File Offset: 0x004BA714
+		// Token: 0x0600D1A8 RID: 53672 RVA: 0x004BF874 File Offset: 0x004BDA74
 		public bool TryGetOpenApiSpec(string _name, out string _specText)
 		{
 			if (string.IsNullOrEmpty(_name))
@@ -185,7 +185,7 @@ namespace Webserver.WebAPI
 			return true;
 		}
 
-		// Token: 0x0600D139 RID: 53561 RVA: 0x004BC550 File Offset: 0x004BA750
+		// Token: 0x0600D1A9 RID: 53673 RVA: 0x004BF8B0 File Offset: 0x004BDAB0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void writeJsonPointerEncodedPath(StringBuilder _targetSb, string _path)
 		{
@@ -336,41 +336,41 @@ namespace Webserver.WebAPI
 			}
 		}
 
-		// Token: 0x04009E7F RID: 40575
+		// Token: 0x04009EEA RID: 40682
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string apiSpecResourcesFolder = "Data/Webserver/OpenApiSpecs";
 
-		// Token: 0x04009E80 RID: 40576
+		// Token: 0x04009EEB RID: 40683
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string masterResourceName = "openapi.master.yaml";
 
-		// Token: 0x04009E81 RID: 40577
+		// Token: 0x04009EEC RID: 40684
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string masterDocName = "openapi.yaml";
 
-		// Token: 0x04009E82 RID: 40578
+		// Token: 0x04009EED RID: 40685
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Dictionary<string, OpenApiHelpers.OpenApiSpec> specs = new CaseInsensitiveStringDictionary<OpenApiHelpers.OpenApiSpec>();
 
-		// Token: 0x04009E83 RID: 40579
+		// Token: 0x04009EEE RID: 40686
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly Regex pathMatcher = new Regex("^\\s{1,2}(/\\S+):.*$", RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
-		// Token: 0x02001B2E RID: 6958
+		// Token: 0x02001B40 RID: 6976
 		[PublicizedFrom(EAccessModifier.Private)]
 		public struct OpenApiSpec
 		{
-			// Token: 0x0600D13C RID: 53564 RVA: 0x004BC8C3 File Offset: 0x004BAAC3
+			// Token: 0x0600D1AC RID: 53676 RVA: 0x004BFC23 File Offset: 0x004BDE23
 			public OpenApiSpec(string _spec, Dictionary<string, string> _exportedPaths = null)
 			{
 				this.ExportedPaths = _exportedPaths;
 				this.Spec = _spec;
 			}
 
-			// Token: 0x04009E84 RID: 40580
+			// Token: 0x04009EEF RID: 40687
 			public readonly Dictionary<string, string> ExportedPaths;
 
-			// Token: 0x04009E85 RID: 40581
+			// Token: 0x04009EF0 RID: 40688
 			public readonly string Spec;
 		}
 	}

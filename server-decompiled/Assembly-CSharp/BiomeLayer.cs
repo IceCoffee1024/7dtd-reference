@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x02000C19 RID: 3097
+// Token: 0x02000C1A RID: 3098
 public class BiomeLayer
 {
-	// Token: 0x06005DE7 RID: 24039 RVA: 0x0024A19C File Offset: 0x0024839C
+	// Token: 0x06005E08 RID: 24072 RVA: 0x0024B51C File Offset: 0x0024971C
 	public BiomeLayer(int _depth, BiomeBlockDecoration _bb)
 	{
 		this.m_Block = _bb;
@@ -14,13 +14,13 @@ public class BiomeLayer
 		this.MaxResourceProb = 0f;
 	}
 
-	// Token: 0x06005DE8 RID: 24040 RVA: 0x0024A1D4 File Offset: 0x002483D4
+	// Token: 0x06005E09 RID: 24073 RVA: 0x0024B554 File Offset: 0x00249754
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public ~BiomeLayer()
 	{
 	}
 
-	// Token: 0x06005DE9 RID: 24041 RVA: 0x0024A1FC File Offset: 0x002483FC
+	// Token: 0x06005E0A RID: 24074 RVA: 0x0024B57C File Offset: 0x0024977C
 	public void AddResource(BiomeBlockDecoration _res)
 	{
 		this.m_Resources.Add(_res);
@@ -29,18 +29,18 @@ public class BiomeLayer
 		this.SumResourceProbs.Add((count > 0) ? (this.SumResourceProbs[count - 1] + _res.prob) : _res.prob);
 	}
 
-	// Token: 0x040048DA RID: 18650
+	// Token: 0x040048EC RID: 18668
 	public BiomeBlockDecoration m_Block;
 
-	// Token: 0x040048DB RID: 18651
+	// Token: 0x040048ED RID: 18669
 	public int m_Depth;
 
-	// Token: 0x040048DC RID: 18652
+	// Token: 0x040048EE RID: 18670
 	public List<BiomeBlockDecoration> m_Resources;
 
-	// Token: 0x040048DD RID: 18653
+	// Token: 0x040048EF RID: 18671
 	public List<float> SumResourceProbs;
 
-	// Token: 0x040048DE RID: 18654
+	// Token: 0x040048F0 RID: 18672
 	public float MaxResourceProb;
 }

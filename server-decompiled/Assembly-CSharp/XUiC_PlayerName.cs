@@ -3,13 +3,13 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000EAC RID: 3756
+// Token: 0x02000EAE RID: 3758
 [Preserve]
 public class XUiC_PlayerName : XUiController
 {
-	// Token: 0x17000DAD RID: 3501
-	// (get) Token: 0x06007432 RID: 29746 RVA: 0x002C39A0 File Offset: 0x002C1BA0
-	// (set) Token: 0x06007433 RID: 29747 RVA: 0x002C39AD File Offset: 0x002C1BAD
+	// Token: 0x17000DAF RID: 3503
+	// (get) Token: 0x06007457 RID: 29783 RVA: 0x002C4F70 File Offset: 0x002C3170
+	// (set) Token: 0x06007458 RID: 29784 RVA: 0x002C4F7D File Offset: 0x002C317D
 	public Color Color
 	{
 		get
@@ -23,7 +23,7 @@ public class XUiC_PlayerName : XUiController
 		}
 	}
 
-	// Token: 0x06007434 RID: 29748 RVA: 0x002C39C8 File Offset: 0x002C1BC8
+	// Token: 0x06007459 RID: 29785 RVA: 0x002C4F98 File Offset: 0x002C3198
 	public override void Init()
 	{
 		base.Init();
@@ -31,20 +31,20 @@ public class XUiC_PlayerName : XUiController
 		base.OnPress += this.PlayerName_OnPress;
 	}
 
-	// Token: 0x06007435 RID: 29749 RVA: 0x002C3A07 File Offset: 0x002C1C07
+	// Token: 0x0600745A RID: 29786 RVA: 0x002C4FD7 File Offset: 0x002C31D7
 	public override void Cleanup()
 	{
 		base.Cleanup();
 		base.OnPress -= this.PlayerName_OnPress;
 	}
 
-	// Token: 0x06007436 RID: 29750 RVA: 0x002C3A21 File Offset: 0x002C1C21
+	// Token: 0x0600745B RID: 29787 RVA: 0x002C4FF1 File Offset: 0x002C31F1
 	public void SetGenericName(string _name)
 	{
 		this.UpdatePlayerData(null, false, _name);
 	}
 
-	// Token: 0x06007437 RID: 29751 RVA: 0x002C3A2C File Offset: 0x002C1C2C
+	// Token: 0x0600745C RID: 29788 RVA: 0x002C4FFC File Offset: 0x002C31FC
 	public void UpdatePlayerData(PlayerData _playerData, bool _showCrossplay, string _displayName = null)
 	{
 		this.playerData = _playerData;
@@ -85,7 +85,7 @@ public class XUiC_PlayerName : XUiController
 		base.RefreshBindings();
 	}
 
-	// Token: 0x06007438 RID: 29752 RVA: 0x002C3B6F File Offset: 0x002C1D6F
+	// Token: 0x0600745D RID: 29789 RVA: 0x002C513F File Offset: 0x002C333F
 	public void ClearPlayerData()
 	{
 		this.playerData = null;
@@ -94,13 +94,13 @@ public class XUiC_PlayerName : XUiController
 		this.sprIconCrossplay.IsVisible = false;
 	}
 
-	// Token: 0x06007439 RID: 29753 RVA: 0x002C3BA4 File Offset: 0x002C1DA4
+	// Token: 0x0600745E RID: 29790 RVA: 0x002C5174 File Offset: 0x002C3374
 	public bool CanShowProfile()
 	{
 		return this.playerData != null && ((this.playerData.NativeId != null && PlatformManager.MultiPlatform.User.CanShowProfile(this.playerData.NativeId)) || (this.playerData.PrimaryId != null && PlatformManager.MultiPlatform.User.CanShowProfile(this.playerData.PrimaryId)));
 	}
 
-	// Token: 0x0600743A RID: 29754 RVA: 0x002C3C14 File Offset: 0x002C1E14
+	// Token: 0x0600745F RID: 29791 RVA: 0x002C51E4 File Offset: 0x002C33E4
 	public void ShowProfile()
 	{
 		if (this.playerData == null)
@@ -118,34 +118,34 @@ public class XUiC_PlayerName : XUiController
 		}
 	}
 
-	// Token: 0x0600743B RID: 29755 RVA: 0x002C3CB1 File Offset: 0x002C1EB1
+	// Token: 0x06007460 RID: 29792 RVA: 0x002C5281 File Offset: 0x002C3481
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PlayerName_OnPress(XUiController _sender, int _mousebutton)
 	{
 		this.ShowProfile();
 	}
 
-	// Token: 0x040056CF RID: 22223
+	// Token: 0x040056E4 RID: 22244
 	[XuiBindComponent("playerName", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_Rect rect;
 
-	// Token: 0x040056D0 RID: 22224
+	// Token: 0x040056E5 RID: 22245
 	[XuiBindComponent("name", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_Label lblName;
 
-	// Token: 0x040056D1 RID: 22225
+	// Token: 0x040056E6 RID: 22246
 	[XuiBindComponent("nameCrossplay", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_Label lblNameCrossplay;
 
-	// Token: 0x040056D2 RID: 22226
+	// Token: 0x040056E7 RID: 22247
 	[XuiBindComponent("iconCrossplay", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiV_Sprite sprIconCrossplay;
 
-	// Token: 0x040056D3 RID: 22227
+	// Token: 0x040056E8 RID: 22248
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PlayerData playerData;
 }

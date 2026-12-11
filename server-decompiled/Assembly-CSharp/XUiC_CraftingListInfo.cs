@@ -1,13 +1,13 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F29 RID: 3881
+// Token: 0x02000F2B RID: 3883
 [Preserve]
 public class XUiC_CraftingListInfo : XUiController
 {
-	// Token: 0x17000E48 RID: 3656
-	// (get) Token: 0x0600790A RID: 30986 RVA: 0x002DE5F9 File Offset: 0x002DC7F9
-	// (set) Token: 0x0600790B RID: 30987 RVA: 0x002DE601 File Offset: 0x002DC801
+	// Token: 0x17000E4A RID: 3658
+	// (get) Token: 0x0600792F RID: 31023 RVA: 0x002DFCED File Offset: 0x002DDEED
+	// (set) Token: 0x06007930 RID: 31024 RVA: 0x002DFCF5 File Offset: 0x002DDEF5
 	public string CategoryName
 	{
 		get
@@ -21,7 +21,7 @@ public class XUiC_CraftingListInfo : XUiController
 		}
 	}
 
-	// Token: 0x0600790C RID: 30988 RVA: 0x002DE624 File Offset: 0x002DC824
+	// Token: 0x06007931 RID: 31025 RVA: 0x002DFD18 File Offset: 0x002DDF18
 	public override void Init()
 	{
 		base.Init();
@@ -49,7 +49,7 @@ public class XUiC_CraftingListInfo : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x0600790D RID: 30989 RVA: 0x002DE6D0 File Offset: 0x002DC8D0
+	// Token: 0x06007932 RID: 31026 RVA: 0x002DFDC4 File Offset: 0x002DDFC4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleCategoryChanged(XUiC_CategoryEntry _categoryEntry)
 	{
@@ -57,7 +57,7 @@ public class XUiC_CraftingListInfo : XUiController
 		this.spriteName = _categoryEntry.SpriteName;
 	}
 
-	// Token: 0x0600790E RID: 30990 RVA: 0x002DE6EC File Offset: 0x002DC8EC
+	// Token: 0x06007933 RID: 31027 RVA: 0x002DFDE0 File Offset: 0x002DDFE0
 	public override void Update(float _dt)
 	{
 		if (!this.windowGroup.isShowing)
@@ -83,7 +83,7 @@ public class XUiC_CraftingListInfo : XUiController
 		base.Update(_dt);
 	}
 
-	// Token: 0x0600790F RID: 30991 RVA: 0x002DE780 File Offset: 0x002DC980
+	// Token: 0x06007934 RID: 31028 RVA: 0x002DFE74 File Offset: 0x002DE074
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -91,45 +91,45 @@ public class XUiC_CraftingListInfo : XUiController
 		CraftingManager.RecipeUnlocked += this.CraftingManager_RecipeUnlocked;
 	}
 
-	// Token: 0x06007910 RID: 30992 RVA: 0x002DE7A0 File Offset: 0x002DC9A0
+	// Token: 0x06007935 RID: 31029 RVA: 0x002DFE94 File Offset: 0x002DE094
 	public override void OnClose()
 	{
 		base.OnClose();
 		CraftingManager.RecipeUnlocked -= this.CraftingManager_RecipeUnlocked;
 	}
 
-	// Token: 0x06007911 RID: 30993 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x06007936 RID: 31030 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CraftingManager_RecipeUnlocked(string recipeName)
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x040059CD RID: 22989
+	// Token: 0x040059E2 RID: 23010
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string categoryName = "Basics";
 
-	// Token: 0x040059CE RID: 22990
+	// Token: 0x040059E3 RID: 23011
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string spriteName = "Craft_Icon_Basics";
 
-	// Token: 0x040059CF RID: 22991
+	// Token: 0x040059E4 RID: 23012
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string unlockedCount;
 
-	// Token: 0x040059D0 RID: 22992
+	// Token: 0x040059E5 RID: 23013
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label lblName;
 
-	// Token: 0x040059D1 RID: 22993
+	// Token: 0x040059E6 RID: 23014
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite icoCategoryIcon;
 
-	// Token: 0x040059D2 RID: 22994
+	// Token: 0x040059E7 RID: 23015
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label lblUnlockedCount;
 
-	// Token: 0x040059D3 RID: 22995
+	// Token: 0x040059E8 RID: 23016
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_CategoryList categoryList;
 }

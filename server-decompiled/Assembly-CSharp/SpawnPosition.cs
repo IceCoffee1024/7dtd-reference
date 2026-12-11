@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02000BD5 RID: 3029
+// Token: 0x02000BD6 RID: 3030
 public struct SpawnPosition : IEquatable<SpawnPosition>
 {
-	// Token: 0x06005AEF RID: 23279 RVA: 0x002326EC File Offset: 0x002308EC
+	// Token: 0x06005B0F RID: 23311 RVA: 0x002339D8 File Offset: 0x00231BD8
 	public SpawnPosition(bool _bInvalid)
 	{
 		this.position = Vector3.zero;
@@ -12,7 +12,7 @@ public struct SpawnPosition : IEquatable<SpawnPosition>
 		this.bInvalid = true;
 	}
 
-	// Token: 0x06005AF0 RID: 23280 RVA: 0x0023270B File Offset: 0x0023090B
+	// Token: 0x06005B10 RID: 23312 RVA: 0x002339F7 File Offset: 0x00231BF7
 	public SpawnPosition(Vector3i _blockPos, float _heading)
 	{
 		this.position = _blockPos.ToVector3() + new Vector3(0.5f, 0f, 0.5f);
@@ -20,7 +20,7 @@ public struct SpawnPosition : IEquatable<SpawnPosition>
 		this.bInvalid = false;
 	}
 
-	// Token: 0x06005AF1 RID: 23281 RVA: 0x00232741 File Offset: 0x00230941
+	// Token: 0x06005B11 RID: 23313 RVA: 0x00233A2D File Offset: 0x00231C2D
 	public SpawnPosition(Vector3 _position, float _heading)
 	{
 		this.position = _position;
@@ -28,13 +28,13 @@ public struct SpawnPosition : IEquatable<SpawnPosition>
 		this.bInvalid = false;
 	}
 
-	// Token: 0x06005AF2 RID: 23282 RVA: 0x00232758 File Offset: 0x00230958
+	// Token: 0x06005B12 RID: 23314 RVA: 0x00233A44 File Offset: 0x00231C44
 	public Vector3i ToBlockPos()
 	{
 		return new Vector3i(Utils.Fastfloor(this.position.x), Utils.Fastfloor(this.position.y), Utils.Fastfloor(this.position.z));
 	}
 
-	// Token: 0x06005AF3 RID: 23283 RVA: 0x0023278F File Offset: 0x0023098F
+	// Token: 0x06005B13 RID: 23315 RVA: 0x00233A7B File Offset: 0x00231C7B
 	public void Read(IBinaryReaderOrWriter _readerOrWriter, uint _version)
 	{
 		if (_version > 1U && _version < 3U)
@@ -45,7 +45,7 @@ public struct SpawnPosition : IEquatable<SpawnPosition>
 		this.heading = _readerOrWriter.ReadWrite(0f);
 	}
 
-	// Token: 0x06005AF4 RID: 23284 RVA: 0x002327C3 File Offset: 0x002309C3
+	// Token: 0x06005B14 RID: 23316 RVA: 0x00233AAF File Offset: 0x00231CAF
 	public void Read(PooledBinaryReader _br, uint _version)
 	{
 		if (_version > 1U)
@@ -56,7 +56,7 @@ public struct SpawnPosition : IEquatable<SpawnPosition>
 		this.heading = _br.ReadSingle();
 	}
 
-	// Token: 0x06005AF5 RID: 23285 RVA: 0x002327FC File Offset: 0x002309FC
+	// Token: 0x06005B15 RID: 23317 RVA: 0x00233AE8 File Offset: 0x00231CE8
 	public void Write(PooledBinaryWriter _bw)
 	{
 		_bw.Write(0);
@@ -66,46 +66,46 @@ public struct SpawnPosition : IEquatable<SpawnPosition>
 		_bw.Write(this.heading);
 	}
 
-	// Token: 0x06005AF6 RID: 23286 RVA: 0x0023284F File Offset: 0x00230A4F
+	// Token: 0x06005B16 RID: 23318 RVA: 0x00233B3B File Offset: 0x00231D3B
 	public bool IsUndef()
 	{
 		return this.Equals(SpawnPosition.Undef);
 	}
 
-	// Token: 0x06005AF7 RID: 23287 RVA: 0x0023285C File Offset: 0x00230A5C
+	// Token: 0x06005B17 RID: 23319 RVA: 0x00233B48 File Offset: 0x00231D48
 	public bool Equals(SpawnPosition _other)
 	{
 		return this.position.Equals(_other.position) && this.heading == _other.heading && this.bInvalid == _other.bInvalid;
 	}
 
-	// Token: 0x06005AF8 RID: 23288 RVA: 0x0023288F File Offset: 0x00230A8F
+	// Token: 0x06005B18 RID: 23320 RVA: 0x00233B7B File Offset: 0x00231D7B
 	public override bool Equals(object obj)
 	{
 		return obj != null && obj is SpawnPosition && this.Equals((SpawnPosition)obj);
 	}
 
-	// Token: 0x06005AF9 RID: 23289 RVA: 0x002328AC File Offset: 0x00230AAC
+	// Token: 0x06005B19 RID: 23321 RVA: 0x00233B98 File Offset: 0x00231D98
 	public override int GetHashCode()
 	{
 		return (((this.position.GetHashCode() * 397) ^ this.heading.GetHashCode()) * 397) ^ this.bInvalid.GetHashCode();
 	}
 
-	// Token: 0x06005AFA RID: 23290 RVA: 0x002328E3 File Offset: 0x00230AE3
+	// Token: 0x06005B1A RID: 23322 RVA: 0x00233BCF File Offset: 0x00231DCF
 	public override string ToString()
 	{
 		return string.Format("SpawnPoint {0}/{1}", this.position.ToCultureInvariantString(), this.heading.ToCultureInvariantString("0.0"));
 	}
 
-	// Token: 0x040046D6 RID: 18134
+	// Token: 0x040046E7 RID: 18151
 	public static SpawnPosition Undef = new SpawnPosition(true);
 
-	// Token: 0x040046D7 RID: 18135
+	// Token: 0x040046E8 RID: 18152
 	public Vector3 position;
 
-	// Token: 0x040046D8 RID: 18136
+	// Token: 0x040046E9 RID: 18153
 	public float heading;
 
-	// Token: 0x040046D9 RID: 18137
+	// Token: 0x040046EA RID: 18154
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bInvalid;
 }

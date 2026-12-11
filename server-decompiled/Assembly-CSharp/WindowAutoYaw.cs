@@ -5,14 +5,14 @@ using UnityEngine;
 [AddComponentMenu("NGUI/Examples/Window Auto-Yaw")]
 public class WindowAutoYaw : MonoBehaviour
 {
-	// Token: 0x060001D0 RID: 464 RVA: 0x00010B3A File Offset: 0x0000ED3A
+	// Token: 0x060001CF RID: 463 RVA: 0x0001096E File Offset: 0x0000EB6E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDisable()
 	{
 		this.mTrans.localRotation = Quaternion.identity;
 	}
 
-	// Token: 0x060001D1 RID: 465 RVA: 0x00010B4C File Offset: 0x0000ED4C
+	// Token: 0x060001D0 RID: 464 RVA: 0x00010980 File Offset: 0x0000EB80
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnEnable()
 	{
@@ -23,7 +23,7 @@ public class WindowAutoYaw : MonoBehaviour
 		this.mTrans = base.transform;
 	}
 
-	// Token: 0x060001D2 RID: 466 RVA: 0x00010B80 File Offset: 0x0000ED80
+	// Token: 0x060001D1 RID: 465 RVA: 0x000109B4 File Offset: 0x0000EBB4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{

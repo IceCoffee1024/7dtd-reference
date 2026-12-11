@@ -2,16 +2,16 @@
 
 namespace SharpEXR
 {
-	// Token: 0x0200171E RID: 5918
+	// Token: 0x0200172E RID: 5934
 	public enum ImageSourceFormat
 	{
-		// Token: 0x04008A15 RID: 35349
+		// Token: 0x04008A77 RID: 35447
 		SingleRGBA,
-		// Token: 0x04008A16 RID: 35350
+		// Token: 0x04008A78 RID: 35448
 		HalfRGBA,
-		// Token: 0x04008A17 RID: 35351
+		// Token: 0x04008A79 RID: 35449
 		SingleRGB,
-		// Token: 0x04008A18 RID: 35352
+		// Token: 0x04008A7A RID: 35450
 		HalfRGB
 	}
 }

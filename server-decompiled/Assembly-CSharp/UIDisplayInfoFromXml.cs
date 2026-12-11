@@ -3,10 +3,10 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Xml.Linq;
 
-// Token: 0x02000D58 RID: 3416
+// Token: 0x02000D59 RID: 3417
 public class UIDisplayInfoFromXml
 {
-	// Token: 0x06006754 RID: 26452 RVA: 0x002919AC File Offset: 0x0028FBAC
+	// Token: 0x06006775 RID: 26485 RVA: 0x00292D3C File Offset: 0x00290F3C
 	public static IEnumerator Load(XmlFile xmlFile)
 	{
 		XElement root = xmlFile.XmlDoc.Root;
@@ -18,7 +18,7 @@ public class UIDisplayInfoFromXml
 		yield break;
 	}
 
-	// Token: 0x06006755 RID: 26453 RVA: 0x002919BC File Offset: 0x0028FBBC
+	// Token: 0x06006776 RID: 26486 RVA: 0x00292D4C File Offset: 0x00290F4C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseNode(XElement root)
 	{
@@ -71,7 +71,7 @@ public class UIDisplayInfoFromXml
 		}
 	}
 
-	// Token: 0x06006756 RID: 26454 RVA: 0x00291B58 File Offset: 0x0028FD58
+	// Token: 0x06006777 RID: 26487 RVA: 0x00292EE8 File Offset: 0x002910E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseItemDisplayInfo(XElement e)
 	{
@@ -115,7 +115,7 @@ public class UIDisplayInfoFromXml
 		throw new Exception(string.Format("Extends item_display_info {0} is not specified.'", attribute2));
 	}
 
-	// Token: 0x06006757 RID: 26455 RVA: 0x00291CC0 File Offset: 0x0028FEC0
+	// Token: 0x06006778 RID: 26488 RVA: 0x00293050 File Offset: 0x00291250
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static DisplayInfoEntry ParseDisplayInfoEntry(XElement node)
 	{
@@ -159,7 +159,7 @@ public class UIDisplayInfoFromXml
 		return displayInfoEntry;
 	}
 
-	// Token: 0x06006758 RID: 26456 RVA: 0x00291E34 File Offset: 0x00290034
+	// Token: 0x06006779 RID: 26489 RVA: 0x002931C4 File Offset: 0x002913C4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseCraftingCategoryList(XElement e)
 	{
@@ -182,7 +182,7 @@ public class UIDisplayInfoFromXml
 		}
 	}
 
-	// Token: 0x06006759 RID: 26457 RVA: 0x00291EE4 File Offset: 0x002900E4
+	// Token: 0x0600677A RID: 26490 RVA: 0x00293274 File Offset: 0x00291474
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseTraderCategoryList(XElement e)
 	{
@@ -196,7 +196,7 @@ public class UIDisplayInfoFromXml
 		}
 	}
 
-	// Token: 0x0600675A RID: 26458 RVA: 0x00291F48 File Offset: 0x00290148
+	// Token: 0x0600677B RID: 26491 RVA: 0x002932D8 File Offset: 0x002914D8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static CraftingCategoryDisplayEntry ParseCraftingCategory(XElement node)
 	{

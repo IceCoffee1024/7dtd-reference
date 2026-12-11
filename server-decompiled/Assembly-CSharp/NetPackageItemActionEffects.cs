@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200080D RID: 2061
+// Token: 0x0200080E RID: 2062
 [Preserve]
 public class NetPackageItemActionEffects : NetPackage
 {
-	// Token: 0x06003C7A RID: 15482 RVA: 0x00183863 File Offset: 0x00181A63
+	// Token: 0x06003C99 RID: 15513 RVA: 0x0018410F File Offset: 0x0018230F
 	public NetPackageItemActionEffects Setup(int _entityId, int _slotIdx, int _actionIdx, ItemActionFiringState _firingState, Vector3 _startPos, Vector3 _direction, int _userData)
 	{
 		this.entityId = _entityId;
@@ -19,7 +19,7 @@ public class NetPackageItemActionEffects : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003C7B RID: 15483 RVA: 0x001838A0 File Offset: 0x00181AA0
+	// Token: 0x06003C9A RID: 15514 RVA: 0x0018414C File Offset: 0x0018234C
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.entityId = _reader.ReadInt32();
@@ -39,7 +39,7 @@ public class NetPackageItemActionEffects : NetPackage
 		this.userData = _reader.ReadInt32();
 	}
 
-	// Token: 0x06003C7C RID: 15484 RVA: 0x00183924 File Offset: 0x00181B24
+	// Token: 0x06003C9B RID: 15515 RVA: 0x001841D0 File Offset: 0x001823D0
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -57,7 +57,7 @@ public class NetPackageItemActionEffects : NetPackage
 		_writer.Write(this.userData);
 	}
 
-	// Token: 0x06003C7D RID: 15485 RVA: 0x001839C0 File Offset: 0x00181BC0
+	// Token: 0x06003C9C RID: 15516 RVA: 0x0018426C File Offset: 0x0018246C
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -72,31 +72,31 @@ public class NetPackageItemActionEffects : NetPackage
 		_world.GetGameManager().ItemActionEffectsClient(this.entityId, (int)this.slotIdx, (int)this.actionIdx, (int)this.firingState, this.startPos, this.direction, this.userData);
 	}
 
-	// Token: 0x0400312D RID: 12589
+	// Token: 0x0400313F RID: 12607
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int entityId;
 
-	// Token: 0x0400312E RID: 12590
+	// Token: 0x04003140 RID: 12608
 	[PublicizedFrom(EAccessModifier.Private)]
 	public sbyte slotIdx;
 
-	// Token: 0x0400312F RID: 12591
+	// Token: 0x04003141 RID: 12609
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte actionIdx;
 
-	// Token: 0x04003130 RID: 12592
+	// Token: 0x04003142 RID: 12610
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemActionFiringState firingState;
 
-	// Token: 0x04003131 RID: 12593
+	// Token: 0x04003143 RID: 12611
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 startPos;
 
-	// Token: 0x04003132 RID: 12594
+	// Token: 0x04003144 RID: 12612
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 direction;
 
-	// Token: 0x04003133 RID: 12595
+	// Token: 0x04003145 RID: 12613
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int userData;
 }

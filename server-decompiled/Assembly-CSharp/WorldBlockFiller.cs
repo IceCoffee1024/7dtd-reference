@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x02000C6B RID: 3179
+// Token: 0x02000C6C RID: 3180
 public class WorldBlockFiller
 {
-	// Token: 0x06006035 RID: 24629 RVA: 0x00263328 File Offset: 0x00261528
+	// Token: 0x06006056 RID: 24662 RVA: 0x002646AC File Offset: 0x002628AC
 	public WorldBlockFiller(int iBiomeColorId, WorldBiomeProviderFromImage _biomeProvider, GameRandom _rand, WorldBiomes _rules)
 	{
 		this.m_RandomGenerator = _rand;
@@ -13,7 +13,7 @@ public class WorldBlockFiller
 		this.m_GenRules = _rules;
 	}
 
-	// Token: 0x06006036 RID: 24630 RVA: 0x00263364 File Offset: 0x00261564
+	// Token: 0x06006057 RID: 24663 RVA: 0x002646E8 File Offset: 0x002628E8
 	public void resetBlockInformation()
 	{
 		for (int i = 0; i < this.m_iChunkDimension; i++)
@@ -30,7 +30,7 @@ public class WorldBlockFiller
 		this.m_iAreaCount = 0;
 	}
 
-	// Token: 0x06006037 RID: 24631 RVA: 0x002633D0 File Offset: 0x002615D0
+	// Token: 0x06006058 RID: 24664 RVA: 0x00264754 File Offset: 0x00262954
 	public void setBlockToFill(int x, int y, int z, byte top)
 	{
 		this.m_iMaxX = ((x > this.m_iMaxX) ? x : this.m_iMaxX);
@@ -47,7 +47,7 @@ public class WorldBlockFiller
 		}
 	}
 
-	// Token: 0x06006038 RID: 24632 RVA: 0x00263498 File Offset: 0x00261698
+	// Token: 0x06006059 RID: 24665 RVA: 0x0026481C File Offset: 0x00262A1C
 	public void fillChunk(Chunk c)
 	{
 		if (this.m_iAreaCount == 0)
@@ -73,7 +73,7 @@ public class WorldBlockFiller
 		}
 	}
 
-	// Token: 0x06006039 RID: 24633 RVA: 0x0026353C File Offset: 0x0026173C
+	// Token: 0x0600605A RID: 24666 RVA: 0x002648C0 File Offset: 0x00262AC0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void fillLevel(Chunk c, BiomeBlockDecoration bb, int iLayerDepth, ref int iAvailableCount)
 	{
@@ -141,7 +141,7 @@ public class WorldBlockFiller
 		}
 	}
 
-	// Token: 0x0600603A RID: 24634 RVA: 0x002636E8 File Offset: 0x002618E8
+	// Token: 0x0600605B RID: 24667 RVA: 0x00264A6C File Offset: 0x00262C6C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int setDecorationBlock(Chunk c, int x, int y, int d, int z, double probability, BlockValue blockValue)
 	{
@@ -176,69 +176,69 @@ public class WorldBlockFiller
 		return num;
 	}
 
-	// Token: 0x0600603B RID: 24635 RVA: 0x002637FC File Offset: 0x002619FC
+	// Token: 0x0600605C RID: 24668 RVA: 0x00264B80 File Offset: 0x00262D80
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte getBlockArrayValue(int x, int y, int z)
 	{
 		return this.m_BlocksToFill[((x << 4) + z << 8) + y];
 	}
 
-	// Token: 0x0600603C RID: 24636 RVA: 0x0026380E File Offset: 0x00261A0E
+	// Token: 0x0600605D RID: 24669 RVA: 0x00264B92 File Offset: 0x00262D92
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setBlockArrayValue(int x, int y, int z, byte value)
 	{
 		this.m_BlocksToFill[((x << 4) + z << 8) + y] = value;
 	}
 
-	// Token: 0x04004B87 RID: 19335
+	// Token: 0x04004B9A RID: 19354
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int m_iMaxX;
 
-	// Token: 0x04004B88 RID: 19336
+	// Token: 0x04004B9B RID: 19355
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int m_iMinX;
 
-	// Token: 0x04004B89 RID: 19337
+	// Token: 0x04004B9C RID: 19356
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int m_iMaxY;
 
-	// Token: 0x04004B8A RID: 19338
+	// Token: 0x04004B9D RID: 19357
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int m_iMinY;
 
-	// Token: 0x04004B8B RID: 19339
+	// Token: 0x04004B9E RID: 19358
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int m_iMaxZ;
 
-	// Token: 0x04004B8C RID: 19340
+	// Token: 0x04004B9F RID: 19359
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int m_iMinZ;
 
-	// Token: 0x04004B8D RID: 19341
+	// Token: 0x04004BA0 RID: 19360
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte[] m_BlocksToFill;
 
-	// Token: 0x04004B8E RID: 19342
+	// Token: 0x04004BA1 RID: 19361
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameRandom m_RandomGenerator;
 
-	// Token: 0x04004B8F RID: 19343
+	// Token: 0x04004BA2 RID: 19362
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int m_iChunkDimension;
 
-	// Token: 0x04004B90 RID: 19344
+	// Token: 0x04004BA3 RID: 19363
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int m_iFillCount;
 
-	// Token: 0x04004B91 RID: 19345
+	// Token: 0x04004BA4 RID: 19364
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int m_iAreaCount;
 
-	// Token: 0x04004B92 RID: 19346
+	// Token: 0x04004BA5 RID: 19365
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int m_iThisBiomeColorId;
 
-	// Token: 0x04004B93 RID: 19347
+	// Token: 0x04004BA6 RID: 19366
 	[PublicizedFrom(EAccessModifier.Private)]
 	public WorldBiomes m_GenRules;
 }

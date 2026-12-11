@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x0200118D RID: 4493
+// Token: 0x02001190 RID: 4496
 public class XUiV_TextureBased : XUiV_ImageBased
 {
-	// Token: 0x17001145 RID: 4421
-	// (get) Token: 0x06008F22 RID: 36642 RVA: 0x0035FEBA File Offset: 0x0035E0BA
-	// (set) Token: 0x06008F23 RID: 36643 RVA: 0x0035FEC2 File Offset: 0x0035E0C2
+	// Token: 0x17001148 RID: 4424
+	// (get) Token: 0x06008F4B RID: 36683 RVA: 0x0036199A File Offset: 0x0035FB9A
+	// (set) Token: 0x06008F4C RID: 36684 RVA: 0x003619A2 File Offset: 0x0035FBA2
 	public virtual Texture Texture
 	{
 		get
@@ -20,9 +20,9 @@ public class XUiV_TextureBased : XUiV_ImageBased
 		}
 	}
 
-	// Token: 0x17001146 RID: 4422
-	// (get) Token: 0x06008F24 RID: 36644 RVA: 0x0035FED1 File Offset: 0x0035E0D1
-	// (set) Token: 0x06008F25 RID: 36645 RVA: 0x0035FED9 File Offset: 0x0035E0D9
+	// Token: 0x17001149 RID: 4425
+	// (get) Token: 0x06008F4D RID: 36685 RVA: 0x003619B1 File Offset: 0x0035FBB1
+	// (set) Token: 0x06008F4E RID: 36686 RVA: 0x003619B9 File Offset: 0x0035FBB9
 	public Material Material
 	{
 		get
@@ -36,9 +36,9 @@ public class XUiV_TextureBased : XUiV_ImageBased
 		}
 	}
 
-	// Token: 0x17001147 RID: 4423
-	// (get) Token: 0x06008F26 RID: 36646 RVA: 0x0035FEE8 File Offset: 0x0035E0E8
-	// (set) Token: 0x06008F27 RID: 36647 RVA: 0x0035FEF5 File Offset: 0x0035E0F5
+	// Token: 0x1700114A RID: 4426
+	// (get) Token: 0x06008F4F RID: 36687 RVA: 0x003619C8 File Offset: 0x0035FBC8
+	// (set) Token: 0x06008F50 RID: 36688 RVA: 0x003619D5 File Offset: 0x0035FBD5
 	public UIDrawCall.OnRenderCallback OnRenderTexture
 	{
 		get
@@ -51,9 +51,9 @@ public class XUiV_TextureBased : XUiV_ImageBased
 		}
 	}
 
-	// Token: 0x17001148 RID: 4424
-	// (get) Token: 0x06008F28 RID: 36648 RVA: 0x0035FF03 File Offset: 0x0035E103
-	// (set) Token: 0x06008F29 RID: 36649 RVA: 0x0035FF0B File Offset: 0x0035E10B
+	// Token: 0x1700114B RID: 4427
+	// (get) Token: 0x06008F51 RID: 36689 RVA: 0x003619E3 File Offset: 0x0035FBE3
+	// (set) Token: 0x06008F52 RID: 36690 RVA: 0x003619EB File Offset: 0x0035FBEB
 	public Rect UVRect
 	{
 		get
@@ -67,9 +67,9 @@ public class XUiV_TextureBased : XUiV_ImageBased
 		}
 	}
 
-	// Token: 0x17001149 RID: 4425
-	// (get) Token: 0x06008F2A RID: 36650 RVA: 0x0035FF1A File Offset: 0x0035E11A
-	// (set) Token: 0x06008F2B RID: 36651 RVA: 0x0035FF22 File Offset: 0x0035E122
+	// Token: 0x1700114C RID: 4428
+	// (get) Token: 0x06008F53 RID: 36691 RVA: 0x003619FA File Offset: 0x0035FBFA
+	// (set) Token: 0x06008F54 RID: 36692 RVA: 0x00361A02 File Offset: 0x0035FC02
 	public Vector4 Border
 	{
 		get
@@ -83,9 +83,9 @@ public class XUiV_TextureBased : XUiV_ImageBased
 		}
 	}
 
-	// Token: 0x1700114A RID: 4426
-	// (get) Token: 0x06008F2C RID: 36652 RVA: 0x0035FF31 File Offset: 0x0035E131
-	// (set) Token: 0x06008F2D RID: 36653 RVA: 0x0035FF39 File Offset: 0x0035E139
+	// Token: 0x1700114D RID: 4429
+	// (get) Token: 0x06008F55 RID: 36693 RVA: 0x00361A11 File Offset: 0x0035FC11
+	// (set) Token: 0x06008F56 RID: 36694 RVA: 0x00361A19 File Offset: 0x0035FC19
 	[XuiXmlAttribute("color", false)]
 	public Color Color
 	{
@@ -100,9 +100,9 @@ public class XUiV_TextureBased : XUiV_ImageBased
 		}
 	}
 
-	// Token: 0x1700114B RID: 4427
-	// (get) Token: 0x06008F2E RID: 36654 RVA: 0x0035FF48 File Offset: 0x0035E148
-	// (set) Token: 0x06008F2F RID: 36655 RVA: 0x0035FF50 File Offset: 0x0035E150
+	// Token: 0x1700114E RID: 4430
+	// (get) Token: 0x06008F57 RID: 36695 RVA: 0x00361A28 File Offset: 0x0035FC28
+	// (set) Token: 0x06008F58 RID: 36696 RVA: 0x00361A30 File Offset: 0x0035FC30
 	public UIBasicSprite.FillDirection FillDirection
 	{
 		get
@@ -116,9 +116,9 @@ public class XUiV_TextureBased : XUiV_ImageBased
 		}
 	}
 
-	// Token: 0x1700114C RID: 4428
-	// (get) Token: 0x06008F30 RID: 36656 RVA: 0x0035FF5F File Offset: 0x0035E15F
-	// (set) Token: 0x06008F31 RID: 36657 RVA: 0x0035FF67 File Offset: 0x0035E167
+	// Token: 0x1700114F RID: 4431
+	// (get) Token: 0x06008F59 RID: 36697 RVA: 0x00361A3F File Offset: 0x0035FC3F
+	// (set) Token: 0x06008F5A RID: 36698 RVA: 0x00361A47 File Offset: 0x0035FC47
 	[XuiXmlAttribute("sourceaspectratiorespectpivot", false)]
 	public bool SourceAspectRatioRespectPivot
 	{
@@ -137,13 +137,13 @@ public class XUiV_TextureBased : XUiV_ImageBased
 		}
 	}
 
-	// Token: 0x06008F32 RID: 36658 RVA: 0x0035FF80 File Offset: 0x0035E180
+	// Token: 0x06008F5B RID: 36699 RVA: 0x00361A60 File Offset: 0x0035FC60
 	public XUiV_TextureBased(XUi _xui, string _id)
 		: base(_xui, _id)
 	{
 	}
 
-	// Token: 0x06008F33 RID: 36659 RVA: 0x0035FFBF File Offset: 0x0035E1BF
+	// Token: 0x06008F5C RID: 36700 RVA: 0x00361A9F File Offset: 0x0035FC9F
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void createComponents(GameObject _go)
 	{
@@ -151,7 +151,7 @@ public class XUiV_TextureBased : XUiV_ImageBased
 		_go.AddComponent<UITexture>();
 	}
 
-	// Token: 0x06008F34 RID: 36660 RVA: 0x0035FFD0 File Offset: 0x0035E1D0
+	// Token: 0x06008F5D RID: 36701 RVA: 0x00361AB0 File Offset: 0x0035FCB0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void captureComponents()
 	{
@@ -159,7 +159,7 @@ public class XUiV_TextureBased : XUiV_ImageBased
 		this.widget = (this.uiTexture = this.uiTransform.gameObject.GetComponent<UITexture>());
 	}
 
-	// Token: 0x06008F35 RID: 36661 RVA: 0x00360004 File Offset: 0x0035E204
+	// Token: 0x06008F5E RID: 36702 RVA: 0x00361AE4 File Offset: 0x0035FCE4
 	public void CreateMaterial(string _shaderName = "Unlit/Transparent Colored Emissive TextureArray")
 	{
 		Shader shader = GlobalAssets.FindShader(_shaderName);
@@ -172,7 +172,7 @@ public class XUiV_TextureBased : XUiV_ImageBased
 		this.isCreatedMaterial = true;
 	}
 
-	// Token: 0x06008F36 RID: 36662 RVA: 0x00360045 File Offset: 0x0035E245
+	// Token: 0x06008F5F RID: 36703 RVA: 0x00361B25 File Offset: 0x0035FD25
 	public override void Cleanup()
 	{
 		base.Cleanup();
@@ -185,14 +185,14 @@ public class XUiV_TextureBased : XUiV_ImageBased
 		this.isCreatedMaterial = false;
 	}
 
-	// Token: 0x06008F37 RID: 36663 RVA: 0x0035F471 File Offset: 0x0035D671
+	// Token: 0x06008F60 RID: 36704 RVA: 0x00360F49 File Offset: 0x0035F149
 	public override void InitView()
 	{
 		base.InitView();
 		this.updateData();
 	}
 
-	// Token: 0x06008F38 RID: 36664 RVA: 0x00360070 File Offset: 0x0035E270
+	// Token: 0x06008F61 RID: 36705 RVA: 0x00361B50 File Offset: 0x0035FD50
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void updateData()
 	{
@@ -219,14 +219,14 @@ public class XUiV_TextureBased : XUiV_ImageBased
 		base.updateData();
 	}
 
-	// Token: 0x06008F39 RID: 36665 RVA: 0x003601BF File Offset: 0x0035E3BF
+	// Token: 0x06008F62 RID: 36706 RVA: 0x00361C9F File Offset: 0x0035FE9F
 	public void ForceTextureUpdate()
 	{
 		this.forceTextureUpdate = true;
 		base.SetDirty();
 	}
 
-	// Token: 0x06008F3A RID: 36666 RVA: 0x003601CE File Offset: 0x0035E3CE
+	// Token: 0x06008F63 RID: 36707 RVA: 0x00361CAE File Offset: 0x0035FEAE
 	public virtual void UnloadTexture()
 	{
 		if (this.Texture == null)
@@ -238,7 +238,7 @@ public class XUiV_TextureBased : XUiV_ImageBased
 		base.SetDirty();
 	}
 
-	// Token: 0x06008F3B RID: 36667 RVA: 0x003601F8 File Offset: 0x0035E3F8
+	// Token: 0x06008F64 RID: 36708 RVA: 0x00361CD8 File Offset: 0x0035FED8
 	[XuiXmlAttribute("material", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void attributeMaterial(string _value)
@@ -249,7 +249,7 @@ public class XUiV_TextureBased : XUiV_ImageBased
 		});
 	}
 
-	// Token: 0x06008F3C RID: 36668 RVA: 0x00360214 File Offset: 0x0035E414
+	// Token: 0x06008F65 RID: 36709 RVA: 0x00361CF4 File Offset: 0x0035FEF4
 	[XuiXmlAttribute("rect_offset", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void attributeRectOffset(Vector2 _value)
@@ -260,7 +260,7 @@ public class XUiV_TextureBased : XUiV_ImageBased
 		this.UVRect = uvrect;
 	}
 
-	// Token: 0x06008F3D RID: 36669 RVA: 0x0036024C File Offset: 0x0035E44C
+	// Token: 0x06008F66 RID: 36710 RVA: 0x00361D2C File Offset: 0x0035FF2C
 	[XuiXmlAttribute("rect_size", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void attributeRectSize(Vector2 _value)
@@ -271,43 +271,43 @@ public class XUiV_TextureBased : XUiV_ImageBased
 		this.UVRect = uvrect;
 	}
 
-	// Token: 0x040068FF RID: 26879
+	// Token: 0x04006915 RID: 26901
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public UITexture uiTexture;
 
-	// Token: 0x04006900 RID: 26880
+	// Token: 0x04006916 RID: 26902
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Texture texture;
 
-	// Token: 0x04006901 RID: 26881
+	// Token: 0x04006917 RID: 26903
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Material material;
 
-	// Token: 0x04006902 RID: 26882
+	// Token: 0x04006918 RID: 26904
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Rect uvRect = new Rect(0f, 0f, 1f, 1f);
 
-	// Token: 0x04006903 RID: 26883
+	// Token: 0x04006919 RID: 26905
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector4 border = Vector4.zero;
 
-	// Token: 0x04006904 RID: 26884
+	// Token: 0x0400691A RID: 26906
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color color = Color.white;
 
-	// Token: 0x04006905 RID: 26885
+	// Token: 0x0400691B RID: 26907
 	[PublicizedFrom(EAccessModifier.Private)]
 	public UIBasicSprite.FillDirection fillDirection;
 
-	// Token: 0x04006906 RID: 26886
+	// Token: 0x0400691C RID: 26908
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isCreatedMaterial;
 
-	// Token: 0x04006907 RID: 26887
+	// Token: 0x0400691D RID: 26909
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool forceTextureUpdate;
 
-	// Token: 0x04006908 RID: 26888
+	// Token: 0x0400691E RID: 26910
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool sourceAspectRatioRespectPivot;
 }

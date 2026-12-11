@@ -11,7 +11,7 @@ using Webserver.Permissions;
 // Token: 0x0200008E RID: 142
 public class AdminTools
 {
-	// Token: 0x060002BE RID: 702 RVA: 0x000152B4 File Offset: 0x000134B4
+	// Token: 0x060002BD RID: 701 RVA: 0x000150E8 File Offset: 0x000132E8
 	public AdminTools()
 	{
 		this.Users = new AdminUsers(this);
@@ -28,7 +28,7 @@ public class AdminTools
 		this.Load();
 	}
 
-	// Token: 0x060002BF RID: 703 RVA: 0x00015364 File Offset: 0x00013564
+	// Token: 0x060002BE RID: 702 RVA: 0x00015198 File Offset: 0x00013398
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void registerModules()
 	{
@@ -41,13 +41,13 @@ public class AdminTools
 		this.modules.Add(this.WebUsers.SectionTypeName, this.WebUsers);
 	}
 
-	// Token: 0x060002C0 RID: 704 RVA: 0x00015435 File Offset: 0x00013635
+	// Token: 0x060002BF RID: 703 RVA: 0x00015269 File Offset: 0x00013469
 	public bool CommandAllowedFor(string[] _cmdNames, ClientInfo _clientInfo)
 	{
 		return this.Commands.GetCommandPermissionLevel(_cmdNames) >= this.Users.GetUserPermissionLevel(_clientInfo);
 	}
 
-	// Token: 0x060002C1 RID: 705 RVA: 0x00015454 File Offset: 0x00013654
+	// Token: 0x060002C0 RID: 704 RVA: 0x00015288 File Offset: 0x00013488
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitFileWatcher()
 	{
@@ -61,7 +61,7 @@ public class AdminTools
 		}
 	}
 
-	// Token: 0x060002C2 RID: 706 RVA: 0x000154D1 File Offset: 0x000136D1
+	// Token: 0x060002C1 RID: 705 RVA: 0x00015305 File Offset: 0x00013505
 	public void DestroyFileWatcher()
 	{
 		if (this.fileWatcher != null)
@@ -71,7 +71,7 @@ public class AdminTools
 		}
 	}
 
-	// Token: 0x060002C3 RID: 707 RVA: 0x000154ED File Offset: 0x000136ED
+	// Token: 0x060002C2 RID: 706 RVA: 0x00015321 File Offset: 0x00013521
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnFileChanged(object _source, FileSystemEventArgs _e)
 	{
@@ -79,28 +79,28 @@ public class AdminTools
 		this.Load();
 	}
 
-	// Token: 0x060002C4 RID: 708 RVA: 0x000154FF File Offset: 0x000136FF
+	// Token: 0x060002C3 RID: 707 RVA: 0x00015333 File Offset: 0x00013533
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string GetFilePath()
 	{
 		return GameIO.GetSaveGameRootDir(this.adminFileStorage);
 	}
 
-	// Token: 0x060002C5 RID: 709 RVA: 0x0001550C File Offset: 0x0001370C
+	// Token: 0x060002C4 RID: 708 RVA: 0x00015340 File Offset: 0x00013540
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string GetFileName()
 	{
 		return GamePrefs.GetString(EnumGamePrefs.AdminFileName);
 	}
 
-	// Token: 0x060002C6 RID: 710 RVA: 0x00015515 File Offset: 0x00013715
+	// Token: 0x060002C5 RID: 709 RVA: 0x00015349 File Offset: 0x00013549
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string GetFullPath()
 	{
 		return this.GetFilePath() + "/" + this.GetFileName();
 	}
 
-	// Token: 0x060002C7 RID: 711 RVA: 0x00015530 File Offset: 0x00013730
+	// Token: 0x060002C6 RID: 710 RVA: 0x00015364 File Offset: 0x00013564
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Load()
 	{
@@ -180,12 +180,11 @@ public class AdminTools
 		}
 		catch (Exception ex3)
 		{
-			Log.Error("Exception while trying to load serveradmins.xml:");
-			Log.Exception(ex3);
+			Log.Exception(ex3, "Exception while trying to load serveradmins.xml:", "AdminTools", new SdtdErrorCodes?(SdtdErrorCodes.XMLFailedToLoad));
 		}
 	}
 
-	// Token: 0x060002C8 RID: 712 RVA: 0x00015838 File Offset: 0x00013A38
+	// Token: 0x060002C7 RID: 711 RVA: 0x00015678 File Offset: 0x00013878
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ParseSection(XmlElement _childNode)
 	{
@@ -217,7 +216,7 @@ public class AdminTools
 		adminSectionAbs.Parse(_childNode);
 	}
 
-	// Token: 0x060002C9 RID: 713 RVA: 0x000158B0 File Offset: 0x00013AB0
+	// Token: 0x060002C8 RID: 712 RVA: 0x000156F0 File Offset: 0x000138F0
 	public static PlatformUserIdentifierAbs ParseUserIdentifier(XmlElement _lineItem)
 	{
 		PlatformUserIdentifierAbs platformUserIdentifierAbs = PlatformUserIdentifierAbs.FromXml(_lineItem, false, null);
@@ -242,7 +241,7 @@ public class AdminTools
 		return null;
 	}
 
-	// Token: 0x060002CA RID: 714 RVA: 0x00015930 File Offset: 0x00013B30
+	// Token: 0x060002C9 RID: 713 RVA: 0x00015770 File Offset: 0x00013970
 	public void Save()
 	{
 		try
@@ -284,12 +283,11 @@ public class AdminTools
 		}
 		catch (Exception ex)
 		{
-			Log.Error("Exception while trying to save serveradmins.xml:");
-			Log.Exception(ex);
+			Log.Exception(ex, "Exception while trying to save serveradmins.xml:", "AdminTools", new SdtdErrorCodes?(SdtdErrorCodes.XMLFailedToSave));
 		}
 	}
 
-	// Token: 0x060002CB RID: 715 RVA: 0x00015AE4 File Offset: 0x00013CE4
+	// Token: 0x060002CA RID: 714 RVA: 0x0001592C File Offset: 0x00013B2C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void WriteSections(XmlElement _root)
 	{

@@ -2,11 +2,11 @@
 
 namespace UniLinq
 {
-	// Token: 0x020017E9 RID: 6121
+	// Token: 0x020017F9 RID: 6137
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static class Check
 	{
-		// Token: 0x0600BD0A RID: 48394 RVA: 0x0045F3FA File Offset: 0x0045D5FA
+		// Token: 0x0600BD70 RID: 48496 RVA: 0x0046248E File Offset: 0x0046068E
 		public static void Source(object source)
 		{
 			if (source == null)
@@ -15,7 +15,7 @@ namespace UniLinq
 			}
 		}
 
-		// Token: 0x0600BD0B RID: 48395 RVA: 0x0045F40A File Offset: 0x0045D60A
+		// Token: 0x0600BD71 RID: 48497 RVA: 0x0046249E File Offset: 0x0046069E
 		public static void Source1AndSource2(object source1, object source2)
 		{
 			if (source1 == null)
@@ -28,7 +28,7 @@ namespace UniLinq
 			}
 		}
 
-		// Token: 0x0600BD0C RID: 48396 RVA: 0x0045F428 File Offset: 0x0045D628
+		// Token: 0x0600BD72 RID: 48498 RVA: 0x004624BC File Offset: 0x004606BC
 		public static void SourceAndFuncAndSelector(object source, object func, object selector)
 		{
 			if (source == null)
@@ -45,7 +45,7 @@ namespace UniLinq
 			}
 		}
 
-		// Token: 0x0600BD0D RID: 48397 RVA: 0x0045F454 File Offset: 0x0045D654
+		// Token: 0x0600BD73 RID: 48499 RVA: 0x004624E8 File Offset: 0x004606E8
 		public static void SourceAndFunc(object source, object func)
 		{
 			if (source == null)
@@ -58,7 +58,7 @@ namespace UniLinq
 			}
 		}
 
-		// Token: 0x0600BD0E RID: 48398 RVA: 0x0045F472 File Offset: 0x0045D672
+		// Token: 0x0600BD74 RID: 48500 RVA: 0x00462506 File Offset: 0x00460706
 		public static void SourceAndSelector(object source, object selector)
 		{
 			if (source == null)
@@ -71,7 +71,7 @@ namespace UniLinq
 			}
 		}
 
-		// Token: 0x0600BD0F RID: 48399 RVA: 0x0045F490 File Offset: 0x0045D690
+		// Token: 0x0600BD75 RID: 48501 RVA: 0x00462524 File Offset: 0x00460724
 		public static void SourceAndPredicate(object source, object predicate)
 		{
 			if (source == null)
@@ -84,7 +84,7 @@ namespace UniLinq
 			}
 		}
 
-		// Token: 0x0600BD10 RID: 48400 RVA: 0x0045F4AE File Offset: 0x0045D6AE
+		// Token: 0x0600BD76 RID: 48502 RVA: 0x00462542 File Offset: 0x00460742
 		public static void FirstAndSecond(object first, object second)
 		{
 			if (first == null)
@@ -97,7 +97,7 @@ namespace UniLinq
 			}
 		}
 
-		// Token: 0x0600BD11 RID: 48401 RVA: 0x0045F4CC File Offset: 0x0045D6CC
+		// Token: 0x0600BD77 RID: 48503 RVA: 0x00462560 File Offset: 0x00460760
 		public static void SourceAndKeySelector(object source, object keySelector)
 		{
 			if (source == null)
@@ -110,7 +110,7 @@ namespace UniLinq
 			}
 		}
 
-		// Token: 0x0600BD12 RID: 48402 RVA: 0x0045F4EA File Offset: 0x0045D6EA
+		// Token: 0x0600BD78 RID: 48504 RVA: 0x0046257E File Offset: 0x0046077E
 		public static void SourceAndKeyElementSelectors(object source, object keySelector, object elementSelector)
 		{
 			if (source == null)
@@ -127,7 +127,7 @@ namespace UniLinq
 			}
 		}
 
-		// Token: 0x0600BD13 RID: 48403 RVA: 0x0045F516 File Offset: 0x0045D716
+		// Token: 0x0600BD79 RID: 48505 RVA: 0x004625AA File Offset: 0x004607AA
 		public static void SourceAndKeyResultSelectors(object source, object keySelector, object resultSelector)
 		{
 			if (source == null)
@@ -144,7 +144,7 @@ namespace UniLinq
 			}
 		}
 
-		// Token: 0x0600BD14 RID: 48404 RVA: 0x0045F542 File Offset: 0x0045D742
+		// Token: 0x0600BD7A RID: 48506 RVA: 0x004625D6 File Offset: 0x004607D6
 		public static void SourceAndCollectionSelectorAndResultSelector(object source, object collectionSelector, object resultSelector)
 		{
 			if (source == null)
@@ -161,7 +161,7 @@ namespace UniLinq
 			}
 		}
 
-		// Token: 0x0600BD15 RID: 48405 RVA: 0x0045F56E File Offset: 0x0045D76E
+		// Token: 0x0600BD7B RID: 48507 RVA: 0x00462602 File Offset: 0x00460802
 		public static void SourceAndCollectionSelectors(object source, object collectionSelector, object selector)
 		{
 			if (source == null)
@@ -178,7 +178,7 @@ namespace UniLinq
 			}
 		}
 
-		// Token: 0x0600BD16 RID: 48406 RVA: 0x0045F59C File Offset: 0x0045D79C
+		// Token: 0x0600BD7C RID: 48508 RVA: 0x00462630 File Offset: 0x00460830
 		public static void JoinSelectors(object outer, object inner, object outerKeySelector, object innerKeySelector, object resultSelector)
 		{
 			if (outer == null)
@@ -203,7 +203,7 @@ namespace UniLinq
 			}
 		}
 
-		// Token: 0x0600BD17 RID: 48407 RVA: 0x0045F5F0 File Offset: 0x0045D7F0
+		// Token: 0x0600BD7D RID: 48509 RVA: 0x00462684 File Offset: 0x00460884
 		public static void GroupBySelectors(object source, object keySelector, object elementSelector, object resultSelector)
 		{
 			if (source == null)

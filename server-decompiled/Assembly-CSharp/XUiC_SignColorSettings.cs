@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200105E RID: 4190
+// Token: 0x02001060 RID: 4192
 [Preserve]
 public class XUiC_SignColorSettings : XUiC_SignLayerSettings
 {
-	// Token: 0x0600848B RID: 33931 RVA: 0x00329AC4 File Offset: 0x00327CC4
+	// Token: 0x060084B1 RID: 33969 RVA: 0x0032B3EC File Offset: 0x003295EC
 	public override void Init()
 	{
 		base.Init();
@@ -26,7 +26,7 @@ public class XUiC_SignColorSettings : XUiC_SignLayerSettings
 		};
 	}
 
-	// Token: 0x0600848C RID: 33932 RVA: 0x00329B38 File Offset: 0x00327D38
+	// Token: 0x060084B2 RID: 33970 RVA: 0x0032B460 File Offset: 0x00329660
 	public override void SetLayer(SignData.SignLayer layer)
 	{
 		this.currentLayer = layer;
@@ -38,7 +38,7 @@ public class XUiC_SignColorSettings : XUiC_SignLayerSettings
 		xuiC_ComboBoxList.SelectedIndex = (int)((signLayer2 != null) ? signLayer2.renderSettings.mode : SignData.SignRenderSettings.Mode.ColorOnly);
 	}
 
-	// Token: 0x0600848D RID: 33933 RVA: 0x00329B95 File Offset: 0x00327D95
+	// Token: 0x060084B3 RID: 33971 RVA: 0x0032B4BD File Offset: 0x003296BD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnColorChangedHandler(Color color)
 	{
@@ -56,7 +56,7 @@ public class XUiC_SignColorSettings : XUiC_SignLayerSettings
 		onLayerSettingsChanged();
 	}
 
-	// Token: 0x0600848E RID: 33934 RVA: 0x00329BD0 File Offset: 0x00327DD0
+	// Token: 0x060084B4 RID: 33972 RVA: 0x0032B4F8 File Offset: 0x003296F8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnValueChangedGeneric(string _changeDescription)
 	{
@@ -74,18 +74,18 @@ public class XUiC_SignColorSettings : XUiC_SignLayerSettings
 		onLayerSettingsChanged();
 	}
 
-	// Token: 0x0400626A RID: 25194
+	// Token: 0x0400627F RID: 25215
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_AdvancedColorPicker colorPicker;
 
-	// Token: 0x0400626B RID: 25195
+	// Token: 0x04006280 RID: 25216
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxList<string> cbxMaskMode;
 
-	// Token: 0x0400626C RID: 25196
+	// Token: 0x04006281 RID: 25217
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SignData.SignLayer currentLayer;
 
-	// Token: 0x0400626D RID: 25197
+	// Token: 0x04006282 RID: 25218
 	public Action OnMaskModeChanged;
 }

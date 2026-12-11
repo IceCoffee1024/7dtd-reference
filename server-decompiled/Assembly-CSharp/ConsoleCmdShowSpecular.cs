@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000297 RID: 663
+// Token: 0x02000296 RID: 662
 [Preserve]
 public class ConsoleCmdShowSpecular : ConsoleCmdAbstract
 {
-	// Token: 0x17000207 RID: 519
-	// (get) Token: 0x0600133B RID: 4923 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000206 RID: 518
+	// (get) Token: 0x06001346 RID: 4934 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -16,21 +16,21 @@ public class ConsoleCmdShowSpecular : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x0600133C RID: 4924 RVA: 0x000765F1 File Offset: 0x000747F1
+	// Token: 0x06001347 RID: 4935 RVA: 0x000766B9 File Offset: 0x000748B9
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "showspecular", "spec" };
 	}
 
-	// Token: 0x0600133D RID: 4925 RVA: 0x00076609 File Offset: 0x00074809
+	// Token: 0x06001348 RID: 4936 RVA: 0x000766D1 File Offset: 0x000748D1
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		Polarizer.SetDebugView((Polarizer.GetDebugView() != Polarizer.ViewEnums.Specular) ? Polarizer.ViewEnums.Specular : Polarizer.ViewEnums.None);
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("showspecular " + ((Polarizer.GetDebugView() == Polarizer.ViewEnums.Specular) ? "on" : "off"));
 	}
 
-	// Token: 0x0600133E RID: 4926 RVA: 0x00076644 File Offset: 0x00074844
+	// Token: 0x06001349 RID: 4937 RVA: 0x0007670C File Offset: 0x0007490C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{

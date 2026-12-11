@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x02000AFB RID: 2811
+// Token: 0x02000AFD RID: 2813
 public class EntityGroupSpawnState
 {
-	// Token: 0x0600536A RID: 21354 RVA: 0x00200CE4 File Offset: 0x001FEEE4
+	// Token: 0x0600538D RID: 21389 RVA: 0x002017FC File Offset: 0x001FF9FC
 	public EntityGroupSpawnState(string _sEntityGroupName)
 	{
 		List<SEntityClassAndProb> list = EntityGroups.list[_sEntityGroupName];
@@ -14,7 +14,7 @@ public class EntityGroupSpawnState
 		}
 	}
 
-	// Token: 0x0600536B RID: 21355 RVA: 0x00200D38 File Offset: 0x001FEF38
+	// Token: 0x0600538E RID: 21390 RVA: 0x00201850 File Offset: 0x001FFA50
 	public int GetRandomFromGroup()
 	{
 		float randomFloat = GameManager.Instance.World.GetGameRandom().RandomFloat;
@@ -31,7 +31,7 @@ public class EntityGroupSpawnState
 		return -1;
 	}
 
-	// Token: 0x0600536C RID: 21356 RVA: 0x00200DA8 File Offset: 0x001FEFA8
+	// Token: 0x0600538F RID: 21391 RVA: 0x002018C0 File Offset: 0x001FFAC0
 	public void DidSpawn(int _classId)
 	{
 		for (int i = 0; i < this.state.Count; i++)
@@ -45,15 +45,15 @@ public class EntityGroupSpawnState
 		}
 	}
 
-	// Token: 0x04004136 RID: 16694
+	// Token: 0x0400414A RID: 16714
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<EntityGroupSpawnState.State> state = new List<EntityGroupSpawnState.State>();
 
-	// Token: 0x02000AFC RID: 2812
+	// Token: 0x02000AFE RID: 2814
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct State
 	{
-		// Token: 0x0600536D RID: 21357 RVA: 0x00200DFA File Offset: 0x001FEFFA
+		// Token: 0x06005390 RID: 21392 RVA: 0x00201912 File Offset: 0x001FFB12
 		public State(SEntityClassAndProb _src)
 		{
 			this.entityClassId = _src.entityClassId;
@@ -61,13 +61,13 @@ public class EntityGroupSpawnState
 			this.numSpawned = 0;
 		}
 
-		// Token: 0x04004137 RID: 16695
+		// Token: 0x0400414B RID: 16715
 		public readonly int entityClassId;
 
-		// Token: 0x04004138 RID: 16696
+		// Token: 0x0400414C RID: 16716
 		public readonly float prob;
 
-		// Token: 0x04004139 RID: 16697
+		// Token: 0x0400414D RID: 16717
 		public int numSpawned;
 	}
 }

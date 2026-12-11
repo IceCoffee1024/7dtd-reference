@@ -1,10 +1,10 @@
 ﻿using System;
 
-// Token: 0x020003C9 RID: 969
+// Token: 0x020003C8 RID: 968
 public struct DMSUpdateConditions
 {
-	// Token: 0x17000373 RID: 883
-	// (set) Token: 0x06001CFD RID: 7421 RVA: 0x000AEF6B File Offset: 0x000AD16B
+	// Token: 0x17000372 RID: 882
+	// (set) Token: 0x06001D07 RID: 7431 RVA: 0x000AF06F File Offset: 0x000AD26F
 	public bool DoesPlayerExist
 	{
 		set
@@ -13,8 +13,8 @@ public struct DMSUpdateConditions
 		}
 	}
 
-	// Token: 0x17000374 RID: 884
-	// (set) Token: 0x06001CFE RID: 7422 RVA: 0x000AEF79 File Offset: 0x000AD179
+	// Token: 0x17000373 RID: 883
+	// (set) Token: 0x06001D08 RID: 7432 RVA: 0x000AF07D File Offset: 0x000AD27D
 	public bool IsGameUnPaused
 	{
 		set
@@ -23,8 +23,8 @@ public struct DMSUpdateConditions
 		}
 	}
 
-	// Token: 0x17000375 RID: 885
-	// (set) Token: 0x06001CFF RID: 7423 RVA: 0x000AEF84 File Offset: 0x000AD184
+	// Token: 0x17000374 RID: 884
+	// (set) Token: 0x06001D09 RID: 7433 RVA: 0x000AF088 File Offset: 0x000AD288
 	public bool IsDMSInitialized
 	{
 		set
@@ -33,8 +33,8 @@ public struct DMSUpdateConditions
 		}
 	}
 
-	// Token: 0x17000376 RID: 886
-	// (set) Token: 0x06001D00 RID: 7424 RVA: 0x000AEF8F File Offset: 0x000AD18F
+	// Token: 0x17000375 RID: 885
+	// (set) Token: 0x06001D0A RID: 7434 RVA: 0x000AF093 File Offset: 0x000AD293
 	public bool IsDMSEnabled
 	{
 		set
@@ -43,8 +43,8 @@ public struct DMSUpdateConditions
 		}
 	}
 
-	// Token: 0x17000377 RID: 887
-	// (get) Token: 0x06001D01 RID: 7425 RVA: 0x000AEF9A File Offset: 0x000AD19A
+	// Token: 0x17000376 RID: 886
+	// (get) Token: 0x06001D0B RID: 7435 RVA: 0x000AF09E File Offset: 0x000AD29E
 	public bool CanUpdate
 	{
 		get
@@ -53,7 +53,7 @@ public struct DMSUpdateConditions
 		}
 	}
 
-	// Token: 0x06001D02 RID: 7426 RVA: 0x000AEFA9 File Offset: 0x000AD1A9
+	// Token: 0x06001D0C RID: 7436 RVA: 0x000AF0AD File Offset: 0x000AD2AD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetBoolHolder(bool _value, byte _place)
 	{
@@ -65,7 +65,7 @@ public struct DMSUpdateConditions
 		this.BoolHolder &= ~_place;
 	}
 
-	// Token: 0x040012F4 RID: 4852
+	// Token: 0x040012F7 RID: 4855
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte BoolHolder;
 }

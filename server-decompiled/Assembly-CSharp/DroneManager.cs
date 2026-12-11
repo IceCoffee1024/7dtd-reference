@@ -7,12 +7,12 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020003E5 RID: 997
+// Token: 0x020003E4 RID: 996
 [Preserve]
 public class DroneManager
 {
-	// Token: 0x17000396 RID: 918
-	// (get) Token: 0x06001E04 RID: 7684 RVA: 0x000B69BC File Offset: 0x000B4BBC
+	// Token: 0x17000395 RID: 917
+	// (get) Token: 0x06001E0E RID: 7694 RVA: 0x000B6AC0 File Offset: 0x000B4CC0
 	public static DroneManager Instance
 	{
 		get
@@ -21,19 +21,19 @@ public class DroneManager
 		}
 	}
 
-	// Token: 0x06001E06 RID: 7686 RVA: 0x000B6A02 File Offset: 0x000B4C02
+	// Token: 0x06001E10 RID: 7696 RVA: 0x000B6B06 File Offset: 0x000B4D06
 	public static void Init()
 	{
 		DroneManager.instance = new DroneManager();
 		DroneManager.instance.Load();
 	}
 
-	// Token: 0x06001E07 RID: 7687 RVA: 0x000B6A18 File Offset: 0x000B4C18
+	// Token: 0x06001E11 RID: 7697 RVA: 0x000B6B1C File Offset: 0x000B4D1C
 	public void AddTrackedDrone(EntityDrone _drone)
 	{
 		if (!_drone)
 		{
-			Log.Error("{0} AddTrackedDrone null", new object[] { base.GetType() });
+			Log.Error(string.Format("{0} AddTrackedDrone null", base.GetType()));
 			return;
 		}
 		_drone.OnWakeUp();
@@ -44,7 +44,7 @@ public class DroneManager
 		}
 	}
 
-	// Token: 0x06001E08 RID: 7688 RVA: 0x000B6A70 File Offset: 0x000B4C70
+	// Token: 0x06001E12 RID: 7698 RVA: 0x000B6B70 File Offset: 0x000B4D70
 	public void RemoveTrackedDrone(EntityDrone _drone, EnumRemoveEntityReason _reason)
 	{
 		this.dronesActive.Remove(_drone);
@@ -65,13 +65,13 @@ public class DroneManager
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendPackage(NetPackageManager.GetPackage<NetPackageVehicleCount>().Setup(), false, -1, -1, -1, null, 192, false);
 	}
 
-	// Token: 0x06001E09 RID: 7689 RVA: 0x000B6AF8 File Offset: 0x000B4CF8
+	// Token: 0x06001E13 RID: 7699 RVA: 0x000B6BF8 File Offset: 0x000B4DF8
 	public void TriggerSave()
 	{
 		this.saveTime = Mathf.Min(this.saveTime, 10f);
 	}
 
-	// Token: 0x06001E0A RID: 7690 RVA: 0x000B6B10 File Offset: 0x000B4D10
+	// Token: 0x06001E14 RID: 7700 RVA: 0x000B6C10 File Offset: 0x000B4E10
 	public void Update()
 	{
 		if (!SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -139,9 +139,9 @@ public class DroneManager
 						{
 							this.dronesWithoutOwner.Add(entityCreationData);
 							this.dronesUnloaded.RemoveAt(i);
-							goto IL_027F;
+							goto IL_0275;
 						}
-						goto IL_027F;
+						goto IL_0275;
 					}
 				}
 				entityDrone = this.CreateDroneEntity(entityCreationData, world);
@@ -151,16 +151,11 @@ public class DroneManager
 				}
 				else
 				{
-					Log.Error("DroneManager load failed #{0}, id {1}, {2}", new object[]
-					{
-						i,
-						entityCreationData.id,
-						EntityClass.GetEntityClassName(entityCreationData.entityClass)
-					});
+					Log.Error(string.Format("DroneManager load failed #{0}, id {1}, {2}", i, entityCreationData.id, EntityClass.GetEntityClassName(entityCreationData.entityClass)));
 				}
 				this.dronesUnloaded.RemoveAt(i);
 			}
-			IL_027F:;
+			IL_0275:;
 		}
 		for (int k = 0; k < this.dronesActive.Count; k++)
 		{
@@ -178,7 +173,7 @@ public class DroneManager
 		}
 	}
 
-	// Token: 0x06001E0B RID: 7691 RVA: 0x000B6E7C File Offset: 0x000B507C
+	// Token: 0x06001E15 RID: 7701 RVA: 0x000B6F70 File Offset: 0x000B5170
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityDrone CreateDroneEntity(EntityCreationData data, World world)
 	{
@@ -192,7 +187,7 @@ public class DroneManager
 		return entityDrone;
 	}
 
-	// Token: 0x06001E0C RID: 7692 RVA: 0x000B6EB8 File Offset: 0x000B50B8
+	// Token: 0x06001E16 RID: 7702 RVA: 0x000B6FAC File Offset: 0x000B51AC
 	public EntityDrone LoadDrone(int _entityId, World world)
 	{
 		EntityDrone entityDrone = null;
@@ -207,14 +202,14 @@ public class DroneManager
 		return entityDrone;
 	}
 
-	// Token: 0x06001E0D RID: 7693 RVA: 0x000B6F1C File Offset: 0x000B511C
+	// Token: 0x06001E17 RID: 7703 RVA: 0x000B7010 File Offset: 0x000B5210
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isValidDronePos(Vector3 pos)
 	{
 		return !float.IsNaN(pos.x) && !float.IsNaN(pos.y) && !float.IsNaN(pos.z);
 	}
 
-	// Token: 0x06001E0E RID: 7694 RVA: 0x000B6F48 File Offset: 0x000B5148
+	// Token: 0x06001E18 RID: 7704 RVA: 0x000B703C File Offset: 0x000B523C
 	public void RemoveAllDronesFromMap()
 	{
 		GameManager gameManager = GameManager.Instance;
@@ -249,13 +244,13 @@ public class DroneManager
 		this.UpdateWaypointsForAllPlayers();
 	}
 
-	// Token: 0x06001E0F RID: 7695 RVA: 0x000B7078 File Offset: 0x000B5278
+	// Token: 0x06001E19 RID: 7705 RVA: 0x000B716C File Offset: 0x000B536C
 	public void ClearAllDronesForPlayer(EntityPlayer player)
 	{
 		this.ClearAllDronesForPlayer(player.entityId);
 	}
 
-	// Token: 0x06001E10 RID: 7696 RVA: 0x000B7086 File Offset: 0x000B5286
+	// Token: 0x06001E1A RID: 7706 RVA: 0x000B717A File Offset: 0x000B537A
 	public void ClearAllDronesForPlayer(int entityId)
 	{
 		this.ClearUnloadedDrones(entityId);
@@ -264,13 +259,13 @@ public class DroneManager
 		this.UpdateWaypointsForPlayer(entityId);
 	}
 
-	// Token: 0x06001E11 RID: 7697 RVA: 0x000B70A3 File Offset: 0x000B52A3
+	// Token: 0x06001E1B RID: 7707 RVA: 0x000B7197 File Offset: 0x000B5397
 	public void ClearUnloadedDrones(EntityPlayer player)
 	{
 		this.ClearUnloadedDrones(player.entityId);
 	}
 
-	// Token: 0x06001E12 RID: 7698 RVA: 0x000B70B4 File Offset: 0x000B52B4
+	// Token: 0x06001E1C RID: 7708 RVA: 0x000B71A8 File Offset: 0x000B53A8
 	public void ClearUnloadedDrones(int entityId)
 	{
 		for (int i = this.dronesUnloaded.Count - 1; i >= 0; i--)
@@ -282,7 +277,7 @@ public class DroneManager
 		}
 	}
 
-	// Token: 0x06001E13 RID: 7699 RVA: 0x000B70FC File Offset: 0x000B52FC
+	// Token: 0x06001E1D RID: 7709 RVA: 0x000B71F0 File Offset: 0x000B53F0
 	public void ClearActiveDrones(int entityId)
 	{
 		for (int i = this.dronesActive.Count - 1; i >= 0; i--)
@@ -296,7 +291,7 @@ public class DroneManager
 		}
 	}
 
-	// Token: 0x06001E14 RID: 7700 RVA: 0x000B715C File Offset: 0x000B535C
+	// Token: 0x06001E1E RID: 7710 RVA: 0x000B7250 File Offset: 0x000B5450
 	public string LogActiveDrones()
 	{
 		string text = string.Empty;
@@ -319,7 +314,7 @@ public class DroneManager
 		return text;
 	}
 
-	// Token: 0x06001E15 RID: 7701 RVA: 0x000B71FC File Offset: 0x000B53FC
+	// Token: 0x06001E1F RID: 7711 RVA: 0x000B72F0 File Offset: 0x000B54F0
 	public string LogUnloadedDrones()
 	{
 		string text = string.Empty;
@@ -339,7 +334,7 @@ public class DroneManager
 		return text;
 	}
 
-	// Token: 0x06001E16 RID: 7702 RVA: 0x000B7278 File Offset: 0x000B5478
+	// Token: 0x06001E20 RID: 7712 RVA: 0x000B736C File Offset: 0x000B556C
 	public EntityDrone RecoverDroneForPlayer(EntityPlayer player)
 	{
 		if (player)
@@ -399,7 +394,7 @@ public class DroneManager
 		return null;
 	}
 
-	// Token: 0x06001E17 RID: 7703 RVA: 0x000B7414 File Offset: 0x000B5614
+	// Token: 0x06001E21 RID: 7713 RVA: 0x000B7508 File Offset: 0x000B5708
 	public bool AssignUnloadedDrone(EntityPlayer player, int entityId)
 	{
 		for (int i = 0; i < this.dronesUnloaded.Count; i++)
@@ -417,7 +412,7 @@ public class DroneManager
 		return false;
 	}
 
-	// Token: 0x06001E18 RID: 7704 RVA: 0x000B748C File Offset: 0x000B568C
+	// Token: 0x06001E22 RID: 7714 RVA: 0x000B7580 File Offset: 0x000B5780
 	public EntityDrone GetActiveDronesWithId(int entityId)
 	{
 		for (int i = this.dronesActive.Count - 1; i >= 0; i--)
@@ -431,7 +426,7 @@ public class DroneManager
 		return null;
 	}
 
-	// Token: 0x06001E19 RID: 7705 RVA: 0x000B74CC File Offset: 0x000B56CC
+	// Token: 0x06001E23 RID: 7715 RVA: 0x000B75C0 File Offset: 0x000B57C0
 	public void RemoveActiveDrone(int entityId)
 	{
 		EntityDrone drone = this.GetActiveDronesWithId(entityId);
@@ -451,7 +446,7 @@ public class DroneManager
 		}
 	}
 
-	// Token: 0x06001E1A RID: 7706 RVA: 0x000B7574 File Offset: 0x000B5774
+	// Token: 0x06001E24 RID: 7716 RVA: 0x000B7668 File Offset: 0x000B5868
 	public List<EntityCreationData> GetAllDronesECD()
 	{
 		List<EntityCreationData> list = new List<EntityCreationData>();
@@ -466,7 +461,7 @@ public class DroneManager
 		return list;
 	}
 
-	// Token: 0x06001E1B RID: 7707 RVA: 0x000B75E0 File Offset: 0x000B57E0
+	// Token: 0x06001E25 RID: 7717 RVA: 0x000B76D4 File Offset: 0x000B58D4
 	public void UpdateWaypointsForAllPlayers()
 	{
 		foreach (EntityPlayer entityPlayer in GameManager.Instance.World.GetPlayers())
@@ -475,7 +470,7 @@ public class DroneManager
 		}
 	}
 
-	// Token: 0x06001E1C RID: 7708 RVA: 0x000B7644 File Offset: 0x000B5844
+	// Token: 0x06001E26 RID: 7718 RVA: 0x000B7738 File Offset: 0x000B5938
 	public void UpdateWaypointsForPlayer(int entityId)
 	{
 		EntityPlayer entityPlayer = (EntityPlayer)GameManager.Instance.World.GetEntity(entityId);
@@ -506,7 +501,7 @@ public class DroneManager
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendPackage(NetPackageManager.GetPackage<NetPackageEntityWaypointList>().Setup(eWayPointListType.Drone, list), false, entityId, -1, -1, null, 192, false);
 	}
 
-	// Token: 0x06001E1D RID: 7709 RVA: 0x000B7790 File Offset: 0x000B5990
+	// Token: 0x06001E27 RID: 7719 RVA: 0x000B7884 File Offset: 0x000B5A84
 	public void SpawnFollowingDronesForPLayer(int entityId, World world)
 	{
 		if ((EntityPlayer)GameManager.Instance.World.GetEntity(entityId) == null)
@@ -529,7 +524,7 @@ public class DroneManager
 		}
 	}
 
-	// Token: 0x06001E1E RID: 7710 RVA: 0x000B7878 File Offset: 0x000B5A78
+	// Token: 0x06001E28 RID: 7720 RVA: 0x000B796C File Offset: 0x000B5B6C
 	public static void Cleanup()
 	{
 		if (DroneManager.instance != null)
@@ -538,7 +533,7 @@ public class DroneManager
 		}
 	}
 
-	// Token: 0x06001E1F RID: 7711 RVA: 0x000B788B File Offset: 0x000B5A8B
+	// Token: 0x06001E29 RID: 7721 RVA: 0x000B797F File Offset: 0x000B5B7F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SaveAndClear()
 	{
@@ -550,7 +545,7 @@ public class DroneManager
 		DroneManager.instance = null;
 	}
 
-	// Token: 0x06001E20 RID: 7712 RVA: 0x000B78BB File Offset: 0x000B5ABB
+	// Token: 0x06001E2A RID: 7722 RVA: 0x000B79AF File Offset: 0x000B5BAF
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void WaitOnSave()
 	{
@@ -561,7 +556,7 @@ public class DroneManager
 		}
 	}
 
-	// Token: 0x06001E21 RID: 7713 RVA: 0x000B78DC File Offset: 0x000B5ADC
+	// Token: 0x06001E2B RID: 7723 RVA: 0x000B79D0 File Offset: 0x000B5BD0
 	public void Load()
 	{
 		string text = string.Format("{0}/{1}", GameIO.GetSaveGameDir(), "drones.dat");
@@ -602,7 +597,7 @@ public class DroneManager
 		}
 	}
 
-	// Token: 0x06001E22 RID: 7714 RVA: 0x000B7A14 File Offset: 0x000B5C14
+	// Token: 0x06001E2C RID: 7724 RVA: 0x000B7B08 File Offset: 0x000B5D08
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Save()
 	{
@@ -625,7 +620,7 @@ public class DroneManager
 		}
 	}
 
-	// Token: 0x06001E23 RID: 7715 RVA: 0x000B7B00 File Offset: 0x000B5D00
+	// Token: 0x06001E2D RID: 7725 RVA: 0x000B7BF4 File Offset: 0x000B5DF4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int SaveThread(ThreadManager.ThreadInfo _threadInfo)
 	{
@@ -646,18 +641,18 @@ public class DroneManager
 		return -1;
 	}
 
-	// Token: 0x06001E24 RID: 7716 RVA: 0x000B7B94 File Offset: 0x000B5D94
+	// Token: 0x06001E2E RID: 7726 RVA: 0x000B7C88 File Offset: 0x000B5E88
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void read(PooledBinaryReader _br)
 	{
 		if (_br.ReadChar() != 'v' || _br.ReadChar() != 'd' || _br.ReadChar() != 'a' || _br.ReadChar() != '\0')
 		{
-			Log.Error("{0} file bad signature", new object[] { base.GetType() });
+			Log.Error(string.Format("{0} file bad signature", base.GetType()));
 			return;
 		}
 		if (_br.ReadByte() != 1)
 		{
-			Log.Error("{0} file bad version", new object[] { base.GetType() });
+			Log.Error(string.Format("{0} file bad version", base.GetType()));
 			return;
 		}
 		this.dronesUnloaded.Clear();
@@ -670,7 +665,7 @@ public class DroneManager
 		}
 	}
 
-	// Token: 0x06001E25 RID: 7717 RVA: 0x000B7C3C File Offset: 0x000B5E3C
+	// Token: 0x06001E2F RID: 7727 RVA: 0x000B7D28 File Offset: 0x000B5F28
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void write(PooledBinaryWriter _bw)
 	{
@@ -703,7 +698,7 @@ public class DroneManager
 		}
 	}
 
-	// Token: 0x06001E26 RID: 7718 RVA: 0x000B7D08 File Offset: 0x000B5F08
+	// Token: 0x06001E30 RID: 7728 RVA: 0x000B7DF4 File Offset: 0x000B5FF4
 	public List<EntityCreationData> GetDronesList()
 	{
 		List<EntityCreationData> list = new List<EntityCreationData>();
@@ -711,7 +706,7 @@ public class DroneManager
 		return list;
 	}
 
-	// Token: 0x06001E27 RID: 7719 RVA: 0x000B7D24 File Offset: 0x000B5F24
+	// Token: 0x06001E31 RID: 7729 RVA: 0x000B7E10 File Offset: 0x000B6010
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void GetDrones(List<EntityCreationData> _list)
 	{
@@ -729,7 +724,7 @@ public class DroneManager
 		}
 	}
 
-	// Token: 0x06001E28 RID: 7720 RVA: 0x000B7DB0 File Offset: 0x000B5FB0
+	// Token: 0x06001E32 RID: 7730 RVA: 0x000B7E9C File Offset: 0x000B609C
 	[return: TupleElementNames(new string[] { "entityId", "position" })]
 	public List<ValueTuple<int, Vector3>> GetDronePositionsList()
 	{
@@ -749,7 +744,7 @@ public class DroneManager
 		return list;
 	}
 
-	// Token: 0x06001E29 RID: 7721 RVA: 0x000B7E8D File Offset: 0x000B608D
+	// Token: 0x06001E33 RID: 7731 RVA: 0x000B7F79 File Offset: 0x000B6179
 	public static int GetServerDroneCount()
 	{
 		if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -759,7 +754,7 @@ public class DroneManager
 		return DroneManager.serverDroneCount;
 	}
 
-	// Token: 0x06001E2A RID: 7722 RVA: 0x000B7EC0 File Offset: 0x000B60C0
+	// Token: 0x06001E34 RID: 7732 RVA: 0x000B7FAC File Offset: 0x000B61AC
 	public static void SetServerDroneCount(int count)
 	{
 		if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -769,13 +764,13 @@ public class DroneManager
 		DroneManager.serverDroneCount = count;
 	}
 
-	// Token: 0x06001E2B RID: 7723 RVA: 0x000B7ED5 File Offset: 0x000B60D5
+	// Token: 0x06001E35 RID: 7733 RVA: 0x000B7FC1 File Offset: 0x000B61C1
 	public static bool CanAddMoreDrones()
 	{
 		return !(DeviceFlag.XBoxSeriesS | DeviceFlag.XBoxSeriesX | DeviceFlag.PS5).IsCurrent() || DroneManager.GetServerDroneCount() < 500;
 	}
 
-	// Token: 0x06001E2C RID: 7724 RVA: 0x000B7EF0 File Offset: 0x000B60F0
+	// Token: 0x06001E36 RID: 7734 RVA: 0x000B7FDC File Offset: 0x000B61DC
 	[Conditional("DEBUG_DRONEMAN")]
 	public static void VMLog(string _format = "", params object[] _args)
 	{
@@ -784,72 +779,72 @@ public class DroneManager
 		Log.Out(_format, _args);
 	}
 
-	// Token: 0x04001416 RID: 5142
+	// Token: 0x04001419 RID: 5145
 	public static bool Debug_LocalControl;
 
-	// Token: 0x04001417 RID: 5143
-	public static bool DebugLogEnabled;
-
-	// Token: 0x04001418 RID: 5144
-	[PublicizedFrom(EAccessModifier.Private)]
-	public const int cVersion = 1;
-
-	// Token: 0x04001419 RID: 5145
-	[PublicizedFrom(EAccessModifier.Private)]
-	public const float cSaveTime = 120f;
-
 	// Token: 0x0400141A RID: 5146
-	[PublicizedFrom(EAccessModifier.Private)]
-	public const float cChangeSaveDelay = 10f;
+	public static bool DebugLogEnabled;
 
 	// Token: 0x0400141B RID: 5147
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const int cMaxDrones = 500;
+	public const int cVersion = 1;
 
 	// Token: 0x0400141C RID: 5148
-	public const int cMaxActiveDronePlayerRange = 32;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public const float cSaveTime = 120f;
 
 	// Token: 0x0400141D RID: 5149
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static int serverDroneCount;
+	public const float cChangeSaveDelay = 10f;
 
 	// Token: 0x0400141E RID: 5150
 	[PublicizedFrom(EAccessModifier.Private)]
-	public readonly List<EntityDrone> dronesActive = new List<EntityDrone>();
+	public const int cMaxDrones = 500;
 
 	// Token: 0x0400141F RID: 5151
-	[PublicizedFrom(EAccessModifier.Private)]
-	public readonly List<EntityCreationData> dronesUnloaded = new List<EntityCreationData>();
+	public const int cMaxActiveDronePlayerRange = 32;
 
 	// Token: 0x04001420 RID: 5152
 	[PublicizedFrom(EAccessModifier.Private)]
-	public readonly List<EntityCreationData> dronesWithoutOwner = new List<EntityCreationData>();
+	public static int serverDroneCount;
 
 	// Token: 0x04001421 RID: 5153
 	[PublicizedFrom(EAccessModifier.Private)]
-	public float saveTime = 120f;
+	public readonly List<EntityDrone> dronesActive = new List<EntityDrone>();
 
 	// Token: 0x04001422 RID: 5154
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static DroneManager instance;
+	public readonly List<EntityCreationData> dronesUnloaded = new List<EntityCreationData>();
 
 	// Token: 0x04001423 RID: 5155
 	[PublicizedFrom(EAccessModifier.Private)]
-	public ThreadManager.ThreadInfo saveThread;
+	public readonly List<EntityCreationData> dronesWithoutOwner = new List<EntityCreationData>();
 
 	// Token: 0x04001424 RID: 5156
 	[PublicizedFrom(EAccessModifier.Private)]
-	public List<int> debugDronePlayerAssignment = new List<int>();
+	public float saveTime = 120f;
 
 	// Token: 0x04001425 RID: 5157
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const string cNameKey = "drones";
+	public static DroneManager instance;
 
 	// Token: 0x04001426 RID: 5158
 	[PublicizedFrom(EAccessModifier.Private)]
-	public const string cThreadKey = "droneDataSave";
+	public ThreadManager.ThreadInfo saveThread;
 
 	// Token: 0x04001427 RID: 5159
+	[PublicizedFrom(EAccessModifier.Private)]
+	public List<int> debugDronePlayerAssignment = new List<int>();
+
+	// Token: 0x04001428 RID: 5160
+	[PublicizedFrom(EAccessModifier.Private)]
+	public const string cNameKey = "drones";
+
+	// Token: 0x04001429 RID: 5161
+	[PublicizedFrom(EAccessModifier.Private)]
+	public const string cThreadKey = "droneDataSave";
+
+	// Token: 0x0400142A RID: 5162
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string cStringName = "DroneManager";
 }

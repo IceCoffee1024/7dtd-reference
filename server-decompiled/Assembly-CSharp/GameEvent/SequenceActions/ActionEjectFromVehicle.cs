@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019D9 RID: 6617
+	// Token: 0x020019EB RID: 6635
 	[Preserve]
 	public class ActionEjectFromVehicle : ActionBaseTargetAction
 	{
-		// Token: 0x0600CAD9 RID: 51929 RVA: 0x004A06A4 File Offset: 0x0049E8A4
+		// Token: 0x0600CB49 RID: 52041 RVA: 0x004A39B4 File Offset: 0x004A1BB4
 		public override BaseAction.ActionCompleteStates PerformTargetAction(Entity target)
 		{
 			EntityPlayer entityPlayer = target as EntityPlayer;
@@ -26,7 +26,7 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CADA RID: 51930 RVA: 0x004A072A File Offset: 0x0049E92A
+		// Token: 0x0600CB4A RID: 52042 RVA: 0x004A3A3A File Offset: 0x004A1C3A
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{

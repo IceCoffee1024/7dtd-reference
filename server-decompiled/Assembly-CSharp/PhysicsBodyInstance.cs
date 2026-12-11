@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x0200090F RID: 2319
+// Token: 0x02000910 RID: 2320
 public class PhysicsBodyInstance
 {
-	// Token: 0x0600427C RID: 17020 RVA: 0x001A21D0 File Offset: 0x001A03D0
+	// Token: 0x0600429B RID: 17051 RVA: 0x001A2ACC File Offset: 0x001A0CCC
 	public PhysicsBodyInstance(Transform _modelRoot, PhysicsBodyLayout _layout, EnumColliderMode _initialMode)
 	{
 		this.modelRoot = _modelRoot;
@@ -18,7 +18,7 @@ public class PhysicsBodyInstance
 		}
 	}
 
-	// Token: 0x0600427D RID: 17021 RVA: 0x001A2234 File Offset: 0x001A0434
+	// Token: 0x0600429C RID: 17052 RVA: 0x001A2B30 File Offset: 0x001A0D30
 	public void BindColliders()
 	{
 		this.colliders.Clear();
@@ -29,7 +29,7 @@ public class PhysicsBodyInstance
 		}
 	}
 
-	// Token: 0x0600427E RID: 17022 RVA: 0x001A2280 File Offset: 0x001A0480
+	// Token: 0x0600429D RID: 17053 RVA: 0x001A2B7C File Offset: 0x001A0D7C
 	public void SetColliderMode(EnumColliderType colliderTypes, EnumColliderMode _mode)
 	{
 		this.Mode = _mode;
@@ -43,7 +43,7 @@ public class PhysicsBodyInstance
 		}
 	}
 
-	// Token: 0x0600427F RID: 17023 RVA: 0x001A22D0 File Offset: 0x001A04D0
+	// Token: 0x0600429E RID: 17054 RVA: 0x001A2BCC File Offset: 0x001A0DCC
 	public Transform GetTransformForColliderTag(string tag)
 	{
 		for (int i = 0; i < this.colliders.Count; i++)
@@ -57,7 +57,7 @@ public class PhysicsBodyInstance
 		return null;
 	}
 
-	// Token: 0x06004280 RID: 17024 RVA: 0x001A232C File Offset: 0x001A052C
+	// Token: 0x0600429F RID: 17055 RVA: 0x001A2C28 File Offset: 0x001A0E28
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void bindCollider(PhysicsBodyColliderConfiguration _bodyConfig)
 	{
@@ -104,18 +104,18 @@ public class PhysicsBodyInstance
 		}
 	}
 
-	// Token: 0x04003615 RID: 13845
+	// Token: 0x04003627 RID: 13863
 	public EnumColliderMode Mode;
 
-	// Token: 0x04003616 RID: 13846
+	// Token: 0x04003628 RID: 13864
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Transform modelRoot;
 
-	// Token: 0x04003617 RID: 13847
+	// Token: 0x04003629 RID: 13865
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PhysicsBodyLayout layout;
 
-	// Token: 0x04003618 RID: 13848
+	// Token: 0x0400362A RID: 13866
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<IBodyColliderInstance> colliders = new List<IBodyColliderInstance>();
 }

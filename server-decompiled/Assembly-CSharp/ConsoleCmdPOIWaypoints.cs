@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000269 RID: 617
+// Token: 0x02000268 RID: 616
 [Preserve]
 public class ConsoleCmdPOIWaypoints : ConsoleCmdAbstract
 {
-	// Token: 0x170001D5 RID: 469
-	// (get) Token: 0x0600122B RID: 4651 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170001D4 RID: 468
+	// (get) Token: 0x06001236 RID: 4662 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -17,8 +17,8 @@ public class ConsoleCmdPOIWaypoints : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x170001D6 RID: 470
-	// (get) Token: 0x0600122C RID: 4652 RVA: 0x0006064B File Offset: 0x0005E84B
+	// Token: 0x170001D5 RID: 469
+	// (get) Token: 0x06001237 RID: 4663 RVA: 0x00060627 File Offset: 0x0005E827
 	public override DeviceFlag AllowedDeviceTypes
 	{
 		get
@@ -27,8 +27,8 @@ public class ConsoleCmdPOIWaypoints : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x170001D7 RID: 471
-	// (get) Token: 0x0600122D RID: 4653 RVA: 0x0006064B File Offset: 0x0005E84B
+	// Token: 0x170001D6 RID: 470
+	// (get) Token: 0x06001238 RID: 4664 RVA: 0x00060627 File Offset: 0x0005E827
 	public override DeviceFlag AllowedDeviceTypesClient
 	{
 		get
@@ -37,28 +37,28 @@ public class ConsoleCmdPOIWaypoints : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x0600122E RID: 4654 RVA: 0x00071E62 File Offset: 0x00070062
+	// Token: 0x06001239 RID: 4665 RVA: 0x00071F2A File Offset: 0x0007012A
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "poiwaypoints", "pwp" };
 	}
 
-	// Token: 0x0600122F RID: 4655 RVA: 0x00071E7A File Offset: 0x0007007A
+	// Token: 0x0600123A RID: 4666 RVA: 0x00071F42 File Offset: 0x00070142
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Adds waypoints for specified POIs.";
 	}
 
-	// Token: 0x06001230 RID: 4656 RVA: 0x00071E81 File Offset: 0x00070081
+	// Token: 0x0600123B RID: 4667 RVA: 0x00071F49 File Offset: 0x00070149
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return this.getDescription() + "\n\npwp * - adds waypoints to all POIs in the world.\npwp <name> - adds waypoints to all POIs that starts with the name.\npwp <distance> - adds waypoints to all POIs with the specified distance.\npwp * <distance> - adds waypoints to all POIs within the specified distance.\npwp <name> <distance> - adds waypoints to all POIs within the specified distance that start with the name.\npwp -clear - removes all POI waypoints.";
 	}
 
-	// Token: 0x06001231 RID: 4657 RVA: 0x00071E94 File Offset: 0x00070094
+	// Token: 0x0600123C RID: 4668 RVA: 0x00071F5C File Offset: 0x0007015C
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count == 0)
@@ -108,7 +108,7 @@ public class ConsoleCmdPOIWaypoints : ConsoleCmdAbstract
 		this.CreateWaypoints(_params[0], 0f);
 	}
 
-	// Token: 0x06001232 RID: 4658 RVA: 0x00071FBC File Offset: 0x000701BC
+	// Token: 0x0600123D RID: 4669 RVA: 0x00072084 File Offset: 0x00070284
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CreateWaypoints(string filterName, float distance)
 	{
@@ -134,7 +134,7 @@ public class ConsoleCmdPOIWaypoints : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("Added {0} POI waypoints.", new object[] { num });
 	}
 
-	// Token: 0x04000D1D RID: 3357
+	// Token: 0x04000D22 RID: 3362
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int SmallPoiVolumeLimit = 100;
 }

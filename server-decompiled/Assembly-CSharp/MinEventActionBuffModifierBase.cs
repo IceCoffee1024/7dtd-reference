@@ -3,10 +3,10 @@ using System.Globalization;
 using System.Linq;
 using System.Xml.Linq;
 
-// Token: 0x020006D6 RID: 1750
+// Token: 0x020006D5 RID: 1749
 public class MinEventActionBuffModifierBase : MinEventActionTargetedBase
 {
-	// Token: 0x06003666 RID: 13926 RVA: 0x00166CB0 File Offset: 0x00164EB0
+	// Token: 0x0600367D RID: 13949 RVA: 0x00167288 File Offset: 0x00165488
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -52,7 +52,7 @@ public class MinEventActionBuffModifierBase : MinEventActionTargetedBase
 		return flag;
 	}
 
-	// Token: 0x06003667 RID: 13927 RVA: 0x00166E18 File Offset: 0x00165018
+	// Token: 0x0600367E RID: 13950 RVA: 0x001673F0 File Offset: 0x001655F0
 	public override void ParseXMLPostProcess()
 	{
 		base.ParseXMLPostProcess();
@@ -70,7 +70,7 @@ public class MinEventActionBuffModifierBase : MinEventActionTargetedBase
 		}
 	}
 
-	// Token: 0x06003668 RID: 13928 RVA: 0x00166EBC File Offset: 0x001650BC
+	// Token: 0x0600367F RID: 13951 RVA: 0x00167494 File Offset: 0x00165694
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Remove(MinEventParams _params)
 	{
@@ -89,15 +89,15 @@ public class MinEventActionBuffModifierBase : MinEventActionTargetedBase
 		}
 	}
 
-	// Token: 0x04002BBF RID: 11199
+	// Token: 0x04002BC9 RID: 11209
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string[] buffNames;
 
-	// Token: 0x04002BC0 RID: 11200
+	// Token: 0x04002BCA RID: 11210
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float[] buffWeights;
 
-	// Token: 0x04002BC1 RID: 11201
+	// Token: 0x04002BCB RID: 11211
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool buffOneOnly;
 }

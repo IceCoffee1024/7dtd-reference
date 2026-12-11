@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x020010FA RID: 4346
+// Token: 0x020010FC RID: 4348
 public class UIDisplayInfoManager
 {
-	// Token: 0x1700102F RID: 4143
-	// (get) Token: 0x06008A09 RID: 35337 RVA: 0x0034C2A7 File Offset: 0x0034A4A7
+	// Token: 0x17001032 RID: 4146
+	// (get) Token: 0x06008A2F RID: 35375 RVA: 0x0034DBE7 File Offset: 0x0034BDE7
 	public static UIDisplayInfoManager Current
 	{
 		get
@@ -18,14 +18,14 @@ public class UIDisplayInfoManager
 		}
 	}
 
-	// Token: 0x06008A0A RID: 35338 RVA: 0x0034C2C0 File Offset: 0x0034A4C0
+	// Token: 0x06008A30 RID: 35376 RVA: 0x0034DC00 File Offset: 0x0034BE00
 	[PublicizedFrom(EAccessModifier.Private)]
 	public UIDisplayInfoManager()
 	{
 	}
 
-	// Token: 0x17001030 RID: 4144
-	// (get) Token: 0x06008A0B RID: 35339 RVA: 0x0034C315 File Offset: 0x0034A515
+	// Token: 0x17001033 RID: 4147
+	// (get) Token: 0x06008A31 RID: 35377 RVA: 0x0034DC55 File Offset: 0x0034BE55
 	public static bool HasInstance
 	{
 		get
@@ -34,7 +34,7 @@ public class UIDisplayInfoManager
 		}
 	}
 
-	// Token: 0x06008A0C RID: 35340 RVA: 0x0034C31F File Offset: 0x0034A51F
+	// Token: 0x06008A32 RID: 35378 RVA: 0x0034DC5F File Offset: 0x0034BE5F
 	public static void Reset()
 	{
 		if (UIDisplayInfoManager.HasInstance)
@@ -43,19 +43,19 @@ public class UIDisplayInfoManager
 		}
 	}
 
-	// Token: 0x06008A0D RID: 35341 RVA: 0x0034C332 File Offset: 0x0034A532
+	// Token: 0x06008A33 RID: 35379 RVA: 0x0034DC72 File Offset: 0x0034BE72
 	public bool ContainsItemDisplayStats(string tag)
 	{
 		return this.ItemDisplayStats.ContainsKey(tag);
 	}
 
-	// Token: 0x06008A0E RID: 35342 RVA: 0x0034C340 File Offset: 0x0034A540
+	// Token: 0x06008A34 RID: 35380 RVA: 0x0034DC80 File Offset: 0x0034BE80
 	public bool ContainsCraftingCategoryList(string tag)
 	{
 		return this.CraftingCategoryDisplayLists.ContainsKey(tag);
 	}
 
-	// Token: 0x06008A0F RID: 35343 RVA: 0x0034C34E File Offset: 0x0034A54E
+	// Token: 0x06008A35 RID: 35381 RVA: 0x0034DC8E File Offset: 0x0034BE8E
 	public ItemDisplayEntry GetDisplayStatsForTag(string tag)
 	{
 		if (this.ItemDisplayStats.ContainsKey(tag))
@@ -65,7 +65,7 @@ public class UIDisplayInfoManager
 		return null;
 	}
 
-	// Token: 0x06008A10 RID: 35344 RVA: 0x0034C36C File Offset: 0x0034A56C
+	// Token: 0x06008A36 RID: 35382 RVA: 0x0034DCAC File Offset: 0x0034BEAC
 	public void AddItemDisplayStats(string tag, string group)
 	{
 		if (!this.ItemDisplayStats.ContainsKey(tag))
@@ -77,7 +77,7 @@ public class UIDisplayInfoManager
 		}
 	}
 
-	// Token: 0x06008A11 RID: 35345 RVA: 0x0034C394 File Offset: 0x0034A594
+	// Token: 0x06008A37 RID: 35383 RVA: 0x0034DCD4 File Offset: 0x0034BED4
 	public void AddItemDisplayInfo(string tag, DisplayInfoEntry displayInfo)
 	{
 		this.ItemDisplayStats[tag].DisplayStats.Add(displayInfo);
@@ -87,7 +87,7 @@ public class UIDisplayInfoManager
 		}
 	}
 
-	// Token: 0x06008A12 RID: 35346 RVA: 0x0034C3EE File Offset: 0x0034A5EE
+	// Token: 0x06008A38 RID: 35384 RVA: 0x0034DD2E File Offset: 0x0034BF2E
 	public void Cleanup()
 	{
 		this.ItemDisplayStats.Clear();
@@ -95,7 +95,7 @@ public class UIDisplayInfoManager
 		this.CraftingCategoryDisplayLists.Clear();
 	}
 
-	// Token: 0x06008A13 RID: 35347 RVA: 0x0034C411 File Offset: 0x0034A611
+	// Token: 0x06008A39 RID: 35385 RVA: 0x0034DD51 File Offset: 0x0034BF51
 	public string GetLocalizedName(PassiveEffects statType)
 	{
 		if (this.StatLocalizationDictionary.ContainsKey(statType))
@@ -105,7 +105,7 @@ public class UIDisplayInfoManager
 		return "";
 	}
 
-	// Token: 0x06008A14 RID: 35348 RVA: 0x0034C434 File Offset: 0x0034A634
+	// Token: 0x06008A3A RID: 35386 RVA: 0x0034DD74 File Offset: 0x0034BF74
 	public void AddCharacterDisplayInfo(DisplayInfoEntry displayInfo)
 	{
 		this.CharacterDisplayStats.Add(displayInfo);
@@ -115,13 +115,13 @@ public class UIDisplayInfoManager
 		}
 	}
 
-	// Token: 0x06008A15 RID: 35349 RVA: 0x0034C483 File Offset: 0x0034A683
+	// Token: 0x06008A3B RID: 35387 RVA: 0x0034DDC3 File Offset: 0x0034BFC3
 	public List<DisplayInfoEntry> GetCharacterDisplayInfo()
 	{
 		return this.CharacterDisplayStats;
 	}
 
-	// Token: 0x06008A16 RID: 35350 RVA: 0x0034C48B File Offset: 0x0034A68B
+	// Token: 0x06008A3C RID: 35388 RVA: 0x0034DDCB File Offset: 0x0034BFCB
 	public void AddCraftingCategoryDisplayItem(string categoryListName, CraftingCategoryDisplayEntry entry)
 	{
 		if (!this.CraftingCategoryDisplayLists.ContainsKey(categoryListName))
@@ -131,7 +131,7 @@ public class UIDisplayInfoManager
 		this.CraftingCategoryDisplayLists[categoryListName].Add(entry);
 	}
 
-	// Token: 0x06008A17 RID: 35351 RVA: 0x0034C4BE File Offset: 0x0034A6BE
+	// Token: 0x06008A3D RID: 35389 RVA: 0x0034DDFE File Offset: 0x0034BFFE
 	public List<CraftingCategoryDisplayEntry> GetCraftingCategoryDisplayList(string categoryListName)
 	{
 		if (this.CraftingCategoryDisplayLists.ContainsKey(categoryListName))
@@ -141,7 +141,7 @@ public class UIDisplayInfoManager
 		return null;
 	}
 
-	// Token: 0x06008A18 RID: 35352 RVA: 0x0034C4DC File Offset: 0x0034A6DC
+	// Token: 0x06008A3E RID: 35390 RVA: 0x0034DE1C File Offset: 0x0034C01C
 	public void AddTraderCategoryDIsplayItem(CraftingCategoryDisplayEntry entry)
 	{
 		if (!this.TraderCategoryDisplayDict.ContainsKey(entry.Name))
@@ -151,7 +151,7 @@ public class UIDisplayInfoManager
 		}
 	}
 
-	// Token: 0x06008A19 RID: 35353 RVA: 0x0034C50F File Offset: 0x0034A70F
+	// Token: 0x06008A3F RID: 35391 RVA: 0x0034DE4F File Offset: 0x0034C04F
 	public CraftingCategoryDisplayEntry GetTraderCategoryDisplay(string name)
 	{
 		if (this.TraderCategoryDisplayDict.ContainsKey(name))
@@ -161,37 +161,37 @@ public class UIDisplayInfoManager
 		return null;
 	}
 
-	// Token: 0x06008A1A RID: 35354 RVA: 0x0034C52D File Offset: 0x0034A72D
+	// Token: 0x06008A40 RID: 35392 RVA: 0x0034DE6D File Offset: 0x0034C06D
 	public IReadOnlyList<CraftingCategoryDisplayEntry> GetTraderCategoryDisplayList()
 	{
 		return this.TraderCategoryDisplayList.AsReadOnly();
 	}
 
-	// Token: 0x040066A6 RID: 26278
+	// Token: 0x040066BB RID: 26299
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static UIDisplayInfoManager instance;
 
-	// Token: 0x040066A7 RID: 26279
+	// Token: 0x040066BC RID: 26300
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<string, ItemDisplayEntry> ItemDisplayStats = new Dictionary<string, ItemDisplayEntry>();
 
-	// Token: 0x040066A8 RID: 26280
+	// Token: 0x040066BD RID: 26301
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<DisplayInfoEntry> CharacterDisplayStats = new List<DisplayInfoEntry>();
 
-	// Token: 0x040066A9 RID: 26281
+	// Token: 0x040066BE RID: 26302
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<string, List<CraftingCategoryDisplayEntry>> CraftingCategoryDisplayLists = new Dictionary<string, List<CraftingCategoryDisplayEntry>>();
 
-	// Token: 0x040066AA RID: 26282
+	// Token: 0x040066BF RID: 26303
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<string, CraftingCategoryDisplayEntry> TraderCategoryDisplayDict = new Dictionary<string, CraftingCategoryDisplayEntry>();
 
-	// Token: 0x040066AB RID: 26283
+	// Token: 0x040066C0 RID: 26304
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<CraftingCategoryDisplayEntry> TraderCategoryDisplayList = new List<CraftingCategoryDisplayEntry>();
 
-	// Token: 0x040066AC RID: 26284
+	// Token: 0x040066C1 RID: 26305
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<PassiveEffects, string> StatLocalizationDictionary = new EnumDictionary<PassiveEffects, string>();
 }

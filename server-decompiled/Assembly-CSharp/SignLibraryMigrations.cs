@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Xml.Linq;
 
-// Token: 0x02000AD0 RID: 2768
+// Token: 0x02000AD2 RID: 2770
 public static class SignLibraryMigrations
 {
-	// Token: 0x06005278 RID: 21112 RVA: 0x001F9CCC File Offset: 0x001F7ECC
+	// Token: 0x0600529B RID: 21147 RVA: 0x001FA7D4 File Offset: 0x001F89D4
 	public static XElement Migrate(XElement root, int fromVersion, int toVersion)
 	{
 		if (toVersion != fromVersion + 1)
@@ -24,7 +24,7 @@ public static class SignLibraryMigrations
 		return xelement;
 	}
 
-	// Token: 0x06005279 RID: 21113 RVA: 0x001F9D60 File Offset: 0x001F7F60
+	// Token: 0x0600529C RID: 21148 RVA: 0x001FA868 File Offset: 0x001F8A68
 	public static bool CanMigrate(int fromVersion, int toVersion)
 	{
 		for (int i = fromVersion; i < toVersion; i++)
@@ -37,7 +37,7 @@ public static class SignLibraryMigrations
 		return true;
 	}
 
-	// Token: 0x0600527A RID: 21114 RVA: 0x001F9D8C File Offset: 0x001F7F8C
+	// Token: 0x0600529D RID: 21149 RVA: 0x001FA894 File Offset: 0x001F8A94
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static XElement VisitLayers(XElement root, Action<XElement, string> visitor)
 	{
@@ -48,14 +48,14 @@ public static class SignLibraryMigrations
 		return root;
 	}
 
-	// Token: 0x0600527B RID: 21115 RVA: 0x0012B879 File Offset: 0x00129A79
+	// Token: 0x0600529E RID: 21150 RVA: 0x0012BD11 File Offset: 0x00129F11
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static XElement MigrateV0ToV1(XElement root)
 	{
 		return root;
 	}
 
-	// Token: 0x0600527C RID: 21116 RVA: 0x001F9DEC File Offset: 0x001F7FEC
+	// Token: 0x0600529F RID: 21151 RVA: 0x001FA8F4 File Offset: 0x001F8AF4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static XElement MigrateV1ToV2(XElement root)
 	{
@@ -69,7 +69,7 @@ public static class SignLibraryMigrations
 		});
 	}
 
-	// Token: 0x0600527E RID: 21118 RVA: 0x001F9E48 File Offset: 0x001F8048
+	// Token: 0x060052A1 RID: 21153 RVA: 0x001FA950 File Offset: 0x001F8B50
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static void <VisitLayers>g__ProcessLayers|4_0(IEnumerable<XElement> layers, Action<XElement, string> visitor)
@@ -85,7 +85,7 @@ public static class SignLibraryMigrations
 		}
 	}
 
-	// Token: 0x04004028 RID: 16424
+	// Token: 0x0400403C RID: 16444
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Dictionary<int, SignLibraryMigrations.MigrationFunc> Migrations = new Dictionary<int, SignLibraryMigrations.MigrationFunc>
 	{
@@ -99,7 +99,7 @@ public static class SignLibraryMigrations
 		}
 	};
 
-	// Token: 0x02000AD1 RID: 2769
-	// (Invoke) Token: 0x06005280 RID: 21120
+	// Token: 0x02000AD3 RID: 2771
+	// (Invoke) Token: 0x060052A3 RID: 21155
 	public delegate XElement MigrationFunc(XElement root);
 }

@@ -5,21 +5,21 @@ using UnityEngine.Scripting;
 
 namespace UAI
 {
-	// Token: 0x020017E6 RID: 6118
+	// Token: 0x020017F6 RID: 6134
 	[Preserve]
 	public class ConsiderationData
 	{
-		// Token: 0x0600BCFF RID: 48383 RVA: 0x0045F1B3 File Offset: 0x0045D3B3
+		// Token: 0x0600BD65 RID: 48485 RVA: 0x00462247 File Offset: 0x00460447
 		public ConsiderationData()
 		{
 			this.EntityTargets = new List<Entity>();
 			this.WaypointTargets = new List<Vector3>();
 		}
 
-		// Token: 0x04008D81 RID: 36225
+		// Token: 0x04008DE3 RID: 36323
 		public List<Entity> EntityTargets;
 
-		// Token: 0x04008D82 RID: 36226
+		// Token: 0x04008DE4 RID: 36324
 		public List<Vector3> WaypointTargets;
 	}
 }

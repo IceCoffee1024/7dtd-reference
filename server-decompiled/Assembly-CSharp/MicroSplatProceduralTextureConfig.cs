@@ -5,7 +5,7 @@ using UnityEngine;
 // Token: 0x02000033 RID: 51
 public class MicroSplatProceduralTextureConfig : ScriptableObject
 {
-	// Token: 0x06000147 RID: 327 RVA: 0x0000DAC4 File Offset: 0x0000BCC4
+	// Token: 0x06000146 RID: 326 RVA: 0x0000D8F8 File Offset: 0x0000BAF8
 	public void ResetToDefault()
 	{
 		this.layers = new List<MicroSplatProceduralTextureConfig.Layer>(3);
@@ -30,7 +30,7 @@ public class MicroSplatProceduralTextureConfig : ScriptableObject
 		});
 	}
 
-	// Token: 0x06000148 RID: 328 RVA: 0x0000DC14 File Offset: 0x0000BE14
+	// Token: 0x06000147 RID: 327 RVA: 0x0000DA48 File Offset: 0x0000BC48
 	public Texture2D GetHeightGradientTexture()
 	{
 		int num = 32;
@@ -61,7 +61,7 @@ public class MicroSplatProceduralTextureConfig : ScriptableObject
 		return this.heightGradientTex;
 	}
 
-	// Token: 0x06000149 RID: 329 RVA: 0x0000DD00 File Offset: 0x0000BF00
+	// Token: 0x06000148 RID: 328 RVA: 0x0000DB34 File Offset: 0x0000BD34
 	public Texture2D GetHeightHSVTexture()
 	{
 		int num = 32;
@@ -95,7 +95,7 @@ public class MicroSplatProceduralTextureConfig : ScriptableObject
 		return this.heightHSVTex;
 	}
 
-	// Token: 0x0600014A RID: 330 RVA: 0x0000DE64 File Offset: 0x0000C064
+	// Token: 0x06000149 RID: 329 RVA: 0x0000DC98 File Offset: 0x0000BE98
 	public Texture2D GetSlopeGradientTexture()
 	{
 		int num = 32;
@@ -126,7 +126,7 @@ public class MicroSplatProceduralTextureConfig : ScriptableObject
 		return this.slopeGradientTex;
 	}
 
-	// Token: 0x0600014B RID: 331 RVA: 0x0000DF50 File Offset: 0x0000C150
+	// Token: 0x0600014A RID: 330 RVA: 0x0000DD84 File Offset: 0x0000BF84
 	public Texture2D GetSlopeHSVTexture()
 	{
 		int num = 32;
@@ -160,7 +160,7 @@ public class MicroSplatProceduralTextureConfig : ScriptableObject
 		return this.slopeHSVTex;
 	}
 
-	// Token: 0x0600014C RID: 332 RVA: 0x0000E0B4 File Offset: 0x0000C2B4
+	// Token: 0x0600014B RID: 331 RVA: 0x0000DEE8 File Offset: 0x0000C0E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float CompFilter(MicroSplatProceduralTextureConfig.Layer.Filter f, MicroSplatProceduralTextureConfig.Layer.CurveMode mode, float v)
 	{
@@ -190,7 +190,7 @@ public class MicroSplatProceduralTextureConfig : ScriptableObject
 		}
 	}
 
-	// Token: 0x0600014D RID: 333 RVA: 0x0000E15C File Offset: 0x0000C35C
+	// Token: 0x0600014C RID: 332 RVA: 0x0000DF90 File Offset: 0x0000C190
 	public Texture2D GetCurveTexture()
 	{
 		int num = 32;
@@ -263,7 +263,7 @@ public class MicroSplatProceduralTextureConfig : ScriptableObject
 		return this.curveTex;
 	}
 
-	// Token: 0x0600014E RID: 334 RVA: 0x0000E414 File Offset: 0x0000C614
+	// Token: 0x0600014D RID: 333 RVA: 0x0000E248 File Offset: 0x0000C448
 	public Texture2D GetParamTexture()
 	{
 		int num = 32;
@@ -370,7 +370,7 @@ public class MicroSplatProceduralTextureConfig : ScriptableObject
 	[Serializable]
 	public class Layer
 	{
-		// Token: 0x06000150 RID: 336 RVA: 0x0000E668 File Offset: 0x0000C868
+		// Token: 0x0600014F RID: 335 RVA: 0x0000E49C File Offset: 0x0000C69C
 		public MicroSplatProceduralTextureConfig.Layer Copy()
 		{
 			return new MicroSplatProceduralTextureConfig.Layer

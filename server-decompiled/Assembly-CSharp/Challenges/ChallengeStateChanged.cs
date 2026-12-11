@@ -2,7 +2,7 @@
 
 namespace Challenges
 {
-	// Token: 0x02001947 RID: 6471
-	// (Invoke) Token: 0x0600C710 RID: 50960
+	// Token: 0x02001959 RID: 6489
+	// (Invoke) Token: 0x0600C780 RID: 51072
 	public delegate void ChallengeStateChanged(Challenge challenge);
 }

@@ -5,12 +5,12 @@ using UnityEngine.Scripting;
 
 namespace Challenges
 {
-	// Token: 0x0200195A RID: 6490
+	// Token: 0x0200196C RID: 6508
 	[Preserve]
 	public class ChallengeObjectiveChallengeStatAwarded : BaseChallengeObjective
 	{
-		// Token: 0x1700194A RID: 6474
-		// (get) Token: 0x0600C7C7 RID: 51143 RVA: 0x00492BB5 File Offset: 0x00490DB5
+		// Token: 0x17001960 RID: 6496
+		// (get) Token: 0x0600C837 RID: 51255 RVA: 0x00495E91 File Offset: 0x00494091
 		public override ChallengeObjectiveType ObjectiveType
 		{
 			get
@@ -19,8 +19,8 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x1700194B RID: 6475
-		// (get) Token: 0x0600C7C8 RID: 51144 RVA: 0x00492BB9 File Offset: 0x00490DB9
+		// Token: 0x17001961 RID: 6497
+		// (get) Token: 0x0600C838 RID: 51256 RVA: 0x00495E95 File Offset: 0x00494095
 		public override string DescriptionText
 		{
 			get
@@ -29,7 +29,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C7C9 RID: 51145 RVA: 0x00492BC8 File Offset: 0x00490DC8
+		// Token: 0x0600C839 RID: 51257 RVA: 0x00495EA4 File Offset: 0x004940A4
 		public override void HandleAddHooks()
 		{
 			QuestEventManager.Current.ChallengeAwardCredit += this.Current_ChallengeAwardCredit;
@@ -46,13 +46,13 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C7CA RID: 51146 RVA: 0x00492C56 File Offset: 0x00490E56
+		// Token: 0x0600C83A RID: 51258 RVA: 0x00495F32 File Offset: 0x00494132
 		public override void HandleRemoveHooks()
 		{
 			QuestEventManager.Current.ChallengeAwardCredit -= this.Current_ChallengeAwardCredit;
 		}
 
-		// Token: 0x0600C7CB RID: 51147 RVA: 0x00492C70 File Offset: 0x00490E70
+		// Token: 0x0600C83B RID: 51259 RVA: 0x00495F4C File Offset: 0x0049414C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Current_ChallengeAwardCredit(string stat, int awardCount)
 		{
@@ -71,7 +71,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C7CC RID: 51148 RVA: 0x00492CC4 File Offset: 0x00490EC4
+		// Token: 0x0600C83C RID: 51260 RVA: 0x00495FA0 File Offset: 0x004941A0
 		public override void HandleTrackingStarted()
 		{
 			base.HandleTrackingStarted();
@@ -83,7 +83,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C7CD RID: 51149 RVA: 0x00492D11 File Offset: 0x00490F11
+		// Token: 0x0600C83D RID: 51261 RVA: 0x00495FED File Offset: 0x004941ED
 		public override void HandleTrackingEnded()
 		{
 			base.HandleTrackingEnded();
@@ -94,7 +94,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C7CE RID: 51150 RVA: 0x00492D40 File Offset: 0x00490F40
+		// Token: 0x0600C83E RID: 51262 RVA: 0x0049601C File Offset: 0x0049421C
 		public override void ParseElement(XElement e)
 		{
 			base.ParseElement(e);
@@ -124,7 +124,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C7CF RID: 51151 RVA: 0x00492E5C File Offset: 0x0049105C
+		// Token: 0x0600C83F RID: 51263 RVA: 0x00496138 File Offset: 0x00494338
 		public override BaseChallengeObjective Clone()
 		{
 			return new ChallengeObjectiveChallengeStatAwarded
@@ -137,27 +137,27 @@ namespace Challenges
 			};
 		}
 
-		// Token: 0x040096DC RID: 38620
+		// Token: 0x04009747 RID: 38727
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string challengeStat = "";
 
-		// Token: 0x040096DD RID: 38621
+		// Token: 0x04009748 RID: 38728
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string statText = "";
 
-		// Token: 0x040096DE RID: 38622
+		// Token: 0x04009749 RID: 38729
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string trackerIndexName;
 
-		// Token: 0x040096DF RID: 38623
+		// Token: 0x0400974A RID: 38730
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string trackerNavObjectName;
 
-		// Token: 0x040096E0 RID: 38624
+		// Token: 0x0400974B RID: 38731
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float trackDistance = 20f;
 
-		// Token: 0x040096E1 RID: 38625
+		// Token: 0x0400974C RID: 38732
 		public TrackingEntry trackingEntry;
 	}
 }

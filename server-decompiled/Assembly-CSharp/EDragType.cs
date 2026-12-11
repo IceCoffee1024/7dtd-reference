@@ -1,12 +1,12 @@
 ﻿using System;
 
-// Token: 0x02000ED6 RID: 3798
+// Token: 0x02000ED8 RID: 3800
 public enum EDragType
 {
-	// Token: 0x04005785 RID: 22405
+	// Token: 0x0400579A RID: 22426
 	DragStart,
-	// Token: 0x04005786 RID: 22406
+	// Token: 0x0400579B RID: 22427
 	Dragging,
-	// Token: 0x04005787 RID: 22407
+	// Token: 0x0400579C RID: 22428
 	DragEnd
 }

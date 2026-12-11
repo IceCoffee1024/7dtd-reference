@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020009BB RID: 2491
+// Token: 0x020009BC RID: 2492
 [Preserve]
 public class ObjectiveRandomPOIGoto : ObjectiveGoto
 {
-	// Token: 0x170007E1 RID: 2017
-	// (get) Token: 0x060048CE RID: 18638 RVA: 0x001C9CA8 File Offset: 0x001C7EA8
-	// (set) Token: 0x060048CD RID: 18637 RVA: 0x001C9C9F File Offset: 0x001C7E9F
+	// Token: 0x170007E0 RID: 2016
+	// (get) Token: 0x060048ED RID: 18669 RVA: 0x001CA6D0 File Offset: 0x001C88D0
+	// (set) Token: 0x060048EC RID: 18668 RVA: 0x001CA6C7 File Offset: 0x001C88C7
 	public int POITier
 	{
 		get
@@ -26,21 +26,21 @@ public class ObjectiveRandomPOIGoto : ObjectiveGoto
 		}
 	}
 
-	// Token: 0x060048CF RID: 18639 RVA: 0x001C2CA3 File Offset: 0x001C0EA3
+	// Token: 0x060048EE RID: 18670 RVA: 0x001C368B File Offset: 0x001C188B
 	public override void SetupObjective()
 	{
 		this.keyword = Localization.Get("ObjectiveRallyPointHeadTo", false, null);
 	}
 
-	// Token: 0x060048D0 RID: 18640 RVA: 0x001C2CC5 File Offset: 0x001C0EC5
+	// Token: 0x060048EF RID: 18671 RVA: 0x001C36AD File Offset: 0x001C18AD
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void SetupIcon()
 	{
 		this.icon = "ui_game_symbol_quest";
 	}
 
-	// Token: 0x170007E2 RID: 2018
-	// (get) Token: 0x060048D1 RID: 18641 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170007E1 RID: 2017
+	// (get) Token: 0x060048F0 RID: 18672 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool NeedsNPCSetPosition
 	{
 		get
@@ -49,8 +49,8 @@ public class ObjectiveRandomPOIGoto : ObjectiveGoto
 		}
 	}
 
-	// Token: 0x170007E3 RID: 2019
-	// (get) Token: 0x060048D2 RID: 18642 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x170007E2 RID: 2018
+	// (get) Token: 0x060048F1 RID: 18673 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool PlayObjectiveComplete
 	{
 		get
@@ -59,20 +59,20 @@ public class ObjectiveRandomPOIGoto : ObjectiveGoto
 		}
 	}
 
-	// Token: 0x060048D3 RID: 18643 RVA: 0x001C5488 File Offset: 0x001C3688
+	// Token: 0x060048F2 RID: 18674 RVA: 0x001C5EB0 File Offset: 0x001C40B0
 	public override bool SetupPosition(EntityNPC ownerNPC = null, EntityPlayer player = null, List<Vector2> usedPOILocations = null, int entityIDforQuests = -1)
 	{
 		return this.GetPosition(ownerNPC, player, usedPOILocations, entityIDforQuests) != Vector3.zero;
 	}
 
-	// Token: 0x060048D4 RID: 18644 RVA: 0x001C9CCA File Offset: 0x001C7ECA
+	// Token: 0x060048F3 RID: 18675 RVA: 0x001CA6F2 File Offset: 0x001C88F2
 	public override void AddHooks()
 	{
 		base.AddHooks();
 		base.OwnerQuest.HandleMapObject(Quest.PositionDataTypes.POIPosition, this.NavObjectName, -1);
 	}
 
-	// Token: 0x060048D5 RID: 18645 RVA: 0x001C9CE5 File Offset: 0x001C7EE5
+	// Token: 0x060048F4 RID: 18676 RVA: 0x001CA70D File Offset: 0x001C890D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetDistanceOffset(Vector3 POISize)
 	{
@@ -84,7 +84,7 @@ public class ObjectiveRandomPOIGoto : ObjectiveGoto
 		this.distanceOffset = POISize.z;
 	}
 
-	// Token: 0x060048D6 RID: 18646 RVA: 0x001C9D0E File Offset: 0x001C7F0E
+	// Token: 0x060048F5 RID: 18677 RVA: 0x001CA736 File Offset: 0x001C8936
 	public override void SetPosition(Vector3 POIPosition, Vector3 POISize)
 	{
 		this.SetDistanceOffset(POISize);
@@ -94,7 +94,7 @@ public class ObjectiveRandomPOIGoto : ObjectiveGoto
 		this.position = POIPosition;
 	}
 
-	// Token: 0x060048D7 RID: 18647 RVA: 0x001C9D44 File Offset: 0x001C7F44
+	// Token: 0x060048F6 RID: 18678 RVA: 0x001CA76C File Offset: 0x001C896C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override Vector3 GetPosition(EntityNPC ownerNPC = null, EntityPlayer entityPlayer = null, List<Vector2> usedPOILocations = null, int entityIDforQuests = -1)
 	{
@@ -171,7 +171,7 @@ public class ObjectiveRandomPOIGoto : ObjectiveGoto
 		return Vector3.zero;
 	}
 
-	// Token: 0x060048D8 RID: 18648 RVA: 0x001CA170 File Offset: 0x001C8370
+	// Token: 0x060048F7 RID: 18679 RVA: 0x001CAB98 File Offset: 0x001C8D98
 	public override BaseObjective Clone()
 	{
 		ObjectiveRandomPOIGoto objectiveRandomPOIGoto = new ObjectiveRandomPOIGoto();
@@ -184,7 +184,7 @@ public class ObjectiveRandomPOIGoto : ObjectiveGoto
 		return objectiveRandomPOIGoto;
 	}
 
-	// Token: 0x060048D9 RID: 18649 RVA: 0x001CA1C8 File Offset: 0x001C83C8
+	// Token: 0x060048F8 RID: 18680 RVA: 0x001CABF0 File Offset: 0x001C8DF0
 	public override string ParseBinding(string bindingName)
 	{
 		string id = this.ID;
@@ -242,17 +242,17 @@ public class ObjectiveRandomPOIGoto : ObjectiveGoto
 		}
 	}
 
-	// Token: 0x060048DA RID: 18650 RVA: 0x001CA3AA File Offset: 0x001C85AA
+	// Token: 0x060048F9 RID: 18681 RVA: 0x001CADD2 File Offset: 0x001C8FD2
 	public override void ParseProperties(DynamicProperties properties)
 	{
 		base.ParseProperties(properties);
 		properties.ParseInt(ObjectiveRandomPOIGoto.PropPOITier, ref this.poiTier);
 	}
 
-	// Token: 0x04003A38 RID: 14904
+	// Token: 0x04003A4A RID: 14922
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int poiTier = -1;
 
-	// Token: 0x04003A39 RID: 14905
+	// Token: 0x04003A4B RID: 14923
 	public static string PropPOITier = "poi_tier";
 }

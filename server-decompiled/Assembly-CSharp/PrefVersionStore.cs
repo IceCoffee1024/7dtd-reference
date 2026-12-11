@@ -2,16 +2,16 @@
 using System.Collections.Generic;
 using System.IO;
 
-// Token: 0x02000A14 RID: 2580
+// Token: 0x02000A16 RID: 2582
 public class PrefVersionStore
 {
-	// Token: 0x06004C78 RID: 19576 RVA: 0x001DAD3D File Offset: 0x001D8F3D
+	// Token: 0x06004C9A RID: 19610 RVA: 0x001DB885 File Offset: 0x001D9A85
 	public PrefVersionStore(string saveDir)
 	{
 		this.saveDir = saveDir;
 	}
 
-	// Token: 0x06004C79 RID: 19577 RVA: 0x001DAD70 File Offset: 0x001D8F70
+	// Token: 0x06004C9B RID: 19611 RVA: 0x001DB8B8 File Offset: 0x001D9AB8
 	public void AddPref(string id, string prefName, PrefType type)
 	{
 		if (this.prefNameToFile.ContainsKey(prefName))
@@ -34,7 +34,7 @@ public class PrefVersionStore
 		this.prefNameToFile[prefName] = saveDataPrefs;
 	}
 
-	// Token: 0x06004C7A RID: 19578 RVA: 0x001DAE14 File Offset: 0x001D9014
+	// Token: 0x06004C9C RID: 19612 RVA: 0x001DB95C File Offset: 0x001D9B5C
 	public void Save()
 	{
 		foreach (KeyValuePair<string, List<ValueTuple<string, PrefType>>> keyValuePair in this.prefs)
@@ -71,7 +71,7 @@ public class PrefVersionStore
 		}
 	}
 
-	// Token: 0x06004C7B RID: 19579 RVA: 0x001DAF50 File Offset: 0x001D9150
+	// Token: 0x06004C9D RID: 19613 RVA: 0x001DBA98 File Offset: 0x001D9C98
 	public void Apply()
 	{
 		foreach (KeyValuePair<string, List<ValueTuple<string, PrefType>>> keyValuePair in this.prefs)
@@ -110,13 +110,13 @@ public class PrefVersionStore
 		}
 	}
 
-	// Token: 0x06004C7C RID: 19580 RVA: 0x001DB0B0 File Offset: 0x001D92B0
+	// Token: 0x06004C9E RID: 19614 RVA: 0x001DBBF8 File Offset: 0x001D9DF8
 	public bool HasKey(string key)
 	{
 		return this.prefNameToFile.ContainsKey(key);
 	}
 
-	// Token: 0x06004C7D RID: 19581 RVA: 0x001DB0C0 File Offset: 0x001D92C0
+	// Token: 0x06004C9F RID: 19615 RVA: 0x001DBC08 File Offset: 0x001D9E08
 	public bool TryGetFloat(string key, out float value)
 	{
 		ISaveDataPrefs saveDataPrefs;
@@ -129,7 +129,7 @@ public class PrefVersionStore
 		return false;
 	}
 
-	// Token: 0x06004C7E RID: 19582 RVA: 0x001DB0FC File Offset: 0x001D92FC
+	// Token: 0x06004CA0 RID: 19616 RVA: 0x001DBC44 File Offset: 0x001D9E44
 	public bool TryGetInt(string key, out int value)
 	{
 		ISaveDataPrefs saveDataPrefs;
@@ -142,7 +142,7 @@ public class PrefVersionStore
 		return false;
 	}
 
-	// Token: 0x06004C7F RID: 19583 RVA: 0x001DB134 File Offset: 0x001D9334
+	// Token: 0x06004CA1 RID: 19617 RVA: 0x001DBC7C File Offset: 0x001D9E7C
 	public bool TryGetString(string key, out string value)
 	{
 		ISaveDataPrefs saveDataPrefs;
@@ -155,7 +155,7 @@ public class PrefVersionStore
 		return false;
 	}
 
-	// Token: 0x06004C80 RID: 19584 RVA: 0x001DB16C File Offset: 0x001D936C
+	// Token: 0x06004CA2 RID: 19618 RVA: 0x001DBCB4 File Offset: 0x001D9EB4
 	public bool TryGetGamePref(EnumGamePrefs enumGamePref, out object value)
 	{
 		GamePrefs.EnumType? prefType = GamePrefs.GetPrefType(enumGamePref);
@@ -223,23 +223,23 @@ public class PrefVersionStore
 		return false;
 	}
 
-	// Token: 0x04003C16 RID: 15382
+	// Token: 0x04003C29 RID: 15401
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string ext = ".cfg";
 
-	// Token: 0x04003C17 RID: 15383
+	// Token: 0x04003C2A RID: 15402
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly string saveDir;
 
-	// Token: 0x04003C18 RID: 15384
+	// Token: 0x04003C2B RID: 15403
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<string, List<ValueTuple<string, PrefType>>> prefs = new Dictionary<string, List<ValueTuple<string, PrefType>>>();
 
-	// Token: 0x04003C19 RID: 15385
+	// Token: 0x04003C2C RID: 15404
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<string, ISaveDataPrefs> idToFile = new Dictionary<string, ISaveDataPrefs>();
 
-	// Token: 0x04003C1A RID: 15386
+	// Token: 0x04003C2D RID: 15405
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<string, ISaveDataPrefs> prefNameToFile = new Dictionary<string, ISaveDataPrefs>();
 }

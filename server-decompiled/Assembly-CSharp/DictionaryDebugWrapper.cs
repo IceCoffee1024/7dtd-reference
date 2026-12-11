@@ -2,22 +2,22 @@
 using System.Collections;
 using System.Collections.Generic;
 
-// Token: 0x02001406 RID: 5126
+// Token: 0x0200140B RID: 5131
 public sealed class DictionaryDebugWrapper<TKey, TValue> : CollectionDebugWrapper<KeyValuePair<TKey, TValue>>, IDictionary<TKey, TValue>, ICollection<KeyValuePair<TKey, TValue>>, IEnumerable<KeyValuePair<TKey, TValue>>, IEnumerable
 {
-	// Token: 0x0600A07E RID: 41086 RVA: 0x003C81DA File Offset: 0x003C63DA
+	// Token: 0x0600A0B7 RID: 41143 RVA: 0x003CA7D2 File Offset: 0x003C89D2
 	public DictionaryDebugWrapper()
 		: this(new Dictionary<TKey, TValue>())
 	{
 	}
 
-	// Token: 0x0600A07F RID: 41087 RVA: 0x003C81E7 File Offset: 0x003C63E7
+	// Token: 0x0600A0B8 RID: 41144 RVA: 0x003CA7DF File Offset: 0x003C89DF
 	public DictionaryDebugWrapper(IDictionary<TKey, TValue> dictionary)
 		: this(null, dictionary)
 	{
 	}
 
-	// Token: 0x0600A080 RID: 41088 RVA: 0x003C81F1 File Offset: 0x003C63F1
+	// Token: 0x0600A0B9 RID: 41145 RVA: 0x003CA7E9 File Offset: 0x003C89E9
 	public DictionaryDebugWrapper(DebugWrapper parent, IDictionary<TKey, TValue> dictionary)
 		: base(parent, dictionary)
 	{
@@ -26,7 +26,7 @@ public sealed class DictionaryDebugWrapper<TKey, TValue> : CollectionDebugWrappe
 		this.Values = new CollectionDebugWrapper<TValue>(this, this.m_dictionary.Values);
 	}
 
-	// Token: 0x0600A081 RID: 41089 RVA: 0x003C8230 File Offset: 0x003C6430
+	// Token: 0x0600A0BA RID: 41146 RVA: 0x003CA828 File Offset: 0x003C8A28
 	public void Add(TKey key, TValue value)
 	{
 		using (base.DebugReadWriteScope())
@@ -35,7 +35,7 @@ public sealed class DictionaryDebugWrapper<TKey, TValue> : CollectionDebugWrappe
 		}
 	}
 
-	// Token: 0x0600A082 RID: 41090 RVA: 0x003C8270 File Offset: 0x003C6470
+	// Token: 0x0600A0BB RID: 41147 RVA: 0x003CA868 File Offset: 0x003C8A68
 	public bool ContainsKey(TKey key)
 	{
 		bool flag;
@@ -46,7 +46,7 @@ public sealed class DictionaryDebugWrapper<TKey, TValue> : CollectionDebugWrappe
 		return flag;
 	}
 
-	// Token: 0x0600A083 RID: 41091 RVA: 0x003C82B0 File Offset: 0x003C64B0
+	// Token: 0x0600A0BC RID: 41148 RVA: 0x003CA8A8 File Offset: 0x003C8AA8
 	public bool Remove(TKey key)
 	{
 		bool flag;
@@ -57,7 +57,7 @@ public sealed class DictionaryDebugWrapper<TKey, TValue> : CollectionDebugWrappe
 		return flag;
 	}
 
-	// Token: 0x0600A084 RID: 41092 RVA: 0x003C82F0 File Offset: 0x003C64F0
+	// Token: 0x0600A0BD RID: 41149 RVA: 0x003CA8E8 File Offset: 0x003C8AE8
 	public bool TryGetValue(TKey key, out TValue value)
 	{
 		bool flag;
@@ -68,7 +68,7 @@ public sealed class DictionaryDebugWrapper<TKey, TValue> : CollectionDebugWrappe
 		return flag;
 	}
 
-	// Token: 0x17001326 RID: 4902
+	// Token: 0x1700132C RID: 4908
 	public TValue this[TKey key]
 	{
 		get
@@ -89,15 +89,15 @@ public sealed class DictionaryDebugWrapper<TKey, TValue> : CollectionDebugWrappe
 		}
 	}
 
-	// Token: 0x17001327 RID: 4903
-	// (get) Token: 0x0600A087 RID: 41095 RVA: 0x003C83B0 File Offset: 0x003C65B0
+	// Token: 0x1700132D RID: 4909
+	// (get) Token: 0x0600A0C0 RID: 41152 RVA: 0x003CA9A8 File Offset: 0x003C8BA8
 	public ICollection<TKey> Keys { get; }
 
-	// Token: 0x17001328 RID: 4904
-	// (get) Token: 0x0600A088 RID: 41096 RVA: 0x003C83B8 File Offset: 0x003C65B8
+	// Token: 0x1700132E RID: 4910
+	// (get) Token: 0x0600A0C1 RID: 41153 RVA: 0x003CA9B0 File Offset: 0x003C8BB0
 	public ICollection<TValue> Values { get; }
 
-	// Token: 0x0400798F RID: 31119
+	// Token: 0x040079B3 RID: 31155
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly IDictionary<TKey, TValue> m_dictionary;
 }

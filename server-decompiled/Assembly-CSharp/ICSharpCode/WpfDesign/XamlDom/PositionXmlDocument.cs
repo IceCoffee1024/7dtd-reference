@@ -4,16 +4,16 @@ using System.Xml;
 
 namespace ICSharpCode.WpfDesign.XamlDom
 {
-	// Token: 0x02001655 RID: 5717
+	// Token: 0x0200165A RID: 5722
 	public class PositionXmlDocument : XmlDocument
 	{
-		// Token: 0x0600B31B RID: 45851 RVA: 0x0042DCE0 File Offset: 0x0042BEE0
+		// Token: 0x0600B354 RID: 45908 RVA: 0x004304C0 File Offset: 0x0042E6C0
 		public PositionXmlDocument()
 		{
 			this.setImplementation();
 		}
 
-		// Token: 0x0600B31C RID: 45852 RVA: 0x0042DCEE File Offset: 0x0042BEEE
+		// Token: 0x0600B355 RID: 45909 RVA: 0x004304CE File Offset: 0x0042E6CE
 		[PublicizedFrom(EAccessModifier.ProtectedInternal)]
 		public PositionXmlDocument(XmlImplementation _imp)
 			: base(_imp)
@@ -21,14 +21,14 @@ namespace ICSharpCode.WpfDesign.XamlDom
 			this.setImplementation();
 		}
 
-		// Token: 0x0600B31D RID: 45853 RVA: 0x0042DCFD File Offset: 0x0042BEFD
+		// Token: 0x0600B356 RID: 45910 RVA: 0x004304DD File Offset: 0x0042E6DD
 		public PositionXmlDocument(XmlNameTable _nt)
 			: base(_nt)
 		{
 			this.setImplementation();
 		}
 
-		// Token: 0x0600B31E RID: 45854 RVA: 0x0042DD0C File Offset: 0x0042BF0C
+		// Token: 0x0600B357 RID: 45911 RVA: 0x004304EC File Offset: 0x0042E6EC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void setImplementation()
 		{
@@ -39,107 +39,107 @@ namespace ICSharpCode.WpfDesign.XamlDom
 			this.implementationFieldInfo.SetValue(this, new PositionXmlImplementation());
 		}
 
-		// Token: 0x0600B31F RID: 45855 RVA: 0x0042DD49 File Offset: 0x0042BF49
+		// Token: 0x0600B358 RID: 45912 RVA: 0x00430529 File Offset: 0x0042E729
 		public override XmlElement CreateElement(string prefix, string localName, string namespaceURI)
 		{
 			return new PositionXmlElement(prefix, localName, namespaceURI, this, this.lineInfo);
 		}
 
-		// Token: 0x0600B320 RID: 45856 RVA: 0x0042DD5A File Offset: 0x0042BF5A
+		// Token: 0x0600B359 RID: 45913 RVA: 0x0043053A File Offset: 0x0042E73A
 		public override XmlAttribute CreateAttribute(string prefix, string localName, string namespaceURI)
 		{
 			return new PositionXmlAttribute(prefix, localName, namespaceURI, this, this.lineInfo);
 		}
 
-		// Token: 0x0600B321 RID: 45857 RVA: 0x0042DD6B File Offset: 0x0042BF6B
+		// Token: 0x0600B35A RID: 45914 RVA: 0x0043054B File Offset: 0x0042E74B
 		public override XmlCDataSection CreateCDataSection(string data)
 		{
 			return new PositionXmlCDataSection(data, this, this.lineInfo);
 		}
 
-		// Token: 0x0600B322 RID: 45858 RVA: 0x0042DD7A File Offset: 0x0042BF7A
+		// Token: 0x0600B35B RID: 45915 RVA: 0x0043055A File Offset: 0x0042E75A
 		public override XmlComment CreateComment(string data)
 		{
 			return new PositionXmlComment(data, this, this.lineInfo);
 		}
 
-		// Token: 0x0600B323 RID: 45859 RVA: 0x0042DD5A File Offset: 0x0042BF5A
+		// Token: 0x0600B35C RID: 45916 RVA: 0x0043053A File Offset: 0x0042E73A
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override XmlAttribute CreateDefaultAttribute(string prefix, string localName, string namespaceURI)
 		{
 			return new PositionXmlAttribute(prefix, localName, namespaceURI, this, this.lineInfo);
 		}
 
-		// Token: 0x0600B324 RID: 45860 RVA: 0x0042DD89 File Offset: 0x0042BF89
+		// Token: 0x0600B35D RID: 45917 RVA: 0x00430569 File Offset: 0x0042E769
 		public override XmlDocumentFragment CreateDocumentFragment()
 		{
 			return new PositionXmlDocumentFragment(this, this.lineInfo);
 		}
 
-		// Token: 0x0600B325 RID: 45861 RVA: 0x0042DD97 File Offset: 0x0042BF97
+		// Token: 0x0600B35E RID: 45918 RVA: 0x00430577 File Offset: 0x0042E777
 		public override XmlDocumentType CreateDocumentType(string name, string publicId, string systemId, string internalSubset)
 		{
 			return new PositionXmlDocumentType(name, publicId, systemId, internalSubset, this, this.lineInfo);
 		}
 
-		// Token: 0x0600B326 RID: 45862 RVA: 0x0042DDAA File Offset: 0x0042BFAA
+		// Token: 0x0600B35F RID: 45919 RVA: 0x0043058A File Offset: 0x0042E78A
 		public override XmlEntityReference CreateEntityReference(string name)
 		{
 			return new PositionXmlEntityReference(name, this, this.lineInfo);
 		}
 
-		// Token: 0x0600B327 RID: 45863 RVA: 0x0042DDB9 File Offset: 0x0042BFB9
+		// Token: 0x0600B360 RID: 45920 RVA: 0x00430599 File Offset: 0x0042E799
 		public override XmlNode CreateNode(string nodeTypeString, string name, string namespaceURI)
 		{
 			Console.WriteLine("CREATING NODE1: " + name);
 			return base.CreateNode(nodeTypeString, name, namespaceURI);
 		}
 
-		// Token: 0x0600B328 RID: 45864 RVA: 0x0042DDD4 File Offset: 0x0042BFD4
+		// Token: 0x0600B361 RID: 45921 RVA: 0x004305B4 File Offset: 0x0042E7B4
 		public override XmlNode CreateNode(XmlNodeType type, string name, string namespaceURI)
 		{
 			Console.WriteLine("CREATING NODE2: " + name);
 			return base.CreateNode(type, name, namespaceURI);
 		}
 
-		// Token: 0x0600B329 RID: 45865 RVA: 0x0042DDEF File Offset: 0x0042BFEF
+		// Token: 0x0600B362 RID: 45922 RVA: 0x004305CF File Offset: 0x0042E7CF
 		public override XmlNode CreateNode(XmlNodeType type, string prefix, string name, string namespaceURI)
 		{
 			Console.WriteLine("CREATING NODE3: " + name);
 			return base.CreateNode(type, prefix, name, namespaceURI);
 		}
 
-		// Token: 0x0600B32A RID: 45866 RVA: 0x0042DE0C File Offset: 0x0042C00C
+		// Token: 0x0600B363 RID: 45923 RVA: 0x004305EC File Offset: 0x0042E7EC
 		public override XmlProcessingInstruction CreateProcessingInstruction(string target, string data)
 		{
 			return new PositionXmlProcessingInstruction(target, data, this, this.lineInfo);
 		}
 
-		// Token: 0x0600B32B RID: 45867 RVA: 0x0042DE1C File Offset: 0x0042C01C
+		// Token: 0x0600B364 RID: 45924 RVA: 0x004305FC File Offset: 0x0042E7FC
 		public override XmlSignificantWhitespace CreateSignificantWhitespace(string text)
 		{
 			return new PositionXmlSignificantWhitespace(text, this, this.lineInfo);
 		}
 
-		// Token: 0x0600B32C RID: 45868 RVA: 0x0042DE2B File Offset: 0x0042C02B
+		// Token: 0x0600B365 RID: 45925 RVA: 0x0043060B File Offset: 0x0042E80B
 		public override XmlText CreateTextNode(string text)
 		{
 			return new PositionXmlText(text, this, this.lineInfo);
 		}
 
-		// Token: 0x0600B32D RID: 45869 RVA: 0x0042DE3A File Offset: 0x0042C03A
+		// Token: 0x0600B366 RID: 45926 RVA: 0x0043061A File Offset: 0x0042E81A
 		public override XmlWhitespace CreateWhitespace(string text)
 		{
 			return new PositionXmlWhitespace(text, this, this.lineInfo);
 		}
 
-		// Token: 0x0600B32E RID: 45870 RVA: 0x0042DE49 File Offset: 0x0042C049
+		// Token: 0x0600B367 RID: 45927 RVA: 0x00430629 File Offset: 0x0042E829
 		public override XmlDeclaration CreateXmlDeclaration(string version, string encoding, string standalone)
 		{
 			return new PositionXmlDeclaration(version, encoding, standalone, this, this.lineInfo);
 		}
 
-		// Token: 0x0600B32F RID: 45871 RVA: 0x0042DE5C File Offset: 0x0042C05C
+		// Token: 0x0600B368 RID: 45928 RVA: 0x0043063C File Offset: 0x0042E83C
 		public override void Load(XmlReader reader)
 		{
 			this.lineInfo = reader as IXmlLineInfo;
@@ -153,11 +153,11 @@ namespace ICSharpCode.WpfDesign.XamlDom
 			}
 		}
 
-		// Token: 0x0400868D RID: 34445
+		// Token: 0x040086B1 RID: 34481
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IXmlLineInfo lineInfo;
 
-		// Token: 0x0400868E RID: 34446
+		// Token: 0x040086B2 RID: 34482
 		[PublicizedFrom(EAccessModifier.Private)]
 		public FieldInfo implementationFieldInfo;
 	}

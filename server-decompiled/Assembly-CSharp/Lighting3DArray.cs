@@ -1,21 +1,21 @@
 ﻿using System;
 
-// Token: 0x02000B6C RID: 2924
+// Token: 0x02000B6D RID: 2925
 public class Lighting3DArray : Array3DWithOffset<Lighting>
 {
-	// Token: 0x06005814 RID: 22548 RVA: 0x0021D062 File Offset: 0x0021B262
+	// Token: 0x06005834 RID: 22580 RVA: 0x0021E2B2 File Offset: 0x0021C4B2
 	public Lighting3DArray()
 		: base(3, 3, 3)
 	{
 	}
 
-	// Token: 0x06005815 RID: 22549 RVA: 0x0021D06D File Offset: 0x0021B26D
+	// Token: 0x06005835 RID: 22581 RVA: 0x0021E2BD File Offset: 0x0021C4BD
 	public void SetBlockCache(INeighborBlockCache _nBlocks)
 	{
 		this.nBlocks = _nBlocks;
 	}
 
-	// Token: 0x06005816 RID: 22550 RVA: 0x0021D078 File Offset: 0x0021B278
+	// Token: 0x06005836 RID: 22582 RVA: 0x0021E2C8 File Offset: 0x0021C4C8
 	public void SetPosition(Vector3i _blockPos)
 	{
 		this.stab = this.nBlocks.GetChunk(0, 0).GetStability(_blockPos.x, _blockPos.y, _blockPos.z);
@@ -36,7 +36,7 @@ public class Lighting3DArray : Array3DWithOffset<Lighting>
 		this.blockPos = _blockPos;
 	}
 
-	// Token: 0x06005817 RID: 22551 RVA: 0x0021D138 File Offset: 0x0021B338
+	// Token: 0x06005837 RID: 22583 RVA: 0x0021E388 File Offset: 0x0021C588
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Lighting GetLight(IChunk _c, int _x, int _y, int _z)
 	{
@@ -71,31 +71,31 @@ public class Lighting3DArray : Array3DWithOffset<Lighting>
 		}
 	}
 
-	// Token: 0x04004432 RID: 17458
+	// Token: 0x04004443 RID: 17475
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cSize = 3;
 
-	// Token: 0x04004433 RID: 17459
+	// Token: 0x04004444 RID: 17476
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cSize2d = 9;
 
-	// Token: 0x04004434 RID: 17460
+	// Token: 0x04004445 RID: 17477
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cSize3d = 27;
 
-	// Token: 0x04004435 RID: 17461
+	// Token: 0x04004446 RID: 17478
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int available;
 
-	// Token: 0x04004436 RID: 17462
+	// Token: 0x04004447 RID: 17479
 	[PublicizedFrom(EAccessModifier.Private)]
 	public INeighborBlockCache nBlocks;
 
-	// Token: 0x04004437 RID: 17463
+	// Token: 0x04004448 RID: 17480
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i blockPos;
 
-	// Token: 0x04004438 RID: 17464
+	// Token: 0x04004449 RID: 17481
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte stab;
 }

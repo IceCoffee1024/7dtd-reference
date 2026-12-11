@@ -9,11 +9,11 @@ using Services.Analytics;
 using Services.Analytics.Events;
 using UnityEngine;
 
-// Token: 0x0200057F RID: 1407
+// Token: 0x0200057E RID: 1406
 public sealed class Inventory : InventoryBase
 {
-	// Token: 0x170004D7 RID: 1239
-	// (get) Token: 0x06002D57 RID: 11607 RVA: 0x001222BA File Offset: 0x001204BA
+	// Token: 0x170004D6 RID: 1238
+	// (get) Token: 0x06002D68 RID: 11624 RVA: 0x0012244A File Offset: 0x0012064A
 	public int Length
 	{
 		get
@@ -23,20 +23,20 @@ public sealed class Inventory : InventoryBase
 	}
 
 	// Token: 0x14000037 RID: 55
-	// (add) Token: 0x06002D58 RID: 11608 RVA: 0x001222C8 File Offset: 0x001204C8
-	// (remove) Token: 0x06002D59 RID: 11609 RVA: 0x00122300 File Offset: 0x00120500
+	// (add) Token: 0x06002D69 RID: 11625 RVA: 0x00122458 File Offset: 0x00120658
+	// (remove) Token: 0x06002D6A RID: 11626 RVA: 0x00122490 File Offset: 0x00120690
 	public event XUiEvent_ToolbeltItemsChangedInternal OnToolbeltItemsChangedInternal;
 
-	// Token: 0x170004D8 RID: 1240
-	// (get) Token: 0x06002D5A RID: 11610 RVA: 0x00122335 File Offset: 0x00120535
+	// Token: 0x170004D7 RID: 1239
+	// (get) Token: 0x06002D6B RID: 11627 RVA: 0x001224C5 File Offset: 0x001206C5
 	public int SlotCount { get; }
 
-	// Token: 0x170004D9 RID: 1241
-	// (get) Token: 0x06002D5B RID: 11611 RVA: 0x0012233D File Offset: 0x0012053D
+	// Token: 0x170004D8 RID: 1240
+	// (get) Token: 0x06002D6C RID: 11628 RVA: 0x001224CD File Offset: 0x001206CD
 	public ItemStackGrid ItemGrid { get; }
 
-	// Token: 0x170004DA RID: 1242
-	// (get) Token: 0x06002D5C RID: 11612 RVA: 0x00122345 File Offset: 0x00120545
+	// Token: 0x170004D9 RID: 1241
+	// (get) Token: 0x06002D6D RID: 11629 RVA: 0x001224D5 File Offset: 0x001206D5
 	public Hand Hand
 	{
 		get
@@ -45,26 +45,26 @@ public sealed class Inventory : InventoryBase
 		}
 	}
 
-	// Token: 0x170004DB RID: 1243
-	// (get) Token: 0x06002D5D RID: 11613 RVA: 0x00122352 File Offset: 0x00120552
-	// (set) Token: 0x06002D5E RID: 11614 RVA: 0x0012235A File Offset: 0x0012055A
+	// Token: 0x170004DA RID: 1242
+	// (get) Token: 0x06002D6E RID: 11630 RVA: 0x001224E2 File Offset: 0x001206E2
+	// (set) Token: 0x06002D6F RID: 11631 RVA: 0x001224EA File Offset: 0x001206EA
 	public int SelectedSlot
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x170004DC RID: 1244
-	// (get) Token: 0x06002D5F RID: 11615 RVA: 0x00122363 File Offset: 0x00120563
-	// (set) Token: 0x06002D60 RID: 11616 RVA: 0x0012236B File Offset: 0x0012056B
+	// Token: 0x170004DB RID: 1243
+	// (get) Token: 0x06002D70 RID: 11632 RVA: 0x001224F3 File Offset: 0x001206F3
+	// (set) Token: 0x06002D71 RID: 11633 RVA: 0x001224FB File Offset: 0x001206FB
 	public int FocusedSlot
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x170004DD RID: 1245
-	// (get) Token: 0x06002D61 RID: 11617 RVA: 0x00122374 File Offset: 0x00120574
+	// Token: 0x170004DC RID: 1244
+	// (get) Token: 0x06002D72 RID: 11634 RVA: 0x00122504 File Offset: 0x00120704
 	public ItemValue holdingItemItemValue
 	{
 		get
@@ -73,8 +73,8 @@ public sealed class Inventory : InventoryBase
 		}
 	}
 
-	// Token: 0x170004DE RID: 1246
-	// (get) Token: 0x06002D62 RID: 11618 RVA: 0x00122381 File Offset: 0x00120581
+	// Token: 0x170004DD RID: 1245
+	// (get) Token: 0x06002D73 RID: 11635 RVA: 0x00122511 File Offset: 0x00120711
 	public ItemStack holdingItemStack
 	{
 		get
@@ -83,8 +83,8 @@ public sealed class Inventory : InventoryBase
 		}
 	}
 
-	// Token: 0x170004DF RID: 1247
-	// (get) Token: 0x06002D63 RID: 11619 RVA: 0x0012238E File Offset: 0x0012058E
+	// Token: 0x170004DE RID: 1246
+	// (get) Token: 0x06002D74 RID: 11636 RVA: 0x0012251E File Offset: 0x0012071E
 	public ItemClass holdingItem
 	{
 		get
@@ -93,8 +93,8 @@ public sealed class Inventory : InventoryBase
 		}
 	}
 
-	// Token: 0x170004E0 RID: 1248
-	// (get) Token: 0x06002D64 RID: 11620 RVA: 0x0012239B File Offset: 0x0012059B
+	// Token: 0x170004DF RID: 1247
+	// (get) Token: 0x06002D75 RID: 11637 RVA: 0x0012252B File Offset: 0x0012072B
 	public int holdingCount
 	{
 		get
@@ -103,8 +103,8 @@ public sealed class Inventory : InventoryBase
 		}
 	}
 
-	// Token: 0x170004E1 RID: 1249
-	// (get) Token: 0x06002D65 RID: 11621 RVA: 0x001223A8 File Offset: 0x001205A8
+	// Token: 0x170004E0 RID: 1248
+	// (get) Token: 0x06002D76 RID: 11638 RVA: 0x00122538 File Offset: 0x00120738
 	public ItemInventoryData holdingItemData
 	{
 		get
@@ -113,8 +113,8 @@ public sealed class Inventory : InventoryBase
 		}
 	}
 
-	// Token: 0x170004E2 RID: 1250
-	// (get) Token: 0x06002D66 RID: 11622 RVA: 0x001223B5 File Offset: 0x001205B5
+	// Token: 0x170004E1 RID: 1249
+	// (get) Token: 0x06002D77 RID: 11639 RVA: 0x00122545 File Offset: 0x00120745
 	public int holdingItemIdx
 	{
 		get
@@ -123,8 +123,8 @@ public sealed class Inventory : InventoryBase
 		}
 	}
 
-	// Token: 0x170004E3 RID: 1251
-	// (get) Token: 0x06002D67 RID: 11623 RVA: 0x001223BD File Offset: 0x001205BD
+	// Token: 0x170004E2 RID: 1250
+	// (get) Token: 0x06002D78 RID: 11640 RVA: 0x0012254D File Offset: 0x0012074D
 	public int holdingItemDataSlotNoBarehandFallback
 	{
 		get
@@ -133,7 +133,7 @@ public sealed class Inventory : InventoryBase
 		}
 	}
 
-	// Token: 0x06002D68 RID: 11624 RVA: 0x001223CC File Offset: 0x001205CC
+	// Token: 0x06002D79 RID: 11641 RVA: 0x0012255C File Offset: 0x0012075C
 	public Inventory(EntityAlive _entity, int _slotCount)
 	{
 		this.entity = _entity;
@@ -144,7 +144,7 @@ public sealed class Inventory : InventoryBase
 		this.ItemGrid.SlotChanged += this.OnSlotChanged;
 	}
 
-	// Token: 0x06002D69 RID: 11625 RVA: 0x00122444 File Offset: 0x00120644
+	// Token: 0x06002D7A RID: 11642 RVA: 0x001225D4 File Offset: 0x001207D4
 	public Inventory(ItemStackGrid _grid, int _selectedSlot)
 	{
 		this.SlotCount = _grid.Length;
@@ -154,48 +154,78 @@ public sealed class Inventory : InventoryBase
 		this.FocusedSlot = _selectedSlot;
 	}
 
-	// Token: 0x06002D6A RID: 11626 RVA: 0x00122494 File Offset: 0x00120694
+	// Token: 0x06002D7B RID: 11643 RVA: 0x00122624 File Offset: 0x00120824
 	public void SetSelectedSlot(int _slot)
 	{
 		this.SelectedSlot = _slot;
 		this.FocusedSlot = _slot;
 	}
 
-	// Token: 0x06002D6B RID: 11627 RVA: 0x001224A4 File Offset: 0x001206A4
+	// Token: 0x06002D7C RID: 11644 RVA: 0x00122634 File Offset: 0x00120834
 	public ItemStack GetStackAt(int _idx)
 	{
 		return this.ItemGrid[_idx];
 	}
 
-	// Token: 0x06002D6C RID: 11628 RVA: 0x001224B2 File Offset: 0x001206B2
+	// Token: 0x06002D7D RID: 11645 RVA: 0x00122642 File Offset: 0x00120842
 	public int ChangeSlotCount(int _idx, int _delta)
 	{
-		return this.ItemGrid.ChangeCount(_idx, _delta);
+		return this.RemoveItemFromSlotAndLog(this.ItemGrid, _idx, _delta);
 	}
 
-	// Token: 0x06002D6D RID: 11629 RVA: 0x001224C4 File Offset: 0x001206C4
+	// Token: 0x06002D7E RID: 11646 RVA: 0x00122654 File Offset: 0x00120854
+	public int RemoveItemFromSlotAndLog(ItemStackGrid _grid, int _idx, int _count)
+	{
+		bool flag = _grid == this.ItemGrid && this.entity is EntityPlayerLocal && !_grid[_idx].IsEmpty();
+		ItemValue itemValue = (flag ? _grid[_idx].itemValue.Clone() : null);
+		int num = _grid.ChangeCount(_idx, _count);
+		if (flag && _grid[_idx].IsEmpty())
+		{
+			ToolBeltUsageEventData.ChangeTypes? toolBeltChangeType = this.ToolBeltChangeType;
+			ToolBeltUsageEventData.ChangeTypes changeTypes = this.ToolBeltChangeType.GetValueOrDefault();
+			if (this.ToolBeltChangeType == null)
+			{
+				changeTypes = ToolBeltUsageEventData.ChangeTypes.RemovedConsumedStack;
+				this.ToolBeltChangeType = new ToolBeltUsageEventData.ChangeTypes?(changeTypes);
+			}
+			this.LogToolBeltUsageEvent(null, itemValue, _idx, 0);
+			this.ToolBeltChangeType = toolBeltChangeType;
+		}
+		return num;
+	}
+
+	// Token: 0x06002D7F RID: 11647 RVA: 0x001226FC File Offset: 0x001208FC
 	public void SetStackAt(int _idx, ItemStack _stack)
 	{
 		ItemStack itemStack = _stack ?? ItemStack.Empty;
+		bool flag = this.ToolBeltPreviousItem != null && itemStack.itemValue.ItemClass == null;
 		if (_idx < this.preferredItemTypes.Length && itemStack.itemValue.type != 0 && itemStack.count != 0)
 		{
 			this.preferredItemTypes[_idx] = itemStack.itemValue.type;
 		}
-		if (_stack != null && !_stack.itemValue.Equals(this.ItemGrid.GetItem(_idx).itemValue) && this.entity is EntityPlayerLocal)
+		if (_stack != null && !flag && !_stack.itemValue.Equals(this.ItemGrid.GetItem(_idx).itemValue) && !Inventory.IsVariantHelperShapeChange(_stack.itemValue, this.ItemGrid[_idx].itemValue) && this.entity is EntityPlayerLocal)
 		{
+			ItemValue itemValue = this.ToolBeltPreviousItem ?? this.ItemGrid[_idx].itemValue;
 			if (_stack.itemValue.ItemClass == null)
 			{
-				this.LogToolBeltUsageEvent(null, this.ItemGrid.GetItem(_idx).itemValue, _idx, _stack.count);
+				this.LogToolBeltUsageEvent(null, itemValue, _idx, _stack.count);
 			}
 			else
 			{
-				this.LogToolBeltUsageEvent(_stack.itemValue, this.ItemGrid.GetItem(_idx).itemValue, _idx, _stack.count);
+				this.LogToolBeltUsageEvent(_stack.itemValue, itemValue, _idx, _stack.count);
 			}
 		}
 		this.ItemGrid.SetItem(_idx, itemStack);
 	}
 
-	// Token: 0x06002D6E RID: 11630 RVA: 0x0012259C File Offset: 0x0012079C
+	// Token: 0x06002D80 RID: 11648 RVA: 0x00122811 File Offset: 0x00120A11
+	[PublicizedFrom(EAccessModifier.Private)]
+	public static bool IsVariantHelperShapeChange(ItemValue _new, ItemValue _previous)
+	{
+		return _new != null && _previous != null && _new.type == _previous.type && _new.IsShapeHelperBlock;
+	}
+
+	// Token: 0x06002D81 RID: 11649 RVA: 0x00122830 File Offset: 0x00120A30
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LogToolBeltUsageEvent(ItemValue itemValue, ItemValue previousItemValue, int index, int stack_count)
 	{
@@ -204,16 +234,30 @@ public sealed class Inventory : InventoryBase
 		{
 			return;
 		}
-		if (Helper.IsEditingOrPlaytesting())
+		if (Helper.IsEditingOrPlaytesting() || this.SuppressToolBeltUsageLog)
 		{
 			return;
+		}
+		ToolBeltUsageEventData.ChangeTypes? toolBeltChangeType = this.ToolBeltChangeType;
+		ToolBeltUsageEventData.ChangeTypes changeTypes = ToolBeltUsageEventData.ChangeTypes.ChangedMod;
+		if (((toolBeltChangeType.GetValueOrDefault() == changeTypes) & (toolBeltChangeType != null)) && itemValue != null && previousItemValue != null)
+		{
+			ItemValue itemValue2 = ((itemValue.CosmeticModCount > 0) ? itemValue.GetCosmeticMod(0) : null);
+			ItemValue itemValue3 = ((previousItemValue.CosmeticModCount > 0) ? previousItemValue.GetCosmeticMod(0) : null);
+			if (itemValue2 != itemValue3)
+			{
+				this.ToolBeltChangeType = new ToolBeltUsageEventData.ChangeTypes?(ToolBeltUsageEventData.ChangeTypes.ChangeDye);
+			}
 		}
 		List<ToolBeltUsageEventData.StatsData> list = new List<ToolBeltUsageEventData.StatsData>();
 		if (((itemValue != null) ? itemValue.Stats : null) != null)
 		{
 			foreach (ItemValue.Stat stat in itemValue.Stats)
 			{
-				list.Add(new ToolBeltUsageEventData.StatsData(stat.type.ToString(), stat.isBoosted, stat.value));
+				if (stat.isBoosted)
+				{
+					list.Add(new ToolBeltUsageEventData.StatsData(stat.type.ToString()));
+				}
 			}
 		}
 		List<ToolBeltUsageEventData.ModificationData> list2 = new List<ToolBeltUsageEventData.ModificationData>();
@@ -329,10 +373,13 @@ public sealed class Inventory : InventoryBase
 			text3 = ((itemClass7 != null) ? itemClass7.GetItemName() : null);
 		}
 		toolBeltUsageEventData.ItemName = text3;
-		toolBeltUsageEventData.Stats = ((list.Count > 0) ? list : null);
+		toolBeltUsageEventData.StatsEnhanced = ((list.Count > 0) ? list : null);
 		toolBeltUsageEventData.PassiveEffects = ((dictionary.Count > 0) ? dictionary : null);
 		ushort? num2 = ((itemValue != null) ? new ushort?(itemValue.Quality) : null);
-		toolBeltUsageEventData.Quality = ((num2 != null) ? new int?((int)num2.GetValueOrDefault()) : null);
+		int? num3 = ((num2 != null) ? new int?((int)num2.GetValueOrDefault()) : null);
+		int i = 0;
+		ushort? num4 = (((num3.GetValueOrDefault() == i) & (num3 != null)) ? null : ((itemValue != null) ? new ushort?(itemValue.Quality) : null));
+		toolBeltUsageEventData.Quality = ((num4 != null) ? new int?((int)num4.GetValueOrDefault()) : null);
 		toolBeltUsageEventData.ModSlots = ((list2.Count > 0) ? list2 : null);
 		object obj;
 		if (itemValue == null)
@@ -347,15 +394,27 @@ public sealed class Inventory : InventoryBase
 		toolBeltUsageEventData.Tags = obj;
 		toolBeltUsageEventData.CurrentDegradation = ((itemValue != null) ? new float?(itemValue.UseTimes) : null);
 		string text4;
+		if (itemValue != null)
+		{
+			ItemClass itemClass9 = itemValue.ItemClass;
+			num3 = ((itemClass9 != null) ? new int?(itemClass9.DisplayType.Length) : null);
+			i = 0;
+			if ((num3.GetValueOrDefault() == i) & (num3 != null))
+			{
+				text4 = null;
+				goto IL_0592;
+			}
+		}
 		if (itemValue == null)
 		{
 			text4 = null;
 		}
 		else
 		{
-			ItemClass itemClass9 = itemValue.ItemClass;
-			text4 = ((itemClass9 != null) ? itemClass9.DisplayType : null);
+			ItemClass itemClass10 = itemValue.ItemClass;
+			text4 = ((itemClass10 != null) ? itemClass10.DisplayType : null);
 		}
+		IL_0592:
 		toolBeltUsageEventData.ItemType = text4;
 		toolBeltUsageEventData.StackSize = ((stack_count != 0) ? new int?(stack_count) : null);
 		toolBeltUsageEventData.PreviousItemName = text2;
@@ -366,16 +425,18 @@ public sealed class Inventory : InventoryBase
 		}
 		else
 		{
-			ItemClass itemClass10 = itemValue.ItemClass;
-			obj2 = ((itemClass10 != null) ? itemClass10.Groups : null);
+			ItemClass itemClass11 = itemValue.ItemClass;
+			obj2 = ((itemClass11 != null) ? itemClass11.Groups : null);
 		}
 		toolBeltUsageEventData.Groups = obj2;
 		toolBeltUsageEventData.Properties = ((list4.Count > 0) ? list4 : null);
+		toolBeltUsageEventData.ChangeType = (this.ToolBeltChangeType ?? ((((itemValue != null) ? itemValue.ItemClass : null) != null) ? ToolBeltUsageEventData.ChangeTypes.AddedInventory : ToolBeltUsageEventData.ChangeTypes.RemovedInventory)).ToStringCached<ToolBeltUsageEventData.ChangeTypes>();
 		ToolBeltUsageEventData toolBeltUsageEventData2 = toolBeltUsageEventData;
 		ServiceProvider.Instance.Get<IAnalyticsService>().LogEvent(toolBeltUsageEventData2);
+		this.ToolBeltChangeType = null;
 	}
 
-	// Token: 0x06002D6F RID: 11631 RVA: 0x00122AD8 File Offset: 0x00120CD8
+	// Token: 0x06002D82 RID: 11650 RVA: 0x00122EB8 File Offset: 0x001210B8
 	public List<ItemStack> ReadInto(PooledBinaryReader _br, StreamModeRead _eStreamMode)
 	{
 		_br.ReadByte();
@@ -396,7 +457,7 @@ public sealed class Inventory : InventoryBase
 		return list;
 	}
 
-	// Token: 0x06002D70 RID: 11632 RVA: 0x00122B68 File Offset: 0x00120D68
+	// Token: 0x06002D83 RID: 11651 RVA: 0x00122F48 File Offset: 0x00121148
 	public void Write(PooledBinaryWriter _bw, StreamModeWrite _eStreamMode)
 	{
 		_bw.Write(1);
@@ -404,7 +465,7 @@ public sealed class Inventory : InventoryBase
 		_bw.Write((byte)this.SelectedSlot);
 	}
 
-	// Token: 0x06002D71 RID: 11633 RVA: 0x00122B8B File Offset: 0x00120D8B
+	// Token: 0x06002D84 RID: 11652 RVA: 0x00122F6B File Offset: 0x0012116B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnSlotChanged(int _idx)
 	{
@@ -415,7 +476,7 @@ public sealed class Inventory : InventoryBase
 		this.CallOnToolbeltChangedInternal();
 	}
 
-	// Token: 0x06002D72 RID: 11634 RVA: 0x00122B9C File Offset: 0x00120D9C
+	// Token: 0x06002D85 RID: 11653 RVA: 0x00122F7C File Offset: 0x0012117C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int FindPreferredSlot(int _itemType, int _startSlotIdx)
 	{
@@ -429,7 +490,7 @@ public sealed class Inventory : InventoryBase
 		return -1;
 	}
 
-	// Token: 0x06002D73 RID: 11635 RVA: 0x00122BCA File Offset: 0x00120DCA
+	// Token: 0x06002D86 RID: 11654 RVA: 0x00122FAA File Offset: 0x001211AA
 	public void CallOnToolbeltChangedInternal()
 	{
 		if (this.OnToolbeltItemsChangedInternal != null)
@@ -438,7 +499,7 @@ public sealed class Inventory : InventoryBase
 		}
 	}
 
-	// Token: 0x06002D74 RID: 11636 RVA: 0x00122BE0 File Offset: 0x00120DE0
+	// Token: 0x06002D87 RID: 11655 RVA: 0x00122FC0 File Offset: 0x001211C0
 	public void SetSlots(ItemStack[] _slots)
 	{
 		int num = 0;
@@ -449,19 +510,19 @@ public sealed class Inventory : InventoryBase
 		}
 	}
 
-	// Token: 0x06002D75 RID: 11637 RVA: 0x00122C1B File Offset: 0x00120E1B
+	// Token: 0x06002D88 RID: 11656 RVA: 0x00122FFB File Offset: 0x001211FB
 	public ItemClass GetItemInSlot(int _idx)
 	{
 		return this.GetStackAt(_idx).itemValue.ItemClass;
 	}
 
-	// Token: 0x06002D76 RID: 11638 RVA: 0x00122C2E File Offset: 0x00120E2E
+	// Token: 0x06002D89 RID: 11657 RVA: 0x0012300E File Offset: 0x0012120E
 	public ItemInventoryData GetItemDataInSlot(int _idx)
 	{
 		return this.Hand.GetSlotData(_idx);
 	}
 
-	// Token: 0x170004E4 RID: 1252
+	// Token: 0x170004E3 RID: 1251
 	public ItemStack this[int _idx]
 	{
 		get
@@ -474,13 +535,13 @@ public sealed class Inventory : InventoryBase
 		}
 	}
 
-	// Token: 0x06002D79 RID: 11641 RVA: 0x00122C3C File Offset: 0x00120E3C
+	// Token: 0x06002D8C RID: 11660 RVA: 0x0012301C File Offset: 0x0012121C
 	public ItemStack GetItemStack(int _idx)
 	{
 		return this.GetStackAt(_idx);
 	}
 
-	// Token: 0x06002D7A RID: 11642 RVA: 0x00122C50 File Offset: 0x00120E50
+	// Token: 0x06002D8D RID: 11661 RVA: 0x00123030 File Offset: 0x00121230
 	public void ModifyValue(ItemValue _originalItemValue, PassiveEffects _passiveEffect, ref float _base_val, ref float _perc_val, FastTags<TagGroup.Global> tags)
 	{
 		if (this.holdingItemItemValue != null && !this.holdingItemItemValue.Equals(_originalItemValue) && !this.holdingItemItemValue.ItemClass.ItemTags.Test_AnySet(Hand.IgnoreWhenHeld))
@@ -489,146 +550,146 @@ public sealed class Inventory : InventoryBase
 		}
 	}
 
-	// Token: 0x06002D7B RID: 11643 RVA: 0x00122CA9 File Offset: 0x00120EA9
+	// Token: 0x06002D8E RID: 11662 RVA: 0x00123089 File Offset: 0x00121289
 	public bool IsHandBusy()
 	{
 		return this.Hand.IsBusy;
 	}
 
-	// Token: 0x06002D7C RID: 11644 RVA: 0x00122CB6 File Offset: 0x00120EB6
+	// Token: 0x06002D8F RID: 11663 RVA: 0x00123096 File Offset: 0x00121296
 	public bool IsHandSwitching()
 	{
 		return this.Hand.IsSwitching;
 	}
 
-	// Token: 0x06002D7D RID: 11645 RVA: 0x00122CC3 File Offset: 0x00120EC3
+	// Token: 0x06002D90 RID: 11664 RVA: 0x001230A3 File Offset: 0x001212A3
 	public int GetFocusedItemIdx()
 	{
 		return this.FocusedSlot;
 	}
 
-	// Token: 0x06002D7E RID: 11646 RVA: 0x00122CCB File Offset: 0x00120ECB
+	// Token: 0x06002D91 RID: 11665 RVA: 0x001230AB File Offset: 0x001212AB
 	public int SetFocusedItemIdx(int _idx)
 	{
 		this.FocusedSlot = _idx;
 		return _idx;
 	}
 
-	// Token: 0x06002D7F RID: 11647 RVA: 0x00122CD5 File Offset: 0x00120ED5
+	// Token: 0x06002D92 RID: 11666 RVA: 0x001230B5 File Offset: 0x001212B5
 	public bool IsHoldingItemActionRunning()
 	{
 		return this.Hand.IsActionRunning();
 	}
 
-	// Token: 0x06002D80 RID: 11648 RVA: 0x00122CE2 File Offset: 0x00120EE2
+	// Token: 0x06002D93 RID: 11667 RVA: 0x001230C2 File Offset: 0x001212C2
 	public void SetHoldingItemIdxNoHolsterTime(int _inventoryIdx)
 	{
 		this.Hand.SelectSlot(_inventoryIdx, false);
 	}
 
-	// Token: 0x06002D81 RID: 11649 RVA: 0x00122CF1 File Offset: 0x00120EF1
+	// Token: 0x06002D94 RID: 11668 RVA: 0x001230D1 File Offset: 0x001212D1
 	public void SetHoldingItemIdx(int _inventoryIdx)
 	{
 		this.Hand.SelectSlot(_inventoryIdx, true);
 	}
 
-	// Token: 0x06002D82 RID: 11650 RVA: 0x00122D00 File Offset: 0x00120F00
+	// Token: 0x06002D95 RID: 11669 RVA: 0x001230E0 File Offset: 0x001212E0
 	public void ReconcileHeldItem()
 	{
 		this.Hand.Reconcile();
 	}
 
-	// Token: 0x06002D83 RID: 11651 RVA: 0x00122D0D File Offset: 0x00120F0D
+	// Token: 0x06002D96 RID: 11670 RVA: 0x001230ED File Offset: 0x001212ED
 	public Transform GetHoldingItemTransform()
 	{
 		return this.Hand.ModelTransform;
 	}
 
-	// Token: 0x06002D84 RID: 11652 RVA: 0x00122D1A File Offset: 0x00120F1A
+	// Token: 0x06002D97 RID: 11671 RVA: 0x001230FA File Offset: 0x001212FA
 	public int GetBestQuickSwapSlot()
 	{
 		return this.Hand.GetBestQuickSwapSlot();
 	}
 
-	// Token: 0x06002D85 RID: 11653 RVA: 0x00122D27 File Offset: 0x00120F27
+	// Token: 0x06002D98 RID: 11672 RVA: 0x00123107 File Offset: 0x00121307
 	public void Execute(int _actionIdx, bool _bReleased, PlayerActionsLocal _playerActions = null)
 	{
 		this.Hand.Execute(_actionIdx, _bReleased, _playerActions);
 	}
 
-	// Token: 0x06002D86 RID: 11654 RVA: 0x00122D37 File Offset: 0x00120F37
+	// Token: 0x06002D99 RID: 11673 RVA: 0x00123117 File Offset: 0x00121317
 	public void ReleaseAll(PlayerActionsLocal _playerActions = null)
 	{
 		this.Hand.ReleaseAll(_playerActions);
 	}
 
-	// Token: 0x06002D87 RID: 11655 RVA: 0x00122D45 File Offset: 0x00120F45
+	// Token: 0x06002D9A RID: 11674 RVA: 0x00123125 File Offset: 0x00121325
 	public bool IsHUDDisabled()
 	{
 		return this.Hand.IsHUDDisabled();
 	}
 
-	// Token: 0x06002D88 RID: 11656 RVA: 0x00122D52 File Offset: 0x00120F52
+	// Token: 0x06002D9B RID: 11675 RVA: 0x00123132 File Offset: 0x00121332
 	public string CanInteract()
 	{
 		return this.Hand.CanInteract();
 	}
 
-	// Token: 0x06002D89 RID: 11657 RVA: 0x00122D5F File Offset: 0x00120F5F
+	// Token: 0x06002D9C RID: 11676 RVA: 0x0012313F File Offset: 0x0012133F
 	public void Interact()
 	{
 		this.Hand.Interact();
 	}
 
-	// Token: 0x06002D8A RID: 11658 RVA: 0x00122D6C File Offset: 0x00120F6C
+	// Token: 0x06002D9D RID: 11677 RVA: 0x0012314C File Offset: 0x0012134C
 	public bool IsHoldingGun()
 	{
 		return this.holdingItem != null && this.holdingItem.IsGun();
 	}
 
-	// Token: 0x06002D8B RID: 11659 RVA: 0x00122D83 File Offset: 0x00120F83
+	// Token: 0x06002D9E RID: 11678 RVA: 0x00123163 File Offset: 0x00121363
 	public bool IsHoldingDynamicMelee()
 	{
 		return this.holdingItem != null && this.holdingItem.IsDynamicMelee();
 	}
 
-	// Token: 0x06002D8C RID: 11660 RVA: 0x00122D9A File Offset: 0x00120F9A
+	// Token: 0x06002D9F RID: 11679 RVA: 0x0012317A File Offset: 0x0012137A
 	public bool IsHoldingBlock()
 	{
 		return this.holdingItem != null && this.holdingItem.IsBlock();
 	}
 
-	// Token: 0x06002D8D RID: 11661 RVA: 0x00122DB1 File Offset: 0x00120FB1
+	// Token: 0x06002DA0 RID: 11680 RVA: 0x00123191 File Offset: 0x00121391
 	public ItemAction GetHoldingPrimary()
 	{
 		return this.holdingItem.Actions[0];
 	}
 
-	// Token: 0x06002D8E RID: 11662 RVA: 0x00122DC0 File Offset: 0x00120FC0
+	// Token: 0x06002DA1 RID: 11681 RVA: 0x001231A0 File Offset: 0x001213A0
 	public ItemAction GetHoldingSecondary()
 	{
 		return this.holdingItem.Actions[1];
 	}
 
-	// Token: 0x06002D8F RID: 11663 RVA: 0x00122DCF File Offset: 0x00120FCF
+	// Token: 0x06002DA2 RID: 11682 RVA: 0x001231AF File Offset: 0x001213AF
 	public ItemActionAttack GetHoldingGun()
 	{
 		return this.holdingItem.Actions[0] as ItemActionAttack;
 	}
 
-	// Token: 0x06002D90 RID: 11664 RVA: 0x00122DE3 File Offset: 0x00120FE3
+	// Token: 0x06002DA3 RID: 11683 RVA: 0x001231C3 File Offset: 0x001213C3
 	public ItemActionDynamic GetHoldingDynamicMelee()
 	{
 		return this.holdingItem.Actions[0] as ItemActionDynamic;
 	}
 
-	// Token: 0x06002D91 RID: 11665 RVA: 0x00122DF7 File Offset: 0x00120FF7
+	// Token: 0x06002DA4 RID: 11684 RVA: 0x001231D7 File Offset: 0x001213D7
 	public ItemClassBlock GetHoldingBlock()
 	{
 		return this.holdingItem as ItemClassBlock;
 	}
 
-	// Token: 0x06002D92 RID: 11666 RVA: 0x00122E04 File Offset: 0x00121004
+	// Token: 0x06002DA5 RID: 11685 RVA: 0x001231E4 File Offset: 0x001213E4
 	public int GetItemCount(ItemValue _itemValue, bool _bConsiderTexture = false, int _seed = -1, int _meta = -1, bool _ignoreModdedItems = true)
 	{
 		int num = 0;
@@ -643,7 +704,7 @@ public sealed class Inventory : InventoryBase
 		return num;
 	}
 
-	// Token: 0x06002D93 RID: 11667 RVA: 0x00122EB0 File Offset: 0x001210B0
+	// Token: 0x06002DA6 RID: 11686 RVA: 0x00123290 File Offset: 0x00121490
 	public int GetItemCount(FastTags<TagGroup.Global> itemTags, int _seed = -1, int _meta = -1, bool _ignoreModdedItems = true)
 	{
 		int num = 0;
@@ -658,20 +719,20 @@ public sealed class Inventory : InventoryBase
 		return num;
 	}
 
-	// Token: 0x06002D94 RID: 11668 RVA: 0x00122F5C File Offset: 0x0012115C
+	// Token: 0x06002DA7 RID: 11687 RVA: 0x0012333C File Offset: 0x0012153C
 	public override bool AddItem(ItemStack _itemStack)
 	{
 		int num;
 		return this.AddItem(_itemStack, out num);
 	}
 
-	// Token: 0x06002D95 RID: 11669 RVA: 0x00122F72 File Offset: 0x00121172
+	// Token: 0x06002DA8 RID: 11688 RVA: 0x00123352 File Offset: 0x00121552
 	public bool AddItem(ItemStack _itemStack, out int _slot)
 	{
 		return this.AddItem(_itemStack, 0, this.Length, out _slot);
 	}
 
-	// Token: 0x06002D96 RID: 11670 RVA: 0x00122F84 File Offset: 0x00121184
+	// Token: 0x06002DA9 RID: 11689 RVA: 0x00123364 File Offset: 0x00121564
 	public bool AddItem(ItemStack _itemStack, int _startSlot, int _slotCount, out int _slot)
 	{
 		if (!_itemStack.CanMoveTo(XUiC_ItemStack.StackLocationTypes.ToolBelt, -1))
@@ -708,7 +769,7 @@ public sealed class Inventory : InventoryBase
 		return false;
 	}
 
-	// Token: 0x06002D97 RID: 11671 RVA: 0x00123070 File Offset: 0x00121270
+	// Token: 0x06002DAA RID: 11690 RVA: 0x00123450 File Offset: 0x00121650
 	public bool ReturnItem(ItemStack _itemStack)
 	{
 		for (int i = 0; i < this.Length; i++)
@@ -726,7 +787,7 @@ public sealed class Inventory : InventoryBase
 		return false;
 	}
 
-	// Token: 0x06002D98 RID: 11672 RVA: 0x001230C0 File Offset: 0x001212C0
+	// Token: 0x06002DAB RID: 11691 RVA: 0x001234A0 File Offset: 0x001216A0
 	public bool AddItemAtSlot(ItemStack _itemStack, int _slot)
 	{
 		bool flag = false;
@@ -750,7 +811,7 @@ public sealed class Inventory : InventoryBase
 		return flag;
 	}
 
-	// Token: 0x06002D99 RID: 11673 RVA: 0x00123164 File Offset: 0x00121364
+	// Token: 0x06002DAC RID: 11692 RVA: 0x00123544 File Offset: 0x00121744
 	public int DecItem(ItemValue _itemValue, int _count, bool _ignoreModdedItems = false, IList<ItemStack> _removedItems = null)
 	{
 		int num = _count;
@@ -784,20 +845,28 @@ public sealed class Inventory : InventoryBase
 		return num - _count;
 	}
 
-	// Token: 0x06002D9A RID: 11674 RVA: 0x00123260 File Offset: 0x00121460
+	// Token: 0x06002DAD RID: 11693 RVA: 0x00123640 File Offset: 0x00121840
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void clearSlotByIndex(int _idx)
 	{
+		ToolBeltUsageEventData.ChangeTypes? toolBeltChangeType = this.ToolBeltChangeType;
+		ToolBeltUsageEventData.ChangeTypes changeTypes = this.ToolBeltChangeType.GetValueOrDefault();
+		if (this.ToolBeltChangeType == null)
+		{
+			changeTypes = ToolBeltUsageEventData.ChangeTypes.RemovedConsumedStack;
+			this.ToolBeltChangeType = new ToolBeltUsageEventData.ChangeTypes?(changeTypes);
+		}
 		this.SetStackAt(_idx, ItemStack.Empty);
+		this.ToolBeltChangeType = toolBeltChangeType;
 	}
 
-	// Token: 0x06002D9B RID: 11675 RVA: 0x0012326E File Offset: 0x0012146E
+	// Token: 0x06002DAE RID: 11694 RVA: 0x0012368E File Offset: 0x0012188E
 	public void SetItem(int _idx, ItemStack _itemStack)
 	{
 		this.SetItem(_idx, _itemStack.itemValue, _itemStack.count);
 	}
 
-	// Token: 0x06002D9C RID: 11676 RVA: 0x00123284 File Offset: 0x00121484
+	// Token: 0x06002DAF RID: 11695 RVA: 0x001236A4 File Offset: 0x001218A4
 	public void SetItem(int _idx, ItemValue _itemValue, int _count)
 	{
 		if ((ulong)_idx >= (ulong)((long)this.Length))
@@ -816,7 +885,7 @@ public sealed class Inventory : InventoryBase
 		this.SetStackAt(_idx, new ItemStack(_itemValue, _count));
 	}
 
-	// Token: 0x06002D9D RID: 11677 RVA: 0x001232F4 File Offset: 0x001214F4
+	// Token: 0x06002DB0 RID: 11696 RVA: 0x00123714 File Offset: 0x00121914
 	public void FireEvent(MinEventTypes _eventType, MinEventParams _eventParms)
 	{
 		ItemValue itemValue = _eventParms.ItemValue;
@@ -827,13 +896,13 @@ public sealed class Inventory : InventoryBase
 		itemValue.FireEvent(_eventType, _eventParms);
 	}
 
-	// Token: 0x06002D9E RID: 11678 RVA: 0x00122C3C File Offset: 0x00120E3C
+	// Token: 0x06002DB1 RID: 11697 RVA: 0x0012301C File Offset: 0x0012121C
 	public ItemStack GetItem(int _idx)
 	{
 		return this.GetStackAt(_idx);
 	}
 
-	// Token: 0x06002D9F RID: 11679 RVA: 0x0012331C File Offset: 0x0012151C
+	// Token: 0x06002DB2 RID: 11698 RVA: 0x0012373C File Offset: 0x0012193C
 	public bool DecHoldingItem(int _count)
 	{
 		if (this.Hand.UsingBareHand())
@@ -844,6 +913,15 @@ public sealed class Inventory : InventoryBase
 		int num = (this.holdingItem.CanStack() ? Utils.FastMin(_count, itemStack.count) : itemStack.count);
 		if (itemStack.count - num <= 0)
 		{
+			ToolBeltUsageEventData.ChangeTypes? toolBeltChangeType = this.ToolBeltChangeType;
+			ToolBeltUsageEventData.ChangeTypes changeTypes = this.ToolBeltChangeType.GetValueOrDefault();
+			if (this.ToolBeltChangeType == null)
+			{
+				changeTypes = ToolBeltUsageEventData.ChangeTypes.RemovedConsumedStack;
+				this.ToolBeltChangeType = new ToolBeltUsageEventData.ChangeTypes?(changeTypes);
+			}
+			this.LogToolBeltUsageEvent(null, itemStack.itemValue, this.holdingItemData.slotIdx, 0);
+			this.ToolBeltChangeType = toolBeltChangeType;
 			itemStack.Clear();
 		}
 		else
@@ -858,7 +936,7 @@ public sealed class Inventory : InventoryBase
 		return true;
 	}
 
-	// Token: 0x06002DA0 RID: 11680 RVA: 0x001233AC File Offset: 0x001215AC
+	// Token: 0x06002DB3 RID: 11699 RVA: 0x0012381C File Offset: 0x00121A1C
 	public float GetLightLevel()
 	{
 		float num = 0f;
@@ -889,13 +967,13 @@ public sealed class Inventory : InventoryBase
 		return Mathf.Clamp01(num);
 	}
 
-	// Token: 0x06002DA1 RID: 11681 RVA: 0x00123476 File Offset: 0x00121676
+	// Token: 0x06002DB4 RID: 11700 RVA: 0x001238E6 File Offset: 0x00121AE6
 	public IEnumerator SimulateActionExecution(int _actionIdx, ItemStackGrid _sourceGrid, int _sourceIdx)
 	{
 		return this.Hand.SimulateActionExecution(_actionIdx, _sourceGrid, _sourceIdx);
 	}
 
-	// Token: 0x06002DA2 RID: 11682 RVA: 0x00123488 File Offset: 0x00121688
+	// Token: 0x06002DB5 RID: 11701 RVA: 0x001238F8 File Offset: 0x00121AF8
 	public bool CanStack(ItemStack _itemStack)
 	{
 		for (int i = 0; i < this.Length; i++)
@@ -908,7 +986,7 @@ public sealed class Inventory : InventoryBase
 		return false;
 	}
 
-	// Token: 0x06002DA3 RID: 11683 RVA: 0x001234D4 File Offset: 0x001216D4
+	// Token: 0x06002DB6 RID: 11702 RVA: 0x00123944 File Offset: 0x00121B44
 	public bool CanStackNoEmpty(ItemStack _itemStack)
 	{
 		for (int i = 0; i < this.Length; i++)
@@ -922,7 +1000,7 @@ public sealed class Inventory : InventoryBase
 		return false;
 	}
 
-	// Token: 0x06002DA4 RID: 11684 RVA: 0x00123508 File Offset: 0x00121708
+	// Token: 0x06002DB7 RID: 11703 RVA: 0x00123978 File Offset: 0x00121B78
 	[return: TupleElementNames(new string[] { "anyMoved", "allMoved" })]
 	public override ValueTuple<bool, bool> TryStackItem(int startIndex, ItemStack _itemStack)
 	{
@@ -950,7 +1028,7 @@ public sealed class Inventory : InventoryBase
 		return new ValueTuple<bool, bool>(flag, flag2);
 	}
 
-	// Token: 0x06002DA5 RID: 11685 RVA: 0x001235BC File Offset: 0x001217BC
+	// Token: 0x06002DB8 RID: 11704 RVA: 0x00123A2C File Offset: 0x00121C2C
 	public bool CanTakeItem(ItemStack _itemStack)
 	{
 		for (int i = 0; i < this.Length; i++)
@@ -968,14 +1046,14 @@ public sealed class Inventory : InventoryBase
 		return false;
 	}
 
-	// Token: 0x06002DA6 RID: 11686 RVA: 0x001235FE File Offset: 0x001217FE
+	// Token: 0x06002DB9 RID: 11705 RVA: 0x00123A6E File Offset: 0x00121C6E
 	public void Cleanup()
 	{
 		this.ItemGrid.SlotChanged -= this.OnSlotChanged;
 		this.entity = null;
 	}
 
-	// Token: 0x06002DA7 RID: 11687 RVA: 0x00123620 File Offset: 0x00121820
+	// Token: 0x06002DBA RID: 11706 RVA: 0x00123A90 File Offset: 0x00121C90
 	public override void PerformActionOnSlots(Action<ItemStack> _action)
 	{
 		for (int i = 0; i < this.Length; i++)
@@ -984,33 +1062,42 @@ public sealed class Inventory : InventoryBase
 		}
 	}
 
-	// Token: 0x06002DA8 RID: 11688 RVA: 0x0012364B File Offset: 0x0012184B
+	// Token: 0x06002DBB RID: 11707 RVA: 0x00123ABB File Offset: 0x00121CBB
 	public override bool HasItem(ItemValue _item)
 	{
 		return this.GetItemCount(_item, false, -1, -1, true) > 0;
 	}
 
-	// Token: 0x06002DA9 RID: 11689 RVA: 0x0012365B File Offset: 0x0012185B
+	// Token: 0x06002DBC RID: 11708 RVA: 0x00123ACB File Offset: 0x00121CCB
 	public bool CanMoveToSlot(ItemStack _itemStack, int _slotIdx)
 	{
 		return _itemStack.itemValue.ItemClass == null || _itemStack.itemValue.ItemClass.CanMoveToSlot(XUiC_ItemStack.StackLocationTypes.Backpack, _slotIdx);
 	}
 
-	// Token: 0x040023AC RID: 9132
+	// Token: 0x040023B1 RID: 9137
 	public const byte Version = 1;
 
-	// Token: 0x040023AD RID: 9133
+	// Token: 0x040023B2 RID: 9138
 	public EntityAlive entity;
 
-	// Token: 0x040023AF RID: 9135
+	// Token: 0x040023B4 RID: 9140
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly int[] preferredItemTypes;
 
-	// Token: 0x040023B0 RID: 9136
+	// Token: 0x040023B5 RID: 9141
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isReading;
 
-	// Token: 0x040023B5 RID: 9141
+	// Token: 0x040023BA RID: 9146
+	public ToolBeltUsageEventData.ChangeTypes? ToolBeltChangeType;
+
+	// Token: 0x040023BB RID: 9147
+	public bool SuppressToolBeltUsageLog;
+
+	// Token: 0x040023BC RID: 9148
+	public ItemValue ToolBeltPreviousItem;
+
+	// Token: 0x040023BD RID: 9149
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<ItemValue> activatables = new List<ItemValue>();
 }

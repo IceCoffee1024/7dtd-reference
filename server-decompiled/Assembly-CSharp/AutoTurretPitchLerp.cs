@@ -2,16 +2,16 @@
 using System.Globalization;
 using UnityEngine;
 
-// Token: 0x020003D1 RID: 977
+// Token: 0x020003D0 RID: 976
 public class AutoTurretPitchLerp : MonoBehaviour
 {
-	// Token: 0x17000383 RID: 899
-	// (get) Token: 0x06001D51 RID: 7505 RVA: 0x000B14F2 File Offset: 0x000AF6F2
-	// (set) Token: 0x06001D52 RID: 7506 RVA: 0x000B14FA File Offset: 0x000AF6FA
+	// Token: 0x17000382 RID: 898
+	// (get) Token: 0x06001D5B RID: 7515 RVA: 0x000B15F6 File Offset: 0x000AF7F6
+	// (set) Token: 0x06001D5C RID: 7516 RVA: 0x000B15FE File Offset: 0x000AF7FE
 	public float Pitch { get; set; }
 
-	// Token: 0x17000384 RID: 900
-	// (get) Token: 0x06001D53 RID: 7507 RVA: 0x000B1504 File Offset: 0x000AF704
+	// Token: 0x17000383 RID: 899
+	// (get) Token: 0x06001D5D RID: 7517 RVA: 0x000B1608 File Offset: 0x000AF808
 	public float CurrentPitch
 	{
 		get
@@ -20,16 +20,16 @@ public class AutoTurretPitchLerp : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17000385 RID: 901
-	// (get) Token: 0x06001D54 RID: 7508 RVA: 0x000B1535 File Offset: 0x000AF735
-	// (set) Token: 0x06001D55 RID: 7509 RVA: 0x000B153D File Offset: 0x000AF73D
+	// Token: 0x17000384 RID: 900
+	// (get) Token: 0x06001D5E RID: 7518 RVA: 0x000B1639 File Offset: 0x000AF839
+	// (set) Token: 0x06001D5F RID: 7519 RVA: 0x000B1641 File Offset: 0x000AF841
 	public bool IsTurning
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x06001D56 RID: 7510 RVA: 0x000B1546 File Offset: 0x000AF746
+	// Token: 0x06001D60 RID: 7520 RVA: 0x000B164A File Offset: 0x000AF84A
 	public void Init(DynamicProperties _properties)
 	{
 		if (_properties.Values.ContainsKey("TurnSpeed"))
@@ -38,20 +38,20 @@ public class AutoTurretPitchLerp : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06001D57 RID: 7511 RVA: 0x000B157C File Offset: 0x000AF77C
+	// Token: 0x06001D61 RID: 7521 RVA: 0x000B1680 File Offset: 0x000AF880
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Awake()
 	{
 		this.myTransform = base.transform;
 	}
 
-	// Token: 0x06001D58 RID: 7512 RVA: 0x000B158A File Offset: 0x000AF78A
+	// Token: 0x06001D62 RID: 7522 RVA: 0x000B168E File Offset: 0x000AF88E
 	public void SetPitch()
 	{
 		this.myTransform.localRotation = Quaternion.Euler(this.BaseRotation.x + this.Pitch, this.BaseRotation.y, this.BaseRotation.z);
 	}
 
-	// Token: 0x06001D59 RID: 7513 RVA: 0x000B15C4 File Offset: 0x000AF7C4
+	// Token: 0x06001D63 RID: 7523 RVA: 0x000B16C8 File Offset: 0x000AF8C8
 	public void UpdatePitch()
 	{
 		int num = (int)(this.myTransform.localRotation.eulerAngles.x * 1000f);
@@ -59,18 +59,18 @@ public class AutoTurretPitchLerp : MonoBehaviour
 		this.IsTurning = (int)(this.myTransform.localRotation.eulerAngles.x * 1000f) != num;
 	}
 
-	// Token: 0x04001353 RID: 4947
+	// Token: 0x04001356 RID: 4950
 	public Vector3 BaseRotation = Vector3.zero;
 
-	// Token: 0x04001355 RID: 4949
+	// Token: 0x04001358 RID: 4952
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float degreesPerSecond = 11.25f;
 
-	// Token: 0x04001356 RID: 4950
+	// Token: 0x04001359 RID: 4953
 	public bool IdleScan;
 
-	// Token: 0x04001357 RID: 4951
+	// Token: 0x0400135A RID: 4954
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Transform myTransform;

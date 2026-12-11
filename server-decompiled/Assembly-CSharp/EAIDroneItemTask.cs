@@ -4,17 +4,17 @@ using GamePath;
 using RaycastPathing;
 using UnityEngine;
 
-// Token: 0x02000440 RID: 1088
+// Token: 0x0200043F RID: 1087
 public class EAIDroneItemTask : EAIItemTask
 {
-	// Token: 0x06002136 RID: 8502 RVA: 0x000C8C63 File Offset: 0x000C6E63
+	// Token: 0x06002140 RID: 8512 RVA: 0x000C8D57 File Offset: 0x000C6F57
 	public override void Init(EntityAlive _theEntity)
 	{
 		base.Init(_theEntity);
 		this.drone = _theEntity as EntityDrone;
 	}
 
-	// Token: 0x06002137 RID: 8503 RVA: 0x000C8C78 File Offset: 0x000C6E78
+	// Token: 0x06002141 RID: 8513 RVA: 0x000C8D6C File Offset: 0x000C6F6C
 	public override void SetData(Dictionary<string, string> data)
 	{
 		base.SetData(data);
@@ -25,19 +25,19 @@ public class EAIDroneItemTask : EAIItemTask
 		base.GetData(data, "fleeDist", ref this.fleeDist);
 	}
 
-	// Token: 0x06002138 RID: 8504 RVA: 0x000C8CE0 File Offset: 0x000C6EE0
+	// Token: 0x06002142 RID: 8514 RVA: 0x000C8DD4 File Offset: 0x000C6FD4
 	public override bool CanExecute()
 	{
 		return this.drone && PathFinderThread.Instance != null && base.CanExecute();
 	}
 
-	// Token: 0x06002139 RID: 8505 RVA: 0x000C8D00 File Offset: 0x000C6F00
+	// Token: 0x06002143 RID: 8515 RVA: 0x000C8DF4 File Offset: 0x000C6FF4
 	public override bool Continue()
 	{
 		return this.drone && base.Continue();
 	}
 
-	// Token: 0x0600213A RID: 8506 RVA: 0x000C8D18 File Offset: 0x000C6F18
+	// Token: 0x06002144 RID: 8516 RVA: 0x000C8E0C File Offset: 0x000C700C
 	public override void Update()
 	{
 		if (!this.drone)
@@ -71,13 +71,13 @@ public class EAIDroneItemTask : EAIItemTask
 		}
 	}
 
-	// Token: 0x0600213B RID: 8507 RVA: 0x000C8DCF File Offset: 0x000C6FCF
+	// Token: 0x06002145 RID: 8517 RVA: 0x000C8EC3 File Offset: 0x000C70C3
 	public override void Reset()
 	{
 		base.Reset();
 	}
 
-	// Token: 0x0600213C RID: 8508 RVA: 0x000C8DD7 File Offset: 0x000C6FD7
+	// Token: 0x06002146 RID: 8518 RVA: 0x000C8ECB File Offset: 0x000C70CB
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnAttackEnter()
 	{
@@ -85,14 +85,14 @@ public class EAIDroneItemTask : EAIItemTask
 		this.drone.GetInstalledWeapon(this.ItemKey).PlayBark();
 	}
 
-	// Token: 0x0600213D RID: 8509 RVA: 0x000C8DFB File Offset: 0x000C6FFB
+	// Token: 0x06002147 RID: 8519 RVA: 0x000C8EEF File Offset: 0x000C70EF
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnAttackAction()
 	{
 		this.attackExitTimer = this.attackExitTime;
 	}
 
-	// Token: 0x0600213E RID: 8510 RVA: 0x000C8E0C File Offset: 0x000C700C
+	// Token: 0x06002148 RID: 8520 RVA: 0x000C8F00 File Offset: 0x000C7100
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnAttackExit()
 	{
@@ -106,28 +106,28 @@ public class EAIDroneItemTask : EAIItemTask
 		this.drone.SetState((this.drone.OrderState == EntityDrone.Orders.Stay) ? EntityDrone.State.Sentry : EntityDrone.State.Idle, true);
 	}
 
-	// Token: 0x0600213F RID: 8511 RVA: 0x000C8E80 File Offset: 0x000C7080
+	// Token: 0x06002149 RID: 8521 RVA: 0x000C8F74 File Offset: 0x000C7174
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool GetPath(Vector3 seekPos, float seekDist, float pointRadius, bool debugDraw = false, float duration = 0f)
 	{
 		return EntityDrone.GetPath(this.currentPath, this.drone, this.drone.position, seekPos, this.drone.SpeedFlying, this, seekDist, pointRadius, debugDraw, duration);
 	}
 
-	// Token: 0x06002140 RID: 8512 RVA: 0x000C8EC1 File Offset: 0x000C70C1
+	// Token: 0x0600214A RID: 8522 RVA: 0x000C8FB5 File Offset: 0x000C71B5
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Vector3[] GetGroupPositions(EntityAlive target, float dist, bool debugDraw = false, float duration = 0f)
 	{
 		return EntityDrone.GetGroupPositions(target, dist, debugDraw, duration);
 	}
 
-	// Token: 0x06002141 RID: 8513 RVA: 0x000C8ECD File Offset: 0x000C70CD
+	// Token: 0x0600214B RID: 8523 RVA: 0x000C8FC1 File Offset: 0x000C71C1
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool IsPositionBlocked(Vector3 start, Vector3 end, int layerMask = 1073807360, bool debugDraw = false, float duration = 0f)
 	{
 		return EntityDrone.IsPositionBlocked(start, end, layerMask, debugDraw, 0f);
 	}
 
-	// Token: 0x06002142 RID: 8514 RVA: 0x000C8EDE File Offset: 0x000C70DE
+	// Token: 0x0600214C RID: 8524 RVA: 0x000C8FD2 File Offset: 0x000C71D2
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void ClearPath()
 	{
@@ -135,7 +135,7 @@ public class EAIDroneItemTask : EAIItemTask
 		this.drone.OnPathInterupted();
 	}
 
-	// Token: 0x06002143 RID: 8515 RVA: 0x000C8EF8 File Offset: 0x000C70F8
+	// Token: 0x0600214D RID: 8525 RVA: 0x000C8FEC File Offset: 0x000C71EC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void FollowPlannedPath(float speed, float pointRadius = 0.1f, bool debugDraw = false, float duration = 0f)
 	{
@@ -168,7 +168,7 @@ public class EAIDroneItemTask : EAIItemTask
 		}
 	}
 
-	// Token: 0x06002144 RID: 8516 RVA: 0x000C9040 File Offset: 0x000C7240
+	// Token: 0x0600214E RID: 8526 RVA: 0x000C9134 File Offset: 0x000C7334
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool DoMoveIntoAtkPos(EntityAlive avaliableTarget, float seekDist, Vector3 seekForward, float pointRadius, bool debugDraw = false, float duration = 0f)
 	{
@@ -220,7 +220,7 @@ public class EAIDroneItemTask : EAIItemTask
 		return false;
 	}
 
-	// Token: 0x06002145 RID: 8517 RVA: 0x000C922C File Offset: 0x000C742C
+	// Token: 0x0600214F RID: 8527 RVA: 0x000C9320 File Offset: 0x000C7520
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool DoFleeFromTargetEntity(EntityAlive avaliableTarget, float seekDist, float pointRadius, bool debugDraw = false, float duration = 0f)
 	{
@@ -261,55 +261,55 @@ public class EAIDroneItemTask : EAIItemTask
 		return false;
 	}
 
-	// Token: 0x040016DD RID: 5853
+	// Token: 0x040016E0 RID: 5856
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public EntityDrone drone;
 
-	// Token: 0x040016DE RID: 5854
+	// Token: 0x040016E1 RID: 5857
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public List<Vector3> currentPath = new List<Vector3>();
 
-	// Token: 0x040016DF RID: 5855
+	// Token: 0x040016E2 RID: 5858
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Vector3 currentPathTarget;
 
-	// Token: 0x040016E0 RID: 5856
+	// Token: 0x040016E3 RID: 5859
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Vector3 currentPathDest;
 
-	// Token: 0x040016E1 RID: 5857
+	// Token: 0x040016E4 RID: 5860
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool weaponDischarged;
 
-	// Token: 0x040016E2 RID: 5858
+	// Token: 0x040016E5 RID: 5861
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float attackEnterTime;
 
-	// Token: 0x040016E3 RID: 5859
+	// Token: 0x040016E6 RID: 5862
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float actionTime;
 
-	// Token: 0x040016E4 RID: 5860
+	// Token: 0x040016E7 RID: 5863
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float attackExitTime;
 
-	// Token: 0x040016E5 RID: 5861
+	// Token: 0x040016E8 RID: 5864
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float attackEnterTimer;
 
-	// Token: 0x040016E6 RID: 5862
+	// Token: 0x040016E9 RID: 5865
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float actionTimer;
 
-	// Token: 0x040016E7 RID: 5863
+	// Token: 0x040016EA RID: 5866
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float attackExitTimer;
 
-	// Token: 0x040016E8 RID: 5864
+	// Token: 0x040016EB RID: 5867
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float fleeDist;
 
-	// Token: 0x040016E9 RID: 5865
+	// Token: 0x040016EC RID: 5868
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityDrone.PathTracker pathTracker = new EntityDrone.PathTracker();
 }

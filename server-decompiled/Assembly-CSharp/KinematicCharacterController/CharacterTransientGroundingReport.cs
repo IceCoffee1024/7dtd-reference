@@ -3,10 +3,10 @@ using UnityEngine;
 
 namespace KinematicCharacterController
 {
-	// Token: 0x02001DB8 RID: 7608
+	// Token: 0x02001DDE RID: 7646
 	public struct CharacterTransientGroundingReport
 	{
-		// Token: 0x0600E05E RID: 57438 RVA: 0x004FE3D0 File Offset: 0x004FC5D0
+		// Token: 0x0600E13F RID: 57663 RVA: 0x00502FC8 File Offset: 0x005011C8
 		public void CopyFrom(CharacterGroundingReport groundingReport)
 		{
 			this.FoundAnyGround = groundingReport.FoundAnyGround;
@@ -17,22 +17,22 @@ namespace KinematicCharacterController
 			this.OuterGroundNormal = groundingReport.OuterGroundNormal;
 		}
 
-		// Token: 0x0400A9CB RID: 43467
+		// Token: 0x0400AA6B RID: 43627
 		public bool FoundAnyGround;
 
-		// Token: 0x0400A9CC RID: 43468
+		// Token: 0x0400AA6C RID: 43628
 		public bool IsStableOnGround;
 
-		// Token: 0x0400A9CD RID: 43469
+		// Token: 0x0400AA6D RID: 43629
 		public bool SnappingPrevented;
 
-		// Token: 0x0400A9CE RID: 43470
+		// Token: 0x0400AA6E RID: 43630
 		public Vector3 GroundNormal;
 
-		// Token: 0x0400A9CF RID: 43471
+		// Token: 0x0400AA6F RID: 43631
 		public Vector3 InnerGroundNormal;
 
-		// Token: 0x0400A9D0 RID: 43472
+		// Token: 0x0400AA70 RID: 43632
 		public Vector3 OuterGroundNormal;
 	}
 }

@@ -3,56 +3,56 @@ using MusicUtils.Enums;
 
 namespace DynamicMusic
 {
-	// Token: 0x02001A80 RID: 6784
+	// Token: 0x02001A92 RID: 6802
 	public abstract class AbstractDayTimeTracker : AbstractFilter, IFilter<SectionType>
 	{
-		// Token: 0x0600CD92 RID: 52626
+		// Token: 0x0600CE02 RID: 52738
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public abstract int GetCurrentDay();
 
-		// Token: 0x0600CD93 RID: 52627
+		// Token: 0x0600CE03 RID: 52739
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public abstract float GetCurrentTime();
 
-		// Token: 0x0600CD94 RID: 52628 RVA: 0x004ADCFB File Offset: 0x004ABEFB
+		// Token: 0x0600CE04 RID: 52740 RVA: 0x004B1033 File Offset: 0x004AF233
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public AbstractDayTimeTracker()
 		{
 		}
 
-		// Token: 0x04009C3B RID: 39995
+		// Token: 0x04009CA6 RID: 40102
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public AbstractDayTimeTracker.DayPeriodType dayPeriod;
 
-		// Token: 0x04009C3C RID: 39996
+		// Token: 0x04009CA7 RID: 40103
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public int currentDay;
 
-		// Token: 0x04009C3D RID: 39997
+		// Token: 0x04009CA8 RID: 40104
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float currentTime;
 
-		// Token: 0x04009C3E RID: 39998
+		// Token: 0x04009CA9 RID: 40105
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float dawnTime;
 
-		// Token: 0x04009C3F RID: 39999
+		// Token: 0x04009CAA RID: 40106
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float duskTime;
 
-		// Token: 0x02001A81 RID: 6785
+		// Token: 0x02001A93 RID: 6803
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public enum DayPeriodType : byte
 		{
-			// Token: 0x04009C41 RID: 40001
+			// Token: 0x04009CAC RID: 40108
 			Morning,
-			// Token: 0x04009C42 RID: 40002
+			// Token: 0x04009CAD RID: 40109
 			Day,
-			// Token: 0x04009C43 RID: 40003
+			// Token: 0x04009CAE RID: 40110
 			Night,
-			// Token: 0x04009C44 RID: 40004
+			// Token: 0x04009CAF RID: 40111
 			Dusk,
-			// Token: 0x04009C45 RID: 40005
+			// Token: 0x04009CB0 RID: 40112
 			Dawn
 		}
 	}

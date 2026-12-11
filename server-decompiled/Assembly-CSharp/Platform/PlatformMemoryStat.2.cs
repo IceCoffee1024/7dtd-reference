@@ -4,10 +4,10 @@ using System.Text;
 
 namespace Platform
 {
-	// Token: 0x02001BEA RID: 7146
+	// Token: 0x02001BFC RID: 7164
 	public static class PlatformMemoryStat
 	{
-		// Token: 0x0600D545 RID: 54597 RVA: 0x004CF571 File Offset: 0x004CD771
+		// Token: 0x0600D5B6 RID: 54710 RVA: 0x004D29ED File Offset: 0x004D0BED
 		public static IPlatformMemoryStat<T> Create<T>(string name)
 		{
 			IPlatformMemoryStat<T> platformMemoryStat = PlatformMemoryStat<T>.Create(name);
@@ -15,7 +15,7 @@ namespace Platform
 			return platformMemoryStat;
 		}
 
-		// Token: 0x0600D546 RID: 54598 RVA: 0x004CF58B File Offset: 0x004CD78B
+		// Token: 0x0600D5B7 RID: 54711 RVA: 0x004D2A07 File Offset: 0x004D0C07
 		public static IPlatformMemoryStat<long> CreateBytes(string name)
 		{
 			IPlatformMemoryStat<long> platformMemoryStat = PlatformMemoryStat.CreateInt64(name);
@@ -24,7 +24,7 @@ namespace Platform
 			return platformMemoryStat;
 		}
 
-		// Token: 0x0600D547 RID: 54599 RVA: 0x004CF5B7 File Offset: 0x004CD7B7
+		// Token: 0x0600D5B8 RID: 54712 RVA: 0x004D2A33 File Offset: 0x004D0C33
 		public static IPlatformMemoryStat<int> CreateInt32(string name)
 		{
 			IPlatformMemoryStat<int> platformMemoryStat = PlatformMemoryStat<int>.Create(name);
@@ -33,7 +33,7 @@ namespace Platform
 			return platformMemoryStat;
 		}
 
-		// Token: 0x0600D548 RID: 54600 RVA: 0x004CF5E3 File Offset: 0x004CD7E3
+		// Token: 0x0600D5B9 RID: 54713 RVA: 0x004D2A5F File Offset: 0x004D0C5F
 		public static IPlatformMemoryStat<uint> CreateUInt32(string name)
 		{
 			IPlatformMemoryStat<uint> platformMemoryStat = PlatformMemoryStat<uint>.Create(name);
@@ -42,7 +42,7 @@ namespace Platform
 			return platformMemoryStat;
 		}
 
-		// Token: 0x0600D549 RID: 54601 RVA: 0x004CF60F File Offset: 0x004CD80F
+		// Token: 0x0600D5BA RID: 54714 RVA: 0x004D2A8B File Offset: 0x004D0C8B
 		public static IPlatformMemoryStat<long> CreateInt64(string name)
 		{
 			IPlatformMemoryStat<long> platformMemoryStat = PlatformMemoryStat<long>.Create(name);
@@ -51,7 +51,7 @@ namespace Platform
 			return platformMemoryStat;
 		}
 
-		// Token: 0x0600D54A RID: 54602 RVA: 0x004CF63B File Offset: 0x004CD83B
+		// Token: 0x0600D5BB RID: 54715 RVA: 0x004D2AB7 File Offset: 0x004D0CB7
 		public static IPlatformMemoryStat<ulong> CreateUInt64(string name)
 		{
 			IPlatformMemoryStat<ulong> platformMemoryStat = PlatformMemoryStat<ulong>.Create(name);
@@ -60,7 +60,7 @@ namespace Platform
 			return platformMemoryStat;
 		}
 
-		// Token: 0x0600D54B RID: 54603 RVA: 0x004CF667 File Offset: 0x004CD867
+		// Token: 0x0600D5BC RID: 54716 RVA: 0x004D2AE3 File Offset: 0x004D0CE3
 		public static IPlatformMemoryStat<float> CreateFloat(string name)
 		{
 			IPlatformMemoryStat<float> platformMemoryStat = PlatformMemoryStat<float>.Create(name);
@@ -69,7 +69,7 @@ namespace Platform
 			return platformMemoryStat;
 		}
 
-		// Token: 0x0600D54C RID: 54604 RVA: 0x004CF693 File Offset: 0x004CD893
+		// Token: 0x0600D5BD RID: 54717 RVA: 0x004D2B0F File Offset: 0x004D0D0F
 		public static IPlatformMemoryStat<double> CreateDouble(string name)
 		{
 			IPlatformMemoryStat<double> platformMemoryStat = PlatformMemoryStat<double>.Create(name);
@@ -78,7 +78,7 @@ namespace Platform
 			return platformMemoryStat;
 		}
 
-		// Token: 0x0600D54D RID: 54605 RVA: 0x004CF6BF File Offset: 0x004CD8BF
+		// Token: 0x0600D5BE RID: 54718 RVA: 0x004D2B3B File Offset: 0x004D0D3B
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void <Create>g__RenderValue|0_0<T>(StringBuilder builder, T value)
@@ -86,7 +86,7 @@ namespace Platform
 			builder.AppendFormat("{0}", value);
 		}
 
-		// Token: 0x0600D54E RID: 54606 RVA: 0x004CF6D3 File Offset: 0x004CD8D3
+		// Token: 0x0600D5BF RID: 54719 RVA: 0x004D2B4F File Offset: 0x004D0D4F
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void <CreateBytes>g__RenderValue|1_0(StringBuilder builder, long value)
@@ -94,7 +94,7 @@ namespace Platform
 			PlatformMemoryStat.<CreateBytes>g__RenderSize|1_2(builder, value);
 		}
 
-		// Token: 0x0600D54F RID: 54607 RVA: 0x004CF6DC File Offset: 0x004CD8DC
+		// Token: 0x0600D5C0 RID: 54720 RVA: 0x004D2B58 File Offset: 0x004D0D58
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void <CreateBytes>g__RenderDelta|1_1(StringBuilder builder, long current, long last)
@@ -106,7 +106,7 @@ namespace Platform
 			PlatformMemoryStat.<CreateBytes>g__RenderSize|1_2(builder, current - last);
 		}
 
-		// Token: 0x0600D550 RID: 54608 RVA: 0x004CF6EC File Offset: 0x004CD8EC
+		// Token: 0x0600D5C1 RID: 54721 RVA: 0x004D2B68 File Offset: 0x004D0D68
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void <CreateBytes>g__RenderSize|1_2(StringBuilder builder, long sizeBytes)
@@ -129,7 +129,7 @@ namespace Platform
 			throw new InvalidOperationException("Should not be reachable... Are there enough prefixes?");
 		}
 
-		// Token: 0x0600D551 RID: 54609 RVA: 0x004CF794 File Offset: 0x004CD994
+		// Token: 0x0600D5C2 RID: 54722 RVA: 0x004D2C10 File Offset: 0x004D0E10
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void <CreateInt32>g__RenderValue|2_0(StringBuilder builder, int value)
@@ -137,7 +137,7 @@ namespace Platform
 			builder.AppendFormat("{0}", value);
 		}
 
-		// Token: 0x0600D552 RID: 54610 RVA: 0x004CF7A8 File Offset: 0x004CD9A8
+		// Token: 0x0600D5C3 RID: 54723 RVA: 0x004D2C24 File Offset: 0x004D0E24
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void <CreateInt32>g__RenderDelta|2_1(StringBuilder builder, int current, int last)
@@ -154,7 +154,7 @@ namespace Platform
 			builder.AppendFormat("-{0}", last - current);
 		}
 
-		// Token: 0x0600D553 RID: 54611 RVA: 0x004CF7DC File Offset: 0x004CD9DC
+		// Token: 0x0600D5C4 RID: 54724 RVA: 0x004D2C58 File Offset: 0x004D0E58
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void <CreateUInt32>g__RenderValue|3_0(StringBuilder builder, uint value)
@@ -162,7 +162,7 @@ namespace Platform
 			builder.AppendFormat("{0}", value);
 		}
 
-		// Token: 0x0600D554 RID: 54612 RVA: 0x004CF7F0 File Offset: 0x004CD9F0
+		// Token: 0x0600D5C5 RID: 54725 RVA: 0x004D2C6C File Offset: 0x004D0E6C
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void <CreateUInt32>g__RenderDelta|3_1(StringBuilder builder, uint current, uint last)
@@ -179,7 +179,7 @@ namespace Platform
 			builder.AppendFormat("-{0}", last - current);
 		}
 
-		// Token: 0x0600D555 RID: 54613 RVA: 0x004CF824 File Offset: 0x004CDA24
+		// Token: 0x0600D5C6 RID: 54726 RVA: 0x004D2CA0 File Offset: 0x004D0EA0
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void <CreateInt64>g__RenderValue|4_0(StringBuilder builder, long value)
@@ -187,7 +187,7 @@ namespace Platform
 			builder.AppendFormat("{0}", value);
 		}
 
-		// Token: 0x0600D556 RID: 54614 RVA: 0x004CF838 File Offset: 0x004CDA38
+		// Token: 0x0600D5C7 RID: 54727 RVA: 0x004D2CB4 File Offset: 0x004D0EB4
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void <CreateInt64>g__RenderDelta|4_1(StringBuilder builder, long current, long last)
@@ -204,7 +204,7 @@ namespace Platform
 			builder.AppendFormat("-{0}", last - current);
 		}
 
-		// Token: 0x0600D557 RID: 54615 RVA: 0x004CF86C File Offset: 0x004CDA6C
+		// Token: 0x0600D5C8 RID: 54728 RVA: 0x004D2CE8 File Offset: 0x004D0EE8
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void <CreateUInt64>g__RenderValue|5_0(StringBuilder builder, ulong value)
@@ -212,7 +212,7 @@ namespace Platform
 			builder.AppendFormat("{0}", value);
 		}
 
-		// Token: 0x0600D558 RID: 54616 RVA: 0x004CF880 File Offset: 0x004CDA80
+		// Token: 0x0600D5C9 RID: 54729 RVA: 0x004D2CFC File Offset: 0x004D0EFC
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void <CreateUInt64>g__RenderDelta|5_1(StringBuilder builder, ulong current, ulong last)
@@ -229,7 +229,7 @@ namespace Platform
 			builder.AppendFormat("-{0}", last - current);
 		}
 
-		// Token: 0x0600D559 RID: 54617 RVA: 0x004CF8B4 File Offset: 0x004CDAB4
+		// Token: 0x0600D5CA RID: 54730 RVA: 0x004D2D30 File Offset: 0x004D0F30
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void <CreateFloat>g__RenderValue|6_0(StringBuilder builder, float value)
@@ -237,7 +237,7 @@ namespace Platform
 			builder.AppendFormat("{0}", value);
 		}
 
-		// Token: 0x0600D55A RID: 54618 RVA: 0x004CF8C8 File Offset: 0x004CDAC8
+		// Token: 0x0600D5CB RID: 54731 RVA: 0x004D2D44 File Offset: 0x004D0F44
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void <CreateFloat>g__RenderDelta|6_1(StringBuilder builder, float current, float last)
@@ -249,7 +249,7 @@ namespace Platform
 			builder.AppendFormat("{0}", current - last);
 		}
 
-		// Token: 0x0600D55B RID: 54619 RVA: 0x004CF8E3 File Offset: 0x004CDAE3
+		// Token: 0x0600D5CC RID: 54732 RVA: 0x004D2D5F File Offset: 0x004D0F5F
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void <CreateDouble>g__RenderValue|7_0(StringBuilder builder, double value)
@@ -257,7 +257,7 @@ namespace Platform
 			builder.AppendFormat("{0}", value);
 		}
 
-		// Token: 0x0600D55C RID: 54620 RVA: 0x004CF8F7 File Offset: 0x004CDAF7
+		// Token: 0x0600D5CD RID: 54733 RVA: 0x004D2D73 File Offset: 0x004D0F73
 		[CompilerGenerated]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		public static void <CreateDouble>g__RenderDelta|7_1(StringBuilder builder, double current, double last)

@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A48 RID: 6728
+	// Token: 0x02001A5A RID: 6746
 	[Preserve]
 	public class ActionRemoveSpawnedBlocks : BaseAction
 	{
-		// Token: 0x0600CCD4 RID: 52436 RVA: 0x004AADE4 File Offset: 0x004A8FE4
+		// Token: 0x0600CD44 RID: 52548 RVA: 0x004AE11C File Offset: 0x004AC31C
 		public override BaseAction.ActionCompleteStates OnPerformAction()
 		{
 			for (int i = 0; i < GameEventManager.Current.blockEntries.Count; i++)
@@ -22,7 +22,7 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CCD5 RID: 52437 RVA: 0x004AAE54 File Offset: 0x004A9054
+		// Token: 0x0600CD45 RID: 52549 RVA: 0x004AE18C File Offset: 0x004AC38C
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -33,7 +33,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseBool(ActionRemoveSpawnedBlocks.PropDespawn, ref this.despawn);
 		}
 
-		// Token: 0x0600CCD6 RID: 52438 RVA: 0x004AAEA9 File Offset: 0x004A90A9
+		// Token: 0x0600CD46 RID: 52550 RVA: 0x004AE1E1 File Offset: 0x004AC3E1
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -44,19 +44,19 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009B58 RID: 39768
+		// Token: 0x04009BC3 RID: 39875
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool targetOnly;
 
-		// Token: 0x04009B59 RID: 39769
+		// Token: 0x04009BC4 RID: 39876
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool despawn;
 
-		// Token: 0x04009B5A RID: 39770
+		// Token: 0x04009BC5 RID: 39877
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropTargetOnly = "target_only";
 
-		// Token: 0x04009B5B RID: 39771
+		// Token: 0x04009BC6 RID: 39878
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropDespawn = "despawn";
 	}

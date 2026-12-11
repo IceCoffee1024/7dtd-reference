@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000487 RID: 1159
+// Token: 0x02000486 RID: 1158
 [Preserve]
 public abstract class EntityAnimal : EntityAlive
 {
-	// Token: 0x060023DD RID: 9181 RVA: 0x000D9D25 File Offset: 0x000D7F25
+	// Token: 0x060023E7 RID: 9191 RVA: 0x000D9E01 File Offset: 0x000D8001
 	public void SetDistressed(bool _isDistressed, float _minTime, float _maxTime, int _playerId)
 	{
 		this.isDistressed = _isDistressed;
@@ -16,7 +16,7 @@ public abstract class EntityAnimal : EntityAlive
 		this.timer = 2.5f;
 	}
 
-	// Token: 0x060023DE RID: 9182 RVA: 0x000D9D50 File Offset: 0x000D7F50
+	// Token: 0x060023E8 RID: 9192 RVA: 0x000D9E2C File Offset: 0x000D802C
 	public override void ClearDistressed()
 	{
 		this.isDistressed = false;
@@ -27,7 +27,7 @@ public abstract class EntityAnimal : EntityAlive
 		}
 	}
 
-	// Token: 0x060023DF RID: 9183 RVA: 0x000D9D88 File Offset: 0x000D7F88
+	// Token: 0x060023E9 RID: 9193 RVA: 0x000D9E64 File Offset: 0x000D8064
 	public override void OnUpdateLive()
 	{
 		base.GetEntitySenses().Clear();
@@ -48,39 +48,39 @@ public abstract class EntityAnimal : EntityAlive
 		}
 	}
 
-	// Token: 0x060023E0 RID: 9184 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x060023EA RID: 9194 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool IsDrawMapIcon()
 	{
 		return false;
 	}
 
-	// Token: 0x060023E1 RID: 9185 RVA: 0x000D9E3F File Offset: 0x000D803F
+	// Token: 0x060023EB RID: 9195 RVA: 0x000D9F1B File Offset: 0x000D811B
 	public override Color GetMapIconColor()
 	{
 		return new Color(1f, 0.8235294f, 0.34117648f);
 	}
 
-	// Token: 0x060023E2 RID: 9186 RVA: 0x000D9E55 File Offset: 0x000D8055
+	// Token: 0x060023EC RID: 9196 RVA: 0x000D9F31 File Offset: 0x000D8131
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override float getNextStepSoundDistance()
 	{
 		return 0.8f;
 	}
 
-	// Token: 0x060023E3 RID: 9187 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x060023ED RID: 9197 RVA: 0x00010C96 File Offset: 0x0000EE96
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool isGameMessageOnDeath()
 	{
 		return false;
 	}
 
-	// Token: 0x060023E4 RID: 9188 RVA: 0x000D9E5C File Offset: 0x000D805C
+	// Token: 0x060023EE RID: 9198 RVA: 0x000D9F38 File Offset: 0x000D8138
 	public override int DamageEntity(DamageSource _damageSource, int _strength, bool _criticalHit, float impulseScale)
 	{
 		return base.DamageEntity(_damageSource, _strength, _criticalHit, impulseScale);
 	}
 
-	// Token: 0x060023E5 RID: 9189 RVA: 0x000D9E6C File Offset: 0x000D806C
+	// Token: 0x060023EF RID: 9199 RVA: 0x000D9F48 File Offset: 0x000D8148
 	public override void OnEntityDeath()
 	{
 		if (this.PhysicsTransform)
@@ -95,7 +95,7 @@ public abstract class EntityAnimal : EntityAlive
 		}
 	}
 
-	// Token: 0x060023E6 RID: 9190 RVA: 0x000D9EC0 File Offset: 0x000D80C0
+	// Token: 0x060023F0 RID: 9200 RVA: 0x000D9F9C File Offset: 0x000D819C
 	public override void OnEntityUnload()
 	{
 		base.OnEntityUnload();
@@ -106,13 +106,13 @@ public abstract class EntityAnimal : EntityAlive
 		}
 	}
 
-	// Token: 0x060023E7 RID: 9191 RVA: 0x000D9EF4 File Offset: 0x000D80F4
+	// Token: 0x060023F1 RID: 9201 RVA: 0x000D9FD0 File Offset: 0x000D81D0
 	public override void OnCollectServer(int _playerId)
 	{
 		GameManager.Instance.World.RemoveEntity(this.entityId, EnumRemoveEntityReason.Captured);
 	}
 
-	// Token: 0x060023E8 RID: 9192 RVA: 0x000D9F10 File Offset: 0x000D8110
+	// Token: 0x060023F2 RID: 9202 RVA: 0x000D9FEC File Offset: 0x000D81EC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityPlayerLocal getEntityPlayerLocal()
 	{
@@ -124,33 +124,33 @@ public abstract class EntityAnimal : EntityAlive
 		return entityPlayerLocal;
 	}
 
-	// Token: 0x060023E9 RID: 9193 RVA: 0x000D9F46 File Offset: 0x000D8146
+	// Token: 0x060023F3 RID: 9203 RVA: 0x000DA022 File Offset: 0x000D8222
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public EntityAnimal()
 	{
 	}
 
-	// Token: 0x0400198D RID: 6541
+	// Token: 0x04001990 RID: 6544
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float minStressTime = 2.5f;
 
-	// Token: 0x0400198E RID: 6542
+	// Token: 0x04001991 RID: 6545
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float maxStressTime = 1f;
 
-	// Token: 0x0400198F RID: 6543
+	// Token: 0x04001992 RID: 6546
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool isDistressed;
 
-	// Token: 0x04001990 RID: 6544
+	// Token: 0x04001993 RID: 6547
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int playerId = -1;
 
-	// Token: 0x04001991 RID: 6545
+	// Token: 0x04001994 RID: 6548
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float timer;

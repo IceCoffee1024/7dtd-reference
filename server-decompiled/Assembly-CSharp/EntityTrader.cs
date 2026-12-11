@@ -4,17 +4,17 @@ using Audio;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020004E4 RID: 1252
+// Token: 0x020004E3 RID: 1251
 [Preserve]
 public class EntityTrader : EntityNPC, ITrader
 {
-	// Token: 0x17000475 RID: 1141
-	// (get) Token: 0x06002876 RID: 10358 RVA: 0x000FB5E9 File Offset: 0x000F97E9
-	// (set) Token: 0x06002877 RID: 10359 RVA: 0x000FB5F1 File Offset: 0x000F97F1
+	// Token: 0x17000474 RID: 1140
+	// (get) Token: 0x06002881 RID: 10369 RVA: 0x000FB589 File Offset: 0x000F9789
+	// (set) Token: 0x06002882 RID: 10370 RVA: 0x000FB591 File Offset: 0x000F9791
 	public TraderData TraderData { get; set; }
 
-	// Token: 0x17000476 RID: 1142
-	// (get) Token: 0x06002878 RID: 10360 RVA: 0x000FB5FA File Offset: 0x000F97FA
+	// Token: 0x17000475 RID: 1141
+	// (get) Token: 0x06002883 RID: 10371 RVA: 0x000FB59A File Offset: 0x000F979A
 	public int PreferredDistanceIndex
 	{
 		get
@@ -23,8 +23,8 @@ public class EntityTrader : EntityNPC, ITrader
 		}
 	}
 
-	// Token: 0x17000477 RID: 1143
-	// (get) Token: 0x06002879 RID: 10361 RVA: 0x000FB602 File Offset: 0x000F9802
+	// Token: 0x17000476 RID: 1142
+	// (get) Token: 0x06002884 RID: 10372 RVA: 0x000FB5A2 File Offset: 0x000F97A2
 	public TraderInfo TraderInfo
 	{
 		get
@@ -37,8 +37,8 @@ public class EntityTrader : EntityNPC, ITrader
 		}
 	}
 
-	// Token: 0x17000478 RID: 1144
-	// (get) Token: 0x0600287A RID: 10362 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x17000477 RID: 1143
+	// (get) Token: 0x06002885 RID: 10373 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool IsValidAimAssistSnapTarget
 	{
 		get
@@ -47,7 +47,7 @@ public class EntityTrader : EntityNPC, ITrader
 		}
 	}
 
-	// Token: 0x0600287B RID: 10363 RVA: 0x000FB619 File Offset: 0x000F9819
+	// Token: 0x06002886 RID: 10374 RVA: 0x000FB5B9 File Offset: 0x000F97B9
 	public override void InitLocation(Vector3 _pos, Vector3 _rot)
 	{
 		_pos.y = Mathf.Floor(_pos.y);
@@ -55,7 +55,7 @@ public class EntityTrader : EntityNPC, ITrader
 		this.PhysicsTransform.gameObject.SetActive(false);
 	}
 
-	// Token: 0x0600287C RID: 10364 RVA: 0x000FB648 File Offset: 0x000F9848
+	// Token: 0x06002887 RID: 10375 RVA: 0x000FB5E8 File Offset: 0x000F97E8
 	public override void PostInit()
 	{
 		base.PostInit();
@@ -73,7 +73,7 @@ public class EntityTrader : EntityNPC, ITrader
 		this.emodel.avatarController.SetArchetypeStance(base.NPCInfo.CurrentStance);
 	}
 
-	// Token: 0x0600287D RID: 10365 RVA: 0x000FB6D8 File Offset: 0x000F98D8
+	// Token: 0x06002888 RID: 10376 RVA: 0x000FB678 File Offset: 0x000F9878
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void SetupStartingItems()
 	{
@@ -93,7 +93,7 @@ public class EntityTrader : EntityNPC, ITrader
 		}
 	}
 
-	// Token: 0x0600287E RID: 10366 RVA: 0x000FB75C File Offset: 0x000F995C
+	// Token: 0x06002889 RID: 10377 RVA: 0x000FB6FC File Offset: 0x000F98FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void InitLocalActivationCommands(Action<EntityActivationCommand> _addCallback)
 	{
@@ -102,14 +102,14 @@ public class EntityTrader : EntityNPC, ITrader
 		_addCallback(new EntityActivationCommand("remove", "x", null, null));
 	}
 
-	// Token: 0x0600287F RID: 10367 RVA: 0x000FB7AE File Offset: 0x000F99AE
+	// Token: 0x0600288A RID: 10378 RVA: 0x000FB74E File Offset: 0x000F994E
 	public void SetupActiveQuestsForPlayer(EntityPlayer player, int overrideFactionPoints = -1)
 	{
 		this.activeQuests = this.PopulateActiveQuests(player, -1, overrideFactionPoints);
 		QuestEventManager.Current.SetupQuestList(this, player.entityId, this.activeQuests);
 	}
 
-	// Token: 0x06002880 RID: 10368 RVA: 0x000FB7D8 File Offset: 0x000F99D8
+	// Token: 0x0600288B RID: 10379 RVA: 0x000FB778 File Offset: 0x000F9978
 	public override bool AllowActivationCommand(ReadOnlySpan<char> _commandName, EntityPlayerLocal _playerFocusing)
 	{
 		if (this.IsDead() || base.NPCInfo == null)
@@ -127,7 +127,7 @@ public class EntityTrader : EntityNPC, ITrader
 		return base.AllowActivationCommand(_commandName, _playerFocusing);
 	}
 
-	// Token: 0x06002881 RID: 10369 RVA: 0x000FB840 File Offset: 0x000F9A40
+	// Token: 0x0600288C RID: 10380 RVA: 0x000FB7E0 File Offset: 0x000F99E0
 	public override string GetActivationText()
 	{
 		EntityPlayerLocal primaryPlayer = GameManager.Instance.World.GetPrimaryPlayer();
@@ -135,7 +135,7 @@ public class EntityTrader : EntityNPC, ITrader
 		return string.Format(Localization.Get("npcTooltipTalk", false, null), text, this.LocalizedEntityName);
 	}
 
-	// Token: 0x06002882 RID: 10370 RVA: 0x000FB8A8 File Offset: 0x000F9AA8
+	// Token: 0x0600288D RID: 10381 RVA: 0x000FB848 File Offset: 0x000F9A48
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnEntityActivated(EntityActivationCommand _command, EntityPlayerLocal _playerFocusing)
 	{
@@ -151,18 +151,18 @@ public class EntityTrader : EntityNPC, ITrader
 		}
 	}
 
-	// Token: 0x06002883 RID: 10371 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600288E RID: 10382 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void MoveEntityHeaded(Vector3 _direction, bool _isDirAbsolute)
 	{
 	}
 
-	// Token: 0x06002884 RID: 10372 RVA: 0x000FB93F File Offset: 0x000F9B3F
+	// Token: 0x0600288F RID: 10383 RVA: 0x000FB8DF File Offset: 0x000F9ADF
 	public string GetNextTimeMessage()
 	{
 		return string.Format(Localization.Get("ttNoInteractTrader", false, null), GameUtils.WorldTimeToHourMinutesString(this.TraderInfo.GetOpenTime()));
 	}
 
-	// Token: 0x06002885 RID: 10373 RVA: 0x000FB964 File Offset: 0x000F9B64
+	// Token: 0x06002890 RID: 10384 RVA: 0x000FB904 File Offset: 0x000F9B04
 	public override void OnUpdateLive()
 	{
 		base.OnUpdateLive();
@@ -299,7 +299,7 @@ public class EntityTrader : EntityNPC, ITrader
 		}
 	}
 
-	// Token: 0x06002886 RID: 10374 RVA: 0x000FBD0C File Offset: 0x000F9F0C
+	// Token: 0x06002891 RID: 10385 RVA: 0x000FBCAC File Offset: 0x000F9EAC
 	public void PopulateQuestList()
 	{
 		if (base.NPCInfo == null || base.NPCInfo.Quests == null)
@@ -331,7 +331,7 @@ public class EntityTrader : EntityNPC, ITrader
 		}
 	}
 
-	// Token: 0x06002887 RID: 10375 RVA: 0x000FBE1C File Offset: 0x000FA01C
+	// Token: 0x06002892 RID: 10386 RVA: 0x000FBDBC File Offset: 0x000F9FBC
 	public bool UpdateLocations(int tier, List<Vector2> pois)
 	{
 		int num = 0;
@@ -343,7 +343,7 @@ public class EntityTrader : EntityNPC, ITrader
 		return pois.Count >= num;
 	}
 
-	// Token: 0x06002888 RID: 10376 RVA: 0x000FBE68 File Offset: 0x000FA068
+	// Token: 0x06002893 RID: 10387 RVA: 0x000FBE08 File Offset: 0x000FA008
 	public void SetActiveQuests(EntityPlayer player, NetPackageNPCQuestList.QuestPacketEntry[] questList)
 	{
 		if (this.activeQuests == null)
@@ -368,7 +368,7 @@ public class EntityTrader : EntityNPC, ITrader
 		}
 	}
 
-	// Token: 0x06002889 RID: 10377 RVA: 0x000FBF6C File Offset: 0x000FA16C
+	// Token: 0x06002894 RID: 10388 RVA: 0x000FBF0C File Offset: 0x000FA10C
 	public void ClearActiveQuests(int playerID)
 	{
 		try
@@ -386,7 +386,7 @@ public class EntityTrader : EntityNPC, ITrader
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendToServer(NetPackageManager.GetPackage<NetPackageNPCQuestList>().Setup(this.entityId, playerID), false);
 	}
 
-	// Token: 0x0600288A RID: 10378 RVA: 0x000FBFD0 File Offset: 0x000FA1D0
+	// Token: 0x06002895 RID: 10389 RVA: 0x000FBF70 File Offset: 0x000FA170
 	public List<Quest> PopulateActiveQuests(EntityPlayer player, int currentTier = -1, int questFactionPoints = -1)
 	{
 		if (this.questDictionary.Count == 0)
@@ -567,13 +567,13 @@ public class EntityTrader : EntityNPC, ITrader
 		return list;
 	}
 
-	// Token: 0x0600288B RID: 10379 RVA: 0x000FC60E File Offset: 0x000FA80E
+	// Token: 0x06002896 RID: 10390 RVA: 0x000FC5AE File Offset: 0x000FA7AE
 	public int GetQuestFactionPoints(EntityPlayer player)
 	{
 		return player.QuestJournal.GlobalFactionPoints;
 	}
 
-	// Token: 0x0600288C RID: 10380 RVA: 0x000FC61B File Offset: 0x000FA81B
+	// Token: 0x06002897 RID: 10391 RVA: 0x000FC5BB File Offset: 0x000FA7BB
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnEntityTargeted(EntityAlive target)
 	{
@@ -584,7 +584,7 @@ public class EntityTrader : EntityNPC, ITrader
 		}
 	}
 
-	// Token: 0x0600288D RID: 10381 RVA: 0x000FC650 File Offset: 0x000FA850
+	// Token: 0x06002898 RID: 10392 RVA: 0x000FC5F0 File Offset: 0x000FA7F0
 	public override void ProcessDamageResponseLocal(DamageResponse _dmResponse)
 	{
 		if (base.NPCInfo != null && base.NPCInfo.TraderID > 0)
@@ -595,13 +595,13 @@ public class EntityTrader : EntityNPC, ITrader
 		base.ProcessDamageResponseLocal(_dmResponse);
 	}
 
-	// Token: 0x0600288E RID: 10382 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06002899 RID: 10393 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool CanDamageEntity(int _sourceEntityId)
 	{
 		return false;
 	}
 
-	// Token: 0x0600288F RID: 10383 RVA: 0x000FC6A5 File Offset: 0x000FA8A5
+	// Token: 0x0600289A RID: 10394 RVA: 0x000FC645 File Offset: 0x000FA845
 	public override int DamageEntity(DamageSource _damageSource, int _strength, bool _criticalHit, float _impulseScale)
 	{
 		if (base.NPCInfo != null && base.NPCInfo.TraderID > 0)
@@ -611,7 +611,7 @@ public class EntityTrader : EntityNPC, ITrader
 		return base.DamageEntity(_damageSource, _strength, _criticalHit, _impulseScale);
 	}
 
-	// Token: 0x06002890 RID: 10384 RVA: 0x000FC6CA File Offset: 0x000FA8CA
+	// Token: 0x0600289B RID: 10395 RVA: 0x000FC66A File Offset: 0x000FA86A
 	public override void AwardKill(EntityAlive killer)
 	{
 		if (base.NPCInfo != null && base.NPCInfo.TraderID > 0)
@@ -621,7 +621,7 @@ public class EntityTrader : EntityNPC, ITrader
 		base.AwardKill(killer);
 	}
 
-	// Token: 0x06002891 RID: 10385 RVA: 0x000FC6EA File Offset: 0x000FA8EA
+	// Token: 0x0600289C RID: 10396 RVA: 0x000FC68A File Offset: 0x000FA88A
 	public override Vector3 GetLookVector()
 	{
 		if (this.lookAtPosition.Equals(Vector3.zero))
@@ -631,19 +631,19 @@ public class EntityTrader : EntityNPC, ITrader
 		return Vector3.Normalize(this.lookAtPosition - this.getHeadPosition());
 	}
 
-	// Token: 0x06002892 RID: 10386 RVA: 0x000FC71B File Offset: 0x000FA91B
+	// Token: 0x0600289D RID: 10397 RVA: 0x000FC6BB File Offset: 0x000FA8BB
 	public override Ray GetLookRay()
 	{
 		return new Ray(this.position + new Vector3(0f, this.GetEyeHeight() * this.eyeHeightHackMod, 0f), this.GetLookVector());
 	}
 
-	// Token: 0x06002893 RID: 10387 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600289E RID: 10398 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void updateSpeedForwardAndStrafe(Vector3 _dist, float _partialTicks)
 	{
 	}
 
-	// Token: 0x06002894 RID: 10388 RVA: 0x000FC750 File Offset: 0x000FA950
+	// Token: 0x0600289F RID: 10399 RVA: 0x000FC6F0 File Offset: 0x000FA8F0
 	public override void PlayVoiceSetEntry(string name, EntityPlayer player, bool ignoreTime = true, bool showReactionAnim = true)
 	{
 		if (!TraderInfo.TraderDialog)
@@ -683,7 +683,7 @@ public class EntityTrader : EntityNPC, ITrader
 		}
 	}
 
-	// Token: 0x06002895 RID: 10389 RVA: 0x000FC860 File Offset: 0x000FAA60
+	// Token: 0x060028A0 RID: 10400 RVA: 0x000FC800 File Offset: 0x000FAA00
 	public void PlayAnimReaction(EntityTrader.AnimReaction reaction)
 	{
 		AvatarController avatarController = this.emodel.avatarController;
@@ -693,7 +693,7 @@ public class EntityTrader : EntityNPC, ITrader
 		}
 	}
 
-	// Token: 0x06002896 RID: 10390 RVA: 0x000FC888 File Offset: 0x000FAA88
+	// Token: 0x060028A1 RID: 10401 RVA: 0x000FC828 File Offset: 0x000FAA28
 	public void SendAnimReaction(int reaction)
 	{
 		List<AnimParamData> list = new List<AnimParamData>();
@@ -702,7 +702,7 @@ public class EntityTrader : EntityNPC, ITrader
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendPackage(NetPackageManager.GetPackage<NetPackageEntityAnimationData>().Setup(this.entityId, list), false, -1, -1, this.entityId, null, 192, false);
 	}
 
-	// Token: 0x06002897 RID: 10391 RVA: 0x000FC8F2 File Offset: 0x000FAAF2
+	// Token: 0x060028A2 RID: 10402 RVA: 0x000FC892 File Offset: 0x000FAA92
 	public override bool IsSharedLock(ushort _channel)
 	{
 		if (_channel == 0)
@@ -716,13 +716,13 @@ public class EntityTrader : EntityNPC, ITrader
 		return false;
 	}
 
-	// Token: 0x06002898 RID: 10392 RVA: 0x000FC91B File Offset: 0x000FAB1B
+	// Token: 0x060028A3 RID: 10403 RVA: 0x000FC8BB File Offset: 0x000FAABB
 	public override bool OnLockRequestServer(int _lockingPlayerID, PooledBinaryReader _brLocalContext, ushort _channel)
 	{
 		return !this.IsDead() && (this.traderArea == null || !this.traderArea.IsClosed || GameUtils.IsPlaytesting());
 	}
 
-	// Token: 0x06002899 RID: 10393 RVA: 0x000FC944 File Offset: 0x000FAB44
+	// Token: 0x060028A4 RID: 10404 RVA: 0x000FC8E4 File Offset: 0x000FAAE4
 	public override void OnLockResponseServer(int _lockingPlayerID, PooledBinaryWriter _bwServerContext, ushort _channel)
 	{
 		if (_channel == 0)
@@ -744,7 +744,7 @@ public class EntityTrader : EntityNPC, ITrader
 		}
 	}
 
-	// Token: 0x0600289A RID: 10394 RVA: 0x000FC9D3 File Offset: 0x000FABD3
+	// Token: 0x060028A5 RID: 10405 RVA: 0x000FC973 File Offset: 0x000FAB73
 	public override void OnUnlockedServer(int _unlockingPlayerId, ushort _channel)
 	{
 		if (_channel == 1)
@@ -753,7 +753,7 @@ public class EntityTrader : EntityNPC, ITrader
 		}
 	}
 
-	// Token: 0x0600289B RID: 10395 RVA: 0x000FC9E8 File Offset: 0x000FABE8
+	// Token: 0x060028A6 RID: 10406 RVA: 0x000FC988 File Offset: 0x000FAB88
 	public override bool OnLockResponseLocal(bool _success, PooledBinaryReader _brServerContext, ushort _channel)
 	{
 		if (_success && this.IsDead())
@@ -823,13 +823,13 @@ public class EntityTrader : EntityNPC, ITrader
 		return true;
 	}
 
-	// Token: 0x0600289C RID: 10396 RVA: 0x000FCC1C File Offset: 0x000FAE1C
+	// Token: 0x060028A7 RID: 10407 RVA: 0x000FCBBC File Offset: 0x000FADBC
 	public void SetNextTraderWindow(EntityTrader.TraderWindowState _nextState)
 	{
 		this.nextWindow = _nextState;
 	}
 
-	// Token: 0x0600289D RID: 10397 RVA: 0x000FCC28 File Offset: 0x000FAE28
+	// Token: 0x060028A8 RID: 10408 RVA: 0x000FCBC8 File Offset: 0x000FADC8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TransitionToNextWindow()
 	{
@@ -867,128 +867,128 @@ public class EntityTrader : EntityNPC, ITrader
 		}
 	}
 
-	// Token: 0x04001E6E RID: 7790
+	// Token: 0x04001E71 RID: 7793
 	public float eyeHeightHackMod = 1f;
 
-	// Token: 0x04001E6F RID: 7791
+	// Token: 0x04001E72 RID: 7794
 	public bool ShowWornEquipment;
 
-	// Token: 0x04001E71 RID: 7793
+	// Token: 0x04001E74 RID: 7796
 	public TraderArea traderArea;
 
-	// Token: 0x04001E72 RID: 7794
-	public Dictionary<EntityPlayer, float> GreetingDictionary = new Dictionary<EntityPlayer, float>();
-
-	// Token: 0x04001E73 RID: 7795
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public bool firstTime = true;
-
-	// Token: 0x04001E74 RID: 7796
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float updateTime;
-
 	// Token: 0x04001E75 RID: 7797
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public bool warningPlayed;
+	public Dictionary<EntityPlayer, float> GreetingDictionary = new Dictionary<EntityPlayer, float>();
 
 	// Token: 0x04001E76 RID: 7798
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public static float traderTalkDelayTime = 90f;
+	public bool firstTime = true;
 
 	// Token: 0x04001E77 RID: 7799
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const string CommandTalk = "talk";
+	public float updateTime;
 
 	// Token: 0x04001E78 RID: 7800
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const string CommandTrade = "trade";
+	public bool warningPlayed;
 
 	// Token: 0x04001E79 RID: 7801
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const string CommandRemove = "remove";
+	public static float traderTalkDelayTime = 90f;
 
 	// Token: 0x04001E7A RID: 7802
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public const string CommandTalk = "talk";
+
+	// Token: 0x04001E7B RID: 7803
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public const string CommandTrade = "trade";
+
+	// Token: 0x04001E7C RID: 7804
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public const string CommandRemove = "remove";
+
+	// Token: 0x04001E7D RID: 7805
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public int preferredDistanceIndex;
 
-	// Token: 0x04001E7B RID: 7803
+	// Token: 0x04001E7E RID: 7806
 	public List<QuestEntry> specialQuestList;
 
-	// Token: 0x04001E7C RID: 7804
+	// Token: 0x04001E7F RID: 7807
 	public Dictionary<int, List<QuestEntry>> questDictionary = new Dictionary<int, List<QuestEntry>>();
 
-	// Token: 0x04001E7D RID: 7805
-	public List<Quest> activeQuests;
-
-	// Token: 0x04001E7E RID: 7806
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public List<Vector2> usedPOILocations = new List<Vector2>();
-
-	// Token: 0x04001E7F RID: 7807
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public List<string> uniqueKeysUsed = new List<string>();
-
 	// Token: 0x04001E80 RID: 7808
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public readonly int[] distanceIndices = new int[] { 0, 0, 0, 1, 2, 2, 2 };
+	public List<Quest> activeQuests;
 
 	// Token: 0x04001E81 RID: 7809
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float lastVoiceTime;
+	public List<Vector2> usedPOILocations = new List<Vector2>();
 
 	// Token: 0x04001E82 RID: 7810
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public string transientLockCommand;
+	public List<string> uniqueKeysUsed = new List<string>();
 
 	// Token: 0x04001E83 RID: 7811
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public readonly int[] distanceIndices = new int[] { 0, 0, 0, 1, 2, 2, 2 };
+
+	// Token: 0x04001E84 RID: 7812
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float lastVoiceTime;
+
+	// Token: 0x04001E85 RID: 7813
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public string transientLockCommand;
+
+	// Token: 0x04001E86 RID: 7814
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public EntityTrader.TraderWindowState nextWindow = EntityTrader.TraderWindowState.Close;
 
-	// Token: 0x020004E5 RID: 1253
+	// Token: 0x020004E4 RID: 1252
 	public enum AnimReaction
 	{
-		// Token: 0x04001E85 RID: 7813
+		// Token: 0x04001E88 RID: 7816
 		Happy,
-		// Token: 0x04001E86 RID: 7814
+		// Token: 0x04001E89 RID: 7817
 		Neutral,
-		// Token: 0x04001E87 RID: 7815
+		// Token: 0x04001E8A RID: 7818
 		Angry
 	}
 
-	// Token: 0x020004E6 RID: 1254
+	// Token: 0x020004E5 RID: 1253
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum LockChannel
 	{
-		// Token: 0x04001E89 RID: 7817
+		// Token: 0x04001E8C RID: 7820
 		Interaction,
-		// Token: 0x04001E8A RID: 7818
+		// Token: 0x04001E8D RID: 7821
 		Trade
 	}
 
-	// Token: 0x020004E7 RID: 1255
+	// Token: 0x020004E6 RID: 1254
 	public enum TraderWindowState
 	{
-		// Token: 0x04001E8C RID: 7820
-		Dialog,
-		// Token: 0x04001E8D RID: 7821
-		Trade,
-		// Token: 0x04001E8E RID: 7822
-		QuestComplete,
 		// Token: 0x04001E8F RID: 7823
+		Dialog,
+		// Token: 0x04001E90 RID: 7824
+		Trade,
+		// Token: 0x04001E91 RID: 7825
+		QuestComplete,
+		// Token: 0x04001E92 RID: 7826
 		Close
 	}
 }

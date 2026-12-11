@@ -7,10 +7,10 @@ using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.Experimental.Rendering;
 
-// Token: 0x020014FE RID: 5374
+// Token: 0x02001503 RID: 5379
 public static class TextureUtils
 {
-	// Token: 0x0600A820 RID: 43040 RVA: 0x003E9910 File Offset: 0x003E7B10
+	// Token: 0x0600A859 RID: 43097 RVA: 0x003EC08C File Offset: 0x003EA28C
 	public static void CopyTexturePart(this Texture2D _sourceTex, Vector2i _sourceOffset, Texture2D _destTex, Vector2i _destOffset, Vector2i _size)
 	{
 		if (_sourceOffset.x + _size.x > _sourceTex.width || _sourceOffset.y + _size.y > _sourceTex.height)
@@ -52,7 +52,7 @@ public static class TextureUtils
 		}
 	}
 
-	// Token: 0x0600A821 RID: 43041 RVA: 0x003E9AD4 File Offset: 0x003E7CD4
+	// Token: 0x0600A85A RID: 43098 RVA: 0x003EC250 File Offset: 0x003EA450
 	public static void FillTexture(this Texture2D _tex, global::UnityEngine.Color _color, bool _apply = false, bool _compress = false)
 	{
 		if (_tex.format.Is32BitTextureFormat())
@@ -97,19 +97,19 @@ public static class TextureUtils
 		}
 	}
 
-	// Token: 0x0600A822 RID: 43042 RVA: 0x003E9BFB File Offset: 0x003E7DFB
+	// Token: 0x0600A85B RID: 43099 RVA: 0x003EC377 File Offset: 0x003EA577
 	public static void PointScale(this Texture2D _tex, int _newWidth, int _newHeight)
 	{
 		TextureScale.Point(_tex, _newWidth, _newHeight);
 	}
 
-	// Token: 0x0600A823 RID: 43043 RVA: 0x003E9C05 File Offset: 0x003E7E05
+	// Token: 0x0600A85C RID: 43100 RVA: 0x003EC381 File Offset: 0x003EA581
 	public static void BilinearScale(this Texture2D _tex, int _newWidth, int _newHeight)
 	{
 		TextureScale.Bilinear(_tex, _newWidth, _newHeight);
 	}
 
-	// Token: 0x0600A824 RID: 43044 RVA: 0x003E9C10 File Offset: 0x003E7E10
+	// Token: 0x0600A85D RID: 43101 RVA: 0x003EC38C File Offset: 0x003EA58C
 	public static void PointScaleNoAlloc(this Texture2D _sourceTex, Texture2D _targetTex)
 	{
 		NativeArray<int> rawTextureData = _sourceTex.GetRawTextureData<int>();
@@ -131,7 +131,7 @@ public static class TextureUtils
 		}
 	}
 
-	// Token: 0x0600A825 RID: 43045 RVA: 0x003E9CA5 File Offset: 0x003E7EA5
+	// Token: 0x0600A85E RID: 43102 RVA: 0x003EC421 File Offset: 0x003EA621
 	public static bool Is32BitTextureFormat(this TextureFormat _format)
 	{
 		if (_format - TextureFormat.RGB24 > 2)
@@ -157,7 +157,7 @@ public static class TextureUtils
 		return true;
 	}
 
-	// Token: 0x0600A826 RID: 43046 RVA: 0x003E9CD4 File Offset: 0x003E7ED4
+	// Token: 0x0600A85F RID: 43103 RVA: 0x003EC450 File Offset: 0x003EA650
 	public static Texture2D DeCompress(this Texture2D _source, TextureFormat _outputFormat = TextureFormat.RGBA32)
 	{
 		RenderTexture temporary = RenderTexture.GetTemporary(_source.width, _source.height, 0, RenderTextureFormat.Default, RenderTextureReadWrite.Linear);
@@ -172,7 +172,7 @@ public static class TextureUtils
 		return texture2D;
 	}
 
-	// Token: 0x0600A827 RID: 43047 RVA: 0x003E9D54 File Offset: 0x003E7F54
+	// Token: 0x0600A860 RID: 43104 RVA: 0x003EC4D0 File Offset: 0x003EA6D0
 	public static Texture2D GetMipTexture(this Texture2D _source, int _mipLevel)
 	{
 		if (_mipLevel >= _source.mipmapCount - 2)
@@ -188,14 +188,14 @@ public static class TextureUtils
 		return texture2D.DeCompress(TextureFormat.RGBA32);
 	}
 
-	// Token: 0x0600A828 RID: 43048 RVA: 0x003E9DC8 File Offset: 0x003E7FC8
+	// Token: 0x0600A861 RID: 43105 RVA: 0x003EC544 File Offset: 0x003EA744
 	public static void SaveMipmapToPng(this Texture2D _source, int _mipLevel, string _filename)
 	{
 		Texture2D mipTexture = _source.GetMipTexture(_mipLevel);
 		SdFile.WriteAllBytes(_filename, mipTexture.EncodeToPNG());
 	}
 
-	// Token: 0x0600A829 RID: 43049 RVA: 0x003E9DEC File Offset: 0x003E7FEC
+	// Token: 0x0600A862 RID: 43106 RVA: 0x003EC568 File Offset: 0x003EA768
 	public static Texture2DArray CreateLowerResTextureArray(Texture2DArray _inputArray, int _mipmapLevel, Texture2DArray _existingTA)
 	{
 		bool flag = _existingTA == null || _existingTA.depth == _inputArray.depth;
@@ -218,31 +218,31 @@ public static class TextureUtils
 		return texture2DArray;
 	}
 
-	// Token: 0x0600A82A RID: 43050 RVA: 0x003E9EFC File Offset: 0x003E80FC
+	// Token: 0x0600A863 RID: 43107 RVA: 0x003EC678 File Offset: 0x003EA878
 	public static global::UnityEngine.Color GetLinearColor(TextureUtils.ColorRGB24 color)
 	{
 		return new global::UnityEngine.Color(Mathf.GammaToLinearSpace((float)color.r / 255f), Mathf.GammaToLinearSpace((float)color.g / 255f), Mathf.GammaToLinearSpace((float)color.b / 255f), 1f);
 	}
 
-	// Token: 0x0600A82B RID: 43051 RVA: 0x003E9F4C File Offset: 0x003E814C
+	// Token: 0x0600A864 RID: 43108 RVA: 0x003EC6C8 File Offset: 0x003EA8C8
 	public static global::UnityEngine.Color GetLinearColor(Color32 color)
 	{
 		return new global::UnityEngine.Color(Mathf.GammaToLinearSpace((float)color.r / 255f), Mathf.GammaToLinearSpace((float)color.g / 255f), Mathf.GammaToLinearSpace((float)color.b / 255f), (float)color.a / 255f);
 	}
 
-	// Token: 0x0600A82C RID: 43052 RVA: 0x003E9FA4 File Offset: 0x003E81A4
+	// Token: 0x0600A865 RID: 43109 RVA: 0x003EC720 File Offset: 0x003EA920
 	public static global::UnityEngine.Color GetLinearColor(TextureUtils.ColorARGB32 color)
 	{
 		return new global::UnityEngine.Color(Mathf.GammaToLinearSpace((float)color.r / 255f), Mathf.GammaToLinearSpace((float)color.g / 255f), Mathf.GammaToLinearSpace((float)color.b / 255f), (float)color.a / 255f);
 	}
 
-	// Token: 0x0600A82D RID: 43053 RVA: 0x003E9FFC File Offset: 0x003E81FC
+	// Token: 0x0600A866 RID: 43110 RVA: 0x003EC778 File Offset: 0x003EA978
 	public static global::UnityEngine.Color GetLinearColor(TextureUtils.ColorBGRA32 color)
 	{
 		return new global::UnityEngine.Color(Mathf.GammaToLinearSpace((float)color.r / 255f), Mathf.GammaToLinearSpace((float)color.g / 255f), Mathf.GammaToLinearSpace((float)color.b / 255f), (float)color.a / 255f);
 	}
 
-	// Token: 0x0600A82E RID: 43054 RVA: 0x003EA054 File Offset: 0x003E8254
+	// Token: 0x0600A867 RID: 43111 RVA: 0x003EC7D0 File Offset: 0x003EA9D0
 	public static string GetTextureFilename(string _pathNoExtension, string[] _extensions = null)
 	{
 		if (_extensions == null)
@@ -260,7 +260,7 @@ public static class TextureUtils
 		return null;
 	}
 
-	// Token: 0x0600A82F RID: 43055 RVA: 0x003EA094 File Offset: 0x003E8294
+	// Token: 0x0600A868 RID: 43112 RVA: 0x003EC810 File Offset: 0x003EAA10
 	public static Color32[] LoadTexturePixels(string _pathNoExtension, out int _width, out int _height, string[] _extensions = null)
 	{
 		string textureFilename = TextureUtils.GetTextureFilename(_pathNoExtension, _extensions);
@@ -288,7 +288,7 @@ public static class TextureUtils
 		return pixels;
 	}
 
-	// Token: 0x0600A830 RID: 43056 RVA: 0x003EA110 File Offset: 0x003E8310
+	// Token: 0x0600A869 RID: 43113 RVA: 0x003EC88C File Offset: 0x003EAA8C
 	public static Texture2D LoadTexture(string _filepath, FilterMode _filterMode = FilterMode.Point, bool _bMipmaps = false, bool _unknownExtension = false, string[] _extensions = null)
 	{
 		if (_unknownExtension)
@@ -310,14 +310,14 @@ public static class TextureUtils
 		return texture2D;
 	}
 
-	// Token: 0x0600A831 RID: 43057 RVA: 0x003EA168 File Offset: 0x003E8368
+	// Token: 0x0600A86A RID: 43114 RVA: 0x003EC8E4 File Offset: 0x003EAAE4
 	public static void SaveTexture(Texture2D _texture, string _fileName)
 	{
 		byte[] array = _texture.EncodeToPNG();
 		SdFile.WriteAllBytes(_fileName, array);
 	}
 
-	// Token: 0x0600A832 RID: 43058 RVA: 0x003EA183 File Offset: 0x003E8383
+	// Token: 0x0600A86B RID: 43115 RVA: 0x003EC8FF File Offset: 0x003EAAFF
 	public static void SaveTextureAsTGA(Texture2D _texture, string _fileName)
 	{
 		PNG2TGA png2TGA = new PNG2TGA();
@@ -325,7 +325,7 @@ public static class TextureUtils
 		png2TGA.Save2(_fileName);
 	}
 
-	// Token: 0x0600A833 RID: 43059 RVA: 0x003EA1A9 File Offset: 0x003E83A9
+	// Token: 0x0600A86C RID: 43116 RVA: 0x003EC925 File Offset: 0x003EAB25
 	public static void SaveTextureAsTGA(global::UnityEngine.Color[] _colors, int _width, int _height, string _fileName)
 	{
 		PNG2TGA png2TGA = new PNG2TGA();
@@ -333,7 +333,7 @@ public static class TextureUtils
 		png2TGA.Save2(_fileName);
 	}
 
-	// Token: 0x0600A834 RID: 43060 RVA: 0x003EA1C0 File Offset: 0x003E83C0
+	// Token: 0x0600A86D RID: 43117 RVA: 0x003EC93C File Offset: 0x003EAB3C
 	public static void SaveTextureAsTGA(Color32[] _colors, int _width, int _height, string _fileName)
 	{
 		PNG2TGA png2TGA = new PNG2TGA();
@@ -341,17 +341,12 @@ public static class TextureUtils
 		png2TGA.Save2(_fileName);
 	}
 
-	// Token: 0x0600A835 RID: 43061 RVA: 0x003EA1D8 File Offset: 0x003E83D8
+	// Token: 0x0600A86E RID: 43118 RVA: 0x003EC954 File Offset: 0x003EAB54
 	public static bool CopyToAlphaChannel(Texture2D _alphaChannel, Texture2D _destTexture)
 	{
 		if (_alphaChannel.width != _destTexture.width || _alphaChannel.height != _destTexture.height)
 		{
-			Log.Error("Could not copy texture '{0}' to alpha channel as width or heights differ! Size1={1} Size2={2}", new object[]
-			{
-				_destTexture.name,
-				new Vector2i(_destTexture.width, _destTexture.height),
-				new Vector2i(_alphaChannel.width, _alphaChannel.height)
-			});
+			Log.Error(string.Format("Could not copy texture '{0}' to alpha channel as width or heights differ! Size1={1} Size2={2}", _destTexture.name, new Vector2i(_destTexture.width, _destTexture.height), new Vector2i(_alphaChannel.width, _alphaChannel.height)));
 			return false;
 		}
 		global::UnityEngine.Color[] pixels = _alphaChannel.GetPixels();
@@ -365,7 +360,7 @@ public static class TextureUtils
 		return true;
 	}
 
-	// Token: 0x0600A836 RID: 43062 RVA: 0x003EA290 File Offset: 0x003E8490
+	// Token: 0x0600A86F RID: 43119 RVA: 0x003ECA04 File Offset: 0x003EAC04
 	public static void CopyToChannel(int _srcChnIdx, global::UnityEngine.Color[] _srcColors, int _tgtChnIdx, global::UnityEngine.Color[] _tgtColors)
 	{
 		for (int i = 0; i < _srcColors.Length; i++)
@@ -374,7 +369,7 @@ public static class TextureUtils
 		}
 	}
 
-	// Token: 0x0600A837 RID: 43063 RVA: 0x003EA2C8 File Offset: 0x003E84C8
+	// Token: 0x0600A870 RID: 43120 RVA: 0x003ECA3C File Offset: 0x003EAC3C
 	public static void FillChannel(float _value, int _tgtChnIdx, global::UnityEngine.Color[] _tgtColors)
 	{
 		for (int i = 0; i < _tgtColors.Length; i++)
@@ -383,7 +378,7 @@ public static class TextureUtils
 		}
 	}
 
-	// Token: 0x0600A838 RID: 43064 RVA: 0x003EA2F4 File Offset: 0x003E84F4
+	// Token: 0x0600A871 RID: 43121 RVA: 0x003ECA68 File Offset: 0x003EAC68
 	public static void SetAlphaChannel(Texture2D _tex, float _v)
 	{
 		global::UnityEngine.Color[] pixels = _tex.GetPixels();
@@ -395,7 +390,7 @@ public static class TextureUtils
 		_tex.Apply();
 	}
 
-	// Token: 0x0600A839 RID: 43065 RVA: 0x003EA330 File Offset: 0x003E8530
+	// Token: 0x0600A872 RID: 43122 RVA: 0x003ECAA4 File Offset: 0x003EACA4
 	public static bool CopyFromAlphaChannel(Texture2D _sourceTexture, Texture2D _alphaChannel)
 	{
 		if (_alphaChannel.width != _sourceTexture.width || _alphaChannel.height != _sourceTexture.height)
@@ -413,7 +408,7 @@ public static class TextureUtils
 		return true;
 	}
 
-	// Token: 0x0600A83A RID: 43066 RVA: 0x003EA3BC File Offset: 0x003E85BC
+	// Token: 0x0600A873 RID: 43123 RVA: 0x003ECB30 File Offset: 0x003EAD30
 	public static void FillAlphaChannel(float _alphaValue, Texture2D _destTexture)
 	{
 		global::UnityEngine.Color[] pixels = _destTexture.GetPixels();
@@ -425,7 +420,7 @@ public static class TextureUtils
 		_destTexture.Apply();
 	}
 
-	// Token: 0x0600A83B RID: 43067 RVA: 0x003EA3F8 File Offset: 0x003E85F8
+	// Token: 0x0600A874 RID: 43124 RVA: 0x003ECB6C File Offset: 0x003EAD6C
 	public static void ApplyTint(Texture2D _sourceTex, Texture2D _destinationTex, global::UnityEngine.Color _tintColor)
 	{
 		if (_sourceTex.height != _destinationTex.height || _sourceTex.width != _destinationTex.width)
@@ -449,7 +444,7 @@ public static class TextureUtils
 		}
 	}
 
-	// Token: 0x0600A83C RID: 43068 RVA: 0x003EA4D4 File Offset: 0x003E86D4
+	// Token: 0x0600A875 RID: 43125 RVA: 0x003ECC48 File Offset: 0x003EAE48
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ApplyTintNative(Texture2D _sourceTex, Texture2D _destinationTex, global::UnityEngine.Color _tintColor)
 	{
@@ -469,7 +464,7 @@ public static class TextureUtils
 		}
 	}
 
-	// Token: 0x0600A83D RID: 43069 RVA: 0x003EA580 File Offset: 0x003E8780
+	// Token: 0x0600A876 RID: 43126 RVA: 0x003ECCF4 File Offset: 0x003EAEF4
 	public static Texture2D CloneTexture(Texture2D _sourceTex, bool _createMipMaps = false, bool _compress = false, bool _makeNonReadable = false)
 	{
 		Texture2D texture2D = new Texture2D(_sourceTex.width, _sourceTex.height, _sourceTex.format, _createMipMaps);
@@ -498,7 +493,7 @@ public static class TextureUtils
 		return texture2D;
 	}
 
-	// Token: 0x0600A83E RID: 43070 RVA: 0x003EA630 File Offset: 0x003E8830
+	// Token: 0x0600A877 RID: 43127 RVA: 0x003ECDA4 File Offset: 0x003EAFA4
 	public static void CopyToClipboard(Texture2D _tex)
 	{
 		byte[] array = _tex.EncodeToJPG();
@@ -512,56 +507,56 @@ public static class TextureUtils
 		}
 	}
 
-	// Token: 0x04007CD9 RID: 31961
+	// Token: 0x04007CFD RID: 31997
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly string[] defaultTextureExtensions = new string[] { ".png", ".tga", ".jpg" };
 
-	// Token: 0x04007CDA RID: 31962
+	// Token: 0x04007CFE RID: 31998
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ProfilerMarker pmApplyTintNative = new ProfilerMarker("ApplyTintNative");
 
-	// Token: 0x020014FF RID: 5375
+	// Token: 0x02001504 RID: 5380
 	public struct ColorRGB24
 	{
-		// Token: 0x04007CDB RID: 31963
+		// Token: 0x04007CFF RID: 31999
 		public byte r;
 
-		// Token: 0x04007CDC RID: 31964
+		// Token: 0x04007D00 RID: 32000
 		public byte g;
 
-		// Token: 0x04007CDD RID: 31965
+		// Token: 0x04007D01 RID: 32001
 		public byte b;
 	}
 
-	// Token: 0x02001500 RID: 5376
+	// Token: 0x02001505 RID: 5381
 	public struct ColorARGB32
 	{
-		// Token: 0x04007CDE RID: 31966
+		// Token: 0x04007D02 RID: 32002
 		public byte a;
 
-		// Token: 0x04007CDF RID: 31967
+		// Token: 0x04007D03 RID: 32003
 		public byte r;
 
-		// Token: 0x04007CE0 RID: 31968
+		// Token: 0x04007D04 RID: 32004
 		public byte g;
 
-		// Token: 0x04007CE1 RID: 31969
+		// Token: 0x04007D05 RID: 32005
 		public byte b;
 	}
 
-	// Token: 0x02001501 RID: 5377
+	// Token: 0x02001506 RID: 5382
 	public struct ColorBGRA32
 	{
-		// Token: 0x04007CE2 RID: 31970
+		// Token: 0x04007D06 RID: 32006
 		public byte b;
 
-		// Token: 0x04007CE3 RID: 31971
+		// Token: 0x04007D07 RID: 32007
 		public byte g;
 
-		// Token: 0x04007CE4 RID: 31972
+		// Token: 0x04007D08 RID: 32008
 		public byte r;
 
-		// Token: 0x04007CE5 RID: 31973
+		// Token: 0x04007D09 RID: 32009
 		public byte a;
 	}
 }

@@ -13,22 +13,22 @@ using UnityEngine;
 public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 {
 	// Token: 0x14000042 RID: 66
-	// (add) Token: 0x060038BE RID: 14526 RVA: 0x001739E4 File Offset: 0x00171BE4
-	// (remove) Token: 0x060038BF RID: 14527 RVA: 0x00173A1C File Offset: 0x00171C1C
+	// (add) Token: 0x060038D9 RID: 14553 RVA: 0x00174174 File Offset: 0x00172374
+	// (remove) Token: 0x060038DA RID: 14554 RVA: 0x001741AC File Offset: 0x001723AC
 	public event Action OnDisconnectFromServer;
 
 	// Token: 0x14000043 RID: 67
-	// (add) Token: 0x060038C0 RID: 14528 RVA: 0x00173A54 File Offset: 0x00171C54
-	// (remove) Token: 0x060038C1 RID: 14529 RVA: 0x00173A88 File Offset: 0x00171C88
+	// (add) Token: 0x060038DB RID: 14555 RVA: 0x001741E4 File Offset: 0x001723E4
+	// (remove) Token: 0x060038DC RID: 14556 RVA: 0x00174218 File Offset: 0x00172418
 	public static event ConnectionManager.ClientConnectionAction OnClientAdded;
 
 	// Token: 0x14000044 RID: 68
-	// (add) Token: 0x060038C2 RID: 14530 RVA: 0x00173ABC File Offset: 0x00171CBC
-	// (remove) Token: 0x060038C3 RID: 14531 RVA: 0x00173AF0 File Offset: 0x00171CF0
+	// (add) Token: 0x060038DD RID: 14557 RVA: 0x0017424C File Offset: 0x0017244C
+	// (remove) Token: 0x060038DE RID: 14558 RVA: 0x00174280 File Offset: 0x00172480
 	public static event ConnectionManager.ClientConnectionAction OnClientDisconnected;
 
-	// Token: 0x170005C0 RID: 1472
-	// (get) Token: 0x060038C4 RID: 14532 RVA: 0x00173B23 File Offset: 0x00171D23
+	// Token: 0x170005BF RID: 1471
+	// (get) Token: 0x060038DF RID: 14559 RVA: 0x001742B3 File Offset: 0x001724B3
 	public bool HasRunningServers
 	{
 		get
@@ -37,8 +37,8 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		}
 	}
 
-	// Token: 0x170005C1 RID: 1473
-	// (get) Token: 0x060038C5 RID: 14533 RVA: 0x00173B30 File Offset: 0x00171D30
+	// Token: 0x170005C0 RID: 1472
+	// (get) Token: 0x060038E0 RID: 14560 RVA: 0x001742C0 File Offset: 0x001724C0
 	public ProtocolManager.NetworkType CurrentMode
 	{
 		get
@@ -47,8 +47,8 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		}
 	}
 
-	// Token: 0x170005C2 RID: 1474
-	// (get) Token: 0x060038C6 RID: 14534 RVA: 0x00173B3D File Offset: 0x00171D3D
+	// Token: 0x170005C1 RID: 1473
+	// (get) Token: 0x060038E1 RID: 14561 RVA: 0x001742CD File Offset: 0x001724CD
 	public bool IsServer
 	{
 		get
@@ -57,8 +57,8 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		}
 	}
 
-	// Token: 0x170005C3 RID: 1475
-	// (get) Token: 0x060038C7 RID: 14535 RVA: 0x00173B4A File Offset: 0x00171D4A
+	// Token: 0x170005C2 RID: 1474
+	// (get) Token: 0x060038E2 RID: 14562 RVA: 0x001742DA File Offset: 0x001724DA
 	public bool IsClient
 	{
 		get
@@ -67,8 +67,8 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		}
 	}
 
-	// Token: 0x170005C4 RID: 1476
-	// (get) Token: 0x060038C8 RID: 14536 RVA: 0x00173B57 File Offset: 0x00171D57
+	// Token: 0x170005C3 RID: 1475
+	// (get) Token: 0x060038E3 RID: 14563 RVA: 0x001742E7 File Offset: 0x001724E7
 	public bool IsSinglePlayer
 	{
 		get
@@ -77,18 +77,18 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		}
 	}
 
-	// Token: 0x170005C5 RID: 1477
-	// (get) Token: 0x060038C9 RID: 14537 RVA: 0x00173B6C File Offset: 0x00171D6C
-	// (set) Token: 0x060038CA RID: 14538 RVA: 0x00173B74 File Offset: 0x00171D74
+	// Token: 0x170005C4 RID: 1476
+	// (get) Token: 0x060038E4 RID: 14564 RVA: 0x001742FC File Offset: 0x001724FC
+	// (set) Token: 0x060038E5 RID: 14565 RVA: 0x00174304 File Offset: 0x00172504
 	public GameServerInfo LastGameServerInfo { get; set; }
 
-	// Token: 0x170005C6 RID: 1478
-	// (get) Token: 0x060038CB RID: 14539 RVA: 0x00173B7D File Offset: 0x00171D7D
-	// (set) Token: 0x060038CC RID: 14540 RVA: 0x00173B85 File Offset: 0x00171D85
+	// Token: 0x170005C5 RID: 1477
+	// (get) Token: 0x060038E6 RID: 14566 RVA: 0x0017430D File Offset: 0x0017250D
+	// (set) Token: 0x060038E7 RID: 14567 RVA: 0x00174315 File Offset: 0x00172515
 	public GameServerInfo LocalServerInfo { get; set; }
 
-	// Token: 0x170005C7 RID: 1479
-	// (get) Token: 0x060038CD RID: 14541 RVA: 0x00173B8E File Offset: 0x00171D8E
+	// Token: 0x170005C6 RID: 1478
+	// (get) Token: 0x060038E8 RID: 14568 RVA: 0x0017431E File Offset: 0x0017251E
 	public GameServerInfo CurrentGameServerInfoServerOrClient
 	{
 		get
@@ -105,12 +105,12 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		}
 	}
 
-	// Token: 0x170005C8 RID: 1480
-	// (get) Token: 0x060038CE RID: 14542 RVA: 0x00173BAF File Offset: 0x00171DAF
-	// (set) Token: 0x060038CF RID: 14543 RVA: 0x00173BB7 File Offset: 0x00171DB7
+	// Token: 0x170005C7 RID: 1479
+	// (get) Token: 0x060038E9 RID: 14569 RVA: 0x0017433F File Offset: 0x0017253F
+	// (set) Token: 0x060038EA RID: 14570 RVA: 0x00174347 File Offset: 0x00172547
 	public string LastJoinSource { get; set; } = "Unknown";
 
-	// Token: 0x060038D0 RID: 14544 RVA: 0x00173BC0 File Offset: 0x00171DC0
+	// Token: 0x060038EB RID: 14571 RVA: 0x00174350 File Offset: 0x00172550
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void singletonAwake()
 	{
@@ -124,7 +124,7 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		NetPackageLogger.Init();
 	}
 
-	// Token: 0x060038D1 RID: 14545 RVA: 0x00173C1A File Offset: 0x00171E1A
+	// Token: 0x060038EC RID: 14572 RVA: 0x001743AA File Offset: 0x001725AA
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void singletonDestroy()
 	{
@@ -132,7 +132,7 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		GamePrefs.OnGamePrefChanged -= this.OnGamePrefChanged;
 	}
 
-	// Token: 0x060038D2 RID: 14546 RVA: 0x00173C33 File Offset: 0x00171E33
+	// Token: 0x060038ED RID: 14573 RVA: 0x001743C3 File Offset: 0x001725C3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnGamePrefChanged(EnumGamePrefs _pref)
 	{
@@ -142,7 +142,7 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		}
 	}
 
-	// Token: 0x060038D3 RID: 14547 RVA: 0x00173C4C File Offset: 0x00171E4C
+	// Token: 0x060038EE RID: 14574 RVA: 0x001743DC File Offset: 0x001725DC
 	public void Disconnect()
 	{
 		if (this.Clients != null)
@@ -178,14 +178,14 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		this.IsConnected = false;
 	}
 
-	// Token: 0x060038D4 RID: 14548 RVA: 0x00173D1E File Offset: 0x00171F1E
+	// Token: 0x060038EF RID: 14575 RVA: 0x001744AE File Offset: 0x001726AE
 	public void BeginHeartbeat(float seconds)
 	{
 		this.countdownAnalyticsHeartbeat.SetTimeout(seconds);
 		this.countdownAnalyticsHeartbeat.ResetAndRestart();
 	}
 
-	// Token: 0x060038D5 RID: 14549 RVA: 0x00173D38 File Offset: 0x00171F38
+	// Token: 0x060038F0 RID: 14576 RVA: 0x001744C8 File Offset: 0x001726C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void openConnectProgressWindow(GameServerInfo _gameServerInfo)
 	{
@@ -216,7 +216,7 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		}, true, true, false);
 	}
 
-	// Token: 0x060038D6 RID: 14550 RVA: 0x00173E44 File Offset: 0x00172044
+	// Token: 0x060038F1 RID: 14577 RVA: 0x001745D4 File Offset: 0x001727D4
 	public void Connect(GameServerInfo _gameServerInfo)
 	{
 		if (PlatformApplicationManager.IsRestartRequired)
@@ -245,19 +245,19 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		this.protocolManager.ConnectToServer(_gameServerInfo);
 	}
 
-	// Token: 0x060038D7 RID: 14551 RVA: 0x00173EDD File Offset: 0x001720DD
+	// Token: 0x060038F2 RID: 14578 RVA: 0x0017466D File Offset: 0x0017286D
 	public void SetConnectionToServer(INetConnection[] _cons)
 	{
 		this.connectionToServer = _cons;
 	}
 
-	// Token: 0x060038D8 RID: 14552 RVA: 0x00173EE6 File Offset: 0x001720E6
+	// Token: 0x060038F3 RID: 14579 RVA: 0x00174676 File Offset: 0x00172876
 	public INetConnection[] GetConnectionToServer()
 	{
 		return this.connectionToServer;
 	}
 
-	// Token: 0x060038D9 RID: 14553 RVA: 0x00173EEE File Offset: 0x001720EE
+	// Token: 0x060038F4 RID: 14580 RVA: 0x0017467E File Offset: 0x0017287E
 	public void DisconnectFromServer()
 	{
 		Action onDisconnectFromServer = this.OnDisconnectFromServer;
@@ -276,7 +276,7 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		}
 	}
 
-	// Token: 0x060038DA RID: 14554 RVA: 0x00173F30 File Offset: 0x00172130
+	// Token: 0x060038F5 RID: 14581 RVA: 0x001746C0 File Offset: 0x001728C0
 	public void SendToServer(NetPackage _package, bool _flush = false)
 	{
 		int channel = _package.Channel;
@@ -295,7 +295,7 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		}
 	}
 
-	// Token: 0x060038DB RID: 14555 RVA: 0x00173F80 File Offset: 0x00172180
+	// Token: 0x060038F6 RID: 14582 RVA: 0x00174710 File Offset: 0x00172910
 	public NetworkConnectionError StartServers(string _password, bool _offline)
 	{
 		if (PlatformApplicationManager.IsRestartRequired)
@@ -333,13 +333,13 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		return networkConnectionError;
 	}
 
-	// Token: 0x060038DC RID: 14556 RVA: 0x0017401A File Offset: 0x0017221A
+	// Token: 0x060038F7 RID: 14583 RVA: 0x001747AA File Offset: 0x001729AA
 	public void MakeServerOffline()
 	{
 		this.protocolManager.MakeServerOffline();
 	}
 
-	// Token: 0x060038DD RID: 14557 RVA: 0x00174028 File Offset: 0x00172228
+	// Token: 0x060038F8 RID: 14584 RVA: 0x001747B8 File Offset: 0x001729B8
 	public void StopServers()
 	{
 		Log.Out("[NET] ServerShutdown");
@@ -361,7 +361,7 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		}
 	}
 
-	// Token: 0x060038DE RID: 14558 RVA: 0x00174095 File Offset: 0x00172295
+	// Token: 0x060038F9 RID: 14585 RVA: 0x00174825 File Offset: 0x00172A25
 	public void ServerReady()
 	{
 		if (!this.IsConnected)
@@ -371,13 +371,13 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		this.IsConnected = true;
 	}
 
-	// Token: 0x060038DF RID: 14559 RVA: 0x001740B1 File Offset: 0x001722B1
+	// Token: 0x060038FA RID: 14586 RVA: 0x00174841 File Offset: 0x00172A41
 	public int ClientCount()
 	{
 		return this.Clients.Count;
 	}
 
-	// Token: 0x060038E0 RID: 14560 RVA: 0x001740C0 File Offset: 0x001722C0
+	// Token: 0x060038FB RID: 14587 RVA: 0x00174850 File Offset: 0x00172A50
 	public void AddClient(ClientInfo _cInfo)
 	{
 		ConnectionManager.ClientConnectionAction onClientAdded = ConnectionManager.OnClientAdded;
@@ -390,7 +390,7 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		GameSparksCollector.SetMax(GameSparksCollector.GSDataKey.PeakConcurrentPlayers, null, this.ClientCount() + (GameManager.IsDedicatedServer ? 0 : 1), false, GameSparksCollector.GSDataCollection.SessionTotal);
 	}
 
-	// Token: 0x060038E1 RID: 14561 RVA: 0x00174118 File Offset: 0x00172318
+	// Token: 0x060038FC RID: 14588 RVA: 0x001748A8 File Offset: 0x00172AA8
 	public void DisconnectClient(ClientInfo _cInfo, bool _bShutdown = false, bool _clientDisconnect = false)
 	{
 		if (!ThreadManager.IsMainThread())
@@ -478,7 +478,7 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		}
 	}
 
-	// Token: 0x060038E2 RID: 14562 RVA: 0x0017435A File Offset: 0x0017255A
+	// Token: 0x060038FD RID: 14589 RVA: 0x00174AEA File Offset: 0x00172CEA
 	public void SetClientEntityId(ClientInfo _cInfo, int _entityId, PlayerDataFile _pdf)
 	{
 		_cInfo.entityId = _entityId;
@@ -486,7 +486,7 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		_cInfo.latestPlayerData = _pdf;
 	}
 
-	// Token: 0x060038E3 RID: 14563 RVA: 0x00174374 File Offset: 0x00172574
+	// Token: 0x060038FE RID: 14590 RVA: 0x00174B04 File Offset: 0x00172D04
 	public void SendPackage(List<NetPackage> _packages, bool _onlyClientsAttachedToAnEntity = false, int _attachedToEntityId = -1, int _allButAttachedToEntityId = -1, int _entitiesInRangeOfEntity = -1, Vector3? _entitiesInRangeOfWorldPos = null, int _range = 192, bool _onlyClientsNotAttachedToAnEntity = false)
 	{
 		if (this.Clients == null)
@@ -538,7 +538,7 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		}
 	}
 
-	// Token: 0x060038E4 RID: 14564 RVA: 0x00174534 File Offset: 0x00172734
+	// Token: 0x060038FF RID: 14591 RVA: 0x00174CC4 File Offset: 0x00172EC4
 	public void SendPackage(NetPackage _package, bool _onlyClientsAttachedToAnEntity = false, int _attachedToEntityId = -1, int _allButAttachedToEntityId = -1, int _entitiesInRangeOfEntity = -1, Vector3? _entitiesInRangeOfWorldPos = null, int _range = 192, bool _onlyClientsNotAttachedToAnEntity = false)
 	{
 		if (this.Clients == null)
@@ -561,7 +561,7 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		_package.SendQueueHandled();
 	}
 
-	// Token: 0x060038E5 RID: 14565 RVA: 0x0017465C File Offset: 0x0017285C
+	// Token: 0x06003900 RID: 14592 RVA: 0x00174DEC File Offset: 0x00172FEC
 	public void FlushClientSendQueues()
 	{
 		for (int i = 0; i < this.Clients.List.Count; i++)
@@ -572,7 +572,7 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		}
 	}
 
-	// Token: 0x060038E6 RID: 14566 RVA: 0x001746B0 File Offset: 0x001728B0
+	// Token: 0x06003901 RID: 14593 RVA: 0x00174E40 File Offset: 0x00173040
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdatePings()
 	{
@@ -582,13 +582,13 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		}
 	}
 
-	// Token: 0x060038E7 RID: 14567 RVA: 0x001746EE File Offset: 0x001728EE
+	// Token: 0x06003902 RID: 14594 RVA: 0x00174E7E File Offset: 0x0017307E
 	public string GetRequiredPortsString()
 	{
 		return this.protocolManager.GetGamePortsString();
 	}
 
-	// Token: 0x060038E8 RID: 14568 RVA: 0x001746FC File Offset: 0x001728FC
+	// Token: 0x06003903 RID: 14595 RVA: 0x00174E8C File Offset: 0x0017308C
 	public void SendToClientsOrServer(NetPackage _package)
 	{
 		if (!this.IsServer)
@@ -599,7 +599,7 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		this.SendPackage(_package, false, -1, -1, -1, null, 192, false);
 	}
 
-	// Token: 0x060038E9 RID: 14569 RVA: 0x00174734 File Offset: 0x00172934
+	// Token: 0x06003904 RID: 14596 RVA: 0x00174EC4 File Offset: 0x001730C4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Update()
 	{
@@ -662,25 +662,52 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		if (!GameManager.IsDedicatedServer && this.countdownAnalyticsHeartbeat.HasPassed())
 		{
 			this.countdownAnalyticsHeartbeat.ResetAndRestart();
+			bool flag2 = GameManager.Instance.IsEditMode();
+			bool flag3 = GameUtils.IsPlaytesting();
+			bool gameHasStarted = GameManager.Instance.GameHasStarted;
+			bool flag4 = GameManager.Instance.IsPaused();
+			bool flag5 = LocalPlayerUI.AnyCursorWindowOpen();
+			LocalPlayerUI localPlayerUI = LocalPlayerUI.primaryUI;
+			if (gameHasStarted)
+			{
+				LocalPlayerUI uiforPrimaryPlayer = LocalPlayerUI.GetUIForPrimaryPlayer();
+				if (uiforPrimaryPlayer != null)
+				{
+					localPlayerUI = uiforPrimaryPlayer;
+				}
+			}
+			string text;
+			if (localPlayerUI == null)
+			{
+				text = null;
+			}
+			else
+			{
+				GUIWindow modalWindow = localPlayerUI.windowManager.GetModalWindow();
+				text = ((modalWindow != null) ? modalWindow.Id : null);
+			}
+			string text2 = text;
+			HeartbeatEventData.ContextDataType contextDataType = new HeartbeatEventData.ContextDataType(flag2, flag3, gameHasStarted, flag5, flag4, text2);
 			HeartbeatEventData heartbeatEventData = new HeartbeatEventData
 			{
 				HeartbeatTimestamp = DateTime.UtcNow.ToString("O"),
 				ServerId = Helper.GetServerId(),
 				SaveId = Helper.GetSaveId(),
-				PlayerCount = Helper.GetServerPlayerCount()
+				PlayerCount = Helper.GetServerPlayerCount(),
+				ContextData = contextDataType
 			};
 			ServiceProvider.Instance.Get<IAnalyticsService>().LogEvent(heartbeatEventData);
 		}
 	}
 
-	// Token: 0x060038EA RID: 14570 RVA: 0x0017498A File Offset: 0x00172B8A
+	// Token: 0x06003905 RID: 14597 RVA: 0x001751AE File Offset: 0x001733AE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LateUpdate()
 	{
 		this.protocolManager.LateUpdate();
 	}
 
-	// Token: 0x060038EB RID: 14571 RVA: 0x00174998 File Offset: 0x00172B98
+	// Token: 0x06003906 RID: 14598 RVA: 0x001751BC File Offset: 0x001733BC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ProcessPackages(INetConnection _connection, NetPackageDirection _disallowedDirection, ClientInfo _clientInfo = null)
 	{
@@ -736,7 +763,7 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		}
 	}
 
-	// Token: 0x060038EC RID: 14572 RVA: 0x00174AF0 File Offset: 0x00172CF0
+	// Token: 0x06003907 RID: 14599 RVA: 0x00175314 File Offset: 0x00173514
 	public void PlayerAllowed(string _gameInfo, PlatformLobbyId _platformLobbyId, [TupleElementNames(new string[] { "userId", "token" })] ValueTuple<PlatformUserIdentifierAbs, string> _platformUserAndToken, [TupleElementNames(new string[] { "userId", "token" })] ValueTuple<PlatformUserIdentifierAbs, string> _crossplatformUserAndToken)
 	{
 		ConnectionManager.<>c__DisplayClass77_0 CS$<>8__locals1 = new ConnectionManager.<>c__DisplayClass77_0();
@@ -776,7 +803,7 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		CS$<>8__locals1.<PlayerAllowed>g__NextAuthorizer|0();
 	}
 
-	// Token: 0x060038ED RID: 14573 RVA: 0x00174C1C File Offset: 0x00172E1C
+	// Token: 0x06003908 RID: 14600 RVA: 0x00175440 File Offset: 0x00173640
 	public void PlayerDenied(string _reason)
 	{
 		if (this.IsClient)
@@ -787,7 +814,7 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		}
 	}
 
-	// Token: 0x060038EE RID: 14574 RVA: 0x00174C78 File Offset: 0x00172E78
+	// Token: 0x06003909 RID: 14601 RVA: 0x0017549C File Offset: 0x0017369C
 	public void ServerConsoleCommand(ClientInfo _cInfo, string _cmd)
 	{
 		if (GameManager.Instance == null)
@@ -837,7 +864,7 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		_cInfo.SendPackage(NetPackageManager.GetPackage<NetPackageConsoleCmdClient>().Setup(list, false));
 	}
 
-	// Token: 0x060038EF RID: 14575 RVA: 0x00174DD4 File Offset: 0x00172FD4
+	// Token: 0x0600390A RID: 14602 RVA: 0x001755F8 File Offset: 0x001737F8
 	public void SendLogin()
 	{
 		PlatformUserIdentifierAbs platformUserId = PlatformManager.NativePlatform.User.PlatformUserId;
@@ -851,7 +878,7 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		this.SendToServer(NetPackageManager.GetPackage<NetPackagePlayerLogin>().Setup(GamePrefs.GetString(EnumGamePrefs.PlayerName), valueTuple, valueTuple2, Constants.cVersionInformation.LongStringNoBuild, Constants.cVersionInformation.LongStringNoBuild, num), false);
 	}
 
-	// Token: 0x060038F0 RID: 14576 RVA: 0x00174E98 File Offset: 0x00173098
+	// Token: 0x0600390B RID: 14603 RVA: 0x001756BC File Offset: 0x001738BC
 	public void Net_ConnectionFailed(string _message)
 	{
 		Log.Error("[NET] Connection to server failed: " + _message);
@@ -865,7 +892,7 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		antiCheatClient.DisconnectFromServer();
 	}
 
-	// Token: 0x060038F1 RID: 14577 RVA: 0x00174EFB File Offset: 0x001730FB
+	// Token: 0x0600390C RID: 14604 RVA: 0x0017571F File Offset: 0x0017391F
 	public void Net_InvalidPassword()
 	{
 		XUiC_ServerPasswordWindow.OpenPasswordWindow(LocalPlayerUI.primaryUI.xui, true, ServerInfoCache.Instance.GetPassword(this.LastGameServerInfo), true, delegate(string _pwd)
@@ -879,7 +906,7 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		});
 	}
 
-	// Token: 0x060038F2 RID: 14578 RVA: 0x00174F38 File Offset: 0x00173138
+	// Token: 0x0600390D RID: 14605 RVA: 0x0017575C File Offset: 0x0017395C
 	public void Net_DisconnectedFromServer(string _reason)
 	{
 		Log.Out("[NET] DisconnectedFromServer: " + _reason);
@@ -887,7 +914,7 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		XUiC_MessageBoxWindowGroup.ShowOk(this.windowManager.playerUI.xui, Localization.Get("mmLblErrorConnectionLost", false, null), _reason, "", null, true, true, false);
 	}
 
-	// Token: 0x060038F3 RID: 14579 RVA: 0x00174F86 File Offset: 0x00173186
+	// Token: 0x0600390E RID: 14606 RVA: 0x001757AA File Offset: 0x001739AA
 	public void Net_DataReceivedClient(int _channel, byte[] _data, int _size)
 	{
 		if (this.connectionToServer[_channel] != null)
@@ -896,7 +923,7 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		}
 	}
 
-	// Token: 0x060038F4 RID: 14580 RVA: 0x00174FA1 File Offset: 0x001731A1
+	// Token: 0x0600390F RID: 14607 RVA: 0x001757C5 File Offset: 0x001739C5
 	public void Net_DataReceivedServer(ClientInfo _cInfo, int _channel, byte[] _data, int _size)
 	{
 		if (_cInfo != null)
@@ -910,14 +937,14 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		}
 	}
 
-	// Token: 0x060038F5 RID: 14581 RVA: 0x00174FBB File Offset: 0x001731BB
+	// Token: 0x06003910 RID: 14608 RVA: 0x001757DF File Offset: 0x001739DF
 	public void Net_PlayerConnected(ClientInfo _cInfo)
 	{
 		Log.Out(string.Format("[NET] PlayerConnected {0}", _cInfo));
 		_cInfo.netConnection[0].AddToSendQueue(NetPackageManager.GetPackage<NetPackagePackageIds>().Setup());
 	}
 
-	// Token: 0x060038F6 RID: 14582 RVA: 0x00174FE4 File Offset: 0x001731E4
+	// Token: 0x06003911 RID: 14609 RVA: 0x00175808 File Offset: 0x00173A08
 	public void Net_PlayerDisconnected(ClientInfo _cInfo)
 	{
 		if (_cInfo != null)
@@ -927,44 +954,44 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		}
 	}
 
-	// Token: 0x060038F7 RID: 14583 RVA: 0x00175002 File Offset: 0x00173202
+	// Token: 0x06003912 RID: 14610 RVA: 0x00175826 File Offset: 0x00173A26
 	public void SetLatencySimulation(bool _enable, int _min, int _max)
 	{
 		this.protocolManager.SetLatencySimulation(_enable, _min, _max);
 	}
 
-	// Token: 0x060038F8 RID: 14584 RVA: 0x00175012 File Offset: 0x00173212
+	// Token: 0x06003913 RID: 14611 RVA: 0x00175836 File Offset: 0x00173A36
 	public void SetPacketLossSimulation(bool _enable, int _chance)
 	{
 		this.protocolManager.SetPacketLossSimulation(_enable, _chance);
 	}
 
-	// Token: 0x060038F9 RID: 14585 RVA: 0x00175021 File Offset: 0x00173221
+	// Token: 0x06003914 RID: 14612 RVA: 0x00175845 File Offset: 0x00173A45
 	public void EnableNetworkStatistics()
 	{
 		this.protocolManager.EnableNetworkStatistics();
 	}
 
-	// Token: 0x060038FA RID: 14586 RVA: 0x0017502E File Offset: 0x0017322E
+	// Token: 0x06003915 RID: 14613 RVA: 0x00175852 File Offset: 0x00173A52
 	public void DisableNetworkStatistics()
 	{
 		this.protocolManager.DisableNetworkStatistics();
 	}
 
-	// Token: 0x060038FB RID: 14587 RVA: 0x0017503B File Offset: 0x0017323B
+	// Token: 0x06003916 RID: 14614 RVA: 0x0017585F File Offset: 0x00173A5F
 	public string PrintNetworkStatistics()
 	{
 		return this.protocolManager.PrintNetworkStatistics();
 	}
 
-	// Token: 0x060038FC RID: 14588 RVA: 0x00175048 File Offset: 0x00173248
+	// Token: 0x06003917 RID: 14615 RVA: 0x0017586C File Offset: 0x00173A6C
 	public void ResetNetworkStatistics()
 	{
 		this.protocolManager.ResetNetworkStatistics();
 		this.protocolManager.DisableNetworkStatistics();
 	}
 
-	// Token: 0x06003900 RID: 14592 RVA: 0x00175128 File Offset: 0x00173328
+	// Token: 0x0600391B RID: 14619 RVA: 0x0017594C File Offset: 0x00173B4C
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static IAuthenticationClient[] <PlayerAllowed>g__GetAuthenticationClients|77_3()
@@ -977,68 +1004,68 @@ public class ConnectionManager : SingletonMonoBehaviour<ConnectionManager>
 		return array.Where<IAuthenticationClient>((IAuthenticationClient authorizer) => authorizer != null).ToArray<IAuthenticationClient>();
 	}
 
-	// Token: 0x04002E7E RID: 11902
+	// Token: 0x04002E8C RID: 11916
 	public const int CHANNELCOUNT = 2;
 
-	// Token: 0x04002E7F RID: 11903
-	public static bool VerboseNetLogging;
-
-	// Token: 0x04002E80 RID: 11904
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public GUIWindowManager windowManager;
-
-	// Token: 0x04002E81 RID: 11905
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public INetConnection[] connectionToServer = new INetConnection[2];
-
-	// Token: 0x04002E83 RID: 11907
-	public readonly AntiCheatEncryptionAuthClient AntiCheatEncryptionAuthClient = new AntiCheatEncryptionAuthClient();
-
-	// Token: 0x04002E84 RID: 11908
-	public readonly ClientInfoCollection Clients = new ClientInfoCollection();
-
-	// Token: 0x04002E87 RID: 11911
-	public readonly AntiCheatEncryptionAuthServer AntiCheatEncryptionAuthServer = new AntiCheatEncryptionAuthServer();
-
-	// Token: 0x04002E88 RID: 11912
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float lastBadPacketCheck;
-
-	// Token: 0x04002E89 RID: 11913
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public const int badPacketDisconnectThreshold = 3;
-
-	// Token: 0x04002E8A RID: 11914
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public ProtocolManager protocolManager;
-
-	// Token: 0x04002E8B RID: 11915
-	public bool IsConnected;
-
-	// Token: 0x04002E8C RID: 11916
-	public int ReceivedBytesThisFrame;
-
 	// Token: 0x04002E8D RID: 11917
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public readonly CountdownTimer updateClientInfo = new CountdownTimer(5f, true);
+	public static bool VerboseNetLogging;
 
 	// Token: 0x04002E8E RID: 11918
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public CountdownTimer countdownAnalyticsHeartbeat = new CountdownTimer(300f, false);
+	public GUIWindowManager windowManager;
+
+	// Token: 0x04002E8F RID: 11919
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public INetConnection[] connectionToServer = new INetConnection[2];
+
+	// Token: 0x04002E91 RID: 11921
+	public readonly AntiCheatEncryptionAuthClient AntiCheatEncryptionAuthClient = new AntiCheatEncryptionAuthClient();
 
 	// Token: 0x04002E92 RID: 11922
+	public readonly ClientInfoCollection Clients = new ClientInfoCollection();
+
+	// Token: 0x04002E95 RID: 11925
+	public readonly AntiCheatEncryptionAuthServer AntiCheatEncryptionAuthServer = new AntiCheatEncryptionAuthServer();
+
+	// Token: 0x04002E96 RID: 11926
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float lastBadPacketCheck;
+
+	// Token: 0x04002E97 RID: 11927
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public const int badPacketDisconnectThreshold = 3;
+
+	// Token: 0x04002E98 RID: 11928
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public ProtocolManager protocolManager;
+
+	// Token: 0x04002E99 RID: 11929
+	public bool IsConnected;
+
+	// Token: 0x04002E9A RID: 11930
+	public int ReceivedBytesThisFrame;
+
+	// Token: 0x04002E9B RID: 11931
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public readonly CountdownTimer updateClientInfo = new CountdownTimer(5f, true);
+
+	// Token: 0x04002E9C RID: 11932
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public CountdownTimer countdownAnalyticsHeartbeat = new CountdownTimer(300f, false);
+
+	// Token: 0x04002EA0 RID: 11936
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly List<NetPackage> packagesToProcess = new List<NetPackage>();
 
 	// Token: 0x02000779 RID: 1913
-	// (Invoke) Token: 0x06003904 RID: 14596
+	// (Invoke) Token: 0x0600391F RID: 14623
 	public delegate void ClientConnectionAction(ClientInfo _clientInfo);
 }

@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02001042 RID: 4162
+// Token: 0x02001044 RID: 4164
 [Preserve]
 public class XUiC_ShapeInfoWindow : XUiController
 {
-	// Token: 0x060082F5 RID: 33525 RVA: 0x0030042C File Offset: 0x002FE62C
+	// Token: 0x0600831B RID: 33563 RVA: 0x00301C90 File Offset: 0x002FFE90
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -16,7 +16,7 @@ public class XUiC_ShapeInfoWindow : XUiController
 		}
 	}
 
-	// Token: 0x060082F6 RID: 33526 RVA: 0x0031D5E8 File Offset: 0x0031B7E8
+	// Token: 0x0600831C RID: 33564 RVA: 0x0031EF10 File Offset: 0x0031D110
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -145,7 +145,7 @@ public class XUiC_ShapeInfoWindow : XUiController
 		return base.GetBindingValueInternal(ref _value, _bindingName);
 	}
 
-	// Token: 0x060082F7 RID: 33527 RVA: 0x0031D8A0 File Offset: 0x0031BAA0
+	// Token: 0x0600831D RID: 33565 RVA: 0x0031F1C8 File Offset: 0x0031D3C8
 	public void SetShape(Block _newBlockData)
 	{
 		this.blockData = _newBlockData;
@@ -169,7 +169,7 @@ public class XUiC_ShapeInfoWindow : XUiController
 		base.RefreshBindings();
 	}
 
-	// Token: 0x060082F8 RID: 33528 RVA: 0x0031D920 File Offset: 0x0031BB20
+	// Token: 0x0600831E RID: 33566 RVA: 0x0031F248 File Offset: 0x0031D448
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string GetStatTitle(int index)
 	{
@@ -184,7 +184,7 @@ public class XUiC_ShapeInfoWindow : XUiController
 		return UIDisplayInfoManager.Current.GetLocalizedName(this.itemDisplayEntry.DisplayStats[index].StatType);
 	}
 
-	// Token: 0x060082F9 RID: 33529 RVA: 0x0031D9A0 File Offset: 0x0031BBA0
+	// Token: 0x0600831F RID: 33567 RVA: 0x0031F2C8 File Offset: 0x0031D4C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string GetStatValue(int index)
 	{
@@ -196,23 +196,23 @@ public class XUiC_ShapeInfoWindow : XUiController
 		return XUiM_ItemStack.GetStatItemValueTextWithCompareInfo(this.itemValue, ItemValue.None, this.xui.playerUI.entityPlayer, displayInfoEntry, false, true);
 	}
 
-	// Token: 0x0400611A RID: 24858
+	// Token: 0x0400612F RID: 24879
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Block blockData;
 
-	// Token: 0x0400611B RID: 24859
+	// Token: 0x04006130 RID: 24880
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string shapeName = "";
 
-	// Token: 0x0400611C RID: 24860
+	// Token: 0x04006131 RID: 24881
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemValue itemValue;
 
-	// Token: 0x0400611D RID: 24861
+	// Token: 0x04006132 RID: 24882
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemDisplayEntry itemDisplayEntry;
 
-	// Token: 0x0400611E RID: 24862
+	// Token: 0x04006133 RID: 24883
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor itemicontintcolorFormatter = new CachedStringFormatterXuiRgbaColor();
 }

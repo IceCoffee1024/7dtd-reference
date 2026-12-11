@@ -1,11 +1,11 @@
 ﻿using System;
 using Unity.Mathematics;
 
-// Token: 0x02000CE4 RID: 3300
+// Token: 0x02000CE5 RID: 3301
 public struct GroundWaterBounds
 {
-	// Token: 0x17000A9A RID: 2714
-	// (get) Token: 0x0600649E RID: 25758 RVA: 0x0027967D File Offset: 0x0027787D
+	// Token: 0x17000A9B RID: 2715
+	// (get) Token: 0x060064BF RID: 25791 RVA: 0x0027A9F5 File Offset: 0x00278BF5
 	public bool IsGroundWater
 	{
 		get
@@ -14,7 +14,7 @@ public struct GroundWaterBounds
 		}
 	}
 
-	// Token: 0x0600649F RID: 25759 RVA: 0x00279688 File Offset: 0x00277888
+	// Token: 0x060064C0 RID: 25792 RVA: 0x0027AA00 File Offset: 0x00278C00
 	public GroundWaterBounds(int _groundHeight, int _waterHeight)
 	{
 		this.state = 1;
@@ -22,13 +22,13 @@ public struct GroundWaterBounds
 		this.bottom = (byte)math.clamp(_groundHeight, 0, (int)this.waterHeight);
 	}
 
-	// Token: 0x04004E8B RID: 20107
+	// Token: 0x04004E9E RID: 20126
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte state;
 
-	// Token: 0x04004E8C RID: 20108
+	// Token: 0x04004E9F RID: 20127
 	public byte waterHeight;
 
-	// Token: 0x04004E8D RID: 20109
+	// Token: 0x04004EA0 RID: 20128
 	public byte bottom;
 }

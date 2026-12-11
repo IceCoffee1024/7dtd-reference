@@ -7,10 +7,10 @@ using XMLData.Exceptions;
 
 namespace XMLData
 {
-	// Token: 0x02001665 RID: 5733
+	// Token: 0x0200166A RID: 5738
 	public static class ParserUtils
 	{
-		// Token: 0x0600B362 RID: 45922 RVA: 0x0042E1F4 File Offset: 0x0042C3F4
+		// Token: 0x0600B39B RID: 45979 RVA: 0x004309D4 File Offset: 0x0042EBD4
 		[PublicizedFrom(EAccessModifier.Private)]
 		static ParserUtils()
 		{
@@ -19,19 +19,19 @@ namespace XMLData
 			ParserUtils.ci.NumberFormat.NumberGroupSeparator = ",";
 		}
 
-		// Token: 0x0600B363 RID: 45923 RVA: 0x0042E251 File Offset: 0x0042C451
+		// Token: 0x0600B39C RID: 45980 RVA: 0x00430A31 File Offset: 0x0042EC31
 		public static bool TryParseFloat(string _s, out float _result)
 		{
 			return float.TryParse(_s, NumberStyles.Any, ParserUtils.ci, out _result);
 		}
 
-		// Token: 0x0600B364 RID: 45924 RVA: 0x0042E264 File Offset: 0x0042C464
+		// Token: 0x0600B39D RID: 45981 RVA: 0x00430A44 File Offset: 0x0042EC44
 		public static bool TryParseDouble(string _s, out double _result)
 		{
 			return double.TryParse(_s, NumberStyles.Any, ParserUtils.ci, out _result);
 		}
 
-		// Token: 0x0600B365 RID: 45925 RVA: 0x0042E278 File Offset: 0x0042C478
+		// Token: 0x0600B39E RID: 45982 RVA: 0x00430A58 File Offset: 0x0042EC58
 		public static bool ParseBoolAttribute(PositionXmlElement _elem, string _attrName, bool _mandatory, bool _defaultValue)
 		{
 			if (_elem.HasAttribute(_attrName))
@@ -57,7 +57,7 @@ namespace XMLData
 			}
 		}
 
-		// Token: 0x0600B366 RID: 45926 RVA: 0x0042E30C File Offset: 0x0042C50C
+		// Token: 0x0600B39F RID: 45983 RVA: 0x00430AEC File Offset: 0x0042ECEC
 		public static string ParseStringAttribute(PositionXmlElement _elem, string _attrName, bool _mandatory, string _defaultValue = null)
 		{
 			if (_elem.HasAttribute(_attrName))
@@ -71,7 +71,7 @@ namespace XMLData
 			return _defaultValue;
 		}
 
-		// Token: 0x0600B367 RID: 45927 RVA: 0x0042E36C File Offset: 0x0042C56C
+		// Token: 0x0600B3A0 RID: 45984 RVA: 0x00430B4C File Offset: 0x0042ED4C
 		public static string ParseStringAttribute(XElement _elem, string _attrName, bool _mandatory, string _defaultValue = null)
 		{
 			if (_elem.HasAttribute(_attrName))
@@ -93,7 +93,7 @@ namespace XMLData
 			return _defaultValue;
 		}
 
-		// Token: 0x0600B368 RID: 45928 RVA: 0x0042E3E0 File Offset: 0x0042C5E0
+		// Token: 0x0600B3A1 RID: 45985 RVA: 0x00430BC0 File Offset: 0x0042EDC0
 		public static int ParseIntAttribute(PositionXmlElement _elem, string _attrName, bool _mandatory, int _defaultValue = 0)
 		{
 			if (_elem.HasAttribute(_attrName))
@@ -122,7 +122,7 @@ namespace XMLData
 			}
 		}
 
-		// Token: 0x0600B369 RID: 45929 RVA: 0x0042E468 File Offset: 0x0042C668
+		// Token: 0x0600B3A2 RID: 45986 RVA: 0x00430C48 File Offset: 0x0042EE48
 		public static void ParseRangeAttribute<T>(PositionXmlElement _elem, string _attrName, bool _mandatory, ref Range<T> _defaultAndOutput, bool _allowFixedValue, ParserUtils.ConverterDelegate<T> _converter)
 		{
 			if (!_elem.HasAttribute(_attrName))
@@ -193,11 +193,11 @@ namespace XMLData
 			}
 		}
 
-		// Token: 0x040086B3 RID: 34483
+		// Token: 0x040086D7 RID: 34519
 		public static readonly CultureInfo ci = (CultureInfo)CultureInfo.CurrentCulture.Clone();
 
-		// Token: 0x02001666 RID: 5734
-		// (Invoke) Token: 0x0600B36B RID: 45931
+		// Token: 0x0200166B RID: 5739
+		// (Invoke) Token: 0x0600B3A4 RID: 45988
 		public delegate bool ConverterDelegate<T>(string _in, out T _out);
 	}
 }

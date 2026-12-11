@@ -5,7 +5,7 @@ using System.Runtime.CompilerServices;
 [Serializable]
 public struct BlockValue : IEquatable<BlockValue>
 {
-	// Token: 0x060009C8 RID: 2504 RVA: 0x000430D7 File Offset: 0x000412D7
+	// Token: 0x060009CD RID: 2509 RVA: 0x0004306F File Offset: 0x0004126F
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public BlockValue(uint _rawData)
 	{
@@ -13,7 +13,7 @@ public struct BlockValue : IEquatable<BlockValue>
 		this.damage = 0;
 	}
 
-	// Token: 0x060009C9 RID: 2505 RVA: 0x000430E7 File Offset: 0x000412E7
+	// Token: 0x060009CE RID: 2510 RVA: 0x0004307F File Offset: 0x0004127F
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public BlockValue(uint _rawData, int _damage)
 	{
@@ -21,7 +21,7 @@ public struct BlockValue : IEquatable<BlockValue>
 		this.damage = _damage;
 	}
 
-	// Token: 0x060009CA RID: 2506 RVA: 0x000430F7 File Offset: 0x000412F7
+	// Token: 0x060009CF RID: 2511 RVA: 0x0004308F File Offset: 0x0004128F
 	public BlockValue set(int _type, byte _meta, byte _damage, byte _rotation)
 	{
 		this.type = _type;
@@ -31,8 +31,8 @@ public struct BlockValue : IEquatable<BlockValue>
 		return this;
 	}
 
-	// Token: 0x170000A3 RID: 163
-	// (get) Token: 0x060009CB RID: 2507 RVA: 0x0004311C File Offset: 0x0004131C
+	// Token: 0x170000A2 RID: 162
+	// (get) Token: 0x060009D0 RID: 2512 RVA: 0x000430B4 File Offset: 0x000412B4
 	public Block Block
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -42,15 +42,15 @@ public struct BlockValue : IEquatable<BlockValue>
 		}
 	}
 
-	// Token: 0x060009CC RID: 2508 RVA: 0x0004312A File Offset: 0x0004132A
+	// Token: 0x060009D1 RID: 2513 RVA: 0x000430C2 File Offset: 0x000412C2
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static uint GetTypeMasked(uint _v)
 	{
 		return _v & 65535U;
 	}
 
-	// Token: 0x170000A4 RID: 164
-	// (get) Token: 0x060009CD RID: 2509 RVA: 0x00043133 File Offset: 0x00041333
+	// Token: 0x170000A3 RID: 163
+	// (get) Token: 0x060009D2 RID: 2514 RVA: 0x000430CB File Offset: 0x000412CB
 	public bool isair
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -60,8 +60,8 @@ public struct BlockValue : IEquatable<BlockValue>
 		}
 	}
 
-	// Token: 0x170000A5 RID: 165
-	// (get) Token: 0x060009CE RID: 2510 RVA: 0x0004313E File Offset: 0x0004133E
+	// Token: 0x170000A4 RID: 164
+	// (get) Token: 0x060009D3 RID: 2515 RVA: 0x000430D6 File Offset: 0x000412D6
 	public bool isTerrain
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -71,8 +71,8 @@ public struct BlockValue : IEquatable<BlockValue>
 		}
 	}
 
-	// Token: 0x170000A6 RID: 166
-	// (get) Token: 0x060009CF RID: 2511 RVA: 0x0004314F File Offset: 0x0004134F
+	// Token: 0x170000A5 RID: 165
+	// (get) Token: 0x060009D4 RID: 2516 RVA: 0x000430E7 File Offset: 0x000412E7
 	public bool isWater
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -82,8 +82,8 @@ public struct BlockValue : IEquatable<BlockValue>
 		}
 	}
 
-	// Token: 0x170000A7 RID: 167
-	// (get) Token: 0x060009D0 RID: 2512 RVA: 0x0004317A File Offset: 0x0004137A
+	// Token: 0x170000A6 RID: 166
+	// (get) Token: 0x060009D5 RID: 2517 RVA: 0x00043112 File Offset: 0x00041312
 	public bool validCover
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -93,9 +93,9 @@ public struct BlockValue : IEquatable<BlockValue>
 		}
 	}
 
-	// Token: 0x170000A8 RID: 168
-	// (get) Token: 0x060009D1 RID: 2513 RVA: 0x0004319F File Offset: 0x0004139F
-	// (set) Token: 0x060009D2 RID: 2514 RVA: 0x000431AD File Offset: 0x000413AD
+	// Token: 0x170000A7 RID: 167
+	// (get) Token: 0x060009D6 RID: 2518 RVA: 0x00043137 File Offset: 0x00041337
+	// (set) Token: 0x060009D7 RID: 2519 RVA: 0x00043145 File Offset: 0x00041345
 	public int type
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -109,9 +109,9 @@ public struct BlockValue : IEquatable<BlockValue>
 		}
 	}
 
-	// Token: 0x170000A9 RID: 169
-	// (get) Token: 0x060009D3 RID: 2515 RVA: 0x000431C9 File Offset: 0x000413C9
-	// (set) Token: 0x060009D4 RID: 2516 RVA: 0x000431D8 File Offset: 0x000413D8
+	// Token: 0x170000A8 RID: 168
+	// (get) Token: 0x060009D8 RID: 2520 RVA: 0x00043161 File Offset: 0x00041361
+	// (set) Token: 0x060009D9 RID: 2521 RVA: 0x00043170 File Offset: 0x00041370
 	public byte rotation
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -125,8 +125,8 @@ public struct BlockValue : IEquatable<BlockValue>
 		}
 	}
 
-	// Token: 0x170000AA RID: 170
-	// (get) Token: 0x060009D5 RID: 2517 RVA: 0x000431F4 File Offset: 0x000413F4
+	// Token: 0x170000A9 RID: 169
+	// (get) Token: 0x060009DA RID: 2522 RVA: 0x0004318C File Offset: 0x0004138C
 	public bool isRotated45Degrees
 	{
 		get
@@ -135,9 +135,9 @@ public struct BlockValue : IEquatable<BlockValue>
 		}
 	}
 
-	// Token: 0x170000AB RID: 171
-	// (get) Token: 0x060009D6 RID: 2518 RVA: 0x0004320F File Offset: 0x0004140F
-	// (set) Token: 0x060009D7 RID: 2519 RVA: 0x0004321E File Offset: 0x0004141E
+	// Token: 0x170000AA RID: 170
+	// (get) Token: 0x060009DB RID: 2523 RVA: 0x000431A7 File Offset: 0x000413A7
+	// (set) Token: 0x060009DC RID: 2524 RVA: 0x000431B6 File Offset: 0x000413B6
 	public byte meta
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -151,9 +151,9 @@ public struct BlockValue : IEquatable<BlockValue>
 		}
 	}
 
-	// Token: 0x170000AC RID: 172
-	// (get) Token: 0x060009D8 RID: 2520 RVA: 0x0004323A File Offset: 0x0004143A
-	// (set) Token: 0x060009D9 RID: 2521 RVA: 0x00043249 File Offset: 0x00041449
+	// Token: 0x170000AB RID: 171
+	// (get) Token: 0x060009DD RID: 2525 RVA: 0x000431D2 File Offset: 0x000413D2
+	// (set) Token: 0x060009DE RID: 2526 RVA: 0x000431E1 File Offset: 0x000413E1
 	public byte meta2
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -167,9 +167,9 @@ public struct BlockValue : IEquatable<BlockValue>
 		}
 	}
 
-	// Token: 0x170000AD RID: 173
-	// (get) Token: 0x060009DA RID: 2522 RVA: 0x00043265 File Offset: 0x00041465
-	// (set) Token: 0x060009DB RID: 2523 RVA: 0x00043277 File Offset: 0x00041477
+	// Token: 0x170000AC RID: 172
+	// (get) Token: 0x060009DF RID: 2527 RVA: 0x000431FD File Offset: 0x000413FD
+	// (set) Token: 0x060009E0 RID: 2528 RVA: 0x0004320F File Offset: 0x0004140F
 	public byte meta2and1
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -183,8 +183,8 @@ public struct BlockValue : IEquatable<BlockValue>
 		}
 	}
 
-	// Token: 0x170000AE RID: 174
-	// (get) Token: 0x060009DC RID: 2524 RVA: 0x00043290 File Offset: 0x00041490
+	// Token: 0x170000AD RID: 173
+	// (get) Token: 0x060009E1 RID: 2529 RVA: 0x00043228 File Offset: 0x00041428
 	public byte meta3
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -194,9 +194,9 @@ public struct BlockValue : IEquatable<BlockValue>
 		}
 	}
 
-	// Token: 0x170000AF RID: 175
-	// (get) Token: 0x060009DD RID: 2525 RVA: 0x0004329E File Offset: 0x0004149E
-	// (set) Token: 0x060009DE RID: 2526 RVA: 0x000432AD File Offset: 0x000414AD
+	// Token: 0x170000AE RID: 174
+	// (get) Token: 0x060009E2 RID: 2530 RVA: 0x00043236 File Offset: 0x00041436
+	// (set) Token: 0x060009E3 RID: 2531 RVA: 0x00043245 File Offset: 0x00041445
 	public byte rotationAndMeta3
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -212,9 +212,9 @@ public struct BlockValue : IEquatable<BlockValue>
 		}
 	}
 
-	// Token: 0x170000B0 RID: 176
-	// (get) Token: 0x060009DF RID: 2527 RVA: 0x000432C9 File Offset: 0x000414C9
-	// (set) Token: 0x060009E0 RID: 2528 RVA: 0x000432DA File Offset: 0x000414DA
+	// Token: 0x170000AF RID: 175
+	// (get) Token: 0x060009E4 RID: 2532 RVA: 0x00043261 File Offset: 0x00041461
+	// (set) Token: 0x060009E5 RID: 2533 RVA: 0x00043272 File Offset: 0x00041472
 	public bool hasdecal
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -228,8 +228,8 @@ public struct BlockValue : IEquatable<BlockValue>
 		}
 	}
 
-	// Token: 0x170000B1 RID: 177
-	// (get) Token: 0x060009E1 RID: 2529 RVA: 0x000432FA File Offset: 0x000414FA
+	// Token: 0x170000B0 RID: 176
+	// (get) Token: 0x060009E6 RID: 2534 RVA: 0x00043292 File Offset: 0x00041492
 	public BlockFaceFlag rotatedWaterFlowMask
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -239,9 +239,9 @@ public struct BlockValue : IEquatable<BlockValue>
 		}
 	}
 
-	// Token: 0x170000B2 RID: 178
-	// (get) Token: 0x060009E2 RID: 2530 RVA: 0x0004320F File Offset: 0x0004140F
-	// (set) Token: 0x060009E3 RID: 2531 RVA: 0x0004321E File Offset: 0x0004141E
+	// Token: 0x170000B1 RID: 177
+	// (get) Token: 0x060009E7 RID: 2535 RVA: 0x000431A7 File Offset: 0x000413A7
+	// (set) Token: 0x060009E8 RID: 2536 RVA: 0x000431B6 File Offset: 0x000413B6
 	public BlockFace decalface
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -255,9 +255,9 @@ public struct BlockValue : IEquatable<BlockValue>
 		}
 	}
 
-	// Token: 0x170000B3 RID: 179
-	// (get) Token: 0x060009E4 RID: 2532 RVA: 0x0004323A File Offset: 0x0004143A
-	// (set) Token: 0x060009E5 RID: 2533 RVA: 0x00043249 File Offset: 0x00041449
+	// Token: 0x170000B2 RID: 178
+	// (get) Token: 0x060009E9 RID: 2537 RVA: 0x000431D2 File Offset: 0x000413D2
+	// (set) Token: 0x060009EA RID: 2538 RVA: 0x000431E1 File Offset: 0x000413E1
 	public byte decaltex
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -271,9 +271,9 @@ public struct BlockValue : IEquatable<BlockValue>
 		}
 	}
 
-	// Token: 0x170000B4 RID: 180
-	// (get) Token: 0x060009E6 RID: 2534 RVA: 0x00043312 File Offset: 0x00041512
-	// (set) Token: 0x060009E7 RID: 2535 RVA: 0x00043323 File Offset: 0x00041523
+	// Token: 0x170000B3 RID: 179
+	// (get) Token: 0x060009EB RID: 2539 RVA: 0x000432AA File Offset: 0x000414AA
+	// (set) Token: 0x060009EC RID: 2540 RVA: 0x000432BB File Offset: 0x000414BB
 	public bool ischild
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -287,9 +287,9 @@ public struct BlockValue : IEquatable<BlockValue>
 		}
 	}
 
-	// Token: 0x170000B5 RID: 181
-	// (get) Token: 0x060009E8 RID: 2536 RVA: 0x00043343 File Offset: 0x00041543
-	// (set) Token: 0x060009E9 RID: 2537 RVA: 0x0004334D File Offset: 0x0004154D
+	// Token: 0x170000B4 RID: 180
+	// (get) Token: 0x060009ED RID: 2541 RVA: 0x000432DB File Offset: 0x000414DB
+	// (set) Token: 0x060009EE RID: 2542 RVA: 0x000432E5 File Offset: 0x000414E5
 	public int parentx
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -304,9 +304,9 @@ public struct BlockValue : IEquatable<BlockValue>
 		}
 	}
 
-	// Token: 0x170000B6 RID: 182
-	// (get) Token: 0x060009EA RID: 2538 RVA: 0x00043359 File Offset: 0x00041559
-	// (set) Token: 0x060009EB RID: 2539 RVA: 0x00043364 File Offset: 0x00041564
+	// Token: 0x170000B5 RID: 181
+	// (get) Token: 0x060009EF RID: 2543 RVA: 0x000432F1 File Offset: 0x000414F1
+	// (set) Token: 0x060009F0 RID: 2544 RVA: 0x000432FC File Offset: 0x000414FC
 	public int parenty
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -321,9 +321,9 @@ public struct BlockValue : IEquatable<BlockValue>
 		}
 	}
 
-	// Token: 0x170000B7 RID: 183
-	// (get) Token: 0x060009EC RID: 2540 RVA: 0x00043371 File Offset: 0x00041571
-	// (set) Token: 0x060009ED RID: 2541 RVA: 0x0004337B File Offset: 0x0004157B
+	// Token: 0x170000B6 RID: 182
+	// (get) Token: 0x060009F1 RID: 2545 RVA: 0x00043309 File Offset: 0x00041509
+	// (set) Token: 0x060009F2 RID: 2546 RVA: 0x00043313 File Offset: 0x00041513
 	public int parentz
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -338,9 +338,9 @@ public struct BlockValue : IEquatable<BlockValue>
 		}
 	}
 
-	// Token: 0x170000B8 RID: 184
-	// (get) Token: 0x060009EE RID: 2542 RVA: 0x00043387 File Offset: 0x00041587
-	// (set) Token: 0x060009EF RID: 2543 RVA: 0x000433A0 File Offset: 0x000415A0
+	// Token: 0x170000B7 RID: 183
+	// (get) Token: 0x060009F3 RID: 2547 RVA: 0x0004331F File Offset: 0x0004151F
+	// (set) Token: 0x060009F4 RID: 2548 RVA: 0x00043338 File Offset: 0x00041538
 	public Vector3i parent
 	{
 		get
@@ -355,7 +355,7 @@ public struct BlockValue : IEquatable<BlockValue>
 		}
 	}
 
-	// Token: 0x060009F0 RID: 2544 RVA: 0x000433C8 File Offset: 0x000415C8
+	// Token: 0x060009F5 RID: 2549 RVA: 0x00043360 File Offset: 0x00041560
 	public static BlockValue Read(PooledBinaryReader br)
 	{
 		return new BlockValue
@@ -365,27 +365,27 @@ public struct BlockValue : IEquatable<BlockValue>
 		};
 	}
 
-	// Token: 0x060009F1 RID: 2545 RVA: 0x000433F8 File Offset: 0x000415F8
+	// Token: 0x060009F6 RID: 2550 RVA: 0x00043390 File Offset: 0x00041590
 	public readonly void Write(PooledBinaryWriter bw)
 	{
 		bw.Write(this.rawData);
 		bw.Write((ushort)this.damage);
 	}
 
-	// Token: 0x060009F2 RID: 2546 RVA: 0x00043413 File Offset: 0x00041613
+	// Token: 0x060009F7 RID: 2551 RVA: 0x000433AB File Offset: 0x000415AB
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public int GetForceToOtherBlock(BlockValue _other)
 	{
 		return Utils.FastMin(this.Block.blockMaterial.StabilityGlue, _other.Block.blockMaterial.StabilityGlue);
 	}
 
-	// Token: 0x060009F3 RID: 2547 RVA: 0x0004343B File Offset: 0x0004163B
+	// Token: 0x060009F8 RID: 2552 RVA: 0x000433D3 File Offset: 0x000415D3
 	public int ToItemType()
 	{
 		return this.type;
 	}
 
-	// Token: 0x060009F4 RID: 2548 RVA: 0x00043443 File Offset: 0x00041643
+	// Token: 0x060009F9 RID: 2553 RVA: 0x000433DB File Offset: 0x000415DB
 	public ItemValue ToItemValue()
 	{
 		return new ItemValue
@@ -394,26 +394,26 @@ public struct BlockValue : IEquatable<BlockValue>
 		};
 	}
 
-	// Token: 0x060009F5 RID: 2549 RVA: 0x0004343B File Offset: 0x0004163B
+	// Token: 0x060009FA RID: 2554 RVA: 0x000433D3 File Offset: 0x000415D3
 	public override int GetHashCode()
 	{
 		return this.type;
 	}
 
-	// Token: 0x060009F6 RID: 2550 RVA: 0x00043458 File Offset: 0x00041658
+	// Token: 0x060009FB RID: 2555 RVA: 0x000433F0 File Offset: 0x000415F0
 	public override bool Equals(object _other)
 	{
 		return _other is BlockValue && ((BlockValue)_other).type == this.type;
 	}
 
-	// Token: 0x060009F7 RID: 2551 RVA: 0x00043485 File Offset: 0x00041685
+	// Token: 0x060009FC RID: 2556 RVA: 0x0004341D File Offset: 0x0004161D
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public bool Equals(BlockValue _other)
 	{
 		return _other.type == this.type;
 	}
 
-	// Token: 0x060009F8 RID: 2552 RVA: 0x00043498 File Offset: 0x00041698
+	// Token: 0x060009FD RID: 2557 RVA: 0x00043430 File Offset: 0x00041630
 	public bool EqualsExceptRotation(BlockValue _other)
 	{
 		uint num = this.rawData & 4292935679U;
@@ -421,7 +421,7 @@ public struct BlockValue : IEquatable<BlockValue>
 		return num == num2;
 	}
 
-	// Token: 0x060009F9 RID: 2553 RVA: 0x000434C4 File Offset: 0x000416C4
+	// Token: 0x060009FE RID: 2558 RVA: 0x0004345C File Offset: 0x0004165C
 	public override string ToString()
 	{
 		if (!this.ischild)
@@ -451,101 +451,101 @@ public struct BlockValue : IEquatable<BlockValue>
 		return string.Format(text2, array2);
 	}
 
-	// Token: 0x040009EA RID: 2538
+	// Token: 0x040009EC RID: 2540
 	public const uint TypeMask = 65535U;
 
-	// Token: 0x040009EB RID: 2539
-	public const uint RotationMax = 31U;
-
-	// Token: 0x040009EC RID: 2540
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public const uint RotationMask = 2031616U;
-
 	// Token: 0x040009ED RID: 2541
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public const int RotationShift = 16;
+	public const uint RotationMax = 31U;
 
 	// Token: 0x040009EE RID: 2542
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const uint Metadata3Max = 1U;
+	public const uint RotationMask = 2031616U;
 
 	// Token: 0x040009EF RID: 2543
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const uint Metadata3Mask = 2097152U;
+	public const int RotationShift = 16;
 
 	// Token: 0x040009F0 RID: 2544
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const int Metadata3Shift = 21;
+	public const uint Metadata3Max = 1U;
 
 	// Token: 0x040009F1 RID: 2545
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const uint RotationMeta3Max = 63U;
+	public const uint Metadata3Mask = 2097152U;
 
 	// Token: 0x040009F2 RID: 2546
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const uint RotationMeta3Mask = 4128768U;
+	public const int Metadata3Shift = 21;
 
 	// Token: 0x040009F3 RID: 2547
-	public const uint MetadataMax = 15U;
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public const uint RotationMeta3Max = 63U;
 
 	// Token: 0x040009F4 RID: 2548
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const uint Metadata1Mask = 62914560U;
+	public const uint RotationMeta3Mask = 4128768U;
 
 	// Token: 0x040009F5 RID: 2549
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public const int Metadata1Shift = 22;
+	public const uint MetadataMax = 15U;
 
 	// Token: 0x040009F6 RID: 2550
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const uint Metadata2Mask = 1006632960U;
+	public const uint Metadata1Mask = 62914560U;
 
 	// Token: 0x040009F7 RID: 2551
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const int Metadata2Shift = 26;
+	public const int Metadata1Shift = 22;
 
 	// Token: 0x040009F8 RID: 2552
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const uint Metadata12Max = 255U;
+	public const uint Metadata2Mask = 1006632960U;
 
 	// Token: 0x040009F9 RID: 2553
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const uint ChildMask = 1073741824U;
+	public const int Metadata2Shift = 26;
 
 	// Token: 0x040009FA RID: 2554
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const int ChildShift = 30;
+	public const uint Metadata12Max = 255U;
 
 	// Token: 0x040009FB RID: 2555
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const uint HasDecalMask = 2147483648U;
+	public const uint ChildMask = 1073741824U;
 
 	// Token: 0x040009FC RID: 2556
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public const int HasDecalShift = 31;
+	public const int ChildShift = 30;
 
 	// Token: 0x040009FD RID: 2557
-	public static BlockValue Air;
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public const uint HasDecalMask = 2147483648U;
 
 	// Token: 0x040009FE RID: 2558
-	public uint rawData;
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public const int HasDecalShift = 31;
 
 	// Token: 0x040009FF RID: 2559
+	public static BlockValue Air;
+
+	// Token: 0x04000A00 RID: 2560
+	public uint rawData;
+
+	// Token: 0x04000A01 RID: 2561
 	public int damage;
 }

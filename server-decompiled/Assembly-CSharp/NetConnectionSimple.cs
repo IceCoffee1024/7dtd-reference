@@ -8,7 +8,7 @@ using UnityEngine.Networking;
 // Token: 0x0200077D RID: 1917
 public class NetConnectionSimple : NetConnectionAbs
 {
-	// Token: 0x06003923 RID: 14627 RVA: 0x001757F8 File Offset: 0x001739F8
+	// Token: 0x0600393E RID: 14654 RVA: 0x00176030 File Offset: 0x00174230
 	public NetConnectionSimple(int _channel, ClientInfo _clientInfo, INetworkClient _netClient, string _uniqueId, int _reservedHeaderBytes = 0, int _maxPacketSize = 0)
 		: base(_channel, _clientInfo, _netClient, _uniqueId)
 	{
@@ -35,7 +35,7 @@ public class NetConnectionSimple : NetConnectionAbs
 		this.writerThreadInfo = ThreadManager.StartThread("NCS_Writer_" + this.connectionIdentifier, new ThreadManager.ThreadFunctionDelegate(this.taskSerialize), null, null, true, false);
 	}
 
-	// Token: 0x06003924 RID: 14628 RVA: 0x00175924 File Offset: 0x00173B24
+	// Token: 0x0600393F RID: 14655 RVA: 0x0017615C File Offset: 0x0017435C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void InitStreams(bool _full)
 	{
@@ -92,7 +92,7 @@ public class NetConnectionSimple : NetConnectionAbs
 		this.writerStream.SetLength(0L);
 	}
 
-	// Token: 0x06003925 RID: 14629 RVA: 0x00175BC1 File Offset: 0x00173DC1
+	// Token: 0x06003940 RID: 14656 RVA: 0x001763F9 File Offset: 0x001745F9
 	public override void Disconnect(bool _kick)
 	{
 		base.Disconnect(_kick);
@@ -100,7 +100,7 @@ public class NetConnectionSimple : NetConnectionAbs
 		this.writerTriggerEvent.Set();
 	}
 
-	// Token: 0x06003926 RID: 14630 RVA: 0x00175BE4 File Offset: 0x00173DE4
+	// Token: 0x06003941 RID: 14657 RVA: 0x0017641C File Offset: 0x0017461C
 	public override void AddToSendQueue(NetPackage _package)
 	{
 		_package.RegisterSendQueue();
@@ -111,7 +111,7 @@ public class NetConnectionSimple : NetConnectionAbs
 		}
 	}
 
-	// Token: 0x06003927 RID: 14631 RVA: 0x00175C30 File Offset: 0x00173E30
+	// Token: 0x06003942 RID: 14658 RVA: 0x00176468 File Offset: 0x00174668
 	public override void FlushSendQueue()
 	{
 		object obj = this.writerListLockObj;
@@ -121,7 +121,7 @@ public class NetConnectionSimple : NetConnectionAbs
 		}
 	}
 
-	// Token: 0x06003928 RID: 14632 RVA: 0x00175C78 File Offset: 0x00173E78
+	// Token: 0x06003943 RID: 14659 RVA: 0x001764B0 File Offset: 0x001746B0
 	public override void AppendToReaderStream(byte[] _data, int _dataSize)
 	{
 		if (this.bDisconnected)
@@ -136,7 +136,7 @@ public class NetConnectionSimple : NetConnectionAbs
 		this.readerTriggerEvent.Set();
 	}
 
-	// Token: 0x06003929 RID: 14633 RVA: 0x00175CDC File Offset: 0x00173EDC
+	// Token: 0x06003944 RID: 14660 RVA: 0x00176514 File Offset: 0x00174714
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void taskDeserialize(ThreadManager.ThreadInfo _threadInfo)
 	{
@@ -272,15 +272,7 @@ public class NetConnectionSimple : NetConnectionAbs
 		}
 		catch (Exception ex)
 		{
-			if (this.cInfo != null)
-			{
-				Log.Error(string.Format("NCSimple_Deserializer (cl={0}, ch={1}) Message: {2}", this.cInfo.InternalId.CombinedString, this.channel, ex.Message));
-			}
-			else
-			{
-				Log.Error(string.Format("NCSimple_Deserializer (ch={0}) Message: {1}", this.channel, ex.Message));
-			}
-			Log.Exception(ex);
+			Log.Exception(ex, string.Format("NCSimple_Deserializer ({0}ch={1}) Message: {2}", (this.cInfo != null) ? ("cl=" + this.cInfo.InternalId.CombinedString + ", ") : null, this.channel, ex.Message), "Engine.Net", new SdtdErrorCodes?(SdtdErrorCodes.DeserializeError));
 			if (this.isServer)
 			{
 				this.Disconnect(true);
@@ -292,7 +284,7 @@ public class NetConnectionSimple : NetConnectionAbs
 		}
 	}
 
-	// Token: 0x0600392A RID: 14634 RVA: 0x001761BC File Offset: 0x001743BC
+	// Token: 0x06003945 RID: 14661 RVA: 0x001769EC File Offset: 0x00174BEC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void taskSerialize(ThreadManager.ThreadInfo _threadInfo)
 	{
@@ -364,7 +356,7 @@ public class NetConnectionSimple : NetConnectionAbs
 					}
 					catch (Exception ex)
 					{
-						Log.Exception(ex);
+						Log.Exception(ex, "Failed to send network buffers", "Engine.Net", new SdtdErrorCodes?(SdtdErrorCodes.NetworkSendError));
 						this.Disconnect(true);
 					}
 				}
@@ -413,15 +405,14 @@ public class NetConnectionSimple : NetConnectionAbs
 							catch (Exception ex2)
 							{
 								string text = ((this.cInfo != null) ? string.Format("(cl={0}, ch={1})", this.cInfo.InternalId.CombinedString, this.channel) : string.Format("(ch={0})", this.channel));
-								Log.Error(string.Concat(new string[]
+								Log.Exception(ex2, string.Concat(new string[]
 								{
 									"NCSimple ",
 									text,
 									" dropping package ",
 									netPackage.GetType().Name,
 									" serialization failed, or it exceeds the send buffer and must be chunked smaller."
-								}));
-								Log.Exception(ex2);
+								}), "Engine.Net", new SdtdErrorCodes?(SdtdErrorCodes.StreamWriteError));
 								netPackage.SendQueueHandled();
 								obj = this.writerListLockObj;
 								lock (obj)
@@ -430,7 +421,7 @@ public class NetConnectionSimple : NetConnectionAbs
 								}
 								num--;
 								i--;
-								goto IL_0476;
+								goto IL_0490;
 							}
 							MemoryStream memoryStream;
 							if (flag4)
@@ -481,7 +472,7 @@ public class NetConnectionSimple : NetConnectionAbs
 								i--;
 							}
 						}
-						IL_0476:;
+						IL_0490:;
 					}
 					if (this.reliableSendStreamUncompressed.Length > 0L)
 					{
@@ -496,15 +487,7 @@ public class NetConnectionSimple : NetConnectionAbs
 		}
 		catch (Exception ex3)
 		{
-			if (this.cInfo != null)
-			{
-				Log.Error(string.Format("NCSimple_Serializer (cl={0}, ch={1}) Message: {2}", this.cInfo.InternalId.CombinedString, this.channel, ex3.Message));
-			}
-			else
-			{
-				Log.Error(string.Format("NCSimple_Serializer (ch={0}) Message: {1}", this.channel, ex3.Message));
-			}
-			Log.Exception(ex3);
+			Log.Exception(ex3, string.Format("NCSimple_Serializer ({0}ch={1}) Message: {2}", (this.cInfo != null) ? ("cl=" + this.cInfo.InternalId.CombinedString + " ") : null, this.channel, ex3.Message), "Engine.Net", new SdtdErrorCodes?(SdtdErrorCodes.SerializeError));
 			if (this.isServer)
 			{
 				this.Disconnect(true);
@@ -516,7 +499,7 @@ public class NetConnectionSimple : NetConnectionAbs
 		}
 	}
 
-	// Token: 0x0600392B RID: 14635 RVA: 0x001767D8 File Offset: 0x001749D8
+	// Token: 0x06003946 RID: 14662 RVA: 0x00177018 File Offset: 0x00175218
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int WriteToPackageStagingStream(NetPackage package)
 	{
@@ -554,7 +537,7 @@ public class NetConnectionSimple : NetConnectionAbs
 		return num;
 	}
 
-	// Token: 0x0600392C RID: 14636 RVA: 0x001768E8 File Offset: 0x00174AE8
+	// Token: 0x06003947 RID: 14663 RVA: 0x00177128 File Offset: 0x00175328
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void StreamToBuffer(ref MemoryStream uncompressedStream, bool sendReliable, ref int packagesToSend, long milliseconds)
 	{
@@ -603,7 +586,7 @@ public class NetConnectionSimple : NetConnectionAbs
 		this.writerStream.SetLength(0L);
 	}
 
-	// Token: 0x0600392D RID: 14637 RVA: 0x00176AE0 File Offset: 0x00174CE0
+	// Token: 0x06003948 RID: 14664 RVA: 0x00177320 File Offset: 0x00175520
 	[PublicizedFrom(EAccessModifier.Private)]
 	public NetworkError SendBuffers()
 	{
@@ -619,7 +602,7 @@ public class NetConnectionSimple : NetConnectionAbs
 		return NetworkError.Ok;
 	}
 
-	// Token: 0x0600392E RID: 14638 RVA: 0x00176B14 File Offset: 0x00174D14
+	// Token: 0x06003949 RID: 14665 RVA: 0x00177354 File Offset: 0x00175554
 	[PublicizedFrom(EAccessModifier.Private)]
 	public NetworkError sendBuffersFromQueue(LinkedList<ArrayListMP<byte>> _sendQueue, bool _reliableDelivery)
 	{
@@ -652,7 +635,7 @@ public class NetConnectionSimple : NetConnectionAbs
 		return NetworkError.Ok;
 	}
 
-	// Token: 0x0600392F RID: 14639 RVA: 0x00176BBC File Offset: 0x00174DBC
+	// Token: 0x0600394A RID: 14666 RVA: 0x001773FC File Offset: 0x001755FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ArrayListMP<byte> splitSendBuffer(ArrayListMP<byte> _inBuf, LinkedList<ArrayListMP<byte>> _sendQueue)
 	{
@@ -686,119 +669,119 @@ public class NetConnectionSimple : NetConnectionAbs
 		return null;
 	}
 
-	// Token: 0x04002EAC RID: 11948
+	// Token: 0x04002EBA RID: 11962
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly int reservedHeaderBytes;
 
-	// Token: 0x04002EAD RID: 11949
+	// Token: 0x04002EBB RID: 11963
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly int maxPacketSize;
 
-	// Token: 0x04002EAE RID: 11950
+	// Token: 0x04002EBC RID: 11964
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly int maxPayloadPerPacket;
 
-	// Token: 0x04002EAF RID: 11951
+	// Token: 0x04002EBD RID: 11965
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int sendFrameHeaderBytes = 8;
 
-	// Token: 0x04002EB0 RID: 11952
+	// Token: 0x04002EBE RID: 11966
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly object writerListLockObj = new object();
 
-	// Token: 0x04002EB1 RID: 11953
+	// Token: 0x04002EBF RID: 11967
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<NetPackage> writerListPending = new List<NetPackage>();
 
-	// Token: 0x04002EB2 RID: 11954
+	// Token: 0x04002EC0 RID: 11968
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly ManualResetEvent writerTriggerEvent = new ManualResetEvent(false);
 
-	// Token: 0x04002EB3 RID: 11955
+	// Token: 0x04002EC1 RID: 11969
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly byte[] writerBuffer;
 
-	// Token: 0x04002EB4 RID: 11956
+	// Token: 0x04002EC2 RID: 11970
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ThreadManager.ThreadInfo writerThreadInfo;
 
-	// Token: 0x04002EB5 RID: 11957
+	// Token: 0x04002EC3 RID: 11971
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PooledBinaryWriter reliableSendStreamWriter;
 
-	// Token: 0x04002EB6 RID: 11958
+	// Token: 0x04002EC4 RID: 11972
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PooledBinaryWriter unreliableSendStreamWriter;
 
-	// Token: 0x04002EB7 RID: 11959
+	// Token: 0x04002EC5 RID: 11973
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PooledBinaryWriter packageStagingStreamWriter;
 
-	// Token: 0x04002EB8 RID: 11960
+	// Token: 0x04002EC6 RID: 11974
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MemoryStream packageStagingStream;
 
-	// Token: 0x04002EB9 RID: 11961
+	// Token: 0x04002EC7 RID: 11975
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MemoryStream reliableSendStreamUncompressed;
 
-	// Token: 0x04002EBA RID: 11962
+	// Token: 0x04002EC8 RID: 11976
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MemoryStream unreliableSendStreamUncompressed;
 
-	// Token: 0x04002EBB RID: 11963
+	// Token: 0x04002EC9 RID: 11977
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MemoryStream sendStreamCompressed;
 
-	// Token: 0x04002EBC RID: 11964
+	// Token: 0x04002ECA RID: 11978
 	[PublicizedFrom(EAccessModifier.Private)]
 	public DeflateOutputStream sendZipStream;
 
-	// Token: 0x04002EBD RID: 11965
+	// Token: 0x04002ECB RID: 11979
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MemoryStream writerStream;
 
-	// Token: 0x04002EBE RID: 11966
+	// Token: 0x04002ECC RID: 11980
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly LinkedList<ArrayListMP<byte>> reliableBufsToSend = new LinkedList<ArrayListMP<byte>>();
 
-	// Token: 0x04002EBF RID: 11967
+	// Token: 0x04002ECD RID: 11981
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly LinkedList<ArrayListMP<byte>> unreliableBufsToSend = new LinkedList<ArrayListMP<byte>>();
 
-	// Token: 0x04002EC0 RID: 11968
+	// Token: 0x04002ECE RID: 11982
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly ManualResetEvent readerTriggerEvent = new ManualResetEvent(false);
 
-	// Token: 0x04002EC1 RID: 11969
+	// Token: 0x04002ECF RID: 11983
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ThreadManager.ThreadInfo readerThreadInfo;
 
-	// Token: 0x04002EC2 RID: 11970
+	// Token: 0x04002ED0 RID: 11984
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly byte[] readerBuffer;
 
-	// Token: 0x04002EC3 RID: 11971
+	// Token: 0x04002ED1 RID: 11985
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MemoryStream receiveStreamCompressed;
 
-	// Token: 0x04002EC4 RID: 11972
+	// Token: 0x04002ED2 RID: 11986
 	[PublicizedFrom(EAccessModifier.Private)]
 	public MemoryStream receiveStreamUncompressed;
 
-	// Token: 0x04002EC5 RID: 11973
+	// Token: 0x04002ED3 RID: 11987
 	[PublicizedFrom(EAccessModifier.Private)]
 	public DeflateInputStream receiveZipStream;
 
-	// Token: 0x04002EC6 RID: 11974
+	// Token: 0x04002ED4 RID: 11988
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly PooledBinaryReader receiveStreamReader = new PooledBinaryReader();
 
-	// Token: 0x04002EC7 RID: 11975
+	// Token: 0x04002ED5 RID: 11989
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Queue<NetConnectionSimple.RecvBuffer> receivedBuffers = new Queue<NetConnectionSimple.RecvBuffer>();
 
-	// Token: 0x04002EC8 RID: 11976
+	// Token: 0x04002ED6 RID: 11990
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int networkErrorCooldownMs = 500;
 
@@ -806,17 +789,17 @@ public class NetConnectionSimple : NetConnectionAbs
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct RecvBuffer
 	{
-		// Token: 0x06003930 RID: 14640 RVA: 0x00176C70 File Offset: 0x00174E70
+		// Token: 0x0600394B RID: 14667 RVA: 0x001774B0 File Offset: 0x001756B0
 		public RecvBuffer(byte[] _data, int _size)
 		{
 			this.Data = _data;
 			this.Size = _size;
 		}
 
-		// Token: 0x04002EC9 RID: 11977
+		// Token: 0x04002ED7 RID: 11991
 		public readonly byte[] Data;
 
-		// Token: 0x04002ECA RID: 11978
+		// Token: 0x04002ED8 RID: 11992
 		public readonly int Size;
 	}
 }

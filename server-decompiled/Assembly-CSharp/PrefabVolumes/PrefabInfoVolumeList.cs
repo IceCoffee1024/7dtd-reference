@@ -4,17 +4,17 @@ using System.Text;
 
 namespace PrefabVolumes
 {
-	// Token: 0x0200190F RID: 6415
+	// Token: 0x02001921 RID: 6433
 	public class PrefabInfoVolumeList : PrefabVolumeListAbs<PrefabInfoVolumeList, PrefabInfoVolume>
 	{
-		// Token: 0x0600C59A RID: 50586 RVA: 0x0048A26B File Offset: 0x0048846B
+		// Token: 0x0600C60A RID: 50698 RVA: 0x0048D54F File Offset: 0x0048B74F
 		public PrefabInfoVolumeList(Prefab _owner)
 			: base(_owner)
 		{
 		}
 
-		// Token: 0x170018E6 RID: 6374
-		// (get) Token: 0x0600C59B RID: 50587 RVA: 0x0002F260 File Offset: 0x0002D460
+		// Token: 0x170018FC RID: 6396
+		// (get) Token: 0x0600C60B RID: 50699 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 		public override PrefabVolumeAbs.EVolumeType VolumeType
 		{
 			get
@@ -23,8 +23,8 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x170018E7 RID: 6375
-		// (get) Token: 0x0600C59C RID: 50588 RVA: 0x0048A274 File Offset: 0x00488474
+		// Token: 0x170018FD RID: 6397
+		// (get) Token: 0x0600C60C RID: 50700 RVA: 0x0048D558 File Offset: 0x0048B758
 		public override SelectionCategory SelectionCategory
 		{
 			[PublicizedFrom(EAccessModifier.Protected)]
@@ -34,7 +34,7 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x0600C59D RID: 50589 RVA: 0x0048A280 File Offset: 0x00488480
+		// Token: 0x0600C60D RID: 50701 RVA: 0x0048D564 File Offset: 0x0048B764
 		public override void ReadFromProperties(DynamicProperties _properties)
 		{
 			this.List.Clear();
@@ -55,7 +55,7 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x0600C59E RID: 50590 RVA: 0x0048A370 File Offset: 0x00488570
+		// Token: 0x0600C60E RID: 50702 RVA: 0x0048D654 File Offset: 0x0048B854
 		public override void WriteToProperties(DynamicProperties _properties)
 		{
 			StringBuilder stringBuilder = new StringBuilder();

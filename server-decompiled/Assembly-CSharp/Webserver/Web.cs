@@ -14,15 +14,15 @@ using Webserver.WebAPI;
 
 namespace Webserver
 {
-	// Token: 0x02001B21 RID: 6945
+	// Token: 0x02001B33 RID: 6963
 	public class Web : IConsoleServer
 	{
 		// Token: 0x1400011A RID: 282
-		// (add) Token: 0x0600D0DB RID: 53467 RVA: 0x004BA7F0 File Offset: 0x004B89F0
-		// (remove) Token: 0x0600D0DC RID: 53468 RVA: 0x004BA824 File Offset: 0x004B8A24
+		// (add) Token: 0x0600D14B RID: 53579 RVA: 0x004BDB28 File Offset: 0x004BBD28
+		// (remove) Token: 0x0600D14C RID: 53580 RVA: 0x004BDB5C File Offset: 0x004BBD5C
 		public static event Action<Web> ServerInitialized;
 
-		// Token: 0x0600D0DD RID: 53469 RVA: 0x004BA858 File Offset: 0x004B8A58
+		// Token: 0x0600D14D RID: 53581 RVA: 0x004BDB90 File Offset: 0x004BBD90
 		public Web()
 		{
 			try
@@ -67,12 +67,11 @@ namespace Webserver
 			}
 			catch (Exception ex)
 			{
-				Log.Error("[Web] Error in Web.ctor: ");
-				Log.Exception(ex);
+				Log.Exception(ex, "[Web] Error in Web.ctor: ", "WebServer", new SdtdErrorCodes?(SdtdErrorCodes.ConstructorError));
 			}
 		}
 
-		// Token: 0x0600D0DE RID: 53470 RVA: 0x004BAA24 File Offset: 0x004B8C24
+		// Token: 0x0600D14E RID: 53582 RVA: 0x004BDD64 File Offset: 0x004BBF64
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void RegisterDefaultHandlers()
 		{
@@ -89,7 +88,7 @@ namespace Webserver
 			this.RegisterPathHandler("/api/", new ApiHandler());
 		}
 
-		// Token: 0x0600D0DF RID: 53471 RVA: 0x004BAAF0 File Offset: 0x004B8CF0
+		// Token: 0x0600D14F RID: 53583 RVA: 0x004BDE30 File Offset: 0x004BC030
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static string DetectWebserverFolder()
 		{
@@ -106,7 +105,7 @@ namespace Webserver
 			return text;
 		}
 
-		// Token: 0x0600D0E0 RID: 53472 RVA: 0x004BAB7C File Offset: 0x004B8D7C
+		// Token: 0x0600D150 RID: 53584 RVA: 0x004BDEBC File Offset: 0x004BC0BC
 		public void RegisterPathHandler(string _urlBasePath, AbsHandler _handler)
 		{
 			using (List<AbsHandler>.Enumerator enumerator = this.handlers.GetEnumerator())
@@ -124,7 +123,7 @@ namespace Webserver
 			_handler.SetBasePathAndParent(this, _urlBasePath);
 		}
 
-		// Token: 0x0600D0E1 RID: 53473 RVA: 0x004BAC00 File Offset: 0x004B8E00
+		// Token: 0x0600D151 RID: 53585 RVA: 0x004BDF40 File Offset: 0x004BC140
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void RegisterWebMods(bool _useStaticCache)
 		{
@@ -144,13 +143,12 @@ namespace Webserver
 				}
 				catch (Exception ex2)
 				{
-					Log.Error("[Web] Failed loading web mods from mod " + mod.Name);
-					Log.Exception(ex2);
+					Log.Exception(ex2, "[Web] Failed loading web mods from mod " + mod.Name, "WebServer", new SdtdErrorCodes?(SdtdErrorCodes.ModLoadingError));
 				}
 			}
 		}
 
-		// Token: 0x0600D0E2 RID: 53474 RVA: 0x004BACBC File Offset: 0x004B8EBC
+		// Token: 0x0600D152 RID: 53586 RVA: 0x004BE008 File Offset: 0x004BC208
 		public void Disconnect()
 		{
 			if (this.shutdown)
@@ -173,18 +171,18 @@ namespace Webserver
 			}
 		}
 
-		// Token: 0x0600D0E3 RID: 53475 RVA: 0x004BAD54 File Offset: 0x004B8F54
+		// Token: 0x0600D153 RID: 53587 RVA: 0x004BE0A0 File Offset: 0x004BC2A0
 		public void SendLine(string _line)
 		{
 			this.ConnectionHandler.SendLine(_line);
 		}
 
-		// Token: 0x0600D0E4 RID: 53476 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600D154 RID: 53588 RVA: 0x000027FC File Offset: 0x000009FC
 		public void SendLog(string _formattedMessage, string _plainMessage, string _trace, LogType _type, DateTime _timestamp, long _uptime)
 		{
 		}
 
-		// Token: 0x0600D0E5 RID: 53477 RVA: 0x004BAD64 File Offset: 0x004B8F64
+		// Token: 0x0600D155 RID: 53589 RVA: 0x004BE0B0 File Offset: 0x004BC2B0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void HandleRequest(IAsyncResult _result)
 		{
@@ -257,8 +255,7 @@ namespace Webserver
 			}
 			catch (Exception ex2)
 			{
-				Log.Error("[Web] Error in Web.HandleRequest(): ");
-				Log.Exception(ex2);
+				Log.Exception(ex2, "[Web] Error in Web.HandleRequest(): ", "WebServer", new SdtdErrorCodes?(SdtdErrorCodes.NetworkHandleRequestError));
 			}
 			finally
 			{
@@ -269,7 +266,7 @@ namespace Webserver
 			}
 		}
 
-		// Token: 0x0600D0E6 RID: 53478 RVA: 0x004BAF64 File Offset: 0x004B9164
+		// Token: 0x0600D156 RID: 53590 RVA: 0x004BE2BC File Offset: 0x004BC4BC
 		public void ApplyPathHandler(RequestContext _context)
 		{
 			int i = this.handlers.Count - 1;
@@ -295,7 +292,7 @@ namespace Webserver
 			_context.Response.StatusCode = 404;
 		}
 
-		// Token: 0x0600D0E7 RID: 53479 RVA: 0x004BAFE4 File Offset: 0x004B91E4
+		// Token: 0x0600D157 RID: 53591 RVA: 0x004BE33C File Offset: 0x004BC53C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int DoAuthentication(SpaceWizards.HttpListener.HttpListenerRequest _req, out WebConnection _con)
 		{
@@ -337,51 +334,51 @@ namespace Webserver
 			return 2000;
 		}
 
-		// Token: 0x04009E16 RID: 40470
+		// Token: 0x04009E81 RID: 40577
 		public const string DataPath = "Data/Web";
 
-		// Token: 0x04009E17 RID: 40471
+		// Token: 0x04009E82 RID: 40578
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string indexPageUrl = "/app";
 
-		// Token: 0x04009E18 RID: 40472
+		// Token: 0x04009E83 RID: 40579
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly List<AbsHandler> handlers = new List<AbsHandler>();
 
-		// Token: 0x04009E19 RID: 40473
+		// Token: 0x04009E84 RID: 40580
 		public readonly List<WebMod> WebMods = new List<WebMod>();
 
-		// Token: 0x04009E1A RID: 40474
+		// Token: 0x04009E85 RID: 40581
 		public readonly ConnectionHandler ConnectionHandler;
 
-		// Token: 0x04009E1B RID: 40475
+		// Token: 0x04009E86 RID: 40582
 		public readonly OpenApiHelpers OpenApiHelpers;
 
-		// Token: 0x04009E1C RID: 40476
+		// Token: 0x04009E87 RID: 40583
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly SpaceWizards.HttpListener.HttpListener listener = new SpaceWizards.HttpListener.HttpListener();
 
-		// Token: 0x04009E1D RID: 40477
+		// Token: 0x04009E88 RID: 40584
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Version httpProtocolVersion = new Version(1, 1);
 
-		// Token: 0x04009E1E RID: 40478
+		// Token: 0x04009E89 RID: 40585
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly AsyncCallback handleRequestDelegate;
 
-		// Token: 0x04009E1F RID: 40479
+		// Token: 0x04009E8A RID: 40586
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool shutdown;
 
-		// Token: 0x04009E20 RID: 40480
+		// Token: 0x04009E8B RID: 40587
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly CustomSampler authSampler = CustomSampler.Create("Auth", false);
 
-		// Token: 0x04009E21 RID: 40481
+		// Token: 0x04009E8C RID: 40588
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly CustomSampler cookieSampler = CustomSampler.Create("ConCookie", false);
 
-		// Token: 0x04009E22 RID: 40482
+		// Token: 0x04009E8D RID: 40589
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly CustomSampler handlerSampler = CustomSampler.Create("Handler", false);
 	}

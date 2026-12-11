@@ -1,17 +1,17 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x0200064F RID: 1615
+// Token: 0x0200064E RID: 1614
 public class MeshGeneratorPrefab : MeshGenerator
 {
-	// Token: 0x06003489 RID: 13449 RVA: 0x00155584 File Offset: 0x00153784
+	// Token: 0x060034A0 RID: 13472 RVA: 0x00155B48 File Offset: 0x00153D48
 	public MeshGeneratorPrefab(Prefab _prefab)
 		: base(_prefab)
 	{
 		this.prefab = _prefab;
 	}
 
-	// Token: 0x0600348A RID: 13450 RVA: 0x0015561C File Offset: 0x0015381C
+	// Token: 0x060034A1 RID: 13473 RVA: 0x00155BE0 File Offset: 0x00153DE0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void CreateMesh(Vector3i _worldPos, Vector3 _drawPosOffset, Vector3i _start, Vector3i _end, VoxelMesh[] _meshes, bool _bCalcAmbientLight, bool _bOnlyDistortVertices)
 	{
@@ -19,7 +19,7 @@ public class MeshGeneratorPrefab : MeshGenerator
 		this.build(MeshGeneratorPrefab.cVectorAdd + _drawPosOffset, new Vector3i(_start.x, _start.y, _start.z), new Vector3i(_end.x, _end.y, _end.z), _meshes[5]);
 	}
 
-	// Token: 0x0600348B RID: 13451 RVA: 0x00155680 File Offset: 0x00153880
+	// Token: 0x060034A2 RID: 13474 RVA: 0x00155C44 File Offset: 0x00153E44
 	[PublicizedFrom(EAccessModifier.Private)]
 	public sbyte getDensity(int _x, int _y, int _z, int _idxInBlockValues = -1)
 	{
@@ -40,7 +40,7 @@ public class MeshGeneratorPrefab : MeshGenerator
 		return this.prefab.GetDensity(_x, _y, _z);
 	}
 
-	// Token: 0x0600348C RID: 13452 RVA: 0x001556CE File Offset: 0x001538CE
+	// Token: 0x060034A3 RID: 13475 RVA: 0x00155C92 File Offset: 0x00153E92
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockValue getBlockValue(int _x, int _y, int _z)
 	{
@@ -53,14 +53,14 @@ public class MeshGeneratorPrefab : MeshGenerator
 		return this.prefab.GetBlockNoDamage(this.prefab.GetLocalRotation(), _x, _y, _z);
 	}
 
-	// Token: 0x0600348D RID: 13453 RVA: 0x00155704 File Offset: 0x00153904
+	// Token: 0x060034A4 RID: 13476 RVA: 0x00155CC8 File Offset: 0x00153EC8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool checkCoordinates(int _x, int _y, int _z)
 	{
 		return _x >= 0 && _x < this.prefab.size.x && _y >= 0 && _y < this.prefab.size.y && _z >= 0 && _z < this.prefab.size.z;
 	}
 
-	// Token: 0x0600348E RID: 13454 RVA: 0x0015575C File Offset: 0x0015395C
+	// Token: 0x060034A5 RID: 13477 RVA: 0x00155D20 File Offset: 0x00153F20
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isTopSoil(int _x, int _z)
 	{
@@ -68,7 +68,7 @@ public class MeshGeneratorPrefab : MeshGenerator
 		return chunkFromWorldPos != null && chunkFromWorldPos.IsTopSoil(_x & 15, _z & 15);
 	}
 
-	// Token: 0x0600348F RID: 13455 RVA: 0x00155790 File Offset: 0x00153990
+	// Token: 0x060034A6 RID: 13478 RVA: 0x00155D54 File Offset: 0x00153F54
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int GetTerrainHeight(int _x, int _z)
 	{
@@ -80,7 +80,7 @@ public class MeshGeneratorPrefab : MeshGenerator
 		return (int)chunkFromWorldPos.GetTerrainHeight(_x & 15, _z & 15);
 	}
 
-	// Token: 0x06003490 RID: 13456 RVA: 0x001557C4 File Offset: 0x001539C4
+	// Token: 0x060034A7 RID: 13479 RVA: 0x00155D88 File Offset: 0x00153F88
 	public void GenerateMeshOffset(Vector3i _worldStartPos, Vector3i _worldEndPos, VoxelMesh[] _meshes)
 	{
 		base.CreateMesh(Vector3i.zero, Vector3.zero, _worldStartPos - new Vector3i(1, 0, 1), _worldEndPos, _meshes, true, false);
@@ -91,7 +91,7 @@ public class MeshGeneratorPrefab : MeshGenerator
 		}
 	}
 
-	// Token: 0x06003491 RID: 13457 RVA: 0x00155848 File Offset: 0x00153A48
+	// Token: 0x060034A8 RID: 13480 RVA: 0x00155E0C File Offset: 0x0015400C
 	public void GenerateMeshNoTerrain(Vector3i _worldStartPos, Vector3i _worldEndPos, VoxelMesh[] _meshes)
 	{
 		base.CreateMesh(Vector3i.zero, Vector3.zero, _worldStartPos, _worldEndPos, _meshes, true, false);
@@ -101,7 +101,7 @@ public class MeshGeneratorPrefab : MeshGenerator
 		}
 	}
 
-	// Token: 0x06003492 RID: 13458 RVA: 0x00155880 File Offset: 0x00153A80
+	// Token: 0x060034A9 RID: 13481 RVA: 0x00155E44 File Offset: 0x00154044
 	public void GenerateMeshTerrainOnly(Vector3i _worldStartPos, Vector3i _worldEndPos, VoxelMesh[] _meshes)
 	{
 		this.build(Vector3.zero, new Vector3i(_worldStartPos.x, _worldStartPos.y, _worldStartPos.z), new Vector3i(_worldEndPos.x, _worldEndPos.y, _worldEndPos.z), _meshes[5]);
@@ -111,7 +111,7 @@ public class MeshGeneratorPrefab : MeshGenerator
 		}
 	}
 
-	// Token: 0x06003493 RID: 13459 RVA: 0x001558E0 File Offset: 0x00153AE0
+	// Token: 0x060034AA RID: 13482 RVA: 0x00155EA4 File Offset: 0x001540A4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool calcTopSoil(int _x, int _y, int _z)
 	{
@@ -141,7 +141,7 @@ public class MeshGeneratorPrefab : MeshGenerator
 		return _y > num && this.isTopSoil(_x - 1, _z);
 	}
 
-	// Token: 0x06003494 RID: 13460 RVA: 0x00155988 File Offset: 0x00153B88
+	// Token: 0x060034AB RID: 13483 RVA: 0x00155F4C File Offset: 0x0015414C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int GetTextureFor(int _x, int _y, int _z, int idx)
 	{
@@ -165,7 +165,7 @@ public class MeshGeneratorPrefab : MeshGenerator
 		return VoxelMeshTerrain.EncodeTexIds(sideTextureId, sideTextureId2);
 	}
 
-	// Token: 0x06003495 RID: 13461 RVA: 0x00155A10 File Offset: 0x00153C10
+	// Token: 0x060034AC RID: 13484 RVA: 0x00155FD4 File Offset: 0x001541D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void calcLights(int _x, int _y, int _z, out byte _sun, out byte _block)
 	{
@@ -189,14 +189,14 @@ public class MeshGeneratorPrefab : MeshGenerator
 		_block = Utils.FastMax(b3, b4);
 	}
 
-	// Token: 0x06003496 RID: 13462 RVA: 0x001529E6 File Offset: 0x00150BE6
+	// Token: 0x060034AD RID: 13485 RVA: 0x00152FAA File Offset: 0x001511AA
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int GetDeckIndex(int x, int y, int z)
 	{
 		return x * 16 * 4 + y * 4 + z;
 	}
 
-	// Token: 0x06003497 RID: 13463 RVA: 0x00155C34 File Offset: 0x00153E34
+	// Token: 0x060034AE RID: 13486 RVA: 0x001561F8 File Offset: 0x001543F8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void build(Vector3 _drawPosOffset, Vector3i _start, Vector3i _end, VoxelMesh _mesh)
 	{
@@ -284,7 +284,7 @@ public class MeshGeneratorPrefab : MeshGenerator
 						int triangleCount = regularCellData.GetTriangleCount();
 						if (num2 + triangleCount > 8192)
 						{
-							goto IL_09E6;
+							goto IL_09CF;
 						}
 						int vertexCount = regularCellData.GetVertexCount();
 						Transvoxel.RegularVertexData.Row row = Transvoxel.regularVertexData[num6];
@@ -309,22 +309,17 @@ public class MeshGeneratorPrefab : MeshGenerator
 									if ((num17 & 4) != 0)
 									{
 										num9 = (int)array2[num4 - ((num17 >> 1) & 1), num5 - (num17 & 1), num16];
-										goto IL_08E5;
+										goto IL_08CE;
 									}
 									try
 									{
 										num9 = (int)array[num4 - (num17 >> 1), num5 - (num17 & 1), num16];
-										goto IL_08E5;
+										goto IL_08CE;
 									}
 									catch
 									{
-										Log.Error("Out of bounds! dY='{0}' x='{1}' edgeIndex='{2}'", new object[]
-										{
-											num4 - (num17 >> 1),
-											num5 - (num17 & 1),
-											num16
-										});
-										goto IL_08E5;
+										Log.Error(string.Format("Out of bounds! dY='{0}' x='{1}' edgeIndex='{2}'", num4 - (num17 >> 1), num5 - (num17 & 1), num16));
+										goto IL_08CE;
 									}
 								}
 								num9 = num++;
@@ -342,7 +337,7 @@ public class MeshGeneratorPrefab : MeshGenerator
 									}
 									catch
 									{
-										Log.Error("Out of bounds! dY='{0}' x='{1}' edgeIndex='{2}'", new object[] { num4, num5, num16 });
+										Log.Error(string.Format("Out of bounds! dY='{0}' x='{1}' edgeIndex='{2}'", num4, num5, num16));
 									}
 								}
 								this.globalVertexIndex[num8] = num9;
@@ -352,7 +347,7 @@ public class MeshGeneratorPrefab : MeshGenerator
 								if (num12 == 7)
 								{
 									num9 = (int)array[num4, num5, 0];
-									goto IL_08E5;
+									goto IL_08CE;
 								}
 								int num19 = num12 ^ 7;
 								if ((num19 & num3) == num19)
@@ -360,10 +355,10 @@ public class MeshGeneratorPrefab : MeshGenerator
 									if ((num19 & 4) != 0)
 									{
 										num9 = (int)array2[num4 - ((num19 >> 1) & 1), num5 - (num19 & 1), 0];
-										goto IL_08E5;
+										goto IL_08CE;
 									}
 									num9 = (int)array[num4 - (num19 >> 1), num5 - (num19 & 1), 0];
-									goto IL_08E5;
+									goto IL_08CE;
 								}
 								else
 								{
@@ -384,10 +379,10 @@ public class MeshGeneratorPrefab : MeshGenerator
 									if ((num20 & 4) != 0)
 									{
 										num9 = (int)array2[num4 - ((num20 >> 1) & 1), num5 - (num20 & 1), 0];
-										goto IL_08E5;
+										goto IL_08CE;
 									}
 									num9 = (int)array[num4 - (num20 >> 1), num5 - (num20 & 1), 0];
-									goto IL_08E5;
+									goto IL_08CE;
 								}
 								else
 								{
@@ -400,12 +395,12 @@ public class MeshGeneratorPrefab : MeshGenerator
 									this.globalVertexIndex[num8] = num9;
 								}
 							}
-							IL_08F0:
+							IL_08D9:
 							num8++;
 							continue;
-							IL_08E5:
+							IL_08CE:
 							this.globalVertexIndex[num8] = num9;
-							goto IL_08F0;
+							goto IL_08D9;
 						}
 						if (b2 != 255)
 						{
@@ -429,7 +424,7 @@ public class MeshGeneratorPrefab : MeshGenerator
 			num3 = 4;
 			b ^= 1;
 		}
-		IL_09E6:
+		IL_09CF:
 		int num24 = 0;
 		for (int num25 = 0; num25 < num; num25++)
 		{
@@ -519,7 +514,7 @@ public class MeshGeneratorPrefab : MeshGenerator
 		}
 	}
 
-	// Token: 0x06003498 RID: 13464 RVA: 0x00156B6C File Offset: 0x00154D6C
+	// Token: 0x060034AF RID: 13487 RVA: 0x0015711C File Offset: 0x0015531C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CalculateSecondaryPosition(int level, int buildVertex)
 	{
@@ -586,14 +581,14 @@ public class MeshGeneratorPrefab : MeshGenerator
 		}
 	}
 
-	// Token: 0x06003499 RID: 13465 RVA: 0x0004E452 File Offset: 0x0004C652
+	// Token: 0x060034B0 RID: 13488 RVA: 0x0004E4CA File Offset: 0x0004C6CA
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 CalculateNormal(Vector3i coord)
 	{
 		return Vector3.zero;
 	}
 
-	// Token: 0x0600349A RID: 13466 RVA: 0x00156FDC File Offset: 0x001551DC
+	// Token: 0x060034B1 RID: 13489 RVA: 0x0015758C File Offset: 0x0015578C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 CalculateNormal(Vector3i coord0, Vector3i coord1, int t, int u)
 	{
@@ -604,7 +599,7 @@ public class MeshGeneratorPrefab : MeshGenerator
 		return vector3;
 	}
 
-	// Token: 0x0600349B RID: 13467 RVA: 0x00157018 File Offset: 0x00155218
+	// Token: 0x060034B2 RID: 13490 RVA: 0x001575C8 File Offset: 0x001557C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void FindSurfaceCrossingEdge(int level, Vector3i coord0, Vector3i coord1, ref int d0, ref int d1)
 	{
@@ -629,67 +624,67 @@ public class MeshGeneratorPrefab : MeshGenerator
 		}
 	}
 
-	// Token: 0x04002978 RID: 10616
+	// Token: 0x04002981 RID: 10625
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Prefab prefab;
 
-	// Token: 0x04002979 RID: 10617
+	// Token: 0x04002982 RID: 10626
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ushort[,,] deck1 = new ushort[17, 17, 4];
 
-	// Token: 0x0400297A RID: 10618
+	// Token: 0x04002983 RID: 10627
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ushort[,,] deck2 = new ushort[17, 17, 4];
 
-	// Token: 0x0400297B RID: 10619
+	// Token: 0x04002984 RID: 10628
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ushort[][,,] decks = new ushort[2][,,];
 
-	// Token: 0x0400297C RID: 10620
+	// Token: 0x04002985 RID: 10629
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Transvoxel.BuildVertex[] vertexStorage = new Transvoxel.BuildVertex[8192];
 
-	// Token: 0x0400297D RID: 10621
+	// Token: 0x04002986 RID: 10630
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Transvoxel.BuildTriangle[] triangleStorage = new Transvoxel.BuildTriangle[8192];
 
-	// Token: 0x0400297E RID: 10622
+	// Token: 0x04002987 RID: 10631
 	[PublicizedFrom(EAccessModifier.Private)]
 	public sbyte[] density = new sbyte[8];
 
-	// Token: 0x0400297F RID: 10623
+	// Token: 0x04002988 RID: 10632
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int[] globalVertexIndex = new int[12];
 
-	// Token: 0x04002980 RID: 10624
+	// Token: 0x04002989 RID: 10633
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Vector3 cVectorAdd = new Vector3(0.5f, 0.5f, 0.5f);
 
-	// Token: 0x04002981 RID: 10625
+	// Token: 0x0400298A RID: 10634
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockValue[] blockValues = new BlockValue[8];
 
-	// Token: 0x04002982 RID: 10626
+	// Token: 0x0400298B RID: 10635
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool[] bTopSoil = new bool[8];
 
-	// Token: 0x04002983 RID: 10627
+	// Token: 0x0400298C RID: 10636
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int startX;
 
-	// Token: 0x04002984 RID: 10628
+	// Token: 0x0400298D RID: 10637
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int startZ;
 
-	// Token: 0x04002985 RID: 10629
+	// Token: 0x0400298E RID: 10638
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int sizeX;
 
-	// Token: 0x04002986 RID: 10630
+	// Token: 0x0400298F RID: 10639
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int sizeZ;
 
-	// Token: 0x04002987 RID: 10631
+	// Token: 0x04002990 RID: 10640
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Vector2i[] adjLightPos = new Vector2i[]
 	{

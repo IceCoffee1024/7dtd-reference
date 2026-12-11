@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200108B RID: 4235
+// Token: 0x0200108D RID: 4237
 [Preserve]
 public class XUiC_SkillSkillMilestone : XUiController
 {
-	// Token: 0x17000FDA RID: 4058
-	// (get) Token: 0x0600863A RID: 34362 RVA: 0x003348E6 File Offset: 0x00332AE6
+	// Token: 0x17000FDD RID: 4061
+	// (get) Token: 0x06008660 RID: 34400 RVA: 0x00336226 File Offset: 0x00334426
 	public ProgressionValue CurrentSkill
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -22,7 +22,7 @@ public class XUiC_SkillSkillMilestone : XUiController
 		}
 	}
 
-	// Token: 0x0600863B RID: 34363 RVA: 0x003353CC File Offset: 0x003335CC
+	// Token: 0x06008661 RID: 34401 RVA: 0x00336D0C File Offset: 0x00334F0C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateSkill()
 	{
@@ -70,7 +70,7 @@ public class XUiC_SkillSkillMilestone : XUiController
 		}
 	}
 
-	// Token: 0x0600863C RID: 34364 RVA: 0x0033562C File Offset: 0x0033382C
+	// Token: 0x06008662 RID: 34402 RVA: 0x00336F6C File Offset: 0x0033516C
 	public override bool ParseAttribute(string _name, string _value)
 	{
 		if (_name == "color_lbl_available")
@@ -86,7 +86,7 @@ public class XUiC_SkillSkillMilestone : XUiController
 		return true;
 	}
 
-	// Token: 0x0600863D RID: 34365 RVA: 0x00335664 File Offset: 0x00333864
+	// Token: 0x06008663 RID: 34403 RVA: 0x00336FA4 File Offset: 0x003351A4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -244,7 +244,7 @@ public class XUiC_SkillSkillMilestone : XUiController
 		return base.GetBindingValueInternal(ref _value, _bindingName);
 	}
 
-	// Token: 0x0600863E RID: 34366 RVA: 0x00335AC3 File Offset: 0x00333CC3
+	// Token: 0x06008664 RID: 34404 RVA: 0x00337403 File Offset: 0x00335603
 	public override void Update(float _dt)
 	{
 		if (this.IsDirty)
@@ -256,45 +256,45 @@ public class XUiC_SkillSkillMilestone : XUiController
 		base.Update(_dt);
 	}
 
-	// Token: 0x040063D5 RID: 25557
+	// Token: 0x040063EA RID: 25578
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string color_lbl_available;
 
-	// Token: 0x040063D6 RID: 25558
+	// Token: 0x040063EB RID: 25579
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string color_lbl_locked;
 
-	// Token: 0x040063D7 RID: 25559
+	// Token: 0x040063EC RID: 25580
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<string> effectLines = new List<string>();
 
-	// Token: 0x040063D8 RID: 25560
+	// Token: 0x040063ED RID: 25581
 	public int LevelStart;
 
-	// Token: 0x040063D9 RID: 25561
+	// Token: 0x040063EE RID: 25582
 	public int LevelGoal;
 
-	// Token: 0x040063DA RID: 25562
+	// Token: 0x040063EF RID: 25583
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<string, float> attributeMultiplicationFormatter = new CachedStringFormatter<string, float>((string _s, float _f) => string.Format("{0}: {1}%", _s, (_f < 0f) ? _f.ToCultureInvariantString("0.#") : ("+" + _f.ToCultureInvariantString("0.#"))));
 
-	// Token: 0x040063DB RID: 25563
+	// Token: 0x040063F0 RID: 25584
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<string, float> attributeDivisionFormatter = new CachedStringFormatter<string, float>((string _s, float _f) => string.Format("{0}: {1}%", _s, _f.ToCultureInvariantString("0.#")));
 
-	// Token: 0x040063DC RID: 25564
+	// Token: 0x040063F1 RID: 25585
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<string, float, bool> attributeAdditionFormatter = new CachedStringFormatter<string, float, bool>((string _s, float _f, bool _b) => string.Format("{0}: +{1}", _s, _f.ToCultureInvariantString("0.#") + (_b ? "%" : "")));
 
-	// Token: 0x040063DD RID: 25565
+	// Token: 0x040063F2 RID: 25586
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<string, float, bool> attributeSubtractionFormatter = new CachedStringFormatter<string, float, bool>((string _s, float _f, bool _b) => string.Format("{0}: {1}", _s, _f.ToCultureInvariantString("0.#") + (_b ? "%" : "")));
 
-	// Token: 0x040063DE RID: 25566
+	// Token: 0x040063F3 RID: 25587
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<string, float> attributeSetValueFormatter = new CachedStringFormatter<string, float>((string _s, float _f) => string.Format("{0}: {1}", _s, _f.ToCultureInvariantString("0.#")));
 
-	// Token: 0x040063DF RID: 25567
+	// Token: 0x040063F4 RID: 25588
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<string, string> attributeLockedFormatter = new CachedStringFormatter<string, string>((string _s1, string _s2) => string.Format("{0}: {1}", _s1, _s2));
 }

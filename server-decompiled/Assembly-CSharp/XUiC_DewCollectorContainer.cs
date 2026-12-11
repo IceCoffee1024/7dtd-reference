@@ -2,38 +2,38 @@
 using Audio;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F3A RID: 3898
+// Token: 0x02000F3C RID: 3900
 [Preserve]
 public class XUiC_DewCollectorContainer : XUiC_VariableHeightGrid, ITileEntityChangedListener
 {
-	// Token: 0x17000E55 RID: 3669
-	// (get) Token: 0x06007990 RID: 31120 RVA: 0x002E0B82 File Offset: 0x002DED82
-	// (set) Token: 0x06007991 RID: 31121 RVA: 0x002E0B8A File Offset: 0x002DED8A
+	// Token: 0x17000E57 RID: 3671
+	// (get) Token: 0x060079B5 RID: 31157 RVA: 0x002E2276 File Offset: 0x002E0476
+	// (set) Token: 0x060079B6 RID: 31158 RVA: 0x002E227E File Offset: 0x002E047E
 	public Vector2i GridCellSize
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x06007992 RID: 31122 RVA: 0x002E0B93 File Offset: 0x002DED93
+	// Token: 0x060079B7 RID: 31159 RVA: 0x002E2287 File Offset: 0x002E0487
 	public override ItemStack[] GetSlots()
 	{
 		return this.localTileEntity.Items;
 	}
 
-	// Token: 0x06007993 RID: 31123 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060079B8 RID: 31160 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void UpdateBackend(ItemStack[] stackList)
 	{
 	}
 
-	// Token: 0x06007994 RID: 31124 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060079B9 RID: 31161 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void SetStacks(ItemStack[] stackList)
 	{
 	}
 
-	// Token: 0x06007995 RID: 31125 RVA: 0x002E0BA0 File Offset: 0x002DEDA0
+	// Token: 0x060079BA RID: 31162 RVA: 0x002E2294 File Offset: 0x002E0494
 	public void SetTileEntity(TileEntityCollector _te)
 	{
 		if (_te != null)
@@ -42,7 +42,7 @@ public class XUiC_DewCollectorContainer : XUiC_VariableHeightGrid, ITileEntityCh
 		}
 	}
 
-	// Token: 0x06007996 RID: 31126 RVA: 0x002E0BB4 File Offset: 0x002DEDB4
+	// Token: 0x060079BB RID: 31163 RVA: 0x002E22A8 File Offset: 0x002E04A8
 	public void SetSlots(TileEntityCollector lootContainer, ItemStack[] stackList)
 	{
 		if (stackList == null)
@@ -81,7 +81,7 @@ public class XUiC_DewCollectorContainer : XUiC_VariableHeightGrid, ITileEntityCh
 		this.windowGroup.Controller.SetAllChildrenDirty();
 	}
 
-	// Token: 0x06007997 RID: 31127 RVA: 0x002E0CEC File Offset: 0x002DEEEC
+	// Token: 0x060079BC RID: 31164 RVA: 0x002E23E0 File Offset: 0x002E05E0
 	public override void Init()
 	{
 		base.Init();
@@ -97,14 +97,14 @@ public class XUiC_DewCollectorContainer : XUiC_VariableHeightGrid, ITileEntityCh
 		}
 	}
 
-	// Token: 0x06007998 RID: 31128 RVA: 0x002E0D6B File Offset: 0x002DEF6B
+	// Token: 0x060079BD RID: 31165 RVA: 0x002E245F File Offset: 0x002E065F
 	public void HandleLootSlotChangedEvent(int slotNumber, ItemStack stack)
 	{
 		this.localTileEntity.UpdateSlot(slotNumber, stack);
 		this.localTileEntity.SetModified();
 	}
 
-	// Token: 0x06007999 RID: 31129 RVA: 0x002E0D88 File Offset: 0x002DEF88
+	// Token: 0x060079BE RID: 31166 RVA: 0x002E247C File Offset: 0x002E067C
 	public void OnTileEntityChanged(ITileEntity _te)
 	{
 		TileEntityCollector tileEntityCollector = _te as TileEntityCollector;
@@ -119,7 +119,7 @@ public class XUiC_DewCollectorContainer : XUiC_VariableHeightGrid, ITileEntityCh
 		}
 	}
 
-	// Token: 0x0600799A RID: 31130 RVA: 0x002E0DF4 File Offset: 0x002DEFF4
+	// Token: 0x060079BF RID: 31167 RVA: 0x002E24E8 File Offset: 0x002E06E8
 	public void SetItemInSlot(int i, ItemStack stack, bool onTEChanged)
 	{
 		ItemStack itemStack = ItemStack.Empty;
@@ -157,7 +157,7 @@ public class XUiC_DewCollectorContainer : XUiC_VariableHeightGrid, ITileEntityCh
 		}
 	}
 
-	// Token: 0x0600799B RID: 31131 RVA: 0x002E0EEC File Offset: 0x002DF0EC
+	// Token: 0x060079C0 RID: 31168 RVA: 0x002E25E0 File Offset: 0x002E07E0
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -169,7 +169,7 @@ public class XUiC_DewCollectorContainer : XUiC_VariableHeightGrid, ITileEntityCh
 		this.blockValue = GameManager.Instance.World.GetBlock(this.localTileEntity.ToWorldPos());
 	}
 
-	// Token: 0x0600799C RID: 31132 RVA: 0x002E0F5A File Offset: 0x002DF15A
+	// Token: 0x060079C1 RID: 31169 RVA: 0x002E264E File Offset: 0x002E084E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LocalTileEntity_Destroyed(ITileEntity te)
 	{
@@ -184,7 +184,7 @@ public class XUiC_DewCollectorContainer : XUiC_VariableHeightGrid, ITileEntityCh
 		}
 	}
 
-	// Token: 0x0600799D RID: 31133 RVA: 0x002E0F94 File Offset: 0x002DF194
+	// Token: 0x060079C2 RID: 31170 RVA: 0x002E2688 File Offset: 0x002E0888
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -200,7 +200,7 @@ public class XUiC_DewCollectorContainer : XUiC_VariableHeightGrid, ITileEntityCh
 		}
 	}
 
-	// Token: 0x0600799E RID: 31134 RVA: 0x002E0FFE File Offset: 0x002DF1FE
+	// Token: 0x060079C3 RID: 31171 RVA: 0x002E26F2 File Offset: 0x002E08F2
 	public override bool ParseAttribute(string _name, string _value)
 	{
 		if (_name == "required_item")
@@ -211,15 +211,15 @@ public class XUiC_DewCollectorContainer : XUiC_VariableHeightGrid, ITileEntityCh
 		return base.ParseAttribute(_name, _value);
 	}
 
-	// Token: 0x04005A22 RID: 23074
+	// Token: 0x04005A37 RID: 23095
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TileEntityCollector localTileEntity;
 
-	// Token: 0x04005A23 RID: 23075
+	// Token: 0x04005A38 RID: 23096
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string requiredItem = "";
 
-	// Token: 0x04005A25 RID: 23077
+	// Token: 0x04005A3A RID: 23098
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockValue blockValue;
 }

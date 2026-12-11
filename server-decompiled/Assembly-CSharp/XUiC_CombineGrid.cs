@@ -3,11 +3,11 @@ using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F13 RID: 3859
+// Token: 0x02000F15 RID: 3861
 [Preserve]
 public class XUiC_CombineGrid : XUiC_ItemStackGrid
 {
-	// Token: 0x0600784C RID: 30796 RVA: 0x002D8EF8 File Offset: 0x002D70F8
+	// Token: 0x06007871 RID: 30833 RVA: 0x002DA5D4 File Offset: 0x002D87D4
 	public override void Init()
 	{
 		base.Init();
@@ -27,13 +27,13 @@ public class XUiC_CombineGrid : XUiC_ItemStackGrid
 		this.btnCombine.OnPressed += this.BtnCombine_OnPressed;
 	}
 
-	// Token: 0x0600784D RID: 30797 RVA: 0x002D9008 File Offset: 0x002D7208
+	// Token: 0x06007872 RID: 30834 RVA: 0x002DA6E4 File Offset: 0x002D88E4
 	public void SetTileEntity(TEFeatureCombine _te)
 	{
 		this.te = _te;
 	}
 
-	// Token: 0x0600784E RID: 30798 RVA: 0x002D9014 File Offset: 0x002D7214
+	// Token: 0x06007873 RID: 30835 RVA: 0x002DA6F0 File Offset: 0x002D88F0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Merge_FailedSwap(ItemStack stack)
 	{
@@ -44,7 +44,7 @@ public class XUiC_CombineGrid : XUiC_ItemStackGrid
 		}
 	}
 
-	// Token: 0x0600784F RID: 30799 RVA: 0x002D9068 File Offset: 0x002D7268
+	// Token: 0x06007874 RID: 30836 RVA: 0x002DA744 File Offset: 0x002D8944
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnCombine_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -68,7 +68,7 @@ public class XUiC_CombineGrid : XUiC_ItemStackGrid
 		tefeatureCombine.HandlePlayComplete();
 	}
 
-	// Token: 0x06007850 RID: 30800 RVA: 0x002D9164 File Offset: 0x002D7364
+	// Token: 0x06007875 RID: 30837 RVA: 0x002DA840 File Offset: 0x002D8A40
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Merge_SlotChangedEvent(int slotNumber, ItemStack stack)
 	{
@@ -105,7 +105,7 @@ public class XUiC_CombineGrid : XUiC_ItemStackGrid
 		}
 	}
 
-	// Token: 0x06007851 RID: 30801 RVA: 0x002D9344 File Offset: 0x002D7544
+	// Token: 0x06007876 RID: 30838 RVA: 0x002DAA20 File Offset: 0x002D8C20
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -124,7 +124,7 @@ public class XUiC_CombineGrid : XUiC_ItemStackGrid
 		this.xui.CurrentCombineGrid = this;
 	}
 
-	// Token: 0x06007852 RID: 30802 RVA: 0x002D93E8 File Offset: 0x002D75E8
+	// Token: 0x06007877 RID: 30839 RVA: 0x002DAAC4 File Offset: 0x002D8CC4
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -139,13 +139,13 @@ public class XUiC_CombineGrid : XUiC_ItemStackGrid
 		this.xui.CurrentCombineGrid = null;
 	}
 
-	// Token: 0x06007853 RID: 30803 RVA: 0x002D945C File Offset: 0x002D765C
+	// Token: 0x06007878 RID: 30840 RVA: 0x002DAB38 File Offset: 0x002D8D38
 	public bool HasEmptySlot()
 	{
 		return this.merge1.ItemStack.IsEmpty() || this.merge2.ItemStack.IsEmpty();
 	}
 
-	// Token: 0x06007854 RID: 30804 RVA: 0x002D9484 File Offset: 0x002D7684
+	// Token: 0x06007879 RID: 30841 RVA: 0x002DAB60 File Offset: 0x002D8D60
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public bool TryAddItemToSlot(ItemClass itemClass, ItemStack itemStack)
 	{
@@ -165,7 +165,7 @@ public class XUiC_CombineGrid : XUiC_ItemStackGrid
 		return false;
 	}
 
-	// Token: 0x06007855 RID: 30805 RVA: 0x002D94F4 File Offset: 0x002D76F4
+	// Token: 0x0600787A RID: 30842 RVA: 0x002DABD0 File Offset: 0x002D8DD0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetResult(ItemStack newResult)
 	{
@@ -180,7 +180,7 @@ public class XUiC_CombineGrid : XUiC_ItemStackGrid
 		base.RefreshBindings();
 	}
 
-	// Token: 0x06007856 RID: 30806 RVA: 0x002D9558 File Offset: 0x002D7758
+	// Token: 0x0600787B RID: 30843 RVA: 0x002DAC34 File Offset: 0x002D8E34
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void AddBackItem(ItemStack stack)
 	{
@@ -197,7 +197,7 @@ public class XUiC_CombineGrid : XUiC_ItemStackGrid
 		entityPlayer.PlayOneShot("itemdropped", false, false, false, null, 1f);
 	}
 
-	// Token: 0x06007857 RID: 30807 RVA: 0x002D95C4 File Offset: 0x002D77C4
+	// Token: 0x0600787C RID: 30844 RVA: 0x002DACA0 File Offset: 0x002D8EA0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -334,7 +334,7 @@ public class XUiC_CombineGrid : XUiC_ItemStackGrid
 		return valueTuple2.Item2;
 	}
 
-	// Token: 0x06007859 RID: 30809 RVA: 0x002D99D5 File Offset: 0x002D7BD5
+	// Token: 0x0600787E RID: 30846 RVA: 0x002DB0B1 File Offset: 0x002D92B1
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string <GetBindingValueInternal>g__GetItemIconValue|25_0(ref XUiC_CombineGrid.<>c__DisplayClass25_0 A_1)
@@ -351,7 +351,7 @@ public class XUiC_CombineGrid : XUiC_ItemStackGrid
 		return itemValue.GetPropertyOverride("CustomIcon", A_1.resultItemClass.GetIconName());
 	}
 
-	// Token: 0x0600785A RID: 30810 RVA: 0x002D9A0C File Offset: 0x002D7C0C
+	// Token: 0x0600787F RID: 30847 RVA: 0x002DB0E8 File Offset: 0x002D92E8
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string <GetBindingValueInternal>g__GetItemIconTintValue|25_1(ref XUiC_CombineGrid.<>c__DisplayClass25_0 A_1)
@@ -364,7 +364,7 @@ public class XUiC_CombineGrid : XUiC_ItemStackGrid
 		return this.iconTintColorFormatter.Format(color);
 	}
 
-	// Token: 0x0600785B RID: 30811 RVA: 0x002D9A54 File Offset: 0x002D7C54
+	// Token: 0x06007880 RID: 30848 RVA: 0x002DB130 File Offset: 0x002D9330
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string <GetBindingValueInternal>g__GetHasDurabilityValue|25_2(ref XUiC_CombineGrid.<>c__DisplayClass25_0 A_1)
@@ -372,7 +372,7 @@ public class XUiC_CombineGrid : XUiC_ItemStackGrid
 		return (A_1.resultItemClass != null && A_1.resultItemClass.ShowQualityBar).ToString();
 	}
 
-	// Token: 0x0600785C RID: 30812 RVA: 0x002D9A7F File Offset: 0x002D7C7F
+	// Token: 0x06007881 RID: 30849 RVA: 0x002DB15B File Offset: 0x002D935B
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string <GetBindingValueInternal>g__GetRemovedDurabilityFillValue|25_3(ref XUiC_CombineGrid.<>c__DisplayClass25_0 A_1)
@@ -384,7 +384,7 @@ public class XUiC_CombineGrid : XUiC_ItemStackGrid
 		return this.removedDurabilityFillFormatter.Format(this.result.itemValue.MaxDurabilityModifier);
 	}
 
-	// Token: 0x0600785D RID: 30813 RVA: 0x002D9AB0 File Offset: 0x002D7CB0
+	// Token: 0x06007882 RID: 30850 RVA: 0x002DB18C File Offset: 0x002D938C
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string <GetBindingValueInternal>g__GetDurabilityColorValue|25_4(ref XUiC_CombineGrid.<>c__DisplayClass25_0 A_1)
@@ -397,7 +397,7 @@ public class XUiC_CombineGrid : XUiC_ItemStackGrid
 		return this.durabilityColorFormatter.Format(color);
 	}
 
-	// Token: 0x0600785E RID: 30814 RVA: 0x002D9AFC File Offset: 0x002D7CFC
+	// Token: 0x06007883 RID: 30851 RVA: 0x002DB1D8 File Offset: 0x002D93D8
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string <GetBindingValueInternal>g__GetDurabilityFillValue|25_5(ref XUiC_CombineGrid.<>c__DisplayClass25_0 A_1)
@@ -413,7 +413,7 @@ public class XUiC_CombineGrid : XUiC_ItemStackGrid
 		return this.durabilityFillFormatter.Format(((float)this.result.itemValue.MaxUseTimes - this.result.itemValue.UseTimes) / (float)this.result.itemValue.MaxUseTimesUI);
 	}
 
-	// Token: 0x0600785F RID: 30815 RVA: 0x002D9B73 File Offset: 0x002D7D73
+	// Token: 0x06007884 RID: 30852 RVA: 0x002DB24F File Offset: 0x002D944F
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string <GetBindingValueInternal>g__GetDurabilityJustifyValue|25_6(ref XUiC_CombineGrid.<>c__DisplayClass25_0 A_1)
@@ -425,7 +425,7 @@ public class XUiC_CombineGrid : XUiC_ItemStackGrid
 		return "right";
 	}
 
-	// Token: 0x06007860 RID: 30816 RVA: 0x002D9B98 File Offset: 0x002D7D98
+	// Token: 0x06007885 RID: 30853 RVA: 0x002DB274 File Offset: 0x002D9474
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string <GetBindingValueInternal>g__GetDurabilityTextValue|25_7(ref XUiC_CombineGrid.<>c__DisplayClass25_0 A_1)
@@ -452,7 +452,7 @@ public class XUiC_CombineGrid : XUiC_ItemStackGrid
 		}
 	}
 
-	// Token: 0x06007861 RID: 30817 RVA: 0x002D9C20 File Offset: 0x002D7E20
+	// Token: 0x06007886 RID: 30854 RVA: 0x002DB2FC File Offset: 0x002D94FC
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string <GetBindingValueInternal>g__GetItemStackNameValue|25_8(int itemIndex, ref XUiC_CombineGrid.<>c__DisplayClass25_0 A_2)
@@ -466,7 +466,7 @@ public class XUiC_CombineGrid : XUiC_ItemStackGrid
 		return itemClass.GetLocalizedItemName();
 	}
 
-	// Token: 0x06007862 RID: 30818 RVA: 0x002D9C6C File Offset: 0x002D7E6C
+	// Token: 0x06007887 RID: 30855 RVA: 0x002DB348 File Offset: 0x002D9548
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string <GetBindingValueInternal>g__GetItemStackColorValue|25_9(int itemIndex, ref XUiC_CombineGrid.<>c__DisplayClass25_0 A_2)
@@ -476,7 +476,7 @@ public class XUiC_CombineGrid : XUiC_ItemStackGrid
 		return this.itemStackColorFormatter.Format(color);
 	}
 
-	// Token: 0x06007863 RID: 30819 RVA: 0x002D9CBC File Offset: 0x002D7EBC
+	// Token: 0x06007888 RID: 30856 RVA: 0x002DB398 File Offset: 0x002D9598
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string <GetBindingValueInternal>g__GetItemStatTitleValue|25_10(int index, ref XUiC_CombineGrid.<>c__DisplayClass25_0 A_2)
@@ -494,7 +494,7 @@ public class XUiC_CombineGrid : XUiC_ItemStackGrid
 		return text;
 	}
 
-	// Token: 0x06007864 RID: 30820 RVA: 0x002D9D4C File Offset: 0x002D7F4C
+	// Token: 0x06007889 RID: 30857 RVA: 0x002DB428 File Offset: 0x002D9628
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string <GetBindingValueInternal>g__GetItemStatValue|25_11(int index, ref XUiC_CombineGrid.<>c__DisplayClass25_0 A_2)
@@ -507,59 +507,59 @@ public class XUiC_CombineGrid : XUiC_ItemStackGrid
 		return XUiM_ItemStack.GetStatItemValueTextWithCompareInfo(this.result.itemValue, ItemStack.Empty.itemValue, this.xui.playerUI.entityPlayer, displayInfoEntry, false, true);
 	}
 
-	// Token: 0x0400593A RID: 22842
+	// Token: 0x0400594F RID: 22863
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_RequiredItemStack merge1;
 
-	// Token: 0x0400593B RID: 22843
+	// Token: 0x04005950 RID: 22864
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_RequiredItemStack merge2;
 
-	// Token: 0x0400593C RID: 22844
+	// Token: 0x04005951 RID: 22865
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SimpleButton btnCombine;
 
-	// Token: 0x0400593D RID: 22845
+	// Token: 0x04005952 RID: 22866
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemStack result = ItemStack.Empty;
 
-	// Token: 0x0400593E RID: 22846
+	// Token: 0x04005953 RID: 22867
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float experienceFromLastResult;
 
-	// Token: 0x0400593F RID: 22847
+	// Token: 0x04005954 RID: 22868
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TEFeatureCombine te;
 
-	// Token: 0x04005940 RID: 22848
+	// Token: 0x04005955 RID: 22869
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemDisplayEntry itemDisplayEntry;
 
-	// Token: 0x04005941 RID: 22849
+	// Token: 0x04005956 RID: 22870
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor iconTintColorFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x04005942 RID: 22850
+	// Token: 0x04005957 RID: 22871
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor durabilityColorFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x04005943 RID: 22851
+	// Token: 0x04005958 RID: 22872
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor itemStackColorFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x04005944 RID: 22852
+	// Token: 0x04005959 RID: 22873
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor iconTypeIconTintFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x04005945 RID: 22853
+	// Token: 0x0400595A RID: 22874
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterFloat removedDurabilityFillFormatter = new CachedStringFormatterFloat(null);
 
-	// Token: 0x04005946 RID: 22854
+	// Token: 0x0400595B RID: 22875
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterFloat durabilityFillFormatter = new CachedStringFormatterFloat(null);
 
-	// Token: 0x04005947 RID: 22855
+	// Token: 0x0400595C RID: 22876
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt durabilityTextFormatter = new CachedStringFormatterInt();
 }

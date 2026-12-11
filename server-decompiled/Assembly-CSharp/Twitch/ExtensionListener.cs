@@ -11,17 +11,17 @@ using UnityEngine.Networking;
 
 namespace Twitch
 {
-	// Token: 0x02001835 RID: 6197
+	// Token: 0x02001845 RID: 6213
 	public class ExtensionListener
 	{
-		// Token: 0x0600BFD7 RID: 49111 RVA: 0x00469554 File Offset: 0x00467754
+		// Token: 0x0600C03D RID: 49213 RVA: 0x0046C664 File Offset: 0x0046A864
 		public ExtensionListener()
 		{
 			this.listener = new HttpListener();
 			this.listener.Prefixes.Add("http://localhost:52775/");
 		}
 
-		// Token: 0x0600BFD8 RID: 49112 RVA: 0x004695C0 File Offset: 0x004677C0
+		// Token: 0x0600C03E RID: 49214 RVA: 0x0046C6D0 File Offset: 0x0046A8D0
 		public void StopListener()
 		{
 			this.listener.Stop();
@@ -34,7 +34,7 @@ namespace Twitch
 			votingManager2.VoteStarted = (OnGameEventVoteAction)Delegate.Remove(votingManager2.VoteStarted, new OnGameEventVoteAction(this.pushConfig));
 		}
 
-		// Token: 0x0600BFD9 RID: 49113 RVA: 0x0046965A File Offset: 0x0046785A
+		// Token: 0x0600C03F RID: 49215 RVA: 0x0046C76A File Offset: 0x0046A96A
 		public void RunListener()
 		{
 			Task.Run(delegate
@@ -43,7 +43,7 @@ namespace Twitch
 			});
 		}
 
-		// Token: 0x0600BFDA RID: 49114 RVA: 0x00469670 File Offset: 0x00467870
+		// Token: 0x0600C040 RID: 49216 RVA: 0x0046C780 File Offset: 0x0046A980
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void StartListener()
 		{
@@ -110,19 +110,19 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600BFDB RID: 49115 RVA: 0x00469912 File Offset: 0x00467B12
+		// Token: 0x0600C041 RID: 49217 RVA: 0x0046CA22 File Offset: 0x0046AC22
 		public void OnPartyChanged()
 		{
 			this.pushConfigChanges = true;
 		}
 
-		// Token: 0x0600BFDC RID: 49116 RVA: 0x0046991B File Offset: 0x00467B1B
+		// Token: 0x0600C042 RID: 49218 RVA: 0x0046CA2B File Offset: 0x0046AC2B
 		public bool HasCommand()
 		{
 			return this.commands.Count > 0;
 		}
 
-		// Token: 0x0600BFDD RID: 49117 RVA: 0x0046992C File Offset: 0x00467B2C
+		// Token: 0x0600C043 RID: 49219 RVA: 0x0046CA3C File Offset: 0x0046AC3C
 		public TwitchExtensionCommand GetCommand()
 		{
 			Queue<TwitchExtensionCommand> queue = this.commands;
@@ -134,7 +134,7 @@ namespace Twitch
 			return twitchExtensionCommand;
 		}
 
-		// Token: 0x0600BFDE RID: 49118 RVA: 0x00469974 File Offset: 0x00467B74
+		// Token: 0x0600C044 RID: 49220 RVA: 0x0046CA84 File Offset: 0x0046AC84
 		public void Update()
 		{
 			if (!this.isConnected)
@@ -149,7 +149,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600BFDF RID: 49119 RVA: 0x004699B2 File Offset: 0x00467BB2
+		// Token: 0x0600C045 RID: 49221 RVA: 0x0046CAC2 File Offset: 0x0046ACC2
 		public void UpdateCooldown()
 		{
 			if (!this.JWT.Equals(string.Empty))
@@ -159,7 +159,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600BFE0 RID: 49120 RVA: 0x004699E0 File Offset: 0x00467BE0
+		// Token: 0x0600C046 RID: 49222 RVA: 0x0046CAF0 File Offset: 0x0046ACF0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string GetPubSubStatus()
 		{
@@ -187,21 +187,21 @@ namespace Twitch
 			return "online";
 		}
 
-		// Token: 0x0600BFE1 RID: 49121 RVA: 0x00469912 File Offset: 0x00467B12
+		// Token: 0x0600C047 RID: 49223 RVA: 0x0046CA22 File Offset: 0x0046AC22
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void pushConfig()
 		{
 			this.pushConfigChanges = true;
 		}
 
-		// Token: 0x0600BFE2 RID: 49122 RVA: 0x00469A73 File Offset: 0x00467C73
+		// Token: 0x0600C048 RID: 49224 RVA: 0x0046CB83 File Offset: 0x0046AD83
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void setConfig(string status)
 		{
 			GameManager.Instance.StartCoroutine(this.pushConfig(status, (status != "offline") ? this.getCommands() : string.Empty));
 		}
 
-		// Token: 0x0600BFE3 RID: 49123 RVA: 0x00469AA4 File Offset: 0x00467CA4
+		// Token: 0x0600C049 RID: 49225 RVA: 0x0046CBB4 File Offset: 0x0046ADB4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string getCommands()
 		{
@@ -307,7 +307,7 @@ namespace Twitch
 			return stringBuilder.ToString();
 		}
 
-		// Token: 0x0600BFE4 RID: 49124 RVA: 0x00469DE8 File Offset: 0x00467FE8
+		// Token: 0x0600C04A RID: 49226 RVA: 0x0046CEF8 File Offset: 0x0046B0F8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator pushConfig(string status, string cmds)
 		{
@@ -407,7 +407,7 @@ namespace Twitch
 			yield break;
 		}
 
-		// Token: 0x0600BFE5 RID: 49125 RVA: 0x00469E05 File Offset: 0x00468005
+		// Token: 0x0600C04B RID: 49227 RVA: 0x0046CF15 File Offset: 0x0046B115
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator notifyStatusChange(string body)
 		{
@@ -432,7 +432,7 @@ namespace Twitch
 			yield break;
 		}
 
-		// Token: 0x0600BFE6 RID: 49126 RVA: 0x00469E1B File Offset: 0x0046801B
+		// Token: 0x0600C04C RID: 49228 RVA: 0x0046CF2B File Offset: 0x0046B12B
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string constructDevConfigContent(List<string> eventTypes, List<string> players)
 		{
@@ -443,7 +443,7 @@ namespace Twitch
 			});
 		}
 
-		// Token: 0x0600BFE7 RID: 49127 RVA: 0x00469E38 File Offset: 0x00468038
+		// Token: 0x0600C04D RID: 49229 RVA: 0x0046CF48 File Offset: 0x0046B148
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string constructBroadcasterConfigContent(string status, string cmds)
 		{
@@ -462,7 +462,7 @@ namespace Twitch
 			return JsonConvert.SerializeObject(setConfigRequestData);
 		}
 
-		// Token: 0x0600BFE8 RID: 49128 RVA: 0x00469EEC File Offset: 0x004680EC
+		// Token: 0x0600C04E RID: 49230 RVA: 0x0046CFFC File Offset: 0x0046B1FC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string constructStatusMessage(string status, string cmds, List<string> party)
 		{
@@ -482,81 +482,81 @@ namespace Twitch
 			return JsonConvert.SerializeObject(pubSubStatusRequestData);
 		}
 
-		// Token: 0x04008F81 RID: 36737
+		// Token: 0x04008FE5 RID: 36837
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string EXTENSION_ID = "k6ji189bf7i4ge8il4iczzw7kpgmjt";
 
-		// Token: 0x04008F82 RID: 36738
+		// Token: 0x04008FE6 RID: 36838
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string URL = "http://localhost:52775/";
 
-		// Token: 0x04008F83 RID: 36739
+		// Token: 0x04008FE7 RID: 36839
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly HttpListener listener;
 
-		// Token: 0x04008F84 RID: 36740
+		// Token: 0x04008FE8 RID: 36840
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool pushConfigChanges;
 
-		// Token: 0x04008F85 RID: 36741
+		// Token: 0x04008FE9 RID: 36841
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string JWT = string.Empty;
 
-		// Token: 0x04008F86 RID: 36742
+		// Token: 0x04008FEA RID: 36842
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string opaqueId;
 
-		// Token: 0x04008F87 RID: 36743
+		// Token: 0x04008FEB RID: 36843
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string userId;
 
-		// Token: 0x04008F88 RID: 36744
+		// Token: 0x04008FEC RID: 36844
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string displayName = string.Empty;
 
-		// Token: 0x04008F89 RID: 36745
+		// Token: 0x04008FED RID: 36845
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string broadcaster_type = string.Empty;
 
-		// Token: 0x04008F8A RID: 36746
+		// Token: 0x04008FEE RID: 36846
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool inBeta;
 
-		// Token: 0x04008F8B RID: 36747
+		// Token: 0x04008FEF RID: 36847
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float lastUpdate;
 
-		// Token: 0x04008F8C RID: 36748
+		// Token: 0x04008FF0 RID: 36848
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool isConnected;
 
-		// Token: 0x04008F8D RID: 36749
+		// Token: 0x04008FF1 RID: 36849
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Queue<TwitchExtensionCommand> commands = new Queue<TwitchExtensionCommand>();
 
-		// Token: 0x04008F8E RID: 36750
+		// Token: 0x04008FF2 RID: 36850
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<TwitchAction> tempCommandList = new List<TwitchAction>();
 
-		// Token: 0x02001836 RID: 6198
+		// Token: 0x02001846 RID: 6214
 		[Serializable]
 		public class BitCmdVerifyResponse
 		{
-			// Token: 0x04008F8F RID: 36751
+			// Token: 0x04008FF3 RID: 36851
 			public bool canSend;
 
-			// Token: 0x04008F90 RID: 36752
+			// Token: 0x04008FF4 RID: 36852
 			public string userId;
 
-			// Token: 0x04008F91 RID: 36753
+			// Token: 0x04008FF5 RID: 36853
 			public string command;
 		}
 
-		// Token: 0x02001837 RID: 6199
+		// Token: 0x02001847 RID: 6215
 		[Serializable]
 		public class InBetaResponse
 		{
-			// Token: 0x04008F92 RID: 36754
+			// Token: 0x04008FF6 RID: 36854
 			public bool inBeta;
 		}
 	}

@@ -3,20 +3,20 @@ using System.Collections.Generic;
 using System.Reflection;
 using System.Reflection.Emit;
 
-// Token: 0x02000380 RID: 896
+// Token: 0x0200037F RID: 895
 public static class ListExtensions
 {
-	// Token: 0x06001A78 RID: 6776 RVA: 0x0009C290 File Offset: 0x0009A490
+	// Token: 0x06001A82 RID: 6786 RVA: 0x0009C3A4 File Offset: 0x0009A5A4
 	public static T[] GetInternalArray<T>(this List<T> list)
 	{
 		return ListExtensions.ArrayAccessor<T>.Getter(list);
 	}
 
-	// Token: 0x02000381 RID: 897
+	// Token: 0x02000380 RID: 896
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static class ArrayAccessor<T>
 	{
-		// Token: 0x06001A79 RID: 6777 RVA: 0x0009C2A0 File Offset: 0x0009A4A0
+		// Token: 0x06001A83 RID: 6787 RVA: 0x0009C3B4 File Offset: 0x0009A5B4
 		[PublicizedFrom(EAccessModifier.Private)]
 		static ArrayAccessor()
 		{
@@ -28,7 +28,7 @@ public static class ListExtensions
 			ListExtensions.ArrayAccessor<T>.Getter = (Func<List<T>, T[]>)dynamicMethod.CreateDelegate(typeof(Func<List<T>, T[]>));
 		}
 
-		// Token: 0x040010E5 RID: 4325
+		// Token: 0x040010E8 RID: 4328
 		public static Func<List<T>, T[]> Getter;
 	}
 }

@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000DAF RID: 3503
+// Token: 0x02000DB0 RID: 3504
 [Preserve]
 public class XUiC_OptionEntryCustom : XUiC_OptionEntryAbs
 {
-	// Token: 0x17000B6F RID: 2927
-	// (get) Token: 0x060069DC RID: 27100 RVA: 0x0029DAE2 File Offset: 0x0029BCE2
+	// Token: 0x17000B71 RID: 2929
+	// (get) Token: 0x060069FE RID: 27134 RVA: 0x0029EF52 File Offset: 0x0029D152
 	public override bool IsChanged
 	{
 		get
@@ -16,8 +16,8 @@ public class XUiC_OptionEntryCustom : XUiC_OptionEntryAbs
 		}
 	}
 
-	// Token: 0x17000B70 RID: 2928
-	// (get) Token: 0x060069DD RID: 27101 RVA: 0x0029DAF5 File Offset: 0x0029BCF5
+	// Token: 0x17000B72 RID: 2930
+	// (get) Token: 0x060069FF RID: 27135 RVA: 0x0029EF65 File Offset: 0x0029D165
 	public override bool IsDefault
 	{
 		get
@@ -27,7 +27,7 @@ public class XUiC_OptionEntryCustom : XUiC_OptionEntryAbs
 		}
 	}
 
-	// Token: 0x060069DE RID: 27102 RVA: 0x0029DB08 File Offset: 0x0029BD08
+	// Token: 0x06006A00 RID: 27136 RVA: 0x0029EF78 File Offset: 0x0029D178
 	[XuiBindEvent("OnValueChangedGeneric", "comboGeneric")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnComboValueChanged(XUiController _sender)
@@ -35,7 +35,7 @@ public class XUiC_OptionEntryCustom : XUiC_OptionEntryAbs
 		this.SelectionChanged();
 	}
 
-	// Token: 0x060069DF RID: 27103 RVA: 0x0029DB10 File Offset: 0x0029BD10
+	// Token: 0x06006A01 RID: 27137 RVA: 0x0029EF80 File Offset: 0x0029D180
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void initCurrentValue()
 	{
@@ -48,7 +48,7 @@ public class XUiC_OptionEntryCustom : XUiC_OptionEntryAbs
 		XUiC_OptionEntryAbs.DebugLog("GOT CURRENT CUSTOMVALUE FOR ");
 	}
 
-	// Token: 0x060069E0 RID: 27104 RVA: 0x0029DB60 File Offset: 0x0029BD60
+	// Token: 0x06006A02 RID: 27138 RVA: 0x0029EFD0 File Offset: 0x0029D1D0
 	public override void DiscardCurrentChange()
 	{
 		Action discardChanges = this.DiscardChanges;
@@ -67,7 +67,7 @@ public class XUiC_OptionEntryCustom : XUiC_OptionEntryAbs
 		XUiC_OptionEntryAbs.DebugLog("DISCARDED CUSTOMVALUE FOR ");
 	}
 
-	// Token: 0x060069E1 RID: 27105 RVA: 0x0029DB98 File Offset: 0x0029BD98
+	// Token: 0x06006A03 RID: 27139 RVA: 0x0029F008 File Offset: 0x0029D208
 	public override void ApplySelection()
 	{
 		if (this.ApplyChanges == null)
@@ -80,7 +80,7 @@ public class XUiC_OptionEntryCustom : XUiC_OptionEntryAbs
 		this.IsDirty = true;
 	}
 
-	// Token: 0x060069E2 RID: 27106 RVA: 0x0029DBF0 File Offset: 0x0029BDF0
+	// Token: 0x06006A04 RID: 27140 RVA: 0x0029F060 File Offset: 0x0029D260
 	public override void ResetToDefault()
 	{
 		if (!base.ApplyDefaults)
@@ -105,7 +105,7 @@ public class XUiC_OptionEntryCustom : XUiC_OptionEntryAbs
 		base.invokeValueChanged();
 	}
 
-	// Token: 0x060069E3 RID: 27107 RVA: 0x0029DC69 File Offset: 0x0029BE69
+	// Token: 0x06006A05 RID: 27141 RVA: 0x0029F0D9 File Offset: 0x0029D2D9
 	public void SelectionChanged()
 	{
 		if (base.ApplyImmediately)
@@ -119,25 +119,25 @@ public class XUiC_OptionEntryCustom : XUiC_OptionEntryAbs
 		base.invokeValueChanged();
 	}
 
-	// Token: 0x04005179 RID: 20857
+	// Token: 0x0400518C RID: 20876
 	public Func<bool> IsChangedDelegate;
 
-	// Token: 0x0400517A RID: 20858
+	// Token: 0x0400518D RID: 20877
 	public Func<bool> IsDefaultDelegate;
 
-	// Token: 0x0400517B RID: 20859
+	// Token: 0x0400518E RID: 20878
 	public Action GetSettingValue;
 
-	// Token: 0x0400517C RID: 20860
+	// Token: 0x0400518F RID: 20879
 	public Action DiscardChanges;
 
-	// Token: 0x0400517D RID: 20861
+	// Token: 0x04005190 RID: 20880
 	public XUiC_OptionEntryCustom.ApplyChangesDelegate ApplyChanges;
 
-	// Token: 0x0400517E RID: 20862
+	// Token: 0x04005191 RID: 20881
 	public Action ResetDefaults;
 
-	// Token: 0x02000DB0 RID: 3504
-	// (Invoke) Token: 0x060069E6 RID: 27110
+	// Token: 0x02000DB1 RID: 3505
+	// (Invoke) Token: 0x06006A08 RID: 27144
 	public delegate void ApplyChangesDelegate(bool _isImmediateApply);
 }

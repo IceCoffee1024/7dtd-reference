@@ -4,11 +4,11 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x0200035F RID: 863
+// Token: 0x0200035E RID: 862
 public class ChunkPreviewManager
 {
-	// Token: 0x170002EA RID: 746
-	// (get) Token: 0x060018D0 RID: 6352 RVA: 0x0008C4A4 File Offset: 0x0008A6A4
+	// Token: 0x170002E9 RID: 745
+	// (get) Token: 0x060018DA RID: 6362 RVA: 0x0008C5B8 File Offset: 0x0008A7B8
 	public Prefab Prefab
 	{
 		get
@@ -17,8 +17,8 @@ public class ChunkPreviewManager
 		}
 	}
 
-	// Token: 0x170002EB RID: 747
-	// (get) Token: 0x060018D1 RID: 6353 RVA: 0x0008C4B1 File Offset: 0x0008A6B1
+	// Token: 0x170002EA RID: 746
+	// (get) Token: 0x060018DB RID: 6363 RVA: 0x0008C5C5 File Offset: 0x0008A7C5
 	public Vector3i WorldPosition
 	{
 		get
@@ -27,7 +27,7 @@ public class ChunkPreviewManager
 		}
 	}
 
-	// Token: 0x060018D2 RID: 6354 RVA: 0x0008C4C0 File Offset: 0x0008A6C0
+	// Token: 0x060018DC RID: 6364 RVA: 0x0008C5D4 File Offset: 0x0008A7D4
 	public ChunkPreviewManager()
 	{
 		ChunkPreviewManager.Instance = this;
@@ -44,13 +44,13 @@ public class ChunkPreviewManager
 		GameManager.Instance.StartCoroutine(this.LoadPreviewMesh());
 	}
 
-	// Token: 0x060018D3 RID: 6355 RVA: 0x0008C570 File Offset: 0x0008A770
+	// Token: 0x060018DD RID: 6365 RVA: 0x0008C684 File Offset: 0x0008A884
 	public void AddChunkPreviewLoadData(DynamicMeshVoxelLoad loadData)
 	{
 		this.ChunkPreviewMeshData.Enqueue(loadData);
 	}
 
-	// Token: 0x060018D4 RID: 6356 RVA: 0x0008C57E File Offset: 0x0008A77E
+	// Token: 0x060018DE RID: 6366 RVA: 0x0008C692 File Offset: 0x0008A892
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator LoadPreviewMesh()
 	{
@@ -82,7 +82,7 @@ public class ChunkPreviewManager
 		yield break;
 	}
 
-	// Token: 0x060018D5 RID: 6357 RVA: 0x0008C590 File Offset: 0x0008A790
+	// Token: 0x060018DF RID: 6367 RVA: 0x0008C6A4 File Offset: 0x0008A8A4
 	public void ClearAll()
 	{
 		foreach (DynamicMeshItem dynamicMeshItem in this.Items)
@@ -92,7 +92,7 @@ public class ChunkPreviewManager
 		this.Items.Clear();
 	}
 
-	// Token: 0x060018D6 RID: 6358 RVA: 0x0008C5EC File Offset: 0x0008A7EC
+	// Token: 0x060018E0 RID: 6368 RVA: 0x0008C700 File Offset: 0x0008A900
 	public void AddPreviewChunk(DynamicMeshVoxelLoad loadData)
 	{
 		DynamicMeshItem item = loadData.Item;
@@ -108,13 +108,13 @@ public class ChunkPreviewManager
 		this.CheckItems();
 	}
 
-	// Token: 0x060018D7 RID: 6359 RVA: 0x0008C641 File Offset: 0x0008A841
+	// Token: 0x060018E1 RID: 6369 RVA: 0x0008C755 File Offset: 0x0008A955
 	public bool IsPositionInArea(Vector3 pos)
 	{
 		return this.IsPositionInArea(new Vector3i(pos));
 	}
 
-	// Token: 0x060018D8 RID: 6360 RVA: 0x0008C650 File Offset: 0x0008A850
+	// Token: 0x060018E2 RID: 6370 RVA: 0x0008C764 File Offset: 0x0008A964
 	public void ActivationChanged(PrefabInstance pi)
 	{
 		if (pi == null)
@@ -126,13 +126,13 @@ public class ChunkPreviewManager
 		this.SetPrefab(pi.prefab, pi, pi.boundingBoxPosition);
 	}
 
-	// Token: 0x060018D9 RID: 6361 RVA: 0x0008C6A0 File Offset: 0x0008A8A0
+	// Token: 0x060018E3 RID: 6371 RVA: 0x0008C7B4 File Offset: 0x0008A9B4
 	public bool IsActivePrefab(PrefabInstance pi)
 	{
 		return pi.prefab == this.PreviewData.PrefabData && this.IsPositionInArea(pi.boundingBoxPosition);
 	}
 
-	// Token: 0x060018DA RID: 6362 RVA: 0x0008C6C8 File Offset: 0x0008A8C8
+	// Token: 0x060018E4 RID: 6372 RVA: 0x0008C7DC File Offset: 0x0008A9DC
 	public bool IsPositionInArea(Vector3i fullposition)
 	{
 		if (this.WorldPosition.y < -256)
@@ -149,7 +149,7 @@ public class ChunkPreviewManager
 		return chunkPositionFromWorldPosition.x >= x && chunkPositionFromWorldPosition.x <= x2 && chunkPositionFromWorldPosition.z >= z && chunkPositionFromWorldPosition.z <= z2;
 	}
 
-	// Token: 0x060018DB RID: 6363 RVA: 0x0008C76C File Offset: 0x0008A96C
+	// Token: 0x060018E5 RID: 6373 RVA: 0x0008C880 File Offset: 0x0008AA80
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CheckItems()
 	{
@@ -164,7 +164,7 @@ public class ChunkPreviewManager
 		}
 	}
 
-	// Token: 0x060018DC RID: 6364 RVA: 0x0008C7C0 File Offset: 0x0008A9C0
+	// Token: 0x060018E6 RID: 6374 RVA: 0x0008C8D4 File Offset: 0x0008AAD4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetChunkGoVisiblity(long chunkKey, bool isVisible)
 	{
@@ -186,7 +186,7 @@ public class ChunkPreviewManager
 		}
 	}
 
-	// Token: 0x060018DD RID: 6365 RVA: 0x0008C880 File Offset: 0x0008AA80
+	// Token: 0x060018E7 RID: 6375 RVA: 0x0008C994 File Offset: 0x0008AB94
 	public void CleanUp()
 	{
 		DynamicMeshPrefabPreviewThread threadData = this.ThreadData;
@@ -197,7 +197,7 @@ public class ChunkPreviewManager
 		threadData.StopThread();
 	}
 
-	// Token: 0x060018DE RID: 6366 RVA: 0x0008C894 File Offset: 0x0008AA94
+	// Token: 0x060018E8 RID: 6376 RVA: 0x0008C9A8 File Offset: 0x0008ABA8
 	public void SetWorldPosition(Vector3i worldPosition)
 	{
 		this.PreviewData.WorldPosition = worldPosition;
@@ -216,26 +216,26 @@ public class ChunkPreviewManager
 		this.CheckItems();
 	}
 
-	// Token: 0x060018DF RID: 6367 RVA: 0x0008C930 File Offset: 0x0008AB30
+	// Token: 0x060018E9 RID: 6377 RVA: 0x0008CA44 File Offset: 0x0008AC44
 	public void StartChunkPreview(Vector3i chunkPos)
 	{
 		DynamicMeshItem dynamicMeshItem = this.Get(chunkPos);
 		this.ThreadData.AddChunk(dynamicMeshItem);
 	}
 
-	// Token: 0x060018E0 RID: 6368 RVA: 0x0008C951 File Offset: 0x0008AB51
+	// Token: 0x060018EA RID: 6378 RVA: 0x0008CA65 File Offset: 0x0008AC65
 	public void SetPrefab(PrefabInstance prefab)
 	{
 		this.SetPrefab(prefab.prefab, prefab, this.WorldPosition);
 	}
 
-	// Token: 0x060018E1 RID: 6369 RVA: 0x0008C966 File Offset: 0x0008AB66
+	// Token: 0x060018EB RID: 6379 RVA: 0x0008CA7A File Offset: 0x0008AC7A
 	public void SetPrefab(Prefab prefab)
 	{
 		this.SetPrefab(prefab, null, this.WorldPosition);
 	}
 
-	// Token: 0x060018E2 RID: 6370 RVA: 0x0008C978 File Offset: 0x0008AB78
+	// Token: 0x060018EC RID: 6380 RVA: 0x0008CA8C File Offset: 0x0008AC8C
 	public void SetPrefab(Prefab prefab, PrefabInstance instance, Vector3i worldPosition)
 	{
 		PrefabInstance prefabInstance = this.PreviewData.PrefabInstance;
@@ -260,7 +260,7 @@ public class ChunkPreviewManager
 		this.SetWorldPosition(worldPosition);
 	}
 
-	// Token: 0x060018E3 RID: 6371 RVA: 0x0008CA00 File Offset: 0x0008AC00
+	// Token: 0x060018ED RID: 6381 RVA: 0x0008CB14 File Offset: 0x0008AD14
 	public DynamicMeshItem Get(Vector3i worldPos)
 	{
 		worldPos = DynamicMeshUnity.GetChunkPositionFromWorldPosition(worldPos);
@@ -276,7 +276,7 @@ public class ChunkPreviewManager
 		return dynamicMeshItem2;
 	}
 
-	// Token: 0x060018E4 RID: 6372 RVA: 0x0008CA94 File Offset: 0x0008AC94
+	// Token: 0x060018EE RID: 6382 RVA: 0x0008CBA8 File Offset: 0x0008ADA8
 	public void Update()
 	{
 		if (this.NextUpdate > DateTime.Now)
@@ -290,31 +290,31 @@ public class ChunkPreviewManager
 		}
 	}
 
-	// Token: 0x04000FDA RID: 4058
+	// Token: 0x04000FDD RID: 4061
 	public static ChunkPreviewManager Instance;
 
-	// Token: 0x04000FDB RID: 4059
+	// Token: 0x04000FDE RID: 4062
 	public List<DynamicMeshItem> Items = new List<DynamicMeshItem>();
 
-	// Token: 0x04000FDC RID: 4060
-	public ChunkPreviewData PreviewData;
-
-	// Token: 0x04000FDD RID: 4061
-	[PublicizedFrom(EAccessModifier.Private)]
-	public DynamicMeshPrefabPreviewThread ThreadData;
-
-	// Token: 0x04000FDE RID: 4062
-	[PublicizedFrom(EAccessModifier.Private)]
-	public GameObject PreviewChunksContainer;
-
 	// Token: 0x04000FDF RID: 4063
-	public ConcurrentQueue<DynamicMeshVoxelLoad> ChunkPreviewMeshData = new ConcurrentQueue<DynamicMeshVoxelLoad>();
+	public ChunkPreviewData PreviewData;
 
 	// Token: 0x04000FE0 RID: 4064
 	[PublicizedFrom(EAccessModifier.Private)]
-	public bool StopRequested;
+	public DynamicMeshPrefabPreviewThread ThreadData;
 
 	// Token: 0x04000FE1 RID: 4065
+	[PublicizedFrom(EAccessModifier.Private)]
+	public GameObject PreviewChunksContainer;
+
+	// Token: 0x04000FE2 RID: 4066
+	public ConcurrentQueue<DynamicMeshVoxelLoad> ChunkPreviewMeshData = new ConcurrentQueue<DynamicMeshVoxelLoad>();
+
+	// Token: 0x04000FE3 RID: 4067
+	[PublicizedFrom(EAccessModifier.Private)]
+	public bool StopRequested;
+
+	// Token: 0x04000FE4 RID: 4068
 	[PublicizedFrom(EAccessModifier.Private)]
 	public DateTime NextUpdate = DateTime.Now;
 }

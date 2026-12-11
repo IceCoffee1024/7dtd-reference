@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200103F RID: 4159
+// Token: 0x02001041 RID: 4161
 [Preserve]
 public class XUiC_ServiceInfoWindow : XUiC_InfoWindow
 {
-	// Token: 0x060082E0 RID: 33504 RVA: 0x0031D0D4 File Offset: 0x0031B2D4
+	// Token: 0x06008306 RID: 33542 RVA: 0x0031E9FC File Offset: 0x0031CBFC
 	public override void Init()
 	{
 		base.Init();
@@ -19,19 +19,19 @@ public class XUiC_ServiceInfoWindow : XUiC_InfoWindow
 		base.OnVisiblity += base.OnVisibilityChanged;
 	}
 
-	// Token: 0x060082E1 RID: 33505 RVA: 0x0031D164 File Offset: 0x0031B364
+	// Token: 0x06008307 RID: 33543 RVA: 0x0031EA8C File Offset: 0x0031CC8C
 	public override void Cleanup()
 	{
 		base.Cleanup();
 		base.OnVisiblity -= base.OnVisibilityChanged;
 	}
 
-	// Token: 0x060082E2 RID: 33506 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06008308 RID: 33544 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void Deselect()
 	{
 	}
 
-	// Token: 0x060082E3 RID: 33507 RVA: 0x0031D180 File Offset: 0x0031B380
+	// Token: 0x06008309 RID: 33545 RVA: 0x0031EAA8 File Offset: 0x0031CCA8
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -45,7 +45,7 @@ public class XUiC_ServiceInfoWindow : XUiC_InfoWindow
 		}
 	}
 
-	// Token: 0x060082E4 RID: 33508 RVA: 0x0031D1E0 File Offset: 0x0031B3E0
+	// Token: 0x0600830A RID: 33546 RVA: 0x0031EB08 File Offset: 0x0031CD08
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -127,7 +127,7 @@ public class XUiC_ServiceInfoWindow : XUiC_InfoWindow
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x060082E5 RID: 33509 RVA: 0x0031D400 File Offset: 0x0031B600
+	// Token: 0x0600830B RID: 33547 RVA: 0x0031ED28 File Offset: 0x0031CF28
 	public void SetInfo(InGameService _service, XUiController controller)
 	{
 		this.service = _service;
@@ -151,7 +151,7 @@ public class XUiC_ServiceInfoWindow : XUiC_InfoWindow
 		base.RefreshBindings();
 	}
 
-	// Token: 0x060082E6 RID: 33510 RVA: 0x0031D4B6 File Offset: 0x0031B6B6
+	// Token: 0x0600830C RID: 33548 RVA: 0x0031EDDE File Offset: 0x0031CFDE
 	public void OnVisibilityChanged(XUiController _sender, bool _isVisible)
 	{
 		if (this.service != null)
@@ -160,7 +160,7 @@ public class XUiC_ServiceInfoWindow : XUiC_InfoWindow
 		}
 	}
 
-	// Token: 0x060082E7 RID: 33511 RVA: 0x0031D4D4 File Offset: 0x0031B6D4
+	// Token: 0x0600830D RID: 33549 RVA: 0x0031EDFC File Offset: 0x0031CFFC
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -175,58 +175,58 @@ public class XUiC_ServiceInfoWindow : XUiC_InfoWindow
 		}
 	}
 
-	// Token: 0x060082E8 RID: 33512 RVA: 0x0031D52E File Offset: 0x0031B72E
+	// Token: 0x0600830E RID: 33550 RVA: 0x0031EE56 File Offset: 0x0031D056
 	public override void OnClose()
 	{
 		base.OnClose();
 		this.service = null;
 	}
 
-	// Token: 0x04006106 RID: 24838
+	// Token: 0x0400611B RID: 24859
 	[PublicizedFrom(EAccessModifier.Private)]
 	public InGameService service;
 
-	// Token: 0x04006107 RID: 24839
+	// Token: 0x0400611C RID: 24860
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController servicePreview;
 
-	// Token: 0x04006108 RID: 24840
+	// Token: 0x0400611D RID: 24861
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController windowName;
 
-	// Token: 0x04006109 RID: 24841
+	// Token: 0x0400611E RID: 24862
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController windowIcon;
 
-	// Token: 0x0400610A RID: 24842
+	// Token: 0x0400611F RID: 24863
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController description;
 
-	// Token: 0x0400610B RID: 24843
+	// Token: 0x04006120 RID: 24864
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController stats;
 
-	// Token: 0x0400610C RID: 24844
+	// Token: 0x04006121 RID: 24865
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ItemActionList mainActionItemList;
 
-	// Token: 0x0400610D RID: 24845
+	// Token: 0x04006122 RID: 24866
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color32 valueColor = new Color32(222, 206, 163, byte.MaxValue);
 
-	// Token: 0x0400610E RID: 24846
+	// Token: 0x04006123 RID: 24867
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_InfoWindow emptyInfoWindow;
 
-	// Token: 0x0400610F RID: 24847
+	// Token: 0x04006124 RID: 24868
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string stat1 = "";
 
-	// Token: 0x04006110 RID: 24848
+	// Token: 0x04006125 RID: 24869
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt servicecostFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x04006111 RID: 24849
+	// Token: 0x04006126 RID: 24870
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor serviceicontintcolorFormatter = new CachedStringFormatterXuiRgbaColor();
 }

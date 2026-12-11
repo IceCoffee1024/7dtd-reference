@@ -2,18 +2,18 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FF6 RID: 4086
+// Token: 0x02000FF8 RID: 4088
 [Preserve]
 public class XUiC_PrefabTriggerEditorList : XUiC_List<XUiC_PrefabTriggerEditorList.PrefabTriggerEntry>
 {
-	// Token: 0x06008067 RID: 32871 RVA: 0x0030CBB1 File Offset: 0x0030ADB1
+	// Token: 0x0600808D RID: 32909 RVA: 0x0030E41D File Offset: 0x0030C61D
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.RebuildList(false);
 	}
 
-	// Token: 0x06008068 RID: 32872 RVA: 0x0030CBC0 File Offset: 0x0030ADC0
+	// Token: 0x0600808E RID: 32910 RVA: 0x0030E42C File Offset: 0x0030C62C
 	public override void RebuildList(bool _resetFilter = false)
 	{
 		this.allEntries.Clear();
@@ -30,17 +30,17 @@ public class XUiC_PrefabTriggerEditorList : XUiC_List<XUiC_PrefabTriggerEditorLi
 		base.RebuildList(_resetFilter);
 	}
 
-	// Token: 0x04005F30 RID: 24368
+	// Token: 0x04005F45 RID: 24389
 	public Func<List<byte>> GetCurrentPrefabTriggerLayers;
 
-	// Token: 0x04005F31 RID: 24369
+	// Token: 0x04005F46 RID: 24390
 	public Func<List<byte>> GetCurrentTriggerIndicesList;
 
-	// Token: 0x02000FF7 RID: 4087
+	// Token: 0x02000FF9 RID: 4089
 	[Preserve]
 	public class PrefabTriggerEntry : XUiListEntry<XUiC_PrefabTriggerEditorList.PrefabTriggerEntry>
 	{
-		// Token: 0x0600806A RID: 32874 RVA: 0x0030CC54 File Offset: 0x0030AE54
+		// Token: 0x06008090 RID: 32912 RVA: 0x0030E4C0 File Offset: 0x0030C6C0
 		public PrefabTriggerEntry(XUiC_PrefabTriggerEditorList _parentList, byte _triggerLayer)
 		{
 			this.parentList = _parentList;
@@ -48,7 +48,7 @@ public class XUiC_PrefabTriggerEditorList : XUiC_List<XUiC_PrefabTriggerEditorLi
 			this.name = _triggerLayer.ToString();
 		}
 
-		// Token: 0x0600806B RID: 32875 RVA: 0x0030CC78 File Offset: 0x0030AE78
+		// Token: 0x06008091 RID: 32913 RVA: 0x0030E4E4 File Offset: 0x0030C6E4
 		public override int CompareTo(XUiC_PrefabTriggerEditorList.PrefabTriggerEntry _otherEntry)
 		{
 			if (_otherEntry == null)
@@ -58,7 +58,7 @@ public class XUiC_PrefabTriggerEditorList : XUiC_List<XUiC_PrefabTriggerEditorLi
 			return this.TriggerLayer.CompareTo(_otherEntry.TriggerLayer);
 		}
 
-		// Token: 0x0600806C RID: 32876 RVA: 0x0030CCA0 File Offset: 0x0030AEA0
+		// Token: 0x06008092 RID: 32914 RVA: 0x0030E50C File Offset: 0x0030C70C
 		public bool isSelected()
 		{
 			Func<List<byte>> getCurrentTriggerIndicesList = this.parentList.GetCurrentTriggerIndicesList;
@@ -66,29 +66,29 @@ public class XUiC_PrefabTriggerEditorList : XUiC_List<XUiC_PrefabTriggerEditorLi
 			return list != null && list.Contains(this.TriggerLayer);
 		}
 
-		// Token: 0x0600806D RID: 32877 RVA: 0x0030CCD6 File Offset: 0x0030AED6
+		// Token: 0x06008093 RID: 32915 RVA: 0x0030E542 File Offset: 0x0030C742
 		public override bool MatchesSearch(string _searchString)
 		{
 			return this.name.IndexOf(_searchString, StringComparison.OrdinalIgnoreCase) >= 0;
 		}
 
-		// Token: 0x04005F32 RID: 24370
+		// Token: 0x04005F47 RID: 24391
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly XUiC_PrefabTriggerEditorList parentList;
 
-		// Token: 0x04005F33 RID: 24371
+		// Token: 0x04005F48 RID: 24392
 		public readonly string name;
 
-		// Token: 0x04005F34 RID: 24372
+		// Token: 0x04005F49 RID: 24393
 		public readonly byte TriggerLayer;
 	}
 
-	// Token: 0x02000FF8 RID: 4088
+	// Token: 0x02000FFA RID: 4090
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public class EntryController : XUiC_List<XUiC_PrefabTriggerEditorList.PrefabTriggerEntry>.XUiC_ListEntry
 	{
-		// Token: 0x0600806E RID: 32878 RVA: 0x0030CCEB File Offset: 0x0030AEEB
+		// Token: 0x06008094 RID: 32916 RVA: 0x0030E557 File Offset: 0x0030C757
 		[XuiXmlBinding("name")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string bindingName()
@@ -97,7 +97,7 @@ public class XUiC_PrefabTriggerEditorList : XUiC_List<XUiC_PrefabTriggerEditorLi
 			return ((entryData != null) ? entryData.name : null) ?? "";
 		}
 
-		// Token: 0x0600806F RID: 32879 RVA: 0x0030CD08 File Offset: 0x0030AF08
+		// Token: 0x06008095 RID: 32917 RVA: 0x0030E574 File Offset: 0x0030C774
 		[XuiXmlBinding("selected")]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool bindingSelected()

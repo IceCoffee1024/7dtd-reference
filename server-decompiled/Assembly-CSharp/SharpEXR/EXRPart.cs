@@ -7,12 +7,12 @@ using SharpEXR.ColorSpace;
 
 namespace SharpEXR
 {
-	// Token: 0x02001714 RID: 5908
+	// Token: 0x02001724 RID: 5924
 	public class EXRPart
 	{
-		// Token: 0x17001730 RID: 5936
-		// (get) Token: 0x0600B871 RID: 47217 RVA: 0x00442F30 File Offset: 0x00441130
-		// (set) Token: 0x0600B872 RID: 47218 RVA: 0x00442F38 File Offset: 0x00441138
+		// Token: 0x17001746 RID: 5958
+		// (get) Token: 0x0600B8D7 RID: 47319 RVA: 0x00445FB8 File Offset: 0x004441B8
+		// (set) Token: 0x0600B8D8 RID: 47320 RVA: 0x00445FC0 File Offset: 0x004441C0
 		public Dictionary<string, float[]> FloatChannels
 		{
 			get
@@ -26,9 +26,9 @@ namespace SharpEXR
 			}
 		}
 
-		// Token: 0x17001731 RID: 5937
-		// (get) Token: 0x0600B873 RID: 47219 RVA: 0x00442F41 File Offset: 0x00441141
-		// (set) Token: 0x0600B874 RID: 47220 RVA: 0x00442F49 File Offset: 0x00441149
+		// Token: 0x17001747 RID: 5959
+		// (get) Token: 0x0600B8D9 RID: 47321 RVA: 0x00445FC9 File Offset: 0x004441C9
+		// (set) Token: 0x0600B8DA RID: 47322 RVA: 0x00445FD1 File Offset: 0x004441D1
 		public Dictionary<string, Half[]> HalfChannels
 		{
 			get
@@ -42,7 +42,7 @@ namespace SharpEXR
 			}
 		}
 
-		// Token: 0x0600B875 RID: 47221 RVA: 0x00442F54 File Offset: 0x00441154
+		// Token: 0x0600B8DB RID: 47323 RVA: 0x00445FDC File Offset: 0x004441DC
 		public EXRPart(EXRVersion version, EXRHeader header, OffsetTable offsets)
 		{
 			this.Version = version;
@@ -76,7 +76,7 @@ namespace SharpEXR
 			}
 		}
 
-		// Token: 0x0600B876 RID: 47222 RVA: 0x0044308C File Offset: 0x0044128C
+		// Token: 0x0600B8DC RID: 47324 RVA: 0x00446114 File Offset: 0x00444314
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual void CheckHasData()
 		{
@@ -86,13 +86,13 @@ namespace SharpEXR
 			}
 		}
 
-		// Token: 0x0600B877 RID: 47223 RVA: 0x004430A1 File Offset: 0x004412A1
+		// Token: 0x0600B8DD RID: 47325 RVA: 0x00446129 File Offset: 0x00444329
 		public Half[] GetHalfs(ChannelConfiguration channels, bool premultiplied, GammaEncoding gamma)
 		{
 			return this.GetHalfs(channels, premultiplied, gamma, this.HasAlpha);
 		}
 
-		// Token: 0x0600B878 RID: 47224 RVA: 0x004430B4 File Offset: 0x004412B4
+		// Token: 0x0600B8DE RID: 47326 RVA: 0x0044613C File Offset: 0x0044433C
 		public Half[] GetHalfs(ChannelConfiguration channels, bool premultiplied, GammaEncoding gamma, bool includeAlpha)
 		{
 			ImageSourceFormat imageSourceFormat;
@@ -111,7 +111,7 @@ namespace SharpEXR
 			return this.GetHalfs(imageSourceFormat, channels, premultiplied, gamma);
 		}
 
-		// Token: 0x0600B879 RID: 47225 RVA: 0x00443158 File Offset: 0x00441358
+		// Token: 0x0600B8DF RID: 47327 RVA: 0x004461E0 File Offset: 0x004443E0
 		public Half[] GetHalfs(ImageSourceFormat srcFormat, ChannelConfiguration channels, bool premultiplied, GammaEncoding gamma)
 		{
 			ImageDestFormat imageDestFormat;
@@ -140,13 +140,13 @@ namespace SharpEXR
 			return array;
 		}
 
-		// Token: 0x0600B87A RID: 47226 RVA: 0x004431D1 File Offset: 0x004413D1
+		// Token: 0x0600B8E0 RID: 47328 RVA: 0x00446259 File Offset: 0x00444459
 		public float[] GetFloats(ChannelConfiguration channels, bool premultiplied, GammaEncoding gamma)
 		{
 			return this.GetFloats(channels, premultiplied, gamma, this.HasAlpha);
 		}
 
-		// Token: 0x0600B87B RID: 47227 RVA: 0x004431E4 File Offset: 0x004413E4
+		// Token: 0x0600B8E1 RID: 47329 RVA: 0x0044626C File Offset: 0x0044446C
 		public float[] GetFloats(ChannelConfiguration channels, bool premultiplied, GammaEncoding gamma, bool includeAlpha)
 		{
 			ImageSourceFormat imageSourceFormat;
@@ -165,7 +165,7 @@ namespace SharpEXR
 			return this.GetFloats(imageSourceFormat, channels, premultiplied, gamma);
 		}
 
-		// Token: 0x0600B87C RID: 47228 RVA: 0x00443288 File Offset: 0x00441488
+		// Token: 0x0600B8E2 RID: 47330 RVA: 0x00446310 File Offset: 0x00444510
 		public float[] GetFloats(ImageSourceFormat srcFormat, ChannelConfiguration channels, bool premultiplied, GammaEncoding gamma)
 		{
 			ImageDestFormat imageDestFormat;
@@ -194,13 +194,13 @@ namespace SharpEXR
 			return array;
 		}
 
-		// Token: 0x0600B87D RID: 47229 RVA: 0x00443304 File Offset: 0x00441504
+		// Token: 0x0600B8E3 RID: 47331 RVA: 0x0044638C File Offset: 0x0044458C
 		public byte[] GetBytes(ImageDestFormat destFormat, GammaEncoding gamma)
 		{
 			return this.GetBytes(destFormat, gamma, this.DataWindow.Width * EXRFile.GetBytesPerPixel(destFormat));
 		}
 
-		// Token: 0x0600B87E RID: 47230 RVA: 0x00443330 File Offset: 0x00441530
+		// Token: 0x0600B8E4 RID: 47332 RVA: 0x004463B8 File Offset: 0x004445B8
 		public byte[] GetBytes(ImageDestFormat destFormat, GammaEncoding gamma, int stride)
 		{
 			ImageSourceFormat imageSourceFormat;
@@ -219,13 +219,13 @@ namespace SharpEXR
 			return this.GetBytes(imageSourceFormat, destFormat, gamma, stride);
 		}
 
-		// Token: 0x0600B87F RID: 47231 RVA: 0x004433F0 File Offset: 0x004415F0
+		// Token: 0x0600B8E5 RID: 47333 RVA: 0x00446478 File Offset: 0x00444678
 		public byte[] GetBytes(ImageSourceFormat srcFormat, ImageDestFormat destFormat, GammaEncoding gamma)
 		{
 			return this.GetBytes(srcFormat, destFormat, gamma, this.DataWindow.Width * EXRFile.GetBytesPerPixel(destFormat));
 		}
 
-		// Token: 0x0600B880 RID: 47232 RVA: 0x0044341C File Offset: 0x0044161C
+		// Token: 0x0600B8E6 RID: 47334 RVA: 0x004464A4 File Offset: 0x004446A4
 		public byte[] GetBytes(ImageSourceFormat srcFormat, ImageDestFormat destFormat, GammaEncoding gamma, int stride)
 		{
 			this.CheckHasData();
@@ -321,7 +321,7 @@ namespace SharpEXR
 			return array;
 		}
 
-		// Token: 0x0600B881 RID: 47233 RVA: 0x004437A0 File Offset: 0x004419A0
+		// Token: 0x0600B8E7 RID: 47335 RVA: 0x00446828 File Offset: 0x00444A28
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void GetScanlineBytes(int bytesPerPixel, int destIndex, int srcIndex, bool isHalf, bool destinationAlpha, bool sourceAlpha, Half[] hr, Half[] hg, Half[] hb, Half[] ha, float[] fr, float[] fg, float[] fb, float[] fa, int bitsPerPixel, GammaEncoding gamma, bool premultiplied, bool bgra, byte[] buffer, BinaryWriter writer)
 		{
@@ -607,7 +607,7 @@ namespace SharpEXR
 			}
 		}
 
-		// Token: 0x0600B882 RID: 47234 RVA: 0x00444180 File Offset: 0x00442380
+		// Token: 0x0600B8E8 RID: 47336 RVA: 0x00447208 File Offset: 0x00445408
 		public void Open(string file)
 		{
 			EXRReader exrreader = new EXRReader(new FileStream(file, FileMode.Open, FileAccess.Read), false);
@@ -615,7 +615,7 @@ namespace SharpEXR
 			exrreader.Dispose();
 		}
 
-		// Token: 0x0600B883 RID: 47235 RVA: 0x004441AC File Offset: 0x004423AC
+		// Token: 0x0600B8E9 RID: 47337 RVA: 0x00447234 File Offset: 0x00445434
 		public void Open(Stream stream)
 		{
 			EXRReader exrreader = new EXRReader(new BinaryReader(stream));
@@ -623,7 +623,7 @@ namespace SharpEXR
 			exrreader.Dispose();
 		}
 
-		// Token: 0x0600B884 RID: 47236 RVA: 0x004441D2 File Offset: 0x004423D2
+		// Token: 0x0600B8EA RID: 47338 RVA: 0x0044725A File Offset: 0x0044545A
 		public void Close()
 		{
 			this.hasData = false;
@@ -631,14 +631,14 @@ namespace SharpEXR
 			this.FloatChannels.Clear();
 		}
 
-		// Token: 0x0600B885 RID: 47237 RVA: 0x004441F1 File Offset: 0x004423F1
+		// Token: 0x0600B8EB RID: 47339 RVA: 0x00447279 File Offset: 0x00445479
 		public void Open(IEXRReader reader)
 		{
 			this.hasData = true;
 			this.ReadPixelData(reader);
 		}
 
-		// Token: 0x0600B886 RID: 47238 RVA: 0x00444204 File Offset: 0x00442404
+		// Token: 0x0600B8EC RID: 47340 RVA: 0x0044728C File Offset: 0x0044548C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void ReadPixelBlock(IEXRReader reader, uint offset, int linesPerBlock, List<Channel> sortedChannels)
 		{
@@ -697,13 +697,13 @@ namespace SharpEXR
 			}
 		}
 
-		// Token: 0x0600B887 RID: 47239 RVA: 0x00444384 File Offset: 0x00442584
+		// Token: 0x0600B8ED RID: 47341 RVA: 0x0044740C File Offset: 0x0044560C
 		public void OpenParallel(string file)
 		{
 			this.Open(file);
 		}
 
-		// Token: 0x0600B888 RID: 47240 RVA: 0x00444390 File Offset: 0x00442590
+		// Token: 0x0600B8EE RID: 47342 RVA: 0x00447418 File Offset: 0x00445618
 		public void OpenParallel(ParallelReaderCreationDelegate createReader)
 		{
 			IEXRReader iexrreader = createReader();
@@ -711,7 +711,7 @@ namespace SharpEXR
 			iexrreader.Dispose();
 		}
 
-		// Token: 0x0600B889 RID: 47241 RVA: 0x004443B4 File Offset: 0x004425B4
+		// Token: 0x0600B8EF RID: 47343 RVA: 0x0044743C File Offset: 0x0044563C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public void ReadPixelData(IEXRReader reader)
 		{
@@ -723,8 +723,8 @@ namespace SharpEXR
 			}
 		}
 
-		// Token: 0x17001732 RID: 5938
-		// (get) Token: 0x0600B88A RID: 47242 RVA: 0x0044444C File Offset: 0x0044264C
+		// Token: 0x17001748 RID: 5960
+		// (get) Token: 0x0600B8F0 RID: 47344 RVA: 0x004474D4 File Offset: 0x004456D4
 		public bool IsRGB
 		{
 			get
@@ -733,8 +733,8 @@ namespace SharpEXR
 			}
 		}
 
-		// Token: 0x17001733 RID: 5939
-		// (get) Token: 0x0600B88B RID: 47243 RVA: 0x004444C7 File Offset: 0x004426C7
+		// Token: 0x17001749 RID: 5961
+		// (get) Token: 0x0600B8F1 RID: 47345 RVA: 0x0044754F File Offset: 0x0044574F
 		public bool HasAlpha
 		{
 			get
@@ -743,30 +743,30 @@ namespace SharpEXR
 			}
 		}
 
-		// Token: 0x040089DF RID: 35295
+		// Token: 0x04008A41 RID: 35393
 		public readonly EXRVersion Version;
 
-		// Token: 0x040089E0 RID: 35296
+		// Token: 0x04008A42 RID: 35394
 		public readonly EXRHeader Header;
 
-		// Token: 0x040089E1 RID: 35297
+		// Token: 0x04008A43 RID: 35395
 		public readonly OffsetTable Offsets;
 
-		// Token: 0x040089E2 RID: 35298
+		// Token: 0x04008A44 RID: 35396
 		public readonly PartType Type;
 
-		// Token: 0x040089E3 RID: 35299
+		// Token: 0x04008A45 RID: 35397
 		public readonly Box2I DataWindow;
 
-		// Token: 0x040089E4 RID: 35300
+		// Token: 0x04008A46 RID: 35398
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool hasData;
 
-		// Token: 0x040089E5 RID: 35301
+		// Token: 0x04008A47 RID: 35399
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Dictionary<string, float[]> floatChannels;
 
-		// Token: 0x040089E6 RID: 35302
+		// Token: 0x04008A48 RID: 35400
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Dictionary<string, Half[]> halfChannels;
 	}

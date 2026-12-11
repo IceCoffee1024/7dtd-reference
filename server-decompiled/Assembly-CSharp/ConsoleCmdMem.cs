@@ -5,19 +5,19 @@ using SystemInformation;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000249 RID: 585
+// Token: 0x02000248 RID: 584
 [Preserve]
 public class ConsoleCmdMem : ConsoleCmdAbstract
 {
-	// Token: 0x06001161 RID: 4449 RVA: 0x0006E5AB File Offset: 0x0006C7AB
+	// Token: 0x0600116C RID: 4460 RVA: 0x0006E673 File Offset: 0x0006C873
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "mem" };
 	}
 
-	// Token: 0x170001B0 RID: 432
-	// (get) Token: 0x06001162 RID: 4450 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170001AF RID: 431
+	// (get) Token: 0x0600116D RID: 4461 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedInMainMenu
 	{
 		get
@@ -26,21 +26,21 @@ public class ConsoleCmdMem : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001163 RID: 4451 RVA: 0x0006E5BB File Offset: 0x0006C7BB
+	// Token: 0x0600116E RID: 4462 RVA: 0x0006E683 File Offset: 0x0006C883
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Prints memory information and unloads resources or changes garbage collector";
 	}
 
-	// Token: 0x06001164 RID: 4452 RVA: 0x0006E5C2 File Offset: 0x0006C7C2
+	// Token: 0x0600116F RID: 4463 RVA: 0x0006E68A File Offset: 0x0006C88A
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Commands:\nclean - cleanup memory pools\npools - list memory pools\ngc - show GC info\ngc alloc <value> - allocate k value of temp memory\ngc perm <value> - allocate k value of permanent memory\ngc clearperm - clear permanent allocations list\ngc c - run collection\ngc enable <value> - enable GC (0 or 1)\ngc inc <value> - run incremental collect for value ms\ngc inctime <value> - set incremental collect time in ms\nobj [mode] - list object pool (active or all)\nobjs - shrink object pool\nlog [interval] - start/stop logging of performance data to a file";
 	}
 
-	// Token: 0x06001165 RID: 4453 RVA: 0x0006E5CC File Offset: 0x0006C7CC
+	// Token: 0x06001170 RID: 4464 RVA: 0x0006E694 File Offset: 0x0006C894
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count >= 1 && _params[0] == "gc")
@@ -224,7 +224,7 @@ public class ConsoleCmdMem : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001166 RID: 4454 RVA: 0x0006EB8C File Offset: 0x0006CD8C
+	// Token: 0x06001171 RID: 4465 RVA: 0x0006EC54 File Offset: 0x0006CE54
 	public static string GetStats(bool _bDoGc, GameManager _gm)
 	{
 		ConsoleCmdMem.FillStats(_bDoGc, _gm);
@@ -261,7 +261,7 @@ public class ConsoleCmdMem : ConsoleCmdAbstract
 		});
 	}
 
-	// Token: 0x06001167 RID: 4455 RVA: 0x0006ECD4 File Offset: 0x0006CED4
+	// Token: 0x06001172 RID: 4466 RVA: 0x0006ED9C File Offset: 0x0006CF9C
 	public static void FillStats(bool _bDoGc, GameManager _gm)
 	{
 		World world = _gm.World;
@@ -280,7 +280,7 @@ public class ConsoleCmdMem : ConsoleCmdAbstract
 		ConsoleCmdMem.Stats[11] = ((float)GetRSS.GetCurrentRSS() / 1024f / 1024f).ToCultureInvariantString("0.0");
 	}
 
-	// Token: 0x06001168 RID: 4456 RVA: 0x0006EE3D File Offset: 0x0006D03D
+	// Token: 0x06001173 RID: 4467 RVA: 0x0006EF05 File Offset: 0x0006D105
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator logCoroutine(string _filename, float _interval)
 	{
@@ -305,14 +305,14 @@ public class ConsoleCmdMem : ConsoleCmdAbstract
 		yield break;
 	}
 
-	// Token: 0x04000CDA RID: 3290
+	// Token: 0x04000CDF RID: 3295
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<byte[]> permanentAllocs = new List<byte[]>();
 
-	// Token: 0x04000CDB RID: 3291
+	// Token: 0x04000CE0 RID: 3296
 	public static string[] Stats = new string[12];
 
-	// Token: 0x04000CDC RID: 3292
+	// Token: 0x04000CE1 RID: 3297
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool loggingEnabed;
 }

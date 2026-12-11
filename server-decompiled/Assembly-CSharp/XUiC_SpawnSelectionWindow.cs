@@ -4,11 +4,11 @@ using Audio;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200109C RID: 4252
+// Token: 0x0200109E RID: 4254
 [Preserve]
 public class XUiC_SpawnSelectionWindow : XUiController
 {
-	// Token: 0x060086A1 RID: 34465 RVA: 0x003375D9 File Offset: 0x003357D9
+	// Token: 0x060086C7 RID: 34503 RVA: 0x00338F19 File Offset: 0x00337119
 	public override bool ParseAttribute(string _name, string _value)
 	{
 		if (_name == "spawn_sound")
@@ -22,7 +22,7 @@ public class XUiC_SpawnSelectionWindow : XUiController
 		return base.ParseAttribute(_name, _value);
 	}
 
-	// Token: 0x060086A2 RID: 34466 RVA: 0x0033760C File Offset: 0x0033580C
+	// Token: 0x060086C8 RID: 34504 RVA: 0x00338F4C File Offset: 0x0033714C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -72,7 +72,7 @@ public class XUiC_SpawnSelectionWindow : XUiController
 		return true;
 	}
 
-	// Token: 0x060086A3 RID: 34467 RVA: 0x00337734 File Offset: 0x00335934
+	// Token: 0x060086C9 RID: 34505 RVA: 0x00339074 File Offset: 0x00337274
 	public override void Init()
 	{
 		base.Init();
@@ -149,7 +149,7 @@ public class XUiC_SpawnSelectionWindow : XUiController
 		}
 	}
 
-	// Token: 0x060086A4 RID: 34468 RVA: 0x0033788C File Offset: 0x00335A8C
+	// Token: 0x060086CA RID: 34506 RVA: 0x003391CC File Offset: 0x003373CC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RefreshButtons()
 	{
@@ -180,7 +180,7 @@ public class XUiC_SpawnSelectionWindow : XUiController
 		this.bHasBackpack = vector3i != Vector3i.zero;
 	}
 
-	// Token: 0x060086A5 RID: 34469 RVA: 0x00337920 File Offset: 0x00335B20
+	// Token: 0x060086CB RID: 34507 RVA: 0x00339260 File Offset: 0x00337460
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SpawnButtonPressed(SpawnMethod _method, int _nearEntityId = -1)
 	{
@@ -259,7 +259,7 @@ public class XUiC_SpawnSelectionWindow : XUiController
 		XUiC_ProgressWindow.Open(LocalPlayerUI.primaryUI, Localization.Get("uiLoadCreatingPlayer", false, null), null, true, true, false);
 	}
 
-	// Token: 0x060086A6 RID: 34470 RVA: 0x00337ADE File Offset: 0x00335CDE
+	// Token: 0x060086CC RID: 34508 RVA: 0x0033941E File Offset: 0x0033761E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator sendFriendRequest(int _entityId)
 	{
@@ -297,7 +297,7 @@ public class XUiC_SpawnSelectionWindow : XUiController
 		yield break;
 	}
 
-	// Token: 0x060086A7 RID: 34471 RVA: 0x00337AF0 File Offset: 0x00335CF0
+	// Token: 0x060086CD RID: 34509 RVA: 0x00339430 File Offset: 0x00337630
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -318,7 +318,7 @@ public class XUiC_SpawnSelectionWindow : XUiController
 		}
 	}
 
-	// Token: 0x060086A8 RID: 34472 RVA: 0x00337B88 File Offset: 0x00335D88
+	// Token: 0x060086CE RID: 34510 RVA: 0x003394C8 File Offset: 0x003376C8
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -330,14 +330,14 @@ public class XUiC_SpawnSelectionWindow : XUiController
 		((XUiV_Window)base.ViewComponent).ForceVisible(1f);
 	}
 
-	// Token: 0x060086A9 RID: 34473 RVA: 0x00337BD4 File Offset: 0x00335DD4
+	// Token: 0x060086CF RID: 34511 RVA: 0x00339514 File Offset: 0x00337714
 	public override void OnClose()
 	{
 		base.OnClose();
 		this.bChooseSpawnPosition = false;
 	}
 
-	// Token: 0x060086AA RID: 34474 RVA: 0x00337BE3 File Offset: 0x00335DE3
+	// Token: 0x060086D0 RID: 34512 RVA: 0x00339523 File Offset: 0x00337723
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void showSpawningComponents()
 	{
@@ -350,7 +350,7 @@ public class XUiC_SpawnSelectionWindow : XUiController
 		Manager.PlayXUiSound(this.spawnReadyClip, 1f);
 	}
 
-	// Token: 0x060086AB RID: 34475 RVA: 0x00337C16 File Offset: 0x00335E16
+	// Token: 0x060086D1 RID: 34513 RVA: 0x00339556 File Offset: 0x00337756
 	public static void Open(LocalPlayerUI _playerUi, bool _chooseSpawnPosition, bool _enteringGame, bool _firstTimeSpawn = false)
 	{
 		XUiC_SpawnSelectionWindow childByType = _playerUi.xui.FindWindowGroupByName(XUiC_SpawnSelectionWindow.ID).GetChildByType<XUiC_SpawnSelectionWindow>();
@@ -360,62 +360,62 @@ public class XUiC_SpawnSelectionWindow : XUiController
 		_playerUi.windowManager.Open(XUiC_SpawnSelectionWindow.ID, true, true);
 	}
 
-	// Token: 0x060086AC RID: 34476 RVA: 0x00337C53 File Offset: 0x00335E53
+	// Token: 0x060086D2 RID: 34514 RVA: 0x00339593 File Offset: 0x00337793
 	public static void Close(LocalPlayerUI _playerUi)
 	{
 		_playerUi.windowManager.Close(XUiC_SpawnSelectionWindow.ID);
 	}
 
-	// Token: 0x060086AD RID: 34477 RVA: 0x00337C65 File Offset: 0x00335E65
+	// Token: 0x060086D3 RID: 34515 RVA: 0x003395A5 File Offset: 0x003377A5
 	public static bool IsOpenInUI(LocalPlayerUI _playerUi)
 	{
 		return _playerUi.windowManager.IsWindowOpen(XUiC_SpawnSelectionWindow.ID);
 	}
 
-	// Token: 0x060086AE RID: 34478 RVA: 0x00337C77 File Offset: 0x00335E77
+	// Token: 0x060086D4 RID: 34516 RVA: 0x003395B7 File Offset: 0x003377B7
 	public static XUiC_SpawnSelectionWindow GetWindow(LocalPlayerUI _playerUi)
 	{
 		return _playerUi.xui.FindWindowGroupByName(XUiC_SpawnSelectionWindow.ID).GetChildByType<XUiC_SpawnSelectionWindow>();
 	}
 
-	// Token: 0x04006418 RID: 25624
+	// Token: 0x0400642D RID: 25645
 	public static string ID = "";
 
-	// Token: 0x04006419 RID: 25625
+	// Token: 0x0400642E RID: 25646
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bChooseSpawnPosition;
 
-	// Token: 0x0400641A RID: 25626
+	// Token: 0x0400642F RID: 25647
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bEnteringGame;
 
-	// Token: 0x0400641B RID: 25627
+	// Token: 0x04006430 RID: 25648
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bFirstTimeSpawn;
 
-	// Token: 0x0400641C RID: 25628
+	// Token: 0x04006431 RID: 25649
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bHasBedroll;
 
-	// Token: 0x0400641D RID: 25629
+	// Token: 0x04006432 RID: 25650
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bHasBackpack;
 
-	// Token: 0x0400641E RID: 25630
+	// Token: 0x04006433 RID: 25651
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float delayCountdownTime;
 
-	// Token: 0x0400641F RID: 25631
+	// Token: 0x04006434 RID: 25652
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AudioClip spawnReadyClip;
 
-	// Token: 0x04006420 RID: 25632
+	// Token: 0x04006435 RID: 25653
 	public SpawnMethod spawnMethod;
 
-	// Token: 0x04006421 RID: 25633
+	// Token: 0x04006436 RID: 25654
 	public SpawnPosition spawnTarget;
 
-	// Token: 0x04006422 RID: 25634
+	// Token: 0x04006437 RID: 25655
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool setCursor;
 }

@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02000C41 RID: 3137
+// Token: 0x02000C42 RID: 3138
 public class FileBackedDecoOccupiedMap : IDisposable
 {
-	// Token: 0x06005F05 RID: 24325 RVA: 0x00253B74 File Offset: 0x00251D74
+	// Token: 0x06005F26 RID: 24358 RVA: 0x00254EF8 File Offset: 0x002530F8
 	public FileBackedDecoOccupiedMap(int _worldWidth, int _worldHeight)
 	{
 		this.width = _worldWidth;
@@ -15,14 +15,14 @@ public class FileBackedDecoOccupiedMap : IDisposable
 		this.cacheLength = this.width * 128;
 	}
 
-	// Token: 0x06005F06 RID: 24326 RVA: 0x00253BCD File Offset: 0x00251DCD
+	// Token: 0x06005F27 RID: 24359 RVA: 0x00254F51 File Offset: 0x00253151
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int GetDecoChunkRowCacheStart(int offset)
 	{
 		return offset / this.cacheLength * this.cacheLength;
 	}
 
-	// Token: 0x06005F07 RID: 24327 RVA: 0x00253BE0 File Offset: 0x00251DE0
+	// Token: 0x06005F28 RID: 24360 RVA: 0x00254F64 File Offset: 0x00253164
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Cache(int offset)
 	{
@@ -39,14 +39,14 @@ public class FileBackedDecoOccupiedMap : IDisposable
 		}
 	}
 
-	// Token: 0x06005F08 RID: 24328 RVA: 0x00253C54 File Offset: 0x00251E54
+	// Token: 0x06005F29 RID: 24361 RVA: 0x00254FD8 File Offset: 0x002531D8
 	public unsafe EnumDecoOccupied Get(int _offs)
 	{
 		this.Cache(_offs);
 		return (EnumDecoOccupied)(*this.cache.Span[_offs - this.cacheStart]);
 	}
 
-	// Token: 0x06005F09 RID: 24329 RVA: 0x00253C84 File Offset: 0x00251E84
+	// Token: 0x06005F2A RID: 24362 RVA: 0x00255008 File Offset: 0x00253208
 	public void CopyDecoChunkRow(int row, EnumDecoOccupied[] from)
 	{
 		int num = this.heightHalf / 128;
@@ -58,7 +58,7 @@ public class FileBackedDecoOccupiedMap : IDisposable
 		}
 	}
 
-	// Token: 0x06005F0A RID: 24330 RVA: 0x00253CF8 File Offset: 0x00251EF8
+	// Token: 0x06005F2B RID: 24363 RVA: 0x0025507C File Offset: 0x0025327C
 	public void Dispose()
 	{
 		IBackedArrayHandle backedArrayHandle = this.cacheHandle;
@@ -75,7 +75,7 @@ public class FileBackedDecoOccupiedMap : IDisposable
 		this.occupiedMap = null;
 	}
 
-	// Token: 0x06005F0B RID: 24331 RVA: 0x00253D2C File Offset: 0x00251F2C
+	// Token: 0x06005F2C RID: 24364 RVA: 0x002550B0 File Offset: 0x002532B0
 	public void SaveAsTexture(string path, bool includeFlatAreas = false, List<FlatArea> flatAreas = null)
 	{
 		Color32[] array = new Color32[this.occupiedMap.Length];
@@ -151,39 +151,39 @@ public class FileBackedDecoOccupiedMap : IDisposable
 		global::UnityEngine.Object.Destroy(texture2D);
 	}
 
-	// Token: 0x04004A10 RID: 18960
+	// Token: 0x04004A23 RID: 18979
 	[PublicizedFrom(EAccessModifier.Private)]
 	public FileBackedArray<EnumDecoOccupied> occupiedMap;
 
-	// Token: 0x04004A11 RID: 18961
+	// Token: 0x04004A24 RID: 18980
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int width;
 
-	// Token: 0x04004A12 RID: 18962
+	// Token: 0x04004A25 RID: 18981
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int height;
 
-	// Token: 0x04004A13 RID: 18963
+	// Token: 0x04004A26 RID: 18982
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int heightHalf;
 
-	// Token: 0x04004A14 RID: 18964
+	// Token: 0x04004A27 RID: 18983
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int cacheLength;
 
-	// Token: 0x04004A15 RID: 18965
+	// Token: 0x04004A28 RID: 18984
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IBackedArrayHandle cacheHandle;
 
-	// Token: 0x04004A16 RID: 18966
+	// Token: 0x04004A29 RID: 18985
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ReadOnlyMemory<EnumDecoOccupied> cache;
 
-	// Token: 0x04004A17 RID: 18967
+	// Token: 0x04004A2A RID: 18986
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int cacheStart;
 
-	// Token: 0x04004A18 RID: 18968
+	// Token: 0x04004A2B RID: 18987
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int cacheEnd;
 }

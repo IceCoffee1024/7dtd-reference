@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020002E9 RID: 745
+// Token: 0x020002E8 RID: 744
 [Preserve]
 public class DialogActionAddQuest : BaseDialogAction
 {
-	// Token: 0x17000254 RID: 596
-	// (get) Token: 0x06001559 RID: 5465 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x17000253 RID: 595
+	// (get) Token: 0x06001563 RID: 5475 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override BaseDialogAction.ActionTypes ActionType
 	{
 		get
@@ -15,7 +15,7 @@ public class DialogActionAddQuest : BaseDialogAction
 		}
 	}
 
-	// Token: 0x0600155A RID: 5466 RVA: 0x00080820 File Offset: 0x0007EA20
+	// Token: 0x06001564 RID: 5476 RVA: 0x00080914 File Offset: 0x0007EB14
 	public override void PerformAction(EntityPlayer player)
 	{
 		if (this.Quest != null && this.Quest.QuestClass != null)
@@ -35,13 +35,13 @@ public class DialogActionAddQuest : BaseDialogAction
 		}
 	}
 
-	// Token: 0x04000E51 RID: 3665
+	// Token: 0x04000E54 RID: 3668
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string name = "";
 
-	// Token: 0x04000E52 RID: 3666
+	// Token: 0x04000E55 RID: 3669
 	public Quest Quest;
 
-	// Token: 0x04000E53 RID: 3667
+	// Token: 0x04000E56 RID: 3670
 	public int ListIndex;
 }

@@ -6,18 +6,18 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A0B RID: 6667
+	// Token: 0x02001A1D RID: 6685
 	[Preserve]
 	public class ActionResetRegions : BaseAction
 	{
-		// Token: 0x0600CBB0 RID: 52144 RVA: 0x004A6291 File Offset: 0x004A4491
+		// Token: 0x0600CC20 RID: 52256 RVA: 0x004A95C9 File Offset: 0x004A77C9
 		public override BaseAction.ActionCompleteStates OnPerformAction()
 		{
 			GameManager.Instance.StartCoroutine(this.HandleReset());
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CBB1 RID: 52145 RVA: 0x004A62A5 File Offset: 0x004A44A5
+		// Token: 0x0600CC21 RID: 52257 RVA: 0x004A95DD File Offset: 0x004A77DD
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public IEnumerator HandleReset()
 		{
@@ -60,14 +60,14 @@ namespace GameEvent.SequenceActions
 			yield break;
 		}
 
-		// Token: 0x0600CBB2 RID: 52146 RVA: 0x004A62B4 File Offset: 0x004A44B4
+		// Token: 0x0600CC22 RID: 52258 RVA: 0x004A95EC File Offset: 0x004A77EC
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
 			properties.ParseEnum<ActionResetRegions.ResetTypes>(ActionResetRegions.PropResetType, ref this.ResetType);
 		}
 
-		// Token: 0x0600CBB3 RID: 52147 RVA: 0x004A62CE File Offset: 0x004A44CE
+		// Token: 0x0600CC23 RID: 52259 RVA: 0x004A9606 File Offset: 0x004A7806
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -77,25 +77,25 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009A36 RID: 39478
+		// Token: 0x04009AA1 RID: 39585
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public ActionResetRegions.ResetTypes ResetType;
 
-		// Token: 0x04009A37 RID: 39479
+		// Token: 0x04009AA2 RID: 39586
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropResetType = "reset_type";
 
-		// Token: 0x04009A38 RID: 39480
+		// Token: 0x04009AA3 RID: 39587
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool isComplete;
 
-		// Token: 0x02001A0C RID: 6668
+		// Token: 0x02001A1E RID: 6686
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public enum ResetTypes
 		{
-			// Token: 0x04009A3A RID: 39482
+			// Token: 0x04009AA5 RID: 39589
 			None,
-			// Token: 0x04009A3B RID: 39483
+			// Token: 0x04009AA6 RID: 39590
 			Full
 		}
 	}

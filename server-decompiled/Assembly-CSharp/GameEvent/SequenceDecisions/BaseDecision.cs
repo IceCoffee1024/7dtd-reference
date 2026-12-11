@@ -5,12 +5,12 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceDecisions
 {
-	// Token: 0x020019B0 RID: 6576
+	// Token: 0x020019C2 RID: 6594
 	[Preserve]
 	public class BaseDecision : BaseAction
 	{
-		// Token: 0x17001987 RID: 6535
-		// (get) Token: 0x0600CA16 RID: 51734 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x1700199D RID: 6557
+		// (get) Token: 0x0600CA86 RID: 51846 RVA: 0x00010C96 File Offset: 0x0000EE96
 		public override bool UseRequirements
 		{
 			get
@@ -19,7 +19,7 @@ namespace GameEvent.SequenceDecisions
 			}
 		}
 
-		// Token: 0x0600CA17 RID: 51735 RVA: 0x0049B594 File Offset: 0x00499794
+		// Token: 0x0600CA87 RID: 51847 RVA: 0x0049E878 File Offset: 0x0049CA78
 		public override void SetActionKeyData(int _actionIndex, BaseAction _parent, string prefix = "")
 		{
 			base.SetActionKeyData(_actionIndex, _parent, prefix);
@@ -29,7 +29,7 @@ namespace GameEvent.SequenceDecisions
 			}
 		}
 
-		// Token: 0x0600CA18 RID: 51736 RVA: 0x0049B5D8 File Offset: 0x004997D8
+		// Token: 0x0600CA88 RID: 51848 RVA: 0x0049E8BC File Offset: 0x0049CABC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void OnInit()
 		{
@@ -51,7 +51,7 @@ namespace GameEvent.SequenceDecisions
 			this.phaseMax = 0;
 		}
 
-		// Token: 0x0600CA19 RID: 51737 RVA: 0x0049B664 File Offset: 0x00499864
+		// Token: 0x0600CA89 RID: 51849 RVA: 0x0049E948 File Offset: 0x0049CB48
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void OnReset()
 		{
@@ -63,7 +63,7 @@ namespace GameEvent.SequenceDecisions
 			this.currentPhase = 0;
 		}
 
-		// Token: 0x0600CA1A RID: 51738 RVA: 0x0049B6A8 File Offset: 0x004998A8
+		// Token: 0x0600CA8A RID: 51850 RVA: 0x0049E98C File Offset: 0x0049CB8C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public BaseAction.ActionCompleteStates HandleActions()
 		{
@@ -121,7 +121,7 @@ namespace GameEvent.SequenceDecisions
 			return BaseAction.ActionCompleteStates.InComplete;
 		}
 
-		// Token: 0x0600CA1B RID: 51739 RVA: 0x0049B860 File Offset: 0x00499A60
+		// Token: 0x0600CA8B RID: 51851 RVA: 0x0049EB44 File Offset: 0x0049CD44
 		public override void HandleTemplateInit(GameEventActionSequence seq)
 		{
 			base.HandleTemplateInit(seq);
@@ -132,7 +132,7 @@ namespace GameEvent.SequenceDecisions
 			}
 		}
 
-		// Token: 0x0600CA1C RID: 51740 RVA: 0x0049B8C4 File Offset: 0x00499AC4
+		// Token: 0x0600CA8C RID: 51852 RVA: 0x0049EBA8 File Offset: 0x0049CDA8
 		public override BaseAction Clone()
 		{
 			BaseDecision baseDecision = (BaseDecision)base.Clone();
@@ -146,14 +146,14 @@ namespace GameEvent.SequenceDecisions
 			return baseDecision;
 		}
 
-		// Token: 0x04009809 RID: 38921
+		// Token: 0x04009874 RID: 39028
 		public List<BaseAction> Actions = new List<BaseAction>();
 
-		// Token: 0x0400980A RID: 38922
+		// Token: 0x04009875 RID: 39029
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public int currentPhase;
 
-		// Token: 0x0400980B RID: 38923
+		// Token: 0x04009876 RID: 39030
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public int phaseMax;
 	}

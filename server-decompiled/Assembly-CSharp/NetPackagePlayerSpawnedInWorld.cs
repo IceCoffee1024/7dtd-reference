@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x0200083A RID: 2106
+// Token: 0x0200083B RID: 2107
 [Preserve]
 public class NetPackagePlayerSpawnedInWorld : NetPackage
 {
-	// Token: 0x06003D68 RID: 15720 RVA: 0x00187252 File Offset: 0x00185452
+	// Token: 0x06003D87 RID: 15751 RVA: 0x00187AFE File Offset: 0x00185CFE
 	public NetPackagePlayerSpawnedInWorld Setup(RespawnType _respawnReason, Vector3i _position, int _entityId)
 	{
 		this.respawnReason = _respawnReason;
@@ -14,8 +14,8 @@ public class NetPackagePlayerSpawnedInWorld : NetPackage
 		return this;
 	}
 
-	// Token: 0x17000693 RID: 1683
-	// (get) Token: 0x06003D69 RID: 15721 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x17000692 RID: 1682
+	// (get) Token: 0x06003D88 RID: 15752 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -24,7 +24,7 @@ public class NetPackagePlayerSpawnedInWorld : NetPackage
 		}
 	}
 
-	// Token: 0x06003D6A RID: 15722 RVA: 0x0018726A File Offset: 0x0018546A
+	// Token: 0x06003D89 RID: 15753 RVA: 0x00187B16 File Offset: 0x00185D16
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.respawnReason = (RespawnType)_reader.ReadInt32();
@@ -32,7 +32,7 @@ public class NetPackagePlayerSpawnedInWorld : NetPackage
 		this.entityId = _reader.ReadInt32();
 	}
 
-	// Token: 0x06003D6B RID: 15723 RVA: 0x00187291 File Offset: 0x00185491
+	// Token: 0x06003D8A RID: 15754 RVA: 0x00187B3D File Offset: 0x00185D3D
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -41,7 +41,7 @@ public class NetPackagePlayerSpawnedInWorld : NetPackage
 		_writer.Write(this.entityId);
 	}
 
-	// Token: 0x06003D6C RID: 15724 RVA: 0x001872C0 File Offset: 0x001854C0
+	// Token: 0x06003D8B RID: 15755 RVA: 0x00187B6C File Offset: 0x00185D6C
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -59,15 +59,15 @@ public class NetPackagePlayerSpawnedInWorld : NetPackage
 		}
 	}
 
-	// Token: 0x040031E1 RID: 12769
+	// Token: 0x040031F3 RID: 12787
 	[PublicizedFrom(EAccessModifier.Private)]
 	public RespawnType respawnReason;
 
-	// Token: 0x040031E2 RID: 12770
+	// Token: 0x040031F4 RID: 12788
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i position;
 
-	// Token: 0x040031E3 RID: 12771
+	// Token: 0x040031F5 RID: 12789
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int entityId;
 }

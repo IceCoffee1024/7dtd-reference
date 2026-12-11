@@ -7,7 +7,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class MinEventActionSetTransformChildrenActive : MinEventActionBase
 {
-	// Token: 0x06003730 RID: 14128 RVA: 0x0016B834 File Offset: 0x00169A34
+	// Token: 0x0600374B RID: 14155 RVA: 0x0016BF5C File Offset: 0x0016A15C
 	public override void Execute(MinEventParams _params)
 	{
 		Transform transform;
@@ -38,13 +38,13 @@ public class MinEventActionSetTransformChildrenActive : MinEventActionBase
 		}
 	}
 
-	// Token: 0x06003731 RID: 14129 RVA: 0x0016B8EC File Offset: 0x00169AEC
+	// Token: 0x0600374C RID: 14156 RVA: 0x0016C014 File Offset: 0x0016A214
 	public override bool CanExecute(MinEventTypes _eventType, MinEventParams _params)
 	{
 		return base.CanExecute(_eventType, _params) && _params.Self != null && _params.ItemValue != null && this.transformPath != null && this.transformPath != "";
 	}
 
-	// Token: 0x06003732 RID: 14130 RVA: 0x0016B928 File Offset: 0x00169B28
+	// Token: 0x0600374D RID: 14157 RVA: 0x0016C050 File Offset: 0x0016A250
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -70,15 +70,15 @@ public class MinEventActionSetTransformChildrenActive : MinEventActionBase
 		return flag;
 	}
 
-	// Token: 0x04002C59 RID: 11353
+	// Token: 0x04002C67 RID: 11367
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string transformPath;
 
-	// Token: 0x04002C5A RID: 11354
+	// Token: 0x04002C68 RID: 11368
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string parent_transform = "";
 
-	// Token: 0x04002C5B RID: 11355
+	// Token: 0x04002C69 RID: 11369
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isActive;
 }

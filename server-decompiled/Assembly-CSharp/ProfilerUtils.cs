@@ -9,10 +9,10 @@ using Unity.Profiling.LowLevel;
 using Unity.Profiling.LowLevel.Unsafe;
 using UnityEngine;
 
-// Token: 0x02001563 RID: 5475
+// Token: 0x02001568 RID: 5480
 public static class ProfilerUtils
 {
-	// Token: 0x0600AB46 RID: 43846 RVA: 0x003FEAE8 File Offset: 0x003FCCE8
+	// Token: 0x0600AB7F RID: 43903 RVA: 0x004012C8 File Offset: 0x003FF4C8
 	public static string GetAvailableMetricsCsv()
 	{
 		StringBuilder stringBuilder = new StringBuilder();
@@ -34,7 +34,7 @@ public static class ProfilerUtils
 		return stringBuilder.ToString();
 	}
 
-	// Token: 0x0600AB47 RID: 43847 RVA: 0x003FEBCC File Offset: 0x003FCDCC
+	// Token: 0x0600AB80 RID: 43904 RVA: 0x004013AC File Offset: 0x003FF5AC
 	public static void AppendLastValue(ProfilerRecorder recorder, StringBuilder builder)
 	{
 		switch (recorder.UnitType)
@@ -62,19 +62,19 @@ public static class ProfilerUtils
 		}
 	}
 
-	// Token: 0x0600AB48 RID: 43848 RVA: 0x003FEC8B File Offset: 0x003FCE8B
+	// Token: 0x0600AB81 RID: 43905 RVA: 0x0040146B File Offset: 0x003FF66B
 	public static bool AreMipMapsStreamed(this Texture2D texture)
 	{
 		return texture.streamingMipmaps && !texture.isReadable;
 	}
 
-	// Token: 0x0600AB49 RID: 43849 RVA: 0x003FECA0 File Offset: 0x003FCEA0
+	// Token: 0x0600AB82 RID: 43906 RVA: 0x00401480 File Offset: 0x003FF680
 	public static bool AreMipMapsStreamed(this Cubemap texture)
 	{
 		return texture.streamingMipmaps && !texture.isReadable;
 	}
 
-	// Token: 0x0600AB4A RID: 43850 RVA: 0x003FECB8 File Offset: 0x003FCEB8
+	// Token: 0x0600AB83 RID: 43907 RVA: 0x00401498 File Offset: 0x003FF698
 	public static int CalculateTextureSizeBytes(Texture2D texture, int mipLevel = 0)
 	{
 		int num = ProfilerUtils.CalculateTextureSizeBytes(texture.format, texture.width, texture.height, texture.mipmapCount, mipLevel);
@@ -85,7 +85,7 @@ public static class ProfilerUtils
 		return num;
 	}
 
-	// Token: 0x0600AB4B RID: 43851 RVA: 0x003FED10 File Offset: 0x003FCF10
+	// Token: 0x0600AB84 RID: 43908 RVA: 0x004014F0 File Offset: 0x003FF6F0
 	public static int CalculateTextureSizeBytes(Cubemap texture, int mipLevel = 0)
 	{
 		int num = ProfilerUtils.CalculateTextureSizeBytes(texture.format, texture.width, texture.height, texture.mipmapCount, mipLevel);
@@ -96,7 +96,7 @@ public static class ProfilerUtils
 		return num * 6;
 	}
 
-	// Token: 0x0600AB4C RID: 43852 RVA: 0x003FED6C File Offset: 0x003FCF6C
+	// Token: 0x0600AB85 RID: 43909 RVA: 0x0040154C File Offset: 0x003FF74C
 	public static int CalculateTextureSizeBytes(TextureFormat format, int width, int height, int mipCount, int mipLevel = 0)
 	{
 		int num = 0;
@@ -110,7 +110,7 @@ public static class ProfilerUtils
 		return num;
 	}
 
-	// Token: 0x0600AB4D RID: 43853 RVA: 0x003FEDB8 File Offset: 0x003FCFB8
+	// Token: 0x0600AB86 RID: 43910 RVA: 0x00401598 File Offset: 0x003FF798
 	public static int CalculateTextureSizeBytes(TextureFormat format, int width, int height)
 	{
 		int num = width * height;
@@ -143,25 +143,25 @@ public static class ProfilerUtils
 		return -1;
 	}
 
-	// Token: 0x0600AB4E RID: 43854 RVA: 0x003FEE65 File Offset: 0x003FD065
+	// Token: 0x0600AB87 RID: 43911 RVA: 0x00401645 File Offset: 0x003FF845
 	public static int CalculateUnsafeParallelHashMapBytes<[IsUnmanaged] TKey, [IsUnmanaged] TValue>(UnsafeParallelHashMap<TKey, TValue> hashMap) where TKey : struct, ValueType, IEquatable<TKey> where TValue : struct, ValueType
 	{
 		return ProfilerUtils.CalculateUnsafeParallelHashMapBytes<TKey, TValue>(hashMap.Capacity);
 	}
 
-	// Token: 0x0600AB4F RID: 43855 RVA: 0x003FEE73 File Offset: 0x003FD073
+	// Token: 0x0600AB88 RID: 43912 RVA: 0x00401653 File Offset: 0x003FF853
 	public static int CalculateUnsafeParallelHashSetBytes<[IsUnmanaged] TKey>(UnsafeParallelHashSet<TKey> hashSet) where TKey : struct, ValueType, IEquatable<TKey>
 	{
 		return ProfilerUtils.CalculateUnsafeParallelHashMapBytes<TKey, bool>(hashSet.Capacity);
 	}
 
-	// Token: 0x0600AB50 RID: 43856 RVA: 0x003FEE81 File Offset: 0x003FD081
+	// Token: 0x0600AB89 RID: 43913 RVA: 0x00401661 File Offset: 0x003FF861
 	public static int CalculateUnsafeParallelMultiHashMapBytes<[IsUnmanaged] TKey, [IsUnmanaged] TValue>(UnsafeParallelMultiHashMap<TKey, TValue> hashMap) where TKey : struct, ValueType, IEquatable<TKey> where TValue : struct, ValueType
 	{
 		return ProfilerUtils.CalculateUnsafeParallelHashMapBytes<TKey, TValue>(hashMap.Capacity);
 	}
 
-	// Token: 0x0600AB51 RID: 43857 RVA: 0x003FEE90 File Offset: 0x003FD090
+	// Token: 0x0600AB8A RID: 43914 RVA: 0x00401670 File Offset: 0x003FF870
 	public static int CalculateUnsafeParallelHashMapBytes<[IsUnmanaged] TKey, [IsUnmanaged] TValue>(int length) where TKey : struct, ValueType, IEquatable<TKey> where TValue : struct, ValueType
 	{
 		int num = UnsafeUtility.SizeOf<UnsafeParallelHashMap<TKey, TValue>>() + 8256;
@@ -176,36 +176,36 @@ public static class ProfilerUtils
 		return num + (num6 + num7 + num8 + num9);
 	}
 
-	// Token: 0x0600AB52 RID: 43858 RVA: 0x003FEEF6 File Offset: 0x003FD0F6
+	// Token: 0x0600AB8B RID: 43915 RVA: 0x004016D6 File Offset: 0x003FF8D6
 	public static int CalculateUnsafeBitArrayBytes(UnsafeBitArray bitArray)
 	{
 		return ProfilerUtils.AlignUp(bitArray.Length, 64) / 8;
 	}
 
-	// Token: 0x0600AB53 RID: 43859 RVA: 0x003FEF07 File Offset: 0x003FD107
+	// Token: 0x0600AB8C RID: 43916 RVA: 0x004016E7 File Offset: 0x003FF8E7
 	public static int AlignDown(int value, int alignPow2)
 	{
 		return value & ~(alignPow2 - 1);
 	}
 
-	// Token: 0x0600AB54 RID: 43860 RVA: 0x003FEF0F File Offset: 0x003FD10F
+	// Token: 0x0600AB8D RID: 43917 RVA: 0x004016EF File Offset: 0x003FF8EF
 	public static int AlignUp(int value, int alignPow2)
 	{
 		return ProfilerUtils.AlignDown(value + alignPow2 - 1, alignPow2);
 	}
 
-	// Token: 0x0600AB55 RID: 43861 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x0600AB8E RID: 43918 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public static int CalculateMeshBytes(Mesh mesh)
 	{
 		return 0;
 	}
 
-	// Token: 0x0600AB56 RID: 43862 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600AB8F RID: 43919 RVA: 0x000027FC File Offset: 0x000009FC
 	public static void CollectDependencies(GameObject[] roots, List<Texture2D> textures = null, List<Mesh> meshes = null)
 	{
 	}
 
-	// Token: 0x0600AB57 RID: 43863 RVA: 0x003FEF1C File Offset: 0x003FD11C
+	// Token: 0x0600AB90 RID: 43920 RVA: 0x004016FC File Offset: 0x003FF8FC
 	public static void CalculateDependentBytes(GameObject[] roots, out long meshBytes, out long textureBytes)
 	{
 		meshBytes = 0L;

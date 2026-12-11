@@ -5,11 +5,11 @@ using System.Linq;
 
 namespace Platform
 {
-	// Token: 0x02001B9A RID: 7066
+	// Token: 0x02001BAC RID: 7084
 	public class BlockedPlayerList : IRemotePlayerStorageObject
 	{
-		// Token: 0x17001A8F RID: 6799
-		// (get) Token: 0x0600D373 RID: 54131 RVA: 0x004CC480 File Offset: 0x004CA680
+		// Token: 0x17001AA5 RID: 6821
+		// (get) Token: 0x0600D3E3 RID: 54243 RVA: 0x004CF870 File Offset: 0x004CDA70
 		public static BlockedPlayerList Instance
 		{
 			get
@@ -27,7 +27,7 @@ namespace Platform
 			}
 		}
 
-		// Token: 0x0600D374 RID: 54132 RVA: 0x004CC4D0 File Offset: 0x004CA6D0
+		// Token: 0x0600D3E4 RID: 54244 RVA: 0x004CF8C0 File Offset: 0x004CDAC0
 		public void Update()
 		{
 			IPlatform multiPlatform = PlatformManager.MultiPlatform;
@@ -43,7 +43,7 @@ namespace Platform
 			}
 		}
 
-		// Token: 0x0600D375 RID: 54133 RVA: 0x004CC590 File Offset: 0x004CA790
+		// Token: 0x0600D3E5 RID: 54245 RVA: 0x004CF980 File Offset: 0x004CDB80
 		public void UpdatePlayersSeenInWorld(World _world)
 		{
 			if (((_world != null) ? _world.Players : null) == null)
@@ -57,7 +57,7 @@ namespace Platform
 			}
 		}
 
-		// Token: 0x0600D376 RID: 54134 RVA: 0x004CC624 File Offset: 0x004CA824
+		// Token: 0x0600D3E6 RID: 54246 RVA: 0x004CFA14 File Offset: 0x004CDC14
 		[PublicizedFrom(EAccessModifier.Private)]
 		public BlockedPlayerList.ListEntry AddOrUpdatePlayer(PlayerData _playerData, DateTime _timeStamp, bool? _blocked = null, bool _ignoreLimit = false)
 		{
@@ -101,7 +101,7 @@ namespace Platform
 			return listEntry2;
 		}
 
-		// Token: 0x0600D377 RID: 54135 RVA: 0x004CC760 File Offset: 0x004CA960
+		// Token: 0x0600D3E7 RID: 54247 RVA: 0x004CFB50 File Offset: 0x004CDD50
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnPlayerInteraction(PlayerInteraction _interaction)
 		{
@@ -113,13 +113,13 @@ namespace Platform
 			}
 		}
 
-		// Token: 0x0600D378 RID: 54136 RVA: 0x004CC798 File Offset: 0x004CA998
+		// Token: 0x0600D3E8 RID: 54248 RVA: 0x004CFB88 File Offset: 0x004CDD88
 		public int EntryCount(bool _blocked, bool _resolveRequired)
 		{
 			return this.playerStates.list.Count<BlockedPlayerList.ListEntry>((BlockedPlayerList.ListEntry entry) => entry.Blocked == _blocked && (!_resolveRequired || entry.ResolvedOnce));
 		}
 
-		// Token: 0x0600D379 RID: 54137 RVA: 0x004CC7D5 File Offset: 0x004CA9D5
+		// Token: 0x0600D3E9 RID: 54249 RVA: 0x004CFBC5 File Offset: 0x004CDDC5
 		public IEnumerable<BlockedPlayerList.ListEntry> GetEntriesOrdered(bool _blocked, bool _resolveRequired)
 		{
 			object obj = this.bplLock;
@@ -142,7 +142,7 @@ namespace Platform
 			yield break;
 		}
 
-		// Token: 0x0600D37A RID: 54138 RVA: 0x004CC7F4 File Offset: 0x004CA9F4
+		// Token: 0x0600D3EA RID: 54250 RVA: 0x004CFBE4 File Offset: 0x004CDDE4
 		public BlockedPlayerList.ListEntry GetPlayerStateInfo(PlatformUserIdentifierAbs _primaryId)
 		{
 			object obj = this.bplLock;
@@ -162,14 +162,14 @@ namespace Platform
 			return listEntry2;
 		}
 
-		// Token: 0x0600D37B RID: 54139 RVA: 0x004CC84C File Offset: 0x004CAA4C
+		// Token: 0x0600D3EB RID: 54251 RVA: 0x004CFC3C File Offset: 0x004CDE3C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void SortPlayerStates()
 		{
 			this.playerStates.list.Sort((BlockedPlayerList.ListEntry p1, BlockedPlayerList.ListEntry p2) => p2.LastSeen.CompareTo(p1.LastSeen));
 		}
 
-		// Token: 0x0600D37C RID: 54140 RVA: 0x004CC87D File Offset: 0x004CAA7D
+		// Token: 0x0600D3EC RID: 54252 RVA: 0x004CFC6D File Offset: 0x004CDE6D
 		public IEnumerator ReadStorageAndResolve()
 		{
 			BlockedPlayerList.<>c__DisplayClass25_0 CS$<>8__locals1 = new BlockedPlayerList.<>c__DisplayClass25_0();
@@ -202,7 +202,7 @@ namespace Platform
 			yield break;
 		}
 
-		// Token: 0x0600D37D RID: 54141 RVA: 0x004CC88C File Offset: 0x004CAA8C
+		// Token: 0x0600D3ED RID: 54253 RVA: 0x004CFC7C File Offset: 0x004CDE7C
 		public void ReadInto(PooledBinaryReader _reader)
 		{
 			object obj = this.bplLock;
@@ -219,7 +219,7 @@ namespace Platform
 			}
 		}
 
-		// Token: 0x0600D37E RID: 54142 RVA: 0x004CC918 File Offset: 0x004CAB18
+		// Token: 0x0600D3EE RID: 54254 RVA: 0x004CFD08 File Offset: 0x004CDF08
 		public void MarkForWrite()
 		{
 			if (this.writeRequestTime == null)
@@ -228,7 +228,7 @@ namespace Platform
 			}
 		}
 
-		// Token: 0x0600D37F RID: 54143 RVA: 0x004CC938 File Offset: 0x004CAB38
+		// Token: 0x0600D3EF RID: 54255 RVA: 0x004CFD28 File Offset: 0x004CDF28
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void WriteToStorage()
 		{
@@ -254,7 +254,7 @@ namespace Platform
 			PlatformManager.MultiPlatform.RemotePlayerFileStorage.WriteRemoteObject("BlockedPlayerList", this, true, new IRemotePlayerFileStorage.FileWriteCompleteCallback(this.WriteRPFSCallback));
 		}
 
-		// Token: 0x0600D380 RID: 54144 RVA: 0x004CC9E0 File Offset: 0x004CABE0
+		// Token: 0x0600D3F0 RID: 54256 RVA: 0x004CFDD0 File Offset: 0x004CDFD0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void WriteRPFSCallback(IRemotePlayerFileStorage.CallbackResult _result)
 		{
@@ -265,7 +265,7 @@ namespace Platform
 			}
 		}
 
-		// Token: 0x0600D381 RID: 54145 RVA: 0x004CC9F8 File Offset: 0x004CABF8
+		// Token: 0x0600D3F1 RID: 54257 RVA: 0x004CFDE8 File Offset: 0x004CDFE8
 		public void WriteFrom(PooledBinaryWriter _writer)
 		{
 			object obj = this.bplLock;
@@ -283,13 +283,13 @@ namespace Platform
 			}
 		}
 
-		// Token: 0x0600D382 RID: 54146 RVA: 0x004CCA8C File Offset: 0x004CAC8C
+		// Token: 0x0600D3F2 RID: 54258 RVA: 0x004CFE7C File Offset: 0x004CE07C
 		public bool PendingResolve()
 		{
 			return this.readStorageState != ERoutineState.Succeeded || this.resolveState == ERoutineState.Running;
 		}
 
-		// Token: 0x0600D383 RID: 54147 RVA: 0x004CCAA2 File Offset: 0x004CACA2
+		// Token: 0x0600D3F3 RID: 54259 RVA: 0x004CFE92 File Offset: 0x004CE092
 		public IEnumerator ResolveUserDetails()
 		{
 			while (this.resolveState == ERoutineState.Running)
@@ -334,90 +334,90 @@ namespace Platform
 			yield break;
 		}
 
-		// Token: 0x0400A19D RID: 41373
+		// Token: 0x0400A208 RID: 41480
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static BlockedPlayerList instance;
 
-		// Token: 0x0400A19E RID: 41374
+		// Token: 0x0400A209 RID: 41481
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly TimeSpan WriteThreshold = TimeSpan.FromMinutes(10.0);
 
-		// Token: 0x0400A19F RID: 41375
+		// Token: 0x0400A20A RID: 41482
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly TimeSpan WriteRequestDelay = TimeSpan.FromSeconds(5.0);
 
-		// Token: 0x0400A1A0 RID: 41376
+		// Token: 0x0400A20B RID: 41483
 		public const int MaxBlockedPlayerEntries = 500;
 
-		// Token: 0x0400A1A1 RID: 41377
+		// Token: 0x0400A20C RID: 41484
 		public const int MaxRecentPlayerEntries = 100;
 
-		// Token: 0x0400A1A2 RID: 41378
+		// Token: 0x0400A20D RID: 41485
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int Version = 1;
 
-		// Token: 0x0400A1A3 RID: 41379
+		// Token: 0x0400A20E RID: 41486
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const string FilePath = "BlockedPlayerList";
 
-		// Token: 0x0400A1A4 RID: 41380
+		// Token: 0x0400A20F RID: 41487
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int TimeoutHours = 168;
 
-		// Token: 0x0400A1A5 RID: 41381
+		// Token: 0x0400A210 RID: 41488
 		[PublicizedFrom(EAccessModifier.Private)]
 		public object bplLock = new object();
 
-		// Token: 0x0400A1A6 RID: 41382
+		// Token: 0x0400A211 RID: 41489
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DictionaryList<PlatformUserIdentifierAbs, BlockedPlayerList.ListEntry> playerStates = new DictionaryList<PlatformUserIdentifierAbs, BlockedPlayerList.ListEntry>();
 
-		// Token: 0x0400A1A7 RID: 41383
+		// Token: 0x0400A212 RID: 41490
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DateTime lastWriteTime = DateTime.UtcNow;
 
-		// Token: 0x0400A1A8 RID: 41384
+		// Token: 0x0400A213 RID: 41491
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DateTime? writeRequestTime;
 
-		// Token: 0x0400A1A9 RID: 41385
+		// Token: 0x0400A214 RID: 41492
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ERoutineState readStorageState;
 
-		// Token: 0x0400A1AA RID: 41386
+		// Token: 0x0400A215 RID: 41493
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IRemotePlayerFileStorage.CallbackResult readStorageResult = IRemotePlayerFileStorage.CallbackResult.Other;
 
-		// Token: 0x0400A1AB RID: 41387
+		// Token: 0x0400A216 RID: 41494
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ERoutineState writeToStorageState;
 
-		// Token: 0x0400A1AC RID: 41388
+		// Token: 0x0400A217 RID: 41495
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ERoutineState resolveState;
 
-		// Token: 0x02001B9B RID: 7067
+		// Token: 0x02001BAD RID: 7085
 		public class ListEntry
 		{
-			// Token: 0x17001A90 RID: 6800
-			// (get) Token: 0x0600D386 RID: 54150 RVA: 0x004CCB09 File Offset: 0x004CAD09
-			// (set) Token: 0x0600D387 RID: 54151 RVA: 0x004CCB11 File Offset: 0x004CAD11
+			// Token: 0x17001AA6 RID: 6822
+			// (get) Token: 0x0600D3F6 RID: 54262 RVA: 0x004CFEF9 File Offset: 0x004CE0F9
+			// (set) Token: 0x0600D3F7 RID: 54263 RVA: 0x004CFF01 File Offset: 0x004CE101
 			public bool ResolvedOnce
 			{
 				get; [PublicizedFrom(EAccessModifier.Private)]
 				set;
 			}
 
-			// Token: 0x17001A91 RID: 6801
-			// (get) Token: 0x0600D388 RID: 54152 RVA: 0x004CCB1A File Offset: 0x004CAD1A
-			// (set) Token: 0x0600D389 RID: 54153 RVA: 0x004CCB22 File Offset: 0x004CAD22
+			// Token: 0x17001AA7 RID: 6823
+			// (get) Token: 0x0600D3F8 RID: 54264 RVA: 0x004CFF0A File Offset: 0x004CE10A
+			// (set) Token: 0x0600D3F9 RID: 54265 RVA: 0x004CFF12 File Offset: 0x004CE112
 			public bool Blocked
 			{
 				get; [PublicizedFrom(EAccessModifier.Private)]
 				set;
 			}
 
-			// Token: 0x0600D38A RID: 54154 RVA: 0x004CCB2B File Offset: 0x004CAD2B
+			// Token: 0x0600D3FA RID: 54266 RVA: 0x004CFF1B File Offset: 0x004CE11B
 			public ListEntry(PlayerData _playerData, DateTime _lastSeen, bool _blockState)
 			{
 				this.PlayerData = _playerData;
@@ -425,7 +425,7 @@ namespace Platform
 				this.Blocked = _blockState;
 			}
 
-			// Token: 0x0600D38B RID: 54155 RVA: 0x004CCB48 File Offset: 0x004CAD48
+			// Token: 0x0600D3FB RID: 54267 RVA: 0x004CFF38 File Offset: 0x004CE138
 			public static BlockedPlayerList.ListEntry Read(PooledBinaryReader _reader)
 			{
 				PlayerData playerData = PlayerData.Read(_reader);
@@ -434,7 +434,7 @@ namespace Platform
 				return new BlockedPlayerList.ListEntry(playerData, utcDateTime, flag);
 			}
 
-			// Token: 0x0600D38C RID: 54156 RVA: 0x004CCB80 File Offset: 0x004CAD80
+			// Token: 0x0600D3FC RID: 54268 RVA: 0x004CFF70 File Offset: 0x004CE170
 			public void Write(PooledBinaryWriter _writer)
 			{
 				this.PlayerData.Write(_writer);
@@ -443,13 +443,13 @@ namespace Platform
 				_writer.Write(this.Blocked);
 			}
 
-			// Token: 0x0600D38D RID: 54157 RVA: 0x004CCBC0 File Offset: 0x004CADC0
+			// Token: 0x0600D3FD RID: 54269 RVA: 0x004CFFB0 File Offset: 0x004CE1B0
 			public void SetResolvedOnce()
 			{
 				this.ResolvedOnce = true;
 			}
 
-			// Token: 0x0600D38E RID: 54158 RVA: 0x004CCBCC File Offset: 0x004CADCC
+			// Token: 0x0600D3FE RID: 54270 RVA: 0x004CFFBC File Offset: 0x004CE1BC
 			public ValueTuple<bool, string> SetBlockState(bool _blockState)
 			{
 				if (this.Blocked == _blockState)
@@ -472,10 +472,10 @@ namespace Platform
 				return new ValueTuple<bool, string>(true, null);
 			}
 
-			// Token: 0x0400A1AD RID: 41389
+			// Token: 0x0400A218 RID: 41496
 			public readonly PlayerData PlayerData;
 
-			// Token: 0x0400A1AE RID: 41390
+			// Token: 0x0400A219 RID: 41497
 			public readonly DateTime LastSeen;
 		}
 	}

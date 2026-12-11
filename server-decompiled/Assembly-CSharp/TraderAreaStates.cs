@@ -1,12 +1,12 @@
 ﻿using System;
 
-// Token: 0x02000BEE RID: 3054
+// Token: 0x02000BEF RID: 3055
 public enum TraderAreaStates
 {
-	// Token: 0x04004728 RID: 18216
+	// Token: 0x04004739 RID: 18233
 	Default,
-	// Token: 0x04004729 RID: 18217
+	// Token: 0x0400473A RID: 18234
 	Claimable,
-	// Token: 0x0400472A RID: 18218
+	// Token: 0x0400473B RID: 18235
 	NotClaimable
 }

@@ -5,13 +5,13 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000FD9 RID: 4057
+// Token: 0x02000FDB RID: 4059
 [Preserve]
 public class XUiC_PowerSourceStats : XUiController
 {
-	// Token: 0x17000F0E RID: 3854
-	// (get) Token: 0x06007FA0 RID: 32672 RVA: 0x003089B9 File Offset: 0x00306BB9
-	// (set) Token: 0x06007FA1 RID: 32673 RVA: 0x003089C1 File Offset: 0x00306BC1
+	// Token: 0x17000F11 RID: 3857
+	// (get) Token: 0x06007FC6 RID: 32710 RVA: 0x0030A225 File Offset: 0x00308425
+	// (set) Token: 0x06007FC7 RID: 32711 RVA: 0x0030A22D File Offset: 0x0030842D
 	public PowerSource PowerSource
 	{
 		get
@@ -25,9 +25,9 @@ public class XUiC_PowerSourceStats : XUiController
 		}
 	}
 
-	// Token: 0x17000F0F RID: 3855
-	// (get) Token: 0x06007FA2 RID: 32674 RVA: 0x003089D0 File Offset: 0x00306BD0
-	// (set) Token: 0x06007FA3 RID: 32675 RVA: 0x003089D8 File Offset: 0x00306BD8
+	// Token: 0x17000F12 RID: 3858
+	// (get) Token: 0x06007FC8 RID: 32712 RVA: 0x0030A23C File Offset: 0x0030843C
+	// (set) Token: 0x06007FC9 RID: 32713 RVA: 0x0030A244 File Offset: 0x00308444
 	public TileEntityPowerSource TileEntity
 	{
 		get
@@ -44,16 +44,16 @@ public class XUiC_PowerSourceStats : XUiController
 		}
 	}
 
-	// Token: 0x17000F10 RID: 3856
-	// (get) Token: 0x06007FA4 RID: 32676 RVA: 0x00308A03 File Offset: 0x00306C03
-	// (set) Token: 0x06007FA5 RID: 32677 RVA: 0x00308A0B File Offset: 0x00306C0B
+	// Token: 0x17000F13 RID: 3859
+	// (get) Token: 0x06007FCA RID: 32714 RVA: 0x0030A26F File Offset: 0x0030846F
+	// (set) Token: 0x06007FCB RID: 32715 RVA: 0x0030A277 File Offset: 0x00308477
 	public XUiC_PowerSourceWindowGroup Owner
 	{
 		get; [PublicizedFrom(EAccessModifier.Internal)]
 		set;
 	}
 
-	// Token: 0x06007FA6 RID: 32678 RVA: 0x00308A14 File Offset: 0x00306C14
+	// Token: 0x06007FCC RID: 32716 RVA: 0x0030A280 File Offset: 0x00308480
 	public override void Init()
 	{
 		base.Init();
@@ -83,7 +83,7 @@ public class XUiC_PowerSourceStats : XUiController
 		this.turnOn = Localization.Get("xuiTurnOn", false, null);
 	}
 
-	// Token: 0x06007FA7 RID: 32679 RVA: 0x00308B9F File Offset: 0x00306D9F
+	// Token: 0x06007FCD RID: 32717 RVA: 0x0030A40B File Offset: 0x0030860B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnRefuel_OnHover(XUiController _sender, bool _isOver)
 	{
@@ -91,7 +91,7 @@ public class XUiC_PowerSourceStats : XUiController
 		base.RefreshBindings();
 	}
 
-	// Token: 0x06007FA8 RID: 32680 RVA: 0x00308BB0 File Offset: 0x00306DB0
+	// Token: 0x06007FCE RID: 32718 RVA: 0x0030A41C File Offset: 0x0030861C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnRefuel_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -137,7 +137,7 @@ public class XUiC_PowerSourceStats : XUiController
 		base.RefreshBindings();
 	}
 
-	// Token: 0x06007FA9 RID: 32681 RVA: 0x00308D38 File Offset: 0x00306F38
+	// Token: 0x06007FCF RID: 32719 RVA: 0x0030A5A4 File Offset: 0x003087A4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnOn_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -175,7 +175,7 @@ public class XUiC_PowerSourceStats : XUiController
 		this.Owner.SetOn(flag);
 	}
 
-	// Token: 0x06007FAA RID: 32682 RVA: 0x00308F5C File Offset: 0x0030715C
+	// Token: 0x06007FD0 RID: 32720 RVA: 0x0030A7C8 File Offset: 0x003089C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RefreshIsOn(bool isOn)
 	{
@@ -198,7 +198,7 @@ public class XUiC_PowerSourceStats : XUiController
 		}
 	}
 
-	// Token: 0x06007FAB RID: 32683 RVA: 0x00308FCC File Offset: 0x003071CC
+	// Token: 0x06007FD1 RID: 32721 RVA: 0x0030A838 File Offset: 0x00308A38
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -372,7 +372,7 @@ public class XUiC_PowerSourceStats : XUiController
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x06007FAC RID: 32684 RVA: 0x0030942C File Offset: 0x0030762C
+	// Token: 0x06007FD2 RID: 32722 RVA: 0x0030AC98 File Offset: 0x00308E98
 	public override void Update(float _dt)
 	{
 		if (GameManager.Instance == null && GameManager.Instance.World == null)
@@ -397,7 +397,7 @@ public class XUiC_PowerSourceStats : XUiController
 		base.RefreshBindings();
 	}
 
-	// Token: 0x06007FAD RID: 32685 RVA: 0x003094F0 File Offset: 0x003076F0
+	// Token: 0x06007FD3 RID: 32723 RVA: 0x0030AD5C File Offset: 0x00308F5C
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -411,7 +411,7 @@ public class XUiC_PowerSourceStats : XUiController
 		this.xui.CalloutWindow.EnableCallouts(XUiC_GamepadCalloutWindow.CalloutType.MenuShortcuts, 0f);
 	}
 
-	// Token: 0x06007FAE RID: 32686 RVA: 0x0030956C File Offset: 0x0030776C
+	// Token: 0x06007FD4 RID: 32724 RVA: 0x0030ADD8 File Offset: 0x00308FD8
 	public override void OnClose()
 	{
 		GameManager instance = GameManager.Instance;
@@ -427,106 +427,106 @@ public class XUiC_PowerSourceStats : XUiController
 		this.xui.CalloutWindow.ClearCallouts(XUiC_GamepadCalloutWindow.CalloutType.MenuShortcuts);
 	}
 
-	// Token: 0x04005EBC RID: 24252
+	// Token: 0x04005ED1 RID: 24273
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool RefuelButtonHovered;
 
-	// Token: 0x04005EBD RID: 24253
+	// Token: 0x04005ED2 RID: 24274
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite sprFuelFill;
 
-	// Token: 0x04005EBE RID: 24254
+	// Token: 0x04005ED3 RID: 24275
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite sprFillPotential;
 
-	// Token: 0x04005EBF RID: 24255
+	// Token: 0x04005ED4 RID: 24276
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController windowIcon;
 
-	// Token: 0x04005EC0 RID: 24256
+	// Token: 0x04005ED5 RID: 24277
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController btnRefuel;
 
-	// Token: 0x04005EC1 RID: 24257
+	// Token: 0x04005ED6 RID: 24278
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Button btnRefuel_Background;
 
-	// Token: 0x04005EC2 RID: 24258
+	// Token: 0x04005ED7 RID: 24279
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController btnOn;
 
-	// Token: 0x04005EC3 RID: 24259
+	// Token: 0x04005ED8 RID: 24280
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Button btnOn_Background;
 
-	// Token: 0x04005EC4 RID: 24260
+	// Token: 0x04005ED9 RID: 24281
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label lblOnOff;
 
-	// Token: 0x04005EC5 RID: 24261
+	// Token: 0x04005EDA RID: 24282
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite sprOnOff;
 
-	// Token: 0x04005EC6 RID: 24262
+	// Token: 0x04005EDB RID: 24283
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color32 onColor = new Color32(250, byte.MaxValue, 163, byte.MaxValue);
 
-	// Token: 0x04005EC7 RID: 24263
+	// Token: 0x04005EDC RID: 24284
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color32 offColor = Color.white;
 
-	// Token: 0x04005EC8 RID: 24264
+	// Token: 0x04005EDD RID: 24285
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string turnOff;
 
-	// Token: 0x04005EC9 RID: 24265
+	// Token: 0x04005EDE RID: 24286
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string turnOn;
 
-	// Token: 0x04005ECA RID: 24266
+	// Token: 0x04005EDF RID: 24287
 	public static FastTags<TagGroup.Global> tag = FastTags<TagGroup.Global>.Parse("gasoline");
 
-	// Token: 0x04005ECB RID: 24267
+	// Token: 0x04005EE0 RID: 24288
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PowerSource powerSource;
 
-	// Token: 0x04005ECC RID: 24268
+	// Token: 0x04005EE1 RID: 24289
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TileEntityPowerSource tileEntity;
 
-	// Token: 0x04005ECE RID: 24270
+	// Token: 0x04005EE3 RID: 24291
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool lastOn;
 
-	// Token: 0x04005ECF RID: 24271
+	// Token: 0x04005EE4 RID: 24292
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<ushort> fuelFormatter = new CachedStringFormatter<ushort>((ushort _i) => _i.ToString());
 
-	// Token: 0x04005ED0 RID: 24272
+	// Token: 0x04005EE5 RID: 24293
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<ushort> maxfuelFormatter = new CachedStringFormatter<ushort>((ushort _i) => _i.ToString());
 
-	// Token: 0x04005ED1 RID: 24273
+	// Token: 0x04005EE6 RID: 24294
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<ushort> maxoutputFormatter = new CachedStringFormatter<ushort>((ushort _i) => _i.ToString());
 
-	// Token: 0x04005ED2 RID: 24274
+	// Token: 0x04005EE7 RID: 24295
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<ushort> powerFormatter = new CachedStringFormatter<ushort>((ushort _i) => _i.ToString());
 
-	// Token: 0x04005ED3 RID: 24275
+	// Token: 0x04005EE8 RID: 24296
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterFloat potentialFuelFillFormatter = new CachedStringFormatterFloat(null);
 
-	// Token: 0x04005ED4 RID: 24276
+	// Token: 0x04005EE9 RID: 24297
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterFloat powerFillFormatter = new CachedStringFormatterFloat(null);
 
-	// Token: 0x04005ED5 RID: 24277
+	// Token: 0x04005EEA RID: 24298
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterFloat fuelFillFormatter = new CachedStringFormatterFloat(null);
 
-	// Token: 0x04005ED6 RID: 24278
+	// Token: 0x04005EEB RID: 24299
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float updateTime;
 }

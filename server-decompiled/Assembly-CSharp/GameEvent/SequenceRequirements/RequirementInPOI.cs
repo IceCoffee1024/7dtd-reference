@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceRequirements
 {
-	// Token: 0x02001991 RID: 6545
+	// Token: 0x020019A3 RID: 6563
 	[Preserve]
 	public class RequirementInPOI : BaseRequirement
 	{
-		// Token: 0x0600C983 RID: 51587 RVA: 0x00499208 File Offset: 0x00497408
+		// Token: 0x0600C9F3 RID: 51699 RVA: 0x0049C4E4 File Offset: 0x0049A6E4
 		public override bool CanPerform(Entity target)
 		{
 			bool flag = true;
@@ -46,7 +46,7 @@ namespace GameEvent.SequenceRequirements
 			return !flag;
 		}
 
-		// Token: 0x0600C984 RID: 51588 RVA: 0x004992D3 File Offset: 0x004974D3
+		// Token: 0x0600C9F4 RID: 51700 RVA: 0x0049C5AF File Offset: 0x0049A7AF
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -55,7 +55,7 @@ namespace GameEvent.SequenceRequirements
 			properties.ParseString(RequirementInPOI.PropPOINames, ref this.poiName);
 		}
 
-		// Token: 0x0600C985 RID: 51589 RVA: 0x0049930F File Offset: 0x0049750F
+		// Token: 0x0600C9F5 RID: 51701 RVA: 0x0049C5EB File Offset: 0x0049A7EB
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseRequirement CloneChildSettings()
 		{
@@ -68,27 +68,27 @@ namespace GameEvent.SequenceRequirements
 			};
 		}
 
-		// Token: 0x040097A0 RID: 38816
+		// Token: 0x0400980B RID: 38923
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string poiName = "";
 
-		// Token: 0x040097A1 RID: 38817
+		// Token: 0x0400980C RID: 38924
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string poiTags = "";
 
-		// Token: 0x040097A2 RID: 38818
+		// Token: 0x0400980D RID: 38925
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int poiTier = -1;
 
-		// Token: 0x040097A3 RID: 38819
+		// Token: 0x0400980E RID: 38926
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropPOITier = "tier";
 
-		// Token: 0x040097A4 RID: 38820
+		// Token: 0x0400980F RID: 38927
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropPOITags = "tags";
 
-		// Token: 0x040097A5 RID: 38821
+		// Token: 0x04009810 RID: 38928
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropPOINames = "name";
 	}

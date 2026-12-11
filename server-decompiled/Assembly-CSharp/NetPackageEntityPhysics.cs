@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020007ED RID: 2029
+// Token: 0x020007EE RID: 2030
 [Preserve]
 public class NetPackageEntityPhysics : NetPackage
 {
-	// Token: 0x06003BD2 RID: 15314 RVA: 0x00180B08 File Offset: 0x0017ED08
+	// Token: 0x06003BF1 RID: 15345 RVA: 0x001813B4 File Offset: 0x0017F5B4
 	public NetPackageEntityPhysics Setup(Entity _entity)
 	{
 		this.EntityId = _entity.entityId;
@@ -31,7 +31,7 @@ public class NetPackageEntityPhysics : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003BD3 RID: 15315 RVA: 0x00180B84 File Offset: 0x0017ED84
+	// Token: 0x06003BF2 RID: 15346 RVA: 0x00181430 File Offset: 0x0017F630
 	public NetPackageEntityPhysics Setup(NetPackageEntityPhysics _p)
 	{
 		this.EntityId = _p.EntityId;
@@ -43,7 +43,7 @@ public class NetPackageEntityPhysics : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003BD4 RID: 15316 RVA: 0x00180BDC File Offset: 0x0017EDDC
+	// Token: 0x06003BF3 RID: 15347 RVA: 0x00181488 File Offset: 0x0017F688
 	public override void read(PooledBinaryReader _br)
 	{
 		this.Flags = _br.ReadUInt16();
@@ -63,7 +63,7 @@ public class NetPackageEntityPhysics : NetPackage
 		this.AngularVelocity.z = _br.ReadSingle();
 	}
 
-	// Token: 0x06003BD5 RID: 15317 RVA: 0x00180CE0 File Offset: 0x0017EEE0
+	// Token: 0x06003BF4 RID: 15348 RVA: 0x0018158C File Offset: 0x0017F78C
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -84,7 +84,7 @@ public class NetPackageEntityPhysics : NetPackage
 		_bw.Write(this.AngularVelocity.z);
 	}
 
-	// Token: 0x06003BD6 RID: 15318 RVA: 0x00180DEC File Offset: 0x0017EFEC
+	// Token: 0x06003BF5 RID: 15349 RVA: 0x00181698 File Offset: 0x0017F898
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -121,39 +121,39 @@ public class NetPackageEntityPhysics : NetPackage
 		}
 	}
 
-	// Token: 0x040030A8 RID: 12456
+	// Token: 0x040030BA RID: 12474
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const ushort cFlagIsMaster = 1;
 
-	// Token: 0x040030A9 RID: 12457
+	// Token: 0x040030BB RID: 12475
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const ushort cFlagIsCollided = 2;
 
-	// Token: 0x040030AA RID: 12458
+	// Token: 0x040030BC RID: 12476
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const ushort cFlagOnGround = 4;
 
-	// Token: 0x040030AB RID: 12459
+	// Token: 0x040030BD RID: 12477
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int EntityId;
 
-	// Token: 0x040030AC RID: 12460
+	// Token: 0x040030BE RID: 12478
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 Pos;
 
-	// Token: 0x040030AD RID: 12461
+	// Token: 0x040030BF RID: 12479
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Quaternion QRot;
 
-	// Token: 0x040030AE RID: 12462
+	// Token: 0x040030C0 RID: 12480
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 Velocity;
 
-	// Token: 0x040030AF RID: 12463
+	// Token: 0x040030C1 RID: 12481
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 AngularVelocity;
 
-	// Token: 0x040030B0 RID: 12464
+	// Token: 0x040030C2 RID: 12482
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ushort Flags;
 }

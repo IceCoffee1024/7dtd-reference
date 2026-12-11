@@ -2,7 +2,7 @@
 
 namespace Platform
 {
-	// Token: 0x02001BC1 RID: 7105
-	// (Invoke) Token: 0x0600D46B RID: 54379
+	// Token: 0x02001BD3 RID: 7123
+	// (Invoke) Token: 0x0600D4DC RID: 54492
 	public delegate void ClientAuthenticateServerDisconnectDelegate(string _reason);
 }

@@ -2,10 +2,10 @@
 using Audio;
 using UnityEngine;
 
-// Token: 0x02001279 RID: 4729
+// Token: 0x0200127E RID: 4734
 public class LightLOD : MonoBehaviour
 {
-	// Token: 0x06009602 RID: 38402 RVA: 0x0038ABEC File Offset: 0x00388DEC
+	// Token: 0x06009637 RID: 38455 RVA: 0x0038CEA8 File Offset: 0x0038B0A8
 	public Light GetLight()
 	{
 		if (!this.myLight)
@@ -27,14 +27,14 @@ public class LightLOD : MonoBehaviour
 		return this.myLight;
 	}
 
-	// Token: 0x06009603 RID: 38403 RVA: 0x0038AC62 File Offset: 0x00388E62
+	// Token: 0x06009638 RID: 38456 RVA: 0x0038CF1E File Offset: 0x0038B11E
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Awake()
 	{
 		this.Init();
 	}
 
-	// Token: 0x06009604 RID: 38404 RVA: 0x0038AC6C File Offset: 0x00388E6C
+	// Token: 0x06009639 RID: 38457 RVA: 0x0038CF28 File Offset: 0x0038B128
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Init()
 	{
@@ -111,7 +111,7 @@ public class LightLOD : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009605 RID: 38405 RVA: 0x0038AE58 File Offset: 0x00389058
+	// Token: 0x0600963A RID: 38458 RVA: 0x0038D114 File Offset: 0x0038B314
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnEnable()
 	{
@@ -135,7 +135,7 @@ public class LightLOD : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009606 RID: 38406 RVA: 0x0038AEF0 File Offset: 0x003890F0
+	// Token: 0x0600963B RID: 38459 RVA: 0x0038D1AC File Offset: 0x0038B3AC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CheckInitialBlock()
 	{
@@ -171,9 +171,9 @@ public class LightLOD : MonoBehaviour
 		this.isInitialBlockDone = true;
 	}
 
-	// Token: 0x17001208 RID: 4616
-	// (get) Token: 0x06009607 RID: 38407 RVA: 0x0038B008 File Offset: 0x00389208
-	// (set) Token: 0x06009608 RID: 38408 RVA: 0x0038B010 File Offset: 0x00389210
+	// Token: 0x1700120C RID: 4620
+	// (get) Token: 0x0600963C RID: 38460 RVA: 0x0038D2C4 File Offset: 0x0038B4C4
+	// (set) Token: 0x0600963D RID: 38461 RVA: 0x0038D2CC File Offset: 0x0038B4CC
 	public LightStateType LightStateType
 	{
 		get
@@ -203,9 +203,9 @@ public class LightLOD : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17001209 RID: 4617
-	// (get) Token: 0x0600960A RID: 38410 RVA: 0x0038B09E File Offset: 0x0038929E
-	// (set) Token: 0x06009609 RID: 38409 RVA: 0x0038B07E File Offset: 0x0038927E
+	// Token: 0x1700120D RID: 4621
+	// (get) Token: 0x0600963F RID: 38463 RVA: 0x0038D35A File Offset: 0x0038B55A
+	// (set) Token: 0x0600963E RID: 38462 RVA: 0x0038D33A File Offset: 0x0038B53A
 	public float MaxIntensity
 	{
 		get
@@ -225,8 +225,8 @@ public class LightLOD : MonoBehaviour
 		}
 	}
 
-	// Token: 0x1700120A RID: 4618
-	// (set) Token: 0x0600960B RID: 38411 RVA: 0x0038B0A6 File Offset: 0x003892A6
+	// Token: 0x1700120E RID: 4622
+	// (set) Token: 0x06009640 RID: 38464 RVA: 0x0038D362 File Offset: 0x0038B562
 	public float LightAngle
 	{
 		set
@@ -242,13 +242,13 @@ public class LightLOD : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600960C RID: 38412 RVA: 0x0038B0D0 File Offset: 0x003892D0
+	// Token: 0x06009641 RID: 38465 RVA: 0x0038D38C File Offset: 0x0038B58C
 	public void SetEmissiveColor(bool _on)
 	{
 		this.SetEmissiveColor(_on ? 1f : 0f);
 	}
 
-	// Token: 0x0600960D RID: 38413 RVA: 0x0038B0E8 File Offset: 0x003892E8
+	// Token: 0x06009642 RID: 38466 RVA: 0x0038D3A4 File Offset: 0x0038B5A4
 	public void SetEmissiveColor(float _newV)
 	{
 		if (_newV <= 0f)
@@ -282,7 +282,7 @@ public class LightLOD : MonoBehaviour
 		this.SetEmissiveColor(color2);
 	}
 
-	// Token: 0x0600960E RID: 38414 RVA: 0x0038B160 File Offset: 0x00389360
+	// Token: 0x06009643 RID: 38467 RVA: 0x0038D41C File Offset: 0x0038B61C
 	public void SetEmissiveColor(Color _color)
 	{
 		if (this.RefIlluminatedMaterials == null)
@@ -319,7 +319,7 @@ public class LightLOD : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600960F RID: 38415 RVA: 0x0038B214 File Offset: 0x00389414
+	// Token: 0x06009644 RID: 38468 RVA: 0x0038D4D0 File Offset: 0x0038B6D0
 	public void SetRange(float _range)
 	{
 		Light light = this.GetLight();
@@ -335,7 +335,7 @@ public class LightLOD : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009610 RID: 38416 RVA: 0x0038B28C File Offset: 0x0038948C
+	// Token: 0x06009645 RID: 38469 RVA: 0x0038D548 File Offset: 0x0038B748
 	public void TestRegistration()
 	{
 		if (this.myLight)
@@ -344,20 +344,20 @@ public class LightLOD : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009611 RID: 38417 RVA: 0x0038B2A7 File Offset: 0x003894A7
+	// Token: 0x06009646 RID: 38470 RVA: 0x0038D563 File Offset: 0x0038B763
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CalcViewDistance()
 	{
 		this.lightViewDistance = Utils.FastMax(this.MaxDistance, this.lightRangeMaster * 1.5f);
 	}
 
-	// Token: 0x06009612 RID: 38418 RVA: 0x0038B2C6 File Offset: 0x003894C6
+	// Token: 0x06009647 RID: 38471 RVA: 0x0038D582 File Offset: 0x0038B782
 	public void SetBlockEntityData(BlockEntityData _bed)
 	{
 		this.bed = _bed;
 	}
 
-	// Token: 0x06009613 RID: 38419 RVA: 0x0038B2CF File Offset: 0x003894CF
+	// Token: 0x06009648 RID: 38472 RVA: 0x0038D58B File Offset: 0x0038B78B
 	public void SwitchOnOff(bool _isOn, bool _ignoreToggle = false)
 	{
 		if ((_ignoreToggle || this.bToggleable) && _isOn != this.bSwitchedOn)
@@ -370,7 +370,7 @@ public class LightLOD : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009614 RID: 38420 RVA: 0x0038B2FB File Offset: 0x003894FB
+	// Token: 0x06009649 RID: 38473 RVA: 0x0038D5B7 File Offset: 0x0038B7B7
 	public void SetCulled(bool _culled)
 	{
 		this.isCulled = _culled;
@@ -380,7 +380,7 @@ public class LightLOD : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009615 RID: 38421 RVA: 0x0038B320 File Offset: 0x00389520
+	// Token: 0x0600964A RID: 38474 RVA: 0x0038D5DC File Offset: 0x0038B7DC
 	public void OnDisable()
 	{
 		if (!string.IsNullOrEmpty(this.cyclingAudioClipPath) && this.cyclingAudioHandle != null)
@@ -399,7 +399,7 @@ public class LightLOD : MonoBehaviour
 		this.parentT = null;
 	}
 
-	// Token: 0x06009616 RID: 38422 RVA: 0x0038B397 File Offset: 0x00389597
+	// Token: 0x0600964B RID: 38475 RVA: 0x0038D653 File Offset: 0x0038B853
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UnregisterFromLightManager()
 	{
@@ -410,7 +410,7 @@ public class LightLOD : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009617 RID: 38423 RVA: 0x0038B3C4 File Offset: 0x003895C4
+	// Token: 0x0600964C RID: 38476 RVA: 0x0038D680 File Offset: 0x0038B880
 	public void FrameUpdate(Vector3 _cameraPos)
 	{
 		bool flag = this.lightStateType > LightStateType.Static;
@@ -580,240 +580,240 @@ public class LightLOD : MonoBehaviour
 		base.enabled = this.bSwitchedOn;
 	}
 
-	// Token: 0x06009618 RID: 38424 RVA: 0x0038B958 File Offset: 0x00389B58
+	// Token: 0x0600964D RID: 38477 RVA: 0x0038DC14 File Offset: 0x0038BE14
 	public void SetRenderingOn()
 	{
 		this.bRenderingOff = false;
 	}
 
-	// Token: 0x06009619 RID: 38425 RVA: 0x0038B961 File Offset: 0x00389B61
+	// Token: 0x0600964E RID: 38478 RVA: 0x0038DC1D File Offset: 0x0038BE1D
 	public void SetRenderingOff()
 	{
 		this.bRenderingOff = true;
 	}
 
-	// Token: 0x0400706F RID: 28783
+	// Token: 0x04007091 RID: 28817
 	public GameObject LitRootObject;
 
-	// Token: 0x04007070 RID: 28784
-	public Transform[] RefIlluminatedMaterials;
-
-	// Token: 0x04007071 RID: 28785
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Material[][] cachedMaterials;
-
-	// Token: 0x04007072 RID: 28786
-	public Transform RefFlare;
-
-	// Token: 0x04007073 RID: 28787
-	public float MaxDistance = 30f;
-
-	// Token: 0x04007074 RID: 28788
-	public float DistanceScale = 1f;
-
-	// Token: 0x04007075 RID: 28789
-	public float FlareBrightnessFactor = 1f;
-
-	// Token: 0x04007076 RID: 28790
-	public bool bPlayerPlacedLight;
-
-	// Token: 0x04007077 RID: 28791
-	public bool bSwitchedOn;
-
-	// Token: 0x04007078 RID: 28792
-	public bool bToggleable = true;
-
-	// Token: 0x04007079 RID: 28793
-	public bool bWorksUnderwater = true;
-
-	// Token: 0x0400707A RID: 28794
-	public bool isHeld;
-
-	// Token: 0x0400707B RID: 28795
-	public Light otherLight;
-
-	// Token: 0x0400707C RID: 28796
-	public LightStateType lightStateStart;
-
-	// Token: 0x0400707D RID: 28797
-	public string cyclingAudioClipPath;
-
-	// Token: 0x0400707E RID: 28798
-	public float cyclingAudioOffset;
-
-	// Token: 0x0400707F RID: 28799
-	public float cyclingAudioPlayEveryNCycles = 1f;
-
-	// Token: 0x04007080 RID: 28800
-	public bool EmissiveFromLightColorOn;
-
-	// Token: 0x04007081 RID: 28801
-	public Color EmissiveColor = Color.white;
-
-	// Token: 0x04007082 RID: 28802
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static readonly Color EmissiveColorOff = Color.black;
-
-	// Token: 0x04007083 RID: 28803
-	public float StateRate = 1f;
-
-	// Token: 0x04007084 RID: 28804
-	public float FluxDelay = 1f;
-
-	// Token: 0x04007085 RID: 28805
-	public static float DebugViewDistance;
-
-	// Token: 0x04007086 RID: 28806
-	public LightLOD.MaxIntensityEvent MaxIntensityChanged;
-
-	// Token: 0x04007087 RID: 28807
-	public bool WaterLevelDirty;
-
-	// Token: 0x04007088 RID: 28808
-	public float priority;
-
-	// Token: 0x04007089 RID: 28809
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public bool isCulled;
-
-	// Token: 0x0400708A RID: 28810
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public Transform selfT;
-
-	// Token: 0x0400708B RID: 28811
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public Transform parentT;
-
-	// Token: 0x0400708C RID: 28812
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static readonly int EmissionColorId = Shader.PropertyToID("_EmissionColor");
-
-	// Token: 0x0400708D RID: 28813
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public bool hasInitialized;
-
-	// Token: 0x0400708E RID: 28814
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public BlockEntityData bed;
-
-	// Token: 0x0400708F RID: 28815
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public bool isInitialBlockDone;
-
-	// Token: 0x04007090 RID: 28816
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Light myLight;
-
-	// Token: 0x04007091 RID: 28817
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float lightIntensityMaster;
-
 	// Token: 0x04007092 RID: 28818
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float lightIntensity;
+	public Transform[] RefIlluminatedMaterials;
 
 	// Token: 0x04007093 RID: 28819
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float lightRangeMaster;
+	public Material[][] cachedMaterials;
 
 	// Token: 0x04007094 RID: 28820
-	[NonSerialized]
-	public float lightRange;
+	public Transform RefFlare;
 
 	// Token: 0x04007095 RID: 28821
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float lightViewDistance;
+	public float MaxDistance = 30f;
 
 	// Token: 0x04007096 RID: 28822
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public bool bRenderingOff;
+	public float DistanceScale = 1f;
 
 	// Token: 0x04007097 RID: 28823
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public LensFlare lensFlare;
+	public float FlareBrightnessFactor = 1f;
 
 	// Token: 0x04007098 RID: 28824
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float[] maxLightPowerValues;
+	public bool bPlayerPlacedLight;
 
 	// Token: 0x04007099 RID: 28825
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Vector3 registeredPos;
+	public bool bSwitchedOn;
 
 	// Token: 0x0400709A RID: 28826
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float registeredRange;
+	public bool bToggleable = true;
 
 	// Token: 0x0400709B RID: 28827
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public LightStateType lightStateType;
+	public bool bWorksUnderwater = true;
 
 	// Token: 0x0400709C RID: 28828
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public LightState lightState;
+	public bool isHeld;
 
 	// Token: 0x0400709D RID: 28829
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public LightShadows shadowStateMaster;
+	public Light otherLight;
 
 	// Token: 0x0400709E RID: 28830
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float shadowStrengthMaster;
+	public LightStateType lightStateStart;
 
 	// Token: 0x0400709F RID: 28831
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public AudioPlayer audioPlayer;
+	public string cyclingAudioClipPath;
 
 	// Token: 0x040070A0 RID: 28832
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Handle cyclingAudioHandle;
+	public float cyclingAudioOffset;
 
 	// Token: 0x040070A1 RID: 28833
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public bool isUnderwater;
+	public float cyclingAudioPlayEveryNCycles = 1f;
 
 	// Token: 0x040070A2 RID: 28834
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float waterLevelRecheckTime;
+	public bool EmissiveFromLightColorOn;
 
 	// Token: 0x040070A3 RID: 28835
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public Color? lastEmissiveColor;
+	public Color EmissiveColor = Color.white;
 
 	// Token: 0x040070A4 RID: 28836
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
+	public static readonly Color EmissiveColorOff = Color.black;
+
+	// Token: 0x040070A5 RID: 28837
+	public float StateRate = 1f;
+
+	// Token: 0x040070A6 RID: 28838
+	public float FluxDelay = 1f;
+
+	// Token: 0x040070A7 RID: 28839
+	public static float DebugViewDistance;
+
+	// Token: 0x040070A8 RID: 28840
+	public LightLOD.MaxIntensityEvent MaxIntensityChanged;
+
+	// Token: 0x040070A9 RID: 28841
+	public bool WaterLevelDirty;
+
+	// Token: 0x040070AA RID: 28842
+	public float priority;
+
+	// Token: 0x040070AB RID: 28843
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool isCulled;
+
+	// Token: 0x040070AC RID: 28844
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Transform selfT;
+
+	// Token: 0x040070AD RID: 28845
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Transform parentT;
+
+	// Token: 0x040070AE RID: 28846
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static readonly int EmissionColorId = Shader.PropertyToID("_EmissionColor");
+
+	// Token: 0x040070AF RID: 28847
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool hasInitialized;
+
+	// Token: 0x040070B0 RID: 28848
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public BlockEntityData bed;
+
+	// Token: 0x040070B1 RID: 28849
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool isInitialBlockDone;
+
+	// Token: 0x040070B2 RID: 28850
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Light myLight;
+
+	// Token: 0x040070B3 RID: 28851
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float lightIntensityMaster;
+
+	// Token: 0x040070B4 RID: 28852
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float lightIntensity;
+
+	// Token: 0x040070B5 RID: 28853
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float lightRangeMaster;
+
+	// Token: 0x040070B6 RID: 28854
+	[NonSerialized]
+	public float lightRange;
+
+	// Token: 0x040070B7 RID: 28855
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float lightViewDistance;
+
+	// Token: 0x040070B8 RID: 28856
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool bRenderingOff;
+
+	// Token: 0x040070B9 RID: 28857
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public LensFlare lensFlare;
+
+	// Token: 0x040070BA RID: 28858
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float[] maxLightPowerValues;
+
+	// Token: 0x040070BB RID: 28859
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Vector3 registeredPos;
+
+	// Token: 0x040070BC RID: 28860
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float registeredRange;
+
+	// Token: 0x040070BD RID: 28861
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public LightStateType lightStateType;
+
+	// Token: 0x040070BE RID: 28862
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public LightState lightState;
+
+	// Token: 0x040070BF RID: 28863
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public LightShadows shadowStateMaster;
+
+	// Token: 0x040070C0 RID: 28864
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float shadowStrengthMaster;
+
+	// Token: 0x040070C1 RID: 28865
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public AudioPlayer audioPlayer;
+
+	// Token: 0x040070C2 RID: 28866
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Handle cyclingAudioHandle;
+
+	// Token: 0x040070C3 RID: 28867
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool isUnderwater;
+
+	// Token: 0x040070C4 RID: 28868
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float waterLevelRecheckTime;
+
+	// Token: 0x040070C5 RID: 28869
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Color? lastEmissiveColor;
+
+	// Token: 0x040070C6 RID: 28870
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
 	public float previousCycleTime;
 
-	// Token: 0x0200127A RID: 4730
-	// (Invoke) Token: 0x0600961D RID: 38429
+	// Token: 0x0200127F RID: 4735
+	// (Invoke) Token: 0x06009652 RID: 38482
 	public delegate void MaxIntensityEvent();
 }

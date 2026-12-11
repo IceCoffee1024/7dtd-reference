@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019DD RID: 6621
+	// Token: 0x020019EF RID: 6639
 	[Preserve]
 	public class ActionFailQuest : ActionBaseClientAction
 	{
-		// Token: 0x0600CAE9 RID: 51945 RVA: 0x004A0CF0 File Offset: 0x0049EEF0
+		// Token: 0x0600CB59 RID: 52057 RVA: 0x004A4000 File Offset: 0x004A2200
 		public override void OnClientPerform(Entity target)
 		{
 			EntityPlayer entityPlayer = target as EntityPlayer;
@@ -46,7 +46,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CAEA RID: 51946 RVA: 0x004A0D98 File Offset: 0x0049EF98
+		// Token: 0x0600CB5A RID: 52058 RVA: 0x004A40A8 File Offset: 0x004A22A8
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -58,7 +58,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CAEB RID: 51947 RVA: 0x004A0DF1 File Offset: 0x0049EFF1
+		// Token: 0x0600CB5B RID: 52059 RVA: 0x004A4101 File Offset: 0x004A2301
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -69,16 +69,16 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x0400992B RID: 39211
+		// Token: 0x04009996 RID: 39318
 		public string QuestID = "";
 
-		// Token: 0x0400992C RID: 39212
+		// Token: 0x04009997 RID: 39319
 		public bool RemoveQuest;
 
-		// Token: 0x0400992D RID: 39213
+		// Token: 0x04009998 RID: 39320
 		public static string PropQuestID = "quest";
 
-		// Token: 0x0400992E RID: 39214
+		// Token: 0x04009999 RID: 39321
 		public static string PropRemoveQuest = "remove_quest";
 	}
 }

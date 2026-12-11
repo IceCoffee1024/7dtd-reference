@@ -2,20 +2,20 @@
 
 namespace MusicUtils.Enums
 {
-	// Token: 0x02001A7A RID: 6778
+	// Token: 0x02001A8C RID: 6796
 	public enum MusicActionType : byte
 	{
-		// Token: 0x04009C28 RID: 39976
+		// Token: 0x04009C93 RID: 40083
 		Play,
-		// Token: 0x04009C29 RID: 39977
+		// Token: 0x04009C94 RID: 40084
 		Pause,
-		// Token: 0x04009C2A RID: 39978
+		// Token: 0x04009C95 RID: 40085
 		UnPause,
-		// Token: 0x04009C2B RID: 39979
+		// Token: 0x04009C96 RID: 40086
 		Stop,
-		// Token: 0x04009C2C RID: 39980
+		// Token: 0x04009C97 RID: 40087
 		FadeIn,
-		// Token: 0x04009C2D RID: 39981
+		// Token: 0x04009C98 RID: 40088
 		FadeOut
 	}
 }

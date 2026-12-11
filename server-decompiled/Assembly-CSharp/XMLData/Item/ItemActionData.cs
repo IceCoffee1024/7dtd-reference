@@ -8,13 +8,13 @@ using XMLData.Parsers;
 
 namespace XMLData.Item
 {
-	// Token: 0x02001674 RID: 5748
+	// Token: 0x02001679 RID: 5753
 	[Preserve]
 	public class ItemActionData : IXMLData
 	{
-		// Token: 0x1700156F RID: 5487
-		// (get) Token: 0x0600B3C0 RID: 46016 RVA: 0x00430C87 File Offset: 0x0042EE87
-		// (set) Token: 0x0600B3C1 RID: 46017 RVA: 0x00430C8F File Offset: 0x0042EE8F
+		// Token: 0x17001575 RID: 5493
+		// (get) Token: 0x0600B3F9 RID: 46073 RVA: 0x00433467 File Offset: 0x00431667
+		// (set) Token: 0x0600B3FA RID: 46074 RVA: 0x0043346F File Offset: 0x0043166F
 		public DataItem<float> Delay
 		{
 			get
@@ -27,9 +27,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001570 RID: 5488
-		// (get) Token: 0x0600B3C2 RID: 46018 RVA: 0x00430C98 File Offset: 0x0042EE98
-		// (set) Token: 0x0600B3C3 RID: 46019 RVA: 0x00430CA0 File Offset: 0x0042EEA0
+		// Token: 0x17001576 RID: 5494
+		// (get) Token: 0x0600B3FB RID: 46075 RVA: 0x00433478 File Offset: 0x00431678
+		// (set) Token: 0x0600B3FC RID: 46076 RVA: 0x00433480 File Offset: 0x00431680
 		public DataItem<float> Range
 		{
 			get
@@ -42,9 +42,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001571 RID: 5489
-		// (get) Token: 0x0600B3C4 RID: 46020 RVA: 0x00430CA9 File Offset: 0x0042EEA9
-		// (set) Token: 0x0600B3C5 RID: 46021 RVA: 0x00430CB1 File Offset: 0x0042EEB1
+		// Token: 0x17001577 RID: 5495
+		// (get) Token: 0x0600B3FD RID: 46077 RVA: 0x00433489 File Offset: 0x00431689
+		// (set) Token: 0x0600B3FE RID: 46078 RVA: 0x00433491 File Offset: 0x00431691
 		public DataItem<string> SoundStart
 		{
 			get
@@ -57,9 +57,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001572 RID: 5490
-		// (get) Token: 0x0600B3C6 RID: 46022 RVA: 0x00430CBA File Offset: 0x0042EEBA
-		// (set) Token: 0x0600B3C7 RID: 46023 RVA: 0x00430CC2 File Offset: 0x0042EEC2
+		// Token: 0x17001578 RID: 5496
+		// (get) Token: 0x0600B3FF RID: 46079 RVA: 0x0043349A File Offset: 0x0043169A
+		// (set) Token: 0x0600B400 RID: 46080 RVA: 0x004334A2 File Offset: 0x004316A2
 		public DataItem<string> SoundRepeat
 		{
 			get
@@ -72,9 +72,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001573 RID: 5491
-		// (get) Token: 0x0600B3C8 RID: 46024 RVA: 0x00430CCB File Offset: 0x0042EECB
-		// (set) Token: 0x0600B3C9 RID: 46025 RVA: 0x00430CD3 File Offset: 0x0042EED3
+		// Token: 0x17001579 RID: 5497
+		// (get) Token: 0x0600B401 RID: 46081 RVA: 0x004334AB File Offset: 0x004316AB
+		// (set) Token: 0x0600B402 RID: 46082 RVA: 0x004334B3 File Offset: 0x004316B3
 		public DataItem<string> SoundEnd
 		{
 			get
@@ -87,9 +87,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001574 RID: 5492
-		// (get) Token: 0x0600B3CA RID: 46026 RVA: 0x00430CDC File Offset: 0x0042EEDC
-		// (set) Token: 0x0600B3CB RID: 46027 RVA: 0x00430CE4 File Offset: 0x0042EEE4
+		// Token: 0x1700157A RID: 5498
+		// (get) Token: 0x0600B403 RID: 46083 RVA: 0x004334BC File Offset: 0x004316BC
+		// (set) Token: 0x0600B404 RID: 46084 RVA: 0x004334C4 File Offset: 0x004316C4
 		public DataItem<string> SoundEmpty
 		{
 			get
@@ -102,9 +102,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001575 RID: 5493
-		// (get) Token: 0x0600B3CC RID: 46028 RVA: 0x00430CED File Offset: 0x0042EEED
-		// (set) Token: 0x0600B3CD RID: 46029 RVA: 0x00430CF5 File Offset: 0x0042EEF5
+		// Token: 0x1700157B RID: 5499
+		// (get) Token: 0x0600B405 RID: 46085 RVA: 0x004334CD File Offset: 0x004316CD
+		// (set) Token: 0x0600B406 RID: 46086 RVA: 0x004334D5 File Offset: 0x004316D5
 		public DataItem<string> SoundReload
 		{
 			get
@@ -117,9 +117,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001576 RID: 5494
-		// (get) Token: 0x0600B3CE RID: 46030 RVA: 0x00430CFE File Offset: 0x0042EEFE
-		// (set) Token: 0x0600B3CF RID: 46031 RVA: 0x00430D06 File Offset: 0x0042EF06
+		// Token: 0x1700157C RID: 5500
+		// (get) Token: 0x0600B407 RID: 46087 RVA: 0x004334DE File Offset: 0x004316DE
+		// (set) Token: 0x0600B408 RID: 46088 RVA: 0x004334E6 File Offset: 0x004316E6
 		public DataItem<string> SoundWarning
 		{
 			get
@@ -132,9 +132,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001577 RID: 5495
-		// (get) Token: 0x0600B3D0 RID: 46032 RVA: 0x00430D0F File Offset: 0x0042EF0F
-		// (set) Token: 0x0600B3D1 RID: 46033 RVA: 0x00430D17 File Offset: 0x0042EF17
+		// Token: 0x1700157D RID: 5501
+		// (get) Token: 0x0600B409 RID: 46089 RVA: 0x004334EF File Offset: 0x004316EF
+		// (set) Token: 0x0600B40A RID: 46090 RVA: 0x004334F7 File Offset: 0x004316F7
 		public DataItem<string> StaminaUsage
 		{
 			get
@@ -147,9 +147,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001578 RID: 5496
-		// (get) Token: 0x0600B3D2 RID: 46034 RVA: 0x00430D20 File Offset: 0x0042EF20
-		// (set) Token: 0x0600B3D3 RID: 46035 RVA: 0x00430D28 File Offset: 0x0042EF28
+		// Token: 0x1700157E RID: 5502
+		// (get) Token: 0x0600B40B RID: 46091 RVA: 0x00433500 File Offset: 0x00431700
+		// (set) Token: 0x0600B40C RID: 46092 RVA: 0x00433508 File Offset: 0x00431708
 		public DataItem<string> UseTime
 		{
 			get
@@ -162,9 +162,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001579 RID: 5497
-		// (get) Token: 0x0600B3D4 RID: 46036 RVA: 0x00430D31 File Offset: 0x0042EF31
-		// (set) Token: 0x0600B3D5 RID: 46037 RVA: 0x00430D39 File Offset: 0x0042EF39
+		// Token: 0x1700157F RID: 5503
+		// (get) Token: 0x0600B40D RID: 46093 RVA: 0x00433511 File Offset: 0x00431711
+		// (set) Token: 0x0600B40E RID: 46094 RVA: 0x00433519 File Offset: 0x00431719
 		public DataItem<string> FocusedBlockname1
 		{
 			get
@@ -177,9 +177,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x1700157A RID: 5498
-		// (get) Token: 0x0600B3D6 RID: 46038 RVA: 0x00430D42 File Offset: 0x0042EF42
-		// (set) Token: 0x0600B3D7 RID: 46039 RVA: 0x00430D4A File Offset: 0x0042EF4A
+		// Token: 0x17001580 RID: 5504
+		// (get) Token: 0x0600B40F RID: 46095 RVA: 0x00433522 File Offset: 0x00431722
+		// (set) Token: 0x0600B410 RID: 46096 RVA: 0x0043352A File Offset: 0x0043172A
 		public DataItem<string> FocusedBlockname2
 		{
 			get
@@ -192,9 +192,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x1700157B RID: 5499
-		// (get) Token: 0x0600B3D8 RID: 46040 RVA: 0x00430D53 File Offset: 0x0042EF53
-		// (set) Token: 0x0600B3D9 RID: 46041 RVA: 0x00430D5B File Offset: 0x0042EF5B
+		// Token: 0x17001581 RID: 5505
+		// (get) Token: 0x0600B411 RID: 46097 RVA: 0x00433533 File Offset: 0x00431733
+		// (set) Token: 0x0600B412 RID: 46098 RVA: 0x0043353B File Offset: 0x0043173B
 		public DataItem<string> FocusedBlockname3
 		{
 			get
@@ -207,9 +207,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x1700157C RID: 5500
-		// (get) Token: 0x0600B3DA RID: 46042 RVA: 0x00430D64 File Offset: 0x0042EF64
-		// (set) Token: 0x0600B3DB RID: 46043 RVA: 0x00430D6C File Offset: 0x0042EF6C
+		// Token: 0x17001582 RID: 5506
+		// (get) Token: 0x0600B413 RID: 46099 RVA: 0x00433544 File Offset: 0x00431744
+		// (set) Token: 0x0600B414 RID: 46100 RVA: 0x0043354C File Offset: 0x0043174C
 		public DataItem<string> FocusedBlockname4
 		{
 			get
@@ -222,9 +222,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x1700157D RID: 5501
-		// (get) Token: 0x0600B3DC RID: 46044 RVA: 0x00430D75 File Offset: 0x0042EF75
-		// (set) Token: 0x0600B3DD RID: 46045 RVA: 0x00430D7D File Offset: 0x0042EF7D
+		// Token: 0x17001583 RID: 5507
+		// (get) Token: 0x0600B415 RID: 46101 RVA: 0x00433555 File Offset: 0x00431755
+		// (set) Token: 0x0600B416 RID: 46102 RVA: 0x0043355D File Offset: 0x0043175D
 		public DataItem<string> FocusedBlockname5
 		{
 			get
@@ -237,9 +237,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x1700157E RID: 5502
-		// (get) Token: 0x0600B3DE RID: 46046 RVA: 0x00430D86 File Offset: 0x0042EF86
-		// (set) Token: 0x0600B3DF RID: 46047 RVA: 0x00430D8E File Offset: 0x0042EF8E
+		// Token: 0x17001584 RID: 5508
+		// (get) Token: 0x0600B417 RID: 46103 RVA: 0x00433566 File Offset: 0x00431766
+		// (set) Token: 0x0600B418 RID: 46104 RVA: 0x0043356E File Offset: 0x0043176E
 		public DataItem<string> FocusedBlockname6
 		{
 			get
@@ -252,9 +252,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x1700157F RID: 5503
-		// (get) Token: 0x0600B3E0 RID: 46048 RVA: 0x00430D97 File Offset: 0x0042EF97
-		// (set) Token: 0x0600B3E1 RID: 46049 RVA: 0x00430D9F File Offset: 0x0042EF9F
+		// Token: 0x17001585 RID: 5509
+		// (get) Token: 0x0600B419 RID: 46105 RVA: 0x00433577 File Offset: 0x00431777
+		// (set) Token: 0x0600B41A RID: 46106 RVA: 0x0043357F File Offset: 0x0043177F
 		public DataItem<string> FocusedBlockname7
 		{
 			get
@@ -267,9 +267,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001580 RID: 5504
-		// (get) Token: 0x0600B3E2 RID: 46050 RVA: 0x00430DA8 File Offset: 0x0042EFA8
-		// (set) Token: 0x0600B3E3 RID: 46051 RVA: 0x00430DB0 File Offset: 0x0042EFB0
+		// Token: 0x17001586 RID: 5510
+		// (get) Token: 0x0600B41B RID: 46107 RVA: 0x00433588 File Offset: 0x00431788
+		// (set) Token: 0x0600B41C RID: 46108 RVA: 0x00433590 File Offset: 0x00431790
 		public DataItem<string> FocusedBlockname8
 		{
 			get
@@ -282,9 +282,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001581 RID: 5505
-		// (get) Token: 0x0600B3E4 RID: 46052 RVA: 0x00430DB9 File Offset: 0x0042EFB9
-		// (set) Token: 0x0600B3E5 RID: 46053 RVA: 0x00430DC1 File Offset: 0x0042EFC1
+		// Token: 0x17001587 RID: 5511
+		// (get) Token: 0x0600B41D RID: 46109 RVA: 0x00433599 File Offset: 0x00431799
+		// (set) Token: 0x0600B41E RID: 46110 RVA: 0x004335A1 File Offset: 0x004317A1
 		public DataItem<string> FocusedBlockname9
 		{
 			get
@@ -297,9 +297,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001582 RID: 5506
-		// (get) Token: 0x0600B3E6 RID: 46054 RVA: 0x00430DCA File Offset: 0x0042EFCA
-		// (set) Token: 0x0600B3E7 RID: 46055 RVA: 0x00430DD2 File Offset: 0x0042EFD2
+		// Token: 0x17001588 RID: 5512
+		// (get) Token: 0x0600B41F RID: 46111 RVA: 0x004335AA File Offset: 0x004317AA
+		// (set) Token: 0x0600B420 RID: 46112 RVA: 0x004335B2 File Offset: 0x004317B2
 		public DataItem<string> ChangeItemTo
 		{
 			get
@@ -312,9 +312,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001583 RID: 5507
-		// (get) Token: 0x0600B3E8 RID: 46056 RVA: 0x00430DDB File Offset: 0x0042EFDB
-		// (set) Token: 0x0600B3E9 RID: 46057 RVA: 0x00430DE3 File Offset: 0x0042EFE3
+		// Token: 0x17001589 RID: 5513
+		// (get) Token: 0x0600B421 RID: 46113 RVA: 0x004335BB File Offset: 0x004317BB
+		// (set) Token: 0x0600B422 RID: 46114 RVA: 0x004335C3 File Offset: 0x004317C3
 		public DataItem<string> ChangeBlockTo
 		{
 			get
@@ -327,9 +327,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001584 RID: 5508
-		// (get) Token: 0x0600B3EA RID: 46058 RVA: 0x00430DEC File Offset: 0x0042EFEC
-		// (set) Token: 0x0600B3EB RID: 46059 RVA: 0x00430DF4 File Offset: 0x0042EFF4
+		// Token: 0x1700158A RID: 5514
+		// (get) Token: 0x0600B423 RID: 46115 RVA: 0x004335CC File Offset: 0x004317CC
+		// (set) Token: 0x0600B424 RID: 46116 RVA: 0x004335D4 File Offset: 0x004317D4
 		public DataItem<string> DoBlockAction
 		{
 			get
@@ -342,9 +342,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001585 RID: 5509
-		// (get) Token: 0x0600B3EC RID: 46060 RVA: 0x00430DFD File Offset: 0x0042EFFD
-		// (set) Token: 0x0600B3ED RID: 46061 RVA: 0x00430E05 File Offset: 0x0042F005
+		// Token: 0x1700158B RID: 5515
+		// (get) Token: 0x0600B425 RID: 46117 RVA: 0x004335DD File Offset: 0x004317DD
+		// (set) Token: 0x0600B426 RID: 46118 RVA: 0x004335E5 File Offset: 0x004317E5
 		public DataItem<float> GainHealth
 		{
 			get
@@ -357,9 +357,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001586 RID: 5510
-		// (get) Token: 0x0600B3EE RID: 46062 RVA: 0x00430E0E File Offset: 0x0042F00E
-		// (set) Token: 0x0600B3EF RID: 46063 RVA: 0x00430E16 File Offset: 0x0042F016
+		// Token: 0x1700158C RID: 5516
+		// (get) Token: 0x0600B427 RID: 46119 RVA: 0x004335EE File Offset: 0x004317EE
+		// (set) Token: 0x0600B428 RID: 46120 RVA: 0x004335F6 File Offset: 0x004317F6
 		public DataItem<float> GainFood
 		{
 			get
@@ -372,9 +372,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001587 RID: 5511
-		// (get) Token: 0x0600B3F0 RID: 46064 RVA: 0x00430E1F File Offset: 0x0042F01F
-		// (set) Token: 0x0600B3F1 RID: 46065 RVA: 0x00430E27 File Offset: 0x0042F027
+		// Token: 0x1700158D RID: 5517
+		// (get) Token: 0x0600B429 RID: 46121 RVA: 0x004335FF File Offset: 0x004317FF
+		// (set) Token: 0x0600B42A RID: 46122 RVA: 0x00433607 File Offset: 0x00431807
 		public DataItem<float> GainWater
 		{
 			get
@@ -387,9 +387,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001588 RID: 5512
-		// (get) Token: 0x0600B3F2 RID: 46066 RVA: 0x00430E30 File Offset: 0x0042F030
-		// (set) Token: 0x0600B3F3 RID: 46067 RVA: 0x00430E38 File Offset: 0x0042F038
+		// Token: 0x1700158E RID: 5518
+		// (get) Token: 0x0600B42B RID: 46123 RVA: 0x00433610 File Offset: 0x00431810
+		// (set) Token: 0x0600B42C RID: 46124 RVA: 0x00433618 File Offset: 0x00431818
 		public DataItem<float> GainStamina
 		{
 			get
@@ -402,9 +402,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001589 RID: 5513
-		// (get) Token: 0x0600B3F4 RID: 46068 RVA: 0x00430E41 File Offset: 0x0042F041
-		// (set) Token: 0x0600B3F5 RID: 46069 RVA: 0x00430E49 File Offset: 0x0042F049
+		// Token: 0x1700158F RID: 5519
+		// (get) Token: 0x0600B42D RID: 46125 RVA: 0x00433621 File Offset: 0x00431821
+		// (set) Token: 0x0600B42E RID: 46126 RVA: 0x00433629 File Offset: 0x00431829
 		public DataItem<float> GainSickness
 		{
 			get
@@ -417,9 +417,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x1700158A RID: 5514
-		// (get) Token: 0x0600B3F6 RID: 46070 RVA: 0x00430E52 File Offset: 0x0042F052
-		// (set) Token: 0x0600B3F7 RID: 46071 RVA: 0x00430E5A File Offset: 0x0042F05A
+		// Token: 0x17001590 RID: 5520
+		// (get) Token: 0x0600B42F RID: 46127 RVA: 0x00433632 File Offset: 0x00431832
+		// (set) Token: 0x0600B430 RID: 46128 RVA: 0x0043363A File Offset: 0x0043183A
 		public DataItem<float> GainWellness
 		{
 			get
@@ -432,9 +432,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x1700158B RID: 5515
-		// (get) Token: 0x0600B3F8 RID: 46072 RVA: 0x00430E63 File Offset: 0x0042F063
-		// (set) Token: 0x0600B3F9 RID: 46073 RVA: 0x00430E6B File Offset: 0x0042F06B
+		// Token: 0x17001591 RID: 5521
+		// (get) Token: 0x0600B431 RID: 46129 RVA: 0x00433643 File Offset: 0x00431843
+		// (set) Token: 0x0600B432 RID: 46130 RVA: 0x0043364B File Offset: 0x0043184B
 		public DataItem<string> Buff
 		{
 			get
@@ -447,9 +447,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x1700158C RID: 5516
-		// (get) Token: 0x0600B3FA RID: 46074 RVA: 0x00430E74 File Offset: 0x0042F074
-		// (set) Token: 0x0600B3FB RID: 46075 RVA: 0x00430E7C File Offset: 0x0042F07C
+		// Token: 0x17001592 RID: 5522
+		// (get) Token: 0x0600B433 RID: 46131 RVA: 0x00433654 File Offset: 0x00431854
+		// (set) Token: 0x0600B434 RID: 46132 RVA: 0x0043365C File Offset: 0x0043185C
 		public DataItem<string> BuffChance
 		{
 			get
@@ -462,9 +462,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x1700158D RID: 5517
-		// (get) Token: 0x0600B3FC RID: 46076 RVA: 0x00430E85 File Offset: 0x0042F085
-		// (set) Token: 0x0600B3FD RID: 46077 RVA: 0x00430E8D File Offset: 0x0042F08D
+		// Token: 0x17001593 RID: 5523
+		// (get) Token: 0x0600B435 RID: 46133 RVA: 0x00433665 File Offset: 0x00431865
+		// (set) Token: 0x0600B436 RID: 46134 RVA: 0x0043366D File Offset: 0x0043186D
 		public DataItem<string> Debuff
 		{
 			get
@@ -477,9 +477,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x1700158E RID: 5518
-		// (get) Token: 0x0600B3FE RID: 46078 RVA: 0x00430E96 File Offset: 0x0042F096
-		// (set) Token: 0x0600B3FF RID: 46079 RVA: 0x00430E9E File Offset: 0x0042F09E
+		// Token: 0x17001594 RID: 5524
+		// (get) Token: 0x0600B437 RID: 46135 RVA: 0x00433676 File Offset: 0x00431876
+		// (set) Token: 0x0600B438 RID: 46136 RVA: 0x0043367E File Offset: 0x0043187E
 		public DataItem<string> CreateItem
 		{
 			get
@@ -492,9 +492,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x1700158F RID: 5519
-		// (get) Token: 0x0600B400 RID: 46080 RVA: 0x00430EA7 File Offset: 0x0042F0A7
-		// (set) Token: 0x0600B401 RID: 46081 RVA: 0x00430EAF File Offset: 0x0042F0AF
+		// Token: 0x17001595 RID: 5525
+		// (get) Token: 0x0600B439 RID: 46137 RVA: 0x00433687 File Offset: 0x00431887
+		// (set) Token: 0x0600B43A RID: 46138 RVA: 0x0043368F File Offset: 0x0043188F
 		public DataItem<int> ConditionRaycastBlock
 		{
 			get
@@ -507,9 +507,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001590 RID: 5520
-		// (get) Token: 0x0600B402 RID: 46082 RVA: 0x00430EB8 File Offset: 0x0042F0B8
-		// (set) Token: 0x0600B403 RID: 46083 RVA: 0x00430EC0 File Offset: 0x0042F0C0
+		// Token: 0x17001596 RID: 5526
+		// (get) Token: 0x0600B43B RID: 46139 RVA: 0x00433698 File Offset: 0x00431898
+		// (set) Token: 0x0600B43C RID: 46140 RVA: 0x004336A0 File Offset: 0x004318A0
 		public DataItem<int> GainGas
 		{
 			get
@@ -522,9 +522,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001591 RID: 5521
-		// (get) Token: 0x0600B404 RID: 46084 RVA: 0x00430EC9 File Offset: 0x0042F0C9
-		// (set) Token: 0x0600B405 RID: 46085 RVA: 0x00430ED1 File Offset: 0x0042F0D1
+		// Token: 0x17001597 RID: 5527
+		// (get) Token: 0x0600B43D RID: 46141 RVA: 0x004336A9 File Offset: 0x004318A9
+		// (set) Token: 0x0600B43E RID: 46142 RVA: 0x004336B1 File Offset: 0x004318B1
 		public DataItem<bool> Consume
 		{
 			get
@@ -537,9 +537,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001592 RID: 5522
-		// (get) Token: 0x0600B406 RID: 46086 RVA: 0x00430EDA File Offset: 0x0042F0DA
-		// (set) Token: 0x0600B407 RID: 46087 RVA: 0x00430EE2 File Offset: 0x0042F0E2
+		// Token: 0x17001598 RID: 5528
+		// (get) Token: 0x0600B43F RID: 46143 RVA: 0x004336BA File Offset: 0x004318BA
+		// (set) Token: 0x0600B440 RID: 46144 RVA: 0x004336C2 File Offset: 0x004318C2
 		public DataItem<string> Blockname
 		{
 			get
@@ -552,9 +552,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001593 RID: 5523
-		// (get) Token: 0x0600B408 RID: 46088 RVA: 0x00430EEB File Offset: 0x0042F0EB
-		// (set) Token: 0x0600B409 RID: 46089 RVA: 0x00430EF3 File Offset: 0x0042F0F3
+		// Token: 0x17001599 RID: 5529
+		// (get) Token: 0x0600B441 RID: 46145 RVA: 0x004336CB File Offset: 0x004318CB
+		// (set) Token: 0x0600B442 RID: 46146 RVA: 0x004336D3 File Offset: 0x004318D3
 		public DataItem<float> ThrowStrengthDefault
 		{
 			get
@@ -567,9 +567,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001594 RID: 5524
-		// (get) Token: 0x0600B40A RID: 46090 RVA: 0x00430EFC File Offset: 0x0042F0FC
-		// (set) Token: 0x0600B40B RID: 46091 RVA: 0x00430F04 File Offset: 0x0042F104
+		// Token: 0x1700159A RID: 5530
+		// (get) Token: 0x0600B443 RID: 46147 RVA: 0x004336DC File Offset: 0x004318DC
+		// (set) Token: 0x0600B444 RID: 46148 RVA: 0x004336E4 File Offset: 0x004318E4
 		public DataItem<float> ThrowStrengthMax
 		{
 			get
@@ -582,9 +582,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001595 RID: 5525
-		// (get) Token: 0x0600B40C RID: 46092 RVA: 0x00430F0D File Offset: 0x0042F10D
-		// (set) Token: 0x0600B40D RID: 46093 RVA: 0x00430F15 File Offset: 0x0042F115
+		// Token: 0x1700159B RID: 5531
+		// (get) Token: 0x0600B445 RID: 46149 RVA: 0x004336ED File Offset: 0x004318ED
+		// (set) Token: 0x0600B446 RID: 46150 RVA: 0x004336F5 File Offset: 0x004318F5
 		public DataItem<float> MaxStrainTime
 		{
 			get
@@ -597,9 +597,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001596 RID: 5526
-		// (get) Token: 0x0600B40E RID: 46094 RVA: 0x00430F1E File Offset: 0x0042F11E
-		// (set) Token: 0x0600B40F RID: 46095 RVA: 0x00430F26 File Offset: 0x0042F126
+		// Token: 0x1700159C RID: 5532
+		// (get) Token: 0x0600B447 RID: 46151 RVA: 0x004336FE File Offset: 0x004318FE
+		// (set) Token: 0x0600B448 RID: 46152 RVA: 0x00433706 File Offset: 0x00431906
 		public DataItem<int> MagazineSize
 		{
 			get
@@ -612,9 +612,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001597 RID: 5527
-		// (get) Token: 0x0600B410 RID: 46096 RVA: 0x00430F2F File Offset: 0x0042F12F
-		// (set) Token: 0x0600B411 RID: 46097 RVA: 0x00430F37 File Offset: 0x0042F137
+		// Token: 0x1700159D RID: 5533
+		// (get) Token: 0x0600B449 RID: 46153 RVA: 0x0043370F File Offset: 0x0043190F
+		// (set) Token: 0x0600B44A RID: 46154 RVA: 0x00433717 File Offset: 0x00431917
 		public DataItem<string> MagazineItem
 		{
 			get
@@ -627,9 +627,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001598 RID: 5528
-		// (get) Token: 0x0600B412 RID: 46098 RVA: 0x00430F40 File Offset: 0x0042F140
-		// (set) Token: 0x0600B413 RID: 46099 RVA: 0x00430F48 File Offset: 0x0042F148
+		// Token: 0x1700159E RID: 5534
+		// (get) Token: 0x0600B44B RID: 46155 RVA: 0x00433720 File Offset: 0x00431920
+		// (set) Token: 0x0600B44C RID: 46156 RVA: 0x00433728 File Offset: 0x00431928
 		public DataItem<float> ReloadTime
 		{
 			get
@@ -642,9 +642,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x17001599 RID: 5529
-		// (get) Token: 0x0600B414 RID: 46100 RVA: 0x00430F51 File Offset: 0x0042F151
-		// (set) Token: 0x0600B415 RID: 46101 RVA: 0x00430F59 File Offset: 0x0042F159
+		// Token: 0x1700159F RID: 5535
+		// (get) Token: 0x0600B44D RID: 46157 RVA: 0x00433731 File Offset: 0x00431931
+		// (set) Token: 0x0600B44E RID: 46158 RVA: 0x00433739 File Offset: 0x00431939
 		public DataItem<string> BulletIcon
 		{
 			get
@@ -657,9 +657,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x1700159A RID: 5530
-		// (get) Token: 0x0600B416 RID: 46102 RVA: 0x00430F62 File Offset: 0x0042F162
-		// (set) Token: 0x0600B417 RID: 46103 RVA: 0x00430F6A File Offset: 0x0042F16A
+		// Token: 0x170015A0 RID: 5536
+		// (get) Token: 0x0600B44F RID: 46159 RVA: 0x00433742 File Offset: 0x00431942
+		// (set) Token: 0x0600B450 RID: 46160 RVA: 0x0043374A File Offset: 0x0043194A
 		public DataItem<int> RaysPerShot
 		{
 			get
@@ -672,9 +672,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x1700159B RID: 5531
-		// (get) Token: 0x0600B418 RID: 46104 RVA: 0x00430F73 File Offset: 0x0042F173
-		// (set) Token: 0x0600B419 RID: 46105 RVA: 0x00430F7B File Offset: 0x0042F17B
+		// Token: 0x170015A1 RID: 5537
+		// (get) Token: 0x0600B451 RID: 46161 RVA: 0x00433753 File Offset: 0x00431953
+		// (set) Token: 0x0600B452 RID: 46162 RVA: 0x0043375B File Offset: 0x0043195B
 		public DataItem<float> RaysSpread
 		{
 			get
@@ -687,9 +687,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x1700159C RID: 5532
-		// (get) Token: 0x0600B41A RID: 46106 RVA: 0x00430F84 File Offset: 0x0042F184
-		// (set) Token: 0x0600B41B RID: 46107 RVA: 0x00430F8C File Offset: 0x0042F18C
+		// Token: 0x170015A2 RID: 5538
+		// (get) Token: 0x0600B453 RID: 46163 RVA: 0x00433764 File Offset: 0x00431964
+		// (set) Token: 0x0600B454 RID: 46164 RVA: 0x0043376C File Offset: 0x0043196C
 		public DataItem<float> Sphere
 		{
 			get
@@ -702,9 +702,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x1700159D RID: 5533
-		// (get) Token: 0x0600B41C RID: 46108 RVA: 0x00430F95 File Offset: 0x0042F195
-		// (set) Token: 0x0600B41D RID: 46109 RVA: 0x00430F9D File Offset: 0x0042F19D
+		// Token: 0x170015A3 RID: 5539
+		// (get) Token: 0x0600B455 RID: 46165 RVA: 0x00433775 File Offset: 0x00431975
+		// (set) Token: 0x0600B456 RID: 46166 RVA: 0x0043377D File Offset: 0x0043197D
 		public DataItem<int> CrosshairMinDistance
 		{
 			get
@@ -717,9 +717,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x1700159E RID: 5534
-		// (get) Token: 0x0600B41E RID: 46110 RVA: 0x00430FA6 File Offset: 0x0042F1A6
-		// (set) Token: 0x0600B41F RID: 46111 RVA: 0x00430FAE File Offset: 0x0042F1AE
+		// Token: 0x170015A4 RID: 5540
+		// (get) Token: 0x0600B457 RID: 46167 RVA: 0x00433786 File Offset: 0x00431986
+		// (set) Token: 0x0600B458 RID: 46168 RVA: 0x0043378E File Offset: 0x0043198E
 		public DataItem<int> CrosshairMaxDistance
 		{
 			get
@@ -732,9 +732,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x1700159F RID: 5535
-		// (get) Token: 0x0600B420 RID: 46112 RVA: 0x00430FB7 File Offset: 0x0042F1B7
-		// (set) Token: 0x0600B421 RID: 46113 RVA: 0x00430FBF File Offset: 0x0042F1BF
+		// Token: 0x170015A5 RID: 5541
+		// (get) Token: 0x0600B459 RID: 46169 RVA: 0x00433797 File Offset: 0x00431997
+		// (set) Token: 0x0600B45A RID: 46170 RVA: 0x0043379F File Offset: 0x0043199F
 		public DataItem<int> DamageEntity
 		{
 			get
@@ -747,9 +747,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015A0 RID: 5536
-		// (get) Token: 0x0600B422 RID: 46114 RVA: 0x00430FC8 File Offset: 0x0042F1C8
-		// (set) Token: 0x0600B423 RID: 46115 RVA: 0x00430FD0 File Offset: 0x0042F1D0
+		// Token: 0x170015A6 RID: 5542
+		// (get) Token: 0x0600B45B RID: 46171 RVA: 0x004337A8 File Offset: 0x004319A8
+		// (set) Token: 0x0600B45C RID: 46172 RVA: 0x004337B0 File Offset: 0x004319B0
 		public DataItem<float> DamageBlock
 		{
 			get
@@ -762,9 +762,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015A1 RID: 5537
-		// (get) Token: 0x0600B424 RID: 46116 RVA: 0x00430FD9 File Offset: 0x0042F1D9
-		// (set) Token: 0x0600B425 RID: 46117 RVA: 0x00430FE1 File Offset: 0x0042F1E1
+		// Token: 0x170015A7 RID: 5543
+		// (get) Token: 0x0600B45D RID: 46173 RVA: 0x004337B9 File Offset: 0x004319B9
+		// (set) Token: 0x0600B45E RID: 46174 RVA: 0x004337C1 File Offset: 0x004319C1
 		public DataItem<string> ParticlesMuzzleFire
 		{
 			get
@@ -777,9 +777,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015A2 RID: 5538
-		// (get) Token: 0x0600B426 RID: 46118 RVA: 0x00430FEA File Offset: 0x0042F1EA
-		// (set) Token: 0x0600B427 RID: 46119 RVA: 0x00430FF2 File Offset: 0x0042F1F2
+		// Token: 0x170015A8 RID: 5544
+		// (get) Token: 0x0600B45F RID: 46175 RVA: 0x004337CA File Offset: 0x004319CA
+		// (set) Token: 0x0600B460 RID: 46176 RVA: 0x004337D2 File Offset: 0x004319D2
 		public DataItem<string> ParticlesMuzzleSmoke
 		{
 			get
@@ -792,9 +792,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015A3 RID: 5539
-		// (get) Token: 0x0600B428 RID: 46120 RVA: 0x00430FFB File Offset: 0x0042F1FB
-		// (set) Token: 0x0600B429 RID: 46121 RVA: 0x00431003 File Offset: 0x0042F203
+		// Token: 0x170015A9 RID: 5545
+		// (get) Token: 0x0600B461 RID: 46177 RVA: 0x004337DB File Offset: 0x004319DB
+		// (set) Token: 0x0600B462 RID: 46178 RVA: 0x004337E3 File Offset: 0x004319E3
 		public DataItem<float> BlockRange
 		{
 			get
@@ -807,9 +807,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015A4 RID: 5540
-		// (get) Token: 0x0600B42A RID: 46122 RVA: 0x0043100C File Offset: 0x0042F20C
-		// (set) Token: 0x0600B42B RID: 46123 RVA: 0x00431014 File Offset: 0x0042F214
+		// Token: 0x170015AA RID: 5546
+		// (get) Token: 0x0600B463 RID: 46179 RVA: 0x004337EC File Offset: 0x004319EC
+		// (set) Token: 0x0600B464 RID: 46180 RVA: 0x004337F4 File Offset: 0x004319F4
 		public DataItem<bool> AutoFire
 		{
 			get
@@ -822,9 +822,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015A5 RID: 5541
-		// (get) Token: 0x0600B42C RID: 46124 RVA: 0x0043101D File Offset: 0x0042F21D
-		// (set) Token: 0x0600B42D RID: 46125 RVA: 0x00431025 File Offset: 0x0042F225
+		// Token: 0x170015AB RID: 5547
+		// (get) Token: 0x0600B465 RID: 46181 RVA: 0x004337FD File Offset: 0x004319FD
+		// (set) Token: 0x0600B466 RID: 46182 RVA: 0x00433805 File Offset: 0x00431A05
 		public DataItem<float> HordeMeterRate
 		{
 			get
@@ -837,9 +837,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015A6 RID: 5542
-		// (get) Token: 0x0600B42E RID: 46126 RVA: 0x0043102E File Offset: 0x0042F22E
-		// (set) Token: 0x0600B42F RID: 46127 RVA: 0x00431036 File Offset: 0x0042F236
+		// Token: 0x170015AC RID: 5548
+		// (get) Token: 0x0600B467 RID: 46183 RVA: 0x0043380E File Offset: 0x00431A0E
+		// (set) Token: 0x0600B468 RID: 46184 RVA: 0x00433816 File Offset: 0x00431A16
 		public DataItem<float> HordeMeterDistance
 		{
 			get
@@ -852,9 +852,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015A7 RID: 5543
-		// (get) Token: 0x0600B430 RID: 46128 RVA: 0x0043103F File Offset: 0x0042F23F
-		// (set) Token: 0x0600B431 RID: 46129 RVA: 0x00431047 File Offset: 0x0042F247
+		// Token: 0x170015AD RID: 5549
+		// (get) Token: 0x0600B469 RID: 46185 RVA: 0x0043381F File Offset: 0x00431A1F
+		// (set) Token: 0x0600B46A RID: 46186 RVA: 0x00433827 File Offset: 0x00431A27
 		public DataItem<string> HitmaskOverride
 		{
 			get
@@ -867,9 +867,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015A8 RID: 5544
-		// (get) Token: 0x0600B432 RID: 46130 RVA: 0x00431050 File Offset: 0x0042F250
-		// (set) Token: 0x0600B433 RID: 46131 RVA: 0x00431058 File Offset: 0x0042F258
+		// Token: 0x170015AE RID: 5550
+		// (get) Token: 0x0600B46B RID: 46187 RVA: 0x00433830 File Offset: 0x00431A30
+		// (set) Token: 0x0600B46C RID: 46188 RVA: 0x00433838 File Offset: 0x00431A38
 		public DataItem<bool> SingleMagazineUsage
 		{
 			get
@@ -882,9 +882,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015A9 RID: 5545
-		// (get) Token: 0x0600B434 RID: 46132 RVA: 0x00431061 File Offset: 0x0042F261
-		// (set) Token: 0x0600B435 RID: 46133 RVA: 0x00431069 File Offset: 0x0042F269
+		// Token: 0x170015AF RID: 5551
+		// (get) Token: 0x0600B46D RID: 46189 RVA: 0x00433841 File Offset: 0x00431A41
+		// (set) Token: 0x0600B46E RID: 46190 RVA: 0x00433849 File Offset: 0x00431A49
 		public DataItem<string> BulletMaterial
 		{
 			get
@@ -897,9 +897,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015AA RID: 5546
-		// (get) Token: 0x0600B436 RID: 46134 RVA: 0x00431072 File Offset: 0x0042F272
-		// (set) Token: 0x0600B437 RID: 46135 RVA: 0x0043107A File Offset: 0x0042F27A
+		// Token: 0x170015B0 RID: 5552
+		// (get) Token: 0x0600B46F RID: 46191 RVA: 0x00433852 File Offset: 0x00431A52
+		// (set) Token: 0x0600B470 RID: 46192 RVA: 0x0043385A File Offset: 0x00431A5A
 		public DataItem<bool> InfiniteAmmo
 		{
 			get
@@ -912,9 +912,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015AB RID: 5547
-		// (get) Token: 0x0600B438 RID: 46136 RVA: 0x00431083 File Offset: 0x0042F283
-		// (set) Token: 0x0600B439 RID: 46137 RVA: 0x0043108B File Offset: 0x0042F28B
+		// Token: 0x170015B1 RID: 5553
+		// (get) Token: 0x0600B471 RID: 46193 RVA: 0x00433863 File Offset: 0x00431A63
+		// (set) Token: 0x0600B472 RID: 46194 RVA: 0x0043386B File Offset: 0x00431A6B
 		public DataItem<float> ZoomMaxOut
 		{
 			get
@@ -927,9 +927,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015AC RID: 5548
-		// (get) Token: 0x0600B43A RID: 46138 RVA: 0x00431094 File Offset: 0x0042F294
-		// (set) Token: 0x0600B43B RID: 46139 RVA: 0x0043109C File Offset: 0x0042F29C
+		// Token: 0x170015B2 RID: 5554
+		// (get) Token: 0x0600B473 RID: 46195 RVA: 0x00433874 File Offset: 0x00431A74
+		// (set) Token: 0x0600B474 RID: 46196 RVA: 0x0043387C File Offset: 0x00431A7C
 		public DataItem<float> ZoomMaxIn
 		{
 			get
@@ -942,9 +942,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015AD RID: 5549
-		// (get) Token: 0x0600B43C RID: 46140 RVA: 0x004310A5 File Offset: 0x0042F2A5
-		// (set) Token: 0x0600B43D RID: 46141 RVA: 0x004310AD File Offset: 0x0042F2AD
+		// Token: 0x170015B3 RID: 5555
+		// (get) Token: 0x0600B475 RID: 46197 RVA: 0x00433885 File Offset: 0x00431A85
+		// (set) Token: 0x0600B476 RID: 46198 RVA: 0x0043388D File Offset: 0x00431A8D
 		public DataItem<string> ZoomOverlay
 		{
 			get
@@ -957,9 +957,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015AE RID: 5550
-		// (get) Token: 0x0600B43E RID: 46142 RVA: 0x004310B6 File Offset: 0x0042F2B6
-		// (set) Token: 0x0600B43F RID: 46143 RVA: 0x004310BE File Offset: 0x0042F2BE
+		// Token: 0x170015B4 RID: 5556
+		// (get) Token: 0x0600B477 RID: 46199 RVA: 0x00433896 File Offset: 0x00431A96
+		// (set) Token: 0x0600B478 RID: 46200 RVA: 0x0043389E File Offset: 0x00431A9E
 		public DataItem<int> Velocity
 		{
 			get
@@ -972,9 +972,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015AF RID: 5551
-		// (get) Token: 0x0600B440 RID: 46144 RVA: 0x004310C7 File Offset: 0x0042F2C7
-		// (set) Token: 0x0600B441 RID: 46145 RVA: 0x004310CF File Offset: 0x0042F2CF
+		// Token: 0x170015B5 RID: 5557
+		// (get) Token: 0x0600B479 RID: 46201 RVA: 0x004338A7 File Offset: 0x00431AA7
+		// (set) Token: 0x0600B47A RID: 46202 RVA: 0x004338AF File Offset: 0x00431AAF
 		public DataItem<float> FlyTime
 		{
 			get
@@ -987,9 +987,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015B0 RID: 5552
-		// (get) Token: 0x0600B442 RID: 46146 RVA: 0x004310D8 File Offset: 0x0042F2D8
-		// (set) Token: 0x0600B443 RID: 46147 RVA: 0x004310E0 File Offset: 0x0042F2E0
+		// Token: 0x170015B6 RID: 5558
+		// (get) Token: 0x0600B47B RID: 46203 RVA: 0x004338B8 File Offset: 0x00431AB8
+		// (set) Token: 0x0600B47C RID: 46204 RVA: 0x004338C0 File Offset: 0x00431AC0
 		public DataItem<float> LifeTime
 		{
 			get
@@ -1002,9 +1002,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015B1 RID: 5553
-		// (get) Token: 0x0600B444 RID: 46148 RVA: 0x004310E9 File Offset: 0x0042F2E9
-		// (set) Token: 0x0600B445 RID: 46149 RVA: 0x004310F1 File Offset: 0x0042F2F1
+		// Token: 0x170015B7 RID: 5559
+		// (get) Token: 0x0600B47D RID: 46205 RVA: 0x004338C9 File Offset: 0x00431AC9
+		// (set) Token: 0x0600B47E RID: 46206 RVA: 0x004338D1 File Offset: 0x00431AD1
 		public DataItem<float> CollisionRadius
 		{
 			get
@@ -1017,9 +1017,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015B2 RID: 5554
-		// (get) Token: 0x0600B446 RID: 46150 RVA: 0x004310FA File Offset: 0x0042F2FA
-		// (set) Token: 0x0600B447 RID: 46151 RVA: 0x00431102 File Offset: 0x0042F302
+		// Token: 0x170015B8 RID: 5560
+		// (get) Token: 0x0600B47F RID: 46207 RVA: 0x004338DA File Offset: 0x00431ADA
+		// (set) Token: 0x0600B480 RID: 46208 RVA: 0x004338E2 File Offset: 0x00431AE2
 		public DataItem<int> ProjectileInitialVelocity
 		{
 			get
@@ -1032,9 +1032,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015B3 RID: 5555
-		// (get) Token: 0x0600B448 RID: 46152 RVA: 0x0043110B File Offset: 0x0042F30B
-		// (set) Token: 0x0600B449 RID: 46153 RVA: 0x00431113 File Offset: 0x0042F313
+		// Token: 0x170015B9 RID: 5561
+		// (get) Token: 0x0600B481 RID: 46209 RVA: 0x004338EB File Offset: 0x00431AEB
+		// (set) Token: 0x0600B482 RID: 46210 RVA: 0x004338F3 File Offset: 0x00431AF3
 		public DataItem<string> Fertileblock
 		{
 			get
@@ -1047,9 +1047,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015B4 RID: 5556
-		// (get) Token: 0x0600B44A RID: 46154 RVA: 0x0043111C File Offset: 0x0042F31C
-		// (set) Token: 0x0600B44B RID: 46155 RVA: 0x00431124 File Offset: 0x0042F324
+		// Token: 0x170015BA RID: 5562
+		// (get) Token: 0x0600B483 RID: 46211 RVA: 0x004338FC File Offset: 0x00431AFC
+		// (set) Token: 0x0600B484 RID: 46212 RVA: 0x00433904 File Offset: 0x00431B04
 		public DataItem<string> Adjacentblock
 		{
 			get
@@ -1062,9 +1062,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015B5 RID: 5557
-		// (get) Token: 0x0600B44C RID: 46156 RVA: 0x0043112D File Offset: 0x0042F32D
-		// (set) Token: 0x0600B44D RID: 46157 RVA: 0x00431135 File Offset: 0x0042F335
+		// Token: 0x170015BB RID: 5563
+		// (get) Token: 0x0600B485 RID: 46213 RVA: 0x0043390D File Offset: 0x00431B0D
+		// (set) Token: 0x0600B486 RID: 46214 RVA: 0x00433915 File Offset: 0x00431B15
 		public DataItem<int> RepairAmount
 		{
 			get
@@ -1077,9 +1077,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015B6 RID: 5558
-		// (get) Token: 0x0600B44E RID: 46158 RVA: 0x0043113E File Offset: 0x0042F33E
-		// (set) Token: 0x0600B44F RID: 46159 RVA: 0x00431146 File Offset: 0x0042F346
+		// Token: 0x170015BC RID: 5564
+		// (get) Token: 0x0600B487 RID: 46215 RVA: 0x0043391E File Offset: 0x00431B1E
+		// (set) Token: 0x0600B488 RID: 46216 RVA: 0x00433926 File Offset: 0x00431B26
 		public DataItem<int> UpgradeHitOffset
 		{
 			get
@@ -1092,9 +1092,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015B7 RID: 5559
-		// (get) Token: 0x0600B450 RID: 46160 RVA: 0x0043114F File Offset: 0x0042F34F
-		// (set) Token: 0x0600B451 RID: 46161 RVA: 0x00431157 File Offset: 0x0042F357
+		// Token: 0x170015BD RID: 5565
+		// (get) Token: 0x0600B489 RID: 46217 RVA: 0x0043392F File Offset: 0x00431B2F
+		// (set) Token: 0x0600B48A RID: 46218 RVA: 0x00433937 File Offset: 0x00431B37
 		public DataItem<string> AllowedUpgradeItems
 		{
 			get
@@ -1107,9 +1107,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015B8 RID: 5560
-		// (get) Token: 0x0600B452 RID: 46162 RVA: 0x00431160 File Offset: 0x0042F360
-		// (set) Token: 0x0600B453 RID: 46163 RVA: 0x00431168 File Offset: 0x0042F368
+		// Token: 0x170015BE RID: 5566
+		// (get) Token: 0x0600B48B RID: 46219 RVA: 0x00433940 File Offset: 0x00431B40
+		// (set) Token: 0x0600B48C RID: 46220 RVA: 0x00433948 File Offset: 0x00431B48
 		public DataItem<string> RestrictedUpgradeItems
 		{
 			get
@@ -1122,9 +1122,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015B9 RID: 5561
-		// (get) Token: 0x0600B454 RID: 46164 RVA: 0x00431171 File Offset: 0x0042F371
-		// (set) Token: 0x0600B455 RID: 46165 RVA: 0x00431179 File Offset: 0x0042F379
+		// Token: 0x170015BF RID: 5567
+		// (get) Token: 0x0600B48D RID: 46221 RVA: 0x00433951 File Offset: 0x00431B51
+		// (set) Token: 0x0600B48E RID: 46222 RVA: 0x00433959 File Offset: 0x00431B59
 		public DataItem<string> UpgradeActionSound
 		{
 			get
@@ -1137,9 +1137,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015BA RID: 5562
-		// (get) Token: 0x0600B456 RID: 46166 RVA: 0x00431182 File Offset: 0x0042F382
-		// (set) Token: 0x0600B457 RID: 46167 RVA: 0x0043118A File Offset: 0x0042F38A
+		// Token: 0x170015C0 RID: 5568
+		// (get) Token: 0x0600B48F RID: 46223 RVA: 0x00433962 File Offset: 0x00431B62
+		// (set) Token: 0x0600B490 RID: 46224 RVA: 0x0043396A File Offset: 0x00431B6A
 		public DataItem<string> RepairActionSound
 		{
 			get
@@ -1152,9 +1152,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015BB RID: 5563
-		// (get) Token: 0x0600B458 RID: 46168 RVA: 0x00431193 File Offset: 0x0042F393
-		// (set) Token: 0x0600B459 RID: 46169 RVA: 0x0043119B File Offset: 0x0042F39B
+		// Token: 0x170015C1 RID: 5569
+		// (get) Token: 0x0600B491 RID: 46225 RVA: 0x00433973 File Offset: 0x00431B73
+		// (set) Token: 0x0600B492 RID: 46226 RVA: 0x0043397B File Offset: 0x00431B7B
 		public DataItem<string> ReferenceItem
 		{
 			get
@@ -1167,9 +1167,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015BC RID: 5564
-		// (get) Token: 0x0600B45A RID: 46170 RVA: 0x004311A4 File Offset: 0x0042F3A4
-		// (set) Token: 0x0600B45B RID: 46171 RVA: 0x004311AC File Offset: 0x0042F3AC
+		// Token: 0x170015C2 RID: 5570
+		// (get) Token: 0x0600B493 RID: 46227 RVA: 0x00433984 File Offset: 0x00431B84
+		// (set) Token: 0x0600B494 RID: 46228 RVA: 0x0043398C File Offset: 0x00431B8C
 		public DataItem<string> Mesh
 		{
 			get
@@ -1182,9 +1182,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015BD RID: 5565
-		// (get) Token: 0x0600B45C RID: 46172 RVA: 0x004311B5 File Offset: 0x0042F3B5
-		// (set) Token: 0x0600B45D RID: 46173 RVA: 0x004311BD File Offset: 0x0042F3BD
+		// Token: 0x170015C3 RID: 5571
+		// (get) Token: 0x0600B495 RID: 46229 RVA: 0x00433995 File Offset: 0x00431B95
+		// (set) Token: 0x0600B496 RID: 46230 RVA: 0x0043399D File Offset: 0x00431B9D
 		public DataItem<int> ActionIdx
 		{
 			get
@@ -1197,9 +1197,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015BE RID: 5566
-		// (get) Token: 0x0600B45E RID: 46174 RVA: 0x004311C6 File Offset: 0x0042F3C6
-		// (set) Token: 0x0600B45F RID: 46175 RVA: 0x004311CE File Offset: 0x0042F3CE
+		// Token: 0x170015C4 RID: 5572
+		// (get) Token: 0x0600B497 RID: 46231 RVA: 0x004339A6 File Offset: 0x00431BA6
+		// (set) Token: 0x0600B498 RID: 46232 RVA: 0x004339AE File Offset: 0x00431BAE
 		public DataItem<string> Title
 		{
 			get
@@ -1212,9 +1212,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015BF RID: 5567
-		// (get) Token: 0x0600B460 RID: 46176 RVA: 0x004311D7 File Offset: 0x0042F3D7
-		// (set) Token: 0x0600B461 RID: 46177 RVA: 0x004311DF File Offset: 0x0042F3DF
+		// Token: 0x170015C5 RID: 5573
+		// (get) Token: 0x0600B499 RID: 46233 RVA: 0x004339B7 File Offset: 0x00431BB7
+		// (set) Token: 0x0600B49A RID: 46234 RVA: 0x004339BF File Offset: 0x00431BBF
 		public DataItem<string> Description
 		{
 			get
@@ -1227,9 +1227,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015C0 RID: 5568
-		// (get) Token: 0x0600B462 RID: 46178 RVA: 0x004311E8 File Offset: 0x0042F3E8
-		// (set) Token: 0x0600B463 RID: 46179 RVA: 0x004311F0 File Offset: 0x0042F3F0
+		// Token: 0x170015C6 RID: 5574
+		// (get) Token: 0x0600B49B RID: 46235 RVA: 0x004339C8 File Offset: 0x00431BC8
+		// (set) Token: 0x0600B49C RID: 46236 RVA: 0x004339D0 File Offset: 0x00431BD0
 		public DataItem<string> RecipesToLearn
 		{
 			get
@@ -1242,9 +1242,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015C1 RID: 5569
-		// (get) Token: 0x0600B464 RID: 46180 RVA: 0x004311F9 File Offset: 0x0042F3F9
-		// (set) Token: 0x0600B465 RID: 46181 RVA: 0x00431201 File Offset: 0x0042F401
+		// Token: 0x170015C7 RID: 5575
+		// (get) Token: 0x0600B49D RID: 46237 RVA: 0x004339D9 File Offset: 0x00431BD9
+		// (set) Token: 0x0600B49E RID: 46238 RVA: 0x004339E1 File Offset: 0x00431BE1
 		public DataItem<string> InstantiateOnLoad
 		{
 			get
@@ -1257,9 +1257,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015C2 RID: 5570
-		// (get) Token: 0x0600B466 RID: 46182 RVA: 0x0043120A File Offset: 0x0042F40A
-		// (set) Token: 0x0600B467 RID: 46183 RVA: 0x00431212 File Offset: 0x0042F412
+		// Token: 0x170015C8 RID: 5576
+		// (get) Token: 0x0600B49F RID: 46239 RVA: 0x004339EA File Offset: 0x00431BEA
+		// (set) Token: 0x0600B4A0 RID: 46240 RVA: 0x004339F2 File Offset: 0x00431BF2
 		public DataItem<string> SoundDraw
 		{
 			get
@@ -1272,9 +1272,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015C3 RID: 5571
-		// (get) Token: 0x0600B468 RID: 46184 RVA: 0x0043121B File Offset: 0x0042F41B
-		// (set) Token: 0x0600B469 RID: 46185 RVA: 0x00431223 File Offset: 0x0042F423
+		// Token: 0x170015C9 RID: 5577
+		// (get) Token: 0x0600B4A1 RID: 46241 RVA: 0x004339FB File Offset: 0x00431BFB
+		// (set) Token: 0x0600B4A2 RID: 46242 RVA: 0x00433A03 File Offset: 0x00431C03
 		public DataItem<DamageBonusData> DamageBonus
 		{
 			get
@@ -1287,9 +1287,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x170015C4 RID: 5572
-		// (get) Token: 0x0600B46A RID: 46186 RVA: 0x0043122C File Offset: 0x0042F42C
-		// (set) Token: 0x0600B46B RID: 46187 RVA: 0x00431234 File Offset: 0x0042F434
+		// Token: 0x170015CA RID: 5578
+		// (get) Token: 0x0600B4A3 RID: 46243 RVA: 0x00433A0C File Offset: 0x00431C0C
+		// (set) Token: 0x0600B4A4 RID: 46244 RVA: 0x00433A14 File Offset: 0x00431C14
 		public DataItem<ExplosionData> Explosion
 		{
 			get
@@ -1302,7 +1302,7 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x0600B46C RID: 46188 RVA: 0x00431240 File Offset: 0x0042F440
+		// Token: 0x0600B4A5 RID: 46245 RVA: 0x00433A20 File Offset: 0x00431C20
 		public List<IDataItem> GetDisplayValues(bool _recursive = true)
 		{
 			List<IDataItem> list = new List<IDataItem>();
@@ -1317,354 +1317,354 @@ namespace XMLData.Item
 			return list;
 		}
 
-		// Token: 0x040086E8 RID: 34536
+		// Token: 0x0400870C RID: 34572
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pDelay;
 
-		// Token: 0x040086E9 RID: 34537
+		// Token: 0x0400870D RID: 34573
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pRange;
 
-		// Token: 0x040086EA RID: 34538
+		// Token: 0x0400870E RID: 34574
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pSoundStart;
 
-		// Token: 0x040086EB RID: 34539
+		// Token: 0x0400870F RID: 34575
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pSoundRepeat;
 
-		// Token: 0x040086EC RID: 34540
+		// Token: 0x04008710 RID: 34576
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pSoundEnd;
 
-		// Token: 0x040086ED RID: 34541
+		// Token: 0x04008711 RID: 34577
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pSoundEmpty;
 
-		// Token: 0x040086EE RID: 34542
+		// Token: 0x04008712 RID: 34578
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pSoundReload;
 
-		// Token: 0x040086EF RID: 34543
+		// Token: 0x04008713 RID: 34579
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pSoundWarning;
 
-		// Token: 0x040086F0 RID: 34544
+		// Token: 0x04008714 RID: 34580
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pStaminaUsage;
 
-		// Token: 0x040086F1 RID: 34545
+		// Token: 0x04008715 RID: 34581
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pUseTime;
 
-		// Token: 0x040086F2 RID: 34546
+		// Token: 0x04008716 RID: 34582
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pFocusedBlockname1;
 
-		// Token: 0x040086F3 RID: 34547
+		// Token: 0x04008717 RID: 34583
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pFocusedBlockname2;
 
-		// Token: 0x040086F4 RID: 34548
+		// Token: 0x04008718 RID: 34584
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pFocusedBlockname3;
 
-		// Token: 0x040086F5 RID: 34549
+		// Token: 0x04008719 RID: 34585
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pFocusedBlockname4;
 
-		// Token: 0x040086F6 RID: 34550
+		// Token: 0x0400871A RID: 34586
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pFocusedBlockname5;
 
-		// Token: 0x040086F7 RID: 34551
+		// Token: 0x0400871B RID: 34587
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pFocusedBlockname6;
 
-		// Token: 0x040086F8 RID: 34552
+		// Token: 0x0400871C RID: 34588
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pFocusedBlockname7;
 
-		// Token: 0x040086F9 RID: 34553
+		// Token: 0x0400871D RID: 34589
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pFocusedBlockname8;
 
-		// Token: 0x040086FA RID: 34554
+		// Token: 0x0400871E RID: 34590
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pFocusedBlockname9;
 
-		// Token: 0x040086FB RID: 34555
+		// Token: 0x0400871F RID: 34591
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pChangeItemTo;
 
-		// Token: 0x040086FC RID: 34556
+		// Token: 0x04008720 RID: 34592
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pChangeBlockTo;
 
-		// Token: 0x040086FD RID: 34557
+		// Token: 0x04008721 RID: 34593
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pDoBlockAction;
 
-		// Token: 0x040086FE RID: 34558
+		// Token: 0x04008722 RID: 34594
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pGainHealth;
 
-		// Token: 0x040086FF RID: 34559
+		// Token: 0x04008723 RID: 34595
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pGainFood;
 
-		// Token: 0x04008700 RID: 34560
+		// Token: 0x04008724 RID: 34596
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pGainWater;
 
-		// Token: 0x04008701 RID: 34561
+		// Token: 0x04008725 RID: 34597
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pGainStamina;
 
-		// Token: 0x04008702 RID: 34562
+		// Token: 0x04008726 RID: 34598
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pGainSickness;
 
-		// Token: 0x04008703 RID: 34563
+		// Token: 0x04008727 RID: 34599
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pGainWellness;
 
-		// Token: 0x04008704 RID: 34564
+		// Token: 0x04008728 RID: 34600
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pBuff;
 
-		// Token: 0x04008705 RID: 34565
+		// Token: 0x04008729 RID: 34601
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pBuffChance;
 
-		// Token: 0x04008706 RID: 34566
+		// Token: 0x0400872A RID: 34602
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pDebuff;
 
-		// Token: 0x04008707 RID: 34567
+		// Token: 0x0400872B RID: 34603
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pCreateItem;
 
-		// Token: 0x04008708 RID: 34568
+		// Token: 0x0400872C RID: 34604
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<int> pConditionRaycastBlock;
 
-		// Token: 0x04008709 RID: 34569
+		// Token: 0x0400872D RID: 34605
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<int> pGainGas;
 
-		// Token: 0x0400870A RID: 34570
+		// Token: 0x0400872E RID: 34606
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<bool> pConsume;
 
-		// Token: 0x0400870B RID: 34571
+		// Token: 0x0400872F RID: 34607
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pBlockname;
 
-		// Token: 0x0400870C RID: 34572
+		// Token: 0x04008730 RID: 34608
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pThrowStrengthDefault;
 
-		// Token: 0x0400870D RID: 34573
+		// Token: 0x04008731 RID: 34609
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pThrowStrengthMax;
 
-		// Token: 0x0400870E RID: 34574
+		// Token: 0x04008732 RID: 34610
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pMaxStrainTime;
 
-		// Token: 0x0400870F RID: 34575
+		// Token: 0x04008733 RID: 34611
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<int> pMagazineSize;
 
-		// Token: 0x04008710 RID: 34576
+		// Token: 0x04008734 RID: 34612
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pMagazineItem;
 
-		// Token: 0x04008711 RID: 34577
+		// Token: 0x04008735 RID: 34613
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pReloadTime;
 
-		// Token: 0x04008712 RID: 34578
+		// Token: 0x04008736 RID: 34614
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pBulletIcon;
 
-		// Token: 0x04008713 RID: 34579
+		// Token: 0x04008737 RID: 34615
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<int> pRaysPerShot;
 
-		// Token: 0x04008714 RID: 34580
+		// Token: 0x04008738 RID: 34616
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pRaysSpread;
 
-		// Token: 0x04008715 RID: 34581
+		// Token: 0x04008739 RID: 34617
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pSphere;
 
-		// Token: 0x04008716 RID: 34582
+		// Token: 0x0400873A RID: 34618
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<int> pCrosshairMinDistance;
 
-		// Token: 0x04008717 RID: 34583
+		// Token: 0x0400873B RID: 34619
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<int> pCrosshairMaxDistance;
 
-		// Token: 0x04008718 RID: 34584
+		// Token: 0x0400873C RID: 34620
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<int> pDamageEntity;
 
-		// Token: 0x04008719 RID: 34585
+		// Token: 0x0400873D RID: 34621
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pDamageBlock;
 
-		// Token: 0x0400871A RID: 34586
+		// Token: 0x0400873E RID: 34622
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pParticlesMuzzleFire;
 
-		// Token: 0x0400871B RID: 34587
+		// Token: 0x0400873F RID: 34623
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pParticlesMuzzleSmoke;
 
-		// Token: 0x0400871C RID: 34588
+		// Token: 0x04008740 RID: 34624
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pBlockRange;
 
-		// Token: 0x0400871D RID: 34589
+		// Token: 0x04008741 RID: 34625
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<bool> pAutoFire;
 
-		// Token: 0x0400871E RID: 34590
+		// Token: 0x04008742 RID: 34626
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pHordeMeterRate;
 
-		// Token: 0x0400871F RID: 34591
+		// Token: 0x04008743 RID: 34627
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pHordeMeterDistance;
 
-		// Token: 0x04008720 RID: 34592
+		// Token: 0x04008744 RID: 34628
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pHitmaskOverride;
 
-		// Token: 0x04008721 RID: 34593
+		// Token: 0x04008745 RID: 34629
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<bool> pSingleMagazineUsage;
 
-		// Token: 0x04008722 RID: 34594
+		// Token: 0x04008746 RID: 34630
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pBulletMaterial;
 
-		// Token: 0x04008723 RID: 34595
+		// Token: 0x04008747 RID: 34631
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<bool> pInfiniteAmmo;
 
-		// Token: 0x04008724 RID: 34596
+		// Token: 0x04008748 RID: 34632
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pZoomMaxOut;
 
-		// Token: 0x04008725 RID: 34597
+		// Token: 0x04008749 RID: 34633
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pZoomMaxIn;
 
-		// Token: 0x04008726 RID: 34598
+		// Token: 0x0400874A RID: 34634
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pZoomOverlay;
 
-		// Token: 0x04008727 RID: 34599
+		// Token: 0x0400874B RID: 34635
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<int> pVelocity;
 
-		// Token: 0x04008728 RID: 34600
+		// Token: 0x0400874C RID: 34636
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pFlyTime;
 
-		// Token: 0x04008729 RID: 34601
+		// Token: 0x0400874D RID: 34637
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pLifeTime;
 
-		// Token: 0x0400872A RID: 34602
+		// Token: 0x0400874E RID: 34638
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<float> pCollisionRadius;
 
-		// Token: 0x0400872B RID: 34603
+		// Token: 0x0400874F RID: 34639
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<int> pProjectileInitialVelocity;
 
-		// Token: 0x0400872C RID: 34604
+		// Token: 0x04008750 RID: 34640
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pFertileblock;
 
-		// Token: 0x0400872D RID: 34605
+		// Token: 0x04008751 RID: 34641
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pAdjacentblock;
 
-		// Token: 0x0400872E RID: 34606
+		// Token: 0x04008752 RID: 34642
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<int> pRepairAmount;
 
-		// Token: 0x0400872F RID: 34607
+		// Token: 0x04008753 RID: 34643
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<int> pUpgradeHitOffset;
 
-		// Token: 0x04008730 RID: 34608
+		// Token: 0x04008754 RID: 34644
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pAllowedUpgradeItems;
 
-		// Token: 0x04008731 RID: 34609
+		// Token: 0x04008755 RID: 34645
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pRestrictedUpgradeItems;
 
-		// Token: 0x04008732 RID: 34610
+		// Token: 0x04008756 RID: 34646
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pUpgradeActionSound;
 
-		// Token: 0x04008733 RID: 34611
+		// Token: 0x04008757 RID: 34647
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pRepairActionSound;
 
-		// Token: 0x04008734 RID: 34612
+		// Token: 0x04008758 RID: 34648
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pReferenceItem;
 
-		// Token: 0x04008735 RID: 34613
+		// Token: 0x04008759 RID: 34649
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pMesh;
 
-		// Token: 0x04008736 RID: 34614
+		// Token: 0x0400875A RID: 34650
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<int> pActionIdx;
 
-		// Token: 0x04008737 RID: 34615
+		// Token: 0x0400875B RID: 34651
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pTitle;
 
-		// Token: 0x04008738 RID: 34616
+		// Token: 0x0400875C RID: 34652
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pDescription;
 
-		// Token: 0x04008739 RID: 34617
+		// Token: 0x0400875D RID: 34653
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pRecipesToLearn;
 
-		// Token: 0x0400873A RID: 34618
+		// Token: 0x0400875E RID: 34654
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pInstantiateOnLoad;
 
-		// Token: 0x0400873B RID: 34619
+		// Token: 0x0400875F RID: 34655
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<string> pSoundDraw;
 
-		// Token: 0x0400873C RID: 34620
+		// Token: 0x04008760 RID: 34656
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<DamageBonusData> pDamageBonus;
 
-		// Token: 0x0400873D RID: 34621
+		// Token: 0x04008761 RID: 34657
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<ExplosionData> pExplosion;
 
-		// Token: 0x02001675 RID: 5749
+		// Token: 0x0200167A RID: 5754
 		public static class Parser
 		{
-			// Token: 0x0600B46E RID: 46190 RVA: 0x004312A4 File Offset: 0x0042F4A4
+			// Token: 0x0600B4A7 RID: 46247 RVA: 0x00433A84 File Offset: 0x00431C84
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static DataItem<string> ParseItem(string _string, PositionXmlElement _elem)
 			{
@@ -1687,7 +1687,7 @@ namespace XMLData.Item
 				return new DataItem<string>(_string, text);
 			}
 
-			// Token: 0x0600B46F RID: 46191 RVA: 0x00431328 File Offset: 0x0042F528
+			// Token: 0x0600B4A8 RID: 46248 RVA: 0x00433B08 File Offset: 0x00431D08
 			public static ItemAction Parse(PositionXmlElement _elem, Dictionary<PositionXmlElement, DataItem<ItemClass>> _updateLater)
 			{
 				string text = (_elem.HasAttribute("class") ? _elem.GetAttribute("class") : "ItemAction");
@@ -3861,7 +3861,7 @@ namespace XMLData.Item
 				return itemAction;
 			}
 
-			// Token: 0x0400873E RID: 34622
+			// Token: 0x04008762 RID: 34658
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static Dictionary<string, Range<int>> knownAttributesMultiplicity = new Dictionary<string, Range<int>>
 			{

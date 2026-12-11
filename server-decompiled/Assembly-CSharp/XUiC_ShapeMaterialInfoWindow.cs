@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02001043 RID: 4163
+// Token: 0x02001045 RID: 4165
 [Preserve]
 public class XUiC_ShapeMaterialInfoWindow : XUiController
 {
-	// Token: 0x060082FB RID: 33531 RVA: 0x0031DA24 File Offset: 0x0031BC24
+	// Token: 0x06008321 RID: 33569 RVA: 0x0031F34C File Offset: 0x0031D54C
 	public override void Init()
 	{
 		base.Init();
@@ -27,21 +27,21 @@ public class XUiC_ShapeMaterialInfoWindow : XUiController
 		}
 	}
 
-	// Token: 0x060082FC RID: 33532 RVA: 0x0031DAA9 File Offset: 0x0031BCA9
+	// Token: 0x06008322 RID: 33570 RVA: 0x0031F3D1 File Offset: 0x0031D5D1
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnUpgrade_OnPress(XUiController _sender, int _mouseButton)
 	{
 		this.windowGroup.Controller.GetChildByType<XUiC_ShapesWindow>().UpgradeDowngradeShapes(this.blockData.UpgradeBlock);
 	}
 
-	// Token: 0x060082FD RID: 33533 RVA: 0x0031DACB File Offset: 0x0031BCCB
+	// Token: 0x06008323 RID: 33571 RVA: 0x0031F3F3 File Offset: 0x0031D5F3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnDowngrade_OnPress(XUiController _sender, int _mouseButton)
 	{
 		this.windowGroup.Controller.GetChildByType<XUiC_ShapesWindow>().UpgradeDowngradeShapes(this.blockData.DowngradeBlock);
 	}
 
-	// Token: 0x060082FE RID: 33534 RVA: 0x0030042C File Offset: 0x002FE62C
+	// Token: 0x06008324 RID: 33572 RVA: 0x00301C90 File Offset: 0x002FFE90
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -51,7 +51,7 @@ public class XUiC_ShapeMaterialInfoWindow : XUiController
 		}
 	}
 
-	// Token: 0x060082FF RID: 33535 RVA: 0x0031DAF0 File Offset: 0x0031BCF0
+	// Token: 0x06008325 RID: 33573 RVA: 0x0031F418 File Offset: 0x0031D618
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -88,7 +88,7 @@ public class XUiC_ShapeMaterialInfoWindow : XUiController
 		return true;
 	}
 
-	// Token: 0x06008300 RID: 33536 RVA: 0x0031DBE0 File Offset: 0x0031BDE0
+	// Token: 0x06008326 RID: 33574 RVA: 0x0031F508 File Offset: 0x0031D708
 	public void SetShape(Block _newBlockData)
 	{
 		this.backgroundTexture.IsVisible = false;
@@ -132,23 +132,23 @@ public class XUiC_ShapeMaterialInfoWindow : XUiController
 		base.RefreshBindings();
 	}
 
-	// Token: 0x0400611F RID: 24863
+	// Token: 0x04006134 RID: 24884
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Texture backgroundTexture;
 
-	// Token: 0x04006120 RID: 24864
+	// Token: 0x04006135 RID: 24885
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Block blockData;
 
-	// Token: 0x04006121 RID: 24865
+	// Token: 0x04006136 RID: 24886
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string materialName;
 
-	// Token: 0x04006122 RID: 24866
+	// Token: 0x04006137 RID: 24887
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string upgradeMaterial;
 
-	// Token: 0x04006123 RID: 24867
+	// Token: 0x04006138 RID: 24888
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string downgradeMaterial;
 }

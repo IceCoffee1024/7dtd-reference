@@ -3,12 +3,12 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E2D RID: 3629
+// Token: 0x02000E2F RID: 3631
 [Preserve]
 public class XUiC_MainMenuButtons : XUiController
 {
-	// Token: 0x17000C6D RID: 3181
-	// (get) Token: 0x06006E9D RID: 28317 RVA: 0x002B1B1C File Offset: 0x002AFD1C
+	// Token: 0x17000C6F RID: 3183
+	// (get) Token: 0x06006EC2 RID: 28354 RVA: 0x002B30C8 File Offset: 0x002B12C8
 	[XuiXmlBinding("online_mode")]
 	public bool OnlineMode
 	{
@@ -31,7 +31,7 @@ public class XUiC_MainMenuButtons : XUiController
 		}
 	}
 
-	// Token: 0x06006E9E RID: 28318 RVA: 0x002B1B6C File Offset: 0x002AFD6C
+	// Token: 0x06006EC3 RID: 28355 RVA: 0x002B3118 File Offset: 0x002B1318
 	public override void Init()
 	{
 		base.Init();
@@ -86,14 +86,14 @@ public class XUiC_MainMenuButtons : XUiController
 		}
 	}
 
-	// Token: 0x06006E9F RID: 28319 RVA: 0x002B1CEC File Offset: 0x002AFEEC
+	// Token: 0x06006EC4 RID: 28356 RVA: 0x002B3298 File Offset: 0x002B1498
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void NewsBoxOnNewsEntryClicked(NewsManager.NewsEntry _newsEntry)
 	{
 		this.btnNews_OnPressed(this, -1);
 	}
 
-	// Token: 0x06006EA0 RID: 28320 RVA: 0x002B1CF6 File Offset: 0x002AFEF6
+	// Token: 0x06006EC5 RID: 28357 RVA: 0x002B32A2 File Offset: 0x002B14A2
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnPlayGame_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -105,7 +105,7 @@ public class XUiC_MainMenuButtons : XUiController
 		XUiC_EulaWindow.Open(this.xui, false);
 	}
 
-	// Token: 0x06006EA1 RID: 28321 RVA: 0x002B1D27 File Offset: 0x002AFF27
+	// Token: 0x06006EC6 RID: 28358 RVA: 0x002B32D3 File Offset: 0x002B14D3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnConnectToServer_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -123,7 +123,7 @@ public class XUiC_MainMenuButtons : XUiController
 		}, -1f, false, null);
 	}
 
-	// Token: 0x06006EA2 RID: 28322 RVA: 0x002B1D58 File Offset: 0x002AFF58
+	// Token: 0x06006EC7 RID: 28359 RVA: 0x002B3304 File Offset: 0x002B1504
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnEditingTools_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -136,7 +136,7 @@ public class XUiC_MainMenuButtons : XUiController
 		XUiC_EulaWindow.Open(this.xui, false);
 	}
 
-	// Token: 0x06006EA3 RID: 28323 RVA: 0x002B1DB0 File Offset: 0x002AFFB0
+	// Token: 0x06006EC8 RID: 28360 RVA: 0x002B335C File Offset: 0x002B155C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnRWG_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -148,7 +148,7 @@ public class XUiC_MainMenuButtons : XUiController
 		XUiC_WorldGenerationWindow.Open(this.xui, XUiC_MainMenu.ID);
 	}
 
-	// Token: 0x06006EA4 RID: 28324 RVA: 0x002B1DD6 File Offset: 0x002AFFD6
+	// Token: 0x06006EC9 RID: 28361 RVA: 0x002B3382 File Offset: 0x002B1582
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnOptions_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -156,7 +156,7 @@ public class XUiC_MainMenuButtons : XUiController
 		this.xui.playerUI.windowManager.Open(XUiC_OptionsMenuNew.ParentSelector.WindowGroup, false);
 	}
 
-	// Token: 0x06006EA5 RID: 28325 RVA: 0x002B1E14 File Offset: 0x002B0014
+	// Token: 0x06006ECA RID: 28362 RVA: 0x002B33C0 File Offset: 0x002B15C0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnCredits_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -164,7 +164,7 @@ public class XUiC_MainMenuButtons : XUiController
 		this.xui.playerUI.windowManager.Open(XUiC_Credits.ID, true);
 	}
 
-	// Token: 0x06006EA6 RID: 28326 RVA: 0x002B1E4D File Offset: 0x002B004D
+	// Token: 0x06006ECB RID: 28363 RVA: 0x002B33F9 File Offset: 0x002B15F9
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnNews_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -172,7 +172,7 @@ public class XUiC_MainMenuButtons : XUiController
 		XUiC_NewsScreen.Open(this.xui);
 	}
 
-	// Token: 0x06006EA7 RID: 28327 RVA: 0x002B1E76 File Offset: 0x002B0076
+	// Token: 0x06006ECC RID: 28364 RVA: 0x002B3422 File Offset: 0x002B1622
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnDlc_OnPressed(XUiController _sender, int _mouseButton)
 	{
@@ -180,14 +180,14 @@ public class XUiC_MainMenuButtons : XUiController
 		this.xui.playerUI.windowManager.Open(XUiC_DlcWindowNew.ID, true);
 	}
 
-	// Token: 0x06006EA8 RID: 28328 RVA: 0x0007EBCB File Offset: 0x0007CDCB
+	// Token: 0x06006ECD RID: 28365 RVA: 0x0007ECBF File Offset: 0x0007CEBF
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void btnQuit_OnPressed(XUiController _sender, int _mouseButton)
 	{
 		Application.Quit();
 	}
 
-	// Token: 0x06006EA9 RID: 28329 RVA: 0x002B1EB0 File Offset: 0x002B00B0
+	// Token: 0x06006ECE RID: 28366 RVA: 0x002B345C File Offset: 0x002B165C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CheckProfile(string _windowToOpen)
 	{
@@ -203,7 +203,7 @@ public class XUiC_MainMenuButtons : XUiController
 		this.xui.playerUI.windowManager.Open(_windowToOpen, true);
 	}
 
-	// Token: 0x06006EAA RID: 28330 RVA: 0x002B1F2D File Offset: 0x002B012D
+	// Token: 0x06006ECF RID: 28367 RVA: 0x002B34D9 File Offset: 0x002B16D9
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -214,7 +214,7 @@ public class XUiC_MainMenuButtons : XUiController
 		}
 	}
 
-	// Token: 0x06006EAB RID: 28331 RVA: 0x002B1F4A File Offset: 0x002B014A
+	// Token: 0x06006ED0 RID: 28368 RVA: 0x002B34F6 File Offset: 0x002B16F6
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool TryGoToPlayGameWindow(string name)
 	{
@@ -227,7 +227,7 @@ public class XUiC_MainMenuButtons : XUiController
 		return true;
 	}
 
-	// Token: 0x06006EAC RID: 28332 RVA: 0x002B1F80 File Offset: 0x002B0180
+	// Token: 0x06006ED1 RID: 28369 RVA: 0x002B352C File Offset: 0x002B172C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DoLoadSaveGameAutomation()
 	{
@@ -258,7 +258,7 @@ public class XUiC_MainMenuButtons : XUiController
 		}
 	}
 
-	// Token: 0x04005459 RID: 21593
+	// Token: 0x0400546E RID: 21614
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_Button btnPlayGame;
 }

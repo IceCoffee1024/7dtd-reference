@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <ProjectGuid>{A5BAC4D5-1B96-4E46-9051-E9727E2E9E3F}</ProjectGuid>
+    <ProjectGuid>{7E0F7A15-DD94-4E17-8479-B78C031D2A98}</ProjectGuid>
     <OutputType>Library</OutputType>
     <RootNamespace>0Harmony</RootNamespace>
     <AssemblyName>0Harmony</AssemblyName>

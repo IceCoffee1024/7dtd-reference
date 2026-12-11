@@ -2,22 +2,22 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x0200106F RID: 4207
+// Token: 0x02001071 RID: 4209
 [Preserve]
 public class XUiC_SignStackGrid : XUiController
 {
-	// Token: 0x17000FAC RID: 4012
-	// (get) Token: 0x06008529 RID: 34089 RVA: 0x0032C7D4 File Offset: 0x0032A9D4
-	// (set) Token: 0x0600852A RID: 34090 RVA: 0x0032C7DC File Offset: 0x0032A9DC
+	// Token: 0x17000FAF RID: 4015
+	// (get) Token: 0x0600854F RID: 34127 RVA: 0x0032E0FC File Offset: 0x0032C2FC
+	// (set) Token: 0x06008550 RID: 34128 RVA: 0x0032E104 File Offset: 0x0032C304
 	public int Length
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x17000FAD RID: 4013
-	// (get) Token: 0x0600852B RID: 34091 RVA: 0x0032C7E5 File Offset: 0x0032A9E5
-	// (set) Token: 0x0600852C RID: 34092 RVA: 0x0032C7ED File Offset: 0x0032A9ED
+	// Token: 0x17000FB0 RID: 4016
+	// (get) Token: 0x06008551 RID: 34129 RVA: 0x0032E10D File Offset: 0x0032C30D
+	// (set) Token: 0x06008552 RID: 34130 RVA: 0x0032E115 File Offset: 0x0032C315
 	public int Page
 	{
 		get
@@ -31,7 +31,7 @@ public class XUiC_SignStackGrid : XUiController
 		}
 	}
 
-	// Token: 0x0600852D RID: 34093 RVA: 0x0032C7FD File Offset: 0x0032A9FD
+	// Token: 0x06008553 RID: 34131 RVA: 0x0032E125 File Offset: 0x0032C325
 	public override void Init()
 	{
 		base.Init();
@@ -40,7 +40,7 @@ public class XUiC_SignStackGrid : XUiController
 		this.IsDirty = false;
 	}
 
-	// Token: 0x0600852E RID: 34094 RVA: 0x0032C828 File Offset: 0x0032AA28
+	// Token: 0x06008554 RID: 34132 RVA: 0x0032E150 File Offset: 0x0032C350
 	public void SetSignIds(List<GlobalSignId> signIdList, GlobalSignId newSelectedId)
 	{
 		this.xui.GetChildByType<XUiC_SignGalleryWindow>();
@@ -75,7 +75,7 @@ public class XUiC_SignStackGrid : XUiController
 		this.IsDirty = false;
 	}
 
-	// Token: 0x0600852F RID: 34095 RVA: 0x003012C2 File Offset: 0x002FF4C2
+	// Token: 0x06008555 RID: 34133 RVA: 0x00302B26 File Offset: 0x00300D26
 	public override void OnOpen()
 	{
 		if (base.ViewComponent != null && !base.ViewComponent.IsVisible)
@@ -84,7 +84,7 @@ public class XUiC_SignStackGrid : XUiController
 		}
 	}
 
-	// Token: 0x06008530 RID: 34096 RVA: 0x002EE8C1 File Offset: 0x002ECAC1
+	// Token: 0x06008556 RID: 34134 RVA: 0x002EFFC9 File Offset: 0x002EE1C9
 	public override void OnClose()
 	{
 		if (base.ViewComponent != null && base.ViewComponent.IsVisible)
@@ -93,7 +93,7 @@ public class XUiC_SignStackGrid : XUiController
 		}
 	}
 
-	// Token: 0x06008531 RID: 34097 RVA: 0x0032C8DF File Offset: 0x0032AADF
+	// Token: 0x06008557 RID: 34135 RVA: 0x0032E207 File Offset: 0x0032C407
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -104,27 +104,27 @@ public class XUiC_SignStackGrid : XUiController
 		}
 	}
 
-	// Token: 0x040062CC RID: 25292
+	// Token: 0x040062E1 RID: 25313
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int curPageIdx;
 
-	// Token: 0x040062CD RID: 25293
+	// Token: 0x040062E2 RID: 25314
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int numPages;
 
-	// Token: 0x040062CE RID: 25294
+	// Token: 0x040062E3 RID: 25315
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int page;
 
-	// Token: 0x040062CF RID: 25295
+	// Token: 0x040062E4 RID: 25316
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiC_SignStack[] signStackControllers;
 
-	// Token: 0x040062D0 RID: 25296
+	// Token: 0x040062E5 RID: 25317
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GlobalSignId selectedId;
 
-	// Token: 0x040062D1 RID: 25297
+	// Token: 0x040062E6 RID: 25318
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<GlobalSignId> currentList;
 }

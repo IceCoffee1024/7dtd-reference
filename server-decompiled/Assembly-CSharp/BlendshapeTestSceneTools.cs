@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001566 RID: 5478
+// Token: 0x0200156B RID: 5483
 public class BlendshapeTestSceneTools : MonoBehaviour
 {
-	// Token: 0x0600AB61 RID: 43873 RVA: 0x003FF4D0 File Offset: 0x003FD6D0
+	// Token: 0x0600AB9A RID: 43930 RVA: 0x00401CB0 File Offset: 0x003FFEB0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
@@ -17,7 +17,7 @@ public class BlendshapeTestSceneTools : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AB62 RID: 43874 RVA: 0x003FF530 File Offset: 0x003FD730
+	// Token: 0x0600AB9B RID: 43931 RVA: 0x00401D10 File Offset: 0x003FFF10
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -51,46 +51,46 @@ public class BlendshapeTestSceneTools : MonoBehaviour
 		Input.GetKeyUp(KeyCode.E);
 	}
 
-	// Token: 0x04007F50 RID: 32592
+	// Token: 0x04007F74 RID: 32628
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Animator myAnim;
 
-	// Token: 0x04007F51 RID: 32593
+	// Token: 0x04007F75 RID: 32629
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public AudioSource myAudio;
 
-	// Token: 0x04007F52 RID: 32594
+	// Token: 0x04007F76 RID: 32630
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int layerIndex;
 
-	// Token: 0x04007F53 RID: 32595
+	// Token: 0x04007F77 RID: 32631
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int maxLayers;
 
-	// Token: 0x04007F54 RID: 32596
+	// Token: 0x04007F78 RID: 32632
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float turnRate = 200f;
 
-	// Token: 0x04007F55 RID: 32597
+	// Token: 0x04007F79 RID: 32633
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float targetLayerWeight;
 
-	// Token: 0x04007F56 RID: 32598
+	// Token: 0x04007F7A RID: 32634
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float endLayerWeight;
 
-	// Token: 0x04007F57 RID: 32599
+	// Token: 0x04007F7B RID: 32635
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int currentAnim;
 
-	// Token: 0x04007F58 RID: 32600
+	// Token: 0x04007F7C RID: 32636
 	public AudioClip[] audioClips;
 }

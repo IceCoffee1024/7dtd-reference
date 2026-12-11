@@ -7,7 +7,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class TEFeatureCombine : TEFeatureAbs, IFeatureSavedInPrefab
 {
-	// Token: 0x06000B00 RID: 2816 RVA: 0x00046E1C File Offset: 0x0004501C
+	// Token: 0x06000B05 RID: 2821 RVA: 0x00046DB4 File Offset: 0x00044FB4
 	public override void Init(TileEntityComposite _parent, TileEntityFeatureData _featureData)
 	{
 		base.Init(_parent, _featureData);
@@ -17,21 +17,21 @@ public class TEFeatureCombine : TEFeatureAbs, IFeatureSavedInPrefab
 		props.ParseString(TEFeatureCombine.PropCombineCompleteSound, ref this.combineCompleteSound);
 	}
 
-	// Token: 0x06000B01 RID: 2817 RVA: 0x00046E69 File Offset: 0x00045069
+	// Token: 0x06000B06 RID: 2822 RVA: 0x00046E01 File Offset: 0x00045001
 	public override string GetActivationText(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityAlive _entityFocusing, string _activateHotkeyMarkup, string _focusedTileEntityName)
 	{
 		base.GetActivationText(_world, _blockPos, _blockValue, _entityFocusing, _activateHotkeyMarkup, _focusedTileEntityName);
 		return _blockValue.Block.GetLocalizedBlockName() + "\n" + Localization.Get("useWorkstation", false, null);
 	}
 
-	// Token: 0x06000B02 RID: 2818 RVA: 0x00046E9D File Offset: 0x0004509D
+	// Token: 0x06000B07 RID: 2823 RVA: 0x00046E35 File Offset: 0x00045035
 	public override void InitBlockActivationCommands(Action<BlockActivationCommand, TileEntityComposite.EBlockCommandOrder, TileEntityFeatureData> _addCallback)
 	{
 		base.InitBlockActivationCommands(_addCallback);
 		_addCallback(new BlockActivationCommand("Open", "campfire", false, false, null), TileEntityComposite.EBlockCommandOrder.Normal, base.FeatureData);
 	}
 
-	// Token: 0x06000B03 RID: 2819 RVA: 0x00046EC5 File Offset: 0x000450C5
+	// Token: 0x06000B08 RID: 2824 RVA: 0x00046E5D File Offset: 0x0004505D
 	public override bool AllowBlockActivationCommand(ITileEntityFeature _module, ReadOnlySpan<char> _commandName, WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityAlive _entityFocusing)
 	{
 		if (!base.AllowBlockActivationCommand(_module, _commandName, _world, _blockPos, _blockValue, _entityFocusing))
@@ -42,7 +42,7 @@ public class TEFeatureCombine : TEFeatureAbs, IFeatureSavedInPrefab
 		return true;
 	}
 
-	// Token: 0x06000B04 RID: 2820 RVA: 0x00046EE3 File Offset: 0x000450E3
+	// Token: 0x06000B09 RID: 2825 RVA: 0x00046E7B File Offset: 0x0004507B
 	public override bool OnBlockActivated(ReadOnlySpan<char> _commandName, WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityPlayerLocal _player)
 	{
 		base.OnBlockActivated(_commandName, _world, _blockPos, _blockValue, _player);
@@ -55,20 +55,20 @@ public class TEFeatureCombine : TEFeatureAbs, IFeatureSavedInPrefab
 		return false;
 	}
 
-	// Token: 0x06000B05 RID: 2821 RVA: 0x00046F18 File Offset: 0x00045118
+	// Token: 0x06000B0A RID: 2826 RVA: 0x00046EB0 File Offset: 0x000450B0
 	public override bool OnLockResponseLocal(bool _success, PooledBinaryReader _brServerContext, ushort _channel)
 	{
 		this.ShowUI(_success);
 		return true;
 	}
 
-	// Token: 0x06000B06 RID: 2822 RVA: 0x00046F24 File Offset: 0x00045124
+	// Token: 0x06000B0B RID: 2827 RVA: 0x00046EBC File Offset: 0x000450BC
 	public override void OnUnlockedServer(int _unlockingPlayerID, ushort _channel)
 	{
 		Manager.BroadcastPlayByLocalPlayer(base.ToWorldPos().ToVector3() + Vector3.one * 0.5f, this.closeSound);
 	}
 
-	// Token: 0x06000B07 RID: 2823 RVA: 0x00046F60 File Offset: 0x00045160
+	// Token: 0x06000B0C RID: 2828 RVA: 0x00046EF8 File Offset: 0x000450F8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ShowUI(bool _lockGranted)
 	{
@@ -83,13 +83,13 @@ public class TEFeatureCombine : TEFeatureAbs, IFeatureSavedInPrefab
 		Manager.BroadcastPlayByLocalPlayer(base.ToWorldPos().ToVector3() + Vector3.one * 0.5f, this.openSound);
 	}
 
-	// Token: 0x06000B08 RID: 2824 RVA: 0x00047004 File Offset: 0x00045204
+	// Token: 0x06000B0D RID: 2829 RVA: 0x00046F9C File Offset: 0x0004519C
 	public void HandlePlayComplete()
 	{
 		Manager.BroadcastPlayByLocalPlayer(base.ToWorldPos().ToVector3() + Vector3.one * 0.5f, this.combineCompleteSound);
 	}
 
-	// Token: 0x06000B09 RID: 2825 RVA: 0x00047040 File Offset: 0x00045240
+	// Token: 0x06000B0E RID: 2830 RVA: 0x00046FD8 File Offset: 0x000451D8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void CopyFromInternal(TileEntityComposite _other)
 	{
@@ -97,31 +97,31 @@ public class TEFeatureCombine : TEFeatureAbs, IFeatureSavedInPrefab
 		_other.TryGetSelfOrFeature<TEFeatureCombine>(out tefeatureCombine);
 	}
 
-	// Token: 0x04000A59 RID: 2649
+	// Token: 0x04000A5B RID: 2651
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int Version = 1;
 
-	// Token: 0x04000A5A RID: 2650
+	// Token: 0x04000A5C RID: 2652
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string PropOpenSound = "OpenSound";
 
-	// Token: 0x04000A5B RID: 2651
+	// Token: 0x04000A5D RID: 2653
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string PropCloseSound = "CloseSound";
 
-	// Token: 0x04000A5C RID: 2652
+	// Token: 0x04000A5E RID: 2654
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string PropCombineCompleteSound = "CombineCompleteSound";
 
-	// Token: 0x04000A5D RID: 2653
+	// Token: 0x04000A5F RID: 2655
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string openSound;
 
-	// Token: 0x04000A5E RID: 2654
+	// Token: 0x04000A60 RID: 2656
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string closeSound;
 
-	// Token: 0x04000A5F RID: 2655
+	// Token: 0x04000A61 RID: 2657
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string combineCompleteSound;
 }

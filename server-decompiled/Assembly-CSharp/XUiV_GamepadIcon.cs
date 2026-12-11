@@ -3,18 +3,18 @@ using GUI_2;
 using InControl;
 using Platform;
 
-// Token: 0x0200117D RID: 4477
+// Token: 0x02001180 RID: 4480
 public class XUiV_GamepadIcon : XUiV_Sprite
 {
-	// Token: 0x06008DD9 RID: 36313 RVA: 0x0035CF82 File Offset: 0x0035B182
+	// Token: 0x06008E02 RID: 36354 RVA: 0x0035EA5A File Offset: 0x0035CC5A
 	public XUiV_GamepadIcon(XUi _xui, string _id)
 		: base(_xui, _id)
 	{
 	}
 
-	// Token: 0x170010D9 RID: 4313
-	// (get) Token: 0x06008DDA RID: 36314 RVA: 0x0035CF9C File Offset: 0x0035B19C
-	// (set) Token: 0x06008DDB RID: 36315 RVA: 0x0035CFC4 File Offset: 0x0035B1C4
+	// Token: 0x170010DC RID: 4316
+	// (get) Token: 0x06008E03 RID: 36355 RVA: 0x0035EA74 File Offset: 0x0035CC74
+	// (set) Token: 0x06008E04 RID: 36356 RVA: 0x0035EA9C File Offset: 0x0035CC9C
 	[XuiXmlAttribute("button", false)]
 	public UIUtils.ButtonIcon Button
 	{
@@ -39,9 +39,9 @@ public class XUiV_GamepadIcon : XUiV_Sprite
 		}
 	}
 
-	// Token: 0x170010DA RID: 4314
-	// (get) Token: 0x06008DDC RID: 36316 RVA: 0x0035D001 File Offset: 0x0035B201
-	// (set) Token: 0x06008DDD RID: 36317 RVA: 0x0035D009 File Offset: 0x0035B209
+	// Token: 0x170010DD RID: 4317
+	// (get) Token: 0x06008E05 RID: 36357 RVA: 0x0035EAD9 File Offset: 0x0035CCD9
+	// (set) Token: 0x06008E06 RID: 36358 RVA: 0x0035EAE1 File Offset: 0x0035CCE1
 	[XuiXmlAttribute("actionset", false)]
 	public XUiV_GamepadIcon.EActionSet ActionSet
 	{
@@ -60,9 +60,9 @@ public class XUiV_GamepadIcon : XUiV_Sprite
 		}
 	}
 
-	// Token: 0x170010DB RID: 4315
-	// (get) Token: 0x06008DDE RID: 36318 RVA: 0x0035D022 File Offset: 0x0035B222
-	// (set) Token: 0x06008DDF RID: 36319 RVA: 0x0035D02A File Offset: 0x0035B22A
+	// Token: 0x170010DE RID: 4318
+	// (get) Token: 0x06008E07 RID: 36359 RVA: 0x0035EAFA File Offset: 0x0035CCFA
+	// (set) Token: 0x06008E08 RID: 36360 RVA: 0x0035EB02 File Offset: 0x0035CD02
 	[XuiXmlAttribute("actionname", false)]
 	public string ActionName
 	{
@@ -81,9 +81,9 @@ public class XUiV_GamepadIcon : XUiV_Sprite
 		}
 	}
 
-	// Token: 0x170010DC RID: 4316
-	// (get) Token: 0x06008DE0 RID: 36320 RVA: 0x0035D048 File Offset: 0x0035B248
-	// (set) Token: 0x06008DE1 RID: 36321 RVA: 0x0035D050 File Offset: 0x0035B250
+	// Token: 0x170010DF RID: 4319
+	// (get) Token: 0x06008E09 RID: 36361 RVA: 0x0035EB20 File Offset: 0x0035CD20
+	// (set) Token: 0x06008E0A RID: 36362 RVA: 0x0035EB28 File Offset: 0x0035CD28
 	[XuiXmlAttribute("action", false)]
 	public PlayerAction Action
 	{
@@ -102,7 +102,7 @@ public class XUiV_GamepadIcon : XUiV_Sprite
 		}
 	}
 
-	// Token: 0x06008DE2 RID: 36322 RVA: 0x0035D06C File Offset: 0x0035B26C
+	// Token: 0x06008E0B RID: 36363 RVA: 0x0035EB44 File Offset: 0x0035CD44
 	public override void InitView()
 	{
 		base.UIAtlas = UIUtils.IconAtlas.Name;
@@ -111,7 +111,7 @@ public class XUiV_GamepadIcon : XUiV_Sprite
 		this.curInput = PlatformManager.NativePlatform.Input.CurrentInputStyle;
 	}
 
-	// Token: 0x06008DE3 RID: 36323 RVA: 0x0035D0BF File Offset: 0x0035B2BF
+	// Token: 0x06008E0C RID: 36364 RVA: 0x0035EB97 File Offset: 0x0035CD97
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnLastInputStyleChanged(PlayerInputManager.InputStyle _style)
 	{
@@ -119,7 +119,7 @@ public class XUiV_GamepadIcon : XUiV_Sprite
 		base.SetDirty();
 	}
 
-	// Token: 0x06008DE4 RID: 36324 RVA: 0x0035D0CE File Offset: 0x0035B2CE
+	// Token: 0x06008E0D RID: 36365 RVA: 0x0035EBA6 File Offset: 0x0035CDA6
 	public override void Cleanup()
 	{
 		base.Cleanup();
@@ -130,7 +130,7 @@ public class XUiV_GamepadIcon : XUiV_Sprite
 		}
 	}
 
-	// Token: 0x06008DE5 RID: 36325 RVA: 0x0035D104 File Offset: 0x0035B304
+	// Token: 0x06008E0E RID: 36366 RVA: 0x0035EBDC File Offset: 0x0035CDDC
 	public override void Update(float _dt)
 	{
 		if (this.curInput != this.lastInputStyle)
@@ -141,7 +141,7 @@ public class XUiV_GamepadIcon : XUiV_Sprite
 		base.Update(_dt);
 	}
 
-	// Token: 0x06008DE6 RID: 36326 RVA: 0x0035D130 File Offset: 0x0035B330
+	// Token: 0x06008E0F RID: 36367 RVA: 0x0035EC08 File Offset: 0x0035CE08
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void updateData()
 	{
@@ -181,49 +181,49 @@ public class XUiV_GamepadIcon : XUiV_Sprite
 		base.updateData();
 	}
 
-	// Token: 0x06008DE7 RID: 36327 RVA: 0x0035D225 File Offset: 0x0035B425
+	// Token: 0x06008E10 RID: 36368 RVA: 0x0035ECFD File Offset: 0x0035CEFD
 	public override void SetDefaults(XUiController _parent)
 	{
 		base.SetDefaults(_parent);
 		base.KeepSourceAspectRatio = true;
 	}
 
-	// Token: 0x0400687C RID: 26748
+	// Token: 0x04006892 RID: 26770
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PlayerInputManager.InputStyle lastInputStyle = PlayerInputManager.InputStyle.Count;
 
-	// Token: 0x0400687D RID: 26749
+	// Token: 0x04006893 RID: 26771
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PlayerInputManager.InputStyle curInput;
 
-	// Token: 0x0400687E RID: 26750
+	// Token: 0x04006894 RID: 26772
 	[PublicizedFrom(EAccessModifier.Private)]
 	public UIUtils.ButtonIcon? button;
 
-	// Token: 0x0400687F RID: 26751
+	// Token: 0x04006895 RID: 26773
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_GamepadIcon.EActionSet actionSet = XUiV_GamepadIcon.EActionSet.Gui;
 
-	// Token: 0x04006880 RID: 26752
+	// Token: 0x04006896 RID: 26774
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string actionName;
 
-	// Token: 0x04006881 RID: 26753
+	// Token: 0x04006897 RID: 26775
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PlayerAction action;
 
-	// Token: 0x0200117E RID: 4478
+	// Token: 0x02001181 RID: 4481
 	public enum EActionSet
 	{
-		// Token: 0x04006883 RID: 26755
+		// Token: 0x04006899 RID: 26777
 		Global,
-		// Token: 0x04006884 RID: 26756
+		// Token: 0x0400689A RID: 26778
 		Local,
-		// Token: 0x04006885 RID: 26757
+		// Token: 0x0400689B RID: 26779
 		Vehicle,
-		// Token: 0x04006886 RID: 26758
+		// Token: 0x0400689C RID: 26780
 		Gui,
-		// Token: 0x04006887 RID: 26759
+		// Token: 0x0400689D RID: 26781
 		Permanent
 	}
 }

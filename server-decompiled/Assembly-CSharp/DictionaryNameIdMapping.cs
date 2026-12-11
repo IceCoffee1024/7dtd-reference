@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x02001415 RID: 5141
+// Token: 0x0200141A RID: 5146
 public class DictionaryNameIdMapping
 {
-	// Token: 0x0600A0CD RID: 41165 RVA: 0x003C8FE0 File Offset: 0x003C71E0
+	// Token: 0x0600A106 RID: 41222 RVA: 0x003CB5D8 File Offset: 0x003C97D8
 	public int Add(string _name)
 	{
 		int num;
@@ -18,14 +18,14 @@ public class DictionaryNameIdMapping
 		return num;
 	}
 
-	// Token: 0x0600A0CE RID: 41166 RVA: 0x003C901F File Offset: 0x003C721F
+	// Token: 0x0600A107 RID: 41223 RVA: 0x003CB617 File Offset: 0x003C9817
 	public void Clear()
 	{
 		this.nextId = 0;
 		this.namesToIds.Clear();
 	}
 
-	// Token: 0x0600A0CF RID: 41167 RVA: 0x003C9034 File Offset: 0x003C7234
+	// Token: 0x0600A108 RID: 41224 RVA: 0x003CB62C File Offset: 0x003C982C
 	public int FindId(string _name)
 	{
 		int num;
@@ -33,14 +33,14 @@ public class DictionaryNameIdMapping
 		return num;
 	}
 
-	// Token: 0x040079AC RID: 31148
+	// Token: 0x040079D0 RID: 31184
 	public const int cIDNone = 0;
 
-	// Token: 0x040079AD RID: 31149
+	// Token: 0x040079D1 RID: 31185
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int nextId;
 
-	// Token: 0x040079AE RID: 31150
+	// Token: 0x040079D2 RID: 31186
 	[PublicizedFrom(EAccessModifier.Private)]
 	public CaseInsensitiveStringDictionary<int> namesToIds = new CaseInsensitiveStringDictionary<int>();
 }

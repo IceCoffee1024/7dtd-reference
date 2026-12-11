@@ -5,7 +5,7 @@ using UnityEngine;
 [ExecuteAlways]
 public class MicroSplatObject : MonoBehaviour
 {
-	// Token: 0x06000117 RID: 279 RVA: 0x0000C7F0 File Offset: 0x0000A9F0
+	// Token: 0x06000116 RID: 278 RVA: 0x0000C624 File Offset: 0x0000A824
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public long GetOverrideHash()
 	{
@@ -17,7 +17,7 @@ public class MicroSplatObject : MonoBehaviour
 		return num;
 	}
 
-	// Token: 0x06000118 RID: 280 RVA: 0x0000CA47 File Offset: 0x0000AC47
+	// Token: 0x06000117 RID: 279 RVA: 0x0000C87B File Offset: 0x0000AA7B
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void SetMap(Material m, string name, Texture2D tex)
 	{
@@ -27,7 +27,7 @@ public class MicroSplatObject : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06000119 RID: 281 RVA: 0x0000CA64 File Offset: 0x0000AC64
+	// Token: 0x06000118 RID: 280 RVA: 0x0000C898 File Offset: 0x0000AA98
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void ApplyMaps(Material m)
 	{
@@ -93,7 +93,7 @@ public class MicroSplatObject : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600011A RID: 282 RVA: 0x0000CD10 File Offset: 0x0000AF10
+	// Token: 0x06000119 RID: 281 RVA: 0x0000CB44 File Offset: 0x0000AD44
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void ApplyControlTextures(Texture2D[] controls, Material m)
 	{
@@ -107,7 +107,7 @@ public class MicroSplatObject : MonoBehaviour
 		m.SetTexture("_Control7", (controls.Length > 7) ? controls[7] : Texture2D.blackTexture);
 	}
 
-	// Token: 0x0600011B RID: 283 RVA: 0x0000CDF4 File Offset: 0x0000AFF4
+	// Token: 0x0600011A RID: 282 RVA: 0x0000CC28 File Offset: 0x0000AE28
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void SyncBlendMat(Vector3 size)
 	{
@@ -124,13 +124,13 @@ public class MicroSplatObject : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600011C RID: 284 RVA: 0x0000CEAC File Offset: 0x0000B0AC
+	// Token: 0x0600011B RID: 283 RVA: 0x0000CCE0 File Offset: 0x0000AEE0
 	public virtual Bounds GetBounds()
 	{
 		return default(Bounds);
 	}
 
-	// Token: 0x0600011D RID: 285 RVA: 0x0000CEC4 File Offset: 0x0000B0C4
+	// Token: 0x0600011C RID: 284 RVA: 0x0000CCF8 File Offset: 0x0000AEF8
 	public Material GetBlendMatInstance()
 	{
 		if (this.blendMat != null && this.terrainDesc != null)
@@ -149,7 +149,7 @@ public class MicroSplatObject : MonoBehaviour
 		return this.blendMatInstance;
 	}
 
-	// Token: 0x0600011E RID: 286 RVA: 0x0000CF70 File Offset: 0x0000B170
+	// Token: 0x0600011D RID: 285 RVA: 0x0000CDA4 File Offset: 0x0000AFA4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void ApplyBlendMap()
 	{
@@ -163,12 +163,12 @@ public class MicroSplatObject : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600011F RID: 287 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600011E RID: 286 RVA: 0x000027FC File Offset: 0x000009FC
 	public void RevisionFromMat()
 	{
 	}
 
-	// Token: 0x06000120 RID: 288 RVA: 0x0000CFCC File Offset: 0x0000B1CC
+	// Token: 0x0600011F RID: 287 RVA: 0x0000CE00 File Offset: 0x0000B000
 	public static void SyncAll()
 	{
 		MicroSplatTerrain.SyncAll();

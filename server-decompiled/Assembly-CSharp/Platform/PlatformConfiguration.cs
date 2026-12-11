@@ -5,12 +5,12 @@ using System.Text;
 
 namespace Platform
 {
-	// Token: 0x02001C32 RID: 7218
+	// Token: 0x02001C44 RID: 7236
 	public class PlatformConfiguration
 	{
-		// Token: 0x17001B26 RID: 6950
-		// (get) Token: 0x0600D66A RID: 54890 RVA: 0x004D0A01 File Offset: 0x004CEC01
-		// (set) Token: 0x0600D66B RID: 54891 RVA: 0x004D0A29 File Offset: 0x004CEC29
+		// Token: 0x17001B3C RID: 6972
+		// (get) Token: 0x0600D6DC RID: 55004 RVA: 0x004D3E89 File Offset: 0x004D2089
+		// (set) Token: 0x0600D6DD RID: 55005 RVA: 0x004D3EB2 File Offset: 0x004D20B2
 		public EPlatformIdentifier NativePlatform
 		{
 			get
@@ -28,9 +28,9 @@ namespace Platform
 			}
 		}
 
-		// Token: 0x17001B27 RID: 6951
-		// (get) Token: 0x0600D66C RID: 54892 RVA: 0x004D0A32 File Offset: 0x004CEC32
-		// (set) Token: 0x0600D66D RID: 54893 RVA: 0x004D0A5A File Offset: 0x004CEC5A
+		// Token: 0x17001B3D RID: 6973
+		// (get) Token: 0x0600D6DE RID: 55006 RVA: 0x004D3EBB File Offset: 0x004D20BB
+		// (set) Token: 0x0600D6DF RID: 55007 RVA: 0x004D3EE4 File Offset: 0x004D20E4
 		public EPlatformIdentifier CrossPlatform
 		{
 			get
@@ -48,7 +48,27 @@ namespace Platform
 			}
 		}
 
-		// Token: 0x0600D66E RID: 54894 RVA: 0x004D0A64 File Offset: 0x004CEC64
+		// Token: 0x17001B3E RID: 6974
+		// (get) Token: 0x0600D6E0 RID: 55008 RVA: 0x004D3EED File Offset: 0x004D20ED
+		// (set) Token: 0x0600D6E1 RID: 55009 RVA: 0x004D3F16 File Offset: 0x004D2116
+		public EPlatformIdentifier BackendPlatform
+		{
+			get
+			{
+				if (this.backendPlatform != EPlatformIdentifier.Count)
+				{
+					return this.backendPlatform;
+				}
+				Log.Warning(string.Format("[Platform] Platform config file has no valid entry for backend platform, defaulting to {0}", EPlatformIdentifier.None));
+				return EPlatformIdentifier.None;
+			}
+			set
+			{
+				this.backendPlatform = value;
+			}
+		}
+
+		// Token: 0x0600D6E2 RID: 55010 RVA: 0x004D3F20 File Offset: 0x004D2120
 		public bool ParsePlatform(string _platformGroup, string _value)
 		{
 			if (string.IsNullOrEmpty(_platformGroup))
@@ -86,6 +106,23 @@ namespace Platform
 				}
 				return true;
 			}
+			if (_platformGroup == "backendplatform")
+			{
+				EPlatformIdentifier eplatformIdentifier;
+				if (!PlatformManager.TryPlatformIdentifierFromString(_value, out eplatformIdentifier))
+				{
+					Log.Warning("[Platform] Can not parse backend platform name '" + _value + "'");
+				}
+				else if (!eplatformIdentifier.IsBackend())
+				{
+					Log.Warning("[Platform] Unsupported platform for backend operations '" + _value + "'");
+				}
+				else
+				{
+					this.backendPlatform = eplatformIdentifier;
+				}
+				return true;
+			}
 			if (!(_platformGroup == "serverplatforms"))
 			{
 				Log.Warning("[Platform] Unsupported platform group specifier '" + _platformGroup + "'");
@@ -116,7 +153,7 @@ namespace Platform
 			return true;
 		}
 
-		// Token: 0x0600D66F RID: 54895 RVA: 0x004D0BA4 File Offset: 0x004CEDA4
+		// Token: 0x0600D6E3 RID: 55011 RVA: 0x004D40BC File Offset: 0x004D22BC
 		public string WriteString()
 		{
 			StringBuilder stringBuilder = new StringBuilder();
@@ -124,6 +161,8 @@ namespace Platform
 			stringBuilder.AppendLine(PlatformManager.PlatformStringFromEnum(this.NativePlatform));
 			stringBuilder.Append("crossplatform=");
 			stringBuilder.AppendLine(PlatformManager.PlatformStringFromEnum(this.CrossPlatform));
+			stringBuilder.Append("backendplatform=");
+			stringBuilder.AppendLine(PlatformManager.PlatformStringFromEnum(this.BackendPlatform));
 			stringBuilder.Append("serverplatforms=");
 			foreach (EPlatformIdentifier eplatformIdentifier in this.ServerPlatforms)
 			{
@@ -134,7 +173,7 @@ namespace Platform
 			return stringBuilder.ToString();
 		}
 
-		// Token: 0x0600D670 RID: 54896 RVA: 0x004D0C64 File Offset: 0x004CEE64
+		// Token: 0x0600D6E4 RID: 55012 RVA: 0x004D419C File Offset: 0x004D239C
 		public void WriteFile(string _configFilename = null)
 		{
 			if (_configFilename == null)
@@ -145,7 +184,7 @@ namespace Platform
 			File.WriteAllText(_configFilename, text);
 		}
 
-		// Token: 0x0600D671 RID: 54897 RVA: 0x004D0C94 File Offset: 0x004CEE94
+		// Token: 0x0600D6E5 RID: 55013 RVA: 0x004D41CC File Offset: 0x004D23CC
 		public static bool ReadString(ref PlatformConfiguration _result, string _config)
 		{
 			if (_result == null)
@@ -159,7 +198,7 @@ namespace Platform
 			return true;
 		}
 
-		// Token: 0x0600D672 RID: 54898 RVA: 0x004D0CD8 File Offset: 0x004CEED8
+		// Token: 0x0600D6E6 RID: 55014 RVA: 0x004D4210 File Offset: 0x004D2410
 		public static bool ReadFile(ref PlatformConfiguration _result, string _configFilename = null)
 		{
 			if (_result == null)
@@ -181,7 +220,7 @@ namespace Platform
 			return true;
 		}
 
-		// Token: 0x0600D673 RID: 54899 RVA: 0x004D0D3C File Offset: 0x004CEF3C
+		// Token: 0x0600D6E7 RID: 55015 RVA: 0x004D4274 File Offset: 0x004D2474
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void Parse(ref PlatformConfiguration _result, TextReader _stream)
 		{
@@ -195,23 +234,31 @@ namespace Platform
 			}
 		}
 
-		// Token: 0x0400A302 RID: 41730
+		// Token: 0x0400A36E RID: 41838
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const EPlatformIdentifier defaultNativePlatform = EPlatformIdentifier.Local;
 
-		// Token: 0x0400A303 RID: 41731
+		// Token: 0x0400A36F RID: 41839
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const EPlatformIdentifier defaultCrossPlatform = EPlatformIdentifier.None;
 
-		// Token: 0x0400A304 RID: 41732
+		// Token: 0x0400A370 RID: 41840
+		[PublicizedFrom(EAccessModifier.Private)]
+		public const EPlatformIdentifier defaultBackendPlatform = EPlatformIdentifier.None;
+
+		// Token: 0x0400A371 RID: 41841
 		[PublicizedFrom(EAccessModifier.Private)]
 		public EPlatformIdentifier nativePlatform = EPlatformIdentifier.Count;
 
-		// Token: 0x0400A305 RID: 41733
+		// Token: 0x0400A372 RID: 41842
 		[PublicizedFrom(EAccessModifier.Private)]
 		public EPlatformIdentifier crossPlatform = EPlatformIdentifier.Count;
 
-		// Token: 0x0400A306 RID: 41734
+		// Token: 0x0400A373 RID: 41843
+		[PublicizedFrom(EAccessModifier.Private)]
+		public EPlatformIdentifier backendPlatform = EPlatformIdentifier.Count;
+
+		// Token: 0x0400A374 RID: 41844
 		public readonly List<EPlatformIdentifier> ServerPlatforms = new List<EPlatformIdentifier>();
 	}
 }

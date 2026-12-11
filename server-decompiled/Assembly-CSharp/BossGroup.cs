@@ -4,11 +4,11 @@ using Audio;
 using GameEvent.SequenceActions;
 using UnityEngine;
 
-// Token: 0x0200053E RID: 1342
+// Token: 0x0200053D RID: 1341
 public class BossGroup
 {
-	// Token: 0x170004A3 RID: 1187
-	// (get) Token: 0x06002BE2 RID: 11234 RVA: 0x00115A38 File Offset: 0x00113C38
+	// Token: 0x170004A2 RID: 1186
+	// (get) Token: 0x06002BF3 RID: 11251 RVA: 0x00115BC4 File Offset: 0x00113DC4
 	public string GetBossNavClass
 	{
 		get
@@ -26,8 +26,8 @@ public class BossGroup
 		}
 	}
 
-	// Token: 0x170004A4 RID: 1188
-	// (get) Token: 0x06002BE3 RID: 11235 RVA: 0x00115A68 File Offset: 0x00113C68
+	// Token: 0x170004A3 RID: 1187
+	// (get) Token: 0x06002BF4 RID: 11252 RVA: 0x00115BF4 File Offset: 0x00113DF4
 	public string GetMinionNavClass
 	{
 		get
@@ -45,8 +45,8 @@ public class BossGroup
 		}
 	}
 
-	// Token: 0x170004A5 RID: 1189
-	// (get) Token: 0x06002BE4 RID: 11236 RVA: 0x00115A97 File Offset: 0x00113C97
+	// Token: 0x170004A4 RID: 1188
+	// (get) Token: 0x06002BF5 RID: 11253 RVA: 0x00115C23 File Offset: 0x00113E23
 	public int MinionCount
 	{
 		get
@@ -59,7 +59,7 @@ public class BossGroup
 		}
 	}
 
-	// Token: 0x06002BE5 RID: 11237 RVA: 0x00115AB0 File Offset: 0x00113CB0
+	// Token: 0x06002BF6 RID: 11254 RVA: 0x00115C3C File Offset: 0x00113E3C
 	public BossGroup(EntityPlayer target, EntityAlive boss, List<EntityAlive> minions, BossGroup.BossGroupTypes bossGroupType, string bossIcon)
 	{
 		this.CurrentGroupType = bossGroupType;
@@ -78,7 +78,7 @@ public class BossGroup
 		this.serverBounds.size = this.LeavingSize;
 	}
 
-	// Token: 0x06002BE6 RID: 11238 RVA: 0x00115BEC File Offset: 0x00113DEC
+	// Token: 0x06002BF7 RID: 11255 RVA: 0x00115D78 File Offset: 0x00113F78
 	public BossGroup(int bossGroupID, BossGroup.BossGroupTypes bossGroupType, int bossEntityID, List<int> minionIDs, string bossIcon)
 	{
 		this.CurrentGroupType = bossGroupType;
@@ -90,7 +90,7 @@ public class BossGroup
 		this.BossGroupID = bossGroupID;
 	}
 
-	// Token: 0x06002BE7 RID: 11239 RVA: 0x00115CAC File Offset: 0x00113EAC
+	// Token: 0x06002BF8 RID: 11256 RVA: 0x00115E38 File Offset: 0x00114038
 	public void Update(EntityPlayerLocal player)
 	{
 		float num = -1f;
@@ -162,19 +162,19 @@ public class BossGroup
 		this.bounds.size = (this.IsCurrent ? this.LeavingSize : this.EnteringSize);
 	}
 
-	// Token: 0x06002BE8 RID: 11240 RVA: 0x00115EAF File Offset: 0x001140AF
+	// Token: 0x06002BF9 RID: 11257 RVA: 0x0011603B File Offset: 0x0011423B
 	public bool IsPlayerWithinRange(EntityPlayer player)
 	{
 		return this.bounds.Contains(player.position);
 	}
 
-	// Token: 0x06002BE9 RID: 11241 RVA: 0x00115EC2 File Offset: 0x001140C2
+	// Token: 0x06002BFA RID: 11258 RVA: 0x0011604E File Offset: 0x0011424E
 	public bool IsPlayerWithinServerRange(EntityPlayer player)
 	{
 		return this.serverBounds.Contains(player.position);
 	}
 
-	// Token: 0x06002BEA RID: 11242 RVA: 0x00115ED8 File Offset: 0x001140D8
+	// Token: 0x06002BFB RID: 11259 RVA: 0x00116064 File Offset: 0x00114264
 	public void RemoveMinion(int entityID)
 	{
 		if (this.MinionEntityIDs != null)
@@ -193,7 +193,7 @@ public class BossGroup
 		}
 	}
 
-	// Token: 0x06002BEB RID: 11243 RVA: 0x00115F50 File Offset: 0x00114150
+	// Token: 0x06002BFC RID: 11260 RVA: 0x001160DC File Offset: 0x001142DC
 	public void AddNavObjects()
 	{
 		if (this.MinionEntities == null)
@@ -206,7 +206,7 @@ public class BossGroup
 		}
 		if (this.BossEntity != null)
 		{
-			this.BossEntity.Buffs.AddBuff("twitch_give_navobject", -1, true, false, -1f);
+			this.BossEntity.Buffs.AddBuff("twitch_give_navobject", -1, true, false, -1f, null);
 		}
 		if (this.MinionEntities != null)
 		{
@@ -214,13 +214,13 @@ public class BossGroup
 			{
 				if (this.MinionEntities[j] != null)
 				{
-					this.MinionEntities[j].Buffs.AddBuff("twitch_give_navobject", -1, true, false, -1f);
+					this.MinionEntities[j].Buffs.AddBuff("twitch_give_navobject", -1, true, false, -1f, null);
 				}
 			}
 		}
 	}
 
-	// Token: 0x06002BEC RID: 11244 RVA: 0x00116033 File Offset: 0x00114233
+	// Token: 0x06002BFD RID: 11261 RVA: 0x001161C1 File Offset: 0x001143C1
 	public void RequestStatRefresh()
 	{
 		if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsClient)
@@ -229,7 +229,7 @@ public class BossGroup
 		}
 	}
 
-	// Token: 0x06002BED RID: 11245 RVA: 0x00116060 File Offset: 0x00114260
+	// Token: 0x06002BFE RID: 11262 RVA: 0x001161EC File Offset: 0x001143EC
 	public void RefreshStats(int playerID)
 	{
 		if (this.MinionEntities == null)
@@ -257,7 +257,7 @@ public class BossGroup
 		}
 	}
 
-	// Token: 0x06002BEE RID: 11246 RVA: 0x00116174 File Offset: 0x00114374
+	// Token: 0x06002BFF RID: 11263 RVA: 0x00116300 File Offset: 0x00114500
 	public void RemoveNavObjects()
 	{
 		if (this.BossEntity != null)
@@ -282,7 +282,7 @@ public class BossGroup
 		}
 	}
 
-	// Token: 0x06002BEF RID: 11247 RVA: 0x00116220 File Offset: 0x00114420
+	// Token: 0x06002C00 RID: 11264 RVA: 0x001163AC File Offset: 0x001145AC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetupTeleportList()
 	{
@@ -328,7 +328,7 @@ public class BossGroup
 		}
 	}
 
-	// Token: 0x06002BF0 RID: 11248 RVA: 0x001163FC File Offset: 0x001145FC
+	// Token: 0x06002C01 RID: 11265 RVA: 0x00116588 File Offset: 0x00114788
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityAlive GetClosestEntity(EntityPlayer player)
 	{
@@ -357,7 +357,7 @@ public class BossGroup
 		return entityAlive;
 	}
 
-	// Token: 0x06002BF1 RID: 11249 RVA: 0x001164E0 File Offset: 0x001146E0
+	// Token: 0x06002C02 RID: 11266 RVA: 0x0011666C File Offset: 0x0011486C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleTeleportList()
 	{
@@ -382,7 +382,7 @@ public class BossGroup
 		}
 	}
 
-	// Token: 0x06002BF2 RID: 11250 RVA: 0x001165AE File Offset: 0x001147AE
+	// Token: 0x06002C03 RID: 11267 RVA: 0x0011673A File Offset: 0x0011493A
 	public void HandleAutoPull()
 	{
 		if (this.TeleportList.Count > 0)
@@ -391,7 +391,7 @@ public class BossGroup
 		}
 	}
 
-	// Token: 0x06002BF3 RID: 11251 RVA: 0x001165C4 File Offset: 0x001147C4
+	// Token: 0x06002C04 RID: 11268 RVA: 0x00116750 File Offset: 0x00114950
 	public void HandleLiveHandling()
 	{
 		this.liveTime += Time.deltaTime;
@@ -408,7 +408,7 @@ public class BossGroup
 		}
 	}
 
-	// Token: 0x06002BF4 RID: 11252 RVA: 0x0011663C File Offset: 0x0011483C
+	// Token: 0x06002C05 RID: 11269 RVA: 0x001167C8 File Offset: 0x001149C8
 	public bool ServerUpdate()
 	{
 		bool flag = false;
@@ -437,7 +437,7 @@ public class BossGroup
 		return !flag;
 	}
 
-	// Token: 0x06002BF5 RID: 11253 RVA: 0x00116754 File Offset: 0x00114954
+	// Token: 0x06002C06 RID: 11270 RVA: 0x001168E0 File Offset: 0x00114AE0
 	public void DespawnAll()
 	{
 		for (int i = this.MinionEntities.Count - 1; i >= 0; i--)
@@ -453,7 +453,7 @@ public class BossGroup
 		}
 	}
 
-	// Token: 0x06002BF6 RID: 11254 RVA: 0x001167D8 File Offset: 0x001149D8
+	// Token: 0x06002C07 RID: 11271 RVA: 0x00116964 File Offset: 0x00114B64
 	public void HandleAttackTrigger()
 	{
 		for (int i = this.MinionEntities.Count - 1; i >= 0; i--)
@@ -469,92 +469,92 @@ public class BossGroup
 		}
 	}
 
-	// Token: 0x0400218B RID: 8587
+	// Token: 0x04002190 RID: 8592
 	public int BossGroupID = -1;
 
-	// Token: 0x0400218C RID: 8588
+	// Token: 0x04002191 RID: 8593
 	public int BossEntityID = -1;
 
-	// Token: 0x0400218D RID: 8589
+	// Token: 0x04002192 RID: 8594
 	public EntityAlive BossEntity;
 
-	// Token: 0x0400218E RID: 8590
+	// Token: 0x04002193 RID: 8595
 	public List<int> MinionEntityIDs;
 
-	// Token: 0x0400218F RID: 8591
+	// Token: 0x04002194 RID: 8596
 	public List<EntityAlive> MinionEntities;
 
-	// Token: 0x04002190 RID: 8592
+	// Token: 0x04002195 RID: 8597
 	public EntityPlayer TargetPlayer;
 
-	// Token: 0x04002191 RID: 8593
+	// Token: 0x04002196 RID: 8598
 	public BossGroup.BossGroupTypes CurrentGroupType;
 
-	// Token: 0x04002192 RID: 8594
+	// Token: 0x04002197 RID: 8599
 	public string BossIcon = "";
 
-	// Token: 0x04002193 RID: 8595
-	public string BossName = "";
-
-	// Token: 0x04002194 RID: 8596
-	[PublicizedFrom(EAccessModifier.Private)]
-	public Bounds serverBounds;
-
-	// Token: 0x04002195 RID: 8597
-	[PublicizedFrom(EAccessModifier.Private)]
-	public Bounds bounds;
-
-	// Token: 0x04002196 RID: 8598
-	[PublicizedFrom(EAccessModifier.Private)]
-	public Vector3 EnteringSize = new Vector3(32f, 32f, 32f);
-
-	// Token: 0x04002197 RID: 8599
-	[PublicizedFrom(EAccessModifier.Private)]
-	public Vector3 LeavingSize = new Vector3(200f, 200f, 200f);
-
 	// Token: 0x04002198 RID: 8600
-	[PublicizedFrom(EAccessModifier.Private)]
-	public static float autoPullDistance = 32f;
+	public string BossName = "";
 
 	// Token: 0x04002199 RID: 8601
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static int nextID = -1;
+	public Bounds serverBounds;
 
 	// Token: 0x0400219A RID: 8602
-	public bool IsCurrent;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Bounds bounds;
 
 	// Token: 0x0400219B RID: 8603
-	public bool ReadyForRemove;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Vector3 EnteringSize = new Vector3(32f, 32f, 32f);
 
 	// Token: 0x0400219C RID: 8604
-	public string pullSound = "twitch_pull";
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Vector3 LeavingSize = new Vector3(200f, 200f, 200f);
 
 	// Token: 0x0400219D RID: 8605
 	[PublicizedFrom(EAccessModifier.Private)]
-	public float liveTime;
+	public static float autoPullDistance = 32f;
 
 	// Token: 0x0400219E RID: 8606
 	[PublicizedFrom(EAccessModifier.Private)]
-	public float attackTime = 5f;
+	public static int nextID = -1;
 
 	// Token: 0x0400219F RID: 8607
+	public bool IsCurrent;
+
+	// Token: 0x040021A0 RID: 8608
+	public bool ReadyForRemove;
+
+	// Token: 0x040021A1 RID: 8609
+	public string pullSound = "twitch_pull";
+
+	// Token: 0x040021A2 RID: 8610
+	[PublicizedFrom(EAccessModifier.Private)]
+	public float liveTime;
+
+	// Token: 0x040021A3 RID: 8611
+	[PublicizedFrom(EAccessModifier.Private)]
+	public float attackTime = 5f;
+
+	// Token: 0x040021A4 RID: 8612
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityAlive ClosestEnemy;
 
-	// Token: 0x040021A0 RID: 8608
+	// Token: 0x040021A5 RID: 8613
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<EntityAlive> TeleportList = new List<EntityAlive>();
 
-	// Token: 0x0200053F RID: 1343
+	// Token: 0x0200053E RID: 1342
 	public enum BossGroupTypes
 	{
-		// Token: 0x040021A2 RID: 8610
+		// Token: 0x040021A7 RID: 8615
 		Standard,
-		// Token: 0x040021A3 RID: 8611
+		// Token: 0x040021A8 RID: 8616
 		ImmortalBoss,
-		// Token: 0x040021A4 RID: 8612
+		// Token: 0x040021A9 RID: 8617
 		ImmortalMinions,
-		// Token: 0x040021A5 RID: 8613
+		// Token: 0x040021AA RID: 8618
 		Specialized
 	}
 }

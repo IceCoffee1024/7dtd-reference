@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x02001203 RID: 4611
+// Token: 0x02001208 RID: 4616
 public static class GameOptionsReset
 {
-	// Token: 0x0600933C RID: 37692 RVA: 0x003792CC File Offset: 0x003774CC
+	// Token: 0x06009371 RID: 37745 RVA: 0x0037B374 File Offset: 0x00379574
 	public static void Init()
 	{
 		GameOptionsReset.Audio = new GameOptionsReset.AudioGroup();
@@ -22,13 +22,13 @@ public static class GameOptionsReset
 		};
 	}
 
-	// Token: 0x0600933D RID: 37693 RVA: 0x0037934C File Offset: 0x0037754C
+	// Token: 0x06009372 RID: 37746 RVA: 0x0037B3F4 File Offset: 0x003795F4
 	public static string GetGroupId(EnumGamePrefs enumGamePref)
 	{
 		return GameOptionsReset.GetGroupId(enumGamePref.ToStringCached<EnumGamePrefs>());
 	}
 
-	// Token: 0x0600933E RID: 37694 RVA: 0x0037935C File Offset: 0x0037755C
+	// Token: 0x06009373 RID: 37747 RVA: 0x0037B404 File Offset: 0x00379604
 	public static string GetGroupId(string prefName)
 	{
 		foreach (GameOptionsReset.IGroup group in GameOptionsReset.groups)
@@ -41,7 +41,7 @@ public static class GameOptionsReset
 		return GameOptionsReset.defaultGroupId;
 	}
 
-	// Token: 0x0600933F RID: 37695 RVA: 0x003793C0 File Offset: 0x003775C0
+	// Token: 0x06009374 RID: 37748 RVA: 0x0037B468 File Offset: 0x00379668
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static PrefType EnumTypeToPrefType(GamePrefs.EnumType enumType)
 	{
@@ -62,7 +62,7 @@ public static class GameOptionsReset
 		}
 	}
 
-	// Token: 0x06009340 RID: 37696 RVA: 0x00379414 File Offset: 0x00377614
+	// Token: 0x06009375 RID: 37749 RVA: 0x0037B4BC File Offset: 0x003796BC
 	public static bool TryGetPrefType(EnumGamePrefs enumGamePref, out PrefType prefType)
 	{
 		GamePrefs.EnumType? prefType2 = GamePrefs.GetPrefType(enumGamePref);
@@ -76,13 +76,13 @@ public static class GameOptionsReset
 		return true;
 	}
 
-	// Token: 0x06009341 RID: 37697 RVA: 0x0037945A File Offset: 0x0037765A
+	// Token: 0x06009376 RID: 37750 RVA: 0x0037B502 File Offset: 0x00379702
 	public static bool NeedsResetGame()
 	{
 		return 13 != GamePrefs.GetInt(EnumGamePrefs.LastGameResetRevision);
 	}
 
-	// Token: 0x06009342 RID: 37698 RVA: 0x0037946C File Offset: 0x0037766C
+	// Token: 0x06009377 RID: 37751 RVA: 0x0037B514 File Offset: 0x00379714
 	public static void ResetGame(PrefVersionStore versionedPrefs)
 	{
 		GamePrefs.PropertyDecl[] propertyList = GamePrefs.GetPropertyList();
@@ -96,7 +96,7 @@ public static class GameOptionsReset
 		GamePrefs.Set(EnumGamePrefs.LastGameResetRevision, 13);
 	}
 
-	// Token: 0x06009343 RID: 37699 RVA: 0x003794CC File Offset: 0x003776CC
+	// Token: 0x06009378 RID: 37752 RVA: 0x0037B574 File Offset: 0x00379774
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ResetPref(EnumGamePrefs enumGamePref, PrefVersionStore versionedPrefs)
 	{
@@ -108,53 +108,53 @@ public static class GameOptionsReset
 		GamePrefs.SetObject(enumGamePref, @default);
 	}
 
-	// Token: 0x04006C9E RID: 27806
+	// Token: 0x04006CBC RID: 27836
 	public static GameOptionsReset.AudioGroup Audio;
 
-	// Token: 0x04006C9F RID: 27807
+	// Token: 0x04006CBD RID: 27837
 	public static GameOptionsReset.GraphicsGroup Graphics;
 
-	// Token: 0x04006CA0 RID: 27808
+	// Token: 0x04006CBE RID: 27838
 	public static GameOptionsReset.ControlsGroup Controls;
 
-	// Token: 0x04006CA1 RID: 27809
+	// Token: 0x04006CBF RID: 27839
 	public static GameOptionsReset.ControllerGroup Controller;
 
-	// Token: 0x04006CA2 RID: 27810
+	// Token: 0x04006CC0 RID: 27840
 	public static GameOptionsReset.BindingsGroup Bindings;
 
-	// Token: 0x04006CA3 RID: 27811
+	// Token: 0x04006CC1 RID: 27841
 	public static List<GameOptionsReset.IGroup> groups;
 
-	// Token: 0x04006CA4 RID: 27812
+	// Token: 0x04006CC2 RID: 27842
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly string defaultGroupId = string.Format("DefaultGroup_{0}", 13);
 
-	// Token: 0x02001204 RID: 4612
+	// Token: 0x02001209 RID: 4617
 	public interface IGroup
 	{
-		// Token: 0x170011C3 RID: 4547
-		// (get) Token: 0x06009345 RID: 37701
+		// Token: 0x170011C7 RID: 4551
+		// (get) Token: 0x0600937A RID: 37754
 		string VersionId { get; }
 
-		// Token: 0x06009346 RID: 37702
+		// Token: 0x0600937B RID: 37755
 		bool HasPref(string prefName);
 
-		// Token: 0x06009347 RID: 37703
+		// Token: 0x0600937C RID: 37756
 		bool NeedsReset();
 
-		// Token: 0x06009348 RID: 37704
+		// Token: 0x0600937D RID: 37757
 		void Reset(PrefVersionStore versionedPrefs);
 	}
 
-	// Token: 0x02001205 RID: 4613
+	// Token: 0x0200120A RID: 4618
 	public abstract class EnumGamePrefGroup : GameOptionsReset.IGroup
 	{
-		// Token: 0x170011C4 RID: 4548
-		// (get) Token: 0x06009349 RID: 37705
+		// Token: 0x170011C8 RID: 4552
+		// (get) Token: 0x0600937E RID: 37758
 		public abstract string VersionId { get; }
 
-		// Token: 0x0600934A RID: 37706 RVA: 0x00379510 File Offset: 0x00377710
+		// Token: 0x0600937F RID: 37759 RVA: 0x0037B5B8 File Offset: 0x003797B8
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public EnumGamePrefGroup(params EnumGamePrefs[] enumGamePrefs)
 		{
@@ -164,7 +164,7 @@ public static class GameOptionsReset
 			}
 		}
 
-		// Token: 0x0600934B RID: 37707 RVA: 0x00379554 File Offset: 0x00377754
+		// Token: 0x06009380 RID: 37760 RVA: 0x0037B5FC File Offset: 0x003797FC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public void AddEnumGamePref(EnumGamePrefs enumGamePref)
 		{
@@ -175,19 +175,19 @@ public static class GameOptionsReset
 			this.PrefNames.Add(enumGamePref.ToStringCached<EnumGamePrefs>());
 		}
 
-		// Token: 0x0600934C RID: 37708 RVA: 0x00379577 File Offset: 0x00377777
+		// Token: 0x06009381 RID: 37761 RVA: 0x0037B61F File Offset: 0x0037981F
 		public virtual bool HasPref(string prefName)
 		{
 			return this.PrefNames.Contains(prefName);
 		}
 
-		// Token: 0x0600934D RID: 37709 RVA: 0x00010E62 File Offset: 0x0000F062
+		// Token: 0x06009382 RID: 37762 RVA: 0x00010C96 File Offset: 0x0000EE96
 		public virtual bool NeedsReset()
 		{
 			return false;
 		}
 
-		// Token: 0x0600934E RID: 37710 RVA: 0x00379588 File Offset: 0x00377788
+		// Token: 0x06009383 RID: 37763 RVA: 0x0037B630 File Offset: 0x00379830
 		public virtual void Reset(PrefVersionStore versionedPrefs)
 		{
 			foreach (EnumGamePrefs enumGamePrefs in this.EnumPrefs)
@@ -196,20 +196,20 @@ public static class GameOptionsReset
 			}
 		}
 
-		// Token: 0x04006CA5 RID: 27813
+		// Token: 0x04006CC3 RID: 27843
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly HashSet<EnumGamePrefs> EnumPrefs = new HashSet<EnumGamePrefs>();
 
-		// Token: 0x04006CA6 RID: 27814
+		// Token: 0x04006CC4 RID: 27844
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly HashSet<string> PrefNames = new HashSet<string>();
 	}
 
-	// Token: 0x02001206 RID: 4614
+	// Token: 0x0200120B RID: 4619
 	public class AudioGroup : GameOptionsReset.EnumGamePrefGroup
 	{
-		// Token: 0x170011C5 RID: 4549
-		// (get) Token: 0x0600934F RID: 37711 RVA: 0x003795DC File Offset: 0x003777DC
+		// Token: 0x170011C9 RID: 4553
+		// (get) Token: 0x06009384 RID: 37764 RVA: 0x0037B684 File Offset: 0x00379884
 		public override string VersionId
 		{
 			get
@@ -218,7 +218,7 @@ public static class GameOptionsReset
 			}
 		}
 
-		// Token: 0x06009350 RID: 37712 RVA: 0x003795EF File Offset: 0x003777EF
+		// Token: 0x06009385 RID: 37765 RVA: 0x0037B697 File Offset: 0x00379897
 		public AudioGroup()
 			: base(new EnumGamePrefs[]
 			{
@@ -237,7 +237,7 @@ public static class GameOptionsReset
 		{
 		}
 
-		// Token: 0x06009351 RID: 37713 RVA: 0x00379609 File Offset: 0x00377809
+		// Token: 0x06009386 RID: 37766 RVA: 0x0037B6B1 File Offset: 0x003798B1
 		public override void Reset(PrefVersionStore versionedPrefs)
 		{
 			Log.Out("Resetting game options AudioGroup");
@@ -245,11 +245,11 @@ public static class GameOptionsReset
 		}
 	}
 
-	// Token: 0x02001207 RID: 4615
+	// Token: 0x0200120C RID: 4620
 	public class GraphicsGroup : GameOptionsReset.EnumGamePrefGroup
 	{
-		// Token: 0x170011C6 RID: 4550
-		// (get) Token: 0x06009352 RID: 37714 RVA: 0x0037961C File Offset: 0x0037781C
+		// Token: 0x170011CA RID: 4554
+		// (get) Token: 0x06009387 RID: 37767 RVA: 0x0037B6C4 File Offset: 0x003798C4
 		public override string VersionId
 		{
 			get
@@ -258,7 +258,7 @@ public static class GameOptionsReset
 			}
 		}
 
-		// Token: 0x06009353 RID: 37715 RVA: 0x00379638 File Offset: 0x00377838
+		// Token: 0x06009388 RID: 37768 RVA: 0x0037B6E0 File Offset: 0x003798E0
 		public GraphicsGroup()
 			: base(new EnumGamePrefs[]
 			{
@@ -282,13 +282,13 @@ public static class GameOptionsReset
 			}
 		}
 
-		// Token: 0x06009354 RID: 37716 RVA: 0x003796B4 File Offset: 0x003778B4
+		// Token: 0x06009389 RID: 37769 RVA: 0x0037B75C File Offset: 0x0037995C
 		public override bool NeedsReset()
 		{
 			return 4 != GamePrefs.GetInt(EnumGamePrefs.OptionsGfxResetRevision);
 		}
 
-		// Token: 0x06009355 RID: 37717 RVA: 0x003796C4 File Offset: 0x003778C4
+		// Token: 0x0600938A RID: 37770 RVA: 0x0037B76C File Offset: 0x0037996C
 		public override void Reset(PrefVersionStore versionedPrefs)
 		{
 			Log.Out("Resetting game options GraphicsGroup");
@@ -300,11 +300,11 @@ public static class GameOptionsReset
 		}
 	}
 
-	// Token: 0x02001208 RID: 4616
+	// Token: 0x0200120D RID: 4621
 	public class ControlsGroup : GameOptionsReset.EnumGamePrefGroup
 	{
-		// Token: 0x170011C7 RID: 4551
-		// (get) Token: 0x06009356 RID: 37718 RVA: 0x00379700 File Offset: 0x00377900
+		// Token: 0x170011CB RID: 4555
+		// (get) Token: 0x0600938B RID: 37771 RVA: 0x0037B7A8 File Offset: 0x003799A8
 		public override string VersionId
 		{
 			get
@@ -313,7 +313,7 @@ public static class GameOptionsReset
 			}
 		}
 
-		// Token: 0x06009357 RID: 37719 RVA: 0x00379719 File Offset: 0x00377919
+		// Token: 0x0600938C RID: 37772 RVA: 0x0037B7C1 File Offset: 0x003799C1
 		public ControlsGroup()
 			: base(new EnumGamePrefs[]
 			{
@@ -327,13 +327,13 @@ public static class GameOptionsReset
 		{
 		}
 
-		// Token: 0x06009358 RID: 37720 RVA: 0x00379732 File Offset: 0x00377932
+		// Token: 0x0600938D RID: 37773 RVA: 0x0037B7DA File Offset: 0x003799DA
 		public override bool NeedsReset()
 		{
 			return 7 != GamePrefs.GetInt(EnumGamePrefs.OptionsControlsResetRevision);
 		}
 
-		// Token: 0x06009359 RID: 37721 RVA: 0x00379744 File Offset: 0x00377944
+		// Token: 0x0600938E RID: 37774 RVA: 0x0037B7EC File Offset: 0x003799EC
 		public override void Reset(PrefVersionStore versionedPrefs)
 		{
 			Log.Out("Resetting game options ControlsGroup");
@@ -342,11 +342,11 @@ public static class GameOptionsReset
 		}
 	}
 
-	// Token: 0x02001209 RID: 4617
+	// Token: 0x0200120E RID: 4622
 	public class ControllerGroup : GameOptionsReset.EnumGamePrefGroup
 	{
-		// Token: 0x170011C8 RID: 4552
-		// (get) Token: 0x0600935A RID: 37722 RVA: 0x00379762 File Offset: 0x00377962
+		// Token: 0x170011CC RID: 4556
+		// (get) Token: 0x0600938F RID: 37775 RVA: 0x0037B80A File Offset: 0x00379A0A
 		public override string VersionId
 		{
 			get
@@ -355,7 +355,7 @@ public static class GameOptionsReset
 			}
 		}
 
-		// Token: 0x0600935B RID: 37723 RVA: 0x00379775 File Offset: 0x00377975
+		// Token: 0x06009390 RID: 37776 RVA: 0x0037B81D File Offset: 0x00379A1D
 		public ControllerGroup()
 			: base(new EnumGamePrefs[]
 			{
@@ -382,7 +382,7 @@ public static class GameOptionsReset
 		{
 		}
 
-		// Token: 0x0600935C RID: 37724 RVA: 0x0037978F File Offset: 0x0037798F
+		// Token: 0x06009391 RID: 37777 RVA: 0x0037B837 File Offset: 0x00379A37
 		public override void Reset(PrefVersionStore versionedPrefs)
 		{
 			Log.Out("Resetting game options ControllerGroup");
@@ -390,11 +390,11 @@ public static class GameOptionsReset
 		}
 	}
 
-	// Token: 0x0200120A RID: 4618
+	// Token: 0x0200120F RID: 4623
 	public class BindingsGroup : GameOptionsReset.IGroup
 	{
-		// Token: 0x170011C9 RID: 4553
-		// (get) Token: 0x0600935D RID: 37725 RVA: 0x003797A2 File Offset: 0x003779A2
+		// Token: 0x170011CD RID: 4557
+		// (get) Token: 0x06009392 RID: 37778 RVA: 0x0037B84A File Offset: 0x00379A4A
 		public string VersionId
 		{
 			get
@@ -403,7 +403,7 @@ public static class GameOptionsReset
 			}
 		}
 
-		// Token: 0x0600935E RID: 37726 RVA: 0x003797BC File Offset: 0x003779BC
+		// Token: 0x06009393 RID: 37779 RVA: 0x0037B864 File Offset: 0x00379A64
 		public bool HasPref(string prefName)
 		{
 			if (prefName.Equals("Controls"))
@@ -429,13 +429,13 @@ public static class GameOptionsReset
 			return false;
 		}
 
-		// Token: 0x0600935F RID: 37727 RVA: 0x00379844 File Offset: 0x00377A44
+		// Token: 0x06009394 RID: 37780 RVA: 0x0037B8EC File Offset: 0x00379AEC
 		public bool NeedsReset()
 		{
 			return 1 != GamePrefs.GetInt(EnumGamePrefs.OptionsBindingsResetRevision);
 		}
 
-		// Token: 0x06009360 RID: 37728 RVA: 0x00379858 File Offset: 0x00377A58
+		// Token: 0x06009395 RID: 37781 RVA: 0x0037B900 File Offset: 0x00379B00
 		public void Reset(PrefVersionStore versionedPrefs)
 		{
 			Log.Out("Resetting game options BindingsGroup");

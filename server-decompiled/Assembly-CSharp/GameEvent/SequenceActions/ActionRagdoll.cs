@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019F8 RID: 6648
+	// Token: 0x02001A0A RID: 6666
 	[Preserve]
 	public class ActionRagdoll : ActionBaseTargetAction
 	{
-		// Token: 0x0600CB4A RID: 52042 RVA: 0x004A4258 File Offset: 0x004A2458
+		// Token: 0x0600CBBA RID: 52154 RVA: 0x004A7568 File Offset: 0x004A5768
 		public override BaseAction.ActionCompleteStates PerformTargetAction(Entity target)
 		{
 			EntityAlive entityAlive = target as EntityAlive;
@@ -29,14 +29,14 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CB4B RID: 52043 RVA: 0x004A42C9 File Offset: 0x004A24C9
+		// Token: 0x0600CBBB RID: 52155 RVA: 0x004A75D9 File Offset: 0x004A57D9
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
 			properties.ParseString(ActionRagdoll.PropStunDuration, ref this.stunDurationText);
 		}
 
-		// Token: 0x0600CB4C RID: 52044 RVA: 0x004A42E3 File Offset: 0x004A24E3
+		// Token: 0x0600CBBC RID: 52156 RVA: 0x004A75F3 File Offset: 0x004A57F3
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -47,11 +47,11 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x040099E6 RID: 39398
+		// Token: 0x04009A51 RID: 39505
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string stunDurationText;
 
-		// Token: 0x040099E7 RID: 39399
+		// Token: 0x04009A52 RID: 39506
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropStunDuration = "stun_duration";
 	}

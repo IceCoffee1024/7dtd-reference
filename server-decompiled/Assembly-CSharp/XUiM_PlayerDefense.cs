@@ -1,51 +1,51 @@
 ﻿using System;
 
-// Token: 0x02001155 RID: 4437
+// Token: 0x02001158 RID: 4440
 public class XUiM_PlayerDefense : XUiModel
 {
-	// Token: 0x06008BC2 RID: 35778 RVA: 0x00355BE4 File Offset: 0x00353DE4
+	// Token: 0x06008BEB RID: 35819 RVA: 0x00357698 File Offset: 0x00355898
 	public static string GetBashing(EntityPlayer _player)
 	{
 		return XUiM_PlayerDefense.GetDefenseFromPlayer(_player, EnumDamageTypes.Bashing) + "%";
 	}
 
-	// Token: 0x06008BC3 RID: 35779 RVA: 0x00355BF7 File Offset: 0x00353DF7
+	// Token: 0x06008BEC RID: 35820 RVA: 0x003576AB File Offset: 0x003558AB
 	public static string GetPiercing(EntityPlayer _player)
 	{
 		return XUiM_PlayerDefense.GetDefenseFromPlayer(_player, EnumDamageTypes.Piercing) + "%";
 	}
 
-	// Token: 0x06008BC4 RID: 35780 RVA: 0x00355C0A File Offset: 0x00353E0A
+	// Token: 0x06008BED RID: 35821 RVA: 0x003576BE File Offset: 0x003558BE
 	public static string GetRadiation(EntityPlayer _player)
 	{
 		return XUiM_PlayerDefense.GetDefenseFromPlayer(_player, EnumDamageTypes.Radiation) + "%";
 	}
 
-	// Token: 0x06008BC5 RID: 35781 RVA: 0x00355C1D File Offset: 0x00353E1D
+	// Token: 0x06008BEE RID: 35822 RVA: 0x003576D1 File Offset: 0x003558D1
 	public static string GetWaterproof(EntityPlayer _player)
 	{
 		return string.Format("{0}%", (int)(_player.equipment.GetTotalWaterproof() * 100f));
 	}
 
-	// Token: 0x06008BC6 RID: 35782 RVA: 0x00355C40 File Offset: 0x00353E40
+	// Token: 0x06008BEF RID: 35823 RVA: 0x003576F4 File Offset: 0x003558F4
 	public static string GetFireproof(EntityPlayer _player)
 	{
 		return XUiM_PlayerDefense.GetDefenseFromPlayer(_player, EnumDamageTypes.Heat) + "%";
 	}
 
-	// Token: 0x06008BC7 RID: 35783 RVA: 0x00355C53 File Offset: 0x00353E53
+	// Token: 0x06008BF0 RID: 35824 RVA: 0x00357707 File Offset: 0x00355907
 	public static string GetElectrical(EntityPlayer _player)
 	{
 		return XUiM_PlayerDefense.GetDefenseFromPlayer(_player, EnumDamageTypes.Electrical) + "%";
 	}
 
-	// Token: 0x06008BC8 RID: 35784 RVA: 0x00355C67 File Offset: 0x00353E67
+	// Token: 0x06008BF1 RID: 35825 RVA: 0x0035771B File Offset: 0x0035591B
 	public static string GetInsulation(EntityPlayer _player)
 	{
 		return ValueDisplayFormatters.TemperatureRelative(_player.equipment.GetTotalInsulation(), 0);
 	}
 
-	// Token: 0x06008BC9 RID: 35785 RVA: 0x00355C7C File Offset: 0x00353E7C
+	// Token: 0x06008BF2 RID: 35826 RVA: 0x00357730 File Offset: 0x00355930
 	public static string GetWeight(EntityPlayer _player)
 	{
 		float num = 0f;
@@ -62,7 +62,7 @@ public class XUiM_PlayerDefense : XUiModel
 		return num.ToCultureInvariantString() + "%";
 	}
 
-	// Token: 0x06008BCA RID: 35786 RVA: 0x00355CE4 File Offset: 0x00353EE4
+	// Token: 0x06008BF3 RID: 35827 RVA: 0x00357798 File Offset: 0x00355998
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string GetDefenseFromPlayer(EntityPlayer _player, EnumDamageTypes _armorType)
 	{
@@ -81,25 +81,25 @@ public class XUiM_PlayerDefense : XUiModel
 		return num.ToCultureInvariantString("00");
 	}
 
-	// Token: 0x06008BCB RID: 35787 RVA: 0x00355D59 File Offset: 0x00353F59
+	// Token: 0x06008BF4 RID: 35828 RVA: 0x0035780D File Offset: 0x00355A0D
 	public static string GetBashing(ItemValue _itemValue, XUi _xui)
 	{
 		return XUiM_PlayerDefense.GetDefenseFromItemValue(_itemValue, EnumDamageTypes.Bashing, _xui) + "%";
 	}
 
-	// Token: 0x06008BCC RID: 35788 RVA: 0x00355D6D File Offset: 0x00353F6D
+	// Token: 0x06008BF5 RID: 35829 RVA: 0x00357821 File Offset: 0x00355A21
 	public static string GetPiercing(ItemValue _itemValue, XUi _xui)
 	{
 		return XUiM_PlayerDefense.GetDefenseFromItemValue(_itemValue, EnumDamageTypes.Piercing, _xui) + "%";
 	}
 
-	// Token: 0x06008BCD RID: 35789 RVA: 0x00355D81 File Offset: 0x00353F81
+	// Token: 0x06008BF6 RID: 35830 RVA: 0x00357835 File Offset: 0x00355A35
 	public static string GetRadiation(ItemValue _itemValue, XUi _xui)
 	{
 		return XUiM_PlayerDefense.GetDefenseFromItemValue(_itemValue, EnumDamageTypes.Radiation, _xui) + "%";
 	}
 
-	// Token: 0x06008BCE RID: 35790 RVA: 0x00355D98 File Offset: 0x00353F98
+	// Token: 0x06008BF7 RID: 35831 RVA: 0x0035784C File Offset: 0x00355A4C
 	public static string GetWaterproof(ItemValue _itemValue)
 	{
 		float num = 0f;
@@ -111,19 +111,19 @@ public class XUiM_PlayerDefense : XUiModel
 		return string.Format("{0}%", (int)(num * 100f));
 	}
 
-	// Token: 0x06008BCF RID: 35791 RVA: 0x00355DD3 File Offset: 0x00353FD3
+	// Token: 0x06008BF8 RID: 35832 RVA: 0x00357887 File Offset: 0x00355A87
 	public static string GetFireproof(ItemValue _itemValue, XUi _xui)
 	{
 		return XUiM_PlayerDefense.GetDefenseFromItemValue(_itemValue, EnumDamageTypes.Heat, _xui) + "%";
 	}
 
-	// Token: 0x06008BD0 RID: 35792 RVA: 0x00355DE7 File Offset: 0x00353FE7
+	// Token: 0x06008BF9 RID: 35833 RVA: 0x0035789B File Offset: 0x00355A9B
 	public static string GetElectrical(ItemValue _itemValue, XUi _xui)
 	{
 		return XUiM_PlayerDefense.GetDefenseFromItemValue(_itemValue, EnumDamageTypes.Electrical, _xui) + "%";
 	}
 
-	// Token: 0x06008BD1 RID: 35793 RVA: 0x00355DFC File Offset: 0x00353FFC
+	// Token: 0x06008BFA RID: 35834 RVA: 0x003578B0 File Offset: 0x00355AB0
 	public static string GetInsulation(ItemValue _itemValue)
 	{
 		float num = 0f;
@@ -135,7 +135,7 @@ public class XUiM_PlayerDefense : XUiModel
 		return ValueDisplayFormatters.TemperatureRelative(num, 0);
 	}
 
-	// Token: 0x06008BD2 RID: 35794 RVA: 0x00355E28 File Offset: 0x00354028
+	// Token: 0x06008BFB RID: 35835 RVA: 0x003578DC File Offset: 0x00355ADC
 	public static string GetWeight(ItemValue _itemValue)
 	{
 		float num = 0f;
@@ -147,7 +147,7 @@ public class XUiM_PlayerDefense : XUiModel
 		return num.ToCultureInvariantString() + "%";
 	}
 
-	// Token: 0x06008BD3 RID: 35795 RVA: 0x00355E64 File Offset: 0x00354064
+	// Token: 0x06008BFC RID: 35836 RVA: 0x00357918 File Offset: 0x00355B18
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string GetDefenseFromItemValue(ItemValue _itemValue, EnumDamageTypes _damageType, XUi _xui)
 	{

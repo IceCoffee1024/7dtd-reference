@@ -5,20 +5,20 @@ using AssetManagement;
 // Token: 0x020000AF RID: 175
 public class AssetLoaderManager
 {
-	// Token: 0x06000352 RID: 850 RVA: 0x000187AF File Offset: 0x000169AF
+	// Token: 0x06000351 RID: 849 RVA: 0x000185F7 File Offset: 0x000167F7
 	public void Add(AssetManagerLifetimed manager)
 	{
 		this.managersToUpdate.Add(manager);
 		this.managersToCleanup.Add(manager);
 	}
 
-	// Token: 0x06000353 RID: 851 RVA: 0x000187C9 File Offset: 0x000169C9
+	// Token: 0x06000352 RID: 850 RVA: 0x00018611 File Offset: 0x00016811
 	public void Add(AssetManager manager)
 	{
 		this.managersToCleanup.Add(manager);
 	}
 
-	// Token: 0x06000354 RID: 852 RVA: 0x000187D8 File Offset: 0x000169D8
+	// Token: 0x06000353 RID: 851 RVA: 0x00018620 File Offset: 0x00016820
 	public void Update()
 	{
 		foreach (AssetManagerLifetimed assetManagerLifetimed in this.managersToUpdate)
@@ -27,7 +27,7 @@ public class AssetLoaderManager
 		}
 	}
 
-	// Token: 0x06000355 RID: 853 RVA: 0x00018828 File Offset: 0x00016A28
+	// Token: 0x06000354 RID: 852 RVA: 0x00018670 File Offset: 0x00016870
 	public void Cleanup()
 	{
 		foreach (AssetManager assetManager in this.managersToCleanup)

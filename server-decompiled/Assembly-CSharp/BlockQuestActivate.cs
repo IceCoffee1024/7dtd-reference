@@ -9,8 +9,8 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockQuestActivate : Block
 {
-	// Token: 0x1700009C RID: 156
-	// (get) Token: 0x06000900 RID: 2304 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x1700009B RID: 155
+	// (get) Token: 0x06000905 RID: 2309 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowBlockTriggers
 	{
 		get
@@ -19,7 +19,7 @@ public class BlockQuestActivate : Block
 		}
 	}
 
-	// Token: 0x06000902 RID: 2306 RVA: 0x0003EDA0 File Offset: 0x0003CFA0
+	// Token: 0x06000907 RID: 2311 RVA: 0x0003ED38 File Offset: 0x0003CF38
 	public override string GetActivationText(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		if (!_world.IsEditor())
@@ -39,7 +39,7 @@ public class BlockQuestActivate : Block
 		return string.Format(Localization.Get("questBlockActivate", false, null), text, localizedBlockName);
 	}
 
-	// Token: 0x06000903 RID: 2307 RVA: 0x0003EE34 File Offset: 0x0003D034
+	// Token: 0x06000908 RID: 2312 RVA: 0x0003EDCC File Offset: 0x0003CFCC
 	public override bool OnBlockActivated(string _commandName, WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityPlayerLocal _player)
 	{
 		if (!_world.IsEditor() && _blockValue.meta2 != 1)
@@ -92,7 +92,7 @@ public class BlockQuestActivate : Block
 		}
 	}
 
-	// Token: 0x06000904 RID: 2308 RVA: 0x0003F00C File Offset: 0x0003D20C
+	// Token: 0x06000909 RID: 2313 RVA: 0x0003EFA4 File Offset: 0x0003D1A4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void EventData_AlternateEvent(TimerEventData timerData)
 	{
@@ -107,7 +107,7 @@ public class BlockQuestActivate : Block
 		world.SetBlockRPC(vector3i, blockValue);
 	}
 
-	// Token: 0x06000905 RID: 2309 RVA: 0x0003F09C File Offset: 0x0003D29C
+	// Token: 0x0600090A RID: 2314 RVA: 0x0003F034 File Offset: 0x0003D234
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void EventData_CloseEvent(TimerEventData timerData)
 	{
@@ -120,7 +120,7 @@ public class BlockQuestActivate : Block
 		this.setControllerState(world, null, vector3i, QuestGeneratorController.GeneratorStates.Off, false);
 	}
 
-	// Token: 0x06000906 RID: 2310 RVA: 0x0003F0F0 File Offset: 0x0003D2F0
+	// Token: 0x0600090B RID: 2315 RVA: 0x0003F088 File Offset: 0x0003D288
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void EventData_Event(TimerEventData timerData)
 	{
@@ -136,14 +136,14 @@ public class BlockQuestActivate : Block
 		this.setControllerState(world, null, vector3i, QuestGeneratorController.GeneratorStates.On, false);
 	}
 
-	// Token: 0x06000907 RID: 2311 RVA: 0x0003F16E File Offset: 0x0003D36E
+	// Token: 0x0600090C RID: 2316 RVA: 0x0003F106 File Offset: 0x0003D306
 	public override void OnBlockRemoved(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		base.OnBlockRemoved(_world, _chunk, _blockPos, _blockValue);
 		QuestEventManager.Current.BlockDestroyed(_blockValue.Block, _blockPos, null);
 	}
 
-	// Token: 0x06000908 RID: 2312 RVA: 0x0003F194 File Offset: 0x0003D394
+	// Token: 0x0600090D RID: 2317 RVA: 0x0003F12C File Offset: 0x0003D32C
 	public override void OnBlockValueChanged(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _oldBlockValue, BlockValue _newBlockValue)
 	{
 		base.OnBlockValueChanged(_world, _chunk, _blockPos, _oldBlockValue, _newBlockValue);
@@ -155,7 +155,7 @@ public class BlockQuestActivate : Block
 		this.setControllerState(_world, _chunk, _blockPos, meta, false);
 	}
 
-	// Token: 0x06000909 RID: 2313 RVA: 0x0003F1DC File Offset: 0x0003D3DC
+	// Token: 0x0600090E RID: 2318 RVA: 0x0003F174 File Offset: 0x0003D374
 	public override void Init()
 	{
 		base.Init();
@@ -166,13 +166,13 @@ public class BlockQuestActivate : Block
 		}
 	}
 
-	// Token: 0x0600090A RID: 2314 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x0600090F RID: 2319 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool HasBlockActivationCommands(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		return true;
 	}
 
-	// Token: 0x0600090B RID: 2315 RVA: 0x0003F23C File Offset: 0x0003D43C
+	// Token: 0x06000910 RID: 2320 RVA: 0x0003F1D4 File Offset: 0x0003D3D4
 	public override BlockActivationCommand[] GetBlockActivationCommands(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		this.cmds[0].enabled = !_world.IsEditor();
@@ -180,7 +180,7 @@ public class BlockQuestActivate : Block
 		return this.cmds;
 	}
 
-	// Token: 0x0600090C RID: 2316 RVA: 0x0003F290 File Offset: 0x0003D490
+	// Token: 0x06000911 RID: 2321 RVA: 0x0003F228 File Offset: 0x0003D428
 	public override void OnTriggerAddedFromPrefab(BlockTrigger _trigger, Vector3i _blockPos, BlockValue _blockValue, FastTags<TagGroup.Global> _questTags)
 	{
 		if (GameManager.Instance.World.IsEditor())
@@ -207,7 +207,7 @@ public class BlockQuestActivate : Block
 		}
 	}
 
-	// Token: 0x0600090D RID: 2317 RVA: 0x0003F348 File Offset: 0x0003D548
+	// Token: 0x06000912 RID: 2322 RVA: 0x0003F2E0 File Offset: 0x0003D4E0
 	public override void OnBlockLoaded(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		base.OnBlockLoaded(_world, _blockPos, _blockValue);
@@ -228,7 +228,7 @@ public class BlockQuestActivate : Block
 		}
 	}
 
-	// Token: 0x0600090E RID: 2318 RVA: 0x0003F3C4 File Offset: 0x0003D5C4
+	// Token: 0x06000913 RID: 2323 RVA: 0x0003F35C File Offset: 0x0003D55C
 	public override void OnBlockEntityTransformAfterActivated(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, BlockEntityData _ebcd)
 	{
 		base.OnBlockEntityTransformAfterActivated(_world, _blockPos, _blockValue, _ebcd);
@@ -246,7 +246,7 @@ public class BlockQuestActivate : Block
 		this.setControllerState(_world, chunk, _blockPos, meta, true);
 	}
 
-	// Token: 0x0600090F RID: 2319 RVA: 0x0003F42B File Offset: 0x0003D62B
+	// Token: 0x06000914 RID: 2324 RVA: 0x0003F3C3 File Offset: 0x0003D5C3
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator resetTriggerLater(BlockTrigger _trigger, BlockValue _blockValue, FastTags<TagGroup.Global> _questTag)
 	{
@@ -276,14 +276,14 @@ public class BlockQuestActivate : Block
 		yield break;
 	}
 
-	// Token: 0x06000910 RID: 2320 RVA: 0x0003F441 File Offset: 0x0003D641
+	// Token: 0x06000915 RID: 2325 RVA: 0x0003F3D9 File Offset: 0x0003D5D9
 	public override void OnTriggerRefresh(BlockTrigger _trigger, BlockValue _bv, FastTags<TagGroup.Global> _questTag)
 	{
 		base.OnTriggerRefresh(_trigger, _bv, _questTag);
 		GameManager.Instance.StartCoroutine(this.resetTriggerLater(_trigger, _bv, _questTag));
 	}
 
-	// Token: 0x06000911 RID: 2321 RVA: 0x0003F460 File Offset: 0x0003D660
+	// Token: 0x06000916 RID: 2326 RVA: 0x0003F3F8 File Offset: 0x0003D5F8
 	public void SetupForQuest(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue, List<BlockChangeInfo> blockChanges)
 	{
 		if (_world.IsEditor())
@@ -299,7 +299,7 @@ public class BlockQuestActivate : Block
 		this.setControllerState(_world, _chunk, _blockPos, QuestGeneratorController.GeneratorStates.Off, false);
 	}
 
-	// Token: 0x06000912 RID: 2322 RVA: 0x0003F49C File Offset: 0x0003D69C
+	// Token: 0x06000917 RID: 2327 RVA: 0x0003F434 File Offset: 0x0003D634
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setControllerState(WorldBase _world, Chunk _chunk, Vector3i _blockPos, QuestGeneratorController.GeneratorStates generatorState, bool isInit = false)
 	{
@@ -328,23 +328,23 @@ public class BlockQuestActivate : Block
 		}
 	}
 
-	// Token: 0x04000999 RID: 2457
+	// Token: 0x0400099B RID: 2459
 	public const int cMetaSpawned = 1;
 
-	// Token: 0x0400099A RID: 2458
+	// Token: 0x0400099C RID: 2460
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float activateTime;
 
-	// Token: 0x0400099B RID: 2459
+	// Token: 0x0400099D RID: 2461
 	public FastTags<TagGroup.Global> ValidQuestTags = FastTags<TagGroup.Global>.none;
 
-	// Token: 0x0400099C RID: 2460
+	// Token: 0x0400099E RID: 2462
 	public static string PropActivateTime = "ActivateTime";
 
-	// Token: 0x0400099D RID: 2461
+	// Token: 0x0400099F RID: 2463
 	public static string PropQuestTags = "ValidQuestTags";
 
-	// Token: 0x0400099E RID: 2462
+	// Token: 0x040009A0 RID: 2464
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new BlockActivationCommand[] cmds = new BlockActivationCommand[]
 	{

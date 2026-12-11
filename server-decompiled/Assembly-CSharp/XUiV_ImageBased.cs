@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001180 RID: 4480
+// Token: 0x02001183 RID: 4483
 public abstract class XUiV_ImageBased : XUiView_WidgetBased
 {
-	// Token: 0x170010E5 RID: 4325
-	// (get) Token: 0x06008E04 RID: 36356 RVA: 0x0035D629 File Offset: 0x0035B829
-	// (set) Token: 0x06008E05 RID: 36357 RVA: 0x0035D631 File Offset: 0x0035B831
+	// Token: 0x170010E8 RID: 4328
+	// (get) Token: 0x06008E2D RID: 36397 RVA: 0x0035F101 File Offset: 0x0035D301
+	// (set) Token: 0x06008E2E RID: 36398 RVA: 0x0035F109 File Offset: 0x0035D309
 	[XuiXmlAttribute("keepsourceaspectratio", false)]
 	public bool KeepSourceAspectRatio
 	{
@@ -25,9 +25,9 @@ public abstract class XUiV_ImageBased : XUiView_WidgetBased
 		}
 	}
 
-	// Token: 0x170010E6 RID: 4326
-	// (get) Token: 0x06008E06 RID: 36358 RVA: 0x0035CA51 File Offset: 0x0035AC51
-	// (set) Token: 0x06008E07 RID: 36359 RVA: 0x0035D64A File Offset: 0x0035B84A
+	// Token: 0x170010E9 RID: 4329
+	// (get) Token: 0x06008E2F RID: 36399 RVA: 0x0035E529 File Offset: 0x0035C729
+	// (set) Token: 0x06008E30 RID: 36400 RVA: 0x0035F122 File Offset: 0x0035D322
 	[XuiXmlAttribute("type", false)]
 	public virtual UIBasicSprite.Type Type
 	{
@@ -46,9 +46,9 @@ public abstract class XUiV_ImageBased : XUiView_WidgetBased
 		}
 	}
 
-	// Token: 0x170010E7 RID: 4327
-	// (get) Token: 0x06008E08 RID: 36360 RVA: 0x0035D663 File Offset: 0x0035B863
-	// (set) Token: 0x06008E09 RID: 36361 RVA: 0x0035D66B File Offset: 0x0035B86B
+	// Token: 0x170010EA RID: 4330
+	// (get) Token: 0x06008E31 RID: 36401 RVA: 0x0035F13B File Offset: 0x0035D33B
+	// (set) Token: 0x06008E32 RID: 36402 RVA: 0x0035F143 File Offset: 0x0035D343
 	[XuiXmlAttribute("fillcenter", false)]
 	public bool FillCenter
 	{
@@ -67,9 +67,9 @@ public abstract class XUiV_ImageBased : XUiView_WidgetBased
 		}
 	}
 
-	// Token: 0x170010E8 RID: 4328
-	// (get) Token: 0x06008E0A RID: 36362 RVA: 0x0035D684 File Offset: 0x0035B884
-	// (set) Token: 0x06008E0B RID: 36363 RVA: 0x0035D68C File Offset: 0x0035B88C
+	// Token: 0x170010EB RID: 4331
+	// (get) Token: 0x06008E33 RID: 36403 RVA: 0x0035F15C File Offset: 0x0035D35C
+	// (set) Token: 0x06008E34 RID: 36404 RVA: 0x0035F164 File Offset: 0x0035D364
 	[XuiXmlAttribute("flip", false)]
 	public UIBasicSprite.Flip Flip
 	{
@@ -88,9 +88,9 @@ public abstract class XUiV_ImageBased : XUiView_WidgetBased
 		}
 	}
 
-	// Token: 0x170010E9 RID: 4329
-	// (get) Token: 0x06008E0C RID: 36364 RVA: 0x0035D6A5 File Offset: 0x0035B8A5
-	// (set) Token: 0x06008E0D RID: 36365 RVA: 0x0035D6AD File Offset: 0x0035B8AD
+	// Token: 0x170010EC RID: 4332
+	// (get) Token: 0x06008E35 RID: 36405 RVA: 0x0035F17D File Offset: 0x0035D37D
+	// (set) Token: 0x06008E36 RID: 36406 RVA: 0x0035F185 File Offset: 0x0035D385
 	[XuiXmlAttribute("globalopacitymod", false)]
 	public float GlobalOpacityModifier
 	{
@@ -109,9 +109,9 @@ public abstract class XUiV_ImageBased : XUiView_WidgetBased
 		}
 	}
 
-	// Token: 0x170010EA RID: 4330
-	// (get) Token: 0x06008E0E RID: 36366 RVA: 0x0035D6CB File Offset: 0x0035B8CB
-	// (set) Token: 0x06008E0F RID: 36367 RVA: 0x0035D6D3 File Offset: 0x0035B8D3
+	// Token: 0x170010ED RID: 4333
+	// (get) Token: 0x06008E37 RID: 36407 RVA: 0x0035F1A3 File Offset: 0x0035D3A3
+	// (set) Token: 0x06008E38 RID: 36408 RVA: 0x0035F1AB File Offset: 0x0035D3AB
 	[XuiXmlAttribute("foregroundlayer", false)]
 	public bool ForegroundLayer
 	{
@@ -130,8 +130,8 @@ public abstract class XUiV_ImageBased : XUiView_WidgetBased
 		}
 	}
 
-	// Token: 0x170010EB RID: 4331
-	// (get) Token: 0x06008E10 RID: 36368 RVA: 0x0035D6EC File Offset: 0x0035B8EC
+	// Token: 0x170010EE RID: 4334
+	// (get) Token: 0x06008E39 RID: 36409 RVA: 0x0035F1C4 File Offset: 0x0035D3C4
 	public float GlobalOpacitySetting
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -145,7 +145,7 @@ public abstract class XUiV_ImageBased : XUiView_WidgetBased
 		}
 	}
 
-	// Token: 0x06008E11 RID: 36369 RVA: 0x0035D710 File Offset: 0x0035B910
+	// Token: 0x06008E3A RID: 36410 RVA: 0x0035F1E8 File Offset: 0x0035D3E8
 	public override void Update(float _dt)
 	{
 		float globalOpacitySetting = this.GlobalOpacitySetting;
@@ -157,7 +157,7 @@ public abstract class XUiV_ImageBased : XUiView_WidgetBased
 		base.Update(_dt);
 	}
 
-	// Token: 0x06008E12 RID: 36370 RVA: 0x0035D748 File Offset: 0x0035B948
+	// Token: 0x06008E3B RID: 36411 RVA: 0x0035F220 File Offset: 0x0035D420
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Color opacityModColor(Color _origColor)
 	{
@@ -174,13 +174,13 @@ public abstract class XUiV_ImageBased : XUiView_WidgetBased
 		return new Color(_origColor.r, _origColor.g, _origColor.b, num);
 	}
 
-	// Token: 0x06008E13 RID: 36371 RVA: 0x0035D7A2 File Offset: 0x0035B9A2
+	// Token: 0x06008E3C RID: 36412 RVA: 0x0035F27A File Offset: 0x0035D47A
 	public XUiV_ImageBased(XUi _xui, string _id)
 		: base(_xui, _id)
 	{
 	}
 
-	// Token: 0x06008E14 RID: 36372 RVA: 0x0035D7B7 File Offset: 0x0035B9B7
+	// Token: 0x06008E3D RID: 36413 RVA: 0x0035F28F File Offset: 0x0035D48F
 	public override void SetDefaults(XUiController _parent)
 	{
 		base.SetDefaults(_parent);
@@ -188,31 +188,31 @@ public abstract class XUiV_ImageBased : XUiView_WidgetBased
 		this.Type = UIBasicSprite.Type.Simple;
 	}
 
-	// Token: 0x04006890 RID: 26768
+	// Token: 0x040068A6 RID: 26790
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool keepSourceAspectRatio;
 
-	// Token: 0x04006891 RID: 26769
+	// Token: 0x040068A7 RID: 26791
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public UIBasicSprite.Type type;
 
-	// Token: 0x04006892 RID: 26770
+	// Token: 0x040068A8 RID: 26792
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public UIBasicSprite.Flip flip;
 
-	// Token: 0x04006893 RID: 26771
+	// Token: 0x040068A9 RID: 26793
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool fillCenter;
 
-	// Token: 0x04006894 RID: 26772
+	// Token: 0x040068AA RID: 26794
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool foregroundLayer;
 
-	// Token: 0x04006895 RID: 26773
+	// Token: 0x040068AB RID: 26795
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float globalOpacityModifier = 1f;
 
-	// Token: 0x04006896 RID: 26774
+	// Token: 0x040068AC RID: 26796
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float previousGlobalOpacity;
 }

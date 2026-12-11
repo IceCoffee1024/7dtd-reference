@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000EFE RID: 3838
+// Token: 0x02000F00 RID: 3840
 [Preserve]
 public class XUiC_CharacterCosmeticWindowGroup : XUiController
 {
-	// Token: 0x060077CE RID: 30670 RVA: 0x002D4144 File Offset: 0x002D2344
+	// Token: 0x060077F3 RID: 30707 RVA: 0x002D5820 File Offset: 0x002D3A20
 	public override void Init()
 	{
 		base.Init();
@@ -23,7 +23,7 @@ public class XUiC_CharacterCosmeticWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x060077CF RID: 30671 RVA: 0x002D4193 File Offset: 0x002D2393
+	// Token: 0x060077F4 RID: 30708 RVA: 0x002D586F File Offset: 0x002D3A6F
 	public static void Open(XUi xui, EquipmentSlots slot)
 	{
 		GUIWindowManager windowManager = xui.playerUI.windowManager;
@@ -31,7 +31,7 @@ public class XUiC_CharacterCosmeticWindowGroup : XUiController
 		((XUiC_CharacterCosmeticWindowGroup)((XUiWindowGroup)windowManager.GetWindow("cosmetics")).Controller).SetEquipSlot(slot);
 	}
 
-	// Token: 0x060077D0 RID: 30672 RVA: 0x002D41CC File Offset: 0x002D23CC
+	// Token: 0x060077F5 RID: 30709 RVA: 0x002D58A8 File Offset: 0x002D3AA8
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -45,7 +45,7 @@ public class XUiC_CharacterCosmeticWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x060077D1 RID: 30673 RVA: 0x002D421C File Offset: 0x002D241C
+	// Token: 0x060077F6 RID: 30710 RVA: 0x002D58F8 File Offset: 0x002D3AF8
 	public void SetEquipSlot(EquipmentSlots equipSlot)
 	{
 		if (equipSlot != EquipmentSlots.Count)
@@ -54,7 +54,7 @@ public class XUiC_CharacterCosmeticWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x060077D2 RID: 30674 RVA: 0x002D422F File Offset: 0x002D242F
+	// Token: 0x060077F7 RID: 30711 RVA: 0x002D590B File Offset: 0x002D3B0B
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -64,21 +64,21 @@ public class XUiC_CharacterCosmeticWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x060077D3 RID: 30675 RVA: 0x002D4255 File Offset: 0x002D2455
+	// Token: 0x060077F8 RID: 30712 RVA: 0x002D5931 File Offset: 0x002D3B31
 	public void ResetPreview()
 	{
 		this.characterCosmeticWindow.MakePreview();
 	}
 
-	// Token: 0x040058BB RID: 22715
+	// Token: 0x040058D0 RID: 22736
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_WindowNonPagingHeader nonPagingHeaderWindow;
 
-	// Token: 0x040058BC RID: 22716
+	// Token: 0x040058D1 RID: 22737
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_CharacterCosmeticWindow characterCosmeticWindow;
 
-	// Token: 0x040058BD RID: 22717
+	// Token: 0x040058D2 RID: 22738
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_CharacterCosmeticsListWindow characterCosmeticListWindow;
 }

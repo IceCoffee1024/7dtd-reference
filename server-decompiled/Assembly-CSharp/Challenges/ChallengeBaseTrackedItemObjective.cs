@@ -5,24 +5,24 @@ using UnityEngine.Scripting;
 
 namespace Challenges
 {
-	// Token: 0x02001955 RID: 6485
+	// Token: 0x02001967 RID: 6503
 	[Preserve]
 	public class ChallengeBaseTrackedItemObjective : BaseChallengeObjective
 	{
-		// Token: 0x0600C794 RID: 51092 RVA: 0x00491FE6 File Offset: 0x004901E6
+		// Token: 0x0600C804 RID: 51204 RVA: 0x004952C2 File Offset: 0x004934C2
 		public override void Init()
 		{
 			this.expectedItem = ItemClass.GetItem(this.itemClassID, false);
 			this.expectedItemClass = ItemClass.GetItemClass(this.itemClassID, false);
 		}
 
-		// Token: 0x0600C795 RID: 51093 RVA: 0x0049200C File Offset: 0x0049020C
+		// Token: 0x0600C805 RID: 51205 RVA: 0x004952E8 File Offset: 0x004934E8
 		public void SetupItem(string itemID)
 		{
 			this.itemClassID = itemID;
 		}
 
-		// Token: 0x0600C796 RID: 51094 RVA: 0x00492018 File Offset: 0x00490218
+		// Token: 0x0600C806 RID: 51206 RVA: 0x004952F4 File Offset: 0x004934F4
 		public override void HandleAddHooks()
 		{
 			if (this.expectedItemClass != null)
@@ -44,7 +44,7 @@ namespace Challenges
 			base.HandleAddHooks();
 		}
 
-		// Token: 0x0600C797 RID: 51095 RVA: 0x004920D4 File Offset: 0x004902D4
+		// Token: 0x0600C807 RID: 51207 RVA: 0x004953B0 File Offset: 0x004935B0
 		public override void HandleTrackingStarted()
 		{
 			base.HandleTrackingStarted();
@@ -56,7 +56,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C798 RID: 51096 RVA: 0x00492121 File Offset: 0x00490321
+		// Token: 0x0600C808 RID: 51208 RVA: 0x004953FD File Offset: 0x004935FD
 		public override void HandleTrackingEnded()
 		{
 			base.HandleTrackingEnded();
@@ -67,7 +67,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C799 RID: 51097 RVA: 0x00492150 File Offset: 0x00490350
+		// Token: 0x0600C809 RID: 51209 RVA: 0x0049542C File Offset: 0x0049362C
 		public override void ParseElement(XElement e)
 		{
 			base.ParseElement(e);
@@ -89,7 +89,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C79A RID: 51098 RVA: 0x00492218 File Offset: 0x00490418
+		// Token: 0x0600C80A RID: 51210 RVA: 0x004954F4 File Offset: 0x004936F4
 		public override void CopyValues(BaseChallengeObjective obj, BaseChallengeObjective objFromClass)
 		{
 			base.CopyValues(obj, objFromClass);
@@ -103,13 +103,13 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C79B RID: 51099 RVA: 0x000200DA File Offset: 0x0001E2DA
+		// Token: 0x0600C80B RID: 51211 RVA: 0x0001FF22 File Offset: 0x0001E122
 		public override BaseChallengeObjective Clone()
 		{
 			return null;
 		}
 
-		// Token: 0x0600C79C RID: 51100 RVA: 0x00492267 File Offset: 0x00490467
+		// Token: 0x0600C80C RID: 51212 RVA: 0x00495543 File Offset: 0x00493743
 		public override void CompleteObjective(bool handleComplete = true)
 		{
 			base.Current = this.MaxCount;
@@ -120,31 +120,31 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x040096CC RID: 38604
+		// Token: 0x04009737 RID: 38711
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public ItemValue expectedItem = ItemValue.None;
 
-		// Token: 0x040096CD RID: 38605
+		// Token: 0x04009738 RID: 38712
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public ItemClass expectedItemClass;
 
-		// Token: 0x040096CE RID: 38606
+		// Token: 0x04009739 RID: 38713
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string itemClassID = "";
 
-		// Token: 0x040096CF RID: 38607
+		// Token: 0x0400973A RID: 38714
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string overrideTrackerIndexName;
 
-		// Token: 0x040096D0 RID: 38608
+		// Token: 0x0400973B RID: 38715
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float trackDistance = 20f;
 
-		// Token: 0x040096D1 RID: 38609
+		// Token: 0x0400973C RID: 38716
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool disableTracking;
 
-		// Token: 0x040096D2 RID: 38610
+		// Token: 0x0400973D RID: 38717
 		public TrackingEntry trackingEntry;
 	}
 }

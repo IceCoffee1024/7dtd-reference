@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001333 RID: 4915
+// Token: 0x02001338 RID: 4920
 public struct HitInfoDetails
 {
-	// Token: 0x17001286 RID: 4742
-	// (get) Token: 0x06009B03 RID: 39683 RVA: 0x003AC1C8 File Offset: 0x003AA3C8
+	// Token: 0x1700128C RID: 4748
+	// (get) Token: 0x06009B3C RID: 39740 RVA: 0x003AE6F0 File Offset: 0x003AC8F0
 	public BlockValue blockValue
 	{
 		get
@@ -14,8 +14,8 @@ public struct HitInfoDetails
 		}
 	}
 
-	// Token: 0x17001287 RID: 4743
-	// (get) Token: 0x06009B04 RID: 39684 RVA: 0x003AC1D5 File Offset: 0x003AA3D5
+	// Token: 0x1700128D RID: 4749
+	// (get) Token: 0x06009B3D RID: 39741 RVA: 0x003AE6FD File Offset: 0x003AC8FD
 	public WaterValue waterValue
 	{
 		get
@@ -24,8 +24,8 @@ public struct HitInfoDetails
 		}
 	}
 
-	// Token: 0x17001288 RID: 4744
-	// (get) Token: 0x06009B05 RID: 39685 RVA: 0x003AC1E2 File Offset: 0x003AA3E2
+	// Token: 0x1700128E RID: 4750
+	// (get) Token: 0x06009B3E RID: 39742 RVA: 0x003AE70A File Offset: 0x003AC90A
 	public PropRef propRef
 	{
 		get
@@ -34,8 +34,8 @@ public struct HitInfoDetails
 		}
 	}
 
-	// Token: 0x17001289 RID: 4745
-	// (get) Token: 0x06009B06 RID: 39686 RVA: 0x003AC1EF File Offset: 0x003AA3EF
+	// Token: 0x1700128F RID: 4751
+	// (get) Token: 0x06009B3F RID: 39743 RVA: 0x003AE717 File Offset: 0x003AC917
 	public PropValue propValue
 	{
 		get
@@ -44,8 +44,8 @@ public struct HitInfoDetails
 		}
 	}
 
-	// Token: 0x1700128A RID: 4746
-	// (get) Token: 0x06009B07 RID: 39687 RVA: 0x003AC1FC File Offset: 0x003AA3FC
+	// Token: 0x17001290 RID: 4752
+	// (get) Token: 0x06009B40 RID: 39744 RVA: 0x003AE724 File Offset: 0x003AC924
 	public BlockValueRef blockValueRef
 	{
 		get
@@ -62,7 +62,7 @@ public struct HitInfoDetails
 		}
 	}
 
-	// Token: 0x06009B08 RID: 39688 RVA: 0x003AC24B File Offset: 0x003AA44B
+	// Token: 0x06009B41 RID: 39745 RVA: 0x003AE773 File Offset: 0x003AC973
 	public void Clear()
 	{
 		this.pos = Vector3.zero;
@@ -73,7 +73,7 @@ public struct HitInfoDetails
 		this.distanceSq = 0f;
 	}
 
-	// Token: 0x06009B09 RID: 39689 RVA: 0x003AC28C File Offset: 0x003AA48C
+	// Token: 0x06009B42 RID: 39746 RVA: 0x003AE7B4 File Offset: 0x003AC9B4
 	public void CopyFrom(HitInfoDetails _other)
 	{
 		this.pos = _other.pos;
@@ -84,7 +84,7 @@ public struct HitInfoDetails
 		this.distanceSq = _other.distanceSq;
 	}
 
-	// Token: 0x06009B0A RID: 39690 RVA: 0x003AC2E4 File Offset: 0x003AA4E4
+	// Token: 0x06009B43 RID: 39747 RVA: 0x003AE80C File Offset: 0x003ACA0C
 	public HitInfoDetails Clone()
 	{
 		HitInfoDetails hitInfoDetails = default(HitInfoDetails);
@@ -92,35 +92,35 @@ public struct HitInfoDetails
 		return hitInfoDetails;
 	}
 
-	// Token: 0x040074D8 RID: 29912
+	// Token: 0x040074FC RID: 29948
 	public Vector3 pos;
 
-	// Token: 0x040074D9 RID: 29913
+	// Token: 0x040074FD RID: 29949
 	public Vector3i blockPos;
 
-	// Token: 0x040074DA RID: 29914
+	// Token: 0x040074FE RID: 29950
 	public HitInfoDetails.VoxelData voxelData;
 
-	// Token: 0x040074DB RID: 29915
+	// Token: 0x040074FF RID: 29951
 	public HitInfoDetails.PropData propData;
 
-	// Token: 0x040074DC RID: 29916
+	// Token: 0x04007500 RID: 29952
 	public BlockFace blockFace;
 
-	// Token: 0x040074DD RID: 29917
+	// Token: 0x04007501 RID: 29953
 	public float distanceSq;
 
-	// Token: 0x02001334 RID: 4916
+	// Token: 0x02001339 RID: 4921
 	public struct VoxelData : IEquatable<HitInfoDetails.VoxelData>
 	{
-		// Token: 0x06009B0B RID: 39691 RVA: 0x003AC307 File Offset: 0x003AA507
+		// Token: 0x06009B44 RID: 39748 RVA: 0x003AE82F File Offset: 0x003ACA2F
 		public void Set(BlockValue _bv, WaterValue _wv)
 		{
 			this.BlockValue = _bv;
 			this.WaterValue = _wv;
 		}
 
-		// Token: 0x06009B0C RID: 39692 RVA: 0x003AC318 File Offset: 0x003AA518
+		// Token: 0x06009B45 RID: 39749 RVA: 0x003AE840 File Offset: 0x003ACA40
 		public static HitInfoDetails.VoxelData GetFrom(ChunkCluster _cc, Vector3i _blockPos)
 		{
 			return new HitInfoDetails.VoxelData
@@ -130,7 +130,7 @@ public struct HitInfoDetails
 			};
 		}
 
-		// Token: 0x06009B0D RID: 39693 RVA: 0x003AC34C File Offset: 0x003AA54C
+		// Token: 0x06009B46 RID: 39750 RVA: 0x003AE874 File Offset: 0x003ACA74
 		public static HitInfoDetails.VoxelData GetFrom(World _world, Vector3i _blockPos)
 		{
 			return new HitInfoDetails.VoxelData
@@ -140,7 +140,7 @@ public struct HitInfoDetails
 			};
 		}
 
-		// Token: 0x06009B0E RID: 39694 RVA: 0x003AC380 File Offset: 0x003AA580
+		// Token: 0x06009B47 RID: 39751 RVA: 0x003AE8A8 File Offset: 0x003ACAA8
 		public static HitInfoDetails.VoxelData GetFrom(IChunk _chunk, int _x, int _y, int _z)
 		{
 			return new HitInfoDetails.VoxelData
@@ -150,60 +150,60 @@ public struct HitInfoDetails
 			};
 		}
 
-		// Token: 0x06009B0F RID: 39695 RVA: 0x003AC3B6 File Offset: 0x003AA5B6
+		// Token: 0x06009B48 RID: 39752 RVA: 0x003AE8DE File Offset: 0x003ACADE
 		public bool IsOnlyAir()
 		{
 			return this.BlockValue.isair && !this.WaterValue.HasMass();
 		}
 
-		// Token: 0x06009B10 RID: 39696 RVA: 0x003AC3D5 File Offset: 0x003AA5D5
+		// Token: 0x06009B49 RID: 39753 RVA: 0x003AE8FD File Offset: 0x003ACAFD
 		public bool IsOnlyWater()
 		{
 			return this.BlockValue.isair && this.WaterValue.HasMass();
 		}
 
-		// Token: 0x06009B11 RID: 39697 RVA: 0x003AC3F1 File Offset: 0x003AA5F1
+		// Token: 0x06009B4A RID: 39754 RVA: 0x003AE919 File Offset: 0x003ACB19
 		public bool Equals(HitInfoDetails.VoxelData _other)
 		{
 			return this.BlockValue.Equals(_other.BlockValue) && this.WaterValue.HasMass() == _other.WaterValue.HasMass();
 		}
 
-		// Token: 0x06009B12 RID: 39698 RVA: 0x003AC421 File Offset: 0x003AA621
+		// Token: 0x06009B4B RID: 39755 RVA: 0x003AE949 File Offset: 0x003ACB49
 		public void Clear()
 		{
 			this.BlockValue = BlockValue.Air;
 			this.WaterValue = WaterValue.Empty;
 		}
 
-		// Token: 0x040074DE RID: 29918
+		// Token: 0x04007502 RID: 29954
 		public BlockValue BlockValue;
 
-		// Token: 0x040074DF RID: 29919
+		// Token: 0x04007503 RID: 29955
 		public WaterValue WaterValue;
 	}
 
-	// Token: 0x02001335 RID: 4917
+	// Token: 0x0200133A RID: 4922
 	public struct PropData : IEquatable<HitInfoDetails.PropData>
 	{
-		// Token: 0x1700128B RID: 4747
-		// (get) Token: 0x06009B13 RID: 39699 RVA: 0x003AC439 File Offset: 0x003AA639
-		// (set) Token: 0x06009B14 RID: 39700 RVA: 0x003AC441 File Offset: 0x003AA641
+		// Token: 0x17001291 RID: 4753
+		// (get) Token: 0x06009B4C RID: 39756 RVA: 0x003AE961 File Offset: 0x003ACB61
+		// (set) Token: 0x06009B4D RID: 39757 RVA: 0x003AE969 File Offset: 0x003ACB69
 		public PropRef PropRef
 		{
 			readonly get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x1700128C RID: 4748
-		// (get) Token: 0x06009B15 RID: 39701 RVA: 0x003AC44A File Offset: 0x003AA64A
-		// (set) Token: 0x06009B16 RID: 39702 RVA: 0x003AC452 File Offset: 0x003AA652
+		// Token: 0x17001292 RID: 4754
+		// (get) Token: 0x06009B4E RID: 39758 RVA: 0x003AE972 File Offset: 0x003ACB72
+		// (set) Token: 0x06009B4F RID: 39759 RVA: 0x003AE97A File Offset: 0x003ACB7A
 		public PropValue PropValue
 		{
 			readonly get; [PublicizedFrom(EAccessModifier.Private)]
 			set;
 		}
 
-		// Token: 0x06009B17 RID: 39703 RVA: 0x003AC45C File Offset: 0x003AA65C
+		// Token: 0x06009B50 RID: 39760 RVA: 0x003AE984 File Offset: 0x003ACB84
 		public static HitInfoDetails.PropData GetFrom(ChunkCluster cc, Transform transform)
 		{
 			PropReference propReference;
@@ -224,26 +224,26 @@ public struct HitInfoDetails
 			};
 		}
 
-		// Token: 0x06009B18 RID: 39704 RVA: 0x003AC4B8 File Offset: 0x003AA6B8
+		// Token: 0x06009B51 RID: 39761 RVA: 0x003AE9E0 File Offset: 0x003ACBE0
 		public override string ToString()
 		{
 			return string.Format("PropRef=[{0}], PropValue=[{1}]", this.PropRef, this.PropValue);
 		}
 
-		// Token: 0x06009B19 RID: 39705 RVA: 0x003AC4DA File Offset: 0x003AA6DA
+		// Token: 0x06009B52 RID: 39762 RVA: 0x003AEA02 File Offset: 0x003ACC02
 		public void Clear()
 		{
 			this.PropRef = PropRef.Default;
 			this.PropValue = HitInfoDetails.PropData.Empty.PropValue;
 		}
 
-		// Token: 0x06009B1A RID: 39706 RVA: 0x003AC4F8 File Offset: 0x003AA6F8
+		// Token: 0x06009B53 RID: 39763 RVA: 0x003AEA20 File Offset: 0x003ACC20
 		public bool Equals(HitInfoDetails.PropData other)
 		{
 			return this.PropRef.Equals(other.PropRef) && this.PropValue.Equals(other.PropValue);
 		}
 
-		// Token: 0x06009B1B RID: 39707 RVA: 0x003AC534 File Offset: 0x003AA734
+		// Token: 0x06009B54 RID: 39764 RVA: 0x003AEA5C File Offset: 0x003ACC5C
 		public override bool Equals(object obj)
 		{
 			if (obj is HitInfoDetails.PropData)
@@ -254,25 +254,25 @@ public struct HitInfoDetails
 			return false;
 		}
 
-		// Token: 0x06009B1C RID: 39708 RVA: 0x003AC559 File Offset: 0x003AA759
+		// Token: 0x06009B55 RID: 39765 RVA: 0x003AEA81 File Offset: 0x003ACC81
 		public override int GetHashCode()
 		{
 			return HashCode.Combine<PropRef, PropValue>(this.PropRef, this.PropValue);
 		}
 
-		// Token: 0x06009B1D RID: 39709 RVA: 0x003AC56C File Offset: 0x003AA76C
+		// Token: 0x06009B56 RID: 39766 RVA: 0x003AEA94 File Offset: 0x003ACC94
 		public static bool operator ==(HitInfoDetails.PropData left, HitInfoDetails.PropData right)
 		{
 			return left.Equals(right);
 		}
 
-		// Token: 0x06009B1E RID: 39710 RVA: 0x003AC576 File Offset: 0x003AA776
+		// Token: 0x06009B57 RID: 39767 RVA: 0x003AEA9E File Offset: 0x003ACC9E
 		public static bool operator !=(HitInfoDetails.PropData left, HitInfoDetails.PropData right)
 		{
 			return !left.Equals(right);
 		}
 
-		// Token: 0x040074E0 RID: 29920
+		// Token: 0x04007504 RID: 29956
 		public static readonly HitInfoDetails.PropData Empty = new HitInfoDetails.PropData
 		{
 			PropRef = PropRef.Default,

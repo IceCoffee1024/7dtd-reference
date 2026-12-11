@@ -4,11 +4,11 @@ using PrefabVolumes;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020010D9 RID: 4313
+// Token: 0x020010DB RID: 4315
 [Preserve]
 public class XUiC_WoPropsPOIMarker : XUiController, ISelectionBoxCallback, ISelectionCategoryCallback
 {
-	// Token: 0x06008915 RID: 35093 RVA: 0x00347BE8 File Offset: 0x00345DE8
+	// Token: 0x0600893B RID: 35131 RVA: 0x00349528 File Offset: 0x00347728
 	public override void Init()
 	{
 		base.Init();
@@ -128,14 +128,14 @@ public class XUiC_WoPropsPOIMarker : XUiController, ISelectionBoxCallback, ISele
 		}
 	}
 
-	// Token: 0x06008916 RID: 35094 RVA: 0x00347FF0 File Offset: 0x003461F0
+	// Token: 0x0600893C RID: 35132 RVA: 0x00349930 File Offset: 0x00347B30
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnCreateMarker_OnPress(XUiController _sender, int _mouseButton)
 	{
 		this.spawnNewMarker();
 	}
 
-	// Token: 0x06008917 RID: 35095 RVA: 0x00347FF8 File Offset: 0x003461F8
+	// Token: 0x0600893D RID: 35133 RVA: 0x00349938 File Offset: 0x00347B38
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnDeleteMarker_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -150,7 +150,7 @@ public class XUiC_WoPropsPOIMarker : XUiController, ISelectionBoxCallback, ISele
 		PrefabVolumeManager.Instance.SelectionBoxDelete(PrefabVolumeAbs.EVolumeType.Marker, selectionBox, false);
 	}
 
-	// Token: 0x06008918 RID: 35096 RVA: 0x00348030 File Offset: 0x00346230
+	// Token: 0x0600893E RID: 35134 RVA: 0x00349970 File Offset: 0x00347B70
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void MarkerList_SelectionChanged(XUiC_List<XUiC_PrefabMarkerList.PrefabMarkerEntry> _list, XUiC_PrefabMarkerList.PrefabMarkerEntry _previousEntry, XUiC_PrefabMarkerList.PrefabMarkerEntry _newEntry)
 	{
@@ -174,7 +174,7 @@ public class XUiC_WoPropsPOIMarker : XUiController, ISelectionBoxCallback, ISele
 		}
 	}
 
-	// Token: 0x06008919 RID: 35097 RVA: 0x003480AC File Offset: 0x003462AC
+	// Token: 0x0600893F RID: 35135 RVA: 0x003499EC File Offset: 0x00347BEC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool modifyCurrentMarker(Action<Marker> _modifyAction)
 	{
@@ -192,7 +192,7 @@ public class XUiC_WoPropsPOIMarker : XUiController, ISelectionBoxCallback, ISele
 		return true;
 	}
 
-	// Token: 0x0600891A RID: 35098 RVA: 0x003480F8 File Offset: 0x003462F8
+	// Token: 0x06008940 RID: 35136 RVA: 0x00349A38 File Offset: 0x00347C38
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Tags_OnChangeHandler(XUiController _sender, string _text, bool _changeFromCode)
 	{
@@ -202,7 +202,7 @@ public class XUiC_WoPropsPOIMarker : XUiController, ISelectionBoxCallback, ISele
 		});
 	}
 
-	// Token: 0x0600891B RID: 35099 RVA: 0x00348128 File Offset: 0x00346328
+	// Token: 0x06008941 RID: 35137 RVA: 0x00349A68 File Offset: 0x00347C68
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PartSpawnChance_OnValueChanged(XUiController _sender, double _oldValue, double _newValue)
 	{
@@ -212,7 +212,7 @@ public class XUiC_WoPropsPOIMarker : XUiController, ISelectionBoxCallback, ISele
 		});
 	}
 
-	// Token: 0x0600891C RID: 35100 RVA: 0x00348158 File Offset: 0x00346358
+	// Token: 0x06008942 RID: 35138 RVA: 0x00349A98 File Offset: 0x00347C98
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Rotations_OnValueChanged(XUiController _sender, long _oldValue, long _newValue)
 	{
@@ -222,7 +222,7 @@ public class XUiC_WoPropsPOIMarker : XUiController, ISelectionBoxCallback, ISele
 		});
 	}
 
-	// Token: 0x0600891D RID: 35101 RVA: 0x00348188 File Offset: 0x00346388
+	// Token: 0x06008943 RID: 35139 RVA: 0x00349AC8 File Offset: 0x00347CC8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void txtPoiMarkerPartName_OnValueChanged(XUiController _sender, string _text, bool _validInput, bool _changeFromCode)
 	{
@@ -236,7 +236,7 @@ public class XUiC_WoPropsPOIMarker : XUiController, ISelectionBoxCallback, ISele
 		});
 	}
 
-	// Token: 0x0600891E RID: 35102 RVA: 0x003481C0 File Offset: 0x003463C0
+	// Token: 0x06008944 RID: 35140 RVA: 0x00349B00 File Offset: 0x00347D00
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void GroupName_OnChangeHandler(XUiController _sender, string _text, bool _changeFromCode)
 	{
@@ -255,7 +255,7 @@ public class XUiC_WoPropsPOIMarker : XUiController, ISelectionBoxCallback, ISele
 		this.markerList.RefreshBindingsSelfAndChildren();
 	}
 
-	// Token: 0x0600891F RID: 35103 RVA: 0x00348204 File Offset: 0x00346404
+	// Token: 0x06008945 RID: 35141 RVA: 0x00349B44 File Offset: 0x00347D44
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void MarkerType_OnValueChanged(XUiController _sender, Marker.MarkerTypes _oldValue, Marker.MarkerTypes _newValue)
 	{
@@ -271,7 +271,7 @@ public class XUiC_WoPropsPOIMarker : XUiController, ISelectionBoxCallback, ISele
 		});
 	}
 
-	// Token: 0x06008920 RID: 35104 RVA: 0x00348234 File Offset: 0x00346434
+	// Token: 0x06008946 RID: 35142 RVA: 0x00349B74 File Offset: 0x00347D74
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void MarkerSize_OnValueChanged(XUiController _sender, Marker.MarkerSize _oldValue, Marker.MarkerSize _newValue)
 	{
@@ -285,7 +285,7 @@ public class XUiC_WoPropsPOIMarker : XUiController, ISelectionBoxCallback, ISele
 		});
 	}
 
-	// Token: 0x06008921 RID: 35105 RVA: 0x0034826C File Offset: 0x0034646C
+	// Token: 0x06008947 RID: 35143 RVA: 0x00349BAC File Offset: 0x00347DAC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool StartSize_ModifyVector(string _text, bool _changeFromCode, int _dimension, Vector3i _currentValue, out Vector3i _newValue)
 	{
@@ -316,7 +316,7 @@ public class XUiC_WoPropsPOIMarker : XUiController, ISelectionBoxCallback, ISele
 		return true;
 	}
 
-	// Token: 0x06008922 RID: 35106 RVA: 0x003482E8 File Offset: 0x003464E8
+	// Token: 0x06008948 RID: 35144 RVA: 0x00349C28 File Offset: 0x00347E28
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void modifyStartPos(string _text, bool _changeFromCode, int _dimension)
 	{
@@ -338,7 +338,7 @@ public class XUiC_WoPropsPOIMarker : XUiController, ISelectionBoxCallback, ISele
 		PrefabVolumeManager.Instance.UpdatePropertiesServer(prefabInstance.id, num, marker2);
 	}
 
-	// Token: 0x06008923 RID: 35107 RVA: 0x00348348 File Offset: 0x00346548
+	// Token: 0x06008949 RID: 35145 RVA: 0x00349C88 File Offset: 0x00347E88
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void modifySize(string _text, bool _changeFromCode, int _dimension)
 	{
@@ -365,14 +365,14 @@ public class XUiC_WoPropsPOIMarker : XUiController, ISelectionBoxCallback, ISele
 		PrefabVolumeManager.Instance.UpdatePropertiesServer(prefabInstance.id, num, marker2);
 	}
 
-	// Token: 0x06008924 RID: 35108 RVA: 0x003483B8 File Offset: 0x003465B8
+	// Token: 0x0600894A RID: 35146 RVA: 0x00349CF8 File Offset: 0x00347EF8
 	public override void Update(float _dt)
 	{
 		base.RefreshBindings();
 		base.Update(_dt);
 	}
 
-	// Token: 0x06008925 RID: 35109 RVA: 0x003483C8 File Offset: 0x003465C8
+	// Token: 0x0600894B RID: 35147 RVA: 0x00349D08 File Offset: 0x00347F08
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -394,7 +394,7 @@ public class XUiC_WoPropsPOIMarker : XUiController, ISelectionBoxCallback, ISele
 		return true;
 	}
 
-	// Token: 0x06008926 RID: 35110 RVA: 0x00348471 File Offset: 0x00346671
+	// Token: 0x0600894C RID: 35148 RVA: 0x00349DB1 File Offset: 0x00347FB1
 	public override void OnOpen()
 	{
 		this.ignoreSelectionChange = true;
@@ -404,7 +404,7 @@ public class XUiC_WoPropsPOIMarker : XUiController, ISelectionBoxCallback, ISele
 		base.RefreshBindings();
 	}
 
-	// Token: 0x06008927 RID: 35111 RVA: 0x00348494 File Offset: 0x00346694
+	// Token: 0x0600894D RID: 35149 RVA: 0x00349DD4 File Offset: 0x00347FD4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateValues()
 	{
@@ -535,7 +535,7 @@ public class XUiC_WoPropsPOIMarker : XUiController, ISelectionBoxCallback, ISele
 		}
 	}
 
-	// Token: 0x06008928 RID: 35112 RVA: 0x00348740 File Offset: 0x00346940
+	// Token: 0x0600894E RID: 35150 RVA: 0x0034A080 File Offset: 0x00348280
 	public void CheckSpecialKeys(Event _ev, PlayerActionsLocal _playerActions)
 	{
 		if ((_ev.modifiers & EventModifiers.Control) != EventModifiers.None && (_ev.modifiers & EventModifiers.Shift) != EventModifiers.None && _ev.keyCode == KeyCode.Return)
@@ -564,7 +564,7 @@ public class XUiC_WoPropsPOIMarker : XUiController, ISelectionBoxCallback, ISele
 		}
 	}
 
-	// Token: 0x06008929 RID: 35113 RVA: 0x00348824 File Offset: 0x00346A24
+	// Token: 0x0600894F RID: 35151 RVA: 0x0034A164 File Offset: 0x00348364
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void spawnNewMarker()
 	{
@@ -578,7 +578,7 @@ public class XUiC_WoPropsPOIMarker : XUiController, ISelectionBoxCallback, ISele
 		PrefabVolumeManager.Instance.AddVolumeServer(PrefabVolumeAbs.EVolumeType.Marker, vector3i2, vector3i);
 	}
 
-	// Token: 0x0600892A RID: 35114 RVA: 0x00348889 File Offset: 0x00346A89
+	// Token: 0x06008950 RID: 35152 RVA: 0x0034A1C9 File Offset: 0x003483C9
 	public override void Cleanup()
 	{
 		base.Cleanup();
@@ -592,7 +592,7 @@ public class XUiC_WoPropsPOIMarker : XUiController, ISelectionBoxCallback, ISele
 		XUiC_WoPropsPOIMarker.Instance = null;
 	}
 
-	// Token: 0x0600892B RID: 35115 RVA: 0x003488C0 File Offset: 0x00346AC0
+	// Token: 0x06008951 RID: 35153 RVA: 0x0034A200 File Offset: 0x00348400
 	public bool OnSelectionBoxActivated(SelectionBox _box, bool _bActivated)
 	{
 		this.updateValues();
@@ -600,14 +600,14 @@ public class XUiC_WoPropsPOIMarker : XUiController, ISelectionBoxCallback, ISele
 		return true;
 	}
 
-	// Token: 0x0600892C RID: 35116 RVA: 0x003488D5 File Offset: 0x00346AD5
+	// Token: 0x06008952 RID: 35154 RVA: 0x0034A215 File Offset: 0x00348415
 	public void OnSelectionBoxMoved(SelectionBox _box, Vector3 _moveVector)
 	{
 		PrefabVolumeManager.Instance.SelectionBoxMoved(PrefabVolumeAbs.EVolumeType.Marker, _box, _moveVector);
 		POIMarkerToolManager.UpdateAllColors();
 	}
 
-	// Token: 0x0600892D RID: 35117 RVA: 0x003488EC File Offset: 0x00346AEC
+	// Token: 0x06008953 RID: 35155 RVA: 0x0034A22C File Offset: 0x0034842C
 	public void OnSelectionBoxSized(SelectionBox _box, int _dTop, int _dBottom, int _dNorth, int _dSouth, int _dEast, int _dWest)
 	{
 		SelectionBox selectionBox;
@@ -631,31 +631,31 @@ public class XUiC_WoPropsPOIMarker : XUiController, ISelectionBoxCallback, ISele
 		POIMarkerToolManager.UpdateAllColors();
 	}
 
-	// Token: 0x0600892E RID: 35118 RVA: 0x00348947 File Offset: 0x00346B47
+	// Token: 0x06008954 RID: 35156 RVA: 0x0034A287 File Offset: 0x00348487
 	public void OnSelectionBoxMirrored(Vector3i _axis)
 	{
 		POIMarkerToolManager.UpdateAllColors();
 	}
 
-	// Token: 0x0600892F RID: 35119 RVA: 0x0034894E File Offset: 0x00346B4E
+	// Token: 0x06008955 RID: 35157 RVA: 0x0034A28E File Offset: 0x0034848E
 	public bool OnSelectionBoxDelete(SelectionBox _box, bool _checkCanDeleteOnly)
 	{
 		return PrefabVolumeManager.Instance.SelectionBoxDelete(PrefabVolumeAbs.EVolumeType.Marker, _box, _checkCanDeleteOnly);
 	}
 
-	// Token: 0x06008930 RID: 35120 RVA: 0x0033D58D File Offset: 0x0033B78D
+	// Token: 0x06008956 RID: 35158 RVA: 0x0033EECD File Offset: 0x0033D0CD
 	public bool OnSelectionBoxIsAvailable(EnumSelectionBoxAvailabilities _criteria)
 	{
 		return _criteria == EnumSelectionBoxAvailabilities.CanShowProperties || _criteria == EnumSelectionBoxAvailabilities.CanResize;
 	}
 
-	// Token: 0x06008931 RID: 35121 RVA: 0x0034895D File Offset: 0x00346B5D
+	// Token: 0x06008957 RID: 35159 RVA: 0x0034A29D File Offset: 0x0034849D
 	public void OnSelectionBoxShowProperties(bool _bVisible, GUIWindowManager _windowManager)
 	{
 		_windowManager.SwitchVisible(this.windowGroup, true);
 	}
 
-	// Token: 0x06008932 RID: 35122 RVA: 0x0034896C File Offset: 0x00346B6C
+	// Token: 0x06008958 RID: 35160 RVA: 0x0034A2AC File Offset: 0x003484AC
 	public void OnSelectionBoxRotated(SelectionBox _box)
 	{
 		this.modifyCurrentMarker(delegate(Marker _volumeCopy)
@@ -664,7 +664,7 @@ public class XUiC_WoPropsPOIMarker : XUiController, ISelectionBoxCallback, ISele
 		});
 	}
 
-	// Token: 0x06008933 RID: 35123 RVA: 0x00348994 File Offset: 0x00346B94
+	// Token: 0x06008959 RID: 35161 RVA: 0x0034A2D4 File Offset: 0x003484D4
 	public void OnSelectionBoxUserDataChanged(SelectionBox _box)
 	{
 		POIMarkerToolManager.RegisterPoiMarker(_box);
@@ -676,7 +676,7 @@ public class XUiC_WoPropsPOIMarker : XUiController, ISelectionBoxCallback, ISele
 		this.updateValues();
 	}
 
-	// Token: 0x06008934 RID: 35124 RVA: 0x003489C8 File Offset: 0x00346BC8
+	// Token: 0x0600895A RID: 35162 RVA: 0x0034A308 File Offset: 0x00348508
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updatePartSpawnerSize(SelectionBox _selBox)
 	{
@@ -719,13 +719,13 @@ public class XUiC_WoPropsPOIMarker : XUiController, ISelectionBoxCallback, ISele
 		PrefabVolumeManager.Instance.UpdatePropertiesServer(prefabInstance.id, num, marker2);
 	}
 
-	// Token: 0x06008935 RID: 35125 RVA: 0x00348947 File Offset: 0x00346B47
+	// Token: 0x0600895B RID: 35163 RVA: 0x0034A287 File Offset: 0x00348487
 	public void OnSelectionCategoryVisibilityChanged(SelectionCategory _category, bool _visible)
 	{
 		POIMarkerToolManager.UpdateAllColors();
 	}
 
-	// Token: 0x06008936 RID: 35126 RVA: 0x00348AB3 File Offset: 0x00346CB3
+	// Token: 0x0600895C RID: 35164 RVA: 0x0034A3F3 File Offset: 0x003485F3
 	public void OnSelectionCategoryBoxAdded(SelectionBox _box)
 	{
 		POIMarkerToolManager.RegisterPoiMarker(_box);
@@ -734,7 +734,7 @@ public class XUiC_WoPropsPOIMarker : XUiController, ISelectionBoxCallback, ISele
 		this.ignoreSelectionChange = false;
 	}
 
-	// Token: 0x06008937 RID: 35127 RVA: 0x00348AD5 File Offset: 0x00346CD5
+	// Token: 0x0600895D RID: 35165 RVA: 0x0034A415 File Offset: 0x00348615
 	public void OnSelectionCategoryBoxRemoved(SelectionBox _box)
 	{
 		POIMarkerToolManager.UnRegisterPoiMarker(_box);
@@ -743,74 +743,74 @@ public class XUiC_WoPropsPOIMarker : XUiController, ISelectionBoxCallback, ISele
 		this.ignoreSelectionChange = false;
 	}
 
-	// Token: 0x06008938 RID: 35128 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600895E RID: 35166 RVA: 0x000027FC File Offset: 0x000009FC
 	public void OnSelectionCategoryCleared(SelectionCategory _category)
 	{
 	}
 
-	// Token: 0x0400662E RID: 26158
+	// Token: 0x04006643 RID: 26179
 	public static string ID = "";
 
-	// Token: 0x0400662F RID: 26159
+	// Token: 0x04006644 RID: 26180
 	public static XUiC_WoPropsPOIMarker Instance;
 
-	// Token: 0x04006630 RID: 26160
+	// Token: 0x04006645 RID: 26181
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput startX;
 
-	// Token: 0x04006631 RID: 26161
+	// Token: 0x04006646 RID: 26182
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput startY;
 
-	// Token: 0x04006632 RID: 26162
+	// Token: 0x04006647 RID: 26183
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput startZ;
 
-	// Token: 0x04006633 RID: 26163
+	// Token: 0x04006648 RID: 26184
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput sizeX;
 
-	// Token: 0x04006634 RID: 26164
+	// Token: 0x04006649 RID: 26185
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput sizeY;
 
-	// Token: 0x04006635 RID: 26165
+	// Token: 0x0400664A RID: 26186
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput sizeZ;
 
-	// Token: 0x04006636 RID: 26166
+	// Token: 0x0400664B RID: 26187
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput groupName;
 
-	// Token: 0x04006637 RID: 26167
+	// Token: 0x0400664C RID: 26188
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput tags;
 
-	// Token: 0x04006638 RID: 26168
+	// Token: 0x0400664D RID: 26189
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxEnum<Marker.MarkerSize> markerSize;
 
-	// Token: 0x04006639 RID: 26169
+	// Token: 0x0400664E RID: 26190
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxEnum<Marker.MarkerTypes> markerType;
 
-	// Token: 0x0400663A RID: 26170
+	// Token: 0x0400664F RID: 26191
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_DropDown txtPoiMarkerPartName;
 
-	// Token: 0x0400663B RID: 26171
+	// Token: 0x04006650 RID: 26192
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_PrefabMarkerList markerList;
 
-	// Token: 0x0400663C RID: 26172
+	// Token: 0x04006651 RID: 26193
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxInt rotations;
 
-	// Token: 0x0400663D RID: 26173
+	// Token: 0x04006652 RID: 26194
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat partSpawnChance;
 
-	// Token: 0x0400663E RID: 26174
+	// Token: 0x04006653 RID: 26195
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool ignoreSelectionChange;
 }

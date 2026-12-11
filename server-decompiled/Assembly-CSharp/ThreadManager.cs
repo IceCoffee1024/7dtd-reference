@@ -7,20 +7,20 @@ using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Profiling;
 
-// Token: 0x02001313 RID: 4883
+// Token: 0x02001318 RID: 4888
 public static class ThreadManager
 {
 	// Token: 0x140000FE RID: 254
-	// (add) Token: 0x06009A56 RID: 39510 RVA: 0x003A921C File Offset: 0x003A741C
-	// (remove) Token: 0x06009A57 RID: 39511 RVA: 0x003A9250 File Offset: 0x003A7450
+	// (add) Token: 0x06009A8D RID: 39565 RVA: 0x003AB628 File Offset: 0x003A9828
+	// (remove) Token: 0x06009A8E RID: 39566 RVA: 0x003AB65C File Offset: 0x003A985C
 	public static event Action UpdateEv;
 
 	// Token: 0x140000FF RID: 255
-	// (add) Token: 0x06009A58 RID: 39512 RVA: 0x003A9284 File Offset: 0x003A7484
-	// (remove) Token: 0x06009A59 RID: 39513 RVA: 0x003A92B8 File Offset: 0x003A74B8
+	// (add) Token: 0x06009A8F RID: 39567 RVA: 0x003AB690 File Offset: 0x003A9890
+	// (remove) Token: 0x06009A90 RID: 39568 RVA: 0x003AB6C4 File Offset: 0x003A98C4
 	public static event Action LateUpdateEv;
 
-	// Token: 0x06009A5A RID: 39514 RVA: 0x003A92EB File Offset: 0x003A74EB
+	// Token: 0x06009A91 RID: 39569 RVA: 0x003AB6F7 File Offset: 0x003A98F7
 	public static void ReleaseTaskInfo(ThreadManager.TaskInfo _info)
 	{
 		if (((_info != null) ? _info.evStopped : null) != null)
@@ -30,8 +30,8 @@ public static class ThreadManager
 		}
 	}
 
-	// Token: 0x1700127B RID: 4731
-	// (get) Token: 0x06009A5B RID: 39515 RVA: 0x003A930D File Offset: 0x003A750D
+	// Token: 0x1700127F RID: 4735
+	// (get) Token: 0x06009A92 RID: 39570 RVA: 0x003AB719 File Offset: 0x003A9919
 	public static TaskFactory MainThreadFactory
 	{
 		get
@@ -40,7 +40,7 @@ public static class ThreadManager
 		}
 	}
 
-	// Token: 0x06009A5C RID: 39516 RVA: 0x003A931C File Offset: 0x003A751C
+	// Token: 0x06009A93 RID: 39571 RVA: 0x003AB728 File Offset: 0x003A9928
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static ThreadManager.ThreadInfo startThread(string _name, ThreadManager.ThreadFunctionDelegate _threadDelegate, ThreadManager.ThreadFunctionDelegate _threadInit, ThreadManager.ThreadFunctionLoopDelegate _threadLoop, ThreadManager.ThreadFunctionEndDelegate _threadEnd, object _parameter, ThreadManager.ExitCallbackThread _exitCallback, bool _useRealThread = false, bool _isSilent = false)
 	{
@@ -84,19 +84,19 @@ public static class ThreadManager
 		return threadInfo;
 	}
 
-	// Token: 0x06009A5D RID: 39517 RVA: 0x003A941C File Offset: 0x003A761C
+	// Token: 0x06009A94 RID: 39572 RVA: 0x003AB828 File Offset: 0x003A9A28
 	public static ThreadManager.ThreadInfo StartThread(string _name, ThreadManager.ThreadFunctionDelegate _threadDelegate, object _parameter = null, ThreadManager.ExitCallbackThread _exitCallback = null, bool _useRealThread = false, bool _isSilent = false)
 	{
 		return ThreadManager.startThread(_name, _threadDelegate, null, null, null, _parameter, _exitCallback, _useRealThread, _isSilent);
 	}
 
-	// Token: 0x06009A5E RID: 39518 RVA: 0x003A943C File Offset: 0x003A763C
+	// Token: 0x06009A95 RID: 39573 RVA: 0x003AB848 File Offset: 0x003A9A48
 	public static ThreadManager.ThreadInfo StartThread(string _name, ThreadManager.ThreadFunctionDelegate _threadInit, ThreadManager.ThreadFunctionLoopDelegate _threadLoop, ThreadManager.ThreadFunctionEndDelegate _threadEnd, object _parameter = null, ThreadManager.ExitCallbackThread _exitCallback = null, bool _useRealThread = false, bool _isSilent = false)
 	{
 		return ThreadManager.startThread(_name, null, _threadInit, _threadLoop, _threadEnd, _parameter, _exitCallback, _useRealThread, _isSilent);
 	}
 
-	// Token: 0x06009A5F RID: 39519 RVA: 0x003A945C File Offset: 0x003A765C
+	// Token: 0x06009A96 RID: 39574 RVA: 0x003AB868 File Offset: 0x003A9A68
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void myThreadInvoke(object _threadInfo)
 	{
@@ -135,8 +135,7 @@ public static class ThreadManager
 				}
 				catch (Exception ex2)
 				{
-					Log.Error("Exception in thread {0}:", new object[] { threadInfo.name });
-					Log.Exception(ex2);
+					Log.Exception(ex2, "Exception in thread " + threadInfo.name + ":", "ThreadManager", new SdtdErrorCodes?(SdtdErrorCodes.ThreadException));
 					ex = ex2;
 					flag = true;
 				}
@@ -148,8 +147,7 @@ public static class ThreadManager
 		}
 		catch (Exception ex3)
 		{
-			Log.Error("Exception in thread {0}:", new object[] { threadInfo.name });
-			Log.Exception(ex3);
+			Log.Exception(ex3, "Exception in thread " + threadInfo.name + ":", "ThreadManager", new SdtdErrorCodes?(SdtdErrorCodes.ThreadException));
 			ex = ex3;
 		}
 		finally
@@ -172,7 +170,7 @@ public static class ThreadManager
 		Profiler.EndThreadProfiling();
 	}
 
-	// Token: 0x06009A60 RID: 39520 RVA: 0x003A95F8 File Offset: 0x003A77F8
+	// Token: 0x06009A97 RID: 39575 RVA: 0x003ABA10 File Offset: 0x003A9C10
 	public static ThreadManager.TaskInfo AddSingleTask(ThreadManager.TaskFunctionDelegate _taskDelegate, object _parameter = null, ThreadManager.ExitCallbackTask _exitCallback = null, bool _endEvent = true)
 	{
 		ThreadManager.TaskInfo taskInfo = new ThreadManager.TaskInfo(_endEvent);
@@ -184,7 +182,7 @@ public static class ThreadManager
 		return taskInfo;
 	}
 
-	// Token: 0x06009A61 RID: 39521 RVA: 0x003A9640 File Offset: 0x003A7840
+	// Token: 0x06009A98 RID: 39576 RVA: 0x003ABA58 File Offset: 0x003A9C58
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void myQueuedTaskInvoke(object _taskInfo)
 	{
@@ -201,8 +199,7 @@ public static class ThreadManager
 		}
 		catch (Exception ex2)
 		{
-			Log.Error("Exception in task");
-			Log.Exception(ex2);
+			Log.Exception(ex2, "Exception in task", "ThreadManager", new SdtdErrorCodes?(SdtdErrorCodes.TaskException));
 			ex = ex2;
 		}
 		finally
@@ -224,7 +221,7 @@ public static class ThreadManager
 		Profiler.EndThreadProfiling();
 	}
 
-	// Token: 0x06009A62 RID: 39522 RVA: 0x003A972C File Offset: 0x003A792C
+	// Token: 0x06009A99 RID: 39577 RVA: 0x003ABB4C File Offset: 0x003A9D4C
 	public static void AddSingleTaskMainThread(string _name, ThreadManager.MainThreadTaskFunctionDelegate _func, object _parameter = null)
 	{
 		ThreadManager.MainThreadTaskInfo mainThreadTaskInfo = default(ThreadManager.MainThreadTaskInfo);
@@ -238,7 +235,7 @@ public static class ThreadManager
 		}
 	}
 
-	// Token: 0x06009A63 RID: 39523 RVA: 0x003A9790 File Offset: 0x003A7990
+	// Token: 0x06009A9A RID: 39578 RVA: 0x003ABBB0 File Offset: 0x003A9DB0
 	public static void AddSingleTaskMainThread(string _name, Action _func)
 	{
 		ThreadManager.AddSingleTaskMainThread(_name, delegate(object _)
@@ -247,13 +244,13 @@ public static class ThreadManager
 		}, null);
 	}
 
-	// Token: 0x06009A64 RID: 39524 RVA: 0x003A97BD File Offset: 0x003A79BD
+	// Token: 0x06009A9B RID: 39579 RVA: 0x003ABBDD File Offset: 0x003A9DDD
 	public static void RunTaskAfterFrames(Action _func, int _inFrames = 1)
 	{
 		ThreadManager.StartCoroutine(ThreadManager.runAfterFrames(_func, _inFrames));
 	}
 
-	// Token: 0x06009A65 RID: 39525 RVA: 0x003A97CC File Offset: 0x003A79CC
+	// Token: 0x06009A9C RID: 39580 RVA: 0x003ABBEC File Offset: 0x003A9DEC
 	public static void UpdateMainThreadTasks()
 	{
 		Action updateEv = ThreadManager.UpdateEv;
@@ -267,7 +264,7 @@ public static class ThreadManager
 		}
 		catch (Exception ex)
 		{
-			Log.Exception(ex);
+			Log.Exception(ex, "Failed processing tasks on main thread", "ThreadManager", new SdtdErrorCodes?(SdtdErrorCodes.TaskException));
 		}
 		int num = ThreadManager.mainThreadTasks.Count;
 		if (num == 0)
@@ -291,13 +288,13 @@ public static class ThreadManager
 			}
 			catch (Exception ex2)
 			{
-				Log.Exception(ex2);
+				Log.Exception(ex2, "Failed processing task delegates", "ThreadManager", new SdtdErrorCodes?(SdtdErrorCodes.TaskException));
 			}
 		}
 		ThreadManager.mainThreadTasksCopy.Clear();
 	}
 
-	// Token: 0x06009A66 RID: 39526 RVA: 0x003A98B0 File Offset: 0x003A7AB0
+	// Token: 0x06009A9D RID: 39581 RVA: 0x003ABCF8 File Offset: 0x003A9EF8
 	public static void LateUpdate()
 	{
 		Action lateUpdateEv = ThreadManager.LateUpdateEv;
@@ -308,7 +305,7 @@ public static class ThreadManager
 		lateUpdateEv();
 	}
 
-	// Token: 0x06009A67 RID: 39527 RVA: 0x003A98C4 File Offset: 0x003A7AC4
+	// Token: 0x06009A9E RID: 39582 RVA: 0x003ABD0C File Offset: 0x003A9F0C
 	public static void Shutdown()
 	{
 		Log.Out("Terminating threads");
@@ -338,13 +335,13 @@ public static class ThreadManager
 		goto IL_0044;
 	}
 
-	// Token: 0x06009A68 RID: 39528 RVA: 0x003A997C File Offset: 0x003A7B7C
+	// Token: 0x06009A9F RID: 39583 RVA: 0x003ABDC4 File Offset: 0x003A9FC4
 	public static void SetMonoBehaviour(MonoBehaviour _monoBehaviour)
 	{
 		ThreadManager.monoBehaviour = _monoBehaviour;
 	}
 
-	// Token: 0x06009A69 RID: 39529 RVA: 0x003A9984 File Offset: 0x003A7B84
+	// Token: 0x06009AA0 RID: 39584 RVA: 0x003ABDCC File Offset: 0x003A9FCC
 	public static Coroutine StartCoroutine(IEnumerator _e)
 	{
 		if (!ThreadManager.IsMainThread())
@@ -362,7 +359,7 @@ public static class ThreadManager
 		return null;
 	}
 
-	// Token: 0x06009A6A RID: 39530 RVA: 0x003A99DD File Offset: 0x003A7BDD
+	// Token: 0x06009AA1 RID: 39585 RVA: 0x003ABE25 File Offset: 0x003AA025
 	public static void StopCoroutine(IEnumerator _e)
 	{
 		if (ThreadManager.monoBehaviour == null)
@@ -372,7 +369,7 @@ public static class ThreadManager
 		ThreadManager.monoBehaviour.StopCoroutine(_e);
 	}
 
-	// Token: 0x06009A6B RID: 39531 RVA: 0x003A99F8 File Offset: 0x003A7BF8
+	// Token: 0x06009AA2 RID: 39586 RVA: 0x003ABE40 File Offset: 0x003AA040
 	public static void StopCoroutine(Coroutine _coroutine)
 	{
 		if (ThreadManager.monoBehaviour == null)
@@ -382,7 +379,7 @@ public static class ThreadManager
 		ThreadManager.monoBehaviour.StopCoroutine(_coroutine);
 	}
 
-	// Token: 0x06009A6C RID: 39532 RVA: 0x003A9A13 File Offset: 0x003A7C13
+	// Token: 0x06009AA3 RID: 39587 RVA: 0x003ABE5B File Offset: 0x003AA05B
 	public static void StopCoroutine(string _methodName)
 	{
 		if (ThreadManager.monoBehaviour == null)
@@ -392,7 +389,7 @@ public static class ThreadManager
 		ThreadManager.monoBehaviour.StopCoroutine(_methodName);
 	}
 
-	// Token: 0x06009A6D RID: 39533 RVA: 0x003A9A30 File Offset: 0x003A7C30
+	// Token: 0x06009AA4 RID: 39588 RVA: 0x003ABE78 File Offset: 0x003AA078
 	public static void RunCoroutine(IEnumerator _e, Action _iterCallback)
 	{
 		while (_e.MoveNext())
@@ -410,8 +407,8 @@ public static class ThreadManager
 		}
 	}
 
-	// Token: 0x1700127C RID: 4732
-	// (get) Token: 0x06009A6E RID: 39534 RVA: 0x003A9A65 File Offset: 0x003A7C65
+	// Token: 0x17001280 RID: 4736
+	// (get) Token: 0x06009AA5 RID: 39589 RVA: 0x003ABEAD File Offset: 0x003AA0AD
 	public static bool IsInSyncCoroutine
 	{
 		get
@@ -420,7 +417,7 @@ public static class ThreadManager
 		}
 	}
 
-	// Token: 0x06009A6F RID: 39535 RVA: 0x003A9A70 File Offset: 0x003A7C70
+	// Token: 0x06009AA6 RID: 39590 RVA: 0x003ABEB8 File Offset: 0x003AA0B8
 	public static void RunCoroutineSync(IEnumerator _func)
 	{
 		ThreadManager.syncCoroutineNestingLevel++;
@@ -442,7 +439,7 @@ public static class ThreadManager
 		}
 	}
 
-	// Token: 0x06009A70 RID: 39536 RVA: 0x003A9AC8 File Offset: 0x003A7CC8
+	// Token: 0x06009AA7 RID: 39591 RVA: 0x003ABF10 File Offset: 0x003AA110
 	public static IEnumerator CoroutineWrapperWithExceptionCallback(IEnumerator _enumerator, Action<Exception> _exceptionHandler)
 	{
 		Stack<IEnumerator> stack = new Stack<IEnumerator>();
@@ -478,27 +475,27 @@ public static class ThreadManager
 		yield break;
 	}
 
-	// Token: 0x06009A71 RID: 39537 RVA: 0x003A9ADE File Offset: 0x003A7CDE
+	// Token: 0x06009AA8 RID: 39592 RVA: 0x003ABF26 File Offset: 0x003AA126
 	public static void SetMainThreadRef(Thread _mainThreadRef)
 	{
 		ThreadManager.MainThreadRef = _mainThreadRef;
 		ThreadManager.MainThreadId = _mainThreadRef.ManagedThreadId;
 	}
 
-	// Token: 0x06009A72 RID: 39538 RVA: 0x003A9AF1 File Offset: 0x003A7CF1
+	// Token: 0x06009AA9 RID: 39593 RVA: 0x003ABF39 File Offset: 0x003AA139
 	public static bool IsMainThread()
 	{
 		return Thread.CurrentThread.ManagedThreadId == ThreadManager.MainThreadId;
 	}
 
-	// Token: 0x06009A73 RID: 39539 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06009AAA RID: 39594 RVA: 0x000027FC File Offset: 0x000009FC
 	[Conditional("DEBUG")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void DebugLog(string _messagePart1, string _messagePart2 = null)
 	{
 	}
 
-	// Token: 0x06009A74 RID: 39540 RVA: 0x003A9B04 File Offset: 0x003A7D04
+	// Token: 0x06009AAB RID: 39595 RVA: 0x003ABF4C File Offset: 0x003AA14C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator runAfterFrames(Action _func, int _inFrames)
 	{
@@ -515,80 +512,80 @@ public static class ThreadManager
 		yield break;
 	}
 
-	// Token: 0x04007449 RID: 29769
+	// Token: 0x0400746B RID: 29803
 	public const int cEndTime = -1;
 
-	// Token: 0x0400744A RID: 29770
+	// Token: 0x0400746C RID: 29804
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int threadTerminationTimeout = 30;
 
-	// Token: 0x0400744B RID: 29771
+	// Token: 0x0400746D RID: 29805
 	public static Thread MainThreadRef;
 
-	// Token: 0x0400744C RID: 29772
+	// Token: 0x0400746E RID: 29806
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int MainThreadId;
 
-	// Token: 0x0400744D RID: 29773
+	// Token: 0x0400746F RID: 29807
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ManualTaskScheduler MainThreadScheduler = new ManualTaskScheduler();
 
-	// Token: 0x04007450 RID: 29776
+	// Token: 0x04007472 RID: 29810
 	public static Dictionary<string, ThreadManager.ThreadInfo> ActiveThreads = new Dictionary<string, ThreadManager.ThreadInfo>();
 
-	// Token: 0x04007451 RID: 29777
+	// Token: 0x04007473 RID: 29811
 	public static int QueuedCount;
 
-	// Token: 0x04007452 RID: 29778
+	// Token: 0x04007474 RID: 29812
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly object lockObjectQueuedCounter = new object();
 
-	// Token: 0x04007453 RID: 29779
+	// Token: 0x04007475 RID: 29813
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly object lockObjectMainThreadTasks = new object();
 
-	// Token: 0x04007454 RID: 29780
+	// Token: 0x04007476 RID: 29814
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<ThreadManager.MainThreadTaskInfo> mainThreadTasks = new List<ThreadManager.MainThreadTaskInfo>(150);
 
-	// Token: 0x04007455 RID: 29781
+	// Token: 0x04007477 RID: 29815
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<ThreadManager.MainThreadTaskInfo> mainThreadTasksCopy = new List<ThreadManager.MainThreadTaskInfo>(150);
 
-	// Token: 0x04007456 RID: 29782
+	// Token: 0x04007478 RID: 29816
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static MonoBehaviour monoBehaviour;
 
-	// Token: 0x04007457 RID: 29783
+	// Token: 0x04007479 RID: 29817
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static WaitCallback queuedTaskDelegate = new WaitCallback(ThreadManager.myQueuedTaskInvoke);
 
-	// Token: 0x04007458 RID: 29784
+	// Token: 0x0400747A RID: 29818
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int syncCoroutineNestingLevel;
 
-	// Token: 0x02001314 RID: 4884
+	// Token: 0x02001319 RID: 4889
 	public class ThreadInfo
 	{
-		// Token: 0x06009A75 RID: 39541 RVA: 0x003A9B1A File Offset: 0x003A7D1A
+		// Token: 0x06009AAC RID: 39596 RVA: 0x003ABF62 File Offset: 0x003AA162
 		public void RequestTermination()
 		{
 			this.evRunning.Set();
 		}
 
-		// Token: 0x06009A76 RID: 39542 RVA: 0x003A9B28 File Offset: 0x003A7D28
+		// Token: 0x06009AAD RID: 39597 RVA: 0x003ABF70 File Offset: 0x003AA170
 		public bool TerminationRequested()
 		{
 			return this.evRunning.WaitOne(0);
 		}
 
-		// Token: 0x06009A77 RID: 39543 RVA: 0x003A9B36 File Offset: 0x003A7D36
+		// Token: 0x06009AAE RID: 39598 RVA: 0x003ABF7E File Offset: 0x003AA17E
 		public bool HasTerminated()
 		{
 			return this.evStopped.WaitOne(0);
 		}
 
-		// Token: 0x06009A78 RID: 39544 RVA: 0x003A9B44 File Offset: 0x003A7D44
+		// Token: 0x06009AAF RID: 39599 RVA: 0x003ABF8C File Offset: 0x003AA18C
 		public void WaitForEnd(int timeout = 30)
 		{
 			this.RequestTermination();
@@ -612,47 +609,47 @@ public static class ThreadManager
 			}
 		}
 
-		// Token: 0x04007459 RID: 29785
+		// Token: 0x0400747B RID: 29819
 		public object parameter;
 
-		// Token: 0x0400745A RID: 29786
+		// Token: 0x0400747C RID: 29820
 		public ThreadManager.ThreadFunctionDelegate threadDelegate;
 
-		// Token: 0x0400745B RID: 29787
+		// Token: 0x0400747D RID: 29821
 		public ThreadManager.ThreadFunctionDelegate threadInit;
 
-		// Token: 0x0400745C RID: 29788
+		// Token: 0x0400747E RID: 29822
 		public ThreadManager.ThreadFunctionLoopDelegate threadLoop;
 
-		// Token: 0x0400745D RID: 29789
+		// Token: 0x0400747F RID: 29823
 		public ThreadManager.ThreadFunctionEndDelegate threadEnd;
 
-		// Token: 0x0400745E RID: 29790
+		// Token: 0x04007480 RID: 29824
 		public string name;
 
-		// Token: 0x0400745F RID: 29791
+		// Token: 0x04007481 RID: 29825
 		public Thread thread;
 
-		// Token: 0x04007460 RID: 29792
+		// Token: 0x04007482 RID: 29826
 		public bool isSilent;
 
-		// Token: 0x04007461 RID: 29793
+		// Token: 0x04007483 RID: 29827
 		public readonly ManualResetEvent evRunning = new ManualResetEvent(false);
 
-		// Token: 0x04007462 RID: 29794
+		// Token: 0x04007484 RID: 29828
 		public readonly ManualResetEvent evStopped = new ManualResetEvent(false);
 
-		// Token: 0x04007463 RID: 29795
+		// Token: 0x04007485 RID: 29829
 		public ThreadManager.ExitCallbackThread exitCallback;
 
-		// Token: 0x04007464 RID: 29796
+		// Token: 0x04007486 RID: 29830
 		public object threadData;
 	}
 
-	// Token: 0x02001315 RID: 4885
+	// Token: 0x0200131A RID: 4890
 	public class TaskInfo
 	{
-		// Token: 0x06009A7A RID: 39546 RVA: 0x003A9BDE File Offset: 0x003A7DDE
+		// Token: 0x06009AB1 RID: 39601 RVA: 0x003AC026 File Offset: 0x003AA226
 		public TaskInfo(bool _endEvent = true)
 		{
 			if (_endEvent)
@@ -661,66 +658,66 @@ public static class ThreadManager
 			}
 		}
 
-		// Token: 0x06009A7B RID: 39547 RVA: 0x003A9BF5 File Offset: 0x003A7DF5
+		// Token: 0x06009AB2 RID: 39602 RVA: 0x003AC03D File Offset: 0x003AA23D
 		public void WaitForEnd()
 		{
 			this.evStopped.WaitOne();
 		}
 
-		// Token: 0x04007465 RID: 29797
+		// Token: 0x04007487 RID: 29831
 		public string name;
 
-		// Token: 0x04007466 RID: 29798
+		// Token: 0x04007488 RID: 29832
 		public ThreadManager.TaskFunctionDelegate taskDelegate;
 
-		// Token: 0x04007467 RID: 29799
+		// Token: 0x04007489 RID: 29833
 		public object parameter;
 
-		// Token: 0x04007468 RID: 29800
+		// Token: 0x0400748A RID: 29834
 		public ThreadManager.ExitCallbackTask exitCallback;
 
-		// Token: 0x04007469 RID: 29801
+		// Token: 0x0400748B RID: 29835
 		public ManualResetEvent evStopped;
 	}
 
-	// Token: 0x02001316 RID: 4886
+	// Token: 0x0200131B RID: 4891
 	public struct MainThreadTaskInfo
 	{
-		// Token: 0x0400746A RID: 29802
+		// Token: 0x0400748C RID: 29836
 		public string name;
 
-		// Token: 0x0400746B RID: 29803
+		// Token: 0x0400748D RID: 29837
 		public ThreadManager.MainThreadTaskFunctionDelegate taskDelegate;
 
-		// Token: 0x0400746C RID: 29804
+		// Token: 0x0400748E RID: 29838
 		public object parameter;
 	}
 
-	// Token: 0x02001317 RID: 4887
-	// (Invoke) Token: 0x06009A7D RID: 39549
+	// Token: 0x0200131C RID: 4892
+	// (Invoke) Token: 0x06009AB4 RID: 39604
 	public delegate int ThreadFunctionLoopDelegate(ThreadManager.ThreadInfo _threadInfo);
 
-	// Token: 0x02001318 RID: 4888
-	// (Invoke) Token: 0x06009A81 RID: 39553
+	// Token: 0x0200131D RID: 4893
+	// (Invoke) Token: 0x06009AB8 RID: 39608
 	public delegate void ThreadFunctionEndDelegate(ThreadManager.ThreadInfo _threadInfo, bool _exitForException);
 
-	// Token: 0x02001319 RID: 4889
-	// (Invoke) Token: 0x06009A85 RID: 39557
+	// Token: 0x0200131E RID: 4894
+	// (Invoke) Token: 0x06009ABC RID: 39612
 	public delegate void ThreadFunctionDelegate(ThreadManager.ThreadInfo _threadInfo);
 
-	// Token: 0x0200131A RID: 4890
-	// (Invoke) Token: 0x06009A89 RID: 39561
+	// Token: 0x0200131F RID: 4895
+	// (Invoke) Token: 0x06009AC0 RID: 39616
 	public delegate void TaskFunctionDelegate(ThreadManager.TaskInfo _taskInfo);
 
-	// Token: 0x0200131B RID: 4891
-	// (Invoke) Token: 0x06009A8D RID: 39565
+	// Token: 0x02001320 RID: 4896
+	// (Invoke) Token: 0x06009AC4 RID: 39620
 	public delegate void MainThreadTaskFunctionDelegate(object _parameter);
 
-	// Token: 0x0200131C RID: 4892
-	// (Invoke) Token: 0x06009A91 RID: 39569
+	// Token: 0x02001321 RID: 4897
+	// (Invoke) Token: 0x06009AC8 RID: 39624
 	public delegate void ExitCallbackThread(ThreadManager.ThreadInfo _ti, Exception _e);
 
-	// Token: 0x0200131D RID: 4893
-	// (Invoke) Token: 0x06009A95 RID: 39573
+	// Token: 0x02001322 RID: 4898
+	// (Invoke) Token: 0x06009ACC RID: 39628
 	public delegate void ExitCallbackTask(ThreadManager.TaskInfo _ti, Exception _e);
 }

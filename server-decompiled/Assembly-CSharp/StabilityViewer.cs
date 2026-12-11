@@ -5,10 +5,10 @@ using System.Threading;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Token: 0x02001309 RID: 4873
+// Token: 0x0200130E RID: 4878
 public class StabilityViewer
 {
-	// Token: 0x06009A2C RID: 39468 RVA: 0x003A7998 File Offset: 0x003A5B98
+	// Token: 0x06009A63 RID: 39523 RVA: 0x003A9D98 File Offset: 0x003A7F98
 	public StabilityViewer()
 	{
 		StabilityViewer.displayObject = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -40,8 +40,8 @@ public class StabilityViewer
 		this.CalculatedStability = false;
 	}
 
-	// Token: 0x17001276 RID: 4726
-	// (get) Token: 0x06009A2D RID: 39469 RVA: 0x002E8BED File Offset: 0x002E6DED
+	// Token: 0x1700127A RID: 4730
+	// (get) Token: 0x06009A64 RID: 39524 RVA: 0x002EA2E1 File Offset: 0x002E84E1
 	public ChunkCluster ChunkCluster0
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -59,7 +59,7 @@ public class StabilityViewer
 		}
 	}
 
-	// Token: 0x06009A2E RID: 39470 RVA: 0x003A7ACC File Offset: 0x003A5CCC
+	// Token: 0x06009A65 RID: 39525 RVA: 0x003A9ECC File Offset: 0x003A80CC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RecalcStability()
 	{
@@ -90,7 +90,7 @@ public class StabilityViewer
 		}
 	}
 
-	// Token: 0x06009A2F RID: 39471 RVA: 0x003A7C04 File Offset: 0x003A5E04
+	// Token: 0x06009A66 RID: 39526 RVA: 0x003AA004 File Offset: 0x003A8204
 	public static GameObject GetBlock(float stability)
 	{
 		GameObject gameObject = global::UnityEngine.Object.Instantiate<GameObject>(StabilityViewer.displayObject);
@@ -117,13 +117,13 @@ public class StabilityViewer
 		return gameObject;
 	}
 
-	// Token: 0x06009A30 RID: 39472 RVA: 0x003A7CA8 File Offset: 0x003A5EA8
+	// Token: 0x06009A67 RID: 39527 RVA: 0x003AA0A8 File Offset: 0x003A82A8
 	public void OnDestroy()
 	{
 		this.Clear();
 	}
 
-	// Token: 0x06009A31 RID: 39473 RVA: 0x003A7CB0 File Offset: 0x003A5EB0
+	// Token: 0x06009A68 RID: 39528 RVA: 0x003AA0B0 File Offset: 0x003A82B0
 	public void Clear()
 	{
 		StabilityViewer.TotalIterations = 0;
@@ -139,7 +139,7 @@ public class StabilityViewer
 		this.CalculatedStability = false;
 	}
 
-	// Token: 0x06009A32 RID: 39474 RVA: 0x003A7D18 File Offset: 0x003A5F18
+	// Token: 0x06009A69 RID: 39529 RVA: 0x003AA118 File Offset: 0x003A8318
 	public void StartSearch(int _asynCount = 100)
 	{
 		this.startedSearch = true;
@@ -153,7 +153,7 @@ public class StabilityViewer
 		this.updateDisplayTimer = 0f;
 	}
 
-	// Token: 0x06009A33 RID: 39475 RVA: 0x003A7D90 File Offset: 0x003A5F90
+	// Token: 0x06009A6A RID: 39530 RVA: 0x003AA190 File Offset: 0x003A8390
 	public void Update()
 	{
 		if (Time.time > this.updateDisplayTimer + 3f)
@@ -284,108 +284,108 @@ public class StabilityViewer
 		}
 	}
 
-	// Token: 0x040073DF RID: 29663
+	// Token: 0x04007401 RID: 29697
 	public static Dictionary<Vector3i, GameObject> boxes = new Dictionary<Vector3i, GameObject>();
 
-	// Token: 0x040073E0 RID: 29664
+	// Token: 0x04007402 RID: 29698
 	public static List<Vector3i> buildingChunks = new List<Vector3i>();
 
-	// Token: 0x040073E1 RID: 29665
+	// Token: 0x04007403 RID: 29699
 	public bool worldIsReady;
 
-	// Token: 0x040073E2 RID: 29666
+	// Token: 0x04007404 RID: 29700
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i startPos;
 
-	// Token: 0x040073E3 RID: 29667
+	// Token: 0x04007405 RID: 29701
 	public static List<Material> materials = new List<Material>();
 
-	// Token: 0x040073E4 RID: 29668
+	// Token: 0x04007406 RID: 29702
 	public static GameObject displayObject = null;
 
-	// Token: 0x040073E5 RID: 29669
+	// Token: 0x04007407 RID: 29703
 	public static GameObject StabilityViewBoxes = null;
 
-	// Token: 0x040073E6 RID: 29670
+	// Token: 0x04007408 RID: 29704
 	public static Material stabilityMtrl = null;
 
-	// Token: 0x040073E7 RID: 29671
+	// Token: 0x04007409 RID: 29705
 	public static int numMaterials = 7;
 
-	// Token: 0x040073E8 RID: 29672
+	// Token: 0x0400740A RID: 29706
 	public static bool bGatheringChunks = false;
 
-	// Token: 0x040073E9 RID: 29673
+	// Token: 0x0400740B RID: 29707
 	public static int TotalIterations = 0;
 
-	// Token: 0x040073EA RID: 29674
+	// Token: 0x0400740C RID: 29708
 	public static int GetBlocks = 0;
 
-	// Token: 0x040073EB RID: 29675
+	// Token: 0x0400740D RID: 29709
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Text debugText;
 
-	// Token: 0x040073EC RID: 29676
+	// Token: 0x0400740E RID: 29710
 	public int searchSizeXZ = 5;
 
-	// Token: 0x040073ED RID: 29677
+	// Token: 0x0400740F RID: 29711
 	public int searchSizeY = 2;
 
-	// Token: 0x040073EE RID: 29678
+	// Token: 0x04007410 RID: 29712
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i currSearch;
 
-	// Token: 0x040073EF RID: 29679
+	// Token: 0x04007411 RID: 29713
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int asynCount = 100;
 
-	// Token: 0x040073F0 RID: 29680
+	// Token: 0x04007412 RID: 29714
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float totalTimer;
 
-	// Token: 0x040073F1 RID: 29681
+	// Token: 0x04007413 RID: 29715
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float prevTotalTimer;
 
-	// Token: 0x040073F2 RID: 29682
+	// Token: 0x04007414 RID: 29716
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float updateDisplayTimer;
 
-	// Token: 0x040073F3 RID: 29683
+	// Token: 0x04007415 RID: 29717
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float totalTime;
 
-	// Token: 0x040073F4 RID: 29684
+	// Token: 0x04007416 RID: 29718
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameObject textGo;
 
-	// Token: 0x040073F5 RID: 29685
+	// Token: 0x04007417 RID: 29719
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Camera mainCam;
 
-	// Token: 0x040073F6 RID: 29686
+	// Token: 0x04007418 RID: 29720
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool startedSearch;
 
-	// Token: 0x040073F7 RID: 29687
+	// Token: 0x04007419 RID: 29721
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool flipFlop;
 
-	// Token: 0x040073F8 RID: 29688
+	// Token: 0x0400741A RID: 29722
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool CalculatedStability;
 
-	// Token: 0x0200130A RID: 4874
+	// Token: 0x0200130F RID: 4879
 	public class BuildStabilityBlocks
 	{
-		// Token: 0x06009A35 RID: 39477 RVA: 0x003A8291 File Offset: 0x003A6491
+		// Token: 0x06009A6C RID: 39532 RVA: 0x003AA691 File Offset: 0x003A8891
 		public BuildStabilityBlocks(Vector3i _startPos)
 		{
 			this.startPos = _startPos;
 			GameManager.Instance.StartCoroutine(this.RegisterWhenDone());
 		}
 
-		// Token: 0x06009A36 RID: 39478 RVA: 0x003A82B1 File Offset: 0x003A64B1
+		// Token: 0x06009A6D RID: 39533 RVA: 0x003AA6B1 File Offset: 0x003A88B1
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator RegisterWhenDone()
 		{
@@ -596,7 +596,7 @@ public class StabilityViewer
 			yield break;
 		}
 
-		// Token: 0x040073F9 RID: 29689
+		// Token: 0x0400741B RID: 29723
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Vector3i startPos;
 	}

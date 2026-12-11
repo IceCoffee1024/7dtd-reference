@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020015EC RID: 5612
+// Token: 0x020015F1 RID: 5617
 [Serializable]
 public class vp_ItemType : ScriptableObject
 {
-	// Token: 0x1700146C RID: 5228
-	// (get) Token: 0x0600AF07 RID: 44807 RVA: 0x0041444E File Offset: 0x0041264E
+	// Token: 0x17001472 RID: 5234
+	// (get) Token: 0x0600AF40 RID: 44864 RVA: 0x00416C2E File Offset: 0x00414E2E
 	public string DisplayNameFull
 	{
 		get
@@ -15,18 +15,18 @@ public class vp_ItemType : ScriptableObject
 		}
 	}
 
-	// Token: 0x04008249 RID: 33353
+	// Token: 0x0400826D RID: 33389
 	public string IndefiniteArticle = "a";
 
-	// Token: 0x0400824A RID: 33354
+	// Token: 0x0400826E RID: 33390
 	public string DisplayName;
 
-	// Token: 0x0400824B RID: 33355
+	// Token: 0x0400826F RID: 33391
 	public string Description;
 
-	// Token: 0x0400824C RID: 33356
+	// Token: 0x04008270 RID: 33392
 	public Texture2D Icon;
 
-	// Token: 0x0400824D RID: 33357
+	// Token: 0x04008271 RID: 33393
 	public float Space;
 }

@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020006E5 RID: 1765
+// Token: 0x020006E4 RID: 1764
 [Preserve]
 public class MinEventActionLogItemData : MinEventActionBase
 {
-	// Token: 0x06003695 RID: 13973 RVA: 0x00167C04 File Offset: 0x00165E04
+	// Token: 0x060036AD RID: 13997 RVA: 0x001681A8 File Offset: 0x001663A8
 	public override void Execute(MinEventParams _params)
 	{
 		if (_params.Self.inventory.holdingItem == null)
@@ -19,7 +19,7 @@ public class MinEventActionLogItemData : MinEventActionBase
 		});
 	}
 
-	// Token: 0x04002BE2 RID: 11234
+	// Token: 0x04002BED RID: 11245
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string message;
 }

@@ -2,7 +2,7 @@
 
 namespace Platform
 {
-	// Token: 0x02001BC5 RID: 7109
-	// (Invoke) Token: 0x0600D47E RID: 54398
+	// Token: 0x02001BD7 RID: 7127
+	// (Invoke) Token: 0x0600D4EF RID: 54511
 	public delegate void SteamGroupStatusResponse(ClientInfo _cInfo, ulong _groupId, bool _member, bool _officer);
 }

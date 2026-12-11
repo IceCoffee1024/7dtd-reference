@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x020013BC RID: 5052
+// Token: 0x020013C1 RID: 5057
 public static class BackedArrayHandleModeExtensions
 {
-	// Token: 0x06009ECA RID: 40650 RVA: 0x003C0818 File Offset: 0x003BEA18
+	// Token: 0x06009F03 RID: 40707 RVA: 0x003C2D74 File Offset: 0x003C0F74
 	public static bool CanRead(this BackedArrayHandleMode mode)
 	{
 		bool flag;
@@ -22,7 +22,7 @@ public static class BackedArrayHandleModeExtensions
 		return flag;
 	}
 
-	// Token: 0x06009ECB RID: 40651 RVA: 0x003C0858 File Offset: 0x003BEA58
+	// Token: 0x06009F04 RID: 40708 RVA: 0x003C2DB4 File Offset: 0x003C0FB4
 	public static bool CanWrite(this BackedArrayHandleMode mode)
 	{
 		bool flag;

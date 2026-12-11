@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F2A RID: 3882
+// Token: 0x02000F2C RID: 3884
 [Preserve]
 public class XUiC_CraftingToolWindow
 {

@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x0200083F RID: 2111
+// Token: 0x02000840 RID: 2112
 [Preserve]
 public class NetPackagePOIMetadataResponse : NetPackage
 {
-	// Token: 0x17000695 RID: 1685
-	// (get) Token: 0x06003D84 RID: 15748 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x17000694 RID: 1684
+	// (get) Token: 0x06003DA3 RID: 15779 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -16,8 +16,8 @@ public class NetPackagePOIMetadataResponse : NetPackage
 		}
 	}
 
-	// Token: 0x17000696 RID: 1686
-	// (get) Token: 0x06003D85 RID: 15749 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000695 RID: 1685
+	// (get) Token: 0x06003DA4 RID: 15780 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool Compress
 	{
 		get
@@ -26,7 +26,7 @@ public class NetPackagePOIMetadataResponse : NetPackage
 		}
 	}
 
-	// Token: 0x06003D86 RID: 15750 RVA: 0x001877A8 File Offset: 0x001859A8
+	// Token: 0x06003DA5 RID: 15781 RVA: 0x00188054 File Offset: 0x00186254
 	public NetPackagePOIMetadataResponse Setup(List<PrefabInstance> _pois)
 	{
 		this.metadatas = new List<PrefabInstance.POIMetadata>(_pois.Count);
@@ -42,7 +42,7 @@ public class NetPackagePOIMetadataResponse : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003D87 RID: 15751 RVA: 0x00187800 File Offset: 0x00185A00
+	// Token: 0x06003DA6 RID: 15782 RVA: 0x001880AC File Offset: 0x001862AC
 	public override void read(PooledBinaryReader _br)
 	{
 		int num = _br.ReadInt32();
@@ -53,7 +53,7 @@ public class NetPackagePOIMetadataResponse : NetPackage
 		}
 	}
 
-	// Token: 0x06003D88 RID: 15752 RVA: 0x00187840 File Offset: 0x00185A40
+	// Token: 0x06003DA7 RID: 15783 RVA: 0x001880EC File Offset: 0x001862EC
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -65,13 +65,13 @@ public class NetPackagePOIMetadataResponse : NetPackage
 		}
 	}
 
-	// Token: 0x06003D89 RID: 15753 RVA: 0x00187885 File Offset: 0x00185A85
+	// Token: 0x06003DA8 RID: 15784 RVA: 0x00188131 File Offset: 0x00186331
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		GameManager.Instance.GetDynamicPrefabDecorator().ProcessPOIMetadataReceived(this.metadatas);
 	}
 
-	// Token: 0x040031ED RID: 12781
+	// Token: 0x040031FF RID: 12799
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<PrefabInstance.POIMetadata> metadatas;
 }

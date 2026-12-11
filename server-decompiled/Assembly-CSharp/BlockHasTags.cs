@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Xml.Linq;
 using UnityEngine.Scripting;
 
-// Token: 0x0200068C RID: 1676
+// Token: 0x0200068B RID: 1675
 [Preserve]
 public class BlockHasTags : TargetedCompareRequirementBase
 {
-	// Token: 0x06003566 RID: 13670 RVA: 0x00161290 File Offset: 0x0015F490
+	// Token: 0x0600357D RID: 13693 RVA: 0x00161868 File Offset: 0x0015FA68
 	public override bool IsValid(MinEventParams _params)
 	{
 		if (!base.IsValid(_params))
@@ -33,12 +33,12 @@ public class BlockHasTags : TargetedCompareRequirementBase
 		return !flag;
 	}
 
-	// Token: 0x06003567 RID: 13671 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600357E RID: 13694 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void GetInfoStrings(ref List<string> list)
 	{
 	}
 
-	// Token: 0x06003568 RID: 13672 RVA: 0x00161314 File Offset: 0x0015F514
+	// Token: 0x0600357F RID: 13695 RVA: 0x001618EC File Offset: 0x0015FAEC
 	public override bool ParseXAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXAttribute(_attribute);
@@ -59,11 +59,11 @@ public class BlockHasTags : TargetedCompareRequirementBase
 		return flag;
 	}
 
-	// Token: 0x04002B52 RID: 11090
+	// Token: 0x04002B5C RID: 11100
 	[PublicizedFrom(EAccessModifier.Private)]
 	public FastTags<TagGroup.Global> currentBlockTags;
 
-	// Token: 0x04002B53 RID: 11091
+	// Token: 0x04002B5D RID: 11101
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hasAllTags;
 }

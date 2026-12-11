@@ -7,13 +7,13 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockShapeBillboardPlant : BlockShapeBillboardRotatedAbstract
 {
-	// Token: 0x06000CA6 RID: 3238 RVA: 0x0004F3C0 File Offset: 0x0004D5C0
+	// Token: 0x06000CB0 RID: 3248 RVA: 0x0004F438 File Offset: 0x0004D638
 	public BlockShapeBillboardPlant()
 	{
 		this.boundsArr = new Bounds[] { BoundsUtils.BoundsForMinMax(0.3f, 0f, 0.3f, 0.7f, 1f, 0.7f) };
 	}
 
-	// Token: 0x06000CA7 RID: 3239 RVA: 0x0004F40C File Offset: 0x0004D60C
+	// Token: 0x06000CB1 RID: 3249 RVA: 0x0004F484 File Offset: 0x0004D684
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void createVertices()
 	{
@@ -30,13 +30,13 @@ public class BlockShapeBillboardPlant : BlockShapeBillboardRotatedAbstract
 		};
 	}
 
-	// Token: 0x06000CA8 RID: 3240 RVA: 0x0004F4FD File Offset: 0x0004D6FD
+	// Token: 0x06000CB2 RID: 3250 RVA: 0x0004F575 File Offset: 0x0004D775
 	public override Quaternion GetRotation(BlockValue _blockValue)
 	{
 		return Quaternion.AngleAxis((float)(20 * _blockValue.rotation), Vector3.up);
 	}
 
-	// Token: 0x06000CA9 RID: 3241 RVA: 0x0004F514 File Offset: 0x0004D714
+	// Token: 0x06000CB3 RID: 3251 RVA: 0x0004F58C File Offset: 0x0004D78C
 	public override void renderFull(Vector3i _worldPos, BlockValue _blockValue, Vector3 _drawPos, Vector3[] _vertices, LightingAround _lightingAround, TextureFullArray _textureFullArray, VoxelMesh[] _meshes, BlockShape.MeshPurpose _purpose = BlockShape.MeshPurpose.World)
 	{
 		byte sun = _lightingAround[LightingAround.Pos.Middle].sun;
@@ -67,27 +67,27 @@ public class BlockShapeBillboardPlant : BlockShapeBillboardRotatedAbstract
 		MemoryPools.poolVector3.Free(array);
 	}
 
-	// Token: 0x06000CAA RID: 3242 RVA: 0x0004E4B6 File Offset: 0x0004C6B6
+	// Token: 0x06000CB4 RID: 3252 RVA: 0x0004E52E File Offset: 0x0004C72E
 	public override Bounds[] GetBounds(BlockValue _blockValue)
 	{
 		return this.boundsArr;
 	}
 
-	// Token: 0x06000CAB RID: 3243 RVA: 0x0004F6C1 File Offset: 0x0004D8C1
+	// Token: 0x06000CB5 RID: 3253 RVA: 0x0004F739 File Offset: 0x0004D939
 	public override byte Rotate(bool _isLeft, int _rotation)
 	{
 		_rotation = (_rotation + (_isLeft ? (-1) : 1)) & 3;
 		return (byte)_rotation;
 	}
 
-	// Token: 0x06000CAC RID: 3244 RVA: 0x0004F6D2 File Offset: 0x0004D8D2
+	// Token: 0x06000CB6 RID: 3254 RVA: 0x0004F74A File Offset: 0x0004D94A
 	public override BlockValue RotateY(bool _bLeft, BlockValue _blockValue, int _rotCount)
 	{
 		_blockValue.rotation = (byte)(((int)_blockValue.rotation + _rotCount) & 3);
 		return _blockValue;
 	}
 
-	// Token: 0x06000CAD RID: 3245 RVA: 0x0004F6E8 File Offset: 0x0004D8E8
+	// Token: 0x06000CB7 RID: 3255 RVA: 0x0004F760 File Offset: 0x0004D960
 	public static void RenderSpinMesh(VoxelMesh _mesh, Vector3 _drawPos, Vector3[] _vertices, Rect uvTex, byte _sunlight, byte _blocklight, BlockShapeBillboardPlant.RenderData _data)
 	{
 		float num = _drawPos.y;
@@ -140,7 +140,7 @@ public class BlockShapeBillboardPlant : BlockShapeBillboardRotatedAbstract
 		}
 	}
 
-	// Token: 0x06000CAE RID: 3246 RVA: 0x0004F918 File Offset: 0x0004DB18
+	// Token: 0x06000CB8 RID: 3256 RVA: 0x0004F990 File Offset: 0x0004DB90
 	public static void RenderGridMesh(VoxelMesh _mesh, Vector3 _drawPos, Vector3[] _vertices, Rect uvTex, byte _sunlight, byte _blocklight, BlockShapeBillboardPlant.RenderData _data)
 	{
 		float num = _drawPos.y;
@@ -219,7 +219,7 @@ public class BlockShapeBillboardPlant : BlockShapeBillboardRotatedAbstract
 		}
 	}
 
-	// Token: 0x06000CAF RID: 3247 RVA: 0x0004FC7C File Offset: 0x0004DE7C
+	// Token: 0x06000CB9 RID: 3257 RVA: 0x0004FCF4 File Offset: 0x0004DEF4
 	public static void AddCollider(VoxelMesh _mesh, Vector3 _drawPos, float _height)
 	{
 		float num = _drawPos.x + 0.5f;
@@ -254,7 +254,7 @@ public class BlockShapeBillboardPlant : BlockShapeBillboardRotatedAbstract
 		_mesh.AddRectangleColliderPair(vector, vector2, vector3, vector4);
 	}
 
-	// Token: 0x06000CB0 RID: 3248 RVA: 0x0004FD9C File Offset: 0x0004DF9C
+	// Token: 0x06000CBA RID: 3258 RVA: 0x0004FE14 File Offset: 0x0004E014
 	public override void CalculateCollisionHash(IncrementalHash calcHash)
 	{
 		int num = 1;
@@ -270,36 +270,36 @@ public class BlockShapeBillboardPlant : BlockShapeBillboardRotatedAbstract
 		}
 	}
 
-	// Token: 0x04000B5B RID: 2907
+	// Token: 0x04000B5E RID: 2910
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float xzAdd = 0.35f;
 
-	// Token: 0x04000B5C RID: 2908
+	// Token: 0x04000B5F RID: 2911
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float yAdd = 0.15f;
 
 	// Token: 0x020001A5 RID: 421
 	public struct RenderData
 	{
-		// Token: 0x04000B5D RID: 2909
+		// Token: 0x04000B60 RID: 2912
 		public int count;
 
-		// Token: 0x04000B5E RID: 2910
+		// Token: 0x04000B61 RID: 2913
 		public int count2;
 
-		// Token: 0x04000B5F RID: 2911
+		// Token: 0x04000B62 RID: 2914
 		public float height;
 
-		// Token: 0x04000B60 RID: 2912
+		// Token: 0x04000B63 RID: 2915
 		public float rotation;
 
-		// Token: 0x04000B61 RID: 2913
+		// Token: 0x04000B64 RID: 2916
 		public float scale;
 
-		// Token: 0x04000B62 RID: 2914
+		// Token: 0x04000B65 RID: 2917
 		public float sideShift;
 
-		// Token: 0x04000B63 RID: 2915
+		// Token: 0x04000B66 RID: 2918
 		public float offsetY;
 	}
 }

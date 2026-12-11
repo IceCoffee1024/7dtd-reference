@@ -2,12 +2,12 @@
 using System.Collections.ObjectModel;
 using UnityEngine.Scripting;
 
-// Token: 0x02000790 RID: 1936
+// Token: 0x02000791 RID: 1937
 [Preserve]
 public class PlayerSlotsAuthorizer : AuthorizerAbs
 {
-	// Token: 0x170005F8 RID: 1528
-	// (get) Token: 0x060039BD RID: 14781 RVA: 0x00179314 File Offset: 0x00177514
+	// Token: 0x170005F7 RID: 1527
+	// (get) Token: 0x060039DC RID: 14812 RVA: 0x00179BC0 File Offset: 0x00177DC0
 	public override int Order
 	{
 		get
@@ -16,8 +16,8 @@ public class PlayerSlotsAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x170005F9 RID: 1529
-	// (get) Token: 0x060039BE RID: 14782 RVA: 0x00179318 File Offset: 0x00177518
+	// Token: 0x170005F8 RID: 1528
+	// (get) Token: 0x060039DD RID: 14813 RVA: 0x00179BC4 File Offset: 0x00177DC4
 	public override string AuthorizerName
 	{
 		get
@@ -26,8 +26,8 @@ public class PlayerSlotsAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x170005FA RID: 1530
-	// (get) Token: 0x060039BF RID: 14783 RVA: 0x000200DA File Offset: 0x0001E2DA
+	// Token: 0x170005F9 RID: 1529
+	// (get) Token: 0x060039DE RID: 14814 RVA: 0x0001FF22 File Offset: 0x0001E122
 	public override string StateLocalizationKey
 	{
 		get
@@ -36,7 +36,7 @@ public class PlayerSlotsAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x060039C0 RID: 14784 RVA: 0x00179320 File Offset: 0x00177520
+	// Token: 0x060039DF RID: 14815 RVA: 0x00179BCC File Offset: 0x00177DCC
 	public override ValueTuple<EAuthorizerSyncResult, GameUtils.KickPlayerData?> Authorize(ClientInfo _clientInfo)
 	{
 		AdminTools adminTools = GameManager.Instance.adminTools;

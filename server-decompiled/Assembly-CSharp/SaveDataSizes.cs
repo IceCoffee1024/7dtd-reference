@@ -1,17 +1,17 @@
 ﻿using System;
 
-// Token: 0x02000A10 RID: 2576
+// Token: 0x02000A12 RID: 2578
 public readonly struct SaveDataSizes
 {
-	// Token: 0x06004C44 RID: 19524 RVA: 0x001DACE8 File Offset: 0x001D8EE8
+	// Token: 0x06004C66 RID: 19558 RVA: 0x001DB830 File Offset: 0x001D9A30
 	public SaveDataSizes(long total, long remaining)
 	{
 		this.m_total = total;
 		this.m_remaining = remaining;
 	}
 
-	// Token: 0x1700084A RID: 2122
-	// (get) Token: 0x06004C45 RID: 19525 RVA: 0x001DACF8 File Offset: 0x001D8EF8
+	// Token: 0x17000849 RID: 2121
+	// (get) Token: 0x06004C67 RID: 19559 RVA: 0x001DB840 File Offset: 0x001D9A40
 	public long Total
 	{
 		get
@@ -20,8 +20,8 @@ public readonly struct SaveDataSizes
 		}
 	}
 
-	// Token: 0x1700084B RID: 2123
-	// (get) Token: 0x06004C46 RID: 19526 RVA: 0x001DAD00 File Offset: 0x001D8F00
+	// Token: 0x1700084A RID: 2122
+	// (get) Token: 0x06004C68 RID: 19560 RVA: 0x001DB848 File Offset: 0x001D9A48
 	public long Used
 	{
 		get
@@ -30,8 +30,8 @@ public readonly struct SaveDataSizes
 		}
 	}
 
-	// Token: 0x1700084C RID: 2124
-	// (get) Token: 0x06004C47 RID: 19527 RVA: 0x001DAD0F File Offset: 0x001D8F0F
+	// Token: 0x1700084B RID: 2123
+	// (get) Token: 0x06004C69 RID: 19561 RVA: 0x001DB857 File Offset: 0x001D9A57
 	public long Remaining
 	{
 		get
@@ -40,11 +40,11 @@ public readonly struct SaveDataSizes
 		}
 	}
 
-	// Token: 0x04003C10 RID: 15376
+	// Token: 0x04003C23 RID: 15395
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly long m_total;
 
-	// Token: 0x04003C11 RID: 15377
+	// Token: 0x04003C24 RID: 15396
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly long m_remaining;
 }

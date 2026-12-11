@@ -5,11 +5,11 @@ using UnityEngine;
 
 namespace PrefabVolumes
 {
-	// Token: 0x0200191F RID: 6431
+	// Token: 0x02001931 RID: 6449
 	public class Marker : PrefabVolumeAbs<Marker>
 	{
-		// Token: 0x170018FD RID: 6397
-		// (get) Token: 0x0600C607 RID: 50695 RVA: 0x0048BB46 File Offset: 0x00489D46
+		// Token: 0x17001913 RID: 6419
+		// (get) Token: 0x0600C677 RID: 50807 RVA: 0x0048EE2A File Offset: 0x0048D02A
 		public bool PartDirty
 		{
 			get
@@ -18,9 +18,9 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x170018FE RID: 6398
-		// (get) Token: 0x0600C608 RID: 50696 RVA: 0x0048BB4E File Offset: 0x00489D4E
-		// (set) Token: 0x0600C609 RID: 50697 RVA: 0x0048BB56 File Offset: 0x00489D56
+		// Token: 0x17001914 RID: 6420
+		// (get) Token: 0x0600C678 RID: 50808 RVA: 0x0048EE32 File Offset: 0x0048D032
+		// (set) Token: 0x0600C679 RID: 50809 RVA: 0x0048EE3A File Offset: 0x0048D03A
 		public string GroupName
 		{
 			[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -39,8 +39,8 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x170018FF RID: 6399
-		// (get) Token: 0x0600C60A RID: 50698 RVA: 0x0048BB80 File Offset: 0x00489D80
+		// Token: 0x17001915 RID: 6421
+		// (get) Token: 0x0600C67A RID: 50810 RVA: 0x0048EE64 File Offset: 0x0048D064
 		public Color GroupColor
 		{
 			get
@@ -54,8 +54,8 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x17001900 RID: 6400
-		// (get) Token: 0x0600C60B RID: 50699 RVA: 0x0048BC04 File Offset: 0x00489E04
+		// Token: 0x17001916 RID: 6422
+		// (get) Token: 0x0600C67B RID: 50811 RVA: 0x0048EEE8 File Offset: 0x0048D0E8
 		public int GroupId
 		{
 			get
@@ -68,9 +68,9 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x17001901 RID: 6401
-		// (get) Token: 0x0600C60C RID: 50700 RVA: 0x0048B2A9 File Offset: 0x004894A9
-		// (set) Token: 0x0600C60D RID: 50701 RVA: 0x0048B2B1 File Offset: 0x004894B1
+		// Token: 0x17001917 RID: 6423
+		// (get) Token: 0x0600C67C RID: 50812 RVA: 0x0048E58D File Offset: 0x0048C78D
+		// (set) Token: 0x0600C67D RID: 50813 RVA: 0x0048E595 File Offset: 0x0048C795
 		public override Vector3i startPos
 		{
 			[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -84,9 +84,9 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x17001902 RID: 6402
-		// (get) Token: 0x0600C60E RID: 50702 RVA: 0x0048B2BA File Offset: 0x004894BA
-		// (set) Token: 0x0600C60F RID: 50703 RVA: 0x0048BC26 File Offset: 0x00489E26
+		// Token: 0x17001918 RID: 6424
+		// (get) Token: 0x0600C67E RID: 50814 RVA: 0x0048E59E File Offset: 0x0048C79E
+		// (set) Token: 0x0600C67F RID: 50815 RVA: 0x0048EF0A File Offset: 0x0048D10A
 		public override Vector3i size
 		{
 			[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -104,8 +104,8 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x17001903 RID: 6403
-		// (get) Token: 0x0600C610 RID: 50704 RVA: 0x00080BF2 File Offset: 0x0007EDF2
+		// Token: 0x17001919 RID: 6425
+		// (get) Token: 0x0600C680 RID: 50816 RVA: 0x00080CE6 File Offset: 0x0007EEE6
 		public override PrefabVolumeAbs.EVolumeType VolumeType
 		{
 			get
@@ -114,8 +114,8 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x17001904 RID: 6404
-		// (get) Token: 0x0600C611 RID: 50705 RVA: 0x0048BC44 File Offset: 0x00489E44
+		// Token: 0x1700191A RID: 6426
+		// (get) Token: 0x0600C681 RID: 50817 RVA: 0x0048EF28 File Offset: 0x0048D128
 		public override int SerializedSize
 		{
 			get
@@ -128,9 +128,9 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x17001905 RID: 6405
-		// (get) Token: 0x0600C612 RID: 50706 RVA: 0x0048BCF0 File Offset: 0x00489EF0
-		// (set) Token: 0x0600C613 RID: 50707 RVA: 0x0048BCF8 File Offset: 0x00489EF8
+		// Token: 0x1700191B RID: 6427
+		// (get) Token: 0x0600C682 RID: 50818 RVA: 0x0048EFD4 File Offset: 0x0048D1D4
+		// (set) Token: 0x0600C683 RID: 50819 RVA: 0x0048EFDC File Offset: 0x0048D1DC
 		public Marker.MarkerTypes MarkerType
 		{
 			[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -148,9 +148,9 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x17001906 RID: 6406
-		// (get) Token: 0x0600C614 RID: 50708 RVA: 0x0048BD11 File Offset: 0x00489F11
-		// (set) Token: 0x0600C615 RID: 50709 RVA: 0x0048BD19 File Offset: 0x00489F19
+		// Token: 0x1700191C RID: 6428
+		// (get) Token: 0x0600C684 RID: 50820 RVA: 0x0048EFF5 File Offset: 0x0048D1F5
+		// (set) Token: 0x0600C685 RID: 50821 RVA: 0x0048EFFD File Offset: 0x0048D1FD
 		public FastTags<TagGroup.Poi> Tags
 		{
 			get
@@ -163,9 +163,9 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x17001907 RID: 6407
-		// (get) Token: 0x0600C616 RID: 50710 RVA: 0x0048BD22 File Offset: 0x00489F22
-		// (set) Token: 0x0600C617 RID: 50711 RVA: 0x0048BD2A File Offset: 0x00489F2A
+		// Token: 0x1700191D RID: 6429
+		// (get) Token: 0x0600C686 RID: 50822 RVA: 0x0048F006 File Offset: 0x0048D206
+		// (set) Token: 0x0600C687 RID: 50823 RVA: 0x0048F00E File Offset: 0x0048D20E
 		public string PartToSpawn
 		{
 			get
@@ -182,9 +182,9 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x17001908 RID: 6408
-		// (get) Token: 0x0600C618 RID: 50712 RVA: 0x0048BD48 File Offset: 0x00489F48
-		// (set) Token: 0x0600C619 RID: 50713 RVA: 0x0048BD50 File Offset: 0x00489F50
+		// Token: 0x1700191E RID: 6430
+		// (get) Token: 0x0600C688 RID: 50824 RVA: 0x0048F02C File Offset: 0x0048D22C
+		// (set) Token: 0x0600C689 RID: 50825 RVA: 0x0048F034 File Offset: 0x0048D234
 		public byte Rotations
 		{
 			[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -202,9 +202,9 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x17001909 RID: 6409
-		// (get) Token: 0x0600C61A RID: 50714 RVA: 0x0048BD69 File Offset: 0x00489F69
-		// (set) Token: 0x0600C61B RID: 50715 RVA: 0x0048BD71 File Offset: 0x00489F71
+		// Token: 0x1700191F RID: 6431
+		// (get) Token: 0x0600C68A RID: 50826 RVA: 0x0048F04D File Offset: 0x0048D24D
+		// (set) Token: 0x0600C68B RID: 50827 RVA: 0x0048F055 File Offset: 0x0048D255
 		public float PartChanceToSpawn
 		{
 			get
@@ -221,7 +221,7 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x0600C61C RID: 50716 RVA: 0x0048BD90 File Offset: 0x00489F90
+		// Token: 0x0600C68C RID: 50828 RVA: 0x0048F074 File Offset: 0x0048D274
 		public override void Reset()
 		{
 			base.Reset();
@@ -236,7 +236,7 @@ namespace PrefabVolumes
 			this.partDirty = false;
 		}
 
-		// Token: 0x0600C61D RID: 50717 RVA: 0x0048BDF4 File Offset: 0x00489FF4
+		// Token: 0x0600C68D RID: 50829 RVA: 0x0048F0D8 File Offset: 0x0048D2D8
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void CopyValues(PrefabVolumeAbs<Marker> _target, bool _nonBasicOnly = false)
 		{
@@ -253,7 +253,7 @@ namespace PrefabVolumes
 			marker.PartChanceToSpawn = this.PartChanceToSpawn;
 		}
 
-		// Token: 0x0600C61E RID: 50718 RVA: 0x0048BE5C File Offset: 0x0048A05C
+		// Token: 0x0600C68E RID: 50830 RVA: 0x0048F140 File Offset: 0x0048D340
 		public override void Read(PooledBinaryReader _br)
 		{
 			base.Read(_br);
@@ -265,7 +265,7 @@ namespace PrefabVolumes
 			this.PartChanceToSpawn = _br.ReadSingle();
 		}
 
-		// Token: 0x0600C61F RID: 50719 RVA: 0x0048BEC0 File Offset: 0x0048A0C0
+		// Token: 0x0600C68F RID: 50831 RVA: 0x0048F1A4 File Offset: 0x0048D3A4
 		public override void Write(PooledBinaryWriter _bw)
 		{
 			base.Write(_bw);
@@ -277,43 +277,43 @@ namespace PrefabVolumes
 			_bw.Write(this.PartChanceToSpawn);
 		}
 
-		// Token: 0x040095B0 RID: 38320
+		// Token: 0x0400961B RID: 38427
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Marker.MarkerTypes markerType;
 
-		// Token: 0x040095B1 RID: 38321
+		// Token: 0x0400961C RID: 38428
 		[PublicizedFrom(EAccessModifier.Private)]
 		public FastTags<TagGroup.Poi> tags;
 
-		// Token: 0x040095B2 RID: 38322
+		// Token: 0x0400961D RID: 38429
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int groupId = -1;
 
-		// Token: 0x040095B3 RID: 38323
+		// Token: 0x0400961E RID: 38430
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string groupName;
 
-		// Token: 0x040095B4 RID: 38324
+		// Token: 0x0400961F RID: 38431
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Color color;
 
-		// Token: 0x040095B5 RID: 38325
+		// Token: 0x04009620 RID: 38432
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string partToSpawn;
 
-		// Token: 0x040095B6 RID: 38326
+		// Token: 0x04009621 RID: 38433
 		[PublicizedFrom(EAccessModifier.Private)]
 		public byte rotations;
 
-		// Token: 0x040095B7 RID: 38327
+		// Token: 0x04009622 RID: 38434
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float partChanceToSpawn = 1f;
 
-		// Token: 0x040095B8 RID: 38328
+		// Token: 0x04009623 RID: 38435
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool partDirty = true;
 
-		// Token: 0x040095B9 RID: 38329
+		// Token: 0x04009624 RID: 38436
 		public static readonly List<Vector3i> MarkerSizes = new List<Vector3i>
 		{
 			Vector3i.one,
@@ -323,33 +323,33 @@ namespace PrefabVolumes
 			new Vector3i(100, 0, 100)
 		};
 
-		// Token: 0x02001920 RID: 6432
+		// Token: 0x02001932 RID: 6450
 		public enum MarkerTypes : byte
 		{
-			// Token: 0x040095BB RID: 38331
+			// Token: 0x04009626 RID: 38438
 			None,
-			// Token: 0x040095BC RID: 38332
+			// Token: 0x04009627 RID: 38439
 			POISpawn,
-			// Token: 0x040095BD RID: 38333
+			// Token: 0x04009628 RID: 38440
 			RoadExit,
-			// Token: 0x040095BE RID: 38334
+			// Token: 0x04009629 RID: 38441
 			PartSpawn
 		}
 
-		// Token: 0x02001921 RID: 6433
+		// Token: 0x02001933 RID: 6451
 		public enum MarkerSize : byte
 		{
-			// Token: 0x040095C0 RID: 38336
+			// Token: 0x0400962B RID: 38443
 			One,
-			// Token: 0x040095C1 RID: 38337
+			// Token: 0x0400962C RID: 38444
 			ExtraSmall,
-			// Token: 0x040095C2 RID: 38338
+			// Token: 0x0400962D RID: 38445
 			Small,
-			// Token: 0x040095C3 RID: 38339
+			// Token: 0x0400962E RID: 38446
 			Medium,
-			// Token: 0x040095C4 RID: 38340
+			// Token: 0x0400962F RID: 38447
 			Large,
-			// Token: 0x040095C5 RID: 38341
+			// Token: 0x04009630 RID: 38448
 			Custom
 		}
 	}

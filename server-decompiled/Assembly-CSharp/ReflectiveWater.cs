@@ -2,17 +2,17 @@
 using System.Collections;
 using UnityEngine;
 
-// Token: 0x020012F3 RID: 4851
+// Token: 0x020012F8 RID: 4856
 public class ReflectiveWater : MonoBehaviour
 {
-	// Token: 0x0600995B RID: 39259 RVA: 0x003A2BC7 File Offset: 0x003A0DC7
+	// Token: 0x06009992 RID: 39314 RVA: 0x003A4FC7 File Offset: 0x003A31C7
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Awake()
 	{
 		this.gameManager = global::UnityEngine.Object.FindAnyObjectByType<GameManager>();
 	}
 
-	// Token: 0x0600995C RID: 39260 RVA: 0x003A2BD4 File Offset: 0x003A0DD4
+	// Token: 0x06009993 RID: 39315 RVA: 0x003A4FD4 File Offset: 0x003A31D4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void OnPreRender()
 	{
@@ -75,7 +75,7 @@ public class ReflectiveWater : MonoBehaviour
 		ReflectiveWater.s_InsideWater = false;
 	}
 
-	// Token: 0x0600995D RID: 39261 RVA: 0x003A2D88 File Offset: 0x003A0F88
+	// Token: 0x06009994 RID: 39316 RVA: 0x003A5188 File Offset: 0x003A3388
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void OnDisable()
 	{
@@ -101,7 +101,7 @@ public class ReflectiveWater : MonoBehaviour
 		this.m_RefractionCameras.Clear();
 	}
 
-	// Token: 0x0600995E RID: 39262 RVA: 0x003A2E9C File Offset: 0x003A109C
+	// Token: 0x06009995 RID: 39317 RVA: 0x003A529C File Offset: 0x003A349C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Update()
 	{
@@ -130,7 +130,7 @@ public class ReflectiveWater : MonoBehaviour
 		MeshDescription.meshes[1].material.SetVector("_WaveScale4", vector2);
 	}
 
-	// Token: 0x0600995F RID: 39263 RVA: 0x003A3020 File Offset: 0x003A1220
+	// Token: 0x06009996 RID: 39318 RVA: 0x003A5420 File Offset: 0x003A3620
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateCameraModes(Camera src, Camera dest)
 	{
@@ -162,7 +162,7 @@ public class ReflectiveWater : MonoBehaviour
 		dest.orthographicSize = src.orthographicSize;
 	}
 
-	// Token: 0x06009960 RID: 39264 RVA: 0x003A3100 File Offset: 0x003A1300
+	// Token: 0x06009997 RID: 39319 RVA: 0x003A5500 File Offset: 0x003A3700
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CreateWaterObjects(Camera currentCamera, out Camera reflectionCamera, out Camera refractionCamera)
 	{
@@ -202,7 +202,7 @@ public class ReflectiveWater : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009961 RID: 39265 RVA: 0x003A3284 File Offset: 0x003A1484
+	// Token: 0x06009998 RID: 39320 RVA: 0x003A5684 File Offset: 0x003A3884
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ReflectiveWater.WaterMode GetWaterMode()
 	{
@@ -213,7 +213,7 @@ public class ReflectiveWater : MonoBehaviour
 		return this.m_WaterMode;
 	}
 
-	// Token: 0x06009962 RID: 39266 RVA: 0x003A32A4 File Offset: 0x003A14A4
+	// Token: 0x06009999 RID: 39321 RVA: 0x003A56A4 File Offset: 0x003A38A4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ReflectiveWater.WaterMode FindHardwareWaterSupport()
 	{
@@ -238,7 +238,7 @@ public class ReflectiveWater : MonoBehaviour
 		return ReflectiveWater.WaterMode.Simple;
 	}
 
-	// Token: 0x06009963 RID: 39267 RVA: 0x003A3302 File Offset: 0x003A1502
+	// Token: 0x0600999A RID: 39322 RVA: 0x003A5702 File Offset: 0x003A3902
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float sgn(float a)
 	{
@@ -253,7 +253,7 @@ public class ReflectiveWater : MonoBehaviour
 		return 0f;
 	}
 
-	// Token: 0x06009964 RID: 39268 RVA: 0x003A3328 File Offset: 0x003A1528
+	// Token: 0x0600999B RID: 39323 RVA: 0x003A5728 File Offset: 0x003A3928
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector4 CameraSpacePlane(Camera cam, Vector3 pos, Vector3 normal, float sideSign)
 	{
@@ -264,7 +264,7 @@ public class ReflectiveWater : MonoBehaviour
 		return new Vector4(vector3.x, vector3.y, vector3.z, -Vector3.Dot(vector2, vector3));
 	}
 
-	// Token: 0x06009965 RID: 39269 RVA: 0x003A3390 File Offset: 0x003A1590
+	// Token: 0x0600999C RID: 39324 RVA: 0x003A5790 File Offset: 0x003A3990
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void CalculateObliqueMatrix(ref Matrix4x4 projection, Vector4 clipPlane)
 	{
@@ -276,7 +276,7 @@ public class ReflectiveWater : MonoBehaviour
 		projection[14] = vector2.w - projection[15];
 	}
 
-	// Token: 0x06009966 RID: 39270 RVA: 0x003A343C File Offset: 0x003A163C
+	// Token: 0x0600999D RID: 39325 RVA: 0x003A583C File Offset: 0x003A3A3C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void CalculateReflectionMatrix(ref Matrix4x4 reflectionMat, Vector4 plane)
 	{
@@ -298,72 +298,72 @@ public class ReflectiveWater : MonoBehaviour
 		reflectionMat.m33 = 1f;
 	}
 
-	// Token: 0x0400732B RID: 29483
+	// Token: 0x0400734D RID: 29517
 	public ReflectiveWater.WaterMode m_WaterMode = ReflectiveWater.WaterMode.Refractive;
 
-	// Token: 0x0400732C RID: 29484
+	// Token: 0x0400734E RID: 29518
 	public bool m_DisablePixelLights = true;
 
-	// Token: 0x0400732D RID: 29485
+	// Token: 0x0400734F RID: 29519
 	public int m_TextureSize = 256;
 
-	// Token: 0x0400732E RID: 29486
+	// Token: 0x04007350 RID: 29520
 	public float m_ClipPlaneOffset = 0.07f;
 
-	// Token: 0x0400732F RID: 29487
+	// Token: 0x04007351 RID: 29521
 	public LayerMask m_ReflectLayers = -1;
 
-	// Token: 0x04007330 RID: 29488
+	// Token: 0x04007352 RID: 29522
 	public LayerMask m_RefractLayers = -1;
 
-	// Token: 0x04007331 RID: 29489
+	// Token: 0x04007353 RID: 29523
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Hashtable m_ReflectionCameras = new Hashtable();
 
-	// Token: 0x04007332 RID: 29490
+	// Token: 0x04007354 RID: 29524
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Hashtable m_RefractionCameras = new Hashtable();
 
-	// Token: 0x04007333 RID: 29491
+	// Token: 0x04007355 RID: 29525
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public RenderTexture m_ReflectionTexture;
 
-	// Token: 0x04007334 RID: 29492
+	// Token: 0x04007356 RID: 29526
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public RenderTexture m_RefractionTexture;
 
-	// Token: 0x04007335 RID: 29493
+	// Token: 0x04007357 RID: 29527
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public ReflectiveWater.WaterMode m_HardwareWaterSupport = ReflectiveWater.WaterMode.Refractive;
 
-	// Token: 0x04007336 RID: 29494
+	// Token: 0x04007358 RID: 29528
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int m_OldReflectionTextureSize;
 
-	// Token: 0x04007337 RID: 29495
+	// Token: 0x04007359 RID: 29529
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static bool s_InsideWater;
 
-	// Token: 0x04007338 RID: 29496
+	// Token: 0x0400735A RID: 29530
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public GameManager gameManager;
 
-	// Token: 0x020012F4 RID: 4852
+	// Token: 0x020012F9 RID: 4857
 	public enum WaterMode
 	{
-		// Token: 0x0400733A RID: 29498
+		// Token: 0x0400735C RID: 29532
 		Simple,
-		// Token: 0x0400733B RID: 29499
+		// Token: 0x0400735D RID: 29533
 		Reflective,
-		// Token: 0x0400733C RID: 29500
+		// Token: 0x0400735E RID: 29534
 		Refractive
 	}
 }

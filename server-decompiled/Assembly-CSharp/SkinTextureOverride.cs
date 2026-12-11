@@ -2,10 +2,10 @@
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 
-// Token: 0x02000A75 RID: 2677
+// Token: 0x02000A77 RID: 2679
 public class SkinTextureOverride : MonoBehaviour
 {
-	// Token: 0x06005050 RID: 20560 RVA: 0x001EAF60 File Offset: 0x001E9160
+	// Token: 0x06005073 RID: 20595 RVA: 0x001EBA68 File Offset: 0x001E9C68
 	public void ApplyOverrides()
 	{
 		Texture2D texture2D = this.skinAlbedo.LoadAssetAsync<Texture2D>().WaitForCompletion();
@@ -30,12 +30,12 @@ public class SkinTextureOverride : MonoBehaviour
 		component.materials = materials;
 	}
 
-	// Token: 0x04003DF1 RID: 15857
+	// Token: 0x04003E05 RID: 15877
 	public AssetReference skinAlbedo;
 
-	// Token: 0x04003DF2 RID: 15858
+	// Token: 0x04003E06 RID: 15878
 	public AssetReference skinNormal;
 
-	// Token: 0x04003DF3 RID: 15859
+	// Token: 0x04003E07 RID: 15879
 	public AssetReference skinRMOE;
 }

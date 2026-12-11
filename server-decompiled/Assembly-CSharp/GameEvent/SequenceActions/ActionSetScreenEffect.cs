@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A1A RID: 6682
+	// Token: 0x02001A2C RID: 6700
 	[Preserve]
 	public class ActionSetScreenEffect : ActionBaseClientAction
 	{
-		// Token: 0x0600CBF0 RID: 52208 RVA: 0x004A7560 File Offset: 0x004A5760
+		// Token: 0x0600CC60 RID: 52320 RVA: 0x004AA898 File Offset: 0x004A8A98
 		public override void OnClientPerform(Entity target)
 		{
 			EntityPlayerLocal entityPlayerLocal = target as EntityPlayerLocal;
@@ -17,7 +17,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CBF1 RID: 52209 RVA: 0x004A75AA File Offset: 0x004A57AA
+		// Token: 0x0600CC61 RID: 52321 RVA: 0x004AA8E2 File Offset: 0x004A8AE2
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -26,7 +26,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseString(ActionSetScreenEffect.PropFadeTime, ref this.fadeTimeText);
 		}
 
-		// Token: 0x0600CBF2 RID: 52210 RVA: 0x004A75E6 File Offset: 0x004A57E6
+		// Token: 0x0600CC62 RID: 52322 RVA: 0x004AA91E File Offset: 0x004A8B1E
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -39,27 +39,27 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009A81 RID: 39553
+		// Token: 0x04009AEC RID: 39660
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string screenEffect = "";
 
-		// Token: 0x04009A82 RID: 39554
+		// Token: 0x04009AED RID: 39661
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string intensityText;
 
-		// Token: 0x04009A83 RID: 39555
+		// Token: 0x04009AEE RID: 39662
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string fadeTimeText;
 
-		// Token: 0x04009A84 RID: 39556
+		// Token: 0x04009AEF RID: 39663
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropScreenEffect = "screen_effect";
 
-		// Token: 0x04009A85 RID: 39557
+		// Token: 0x04009AF0 RID: 39664
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropIntensity = "intensity";
 
-		// Token: 0x04009A86 RID: 39558
+		// Token: 0x04009AF1 RID: 39665
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropFadeTime = "fade_time";
 	}

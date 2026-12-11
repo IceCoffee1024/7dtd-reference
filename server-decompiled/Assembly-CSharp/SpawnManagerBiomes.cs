@@ -2,24 +2,24 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02000B0D RID: 2829
+// Token: 0x02000B0F RID: 2831
 public class SpawnManagerBiomes : SpawnManagerAbstract
 {
-	// Token: 0x060053B4 RID: 21428 RVA: 0x00202601 File Offset: 0x00200801
+	// Token: 0x060053D7 RID: 21463 RVA: 0x00203119 File Offset: 0x00201319
 	public SpawnManagerBiomes(World _world)
 		: base(_world)
 	{
 		_world.EntityUnloadedDelegates += this.OnEntityUnloaded;
 	}
 
-	// Token: 0x060053B5 RID: 21429 RVA: 0x00202632 File Offset: 0x00200832
+	// Token: 0x060053D8 RID: 21464 RVA: 0x0020314A File Offset: 0x0020134A
 	public void Cleanup()
 	{
 		this.world.EntityUnloadedDelegates -= this.OnEntityUnloaded;
 		this.world = null;
 	}
 
-	// Token: 0x060053B6 RID: 21430 RVA: 0x00202654 File Offset: 0x00200854
+	// Token: 0x060053D9 RID: 21465 RVA: 0x0020316C File Offset: 0x0020136C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnEntityUnloaded(Entity entity, EnumRemoveEntityReason _reason)
 	{
@@ -59,7 +59,7 @@ public class SpawnManagerBiomes : SpawnManagerAbstract
 		}
 	}
 
-	// Token: 0x060053B7 RID: 21431 RVA: 0x002026E4 File Offset: 0x002008E4
+	// Token: 0x060053DA RID: 21466 RVA: 0x002031FC File Offset: 0x002013FC
 	public override void Update(string _spawnerName, bool _bSpawnEnemyEntities, object _userData)
 	{
 		if (!GameUtils.IsPlaytesting())
@@ -68,7 +68,7 @@ public class SpawnManagerBiomes : SpawnManagerAbstract
 		}
 	}
 
-	// Token: 0x060053B8 RID: 21432 RVA: 0x002026FC File Offset: 0x002008FC
+	// Token: 0x060053DB RID: 21467 RVA: 0x00203214 File Offset: 0x00201414
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SpawnUpdate(string _spawnerName, bool _isSpawnEnemy, ChunkAreaBiomeSpawnData _spawnData)
 	{
@@ -218,7 +218,7 @@ public class SpawnManagerBiomes : SpawnManagerAbstract
 		});
 	}
 
-	// Token: 0x060053B9 RID: 21433 RVA: 0x00202BE6 File Offset: 0x00200DE6
+	// Token: 0x060053DC RID: 21468 RVA: 0x002036FE File Offset: 0x002018FE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnEntitySpawned(Entity _entity, long _masterChunkKey, int _biomeIdHash)
 	{
@@ -226,7 +226,7 @@ public class SpawnManagerBiomes : SpawnManagerAbstract
 		this.world.DebugAddSpawnedEntity(_entity);
 	}
 
-	// Token: 0x060053BA RID: 21434 RVA: 0x00202BFD File Offset: 0x00200DFD
+	// Token: 0x060053DD RID: 21469 RVA: 0x00203715 File Offset: 0x00201915
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LogSpawn(string format, params object[] args)
 	{
@@ -234,7 +234,7 @@ public class SpawnManagerBiomes : SpawnManagerAbstract
 		Log.Warning(format, args);
 	}
 
-	// Token: 0x060053BB RID: 21435 RVA: 0x00202C1D File Offset: 0x00200E1D
+	// Token: 0x060053DE RID: 21470 RVA: 0x00203735 File Offset: 0x00201935
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LogSpawn(Entity _entity, string format, params object[] args)
 	{
@@ -242,7 +242,7 @@ public class SpawnManagerBiomes : SpawnManagerAbstract
 		Log.Warning(format, args);
 	}
 
-	// Token: 0x060053BC RID: 21436 RVA: 0x00202C54 File Offset: 0x00200E54
+	// Token: 0x060053DF RID: 21471 RVA: 0x0020376C File Offset: 0x0020196C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LogSpawn(EntityCreationData _ecd, string format, params object[] args)
 	{
@@ -256,31 +256,31 @@ public class SpawnManagerBiomes : SpawnManagerAbstract
 		Log.Warning(format, args);
 	}
 
-	// Token: 0x0400419B RID: 16795
+	// Token: 0x040041AF RID: 16815
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cAnimalMinDistance = 48;
 
-	// Token: 0x0400419C RID: 16796
+	// Token: 0x040041B0 RID: 16816
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cAnimalMaxDistance = 70;
 
-	// Token: 0x0400419D RID: 16797
+	// Token: 0x040041B1 RID: 16817
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cEnemyMinDistance = 28;
 
-	// Token: 0x0400419E RID: 16798
+	// Token: 0x040041B2 RID: 16818
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cEnemyMaxDistance = 54;
 
-	// Token: 0x0400419F RID: 16799
+	// Token: 0x040041B3 RID: 16819
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<Entity> spawnNearList = new List<Entity>();
 
-	// Token: 0x040041A0 RID: 16800
+	// Token: 0x040041B4 RID: 16820
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int lastClassId;
 
-	// Token: 0x040041A1 RID: 16801
+	// Token: 0x040041B5 RID: 16821
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<PrefabInstance> spawnPIs = new List<PrefabInstance>();
 }

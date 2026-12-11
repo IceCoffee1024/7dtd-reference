@@ -2,13 +2,13 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000ED8 RID: 3800
+// Token: 0x02000EDA RID: 3802
 [Preserve]
 public class XUiC_ActiveBuffEntry : XUiC_SelectableEntry
 {
-	// Token: 0x17000E01 RID: 3585
-	// (get) Token: 0x06007600 RID: 30208 RVA: 0x002C8793 File Offset: 0x002C6993
-	// (set) Token: 0x06007601 RID: 30209 RVA: 0x002C879C File Offset: 0x002C699C
+	// Token: 0x17000E03 RID: 3587
+	// (get) Token: 0x06007625 RID: 30245 RVA: 0x002C9D63 File Offset: 0x002C7F63
+	// (set) Token: 0x06007626 RID: 30246 RVA: 0x002C9D6C File Offset: 0x002C7F6C
 	public EntityUINotification Notification
 	{
 		get
@@ -38,12 +38,12 @@ public class XUiC_ActiveBuffEntry : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x17000E02 RID: 3586
-	// (get) Token: 0x06007602 RID: 30210 RVA: 0x002C888A File Offset: 0x002C6A8A
-	// (set) Token: 0x06007603 RID: 30211 RVA: 0x002C8892 File Offset: 0x002C6A92
+	// Token: 0x17000E04 RID: 3588
+	// (get) Token: 0x06007627 RID: 30247 RVA: 0x002C9E5A File Offset: 0x002C805A
+	// (set) Token: 0x06007628 RID: 30248 RVA: 0x002C9E62 File Offset: 0x002C8062
 	public XUiC_BuffInfoWindow InfoWindow { get; set; }
 
-	// Token: 0x06007604 RID: 30212 RVA: 0x002C889C File Offset: 0x002C6A9C
+	// Token: 0x06007629 RID: 30249 RVA: 0x002C9E6C File Offset: 0x002C806C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void SelectedChanged(bool isSelected)
 	{
@@ -58,7 +58,7 @@ public class XUiC_ActiveBuffEntry : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x06007605 RID: 30213 RVA: 0x002C8918 File Offset: 0x002C6B18
+	// Token: 0x0600762A RID: 30250 RVA: 0x002C9EE8 File Offset: 0x002C80E8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -92,7 +92,7 @@ public class XUiC_ActiveBuffEntry : XUiC_SelectableEntry
 		return true;
 	}
 
-	// Token: 0x06007606 RID: 30214 RVA: 0x002C8A58 File Offset: 0x002C6C58
+	// Token: 0x0600762B RID: 30251 RVA: 0x002CA028 File Offset: 0x002C8228
 	public override void Init()
 	{
 		base.Init();
@@ -101,7 +101,7 @@ public class XUiC_ActiveBuffEntry : XUiC_SelectableEntry
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007607 RID: 30215 RVA: 0x002C8A94 File Offset: 0x002C6C94
+	// Token: 0x0600762C RID: 30252 RVA: 0x002CA064 File Offset: 0x002C8264
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleOnScroll(XUiController _sender, float _delta)
 	{
@@ -127,7 +127,7 @@ public class XUiC_ActiveBuffEntry : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x06007608 RID: 30216 RVA: 0x002C8AE0 File Offset: 0x002C6CE0
+	// Token: 0x0600762D RID: 30253 RVA: 0x002CA0B0 File Offset: 0x002C82B0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnHovered(bool _isOver)
 	{
@@ -145,7 +145,7 @@ public class XUiC_ActiveBuffEntry : XUiC_SelectableEntry
 		base.OnHovered(_isOver);
 	}
 
-	// Token: 0x06007609 RID: 30217 RVA: 0x002C8B51 File Offset: 0x002C6D51
+	// Token: 0x0600762E RID: 30254 RVA: 0x002CA121 File Offset: 0x002C8321
 	public override void Update(float _dt)
 	{
 		base.RefreshBindings();
@@ -153,25 +153,25 @@ public class XUiC_ActiveBuffEntry : XUiC_SelectableEntry
 		base.Update(_dt);
 	}
 
-	// Token: 0x0600760A RID: 30218 RVA: 0x0008ABC9 File Offset: 0x00088DC9
+	// Token: 0x0600762F RID: 30255 RVA: 0x0008ACDD File Offset: 0x00088EDD
 	public void Refresh()
 	{
 		this.IsDirty = true;
 	}
 
-	// Token: 0x0400578D RID: 22413
+	// Token: 0x040057A2 RID: 22434
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite background;
 
-	// Token: 0x0400578E RID: 22414
+	// Token: 0x040057A3 RID: 22435
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string buffName = "";
 
-	// Token: 0x0400578F RID: 22415
+	// Token: 0x040057A4 RID: 22436
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityUINotification notification;
 
-	// Token: 0x04005790 RID: 22416
+	// Token: 0x040057A5 RID: 22437
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BuffValue overridenBuff;
 }

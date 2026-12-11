@@ -3,18 +3,18 @@ using System.Collections.Generic;
 using System.Text;
 using UnityEngine.Scripting;
 
-// Token: 0x0200023C RID: 572
+// Token: 0x0200023B RID: 571
 [Preserve]
 public class ConsoleCmdListPlayers : ConsoleCmdAbstract
 {
-	// Token: 0x06001111 RID: 4369 RVA: 0x0006CA78 File Offset: 0x0006AC78
+	// Token: 0x0600111B RID: 4379 RVA: 0x0006CA70 File Offset: 0x0006AC70
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "listplayers", "lp" };
 	}
 
-	// Token: 0x06001112 RID: 4370 RVA: 0x0006CA90 File Offset: 0x0006AC90
+	// Token: 0x0600111C RID: 4380 RVA: 0x0006CA88 File Offset: 0x0006AC88
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		List<EntityPlayer> list = GameManager.Instance.World.Players.list;
@@ -82,7 +82,7 @@ public class ConsoleCmdListPlayers : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("Total of " + list.Count.ToString() + " in the game");
 	}
 
-	// Token: 0x06001113 RID: 4371 RVA: 0x0006CD06 File Offset: 0x0006AF06
+	// Token: 0x0600111D RID: 4381 RVA: 0x0006CCFE File Offset: 0x0006AEFE
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{

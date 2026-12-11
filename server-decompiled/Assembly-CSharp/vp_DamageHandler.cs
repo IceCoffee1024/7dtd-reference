@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Token: 0x020015E0 RID: 5600
+// Token: 0x020015E5 RID: 5605
 public class vp_DamageHandler : MonoBehaviour
 {
-	// Token: 0x1700145F RID: 5215
-	// (get) Token: 0x0600AE99 RID: 44697 RVA: 0x004123DD File Offset: 0x004105DD
+	// Token: 0x17001465 RID: 5221
+	// (get) Token: 0x0600AED2 RID: 44754 RVA: 0x00414BBD File Offset: 0x00412DBD
 	public static Dictionary<Collider, vp_DamageHandler> DamageHandlersByCollider
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -21,8 +21,8 @@ public class vp_DamageHandler : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17001460 RID: 5216
-	// (get) Token: 0x0600AE9A RID: 44698 RVA: 0x004123F7 File Offset: 0x004105F7
+	// Token: 0x17001466 RID: 5222
+	// (get) Token: 0x0600AED3 RID: 44755 RVA: 0x00414BD7 File Offset: 0x00412DD7
 	public Transform Transform
 	{
 		get
@@ -35,8 +35,8 @@ public class vp_DamageHandler : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17001461 RID: 5217
-	// (get) Token: 0x0600AE9B RID: 44699 RVA: 0x00412419 File Offset: 0x00410619
+	// Token: 0x17001467 RID: 5223
+	// (get) Token: 0x0600AED4 RID: 44756 RVA: 0x00414BF9 File Offset: 0x00412DF9
 	public vp_Respawner Respawner
 	{
 		get
@@ -49,9 +49,9 @@ public class vp_DamageHandler : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17001462 RID: 5218
-	// (get) Token: 0x0600AE9C RID: 44700 RVA: 0x0041243B File Offset: 0x0041063B
-	// (set) Token: 0x0600AE9D RID: 44701 RVA: 0x0041245D File Offset: 0x0041065D
+	// Token: 0x17001468 RID: 5224
+	// (get) Token: 0x0600AED5 RID: 44757 RVA: 0x00414C1B File Offset: 0x00412E1B
+	// (set) Token: 0x0600AED6 RID: 44758 RVA: 0x00414C3D File Offset: 0x00412E3D
 	public Transform Source
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -70,9 +70,9 @@ public class vp_DamageHandler : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17001463 RID: 5219
-	// (get) Token: 0x0600AE9E RID: 44702 RVA: 0x00412466 File Offset: 0x00410666
-	// (set) Token: 0x0600AE9F RID: 44703 RVA: 0x00412488 File Offset: 0x00410688
+	// Token: 0x17001469 RID: 5225
+	// (get) Token: 0x0600AED7 RID: 44759 RVA: 0x00414C46 File Offset: 0x00412E46
+	// (set) Token: 0x0600AED8 RID: 44760 RVA: 0x00414C68 File Offset: 0x00412E68
 	public Transform OriginalSource
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -91,9 +91,9 @@ public class vp_DamageHandler : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17001464 RID: 5220
-	// (get) Token: 0x0600AEA0 RID: 44704 RVA: 0x00412491 File Offset: 0x00410691
-	// (set) Token: 0x0600AEA1 RID: 44705 RVA: 0x00412499 File Offset: 0x00410699
+	// Token: 0x1700146A RID: 5226
+	// (get) Token: 0x0600AED9 RID: 44761 RVA: 0x00414C71 File Offset: 0x00412E71
+	// (set) Token: 0x0600AEDA RID: 44762 RVA: 0x00414C79 File Offset: 0x00412E79
 	[Obsolete("This property will be removed in an upcoming release.")]
 	public Transform Sender
 	{
@@ -107,7 +107,7 @@ public class vp_DamageHandler : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AEA2 RID: 44706 RVA: 0x004124A2 File Offset: 0x004106A2
+	// Token: 0x0600AEDB RID: 44763 RVA: 0x00414C82 File Offset: 0x00412E82
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Awake()
 	{
@@ -116,27 +116,27 @@ public class vp_DamageHandler : MonoBehaviour
 		this.CheckForObsoleteParams();
 	}
 
-	// Token: 0x0600AEA3 RID: 44707 RVA: 0x004124C2 File Offset: 0x004106C2
+	// Token: 0x0600AEDC RID: 44764 RVA: 0x00414CA2 File Offset: 0x00412EA2
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnEnable()
 	{
 		SceneManager.sceneLoaded += this.NotifyLevelWasLoaded;
 	}
 
-	// Token: 0x0600AEA4 RID: 44708 RVA: 0x004124D5 File Offset: 0x004106D5
+	// Token: 0x0600AEDD RID: 44765 RVA: 0x00414CB5 File Offset: 0x00412EB5
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnDisable()
 	{
 		SceneManager.sceneLoaded -= this.NotifyLevelWasLoaded;
 	}
 
-	// Token: 0x0600AEA5 RID: 44709 RVA: 0x004124E8 File Offset: 0x004106E8
+	// Token: 0x0600AEDE RID: 44766 RVA: 0x00414CC8 File Offset: 0x00412EC8
 	public virtual void Damage(float damage)
 	{
 		this.Damage(new vp_DamageInfo(damage, null));
 	}
 
-	// Token: 0x0600AEA6 RID: 44710 RVA: 0x004124F8 File Offset: 0x004106F8
+	// Token: 0x0600AEDF RID: 44767 RVA: 0x00414CD8 File Offset: 0x00412ED8
 	public virtual void Damage(vp_DamageInfo damageInfo)
 	{
 		if (!base.enabled)
@@ -184,7 +184,7 @@ public class vp_DamageHandler : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AEA7 RID: 44711 RVA: 0x00412604 File Offset: 0x00410804
+	// Token: 0x0600AEE0 RID: 44768 RVA: 0x00414DE4 File Offset: 0x00412FE4
 	public virtual void DieBySources(Transform[] sourceAndOriginalSource)
 	{
 		if (sourceAndOriginalSource.Length != 2)
@@ -197,7 +197,7 @@ public class vp_DamageHandler : MonoBehaviour
 		this.Die();
 	}
 
-	// Token: 0x0600AEA8 RID: 44712 RVA: 0x00412654 File Offset: 0x00410854
+	// Token: 0x0600AEE1 RID: 44769 RVA: 0x00414E34 File Offset: 0x00413034
 	public virtual void DieBySource(Transform source)
 	{
 		this.Source = source;
@@ -205,7 +205,7 @@ public class vp_DamageHandler : MonoBehaviour
 		this.Die();
 	}
 
-	// Token: 0x0600AEA9 RID: 44713 RVA: 0x00412678 File Offset: 0x00410878
+	// Token: 0x0600AEE2 RID: 44770 RVA: 0x00414E58 File Offset: 0x00413058
 	public virtual void Die()
 	{
 		if (!base.enabled || !vp_Utility.IsActive(base.gameObject))
@@ -240,7 +240,7 @@ public class vp_DamageHandler : MonoBehaviour
 		this.m_InstaKill = false;
 	}
 
-	// Token: 0x0600AEAA RID: 44714 RVA: 0x00412770 File Offset: 0x00410970
+	// Token: 0x0600AEE3 RID: 44771 RVA: 0x00414F50 File Offset: 0x00413150
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Reset()
 	{
@@ -249,7 +249,7 @@ public class vp_DamageHandler : MonoBehaviour
 		this.OriginalSource = null;
 	}
 
-	// Token: 0x0600AEAB RID: 44715 RVA: 0x0041278C File Offset: 0x0041098C
+	// Token: 0x0600AEE4 RID: 44772 RVA: 0x00414F6C File Offset: 0x0041316C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void RemoveBulletHoles()
 	{
@@ -260,7 +260,7 @@ public class vp_DamageHandler : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AEAC RID: 44716 RVA: 0x004127BC File Offset: 0x004109BC
+	// Token: 0x0600AEE5 RID: 44773 RVA: 0x00414F9C File Offset: 0x0041319C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnCollisionEnter(Collision collision)
 	{
@@ -277,7 +277,7 @@ public class vp_DamageHandler : MonoBehaviour
 		this.Damage(num2);
 	}
 
-	// Token: 0x0600AEAD RID: 44717 RVA: 0x0041281D File Offset: 0x00410A1D
+	// Token: 0x0600AEE6 RID: 44774 RVA: 0x00414FFD File Offset: 0x004131FD
 	public static vp_DamageHandler GetDamageHandlerOfCollider(Collider col)
 	{
 		if (!vp_DamageHandler.DamageHandlersByCollider.TryGetValue(col, out vp_DamageHandler.m_GetDamageHandlerOfColliderResult))
@@ -288,26 +288,26 @@ public class vp_DamageHandler : MonoBehaviour
 		return vp_DamageHandler.m_GetDamageHandlerOfColliderResult;
 	}
 
-	// Token: 0x0600AEAE RID: 44718 RVA: 0x0041285B File Offset: 0x00410A5B
+	// Token: 0x0600AEE7 RID: 44775 RVA: 0x0041503B File Offset: 0x0041323B
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void NotifyLevelWasLoaded(Scene scene, LoadSceneMode mode)
 	{
 		vp_DamageHandler.DamageHandlersByCollider.Clear();
 	}
 
-	// Token: 0x0600AEAF RID: 44719 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600AEE8 RID: 44776 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Respawn()
 	{
 	}
 
-	// Token: 0x0600AEB0 RID: 44720 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600AEE9 RID: 44777 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Reactivate()
 	{
 	}
 
-	// Token: 0x0600AEB1 RID: 44721 RVA: 0x00412868 File Offset: 0x00410A68
+	// Token: 0x0600AEEA RID: 44778 RVA: 0x00415048 File Offset: 0x00413248
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CheckForObsoleteParams()
 	{
@@ -344,7 +344,7 @@ public class vp_DamageHandler : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AEB2 RID: 44722 RVA: 0x0041296B File Offset: 0x00410B6B
+	// Token: 0x0600AEEB RID: 44779 RVA: 0x0041514B File Offset: 0x0041334B
 	public bool CreateTempRespawner()
 	{
 		if (base.GetComponent<vp_Respawner>() || base.GetComponent<vp_PlayerRespawner>())
@@ -357,7 +357,7 @@ public class vp_DamageHandler : MonoBehaviour
 		return true;
 	}
 
-	// Token: 0x0600AEB3 RID: 44723 RVA: 0x0041299C File Offset: 0x00410B9C
+	// Token: 0x0600AEEC RID: 44780 RVA: 0x0041517C File Offset: 0x0041337C
 	public static int GenerateRespawnersForAllDamageHandlers()
 	{
 		vp_PlayerDamageHandler[] array = global::UnityEngine.Object.FindObjectsByType<vp_PlayerDamageHandler>(FindObjectsSortMode.None);
@@ -416,7 +416,7 @@ public class vp_DamageHandler : MonoBehaviour
 		return num;
 	}
 
-	// Token: 0x0600AEB4 RID: 44724 RVA: 0x00412B76 File Offset: 0x00410D76
+	// Token: 0x0600AEED RID: 44781 RVA: 0x00415356 File Offset: 0x00413556
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DisableOldParams()
 	{
@@ -427,7 +427,7 @@ public class vp_DamageHandler : MonoBehaviour
 		this.RespawnSound = null;
 	}
 
-	// Token: 0x0600AEB5 RID: 44725 RVA: 0x00412BA8 File Offset: 0x00410DA8
+	// Token: 0x0600AEEE RID: 44782 RVA: 0x00415388 File Offset: 0x00413588
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void CreateRespawnerForDamageHandler(vp_DamageHandler damageHandler)
 	{
@@ -466,100 +466,100 @@ public class vp_DamageHandler : MonoBehaviour
 		}
 	}
 
-	// Token: 0x040081D4 RID: 33236
+	// Token: 0x040081F8 RID: 33272
 	public float MaxHealth = 1f;
 
-	// Token: 0x040081D5 RID: 33237
+	// Token: 0x040081F9 RID: 33273
 	public GameObject[] DeathSpawnObjects;
 
-	// Token: 0x040081D6 RID: 33238
+	// Token: 0x040081FA RID: 33274
 	public float MinDeathDelay;
 
-	// Token: 0x040081D7 RID: 33239
+	// Token: 0x040081FB RID: 33275
 	public float MaxDeathDelay;
 
-	// Token: 0x040081D8 RID: 33240
+	// Token: 0x040081FC RID: 33276
 	public float CurrentHealth;
 
-	// Token: 0x040081D9 RID: 33241
+	// Token: 0x040081FD RID: 33277
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public bool m_InstaKill;
 
-	// Token: 0x040081DA RID: 33242
+	// Token: 0x040081FE RID: 33278
 	public AudioClip DeathSound;
 
-	// Token: 0x040081DB RID: 33243
+	// Token: 0x040081FF RID: 33279
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public AudioSource m_Audio;
 
-	// Token: 0x040081DC RID: 33244
+	// Token: 0x04008200 RID: 33280
 	public float ImpactDamageThreshold = 10f;
 
-	// Token: 0x040081DD RID: 33245
+	// Token: 0x04008201 RID: 33281
 	public float ImpactDamageMultiplier;
 
-	// Token: 0x040081DE RID: 33246
+	// Token: 0x04008202 RID: 33282
 	[HideInInspector]
 	public bool Respawns;
 
-	// Token: 0x040081DF RID: 33247
+	// Token: 0x04008203 RID: 33283
 	[HideInInspector]
 	public float MinRespawnTime = -99999f;
 
-	// Token: 0x040081E0 RID: 33248
+	// Token: 0x04008204 RID: 33284
 	[HideInInspector]
 	public float MaxRespawnTime = -99999f;
 
-	// Token: 0x040081E1 RID: 33249
+	// Token: 0x04008205 RID: 33285
 	[HideInInspector]
 	public float RespawnCheckRadius = -99999f;
 
-	// Token: 0x040081E2 RID: 33250
+	// Token: 0x04008206 RID: 33286
 	[HideInInspector]
 	public AudioClip RespawnSound;
 
-	// Token: 0x040081E3 RID: 33251
+	// Token: 0x04008207 RID: 33287
 	[HideInInspector]
 	public GameObject DeathEffect;
 
-	// Token: 0x040081E4 RID: 33252
+	// Token: 0x04008208 RID: 33288
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public static Dictionary<Collider, vp_DamageHandler> m_DamageHandlersByCollider;
 
-	// Token: 0x040081E5 RID: 33253
+	// Token: 0x04008209 RID: 33289
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public static vp_DamageHandler m_GetDamageHandlerOfColliderResult;
 
-	// Token: 0x040081E6 RID: 33254
+	// Token: 0x0400820A RID: 33290
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Vector3 m_StartPosition;
 
-	// Token: 0x040081E7 RID: 33255
+	// Token: 0x0400820B RID: 33291
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Quaternion m_StartRotation;
 
-	// Token: 0x040081E8 RID: 33256
+	// Token: 0x0400820C RID: 33292
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Transform m_Transform;
 
-	// Token: 0x040081E9 RID: 33257
+	// Token: 0x0400820D RID: 33293
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_Respawner m_Respawner;
 
-	// Token: 0x040081EA RID: 33258
+	// Token: 0x0400820E RID: 33294
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Transform m_Source;
 
-	// Token: 0x040081EB RID: 33259
+	// Token: 0x0400820F RID: 33295
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Transform m_OriginalSource;

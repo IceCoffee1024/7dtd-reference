@@ -3,10 +3,10 @@ using System.IO;
 
 namespace SDF
 {
-	// Token: 0x020016E2 RID: 5858
+	// Token: 0x020016F2 RID: 5874
 	public class SdfBool : SdfTag
 	{
-		// Token: 0x0600B798 RID: 47000 RVA: 0x0043F888 File Offset: 0x0043DA88
+		// Token: 0x0600B7FE RID: 47102 RVA: 0x00442910 File Offset: 0x00440B10
 		public SdfBool(string _name, bool _value)
 		{
 			base.TagType = SdfTagType.Bool;
@@ -14,7 +14,7 @@ namespace SDF
 			base.Value = _value;
 		}
 
-		// Token: 0x0600B799 RID: 47001 RVA: 0x0043F8AA File Offset: 0x0043DAAA
+		// Token: 0x0600B7FF RID: 47103 RVA: 0x00442932 File Offset: 0x00440B32
 		public override void WritePayload(BinaryWriter bw)
 		{
 			bw.Write((bool)base.Value);

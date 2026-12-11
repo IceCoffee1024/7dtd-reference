@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000255 RID: 597
+// Token: 0x02000254 RID: 596
 [Preserve]
 public class ConsoleCmdOverrideServerMaxPlayerCount : ConsoleCmdAbstract
 {
-	// Token: 0x170001C1 RID: 449
-	// (get) Token: 0x060011AB RID: 4523 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170001C0 RID: 448
+	// (get) Token: 0x060011B6 RID: 4534 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedInMainMenu
 	{
 		get
@@ -16,21 +16,21 @@ public class ConsoleCmdOverrideServerMaxPlayerCount : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x060011AC RID: 4524 RVA: 0x0006F6CE File Offset: 0x0006D8CE
+	// Token: 0x060011B7 RID: 4535 RVA: 0x0006F796 File Offset: 0x0006D996
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "overridemaxplayercount" };
 	}
 
-	// Token: 0x060011AD RID: 4525 RVA: 0x0006F6DE File Offset: 0x0006D8DE
+	// Token: 0x060011B8 RID: 4536 RVA: 0x0006F7A6 File Offset: 0x0006D9A6
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Override Max Server Player Count";
 	}
 
-	// Token: 0x060011AE RID: 4526 RVA: 0x0006F6E8 File Offset: 0x0006D8E8
+	// Token: 0x060011B9 RID: 4537 RVA: 0x0006F7B0 File Offset: 0x0006D9B0
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		int num;

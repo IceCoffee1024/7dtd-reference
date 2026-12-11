@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Xml.Linq;
 
-// Token: 0x0200068D RID: 1677
+// Token: 0x0200068C RID: 1676
 public class ProjectileHasTags : TargetedCompareRequirementBase
 {
-	// Token: 0x0600356A RID: 13674 RVA: 0x00161380 File Offset: 0x0015F580
+	// Token: 0x06003581 RID: 13697 RVA: 0x00161958 File Offset: 0x0015FB58
 	public override bool IsValid(MinEventParams _params)
 	{
 		if (!base.IsValid(_params))
@@ -31,7 +31,7 @@ public class ProjectileHasTags : TargetedCompareRequirementBase
 		return !flag;
 	}
 
-	// Token: 0x0600356B RID: 13675 RVA: 0x001613FC File Offset: 0x0015F5FC
+	// Token: 0x06003582 RID: 13698 RVA: 0x001619D4 File Offset: 0x0015FBD4
 	public override bool ParseXAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXAttribute(_attribute);
@@ -52,11 +52,11 @@ public class ProjectileHasTags : TargetedCompareRequirementBase
 		return flag;
 	}
 
-	// Token: 0x04002B54 RID: 11092
+	// Token: 0x04002B5E RID: 11102
 	[PublicizedFrom(EAccessModifier.Private)]
 	public FastTags<TagGroup.Global> itemTags;
 
-	// Token: 0x04002B55 RID: 11093
+	// Token: 0x04002B5F RID: 11103
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hasAllTags;
 }

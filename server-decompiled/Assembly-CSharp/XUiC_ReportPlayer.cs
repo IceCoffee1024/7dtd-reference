@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02001034 RID: 4148
+// Token: 0x02001036 RID: 4150
 [Preserve]
 public class XUiC_ReportPlayer : XUiController
 {
-	// Token: 0x17000F5E RID: 3934
-	// (get) Token: 0x06008295 RID: 33429 RVA: 0x0031BF68 File Offset: 0x0031A168
-	// (set) Token: 0x06008296 RID: 33430 RVA: 0x0031BF79 File Offset: 0x0031A179
+	// Token: 0x17000F61 RID: 3937
+	// (get) Token: 0x060082BB RID: 33467 RVA: 0x0031D890 File Offset: 0x0031BA90
+	// (set) Token: 0x060082BC RID: 33468 RVA: 0x0031D8A1 File Offset: 0x0031BAA1
 	[XuiXmlBinding("reportedplayer")]
 	public string ReportedPlayerName
 	{
@@ -24,9 +24,9 @@ public class XUiC_ReportPlayer : XUiController
 		}
 	}
 
-	// Token: 0x17000F5F RID: 3935
-	// (get) Token: 0x06008297 RID: 33431 RVA: 0x0031BF89 File Offset: 0x0031A189
-	// (set) Token: 0x06008298 RID: 33432 RVA: 0x0031BF91 File Offset: 0x0031A191
+	// Token: 0x17000F62 RID: 3938
+	// (get) Token: 0x060082BD RID: 33469 RVA: 0x0031D8B1 File Offset: 0x0031BAB1
+	// (set) Token: 0x060082BE RID: 33470 RVA: 0x0031D8B9 File Offset: 0x0031BAB9
 	public int ReportedEntityId
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -42,8 +42,8 @@ public class XUiC_ReportPlayer : XUiController
 		}
 	}
 
-	// Token: 0x17000F60 RID: 3936
-	// (get) Token: 0x06008299 RID: 33433 RVA: 0x0031BFA1 File Offset: 0x0031A1A1
+	// Token: 0x17000F63 RID: 3939
+	// (get) Token: 0x060082BF RID: 33471 RVA: 0x0031D8C9 File Offset: 0x0031BAC9
 	[XuiXmlBinding("playeronserver")]
 	public bool PlayerOnServer
 	{
@@ -54,9 +54,9 @@ public class XUiC_ReportPlayer : XUiController
 		}
 	}
 
-	// Token: 0x17000F61 RID: 3937
-	// (get) Token: 0x0600829A RID: 33434 RVA: 0x0031BFBD File Offset: 0x0031A1BD
-	// (set) Token: 0x0600829B RID: 33435 RVA: 0x0031BFCE File Offset: 0x0031A1CE
+	// Token: 0x17000F64 RID: 3940
+	// (get) Token: 0x060082C0 RID: 33472 RVA: 0x0031D8E5 File Offset: 0x0031BAE5
+	// (set) Token: 0x060082C1 RID: 33473 RVA: 0x0031D8F6 File Offset: 0x0031BAF6
 	[XuiXmlBinding("inputWarning")]
 	public string InputErrorMessage
 	{
@@ -71,7 +71,7 @@ public class XUiC_ReportPlayer : XUiController
 		}
 	}
 
-	// Token: 0x0600829C RID: 33436 RVA: 0x0031BFE0 File Offset: 0x0031A1E0
+	// Token: 0x060082C2 RID: 33474 RVA: 0x0031D908 File Offset: 0x0031BB08
 	public override void Init()
 	{
 		base.Init();
@@ -87,14 +87,14 @@ public class XUiC_ReportPlayer : XUiController
 		}
 	}
 
-	// Token: 0x0600829D RID: 33437 RVA: 0x002926AB File Offset: 0x002908AB
+	// Token: 0x060082C3 RID: 33475 RVA: 0x00293A3B File Offset: 0x00291C3B
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
 		base.handleDirtyUpdateDefault();
 	}
 
-	// Token: 0x0600829E RID: 33438 RVA: 0x00089949 File Offset: 0x00087B49
+	// Token: 0x060082C4 RID: 33476 RVA: 0x00089A5D File Offset: 0x00087C5D
 	[XuiBindEvent("OnPress", "btnCancel")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnCancel_OnPressed(XUiController _sender, int _mouseButton)
@@ -102,7 +102,7 @@ public class XUiC_ReportPlayer : XUiController
 		this.xui.playerUI.windowManager.Close(this.windowGroup, false);
 	}
 
-	// Token: 0x0600829F RID: 33439 RVA: 0x0031C064 File Offset: 0x0031A264
+	// Token: 0x060082C5 RID: 33477 RVA: 0x0031D98C File Offset: 0x0031BB8C
 	[XuiBindEvent("OnPress", "btnKickPlayer")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnKick_OnPressed(XUiController _sender, int _mouseButton)
@@ -133,7 +133,7 @@ public class XUiC_ReportPlayer : XUiController
 		this.xui.playerUI.windowManager.Close(this.windowGroup, false);
 	}
 
-	// Token: 0x060082A0 RID: 33440 RVA: 0x0031C104 File Offset: 0x0031A304
+	// Token: 0x060082C6 RID: 33478 RVA: 0x0031DA2C File Offset: 0x0031BC2C
 	[XuiBindEvent("OnPress", "btnSend")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnSend_OnPressed(XUiController _sender, int _mouseButton)
@@ -156,7 +156,7 @@ public class XUiC_ReportPlayer : XUiController
 		this.xui.playerUI.windowManager.Close(this.windowGroup, false);
 	}
 
-	// Token: 0x060082A1 RID: 33441 RVA: 0x0031C1BC File Offset: 0x0031A3BC
+	// Token: 0x060082C7 RID: 33479 RVA: 0x0031DAE4 File Offset: 0x0031BCE4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void reportSentMessageBox(bool _success)
 	{
@@ -164,7 +164,7 @@ public class XUiC_ReportPlayer : XUiController
 		XUiC_MessageBoxWindowGroup.ShowOk(this.xui, Localization.Get("xuiReportPlayerHeader", false, null), text, "", null, false, XUiC_ReportPlayer.OpenDialogsModal, false);
 	}
 
-	// Token: 0x060082A2 RID: 33442 RVA: 0x0031C20C File Offset: 0x0031A40C
+	// Token: 0x060082C8 RID: 33480 RVA: 0x0031DB34 File Offset: 0x0031BD34
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -199,14 +199,14 @@ public class XUiC_ReportPlayer : XUiController
 		this.xui.playerUI.windowManager.Close(this.windowGroup, false);
 	}
 
-	// Token: 0x060082A3 RID: 33443 RVA: 0x0031C32C File Offset: 0x0031A52C
+	// Token: 0x060082C9 RID: 33481 RVA: 0x0031DC54 File Offset: 0x0031BE54
 	public override void OnClose()
 	{
 		base.OnClose();
 		this.reportedPlayerData = null;
 	}
 
-	// Token: 0x060082A4 RID: 33444 RVA: 0x0031C33B File Offset: 0x0031A53B
+	// Token: 0x060082CA RID: 33482 RVA: 0x0031DC63 File Offset: 0x0031BE63
 	[XuiBindEvent("OnInputErrorHandler", "txtMessage")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateErrorMessage(XUiController _sender, string _errorMessage)
@@ -214,7 +214,7 @@ public class XUiC_ReportPlayer : XUiController
 		this.InputErrorMessage = _errorMessage;
 	}
 
-	// Token: 0x060082A5 RID: 33445 RVA: 0x0031C344 File Offset: 0x0031A544
+	// Token: 0x060082CB RID: 33483 RVA: 0x0031DC6C File Offset: 0x0031BE6C
 	public static void Open(PlayerData _reportedPlayerData, EnumReportCategory _initialCategory = EnumReportCategory.None, string _initialText = "")
 	{
 		if (LocalPlayerUI.primaryUI.windowManager.IsWindowOpen(XUiC_ReportPlayer.id))
@@ -228,8 +228,8 @@ public class XUiC_ReportPlayer : XUiController
 		LocalPlayerUI.primaryUI.windowManager.Open(childByType.windowGroup, XUiC_ReportPlayer.OpenDialogsModal);
 	}
 
-	// Token: 0x17000F62 RID: 3938
-	// (get) Token: 0x060082A6 RID: 33446 RVA: 0x002AC06D File Offset: 0x002AA26D
+	// Token: 0x17000F65 RID: 3941
+	// (get) Token: 0x060082CC RID: 33484 RVA: 0x002AD589 File Offset: 0x002AB789
 	public static bool OpenDialogsModal
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -239,56 +239,56 @@ public class XUiC_ReportPlayer : XUiController
 		}
 	}
 
-	// Token: 0x040060D7 RID: 24791
+	// Token: 0x040060EC RID: 24812
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string id;
 
-	// Token: 0x040060D8 RID: 24792
+	// Token: 0x040060ED RID: 24813
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string initialText = "";
 
-	// Token: 0x040060D9 RID: 24793
+	// Token: 0x040060EE RID: 24814
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EnumReportCategory initialCategory;
 
-	// Token: 0x040060DA RID: 24794
+	// Token: 0x040060EF RID: 24815
 	[XuiBindComponent("cbxCategory", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxList<IPlayerReporting.PlayerReportCategory> cbxCategory;
 
-	// Token: 0x040060DB RID: 24795
+	// Token: 0x040060F0 RID: 24816
 	[XuiBindComponent("txtMessage", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_TextInput txtMessage;
 
-	// Token: 0x040060DC RID: 24796
+	// Token: 0x040060F1 RID: 24817
 	[XuiBindComponent("btnKick", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnKickPlayer;
 
-	// Token: 0x040060DD RID: 24797
+	// Token: 0x040060F2 RID: 24818
 	[XuiBindComponent("btnSend", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnSend;
 
-	// Token: 0x040060DE RID: 24798
+	// Token: 0x040060F3 RID: 24819
 	[XuiBindComponent("btnCancel", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnCancel;
 
-	// Token: 0x040060DF RID: 24799
+	// Token: 0x040060F4 RID: 24820
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string reportedPlayerName;
 
-	// Token: 0x040060E0 RID: 24800
+	// Token: 0x040060F5 RID: 24821
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int reportedEntityId;
 
-	// Token: 0x040060E1 RID: 24801
+	// Token: 0x040060F6 RID: 24822
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string inputErrorMessage;
 
-	// Token: 0x040060E2 RID: 24802
+	// Token: 0x040060F7 RID: 24823
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PlayerData reportedPlayerData;
 }

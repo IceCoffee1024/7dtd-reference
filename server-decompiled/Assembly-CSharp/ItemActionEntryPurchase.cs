@@ -4,11 +4,11 @@ using Audio;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000D78 RID: 3448
+// Token: 0x02000D79 RID: 3449
 [Preserve]
 public class ItemActionEntryPurchase : BaseItemActionEntry
 {
-	// Token: 0x06006839 RID: 26681 RVA: 0x00295044 File Offset: 0x00293244
+	// Token: 0x0600685B RID: 26715 RVA: 0x00296434 File Offset: 0x00294634
 	public ItemActionEntryPurchase(XUiController _controller)
 		: base(_controller, "OVERRIDDEN BELOW", "OVERRIDDEN BELOW", BaseItemActionEntry.GamepadShortCut.None, "", "ui/ui_denied")
 	{
@@ -36,7 +36,7 @@ public class ItemActionEntryPurchase : BaseItemActionEntry
 		base.IconName = "ui_game_symbol_coin";
 	}
 
-	// Token: 0x0600683A RID: 26682 RVA: 0x0029511C File Offset: 0x0029331C
+	// Token: 0x0600685C RID: 26716 RVA: 0x0029650C File Offset: 0x0029470C
 	public override void RefreshEnabled()
 	{
 		this.refreshBinding();
@@ -61,7 +61,7 @@ public class ItemActionEntryPurchase : BaseItemActionEntry
 		base.Enabled = count > 0 && playerInventory.GetItemCount(item) >= buyPrice;
 	}
 
-	// Token: 0x0600683B RID: 26683 RVA: 0x002951E0 File Offset: 0x002933E0
+	// Token: 0x0600685D RID: 26717 RVA: 0x002965D0 File Offset: 0x002947D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void refreshBinding()
 	{
@@ -99,7 +99,7 @@ public class ItemActionEntryPurchase : BaseItemActionEntry
 		xuiC_TraderItemEntry.Item = null;
 	}
 
-	// Token: 0x0600683C RID: 26684 RVA: 0x00295258 File Offset: 0x00293458
+	// Token: 0x0600685E RID: 26718 RVA: 0x00296648 File Offset: 0x00294848
 	public override void OnActivated()
 	{
 		this.refreshBinding();
@@ -221,11 +221,11 @@ public class ItemActionEntryPurchase : BaseItemActionEntry
 		}
 	}
 
-	// Token: 0x04005058 RID: 20568
+	// Token: 0x0400506B RID: 20587
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly bool isOwner;
 
-	// Token: 0x04005059 RID: 20569
+	// Token: 0x0400506C RID: 20588
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly bool isVending;
 }

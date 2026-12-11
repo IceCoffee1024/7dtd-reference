@@ -8,16 +8,16 @@ using Services.Analytics;
 using Services.Analytics.Events;
 using UnityEngine;
 
-// Token: 0x02000528 RID: 1320
+// Token: 0x02000527 RID: 1319
 public class Equipment
 {
 	// Token: 0x14000028 RID: 40
-	// (add) Token: 0x06002AF9 RID: 11001 RVA: 0x00110864 File Offset: 0x0010EA64
-	// (remove) Token: 0x06002AFA RID: 11002 RVA: 0x0011089C File Offset: 0x0010EA9C
+	// (add) Token: 0x06002B0A RID: 11018 RVA: 0x001109E4 File Offset: 0x0010EBE4
+	// (remove) Token: 0x06002B0B RID: 11019 RVA: 0x00110A1C File Offset: 0x0010EC1C
 	public event Action OnChanged;
 
-	// Token: 0x1700049D RID: 1181
-	// (get) Token: 0x06002AFB RID: 11003 RVA: 0x001108D1 File Offset: 0x0010EAD1
+	// Token: 0x1700049C RID: 1180
+	// (get) Token: 0x06002B0C RID: 11020 RVA: 0x00110A51 File Offset: 0x0010EC51
 	public ItemStackGrid ItemGrid
 	{
 		get
@@ -26,9 +26,9 @@ public class Equipment
 		}
 	}
 
-	// Token: 0x1700049E RID: 1182
-	// (get) Token: 0x06002AFC RID: 11004 RVA: 0x001108D9 File Offset: 0x0010EAD9
-	// (set) Token: 0x06002AFD RID: 11005 RVA: 0x001108E1 File Offset: 0x0010EAE1
+	// Token: 0x1700049D RID: 1181
+	// (get) Token: 0x06002B0D RID: 11021 RVA: 0x00110A59 File Offset: 0x0010EC59
+	// (set) Token: 0x06002B0E RID: 11022 RVA: 0x00110A61 File Offset: 0x0010EC61
 	public ItemClass[] CosmeticSlots
 	{
 		get
@@ -42,17 +42,17 @@ public class Equipment
 	}
 
 	// Token: 0x14000029 RID: 41
-	// (add) Token: 0x06002AFE RID: 11006 RVA: 0x001108EC File Offset: 0x0010EAEC
-	// (remove) Token: 0x06002AFF RID: 11007 RVA: 0x00110924 File Offset: 0x0010EB24
+	// (add) Token: 0x06002B0F RID: 11023 RVA: 0x00110A6C File Offset: 0x0010EC6C
+	// (remove) Token: 0x06002B10 RID: 11024 RVA: 0x00110AA4 File Offset: 0x0010ECA4
 	public event Equipment_CosmeticUnlocked CosmeticUnlocked;
 
-	// Token: 0x06002B00 RID: 11008 RVA: 0x00110959 File Offset: 0x0010EB59
+	// Token: 0x06002B11 RID: 11025 RVA: 0x00110AD9 File Offset: 0x0010ECD9
 	public Equipment()
 		: this(null)
 	{
 	}
 
-	// Token: 0x06002B01 RID: 11009 RVA: 0x00110964 File Offset: 0x0010EB64
+	// Token: 0x06002B12 RID: 11026 RVA: 0x00110AE4 File Offset: 0x0010ECE4
 	public Equipment(EntityAlive _entity)
 	{
 		this.m_entity = _entity;
@@ -62,7 +62,7 @@ public class Equipment
 		this.preferredItemSlots = new int[num];
 	}
 
-	// Token: 0x06002B02 RID: 11010 RVA: 0x001109D7 File Offset: 0x0010EBD7
+	// Token: 0x06002B13 RID: 11027 RVA: 0x00110B57 File Offset: 0x0010ED57
 	public ItemClass GetCosmeticSlot(int index, bool useTemporary)
 	{
 		if (index >= this.CosmeticSlots.Length)
@@ -76,7 +76,7 @@ public class Equipment
 		return this.CosmeticSlots[index];
 	}
 
-	// Token: 0x06002B03 RID: 11011 RVA: 0x00110A04 File Offset: 0x0010EC04
+	// Token: 0x06002B14 RID: 11028 RVA: 0x00110B84 File Offset: 0x0010ED84
 	public void SetCosmeticSlot(ItemClassArmor itemClass)
 	{
 		if (itemClass.EquipSlot.SlotType() == EquipmentSlotType.Armor)
@@ -99,7 +99,7 @@ public class Equipment
 		}
 	}
 
-	// Token: 0x06002B04 RID: 11012 RVA: 0x00110A90 File Offset: 0x0010EC90
+	// Token: 0x06002B15 RID: 11029 RVA: 0x00110C10 File Offset: 0x0010EE10
 	public void SetCosmeticSlot(int slotID, int id)
 	{
 		if (id == 0)
@@ -145,7 +145,7 @@ public class Equipment
 		}
 	}
 
-	// Token: 0x06002B05 RID: 11013 RVA: 0x00110B90 File Offset: 0x0010ED90
+	// Token: 0x06002B16 RID: 11030 RVA: 0x00110D10 File Offset: 0x0010EF10
 	public int[] GetCosmeticIDs()
 	{
 		int num = 13;
@@ -164,7 +164,7 @@ public class Equipment
 		return array;
 	}
 
-	// Token: 0x06002B06 RID: 11014 RVA: 0x00110BE0 File Offset: 0x0010EDE0
+	// Token: 0x06002B17 RID: 11031 RVA: 0x00110D60 File Offset: 0x0010EF60
 	public void ClearCosmeticSlots()
 	{
 		for (int i = 0; i < this.m_cosmeticSlots.Length; i++)
@@ -177,7 +177,7 @@ public class Equipment
 		}
 	}
 
-	// Token: 0x06002B07 RID: 11015 RVA: 0x00110C30 File Offset: 0x0010EE30
+	// Token: 0x06002B18 RID: 11032 RVA: 0x00110DB0 File Offset: 0x0010EFB0
 	public void UnlockCosmeticItem(ItemClass itemClass)
 	{
 		if (itemClass == null)
@@ -199,7 +199,7 @@ public class Equipment
 		}
 	}
 
-	// Token: 0x06002B08 RID: 11016 RVA: 0x00110C90 File Offset: 0x0010EE90
+	// Token: 0x06002B19 RID: 11033 RVA: 0x00110E10 File Offset: 0x0010F010
 	public void ModifyValue(ItemValue _originalItemValue, PassiveEffects _passiveEffect, ref float _base_val, ref float _perc_val, FastTags<TagGroup.Global> tags, bool _useDurability = false)
 	{
 		for (int i = 0; i < this.itemGrid.Length; i++)
@@ -212,7 +212,7 @@ public class Equipment
 		}
 	}
 
-	// Token: 0x06002B09 RID: 11017 RVA: 0x00110CF4 File Offset: 0x0010EEF4
+	// Token: 0x06002B1A RID: 11034 RVA: 0x00110E74 File Offset: 0x0010F074
 	public void GetModifiedValueData(List<EffectManager.ModifierValuesAndSources> _modValueSources, EffectManager.ModifierValuesAndSources.ValueSourceType _sourceType, ItemValue _originalItemValue, PassiveEffects _passiveEffect, ref float _base_val, ref float _perc_val, FastTags<TagGroup.Global> tags)
 	{
 		for (int i = 0; i < this.itemGrid.Length; i++)
@@ -225,7 +225,7 @@ public class Equipment
 		}
 	}
 
-	// Token: 0x06002B0A RID: 11018 RVA: 0x00110D5C File Offset: 0x0010EF5C
+	// Token: 0x06002B1B RID: 11035 RVA: 0x00110EDC File Offset: 0x0010F0DC
 	[return: TupleElementNames(new string[] { "isUnlocked", "set" })]
 	public ValueTuple<bool, EntitlementSetEnum> HasCosmeticUnlocked(ItemClass itemClass)
 	{
@@ -250,7 +250,7 @@ public class Equipment
 		return new ValueTuple<bool, EntitlementSetEnum>(this.m_unlockedCosmetics.Contains(Equipment.CosmeticMappingStringID[itemClass.GetItemName()]), entitlementSetEnum);
 	}
 
-	// Token: 0x06002B0B RID: 11019 RVA: 0x00110DEC File Offset: 0x0010EFEC
+	// Token: 0x06002B1C RID: 11036 RVA: 0x00110F6C File Offset: 0x0010F16C
 	public void FireEvent(MinEventTypes _eventType, MinEventParams _params)
 	{
 		for (int i = 0; i < this.itemGrid.Length; i++)
@@ -263,7 +263,7 @@ public class Equipment
 		}
 	}
 
-	// Token: 0x06002B0C RID: 11020 RVA: 0x00110E3C File Offset: 0x0010F03C
+	// Token: 0x06002B1D RID: 11037 RVA: 0x00110FBC File Offset: 0x0010F1BC
 	public void DropItems()
 	{
 		for (int i = 0; i < this.itemGrid.Length; i++)
@@ -278,7 +278,7 @@ public class Equipment
 		this.updateInsulation();
 	}
 
-	// Token: 0x06002B0D RID: 11021 RVA: 0x00110E94 File Offset: 0x0010F094
+	// Token: 0x06002B1E RID: 11038 RVA: 0x00111014 File Offset: 0x0010F214
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateInsulation()
 	{
@@ -293,32 +293,32 @@ public class Equipment
 		}
 	}
 
-	// Token: 0x06002B0E RID: 11022 RVA: 0x00110EF4 File Offset: 0x0010F0F4
+	// Token: 0x06002B1F RID: 11039 RVA: 0x00111074 File Offset: 0x0010F274
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void DropItemOnGround(ItemValue _itemValue)
 	{
 		this.m_entity.world.GetGameManager().ItemDropServer(new ItemStack(_itemValue, 1), this.m_entity.GetPosition(), new Vector3(0.5f, 0f, 0.5f), this.m_entity.belongsPlayerId, 60f, false);
 	}
 
-	// Token: 0x06002B0F RID: 11023 RVA: 0x00110F4D File Offset: 0x0010F14D
+	// Token: 0x06002B20 RID: 11040 RVA: 0x001110CD File Offset: 0x0010F2CD
 	public float GetTotalInsulation()
 	{
 		return this.insulation;
 	}
 
-	// Token: 0x06002B10 RID: 11024 RVA: 0x00110F55 File Offset: 0x0010F155
+	// Token: 0x06002B21 RID: 11041 RVA: 0x001110D5 File Offset: 0x0010F2D5
 	public float GetTotalWaterproof()
 	{
 		return this.waterProof;
 	}
 
-	// Token: 0x06002B11 RID: 11025 RVA: 0x00110F5D File Offset: 0x0010F15D
+	// Token: 0x06002B22 RID: 11042 RVA: 0x001110DD File Offset: 0x0010F2DD
 	public int GetSlotCount()
 	{
 		return this.itemGrid.Length;
 	}
 
-	// Token: 0x06002B12 RID: 11026 RVA: 0x00110F6A File Offset: 0x0010F16A
+	// Token: 0x06002B23 RID: 11043 RVA: 0x001110EA File Offset: 0x0010F2EA
 	public ItemValue GetSlotItem(int index)
 	{
 		if (index >= this.itemGrid.Length)
@@ -328,7 +328,7 @@ public class Equipment
 		return this.itemGrid[index].itemValue;
 	}
 
-	// Token: 0x06002B13 RID: 11027 RVA: 0x00110F94 File Offset: 0x0010F194
+	// Token: 0x06002B24 RID: 11044 RVA: 0x00111114 File Offset: 0x0010F314
 	public bool HasAnyItems()
 	{
 		for (int i = 0; i < this.itemGrid.Length; i++)
@@ -341,7 +341,7 @@ public class Equipment
 		return false;
 	}
 
-	// Token: 0x06002B14 RID: 11028 RVA: 0x00110FD0 File Offset: 0x0010F1D0
+	// Token: 0x06002B25 RID: 11045 RVA: 0x00111150 File Offset: 0x0010F350
 	public void PerformActionOnSlots(Action<ItemValue> _action)
 	{
 		for (int i = 0; i < this.itemGrid.Length; i++)
@@ -354,21 +354,21 @@ public class Equipment
 		}
 	}
 
-	// Token: 0x06002B15 RID: 11029 RVA: 0x00111014 File Offset: 0x0010F214
+	// Token: 0x06002B26 RID: 11046 RVA: 0x00111194 File Offset: 0x0010F394
 	public void SetTempCosmeticSlot(int index, ItemClass itemClass)
 	{
 		this.tempCosmeticSlotIndex = index;
 		this.tempCosmeticSlot = itemClass;
 	}
 
-	// Token: 0x06002B16 RID: 11030 RVA: 0x00111024 File Offset: 0x0010F224
+	// Token: 0x06002B27 RID: 11047 RVA: 0x001111A4 File Offset: 0x0010F3A4
 	public void ClearTempCosmeticSlot()
 	{
 		this.tempCosmeticSlotIndex = -1;
 		this.tempCosmeticSlot = null;
 	}
 
-	// Token: 0x06002B17 RID: 11031 RVA: 0x00111034 File Offset: 0x0010F234
+	// Token: 0x06002B28 RID: 11048 RVA: 0x001111B4 File Offset: 0x0010F3B4
 	public void ApplyTempCosmeticSlot()
 	{
 		if (this.tempCosmeticSlotIndex != -1)
@@ -381,7 +381,7 @@ public class Equipment
 		}
 	}
 
-	// Token: 0x06002B18 RID: 11032 RVA: 0x00111084 File Offset: 0x0010F284
+	// Token: 0x06002B29 RID: 11049 RVA: 0x00111204 File Offset: 0x0010F404
 	public void CalcDamage(ref int entityDamageTaken, ref int armorDamageTaken, FastTags<TagGroup.Global> damageTypeTag, EntityAlive attacker, ItemValue attackingItem)
 	{
 		armorDamageTaken = entityDamageTaken;
@@ -402,7 +402,7 @@ public class Equipment
 		}
 	}
 
-	// Token: 0x06002B19 RID: 11033 RVA: 0x00111134 File Offset: 0x0010F334
+	// Token: 0x06002B2A RID: 11050 RVA: 0x001112B4 File Offset: 0x0010F4B4
 	public float GetTotalPhysicalArmorRating(EntityAlive attacker, ItemValue attackingItem)
 	{
 		FastTags<TagGroup.Global> fastTags = Equipment.coreDamageResist;
@@ -414,7 +414,7 @@ public class Equipment
 		return EffectManager.GetValue(PassiveEffects.TargetArmor, attackingItem, value, attacker, null, default(FastTags<TagGroup.Global>), true, true, true, true, true, 1, true, false);
 	}
 
-	// Token: 0x06002B1A RID: 11034 RVA: 0x0011119C File Offset: 0x0010F39C
+	// Token: 0x06002B2B RID: 11051 RVA: 0x0011131C File Offset: 0x0010F51C
 	public List<ItemValue> GetArmor()
 	{
 		List<ItemValue> list = new List<ItemValue>();
@@ -435,7 +435,7 @@ public class Equipment
 		return list;
 	}
 
-	// Token: 0x06002B1B RID: 11035 RVA: 0x00111218 File Offset: 0x0010F418
+	// Token: 0x06002B2C RID: 11052 RVA: 0x00111398 File Offset: 0x0010F598
 	public bool CheckBreakUseItems()
 	{
 		bool flag = false;
@@ -465,7 +465,7 @@ public class Equipment
 		return flag;
 	}
 
-	// Token: 0x06002B1C RID: 11036 RVA: 0x00111314 File Offset: 0x0010F514
+	// Token: 0x06002B2D RID: 11053 RVA: 0x00111494 File Offset: 0x0010F694
 	public void SetSlotItem(int index, ItemValue value)
 	{
 		if (value == null)
@@ -499,7 +499,7 @@ public class Equipment
 		this.m_entity.IsEquipping = false;
 	}
 
-	// Token: 0x06002B1D RID: 11037 RVA: 0x00111420 File Offset: 0x0010F620
+	// Token: 0x06002B2E RID: 11054 RVA: 0x001115A0 File Offset: 0x0010F7A0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TeardownSlot(int _index)
 	{
@@ -532,7 +532,7 @@ public class Equipment
 		itemValue.FireEvent(MinEventTypes.onSelfEquipStop, this.m_entity.MinEventContext);
 	}
 
-	// Token: 0x06002B1E RID: 11038 RVA: 0x00111514 File Offset: 0x0010F714
+	// Token: 0x06002B2F RID: 11055 RVA: 0x00111694 File Offset: 0x0010F894
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BuildSlot(int _index)
 	{
@@ -541,7 +541,7 @@ public class Equipment
 		this.slotsChangedFlags |= 1 << _index;
 	}
 
-	// Token: 0x06002B1F RID: 11039 RVA: 0x00111565 File Offset: 0x0010F765
+	// Token: 0x06002B30 RID: 11056 RVA: 0x001116E5 File Offset: 0x0010F8E5
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnEquipmentChanged()
 	{
@@ -558,7 +558,7 @@ public class Equipment
 		onChanged();
 	}
 
-	// Token: 0x06002B20 RID: 11040 RVA: 0x001115A4 File Offset: 0x0010F7A4
+	// Token: 0x06002B31 RID: 11057 RVA: 0x00111724 File Offset: 0x0010F924
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LogEquipmentUsageEvent(ItemValue previousItem, ItemValue currentItem)
 	{
@@ -654,7 +654,7 @@ public class Equipment
 		ServiceProvider.Instance.Get<IAnalyticsService>().LogEvent(equipmentUsageEventData2);
 	}
 
-	// Token: 0x06002B21 RID: 11041 RVA: 0x00111930 File Offset: 0x0010FB30
+	// Token: 0x06002B32 RID: 11058 RVA: 0x00111AB0 File Offset: 0x0010FCB0
 	public void FireEventsForSlots(MinEventTypes _event, int _flags = -1)
 	{
 		this.m_entity.MinEventContext.Self = this.m_entity;
@@ -672,14 +672,14 @@ public class Equipment
 		}
 	}
 
-	// Token: 0x06002B22 RID: 11042 RVA: 0x001119B9 File Offset: 0x0010FBB9
+	// Token: 0x06002B33 RID: 11059 RVA: 0x00111B39 File Offset: 0x0010FD39
 	public void FireEventsForSetSlots()
 	{
 		this.FireEventsForSlots(MinEventTypes.onSelfEquipStart, this.slotsSetFlags);
 		this.slotsSetFlags = 0;
 	}
 
-	// Token: 0x06002B23 RID: 11043 RVA: 0x001119D0 File Offset: 0x0010FBD0
+	// Token: 0x06002B34 RID: 11060 RVA: 0x00111B50 File Offset: 0x0010FD50
 	public void FireEventsForChangedSlots()
 	{
 		if (this.slotsChangedFlags == 0)
@@ -735,7 +735,7 @@ public class Equipment
 		this.m_entity.IsEquipping = false;
 	}
 
-	// Token: 0x06002B24 RID: 11044 RVA: 0x00111B50 File Offset: 0x0010FD50
+	// Token: 0x06002B35 RID: 11061 RVA: 0x00111CD0 File Offset: 0x0010FED0
 	public void Update()
 	{
 		if (Time.time - this.lastUpdateTime >= 1f)
@@ -753,7 +753,7 @@ public class Equipment
 		}
 	}
 
-	// Token: 0x06002B25 RID: 11045 RVA: 0x00111BCF File Offset: 0x0010FDCF
+	// Token: 0x06002B36 RID: 11062 RVA: 0x00111D4F File Offset: 0x0010FF4F
 	public void SetPreferredItemSlot(int _slot, ItemValue _itemValue)
 	{
 		if (_slot >= 0 && _slot < this.preferredItemSlots.Length)
@@ -762,7 +762,7 @@ public class Equipment
 		}
 	}
 
-	// Token: 0x06002B26 RID: 11046 RVA: 0x00111BF0 File Offset: 0x0010FDF0
+	// Token: 0x06002B37 RID: 11063 RVA: 0x00111D70 File Offset: 0x0010FF70
 	public int PreferredItemSlot(ItemValue _itemValue)
 	{
 		for (int i = 0; i < this.preferredItemSlots.Length; i++)
@@ -775,7 +775,7 @@ public class Equipment
 		return -1;
 	}
 
-	// Token: 0x06002B27 RID: 11047 RVA: 0x00111C24 File Offset: 0x0010FE24
+	// Token: 0x06002B38 RID: 11064 RVA: 0x00111DA4 File Offset: 0x0010FFA4
 	public int PreferredItemSlot(ItemStack _itemStack)
 	{
 		for (int i = 0; i < this.preferredItemSlots.Length; i++)
@@ -788,7 +788,7 @@ public class Equipment
 		return -1;
 	}
 
-	// Token: 0x06002B28 RID: 11048 RVA: 0x00111C5C File Offset: 0x0010FE5C
+	// Token: 0x06002B39 RID: 11065 RVA: 0x00111DDC File Offset: 0x0010FFDC
 	public void Write(PooledBinaryWriter writer, StreamModeWrite _eStreamMode)
 	{
 		writer.Write(6);
@@ -811,7 +811,7 @@ public class Equipment
 		}
 	}
 
-	// Token: 0x06002B29 RID: 11049 RVA: 0x00111CF9 File Offset: 0x0010FEF9
+	// Token: 0x06002B3A RID: 11066 RVA: 0x00111E79 File Offset: 0x00110079
 	public static Equipment Read(PooledBinaryReader reader, StreamModeRead _eStreamMode)
 	{
 		Equipment equipment = new Equipment();
@@ -819,7 +819,7 @@ public class Equipment
 		return equipment;
 	}
 
-	// Token: 0x06002B2A RID: 11050 RVA: 0x00111D08 File Offset: 0x0010FF08
+	// Token: 0x06002B3B RID: 11067 RVA: 0x00111E88 File Offset: 0x00110088
 	public void ReadInto(PooledBinaryReader reader, StreamModeRead _eStreamMode)
 	{
 		int num = (int)reader.ReadByte();
@@ -913,7 +913,7 @@ public class Equipment
 		this.FireEventsForChangedSlots();
 	}
 
-	// Token: 0x06002B2B RID: 11051 RVA: 0x00111F2C File Offset: 0x0011012C
+	// Token: 0x06002B3C RID: 11068 RVA: 0x001120AC File Offset: 0x001102AC
 	public virtual bool ReturnItem(ItemStack _itemStack)
 	{
 		int num = this.PreferredItemSlot(_itemStack);
@@ -929,7 +929,7 @@ public class Equipment
 		return false;
 	}
 
-	// Token: 0x06002B2C RID: 11052 RVA: 0x00111F78 File Offset: 0x00110178
+	// Token: 0x06002B3D RID: 11069 RVA: 0x001120F8 File Offset: 0x001102F8
 	public void InitializeEquipmentTransforms()
 	{
 		this.FireEventsForSlots(MinEventTypes.onSelfEquipStop, -1);
@@ -939,7 +939,7 @@ public class Equipment
 		this.FireEventsForChangedSlots();
 	}
 
-	// Token: 0x06002B2D RID: 11053 RVA: 0x00111FA0 File Offset: 0x001101A0
+	// Token: 0x06002B3E RID: 11070 RVA: 0x00112120 File Offset: 0x00110320
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void AddArmorGroup(string armorGroup, int quality)
 	{
@@ -963,7 +963,7 @@ public class Equipment
 		}
 	}
 
-	// Token: 0x06002B2E RID: 11054 RVA: 0x00112008 File Offset: 0x00110208
+	// Token: 0x06002B3F RID: 11071 RVA: 0x00112188 File Offset: 0x00110388
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ResetArmorGroups()
 	{
@@ -985,7 +985,7 @@ public class Equipment
 		}
 	}
 
-	// Token: 0x06002B2F RID: 11055 RVA: 0x00112086 File Offset: 0x00110286
+	// Token: 0x06002B40 RID: 11072 RVA: 0x00112206 File Offset: 0x00110406
 	public int GetArmorGroupCount(string armorGroup)
 	{
 		if (this.ArmorGroupEquipped.ContainsKey(armorGroup))
@@ -995,7 +995,7 @@ public class Equipment
 		return 0;
 	}
 
-	// Token: 0x06002B30 RID: 11056 RVA: 0x001120A9 File Offset: 0x001102A9
+	// Token: 0x06002B41 RID: 11073 RVA: 0x00112229 File Offset: 0x00110429
 	public int GetArmorGroupLowestQuality(string armorGroup)
 	{
 		if (this.ArmorGroupEquipped.ContainsKey(armorGroup))
@@ -1005,14 +1005,14 @@ public class Equipment
 		return 0;
 	}
 
-	// Token: 0x06002B31 RID: 11057 RVA: 0x001120CC File Offset: 0x001102CC
+	// Token: 0x06002B42 RID: 11074 RVA: 0x0011224C File Offset: 0x0011044C
 	public static void AddCosmeticMapping(int ID, string name)
 	{
 		Equipment.CosmeticMappingIDString.Add(ID, name);
 		Equipment.CosmeticMappingStringID.Add(name, ID);
 	}
 
-	// Token: 0x06002B32 RID: 11058 RVA: 0x001120E8 File Offset: 0x001102E8
+	// Token: 0x06002B43 RID: 11075 RVA: 0x00112268 File Offset: 0x00110468
 	public static void SetupCosmeticMapping()
 	{
 		Equipment.CosmeticMappingIDString.Clear();
@@ -1173,84 +1173,84 @@ public class Equipment
 		CosmeticSetRegistrar.RegisterCosmeticMappings();
 	}
 
-	// Token: 0x04002114 RID: 8468
+	// Token: 0x04002119 RID: 8473
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int CurrentSaveVersion = 6;
 
-	// Token: 0x04002116 RID: 8470
+	// Token: 0x0400211B RID: 8475
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemStackGrid itemGrid;
 
-	// Token: 0x04002117 RID: 8471
+	// Token: 0x0400211C RID: 8476
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int slotsSetFlags;
 
-	// Token: 0x04002118 RID: 8472
+	// Token: 0x0400211D RID: 8477
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int slotsChangedFlags;
 
-	// Token: 0x04002119 RID: 8473
+	// Token: 0x0400211E RID: 8478
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int[] preferredItemSlots;
 
-	// Token: 0x0400211A RID: 8474
+	// Token: 0x0400211F RID: 8479
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemClass[] m_cosmeticSlots;
 
-	// Token: 0x0400211B RID: 8475
+	// Token: 0x04002120 RID: 8480
 	public List<int> m_unlockedCosmetics = new List<int>();
 
-	// Token: 0x0400211C RID: 8476
+	// Token: 0x04002121 RID: 8481
 	public int tempCosmeticSlotIndex = -1;
 
-	// Token: 0x0400211D RID: 8477
-	public ItemClass tempCosmeticSlot;
-
-	// Token: 0x0400211E RID: 8478
-	[PublicizedFrom(EAccessModifier.Private)]
-	public EntityAlive m_entity;
-
-	// Token: 0x0400211F RID: 8479
-	[PublicizedFrom(EAccessModifier.Private)]
-	public float insulation;
-
-	// Token: 0x04002120 RID: 8480
-	[PublicizedFrom(EAccessModifier.Private)]
-	public float waterProof;
-
-	// Token: 0x04002121 RID: 8481
-	public float CurrentLowestDurability = 1f;
-
 	// Token: 0x04002122 RID: 8482
-	[PublicizedFrom(EAccessModifier.Private)]
-	public Dictionary<string, Equipment.ArmorGroupInfo> ArmorGroupEquipped = new Dictionary<string, Equipment.ArmorGroupInfo>();
+	public ItemClass tempCosmeticSlot;
 
 	// Token: 0x04002123 RID: 8483
 	[PublicizedFrom(EAccessModifier.Private)]
-	public float lastUpdateTime;
+	public EntityAlive m_entity;
+
+	// Token: 0x04002124 RID: 8484
+	[PublicizedFrom(EAccessModifier.Private)]
+	public float insulation;
 
 	// Token: 0x04002125 RID: 8485
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static FastTags<TagGroup.Global> physicalDamageTypes = FastTags<TagGroup.Global>.Parse("piercing,bashing,slashing,crushing,none,corrosive");
+	public float waterProof;
 
 	// Token: 0x04002126 RID: 8486
+	public float CurrentLowestDurability = 1f;
+
+	// Token: 0x04002127 RID: 8487
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Dictionary<string, Equipment.ArmorGroupInfo> ArmorGroupEquipped = new Dictionary<string, Equipment.ArmorGroupInfo>();
+
+	// Token: 0x04002128 RID: 8488
+	[PublicizedFrom(EAccessModifier.Private)]
+	public float lastUpdateTime;
+
+	// Token: 0x0400212A RID: 8490
+	[PublicizedFrom(EAccessModifier.Private)]
+	public static FastTags<TagGroup.Global> physicalDamageTypes = FastTags<TagGroup.Global>.Parse("piercing,bashing,slashing,crushing,none,corrosive");
+
+	// Token: 0x0400212B RID: 8491
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static FastTags<TagGroup.Global> coreDamageResist = FastTags<TagGroup.Global>.Parse("coredamageresist");
 
-	// Token: 0x04002127 RID: 8487
+	// Token: 0x0400212C RID: 8492
 	public static Dictionary<int, string> CosmeticMappingIDString = new Dictionary<int, string>();
 
-	// Token: 0x04002128 RID: 8488
+	// Token: 0x0400212D RID: 8493
 	public static Dictionary<string, int> CosmeticMappingStringID = new Dictionary<string, int>();
 
-	// Token: 0x02000529 RID: 1321
+	// Token: 0x02000528 RID: 1320
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class ArmorGroupInfo
 	{
-		// Token: 0x04002129 RID: 8489
+		// Token: 0x0400212E RID: 8494
 		public int Count;
 
-		// Token: 0x0400212A RID: 8490
+		// Token: 0x0400212F RID: 8495
 		public int LowestQuality;
 	}
 }

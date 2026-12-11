@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019CC RID: 6604
+	// Token: 0x020019DE RID: 6622
 	[Preserve]
 	public class ActionBaseTargetAction : BaseAction
 	{
-		// Token: 0x0600CA96 RID: 51862 RVA: 0x0049EE40 File Offset: 0x0049D040
+		// Token: 0x0600CB06 RID: 51974 RVA: 0x004A2138 File Offset: 0x004A0338
 		public override BaseAction.ActionCompleteStates OnPerformAction()
 		{
 			if (this.targetGroup != "")
@@ -74,17 +74,17 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.InComplete;
 		}
 
-		// Token: 0x0600CA97 RID: 51863 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600CB07 RID: 51975 RVA: 0x000027FC File Offset: 0x000009FC
 		public virtual void StartTargetAction()
 		{
 		}
 
-		// Token: 0x0600CA98 RID: 51864 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600CB08 RID: 51976 RVA: 0x000027FC File Offset: 0x000009FC
 		public virtual void EndTargetAction()
 		{
 		}
 
-		// Token: 0x0600CA99 RID: 51865 RVA: 0x0049EF7D File Offset: 0x0049D17D
+		// Token: 0x0600CB09 RID: 51977 RVA: 0x004A2275 File Offset: 0x004A0475
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void OnReset()
 		{
@@ -93,20 +93,20 @@ namespace GameEvent.SequenceActions
 			this.index = 0;
 		}
 
-		// Token: 0x0600CA9A RID: 51866 RVA: 0x00047076 File Offset: 0x00045276
+		// Token: 0x0600CB0A RID: 51978 RVA: 0x0004700E File Offset: 0x0004520E
 		public virtual BaseAction.ActionCompleteStates PerformTargetAction(Entity target)
 		{
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CA9B RID: 51867 RVA: 0x0049EF93 File Offset: 0x0049D193
+		// Token: 0x0600CB0B RID: 51979 RVA: 0x004A228B File Offset: 0x004A048B
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
 			properties.ParseString(ActionBaseTargetAction.PropTargetGroup, ref this.targetGroup);
 		}
 
-		// Token: 0x0600CA9C RID: 51868 RVA: 0x0049EFAD File Offset: 0x0049D1AD
+		// Token: 0x0600CB0C RID: 51980 RVA: 0x004A22A5 File Offset: 0x004A04A5
 		public override BaseAction Clone()
 		{
 			ActionBaseTargetAction actionBaseTargetAction = (ActionBaseTargetAction)base.Clone();
@@ -114,7 +114,7 @@ namespace GameEvent.SequenceActions
 			return actionBaseTargetAction;
 		}
 
-		// Token: 0x0600CA9D RID: 51869 RVA: 0x0049EFC6 File Offset: 0x0049D1C6
+		// Token: 0x0600CB0D RID: 51981 RVA: 0x004A22BE File Offset: 0x004A04BE
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -124,19 +124,19 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x040098CA RID: 39114
+		// Token: 0x04009935 RID: 39221
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string targetGroup = "";
 
-		// Token: 0x040098CB RID: 39115
+		// Token: 0x04009936 RID: 39222
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropTargetGroup = "target_group";
 
-		// Token: 0x040098CC RID: 39116
+		// Token: 0x04009937 RID: 39223
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<Entity> targetList;
 
-		// Token: 0x040098CD RID: 39117
+		// Token: 0x04009938 RID: 39224
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int index;
 	}

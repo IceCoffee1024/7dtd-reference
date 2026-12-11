@@ -16,12 +16,12 @@ using UnityEngine.Experimental.Rendering;
 
 namespace WorldGenerationEngineFinal
 {
-	// Token: 0x020017A0 RID: 6048
+	// Token: 0x020017B0 RID: 6064
 	[BurstCompile(CompileSynchronously = true)]
 	public class WorldBuilder
 	{
-		// Token: 0x17001765 RID: 5989
-		// (get) Token: 0x0600BB8E RID: 48014 RVA: 0x0045575F File Offset: 0x0045395F
+		// Token: 0x1700177B RID: 6011
+		// (get) Token: 0x0600BBF4 RID: 48116 RVA: 0x004587E7 File Offset: 0x004569E7
 		public int HalfWorldSize
 		{
 			get
@@ -30,8 +30,8 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x17001766 RID: 5990
-		// (get) Token: 0x0600BB8F RID: 48015 RVA: 0x00455769 File Offset: 0x00453969
+		// Token: 0x1700177C RID: 6012
+		// (get) Token: 0x0600BBF5 RID: 48117 RVA: 0x004587F1 File Offset: 0x004569F1
 		public Vector3i PrefabWorldOffset
 		{
 			get
@@ -40,8 +40,8 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x17001767 RID: 5991
-		// (get) Token: 0x0600BB90 RID: 48016 RVA: 0x0045577F File Offset: 0x0045397F
+		// Token: 0x1700177D RID: 6013
+		// (get) Token: 0x0600BBF6 RID: 48118 RVA: 0x00458807 File Offset: 0x00456A07
 		public long SerializedSize
 		{
 			get
@@ -54,7 +54,7 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600BB91 RID: 48017 RVA: 0x004557A0 File Offset: 0x004539A0
+		// Token: 0x0600BBF7 RID: 48119 RVA: 0x00458828 File Offset: 0x00456A28
 		public WorldBuilder(string _seed, int _worldSize, UserDataStorageType _storageLocation)
 		{
 			this.WorldSeedName = _seed;
@@ -101,7 +101,7 @@ namespace WorldGenerationEngineFinal
 			this.mainThreadSerializerBuffers = new MemoryStream[this.mainThreadSerializers.Length];
 		}
 
-		// Token: 0x0600BB92 RID: 48018 RVA: 0x00455BE0 File Offset: 0x00453DE0
+		// Token: 0x0600BBF8 RID: 48120 RVA: 0x00458C68 File Offset: 0x00456E68
 		public WorldBuilder(int _worldSize)
 		{
 			this.WorldSize = _worldSize;
@@ -113,7 +113,7 @@ namespace WorldGenerationEngineFinal
 			this.InitStreetTiles();
 		}
 
-		// Token: 0x0600BB93 RID: 48019 RVA: 0x00455DFF File Offset: 0x00453FFF
+		// Token: 0x0600BBF9 RID: 48121 RVA: 0x00458E87 File Offset: 0x00457087
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator Init()
 		{
@@ -159,7 +159,7 @@ namespace WorldGenerationEngineFinal
 			yield break;
 		}
 
-		// Token: 0x0600BB94 RID: 48020 RVA: 0x00455E10 File Offset: 0x00454010
+		// Token: 0x0600BBFA RID: 48122 RVA: 0x00458E98 File Offset: 0x00457098
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void LocalizationInit()
 		{
@@ -191,7 +191,7 @@ namespace WorldGenerationEngineFinal
 			this.messageSmoothRoadTerrain = Localization.Get("xuiRwgSmoothRoadTerrain", false, null);
 		}
 
-		// Token: 0x0600BB95 RID: 48021 RVA: 0x00455FF4 File Offset: 0x004541F4
+		// Token: 0x0600BBFB RID: 48123 RVA: 0x0045907C File Offset: 0x0045727C
 		public void SetBiomeWeight(BiomeType _type, int _weight)
 		{
 			switch (_type)
@@ -216,20 +216,20 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600BB96 RID: 48022 RVA: 0x00456043 File Offset: 0x00454243
+		// Token: 0x0600BBFC RID: 48124 RVA: 0x004590CB File Offset: 0x004572CB
 		public static string GetWorldPath(UserDataStorageType _storageType, string _worldName)
 		{
 			return GameIO.GetUserGameDataDir(_storageType) + "/GeneratedWorlds/" + _worldName + "/";
 		}
 
-		// Token: 0x0600BB97 RID: 48023 RVA: 0x0045605B File Offset: 0x0045425B
+		// Token: 0x0600BBFD RID: 48125 RVA: 0x004590E3 File Offset: 0x004572E3
 		public void SetStorageType(UserDataStorageType _storageType)
 		{
 			this.StorageLocation = _storageType;
 			this.WorldPath = WorldBuilder.GetWorldPath(_storageType, this.WorldName);
 		}
 
-		// Token: 0x0600BB98 RID: 48024 RVA: 0x00456076 File Offset: 0x00454276
+		// Token: 0x0600BBFE RID: 48126 RVA: 0x004590FE File Offset: 0x004572FE
 		public IEnumerator GenerateFromServer()
 		{
 			this.PreviewWindow = null;
@@ -241,7 +241,7 @@ namespace WorldGenerationEngineFinal
 			yield break;
 		}
 
-		// Token: 0x0600BB99 RID: 48025 RVA: 0x00456085 File Offset: 0x00454285
+		// Token: 0x0600BBFF RID: 48127 RVA: 0x0045910D File Offset: 0x0045730D
 		public IEnumerator GenerateFromUI()
 		{
 			this.IsCanceled = false;
@@ -253,7 +253,7 @@ namespace WorldGenerationEngineFinal
 			yield break;
 		}
 
-		// Token: 0x0600BB9A RID: 48026 RVA: 0x00456094 File Offset: 0x00454294
+		// Token: 0x0600BC00 RID: 48128 RVA: 0x0045911C File Offset: 0x0045731C
 		public IEnumerator FinishForPreview()
 		{
 			if (!this.IsCanceled)
@@ -268,7 +268,7 @@ namespace WorldGenerationEngineFinal
 			yield break;
 		}
 
-		// Token: 0x0600BB9B RID: 48027 RVA: 0x004560A3 File Offset: 0x004542A3
+		// Token: 0x0600BC01 RID: 48129 RVA: 0x0045912B File Offset: 0x0045732B
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator GenerateData()
 		{
@@ -289,8 +289,7 @@ namespace WorldGenerationEngineFinal
 			while (!task.IsCompleted || (!this.IsCanceled && this.PreviewWindow != null && this.previewStep < XUiC_WorldGenerationPreview.PreviewStep.Terrain));
 			if (task.IsFaulted)
 			{
-				Log.Error("RWG generation task failed.");
-				Log.Exception(task.Exception);
+				Log.Exception(task.Exception, "RWG generation task failed.", "Engine.WorldGeneration", new SdtdErrorCodes?(SdtdErrorCodes.WorldGenerationError));
 				this.IsCanceled = true;
 				yield break;
 			}
@@ -310,7 +309,7 @@ namespace WorldGenerationEngineFinal
 			yield break;
 		}
 
-		// Token: 0x0600BB9C RID: 48028 RVA: 0x004560B4 File Offset: 0x004542B4
+		// Token: 0x0600BC02 RID: 48130 RVA: 0x0045913C File Offset: 0x0045733C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void GenerateTask()
 		{
@@ -393,7 +392,7 @@ namespace WorldGenerationEngineFinal
 			this.FinalizeWater();
 		}
 
-		// Token: 0x0600BB9D RID: 48029 RVA: 0x0045632C File Offset: 0x0045452C
+		// Token: 0x0600BC03 RID: 48131 RVA: 0x004593B4 File Offset: 0x004575B4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void ThrowIfTaskFaulted(Task task, string taskName)
 		{
@@ -408,7 +407,7 @@ namespace WorldGenerationEngineFinal
 			throw new Exception("RWG task '" + taskName + "' failed.");
 		}
 
-		// Token: 0x0600BB9E RID: 48030 RVA: 0x00456383 File Offset: 0x00454583
+		// Token: 0x0600BC04 RID: 48132 RVA: 0x0045940B File Offset: 0x0045760B
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator SerializeData()
 		{
@@ -487,13 +486,13 @@ namespace WorldGenerationEngineFinal
 			yield break;
 		}
 
-		// Token: 0x0600BB9F RID: 48031 RVA: 0x00456392 File Offset: 0x00454592
+		// Token: 0x0600BC05 RID: 48133 RVA: 0x0045941A File Offset: 0x0045761A
 		public bool CanSaveData()
 		{
 			return !SdDirectory.Exists(this.WorldPath);
 		}
 
-		// Token: 0x0600BBA0 RID: 48032 RVA: 0x004563A2 File Offset: 0x004545A2
+		// Token: 0x0600BC06 RID: 48134 RVA: 0x0045942A File Offset: 0x0045762A
 		public IEnumerator SaveData(WorldBuilder.SaveDataPromptMode promptMode, XUiController parentController = null, Action onCancel = null, Action onDiscard = null, Action onConfirm = null)
 		{
 			WorldBuilder.<>c__DisplayClass126_0 CS$<>8__locals1 = new WorldBuilder.<>c__DisplayClass126_0();
@@ -620,7 +619,7 @@ namespace WorldGenerationEngineFinal
 			yield break;
 		}
 
-		// Token: 0x0600BBA1 RID: 48033 RVA: 0x004563CF File Offset: 0x004545CF
+		// Token: 0x0600BC07 RID: 48135 RVA: 0x00459457 File Offset: 0x00457657
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<StreetTile> CalcPlayerSpawnTiles()
 		{
@@ -631,7 +630,7 @@ namespace WorldGenerationEngineFinal
 			return list;
 		}
 
-		// Token: 0x0600BBA2 RID: 48034 RVA: 0x00456404 File Offset: 0x00454604
+		// Token: 0x0600BC08 RID: 48136 RVA: 0x0045948C File Offset: 0x0045768C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float CalcClosestTraderDistance(StreetTile _st)
 		{
@@ -647,7 +646,7 @@ namespace WorldGenerationEngineFinal
 			return num;
 		}
 
-		// Token: 0x0600BBA3 RID: 48035 RVA: 0x0045646C File Offset: 0x0045466C
+		// Token: 0x0600BC09 RID: 48137 RVA: 0x004594F4 File Offset: 0x004576F4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<StreetTile> getWildernessTilesToSmooth()
 		{
@@ -656,7 +655,7 @@ namespace WorldGenerationEngineFinal
 				select st).ToList<StreetTile>();
 		}
 
-		// Token: 0x0600BBA4 RID: 48036 RVA: 0x004564A4 File Offset: 0x004546A4
+		// Token: 0x0600BC0A RID: 48138 RVA: 0x0045952C File Offset: 0x0045772C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void InitStreetTiles()
 		{
@@ -672,7 +671,7 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600BBA5 RID: 48037 RVA: 0x0045653C File Offset: 0x0045473C
+		// Token: 0x0600BC0B RID: 48139 RVA: 0x004595C4 File Offset: 0x004577C4
 		public void CleanupGeneratedData()
 		{
 			this.roadDest = null;
@@ -689,7 +688,7 @@ namespace WorldGenerationEngineFinal
 			Rand.Instance.Cleanup();
 		}
 
-		// Token: 0x0600BBA6 RID: 48038 RVA: 0x0045659C File Offset: 0x0045479C
+		// Token: 0x0600BC0C RID: 48140 RVA: 0x00459624 File Offset: 0x00457824
 		public void Cleanup()
 		{
 			this.serializedTotalSize = 0L;
@@ -730,7 +729,7 @@ namespace WorldGenerationEngineFinal
 			this.IsFinished = true;
 		}
 
-		// Token: 0x0600BBA7 RID: 48039 RVA: 0x00456650 File Offset: 0x00454850
+		// Token: 0x0600BC0D RID: 48141 RVA: 0x004596D8 File Offset: 0x004578D8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void GenerateTerrain()
 		{
@@ -768,7 +767,7 @@ namespace WorldGenerationEngineFinal
 			this.SetTaskMessage(this.messageTerrainGenerationFinished);
 		}
 
-		// Token: 0x0600BBA8 RID: 48040 RVA: 0x004567D8 File Offset: 0x004549D8
+		// Token: 0x0600BC0E RID: 48142 RVA: 0x00459860 File Offset: 0x00457A60
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void GenerateBaseStamps()
 		{
@@ -947,7 +946,7 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600BBA9 RID: 48041 RVA: 0x00456984 File Offset: 0x00454B84
+		// Token: 0x0600BC0F RID: 48143 RVA: 0x00459A0C File Offset: 0x00457C0C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void GenerateTerrainFromTiles(TerrainType _terrainType, int _tileSize)
 		{
@@ -1041,7 +1040,7 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600BBAA RID: 48042 RVA: 0x00456C3C File Offset: 0x00454E3C
+		// Token: 0x0600BC10 RID: 48144 RVA: 0x00459CC4 File Offset: 0x00457EC4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void DrawBiomeRadStampsToMaps()
 		{
@@ -1082,7 +1081,7 @@ namespace WorldGenerationEngineFinal
 			});
 		}
 
-		// Token: 0x0600BBAB RID: 48043 RVA: 0x00456CF0 File Offset: 0x00454EF0
+		// Token: 0x0600BC11 RID: 48145 RVA: 0x00459D78 File Offset: 0x00457F78
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void ClearWaterUnderTerrain()
 		{
@@ -1097,15 +1096,15 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600BBAC RID: 48044 RVA: 0x00456DC8 File Offset: 0x00454FC8
+		// Token: 0x0600BC12 RID: 48146 RVA: 0x00459E50 File Offset: 0x00458050
 		[BurstCompile(CompileSynchronously = true)]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void ClearWaterUnderTerrain(ref WorldBuilder.Data _data, ref NativeArray<float> _terrain, int startX, int endX, int startY, int endY)
 		{
-			WorldBuilder.ClearWaterUnderTerrain_0000BB3E$BurstDirectCall.Invoke(ref _data, ref _terrain, startX, endX, startY, endY);
+			WorldBuilder.ClearWaterUnderTerrain_0000BBA4$BurstDirectCall.Invoke(ref _data, ref _terrain, startX, endX, startY, endY);
 		}
 
-		// Token: 0x0600BBAD RID: 48045 RVA: 0x00456DD8 File Offset: 0x00454FD8
+		// Token: 0x0600BC13 RID: 48147 RVA: 0x00459E60 File Offset: 0x00458060
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void GenerateTerrainLast()
 		{
@@ -1172,7 +1171,7 @@ namespace WorldGenerationEngineFinal
 			});
 		}
 
-		// Token: 0x0600BBAE RID: 48046 RVA: 0x00456FA0 File Offset: 0x004551A0
+		// Token: 0x0600BC14 RID: 48148 RVA: 0x0045A028 File Offset: 0x00458228
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void FinalizeWater()
 		{
@@ -1181,15 +1180,15 @@ namespace WorldGenerationEngineFinal
 			Log.Out("FinalizeWater in {0}", new object[] { (float)microStopwatch.ElapsedMilliseconds * 0.001f });
 		}
 
-		// Token: 0x0600BBAF RID: 48047 RVA: 0x00456FEB File Offset: 0x004551EB
+		// Token: 0x0600BC15 RID: 48149 RVA: 0x0045A073 File Offset: 0x00458273
 		[BurstCompile(CompileSynchronously = true)]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void FinalizeWater(ref WorldBuilder.Data _data, float _WaterHeight)
 		{
-			WorldBuilder.FinalizeWater_0000BB41$BurstDirectCall.Invoke(ref _data, _WaterHeight);
+			WorldBuilder.FinalizeWater_0000BBA7$BurstDirectCall.Invoke(ref _data, _WaterHeight);
 		}
 
-		// Token: 0x0600BBB0 RID: 48048 RVA: 0x00456FF4 File Offset: 0x004551F4
+		// Token: 0x0600BC16 RID: 48150 RVA: 0x0045A07C File Offset: 0x0045827C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void SerializeWater(Stream stream)
 		{
@@ -1209,7 +1208,7 @@ namespace WorldGenerationEngineFinal
 			stream.Write(ImageConversion.EncodeArrayToPNG(array, GraphicsFormat.R8G8B8A8_UNorm, (uint)this.WorldSize, (uint)this.WorldSize, (uint)(this.WorldSize * 4)));
 		}
 
-		// Token: 0x0600BBB1 RID: 48049 RVA: 0x004570C4 File Offset: 0x004552C4
+		// Token: 0x0600BC17 RID: 48151 RVA: 0x0045A14C File Offset: 0x0045834C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void generateTerrainFeature(string featureName, WorldBuilder.GenerationSelections selection, bool isWaterFeature = false)
 		{
@@ -1360,7 +1359,7 @@ namespace WorldGenerationEngineFinal
 			});
 		}
 
-		// Token: 0x0600BBB2 RID: 48050 RVA: 0x00457808 File Offset: 0x00455A08
+		// Token: 0x0600BC18 RID: 48152 RVA: 0x0045A890 File Offset: 0x00458A90
 		public bool CreatePlayerSpawn(Vector2i worldPos, bool _isFallback = false)
 		{
 			Vector3 vector = new Vector3((float)worldPos.x, this.GetHeight(worldPos), (float)worldPos.y);
@@ -1411,7 +1410,7 @@ namespace WorldGenerationEngineFinal
 			return true;
 		}
 
-		// Token: 0x0600BBB3 RID: 48051 RVA: 0x00457960 File Offset: 0x00455B60
+		// Token: 0x0600BC19 RID: 48153 RVA: 0x0045A9E8 File Offset: 0x00458BE8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void CalcTownshipsHeightMask()
 		{
@@ -1440,7 +1439,7 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600BBB4 RID: 48052 RVA: 0x00457A78 File Offset: 0x00455C78
+		// Token: 0x0600BC1A RID: 48154 RVA: 0x0045AB00 File Offset: 0x00458D00
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void CalcWindernessPOIsHeightMask(Color32[] roadMask)
 		{
@@ -1466,7 +1465,7 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600BBB5 RID: 48053 RVA: 0x00457B40 File Offset: 0x00455D40
+		// Token: 0x0600BC1B RID: 48155 RVA: 0x0045ABC8 File Offset: 0x00458DC8
 		public void SmoothRoadTerrain(Color32[] _roadMask, NativeArray<float> _heightMap, int WorldSize, List<Township> _townships = null)
 		{
 			MicroStopwatch microStopwatch = new MicroStopwatch(true);
@@ -1487,14 +1486,14 @@ namespace WorldGenerationEngineFinal
 			Log.Out("Smooth Road Terrain in {0}", new object[] { (float)microStopwatch.ElapsedMilliseconds * 0.001f });
 		}
 
-		// Token: 0x0600BBB6 RID: 48054 RVA: 0x00457C12 File Offset: 0x00455E12
+		// Token: 0x0600BC1C RID: 48156 RVA: 0x0045AC9A File Offset: 0x00458E9A
 		[BurstCompile(CompileSynchronously = true)]
 		public static void SmoothRoadTerrainTask(ref WorldBuilder.Data _data, ref NativeArray<Color32> roadMask, ref NativeArray<float> _heightMap, int WorldSize)
 		{
-			WorldBuilder.SmoothRoadTerrainTask_0000BB48$BurstDirectCall.Invoke(ref _data, ref roadMask, ref _heightMap, WorldSize);
+			WorldBuilder.SmoothRoadTerrainTask_0000BBAE$BurstDirectCall.Invoke(ref _data, ref roadMask, ref _heightMap, WorldSize);
 		}
 
-		// Token: 0x0600BBB7 RID: 48055 RVA: 0x00457C20 File Offset: 0x00455E20
+		// Token: 0x0600BC1D RID: 48157 RVA: 0x0045ACA8 File Offset: 0x00458EA8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void SmoothWildernessTerrain()
 		{
@@ -1506,7 +1505,7 @@ namespace WorldGenerationEngineFinal
 			Log.Out(string.Format("Smooth Wilderness Terrain in {0}, r={1:x}", (float)microStopwatch.ElapsedMilliseconds * 0.001f, Rand.Instance.PeekSample()));
 		}
 
-		// Token: 0x0600BBB8 RID: 48056 RVA: 0x00457CA8 File Offset: 0x00455EA8
+		// Token: 0x0600BC1E RID: 48158 RVA: 0x0045AD30 File Offset: 0x00458F30
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void GenerateTerrainTiles()
 		{
@@ -1630,7 +1629,7 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600BBB9 RID: 48057 RVA: 0x00458094 File Offset: 0x00456294
+		// Token: 0x0600BC1F RID: 48159 RVA: 0x0045B11C File Offset: 0x0045931C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<WorldBuilder.BiomeTypeData> CalcBiomeTileBiomeData(int totalTiles, int multiple)
 		{
@@ -1666,7 +1665,7 @@ namespace WorldGenerationEngineFinal
 			return list;
 		}
 
-		// Token: 0x0600BBBA RID: 48058 RVA: 0x00458214 File Offset: 0x00456414
+		// Token: 0x0600BC20 RID: 48160 RVA: 0x0045B29C File Offset: 0x0045949C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void GenerateBiomeTiles()
 		{
@@ -1806,7 +1805,7 @@ namespace WorldGenerationEngineFinal
 			this.biomeMap.Replace(BiomeType.none, BiomeType.forest);
 		}
 
-		// Token: 0x0600BBBB RID: 48059 RVA: 0x0045863C File Offset: 0x0045683C
+		// Token: 0x0600BC21 RID: 48161 RVA: 0x0045B6C4 File Offset: 0x004598C4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool FindBiomeEmptyAndSet(WorldBuilder.BiomeTypeData _b, int _edge)
 		{
@@ -1891,7 +1890,7 @@ namespace WorldGenerationEngineFinal
 			return false;
 		}
 
-		// Token: 0x0600BBBC RID: 48060 RVA: 0x004589C8 File Offset: 0x00456BC8
+		// Token: 0x0600BC22 RID: 48162 RVA: 0x0045BA50 File Offset: 0x00459C50
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool HasBiomeNeighbor(int _x, int _y, BiomeType _biomeType)
 		{
@@ -1915,7 +1914,7 @@ namespace WorldGenerationEngineFinal
 			return num3 < num && this.biomeMap.Get(_x, num3) == _biomeType;
 		}
 
-		// Token: 0x0600BBBD RID: 48061 RVA: 0x00458A4C File Offset: 0x00456C4C
+		// Token: 0x0600BC23 RID: 48163 RVA: 0x0045BAD4 File Offset: 0x00459CD4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public BiomeType GetBiomeFromNeighbors(int _x, int _y)
 		{
@@ -1959,7 +1958,7 @@ namespace WorldGenerationEngineFinal
 			return BiomeType.none;
 		}
 
-		// Token: 0x0600BBBE RID: 48062 RVA: 0x00458B08 File Offset: 0x00456D08
+		// Token: 0x0600BC24 RID: 48164 RVA: 0x0045BB90 File Offset: 0x00459D90
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void serializeRWGTTW(Stream stream)
 		{
@@ -1970,7 +1969,7 @@ namespace WorldGenerationEngineFinal
 			worldState.Save(stream);
 		}
 
-		// Token: 0x0600BBBF RID: 48063 RVA: 0x00458B38 File Offset: 0x00456D38
+		// Token: 0x0600BC25 RID: 48165 RVA: 0x0045BBC0 File Offset: 0x00459DC0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void serializeDynamicProperties(Stream stream)
 		{
@@ -2003,7 +2002,7 @@ namespace WorldGenerationEngineFinal
 			dynamicProperties.Save("MapInfo", stream);
 		}
 
-		// Token: 0x0600BBC0 RID: 48064 RVA: 0x00458DE8 File Offset: 0x00456FE8
+		// Token: 0x0600BC26 RID: 48166 RVA: 0x0045BE70 File Offset: 0x0045A070
 		public void AddPreviewLinePlus(Vector2i pos, Color32 color, int size)
 		{
 			WorldBuilder.PreviewPoint previewPoint;
@@ -2013,7 +2012,7 @@ namespace WorldGenerationEngineFinal
 			this.previewPoints.Add(previewPoint);
 		}
 
-		// Token: 0x0600BBC1 RID: 48065 RVA: 0x00458E1C File Offset: 0x0045701C
+		// Token: 0x0600BC27 RID: 48167 RVA: 0x0045BEA4 File Offset: 0x0045A0A4
 		public void PreviewTextureUpdateBiomes(Color32[] previewColors)
 		{
 			Color32 color = new Color32(0, 0, 0, byte.MaxValue);
@@ -2042,7 +2041,7 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600BBC2 RID: 48066 RVA: 0x00458F13 File Offset: 0x00457113
+		// Token: 0x0600BC28 RID: 48168 RVA: 0x0045BF9B File Offset: 0x0045A19B
 		public IEnumerator PreviewTextureUpdateFinal(Color32[] previewColors)
 		{
 			yield return this.SetMessage(Localization.Get("xuiRwgCreatingPreview", false, null), true, false);
@@ -2143,14 +2142,14 @@ namespace WorldGenerationEngineFinal
 			yield break;
 		}
 
-		// Token: 0x0600BBC3 RID: 48067 RVA: 0x00458F29 File Offset: 0x00457129
+		// Token: 0x0600BC29 RID: 48169 RVA: 0x0045BFB1 File Offset: 0x0045A1B1
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public StreetTile GetStreetTileGrid(Vector2i pos)
 		{
 			return this.GetStreetTileGrid(pos.x, pos.y);
 		}
 
-		// Token: 0x0600BBC4 RID: 48068 RVA: 0x00458F3D File Offset: 0x0045713D
+		// Token: 0x0600BC2A RID: 48170 RVA: 0x0045BFC5 File Offset: 0x0045A1C5
 		public StreetTile GetStreetTileGrid(int x, int y)
 		{
 			if ((ulong)x >= (ulong)((long)this.StreetTileMapWidth))
@@ -2164,14 +2163,14 @@ namespace WorldGenerationEngineFinal
 			return this.StreetTileMap[x + y * this.StreetTileMapWidth];
 		}
 
-		// Token: 0x0600BBC5 RID: 48069 RVA: 0x00458F6A File Offset: 0x0045716A
+		// Token: 0x0600BC2B RID: 48171 RVA: 0x0045BFF2 File Offset: 0x0045A1F2
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public StreetTile GetStreetTileWorld(Vector2i pos)
 		{
 			return this.GetStreetTileWorld(pos.x, pos.y);
 		}
 
-		// Token: 0x0600BBC6 RID: 48070 RVA: 0x00458F7E File Offset: 0x0045717E
+		// Token: 0x0600BC2C RID: 48172 RVA: 0x0045C006 File Offset: 0x0045A206
 		public StreetTile GetStreetTileWorld(int x, int y)
 		{
 			x /= 150;
@@ -2187,14 +2186,14 @@ namespace WorldGenerationEngineFinal
 			return this.StreetTileMap[x + y * this.StreetTileMapWidth];
 		}
 
-		// Token: 0x0600BBC7 RID: 48071 RVA: 0x00458FBD File Offset: 0x004571BD
+		// Token: 0x0600BC2D RID: 48173 RVA: 0x0045C045 File Offset: 0x0045A245
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public float GetHeight(Vector2i pos)
 		{
 			return this.GetHeight(pos.x, pos.y);
 		}
 
-		// Token: 0x0600BBC8 RID: 48072 RVA: 0x00458FD1 File Offset: 0x004571D1
+		// Token: 0x0600BC2E RID: 48174 RVA: 0x0045C059 File Offset: 0x0045A259
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public float GetHeight(int x, int y)
 		{
@@ -2205,14 +2204,14 @@ namespace WorldGenerationEngineFinal
 			return this.data.HeightMap[x + y * this.WorldSize];
 		}
 
-		// Token: 0x0600BBC9 RID: 48073 RVA: 0x00459009 File Offset: 0x00457209
+		// Token: 0x0600BC2F RID: 48175 RVA: 0x0045C091 File Offset: 0x0045A291
 		[BurstCompile(CompileSynchronously = true)]
 		public static void AdjustHeights(ref NativeArray<float> _src, float _min)
 		{
-			WorldBuilder.AdjustHeights_0000BB5B$BurstDirectCall.Invoke(ref _src, _min);
+			WorldBuilder.AdjustHeights_0000BBC1$BurstDirectCall.Invoke(ref _src, _min);
 		}
 
-		// Token: 0x0600BBCA RID: 48074 RVA: 0x00459012 File Offset: 0x00457212
+		// Token: 0x0600BC30 RID: 48176 RVA: 0x0045C09A File Offset: 0x0045A29A
 		public void SetHeight(int x, int y, float height)
 		{
 			if ((ulong)x >= (ulong)((long)this.WorldSize) || (ulong)y >= (ulong)((long)this.WorldSize))
@@ -2222,21 +2221,21 @@ namespace WorldGenerationEngineFinal
 			this.data.HeightMap[x + y * this.WorldSize] = height;
 		}
 
-		// Token: 0x0600BBCB RID: 48075 RVA: 0x00459046 File Offset: 0x00457246
+		// Token: 0x0600BC31 RID: 48177 RVA: 0x0045C0CE File Offset: 0x0045A2CE
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public void SetHeightTrusted(int x, int y, float height)
 		{
 			this.data.HeightMap[x + y * this.WorldSize] = height;
 		}
 
-		// Token: 0x0600BBCC RID: 48076 RVA: 0x00459063 File Offset: 0x00457263
+		// Token: 0x0600BC32 RID: 48178 RVA: 0x0045C0EB File Offset: 0x0045A2EB
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public TerrainType GetTerrainType(Vector2i pos)
 		{
 			return this.GetTerrainType(pos.x, pos.y);
 		}
 
-		// Token: 0x0600BBCD RID: 48077 RVA: 0x00459078 File Offset: 0x00457278
+		// Token: 0x0600BC33 RID: 48179 RVA: 0x0045C100 File Offset: 0x0045A300
 		public TerrainType GetTerrainType(int x, int y)
 		{
 			x /= 256;
@@ -2252,13 +2251,13 @@ namespace WorldGenerationEngineFinal
 			return this.terrainTypeMap.Get(x, y);
 		}
 
-		// Token: 0x0600BBCE RID: 48078 RVA: 0x004590D0 File Offset: 0x004572D0
+		// Token: 0x0600BC34 RID: 48180 RVA: 0x0045C158 File Offset: 0x0045A358
 		public BiomeType GetBiome(Vector2i pos)
 		{
 			return this.GetBiome(pos.x, pos.y);
 		}
 
-		// Token: 0x0600BBCF RID: 48079 RVA: 0x004590E4 File Offset: 0x004572E4
+		// Token: 0x0600BC35 RID: 48181 RVA: 0x0045C16C File Offset: 0x0045A36C
 		public BiomeType GetBiome(int x, int y)
 		{
 			int num = x / 8 + y / 8 * this.BiomeSize;
@@ -2287,7 +2286,7 @@ namespace WorldGenerationEngineFinal
 			return biomeType;
 		}
 
-		// Token: 0x0600BBD0 RID: 48080 RVA: 0x0045917A File Offset: 0x0045737A
+		// Token: 0x0600BC36 RID: 48182 RVA: 0x0045C202 File Offset: 0x0045A402
 		public void SetWater(int x, int y, byte height)
 		{
 			if ((ulong)x >= (ulong)((long)this.WorldSize) || (ulong)y >= (ulong)((long)this.WorldSize))
@@ -2297,7 +2296,7 @@ namespace WorldGenerationEngineFinal
 			this.data.waterDest[x + y * this.WorldSize] = (float)height;
 		}
 
-		// Token: 0x0600BBD1 RID: 48081 RVA: 0x004591AF File Offset: 0x004573AF
+		// Token: 0x0600BC37 RID: 48183 RVA: 0x0045C237 File Offset: 0x0045A437
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public byte GetRad(int x, int y)
 		{
@@ -2308,7 +2307,7 @@ namespace WorldGenerationEngineFinal
 			return this.radDest[x / 32 + y / 32 * this.RadSize].r;
 		}
 
-		// Token: 0x0600BBD2 RID: 48082 RVA: 0x004591E9 File Offset: 0x004573E9
+		// Token: 0x0600BC38 RID: 48184 RVA: 0x0045C271 File Offset: 0x0045A471
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void serializePrefabs(Stream stream)
 		{
@@ -2319,14 +2318,14 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600BBD3 RID: 48083 RVA: 0x00459210 File Offset: 0x00457410
+		// Token: 0x0600BC39 RID: 48185 RVA: 0x0045C298 File Offset: 0x0045A498
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void serializeRawHeightmap(Stream stream)
 		{
 			HeightMapUtils.SaveHeightMapRAW(stream, this.data.HeightMap.ToArray(), -1f);
 		}
 
-		// Token: 0x0600BBD4 RID: 48084 RVA: 0x00459230 File Offset: 0x00457430
+		// Token: 0x0600BC3A RID: 48186 RVA: 0x0045C2B8 File Offset: 0x0045A4B8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void DrawRoads(Color32[] dest)
 		{
@@ -2347,7 +2346,7 @@ namespace WorldGenerationEngineFinal
 			Log.Out(string.Format("DrawRoads in {0}", (float)microStopwatch.ElapsedMilliseconds * 0.001f));
 		}
 
-		// Token: 0x0600BBD5 RID: 48085 RVA: 0x00459330 File Offset: 0x00457530
+		// Token: 0x0600BC3B RID: 48187 RVA: 0x0045C3B8 File Offset: 0x0045A5B8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void serializePlayerSpawns(Stream stream)
 		{
@@ -2372,13 +2371,13 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600BBD6 RID: 48086 RVA: 0x00459430 File Offset: 0x00457630
+		// Token: 0x0600BC3C RID: 48188 RVA: 0x0045C4B8 File Offset: 0x0045A6B8
 		public void SetTaskMessage(string _message)
 		{
 			this.taskMessage = _message;
 		}
 
-		// Token: 0x0600BBD7 RID: 48087 RVA: 0x00459439 File Offset: 0x00457639
+		// Token: 0x0600BC3D RID: 48189 RVA: 0x0045C4C1 File Offset: 0x0045A6C1
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator TaskMessageUpdate()
 		{
@@ -2386,7 +2385,7 @@ namespace WorldGenerationEngineFinal
 			yield break;
 		}
 
-		// Token: 0x0600BBD8 RID: 48088 RVA: 0x00459448 File Offset: 0x00457648
+		// Token: 0x0600BC3E RID: 48190 RVA: 0x0045C4D0 File Offset: 0x0045A6D0
 		public IEnumerator SetMessage(string _message, bool _logToConsole = false, bool _ignoreCancel = false)
 		{
 			string text = "\n";
@@ -2442,7 +2441,7 @@ namespace WorldGenerationEngineFinal
 			yield break;
 		}
 
-		// Token: 0x0600BBD9 RID: 48089 RVA: 0x0045946C File Offset: 0x0045766C
+		// Token: 0x0600BC3F RID: 48191 RVA: 0x0045C4F4 File Offset: 0x0045A6F4
 		public bool IsMessageElapsed()
 		{
 			if (this.messageMS.ElapsedMilliseconds > 600L)
@@ -2453,14 +2452,14 @@ namespace WorldGenerationEngineFinal
 			return false;
 		}
 
-		// Token: 0x0600BBDA RID: 48090 RVA: 0x00459490 File Offset: 0x00457690
+		// Token: 0x0600BC40 RID: 48192 RVA: 0x0045C518 File Offset: 0x0045A718
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Vector2i getRotatedPoint(int x, int y, int cx, int cy, int angle)
 		{
 			return new Vector2i(Mathf.RoundToInt((float)((double)(x - cx) * Math.Cos((double)angle) - (double)(y - cy) * Math.Sin((double)angle) + (double)cx)), Mathf.RoundToInt((float)((double)(x - cx) * Math.Sin((double)angle) + (double)(y - cy) * Math.Cos((double)angle) + (double)cy)));
 		}
 
-		// Token: 0x0600BBDB RID: 48091 RVA: 0x004594F0 File Offset: 0x004576F0
+		// Token: 0x0600BC41 RID: 48193 RVA: 0x0045C578 File Offset: 0x0045A778
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void GetTerrainProperties(string biomeTypeName, string terrainTypeName, string comboTypeName, out Vector2 _scaleMinMax, out int _clusterCount, out int _clusterRadius, out float _clusterStrength, out bool useBiomeMask, out float biomeCutoff)
 		{
@@ -2512,13 +2511,13 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600BBDC RID: 48092 RVA: 0x0045968B File Offset: 0x0045788B
+		// Token: 0x0600BC42 RID: 48194 RVA: 0x0045C713 File Offset: 0x0045A913
 		public static string GetGeneratedWorldName(string _worldSeedName, int _worldSize = 8192)
 		{
 			return RandomCountyNameGenerator.GetName(_worldSeedName.GetHashCode() + _worldSize);
 		}
 
-		// Token: 0x0600BBDD RID: 48093 RVA: 0x0045969C File Offset: 0x0045789C
+		// Token: 0x0600BC43 RID: 48195 RVA: 0x0045C724 File Offset: 0x0045A924
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static int distanceSqr(Vector2i pointA, Vector2i pointB)
 		{
@@ -2526,7 +2525,7 @@ namespace WorldGenerationEngineFinal
 			return vector2i.x * vector2i.x + vector2i.y * vector2i.y;
 		}
 
-		// Token: 0x0600BBDE RID: 48094 RVA: 0x004596CC File Offset: 0x004578CC
+		// Token: 0x0600BC44 RID: 48196 RVA: 0x0045C754 File Offset: 0x0045A954
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static float distanceSqr(Vector2 pointA, Vector2 pointB)
 		{
@@ -2534,7 +2533,7 @@ namespace WorldGenerationEngineFinal
 			return vector.x * vector.x + vector.y * vector.y;
 		}
 
-		// Token: 0x0600BBDF RID: 48095 RVA: 0x004596FC File Offset: 0x004578FC
+		// Token: 0x0600BC45 RID: 48197 RVA: 0x0045C784 File Offset: 0x0045A984
 		public int GetCount(string _name, WorldBuilder.GenerationSelections _selection, GameRandom _rand = null)
 		{
 			float num = -1f;
@@ -2562,7 +2561,7 @@ namespace WorldGenerationEngineFinal
 			return num5;
 		}
 
-		// Token: 0x0600BBE0 RID: 48096 RVA: 0x00459768 File Offset: 0x00457968
+		// Token: 0x0600BC46 RID: 48198 RVA: 0x0045C7F0 File Offset: 0x0045A9F0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void TestGenerateHeights()
 		{
@@ -2585,7 +2584,7 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600BBEB RID: 48107 RVA: 0x00459B6C File Offset: 0x00457D6C
+		// Token: 0x0600BC51 RID: 48209 RVA: 0x0045CBF4 File Offset: 0x0045ADF4
 		[BurstCompile(CompileSynchronously = true)]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -2604,7 +2603,7 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600BBEC RID: 48108 RVA: 0x00459BCC File Offset: 0x00457DCC
+		// Token: 0x0600BC52 RID: 48210 RVA: 0x0045CC54 File Offset: 0x0045AE54
 		[BurstCompile(CompileSynchronously = true)]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -2623,7 +2622,7 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600BBED RID: 48109 RVA: 0x00459C30 File Offset: 0x00457E30
+		// Token: 0x0600BC53 RID: 48211 RVA: 0x0045CCB8 File Offset: 0x0045AEB8
 		[BurstCompile(CompileSynchronously = true)]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -2823,7 +2822,7 @@ namespace WorldGenerationEngineFinal
 			nativeArray2.Dispose();
 		}
 
-		// Token: 0x0600BBEE RID: 48110 RVA: 0x0045A238 File Offset: 0x00458438
+		// Token: 0x0600BC54 RID: 48212 RVA: 0x0045D2C0 File Offset: 0x0045B4C0
 		[BurstCompile(CompileSynchronously = true)]
 		[PublicizedFrom(EAccessModifier.Internal)]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -2835,254 +2834,254 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x04008C20 RID: 35872
+		// Token: 0x04008C82 RID: 35970
 		public const int HeightMax = 255;
 
-		// Token: 0x04008C21 RID: 35873
+		// Token: 0x04008C83 RID: 35971
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int groundHeight = 35;
 
-		// Token: 0x04008C22 RID: 35874
+		// Token: 0x04008C84 RID: 35972
 		public int WaterHeight = 30;
 
-		// Token: 0x04008C23 RID: 35875
+		// Token: 0x04008C85 RID: 35973
 		public readonly DistrictPlanner DistrictPlanner;
 
-		// Token: 0x04008C24 RID: 35876
+		// Token: 0x04008C86 RID: 35974
 		public readonly HighwayPlanner HighwayPlanner;
 
-		// Token: 0x04008C25 RID: 35877
+		// Token: 0x04008C87 RID: 35975
 		public readonly PathingUtils PathingUtils;
 
-		// Token: 0x04008C26 RID: 35878
+		// Token: 0x04008C88 RID: 35976
 		public readonly PathShared PathShared;
 
-		// Token: 0x04008C27 RID: 35879
+		// Token: 0x04008C89 RID: 35977
 		public readonly POISmoother POISmoother;
 
-		// Token: 0x04008C28 RID: 35880
+		// Token: 0x04008C8A RID: 35978
 		public readonly PrefabManager PrefabManager;
 
-		// Token: 0x04008C29 RID: 35881
+		// Token: 0x04008C8B RID: 35979
 		public readonly StampManager StampManager;
 
-		// Token: 0x04008C2A RID: 35882
+		// Token: 0x04008C8C RID: 35980
 		public readonly StreetTileShared StreetTileShared;
 
-		// Token: 0x04008C2B RID: 35883
+		// Token: 0x04008C8D RID: 35981
 		public readonly TownPlanner TownPlanner;
 
-		// Token: 0x04008C2C RID: 35884
+		// Token: 0x04008C8E RID: 35982
 		public readonly TownshipShared TownshipShared;
 
-		// Token: 0x04008C2D RID: 35885
+		// Token: 0x04008C8F RID: 35983
 		public readonly WildernessPathPlanner WildernessPathPlanner;
 
-		// Token: 0x04008C2E RID: 35886
+		// Token: 0x04008C90 RID: 35984
 		public readonly WildernessPlanner WildernessPlanner;
 
-		// Token: 0x04008C2F RID: 35887
+		// Token: 0x04008C91 RID: 35985
 		public string WorldName;
 
-		// Token: 0x04008C30 RID: 35888
+		// Token: 0x04008C92 RID: 35986
 		public string WorldSeedName;
 
-		// Token: 0x04008C31 RID: 35889
+		// Token: 0x04008C93 RID: 35987
 		public string WorldPath;
 
-		// Token: 0x04008C32 RID: 35890
+		// Token: 0x04008C94 RID: 35988
 		[PublicizedFrom(EAccessModifier.Private)]
 		public UserDataStorageType StorageLocation;
 
-		// Token: 0x04008C33 RID: 35891
+		// Token: 0x04008C95 RID: 35989
 		[PublicizedFrom(EAccessModifier.Private)]
 		public MicroStopwatch totalMS;
 
-		// Token: 0x04008C34 RID: 35892
+		// Token: 0x04008C96 RID: 35990
 		public bool IsCanceled;
 
-		// Token: 0x04008C35 RID: 35893
+		// Token: 0x04008C97 RID: 35991
 		public bool IsFinished;
 
-		// Token: 0x04008C36 RID: 35894
+		// Token: 0x04008C98 RID: 35992
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Color32[] roadDest;
 
-		// Token: 0x04008C37 RID: 35895
+		// Token: 0x04008C99 RID: 35993
 		public int WorldSize = 8192;
 
-		// Token: 0x04008C38 RID: 35896
+		// Token: 0x04008C9A RID: 35994
 		public int WorldSizeDistDiv;
 
-		// Token: 0x04008C39 RID: 35897
+		// Token: 0x04008C9B RID: 35995
 		public const int BiomeSizeDiv = 8;
 
-		// Token: 0x04008C3A RID: 35898
+		// Token: 0x04008C9C RID: 35996
 		public int BiomeSize;
 
-		// Token: 0x04008C3B RID: 35899
+		// Token: 0x04008C9D RID: 35997
 		public int RadSize;
 
-		// Token: 0x04008C3C RID: 35900
+		// Token: 0x04008C9E RID: 35998
 		public int Seed = 12345;
 
-		// Token: 0x04008C3D RID: 35901
+		// Token: 0x04008C9F RID: 35999
 		public int Plains = 4;
 
-		// Token: 0x04008C3E RID: 35902
+		// Token: 0x04008CA0 RID: 36000
 		public int Hills = 4;
 
-		// Token: 0x04008C3F RID: 35903
+		// Token: 0x04008CA1 RID: 36001
 		public int Mountains = 2;
 
-		// Token: 0x04008C40 RID: 35904
+		// Token: 0x04008CA2 RID: 36002
 		public WorldBuilder.GenerationSelections Canyons = WorldBuilder.GenerationSelections.Default;
 
-		// Token: 0x04008C41 RID: 35905
+		// Token: 0x04008CA3 RID: 36003
 		public WorldBuilder.GenerationSelections Craters = WorldBuilder.GenerationSelections.Default;
 
-		// Token: 0x04008C42 RID: 35906
+		// Token: 0x04008CA4 RID: 36004
 		public WorldBuilder.GenerationSelections Lakes = WorldBuilder.GenerationSelections.Default;
 
-		// Token: 0x04008C43 RID: 35907
+		// Token: 0x04008CA5 RID: 36005
 		public WorldBuilder.GenerationSelections Rivers = WorldBuilder.GenerationSelections.Default;
 
-		// Token: 0x04008C44 RID: 35908
+		// Token: 0x04008CA6 RID: 36006
 		public WorldBuilder.GenerationSelections Towns = WorldBuilder.GenerationSelections.Default;
 
-		// Token: 0x04008C45 RID: 35909
+		// Token: 0x04008CA7 RID: 36007
 		public WorldBuilder.GenerationSelections Wilderness = WorldBuilder.GenerationSelections.Default;
 
-		// Token: 0x04008C46 RID: 35910
+		// Token: 0x04008CA8 RID: 36008
 		public StreetTile[] StreetTileMap;
 
-		// Token: 0x04008C47 RID: 35911
+		// Token: 0x04008CA9 RID: 36009
 		public int StreetTileMapWidth;
 
-		// Token: 0x04008C48 RID: 35912
+		// Token: 0x04008CAA RID: 36010
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataMap<BiomeType> biomeMap;
 
-		// Token: 0x04008C49 RID: 35913
+		// Token: 0x04008CAB RID: 36011
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataMap<TerrainType> terrainTypeMap;
 
-		// Token: 0x04008C4A RID: 35914
+		// Token: 0x04008CAC RID: 36012
 		public List<Rect> waterRects = new List<Rect>();
 
-		// Token: 0x04008C4B RID: 35915
+		// Token: 0x04008CAD RID: 36013
 		public List<Township> Townships = new List<Township>();
 
-		// Token: 0x04008C4C RID: 35916
+		// Token: 0x04008CAE RID: 36014
 		public int WildernessPrefabCount;
 
-		// Token: 0x04008C4D RID: 35917
+		// Token: 0x04008CAF RID: 36015
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string worldSizeName;
 
-		// Token: 0x04008C4E RID: 35918
+		// Token: 0x04008CB0 RID: 36016
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DynamicProperties thisWorldProperties;
 
-		// Token: 0x04008C4F RID: 35919
+		// Token: 0x04008CB1 RID: 36017
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int WorldTileSize = 1024;
 
-		// Token: 0x04008C50 RID: 35920
+		// Token: 0x04008CB2 RID: 36018
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int BiomeTileSize = 256;
 
-		// Token: 0x04008C51 RID: 35921
+		// Token: 0x04008CB3 RID: 36019
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int TerrainTileSize = 256;
 
-		// Token: 0x04008C52 RID: 35922
+		// Token: 0x04008CB4 RID: 36020
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int terrainToBiomeTileScale = 1;
 
-		// Token: 0x04008C53 RID: 35923
+		// Token: 0x04008CB5 RID: 36021
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int RadTileSize = 32;
 
-		// Token: 0x04008C54 RID: 35924
+		// Token: 0x04008CB6 RID: 36022
 		public WorldBuilder.BiomeLayout biomeLayout;
 
-		// Token: 0x04008C55 RID: 35925
+		// Token: 0x04008CB7 RID: 36023
 		public int ForestBiomeWeight = 13;
 
-		// Token: 0x04008C56 RID: 35926
+		// Token: 0x04008CB8 RID: 36024
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int BurntForestBiomeWeight = 18;
 
-		// Token: 0x04008C57 RID: 35927
+		// Token: 0x04008CB9 RID: 36025
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int DesertBiomeWeight = 22;
 
-		// Token: 0x04008C58 RID: 35928
+		// Token: 0x04008CBA RID: 36026
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int SnowBiomeWeight = 23;
 
-		// Token: 0x04008C59 RID: 35929
+		// Token: 0x04008CBB RID: 36027
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int WastelandBiomeWeight = 24;
 
-		// Token: 0x04008C5A RID: 35930
+		// Token: 0x04008CBC RID: 36028
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Dictionary<BiomeType, Color32> biomeColors = new Dictionary<BiomeType, Color32>();
 
-		// Token: 0x04008C5B RID: 35931
+		// Token: 0x04008CBD RID: 36029
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int cPlayerSpawnsNeeded = 12;
 
-		// Token: 0x04008C5C RID: 35932
+		// Token: 0x04008CBE RID: 36030
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<WorldBuilder.PlayerSpawn> playerSpawns;
 
-		// Token: 0x04008C5D RID: 35933
+		// Token: 0x04008CBF RID: 36031
 		public List<Path> highwayPaths = new List<Path>();
 
-		// Token: 0x04008C5E RID: 35934
+		// Token: 0x04008CC0 RID: 36032
 		public List<Path> wildernessPaths = new List<Path>();
 
-		// Token: 0x04008C5F RID: 35935
+		// Token: 0x04008CC1 RID: 36033
 		public List<Vector2i> TraderCenterPositions = new List<Vector2i>();
 
-		// Token: 0x04008C60 RID: 35936
+		// Token: 0x04008CC2 RID: 36034
 		public List<Vector2i> TraderForestCenterPositions = new List<Vector2i>();
 
-		// Token: 0x04008C61 RID: 35937
+		// Token: 0x04008CC3 RID: 36035
 		[PublicizedFrom(EAccessModifier.Private)]
 		public WaitForEndOfFrame endOfFrameHandle = new WaitForEndOfFrame();
 
-		// Token: 0x04008C62 RID: 35938
+		// Token: 0x04008CC4 RID: 36036
 		public XUiC_WorldGenerationPreview PreviewWindow;
 
-		// Token: 0x04008C63 RID: 35939
+		// Token: 0x04008CC5 RID: 36037
 		public WorldBuilder.Data data;
 
-		// Token: 0x04008C64 RID: 35940
+		// Token: 0x04008CC6 RID: 36038
 		[TupleElementNames(new string[] { "langKey", "fileName", "serializer" })]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly ValueTuple<string, string, Action<Stream>>[] threadedSerializers;
 
-		// Token: 0x04008C65 RID: 35941
+		// Token: 0x04008CC7 RID: 36039
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly MemoryStream[] threadedSerializerBuffers;
 
-		// Token: 0x04008C66 RID: 35942
+		// Token: 0x04008CC8 RID: 36040
 		[TupleElementNames(new string[] { "langKey", "fileName", "serializer" })]
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly ValueTuple<string, string, Func<Stream, IEnumerator>>[] mainThreadSerializers;
 
-		// Token: 0x04008C67 RID: 35943
+		// Token: 0x04008CC9 RID: 36041
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly MemoryStream[] mainThreadSerializerBuffers;
 
-		// Token: 0x04008C68 RID: 35944
+		// Token: 0x04008CCA RID: 36042
 		[PublicizedFrom(EAccessModifier.Private)]
 		public long serializedTotalSize;
 
-		// Token: 0x04008C69 RID: 35945
+		// Token: 0x04008CCB RID: 36043
 		public readonly int[] biomeTagBits = new int[]
 		{
 			FastTags<TagGroup.Poi>.GetBit("forest"),
@@ -3093,156 +3092,156 @@ namespace WorldGenerationEngineFinal
 			FastTags<TagGroup.Poi>.GetBit("water")
 		};
 
-		// Token: 0x04008C6A RID: 35946
+		// Token: 0x04008CCC RID: 36044
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string creatingTerrainAndBiomeStamps;
 
-		// Token: 0x04008C6B RID: 35947
+		// Token: 0x04008CCD RID: 36045
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string creatingTerrainStamps;
 
-		// Token: 0x04008C6C RID: 35948
+		// Token: 0x04008CCE RID: 36046
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string creatingBiomeStamps;
 
-		// Token: 0x04008C6D RID: 35949
+		// Token: 0x04008CCF RID: 36047
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string messageGeneratingTerrain;
 
-		// Token: 0x04008C6E RID: 35950
+		// Token: 0x04008CD0 RID: 36048
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string messageWritingStampsToMap;
 
-		// Token: 0x04008C6F RID: 35951
+		// Token: 0x04008CD1 RID: 36049
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string messageTerrainGenerationFinished;
 
-		// Token: 0x04008C70 RID: 35952
+		// Token: 0x04008CD2 RID: 36050
 		public string messageTownPlanning;
 
-		// Token: 0x04008C71 RID: 35953
+		// Token: 0x04008CD3 RID: 36051
 		public string messageTownPlanningFinished;
 
-		// Token: 0x04008C72 RID: 35954
+		// Token: 0x04008CD4 RID: 36052
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string messageCleaningUpWaterMapData;
 
-		// Token: 0x04008C73 RID: 35955
+		// Token: 0x04008CD5 RID: 36053
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string messageWritingTerrainStampsToMap;
 
-		// Token: 0x04008C74 RID: 35956
+		// Token: 0x04008CD6 RID: 36054
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string messageWritingWaterStampsToMap;
 
-		// Token: 0x04008C75 RID: 35957
+		// Token: 0x04008CD7 RID: 36055
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string messageWritingTerrainAndWaterStampsToMap;
 
-		// Token: 0x04008C76 RID: 35958
+		// Token: 0x04008CD8 RID: 36056
 		public string messageSmoothingStreetTiles;
 
-		// Token: 0x04008C77 RID: 35959
+		// Token: 0x04008CD9 RID: 36057
 		public string messageWildernessPOIs;
 
-		// Token: 0x04008C78 RID: 35960
+		// Token: 0x04008CDA RID: 36058
 		public string messageHighways;
 
-		// Token: 0x04008C79 RID: 35961
+		// Token: 0x04008CDB RID: 36059
 		public string messageHighwaysConnections;
 
-		// Token: 0x04008C7A RID: 35962
+		// Token: 0x04008CDC RID: 36060
 		public string messageHighwaysTownExitsSelf;
 
-		// Token: 0x04008C7B RID: 35963
+		// Token: 0x04008CDD RID: 36061
 		public string messageHighwaysTownExitsOther;
 
-		// Token: 0x04008C7C RID: 35964
+		// Token: 0x04008CDE RID: 36062
 		public string messageHighwaysTownship;
 
-		// Token: 0x04008C7D RID: 35965
+		// Token: 0x04008CDF RID: 36063
 		public string messageHighwaysTownExits;
 
-		// Token: 0x04008C7E RID: 35966
+		// Token: 0x04008CE0 RID: 36064
 		public string messageWildernessPaths;
 
-		// Token: 0x04008C7F RID: 35967
+		// Token: 0x04008CE1 RID: 36065
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string messageDrawRoads;
 
-		// Token: 0x04008C80 RID: 35968
+		// Token: 0x04008CE2 RID: 36066
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string messageDrawRoadsWilderness;
 
-		// Token: 0x04008C81 RID: 35969
+		// Token: 0x04008CE3 RID: 36067
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string messageDrawRoadsProgress;
 
-		// Token: 0x04008C82 RID: 35970
+		// Token: 0x04008CE4 RID: 36068
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string messageSmoothRoadTerrainCount;
 
-		// Token: 0x04008C83 RID: 35971
+		// Token: 0x04008CE5 RID: 36069
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string messageSmoothRoadTerrain;
 
-		// Token: 0x04008C84 RID: 35972
+		// Token: 0x04008CE6 RID: 36070
 		[PublicizedFrom(EAccessModifier.Private)]
 		public XUiC_WorldGenerationPreview.PreviewStep previewStep;
 
-		// Token: 0x04008C85 RID: 35973
+		// Token: 0x04008CE7 RID: 36071
 		[PublicizedFrom(EAccessModifier.Private)]
 		public XUiC_WorldGenerationPreview.PreviewStep previewStepOfTask;
 
-		// Token: 0x04008C86 RID: 35974
+		// Token: 0x04008CE8 RID: 36072
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Color32[] biomeDest;
 
-		// Token: 0x04008C87 RID: 35975
+		// Token: 0x04008CE9 RID: 36073
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Color32[] radDest;
 
-		// Token: 0x04008C88 RID: 35976
+		// Token: 0x04008CEA RID: 36074
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly StampGroup lowerLayer = new StampGroup("Lower Layer");
 
-		// Token: 0x04008C89 RID: 35977
+		// Token: 0x04008CEB RID: 36075
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly StampGroup terrainLayer = new StampGroup("Top Layer");
 
-		// Token: 0x04008C8A RID: 35978
+		// Token: 0x04008CEC RID: 36076
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly StampGroup radiationLayer = new StampGroup("Radiation Layer");
 
-		// Token: 0x04008C8B RID: 35979
+		// Token: 0x04008CED RID: 36077
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly StampGroup biomeLayer = new StampGroup("Biome Layer");
 
-		// Token: 0x04008C8C RID: 35980
+		// Token: 0x04008CEE RID: 36078
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly StampGroup waterLayer = new StampGroup("Water Layer");
 
-		// Token: 0x04008C8D RID: 35981
+		// Token: 0x04008CEF RID: 36079
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int BorderWaterMask;
 
-		// Token: 0x04008C8E RID: 35982
+		// Token: 0x04008CF0 RID: 36080
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly List<WorldBuilder.PreviewPoint> previewPoints = new List<WorldBuilder.PreviewPoint>();
 
-		// Token: 0x04008C8F RID: 35983
+		// Token: 0x04008CF1 RID: 36081
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string taskMessage = string.Empty;
 
-		// Token: 0x04008C90 RID: 35984
+		// Token: 0x04008CF2 RID: 36082
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string setMessageLast = string.Empty;
 
-		// Token: 0x04008C91 RID: 35985
+		// Token: 0x04008CF3 RID: 36083
 		[PublicizedFrom(EAccessModifier.Private)]
 		public MicroStopwatch messageMS = new MicroStopwatch(true);
 
-		// Token: 0x04008C92 RID: 35986
+		// Token: 0x04008CF4 RID: 36084
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly Vector2i[] directions8way = new Vector2i[]
 		{
@@ -3256,7 +3255,7 @@ namespace WorldGenerationEngineFinal
 			Vector2i.left + Vector2i.up
 		};
 
-		// Token: 0x04008C93 RID: 35987
+		// Token: 0x04008CF5 RID: 36085
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly Vector2i[] directions4way = new Vector2i[]
 		{
@@ -3266,25 +3265,25 @@ namespace WorldGenerationEngineFinal
 			Vector2i.left
 		};
 
-		// Token: 0x020017A1 RID: 6049
+		// Token: 0x020017B1 RID: 6065
 		public enum BiomeLayout
 		{
-			// Token: 0x04008C95 RID: 35989
+			// Token: 0x04008CF7 RID: 36087
 			CenterForest,
-			// Token: 0x04008C96 RID: 35990
+			// Token: 0x04008CF8 RID: 36088
 			CenterWasteland,
-			// Token: 0x04008C97 RID: 35991
+			// Token: 0x04008CF9 RID: 36089
 			Circle,
-			// Token: 0x04008C98 RID: 35992
+			// Token: 0x04008CFA RID: 36090
 			Circle2,
-			// Token: 0x04008C99 RID: 35993
+			// Token: 0x04008CFB RID: 36091
 			Line
 		}
 
-		// Token: 0x020017A2 RID: 6050
+		// Token: 0x020017B2 RID: 6066
 		public struct Data
 		{
-			// Token: 0x0600BBEF RID: 48111 RVA: 0x0045A26C File Offset: 0x0045846C
+			// Token: 0x0600BC55 RID: 48213 RVA: 0x0045D2F4 File Offset: 0x0045B4F4
 			public void Init(int _worldSize)
 			{
 				this.WorldSize = _worldSize;
@@ -3296,7 +3295,7 @@ namespace WorldGenerationEngineFinal
 				this.StreetTileDataGridWidth = this.WorldSize / 150;
 			}
 
-			// Token: 0x0600BBF0 RID: 48112 RVA: 0x0045A2E5 File Offset: 0x004584E5
+			// Token: 0x0600BC56 RID: 48214 RVA: 0x0045D36D File Offset: 0x0045B56D
 			public void Cleanup()
 			{
 				this.HeightMap.Dispose();
@@ -3306,14 +3305,14 @@ namespace WorldGenerationEngineFinal
 				this.waterDest.Dispose();
 			}
 
-			// Token: 0x0600BBF1 RID: 48113 RVA: 0x0045A31E File Offset: 0x0045851E
+			// Token: 0x0600BC57 RID: 48215 RVA: 0x0045D3A6 File Offset: 0x0045B5A6
 			[MethodImpl(MethodImplOptions.AggressiveInlining)]
 			public float GetHeight(Vector2i pos)
 			{
 				return this.GetHeight(pos.x, pos.y);
 			}
 
-			// Token: 0x0600BBF2 RID: 48114 RVA: 0x0045A332 File Offset: 0x00458532
+			// Token: 0x0600BC58 RID: 48216 RVA: 0x0045D3BA File Offset: 0x0045B5BA
 			[MethodImpl(MethodImplOptions.AggressiveInlining)]
 			public float GetHeight(int x, int y)
 			{
@@ -3324,14 +3323,14 @@ namespace WorldGenerationEngineFinal
 				return this.HeightMap[x + y * this.WorldSize];
 			}
 
-			// Token: 0x0600BBF3 RID: 48115 RVA: 0x0045A365 File Offset: 0x00458565
+			// Token: 0x0600BC59 RID: 48217 RVA: 0x0045D3ED File Offset: 0x0045B5ED
 			[MethodImpl(MethodImplOptions.AggressiveInlining)]
 			public bool InWorldBounds(int x, int y)
 			{
 				return (ulong)x < (ulong)((long)this.WorldSize) && (ulong)y < (ulong)((long)this.WorldSize);
 			}
 
-			// Token: 0x0600BBF4 RID: 48116 RVA: 0x0045A380 File Offset: 0x00458580
+			// Token: 0x0600BC5A RID: 48218 RVA: 0x0045D408 File Offset: 0x0045B608
 			public ref StreetTileData GetStreetTileDataWorld(int x, int y)
 			{
 				x /= 150;
@@ -3344,7 +3343,7 @@ namespace WorldGenerationEngineFinal
 				return UnsafeUtility.ArrayElementAsRef<StreetTileData>(NativeArrayUnsafeUtility.GetUnsafeBufferPointerWithoutChecks<StreetTileData>(this.StreetTileDataGrid), x + y * this.StreetTileDataGridWidth);
 			}
 
-			// Token: 0x0600BBF5 RID: 48117 RVA: 0x0045A3D5 File Offset: 0x004585D5
+			// Token: 0x0600BC5B RID: 48219 RVA: 0x0045D45D File Offset: 0x0045B65D
 			[MethodImpl(MethodImplOptions.AggressiveInlining)]
 			public byte GetWater(int x, int y)
 			{
@@ -3355,7 +3354,7 @@ namespace WorldGenerationEngineFinal
 				return (byte)this.waterDest[x + y * this.WorldSize];
 			}
 
-			// Token: 0x0600BBF6 RID: 48118 RVA: 0x0045A405 File Offset: 0x00458605
+			// Token: 0x0600BC5C RID: 48220 RVA: 0x0045D48D File Offset: 0x0045B68D
 			[MethodImpl(MethodImplOptions.AggressiveInlining)]
 			public byte GetWater(int _index)
 			{
@@ -3366,50 +3365,50 @@ namespace WorldGenerationEngineFinal
 				return (byte)this.waterDest[_index];
 			}
 
-			// Token: 0x04008C9A RID: 35994
+			// Token: 0x04008CFC RID: 36092
 			public int WorldSize;
 
-			// Token: 0x04008C9B RID: 35995
+			// Token: 0x04008CFD RID: 36093
 			public NativeArray<float> HeightMap;
 
-			// Token: 0x04008C9C RID: 35996
+			// Token: 0x04008CFE RID: 36094
 			public NativeArray<float> waterDest;
 
-			// Token: 0x04008C9D RID: 35997
+			// Token: 0x04008CFF RID: 36095
 			public int PathTileGridWidth;
 
-			// Token: 0x04008C9E RID: 35998
+			// Token: 0x04008D00 RID: 36096
 			public NativeArray<PathTile> PathTileGrid;
 
-			// Token: 0x04008C9F RID: 35999
+			// Token: 0x04008D01 RID: 36097
 			public int StreetTileDataGridWidth;
 
-			// Token: 0x04008CA0 RID: 36000
+			// Token: 0x04008D02 RID: 36098
 			public NativeArray<StreetTileData> StreetTileDataGrid;
 
-			// Token: 0x04008CA1 RID: 36001
+			// Token: 0x04008D03 RID: 36099
 			public NativeArray<byte> poiHeightMask;
 
-			// Token: 0x04008CA2 RID: 36002
+			// Token: 0x04008D04 RID: 36100
 			public volatile int messageCnt;
 		}
 
-		// Token: 0x020017A3 RID: 6051
+		// Token: 0x020017B3 RID: 6067
 		public enum SaveDataPromptMode
 		{
-			// Token: 0x04008CA4 RID: 36004
+			// Token: 0x04008D06 RID: 36102
 			On,
-			// Token: 0x04008CA5 RID: 36005
+			// Token: 0x04008D07 RID: 36103
 			OnInsufficientSpace,
-			// Token: 0x04008CA6 RID: 36006
+			// Token: 0x04008D08 RID: 36104
 			Off
 		}
 
-		// Token: 0x020017A4 RID: 6052
+		// Token: 0x020017B4 RID: 6068
 		[PublicizedFrom(EAccessModifier.Private)]
 		public class BiomeTypeData
 		{
-			// Token: 0x0600BBF7 RID: 48119 RVA: 0x0045A428 File Offset: 0x00458628
+			// Token: 0x0600BC5D RID: 48221 RVA: 0x0045D4B0 File Offset: 0x0045B6B0
 			public BiomeTypeData(BiomeType _type, float _percent, int _totalTiles)
 			{
 				this.Type = _type;
@@ -3421,57 +3420,57 @@ namespace WorldGenerationEngineFinal
 				}
 			}
 
-			// Token: 0x04008CA7 RID: 36007
+			// Token: 0x04008D09 RID: 36105
 			public BiomeType Type;
 
-			// Token: 0x04008CA8 RID: 36008
+			// Token: 0x04008D0A RID: 36106
 			public float Percent;
 
-			// Token: 0x04008CA9 RID: 36009
+			// Token: 0x04008D0B RID: 36107
 			public int TileCount;
 
-			// Token: 0x04008CAA RID: 36010
+			// Token: 0x04008D0C RID: 36108
 			public Vector2i Center;
 		}
 
-		// Token: 0x020017A5 RID: 6053
+		// Token: 0x020017B5 RID: 6069
 		[PublicizedFrom(EAccessModifier.Private)]
 		public struct PreviewPoint
 		{
-			// Token: 0x04008CAB RID: 36011
+			// Token: 0x04008D0D RID: 36109
 			public Vector2i pos;
 
-			// Token: 0x04008CAC RID: 36012
+			// Token: 0x04008D0E RID: 36110
 			public Color32 color;
 
-			// Token: 0x04008CAD RID: 36013
+			// Token: 0x04008D0F RID: 36111
 			public int size;
 		}
 
-		// Token: 0x020017A6 RID: 6054
+		// Token: 0x020017B6 RID: 6070
 		public enum GenerationSelections
 		{
-			// Token: 0x04008CAF RID: 36015
+			// Token: 0x04008D11 RID: 36113
 			None,
-			// Token: 0x04008CB0 RID: 36016
+			// Token: 0x04008D12 RID: 36114
 			Few,
-			// Token: 0x04008CB1 RID: 36017
+			// Token: 0x04008D13 RID: 36115
 			Default,
-			// Token: 0x04008CB2 RID: 36018
+			// Token: 0x04008D14 RID: 36116
 			Many
 		}
 
-		// Token: 0x020017A7 RID: 6055
+		// Token: 0x020017B7 RID: 6071
 		public struct PlayerSpawn
 		{
-			// Token: 0x0600BBF8 RID: 48120 RVA: 0x0045A474 File Offset: 0x00458674
+			// Token: 0x0600BC5E RID: 48222 RVA: 0x0045D4FC File Offset: 0x0045B6FC
 			public PlayerSpawn(Vector3 _position, float _yRotation)
 			{
 				this.Position = _position;
 				this.Rotation = _yRotation;
 			}
 
-			// Token: 0x0600BBF9 RID: 48121 RVA: 0x0045A484 File Offset: 0x00458684
+			// Token: 0x0600BC5F RID: 48223 RVA: 0x0045D50C File Offset: 0x0045B70C
 			public bool IsTooClose(Vector3 _position)
 			{
 				float num = _position.x - this.Position.x;
@@ -3479,72 +3478,72 @@ namespace WorldGenerationEngineFinal
 				return num * num + num2 * num2 < 3600f;
 			}
 
-			// Token: 0x04008CB3 RID: 36019
+			// Token: 0x04008D15 RID: 36117
 			[PublicizedFrom(EAccessModifier.Private)]
 			public const int cSafeDist = 60;
 
-			// Token: 0x04008CB4 RID: 36020
+			// Token: 0x04008D16 RID: 36118
 			public Vector3 Position;
 
-			// Token: 0x04008CB5 RID: 36021
+			// Token: 0x04008D17 RID: 36119
 			public float Rotation;
 		}
 
-		// Token: 0x020017C1 RID: 6081
-		// (Invoke) Token: 0x0600BC75 RID: 48245
+		// Token: 0x020017D1 RID: 6097
+		// (Invoke) Token: 0x0600BCDB RID: 48347
 		[PublicizedFrom(EAccessModifier.Internal)]
-		public delegate void ClearWaterUnderTerrain_0000BB3E$PostfixBurstDelegate(ref WorldBuilder.Data _data, ref NativeArray<float> _terrain, int startX, int endX, int startY, int endY);
+		public delegate void ClearWaterUnderTerrain_0000BBA4$PostfixBurstDelegate(ref WorldBuilder.Data _data, ref NativeArray<float> _terrain, int startX, int endX, int startY, int endY);
 
-		// Token: 0x020017C2 RID: 6082
+		// Token: 0x020017D2 RID: 6098
 		[PublicizedFrom(EAccessModifier.Internal)]
-		public static class ClearWaterUnderTerrain_0000BB3E$BurstDirectCall
+		public static class ClearWaterUnderTerrain_0000BBA4$BurstDirectCall
 		{
-			// Token: 0x0600BC78 RID: 48248 RVA: 0x0045CAD4 File Offset: 0x0045ACD4
+			// Token: 0x0600BCDE RID: 48350 RVA: 0x0045FB68 File Offset: 0x0045DD68
 			[BurstDiscard]
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static void GetFunctionPointerDiscard(ref IntPtr A_0)
 			{
-				if (WorldBuilder.ClearWaterUnderTerrain_0000BB3E$BurstDirectCall.Pointer == 0)
+				if (WorldBuilder.ClearWaterUnderTerrain_0000BBA4$BurstDirectCall.Pointer == 0)
 				{
-					WorldBuilder.ClearWaterUnderTerrain_0000BB3E$BurstDirectCall.Pointer = BurstCompiler.GetILPPMethodFunctionPointer2(WorldBuilder.ClearWaterUnderTerrain_0000BB3E$BurstDirectCall.DeferredCompilation, methodof(WorldBuilder.ClearWaterUnderTerrain$BurstManaged(ref WorldBuilder.Data, ref NativeArray<float>, int, int, int, int)).MethodHandle, typeof(WorldBuilder.ClearWaterUnderTerrain_0000BB3E$PostfixBurstDelegate).TypeHandle);
+					WorldBuilder.ClearWaterUnderTerrain_0000BBA4$BurstDirectCall.Pointer = BurstCompiler.GetILPPMethodFunctionPointer2(WorldBuilder.ClearWaterUnderTerrain_0000BBA4$BurstDirectCall.DeferredCompilation, methodof(WorldBuilder.ClearWaterUnderTerrain$BurstManaged(ref WorldBuilder.Data, ref NativeArray<float>, int, int, int, int)).MethodHandle, typeof(WorldBuilder.ClearWaterUnderTerrain_0000BBA4$PostfixBurstDelegate).TypeHandle);
 				}
-				A_0 = WorldBuilder.ClearWaterUnderTerrain_0000BB3E$BurstDirectCall.Pointer;
+				A_0 = WorldBuilder.ClearWaterUnderTerrain_0000BBA4$BurstDirectCall.Pointer;
 			}
 
-			// Token: 0x0600BC79 RID: 48249 RVA: 0x0045CB00 File Offset: 0x0045AD00
+			// Token: 0x0600BCDF RID: 48351 RVA: 0x0045FB94 File Offset: 0x0045DD94
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static IntPtr GetFunctionPointer()
 			{
 				IntPtr intPtr = (IntPtr)0;
-				WorldBuilder.ClearWaterUnderTerrain_0000BB3E$BurstDirectCall.GetFunctionPointerDiscard(ref intPtr);
+				WorldBuilder.ClearWaterUnderTerrain_0000BBA4$BurstDirectCall.GetFunctionPointerDiscard(ref intPtr);
 				return intPtr;
 			}
 
-			// Token: 0x0600BC7A RID: 48250 RVA: 0x0045CB18 File Offset: 0x0045AD18
+			// Token: 0x0600BCE0 RID: 48352 RVA: 0x0045FBAC File Offset: 0x0045DDAC
 			public static void Constructor()
 			{
-				WorldBuilder.ClearWaterUnderTerrain_0000BB3E$BurstDirectCall.DeferredCompilation = BurstCompiler.CompileILPPMethod2(methodof(WorldBuilder.ClearWaterUnderTerrain(ref WorldBuilder.Data, ref NativeArray<float>, int, int, int, int)).MethodHandle);
+				WorldBuilder.ClearWaterUnderTerrain_0000BBA4$BurstDirectCall.DeferredCompilation = BurstCompiler.CompileILPPMethod2(methodof(WorldBuilder.ClearWaterUnderTerrain(ref WorldBuilder.Data, ref NativeArray<float>, int, int, int, int)).MethodHandle);
 			}
 
-			// Token: 0x0600BC7B RID: 48251 RVA: 0x000027FC File Offset: 0x000009FC
+			// Token: 0x0600BCE1 RID: 48353 RVA: 0x000027FC File Offset: 0x000009FC
 			public static void Initialize()
 			{
 			}
 
-			// Token: 0x0600BC7C RID: 48252 RVA: 0x0045CB29 File Offset: 0x0045AD29
+			// Token: 0x0600BCE2 RID: 48354 RVA: 0x0045FBBD File Offset: 0x0045DDBD
 			// Note: this type is marked as 'beforefieldinit'.
 			[PublicizedFrom(EAccessModifier.Private)]
-			static ClearWaterUnderTerrain_0000BB3E$BurstDirectCall()
+			static ClearWaterUnderTerrain_0000BBA4$BurstDirectCall()
 			{
-				WorldBuilder.ClearWaterUnderTerrain_0000BB3E$BurstDirectCall.Constructor();
+				WorldBuilder.ClearWaterUnderTerrain_0000BBA4$BurstDirectCall.Constructor();
 			}
 
-			// Token: 0x0600BC7D RID: 48253 RVA: 0x0045CB30 File Offset: 0x0045AD30
+			// Token: 0x0600BCE3 RID: 48355 RVA: 0x0045FBC4 File Offset: 0x0045DDC4
 			public static void Invoke(ref WorldBuilder.Data _data, ref NativeArray<float> _terrain, int startX, int endX, int startY, int endY)
 			{
 				if (BurstCompiler.IsEnabled)
 				{
-					IntPtr functionPointer = WorldBuilder.ClearWaterUnderTerrain_0000BB3E$BurstDirectCall.GetFunctionPointer();
+					IntPtr functionPointer = WorldBuilder.ClearWaterUnderTerrain_0000BBA4$BurstDirectCall.GetFunctionPointer();
 					if (functionPointer != 0)
 					{
 						calli(System.Void(WorldGenerationEngineFinal.WorldBuilder/Data&,Unity.Collections.NativeArray`1<System.Single>&,System.Int32,System.Int32,System.Int32,System.Int32), ref _data, ref _terrain, startX, endX, startY, endY, functionPointer);
@@ -3554,70 +3553,70 @@ namespace WorldGenerationEngineFinal
 				WorldBuilder.ClearWaterUnderTerrain$BurstManaged(ref _data, ref _terrain, startX, endX, startY, endY);
 			}
 
-			// Token: 0x04008D24 RID: 36132
+			// Token: 0x04008D86 RID: 36230
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static IntPtr Pointer;
 
-			// Token: 0x04008D25 RID: 36133
+			// Token: 0x04008D87 RID: 36231
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static IntPtr DeferredCompilation;
 		}
 
-		// Token: 0x020017C3 RID: 6083
-		// (Invoke) Token: 0x0600BC7F RID: 48255
+		// Token: 0x020017D3 RID: 6099
+		// (Invoke) Token: 0x0600BCE5 RID: 48357
 		[PublicizedFrom(EAccessModifier.Internal)]
-		public delegate void FinalizeWater_0000BB41$PostfixBurstDelegate(ref WorldBuilder.Data _data, float _WaterHeight);
+		public delegate void FinalizeWater_0000BBA7$PostfixBurstDelegate(ref WorldBuilder.Data _data, float _WaterHeight);
 
-		// Token: 0x020017C4 RID: 6084
+		// Token: 0x020017D4 RID: 6100
 		[PublicizedFrom(EAccessModifier.Internal)]
-		public static class FinalizeWater_0000BB41$BurstDirectCall
+		public static class FinalizeWater_0000BBA7$BurstDirectCall
 		{
-			// Token: 0x0600BC82 RID: 48258 RVA: 0x0045CB6F File Offset: 0x0045AD6F
+			// Token: 0x0600BCE8 RID: 48360 RVA: 0x0045FC03 File Offset: 0x0045DE03
 			[BurstDiscard]
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static void GetFunctionPointerDiscard(ref IntPtr A_0)
 			{
-				if (WorldBuilder.FinalizeWater_0000BB41$BurstDirectCall.Pointer == 0)
+				if (WorldBuilder.FinalizeWater_0000BBA7$BurstDirectCall.Pointer == 0)
 				{
-					WorldBuilder.FinalizeWater_0000BB41$BurstDirectCall.Pointer = BurstCompiler.GetILPPMethodFunctionPointer2(WorldBuilder.FinalizeWater_0000BB41$BurstDirectCall.DeferredCompilation, methodof(WorldBuilder.FinalizeWater$BurstManaged(ref WorldBuilder.Data, float)).MethodHandle, typeof(WorldBuilder.FinalizeWater_0000BB41$PostfixBurstDelegate).TypeHandle);
+					WorldBuilder.FinalizeWater_0000BBA7$BurstDirectCall.Pointer = BurstCompiler.GetILPPMethodFunctionPointer2(WorldBuilder.FinalizeWater_0000BBA7$BurstDirectCall.DeferredCompilation, methodof(WorldBuilder.FinalizeWater$BurstManaged(ref WorldBuilder.Data, float)).MethodHandle, typeof(WorldBuilder.FinalizeWater_0000BBA7$PostfixBurstDelegate).TypeHandle);
 				}
-				A_0 = WorldBuilder.FinalizeWater_0000BB41$BurstDirectCall.Pointer;
+				A_0 = WorldBuilder.FinalizeWater_0000BBA7$BurstDirectCall.Pointer;
 			}
 
-			// Token: 0x0600BC83 RID: 48259 RVA: 0x0045CB9C File Offset: 0x0045AD9C
+			// Token: 0x0600BCE9 RID: 48361 RVA: 0x0045FC30 File Offset: 0x0045DE30
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static IntPtr GetFunctionPointer()
 			{
 				IntPtr intPtr = (IntPtr)0;
-				WorldBuilder.FinalizeWater_0000BB41$BurstDirectCall.GetFunctionPointerDiscard(ref intPtr);
+				WorldBuilder.FinalizeWater_0000BBA7$BurstDirectCall.GetFunctionPointerDiscard(ref intPtr);
 				return intPtr;
 			}
 
-			// Token: 0x0600BC84 RID: 48260 RVA: 0x0045CBB4 File Offset: 0x0045ADB4
+			// Token: 0x0600BCEA RID: 48362 RVA: 0x0045FC48 File Offset: 0x0045DE48
 			public static void Constructor()
 			{
-				WorldBuilder.FinalizeWater_0000BB41$BurstDirectCall.DeferredCompilation = BurstCompiler.CompileILPPMethod2(methodof(WorldBuilder.FinalizeWater(ref WorldBuilder.Data, float)).MethodHandle);
+				WorldBuilder.FinalizeWater_0000BBA7$BurstDirectCall.DeferredCompilation = BurstCompiler.CompileILPPMethod2(methodof(WorldBuilder.FinalizeWater(ref WorldBuilder.Data, float)).MethodHandle);
 			}
 
-			// Token: 0x0600BC85 RID: 48261 RVA: 0x000027FC File Offset: 0x000009FC
+			// Token: 0x0600BCEB RID: 48363 RVA: 0x000027FC File Offset: 0x000009FC
 			public static void Initialize()
 			{
 			}
 
-			// Token: 0x0600BC86 RID: 48262 RVA: 0x0045CBC5 File Offset: 0x0045ADC5
+			// Token: 0x0600BCEC RID: 48364 RVA: 0x0045FC59 File Offset: 0x0045DE59
 			// Note: this type is marked as 'beforefieldinit'.
 			[PublicizedFrom(EAccessModifier.Private)]
-			static FinalizeWater_0000BB41$BurstDirectCall()
+			static FinalizeWater_0000BBA7$BurstDirectCall()
 			{
-				WorldBuilder.FinalizeWater_0000BB41$BurstDirectCall.Constructor();
+				WorldBuilder.FinalizeWater_0000BBA7$BurstDirectCall.Constructor();
 			}
 
-			// Token: 0x0600BC87 RID: 48263 RVA: 0x0045CBCC File Offset: 0x0045ADCC
+			// Token: 0x0600BCED RID: 48365 RVA: 0x0045FC60 File Offset: 0x0045DE60
 			public static void Invoke(ref WorldBuilder.Data _data, float _WaterHeight)
 			{
 				if (BurstCompiler.IsEnabled)
 				{
-					IntPtr functionPointer = WorldBuilder.FinalizeWater_0000BB41$BurstDirectCall.GetFunctionPointer();
+					IntPtr functionPointer = WorldBuilder.FinalizeWater_0000BBA7$BurstDirectCall.GetFunctionPointer();
 					if (functionPointer != 0)
 					{
 						calli(System.Void(WorldGenerationEngineFinal.WorldBuilder/Data&,System.Single), ref _data, _WaterHeight, functionPointer);
@@ -3627,70 +3626,70 @@ namespace WorldGenerationEngineFinal
 				WorldBuilder.FinalizeWater$BurstManaged(ref _data, _WaterHeight);
 			}
 
-			// Token: 0x04008D26 RID: 36134
+			// Token: 0x04008D88 RID: 36232
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static IntPtr Pointer;
 
-			// Token: 0x04008D27 RID: 36135
+			// Token: 0x04008D89 RID: 36233
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static IntPtr DeferredCompilation;
 		}
 
-		// Token: 0x020017C5 RID: 6085
-		// (Invoke) Token: 0x0600BC89 RID: 48265
+		// Token: 0x020017D5 RID: 6101
+		// (Invoke) Token: 0x0600BCEF RID: 48367
 		[PublicizedFrom(EAccessModifier.Internal)]
-		public delegate void SmoothRoadTerrainTask_0000BB48$PostfixBurstDelegate(ref WorldBuilder.Data _data, ref NativeArray<Color32> roadMask, ref NativeArray<float> _heightMap, int WorldSize);
+		public delegate void SmoothRoadTerrainTask_0000BBAE$PostfixBurstDelegate(ref WorldBuilder.Data _data, ref NativeArray<Color32> roadMask, ref NativeArray<float> _heightMap, int WorldSize);
 
-		// Token: 0x020017C6 RID: 6086
+		// Token: 0x020017D6 RID: 6102
 		[PublicizedFrom(EAccessModifier.Internal)]
-		public static class SmoothRoadTerrainTask_0000BB48$BurstDirectCall
+		public static class SmoothRoadTerrainTask_0000BBAE$BurstDirectCall
 		{
-			// Token: 0x0600BC8C RID: 48268 RVA: 0x0045CBFF File Offset: 0x0045ADFF
+			// Token: 0x0600BCF2 RID: 48370 RVA: 0x0045FC93 File Offset: 0x0045DE93
 			[BurstDiscard]
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static void GetFunctionPointerDiscard(ref IntPtr A_0)
 			{
-				if (WorldBuilder.SmoothRoadTerrainTask_0000BB48$BurstDirectCall.Pointer == 0)
+				if (WorldBuilder.SmoothRoadTerrainTask_0000BBAE$BurstDirectCall.Pointer == 0)
 				{
-					WorldBuilder.SmoothRoadTerrainTask_0000BB48$BurstDirectCall.Pointer = BurstCompiler.GetILPPMethodFunctionPointer2(WorldBuilder.SmoothRoadTerrainTask_0000BB48$BurstDirectCall.DeferredCompilation, methodof(WorldBuilder.SmoothRoadTerrainTask$BurstManaged(ref WorldBuilder.Data, ref NativeArray<Color32>, ref NativeArray<float>, int)).MethodHandle, typeof(WorldBuilder.SmoothRoadTerrainTask_0000BB48$PostfixBurstDelegate).TypeHandle);
+					WorldBuilder.SmoothRoadTerrainTask_0000BBAE$BurstDirectCall.Pointer = BurstCompiler.GetILPPMethodFunctionPointer2(WorldBuilder.SmoothRoadTerrainTask_0000BBAE$BurstDirectCall.DeferredCompilation, methodof(WorldBuilder.SmoothRoadTerrainTask$BurstManaged(ref WorldBuilder.Data, ref NativeArray<Color32>, ref NativeArray<float>, int)).MethodHandle, typeof(WorldBuilder.SmoothRoadTerrainTask_0000BBAE$PostfixBurstDelegate).TypeHandle);
 				}
-				A_0 = WorldBuilder.SmoothRoadTerrainTask_0000BB48$BurstDirectCall.Pointer;
+				A_0 = WorldBuilder.SmoothRoadTerrainTask_0000BBAE$BurstDirectCall.Pointer;
 			}
 
-			// Token: 0x0600BC8D RID: 48269 RVA: 0x0045CC2C File Offset: 0x0045AE2C
+			// Token: 0x0600BCF3 RID: 48371 RVA: 0x0045FCC0 File Offset: 0x0045DEC0
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static IntPtr GetFunctionPointer()
 			{
 				IntPtr intPtr = (IntPtr)0;
-				WorldBuilder.SmoothRoadTerrainTask_0000BB48$BurstDirectCall.GetFunctionPointerDiscard(ref intPtr);
+				WorldBuilder.SmoothRoadTerrainTask_0000BBAE$BurstDirectCall.GetFunctionPointerDiscard(ref intPtr);
 				return intPtr;
 			}
 
-			// Token: 0x0600BC8E RID: 48270 RVA: 0x0045CC44 File Offset: 0x0045AE44
+			// Token: 0x0600BCF4 RID: 48372 RVA: 0x0045FCD8 File Offset: 0x0045DED8
 			public static void Constructor()
 			{
-				WorldBuilder.SmoothRoadTerrainTask_0000BB48$BurstDirectCall.DeferredCompilation = BurstCompiler.CompileILPPMethod2(methodof(WorldBuilder.SmoothRoadTerrainTask(ref WorldBuilder.Data, ref NativeArray<Color32>, ref NativeArray<float>, int)).MethodHandle);
+				WorldBuilder.SmoothRoadTerrainTask_0000BBAE$BurstDirectCall.DeferredCompilation = BurstCompiler.CompileILPPMethod2(methodof(WorldBuilder.SmoothRoadTerrainTask(ref WorldBuilder.Data, ref NativeArray<Color32>, ref NativeArray<float>, int)).MethodHandle);
 			}
 
-			// Token: 0x0600BC8F RID: 48271 RVA: 0x000027FC File Offset: 0x000009FC
+			// Token: 0x0600BCF5 RID: 48373 RVA: 0x000027FC File Offset: 0x000009FC
 			public static void Initialize()
 			{
 			}
 
-			// Token: 0x0600BC90 RID: 48272 RVA: 0x0045CC55 File Offset: 0x0045AE55
+			// Token: 0x0600BCF6 RID: 48374 RVA: 0x0045FCE9 File Offset: 0x0045DEE9
 			// Note: this type is marked as 'beforefieldinit'.
 			[PublicizedFrom(EAccessModifier.Private)]
-			static SmoothRoadTerrainTask_0000BB48$BurstDirectCall()
+			static SmoothRoadTerrainTask_0000BBAE$BurstDirectCall()
 			{
-				WorldBuilder.SmoothRoadTerrainTask_0000BB48$BurstDirectCall.Constructor();
+				WorldBuilder.SmoothRoadTerrainTask_0000BBAE$BurstDirectCall.Constructor();
 			}
 
-			// Token: 0x0600BC91 RID: 48273 RVA: 0x0045CC5C File Offset: 0x0045AE5C
+			// Token: 0x0600BCF7 RID: 48375 RVA: 0x0045FCF0 File Offset: 0x0045DEF0
 			public static void Invoke(ref WorldBuilder.Data _data, ref NativeArray<Color32> roadMask, ref NativeArray<float> _heightMap, int WorldSize)
 			{
 				if (BurstCompiler.IsEnabled)
 				{
-					IntPtr functionPointer = WorldBuilder.SmoothRoadTerrainTask_0000BB48$BurstDirectCall.GetFunctionPointer();
+					IntPtr functionPointer = WorldBuilder.SmoothRoadTerrainTask_0000BBAE$BurstDirectCall.GetFunctionPointer();
 					if (functionPointer != 0)
 					{
 						calli(System.Void(WorldGenerationEngineFinal.WorldBuilder/Data&,Unity.Collections.NativeArray`1<UnityEngine.Color32>&,Unity.Collections.NativeArray`1<System.Single>&,System.Int32), ref _data, ref roadMask, ref _heightMap, WorldSize, functionPointer);
@@ -3700,70 +3699,70 @@ namespace WorldGenerationEngineFinal
 				WorldBuilder.SmoothRoadTerrainTask$BurstManaged(ref _data, ref roadMask, ref _heightMap, WorldSize);
 			}
 
-			// Token: 0x04008D28 RID: 36136
+			// Token: 0x04008D8A RID: 36234
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static IntPtr Pointer;
 
-			// Token: 0x04008D29 RID: 36137
+			// Token: 0x04008D8B RID: 36235
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static IntPtr DeferredCompilation;
 		}
 
-		// Token: 0x020017C7 RID: 6087
-		// (Invoke) Token: 0x0600BC93 RID: 48275
+		// Token: 0x020017D7 RID: 6103
+		// (Invoke) Token: 0x0600BCF9 RID: 48377
 		[PublicizedFrom(EAccessModifier.Internal)]
-		public delegate void AdjustHeights_0000BB5B$PostfixBurstDelegate(ref NativeArray<float> _src, float _min);
+		public delegate void AdjustHeights_0000BBC1$PostfixBurstDelegate(ref NativeArray<float> _src, float _min);
 
-		// Token: 0x020017C8 RID: 6088
+		// Token: 0x020017D8 RID: 6104
 		[PublicizedFrom(EAccessModifier.Internal)]
-		public static class AdjustHeights_0000BB5B$BurstDirectCall
+		public static class AdjustHeights_0000BBC1$BurstDirectCall
 		{
-			// Token: 0x0600BC96 RID: 48278 RVA: 0x0045CC93 File Offset: 0x0045AE93
+			// Token: 0x0600BCFC RID: 48380 RVA: 0x0045FD27 File Offset: 0x0045DF27
 			[BurstDiscard]
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static void GetFunctionPointerDiscard(ref IntPtr A_0)
 			{
-				if (WorldBuilder.AdjustHeights_0000BB5B$BurstDirectCall.Pointer == 0)
+				if (WorldBuilder.AdjustHeights_0000BBC1$BurstDirectCall.Pointer == 0)
 				{
-					WorldBuilder.AdjustHeights_0000BB5B$BurstDirectCall.Pointer = BurstCompiler.GetILPPMethodFunctionPointer2(WorldBuilder.AdjustHeights_0000BB5B$BurstDirectCall.DeferredCompilation, methodof(WorldBuilder.AdjustHeights$BurstManaged(ref NativeArray<float>, float)).MethodHandle, typeof(WorldBuilder.AdjustHeights_0000BB5B$PostfixBurstDelegate).TypeHandle);
+					WorldBuilder.AdjustHeights_0000BBC1$BurstDirectCall.Pointer = BurstCompiler.GetILPPMethodFunctionPointer2(WorldBuilder.AdjustHeights_0000BBC1$BurstDirectCall.DeferredCompilation, methodof(WorldBuilder.AdjustHeights$BurstManaged(ref NativeArray<float>, float)).MethodHandle, typeof(WorldBuilder.AdjustHeights_0000BBC1$PostfixBurstDelegate).TypeHandle);
 				}
-				A_0 = WorldBuilder.AdjustHeights_0000BB5B$BurstDirectCall.Pointer;
+				A_0 = WorldBuilder.AdjustHeights_0000BBC1$BurstDirectCall.Pointer;
 			}
 
-			// Token: 0x0600BC97 RID: 48279 RVA: 0x0045CCC0 File Offset: 0x0045AEC0
+			// Token: 0x0600BCFD RID: 48381 RVA: 0x0045FD54 File Offset: 0x0045DF54
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static IntPtr GetFunctionPointer()
 			{
 				IntPtr intPtr = (IntPtr)0;
-				WorldBuilder.AdjustHeights_0000BB5B$BurstDirectCall.GetFunctionPointerDiscard(ref intPtr);
+				WorldBuilder.AdjustHeights_0000BBC1$BurstDirectCall.GetFunctionPointerDiscard(ref intPtr);
 				return intPtr;
 			}
 
-			// Token: 0x0600BC98 RID: 48280 RVA: 0x0045CCD8 File Offset: 0x0045AED8
+			// Token: 0x0600BCFE RID: 48382 RVA: 0x0045FD6C File Offset: 0x0045DF6C
 			public static void Constructor()
 			{
-				WorldBuilder.AdjustHeights_0000BB5B$BurstDirectCall.DeferredCompilation = BurstCompiler.CompileILPPMethod2(methodof(WorldBuilder.AdjustHeights(ref NativeArray<float>, float)).MethodHandle);
+				WorldBuilder.AdjustHeights_0000BBC1$BurstDirectCall.DeferredCompilation = BurstCompiler.CompileILPPMethod2(methodof(WorldBuilder.AdjustHeights(ref NativeArray<float>, float)).MethodHandle);
 			}
 
-			// Token: 0x0600BC99 RID: 48281 RVA: 0x000027FC File Offset: 0x000009FC
+			// Token: 0x0600BCFF RID: 48383 RVA: 0x000027FC File Offset: 0x000009FC
 			public static void Initialize()
 			{
 			}
 
-			// Token: 0x0600BC9A RID: 48282 RVA: 0x0045CCE9 File Offset: 0x0045AEE9
+			// Token: 0x0600BD00 RID: 48384 RVA: 0x0045FD7D File Offset: 0x0045DF7D
 			// Note: this type is marked as 'beforefieldinit'.
 			[PublicizedFrom(EAccessModifier.Private)]
-			static AdjustHeights_0000BB5B$BurstDirectCall()
+			static AdjustHeights_0000BBC1$BurstDirectCall()
 			{
-				WorldBuilder.AdjustHeights_0000BB5B$BurstDirectCall.Constructor();
+				WorldBuilder.AdjustHeights_0000BBC1$BurstDirectCall.Constructor();
 			}
 
-			// Token: 0x0600BC9B RID: 48283 RVA: 0x0045CCF0 File Offset: 0x0045AEF0
+			// Token: 0x0600BD01 RID: 48385 RVA: 0x0045FD84 File Offset: 0x0045DF84
 			public static void Invoke(ref NativeArray<float> _src, float _min)
 			{
 				if (BurstCompiler.IsEnabled)
 				{
-					IntPtr functionPointer = WorldBuilder.AdjustHeights_0000BB5B$BurstDirectCall.GetFunctionPointer();
+					IntPtr functionPointer = WorldBuilder.AdjustHeights_0000BBC1$BurstDirectCall.GetFunctionPointer();
 					if (functionPointer != 0)
 					{
 						calli(System.Void(Unity.Collections.NativeArray`1<System.Single>&,System.Single), ref _src, _min, functionPointer);
@@ -3773,11 +3772,11 @@ namespace WorldGenerationEngineFinal
 				WorldBuilder.AdjustHeights$BurstManaged(ref _src, _min);
 			}
 
-			// Token: 0x04008D2A RID: 36138
+			// Token: 0x04008D8C RID: 36236
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static IntPtr Pointer;
 
-			// Token: 0x04008D2B RID: 36139
+			// Token: 0x04008D8D RID: 36237
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static IntPtr DeferredCompilation;
 		}

@@ -1,17 +1,17 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x0200164D RID: 5709
+// Token: 0x02001652 RID: 5714
 public class vp_SimpleCrosshair : MonoBehaviour
 {
-	// Token: 0x0600B2E9 RID: 45801 RVA: 0x0042C5E7 File Offset: 0x0042A7E7
+	// Token: 0x0600B322 RID: 45858 RVA: 0x0042EDC7 File Offset: 0x0042CFC7
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Awake()
 	{
 		this.m_Player = global::UnityEngine.Object.FindAnyObjectByType<vp_FPPlayerEventHandler>();
 	}
 
-	// Token: 0x0600B2EA RID: 45802 RVA: 0x0042C5F4 File Offset: 0x0042A7F4
+	// Token: 0x0600B323 RID: 45859 RVA: 0x0042EDD4 File Offset: 0x0042CFD4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnEnable()
 	{
@@ -21,7 +21,7 @@ public class vp_SimpleCrosshair : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600B2EB RID: 45803 RVA: 0x0042C610 File Offset: 0x0042A810
+	// Token: 0x0600B324 RID: 45860 RVA: 0x0042EDF0 File Offset: 0x0042CFF0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnDisable()
 	{
@@ -31,7 +31,7 @@ public class vp_SimpleCrosshair : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600B2EC RID: 45804 RVA: 0x0042C62C File Offset: 0x0042A82C
+	// Token: 0x0600B325 RID: 45861 RVA: 0x0042EE0C File Offset: 0x0042D00C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnGUI()
 	{
@@ -52,9 +52,9 @@ public class vp_SimpleCrosshair : MonoBehaviour
 		GUI.color = Color.white;
 	}
 
-	// Token: 0x1700152C RID: 5420
-	// (get) Token: 0x0600B2ED RID: 45805 RVA: 0x0042C723 File Offset: 0x0042A923
-	// (set) Token: 0x0600B2EE RID: 45806 RVA: 0x0042C72B File Offset: 0x0042A92B
+	// Token: 0x17001532 RID: 5426
+	// (get) Token: 0x0600B326 RID: 45862 RVA: 0x0042EF03 File Offset: 0x0042D103
+	// (set) Token: 0x0600B327 RID: 45863 RVA: 0x0042EF0B File Offset: 0x0042D10B
 	public virtual Texture OnValue_Crosshair
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -69,16 +69,16 @@ public class vp_SimpleCrosshair : MonoBehaviour
 		}
 	}
 
-	// Token: 0x04008657 RID: 34391
+	// Token: 0x0400867B RID: 34427
 	public Texture m_ImageCrosshair;
 
-	// Token: 0x04008658 RID: 34392
+	// Token: 0x0400867C RID: 34428
 	public bool HideOnFirstPersonZoom = true;
 
-	// Token: 0x04008659 RID: 34393
+	// Token: 0x0400867D RID: 34429
 	public bool HideOnDeath = true;
 
-	// Token: 0x0400865A RID: 34394
+	// Token: 0x0400867E RID: 34430
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_FPPlayerEventHandler m_Player;

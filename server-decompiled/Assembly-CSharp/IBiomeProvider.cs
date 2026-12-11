@@ -1,46 +1,46 @@
 ﻿using System;
 using System.Collections;
 
-// Token: 0x02000C61 RID: 3169
+// Token: 0x02000C62 RID: 3170
 public interface IBiomeProvider
 {
-	// Token: 0x06005FD8 RID: 24536
+	// Token: 0x06005FF9 RID: 24569
 	IEnumerator InitData();
 
-	// Token: 0x06005FD9 RID: 24537
+	// Token: 0x06005FFA RID: 24570
 	void Init(int _seed, string _worldName, WorldBiomes _biomes, string _params1, string _params2);
 
-	// Token: 0x06005FDA RID: 24538
+	// Token: 0x06005FFB RID: 24571
 	int GetSubBiomeIdxAt(BiomeDefinition bd, int _x, int _y, int _z);
 
-	// Token: 0x06005FDB RID: 24539
+	// Token: 0x06005FFC RID: 24572
 	BiomeDefinition GetBiomeAt(int _x, int _z);
 
-	// Token: 0x06005FDC RID: 24540
+	// Token: 0x06005FFD RID: 24573
 	BiomeDefinition GetBiomeAt(int _x, int _z, out float _intensity);
 
-	// Token: 0x06005FDD RID: 24541 RVA: 0x000200DA File Offset: 0x0001E2DA
+	// Token: 0x06005FFE RID: 24574 RVA: 0x0001FF22 File Offset: 0x0001E122
 	BiomeDefinition GetBiomeOrSubAt(int x, int z)
 	{
 		return null;
 	}
 
-	// Token: 0x06005FDE RID: 24542
+	// Token: 0x06005FFF RID: 24575
 	float GetHumidityAt(int x, int z);
 
-	// Token: 0x06005FDF RID: 24543
+	// Token: 0x06006000 RID: 24576
 	float GetTemperatureAt(int x, int z);
 
-	// Token: 0x06005FE0 RID: 24544
+	// Token: 0x06006001 RID: 24577
 	float GetRadiationAt(int x, int z);
 
-	// Token: 0x06005FE1 RID: 24545
+	// Token: 0x06006002 RID: 24578
 	string GetWorldName();
 
-	// Token: 0x06005FE2 RID: 24546
+	// Token: 0x06006003 RID: 24579
 	BlockValue GetTopmostBlockValue(int xWorld, int zWorld);
 
-	// Token: 0x06005FE3 RID: 24547 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06006004 RID: 24580 RVA: 0x000027FC File Offset: 0x000009FC
 	void Cleanup()
 	{
 	}

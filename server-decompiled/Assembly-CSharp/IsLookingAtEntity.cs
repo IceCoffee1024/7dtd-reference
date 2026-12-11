@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Xml.Linq;
 
-// Token: 0x0200069E RID: 1694
+// Token: 0x0200069D RID: 1693
 public class IsLookingAtEntity : IsLookingAtBlock
 {
-	// Token: 0x060035A1 RID: 13729 RVA: 0x00162080 File Offset: 0x00160280
+	// Token: 0x060035B8 RID: 13752 RVA: 0x00162658 File Offset: 0x00160858
 	public override bool ParseXAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXAttribute(_attribute);
@@ -25,11 +25,11 @@ public class IsLookingAtEntity : IsLookingAtBlock
 		return flag;
 	}
 
-	// Token: 0x04002B64 RID: 11108
+	// Token: 0x04002B6E RID: 11118
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new FastTags<TagGroup.Global> tagsToCompare;
 
-	// Token: 0x04002B65 RID: 11109
+	// Token: 0x04002B6F RID: 11119
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new bool hasAllTags;
 }

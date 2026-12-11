@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceRequirements
 {
-	// Token: 0x02001997 RID: 6551
+	// Token: 0x020019A9 RID: 6569
 	[Preserve]
 	public class RequirementIsHomerunActive : BaseRequirement
 	{
-		// Token: 0x0600C99C RID: 51612 RVA: 0x004995F4 File Offset: 0x004977F4
+		// Token: 0x0600CA0C RID: 51724 RVA: 0x0049C8D0 File Offset: 0x0049AAD0
 		public override bool CanPerform(Entity target)
 		{
 			EntityPlayer entityPlayer = target as EntityPlayer;
@@ -23,7 +23,7 @@ namespace GameEvent.SequenceRequirements
 			return !flag;
 		}
 
-		// Token: 0x0600C99D RID: 51613 RVA: 0x0049962C File Offset: 0x0049782C
+		// Token: 0x0600CA0D RID: 51725 RVA: 0x0049C908 File Offset: 0x0049AB08
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseRequirement CloneChildSettings()
 		{

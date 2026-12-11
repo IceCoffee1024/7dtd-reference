@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x0200082A RID: 2090
+// Token: 0x0200082B RID: 2091
 [Preserve]
 public class NetPackagePickupBlock : NetPackage
 {
-	// Token: 0x06003D0F RID: 15631 RVA: 0x0018627E File Offset: 0x0018447E
+	// Token: 0x06003D2E RID: 15662 RVA: 0x00186B2A File Offset: 0x00184D2A
 	public NetPackagePickupBlock Setup(Vector3i _blockPos, BlockValue _blockValue, int _playerId, PersistentPlayerData _persistentPlayerData)
 	{
 		this.blockPos = _blockPos;
@@ -15,7 +15,7 @@ public class NetPackagePickupBlock : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003D10 RID: 15632 RVA: 0x001862AA File Offset: 0x001844AA
+	// Token: 0x06003D2F RID: 15663 RVA: 0x00186B56 File Offset: 0x00184D56
 	public override void read(PooledBinaryReader _br)
 	{
 		this.blockPos = StreamUtils.ReadVector3i(_br);
@@ -24,7 +24,7 @@ public class NetPackagePickupBlock : NetPackage
 		this.persistentPlayerId = PlatformUserIdentifierAbs.FromStream(_br, false, false);
 	}
 
-	// Token: 0x06003D11 RID: 15633 RVA: 0x001862E3 File Offset: 0x001844E3
+	// Token: 0x06003D30 RID: 15664 RVA: 0x00186B8F File Offset: 0x00184D8F
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -34,7 +34,7 @@ public class NetPackagePickupBlock : NetPackage
 		this.persistentPlayerId.ToStream(_bw, false);
 	}
 
-	// Token: 0x06003D12 RID: 15634 RVA: 0x00186324 File Offset: 0x00184524
+	// Token: 0x06003D31 RID: 15665 RVA: 0x00186BD0 File Offset: 0x00184DD0
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -57,19 +57,19 @@ public class NetPackagePickupBlock : NetPackage
 		_world.GetGameManager().PickupBlockClient(this.blockPos, this.blockValue, this.playerId);
 	}
 
-	// Token: 0x040031B9 RID: 12729
+	// Token: 0x040031CB RID: 12747
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i blockPos;
 
-	// Token: 0x040031BA RID: 12730
+	// Token: 0x040031CC RID: 12748
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BlockValue blockValue;
 
-	// Token: 0x040031BB RID: 12731
+	// Token: 0x040031CD RID: 12749
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int playerId;
 
-	// Token: 0x040031BC RID: 12732
+	// Token: 0x040031CE RID: 12750
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PlatformUserIdentifierAbs persistentPlayerId;
 }

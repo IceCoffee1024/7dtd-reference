@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using System.IO;
 
-// Token: 0x02000A7F RID: 2687
+// Token: 0x02000A81 RID: 2689
 public class DeletedSignStore
 {
 	// Token: 0x170008DB RID: 2267
-	// (get) Token: 0x060050C9 RID: 20681 RVA: 0x001F0453 File Offset: 0x001EE653
+	// (get) Token: 0x060050EC RID: 20716 RVA: 0x001F0F5B File Offset: 0x001EF15B
 	public bool Overflowed
 	{
 		get
@@ -16,7 +16,7 @@ public class DeletedSignStore
 	}
 
 	// Token: 0x170008DC RID: 2268
-	// (get) Token: 0x060050CA RID: 20682 RVA: 0x001F045B File Offset: 0x001EE65B
+	// (get) Token: 0x060050ED RID: 20717 RVA: 0x001F0F63 File Offset: 0x001EF163
 	public int Count
 	{
 		get
@@ -25,14 +25,14 @@ public class DeletedSignStore
 		}
 	}
 
-	// Token: 0x060050CB RID: 20683 RVA: 0x001F0468 File Offset: 0x001EE668
+	// Token: 0x060050EE RID: 20718 RVA: 0x001F0F70 File Offset: 0x001EF170
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string GetStorePath()
 	{
 		return GameIO.GetSaveGameDir() + "/deletedSigns.dat";
 	}
 
-	// Token: 0x060050CC RID: 20684 RVA: 0x001F0479 File Offset: 0x001EE679
+	// Token: 0x060050EF RID: 20719 RVA: 0x001F0F81 File Offset: 0x001EF181
 	public bool IsDeleted(GlobalSignId signId)
 	{
 		if (this.overflowed)
@@ -42,7 +42,7 @@ public class DeletedSignStore
 		return this.deletedSignIds.Contains(signId);
 	}
 
-	// Token: 0x060050CD RID: 20685 RVA: 0x001F049C File Offset: 0x001EE69C
+	// Token: 0x060050F0 RID: 20720 RVA: 0x001F0FA4 File Offset: 0x001EF1A4
 	public void Add(GlobalSignId signId)
 	{
 		if (this.overflowed)
@@ -62,7 +62,7 @@ public class DeletedSignStore
 		}
 	}
 
-	// Token: 0x060050CE RID: 20686 RVA: 0x001F050F File Offset: 0x001EE70F
+	// Token: 0x060050F1 RID: 20721 RVA: 0x001F1017 File Offset: 0x001EF217
 	public void Remove(GlobalSignId signId)
 	{
 		if (this.deletedSignIds.Remove(signId))
@@ -71,7 +71,7 @@ public class DeletedSignStore
 		}
 	}
 
-	// Token: 0x060050CF RID: 20687 RVA: 0x001F0528 File Offset: 0x001EE728
+	// Token: 0x060050F2 RID: 20722 RVA: 0x001F1030 File Offset: 0x001EF230
 	public void PruneExistingSigns(SignDataManager manager)
 	{
 		List<GlobalSignId> list = null;
@@ -99,7 +99,7 @@ public class DeletedSignStore
 		}
 	}
 
-	// Token: 0x060050D0 RID: 20688 RVA: 0x001F05F8 File Offset: 0x001EE7F8
+	// Token: 0x060050F3 RID: 20723 RVA: 0x001F1100 File Offset: 0x001EF300
 	public void Load()
 	{
 		this.deletedSignIds.Clear();
@@ -122,7 +122,7 @@ public class DeletedSignStore
 		}
 	}
 
-	// Token: 0x060050D1 RID: 20689 RVA: 0x001F0683 File Offset: 0x001EE883
+	// Token: 0x060050F4 RID: 20724 RVA: 0x001F118B File Offset: 0x001EF38B
 	public void Update()
 	{
 		this.CheckCompletedWrite();
@@ -132,7 +132,7 @@ public class DeletedSignStore
 		}
 	}
 
-	// Token: 0x060050D2 RID: 20690 RVA: 0x001F06A2 File Offset: 0x001EE8A2
+	// Token: 0x060050F5 RID: 20725 RVA: 0x001F11AA File Offset: 0x001EF3AA
 	public void Flush()
 	{
 		if (this.writeTask != null)
@@ -147,7 +147,7 @@ public class DeletedSignStore
 		}
 	}
 
-	// Token: 0x060050D3 RID: 20691 RVA: 0x001F06D8 File Offset: 0x001EE8D8
+	// Token: 0x060050F6 RID: 20726 RVA: 0x001F11E0 File Offset: 0x001EF3E0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CheckCompletedWrite()
 	{
@@ -162,7 +162,7 @@ public class DeletedSignStore
 		}
 	}
 
-	// Token: 0x060050D4 RID: 20692 RVA: 0x001F0718 File Offset: 0x001EE918
+	// Token: 0x060050F7 RID: 20727 RVA: 0x001F1220 File Offset: 0x001EF420
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BeginWrite(bool waitForCompletion)
 	{
@@ -189,7 +189,7 @@ public class DeletedSignStore
 		}, pooledExpandableMemoryStream, null, true);
 	}
 
-	// Token: 0x060050D5 RID: 20693 RVA: 0x001F07A8 File Offset: 0x001EE9A8
+	// Token: 0x060050F8 RID: 20728 RVA: 0x001F12B0 File Offset: 0x001EF4B0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BuildImage(PooledExpandableMemoryStream image)
 	{
@@ -205,7 +205,7 @@ public class DeletedSignStore
 		SignStoreIO.FinalizeImage(image, 1313297220U, 1, this.deletedSignIds.Count, this.overflowed ? 1 : 0);
 	}
 
-	// Token: 0x060050D6 RID: 20694 RVA: 0x001F0850 File Offset: 0x001EEA50
+	// Token: 0x060050F9 RID: 20729 RVA: 0x001F1358 File Offset: 0x001EF558
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void WriteImage(PooledExpandableMemoryStream image)
 	{
@@ -223,7 +223,7 @@ public class DeletedSignStore
 		}
 	}
 
-	// Token: 0x060050D7 RID: 20695 RVA: 0x001F08A8 File Offset: 0x001EEAA8
+	// Token: 0x060050FA RID: 20730 RVA: 0x001F13B0 File Offset: 0x001EF5B0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool TryReadFile(string path)
 	{
@@ -241,7 +241,7 @@ public class DeletedSignStore
 		return true;
 	}
 
-	// Token: 0x060050D8 RID: 20696 RVA: 0x001F08E8 File Offset: 0x001EEAE8
+	// Token: 0x060050FB RID: 20731 RVA: 0x001F13F0 File Offset: 0x001EF5F0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool TryParseImage(string path, byte[] image)
 	{
@@ -292,48 +292,48 @@ public class DeletedSignStore
 		return true;
 	}
 
-	// Token: 0x04003E50 RID: 15952
+	// Token: 0x04003E64 RID: 15972
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const uint kMagic = 1313297220U;
 
-	// Token: 0x04003E51 RID: 15953
+	// Token: 0x04003E65 RID: 15973
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const byte kFlagOverflowed = 1;
 
-	// Token: 0x04003E52 RID: 15954
+	// Token: 0x04003E66 RID: 15974
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string cLogTag = "[DeletedSignStore]";
 
-	// Token: 0x04003E53 RID: 15955
+	// Token: 0x04003E67 RID: 15975
 	public const int CurrentVersion = 1;
 
-	// Token: 0x04003E54 RID: 15956
+	// Token: 0x04003E68 RID: 15976
 	public const int MinReadableVersion = 1;
 
-	// Token: 0x04003E55 RID: 15957
+	// Token: 0x04003E69 RID: 15977
 	public const int cMaxDeletedSigns = 10000;
 
-	// Token: 0x04003E56 RID: 15958
+	// Token: 0x04003E6A RID: 15978
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string cFileName = "deletedSigns.dat";
 
-	// Token: 0x04003E57 RID: 15959
+	// Token: 0x04003E6B RID: 15979
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string cBackupExt = ".bak";
 
-	// Token: 0x04003E58 RID: 15960
+	// Token: 0x04003E6C RID: 15980
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly HashSet<GlobalSignId> deletedSignIds = new HashSet<GlobalSignId>();
 
-	// Token: 0x04003E59 RID: 15961
+	// Token: 0x04003E6D RID: 15981
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool overflowed;
 
-	// Token: 0x04003E5A RID: 15962
+	// Token: 0x04003E6E RID: 15982
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool dirty;
 
-	// Token: 0x04003E5B RID: 15963
+	// Token: 0x04003E6F RID: 15983
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ThreadManager.TaskInfo writeTask;
 }

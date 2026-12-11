@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F15 RID: 3861
+// Token: 0x02000F17 RID: 3863
 [Preserve]
 public class XUiC_CombineWindowGroup : XUiController
 {
-	// Token: 0x06007865 RID: 30821 RVA: 0x002D9DC1 File Offset: 0x002D7FC1
+	// Token: 0x0600788A RID: 30858 RVA: 0x002DB49D File Offset: 0x002D969D
 	public override void Init()
 	{
 		base.Init();
@@ -17,7 +17,7 @@ public class XUiC_CombineWindowGroup : XUiController
 		this.AlwaysUpdate = true;
 	}
 
-	// Token: 0x06007866 RID: 30822 RVA: 0x002D9DF0 File Offset: 0x002D7FF0
+	// Token: 0x0600788B RID: 30859 RVA: 0x002DB4CC File Offset: 0x002D96CC
 	public void SetTileEntity(TEFeatureCombine _teCombine)
 	{
 		this.te = _teCombine;
@@ -27,7 +27,7 @@ public class XUiC_CombineWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06007867 RID: 30823 RVA: 0x002D9E10 File Offset: 0x002D8010
+	// Token: 0x0600788C RID: 30860 RVA: 0x002DB4EC File Offset: 0x002D96EC
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -55,7 +55,7 @@ public class XUiC_CombineWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x06007868 RID: 30824 RVA: 0x002D9EF0 File Offset: 0x002D80F0
+	// Token: 0x0600788D RID: 30861 RVA: 0x002DB5CC File Offset: 0x002D97CC
 	public override void OnOpen()
 	{
 		if (base.ViewComponent != null && !base.ViewComponent.IsVisible)
@@ -77,7 +77,7 @@ public class XUiC_CombineWindowGroup : XUiController
 		this.xui.CalloutWindow.EnableCallouts(XUiC_GamepadCalloutWindow.CalloutType.MenuShortcuts, 0f);
 	}
 
-	// Token: 0x06007869 RID: 30825 RVA: 0x002D9FB0 File Offset: 0x002D81B0
+	// Token: 0x0600788E RID: 30862 RVA: 0x002DB68C File Offset: 0x002D988C
 	public override void OnClose()
 	{
 		this.wasReleased = false;
@@ -89,23 +89,23 @@ public class XUiC_CombineWindowGroup : XUiController
 		this.xui.CalloutWindow.ClearCallouts(XUiC_GamepadCalloutWindow.CalloutType.MenuShortcuts);
 	}
 
-	// Token: 0x0400594A RID: 22858
+	// Token: 0x0400595F RID: 22879
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_WindowNonPagingHeader nonPagingHeaderWindow;
 
-	// Token: 0x0400594B RID: 22859
+	// Token: 0x04005960 RID: 22880
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_CombineGrid combineGrid;
 
-	// Token: 0x0400594C RID: 22860
+	// Token: 0x04005961 RID: 22881
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TEFeatureCombine te;
 
-	// Token: 0x0400594D RID: 22861
+	// Token: 0x04005962 RID: 22882
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool activeKeyDown;
 
-	// Token: 0x0400594E RID: 22862
+	// Token: 0x04005963 RID: 22883
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool wasReleased;
 }

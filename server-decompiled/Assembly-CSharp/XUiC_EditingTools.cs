@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E1F RID: 3615
+// Token: 0x02000E21 RID: 3617
 [Preserve]
 public class XUiC_EditingTools : XUiController
 {
-	// Token: 0x06006E0E RID: 28174 RVA: 0x002AF4C0 File Offset: 0x002AD6C0
+	// Token: 0x06006E33 RID: 28211 RVA: 0x002B0A5C File Offset: 0x002AEC5C
 	[XuiBindEvent("WindowSelected", "parentSelector")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void onWindowSelected(XUiC_WindowSelector _sender, string _windowId)
@@ -31,30 +31,30 @@ public class XUiC_EditingTools : XUiController
 		}
 	}
 
-	// Token: 0x06006E0F RID: 28175 RVA: 0x002AF53D File Offset: 0x002AD73D
+	// Token: 0x06006E34 RID: 28212 RVA: 0x002B0AD9 File Offset: 0x002AECD9
 	public override void Init()
 	{
 		base.Init();
 		XUiC_EditingTools.ID = base.WindowGroup.Id;
 	}
 
-	// Token: 0x06006E10 RID: 28176 RVA: 0x002AF555 File Offset: 0x002AD755
+	// Token: 0x06006E35 RID: 28213 RVA: 0x002B0AF1 File Offset: 0x002AECF1
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
 		base.RefreshBindings();
 	}
 
-	// Token: 0x06006E11 RID: 28177 RVA: 0x002AF564 File Offset: 0x002AD764
+	// Token: 0x06006E36 RID: 28214 RVA: 0x002B0B00 File Offset: 0x002AED00
 	public void SetWindow(string _windowName)
 	{
 		this.parentSelector.SetSelected(_windowName);
 	}
 
-	// Token: 0x04005405 RID: 21509
+	// Token: 0x0400541A RID: 21530
 	public static string ID = "";
 
-	// Token: 0x04005406 RID: 21510
+	// Token: 0x0400541B RID: 21531
 	[XuiBindComponent(true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_WindowSelector parentSelector;

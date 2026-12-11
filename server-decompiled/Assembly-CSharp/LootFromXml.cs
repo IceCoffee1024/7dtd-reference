@@ -5,10 +5,10 @@ using System.Globalization;
 using System.Xml;
 using System.Xml.Linq;
 
-// Token: 0x02000D2F RID: 3375
+// Token: 0x02000D30 RID: 3376
 public class LootFromXml
 {
-	// Token: 0x06006653 RID: 26195 RVA: 0x00285E68 File Offset: 0x00284068
+	// Token: 0x06006674 RID: 26228 RVA: 0x002871E0 File Offset: 0x002853E0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseItemList(string _containerId, IEnumerable<XElement> _childNodes, List<LootContainer.LootEntry> _itemList, int _minQualityBase, int _maxQualityBase)
 	{
@@ -117,7 +117,7 @@ public class LootFromXml
 		}
 	}
 
-	// Token: 0x06006654 RID: 26196 RVA: 0x002862E0 File Offset: 0x002844E0
+	// Token: 0x06006675 RID: 26229 RVA: 0x00287658 File Offset: 0x00285858
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static BaseLootEntryRequirement ParseLootEntryRequirement(XElement e)
 	{
@@ -140,7 +140,7 @@ public class LootFromXml
 		throw new Exception("Loot Entry Requirement must have a class!");
 	}
 
-	// Token: 0x06006655 RID: 26197 RVA: 0x0028636C File Offset: 0x0028456C
+	// Token: 0x06006676 RID: 26230 RVA: 0x002876E4 File Offset: 0x002858E4
 	public static IEnumerator LoadLootContainers(XmlFile _xmlFile)
 	{
 		XElement root = _xmlFile.XmlDoc.Root;
@@ -179,7 +179,7 @@ public class LootFromXml
 		yield break;
 	}
 
-	// Token: 0x06006656 RID: 26198 RVA: 0x0028637C File Offset: 0x0028457C
+	// Token: 0x06006677 RID: 26231 RVA: 0x002876F4 File Offset: 0x002858F4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void LoadLootSetting(XElement _rootNode)
 	{
@@ -228,7 +228,7 @@ public class LootFromXml
 		}
 	}
 
-	// Token: 0x06006657 RID: 26199 RVA: 0x002864FC File Offset: 0x002846FC
+	// Token: 0x06006678 RID: 26232 RVA: 0x00287874 File Offset: 0x00285A74
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void LoadLootQualityTemplate(XElement _rootNode)
 	{
@@ -292,7 +292,7 @@ public class LootFromXml
 		}
 	}
 
-	// Token: 0x06006658 RID: 26200 RVA: 0x0028684C File Offset: 0x00284A4C
+	// Token: 0x06006679 RID: 26233 RVA: 0x00287BC4 File Offset: 0x00285DC4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void LoadLootProbabilityTemplate(XElement _rootNode)
 	{
@@ -339,7 +339,7 @@ public class LootFromXml
 		}
 	}
 
-	// Token: 0x06006659 RID: 26201 RVA: 0x00286A94 File Offset: 0x00284C94
+	// Token: 0x0600667A RID: 26234 RVA: 0x00287E0C File Offset: 0x0028600C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void LoadLootGroup(XElement _elementGroup)
 	{
@@ -407,7 +407,7 @@ public class LootFromXml
 		LootContainer.lootGroups[lootGroup.name] = lootGroup;
 	}
 
-	// Token: 0x0600665A RID: 26202 RVA: 0x00286D2C File Offset: 0x00284F2C
+	// Token: 0x0600667B RID: 26235 RVA: 0x002880A4 File Offset: 0x002862A4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void LoadLootContainer(XElement _elementContainer)
 	{
@@ -501,7 +501,7 @@ public class LootFromXml
 			}
 			else
 			{
-				Log.Error("LootContainer {0} uses an unknown loot_quality_template \"{1}\"", new object[] { attribute, attribute3 });
+				Log.Error(string.Concat(new string[] { "LootContainer ", attribute, " uses an unknown loot_quality_template \"", attribute3, "\"" }));
 			}
 		}
 		else

@@ -1,25 +1,25 @@
 ﻿using System;
 using System.IO;
 
-// Token: 0x02000BA5 RID: 2981
+// Token: 0x02000BA6 RID: 2982
 public abstract class RegionFile
 {
 	// Token: 0x17000992 RID: 2450
-	// (get) Token: 0x0600599F RID: 22943 RVA: 0x00228230 File Offset: 0x00226430
-	// (set) Token: 0x060059A0 RID: 22944 RVA: 0x00228238 File Offset: 0x00226438
+	// (get) Token: 0x060059BF RID: 22975 RVA: 0x0022950C File Offset: 0x0022770C
+	// (set) Token: 0x060059C0 RID: 22976 RVA: 0x00229514 File Offset: 0x00227714
 	public long Length
 	{
 		get; [PublicizedFrom(EAccessModifier.Protected)]
 		set;
 	}
 
-	// Token: 0x060059A1 RID: 22945 RVA: 0x00228241 File Offset: 0x00226441
+	// Token: 0x060059C1 RID: 22977 RVA: 0x0022951D File Offset: 0x0022771D
 	public static string ConstructFullFilePath(string dir, int rX, int rZ, string ext)
 	{
 		return string.Format("{0}/r.{1}.{2}.{3}", new object[] { dir, rX, rZ, ext });
 	}
 
-	// Token: 0x060059A2 RID: 22946 RVA: 0x0022826D File Offset: 0x0022646D
+	// Token: 0x060059C2 RID: 22978 RVA: 0x00229549 File Offset: 0x00227749
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public RegionFile(string fullFilePath, int rX, int rZ)
 	{
@@ -28,12 +28,12 @@ public abstract class RegionFile
 		this.fullFilePath = fullFilePath;
 	}
 
-	// Token: 0x060059A3 RID: 22947 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060059C3 RID: 22979 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void Close()
 	{
 	}
 
-	// Token: 0x060059A4 RID: 22948 RVA: 0x0022829A File Offset: 0x0022649A
+	// Token: 0x060059C4 RID: 22980 RVA: 0x00229576 File Offset: 0x00227776
 	public void GetPositionAndPath(out int regionX, out int regionZ, out string fullFilePath)
 	{
 		regionX = this.regionX;
@@ -41,37 +41,37 @@ public abstract class RegionFile
 		fullFilePath = this.fullFilePath;
 	}
 
-	// Token: 0x060059A5 RID: 22949
+	// Token: 0x060059C5 RID: 22981
 	public abstract void SaveHeaderData();
 
-	// Token: 0x060059A6 RID: 22950
+	// Token: 0x060059C6 RID: 22982
 	public abstract void GetTimestampInfo(int cX, int cZ, out uint timeStamp);
 
-	// Token: 0x060059A7 RID: 22951
+	// Token: 0x060059C7 RID: 22983
 	public abstract void SetTimestampInfo(int cX, int cZ, uint timeStamp);
 
-	// Token: 0x060059A8 RID: 22952
+	// Token: 0x060059C8 RID: 22984
 	public abstract bool HasChunk(int _cX, int _cZ);
 
-	// Token: 0x060059A9 RID: 22953
+	// Token: 0x060059C9 RID: 22985
 	public abstract int GetChunkByteCount(int _cX, int _cZ);
 
-	// Token: 0x060059AA RID: 22954
+	// Token: 0x060059CA RID: 22986
 	public abstract void ReadData(int cX, int cZ, Stream _targetStream);
 
-	// Token: 0x060059AB RID: 22955
+	// Token: 0x060059CB RID: 22987
 	public abstract void WriteData(int _cX, int _cZ, int _dataLength, byte _compression, byte[] _data, bool _saveHeaderToFile);
 
-	// Token: 0x060059AC RID: 22956
+	// Token: 0x060059CC RID: 22988
 	public abstract void RemoveChunk(int cX, int cZ);
 
-	// Token: 0x060059AD RID: 22957
+	// Token: 0x060059CD RID: 22989
 	public abstract void OptimizeLayout();
 
-	// Token: 0x060059AE RID: 22958
+	// Token: 0x060059CE RID: 22990
 	public abstract int ChunkCount();
 
-	// Token: 0x060059AF RID: 22959 RVA: 0x002282B4 File Offset: 0x002264B4
+	// Token: 0x060059CF RID: 22991 RVA: 0x00229590 File Offset: 0x00227790
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static short ToShort(short byte1, short byte2)
 	{
@@ -88,7 +88,7 @@ public abstract class RegionFile
 		return num2;
 	}
 
-	// Token: 0x060059B0 RID: 22960 RVA: 0x002282E8 File Offset: 0x002264E8
+	// Token: 0x060059D0 RID: 22992 RVA: 0x002295C4 File Offset: 0x002277C4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static void FromShort(short number, out byte byte1, out byte byte2)
 	{
@@ -96,19 +96,19 @@ public abstract class RegionFile
 		byte1 = (byte)(number & 255);
 	}
 
-	// Token: 0x040045CE RID: 17870
+	// Token: 0x040045DF RID: 17887
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public readonly byte[] tempReadBuffer = new byte[4096];
 
-	// Token: 0x040045CF RID: 17871
+	// Token: 0x040045E0 RID: 17888
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public readonly string fullFilePath;
 
-	// Token: 0x040045D0 RID: 17872
+	// Token: 0x040045E1 RID: 17889
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public readonly int regionX;
 
-	// Token: 0x040045D1 RID: 17873
+	// Token: 0x040045E2 RID: 17890
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public readonly int regionZ;
 }

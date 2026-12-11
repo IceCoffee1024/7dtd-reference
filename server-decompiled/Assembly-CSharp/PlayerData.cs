@@ -2,11 +2,11 @@
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000901 RID: 2305
+// Token: 0x02000902 RID: 2306
 [Preserve]
 public class PlayerData
 {
-	// Token: 0x06004210 RID: 16912 RVA: 0x0019EE78 File Offset: 0x0019D078
+	// Token: 0x0600422F RID: 16943 RVA: 0x0019F774 File Offset: 0x0019D974
 	public PlayerData(PlatformUserIdentifierAbs _primaryId, PlatformUserIdentifierAbs _nativeId, AuthoredText _playerName, EPlayGroup _playGroup)
 	{
 		this.PrimaryId = _primaryId;
@@ -17,7 +17,7 @@ public class PlayerData
 		this.PlatformData.NativeId = _nativeId;
 	}
 
-	// Token: 0x06004211 RID: 16913 RVA: 0x0019EEB8 File Offset: 0x0019D0B8
+	// Token: 0x06004230 RID: 16944 RVA: 0x0019F7B4 File Offset: 0x0019D9B4
 	public static PlayerData Read(PooledBinaryReader _reader)
 	{
 		PlatformUserIdentifierAbs platformUserIdentifierAbs = PlatformUserIdentifierAbs.FromStream(_reader, false, false);
@@ -28,7 +28,7 @@ public class PlayerData
 		return new PlayerData(platformUserIdentifierAbs, platformUserIdentifierAbs2, authoredText, eplayGroup);
 	}
 
-	// Token: 0x06004212 RID: 16914 RVA: 0x0019EEF3 File Offset: 0x0019D0F3
+	// Token: 0x06004231 RID: 16945 RVA: 0x0019F7EF File Offset: 0x0019D9EF
 	public void Write(PooledBinaryWriter _writer)
 	{
 		this.PrimaryId.ToStream(_writer, false);
@@ -37,18 +37,18 @@ public class PlayerData
 		_writer.Write((byte)this.PlayGroup);
 	}
 
-	// Token: 0x040035D3 RID: 13779
+	// Token: 0x040035E5 RID: 13797
 	public readonly IPlatformUserData PlatformData;
 
-	// Token: 0x040035D4 RID: 13780
+	// Token: 0x040035E6 RID: 13798
 	public readonly PlatformUserIdentifierAbs PrimaryId;
 
-	// Token: 0x040035D5 RID: 13781
+	// Token: 0x040035E7 RID: 13799
 	public readonly PlatformUserIdentifierAbs NativeId;
 
-	// Token: 0x040035D6 RID: 13782
+	// Token: 0x040035E8 RID: 13800
 	public readonly EPlayGroup PlayGroup;
 
-	// Token: 0x040035D7 RID: 13783
+	// Token: 0x040035E9 RID: 13801
 	public readonly AuthoredText PlayerName;
 }

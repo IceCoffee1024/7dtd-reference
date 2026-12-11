@@ -7,8 +7,8 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockActivateSingle : Block
 {
-	// Token: 0x17000078 RID: 120
-	// (get) Token: 0x0600071D RID: 1821 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000077 RID: 119
+	// (get) Token: 0x06000722 RID: 1826 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowBlockTriggers
 	{
 		get
@@ -17,7 +17,7 @@ public class BlockActivateSingle : Block
 		}
 	}
 
-	// Token: 0x0600071F RID: 1823 RVA: 0x00033738 File Offset: 0x00031938
+	// Token: 0x06000724 RID: 1828 RVA: 0x000336D0 File Offset: 0x000318D0
 	public override void Init()
 	{
 		base.Init();
@@ -27,41 +27,41 @@ public class BlockActivateSingle : Block
 		base.Properties.ParseString(BlockActivateSingle.PropActivatedAnimState, ref this.AnimActivatedState);
 	}
 
-	// Token: 0x06000720 RID: 1824 RVA: 0x000337A3 File Offset: 0x000319A3
+	// Token: 0x06000725 RID: 1829 RVA: 0x0003373B File Offset: 0x0003193B
 	public override void LateInit()
 	{
 		base.LateInit();
 	}
 
-	// Token: 0x06000721 RID: 1825 RVA: 0x000337AB File Offset: 0x000319AB
+	// Token: 0x06000726 RID: 1830 RVA: 0x00033743 File Offset: 0x00031943
 	public override void OnBlockValueChanged(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _oldBlockValue, BlockValue _newBlockValue)
 	{
 		base.OnBlockValueChanged(_world, _chunk, _blockPos, _oldBlockValue, _newBlockValue);
 		this.Refresh(_world, _chunk, _blockPos, _newBlockValue);
 	}
 
-	// Token: 0x06000722 RID: 1826 RVA: 0x000337C5 File Offset: 0x000319C5
+	// Token: 0x06000727 RID: 1831 RVA: 0x0003375D File Offset: 0x0003195D
 	public override void OnBlockEntityTransformAfterActivated(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, BlockEntityData _ebcd)
 	{
 		base.OnBlockEntityTransformAfterActivated(_world, _blockPos, _blockValue, _ebcd);
 		this.Refresh(_world, null, _blockPos, _blockValue);
 	}
 
-	// Token: 0x06000723 RID: 1827 RVA: 0x000337DC File Offset: 0x000319DC
+	// Token: 0x06000728 RID: 1832 RVA: 0x00033774 File Offset: 0x00031974
 	public override void OnBlockRemoved(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		BlockUtilityNavIcon.RemoveNavObject(_blockPos);
 		base.OnBlockRemoved(_world, _chunk, _blockPos, _blockValue);
 	}
 
-	// Token: 0x06000724 RID: 1828 RVA: 0x000337EF File Offset: 0x000319EF
+	// Token: 0x06000729 RID: 1833 RVA: 0x00033787 File Offset: 0x00031987
 	public override void OnBlockUnloaded(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		BlockUtilityNavIcon.RemoveNavObject(_blockPos);
 		base.OnBlockUnloaded(_world, _blockPos, _blockValue);
 	}
 
-	// Token: 0x06000725 RID: 1829 RVA: 0x00033800 File Offset: 0x00031A00
+	// Token: 0x0600072A RID: 1834 RVA: 0x00033798 File Offset: 0x00031998
 	public override string GetActivationText(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		if (!_world.IsEditor() && (_blockValue.meta & 2) != 0)
@@ -74,7 +74,7 @@ public class BlockActivateSingle : Block
 		return string.Format(Localization.Get("questBlockActivate", false, null), text, localizedBlockName);
 	}
 
-	// Token: 0x06000726 RID: 1830 RVA: 0x0003387A File Offset: 0x00031A7A
+	// Token: 0x0600072B RID: 1835 RVA: 0x00033812 File Offset: 0x00031A12
 	public override void OnBlockAdded(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue, PlatformUserIdentifierAbs _addedByPlayer)
 	{
 		base.OnBlockAdded(_world, _chunk, _blockPos, _blockValue, _addedByPlayer);
@@ -82,7 +82,7 @@ public class BlockActivateSingle : Block
 		this.Refresh(_world, _chunk, _blockPos, _blockValue);
 	}
 
-	// Token: 0x06000727 RID: 1831 RVA: 0x000338A4 File Offset: 0x00031AA4
+	// Token: 0x0600072C RID: 1836 RVA: 0x0003383C File Offset: 0x00031A3C
 	public override bool OnBlockActivated(string _commandName, WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, EntityPlayerLocal _player)
 	{
 		if (!_world.IsEditor())
@@ -120,13 +120,13 @@ public class BlockActivateSingle : Block
 		return false;
 	}
 
-	// Token: 0x06000728 RID: 1832 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x0600072D RID: 1837 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool HasBlockActivationCommands(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		return true;
 	}
 
-	// Token: 0x06000729 RID: 1833 RVA: 0x000339A8 File Offset: 0x00031BA8
+	// Token: 0x0600072E RID: 1838 RVA: 0x00033940 File Offset: 0x00031B40
 	public override BlockActivationCommand[] GetBlockActivationCommands(WorldBase _world, BlockValue _blockValue, Vector3i _blockPos, EntityAlive _entityFocusing)
 	{
 		((Chunk)_world.ChunkCache.GetChunkSync(World.toChunkXZ(_blockPos.x), _blockPos.y, World.toChunkXZ(_blockPos.z))).GetBlockTrigger(World.toBlock(_blockPos));
@@ -135,7 +135,7 @@ public class BlockActivateSingle : Block
 		return this.cmds;
 	}
 
-	// Token: 0x0600072A RID: 1834 RVA: 0x00033A34 File Offset: 0x00031C34
+	// Token: 0x0600072F RID: 1839 RVA: 0x000339CC File Offset: 0x00031BCC
 	public override void Refresh(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue)
 	{
 		base.Refresh(_world, _chunk, _blockPos, _blockValue);
@@ -172,7 +172,7 @@ public class BlockActivateSingle : Block
 		this.updateAnimState(blockEntity, flag);
 	}
 
-	// Token: 0x0600072B RID: 1835 RVA: 0x00033AE0 File Offset: 0x00031CE0
+	// Token: 0x06000730 RID: 1840 RVA: 0x00033A78 File Offset: 0x00031C78
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateAnimState(BlockEntityData _ebcd, bool _bOpen)
 	{
@@ -191,7 +191,7 @@ public class BlockActivateSingle : Block
 		}
 	}
 
-	// Token: 0x0600072C RID: 1836 RVA: 0x00033B5C File Offset: 0x00031D5C
+	// Token: 0x06000731 RID: 1841 RVA: 0x00033AF4 File Offset: 0x00031CF4
 	public override void ForceAnimationState(BlockValue _blockValue, BlockEntityData _ebcd)
 	{
 		if (this.AnimActivatedState == "" || this.AnimActivatedBool == "")
@@ -217,26 +217,26 @@ public class BlockActivateSingle : Block
 		}
 	}
 
-	// Token: 0x04000869 RID: 2153
+	// Token: 0x0400086B RID: 2155
 	public const int cMetaOn = 2;
 
-	// Token: 0x0400086A RID: 2154
+	// Token: 0x0400086C RID: 2156
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string activateSound;
 
-	// Token: 0x0400086B RID: 2155
+	// Token: 0x0400086D RID: 2157
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string AnimActivatedBool = "";
 
-	// Token: 0x0400086C RID: 2156
+	// Token: 0x0400086E RID: 2158
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string AnimActivatedTrigger = "";
 
-	// Token: 0x0400086D RID: 2157
+	// Token: 0x0400086F RID: 2159
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string AnimActivatedState = "";
 
-	// Token: 0x0400086E RID: 2158
+	// Token: 0x04000870 RID: 2160
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new BlockActivationCommand[] cmds = new BlockActivationCommand[]
 	{
@@ -244,19 +244,19 @@ public class BlockActivateSingle : Block
 		new BlockActivationCommand("trigger", "wrench", true, false, null)
 	};
 
-	// Token: 0x0400086F RID: 2159
+	// Token: 0x04000871 RID: 2161
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static string PropActivateSound = "ActivateSound";
 
-	// Token: 0x04000870 RID: 2160
+	// Token: 0x04000872 RID: 2162
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static string PropActivatedAnimBool = "ActivatedAnimBool";
 
-	// Token: 0x04000871 RID: 2161
+	// Token: 0x04000873 RID: 2163
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static string PropActivatedAnimTrigger = "ActivatedAnimTrigger";
 
-	// Token: 0x04000872 RID: 2162
+	// Token: 0x04000874 RID: 2164
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static string PropActivatedAnimState = "ActivatedAnimState";
 }

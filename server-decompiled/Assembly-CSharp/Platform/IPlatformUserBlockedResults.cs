@@ -2,17 +2,17 @@
 
 namespace Platform
 {
-	// Token: 0x02001C13 RID: 7187
+	// Token: 0x02001C25 RID: 7205
 	public interface IPlatformUserBlockedResults
 	{
-		// Token: 0x17001B11 RID: 6929
-		// (get) Token: 0x0600D5F5 RID: 54773
+		// Token: 0x17001B27 RID: 6951
+		// (get) Token: 0x0600D667 RID: 54887
 		IPlatformUser User { get; }
 
-		// Token: 0x0600D5F6 RID: 54774
+		// Token: 0x0600D668 RID: 54888
 		void Block(EBlockType blockType);
 
-		// Token: 0x0600D5F7 RID: 54775 RVA: 0x004CFE64 File Offset: 0x004CE064
+		// Token: 0x0600D669 RID: 54889 RVA: 0x004D32E0 File Offset: 0x004D14E0
 		void BlockAll()
 		{
 			foreach (EBlockType eblockType in EnumUtils.Values<EBlockType>())
@@ -21,7 +21,7 @@ namespace Platform
 			}
 		}
 
-		// Token: 0x0600D5F8 RID: 54776
+		// Token: 0x0600D66A RID: 54890
 		void Error();
 	}
 }

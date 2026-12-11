@@ -3,11 +3,11 @@ using System.Globalization;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000DEA RID: 3562
+// Token: 0x02000DEB RID: 3563
 [Preserve]
 public class XUiC_ServerBrowserGameOptionInputSimple : XUiController
 {
-	// Token: 0x06006C4D RID: 27725 RVA: 0x002A7754 File Offset: 0x002A5954
+	// Token: 0x06006C6F RID: 27759 RVA: 0x002A8C48 File Offset: 0x002A6E48
 	public override void Init()
 	{
 		base.Init();
@@ -19,7 +19,7 @@ public class XUiC_ServerBrowserGameOptionInputSimple : XUiController
 		this.comparisonLabel = (XUiV_Label)childById.ViewComponent;
 	}
 
-	// Token: 0x06006C4E RID: 27726 RVA: 0x002A77DC File Offset: 0x002A59DC
+	// Token: 0x06006C70 RID: 27760 RVA: 0x002A8CD0 File Offset: 0x002A6ED0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ComparisonLabel_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -56,7 +56,7 @@ public class XUiC_ServerBrowserGameOptionInputSimple : XUiController
 		onValueChanged(this);
 	}
 
-	// Token: 0x06006C4F RID: 27727 RVA: 0x002A7874 File Offset: 0x002A5A74
+	// Token: 0x06006C71 RID: 27761 RVA: 0x002A8D68 File Offset: 0x002A6F68
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ControlText_OnChangeHandler(XUiController _sender, string _text, bool _changeFromCode)
 	{
@@ -68,7 +68,7 @@ public class XUiC_ServerBrowserGameOptionInputSimple : XUiController
 		onValueChanged(this);
 	}
 
-	// Token: 0x06006C50 RID: 27728 RVA: 0x002A7888 File Offset: 0x002A5A88
+	// Token: 0x06006C72 RID: 27762 RVA: 0x002A8D7C File Offset: 0x002A6F7C
 	public XUiC_ServersList.UiServerFilter GetFilter()
 	{
 		string text = this.gameInfoInt.ToStringCached<GameInfoInt>();
@@ -114,38 +114,38 @@ public class XUiC_ServerBrowserGameOptionInputSimple : XUiController
 		return new XUiC_ServersList.UiServerFilter(text, XUiC_ServersList.EnumServerLists.Regular, func, eserverFilterType, num, num2, false, null);
 	}
 
-	// Token: 0x040052E7 RID: 21223
+	// Token: 0x040052FA RID: 21242
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label comparisonLabel;
 
-	// Token: 0x040052E8 RID: 21224
+	// Token: 0x040052FB RID: 21243
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput value;
 
-	// Token: 0x040052E9 RID: 21225
+	// Token: 0x040052FC RID: 21244
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameInfoInt gameInfoInt;
 
-	// Token: 0x040052EA RID: 21226
+	// Token: 0x040052FD RID: 21245
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ServerBrowserGameOptionInputSimple.EComparisonType currentComparison = XUiC_ServerBrowserGameOptionInputSimple.EComparisonType.Equals;
 
-	// Token: 0x040052EB RID: 21227
+	// Token: 0x040052FE RID: 21246
 	public Action<XUiC_ServerBrowserGameOptionInputSimple> OnValueChanged;
 
-	// Token: 0x02000DEB RID: 3563
+	// Token: 0x02000DEC RID: 3564
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum EComparisonType
 	{
-		// Token: 0x040052ED RID: 21229
+		// Token: 0x04005300 RID: 21248
 		Smaller,
-		// Token: 0x040052EE RID: 21230
+		// Token: 0x04005301 RID: 21249
 		SmallerEquals,
-		// Token: 0x040052EF RID: 21231
+		// Token: 0x04005302 RID: 21250
 		Equals,
-		// Token: 0x040052F0 RID: 21232
+		// Token: 0x04005303 RID: 21251
 		LargerEquals,
-		// Token: 0x040052F1 RID: 21233
+		// Token: 0x04005304 RID: 21252
 		Larger
 	}
 }

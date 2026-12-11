@@ -1,13 +1,13 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F72 RID: 3954
+// Token: 0x02000F74 RID: 3956
 [Preserve]
 public class XUiC_ItemCosmeticStack : XUiC_BasePartStack
 {
-	// Token: 0x17000E87 RID: 3719
-	// (get) Token: 0x06007B87 RID: 31623 RVA: 0x002EE180 File Offset: 0x002EC380
-	// (set) Token: 0x06007B88 RID: 31624 RVA: 0x002EE188 File Offset: 0x002EC388
+	// Token: 0x17000E89 RID: 3721
+	// (get) Token: 0x06007BAC RID: 31660 RVA: 0x002EF888 File Offset: 0x002EDA88
+	// (set) Token: 0x06007BAD RID: 31661 RVA: 0x002EF890 File Offset: 0x002EDA90
 	public ItemValue ItemValue
 	{
 		get
@@ -21,9 +21,9 @@ public class XUiC_ItemCosmeticStack : XUiC_BasePartStack
 		}
 	}
 
-	// Token: 0x17000E88 RID: 3720
-	// (get) Token: 0x06007B89 RID: 31625 RVA: 0x002EE19E File Offset: 0x002EC39E
-	// (set) Token: 0x06007B8A RID: 31626 RVA: 0x002EE1A6 File Offset: 0x002EC3A6
+	// Token: 0x17000E8A RID: 3722
+	// (get) Token: 0x06007BAE RID: 31662 RVA: 0x002EF8A6 File Offset: 0x002EDAA6
+	// (set) Token: 0x06007BAF RID: 31663 RVA: 0x002EF8AE File Offset: 0x002EDAAE
 	public ItemClass ExpectedItemClass
 	{
 		get
@@ -37,14 +37,14 @@ public class XUiC_ItemCosmeticStack : XUiC_BasePartStack
 		}
 	}
 
-	// Token: 0x06007B8B RID: 31627 RVA: 0x002EE1B5 File Offset: 0x002EC3B5
+	// Token: 0x06007BB0 RID: 31664 RVA: 0x002EF8BD File Offset: 0x002EDABD
 	public override void Init()
 	{
 		base.Init();
 		this.lblStackMissing = Localization.Get("lblPartStackMissing", false, null);
 	}
 
-	// Token: 0x06007B8C RID: 31628 RVA: 0x002EDE65 File Offset: 0x002EC065
+	// Token: 0x06007BB1 RID: 31665 RVA: 0x002EF56D File Offset: 0x002ED76D
 	public override string GetAtlas()
 	{
 		if (base.ItemStack.IsEmpty())
@@ -54,7 +54,7 @@ public class XUiC_ItemCosmeticStack : XUiC_BasePartStack
 		return "ItemIconAtlas";
 	}
 
-	// Token: 0x06007B8D RID: 31629 RVA: 0x002EE1D0 File Offset: 0x002EC3D0
+	// Token: 0x06007BB2 RID: 31666 RVA: 0x002EF8D8 File Offset: 0x002EDAD8
 	public override string GetPartName()
 	{
 		if (this.itemClass == null && this.expectedItemClass == null)
@@ -68,7 +68,7 @@ public class XUiC_ItemCosmeticStack : XUiC_BasePartStack
 		return this.itemClass.GetLocalizedItemName();
 	}
 
-	// Token: 0x06007B8E RID: 31630 RVA: 0x002EE21D File Offset: 0x002EC41D
+	// Token: 0x06007BB3 RID: 31667 RVA: 0x002EF925 File Offset: 0x002EDB25
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void SetEmptySpriteName()
 	{
@@ -80,7 +80,7 @@ public class XUiC_ItemCosmeticStack : XUiC_BasePartStack
 		this.emptySpriteName = "";
 	}
 
-	// Token: 0x06007B8F RID: 31631 RVA: 0x002EE254 File Offset: 0x002EC454
+	// Token: 0x06007BB4 RID: 31668 RVA: 0x002EF95C File Offset: 0x002EDB5C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool CanSwap(ItemStack stack)
 	{
@@ -133,14 +133,14 @@ public class XUiC_ItemCosmeticStack : XUiC_BasePartStack
 		return flag2 && (this.itemValue == null || this.itemValue.type == 0 || (this.itemValue.ItemClass as ItemClassModifier).Type == ItemClassModifier.ModifierTypes.Attachment);
 	}
 
-	// Token: 0x06007B90 RID: 31632 RVA: 0x002EE52C File Offset: 0x002EC72C
+	// Token: 0x06007BB5 RID: 31669 RVA: 0x002EFC34 File Offset: 0x002EDE34
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool CanRemove()
 	{
 		return this.itemClass is ItemClassModifier && (this.itemClass as ItemClassModifier).Type == ItemClassModifier.ModifierTypes.Attachment;
 	}
 
-	// Token: 0x06007B91 RID: 31633 RVA: 0x002EE550 File Offset: 0x002EC750
+	// Token: 0x06007BB6 RID: 31670 RVA: 0x002EFC58 File Offset: 0x002EDE58
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void SwapItem()
 	{
@@ -166,15 +166,15 @@ public class XUiC_ItemCosmeticStack : XUiC_BasePartStack
 		}
 	}
 
-	// Token: 0x04005BBD RID: 23485
+	// Token: 0x04005BD2 RID: 23506
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemValue itemValue;
 
-	// Token: 0x04005BBE RID: 23486
+	// Token: 0x04005BD3 RID: 23507
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemClass expectedItemClass;
 
-	// Token: 0x04005BBF RID: 23487
+	// Token: 0x04005BD4 RID: 23508
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string lblStackMissing;
 }

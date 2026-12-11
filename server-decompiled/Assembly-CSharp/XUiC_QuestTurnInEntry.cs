@@ -2,13 +2,13 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02001018 RID: 4120
+// Token: 0x0200101A RID: 4122
 [Preserve]
 public class XUiC_QuestTurnInEntry : XUiC_SelectableEntry
 {
-	// Token: 0x17000F41 RID: 3905
-	// (get) Token: 0x0600816C RID: 33132 RVA: 0x00312EE8 File Offset: 0x003110E8
-	// (set) Token: 0x0600816D RID: 33133 RVA: 0x00312EF0 File Offset: 0x003110F0
+	// Token: 0x17000F44 RID: 3908
+	// (get) Token: 0x06008192 RID: 33170 RVA: 0x00314754 File Offset: 0x00312954
+	// (set) Token: 0x06008193 RID: 33171 RVA: 0x0031475C File Offset: 0x0031295C
 	public BaseReward Reward
 	{
 		get
@@ -26,8 +26,8 @@ public class XUiC_QuestTurnInEntry : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x17000F42 RID: 3906
-	// (get) Token: 0x0600816E RID: 33134 RVA: 0x00312F28 File Offset: 0x00311128
+	// Token: 0x17000F45 RID: 3909
+	// (get) Token: 0x06008194 RID: 33172 RVA: 0x00314794 File Offset: 0x00312994
 	public ItemStack Item
 	{
 		get
@@ -47,9 +47,9 @@ public class XUiC_QuestTurnInEntry : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x17000F43 RID: 3907
-	// (get) Token: 0x0600816F RID: 33135 RVA: 0x00312F98 File Offset: 0x00311198
-	// (set) Token: 0x06008170 RID: 33136 RVA: 0x00312FA0 File Offset: 0x003111A0
+	// Token: 0x17000F46 RID: 3910
+	// (get) Token: 0x06008195 RID: 33173 RVA: 0x00314804 File Offset: 0x00312A04
+	// (set) Token: 0x06008196 RID: 33174 RVA: 0x0031480C File Offset: 0x00312A0C
 	public bool Chosen
 	{
 		get
@@ -64,14 +64,14 @@ public class XUiC_QuestTurnInEntry : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x06008171 RID: 33137 RVA: 0x00312FB5 File Offset: 0x003111B5
+	// Token: 0x06008197 RID: 33175 RVA: 0x00314821 File Offset: 0x00312A21
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void SelectedChanged(bool isSelected)
 	{
 		this.RefreshBackground();
 	}
 
-	// Token: 0x06008172 RID: 33138 RVA: 0x00312FC0 File Offset: 0x003111C0
+	// Token: 0x06008198 RID: 33176 RVA: 0x0031482C File Offset: 0x00312A2C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RefreshBackground()
 	{
@@ -82,7 +82,7 @@ public class XUiC_QuestTurnInEntry : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x06008173 RID: 33139 RVA: 0x00313038 File Offset: 0x00311238
+	// Token: 0x06008199 RID: 33177 RVA: 0x003148A4 File Offset: 0x00312AA4
 	public void SetBaseReward(BaseReward reward)
 	{
 		this.Reward = reward;
@@ -96,7 +96,7 @@ public class XUiC_QuestTurnInEntry : XUiC_SelectableEntry
 		}
 	}
 
-	// Token: 0x06008174 RID: 33140 RVA: 0x00313098 File Offset: 0x00311298
+	// Token: 0x0600819A RID: 33178 RVA: 0x00314904 File Offset: 0x00312B04
 	public override void Init()
 	{
 		base.Init();
@@ -111,7 +111,7 @@ public class XUiC_QuestTurnInEntry : XUiC_SelectableEntry
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06008175 RID: 33141 RVA: 0x003130F8 File Offset: 0x003112F8
+	// Token: 0x0600819B RID: 33179 RVA: 0x00314964 File Offset: 0x00312B64
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnHovered(bool _isOver)
 	{
@@ -130,7 +130,7 @@ public class XUiC_QuestTurnInEntry : XUiC_SelectableEntry
 		base.OnHovered(_isOver);
 	}
 
-	// Token: 0x06008176 RID: 33142 RVA: 0x00313170 File Offset: 0x00311370
+	// Token: 0x0600819C RID: 33180 RVA: 0x003149DC File Offset: 0x00312BDC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -406,7 +406,7 @@ public class XUiC_QuestTurnInEntry : XUiC_SelectableEntry
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x06008177 RID: 33143 RVA: 0x00313950 File Offset: 0x00311B50
+	// Token: 0x0600819D RID: 33181 RVA: 0x003151BC File Offset: 0x003133BC
 	public override bool ParseAttribute(string name, string value)
 	{
 		bool flag = base.ParseAttribute(name, value);
@@ -429,74 +429,74 @@ public class XUiC_QuestTurnInEntry : XUiC_SelectableEntry
 		return flag;
 	}
 
-	// Token: 0x06008178 RID: 33144 RVA: 0x002E274B File Offset: 0x002E094B
+	// Token: 0x0600819E RID: 33182 RVA: 0x002E3E3F File Offset: 0x002E203F
 	public void Refresh()
 	{
 		this.IsDirty = true;
 		base.RefreshBindings();
 	}
 
-	// Token: 0x04006008 RID: 24584
+	// Token: 0x0400601D RID: 24605
 	[PublicizedFrom(EAccessModifier.Private)]
 	public BaseReward reward;
 
-	// Token: 0x04006009 RID: 24585
+	// Token: 0x0400601E RID: 24606
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isHovered;
 
-	// Token: 0x0400600A RID: 24586
+	// Token: 0x0400601F RID: 24607
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Sprite background;
 
-	// Token: 0x0400600B RID: 24587
+	// Token: 0x04006020 RID: 24608
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemStack item = ItemStack.Empty;
 
-	// Token: 0x0400600C RID: 24588
+	// Token: 0x04006021 RID: 24609
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool chosen;
 
-	// Token: 0x0400600D RID: 24589
+	// Token: 0x04006022 RID: 24610
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor recipeicontintcolorFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x0400600E RID: 24590
+	// Token: 0x04006023 RID: 24611
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor hasingredientsstatecolorFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x0400600F RID: 24591
+	// Token: 0x04006024 RID: 24612
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor unlockstatecolorFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x04006010 RID: 24592
+	// Token: 0x04006025 RID: 24613
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor durabilityColorFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x04006011 RID: 24593
+	// Token: 0x04006026 RID: 24614
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterInt durabilityValueFormatter = new CachedStringFormatterInt();
 
-	// Token: 0x04006012 RID: 24594
+	// Token: 0x04006027 RID: 24615
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterFloat durabilityFillFormatter = new CachedStringFormatterFloat(null);
 
-	// Token: 0x04006013 RID: 24595
+	// Token: 0x04006028 RID: 24616
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor rewardiconcolorFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x04006014 RID: 24596
+	// Token: 0x04006029 RID: 24617
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor rewardchosencolorFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x04006015 RID: 24597
+	// Token: 0x0400602A RID: 24618
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterXuiRgbaColor altitemtypeiconcolorFormatter = new CachedStringFormatterXuiRgbaColor();
 
-	// Token: 0x04006016 RID: 24598
+	// Token: 0x0400602B RID: 24619
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color defaultColor;
 
-	// Token: 0x04006017 RID: 24599
+	// Token: 0x0400602C RID: 24620
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Color selectedColor;
 }

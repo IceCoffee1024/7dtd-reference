@@ -2,42 +2,42 @@
 using System.Collections;
 using System.Collections.Generic;
 
-// Token: 0x0200148B RID: 5259
+// Token: 0x02001490 RID: 5264
 public class ObservableDictionary<TKey, TValue> : IDictionary<TKey, TValue>, ICollection<KeyValuePair<TKey, TValue>>, IEnumerable<KeyValuePair<TKey, TValue>>, IEnumerable, IDictionary, ICollection
 {
-	// Token: 0x0600A468 RID: 42088 RVA: 0x003D7FFC File Offset: 0x003D61FC
+	// Token: 0x0600A4A1 RID: 42145 RVA: 0x003DA688 File Offset: 0x003D8888
 	public ObservableDictionary()
 		: this(new Dictionary<TKey, TValue>())
 	{
 	}
 
-	// Token: 0x0600A469 RID: 42089 RVA: 0x003D8009 File Offset: 0x003D6209
+	// Token: 0x0600A4A2 RID: 42146 RVA: 0x003DA695 File Offset: 0x003D8895
 	public ObservableDictionary(Dictionary<TKey, TValue> dictionary)
 	{
 		this._dictionary = dictionary;
 	}
 
 	// Token: 0x14000104 RID: 260
-	// (add) Token: 0x0600A46A RID: 42090 RVA: 0x003D8018 File Offset: 0x003D6218
-	// (remove) Token: 0x0600A46B RID: 42091 RVA: 0x003D8050 File Offset: 0x003D6250
+	// (add) Token: 0x0600A4A3 RID: 42147 RVA: 0x003DA6A4 File Offset: 0x003D88A4
+	// (remove) Token: 0x0600A4A4 RID: 42148 RVA: 0x003DA6DC File Offset: 0x003D88DC
 	public event DictionaryAddEventHandler<TKey, TValue> EntryAdded;
 
 	// Token: 0x14000105 RID: 261
-	// (add) Token: 0x0600A46C RID: 42092 RVA: 0x003D8088 File Offset: 0x003D6288
-	// (remove) Token: 0x0600A46D RID: 42093 RVA: 0x003D80C0 File Offset: 0x003D62C0
+	// (add) Token: 0x0600A4A5 RID: 42149 RVA: 0x003DA714 File Offset: 0x003D8914
+	// (remove) Token: 0x0600A4A6 RID: 42150 RVA: 0x003DA74C File Offset: 0x003D894C
 	public event DictionaryRemoveEventHandler<TKey, TValue> EntryRemoved;
 
 	// Token: 0x14000106 RID: 262
-	// (add) Token: 0x0600A46E RID: 42094 RVA: 0x003D80F8 File Offset: 0x003D62F8
-	// (remove) Token: 0x0600A46F RID: 42095 RVA: 0x003D8130 File Offset: 0x003D6330
+	// (add) Token: 0x0600A4A7 RID: 42151 RVA: 0x003DA784 File Offset: 0x003D8984
+	// (remove) Token: 0x0600A4A8 RID: 42152 RVA: 0x003DA7BC File Offset: 0x003D89BC
 	public event DictionaryUpdatedValueEventHandler<TKey, TValue> EntryUpdatedValue;
 
 	// Token: 0x14000107 RID: 263
-	// (add) Token: 0x0600A470 RID: 42096 RVA: 0x003D8168 File Offset: 0x003D6368
-	// (remove) Token: 0x0600A471 RID: 42097 RVA: 0x003D81A0 File Offset: 0x003D63A0
+	// (add) Token: 0x0600A4A9 RID: 42153 RVA: 0x003DA7F4 File Offset: 0x003D89F4
+	// (remove) Token: 0x0600A4AA RID: 42154 RVA: 0x003DA82C File Offset: 0x003D8A2C
 	public event DictionaryEntryModifiedEventHandler<TKey, TValue> EntryModified;
 
-	// Token: 0x0600A472 RID: 42098 RVA: 0x003D81D5 File Offset: 0x003D63D5
+	// Token: 0x0600A4AB RID: 42155 RVA: 0x003DA861 File Offset: 0x003D8A61
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnEntryModified(TKey key, TValue value, ObservableDictionary<TKey, TValue>.EChangeType action)
 	{
@@ -49,7 +49,7 @@ public class ObservableDictionary<TKey, TValue> : IDictionary<TKey, TValue>, ICo
 		entryModified(this, new DictionaryChangedEventArgs<TKey, TValue>(key, value, action));
 	}
 
-	// Token: 0x0600A473 RID: 42099 RVA: 0x003D81F0 File Offset: 0x003D63F0
+	// Token: 0x0600A4AC RID: 42156 RVA: 0x003DA87C File Offset: 0x003D8A7C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnEntryAdded(TKey key, TValue value)
 	{
@@ -61,7 +61,7 @@ public class ObservableDictionary<TKey, TValue> : IDictionary<TKey, TValue>, ICo
 		this.OnEntryModified(key, value, ObservableDictionary<TKey, TValue>.EChangeType.Added);
 	}
 
-	// Token: 0x0600A474 RID: 42100 RVA: 0x003D8215 File Offset: 0x003D6415
+	// Token: 0x0600A4AD RID: 42157 RVA: 0x003DA8A1 File Offset: 0x003D8AA1
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnEntryRemoved(TKey key, TValue value)
 	{
@@ -73,7 +73,7 @@ public class ObservableDictionary<TKey, TValue> : IDictionary<TKey, TValue>, ICo
 		this.OnEntryModified(key, value, ObservableDictionary<TKey, TValue>.EChangeType.Removed);
 	}
 
-	// Token: 0x0600A475 RID: 42101 RVA: 0x003D823A File Offset: 0x003D643A
+	// Token: 0x0600A4AE RID: 42158 RVA: 0x003DA8C6 File Offset: 0x003D8AC6
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnEntryUpdated(TKey key, TValue value)
 	{
@@ -85,14 +85,14 @@ public class ObservableDictionary<TKey, TValue> : IDictionary<TKey, TValue>, ICo
 		this.OnEntryModified(key, value, ObservableDictionary<TKey, TValue>.EChangeType.Updated);
 	}
 
-	// Token: 0x0600A476 RID: 42102 RVA: 0x003D825F File Offset: 0x003D645F
+	// Token: 0x0600A4AF RID: 42159 RVA: 0x003DA8EB File Offset: 0x003D8AEB
 	public void Add(TKey key, TValue value)
 	{
 		this._dictionary.Add(key, value);
 		this.OnEntryAdded(key, value);
 	}
 
-	// Token: 0x0600A477 RID: 42103 RVA: 0x003D8278 File Offset: 0x003D6478
+	// Token: 0x0600A4B0 RID: 42160 RVA: 0x003DA904 File Offset: 0x003D8B04
 	public bool Remove(TKey key)
 	{
 		TValue tvalue;
@@ -104,7 +104,7 @@ public class ObservableDictionary<TKey, TValue> : IDictionary<TKey, TValue>, ICo
 		return false;
 	}
 
-	// Token: 0x17001381 RID: 4993
+	// Token: 0x17001387 RID: 4999
 	public TValue this[TKey key]
 	{
 		get
@@ -124,8 +124,8 @@ public class ObservableDictionary<TKey, TValue> : IDictionary<TKey, TValue>, ICo
 		}
 	}
 
-	// Token: 0x17001382 RID: 4994
-	// (get) Token: 0x0600A47A RID: 42106 RVA: 0x003D82F7 File Offset: 0x003D64F7
+	// Token: 0x17001388 RID: 5000
+	// (get) Token: 0x0600A4B3 RID: 42163 RVA: 0x003DA983 File Offset: 0x003D8B83
 	public ICollection<TKey> Keys
 	{
 		get
@@ -134,8 +134,8 @@ public class ObservableDictionary<TKey, TValue> : IDictionary<TKey, TValue>, ICo
 		}
 	}
 
-	// Token: 0x17001383 RID: 4995
-	// (get) Token: 0x0600A47B RID: 42107 RVA: 0x003D8304 File Offset: 0x003D6504
+	// Token: 0x17001389 RID: 5001
+	// (get) Token: 0x0600A4B4 RID: 42164 RVA: 0x003DA990 File Offset: 0x003D8B90
 	public ICollection<TValue> Values
 	{
 		get
@@ -144,44 +144,44 @@ public class ObservableDictionary<TKey, TValue> : IDictionary<TKey, TValue>, ICo
 		}
 	}
 
-	// Token: 0x0600A47C RID: 42108 RVA: 0x003D8311 File Offset: 0x003D6511
+	// Token: 0x0600A4B5 RID: 42165 RVA: 0x003DA99D File Offset: 0x003D8B9D
 	public bool ContainsKey(TKey key)
 	{
 		return this._dictionary.ContainsKey(key);
 	}
 
-	// Token: 0x0600A47D RID: 42109 RVA: 0x003D831F File Offset: 0x003D651F
+	// Token: 0x0600A4B6 RID: 42166 RVA: 0x003DA9AB File Offset: 0x003D8BAB
 	public bool TryGetValue(TKey key, out TValue value)
 	{
 		return this._dictionary.TryGetValue(key, out value);
 	}
 
-	// Token: 0x0600A47E RID: 42110 RVA: 0x003D832E File Offset: 0x003D652E
+	// Token: 0x0600A4B7 RID: 42167 RVA: 0x003DA9BA File Offset: 0x003D8BBA
 	public void Add(KeyValuePair<TKey, TValue> item)
 	{
 		this.Add(item.Key, item.Value);
 	}
 
-	// Token: 0x0600A47F RID: 42111 RVA: 0x003D8344 File Offset: 0x003D6544
+	// Token: 0x0600A4B8 RID: 42168 RVA: 0x003DA9D0 File Offset: 0x003D8BD0
 	public bool Remove(KeyValuePair<TKey, TValue> item)
 	{
 		return this.Remove(item.Key);
 	}
 
-	// Token: 0x0600A480 RID: 42112 RVA: 0x003D8353 File Offset: 0x003D6553
+	// Token: 0x0600A4B9 RID: 42169 RVA: 0x003DA9DF File Offset: 0x003D8BDF
 	public bool Contains(KeyValuePair<TKey, TValue> item)
 	{
 		return this._dictionary.ContainsKey(item.Key) && EqualityComparer<TValue>.Default.Equals(this._dictionary[item.Key], item.Value);
 	}
 
-	// Token: 0x0600A481 RID: 42113 RVA: 0x003D838E File Offset: 0x003D658E
+	// Token: 0x0600A4BA RID: 42170 RVA: 0x003DAA1A File Offset: 0x003D8C1A
 	public void CopyTo(KeyValuePair<TKey, TValue>[] array, int arrayIndex)
 	{
 		((ICollection<KeyValuePair<TKey, TValue>>)this._dictionary).CopyTo(array, arrayIndex);
 	}
 
-	// Token: 0x17001384 RID: 4996
-	// (get) Token: 0x0600A482 RID: 42114 RVA: 0x003D839D File Offset: 0x003D659D
+	// Token: 0x1700138A RID: 5002
+	// (get) Token: 0x0600A4BB RID: 42171 RVA: 0x003DAA29 File Offset: 0x003D8C29
 	public int Count
 	{
 		get
@@ -190,8 +190,8 @@ public class ObservableDictionary<TKey, TValue> : IDictionary<TKey, TValue>, ICo
 		}
 	}
 
-	// Token: 0x17001385 RID: 4997
-	// (get) Token: 0x0600A483 RID: 42115 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x1700138B RID: 5003
+	// (get) Token: 0x0600A4BC RID: 42172 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public bool IsReadOnly
 	{
 		get
@@ -200,7 +200,7 @@ public class ObservableDictionary<TKey, TValue> : IDictionary<TKey, TValue>, ICo
 		}
 	}
 
-	// Token: 0x0600A484 RID: 42116 RVA: 0x003D83AC File Offset: 0x003D65AC
+	// Token: 0x0600A4BD RID: 42173 RVA: 0x003DAA38 File Offset: 0x003D8C38
 	public void Clear()
 	{
 		foreach (TKey tkey in new List<TKey>(this._dictionary.Keys))
@@ -209,28 +209,28 @@ public class ObservableDictionary<TKey, TValue> : IDictionary<TKey, TValue>, ICo
 		}
 	}
 
-	// Token: 0x0600A485 RID: 42117 RVA: 0x003D840C File Offset: 0x003D660C
+	// Token: 0x0600A4BE RID: 42174 RVA: 0x003DAA98 File Offset: 0x003D8C98
 	public IEnumerator<KeyValuePair<TKey, TValue>> GetEnumerator()
 	{
 		return this._dictionary.GetEnumerator();
 	}
 
-	// Token: 0x0600A486 RID: 42118 RVA: 0x003D840C File Offset: 0x003D660C
+	// Token: 0x0600A4BF RID: 42175 RVA: 0x003DAA98 File Offset: 0x003D8C98
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator System.Collections.IEnumerable.GetEnumerator()
 	{
 		return this._dictionary.GetEnumerator();
 	}
 
-	// Token: 0x0600A487 RID: 42119 RVA: 0x003D841E File Offset: 0x003D661E
+	// Token: 0x0600A4C0 RID: 42176 RVA: 0x003DAAAA File Offset: 0x003D8CAA
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void System.Collections.ICollection.CopyTo(Array array, int index)
 	{
 		((ICollection)this._dictionary).CopyTo(array, index);
 	}
 
-	// Token: 0x17001386 RID: 4998
-	// (get) Token: 0x0600A488 RID: 42120 RVA: 0x003D842D File Offset: 0x003D662D
+	// Token: 0x1700138C RID: 5004
+	// (get) Token: 0x0600A4C1 RID: 42177 RVA: 0x003DAAB9 File Offset: 0x003D8CB9
 	public bool System.Collections.ICollection.IsSynchronized
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -240,8 +240,8 @@ public class ObservableDictionary<TKey, TValue> : IDictionary<TKey, TValue>, ICo
 		}
 	}
 
-	// Token: 0x17001387 RID: 4999
-	// (get) Token: 0x0600A489 RID: 42121 RVA: 0x003D843A File Offset: 0x003D663A
+	// Token: 0x1700138D RID: 5005
+	// (get) Token: 0x0600A4C2 RID: 42178 RVA: 0x003DAAC6 File Offset: 0x003D8CC6
 	public object System.Collections.ICollection.SyncRoot
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -251,8 +251,8 @@ public class ObservableDictionary<TKey, TValue> : IDictionary<TKey, TValue>, ICo
 		}
 	}
 
-	// Token: 0x17001388 RID: 5000
-	// (get) Token: 0x0600A48A RID: 42122 RVA: 0x003D8447 File Offset: 0x003D6647
+	// Token: 0x1700138E RID: 5006
+	// (get) Token: 0x0600A4C3 RID: 42179 RVA: 0x003DAAD3 File Offset: 0x003D8CD3
 	public bool System.Collections.IDictionary.IsFixedSize
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -262,8 +262,8 @@ public class ObservableDictionary<TKey, TValue> : IDictionary<TKey, TValue>, ICo
 		}
 	}
 
-	// Token: 0x17001389 RID: 5001
-	// (get) Token: 0x0600A48B RID: 42123 RVA: 0x003D8454 File Offset: 0x003D6654
+	// Token: 0x1700138F RID: 5007
+	// (get) Token: 0x0600A4C4 RID: 42180 RVA: 0x003DAAE0 File Offset: 0x003D8CE0
 	public bool System.Collections.IDictionary.IsReadOnly
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -273,8 +273,8 @@ public class ObservableDictionary<TKey, TValue> : IDictionary<TKey, TValue>, ICo
 		}
 	}
 
-	// Token: 0x1700138A RID: 5002
-	// (get) Token: 0x0600A48C RID: 42124 RVA: 0x003D8461 File Offset: 0x003D6661
+	// Token: 0x17001390 RID: 5008
+	// (get) Token: 0x0600A4C5 RID: 42181 RVA: 0x003DAAED File Offset: 0x003D8CED
 	public ICollection System.Collections.IDictionary.Keys
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -284,8 +284,8 @@ public class ObservableDictionary<TKey, TValue> : IDictionary<TKey, TValue>, ICo
 		}
 	}
 
-	// Token: 0x1700138B RID: 5003
-	// (get) Token: 0x0600A48D RID: 42125 RVA: 0x003D846E File Offset: 0x003D666E
+	// Token: 0x17001391 RID: 5009
+	// (get) Token: 0x0600A4C6 RID: 42182 RVA: 0x003DAAFA File Offset: 0x003D8CFA
 	public ICollection System.Collections.IDictionary.Values
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -295,7 +295,7 @@ public class ObservableDictionary<TKey, TValue> : IDictionary<TKey, TValue>, ICo
 		}
 	}
 
-	// Token: 0x1700138C RID: 5004
+	// Token: 0x17001392 RID: 5010
 	public object this[object key]
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -310,46 +310,46 @@ public class ObservableDictionary<TKey, TValue> : IDictionary<TKey, TValue>, ICo
 		}
 	}
 
-	// Token: 0x0600A490 RID: 42128 RVA: 0x003D8498 File Offset: 0x003D6698
+	// Token: 0x0600A4C9 RID: 42185 RVA: 0x003DAB24 File Offset: 0x003D8D24
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void System.Collections.IDictionary.Add(object key, object value)
 	{
 		((IDictionary)this._dictionary).Add(key, value);
 	}
 
-	// Token: 0x0600A491 RID: 42129 RVA: 0x003D84A7 File Offset: 0x003D66A7
+	// Token: 0x0600A4CA RID: 42186 RVA: 0x003DAB33 File Offset: 0x003D8D33
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool System.Collections.IDictionary.Contains(object key)
 	{
 		return ((IDictionary)this._dictionary).Contains(key);
 	}
 
-	// Token: 0x0600A492 RID: 42130 RVA: 0x003D84B5 File Offset: 0x003D66B5
+	// Token: 0x0600A4CB RID: 42187 RVA: 0x003DAB41 File Offset: 0x003D8D41
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IDictionaryEnumerator System.Collections.IDictionary.GetEnumerator()
 	{
 		return ((IDictionary)this._dictionary).GetEnumerator();
 	}
 
-	// Token: 0x0600A493 RID: 42131 RVA: 0x003D84C2 File Offset: 0x003D66C2
+	// Token: 0x0600A4CC RID: 42188 RVA: 0x003DAB4E File Offset: 0x003D8D4E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void System.Collections.IDictionary.Remove(object key)
 	{
 		((IDictionary)this._dictionary).Remove(key);
 	}
 
-	// Token: 0x04007B39 RID: 31545
+	// Token: 0x04007B5D RID: 31581
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<TKey, TValue> _dictionary;
 
-	// Token: 0x0200148C RID: 5260
+	// Token: 0x02001491 RID: 5265
 	public enum EChangeType
 	{
-		// Token: 0x04007B3F RID: 31551
+		// Token: 0x04007B63 RID: 31587
 		Added,
-		// Token: 0x04007B40 RID: 31552
+		// Token: 0x04007B64 RID: 31588
 		Removed,
-		// Token: 0x04007B41 RID: 31553
+		// Token: 0x04007B65 RID: 31589
 		Updated
 	}
 }

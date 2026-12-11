@@ -5,7 +5,7 @@ using UnityEngine;
 [AddComponentMenu("NGUI/Examples/Item Attachment Point")]
 public class InvAttachmentPoint : MonoBehaviour
 {
-	// Token: 0x06000173 RID: 371 RVA: 0x0000F3B8 File Offset: 0x0000D5B8
+	// Token: 0x06000172 RID: 370 RVA: 0x0000F1EC File Offset: 0x0000D3EC
 	public GameObject Attach(GameObject prefab)
 	{
 		if (this.mPrefab != prefab)

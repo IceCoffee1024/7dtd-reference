@@ -1,17 +1,17 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000CBA RID: 3258
+// Token: 0x02000CBB RID: 3259
 [Preserve]
 public class VPFuelTank : VehiclePart
 {
-	// Token: 0x0600633F RID: 25407 RVA: 0x00273CC0 File Offset: 0x00271EC0
+	// Token: 0x06006360 RID: 25440 RVA: 0x00275040 File Offset: 0x00273240
 	public VPFuelTank()
 	{
 		this.fuelLevel = 0f;
 	}
 
-	// Token: 0x06006340 RID: 25408 RVA: 0x00273CD4 File Offset: 0x00271ED4
+	// Token: 0x06006361 RID: 25441 RVA: 0x00275054 File Offset: 0x00273254
 	public override void SetProperties(DynamicProperties _properties)
 	{
 		base.SetProperties(_properties);
@@ -23,7 +23,7 @@ public class VPFuelTank : VehiclePart
 		this.fuelLevel = this.fuelCapacity;
 	}
 
-	// Token: 0x06006341 RID: 25409 RVA: 0x00273D23 File Offset: 0x00271F23
+	// Token: 0x06006362 RID: 25442 RVA: 0x002750A3 File Offset: 0x002732A3
 	public override void HandleEvent(VehiclePart.Event _event, VehiclePart _part, float _amount)
 	{
 		if (_event == VehiclePart.Event.FuelRemove)
@@ -32,13 +32,13 @@ public class VPFuelTank : VehiclePart
 		}
 	}
 
-	// Token: 0x06006342 RID: 25410 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06006363 RID: 25443 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool IsBroken()
 	{
 		return false;
 	}
 
-	// Token: 0x06006343 RID: 25411 RVA: 0x00273D31 File Offset: 0x00271F31
+	// Token: 0x06006364 RID: 25444 RVA: 0x002750B1 File Offset: 0x002732B1
 	public float GetFuelLevel()
 	{
 		if (this.IsBroken())
@@ -48,7 +48,7 @@ public class VPFuelTank : VehiclePart
 		return this.fuelLevel;
 	}
 
-	// Token: 0x06006344 RID: 25412 RVA: 0x00273D47 File Offset: 0x00271F47
+	// Token: 0x06006365 RID: 25445 RVA: 0x002750C7 File Offset: 0x002732C7
 	public float GetMaxFuelLevel()
 	{
 		if (this.IsBroken())
@@ -58,7 +58,7 @@ public class VPFuelTank : VehiclePart
 		return this.fuelCapacity * this.vehicle.EffectFuelMaxPer;
 	}
 
-	// Token: 0x06006345 RID: 25413 RVA: 0x00273D6C File Offset: 0x00271F6C
+	// Token: 0x06006366 RID: 25446 RVA: 0x002750EC File Offset: 0x002732EC
 	public float GetFuelLevelPercent()
 	{
 		if (this.IsBroken())
@@ -73,7 +73,7 @@ public class VPFuelTank : VehiclePart
 		return num;
 	}
 
-	// Token: 0x06006346 RID: 25414 RVA: 0x00273DB0 File Offset: 0x00271FB0
+	// Token: 0x06006367 RID: 25447 RVA: 0x00275130 File Offset: 0x00273330
 	public void SetFuelLevel(float _fuelLevel)
 	{
 		if (_fuelLevel <= 0f)
@@ -96,17 +96,17 @@ public class VPFuelTank : VehiclePart
 		}
 	}
 
-	// Token: 0x06006347 RID: 25415 RVA: 0x00273E10 File Offset: 0x00272010
+	// Token: 0x06006368 RID: 25448 RVA: 0x00275190 File Offset: 0x00273390
 	public void AddFuel(float _amount)
 	{
 		this.SetFuelLevel(this.fuelLevel + _amount);
 	}
 
-	// Token: 0x04004D72 RID: 19826
+	// Token: 0x04004D85 RID: 19845
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float fuelCapacity;
 
-	// Token: 0x04004D73 RID: 19827
+	// Token: 0x04004D86 RID: 19846
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float fuelLevel;
 }

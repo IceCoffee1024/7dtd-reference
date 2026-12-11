@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020007FF RID: 2047
+// Token: 0x02000800 RID: 2048
 [Preserve]
 public class NetPackageEventPrefab : NetPackage
 {
-	// Token: 0x17000666 RID: 1638
-	// (get) Token: 0x06003C30 RID: 15408 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x17000665 RID: 1637
+	// (get) Token: 0x06003C4F RID: 15439 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -15,7 +15,7 @@ public class NetPackageEventPrefab : NetPackage
 		}
 	}
 
-	// Token: 0x06003C31 RID: 15409 RVA: 0x001823F5 File Offset: 0x001805F5
+	// Token: 0x06003C50 RID: 15440 RVA: 0x00182CA1 File Offset: 0x00180EA1
 	public NetPackageEventPrefab Setup(NetPackageEventPrefab.Operation _operation, PrefabInstance _pi)
 	{
 		this.operation = _operation;
@@ -23,14 +23,14 @@ public class NetPackageEventPrefab : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003C32 RID: 15410 RVA: 0x0018240B File Offset: 0x0018060B
+	// Token: 0x06003C51 RID: 15441 RVA: 0x00182CB7 File Offset: 0x00180EB7
 	public override void read(PooledBinaryReader _br)
 	{
 		this.operation = (NetPackageEventPrefab.Operation)_br.ReadByte();
 		this.serializablePi = new PrefabInstance.Serializable(_br);
 	}
 
-	// Token: 0x06003C33 RID: 15411 RVA: 0x00182425 File Offset: 0x00180625
+	// Token: 0x06003C52 RID: 15442 RVA: 0x00182CD1 File Offset: 0x00180ED1
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -38,7 +38,7 @@ public class NetPackageEventPrefab : NetPackage
 		this.serializablePi.Write(_bw);
 	}
 
-	// Token: 0x06003C34 RID: 15412 RVA: 0x00182448 File Offset: 0x00180648
+	// Token: 0x06003C53 RID: 15443 RVA: 0x00182CF4 File Offset: 0x00180EF4
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsClient)
@@ -65,20 +65,20 @@ public class NetPackageEventPrefab : NetPackage
 		}
 	}
 
-	// Token: 0x040030E5 RID: 12517
+	// Token: 0x040030F7 RID: 12535
 	[PublicizedFrom(EAccessModifier.Private)]
 	public NetPackageEventPrefab.Operation operation;
 
-	// Token: 0x040030E6 RID: 12518
+	// Token: 0x040030F8 RID: 12536
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PrefabInstance.Serializable serializablePi;
 
-	// Token: 0x02000800 RID: 2048
+	// Token: 0x02000801 RID: 2049
 	public enum Operation
 	{
-		// Token: 0x040030E8 RID: 12520
+		// Token: 0x040030FA RID: 12538
 		Add,
-		// Token: 0x040030E9 RID: 12521
+		// Token: 0x040030FB RID: 12539
 		Remove
 	}
 }

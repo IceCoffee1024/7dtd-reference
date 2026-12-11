@@ -2,32 +2,32 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000207 RID: 519
+// Token: 0x02000206 RID: 518
 [Preserve]
 public class ConsoleCmdScreenEffect : ConsoleCmdAbstract
 {
-	// Token: 0x06000FBD RID: 4029 RVA: 0x00066142 File Offset: 0x00064342
+	// Token: 0x06000FC7 RID: 4039 RVA: 0x0006611E File Offset: 0x0006431E
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "ScreenEffect" };
 	}
 
-	// Token: 0x06000FBE RID: 4030 RVA: 0x00066152 File Offset: 0x00064352
+	// Token: 0x06000FC8 RID: 4040 RVA: 0x0006612E File Offset: 0x0006432E
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Sets a screen effect";
 	}
 
-	// Token: 0x06000FBF RID: 4031 RVA: 0x00066159 File Offset: 0x00064359
+	// Token: 0x06000FC9 RID: 4041 RVA: 0x00066135 File Offset: 0x00064335
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "ScreenEffect [name] [intensity] [fade time]\nScreenEffect clear\nScreenEffect reload";
 	}
 
-	// Token: 0x06000FC0 RID: 4032 RVA: 0x00066160 File Offset: 0x00064360
+	// Token: 0x06000FCA RID: 4042 RVA: 0x0006613C File Offset: 0x0006433C
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count == 0)

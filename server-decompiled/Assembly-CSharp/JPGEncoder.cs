@@ -4,10 +4,10 @@ using System.Threading;
 using UnityEngine;
 using UnityEngine.Profiling;
 
-// Token: 0x0200137B RID: 4987
+// Token: 0x02001380 RID: 4992
 public class JPGEncoder
 {
-	// Token: 0x06009CF4 RID: 40180 RVA: 0x003B4A24 File Offset: 0x003B2C24
+	// Token: 0x06009D2D RID: 40237 RVA: 0x003B6F88 File Offset: 0x003B5188
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitQuantTables(int sf)
 	{
@@ -57,7 +57,7 @@ public class JPGEncoder
 		}
 	}
 
-	// Token: 0x06009CF5 RID: 40181 RVA: 0x003B4B78 File Offset: 0x003B2D78
+	// Token: 0x06009D2E RID: 40238 RVA: 0x003B70DC File Offset: 0x003B52DC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public JPGEncoder.BitString[] ComputeHuffmanTbl(byte[] nrcodes, byte[] std_table)
 	{
@@ -79,7 +79,7 @@ public class JPGEncoder
 		return array;
 	}
 
-	// Token: 0x06009CF6 RID: 40182 RVA: 0x003B4BF0 File Offset: 0x003B2DF0
+	// Token: 0x06009D2F RID: 40239 RVA: 0x003B7154 File Offset: 0x003B5354
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitHuffmanTbl()
 	{
@@ -89,7 +89,7 @@ public class JPGEncoder
 		this.UVAC_HT = this.ComputeHuffmanTbl(this.std_ac_chrominance_nrcodes, this.std_ac_chrominance_values);
 	}
 
-	// Token: 0x06009CF7 RID: 40183 RVA: 0x003B4C60 File Offset: 0x003B2E60
+	// Token: 0x06009D30 RID: 40240 RVA: 0x003B71C4 File Offset: 0x003B53C4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void InitCategoryfloat()
 	{
@@ -118,7 +118,7 @@ public class JPGEncoder
 		}
 	}
 
-	// Token: 0x06009CF8 RID: 40184 RVA: 0x003B4D28 File Offset: 0x003B2F28
+	// Token: 0x06009D31 RID: 40241 RVA: 0x003B728C File Offset: 0x003B548C
 	public byte[] GetBytes()
 	{
 		if (!this.isDone)
@@ -129,7 +129,7 @@ public class JPGEncoder
 		return this.byteout.GetAllBytes();
 	}
 
-	// Token: 0x06009CF9 RID: 40185 RVA: 0x003B4D4C File Offset: 0x003B2F4C
+	// Token: 0x06009D32 RID: 40242 RVA: 0x003B72B0 File Offset: 0x003B54B0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void WriteBits(JPGEncoder.BitString bs)
 	{
@@ -160,14 +160,14 @@ public class JPGEncoder
 		}
 	}
 
-	// Token: 0x06009CFA RID: 40186 RVA: 0x003B4DFA File Offset: 0x003B2FFA
+	// Token: 0x06009D33 RID: 40243 RVA: 0x003B735E File Offset: 0x003B555E
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void WriteByte(byte value)
 	{
 		this.byteout.WriteByte(value);
 	}
 
-	// Token: 0x06009CFB RID: 40187 RVA: 0x003B4E08 File Offset: 0x003B3008
+	// Token: 0x06009D34 RID: 40244 RVA: 0x003B736C File Offset: 0x003B556C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void WriteWord(int value)
 	{
@@ -175,7 +175,7 @@ public class JPGEncoder
 		this.WriteByte((byte)(value & 255));
 	}
 
-	// Token: 0x06009CFC RID: 40188 RVA: 0x003B4E28 File Offset: 0x003B3028
+	// Token: 0x06009D35 RID: 40245 RVA: 0x003B738C File Offset: 0x003B558C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float[] FDCTQuant(float[] data, float[] fdtbl)
 	{
@@ -256,7 +256,7 @@ public class JPGEncoder
 		return data;
 	}
 
-	// Token: 0x06009CFD RID: 40189 RVA: 0x003B5118 File Offset: 0x003B3318
+	// Token: 0x06009D36 RID: 40246 RVA: 0x003B767C File Offset: 0x003B587C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void WriteAPP0()
 	{
@@ -276,7 +276,7 @@ public class JPGEncoder
 		this.WriteByte(0);
 	}
 
-	// Token: 0x06009CFE RID: 40190 RVA: 0x003B5190 File Offset: 0x003B3390
+	// Token: 0x06009D37 RID: 40247 RVA: 0x003B76F4 File Offset: 0x003B58F4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void WriteSOF0(int width, int height)
 	{
@@ -297,7 +297,7 @@ public class JPGEncoder
 		this.WriteByte(1);
 	}
 
-	// Token: 0x06009CFF RID: 40191 RVA: 0x003B5210 File Offset: 0x003B3410
+	// Token: 0x06009D38 RID: 40248 RVA: 0x003B7774 File Offset: 0x003B5974
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void WriteDQT()
 	{
@@ -315,7 +315,7 @@ public class JPGEncoder
 		}
 	}
 
-	// Token: 0x06009D00 RID: 40192 RVA: 0x003B527C File Offset: 0x003B347C
+	// Token: 0x06009D39 RID: 40249 RVA: 0x003B77E0 File Offset: 0x003B59E0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void WriteDHT()
 	{
@@ -359,7 +359,7 @@ public class JPGEncoder
 		}
 	}
 
-	// Token: 0x06009D01 RID: 40193 RVA: 0x003B53A4 File Offset: 0x003B35A4
+	// Token: 0x06009D3A RID: 40250 RVA: 0x003B7908 File Offset: 0x003B5B08
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void writeSOS()
 	{
@@ -377,7 +377,7 @@ public class JPGEncoder
 		this.WriteByte(0);
 	}
 
-	// Token: 0x06009D02 RID: 40194 RVA: 0x003B5410 File Offset: 0x003B3610
+	// Token: 0x06009D3B RID: 40251 RVA: 0x003B7974 File Offset: 0x003B5B74
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float ProcessDU(float[] CDU, float[] fdtbl, float DC, JPGEncoder.BitString[] HTDC, JPGEncoder.BitString[] HTAC)
 	{
@@ -435,7 +435,7 @@ public class JPGEncoder
 		return DC;
 	}
 
-	// Token: 0x06009D03 RID: 40195 RVA: 0x003B5598 File Offset: 0x003B3798
+	// Token: 0x06009D3C RID: 40252 RVA: 0x003B7AFC File Offset: 0x003B5CFC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void RGB2YUV(JPGEncoder.BitmapData image, int xpos, int ypos)
 	{
@@ -453,25 +453,25 @@ public class JPGEncoder
 		}
 	}
 
-	// Token: 0x06009D04 RID: 40196 RVA: 0x003B567C File Offset: 0x003B387C
+	// Token: 0x06009D3D RID: 40253 RVA: 0x003B7BE0 File Offset: 0x003B5DE0
 	public JPGEncoder(Texture2D texture, float quality)
 		: this(texture, quality, "", false)
 	{
 	}
 
-	// Token: 0x06009D05 RID: 40197 RVA: 0x003B568C File Offset: 0x003B388C
+	// Token: 0x06009D3E RID: 40254 RVA: 0x003B7BF0 File Offset: 0x003B5DF0
 	public JPGEncoder(Texture2D texture, float quality, bool blocking)
 		: this(texture, quality, "", blocking)
 	{
 	}
 
-	// Token: 0x06009D06 RID: 40198 RVA: 0x003B569C File Offset: 0x003B389C
+	// Token: 0x06009D3F RID: 40255 RVA: 0x003B7C00 File Offset: 0x003B5E00
 	public JPGEncoder(Texture2D texture, float quality, string path)
 		: this(texture, quality, path, false)
 	{
 	}
 
-	// Token: 0x06009D07 RID: 40199 RVA: 0x003B56A8 File Offset: 0x003B38A8
+	// Token: 0x06009D40 RID: 40256 RVA: 0x003B7C0C File Offset: 0x003B5E0C
 	public JPGEncoder(Texture2D texture, float quality, string path, bool blocking)
 	{
 		this.path = path;
@@ -488,7 +488,7 @@ public class JPGEncoder
 		}
 	}
 
-	// Token: 0x06009D08 RID: 40200 RVA: 0x003B58B8 File Offset: 0x003B3AB8
+	// Token: 0x06009D41 RID: 40257 RVA: 0x003B7E1C File Offset: 0x003B601C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DoEncoding()
 	{
@@ -505,7 +505,7 @@ public class JPGEncoder
 		Profiler.EndThreadProfiling();
 	}
 
-	// Token: 0x06009D09 RID: 40201 RVA: 0x003B5914 File Offset: 0x003B3B14
+	// Token: 0x06009D42 RID: 40258 RVA: 0x003B7E78 File Offset: 0x003B6078
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Encode()
 	{
@@ -549,7 +549,7 @@ public class JPGEncoder
 		this.isDone = true;
 	}
 
-	// Token: 0x0400765F RID: 30303
+	// Token: 0x04007683 RID: 30339
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int[] ZigZag = new int[]
 	{
@@ -562,39 +562,39 @@ public class JPGEncoder
 		57, 58, 62, 63
 	};
 
-	// Token: 0x04007660 RID: 30304
+	// Token: 0x04007684 RID: 30340
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int[] YTable = new int[64];
 
-	// Token: 0x04007661 RID: 30305
+	// Token: 0x04007685 RID: 30341
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int[] UVTable = new int[64];
 
-	// Token: 0x04007662 RID: 30306
+	// Token: 0x04007686 RID: 30342
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float[] fdtbl_Y = new float[64];
 
-	// Token: 0x04007663 RID: 30307
+	// Token: 0x04007687 RID: 30343
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float[] fdtbl_UV = new float[64];
 
-	// Token: 0x04007664 RID: 30308
+	// Token: 0x04007688 RID: 30344
 	[PublicizedFrom(EAccessModifier.Private)]
 	public JPGEncoder.BitString[] YDC_HT;
 
-	// Token: 0x04007665 RID: 30309
+	// Token: 0x04007689 RID: 30345
 	[PublicizedFrom(EAccessModifier.Private)]
 	public JPGEncoder.BitString[] UVDC_HT;
 
-	// Token: 0x04007666 RID: 30310
+	// Token: 0x0400768A RID: 30346
 	[PublicizedFrom(EAccessModifier.Private)]
 	public JPGEncoder.BitString[] YAC_HT;
 
-	// Token: 0x04007667 RID: 30311
+	// Token: 0x0400768B RID: 30347
 	[PublicizedFrom(EAccessModifier.Private)]
 	public JPGEncoder.BitString[] UVAC_HT;
 
-	// Token: 0x04007668 RID: 30312
+	// Token: 0x0400768C RID: 30348
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte[] std_dc_luminance_nrcodes = new byte[]
 	{
@@ -602,7 +602,7 @@ public class JPGEncoder
 		0, 0, 0, 0, 0, 0, 0
 	};
 
-	// Token: 0x04007669 RID: 30313
+	// Token: 0x0400768D RID: 30349
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte[] std_dc_luminance_values = new byte[]
 	{
@@ -610,7 +610,7 @@ public class JPGEncoder
 		10, 11
 	};
 
-	// Token: 0x0400766A RID: 30314
+	// Token: 0x0400768E RID: 30350
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte[] std_ac_luminance_nrcodes = new byte[]
 	{
@@ -618,7 +618,7 @@ public class JPGEncoder
 		5, 4, 4, 0, 0, 1, 125
 	};
 
-	// Token: 0x0400766B RID: 30315
+	// Token: 0x0400768F RID: 30351
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte[] std_ac_luminance_values = new byte[]
 	{
@@ -641,7 +641,7 @@ public class JPGEncoder
 		249, 250
 	};
 
-	// Token: 0x0400766C RID: 30316
+	// Token: 0x04007690 RID: 30352
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte[] std_dc_chrominance_nrcodes = new byte[]
 	{
@@ -649,7 +649,7 @@ public class JPGEncoder
 		1, 1, 0, 0, 0, 0, 0
 	};
 
-	// Token: 0x0400766D RID: 30317
+	// Token: 0x04007691 RID: 30353
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte[] std_dc_chrominance_values = new byte[]
 	{
@@ -657,7 +657,7 @@ public class JPGEncoder
 		10, 11
 	};
 
-	// Token: 0x0400766E RID: 30318
+	// Token: 0x04007692 RID: 30354
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte[] std_ac_chrominance_nrcodes = new byte[]
 	{
@@ -665,7 +665,7 @@ public class JPGEncoder
 		5, 4, 4, 0, 1, 2, 119
 	};
 
-	// Token: 0x0400766F RID: 30319
+	// Token: 0x04007693 RID: 30355
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte[] std_ac_chrominance_values = new byte[]
 	{
@@ -688,79 +688,79 @@ public class JPGEncoder
 		249, 250
 	};
 
-	// Token: 0x04007670 RID: 30320
+	// Token: 0x04007694 RID: 30356
 	[PublicizedFrom(EAccessModifier.Private)]
 	public JPGEncoder.BitString[] bitcode = new JPGEncoder.BitString[65535];
 
-	// Token: 0x04007671 RID: 30321
+	// Token: 0x04007695 RID: 30357
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int[] category = new int[65535];
 
-	// Token: 0x04007672 RID: 30322
+	// Token: 0x04007696 RID: 30358
 	[PublicizedFrom(EAccessModifier.Private)]
 	public uint bytenew;
 
-	// Token: 0x04007673 RID: 30323
+	// Token: 0x04007697 RID: 30359
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int bytepos = 7;
 
-	// Token: 0x04007674 RID: 30324
+	// Token: 0x04007698 RID: 30360
 	[PublicizedFrom(EAccessModifier.Private)]
 	public JPGEncoder.ByteArray byteout = new JPGEncoder.ByteArray();
 
-	// Token: 0x04007675 RID: 30325
+	// Token: 0x04007699 RID: 30361
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int[] DU = new int[64];
 
-	// Token: 0x04007676 RID: 30326
+	// Token: 0x0400769A RID: 30362
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float[] YDU = new float[64];
 
-	// Token: 0x04007677 RID: 30327
+	// Token: 0x0400769B RID: 30363
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float[] UDU = new float[64];
 
-	// Token: 0x04007678 RID: 30328
+	// Token: 0x0400769C RID: 30364
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float[] VDU = new float[64];
 
-	// Token: 0x04007679 RID: 30329
+	// Token: 0x0400769D RID: 30365
 	public bool isDone;
 
-	// Token: 0x0400767A RID: 30330
+	// Token: 0x0400769E RID: 30366
 	[PublicizedFrom(EAccessModifier.Private)]
 	public JPGEncoder.BitmapData image;
 
-	// Token: 0x0400767B RID: 30331
+	// Token: 0x0400769F RID: 30367
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int sf;
 
-	// Token: 0x0400767C RID: 30332
+	// Token: 0x040076A0 RID: 30368
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string path;
 
-	// Token: 0x0400767D RID: 30333
+	// Token: 0x040076A1 RID: 30369
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int cores;
 
-	// Token: 0x0200137C RID: 4988
+	// Token: 0x02001381 RID: 4993
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class ByteArray
 	{
-		// Token: 0x06009D0A RID: 40202 RVA: 0x003B5AA3 File Offset: 0x003B3CA3
+		// Token: 0x06009D43 RID: 40259 RVA: 0x003B8007 File Offset: 0x003B6207
 		public ByteArray()
 		{
 			this.stream = new MemoryStream();
 			this.writer = new BinaryWriter(this.stream);
 		}
 
-		// Token: 0x06009D0B RID: 40203 RVA: 0x003B5AC7 File Offset: 0x003B3CC7
+		// Token: 0x06009D44 RID: 40260 RVA: 0x003B802B File Offset: 0x003B622B
 		public void WriteByte(byte value)
 		{
 			this.writer.Write(value);
 		}
 
-		// Token: 0x06009D0C RID: 40204 RVA: 0x003B5AD8 File Offset: 0x003B3CD8
+		// Token: 0x06009D45 RID: 40261 RVA: 0x003B803C File Offset: 0x003B623C
 		public byte[] GetAllBytes()
 		{
 			byte[] array = new byte[this.stream.Length];
@@ -769,31 +769,31 @@ public class JPGEncoder
 			return array;
 		}
 
-		// Token: 0x0400767E RID: 30334
+		// Token: 0x040076A2 RID: 30370
 		[PublicizedFrom(EAccessModifier.Private)]
 		public MemoryStream stream;
 
-		// Token: 0x0400767F RID: 30335
+		// Token: 0x040076A3 RID: 30371
 		[PublicizedFrom(EAccessModifier.Private)]
 		public BinaryWriter writer;
 	}
 
-	// Token: 0x0200137D RID: 4989
+	// Token: 0x02001382 RID: 4994
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct BitString
 	{
-		// Token: 0x04007680 RID: 30336
+		// Token: 0x040076A4 RID: 30372
 		public int length;
 
-		// Token: 0x04007681 RID: 30337
+		// Token: 0x040076A5 RID: 30373
 		public int value;
 	}
 
-	// Token: 0x0200137E RID: 4990
+	// Token: 0x02001383 RID: 4995
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class BitmapData
 	{
-		// Token: 0x06009D0D RID: 40205 RVA: 0x003B5B16 File Offset: 0x003B3D16
+		// Token: 0x06009D46 RID: 40262 RVA: 0x003B807A File Offset: 0x003B627A
 		public BitmapData(Texture2D texture)
 		{
 			this.height = texture.height;
@@ -801,7 +801,7 @@ public class JPGEncoder
 			this.pixels = texture.GetPixels32();
 		}
 
-		// Token: 0x06009D0E RID: 40206 RVA: 0x003B5B42 File Offset: 0x003B3D42
+		// Token: 0x06009D47 RID: 40263 RVA: 0x003B80A6 File Offset: 0x003B62A6
 		public Color32 GetPixelColor(int x, int y)
 		{
 			x = Mathf.Clamp(x, 0, this.width - 1);
@@ -809,13 +809,13 @@ public class JPGEncoder
 			return this.pixels[y * this.width + x];
 		}
 
-		// Token: 0x04007682 RID: 30338
+		// Token: 0x040076A6 RID: 30374
 		public int height;
 
-		// Token: 0x04007683 RID: 30339
+		// Token: 0x040076A7 RID: 30375
 		public int width;
 
-		// Token: 0x04007684 RID: 30340
+		// Token: 0x040076A8 RID: 30376
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Color32[] pixels;
 	}

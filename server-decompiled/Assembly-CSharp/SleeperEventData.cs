@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using PrefabVolumes;
 using UnityEngine;
 
-// Token: 0x020009F5 RID: 2549
+// Token: 0x020009F7 RID: 2551
 public class SleeperEventData
 {
-	// Token: 0x06004B42 RID: 19266 RVA: 0x001D5C58 File Offset: 0x001D3E58
+	// Token: 0x06004B64 RID: 19300 RVA: 0x001D67A0 File Offset: 0x001D49A0
 	public void SetupData(Vector3 _position)
 	{
 		this.position = _position;
@@ -32,7 +32,7 @@ public class SleeperEventData
 		}
 	}
 
-	// Token: 0x06004B43 RID: 19267 RVA: 0x001D5D58 File Offset: 0x001D3F58
+	// Token: 0x06004B65 RID: 19301 RVA: 0x001D68A0 File Offset: 0x001D4AA0
 	public bool Update()
 	{
 		if (!this.hasRefreshed)
@@ -118,18 +118,18 @@ public class SleeperEventData
 		return true;
 	}
 
-	// Token: 0x04003B9C RID: 15260
+	// Token: 0x04003BAF RID: 15279
 	public List<SleeperVolume> SleeperVolumes = new List<SleeperVolume>();
 
-	// Token: 0x04003B9D RID: 15261
+	// Token: 0x04003BB0 RID: 15280
 	public List<int> EntityList = new List<int>();
 
-	// Token: 0x04003B9E RID: 15262
+	// Token: 0x04003BB1 RID: 15281
 	public bool hasRefreshed;
 
-	// Token: 0x04003B9F RID: 15263
+	// Token: 0x04003BB2 RID: 15282
 	public int ShowQuestClearCount = 1;
 
-	// Token: 0x04003BA0 RID: 15264
+	// Token: 0x04003BB3 RID: 15283
 	public Vector3 position;
 }

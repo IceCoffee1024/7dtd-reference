@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.Threading;
 using UnityEngine.Scripting;
 
-// Token: 0x020001FB RID: 507
+// Token: 0x020001FA RID: 506
 [Preserve]
 public class ConsoleCmdChunkCache : ConsoleCmdAbstract
 {
-	// Token: 0x17000148 RID: 328
-	// (get) Token: 0x06000F70 RID: 3952 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000147 RID: 327
+	// (get) Token: 0x06000F7A RID: 3962 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -17,15 +17,15 @@ public class ConsoleCmdChunkCache : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06000F71 RID: 3953 RVA: 0x000646A7 File Offset: 0x000628A7
+	// Token: 0x06000F7B RID: 3963 RVA: 0x00064683 File Offset: 0x00062883
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "chunkcache", "cc" };
 	}
 
-	// Token: 0x17000149 RID: 329
-	// (get) Token: 0x06000F72 RID: 3954 RVA: 0x00061906 File Offset: 0x0005FB06
+	// Token: 0x17000148 RID: 328
+	// (get) Token: 0x06000F7C RID: 3964 RVA: 0x000618E2 File Offset: 0x0005FAE2
 	public override int DefaultPermissionLevel
 	{
 		get
@@ -34,7 +34,7 @@ public class ConsoleCmdChunkCache : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06000F73 RID: 3955 RVA: 0x000646C0 File Offset: 0x000628C0
+	// Token: 0x06000F7D RID: 3965 RVA: 0x0006469C File Offset: 0x0006289C
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		int num = 1;
@@ -84,7 +84,7 @@ public class ConsoleCmdChunkCache : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("VML: " + num4.ToString());
 	}
 
-	// Token: 0x06000F74 RID: 3956 RVA: 0x00064978 File Offset: 0x00062B78
+	// Token: 0x06000F7E RID: 3966 RVA: 0x00064954 File Offset: 0x00062B54
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{

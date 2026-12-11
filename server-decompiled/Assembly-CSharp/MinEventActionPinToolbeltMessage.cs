@@ -2,11 +2,11 @@
 using System.Xml.Linq;
 using UnityEngine.Scripting;
 
-// Token: 0x0200070A RID: 1802
+// Token: 0x02000709 RID: 1801
 [Preserve]
 public class MinEventActionPinToolbeltMessage : MinEventActionBase
 {
-	// Token: 0x0600371E RID: 14110 RVA: 0x0016B0E0 File Offset: 0x001692E0
+	// Token: 0x06003736 RID: 14134 RVA: 0x0016B6DC File Offset: 0x001698DC
 	public override void Execute(MinEventParams _params)
 	{
 		base.Execute(_params);
@@ -17,7 +17,7 @@ public class MinEventActionPinToolbeltMessage : MinEventActionBase
 		}
 	}
 
-	// Token: 0x0600371F RID: 14111 RVA: 0x0016B116 File Offset: 0x00169316
+	// Token: 0x06003737 RID: 14135 RVA: 0x0016B712 File Offset: 0x00169912
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -28,7 +28,7 @@ public class MinEventActionPinToolbeltMessage : MinEventActionBase
 		return flag;
 	}
 
-	// Token: 0x04002C4A RID: 11338
+	// Token: 0x04002C55 RID: 11349
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string messageKey = "";
 }

@@ -3,10 +3,10 @@ using UnityEngine;
 
 namespace KinematicCharacterController
 {
-	// Token: 0x02001DB7 RID: 7607
+	// Token: 0x02001DDD RID: 7645
 	public struct CharacterGroundingReport
 	{
-		// Token: 0x0600E05D RID: 57437 RVA: 0x004FE368 File Offset: 0x004FC568
+		// Token: 0x0600E13E RID: 57662 RVA: 0x00502F60 File Offset: 0x00501160
 		public void CopyFrom(CharacterTransientGroundingReport transientGroundingReport)
 		{
 			this.FoundAnyGround = transientGroundingReport.FoundAnyGround;
@@ -19,28 +19,28 @@ namespace KinematicCharacterController
 			this.GroundPoint = Vector3.zero;
 		}
 
-		// Token: 0x0400A9C3 RID: 43459
+		// Token: 0x0400AA63 RID: 43619
 		public bool FoundAnyGround;
 
-		// Token: 0x0400A9C4 RID: 43460
+		// Token: 0x0400AA64 RID: 43620
 		public bool IsStableOnGround;
 
-		// Token: 0x0400A9C5 RID: 43461
+		// Token: 0x0400AA65 RID: 43621
 		public bool SnappingPrevented;
 
-		// Token: 0x0400A9C6 RID: 43462
+		// Token: 0x0400AA66 RID: 43622
 		public Vector3 GroundNormal;
 
-		// Token: 0x0400A9C7 RID: 43463
+		// Token: 0x0400AA67 RID: 43623
 		public Vector3 InnerGroundNormal;
 
-		// Token: 0x0400A9C8 RID: 43464
+		// Token: 0x0400AA68 RID: 43624
 		public Vector3 OuterGroundNormal;
 
-		// Token: 0x0400A9C9 RID: 43465
+		// Token: 0x0400AA69 RID: 43625
 		public Collider GroundCollider;
 
-		// Token: 0x0400A9CA RID: 43466
+		// Token: 0x0400AA6A RID: 43626
 		public Vector3 GroundPoint;
 	}
 }

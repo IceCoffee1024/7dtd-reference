@@ -2,12 +2,12 @@
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000791 RID: 1937
+// Token: 0x02000792 RID: 1938
 [Preserve]
 public class TooManyPlayerSlotsAuthorizer : AuthorizerAbs
 {
-	// Token: 0x170005FB RID: 1531
-	// (get) Token: 0x060039C2 RID: 14786 RVA: 0x001794BC File Offset: 0x001776BC
+	// Token: 0x170005FA RID: 1530
+	// (get) Token: 0x060039E1 RID: 14817 RVA: 0x00179D68 File Offset: 0x00177F68
 	public override int Order
 	{
 		get
@@ -16,8 +16,8 @@ public class TooManyPlayerSlotsAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x170005FC RID: 1532
-	// (get) Token: 0x060039C3 RID: 14787 RVA: 0x00179318 File Offset: 0x00177518
+	// Token: 0x170005FB RID: 1531
+	// (get) Token: 0x060039E2 RID: 14818 RVA: 0x00179BC4 File Offset: 0x00177DC4
 	public override string AuthorizerName
 	{
 		get
@@ -26,8 +26,8 @@ public class TooManyPlayerSlotsAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x170005FD RID: 1533
-	// (get) Token: 0x060039C4 RID: 14788 RVA: 0x000200DA File Offset: 0x0001E2DA
+	// Token: 0x170005FC RID: 1532
+	// (get) Token: 0x060039E3 RID: 14819 RVA: 0x0001FF22 File Offset: 0x0001E122
 	public override string StateLocalizationKey
 	{
 		get
@@ -36,7 +36,7 @@ public class TooManyPlayerSlotsAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x060039C5 RID: 14789 RVA: 0x001794C0 File Offset: 0x001776C0
+	// Token: 0x060039E4 RID: 14820 RVA: 0x00179D6C File Offset: 0x00177F6C
 	public override ValueTuple<EAuthorizerSyncResult, GameUtils.KickPlayerData?> Authorize(ClientInfo _clientInfo)
 	{
 		int @int = GamePrefs.GetInt(EnumGamePrefs.ServerMaxPlayerCount);

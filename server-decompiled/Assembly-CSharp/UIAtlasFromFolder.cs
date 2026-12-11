@@ -5,10 +5,10 @@ using System.IO;
 using System.Xml;
 using UnityEngine;
 
-// Token: 0x020012CF RID: 4815
+// Token: 0x020012D4 RID: 4820
 public class UIAtlasFromFolder
 {
-	// Token: 0x0600985B RID: 39003 RVA: 0x0039794B File Offset: 0x00395B4B
+	// Token: 0x06009890 RID: 39056 RVA: 0x00399BEB File Offset: 0x00397DEB
 	public static IEnumerator CreateUiAtlasFromFolder(string _folder, Shader _shader, Action<UIAtlas> _resultHandler)
 	{
 		MicroStopwatch coRoutineSw = new MicroStopwatch(true);
@@ -19,7 +19,7 @@ public class UIAtlasFromFolder
 		}
 		catch (Exception ex)
 		{
-			Log.Exception(ex);
+			Log.Exception(ex, "Failed to get files from " + _folder, "Game.NGUI", new SdtdErrorCodes?(SdtdErrorCodes.DirectoryError));
 		}
 		if (files != null)
 		{
@@ -54,8 +54,7 @@ public class UIAtlasFromFolder
 				}
 				catch (Exception ex2)
 				{
-					Log.Error("Adding file " + text + " failed:");
-					Log.Exception(ex2);
+					Log.Exception(ex2, "Adding file " + text + " failed:", "Game.NGUI", new SdtdErrorCodes?(SdtdErrorCodes.TextureLoadError));
 				}
 				if (coRoutineSw.ElapsedMilliseconds > (long)Constants.cMaxLoadTimePerFrameMillis)
 				{
@@ -79,7 +78,7 @@ public class UIAtlasFromFolder
 			}
 			catch (Exception ex3)
 			{
-				Log.Exception(ex3);
+				Log.Exception(ex3, "Failed to destroy texture2D", "Game.NGUI", new SdtdErrorCodes?(SdtdErrorCodes.TextureDestroyError));
 			}
 			_resultHandler(uiatlas);
 			icons = null;
@@ -87,7 +86,7 @@ public class UIAtlasFromFolder
 		yield break;
 	}
 
-	// Token: 0x0600985C RID: 39004 RVA: 0x00397968 File Offset: 0x00395B68
+	// Token: 0x06009891 RID: 39057 RVA: 0x00399C08 File Offset: 0x00397E08
 	public static UIAtlas createUiAtlasFromTextures(string _name, Dictionary<string, Texture2D> _textures, Dictionary<string, UISpriteData> _customSpriteSettings, Shader _shader, string _dumpFolder = null, bool _applyAndUnreadable = true)
 	{
 		string[] array = new string[_textures.Count];
@@ -141,7 +140,7 @@ public class UIAtlasFromFolder
 		return uiatlas;
 	}
 
-	// Token: 0x0600985D RID: 39005 RVA: 0x00397B78 File Offset: 0x00395D78
+	// Token: 0x06009892 RID: 39058 RVA: 0x00399E18 File Offset: 0x00398018
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Dictionary<string, UISpriteData> loadSpriteSettings(string _filename)
 	{

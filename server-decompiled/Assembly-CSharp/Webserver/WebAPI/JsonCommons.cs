@@ -6,10 +6,10 @@ using Utf8Json;
 
 namespace Webserver.WebAPI
 {
-	// Token: 0x02001B2B RID: 6955
+	// Token: 0x02001B3D RID: 6973
 	public static class JsonCommons
 	{
-		// Token: 0x0600D11E RID: 53534 RVA: 0x004BBCFC File Offset: 0x004B9EFC
+		// Token: 0x0600D18E RID: 53646 RVA: 0x004BF05C File Offset: 0x004BD25C
 		public static void WriteVector3I(ref JsonWriter _writer, Vector3i _position)
 		{
 			_writer.WriteRaw(JsonCommons.jsonKeyPositionX);
@@ -21,7 +21,7 @@ namespace Webserver.WebAPI
 			_writer.WriteEndObject();
 		}
 
-		// Token: 0x0600D11F RID: 53535 RVA: 0x004BBD54 File Offset: 0x004B9F54
+		// Token: 0x0600D18F RID: 53647 RVA: 0x004BF0B4 File Offset: 0x004BD2B4
 		public static void WriteVector3(ref JsonWriter _writer, Vector3 _position)
 		{
 			_writer.WriteRaw(JsonCommons.jsonKeyPositionX);
@@ -33,7 +33,7 @@ namespace Webserver.WebAPI
 			_writer.WriteEndObject();
 		}
 
-		// Token: 0x0600D120 RID: 53536 RVA: 0x004BBDAC File Offset: 0x004B9FAC
+		// Token: 0x0600D190 RID: 53648 RVA: 0x004BF10C File Offset: 0x004BD30C
 		public static void WriteVector2I(ref JsonWriter _writer, Vector2i _position)
 		{
 			_writer.WriteRaw(JsonCommons.jsonKeyPositionX);
@@ -43,7 +43,7 @@ namespace Webserver.WebAPI
 			_writer.WriteEndObject();
 		}
 
-		// Token: 0x0600D121 RID: 53537 RVA: 0x004BBDE2 File Offset: 0x004B9FE2
+		// Token: 0x0600D191 RID: 53649 RVA: 0x004BF142 File Offset: 0x004BD342
 		public static void WriteVector2(ref JsonWriter _writer, Vector2 _position)
 		{
 			_writer.WriteRaw(JsonCommons.jsonKeyPositionX);
@@ -53,7 +53,7 @@ namespace Webserver.WebAPI
 			_writer.WriteEndObject();
 		}
 
-		// Token: 0x0600D122 RID: 53538 RVA: 0x004BBE18 File Offset: 0x004BA018
+		// Token: 0x0600D192 RID: 53650 RVA: 0x004BF178 File Offset: 0x004BD378
 		public static void WriteGameTimeObject(ref JsonWriter _writer, int _days, int _hours, int _minutes)
 		{
 			_writer.WriteRaw(JsonCommons.jsonKeyDays);
@@ -65,7 +65,7 @@ namespace Webserver.WebAPI
 			_writer.WriteEndObject();
 		}
 
-		// Token: 0x0600D123 RID: 53539 RVA: 0x004BBE58 File Offset: 0x004BA058
+		// Token: 0x0600D193 RID: 53651 RVA: 0x004BF1B8 File Offset: 0x004BD3B8
 		public static void WritePlatformUserIdentifier(ref JsonWriter _writer, PlatformUserIdentifierAbs _userIdentifier)
 		{
 			if (_userIdentifier == null)
@@ -82,7 +82,7 @@ namespace Webserver.WebAPI
 			_writer.WriteEndObject();
 		}
 
-		// Token: 0x0600D124 RID: 53540 RVA: 0x004BBEBC File Offset: 0x004BA0BC
+		// Token: 0x0600D194 RID: 53652 RVA: 0x004BF21C File Offset: 0x004BD41C
 		public static bool TryReadPlatformUserIdentifier(IDictionary<string, object> _jsonInput, out PlatformUserIdentifierAbs _userIdentifier)
 		{
 			string text;
@@ -110,13 +110,13 @@ namespace Webserver.WebAPI
 			return _userIdentifier != null;
 		}
 
-		// Token: 0x0600D125 RID: 53541 RVA: 0x004BBF1E File Offset: 0x004BA11E
+		// Token: 0x0600D195 RID: 53653 RVA: 0x004BF27E File Offset: 0x004BD47E
 		public static void WriteDateTime(ref JsonWriter _writer, DateTime _dateTime)
 		{
 			_writer.WriteString(_dateTime.ToString("o"));
 		}
 
-		// Token: 0x0600D126 RID: 53542 RVA: 0x004BBF34 File Offset: 0x004BA134
+		// Token: 0x0600D196 RID: 53654 RVA: 0x004BF294 File Offset: 0x004BD494
 		public static bool TryReadDateTime(IDictionary<string, object> _jsonInput, string _fieldName, out DateTime _result)
 		{
 			_result = default(DateTime);
@@ -124,7 +124,7 @@ namespace Webserver.WebAPI
 			return JsonCommons.TryGetJsonField(_jsonInput, _fieldName, out text) && DateTime.TryParse(text, null, DateTimeStyles.RoundtripKind, out _result);
 		}
 
-		// Token: 0x0600D127 RID: 53543 RVA: 0x004BBF64 File Offset: 0x004BA164
+		// Token: 0x0600D197 RID: 53655 RVA: 0x004BF2C4 File Offset: 0x004BD4C4
 		public static bool TryGetJsonField(IDictionary<string, object> _jsonObject, string _fieldName, out int _value)
 		{
 			_value = 0;
@@ -151,7 +151,7 @@ namespace Webserver.WebAPI
 			return false;
 		}
 
-		// Token: 0x0600D128 RID: 53544 RVA: 0x004BBFB4 File Offset: 0x004BA1B4
+		// Token: 0x0600D198 RID: 53656 RVA: 0x004BF314 File Offset: 0x004BD514
 		public static bool TryGetJsonField(IDictionary<string, object> _jsonObject, string _fieldName, out double _value)
 		{
 			_value = 0.0;
@@ -178,7 +178,7 @@ namespace Webserver.WebAPI
 			return false;
 		}
 
-		// Token: 0x0600D129 RID: 53545 RVA: 0x004BC00C File Offset: 0x004BA20C
+		// Token: 0x0600D199 RID: 53657 RVA: 0x004BF36C File Offset: 0x004BD56C
 		public static bool TryGetJsonField(IDictionary<string, object> _jsonObject, string _fieldName, out string _value)
 		{
 			_value = null;
@@ -205,7 +205,7 @@ namespace Webserver.WebAPI
 			return flag;
 		}
 
-		// Token: 0x0600D12A RID: 53546 RVA: 0x004BC054 File Offset: 0x004BA254
+		// Token: 0x0600D19A RID: 53658 RVA: 0x004BF3B4 File Offset: 0x004BD5B4
 		public static bool TryGetJsonField(IDictionary<string, object> _jsonObject, string _fieldName, out IDictionary<string, object> _value)
 		{
 			_value = null;
@@ -232,39 +232,39 @@ namespace Webserver.WebAPI
 			return flag;
 		}
 
-		// Token: 0x04009E76 RID: 40566
+		// Token: 0x04009EE1 RID: 40673
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyPositionX = JsonWriter.GetEncodedPropertyNameWithBeginObject("x");
 
-		// Token: 0x04009E77 RID: 40567
+		// Token: 0x04009EE2 RID: 40674
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyPositionY = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("y");
 
-		// Token: 0x04009E78 RID: 40568
+		// Token: 0x04009EE3 RID: 40675
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyPositionZ = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("z");
 
-		// Token: 0x04009E79 RID: 40569
+		// Token: 0x04009EE4 RID: 40676
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyDays = JsonWriter.GetEncodedPropertyNameWithBeginObject("days");
 
-		// Token: 0x04009E7A RID: 40570
+		// Token: 0x04009EE5 RID: 40677
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyHours = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("hours");
 
-		// Token: 0x04009E7B RID: 40571
+		// Token: 0x04009EE6 RID: 40678
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyMinutes = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("minutes");
 
-		// Token: 0x04009E7C RID: 40572
+		// Token: 0x04009EE7 RID: 40679
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyCombinedString = JsonWriter.GetEncodedPropertyNameWithBeginObject("combinedString");
 
-		// Token: 0x04009E7D RID: 40573
+		// Token: 0x04009EE8 RID: 40680
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyPlatformId = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("platformId");
 
-		// Token: 0x04009E7E RID: 40574
+		// Token: 0x04009EE9 RID: 40681
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyUserId = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("userId");
 	}

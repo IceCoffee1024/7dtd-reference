@@ -3,25 +3,25 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A32 RID: 6706
+	// Token: 0x02001A44 RID: 6724
 	[Preserve]
 	public class ActionUpdateBossGroup : BaseAction
 	{
-		// Token: 0x0600CC56 RID: 52310 RVA: 0x004A9021 File Offset: 0x004A7221
+		// Token: 0x0600CCC6 RID: 52422 RVA: 0x004AC359 File Offset: 0x004AA559
 		public override BaseAction.ActionCompleteStates OnPerformAction()
 		{
 			GameEventManager.Current.UpdateBossGroupType(base.Owner.CurrentBossGroupID, this.bossGroupType);
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CC57 RID: 52311 RVA: 0x004A903F File Offset: 0x004A723F
+		// Token: 0x0600CCC7 RID: 52423 RVA: 0x004AC377 File Offset: 0x004AA577
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
 			properties.ParseEnum<BossGroup.BossGroupTypes>(ActionUpdateBossGroup.PropGroupType, ref this.bossGroupType);
 		}
 
-		// Token: 0x0600CC58 RID: 52312 RVA: 0x004A9059 File Offset: 0x004A7259
+		// Token: 0x0600CCC8 RID: 52424 RVA: 0x004AC391 File Offset: 0x004AA591
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -31,11 +31,11 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009AE9 RID: 39657
+		// Token: 0x04009B54 RID: 39764
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public BossGroup.BossGroupTypes bossGroupType;
 
-		// Token: 0x04009AEA RID: 39658
+		// Token: 0x04009B55 RID: 39765
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropGroupType = "group_type";
 	}

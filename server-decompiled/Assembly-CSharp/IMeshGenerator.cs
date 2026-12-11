@@ -1,11 +1,11 @@
 ﻿using System;
 
-// Token: 0x0200064B RID: 1611
+// Token: 0x0200064A RID: 1610
 public interface IMeshGenerator
 {
-	// Token: 0x0600344A RID: 13386
+	// Token: 0x06003461 RID: 13409
 	bool IsLayerEmpty(int _layerIdx);
 
-	// Token: 0x0600344B RID: 13387
+	// Token: 0x06003462 RID: 13410
 	bool IsLayerEmpty(int _startLayerIdx, int _endLayerIdx);
 }

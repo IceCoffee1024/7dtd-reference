@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000685 RID: 1669
+// Token: 0x02000684 RID: 1668
 [Preserve]
 public class IsItemActive : TargetedCompareRequirementBase
 {
-	// Token: 0x06003550 RID: 13648 RVA: 0x00160DC4 File Offset: 0x0015EFC4
+	// Token: 0x06003567 RID: 13671 RVA: 0x0016139C File Offset: 0x0015F59C
 	public override bool IsValid(MinEventParams _params)
 	{
 		if (!base.IsValid(_params))

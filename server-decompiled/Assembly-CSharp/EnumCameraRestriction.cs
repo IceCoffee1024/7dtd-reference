@@ -1,12 +1,12 @@
 ﻿using System;
 
-// Token: 0x02001212 RID: 4626
+// Token: 0x02001217 RID: 4631
 public enum EnumCameraRestriction
 {
-	// Token: 0x04006E00 RID: 28160
+	// Token: 0x04006E1E RID: 28190
 	Disabled,
-	// Token: 0x04006E01 RID: 28161
+	// Token: 0x04006E1F RID: 28191
 	FirstPersonOnly,
-	// Token: 0x04006E02 RID: 28162
+	// Token: 0x04006E20 RID: 28192
 	ThirdPersonOnly
 }

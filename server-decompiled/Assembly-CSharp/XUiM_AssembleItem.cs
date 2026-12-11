@@ -1,11 +1,12 @@
 ﻿using System;
+using Services.Analytics.Events;
 
-// Token: 0x0200114C RID: 4428
+// Token: 0x0200114F RID: 4431
 public class XUiM_AssembleItem : XUiModel
 {
-	// Token: 0x17001052 RID: 4178
-	// (get) Token: 0x06008B72 RID: 35698 RVA: 0x00352CD1 File Offset: 0x00350ED1
-	// (set) Token: 0x06008B73 RID: 35699 RVA: 0x00352CD9 File Offset: 0x00350ED9
+	// Token: 0x17001055 RID: 4181
+	// (get) Token: 0x06008B9B RID: 35739 RVA: 0x00354741 File Offset: 0x00352941
+	// (set) Token: 0x06008B9C RID: 35740 RVA: 0x00354749 File Offset: 0x00352949
 	public ItemStack CurrentItem
 	{
 		get
@@ -22,9 +23,9 @@ public class XUiM_AssembleItem : XUiModel
 		}
 	}
 
-	// Token: 0x17001053 RID: 4179
-	// (get) Token: 0x06008B74 RID: 35700 RVA: 0x00352CEB File Offset: 0x00350EEB
-	// (set) Token: 0x06008B75 RID: 35701 RVA: 0x00352CF3 File Offset: 0x00350EF3
+	// Token: 0x17001056 RID: 4182
+	// (get) Token: 0x06008B9D RID: 35741 RVA: 0x0035475B File Offset: 0x0035295B
+	// (set) Token: 0x06008B9E RID: 35742 RVA: 0x00354763 File Offset: 0x00352963
 	public XUiC_ItemStack CurrentItemStackController
 	{
 		get
@@ -45,9 +46,9 @@ public class XUiM_AssembleItem : XUiModel
 		}
 	}
 
-	// Token: 0x17001054 RID: 4180
-	// (get) Token: 0x06008B76 RID: 35702 RVA: 0x00352D24 File Offset: 0x00350F24
-	// (set) Token: 0x06008B77 RID: 35703 RVA: 0x00352D2C File Offset: 0x00350F2C
+	// Token: 0x17001057 RID: 4183
+	// (get) Token: 0x06008B9F RID: 35743 RVA: 0x00354794 File Offset: 0x00352994
+	// (set) Token: 0x06008BA0 RID: 35744 RVA: 0x0035479C File Offset: 0x0035299C
 	public XUiC_EquipmentStack CurrentEquipmentStackController
 	{
 		get
@@ -60,16 +61,16 @@ public class XUiM_AssembleItem : XUiModel
 		}
 	}
 
-	// Token: 0x17001055 RID: 4181
-	// (get) Token: 0x06008B78 RID: 35704 RVA: 0x00352D35 File Offset: 0x00350F35
-	// (set) Token: 0x06008B79 RID: 35705 RVA: 0x00352D3D File Offset: 0x00350F3D
+	// Token: 0x17001058 RID: 4184
+	// (get) Token: 0x06008BA1 RID: 35745 RVA: 0x003547A5 File Offset: 0x003529A5
+	// (set) Token: 0x06008BA2 RID: 35746 RVA: 0x003547AD File Offset: 0x003529AD
 	public int PartCount
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x06008B7A RID: 35706 RVA: 0x00352D48 File Offset: 0x00350F48
+	// Token: 0x06008BA3 RID: 35747 RVA: 0x003547B8 File Offset: 0x003529B8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetPartCount()
 	{
@@ -88,7 +89,7 @@ public class XUiM_AssembleItem : XUiModel
 		}
 	}
 
-	// Token: 0x06008B7B RID: 35707 RVA: 0x00352DC8 File Offset: 0x00350FC8
+	// Token: 0x06008BA4 RID: 35748 RVA: 0x00354838 File Offset: 0x00352A38
 	public void RefreshAssembleItem()
 	{
 		this.PartCount = 0;
@@ -107,7 +108,16 @@ public class XUiM_AssembleItem : XUiModel
 		}
 		if (this.CurrentItemStackController != null)
 		{
-			this.CurrentItemStackController.ForceSetItemStack(this.CurrentItem);
+			Inventory inventory = ((this.CurrentItemStackController.StackLocation == XUiC_ItemStack.StackLocationTypes.ToolBelt) ? this.CurrentItemStackController.xui.PlayerInventory.Toolbelt : null);
+			if (inventory != null)
+			{
+				inventory.ToolBeltChangeType = new ToolBeltUsageEventData.ChangeTypes?(ToolBeltUsageEventData.ChangeTypes.ChangedMod);
+			}
+			this.CurrentItemStackController.ItemStack = this.CurrentItem;
+			if (inventory != null)
+			{
+				inventory.ToolBeltChangeType = null;
+			}
 			this.CurrentItemStackController.AssembleLock = true;
 		}
 		if (this.currentEquipmentStackController != null)
@@ -120,7 +130,7 @@ public class XUiM_AssembleItem : XUiModel
 		}
 	}
 
-	// Token: 0x06008B7C RID: 35708 RVA: 0x00352E78 File Offset: 0x00351078
+	// Token: 0x06008BA5 RID: 35749 RVA: 0x0035492C File Offset: 0x00352B2C
 	public bool AddPartToItem(ItemStack _partStack, out ItemStack _resultStack)
 	{
 		if (this.CurrentItem == null || this.CurrentItem.IsEmpty())
@@ -236,7 +246,7 @@ public class XUiM_AssembleItem : XUiModel
 		return false;
 	}
 
-	// Token: 0x06008B7D RID: 35709 RVA: 0x003532BB File Offset: 0x003514BB
+	// Token: 0x06008BA6 RID: 35750 RVA: 0x00354D6F File Offset: 0x00352F6F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateAssembleWindow()
 	{
@@ -247,18 +257,18 @@ public class XUiM_AssembleItem : XUiModel
 		}
 	}
 
-	// Token: 0x0400677D RID: 26493
+	// Token: 0x04006793 RID: 26515
 	public XUiC_AssembleWindow AssembleWindow;
 
-	// Token: 0x0400677E RID: 26494
+	// Token: 0x04006794 RID: 26516
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemStack currentItem;
 
-	// Token: 0x0400677F RID: 26495
+	// Token: 0x04006795 RID: 26517
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ItemStack currentItemStackController;
 
-	// Token: 0x04006780 RID: 26496
+	// Token: 0x04006796 RID: 26518
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_EquipmentStack currentEquipmentStackController;
 }

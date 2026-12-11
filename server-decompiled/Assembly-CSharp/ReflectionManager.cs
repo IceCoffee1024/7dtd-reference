@@ -4,10 +4,10 @@ using ShinyScreenSpaceRaytracedReflections;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Token: 0x02001394 RID: 5012
+// Token: 0x02001399 RID: 5017
 public class ReflectionManager
 {
-	// Token: 0x06009D68 RID: 40296 RVA: 0x003B74D6 File Offset: 0x003B56D6
+	// Token: 0x06009DA1 RID: 40353 RVA: 0x003B9A32 File Offset: 0x003B7C32
 	public static ReflectionManager Create(EntityPlayerLocal player)
 	{
 		ReflectionManager reflectionManager = new ReflectionManager();
@@ -16,7 +16,7 @@ public class ReflectionManager
 		return reflectionManager;
 	}
 
-	// Token: 0x06009D69 RID: 40297 RVA: 0x003B74EC File Offset: 0x003B56EC
+	// Token: 0x06009DA2 RID: 40354 RVA: 0x003B9A48 File Offset: 0x003B7C48
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Init()
 	{
@@ -40,7 +40,7 @@ public class ReflectionManager
 		this.ApplyProbeOptions(@int, @bool);
 	}
 
-	// Token: 0x06009D6A RID: 40298 RVA: 0x003B75B4 File Offset: 0x003B57B4
+	// Token: 0x06009DA3 RID: 40355 RVA: 0x003B9B10 File Offset: 0x003B7D10
 	public static void ApplyOptions(bool useSimple = false)
 	{
 		int num = GamePrefs.GetInt(EnumGamePrefs.OptionsGfxReflectQuality);
@@ -61,7 +61,7 @@ public class ReflectionManager
 		}
 	}
 
-	// Token: 0x06009D6B RID: 40299 RVA: 0x003B7620 File Offset: 0x003B5820
+	// Token: 0x06009DA4 RID: 40356 RVA: 0x003B9B7C File Offset: 0x003B7D7C
 	public void Destroy()
 	{
 		global::UnityEngine.Object.Destroy(this.managerObj);
@@ -85,7 +85,7 @@ public class ReflectionManager
 		}
 	}
 
-	// Token: 0x06009D6C RID: 40300 RVA: 0x003B76BC File Offset: 0x003B58BC
+	// Token: 0x06009DA5 RID: 40357 RVA: 0x003B9C18 File Offset: 0x003B7E18
 	public void LightChanged(Vector3 lightPos)
 	{
 		ReflectionManager.Probe probe = this.mainProbe;
@@ -99,7 +99,7 @@ public class ReflectionManager
 		}
 	}
 
-	// Token: 0x06009D6D RID: 40301 RVA: 0x003B7714 File Offset: 0x003B5914
+	// Token: 0x06009DA6 RID: 40358 RVA: 0x003B9C70 File Offset: 0x003B7E70
 	public void FrameUpdate()
 	{
 		if (ReflectionManager.optionsSelected.resolution == 0)
@@ -239,7 +239,7 @@ public class ReflectionManager
 		}
 	}
 
-	// Token: 0x06009D6E RID: 40302 RVA: 0x003B7BAC File Offset: 0x003B5DAC
+	// Token: 0x06009DA7 RID: 40359 RVA: 0x003BA108 File Offset: 0x003B8308
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SortProbes(Vector3 pos)
 	{
@@ -251,7 +251,7 @@ public class ReflectionManager
 		this.probes.Sort(this.sorter);
 	}
 
-	// Token: 0x06009D6F RID: 40303 RVA: 0x003B7C0C File Offset: 0x003B5E0C
+	// Token: 0x06009DA8 RID: 40360 RVA: 0x003BA168 File Offset: 0x003B8368
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ReflectionManager.Probe AddProbe(Transform parentT, bool isMain)
 	{
@@ -283,7 +283,7 @@ public class ReflectionManager
 		return probe;
 	}
 
-	// Token: 0x06009D70 RID: 40304 RVA: 0x003B7CD0 File Offset: 0x003B5ED0
+	// Token: 0x06009DA9 RID: 40361 RVA: 0x003BA22C File Offset: 0x003B842C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ApplyProbeOptions(int quality, bool useShadows)
 	{
@@ -362,7 +362,7 @@ public class ReflectionManager
 		this.ApplyWaterSetting();
 	}
 
-	// Token: 0x06009D71 RID: 40305 RVA: 0x003B7F04 File Offset: 0x003B6104
+	// Token: 0x06009DAA RID: 40362 RVA: 0x003BA460 File Offset: 0x003B8660
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ApplyProbeOptions(ReflectionManager.Probe probe, bool useShadows)
 	{
@@ -392,13 +392,13 @@ public class ReflectionManager
 		reflectionProbe.timeSlicingMode = ReflectionProbeTimeSlicingMode.NoTimeSlicing;
 	}
 
-	// Token: 0x06009D72 RID: 40306 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06009DAB RID: 40363 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ApplyWaterSetting()
 	{
 	}
 
-	// Token: 0x06009D73 RID: 40307 RVA: 0x003B7FF0 File Offset: 0x003B61F0
+	// Token: 0x06009DAC RID: 40364 RVA: 0x003BA54C File Offset: 0x003B874C
 	public void ApplyCameraOptions(Camera camera)
 	{
 		int @int = GamePrefs.GetInt(EnumGamePrefs.OptionsGfxSSReflections);
@@ -433,7 +433,7 @@ public class ReflectionManager
 		}
 	}
 
-	// Token: 0x06009D74 RID: 40308 RVA: 0x003B80C0 File Offset: 0x003B62C0
+	// Token: 0x06009DAD RID: 40365 RVA: 0x003BA61C File Offset: 0x003B881C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public RenderTexture CreateTexture(bool autoGenMips)
 	{
@@ -452,103 +452,103 @@ public class ReflectionManager
 		return renderTexture;
 	}
 
-	// Token: 0x040076D5 RID: 30421
+	// Token: 0x040076F9 RID: 30457
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cProbeCount = 1;
 
-	// Token: 0x040076D6 RID: 30422
+	// Token: 0x040076FA RID: 30458
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cUpdateAge = 8f;
 
-	// Token: 0x040076D7 RID: 30423
+	// Token: 0x040076FB RID: 30459
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cUpdatePlayerDistance = 0.3f;
 
-	// Token: 0x040076D8 RID: 30424
+	// Token: 0x040076FC RID: 30460
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cUpdateLightDistance = 15f;
 
-	// Token: 0x040076D9 RID: 30425
+	// Token: 0x040076FD RID: 30461
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cBlendInPerSec = 0.8333333f;
 
-	// Token: 0x040076DA RID: 30426
+	// Token: 0x040076FE RID: 30462
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cOffsetY = 1.55f;
 
-	// Token: 0x040076DB RID: 30427
+	// Token: 0x040076FF RID: 30463
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cIntensityNoShadowsScale = 0.85f;
 
-	// Token: 0x040076DC RID: 30428
+	// Token: 0x04007700 RID: 30464
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityPlayerLocal player;
 
-	// Token: 0x040076DD RID: 30429
+	// Token: 0x04007701 RID: 30465
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameObject managerObj;
 
-	// Token: 0x040076DE RID: 30430
+	// Token: 0x04007702 RID: 30466
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ReflectionManager.Probe mainProbe;
 
-	// Token: 0x040076DF RID: 30431
+	// Token: 0x04007703 RID: 30467
 	[PublicizedFrom(EAccessModifier.Private)]
 	public RenderTexture mainTex;
 
-	// Token: 0x040076E0 RID: 30432
+	// Token: 0x04007704 RID: 30468
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<ReflectionManager.Probe> probes;
 
-	// Token: 0x040076E1 RID: 30433
+	// Token: 0x04007705 RID: 30469
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hasCopySupport;
 
-	// Token: 0x040076E2 RID: 30434
+	// Token: 0x04007706 RID: 30470
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float blendPer;
 
-	// Token: 0x040076E3 RID: 30435
+	// Token: 0x04007707 RID: 30471
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 blendPos;
 
-	// Token: 0x040076E4 RID: 30436
+	// Token: 0x04007708 RID: 30472
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ReflectionManager.Probe blendProbe;
 
-	// Token: 0x040076E5 RID: 30437
+	// Token: 0x04007709 RID: 30473
 	[PublicizedFrom(EAccessModifier.Private)]
 	public RenderTexture blendTex;
 
-	// Token: 0x040076E6 RID: 30438
+	// Token: 0x0400770A RID: 30474
 	[PublicizedFrom(EAccessModifier.Private)]
 	public RenderTexture captureTex;
 
-	// Token: 0x040076E7 RID: 30439
+	// Token: 0x0400770B RID: 30475
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ReflectionManager.Probe renderProbe;
 
-	// Token: 0x040076E8 RID: 30440
+	// Token: 0x0400770C RID: 30476
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float renderDuration;
 
-	// Token: 0x040076E9 RID: 30441
+	// Token: 0x0400770D RID: 30477
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int renderId;
 
-	// Token: 0x040076EA RID: 30442
+	// Token: 0x0400770E RID: 30478
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float renderFixTime;
 
-	// Token: 0x040076EB RID: 30443
+	// Token: 0x0400770F RID: 30479
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ReflectionManager.Sorter sorter = new ReflectionManager.Sorter();
 
-	// Token: 0x040076EC RID: 30444
+	// Token: 0x04007710 RID: 30480
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cSkyLayer = 9;
 
-	// Token: 0x040076ED RID: 30445
+	// Token: 0x04007711 RID: 30481
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static ReflectionManager.Options[] optionsData = new ReflectionManager.Options[]
 	{
@@ -627,11 +627,11 @@ public class ReflectionManager
 		}
 	};
 
-	// Token: 0x040076EE RID: 30446
+	// Token: 0x04007712 RID: 30482
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static ReflectionManager.Options optionsSelected;
 
-	// Token: 0x040076EF RID: 30447
+	// Token: 0x04007713 RID: 30483
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int[] waterTransparencyDistances = new int[]
 	{
@@ -639,35 +639,35 @@ public class ReflectionManager
 		52, 56, 60
 	};
 
-	// Token: 0x02001395 RID: 5013
+	// Token: 0x0200139A RID: 5018
 	public class Probe
 	{
-		// Token: 0x040076F0 RID: 30448
+		// Token: 0x04007714 RID: 30484
 		public Transform t;
 
-		// Token: 0x040076F1 RID: 30449
+		// Token: 0x04007715 RID: 30485
 		public ReflectionProbe reflectionProbe;
 
-		// Token: 0x040076F2 RID: 30450
+		// Token: 0x04007716 RID: 30486
 		public Vector3 worldPos;
 
-		// Token: 0x040076F3 RID: 30451
+		// Token: 0x04007717 RID: 30487
 		public Vector3 forward;
 
-		// Token: 0x040076F4 RID: 30452
+		// Token: 0x04007718 RID: 30488
 		public float distSq;
 
-		// Token: 0x040076F5 RID: 30453
+		// Token: 0x04007719 RID: 30489
 		public float lightLevel;
 
-		// Token: 0x040076F6 RID: 30454
+		// Token: 0x0400771A RID: 30490
 		public float updateTime;
 	}
 
-	// Token: 0x02001396 RID: 5014
+	// Token: 0x0200139B RID: 5019
 	public class Sorter : IComparer<ReflectionManager.Probe>
 	{
-		// Token: 0x06009D78 RID: 40312 RVA: 0x003B843C File Offset: 0x003B663C
+		// Token: 0x06009DB1 RID: 40369 RVA: 0x003BA998 File Offset: 0x003B8B98
 		public int Compare(ReflectionManager.Probe _p1, ReflectionManager.Probe _p2)
 		{
 			if (_p1.distSq < _p2.distSq)
@@ -682,35 +682,35 @@ public class ReflectionManager
 		}
 	}
 
-	// Token: 0x02001397 RID: 5015
+	// Token: 0x0200139C RID: 5020
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct Options
 	{
-		// Token: 0x040076F7 RID: 30455
+		// Token: 0x0400771B RID: 30491
 		public int rate;
 
-		// Token: 0x040076F8 RID: 30456
+		// Token: 0x0400771C RID: 30492
 		public float rateScale;
 
-		// Token: 0x040076F9 RID: 30457
+		// Token: 0x0400771D RID: 30493
 		public float rateRender;
 
-		// Token: 0x040076FA RID: 30458
+		// Token: 0x0400771E RID: 30494
 		public float playerVel;
 
-		// Token: 0x040076FB RID: 30459
+		// Token: 0x0400771F RID: 30495
 		public float farClip;
 
-		// Token: 0x040076FC RID: 30460
+		// Token: 0x04007720 RID: 30496
 		public float shadowDist;
 
-		// Token: 0x040076FD RID: 30461
+		// Token: 0x04007721 RID: 30497
 		public int resolution;
 
-		// Token: 0x040076FE RID: 30462
+		// Token: 0x04007722 RID: 30498
 		public float intensity;
 
-		// Token: 0x040076FF RID: 30463
+		// Token: 0x04007723 RID: 30499
 		public int mask;
 	}
 }

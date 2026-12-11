@@ -1,18 +1,18 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001185 RID: 4485
+// Token: 0x02001188 RID: 4488
 public class XUiV_Rect : XUiView_WidgetBased
 {
-	// Token: 0x06008E7E RID: 36478 RVA: 0x0035D34C File Offset: 0x0035B54C
+	// Token: 0x06008EA7 RID: 36519 RVA: 0x0035EE24 File Offset: 0x0035D024
 	public XUiV_Rect(XUi _xui, string _id)
 		: base(_xui, _id)
 	{
 	}
 
-	// Token: 0x17001111 RID: 4369
-	// (get) Token: 0x06008E7F RID: 36479 RVA: 0x0035E483 File Offset: 0x0035C683
-	// (set) Token: 0x06008E80 RID: 36480 RVA: 0x0035E48B File Offset: 0x0035C68B
+	// Token: 0x17001114 RID: 4372
+	// (get) Token: 0x06008EA8 RID: 36520 RVA: 0x0035FF5B File Offset: 0x0035E15B
+	// (set) Token: 0x06008EA9 RID: 36521 RVA: 0x0035FF63 File Offset: 0x0035E163
 	[XuiXmlAttribute("disablefallthrough", false)]
 	public bool DisableFallthrough
 	{
@@ -26,8 +26,8 @@ public class XUiV_Rect : XUiView_WidgetBased
 		}
 	}
 
-	// Token: 0x17001112 RID: 4370
-	// (get) Token: 0x06008E81 RID: 36481 RVA: 0x0035E494 File Offset: 0x0035C694
+	// Token: 0x17001115 RID: 4373
+	// (get) Token: 0x06008EAA RID: 36522 RVA: 0x0035FF6C File Offset: 0x0035E16C
 	public override bool HasAnyEvent
 	{
 		get
@@ -36,14 +36,14 @@ public class XUiV_Rect : XUiView_WidgetBased
 		}
 	}
 
-	// Token: 0x06008E82 RID: 36482 RVA: 0x0035E4A6 File Offset: 0x0035C6A6
+	// Token: 0x06008EAB RID: 36523 RVA: 0x0035FF7E File Offset: 0x0035E17E
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void createComponents(GameObject _go)
 	{
 		_go.AddComponent<UIWidget>();
 	}
 
-	// Token: 0x06008E83 RID: 36483 RVA: 0x0035E4AF File Offset: 0x0035C6AF
+	// Token: 0x06008EAC RID: 36524 RVA: 0x0035FF87 File Offset: 0x0035E187
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void captureComponents()
 	{
@@ -51,7 +51,7 @@ public class XUiV_Rect : XUiView_WidgetBased
 		this.widget = this.uiTransform.gameObject.GetComponent<UIWidget>();
 	}
 
-	// Token: 0x06008E84 RID: 36484 RVA: 0x0035E4CD File Offset: 0x0035C6CD
+	// Token: 0x06008EAD RID: 36525 RVA: 0x0035FFA5 File Offset: 0x0035E1A5
 	public override void InitView()
 	{
 		base.InitView();
@@ -60,7 +60,7 @@ public class XUiV_Rect : XUiView_WidgetBased
 		this.updateData();
 	}
 
-	// Token: 0x06008E85 RID: 36485 RVA: 0x0035E504 File Offset: 0x0035C704
+	// Token: 0x06008EAE RID: 36526 RVA: 0x0035FFDC File Offset: 0x0035E1DC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void refreshBoxCollider()
 	{
@@ -74,7 +74,7 @@ public class XUiV_Rect : XUiView_WidgetBased
 		this.collider.center = center;
 	}
 
-	// Token: 0x040068C0 RID: 26816
+	// Token: 0x040068D6 RID: 26838
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool disableFallthrough;
 }

@@ -4,10 +4,10 @@ using Steamworks;
 
 namespace Platform.Steam
 {
-	// Token: 0x02001CDE RID: 7390
+	// Token: 0x02001CF2 RID: 7410
 	public class AchievementManager : IAchievementManager
 	{
-		// Token: 0x0600DABC RID: 55996 RVA: 0x004E4030 File Offset: 0x004E2230
+		// Token: 0x0600DB38 RID: 56120 RVA: 0x004E784C File Offset: 0x004E5A4C
 		public AchievementManager()
 		{
 			this.m_UserStatsReceived = Callback<UserStatsReceived_t>.Create(new Callback<UserStatsReceived_t>.DispatchDelegate(this.UserStatsReceived_Callback));
@@ -15,7 +15,7 @@ namespace Platform.Steam
 			this.m_UserAchievementStored_t = Callback<UserAchievementStored_t>.Create(new Callback<UserAchievementStored_t>.DispatchDelegate(this.UserAchievementStored_Callback));
 		}
 
-		// Token: 0x0600DABD RID: 55997 RVA: 0x004E409E File Offset: 0x004E229E
+		// Token: 0x0600DB39 RID: 56121 RVA: 0x004E78BA File Offset: 0x004E5ABA
 		public void Init(IPlatform _owner)
 		{
 			_owner.User.UserLoggedIn += delegate(IPlatform _sender)
@@ -24,7 +24,7 @@ namespace Platform.Steam
 			};
 		}
 
-		// Token: 0x0600DABE RID: 55998 RVA: 0x004E40CC File Offset: 0x004E22CC
+		// Token: 0x0600DB3A RID: 56122 RVA: 0x004E78E8 File Offset: 0x004E5AE8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void UserStatsReceived_Callback(UserStatsReceived_t _result)
 		{
@@ -34,7 +34,7 @@ namespace Platform.Steam
 			}
 			if (_result.m_eResult != EResult.k_EResultOK)
 			{
-				Log.Error("AchievementManager: RequestStats failed: {0}", new object[] { _result.m_eResult.ToStringCached<EResult>() });
+				Log.Error("AchievementManager: RequestStats failed: " + _result.m_eResult.ToStringCached<EResult>());
 				return;
 			}
 			if (this.steamStatsCache.Count > 0)
@@ -81,28 +81,28 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DABF RID: 55999 RVA: 0x004E4204 File Offset: 0x004E2404
+		// Token: 0x0600DB3B RID: 56123 RVA: 0x004E7A1C File Offset: 0x004E5C1C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void UserStatsStored_Callback(UserStatsStored_t _result)
 		{
 			Log.Out("AchievementManager.UserStatsStored_Callback, result={0}", new object[] { _result.m_eResult.ToStringCached<EResult>() });
 		}
 
-		// Token: 0x0600DAC0 RID: 56000 RVA: 0x004E4224 File Offset: 0x004E2424
+		// Token: 0x0600DB3C RID: 56124 RVA: 0x004E7A3C File Offset: 0x004E5C3C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void UserAchievementStored_Callback(UserAchievementStored_t _result)
 		{
 			Log.Out("AchievementManager.UserAchievementStored_Callback, name={0}, cur={1}, max={2}", new object[] { _result.m_rgchAchievementName, _result.m_nCurProgress, _result.m_nMaxProgress });
 		}
 
-		// Token: 0x0600DAC1 RID: 56001 RVA: 0x004E425C File Offset: 0x004E245C
+		// Token: 0x0600DB3D RID: 56125 RVA: 0x004E7A74 File Offset: 0x004E5C74
 		public void ShowAchievementsUi()
 		{
 			Log.Out("AchievementManager.ShowAchievementsUI");
 			SteamFriends.ActivateGameOverlay("Achievements");
 		}
 
-		// Token: 0x0600DAC2 RID: 56002 RVA: 0x004E4274 File Offset: 0x004E2474
+		// Token: 0x0600DB3E RID: 56126 RVA: 0x004E7A8C File Offset: 0x004E5C8C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void SendAchievementEvent(EnumAchievementManagerAchievement _achievement)
 		{
@@ -120,7 +120,7 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DAC3 RID: 56003 RVA: 0x004E42E0 File Offset: 0x004E24E0
+		// Token: 0x0600DB3F RID: 56127 RVA: 0x004E7AF8 File Offset: 0x004E5CF8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void SetAchievementStatValueFloat(EnumAchievementDataStat _stat, float _value)
 		{
@@ -133,7 +133,7 @@ namespace Platform.Steam
 			SteamUserStats.SetStat(statCacheEntry.name, _value);
 		}
 
-		// Token: 0x0600DAC4 RID: 56004 RVA: 0x004E4330 File Offset: 0x004E2530
+		// Token: 0x0600DB40 RID: 56128 RVA: 0x004E7B48 File Offset: 0x004E5D48
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void SetAchievementStatValueInt(EnumAchievementDataStat _stat, int _value)
 		{
@@ -146,7 +146,7 @@ namespace Platform.Steam
 			SteamUserStats.SetStat(statCacheEntry.name, _value);
 		}
 
-		// Token: 0x0600DAC5 RID: 56005 RVA: 0x004E4380 File Offset: 0x004E2580
+		// Token: 0x0600DB41 RID: 56129 RVA: 0x004E7B98 File Offset: 0x004E5D98
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float GetAchievementStatValueFloat(EnumAchievementDataStat _stat)
 		{
@@ -158,7 +158,7 @@ namespace Platform.Steam
 			return 0f;
 		}
 
-		// Token: 0x0600DAC6 RID: 56006 RVA: 0x004E43B4 File Offset: 0x004E25B4
+		// Token: 0x0600DB42 RID: 56130 RVA: 0x004E7BCC File Offset: 0x004E5DCC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int GetAchievementStatValueInt(EnumAchievementDataStat _stat)
 		{
@@ -170,7 +170,7 @@ namespace Platform.Steam
 			return 0;
 		}
 
-		// Token: 0x0600DAC7 RID: 56007 RVA: 0x004E43E4 File Offset: 0x004E25E4
+		// Token: 0x0600DB43 RID: 56131 RVA: 0x004E7BFC File Offset: 0x004E5DFC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool IsAchievementLocked(EnumAchievementManagerAchievement _achievement)
 		{
@@ -178,7 +178,7 @@ namespace Platform.Steam
 			return this.steamAchievementsCache.TryGetValue(_achievement, out achievementCacheEntry) && achievementCacheEntry.locked;
 		}
 
-		// Token: 0x0600DAC8 RID: 56008 RVA: 0x004E440C File Offset: 0x004E260C
+		// Token: 0x0600DB44 RID: 56132 RVA: 0x004E7C24 File Offset: 0x004E5E24
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void UpdateAchievement(EnumAchievementDataStat _stat, float _newValue)
 		{
@@ -193,7 +193,7 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DAC9 RID: 56009 RVA: 0x004E4464 File Offset: 0x004E2664
+		// Token: 0x0600DB45 RID: 56133 RVA: 0x004E7C7C File Offset: 0x004E5E7C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void UpdateAchievement(EnumAchievementDataStat _stat, int _newValue)
 		{
@@ -208,13 +208,13 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DACA RID: 56010 RVA: 0x004E44BC File Offset: 0x004E26BC
+		// Token: 0x0600DB46 RID: 56134 RVA: 0x004E7CD4 File Offset: 0x004E5ED4
 		public bool IsAchievementStatSupported(EnumAchievementDataStat _stat)
 		{
 			return _stat != EnumAchievementDataStat.HighestGamestage;
 		}
 
-		// Token: 0x0600DACB RID: 56011 RVA: 0x004E44D8 File Offset: 0x004E26D8
+		// Token: 0x0600DB47 RID: 56135 RVA: 0x004E7CF0 File Offset: 0x004E5EF0
 		public void SetAchievementStat(EnumAchievementDataStat _stat, int _value)
 		{
 			if (!_stat.IsSupported())
@@ -261,7 +261,7 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DACC RID: 56012 RVA: 0x004E4580 File Offset: 0x004E2780
+		// Token: 0x0600DB48 RID: 56136 RVA: 0x004E7D98 File Offset: 0x004E5F98
 		public void SetAchievementStat(EnumAchievementDataStat _stat, float _value)
 		{
 			if (!_stat.IsSupported())
@@ -308,13 +308,13 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DACD RID: 56013 RVA: 0x004E4626 File Offset: 0x004E2826
+		// Token: 0x0600DB49 RID: 56137 RVA: 0x004E7E3E File Offset: 0x004E603E
 		public void ResetStats(bool _andAchievements)
 		{
 			SteamUserStats.ResetAllStats(_andAchievements);
 		}
 
-		// Token: 0x0600DACE RID: 56014 RVA: 0x004E4630 File Offset: 0x004E2830
+		// Token: 0x0600DB4A RID: 56138 RVA: 0x004E7E48 File Offset: 0x004E6048
 		public void UnlockAllAchievements()
 		{
 			for (int i = 0; i < 19; i++)
@@ -337,37 +337,37 @@ namespace Platform.Steam
 			}
 		}
 
-		// Token: 0x0600DACF RID: 56015 RVA: 0x004E46AB File Offset: 0x004E28AB
+		// Token: 0x0600DB4B RID: 56139 RVA: 0x004E7EC3 File Offset: 0x004E60C3
 		public void Destroy()
 		{
 			Log.Out("AchievementManager.Cleanup");
 		}
 
-		// Token: 0x0400A606 RID: 42502
+		// Token: 0x0400A679 RID: 42617
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Callback<UserStatsReceived_t> m_UserStatsReceived;
 
-		// Token: 0x0400A607 RID: 42503
+		// Token: 0x0400A67A RID: 42618
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Callback<UserStatsStored_t> m_UserStatsStored;
 
-		// Token: 0x0400A608 RID: 42504
+		// Token: 0x0400A67B RID: 42619
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Callback<UserAchievementStored_t> m_UserAchievementStored_t;
 
-		// Token: 0x0400A609 RID: 42505
+		// Token: 0x0400A67C RID: 42620
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Dictionary<EnumAchievementDataStat, AchievementManager.StatCacheEntry> steamStatsCache = new EnumDictionary<EnumAchievementDataStat, AchievementManager.StatCacheEntry>();
 
-		// Token: 0x0400A60A RID: 42506
+		// Token: 0x0400A67D RID: 42621
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Dictionary<EnumAchievementManagerAchievement, AchievementManager.AchievementCacheEntry> steamAchievementsCache = new EnumDictionary<EnumAchievementManagerAchievement, AchievementManager.AchievementCacheEntry>();
 
-		// Token: 0x02001CDF RID: 7391
+		// Token: 0x02001CF3 RID: 7411
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly struct StatCacheEntry
 		{
-			// Token: 0x0600DAD0 RID: 56016 RVA: 0x004E46B7 File Offset: 0x004E28B7
+			// Token: 0x0600DB4C RID: 56140 RVA: 0x004E7ECF File Offset: 0x004E60CF
 			public StatCacheEntry(string _name, int _iValue, float _fValue)
 			{
 				this.name = _name;
@@ -375,31 +375,31 @@ namespace Platform.Steam
 				this.fValue = _fValue;
 			}
 
-			// Token: 0x0400A60B RID: 42507
+			// Token: 0x0400A67E RID: 42622
 			public readonly string name;
 
-			// Token: 0x0400A60C RID: 42508
+			// Token: 0x0400A67F RID: 42623
 			public readonly int iValue;
 
-			// Token: 0x0400A60D RID: 42509
+			// Token: 0x0400A680 RID: 42624
 			public readonly float fValue;
 		}
 
-		// Token: 0x02001CE0 RID: 7392
+		// Token: 0x02001CF4 RID: 7412
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly struct AchievementCacheEntry
 		{
-			// Token: 0x0600DAD1 RID: 56017 RVA: 0x004E46CE File Offset: 0x004E28CE
+			// Token: 0x0600DB4D RID: 56141 RVA: 0x004E7EE6 File Offset: 0x004E60E6
 			public AchievementCacheEntry(string _name, bool _locked)
 			{
 				this.name = _name;
 				this.locked = _locked;
 			}
 
-			// Token: 0x0400A60E RID: 42510
+			// Token: 0x0400A681 RID: 42625
 			public readonly string name;
 
-			// Token: 0x0400A60F RID: 42511
+			// Token: 0x0400A682 RID: 42626
 			public readonly bool locked;
 		}
 	}

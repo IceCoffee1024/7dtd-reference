@@ -1,21 +1,21 @@
 ﻿using System;
 
-// Token: 0x02000CF1 RID: 3313
+// Token: 0x02000CF2 RID: 3314
 public static class ScopedChunkAccess
 {
-	// Token: 0x060064F1 RID: 25841 RVA: 0x0027BCE4 File Offset: 0x00279EE4
+	// Token: 0x06006512 RID: 25874 RVA: 0x0027D05C File Offset: 0x0027B25C
 	public static ScopedChunkReadAccess GetChunkReadAccess(ChunkCluster chunks, int x, int z)
 	{
 		return new ScopedChunkReadAccess(chunks.GetChunkSync(x, z));
 	}
 
-	// Token: 0x060064F2 RID: 25842 RVA: 0x0027BCF3 File Offset: 0x00279EF3
+	// Token: 0x06006513 RID: 25875 RVA: 0x0027D06B File Offset: 0x0027B26B
 	public static ScopedChunkWriteAccess GetChunkWriteAccess(ChunkCluster chunks, int x, int z)
 	{
 		return new ScopedChunkWriteAccess(chunks.GetChunkSync(x, z));
 	}
 
-	// Token: 0x060064F3 RID: 25843 RVA: 0x0027BD02 File Offset: 0x00279F02
+	// Token: 0x06006514 RID: 25876 RVA: 0x0027D07A File Offset: 0x0027B27A
 	public static ScopedChunkWriteAccess GetChunkWriteAccess(ChunkCluster chunks, long key)
 	{
 		return new ScopedChunkWriteAccess(chunks.GetChunkSync(key));

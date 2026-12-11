@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200043D RID: 1085
+// Token: 0x0200043C RID: 1084
 [Preserve]
 public class EAIDodge : EAIBase
 {
-	// Token: 0x06002117 RID: 8471 RVA: 0x000C8263 File Offset: 0x000C6463
+	// Token: 0x06002121 RID: 8481 RVA: 0x000C8357 File Offset: 0x000C6557
 	public override void Init(EntityAlive _theEntity)
 	{
 		base.Init(_theEntity);
@@ -16,7 +16,7 @@ public class EAIDodge : EAIBase
 		this.actionkDuration = 1f;
 	}
 
-	// Token: 0x06002118 RID: 8472 RVA: 0x000C8290 File Offset: 0x000C6490
+	// Token: 0x06002122 RID: 8482 RVA: 0x000C8384 File Offset: 0x000C6584
 	public override void SetData(Dictionary<string, string> data)
 	{
 		base.SetData(data);
@@ -33,7 +33,7 @@ public class EAIDodge : EAIBase
 		base.GetData(data, "unreachableRange", ref this.unreachableRange);
 	}
 
-	// Token: 0x06002119 RID: 8473 RVA: 0x000C832C File Offset: 0x000C652C
+	// Token: 0x06002123 RID: 8483 RVA: 0x000C8420 File Offset: 0x000C6620
 	public override bool CanExecute()
 	{
 		if (this.theEntity.IsDancing)
@@ -60,20 +60,20 @@ public class EAIDodge : EAIBase
 		return !(this.entityTarget == null) && this.InRange() && this.theEntity.CanSee(this.entityTarget);
 	}
 
-	// Token: 0x0600211A RID: 8474 RVA: 0x000C8433 File Offset: 0x000C6633
+	// Token: 0x06002124 RID: 8484 RVA: 0x000C8527 File Offset: 0x000C6727
 	public override void Start()
 	{
 		this.actionTime = 0f;
 		this.theEntity.emodel.avatarController.StartAnimationDodge(base.Random.RandomFloat);
 	}
 
-	// Token: 0x0600211B RID: 8475 RVA: 0x000C8460 File Offset: 0x000C6660
+	// Token: 0x06002125 RID: 8485 RVA: 0x000C8554 File Offset: 0x000C6754
 	public override bool Continue()
 	{
 		return this.entityTarget && this.entityTarget.IsAlive() && this.actionTime < this.actionkDuration && this.theEntity.hasBeenAttackedTime <= 0;
 	}
 
-	// Token: 0x0600211C RID: 8476 RVA: 0x000C84A0 File Offset: 0x000C66A0
+	// Token: 0x06002126 RID: 8486 RVA: 0x000C8594 File Offset: 0x000C6794
 	public override void Update()
 	{
 		this.actionTime += 0.05f;
@@ -87,12 +87,12 @@ public class EAIDodge : EAIBase
 		}
 	}
 
-	// Token: 0x0600211D RID: 8477 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06002127 RID: 8487 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void Reset()
 	{
 	}
 
-	// Token: 0x0600211E RID: 8478 RVA: 0x000C84FC File Offset: 0x000C66FC
+	// Token: 0x06002128 RID: 8488 RVA: 0x000C85F0 File Offset: 0x000C67F0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool InRange()
 	{
@@ -100,7 +100,7 @@ public class EAIDodge : EAIBase
 		return distanceSq >= this.minRange * this.minRange && distanceSq <= this.maxRange * this.maxRange;
 	}
 
-	// Token: 0x0600211F RID: 8479 RVA: 0x000C8540 File Offset: 0x000C6740
+	// Token: 0x06002129 RID: 8489 RVA: 0x000C8634 File Offset: 0x000C6834
 	public override string ToString()
 	{
 		bool flag = this.entityTarget && this.InRange();
@@ -113,47 +113,47 @@ public class EAIDodge : EAIBase
 		});
 	}
 
-	// Token: 0x040016D1 RID: 5841
+	// Token: 0x040016D4 RID: 5844
 	[PublicizedFrom(EAccessModifier.Private)]
 	public FastTags<TagGroup.Global> tags;
 
-	// Token: 0x040016D2 RID: 5842
+	// Token: 0x040016D5 RID: 5845
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float maxXZDistance = 100f;
 
-	// Token: 0x040016D3 RID: 5843
+	// Token: 0x040016D6 RID: 5846
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float baseCooldown;
 
-	// Token: 0x040016D4 RID: 5844
+	// Token: 0x040016D7 RID: 5847
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float cooldown;
 
-	// Token: 0x040016D5 RID: 5845
+	// Token: 0x040016D8 RID: 5848
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityAlive entityTarget;
 
-	// Token: 0x040016D6 RID: 5846
+	// Token: 0x040016D9 RID: 5849
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float actionTime;
 
-	// Token: 0x040016D7 RID: 5847
+	// Token: 0x040016DA RID: 5850
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float actionkDuration;
 
-	// Token: 0x040016D8 RID: 5848
+	// Token: 0x040016DB RID: 5851
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float minRange = 4f;
 
-	// Token: 0x040016D9 RID: 5849
+	// Token: 0x040016DC RID: 5852
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float maxRange = 25f;
 
-	// Token: 0x040016DA RID: 5850
+	// Token: 0x040016DD RID: 5853
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float unreachableRange;
 
-	// Token: 0x040016DB RID: 5851
+	// Token: 0x040016DE RID: 5854
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<Entity> entityList = new List<Entity>();
 }

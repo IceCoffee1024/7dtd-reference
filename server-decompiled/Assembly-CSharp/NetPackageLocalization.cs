@@ -6,12 +6,12 @@ using Noemax.GZip;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000813 RID: 2067
+// Token: 0x02000814 RID: 2068
 [Preserve]
 public class NetPackageLocalization : NetPackage
 {
-	// Token: 0x17000674 RID: 1652
-	// (get) Token: 0x06003C99 RID: 15513 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x17000673 RID: 1651
+	// (get) Token: 0x06003CB8 RID: 15544 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool Compress
 	{
 		get
@@ -20,7 +20,7 @@ public class NetPackageLocalization : NetPackage
 		}
 	}
 
-	// Token: 0x06003C9A RID: 15514 RVA: 0x00183E50 File Offset: 0x00182050
+	// Token: 0x06003CB9 RID: 15545 RVA: 0x001846FC File Offset: 0x001828FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public NetPackageLocalization Setup(byte[] _data, int _seqNr, int _totalParts)
 	{
@@ -30,7 +30,7 @@ public class NetPackageLocalization : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003C9B RID: 15515 RVA: 0x00183E68 File Offset: 0x00182068
+	// Token: 0x06003CBA RID: 15546 RVA: 0x00184714 File Offset: 0x00182914
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.seqNr = _reader.ReadInt32();
@@ -42,7 +42,7 @@ public class NetPackageLocalization : NetPackage
 		}
 	}
 
-	// Token: 0x06003C9C RID: 15516 RVA: 0x00183EA8 File Offset: 0x001820A8
+	// Token: 0x06003CBB RID: 15547 RVA: 0x00184754 File Offset: 0x00182954
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -56,7 +56,7 @@ public class NetPackageLocalization : NetPackage
 		}
 	}
 
-	// Token: 0x06003C9D RID: 15517 RVA: 0x00183F00 File Offset: 0x00182100
+	// Token: 0x06003CBC RID: 15548 RVA: 0x001847AC File Offset: 0x001829AC
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		DateTime now = DateTime.Now;
@@ -93,8 +93,8 @@ public class NetPackageLocalization : NetPackage
 		}
 	}
 
-	// Token: 0x17000675 RID: 1653
-	// (get) Token: 0x06003C9E RID: 15518 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x17000674 RID: 1652
+	// (get) Token: 0x06003CBD RID: 15549 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -103,7 +103,7 @@ public class NetPackageLocalization : NetPackage
 		}
 	}
 
-	// Token: 0x06003C9F RID: 15519 RVA: 0x00184080 File Offset: 0x00182280
+	// Token: 0x06003CBE RID: 15550 RVA: 0x0018492C File Offset: 0x00182B2C
 	public static IEnumerator StartSendingPacketsToClient(ClientInfo _cInfo)
 	{
 		byte[] patchedData = Localization.PatchedData;
@@ -122,7 +122,7 @@ public class NetPackageLocalization : NetPackage
 		yield break;
 	}
 
-	// Token: 0x06003CA0 RID: 15520 RVA: 0x00184090 File Offset: 0x00182290
+	// Token: 0x06003CBF RID: 15551 RVA: 0x0018493C File Offset: 0x00182B3C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void prepareDataPackets(byte[] _patchedData)
 	{
@@ -161,7 +161,7 @@ public class NetPackageLocalization : NetPackage
 		NetPackageLocalization.dataChunks = list;
 	}
 
-	// Token: 0x06003CA1 RID: 15521 RVA: 0x0018417E File Offset: 0x0018237E
+	// Token: 0x06003CC0 RID: 15552 RVA: 0x00184A2A File Offset: 0x00182C2A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator sendPacketsToClient(ClientInfo _cInfo)
 	{
@@ -182,43 +182,43 @@ public class NetPackageLocalization : NetPackage
 		yield break;
 	}
 
-	// Token: 0x04003142 RID: 12610
+	// Token: 0x04003154 RID: 12628
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte[] data;
 
-	// Token: 0x04003143 RID: 12611
+	// Token: 0x04003155 RID: 12629
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int seqNr;
 
-	// Token: 0x04003144 RID: 12612
+	// Token: 0x04003156 RID: 12630
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int totalParts;
 
-	// Token: 0x04003145 RID: 12613
+	// Token: 0x04003157 RID: 12631
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static DateTime downloadStartTime;
 
-	// Token: 0x04003146 RID: 12614
+	// Token: 0x04003158 RID: 12632
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static MemoryStream receiveStream;
 
-	// Token: 0x04003147 RID: 12615
+	// Token: 0x04003159 RID: 12633
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static WaitForSeconds PACKET_SEND_DELAY = new WaitForSeconds(0.25f);
 
-	// Token: 0x04003148 RID: 12616
+	// Token: 0x0400315A RID: 12634
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int CHUNK_SIZE = 131072;
 
-	// Token: 0x04003149 RID: 12617
+	// Token: 0x0400315B RID: 12635
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<byte[]> dataChunks;
 
-	// Token: 0x0400314A RID: 12618
+	// Token: 0x0400315C RID: 12636
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int cachedDataSize;
 
-	// Token: 0x0400314B RID: 12619
+	// Token: 0x0400315D RID: 12637
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly object lockObj = new object();
 }

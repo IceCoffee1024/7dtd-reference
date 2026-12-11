@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x020012B1 RID: 4785
+// Token: 0x020012B6 RID: 4790
 public class MultiSourceAtlasManager : MonoBehaviour
 {
-	// Token: 0x060097AE RID: 38830 RVA: 0x00392BD4 File Offset: 0x00390DD4
+	// Token: 0x060097E3 RID: 38883 RVA: 0x00394E78 File Offset: 0x00393078
 	public INGUIAtlas GetAtlasForSprite(string _spriteName)
 	{
 		MultiSourceAtlasManager.BaseAtlas baseAtlas;
@@ -20,7 +20,7 @@ public class MultiSourceAtlasManager : MonoBehaviour
 		return this.atlases[0].Atlas;
 	}
 
-	// Token: 0x060097AF RID: 38831 RVA: 0x00392C1C File Offset: 0x00390E1C
+	// Token: 0x060097E4 RID: 38884 RVA: 0x00394EC0 File Offset: 0x003930C0
 	public void AddAtlas(INGUIAtlas _atlas, GameObject _gameObject, bool _isLoadingInGame)
 	{
 		MultiSourceAtlasManager.BaseAtlas baseAtlas = new MultiSourceAtlasManager.BaseAtlas
@@ -34,7 +34,7 @@ public class MultiSourceAtlasManager : MonoBehaviour
 		this.recalcSpriteSources();
 	}
 
-	// Token: 0x060097B0 RID: 38832 RVA: 0x00392C64 File Offset: 0x00390E64
+	// Token: 0x060097E5 RID: 38885 RVA: 0x00394F08 File Offset: 0x00393108
 	public void CleanupAfterGame()
 	{
 		for (int i = this.atlases.Count - 1; i >= 0; i--)
@@ -53,7 +53,7 @@ public class MultiSourceAtlasManager : MonoBehaviour
 		this.recalcSpriteSources();
 	}
 
-	// Token: 0x060097B1 RID: 38833 RVA: 0x00392CE0 File Offset: 0x00390EE0
+	// Token: 0x060097E6 RID: 38886 RVA: 0x00394F84 File Offset: 0x00393184
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void recalcSpriteSources()
 	{
@@ -66,7 +66,7 @@ public class MultiSourceAtlasManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060097B2 RID: 38834 RVA: 0x00392D80 File Offset: 0x00390F80
+	// Token: 0x060097E7 RID: 38887 RVA: 0x00395024 File Offset: 0x00393224
 	public static MultiSourceAtlasManager Create(GameObject _parent, string _name)
 	{
 		return new GameObject(_name)
@@ -78,27 +78,27 @@ public class MultiSourceAtlasManager : MonoBehaviour
 		}.AddComponent<MultiSourceAtlasManager>();
 	}
 
-	// Token: 0x0400719B RID: 29083
+	// Token: 0x040071BD RID: 29117
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly List<MultiSourceAtlasManager.BaseAtlas> atlases = new List<MultiSourceAtlasManager.BaseAtlas>();
 
-	// Token: 0x0400719C RID: 29084
+	// Token: 0x040071BE RID: 29118
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly Dictionary<string, MultiSourceAtlasManager.BaseAtlas> atlasesForSprites = new Dictionary<string, MultiSourceAtlasManager.BaseAtlas>();
 
-	// Token: 0x020012B2 RID: 4786
+	// Token: 0x020012B7 RID: 4791
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class BaseAtlas
 	{
-		// Token: 0x0400719D RID: 29085
+		// Token: 0x040071BF RID: 29119
 		public GameObject Parent;
 
-		// Token: 0x0400719E RID: 29086
+		// Token: 0x040071C0 RID: 29120
 		public INGUIAtlas Atlas;
 
-		// Token: 0x0400719F RID: 29087
+		// Token: 0x040071C1 RID: 29121
 		public bool IsLoadedInGame;
 	}
 }

@@ -6,7 +6,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockPlacementSpotlight : BlockPlacement
 {
-	// Token: 0x06000646 RID: 1606 RVA: 0x0002C848 File Offset: 0x0002AA48
+	// Token: 0x0600064B RID: 1611 RVA: 0x0002C7D8 File Offset: 0x0002A9D8
 	public override BlockPlacement.Result OnPlaceBlock(BlockPlacement.EnumPlacement _placement, BlockPlacement.EnumRotationMode _mode, int _localRot, WorldBase _world, BlockValue _blockValue, PropTransform _propTransform, HitInfoDetails _hitInfo, Vector3 _entityPos)
 	{
 		if (_mode != BlockPlacement.EnumRotationMode.Auto)

@@ -4,17 +4,17 @@ using UnityEngine;
 
 namespace GamePath
 {
-	// Token: 0x02001938 RID: 6456
+	// Token: 0x0200194A RID: 6474
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public class ASPPathNavigate : PathNavigate
 	{
-		// Token: 0x0600C6C2 RID: 50882 RVA: 0x0048F1EF File Offset: 0x0048D3EF
+		// Token: 0x0600C732 RID: 50994 RVA: 0x004924D3 File Offset: 0x004906D3
 		public ASPPathNavigate(EntityAlive _ea)
 			: base(_ea)
 		{
 		}
 
-		// Token: 0x0600C6C3 RID: 50883 RVA: 0x0048F1F8 File Offset: 0x0048D3F8
+		// Token: 0x0600C733 RID: 50995 RVA: 0x004924DC File Offset: 0x004906DC
 		public override void GetPathTo(PathInfo _pathInfo)
 		{
 			if (this.pathFinder != null)
@@ -30,7 +30,7 @@ namespace GamePath
 			this.CreatePath();
 		}
 
-		// Token: 0x0600C6C4 RID: 50884 RVA: 0x0048F22C File Offset: 0x0048D42C
+		// Token: 0x0600C734 RID: 50996 RVA: 0x00492510 File Offset: 0x00490710
 		public override bool SetPath(PathInfo _pathInfo, float _speed)
 		{
 			PathEntity pathEntity = ((_pathInfo != null) ? _pathInfo.path : null);
@@ -58,7 +58,7 @@ namespace GamePath
 			return true;
 		}
 
-		// Token: 0x0600C6C5 RID: 50885 RVA: 0x0048F2A8 File Offset: 0x0048D4A8
+		// Token: 0x0600C735 RID: 50997 RVA: 0x0049258C File Offset: 0x0049078C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void ImprovePath()
 		{
@@ -79,7 +79,7 @@ namespace GamePath
 			}
 		}
 
-		// Token: 0x0600C6C6 RID: 50886 RVA: 0x0048F327 File Offset: 0x0048D527
+		// Token: 0x0600C736 RID: 50998 RVA: 0x0049260B File Offset: 0x0049080B
 		public override void UpdateNavigation()
 		{
 			if (base.noPath())
@@ -94,7 +94,7 @@ namespace GamePath
 			this.theEntity.moveHelper.SetMoveTo(this.currentPath, this.speed, this.canBreakBlocks);
 		}
 
-		// Token: 0x0600C6C7 RID: 50887 RVA: 0x0048F364 File Offset: 0x0048D564
+		// Token: 0x0600C737 RID: 50999 RVA: 0x00492648 File Offset: 0x00490848
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void pathFollow()
 		{
@@ -152,7 +152,7 @@ namespace GamePath
 			}
 		}
 
-		// Token: 0x0600C6C8 RID: 50888 RVA: 0x0048F530 File Offset: 0x0048D730
+		// Token: 0x0600C738 RID: 51000 RVA: 0x00492814 File Offset: 0x00490A14
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void CreatePath()
 		{
@@ -167,7 +167,7 @@ namespace GamePath
 			this.pathFinder.Calculate(vector);
 		}
 
-		// Token: 0x04009607 RID: 38407
+		// Token: 0x04009672 RID: 38514
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ASPPathFinder pathFinder;
 	}

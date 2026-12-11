@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001171 RID: 4465
+// Token: 0x02001174 RID: 4468
 public class XUiTweenHeight : XUiTweenAbs
 {
-	// Token: 0x1700106D RID: 4205
-	// (get) Token: 0x06008CBB RID: 36027 RVA: 0x00359A97 File Offset: 0x00357C97
-	// (set) Token: 0x06008CBC RID: 36028 RVA: 0x00359A9F File Offset: 0x00357C9F
+	// Token: 0x17001070 RID: 4208
+	// (get) Token: 0x06008CE4 RID: 36068 RVA: 0x0035B56F File Offset: 0x0035976F
+	// (set) Token: 0x06008CE5 RID: 36069 RVA: 0x0035B577 File Offset: 0x00359777
 	[XuiXmlAttribute("start", false)]
 	public int Start
 	{
@@ -24,9 +24,9 @@ public class XUiTweenHeight : XUiTweenAbs
 		}
 	}
 
-	// Token: 0x1700106E RID: 4206
-	// (get) Token: 0x06008CBD RID: 36029 RVA: 0x00359AC7 File Offset: 0x00357CC7
-	// (set) Token: 0x06008CBE RID: 36030 RVA: 0x00359ACF File Offset: 0x00357CCF
+	// Token: 0x17001071 RID: 4209
+	// (get) Token: 0x06008CE6 RID: 36070 RVA: 0x0035B59F File Offset: 0x0035979F
+	// (set) Token: 0x06008CE7 RID: 36071 RVA: 0x0035B5A7 File Offset: 0x003597A7
 	[XuiXmlAttribute("end", false)]
 	public int End
 	{
@@ -44,7 +44,7 @@ public class XUiTweenHeight : XUiTweenAbs
 		}
 	}
 
-	// Token: 0x06008CBF RID: 36031 RVA: 0x00359AF8 File Offset: 0x00357CF8
+	// Token: 0x06008CE8 RID: 36072 RVA: 0x0035B5D0 File Offset: 0x003597D0
 	[XuiXmlAttribute("play_to", false)]
 	public void AttributePlayToEnd(int _value)
 	{
@@ -63,13 +63,13 @@ public class XUiTweenHeight : XUiTweenAbs
 		this.tween.PlayForward();
 	}
 
-	// Token: 0x06008CC0 RID: 36032 RVA: 0x00359B5E File Offset: 0x00357D5E
+	// Token: 0x06008CE9 RID: 36073 RVA: 0x0035B636 File Offset: 0x00359836
 	public XUiTweenHeight(XUiView _targetView)
 		: base(_targetView)
 	{
 	}
 
-	// Token: 0x06008CC1 RID: 36033 RVA: 0x00359B77 File Offset: 0x00357D77
+	// Token: 0x06008CEA RID: 36074 RVA: 0x0035B64F File Offset: 0x0035984F
 	public override void CreateTween(GameObject _uiGameObject)
 	{
 		this.tween = _uiGameObject.AddMissingComponent<TweenHeight>();
@@ -78,15 +78,15 @@ public class XUiTweenHeight : XUiTweenAbs
 		base.setCommonTweenValues(this.tween);
 	}
 
-	// Token: 0x040067FF RID: 26623
+	// Token: 0x04006815 RID: 26645
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TweenHeight tween;
 
-	// Token: 0x04006800 RID: 26624
+	// Token: 0x04006816 RID: 26646
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int start = 20;
 
-	// Token: 0x04006801 RID: 26625
+	// Token: 0x04006817 RID: 26647
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int end = 40;
 }

@@ -5,10 +5,10 @@ using System.IO;
 using MemoryPack;
 using Platform;
 
-// Token: 0x02001422 RID: 5154
+// Token: 0x02001427 RID: 5159
 public class DynamicPropertiesCache
 {
-	// Token: 0x0600A153 RID: 41299 RVA: 0x003CAEAC File Offset: 0x003C90AC
+	// Token: 0x0600A18C RID: 41356 RVA: 0x003CD4E0 File Offset: 0x003CB6E0
 	public DynamicPropertiesCache()
 	{
 		Log.Out(string.Format("[BLOCKPROPERTIES] Creating DynamicProperties Cache, max cache size {0}", 1000));
@@ -20,7 +20,7 @@ public class DynamicPropertiesCache
 		this.offsetsAndLengths = new ValueTuple<long, int>[Block.MAX_BLOCKS];
 	}
 
-	// Token: 0x0600A154 RID: 41300 RVA: 0x003CAF5C File Offset: 0x003C915C
+	// Token: 0x0600A18D RID: 41357 RVA: 0x003CD590 File Offset: 0x003CB790
 	public void Cleanup()
 	{
 		this.m_cache.Clear();
@@ -32,7 +32,7 @@ public class DynamicPropertiesCache
 		this.m_fileStream.Close();
 	}
 
-	// Token: 0x0600A155 RID: 41301 RVA: 0x003CAFAC File Offset: 0x003C91AC
+	// Token: 0x0600A18E RID: 41358 RVA: 0x003CD5E0 File Offset: 0x003CB7E0
 	public bool Store(int blockID, DynamicProperties props)
 	{
 		long position = this.m_fileStream.Position;
@@ -45,7 +45,7 @@ public class DynamicPropertiesCache
 		return true;
 	}
 
-	// Token: 0x0600A156 RID: 41302 RVA: 0x003CB018 File Offset: 0x003C9218
+	// Token: 0x0600A18F RID: 41359 RVA: 0x003CD64C File Offset: 0x003CB84C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public DynamicProperties Retrieve(long offset, int length)
 	{
@@ -64,7 +64,7 @@ public class DynamicPropertiesCache
 		return MemoryPackSerializer.Deserialize<DynamicProperties>(span, null);
 	}
 
-	// Token: 0x0600A157 RID: 41303 RVA: 0x003CB0A4 File Offset: 0x003C92A4
+	// Token: 0x0600A190 RID: 41360 RVA: 0x003CD6D8 File Offset: 0x003CB8D8
 	public DynamicProperties Cache(int blockID)
 	{
 		LinkedListNode<int> linkedListNode = null;
@@ -104,7 +104,7 @@ public class DynamicPropertiesCache
 		return dynamicProperties;
 	}
 
-	// Token: 0x0600A158 RID: 41304 RVA: 0x003CB1CC File Offset: 0x003C93CC
+	// Token: 0x0600A191 RID: 41361 RVA: 0x003CD800 File Offset: 0x003CBA00
 	public void Stats()
 	{
 		Log.Out("[BLOCKPROPERTIES] Block DynamicProperties Cache Stats:");
@@ -112,47 +112,47 @@ public class DynamicPropertiesCache
 		Log.Out(string.Format("[BLOCKPROPERTIES] Hits: {0}, Misses: {1}, Rate: {2}%", this.m_cacheHits, this.m_cacheMisses, (float)this.m_cacheHits / (float)(this.m_cacheHits + this.m_cacheMisses) * 100f));
 	}
 
-	// Token: 0x040079C1 RID: 31169
+	// Token: 0x040079E5 RID: 31205
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly string m_filePath;
 
-	// Token: 0x040079C2 RID: 31170
+	// Token: 0x040079E6 RID: 31206
 	[PublicizedFrom(EAccessModifier.Private)]
 	public FileStream m_fileStream;
 
-	// Token: 0x040079C3 RID: 31171
+	// Token: 0x040079E7 RID: 31207
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ArrayBufferWriter<byte> m_buffer;
 
-	// Token: 0x040079C4 RID: 31172
+	// Token: 0x040079E8 RID: 31208
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int FILE_STREAM_BUFFER_SIZE = 4096;
 
-	// Token: 0x040079C5 RID: 31173
+	// Token: 0x040079E9 RID: 31209
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ValueTuple<long, int>[] offsetsAndLengths;
 
-	// Token: 0x040079C6 RID: 31174
+	// Token: 0x040079EA RID: 31210
 	[PublicizedFrom(EAccessModifier.Private)]
 	public LinkedList<int> m_queue;
 
-	// Token: 0x040079C7 RID: 31175
+	// Token: 0x040079EB RID: 31211
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<int, DynamicProperties> m_cache;
 
-	// Token: 0x040079C8 RID: 31176
+	// Token: 0x040079EC RID: 31212
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int m_cacheHits;
 
-	// Token: 0x040079C9 RID: 31177
+	// Token: 0x040079ED RID: 31213
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int m_cacheMisses;
 
-	// Token: 0x040079CA RID: 31178
+	// Token: 0x040079EE RID: 31214
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cacheSize = 1000;
 
-	// Token: 0x040079CB RID: 31179
+	// Token: 0x040079EF RID: 31215
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly object _cacheLock = new object();
 }

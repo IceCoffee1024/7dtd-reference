@@ -2,20 +2,21 @@
 using System.Collections.Generic;
 using Audio;
 using SandboxOptions;
+using Services.Analytics.Events;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020005B5 RID: 1461
+// Token: 0x020005B4 RID: 1460
 [Preserve]
 public class ItemActionEat : ItemAction
 {
-	// Token: 0x06002FD1 RID: 12241 RVA: 0x00130F6B File Offset: 0x0012F16B
+	// Token: 0x06002FE4 RID: 12260 RVA: 0x00131403 File Offset: 0x0012F603
 	public override ItemActionData CreateModifierData(ItemInventoryData _invData, int _indexInEntityOfAction)
 	{
 		return new ItemActionEat.MyInventoryData(_invData, _indexInEntityOfAction);
 	}
 
-	// Token: 0x06002FD2 RID: 12242 RVA: 0x00130F74 File Offset: 0x0012F174
+	// Token: 0x06002FE5 RID: 12261 RVA: 0x0013140C File Offset: 0x0012F60C
 	public override void ReadFrom(DynamicProperties _props)
 	{
 		base.ReadFrom(_props);
@@ -53,7 +54,7 @@ public class ItemActionEat : ItemAction
 				Block blockByName = Block.GetBlockByName(text, true);
 				if (blockByName == null)
 				{
-					Log.Error("ItemActionEat BlocksAllowed invalid {0}", new object[] { text });
+					Log.Error("ItemActionEat BlocksAllowed invalid " + text);
 				}
 				else
 				{
@@ -78,7 +79,7 @@ public class ItemActionEat : ItemAction
 		}
 	}
 
-	// Token: 0x06002FD3 RID: 12243 RVA: 0x00131125 File Offset: 0x0012F325
+	// Token: 0x06002FE6 RID: 12262 RVA: 0x001315B9 File Offset: 0x0012F7B9
 	public override string CanInteract(ItemActionData _actionData)
 	{
 		if (!_actionData.invData.holdingEntity.isHeadUnderwater && this.IsValidConditions(_actionData))
@@ -88,14 +89,14 @@ public class ItemActionEat : ItemAction
 		return null;
 	}
 
-	// Token: 0x06002FD4 RID: 12244 RVA: 0x0013114C File Offset: 0x0012F34C
+	// Token: 0x06002FE7 RID: 12263 RVA: 0x001315E0 File Offset: 0x0012F7E0
 	public bool NeedPrompt(ItemActionData _actionData)
 	{
 		ItemActionEat.MyInventoryData myInventoryData = (ItemActionEat.MyInventoryData)_actionData;
 		return this.UsePrompt && !myInventoryData.bPromptChecked;
 	}
 
-	// Token: 0x06002FD5 RID: 12245 RVA: 0x00131174 File Offset: 0x0012F374
+	// Token: 0x06002FE8 RID: 12264 RVA: 0x00131608 File Offset: 0x0012F808
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsValidConditions(ItemActionData _actionData)
 	{
@@ -133,7 +134,7 @@ public class ItemActionEat : ItemAction
 		return true;
 	}
 
-	// Token: 0x06002FD6 RID: 12246 RVA: 0x00131290 File Offset: 0x0012F490
+	// Token: 0x06002FE9 RID: 12265 RVA: 0x00131724 File Offset: 0x0012F924
 	public override void ExecuteAction(ItemActionData _actionData, bool _bReleased)
 	{
 		if (!_bReleased)
@@ -178,7 +179,7 @@ public class ItemActionEat : ItemAction
 		this.ExecuteInstantAction(holdingEntity, _actionData.invData.itemStack, true, null);
 	}
 
-	// Token: 0x06002FD7 RID: 12247 RVA: 0x001313D0 File Offset: 0x0012F5D0
+	// Token: 0x06002FEA RID: 12266 RVA: 0x00131864 File Offset: 0x0012FA64
 	public override bool ExecuteInstantAction(EntityAlive ent, ItemStack stack, bool isHeldItem, XUiC_ItemStack stackController)
 	{
 		ent.MinEventContext.ItemValue = stack.itemValue;
@@ -199,7 +200,9 @@ public class ItemActionEat : ItemAction
 			}
 			if (isHeldItem)
 			{
+				ent.inventory.ToolBeltChangeType = new ToolBeltUsageEventData.ChangeTypes?(ToolBeltUsageEventData.ChangeTypes.RemovedConsumedStack);
 				ent.inventory.DecHoldingItem(1);
+				ent.inventory.ToolBeltChangeType = null;
 			}
 			else
 			{
@@ -235,7 +238,7 @@ public class ItemActionEat : ItemAction
 		return true;
 	}
 
-	// Token: 0x06002FD8 RID: 12248 RVA: 0x001315E8 File Offset: 0x0012F7E8
+	// Token: 0x06002FEB RID: 12267 RVA: 0x00131A9C File Offset: 0x0012FC9C
 	public float PercentDone(ItemActionData _actionData)
 	{
 		float num = 0f;
@@ -247,20 +250,20 @@ public class ItemActionEat : ItemAction
 		return num;
 	}
 
-	// Token: 0x06002FD9 RID: 12249 RVA: 0x00131640 File Offset: 0x0012F840
+	// Token: 0x06002FEC RID: 12268 RVA: 0x00131AF4 File Offset: 0x0012FCF4
 	public override bool IsActionRunning(ItemActionData _actionData)
 	{
 		ItemActionEat.MyInventoryData myInventoryData = (ItemActionEat.MyInventoryData)_actionData;
 		return (myInventoryData.bEatingStarted && (!myInventoryData.bEatingFinished || Time.time - myInventoryData.lastUseTime < 2f * AnimationDelayData.AnimationDelay[myInventoryData.invData.item.HoldType.Value].RayCast)) || (!this.UseAnimation && Time.time - myInventoryData.lastUseTime < this.Delay);
 	}
 
-	// Token: 0x06002FDA RID: 12250 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x06002FED RID: 12269 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsEndDelayed()
 	{
 		return true;
 	}
 
-	// Token: 0x06002FDB RID: 12251 RVA: 0x001316C0 File Offset: 0x0012F8C0
+	// Token: 0x06002FEE RID: 12270 RVA: 0x00131B74 File Offset: 0x0012FD74
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void consume(ItemActionData _actionData)
 	{
@@ -282,7 +285,9 @@ public class ItemActionEat : ItemAction
 				_actionData.invData.itemValue.UseTimes += EffectManager.GetValue(PassiveEffects.DegradationPerUse, myInventoryData.invData.itemValue, 1f, holdingEntity, null, myInventoryData.invData.itemValue.ItemClass.ItemTags, true, true, true, true, true, 1, true, false) * ItemAction.ItemDegradationModifier;
 				return;
 			}
+			holdingEntity.inventory.ToolBeltChangeType = new ToolBeltUsageEventData.ChangeTypes?(ToolBeltUsageEventData.ChangeTypes.RemovedConsumedStack);
 			holdingEntity.inventory.DecHoldingItem(1);
+			holdingEntity.inventory.ToolBeltChangeType = null;
 		}
 		EntityPlayerLocal entityPlayerLocal = holdingEntity as EntityPlayerLocal;
 		if (entityPlayerLocal && this.smellUse > 0f)
@@ -299,7 +304,7 @@ public class ItemActionEat : ItemAction
 		}
 	}
 
-	// Token: 0x06002FDC RID: 12252 RVA: 0x0013189C File Offset: 0x0012FA9C
+	// Token: 0x06002FEF RID: 12271 RVA: 0x00131D74 File Offset: 0x0012FF74
 	public override void OnHoldingUpdate(ItemActionData _actionData)
 	{
 		ItemActionEat.MyInventoryData myInventoryData = (ItemActionEat.MyInventoryData)_actionData;
@@ -309,64 +314,64 @@ public class ItemActionEat : ItemAction
 		}
 	}
 
-	// Token: 0x06002FDD RID: 12253 RVA: 0x001318CA File Offset: 0x0012FACA
+	// Token: 0x06002FF0 RID: 12272 RVA: 0x00131DA2 File Offset: 0x0012FFA2
 	public override void StopHolding(ItemActionData _data)
 	{
 		base.StopHolding(_data);
 		((ItemActionEat.MyInventoryData)_data).bEatingStarted = false;
 	}
 
-	// Token: 0x06002FDE RID: 12254 RVA: 0x001318DF File Offset: 0x0012FADF
+	// Token: 0x06002FF1 RID: 12273 RVA: 0x00131DB7 File Offset: 0x0012FFB7
 	public void Completed(ItemActionData _actionData)
 	{
 		this.consume(_actionData);
 	}
 
-	// Token: 0x040024E9 RID: 9449
+	// Token: 0x040024F1 RID: 9457
 	public new string CreateItem;
 
-	// Token: 0x040024EA RID: 9450
+	// Token: 0x040024F2 RID: 9458
 	public int CreateItemCount;
 
-	// Token: 0x040024EB RID: 9451
+	// Token: 0x040024F3 RID: 9459
 	public new bool Consume;
 
-	// Token: 0x040024EC RID: 9452
+	// Token: 0x040024F4 RID: 9460
 	public HashSet<int> ConditionBlockTypes;
 
-	// Token: 0x040024ED RID: 9453
+	// Token: 0x040024F5 RID: 9461
 	public bool UsePrompt;
 
-	// Token: 0x040024EE RID: 9454
+	// Token: 0x040024F6 RID: 9462
 	public bool UseJarRefund;
 
-	// Token: 0x040024EF RID: 9455
+	// Token: 0x040024F7 RID: 9463
 	public string PromptDescription;
 
-	// Token: 0x040024F0 RID: 9456
+	// Token: 0x040024F8 RID: 9464
 	public string PromptTitle;
 
-	// Token: 0x040024F1 RID: 9457
+	// Token: 0x040024F9 RID: 9465
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float smellUse;
 
-	// Token: 0x020005B6 RID: 1462
+	// Token: 0x020005B5 RID: 1461
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class MyInventoryData : ItemActionAttackData
 	{
-		// Token: 0x06002FE0 RID: 12256 RVA: 0x0012BE18 File Offset: 0x0012A018
+		// Token: 0x06002FF3 RID: 12275 RVA: 0x0012C2B0 File Offset: 0x0012A4B0
 		public MyInventoryData(ItemInventoryData _invData, int _indexInEntityOfAction)
 			: base(_invData, _indexInEntityOfAction)
 		{
 		}
 
-		// Token: 0x040024F2 RID: 9458
+		// Token: 0x040024FA RID: 9466
 		public bool bEatingStarted;
 
-		// Token: 0x040024F3 RID: 9459
+		// Token: 0x040024FB RID: 9467
 		public bool bPromptChecked;
 
-		// Token: 0x040024F4 RID: 9460
+		// Token: 0x040024FC RID: 9468
 		public bool bEatingFinished;
 	}
 }

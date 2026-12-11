@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200084B RID: 2123
+// Token: 0x0200084C RID: 2124
 [Preserve]
 public class NetPackageRangeCheckDamageEntity : NetPackage
 {
-	// Token: 0x17000699 RID: 1689
-	// (get) Token: 0x06003DBE RID: 15806 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x17000698 RID: 1688
+	// (get) Token: 0x06003DDD RID: 15837 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -17,7 +17,7 @@ public class NetPackageRangeCheckDamageEntity : NetPackage
 		}
 	}
 
-	// Token: 0x06003DBF RID: 15807 RVA: 0x00189410 File Offset: 0x00187610
+	// Token: 0x06003DDE RID: 15838 RVA: 0x00189CBC File Offset: 0x00187EBC
 	public NetPackageRangeCheckDamageEntity Setup(int _targetEntityId, Vector3 _origin, float _maxRange, DamageSourceEntity _damageSource, int _strength, bool _isCritical, List<string> _buffActions, string _buffActionContext, ParticleEffect particleEffect)
 	{
 		this.entityId = _targetEntityId;
@@ -49,7 +49,7 @@ public class NetPackageRangeCheckDamageEntity : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003DC0 RID: 15808 RVA: 0x0018957C File Offset: 0x0018777C
+	// Token: 0x06003DDF RID: 15839 RVA: 0x00189E28 File Offset: 0x00188028
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.entityId = _reader.ReadInt32();
@@ -90,7 +90,7 @@ public class NetPackageRangeCheckDamageEntity : NetPackage
 		this.buffActions = null;
 	}
 
-	// Token: 0x06003DC1 RID: 15809 RVA: 0x0018974C File Offset: 0x0018794C
+	// Token: 0x06003DE0 RID: 15840 RVA: 0x00189FF8 File Offset: 0x001881F8
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -142,7 +142,7 @@ public class NetPackageRangeCheckDamageEntity : NetPackage
 		_writer.Write(0);
 	}
 
-	// Token: 0x06003DC2 RID: 15810 RVA: 0x001899C8 File Offset: 0x00187BC8
+	// Token: 0x06003DE1 RID: 15841 RVA: 0x0018A274 File Offset: 0x00188474
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -181,84 +181,84 @@ public class NetPackageRangeCheckDamageEntity : NetPackage
 		}
 	}
 
-	// Token: 0x04003241 RID: 12865
+	// Token: 0x04003253 RID: 12883
 	public int entityId;
 
-	// Token: 0x04003242 RID: 12866
+	// Token: 0x04003254 RID: 12884
 	public int attackerEntityId;
 
-	// Token: 0x04003243 RID: 12867
+	// Token: 0x04003255 RID: 12885
 	public EnumDamageSource damageStr;
 
-	// Token: 0x04003244 RID: 12868
+	// Token: 0x04003256 RID: 12886
 	public EnumDamageTypes damageTyp;
 
-	// Token: 0x04003245 RID: 12869
+	// Token: 0x04003257 RID: 12887
 	public int strength;
 
-	// Token: 0x04003246 RID: 12870
+	// Token: 0x04003258 RID: 12888
 	public Vector3 origin;
 
-	// Token: 0x04003247 RID: 12871
+	// Token: 0x04003259 RID: 12889
 	public float maxRangeSq;
 
-	// Token: 0x04003248 RID: 12872
+	// Token: 0x0400325A RID: 12890
 	public float dirX;
 
-	// Token: 0x04003249 RID: 12873
+	// Token: 0x0400325B RID: 12891
 	public float dirY;
 
-	// Token: 0x0400324A RID: 12874
+	// Token: 0x0400325C RID: 12892
 	public float dirZ;
 
-	// Token: 0x0400324B RID: 12875
+	// Token: 0x0400325D RID: 12893
 	public string hitTransformName;
 
-	// Token: 0x0400324C RID: 12876
+	// Token: 0x0400325E RID: 12894
 	public Vector3 hitTransformPosition;
 
-	// Token: 0x0400324D RID: 12877
+	// Token: 0x0400325F RID: 12895
 	public float uvHitx;
 
-	// Token: 0x0400324E RID: 12878
+	// Token: 0x04003260 RID: 12896
 	public float uvHity;
 
-	// Token: 0x0400324F RID: 12879
+	// Token: 0x04003261 RID: 12897
 	public float damageMultiplier;
 
-	// Token: 0x04003250 RID: 12880
+	// Token: 0x04003262 RID: 12898
 	public bool bIgnoreConsecutiveDamages;
 
-	// Token: 0x04003251 RID: 12881
+	// Token: 0x04003263 RID: 12899
 	public bool bCritical;
 
-	// Token: 0x04003252 RID: 12882
+	// Token: 0x04003264 RID: 12900
 	public bool bIsDamageTransfer;
 
-	// Token: 0x04003253 RID: 12883
+	// Token: 0x04003265 RID: 12901
 	public byte bonusDamageType;
 
-	// Token: 0x04003254 RID: 12884
+	// Token: 0x04003266 RID: 12902
 	public List<string> buffActions;
 
-	// Token: 0x04003255 RID: 12885
+	// Token: 0x04003267 RID: 12903
 	public string buffActionContext;
 
-	// Token: 0x04003256 RID: 12886
+	// Token: 0x04003268 RID: 12904
 	public string particleName;
 
-	// Token: 0x04003257 RID: 12887
+	// Token: 0x04003269 RID: 12905
 	public Vector3 particlePos;
 
-	// Token: 0x04003258 RID: 12888
+	// Token: 0x0400326A RID: 12906
 	public Vector3 particleRot;
 
-	// Token: 0x04003259 RID: 12889
+	// Token: 0x0400326B RID: 12907
 	public float particleLight;
 
-	// Token: 0x0400325A RID: 12890
+	// Token: 0x0400326C RID: 12908
 	public Color particleColor;
 
-	// Token: 0x0400325B RID: 12891
+	// Token: 0x0400326D RID: 12909
 	public string particleSound;
 }

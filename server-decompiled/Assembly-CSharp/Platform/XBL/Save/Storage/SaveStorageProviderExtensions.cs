@@ -4,10 +4,10 @@ using Platform.XBL.Save.Storage.Files;
 
 namespace Platform.XBL.Save.Storage
 {
-	// Token: 0x02001CB2 RID: 7346
+	// Token: 0x02001CC6 RID: 7366
 	public static class SaveStorageProviderExtensions
 	{
-		// Token: 0x0600D954 RID: 55636 RVA: 0x004DD3D8 File Offset: 0x004DB5D8
+		// Token: 0x0600D9D0 RID: 55760 RVA: 0x004E0BF4 File Offset: 0x004DEDF4
 		public static ISaveStorageProvider Create(this SaveStorageProvider storageProvider)
 		{
 			ISaveStorageProvider saveStorageProvider;

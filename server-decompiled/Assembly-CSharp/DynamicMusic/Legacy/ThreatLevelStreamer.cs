@@ -6,11 +6,11 @@ using UnityEngine;
 
 namespace DynamicMusic.Legacy
 {
-	// Token: 0x02001AF5 RID: 6901
+	// Token: 0x02001B07 RID: 6919
 	public class ThreatLevelStreamer
 	{
-		// Token: 0x17001A38 RID: 6712
-		// (get) Token: 0x0600CFE6 RID: 53222 RVA: 0x004B3B40 File Offset: 0x004B1D40
+		// Token: 0x17001A4E RID: 6734
+		// (get) Token: 0x0600D056 RID: 53334 RVA: 0x004B6E78 File Offset: 0x004B5078
 		public bool InitFinished
 		{
 			[PublicizedFrom(EAccessModifier.Private)]
@@ -30,8 +30,8 @@ namespace DynamicMusic.Legacy
 			}
 		}
 
-		// Token: 0x17001A39 RID: 6713
-		// (get) Token: 0x0600CFE7 RID: 53223 RVA: 0x004B3BA0 File Offset: 0x004B1DA0
+		// Token: 0x17001A4F RID: 6735
+		// (get) Token: 0x0600D057 RID: 53335 RVA: 0x004B6ED8 File Offset: 0x004B50D8
 		public bool HasReachedLastHyperbar
 		{
 			get
@@ -50,19 +50,19 @@ namespace DynamicMusic.Legacy
 			}
 		}
 
-		// Token: 0x0600CFE8 RID: 53224 RVA: 0x004B3C00 File Offset: 0x004B1E00
+		// Token: 0x0600D058 RID: 53336 RVA: 0x004B6F38 File Offset: 0x004B5138
 		public static ThreatLevelStreamer Create(ThreatLevelLegacyType _tl)
 		{
 			return new ThreatLevelStreamer(_tl);
 		}
 
-		// Token: 0x0600CFE9 RID: 53225 RVA: 0x004B3C08 File Offset: 0x004B1E08
+		// Token: 0x0600D059 RID: 53337 RVA: 0x004B6F40 File Offset: 0x004B5140
 		public static ThreatLevelStreamer Create(ThreatLevelLegacyType _tl, ThreatLevel _groupTL, ThreatLevelConfig _config)
 		{
 			return new ThreatLevelStreamer(_tl, _groupTL, _config);
 		}
 
-		// Token: 0x0600CFEA RID: 53226 RVA: 0x004B3C14 File Offset: 0x004B1E14
+		// Token: 0x0600D05A RID: 53338 RVA: 0x004B6F4C File Offset: 0x004B514C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ThreatLevelStreamer(ThreatLevelLegacyType _tl)
 		{
@@ -78,7 +78,7 @@ namespace DynamicMusic.Legacy
 			}
 		}
 
-		// Token: 0x0600CFEB RID: 53227 RVA: 0x004B3CE4 File Offset: 0x004B1EE4
+		// Token: 0x0600D05B RID: 53339 RVA: 0x004B701C File Offset: 0x004B521C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public ThreatLevelStreamer(ThreatLevelLegacyType _tl, ThreatLevel _groupTL, ThreatLevelConfig _config)
 		{
@@ -90,7 +90,7 @@ namespace DynamicMusic.Legacy
 			}
 		}
 
-		// Token: 0x0600CFEC RID: 53228 RVA: 0x004B3D84 File Offset: 0x004B1F84
+		// Token: 0x0600D05C RID: 53340 RVA: 0x004B70BC File Offset: 0x004B52BC
 		public void Cleanup()
 		{
 			foreach (LayerStreamer layerStreamer in this.LayerStreamers.Values)
@@ -99,7 +99,7 @@ namespace DynamicMusic.Legacy
 			}
 		}
 
-		// Token: 0x0600CFED RID: 53229 RVA: 0x004B3DDC File Offset: 0x004B1FDC
+		// Token: 0x0600D05D RID: 53341 RVA: 0x004B7114 File Offset: 0x004B5314
 		public void Play()
 		{
 			if (this.InitFinished)
@@ -113,7 +113,7 @@ namespace DynamicMusic.Legacy
 			}
 		}
 
-		// Token: 0x0600CFEE RID: 53230 RVA: 0x004B3E64 File Offset: 0x004B2064
+		// Token: 0x0600D05E RID: 53342 RVA: 0x004B719C File Offset: 0x004B539C
 		public void Pause()
 		{
 			this.IsPaused = true;
@@ -123,7 +123,7 @@ namespace DynamicMusic.Legacy
 			}
 		}
 
-		// Token: 0x0600CFEF RID: 53231 RVA: 0x004B3EC0 File Offset: 0x004B20C0
+		// Token: 0x0600D05F RID: 53343 RVA: 0x004B71F8 File Offset: 0x004B53F8
 		public void UnPause()
 		{
 			this.IsPaused = false;
@@ -133,7 +133,7 @@ namespace DynamicMusic.Legacy
 			}
 		}
 
-		// Token: 0x0600CFF0 RID: 53232 RVA: 0x004B3F1C File Offset: 0x004B211C
+		// Token: 0x0600D060 RID: 53344 RVA: 0x004B7254 File Offset: 0x004B5454
 		public void Stop()
 		{
 			foreach (LayerStreamer layerStreamer in this.LayerStreamers.Values)
@@ -142,7 +142,7 @@ namespace DynamicMusic.Legacy
 			}
 		}
 
-		// Token: 0x0600CFF1 RID: 53233 RVA: 0x004B3F74 File Offset: 0x004B2174
+		// Token: 0x0600D061 RID: 53345 RVA: 0x004B72AC File Offset: 0x004B54AC
 		public void Tick()
 		{
 			if (!this.IsPlaying)
@@ -155,8 +155,8 @@ namespace DynamicMusic.Legacy
 			}
 		}
 
-		// Token: 0x17001A3A RID: 6714
-		// (get) Token: 0x0600CFF2 RID: 53234 RVA: 0x004B3FD4 File Offset: 0x004B21D4
+		// Token: 0x17001A50 RID: 6736
+		// (get) Token: 0x0600D062 RID: 53346 RVA: 0x004B730C File Offset: 0x004B550C
 		public bool IsPlaying
 		{
 			get
@@ -175,19 +175,19 @@ namespace DynamicMusic.Legacy
 			}
 		}
 
-		// Token: 0x04009D62 RID: 40290
+		// Token: 0x04009DCD RID: 40397
 		public ThreatLevelLegacyType threatLevel;
 
-		// Token: 0x04009D63 RID: 40291
+		// Token: 0x04009DCE RID: 40398
 		public static int numCreated;
 
-		// Token: 0x04009D64 RID: 40292
+		// Token: 0x04009DCF RID: 40399
 		public readonly int id;
 
-		// Token: 0x04009D65 RID: 40293
+		// Token: 0x04009DD0 RID: 40400
 		public bool IsPaused;
 
-		// Token: 0x04009D66 RID: 40294
+		// Token: 0x04009DD1 RID: 40401
 		public Dictionary<LayerType, LayerStreamer> LayerStreamers;
 	}
 }

@@ -3,13 +3,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x020015FE RID: 5630
+// Token: 0x02001603 RID: 5635
 [RequireComponent(typeof(AudioSource))]
 [RequireComponent(typeof(Rigidbody))]
 public class vp_MovingPlatform : MonoBehaviour
 {
-	// Token: 0x17001478 RID: 5240
-	// (get) Token: 0x0600AF6F RID: 44911 RVA: 0x00416819 File Offset: 0x00414A19
+	// Token: 0x1700147E RID: 5246
+	// (get) Token: 0x0600AFA8 RID: 44968 RVA: 0x00418FF9 File Offset: 0x004171F9
 	public int TargetedWaypoint
 	{
 		get
@@ -18,7 +18,7 @@ public class vp_MovingPlatform : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AF70 RID: 44912 RVA: 0x00416824 File Offset: 0x00414A24
+	// Token: 0x0600AFA9 RID: 44969 RVA: 0x00419004 File Offset: 0x00417204
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
@@ -68,7 +68,7 @@ public class vp_MovingPlatform : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AF71 RID: 44913 RVA: 0x00416A10 File Offset: 0x00414C10
+	// Token: 0x0600AFAA RID: 44970 RVA: 0x004191F0 File Offset: 0x004173F0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void FixedUpdate()
 	{
@@ -78,7 +78,7 @@ public class vp_MovingPlatform : MonoBehaviour
 		this.UpdateVelocity();
 	}
 
-	// Token: 0x0600AF72 RID: 44914 RVA: 0x00416A2C File Offset: 0x00414C2C
+	// Token: 0x0600AFAB RID: 44971 RVA: 0x0041920C File Offset: 0x0041740C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void UpdatePath()
 	{
@@ -143,7 +143,7 @@ public class vp_MovingPlatform : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AF73 RID: 44915 RVA: 0x00416B2A File Offset: 0x00414D2A
+	// Token: 0x0600AFAC RID: 44972 RVA: 0x0041930A File Offset: 0x0041750A
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void OnStart()
 	{
@@ -153,7 +153,7 @@ public class vp_MovingPlatform : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AF74 RID: 44916 RVA: 0x00416B4B File Offset: 0x00414D4B
+	// Token: 0x0600AFAD RID: 44973 RVA: 0x0041932B File Offset: 0x0041752B
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void OnArriveAtWaypoint()
 	{
@@ -163,7 +163,7 @@ public class vp_MovingPlatform : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AF75 RID: 44917 RVA: 0x00416B6C File Offset: 0x00414D6C
+	// Token: 0x0600AFAE RID: 44974 RVA: 0x0041934C File Offset: 0x0041754C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void OnArriveAtDestination()
 	{
@@ -176,7 +176,7 @@ public class vp_MovingPlatform : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AF76 RID: 44918 RVA: 0x00416BA8 File Offset: 0x00414DA8
+	// Token: 0x0600AFAF RID: 44975 RVA: 0x00419388 File Offset: 0x00417588
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void OnStop()
 	{
@@ -194,7 +194,7 @@ public class vp_MovingPlatform : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AF77 RID: 44919 RVA: 0x00416C24 File Offset: 0x00414E24
+	// Token: 0x0600AFB0 RID: 44976 RVA: 0x00419404 File Offset: 0x00417604
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void UpdateMovement()
 	{
@@ -227,7 +227,7 @@ public class vp_MovingPlatform : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AF78 RID: 44920 RVA: 0x00416DD0 File Offset: 0x00414FD0
+	// Token: 0x0600AFB1 RID: 44977 RVA: 0x004195B0 File Offset: 0x004177B0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void UpdateRotation()
 	{
@@ -254,7 +254,7 @@ public class vp_MovingPlatform : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AF79 RID: 44921 RVA: 0x00417004 File Offset: 0x00415204
+	// Token: 0x0600AFB2 RID: 44978 RVA: 0x004197E4 File Offset: 0x004179E4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void UpdateVelocity()
 	{
@@ -265,7 +265,7 @@ public class vp_MovingPlatform : MonoBehaviour
 		this.m_PrevAngle = this.m_Transform.eulerAngles;
 	}
 
-	// Token: 0x0600AF7A RID: 44922 RVA: 0x0041709C File Offset: 0x0041529C
+	// Token: 0x0600AFB3 RID: 44979 RVA: 0x0041987C File Offset: 0x00417A7C
 	public void GoTo(int targetWayPoint)
 	{
 		if (Time.time < this.m_NextAllowedMoveTime)
@@ -291,7 +291,7 @@ public class vp_MovingPlatform : MonoBehaviour
 		this.m_Moving = true;
 	}
 
-	// Token: 0x0600AF7B RID: 44923 RVA: 0x00417100 File Offset: 0x00415300
+	// Token: 0x0600AFB4 RID: 44980 RVA: 0x004198E0 File Offset: 0x00417AE0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float GetDistanceLeft()
 	{
@@ -302,7 +302,7 @@ public class vp_MovingPlatform : MonoBehaviour
 		return Vector3.Distance(this.m_Transform.position, this.m_Waypoints[this.m_NextWaypoint].position);
 	}
 
-	// Token: 0x0600AF7C RID: 44924 RVA: 0x0041713C File Offset: 0x0041533C
+	// Token: 0x0600AFB5 RID: 44981 RVA: 0x0041991C File Offset: 0x00417B1C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void GoToNextWaypoint()
 	{
@@ -335,7 +335,7 @@ public class vp_MovingPlatform : MonoBehaviour
 		this.m_Moving = true;
 	}
 
-	// Token: 0x0600AF7D RID: 44925 RVA: 0x00417231 File Offset: 0x00415431
+	// Token: 0x0600AFB6 RID: 44982 RVA: 0x00419A11 File Offset: 0x00417C11
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int GetValidWaypoint(int wayPoint)
 	{
@@ -350,7 +350,7 @@ public class vp_MovingPlatform : MonoBehaviour
 		return wayPoint;
 	}
 
-	// Token: 0x0600AF7E RID: 44926 RVA: 0x00417258 File Offset: 0x00415458
+	// Token: 0x0600AFB7 RID: 44983 RVA: 0x00419A38 File Offset: 0x00417C38
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void OnTriggerEnter(Collider col)
 	{
@@ -362,7 +362,7 @@ public class vp_MovingPlatform : MonoBehaviour
 		this.TryAutoStart();
 	}
 
-	// Token: 0x0600AF7F RID: 44927 RVA: 0x00417270 File Offset: 0x00415470
+	// Token: 0x0600AFB8 RID: 44984 RVA: 0x00419A50 File Offset: 0x00417C50
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void OnTriggerStay(Collider col)
 	{
@@ -377,7 +377,7 @@ public class vp_MovingPlatform : MonoBehaviour
 		this.TrySnapPlayerToTop();
 	}
 
-	// Token: 0x0600AF80 RID: 44928 RVA: 0x0041728C File Offset: 0x0041548C
+	// Token: 0x0600AFB9 RID: 44985 RVA: 0x00419A6C File Offset: 0x00417C6C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool GetPlayer(Collider col)
 	{
@@ -402,7 +402,7 @@ public class vp_MovingPlatform : MonoBehaviour
 		return true;
 	}
 
-	// Token: 0x0600AF81 RID: 44929 RVA: 0x00417300 File Offset: 0x00415500
+	// Token: 0x0600AFBA RID: 44986 RVA: 0x00419AE0 File Offset: 0x00417CE0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void TryPushPlayer()
 	{
@@ -429,7 +429,7 @@ public class vp_MovingPlatform : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AF82 RID: 44930 RVA: 0x00417400 File Offset: 0x00415600
+	// Token: 0x0600AFBB RID: 44987 RVA: 0x00419BE0 File Offset: 0x00417DE0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void TrySnapPlayerToTop()
 	{
@@ -458,7 +458,7 @@ public class vp_MovingPlatform : MonoBehaviour
 		this.m_PlayerToPush.Position.Set(vector);
 	}
 
-	// Token: 0x0600AF83 RID: 44931 RVA: 0x004175E7 File Offset: 0x004157E7
+	// Token: 0x0600AFBC RID: 44988 RVA: 0x00419DC7 File Offset: 0x00417FC7
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void TryAutoStart()
 	{
@@ -473,187 +473,187 @@ public class vp_MovingPlatform : MonoBehaviour
 		this.GoTo(this.MoveAutoStartTarget);
 	}
 
-	// Token: 0x04008298 RID: 33432
+	// Token: 0x040082BC RID: 33468
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Transform m_Transform;
 
-	// Token: 0x04008299 RID: 33433
+	// Token: 0x040082BD RID: 33469
 	public vp_MovingPlatform.PathMoveType PathType;
 
-	// Token: 0x0400829A RID: 33434
+	// Token: 0x040082BE RID: 33470
 	public GameObject PathWaypoints;
 
-	// Token: 0x0400829B RID: 33435
+	// Token: 0x040082BF RID: 33471
 	public vp_MovingPlatform.Direction PathDirection;
 
-	// Token: 0x0400829C RID: 33436
-	public int MoveAutoStartTarget = 1000;
-
-	// Token: 0x0400829D RID: 33437
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public List<Transform> m_Waypoints = new List<Transform>();
-
-	// Token: 0x0400829E RID: 33438
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public int m_NextWaypoint;
-
-	// Token: 0x0400829F RID: 33439
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public Vector3 m_CurrentTargetPosition = Vector3.zero;
-
-	// Token: 0x040082A0 RID: 33440
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public Vector3 m_CurrentTargetAngle = Vector3.zero;
-
-	// Token: 0x040082A1 RID: 33441
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public int m_TargetedWayPoint;
-
-	// Token: 0x040082A2 RID: 33442
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float m_TravelDistance;
-
-	// Token: 0x040082A3 RID: 33443
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public Vector3 m_OriginalAngle = Vector3.zero;
-
-	// Token: 0x040082A4 RID: 33444
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public int m_CurrentWaypoint;
-
-	// Token: 0x040082A5 RID: 33445
-	public float MoveSpeed = 0.1f;
-
-	// Token: 0x040082A6 RID: 33446
-	public float MoveReturnDelay;
-
-	// Token: 0x040082A7 RID: 33447
-	public float MoveCooldown;
-
-	// Token: 0x040082A8 RID: 33448
-	public vp_MovingPlatform.MovementInterpolationMode MoveInterpolationMode;
-
-	// Token: 0x040082A9 RID: 33449
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public bool m_Moving;
-
-	// Token: 0x040082AA RID: 33450
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float m_NextAllowedMoveTime;
-
-	// Token: 0x040082AB RID: 33451
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float m_MoveTime;
-
-	// Token: 0x040082AC RID: 33452
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public vp_Timer.Handle m_ReturnDelayTimer = new vp_Timer.Handle();
-
-	// Token: 0x040082AD RID: 33453
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public Vector3 m_PrevPos = Vector3.zero;
-
-	// Token: 0x040082AE RID: 33454
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public AnimationCurve m_EaseInOutCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
-
-	// Token: 0x040082AF RID: 33455
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public AnimationCurve m_LinearCurve = AnimationCurve.Linear(0f, 0f, 1f, 1f);
-
-	// Token: 0x040082B0 RID: 33456
-	public float RotationEaseAmount = 0.1f;
-
-	// Token: 0x040082B1 RID: 33457
-	public Vector3 RotationSpeed = Vector3.zero;
-
-	// Token: 0x040082B2 RID: 33458
-	public vp_MovingPlatform.RotateInterpolationMode RotationInterpolationMode;
-
-	// Token: 0x040082B3 RID: 33459
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public Vector3 m_PrevAngle = Vector3.zero;
-
-	// Token: 0x040082B4 RID: 33460
-	public AudioClip SoundStart;
-
-	// Token: 0x040082B5 RID: 33461
-	public AudioClip SoundStop;
-
-	// Token: 0x040082B6 RID: 33462
-	public AudioClip SoundMove;
-
-	// Token: 0x040082B7 RID: 33463
-	public AudioClip SoundWaypoint;
-
-	// Token: 0x040082B8 RID: 33464
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public AudioSource m_Audio;
-
-	// Token: 0x040082B9 RID: 33465
-	public bool PhysicsSnapPlayerToTopOnIntersect = true;
-
-	// Token: 0x040082BA RID: 33466
-	public float m_PhysicsPushForce = 2f;
-
-	// Token: 0x040082BB RID: 33467
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public Rigidbody m_RigidBody;
-
-	// Token: 0x040082BC RID: 33468
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public Collider m_Collider;
-
-	// Token: 0x040082BD RID: 33469
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public Collider m_PlayerCollider;
-
-	// Token: 0x040082BE RID: 33470
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public vp_PlayerEventHandler m_PlayerToPush;
-
-	// Token: 0x040082BF RID: 33471
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float m_PhysicsCurrentMoveVelocity;
-
 	// Token: 0x040082C0 RID: 33472
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public float m_PhysicsCurrentRotationVelocity;
+	public int MoveAutoStartTarget = 1000;
 
 	// Token: 0x040082C1 RID: 33473
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
+	public List<Transform> m_Waypoints = new List<Transform>();
+
+	// Token: 0x040082C2 RID: 33474
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public int m_NextWaypoint;
+
+	// Token: 0x040082C3 RID: 33475
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Vector3 m_CurrentTargetPosition = Vector3.zero;
+
+	// Token: 0x040082C4 RID: 33476
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Vector3 m_CurrentTargetAngle = Vector3.zero;
+
+	// Token: 0x040082C5 RID: 33477
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public int m_TargetedWayPoint;
+
+	// Token: 0x040082C6 RID: 33478
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public float m_TravelDistance;
+
+	// Token: 0x040082C7 RID: 33479
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Vector3 m_OriginalAngle = Vector3.zero;
+
+	// Token: 0x040082C8 RID: 33480
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public int m_CurrentWaypoint;
+
+	// Token: 0x040082C9 RID: 33481
+	public float MoveSpeed = 0.1f;
+
+	// Token: 0x040082CA RID: 33482
+	public float MoveReturnDelay;
+
+	// Token: 0x040082CB RID: 33483
+	public float MoveCooldown;
+
+	// Token: 0x040082CC RID: 33484
+	public vp_MovingPlatform.MovementInterpolationMode MoveInterpolationMode;
+
+	// Token: 0x040082CD RID: 33485
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public bool m_Moving;
+
+	// Token: 0x040082CE RID: 33486
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public float m_NextAllowedMoveTime;
+
+	// Token: 0x040082CF RID: 33487
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public float m_MoveTime;
+
+	// Token: 0x040082D0 RID: 33488
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public vp_Timer.Handle m_ReturnDelayTimer = new vp_Timer.Handle();
+
+	// Token: 0x040082D1 RID: 33489
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Vector3 m_PrevPos = Vector3.zero;
+
+	// Token: 0x040082D2 RID: 33490
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public AnimationCurve m_EaseInOutCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
+
+	// Token: 0x040082D3 RID: 33491
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public AnimationCurve m_LinearCurve = AnimationCurve.Linear(0f, 0f, 1f, 1f);
+
+	// Token: 0x040082D4 RID: 33492
+	public float RotationEaseAmount = 0.1f;
+
+	// Token: 0x040082D5 RID: 33493
+	public Vector3 RotationSpeed = Vector3.zero;
+
+	// Token: 0x040082D6 RID: 33494
+	public vp_MovingPlatform.RotateInterpolationMode RotationInterpolationMode;
+
+	// Token: 0x040082D7 RID: 33495
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Vector3 m_PrevAngle = Vector3.zero;
+
+	// Token: 0x040082D8 RID: 33496
+	public AudioClip SoundStart;
+
+	// Token: 0x040082D9 RID: 33497
+	public AudioClip SoundStop;
+
+	// Token: 0x040082DA RID: 33498
+	public AudioClip SoundMove;
+
+	// Token: 0x040082DB RID: 33499
+	public AudioClip SoundWaypoint;
+
+	// Token: 0x040082DC RID: 33500
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public AudioSource m_Audio;
+
+	// Token: 0x040082DD RID: 33501
+	public bool PhysicsSnapPlayerToTopOnIntersect = true;
+
+	// Token: 0x040082DE RID: 33502
+	public float m_PhysicsPushForce = 2f;
+
+	// Token: 0x040082DF RID: 33503
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Rigidbody m_RigidBody;
+
+	// Token: 0x040082E0 RID: 33504
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Collider m_Collider;
+
+	// Token: 0x040082E1 RID: 33505
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public Collider m_PlayerCollider;
+
+	// Token: 0x040082E2 RID: 33506
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public vp_PlayerEventHandler m_PlayerToPush;
+
+	// Token: 0x040082E3 RID: 33507
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public float m_PhysicsCurrentMoveVelocity;
+
+	// Token: 0x040082E4 RID: 33508
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public float m_PhysicsCurrentRotationVelocity;
+
+	// Token: 0x040082E5 RID: 33509
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
 	public Dictionary<Collider, vp_PlayerEventHandler> m_KnownPlayers = new Dictionary<Collider, vp_PlayerEventHandler>();
 
-	// Token: 0x020015FF RID: 5631
+	// Token: 0x02001604 RID: 5636
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public class WaypointComparer : IComparer
 	{
-		// Token: 0x0600AF86 RID: 44934 RVA: 0x00417704 File Offset: 0x00415904
+		// Token: 0x0600AFBF RID: 44991 RVA: 0x00419EE4 File Offset: 0x004180E4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int System.Collections.IComparer.Compare(object x, object y)
 		{
@@ -661,55 +661,55 @@ public class vp_MovingPlatform : MonoBehaviour
 		}
 	}
 
-	// Token: 0x02001600 RID: 5632
+	// Token: 0x02001605 RID: 5637
 	public enum PathMoveType
 	{
-		// Token: 0x040082C3 RID: 33475
+		// Token: 0x040082E7 RID: 33511
 		PingPong,
-		// Token: 0x040082C4 RID: 33476
+		// Token: 0x040082E8 RID: 33512
 		Loop,
-		// Token: 0x040082C5 RID: 33477
+		// Token: 0x040082E9 RID: 33513
 		Target
 	}
 
-	// Token: 0x02001601 RID: 5633
+	// Token: 0x02001606 RID: 5638
 	public enum Direction
 	{
-		// Token: 0x040082C7 RID: 33479
+		// Token: 0x040082EB RID: 33515
 		Forward,
-		// Token: 0x040082C8 RID: 33480
+		// Token: 0x040082EC RID: 33516
 		Backwards,
-		// Token: 0x040082C9 RID: 33481
+		// Token: 0x040082ED RID: 33517
 		Direct
 	}
 
-	// Token: 0x02001602 RID: 5634
+	// Token: 0x02001607 RID: 5639
 	public enum MovementInterpolationMode
 	{
-		// Token: 0x040082CB RID: 33483
+		// Token: 0x040082EF RID: 33519
 		EaseInOut,
-		// Token: 0x040082CC RID: 33484
+		// Token: 0x040082F0 RID: 33520
 		EaseIn,
-		// Token: 0x040082CD RID: 33485
+		// Token: 0x040082F1 RID: 33521
 		EaseOut,
-		// Token: 0x040082CE RID: 33486
+		// Token: 0x040082F2 RID: 33522
 		EaseOut2,
-		// Token: 0x040082CF RID: 33487
+		// Token: 0x040082F3 RID: 33523
 		Slerp,
-		// Token: 0x040082D0 RID: 33488
+		// Token: 0x040082F4 RID: 33524
 		Lerp
 	}
 
-	// Token: 0x02001603 RID: 5635
+	// Token: 0x02001608 RID: 5640
 	public enum RotateInterpolationMode
 	{
-		// Token: 0x040082D2 RID: 33490
+		// Token: 0x040082F6 RID: 33526
 		SyncToMovement,
-		// Token: 0x040082D3 RID: 33491
+		// Token: 0x040082F7 RID: 33527
 		EaseOut,
-		// Token: 0x040082D4 RID: 33492
+		// Token: 0x040082F8 RID: 33528
 		CustomEaseOut,
-		// Token: 0x040082D5 RID: 33493
+		// Token: 0x040082F9 RID: 33529
 		CustomRotate
 	}
 }

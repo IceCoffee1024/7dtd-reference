@@ -8,18 +8,18 @@ using UnityEngine.Scripting;
 
 namespace DynamicMusic
 {
-	// Token: 0x02001AAD RID: 6829
+	// Token: 0x02001ABF RID: 6847
 	[Preserve]
 	public class FixedLayerMixer : LayerMixer<FixedConfiguration>
 	{
-		// Token: 0x0600CE9A RID: 52890 RVA: 0x004B0C50 File Offset: 0x004AEE50
+		// Token: 0x0600CF0A RID: 53002 RVA: 0x004B3F88 File Offset: 0x004B2188
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual void updateHyperbar(int _idx)
 		{
 			this.hyperbar = _idx / (this.sectSamplesFor * 2);
 		}
 
-		// Token: 0x170019E3 RID: 6627
+		// Token: 0x170019F9 RID: 6649
 		public override float this[int _idx]
 		{
 			get
@@ -70,7 +70,7 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x0600CE9C RID: 52892 RVA: 0x004B0F40 File Offset: 0x004AF140
+		// Token: 0x0600CF0C RID: 53004 RVA: 0x004B4278 File Offset: 0x004B2478
 		public override IEnumerator Load()
 		{
 			yield return this.<>n__0();
@@ -99,8 +99,8 @@ namespace DynamicMusic
 			yield break;
 		}
 
-		// Token: 0x170019E4 RID: 6628
-		// (get) Token: 0x0600CE9D RID: 52893 RVA: 0x004B0F50 File Offset: 0x004AF150
+		// Token: 0x170019FA RID: 6650
+		// (get) Token: 0x0600CF0D RID: 53005 RVA: 0x004B4288 File Offset: 0x004B2488
 		public bool IsFinished
 		{
 			get
@@ -119,19 +119,19 @@ namespace DynamicMusic
 			}
 		}
 
-		// Token: 0x04009CD4 RID: 40148
+		// Token: 0x04009D3F RID: 40255
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly ProfilerMarker s_LoadMarker = new ProfilerMarker("DynamicMusic.FixedLayerMixer.Load");
 
-		// Token: 0x04009CD5 RID: 40149
+		// Token: 0x04009D40 RID: 40256
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public int hyperbar;
 
-		// Token: 0x04009CD6 RID: 40150
+		// Token: 0x04009D41 RID: 40257
 		[PublicizedFrom(EAccessModifier.Private)]
 		public HashSet<LayerType> warningLogHash = new HashSet<LayerType>();
 
-		// Token: 0x04009CD7 RID: 40151
+		// Token: 0x04009D42 RID: 40258
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public int sectSamplesFor;
 	}

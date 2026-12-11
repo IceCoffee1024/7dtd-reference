@@ -1,10 +1,10 @@
 ﻿using System;
 
-// Token: 0x02000526 RID: 1318
+// Token: 0x02000525 RID: 1317
 public enum EnumArmorDamageModifier
 {
-	// Token: 0x04002112 RID: 8466
+	// Token: 0x04002117 RID: 8471
 	Disabled,
-	// Token: 0x04002113 RID: 8467
+	// Token: 0x04002118 RID: 8472
 	ItemDegradation
 }

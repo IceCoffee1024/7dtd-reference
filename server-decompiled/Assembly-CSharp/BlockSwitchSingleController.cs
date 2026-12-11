@@ -4,9 +4,9 @@ using UnityEngine;
 // Token: 0x020000EF RID: 239
 public class BlockSwitchSingleController : MonoBehaviour
 {
-	// Token: 0x17000067 RID: 103
-	// (get) Token: 0x0600061B RID: 1563 RVA: 0x0002B987 File Offset: 0x00029B87
-	// (set) Token: 0x0600061C RID: 1564 RVA: 0x0002B98F File Offset: 0x00029B8F
+	// Token: 0x17000066 RID: 102
+	// (get) Token: 0x0600061A RID: 1562 RVA: 0x0002B7CF File Offset: 0x000299CF
+	// (set) Token: 0x0600061B RID: 1563 RVA: 0x0002B7D7 File Offset: 0x000299D7
 	public bool Activated
 	{
 		get
@@ -20,21 +20,21 @@ public class BlockSwitchSingleController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600061D RID: 1565 RVA: 0x0002B99E File Offset: 0x00029B9E
+	// Token: 0x0600061C RID: 1564 RVA: 0x0002B7E6 File Offset: 0x000299E6
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
 		this.SetState();
 	}
 
-	// Token: 0x0600061E RID: 1566 RVA: 0x0002B98F File Offset: 0x00029B8F
+	// Token: 0x0600061D RID: 1565 RVA: 0x0002B7D7 File Offset: 0x000299D7
 	public void SetState(bool _activated)
 	{
 		this.activated = _activated;
 		this.SetState();
 	}
 
-	// Token: 0x0600061F RID: 1567 RVA: 0x0002B9A6 File Offset: 0x00029BA6
+	// Token: 0x0600061E RID: 1566 RVA: 0x0002B7EE File Offset: 0x000299EE
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void SetState()
 	{

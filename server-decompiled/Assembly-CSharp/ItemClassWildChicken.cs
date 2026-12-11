@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x0200060B RID: 1547
+// Token: 0x0200060A RID: 1546
 public class ItemClassWildChicken : ItemClassHeldEntity
 {
-	// Token: 0x0600327E RID: 12926 RVA: 0x001473EC File Offset: 0x001455EC
+	// Token: 0x06003293 RID: 12947 RVA: 0x0014794C File Offset: 0x00145B4C
 	public override void Init()
 	{
 		base.Init();
@@ -14,7 +14,7 @@ public class ItemClassWildChicken : ItemClassHeldEntity
 		this.Properties.ParseInt(ItemClassWildChicken.PropMurderChickensGS, ref this.MurderChickensGS);
 	}
 
-	// Token: 0x0600327F RID: 12927 RVA: 0x00147444 File Offset: 0x00145644
+	// Token: 0x06003294 RID: 12948 RVA: 0x001479A4 File Offset: 0x00145BA4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool HandleFullStress(EntityPlayerLocal epl)
 	{
@@ -76,53 +76,53 @@ public class ItemClassWildChicken : ItemClassHeldEntity
 		}
 	}
 
-	// Token: 0x040027BC RID: 10172
+	// Token: 0x040027C4 RID: 10180
 	public static ItemClassWildChicken.FullStressEvents FullStressEventType;
 
-	// Token: 0x040027BD RID: 10173
+	// Token: 0x040027C5 RID: 10181
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int ZombieHordeGS = 15;
 
-	// Token: 0x040027BE RID: 10174
+	// Token: 0x040027C6 RID: 10182
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int AngryChickenGS = 30;
 
-	// Token: 0x040027BF RID: 10175
+	// Token: 0x040027C7 RID: 10183
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int MurderChickensGS = 100;
 
-	// Token: 0x040027C0 RID: 10176
+	// Token: 0x040027C8 RID: 10184
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static string PropZombieHordeGS = "ZombieHordeGS";
 
-	// Token: 0x040027C1 RID: 10177
+	// Token: 0x040027C9 RID: 10185
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static string PropAngryChickenGS = "AngryChickenGS";
 
-	// Token: 0x040027C2 RID: 10178
+	// Token: 0x040027CA RID: 10186
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static string PropMurderChickensGS = "MurderChickensGS";
 
-	// Token: 0x040027C3 RID: 10179
+	// Token: 0x040027CB RID: 10187
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<ItemClassWildChicken.FullStressEvents> StressEvents = new List<ItemClassWildChicken.FullStressEvents>();
 
-	// Token: 0x0200060C RID: 1548
+	// Token: 0x0200060B RID: 1547
 	public enum FullStressEvents
 	{
-		// Token: 0x040027C5 RID: 10181
+		// Token: 0x040027CD RID: 10189
 		None,
-		// Token: 0x040027C6 RID: 10182
+		// Token: 0x040027CE RID: 10190
 		Random,
-		// Token: 0x040027C7 RID: 10183
+		// Token: 0x040027CF RID: 10191
 		DropChicken,
-		// Token: 0x040027C8 RID: 10184
+		// Token: 0x040027D0 RID: 10192
 		AngryChicken,
-		// Token: 0x040027C9 RID: 10185
+		// Token: 0x040027D1 RID: 10193
 		SpawnZombieHorde,
-		// Token: 0x040027CA RID: 10186
+		// Token: 0x040027D2 RID: 10194
 		SpawnMurderChickens,
-		// Token: 0x040027CB RID: 10187
+		// Token: 0x040027D3 RID: 10195
 		EnrageZombies
 	}
 }

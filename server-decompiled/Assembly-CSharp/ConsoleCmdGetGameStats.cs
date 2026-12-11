@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x0200021F RID: 543
+// Token: 0x0200021E RID: 542
 [Preserve]
 public class ConsoleCmdGetGameStats : ConsoleCmdAbstract
 {
-	// Token: 0x06001059 RID: 4185 RVA: 0x00067A64 File Offset: 0x00065C64
+	// Token: 0x06001063 RID: 4195 RVA: 0x00067A40 File Offset: 0x00065C40
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool prefAccessAllowed(EnumGameStats gp)
 	{
@@ -21,15 +21,15 @@ public class ConsoleCmdGetGameStats : ConsoleCmdAbstract
 		return true;
 	}
 
-	// Token: 0x0600105A RID: 4186 RVA: 0x00067A9F File Offset: 0x00065C9F
+	// Token: 0x06001064 RID: 4196 RVA: 0x00067A7B File Offset: 0x00065C7B
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "getgamestat", "ggs" };
 	}
 
-	// Token: 0x17000180 RID: 384
-	// (get) Token: 0x0600105B RID: 4187 RVA: 0x00061906 File Offset: 0x0005FB06
+	// Token: 0x1700017F RID: 383
+	// (get) Token: 0x06001065 RID: 4197 RVA: 0x000618E2 File Offset: 0x0005FAE2
 	public override int DefaultPermissionLevel
 	{
 		get
@@ -38,8 +38,8 @@ public class ConsoleCmdGetGameStats : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x17000181 RID: 385
-	// (get) Token: 0x0600105C RID: 4188 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000180 RID: 384
+	// (get) Token: 0x06001066 RID: 4198 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedInMainMenu
 	{
 		get
@@ -48,21 +48,21 @@ public class ConsoleCmdGetGameStats : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x0600105D RID: 4189 RVA: 0x00067AB7 File Offset: 0x00065CB7
+	// Token: 0x06001067 RID: 4199 RVA: 0x00067A93 File Offset: 0x00065C93
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Gets game stats";
 	}
 
-	// Token: 0x0600105E RID: 4190 RVA: 0x00067ABE File Offset: 0x00065CBE
+	// Token: 0x06001068 RID: 4200 RVA: 0x00067A9A File Offset: 0x00065C9A
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Get all game stats or only those matching a given substring";
 	}
 
-	// Token: 0x0600105F RID: 4191 RVA: 0x00067AC8 File Offset: 0x00065CC8
+	// Token: 0x06001069 RID: 4201 RVA: 0x00067AA4 File Offset: 0x00065CA4
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		string text = null;
@@ -84,7 +84,7 @@ public class ConsoleCmdGetGameStats : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x04000CB0 RID: 3248
+	// Token: 0x04000CB5 RID: 3253
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string[] forbiddenPrefs = new string[] { "last" };
 }

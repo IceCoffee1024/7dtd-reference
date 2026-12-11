@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using Audio;
 using UnityEngine.Scripting;
 
-// Token: 0x020010CE RID: 4302
+// Token: 0x020010D0 RID: 4304
 [Preserve]
 public class XUiC_TwitchWindowSelector : XUiController
 {
-	// Token: 0x1700101F RID: 4127
-	// (get) Token: 0x060088BE RID: 35006 RVA: 0x00345DFA File Offset: 0x00343FFA
-	// (set) Token: 0x060088BF RID: 35007 RVA: 0x00345E02 File Offset: 0x00344002
+	// Token: 0x17001022 RID: 4130
+	// (get) Token: 0x060088E4 RID: 35044 RVA: 0x0034773A File Offset: 0x0034593A
+	// (set) Token: 0x060088E5 RID: 35045 RVA: 0x00347742 File Offset: 0x00345942
 	public new XUiV_Button Selected
 	{
 		get
@@ -31,8 +31,8 @@ public class XUiC_TwitchWindowSelector : XUiController
 		}
 	}
 
-	// Token: 0x17001020 RID: 4128
-	// (get) Token: 0x060088C0 RID: 35008 RVA: 0x00345E39 File Offset: 0x00344039
+	// Token: 0x17001023 RID: 4131
+	// (get) Token: 0x060088E6 RID: 35046 RVA: 0x00347779 File Offset: 0x00345979
 	public string SelectedName
 	{
 		get
@@ -45,7 +45,7 @@ public class XUiC_TwitchWindowSelector : XUiController
 		}
 	}
 
-	// Token: 0x060088C1 RID: 35009 RVA: 0x00345E54 File Offset: 0x00344054
+	// Token: 0x060088E7 RID: 35047 RVA: 0x00347794 File Offset: 0x00345994
 	public override void Init()
 	{
 		base.Init();
@@ -68,7 +68,7 @@ public class XUiC_TwitchWindowSelector : XUiController
 		this.SetSelected("actions");
 	}
 
-	// Token: 0x060088C2 RID: 35010 RVA: 0x00345F0A File Offset: 0x0034410A
+	// Token: 0x060088E8 RID: 35048 RVA: 0x0034784A File Offset: 0x00345A4A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleOnPress(XUiController _sender, int _mouseButton)
 	{
@@ -76,21 +76,21 @@ public class XUiC_TwitchWindowSelector : XUiController
 		this.OpenSelectedWindow();
 	}
 
-	// Token: 0x060088C3 RID: 35011 RVA: 0x00345F23 File Offset: 0x00344123
+	// Token: 0x060088E9 RID: 35049 RVA: 0x00347863 File Offset: 0x00345A63
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleSelectedChange()
 	{
 		this.updateWindowTitle();
 	}
 
-	// Token: 0x060088C4 RID: 35012 RVA: 0x00345F2B File Offset: 0x0034412B
+	// Token: 0x060088EA RID: 35050 RVA: 0x0034786B File Offset: 0x00345A6B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateWindowTitle()
 	{
 		this.lblWindowName.Text = ((this.selected != null) ? Localization.Get("TwitchInfo_" + this.Selected.ID, false, null) : "");
 	}
 
-	// Token: 0x060088C5 RID: 35013 RVA: 0x00345F64 File Offset: 0x00344164
+	// Token: 0x060088EB RID: 35051 RVA: 0x003478A4 File Offset: 0x00345AA4
 	public void OpenSelectedWindow()
 	{
 		if (this.Selected != null)
@@ -126,7 +126,7 @@ public class XUiC_TwitchWindowSelector : XUiController
 		}
 	}
 
-	// Token: 0x060088C6 RID: 35014 RVA: 0x00346080 File Offset: 0x00344280
+	// Token: 0x060088EC RID: 35052 RVA: 0x003479C0 File Offset: 0x00345BC0
 	public void SetSelected(string name)
 	{
 		XUiController childById = base.GetChildById(name.ToLower());
@@ -137,7 +137,7 @@ public class XUiC_TwitchWindowSelector : XUiController
 		}
 	}
 
-	// Token: 0x060088C7 RID: 35015 RVA: 0x003460DF File Offset: 0x003442DF
+	// Token: 0x060088ED RID: 35053 RVA: 0x00347A1F File Offset: 0x00345C1F
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -147,7 +147,7 @@ public class XUiC_TwitchWindowSelector : XUiController
 		base.RefreshBindings();
 	}
 
-	// Token: 0x060088C8 RID: 35016 RVA: 0x00346118 File Offset: 0x00344318
+	// Token: 0x060088EE RID: 35054 RVA: 0x00347A58 File Offset: 0x00345C58
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -159,7 +159,7 @@ public class XUiC_TwitchWindowSelector : XUiController
 		}
 	}
 
-	// Token: 0x060088C9 RID: 35017 RVA: 0x0034616C File Offset: 0x0034436C
+	// Token: 0x060088EF RID: 35055 RVA: 0x00347AAC File Offset: 0x00345CAC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void openSelectorAndWindow(string _selectedPage)
 	{
@@ -187,7 +187,7 @@ public class XUiC_TwitchWindowSelector : XUiController
 		}
 	}
 
-	// Token: 0x060088CA RID: 35018 RVA: 0x00346275 File Offset: 0x00344475
+	// Token: 0x060088F0 RID: 35056 RVA: 0x00347BB5 File Offset: 0x00345DB5
 	public static void OpenSelectorAndWindow(EntityPlayerLocal _localPlayer, string _selectedPage, bool _extras = false)
 	{
 		if (_localPlayer.IsDead())
@@ -198,7 +198,7 @@ public class XUiC_TwitchWindowSelector : XUiController
 		LocalPlayerUI.GetUIForPlayer(_localPlayer).xui.FindWindowGroupByName("twitchWindowpaging").GetChildByType<XUiC_TwitchWindowSelector>().openSelectorAndWindow(_selectedPage);
 	}
 
-	// Token: 0x060088CB RID: 35019 RVA: 0x003462A8 File Offset: 0x003444A8
+	// Token: 0x060088F1 RID: 35057 RVA: 0x00347BE8 File Offset: 0x00345DE8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void toggleCategory(int _dir)
 	{
@@ -217,13 +217,13 @@ public class XUiC_TwitchWindowSelector : XUiController
 		}
 	}
 
-	// Token: 0x060088CC RID: 35020 RVA: 0x00346328 File Offset: 0x00344528
+	// Token: 0x060088F2 RID: 35058 RVA: 0x00347C68 File Offset: 0x00345E68
 	public static void ToggleCategory(EntityPlayerLocal _localPlayer, int _dir)
 	{
 		LocalPlayerUI.GetUIForPlayer(_localPlayer).xui.FindWindowGroupByName("twitchWindowpaging").GetChildByType<XUiC_TwitchWindowSelector>().toggleCategory(_dir);
 	}
 
-	// Token: 0x060088CD RID: 35021 RVA: 0x0034634C File Offset: 0x0034454C
+	// Token: 0x060088F3 RID: 35059 RVA: 0x00347C8C File Offset: 0x00345E8C
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -242,29 +242,29 @@ public class XUiC_TwitchWindowSelector : XUiController
 		this.OverrideClose = false;
 	}
 
-	// Token: 0x040065F1 RID: 26097
+	// Token: 0x04006606 RID: 26118
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Label lblWindowName;
 
-	// Token: 0x040065F2 RID: 26098
+	// Token: 0x04006607 RID: 26119
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Button selected;
 
-	// Token: 0x040065F3 RID: 26099
+	// Token: 0x04006608 RID: 26120
 	public static string ID = "";
 
-	// Token: 0x040065F4 RID: 26100
+	// Token: 0x04006609 RID: 26121
 	public bool OverrideClose;
 
-	// Token: 0x040065F5 RID: 26101
+	// Token: 0x0400660A RID: 26122
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<string> categories = new List<string>();
 
-	// Token: 0x040065F6 RID: 26102
+	// Token: 0x0400660B RID: 26123
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int currentCategoryIndex;
 
-	// Token: 0x040065F7 RID: 26103
+	// Token: 0x0400660C RID: 26124
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool extras = false;
 }

@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000839 RID: 2105
+// Token: 0x0200083A RID: 2106
 [Preserve]
 public class NetPackagePlayerSetBackpackPosition : NetPackage
 {
-	// Token: 0x06003D62 RID: 15714 RVA: 0x0018713E File Offset: 0x0018533E
+	// Token: 0x06003D81 RID: 15745 RVA: 0x001879EA File Offset: 0x00185BEA
 	public NetPackagePlayerSetBackpackPosition Setup(int _playerId, List<Vector3i> _positions)
 	{
 		this.playerId = _playerId;
@@ -14,7 +14,7 @@ public class NetPackagePlayerSetBackpackPosition : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003D63 RID: 15715 RVA: 0x00187150 File Offset: 0x00185350
+	// Token: 0x06003D82 RID: 15746 RVA: 0x001879FC File Offset: 0x00185BFC
 	public override void read(PooledBinaryReader _br)
 	{
 		this.playerId = _br.ReadInt32();
@@ -29,7 +29,7 @@ public class NetPackagePlayerSetBackpackPosition : NetPackage
 		}
 	}
 
-	// Token: 0x06003D64 RID: 15716 RVA: 0x0018719C File Offset: 0x0018539C
+	// Token: 0x06003D83 RID: 15747 RVA: 0x00187A48 File Offset: 0x00185C48
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -46,7 +46,7 @@ public class NetPackagePlayerSetBackpackPosition : NetPackage
 		}
 	}
 
-	// Token: 0x06003D65 RID: 15717 RVA: 0x00187208 File Offset: 0x00185408
+	// Token: 0x06003D84 RID: 15748 RVA: 0x00187AB4 File Offset: 0x00185CB4
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (GameManager.Instance.World == null)
@@ -60,8 +60,8 @@ public class NetPackagePlayerSetBackpackPosition : NetPackage
 		}
 	}
 
-	// Token: 0x17000692 RID: 1682
-	// (get) Token: 0x06003D66 RID: 15718 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x17000691 RID: 1681
+	// (get) Token: 0x06003D85 RID: 15749 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -70,11 +70,11 @@ public class NetPackagePlayerSetBackpackPosition : NetPackage
 		}
 	}
 
-	// Token: 0x040031DF RID: 12767
+	// Token: 0x040031F1 RID: 12785
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int playerId;
 
-	// Token: 0x040031E0 RID: 12768
+	// Token: 0x040031F2 RID: 12786
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<Vector3i> positions;
 }

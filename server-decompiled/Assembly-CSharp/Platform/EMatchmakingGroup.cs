@@ -2,14 +2,14 @@
 
 namespace Platform
 {
-	// Token: 0x02001C0F RID: 7183
+	// Token: 0x02001C21 RID: 7201
 	public enum EMatchmakingGroup
 	{
-		// Token: 0x0400A2BD RID: 41661
+		// Token: 0x0400A329 RID: 41769
 		Dev,
-		// Token: 0x0400A2BE RID: 41662
+		// Token: 0x0400A32A RID: 41770
 		CertQA,
-		// Token: 0x0400A2BF RID: 41663
+		// Token: 0x0400A32B RID: 41771
 		Retail
 	}
 }

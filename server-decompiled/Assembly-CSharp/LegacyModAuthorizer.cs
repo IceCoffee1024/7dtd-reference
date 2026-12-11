@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000792 RID: 1938
+// Token: 0x02000793 RID: 1939
 [Preserve]
 public class LegacyModAuthorizer : AuthorizerAbs
 {
-	// Token: 0x170005FE RID: 1534
-	// (get) Token: 0x060039C7 RID: 14791 RVA: 0x00179530 File Offset: 0x00177730
+	// Token: 0x170005FD RID: 1533
+	// (get) Token: 0x060039E6 RID: 14822 RVA: 0x00179DDC File Offset: 0x00177FDC
 	public override int Order
 	{
 		get
@@ -15,8 +15,8 @@ public class LegacyModAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x170005FF RID: 1535
-	// (get) Token: 0x060039C8 RID: 14792 RVA: 0x00179537 File Offset: 0x00177737
+	// Token: 0x170005FE RID: 1534
+	// (get) Token: 0x060039E7 RID: 14823 RVA: 0x00179DE3 File Offset: 0x00177FE3
 	public override string AuthorizerName
 	{
 		get
@@ -25,8 +25,8 @@ public class LegacyModAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x17000600 RID: 1536
-	// (get) Token: 0x060039C9 RID: 14793 RVA: 0x000200DA File Offset: 0x0001E2DA
+	// Token: 0x170005FF RID: 1535
+	// (get) Token: 0x060039E8 RID: 14824 RVA: 0x0001FF22 File Offset: 0x0001E122
 	public override string StateLocalizationKey
 	{
 		get
@@ -35,7 +35,7 @@ public class LegacyModAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x060039CA RID: 14794 RVA: 0x00179540 File Offset: 0x00177740
+	// Token: 0x060039E9 RID: 14825 RVA: 0x00179DEC File Offset: 0x00177FEC
 	public override ValueTuple<EAuthorizerSyncResult, GameUtils.KickPlayerData?> Authorize(ClientInfo _clientInfo)
 	{
 		ModEvents.SPlayerLoginData splayerLoginData = new ModEvents.SPlayerLoginData(_clientInfo, _clientInfo.compatibilityVersion);

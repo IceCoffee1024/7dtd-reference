@@ -4,19 +4,19 @@ using Platform;
 using Twitch;
 using UnityEngine.Scripting;
 
-// Token: 0x020002BB RID: 699
+// Token: 0x020002BA RID: 698
 [Preserve]
 public class ConsoleCmdTwitchAdminCommand : ConsoleCmdAbstract
 {
-	// Token: 0x06001401 RID: 5121 RVA: 0x0007A00E File Offset: 0x0007820E
+	// Token: 0x0600140B RID: 5131 RVA: 0x0007A096 File Offset: 0x00078296
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "twitchadmin" };
 	}
 
-	// Token: 0x17000221 RID: 545
-	// (get) Token: 0x06001402 RID: 5122 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000220 RID: 544
+	// (get) Token: 0x0600140C RID: 5132 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -25,8 +25,8 @@ public class ConsoleCmdTwitchAdminCommand : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x17000222 RID: 546
-	// (get) Token: 0x06001403 RID: 5123 RVA: 0x0006064B File Offset: 0x0005E84B
+	// Token: 0x17000221 RID: 545
+	// (get) Token: 0x0600140D RID: 5133 RVA: 0x00060627 File Offset: 0x0005E827
 	public override DeviceFlag AllowedDeviceTypes
 	{
 		get
@@ -35,8 +35,8 @@ public class ConsoleCmdTwitchAdminCommand : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x17000223 RID: 547
-	// (get) Token: 0x06001404 RID: 5124 RVA: 0x0006064B File Offset: 0x0005E84B
+	// Token: 0x17000222 RID: 546
+	// (get) Token: 0x0600140E RID: 5134 RVA: 0x00060627 File Offset: 0x0005E827
 	public override DeviceFlag AllowedDeviceTypesClient
 	{
 		get
@@ -45,7 +45,7 @@ public class ConsoleCmdTwitchAdminCommand : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001405 RID: 5125 RVA: 0x0007A020 File Offset: 0x00078220
+	// Token: 0x0600140F RID: 5135 RVA: 0x0007A0A8 File Offset: 0x000782A8
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count < 1)
@@ -148,14 +148,14 @@ public class ConsoleCmdTwitchAdminCommand : ConsoleCmdAbstract
 		TwitchManager.Current.ViewerData.Cleanup();
 	}
 
-	// Token: 0x06001406 RID: 5126 RVA: 0x0007A2B0 File Offset: 0x000784B0
+	// Token: 0x06001410 RID: 5136 RVA: 0x0007A338 File Offset: 0x00078538
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Twitch Admin Commands";
 	}
 
-	// Token: 0x06001407 RID: 5127 RVA: 0x0007A2B7 File Offset: 0x000784B7
+	// Token: 0x06001411 RID: 5137 RVA: 0x0007A33F File Offset: 0x0007853F
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{

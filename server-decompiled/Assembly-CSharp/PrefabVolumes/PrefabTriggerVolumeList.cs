@@ -5,17 +5,17 @@ using System.Text;
 
 namespace PrefabVolumes
 {
-	// Token: 0x02001913 RID: 6419
+	// Token: 0x02001925 RID: 6437
 	public class PrefabTriggerVolumeList : PrefabVolumeListAbs<PrefabTriggerVolumeList, PrefabTriggerVolume>
 	{
-		// Token: 0x0600C5B0 RID: 50608 RVA: 0x0048A6ED File Offset: 0x004888ED
+		// Token: 0x0600C620 RID: 50720 RVA: 0x0048D9D1 File Offset: 0x0048BBD1
 		public PrefabTriggerVolumeList(Prefab _owner)
 			: base(_owner)
 		{
 		}
 
-		// Token: 0x170018EA RID: 6378
-		// (get) Token: 0x0600C5B1 RID: 50609 RVA: 0x000809D4 File Offset: 0x0007EBD4
+		// Token: 0x17001900 RID: 6400
+		// (get) Token: 0x0600C621 RID: 50721 RVA: 0x00080AC8 File Offset: 0x0007ECC8
 		public override PrefabVolumeAbs.EVolumeType VolumeType
 		{
 			get
@@ -24,8 +24,8 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x170018EB RID: 6379
-		// (get) Token: 0x0600C5B2 RID: 50610 RVA: 0x0048A6F6 File Offset: 0x004888F6
+		// Token: 0x17001901 RID: 6401
+		// (get) Token: 0x0600C622 RID: 50722 RVA: 0x0048D9DA File Offset: 0x0048BBDA
 		public override SelectionCategory SelectionCategory
 		{
 			[PublicizedFrom(EAccessModifier.Protected)]
@@ -35,7 +35,7 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x0600C5B3 RID: 50611 RVA: 0x0048A704 File Offset: 0x00488904
+		// Token: 0x0600C623 RID: 50723 RVA: 0x0048D9E8 File Offset: 0x0048BBE8
 		public override void ReadFromProperties(DynamicProperties _properties)
 		{
 			this.List.Clear();
@@ -62,7 +62,7 @@ namespace PrefabVolumes
 			}
 		}
 
-		// Token: 0x0600C5B4 RID: 50612 RVA: 0x0048A894 File Offset: 0x00488A94
+		// Token: 0x0600C624 RID: 50724 RVA: 0x0048DB78 File Offset: 0x0048BD78
 		public override void WriteToProperties(DynamicProperties _properties)
 		{
 			StringBuilder stringBuilder = new StringBuilder();
@@ -106,14 +106,14 @@ namespace PrefabVolumes
 			_properties.Values.Remove("TriggerVolumeTriggers");
 		}
 
-		// Token: 0x0600C5B5 RID: 50613 RVA: 0x0048AA44 File Offset: 0x00488C44
+		// Token: 0x0600C625 RID: 50725 RVA: 0x0048DD28 File Offset: 0x0048BF28
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override int FindWorldVolume(World _world, Vector3i _min, Vector3i _max)
 		{
 			return _world.FindTriggerVolume(_min, _max);
 		}
 
-		// Token: 0x0600C5B6 RID: 50614 RVA: 0x0048AA50 File Offset: 0x00488C50
+		// Token: 0x0600C626 RID: 50726 RVA: 0x0048DD34 File Offset: 0x0048BF34
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override int CreateWorldVolume(int _prefabVolumeIndex, PrefabTriggerVolume _prefabVolume, Vector3i _offset, Vector3i _volumeMin, Vector3i _volumeMax, World _world, Vector3i _volumeWorldMin, Vector3i _volumeWorldMax)
 		{
@@ -121,14 +121,14 @@ namespace PrefabVolumes
 			return _world.AddTriggerVolume(triggerVolume);
 		}
 
-		// Token: 0x0600C5B7 RID: 50615 RVA: 0x0048AA70 File Offset: 0x00488C70
+		// Token: 0x0600C627 RID: 50727 RVA: 0x0048DD54 File Offset: 0x0048BF54
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void AddWorldVolume(Chunk _chunk, int _volumeIndex)
 		{
 			_chunk.AddTriggerVolumeId(_volumeIndex);
 		}
 
-		// Token: 0x0600C5B8 RID: 50616 RVA: 0x0048AA79 File Offset: 0x00488C79
+		// Token: 0x0600C628 RID: 50728 RVA: 0x0048DD5D File Offset: 0x0048BF5D
 		public override void CopyVolumesIntoWorld(World _world, Chunk _chunk, Vector3i _offset)
 		{
 			base.CopyVolumesIntoWorldCommon(_world, _chunk, _offset, SleeperVolume.chunkPadding);

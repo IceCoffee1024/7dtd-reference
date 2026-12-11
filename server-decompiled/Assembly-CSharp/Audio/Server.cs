@@ -4,10 +4,10 @@ using UnityEngine;
 
 namespace Audio
 {
-	// Token: 0x02001B81 RID: 7041
+	// Token: 0x02001B93 RID: 7059
 	public class Server : IDisposable
 	{
-		// Token: 0x0600D2F5 RID: 54005 RVA: 0x004C89E0 File Offset: 0x004C6BE0
+		// Token: 0x0600D365 RID: 54117 RVA: 0x004CBDD0 File Offset: 0x004C9FD0
 		public void Play(Entity playOnEntity, string soundGroupName, float _occlusion, bool signalOnly = false, float volumeScale = 1f)
 		{
 			if (GameManager.IsDedicatedServer && playOnEntity != null)
@@ -27,7 +27,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2F6 RID: 54006 RVA: 0x004C8A8C File Offset: 0x004C6C8C
+		// Token: 0x0600D366 RID: 54118 RVA: 0x004CBE7C File Offset: 0x004CA07C
 		public void Play(Vector3 position, string soundGroupName, float _occlusion, int entityId = -1, float volumeScale = 1f)
 		{
 			if (GameManager.IsDedicatedServer)
@@ -44,7 +44,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2F7 RID: 54007 RVA: 0x004C8B20 File Offset: 0x004C6D20
+		// Token: 0x0600D367 RID: 54119 RVA: 0x004CBF10 File Offset: 0x004CA110
 		public void Stop(int playOnEntityId, string soundGroupName)
 		{
 			foreach (KeyValuePair<int, Client> keyValuePair in this.m_players)
@@ -53,7 +53,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2F8 RID: 54008 RVA: 0x004C8B7C File Offset: 0x004C6D7C
+		// Token: 0x0600D368 RID: 54120 RVA: 0x004CBF6C File Offset: 0x004CA16C
 		public void Stop(Vector3 position, string soundGroupName)
 		{
 			foreach (KeyValuePair<int, Client> keyValuePair in this.m_players)
@@ -62,13 +62,13 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2F9 RID: 54009 RVA: 0x004C8BD8 File Offset: 0x004C6DD8
+		// Token: 0x0600D369 RID: 54121 RVA: 0x004CBFC8 File Offset: 0x004CA1C8
 		public void AttachLocalPlayer(EntityPlayerLocal localPlayer)
 		{
 			this.m_localPlayer = localPlayer;
 		}
 
-		// Token: 0x0600D2FA RID: 54010 RVA: 0x004C8BE4 File Offset: 0x004C6DE4
+		// Token: 0x0600D36A RID: 54122 RVA: 0x004CBFD4 File Offset: 0x004CA1D4
 		public void EntityAddedToWorld(Entity entity, World world)
 		{
 			if (entity is EntityPlayer && (this.m_localPlayer == null || entity.entityId != this.m_localPlayer.entityId))
@@ -84,7 +84,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2FB RID: 54011 RVA: 0x004C8C70 File Offset: 0x004C6E70
+		// Token: 0x0600D36B RID: 54123 RVA: 0x004CC060 File Offset: 0x004CA260
 		public void EntityRemovedFromWorld(Entity entity, World world)
 		{
 			Client client;
@@ -95,7 +95,7 @@ namespace Audio
 			}
 		}
 
-		// Token: 0x0600D2FC RID: 54012 RVA: 0x004C8CAC File Offset: 0x004C6EAC
+		// Token: 0x0600D36C RID: 54124 RVA: 0x004CC09C File Offset: 0x004CA29C
 		public void Dispose()
 		{
 			foreach (KeyValuePair<int, Client> keyValuePair in this.m_players)
@@ -106,11 +106,11 @@ namespace Audio
 			this.m_localPlayer = null;
 		}
 
-		// Token: 0x0400A096 RID: 41110
+		// Token: 0x0400A101 RID: 41217
 		[PublicizedFrom(EAccessModifier.Private)]
 		public EntityPlayerLocal m_localPlayer;
 
-		// Token: 0x0400A097 RID: 41111
+		// Token: 0x0400A102 RID: 41218
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Dictionary<int, Client> m_players = new Dictionary<int, Client>();
 	}

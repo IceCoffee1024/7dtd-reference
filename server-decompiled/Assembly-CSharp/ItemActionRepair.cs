@@ -4,17 +4,17 @@ using Audio;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020005CF RID: 1487
+// Token: 0x020005CE RID: 1486
 [Preserve]
 public class ItemActionRepair : ItemActionAttack
 {
-	// Token: 0x0600308C RID: 12428 RVA: 0x00138546 File Offset: 0x00136746
+	// Token: 0x060030A1 RID: 12449 RVA: 0x00138A9E File Offset: 0x00136C9E
 	public override ItemActionData CreateModifierData(ItemInventoryData _invData, int _indexInEntityOfAction)
 	{
 		return new ItemActionRepair.InventoryDataRepair(_invData, _indexInEntityOfAction);
 	}
 
-	// Token: 0x0600308D RID: 12429 RVA: 0x00138550 File Offset: 0x00136750
+	// Token: 0x060030A2 RID: 12450 RVA: 0x00138AA8 File Offset: 0x00136CA8
 	public override void ReadFrom(DynamicProperties _props)
 	{
 		base.ReadFrom(_props);
@@ -29,7 +29,7 @@ public class ItemActionRepair : ItemActionAttack
 		this.soundAnimActionSyncTimer = 0.3f;
 	}
 
-	// Token: 0x0600308E RID: 12430 RVA: 0x001385EC File Offset: 0x001367EC
+	// Token: 0x060030A3 RID: 12451 RVA: 0x00138B44 File Offset: 0x00136D44
 	public override void StopHolding(ItemActionData _data)
 	{
 		((ItemActionRepair.InventoryDataRepair)_data).bUseStarted = false;
@@ -42,7 +42,7 @@ public class ItemActionRepair : ItemActionAttack
 		}
 	}
 
-	// Token: 0x0600308F RID: 12431 RVA: 0x0013863E File Offset: 0x0013683E
+	// Token: 0x060030A4 RID: 12452 RVA: 0x00138B96 File Offset: 0x00136D96
 	public override void StartHolding(ItemActionData _data)
 	{
 		((ItemActionRepair.InventoryDataRepair)_data).bUseStarted = false;
@@ -50,7 +50,7 @@ public class ItemActionRepair : ItemActionAttack
 		this.blockUpgradeCount = 0;
 	}
 
-	// Token: 0x06003090 RID: 12432 RVA: 0x0013865C File Offset: 0x0013685C
+	// Token: 0x060030A5 RID: 12453 RVA: 0x00138BB4 File Offset: 0x00136DB4
 	public override void OnHoldingUpdate(ItemActionData _actionData)
 	{
 		EntityPlayerLocal entityPlayerLocal = _actionData.invData.holdingEntity as EntityPlayerLocal;
@@ -131,7 +131,7 @@ public class ItemActionRepair : ItemActionAttack
 		this.ExecuteAction(_actionData, false);
 	}
 
-	// Token: 0x06003091 RID: 12433 RVA: 0x001389C0 File Offset: 0x00136BC0
+	// Token: 0x060030A6 RID: 12454 RVA: 0x00138F18 File Offset: 0x00137118
 	public override void ExecuteAction(ItemActionData _actionData, bool _bReleased)
 	{
 		EntityPlayerLocal entityPlayerLocal = _actionData.invData.holdingEntity as EntityPlayerLocal;
@@ -319,13 +319,13 @@ public class ItemActionRepair : ItemActionAttack
 		}
 	}
 
-	// Token: 0x06003092 RID: 12434 RVA: 0x001390C7 File Offset: 0x001372C7
+	// Token: 0x060030A7 RID: 12455 RVA: 0x0013961F File Offset: 0x0013781F
 	public float GetRepairAmount()
 	{
 		return this.repairAmount;
 	}
 
-	// Token: 0x06003093 RID: 12435 RVA: 0x001390D0 File Offset: 0x001372D0
+	// Token: 0x060030A8 RID: 12456 RVA: 0x00139628 File Offset: 0x00137828
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string GetUpgradeItemName(Block block)
 	{
@@ -337,7 +337,7 @@ public class ItemActionRepair : ItemActionAttack
 		return text;
 	}
 
-	// Token: 0x06003094 RID: 12436 RVA: 0x00139120 File Offset: 0x00137320
+	// Token: 0x060030A9 RID: 12457 RVA: 0x00139678 File Offset: 0x00137878
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool CanRemoveRequiredResource(ItemInventoryData data, BlockValue blockValue)
 	{
@@ -384,7 +384,7 @@ public class ItemActionRepair : ItemActionAttack
 		return false;
 	}
 
-	// Token: 0x06003095 RID: 12437 RVA: 0x00139220 File Offset: 0x00137420
+	// Token: 0x060030AA RID: 12458 RVA: 0x00139778 File Offset: 0x00137978
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool RemoveRequiredResource(ItemInventoryData data, BlockValue blockValue)
 	{
@@ -420,21 +420,21 @@ public class ItemActionRepair : ItemActionAttack
 		return false;
 	}
 
-	// Token: 0x06003096 RID: 12438 RVA: 0x001392F0 File Offset: 0x001374F0
+	// Token: 0x060030AB RID: 12459 RVA: 0x00139848 File Offset: 0x00137A48
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool canRemoveRequiredItem(ItemInventoryData _data, ItemStack _itemStack)
 	{
 		return _data.holdingEntity.inventory.GetItemCount(_itemStack.itemValue, false, -1, -1, true) >= _itemStack.count || _data.holdingEntity.bag.GetItemCount(_itemStack.itemValue, -1, -1, true) >= _itemStack.count;
 	}
 
-	// Token: 0x06003097 RID: 12439 RVA: 0x00139348 File Offset: 0x00137548
+	// Token: 0x060030AC RID: 12460 RVA: 0x001398A0 File Offset: 0x00137AA0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool removeRequiredItem(ItemInventoryData _data, ItemStack _itemStack)
 	{
 		return _data.holdingEntity.inventory.DecItem(_itemStack.itemValue, _itemStack.count, false, null) == _itemStack.count || _data.holdingEntity.bag.DecItem(_itemStack.itemValue, _itemStack.count, false, null) == _itemStack.count;
 	}
 
-	// Token: 0x06003098 RID: 12440 RVA: 0x001393A8 File Offset: 0x001375A8
+	// Token: 0x060030AD RID: 12461 RVA: 0x00139900 File Offset: 0x00137B00
 	public override ItemClass.EnumCrosshairType GetCrosshairType(ItemActionData _actionData)
 	{
 		EntityPlayerLocal entityPlayerLocal = _actionData.invData.holdingEntity as EntityPlayerLocal;
@@ -454,7 +454,7 @@ public class ItemActionRepair : ItemActionAttack
 		return ItemClass.EnumCrosshairType.Upgrade;
 	}
 
-	// Token: 0x06003099 RID: 12441 RVA: 0x001393F0 File Offset: 0x001375F0
+	// Token: 0x060030AE RID: 12462 RVA: 0x00139948 File Offset: 0x00137B48
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool isShowOverlay(ItemActionData _actionData)
 	{
@@ -495,7 +495,7 @@ public class ItemActionRepair : ItemActionAttack
 		return flag;
 	}
 
-	// Token: 0x0600309A RID: 12442 RVA: 0x0013957C File Offset: 0x0013777C
+	// Token: 0x060030AF RID: 12463 RVA: 0x00139AD4 File Offset: 0x00137CD4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void getOverlayData(ItemActionData _actionData, out float _perc, out string _text)
 	{
@@ -530,123 +530,123 @@ public class ItemActionRepair : ItemActionAttack
 		_text = string.Empty;
 	}
 
-	// Token: 0x0600309B RID: 12443 RVA: 0x001396B0 File Offset: 0x001378B0
+	// Token: 0x060030B0 RID: 12464 RVA: 0x00139C08 File Offset: 0x00137E08
 	public override bool IsActionRunning(ItemActionData _actionData)
 	{
 		ItemActionRepair.InventoryDataRepair inventoryDataRepair = (ItemActionRepair.InventoryDataRepair)_actionData;
 		return Time.time - inventoryDataRepair.lastUseTime < this.Delay + 0.1f;
 	}
 
-	// Token: 0x0600309C RID: 12444 RVA: 0x001396E1 File Offset: 0x001378E1
+	// Token: 0x060030B1 RID: 12465 RVA: 0x00139C39 File Offset: 0x00137E39
 	public override void GetItemValueActionInfo(ref List<string> _infoList, ItemValue _itemValue, XUi _xui, int _actionIndex = 0)
 	{
 		base.GetItemValueActionInfo(ref _infoList, _itemValue, _xui, _actionIndex);
 		_infoList.Add(ItemAction.StringFormatHandler(Localization.Get("lblBlkRpr", false, null), this.GetRepairAmount().ToCultureInvariantString()));
 	}
 
-	// Token: 0x04002581 RID: 9601
+	// Token: 0x04002589 RID: 9609
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public BlockValue targetBlock;
 
-	// Token: 0x04002582 RID: 9602
+	// Token: 0x0400258A RID: 9610
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float repairAmount;
 
-	// Token: 0x04002583 RID: 9603
+	// Token: 0x0400258B RID: 9611
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float hitCountOffset;
 
-	// Token: 0x04002584 RID: 9604
+	// Token: 0x0400258C RID: 9612
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float soundAnimActionSyncTimer;
 
-	// Token: 0x04002585 RID: 9605
+	// Token: 0x0400258D RID: 9613
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public const float SOUND_LENGTH = 0.3f;
 
-	// Token: 0x04002586 RID: 9606
+	// Token: 0x0400258E RID: 9614
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isUpgradeItem = true;
 
-	// Token: 0x04002587 RID: 9607
+	// Token: 0x0400258F RID: 9615
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i blockTargetPos;
 
-	// Token: 0x04002588 RID: 9608
+	// Token: 0x04002590 RID: 9616
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i lastBlockTargetPos;
 
-	// Token: 0x04002589 RID: 9609
+	// Token: 0x04002591 RID: 9617
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int blockUpgradeCount;
 
-	// Token: 0x0400258A RID: 9610
+	// Token: 0x04002592 RID: 9618
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool bUpgradeCountChanged;
 
-	// Token: 0x0400258B RID: 9611
+	// Token: 0x04002593 RID: 9619
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string repairActionSound;
 
-	// Token: 0x0400258C RID: 9612
+	// Token: 0x04002594 RID: 9620
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string upgradeActionSound;
 
-	// Token: 0x0400258D RID: 9613
+	// Token: 0x04002595 RID: 9621
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string allowedUpgradeItems;
 
-	// Token: 0x0400258E RID: 9614
+	// Token: 0x04002596 RID: 9622
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string restrictedUpgradeItems;
 
-	// Token: 0x020005D0 RID: 1488
+	// Token: 0x020005CF RID: 1487
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public enum EnumRepairType
 	{
-		// Token: 0x04002590 RID: 9616
+		// Token: 0x04002598 RID: 9624
 		None,
-		// Token: 0x04002591 RID: 9617
+		// Token: 0x04002599 RID: 9625
 		Repair,
-		// Token: 0x04002592 RID: 9618
+		// Token: 0x0400259A RID: 9626
 		Upgrade
 	}
 
-	// Token: 0x020005D1 RID: 1489
+	// Token: 0x020005D0 RID: 1488
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public class InventoryDataRepair : ItemActionAttackData
 	{
-		// Token: 0x0600309E RID: 12446 RVA: 0x00139720 File Offset: 0x00137920
+		// Token: 0x060030B3 RID: 12467 RVA: 0x00139C78 File Offset: 0x00137E78
 		public InventoryDataRepair(ItemInventoryData _invData, int _indexInEntityOfAction)
 			: base(_invData, _indexInEntityOfAction)
 		{
 		}
 
-		// Token: 0x04002593 RID: 9619
+		// Token: 0x0400259B RID: 9627
 		public new bool uiOpenedByMe;
 
-		// Token: 0x04002594 RID: 9620
+		// Token: 0x0400259C RID: 9628
 		public ItemActionRepair.EnumRepairType repairType;
 
-		// Token: 0x04002595 RID: 9621
+		// Token: 0x0400259D RID: 9629
 		public float blockDamagePerc;
 
-		// Token: 0x04002596 RID: 9622
+		// Token: 0x0400259E RID: 9630
 		public bool bUseStarted;
 
-		// Token: 0x04002597 RID: 9623
+		// Token: 0x0400259F RID: 9631
 		public float upgradePerc;
 
-		// Token: 0x04002598 RID: 9624
+		// Token: 0x040025A0 RID: 9632
 		public BlockValue lastHitBlockValue;
 
-		// Token: 0x04002599 RID: 9625
+		// Token: 0x040025A1 RID: 9633
 		public Vector3i lastHitPosition = Vector3i.zero;
 
-		// Token: 0x0400259A RID: 9626
+		// Token: 0x040025A2 RID: 9634
 		public List<Block.SItemNameCount> lastRepairItems;
 
-		// Token: 0x0400259B RID: 9627
+		// Token: 0x040025A3 RID: 9635
 		public float[] lastRepairItemsPercents;
 	}
 }

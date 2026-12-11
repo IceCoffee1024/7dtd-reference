@@ -1,13 +1,13 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020007A4 RID: 1956
+// Token: 0x020007A5 RID: 1957
 [Preserve]
 public class NetPackageInfo
 {
-	// Token: 0x04002FA3 RID: 12195
+	// Token: 0x04002FB5 RID: 12213
 	public string netPackageType;
 
-	// Token: 0x04002FA4 RID: 12196
+	// Token: 0x04002FB6 RID: 12214
 	public int length;
 }

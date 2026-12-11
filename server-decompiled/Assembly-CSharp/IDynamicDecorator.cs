@@ -1,11 +1,11 @@
 ﻿using System;
 
-// Token: 0x02000B67 RID: 2919
+// Token: 0x02000B68 RID: 2920
 public interface IDynamicDecorator
 {
-	// Token: 0x060057FC RID: 22524
+	// Token: 0x0600581C RID: 22556
 	void DecorateChunk(World _world, Chunk _chunk);
 
-	// Token: 0x060057FD RID: 22525
+	// Token: 0x0600581D RID: 22557
 	void Cleanup();
 }

@@ -2,10 +2,10 @@
 
 namespace GearVariants
 {
-	// Token: 0x02001744 RID: 5956
+	// Token: 0x02001754 RID: 5972
 	public static class GearFitNaming
 	{
-		// Token: 0x0600B998 RID: 47512 RVA: 0x00446DA4 File Offset: 0x00444FA4
+		// Token: 0x0600B9FE RID: 47614 RVA: 0x00449E2C File Offset: 0x0044802C
 		public static string MeshName(string part, string variant)
 		{
 			if (!string.IsNullOrEmpty(variant))
@@ -15,7 +15,7 @@ namespace GearVariants
 			return part;
 		}
 
-		// Token: 0x0600B999 RID: 47513 RVA: 0x00446DBC File Offset: 0x00444FBC
+		// Token: 0x0600B9FF RID: 47615 RVA: 0x00449E44 File Offset: 0x00448044
 		public static string VariantOf(string childName, string part)
 		{
 			if (string.IsNullOrEmpty(childName) || string.IsNullOrEmpty(part))
@@ -40,16 +40,16 @@ namespace GearVariants
 			return null;
 		}
 
-		// Token: 0x04008A88 RID: 35464
+		// Token: 0x04008AEA RID: 35562
 		public const string BodyChild = "body";
 
-		// Token: 0x04008A89 RID: 35465
+		// Token: 0x04008AEB RID: 35563
 		public const string HeadChild = "head";
 
-		// Token: 0x04008A8A RID: 35466
+		// Token: 0x04008AEC RID: 35564
 		public const string HandsChild = "hands";
 
-		// Token: 0x04008A8B RID: 35467
+		// Token: 0x04008AED RID: 35565
 		public const string FeetChild = "feet";
 	}
 }

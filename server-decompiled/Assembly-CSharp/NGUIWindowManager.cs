@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x020012D2 RID: 4818
+// Token: 0x020012D7 RID: 4823
 public class NGUIWindowManager : MonoBehaviour
 {
-	// Token: 0x1700124B RID: 4683
-	// (get) Token: 0x06009865 RID: 39013 RVA: 0x00397F7C File Offset: 0x0039617C
+	// Token: 0x1700124F RID: 4687
+	// (get) Token: 0x0600989A RID: 39066 RVA: 0x0039A25C File Offset: 0x0039845C
 	public GUIWindowManager WindowManager
 	{
 		get
@@ -19,16 +19,16 @@ public class NGUIWindowManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x1700124C RID: 4684
-	// (get) Token: 0x06009866 RID: 39014 RVA: 0x00397F99 File Offset: 0x00396199
-	// (set) Token: 0x06009867 RID: 39015 RVA: 0x00397FA1 File Offset: 0x003961A1
+	// Token: 0x17001250 RID: 4688
+	// (get) Token: 0x0600989B RID: 39067 RVA: 0x0039A279 File Offset: 0x00398479
+	// (set) Token: 0x0600989C RID: 39068 RVA: 0x0039A281 File Offset: 0x00398481
 	public NGuiWdwInGameHUD InGameHUD
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x06009868 RID: 39016 RVA: 0x00397FAA File Offset: 0x003961AA
+	// Token: 0x0600989D RID: 39069 RVA: 0x0039A28A File Offset: 0x0039848A
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Awake()
 	{
@@ -37,7 +37,7 @@ public class NGUIWindowManager : MonoBehaviour
 		this.ParseWindows();
 	}
 
-	// Token: 0x06009869 RID: 39017 RVA: 0x00397FC8 File Offset: 0x003961C8
+	// Token: 0x0600989E RID: 39070 RVA: 0x0039A2A8 File Offset: 0x003984A8
 	public void ParseWindows()
 	{
 		if (this.parsedWindows)
@@ -62,7 +62,7 @@ public class NGUIWindowManager : MonoBehaviour
 		Log.Error("Window wdwInGameHUD not found!");
 	}
 
-	// Token: 0x0600986A RID: 39018 RVA: 0x00398054 File Offset: 0x00396254
+	// Token: 0x0600989F RID: 39071 RVA: 0x0039A334 File Offset: 0x00398534
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Transform GetWindow(EnumNGUIWindow _wdw)
 	{
@@ -74,7 +74,7 @@ public class NGUIWindowManager : MonoBehaviour
 		return transform;
 	}
 
-	// Token: 0x0600986B RID: 39019 RVA: 0x0039808C File Offset: 0x0039628C
+	// Token: 0x060098A0 RID: 39072 RVA: 0x0039A36C File Offset: 0x0039856C
 	public void ShowAll(bool _bShow)
 	{
 		this.bGlobalShowFlag = _bShow;
@@ -105,14 +105,14 @@ public class NGUIWindowManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600986C RID: 39020 RVA: 0x00398160 File Offset: 0x00396360
+	// Token: 0x060098A1 RID: 39073 RVA: 0x0039A440 File Offset: 0x00398640
 	public bool IsShowing(EnumNGUIWindow _eWindow)
 	{
 		Transform window = this.GetWindow(_eWindow);
 		return window != null && window.gameObject.activeSelf;
 	}
 
-	// Token: 0x0600986D RID: 39021 RVA: 0x0039818C File Offset: 0x0039638C
+	// Token: 0x060098A2 RID: 39074 RVA: 0x0039A46C File Offset: 0x0039866C
 	public void Show(EnumNGUIWindow _eWindow, bool _bEnable)
 	{
 		Transform window = this.GetWindow(_eWindow);
@@ -127,7 +127,7 @@ public class NGUIWindowManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600986E RID: 39022 RVA: 0x003981D8 File Offset: 0x003963D8
+	// Token: 0x060098A3 RID: 39075 RVA: 0x0039A4B8 File Offset: 0x003986B8
 	public void SetLabelText(EnumNGUIWindow _eElement, string _text, bool _toUpper = true)
 	{
 		Transform window = this.GetWindow(_eElement);
@@ -153,7 +153,7 @@ public class NGUIWindowManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600986F RID: 39023 RVA: 0x00398248 File Offset: 0x00396448
+	// Token: 0x060098A4 RID: 39076 RVA: 0x0039A528 File Offset: 0x00398728
 	public void SetLabel(EnumNGUIWindow _eElement, string _text, Color? _color = null, bool _toUpper = true)
 	{
 		Transform window = this.GetWindow(_eElement);
@@ -179,7 +179,7 @@ public class NGUIWindowManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009870 RID: 39024 RVA: 0x003982E0 File Offset: 0x003964E0
+	// Token: 0x060098A5 RID: 39077 RVA: 0x0039A5C0 File Offset: 0x003987C0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -200,7 +200,7 @@ public class NGUIWindowManager : MonoBehaviour
 		textEllipsisAnimator.GetNextAnimatedString(Time.unscaledDeltaTime);
 	}
 
-	// Token: 0x06009871 RID: 39025 RVA: 0x00398330 File Offset: 0x00396530
+	// Token: 0x060098A6 RID: 39078 RVA: 0x0039A610 File Offset: 0x00398810
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateVersionLabelDisplayState()
 	{
@@ -217,13 +217,13 @@ public class NGUIWindowManager : MonoBehaviour
 		this.ShowVersionUi(flag);
 	}
 
-	// Token: 0x1700124D RID: 4685
-	// (get) Token: 0x06009872 RID: 39026 RVA: 0x00398387 File Offset: 0x00396587
-	// (set) Token: 0x06009873 RID: 39027 RVA: 0x0039838F File Offset: 0x0039658F
+	// Token: 0x17001251 RID: 4689
+	// (get) Token: 0x060098A7 RID: 39079 RVA: 0x0039A667 File Offset: 0x00398867
+	// (set) Token: 0x060098A8 RID: 39080 RVA: 0x0039A66F File Offset: 0x0039886F
 	public bool AlwaysShowVersionUi { get; set; } = true;
 
-	// Token: 0x1700124E RID: 4686
-	// (get) Token: 0x06009874 RID: 39028 RVA: 0x00398398 File Offset: 0x00396598
+	// Token: 0x17001252 RID: 4690
+	// (get) Token: 0x060098A9 RID: 39081 RVA: 0x0039A678 File Offset: 0x00398878
 	public bool VersionUiVisible
 	{
 		get
@@ -232,53 +232,53 @@ public class NGUIWindowManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009875 RID: 39029 RVA: 0x003983AB File Offset: 0x003965AB
+	// Token: 0x060098AA RID: 39082 RVA: 0x0039A68B File Offset: 0x0039888B
 	public void ToggleVersionUi()
 	{
 		this.ShowVersionUi(!this.VersionUiVisible);
 	}
 
-	// Token: 0x06009876 RID: 39030 RVA: 0x003983BC File Offset: 0x003965BC
+	// Token: 0x060098AB RID: 39083 RVA: 0x0039A69C File Offset: 0x0039889C
 	public void ShowVersionUi(bool _show)
 	{
 		this.GetWindow(EnumNGUIWindow.Version).gameObject.SetActive(_show);
 	}
 
-	// Token: 0x06009877 RID: 39031 RVA: 0x003983D0 File Offset: 0x003965D0
+	// Token: 0x060098AC RID: 39084 RVA: 0x0039A6B0 File Offset: 0x003988B0
 	public void SetBackgroundScale(float _uiScale)
 	{
 		this.GetWindow(EnumNGUIWindow.MainMenuBackground).localScale = new Vector3(_uiScale, _uiScale, _uiScale);
 	}
 
-	// Token: 0x04007237 RID: 29239
+	// Token: 0x04007259 RID: 29273
 	public Transform[] Windows;
 
-	// Token: 0x04007238 RID: 29240
+	// Token: 0x0400725A RID: 29274
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly Dictionary<EnumNGUIWindow, Transform> windowMap = new EnumDictionary<EnumNGUIWindow, Transform>();
 
-	// Token: 0x04007239 RID: 29241
+	// Token: 0x0400725B RID: 29275
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly HashSet<EnumNGUIWindow> windowsVisibleBeforeHide = new HashSet<EnumNGUIWindow>();
 
-	// Token: 0x0400723A RID: 29242
+	// Token: 0x0400725C RID: 29276
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool bGlobalShowFlag;
 
-	// Token: 0x0400723B RID: 29243
+	// Token: 0x0400725D RID: 29277
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public LocalPlayerUI playerUI;
 
-	// Token: 0x0400723C RID: 29244
+	// Token: 0x0400725E RID: 29278
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool parsedWindows;
 
-	// Token: 0x0400723E RID: 29246
+	// Token: 0x04007260 RID: 29280
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public TextEllipsisAnimator ellipsisAnimator;

@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200080A RID: 2058
+// Token: 0x0200080B RID: 2059
 [Preserve]
 public class NetPackageHordeEvent : NetPackage
 {
-	// Token: 0x06003C69 RID: 15465 RVA: 0x00183693 File Offset: 0x00181893
+	// Token: 0x06003C88 RID: 15496 RVA: 0x00183F3F File Offset: 0x0018213F
 	public NetPackageHordeEvent Setup(AIDirector.HordeEvent _event, Vector3 pos, float maxDist)
 	{
 		this.m_event = _event;
@@ -15,7 +15,7 @@ public class NetPackageHordeEvent : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003C6A RID: 15466 RVA: 0x001836AC File Offset: 0x001818AC
+	// Token: 0x06003C89 RID: 15497 RVA: 0x00183F58 File Offset: 0x00182158
 	public override void read(PooledBinaryReader _reader)
 	{
 		int num = (int)_reader.ReadByte();
@@ -26,7 +26,7 @@ public class NetPackageHordeEvent : NetPackage
 		this.m_maxDist = _reader.ReadSingle();
 	}
 
-	// Token: 0x06003C6B RID: 15467 RVA: 0x0018370C File Offset: 0x0018190C
+	// Token: 0x06003C8A RID: 15498 RVA: 0x00183FB8 File Offset: 0x001821B8
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -37,7 +37,7 @@ public class NetPackageHordeEvent : NetPackage
 		_writer.Write(this.m_maxDist);
 	}
 
-	// Token: 0x06003C6C RID: 15468 RVA: 0x00183770 File Offset: 0x00181970
+	// Token: 0x06003C8B RID: 15499 RVA: 0x0018401C File Offset: 0x0018221C
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -55,15 +55,15 @@ public class NetPackageHordeEvent : NetPackage
 		}
 	}
 
-	// Token: 0x04003128 RID: 12584
+	// Token: 0x0400313A RID: 12602
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AIDirector.HordeEvent m_event;
 
-	// Token: 0x04003129 RID: 12585
+	// Token: 0x0400313B RID: 12603
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 m_pos;
 
-	// Token: 0x0400312A RID: 12586
+	// Token: 0x0400313C RID: 12604
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float m_maxDist;
 }

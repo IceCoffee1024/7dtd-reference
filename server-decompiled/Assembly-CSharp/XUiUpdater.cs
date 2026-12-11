@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x020011A9 RID: 4521
+// Token: 0x020011AC RID: 4524
 [PublicizedFrom(EAccessModifier.Internal)]
 public static class XUiUpdater
 {
-	// Token: 0x0600908A RID: 37002 RVA: 0x0036639D File Offset: 0x0036459D
+	// Token: 0x060090B3 RID: 37043 RVA: 0x00367EAD File Offset: 0x003660AD
 	public static void Add(XUi _ui)
 	{
 		if (!XUiUpdater.uiToUpdate.Contains(_ui))
@@ -15,13 +15,13 @@ public static class XUiUpdater
 		}
 	}
 
-	// Token: 0x0600908B RID: 37003 RVA: 0x003663B7 File Offset: 0x003645B7
+	// Token: 0x060090B4 RID: 37044 RVA: 0x00367EC7 File Offset: 0x003660C7
 	public static void Remove(XUi _ui)
 	{
 		XUiUpdater.uiToUpdate.Remove(_ui);
 	}
 
-	// Token: 0x0600908C RID: 37004 RVA: 0x003663C8 File Offset: 0x003645C8
+	// Token: 0x060090B5 RID: 37045 RVA: 0x00367ED8 File Offset: 0x003660D8
 	public static void Update()
 	{
 		for (int i = 0; i < XUiUpdater.uiToUpdate.Count; i++)
@@ -33,7 +33,7 @@ public static class XUiUpdater
 		}
 	}
 
-	// Token: 0x040069C9 RID: 27081
+	// Token: 0x040069DF RID: 27103
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly List<XUi> uiToUpdate = new List<XUi>();
 }

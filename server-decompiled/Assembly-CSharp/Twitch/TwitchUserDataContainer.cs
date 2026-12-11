@@ -2,11 +2,11 @@
 
 namespace Twitch
 {
-	// Token: 0x02001842 RID: 6210
+	// Token: 0x02001852 RID: 6226
 	[Serializable]
 	public class TwitchUserDataContainer
 	{
-		// Token: 0x04008FBF RID: 36799
+		// Token: 0x04009023 RID: 36899
 		public TwitchUserData[] data;
 	}
 }

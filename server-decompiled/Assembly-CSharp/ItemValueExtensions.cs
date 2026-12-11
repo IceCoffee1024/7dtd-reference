@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x0200058A RID: 1418
+// Token: 0x02000589 RID: 1417
 public static class ItemValueExtensions
 {
-	// Token: 0x06002E92 RID: 11922 RVA: 0x00127464 File Offset: 0x00125664
+	// Token: 0x06002EA5 RID: 11941 RVA: 0x001278D4 File Offset: 0x00125AD4
 	public static ItemValue[] CloneItemValueArray(this ItemValue[] _items)
 	{
 		if (_items == null)
@@ -21,7 +21,7 @@ public static class ItemValueExtensions
 		return array;
 	}
 
-	// Token: 0x06002E93 RID: 11923 RVA: 0x001274A0 File Offset: 0x001256A0
+	// Token: 0x06002EA6 RID: 11942 RVA: 0x00127910 File Offset: 0x00125B10
 	public static void ClearItemValueArray(this ItemValue[] _items)
 	{
 		if (_items == null)

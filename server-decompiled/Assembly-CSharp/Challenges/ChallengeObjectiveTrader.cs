@@ -4,12 +4,12 @@ using UnityEngine.Scripting;
 
 namespace Challenges
 {
-	// Token: 0x0200196D RID: 6509
+	// Token: 0x0200197F RID: 6527
 	[Preserve]
 	public class ChallengeObjectiveTrader : BaseChallengeObjective
 	{
-		// Token: 0x17001977 RID: 6519
-		// (get) Token: 0x0600C8A0 RID: 51360 RVA: 0x001B39BC File Offset: 0x001B1BBC
+		// Token: 0x1700198D RID: 6541
+		// (get) Token: 0x0600C910 RID: 51472 RVA: 0x001B4338 File Offset: 0x001B2538
 		public override ChallengeObjectiveType ObjectiveType
 		{
 			get
@@ -18,8 +18,8 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x17001978 RID: 6520
-		// (get) Token: 0x0600C8A1 RID: 51361 RVA: 0x00496054 File Offset: 0x00494254
+		// Token: 0x1700198E RID: 6542
+		// (get) Token: 0x0600C911 RID: 51473 RVA: 0x00499330 File Offset: 0x00497530
 		public override string DescriptionText
 		{
 			get
@@ -43,12 +43,12 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C8A2 RID: 51362 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600C912 RID: 51474 RVA: 0x000027FC File Offset: 0x000009FC
 		public override void Init()
 		{
 		}
 
-		// Token: 0x0600C8A3 RID: 51363 RVA: 0x004960D5 File Offset: 0x004942D5
+		// Token: 0x0600C913 RID: 51475 RVA: 0x004993B1 File Offset: 0x004975B1
 		public override void HandleAddHooks()
 		{
 			if (this.BuyItems)
@@ -59,7 +59,7 @@ namespace Challenges
 			QuestEventManager.Current.SellItems += this.Current_SellItems;
 		}
 
-		// Token: 0x0600C8A4 RID: 51364 RVA: 0x0049610C File Offset: 0x0049430C
+		// Token: 0x0600C914 RID: 51476 RVA: 0x004993E8 File Offset: 0x004975E8
 		public override void HandleRemoveHooks()
 		{
 			if (this.BuyItems)
@@ -70,7 +70,7 @@ namespace Challenges
 			QuestEventManager.Current.SellItems -= this.Current_SellItems;
 		}
 
-		// Token: 0x0600C8A5 RID: 51365 RVA: 0x00496144 File Offset: 0x00494344
+		// Token: 0x0600C915 RID: 51477 RVA: 0x00499420 File Offset: 0x00497620
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Current_BuyItems(string traderName, int itemCounts)
 		{
@@ -89,7 +89,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C8A6 RID: 51366 RVA: 0x004961AC File Offset: 0x004943AC
+		// Token: 0x0600C916 RID: 51478 RVA: 0x00499488 File Offset: 0x00497688
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Current_SellItems(string traderName, int itemCounts)
 		{
@@ -108,7 +108,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C8A7 RID: 51367 RVA: 0x00496214 File Offset: 0x00494414
+		// Token: 0x0600C917 RID: 51479 RVA: 0x004994F0 File Offset: 0x004976F0
 		public override void ParseElement(XElement e)
 		{
 			base.ParseElement(e);
@@ -122,7 +122,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C8A8 RID: 51368 RVA: 0x00496280 File Offset: 0x00494480
+		// Token: 0x0600C918 RID: 51480 RVA: 0x0049955C File Offset: 0x0049775C
 		public override BaseChallengeObjective Clone()
 		{
 			return new ChallengeObjectiveTrader
@@ -132,11 +132,11 @@ namespace Challenges
 			};
 		}
 
-		// Token: 0x04009722 RID: 38690
+		// Token: 0x0400978D RID: 38797
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool BuyItems;
 
-		// Token: 0x04009723 RID: 38691
+		// Token: 0x0400978E RID: 38798
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string TraderName = "";
 	}

@@ -6,11 +6,11 @@ using Services.Analytics;
 using UnityEngine;
 using WorldGenerationEngineFinal;
 
-// Token: 0x0200129B RID: 4763
+// Token: 0x020012A0 RID: 4768
 public class MainMenuMono : MonoBehaviour
 {
-	// Token: 0x1700122E RID: 4654
-	// (get) Token: 0x06009725 RID: 38693 RVA: 0x0038FDB7 File Offset: 0x0038DFB7
+	// Token: 0x17001232 RID: 4658
+	// (get) Token: 0x0600975A RID: 38746 RVA: 0x00392073 File Offset: 0x00390273
 	public static bool IsQuickContinue
 	{
 		get
@@ -19,7 +19,7 @@ public class MainMenuMono : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009726 RID: 38694 RVA: 0x0038FDD5 File Offset: 0x0038DFD5
+	// Token: 0x0600975B RID: 38747 RVA: 0x00392091 File Offset: 0x00390291
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Awake()
 	{
@@ -27,7 +27,7 @@ public class MainMenuMono : MonoBehaviour
 		this.nguiWindowManager = base.GetComponent<NGUIWindowManager>();
 	}
 
-	// Token: 0x06009727 RID: 38695 RVA: 0x0038FDF0 File Offset: 0x0038DFF0
+	// Token: 0x0600975C RID: 38748 RVA: 0x003920AC File Offset: 0x003902AC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Start()
 	{
@@ -42,7 +42,7 @@ public class MainMenuMono : MonoBehaviour
 		this.nguiWindowManager.Show(EnumNGUIWindow.Loading, true);
 	}
 
-	// Token: 0x06009728 RID: 38696 RVA: 0x0038FE45 File Offset: 0x0038E045
+	// Token: 0x0600975D RID: 38749 RVA: 0x00392101 File Offset: 0x00390301
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool CheckLogin()
 	{
@@ -52,7 +52,7 @@ public class MainMenuMono : MonoBehaviour
 		return this.bOpenMainMenu;
 	}
 
-	// Token: 0x06009729 RID: 38697 RVA: 0x0038FE7C File Offset: 0x0038E07C
+	// Token: 0x0600975E RID: 38750 RVA: 0x00392138 File Offset: 0x00390338
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnLoginComplete()
 	{
@@ -93,7 +93,7 @@ public class MainMenuMono : MonoBehaviour
 		Log.Error(string.Format(text, obj, obj2 ?? "N/A"));
 	}
 
-	// Token: 0x0600972A RID: 38698 RVA: 0x0038FF6C File Offset: 0x0038E16C
+	// Token: 0x0600975F RID: 38751 RVA: 0x00392228 File Offset: 0x00390428
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Update()
 	{
@@ -156,7 +156,7 @@ public class MainMenuMono : MonoBehaviour
 		this.bOpenMainMenu = false;
 	}
 
-	// Token: 0x0600972B RID: 38699 RVA: 0x00390111 File Offset: 0x0038E311
+	// Token: 0x06009760 RID: 38752 RVA: 0x003923CD File Offset: 0x003905CD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator startDedicatedServer()
 	{
@@ -229,7 +229,7 @@ public class MainMenuMono : MonoBehaviour
 		yield break;
 	}
 
-	// Token: 0x0600972C RID: 38700 RVA: 0x00390120 File Offset: 0x0038E320
+	// Token: 0x06009761 RID: 38753 RVA: 0x003923DC File Offset: 0x003905DC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator startGeneration(UserDataStorageType _worldStorageType, Action<bool> _finishedCallback)
 	{
@@ -263,7 +263,7 @@ public class MainMenuMono : MonoBehaviour
 		yield break;
 	}
 
-	// Token: 0x0600972D RID: 38701 RVA: 0x00390140 File Offset: 0x0038E340
+	// Token: 0x06009762 RID: 38754 RVA: 0x003923FC File Offset: 0x003905FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void abortServerStartupWithError(params string[] _errorMessage)
 	{
@@ -276,7 +276,7 @@ public class MainMenuMono : MonoBehaviour
 		Application.Quit();
 	}
 
-	// Token: 0x0600972F RID: 38703 RVA: 0x0039019C File Offset: 0x0038E39C
+	// Token: 0x06009764 RID: 38756 RVA: 0x00392458 File Offset: 0x00390658
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator <OnLoginComplete>g__ResolveInitialPermissions|9_0(EUserPerms _perms)
@@ -286,37 +286,37 @@ public class MainMenuMono : MonoBehaviour
 		yield break;
 	}
 
-	// Token: 0x04007131 RID: 28977
+	// Token: 0x04007153 RID: 29011
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public GUIWindowManager windowManager;
 
-	// Token: 0x04007132 RID: 28978
+	// Token: 0x04007154 RID: 29012
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public NGUIWindowManager nguiWindowManager;
 
-	// Token: 0x04007133 RID: 28979
+	// Token: 0x04007155 RID: 29013
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool bOpenMainMenu;
 
-	// Token: 0x04007134 RID: 28980
+	// Token: 0x04007156 RID: 29014
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool loginCheckDone;
 
-	// Token: 0x04007135 RID: 28981
+	// Token: 0x04007157 RID: 29015
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public string loadingText = "";
 
-	// Token: 0x04007136 RID: 28982
+	// Token: 0x04007158 RID: 29016
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public string displayedLoadAction = "";
 
-	// Token: 0x04007137 RID: 28983
+	// Token: 0x04007159 RID: 29017
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float ServerStartDelaySec = 2.5f;

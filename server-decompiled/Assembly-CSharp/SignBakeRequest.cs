@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x02000ADA RID: 2778
+// Token: 0x02000ADC RID: 2780
 public readonly struct SignBakeRequest : IComparable<SignBakeRequest>
 {
-	// Token: 0x060052B2 RID: 21170 RVA: 0x001FB4F0 File Offset: 0x001F96F0
+	// Token: 0x060052D5 RID: 21205 RVA: 0x001FBFF8 File Offset: 0x001FA1F8
 	public SignBakeRequest(int groupIndex, int tier, float groupMinDistanceSquared)
 	{
 		this.GroupIndex = groupIndex;
@@ -11,7 +11,7 @@ public readonly struct SignBakeRequest : IComparable<SignBakeRequest>
 		this.GroupMinDistanceSquared = groupMinDistanceSquared;
 	}
 
-	// Token: 0x060052B3 RID: 21171 RVA: 0x001FB508 File Offset: 0x001F9708
+	// Token: 0x060052D6 RID: 21206 RVA: 0x001FC010 File Offset: 0x001FA210
 	public int CompareTo(SignBakeRequest other)
 	{
 		int num = this.Tier.CompareTo(other.Tier);
@@ -22,12 +22,12 @@ public readonly struct SignBakeRequest : IComparable<SignBakeRequest>
 		return this.GroupMinDistanceSquared.CompareTo(other.GroupMinDistanceSquared);
 	}
 
-	// Token: 0x0400406B RID: 16491
+	// Token: 0x0400407F RID: 16511
 	public readonly int GroupIndex;
 
-	// Token: 0x0400406C RID: 16492
+	// Token: 0x04004080 RID: 16512
 	public readonly int Tier;
 
-	// Token: 0x0400406D RID: 16493
+	// Token: 0x04004081 RID: 16513
 	public readonly float GroupMinDistanceSquared;
 }

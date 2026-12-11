@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x02000AA9 RID: 2729
+// Token: 0x02000AAB RID: 2731
 public struct LayerStackInfo
 {
-	// Token: 0x060051CB RID: 20939 RVA: 0x001F54B6 File Offset: 0x001F36B6
+	// Token: 0x060051EE RID: 20974 RVA: 0x001F5FBE File Offset: 0x001F41BE
 	public LayerStackInfo(int startCompStackIndex, int startUVStackIndex)
 	{
 		this.GroupDepth = 0;
@@ -11,12 +11,12 @@ public struct LayerStackInfo
 		this.MaxUVStackIndex = startUVStackIndex;
 	}
 
-	// Token: 0x04003F31 RID: 16177
+	// Token: 0x04003F45 RID: 16197
 	public int GroupDepth;
 
-	// Token: 0x04003F32 RID: 16178
+	// Token: 0x04003F46 RID: 16198
 	public int MaxCompStackIndex;
 
-	// Token: 0x04003F33 RID: 16179
+	// Token: 0x04003F47 RID: 16199
 	public int MaxUVStackIndex;
 }

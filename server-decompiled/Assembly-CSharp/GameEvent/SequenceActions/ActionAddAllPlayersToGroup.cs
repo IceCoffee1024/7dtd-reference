@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019B3 RID: 6579
+	// Token: 0x020019C5 RID: 6597
 	[Preserve]
 	public class ActionAddAllPlayersToGroup : BaseAction
 	{
-		// Token: 0x0600CA24 RID: 51748 RVA: 0x0049BA58 File Offset: 0x00499C58
+		// Token: 0x0600CA94 RID: 51860 RVA: 0x0049ED3C File Offset: 0x0049CF3C
 		public override BaseAction.ActionCompleteStates OnPerformAction()
 		{
 			List<Entity> list = new List<Entity>();
@@ -20,7 +20,7 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CA25 RID: 51749 RVA: 0x0049BAD8 File Offset: 0x00499CD8
+		// Token: 0x0600CA95 RID: 51861 RVA: 0x0049EDBC File Offset: 0x0049CFBC
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -28,7 +28,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseBool(ActionAddAllPlayersToGroup.PropTwitchNegative, ref this.twitchNegative);
 		}
 
-		// Token: 0x0600CA26 RID: 51750 RVA: 0x0049BB03 File Offset: 0x00499D03
+		// Token: 0x0600CA96 RID: 51862 RVA: 0x0049EDE7 File Offset: 0x0049CFE7
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -39,19 +39,19 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009812 RID: 38930
+		// Token: 0x0400987D RID: 39037
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string groupName = "";
 
-		// Token: 0x04009813 RID: 38931
+		// Token: 0x0400987E RID: 39038
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool twitchNegative = true;
 
-		// Token: 0x04009814 RID: 38932
+		// Token: 0x0400987F RID: 39039
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropGroupName = "group_name";
 
-		// Token: 0x04009815 RID: 38933
+		// Token: 0x04009880 RID: 39040
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropTwitchNegative = "twitch_negative";
 	}

@@ -2,11 +2,11 @@
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x020007B5 RID: 1973
+// Token: 0x020007B6 RID: 1974
 [Preserve]
 public class NetPackageLandClaimRepair : NetPackage
 {
-	// Token: 0x06003AAD RID: 15021 RVA: 0x0017D0E7 File Offset: 0x0017B2E7
+	// Token: 0x06003ACC RID: 15052 RVA: 0x0017D993 File Offset: 0x0017BB93
 	public NetPackageLandClaimRepair Setup(Vector3i _blockPosition, bool _beginRepair)
 	{
 		this.blockPosition = _blockPosition;
@@ -14,7 +14,7 @@ public class NetPackageLandClaimRepair : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003AAE RID: 15022 RVA: 0x0017D0F8 File Offset: 0x0017B2F8
+	// Token: 0x06003ACD RID: 15053 RVA: 0x0017D9A4 File Offset: 0x0017BBA4
 	public override void read(PooledBinaryReader _br)
 	{
 		long num = _br.ReadInt64();
@@ -24,7 +24,7 @@ public class NetPackageLandClaimRepair : NetPackage
 		this.beginRepair = _br.ReadBoolean();
 	}
 
-	// Token: 0x06003AAF RID: 15023 RVA: 0x0017D138 File Offset: 0x0017B338
+	// Token: 0x06003ACE RID: 15054 RVA: 0x0017D9E4 File Offset: 0x0017BBE4
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -34,7 +34,7 @@ public class NetPackageLandClaimRepair : NetPackage
 		_bw.Write(this.beginRepair);
 	}
 
-	// Token: 0x06003AB0 RID: 15024 RVA: 0x0017D190 File Offset: 0x0017B390
+	// Token: 0x06003ACF RID: 15055 RVA: 0x0017DA3C File Offset: 0x0017BC3C
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		TEFeatureAreaRepair selfOrFeature = _world.GetTileEntity(this.blockPosition).GetSelfOrFeature<TEFeatureAreaRepair>();
@@ -55,11 +55,11 @@ public class NetPackageLandClaimRepair : NetPackage
 		}
 	}
 
-	// Token: 0x04002FE3 RID: 12259
+	// Token: 0x04002FF5 RID: 12277
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i blockPosition;
 
-	// Token: 0x04002FE4 RID: 12260
+	// Token: 0x04002FF6 RID: 12278
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool beginRepair;
 }

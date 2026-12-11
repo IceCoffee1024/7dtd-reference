@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200105C RID: 4188
+// Token: 0x0200105E RID: 4190
 [Preserve]
 public class XUiC_SignPolygonSettings : XUiC_SignLayerSettings
 {
-	// Token: 0x06008476 RID: 33910 RVA: 0x00329054 File Offset: 0x00327254
+	// Token: 0x0600849C RID: 33948 RVA: 0x0032A97C File Offset: 0x00328B7C
 	public override void Init()
 	{
 		base.Init();
@@ -54,7 +54,7 @@ public class XUiC_SignPolygonSettings : XUiC_SignLayerSettings
 		base.SetDefaultValue("cbxDilate", polygonSignLayer.dilate);
 	}
 
-	// Token: 0x06008477 RID: 33911 RVA: 0x00329294 File Offset: 0x00327494
+	// Token: 0x0600849D RID: 33949 RVA: 0x0032ABBC File Offset: 0x00328DBC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnModeChanged(XUiController _sender)
 	{
@@ -62,7 +62,7 @@ public class XUiC_SignPolygonSettings : XUiC_SignLayerSettings
 		this.OnValueChangedGeneric("Changed Shape Mode");
 	}
 
-	// Token: 0x06008478 RID: 33912 RVA: 0x003292A8 File Offset: 0x003274A8
+	// Token: 0x0600849E RID: 33950 RVA: 0x0032ABD0 File Offset: 0x00328DD0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateDefaultDilate()
 	{
@@ -98,7 +98,7 @@ public class XUiC_SignPolygonSettings : XUiC_SignLayerSettings
 		this.cbxDilate.Value = 0.0;
 	}
 
-	// Token: 0x06008479 RID: 33913 RVA: 0x00329390 File Offset: 0x00327590
+	// Token: 0x0600849F RID: 33951 RVA: 0x0032ACB8 File Offset: 0x00328EB8
 	public override void SetLayer(SignData.SignLayer layer)
 	{
 		this.currentLayer = layer as SignData.PolygonSignLayer;
@@ -127,7 +127,7 @@ public class XUiC_SignPolygonSettings : XUiC_SignLayerSettings
 		this.cbxFrequencyRow.ViewComponent.IsVisible = this.currentLayer.shapeMode == SignData.PolygonSignLayer.ShapeMode.Ripple;
 	}
 
-	// Token: 0x0600847A RID: 33914 RVA: 0x00329568 File Offset: 0x00327768
+	// Token: 0x060084A0 RID: 33952 RVA: 0x0032AE90 File Offset: 0x00329090
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnValueChangedGeneric(string _changeDescription)
 	{
@@ -156,51 +156,51 @@ public class XUiC_SignPolygonSettings : XUiC_SignLayerSettings
 		onLayerSettingsChanged();
 	}
 
-	// Token: 0x04006255 RID: 25173
+	// Token: 0x0400626A RID: 25194
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxList<string> cbxMode;
 
-	// Token: 0x04006256 RID: 25174
+	// Token: 0x0400626B RID: 25195
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxInt cbxSides;
 
-	// Token: 0x04006257 RID: 25175
+	// Token: 0x0400626C RID: 25196
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxSmoothness;
 
-	// Token: 0x04006258 RID: 25176
+	// Token: 0x0400626D RID: 25197
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxStarify;
 
-	// Token: 0x04006259 RID: 25177
+	// Token: 0x0400626E RID: 25198
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxSoftness;
 
-	// Token: 0x0400625A RID: 25178
+	// Token: 0x0400626F RID: 25199
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxDilate;
 
-	// Token: 0x0400625B RID: 25179
+	// Token: 0x04006270 RID: 25200
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController cbxFrequencyRow;
 
-	// Token: 0x0400625C RID: 25180
+	// Token: 0x04006271 RID: 25201
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat cbxFrequency;
 
-	// Token: 0x0400625D RID: 25181
+	// Token: 0x04006272 RID: 25202
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SignData.PolygonSignLayer currentLayer;
 
-	// Token: 0x0400625E RID: 25182
+	// Token: 0x04006273 RID: 25203
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float defaultMaxSoftness;
 
-	// Token: 0x0400625F RID: 25183
+	// Token: 0x04006274 RID: 25204
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float defaultMinDilate;
 
-	// Token: 0x04006260 RID: 25184
+	// Token: 0x04006275 RID: 25205
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float defaultMaxDilate;
 }

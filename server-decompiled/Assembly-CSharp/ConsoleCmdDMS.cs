@@ -3,19 +3,19 @@ using System.Collections.Generic;
 using DynamicMusic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000213 RID: 531
+// Token: 0x02000212 RID: 530
 [Preserve]
 public class ConsoleCmdDMS : ConsoleCmdAbstract
 {
-	// Token: 0x06001008 RID: 4104 RVA: 0x00066D98 File Offset: 0x00064F98
+	// Token: 0x06001012 RID: 4114 RVA: 0x00066D74 File Offset: 0x00064F74
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "dms" };
 	}
 
-	// Token: 0x17000168 RID: 360
-	// (get) Token: 0x06001009 RID: 4105 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000167 RID: 359
+	// (get) Token: 0x06001013 RID: 4115 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -24,8 +24,8 @@ public class ConsoleCmdDMS : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x17000169 RID: 361
-	// (get) Token: 0x0600100A RID: 4106 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000168 RID: 360
+	// (get) Token: 0x06001014 RID: 4116 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedInMainMenu
 	{
 		get
@@ -34,7 +34,7 @@ public class ConsoleCmdDMS : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x0600100B RID: 4107 RVA: 0x00066DA8 File Offset: 0x00064FA8
+	// Token: 0x06001015 RID: 4117 RVA: 0x00066D84 File Offset: 0x00064F84
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count <= 0)
@@ -56,14 +56,14 @@ public class ConsoleCmdDMS : ConsoleCmdAbstract
 		Log.Out("dms does not currently exist");
 	}
 
-	// Token: 0x0600100C RID: 4108 RVA: 0x00066E30 File Offset: 0x00065030
+	// Token: 0x06001016 RID: 4118 RVA: 0x00066E0C File Offset: 0x0006500C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Gives control over Dynamic Music functionality.";
 	}
 
-	// Token: 0x0600100D RID: 4109 RVA: 0x00066E37 File Offset: 0x00065037
+	// Token: 0x06001017 RID: 4119 RVA: 0x00066E13 File Offset: 0x00065013
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{

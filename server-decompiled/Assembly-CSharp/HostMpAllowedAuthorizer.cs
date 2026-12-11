@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x0200078C RID: 1932
+// Token: 0x0200078D RID: 1933
 [Preserve]
 public class HostMpAllowedAuthorizer : AuthorizerAbs
 {
-	// Token: 0x170005EC RID: 1516
-	// (get) Token: 0x060039A9 RID: 14761 RVA: 0x0017913E File Offset: 0x0017733E
+	// Token: 0x170005EB RID: 1515
+	// (get) Token: 0x060039C8 RID: 14792 RVA: 0x001799EA File Offset: 0x00177BEA
 	public override int Order
 	{
 		get
@@ -15,8 +15,8 @@ public class HostMpAllowedAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x170005ED RID: 1517
-	// (get) Token: 0x060039AA RID: 14762 RVA: 0x00179142 File Offset: 0x00177342
+	// Token: 0x170005EC RID: 1516
+	// (get) Token: 0x060039C9 RID: 14793 RVA: 0x001799EE File Offset: 0x00177BEE
 	public override string AuthorizerName
 	{
 		get
@@ -25,8 +25,8 @@ public class HostMpAllowedAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x170005EE RID: 1518
-	// (get) Token: 0x060039AB RID: 14763 RVA: 0x000200DA File Offset: 0x0001E2DA
+	// Token: 0x170005ED RID: 1517
+	// (get) Token: 0x060039CA RID: 14794 RVA: 0x0001FF22 File Offset: 0x0001E122
 	public override string StateLocalizationKey
 	{
 		get
@@ -35,7 +35,7 @@ public class HostMpAllowedAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x060039AC RID: 14764 RVA: 0x0017914C File Offset: 0x0017734C
+	// Token: 0x060039CB RID: 14795 RVA: 0x001799F8 File Offset: 0x00177BF8
 	public override ValueTuple<EAuthorizerSyncResult, GameUtils.KickPlayerData?> Authorize(ClientInfo _clientInfo)
 	{
 		if (!PermissionsManager.IsMultiplayerAllowed() || !PermissionsManager.CanHostMultiplayer())

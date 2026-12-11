@@ -2,18 +2,18 @@
 using Twitch;
 using UnityEngine.Scripting;
 
-// Token: 0x020010C8 RID: 4296
+// Token: 0x020010CA RID: 4298
 [Preserve]
 public class XUiC_TwitchVoteEntry : XUiController
 {
-	// Token: 0x17001017 RID: 4119
-	// (get) Token: 0x0600887A RID: 34938 RVA: 0x003439D6 File Offset: 0x00341BD6
-	// (set) Token: 0x0600887B RID: 34939 RVA: 0x003439DE File Offset: 0x00341BDE
+	// Token: 0x1700101A RID: 4122
+	// (get) Token: 0x060088A0 RID: 34976 RVA: 0x00345316 File Offset: 0x00343516
+	// (set) Token: 0x060088A1 RID: 34977 RVA: 0x0034531E File Offset: 0x0034351E
 	public XUiC_TwitchWindow Owner { get; set; }
 
-	// Token: 0x17001018 RID: 4120
-	// (get) Token: 0x0600887C RID: 34940 RVA: 0x003439E7 File Offset: 0x00341BE7
-	// (set) Token: 0x0600887D RID: 34941 RVA: 0x003439EF File Offset: 0x00341BEF
+	// Token: 0x1700101B RID: 4123
+	// (get) Token: 0x060088A2 RID: 34978 RVA: 0x00345327 File Offset: 0x00343527
+	// (set) Token: 0x060088A3 RID: 34979 RVA: 0x0034532F File Offset: 0x0034352F
 	public TwitchVoteEntry Vote
 	{
 		get
@@ -27,7 +27,7 @@ public class XUiC_TwitchVoteEntry : XUiController
 		}
 	}
 
-	// Token: 0x0600887E RID: 34942 RVA: 0x00343A00 File Offset: 0x00341C00
+	// Token: 0x060088A4 RID: 34980 RVA: 0x00345340 File Offset: 0x00343540
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string value, string bindingName)
 	{
@@ -257,7 +257,7 @@ public class XUiC_TwitchVoteEntry : XUiController
 		return base.GetBindingValueInternal(ref value, bindingName);
 	}
 
-	// Token: 0x0600887F RID: 34943 RVA: 0x00343E40 File Offset: 0x00342040
+	// Token: 0x060088A5 RID: 34981 RVA: 0x00345780 File Offset: 0x00343980
 	public override bool ParseAttribute(string name, string value)
 	{
 		if (name == "positive_color")
@@ -293,14 +293,14 @@ public class XUiC_TwitchVoteEntry : XUiController
 		return true;
 	}
 
-	// Token: 0x06008880 RID: 34944 RVA: 0x0008B76F File Offset: 0x0008996F
+	// Token: 0x060088A6 RID: 34982 RVA: 0x0008B883 File Offset: 0x00089A83
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleOnCountChanged(XUiController _sender, OnCountChangedEventArgs _e)
 	{
 		base.RefreshBindings();
 	}
 
-	// Token: 0x06008881 RID: 34945 RVA: 0x00343EDC File Offset: 0x003420DC
+	// Token: 0x060088A7 RID: 34983 RVA: 0x0034581C File Offset: 0x00343A1C
 	public override void Update(float _dt)
 	{
 		if (this.Vote != null && this.Vote.UIDirty)
@@ -316,42 +316,42 @@ public class XUiC_TwitchVoteEntry : XUiController
 		base.Update(_dt);
 	}
 
-	// Token: 0x040065B0 RID: 26032
+	// Token: 0x040065C5 RID: 26053
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TwitchVoteEntry vote;
 
-	// Token: 0x040065B1 RID: 26033
+	// Token: 0x040065C6 RID: 26054
 	public bool isWinner;
 
-	// Token: 0x040065B2 RID: 26034
+	// Token: 0x040065C7 RID: 26055
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string positiveColor = "0,0,255";
 
-	// Token: 0x040065B3 RID: 26035
+	// Token: 0x040065C8 RID: 26056
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string negativeColor = "255,0,0";
 
-	// Token: 0x040065B4 RID: 26036
+	// Token: 0x040065C9 RID: 26057
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string textBadColor = "255,175,175";
 
-	// Token: 0x040065B5 RID: 26037
+	// Token: 0x040065CA RID: 26058
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string textGoodColor = "175,175,255";
 
-	// Token: 0x040065B6 RID: 26038
+	// Token: 0x040065CB RID: 26059
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string selectedTextColor = "222,206,163";
 
-	// Token: 0x040065B7 RID: 26039
+	// Token: 0x040065CC RID: 26060
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string disabledColor = "80,80,80";
 
-	// Token: 0x040065B9 RID: 26041
+	// Token: 0x040065CE RID: 26062
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isReady;
 
-	// Token: 0x040065BA RID: 26042
+	// Token: 0x040065CF RID: 26063
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<int> voteCountFormatterInt = new CachedStringFormatter<int>((int _i) => _i.ToString() + "%");
 }

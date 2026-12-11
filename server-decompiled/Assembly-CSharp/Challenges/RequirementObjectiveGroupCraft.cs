@@ -4,18 +4,18 @@ using UnityEngine.Scripting;
 
 namespace Challenges
 {
-	// Token: 0x02001976 RID: 6518
+	// Token: 0x02001988 RID: 6536
 	[Preserve]
 	public class RequirementObjectiveGroupCraft : BaseRequirementObjectiveGroup
 	{
-		// Token: 0x0600C8F0 RID: 51440 RVA: 0x00497659 File Offset: 0x00495859
+		// Token: 0x0600C960 RID: 51552 RVA: 0x0049A935 File Offset: 0x00498B35
 		public RequirementObjectiveGroupCraft(string itemID)
 		{
 			this.ItemID = itemID;
 			this.ItemRecipe = CraftingManager.GetRecipe(itemID);
 		}
 
-		// Token: 0x0600C8F1 RID: 51441 RVA: 0x00497680 File Offset: 0x00495880
+		// Token: 0x0600C961 RID: 51553 RVA: 0x0049A95C File Offset: 0x00498B5C
 		public override void CreateRequirements()
 		{
 			if (this.PhaseList == null)
@@ -33,7 +33,7 @@ namespace Challenges
 			this.PhaseList.Add(requirementGroupPhase);
 		}
 
-		// Token: 0x0600C8F2 RID: 51442 RVA: 0x004976EC File Offset: 0x004958EC
+		// Token: 0x0600C962 RID: 51554 RVA: 0x0049A9C8 File Offset: 0x00498BC8
 		public override bool HasPrerequisiteCondition()
 		{
 			EntityPlayerLocal player = this.Owner.Owner.Player;
@@ -63,7 +63,7 @@ namespace Challenges
 			return true;
 		}
 
-		// Token: 0x0600C8F3 RID: 51443 RVA: 0x0049782F File Offset: 0x00495A2F
+		// Token: 0x0600C963 RID: 51555 RVA: 0x0049AB0B File Offset: 0x00498D0B
 		public override BaseRequirementObjectiveGroup Clone()
 		{
 			return new RequirementObjectiveGroupCraft(this.ItemID)
@@ -72,10 +72,10 @@ namespace Challenges
 			};
 		}
 
-		// Token: 0x04009747 RID: 38727
+		// Token: 0x040097B2 RID: 38834
 		public string ItemID = "";
 
-		// Token: 0x04009748 RID: 38728
+		// Token: 0x040097B3 RID: 38835
 		public Recipe ItemRecipe;
 	}
 }

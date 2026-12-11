@@ -7,14 +7,14 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockSleeper : Block
 {
-	// Token: 0x06000936 RID: 2358 RVA: 0x0004023C File Offset: 0x0003E43C
+	// Token: 0x0600093B RID: 2363 RVA: 0x000401D4 File Offset: 0x0003E3D4
 	public BlockSleeper()
 	{
 		this.IsSleeperBlock = true;
 		this.HasTileEntity = true;
 	}
 
-	// Token: 0x06000937 RID: 2359 RVA: 0x00040284 File Offset: 0x0003E484
+	// Token: 0x0600093C RID: 2364 RVA: 0x0004021C File Offset: 0x0003E41C
 	public override void Init()
 	{
 		base.Init();
@@ -46,13 +46,13 @@ public class BlockSleeper : Block
 		base.Properties.ParseEnum<BlockSleeper.eMode>(BlockSleeper.PropSpawnMode, ref this.spawnMode);
 	}
 
-	// Token: 0x06000938 RID: 2360 RVA: 0x00040374 File Offset: 0x0003E574
+	// Token: 0x0600093D RID: 2365 RVA: 0x0004030C File Offset: 0x0003E50C
 	public override bool CanPlaceBlockAt(WorldBase _world, Vector3i _blockPos, BlockValue _blockValue, bool _bOmitCollideCheck = false)
 	{
 		return _world.IsEditor() || base.CanPlaceBlockAt(_world, _blockPos, _blockValue, _bOmitCollideCheck);
 	}
 
-	// Token: 0x06000939 RID: 2361 RVA: 0x0004038C File Offset: 0x0003E58C
+	// Token: 0x0600093E RID: 2366 RVA: 0x00040324 File Offset: 0x0003E524
 	public float GetSleeperRotation(BlockValue _blockValue)
 	{
 		byte rotation = _blockValue.rotation;
@@ -82,55 +82,55 @@ public class BlockSleeper : Block
 		}
 	}
 
-	// Token: 0x0600093A RID: 2362 RVA: 0x000403FF File Offset: 0x0003E5FF
+	// Token: 0x0600093F RID: 2367 RVA: 0x00040397 File Offset: 0x0003E597
 	public bool ExcludesWalkType(int _walkType)
 	{
 		return this.excludedWalkTypes != null && this.excludedWalkTypes.Contains(_walkType);
 	}
 
-	// Token: 0x0600093B RID: 2363 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06000940 RID: 2368 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool IsTileEntitySavedInPrefab()
 	{
 		return false;
 	}
 
-	// Token: 0x040009A9 RID: 2473
+	// Token: 0x040009AB RID: 2475
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly string PropPose = "Pose";
 
-	// Token: 0x040009AA RID: 2474
+	// Token: 0x040009AC RID: 2476
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly string PropLookIdentity = "LookIdentity";
 
-	// Token: 0x040009AB RID: 2475
+	// Token: 0x040009AD RID: 2477
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly string PropExcludeWalkType = "ExcludeWalkType";
 
-	// Token: 0x040009AC RID: 2476
+	// Token: 0x040009AE RID: 2478
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly string PropSpawnGroup = "SpawnGroup";
 
-	// Token: 0x040009AD RID: 2477
+	// Token: 0x040009AF RID: 2479
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly string PropSpawnMode = "SpawnMode";
 
-	// Token: 0x040009AE RID: 2478
+	// Token: 0x040009B0 RID: 2480
 	public int pose;
 
-	// Token: 0x040009AF RID: 2479
+	// Token: 0x040009B1 RID: 2481
 	public Vector3 look;
 
-	// Token: 0x040009B0 RID: 2480
+	// Token: 0x040009B2 RID: 2482
 	public string spawnGroup;
 
-	// Token: 0x040009B1 RID: 2481
+	// Token: 0x040009B3 RID: 2483
 	public BlockSleeper.eMode spawnMode;
 
-	// Token: 0x040009B2 RID: 2482
+	// Token: 0x040009B4 RID: 2484
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<int> excludedWalkTypes;
 
-	// Token: 0x040009B3 RID: 2483
+	// Token: 0x040009B5 RID: 2485
 	[PublicizedFrom(EAccessModifier.Private)]
 	public new BlockActivationCommand[] cmds = new BlockActivationCommand[]
 	{
@@ -140,11 +140,11 @@ public class BlockSleeper : Block
 	// Token: 0x0200014F RID: 335
 	public enum eMode
 	{
-		// Token: 0x040009B5 RID: 2485
-		Normal,
-		// Token: 0x040009B6 RID: 2486
-		Bandit,
 		// Token: 0x040009B7 RID: 2487
+		Normal,
+		// Token: 0x040009B8 RID: 2488
+		Bandit,
+		// Token: 0x040009B9 RID: 2489
 		Infested
 	}
 }

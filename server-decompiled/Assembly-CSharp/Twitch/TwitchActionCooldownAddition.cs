@@ -2,16 +2,16 @@
 
 namespace Twitch
 {
-	// Token: 0x02001858 RID: 6232
+	// Token: 0x02001868 RID: 6248
 	public class TwitchActionCooldownAddition
 	{
-		// Token: 0x040090A7 RID: 37031
+		// Token: 0x0400910B RID: 37131
 		public string ActionName;
 
-		// Token: 0x040090A8 RID: 37032
+		// Token: 0x0400910C RID: 37132
 		public float CooldownTime;
 
-		// Token: 0x040090A9 RID: 37033
+		// Token: 0x0400910D RID: 37133
 		public bool IsAction = true;
 	}
 }

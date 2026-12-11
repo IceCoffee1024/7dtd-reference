@@ -1,29 +1,29 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020003F4 RID: 1012
+// Token: 0x020003F3 RID: 1011
 public class EModelInstanceAssets
 {
-	// Token: 0x1700039E RID: 926
-	// (get) Token: 0x06001E81 RID: 7809 RVA: 0x000B99A1 File Offset: 0x000B7BA1
-	// (set) Token: 0x06001E82 RID: 7810 RVA: 0x000B99A9 File Offset: 0x000B7BA9
+	// Token: 0x1700039D RID: 925
+	// (get) Token: 0x06001E8B RID: 7819 RVA: 0x000B9A91 File Offset: 0x000B7C91
+	// (set) Token: 0x06001E8C RID: 7820 RVA: 0x000B9A99 File Offset: 0x000B7C99
 	public Transform Mesh
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x1700039F RID: 927
-	// (get) Token: 0x06001E83 RID: 7811 RVA: 0x000B99B2 File Offset: 0x000B7BB2
-	// (set) Token: 0x06001E84 RID: 7812 RVA: 0x000B99BA File Offset: 0x000B7BBA
+	// Token: 0x1700039E RID: 926
+	// (get) Token: 0x06001E8D RID: 7821 RVA: 0x000B9AA2 File Offset: 0x000B7CA2
+	// (set) Token: 0x06001E8E RID: 7822 RVA: 0x000B9AAA File Offset: 0x000B7CAA
 	public Material AltMaterial
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x170003A0 RID: 928
-	// (get) Token: 0x06001E85 RID: 7813 RVA: 0x000B99C3 File Offset: 0x000B7BC3
+	// Token: 0x1700039F RID: 927
+	// (get) Token: 0x06001E8F RID: 7823 RVA: 0x000B9AB3 File Offset: 0x000B7CB3
 	public bool IsLoadComplete
 	{
 		get
@@ -38,8 +38,8 @@ public class EModelInstanceAssets
 		}
 	}
 
-	// Token: 0x170003A1 RID: 929
-	// (get) Token: 0x06001E86 RID: 7814 RVA: 0x000B99EC File Offset: 0x000B7BEC
+	// Token: 0x170003A0 RID: 928
+	// (get) Token: 0x06001E90 RID: 7824 RVA: 0x000B9ADC File Offset: 0x000B7CDC
 	public bool IsLoadSuccessful
 	{
 		get
@@ -48,7 +48,7 @@ public class EModelInstanceAssets
 		}
 	}
 
-	// Token: 0x06001E87 RID: 7815 RVA: 0x000B9A14 File Offset: 0x000B7C14
+	// Token: 0x06001E91 RID: 7825 RVA: 0x000B9B04 File Offset: 0x000B7D04
 	public void Load(bool _loadSync, EntityCreationData _ecd, EntityClass _ec)
 	{
 		if (!string.IsNullOrEmpty(_ec.meshPath))
@@ -74,7 +74,7 @@ public class EModelInstanceAssets
 		}
 	}
 
-	// Token: 0x06001E88 RID: 7816 RVA: 0x000B9AF8 File Offset: 0x000B7CF8
+	// Token: 0x06001E92 RID: 7826 RVA: 0x000B9BE8 File Offset: 0x000B7DE8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnMeshLoaded(GameObject mesh, string assetPath, string entityClassName)
 	{
@@ -86,7 +86,7 @@ public class EModelInstanceAssets
 		this.Mesh = mesh.transform;
 	}
 
-	// Token: 0x06001E89 RID: 7817 RVA: 0x000B9B4C File Offset: 0x000B7D4C
+	// Token: 0x06001E93 RID: 7827 RVA: 0x000B9C3C File Offset: 0x000B7E3C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnAltMaterialLoaded(Material material, string assetPath, string entityClassName)
 	{
@@ -98,7 +98,7 @@ public class EModelInstanceAssets
 		this.AltMaterial = material;
 	}
 
-	// Token: 0x06001E8A RID: 7818 RVA: 0x000B9B9C File Offset: 0x000B7D9C
+	// Token: 0x06001E94 RID: 7828 RVA: 0x000B9C8C File Offset: 0x000B7E8C
 	public void WaitForComplete()
 	{
 		if (this.meshHandle != null && !this.meshHandle.IsDone)
@@ -111,7 +111,7 @@ public class EModelInstanceAssets
 		}
 	}
 
-	// Token: 0x06001E8B RID: 7819 RVA: 0x000B9BE9 File Offset: 0x000B7DE9
+	// Token: 0x06001E95 RID: 7829 RVA: 0x000B9CD9 File Offset: 0x000B7ED9
 	public void Release()
 	{
 		LoadManager.AssetRequestTask<GameObject> assetRequestTask = this.meshHandle;
@@ -127,11 +127,11 @@ public class EModelInstanceAssets
 		assetRequestTask2.Release();
 	}
 
-	// Token: 0x0400147D RID: 5245
+	// Token: 0x04001480 RID: 5248
 	[PublicizedFrom(EAccessModifier.Private)]
 	public LoadManager.AssetRequestTask<GameObject> meshHandle;
 
-	// Token: 0x0400147E RID: 5246
+	// Token: 0x04001481 RID: 5249
 	[PublicizedFrom(EAccessModifier.Private)]
 	public LoadManager.AssetRequestTask<Material> altMaterialHandle;
 }

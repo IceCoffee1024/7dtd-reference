@@ -4,13 +4,13 @@ using Audio;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E3F RID: 3647
+// Token: 0x02000E41 RID: 3649
 [Preserve]
 public class XUiC_NewsWindow : XUiController
 {
-	// Token: 0x17000C93 RID: 3219
-	// (get) Token: 0x06006F5C RID: 28508 RVA: 0x002B4ABF File Offset: 0x002B2CBF
-	// (set) Token: 0x06006F5D RID: 28509 RVA: 0x002B4AC7 File Offset: 0x002B2CC7
+	// Token: 0x17000C95 RID: 3221
+	// (get) Token: 0x06006F81 RID: 28545 RVA: 0x002B606B File Offset: 0x002B426B
+	// (set) Token: 0x06006F82 RID: 28546 RVA: 0x002B6073 File Offset: 0x002B4273
 	[XuiXmlBinding("has_news_provider")]
 	public bool HasProviders
 	{
@@ -20,9 +20,9 @@ public class XUiC_NewsWindow : XUiController
 		set;
 	}
 
-	// Token: 0x17000C94 RID: 3220
-	// (get) Token: 0x06006F5E RID: 28510 RVA: 0x002B4AD0 File Offset: 0x002B2CD0
-	// (set) Token: 0x06006F5F RID: 28511 RVA: 0x002B4AD8 File Offset: 0x002B2CD8
+	// Token: 0x17000C96 RID: 3222
+	// (get) Token: 0x06006F83 RID: 28547 RVA: 0x002B607C File Offset: 0x002B427C
+	// (set) Token: 0x06006F84 RID: 28548 RVA: 0x002B6084 File Offset: 0x002B4284
 	[XuiXmlAttribute("max_entries", false)]
 	public int MaxEntries
 	{
@@ -32,9 +32,9 @@ public class XUiC_NewsWindow : XUiController
 		set;
 	} = int.MaxValue;
 
-	// Token: 0x17000C95 RID: 3221
-	// (get) Token: 0x06006F60 RID: 28512 RVA: 0x002B4AE1 File Offset: 0x002B2CE1
-	// (set) Token: 0x06006F61 RID: 28513 RVA: 0x002B4AE9 File Offset: 0x002B2CE9
+	// Token: 0x17000C97 RID: 3223
+	// (get) Token: 0x06006F85 RID: 28549 RVA: 0x002B608D File Offset: 0x002B428D
+	// (set) Token: 0x06006F86 RID: 28550 RVA: 0x002B6095 File Offset: 0x002B4295
 	[XuiXmlAttribute("auto_cycle_time_per_entry", false)]
 	public float AutoCycleTimePerEntry
 	{
@@ -45,13 +45,13 @@ public class XUiC_NewsWindow : XUiController
 	}
 
 	// Token: 0x1400009D RID: 157
-	// (add) Token: 0x06006F62 RID: 28514 RVA: 0x002B4AF4 File Offset: 0x002B2CF4
-	// (remove) Token: 0x06006F63 RID: 28515 RVA: 0x002B4B2C File Offset: 0x002B2D2C
+	// (add) Token: 0x06006F87 RID: 28551 RVA: 0x002B60A0 File Offset: 0x002B42A0
+	// (remove) Token: 0x06006F88 RID: 28552 RVA: 0x002B60D8 File Offset: 0x002B42D8
 	public event XUiC_NewsWindow.NewsEntryClickedDelegate NewsEntryClicked;
 
-	// Token: 0x17000C96 RID: 3222
-	// (get) Token: 0x06006F64 RID: 28516 RVA: 0x002B4B61 File Offset: 0x002B2D61
-	// (set) Token: 0x06006F65 RID: 28517 RVA: 0x002B4B6C File Offset: 0x002B2D6C
+	// Token: 0x17000C98 RID: 3224
+	// (get) Token: 0x06006F89 RID: 28553 RVA: 0x002B610D File Offset: 0x002B430D
+	// (set) Token: 0x06006F8A RID: 28554 RVA: 0x002B6118 File Offset: 0x002B4318
 	public int CurrentIndex
 	{
 		get
@@ -81,8 +81,8 @@ public class XUiC_NewsWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000C97 RID: 3223
-	// (get) Token: 0x06006F66 RID: 28518 RVA: 0x002B4BC8 File Offset: 0x002B2DC8
+	// Token: 0x17000C99 RID: 3225
+	// (get) Token: 0x06006F8B RID: 28555 RVA: 0x002B6174 File Offset: 0x002B4374
 	public NewsManager.NewsEntry CurrentEntry
 	{
 		get
@@ -105,8 +105,8 @@ public class XUiC_NewsWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000C98 RID: 3224
-	// (get) Token: 0x06006F67 RID: 28519 RVA: 0x002B4C38 File Offset: 0x002B2E38
+	// Token: 0x17000C9A RID: 3226
+	// (get) Token: 0x06006F8C RID: 28556 RVA: 0x002B61E4 File Offset: 0x002B43E4
 	public NewsManager.NewsEntry CurrentEntryOrEmpty
 	{
 		get
@@ -115,7 +115,7 @@ public class XUiC_NewsWindow : XUiController
 		}
 	}
 
-	// Token: 0x06006F68 RID: 28520 RVA: 0x002B4C49 File Offset: 0x002B2E49
+	// Token: 0x06006F8D RID: 28557 RVA: 0x002B61F5 File Offset: 0x002B43F5
 	[XuiXmlAttribute("browse_sound", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void attribBrowseSound(string _value)
@@ -126,7 +126,7 @@ public class XUiC_NewsWindow : XUiController
 		});
 	}
 
-	// Token: 0x06006F69 RID: 28521 RVA: 0x002B4C64 File Offset: 0x002B2E64
+	// Token: 0x06006F8E RID: 28558 RVA: 0x002B6210 File Offset: 0x002B4410
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void parseSourcesString(string _value)
 	{
@@ -142,7 +142,7 @@ public class XUiC_NewsWindow : XUiController
 		}
 	}
 
-	// Token: 0x06006F6A RID: 28522 RVA: 0x002B4CB1 File Offset: 0x002B2EB1
+	// Token: 0x06006F8F RID: 28559 RVA: 0x002B625D File Offset: 0x002B445D
 	[XuiXmlAttribute("additional_sources", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void attribAdditionalSources(string _value)
@@ -150,7 +150,7 @@ public class XUiC_NewsWindow : XUiController
 		this.parseSourcesString(_value);
 	}
 
-	// Token: 0x06006F6B RID: 28523 RVA: 0x002B4CB1 File Offset: 0x002B2EB1
+	// Token: 0x06006F90 RID: 28560 RVA: 0x002B625D File Offset: 0x002B445D
 	[XuiXmlAttribute("sources", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void attribSources(string _value)
@@ -158,8 +158,8 @@ public class XUiC_NewsWindow : XUiController
 		this.parseSourcesString(_value);
 	}
 
-	// Token: 0x17000C99 RID: 3225
-	// (get) Token: 0x06006F6C RID: 28524 RVA: 0x002B4CBA File Offset: 0x002B2EBA
+	// Token: 0x17000C9B RID: 3227
+	// (get) Token: 0x06006F91 RID: 28561 RVA: 0x002B6266 File Offset: 0x002B4466
 	[XuiXmlBinding("news_count")]
 	public int NewsCount
 	{
@@ -170,8 +170,8 @@ public class XUiC_NewsWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000C9A RID: 3226
-	// (get) Token: 0x06006F6D RID: 28525 RVA: 0x002B4CD2 File Offset: 0x002B2ED2
+	// Token: 0x17000C9C RID: 3228
+	// (get) Token: 0x06006F92 RID: 28562 RVA: 0x002B627E File Offset: 0x002B447E
 	[XuiXmlBinding("is_custom")]
 	public bool NewsIsCustom
 	{
@@ -182,8 +182,8 @@ public class XUiC_NewsWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000C9B RID: 3227
-	// (get) Token: 0x06006F6E RID: 28526 RVA: 0x002B4CDF File Offset: 0x002B2EDF
+	// Token: 0x17000C9D RID: 3229
+	// (get) Token: 0x06006F93 RID: 28563 RVA: 0x002B628B File Offset: 0x002B448B
 	[XuiXmlBinding("source")]
 	public string NewsSource
 	{
@@ -194,8 +194,8 @@ public class XUiC_NewsWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000C9C RID: 3228
-	// (get) Token: 0x06006F6F RID: 28527 RVA: 0x002B4CF5 File Offset: 0x002B2EF5
+	// Token: 0x17000C9E RID: 3230
+	// (get) Token: 0x06006F94 RID: 28564 RVA: 0x002B62A1 File Offset: 0x002B44A1
 	[XuiXmlBinding("has_text")]
 	public bool NewsHasText
 	{
@@ -206,8 +206,8 @@ public class XUiC_NewsWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000C9D RID: 3229
-	// (get) Token: 0x06006F70 RID: 28528 RVA: 0x002B4D0A File Offset: 0x002B2F0A
+	// Token: 0x17000C9F RID: 3231
+	// (get) Token: 0x06006F95 RID: 28565 RVA: 0x002B62B6 File Offset: 0x002B44B6
 	[XuiXmlBinding("headline")]
 	public string NewsHeadline
 	{
@@ -218,8 +218,8 @@ public class XUiC_NewsWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000C9E RID: 3230
-	// (get) Token: 0x06006F71 RID: 28529 RVA: 0x002B4D20 File Offset: 0x002B2F20
+	// Token: 0x17000CA0 RID: 3232
+	// (get) Token: 0x06006F96 RID: 28566 RVA: 0x002B62CC File Offset: 0x002B44CC
 	[XuiXmlBinding("headline2")]
 	public string NewsHeadline2
 	{
@@ -230,8 +230,8 @@ public class XUiC_NewsWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000C9F RID: 3231
-	// (get) Token: 0x06006F72 RID: 28530 RVA: 0x002B4D38 File Offset: 0x002B2F38
+	// Token: 0x17000CA1 RID: 3233
+	// (get) Token: 0x06006F97 RID: 28567 RVA: 0x002B62E4 File Offset: 0x002B44E4
 	[XuiXmlBinding("date")]
 	public string NewsDate
 	{
@@ -242,8 +242,8 @@ public class XUiC_NewsWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000CA0 RID: 3232
-	// (get) Token: 0x06006F73 RID: 28531 RVA: 0x002B4D5D File Offset: 0x002B2F5D
+	// Token: 0x17000CA2 RID: 3234
+	// (get) Token: 0x06006F98 RID: 28568 RVA: 0x002B6309 File Offset: 0x002B4509
 	[XuiXmlBinding("age")]
 	public string NewsAge
 	{
@@ -254,8 +254,8 @@ public class XUiC_NewsWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000CA1 RID: 3233
-	// (get) Token: 0x06006F74 RID: 28532 RVA: 0x002B4D6F File Offset: 0x002B2F6F
+	// Token: 0x17000CA3 RID: 3235
+	// (get) Token: 0x06006F99 RID: 28569 RVA: 0x002B631B File Offset: 0x002B451B
 	[XuiXmlBinding("text")]
 	public string NewsText
 	{
@@ -266,8 +266,8 @@ public class XUiC_NewsWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000CA2 RID: 3234
-	// (get) Token: 0x06006F75 RID: 28533 RVA: 0x002B4D85 File Offset: 0x002B2F85
+	// Token: 0x17000CA4 RID: 3236
+	// (get) Token: 0x06006F9A RID: 28570 RVA: 0x002B6331 File Offset: 0x002B4531
 	[XuiXmlBinding("has_link")]
 	public bool NewsHasLink
 	{
@@ -278,8 +278,8 @@ public class XUiC_NewsWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000CA3 RID: 3235
-	// (get) Token: 0x06006F76 RID: 28534 RVA: 0x002B4D9A File Offset: 0x002B2F9A
+	// Token: 0x17000CA5 RID: 3237
+	// (get) Token: 0x06006F9B RID: 28571 RVA: 0x002B6346 File Offset: 0x002B4546
 	[XuiXmlBinding("link")]
 	public string NewsLink
 	{
@@ -290,8 +290,8 @@ public class XUiC_NewsWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000CA4 RID: 3236
-	// (get) Token: 0x06006F77 RID: 28535 RVA: 0x002B4DB0 File Offset: 0x002B2FB0
+	// Token: 0x17000CA6 RID: 3238
+	// (get) Token: 0x06006F9C RID: 28572 RVA: 0x002B635C File Offset: 0x002B455C
 	[XuiXmlBinding("has_younger")]
 	public bool HasYounger
 	{
@@ -302,8 +302,8 @@ public class XUiC_NewsWindow : XUiController
 		}
 	}
 
-	// Token: 0x17000CA5 RID: 3237
-	// (get) Token: 0x06006F78 RID: 28536 RVA: 0x002B4DCB File Offset: 0x002B2FCB
+	// Token: 0x17000CA7 RID: 3239
+	// (get) Token: 0x06006F9D RID: 28573 RVA: 0x002B6377 File Offset: 0x002B4577
 	[XuiXmlBinding("has_older")]
 	public bool HasOlder
 	{
@@ -314,7 +314,7 @@ public class XUiC_NewsWindow : XUiController
 		}
 	}
 
-	// Token: 0x06006F79 RID: 28537 RVA: 0x002B4DF4 File Offset: 0x002B2FF4
+	// Token: 0x06006F9E RID: 28574 RVA: 0x002B63A0 File Offset: 0x002B45A0
 	public override void Init()
 	{
 		base.Init();
@@ -380,7 +380,7 @@ public class XUiC_NewsWindow : XUiController
 		this.newsUpdated(NewsManager.Instance);
 	}
 
-	// Token: 0x06006F7A RID: 28538 RVA: 0x002B4FCB File Offset: 0x002B31CB
+	// Token: 0x06006F9F RID: 28575 RVA: 0x002B6577 File Offset: 0x002B4777
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnScrollEvent(XUiController _sender, float _delta)
 	{
@@ -392,7 +392,7 @@ public class XUiC_NewsWindow : XUiController
 		this.selector.ScrollEvent(_sender, _delta);
 	}
 
-	// Token: 0x06006F7B RID: 28539 RVA: 0x002B4FF0 File Offset: 0x002B31F0
+	// Token: 0x06006FA0 RID: 28576 RVA: 0x002B659C File Offset: 0x002B479C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Selector_OnValueChanged(XUiController _sender, double _oldValue, double _newValue)
 	{
@@ -401,7 +401,7 @@ public class XUiC_NewsWindow : XUiController
 		this.autoCycle = false;
 	}
 
-	// Token: 0x06006F7C RID: 28540 RVA: 0x002B501C File Offset: 0x002B321C
+	// Token: 0x06006FA1 RID: 28577 RVA: 0x002B65C8 File Offset: 0x002B47C8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void newsUpdated(NewsManager _newsManager)
 	{
@@ -424,7 +424,7 @@ public class XUiC_NewsWindow : XUiController
 		}
 	}
 
-	// Token: 0x06006F7D RID: 28541 RVA: 0x002B50C0 File Offset: 0x002B32C0
+	// Token: 0x06006FA2 RID: 28578 RVA: 0x002B666C File Offset: 0x002B486C
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -446,7 +446,7 @@ public class XUiC_NewsWindow : XUiController
 		}
 	}
 
-	// Token: 0x06006F7E RID: 28542 RVA: 0x002B5134 File Offset: 0x002B3334
+	// Token: 0x06006FA3 RID: 28579 RVA: 0x002B66E0 File Offset: 0x002B48E0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void doAutoCycle(float _dt)
 	{
@@ -468,7 +468,7 @@ public class XUiC_NewsWindow : XUiController
 		this.CurrentIndex = Mathf.CeilToInt((float)this.selector.Value) - 1;
 	}
 
-	// Token: 0x06006F7F RID: 28543 RVA: 0x002B51C0 File Offset: 0x002B33C0
+	// Token: 0x06006FA4 RID: 28580 RVA: 0x002B676C File Offset: 0x002B496C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnLink_OnPressed(XUiController _sender, int _mousebutton)
 	{
@@ -507,7 +507,7 @@ public class XUiC_NewsWindow : XUiController
 		}
 	}
 
-	// Token: 0x06006F80 RID: 28544 RVA: 0x002B5290 File Offset: 0x002B3490
+	// Token: 0x06006FA5 RID: 28581 RVA: 0x002B683C File Offset: 0x002B4A3C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void cycle(int _increment, bool _sound)
 	{
@@ -529,7 +529,7 @@ public class XUiC_NewsWindow : XUiController
 		}
 	}
 
-	// Token: 0x06006F81 RID: 28545 RVA: 0x002B5338 File Offset: 0x002B3538
+	// Token: 0x06006FA6 RID: 28582 RVA: 0x002B68E4 File Offset: 0x002B4AE4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void resetIndex()
 	{
@@ -540,7 +540,7 @@ public class XUiC_NewsWindow : XUiController
 		}
 	}
 
-	// Token: 0x06006F82 RID: 28546 RVA: 0x002B5361 File Offset: 0x002B3561
+	// Token: 0x06006FA7 RID: 28583 RVA: 0x002B690D File Offset: 0x002B4B0D
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -549,43 +549,43 @@ public class XUiC_NewsWindow : XUiController
 		base.RefreshBindings();
 	}
 
-	// Token: 0x040054B0 RID: 21680
+	// Token: 0x040054C5 RID: 21701
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string PlatformStoreLink = "openstore://";
 
-	// Token: 0x040054B1 RID: 21681
+	// Token: 0x040054C6 RID: 21702
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AudioClip browseSound;
 
-	// Token: 0x040054B2 RID: 21682
+	// Token: 0x040054C7 RID: 21703
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ComboBoxFloat selector;
 
-	// Token: 0x040054B3 RID: 21683
+	// Token: 0x040054C8 RID: 21704
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Texture[] bannerTextures;
 
-	// Token: 0x040054B4 RID: 21684
+	// Token: 0x040054C9 RID: 21705
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly object newsLock = new object();
 
-	// Token: 0x040054B5 RID: 21685
+	// Token: 0x040054CA RID: 21706
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int currentIndex;
 
-	// Token: 0x040054B6 RID: 21686
+	// Token: 0x040054CB RID: 21707
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<NewsManager.NewsEntry> entries = new List<NewsManager.NewsEntry>();
 
-	// Token: 0x040054B8 RID: 21688
+	// Token: 0x040054CD RID: 21709
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<string> newsProviders = new List<string>();
 
-	// Token: 0x040054BB RID: 21691
+	// Token: 0x040054D0 RID: 21712
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool autoCycle;
 
-	// Token: 0x02000E40 RID: 3648
-	// (Invoke) Token: 0x06006F88 RID: 28552
+	// Token: 0x02000E42 RID: 3650
+	// (Invoke) Token: 0x06006FAD RID: 28589
 	public delegate void NewsEntryClickedDelegate(NewsManager.NewsEntry _newsEntry);
 }

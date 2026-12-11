@@ -3,10 +3,10 @@ using System.Collections.Generic;
 
 namespace WorldGenerationEngineFinal
 {
-	// Token: 0x02001777 RID: 6007
+	// Token: 0x02001787 RID: 6023
 	public class PrefabManagerData
 	{
-		// Token: 0x0600BA83 RID: 47747 RVA: 0x0044D044 File Offset: 0x0044B244
+		// Token: 0x0600BAE9 RID: 47849 RVA: 0x004500C4 File Offset: 0x0044E2C4
 		public void LoadPrefabs()
 		{
 			if (this.AllPrefabDatas.Count != 0)
@@ -44,7 +44,7 @@ namespace WorldGenerationEngineFinal
 			});
 		}
 
-		// Token: 0x0600BA84 RID: 47748 RVA: 0x0044D198 File Offset: 0x0044B398
+		// Token: 0x0600BAEA RID: 47850 RVA: 0x00450218 File Offset: 0x0044E418
 		public void ShufflePrefabData(int _seed)
 		{
 			this.prefabDataList.Clear();
@@ -52,14 +52,14 @@ namespace WorldGenerationEngineFinal
 			this.prefabDataList.Shuffle<PrefabData>(_seed);
 		}
 
-		// Token: 0x0600BA85 RID: 47749 RVA: 0x0044D1C2 File Offset: 0x0044B3C2
+		// Token: 0x0600BAEB RID: 47851 RVA: 0x00450242 File Offset: 0x0044E442
 		public void Cleanup()
 		{
 			this.AllPrefabDatas.Clear();
 			this.prefabDataList.Clear();
 		}
 
-		// Token: 0x0600BA86 RID: 47750 RVA: 0x0044D1DC File Offset: 0x0044B3DC
+		// Token: 0x0600BAEC RID: 47852 RVA: 0x0045025C File Offset: 0x0044E45C
 		public Prefab GetPreviewPrefabWithAnyTags(FastTags<TagGroup.Poi> _tags, int _townshipId, Vector2i size = default(Vector2i), bool useAnySizeSmaller = false)
 		{
 			Vector2i minSize = (useAnySizeSmaller ? Vector2i.zero : size);
@@ -75,25 +75,25 @@ namespace WorldGenerationEngineFinal
 			return prefab;
 		}
 
-		// Token: 0x04008B3B RID: 35643
+		// Token: 0x04008B9D RID: 35741
 		public readonly Dictionary<string, PrefabData> AllPrefabDatas = new Dictionary<string, PrefabData>();
 
-		// Token: 0x04008B3C RID: 35644
+		// Token: 0x04008B9E RID: 35742
 		public readonly List<PrefabData> prefabDataList = new List<PrefabData>();
 
-		// Token: 0x04008B3D RID: 35645
+		// Token: 0x04008B9F RID: 35743
 		public readonly FastTags<TagGroup.Poi> PartsAndTilesTags = FastTags<TagGroup.Poi>.Parse("streettile,part");
 
-		// Token: 0x04008B3E RID: 35646
+		// Token: 0x04008BA0 RID: 35744
 		public readonly FastTags<TagGroup.Poi> WildernessTags = FastTags<TagGroup.Poi>.Parse("wilderness");
 
-		// Token: 0x04008B3F RID: 35647
+		// Token: 0x04008BA1 RID: 35745
 		public readonly FastTags<TagGroup.Poi> TraderTags = FastTags<TagGroup.Poi>.Parse("trader");
 
-		// Token: 0x04008B40 RID: 35648
+		// Token: 0x04008BA2 RID: 35746
 		public readonly FastTags<TagGroup.Poi> HasTags = FastTags<TagGroup.Poi>.Parse("has");
 
-		// Token: 0x04008B41 RID: 35649
+		// Token: 0x04008BA3 RID: 35747
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int previewSeed;
 	}

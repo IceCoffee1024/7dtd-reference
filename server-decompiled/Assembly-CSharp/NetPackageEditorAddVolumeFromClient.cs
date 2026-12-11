@@ -2,11 +2,11 @@
 using PrefabVolumes;
 using UnityEngine.Scripting;
 
-// Token: 0x020007D8 RID: 2008
+// Token: 0x020007D9 RID: 2009
 [Preserve]
 public class NetPackageEditorAddVolumeFromClient : NetPackage
 {
-	// Token: 0x06003B72 RID: 15218 RVA: 0x0017FA2C File Offset: 0x0017DC2C
+	// Token: 0x06003B91 RID: 15249 RVA: 0x001802D8 File Offset: 0x0017E4D8
 	public NetPackageEditorAddVolumeFromClient Setup(PrefabVolumeAbs.EVolumeType _volumeType, Vector3i _startPos, Vector3i _size)
 	{
 		this.addType = NetPackageEditorAddVolumeFromClient.EAddType.New;
@@ -16,7 +16,7 @@ public class NetPackageEditorAddVolumeFromClient : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003B73 RID: 15219 RVA: 0x0017FA4B File Offset: 0x0017DC4B
+	// Token: 0x06003B92 RID: 15250 RVA: 0x001802F7 File Offset: 0x0017E4F7
 	public NetPackageEditorAddVolumeFromClient Setup(PrefabVolumeAbs.EVolumeType _volumeType, int _prefabInstanceId, int _existingIndex, Vector3i _offset)
 	{
 		this.addType = NetPackageEditorAddVolumeFromClient.EAddType.Clone;
@@ -27,8 +27,8 @@ public class NetPackageEditorAddVolumeFromClient : NetPackage
 		return this;
 	}
 
-	// Token: 0x17000651 RID: 1617
-	// (get) Token: 0x06003B74 RID: 15220 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000650 RID: 1616
+	// (get) Token: 0x06003B93 RID: 15251 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -37,7 +37,7 @@ public class NetPackageEditorAddVolumeFromClient : NetPackage
 		}
 	}
 
-	// Token: 0x06003B75 RID: 15221 RVA: 0x0017FA74 File Offset: 0x0017DC74
+	// Token: 0x06003B94 RID: 15252 RVA: 0x00180320 File Offset: 0x0017E520
 	public override void read(PooledBinaryReader _br)
 	{
 		this.addType = (NetPackageEditorAddVolumeFromClient.EAddType)_br.ReadByte();
@@ -48,7 +48,7 @@ public class NetPackageEditorAddVolumeFromClient : NetPackage
 		this.existingIndex = (int)_br.ReadInt16();
 	}
 
-	// Token: 0x06003B76 RID: 15222 RVA: 0x0017FACC File Offset: 0x0017DCCC
+	// Token: 0x06003B95 RID: 15253 RVA: 0x00180378 File Offset: 0x0017E578
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -60,7 +60,7 @@ public class NetPackageEditorAddVolumeFromClient : NetPackage
 		_bw.Write((short)this.existingIndex);
 	}
 
-	// Token: 0x06003B77 RID: 15223 RVA: 0x0017FB2C File Offset: 0x0017DD2C
+	// Token: 0x06003B96 RID: 15254 RVA: 0x001803D8 File Offset: 0x0017E5D8
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (this.addType == NetPackageEditorAddVolumeFromClient.EAddType.New)
@@ -71,36 +71,36 @@ public class NetPackageEditorAddVolumeFromClient : NetPackage
 		PrefabVolumeManager.Instance.CloneVolumeServer(this.volumeType, this.prefabInstanceId, this.existingIndex, this.startPos);
 	}
 
-	// Token: 0x04003062 RID: 12386
+	// Token: 0x04003074 RID: 12404
 	[PublicizedFrom(EAccessModifier.Private)]
 	public NetPackageEditorAddVolumeFromClient.EAddType addType;
 
-	// Token: 0x04003063 RID: 12387
+	// Token: 0x04003075 RID: 12405
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PrefabVolumeAbs.EVolumeType volumeType;
 
-	// Token: 0x04003064 RID: 12388
+	// Token: 0x04003076 RID: 12406
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i startPos;
 
-	// Token: 0x04003065 RID: 12389
+	// Token: 0x04003077 RID: 12407
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i size;
 
-	// Token: 0x04003066 RID: 12390
+	// Token: 0x04003078 RID: 12408
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int prefabInstanceId;
 
-	// Token: 0x04003067 RID: 12391
+	// Token: 0x04003079 RID: 12409
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int existingIndex;
 
-	// Token: 0x020007D9 RID: 2009
+	// Token: 0x020007DA RID: 2010
 	public enum EAddType
 	{
-		// Token: 0x04003069 RID: 12393
+		// Token: 0x0400307B RID: 12411
 		New,
-		// Token: 0x0400306A RID: 12394
+		// Token: 0x0400307C RID: 12412
 		Clone
 	}
 }

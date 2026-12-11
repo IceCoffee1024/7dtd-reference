@@ -3,17 +3,17 @@ using System.Collections.Generic;
 
 namespace Platform.EOS
 {
-	// Token: 0x02001D8B RID: 7563
+	// Token: 0x02001DB1 RID: 7601
 	public class UserDetailsServiceEos : IUserDetailsService
 	{
-		// Token: 0x0600DFB9 RID: 57273 RVA: 0x004FA459 File Offset: 0x004F8659
+		// Token: 0x0600E09A RID: 57498 RVA: 0x004FF051 File Offset: 0x004FD251
 		public void Init(IPlatform owner)
 		{
 			this.idMapper = (EosUserIdMapper)owner.IdMappingService;
 			this.user = (User)owner.User;
 		}
 
-		// Token: 0x0600DFBA RID: 57274 RVA: 0x004FA480 File Offset: 0x004F8680
+		// Token: 0x0600E09B RID: 57499 RVA: 0x004FF078 File Offset: 0x004FD278
 		public void RequestUserDetailsUpdate(IReadOnlyList<UserDetailsRequest> requestedUsers, UserDetailsRequestCompleteHandler onComplete)
 		{
 			UserDetailsServiceEos.<>c__DisplayClass3_0 CS$<>8__locals1 = new UserDetailsServiceEos.<>c__DisplayClass3_0();
@@ -65,11 +65,11 @@ namespace Platform.EOS
 			this.idMapper.QueryMappedAccountsDetails(list, new MappedAccountsQueryCallback(CS$<>8__locals1.<RequestUserDetailsUpdate>g__OnAccountsMapped|0));
 		}
 
-		// Token: 0x0400A8D6 RID: 43222
+		// Token: 0x0400A976 RID: 43382
 		[PublicizedFrom(EAccessModifier.Private)]
 		public EosUserIdMapper idMapper;
 
-		// Token: 0x0400A8D7 RID: 43223
+		// Token: 0x0400A977 RID: 43383
 		[PublicizedFrom(EAccessModifier.Private)]
 		public User user;
 	}

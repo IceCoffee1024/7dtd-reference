@@ -6,17 +6,17 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019F5 RID: 6645
+	// Token: 0x02001A07 RID: 6663
 	[Preserve]
 	public class ActionPullEntities : BaseAction
 	{
-		// Token: 0x0600CB3E RID: 52030 RVA: 0x004A3D35 File Offset: 0x004A1F35
+		// Token: 0x0600CBAE RID: 52142 RVA: 0x004A7045 File Offset: 0x004A5245
 		public override bool CanPerform(Entity player)
 		{
 			return GameManager.Instance.World.CanPlaceBlockAt(new Vector3i(player.position), null, false);
 		}
 
-		// Token: 0x0600CB3F RID: 52031 RVA: 0x004A3D58 File Offset: 0x004A1F58
+		// Token: 0x0600CBAF RID: 52143 RVA: 0x004A7068 File Offset: 0x004A5268
 		public override BaseAction.ActionCompleteStates OnPerformAction()
 		{
 			if (this.targetGroup != "")
@@ -75,7 +75,7 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CB40 RID: 52032 RVA: 0x004A3EB4 File Offset: 0x004A20B4
+		// Token: 0x0600CBB0 RID: 52144 RVA: 0x004A71C4 File Offset: 0x004A53C4
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -85,7 +85,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseFloat(ActionPullEntities.PropMaxDistance, ref this.maxDistance);
 		}
 
-		// Token: 0x0600CB41 RID: 52033 RVA: 0x004A3F0C File Offset: 0x004A210C
+		// Token: 0x0600CBB1 RID: 52145 RVA: 0x004A721C File Offset: 0x004A541C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -98,43 +98,43 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x040099D2 RID: 39378
+		// Token: 0x04009A3D RID: 39485
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string targetGroup = "";
 
-		// Token: 0x040099D3 RID: 39379
+		// Token: 0x04009A3E RID: 39486
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float minDistance = 7f;
 
-		// Token: 0x040099D4 RID: 39380
+		// Token: 0x04009A3F RID: 39487
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public float maxDistance = 9f;
 
-		// Token: 0x040099D5 RID: 39381
+		// Token: 0x04009A40 RID: 39488
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string pullSound = "";
 
-		// Token: 0x040099D6 RID: 39382
+		// Token: 0x04009A41 RID: 39489
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropTargetGroup = "target_group";
 
-		// Token: 0x040099D7 RID: 39383
+		// Token: 0x04009A42 RID: 39490
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropMinDistance = "min_distance";
 
-		// Token: 0x040099D8 RID: 39384
+		// Token: 0x04009A43 RID: 39491
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropMaxDistance = "max_distance";
 
-		// Token: 0x040099D9 RID: 39385
+		// Token: 0x04009A44 RID: 39492
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropPullSound = "pull_sound";
 
-		// Token: 0x040099DA RID: 39386
+		// Token: 0x04009A45 RID: 39493
 		[PublicizedFrom(EAccessModifier.Private)]
 		public List<Entity> entityPullList;
 
-		// Token: 0x040099DB RID: 39387
+		// Token: 0x04009A46 RID: 39494
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int index;
 	}

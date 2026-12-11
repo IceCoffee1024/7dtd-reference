@@ -2,11 +2,11 @@
 using System.Xml.Linq;
 using UnityEngine;
 
-// Token: 0x02000D36 RID: 3382
+// Token: 0x02000D37 RID: 3383
 [PublicizedFrom(EAccessModifier.Internal)]
 public static class TriggerEffectXboxParsers
 {
-	// Token: 0x06006679 RID: 26233 RVA: 0x0028898C File Offset: 0x00286B8C
+	// Token: 0x0600669A RID: 26266 RVA: 0x00289D1C File Offset: 0x00287F1C
 	public static bool ParseStrength(string effectType, XElement elementTriggerEffect, string name, out float strength)
 	{
 		string text;
@@ -29,7 +29,7 @@ public static class TriggerEffectXboxParsers
 		return true;
 	}
 
-	// Token: 0x0600667A RID: 26234 RVA: 0x00288A54 File Offset: 0x00286C54
+	// Token: 0x0600669B RID: 26267 RVA: 0x00289DE4 File Offset: 0x00287FE4
 	public static bool ParseStartEndPosition(string effectType, XElement elementTriggerEffect, string name, out float startPosition, out float endPosition)
 	{
 		string text;
@@ -73,7 +73,7 @@ public static class TriggerEffectXboxParsers
 		return true;
 	}
 
-	// Token: 0x0600667B RID: 26235 RVA: 0x00288C30 File Offset: 0x00286E30
+	// Token: 0x0600669C RID: 26268 RVA: 0x00289FC0 File Offset: 0x002881C0
 	public static bool ParseStartEndStrength(string effectType, XElement elementTriggerEffect, string name, out float startStrength, out float endStrength)
 	{
 		string text;
@@ -117,7 +117,7 @@ public static class TriggerEffectXboxParsers
 		return true;
 	}
 
-	// Token: 0x0600667C RID: 26236 RVA: 0x00288E0C File Offset: 0x0028700C
+	// Token: 0x0600669D RID: 26269 RVA: 0x0028A19C File Offset: 0x0028839C
 	public static bool ParseAmplitude(string effectType, XElement elementTriggerEffect, string name, out float amplitude)
 	{
 		string text;

@@ -5,13 +5,13 @@ using UnityEngine;
 // Token: 0x020000DF RID: 223
 public class DismembermentManager
 {
-	// Token: 0x0600059D RID: 1437 RVA: 0x00028077 File Offset: 0x00026277
+	// Token: 0x0600059C RID: 1436 RVA: 0x00027EBF File Offset: 0x000260BF
 	public static string GetAssetBundlePath(string prefabPath)
 	{
 		return "@:Entities/Zombies/" + prefabPath + ".prefab";
 	}
 
-	// Token: 0x0600059E RID: 1438 RVA: 0x0002808C File Offset: 0x0002628C
+	// Token: 0x0600059D RID: 1437 RVA: 0x00027ED4 File Offset: 0x000260D4
 	public static bool IsDefaultGib(string matName)
 	{
 		for (int i = 0; i < DismembermentManager.DefaultBundleGibs.Length; i++)
@@ -24,8 +24,8 @@ public class DismembermentManager
 		return false;
 	}
 
-	// Token: 0x1700005B RID: 91
-	// (get) Token: 0x0600059F RID: 1439 RVA: 0x000280C0 File Offset: 0x000262C0
+	// Token: 0x1700005A RID: 90
+	// (get) Token: 0x0600059E RID: 1438 RVA: 0x00027F08 File Offset: 0x00026108
 	public Material GibCapsMaterial
 	{
 		get
@@ -48,8 +48,8 @@ public class DismembermentManager
 		}
 	}
 
-	// Token: 0x1700005C RID: 92
-	// (get) Token: 0x060005A0 RID: 1440 RVA: 0x00028150 File Offset: 0x00026350
+	// Token: 0x1700005B RID: 91
+	// (get) Token: 0x0600059F RID: 1439 RVA: 0x00027F98 File Offset: 0x00026198
 	public Material GibCapsRadMaterial
 	{
 		get
@@ -72,7 +72,7 @@ public class DismembermentManager
 		}
 	}
 
-	// Token: 0x060005A1 RID: 1441 RVA: 0x000281DE File Offset: 0x000263DE
+	// Token: 0x060005A0 RID: 1440 RVA: 0x00028026 File Offset: 0x00026226
 	public static Texture GetShaderTexture(Material _mat)
 	{
 		if (_mat.HasTexture("_ZombieColor"))
@@ -86,7 +86,7 @@ public class DismembermentManager
 		return null;
 	}
 
-	// Token: 0x060005A2 RID: 1442 RVA: 0x00028213 File Offset: 0x00026413
+	// Token: 0x060005A1 RID: 1441 RVA: 0x0002805B File Offset: 0x0002625B
 	public static void SetShaderTexture(Material _mat, Texture _altColor)
 	{
 		if (_mat.HasTexture("_ZombieColor"))
@@ -99,8 +99,8 @@ public class DismembermentManager
 		}
 	}
 
-	// Token: 0x1700005D RID: 93
-	// (get) Token: 0x060005A3 RID: 1443 RVA: 0x00028247 File Offset: 0x00026447
+	// Token: 0x1700005C RID: 92
+	// (get) Token: 0x060005A2 RID: 1442 RVA: 0x0002808F File Offset: 0x0002628F
 	public static DismembermentManager Instance
 	{
 		get
@@ -109,7 +109,7 @@ public class DismembermentManager
 		}
 	}
 
-	// Token: 0x060005A5 RID: 1445 RVA: 0x00028261 File Offset: 0x00026461
+	// Token: 0x060005A4 RID: 1444 RVA: 0x000280A9 File Offset: 0x000262A9
 	public static void Init()
 	{
 		DismembermentManager.instance = new DismembermentManager();
@@ -119,7 +119,7 @@ public class DismembermentManager
 		}
 	}
 
-	// Token: 0x060005A6 RID: 1446 RVA: 0x00028280 File Offset: 0x00026480
+	// Token: 0x060005A5 RID: 1445 RVA: 0x000280C8 File Offset: 0x000262C8
 	public static void Cleanup()
 	{
 		if (DismembermentManager.instance != null)
@@ -133,13 +133,13 @@ public class DismembermentManager
 		}
 	}
 
-	// Token: 0x060005A7 RID: 1447 RVA: 0x000282C2 File Offset: 0x000264C2
+	// Token: 0x060005A6 RID: 1446 RVA: 0x0002810A File Offset: 0x0002630A
 	public void AddPart(DismemberedPart part)
 	{
 		this.parts.Add(part);
 	}
 
-	// Token: 0x060005A8 RID: 1448 RVA: 0x000282D0 File Offset: 0x000264D0
+	// Token: 0x060005A7 RID: 1447 RVA: 0x00028118 File Offset: 0x00026318
 	public void Update()
 	{
 		for (int i = 0; i < this.parts.Count; i++)
@@ -163,7 +163,7 @@ public class DismembermentManager
 		}
 	}
 
-	// Token: 0x060005A9 RID: 1449 RVA: 0x00028360 File Offset: 0x00026560
+	// Token: 0x060005A8 RID: 1448 RVA: 0x000281A8 File Offset: 0x000263A8
 	public static float GetImpactForce(ItemClass ic, float strength)
 	{
 		if (ic != null)
@@ -184,7 +184,7 @@ public class DismembermentManager
 		return 1f;
 	}
 
-	// Token: 0x060005AA RID: 1450 RVA: 0x000283D4 File Offset: 0x000265D4
+	// Token: 0x060005A9 RID: 1449 RVA: 0x0002821C File Offset: 0x0002641C
 	public static EnumBodyPartHit GetBodyPartHit(uint bodyDamageFlag)
 	{
 		if (bodyDamageFlag == 1U)
@@ -226,7 +226,7 @@ public class DismembermentManager
 		return EnumBodyPartHit.None;
 	}
 
-	// Token: 0x060005AB RID: 1451 RVA: 0x00028434 File Offset: 0x00026634
+	// Token: 0x060005AA RID: 1450 RVA: 0x0002827C File Offset: 0x0002647C
 	public static EnumBodyPartHit GetBodyPartHit(string _propKey)
 	{
 		if (_propKey.ContainsCaseInsensitive("L_HeadGore"))
@@ -268,7 +268,7 @@ public class DismembermentManager
 		return EnumBodyPartHit.None;
 	}
 
-	// Token: 0x060005AC RID: 1452 RVA: 0x000284D8 File Offset: 0x000266D8
+	// Token: 0x060005AB RID: 1451 RVA: 0x00028320 File Offset: 0x00026520
 	public static string GetDamageTag(EnumDamageTypes _damageType, bool lastHitRanged)
 	{
 		if (_damageType == EnumDamageTypes.Piercing && lastHitRanged)
@@ -289,13 +289,13 @@ public class DismembermentManager
 		return null;
 	}
 
-	// Token: 0x060005AD RID: 1453 RVA: 0x00028528 File Offset: 0x00026728
+	// Token: 0x060005AC RID: 1452 RVA: 0x00028370 File Offset: 0x00026570
 	public static DismemberedPartData DismemberPart(uint bodyDamageFlag, EnumDamageTypes damageType, EntityAlive _entity, bool isBiped, bool useLegacy = false)
 	{
 		return DismembermentManager.dismemberPart(DismembermentManager.GetBodyPartHit(bodyDamageFlag), damageType, _entity, isBiped, useLegacy);
 	}
 
-	// Token: 0x060005AE RID: 1454 RVA: 0x0002853C File Offset: 0x0002673C
+	// Token: 0x060005AD RID: 1453 RVA: 0x00028384 File Offset: 0x00026584
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static DismemberedPartData dismemberPart(EnumBodyPartHit partHit, EnumDamageTypes damageType, EntityAlive _entity, bool isBiped, bool useLegacy = false)
 	{
@@ -381,7 +381,7 @@ public class DismembermentManager
 		return dismemberedPartData;
 	}
 
-	// Token: 0x060005AF RID: 1455 RVA: 0x00028838 File Offset: 0x00026A38
+	// Token: 0x060005AE RID: 1454 RVA: 0x00028680 File Offset: 0x00026880
 	public static void ActivateDetachable(Transform rootT, string targetPart)
 	{
 		Transform transform = rootT;
@@ -398,7 +398,7 @@ public class DismembermentManager
 		}
 	}
 
-	// Token: 0x060005B0 RID: 1456 RVA: 0x00028890 File Offset: 0x00026A90
+	// Token: 0x060005AF RID: 1455 RVA: 0x000286D8 File Offset: 0x000268D8
 	public static DismemberedPartData GetPartData(EntityAlive _entity)
 	{
 		string[] dismemberedPart = DismembermentManager.getDismemberedPart(_entity.bodyDamage.bodyPartHit, true);
@@ -431,7 +431,7 @@ public class DismembermentManager
 		return null;
 	}
 
-	// Token: 0x060005B1 RID: 1457 RVA: 0x0002898D File Offset: 0x00026B8D
+	// Token: 0x060005B0 RID: 1456 RVA: 0x000287D5 File Offset: 0x000269D5
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool hasDismemberedPart(EnumBodyPartHit part, bool isBiped = true)
 	{
@@ -442,7 +442,7 @@ public class DismembermentManager
 		return DismembermentManager.QuadrupedDismemberments.ContainsKey(part);
 	}
 
-	// Token: 0x060005B2 RID: 1458 RVA: 0x000289AC File Offset: 0x00026BAC
+	// Token: 0x060005B1 RID: 1457 RVA: 0x000287F4 File Offset: 0x000269F4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string[] getDismemberedPart(EnumBodyPartHit part, bool isBiped = true)
 	{
@@ -458,7 +458,7 @@ public class DismembermentManager
 		return array;
 	}
 
-	// Token: 0x060005B3 RID: 1459 RVA: 0x000289E0 File Offset: 0x00026BE0
+	// Token: 0x060005B2 RID: 1458 RVA: 0x00028828 File Offset: 0x00026A28
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void readString(string rawString, DismemberedPartData data)
 	{
@@ -668,7 +668,7 @@ public class DismembermentManager
 		}
 	}
 
-	// Token: 0x060005B4 RID: 1460 RVA: 0x00028F70 File Offset: 0x00027170
+	// Token: 0x060005B3 RID: 1459 RVA: 0x00028DB8 File Offset: 0x00026FB8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static DismemberedPartData readRandomPart(string[] prefabs, string[] data, string tag)
 	{
@@ -710,7 +710,7 @@ public class DismembermentManager
 		return null;
 	}
 
-	// Token: 0x060005B5 RID: 1461 RVA: 0x00029064 File Offset: 0x00027264
+	// Token: 0x060005B4 RID: 1460 RVA: 0x00028EAC File Offset: 0x000270AC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static DismemberedPartData readPart(string[] data)
 	{
@@ -741,7 +741,7 @@ public class DismembermentManager
 		return null;
 	}
 
-	// Token: 0x060005B6 RID: 1462 RVA: 0x000290F4 File Offset: 0x000272F4
+	// Token: 0x060005B5 RID: 1461 RVA: 0x00028F3C File Offset: 0x0002713C
 	public static void SpawnParticleEffect(ParticleEffect _pe, int _entityId = -1)
 	{
 		if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -756,7 +756,7 @@ public class DismembermentManager
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendToServer(NetPackageManager.GetPackage<NetPackageParticleEffect>().Setup(_pe, _entityId, false, false), false);
 	}
 
-	// Token: 0x060005B7 RID: 1463 RVA: 0x0002916C File Offset: 0x0002736C
+	// Token: 0x060005B6 RID: 1462 RVA: 0x00028FB4 File Offset: 0x000271B4
 	public static void AddDebugArmObjects(Transform partT, Transform parentT)
 	{
 		if (partT && parentT && partT.name.ContainsCaseInsensitive("arm"))

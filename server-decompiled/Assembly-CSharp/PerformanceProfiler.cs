@@ -7,20 +7,20 @@ using SystemInformation;
 using Unity.Profiling;
 using UnityEngine;
 
-// Token: 0x02001545 RID: 5445
+// Token: 0x0200154A RID: 5450
 public static class PerformanceProfiler
 {
 	// Token: 0x14000108 RID: 264
-	// (add) Token: 0x0600AAAE RID: 43694 RVA: 0x003FB85C File Offset: 0x003F9A5C
-	// (remove) Token: 0x0600AAAF RID: 43695 RVA: 0x003FB890 File Offset: 0x003F9A90
+	// (add) Token: 0x0600AAE7 RID: 43751 RVA: 0x003FE03C File Offset: 0x003FC23C
+	// (remove) Token: 0x0600AAE8 RID: 43752 RVA: 0x003FE070 File Offset: 0x003FC270
 	public static event Action<int, int, PerformanceProfiler.PerformanceMetrics> OnRunComplete;
 
 	// Token: 0x14000109 RID: 265
-	// (add) Token: 0x0600AAB0 RID: 43696 RVA: 0x003FB8C4 File Offset: 0x003F9AC4
-	// (remove) Token: 0x0600AAB1 RID: 43697 RVA: 0x003FB8F8 File Offset: 0x003F9AF8
+	// (add) Token: 0x0600AAE9 RID: 43753 RVA: 0x003FE0A4 File Offset: 0x003FC2A4
+	// (remove) Token: 0x0600AAEA RID: 43754 RVA: 0x003FE0D8 File Offset: 0x003FC2D8
 	public static event Action<PerformanceProfiler.AggregateMetrics> OnSessionComplete;
 
-	// Token: 0x0600AAB2 RID: 43698 RVA: 0x003FB92C File Offset: 0x003F9B2C
+	// Token: 0x0600AAEB RID: 43755 RVA: 0x003FE10C File Offset: 0x003FC30C
 	public static void BeginSession(string directory, int runCount, string prefix = null)
 	{
 		if (PerformanceProfiler.isInSession)
@@ -42,7 +42,7 @@ public static class PerformanceProfiler
 		Debug.Log(string.Format("[PerformanceProfiler] Session '{0}' begun — {1} run(s) planned.", PerformanceProfiler.sessionDirectory, runCount));
 	}
 
-	// Token: 0x0600AAB3 RID: 43699 RVA: 0x003FB9B2 File Offset: 0x003F9BB2
+	// Token: 0x0600AAEC RID: 43756 RVA: 0x003FE192 File Offset: 0x003FC392
 	public static void AbortSession()
 	{
 		if (!PerformanceProfiler.isInSession)
@@ -59,7 +59,7 @@ public static class PerformanceProfiler
 		Debug.Log("[PerformanceProfiler] Session aborted.");
 	}
 
-	// Token: 0x0600AAB4 RID: 43700 RVA: 0x003FB9EC File Offset: 0x003F9BEC
+	// Token: 0x0600AAED RID: 43757 RVA: 0x003FE1CC File Offset: 0x003FC3CC
 	public static void StartCapture(string directory = null, string prefix = null, int targetFps = 30)
 	{
 		if (PerformanceProfiler.isCapturing)
@@ -92,7 +92,7 @@ public static class PerformanceProfiler
 		Debug.Log(string.Format("[PerformanceProfiler] Capture started{0}. Target: {1} FPS.", text, PerformanceProfiler.targetFramerate));
 	}
 
-	// Token: 0x0600AAB5 RID: 43701 RVA: 0x003FBB14 File Offset: 0x003F9D14
+	// Token: 0x0600AAEE RID: 43758 RVA: 0x003FE2F4 File Offset: 0x003FC4F4
 	public static PerformanceProfiler.PerformanceMetrics StopCapture(bool saveOutput = true)
 	{
 		if (!PerformanceProfiler.isCapturing)
@@ -159,31 +159,31 @@ public static class PerformanceProfiler
 		return performanceMetrics;
 	}
 
-	// Token: 0x0600AAB6 RID: 43702 RVA: 0x003FBD2C File Offset: 0x003F9F2C
+	// Token: 0x0600AAEF RID: 43759 RVA: 0x003FE50C File Offset: 0x003FC70C
 	public static IReadOnlyList<PerformanceProfiler.SpikeEvent> GetLastRunSpikeEvents()
 	{
 		return PerformanceProfiler.lastRunSpikeEvents;
 	}
 
-	// Token: 0x0600AAB7 RID: 43703 RVA: 0x003FBD33 File Offset: 0x003F9F33
+	// Token: 0x0600AAF0 RID: 43760 RVA: 0x003FE513 File Offset: 0x003FC713
 	public static bool IsCapturing()
 	{
 		return PerformanceProfiler.isCapturing;
 	}
 
-	// Token: 0x0600AAB8 RID: 43704 RVA: 0x003FBD3A File Offset: 0x003F9F3A
+	// Token: 0x0600AAF1 RID: 43761 RVA: 0x003FE51A File Offset: 0x003FC71A
 	public static int GetCurrentFrameCount()
 	{
 		return PerformanceProfiler.frameTimeData.Count;
 	}
 
-	// Token: 0x0600AAB9 RID: 43705 RVA: 0x003FBD46 File Offset: 0x003F9F46
+	// Token: 0x0600AAF2 RID: 43762 RVA: 0x003FE526 File Offset: 0x003FC726
 	public static float GetLastFrameTime()
 	{
 		return PerformanceProfiler.lastFrameTime;
 	}
 
-	// Token: 0x0600AABA RID: 43706 RVA: 0x003FBD50 File Offset: 0x003F9F50
+	// Token: 0x0600AAF3 RID: 43763 RVA: 0x003FE530 File Offset: 0x003FC730
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void FinalizeSession()
 	{
@@ -203,7 +203,7 @@ public static class PerformanceProfiler
 		Debug.Log("[PerformanceProfiler] Session '" + PerformanceProfiler.sessionDirectory + "' complete.");
 	}
 
-	// Token: 0x0600AABB RID: 43707 RVA: 0x003FBDEC File Offset: 0x003F9FEC
+	// Token: 0x0600AAF4 RID: 43764 RVA: 0x003FE5CC File Offset: 0x003FC7CC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void CaptureFrameTime()
 	{
@@ -249,7 +249,7 @@ public static class PerformanceProfiler
 		PerformanceProfiler.lastFrameTime = num;
 	}
 
-	// Token: 0x0600AABC RID: 43708 RVA: 0x003FBF94 File Offset: 0x003FA194
+	// Token: 0x0600AAF5 RID: 43765 RVA: 0x003FE774 File Offset: 0x003FC974
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float[] CalculateRollingBaseline()
 	{
@@ -274,7 +274,7 @@ public static class PerformanceProfiler
 		return array;
 	}
 
-	// Token: 0x0600AABD RID: 43709 RVA: 0x003FC03C File Offset: 0x003FA23C
+	// Token: 0x0600AAF6 RID: 43766 RVA: 0x003FE81C File Offset: 0x003FCA1C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<PerformanceProfiler.SpikeEvent> ExtractSpikeEvents(float[] baseline)
 	{
@@ -351,7 +351,7 @@ public static class PerformanceProfiler
 		return list2;
 	}
 
-	// Token: 0x0600AABE RID: 43710 RVA: 0x003FC2F0 File Offset: 0x003FA4F0
+	// Token: 0x0600AAF7 RID: 43767 RVA: 0x003FEAD0 File Offset: 0x003FCCD0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<int> DetectGcCollections()
 	{
@@ -366,7 +366,7 @@ public static class PerformanceProfiler
 		return list;
 	}
 
-	// Token: 0x0600AABF RID: 43711 RVA: 0x003FC34C File Offset: 0x003FA54C
+	// Token: 0x0600AAF8 RID: 43768 RVA: 0x003FEB2C File Offset: 0x003FCD2C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static PerformanceProfiler.PerformanceMetrics CalculateMetrics(float captureDuration)
 	{
@@ -475,7 +475,7 @@ public static class PerformanceProfiler
 		return CS$<>8__locals1.m;
 	}
 
-	// Token: 0x0600AAC0 RID: 43712 RVA: 0x003FC8B4 File Offset: 0x003FAAB4
+	// Token: 0x0600AAF9 RID: 43769 RVA: 0x003FF094 File Offset: 0x003FD294
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static PerformanceProfiler.AggregateMetrics CalculateAggregateMetrics(List<PerformanceProfiler.PerformanceMetrics> runs)
 	{
@@ -509,7 +509,7 @@ public static class PerformanceProfiler
 		return agg;
 	}
 
-	// Token: 0x0600AAC1 RID: 43713 RVA: 0x003FCC84 File Offset: 0x003FAE84
+	// Token: 0x0600AAFA RID: 43770 RVA: 0x003FF464 File Offset: 0x003FD664
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float GetPercentile(List<float> sorted, float percentile)
 	{
@@ -531,7 +531,7 @@ public static class PerformanceProfiler
 		return sorted[num2] * (1f - num3) + sorted[num2 + 1] * num3;
 	}
 
-	// Token: 0x0600AAC2 RID: 43714 RVA: 0x003FCCF8 File Offset: 0x003FAEF8
+	// Token: 0x0600AAFB RID: 43771 RVA: 0x003FF4D8 File Offset: 0x003FD6D8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string BuildBasePath(string directory)
 	{
@@ -544,7 +544,7 @@ public static class PerformanceProfiler
 		return text;
 	}
 
-	// Token: 0x0600AAC3 RID: 43715 RVA: 0x003FCD30 File Offset: 0x003FAF30
+	// Token: 0x0600AAFC RID: 43772 RVA: 0x003FF510 File Offset: 0x003FD710
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool TryCreateProfilerRecorder()
 	{
@@ -567,7 +567,7 @@ public static class PerformanceProfiler
 		return false;
 	}
 
-	// Token: 0x0600AAC4 RID: 43716 RVA: 0x003FCDCC File Offset: 0x003FAFCC
+	// Token: 0x0600AAFD RID: 43773 RVA: 0x003FF5AC File Offset: 0x003FD7AC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void SaveRawData(string filepath)
 	{
@@ -598,7 +598,7 @@ public static class PerformanceProfiler
 		}
 	}
 
-	// Token: 0x0600AAC5 RID: 43717 RVA: 0x003FCFBC File Offset: 0x003FB1BC
+	// Token: 0x0600AAFE RID: 43774 RVA: 0x003FF79C File Offset: 0x003FD99C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void SaveSpikeEvents(string filepath, List<PerformanceProfiler.SpikeEvent> spikes)
 	{
@@ -626,7 +626,7 @@ public static class PerformanceProfiler
 		}
 	}
 
-	// Token: 0x0600AAC6 RID: 43718 RVA: 0x003FD0D8 File Offset: 0x003FB2D8
+	// Token: 0x0600AAFF RID: 43775 RVA: 0x003FF8B8 File Offset: 0x003FDAB8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void SaveMemorySnapshot(string filepath)
 	{
@@ -653,7 +653,7 @@ public static class PerformanceProfiler
 		}
 	}
 
-	// Token: 0x0600AAC7 RID: 43719 RVA: 0x003FD18C File Offset: 0x003FB38C
+	// Token: 0x0600AB00 RID: 43776 RVA: 0x003FF96C File Offset: 0x003FDB6C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void SaveAnalysis(string filepath, PerformanceProfiler.PerformanceMetrics m)
 	{
@@ -702,7 +702,7 @@ public static class PerformanceProfiler
 		}
 	}
 
-	// Token: 0x0600AAC8 RID: 43720 RVA: 0x003FD55C File Offset: 0x003FB75C
+	// Token: 0x0600AB01 RID: 43777 RVA: 0x003FFD3C File Offset: 0x003FDF3C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void SaveAggregateAnalysis(string filepath, PerformanceProfiler.AggregateMetrics agg)
 	{
@@ -739,7 +739,7 @@ public static class PerformanceProfiler
 		}
 	}
 
-	// Token: 0x0600AAC9 RID: 43721 RVA: 0x003FD7F4 File Offset: 0x003FB9F4
+	// Token: 0x0600AB02 RID: 43778 RVA: 0x003FFFD4 File Offset: 0x003FE1D4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void LogSummary(PerformanceProfiler.PerformanceMetrics m)
 	{
@@ -768,7 +768,7 @@ public static class PerformanceProfiler
 		Debug.Log(stringBuilder.ToString());
 	}
 
-	// Token: 0x0600AACA RID: 43722 RVA: 0x003FDA50 File Offset: 0x003FBC50
+	// Token: 0x0600AB03 RID: 43779 RVA: 0x00400230 File Offset: 0x003FE430
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void LogAggregateSummary(PerformanceProfiler.AggregateMetrics agg)
 	{
@@ -785,337 +785,337 @@ public static class PerformanceProfiler
 		Debug.Log(stringBuilder.ToString());
 	}
 
-	// Token: 0x04007E70 RID: 32368
+	// Token: 0x04007E94 RID: 32404
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int SpikeBaselineHalfWindow = 30;
 
-	// Token: 0x04007E71 RID: 32369
+	// Token: 0x04007E95 RID: 32405
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float SpikeThresholdMultiplier = 2f;
 
-	// Token: 0x04007E72 RID: 32370
+	// Token: 0x04007E96 RID: 32406
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int SpikeMergeGapFrames = 3;
 
-	// Token: 0x04007E73 RID: 32371
+	// Token: 0x04007E97 RID: 32407
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float GcAttributionHeapDropMB = 0.5f;
 
-	// Token: 0x04007E74 RID: 32372
+	// Token: 0x04007E98 RID: 32408
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int GcAttributionWindowFrames = 1;
 
-	// Token: 0x04007E77 RID: 32375
+	// Token: 0x04007E9B RID: 32411
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool isCapturing = false;
 
-	// Token: 0x04007E78 RID: 32376
+	// Token: 0x04007E9C RID: 32412
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string profilePrefix = null;
 
-	// Token: 0x04007E79 RID: 32377
+	// Token: 0x04007E9D RID: 32413
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<float> frameTimeData = new List<float>();
 
-	// Token: 0x04007E7A RID: 32378
+	// Token: 0x04007E9E RID: 32414
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<PerformanceProfiler.FrameInfo> frameExtraData = new List<PerformanceProfiler.FrameInfo>();
 
-	// Token: 0x04007E7B RID: 32379
+	// Token: 0x04007E9F RID: 32415
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static ProfilerRecorder frameTimeRecorder;
 
-	// Token: 0x04007E7C RID: 32380
+	// Token: 0x04007EA0 RID: 32416
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static DateTime captureStartTime;
 
-	// Token: 0x04007E7D RID: 32381
+	// Token: 0x04007EA1 RID: 32417
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int targetFramerate = 30;
 
-	// Token: 0x04007E7E RID: 32382
+	// Token: 0x04007EA2 RID: 32418
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float lastFrameTime = 0f;
 
-	// Token: 0x04007E7F RID: 32383
+	// Token: 0x04007EA3 RID: 32419
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static PerformanceProfiler.FrameTimeCapture captureComponent;
 
-	// Token: 0x04007E80 RID: 32384
+	// Token: 0x04007EA4 RID: 32420
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string captureDirectory;
 
-	// Token: 0x04007E81 RID: 32385
+	// Token: 0x04007EA5 RID: 32421
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static ProfilingMetricCapture memoryProfiler;
 
-	// Token: 0x04007E82 RID: 32386
+	// Token: 0x04007EA6 RID: 32422
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string memorySnapshotStart;
 
-	// Token: 0x04007E83 RID: 32387
+	// Token: 0x04007EA7 RID: 32423
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<PerformanceProfiler.SpikeEvent> lastRunSpikeEvents = new List<PerformanceProfiler.SpikeEvent>();
 
-	// Token: 0x04007E84 RID: 32388
+	// Token: 0x04007EA8 RID: 32424
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool isInSession = false;
 
-	// Token: 0x04007E85 RID: 32389
+	// Token: 0x04007EA9 RID: 32425
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int sessionRunTarget = 0;
 
-	// Token: 0x04007E86 RID: 32390
+	// Token: 0x04007EAA RID: 32426
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int sessionRunsCompleted = 0;
 
-	// Token: 0x04007E87 RID: 32391
+	// Token: 0x04007EAB RID: 32427
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<PerformanceProfiler.PerformanceMetrics> sessionRunMetrics = new List<PerformanceProfiler.PerformanceMetrics>();
 
-	// Token: 0x04007E88 RID: 32392
+	// Token: 0x04007EAC RID: 32428
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string sessionDirectory = null;
 
-	// Token: 0x04007E89 RID: 32393
+	// Token: 0x04007EAD RID: 32429
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string sessionPrefix = null;
 
-	// Token: 0x04007E8A RID: 32394
+	// Token: 0x04007EAE RID: 32430
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static long lastSystemTextureMemory = 0L;
 
-	// Token: 0x02001546 RID: 5446
+	// Token: 0x0200154B RID: 5451
 	public struct FrameInfo
 	{
-		// Token: 0x04007E8B RID: 32395
+		// Token: 0x04007EAF RID: 32431
 		public long systemTextureMemory;
 
-		// Token: 0x04007E8C RID: 32396
+		// Token: 0x04007EB0 RID: 32432
 		public long systemTextureMemoryDelta;
 
-		// Token: 0x04007E8D RID: 32397
+		// Token: 0x04007EB1 RID: 32433
 		public float texStreamCurrentMB;
 
-		// Token: 0x04007E8E RID: 32398
+		// Token: 0x04007EB2 RID: 32434
 		public float texStreamTargetMB;
 
-		// Token: 0x04007E8F RID: 32399
+		// Token: 0x04007EB3 RID: 32435
 		public float texStreamDesiredMB;
 
-		// Token: 0x04007E90 RID: 32400
+		// Token: 0x04007EB4 RID: 32436
 		public float texStreamBudgetMB;
 
-		// Token: 0x04007E91 RID: 32401
+		// Token: 0x04007EB5 RID: 32437
 		public float gcHeapMemoryMB;
 
-		// Token: 0x04007E92 RID: 32402
+		// Token: 0x04007EB6 RID: 32438
 		public float rssMemoryMB;
 
-		// Token: 0x04007E93 RID: 32403
+		// Token: 0x04007EB7 RID: 32439
 		public int chunkCount;
 
-		// Token: 0x04007E94 RID: 32404
+		// Token: 0x04007EB8 RID: 32440
 		public int displayedChunkObjects;
 
-		// Token: 0x04007E95 RID: 32405
+		// Token: 0x04007EB9 RID: 32441
 		public int enemyCount;
 
-		// Token: 0x04007E96 RID: 32406
+		// Token: 0x04007EBA RID: 32442
 		public int entityCount;
 
-		// Token: 0x04007E97 RID: 32407
+		// Token: 0x04007EBB RID: 32443
 		public int entityInstanceCount;
 
-		// Token: 0x04007E98 RID: 32408
+		// Token: 0x04007EBC RID: 32444
 		public int itemCount;
 
-		// Token: 0x04007E99 RID: 32409
+		// Token: 0x04007EBD RID: 32445
 		public float timeSinceLevelLoadMin;
 	}
 
-	// Token: 0x02001547 RID: 5447
+	// Token: 0x0200154C RID: 5452
 	public struct SpikeEvent
 	{
-		// Token: 0x04007E9A RID: 32410
+		// Token: 0x04007EBE RID: 32446
 		public int startFrame;
 
-		// Token: 0x04007E9B RID: 32411
+		// Token: 0x04007EBF RID: 32447
 		public int durationFrames;
 
-		// Token: 0x04007E9C RID: 32412
+		// Token: 0x04007EC0 RID: 32448
 		public float totalDurationMs;
 
-		// Token: 0x04007E9D RID: 32413
+		// Token: 0x04007EC1 RID: 32449
 		public float peakFrameTimeMs;
 
-		// Token: 0x04007E9E RID: 32414
+		// Token: 0x04007EC2 RID: 32450
 		public float baselineFrameTimeMs;
 
-		// Token: 0x04007E9F RID: 32415
+		// Token: 0x04007EC3 RID: 32451
 		public float peakMultiple;
 
-		// Token: 0x04007EA0 RID: 32416
+		// Token: 0x04007EC4 RID: 32452
 		public bool isGcAttributed;
 
-		// Token: 0x04007EA1 RID: 32417
+		// Token: 0x04007EC5 RID: 32453
 		public float gcHeapDropMB;
 	}
 
-	// Token: 0x02001548 RID: 5448
+	// Token: 0x0200154D RID: 5453
 	public struct PerformanceMetrics
 	{
-		// Token: 0x04007EA2 RID: 32418
+		// Token: 0x04007EC6 RID: 32454
 		public float averageFrameTime;
 
-		// Token: 0x04007EA3 RID: 32419
+		// Token: 0x04007EC7 RID: 32455
 		public float averageFPS;
 
-		// Token: 0x04007EA4 RID: 32420
+		// Token: 0x04007EC8 RID: 32456
 		public float onePercentLow;
 
-		// Token: 0x04007EA5 RID: 32421
+		// Token: 0x04007EC9 RID: 32457
 		public float pointOnePercentLow;
 
-		// Token: 0x04007EA6 RID: 32422
+		// Token: 0x04007ECA RID: 32458
 		public float fivePercentLow;
 
-		// Token: 0x04007EA7 RID: 32423
+		// Token: 0x04007ECB RID: 32459
 		public float maxFrameTime;
 
-		// Token: 0x04007EA8 RID: 32424
+		// Token: 0x04007ECC RID: 32460
 		public float minFrameTime;
 
-		// Token: 0x04007EA9 RID: 32425
+		// Token: 0x04007ECD RID: 32461
 		public float standardDeviation;
 
-		// Token: 0x04007EAA RID: 32426
+		// Token: 0x04007ECE RID: 32462
 		public float coefficientOfVariation;
 
-		// Token: 0x04007EAB RID: 32427
+		// Token: 0x04007ECF RID: 32463
 		public int framePacingViolations20;
 
-		// Token: 0x04007EAC RID: 32428
+		// Token: 0x04007ED0 RID: 32464
 		public int framePacingViolations50;
 
-		// Token: 0x04007EAD RID: 32429
+		// Token: 0x04007ED1 RID: 32465
 		public float framePacingViolationPercent20;
 
-		// Token: 0x04007EAE RID: 32430
+		// Token: 0x04007ED2 RID: 32466
 		public float framePacingViolationPercent50;
 
-		// Token: 0x04007EAF RID: 32431
+		// Token: 0x04007ED3 RID: 32467
 		public int maxConsecutiveBadFrames;
 
-		// Token: 0x04007EB0 RID: 32432
+		// Token: 0x04007ED4 RID: 32468
 		public int spikeEventCount;
 
-		// Token: 0x04007EB1 RID: 32433
+		// Token: 0x04007ED5 RID: 32469
 		public int gcAttributedSpikeCount;
 
-		// Token: 0x04007EB2 RID: 32434
+		// Token: 0x04007ED6 RID: 32470
 		public int nonGcAttributedSpikeCount;
 
-		// Token: 0x04007EB3 RID: 32435
+		// Token: 0x04007ED7 RID: 32471
 		public float gcAttributedSpikePercent;
 
-		// Token: 0x04007EB4 RID: 32436
+		// Token: 0x04007ED8 RID: 32472
 		public float meanSpikeDurationMs;
 
-		// Token: 0x04007EB5 RID: 32437
+		// Token: 0x04007ED9 RID: 32473
 		public float maxSpikeDurationMs;
 
-		// Token: 0x04007EB6 RID: 32438
+		// Token: 0x04007EDA RID: 32474
 		public float meanTimeBetweenSpikesSec;
 
-		// Token: 0x04007EB7 RID: 32439
+		// Token: 0x04007EDB RID: 32475
 		public float meanGcSpikeMs;
 
-		// Token: 0x04007EB8 RID: 32440
+		// Token: 0x04007EDC RID: 32476
 		public float meanNonGcSpikeMs;
 
-		// Token: 0x04007EB9 RID: 32441
+		// Token: 0x04007EDD RID: 32477
 		public int estimatedGcCollectionCount;
 
-		// Token: 0x04007EBA RID: 32442
+		// Token: 0x04007EDE RID: 32478
 		public float meanGcIntervalSec;
 
-		// Token: 0x04007EBB RID: 32443
+		// Token: 0x04007EDF RID: 32479
 		public int totalFramesCaptured;
 
-		// Token: 0x04007EBC RID: 32444
+		// Token: 0x04007EE0 RID: 32480
 		public float captureDurationSeconds;
 	}
 
-	// Token: 0x02001549 RID: 5449
+	// Token: 0x0200154E RID: 5454
 	public struct AggregateMetrics
 	{
-		// Token: 0x04007EBD RID: 32445
+		// Token: 0x04007EE1 RID: 32481
 		public int runCount;
 
-		// Token: 0x04007EBE RID: 32446
+		// Token: 0x04007EE2 RID: 32482
 		public float meanAverageFrameTime;
 
-		// Token: 0x04007EBF RID: 32447
+		// Token: 0x04007EE3 RID: 32483
 		public float meanAverageFPS;
 
-		// Token: 0x04007EC0 RID: 32448
+		// Token: 0x04007EE4 RID: 32484
 		public float stdDevAverageFPS;
 
-		// Token: 0x04007EC1 RID: 32449
+		// Token: 0x04007EE5 RID: 32485
 		public float meanOnePercentLow;
 
-		// Token: 0x04007EC2 RID: 32450
+		// Token: 0x04007EE6 RID: 32486
 		public float stdDevOnePercentLow;
 
-		// Token: 0x04007EC3 RID: 32451
+		// Token: 0x04007EE7 RID: 32487
 		public float meanPointOnePercentLow;
 
-		// Token: 0x04007EC4 RID: 32452
+		// Token: 0x04007EE8 RID: 32488
 		public float meanFivePercentLow;
 
-		// Token: 0x04007EC5 RID: 32453
+		// Token: 0x04007EE9 RID: 32489
 		public float meanFramePacingViolationPercent20;
 
-		// Token: 0x04007EC6 RID: 32454
+		// Token: 0x04007EEA RID: 32490
 		public float meanFramePacingViolationPercent50;
 
-		// Token: 0x04007EC7 RID: 32455
+		// Token: 0x04007EEB RID: 32491
 		public float meanMaxConsecutiveBadFrames;
 
-		// Token: 0x04007EC8 RID: 32456
+		// Token: 0x04007EEC RID: 32492
 		public float meanSpikeEventCount;
 
-		// Token: 0x04007EC9 RID: 32457
+		// Token: 0x04007EED RID: 32493
 		public float meanGcAttributedSpikePercent;
 
-		// Token: 0x04007ECA RID: 32458
+		// Token: 0x04007EEE RID: 32494
 		public float meanTimeBetweenSpikesSec;
 
-		// Token: 0x04007ECB RID: 32459
+		// Token: 0x04007EEF RID: 32495
 		public float meanEstimatedGcCollectionCount;
 
-		// Token: 0x04007ECC RID: 32460
+		// Token: 0x04007EF0 RID: 32496
 		public float meanGcIntervalSec;
 
-		// Token: 0x04007ECD RID: 32461
+		// Token: 0x04007EF1 RID: 32497
 		public float bestRunAverageFPS;
 
-		// Token: 0x04007ECE RID: 32462
+		// Token: 0x04007EF2 RID: 32498
 		public float worstRunAverageFPS;
 
-		// Token: 0x04007ECF RID: 32463
+		// Token: 0x04007EF3 RID: 32499
 		public int totalFramesCaptured;
 
-		// Token: 0x04007ED0 RID: 32464
+		// Token: 0x04007EF4 RID: 32500
 		public float totalCaptureDurationSeconds;
 	}
 
-	// Token: 0x0200154A RID: 5450
+	// Token: 0x0200154F RID: 5455
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class FrameTimeCapture : MonoBehaviour
 	{
-		// Token: 0x0600AACC RID: 43724 RVA: 0x003FDC24 File Offset: 0x003FBE24
+		// Token: 0x0600AB05 RID: 43781 RVA: 0x00400404 File Offset: 0x003FE604
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void LateUpdate()
 		{
@@ -1135,7 +1135,7 @@ public static class PerformanceProfiler
 			PerformanceProfiler.CaptureFrameTime();
 		}
 
-		// Token: 0x04007ED1 RID: 32465
+		// Token: 0x04007EF5 RID: 32501
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public int lateUpdatesSeen;

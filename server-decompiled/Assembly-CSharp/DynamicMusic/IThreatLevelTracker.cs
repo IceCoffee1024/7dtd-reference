@@ -2,14 +2,14 @@
 
 namespace DynamicMusic
 {
-	// Token: 0x02001AE4 RID: 6884
+	// Token: 0x02001AF6 RID: 6902
 	public interface IThreatLevelTracker : ICleanable
 	{
-		// Token: 0x17001A15 RID: 6677
-		// (get) Token: 0x0600CF71 RID: 53105
+		// Token: 0x17001A2B RID: 6699
+		// (get) Token: 0x0600CFE1 RID: 53217
 		IThreatLevel ThreatLevel { get; }
 
-		// Token: 0x0600CF72 RID: 53106
+		// Token: 0x0600CFE2 RID: 53218
 		void Update(EntityPlayerLocal _player);
 	}
 }

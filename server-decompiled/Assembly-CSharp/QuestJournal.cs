@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
 
-// Token: 0x020009FB RID: 2555
+// Token: 0x020009FD RID: 2557
 public class QuestJournal
 {
-	// Token: 0x1700082C RID: 2092
-	// (get) Token: 0x06004B57 RID: 19287 RVA: 0x001D61CC File Offset: 0x001D43CC
-	// (set) Token: 0x06004B58 RID: 19288 RVA: 0x001D61D4 File Offset: 0x001D43D4
+	// Token: 0x1700082B RID: 2091
+	// (get) Token: 0x06004B79 RID: 19321 RVA: 0x001D6D14 File Offset: 0x001D4F14
+	// (set) Token: 0x06004B7A RID: 19322 RVA: 0x001D6D1C File Offset: 0x001D4F1C
 	public Quest TrackedQuest
 	{
 		get
@@ -40,7 +40,7 @@ public class QuestJournal
 		}
 	}
 
-	// Token: 0x06004B59 RID: 19289 RVA: 0x001D62A0 File Offset: 0x001D44A0
+	// Token: 0x06004B7B RID: 19323 RVA: 0x001D6DE8 File Offset: 0x001D4FE8
 	public void AddTraderPOI(Vector2 pos, int factionID)
 	{
 		if (!this.TraderPOIs.Contains(pos))
@@ -57,13 +57,13 @@ public class QuestJournal
 		}
 	}
 
-	// Token: 0x06004B5A RID: 19290 RVA: 0x001D630C File Offset: 0x001D450C
+	// Token: 0x06004B7C RID: 19324 RVA: 0x001D6E54 File Offset: 0x001D5054
 	public bool HasTraderPOI(Vector2 pos)
 	{
 		return this.TraderPOIs.Contains(pos);
 	}
 
-	// Token: 0x06004B5B RID: 19291 RVA: 0x001D631A File Offset: 0x001D451A
+	// Token: 0x06004B7D RID: 19325 RVA: 0x001D6E62 File Offset: 0x001D5062
 	public List<Vector2> GetTraderList(int factionID)
 	{
 		if (this.TradersByFaction.ContainsKey(factionID))
@@ -73,7 +73,7 @@ public class QuestJournal
 		return null;
 	}
 
-	// Token: 0x06004B5C RID: 19292 RVA: 0x001D6338 File Offset: 0x001D4538
+	// Token: 0x06004B7E RID: 19326 RVA: 0x001D6E80 File Offset: 0x001D5080
 	public Quest GetSharedQuest(int questCode)
 	{
 		for (int i = 0; i < this.quests.Count; i++)
@@ -86,7 +86,7 @@ public class QuestJournal
 		return null;
 	}
 
-	// Token: 0x06004B5D RID: 19293 RVA: 0x001D6394 File Offset: 0x001D4594
+	// Token: 0x06004B7F RID: 19327 RVA: 0x001D6EDC File Offset: 0x001D50DC
 	public void RemoveSharedQuestByOwner(int questCode)
 	{
 		for (int i = 0; i < this.quests.Count; i++)
@@ -101,7 +101,7 @@ public class QuestJournal
 		}
 	}
 
-	// Token: 0x06004B5E RID: 19294 RVA: 0x001D6430 File Offset: 0x001D4630
+	// Token: 0x06004B80 RID: 19328 RVA: 0x001D6F78 File Offset: 0x001D5178
 	public void RemoveSharedQuestForOwner(int entityID)
 	{
 		for (int i = 0; i < this.quests.Count; i++)
@@ -115,7 +115,7 @@ public class QuestJournal
 		}
 	}
 
-	// Token: 0x06004B5F RID: 19295 RVA: 0x001D64CC File Offset: 0x001D46CC
+	// Token: 0x06004B81 RID: 19329 RVA: 0x001D7014 File Offset: 0x001D5214
 	public void FailAllSharedQuests()
 	{
 		for (int i = 0; i < this.quests.Count; i++)
@@ -127,7 +127,7 @@ public class QuestJournal
 		}
 	}
 
-	// Token: 0x06004B60 RID: 19296 RVA: 0x001D6554 File Offset: 0x001D4754
+	// Token: 0x06004B82 RID: 19330 RVA: 0x001D709C File Offset: 0x001D529C
 	public void FailAllActivatedQuests()
 	{
 		for (int i = 0; i < this.quests.Count; i++)
@@ -139,7 +139,7 @@ public class QuestJournal
 		}
 	}
 
-	// Token: 0x06004B61 RID: 19297 RVA: 0x001D65DC File Offset: 0x001D47DC
+	// Token: 0x06004B83 RID: 19331 RVA: 0x001D7124 File Offset: 0x001D5324
 	public List<Vector2> GetUsedPOIs(Vector2 traderPOI, int tier)
 	{
 		QuestTraderData traderData = this.GetTraderData(traderPOI);
@@ -150,7 +150,7 @@ public class QuestJournal
 		return null;
 	}
 
-	// Token: 0x06004B62 RID: 19298 RVA: 0x001D6600 File Offset: 0x001D4800
+	// Token: 0x06004B84 RID: 19332 RVA: 0x001D7148 File Offset: 0x001D5348
 	public void RemoveAllSharedQuests()
 	{
 		for (int i = this.quests.Count - 1; i >= 0; i--)
@@ -178,7 +178,7 @@ public class QuestJournal
 		this.OwnerPlayer.TriggerSharedQuestRemovedEvent(null);
 	}
 
-	// Token: 0x06004B63 RID: 19299 RVA: 0x001D678C File Offset: 0x001D498C
+	// Token: 0x06004B85 RID: 19333 RVA: 0x001D72D4 File Offset: 0x001D54D4
 	public void RemovePlayerFromSharedWiths(EntityPlayer player)
 	{
 		for (int i = 0; i < this.quests.Count; i++)
@@ -187,7 +187,7 @@ public class QuestJournal
 		}
 	}
 
-	// Token: 0x06004B64 RID: 19300 RVA: 0x001D67C4 File Offset: 0x001D49C4
+	// Token: 0x06004B86 RID: 19334 RVA: 0x001D730C File Offset: 0x001D550C
 	public Quest FindSharedQuest(int questCode)
 	{
 		for (int i = 0; i < this.quests.Count; i++)
@@ -200,7 +200,7 @@ public class QuestJournal
 		return null;
 	}
 
-	// Token: 0x06004B65 RID: 19301 RVA: 0x001D680C File Offset: 0x001D4A0C
+	// Token: 0x06004B87 RID: 19335 RVA: 0x001D7354 File Offset: 0x001D5554
 	public Quest FindQuest(string questName, int questFaction = -1)
 	{
 		for (int i = 0; i < this.quests.Count; i++)
@@ -213,7 +213,7 @@ public class QuestJournal
 		return null;
 	}
 
-	// Token: 0x06004B66 RID: 19302 RVA: 0x001D6870 File Offset: 0x001D4A70
+	// Token: 0x06004B88 RID: 19336 RVA: 0x001D73B8 File Offset: 0x001D55B8
 	public bool FindCompletedQuest(string questName, int questFaction = -1)
 	{
 		for (int i = 0; i < this.quests.Count; i++)
@@ -227,7 +227,7 @@ public class QuestJournal
 		return false;
 	}
 
-	// Token: 0x06004B67 RID: 19303 RVA: 0x001D68C8 File Offset: 0x001D4AC8
+	// Token: 0x06004B89 RID: 19337 RVA: 0x001D7410 File Offset: 0x001D5610
 	public Quest FindNonSharedQuest(string questName)
 	{
 		for (int i = 0; i < this.quests.Count; i++)
@@ -240,7 +240,7 @@ public class QuestJournal
 		return null;
 	}
 
-	// Token: 0x06004B68 RID: 19304 RVA: 0x001D6928 File Offset: 0x001D4B28
+	// Token: 0x06004B8A RID: 19338 RVA: 0x001D7470 File Offset: 0x001D5670
 	public Quest FindNonSharedQuest(int questCode)
 	{
 		for (int i = 0; i < this.quests.Count; i++)
@@ -253,7 +253,7 @@ public class QuestJournal
 		return null;
 	}
 
-	// Token: 0x06004B69 RID: 19305 RVA: 0x001D6984 File Offset: 0x001D4B84
+	// Token: 0x06004B8B RID: 19339 RVA: 0x001D74CC File Offset: 0x001D56CC
 	public Quest FindLatestNonSharedQuest(string questName)
 	{
 		Quest quest = null;
@@ -267,7 +267,7 @@ public class QuestJournal
 		return quest;
 	}
 
-	// Token: 0x06004B6A RID: 19306 RVA: 0x001D6A14 File Offset: 0x001D4C14
+	// Token: 0x06004B8C RID: 19340 RVA: 0x001D755C File Offset: 0x001D575C
 	public Quest FindActiveQuest()
 	{
 		for (int i = 0; i < this.quests.Count; i++)
@@ -280,7 +280,7 @@ public class QuestJournal
 		return null;
 	}
 
-	// Token: 0x06004B6B RID: 19307 RVA: 0x001D6A70 File Offset: 0x001D4C70
+	// Token: 0x06004B8D RID: 19341 RVA: 0x001D75B8 File Offset: 0x001D57B8
 	public bool QuestIsActive(Quest quest)
 	{
 		bool flag = false;
@@ -296,7 +296,7 @@ public class QuestJournal
 		return flag;
 	}
 
-	// Token: 0x06004B6C RID: 19308 RVA: 0x001D6AC0 File Offset: 0x001D4CC0
+	// Token: 0x06004B8E RID: 19342 RVA: 0x001D7608 File Offset: 0x001D5808
 	public Quest FindActiveQuest(int questCode)
 	{
 		for (int i = 0; i < this.quests.Count; i++)
@@ -309,7 +309,7 @@ public class QuestJournal
 		return null;
 	}
 
-	// Token: 0x06004B6D RID: 19309 RVA: 0x001D6B30 File Offset: 0x001D4D30
+	// Token: 0x06004B8F RID: 19343 RVA: 0x001D7678 File Offset: 0x001D5878
 	public Quest FindActiveQuest(string questName, int questFaction = -1)
 	{
 		for (int i = 0; i < this.quests.Count; i++)
@@ -322,7 +322,7 @@ public class QuestJournal
 		return null;
 	}
 
-	// Token: 0x06004B6E RID: 19310 RVA: 0x001D6BBC File Offset: 0x001D4DBC
+	// Token: 0x06004B90 RID: 19344 RVA: 0x001D7704 File Offset: 0x001D5904
 	public Quest FindActiveOrCompleteQuest(string questName, int questFaction = -1)
 	{
 		for (int i = 0; i < this.quests.Count; i++)
@@ -335,7 +335,7 @@ public class QuestJournal
 		return null;
 	}
 
-	// Token: 0x06004B6F RID: 19311 RVA: 0x001D6C48 File Offset: 0x001D4E48
+	// Token: 0x06004B91 RID: 19345 RVA: 0x001D7790 File Offset: 0x001D5990
 	public Quest FindActiveQuestByGiver(int questGiverID)
 	{
 		for (int i = 0; i < this.quests.Count; i++)
@@ -348,7 +348,7 @@ public class QuestJournal
 		return null;
 	}
 
-	// Token: 0x06004B70 RID: 19312 RVA: 0x001D6CB8 File Offset: 0x001D4EB8
+	// Token: 0x06004B92 RID: 19346 RVA: 0x001D7800 File Offset: 0x001D5A00
 	public Quest FindActiveQuestByGiver(int questGiverID, string questType)
 	{
 		for (int i = 0; i < this.quests.Count; i++)
@@ -361,7 +361,7 @@ public class QuestJournal
 		return null;
 	}
 
-	// Token: 0x06004B71 RID: 19313 RVA: 0x001D6D5C File Offset: 0x001D4F5C
+	// Token: 0x06004B93 RID: 19347 RVA: 0x001D78A4 File Offset: 0x001D5AA4
 	public Quest FindReadyForTurnInQuestByGiver(int questGiverID)
 	{
 		for (int i = 0; i < this.quests.Count; i++)
@@ -374,7 +374,7 @@ public class QuestJournal
 		return null;
 	}
 
-	// Token: 0x06004B72 RID: 19314 RVA: 0x001D6DDC File Offset: 0x001D4FDC
+	// Token: 0x06004B94 RID: 19348 RVA: 0x001D7924 File Offset: 0x001D5B24
 	public bool HasActiveQuestByQuestCode(int questCode)
 	{
 		for (int i = 0; i < this.quests.Count; i++)
@@ -387,7 +387,7 @@ public class QuestJournal
 		return false;
 	}
 
-	// Token: 0x06004B73 RID: 19315 RVA: 0x001D6E2C File Offset: 0x001D502C
+	// Token: 0x06004B95 RID: 19349 RVA: 0x001D7974 File Offset: 0x001D5B74
 	public void AddQuest(Quest q, Quest.QuestSource questSource, bool notify = true)
 	{
 		q.OwnerJournal = this;
@@ -403,7 +403,7 @@ public class QuestJournal
 		}
 	}
 
-	// Token: 0x06004B74 RID: 19316 RVA: 0x001D6EF0 File Offset: 0x001D50F0
+	// Token: 0x06004B96 RID: 19350 RVA: 0x001D7A38 File Offset: 0x001D5C38
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public void RefreshTracked()
 	{
@@ -417,7 +417,7 @@ public class QuestJournal
 		}
 	}
 
-	// Token: 0x06004B75 RID: 19317 RVA: 0x001D6F3C File Offset: 0x001D513C
+	// Token: 0x06004B97 RID: 19351 RVA: 0x001D7A84 File Offset: 0x001D5C84
 	public void CompleteQuest(Quest q)
 	{
 		q.CurrentState = Quest.QuestState.Completed;
@@ -442,7 +442,7 @@ public class QuestJournal
 		GameManager.Instance.persistentPlayers.GetPlayerDataFromEntityID(this.OwnerPlayer.entityId).RemovePositionsForQuest(q.QuestCode);
 	}
 
-	// Token: 0x06004B76 RID: 19318 RVA: 0x001D7078 File Offset: 0x001D5278
+	// Token: 0x06004B98 RID: 19352 RVA: 0x001D7BC0 File Offset: 0x001D5DC0
 	public int AddTraderData(Vector2 pos)
 	{
 		for (int i = 0; i < this.TraderData.Count; i++)
@@ -459,21 +459,21 @@ public class QuestJournal
 		return this.TraderData.Count - 1;
 	}
 
-	// Token: 0x06004B77 RID: 19319 RVA: 0x001D70DC File Offset: 0x001D52DC
+	// Token: 0x06004B99 RID: 19353 RVA: 0x001D7C24 File Offset: 0x001D5E24
 	public void AddPOIToTraderData(int tier, Vector3 questGiver, Vector3 poiPosition)
 	{
 		int num = this.AddTraderData(new Vector2(questGiver.x, questGiver.z));
 		this.TraderData[num].AddPOI(tier, new Vector2(poiPosition.x, poiPosition.z));
 	}
 
-	// Token: 0x06004B78 RID: 19320 RVA: 0x001D7124 File Offset: 0x001D5324
+	// Token: 0x06004B9A RID: 19354 RVA: 0x001D7C6C File Offset: 0x001D5E6C
 	public void AddPOIToTraderData(int tier, Vector2 questGiver, Vector2 poiPosition)
 	{
 		int num = this.AddTraderData(questGiver);
 		this.TraderData[num].AddPOI(tier, poiPosition);
 	}
 
-	// Token: 0x06004B79 RID: 19321 RVA: 0x001D714C File Offset: 0x001D534C
+	// Token: 0x06004B9B RID: 19355 RVA: 0x001D7C94 File Offset: 0x001D5E94
 	public void ClearTraderDataTier(int tier, Vector2 questGiver)
 	{
 		QuestTraderData traderData = this.GetTraderData(questGiver);
@@ -483,7 +483,7 @@ public class QuestJournal
 		}
 	}
 
-	// Token: 0x06004B7A RID: 19322 RVA: 0x001D716C File Offset: 0x001D536C
+	// Token: 0x06004B9C RID: 19356 RVA: 0x001D7CB4 File Offset: 0x001D5EB4
 	public QuestTraderData GetTraderData(Vector2 questGiver)
 	{
 		for (int i = 0; i < this.TraderData.Count; i++)
@@ -496,7 +496,7 @@ public class QuestJournal
 		return null;
 	}
 
-	// Token: 0x06004B7B RID: 19323 RVA: 0x001D71B8 File Offset: 0x001D53B8
+	// Token: 0x06004B9D RID: 19357 RVA: 0x001D7D00 File Offset: 0x001D5F00
 	public void Clear()
 	{
 		this.TrackedQuest = null;
@@ -510,7 +510,7 @@ public class QuestJournal
 		this.TraderPOIs.Clear();
 	}
 
-	// Token: 0x06004B7C RID: 19324 RVA: 0x001D7218 File Offset: 0x001D5418
+	// Token: 0x06004B9E RID: 19358 RVA: 0x001D7D60 File Offset: 0x001D5F60
 	public void FailedQuest(Quest q)
 	{
 		q.CurrentState = Quest.QuestState.Failed;
@@ -519,7 +519,7 @@ public class QuestJournal
 		GameManager.Instance.persistentPlayers.GetPlayerDataFromEntityID(this.OwnerPlayer.entityId).RemovePositionsForQuest(q.QuestCode);
 	}
 
-	// Token: 0x06004B7D RID: 19325 RVA: 0x001D7274 File Offset: 0x001D5474
+	// Token: 0x06004B9F RID: 19359 RVA: 0x001D7DBC File Offset: 0x001D5FBC
 	public void RemoveQuest(Quest q)
 	{
 		if (this.FindActiveQuest(q.QuestCode) != null)
@@ -543,7 +543,7 @@ public class QuestJournal
 		}
 	}
 
-	// Token: 0x06004B7E RID: 19326 RVA: 0x001D7378 File Offset: 0x001D5578
+	// Token: 0x06004BA0 RID: 19360 RVA: 0x001D7EC0 File Offset: 0x001D60C0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandlePartyRemoveQuest(Quest q)
 	{
@@ -570,7 +570,7 @@ public class QuestJournal
 		}
 	}
 
-	// Token: 0x06004B7F RID: 19327 RVA: 0x001D748C File Offset: 0x001D568C
+	// Token: 0x06004BA1 RID: 19361 RVA: 0x001D7FD4 File Offset: 0x001D61D4
 	public void ForceRemoveAllQuests()
 	{
 		for (int i = this.quests.Count - 1; i >= 0; i--)
@@ -579,7 +579,7 @@ public class QuestJournal
 		}
 	}
 
-	// Token: 0x06004B80 RID: 19328 RVA: 0x001D74C4 File Offset: 0x001D56C4
+	// Token: 0x06004BA2 RID: 19362 RVA: 0x001D800C File Offset: 0x001D620C
 	public void ForceRemoveQuest(Quest quest)
 	{
 		this.quests.Remove(quest);
@@ -588,7 +588,7 @@ public class QuestJournal
 		GameManager.Instance.persistentPlayers.GetPlayerDataFromEntityID(this.OwnerPlayer.entityId).RemovePositionsForQuest(quest.QuestCode);
 	}
 
-	// Token: 0x06004B81 RID: 19329 RVA: 0x001D7518 File Offset: 0x001D5718
+	// Token: 0x06004BA3 RID: 19363 RVA: 0x001D8060 File Offset: 0x001D6260
 	public void ForceRemoveQuest(string questID)
 	{
 		for (int i = 0; i < this.quests.Count; i++)
@@ -605,13 +605,13 @@ public class QuestJournal
 		}
 	}
 
-	// Token: 0x06004B82 RID: 19330 RVA: 0x001D75A6 File Offset: 0x001D57A6
+	// Token: 0x06004BA4 RID: 19364 RVA: 0x001D80EE File Offset: 0x001D62EE
 	public void RefreshQuest(Quest q)
 	{
 		this.OwnerPlayer.TriggerQuestChangedEvent(q);
 	}
 
-	// Token: 0x06004B83 RID: 19331 RVA: 0x001D75B4 File Offset: 0x001D57B4
+	// Token: 0x06004BA5 RID: 19365 RVA: 0x001D80FC File Offset: 0x001D62FC
 	public void UnHookQuests()
 	{
 		for (int i = 0; i < this.quests.Count; i++)
@@ -620,7 +620,7 @@ public class QuestJournal
 		}
 	}
 
-	// Token: 0x06004B84 RID: 19332 RVA: 0x001D75E8 File Offset: 0x001D57E8
+	// Token: 0x06004BA6 RID: 19366 RVA: 0x001D8130 File Offset: 0x001D6330
 	public void Read(PooledBinaryReader _br)
 	{
 		this.quests.Clear();
@@ -715,7 +715,7 @@ public class QuestJournal
 		}
 	}
 
-	// Token: 0x06004B85 RID: 19333 RVA: 0x001D783C File Offset: 0x001D5A3C
+	// Token: 0x06004BA7 RID: 19367 RVA: 0x001D8384 File Offset: 0x001D6584
 	public void AddQuestFactionPoint(byte id, int difficultyTier)
 	{
 		if (difficultyTier == 0)
@@ -732,7 +732,7 @@ public class QuestJournal
 		questFactionPoints[id] += difficultyTier;
 	}
 
-	// Token: 0x06004B86 RID: 19334 RVA: 0x001D7890 File Offset: 0x001D5A90
+	// Token: 0x06004BA8 RID: 19368 RVA: 0x001D83D8 File Offset: 0x001D65D8
 	public int GetQuestFactionPoints(byte id)
 	{
 		if (this.QuestFactionPoints.ContainsKey(id))
@@ -742,7 +742,7 @@ public class QuestJournal
 		return 0;
 	}
 
-	// Token: 0x06004B87 RID: 19335 RVA: 0x001D78B0 File Offset: 0x001D5AB0
+	// Token: 0x06004BA9 RID: 19369 RVA: 0x001D83F8 File Offset: 0x001D65F8
 	public int GetQuestFactionMax(byte id, int tier)
 	{
 		int num = 0;
@@ -753,7 +753,7 @@ public class QuestJournal
 		return num;
 	}
 
-	// Token: 0x06004B88 RID: 19336 RVA: 0x001D78D8 File Offset: 0x001D5AD8
+	// Token: 0x06004BAA RID: 19370 RVA: 0x001D8420 File Offset: 0x001D6620
 	public void ResetAddToProgression()
 	{
 		int num = 0;
@@ -769,7 +769,7 @@ public class QuestJournal
 		this.CanAddProgression = questsPerDay == -1 || num < questsPerDay;
 	}
 
-	// Token: 0x06004B89 RID: 19337 RVA: 0x001D793C File Offset: 0x001D5B3C
+	// Token: 0x06004BAB RID: 19371 RVA: 0x001D8484 File Offset: 0x001D6684
 	public void HandleQuestCompleteToday(Quest q)
 	{
 		int num = 0;
@@ -793,11 +793,11 @@ public class QuestJournal
 		this.ResetAddToProgression();
 		if (!this.CanAddProgression)
 		{
-			this.OwnerPlayer.Buffs.AddBuff("buffShowQuestLimitReached", -1, true, false, -1f);
+			this.OwnerPlayer.Buffs.AddBuff("buffShowQuestLimitReached", -1, true, false, -1f, null);
 		}
 	}
 
-	// Token: 0x06004B8A RID: 19338 RVA: 0x001D79D4 File Offset: 0x001D5BD4
+	// Token: 0x06004BAC RID: 19372 RVA: 0x001D851C File Offset: 0x001D671C
 	public int GetCurrentFactionTier(byte id, int offset = 0, bool allowExtraTierOverMax = false)
 	{
 		int num = this.GetQuestFactionPoints(id) + offset;
@@ -818,7 +818,7 @@ public class QuestJournal
 		return 1;
 	}
 
-	// Token: 0x06004B8B RID: 19339 RVA: 0x001D7A30 File Offset: 0x001D5C30
+	// Token: 0x06004BAD RID: 19373 RVA: 0x001D8578 File Offset: 0x001D6778
 	public void Write(PooledBinaryWriter _bw)
 	{
 		_bw.Write(5);
@@ -854,7 +854,7 @@ public class QuestJournal
 		}
 	}
 
-	// Token: 0x06004B8C RID: 19340 RVA: 0x001D7BA8 File Offset: 0x001D5DA8
+	// Token: 0x06004BAE RID: 19374 RVA: 0x001D86F0 File Offset: 0x001D68F0
 	public QuestJournal Clone()
 	{
 		QuestJournal questJournal = new QuestJournal();
@@ -886,7 +886,7 @@ public class QuestJournal
 		return questJournal;
 	}
 
-	// Token: 0x06004B8D RID: 19341 RVA: 0x001D7D44 File Offset: 0x001D5F44
+	// Token: 0x06004BAF RID: 19375 RVA: 0x001D888C File Offset: 0x001D6A8C
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public void StartQuests()
 	{
@@ -915,7 +915,7 @@ public class QuestJournal
 		}
 	}
 
-	// Token: 0x06004B8E RID: 19342 RVA: 0x001D7E5C File Offset: 0x001D605C
+	// Token: 0x06004BB0 RID: 19376 RVA: 0x001D89A4 File Offset: 0x001D6BA4
 	public bool AddSharedQuestEntry(NetPackageSharedQuest.SharedQuestData sqd)
 	{
 		for (int i = 0; i < this.sharedQuestEntries.Count; i++)
@@ -966,7 +966,7 @@ public class QuestJournal
 		return true;
 	}
 
-	// Token: 0x06004B8F RID: 19343 RVA: 0x001D8105 File Offset: 0x001D6305
+	// Token: 0x06004BB1 RID: 19377 RVA: 0x001D8C4D File Offset: 0x001D6E4D
 	public void RemoveSharedQuestEntry(SharedQuestEntry entry)
 	{
 		if (this.sharedQuestEntries.Contains(entry))
@@ -977,7 +977,7 @@ public class QuestJournal
 		}
 	}
 
-	// Token: 0x06004B90 RID: 19344 RVA: 0x001D813C File Offset: 0x001D633C
+	// Token: 0x06004BB2 RID: 19378 RVA: 0x001D8C84 File Offset: 0x001D6E84
 	public void RemoveSharedQuestEntry(int questCode)
 	{
 		for (int i = this.sharedQuestEntries.Count - 1; i >= 0; i--)
@@ -992,7 +992,7 @@ public class QuestJournal
 		}
 	}
 
-	// Token: 0x06004B91 RID: 19345 RVA: 0x001D81AC File Offset: 0x001D63AC
+	// Token: 0x06004BB3 RID: 19379 RVA: 0x001D8CF4 File Offset: 0x001D6EF4
 	public void RemoveSharedQuestEntryByOwner(int entityID)
 	{
 		for (int i = this.sharedQuestEntries.Count - 1; i >= 0; i--)
@@ -1007,7 +1007,7 @@ public class QuestJournal
 		}
 	}
 
-	// Token: 0x06004B92 RID: 19346 RVA: 0x001D821C File Offset: 0x001D641C
+	// Token: 0x06004BB4 RID: 19380 RVA: 0x001D8D64 File Offset: 0x001D6F64
 	public void ClearSharedQuestMarkers()
 	{
 		for (int i = 0; i < this.sharedQuestEntries.Count; i++)
@@ -1016,7 +1016,7 @@ public class QuestJournal
 		}
 	}
 
-	// Token: 0x06004B93 RID: 19347 RVA: 0x001D8258 File Offset: 0x001D6458
+	// Token: 0x06004BB5 RID: 19381 RVA: 0x001D8DA0 File Offset: 0x001D6FA0
 	public Quest GetNextCompletedQuest(Quest lastQuest, int entityId)
 	{
 		for (int i = 0; i < this.quests.Count; i++)
@@ -1040,7 +1040,7 @@ public class QuestJournal
 		return null;
 	}
 
-	// Token: 0x06004B94 RID: 19348 RVA: 0x001D82CC File Offset: 0x001D64CC
+	// Token: 0x06004BB6 RID: 19382 RVA: 0x001D8E14 File Offset: 0x001D7014
 	public void SetActivePositionData(Quest.PositionDataTypes dataType, Vector3i position)
 	{
 		for (int i = 0; i < this.quests.Count; i++)
@@ -1052,7 +1052,7 @@ public class QuestJournal
 		}
 	}
 
-	// Token: 0x06004B95 RID: 19349 RVA: 0x001D8328 File Offset: 0x001D6528
+	// Token: 0x06004BB7 RID: 19383 RVA: 0x001D8E70 File Offset: 0x001D7070
 	public void HandleRestorePowerReceived(Vector3 prefabPos, List<Vector3i> activateList)
 	{
 		int num = 0;
@@ -1062,7 +1062,7 @@ public class QuestJournal
 		}
 	}
 
-	// Token: 0x06004B96 RID: 19350 RVA: 0x001D8388 File Offset: 0x001D6588
+	// Token: 0x06004BB8 RID: 19384 RVA: 0x001D8ED0 File Offset: 0x001D70D0
 	public void HandleRallyMarkerActivation(int questCode, Vector3 prefabPos, bool rallyMarkerActivated, QuestEventManager.POILockoutReasonTypes lockoutReason, ulong extraData = 0UL)
 	{
 		int num = 0;
@@ -1072,7 +1072,7 @@ public class QuestJournal
 		}
 	}
 
-	// Token: 0x06004B97 RID: 19351 RVA: 0x001D83EC File Offset: 0x001D65EC
+	// Token: 0x06004BB9 RID: 19385 RVA: 0x001D8F34 File Offset: 0x001D7134
 	public bool CheckRallyMarkerActivation()
 	{
 		bool flag = false;
@@ -1096,7 +1096,7 @@ public class QuestJournal
 		return !flag2 || flag;
 	}
 
-	// Token: 0x06004B98 RID: 19352 RVA: 0x001D848C File Offset: 0x001D668C
+	// Token: 0x06004BBA RID: 19386 RVA: 0x001D8FD4 File Offset: 0x001D71D4
 	public Quest HasQuestAtRallyPosition(Vector3 rallyPos, bool mustBeHost = true)
 	{
 		for (int i = 0; i < this.quests.Count; i++)
@@ -1111,7 +1111,7 @@ public class QuestJournal
 		return null;
 	}
 
-	// Token: 0x06004B99 RID: 19353 RVA: 0x001D8504 File Offset: 0x001D6704
+	// Token: 0x06004BBB RID: 19387 RVA: 0x001D904C File Offset: 0x001D724C
 	public void RefreshRallyMarkerPositions()
 	{
 		for (int i = 0; i < this.quests.Count; i++)
@@ -1124,7 +1124,7 @@ public class QuestJournal
 		}
 	}
 
-	// Token: 0x06004B9A RID: 19354 RVA: 0x001D854C File Offset: 0x001D674C
+	// Token: 0x06004BBC RID: 19388 RVA: 0x001D9094 File Offset: 0x001D7294
 	public bool HasCraftingQuest()
 	{
 		for (int i = 0; i < this.quests.Count; i++)
@@ -1138,7 +1138,7 @@ public class QuestJournal
 		return false;
 	}
 
-	// Token: 0x06004B9B RID: 19355 RVA: 0x001D859C File Offset: 0x001D679C
+	// Token: 0x06004BBD RID: 19389 RVA: 0x001D90E4 File Offset: 0x001D72E4
 	public List<string> GetQuestRecipes()
 	{
 		this.questRecipeList.Clear();
@@ -1159,7 +1159,7 @@ public class QuestJournal
 		return this.questRecipeList;
 	}
 
-	// Token: 0x06004B9C RID: 19356 RVA: 0x001D867C File Offset: 0x001D687C
+	// Token: 0x06004BBE RID: 19390 RVA: 0x001D91C4 File Offset: 0x001D73C4
 	public T GetObjectiveForQuest<T>(int _questCode) where T : BaseObjective
 	{
 		Quest quest = this.FindActiveQuest(_questCode);
@@ -1176,7 +1176,7 @@ public class QuestJournal
 		return default(T);
 	}
 
-	// Token: 0x06004B9D RID: 19357 RVA: 0x001D86F8 File Offset: 0x001D68F8
+	// Token: 0x06004BBF RID: 19391 RVA: 0x001D9240 File Offset: 0x001D7440
 	public int GetRewardedSkillPoints()
 	{
 		int num = 0;
@@ -1198,7 +1198,7 @@ public class QuestJournal
 		return num;
 	}
 
-	// Token: 0x06004B9E RID: 19358 RVA: 0x001D8780 File Offset: 0x001D6980
+	// Token: 0x06004BC0 RID: 19392 RVA: 0x001D92C8 File Offset: 0x001D74C8
 	public void Update(int worldDay)
 	{
 		if (this.previousDay != worldDay)
@@ -1210,62 +1210,62 @@ public class QuestJournal
 				this.OwnerPlayer.Buffs.RemoveBuff("buffShowQuestLimitReached", -1, true);
 				return;
 			}
-			this.OwnerPlayer.Buffs.AddBuff("buffShowQuestLimitReached", -1, true, false, -1f);
+			this.OwnerPlayer.Buffs.AddBuff("buffShowQuestLimitReached", -1, true, false, -1f, null);
 		}
 	}
 
-	// Token: 0x04003BA7 RID: 15271
+	// Token: 0x04003BBA RID: 15290
 	public EntityPlayerLocal OwnerPlayer;
 
-	// Token: 0x04003BA8 RID: 15272
+	// Token: 0x04003BBB RID: 15291
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cCurrentSaveVersion = 5;
 
-	// Token: 0x04003BA9 RID: 15273
+	// Token: 0x04003BBC RID: 15292
 	public List<Quest> quests = new List<Quest>();
 
-	// Token: 0x04003BAA RID: 15274
+	// Token: 0x04003BBD RID: 15293
 	public List<SharedQuestEntry> sharedQuestEntries = new List<SharedQuestEntry>();
 
-	// Token: 0x04003BAB RID: 15275
+	// Token: 0x04003BBE RID: 15294
 	public List<Vector2> TraderPOIs = new List<Vector2>();
 
-	// Token: 0x04003BAC RID: 15276
+	// Token: 0x04003BBF RID: 15295
 	public List<QuestTraderData> TraderData = new List<QuestTraderData>();
 
-	// Token: 0x04003BAD RID: 15277
+	// Token: 0x04003BC0 RID: 15296
 	public Dictionary<int, List<Vector2>> TradersByFaction = new Dictionary<int, List<Vector2>>();
 
-	// Token: 0x04003BAE RID: 15278
+	// Token: 0x04003BC1 RID: 15297
 	public static bool IntroQuestEnabled = true;
 
-	// Token: 0x04003BAF RID: 15279
+	// Token: 0x04003BC2 RID: 15298
 	public static bool BuriedQuestsEnabled = true;
 
-	// Token: 0x04003BB0 RID: 15280
+	// Token: 0x04003BC3 RID: 15299
 	public static bool POIQuestsEnabled = true;
 
-	// Token: 0x04003BB1 RID: 15281
+	// Token: 0x04003BC4 RID: 15300
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Quest trackedQuest;
 
-	// Token: 0x04003BB2 RID: 15282
+	// Token: 0x04003BC5 RID: 15301
 	public Quest ActiveQuest;
 
-	// Token: 0x04003BB3 RID: 15283
+	// Token: 0x04003BC6 RID: 15302
 	public Dictionary<byte, int> QuestFactionPoints = new Dictionary<byte, int>();
 
-	// Token: 0x04003BB4 RID: 15284
+	// Token: 0x04003BC7 RID: 15303
 	public int GlobalFactionPoints;
 
-	// Token: 0x04003BB5 RID: 15285
+	// Token: 0x04003BC8 RID: 15304
 	public bool CanAddProgression;
 
-	// Token: 0x04003BB6 RID: 15286
+	// Token: 0x04003BC9 RID: 15305
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<string> questRecipeList = new List<string>();
 
-	// Token: 0x04003BB7 RID: 15287
+	// Token: 0x04003BCA RID: 15306
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int previousDay = -1;
 }

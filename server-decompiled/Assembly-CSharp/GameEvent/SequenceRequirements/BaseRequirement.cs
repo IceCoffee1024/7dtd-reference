@@ -3,29 +3,29 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceRequirements
 {
-	// Token: 0x02001980 RID: 6528
+	// Token: 0x02001992 RID: 6546
 	[Preserve]
 	public class BaseRequirement
 	{
-		// Token: 0x0600C921 RID: 51489 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600C991 RID: 51601 RVA: 0x000027FC File Offset: 0x000009FC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual void OnInit()
 		{
 		}
 
-		// Token: 0x0600C922 RID: 51490 RVA: 0x00498792 File Offset: 0x00496992
+		// Token: 0x0600C992 RID: 51602 RVA: 0x0049BA6E File Offset: 0x00499C6E
 		public void Init()
 		{
 			this.OnInit();
 		}
 
-		// Token: 0x0600C923 RID: 51491 RVA: 0x00020119 File Offset: 0x0001E319
+		// Token: 0x0600C993 RID: 51603 RVA: 0x0001FF61 File Offset: 0x0001E161
 		public virtual bool CanPerform(Entity target)
 		{
 			return true;
 		}
 
-		// Token: 0x0600C924 RID: 51492 RVA: 0x0049879C File Offset: 0x0049699C
+		// Token: 0x0600C994 RID: 51604 RVA: 0x0049BA78 File Offset: 0x00499C78
 		public virtual void ParseProperties(DynamicProperties properties)
 		{
 			this.Properties = properties;
@@ -36,7 +36,7 @@ namespace GameEvent.SequenceRequirements
 			}
 		}
 
-		// Token: 0x0600C925 RID: 51493 RVA: 0x004987EC File Offset: 0x004969EC
+		// Token: 0x0600C995 RID: 51605 RVA: 0x0049BAC8 File Offset: 0x00499CC8
 		public virtual BaseRequirement Clone()
 		{
 			BaseRequirement baseRequirement = this.CloneChildSettings();
@@ -48,23 +48,23 @@ namespace GameEvent.SequenceRequirements
 			return baseRequirement;
 		}
 
-		// Token: 0x0600C926 RID: 51494 RVA: 0x000200DA File Offset: 0x0001E2DA
+		// Token: 0x0600C996 RID: 51606 RVA: 0x0001FF22 File Offset: 0x0001E122
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public virtual BaseRequirement CloneChildSettings()
 		{
 			return null;
 		}
 
-		// Token: 0x04009778 RID: 38776
+		// Token: 0x040097E3 RID: 38883
 		public DynamicProperties Properties;
 
-		// Token: 0x04009779 RID: 38777
+		// Token: 0x040097E4 RID: 38884
 		public GameEventActionSequence Owner;
 
-		// Token: 0x0400977A RID: 38778
+		// Token: 0x040097E5 RID: 38885
 		public bool Invert;
 
-		// Token: 0x0400977B RID: 38779
+		// Token: 0x040097E6 RID: 38886
 		public static string PropInvert = "invert";
 	}
 }

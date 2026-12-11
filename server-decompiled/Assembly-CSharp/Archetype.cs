@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using UniLinq;
 
-// Token: 0x02000A58 RID: 2648
+// Token: 0x02000A5A RID: 2650
 public class Archetype
 {
-	// Token: 0x170008A4 RID: 2212
-	// (get) Token: 0x06004F6A RID: 20330 RVA: 0x001E453B File Offset: 0x001E273B
-	// (set) Token: 0x06004F6B RID: 20331 RVA: 0x001E4550 File Offset: 0x001E2750
+	// Token: 0x170008A3 RID: 2211
+	// (get) Token: 0x06004F8C RID: 20364 RVA: 0x001E50C3 File Offset: 0x001E32C3
+	// (set) Token: 0x06004F8D RID: 20365 RVA: 0x001E50D8 File Offset: 0x001E32D8
 	public string Sex
 	{
 		get
@@ -24,8 +24,8 @@ public class Archetype
 		}
 	}
 
-	// Token: 0x170008A5 RID: 2213
-	// (get) Token: 0x06004F6C RID: 20332 RVA: 0x001E4568 File Offset: 0x001E2768
+	// Token: 0x170008A4 RID: 2212
+	// (get) Token: 0x06004F8E RID: 20366 RVA: 0x001E50F0 File Offset: 0x001E32F0
 	public bool ShowInList
 	{
 		get
@@ -34,7 +34,7 @@ public class Archetype
 		}
 	}
 
-	// Token: 0x06004F6D RID: 20333 RVA: 0x001E4590 File Offset: 0x001E2790
+	// Token: 0x06004F8F RID: 20367 RVA: 0x001E5118 File Offset: 0x001E3318
 	public Archetype(string _name, bool _isMale, bool _canCustomize)
 	{
 		this.Name = _name;
@@ -42,13 +42,13 @@ public class Archetype
 		this.CanCustomize = _canCustomize;
 	}
 
-	// Token: 0x06004F6E RID: 20334 RVA: 0x001E45FA File Offset: 0x001E27FA
+	// Token: 0x06004F90 RID: 20368 RVA: 0x001E5182 File Offset: 0x001E3382
 	public static void InitializeStatics()
 	{
 		Archetype.s_Archetypes = new CaseInsensitiveStringDictionary<Archetype>();
 	}
 
-	// Token: 0x06004F6F RID: 20335 RVA: 0x001E4608 File Offset: 0x001E2808
+	// Token: 0x06004F91 RID: 20369 RVA: 0x001E5190 File Offset: 0x001E3390
 	public static void SetArchetype(Archetype archetype)
 	{
 		if (Archetype.s_Archetypes == null)
@@ -67,7 +67,7 @@ public class Archetype
 		}
 	}
 
-	// Token: 0x06004F70 RID: 20336 RVA: 0x001E466B File Offset: 0x001E286B
+	// Token: 0x06004F92 RID: 20370 RVA: 0x001E51F3 File Offset: 0x001E33F3
 	public static Archetype GetArchetype(string name)
 	{
 		if (Archetype.s_Archetypes == null)
@@ -81,7 +81,7 @@ public class Archetype
 		return Archetype.s_Archetypes[name];
 	}
 
-	// Token: 0x06004F71 RID: 20337 RVA: 0x001E4690 File Offset: 0x001E2890
+	// Token: 0x06004F93 RID: 20371 RVA: 0x001E5218 File Offset: 0x001E3418
 	public void AddEquipmentSlot(SDCSUtils.SlotData slotData)
 	{
 		if (this.Equipment == null)
@@ -91,7 +91,7 @@ public class Archetype
 		this.Equipment.Add(slotData);
 	}
 
-	// Token: 0x06004F72 RID: 20338 RVA: 0x001E46B4 File Offset: 0x001E28B4
+	// Token: 0x06004F94 RID: 20372 RVA: 0x001E523C File Offset: 0x001E343C
 	public Archetype Clone()
 	{
 		return new Archetype(this.Name, this.IsMale, this.CanCustomize)
@@ -109,48 +109,48 @@ public class Archetype
 		};
 	}
 
-	// Token: 0x06004F73 RID: 20339 RVA: 0x001E4750 File Offset: 0x001E2950
+	// Token: 0x06004F95 RID: 20373 RVA: 0x001E52D8 File Offset: 0x001E34D8
 	public static void SaveArchetypesToFile()
 	{
 		SDCSArchetypesFromXml.Save("archetypes", Archetype.s_Archetypes.Values.ToList<Archetype>());
 	}
 
-	// Token: 0x04003D4A RID: 15690
+	// Token: 0x04003D5D RID: 15709
 	public static Dictionary<string, Archetype> s_Archetypes;
 
-	// Token: 0x04003D4B RID: 15691
+	// Token: 0x04003D5E RID: 15710
 	public string Name;
 
-	// Token: 0x04003D4C RID: 15692
+	// Token: 0x04003D5F RID: 15711
 	public string Race;
 
-	// Token: 0x04003D4D RID: 15693
+	// Token: 0x04003D60 RID: 15712
 	public int Variant;
 
-	// Token: 0x04003D4E RID: 15694
+	// Token: 0x04003D61 RID: 15713
 	public string Hair = "";
 
-	// Token: 0x04003D4F RID: 15695
+	// Token: 0x04003D62 RID: 15714
 	public string HairColor = "";
 
-	// Token: 0x04003D50 RID: 15696
+	// Token: 0x04003D63 RID: 15715
 	public string MustacheName = "";
 
-	// Token: 0x04003D51 RID: 15697
+	// Token: 0x04003D64 RID: 15716
 	public string ChopsName = "";
 
-	// Token: 0x04003D52 RID: 15698
+	// Token: 0x04003D65 RID: 15717
 	public string BeardName = "";
 
-	// Token: 0x04003D53 RID: 15699
+	// Token: 0x04003D66 RID: 15718
 	public string EyeColorName = "Blue01";
 
-	// Token: 0x04003D54 RID: 15700
+	// Token: 0x04003D67 RID: 15719
 	public bool IsMale;
 
-	// Token: 0x04003D55 RID: 15701
+	// Token: 0x04003D68 RID: 15720
 	public bool CanCustomize;
 
-	// Token: 0x04003D56 RID: 15702
+	// Token: 0x04003D69 RID: 15721
 	public List<SDCSUtils.SlotData> Equipment;
 }

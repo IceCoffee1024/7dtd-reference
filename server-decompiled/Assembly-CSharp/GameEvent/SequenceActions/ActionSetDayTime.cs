@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A11 RID: 6673
+	// Token: 0x02001A23 RID: 6691
 	[Preserve]
 	public class ActionSetDayTime : BaseAction
 	{
-		// Token: 0x0600CBCD RID: 52173 RVA: 0x004A6D98 File Offset: 0x004A4F98
+		// Token: 0x0600CC3D RID: 52285 RVA: 0x004AA0D0 File Offset: 0x004A82D0
 		public override BaseAction.ActionCompleteStates OnPerformAction()
 		{
 			World world = GameManager.Instance.World;
@@ -20,7 +20,7 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CBCE RID: 52174 RVA: 0x004A6E0D File Offset: 0x004A500D
+		// Token: 0x0600CC3E RID: 52286 RVA: 0x004AA145 File Offset: 0x004A8345
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -29,7 +29,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseInt(ActionSetDayTime.PropMinutes, ref this.minutes);
 		}
 
-		// Token: 0x0600CBCF RID: 52175 RVA: 0x004A6E49 File Offset: 0x004A5049
+		// Token: 0x0600CC3F RID: 52287 RVA: 0x004AA181 File Offset: 0x004A8381
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -41,25 +41,25 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009A5C RID: 39516
+		// Token: 0x04009AC7 RID: 39623
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public int day = -1;
 
-		// Token: 0x04009A5D RID: 39517
+		// Token: 0x04009AC8 RID: 39624
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public int hours = -1;
 
-		// Token: 0x04009A5E RID: 39518
+		// Token: 0x04009AC9 RID: 39625
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public int minutes = -1;
 
-		// Token: 0x04009A5F RID: 39519
+		// Token: 0x04009ACA RID: 39626
 		public static string PropDay = "day";
 
-		// Token: 0x04009A60 RID: 39520
+		// Token: 0x04009ACB RID: 39627
 		public static string PropHours = "hours";
 
-		// Token: 0x04009A61 RID: 39521
+		// Token: 0x04009ACC RID: 39628
 		public static string PropMinutes = "minutes";
 	}
 }

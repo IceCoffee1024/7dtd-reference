@@ -4,16 +4,16 @@ using UnityEngine;
 
 namespace WorldGenerationEngineFinal
 {
-	// Token: 0x02001758 RID: 5976
+	// Token: 0x02001768 RID: 5992
 	public class HighwayPlanner
 	{
-		// Token: 0x0600B9D8 RID: 47576 RVA: 0x004487B9 File Offset: 0x004469B9
+		// Token: 0x0600BA3E RID: 47678 RVA: 0x0044B841 File Offset: 0x00449A41
 		public HighwayPlanner(WorldBuilder _worldBuilder)
 		{
 			this.worldBuilder = _worldBuilder;
 		}
 
-		// Token: 0x0600B9D9 RID: 47577 RVA: 0x004487D4 File Offset: 0x004469D4
+		// Token: 0x0600BA3F RID: 47679 RVA: 0x0044B85C File Offset: 0x00449A5C
 		public void Plan(DynamicProperties thisWorldProperties, int worldSeed)
 		{
 			this.worldBuilder.SetTaskMessage(this.worldBuilder.messageHighways);
@@ -39,7 +39,7 @@ namespace WorldGenerationEngineFinal
 			Log.Out(string.Format("HighwayPlanner Plan in {0}, r={1:x}", (float)microStopwatch.ElapsedMilliseconds * 0.001f, Rand.Instance.PeekSample()));
 		}
 
-		// Token: 0x0600B9DA RID: 47578 RVA: 0x004488F8 File Offset: 0x00446AF8
+		// Token: 0x0600BA40 RID: 47680 RVA: 0x0044B980 File Offset: 0x00449B80
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void CleanupHighwayConnections(List<Township> _townships)
 		{
@@ -116,7 +116,7 @@ namespace WorldGenerationEngineFinal
 			Log.Out(string.Format("HighwayPlanner cleanupHighwayConnections in {0}, r={1:x}", (float)microStopwatch.ElapsedMilliseconds * 0.001f, Rand.Instance.PeekSample()));
 		}
 
-		// Token: 0x0600B9DB RID: 47579 RVA: 0x00448C8C File Offset: 0x00446E8C
+		// Token: 0x0600BA41 RID: 47681 RVA: 0x0044BD14 File Offset: 0x00449F14
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void RunTownshipDirtRoads()
 		{
@@ -191,7 +191,7 @@ namespace WorldGenerationEngineFinal
 			Log.Out(string.Format("HighwayPlanner runTownshipDirtRoads, countryTownships {0}, in {1}, r={2:x}", list.Count, (float)microStopwatch.ElapsedMilliseconds * 0.001f, Rand.Instance.PeekSample()));
 		}
 
-		// Token: 0x0600B9DC RID: 47580 RVA: 0x00449020 File Offset: 0x00447220
+		// Token: 0x0600BA42 RID: 47682 RVA: 0x0044C0A8 File Offset: 0x0044A2A8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void ConnectClosest(Township _township, List<Township> highwayTownships)
 		{
@@ -265,7 +265,7 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600B9DD RID: 47581 RVA: 0x00449244 File Offset: 0x00447444
+		// Token: 0x0600BA43 RID: 47683 RVA: 0x0044C2CC File Offset: 0x0044A4CC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void ConnectSelf(Township _township)
 		{
@@ -317,7 +317,7 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600B9DE RID: 47582 RVA: 0x004493F8 File Offset: 0x004475F8
+		// Token: 0x0600BA44 RID: 47684 RVA: 0x0044C480 File Offset: 0x0044A680
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void SetTileExits(Path path)
 		{
@@ -325,7 +325,7 @@ namespace WorldGenerationEngineFinal
 			this.SetTileExit(path, path.EndPosition);
 		}
 
-		// Token: 0x0600B9DF RID: 47583 RVA: 0x00449414 File Offset: 0x00447614
+		// Token: 0x0600BA45 RID: 47685 RVA: 0x0044C49C File Offset: 0x0044A69C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void SetTileExit(Path currentPath, Vector2i exit)
 		{
@@ -375,7 +375,7 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600B9E0 RID: 47584 RVA: 0x004495B4 File Offset: 0x004477B4
+		// Token: 0x0600BA46 RID: 47686 RVA: 0x0044C63C File Offset: 0x0044A83C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void GetPathToTownship(StreetTile gateway, Township otherTownship)
 		{
@@ -406,22 +406,22 @@ namespace WorldGenerationEngineFinal
 			this.getPathToTownshipResult = path;
 		}
 
-		// Token: 0x04008AD3 RID: 35539
+		// Token: 0x04008B35 RID: 35637
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly WorldBuilder worldBuilder;
 
-		// Token: 0x04008AD4 RID: 35540
+		// Token: 0x04008B36 RID: 35638
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly List<HighwayPlanner.ExitConnection> ExitConnections = new List<HighwayPlanner.ExitConnection>();
 
-		// Token: 0x04008AD5 RID: 35541
+		// Token: 0x04008B37 RID: 35639
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Path getPathToTownshipResult;
 
-		// Token: 0x02001759 RID: 5977
+		// Token: 0x02001769 RID: 5993
 		public class ExitConnection
 		{
-			// Token: 0x0600B9E1 RID: 47585 RVA: 0x004496D0 File Offset: 0x004478D0
+			// Token: 0x0600BA47 RID: 47687 RVA: 0x0044C758 File Offset: 0x0044A958
 			public ExitConnection(StreetTile parent, Vector2i worldPos, Path connectedPath = null)
 			{
 				this.ParentTile = parent;
@@ -429,11 +429,11 @@ namespace WorldGenerationEngineFinal
 				parent.SetExitUsed(this.ExitDir);
 			}
 
-			// Token: 0x04008AD6 RID: 35542
+			// Token: 0x04008B38 RID: 35640
 			[PublicizedFrom(EAccessModifier.Private)]
 			public StreetTile ParentTile;
 
-			// Token: 0x04008AD7 RID: 35543
+			// Token: 0x04008B39 RID: 35641
 			[PublicizedFrom(EAccessModifier.Private)]
 			public int ExitDir;
 		}

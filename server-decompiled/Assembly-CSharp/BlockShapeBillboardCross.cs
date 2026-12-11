@@ -6,12 +6,12 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockShapeBillboardCross : BlockShapeBillboardAbstract
 {
-	// Token: 0x06000CA0 RID: 3232 RVA: 0x0004EAEC File Offset: 0x0004CCEC
+	// Token: 0x06000CAA RID: 3242 RVA: 0x0004EB64 File Offset: 0x0004CD64
 	public BlockShapeBillboardCross()
 	{
 	}
 
-	// Token: 0x06000CA1 RID: 3233 RVA: 0x0004EB0C File Offset: 0x0004CD0C
+	// Token: 0x06000CAB RID: 3243 RVA: 0x0004EB84 File Offset: 0x0004CD84
 	public BlockShapeBillboardCross(float _scaleAdd)
 	{
 		this.s = _scaleAdd;
@@ -19,7 +19,7 @@ public class BlockShapeBillboardCross : BlockShapeBillboardAbstract
 		this.yPosSubtract += _scaleAdd;
 	}
 
-	// Token: 0x06000CA2 RID: 3234 RVA: 0x0004EB58 File Offset: 0x0004CD58
+	// Token: 0x06000CAC RID: 3244 RVA: 0x0004EBD0 File Offset: 0x0004CDD0
 	public override void renderFull(Vector3i _worldPos, BlockValue _blockValue, Vector3 _drawPos, Vector3[] _vertices, LightingAround _lightingAround, TextureFullArray _textureFullArray, VoxelMesh[] _meshes, BlockShape.MeshPurpose _purpose = BlockShape.MeshPurpose.World)
 	{
 		byte sun = _lightingAround[LightingAround.Pos.Middle].sun;
@@ -52,21 +52,21 @@ public class BlockShapeBillboardCross : BlockShapeBillboardAbstract
 		voxelMesh.AddBlockSide(this.v[2], this.v[3], this.v[7], this.v[6], _blockValue, VoxelMesh.COLOR_TOP, BlockFace.Top, sun, block, (int)block2.MeshIndex);
 	}
 
-	// Token: 0x06000CA3 RID: 3235 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06000CAD RID: 3245 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool IsMovementBlocked(BlockValue _blockValue, BlockFace crossingFace)
 	{
 		return false;
 	}
 
-	// Token: 0x04000B57 RID: 2903
+	// Token: 0x04000B5A RID: 2906
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float h = 1f;
 
-	// Token: 0x04000B58 RID: 2904
+	// Token: 0x04000B5B RID: 2907
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float s;
 
-	// Token: 0x04000B59 RID: 2905
+	// Token: 0x04000B5C RID: 2908
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3[] v = new Vector3[8];
 }

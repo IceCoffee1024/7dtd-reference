@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000818 RID: 2072
+// Token: 0x02000819 RID: 2073
 [Preserve]
 public class NetPackageMapPosition : NetPackage
 {
-	// Token: 0x1700067D RID: 1661
-	// (get) Token: 0x06003CBF RID: 15551 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x1700067C RID: 1660
+	// (get) Token: 0x06003CDE RID: 15582 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -15,7 +15,7 @@ public class NetPackageMapPosition : NetPackage
 		}
 	}
 
-	// Token: 0x06003CC0 RID: 15552 RVA: 0x001846E5 File Offset: 0x001828E5
+	// Token: 0x06003CDF RID: 15583 RVA: 0x00184F91 File Offset: 0x00183191
 	public NetPackageMapPosition Setup(int _entityId, Vector2i _mapMiddlePosition)
 	{
 		this.entityId = _entityId;
@@ -23,14 +23,14 @@ public class NetPackageMapPosition : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003CC1 RID: 15553 RVA: 0x001846F6 File Offset: 0x001828F6
+	// Token: 0x06003CE0 RID: 15584 RVA: 0x00184FA2 File Offset: 0x001831A2
 	public override void read(PooledBinaryReader _br)
 	{
 		this.entityId = _br.ReadInt32();
 		this.mapMiddlePosition = StreamUtils.ReadVector2i(_br);
 	}
 
-	// Token: 0x06003CC2 RID: 15554 RVA: 0x00184710 File Offset: 0x00182910
+	// Token: 0x06003CE1 RID: 15585 RVA: 0x00184FBC File Offset: 0x001831BC
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -38,7 +38,7 @@ public class NetPackageMapPosition : NetPackage
 		StreamUtils.Write(_bw, this.mapMiddlePosition);
 	}
 
-	// Token: 0x06003CC3 RID: 15555 RVA: 0x00184734 File Offset: 0x00182934
+	// Token: 0x06003CE2 RID: 15586 RVA: 0x00184FE0 File Offset: 0x001831E0
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -56,11 +56,11 @@ public class NetPackageMapPosition : NetPackage
 		}
 	}
 
-	// Token: 0x04003158 RID: 12632
+	// Token: 0x0400316A RID: 12650
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int entityId;
 
-	// Token: 0x04003159 RID: 12633
+	// Token: 0x0400316B RID: 12651
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector2i mapMiddlePosition;
 }

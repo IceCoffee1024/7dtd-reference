@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000A0A RID: 2570
+// Token: 0x02000A0C RID: 2572
 [Preserve]
 public class RewardSkill : BaseReward
 {
-	// Token: 0x06004C11 RID: 19473 RVA: 0x001DA2DC File Offset: 0x001D84DC
+	// Token: 0x06004C33 RID: 19507 RVA: 0x001DAE24 File Offset: 0x001D9024
 	public override void SetupReward()
 	{
 		string text = Localization.Get("RewardSkill_keyword", false, null);
@@ -14,7 +14,7 @@ public class RewardSkill : BaseReward
 		base.Icon = base.OwnerQuest.OwnerJournal.OwnerPlayer.Progression.GetProgressionValue(base.ID).ProgressionClass.Icon;
 	}
 
-	// Token: 0x06004C12 RID: 19474 RVA: 0x001DA34C File Offset: 0x001D854C
+	// Token: 0x06004C34 RID: 19508 RVA: 0x001DAE94 File Offset: 0x001D9094
 	public override void GiveReward(EntityPlayer player)
 	{
 		ProgressionValue progressionValue = player.Progression.GetProgressionValue(base.ID);
@@ -41,7 +41,7 @@ public class RewardSkill : BaseReward
 		}
 	}
 
-	// Token: 0x06004C13 RID: 19475 RVA: 0x001DA408 File Offset: 0x001D8608
+	// Token: 0x06004C35 RID: 19509 RVA: 0x001DAF50 File Offset: 0x001D9150
 	public override BaseReward Clone()
 	{
 		RewardSkill rewardSkill = new RewardSkill();

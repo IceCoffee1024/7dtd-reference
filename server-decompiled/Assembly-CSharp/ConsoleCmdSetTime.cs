@@ -2,32 +2,32 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x0200028D RID: 653
+// Token: 0x0200028C RID: 652
 [Preserve]
 public class ConsoleCmdSetTime : ConsoleCmdAbstract
 {
-	// Token: 0x060012FF RID: 4863 RVA: 0x00075A10 File Offset: 0x00073C10
+	// Token: 0x0600130A RID: 4874 RVA: 0x00075AD8 File Offset: 0x00073CD8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "settime", "st" };
 	}
 
-	// Token: 0x06001300 RID: 4864 RVA: 0x00075A28 File Offset: 0x00073C28
+	// Token: 0x0600130B RID: 4875 RVA: 0x00075AF0 File Offset: 0x00073CF0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Set the current game time";
 	}
 
-	// Token: 0x06001301 RID: 4865 RVA: 0x00075A2F File Offset: 0x00073C2F
+	// Token: 0x0600130C RID: 4876 RVA: 0x00075AF7 File Offset: 0x00073CF7
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Set the current game time.\nUsage:\n  1. settime day\n  2. settime night\n  3. settime <time>\n  4. settime <day> <hour> <minute>\n1. sets the time to day 1, 12:00 pm.\n2. sets the time to day 2, 12:00 am.\n3. sets the time to the given value. 1000 is one hour.\n4. sets the time to the given day/hour/minute values.";
 	}
 
-	// Token: 0x06001302 RID: 4866 RVA: 0x00075A38 File Offset: 0x00073C38
+	// Token: 0x0600130D RID: 4877 RVA: 0x00075B00 File Offset: 0x00073D00
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		ulong num = 0UL;

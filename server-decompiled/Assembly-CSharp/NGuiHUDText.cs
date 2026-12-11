@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x020012C2 RID: 4802
+// Token: 0x020012C7 RID: 4807
 public class NGuiHUDText : MonoBehaviour
 {
-	// Token: 0x060097FF RID: 38911 RVA: 0x0039307C File Offset: 0x0039127C
+	// Token: 0x06009834 RID: 38964 RVA: 0x00395320 File Offset: 0x00393520
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int Comparison(NGuiHUDText.Entry a, NGuiHUDText.Entry b)
 	{
@@ -20,8 +20,8 @@ public class NGuiHUDText : MonoBehaviour
 		return 0;
 	}
 
-	// Token: 0x17001245 RID: 4677
-	// (get) Token: 0x06009800 RID: 38912 RVA: 0x0039309F File Offset: 0x0039129F
+	// Token: 0x17001249 RID: 4681
+	// (get) Token: 0x06009835 RID: 38965 RVA: 0x00395343 File Offset: 0x00393543
 	public bool isVisible
 	{
 		get
@@ -30,9 +30,9 @@ public class NGuiHUDText : MonoBehaviour
 		}
 	}
 
-	// Token: 0x17001246 RID: 4678
-	// (get) Token: 0x06009801 RID: 38913 RVA: 0x003930AF File Offset: 0x003912AF
-	// (set) Token: 0x06009802 RID: 38914 RVA: 0x003930B7 File Offset: 0x003912B7
+	// Token: 0x1700124A RID: 4682
+	// (get) Token: 0x06009836 RID: 38966 RVA: 0x00395353 File Offset: 0x00393553
+	// (set) Token: 0x06009837 RID: 38967 RVA: 0x0039535B File Offset: 0x0039355B
 	public INGUIFont ambigiousFont
 	{
 		get
@@ -45,7 +45,7 @@ public class NGuiHUDText : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009803 RID: 38915 RVA: 0x003930C0 File Offset: 0x003912C0
+	// Token: 0x06009838 RID: 38968 RVA: 0x00395364 File Offset: 0x00393564
 	[PublicizedFrom(EAccessModifier.Private)]
 	public NGuiHUDText.Entry Create()
 	{
@@ -84,7 +84,7 @@ public class NGuiHUDText : MonoBehaviour
 		return entry2;
 	}
 
-	// Token: 0x06009804 RID: 38916 RVA: 0x003932C9 File Offset: 0x003914C9
+	// Token: 0x06009839 RID: 38969 RVA: 0x0039556D File Offset: 0x0039376D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Delete(NGuiHUDText.Entry ent)
 	{
@@ -93,7 +93,7 @@ public class NGuiHUDText : MonoBehaviour
 		NGUITools.SetActive(ent.label.gameObject, false);
 	}
 
-	// Token: 0x06009805 RID: 38917 RVA: 0x003932F8 File Offset: 0x003914F8
+	// Token: 0x0600983A RID: 38970 RVA: 0x0039559C File Offset: 0x0039379C
 	public void Add(object obj, Color c, float stayDuration)
 	{
 		if (!base.enabled)
@@ -157,7 +157,7 @@ public class NGuiHUDText : MonoBehaviour
 		this.mList.Sort(new Comparison<NGuiHUDText.Entry>(NGuiHUDText.Comparison));
 	}
 
-	// Token: 0x06009806 RID: 38918 RVA: 0x003934EC File Offset: 0x003916EC
+	// Token: 0x0600983B RID: 38971 RVA: 0x00395790 File Offset: 0x00393990
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void OnEnable()
 	{
@@ -179,7 +179,7 @@ public class NGuiHUDText : MonoBehaviour
 		this.fontStyle = this.font.dynamicFontStyle;
 	}
 
-	// Token: 0x06009807 RID: 38919 RVA: 0x00393558 File Offset: 0x00391758
+	// Token: 0x0600983C RID: 38972 RVA: 0x003957FC File Offset: 0x003939FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void OnValidate()
 	{
@@ -191,7 +191,7 @@ public class NGuiHUDText : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009808 RID: 38920 RVA: 0x00393590 File Offset: 0x00391790
+	// Token: 0x0600983D RID: 38973 RVA: 0x00395834 File Offset: 0x00393A34
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void OnDisable()
 	{
@@ -210,7 +210,7 @@ public class NGuiHUDText : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009809 RID: 38921 RVA: 0x003935E8 File Offset: 0x003917E8
+	// Token: 0x0600983E RID: 38974 RVA: 0x0039588C File Offset: 0x00393A8C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Update()
 	{
@@ -296,7 +296,7 @@ public class NGuiHUDText : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600980A RID: 38922 RVA: 0x00393A3C File Offset: 0x00391C3C
+	// Token: 0x0600983F RID: 38975 RVA: 0x00395CE0 File Offset: 0x00393EE0
 	public void SetEntry(int _index, string _input, bool _isSprite, INGUIAtlas _spriteAtlas = null)
 	{
 		if (this.mList.Count <= _index)
@@ -316,103 +316,103 @@ public class NGuiHUDText : MonoBehaviour
 		this.mList[_index].sprite.spriteName = _input;
 	}
 
-	// Token: 0x0600980B RID: 38923 RVA: 0x00393B0F File Offset: 0x00391D0F
+	// Token: 0x06009840 RID: 38976 RVA: 0x00395DB3 File Offset: 0x00393FB3
 	public void SetEntrySize(int _index, int _size)
 	{
 		this.mList[_index].label.fontSize = _size;
 		this.mList[_index].sprite.height = _size;
 	}
 
-	// Token: 0x0600980C RID: 38924 RVA: 0x00393B3F File Offset: 0x00391D3F
+	// Token: 0x06009841 RID: 38977 RVA: 0x00395DE3 File Offset: 0x00393FE3
 	public void SetEntryOffset(int _index, Vector3 _offset)
 	{
 		this.mList[_index].intialOffset = _offset;
 	}
 
-	// Token: 0x0600980D RID: 38925 RVA: 0x00393B53 File Offset: 0x00391D53
+	// Token: 0x06009842 RID: 38978 RVA: 0x00395DF7 File Offset: 0x00393FF7
 	public void SetEntryColor(int _index, Color _c)
 	{
 		this.mList[_index].label.color = _c;
 		this.mList[_index].sprite.color = _c;
 	}
 
-	// Token: 0x040071BB RID: 29115
+	// Token: 0x040071DD RID: 29149
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const string uiFontName = "ReferenceFont";
 
-	// Token: 0x040071BC RID: 29116
+	// Token: 0x040071DE RID: 29150
 	[HideInInspector]
 	[SerializeField]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public INGUIFont font;
 
-	// Token: 0x040071BD RID: 29117
+	// Token: 0x040071DF RID: 29151
 	public int fontSize = 20;
 
-	// Token: 0x040071BE RID: 29118
+	// Token: 0x040071E0 RID: 29152
 	public FontStyle fontStyle;
 
-	// Token: 0x040071BF RID: 29119
+	// Token: 0x040071E1 RID: 29153
 	public bool applyGradient;
 
-	// Token: 0x040071C0 RID: 29120
+	// Token: 0x040071E2 RID: 29154
 	public Color gradientTop = Color.white;
 
-	// Token: 0x040071C1 RID: 29121
+	// Token: 0x040071E3 RID: 29155
 	public Color gradienBottom = new Color(0.7f, 0.7f, 0.7f);
 
-	// Token: 0x040071C2 RID: 29122
+	// Token: 0x040071E4 RID: 29156
 	public UILabel.Effect effect;
 
-	// Token: 0x040071C3 RID: 29123
+	// Token: 0x040071E5 RID: 29157
 	public Color effectColor = Color.black;
 
-	// Token: 0x040071C4 RID: 29124
+	// Token: 0x040071E6 RID: 29158
 	public bool verticalStack;
 
-	// Token: 0x040071C5 RID: 29125
+	// Token: 0x040071E7 RID: 29159
 	public AnimationCurve offsetCurve = new AnimationCurve(new Keyframe[]
 	{
 		new Keyframe(0f, 0f),
 		new Keyframe(3f, 40f)
 	});
 
-	// Token: 0x040071C6 RID: 29126
+	// Token: 0x040071E8 RID: 29160
 	public AnimationCurve alphaCurve = new AnimationCurve(new Keyframe[]
 	{
 		new Keyframe(1f, 1f),
 		new Keyframe(3f, 0f)
 	});
 
-	// Token: 0x040071C7 RID: 29127
+	// Token: 0x040071E9 RID: 29161
 	public AnimationCurve scaleCurve = new AnimationCurve(new Keyframe[]
 	{
 		new Keyframe(0f, 0f),
 		new Keyframe(0.25f, 1f)
 	});
 
-	// Token: 0x040071C8 RID: 29128
+	// Token: 0x040071EA RID: 29162
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public List<NGuiHUDText.Entry> mList = new List<NGuiHUDText.Entry>();
 
-	// Token: 0x040071C9 RID: 29129
+	// Token: 0x040071EB RID: 29163
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public List<NGuiHUDText.Entry> mUnused = new List<NGuiHUDText.Entry>();
 
-	// Token: 0x040071CA RID: 29130
+	// Token: 0x040071EC RID: 29164
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int counter;
 
-	// Token: 0x020012C3 RID: 4803
+	// Token: 0x020012C8 RID: 4808
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public class Entry
 	{
-		// Token: 0x17001247 RID: 4679
-		// (get) Token: 0x0600980F RID: 38927 RVA: 0x00393C9C File Offset: 0x00391E9C
+		// Token: 0x1700124B RID: 4683
+		// (get) Token: 0x06009844 RID: 38980 RVA: 0x00395F40 File Offset: 0x00394140
 		public float movementStart
 		{
 			get
@@ -421,28 +421,28 @@ public class NGuiHUDText : MonoBehaviour
 			}
 		}
 
-		// Token: 0x040071CB RID: 29131
+		// Token: 0x040071ED RID: 29165
 		public float time;
 
-		// Token: 0x040071CC RID: 29132
+		// Token: 0x040071EE RID: 29166
 		public float stay;
 
-		// Token: 0x040071CD RID: 29133
+		// Token: 0x040071EF RID: 29167
 		public Vector3 intialOffset;
 
-		// Token: 0x040071CE RID: 29134
+		// Token: 0x040071F0 RID: 29168
 		public float curveOffset;
 
-		// Token: 0x040071CF RID: 29135
+		// Token: 0x040071F1 RID: 29169
 		public float val;
 
-		// Token: 0x040071D0 RID: 29136
+		// Token: 0x040071F2 RID: 29170
 		public UILabel label;
 
-		// Token: 0x040071D1 RID: 29137
+		// Token: 0x040071F3 RID: 29171
 		public UISprite sprite;
 
-		// Token: 0x040071D2 RID: 29138
+		// Token: 0x040071F4 RID: 29172
 		public bool isLabel;
 	}
 }

@@ -4,19 +4,19 @@ using Platform;
 using Platform.Steam;
 using UnityEngine.Scripting;
 
-// Token: 0x020001EE RID: 494
+// Token: 0x020001ED RID: 493
 [Preserve]
 public class ConsoleCmdBan : ConsoleCmdAbstract
 {
-	// Token: 0x06000F1E RID: 3870 RVA: 0x00062D97 File Offset: 0x00060F97
+	// Token: 0x06000F28 RID: 3880 RVA: 0x00062D73 File Offset: 0x00060F73
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "ban" };
 	}
 
-	// Token: 0x17000138 RID: 312
-	// (get) Token: 0x06000F1F RID: 3871 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000137 RID: 311
+	// (get) Token: 0x06000F29 RID: 3881 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedInMainMenu
 	{
 		get
@@ -25,8 +25,8 @@ public class ConsoleCmdBan : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x17000139 RID: 313
-	// (get) Token: 0x06000F20 RID: 3872 RVA: 0x0006064B File Offset: 0x0005E84B
+	// Token: 0x17000138 RID: 312
+	// (get) Token: 0x06000F2A RID: 3882 RVA: 0x00060627 File Offset: 0x0005E827
 	public override DeviceFlag AllowedDeviceTypes
 	{
 		get
@@ -35,21 +35,21 @@ public class ConsoleCmdBan : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06000F21 RID: 3873 RVA: 0x00062DA7 File Offset: 0x00060FA7
+	// Token: 0x06000F2B RID: 3883 RVA: 0x00062D83 File Offset: 0x00060F83
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Manage ban entries";
 	}
 
-	// Token: 0x06000F22 RID: 3874 RVA: 0x00062DAE File Offset: 0x00060FAE
+	// Token: 0x06000F2C RID: 3884 RVA: 0x00062D8A File Offset: 0x00060F8A
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Set/get ban entries. Bans will be automatically lifted after the given time.\nUsage:\n   ban add <name / entity id / platform + platform user id> <duration> <duration unit> [reason] [displayname]\n   ban remove <name / entity id / platform + platform user id>\n   ban list\nTo use the add/remove sub commands with a name or entity ID the player has\nto be online, the variant with platform and platform ID can be used for currently offline\nusers too.\nDuration unit is a modifier to the duration which specifies if in what unit\nthe duration is given. Valid units:\n    minute(s), hour(s), day(s), week(s), month(s), year(s)\nDisplayname can be used to put a descriptive name to the ban list in addition\nto the user's platform ID. If used on an online user the player name is used by default.\nExample: ban add madmole 2 minutes \"Time for a break\" \"Joel\"";
 	}
 
-	// Token: 0x06000F23 RID: 3875 RVA: 0x00062DB8 File Offset: 0x00060FB8
+	// Token: 0x06000F2D RID: 3885 RVA: 0x00062D94 File Offset: 0x00060F94
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (GameManager.Instance.adminTools == null)
@@ -79,7 +79,7 @@ public class ConsoleCmdBan : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("Invalid sub command \"" + _params[0] + "\".");
 	}
 
-	// Token: 0x06000F24 RID: 3876 RVA: 0x00062E5C File Offset: 0x0006105C
+	// Token: 0x06000F2E RID: 3886 RVA: 0x00062E38 File Offset: 0x00061038
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ExecuteAdd(List<string> _params)
 	{
@@ -170,7 +170,7 @@ public class ConsoleCmdBan : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06000F25 RID: 3877 RVA: 0x000631C4 File Offset: 0x000613C4
+	// Token: 0x06000F2F RID: 3887 RVA: 0x000631A0 File Offset: 0x000613A0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ExecuteRemove(List<string> _params)
 	{
@@ -189,7 +189,7 @@ public class ConsoleCmdBan : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output(string.Format("{0} removed from ban list.", platformUserIdentifierAbs));
 	}
 
-	// Token: 0x06000F26 RID: 3878 RVA: 0x00063260 File Offset: 0x00061460
+	// Token: 0x06000F30 RID: 3888 RVA: 0x0006323C File Offset: 0x0006143C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ExecuteList()
 	{

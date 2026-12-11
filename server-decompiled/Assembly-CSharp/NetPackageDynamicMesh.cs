@@ -2,11 +2,11 @@
 using System.Threading;
 using UnityEngine.Scripting;
 
-// Token: 0x020003C7 RID: 967
+// Token: 0x020003C6 RID: 966
 [Preserve]
 public class NetPackageDynamicMesh : DynamicMeshServerData, IMemoryPoolableObject
 {
-	// Token: 0x06001CD0 RID: 7376 RVA: 0x000AE548 File Offset: 0x000AC748
+	// Token: 0x06001CDA RID: 7386 RVA: 0x000AE64C File Offset: 0x000AC84C
 	public void Setup(DynamicMeshItem item, byte[] byteArray)
 	{
 		this.Item = item;
@@ -18,14 +18,14 @@ public class NetPackageDynamicMesh : DynamicMeshServerData, IMemoryPoolableObjec
 		this.PresumedLength = ((item2 != null) ? item2.PackageLength : 0);
 	}
 
-	// Token: 0x06001CD1 RID: 7377 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x06001CDB RID: 7387 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool Prechecks()
 	{
 		return true;
 	}
 
-	// Token: 0x17000361 RID: 865
-	// (get) Token: 0x06001CD2 RID: 7378 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000360 RID: 864
+	// (get) Token: 0x06001CDC RID: 7388 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool FlushQueue
 	{
 		get
@@ -34,7 +34,7 @@ public class NetPackageDynamicMesh : DynamicMeshServerData, IMemoryPoolableObjec
 		}
 	}
 
-	// Token: 0x06001CD3 RID: 7379 RVA: 0x000AE5AC File Offset: 0x000AC7AC
+	// Token: 0x06001CDD RID: 7389 RVA: 0x000AE6B0 File Offset: 0x000AC8B0
 	public override void read(PooledBinaryReader reader)
 	{
 		this.X = reader.ReadInt32();
@@ -96,7 +96,7 @@ public class NetPackageDynamicMesh : DynamicMeshServerData, IMemoryPoolableObjec
 		}
 	}
 
-	// Token: 0x06001CD4 RID: 7380 RVA: 0x000AE75C File Offset: 0x000AC95C
+	// Token: 0x06001CDE RID: 7390 RVA: 0x000AE860 File Offset: 0x000ACA60
 	public override void write(PooledBinaryWriter writer)
 	{
 		base.write(writer);
@@ -162,8 +162,8 @@ public class NetPackageDynamicMesh : DynamicMeshServerData, IMemoryPoolableObjec
 		}
 	}
 
-	// Token: 0x17000362 RID: 866
-	// (get) Token: 0x06001CD5 RID: 7381 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x17000361 RID: 865
+	// (get) Token: 0x06001CDF RID: 7391 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -172,7 +172,7 @@ public class NetPackageDynamicMesh : DynamicMeshServerData, IMemoryPoolableObjec
 		}
 	}
 
-	// Token: 0x06001CD6 RID: 7382 RVA: 0x000AE98C File Offset: 0x000ACB8C
+	// Token: 0x06001CE0 RID: 7392 RVA: 0x000AEA90 File Offset: 0x000ACC90
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (!DynamicMeshManager.CONTENT_ENABLED)
@@ -192,7 +192,7 @@ public class NetPackageDynamicMesh : DynamicMeshServerData, IMemoryPoolableObjec
 		SingletonMonoBehaviour<ConnectionManager>.Instance.SendToServer(package, false);
 	}
 
-	// Token: 0x06001CD7 RID: 7383 RVA: 0x000AE9DF File Offset: 0x000ACBDF
+	// Token: 0x06001CE1 RID: 7393 RVA: 0x000AEAE3 File Offset: 0x000ACCE3
 	public void Reset()
 	{
 		DynamicMeshServer.SyncRelease(this.Item);
@@ -202,14 +202,14 @@ public class NetPackageDynamicMesh : DynamicMeshServerData, IMemoryPoolableObjec
 		this.PresumedLength = 0;
 	}
 
-	// Token: 0x06001CD8 RID: 7384 RVA: 0x000AEA08 File Offset: 0x000ACC08
+	// Token: 0x06001CE2 RID: 7394 RVA: 0x000AEB0C File Offset: 0x000ACD0C
 	public void Cleanup()
 	{
 		this.Reset();
 	}
 
-	// Token: 0x17000363 RID: 867
-	// (get) Token: 0x06001CD9 RID: 7385 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000362 RID: 866
+	// (get) Token: 0x06001CE3 RID: 7395 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override int Channel
 	{
 		get
@@ -218,8 +218,8 @@ public class NetPackageDynamicMesh : DynamicMeshServerData, IMemoryPoolableObjec
 		}
 	}
 
-	// Token: 0x17000364 RID: 868
-	// (get) Token: 0x06001CDA RID: 7386 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000363 RID: 867
+	// (get) Token: 0x06001CE4 RID: 7396 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool Compress
 	{
 		get
@@ -228,45 +228,45 @@ public class NetPackageDynamicMesh : DynamicMeshServerData, IMemoryPoolableObjec
 		}
 	}
 
-	// Token: 0x040012D8 RID: 4824
+	// Token: 0x040012DB RID: 4827
 	public static byte[] DelayedMessageBytes = new byte[1];
 
-	// Token: 0x040012D9 RID: 4825
+	// Token: 0x040012DC RID: 4828
 	public static int MaxMessageSize = 2097152;
 
-	// Token: 0x040012DA RID: 4826
+	// Token: 0x040012DD RID: 4829
 	public static int MaxLength = 0;
 
-	// Token: 0x040012DB RID: 4827
+	// Token: 0x040012DE RID: 4830
 	public static int LastLength;
 
-	// Token: 0x040012DC RID: 4828
+	// Token: 0x040012DF RID: 4831
 	public static int LastZ;
 
-	// Token: 0x040012DD RID: 4829
+	// Token: 0x040012E0 RID: 4832
 	public static int LastX;
 
-	// Token: 0x040012DE RID: 4830
+	// Token: 0x040012E1 RID: 4833
 	public static int Count = 0;
 
-	// Token: 0x040012DF RID: 4831
+	// Token: 0x040012E2 RID: 4834
 	[PublicizedFrom(EAccessModifier.Private)]
 	public DynamicMeshItem Item;
 
-	// Token: 0x040012E0 RID: 4832
+	// Token: 0x040012E3 RID: 4835
 	public int Attempts;
 
-	// Token: 0x040012E1 RID: 4833
+	// Token: 0x040012E4 RID: 4836
 	public int PresumedLength;
 
-	// Token: 0x040012E2 RID: 4834
+	// Token: 0x040012E5 RID: 4837
 	public int UpdateTime;
 
-	// Token: 0x040012E3 RID: 4835
+	// Token: 0x040012E6 RID: 4838
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte[] bytes;
 
-	// Token: 0x040012E4 RID: 4836
+	// Token: 0x040012E7 RID: 4839
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsValidUpdate;
 }

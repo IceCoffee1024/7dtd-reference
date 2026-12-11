@@ -4,17 +4,17 @@ using Audio;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020005C4 RID: 1476
+// Token: 0x020005C3 RID: 1475
 [Preserve]
 public class ItemActionOpenLootBundle : ItemAction
 {
-	// Token: 0x06003023 RID: 12323 RVA: 0x00134137 File Offset: 0x00132337
+	// Token: 0x06003038 RID: 12344 RVA: 0x0013468F File Offset: 0x0013288F
 	public override ItemActionData CreateModifierData(ItemInventoryData _invData, int _indexInEntityOfAction)
 	{
 		return new ItemActionOpenLootBundle.MyInventoryData(_invData, _indexInEntityOfAction);
 	}
 
-	// Token: 0x06003024 RID: 12324 RVA: 0x00134140 File Offset: 0x00132340
+	// Token: 0x06003039 RID: 12345 RVA: 0x00134698 File Offset: 0x00132898
 	public override void ReadFrom(DynamicProperties _props)
 	{
 		base.ReadFrom(_props);
@@ -30,14 +30,14 @@ public class ItemActionOpenLootBundle : ItemAction
 		this.UseAnimation = false;
 	}
 
-	// Token: 0x06003025 RID: 12325 RVA: 0x001341A5 File Offset: 0x001323A5
+	// Token: 0x0600303A RID: 12346 RVA: 0x001346FD File Offset: 0x001328FD
 	public override void StopHolding(ItemActionData _data)
 	{
 		base.StopHolding(_data);
 		((ItemActionOpenLootBundle.MyInventoryData)_data).bEatingStarted = false;
 	}
 
-	// Token: 0x06003026 RID: 12326 RVA: 0x001341BC File Offset: 0x001323BC
+	// Token: 0x0600303B RID: 12347 RVA: 0x00134714 File Offset: 0x00132914
 	public override void ExecuteAction(ItemActionData _actionData, bool _bReleased)
 	{
 		ItemActionOpenLootBundle.MyInventoryData myInventoryData = (ItemActionOpenLootBundle.MyInventoryData)_actionData;
@@ -95,7 +95,7 @@ public class ItemActionOpenLootBundle : ItemAction
 		this.ExecuteInstantAction(myInventoryData.invData.holdingEntity, myInventoryData.invData.itemStack, true, null);
 	}
 
-	// Token: 0x06003027 RID: 12327 RVA: 0x001343D0 File Offset: 0x001325D0
+	// Token: 0x0600303C RID: 12348 RVA: 0x00134928 File Offset: 0x00132B28
 	public override bool ExecuteInstantAction(EntityAlive ent, ItemStack stack, bool isHeldItem, XUiC_ItemStack stackController)
 	{
 		ent.MinEventContext.ItemValue = stack.itemValue;
@@ -152,26 +152,26 @@ public class ItemActionOpenLootBundle : ItemAction
 		return true;
 	}
 
-	// Token: 0x0400251B RID: 9499
+	// Token: 0x04002523 RID: 9507
 	public new bool Consume;
 
-	// Token: 0x0400251C RID: 9500
+	// Token: 0x04002524 RID: 9508
 	public HashSet<int> ConditionBlockTypes;
 
-	// Token: 0x0400251D RID: 9501
+	// Token: 0x04002525 RID: 9509
 	public string lootListName = "";
 
-	// Token: 0x020005C5 RID: 1477
+	// Token: 0x020005C4 RID: 1476
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class MyInventoryData : ItemActionAttackData
 	{
-		// Token: 0x06003029 RID: 12329 RVA: 0x0012BE18 File Offset: 0x0012A018
+		// Token: 0x0600303E RID: 12350 RVA: 0x0012C2B0 File Offset: 0x0012A4B0
 		public MyInventoryData(ItemInventoryData _invData, int _indexInEntityOfAction)
 			: base(_invData, _indexInEntityOfAction)
 		{
 		}
 
-		// Token: 0x0400251E RID: 9502
+		// Token: 0x04002526 RID: 9510
 		public bool bEatingStarted;
 	}
 }

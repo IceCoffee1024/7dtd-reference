@@ -3,24 +3,24 @@ using Audio;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020004E2 RID: 1250
+// Token: 0x020004E1 RID: 1249
 [Preserve]
 public class EntitySupplyPlane : Entity
 {
-	// Token: 0x0600286A RID: 10346 RVA: 0x000EC435 File Offset: 0x000EA635
+	// Token: 0x06002875 RID: 10357 RVA: 0x000EC4E5 File Offset: 0x000EA6E5
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void Awake()
 	{
 		base.Awake();
 	}
 
-	// Token: 0x0600286B RID: 10347 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06002876 RID: 10358 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool IsDeadIfOutOfWorld()
 	{
 		return false;
 	}
 
-	// Token: 0x0600286C RID: 10348 RVA: 0x000FB377 File Offset: 0x000F9577
+	// Token: 0x06002877 RID: 10359 RVA: 0x000FB317 File Offset: 0x000F9517
 	public void SetDirectionToFly(Vector3 _directionToFly, int _ticksToFly)
 	{
 		this.ticksToFly = _ticksToFly;
@@ -28,7 +28,7 @@ public class EntitySupplyPlane : Entity
 		this.IsMovementReplicated = false;
 	}
 
-	// Token: 0x0600286D RID: 10349 RVA: 0x000FB398 File Offset: 0x000F9598
+	// Token: 0x06002878 RID: 10360 RVA: 0x000FB338 File Offset: 0x000F9538
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void MoveBoundsInsideFrustrum(Transform _parentT)
 	{
@@ -42,7 +42,7 @@ public class EntitySupplyPlane : Entity
 		this.planeMesh.bounds = new Bounds(zero, vector);
 	}
 
-	// Token: 0x0600286E RID: 10350 RVA: 0x000FB404 File Offset: 0x000F9604
+	// Token: 0x06002879 RID: 10361 RVA: 0x000FB3A4 File Offset: 0x000F95A4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateFarDraw()
 	{
@@ -65,7 +65,7 @@ public class EntitySupplyPlane : Entity
 		this.MoveBoundsInsideFrustrum(base.transform);
 	}
 
-	// Token: 0x0600286F RID: 10351 RVA: 0x000FB480 File Offset: 0x000F9680
+	// Token: 0x0600287A RID: 10362 RVA: 0x000FB420 File Offset: 0x000F9620
 	public override void OnUpdatePosition(float _partialTicks)
 	{
 		base.OnUpdatePosition(_partialTicks);
@@ -89,39 +89,39 @@ public class EntitySupplyPlane : Entity
 		base.SetAirBorne(true);
 	}
 
-	// Token: 0x06002870 RID: 10352 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x0600287B RID: 10363 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool IsSavedToFile()
 	{
 		return false;
 	}
 
-	// Token: 0x06002871 RID: 10353 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x0600287C RID: 10364 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool CanCollideWithBlocks()
 	{
 		return false;
 	}
 
-	// Token: 0x04001E68 RID: 7784
+	// Token: 0x04001E6B RID: 7787
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int ticksToFly;
 
-	// Token: 0x04001E69 RID: 7785
+	// Token: 0x04001E6C RID: 7788
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool isPlayedSound;
 
-	// Token: 0x04001E6A RID: 7786
+	// Token: 0x04001E6D RID: 7789
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Camera mainCamera;
 
-	// Token: 0x04001E6B RID: 7787
+	// Token: 0x04001E6E RID: 7790
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public MeshFilter planeMF;
 
-	// Token: 0x04001E6C RID: 7788
+	// Token: 0x04001E6F RID: 7791
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Mesh planeMesh;

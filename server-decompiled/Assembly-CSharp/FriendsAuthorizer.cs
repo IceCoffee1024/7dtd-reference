@@ -2,12 +2,12 @@
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000794 RID: 1940
+// Token: 0x02000795 RID: 1941
 [Preserve]
 public class FriendsAuthorizer : AuthorizerAbs
 {
-	// Token: 0x17000604 RID: 1540
-	// (get) Token: 0x060039D6 RID: 14806 RVA: 0x001797D1 File Offset: 0x001779D1
+	// Token: 0x17000603 RID: 1539
+	// (get) Token: 0x060039F5 RID: 14837 RVA: 0x0017A07D File Offset: 0x0017827D
 	public override int Order
 	{
 		get
@@ -16,8 +16,8 @@ public class FriendsAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x17000605 RID: 1541
-	// (get) Token: 0x060039D7 RID: 14807 RVA: 0x001797D8 File Offset: 0x001779D8
+	// Token: 0x17000604 RID: 1540
+	// (get) Token: 0x060039F6 RID: 14838 RVA: 0x0017A084 File Offset: 0x00178284
 	public override string AuthorizerName
 	{
 		get
@@ -26,8 +26,8 @@ public class FriendsAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x17000606 RID: 1542
-	// (get) Token: 0x060039D8 RID: 14808 RVA: 0x000200DA File Offset: 0x0001E2DA
+	// Token: 0x17000605 RID: 1541
+	// (get) Token: 0x060039F7 RID: 14839 RVA: 0x0001FF22 File Offset: 0x0001E122
 	public override string StateLocalizationKey
 	{
 		get
@@ -36,8 +36,8 @@ public class FriendsAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x17000607 RID: 1543
-	// (get) Token: 0x060039D9 RID: 14809 RVA: 0x001797DF File Offset: 0x001779DF
+	// Token: 0x17000606 RID: 1542
+	// (get) Token: 0x060039F8 RID: 14840 RVA: 0x0017A08B File Offset: 0x0017828B
 	public override bool AuthorizerActive
 	{
 		get
@@ -46,7 +46,7 @@ public class FriendsAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x060039DA RID: 14810 RVA: 0x001797F8 File Offset: 0x001779F8
+	// Token: 0x060039F9 RID: 14841 RVA: 0x0017A0A4 File Offset: 0x001782A4
 	public override ValueTuple<EAuthorizerSyncResult, GameUtils.KickPlayerData?> Authorize(ClientInfo _clientInfo)
 	{
 		if (PlatformManager.NativePlatform.User.IsFriend(_clientInfo.PlatformId))

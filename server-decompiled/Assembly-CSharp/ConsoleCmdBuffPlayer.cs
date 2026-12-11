@@ -2,32 +2,32 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x020001F1 RID: 497
+// Token: 0x020001F0 RID: 496
 [Preserve]
 public class ConsoleCmdBuffPlayer : ConsoleCmdAbstract
 {
-	// Token: 0x06000F36 RID: 3894 RVA: 0x00063994 File Offset: 0x00061B94
+	// Token: 0x06000F40 RID: 3904 RVA: 0x00063970 File Offset: 0x00061B70
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Apply a buff to a player";
 	}
 
-	// Token: 0x06000F37 RID: 3895 RVA: 0x0006399B File Offset: 0x00061B9B
+	// Token: 0x06000F41 RID: 3905 RVA: 0x00063977 File Offset: 0x00061B77
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Usage:\n   buffplayer <player name / steam id / entity id> <buff name>\nApply the given buff to the player given by the player name or entity id (as given by e.g. \"lpi\").";
 	}
 
-	// Token: 0x06000F38 RID: 3896 RVA: 0x000639A2 File Offset: 0x00061BA2
+	// Token: 0x06000F42 RID: 3906 RVA: 0x0006397E File Offset: 0x00061B7E
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "buffplayer" };
 	}
 
-	// Token: 0x06000F39 RID: 3897 RVA: 0x000639B4 File Offset: 0x00061BB4
+	// Token: 0x06000F43 RID: 3907 RVA: 0x00063990 File Offset: 0x00061B90
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count != 2)

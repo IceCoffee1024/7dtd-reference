@@ -2,12 +2,12 @@
 using Challenges;
 using UnityEngine;
 
-// Token: 0x020002E2 RID: 738
+// Token: 0x020002E1 RID: 737
 public class RecipeUnlockData
 {
-	// Token: 0x17000248 RID: 584
-	// (get) Token: 0x06001533 RID: 5427 RVA: 0x0007FFD0 File Offset: 0x0007E1D0
-	// (set) Token: 0x06001534 RID: 5428 RVA: 0x0007FFF0 File Offset: 0x0007E1F0
+	// Token: 0x17000247 RID: 583
+	// (get) Token: 0x0600153D RID: 5437 RVA: 0x000800C4 File Offset: 0x0007E2C4
+	// (set) Token: 0x0600153E RID: 5438 RVA: 0x000800E4 File Offset: 0x0007E2E4
 	public RecipeUnlockData.UnlockTypes UnlockType
 	{
 		get
@@ -24,9 +24,9 @@ public class RecipeUnlockData
 		}
 	}
 
-	// Token: 0x17000249 RID: 585
-	// (get) Token: 0x06001535 RID: 5429 RVA: 0x0007FFF9 File Offset: 0x0007E1F9
-	// (set) Token: 0x06001536 RID: 5430 RVA: 0x00080001 File Offset: 0x0007E201
+	// Token: 0x17000248 RID: 584
+	// (get) Token: 0x0600153F RID: 5439 RVA: 0x000800ED File Offset: 0x0007E2ED
+	// (set) Token: 0x06001540 RID: 5440 RVA: 0x000800F5 File Offset: 0x0007E2F5
 	public ItemClass Item
 	{
 		get
@@ -40,9 +40,9 @@ public class RecipeUnlockData
 		}
 	}
 
-	// Token: 0x1700024A RID: 586
-	// (get) Token: 0x06001537 RID: 5431 RVA: 0x00080011 File Offset: 0x0007E211
-	// (set) Token: 0x06001538 RID: 5432 RVA: 0x00080019 File Offset: 0x0007E219
+	// Token: 0x17000249 RID: 585
+	// (get) Token: 0x06001541 RID: 5441 RVA: 0x00080105 File Offset: 0x0007E305
+	// (set) Token: 0x06001542 RID: 5442 RVA: 0x0008010D File Offset: 0x0007E30D
 	public ProgressionClass Perk
 	{
 		get
@@ -66,9 +66,9 @@ public class RecipeUnlockData
 		}
 	}
 
-	// Token: 0x1700024B RID: 587
-	// (get) Token: 0x06001539 RID: 5433 RVA: 0x00080053 File Offset: 0x0007E253
-	// (set) Token: 0x0600153A RID: 5434 RVA: 0x0008005B File Offset: 0x0007E25B
+	// Token: 0x1700024A RID: 586
+	// (get) Token: 0x06001543 RID: 5443 RVA: 0x00080147 File Offset: 0x0007E347
+	// (set) Token: 0x06001544 RID: 5444 RVA: 0x0008014F File Offset: 0x0007E34F
 	public ChallengeGroup ChallengeGroup
 	{
 		get
@@ -82,9 +82,9 @@ public class RecipeUnlockData
 		}
 	}
 
-	// Token: 0x1700024C RID: 588
-	// (get) Token: 0x0600153B RID: 5435 RVA: 0x0008006B File Offset: 0x0007E26B
-	// (set) Token: 0x0600153C RID: 5436 RVA: 0x00080073 File Offset: 0x0007E273
+	// Token: 0x1700024B RID: 587
+	// (get) Token: 0x06001545 RID: 5445 RVA: 0x0008015F File Offset: 0x0007E35F
+	// (set) Token: 0x06001546 RID: 5446 RVA: 0x00080167 File Offset: 0x0007E367
 	public ChallengeClass Challenge
 	{
 		get
@@ -98,13 +98,13 @@ public class RecipeUnlockData
 		}
 	}
 
-	// Token: 0x0600153D RID: 5437 RVA: 0x00080083 File Offset: 0x0007E283
+	// Token: 0x06001547 RID: 5447 RVA: 0x00080177 File Offset: 0x0007E377
 	public RecipeUnlockData(string unlock)
 	{
 		this.unlockText = unlock;
 	}
 
-	// Token: 0x0600153E RID: 5438 RVA: 0x000800A0 File Offset: 0x0007E2A0
+	// Token: 0x06001548 RID: 5448 RVA: 0x00080194 File Offset: 0x0007E394
 	public void Init()
 	{
 		if (Progression.ProgressionClasses.ContainsKey(this.unlockText))
@@ -133,7 +133,7 @@ public class RecipeUnlockData
 		this.UnlockType = (GameManager.Instance.IsEditMode() ? RecipeUnlockData.UnlockTypes.PrefabEditorInvalid : RecipeUnlockData.UnlockTypes.None);
 	}
 
-	// Token: 0x0600153F RID: 5439 RVA: 0x00080138 File Offset: 0x0007E338
+	// Token: 0x06001549 RID: 5449 RVA: 0x0008022C File Offset: 0x0007E42C
 	public string GetName()
 	{
 		if (this.unlockText != "")
@@ -155,7 +155,7 @@ public class RecipeUnlockData
 		return Localization.Get(this.perk.NameKey, false, null);
 	}
 
-	// Token: 0x06001540 RID: 5440 RVA: 0x000801B0 File Offset: 0x0007E3B0
+	// Token: 0x0600154A RID: 5450 RVA: 0x000802A4 File Offset: 0x0007E4A4
 	public string GetIcon()
 	{
 		if (this.unlockText != "")
@@ -181,7 +181,7 @@ public class RecipeUnlockData
 		return "ui_game_symbol_book";
 	}
 
-	// Token: 0x06001541 RID: 5441 RVA: 0x00080220 File Offset: 0x0007E420
+	// Token: 0x0600154B RID: 5451 RVA: 0x00080314 File Offset: 0x0007E514
 	public string GetLevel(EntityPlayerLocal player, string recipeName)
 	{
 		if (this.unlockText != "")
@@ -212,13 +212,13 @@ public class RecipeUnlockData
 		return "--";
 	}
 
-	// Token: 0x06001542 RID: 5442 RVA: 0x0008032D File Offset: 0x0007E52D
+	// Token: 0x0600154C RID: 5452 RVA: 0x00080421 File Offset: 0x0007E621
 	public string GetIconAtlas()
 	{
 		return "UIAtlas";
 	}
 
-	// Token: 0x06001543 RID: 5443 RVA: 0x00080334 File Offset: 0x0007E534
+	// Token: 0x0600154D RID: 5453 RVA: 0x00080428 File Offset: 0x0007E628
 	public Color GetItemTint()
 	{
 		if (this.unlockText != "")
@@ -232,48 +232,48 @@ public class RecipeUnlockData
 		return Color.white;
 	}
 
-	// Token: 0x04000E2C RID: 3628
+	// Token: 0x04000E2F RID: 3631
 	[PublicizedFrom(EAccessModifier.Private)]
 	public RecipeUnlockData.UnlockTypes unlockType;
 
-	// Token: 0x04000E2D RID: 3629
+	// Token: 0x04000E30 RID: 3632
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string unlockText = "";
 
-	// Token: 0x04000E2E RID: 3630
+	// Token: 0x04000E31 RID: 3633
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemClass item;
 
-	// Token: 0x04000E2F RID: 3631
+	// Token: 0x04000E32 RID: 3634
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ProgressionClass perk;
 
-	// Token: 0x04000E30 RID: 3632
+	// Token: 0x04000E33 RID: 3635
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ChallengeGroup challengeGroup;
 
-	// Token: 0x04000E31 RID: 3633
+	// Token: 0x04000E34 RID: 3636
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ChallengeClass challenge;
 
-	// Token: 0x020002E3 RID: 739
+	// Token: 0x020002E2 RID: 738
 	public enum UnlockTypes
 	{
-		// Token: 0x04000E33 RID: 3635
-		None,
-		// Token: 0x04000E34 RID: 3636
-		Perk,
-		// Token: 0x04000E35 RID: 3637
-		Book,
 		// Token: 0x04000E36 RID: 3638
-		Skill,
+		None,
 		// Token: 0x04000E37 RID: 3639
-		Schematic,
+		Perk,
 		// Token: 0x04000E38 RID: 3640
-		ChallengeGroup,
+		Book,
 		// Token: 0x04000E39 RID: 3641
-		Challenge,
+		Skill,
 		// Token: 0x04000E3A RID: 3642
+		Schematic,
+		// Token: 0x04000E3B RID: 3643
+		ChallengeGroup,
+		// Token: 0x04000E3C RID: 3644
+		Challenge,
+		// Token: 0x04000E3D RID: 3645
 		PrefabEditorInvalid
 	}
 }

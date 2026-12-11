@@ -3,13 +3,13 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000DA6 RID: 3494
+// Token: 0x02000DA7 RID: 3495
 [Preserve]
 public class XUiC_SaveManagementPrompt : XUiController
 {
-	// Token: 0x17000B54 RID: 2900
-	// (get) Token: 0x06006967 RID: 26983 RVA: 0x0029C519 File Offset: 0x0029A719
-	// (set) Token: 0x06006968 RID: 26984 RVA: 0x0029C521 File Offset: 0x0029A721
+	// Token: 0x17000B56 RID: 2902
+	// (get) Token: 0x06006989 RID: 27017 RVA: 0x0029D989 File Offset: 0x0029BB89
+	// (set) Token: 0x0600698A RID: 27018 RVA: 0x0029D991 File Offset: 0x0029BB91
 	[XuiXmlBinding("showStorageType")]
 	public bool ShowStorageType
 	{
@@ -19,9 +19,9 @@ public class XUiC_SaveManagementPrompt : XUiController
 		set;
 	}
 
-	// Token: 0x17000B55 RID: 2901
-	// (get) Token: 0x06006969 RID: 26985 RVA: 0x0029C52A File Offset: 0x0029A72A
-	// (set) Token: 0x0600696A RID: 26986 RVA: 0x0029C532 File Offset: 0x0029A732
+	// Token: 0x17000B57 RID: 2903
+	// (get) Token: 0x0600698B RID: 27019 RVA: 0x0029D99A File Offset: 0x0029BB9A
+	// (set) Token: 0x0600698C RID: 27020 RVA: 0x0029D9A2 File Offset: 0x0029BBA2
 	[XuiXmlBinding("canChangeStorageType")]
 	public bool CanChangeStorageType
 	{
@@ -31,9 +31,9 @@ public class XUiC_SaveManagementPrompt : XUiController
 		set;
 	}
 
-	// Token: 0x17000B56 RID: 2902
-	// (get) Token: 0x0600696B RID: 26987 RVA: 0x0029C53B File Offset: 0x0029A73B
-	// (set) Token: 0x0600696C RID: 26988 RVA: 0x0029C543 File Offset: 0x0029A743
+	// Token: 0x17000B58 RID: 2904
+	// (get) Token: 0x0600698D RID: 27021 RVA: 0x0029D9AB File Offset: 0x0029BBAB
+	// (set) Token: 0x0600698E RID: 27022 RVA: 0x0029D9B3 File Offset: 0x0029BBB3
 	[XuiXmlBinding("applyValid")]
 	public bool ActionIsValid
 	{
@@ -43,8 +43,8 @@ public class XUiC_SaveManagementPrompt : XUiController
 		set;
 	}
 
-	// Token: 0x17000B57 RID: 2903
-	// (get) Token: 0x0600696D RID: 26989 RVA: 0x0029C54C File Offset: 0x0029A74C
+	// Token: 0x17000B59 RID: 2905
+	// (get) Token: 0x0600698F RID: 27023 RVA: 0x0029D9BC File Offset: 0x0029BBBC
 	[XuiXmlBinding("canCopy")]
 	public bool CanCopy
 	{
@@ -55,8 +55,8 @@ public class XUiC_SaveManagementPrompt : XUiController
 		}
 	}
 
-	// Token: 0x17000B58 RID: 2904
-	// (get) Token: 0x0600696E RID: 26990 RVA: 0x0029C54C File Offset: 0x0029A74C
+	// Token: 0x17000B5A RID: 2906
+	// (get) Token: 0x06006990 RID: 27024 RVA: 0x0029D9BC File Offset: 0x0029BBBC
 	[XuiXmlBinding("showNameInput")]
 	public bool ShowNameInput
 	{
@@ -67,8 +67,8 @@ public class XUiC_SaveManagementPrompt : XUiController
 		}
 	}
 
-	// Token: 0x17000B59 RID: 2905
-	// (get) Token: 0x0600696F RID: 26991 RVA: 0x0029C557 File Offset: 0x0029A757
+	// Token: 0x17000B5B RID: 2907
+	// (get) Token: 0x06006991 RID: 27025 RVA: 0x0029D9C7 File Offset: 0x0029BBC7
 	[XuiXmlBinding("showSaveDataLimit")]
 	public bool ShowSaveDataLimit
 	{
@@ -80,8 +80,8 @@ public class XUiC_SaveManagementPrompt : XUiController
 		}
 	}
 
-	// Token: 0x17000B5A RID: 2906
-	// (get) Token: 0x06006970 RID: 26992 RVA: 0x0029C56F File Offset: 0x0029A76F
+	// Token: 0x17000B5C RID: 2908
+	// (get) Token: 0x06006992 RID: 27026 RVA: 0x0029D9DF File Offset: 0x0029BBDF
 	[XuiXmlBinding("showIsArchived")]
 	public bool ShowIsArchived
 	{
@@ -92,8 +92,8 @@ public class XUiC_SaveManagementPrompt : XUiController
 		}
 	}
 
-	// Token: 0x17000B5B RID: 2907
-	// (get) Token: 0x06006971 RID: 26993 RVA: 0x0029C580 File Offset: 0x0029A780
+	// Token: 0x17000B5D RID: 2909
+	// (get) Token: 0x06006993 RID: 27027 RVA: 0x0029D9F0 File Offset: 0x0029BBF0
 	[XuiXmlBinding("canChangeIsArchived")]
 	public bool CanChangeIsArchived
 	{
@@ -105,8 +105,8 @@ public class XUiC_SaveManagementPrompt : XUiController
 		}
 	}
 
-	// Token: 0x17000B5C RID: 2908
-	// (get) Token: 0x06006972 RID: 26994 RVA: 0x0029C598 File Offset: 0x0029A798
+	// Token: 0x17000B5E RID: 2910
+	// (get) Token: 0x06006994 RID: 27028 RVA: 0x0029DA08 File Offset: 0x0029BC08
 	[XuiXmlBinding("confirmTextKey")]
 	public string ConfirmTextKey
 	{
@@ -131,8 +131,8 @@ public class XUiC_SaveManagementPrompt : XUiController
 		}
 	}
 
-	// Token: 0x17000B5D RID: 2909
-	// (get) Token: 0x06006973 RID: 26995 RVA: 0x0029C5E0 File Offset: 0x0029A7E0
+	// Token: 0x17000B5F RID: 2911
+	// (get) Token: 0x06006995 RID: 27029 RVA: 0x0029DA50 File Offset: 0x0029BC50
 	[XuiXmlBinding("titleTextKey")]
 	public string TitleTextKey
 	{
@@ -158,28 +158,28 @@ public class XUiC_SaveManagementPrompt : XUiController
 	}
 
 	// Token: 0x1400008F RID: 143
-	// (add) Token: 0x06006974 RID: 26996 RVA: 0x0029C618 File Offset: 0x0029A818
-	// (remove) Token: 0x06006975 RID: 26997 RVA: 0x0029C650 File Offset: 0x0029A850
+	// (add) Token: 0x06006996 RID: 27030 RVA: 0x0029DA88 File Offset: 0x0029BC88
+	// (remove) Token: 0x06006997 RID: 27031 RVA: 0x0029DAC0 File Offset: 0x0029BCC0
 	public event XUiC_SaveManagementPrompt.SaveManagementActionCopy OnCopyConfirmed;
 
 	// Token: 0x14000090 RID: 144
-	// (add) Token: 0x06006976 RID: 26998 RVA: 0x0029C688 File Offset: 0x0029A888
-	// (remove) Token: 0x06006977 RID: 26999 RVA: 0x0029C6C0 File Offset: 0x0029A8C0
+	// (add) Token: 0x06006998 RID: 27032 RVA: 0x0029DAF8 File Offset: 0x0029BCF8
+	// (remove) Token: 0x06006999 RID: 27033 RVA: 0x0029DB30 File Offset: 0x0029BD30
 	public event XUiC_SaveManagementPrompt.SaveManagementActionMove OnMoveConfirmed;
 
 	// Token: 0x14000091 RID: 145
-	// (add) Token: 0x06006978 RID: 27000 RVA: 0x0029C6F8 File Offset: 0x0029A8F8
-	// (remove) Token: 0x06006979 RID: 27001 RVA: 0x0029C730 File Offset: 0x0029A930
+	// (add) Token: 0x0600699A RID: 27034 RVA: 0x0029DB68 File Offset: 0x0029BD68
+	// (remove) Token: 0x0600699B RID: 27035 RVA: 0x0029DBA0 File Offset: 0x0029BDA0
 	public event XUiC_SaveManagementPrompt.SaveManagementActionApply OnApplyConfirmed;
 
-	// Token: 0x0600697A RID: 27002 RVA: 0x0029C765 File Offset: 0x0029A965
+	// Token: 0x0600699C RID: 27036 RVA: 0x0029DBD5 File Offset: 0x0029BDD5
 	public override void Init()
 	{
 		base.Init();
 		this.txtSaveName.UIInput.onValidate = new UIInput.OnValidate(GameUtils.ValidateGameNameInput);
 	}
 
-	// Token: 0x0600697B RID: 27003 RVA: 0x0029C78C File Offset: 0x0029A98C
+	// Token: 0x0600699D RID: 27037 RVA: 0x0029DBFC File Offset: 0x0029BDFC
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -193,7 +193,7 @@ public class XUiC_SaveManagementPrompt : XUiController
 		this.dataManagementBar.SetDisplayMode(XUiC_DataManagementBar.DisplayMode.Selection);
 	}
 
-	// Token: 0x0600697C RID: 27004 RVA: 0x0029C7DD File Offset: 0x0029A9DD
+	// Token: 0x0600699E RID: 27038 RVA: 0x0029DC4D File Offset: 0x0029BE4D
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void cleanLinks()
 	{
@@ -205,7 +205,7 @@ public class XUiC_SaveManagementPrompt : XUiController
 		this.OnApplyConfirmed = null;
 	}
 
-	// Token: 0x0600697D RID: 27005 RVA: 0x0029C80C File Offset: 0x0029AA0C
+	// Token: 0x0600699F RID: 27039 RVA: 0x0029DC7C File Offset: 0x0029BE7C
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -216,7 +216,7 @@ public class XUiC_SaveManagementPrompt : XUiController
 		base.handleDirtyUpdateDefault();
 	}
 
-	// Token: 0x0600697E RID: 27006 RVA: 0x0029C868 File Offset: 0x0029AA68
+	// Token: 0x060069A0 RID: 27040 RVA: 0x0029DCD8 File Offset: 0x0029BED8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void configureSaveDataLimitAllowedValues(UserDataStorageType _storageType)
 	{
@@ -232,7 +232,7 @@ public class XUiC_SaveManagementPrompt : XUiController
 		}
 	}
 
-	// Token: 0x0600697F RID: 27007 RVA: 0x0029C8C0 File Offset: 0x0029AAC0
+	// Token: 0x060069A1 RID: 27041 RVA: 0x0029DD30 File Offset: 0x0029BF30
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool validateSizeLimit(out long _pendingSaveBytes)
 	{
@@ -257,7 +257,7 @@ public class XUiC_SaveManagementPrompt : XUiController
 		return true;
 	}
 
-	// Token: 0x06006980 RID: 27008 RVA: 0x0029C970 File Offset: 0x0029AB70
+	// Token: 0x060069A2 RID: 27042 RVA: 0x0029DDE0 File Offset: 0x0029BFE0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void validate()
 	{
@@ -281,7 +281,7 @@ public class XUiC_SaveManagementPrompt : XUiController
 		base.RefreshBindings();
 	}
 
-	// Token: 0x06006981 RID: 27009 RVA: 0x0029CADC File Offset: 0x0029ACDC
+	// Token: 0x060069A3 RID: 27043 RVA: 0x0029DF4C File Offset: 0x0029C14C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateDataBarPreview(long _pendingBytes, bool _storageChanged)
 	{
@@ -339,14 +339,14 @@ public class XUiC_SaveManagementPrompt : XUiController
 		this.dataManagementBar.SetDisplayMode(XUiC_DataManagementBar.DisplayMode.Selection);
 	}
 
-	// Token: 0x06006982 RID: 27010 RVA: 0x0029CCA8 File Offset: 0x0029AEA8
+	// Token: 0x060069A4 RID: 27044 RVA: 0x0029E118 File Offset: 0x0029C318
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool validateNameAvailable(string _name, UserDataStorageType _storageType)
 	{
 		return !string.IsNullOrEmpty(_name) && !SdDirectory.Exists(GameIO.GetSaveGameDir(this.worldInfo.Name, _name, _storageType));
 	}
 
-	// Token: 0x06006983 RID: 27011 RVA: 0x0029CCCE File Offset: 0x0029AECE
+	// Token: 0x060069A5 RID: 27045 RVA: 0x0029E13E File Offset: 0x0029C33E
 	[XuiBindEvent("OnChangeHandler", "txtSaveName")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void TxtSaveName_OnChanged(XUiController _sender, string _text, bool _changeFromCode)
@@ -354,7 +354,7 @@ public class XUiC_SaveManagementPrompt : XUiController
 		this.validate();
 	}
 
-	// Token: 0x06006984 RID: 27012 RVA: 0x0029CCD6 File Offset: 0x0029AED6
+	// Token: 0x060069A6 RID: 27046 RVA: 0x0029E146 File Offset: 0x0029C346
 	[XuiBindEvent("OnValueChanged", "cbxStorageType")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CbxStorageType_OnValueChanged(XUiController _sender, UserDataStorageType _oldValue, UserDataStorageType _newValue)
@@ -364,7 +364,7 @@ public class XUiC_SaveManagementPrompt : XUiController
 		this.validate();
 	}
 
-	// Token: 0x06006985 RID: 27013 RVA: 0x0029CCCE File Offset: 0x0029AECE
+	// Token: 0x060069A7 RID: 27047 RVA: 0x0029E13E File Offset: 0x0029C33E
 	[XuiBindEvent("OnValueChanged", "cbxIsArchived")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CbxIsArchived_OnValueChanged(XUiController _sender, bool _oldValue, bool _newValue)
@@ -372,7 +372,7 @@ public class XUiC_SaveManagementPrompt : XUiController
 		this.validate();
 	}
 
-	// Token: 0x06006986 RID: 27014 RVA: 0x0029CCCE File Offset: 0x0029AECE
+	// Token: 0x060069A8 RID: 27048 RVA: 0x0029E13E File Offset: 0x0029C33E
 	[XuiBindEvent("OnValueChanged", "cbxSaveDataLimit")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CbxSaveDataLimit_OnValueChanged(XUiController _sender, SaveDataLimitType _oldValue, SaveDataLimitType _newValue)
@@ -380,14 +380,14 @@ public class XUiC_SaveManagementPrompt : XUiController
 		this.validate();
 	}
 
-	// Token: 0x06006987 RID: 27015 RVA: 0x0029CD06 File Offset: 0x0029AF06
+	// Token: 0x060069A9 RID: 27049 RVA: 0x0029E176 File Offset: 0x0029C376
 	public void Cancel()
 	{
 		this.xui.playerUI.windowManager.Close(this.windowGroup, false);
 		this.cleanLinks();
 	}
 
-	// Token: 0x06006988 RID: 27016 RVA: 0x0029CD2A File Offset: 0x0029AF2A
+	// Token: 0x060069AA RID: 27050 RVA: 0x0029E19A File Offset: 0x0029C39A
 	[XuiBindEvent("OnPress", "btnCancel")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnCancel_OnPressed(XUiController _sender, int _mouseButton)
@@ -395,7 +395,7 @@ public class XUiC_SaveManagementPrompt : XUiController
 		this.Cancel();
 	}
 
-	// Token: 0x06006989 RID: 27017 RVA: 0x0029CD34 File Offset: 0x0029AF34
+	// Token: 0x060069AB RID: 27051 RVA: 0x0029E1A4 File Offset: 0x0029C3A4
 	[XuiBindEvent("OnPress", "btnConfirm")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnConfirm_OnPressed(XUiController _sender, int _mouseButton)
@@ -425,7 +425,7 @@ public class XUiC_SaveManagementPrompt : XUiController
 		this.cleanLinks();
 	}
 
-	// Token: 0x0600698A RID: 27018 RVA: 0x0029CE14 File Offset: 0x0029B014
+	// Token: 0x060069AC RID: 27052 RVA: 0x0029E284 File Offset: 0x0029C484
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void performCopy(string _targetName, UserDataStorageType _storageType, bool _isArchived, long _reservedBytes)
 	{
@@ -457,7 +457,7 @@ public class XUiC_SaveManagementPrompt : XUiController
 		onCopyConfirmed(saveCopyResultInfo.Result, _targetName, this.worldInfo.Name, userDataStorageType);
 	}
 
-	// Token: 0x0600698B RID: 27019 RVA: 0x0029CECC File Offset: 0x0029B0CC
+	// Token: 0x060069AD RID: 27053 RVA: 0x0029E33C File Offset: 0x0029C53C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void performMove(string _targetName, UserDataStorageType _storageType, bool _isArchived, long _reservedBytes)
 	{
@@ -489,7 +489,7 @@ public class XUiC_SaveManagementPrompt : XUiController
 		onMoveConfirmed(saveMoveResultInfo.Result, _targetName, this.worldInfo.Name, userDataStorageType);
 	}
 
-	// Token: 0x0600698C RID: 27020 RVA: 0x0029CF84 File Offset: 0x0029B184
+	// Token: 0x060069AE RID: 27054 RVA: 0x0029E3F4 File Offset: 0x0029C5F4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void performApply(bool _isArchived, long _reservedBytes)
 	{
@@ -507,7 +507,7 @@ public class XUiC_SaveManagementPrompt : XUiController
 		onApplyConfirmed();
 	}
 
-	// Token: 0x0600698D RID: 27021 RVA: 0x0029CFD8 File Offset: 0x0029B1D8
+	// Token: 0x060069AF RID: 27055 RVA: 0x0029E448 File Offset: 0x0029C648
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setValues(XUiC_SaveManagementPrompt.SaveManagementMode _mode, SaveInfoProvider.SaveEntryInfo _saveInfo, SaveInfoProvider.WorldEntryInfo _worldInfo)
 	{
@@ -551,7 +551,7 @@ public class XUiC_SaveManagementPrompt : XUiController
 		this.validate();
 	}
 
-	// Token: 0x0600698E RID: 27022 RVA: 0x0029D16C File Offset: 0x0029B36C
+	// Token: 0x060069B0 RID: 27056 RVA: 0x0029E5DC File Offset: 0x0029C7DC
 	public static void Show(XUi _xui, XUiC_DataManagementBar _dataManagementBar, XUiC_SaveManagementPrompt.SaveManagementMode _mode, SaveInfoProvider.SaveEntryInfo _saveInfo, SaveInfoProvider.WorldEntryInfo _worldInfo, XUiC_SaveManagementPrompt.SaveManagementActionCopy _onCopied, XUiC_SaveManagementPrompt.SaveManagementActionMove _onMoved, XUiC_SaveManagementPrompt.SaveManagementActionApply _onApplied)
 	{
 		XUiC_SaveManagementPrompt childByType = _xui.GetChildByType<XUiC_SaveManagementPrompt>();
@@ -563,78 +563,78 @@ public class XUiC_SaveManagementPrompt : XUiController
 		_xui.playerUI.windowManager.Open(childByType.windowGroup, false);
 	}
 
-	// Token: 0x0400513A RID: 20794
+	// Token: 0x0400514D RID: 20813
 	[XuiBindComponent("btnCancel", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnCancel;
 
-	// Token: 0x0400513B RID: 20795
+	// Token: 0x0400514E RID: 20814
 	[XuiBindComponent("btnConfirm", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnConfirm;
 
-	// Token: 0x0400513C RID: 20796
+	// Token: 0x0400514F RID: 20815
 	[XuiBindComponent("txtSaveName", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_TextInput txtSaveName;
 
-	// Token: 0x0400513D RID: 20797
+	// Token: 0x04005150 RID: 20816
 	[XuiBindComponent("cbxStorageType", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxEnum<UserDataStorageType> cbxStorageType;
 
-	// Token: 0x0400513E RID: 20798
+	// Token: 0x04005151 RID: 20817
 	[XuiBindComponent("cbxIsArchived", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxBool cbxIsArchived;
 
-	// Token: 0x0400513F RID: 20799
+	// Token: 0x04005152 RID: 20818
 	[XuiBindComponent("cbxSaveDataLimit", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxEnum<SaveDataLimitType> cbxSaveDataLimit;
 
-	// Token: 0x04005140 RID: 20800
+	// Token: 0x04005153 RID: 20819
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_DataManagementBar dataManagementBar;
 
-	// Token: 0x04005141 RID: 20801
+	// Token: 0x04005154 RID: 20820
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_SaveManagementPrompt.SaveManagementMode mode;
 
-	// Token: 0x04005144 RID: 20804
+	// Token: 0x04005157 RID: 20823
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isRemoteSave;
 
-	// Token: 0x04005146 RID: 20806
+	// Token: 0x04005159 RID: 20825
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isMove;
 
-	// Token: 0x04005147 RID: 20807
+	// Token: 0x0400515A RID: 20826
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SaveInfoProvider.SaveEntryInfo saveInfo;
 
-	// Token: 0x04005148 RID: 20808
+	// Token: 0x0400515B RID: 20827
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SaveInfoProvider.WorldEntryInfo worldInfo;
 
-	// Token: 0x02000DA7 RID: 3495
+	// Token: 0x02000DA8 RID: 3496
 	public enum SaveManagementMode
 	{
-		// Token: 0x0400514D RID: 20813
+		// Token: 0x04005160 RID: 20832
 		Copy,
-		// Token: 0x0400514E RID: 20814
+		// Token: 0x04005161 RID: 20833
 		Manage
 	}
 
-	// Token: 0x02000DA8 RID: 3496
-	// (Invoke) Token: 0x06006991 RID: 27025
+	// Token: 0x02000DA9 RID: 3497
+	// (Invoke) Token: 0x060069B3 RID: 27059
 	public delegate void SaveManagementActionCopy(UserDataManagement.Result _result, string _targetSaveName, string _worldName, UserDataStorageType _expectedWorldStorage);
 
-	// Token: 0x02000DA9 RID: 3497
-	// (Invoke) Token: 0x06006995 RID: 27029
+	// Token: 0x02000DAA RID: 3498
+	// (Invoke) Token: 0x060069B7 RID: 27063
 	public delegate void SaveManagementActionMove(UserDataManagement.Result _result, string _targetSaveName, string _worldName, UserDataStorageType _expectedWorldStorage);
 
-	// Token: 0x02000DAA RID: 3498
-	// (Invoke) Token: 0x06006999 RID: 27033
+	// Token: 0x02000DAB RID: 3499
+	// (Invoke) Token: 0x060069BB RID: 27067
 	public delegate void SaveManagementActionApply();
 }

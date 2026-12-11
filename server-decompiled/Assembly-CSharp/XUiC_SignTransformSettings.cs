@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x0200105F RID: 4191
+// Token: 0x02001061 RID: 4193
 [Preserve]
 public class XUiC_SignTransformSettings : XUiC_SignLayerSettings
 {
-	// Token: 0x06008491 RID: 33937 RVA: 0x00329C3C File Offset: 0x00327E3C
+	// Token: 0x060084B7 RID: 33975 RVA: 0x0032B564 File Offset: 0x00329764
 	public override void Init()
 	{
 		base.Init();
@@ -24,7 +24,7 @@ public class XUiC_SignTransformSettings : XUiC_SignLayerSettings
 		base.SetDefaultValue("txtScale", new ValueTuple<float, float>(SignData.SignTransform.Defaults.scale.x, SignData.SignTransform.Defaults.scale.y));
 	}
 
-	// Token: 0x06008492 RID: 33938 RVA: 0x00329DE4 File Offset: 0x00327FE4
+	// Token: 0x060084B8 RID: 33976 RVA: 0x0032B70C File Offset: 0x0032990C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnChangeHandler(XUiController _sender, string _text, bool _changeFromCode)
 	{
@@ -95,7 +95,7 @@ public class XUiC_SignTransformSettings : XUiC_SignLayerSettings
 		onLayerSettingsChanged();
 	}
 
-	// Token: 0x06008493 RID: 33939 RVA: 0x00329F48 File Offset: 0x00328148
+	// Token: 0x060084B9 RID: 33977 RVA: 0x0032B870 File Offset: 0x00329A70
 	public override void SetLayer(SignData.SignLayer layer)
 	{
 		this.currentLayer = layer;
@@ -115,27 +115,27 @@ public class XUiC_SignTransformSettings : XUiC_SignLayerSettings
 		this.txtScaleB.Text = layer.transform.scale.y.ToString("F4");
 	}
 
-	// Token: 0x0400626E RID: 25198
+	// Token: 0x04006283 RID: 25219
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput txtPositionA;
 
-	// Token: 0x0400626F RID: 25199
+	// Token: 0x04006284 RID: 25220
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput txtPositionB;
 
-	// Token: 0x04006270 RID: 25200
+	// Token: 0x04006285 RID: 25221
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput txtRotation;
 
-	// Token: 0x04006271 RID: 25201
+	// Token: 0x04006286 RID: 25222
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput txtScaleA;
 
-	// Token: 0x04006272 RID: 25202
+	// Token: 0x04006287 RID: 25223
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_TextInput txtScaleB;
 
-	// Token: 0x04006273 RID: 25203
+	// Token: 0x04006288 RID: 25224
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SignData.SignLayer currentLayer;
 }

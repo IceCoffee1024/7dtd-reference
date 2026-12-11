@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
-// Token: 0x020013ED RID: 5101
+// Token: 0x020013F2 RID: 5106
 public class ChunkGroupVisualiser : SingletonMonoBehaviour<ChunkGroupVisualiser>
 {
-	// Token: 0x06009FF9 RID: 40953 RVA: 0x003C5D98 File Offset: 0x003C3F98
+	// Token: 0x0600A032 RID: 41010 RVA: 0x003C82E8 File Offset: 0x003C64E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDrawGizmos()
 	{
@@ -25,7 +25,7 @@ public class ChunkGroupVisualiser : SingletonMonoBehaviour<ChunkGroupVisualiser>
 		}
 	}
 
-	// Token: 0x06009FFA RID: 40954 RVA: 0x003C5E70 File Offset: 0x003C4070
+	// Token: 0x0600A033 RID: 41011 RVA: 0x003C83C0 File Offset: 0x003C65C0
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public void SetGroups(IEnumerable<LongSetGroups.Group> chunkGroups)
 	{
@@ -44,12 +44,12 @@ public class ChunkGroupVisualiser : SingletonMonoBehaviour<ChunkGroupVisualiser>
 		}
 	}
 
-	// Token: 0x04007931 RID: 31025
+	// Token: 0x04007955 RID: 31061
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float alpha = 0.25f;
 
-	// Token: 0x04007932 RID: 31026
+	// Token: 0x04007956 RID: 31062
 	[TupleElementNames(new string[] { "color", "positions" })]
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]

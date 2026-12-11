@@ -2,12 +2,12 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020007F3 RID: 2035
+// Token: 0x020007F4 RID: 2036
 [Preserve]
 public class NetPackageEntityRotation : NetPackageEntityTargeted
 {
-	// Token: 0x17000661 RID: 1633
-	// (get) Token: 0x06003BF6 RID: 15350 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x17000660 RID: 1632
+	// (get) Token: 0x06003C15 RID: 15381 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool ReliableDelivery
 	{
 		get
@@ -16,7 +16,7 @@ public class NetPackageEntityRotation : NetPackageEntityTargeted
 		}
 	}
 
-	// Token: 0x06003BF7 RID: 15351 RVA: 0x001816BE File Offset: 0x0017F8BE
+	// Token: 0x06003C16 RID: 15382 RVA: 0x00181F6A File Offset: 0x0018016A
 	public NetPackageEntityRotation Setup(int _entityId, Vector3i _rot, Quaternion _qrot, bool _bUseQRot)
 	{
 		base.Setup(_entityId);
@@ -26,7 +26,7 @@ public class NetPackageEntityRotation : NetPackageEntityTargeted
 		return this;
 	}
 
-	// Token: 0x06003BF8 RID: 15352 RVA: 0x001816E0 File Offset: 0x0017F8E0
+	// Token: 0x06003C17 RID: 15383 RVA: 0x00181F8C File Offset: 0x0018018C
 	public override void read(PooledBinaryReader _br)
 	{
 		base.read(_br);
@@ -39,7 +39,7 @@ public class NetPackageEntityRotation : NetPackageEntityTargeted
 		this.qrot = new Quaternion(_br.ReadSingle(), _br.ReadSingle(), _br.ReadSingle(), _br.ReadSingle());
 	}
 
-	// Token: 0x06003BF9 RID: 15353 RVA: 0x0018174C File Offset: 0x0017F94C
+	// Token: 0x06003C18 RID: 15384 RVA: 0x00181FF8 File Offset: 0x001801F8
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -57,7 +57,7 @@ public class NetPackageEntityRotation : NetPackageEntityTargeted
 		_bw.Write(this.qrot.w);
 	}
 
-	// Token: 0x06003BFA RID: 15354 RVA: 0x001817F4 File Offset: 0x0017F9F4
+	// Token: 0x06003C19 RID: 15385 RVA: 0x001820A0 File Offset: 0x001802A0
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -87,15 +87,15 @@ public class NetPackageEntityRotation : NetPackageEntityTargeted
 		entity.SetRotFromNetwork(vector, 3);
 	}
 
-	// Token: 0x040030C7 RID: 12487
+	// Token: 0x040030D9 RID: 12505
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Vector3i rot;
 
-	// Token: 0x040030C8 RID: 12488
+	// Token: 0x040030DA RID: 12506
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public Quaternion qrot;
 
-	// Token: 0x040030C9 RID: 12489
+	// Token: 0x040030DB RID: 12507
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public bool bUseQRotation;
 }

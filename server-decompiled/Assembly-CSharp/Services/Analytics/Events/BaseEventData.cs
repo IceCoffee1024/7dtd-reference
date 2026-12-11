@@ -8,23 +8,23 @@ using UnityEngine;
 
 namespace Services.Analytics.Events
 {
-	// Token: 0x020016B5 RID: 5813
+	// Token: 0x020016C3 RID: 5827
 	[JsonObject(MemberSerialization.OptIn, ItemNullValueHandling = NullValueHandling.Ignore)]
 	public abstract class BaseEventData : IAnalyticsEventData
 	{
-		// Token: 0x170015FF RID: 5631
-		// (get) Token: 0x0600B584 RID: 46468
+		// Token: 0x1700161D RID: 5661
+		// (get) Token: 0x0600B5F8 RID: 46584
 		public abstract string EventType { get; }
 
-		// Token: 0x17001600 RID: 5632
-		// (get) Token: 0x0600B585 RID: 46469 RVA: 0x0043D6C0 File Offset: 0x0043B8C0
+		// Token: 0x1700161E RID: 5662
+		// (get) Token: 0x0600B5F9 RID: 46585 RVA: 0x0044078D File Offset: 0x0043E98D
 		[JsonProperty(PropertyName = "provider_user_id")]
 		[Description("The unique player identifier based on the provider_id (anonymized)")]
 		[KrakenIdTransform("$.provider_user_id")]
 		public string ProviderUserId { get; }
 
-		// Token: 0x17001601 RID: 5633
-		// (get) Token: 0x0600B586 RID: 46470 RVA: 0x0043D6C8 File Offset: 0x0043B8C8
+		// Token: 0x1700161F RID: 5663
+		// (get) Token: 0x0600B5FA RID: 46586 RVA: 0x00440798 File Offset: 0x0043E998
 		[JsonProperty(PropertyName = "session_build")]
 		[Description("The name of the build used for the game session initiated (patch/CL number)")]
 		public string SessionBuild
@@ -35,8 +35,8 @@ namespace Services.Analytics.Events
 			}
 		}
 
-		// Token: 0x17001602 RID: 5634
-		// (get) Token: 0x0600B587 RID: 46471 RVA: 0x0043D6E7 File Offset: 0x0043B8E7
+		// Token: 0x17001620 RID: 5664
+		// (get) Token: 0x0600B5FB RID: 46587 RVA: 0x004407B7 File Offset: 0x0043E9B7
 		[JsonProperty(PropertyName = "game_version")]
 		[Description("The name of the game version (Major.Minor.Hotfix)")]
 		public string GameVersion
@@ -47,14 +47,14 @@ namespace Services.Analytics.Events
 			}
 		}
 
-		// Token: 0x17001603 RID: 5635
-		// (get) Token: 0x0600B588 RID: 46472 RVA: 0x0043D6F3 File Offset: 0x0043B8F3
+		// Token: 0x17001621 RID: 5665
+		// (get) Token: 0x0600B5FC RID: 46588 RVA: 0x004407C3 File Offset: 0x0043E9C3
 		[JsonProperty(PropertyName = "easy_anti_cheat_enabled")]
 		[Description("TRUE if the player launched with EAC activated")]
 		public bool EasyAntiCheatEnabled { get; }
 
-		// Token: 0x17001604 RID: 5636
-		// (get) Token: 0x0600B589 RID: 46473 RVA: 0x0043D6FB File Offset: 0x0043B8FB
+		// Token: 0x17001622 RID: 5666
+		// (get) Token: 0x0600B5FD RID: 46589 RVA: 0x004407CB File Offset: 0x0043E9CB
 		[JsonProperty(PropertyName = "steam_branch_name")]
 		[Description("The name of the steam branch")]
 		public string SteamBranchName
@@ -76,19 +76,19 @@ namespace Services.Analytics.Events
 			}
 		}
 
-		// Token: 0x17001605 RID: 5637
-		// (get) Token: 0x0600B58A RID: 46474 RVA: 0x0043D723 File Offset: 0x0043B923
+		// Token: 0x17001623 RID: 5667
+		// (get) Token: 0x0600B5FE RID: 46590 RVA: 0x004407F3 File Offset: 0x0043E9F3
 		[JsonProperty(PropertyName = "platform")]
 		[Description("The platform that the game session was initiated on.")]
 		public string Platform { get; }
 
-		// Token: 0x17001606 RID: 5638
-		// (get) Token: 0x0600B58B RID: 46475 RVA: 0x0043D72B File Offset: 0x0043B92B
+		// Token: 0x17001624 RID: 5668
+		// (get) Token: 0x0600B5FF RID: 46591 RVA: 0x004407FB File Offset: 0x0043E9FB
 		[JsonProperty(PropertyName = "provider")]
 		[Description("Provider Used to launch the game (Steam, XBL, PSN)")]
 		public string Provider { get; }
 
-		// Token: 0x0600B58C RID: 46476 RVA: 0x0043D734 File Offset: 0x0043B934
+		// Token: 0x0600B600 RID: 46592 RVA: 0x00440804 File Offset: 0x0043EA04
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public BaseEventData()
 		{

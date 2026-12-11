@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A09 RID: 6665
+	// Token: 0x02001A1B RID: 6683
 	[Preserve]
 	public class ActionResetMap : ActionBaseClientAction
 	{
-		// Token: 0x0600CBA5 RID: 52133 RVA: 0x004A59F8 File Offset: 0x004A3BF8
+		// Token: 0x0600CC15 RID: 52245 RVA: 0x004A8D0C File Offset: 0x004A6F0C
 		public override void OnClientPerform(Entity target)
 		{
 			EntityPlayerLocal entityPlayerLocal = target as EntityPlayerLocal;
@@ -34,7 +34,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CBA6 RID: 52134 RVA: 0x004A5AA7 File Offset: 0x004A3CA7
+		// Token: 0x0600CC16 RID: 52246 RVA: 0x004A8DBB File Offset: 0x004A6FBB
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -42,7 +42,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseBool(ActionResetMap.PropRemoveWaypoints, ref this.removeWaypoints);
 		}
 
-		// Token: 0x0600CBA7 RID: 52135 RVA: 0x004A5AD2 File Offset: 0x004A3CD2
+		// Token: 0x0600CC17 RID: 52247 RVA: 0x004A8DE6 File Offset: 0x004A6FE6
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -53,19 +53,19 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009A1E RID: 39454
+		// Token: 0x04009A89 RID: 39561
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool removeDiscovery;
 
-		// Token: 0x04009A1F RID: 39455
+		// Token: 0x04009A8A RID: 39562
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool removeWaypoints;
 
-		// Token: 0x04009A20 RID: 39456
+		// Token: 0x04009A8B RID: 39563
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropRemoveDiscovery = "remove_discovery";
 
-		// Token: 0x04009A21 RID: 39457
+		// Token: 0x04009A8C RID: 39564
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropRemoveWaypoints = "remove_waypoints";
 	}

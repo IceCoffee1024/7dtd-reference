@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02001328 RID: 4904
+// Token: 0x0200132D RID: 4909
 public class UpdateLight : MonoBehaviour
 {
-	// Token: 0x06009ABC RID: 39612 RVA: 0x003AA438 File Offset: 0x003A8638
+	// Token: 0x06009AF5 RID: 39669 RVA: 0x003AC960 File Offset: 0x003AAB60
 	public void AddRendererNameToIgnore(string _name)
 	{
 		if (this.IgnoreNamedRenderersList == null)
@@ -15,7 +15,7 @@ public class UpdateLight : MonoBehaviour
 		this.IgnoreNamedRenderersList.Add(_name);
 	}
 
-	// Token: 0x06009ABD RID: 39613 RVA: 0x003AA45C File Offset: 0x003A865C
+	// Token: 0x06009AF6 RID: 39670 RVA: 0x003AC984 File Offset: 0x003AAB84
 	public void SetTintColorForItem(Vector3 _color)
 	{
 		Color color = new Color(_color.x, _color.y, _color.z, 1f);
@@ -31,7 +31,7 @@ public class UpdateLight : MonoBehaviour
 		UpdateLight.rendererList.Clear();
 	}
 
-	// Token: 0x06009ABE RID: 39614 RVA: 0x003AA4F4 File Offset: 0x003A86F4
+	// Token: 0x06009AF7 RID: 39671 RVA: 0x003ACA1C File Offset: 0x003AAC1C
 	public static void SetTintColor(Transform _t, Color _color)
 	{
 		_t.GetComponentsInChildren<Renderer>(UpdateLight.rendererList);
@@ -42,7 +42,7 @@ public class UpdateLight : MonoBehaviour
 		UpdateLight.rendererList.Clear();
 	}
 
-	// Token: 0x06009ABF RID: 39615 RVA: 0x003AA53C File Offset: 0x003A873C
+	// Token: 0x06009AF8 RID: 39672 RVA: 0x003ACA64 File Offset: 0x003AAC64
 	public static void SetTintColor(Renderer _r, Color _color)
 	{
 		Material[] materials = _r.materials;
@@ -60,7 +60,7 @@ public class UpdateLight : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009AC0 RID: 39616 RVA: 0x003AA597 File Offset: 0x003A8797
+	// Token: 0x06009AF9 RID: 39673 RVA: 0x003ACABF File Offset: 0x003AACBF
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnEnable()
 	{
@@ -71,19 +71,19 @@ public class UpdateLight : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009AC1 RID: 39617 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06009AFA RID: 39674 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnDisable()
 	{
 	}
 
-	// Token: 0x06009AC2 RID: 39618 RVA: 0x003AA5A7 File Offset: 0x003A87A7
+	// Token: 0x06009AFB RID: 39675 RVA: 0x003ACACF File Offset: 0x003AACCF
 	public void Reset()
 	{
 		this.appliedLit = -1f;
 	}
 
-	// Token: 0x06009AC3 RID: 39619 RVA: 0x003AA5B4 File Offset: 0x003A87B4
+	// Token: 0x06009AFC RID: 39676 RVA: 0x003ACADC File Offset: 0x003AACDC
 	public virtual void ManagerFirstUpdate()
 	{
 		base.gameObject.TryGetComponent<Entity>(out this.entity);
@@ -92,7 +92,7 @@ public class UpdateLight : MonoBehaviour
 		this.UpdateLighting(1f);
 	}
 
-	// Token: 0x06009AC4 RID: 39620 RVA: 0x003AA5EC File Offset: 0x003A87EC
+	// Token: 0x06009AFD RID: 39677 RVA: 0x003ACB14 File Offset: 0x003AAD14
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetFloatProp<T>(string varName, float value, List<T> _rends) where T : Renderer
 	{
@@ -104,7 +104,7 @@ public class UpdateLight : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009AC5 RID: 39621 RVA: 0x003AA644 File Offset: 0x003A8844
+	// Token: 0x06009AFE RID: 39678 RVA: 0x003ACB6C File Offset: 0x003AAD6C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ApplyLit(float _lit)
 	{
@@ -128,7 +128,7 @@ public class UpdateLight : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009AC6 RID: 39622 RVA: 0x003AA6D8 File Offset: 0x003A88D8
+	// Token: 0x06009AFF RID: 39679 RVA: 0x003ACC00 File Offset: 0x003AAE00
 	public void UpdateLighting(float _step)
 	{
 		if (this.entity)
@@ -158,48 +158,48 @@ public class UpdateLight : MonoBehaviour
 		}
 	}
 
-	// Token: 0x04007493 RID: 29843
+	// Token: 0x040074B7 RID: 29879
 	public bool IsDynamicObject;
 
-	// Token: 0x04007494 RID: 29844
+	// Token: 0x040074B8 RID: 29880
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float currentLit;
 
-	// Token: 0x04007495 RID: 29845
+	// Token: 0x040074B9 RID: 29881
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float targetLit;
 
-	// Token: 0x04007496 RID: 29846
+	// Token: 0x040074BA RID: 29882
 	public float appliedLit = -1f;
 
-	// Token: 0x04007497 RID: 29847
+	// Token: 0x040074BB RID: 29883
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public List<string> IgnoreNamedRenderersList;
 
-	// Token: 0x04007498 RID: 29848
+	// Token: 0x040074BC RID: 29884
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Entity entity;
 
-	// Token: 0x04007499 RID: 29849
+	// Token: 0x040074BD RID: 29885
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static readonly List<Renderer> rendererList = new List<Renderer>();
 
-	// Token: 0x0400749A RID: 29850
+	// Token: 0x040074BE RID: 29886
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static readonly List<MeshRenderer> meshRendererList = new List<MeshRenderer>();
 
-	// Token: 0x0400749B RID: 29851
+	// Token: 0x040074BF RID: 29887
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static readonly List<SkinnedMeshRenderer> skinnedMeshRendererList = new List<SkinnedMeshRenderer>();
 
-	// Token: 0x0400749C RID: 29852
+	// Token: 0x040074C0 RID: 29888
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static MaterialPropertyBlock props;

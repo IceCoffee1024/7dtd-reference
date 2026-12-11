@@ -2,10 +2,10 @@
 using System.IO;
 using System.Linq;
 
-// Token: 0x020014DF RID: 5343
+// Token: 0x020014E4 RID: 5348
 public class StockFileHashes
 {
-	// Token: 0x0600A701 RID: 42753 RVA: 0x003E2AA8 File Offset: 0x003E0CA8
+	// Token: 0x0600A73A RID: 42810 RVA: 0x003E5224 File Offset: 0x003E3424
 	public static bool HasStockXMLs()
 	{
 		string applicationPath = GameIO.GetApplicationPath();
@@ -21,7 +21,7 @@ public class StockFileHashes
 		return flag;
 	}
 
-	// Token: 0x04007C5C RID: 31836
+	// Token: 0x04007C80 RID: 31872
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static StockFileHashes.HashDef[] hashDefinitions = new StockFileHashes.HashDef[]
 	{
@@ -47,8 +47,8 @@ public class StockFileHashes
 		}),
 		new StockFileHashes.HashDef("Data/Config/buffs.xml", new byte[]
 		{
-			200, 157, 0, 94, 191, 139, 88, 167, 213, 167,
-			35, 21, 18, 22, 87, 43
+			119, 161, 80, 206, 182, 239, 9, 173, 109, 12,
+			7, 60, 135, 79, 149, 56
 		}),
 		new StockFileHashes.HashDef("Data/Config/challenges.xml", new byte[]
 		{
@@ -97,8 +97,8 @@ public class StockFileHashes
 		}),
 		new StockFileHashes.HashDef("Data/Config/items.xml", new byte[]
 		{
-			184, 248, 96, 142, 176, 133, 47, 134, 20, 229,
-			38, 143, 106, 76, 166, 155
+			146, 83, 172, 79, 134, 95, 47, 250, 219, 158,
+			199, 176, 197, 110, 173, 214
 		}),
 		new StockFileHashes.HashDef("Data/Config/item_modifiers.xml", new byte[]
 		{
@@ -152,8 +152,8 @@ public class StockFileHashes
 		}),
 		new StockFileHashes.HashDef("Data/Config/progression.xml", new byte[]
 		{
-			182, 75, 68, 171, 126, 228, 50, 194, 140, 208,
-			76, 168, 85, 108, 204, 73
+			94, 38, 73, 193, 165, 17, 131, 27, 28, 48,
+			116, 186, 141, 54, 204, 42
 		}),
 		new StockFileHashes.HashDef("Data/Config/qualityinfo.xml", new byte[]
 		{
@@ -182,8 +182,8 @@ public class StockFileHashes
 		}),
 		new StockFileHashes.HashDef("Data/Config/shapes.xml", new byte[]
 		{
-			217, 222, 243, 93, 36, 150, 57, 2, 1, 225,
-			157, 135, 116, 167, 185, 90
+			134, 254, 31, 84, 224, 45, 168, 94, 211, 132,
+			158, 253, 53, 64, 11, 248
 		}),
 		new StockFileHashes.HashDef("Data/Config/signs.xml", new byte[]
 		{
@@ -287,21 +287,21 @@ public class StockFileHashes
 		})
 	};
 
-	// Token: 0x020014E0 RID: 5344
+	// Token: 0x020014E5 RID: 5349
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct HashDef
 	{
-		// Token: 0x0600A704 RID: 42756 RVA: 0x003E3298 File Offset: 0x003E1498
+		// Token: 0x0600A73D RID: 42813 RVA: 0x003E5A14 File Offset: 0x003E3C14
 		public HashDef(string _filename, byte[] _hash)
 		{
 			this.filename = _filename;
 			this.hash = _hash;
 		}
 
-		// Token: 0x04007C5D RID: 31837
+		// Token: 0x04007C81 RID: 31873
 		public string filename;
 
-		// Token: 0x04007C5E RID: 31838
+		// Token: 0x04007C82 RID: 31874
 		public byte[] hash;
 	}
 }

@@ -6,11 +6,11 @@ using Webserver.LiveData;
 
 namespace Webserver.WebAPI.APIs.ServerState
 {
-	// Token: 0x02001B3D RID: 6973
+	// Token: 0x02001B4F RID: 6991
 	[Preserve]
 	public class ServerStats : AbsRestApi
 	{
-		// Token: 0x0600D176 RID: 53622 RVA: 0x004BE1BC File Offset: 0x004BC3BC
+		// Token: 0x0600D1E6 RID: 53734 RVA: 0x004C151C File Offset: 0x004BF71C
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void HandleRestGet(RequestContext _context)
 		{
@@ -32,31 +32,31 @@ namespace Webserver.WebAPI.APIs.ServerState
 			AbsRestApi.SendEnvelopedResult(_context, ref jsonWriter, HttpStatusCode.OK, null, null, null);
 		}
 
-		// Token: 0x0600D177 RID: 53623 RVA: 0x004BCF21 File Offset: 0x004BB121
+		// Token: 0x0600D1E7 RID: 53735 RVA: 0x004C0281 File Offset: 0x004BE481
 		public override int DefaultPermissionLevel()
 		{
 			return 2000;
 		}
 
-		// Token: 0x0600D178 RID: 53624 RVA: 0x004B75A4 File Offset: 0x004B57A4
+		// Token: 0x0600D1E8 RID: 53736 RVA: 0x004BA8DC File Offset: 0x004B8ADC
 		public ServerStats()
 			: base(null)
 		{
 		}
 
-		// Token: 0x04009ED1 RID: 40657
+		// Token: 0x04009F3C RID: 40764
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyGameTime = JsonWriter.GetEncodedPropertyNameWithBeginObject("gameTime");
 
-		// Token: 0x04009ED2 RID: 40658
+		// Token: 0x04009F3D RID: 40765
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyPlayers = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("players");
 
-		// Token: 0x04009ED3 RID: 40659
+		// Token: 0x04009F3E RID: 40766
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyHostiles = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("hostiles");
 
-		// Token: 0x04009ED4 RID: 40660
+		// Token: 0x04009F3F RID: 40767
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly byte[] jsonKeyAnimals = JsonWriter.GetEncodedPropertyNameWithPrefixValueSeparator("animals");
 	}

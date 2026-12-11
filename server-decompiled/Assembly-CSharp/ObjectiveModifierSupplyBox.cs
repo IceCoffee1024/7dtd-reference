@@ -2,25 +2,25 @@
 using System.Globalization;
 using UnityEngine.Scripting;
 
-// Token: 0x0200098C RID: 2444
+// Token: 0x0200098D RID: 2445
 [Preserve]
 public class ObjectiveModifierSupplyBox : BaseObjectiveModifier
 {
-	// Token: 0x060046C3 RID: 18115 RVA: 0x001C095A File Offset: 0x001BEB5A
+	// Token: 0x060046E2 RID: 18146 RVA: 0x001C1342 File Offset: 0x001BF542
 	public override void AddHooks()
 	{
 		QuestEventManager.Current.ContainerOpened += this.Current_ContainerOpened;
 		QuestEventManager.Current.ContainerClosed += this.Current_ContainerClosed;
 	}
 
-	// Token: 0x060046C4 RID: 18116 RVA: 0x001C0988 File Offset: 0x001BEB88
+	// Token: 0x060046E3 RID: 18147 RVA: 0x001C1370 File Offset: 0x001BF570
 	public override void RemoveHooks()
 	{
 		QuestEventManager.Current.ContainerOpened -= this.Current_ContainerOpened;
 		QuestEventManager.Current.ContainerClosed -= this.Current_ContainerClosed;
 	}
 
-	// Token: 0x060046C5 RID: 18117 RVA: 0x001C09B8 File Offset: 0x001BEBB8
+	// Token: 0x060046E4 RID: 18148 RVA: 0x001C13A0 File Offset: 0x001BF5A0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Current_ContainerOpened(Vector3i containerLocation, TEFeatureStorage tileEntity, bool firstTimeTouched)
 	{
@@ -39,7 +39,7 @@ public class ObjectiveModifierSupplyBox : BaseObjectiveModifier
 		}
 	}
 
-	// Token: 0x060046C6 RID: 18118 RVA: 0x001C0A2C File Offset: 0x001BEC2C
+	// Token: 0x060046E5 RID: 18149 RVA: 0x001C1414 File Offset: 0x001BF614
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Current_ContainerClosed(Vector3i containerLocation, TEFeatureStorage tileEntity)
 	{
@@ -50,7 +50,7 @@ public class ObjectiveModifierSupplyBox : BaseObjectiveModifier
 		}
 	}
 
-	// Token: 0x060046C7 RID: 18119 RVA: 0x001C0A6C File Offset: 0x001BEC6C
+	// Token: 0x060046E6 RID: 18150 RVA: 0x001C1454 File Offset: 0x001BF654
 	public override void ParseProperties(DynamicProperties properties)
 	{
 		base.ParseProperties(properties);
@@ -72,7 +72,7 @@ public class ObjectiveModifierSupplyBox : BaseObjectiveModifier
 		}
 	}
 
-	// Token: 0x060046C8 RID: 18120 RVA: 0x001C0B28 File Offset: 0x001BED28
+	// Token: 0x060046E7 RID: 18151 RVA: 0x001C1510 File Offset: 0x001BF710
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void SetupExpectedItem()
 	{
@@ -91,7 +91,7 @@ public class ObjectiveModifierSupplyBox : BaseObjectiveModifier
 		this.expectedItem.Meta = base.OwnerObjective.OwnerQuest.QuestCode;
 	}
 
-	// Token: 0x060046C9 RID: 18121 RVA: 0x001C0BD0 File Offset: 0x001BEDD0
+	// Token: 0x060046E8 RID: 18152 RVA: 0x001C15B8 File Offset: 0x001BF7B8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void RemoveFetchItems()
 	{
@@ -115,7 +115,7 @@ public class ObjectiveModifierSupplyBox : BaseObjectiveModifier
 		}
 	}
 
-	// Token: 0x060046CA RID: 18122 RVA: 0x001C0C6C File Offset: 0x001BEE6C
+	// Token: 0x060046E9 RID: 18153 RVA: 0x001C1654 File Offset: 0x001BF854
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int GetItemCount()
 	{
@@ -124,7 +124,7 @@ public class ObjectiveModifierSupplyBox : BaseObjectiveModifier
 		return playerInventory.Backpack.GetItemCount(this.expectedItem, -1, base.OwnerObjective.OwnerQuest.QuestCode, true) + playerInventory.Toolbelt.GetItemCount(this.expectedItem, false, -1, base.OwnerObjective.OwnerQuest.QuestCode, true);
 	}
 
-	// Token: 0x060046CB RID: 18123 RVA: 0x001C0D01 File Offset: 0x001BEF01
+	// Token: 0x060046EA RID: 18154 RVA: 0x001C16E9 File Offset: 0x001BF8E9
 	public override BaseObjectiveModifier Clone()
 	{
 		return new ObjectiveModifierSupplyBox
@@ -136,43 +136,43 @@ public class ObjectiveModifierSupplyBox : BaseObjectiveModifier
 		};
 	}
 
-	// Token: 0x0400391C RID: 14620
+	// Token: 0x0400392E RID: 14638
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public ItemValue expectedItem = ItemValue.None;
 
-	// Token: 0x0400391D RID: 14621
+	// Token: 0x0400392F RID: 14639
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public ItemClass expectedItemClass;
 
-	// Token: 0x0400391E RID: 14622
+	// Token: 0x04003930 RID: 14640
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int currentCount;
 
-	// Token: 0x0400391F RID: 14623
+	// Token: 0x04003931 RID: 14641
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int itemCount;
 
-	// Token: 0x04003920 RID: 14624
+	// Token: 0x04003932 RID: 14642
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string defaultContainer = "";
 
-	// Token: 0x04003921 RID: 14625
+	// Token: 0x04003933 RID: 14643
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string expectedItemClassID = "questItem";
 
-	// Token: 0x04003922 RID: 14626
+	// Token: 0x04003934 RID: 14644
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string expectedQuestItemID = "";
 
-	// Token: 0x04003923 RID: 14627
+	// Token: 0x04003935 RID: 14645
 	public static string PropExpectedItemClassID = "item_class";
 
-	// Token: 0x04003924 RID: 14628
+	// Token: 0x04003936 RID: 14646
 	public static string PropQuestItemID = "quest_item_ID";
 
-	// Token: 0x04003925 RID: 14629
+	// Token: 0x04003937 RID: 14647
 	public static string PropItemCount = "item_count";
 
-	// Token: 0x04003926 RID: 14630
+	// Token: 0x04003938 RID: 14648
 	public static string PropDefaultContainer = "container";
 }

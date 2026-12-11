@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using Unity.Profiling;
 
-// Token: 0x02001128 RID: 4392
+// Token: 0x0200112B RID: 4395
 public class BindingsManager
 {
-	// Token: 0x06008AF0 RID: 35568 RVA: 0x00350AA4 File Offset: 0x0034ECA4
+	// Token: 0x06008B19 RID: 35609 RVA: 0x0035250C File Offset: 0x0035070C
 	public void RefreshBindings()
 	{
 		using (this.pmControllerRefreshBindings.Auto())
@@ -17,7 +17,7 @@ public class BindingsManager
 		}
 	}
 
-	// Token: 0x06008AF1 RID: 35569 RVA: 0x00350B04 File Offset: 0x0034ED04
+	// Token: 0x06008B1A RID: 35610 RVA: 0x0035256C File Offset: 0x0035076C
 	public void AddBinding(IBindingInstance _info)
 	{
 		if (!this.bindingList.Contains(_info))
@@ -26,7 +26,7 @@ public class BindingsManager
 		}
 	}
 
-	// Token: 0x06008AF2 RID: 35570 RVA: 0x00350B20 File Offset: 0x0034ED20
+	// Token: 0x06008B1B RID: 35611 RVA: 0x00352588 File Offset: 0x00350788
 	public static IBindingInstance CreateBinding(XUiView _view, string _attribute, string _value)
 	{
 		IBindingInstance bindingInstance2;
@@ -48,7 +48,7 @@ public class BindingsManager
 		return bindingInstance2;
 	}
 
-	// Token: 0x06008AF3 RID: 35571 RVA: 0x00350B84 File Offset: 0x0034ED84
+	// Token: 0x06008B1C RID: 35612 RVA: 0x003525EC File Offset: 0x003507EC
 	public static string ReplaceCVars(string _fullText)
 	{
 		string text4;
@@ -73,19 +73,19 @@ public class BindingsManager
 		return text4;
 	}
 
-	// Token: 0x04006744 RID: 26436
+	// Token: 0x0400675A RID: 26458
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<IBindingInstance> bindingList = new List<IBindingInstance>();
 
-	// Token: 0x04006745 RID: 26437
+	// Token: 0x0400675B RID: 26459
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ProfilerMarker pmControllerRefreshBindings = new ProfilerMarker("XC.RefreshBindings");
 
-	// Token: 0x04006746 RID: 26438
+	// Token: 0x0400675C RID: 26460
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static ProfilerMarker pmControllerCreateBinding = new ProfilerMarker("XC.CreateBinding");
 
-	// Token: 0x04006747 RID: 26439
+	// Token: 0x0400675D RID: 26461
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ProfilerMarker pmReplaceCvars = new ProfilerMarker("ParseCVars");
 }

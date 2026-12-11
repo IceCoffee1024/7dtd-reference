@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
 
-// Token: 0x020003D3 RID: 979
+// Token: 0x020003D2 RID: 978
 public class ElectricWireController : MonoBehaviour
 {
-	// Token: 0x17000389 RID: 905
-	// (get) Token: 0x06001D65 RID: 7525 RVA: 0x000B1897 File Offset: 0x000AFA97
-	// (set) Token: 0x06001D66 RID: 7526 RVA: 0x000B18A0 File Offset: 0x000AFAA0
+	// Token: 0x17000388 RID: 904
+	// (get) Token: 0x06001D6F RID: 7535 RVA: 0x000B199B File Offset: 0x000AFB9B
+	// (set) Token: 0x06001D70 RID: 7536 RVA: 0x000B19A4 File Offset: 0x000AFBA4
 	public float HealthRatio
 	{
 		get
@@ -34,7 +34,7 @@ public class ElectricWireController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06001D67 RID: 7527 RVA: 0x000B1914 File Offset: 0x000AFB14
+	// Token: 0x06001D71 RID: 7537 RVA: 0x000B1A18 File Offset: 0x000AFC18
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setWireDip(bool dip)
 	{
@@ -55,7 +55,7 @@ public class ElectricWireController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06001D68 RID: 7528 RVA: 0x000B1984 File Offset: 0x000AFB84
+	// Token: 0x06001D72 RID: 7538 RVA: 0x000B1A88 File Offset: 0x000AFC88
 	public void Init(DynamicProperties _properties)
 	{
 		if (_properties.Values.ContainsKey("Buff"))
@@ -111,7 +111,7 @@ public class ElectricWireController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06001D69 RID: 7529 RVA: 0x000B1B64 File Offset: 0x000AFD64
+	// Token: 0x06001D73 RID: 7539 RVA: 0x000B1C68 File Offset: 0x000AFE68
 	public void DamageSelf(float damage)
 	{
 		this.totalDamage += damage;
@@ -133,7 +133,7 @@ public class ElectricWireController : MonoBehaviour
 		GameManager.Instance.World.SetBlockRPC(this.BlockPosition, block);
 	}
 
-	// Token: 0x06001D6A RID: 7530 RVA: 0x000B1C60 File Offset: 0x000AFE60
+	// Token: 0x06001D74 RID: 7540 RVA: 0x000B1D64 File Offset: 0x000AFF64
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -161,7 +161,7 @@ public class ElectricWireController : MonoBehaviour
 		this.CollidersThisFrame.Clear();
 	}
 
-	// Token: 0x06001D6B RID: 7531 RVA: 0x000B1D44 File Offset: 0x000AFF44
+	// Token: 0x06001D75 RID: 7541 RVA: 0x000B1E48 File Offset: 0x000B0048
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnTriggerEnter(Collider other)
 	{
@@ -179,7 +179,7 @@ public class ElectricWireController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06001D6C RID: 7532 RVA: 0x000B1D94 File Offset: 0x000AFF94
+	// Token: 0x06001D76 RID: 7542 RVA: 0x000B1E98 File Offset: 0x000B0098
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnTriggerStay(Collider other)
 	{
@@ -197,7 +197,7 @@ public class ElectricWireController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06001D6D RID: 7533 RVA: 0x000B1DE4 File Offset: 0x000AFFE4
+	// Token: 0x06001D77 RID: 7543 RVA: 0x000B1EE8 File Offset: 0x000B00E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnTriggerExit(Collider other)
 	{
@@ -215,7 +215,7 @@ public class ElectricWireController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06001D6E RID: 7534 RVA: 0x000B1E34 File Offset: 0x000B0034
+	// Token: 0x06001D78 RID: 7544 RVA: 0x000B1F38 File Offset: 0x000B0138
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void touched(Collider collider)
 	{
@@ -256,7 +256,7 @@ public class ElectricWireController : MonoBehaviour
 							if (entityAlive.emodel.GetHitTransform(BodyPrimaryHit.Torso) != null)
 							{
 								entityAlive.Buffs.SetCustomVar("ETrapHit", 1f, true, CVarOperation.set, false);
-								entityAlive.Buffs.AddBuff(this.buffActions[i], this.TileEntityParent.OwnerEntityID, true, true, -1f);
+								entityAlive.Buffs.AddBuff(this.buffActions[i], this.TileEntityParent.OwnerEntityID, true, true, -1f, null);
 								entityAlive.Electrocuted = true;
 								flag = true;
 							}
@@ -271,7 +271,7 @@ public class ElectricWireController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06001D6F RID: 7535 RVA: 0x000B2010 File Offset: 0x000B0210
+	// Token: 0x06001D79 RID: 7545 RVA: 0x000B2114 File Offset: 0x000B0314
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string GetGameObjectPath(Entity e, Transform transform)
 	{
@@ -284,7 +284,7 @@ public class ElectricWireController : MonoBehaviour
 		return text;
 	}
 
-	// Token: 0x06001D70 RID: 7536 RVA: 0x000B206C File Offset: 0x000B026C
+	// Token: 0x06001D7A RID: 7546 RVA: 0x000B2170 File Offset: 0x000B0370
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleParticlesForBroken(bool isBroken)
 	{
@@ -305,87 +305,87 @@ public class ElectricWireController : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0400135F RID: 4959
+	// Token: 0x04001362 RID: 4962
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const float cDipValue = 0.25f;
 
-	// Token: 0x04001360 RID: 4960
+	// Token: 0x04001363 RID: 4963
 	public TileEntityPoweredMeleeTrap TileEntityParent;
 
-	// Token: 0x04001361 RID: 4961
+	// Token: 0x04001364 RID: 4964
 	public TileEntityPoweredMeleeTrap TileEntityChild;
 
-	// Token: 0x04001362 RID: 4962
-	public IWireNode WireNode;
-
-	// Token: 0x04001363 RID: 4963
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float healthRatio = -1f;
-
-	// Token: 0x04001364 RID: 4964
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public List<string> buffActions;
-
 	// Token: 0x04001365 RID: 4965
-	[PublicizedFrom(EAccessModifier.Protected)]
-	[NonSerialized]
-	public static string PropDamageReceived = "Damage_received";
+	public IWireNode WireNode;
 
 	// Token: 0x04001366 RID: 4966
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float damageReceived;
+	public float healthRatio = -1f;
 
 	// Token: 0x04001367 RID: 4967
-	public Vector3i BlockPosition;
-
-	// Token: 0x04001368 RID: 4968
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Chunk chunk;
+	public List<string> buffActions;
+
+	// Token: 0x04001368 RID: 4968
+	[PublicizedFrom(EAccessModifier.Protected)]
+	[NonSerialized]
+	public static string PropDamageReceived = "Damage_received";
 
 	// Token: 0x04001369 RID: 4969
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float totalDamage;
+	public float damageReceived;
 
 	// Token: 0x0400136A RID: 4970
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public float particleDelay;
+	public Vector3i BlockPosition;
 
 	// Token: 0x0400136B RID: 4971
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float brokenPercentage;
+	public Chunk chunk;
 
 	// Token: 0x0400136C RID: 4972
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float breakingPercentage;
+	public float totalDamage;
 
 	// Token: 0x0400136D RID: 4973
-	public int OwnerEntityID = -1;
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float particleDelay;
 
 	// Token: 0x0400136E RID: 4974
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Vector3 startPoint;
+	public float brokenPercentage;
 
 	// Token: 0x0400136F RID: 4975
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Vector3 endPoint;
+	public float breakingPercentage;
 
 	// Token: 0x04001370 RID: 4976
+	public int OwnerEntityID = -1;
+
+	// Token: 0x04001371 RID: 4977
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Vector3 startPoint;
+
+	// Token: 0x04001372 RID: 4978
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Vector3 endPoint;
+
+	// Token: 0x04001373 RID: 4979
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public List<Collider> CollidersThisFrame;
 
-	// Token: 0x04001371 RID: 4977
+	// Token: 0x04001374 RID: 4980
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float lastHealthRatio = 1f;

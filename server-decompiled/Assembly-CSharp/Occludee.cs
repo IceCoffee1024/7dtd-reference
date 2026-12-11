@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x020008C9 RID: 2249
+// Token: 0x020008CA RID: 2250
 public class Occludee : MonoBehaviour
 {
-	// Token: 0x06004072 RID: 16498 RVA: 0x00194D1C File Offset: 0x00192F1C
+	// Token: 0x06004091 RID: 16529 RVA: 0x00195618 File Offset: 0x00193818
 	public static void Add(GameObject obj)
 	{
 		if (!OcclusionManager.Instance.isEnabled)
@@ -15,7 +15,7 @@ public class Occludee : MonoBehaviour
 		obj.AddComponent<Occludee>();
 	}
 
-	// Token: 0x06004073 RID: 16499 RVA: 0x00194D34 File Offset: 0x00192F34
+	// Token: 0x06004092 RID: 16530 RVA: 0x00195630 File Offset: 0x00193830
 	public static void Refresh(GameObject obj)
 	{
 		if (!OcclusionManager.Instance.isEnabled)
@@ -29,7 +29,7 @@ public class Occludee : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06004074 RID: 16500 RVA: 0x00194D78 File Offset: 0x00192F78
+	// Token: 0x06004093 RID: 16531 RVA: 0x00195674 File Offset: 0x00193874
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnEnable()
 	{
@@ -48,7 +48,7 @@ public class Occludee : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06004075 RID: 16501 RVA: 0x00194DD4 File Offset: 0x00192FD4
+	// Token: 0x06004094 RID: 16532 RVA: 0x001956D0 File Offset: 0x001938D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDisable()
 	{
@@ -60,7 +60,7 @@ public class Occludee : MonoBehaviour
 		}
 	}
 
-	// Token: 0x04003480 RID: 13440
+	// Token: 0x04003492 RID: 13458
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public LinkedListNode<OcclusionManager.OcclusionEntry> node;

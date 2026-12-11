@@ -4,10 +4,10 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using UnityEngine;
 
-// Token: 0x0200114F RID: 4431
+// Token: 0x02001152 RID: 4434
 public class XUiM_ItemStack : XUiModel
 {
-	// Token: 0x06008B84 RID: 35716 RVA: 0x003533A4 File Offset: 0x003515A4
+	// Token: 0x06008BAD RID: 35757 RVA: 0x00354E58 File Offset: 0x00353058
 	public static bool HasItemStats(ItemStack itemStack)
 	{
 		if (itemStack.itemValue.ItemClass == null)
@@ -21,7 +21,7 @@ public class XUiM_ItemStack : XUiModel
 		return itemStack.itemValue.ItemClass.DisplayType != "";
 	}
 
-	// Token: 0x06008B85 RID: 35717 RVA: 0x00353410 File Offset: 0x00351610
+	// Token: 0x06008BAE RID: 35758 RVA: 0x00354EC4 File Offset: 0x003530C4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string BuffActionStrings(ItemAction itemAction, List<string> stringList)
 	{
@@ -41,7 +41,7 @@ public class XUiM_ItemStack : XUiModel
 		return stringBuilder.ToString();
 	}
 
-	// Token: 0x06008B86 RID: 35718 RVA: 0x00129667 File Offset: 0x00127867
+	// Token: 0x06008BAF RID: 35759 RVA: 0x00129AD7 File Offset: 0x00127CD7
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string getColoredItemStat(string _title, float _value)
 	{
@@ -56,7 +56,7 @@ public class XUiM_ItemStack : XUiModel
 		return "";
 	}
 
-	// Token: 0x06008B87 RID: 35719 RVA: 0x003534A4 File Offset: 0x003516A4
+	// Token: 0x06008BB0 RID: 35760 RVA: 0x00354F58 File Offset: 0x00353158
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string getColoredItemStatPercentage(string _title, float _value)
 	{
@@ -71,14 +71,14 @@ public class XUiM_ItemStack : XUiModel
 		return "";
 	}
 
-	// Token: 0x06008B88 RID: 35720 RVA: 0x001295C6 File Offset: 0x001277C6
+	// Token: 0x06008BB1 RID: 35761 RVA: 0x00129A36 File Offset: 0x00127C36
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string StringFormatHandler(string title, object value)
 	{
 		return string.Format("{0}: [REPLACE_COLOR]{1}[-]\n", title, value);
 	}
 
-	// Token: 0x06008B89 RID: 35721 RVA: 0x003534F4 File Offset: 0x003516F4
+	// Token: 0x06008BB2 RID: 35762 RVA: 0x00354FA8 File Offset: 0x003531A8
 	public static string GetStatItemValueTextWithModInfo(ItemStack itemStack, EntityPlayer player, DisplayInfoEntry infoEntry)
 	{
 		FastTags<TagGroup.Global> fastTags = (infoEntry.TagsSet ? infoEntry.Tags : (XUiM_ItemStack.primaryFastTags | XUiM_ItemStack.physicalDamageFastTags));
@@ -224,7 +224,7 @@ public class XUiM_ItemStack : XUiModel
 		}
 	}
 
-	// Token: 0x06008B8A RID: 35722 RVA: 0x003539CC File Offset: 0x00351BCC
+	// Token: 0x06008BB3 RID: 35763 RVA: 0x00355480 File Offset: 0x00353680
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void degradationMaxMod(PassiveEffects _statType, ItemValue _itemValue, EntityPlayer _player, FastTags<TagGroup.Global> _tags, bool _useMods, ref float _value)
 	{
@@ -236,7 +236,7 @@ public class XUiM_ItemStack : XUiModel
 		_value = (float)ItemValue.ModMaxUseTimes((int)_value, _itemValue);
 	}
 
-	// Token: 0x06008B8B RID: 35723 RVA: 0x00353A08 File Offset: 0x00351C08
+	// Token: 0x06008BB4 RID: 35764 RVA: 0x003554BC File Offset: 0x003536BC
 	public static string GetStatItemValueTextWithModColoring(ItemValue itemValue, EntityPlayerLocal player, DisplayInfoEntry infoEntry)
 	{
 		FastTags<TagGroup.Global> fastTags = (infoEntry.TagsSet ? infoEntry.Tags : (XUiM_ItemStack.primaryFastTags | XUiM_ItemStack.physicalDamageFastTags));
@@ -390,7 +390,7 @@ public class XUiM_ItemStack : XUiModel
 		}
 	}
 
-	// Token: 0x06008B8C RID: 35724 RVA: 0x00353F3C File Offset: 0x0035213C
+	// Token: 0x06008BB5 RID: 35765 RVA: 0x003559F0 File Offset: 0x00353BF0
 	public static string GetStatItemValueTextWithCompareInfo(ItemValue itemValue, ItemValue compareValue, EntityPlayerLocal player, DisplayInfoEntry infoEntry, bool flipCompare = false, bool useMods = true)
 	{
 		FastTags<TagGroup.Global> fastTags = (infoEntry.TagsSet ? infoEntry.Tags : (XUiM_ItemStack.primaryFastTags | XUiM_ItemStack.physicalDamageFastTags));
@@ -596,7 +596,7 @@ public class XUiM_ItemStack : XUiModel
 		}
 	}
 
-	// Token: 0x06008B8D RID: 35725 RVA: 0x00354580 File Offset: 0x00352780
+	// Token: 0x06008BB6 RID: 35766 RVA: 0x00356034 File Offset: 0x00354234
 	public static string ShowLocalizedBool(bool value)
 	{
 		if (XUiM_ItemStack.localizedTrue == "")
@@ -611,7 +611,7 @@ public class XUiM_ItemStack : XUiModel
 		return XUiM_ItemStack.localizedTrue;
 	}
 
-	// Token: 0x06008B8E RID: 35726 RVA: 0x003545D0 File Offset: 0x003527D0
+	// Token: 0x06008BB7 RID: 35767 RVA: 0x00356084 File Offset: 0x00354284
 	public static bool CanCompare(ItemClass item1, ItemClass item2)
 	{
 		if (item1 == null || item2 == null)
@@ -633,7 +633,7 @@ public class XUiM_ItemStack : XUiModel
 		return displayStatsForTag != null && displayStatsForTag2 != null && displayStatsForTag.DisplayGroup == displayStatsForTag2.DisplayGroup;
 	}
 
-	// Token: 0x06008B8F RID: 35727 RVA: 0x00354658 File Offset: 0x00352858
+	// Token: 0x06008BB8 RID: 35768 RVA: 0x0035610C File Offset: 0x0035430C
 	public static float GetCustomValue(DisplayInfoEntry entry, ItemValue itemValue, bool useMods)
 	{
 		Block block = ((itemValue != null) ? itemValue.ToBlockValue(false).Block : null);
@@ -853,7 +853,7 @@ public class XUiM_ItemStack : XUiModel
 		return 0f;
 	}
 
-	// Token: 0x06008B90 RID: 35728 RVA: 0x00354AC8 File Offset: 0x00352CC8
+	// Token: 0x06008BB9 RID: 35769 RVA: 0x0035657C File Offset: 0x0035477C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float GetCustomDisplayValueForItem(ItemValue itemValue, DisplayInfoEntry entry)
 	{
@@ -887,7 +887,7 @@ public class XUiM_ItemStack : XUiModel
 		return CS$<>8__locals1.newValue;
 	}
 
-	// Token: 0x06008B91 RID: 35729 RVA: 0x00354C3C File Offset: 0x00352E3C
+	// Token: 0x06008BBA RID: 35770 RVA: 0x003566F0 File Offset: 0x003548F0
 	public static bool CheckKnown(EntityPlayerLocal player, ItemClass itemClass, ItemValue itemValue = null)
 	{
 		string unlocks = itemClass.Unlocks;
@@ -928,7 +928,7 @@ public class XUiM_ItemStack : XUiModel
 		return flag;
 	}
 
-	// Token: 0x06008B94 RID: 35732 RVA: 0x00354D08 File Offset: 0x00352F08
+	// Token: 0x06008BBD RID: 35773 RVA: 0x003567BC File Offset: 0x003549BC
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static void <GetCustomDisplayValueForItem>g__AddValueForDisplayIfValid|16_0(MinEventActionBase actionBase, ref XUiM_ItemStack.<>c__DisplayClass16_0 A_1)
@@ -948,19 +948,19 @@ public class XUiM_ItemStack : XUiModel
 		}
 	}
 
-	// Token: 0x04006787 RID: 26503
+	// Token: 0x0400679D RID: 26525
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static FastTags<TagGroup.Global> primaryFastTags = FastTags<TagGroup.Global>.Parse("primary");
 
-	// Token: 0x04006788 RID: 26504
+	// Token: 0x0400679E RID: 26526
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static FastTags<TagGroup.Global> physicalDamageFastTags = FastTags<TagGroup.Global>.Parse("piercing,bashing,slashing,crushing,none,corrosive");
 
-	// Token: 0x04006789 RID: 26505
+	// Token: 0x0400679F RID: 26527
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string localizedTrue = "";
 
-	// Token: 0x0400678A RID: 26506
+	// Token: 0x040067A0 RID: 26528
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string localizedFalse = "";
 }

@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x02000C85 RID: 3205
+// Token: 0x02000C86 RID: 3206
 public static class TileEntityExtensions
 {
-	// Token: 0x06006122 RID: 24866 RVA: 0x002693BC File Offset: 0x002675BC
+	// Token: 0x06006143 RID: 24899 RVA: 0x0026A73C File Offset: 0x0026893C
 	public static T GetSelfOrFeature<T>(this ITileEntity _te) where T : class
 	{
 		T t;
@@ -11,7 +11,7 @@ public static class TileEntityExtensions
 		return t;
 	}
 
-	// Token: 0x06006123 RID: 24867 RVA: 0x002693D4 File Offset: 0x002675D4
+	// Token: 0x06006144 RID: 24900 RVA: 0x0026A754 File Offset: 0x00268954
 	public static bool TryGetSelfOrFeature<T>(this ITileEntity _te, out T _typedTe) where T : class
 	{
 		if (_te == null)

@@ -5,7 +5,7 @@ using UnityEngine;
 [RequireComponent(typeof(UIWidget))]
 public class SetColorPickerColor : MonoBehaviour
 {
-	// Token: 0x060001C1 RID: 449 RVA: 0x000107B3 File Offset: 0x0000E9B3
+	// Token: 0x060001C0 RID: 448 RVA: 0x000105E7 File Offset: 0x0000E7E7
 	public void SetToCurrent()
 	{
 		if (this.mWidget == null)

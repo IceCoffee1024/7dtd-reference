@@ -6,8 +6,8 @@ using UnityEngine;
 // Token: 0x02000759 RID: 1881
 public class NavObject
 {
-	// Token: 0x170005AE RID: 1454
-	// (get) Token: 0x0600381F RID: 14367 RVA: 0x001706A8 File Offset: 0x0016E8A8
+	// Token: 0x170005AD RID: 1453
+	// (get) Token: 0x0600383A RID: 14394 RVA: 0x00170E20 File Offset: 0x0016F020
 	public string DisplayName
 	{
 		get
@@ -24,9 +24,9 @@ public class NavObject
 		}
 	}
 
-	// Token: 0x170005AF RID: 1455
-	// (get) Token: 0x06003820 RID: 14368 RVA: 0x001706DF File Offset: 0x0016E8DF
-	// (set) Token: 0x06003821 RID: 14369 RVA: 0x001706E7 File Offset: 0x0016E8E7
+	// Token: 0x170005AE RID: 1454
+	// (get) Token: 0x0600383B RID: 14395 RVA: 0x00170E57 File Offset: 0x0016F057
+	// (set) Token: 0x0600383C RID: 14396 RVA: 0x00170E5F File Offset: 0x0016F05F
 	public Transform TrackedTransform
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -41,9 +41,9 @@ public class NavObject
 		}
 	}
 
-	// Token: 0x170005B0 RID: 1456
-	// (get) Token: 0x06003822 RID: 14370 RVA: 0x001706F7 File Offset: 0x0016E8F7
-	// (set) Token: 0x06003823 RID: 14371 RVA: 0x001706FF File Offset: 0x0016E8FF
+	// Token: 0x170005AF RID: 1455
+	// (get) Token: 0x0600383D RID: 14397 RVA: 0x00170E6F File Offset: 0x0016F06F
+	// (set) Token: 0x0600383E RID: 14398 RVA: 0x00170E77 File Offset: 0x0016F077
 	public Vector3 TrackedPosition
 	{
 		get
@@ -57,9 +57,9 @@ public class NavObject
 		}
 	}
 
-	// Token: 0x170005B1 RID: 1457
-	// (get) Token: 0x06003824 RID: 14372 RVA: 0x0017070F File Offset: 0x0016E90F
-	// (set) Token: 0x06003825 RID: 14373 RVA: 0x00170717 File Offset: 0x0016E917
+	// Token: 0x170005B0 RID: 1456
+	// (get) Token: 0x0600383F RID: 14399 RVA: 0x00170E87 File Offset: 0x0016F087
+	// (set) Token: 0x06003840 RID: 14400 RVA: 0x00170E8F File Offset: 0x0016F08F
 	public Entity TrackedEntity
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -76,8 +76,8 @@ public class NavObject
 		}
 	}
 
-	// Token: 0x170005B2 RID: 1458
-	// (get) Token: 0x06003826 RID: 14374 RVA: 0x0017074E File Offset: 0x0016E94E
+	// Token: 0x170005B1 RID: 1457
+	// (get) Token: 0x06003841 RID: 14401 RVA: 0x00170EC6 File Offset: 0x0016F0C6
 	public NavObjectMapSettings CurrentMapSettings
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -92,8 +92,8 @@ public class NavObject
 		}
 	}
 
-	// Token: 0x170005B3 RID: 1459
-	// (get) Token: 0x06003827 RID: 14375 RVA: 0x00170767 File Offset: 0x0016E967
+	// Token: 0x170005B2 RID: 1458
+	// (get) Token: 0x06003842 RID: 14402 RVA: 0x00170EDF File Offset: 0x0016F0DF
 	public NavObjectCompassSettings CurrentCompassSettings
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -108,8 +108,8 @@ public class NavObject
 		}
 	}
 
-	// Token: 0x170005B4 RID: 1460
-	// (get) Token: 0x06003828 RID: 14376 RVA: 0x00170780 File Offset: 0x0016E980
+	// Token: 0x170005B3 RID: 1459
+	// (get) Token: 0x06003843 RID: 14403 RVA: 0x00170EF8 File Offset: 0x0016F0F8
 	public NavObjectScreenSettings CurrentScreenSettings
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -124,8 +124,8 @@ public class NavObject
 		}
 	}
 
-	// Token: 0x170005B5 RID: 1461
-	// (get) Token: 0x06003829 RID: 14377 RVA: 0x00170799 File Offset: 0x0016E999
+	// Token: 0x170005B4 RID: 1460
+	// (get) Token: 0x06003844 RID: 14404 RVA: 0x00170F11 File Offset: 0x0016F111
 	public bool HasOnScreen
 	{
 		get
@@ -134,8 +134,8 @@ public class NavObject
 		}
 	}
 
-	// Token: 0x170005B6 RID: 1462
-	// (get) Token: 0x0600382A RID: 14378 RVA: 0x001707A4 File Offset: 0x0016E9A4
+	// Token: 0x170005B5 RID: 1461
+	// (get) Token: 0x06003845 RID: 14405 RVA: 0x00170F1C File Offset: 0x0016F11C
 	public Vector3 Rotation
 	{
 		get
@@ -152,25 +152,25 @@ public class NavObject
 		}
 	}
 
-	// Token: 0x0600382B RID: 14379 RVA: 0x001707FC File Offset: 0x0016E9FC
+	// Token: 0x06003846 RID: 14406 RVA: 0x00170F74 File Offset: 0x0016F174
 	public bool IsTrackedTransform(Transform transform)
 	{
 		return this.TrackType == NavObject.TrackTypes.Transform && this.trackedTransform == transform;
 	}
 
-	// Token: 0x0600382C RID: 14380 RVA: 0x00170815 File Offset: 0x0016EA15
+	// Token: 0x06003847 RID: 14407 RVA: 0x00170F8D File Offset: 0x0016F18D
 	public bool IsTrackedPosition(Vector3 position)
 	{
 		return this.TrackType == NavObject.TrackTypes.Position && this.trackedPosition == position;
 	}
 
-	// Token: 0x0600382D RID: 14381 RVA: 0x0017082E File Offset: 0x0016EA2E
+	// Token: 0x06003848 RID: 14408 RVA: 0x00170FA6 File Offset: 0x0016F1A6
 	public bool IsTrackedEntity(Entity entity)
 	{
 		return this.TrackType == NavObject.TrackTypes.Entity && this.trackedEntity == entity;
 	}
 
-	// Token: 0x0600382E RID: 14382 RVA: 0x00170848 File Offset: 0x0016EA48
+	// Token: 0x06003849 RID: 14409 RVA: 0x00170FC0 File Offset: 0x0016F1C0
 	public bool IsValidPlayer(EntityPlayerLocal player, NavObjectClass navObjectClass)
 	{
 		if (this.ForceDisabled)
@@ -204,7 +204,7 @@ public class NavObject
 		return flag;
 	}
 
-	// Token: 0x0600382F RID: 14383 RVA: 0x00170934 File Offset: 0x0016EB34
+	// Token: 0x0600384A RID: 14410 RVA: 0x001710AC File Offset: 0x0016F2AC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool IsValidEntity(EntityPlayerLocal player, Entity entity, NavObjectClass navObjectClass)
 	{
@@ -275,7 +275,7 @@ public class NavObject
 		return true;
 	}
 
-	// Token: 0x06003830 RID: 14384 RVA: 0x00170BE3 File Offset: 0x0016EDE3
+	// Token: 0x0600384B RID: 14411 RVA: 0x0017135B File Offset: 0x0016F55B
 	public void AddNavObjectClass(NavObjectClass navClass)
 	{
 		if (!this.NavObjectClassList.Contains(navClass))
@@ -284,7 +284,7 @@ public class NavObject
 		}
 	}
 
-	// Token: 0x06003831 RID: 14385 RVA: 0x00170C00 File Offset: 0x0016EE00
+	// Token: 0x0600384C RID: 14412 RVA: 0x00171378 File Offset: 0x0016F578
 	public bool RemoveNavObjectClass(NavObjectClass navClass)
 	{
 		this.NavObjectClassList.Remove(navClass);
@@ -296,7 +296,7 @@ public class NavObject
 		return false;
 	}
 
-	// Token: 0x06003832 RID: 14386 RVA: 0x00170C2C File Offset: 0x0016EE2C
+	// Token: 0x0600384D RID: 14413 RVA: 0x001713A4 File Offset: 0x0016F5A4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetupEntityOptions()
 	{
@@ -308,7 +308,7 @@ public class NavObject
 		this.OverrideSpriteName = "";
 	}
 
-	// Token: 0x06003833 RID: 14387 RVA: 0x00170C8C File Offset: 0x0016EE8C
+	// Token: 0x0600384E RID: 14414 RVA: 0x00171404 File Offset: 0x0016F604
 	public bool IsValid()
 	{
 		if (this.TrackType == NavObject.TrackTypes.Transform && this.TrackedTransform == null)
@@ -322,7 +322,7 @@ public class NavObject
 		return this.TrackType > NavObject.TrackTypes.None;
 	}
 
-	// Token: 0x06003834 RID: 14388 RVA: 0x00170CE0 File Offset: 0x0016EEE0
+	// Token: 0x0600384F RID: 14415 RVA: 0x00171458 File Offset: 0x0016F658
 	public Vector3 GetPosition()
 	{
 		switch (this.TrackType)
@@ -338,7 +338,7 @@ public class NavObject
 		}
 	}
 
-	// Token: 0x06003835 RID: 14389 RVA: 0x00170D44 File Offset: 0x0016EF44
+	// Token: 0x06003850 RID: 14416 RVA: 0x001714BC File Offset: 0x0016F6BC
 	public float GetMaxDistance(NavObjectSettings settings, EntityPlayer player)
 	{
 		if (this.TrackType == NavObject.TrackTypes.Entity && this.NavObjectClass.RequirementType == NavObjectClass.RequirementTypes.Tracking && settings.MaxDistance == -1f)
@@ -348,7 +348,7 @@ public class NavObject
 		return settings.MaxDistance;
 	}
 
-	// Token: 0x06003836 RID: 14390 RVA: 0x00170D9F File Offset: 0x0016EF9F
+	// Token: 0x06003851 RID: 14417 RVA: 0x00171517 File Offset: 0x0016F717
 	public string GetSpriteName(NavObjectSettings settings)
 	{
 		if (!this.NavObjectClass.UseOverrideIcon)
@@ -358,14 +358,14 @@ public class NavObject
 		return this.OverrideSpriteName;
 	}
 
-	// Token: 0x06003837 RID: 14391 RVA: 0x00170DBC File Offset: 0x0016EFBC
+	// Token: 0x06003852 RID: 14418 RVA: 0x00171534 File Offset: 0x0016F734
 	public NavObject(string className)
 	{
 		this.Key = NavObject.nextKey++;
 		this.SetupNavObjectClass(className);
 	}
 
-	// Token: 0x06003838 RID: 14392 RVA: 0x00170E10 File Offset: 0x0016F010
+	// Token: 0x06003853 RID: 14419 RVA: 0x00171588 File Offset: 0x0016F788
 	public void Reset(string className)
 	{
 		this.UseOverrideColor = false;
@@ -381,7 +381,7 @@ public class NavObject
 		this.TrackType = NavObject.TrackTypes.None;
 	}
 
-	// Token: 0x06003839 RID: 14393 RVA: 0x00170E78 File Offset: 0x0016F078
+	// Token: 0x06003854 RID: 14420 RVA: 0x001715F0 File Offset: 0x0016F7F0
 	public void SetupNavObjectClass(string className)
 	{
 		this.NavObjectClassList.Clear();
@@ -414,7 +414,7 @@ public class NavObject
 		this.NavObjectClass = this.NavObjectClassList[0];
 	}
 
-	// Token: 0x0600383A RID: 14394 RVA: 0x00170F2C File Offset: 0x0016F12C
+	// Token: 0x06003855 RID: 14421 RVA: 0x001716A4 File Offset: 0x0016F8A4
 	public void HandleActiveNavClass(EntityPlayerLocal localPlayer)
 	{
 		if (this.NavObjectClassList != null && this.NavObjectClassList.Count > 0)
@@ -435,14 +435,14 @@ public class NavObject
 		}
 	}
 
-	// Token: 0x0600383B RID: 14395 RVA: 0x00170FB0 File Offset: 0x0016F1B0
+	// Token: 0x06003856 RID: 14422 RVA: 0x00171728 File Offset: 0x0016F928
 	public virtual float GetCompassIconScale(float _distance)
 	{
 		float num = 1f - _distance / this.CurrentCompassSettings.MaxScaleDistance;
 		return Mathf.Lerp(this.CurrentCompassSettings.MinCompassIconScale, this.CurrentCompassSettings.MaxCompassIconScale, num);
 	}
 
-	// Token: 0x0600383C RID: 14396 RVA: 0x00170FF0 File Offset: 0x0016F1F0
+	// Token: 0x06003857 RID: 14423 RVA: 0x00171768 File Offset: 0x0016F968
 	public override string ToString()
 	{
 		string text = "";
@@ -468,100 +468,100 @@ public class NavObject
 		return string.Format(text2, array);
 	}
 
-	// Token: 0x04002DCF RID: 11727
+	// Token: 0x04002DDD RID: 11741
 	public static Vector3 InvalidPos = new Vector3(-99999f, -99999f, -99999f);
 
-	// Token: 0x04002DD0 RID: 11728
+	// Token: 0x04002DDE RID: 11742
 	public List<NavObjectClass> NavObjectClassList = new List<NavObjectClass>();
 
-	// Token: 0x04002DD1 RID: 11729
+	// Token: 0x04002DDF RID: 11743
 	public NavObjectClass NavObjectClass;
 
-	// Token: 0x04002DD2 RID: 11730
+	// Token: 0x04002DE0 RID: 11744
 	public NavObject.TrackTypes TrackType;
 
-	// Token: 0x04002DD3 RID: 11731
+	// Token: 0x04002DE1 RID: 11745
 	public bool IsActive = true;
 
-	// Token: 0x04002DD4 RID: 11732
+	// Token: 0x04002DE2 RID: 11746
 	public bool ForceDisabled;
 
-	// Token: 0x04002DD5 RID: 11733
+	// Token: 0x04002DE3 RID: 11747
 	public int EntityID;
 
-	// Token: 0x04002DD6 RID: 11734
+	// Token: 0x04002DE4 RID: 11748
 	public Entity OwnerEntity;
 
-	// Token: 0x04002DD7 RID: 11735
+	// Token: 0x04002DE5 RID: 11749
 	public string name;
 
-	// Token: 0x04002DD8 RID: 11736
+	// Token: 0x04002DE6 RID: 11750
 	public bool usingLocalizationId;
 
-	// Token: 0x04002DD9 RID: 11737
+	// Token: 0x04002DE7 RID: 11751
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string localizedName;
 
-	// Token: 0x04002DDA RID: 11738
+	// Token: 0x04002DE8 RID: 11752
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Transform trackedTransform;
 
-	// Token: 0x04002DDB RID: 11739
+	// Token: 0x04002DE9 RID: 11753
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 trackedPosition;
 
-	// Token: 0x04002DDC RID: 11740
+	// Token: 0x04002DEA RID: 11754
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Entity trackedEntity;
 
-	// Token: 0x04002DDD RID: 11741
+	// Token: 0x04002DEB RID: 11755
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool hasOnScreen;
 
-	// Token: 0x04002DDE RID: 11742
+	// Token: 0x04002DEC RID: 11756
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int nextKey;
 
-	// Token: 0x04002DDF RID: 11743
+	// Token: 0x04002DED RID: 11757
 	public int Key;
 
-	// Token: 0x04002DE0 RID: 11744
+	// Token: 0x04002DEE RID: 11758
 	public float ExtraData;
 
-	// Token: 0x04002DE1 RID: 11745
+	// Token: 0x04002DEF RID: 11759
 	public bool IsTracked;
 
-	// Token: 0x04002DE2 RID: 11746
+	// Token: 0x04002DF0 RID: 11760
 	public bool hiddenOnCompass = true;
 
-	// Token: 0x04002DE3 RID: 11747
+	// Token: 0x04002DF1 RID: 11761
 	public string HiddenDisplayName;
 
-	// Token: 0x04002DE4 RID: 11748
+	// Token: 0x04002DF2 RID: 11762
 	public bool hiddenOnMap;
 
-	// Token: 0x04002DE5 RID: 11749
+	// Token: 0x04002DF3 RID: 11763
 	public string OverrideSpriteName = "";
 
-	// Token: 0x04002DE6 RID: 11750
+	// Token: 0x04002DF4 RID: 11764
 	public bool UseOverrideColor;
 
-	// Token: 0x04002DE7 RID: 11751
+	// Token: 0x04002DF5 RID: 11765
 	public bool UseOverrideFontColor;
 
-	// Token: 0x04002DE8 RID: 11752
+	// Token: 0x04002DF6 RID: 11766
 	public Color OverrideColor;
 
 	// Token: 0x0200075A RID: 1882
 	public enum TrackTypes
 	{
-		// Token: 0x04002DEA RID: 11754
+		// Token: 0x04002DF8 RID: 11768
 		None,
-		// Token: 0x04002DEB RID: 11755
+		// Token: 0x04002DF9 RID: 11769
 		Transform,
-		// Token: 0x04002DEC RID: 11756
+		// Token: 0x04002DFA RID: 11770
 		Position,
-		// Token: 0x04002DED RID: 11757
+		// Token: 0x04002DFB RID: 11771
 		Entity
 	}
 }

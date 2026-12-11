@@ -7,11 +7,11 @@ using UniLinq;
 using Unity.Collections.LowLevel.Unsafe;
 using UnityEngine;
 
-// Token: 0x02001477 RID: 5239
+// Token: 0x0200147C RID: 5244
 public class MemoryTracker
 {
-	// Token: 0x1700137D RID: 4989
-	// (get) Token: 0x0600A40D RID: 41997 RVA: 0x003D5EAC File Offset: 0x003D40AC
+	// Token: 0x17001383 RID: 4995
+	// (get) Token: 0x0600A446 RID: 42054 RVA: 0x003D8530 File Offset: 0x003D6730
 	public static MemoryTracker Instance
 	{
 		get
@@ -24,7 +24,7 @@ public class MemoryTracker
 		}
 	}
 
-	// Token: 0x0600A40E RID: 41998 RVA: 0x003D5EC4 File Offset: 0x003D40C4
+	// Token: 0x0600A447 RID: 42055 RVA: 0x003D8548 File Offset: 0x003D6748
 	public void New(object _o)
 	{
 		Dictionary<object, int> dictionary = this.refs;
@@ -35,7 +35,7 @@ public class MemoryTracker
 		}
 	}
 
-	// Token: 0x0600A40F RID: 41999 RVA: 0x003D5F30 File Offset: 0x003D4130
+	// Token: 0x0600A448 RID: 42056 RVA: 0x003D85B4 File Offset: 0x003D67B4
 	public void Delete(object _o)
 	{
 		Dictionary<object, int> dictionary = this.refs;
@@ -46,7 +46,7 @@ public class MemoryTracker
 		}
 	}
 
-	// Token: 0x0600A410 RID: 42000 RVA: 0x003D5F8C File Offset: 0x003D418C
+	// Token: 0x0600A449 RID: 42057 RVA: 0x003D8610 File Offset: 0x003D6810
 	public void SetEstimationFunction(object _o, MemoryTracker.EstimateOwnedBytes _func)
 	{
 		if (_o == null)
@@ -67,7 +67,7 @@ public class MemoryTracker
 		}
 	}
 
-	// Token: 0x0600A411 RID: 42001 RVA: 0x003D6008 File Offset: 0x003D4208
+	// Token: 0x0600A44A RID: 42058 RVA: 0x003D868C File Offset: 0x003D688C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int EstimateSelfBytes()
 	{
@@ -90,7 +90,7 @@ public class MemoryTracker
 		return num;
 	}
 
-	// Token: 0x0600A412 RID: 42002 RVA: 0x003D60F0 File Offset: 0x003D42F0
+	// Token: 0x0600A44B RID: 42059 RVA: 0x003D8774 File Offset: 0x003D6974
 	public void Dump()
 	{
 		Dictionary<string, MemoryTracker.AllocationsForType.Summary> dictionary = new Dictionary<string, MemoryTracker.AllocationsForType.Summary>();
@@ -218,7 +218,7 @@ public class MemoryTracker
 		}
 	}
 
-	// Token: 0x0600A413 RID: 42003 RVA: 0x003D68BC File Offset: 0x003D4ABC
+	// Token: 0x0600A44C RID: 42060 RVA: 0x003D8F40 File Offset: 0x003D7140
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DrawLabel(float _left, float _top, string _text)
 	{
@@ -232,7 +232,7 @@ public class MemoryTracker
 		GUI.Label(rect, _text);
 	}
 
-	// Token: 0x0600A414 RID: 42004 RVA: 0x003D6934 File Offset: 0x003D4B34
+	// Token: 0x0600A44D RID: 42061 RVA: 0x003D8FB8 File Offset: 0x003D71B8
 	public void DebugOnGui()
 	{
 		this.DrawLabel(800f, 30f, "Type");
@@ -250,13 +250,13 @@ public class MemoryTracker
 		}
 	}
 
-	// Token: 0x0600A415 RID: 42005 RVA: 0x003D6A1C File Offset: 0x003D4C1C
+	// Token: 0x0600A44E RID: 42062 RVA: 0x003D90A0 File Offset: 0x003D72A0
 	public static int GetSize<T>()
 	{
 		return MemoryTracker.GetSize(typeof(T));
 	}
 
-	// Token: 0x0600A416 RID: 42006 RVA: 0x003D6A2D File Offset: 0x003D4C2D
+	// Token: 0x0600A44F RID: 42063 RVA: 0x003D90B1 File Offset: 0x003D72B1
 	public static int GetSize(Type _type)
 	{
 		if (_type.IsEnum)
@@ -270,7 +270,7 @@ public class MemoryTracker
 		return IntPtr.Size;
 	}
 
-	// Token: 0x0600A417 RID: 42007 RVA: 0x003D6A58 File Offset: 0x003D4C58
+	// Token: 0x0600A450 RID: 42064 RVA: 0x003D90DC File Offset: 0x003D72DC
 	public static int GetSize<[IsUnmanaged] T>(IBackedArray<T> _array) where T : struct, ValueType
 	{
 		int num = IntPtr.Size;
@@ -281,7 +281,7 @@ public class MemoryTracker
 		return num;
 	}
 
-	// Token: 0x0600A418 RID: 42008 RVA: 0x003D6A80 File Offset: 0x003D4C80
+	// Token: 0x0600A451 RID: 42065 RVA: 0x003D9104 File Offset: 0x003D7304
 	public static int GetSize<T>(T[] _array)
 	{
 		int num = IntPtr.Size;
@@ -292,7 +292,7 @@ public class MemoryTracker
 		return num;
 	}
 
-	// Token: 0x0600A419 RID: 42009 RVA: 0x003D6AA4 File Offset: 0x003D4CA4
+	// Token: 0x0600A452 RID: 42066 RVA: 0x003D9128 File Offset: 0x003D7328
 	public static int GetSize<T>(T[][] _doubleArray)
 	{
 		int num = IntPtr.Size;
@@ -306,7 +306,7 @@ public class MemoryTracker
 		return num;
 	}
 
-	// Token: 0x0600A41A RID: 42010 RVA: 0x003D6AD8 File Offset: 0x003D4CD8
+	// Token: 0x0600A453 RID: 42067 RVA: 0x003D915C File Offset: 0x003D735C
 	public static int GetSize<T>(T[,] _array)
 	{
 		int num = IntPtr.Size;
@@ -317,7 +317,7 @@ public class MemoryTracker
 		return num;
 	}
 
-	// Token: 0x0600A41B RID: 42011 RVA: 0x003D6B08 File Offset: 0x003D4D08
+	// Token: 0x0600A454 RID: 42068 RVA: 0x003D918C File Offset: 0x003D738C
 	public static int GetSize<T>(List<T> _list)
 	{
 		int num = IntPtr.Size;
@@ -328,7 +328,7 @@ public class MemoryTracker
 		return num;
 	}
 
-	// Token: 0x0600A41C RID: 42012 RVA: 0x003D6B30 File Offset: 0x003D4D30
+	// Token: 0x0600A455 RID: 42069 RVA: 0x003D91B4 File Offset: 0x003D73B4
 	public static int GetUsedSize<TKey, TValue>(IDictionary<TKey, TValue> _dictionary)
 	{
 		int num = IntPtr.Size;
@@ -339,7 +339,7 @@ public class MemoryTracker
 		return num;
 	}
 
-	// Token: 0x0600A41D RID: 42013 RVA: 0x003D6B5C File Offset: 0x003D4D5C
+	// Token: 0x0600A456 RID: 42070 RVA: 0x003D91E0 File Offset: 0x003D73E0
 	public static int GetSize(string stringVal)
 	{
 		if (stringVal == null)
@@ -349,7 +349,7 @@ public class MemoryTracker
 		return stringVal.Length * 2 + IntPtr.Size;
 	}
 
-	// Token: 0x0600A41E RID: 42014 RVA: 0x003D6B78 File Offset: 0x003D4D78
+	// Token: 0x0600A457 RID: 42071 RVA: 0x003D91FC File Offset: 0x003D73FC
 	public static int GetSize(Dictionary<string, string> stringDict)
 	{
 		int num = 0;
@@ -360,7 +360,7 @@ public class MemoryTracker
 		return num;
 	}
 
-	// Token: 0x0600A41F RID: 42015 RVA: 0x003D6BE0 File Offset: 0x003D4DE0
+	// Token: 0x0600A458 RID: 42072 RVA: 0x003D9264 File Offset: 0x003D7464
 	public static void EstimateMemoryUsage(object _obj, ref MemoryTracker.EstimatedMemoryContext estimatedMemoryContext)
 	{
 		if (_obj == null)
@@ -430,7 +430,7 @@ public class MemoryTracker
 		}
 	}
 
-	// Token: 0x0600A420 RID: 42016 RVA: 0x003D6D70 File Offset: 0x003D4F70
+	// Token: 0x0600A459 RID: 42073 RVA: 0x003D93F4 File Offset: 0x003D75F4
 	public static int GetSizeAuto(object _obj)
 	{
 		if (_obj == null)
@@ -473,26 +473,26 @@ public class MemoryTracker
 		return IntPtr.Size;
 	}
 
-	// Token: 0x04007AED RID: 31469
+	// Token: 0x04007B11 RID: 31505
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static MemoryTracker m_Instance;
 
-	// Token: 0x04007AEE RID: 31470
+	// Token: 0x04007B12 RID: 31506
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<object, int> refs = new Dictionary<object, int>();
 
-	// Token: 0x04007AEF RID: 31471
+	// Token: 0x04007B13 RID: 31507
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<object, int> last = new Dictionary<object, int>();
 
-	// Token: 0x04007AF0 RID: 31472
+	// Token: 0x04007B14 RID: 31508
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<Type, MemoryTracker.AllocationsForType> allocTypeDict = new Dictionary<Type, MemoryTracker.AllocationsForType>();
 
-	// Token: 0x02001478 RID: 5240
+	// Token: 0x0200147D RID: 5245
 	public struct EstimatedMemoryContext
 	{
-		// Token: 0x0600A422 RID: 42018 RVA: 0x003D6E5A File Offset: 0x003D505A
+		// Token: 0x0600A45B RID: 42075 RVA: 0x003D94DE File Offset: 0x003D76DE
 		public EstimatedMemoryContext(int lame)
 		{
 			this.InteredStrings = new Dictionary<string, int>();
@@ -501,34 +501,34 @@ public class MemoryTracker
 			this.BytesInterned = 0L;
 		}
 
-		// Token: 0x04007AF1 RID: 31473
+		// Token: 0x04007B15 RID: 31509
 		public Dictionary<string, int> InteredStrings;
 
-		// Token: 0x04007AF2 RID: 31474
+		// Token: 0x04007B16 RID: 31510
 		public Dictionary<string, int> NonInteredStrings;
 
-		// Token: 0x04007AF3 RID: 31475
+		// Token: 0x04007B17 RID: 31511
 		public long ActualBytes;
 
-		// Token: 0x04007AF4 RID: 31476
+		// Token: 0x04007B18 RID: 31512
 		public long BytesInterned;
 	}
 
-	// Token: 0x02001479 RID: 5241
-	// (Invoke) Token: 0x0600A424 RID: 42020
+	// Token: 0x0200147E RID: 5246
+	// (Invoke) Token: 0x0600A45D RID: 42077
 	public delegate int EstimateOwnedBytes(object obj);
 
-	// Token: 0x0200147A RID: 5242
+	// Token: 0x0200147F RID: 5247
 	public struct Allocation
 	{
-		// Token: 0x0600A427 RID: 42023 RVA: 0x003D6E82 File Offset: 0x003D5082
+		// Token: 0x0600A460 RID: 42080 RVA: 0x003D9506 File Offset: 0x003D7706
 		public Allocation(object _obj, MemoryTracker.EstimateOwnedBytes _func)
 		{
 			this.obj = new WeakReference<object>(_obj);
 			this.estimateBytesFunc = _func;
 		}
 
-		// Token: 0x0600A428 RID: 42024 RVA: 0x003D6E98 File Offset: 0x003D5098
+		// Token: 0x0600A461 RID: 42081 RVA: 0x003D951C File Offset: 0x003D771C
 		public int GetOwnedBytes()
 		{
 			object obj;
@@ -539,17 +539,17 @@ public class MemoryTracker
 			return 0;
 		}
 
-		// Token: 0x04007AF5 RID: 31477
+		// Token: 0x04007B19 RID: 31513
 		public WeakReference<object> obj;
 
-		// Token: 0x04007AF6 RID: 31478
+		// Token: 0x04007B1A RID: 31514
 		public MemoryTracker.EstimateOwnedBytes estimateBytesFunc;
 	}
 
-	// Token: 0x0200147B RID: 5243
+	// Token: 0x02001480 RID: 5248
 	public class AllocationsForType
 	{
-		// Token: 0x0600A429 RID: 42025 RVA: 0x003D6EC4 File Offset: 0x003D50C4
+		// Token: 0x0600A462 RID: 42082 RVA: 0x003D9548 File Offset: 0x003D7748
 		public int ClearDeadAllocations()
 		{
 			int num = 0;
@@ -567,13 +567,13 @@ public class MemoryTracker
 			return num;
 		}
 
-		// Token: 0x04007AF7 RID: 31479
+		// Token: 0x04007B1B RID: 31515
 		public LinkedList<MemoryTracker.Allocation> allocations = new LinkedList<MemoryTracker.Allocation>();
 
-		// Token: 0x0200147C RID: 5244
+		// Token: 0x02001481 RID: 5249
 		public struct Summary
 		{
-			// Token: 0x0600A42B RID: 42027 RVA: 0x003D6F26 File Offset: 0x003D5126
+			// Token: 0x0600A464 RID: 42084 RVA: 0x003D95AA File Offset: 0x003D77AA
 			public Summary(long _totalBytes)
 			{
 				this.totalBytes = _totalBytes;
@@ -581,13 +581,13 @@ public class MemoryTracker
 				this.numGC = 0;
 			}
 
-			// Token: 0x04007AF8 RID: 31480
+			// Token: 0x04007B1C RID: 31516
 			public long totalBytes;
 
-			// Token: 0x04007AF9 RID: 31481
+			// Token: 0x04007B1D RID: 31517
 			public int numInstances;
 
-			// Token: 0x04007AFA RID: 31482
+			// Token: 0x04007B1E RID: 31518
 			public int numGC;
 		}
 	}

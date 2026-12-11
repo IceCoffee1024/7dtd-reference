@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02000446 RID: 1094
+// Token: 0x02000445 RID: 1093
 public struct AIFocusBody : IFocusTarget
 {
-	// Token: 0x0600214E RID: 8526 RVA: 0x000C94CB File Offset: 0x000C76CB
+	// Token: 0x06002158 RID: 8536 RVA: 0x000C95BF File Offset: 0x000C77BF
 	public AIFocusBody(float target)
 	{
 		this.TargetYaw = target;
@@ -13,7 +13,7 @@ public struct AIFocusBody : IFocusTarget
 		this.ConditionDistance = default(AIFocusConditionDistance);
 	}
 
-	// Token: 0x0600214F RID: 8527 RVA: 0x000C94EE File Offset: 0x000C76EE
+	// Token: 0x06002159 RID: 8537 RVA: 0x000C95E2 File Offset: 0x000C77E2
 	public AIFocusBody(EntityAlive target)
 	{
 		this.TargetYaw = 0f;
@@ -22,7 +22,7 @@ public struct AIFocusBody : IFocusTarget
 		this.ConditionDistance = default(AIFocusConditionDistance);
 	}
 
-	// Token: 0x06002150 RID: 8528 RVA: 0x000C9515 File Offset: 0x000C7715
+	// Token: 0x0600215A RID: 8538 RVA: 0x000C9609 File Offset: 0x000C7809
 	public bool TryGetValue(EntityAlive theEntity, out float value)
 	{
 		if (this.HasTargetYaw)
@@ -39,13 +39,13 @@ public struct AIFocusBody : IFocusTarget
 		return false;
 	}
 
-	// Token: 0x06002151 RID: 8529 RVA: 0x000C954F File Offset: 0x000C774F
+	// Token: 0x0600215B RID: 8539 RVA: 0x000C9643 File Offset: 0x000C7843
 	public static bool GetActiveFocusForPriority(EntityAlive theEntity, FocusPriority priority, AIFocus<AIFocusBody> focus, out float focusForPriority)
 	{
 		return focus.FocusTargets[(int)priority].TryGetValue(theEntity, out focusForPriority);
 	}
 
-	// Token: 0x06002152 RID: 8530 RVA: 0x000C9564 File Offset: 0x000C7764
+	// Token: 0x0600215C RID: 8540 RVA: 0x000C9658 File Offset: 0x000C7858
 	public static bool GetActiveFocus(EntityAlive theEntity, AIFocus<AIFocusBody> focus, out float activeFocus)
 	{
 		Vector3 position = theEntity.position;
@@ -63,15 +63,15 @@ public struct AIFocusBody : IFocusTarget
 		return false;
 	}
 
-	// Token: 0x040016F5 RID: 5877
+	// Token: 0x040016F8 RID: 5880
 	public readonly EntityAlive TargetYawEntity;
 
-	// Token: 0x040016F6 RID: 5878
+	// Token: 0x040016F9 RID: 5881
 	public readonly float TargetYaw;
 
-	// Token: 0x040016F7 RID: 5879
+	// Token: 0x040016FA RID: 5882
 	public readonly bool HasTargetYaw;
 
-	// Token: 0x040016F8 RID: 5880
+	// Token: 0x040016FB RID: 5883
 	public AIFocusConditionDistance ConditionDistance;
 }

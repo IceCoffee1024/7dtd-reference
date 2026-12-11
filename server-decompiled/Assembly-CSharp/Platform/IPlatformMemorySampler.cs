@@ -4,20 +4,20 @@ using System.Text;
 
 namespace Platform
 {
-	// Token: 0x02001BDB RID: 7131
+	// Token: 0x02001BED RID: 7149
 	public interface IPlatformMemorySampler
 	{
-		// Token: 0x17001AFB RID: 6907
-		// (get) Token: 0x0600D502 RID: 54530
+		// Token: 0x17001B11 RID: 6929
+		// (get) Token: 0x0600D573 RID: 54643
 		IReadOnlyList<IPlatformMemoryStat> Statistics { get; }
 
-		// Token: 0x0600D503 RID: 54531
+		// Token: 0x0600D574 RID: 54644
 		bool HasImportantChange();
 
-		// Token: 0x0600D504 RID: 54532
+		// Token: 0x0600D575 RID: 54645
 		void Sample();
 
-		// Token: 0x0600D505 RID: 54533 RVA: 0x004CEDD8 File Offset: 0x004CCFD8
+		// Token: 0x0600D576 RID: 54646 RVA: 0x004D2254 File Offset: 0x004D0454
 		void UpdateLast()
 		{
 			foreach (IPlatformMemoryStat platformMemoryStat in this.Statistics)
@@ -26,7 +26,7 @@ namespace Platform
 			}
 		}
 
-		// Token: 0x0600D506 RID: 54534 RVA: 0x004CEE24 File Offset: 0x004CD024
+		// Token: 0x0600D577 RID: 54647 RVA: 0x004D22A0 File Offset: 0x004D04A0
 		int RenderToTable(IList<StringBuilder> tableLines, bool includeDeltas)
 		{
 			if (tableLines == null)

@@ -2,11 +2,11 @@
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E1E RID: 3614
+// Token: 0x02000E20 RID: 3616
 [Preserve]
 public class XUiC_DlcWindowNew : XUiController
 {
-	// Token: 0x06006E02 RID: 28162 RVA: 0x002AF2FE File Offset: 0x002AD4FE
+	// Token: 0x06006E27 RID: 28199 RVA: 0x002B089A File Offset: 0x002AEA9A
 	public override void Init()
 	{
 		base.Init();
@@ -14,7 +14,7 @@ public class XUiC_DlcWindowNew : XUiController
 		base.registerForInputStyleChanges();
 	}
 
-	// Token: 0x06006E03 RID: 28163 RVA: 0x002AF31C File Offset: 0x002AD51C
+	// Token: 0x06006E28 RID: 28200 RVA: 0x002B08B8 File Offset: 0x002AEAB8
 	[XuiBindEvent("ListEntryClicked", "dlcList")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void entryClicked(XUiC_List<XUiC_DlcList.DlcEntry> _list, XUiC_DlcList.DlcEntry _entry)
@@ -25,7 +25,7 @@ public class XUiC_DlcWindowNew : XUiController
 		});
 	}
 
-	// Token: 0x06006E04 RID: 28164 RVA: 0x002AF33A File Offset: 0x002AD53A
+	// Token: 0x06006E29 RID: 28201 RVA: 0x002B08D6 File Offset: 0x002AEAD6
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -33,7 +33,7 @@ public class XUiC_DlcWindowNew : XUiController
 		this.updatePagingButtonIcons(PlatformManager.NativePlatform.Input.CurrentInputStyle);
 	}
 
-	// Token: 0x06006E05 RID: 28165 RVA: 0x002AF1DC File Offset: 0x002AD3DC
+	// Token: 0x06006E2A RID: 28202 RVA: 0x002B0778 File Offset: 0x002AE978
 	[XuiBindEvent("OnPress", "btnBack")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnBack_OnPressed(XUiController _sender, int _mouseButton)
@@ -41,7 +41,7 @@ public class XUiC_DlcWindowNew : XUiController
 		this.xui.playerUI.windowManager.Close(this.windowGroup, true);
 	}
 
-	// Token: 0x06006E06 RID: 28166 RVA: 0x002AF368 File Offset: 0x002AD568
+	// Token: 0x06006E2B RID: 28203 RVA: 0x002B0904 File Offset: 0x002AEB04
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -67,14 +67,14 @@ public class XUiC_DlcWindowNew : XUiController
 		}
 	}
 
-	// Token: 0x06006E07 RID: 28167 RVA: 0x002AF41F File Offset: 0x002AD61F
+	// Token: 0x06006E2C RID: 28204 RVA: 0x002B09BB File Offset: 0x002AEBBB
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void inputStyleChanged(PlayerInputManager.InputStyle _oldStyle, PlayerInputManager.InputStyle _newStyle)
 	{
 		this.updatePagingButtonIcons(_newStyle);
 	}
 
-	// Token: 0x06006E08 RID: 28168 RVA: 0x002AF428 File Offset: 0x002AD628
+	// Token: 0x06006E2D RID: 28205 RVA: 0x002B09C4 File Offset: 0x002AEBC4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updatePagingButtonIcons(PlayerInputManager.InputStyle _inputStyle)
 	{
@@ -82,15 +82,15 @@ public class XUiC_DlcWindowNew : XUiController
 		base.GetChildById("LB_Icon").ViewComponent.IsVisible = (base.GetChildById("RB_Icon").ViewComponent.IsVisible = flag);
 	}
 
-	// Token: 0x04005402 RID: 21506
+	// Token: 0x04005417 RID: 21527
 	public static string ID = "";
 
-	// Token: 0x04005403 RID: 21507
+	// Token: 0x04005418 RID: 21528
 	[XuiBindComponent("btnBack", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button btnBack;
 
-	// Token: 0x04005404 RID: 21508
+	// Token: 0x04005419 RID: 21529
 	[XuiBindComponent(true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_DlcList dlcList;

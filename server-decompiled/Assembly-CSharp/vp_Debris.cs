@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x020015D7 RID: 5591
+// Token: 0x020015DC RID: 5596
 [RequireComponent(typeof(AudioSource))]
 public class vp_Debris : MonoBehaviour
 {
-	// Token: 0x0600AE62 RID: 44642 RVA: 0x004112B8 File Offset: 0x0040F4B8
+	// Token: 0x0600AE9B RID: 44699 RVA: 0x00413A98 File Offset: 0x00411C98
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Awake()
 	{
@@ -31,7 +31,7 @@ public class vp_Debris : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AE63 RID: 44643 RVA: 0x0041134C File Offset: 0x0040F54C
+	// Token: 0x0600AE9C RID: 44700 RVA: 0x00413B2C File Offset: 0x00411D2C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnEnable()
 	{
@@ -69,7 +69,7 @@ public class vp_Debris : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AE64 RID: 44644 RVA: 0x004114FD File Offset: 0x0040F6FD
+	// Token: 0x0600AE9D RID: 44701 RVA: 0x00413CDD File Offset: 0x00411EDD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -79,43 +79,43 @@ public class vp_Debris : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0400819E RID: 33182
+	// Token: 0x040081C2 RID: 33218
 	public float Radius = 2f;
 
-	// Token: 0x0400819F RID: 33183
+	// Token: 0x040081C3 RID: 33219
 	public float Force = 10f;
 
-	// Token: 0x040081A0 RID: 33184
+	// Token: 0x040081C4 RID: 33220
 	public float UpForce = 1f;
 
-	// Token: 0x040081A1 RID: 33185
+	// Token: 0x040081C5 RID: 33221
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public AudioSource m_Audio;
 
-	// Token: 0x040081A2 RID: 33186
+	// Token: 0x040081C6 RID: 33222
 	public List<AudioClip> Sounds = new List<AudioClip>();
 
-	// Token: 0x040081A3 RID: 33187
+	// Token: 0x040081C7 RID: 33223
 	public float SoundMinPitch = 0.8f;
 
-	// Token: 0x040081A4 RID: 33188
+	// Token: 0x040081C8 RID: 33224
 	public float SoundMaxPitch = 1.2f;
 
-	// Token: 0x040081A5 RID: 33189
+	// Token: 0x040081C9 RID: 33225
 	public float LifeTime = 5f;
 
-	// Token: 0x040081A6 RID: 33190
+	// Token: 0x040081CA RID: 33226
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public bool m_Destroy;
 
-	// Token: 0x040081A7 RID: 33191
+	// Token: 0x040081CB RID: 33227
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Collider[] m_Colliders;
 
-	// Token: 0x040081A8 RID: 33192
+	// Token: 0x040081CC RID: 33228
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Dictionary<Collider, Dictionary<string, object>> m_PiecesInitial = new Dictionary<Collider, Dictionary<string, object>>();

@@ -5,22 +5,22 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E01 RID: 3585
+// Token: 0x02000E02 RID: 3586
 [Preserve]
 public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 {
 	// Token: 0x14000099 RID: 153
-	// (add) Token: 0x06006D0B RID: 27915 RVA: 0x002AAA98 File Offset: 0x002A8C98
-	// (remove) Token: 0x06006D0C RID: 27916 RVA: 0x002AAAD0 File Offset: 0x002A8CD0
+	// (add) Token: 0x06006D2D RID: 27949 RVA: 0x002ABFB4 File Offset: 0x002AA1B4
+	// (remove) Token: 0x06006D2E RID: 27950 RVA: 0x002ABFEC File Offset: 0x002AA1EC
 	public event Action<int> OnFilterResultsChanged;
 
 	// Token: 0x1400009A RID: 154
-	// (add) Token: 0x06006D0D RID: 27917 RVA: 0x002AAB08 File Offset: 0x002A8D08
-	// (remove) Token: 0x06006D0E RID: 27918 RVA: 0x002AAB40 File Offset: 0x002A8D40
+	// (add) Token: 0x06006D2F RID: 27951 RVA: 0x002AC024 File Offset: 0x002AA224
+	// (remove) Token: 0x06006D30 RID: 27952 RVA: 0x002AC05C File Offset: 0x002AA25C
 	public event Action CountsChanged;
 
-	// Token: 0x17000C29 RID: 3113
-	// (get) Token: 0x06006D0F RID: 27919 RVA: 0x002AAB75 File Offset: 0x002A8D75
+	// Token: 0x17000C2B RID: 3115
+	// (get) Token: 0x06006D31 RID: 27953 RVA: 0x002AC091 File Offset: 0x002AA291
 	public XUiC_ServersList.EnumServerLists CurrentServerTypeList
 	{
 		get
@@ -29,7 +29,7 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 		}
 	}
 
-	// Token: 0x06006D10 RID: 27920 RVA: 0x002AAB80 File Offset: 0x002A8D80
+	// Token: 0x06006D32 RID: 27954 RVA: 0x002AC09C File Offset: 0x002AA29C
 	public override void Init()
 	{
 		base.Init();
@@ -46,7 +46,7 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 		}
 	}
 
-	// Token: 0x06006D11 RID: 27921 RVA: 0x002AABE1 File Offset: 0x002A8DE1
+	// Token: 0x06006D33 RID: 27955 RVA: 0x002AC0FD File Offset: 0x002AA2FD
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -55,14 +55,14 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 		ThreadManager.StartThread("ServerBrowserListUpdater", null, new ThreadManager.ThreadFunctionLoopDelegate(this.currentListUpdateThread), null, null, null, false, false);
 	}
 
-	// Token: 0x06006D12 RID: 27922 RVA: 0x002AAC14 File Offset: 0x002A8E14
+	// Token: 0x06006D34 RID: 27956 RVA: 0x002AC130 File Offset: 0x002AA330
 	public override void OnClose()
 	{
 		base.OnClose();
 		this.stopListUpdateThread = true;
 	}
 
-	// Token: 0x06006D13 RID: 27923 RVA: 0x002AAC24 File Offset: 0x002A8E24
+	// Token: 0x06006D35 RID: 27957 RVA: 0x002AC140 File Offset: 0x002AA340
 	public override void Update(float _dt)
 	{
 		bool flag = false;
@@ -85,7 +85,7 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 		}
 	}
 
-	// Token: 0x06006D14 RID: 27924 RVA: 0x002AAC90 File Offset: 0x002A8E90
+	// Token: 0x06006D36 RID: 27958 RVA: 0x002AC1AC File Offset: 0x002AA3AC
 	public override void RebuildList(bool _resetFilter = false)
 	{
 		this.allEntries.Clear();
@@ -97,7 +97,7 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 		base.RebuildList(_resetFilter);
 	}
 
-	// Token: 0x06006D15 RID: 27925 RVA: 0x002AACE8 File Offset: 0x002A8EE8
+	// Token: 0x06006D37 RID: 27959 RVA: 0x002AC204 File Offset: 0x002AA404
 	public void RefreshBindingListEntry(XUiC_ServersList.ListEntry _entry)
 	{
 		foreach (XUiC_List<XUiC_ServersList.ListEntry>.XUiC_ListEntry xuiC_ListEntry in this.listEntryControllers)
@@ -110,12 +110,12 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 		}
 	}
 
-	// Token: 0x06006D16 RID: 27926 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06006D38 RID: 27960 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void RefreshView(bool _resetFilter = false, bool _resetPage = true)
 	{
 	}
 
-	// Token: 0x06006D17 RID: 27927 RVA: 0x002AAD20 File Offset: 0x002A8F20
+	// Token: 0x06006D39 RID: 27961 RVA: 0x002AC23C File Offset: 0x002AA43C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void OnSearchInputChanged(XUiController _sender, string _text, bool _changeFromCode)
 	{
@@ -131,7 +131,7 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06006D18 RID: 27928 RVA: 0x002AAD94 File Offset: 0x002A8F94
+	// Token: 0x06006D3A RID: 27962 RVA: 0x002AC2B0 File Offset: 0x002AA4B0
 	public void SetServerTypeFilter(XUiC_ServersList.EnumServerLists _typelist)
 	{
 		Func<XUiC_ServersList.ListEntry, bool> func;
@@ -169,7 +169,7 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 		base.ClearSelection();
 	}
 
-	// Token: 0x06006D19 RID: 27929 RVA: 0x002AAEA0 File Offset: 0x002A90A0
+	// Token: 0x06006D3B RID: 27963 RVA: 0x002AC3BC File Offset: 0x002AA5BC
 	public void SetFilter(XUiC_ServersList.UiServerFilter _filter)
 	{
 		Dictionary<string, XUiC_ServersList.UiServerFilter> dictionary = this.currentFilters;
@@ -187,7 +187,7 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 		this.updateCurrentList = true;
 	}
 
-	// Token: 0x06006D1A RID: 27930 RVA: 0x002AAF10 File Offset: 0x002A9110
+	// Token: 0x06006D3C RID: 27964 RVA: 0x002AC42C File Offset: 0x002AA62C
 	public int GetActiveFilterCount()
 	{
 		Dictionary<string, XUiC_ServersList.UiServerFilter> dictionary = this.currentFilters;
@@ -199,7 +199,7 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 		return num;
 	}
 
-	// Token: 0x06006D1B RID: 27931 RVA: 0x002AAF78 File Offset: 0x002A9178
+	// Token: 0x06006D3D RID: 27965 RVA: 0x002AC494 File Offset: 0x002AA694
 	public int GetServerCount(XUiC_ServersList.EnumServerLists _list)
 	{
 		Dictionary<XUiC_ServersList.EnumServerLists, int> dictionary = this.serverCounts;
@@ -211,7 +211,7 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 		return num;
 	}
 
-	// Token: 0x06006D1C RID: 27932 RVA: 0x002AAFC4 File Offset: 0x002A91C4
+	// Token: 0x06006D3E RID: 27966 RVA: 0x002AC4E0 File Offset: 0x002AA6E0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateListFiltering(ref IEnumerable<XUiC_ServersList.ListEntry> _list)
 	{
@@ -228,7 +228,7 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 		}
 	}
 
-	// Token: 0x06006D1D RID: 27933 RVA: 0x002AB064 File Offset: 0x002A9264
+	// Token: 0x06006D3F RID: 27967 RVA: 0x002AC580 File Offset: 0x002AA780
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateListSorting(ref IEnumerable<XUiC_ServersList.ListEntry> _list)
 	{
@@ -246,7 +246,7 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 		}
 	}
 
-	// Token: 0x06006D1E RID: 27934 RVA: 0x002AB0F8 File Offset: 0x002A92F8
+	// Token: 0x06006D40 RID: 27968 RVA: 0x002AC614 File Offset: 0x002AA814
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int indexOfGameServerInfo(GameServerInfo _gameServerInfo)
 	{
@@ -266,7 +266,7 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 		return -1;
 	}
 
-	// Token: 0x06006D1F RID: 27935 RVA: 0x002AB170 File Offset: 0x002A9370
+	// Token: 0x06006D41 RID: 27969 RVA: 0x002AC68C File Offset: 0x002AA88C
 	public bool AddGameServer(GameServerInfo _gameServerInfo, EServerRelationType _source)
 	{
 		int num = this.indexOfGameServerInfo(_gameServerInfo);
@@ -298,7 +298,7 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 		return flag;
 	}
 
-	// Token: 0x06006D20 RID: 27936 RVA: 0x002AB22C File Offset: 0x002A942C
+	// Token: 0x06006D42 RID: 27970 RVA: 0x002AC748 File Offset: 0x002AA948
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void addRemoveServerCount(GameServerInfo _gsi, bool _add)
 	{
@@ -330,7 +330,7 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 		countsChanged();
 	}
 
-	// Token: 0x06006D21 RID: 27937 RVA: 0x002AB29C File Offset: 0x002A949C
+	// Token: 0x06006D43 RID: 27971 RVA: 0x002AC7B8 File Offset: 0x002AA9B8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void addRemoveCountSingleListType(bool _add, XUiC_ServersList.EnumServerLists _list)
 	{
@@ -349,7 +349,7 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 		}
 	}
 
-	// Token: 0x06006D22 RID: 27938 RVA: 0x002AB310 File Offset: 0x002A9510
+	// Token: 0x06006D44 RID: 27972 RVA: 0x002AC82C File Offset: 0x002AAA2C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int currentListUpdateThread(ThreadManager.ThreadInfo _tInfo)
 	{
@@ -383,7 +383,7 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 		return 50;
 	}
 
-	// Token: 0x06006D23 RID: 27939 RVA: 0x002AB3F8 File Offset: 0x002A95F8
+	// Token: 0x06006D45 RID: 27973 RVA: 0x002AC914 File Offset: 0x002AAB14
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SortButton_OnPress(XUiController _sender, int _mouseButton)
 	{
@@ -398,9 +398,9 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 		this.IsDirty = true;
 	}
 
-	// Token: 0x17000C2A RID: 3114
-	// (get) Token: 0x06006D24 RID: 27940 RVA: 0x002AB433 File Offset: 0x002A9633
-	// (set) Token: 0x06006D25 RID: 27941 RVA: 0x002AB43B File Offset: 0x002A963B
+	// Token: 0x17000C2C RID: 3116
+	// (get) Token: 0x06006D46 RID: 27974 RVA: 0x002AC94F File Offset: 0x002AAB4F
+	// (set) Token: 0x06006D47 RID: 27975 RVA: 0x002AC957 File Offset: 0x002AAB57
 	[XuiXmlBinding("sortcolumn")]
 	public XUiC_ServersList.EnumColumns SortColumn
 	{
@@ -421,7 +421,7 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 		}
 	}
 
-	// Token: 0x06006D26 RID: 27942 RVA: 0x002AB458 File Offset: 0x002A9658
+	// Token: 0x06006D48 RID: 27976 RVA: 0x002AC974 File Offset: 0x002AAB74
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateSortType(XUiC_ServersList.EnumColumns _sortType)
 	{
@@ -471,51 +471,51 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 		this.updateCurrentList = true;
 	}
 
-	// Token: 0x04005369 RID: 21353
+	// Token: 0x0400537C RID: 21372
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string ServerTypeFilterName = "servertype";
 
-	// Token: 0x0400536A RID: 21354
+	// Token: 0x0400537D RID: 21373
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string ServerNameFilterName = "servername";
 
-	// Token: 0x0400536D RID: 21357
+	// Token: 0x04005380 RID: 21376
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool stopListUpdateThread;
 
-	// Token: 0x0400536E RID: 21358
+	// Token: 0x04005381 RID: 21377
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool updateCurrentList;
 
-	// Token: 0x0400536F RID: 21359
+	// Token: 0x04005382 RID: 21378
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool pageUpdateRequired;
 
-	// Token: 0x04005370 RID: 21360
+	// Token: 0x04005383 RID: 21379
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float lastPageUpdate;
 
-	// Token: 0x04005371 RID: 21361
+	// Token: 0x04005384 RID: 21380
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<XUiC_ServersList.ListEntry> filteredEntriesTmp = new List<XUiC_ServersList.ListEntry>();
 
-	// Token: 0x04005372 RID: 21362
+	// Token: 0x04005385 RID: 21381
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_Button[] sortButtons = new XUiC_Button[5];
 
-	// Token: 0x04005373 RID: 21363
+	// Token: 0x04005386 RID: 21382
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool sortAscending = true;
 
-	// Token: 0x04005374 RID: 21364
+	// Token: 0x04005387 RID: 21383
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Func<XUiC_ServersList.ListEntry, string> sortFuncString;
 
-	// Token: 0x04005375 RID: 21365
+	// Token: 0x04005388 RID: 21384
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Func<XUiC_ServersList.ListEntry, int> sortFuncInt;
 
-	// Token: 0x04005376 RID: 21366
+	// Token: 0x04005389 RID: 21385
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Func<XUiC_ServersList.ListEntry, int> sortDefaultFavHistory = delegate(XUiC_ServersList.ListEntry _line)
 	{
@@ -526,37 +526,37 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 		return int.MaxValue;
 	};
 
-	// Token: 0x04005377 RID: 21367
+	// Token: 0x0400538A RID: 21386
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ServersList.EnumServerLists currentServerTypeList;
 
-	// Token: 0x04005378 RID: 21368
+	// Token: 0x0400538B RID: 21387
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<string, XUiC_ServersList.UiServerFilter> currentFilters = new Dictionary<string, XUiC_ServersList.UiServerFilter>();
 
-	// Token: 0x04005379 RID: 21369
+	// Token: 0x0400538C RID: 21388
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly GameServerInfo.UniqueIdEqualityComparer uniqueIdComparer = GameServerInfo.UniqueIdEqualityComparer.Instance;
 
-	// Token: 0x0400537A RID: 21370
+	// Token: 0x0400538D RID: 21389
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<XUiC_ServersList.EnumServerLists, int> serverCounts = new EnumDictionary<XUiC_ServersList.EnumServerLists, int>();
 
-	// Token: 0x0400537B RID: 21371
+	// Token: 0x0400538E RID: 21390
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_ServersList.EnumColumns sortColumn = XUiC_ServersList.EnumColumns.Count;
 
-	// Token: 0x02000E02 RID: 3586
+	// Token: 0x02000E03 RID: 3587
 	[Preserve]
 	public class ListEntry : XUiListEntry<XUiC_ServersList.ListEntry>
 	{
-		// Token: 0x06006D28 RID: 27944 RVA: 0x002AB622 File Offset: 0x002A9822
+		// Token: 0x06006D4A RID: 27978 RVA: 0x002ACB3E File Offset: 0x002AAD3E
 		public ListEntry(GameServerInfo _serverInfo, XUiC_ServersList _serversList)
 		{
 			this.GameServerInfo = _serverInfo;
 		}
 
-		// Token: 0x06006D29 RID: 27945 RVA: 0x002AB634 File Offset: 0x002A9834
+		// Token: 0x06006D4B RID: 27979 RVA: 0x002ACB50 File Offset: 0x002AAD50
 		public override int CompareTo(XUiC_ServersList.ListEntry _otherEntry)
 		{
 			if (_otherEntry == null)
@@ -566,22 +566,22 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 			return this.GameServerInfo.LastPlayedLinux.CompareTo(_otherEntry.GameServerInfo.LastPlayedLinux);
 		}
 
-		// Token: 0x06006D2A RID: 27946 RVA: 0x002AB664 File Offset: 0x002A9864
+		// Token: 0x06006D4C RID: 27980 RVA: 0x002ACB80 File Offset: 0x002AAD80
 		public override bool MatchesSearch(string _searchString)
 		{
 			return this.GameServerInfo.GetValue(GameInfoString.GameHost).ContainsCaseInsensitive(_searchString);
 		}
 
-		// Token: 0x0400537C RID: 21372
+		// Token: 0x0400538F RID: 21391
 		public readonly GameServerInfo GameServerInfo;
 	}
 
-	// Token: 0x02000E03 RID: 3587
+	// Token: 0x02000E04 RID: 3588
 	[Preserve]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public class EntryController : XUiC_List<XUiC_ServersList.ListEntry>.XUiC_ListEntry
 	{
-		// Token: 0x06006D2B RID: 27947 RVA: 0x002AB678 File Offset: 0x002A9878
+		// Token: 0x06006D4D RID: 27981 RVA: 0x002ACB94 File Offset: 0x002AAD94
 		public override void Init()
 		{
 			base.Init();
@@ -596,15 +596,15 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 			};
 		}
 
-		// Token: 0x06006D2C RID: 27948 RVA: 0x002AB6AD File Offset: 0x002A98AD
+		// Token: 0x06006D4E RID: 27982 RVA: 0x002ACBC9 File Offset: 0x002AADC9
 		public override void Update(float _dt)
 		{
 			this.IsDirty = true;
 			base.Update(_dt);
 		}
 
-		// Token: 0x17000C2B RID: 3115
-		// (get) Token: 0x06006D2D RID: 27949 RVA: 0x002AB6C0 File Offset: 0x002A98C0
+		// Token: 0x17000C2D RID: 3117
+		// (get) Token: 0x06006D4F RID: 27983 RVA: 0x002ACBDC File Offset: 0x002AADDC
 		[XuiXmlBinding("servername")]
 		public string ServerName
 		{
@@ -627,8 +627,8 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 			}
 		}
 
-		// Token: 0x17000C2C RID: 3116
-		// (get) Token: 0x06006D2E RID: 27950 RVA: 0x002AB746 File Offset: 0x002A9946
+		// Token: 0x17000C2E RID: 3118
+		// (get) Token: 0x06006D50 RID: 27984 RVA: 0x002ACC62 File Offset: 0x002AAE62
 		[XuiXmlBinding("servericon")]
 		public string ServerIcon
 		{
@@ -643,8 +643,8 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 			}
 		}
 
-		// Token: 0x17000C2D RID: 3117
-		// (get) Token: 0x06006D2F RID: 27951 RVA: 0x002AB777 File Offset: 0x002A9977
+		// Token: 0x17000C2F RID: 3119
+		// (get) Token: 0x06006D51 RID: 27985 RVA: 0x002ACC93 File Offset: 0x002AAE93
 		[XuiXmlBinding("servericonatlas")]
 		public string ServerIconAtlas
 		{
@@ -655,8 +655,8 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 			}
 		}
 
-		// Token: 0x17000C2E RID: 3118
-		// (get) Token: 0x06006D30 RID: 27952 RVA: 0x002AB77E File Offset: 0x002A997E
+		// Token: 0x17000C30 RID: 3120
+		// (get) Token: 0x06006D52 RID: 27986 RVA: 0x002ACC9A File Offset: 0x002AAE9A
 		[XuiXmlBinding("playersonline")]
 		public int PlayersOnline
 		{
@@ -672,8 +672,8 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 			}
 		}
 
-		// Token: 0x17000C2F RID: 3119
-		// (get) Token: 0x06006D31 RID: 27953 RVA: 0x002AB797 File Offset: 0x002A9997
+		// Token: 0x17000C31 RID: 3121
+		// (get) Token: 0x06006D53 RID: 27987 RVA: 0x002ACCB3 File Offset: 0x002AAEB3
 		[XuiXmlBinding("playersmax")]
 		public int PlayersMax
 		{
@@ -689,8 +689,8 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 			}
 		}
 
-		// Token: 0x17000C30 RID: 3120
-		// (get) Token: 0x06006D32 RID: 27954 RVA: 0x002AB7B0 File Offset: 0x002A99B0
+		// Token: 0x17000C32 RID: 3122
+		// (get) Token: 0x06006D54 RID: 27988 RVA: 0x002ACCCC File Offset: 0x002AAECC
 		[XuiXmlBinding("ping")]
 		public string Ping
 		{
@@ -710,8 +710,8 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 			}
 		}
 
-		// Token: 0x17000C31 RID: 3121
-		// (get) Token: 0x06006D33 RID: 27955 RVA: 0x002AB7F0 File Offset: 0x002A99F0
+		// Token: 0x17000C33 RID: 3123
+		// (get) Token: 0x06006D55 RID: 27989 RVA: 0x002ACD0C File Offset: 0x002AAF0C
 		[XuiXmlBinding("world")]
 		public string World
 		{
@@ -734,8 +734,8 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 			}
 		}
 
-		// Token: 0x17000C32 RID: 3122
-		// (get) Token: 0x06006D34 RID: 27956 RVA: 0x002AB876 File Offset: 0x002A9A76
+		// Token: 0x17000C34 RID: 3124
+		// (get) Token: 0x06006D56 RID: 27990 RVA: 0x002ACD92 File Offset: 0x002AAF92
 		[XuiXmlBinding("anticheatprotected")]
 		public bool AntiCheatProtected
 		{
@@ -747,8 +747,8 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 			}
 		}
 
-		// Token: 0x17000C33 RID: 3123
-		// (get) Token: 0x06006D35 RID: 27957 RVA: 0x002AB88E File Offset: 0x002A9A8E
+		// Token: 0x17000C35 RID: 3125
+		// (get) Token: 0x06006D57 RID: 27991 RVA: 0x002ACDAA File Offset: 0x002AAFAA
 		[XuiXmlBinding("passwordprotected")]
 		public bool PasswordColorProtected
 		{
@@ -760,8 +760,8 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 			}
 		}
 
-		// Token: 0x17000C34 RID: 3124
-		// (get) Token: 0x06006D36 RID: 27958 RVA: 0x002AB8A7 File Offset: 0x002A9AA7
+		// Token: 0x17000C36 RID: 3126
+		// (get) Token: 0x06006D58 RID: 27992 RVA: 0x002ACDC3 File Offset: 0x002AAFC3
 		[XuiXmlBinding("isfavorite")]
 		public bool IsFavorite
 		{
@@ -773,8 +773,8 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 			}
 		}
 
-		// Token: 0x17000C35 RID: 3125
-		// (get) Token: 0x06006D37 RID: 27959 RVA: 0x002AB8BF File Offset: 0x002A9ABF
+		// Token: 0x17000C37 RID: 3127
+		// (get) Token: 0x06006D59 RID: 27993 RVA: 0x002ACDDB File Offset: 0x002AAFDB
 		[XuiXmlBinding("isdedicated")]
 		public bool IsDedicated
 		{
@@ -786,8 +786,8 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 			}
 		}
 
-		// Token: 0x17000C36 RID: 3126
-		// (get) Token: 0x06006D38 RID: 27960 RVA: 0x002AB8D7 File Offset: 0x002A9AD7
+		// Token: 0x17000C38 RID: 3128
+		// (get) Token: 0x06006D5A RID: 27994 RVA: 0x002ACDF3 File Offset: 0x002AAFF3
 		[XuiXmlBinding("hasping")]
 		public bool HasPing
 		{
@@ -798,8 +798,8 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 			}
 		}
 
-		// Token: 0x17000C37 RID: 3127
-		// (get) Token: 0x06006D39 RID: 27961 RVA: 0x002AB90D File Offset: 0x002A9B0D
+		// Token: 0x17000C39 RID: 3129
+		// (get) Token: 0x06006D5B RID: 27995 RVA: 0x002ACE29 File Offset: 0x002AB029
 		[XuiXmlBinding("sameversion")]
 		public bool SameVersion
 		{
@@ -811,15 +811,15 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 			}
 		}
 
-		// Token: 0x0400537D RID: 21373
+		// Token: 0x04005390 RID: 21392
 		[PublicizedFrom(EAccessModifier.Private)]
 		public XUiC_ServersList parentList;
 	}
 
-	// Token: 0x02000E04 RID: 3588
+	// Token: 0x02000E05 RID: 3589
 	public class UiServerFilter : IServerListInterface.ServerFilter
 	{
-		// Token: 0x06006D3E RID: 27966 RVA: 0x002AB992 File Offset: 0x002A9B92
+		// Token: 0x06006D60 RID: 28000 RVA: 0x002ACEAE File Offset: 0x002AB0AE
 		public UiServerFilter(string _name, XUiC_ServersList.EnumServerLists _applyingTo, Func<XUiC_ServersList.ListEntry, bool> _func = null, IServerListInterface.ServerFilter.EServerFilterType _type = IServerListInterface.ServerFilter.EServerFilterType.Any, int _intMinValue = 0, int _intMaxValue = 0, bool _boolValue = false, string _stringNeedle = null)
 			: base(_name, _type, _intMinValue, _intMaxValue, _boolValue, _stringNeedle)
 		{
@@ -827,52 +827,52 @@ public class XUiC_ServersList : XUiC_List<XUiC_ServersList.ListEntry>
 			this.ApplyingLists = _applyingTo;
 		}
 
-		// Token: 0x0400537E RID: 21374
+		// Token: 0x04005391 RID: 21393
 		public readonly Func<XUiC_ServersList.ListEntry, bool> Func;
 
-		// Token: 0x0400537F RID: 21375
+		// Token: 0x04005392 RID: 21394
 		public readonly XUiC_ServersList.EnumServerLists ApplyingLists;
 	}
 
-	// Token: 0x02000E05 RID: 3589
+	// Token: 0x02000E06 RID: 3590
 	[Flags]
 	public enum EnumServerLists
 	{
-		// Token: 0x04005381 RID: 21377
+		// Token: 0x04005394 RID: 21396
 		None = 0,
-		// Token: 0x04005382 RID: 21378
+		// Token: 0x04005395 RID: 21397
 		Dedicated = 1,
-		// Token: 0x04005383 RID: 21379
+		// Token: 0x04005396 RID: 21398
 		Peer = 2,
-		// Token: 0x04005384 RID: 21380
+		// Token: 0x04005397 RID: 21399
 		Friends = 4,
-		// Token: 0x04005385 RID: 21381
+		// Token: 0x04005398 RID: 21400
 		History = 8,
-		// Token: 0x04005386 RID: 21382
+		// Token: 0x04005399 RID: 21401
 		LAN = 16,
-		// Token: 0x04005387 RID: 21383
+		// Token: 0x0400539A RID: 21402
 		Regular = 3,
-		// Token: 0x04005388 RID: 21384
+		// Token: 0x0400539B RID: 21403
 		Special = 28,
-		// Token: 0x04005389 RID: 21385
+		// Token: 0x0400539C RID: 21404
 		All = 31
 	}
 
-	// Token: 0x02000E06 RID: 3590
+	// Token: 0x02000E07 RID: 3591
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum EnumColumns
 	{
-		// Token: 0x0400538B RID: 21387
+		// Token: 0x0400539E RID: 21406
 		ServerName,
-		// Token: 0x0400538C RID: 21388
+		// Token: 0x0400539F RID: 21407
 		World,
-		// Token: 0x0400538D RID: 21389
+		// Token: 0x040053A0 RID: 21408
 		Difficulty,
-		// Token: 0x0400538E RID: 21390
+		// Token: 0x040053A1 RID: 21409
 		Players,
-		// Token: 0x0400538F RID: 21391
+		// Token: 0x040053A2 RID: 21410
 		Ping,
-		// Token: 0x04005390 RID: 21392
+		// Token: 0x040053A3 RID: 21411
 		Count
 	}
 }

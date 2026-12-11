@@ -6,12 +6,12 @@ using Noemax.GZip;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200087D RID: 2173
+// Token: 0x0200087E RID: 2174
 [Preserve]
 public class NetPackageWorldFolder : NetPackage
 {
-	// Token: 0x170006AA RID: 1706
-	// (get) Token: 0x06003EBD RID: 16061 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x170006A9 RID: 1705
+	// (get) Token: 0x06003EDC RID: 16092 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool Compress
 	{
 		get
@@ -20,8 +20,8 @@ public class NetPackageWorldFolder : NetPackage
 		}
 	}
 
-	// Token: 0x170006AB RID: 1707
-	// (get) Token: 0x06003EBE RID: 16062 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170006AA RID: 1706
+	// (get) Token: 0x06003EDD RID: 16093 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override int Channel
 	{
 		get
@@ -30,7 +30,7 @@ public class NetPackageWorldFolder : NetPackage
 		}
 	}
 
-	// Token: 0x06003EBF RID: 16063 RVA: 0x0018D83E File Offset: 0x0018BA3E
+	// Token: 0x06003EDE RID: 16094 RVA: 0x0018E102 File Offset: 0x0018C302
 	public NetPackageWorldFolder Setup(byte[] _data, int _seqNr, int _totalParts)
 	{
 		this.data = _data;
@@ -39,7 +39,7 @@ public class NetPackageWorldFolder : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003EC0 RID: 16064 RVA: 0x0018D858 File Offset: 0x0018BA58
+	// Token: 0x06003EDF RID: 16095 RVA: 0x0018E11C File Offset: 0x0018C31C
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.seqNr = _reader.ReadInt32();
@@ -51,7 +51,7 @@ public class NetPackageWorldFolder : NetPackage
 		}
 	}
 
-	// Token: 0x06003EC1 RID: 16065 RVA: 0x0018D898 File Offset: 0x0018BA98
+	// Token: 0x06003EE0 RID: 16096 RVA: 0x0018E15C File Offset: 0x0018C35C
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -64,7 +64,7 @@ public class NetPackageWorldFolder : NetPackage
 		}
 	}
 
-	// Token: 0x06003EC2 RID: 16066 RVA: 0x0018D8F4 File Offset: 0x0018BAF4
+	// Token: 0x06003EE1 RID: 16097 RVA: 0x0018E1B8 File Offset: 0x0018C3B8
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -94,8 +94,8 @@ public class NetPackageWorldFolder : NetPackage
 		}
 	}
 
-	// Token: 0x170006AC RID: 1708
-	// (get) Token: 0x06003EC3 RID: 16067 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x170006AB RID: 1707
+	// (get) Token: 0x06003EE2 RID: 16098 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -104,7 +104,7 @@ public class NetPackageWorldFolder : NetPackage
 		}
 	}
 
-	// Token: 0x06003EC4 RID: 16068 RVA: 0x0018DA09 File Offset: 0x0018BC09
+	// Token: 0x06003EE3 RID: 16099 RVA: 0x0018E2CD File Offset: 0x0018C4CD
 	public static IEnumerator TestWorldValid(string _locationPath, Dictionary<string, uint> _worldFileHashes, Action<bool> _resultCallback)
 	{
 		byte[] buffer = new byte[8192];
@@ -151,7 +151,7 @@ public class NetPackageWorldFolder : NetPackage
 		yield break;
 	}
 
-	// Token: 0x06003EC5 RID: 16069 RVA: 0x0018DA26 File Offset: 0x0018BC26
+	// Token: 0x06003EE4 RID: 16100 RVA: 0x0018E2EA File Offset: 0x0018C4EA
 	public static IEnumerator RequestWorld()
 	{
 		NetPackageWorldFolder.ReceiveStream = new MemoryStream();
@@ -165,7 +165,7 @@ public class NetPackageWorldFolder : NetPackage
 		yield break;
 	}
 
-	// Token: 0x06003EC6 RID: 16070 RVA: 0x0018DA2E File Offset: 0x0018BC2E
+	// Token: 0x06003EE5 RID: 16101 RVA: 0x0018E2F2 File Offset: 0x0018C4F2
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator uncompressWorld()
 	{
@@ -253,7 +253,7 @@ public class NetPackageWorldFolder : NetPackage
 		yield break;
 	}
 
-	// Token: 0x06003EC7 RID: 16071 RVA: 0x0018DA36 File Offset: 0x0018BC36
+	// Token: 0x06003EE6 RID: 16102 RVA: 0x0018E2FA File Offset: 0x0018C4FA
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator readDtmDelta(Stream _fs, DeflateInputStream _zipStream, MicroStopwatch _mswCompressing, long _fileSize)
 	{
@@ -294,8 +294,8 @@ public class NetPackageWorldFolder : NetPackage
 		yield break;
 	}
 
-	// Token: 0x170006AD RID: 1709
-	// (get) Token: 0x06003EC8 RID: 16072 RVA: 0x0018DA5A File Offset: 0x0018BC5A
+	// Token: 0x170006AC RID: 1708
+	// (get) Token: 0x06003EE7 RID: 16103 RVA: 0x0018E31E File Offset: 0x0018C51E
 	public static int MaxTimePerFrame
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -309,7 +309,7 @@ public class NetPackageWorldFolder : NetPackage
 		}
 	}
 
-	// Token: 0x06003EC9 RID: 16073 RVA: 0x0018DA68 File Offset: 0x0018BC68
+	// Token: 0x06003EE8 RID: 16104 RVA: 0x0018E32C File Offset: 0x0018C52C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void StartSendingPacketsToClient(ClientInfo _cInfo)
 	{
@@ -331,7 +331,7 @@ public class NetPackageWorldFolder : NetPackage
 		ThreadManager.StartCoroutine(NetPackageWorldFolder.sendPacketsToClient(_cInfo));
 	}
 
-	// Token: 0x06003ECA RID: 16074 RVA: 0x0018DAF4 File Offset: 0x0018BCF4
+	// Token: 0x06003EE9 RID: 16105 RVA: 0x0018E3B8 File Offset: 0x0018C5B8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator prepareWorldFolderData()
 	{
@@ -437,7 +437,7 @@ public class NetPackageWorldFolder : NetPackage
 		yield break;
 	}
 
-	// Token: 0x06003ECB RID: 16075 RVA: 0x0018DAFC File Offset: 0x0018BCFC
+	// Token: 0x06003EEA RID: 16106 RVA: 0x0018E3C0 File Offset: 0x0018C5C0
 	public static IEnumerator writeDtmDelta(Stream _sourceStream, Stream _targetStream, MicroStopwatch _mswCompressing)
 	{
 		int w = (int)Math.Sqrt((double)(_sourceStream.Length / 2L));
@@ -477,7 +477,7 @@ public class NetPackageWorldFolder : NetPackage
 		yield break;
 	}
 
-	// Token: 0x06003ECC RID: 16076 RVA: 0x0018DB19 File Offset: 0x0018BD19
+	// Token: 0x06003EEB RID: 16107 RVA: 0x0018E3DD File Offset: 0x0018C5DD
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator sendPacketsToClient(ClientInfo _cInfo)
 	{
@@ -498,55 +498,55 @@ public class NetPackageWorldFolder : NetPackage
 		yield break;
 	}
 
-	// Token: 0x040032E8 RID: 13032
+	// Token: 0x040032FA RID: 13050
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte[] data;
 
-	// Token: 0x040032E9 RID: 13033
+	// Token: 0x040032FB RID: 13051
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int seqNr;
 
-	// Token: 0x040032EA RID: 13034
+	// Token: 0x040032FC RID: 13052
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int totalParts;
 
-	// Token: 0x040032EB RID: 13035
+	// Token: 0x040032FD RID: 13053
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static DateTime downloadStartTime;
 
-	// Token: 0x040032EC RID: 13036
+	// Token: 0x040032FE RID: 13054
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static MemoryStream ReceiveStream;
 
-	// Token: 0x040032ED RID: 13037
+	// Token: 0x040032FF RID: 13055
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool WorldReceivedAndUncompressed;
 
-	// Token: 0x040032EE RID: 13038
+	// Token: 0x04003300 RID: 13056
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static WaitForSeconds PACKET_SEND_DELAY = new WaitForSeconds(0.25f);
 
-	// Token: 0x040032EF RID: 13039
+	// Token: 0x04003301 RID: 13057
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int CHUNK_SIZE = 65536;
 
-	// Token: 0x040032F0 RID: 13040
+	// Token: 0x04003302 RID: 13058
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int DTM_BITMASK = 65520;
 
-	// Token: 0x040032F1 RID: 13041
+	// Token: 0x04003303 RID: 13059
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static List<byte[]> CompressedWorldDataChunks;
 
-	// Token: 0x040032F2 RID: 13042
+	// Token: 0x04003304 RID: 13060
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string CachedWorldName;
 
-	// Token: 0x040032F3 RID: 13043
+	// Token: 0x04003305 RID: 13061
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static object LockObj = new object();
 
-	// Token: 0x040032F4 RID: 13044
+	// Token: 0x04003306 RID: 13062
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator PreparationCoroutine;
 }

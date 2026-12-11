@@ -5,10 +5,53 @@ using System.Text;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Token: 0x020011BF RID: 4543
+// Token: 0x020011C2 RID: 4546
 public sealed class TransformDebug : MonoBehaviour
 {
-	// Token: 0x060090DC RID: 37084 RVA: 0x003685C8 File Offset: 0x003667C8
+	// Token: 0x17001192 RID: 4498
+	// (get) Token: 0x06009105 RID: 37125 RVA: 0x0036A0D6 File Offset: 0x003682D6
+	public static bool IsEnabled
+	{
+		get
+		{
+			return TransformDebug.s_gameObject;
+		}
+	}
+
+	// Token: 0x06009106 RID: 37126 RVA: 0x0036A0E4 File Offset: 0x003682E4
+	public static void SetEnabled(bool enabled)
+	{
+		if (enabled == TransformDebug.IsEnabled)
+		{
+			return;
+		}
+		if (enabled)
+		{
+			Log.Out("Creating TransformDebug GameObject");
+			TransformDebug.s_gameObject = new GameObject("TransformDebug");
+			TransformDebug.s_gameObject.AddComponent<TransformDebug>();
+			global::UnityEngine.Object.DontDestroyOnLoad(TransformDebug.s_gameObject);
+			return;
+		}
+		Log.Out("Destroying TransformDebug GameObject");
+		global::UnityEngine.Object.Destroy(TransformDebug.s_gameObject);
+		TransformDebug.s_gameObject = null;
+	}
+
+	// Token: 0x06009107 RID: 37127 RVA: 0x0036A148 File Offset: 0x00368348
+	public static void ApplyRemoteSetting(bool enabled)
+	{
+		bool? flag = TransformDebug.s_remoteEnabled;
+		if ((flag.GetValueOrDefault() == enabled) & (flag != null))
+		{
+			return;
+		}
+		TransformDebug.s_remoteEnabled = new bool?(enabled);
+		Log.Out("[TransformDebug] Remote setting: " + (enabled ? "enabled" : "disabled"));
+		TransformDebug.SetEnabled(enabled);
+	}
+
+	// Token: 0x06009108 RID: 37128 RVA: 0x0036A1A4 File Offset: 0x003683A4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{
@@ -38,7 +81,7 @@ public sealed class TransformDebug : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060090DD RID: 37085 RVA: 0x00368654 File Offset: 0x00366854
+	// Token: 0x06009109 RID: 37129 RVA: 0x0036A230 File Offset: 0x00368430
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void PushTransform(Transform t)
 	{
@@ -49,7 +92,7 @@ public sealed class TransformDebug : MonoBehaviour
 		this.m_stack.Push(t);
 	}
 
-	// Token: 0x060090DE RID: 37086 RVA: 0x0036866C File Offset: 0x0036686C
+	// Token: 0x0600910A RID: 37130 RVA: 0x0036A248 File Offset: 0x00368448
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DoOperation()
 	{
@@ -93,7 +136,7 @@ public sealed class TransformDebug : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060090DF RID: 37087 RVA: 0x00368800 File Offset: 0x00366A00
+	// Token: 0x0600910B RID: 37131 RVA: 0x0036A3DC File Offset: 0x003685DC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string DescribeTransformHierarchy(Transform t)
 	{
@@ -125,14 +168,14 @@ public sealed class TransformDebug : MonoBehaviour
 		return text;
 	}
 
-	// Token: 0x060090E0 RID: 37088 RVA: 0x003688C4 File Offset: 0x00366AC4
+	// Token: 0x0600910C RID: 37132 RVA: 0x0036A4A0 File Offset: 0x003686A0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool IsValid(float f)
 	{
 		return float.IsFinite(f);
 	}
 
-	// Token: 0x060090E1 RID: 37089 RVA: 0x003688CC File Offset: 0x00366ACC
+	// Token: 0x0600910D RID: 37133 RVA: 0x0036A4A8 File Offset: 0x003686A8
 	public static void Test()
 	{
 		Scene activeScene = SceneManager.GetActiveScene();
@@ -157,9 +200,9 @@ public sealed class TransformDebug : MonoBehaviour
 			Transform transform2 = stack.Pop();
 			if (transform2)
 			{
-				transform2.localPosition = new Vector3(TransformDebug.<Test>g__MaybeCorruptFloat|10_0(transform2.localPosition.x), TransformDebug.<Test>g__MaybeCorruptFloat|10_0(transform2.localPosition.y), TransformDebug.<Test>g__MaybeCorruptFloat|10_0(transform2.localPosition.z));
-				transform2.localRotation = new Quaternion(TransformDebug.<Test>g__MaybeCorruptFloat|10_0(transform2.localRotation.x), TransformDebug.<Test>g__MaybeCorruptFloat|10_0(transform2.localRotation.y), TransformDebug.<Test>g__MaybeCorruptFloat|10_0(transform2.localRotation.z), TransformDebug.<Test>g__MaybeCorruptFloat|10_0(transform2.localRotation.w));
-				transform2.localScale = new Vector3(TransformDebug.<Test>g__MaybeCorruptFloat|10_0(transform2.localScale.x), TransformDebug.<Test>g__MaybeCorruptFloat|10_0(transform2.localScale.y), TransformDebug.<Test>g__MaybeCorruptFloat|10_0(transform2.localScale.z));
+				transform2.localPosition = new Vector3(TransformDebug.<Test>g__MaybeCorruptFloat|16_0(transform2.localPosition.x), TransformDebug.<Test>g__MaybeCorruptFloat|16_0(transform2.localPosition.y), TransformDebug.<Test>g__MaybeCorruptFloat|16_0(transform2.localPosition.z));
+				transform2.localRotation = new Quaternion(TransformDebug.<Test>g__MaybeCorruptFloat|16_0(transform2.localRotation.x), TransformDebug.<Test>g__MaybeCorruptFloat|16_0(transform2.localRotation.y), TransformDebug.<Test>g__MaybeCorruptFloat|16_0(transform2.localRotation.z), TransformDebug.<Test>g__MaybeCorruptFloat|16_0(transform2.localRotation.w));
+				transform2.localScale = new Vector3(TransformDebug.<Test>g__MaybeCorruptFloat|16_0(transform2.localScale.x), TransformDebug.<Test>g__MaybeCorruptFloat|16_0(transform2.localScale.y), TransformDebug.<Test>g__MaybeCorruptFloat|16_0(transform2.localScale.z));
 				foreach (object obj2 in transform2)
 				{
 					Transform transform3 = (Transform)obj2;
@@ -169,10 +212,10 @@ public sealed class TransformDebug : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060090E3 RID: 37091 RVA: 0x00368AFC File Offset: 0x00366CFC
+	// Token: 0x0600910F RID: 37135 RVA: 0x0036A6D8 File Offset: 0x003688D8
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
-	public static float <Test>g__MaybeCorruptFloat|10_0(float originalValue)
+	public static float <Test>g__MaybeCorruptFloat|16_0(float originalValue)
 	{
 		if (global::UnityEngine.Random.value >= 0.05f)
 		{
@@ -198,36 +241,46 @@ public sealed class TransformDebug : MonoBehaviour
 		return num;
 	}
 
-	// Token: 0x04006B14 RID: 27412
+	// Token: 0x04006B2A RID: 27434
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public const int MAX_OPERATIONS_PER_FRAME = 256;
 
-	// Token: 0x04006B15 RID: 27413
+	// Token: 0x04006B2B RID: 27435
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static GameObject s_gameObject;
+
+	// Token: 0x04006B2C RID: 27436
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static bool? s_remoteEnabled;
+
+	// Token: 0x04006B2D RID: 27437
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly ConditionalWeakTable<Transform, TransformDebug.TransformState> m_states = new ConditionalWeakTable<Transform, TransformDebug.TransformState>();
 
-	// Token: 0x04006B16 RID: 27414
+	// Token: 0x04006B2E RID: 27438
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly Stack<Transform> m_stack = new Stack<Transform>();
 
-	// Token: 0x04006B17 RID: 27415
+	// Token: 0x04006B2F RID: 27439
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly Stack<string> m_describeStack = new Stack<string>();
 
-	// Token: 0x04006B18 RID: 27416
+	// Token: 0x04006B30 RID: 27440
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public readonly StringBuilder m_describeBuilder = new StringBuilder();
 
-	// Token: 0x020011C0 RID: 4544
+	// Token: 0x020011C3 RID: 4547
 	[PublicizedFrom(EAccessModifier.Private)]
 	public sealed class TransformState
 	{
-		// Token: 0x060090E4 RID: 37092 RVA: 0x00368B48 File Offset: 0x00366D48
+		// Token: 0x06009110 RID: 37136 RVA: 0x0036A724 File Offset: 0x00368924
 		public void Update(Transform t)
 		{
 			Vector3 localPosition = t.localPosition;
@@ -242,17 +295,17 @@ public sealed class TransformDebug : MonoBehaviour
 			this.Scale = new Vector3(TransformDebug.IsValid(localScale.x) ? localScale.x : this.Scale.x, TransformDebug.IsValid(localScale.y) ? localScale.y : this.Scale.y, TransformDebug.IsValid(localScale.z) ? localScale.z : this.Scale.z);
 		}
 
-		// Token: 0x04006B19 RID: 27417
+		// Token: 0x04006B31 RID: 27441
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly Quaternion zeroQuaternion = new Quaternion(0f, 0f, 0f, 0f);
 
-		// Token: 0x04006B1A RID: 27418
+		// Token: 0x04006B32 RID: 27442
 		public Vector3 Position = Vector3.zero;
 
-		// Token: 0x04006B1B RID: 27419
+		// Token: 0x04006B33 RID: 27443
 		public Quaternion Rotation = Quaternion.identity;
 
-		// Token: 0x04006B1C RID: 27420
+		// Token: 0x04006B34 RID: 27444
 		public Vector3 Scale = Vector3.one;
 	}
 }

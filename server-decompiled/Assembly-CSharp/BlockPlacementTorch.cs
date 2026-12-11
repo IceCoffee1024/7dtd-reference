@@ -6,7 +6,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class BlockPlacementTorch : BlockPlacement
 {
-	// Token: 0x06000648 RID: 1608 RVA: 0x0002C948 File Offset: 0x0002AB48
+	// Token: 0x0600064D RID: 1613 RVA: 0x0002C8D8 File Offset: 0x0002AAD8
 	public override BlockPlacement.Result OnPlaceBlock(BlockPlacement.EnumPlacement _placement, BlockPlacement.EnumRotationMode _mode, int _localRot, WorldBase _world, BlockValue _blockValue, PropTransform _propTransform, HitInfoDetails _hitInfo, Vector3 _entityPos)
 	{
 		if (_mode != BlockPlacement.EnumRotationMode.Auto)

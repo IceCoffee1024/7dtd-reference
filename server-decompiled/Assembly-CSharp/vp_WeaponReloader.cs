@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001646 RID: 5702
+// Token: 0x0200164B RID: 5707
 public class vp_WeaponReloader : MonoBehaviour
 {
-	// Token: 0x0600B2A6 RID: 45734 RVA: 0x0042B25C File Offset: 0x0042945C
+	// Token: 0x0600B2DF RID: 45791 RVA: 0x0042DA3C File Offset: 0x0042BC3C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Awake()
 	{
@@ -12,14 +12,14 @@ public class vp_WeaponReloader : MonoBehaviour
 		this.m_Player = (vp_PlayerEventHandler)base.transform.root.GetComponentInChildren(typeof(vp_PlayerEventHandler));
 	}
 
-	// Token: 0x0600B2A7 RID: 45735 RVA: 0x0042B28F File Offset: 0x0042948F
+	// Token: 0x0600B2E0 RID: 45792 RVA: 0x0042DA6F File Offset: 0x0042BC6F
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Start()
 	{
 		this.m_Weapon = base.transform.GetComponent<vp_Weapon>();
 	}
 
-	// Token: 0x0600B2A8 RID: 45736 RVA: 0x0042B2A2 File Offset: 0x004294A2
+	// Token: 0x0600B2E1 RID: 45793 RVA: 0x0042DA82 File Offset: 0x0042BC82
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnEnable()
 	{
@@ -29,7 +29,7 @@ public class vp_WeaponReloader : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600B2A9 RID: 45737 RVA: 0x0042B2BE File Offset: 0x004294BE
+	// Token: 0x0600B2E2 RID: 45794 RVA: 0x0042DA9E File Offset: 0x0042BC9E
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnDisable()
 	{
@@ -39,14 +39,14 @@ public class vp_WeaponReloader : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600B2AA RID: 45738 RVA: 0x0042B2DC File Offset: 0x004294DC
+	// Token: 0x0600B2E3 RID: 45795 RVA: 0x0042DABC File Offset: 0x0042BCBC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual bool CanStart_Reload()
 	{
 		return this.m_Player.CurrentWeaponWielded.Get() && (this.m_Player.CurrentWeaponMaxAmmoCount.Get() == 0 || this.m_Player.CurrentWeaponAmmoCount.Get() != this.m_Player.CurrentWeaponMaxAmmoCount.Get()) && this.m_Player.CurrentWeaponClipCount.Get() >= 1;
 	}
 
-	// Token: 0x0600B2AB RID: 45739 RVA: 0x0042B364 File Offset: 0x00429564
+	// Token: 0x0600B2E4 RID: 45796 RVA: 0x0042DB44 File Offset: 0x0042BD44
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnStart_Reload()
 	{
@@ -58,15 +58,15 @@ public class vp_WeaponReloader : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600B2AC RID: 45740 RVA: 0x0042B3C5 File Offset: 0x004295C5
+	// Token: 0x0600B2E5 RID: 45797 RVA: 0x0042DBA5 File Offset: 0x0042BDA5
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnStop_Reload()
 	{
 		this.m_Player.RefillCurrentWeapon.Try();
 	}
 
-	// Token: 0x1700151E RID: 5406
-	// (get) Token: 0x0600B2AD RID: 45741 RVA: 0x0042B3DD File Offset: 0x004295DD
+	// Token: 0x17001524 RID: 5412
+	// (get) Token: 0x0600B2E6 RID: 45798 RVA: 0x0042DBBD File Offset: 0x0042BDBD
 	public virtual float OnValue_CurrentWeaponReloadDuration
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -76,24 +76,24 @@ public class vp_WeaponReloader : MonoBehaviour
 		}
 	}
 
-	// Token: 0x04008621 RID: 34337
+	// Token: 0x04008645 RID: 34373
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_Weapon m_Weapon;
 
-	// Token: 0x04008622 RID: 34338
+	// Token: 0x04008646 RID: 34374
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_PlayerEventHandler m_Player;
 
-	// Token: 0x04008623 RID: 34339
+	// Token: 0x04008647 RID: 34375
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public AudioSource m_Audio;
 
-	// Token: 0x04008624 RID: 34340
+	// Token: 0x04008648 RID: 34376
 	public AudioClip SoundReload;
 
-	// Token: 0x04008625 RID: 34341
+	// Token: 0x04008649 RID: 34377
 	public float ReloadDuration = 1f;
 }

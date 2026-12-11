@@ -4,10 +4,10 @@ using System.Reflection;
 
 namespace Webserver
 {
-	// Token: 0x02001B1D RID: 6941
+	// Token: 0x02001B2F RID: 6959
 	public static class ResourceHelpers
 	{
-		// Token: 0x0600D0D3 RID: 53459 RVA: 0x004BA630 File Offset: 0x004B8830
+		// Token: 0x0600D143 RID: 53571 RVA: 0x004BD968 File Offset: 0x004BBB68
 		public static Stream OpenManifestResource(Assembly _assembly, string _name, bool _ignoreCase = false)
 		{
 			foreach (string text in _assembly.GetManifestResourceNames())
@@ -20,7 +20,7 @@ namespace Webserver
 			return null;
 		}
 
-		// Token: 0x0600D0D4 RID: 53460 RVA: 0x004BA670 File Offset: 0x004B8870
+		// Token: 0x0600D144 RID: 53572 RVA: 0x004BD9A8 File Offset: 0x004BBBA8
 		public static string GetManifestResourceText(Assembly _assembly, string _name, bool _ignoreCase = false)
 		{
 			string text;

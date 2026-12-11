@@ -10,11 +10,11 @@ using Webserver.FileCache;
 
 namespace MapRendering
 {
-	// Token: 0x02001B0B RID: 6923
+	// Token: 0x02001B1D RID: 6941
 	public class MapRenderer
 	{
-		// Token: 0x17001A52 RID: 6738
-		// (get) Token: 0x0600D07C RID: 53372 RVA: 0x004B6203 File Offset: 0x004B4403
+		// Token: 0x17001A68 RID: 6760
+		// (get) Token: 0x0600D0EC RID: 53484 RVA: 0x004B953B File Offset: 0x004B773B
 		public static bool Enabled
 		{
 			get
@@ -23,7 +23,7 @@ namespace MapRendering
 			}
 		}
 
-		// Token: 0x0600D07D RID: 53373 RVA: 0x004B6220 File Offset: 0x004B4420
+		// Token: 0x0600D0ED RID: 53485 RVA: 0x004B9558 File Offset: 0x004B7758
 		[PublicizedFrom(EAccessModifier.Private)]
 		public MapRenderer()
 		{
@@ -41,8 +41,8 @@ namespace MapRendering
 			this.renderCoroutineRef = ThreadManager.StartCoroutine(this.renderCoroutine());
 		}
 
-		// Token: 0x17001A53 RID: 6739
-		// (get) Token: 0x0600D07E RID: 53374 RVA: 0x004B6301 File Offset: 0x004B4501
+		// Token: 0x17001A69 RID: 6761
+		// (get) Token: 0x0600D0EE RID: 53486 RVA: 0x004B9639 File Offset: 0x004B7839
 		public static bool HasInstance
 		{
 			get
@@ -51,8 +51,8 @@ namespace MapRendering
 			}
 		}
 
-		// Token: 0x17001A54 RID: 6740
-		// (get) Token: 0x0600D07F RID: 53375 RVA: 0x004B630B File Offset: 0x004B450B
+		// Token: 0x17001A6A RID: 6762
+		// (get) Token: 0x0600D0EF RID: 53487 RVA: 0x004B9643 File Offset: 0x004B7843
 		public static MapRenderer Instance
 		{
 			get
@@ -66,13 +66,13 @@ namespace MapRendering
 			}
 		}
 
-		// Token: 0x0600D080 RID: 53376 RVA: 0x004B6321 File Offset: 0x004B4521
+		// Token: 0x0600D0F0 RID: 53488 RVA: 0x004B9659 File Offset: 0x004B7859
 		public static AbstractCache GetTileCache()
 		{
 			return MapRenderer.Instance.cache;
 		}
 
-		// Token: 0x0600D081 RID: 53377 RVA: 0x004B6330 File Offset: 0x004B4530
+		// Token: 0x0600D0F1 RID: 53489 RVA: 0x004B9668 File Offset: 0x004B7868
 		public static void Shutdown()
 		{
 			if (MapRenderer.instance == null)
@@ -88,7 +88,7 @@ namespace MapRendering
 			MapRenderer.instance = null;
 		}
 
-		// Token: 0x0600D082 RID: 53378 RVA: 0x004B637C File Offset: 0x004B457C
+		// Token: 0x0600D0F2 RID: 53490 RVA: 0x004B96B4 File Offset: 0x004B78B4
 		public static void RenderSingleChunk(Chunk _chunk)
 		{
 			if (!MapRenderer.renderingEnabled || MapRenderer.instance == null)
@@ -127,7 +127,7 @@ namespace MapRendering
 			}, _chunk);
 		}
 
-		// Token: 0x0600D083 RID: 53379 RVA: 0x004B63B4 File Offset: 0x004B45B4
+		// Token: 0x0600D0F3 RID: 53491 RVA: 0x004B96EC File Offset: 0x004B78EC
 		public void RenderFullMap()
 		{
 			MicroStopwatch microStopwatch = new MicroStopwatch();
@@ -228,7 +228,7 @@ namespace MapRendering
 			Log.Out(string.Format("World extent: {0} - {1}", vector2i3, vector2i4));
 		}
 
-		// Token: 0x0600D084 RID: 53380 RVA: 0x004B6720 File Offset: 0x004B4920
+		// Token: 0x0600D0F4 RID: 53492 RVA: 0x004B9A58 File Offset: 0x004B7C58
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void SaveAllBlockMaps()
 		{
@@ -238,7 +238,7 @@ namespace MapRendering
 			}
 		}
 
-		// Token: 0x0600D085 RID: 53381 RVA: 0x004B674A File Offset: 0x004B494A
+		// Token: 0x0600D0F5 RID: 53493 RVA: 0x004B9A82 File Offset: 0x004B7C82
 		[PublicizedFrom(EAccessModifier.Private)]
 		public IEnumerator renderCoroutine()
 		{
@@ -261,7 +261,7 @@ namespace MapRendering
 			yield break;
 		}
 
-		// Token: 0x0600D086 RID: 53382 RVA: 0x004B675C File Offset: 0x004B495C
+		// Token: 0x0600D0F6 RID: 53494 RVA: 0x004B9A94 File Offset: 0x004B7C94
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void RenderDirtyChunks()
 		{
@@ -302,7 +302,7 @@ namespace MapRendering
 			this.SaveAllBlockMaps();
 		}
 
-		// Token: 0x0600D087 RID: 53383 RVA: 0x004B6918 File Offset: 0x004B4B18
+		// Token: 0x0600D0F7 RID: 53495 RVA: 0x004B9C50 File Offset: 0x004B7E50
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void RenderZoomLevel(Vector2i _innerBlock)
 		{
@@ -326,7 +326,7 @@ namespace MapRendering
 			}
 		}
 
-		// Token: 0x0600D088 RID: 53384 RVA: 0x004B69EC File Offset: 0x004B4BEC
+		// Token: 0x0600D0F8 RID: 53496 RVA: 0x004B9D24 File Offset: 0x004B7F24
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void getBlockNumber(Vector2i _innerPos, out Vector2i _block, out Vector2i _blockOffset, int _scaleFactor, int _offsetSize)
 		{
@@ -338,7 +338,7 @@ namespace MapRendering
 			_blockOffset.y = (_innerPos.y + 16777216) % _scaleFactor * _offsetSize;
 		}
 
-		// Token: 0x0600D089 RID: 53385 RVA: 0x004B6A74 File Offset: 0x004B4C74
+		// Token: 0x0600D0F9 RID: 53497 RVA: 0x004B9DAC File Offset: 0x004B7FAC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void WriteMapInfo()
 		{
@@ -354,7 +354,7 @@ namespace MapRendering
 			File.WriteAllBytes(Constants.MapDirectory + "/mapinfo.json", jsonWriter.ToUtf8ByteArray());
 		}
 
-		// Token: 0x0600D08A RID: 53386 RVA: 0x004B6AF8 File Offset: 0x004B4CF8
+		// Token: 0x0600D0FA RID: 53498 RVA: 0x004B9E30 File Offset: 0x004B8030
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool LoadMapInfo()
 		{
@@ -386,7 +386,7 @@ namespace MapRendering
 			return false;
 		}
 
-		// Token: 0x0600D08B RID: 53387 RVA: 0x004B6BB8 File Offset: 0x004B4DB8
+		// Token: 0x0600D0FB RID: 53499 RVA: 0x004B9EF0 File Offset: 0x004B80F0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void getWorldExtent(RegionFileManager _rfm, out Vector2i _minChunk, out Vector2i _maxChunk, out Vector2i _minPos, out Vector2i _maxPos, out int _widthChunks, out int _heightChunks, out int _widthPix, out int _heightPix)
 		{
@@ -434,7 +434,7 @@ namespace MapRendering
 			_heightPix = _heightChunks * 16;
 		}
 
-		// Token: 0x0600D08C RID: 53388 RVA: 0x004B6CB4 File Offset: 0x004B4EB4
+		// Token: 0x0600D0FC RID: 53500 RVA: 0x004B9FEC File Offset: 0x004B81EC
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static Color32 shortColorToColor32(ushort _col)
 		{
@@ -444,58 +444,58 @@ namespace MapRendering
 			return new Color32(b, b2, b3, byte.MaxValue);
 		}
 
-		// Token: 0x04009DC8 RID: 40392
+		// Token: 0x04009E33 RID: 40499
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static MapRenderer instance;
 
-		// Token: 0x04009DC9 RID: 40393
+		// Token: 0x04009E34 RID: 40500
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly object lockObject = new object();
 
-		// Token: 0x04009DCA RID: 40394
+		// Token: 0x04009E35 RID: 40501
 		public static bool renderingEnabled = true;
 
-		// Token: 0x04009DCB RID: 40395
+		// Token: 0x04009E36 RID: 40502
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly MapTileCache cache = new MapTileCache(Constants.MapBlockSize);
 
-		// Token: 0x04009DCC RID: 40396
+		// Token: 0x04009E37 RID: 40503
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Dictionary<Vector2i, Color32[]> dirtyChunks = new Dictionary<Vector2i, Color32[]>();
 
-		// Token: 0x04009DCD RID: 40397
+		// Token: 0x04009E38 RID: 40504
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly MicroStopwatch msw = new MicroStopwatch();
 
-		// Token: 0x04009DCE RID: 40398
+		// Token: 0x04009E39 RID: 40505
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly MapRenderBlockBuffer[] zoomLevelBuffers;
 
-		// Token: 0x04009DCF RID: 40399
+		// Token: 0x04009E3A RID: 40506
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Coroutine renderCoroutineRef;
 
-		// Token: 0x04009DD0 RID: 40400
+		// Token: 0x04009E3B RID: 40507
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool renderingFullMap;
 
-		// Token: 0x04009DD1 RID: 40401
+		// Token: 0x04009E3C RID: 40508
 		[PublicizedFrom(EAccessModifier.Private)]
 		public float renderTimeout = float.MaxValue;
 
-		// Token: 0x04009DD2 RID: 40402
+		// Token: 0x04009E3D RID: 40509
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool shutdown;
 
-		// Token: 0x04009DD3 RID: 40403
+		// Token: 0x04009E3E RID: 40510
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly WaitForSeconds coroutineDelay = new WaitForSeconds(0.2f);
 
-		// Token: 0x04009DD4 RID: 40404
+		// Token: 0x04009E3F RID: 40511
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly List<Vector2i> chunksToRender = new List<Vector2i>();
 
-		// Token: 0x04009DD5 RID: 40405
+		// Token: 0x04009E40 RID: 40512
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly List<Vector2i> chunksRendered = new List<Vector2i>();
 	}

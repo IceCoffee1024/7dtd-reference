@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02001376 RID: 4982
+// Token: 0x0200137B RID: 4987
 [CreateAssetMenu(fileName = "NewIdPalette", menuName = "ID Maps/ID Palette", order = 0)]
 public class IdPalette : ScriptableObject
 {
-	// Token: 0x170012D1 RID: 4817
-	// (get) Token: 0x06009CD7 RID: 40151 RVA: 0x003B40AB File Offset: 0x003B22AB
+	// Token: 0x170012D7 RID: 4823
+	// (get) Token: 0x06009D10 RID: 40208 RVA: 0x003B660F File Offset: 0x003B480F
 	public static IdPalette Instance
 	{
 		get
@@ -25,7 +25,7 @@ public class IdPalette : ScriptableObject
 		}
 	}
 
-	// Token: 0x06009CD8 RID: 40152 RVA: 0x003B40EA File Offset: 0x003B22EA
+	// Token: 0x06009D11 RID: 40209 RVA: 0x003B664E File Offset: 0x003B484E
 	[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ResetStatic()
@@ -33,7 +33,7 @@ public class IdPalette : ScriptableObject
 		IdPalette._instance = null;
 	}
 
-	// Token: 0x06009CD9 RID: 40153 RVA: 0x003B40F2 File Offset: 0x003B22F2
+	// Token: 0x06009D12 RID: 40210 RVA: 0x003B6656 File Offset: 0x003B4856
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnEnable()
 	{
@@ -45,13 +45,13 @@ public class IdPalette : ScriptableObject
 		IdPalette._instance = this;
 	}
 
-	// Token: 0x0400764B RID: 30283
+	// Token: 0x0400766F RID: 30319
 	public List<PaletteEntry> entries = new List<PaletteEntry>();
 
-	// Token: 0x0400764C RID: 30284
+	// Token: 0x04007670 RID: 30320
 	public const string ResourcesPath = "IdPalette";
 
-	// Token: 0x0400764D RID: 30285
+	// Token: 0x04007671 RID: 30321
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static IdPalette _instance;

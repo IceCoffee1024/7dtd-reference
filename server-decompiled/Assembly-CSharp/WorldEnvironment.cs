@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000C28 RID: 3112
+// Token: 0x02000C29 RID: 3113
 [Preserve]
 public class WorldEnvironment : MonoBehaviour
 {
-	// Token: 0x06005E49 RID: 24137 RVA: 0x0024CF0D File Offset: 0x0024B10D
+	// Token: 0x06005E6A RID: 24170 RVA: 0x0024E28D File Offset: 0x0024C48D
 	public void Init(WorldCreationData _wcd, World _world)
 	{
 		this.world = _world;
@@ -18,7 +18,7 @@ public class WorldEnvironment : MonoBehaviour
 		this.createDistantTerrain();
 	}
 
-	// Token: 0x06005E4A RID: 24138 RVA: 0x0024CF38 File Offset: 0x0024B138
+	// Token: 0x06005E6B RID: 24171 RVA: 0x0024E2B8 File Offset: 0x0024C4B8
 	public static void OnXMLChanged()
 	{
 		DynamicProperties properties = WorldEnvironment.Properties;
@@ -42,12 +42,12 @@ public class WorldEnvironment : MonoBehaviour
 		properties.ParseFloat("test", ref WorldEnvironment.dataTest);
 	}
 
-	// Token: 0x06005E4B RID: 24139 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06005E6C RID: 24172 RVA: 0x000027FC File Offset: 0x000009FC
 	public void CreateUnityTerrain()
 	{
 	}
 
-	// Token: 0x06005E4C RID: 24140 RVA: 0x0024D030 File Offset: 0x0024B230
+	// Token: 0x06005E6D RID: 24173 RVA: 0x0024E3B0 File Offset: 0x0024C5B0
 	public static GameObject CreateUnityTerrainOld(string _worldPath, int _sliceAtWidth, int _heightMapDataWidth, int _heightMapDataHeight, List<float[,]> _heightMapDataList, int _worldScale = 1, float _yOffsetTerrain = 1f, int _sliceAt = 2048, bool _bEditMode = true, Action<float> _progressCallback = null)
 	{
 		MicroStopwatch microStopwatch = new MicroStopwatch();
@@ -261,7 +261,7 @@ public class WorldEnvironment : MonoBehaviour
 		return gameObject;
 	}
 
-	// Token: 0x06005E4D RID: 24141 RVA: 0x0024D904 File Offset: 0x0024BB04
+	// Token: 0x06005E6E RID: 24174 RVA: 0x0024EC84 File Offset: 0x0024CE84
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void createDistantTerrain()
 	{
@@ -272,7 +272,7 @@ public class WorldEnvironment : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06005E4E RID: 24142 RVA: 0x0024D952 File Offset: 0x0024BB52
+	// Token: 0x06005E6F RID: 24175 RVA: 0x0024ECD2 File Offset: 0x0024CED2
 	public void OnChunkDisplayed(long _key, bool _bDisplayed)
 	{
 		if (UnityDistantTerrainTest.Instance != null)
@@ -281,13 +281,13 @@ public class WorldEnvironment : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06005E4F RID: 24143 RVA: 0x0024D972 File Offset: 0x0024BB72
+	// Token: 0x06005E70 RID: 24176 RVA: 0x0024ECF2 File Offset: 0x0024CEF2
 	public void Cleanup()
 	{
 		this.localPlayer = null;
 	}
 
-	// Token: 0x06005E50 RID: 24144 RVA: 0x0024D97C File Offset: 0x0024BB7C
+	// Token: 0x06005E71 RID: 24177 RVA: 0x0024ECFC File Offset: 0x0024CEFC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void createPrefab(WorldCreationData _wcd)
 	{
@@ -297,25 +297,25 @@ public class WorldEnvironment : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06005E51 RID: 24145 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06005E72 RID: 24178 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void createWeatherEffects(WorldCreationData _wcd)
 	{
 	}
 
-	// Token: 0x06005E52 RID: 24146 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06005E73 RID: 24179 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void createTransforms(WorldCreationData _wcd)
 	{
 	}
 
-	// Token: 0x06005E53 RID: 24147 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06005E74 RID: 24180 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void createAtmosphere(WorldCreationData _wcd)
 	{
 	}
 
-	// Token: 0x06005E54 RID: 24148 RVA: 0x0024D9CF File Offset: 0x0024BBCF
+	// Token: 0x06005E75 RID: 24181 RVA: 0x0024ED4F File Offset: 0x0024CF4F
 	public Color GetAmbientColor()
 	{
 		if (this.world == null || this.world.BiomeAtmosphereEffects == null)
@@ -325,7 +325,7 @@ public class WorldEnvironment : MonoBehaviour
 		return this.world.BiomeAtmosphereEffects.GetSkyColorSpectrum(this.dayTimeScalar);
 	}
 
-	// Token: 0x06005E55 RID: 24149 RVA: 0x0024DA04 File Offset: 0x0024BC04
+	// Token: 0x06005E76 RID: 24182 RVA: 0x0024ED84 File Offset: 0x0024CF84
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void AmbientSpectrumFrameUpdate()
 	{
@@ -374,7 +374,7 @@ public class WorldEnvironment : MonoBehaviour
 		WorldEnvironment.AmbientTotal = num9 * num4;
 	}
 
-	// Token: 0x06005E56 RID: 24150 RVA: 0x0024DC9C File Offset: 0x0024BE9C
+	// Token: 0x06005E77 RID: 24183 RVA: 0x0024F01C File Offset: 0x0024D21C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SpectrumsFrameUpdate()
 	{
@@ -438,7 +438,7 @@ public class WorldEnvironment : MonoBehaviour
 		SkyManager.SetFogDensity(Mathf.Lerp(SkyManager.GetFogDensity(), num, num2));
 	}
 
-	// Token: 0x06005E57 RID: 24151 RVA: 0x0024DF10 File Offset: 0x0024C110
+	// Token: 0x06005E78 RID: 24184 RVA: 0x0024F290 File Offset: 0x0024D490
 	public void WorldTimeChanged()
 	{
 		WeatherManager.SetWorldTime(this.world.worldTime);
@@ -449,13 +449,13 @@ public class WorldEnvironment : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06005E58 RID: 24152 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06005E79 RID: 24185 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void enableAllDisplayedDistantChunks(bool _bEnable)
 	{
 	}
 
-	// Token: 0x06005E59 RID: 24153 RVA: 0x0024DF50 File Offset: 0x0024C150
+	// Token: 0x06005E7A RID: 24186 RVA: 0x0024F2D0 File Offset: 0x0024D4D0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Update()
 	{
@@ -498,29 +498,29 @@ public class WorldEnvironment : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06005E5A RID: 24154 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06005E7B RID: 24187 RVA: 0x000027FC File Offset: 0x000009FC
 	public void CreateLevelBorderBox(World _world)
 	{
 	}
 
-	// Token: 0x06005E5B RID: 24155 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06005E7C RID: 24188 RVA: 0x000027FC File Offset: 0x000009FC
 	public void SetColliders(float _worldX, float _worldZ, float _worldXDim, float _worldZDim, float _waterSize, float _bDistance)
 	{
 	}
 
-	// Token: 0x06005E5C RID: 24156 RVA: 0x0024E033 File Offset: 0x0024C233
+	// Token: 0x06005E7D RID: 24189 RVA: 0x0024F3B3 File Offset: 0x0024D5B3
 	public Color GetSunLightColor()
 	{
 		return this.world.BiomeAtmosphereEffects.GetSunColorSpectrum(this.dayTimeScalar);
 	}
 
-	// Token: 0x06005E5D RID: 24157 RVA: 0x0024E04B File Offset: 0x0024C24B
+	// Token: 0x06005E7E RID: 24190 RVA: 0x0024F3CB File Offset: 0x0024D5CB
 	public Color GetMoonLightColor()
 	{
 		return this.world.BiomeAtmosphereEffects.GetMoonColorSpectrum(this.dayTimeScalar);
 	}
 
-	// Token: 0x06005E5E RID: 24158 RVA: 0x0024E064 File Offset: 0x0024C264
+	// Token: 0x06005E7F RID: 24191 RVA: 0x0024F3E4 File Offset: 0x0024D5E4
 	public static float CalculateCelestialAngle(ulong _worldTime, float _t)
 	{
 		float num = ((float)((int)(_worldTime % 24000UL)) + _t) / 24000f - 0.25f;
@@ -537,13 +537,13 @@ public class WorldEnvironment : MonoBehaviour
 		return num2 + (num - num2) / 3f;
 	}
 
-	// Token: 0x06005E5F RID: 24159 RVA: 0x0024E0E6 File Offset: 0x0024C2E6
+	// Token: 0x06005E80 RID: 24192 RVA: 0x0024F466 File Offset: 0x0024D666
 	public BiomeAtmosphereEffects GetBiomeAtmosphereEffects()
 	{
 		return this.world.BiomeAtmosphereEffects;
 	}
 
-	// Token: 0x06005E60 RID: 24160 RVA: 0x0024E0F4 File Offset: 0x0024C2F4
+	// Token: 0x06005E81 RID: 24193 RVA: 0x0024F474 File Offset: 0x0024D674
 	public int DistantTerrain_GetBlockIdAt(int x, int y, int z)
 	{
 		int poiblockIdOverride = this.world.ChunkCache.ChunkProvider.GetPOIBlockIdOverride(x, z);
@@ -566,157 +566,157 @@ public class WorldEnvironment : MonoBehaviour
 		return blockValue.type;
 	}
 
-	// Token: 0x06005E61 RID: 24161 RVA: 0x0024E194 File Offset: 0x0024C394
+	// Token: 0x06005E82 RID: 24194 RVA: 0x0024F514 File Offset: 0x0024D714
 	public void SetFogOverride(Color _color = default(Color), float _density = -1f)
 	{
 		this.fogColorOverride = _color;
 		this.fogDensityOverride = _density;
 	}
 
-	// Token: 0x06005E62 RID: 24162 RVA: 0x0024E1A4 File Offset: 0x0024C3A4
+	// Token: 0x06005E83 RID: 24195 RVA: 0x0024F524 File Offset: 0x0024D724
 	public void SetNightVision(float _brightness)
 	{
 		this.nightVisionBrightness = _brightness * 0.4f;
 	}
 
-	// Token: 0x04004942 RID: 18754
-	public static DynamicProperties Properties;
-
-	// Token: 0x04004943 RID: 18755
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static Vector2 dataAmbientEquatorScale;
-
-	// Token: 0x04004944 RID: 18756
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static Vector2 dataAmbientGroundScale;
-
-	// Token: 0x04004945 RID: 18757
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static Vector2 dataAmbientSkyScale;
-
-	// Token: 0x04004946 RID: 18758
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static Vector2 dataAmbientSkyDesat;
-
-	// Token: 0x04004947 RID: 18759
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static Vector2 dataAmbientMoon;
-
-	// Token: 0x04004948 RID: 18760
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static float dataAmbientInsideSpeed;
-
-	// Token: 0x04004949 RID: 18761
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static float dataAmbientInsideThreshold;
-
-	// Token: 0x0400494A RID: 18762
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static Vector2 dataAmbientInsideEquatorScale;
-
-	// Token: 0x0400494B RID: 18763
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static Vector2 dataAmbientInsideGroundScale;
-
-	// Token: 0x0400494C RID: 18764
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static Vector2 dataAmbientInsideSkyScale;
-
-	// Token: 0x0400494D RID: 18765
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static Vector2 dataFogPow;
-
-	// Token: 0x0400494E RID: 18766
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static Vector2 dataFogWater;
-
-	// Token: 0x0400494F RID: 18767
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static Vector3 dataFogWaterColor;
-
-	// Token: 0x04004950 RID: 18768
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public static float dataTest;
-
-	// Token: 0x04004951 RID: 18769
-	public const float cFogTransitionSpeed = 0.01f;
-
-	// Token: 0x04004952 RID: 18770
-	public const float cBrightnessMin = 0.2f;
-
-	// Token: 0x04004953 RID: 18771
-	public static float AmbientTotal;
-
 	// Token: 0x04004954 RID: 18772
-	[PublicizedFrom(EAccessModifier.Private)]
-	[NonSerialized]
-	public World world;
+	public static DynamicProperties Properties;
 
 	// Token: 0x04004955 RID: 18773
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public EntityPlayerLocal localPlayer;
+	public static Vector2 dataAmbientEquatorScale;
 
 	// Token: 0x04004956 RID: 18774
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float dayTimeScalar;
+	public static Vector2 dataAmbientGroundScale;
 
 	// Token: 0x04004957 RID: 18775
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float insideCurrent;
+	public static Vector2 dataAmbientSkyScale;
 
 	// Token: 0x04004958 RID: 18776
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public Color fogColorOverride;
+	public static Vector2 dataAmbientSkyDesat;
 
 	// Token: 0x04004959 RID: 18777
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float fogDensityOverride = -1f;
+	public static Vector2 dataAmbientMoon;
 
 	// Token: 0x0400495A RID: 18778
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float brightnessInOutDayNight;
+	public static float dataAmbientInsideSpeed;
 
 	// Token: 0x0400495B RID: 18779
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public float nightVisionBrightness;
+	public static float dataAmbientInsideThreshold;
 
 	// Token: 0x0400495C RID: 18780
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool isUnderWater;
+	public static Vector2 dataAmbientInsideEquatorScale;
 
 	// Token: 0x0400495D RID: 18781
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public ChunkCluster.OnChunkVisibleDelegate chunkClusterVisibleDelegate;
+	public static Vector2 dataAmbientInsideGroundScale;
 
 	// Token: 0x0400495E RID: 18782
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
-	public bool bTerrainActived;
+	public static Vector2 dataAmbientInsideSkyScale;
 
 	// Token: 0x0400495F RID: 18783
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static Vector2 dataFogPow;
+
+	// Token: 0x04004960 RID: 18784
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static Vector2 dataFogWater;
+
+	// Token: 0x04004961 RID: 18785
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static Vector3 dataFogWaterColor;
+
+	// Token: 0x04004962 RID: 18786
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public static float dataTest;
+
+	// Token: 0x04004963 RID: 18787
+	public const float cFogTransitionSpeed = 0.01f;
+
+	// Token: 0x04004964 RID: 18788
+	public const float cBrightnessMin = 0.2f;
+
+	// Token: 0x04004965 RID: 18789
+	public static float AmbientTotal;
+
+	// Token: 0x04004966 RID: 18790
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public World world;
+
+	// Token: 0x04004967 RID: 18791
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public EntityPlayerLocal localPlayer;
+
+	// Token: 0x04004968 RID: 18792
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float dayTimeScalar;
+
+	// Token: 0x04004969 RID: 18793
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float insideCurrent;
+
+	// Token: 0x0400496A RID: 18794
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public Color fogColorOverride;
+
+	// Token: 0x0400496B RID: 18795
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float fogDensityOverride = -1f;
+
+	// Token: 0x0400496C RID: 18796
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float brightnessInOutDayNight;
+
+	// Token: 0x0400496D RID: 18797
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public float nightVisionBrightness;
+
+	// Token: 0x0400496E RID: 18798
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool isUnderWater;
+
+	// Token: 0x0400496F RID: 18799
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public ChunkCluster.OnChunkVisibleDelegate chunkClusterVisibleDelegate;
+
+	// Token: 0x04004970 RID: 18800
+	[PublicizedFrom(EAccessModifier.Private)]
+	[NonSerialized]
+	public bool bTerrainActived;
+
+	// Token: 0x04004971 RID: 18801
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int chunkLODIndex;

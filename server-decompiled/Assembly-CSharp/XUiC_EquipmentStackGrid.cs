@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using Audio;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F51 RID: 3921
+// Token: 0x02000F53 RID: 3923
 [Preserve]
 public class XUiC_EquipmentStackGrid : XUiController
 {
-	// Token: 0x06007A6F RID: 31343 RVA: 0x002E5DB0 File Offset: 0x002E3FB0
+	// Token: 0x06007A94 RID: 31380 RVA: 0x002E74A4 File Offset: 0x002E56A4
 	public override void Init()
 	{
 		base.Init();
@@ -18,7 +18,7 @@ public class XUiC_EquipmentStackGrid : XUiController
 		this.xui.OnShutdown += this.handleShutdown;
 	}
 
-	// Token: 0x06007A70 RID: 31344 RVA: 0x002E5E01 File Offset: 0x002E4001
+	// Token: 0x06007A95 RID: 31381 RVA: 0x002E74F5 File Offset: 0x002E56F5
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void XUiM_PlayerEquipment_HandleRefreshEquipment(XUiM_PlayerEquipment _playerEquipment)
 	{
@@ -28,7 +28,7 @@ public class XUiC_EquipmentStackGrid : XUiController
 		}
 	}
 
-	// Token: 0x06007A71 RID: 31345 RVA: 0x002E5E18 File Offset: 0x002E4018
+	// Token: 0x06007A96 RID: 31382 RVA: 0x002E750C File Offset: 0x002E570C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void handleShutdown()
 	{
@@ -36,7 +36,7 @@ public class XUiC_EquipmentStackGrid : XUiController
 		this.xui.OnShutdown -= this.handleShutdown;
 	}
 
-	// Token: 0x06007A72 RID: 31346 RVA: 0x002E5E44 File Offset: 0x002E4044
+	// Token: 0x06007A97 RID: 31383 RVA: 0x002E7538 File Offset: 0x002E5738
 	public void RegisterExtraSlots(IEnumerable<XUiC_EquipmentStack> _slots)
 	{
 		foreach (XUiC_EquipmentStack xuiC_EquipmentStack in _slots)
@@ -50,7 +50,7 @@ public class XUiC_EquipmentStackGrid : XUiController
 		}
 	}
 
-	// Token: 0x06007A73 RID: 31347 RVA: 0x002E5EC0 File Offset: 0x002E40C0
+	// Token: 0x06007A98 RID: 31384 RVA: 0x002E75B4 File Offset: 0x002E57B4
 	public override void Update(float _dt)
 	{
 		if (GameManager.Instance == null && GameManager.Instance.World == null)
@@ -66,7 +66,7 @@ public class XUiC_EquipmentStackGrid : XUiController
 		base.Update(_dt);
 	}
 
-	// Token: 0x06007A74 RID: 31348 RVA: 0x002E5F18 File Offset: 0x002E4118
+	// Token: 0x06007A99 RID: 31385 RVA: 0x002E760C File Offset: 0x002E580C
 	public virtual ItemValue[] GetSlots()
 	{
 		Equipment equipment = this.xui.PlayerEquipment.Equipment;
@@ -78,7 +78,7 @@ public class XUiC_EquipmentStackGrid : XUiController
 		return array;
 	}
 
-	// Token: 0x06007A75 RID: 31349 RVA: 0x002E5F60 File Offset: 0x002E4160
+	// Token: 0x06007A9A RID: 31386 RVA: 0x002E7654 File Offset: 0x002E5854
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void SetStacks(ItemValue[] _stackList)
 	{
@@ -102,7 +102,7 @@ public class XUiC_EquipmentStackGrid : XUiController
 		}
 	}
 
-	// Token: 0x06007A76 RID: 31350 RVA: 0x002E5FE0 File Offset: 0x002E41E0
+	// Token: 0x06007A9B RID: 31387 RVA: 0x002E76D4 File Offset: 0x002E58D4
 	public void HandleSlotChangedEvent(int _slotNumber, ItemStack _stack)
 	{
 		if (this.items == null)
@@ -129,7 +129,7 @@ public class XUiC_EquipmentStackGrid : XUiController
 		QuestEventManager.Current.WoreItem(_stack.itemValue);
 	}
 
-	// Token: 0x06007A77 RID: 31351 RVA: 0x002E60B0 File Offset: 0x002E42B0
+	// Token: 0x06007A9C RID: 31388 RVA: 0x002E77A4 File Offset: 0x002E59A4
 	public XUiC_EquipmentStack GetSlot(EquipmentSlots _slotType)
 	{
 		XUiC_EquipmentStack xuiC_EquipmentStack;
@@ -137,7 +137,7 @@ public class XUiC_EquipmentStackGrid : XUiController
 		return xuiC_EquipmentStack;
 	}
 
-	// Token: 0x06007A78 RID: 31352 RVA: 0x002E60CD File Offset: 0x002E42CD
+	// Token: 0x06007A9D RID: 31389 RVA: 0x002E77C1 File Offset: 0x002E59C1
 	public override void OnOpen()
 	{
 		if (base.ViewComponent != null && !base.ViewComponent.IsVisible)
@@ -147,7 +147,7 @@ public class XUiC_EquipmentStackGrid : XUiController
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06007A79 RID: 31353 RVA: 0x002E60F8 File Offset: 0x002E42F8
+	// Token: 0x06007A9E RID: 31390 RVA: 0x002E77EC File Offset: 0x002E59EC
 	public override void OnClose()
 	{
 		foreach (KeyValuePair<EquipmentSlots, XUiC_EquipmentStack> keyValuePair in this.itemControllers)
@@ -163,11 +163,11 @@ public class XUiC_EquipmentStackGrid : XUiController
 		}
 	}
 
-	// Token: 0x04005AD6 RID: 23254
+	// Token: 0x04005AEB RID: 23275
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly EnumDictionary<EquipmentSlots, XUiC_EquipmentStack> itemControllers = new EnumDictionary<EquipmentSlots, XUiC_EquipmentStack>();
 
-	// Token: 0x04005AD7 RID: 23255
+	// Token: 0x04005AEC RID: 23276
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemValue[] items;
 }

@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000243 RID: 579
+// Token: 0x02000242 RID: 578
 [Preserve]
 public class ConsoleCmdLogOwnedEntities : ConsoleCmdAbstract
 {
-	// Token: 0x170001AA RID: 426
-	// (get) Token: 0x06001142 RID: 4418 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170001A9 RID: 425
+	// (get) Token: 0x0600114D RID: 4429 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -17,8 +17,8 @@ public class ConsoleCmdLogOwnedEntities : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x170001AB RID: 427
-	// (get) Token: 0x06001143 RID: 4419 RVA: 0x0006064B File Offset: 0x0005E84B
+	// Token: 0x170001AA RID: 426
+	// (get) Token: 0x0600114E RID: 4430 RVA: 0x00060627 File Offset: 0x0005E827
 	public override DeviceFlag AllowedDeviceTypes
 	{
 		get
@@ -27,8 +27,8 @@ public class ConsoleCmdLogOwnedEntities : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x170001AC RID: 428
-	// (get) Token: 0x06001144 RID: 4420 RVA: 0x0006064B File Offset: 0x0005E84B
+	// Token: 0x170001AB RID: 427
+	// (get) Token: 0x0600114F RID: 4431 RVA: 0x00060627 File Offset: 0x0005E827
 	public override DeviceFlag AllowedDeviceTypesClient
 	{
 		get
@@ -37,35 +37,35 @@ public class ConsoleCmdLogOwnedEntities : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001145 RID: 4421 RVA: 0x0006DBBC File Offset: 0x0006BDBC
+	// Token: 0x06001150 RID: 4432 RVA: 0x0006DC84 File Offset: 0x0006BE84
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "playerOwnedEntities", "poe" };
 	}
 
-	// Token: 0x06001146 RID: 4422 RVA: 0x0006DBD4 File Offset: 0x0006BDD4
+	// Token: 0x06001151 RID: 4433 RVA: 0x0006DC9C File Offset: 0x0006BE9C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Lists player owned entities.";
 	}
 
-	// Token: 0x06001147 RID: 4423 RVA: 0x0006DBDB File Offset: 0x0006BDDB
+	// Token: 0x06001152 RID: 4434 RVA: 0x0006DCA3 File Offset: 0x0006BEA3
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return this.buildHelpLog();
 	}
 
-	// Token: 0x06001148 RID: 4424 RVA: 0x0006DBE4 File Offset: 0x0006BDE4
+	// Token: 0x06001153 RID: 4435 RVA: 0x0006DCAC File Offset: 0x0006BEAC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string buildHelpLog()
 	{
 		return "Player Owned Entities help:" + Environment.NewLine + "[Client Commands]" + Environment.NewLine + "poe - Lists owned entities for the local player" + Environment.NewLine + "[Server/Host Commands]" + Environment.NewLine + "poe - Lists owned entities for all players online" + Environment.NewLine + "[PlayerName] - Lists the owned entities for passed online player (ex. poe [PlayerName])" + Environment.NewLine;
 	}
 
-	// Token: 0x06001149 RID: 4425 RVA: 0x0006DC4C File Offset: 0x0006BE4C
+	// Token: 0x06001154 RID: 4436 RVA: 0x0006DD14 File Offset: 0x0006BF14
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count == 0)
@@ -107,7 +107,7 @@ public class ConsoleCmdLogOwnedEntities : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x0600114A RID: 4426 RVA: 0x0006DD64 File Offset: 0x0006BF64
+	// Token: 0x06001155 RID: 4437 RVA: 0x0006DE2C File Offset: 0x0006C02C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string logPlayerOwnedEntities(string header)
 	{
@@ -119,7 +119,7 @@ public class ConsoleCmdLogOwnedEntities : ConsoleCmdAbstract
 		return text;
 	}
 
-	// Token: 0x0600114B RID: 4427 RVA: 0x0006DDDC File Offset: 0x0006BFDC
+	// Token: 0x06001156 RID: 4438 RVA: 0x0006DEA4 File Offset: 0x0006C0A4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string logPlayerOwnedEntities(int entityId)
 	{

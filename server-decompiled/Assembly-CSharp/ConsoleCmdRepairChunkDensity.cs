@@ -2,32 +2,32 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x0200027E RID: 638
+// Token: 0x0200027D RID: 637
 [Preserve]
 public class ConsoleCmdRepairChunkDensity : ConsoleCmdAbstract
 {
-	// Token: 0x060012B7 RID: 4791 RVA: 0x00074DA3 File Offset: 0x00072FA3
+	// Token: 0x060012C2 RID: 4802 RVA: 0x00074E6B File Offset: 0x0007306B
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "check and optionally fix densities of a chunk";
 	}
 
-	// Token: 0x060012B8 RID: 4792 RVA: 0x00074DAA File Offset: 0x00072FAA
+	// Token: 0x060012C3 RID: 4803 RVA: 0x00074E72 File Offset: 0x00073072
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "This command is used to check if the densities of blocks in a chunk match the actual block type.\nIf there is a mismatch it can lead to the chunk rendering incorrectly or not at all, typically\nindicated by the error message \"Failed setting triangles. Some indices are referencing out of\nbounds vertices.\". It can also fix such mismatches within a chunk.\nUsage:\n  1. repairchunkdensity <x> <z>\n  2. repairchunkdensity <x> <z> fix\n1. Just checks the chunk and prints mismatched to the server log. x and z are the coordinates of any\n   block within the chunk to check.\n2. Repairs any mismatch found in the chunk.";
 	}
 
-	// Token: 0x060012B9 RID: 4793 RVA: 0x00074DB1 File Offset: 0x00072FB1
+	// Token: 0x060012C4 RID: 4804 RVA: 0x00074E79 File Offset: 0x00073079
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "repairchunkdensity", "rcd" };
 	}
 
-	// Token: 0x060012BA RID: 4794 RVA: 0x00074DCC File Offset: 0x00072FCC
+	// Token: 0x060012C5 RID: 4805 RVA: 0x00074E94 File Offset: 0x00073094
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count < 2 || _params.Count > 3)

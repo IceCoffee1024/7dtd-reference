@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02000506 RID: 1286
+// Token: 0x02000505 RID: 1285
 public class AudioSourceLifetimeSwitch : MonoBehaviour
 {
-	// Token: 0x060029CB RID: 10699 RVA: 0x001082CE File Offset: 0x001064CE
+	// Token: 0x060029DC RID: 10716 RVA: 0x0010844E File Offset: 0x0010664E
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Start()
 	{
@@ -12,7 +12,7 @@ public class AudioSourceLifetimeSwitch : MonoBehaviour
 		this.audio = base.transform.GetComponent<AudioSource>();
 	}
 
-	// Token: 0x060029CC RID: 10700 RVA: 0x001082F4 File Offset: 0x001064F4
+	// Token: 0x060029DD RID: 10717 RVA: 0x00108474 File Offset: 0x00106674
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Update()
 	{
@@ -46,30 +46,30 @@ public class AudioSourceLifetimeSwitch : MonoBehaviour
 		}
 	}
 
-	// Token: 0x04001FF7 RID: 8183
+	// Token: 0x04001FFC RID: 8188
 	public float TurnOffDelayAfterEntityDies = 5f;
 
-	// Token: 0x04001FF8 RID: 8184
+	// Token: 0x04001FFD RID: 8189
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Transform entityRoot;
 
-	// Token: 0x04001FF9 RID: 8185
+	// Token: 0x04001FFE RID: 8190
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Entity entity;
 
-	// Token: 0x04001FFA RID: 8186
+	// Token: 0x04001FFF RID: 8191
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public AudioSource audio;
 
-	// Token: 0x04001FFB RID: 8187
+	// Token: 0x04002000 RID: 8192
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public float delay;
 
-	// Token: 0x04001FFC RID: 8188
+	// Token: 0x04002001 RID: 8193
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool bFirstUpdate = true;

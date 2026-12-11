@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020008FC RID: 2300
+// Token: 0x020008FD RID: 2301
 [Preserve]
 public class NetPackageAllyResponse : NetPackage
 {
-	// Token: 0x17000715 RID: 1813
-	// (get) Token: 0x060041F9 RID: 16889 RVA: 0x0002F260 File Offset: 0x0002D460
+	// Token: 0x17000714 RID: 1812
+	// (get) Token: 0x06004218 RID: 16920 RVA: 0x0002F1F0 File Offset: 0x0002D3F0
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -15,7 +15,7 @@ public class NetPackageAllyResponse : NetPackage
 		}
 	}
 
-	// Token: 0x060041FA RID: 16890 RVA: 0x0019EAD4 File Offset: 0x0019CCD4
+	// Token: 0x06004219 RID: 16921 RVA: 0x0019F3D0 File Offset: 0x0019D5D0
 	public NetPackageAllyResponse Setup(PlatformUserIdentifierAbs _source, PlatformUserIdentifierAbs _target, AllyStore.AllyStatus _newStatus, AllyStore.AllyEvent _allyEventSource, AllyStore.AllyEvent _allyEventTarget)
 	{
 		this.source = _source;
@@ -26,7 +26,7 @@ public class NetPackageAllyResponse : NetPackage
 		return this;
 	}
 
-	// Token: 0x060041FB RID: 16891 RVA: 0x0019EAFC File Offset: 0x0019CCFC
+	// Token: 0x0600421A RID: 16922 RVA: 0x0019F3F8 File Offset: 0x0019D5F8
 	public override void read(PooledBinaryReader _br)
 	{
 		this.source = PlatformUserIdentifierAbs.FromStream(_br, false, false);
@@ -36,7 +36,7 @@ public class NetPackageAllyResponse : NetPackage
 		this.allyEventTarget = (AllyStore.AllyEvent)_br.ReadByte();
 	}
 
-	// Token: 0x060041FC RID: 16892 RVA: 0x0019EB4C File Offset: 0x0019CD4C
+	// Token: 0x0600421B RID: 16923 RVA: 0x0019F448 File Offset: 0x0019D648
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -47,29 +47,29 @@ public class NetPackageAllyResponse : NetPackage
 		_bw.Write((byte)this.allyEventTarget);
 	}
 
-	// Token: 0x060041FD RID: 16893 RVA: 0x0019EB9E File Offset: 0x0019CD9E
+	// Token: 0x0600421C RID: 16924 RVA: 0x0019F49A File Offset: 0x0019D69A
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		GameManager.Instance.persistentPlayers.Allies.AllyUpdateResponse(this.source, this.target, this.newStatus, this.allyEventSource, this.allyEventTarget);
 	}
 
-	// Token: 0x040035C4 RID: 13764
+	// Token: 0x040035D6 RID: 13782
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PlatformUserIdentifierAbs source;
 
-	// Token: 0x040035C5 RID: 13765
+	// Token: 0x040035D7 RID: 13783
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PlatformUserIdentifierAbs target;
 
-	// Token: 0x040035C6 RID: 13766
+	// Token: 0x040035D8 RID: 13784
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AllyStore.AllyStatus newStatus;
 
-	// Token: 0x040035C7 RID: 13767
+	// Token: 0x040035D9 RID: 13785
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AllyStore.AllyEvent allyEventSource;
 
-	// Token: 0x040035C8 RID: 13768
+	// Token: 0x040035DA RID: 13786
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AllyStore.AllyEvent allyEventTarget;
 }

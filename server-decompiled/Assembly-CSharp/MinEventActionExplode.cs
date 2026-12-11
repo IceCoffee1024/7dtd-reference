@@ -4,11 +4,11 @@ using System.Xml.Linq;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000707 RID: 1799
+// Token: 0x02000706 RID: 1798
 [Preserve]
 public class MinEventActionExplode : MinEventActionTargetedBase
 {
-	// Token: 0x06003716 RID: 14102 RVA: 0x0016AC6C File Offset: 0x00168E6C
+	// Token: 0x0600372E RID: 14126 RVA: 0x0016B268 File Offset: 0x00169468
 	public override void Execute(MinEventParams _params)
 	{
 		if (!SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -37,7 +37,7 @@ public class MinEventActionExplode : MinEventActionTargetedBase
 		}
 	}
 
-	// Token: 0x06003717 RID: 14103 RVA: 0x0016AD6C File Offset: 0x00168F6C
+	// Token: 0x0600372F RID: 14127 RVA: 0x0016B368 File Offset: 0x00169568
 	public override bool ParseXmlAttribute(XAttribute _attribute)
 	{
 		bool flag = base.ParseXmlAttribute(_attribute);
@@ -106,31 +106,31 @@ public class MinEventActionExplode : MinEventActionTargetedBase
 		return flag;
 	}
 
-	// Token: 0x04002C3F RID: 11327
+	// Token: 0x04002C4A RID: 11338
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int blastPower = 75;
 
-	// Token: 0x04002C40 RID: 11328
+	// Token: 0x04002C4B RID: 11339
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int blockDamage = 1;
 
-	// Token: 0x04002C41 RID: 11329
+	// Token: 0x04002C4C RID: 11340
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int blockRadius = 4;
 
-	// Token: 0x04002C42 RID: 11330
+	// Token: 0x04002C4D RID: 11341
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int entityDamage = 5000;
 
-	// Token: 0x04002C43 RID: 11331
+	// Token: 0x04002C4E RID: 11342
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public int entityRadius = 3;
 
-	// Token: 0x04002C44 RID: 11332
+	// Token: 0x04002C4F RID: 11343
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string blockTags = "";
 
-	// Token: 0x04002C45 RID: 11333
+	// Token: 0x04002C50 RID: 11344
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public EnumDamageTypes damageType = EnumDamageTypes.Heat;
 }

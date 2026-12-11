@@ -10,10 +10,10 @@ using NCalc.Domain;
 using Platform;
 using UnityEngine;
 
-// Token: 0x020011A2 RID: 4514
+// Token: 0x020011A5 RID: 4517
 public static class XUiFromXml
 {
-	// Token: 0x06009056 RID: 36950 RVA: 0x00363EC4 File Offset: 0x003620C4
+	// Token: 0x0600907F RID: 36991 RVA: 0x003659B8 File Offset: 0x00363BB8
 	[PublicizedFrom(EAccessModifier.Private)]
 	static XUiFromXml()
 	{
@@ -26,7 +26,7 @@ public static class XUiFromXml
 		XUiFromXml.DebugXuiLoading = XUiFromXml.DebugLevel.Off;
 	}
 
-	// Token: 0x06009057 RID: 36951 RVA: 0x00363F10 File Offset: 0x00362110
+	// Token: 0x06009080 RID: 36992 RVA: 0x00365A04 File Offset: 0x00363C04
 	public static void ClearLoadingData()
 	{
 		XUiFromXml.mainXuiXmlRoot = null;
@@ -80,7 +80,7 @@ public static class XUiFromXml
 		XUiFromXml.expressionCache = null;
 	}
 
-	// Token: 0x06009058 RID: 36952 RVA: 0x0036401C File Offset: 0x0036221C
+	// Token: 0x06009081 RID: 36993 RVA: 0x00365B10 File Offset: 0x00363D10
 	public static void ClearData()
 	{
 		XUiFromXml.ClearLoadingData();
@@ -92,13 +92,13 @@ public static class XUiFromXml
 		XUiFromXml.styles = null;
 	}
 
-	// Token: 0x06009059 RID: 36953 RVA: 0x00364039 File Offset: 0x00362239
+	// Token: 0x06009082 RID: 36994 RVA: 0x00365B2D File Offset: 0x00363D2D
 	public static bool HasData()
 	{
 		return XUiFromXml.mainXuiXmlRoot != null && XUiFromXml.windowData.Count > 0 && XUiFromXml.templateData.Count > 0 && XUiFromXml.styles.Count > 0;
 	}
 
-	// Token: 0x0600905A RID: 36954 RVA: 0x0036406B File Offset: 0x0036226B
+	// Token: 0x06009083 RID: 36995 RVA: 0x00365B5F File Offset: 0x00363D5F
 	public static IEnumerator Load(XmlFile _xmlFile)
 	{
 		if (GameManager.IsDedicatedServer)
@@ -167,7 +167,7 @@ public static class XUiFromXml
 		yield break;
 	}
 
-	// Token: 0x0600905B RID: 36955 RVA: 0x0036407C File Offset: 0x0036227C
+	// Token: 0x06009084 RID: 36996 RVA: 0x00365B70 File Offset: 0x00363D70
 	public static void LoadDone(bool _logUnused)
 	{
 		if (!_logUnused)
@@ -214,7 +214,7 @@ public static class XUiFromXml
 		}
 	}
 
-	// Token: 0x0600905C RID: 36956 RVA: 0x003641AC File Offset: 0x003623AC
+	// Token: 0x06009085 RID: 36997 RVA: 0x00365CA0 File Offset: 0x00363EA0
 	public static void GetWindowGroupNames(out List<string> _windowGroupNames)
 	{
 		_windowGroupNames = new List<string>();
@@ -231,7 +231,7 @@ public static class XUiFromXml
 		}
 	}
 
-	// Token: 0x0600905D RID: 36957 RVA: 0x0036422C File Offset: 0x0036242C
+	// Token: 0x06009086 RID: 36998 RVA: 0x00365D20 File Offset: 0x00363F20
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void loadWindows(XElement _root)
 	{
@@ -257,7 +257,7 @@ public static class XUiFromXml
 		}
 	}
 
-	// Token: 0x0600905E RID: 36958 RVA: 0x003642F4 File Offset: 0x003624F4
+	// Token: 0x06009087 RID: 36999 RVA: 0x00365DE8 File Offset: 0x00363FE8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void loadTemplates(XElement _root)
 	{
@@ -270,7 +270,7 @@ public static class XUiFromXml
 				string text = xattribute.Value;
 				if (!XUiFromXml.tryResolveStyleRef(text, out text, true))
 				{
-					XUiFromXml.logForNode(LogType.Error, xelement, "Style key '" + text + "' not found!");
+					XUiFromXml.logForNode(LogType.Error, xelement, "Style key '" + text + "' not found!", null);
 				}
 				else
 				{
@@ -308,7 +308,7 @@ public static class XUiFromXml
 		}
 	}
 
-	// Token: 0x0600905F RID: 36959 RVA: 0x003644B4 File Offset: 0x003626B4
+	// Token: 0x06009088 RID: 37000 RVA: 0x00365FAC File Offset: 0x003641AC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void loadStyles(XElement _root)
 	{
@@ -377,7 +377,7 @@ public static class XUiFromXml
 		}
 	}
 
-	// Token: 0x06009060 RID: 36960 RVA: 0x003646F0 File Offset: 0x003628F0
+	// Token: 0x06009089 RID: 37001 RVA: 0x003661E8 File Offset: 0x003643E8
 	public static void LoadXui(XUi _xui, string _windowGroupToLoad)
 	{
 		string text;
@@ -400,7 +400,7 @@ public static class XUiFromXml
 		}
 	}
 
-	// Token: 0x06009061 RID: 36961 RVA: 0x003647B4 File Offset: 0x003629B4
+	// Token: 0x0600908A RID: 37002 RVA: 0x003662AC File Offset: 0x003644AC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool parseWindowGroup(XUi _xui, string _windowGroupToLoad, XElement _groupElement, out XUiWindowGroup _windowGroup)
 	{
@@ -495,7 +495,7 @@ public static class XUiFromXml
 		return true;
 	}
 
-	// Token: 0x06009062 RID: 36962 RVA: 0x003649AC File Offset: 0x00362BAC
+	// Token: 0x0600908B RID: 37003 RVA: 0x003664A4 File Offset: 0x003646A4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool parseWindow(XElement _windowElement, XUiWindowGroup _windowGroup, out XUiV_Window _window)
 	{
@@ -551,7 +551,7 @@ public static class XUiFromXml
 		return true;
 	}
 
-	// Token: 0x06009063 RID: 36963 RVA: 0x00364AD4 File Offset: 0x00362CD4
+	// Token: 0x0600908C RID: 37004 RVA: 0x003665CC File Offset: 0x003647CC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static XUiView parseViewComponents(XElement _node, XUiWindowGroup _windowGroup, XUiController _parent, string _nodeNameOverride = "", Dictionary<string, object> _templateParams = null)
 	{
@@ -590,7 +590,7 @@ public static class XUiFromXml
 			{
 				if (XUiFromXml.DebugXuiLoading != XUiFromXml.DebugLevel.Off)
 				{
-					XUiFromXml.logForNode(LogType.Warning, _node, "XUiFromXml::parseByElementName: Invalid repeater child count. Must have one child element.");
+					XUiFromXml.logForNode(LogType.Warning, _node, "XUiFromXml::parseByElementName: Invalid repeater child count. Must have one child element.", null);
 				}
 			}
 			else
@@ -624,7 +624,7 @@ public static class XUiFromXml
 		return xuiView;
 	}
 
-	// Token: 0x06009064 RID: 36964 RVA: 0x00364CC0 File Offset: 0x00362EC0
+	// Token: 0x0600908D RID: 37005 RVA: 0x003667B8 File Offset: 0x003649B8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void parseTweeners(XElement _node, XUiView _viewComponent, XUiController _parent, Dictionary<string, object> _templateParams)
 	{
@@ -639,7 +639,7 @@ public static class XUiFromXml
 		_node.Elements("tween").Remove<XElement>();
 	}
 
-	// Token: 0x06009065 RID: 36965 RVA: 0x00364D40 File Offset: 0x00362F40
+	// Token: 0x0600908E RID: 37006 RVA: 0x00366838 File Offset: 0x00364A38
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool parseTween(XUiView _view, XElement _tweenElement, XUiController _parent, Dictionary<string, object> _templateParams, out XUiTweenAbs _result)
 	{
@@ -648,13 +648,13 @@ public static class XUiFromXml
 		string text;
 		if (!_tweenElement.TryGetAttribute("type", out text))
 		{
-			XUiFromXml.logForNode(LogType.Error, _tweenElement, "Tween element without 'type' attribute");
+			XUiFromXml.logForNode(LogType.Error, _tweenElement, "Tween element without 'type' attribute", null);
 			return false;
 		}
 		XUiTweenAbs.ETweenType etweenType;
 		if (!EnumUtils.TryParse<XUiTweenAbs.ETweenType>(text, out etweenType, true))
 		{
-			XUiFromXml.logForNode(LogType.Error, _tweenElement, "Tween element with invalid 'type' value ('" + text + "')");
+			XUiFromXml.logForNode(LogType.Error, _tweenElement, "Tween element with invalid 'type' value ('" + text + "')", null);
 			return false;
 		}
 		try
@@ -693,8 +693,7 @@ public static class XUiFromXml
 		}
 		catch (Exception ex)
 		{
-			XUiFromXml.logForNode(LogType.Error, _tweenElement, ex.Message);
-			Log.Exception(ex);
+			XUiFromXml.logForNode(LogType.Exception, _tweenElement, ex.Message, ex);
 			return false;
 		}
 		foreach (XAttribute xattribute in _tweenElement.Attributes())
@@ -705,7 +704,7 @@ public static class XUiFromXml
 				string text3 = xattribute.Value;
 				if (!XUiFromXml.tryResolveStyleRef(text3, out text3, true))
 				{
-					XUiFromXml.logForNode(LogType.Error, _tweenElement, "Style key '" + text3 + "' not found!");
+					XUiFromXml.logForNode(LogType.Error, _tweenElement, "Style key '" + text3 + "' not found!", null);
 				}
 				else
 				{
@@ -720,7 +719,7 @@ public static class XUiFromXml
 		return true;
 	}
 
-	// Token: 0x06009066 RID: 36966 RVA: 0x00364F10 File Offset: 0x00363110
+	// Token: 0x0600908F RID: 37007 RVA: 0x00366A04 File Offset: 0x00364C04
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static XUiView createView(XUi _xui, string _name, string _type, XElement _node, XUiController _parent, XUiWindowGroup _windowGroup, Dictionary<string, object> _templateParams, ref bool _parseChildren, ref bool _parseControllerAndAttributes, ref bool _replacedByTemplate)
 	{
@@ -851,7 +850,7 @@ public static class XUiFromXml
 		return XUiFromXml.createFromTemplate(_type, _name, _node, _parent, _windowGroup, _templateParams, ref _parseChildren, ref _parseControllerAndAttributes, ref _replacedByTemplate);
 	}
 
-	// Token: 0x06009067 RID: 36967 RVA: 0x00365208 File Offset: 0x00363408
+	// Token: 0x06009090 RID: 37008 RVA: 0x00366CFC File Offset: 0x00364EFC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static XUiView createFromTemplate(string _templateName, string _viewName, XElement _node, XUiController _parent, XUiWindowGroup _windowGroup, Dictionary<string, object> _outerParams, ref bool _parseChildren, ref bool _parseControllerAndAttributes, ref bool _replacedByTemplate)
 	{
@@ -860,7 +859,7 @@ public static class XUiFromXml
 		{
 			if (XUiFromXml.DebugXuiLoading != XUiFromXml.DebugLevel.Off)
 			{
-				XUiFromXml.logForNode(LogType.Warning, _node, "Template \"" + _templateName + "\" not found!");
+				XUiFromXml.logForNode(LogType.Warning, _node, "Template \"" + _templateName + "\" not found!", null);
 			}
 			return XUiFromXml.createEmptyView(_viewName, _parent, _windowGroup, out _parseControllerAndAttributes);
 		}
@@ -868,7 +867,7 @@ public static class XUiFromXml
 		{
 			if (XUiFromXml.DebugXuiLoading != XUiFromXml.DebugLevel.Off)
 			{
-				XUiFromXml.logForNode(LogType.Warning, _node, "Instantiation of templates may not have any child nodes!");
+				XUiFromXml.logForNode(LogType.Warning, _node, "Instantiation of templates may not have any child nodes!", null);
 			}
 			_parseChildren = false;
 			return XUiFromXml.createEmptyView(_viewName, _parent, _windowGroup, out _parseControllerAndAttributes);
@@ -908,7 +907,7 @@ public static class XUiFromXml
 		return xuiView;
 	}
 
-	// Token: 0x06009068 RID: 36968 RVA: 0x0036538E File Offset: 0x0036358E
+	// Token: 0x06009091 RID: 37009 RVA: 0x00366E84 File Offset: 0x00365084
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static XUiView createEmptyView(string _viewName, XUiController _parent, XUiWindowGroup _windowGroup, out bool _parseControllerAndAttributes)
 	{
@@ -924,7 +923,7 @@ public static class XUiFromXml
 		return xuiV_Empty;
 	}
 
-	// Token: 0x06009069 RID: 36969 RVA: 0x003653CC File Offset: 0x003635CC
+	// Token: 0x06009092 RID: 37010 RVA: 0x00366EC4 File Offset: 0x003650C4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void parseParams(XElement _node, XUiController _parent, Dictionary<string, object> _templateParams)
 	{
@@ -939,7 +938,7 @@ public static class XUiFromXml
 				int num3 = num2 - num + 1;
 				if (num2 < 0)
 				{
-					XUiFromXml.logForNode(LogType.Error, _node, string.Format("Expression has unclosed parameter references: {0}={1}", xattribute.Name, text));
+					XUiFromXml.logForNode(LogType.Error, _node, string.Format("Expression has unclosed parameter references: {0}={1}", xattribute.Name, text), null);
 					break;
 				}
 				string text2 = text.Substring(num + 2, num2 - (num + 2));
@@ -981,13 +980,12 @@ public static class XUiFromXml
 				}
 				catch (ArgumentException ex)
 				{
-					XUiFromXml.logForNode(LogType.Error, _node, string.Format("Template parameter '{0}' undefined (in: {1}=\"{2}\")", ex.ParamName, xattribute.Name, text));
+					XUiFromXml.logForNode(LogType.Error, _node, string.Format("Template parameter '{0}' undefined (in: {1}=\"{2}\")", ex.ParamName, xattribute.Name, text), null);
 					text4 = "";
 				}
 				catch (Exception ex2)
 				{
-					XUiFromXml.logForNode(LogType.Exception, _node, "Template expression can not be evaluated: " + text2);
-					Log.Exception(ex2);
+					XUiFromXml.logForNode(LogType.Exception, _node, "Template expression can not be evaluated: " + text2, ex2);
 					text4 = "";
 				}
 				XUiFromXml.ncalcCurrentViewParent = null;
@@ -1001,7 +999,7 @@ public static class XUiFromXml
 		}
 	}
 
-	// Token: 0x0600906A RID: 36970 RVA: 0x0036560C File Offset: 0x0036380C
+	// Token: 0x06009093 RID: 37011 RVA: 0x00367108 File Offset: 0x00365308
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void nCalcEvaluateParameter(string _name, ParameterArgs _args)
 	{
@@ -1033,7 +1031,7 @@ public static class XUiFromXml
 		_args.Result = xuiView.Size.y;
 	}
 
-	// Token: 0x0600906B RID: 36971 RVA: 0x003656C0 File Offset: 0x003638C0
+	// Token: 0x06009094 RID: 37012 RVA: 0x003671BC File Offset: 0x003653BC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void nCalcFunctions(string _name, FunctionArgs _args, bool _ignoreCase)
 	{
@@ -1054,7 +1052,7 @@ public static class XUiFromXml
 		}
 	}
 
-	// Token: 0x0600906C RID: 36972 RVA: 0x0036570C File Offset: 0x0036390C
+	// Token: 0x06009095 RID: 37013 RVA: 0x00367208 File Offset: 0x00365408
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void nCalcFuncLength(FunctionArgs _args, bool _ignoreCase)
 	{
@@ -1071,7 +1069,7 @@ public static class XUiFromXml
 		_args.Result = text.Length;
 	}
 
-	// Token: 0x0600906D RID: 36973 RVA: 0x0036574C File Offset: 0x0036394C
+	// Token: 0x06009096 RID: 37014 RVA: 0x00367248 File Offset: 0x00365448
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void nCalcFuncStyle(FunctionArgs _args, bool _ignoreCase)
 	{
@@ -1093,7 +1091,7 @@ public static class XUiFromXml
 		_args.Result = text2;
 	}
 
-	// Token: 0x0600906E RID: 36974 RVA: 0x00365798 File Offset: 0x00363998
+	// Token: 0x06009097 RID: 37015 RVA: 0x00367294 File Offset: 0x00365494
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void nCalcFuncIdentifierDefined(FunctionArgs _args, bool _ignoreCase)
 	{
@@ -1111,7 +1109,7 @@ public static class XUiFromXml
 		_args.Result = parameters[0].Parameters.ContainsKey(name);
 	}
 
-	// Token: 0x0600906F RID: 36975 RVA: 0x003657E8 File Offset: 0x003639E8
+	// Token: 0x06009098 RID: 37016 RVA: 0x003672E4 File Offset: 0x003654E4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void parseAttributes(XElement _node, XUiView _viewComponent, Dictionary<string, object> _templateParams = null)
 	{
@@ -1131,7 +1129,7 @@ public static class XUiFromXml
 			{
 				if (!(XUiFromXml.tryApplyAttributesFromStyle("", text2, _viewComponent, _templateParams) | XUiFromXml.tryApplyAttributesFromStyle(localName, text2, _viewComponent, _templateParams)))
 				{
-					XUiFromXml.logForNode(LogType.Error, _node, string.Concat(new string[] { "No style with name '", text2, "' (and optional type '", localName, "') found!" }));
+					XUiFromXml.logForNode(LogType.Error, _node, string.Concat(new string[] { "No style with name '", text2, "' (and optional type '", localName, "') found!" }), null);
 				}
 			}
 		}
@@ -1143,7 +1141,7 @@ public static class XUiFromXml
 				string text3 = xattribute.Value;
 				if (!XUiFromXml.tryResolveStyleRef(text3, out text3, true))
 				{
-					XUiFromXml.logForNode(LogType.Error, _node, "Style key '" + text3 + "' not found!");
+					XUiFromXml.logForNode(LogType.Error, _node, "Style key '" + text3 + "' not found!", null);
 				}
 				else
 				{
@@ -1158,7 +1156,7 @@ public static class XUiFromXml
 		}
 	}
 
-	// Token: 0x06009070 RID: 36976 RVA: 0x00365998 File Offset: 0x00363B98
+	// Token: 0x06009099 RID: 37017 RVA: 0x00367494 File Offset: 0x00365694
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool tryApplyAttributesFromStyle(string _typeName, string _styleName, XUiView _viewComponent, Dictionary<string, object> _templateParams = null)
 	{
@@ -1198,7 +1196,7 @@ public static class XUiFromXml
 		return true;
 	}
 
-	// Token: 0x06009071 RID: 36977 RVA: 0x00365A70 File Offset: 0x00363C70
+	// Token: 0x0600909A RID: 37018 RVA: 0x0036756C File Offset: 0x0036576C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void parseAttribute(XUiView _viewComponent, string _attributeNameLower, string _value, Dictionary<string, object> _templateParams)
 	{
@@ -1210,7 +1208,7 @@ public static class XUiFromXml
 		_viewComponent.ParseInitialAttributeValue(_attributeNameLower, _value);
 	}
 
-	// Token: 0x06009072 RID: 36978 RVA: 0x00365A88 File Offset: 0x00363C88
+	// Token: 0x0600909B RID: 37019 RVA: 0x00367584 File Offset: 0x00365784
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static XUiController parseController(XElement _node, XUi _xui, XUiWindowGroup _windowGroup, XUiController _parent)
 	{
@@ -1221,11 +1219,11 @@ public static class XUiFromXml
 			Type typeWithPrefix = ReflectionHelpers.GetTypeWithPrefix("XUiC_", text);
 			if (typeWithPrefix == null)
 			{
-				XUiFromXml.logForNode(LogType.Error, _node, "Controller '" + text + "' not found, using base XUiController");
+				XUiFromXml.logForNode(LogType.Error, _node, "Controller '" + text + "' not found, using base XUiController", null);
 			}
 			else if (typeWithPrefix.IsAbstract)
 			{
-				XUiFromXml.logForNode(LogType.Error, _node, "Controller '" + text + "' not instantiable, class is abstract");
+				XUiFromXml.logForNode(LogType.Error, _node, "Controller '" + text + "' not instantiable, class is abstract", null);
 			}
 			else
 			{
@@ -1242,9 +1240,9 @@ public static class XUiFromXml
 		return xuiController;
 	}
 
-	// Token: 0x06009073 RID: 36979 RVA: 0x00365B28 File Offset: 0x00363D28
+	// Token: 0x0600909C RID: 37020 RVA: 0x00367624 File Offset: 0x00365824
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static void logForNode(LogType _level, XElement _node, string _message)
+	public static void logForNode(LogType _level, XElement _node, string _message, Exception e = null)
 	{
 		StringBuilder stringBuilder = new StringBuilder();
 		stringBuilder.Append("[XUi] ");
@@ -1255,7 +1253,6 @@ public static class XUiFromXml
 		switch (_level)
 		{
 		case LogType.Error:
-		case LogType.Exception:
 			Log.Error(text);
 			return;
 		case LogType.Warning:
@@ -1264,11 +1261,14 @@ public static class XUiFromXml
 		case LogType.Log:
 			Log.Out(text);
 			return;
+		case LogType.Exception:
+			Log.Exception(e, text, "Engine.XUi", new SdtdErrorCodes?(SdtdErrorCodes.XUiNodeError));
+			return;
 		}
 		throw new ArgumentOutOfRangeException();
 	}
 
-	// Token: 0x06009074 RID: 36980 RVA: 0x00365BA0 File Offset: 0x00363DA0
+	// Token: 0x0600909D RID: 37021 RVA: 0x003676B0 File Offset: 0x003658B0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void logTree(StringBuilder _sb, XElement _node)
 	{
@@ -1288,7 +1288,7 @@ public static class XUiFromXml
 		_sb.Append(_node.Name);
 	}
 
-	// Token: 0x06009075 RID: 36981 RVA: 0x00365C2C File Offset: 0x00363E2C
+	// Token: 0x0600909E RID: 37022 RVA: 0x0036773C File Offset: 0x0036593C
 	public static bool IsMatchingPlatform(string _platformStr)
 	{
 		bool flag = true;
@@ -1417,7 +1417,7 @@ public static class XUiFromXml
 		return flag;
 	}
 
-	// Token: 0x06009076 RID: 36982 RVA: 0x00365E34 File Offset: 0x00364034
+	// Token: 0x0600909F RID: 37023 RVA: 0x00367944 File Offset: 0x00365B44
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool tryResolveStyleRef(string _value, out string _resolved, bool _expectBrackets = true)
 	{
@@ -1457,91 +1457,91 @@ public static class XUiFromXml
 		return false;
 	}
 
-	// Token: 0x040069AD RID: 27053
+	// Token: 0x040069C3 RID: 27075
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string globalStyleName = "global";
 
-	// Token: 0x040069AE RID: 27054
+	// Token: 0x040069C4 RID: 27076
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Dictionary<string, XElement> windowData;
 
-	// Token: 0x040069AF RID: 27055
+	// Token: 0x040069C5 RID: 27077
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IDictionary<string, int> usedWindows;
 
-	// Token: 0x040069B0 RID: 27056
+	// Token: 0x040069C6 RID: 27078
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Dictionary<string, XElement> templateData;
 
-	// Token: 0x040069B1 RID: 27057
+	// Token: 0x040069C7 RID: 27079
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Dictionary<string, Dictionary<string, object>> templateDefaults;
 
-	// Token: 0x040069B2 RID: 27058
+	// Token: 0x040069C8 RID: 27080
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IDictionary<string, int> usedTemplates;
 
-	// Token: 0x040069B3 RID: 27059
+	// Token: 0x040069C9 RID: 27081
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Dictionary<string, XUiFromXml.StyleData> styles;
 
-	// Token: 0x040069B4 RID: 27060
+	// Token: 0x040069CA RID: 27082
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Dictionary<string, Expression> expressionCache;
 
-	// Token: 0x040069B5 RID: 27061
+	// Token: 0x040069CB RID: 27083
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static XElement mainXuiXmlRoot;
 
-	// Token: 0x040069B6 RID: 27062
+	// Token: 0x040069CC RID: 27084
 	public static readonly XUiFromXml.DebugLevel DebugXuiLoading;
 
-	// Token: 0x040069B7 RID: 27063
+	// Token: 0x040069CD RID: 27085
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static XUiController ncalcCurrentViewParent;
 
-	// Token: 0x040069B8 RID: 27064
+	// Token: 0x040069CE RID: 27086
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Dictionary<string, string[]> styleNameSplitCache = new Dictionary<string, string[]>();
 
-	// Token: 0x040069B9 RID: 27065
+	// Token: 0x040069CF RID: 27087
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Dictionary<string, Dictionary<string, string>> styleNameTypeToStyleKeyCache = new Dictionary<string, Dictionary<string, string>>();
 
-	// Token: 0x020011A3 RID: 4515
+	// Token: 0x020011A6 RID: 4518
 	public enum DebugLevel
 	{
-		// Token: 0x040069BB RID: 27067
+		// Token: 0x040069D1 RID: 27089
 		Off,
-		// Token: 0x040069BC RID: 27068
+		// Token: 0x040069D2 RID: 27090
 		Warning,
-		// Token: 0x040069BD RID: 27069
+		// Token: 0x040069D3 RID: 27091
 		Verbose
 	}
 
-	// Token: 0x020011A4 RID: 4516
+	// Token: 0x020011A7 RID: 4519
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class StyleData
 	{
-		// Token: 0x06009077 RID: 36983 RVA: 0x00365F2F File Offset: 0x0036412F
+		// Token: 0x060090A0 RID: 37024 RVA: 0x00367A3F File Offset: 0x00365C3F
 		public StyleData(string _name, string _type)
 		{
 			this.KeyName = _type + "." + _name;
 		}
 
-		// Token: 0x040069BE RID: 27070
+		// Token: 0x040069D4 RID: 27092
 		public readonly string KeyName;
 
-		// Token: 0x040069BF RID: 27071
+		// Token: 0x040069D5 RID: 27093
 		public readonly Dictionary<string, XUiFromXml.StyleEntryData> StyleEntries = new Dictionary<string, XUiFromXml.StyleEntryData>();
 	}
 
-	// Token: 0x020011A5 RID: 4517
+	// Token: 0x020011A8 RID: 4520
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class StyleEntryData
 	{
-		// Token: 0x17001188 RID: 4488
-		// (get) Token: 0x06009078 RID: 36984 RVA: 0x00365F54 File Offset: 0x00364154
+		// Token: 0x1700118B RID: 4491
+		// (get) Token: 0x060090A1 RID: 37025 RVA: 0x00367A64 File Offset: 0x00365C64
 		public string Value
 		{
 			get
@@ -1557,17 +1557,17 @@ public static class XUiFromXml
 			}
 		}
 
-		// Token: 0x06009079 RID: 36985 RVA: 0x00365F7D File Offset: 0x0036417D
+		// Token: 0x060090A2 RID: 37026 RVA: 0x00367A8D File Offset: 0x00365C8D
 		public StyleEntryData(string _name, string _value)
 		{
 			this.Name = _name;
 			this.value = _value;
 		}
 
-		// Token: 0x040069C0 RID: 27072
+		// Token: 0x040069D6 RID: 27094
 		public readonly string Name;
 
-		// Token: 0x040069C1 RID: 27073
+		// Token: 0x040069D7 RID: 27095
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string value;
 	}

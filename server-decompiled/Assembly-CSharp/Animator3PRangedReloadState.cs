@@ -5,7 +5,7 @@ using UnityEngine;
 // Token: 0x0200009A RID: 154
 public class Animator3PRangedReloadState : StateMachineBehaviour
 {
-	// Token: 0x060002FC RID: 764 RVA: 0x00016BD8 File Offset: 0x00014DD8
+	// Token: 0x060002FB RID: 763 RVA: 0x00016A20 File Offset: 0x00014C20
 	public override void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
 	{
 		EntityAlive componentInParent = animator.GetComponentInParent<EntityAlive>();
@@ -64,17 +64,17 @@ public class Animator3PRangedReloadState : StateMachineBehaviour
 		this.actionData.invData.holdingEntity.FireEvent(MinEventTypes.onReloadStart, true);
 	}
 
-	// Token: 0x060002FD RID: 765 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060002FC RID: 764 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
 	{
 	}
 
-	// Token: 0x060002FE RID: 766 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060002FD RID: 765 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
 	{
 	}
 
-	// Token: 0x060002FF RID: 767 RVA: 0x00016EFA File Offset: 0x000150FA
+	// Token: 0x060002FE RID: 766 RVA: 0x00016D42 File Offset: 0x00014F42
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int GetAmmoCount(EntityAlive ea, ItemValue ammo, int modifiedMagazineSize)
 	{

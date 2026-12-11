@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02000C60 RID: 3168
+// Token: 0x02000C61 RID: 3169
 public sealed class HeightMap : IDisposable
 {
-	// Token: 0x06005FCE RID: 24526 RVA: 0x00260FE0 File Offset: 0x0025F1E0
+	// Token: 0x06005FEF RID: 24559 RVA: 0x00262364 File Offset: 0x00260564
 	public HeightMap(int _w, int _h, float _maxHeight, IBackedArray<ushort> _data, int _targetSize = 0)
 	{
 		this.w = _w;
@@ -15,7 +15,7 @@ public sealed class HeightMap : IDisposable
 		this.data = BackedArrays.CreateSingleView<ushort>(_data, BackedArrayHandleMode.ReadOnly, 16 * _w);
 	}
 
-	// Token: 0x06005FCF RID: 24527 RVA: 0x00261041 File Offset: 0x0025F241
+	// Token: 0x06005FF0 RID: 24560 RVA: 0x002623C5 File Offset: 0x002605C5
 	public void Dispose()
 	{
 		IBackedArrayView<ushort> backedArrayView = this.data;
@@ -26,7 +26,7 @@ public sealed class HeightMap : IDisposable
 		this.data = null;
 	}
 
-	// Token: 0x06005FD0 RID: 24528 RVA: 0x0026105C File Offset: 0x0025F25C
+	// Token: 0x06005FF1 RID: 24561 RVA: 0x002623E0 File Offset: 0x002605E0
 	public float GetAt(int _x, int _z)
 	{
 		ushort num;
@@ -41,7 +41,7 @@ public sealed class HeightMap : IDisposable
 		return (float)num * (this.maxHeight / 65535f);
 	}
 
-	// Token: 0x06005FD1 RID: 24529 RVA: 0x002610B8 File Offset: 0x0025F2B8
+	// Token: 0x06005FF2 RID: 24562 RVA: 0x0026243C File Offset: 0x0026063C
 	public ushort getInterpolatedHeight(int xf, int zf)
 	{
 		object obj = ((xf >= 0) ? (xf >> this.scaleShift) : (xf - this.scalePixs + 1 >> this.scaleShift));
@@ -59,7 +59,7 @@ public sealed class HeightMap : IDisposable
 		return (ushort)((1f - num9) * ((1f - num10) * (float)num3 + num10 * (float)num6) + num9 * ((1f - num10) * (float)num4 + num10 * (float)num5));
 	}
 
-	// Token: 0x06005FD2 RID: 24530 RVA: 0x0026120C File Offset: 0x0025F40C
+	// Token: 0x06005FF3 RID: 24563 RVA: 0x00262590 File Offset: 0x00260790
 	public float GetAt(int _offs)
 	{
 		ushort num;
@@ -76,7 +76,7 @@ public sealed class HeightMap : IDisposable
 		return (float)num * this.maxHeight / 65535f;
 	}
 
-	// Token: 0x06005FD3 RID: 24531 RVA: 0x0026125A File Offset: 0x0025F45A
+	// Token: 0x06005FF4 RID: 24564 RVA: 0x002625DE File Offset: 0x002607DE
 	public int CalcOffset(int _x, int _z)
 	{
 		_x >>= this.scaleShift;
@@ -84,51 +84,51 @@ public sealed class HeightMap : IDisposable
 		return _x + _z * this.w;
 	}
 
-	// Token: 0x06005FD4 RID: 24532 RVA: 0x00261280 File Offset: 0x0025F480
+	// Token: 0x06005FF5 RID: 24565 RVA: 0x00262604 File Offset: 0x00260804
 	public int GetWidth()
 	{
 		return this.w;
 	}
 
-	// Token: 0x06005FD5 RID: 24533 RVA: 0x00261288 File Offset: 0x0025F488
+	// Token: 0x06005FF6 RID: 24566 RVA: 0x0026260C File Offset: 0x0026080C
 	public int GetHeight()
 	{
 		return this.h;
 	}
 
-	// Token: 0x06005FD6 RID: 24534 RVA: 0x00261290 File Offset: 0x0025F490
+	// Token: 0x06005FF7 RID: 24567 RVA: 0x00262614 File Offset: 0x00260814
 	public int GetScaleSteps()
 	{
 		return this.scalePixs;
 	}
 
-	// Token: 0x06005FD7 RID: 24535 RVA: 0x00261298 File Offset: 0x0025F498
+	// Token: 0x06005FF8 RID: 24568 RVA: 0x0026261C File Offset: 0x0026081C
 	public int GetScaleShift()
 	{
 		return this.scaleShift;
 	}
 
-	// Token: 0x04004B55 RID: 19285
+	// Token: 0x04004B68 RID: 19304
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly int w;
 
-	// Token: 0x04004B56 RID: 19286
+	// Token: 0x04004B69 RID: 19305
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly int h;
 
-	// Token: 0x04004B57 RID: 19287
+	// Token: 0x04004B6A RID: 19306
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly int scaleShift;
 
-	// Token: 0x04004B58 RID: 19288
+	// Token: 0x04004B6B RID: 19307
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly int scalePixs;
 
-	// Token: 0x04004B59 RID: 19289
+	// Token: 0x04004B6C RID: 19308
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly float maxHeight;
 
-	// Token: 0x04004B5A RID: 19290
+	// Token: 0x04004B6D RID: 19309
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IBackedArrayView<ushort> data;
 }

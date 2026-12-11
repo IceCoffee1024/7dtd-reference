@@ -1,17 +1,17 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x020008C3 RID: 2243
+// Token: 0x020008C4 RID: 2244
 public class TraderManager
 {
-	// Token: 0x0600405D RID: 16477 RVA: 0x00194658 File Offset: 0x00192858
+	// Token: 0x0600407C RID: 16508 RVA: 0x00194F54 File Offset: 0x00193154
 	public TraderManager(WorldBase _world)
 	{
 		this.world = _world;
 		this.Random = GameRandomManager.Instance.CreateGameRandom((int)DateTime.Now.Ticks);
 	}
 
-	// Token: 0x0600405E RID: 16478 RVA: 0x00194690 File Offset: 0x00192890
+	// Token: 0x0600407D RID: 16509 RVA: 0x00194F8C File Offset: 0x0019318C
 	public bool TraderInventoryRequested(TraderData trader, int _entityIdThatOpenedIt)
 	{
 		TraderInfo traderInfo = TraderInfo.traderInfoList[trader.TraderID];
@@ -44,7 +44,7 @@ public class TraderManager
 		return true;
 	}
 
-	// Token: 0x0600405F RID: 16479 RVA: 0x00194758 File Offset: 0x00192958
+	// Token: 0x0600407E RID: 16510 RVA: 0x00195054 File Offset: 0x00193254
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void HandleFullReset(TraderData trader, TraderInfo info)
 	{
@@ -85,19 +85,19 @@ public class TraderManager
 		}
 	}
 
-	// Token: 0x0400346D RID: 13421
+	// Token: 0x0400347F RID: 13439
 	[PublicizedFrom(EAccessModifier.Private)]
 	public WorldBase world;
 
-	// Token: 0x0400346E RID: 13422
+	// Token: 0x04003480 RID: 13440
 	public GameRandom Random;
 
-	// Token: 0x0400346F RID: 13423
+	// Token: 0x04003481 RID: 13441
 	public static float[] QuestTierMod;
 
-	// Token: 0x04003470 RID: 13424
+	// Token: 0x04003482 RID: 13442
 	public static Dictionary<string, TraderStageTemplateGroup> TraderStageTemplates = new Dictionary<string, TraderStageTemplateGroup>();
 
-	// Token: 0x04003471 RID: 13425
+	// Token: 0x04003483 RID: 13443
 	public static bool VendingEnabled = true;
 }

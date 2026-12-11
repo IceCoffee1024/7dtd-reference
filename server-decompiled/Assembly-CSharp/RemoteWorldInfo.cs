@@ -3,10 +3,10 @@ using System.Xml;
 using System.Xml.Linq;
 using UnityEngine;
 
-// Token: 0x02000D93 RID: 3475
+// Token: 0x02000D94 RID: 3476
 public struct RemoteWorldInfo
 {
-	// Token: 0x060068DF RID: 26847 RVA: 0x0029A23C File Offset: 0x0029843C
+	// Token: 0x06006901 RID: 26881 RVA: 0x0029B6AC File Offset: 0x002998AC
 	public RemoteWorldInfo(string _gameName, string _worldName, VersionInformation _gameVersion, long _saveSize)
 	{
 		this.GameName = _gameName;
@@ -15,7 +15,7 @@ public struct RemoteWorldInfo
 		this.SaveSize = _saveSize;
 	}
 
-	// Token: 0x060068E0 RID: 26848 RVA: 0x0029A25C File Offset: 0x0029845C
+	// Token: 0x06006902 RID: 26882 RVA: 0x0029B6CC File Offset: 0x002998CC
 	public static bool TryRead(string _filePath, out RemoteWorldInfo _remoteWorldInfo)
 	{
 		if (!SdFile.Exists(_filePath))
@@ -90,7 +90,7 @@ public struct RemoteWorldInfo
 		return flag;
 	}
 
-	// Token: 0x060068E1 RID: 26849 RVA: 0x0029A43C File Offset: 0x0029863C
+	// Token: 0x06006903 RID: 26883 RVA: 0x0029B8AC File Offset: 0x00299AAC
 	public void Write(string _filePath)
 	{
 		XmlDocument xmlDocument = new XmlDocument();
@@ -103,34 +103,34 @@ public struct RemoteWorldInfo
 		xmlDocument.SdSave(_filePath);
 	}
 
-	// Token: 0x040050C1 RID: 20673
+	// Token: 0x040050D4 RID: 20692
 	public const string FileNameString = "RemoteWorldInfo.xml";
 
-	// Token: 0x040050C2 RID: 20674
+	// Token: 0x040050D5 RID: 20693
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string GameNameString = "gameName";
 
-	// Token: 0x040050C3 RID: 20675
+	// Token: 0x040050D6 RID: 20694
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string WorldNameString = "worldName";
 
-	// Token: 0x040050C4 RID: 20676
+	// Token: 0x040050D7 RID: 20695
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string GameVersionString = "gameVersion";
 
-	// Token: 0x040050C5 RID: 20677
+	// Token: 0x040050D8 RID: 20696
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string SaveSizeString = "saveSize";
 
-	// Token: 0x040050C6 RID: 20678
+	// Token: 0x040050D9 RID: 20697
 	public readonly string GameName;
 
-	// Token: 0x040050C7 RID: 20679
+	// Token: 0x040050DA RID: 20698
 	public readonly string WorldName;
 
-	// Token: 0x040050C8 RID: 20680
+	// Token: 0x040050DB RID: 20699
 	public readonly VersionInformation GameVersion;
 
-	// Token: 0x040050C9 RID: 20681
+	// Token: 0x040050DC RID: 20700
 	public readonly long SaveSize;
 }

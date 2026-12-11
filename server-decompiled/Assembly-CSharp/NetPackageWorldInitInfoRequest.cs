@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using UnityEngine.Scripting;
 
-// Token: 0x02000888 RID: 2184
+// Token: 0x02000889 RID: 2185
 [Preserve]
 public class NetPackageWorldInitInfoRequest : NetPackage
 {
-	// Token: 0x170006BE RID: 1726
-	// (get) Token: 0x06003F09 RID: 16137 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170006BD RID: 1725
+	// (get) Token: 0x06003F28 RID: 16168 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override NetPackageDirection PackageDirection
 	{
 		get
@@ -16,24 +16,24 @@ public class NetPackageWorldInitInfoRequest : NetPackage
 		}
 	}
 
-	// Token: 0x06003F0A RID: 16138 RVA: 0x0012B879 File Offset: 0x00129A79
+	// Token: 0x06003F29 RID: 16169 RVA: 0x0012BD11 File Offset: 0x00129F11
 	public NetPackageWorldInitInfoRequest Setup()
 	{
 		return this;
 	}
 
-	// Token: 0x06003F0B RID: 16139 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06003F2A RID: 16170 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void read(PooledBinaryReader _br)
 	{
 	}
 
-	// Token: 0x06003F0C RID: 16140 RVA: 0x0017D267 File Offset: 0x0017B467
+	// Token: 0x06003F2B RID: 16171 RVA: 0x0017DB13 File Offset: 0x0017BD13
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
 	}
 
-	// Token: 0x06003F0D RID: 16141 RVA: 0x0018F0F0 File Offset: 0x0018D2F0
+	// Token: 0x06003F2C RID: 16172 RVA: 0x0018F9B4 File Offset: 0x0018DBB4
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)

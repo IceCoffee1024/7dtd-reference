@@ -4,16 +4,16 @@ using UnityEngine;
 
 namespace WorldGenerationEngineFinal
 {
-	// Token: 0x02001793 RID: 6035
+	// Token: 0x020017A3 RID: 6051
 	public class TownPlanner
 	{
-		// Token: 0x0600BB57 RID: 47959 RVA: 0x00453588 File Offset: 0x00451788
+		// Token: 0x0600BBBD RID: 48061 RVA: 0x00456610 File Offset: 0x00454810
 		public TownPlanner(WorldBuilder _worldBuilder)
 		{
 			this.worldBuilder = _worldBuilder;
 		}
 
-		// Token: 0x0600BB58 RID: 47960 RVA: 0x00453680 File Offset: 0x00451880
+		// Token: 0x0600BBBE RID: 48062 RVA: 0x00456708 File Offset: 0x00454908
 		public void Plan(DynamicProperties _properties, int worldSeed)
 		{
 			MicroStopwatch microStopwatch = new MicroStopwatch(true);
@@ -271,7 +271,7 @@ namespace WorldGenerationEngineFinal
 			this.worldBuilder.SetTaskMessage(this.worldBuilder.messageTownPlanningFinished);
 		}
 
-		// Token: 0x0600BB59 RID: 47961 RVA: 0x00454004 File Offset: 0x00452204
+		// Token: 0x0600BBBF RID: 48063 RVA: 0x0045708C File Offset: 0x0045528C
 		public void SpawnPrefabs()
 		{
 			MicroStopwatch microStopwatch = new MicroStopwatch(true);
@@ -282,7 +282,7 @@ namespace WorldGenerationEngineFinal
 			Log.Out(string.Format("TownPlanner SpawnPrefabs in {0}, r={1:x}", (float)microStopwatch.ElapsedMilliseconds * 0.001f, Rand.Instance.PeekSample()));
 		}
 
-		// Token: 0x0600BB5A RID: 47962 RVA: 0x00454090 File Offset: 0x00452290
+		// Token: 0x0600BBC0 RID: 48064 RVA: 0x00457118 File Offset: 0x00455318
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool IsTooClose(Vector2i position, bool isRoadsideTownship, int distance)
 		{
@@ -304,7 +304,7 @@ namespace WorldGenerationEngineFinal
 			return false;
 		}
 
-		// Token: 0x0600BB5B RID: 47963 RVA: 0x004541A4 File Offset: 0x004523A4
+		// Token: 0x0600BBC1 RID: 48065 RVA: 0x0045722C File Offset: 0x0045542C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public bool Grow(TownshipData _data, List<StreetTile> baseTiles, List<StreetTile> finalTiles, bool _cancelIfInvalidNeighbor)
 		{
@@ -356,7 +356,7 @@ namespace WorldGenerationEngineFinal
 			return true;
 		}
 
-		// Token: 0x0600BB5C RID: 47964 RVA: 0x00454318 File Offset: 0x00452518
+		// Token: 0x0600BBC2 RID: 48066 RVA: 0x004573A0 File Offset: 0x004555A0
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int getTownshipCounts(DynamicProperties _properties, Dictionary<int, TownPlanner.TownshipSpawnInfo> townshipSpawnInfo)
 		{
@@ -384,7 +384,7 @@ namespace WorldGenerationEngineFinal
 			return num;
 		}
 
-		// Token: 0x0600BB5D RID: 47965 RVA: 0x00454420 File Offset: 0x00452620
+		// Token: 0x0600BBC3 RID: 48067 RVA: 0x004574A8 File Offset: 0x004556A8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public BiomeType nextBiomeType(BiomeType _current, TownshipData _townshipData)
 		{
@@ -400,7 +400,7 @@ namespace WorldGenerationEngineFinal
 			return BiomeType.none;
 		}
 
-		// Token: 0x0600BB5E RID: 47966 RVA: 0x00454470 File Offset: 0x00452670
+		// Token: 0x0600BBC4 RID: 48068 RVA: 0x004574F8 File Offset: 0x004556F8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public BiomeType getBiomeWithMostAvailableSpace(TownshipData _townshipData)
 		{
@@ -422,7 +422,7 @@ namespace WorldGenerationEngineFinal
 			return (BiomeType)num2;
 		}
 
-		// Token: 0x0600BB5F RID: 47967 RVA: 0x004544DC File Offset: 0x004526DC
+		// Token: 0x0600BBC5 RID: 48069 RVA: 0x00457564 File Offset: 0x00455764
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Dictionary<BiomeType, List<Vector2i>> getStreetTilesByBiome()
 		{
@@ -439,7 +439,7 @@ namespace WorldGenerationEngineFinal
 			return dictionary;
 		}
 
-		// Token: 0x0600BB60 RID: 47968 RVA: 0x00454520 File Offset: 0x00452720
+		// Token: 0x0600BBC6 RID: 48070 RVA: 0x004575A8 File Offset: 0x004557A8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void getStreetTilesForBiome(BiomeType _biomeType, List<Vector2i> _biomeStreetTiles)
 		{
@@ -453,7 +453,7 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600BB61 RID: 47969 RVA: 0x00454580 File Offset: 0x00452780
+		// Token: 0x0600BBC7 RID: 48071 RVA: 0x00457608 File Offset: 0x00455808
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void GetStreetLayout(Vector2i startPosition, int townSize, GameRandom rnd, bool isRoadside, List<StreetTile> townTiles)
 		{
@@ -558,7 +558,7 @@ namespace WorldGenerationEngineFinal
 			}
 		}
 
-		// Token: 0x0600BB62 RID: 47970 RVA: 0x0045482C File Offset: 0x00452A2C
+		// Token: 0x0600BBC8 RID: 48072 RVA: 0x004578B4 File Offset: 0x00455AB4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public StreetTile StreetLayoutCheckPos(Vector2i _pos)
 		{
@@ -582,23 +582,23 @@ namespace WorldGenerationEngineFinal
 			return null;
 		}
 
-		// Token: 0x04008BDC RID: 35804
+		// Token: 0x04008C3E RID: 35902
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int cTriesPerTownshipSpawnInfo = 80;
 
-		// Token: 0x04008BDD RID: 35805
+		// Token: 0x04008C3F RID: 35903
 		[PublicizedFrom(EAccessModifier.Private)]
 		public const int cTriesSmaller = 30;
 
-		// Token: 0x04008BDE RID: 35806
+		// Token: 0x04008C40 RID: 35904
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly WorldBuilder worldBuilder;
 
-		// Token: 0x04008BDF RID: 35807
+		// Token: 0x04008C41 RID: 35905
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Dictionary<BiomeType, TownPlanner.BiomeStats> biomeStats = new Dictionary<BiomeType, TownPlanner.BiomeStats>();
 
-		// Token: 0x04008BE0 RID: 35808
+		// Token: 0x04008C42 RID: 35906
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Vector2i[] dir4way = new Vector2i[]
 		{
@@ -608,7 +608,7 @@ namespace WorldGenerationEngineFinal
 			Vector2i.left
 		};
 
-		// Token: 0x04008BE1 RID: 35809
+		// Token: 0x04008C43 RID: 35907
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly Vector2i[] dir8way = new Vector2i[]
 		{
@@ -622,21 +622,21 @@ namespace WorldGenerationEngineFinal
 			Vector2i.left + Vector2i.up
 		};
 
-		// Token: 0x02001794 RID: 6036
+		// Token: 0x020017A4 RID: 6052
 		[PublicizedFrom(EAccessModifier.Private)]
 		public class BiomeStats
 		{
-			// Token: 0x04008BE2 RID: 35810
+			// Token: 0x04008C44 RID: 35908
 			public int townshipCount;
 
-			// Token: 0x04008BE3 RID: 35811
+			// Token: 0x04008C45 RID: 35909
 			public Dictionary<string, int> counts = new Dictionary<string, int>();
 		}
 
-		// Token: 0x02001795 RID: 6037
+		// Token: 0x020017A5 RID: 6053
 		public class TownshipSpawnInfo
 		{
-			// Token: 0x0600BB64 RID: 47972 RVA: 0x0045490B File Offset: 0x00452B0B
+			// Token: 0x0600BBCA RID: 48074 RVA: 0x00457993 File Offset: 0x00455B93
 			public TownshipSpawnInfo(int _min, int _max, int _count, int _distance)
 			{
 				this.min = _min;
@@ -645,16 +645,16 @@ namespace WorldGenerationEngineFinal
 				this.distance = _distance;
 			}
 
-			// Token: 0x04008BE4 RID: 35812
+			// Token: 0x04008C46 RID: 35910
 			public int min;
 
-			// Token: 0x04008BE5 RID: 35813
+			// Token: 0x04008C47 RID: 35911
 			public int max;
 
-			// Token: 0x04008BE6 RID: 35814
+			// Token: 0x04008C48 RID: 35912
 			public int count;
 
-			// Token: 0x04008BE7 RID: 35815
+			// Token: 0x04008C49 RID: 35913
 			public int distance;
 		}
 	}

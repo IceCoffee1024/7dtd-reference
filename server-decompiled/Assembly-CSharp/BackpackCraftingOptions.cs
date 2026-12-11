@@ -1,14 +1,14 @@
 ﻿using System;
 
-// Token: 0x02001168 RID: 4456
+// Token: 0x0200116B RID: 4459
 public enum BackpackCraftingOptions
 {
-	// Token: 0x040067DB RID: 26587
+	// Token: 0x040067F1 RID: 26609
 	Disabled,
-	// Token: 0x040067DC RID: 26588
+	// Token: 0x040067F2 RID: 26610
 	Enabled,
-	// Token: 0x040067DD RID: 26589
+	// Token: 0x040067F3 RID: 26611
 	BasicsOnly,
-	// Token: 0x040067DE RID: 26590
+	// Token: 0x040067F4 RID: 26612
 	WorkbenchOnly
 }

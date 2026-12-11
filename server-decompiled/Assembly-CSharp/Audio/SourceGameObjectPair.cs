@@ -3,13 +3,13 @@ using UnityEngine;
 
 namespace Audio
 {
-	// Token: 0x02001B72 RID: 7026
+	// Token: 0x02001B84 RID: 7044
 	public struct SourceGameObjectPair
 	{
-		// Token: 0x0400A03B RID: 41019
+		// Token: 0x0400A0A6 RID: 41126
 		public AudioSource src;
 
-		// Token: 0x0400A03C RID: 41020
+		// Token: 0x0400A0A7 RID: 41127
 		public GameObject go;
 	}
 }

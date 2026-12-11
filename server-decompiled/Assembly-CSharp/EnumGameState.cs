@@ -1,14 +1,14 @@
 ﻿using System;
 
-// Token: 0x020011C7 RID: 4551
+// Token: 0x020011CC RID: 4556
 public enum EnumGameState
 {
-	// Token: 0x04006B30 RID: 27440
+	// Token: 0x04006B4B RID: 27467
 	Off = -1,
-	// Token: 0x04006B31 RID: 27441
+	// Token: 0x04006B4C RID: 27468
 	Loading,
-	// Token: 0x04006B32 RID: 27442
+	// Token: 0x04006B4D RID: 27469
 	Running,
-	// Token: 0x04006B33 RID: 27443
+	// Token: 0x04006B4E RID: 27470
 	Over
 }

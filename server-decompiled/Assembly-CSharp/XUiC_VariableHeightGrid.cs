@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using System.Linq;
 
-// Token: 0x020010D1 RID: 4305
+// Token: 0x020010D3 RID: 4307
 public class XUiC_VariableHeightGrid : XUiC_ItemStackGrid
 {
-	// Token: 0x17001024 RID: 4132
-	// (get) Token: 0x060088DE RID: 35038 RVA: 0x00060491 File Offset: 0x0005E691
+	// Token: 0x17001027 RID: 4135
+	// (get) Token: 0x06008904 RID: 35076 RVA: 0x0006046D File Offset: 0x0005E66D
 	public override XUiC_ItemStack.StackLocationTypes StackLocation
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -16,26 +16,26 @@ public class XUiC_VariableHeightGrid : XUiC_ItemStackGrid
 		}
 	}
 
-	// Token: 0x060088DF RID: 35039 RVA: 0x0034676D File Offset: 0x0034496D
+	// Token: 0x06008905 RID: 35077 RVA: 0x003480AD File Offset: 0x003462AD
 	public void SetHeight(int height)
 	{
 		this.gridHeight = height;
 		this.heightChanged = true;
 	}
 
-	// Token: 0x060088E0 RID: 35040 RVA: 0x0034677D File Offset: 0x0034497D
+	// Token: 0x06008906 RID: 35078 RVA: 0x003480BD File Offset: 0x003462BD
 	public void InitVariableHeightGrids(XUiV_Grid[] _grids)
 	{
 		this.grids = _grids;
 	}
 
-	// Token: 0x060088E1 RID: 35041 RVA: 0x00346786 File Offset: 0x00344986
+	// Token: 0x06008907 RID: 35079 RVA: 0x003480C6 File Offset: 0x003462C6
 	public override void OnOpen()
 	{
 		base.OnOpen();
 	}
 
-	// Token: 0x060088E2 RID: 35042 RVA: 0x00346790 File Offset: 0x00344990
+	// Token: 0x06008908 RID: 35080 RVA: 0x003480D0 File Offset: 0x003462D0
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -49,7 +49,7 @@ public class XUiC_VariableHeightGrid : XUiC_ItemStackGrid
 		}
 	}
 
-	// Token: 0x060088E3 RID: 35043 RVA: 0x003467DC File Offset: 0x003449DC
+	// Token: 0x06008909 RID: 35081 RVA: 0x0034811C File Offset: 0x0034631C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateGridHeight(XUiV_Grid grid, int height)
 	{
@@ -62,30 +62,30 @@ public class XUiC_VariableHeightGrid : XUiC_ItemStackGrid
 		}
 	}
 
-	// Token: 0x060088E4 RID: 35044 RVA: 0x00346828 File Offset: 0x00344A28
+	// Token: 0x0600890A RID: 35082 RVA: 0x00348168 File Offset: 0x00346368
 	public override XUiC_ItemStack[] GetItemStackControllers()
 	{
 		int num = 3 * this.gridHeight;
 		return this.itemControllers.Take<XUiC_ItemStack>(num).ToArray<XUiC_ItemStack>();
 	}
 
-	// Token: 0x040065FF RID: 26111
+	// Token: 0x04006614 RID: 26132
 	[PublicizedFrom(EAccessModifier.Private)]
 	public TileEntityCollector tileEntity;
 
-	// Token: 0x04006600 RID: 26112
+	// Token: 0x04006615 RID: 26133
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cRowWidth = 3;
 
-	// Token: 0x04006601 RID: 26113
+	// Token: 0x04006616 RID: 26134
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiV_Grid[] grids;
 
-	// Token: 0x04006602 RID: 26114
+	// Token: 0x04006617 RID: 26135
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int gridHeight = 1;
 
-	// Token: 0x04006603 RID: 26115
+	// Token: 0x04006618 RID: 26136
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool heightChanged = true;
 }

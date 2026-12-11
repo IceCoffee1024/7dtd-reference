@@ -3,13 +3,13 @@ using System.Collections;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000E33 RID: 3635
+// Token: 0x02000E35 RID: 3637
 [Preserve]
 public abstract class XUiC_NewContinueBase : XUiC_PlayGameDialogBase
 {
-	// Token: 0x17000C74 RID: 3188
-	// (get) Token: 0x06006ECD RID: 28365 RVA: 0x002B2689 File Offset: 0x002B0889
-	// (set) Token: 0x06006ECE RID: 28366 RVA: 0x002B2691 File Offset: 0x002B0891
+	// Token: 0x17000C76 RID: 3190
+	// (get) Token: 0x06006EF2 RID: 28402 RVA: 0x002B3C35 File Offset: 0x002B1E35
+	// (set) Token: 0x06006EF3 RID: 28403 RVA: 0x002B3C3D File Offset: 0x002B1E3D
 	[XuiXmlBinding("startable")]
 	public bool ValidStartableState
 	{
@@ -30,8 +30,8 @@ public abstract class XUiC_NewContinueBase : XUiC_PlayGameDialogBase
 		}
 	}
 
-	// Token: 0x17000C75 RID: 3189
-	// (get) Token: 0x06006ECF RID: 28367 RVA: 0x0029A7DA File Offset: 0x002989DA
+	// Token: 0x17000C77 RID: 3191
+	// (get) Token: 0x06006EF4 RID: 28404 RVA: 0x0029BC4A File Offset: 0x00299E4A
 	[XuiXmlBinding("isroamingoptional")]
 	public bool IsRoamingOptional
 	{
@@ -42,9 +42,9 @@ public abstract class XUiC_NewContinueBase : XUiC_PlayGameDialogBase
 		}
 	}
 
-	// Token: 0x17000C76 RID: 3190
-	// (get) Token: 0x06006ED0 RID: 28368 RVA: 0x002B26AB File Offset: 0x002B08AB
-	// (set) Token: 0x06006ED1 RID: 28369 RVA: 0x002B26B3 File Offset: 0x002B08B3
+	// Token: 0x17000C78 RID: 3192
+	// (get) Token: 0x06006EF5 RID: 28405 RVA: 0x002B3C57 File Offset: 0x002B1E57
+	// (set) Token: 0x06006EF6 RID: 28406 RVA: 0x002B3C5F File Offset: 0x002B1E5F
 	[XuiXmlBinding("showbar")]
 	public bool DataManagementBarEnabled
 	{
@@ -65,23 +65,23 @@ public abstract class XUiC_NewContinueBase : XUiC_PlayGameDialogBase
 		}
 	}
 
-	// Token: 0x17000C77 RID: 3191
-	// (get) Token: 0x06006ED2 RID: 28370
+	// Token: 0x17000C79 RID: 3193
+	// (get) Token: 0x06006EF7 RID: 28407
 	public abstract bool PlayIntroMovie
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
 		get;
 	}
 
-	// Token: 0x17000C78 RID: 3192
-	// (get) Token: 0x06006ED3 RID: 28371
+	// Token: 0x17000C7A RID: 3194
+	// (get) Token: 0x06006EF8 RID: 28408
 	public abstract bool AllowChangingCreativeMode
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
 		get;
 	}
 
-	// Token: 0x06006ED4 RID: 28372 RVA: 0x002B26D0 File Offset: 0x002B08D0
+	// Token: 0x06006EF9 RID: 28409 RVA: 0x002B3C7C File Offset: 0x002B1E7C
 	public override void Init()
 	{
 		base.Init();
@@ -90,7 +90,7 @@ public abstract class XUiC_NewContinueBase : XUiC_PlayGameDialogBase
 		this.IsDirty = true;
 	}
 
-	// Token: 0x06006ED5 RID: 28373 RVA: 0x002B2721 File Offset: 0x002B0921
+	// Token: 0x06006EFA RID: 28410 RVA: 0x002B3CCD File Offset: 0x002B1ECD
 	public override void OnOpen()
 	{
 		this.windowGroup.openWindowOnEsc = XUiC_MainMenu.ID;
@@ -98,14 +98,14 @@ public abstract class XUiC_NewContinueBase : XUiC_PlayGameDialogBase
 		base.OnOpen();
 	}
 
-	// Token: 0x06006ED6 RID: 28374 RVA: 0x002B274A File Offset: 0x002B094A
+	// Token: 0x06006EFB RID: 28411 RVA: 0x002B3CF6 File Offset: 0x002B1EF6
 	public override void OnClose()
 	{
 		base.OnClose();
 		XUiC_MultiplayerPrivilegeNotification.Close();
 	}
 
-	// Token: 0x06006ED7 RID: 28375 RVA: 0x002B2757 File Offset: 0x002B0957
+	// Token: 0x06006EFC RID: 28412 RVA: 0x002B3D03 File Offset: 0x002B1F03
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -116,7 +116,7 @@ public abstract class XUiC_NewContinueBase : XUiC_PlayGameDialogBase
 		}
 	}
 
-	// Token: 0x06006ED8 RID: 28376 RVA: 0x002B2775 File Offset: 0x002B0975
+	// Token: 0x06006EFD RID: 28413 RVA: 0x002B3D21 File Offset: 0x002B1F21
 	[XuiBindEvent("SettingsChanged", "Settings")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnSettingsChanged()
@@ -124,7 +124,7 @@ public abstract class XUiC_NewContinueBase : XUiC_PlayGameDialogBase
 		this.validateStartable();
 	}
 
-	// Token: 0x06006ED9 RID: 28377 RVA: 0x002B277D File Offset: 0x002B097D
+	// Token: 0x06006EFE RID: 28414 RVA: 0x002B3D29 File Offset: 0x002B1F29
 	[XuiBindEvent("OpenSandboxSettingsRequested", "Settings")]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnOpenSandboxSettingsRequested()
@@ -135,18 +135,18 @@ public abstract class XUiC_NewContinueBase : XUiC_PlayGameDialogBase
 		});
 	}
 
-	// Token: 0x06006EDA RID: 28378 RVA: 0x002B2796 File Offset: 0x002B0996
+	// Token: 0x06006EFF RID: 28415 RVA: 0x002B3D42 File Offset: 0x002B1F42
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BtnDataManagement_OnPressed(XUiController _sender, int _mouseButton)
 	{
 		XUiC_DataManagement.OpenDataManagementWindow(this, new Action(this.OnDataManagementWindowClosed));
 	}
 
-	// Token: 0x06006EDB RID: 28379
+	// Token: 0x06006F00 RID: 28416
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public abstract void OnDataManagementWindowClosed();
 
-	// Token: 0x06006EDC RID: 28380 RVA: 0x002B27AC File Offset: 0x002B09AC
+	// Token: 0x06006F01 RID: 28417 RVA: 0x002B3D58 File Offset: 0x002B1F58
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void updateBarUsageAndAllowanceValues()
 	{
@@ -159,7 +159,7 @@ public abstract class XUiC_NewContinueBase : XUiC_PlayGameDialogBase
 		this.DataManagementBar.SetAllowanceBytes(instance.TotalAllowanceBytes);
 	}
 
-	// Token: 0x06006EDD RID: 28381 RVA: 0x002B27EC File Offset: 0x002B09EC
+	// Token: 0x06006F02 RID: 28418 RVA: 0x002B3D98 File Offset: 0x002B1F98
 	[XuiBindEvent("OnPress", "BtnStart")]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void BtnStart_OnPressed(XUiController _sender, int _mouseButton)
@@ -195,43 +195,43 @@ public abstract class XUiC_NewContinueBase : XUiC_PlayGameDialogBase
 		ThreadManager.StartCoroutine(this.startGameCo());
 	}
 
-	// Token: 0x06006EDE RID: 28382
+	// Token: 0x06006F03 RID: 28419
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public abstract IEnumerator startGameCo();
 
-	// Token: 0x06006EDF RID: 28383
+	// Token: 0x06006F04 RID: 28420
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public abstract void validateStartable();
 
-	// Token: 0x06006EE0 RID: 28384 RVA: 0x002A6868 File Offset: 0x002A4A68
+	// Token: 0x06006F05 RID: 28421 RVA: 0x002A7D5C File Offset: 0x002A5F5C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiC_NewContinueBase()
 	{
 	}
 
-	// Token: 0x04005471 RID: 21617
+	// Token: 0x04005486 RID: 21638
 	public static bool LastStartedNewGame;
 
-	// Token: 0x04005472 RID: 21618
+	// Token: 0x04005487 RID: 21639
 	[XuiBindComponent("btnStart", true)]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public readonly XUiC_Button BtnStart;
 
-	// Token: 0x04005473 RID: 21619
+	// Token: 0x04005488 RID: 21640
 	[XuiBindComponent(true)]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public readonly XUiC_NewContinueGameSettings Settings;
 
-	// Token: 0x04005474 RID: 21620
+	// Token: 0x04005489 RID: 21641
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool validStartableState;
 
-	// Token: 0x04005475 RID: 21621
+	// Token: 0x0400548A RID: 21642
 	[XuiBindComponent("data_bar_controller", true)]
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public readonly XUiC_DataManagementBar DataManagementBar;
 
-	// Token: 0x04005476 RID: 21622
+	// Token: 0x0400548B RID: 21643
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool dataManagementBarEnabled;
 }

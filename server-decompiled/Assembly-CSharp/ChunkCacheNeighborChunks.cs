@@ -1,9 +1,9 @@
 ﻿using System;
 
-// Token: 0x02000B30 RID: 2864
+// Token: 0x02000B32 RID: 2866
 public class ChunkCacheNeighborChunks
 {
-	// Token: 0x060055CE RID: 21966 RVA: 0x0020FAAC File Offset: 0x0020DCAC
+	// Token: 0x060055F3 RID: 22003 RVA: 0x002106AC File Offset: 0x0020E8AC
 	public ChunkCacheNeighborChunks(IChunkAccess _chunkAccess)
 	{
 		IChunk[,] array = new Chunk[3, 3];
@@ -12,7 +12,7 @@ public class ChunkCacheNeighborChunks
 		this.chunkAccess = _chunkAccess;
 	}
 
-	// Token: 0x060055CF RID: 21967 RVA: 0x0020FAD8 File Offset: 0x0020DCD8
+	// Token: 0x060055F4 RID: 22004 RVA: 0x002106D8 File Offset: 0x0020E8D8
 	public void Init(IChunk _chunk, IChunk[] _chunkArr)
 	{
 		this[0, 0] = _chunk;
@@ -26,7 +26,7 @@ public class ChunkCacheNeighborChunks
 		this[1, 1] = _chunkArr[4];
 	}
 
-	// Token: 0x060055D0 RID: 21968 RVA: 0x0020FB46 File Offset: 0x0020DD46
+	// Token: 0x060055F5 RID: 22005 RVA: 0x00210746 File Offset: 0x0020E946
 	public void Clear()
 	{
 		Array.Clear(this.chunks, 0, this.chunks.GetLength(0) * this.chunks.GetLength(1));
@@ -45,11 +45,11 @@ public class ChunkCacheNeighborChunks
 		}
 	}
 
-	// Token: 0x040042B4 RID: 17076
+	// Token: 0x040042C8 RID: 17096
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IChunk[,] chunks;
 
-	// Token: 0x040042B5 RID: 17077
+	// Token: 0x040042C9 RID: 17097
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IChunkAccess chunkAccess;
 }

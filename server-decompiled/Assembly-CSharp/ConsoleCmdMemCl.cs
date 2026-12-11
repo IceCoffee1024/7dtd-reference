@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x0200024B RID: 587
+// Token: 0x0200024A RID: 586
 [Preserve]
 public class ConsoleCmdMemCl : ConsoleCmdMem
 {
-	// Token: 0x170001B3 RID: 435
-	// (get) Token: 0x06001171 RID: 4465 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170001B2 RID: 434
+	// (get) Token: 0x0600117C RID: 4476 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -15,8 +15,8 @@ public class ConsoleCmdMemCl : ConsoleCmdMem
 		}
 	}
 
-	// Token: 0x170001B4 RID: 436
-	// (get) Token: 0x06001172 RID: 4466 RVA: 0x00061906 File Offset: 0x0005FB06
+	// Token: 0x170001B3 RID: 435
+	// (get) Token: 0x0600117D RID: 4477 RVA: 0x000618E2 File Offset: 0x0005FAE2
 	public override int DefaultPermissionLevel
 	{
 		get
@@ -25,14 +25,14 @@ public class ConsoleCmdMemCl : ConsoleCmdMem
 		}
 	}
 
-	// Token: 0x06001173 RID: 4467 RVA: 0x0006EF8D File Offset: 0x0006D18D
+	// Token: 0x0600117E RID: 4478 RVA: 0x0006F055 File Offset: 0x0006D255
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "memcl" };
 	}
 
-	// Token: 0x06001174 RID: 4468 RVA: 0x0006EF9D File Offset: 0x0006D19D
+	// Token: 0x0600117F RID: 4479 RVA: 0x0006F065 File Offset: 0x0006D265
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{

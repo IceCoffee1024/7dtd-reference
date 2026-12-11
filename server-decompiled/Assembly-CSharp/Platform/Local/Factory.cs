@@ -6,12 +6,12 @@ using UnityEngine.Scripting;
 
 namespace Platform.Local
 {
-	// Token: 0x02001D2B RID: 7467
+	// Token: 0x02001D3F RID: 7487
 	[Preserve]
 	[PlatformFactory(EPlatformIdentifier.Local)]
 	public class Factory : AbsPlatform
 	{
-		// Token: 0x0600DD56 RID: 56662 RVA: 0x004EC2EC File Offset: 0x004EA4EC
+		// Token: 0x0600DDDD RID: 56797 RVA: 0x004EFE0C File Offset: 0x004EE00C
 		public override void CreateInstances()
 		{
 			base.Api = new Api();

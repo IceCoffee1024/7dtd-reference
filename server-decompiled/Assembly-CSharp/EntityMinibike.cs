@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020004C3 RID: 1219
+// Token: 0x020004C2 RID: 1218
 [Preserve]
 public class EntityMinibike : EntityDriveable
 {

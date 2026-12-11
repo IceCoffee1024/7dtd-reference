@@ -1,10 +1,10 @@
 ﻿using System;
 
-// Token: 0x0200085F RID: 2143
+// Token: 0x02000860 RID: 2144
 public enum SimpleRPCType : byte
 {
-	// Token: 0x04003290 RID: 12944
+	// Token: 0x040032A2 RID: 12962
 	OnActivateItem,
-	// Token: 0x04003291 RID: 12945
+	// Token: 0x040032A3 RID: 12963
 	OnResetItem
 }

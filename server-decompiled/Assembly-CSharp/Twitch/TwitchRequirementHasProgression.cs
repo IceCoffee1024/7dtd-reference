@@ -3,17 +3,17 @@ using UnityEngine.Scripting;
 
 namespace Twitch
 {
-	// Token: 0x020018B8 RID: 6328
+	// Token: 0x020018C8 RID: 6344
 	[Preserve]
 	public class TwitchRequirementHasProgression : BaseTwitchOperationRequirement
 	{
-		// Token: 0x0600C307 RID: 49927 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600C36D RID: 50029 RVA: 0x000027FC File Offset: 0x000009FC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void OnInit()
 		{
 		}
 
-		// Token: 0x0600C308 RID: 49928 RVA: 0x0047C708 File Offset: 0x0047A908
+		// Token: 0x0600C36E RID: 50030 RVA: 0x0047F818 File Offset: 0x0047DA18
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override object LeftSide(Entity entity)
 		{
@@ -25,14 +25,14 @@ namespace Twitch
 			return 0;
 		}
 
-		// Token: 0x0600C309 RID: 49929 RVA: 0x0047C742 File Offset: 0x0047A942
+		// Token: 0x0600C36F RID: 50031 RVA: 0x0047F852 File Offset: 0x0047DA52
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override object RightSide(Entity entity)
 		{
 			return this.Level;
 		}
 
-		// Token: 0x0600C30A RID: 49930 RVA: 0x0047C74F File Offset: 0x0047A94F
+		// Token: 0x0600C370 RID: 50032 RVA: 0x0047F85F File Offset: 0x0047DA5F
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool CheckPerk(EntityPlayer player, string buffName)
 		{
@@ -43,7 +43,7 @@ namespace Twitch
 			return this.Invert;
 		}
 
-		// Token: 0x0600C30B RID: 49931 RVA: 0x0047C77B File Offset: 0x0047A97B
+		// Token: 0x0600C371 RID: 50033 RVA: 0x0047F88B File Offset: 0x0047DA8B
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -51,19 +51,19 @@ namespace Twitch
 			properties.ParseInt(TwitchRequirementHasProgression.PropLevel, ref this.Level);
 		}
 
-		// Token: 0x040092EF RID: 37615
+		// Token: 0x04009353 RID: 37715
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string SkillName = "";
 
-		// Token: 0x040092F0 RID: 37616
+		// Token: 0x04009354 RID: 37716
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public int Level = 1;
 
-		// Token: 0x040092F1 RID: 37617
+		// Token: 0x04009355 RID: 37717
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropSkillName = "skill_name";
 
-		// Token: 0x040092F2 RID: 37618
+		// Token: 0x04009356 RID: 37718
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropLevel = "level";
 	}

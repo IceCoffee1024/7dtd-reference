@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Token: 0x02001607 RID: 5639
+// Token: 0x0200160C RID: 5644
 [Serializable]
 public class vp_Respawner : MonoBehaviour
 {
-	// Token: 0x17001479 RID: 5241
-	// (get) Token: 0x0600AF92 RID: 44946 RVA: 0x004179B6 File Offset: 0x00415BB6
+	// Token: 0x1700147F RID: 5247
+	// (get) Token: 0x0600AFCB RID: 45003 RVA: 0x0041A196 File Offset: 0x00418396
 	public static Dictionary<Collider, vp_Respawner> RespawnersByCollider
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -22,7 +22,7 @@ public class vp_Respawner : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AF93 RID: 44947 RVA: 0x004179D0 File Offset: 0x00415BD0
+	// Token: 0x0600AFCC RID: 45004 RVA: 0x0041A1B0 File Offset: 0x004183B0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Awake()
 	{
@@ -42,21 +42,21 @@ public class vp_Respawner : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AF94 RID: 44948 RVA: 0x00417A67 File Offset: 0x00415C67
+	// Token: 0x0600AFCD RID: 45005 RVA: 0x0041A247 File Offset: 0x00418447
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnEnable()
 	{
 		SceneManager.sceneLoaded += this.NotifyLevelWasLoaded;
 	}
 
-	// Token: 0x0600AF95 RID: 44949 RVA: 0x00417A7A File Offset: 0x00415C7A
+	// Token: 0x0600AFCE RID: 45006 RVA: 0x0041A25A File Offset: 0x0041845A
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnDisable()
 	{
 		SceneManager.sceneLoaded -= this.NotifyLevelWasLoaded;
 	}
 
-	// Token: 0x0600AF96 RID: 44950 RVA: 0x00417A90 File Offset: 0x00415C90
+	// Token: 0x0600AFCF RID: 45007 RVA: 0x0041A270 File Offset: 0x00418470
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void SpawnFX()
 	{
@@ -81,14 +81,14 @@ public class vp_Respawner : MonoBehaviour
 		this.m_IsInitialSpawnOnAwake = false;
 	}
 
-	// Token: 0x0600AF97 RID: 44951 RVA: 0x00417B2B File Offset: 0x00415D2B
+	// Token: 0x0600AFD0 RID: 45008 RVA: 0x0041A30B File Offset: 0x0041850B
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Die()
 	{
 		vp_Timer.In(global::UnityEngine.Random.Range(this.MinRespawnTime, this.MaxRespawnTime), new vp_Timer.Callback(this.PickSpawnPoint), this.m_RespawnTimer);
 	}
 
-	// Token: 0x0600AF98 RID: 44952 RVA: 0x00417B58 File Offset: 0x00415D58
+	// Token: 0x0600AFD1 RID: 45009 RVA: 0x0041A338 File Offset: 0x00418538
 	public virtual void PickSpawnPoint()
 	{
 		if (this == null)
@@ -151,7 +151,7 @@ public class vp_Respawner : MonoBehaviour
 		this.Respawn();
 	}
 
-	// Token: 0x0600AF99 RID: 44953 RVA: 0x00417D16 File Offset: 0x00415F16
+	// Token: 0x0600AFD2 RID: 45010 RVA: 0x0041A4F6 File Offset: 0x004186F6
 	public virtual void PickSpawnPoint(Vector3 position, Quaternion rotation)
 	{
 		this.Placement.Position = position;
@@ -159,7 +159,7 @@ public class vp_Respawner : MonoBehaviour
 		this.Respawn();
 	}
 
-	// Token: 0x0600AF9A RID: 44954 RVA: 0x00417D38 File Offset: 0x00415F38
+	// Token: 0x0600AFD3 RID: 45011 RVA: 0x0041A518 File Offset: 0x00418718
 	public virtual void Respawn()
 	{
 		this.LastRespawnTime = Time.time;
@@ -174,7 +174,7 @@ public class vp_Respawner : MonoBehaviour
 		this.Placement.Rotation = this.m_InitialRotation;
 	}
 
-	// Token: 0x0600AF9B RID: 44955 RVA: 0x00417DB4 File Offset: 0x00415FB4
+	// Token: 0x0600AFD4 RID: 45012 RVA: 0x0041A594 File Offset: 0x00418794
 	public virtual void Reset()
 	{
 		if (!Application.isPlaying)
@@ -189,7 +189,7 @@ public class vp_Respawner : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AF9C RID: 44956 RVA: 0x00417E1A File Offset: 0x0041601A
+	// Token: 0x0600AFD5 RID: 45013 RVA: 0x0041A5FA File Offset: 0x004187FA
 	public static vp_Respawner GetRespawnerOfCollider(Collider col)
 	{
 		if (!vp_Respawner.RespawnersByCollider.TryGetValue(col, out vp_Respawner.m_GetRespawnerOfColliderResult))
@@ -200,103 +200,103 @@ public class vp_Respawner : MonoBehaviour
 		return vp_Respawner.m_GetRespawnerOfColliderResult;
 	}
 
-	// Token: 0x0600AF9D RID: 44957 RVA: 0x00417E58 File Offset: 0x00416058
+	// Token: 0x0600AFD6 RID: 45014 RVA: 0x0041A638 File Offset: 0x00418838
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void NotifyLevelWasLoaded(Scene scene, LoadSceneMode mode)
 	{
 		vp_Respawner.RespawnersByCollider.Clear();
 	}
 
-	// Token: 0x040082E0 RID: 33504
+	// Token: 0x04008304 RID: 33540
 	public vp_Respawner.SpawnMode m_SpawnMode;
 
-	// Token: 0x040082E1 RID: 33505
+	// Token: 0x04008305 RID: 33541
 	public string SpawnPointTag = "";
 
-	// Token: 0x040082E2 RID: 33506
+	// Token: 0x04008306 RID: 33542
 	public vp_Respawner.ObstructionSolver m_ObstructionSolver;
 
-	// Token: 0x040082E3 RID: 33507
+	// Token: 0x04008307 RID: 33543
 	public float ObstructionRadius = 1f;
 
-	// Token: 0x040082E4 RID: 33508
+	// Token: 0x04008308 RID: 33544
 	public float MinRespawnTime = 3f;
 
-	// Token: 0x040082E5 RID: 33509
+	// Token: 0x04008309 RID: 33545
 	public float MaxRespawnTime = 3f;
 
-	// Token: 0x040082E6 RID: 33510
+	// Token: 0x0400830A RID: 33546
 	public float LastRespawnTime;
 
-	// Token: 0x040082E7 RID: 33511
+	// Token: 0x0400830B RID: 33547
 	public bool SpawnOnAwake;
 
-	// Token: 0x040082E8 RID: 33512
+	// Token: 0x0400830C RID: 33548
 	public AudioClip SpawnSound;
 
-	// Token: 0x040082E9 RID: 33513
+	// Token: 0x0400830D RID: 33549
 	public GameObject[] SpawnFXPrefabs;
 
-	// Token: 0x040082EA RID: 33514
+	// Token: 0x0400830E RID: 33550
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Vector3 m_InitialPosition = Vector3.zero;
 
-	// Token: 0x040082EB RID: 33515
+	// Token: 0x0400830F RID: 33551
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Quaternion m_InitialRotation;
 
-	// Token: 0x040082EC RID: 33516
+	// Token: 0x04008310 RID: 33552
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_Placement Placement = new vp_Placement();
 
-	// Token: 0x040082ED RID: 33517
+	// Token: 0x04008311 RID: 33553
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public Transform m_Transform;
 
-	// Token: 0x040082EE RID: 33518
+	// Token: 0x04008312 RID: 33554
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public AudioSource m_Audio;
 
-	// Token: 0x040082EF RID: 33519
+	// Token: 0x04008313 RID: 33555
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public bool m_IsInitialSpawnOnAwake;
 
-	// Token: 0x040082F0 RID: 33520
+	// Token: 0x04008314 RID: 33556
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public vp_Timer.Handle m_RespawnTimer = new vp_Timer.Handle();
 
-	// Token: 0x040082F1 RID: 33521
+	// Token: 0x04008315 RID: 33557
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public static Dictionary<Collider, vp_Respawner> m_RespawnersByCollider;
 
-	// Token: 0x040082F2 RID: 33522
+	// Token: 0x04008316 RID: 33558
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public static vp_Respawner m_GetRespawnerOfColliderResult;
 
-	// Token: 0x02001608 RID: 5640
+	// Token: 0x0200160D RID: 5645
 	public enum SpawnMode
 	{
-		// Token: 0x040082F4 RID: 33524
+		// Token: 0x04008318 RID: 33560
 		SamePosition,
-		// Token: 0x040082F5 RID: 33525
+		// Token: 0x04008319 RID: 33561
 		SpawnPoint
 	}
 
-	// Token: 0x02001609 RID: 5641
+	// Token: 0x0200160E RID: 5646
 	public enum ObstructionSolver
 	{
-		// Token: 0x040082F7 RID: 33527
+		// Token: 0x0400831B RID: 33563
 		Wait,
-		// Token: 0x040082F8 RID: 33528
+		// Token: 0x0400831C RID: 33564
 		AdjustPlacement
 	}
 }

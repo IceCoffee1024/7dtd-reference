@@ -2,19 +2,19 @@
 using System.IO;
 using System.Runtime.CompilerServices;
 
-// Token: 0x02000C29 RID: 3113
+// Token: 0x02000C2A RID: 3114
 public class WorldState
 {
-	// Token: 0x170009C9 RID: 2505
-	// (get) Token: 0x06005E64 RID: 24164 RVA: 0x0024E1C6 File Offset: 0x0024C3C6
-	// (set) Token: 0x06005E65 RID: 24165 RVA: 0x0024E1CE File Offset: 0x0024C3CE
+	// Token: 0x170009CA RID: 2506
+	// (get) Token: 0x06005E85 RID: 24197 RVA: 0x0024F546 File Offset: 0x0024D746
+	// (set) Token: 0x06005E86 RID: 24198 RVA: 0x0024F54E File Offset: 0x0024D74E
 	public string Guid
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x06005E66 RID: 24166 RVA: 0x0024E1D7 File Offset: 0x0024C3D7
+	// Token: 0x06005E87 RID: 24199 RVA: 0x0024F557 File Offset: 0x0024D757
 	public WorldState()
 	{
 		this.providerId = EnumChunkProviderId.Disc;
@@ -23,7 +23,7 @@ public class WorldState
 		this.GenerateNewGuid();
 	}
 
-	// Token: 0x06005E67 RID: 24167 RVA: 0x0024E20C File Offset: 0x0024C40C
+	// Token: 0x06005E88 RID: 24200 RVA: 0x0024F58C File Offset: 0x0024D78C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool SaveLoad(string _filename, bool _load, bool _warnOnDifferentVersion, bool _infOnDiferentVersion)
 	{
@@ -73,7 +73,7 @@ public class WorldState
 		return flag2;
 	}
 
-	// Token: 0x06005E68 RID: 24168 RVA: 0x0024E304 File Offset: 0x0024C504
+	// Token: 0x06005E89 RID: 24201 RVA: 0x0024F684 File Offset: 0x0024D884
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool SaveLoad(Stream _stream, bool _load, bool _warnOnDifferentVersion, bool _infOnDiferentVersion)
 	{
@@ -144,8 +144,8 @@ public class WorldState
 					{
 						VersionInformation.EGameReleaseType egameReleaseType = (VersionInformation.EGameReleaseType)binaryReaderOrWriter.ReadWrite(1);
 						int num2 = binaryReaderOrWriter.ReadWrite(3);
-						int num3 = binaryReaderOrWriter.ReadWrite(40);
-						int num4 = binaryReaderOrWriter.ReadWrite(6);
+						int num3 = binaryReaderOrWriter.ReadWrite(50);
+						int num4 = binaryReaderOrWriter.ReadWrite(16);
 						this.gameVersion = new VersionInformation(egameReleaseType, num2, num3, num4);
 					}
 					else
@@ -401,8 +401,7 @@ public class WorldState
 			}
 			catch (Exception ex)
 			{
-				Log.Error("Exception reading world header at pos {0}:", new object[] { _stream.Position });
-				Log.Exception(ex);
+				Log.Exception(ex, string.Format("Exception reading world header at pos {0}:", _stream.Position), "Engine.Terrain", new SdtdErrorCodes?(SdtdErrorCodes.StreamReadError));
 				flag3 = false;
 			}
 			finally
@@ -420,15 +419,15 @@ public class WorldState
 		return flag3;
 	}
 
-	// Token: 0x06005E69 RID: 24169 RVA: 0x0024ECFC File Offset: 0x0024CEFC
+	// Token: 0x06005E8A RID: 24202 RVA: 0x00250080 File Offset: 0x0024E280
 	public bool Load(string _filename, bool _warnOnDifferentVersion = true, bool _infOnDiferentVersion = false, bool _makeExtraBackupOnSuccess = false)
 	{
-		WorldState.<>c__DisplayClass33_0 CS$<>8__locals1;
+		WorldState.<>c__DisplayClass34_0 CS$<>8__locals1;
 		CS$<>8__locals1._makeExtraBackupOnSuccess = _makeExtraBackupOnSuccess;
 		CS$<>8__locals1._filename = _filename;
 		if (this.SaveLoad(CS$<>8__locals1._filename, true, _warnOnDifferentVersion, _infOnDiferentVersion))
 		{
-			WorldState.<Load>g__DoExtraBackup|33_0(CS$<>8__locals1._filename, ref CS$<>8__locals1);
+			WorldState.<Load>g__DoExtraBackup|34_0(CS$<>8__locals1._filename, ref CS$<>8__locals1);
 			return true;
 		}
 		Log.Warning("Failed loading world header file: " + CS$<>8__locals1._filename);
@@ -439,7 +438,7 @@ public class WorldState
 			Log.Out("Trying backup header: " + text);
 			if (this.SaveLoad(text, true, _warnOnDifferentVersion, _infOnDiferentVersion))
 			{
-				WorldState.<Load>g__DoExtraBackup|33_0(text, ref CS$<>8__locals1);
+				WorldState.<Load>g__DoExtraBackup|34_0(text, ref CS$<>8__locals1);
 				return true;
 			}
 			SdFile.Copy(text, text + ".loadFailed", true);
@@ -467,7 +466,7 @@ public class WorldState
 		return false;
 	}
 
-	// Token: 0x06005E6A RID: 24170 RVA: 0x0024EE32 File Offset: 0x0024D032
+	// Token: 0x06005E8B RID: 24203 RVA: 0x002501B6 File Offset: 0x0024E3B6
 	public bool Save(string _filename)
 	{
 		if (SdFile.Exists(_filename) && GameIO.FileSize(_filename) > 0L)
@@ -477,13 +476,13 @@ public class WorldState
 		return this.SaveLoad(_filename, false, false, false);
 	}
 
-	// Token: 0x06005E6B RID: 24171 RVA: 0x0024EE62 File Offset: 0x0024D062
+	// Token: 0x06005E8C RID: 24204 RVA: 0x002501E6 File Offset: 0x0024E3E6
 	public bool Save(Stream _stream)
 	{
 		return this.SaveLoad(_stream, false, false, false);
 	}
 
-	// Token: 0x06005E6C RID: 24172 RVA: 0x0024EE70 File Offset: 0x0024D070
+	// Token: 0x06005E8D RID: 24205 RVA: 0x002501F4 File Offset: 0x0024E3F4
 	public void SetFrom(World _world, EnumChunkProviderId _chunkProviderId)
 	{
 		this.gameVersion = Constants.cVersionInformation;
@@ -556,23 +555,23 @@ public class WorldState
 		}
 	}
 
-	// Token: 0x06005E6D RID: 24173 RVA: 0x0024F124 File Offset: 0x0024D324
+	// Token: 0x06005E8E RID: 24206 RVA: 0x002504A8 File Offset: 0x0024E6A8
 	public void ResetDynamicData()
 	{
 		this.worldTime = 0UL;
 		this.timeInTicks = 0UL;
 	}
 
-	// Token: 0x06005E6E RID: 24174 RVA: 0x0024F136 File Offset: 0x0024D336
+	// Token: 0x06005E8F RID: 24207 RVA: 0x002504BA File Offset: 0x0024E6BA
 	public void GenerateNewGuid()
 	{
 		this.Guid = Utils.GenerateGuid();
 	}
 
-	// Token: 0x06005E70 RID: 24176 RVA: 0x0024F14C File Offset: 0x0024D34C
+	// Token: 0x06005E91 RID: 24209 RVA: 0x002504D0 File Offset: 0x0024E6D0
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
-	public static void <Load>g__DoExtraBackup|33_0(string sourceFilename, ref WorldState.<>c__DisplayClass33_0 A_1)
+	public static void <Load>g__DoExtraBackup|34_0(string sourceFilename, ref WorldState.<>c__DisplayClass34_0 A_1)
 	{
 		if (!A_1._makeExtraBackupOnSuccess)
 		{
@@ -589,89 +588,92 @@ public class WorldState
 		}
 	}
 
-	// Token: 0x04004960 RID: 18784
+	// Token: 0x04004972 RID: 18802
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static int CurrentSaveVersion = 23;
 
-	// Token: 0x04004961 RID: 18785
+	// Token: 0x04004973 RID: 18803
 	[PublicizedFrom(EAccessModifier.Private)]
 	public uint version;
 
-	// Token: 0x04004962 RID: 18786
+	// Token: 0x04004974 RID: 18804
 	public string gameVersionString = "";
 
-	// Token: 0x04004963 RID: 18787
+	// Token: 0x04004975 RID: 18805
 	public VersionInformation gameVersion;
 
-	// Token: 0x04004964 RID: 18788
+	// Token: 0x04004976 RID: 18806
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float waterLevel;
 
-	// Token: 0x04004965 RID: 18789
+	// Token: 0x04004977 RID: 18807
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int chunkSizeX;
 
-	// Token: 0x04004966 RID: 18790
+	// Token: 0x04004978 RID: 18808
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int chunkSizeY;
 
-	// Token: 0x04004967 RID: 18791
+	// Token: 0x04004979 RID: 18809
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int chunkSizeZ;
 
-	// Token: 0x04004968 RID: 18792
+	// Token: 0x0400497A RID: 18810
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int chunkCount;
 
-	// Token: 0x04004969 RID: 18793
+	// Token: 0x0400497B RID: 18811
 	public MemoryStream dynamicSpawnerState;
 
-	// Token: 0x0400496A RID: 18794
+	// Token: 0x0400497C RID: 18812
 	public MemoryStream aiDirectorState;
 
-	// Token: 0x0400496B RID: 18795
+	// Token: 0x0400497D RID: 18813
 	public int activeGameMode;
 
-	// Token: 0x0400496C RID: 18796
+	// Token: 0x0400497E RID: 18814
 	public EnumChunkProviderId providerId;
 
-	// Token: 0x0400496D RID: 18797
+	// Token: 0x0400497F RID: 18815
 	public int seed;
 
-	// Token: 0x0400496E RID: 18798
+	// Token: 0x04004980 RID: 18816
 	public ulong worldTime;
 
-	// Token: 0x0400496F RID: 18799
+	// Token: 0x04004981 RID: 18817
+	public bool firstTimeStart;
+
+	// Token: 0x04004982 RID: 18818
 	public ulong timeInTicks;
 
-	// Token: 0x04004970 RID: 18800
+	// Token: 0x04004983 RID: 18819
 	public int nextEntityID;
 
-	// Token: 0x04004971 RID: 18801
+	// Token: 0x04004984 RID: 18820
 	public long saveDataLimit;
 
-	// Token: 0x04004972 RID: 18802
+	// Token: 0x04004985 RID: 18821
 	[PublicizedFrom(EAccessModifier.Private)]
 	public SpawnPointList playerSpawnPoints;
 
-	// Token: 0x04004973 RID: 18803
+	// Token: 0x04004986 RID: 18822
 	public int sleeperVolumesSaveVersion;
 
-	// Token: 0x04004974 RID: 18804
+	// Token: 0x04004987 RID: 18823
 	public MemoryStream sleeperVolumeState;
 
-	// Token: 0x04004975 RID: 18805
+	// Token: 0x04004988 RID: 18824
 	public int triggerVolumesSaveVersion;
 
-	// Token: 0x04004976 RID: 18806
+	// Token: 0x04004989 RID: 18825
 	public MemoryStream triggerVolumeState;
 
-	// Token: 0x04004977 RID: 18807
+	// Token: 0x0400498A RID: 18826
 	public int wallVolumesSaveVersion;
 
-	// Token: 0x04004978 RID: 18808
+	// Token: 0x0400498B RID: 18827
 	public MemoryStream wallVolumeState;
 
-	// Token: 0x04004979 RID: 18809
+	// Token: 0x0400498C RID: 18828
 	public MemoryStream weatherManagerState;
 }

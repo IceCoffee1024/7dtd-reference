@@ -4,12 +4,12 @@ using System.Globalization;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020009AF RID: 2479
+// Token: 0x020009B0 RID: 2480
 [Preserve]
 public class ObjectivePOIStayWithin : BaseObjective
 {
-	// Token: 0x170007D0 RID: 2000
-	// (get) Token: 0x06004864 RID: 18532 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x170007CF RID: 1999
+	// (get) Token: 0x06004883 RID: 18563 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override BaseObjective.ObjectiveValueTypes ObjectiveValueType
 	{
 		get
@@ -18,8 +18,8 @@ public class ObjectivePOIStayWithin : BaseObjective
 		}
 	}
 
-	// Token: 0x170007D1 RID: 2001
-	// (get) Token: 0x06004865 RID: 18533 RVA: 0x001C27D4 File Offset: 0x001C09D4
+	// Token: 0x170007D0 RID: 2000
+	// (get) Token: 0x06004884 RID: 18564 RVA: 0x001C31BC File Offset: 0x001C13BC
 	public override bool UpdateUI
 	{
 		get
@@ -28,8 +28,8 @@ public class ObjectivePOIStayWithin : BaseObjective
 		}
 	}
 
-	// Token: 0x170007D2 RID: 2002
-	// (get) Token: 0x06004866 RID: 18534 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170007D1 RID: 2001
+	// (get) Token: 0x06004885 RID: 18565 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool useUpdateLoop
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -39,8 +39,8 @@ public class ObjectivePOIStayWithin : BaseObjective
 		}
 	}
 
-	// Token: 0x170007D3 RID: 2003
-	// (get) Token: 0x06004867 RID: 18535 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x170007D2 RID: 2002
+	// (get) Token: 0x06004886 RID: 18566 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool ShowInQuestLog
 	{
 		get
@@ -49,25 +49,25 @@ public class ObjectivePOIStayWithin : BaseObjective
 		}
 	}
 
-	// Token: 0x06004868 RID: 18536 RVA: 0x001C6FF5 File Offset: 0x001C51F5
+	// Token: 0x06004887 RID: 18567 RVA: 0x001C7A1D File Offset: 0x001C5C1D
 	public override void SetupObjective()
 	{
 		this.keyword = Localization.Get("ObjectiveStayWithin_keyword", false, null);
 	}
 
-	// Token: 0x06004869 RID: 18537 RVA: 0x001C7009 File Offset: 0x001C5209
+	// Token: 0x06004888 RID: 18568 RVA: 0x001C7A31 File Offset: 0x001C5C31
 	public override void SetupDisplay()
 	{
 		base.Description = string.Format("{0}", this.keyword);
 	}
 
-	// Token: 0x0600486A RID: 18538 RVA: 0x001C7021 File Offset: 0x001C5221
+	// Token: 0x06004889 RID: 18569 RVA: 0x001C7A49 File Offset: 0x001C5C49
 	public override void AddHooks()
 	{
 		QuestEventManager.Current.AddObjectiveToBeUpdated(this);
 	}
 
-	// Token: 0x0600486B RID: 18539 RVA: 0x001C7030 File Offset: 0x001C5230
+	// Token: 0x0600488A RID: 18570 RVA: 0x001C7A58 File Offset: 0x001C5C58
 	public override void RemoveHooks()
 	{
 		QuestEventManager.Current.RemoveObjectiveToBeUpdated(this);
@@ -81,7 +81,7 @@ public class ObjectivePOIStayWithin : BaseObjective
 		}
 	}
 
-	// Token: 0x0600486C RID: 18540 RVA: 0x001C7089 File Offset: 0x001C5289
+	// Token: 0x0600488B RID: 18571 RVA: 0x001C7AB1 File Offset: 0x001C5CB1
 	public override void Refresh()
 	{
 		this.SetupDisplay();
@@ -92,17 +92,17 @@ public class ObjectivePOIStayWithin : BaseObjective
 		base.Complete = base.OwnerQuest.CurrentState != Quest.QuestState.Failed;
 	}
 
-	// Token: 0x0600486D RID: 18541 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600488C RID: 18572 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void Read(PooledBinaryReader _br)
 	{
 	}
 
-	// Token: 0x0600486E RID: 18542 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600488D RID: 18573 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void Write(PooledBinaryWriter _bw)
 	{
 	}
 
-	// Token: 0x0600486F RID: 18543 RVA: 0x001C70C0 File Offset: 0x001C52C0
+	// Token: 0x0600488E RID: 18574 RVA: 0x001C7AE8 File Offset: 0x001C5CE8
 	public override BaseObjective Clone()
 	{
 		ObjectivePOIStayWithin objectivePOIStayWithin = new ObjectivePOIStayWithin();
@@ -110,7 +110,7 @@ public class ObjectivePOIStayWithin : BaseObjective
 		return objectivePOIStayWithin;
 	}
 
-	// Token: 0x06004870 RID: 18544 RVA: 0x001C70DB File Offset: 0x001C52DB
+	// Token: 0x0600488F RID: 18575 RVA: 0x001C7B03 File Offset: 0x001C5D03
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void CopyValues(BaseObjective objective)
 	{
@@ -121,7 +121,7 @@ public class ObjectivePOIStayWithin : BaseObjective
 		objectivePOIStayWithin.offset = this.offset;
 	}
 
-	// Token: 0x06004871 RID: 18545 RVA: 0x001C710D File Offset: 0x001C530D
+	// Token: 0x06004890 RID: 18576 RVA: 0x001C7B35 File Offset: 0x001C5D35
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public GameObject CreateBoundsViewer()
 	{
@@ -134,7 +134,7 @@ public class ObjectivePOIStayWithin : BaseObjective
 		return gameObject;
 	}
 
-	// Token: 0x06004872 RID: 18546 RVA: 0x001C7144 File Offset: 0x001C5344
+	// Token: 0x06004891 RID: 18577 RVA: 0x001C7B6C File Offset: 0x001C5D6C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 GetPosition()
 	{
@@ -164,14 +164,14 @@ public class ObjectivePOIStayWithin : BaseObjective
 		return Vector3.zero;
 	}
 
-	// Token: 0x06004873 RID: 18547 RVA: 0x001C7324 File Offset: 0x001C5524
+	// Token: 0x06004892 RID: 18578 RVA: 0x001C7D4C File Offset: 0x001C5F4C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void UpdateState_NeedSetup()
 	{
 		this.GetPosition() != Vector3.zero;
 	}
 
-	// Token: 0x06004874 RID: 18548 RVA: 0x001C7338 File Offset: 0x001C5538
+	// Token: 0x06004893 RID: 18579 RVA: 0x001C7D60 File Offset: 0x001C5F60
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void UpdateState_Update()
 	{
@@ -198,7 +198,7 @@ public class ObjectivePOIStayWithin : BaseObjective
 		base.ObjectiveState = BaseObjective.ObjectiveStates.Warning;
 	}
 
-	// Token: 0x06004875 RID: 18549 RVA: 0x001C73CB File Offset: 0x001C55CB
+	// Token: 0x06004894 RID: 18580 RVA: 0x001C7DF3 File Offset: 0x001C5FF3
 	public override void ParseProperties(DynamicProperties properties)
 	{
 		base.ParseProperties(properties);
@@ -208,7 +208,7 @@ public class ObjectivePOIStayWithin : BaseObjective
 		}
 	}
 
-	// Token: 0x06004876 RID: 18550 RVA: 0x001C7405 File Offset: 0x001C5605
+	// Token: 0x06004895 RID: 18581 RVA: 0x001C7E2D File Offset: 0x001C602D
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void InternalToParametersDictionary(ref Dictionary<string, object> parameters)
 	{
@@ -216,34 +216,34 @@ public class ObjectivePOIStayWithin : BaseObjective
 		parameters.Add("radius", this.offset);
 	}
 
-	// Token: 0x040039E6 RID: 14822
+	// Token: 0x040039F8 RID: 14840
 	public static string PropRadius = "radius";
 
-	// Token: 0x040039E7 RID: 14823
+	// Token: 0x040039F9 RID: 14841
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 position;
 
-	// Token: 0x040039E8 RID: 14824
+	// Token: 0x040039FA RID: 14842
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool positionSet;
 
-	// Token: 0x040039E9 RID: 14825
+	// Token: 0x040039FB RID: 14843
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Rect outerRect;
 
-	// Token: 0x040039EA RID: 14826
+	// Token: 0x040039FC RID: 14844
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Rect innerRect;
 
-	// Token: 0x040039EB RID: 14827
+	// Token: 0x040039FD RID: 14845
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float offset;
 
-	// Token: 0x040039EC RID: 14828
+	// Token: 0x040039FE RID: 14846
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameObject prefabBounds;
 
-	// Token: 0x040039ED RID: 14829
+	// Token: 0x040039FF RID: 14847
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameObject goBounds;
 }

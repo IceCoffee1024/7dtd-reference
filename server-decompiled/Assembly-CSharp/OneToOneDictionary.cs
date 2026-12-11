@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
-// Token: 0x02001496 RID: 5270
+// Token: 0x0200149B RID: 5275
 public class OneToOneDictionary<TKey, TValue>
 {
-	// Token: 0x17001398 RID: 5016
-	// (get) Token: 0x0600A4CA RID: 42186 RVA: 0x003D8D87 File Offset: 0x003D6F87
+	// Token: 0x1700139E RID: 5022
+	// (get) Token: 0x0600A503 RID: 42243 RVA: 0x003DB413 File Offset: 0x003D9613
 	public int Count
 	{
 		get
@@ -15,7 +15,7 @@ public class OneToOneDictionary<TKey, TValue>
 		}
 	}
 
-	// Token: 0x0600A4CB RID: 42187 RVA: 0x003D8D94 File Offset: 0x003D6F94
+	// Token: 0x0600A504 RID: 42244 RVA: 0x003DB420 File Offset: 0x003D9620
 	public void Add(TKey key, TValue value)
 	{
 		OneToOneDictionary<TKey, TValue>.Entry<TKey> entry = new OneToOneDictionary<TKey, TValue>.Entry<TKey>(key);
@@ -32,7 +32,7 @@ public class OneToOneDictionary<TKey, TValue>
 		this._reverse[entry2] = entry;
 	}
 
-	// Token: 0x0600A4CC RID: 42188 RVA: 0x003D8E14 File Offset: 0x003D7014
+	// Token: 0x0600A505 RID: 42245 RVA: 0x003DB4A0 File Offset: 0x003D96A0
 	public bool RemoveByKey(TKey key)
 	{
 		OneToOneDictionary<TKey, TValue>.Entry<TKey> entry = new OneToOneDictionary<TKey, TValue>.Entry<TKey>(key);
@@ -45,7 +45,7 @@ public class OneToOneDictionary<TKey, TValue>
 		return false;
 	}
 
-	// Token: 0x0600A4CD RID: 42189 RVA: 0x003D8E48 File Offset: 0x003D7048
+	// Token: 0x0600A506 RID: 42246 RVA: 0x003DB4D4 File Offset: 0x003D96D4
 	public bool RemoveByValue(TValue value)
 	{
 		OneToOneDictionary<TKey, TValue>.Entry<TValue> entry = new OneToOneDictionary<TKey, TValue>.Entry<TValue>(value);
@@ -58,7 +58,7 @@ public class OneToOneDictionary<TKey, TValue>
 		return false;
 	}
 
-	// Token: 0x0600A4CE RID: 42190 RVA: 0x003D8E7C File Offset: 0x003D707C
+	// Token: 0x0600A507 RID: 42247 RVA: 0x003DB508 File Offset: 0x003D9708
 	public bool TryGetByKey(TKey key, out TValue value)
 	{
 		OneToOneDictionary<TKey, TValue>.Entry<TKey> entry = new OneToOneDictionary<TKey, TValue>.Entry<TKey>(key);
@@ -72,7 +72,7 @@ public class OneToOneDictionary<TKey, TValue>
 		return false;
 	}
 
-	// Token: 0x0600A4CF RID: 42191 RVA: 0x003D8EB8 File Offset: 0x003D70B8
+	// Token: 0x0600A508 RID: 42248 RVA: 0x003DB544 File Offset: 0x003D9744
 	public bool TryGetByValue(TValue value, out TKey key)
 	{
 		OneToOneDictionary<TKey, TValue>.Entry<TValue> entry = new OneToOneDictionary<TKey, TValue>.Entry<TValue>(value);
@@ -86,39 +86,39 @@ public class OneToOneDictionary<TKey, TValue>
 		return false;
 	}
 
-	// Token: 0x0600A4D0 RID: 42192 RVA: 0x003D8EF2 File Offset: 0x003D70F2
+	// Token: 0x0600A509 RID: 42249 RVA: 0x003DB57E File Offset: 0x003D977E
 	public TValue GetByKey(TKey key)
 	{
 		return this._forward[new OneToOneDictionary<TKey, TValue>.Entry<TKey>(key)].Value;
 	}
 
-	// Token: 0x0600A4D1 RID: 42193 RVA: 0x003D8F0A File Offset: 0x003D710A
+	// Token: 0x0600A50A RID: 42250 RVA: 0x003DB596 File Offset: 0x003D9796
 	public TKey GetByValue(TValue value)
 	{
 		return this._reverse[new OneToOneDictionary<TKey, TValue>.Entry<TValue>(value)].Value;
 	}
 
-	// Token: 0x0600A4D2 RID: 42194 RVA: 0x003D8F22 File Offset: 0x003D7122
+	// Token: 0x0600A50B RID: 42251 RVA: 0x003DB5AE File Offset: 0x003D97AE
 	public bool ContainsKey(TKey key)
 	{
 		return this._forward.ContainsKey(new OneToOneDictionary<TKey, TValue>.Entry<TKey>(key));
 	}
 
-	// Token: 0x0600A4D3 RID: 42195 RVA: 0x003D8F35 File Offset: 0x003D7135
+	// Token: 0x0600A50C RID: 42252 RVA: 0x003DB5C1 File Offset: 0x003D97C1
 	public bool ContainsValue(TValue value)
 	{
 		return this._reverse.ContainsKey(new OneToOneDictionary<TKey, TValue>.Entry<TValue>(value));
 	}
 
-	// Token: 0x0600A4D4 RID: 42196 RVA: 0x003D8F48 File Offset: 0x003D7148
+	// Token: 0x0600A50D RID: 42253 RVA: 0x003DB5D4 File Offset: 0x003D97D4
 	public void Clear()
 	{
 		this._forward.Clear();
 		this._reverse.Clear();
 	}
 
-	// Token: 0x17001399 RID: 5017
-	// (get) Token: 0x0600A4D5 RID: 42197 RVA: 0x003D8F60 File Offset: 0x003D7160
+	// Token: 0x1700139F RID: 5023
+	// (get) Token: 0x0600A50E RID: 42254 RVA: 0x003DB5EC File Offset: 0x003D97EC
 	public IEnumerable<TKey> Keys
 	{
 		get
@@ -133,8 +133,8 @@ public class OneToOneDictionary<TKey, TValue>
 		}
 	}
 
-	// Token: 0x1700139A RID: 5018
-	// (get) Token: 0x0600A4D6 RID: 42198 RVA: 0x003D8F70 File Offset: 0x003D7170
+	// Token: 0x170013A0 RID: 5024
+	// (get) Token: 0x0600A50F RID: 42255 RVA: 0x003DB5FC File Offset: 0x003D97FC
 	public IEnumerable<TValue> Values
 	{
 		get
@@ -149,32 +149,32 @@ public class OneToOneDictionary<TKey, TValue>
 		}
 	}
 
-	// Token: 0x04007B58 RID: 31576
+	// Token: 0x04007B7C RID: 31612
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<OneToOneDictionary<TKey, TValue>.Entry<TKey>, OneToOneDictionary<TKey, TValue>.Entry<TValue>> _forward = new Dictionary<OneToOneDictionary<TKey, TValue>.Entry<TKey>, OneToOneDictionary<TKey, TValue>.Entry<TValue>>();
 
-	// Token: 0x04007B59 RID: 31577
+	// Token: 0x04007B7D RID: 31613
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly Dictionary<OneToOneDictionary<TKey, TValue>.Entry<TValue>, OneToOneDictionary<TKey, TValue>.Entry<TKey>> _reverse = new Dictionary<OneToOneDictionary<TKey, TValue>.Entry<TValue>, OneToOneDictionary<TKey, TValue>.Entry<TKey>>();
 
-	// Token: 0x02001497 RID: 5271
+	// Token: 0x0200149C RID: 5276
 	[PublicizedFrom(EAccessModifier.Private)]
 	public sealed class Entry<T>
 	{
-		// Token: 0x0600A4D8 RID: 42200 RVA: 0x003D8F9E File Offset: 0x003D719E
+		// Token: 0x0600A511 RID: 42257 RVA: 0x003DB62A File Offset: 0x003D982A
 		public Entry(T value)
 		{
 			this.Value = value;
 			this.stableHash = (OneToOneDictionary<TKey, TValue>.Entry<T>.s_isRefType ? ((value == null) ? 0 : RuntimeHelpers.GetHashCode(value)) : EqualityComparer<T>.Default.GetHashCode(value));
 		}
 
-		// Token: 0x0600A4D9 RID: 42201 RVA: 0x003D8FDD File Offset: 0x003D71DD
+		// Token: 0x0600A512 RID: 42258 RVA: 0x003DB669 File Offset: 0x003D9869
 		public override int GetHashCode()
 		{
 			return this.stableHash;
 		}
 
-		// Token: 0x0600A4DA RID: 42202 RVA: 0x003D8FE8 File Offset: 0x003D71E8
+		// Token: 0x0600A513 RID: 42259 RVA: 0x003DB674 File Offset: 0x003D9874
 		public override bool Equals(object obj)
 		{
 			OneToOneDictionary<TKey, TValue>.Entry<T> entry = obj as OneToOneDictionary<TKey, TValue>.Entry<T>;
@@ -189,14 +189,14 @@ public class OneToOneDictionary<TKey, TValue>
 			return EqualityComparer<T>.Default.Equals(this.Value, entry.Value);
 		}
 
-		// Token: 0x04007B5A RID: 31578
+		// Token: 0x04007B7E RID: 31614
 		public readonly T Value;
 
-		// Token: 0x04007B5B RID: 31579
+		// Token: 0x04007B7F RID: 31615
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly int stableHash;
 
-		// Token: 0x04007B5C RID: 31580
+		// Token: 0x04007B80 RID: 31616
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static readonly bool s_isRefType = !typeof(T).IsValueType;
 	}

@@ -3,11 +3,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x020019C1 RID: 6593
+	// Token: 0x020019D3 RID: 6611
 	[Preserve]
 	public class ActionAddStartingItems : ActionBaseClientAction
 	{
-		// Token: 0x0600CA68 RID: 51816 RVA: 0x0049D530 File Offset: 0x0049B730
+		// Token: 0x0600CAD8 RID: 51928 RVA: 0x004A0828 File Offset: 0x0049EA28
 		public override void OnClientPerform(Entity target)
 		{
 			EntityPlayerLocal entityPlayerLocal = target as EntityPlayerLocal;
@@ -17,7 +17,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CA69 RID: 51817 RVA: 0x0049D54D File Offset: 0x0049B74D
+		// Token: 0x0600CAD9 RID: 51929 RVA: 0x004A0845 File Offset: 0x0049EA45
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{

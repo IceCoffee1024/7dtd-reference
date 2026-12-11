@@ -1,12 +1,12 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020001D5 RID: 469
+// Token: 0x020001D4 RID: 468
 [Preserve]
 public class NetPackageEntityStatsBuff : NetPackage
 {
-	// Token: 0x1700010D RID: 269
-	// (get) Token: 0x06000E71 RID: 3697 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x1700010C RID: 268
+	// (get) Token: 0x06000E7B RID: 3707 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool ReliableDelivery
 	{
 		get
@@ -15,7 +15,7 @@ public class NetPackageEntityStatsBuff : NetPackage
 		}
 	}
 
-	// Token: 0x06000E72 RID: 3698 RVA: 0x0005F7F8 File Offset: 0x0005D9F8
+	// Token: 0x06000E7C RID: 3708 RVA: 0x0005F78C File Offset: 0x0005D98C
 	public NetPackageEntityStatsBuff Setup(EntityAlive entity, byte[] _data = null)
 	{
 		this.m_entityId = entity.entityId;
@@ -36,14 +36,14 @@ public class NetPackageEntityStatsBuff : NetPackage
 		return this;
 	}
 
-	// Token: 0x06000E73 RID: 3699 RVA: 0x0005F888 File Offset: 0x0005DA88
+	// Token: 0x06000E7D RID: 3709 RVA: 0x0005F81C File Offset: 0x0005DA1C
 	public override void read(PooledBinaryReader _reader)
 	{
 		this.m_entityId = _reader.ReadInt32();
 		this.data = _reader.ReadBytes(_reader.ReadInt32());
 	}
 
-	// Token: 0x06000E74 RID: 3700 RVA: 0x0005F8A8 File Offset: 0x0005DAA8
+	// Token: 0x06000E7E RID: 3710 RVA: 0x0005F83C File Offset: 0x0005DA3C
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -52,7 +52,7 @@ public class NetPackageEntityStatsBuff : NetPackage
 		_writer.Write(this.data);
 	}
 
-	// Token: 0x06000E75 RID: 3701 RVA: 0x0005F8D8 File Offset: 0x0005DAD8
+	// Token: 0x06000E7F RID: 3711 RVA: 0x0005F86C File Offset: 0x0005DA6C
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -82,11 +82,11 @@ public class NetPackageEntityStatsBuff : NetPackage
 		}
 	}
 
-	// Token: 0x04000C51 RID: 3153
+	// Token: 0x04000C55 RID: 3157
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int m_entityId;
 
-	// Token: 0x04000C52 RID: 3154
+	// Token: 0x04000C56 RID: 3158
 	[PublicizedFrom(EAccessModifier.Private)]
 	public byte[] data;
 }

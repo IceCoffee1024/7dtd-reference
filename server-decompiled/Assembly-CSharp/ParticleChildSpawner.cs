@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x02001387 RID: 4999
+// Token: 0x0200138C RID: 5004
 public class ParticleChildSpawner : MonoBehaviour
 {
-	// Token: 0x06009D26 RID: 40230 RVA: 0x003B60DC File Offset: 0x003B42DC
+	// Token: 0x06009D5F RID: 40287 RVA: 0x003B8638 File Offset: 0x003B6838
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Start()
 	{
@@ -58,7 +58,7 @@ public class ParticleChildSpawner : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009D27 RID: 40231 RVA: 0x003B6284 File Offset: 0x003B4484
+	// Token: 0x06009D60 RID: 40288 RVA: 0x003B87E0 File Offset: 0x003B69E0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnDestroy()
 	{
@@ -72,35 +72,35 @@ public class ParticleChildSpawner : MonoBehaviour
 		}
 	}
 
-	// Token: 0x040076A0 RID: 30368
+	// Token: 0x040076C4 RID: 30404
 	[Tooltip("One or more tags separated by commas.\nMatches if any 'Tag' is present")]
 	public string tags;
 
-	// Token: 0x040076A1 RID: 30369
+	// Token: 0x040076C5 RID: 30405
 	[Tooltip("Check to require all 'Tags' to be present to match")]
 	public bool HasAllTags;
 
-	// Token: 0x040076A2 RID: 30370
+	// Token: 0x040076C6 RID: 30406
 	[Tooltip("One or more tags separated by commas.\nFails to match if any 'Not Tag' is present")]
 	public string notTags;
 
-	// Token: 0x040076A3 RID: 30371
+	// Token: 0x040076C7 RID: 30407
 	public ParticleChildSpawner.Data[] particles;
 
-	// Token: 0x02001388 RID: 5000
+	// Token: 0x0200138D RID: 5005
 	[Serializable]
 	public struct Data
 	{
-		// Token: 0x040076A4 RID: 30372
+		// Token: 0x040076C8 RID: 30408
 		public string particleName;
 
-		// Token: 0x040076A5 RID: 30373
+		// Token: 0x040076C9 RID: 30409
 		public string boneName;
 
-		// Token: 0x040076A6 RID: 30374
+		// Token: 0x040076CA RID: 30410
 		public Vector2 mass;
 
-		// Token: 0x040076A7 RID: 30375
+		// Token: 0x040076CB RID: 30411
 		public GameObject spawnedObj;
 	}
 }

@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using Twitch;
 using UnityEngine.Scripting;
 
-// Token: 0x020009C7 RID: 2503
+// Token: 0x020009C8 RID: 2504
 [Preserve]
 public class ObjectiveTwitchVote : BaseObjective
 {
-	// Token: 0x170007F4 RID: 2036
-	// (get) Token: 0x0600495C RID: 18780 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170007F3 RID: 2035
+	// (get) Token: 0x0600497B RID: 18811 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool useUpdateLoop
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -18,8 +18,8 @@ public class ObjectiveTwitchVote : BaseObjective
 		}
 	}
 
-	// Token: 0x170007F5 RID: 2037
-	// (get) Token: 0x0600495D RID: 18781 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x170007F4 RID: 2036
+	// (get) Token: 0x0600497C RID: 18812 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool ShowInQuestLog
 	{
 		get
@@ -28,20 +28,20 @@ public class ObjectiveTwitchVote : BaseObjective
 		}
 	}
 
-	// Token: 0x0600495E RID: 18782 RVA: 0x001C5137 File Offset: 0x001C3337
+	// Token: 0x0600497D RID: 18813 RVA: 0x001C5B5F File Offset: 0x001C3D5F
 	public override void SetupObjective()
 	{
 		this.keyword = Localization.Get("ObjectiveAssemble_keyword", false, null);
 	}
 
-	// Token: 0x0600495F RID: 18783 RVA: 0x001CD56C File Offset: 0x001CB76C
+	// Token: 0x0600497E RID: 18814 RVA: 0x001CDF94 File Offset: 0x001CC194
 	public override void SetupDisplay()
 	{
 		base.Description = "";
 		this.StatusText = "";
 	}
 
-	// Token: 0x06004960 RID: 18784 RVA: 0x001CD584 File Offset: 0x001CB784
+	// Token: 0x0600497F RID: 18815 RVA: 0x001CDFAC File Offset: 0x001CC1AC
 	public override void Update(float updateTime)
 	{
 		TwitchManager twitchManager = TwitchManager.Current;
@@ -72,7 +72,7 @@ public class ObjectiveTwitchVote : BaseObjective
 		}
 	}
 
-	// Token: 0x06004961 RID: 18785 RVA: 0x001CD633 File Offset: 0x001CB833
+	// Token: 0x06004980 RID: 18816 RVA: 0x001CE05B File Offset: 0x001CC25B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void VoteStarted()
 	{
@@ -82,7 +82,7 @@ public class ObjectiveTwitchVote : BaseObjective
 		}
 	}
 
-	// Token: 0x06004962 RID: 18786 RVA: 0x001C527C File Offset: 0x001C347C
+	// Token: 0x06004981 RID: 18817 RVA: 0x001C5CA4 File Offset: 0x001C3EA4
 	public override void Refresh()
 	{
 		if (base.Complete)
@@ -96,7 +96,7 @@ public class ObjectiveTwitchVote : BaseObjective
 		}
 	}
 
-	// Token: 0x06004963 RID: 18787 RVA: 0x001CD660 File Offset: 0x001CB860
+	// Token: 0x06004982 RID: 18818 RVA: 0x001CE088 File Offset: 0x001CC288
 	public override BaseObjective Clone()
 	{
 		ObjectiveTwitchVote objectiveTwitchVote = new ObjectiveTwitchVote();
@@ -105,45 +105,45 @@ public class ObjectiveTwitchVote : BaseObjective
 		return objectiveTwitchVote;
 	}
 
-	// Token: 0x06004964 RID: 18788 RVA: 0x001CD687 File Offset: 0x001CB887
+	// Token: 0x06004983 RID: 18819 RVA: 0x001CE0AF File Offset: 0x001CC2AF
 	public override void ParseProperties(DynamicProperties properties)
 	{
 		base.ParseProperties(properties);
 		properties.ParseString(ObjectiveTwitchVote.PropVoteType, ref this.voteType);
 	}
 
-	// Token: 0x06004965 RID: 18789 RVA: 0x001CD6A1 File Offset: 0x001CB8A1
+	// Token: 0x06004984 RID: 18820 RVA: 0x001CE0C9 File Offset: 0x001CC2C9
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void InternalToParametersDictionary(ref Dictionary<string, object> parameters)
 	{
 		parameters.Add("vote_type", this.voteType);
 	}
 
-	// Token: 0x04003A8C RID: 14988
+	// Token: 0x04003A9E RID: 15006
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string voteType = "";
 
-	// Token: 0x04003A8D RID: 14989
+	// Token: 0x04003A9F RID: 15007
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float timeRemaining = 2f;
 
-	// Token: 0x04003A8E RID: 14990
+	// Token: 0x04003AA0 RID: 15008
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static string PropVoteType = "vote_type";
 
-	// Token: 0x04003A8F RID: 14991
+	// Token: 0x04003AA1 RID: 15009
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public ObjectiveTwitchVote.TwitchVoteStates GameEventState;
 
-	// Token: 0x020009C8 RID: 2504
+	// Token: 0x020009C9 RID: 2505
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public enum TwitchVoteStates
 	{
-		// Token: 0x04003A91 RID: 14993
+		// Token: 0x04003AA3 RID: 15011
 		Start,
-		// Token: 0x04003A92 RID: 14994
+		// Token: 0x04003AA4 RID: 15012
 		Waiting,
-		// Token: 0x04003A93 RID: 14995
+		// Token: 0x04003AA5 RID: 15013
 		Complete
 	}
 }

@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Token: 0x02001377 RID: 4983
+// Token: 0x0200137C RID: 4988
 [ExecuteInEditMode]
 [AddComponentMenu("Image Effects/Rendering/Colorize")]
 public class ImageEffectManager : MonoBehaviour
 {
-	// Token: 0x06009CDB RID: 40155 RVA: 0x003B4144 File Offset: 0x003B2344
+	// Token: 0x06009D14 RID: 40212 RVA: 0x003B66A8 File Offset: 0x003B48A8
 	public int GetNumEffects(string _effectGroupName)
 	{
 		ImageEffectManager.ValidateStaticClassEffects();
@@ -24,7 +24,7 @@ public class ImageEffectManager : MonoBehaviour
 		return 0;
 	}
 
-	// Token: 0x06009CDC RID: 40156 RVA: 0x003B4178 File Offset: 0x003B2378
+	// Token: 0x06009D15 RID: 40213 RVA: 0x003B66DC File Offset: 0x003B48DC
 	public string GetEffectName(string _effectGroupName, int _index)
 	{
 		if (_index <= 0)
@@ -44,7 +44,7 @@ public class ImageEffectManager : MonoBehaviour
 		return "";
 	}
 
-	// Token: 0x06009CDD RID: 40157 RVA: 0x003B41C0 File Offset: 0x003B23C0
+	// Token: 0x06009D16 RID: 40214 RVA: 0x003B6724 File Offset: 0x003B4924
 	public void DisableEffectGroup(string _effectGroupName)
 	{
 		if (this.enabledEffects == null)
@@ -59,7 +59,7 @@ public class ImageEffectManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009CDE RID: 40158 RVA: 0x003B4200 File Offset: 0x003B2400
+	// Token: 0x06009D17 RID: 40215 RVA: 0x003B6764 File Offset: 0x003B4964
 	public bool SetEffect_Slow(string _effectGroupName, string _effectName, float _newIntensity = 1f)
 	{
 		if (!this.ValidateEffects())
@@ -83,7 +83,7 @@ public class ImageEffectManager : MonoBehaviour
 		return true;
 	}
 
-	// Token: 0x06009CDF RID: 40159 RVA: 0x003B425C File Offset: 0x003B245C
+	// Token: 0x06009D18 RID: 40216 RVA: 0x003B67C0 File Offset: 0x003B49C0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool ValidateEffects()
 	{
@@ -103,7 +103,7 @@ public class ImageEffectManager : MonoBehaviour
 		return true;
 	}
 
-	// Token: 0x06009CE0 RID: 40160 RVA: 0x003B4290 File Offset: 0x003B2490
+	// Token: 0x06009D19 RID: 40217 RVA: 0x003B67F4 File Offset: 0x003B49F4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetEffectIntenal(string _effectGroupName, int _index, float _newIntensity = 1f)
 	{
@@ -142,13 +142,13 @@ public class ImageEffectManager : MonoBehaviour
 		base.enabled = this.numEnabledEffects > 0;
 	}
 
-	// Token: 0x06009CE1 RID: 40161 RVA: 0x003B435B File Offset: 0x003B255B
+	// Token: 0x06009D1A RID: 40218 RVA: 0x003B68BF File Offset: 0x003B4ABF
 	public bool SetEffect(string _effectGroupName, float _newIntensity = 1f)
 	{
 		return this.SetEffect(_effectGroupName, 0, _newIntensity);
 	}
 
-	// Token: 0x06009CE2 RID: 40162 RVA: 0x003B4368 File Offset: 0x003B2568
+	// Token: 0x06009D1B RID: 40219 RVA: 0x003B68CC File Offset: 0x003B4ACC
 	public bool SetEffect(string _effectGroupName, string _effectName, float _newIntensity = 1f)
 	{
 		ImageEffectManager.ValidateStaticClassEffects();
@@ -169,7 +169,7 @@ public class ImageEffectManager : MonoBehaviour
 		return false;
 	}
 
-	// Token: 0x06009CE3 RID: 40163 RVA: 0x003B43BF File Offset: 0x003B25BF
+	// Token: 0x06009D1C RID: 40220 RVA: 0x003B6923 File Offset: 0x003B4B23
 	public bool SetEffect(string _effectGroupName, int _index, float _newIntensity = 1f)
 	{
 		if (_index < 0)
@@ -184,7 +184,7 @@ public class ImageEffectManager : MonoBehaviour
 		return true;
 	}
 
-	// Token: 0x06009CE4 RID: 40164 RVA: 0x003B43DB File Offset: 0x003B25DB
+	// Token: 0x06009D1D RID: 40221 RVA: 0x003B693F File Offset: 0x003B4B3F
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void Start()
 	{
@@ -192,7 +192,7 @@ public class ImageEffectManager : MonoBehaviour
 		ImageEffectManager.staticClass == null;
 	}
 
-	// Token: 0x06009CE5 RID: 40165 RVA: 0x003B43F0 File Offset: 0x003B25F0
+	// Token: 0x06009D1E RID: 40222 RVA: 0x003B6954 File Offset: 0x003B4B54
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ValidateStaticClassEffects()
 	{
@@ -226,7 +226,7 @@ public class ImageEffectManager : MonoBehaviour
 		ImageEffectManager.validated = true;
 	}
 
-	// Token: 0x06009CE6 RID: 40166 RVA: 0x003B449C File Offset: 0x003B269C
+	// Token: 0x06009D1F RID: 40223 RVA: 0x003B6A00 File Offset: 0x003B4C00
 	public void SetFloat_Slow(string _effectGroup, string _effectName, string _propertyName, float _value)
 	{
 		ImageEffectManager.ValidateStaticClassEffects();
@@ -244,7 +244,7 @@ public class ImageEffectManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009CE7 RID: 40167 RVA: 0x003B44F4 File Offset: 0x003B26F4
+	// Token: 0x06009D20 RID: 40224 RVA: 0x003B6A58 File Offset: 0x003B4C58
 	public void SetFloat(string _effectGroup, int _effectIndex, string _propertyName, float _value)
 	{
 		ImageEffectManager.ValidateStaticClassEffects();
@@ -259,7 +259,7 @@ public class ImageEffectManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009CE8 RID: 40168 RVA: 0x003B4527 File Offset: 0x003B2727
+	// Token: 0x06009D21 RID: 40225 RVA: 0x003B6A8B File Offset: 0x003B4C8B
 	public void SetFloat(ImageEffectManager.EffectGroup _effectGroup, int _effectIndex, string _propertyName, float _value)
 	{
 		ImageEffectManager.ValidateStaticClassEffects();
@@ -269,7 +269,7 @@ public class ImageEffectManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x06009CE9 RID: 40169 RVA: 0x003B454C File Offset: 0x003B274C
+	// Token: 0x06009D22 RID: 40226 RVA: 0x003B6AB0 File Offset: 0x003B4CB0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnRenderImage(RenderTexture source, RenderTexture destination)
 	{
@@ -360,42 +360,42 @@ public class ImageEffectManager : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0400764E RID: 30286
+	// Token: 0x04007672 RID: 30322
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static GameObject staticGameObject;
 
-	// Token: 0x0400764F RID: 30287
+	// Token: 0x04007673 RID: 30323
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static ImageEffectManager staticClass;
 
-	// Token: 0x04007650 RID: 30288
+	// Token: 0x04007674 RID: 30324
 	public static Dictionary<string, ImageEffectManager.EffectGroup> staticEffectGroups;
 
-	// Token: 0x04007651 RID: 30289
+	// Token: 0x04007675 RID: 30325
 	public ImageEffectManager.EffectGroup[] effectGroups;
 
-	// Token: 0x04007652 RID: 30290
+	// Token: 0x04007676 RID: 30326
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Dictionary<string, Dictionary<int, float>> enabledEffects;
 
-	// Token: 0x04007653 RID: 30291
+	// Token: 0x04007677 RID: 30327
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public int numEnabledEffects;
 
-	// Token: 0x04007654 RID: 30292
+	// Token: 0x04007678 RID: 30328
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public static bool validated;
 
-	// Token: 0x02001378 RID: 4984
+	// Token: 0x0200137D RID: 4989
 	[Serializable]
 	public class Effect
 	{
-		// Token: 0x06009CEB RID: 40171 RVA: 0x003B47DC File Offset: 0x003B29DC
+		// Token: 0x06009D24 RID: 40228 RVA: 0x003B6D40 File Offset: 0x003B4F40
 		public Effect()
 		{
 			this.instantiatedMtrl = null;
@@ -403,7 +403,7 @@ public class ImageEffectManager : MonoBehaviour
 			this.floatPropertyUpdates = new Dictionary<string, float>();
 		}
 
-		// Token: 0x06009CEC RID: 40172 RVA: 0x003B4808 File Offset: 0x003B2A08
+		// Token: 0x06009D25 RID: 40229 RVA: 0x003B6D6C File Offset: 0x003B4F6C
 		public void UpdateMaterial()
 		{
 			if (this.material == null)
@@ -428,7 +428,7 @@ public class ImageEffectManager : MonoBehaviour
 			this.needToCheckMaterial = false;
 		}
 
-		// Token: 0x06009CED RID: 40173 RVA: 0x003B48C8 File Offset: 0x003B2AC8
+		// Token: 0x06009D26 RID: 40230 RVA: 0x003B6E2C File Offset: 0x003B502C
 		public void SetFloat(string _propertyName, float _value)
 		{
 			bool flag = false;
@@ -469,7 +469,7 @@ public class ImageEffectManager : MonoBehaviour
 			}
 		}
 
-		// Token: 0x06009CEE RID: 40174 RVA: 0x003B4990 File Offset: 0x003B2B90
+		// Token: 0x06009D27 RID: 40231 RVA: 0x003B6EF4 File Offset: 0x003B50F4
 		public Material GetMaterial()
 		{
 			if (this.instantiatedMtrl == null)
@@ -479,37 +479,37 @@ public class ImageEffectManager : MonoBehaviour
 			return this.instantiatedMtrl;
 		}
 
-		// Token: 0x04007655 RID: 30293
+		// Token: 0x04007679 RID: 30329
 		public string name;
 
-		// Token: 0x04007656 RID: 30294
+		// Token: 0x0400767A RID: 30330
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public bool needToCheckMaterial = true;
 
-		// Token: 0x04007657 RID: 30295
+		// Token: 0x0400767B RID: 30331
 		public Material material;
 
-		// Token: 0x04007658 RID: 30296
+		// Token: 0x0400767C RID: 30332
 		public Material instantiatedMtrl;
 
-		// Token: 0x04007659 RID: 30297
+		// Token: 0x0400767D RID: 30333
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public GameObject materialHolder;
 
-		// Token: 0x0400765A RID: 30298
+		// Token: 0x0400767E RID: 30334
 		public Dictionary<string, bool> hasProperty;
 
-		// Token: 0x0400765B RID: 30299
+		// Token: 0x0400767F RID: 30335
 		public Dictionary<string, float> floatPropertyUpdates;
 	}
 
-	// Token: 0x02001379 RID: 4985
+	// Token: 0x0200137E RID: 4990
 	[Serializable]
 	public class EffectGroup
 	{
-		// Token: 0x06009CEF RID: 40175 RVA: 0x003B49B7 File Offset: 0x003B2BB7
+		// Token: 0x06009D28 RID: 40232 RVA: 0x003B6F1B File Offset: 0x003B511B
 		public int GetNumEffects()
 		{
 			if (this.effects == null)
@@ -519,7 +519,7 @@ public class ImageEffectManager : MonoBehaviour
 			return this.effects.Length;
 		}
 
-		// Token: 0x06009CF0 RID: 40176 RVA: 0x003B49CB File Offset: 0x003B2BCB
+		// Token: 0x06009D29 RID: 40233 RVA: 0x003B6F2F File Offset: 0x003B512F
 		public string GetEffectName(int _index)
 		{
 			if (this.effects == null)
@@ -537,10 +537,10 @@ public class ImageEffectManager : MonoBehaviour
 			return this.effects[_index].name;
 		}
 
-		// Token: 0x0400765C RID: 30300
+		// Token: 0x04007680 RID: 30336
 		public string name;
 
-		// Token: 0x0400765D RID: 30301
+		// Token: 0x04007681 RID: 30337
 		public ImageEffectManager.Effect[] effects;
 	}
 }

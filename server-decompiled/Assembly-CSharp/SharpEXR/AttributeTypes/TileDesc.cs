@@ -2,10 +2,10 @@
 
 namespace SharpEXR.AttributeTypes
 {
-	// Token: 0x02001732 RID: 5938
+	// Token: 0x02001742 RID: 5954
 	public struct TileDesc
 	{
-		// Token: 0x0600B956 RID: 47446 RVA: 0x00446074 File Offset: 0x00444274
+		// Token: 0x0600B9BC RID: 47548 RVA: 0x004490FC File Offset: 0x004472FC
 		public TileDesc(uint xSize, uint ySize, byte mode)
 		{
 			this.XSize = xSize;
@@ -16,22 +16,22 @@ namespace SharpEXR.AttributeTypes
 			this.LevelMode = (LevelMode)num2;
 		}
 
-		// Token: 0x0600B957 RID: 47447 RVA: 0x004460AC File Offset: 0x004442AC
+		// Token: 0x0600B9BD RID: 47549 RVA: 0x00449134 File Offset: 0x00447334
 		public override string ToString()
 		{
 			return string.Format("{0}: XSize={1}, YSize={2}", base.GetType().Name, this.XSize, this.YSize);
 		}
 
-		// Token: 0x04008A57 RID: 35415
+		// Token: 0x04008AB9 RID: 35513
 		public readonly uint XSize;
 
-		// Token: 0x04008A58 RID: 35416
+		// Token: 0x04008ABA RID: 35514
 		public readonly uint YSize;
 
-		// Token: 0x04008A59 RID: 35417
+		// Token: 0x04008ABB RID: 35515
 		public readonly LevelMode LevelMode;
 
-		// Token: 0x04008A5A RID: 35418
+		// Token: 0x04008ABC RID: 35516
 		public readonly RoundingMode RoundingMode;
 	}
 }

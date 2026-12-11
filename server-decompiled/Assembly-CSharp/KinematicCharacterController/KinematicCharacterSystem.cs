@@ -4,11 +4,11 @@ using UnityEngine;
 
 namespace KinematicCharacterController
 {
-	// Token: 0x02001DBC RID: 7612
+	// Token: 0x02001DE2 RID: 7650
 	[DefaultExecutionOrder(-100)]
 	public class KinematicCharacterSystem : MonoBehaviour
 	{
-		// Token: 0x0600E0A3 RID: 57507 RVA: 0x00501018 File Offset: 0x004FF218
+		// Token: 0x0600E184 RID: 57732 RVA: 0x00505C10 File Offset: 0x00503E10
 		public static void EnsureCreation()
 		{
 			if (KinematicCharacterSystem._instance == null)
@@ -20,13 +20,13 @@ namespace KinematicCharacterController
 			}
 		}
 
-		// Token: 0x0600E0A4 RID: 57508 RVA: 0x0050104D File Offset: 0x004FF24D
+		// Token: 0x0600E185 RID: 57733 RVA: 0x00505C45 File Offset: 0x00503E45
 		public static KinematicCharacterSystem GetInstance()
 		{
 			return KinematicCharacterSystem._instance;
 		}
 
-		// Token: 0x0600E0A5 RID: 57509 RVA: 0x00501054 File Offset: 0x004FF254
+		// Token: 0x0600E186 RID: 57734 RVA: 0x00505C4C File Offset: 0x00503E4C
 		public static void SetCharacterMotorsCapacity(int capacity)
 		{
 			if (capacity < KinematicCharacterSystem.CharacterMotors.Count)
@@ -36,19 +36,19 @@ namespace KinematicCharacterController
 			KinematicCharacterSystem.CharacterMotors.Capacity = capacity;
 		}
 
-		// Token: 0x0600E0A6 RID: 57510 RVA: 0x0050107A File Offset: 0x004FF27A
+		// Token: 0x0600E187 RID: 57735 RVA: 0x00505C72 File Offset: 0x00503E72
 		public static void RegisterCharacterMotor(KinematicCharacterMotor motor)
 		{
 			KinematicCharacterSystem.CharacterMotors.Add(motor);
 		}
 
-		// Token: 0x0600E0A7 RID: 57511 RVA: 0x00501087 File Offset: 0x004FF287
+		// Token: 0x0600E188 RID: 57736 RVA: 0x00505C7F File Offset: 0x00503E7F
 		public static void UnregisterCharacterMotor(KinematicCharacterMotor motor)
 		{
 			KinematicCharacterSystem.CharacterMotors.Remove(motor);
 		}
 
-		// Token: 0x0600E0A8 RID: 57512 RVA: 0x00501095 File Offset: 0x004FF295
+		// Token: 0x0600E189 RID: 57737 RVA: 0x00505C8D File Offset: 0x00503E8D
 		public static void SetPhysicsMoversCapacity(int capacity)
 		{
 			if (capacity < KinematicCharacterSystem.PhysicsMovers.Count)
@@ -58,34 +58,34 @@ namespace KinematicCharacterController
 			KinematicCharacterSystem.PhysicsMovers.Capacity = capacity;
 		}
 
-		// Token: 0x0600E0A9 RID: 57513 RVA: 0x005010BB File Offset: 0x004FF2BB
+		// Token: 0x0600E18A RID: 57738 RVA: 0x00505CB3 File Offset: 0x00503EB3
 		public static void RegisterPhysicsMover(PhysicsMover mover)
 		{
 			KinematicCharacterSystem.PhysicsMovers.Add(mover);
 			mover.Rigidbody.interpolation = RigidbodyInterpolation.None;
 		}
 
-		// Token: 0x0600E0AA RID: 57514 RVA: 0x005010D4 File Offset: 0x004FF2D4
+		// Token: 0x0600E18B RID: 57739 RVA: 0x00505CCC File Offset: 0x00503ECC
 		public static void UnregisterPhysicsMover(PhysicsMover mover)
 		{
 			KinematicCharacterSystem.PhysicsMovers.Remove(mover);
 		}
 
-		// Token: 0x0600E0AB RID: 57515 RVA: 0x00148FD3 File Offset: 0x001471D3
+		// Token: 0x0600E18C RID: 57740 RVA: 0x00149533 File Offset: 0x00147733
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void OnDisable()
 		{
 			global::UnityEngine.Object.Destroy(base.gameObject);
 		}
 
-		// Token: 0x0600E0AC RID: 57516 RVA: 0x005010E2 File Offset: 0x004FF2E2
+		// Token: 0x0600E18D RID: 57741 RVA: 0x00505CDA File Offset: 0x00503EDA
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Awake()
 		{
 			KinematicCharacterSystem._instance = this;
 		}
 
-		// Token: 0x0600E0AD RID: 57517 RVA: 0x005010EC File Offset: 0x004FF2EC
+		// Token: 0x0600E18E RID: 57742 RVA: 0x00505CE4 File Offset: 0x00503EE4
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void FixedUpdate()
 		{
@@ -104,7 +104,7 @@ namespace KinematicCharacterController
 			}
 		}
 
-		// Token: 0x0600E0AE RID: 57518 RVA: 0x00501144 File Offset: 0x004FF344
+		// Token: 0x0600E18F RID: 57743 RVA: 0x00505D3C File Offset: 0x00503F3C
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Update()
 		{
@@ -114,7 +114,7 @@ namespace KinematicCharacterController
 			}
 		}
 
-		// Token: 0x0600E0AF RID: 57519 RVA: 0x00501154 File Offset: 0x004FF354
+		// Token: 0x0600E190 RID: 57744 RVA: 0x00505D4C File Offset: 0x00503F4C
 		public static void PreSimulationInterpolationUpdate(float deltaTime)
 		{
 			for (int i = 0; i < KinematicCharacterSystem.CharacterMotors.Count; i++)
@@ -135,7 +135,7 @@ namespace KinematicCharacterController
 			}
 		}
 
-		// Token: 0x0600E0B0 RID: 57520 RVA: 0x00501224 File Offset: 0x004FF424
+		// Token: 0x0600E191 RID: 57745 RVA: 0x00505E1C File Offset: 0x0050401C
 		public static void Simulate(float deltaTime, List<KinematicCharacterMotor> motors, int characterMotorsCount, List<PhysicsMover> movers, int physicsMoversCount)
 		{
 			for (int i = 0; i < physicsMoversCount; i++)
@@ -162,7 +162,7 @@ namespace KinematicCharacterController
 			Physics.SyncTransforms();
 		}
 
-		// Token: 0x0600E0B1 RID: 57521 RVA: 0x005012F4 File Offset: 0x004FF4F4
+		// Token: 0x0600E192 RID: 57746 RVA: 0x00505EEC File Offset: 0x005040EC
 		public static void PostSimulationInterpolationUpdate(float deltaTime)
 		{
 			KinematicCharacterSystem._lastCustomInterpolationStartTime = Time.time;
@@ -182,7 +182,7 @@ namespace KinematicCharacterController
 			}
 		}
 
-		// Token: 0x0600E0B2 RID: 57522 RVA: 0x005013B0 File Offset: 0x004FF5B0
+		// Token: 0x0600E193 RID: 57747 RVA: 0x00505FA8 File Offset: 0x005041A8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public static void CustomInterpolationUpdate()
 		{
@@ -199,41 +199,41 @@ namespace KinematicCharacterController
 			}
 		}
 
-		// Token: 0x0400AA3F RID: 43583
+		// Token: 0x0400AADF RID: 43743
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public static KinematicCharacterSystem _instance;
 
-		// Token: 0x0400AA40 RID: 43584
+		// Token: 0x0400AAE0 RID: 43744
 		public static List<KinematicCharacterMotor> CharacterMotors = new List<KinematicCharacterMotor>(100);
 
-		// Token: 0x0400AA41 RID: 43585
+		// Token: 0x0400AAE1 RID: 43745
 		public static List<PhysicsMover> PhysicsMovers = new List<PhysicsMover>(100);
 
-		// Token: 0x0400AA42 RID: 43586
+		// Token: 0x0400AAE2 RID: 43746
 		public static bool AutoSimulation = true;
 
-		// Token: 0x0400AA43 RID: 43587
+		// Token: 0x0400AAE3 RID: 43747
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public static float _lastCustomInterpolationStartTime = -1f;
 
-		// Token: 0x0400AA44 RID: 43588
+		// Token: 0x0400AAE4 RID: 43748
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public static float _lastCustomInterpolationDeltaTime = -1f;
 
-		// Token: 0x0400AA45 RID: 43589
+		// Token: 0x0400AAE5 RID: 43749
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public const int CharacterMotorsBaseCapacity = 100;
 
-		// Token: 0x0400AA46 RID: 43590
+		// Token: 0x0400AAE6 RID: 43750
 		[PublicizedFrom(EAccessModifier.Private)]
 		[NonSerialized]
 		public const int PhysicsMoversBaseCapacity = 100;
 
-		// Token: 0x0400AA47 RID: 43591
+		// Token: 0x0400AAE7 RID: 43751
 		public static bool Interpolate = true;
 	}
 }

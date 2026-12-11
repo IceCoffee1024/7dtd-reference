@@ -5,17 +5,17 @@ using Platform;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020005DC RID: 1500
+// Token: 0x020005DB RID: 1499
 [Preserve]
 public class ItemActionSpawnVehicle : ItemAction
 {
-	// Token: 0x060030D9 RID: 12505 RVA: 0x0013AE50 File Offset: 0x00139050
+	// Token: 0x060030EE RID: 12526 RVA: 0x0013B3A8 File Offset: 0x001395A8
 	public override ItemActionData CreateModifierData(ItemInventoryData _invData, int _indexInEntityOfAction)
 	{
 		return new ItemActionSpawnVehicle.ItemActionDataSpawnVehicle(_invData, _indexInEntityOfAction);
 	}
 
-	// Token: 0x060030DA RID: 12506 RVA: 0x0013AE5C File Offset: 0x0013905C
+	// Token: 0x060030EF RID: 12527 RVA: 0x0013B3B4 File Offset: 0x001395B4
 	public override void ReadFrom(DynamicProperties _props)
 	{
 		base.ReadFrom(_props);
@@ -38,7 +38,7 @@ public class ItemActionSpawnVehicle : ItemAction
 		}
 	}
 
-	// Token: 0x060030DB RID: 12507 RVA: 0x0013AF4C File Offset: 0x0013914C
+	// Token: 0x060030F0 RID: 12528 RVA: 0x0013B4A4 File Offset: 0x001396A4
 	public override void StartHolding(ItemActionData _actionData)
 	{
 		ItemActionSpawnVehicle.ItemActionDataSpawnVehicle itemActionDataSpawnVehicle = (ItemActionSpawnVehicle.ItemActionDataSpawnVehicle)_actionData;
@@ -58,7 +58,7 @@ public class ItemActionSpawnVehicle : ItemAction
 		GameManager.Instance.StartCoroutine(this.UpdatePreview(itemActionDataSpawnVehicle));
 	}
 
-	// Token: 0x060030DC RID: 12508 RVA: 0x0013AFE4 File Offset: 0x001391E4
+	// Token: 0x060030F1 RID: 12529 RVA: 0x0013B53C File Offset: 0x0013973C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void SetupPreview(ItemActionSpawnVehicle.ItemActionDataSpawnVehicle data)
 	{
@@ -73,7 +73,7 @@ public class ItemActionSpawnVehicle : ItemAction
 		}
 	}
 
-	// Token: 0x060030DD RID: 12509 RVA: 0x0013B063 File Offset: 0x00139263
+	// Token: 0x060030F2 RID: 12530 RVA: 0x0013B5BB File Offset: 0x001397BB
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator UpdatePreview(ItemActionSpawnVehicle.ItemActionDataSpawnVehicle data)
 	{
@@ -110,7 +110,7 @@ public class ItemActionSpawnVehicle : ItemAction
 		yield break;
 	}
 
-	// Token: 0x060030DE RID: 12510 RVA: 0x0013B07C File Offset: 0x0013927C
+	// Token: 0x060030F3 RID: 12531 RVA: 0x0013B5D4 File Offset: 0x001397D4
 	public override void CancelAction(ItemActionData _actionData)
 	{
 		ItemActionSpawnVehicle.ItemActionDataSpawnVehicle itemActionDataSpawnVehicle = (ItemActionSpawnVehicle.ItemActionDataSpawnVehicle)_actionData;
@@ -120,7 +120,7 @@ public class ItemActionSpawnVehicle : ItemAction
 		}
 	}
 
-	// Token: 0x060030DF RID: 12511 RVA: 0x0013B0C0 File Offset: 0x001392C0
+	// Token: 0x060030F4 RID: 12532 RVA: 0x0013B618 File Offset: 0x00139818
 	public override void StopHolding(ItemActionData _actionData)
 	{
 		base.StopHolding(_actionData);
@@ -131,12 +131,12 @@ public class ItemActionSpawnVehicle : ItemAction
 		}
 	}
 
-	// Token: 0x060030E0 RID: 12512 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060030F5 RID: 12533 RVA: 0x000027FC File Offset: 0x000009FC
 	public override void OnHoldingUpdate(ItemActionData _actionData)
 	{
 	}
 
-	// Token: 0x060030E1 RID: 12513 RVA: 0x0013B10C File Offset: 0x0013930C
+	// Token: 0x060030F6 RID: 12534 RVA: 0x0013B664 File Offset: 0x00139864
 	public override void ExecuteAction(ItemActionData _actionData, bool _bReleased)
 	{
 		if (!_bReleased)
@@ -218,7 +218,7 @@ public class ItemActionSpawnVehicle : ItemAction
 		GameManager.ShowTooltip(entityPlayerLocal, "uiCannotAddVehicle", false, false, 0f);
 	}
 
-	// Token: 0x060030E2 RID: 12514 RVA: 0x0013B3B4 File Offset: 0x001395B4
+	// Token: 0x060030F7 RID: 12535 RVA: 0x0013B90C File Offset: 0x00139B0C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool CalcSpawnPosition(ItemActionSpawnVehicle.ItemActionDataSpawnVehicle _actionData, ref Vector3 position)
 	{
@@ -254,7 +254,7 @@ public class ItemActionSpawnVehicle : ItemAction
 		return false;
 	}
 
-	// Token: 0x060030E3 RID: 12515 RVA: 0x0013B5B0 File Offset: 0x001397B0
+	// Token: 0x060030F8 RID: 12536 RVA: 0x0013BB08 File Offset: 0x00139D08
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool CheckForSpace(Vector3 localPos, Vector3 dirN, float length, Vector3 axis1N, float axis1Length, Vector3 axis2N, float axis2Length)
 	{
@@ -278,14 +278,14 @@ public class ItemActionSpawnVehicle : ItemAction
 		return true;
 	}
 
-	// Token: 0x060030E4 RID: 12516 RVA: 0x0013B668 File Offset: 0x00139868
+	// Token: 0x060030F9 RID: 12537 RVA: 0x0013BBC0 File Offset: 0x00139DC0
 	public void ClearPreview(ItemActionData _data)
 	{
 		ItemActionSpawnVehicle.ItemActionDataSpawnVehicle itemActionDataSpawnVehicle = _data as ItemActionSpawnVehicle.ItemActionDataSpawnVehicle;
 		this.ClearPreview(itemActionDataSpawnVehicle);
 	}
 
-	// Token: 0x060030E5 RID: 12517 RVA: 0x0013B683 File Offset: 0x00139883
+	// Token: 0x060030FA RID: 12538 RVA: 0x0013BBDB File Offset: 0x00139DDB
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ClearPreview(ItemActionSpawnVehicle.ItemActionDataSpawnVehicle _actionData)
 	{
@@ -295,7 +295,7 @@ public class ItemActionSpawnVehicle : ItemAction
 		}
 	}
 
-	// Token: 0x060030E6 RID: 12518 RVA: 0x0013B6A4 File Offset: 0x001398A4
+	// Token: 0x060030FB RID: 12539 RVA: 0x0013BBFC File Offset: 0x00139DFC
 	public override void Cleanup(ItemActionData _data)
 	{
 		base.Cleanup(_data);
@@ -306,42 +306,42 @@ public class ItemActionSpawnVehicle : ItemAction
 		}
 	}
 
-	// Token: 0x040025C9 RID: 9673
+	// Token: 0x040025D1 RID: 9681
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cColliderMask = 28901376;
 
-	// Token: 0x040025CA RID: 9674
+	// Token: 0x040025D2 RID: 9682
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string entityToSpawn;
 
-	// Token: 0x040025CB RID: 9675
+	// Token: 0x040025D3 RID: 9683
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int entityId = -1;
 
-	// Token: 0x040025CC RID: 9676
+	// Token: 0x040025D4 RID: 9684
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 vehicleSize;
 
-	// Token: 0x020005DD RID: 1501
+	// Token: 0x020005DC RID: 1500
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public class ItemActionDataSpawnVehicle : ItemActionAttackData
 	{
-		// Token: 0x060030E7 RID: 12519 RVA: 0x0012BE18 File Offset: 0x0012A018
+		// Token: 0x060030FC RID: 12540 RVA: 0x0012C2B0 File Offset: 0x0012A4B0
 		public ItemActionDataSpawnVehicle(ItemInventoryData _invData, int _indexInEntityOfAction)
 			: base(_invData, _indexInEntityOfAction)
 		{
 		}
 
-		// Token: 0x040025CD RID: 9677
+		// Token: 0x040025D5 RID: 9685
 		public Transform VehiclePreviewT;
 
-		// Token: 0x040025CE RID: 9678
+		// Token: 0x040025D6 RID: 9686
 		public Renderer[] PreviewRenderers;
 
-		// Token: 0x040025CF RID: 9679
+		// Token: 0x040025D7 RID: 9687
 		public bool ValidPosition;
 
-		// Token: 0x040025D0 RID: 9680
+		// Token: 0x040025D8 RID: 9688
 		public Vector3 Position;
 	}
 }

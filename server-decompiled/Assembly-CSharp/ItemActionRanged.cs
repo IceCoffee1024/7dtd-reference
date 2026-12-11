@@ -6,35 +6,35 @@ using Audio;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020005CC RID: 1484
+// Token: 0x020005CB RID: 1483
 [Preserve]
 public class ItemActionRanged : ItemActionAttack
 {
-	// Token: 0x1700052B RID: 1323
-	// (get) Token: 0x06003042 RID: 12354 RVA: 0x00135171 File Offset: 0x00133371
-	// (set) Token: 0x06003043 RID: 12355 RVA: 0x00135179 File Offset: 0x00133379
+	// Token: 0x1700052A RID: 1322
+	// (get) Token: 0x06003057 RID: 12375 RVA: 0x001356C9 File Offset: 0x001338C9
+	// (set) Token: 0x06003058 RID: 12376 RVA: 0x001356D1 File Offset: 0x001338D1
 	public IntRange aiBurstShot
 	{
 		get; [PublicizedFrom(EAccessModifier.Protected)]
 		set;
 	}
 
-	// Token: 0x1700052C RID: 1324
-	// (get) Token: 0x06003044 RID: 12356 RVA: 0x00135182 File Offset: 0x00133382
-	// (set) Token: 0x06003045 RID: 12357 RVA: 0x0013518A File Offset: 0x0013338A
+	// Token: 0x1700052B RID: 1323
+	// (get) Token: 0x06003059 RID: 12377 RVA: 0x001356DA File Offset: 0x001338DA
+	// (set) Token: 0x0600305A RID: 12378 RVA: 0x001356E2 File Offset: 0x001338E2
 	public FloatRange aiBurstDelay
 	{
 		get; [PublicizedFrom(EAccessModifier.Protected)]
 		set;
 	}
 
-	// Token: 0x06003047 RID: 12359 RVA: 0x001351C3 File Offset: 0x001333C3
+	// Token: 0x0600305C RID: 12380 RVA: 0x0013571B File Offset: 0x0013391B
 	public override ItemActionData CreateModifierData(ItemInventoryData _invData, int _indexInEntityOfAction)
 	{
 		return new ItemActionRanged.ItemActionDataRanged(_invData, _indexInEntityOfAction);
 	}
 
-	// Token: 0x06003048 RID: 12360 RVA: 0x001351CC File Offset: 0x001333CC
+	// Token: 0x0600305D RID: 12381 RVA: 0x00135724 File Offset: 0x00133924
 	public override void ReadFrom(DynamicProperties _props)
 	{
 		base.ReadFrom(_props);
@@ -84,20 +84,20 @@ public class ItemActionRanged : ItemActionAttack
 		this.aiBurstDelay = _props.TryParseRange("aiBurstDelay", new FloatRange(1f, 2f));
 	}
 
-	// Token: 0x06003049 RID: 12361 RVA: 0x00135386 File Offset: 0x00133586
+	// Token: 0x0600305E RID: 12382 RVA: 0x001358DE File Offset: 0x00133ADE
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool canShowOverlay(ItemActionData actionData)
 	{
 		return this.bSupportHarvesting;
 	}
 
-	// Token: 0x0600304A RID: 12362 RVA: 0x0013538E File Offset: 0x0013358E
+	// Token: 0x0600305F RID: 12383 RVA: 0x001358E6 File Offset: 0x00133AE6
 	public bool IsSingleMagazineUsage()
 	{
 		return this.AmmoIsPerMagazine;
 	}
 
-	// Token: 0x0600304B RID: 12363 RVA: 0x00135398 File Offset: 0x00133598
+	// Token: 0x06003060 RID: 12384 RVA: 0x001358F0 File Offset: 0x00133AF0
 	public override ItemClass.EnumCrosshairType GetCrosshairType(ItemActionData _actionData)
 	{
 		EntityPlayerLocal entityPlayerLocal = _actionData.invData.holdingEntity as EntityPlayerLocal;
@@ -123,13 +123,13 @@ public class ItemActionRanged : ItemActionAttack
 		}
 	}
 
-	// Token: 0x0600304C RID: 12364 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06003061 RID: 12385 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override RenderCubeType GetFocusType(ItemActionData _actionData)
 	{
 		return RenderCubeType.None;
 	}
 
-	// Token: 0x0600304D RID: 12365 RVA: 0x001353E4 File Offset: 0x001335E4
+	// Token: 0x06003062 RID: 12386 RVA: 0x0013593C File Offset: 0x00133B3C
 	public override void OnModificationsChanged(ItemActionData _data)
 	{
 		ItemActionRanged.ItemActionDataRanged itemActionDataRanged = _data as ItemActionRanged.ItemActionDataRanged;
@@ -227,7 +227,7 @@ public class ItemActionRanged : ItemActionAttack
 		}
 	}
 
-	// Token: 0x0600304E RID: 12366 RVA: 0x00135820 File Offset: 0x00133A20
+	// Token: 0x06003063 RID: 12387 RVA: 0x00135D78 File Offset: 0x00133F78
 	public override void StartHolding(ItemActionData _data)
 	{
 		base.StartHolding(_data);
@@ -238,7 +238,7 @@ public class ItemActionRanged : ItemActionAttack
 		}
 	}
 
-	// Token: 0x0600304F RID: 12367 RVA: 0x00135878 File Offset: 0x00133A78
+	// Token: 0x06003064 RID: 12388 RVA: 0x00135DD0 File Offset: 0x00133FD0
 	public override void StopHolding(ItemActionData _data)
 	{
 		base.StopHolding(_data);
@@ -263,7 +263,7 @@ public class ItemActionRanged : ItemActionAttack
 		}
 	}
 
-	// Token: 0x06003050 RID: 12368 RVA: 0x00135948 File Offset: 0x00133B48
+	// Token: 0x06003065 RID: 12389 RVA: 0x00135EA0 File Offset: 0x001340A0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void stopParticles(Transform t)
 	{
@@ -277,7 +277,7 @@ public class ItemActionRanged : ItemActionAttack
 		}
 	}
 
-	// Token: 0x06003051 RID: 12369 RVA: 0x0013597C File Offset: 0x00133B7C
+	// Token: 0x06003066 RID: 12390 RVA: 0x00135ED4 File Offset: 0x001340D4
 	public override bool IsActionRunning(ItemActionData _actionData)
 	{
 		ItemActionRanged.ItemActionDataRanged itemActionDataRanged = (ItemActionRanged.ItemActionDataRanged)_actionData;
@@ -289,7 +289,7 @@ public class ItemActionRanged : ItemActionAttack
 		return (!this.rapidTrigger || !itemActionDataRanged.bReleased || num <= 0.25f) && num < itemActionDataRanged.Delay;
 	}
 
-	// Token: 0x06003052 RID: 12370 RVA: 0x001359D0 File Offset: 0x00133BD0
+	// Token: 0x06003067 RID: 12391 RVA: 0x00135F28 File Offset: 0x00134128
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void removeCurrentlyLoadedAmmunition(ItemValue _gun, ItemValue _ammo, EntityAlive _entity)
 	{
@@ -325,7 +325,7 @@ public class ItemActionRanged : ItemActionAttack
 		_entity.inventory.CallOnToolbeltChangedInternal();
 	}
 
-	// Token: 0x06003053 RID: 12371 RVA: 0x00135B6E File Offset: 0x00133D6E
+	// Token: 0x06003068 RID: 12392 RVA: 0x001360C6 File Offset: 0x001342C6
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void loadNewAmmunition(ItemValue _gun, ItemValue _ammo, EntityAlive _entity)
 	{
@@ -337,7 +337,7 @@ public class ItemActionRanged : ItemActionAttack
 		itemActionDataRanged.isChangingAmmoType = true;
 	}
 
-	// Token: 0x06003054 RID: 12372 RVA: 0x00135BA8 File Offset: 0x00133DA8
+	// Token: 0x06003069 RID: 12393 RVA: 0x00136100 File Offset: 0x00134300
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setSelectedAmmoById(int _ammoItemId, ItemValue _gun)
 	{
@@ -351,7 +351,7 @@ public class ItemActionRanged : ItemActionAttack
 		}
 	}
 
-	// Token: 0x06003055 RID: 12373 RVA: 0x00135BE8 File Offset: 0x00133DE8
+	// Token: 0x0600306A RID: 12394 RVA: 0x00136140 File Offset: 0x00134340
 	public virtual void SetAmmoType(EntityAlive _entity, ref ItemValue _gun, int _lastSelectedIndex, int _newSelectedIndex)
 	{
 		_gun.SelectedAmmoTypeIndex = (byte)_newSelectedIndex;
@@ -367,7 +367,7 @@ public class ItemActionRanged : ItemActionAttack
 		this.requestReload(itemActionDataRanged);
 	}
 
-	// Token: 0x06003056 RID: 12374 RVA: 0x00135C7C File Offset: 0x00133E7C
+	// Token: 0x0600306B RID: 12395 RVA: 0x001361D4 File Offset: 0x001343D4
 	public void CompleteReload(ItemActionRanged.ItemActionDataRanged _adr)
 	{
 		if (_adr == null)
@@ -412,7 +412,7 @@ public class ItemActionRanged : ItemActionAttack
 		_adr.invData.holdingEntity.inventory.holdingItemItemValue.RemoveMetaData(ItemActionRanged.scGunIsJammed);
 	}
 
-	// Token: 0x06003057 RID: 12375 RVA: 0x00135E4E File Offset: 0x0013404E
+	// Token: 0x0600306C RID: 12396 RVA: 0x001363A6 File Offset: 0x001345A6
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void requestReload(ItemActionRanged.ItemActionDataRanged _adr)
 	{
@@ -423,7 +423,7 @@ public class ItemActionRanged : ItemActionAttack
 		}
 	}
 
-	// Token: 0x06003058 RID: 12376 RVA: 0x00135E74 File Offset: 0x00134074
+	// Token: 0x0600306D RID: 12397 RVA: 0x001363CC File Offset: 0x001345CC
 	public void SwapSelectedAmmo(EntityAlive _entity, int _ammoIndex)
 	{
 		if (_ammoIndex == (int)_entity.inventory.holdingItemItemValue.SelectedAmmoTypeIndex)
@@ -442,7 +442,7 @@ public class ItemActionRanged : ItemActionAttack
 		}
 	}
 
-	// Token: 0x06003059 RID: 12377 RVA: 0x00135EF0 File Offset: 0x001340F0
+	// Token: 0x0600306E RID: 12398 RVA: 0x00136448 File Offset: 0x00134648
 	public override void SwapAmmoType(EntityAlive _entity, int _ammoItemId = -1)
 	{
 		ItemActionRanged.ItemActionDataRanged itemActionDataRanged = (ItemActionRanged.ItemActionDataRanged)_entity.inventory.holdingItemData.actionData[0];
@@ -489,7 +489,7 @@ public class ItemActionRanged : ItemActionAttack
 		}
 	}
 
-	// Token: 0x0600305A RID: 12378 RVA: 0x00136078 File Offset: 0x00134278
+	// Token: 0x0600306F RID: 12399 RVA: 0x001365D0 File Offset: 0x001347D0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CycleAmmoType(ItemActionData _actionData, bool excludeNonUnderwaterAmmoTypes)
 	{
@@ -523,7 +523,7 @@ public class ItemActionRanged : ItemActionAttack
 		this.SwapSelectedAmmo(_actionData.invData.holdingEntity, num);
 	}
 
-	// Token: 0x0600305B RID: 12379 RVA: 0x0013613C File Offset: 0x0013433C
+	// Token: 0x06003070 RID: 12400 RVA: 0x00136694 File Offset: 0x00134894
 	public virtual bool IsAmmoUsableUnderwater(EntityAlive holdingEntity)
 	{
 		if (!this.UsesMagazines)
@@ -534,7 +534,7 @@ public class ItemActionRanged : ItemActionAttack
 		return ItemClass.GetItem(this.MagazineItemNames[selectedAmmoTypeIndex], false).ItemClass.UsableUnderwater;
 	}
 
-	// Token: 0x0600305C RID: 12380 RVA: 0x0013617C File Offset: 0x0013437C
+	// Token: 0x06003071 RID: 12401 RVA: 0x001366D4 File Offset: 0x001348D4
 	public override void OnHoldingUpdate(ItemActionData _actionData)
 	{
 		ItemActionRanged.ItemActionDataRanged itemActionDataRanged = (ItemActionRanged.ItemActionDataRanged)_actionData;
@@ -566,31 +566,31 @@ public class ItemActionRanged : ItemActionAttack
 		}
 	}
 
-	// Token: 0x0600305D RID: 12381 RVA: 0x00136320 File Offset: 0x00134520
+	// Token: 0x06003072 RID: 12402 RVA: 0x00136878 File Offset: 0x00134A78
 	public static bool ReloadCancelled(ItemActionRanged.ItemActionDataRanged actionData)
 	{
 		return actionData.isReloadCancelled || actionData.isWeaponReloadCancelled;
 	}
 
-	// Token: 0x0600305E RID: 12382 RVA: 0x00136332 File Offset: 0x00134532
+	// Token: 0x06003073 RID: 12403 RVA: 0x0013688A File Offset: 0x00134A8A
 	public static bool NotReloadCancelled(ItemActionRanged.ItemActionDataRanged actionData)
 	{
 		return !actionData.isReloadCancelled || !actionData.isWeaponReloadCancelled;
 	}
 
-	// Token: 0x0600305F RID: 12383 RVA: 0x00136347 File Offset: 0x00134547
+	// Token: 0x06003074 RID: 12404 RVA: 0x0013689F File Offset: 0x00134A9F
 	public static bool Reloading(ItemActionRanged.ItemActionDataRanged actionData)
 	{
 		return actionData.isReloading || actionData.isWeaponReloading || actionData.isReloadRequested;
 	}
 
-	// Token: 0x06003060 RID: 12384 RVA: 0x00136361 File Offset: 0x00134561
+	// Token: 0x06003075 RID: 12405 RVA: 0x001368B9 File Offset: 0x00134AB9
 	public static bool NotReloading(ItemActionRanged.ItemActionDataRanged actionData)
 	{
 		return !actionData.isReloading && !actionData.isWeaponReloading && !actionData.isReloadRequested;
 	}
 
-	// Token: 0x06003061 RID: 12385 RVA: 0x00136380 File Offset: 0x00134580
+	// Token: 0x06003076 RID: 12406 RVA: 0x001368D8 File Offset: 0x00134AD8
 	public override void CancelReload(ItemActionData _data, bool holsterWeapon)
 	{
 		ItemActionRanged.ItemActionDataRanged itemActionDataRanged = (ItemActionRanged.ItemActionDataRanged)_data;
@@ -615,7 +615,7 @@ public class ItemActionRanged : ItemActionAttack
 		}
 	}
 
-	// Token: 0x06003062 RID: 12386 RVA: 0x00136434 File Offset: 0x00134634
+	// Token: 0x06003077 RID: 12407 RVA: 0x0013698C File Offset: 0x00134B8C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isJammed(ItemValue iv)
 	{
@@ -623,7 +623,7 @@ public class ItemActionRanged : ItemActionAttack
 		return iv.TryGetMetadata(ItemActionRanged.scGunIsJammed, out num);
 	}
 
-	// Token: 0x06003063 RID: 12387 RVA: 0x00136450 File Offset: 0x00134650
+	// Token: 0x06003078 RID: 12408 RVA: 0x001369A8 File Offset: 0x00134BA8
 	public ItemActionRanged.ReloadFlags GetReloadFlags(ItemActionData _actionData)
 	{
 		ItemActionRanged.ItemActionDataRanged itemActionDataRanged = _actionData as ItemActionRanged.ItemActionDataRanged;
@@ -634,13 +634,13 @@ public class ItemActionRanged : ItemActionAttack
 		return this.GetReloadFlags(itemActionDataRanged.invData.itemValue, itemActionDataRanged.invData.holdingEntity, itemActionDataRanged);
 	}
 
-	// Token: 0x06003064 RID: 12388 RVA: 0x00136486 File Offset: 0x00134686
+	// Token: 0x06003079 RID: 12409 RVA: 0x001369DE File Offset: 0x00134BDE
 	public ItemActionRanged.ReloadFlags GetReloadFlags(ItemValue _itemValue, EntityAlive _entity)
 	{
 		return this.GetReloadFlags(_itemValue, _entity, null);
 	}
 
-	// Token: 0x06003065 RID: 12389 RVA: 0x00136494 File Offset: 0x00134694
+	// Token: 0x0600307A RID: 12410 RVA: 0x001369EC File Offset: 0x00134BEC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public ItemActionRanged.ReloadFlags GetReloadFlags(ItemValue _itemValue, EntityAlive _entity, ItemActionRanged.ItemActionDataRanged _actionData)
 	{
@@ -694,7 +694,7 @@ public class ItemActionRanged : ItemActionAttack
 		return reloadFlags;
 	}
 
-	// Token: 0x06003066 RID: 12390 RVA: 0x001365B4 File Offset: 0x001347B4
+	// Token: 0x0600307B RID: 12411 RVA: 0x00136B0C File Offset: 0x00134D0C
 	public override bool CanReload(ItemActionData _actionData)
 	{
 		ItemActionRanged.ItemActionDataRanged itemActionDataRanged = (ItemActionRanged.ItemActionDataRanged)_actionData;
@@ -718,7 +718,7 @@ public class ItemActionRanged : ItemActionAttack
 		return false;
 	}
 
-	// Token: 0x06003067 RID: 12391 RVA: 0x00136690 File Offset: 0x00134890
+	// Token: 0x0600307C RID: 12412 RVA: 0x00136BE8 File Offset: 0x00134DE8
 	public override void ReloadGun(ItemActionData _actionData)
 	{
 		ItemActionRanged.ItemActionDataRanged itemActionDataRanged = _actionData as ItemActionRanged.ItemActionDataRanged;
@@ -735,13 +735,13 @@ public class ItemActionRanged : ItemActionAttack
 		}
 	}
 
-	// Token: 0x06003068 RID: 12392 RVA: 0x0013670C File Offset: 0x0013490C
+	// Token: 0x0600307D RID: 12413 RVA: 0x00136C64 File Offset: 0x00134E64
 	public override bool IsAimingGunPossible(ItemActionData _actionData)
 	{
 		return ItemActionRanged.NotReloading((ItemActionRanged.ItemActionDataRanged)_actionData);
 	}
 
-	// Token: 0x06003069 RID: 12393 RVA: 0x00136719 File Offset: 0x00134919
+	// Token: 0x0600307E RID: 12414 RVA: 0x00136C71 File Offset: 0x00134E71
 	public override EnumCameraShake GetCameraShakeType(ItemActionData _actionData)
 	{
 		if (!_actionData.invData.holdingEntity.AimingGun)
@@ -751,19 +751,19 @@ public class ItemActionRanged : ItemActionAttack
 		return EnumCameraShake.None;
 	}
 
-	// Token: 0x0600306A RID: 12394 RVA: 0x00136730 File Offset: 0x00134930
+	// Token: 0x0600307F RID: 12415 RVA: 0x00136C88 File Offset: 0x00134E88
 	public override TriggerEffectManager.ControllerTriggerEffect GetControllerTriggerEffectPull()
 	{
 		return TriggerEffectManager.GetTriggerEffect(new ValueTuple<string, string>(this.triggerEffectTriggerPullDualsense, this.triggerEffectTriggerPullXbox));
 	}
 
-	// Token: 0x0600306B RID: 12395 RVA: 0x00136748 File Offset: 0x00134948
+	// Token: 0x06003080 RID: 12416 RVA: 0x00136CA0 File Offset: 0x00134EA0
 	public override TriggerEffectManager.ControllerTriggerEffect GetControllerTriggerEffectShoot()
 	{
 		return TriggerEffectManager.GetTriggerEffect(new ValueTuple<string, string>(this.triggerEffectShootDualsense, this.triggerEffectShootXbox));
 	}
 
-	// Token: 0x0600306C RID: 12396 RVA: 0x00136760 File Offset: 0x00134960
+	// Token: 0x06003081 RID: 12417 RVA: 0x00136CB8 File Offset: 0x00134EB8
 	public override bool AllowItemLoopingSound(ItemActionData _actionData)
 	{
 		ItemActionRanged.ItemActionDataRanged itemActionDataRanged = (ItemActionRanged.ItemActionDataRanged)_actionData;
@@ -771,7 +771,7 @@ public class ItemActionRanged : ItemActionAttack
 		return _actionData.invData.itemValue.Meta > 0 && burstCount > 0 && (int)itemActionDataRanged.curBurstCount <= burstCount && !string.IsNullOrEmpty(this.soundRepeat) && itemActionDataRanged.state == ItemActionFiringState.Loop;
 	}
 
-	// Token: 0x0600306D RID: 12397 RVA: 0x001367B4 File Offset: 0x001349B4
+	// Token: 0x06003082 RID: 12418 RVA: 0x00136D0C File Offset: 0x00134F0C
 	public override void ItemActionEffects(GameManager _gameManager, ItemActionData _actionData, int _firingState, Vector3 _startPos, Vector3 _direction, int _userData = 0)
 	{
 		if (GameManager.Instance.IsPaused())
@@ -894,7 +894,7 @@ public class ItemActionRanged : ItemActionAttack
 		}
 	}
 
-	// Token: 0x0600306E RID: 12398 RVA: 0x00136B98 File Offset: 0x00134D98
+	// Token: 0x06003083 RID: 12419 RVA: 0x001370F0 File Offset: 0x001352F0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void onHoldingEntityFired(ItemActionData _actionData)
 	{
@@ -911,7 +911,7 @@ public class ItemActionRanged : ItemActionAttack
 		}
 	}
 
-	// Token: 0x0600306F RID: 12399 RVA: 0x00136C98 File Offset: 0x00134E98
+	// Token: 0x06003084 RID: 12420 RVA: 0x001371F0 File Offset: 0x001353F0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void triggerReleased(ItemActionRanged.ItemActionDataRanged myActionData, int _idx)
 	{
@@ -929,7 +929,7 @@ public class ItemActionRanged : ItemActionAttack
 		}
 	}
 
-	// Token: 0x06003070 RID: 12400 RVA: 0x00136D3C File Offset: 0x00134F3C
+	// Token: 0x06003085 RID: 12421 RVA: 0x00137294 File Offset: 0x00135494
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void ResetBurstShot(ItemActionRanged.ItemActionDataRanged _actionDataRanged)
 	{
@@ -938,14 +938,14 @@ public class ItemActionRanged : ItemActionAttack
 		_actionDataRanged.curBurstCount = 0;
 	}
 
-	// Token: 0x06003071 RID: 12401 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x06003086 RID: 12422 RVA: 0x00010C96 File Offset: 0x0000EE96
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual int getUserData(ItemActionData _actionData)
 	{
 		return 0;
 	}
 
-	// Token: 0x06003072 RID: 12402 RVA: 0x00136D54 File Offset: 0x00134F54
+	// Token: 0x06003087 RID: 12423 RVA: 0x001372AC File Offset: 0x001354AC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void ConsumeAmmo(ItemActionData _actionData)
 	{
@@ -954,7 +954,7 @@ public class ItemActionRanged : ItemActionAttack
 		itemValue.Meta = meta - 1;
 	}
 
-	// Token: 0x06003073 RID: 12403 RVA: 0x00136D7C File Offset: 0x00134F7C
+	// Token: 0x06003088 RID: 12424 RVA: 0x001372D4 File Offset: 0x001354D4
 	public override void ExecuteAction(ItemActionData _actionData, bool _bReleased)
 	{
 		ItemActionRanged.ItemActionDataRanged itemActionDataRanged = (ItemActionRanged.ItemActionDataRanged)_actionData;
@@ -977,7 +977,7 @@ public class ItemActionRanged : ItemActionAttack
 		this.TryExecuteAction(_actionData);
 	}
 
-	// Token: 0x06003074 RID: 12404 RVA: 0x00136E14 File Offset: 0x00135014
+	// Token: 0x06003089 RID: 12425 RVA: 0x0013736C File Offset: 0x0013556C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void TryExecuteAction(ItemActionData _actionData)
 	{
@@ -1164,26 +1164,26 @@ public class ItemActionRanged : ItemActionAttack
 		base.HandleItemBreak(_actionData);
 	}
 
-	// Token: 0x06003075 RID: 12405 RVA: 0x001373ED File Offset: 0x001355ED
+	// Token: 0x0600308A RID: 12426 RVA: 0x00137945 File Offset: 0x00135B45
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual bool checkAmmo(ItemActionData _actionData)
 	{
 		return this.InfiniteAmmo || _actionData.invData.itemValue.Meta > 0;
 	}
 
-	// Token: 0x06003076 RID: 12406 RVA: 0x0013740C File Offset: 0x0013560C
+	// Token: 0x0600308B RID: 12427 RVA: 0x00137964 File Offset: 0x00135B64
 	public bool HasInfiniteAmmo(ItemActionData _actionData)
 	{
 		return this.HasInfiniteAmmo(_actionData.invData.itemValue, _actionData.invData.holdingEntity);
 	}
 
-	// Token: 0x06003077 RID: 12407 RVA: 0x0013742C File Offset: 0x0013562C
+	// Token: 0x0600308C RID: 12428 RVA: 0x00137984 File Offset: 0x00135B84
 	public bool HasInfiniteAmmo(ItemValue _itemValue, EntityAlive _entity)
 	{
 		return EffectManager.GetValue(PassiveEffects.InfiniteAmmo, _itemValue, 0f, _entity, null, default(FastTags<TagGroup.Global>), true, true, true, true, true, 1, true, false) > 0f;
 	}
 
-	// Token: 0x06003078 RID: 12408 RVA: 0x00137464 File Offset: 0x00135664
+	// Token: 0x0600308D RID: 12429 RVA: 0x001379BC File Offset: 0x00135BBC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual float updateAccuracy(ItemActionData _actionData, bool _isAimingGun, float deltaTickTime)
 	{
@@ -1220,7 +1220,7 @@ public class ItemActionRanged : ItemActionAttack
 		return itemActionDataRanged.lastAccuracy;
 	}
 
-	// Token: 0x06003079 RID: 12409 RVA: 0x001375D6 File Offset: 0x001357D6
+	// Token: 0x0600308E RID: 12430 RVA: 0x00137B2E File Offset: 0x00135D2E
 	[Conditional("DEVELOPMENT_BUILD")]
 	[Conditional("UNITY_EDITOR")]
 	public static void ResetOldAccuracy()
@@ -1228,31 +1228,31 @@ public class ItemActionRanged : ItemActionAttack
 		ItemActionRanged._oldAccuracy = 1f;
 	}
 
-	// Token: 0x0600307A RID: 12410 RVA: 0x001375E4 File Offset: 0x001357E4
+	// Token: 0x0600308F RID: 12431 RVA: 0x00137B3C File Offset: 0x00135D3C
 	public virtual float GetRange(ItemActionData _actionData)
 	{
 		return EffectManager.GetValue(PassiveEffects.MaxRange, _actionData.invData.itemValue, this.Range, _actionData.invData.holdingEntity, null, default(FastTags<TagGroup.Global>), true, true, true, true, true, 1, true, false);
 	}
 
-	// Token: 0x0600307B RID: 12411 RVA: 0x00137628 File Offset: 0x00135828
+	// Token: 0x06003090 RID: 12432 RVA: 0x00137B80 File Offset: 0x00135D80
 	public virtual int GetMaxAmmoCount(ItemActionData _actionData)
 	{
 		return (int)EffectManager.GetValue(PassiveEffects.MagazineSize, _actionData.invData.itemValue, (float)this.BulletsPerMagazine, _actionData.invData.holdingEntity, null, default(FastTags<TagGroup.Global>), true, true, true, true, true, 1, true, false);
 	}
 
-	// Token: 0x0600307C RID: 12412 RVA: 0x0013766C File Offset: 0x0013586C
+	// Token: 0x06003091 RID: 12433 RVA: 0x00137BC4 File Offset: 0x00135DC4
 	public virtual int GetBurstCount(ItemActionData _actionData)
 	{
 		return (int)EffectManager.GetValue(PassiveEffects.BurstRoundCount, _actionData.invData.itemValue, 1f, _actionData.invData.holdingEntity, null, default(FastTags<TagGroup.Global>), true, true, true, true, true, 1, true, false);
 	}
 
-	// Token: 0x0600307D RID: 12413 RVA: 0x001376B0 File Offset: 0x001358B0
+	// Token: 0x06003092 RID: 12434 RVA: 0x00137C08 File Offset: 0x00135E08
 	public virtual float GetIdealRangeForAI(ItemActionData _actionData)
 	{
 		return EffectManager.GetValue(PassiveEffects.MaxRange, _actionData.invData.itemValue, this.Range, _actionData.invData.holdingEntity, null, default(FastTags<TagGroup.Global>), true, true, true, true, true, 1, true, false);
 	}
 
-	// Token: 0x0600307E RID: 12414 RVA: 0x001376F4 File Offset: 0x001358F4
+	// Token: 0x06003093 RID: 12435 RVA: 0x00137C4C File Offset: 0x00135E4C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual Vector3 getDirectionOffset(ItemActionRanged.ItemActionDataRanged _actionData, Vector3 _forward, int _shotOffset = 0)
 	{
@@ -1265,7 +1265,7 @@ public class ItemActionRanged : ItemActionAttack
 		return quaternion * vector;
 	}
 
-	// Token: 0x0600307F RID: 12415 RVA: 0x001377F4 File Offset: 0x001359F4
+	// Token: 0x06003094 RID: 12436 RVA: 0x00137D4C File Offset: 0x00135F4C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual Vector3 getDirectionRandomOffset(ItemActionRanged.ItemActionDataRanged _actionData, Vector3 _forward)
 	{
@@ -1278,7 +1278,7 @@ public class ItemActionRanged : ItemActionAttack
 		return quaternion * vector;
 	}
 
-	// Token: 0x06003080 RID: 12416 RVA: 0x001378DC File Offset: 0x00135ADC
+	// Token: 0x06003095 RID: 12437 RVA: 0x00137E34 File Offset: 0x00136034
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual Vector3 fireShot(int _shotIdx, ItemActionRanged.ItemActionDataRanged _actionData, ref bool hitEntityFound)
 	{
@@ -1413,21 +1413,21 @@ public class ItemActionRanged : ItemActionAttack
 		return lookRay.direction;
 	}
 
-	// Token: 0x06003081 RID: 12417 RVA: 0x00137E00 File Offset: 0x00136000
+	// Token: 0x06003096 RID: 12438 RVA: 0x00138358 File Offset: 0x00136558
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float getDamageBlock(ItemActionRanged.ItemActionDataRanged _actionData)
 	{
 		return base.GetDamageBlock(_actionData.invData.itemValue, BlockValue.Air, _actionData.invData.holdingEntity, _actionData.indexInEntityOfAction);
 	}
 
-	// Token: 0x06003082 RID: 12418 RVA: 0x00137E29 File Offset: 0x00136029
+	// Token: 0x06003097 RID: 12439 RVA: 0x00138381 File Offset: 0x00136581
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float getDamageEntity(ItemActionRanged.ItemActionDataRanged _actionData)
 	{
 		return base.GetDamageEntity(_actionData.invData.itemValue, _actionData.invData.holdingEntity, _actionData.indexInEntityOfAction);
 	}
 
-	// Token: 0x06003083 RID: 12419 RVA: 0x00137E4D File Offset: 0x0013604D
+	// Token: 0x06003098 RID: 12440 RVA: 0x001383A5 File Offset: 0x001365A5
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual int GetActionEffectsValues(ItemActionData _actionData, out Vector3 _startPos, out Vector3 _direction)
 	{
@@ -1436,13 +1436,13 @@ public class ItemActionRanged : ItemActionAttack
 		return 0;
 	}
 
-	// Token: 0x06003084 RID: 12420 RVA: 0x00137E68 File Offset: 0x00136068
+	// Token: 0x06003099 RID: 12441 RVA: 0x001383C0 File Offset: 0x001365C0
 	public override int GetInitialMeta(ItemValue _itemValue)
 	{
 		return (int)EffectManager.GetValue(PassiveEffects.MagazineSize, _itemValue, (float)this.BulletsPerMagazine, null, null, default(FastTags<TagGroup.Global>), true, true, true, true, true, 1, true, false);
 	}
 
-	// Token: 0x06003085 RID: 12421 RVA: 0x00137E98 File Offset: 0x00136098
+	// Token: 0x0600309A RID: 12442 RVA: 0x001383F0 File Offset: 0x001365F0
 	public override WorldRayHitInfo GetExecuteActionTarget(ItemActionData _actionData)
 	{
 		ItemActionRanged.ItemActionDataRanged itemActionDataRanged = (ItemActionRanged.ItemActionDataRanged)_actionData;
@@ -1502,7 +1502,7 @@ public class ItemActionRanged : ItemActionAttack
 		return null;
 	}
 
-	// Token: 0x06003086 RID: 12422 RVA: 0x00138110 File Offset: 0x00136310
+	// Token: 0x0600309B RID: 12443 RVA: 0x00138668 File Offset: 0x00136868
 	public override void GetItemValueActionInfo(ref List<string> _infoList, ItemValue _itemValue, XUi _xui, int _actionIndex = 0)
 	{
 		base.GetItemValueActionInfo(ref _infoList, _itemValue, _xui, 0);
@@ -1511,7 +1511,7 @@ public class ItemActionRanged : ItemActionAttack
 		_infoList.Add(ItemAction.StringFormatHandler(Localization.Get("lblAttributeFalloffRange", false, null), string.Format("{0} / {1} {2}", EffectManager.GetValue(PassiveEffects.DamageFalloffRange, _itemValue, 0f, _xui.playerUI.entityPlayer, null, default(FastTags<TagGroup.Global>), true, true, true, true, true, 1, true, false).ToCultureInvariantString(), EffectManager.GetValue(PassiveEffects.MaxRange, _itemValue, this.Range, _xui.playerUI.entityPlayer, null, default(FastTags<TagGroup.Global>), true, true, true, true, true, 1, true, false).ToCultureInvariantString(), Localization.Get("lblAttributeFalloffRangeText", false, null))));
 	}
 
-	// Token: 0x06003088 RID: 12424 RVA: 0x00138260 File Offset: 0x00136460
+	// Token: 0x0600309D RID: 12445 RVA: 0x001387B8 File Offset: 0x001369B8
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static float <updateAccuracy>g__AccuracyExpDecay|77_0(float initial, float target, double decay, float dt)
@@ -1525,81 +1525,81 @@ public class ItemActionRanged : ItemActionAttack
 		return num;
 	}
 
-	// Token: 0x04002534 RID: 9524
+	// Token: 0x0400253C RID: 9532
 	public static string scGunIsJammed = "GunIsJammed";
 
-	// Token: 0x04002535 RID: 9525
+	// Token: 0x0400253D RID: 9533
 	public const float cUnderwaterDamageReductionMultipler = 0.25f;
 
-	// Token: 0x04002536 RID: 9526
-	public const float cUnderwaterDamagePenalty = 0.75f;
-
-	// Token: 0x04002537 RID: 9527
-	[PublicizedFrom(EAccessModifier.Private)]
-	public string bulletMaterialName;
-
-	// Token: 0x04002538 RID: 9528
-	public bool bSupportHarvesting;
-
-	// Token: 0x04002539 RID: 9529
-	public bool bUseMeleeCrosshair;
-
-	// Token: 0x0400253A RID: 9530
-	[PublicizedFrom(EAccessModifier.Private)]
-	public float originalDelay = -1f;
-
-	// Token: 0x0400253B RID: 9531
-	[PublicizedFrom(EAccessModifier.Private)]
-	public string triggerEffectShootDualsense;
-
-	// Token: 0x0400253C RID: 9532
-	[PublicizedFrom(EAccessModifier.Private)]
-	public string triggerEffectTriggerPullDualsense;
-
-	// Token: 0x0400253D RID: 9533
-	[PublicizedFrom(EAccessModifier.Private)]
-	public string triggerEffectShootXbox;
-
 	// Token: 0x0400253E RID: 9534
-	[PublicizedFrom(EAccessModifier.Private)]
-	public string triggerEffectTriggerPullXbox;
+	public const float cUnderwaterDamagePenalty = 0.75f;
 
 	// Token: 0x0400253F RID: 9535
 	[PublicizedFrom(EAccessModifier.Private)]
-	public bool rapidTrigger;
+	public string bulletMaterialName;
+
+	// Token: 0x04002540 RID: 9536
+	public bool bSupportHarvesting;
+
+	// Token: 0x04002541 RID: 9537
+	public bool bUseMeleeCrosshair;
 
 	// Token: 0x04002542 RID: 9538
-	[PublicizedFrom(EAccessModifier.Protected)]
-	public bool AutoReload = true;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public float originalDelay = -1f;
 
 	// Token: 0x04002543 RID: 9539
-	public int EntityPenetrationCount;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public string triggerEffectShootDualsense;
 
 	// Token: 0x04002544 RID: 9540
-	public int BlockPenetrationFactor = 251;
+	[PublicizedFrom(EAccessModifier.Private)]
+	public string triggerEffectTriggerPullDualsense;
 
 	// Token: 0x04002545 RID: 9541
 	[PublicizedFrom(EAccessModifier.Private)]
-	public float spreadVerticalOffset;
+	public string triggerEffectShootXbox;
 
 	// Token: 0x04002546 RID: 9542
 	[PublicizedFrom(EAccessModifier.Private)]
-	public readonly ItemValue tempAmmoValue = new ItemValue();
+	public string triggerEffectTriggerPullXbox;
 
 	// Token: 0x04002547 RID: 9543
+	[PublicizedFrom(EAccessModifier.Private)]
+	public bool rapidTrigger;
+
+	// Token: 0x0400254A RID: 9546
+	[PublicizedFrom(EAccessModifier.Protected)]
+	public bool AutoReload = true;
+
+	// Token: 0x0400254B RID: 9547
+	public int EntityPenetrationCount;
+
+	// Token: 0x0400254C RID: 9548
+	public int BlockPenetrationFactor = 251;
+
+	// Token: 0x0400254D RID: 9549
+	[PublicizedFrom(EAccessModifier.Private)]
+	public float spreadVerticalOffset;
+
+	// Token: 0x0400254E RID: 9550
+	[PublicizedFrom(EAccessModifier.Private)]
+	public readonly ItemValue tempAmmoValue = new ItemValue();
+
+	// Token: 0x0400254F RID: 9551
 	public static float AccuracyUpdateDecayConstant = 9.1f;
 
-	// Token: 0x04002548 RID: 9544
+	// Token: 0x04002550 RID: 9552
 	public static bool LogOldAccuracy;
 
-	// Token: 0x04002549 RID: 9545
+	// Token: 0x04002551 RID: 9553
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static float _oldAccuracy;
 
-	// Token: 0x020005CD RID: 1485
+	// Token: 0x020005CC RID: 1484
 	public class ItemActionDataRanged : ItemActionAttackData
 	{
-		// Token: 0x06003089 RID: 12425 RVA: 0x0013829C File Offset: 0x0013649C
+		// Token: 0x0600309E RID: 12446 RVA: 0x001387F4 File Offset: 0x001369F4
 		public ItemActionDataRanged(ItemInventoryData _invData, int _indexInEntityOfAction)
 			: base(_invData, _indexInEntityOfAction)
 		{
@@ -1610,7 +1610,7 @@ public class ItemActionRanged : ItemActionAttack
 			this.waterCollisionParticles.Init(_invData.holdingEntity.entityId, _invData.item.MadeOfMaterial.SurfaceCategory, "water", 16);
 		}
 
-		// Token: 0x0600308A RID: 12426 RVA: 0x00138340 File Offset: 0x00136540
+		// Token: 0x0600309F RID: 12447 RVA: 0x00138898 File Offset: 0x00136A98
 		public override void InitModelTransforms(ItemInventoryData _invData)
 		{
 			this.IsDoubleBarrel = _invData.item.ItemTags.Test_Bit(FastTags<TagGroup.Global>.GetBit("dBarrel"));
@@ -1656,7 +1656,7 @@ public class ItemActionRanged : ItemActionAttack
 			}
 		}
 
-		// Token: 0x0600308B RID: 12427 RVA: 0x0013850D File Offset: 0x0013670D
+		// Token: 0x060030A0 RID: 12448 RVA: 0x00138A65 File Offset: 0x00136C65
 		public static Transform getModelChildTransformByName(ItemInventoryData _invData, string _name)
 		{
 			if (_invData.model == null)
@@ -1670,162 +1670,162 @@ public class ItemActionRanged : ItemActionAttack
 			return _invData.model.FindInChilds(_name, false);
 		}
 
-		// Token: 0x0400254A RID: 9546
+		// Token: 0x04002552 RID: 9554
 		public float m_LastShotTime;
 
-		// Token: 0x0400254B RID: 9547
+		// Token: 0x04002553 RID: 9555
 		public int reloadAmount;
 
-		// Token: 0x0400254C RID: 9548
+		// Token: 0x04002554 RID: 9556
 		public bool IsDoubleBarrel;
 
-		// Token: 0x0400254D RID: 9549
+		// Token: 0x04002555 RID: 9557
 		public Transform muzzle;
 
-		// Token: 0x0400254E RID: 9550
+		// Token: 0x04002556 RID: 9558
 		public Transform muzzle2;
 
-		// Token: 0x0400254F RID: 9551
+		// Token: 0x04002557 RID: 9559
 		public Transform Laser;
 
-		// Token: 0x04002550 RID: 9552
+		// Token: 0x04002558 RID: 9560
 		public ItemActionFiringState state;
 
-		// Token: 0x04002551 RID: 9553
+		// Token: 0x04002559 RID: 9561
 		public float lastTimeTriggerPressed;
 
-		// Token: 0x04002552 RID: 9554
+		// Token: 0x0400255A RID: 9562
 		public Vector3i currentDiggingLocation;
 
-		// Token: 0x04002553 RID: 9555
+		// Token: 0x0400255B RID: 9563
 		public float curBlockDamagePerHit;
 
-		// Token: 0x04002554 RID: 9556
+		// Token: 0x0400255C RID: 9564
 		public float curBlockDamage;
 
-		// Token: 0x04002555 RID: 9557
+		// Token: 0x0400255D RID: 9565
 		public bool bReleased;
 
-		// Token: 0x04002556 RID: 9558
+		// Token: 0x0400255E RID: 9566
 		public bool bPressed;
 
-		// Token: 0x04002557 RID: 9559
+		// Token: 0x0400255F RID: 9567
 		public GameRandom rand;
 
-		// Token: 0x04002558 RID: 9560
+		// Token: 0x04002560 RID: 9568
 		public PerlinNoise MeanderNoise;
 
-		// Token: 0x04002559 RID: 9561
+		// Token: 0x04002561 RID: 9569
 		public byte curBurstCount;
 
-		// Token: 0x0400255A RID: 9562
+		// Token: 0x04002562 RID: 9570
 		public float lastAccuracy;
 
-		// Token: 0x0400255B RID: 9563
+		// Token: 0x04002563 RID: 9571
 		public float distance;
 
-		// Token: 0x0400255C RID: 9564
+		// Token: 0x04002564 RID: 9572
 		public float damageFalloffPercent;
 
-		// Token: 0x0400255D RID: 9565
+		// Token: 0x04002565 RID: 9573
 		public bool isReloadRequested;
 
-		// Token: 0x0400255E RID: 9566
+		// Token: 0x04002566 RID: 9574
 		public bool isReloading;
 
-		// Token: 0x0400255F RID: 9567
+		// Token: 0x04002567 RID: 9575
 		public bool isWeaponReloading;
 
-		// Token: 0x04002560 RID: 9568
+		// Token: 0x04002568 RID: 9576
 		public bool isReloadCancelled;
 
-		// Token: 0x04002561 RID: 9569
+		// Token: 0x04002569 RID: 9577
 		public bool isWeaponReloadCancelled;
 
-		// Token: 0x04002562 RID: 9570
+		// Token: 0x0400256A RID: 9578
 		public bool wasReloadCancelled;
 
-		// Token: 0x04002563 RID: 9571
+		// Token: 0x0400256B RID: 9579
 		public bool wasWeaponReloadCancelled;
 
-		// Token: 0x04002564 RID: 9572
+		// Token: 0x0400256C RID: 9580
 		public bool wasAiming;
 
-		// Token: 0x04002565 RID: 9573
+		// Token: 0x0400256D RID: 9581
 		public bool isChangingAmmoType;
 
-		// Token: 0x04002566 RID: 9574
+		// Token: 0x0400256E RID: 9582
 		public Transform ScopeTransform;
 
-		// Token: 0x04002567 RID: 9575
+		// Token: 0x0400256F RID: 9583
 		public Transform SideTransform;
 
-		// Token: 0x04002568 RID: 9576
+		// Token: 0x04002570 RID: 9584
 		public Transform BarrelTransform;
 
-		// Token: 0x04002569 RID: 9577
+		// Token: 0x04002571 RID: 9585
 		public bool hasScopeMod;
 
-		// Token: 0x0400256A RID: 9578
+		// Token: 0x04002572 RID: 9586
 		public bool hasSideMod;
 
-		// Token: 0x0400256B RID: 9579
+		// Token: 0x04002573 RID: 9587
 		public bool hasBarrelMod;
 
-		// Token: 0x0400256C RID: 9580
+		// Token: 0x04002574 RID: 9588
 		public bool IsFlashSuppressed;
 
-		// Token: 0x0400256D RID: 9581
+		// Token: 0x04002575 RID: 9589
 		public string SoundStart;
 
-		// Token: 0x0400256E RID: 9582
+		// Token: 0x04002576 RID: 9590
 		public string SoundLoop;
 
-		// Token: 0x0400256F RID: 9583
+		// Token: 0x04002577 RID: 9591
 		public string SoundEnd;
 
-		// Token: 0x04002570 RID: 9584
+		// Token: 0x04002578 RID: 9592
 		public float Delay;
 
-		// Token: 0x04002571 RID: 9585
+		// Token: 0x04002579 RID: 9593
 		public float OriginalDelay = -1f;
 
-		// Token: 0x04002572 RID: 9586
+		// Token: 0x0400257A RID: 9594
 		public bool burstShotStarted;
 
-		// Token: 0x04002573 RID: 9587
+		// Token: 0x0400257B RID: 9595
 		public bool burstShotFinished;
 
-		// Token: 0x04002574 RID: 9588
+		// Token: 0x0400257C RID: 9596
 		public bool bInitialPress;
 
-		// Token: 0x04002575 RID: 9589
+		// Token: 0x0400257D RID: 9597
 		public CollisionParticleController waterCollisionParticles = new CollisionParticleController();
 	}
 
-	// Token: 0x020005CE RID: 1486
+	// Token: 0x020005CD RID: 1485
 	[Flags]
 	public enum ReloadFlags
 	{
-		// Token: 0x04002577 RID: 9591
-		None = 0,
-		// Token: 0x04002578 RID: 9592
-		InvalidItem = 1,
-		// Token: 0x04002579 RID: 9593
-		AlreadyReloading = 2,
-		// Token: 0x0400257A RID: 9594
-		PendingInventoryActions = 4,
-		// Token: 0x0400257B RID: 9595
-		Jammed = 8,
-		// Token: 0x0400257C RID: 9596
-		OutOfAmmo = 16,
-		// Token: 0x0400257D RID: 9597
-		EmptyClip = 32,
-		// Token: 0x0400257E RID: 9598
-		PartialClip = 64,
 		// Token: 0x0400257F RID: 9599
-		FullClip = 128,
+		None = 0,
 		// Token: 0x04002580 RID: 9600
+		InvalidItem = 1,
+		// Token: 0x04002581 RID: 9601
+		AlreadyReloading = 2,
+		// Token: 0x04002582 RID: 9602
+		PendingInventoryActions = 4,
+		// Token: 0x04002583 RID: 9603
+		Jammed = 8,
+		// Token: 0x04002584 RID: 9604
+		OutOfAmmo = 16,
+		// Token: 0x04002585 RID: 9605
+		EmptyClip = 32,
+		// Token: 0x04002586 RID: 9606
+		PartialClip = 64,
+		// Token: 0x04002587 RID: 9607
+		FullClip = 128,
+		// Token: 0x04002588 RID: 9608
 		CompletelyOutOfAmmo = 48
 	}
 }

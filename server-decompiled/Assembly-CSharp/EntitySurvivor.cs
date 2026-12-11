@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020004C9 RID: 1225
+// Token: 0x020004C8 RID: 1224
 [Preserve]
 public class EntitySurvivor : EntityNPC
 {
-	// Token: 0x0600269B RID: 9883 RVA: 0x000EC5EE File Offset: 0x000EA7EE
+	// Token: 0x060026A5 RID: 9893 RVA: 0x000EC69E File Offset: 0x000EA89E
 	public EntitySurvivor()
 	{
 		this.npcID = "";

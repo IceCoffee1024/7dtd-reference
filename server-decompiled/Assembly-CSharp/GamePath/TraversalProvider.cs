@@ -3,17 +3,17 @@ using Pathfinding;
 
 namespace GamePath
 {
-	// Token: 0x02001934 RID: 6452
+	// Token: 0x02001946 RID: 6470
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public class TraversalProvider : ITraversalProvider
 	{
-		// Token: 0x0600C6A8 RID: 50856 RVA: 0x0048EDDC File Offset: 0x0048CFDC
+		// Token: 0x0600C718 RID: 50968 RVA: 0x004920C0 File Offset: 0x004902C0
 		public bool CanTraverseConnection(Path path, Connection conn)
 		{
 			return conn.node.Walkable && ((path.enabledTags >> (int)conn.node.Tag) & 1) != 0;
 		}
 
-		// Token: 0x0600C6A9 RID: 50857 RVA: 0x0048EE08 File Offset: 0x0048D008
+		// Token: 0x0600C719 RID: 50969 RVA: 0x004920EC File Offset: 0x004902EC
 		public bool CanTraverse(Path path, GraphNode node, int gridDirection)
 		{
 			if (!node.Walkable)
@@ -31,7 +31,7 @@ namespace GamePath
 			return ((path.enabledTags >> (int)node.Tag) & 1) != 0;
 		}
 
-		// Token: 0x0600C6AA RID: 50858 RVA: 0x0048EE5D File Offset: 0x0048D05D
+		// Token: 0x0600C71A RID: 50970 RVA: 0x00492141 File Offset: 0x00490341
 		public uint GetTraversalCost(Path path, GraphNode node)
 		{
 			return (uint)(node.Penalty * path.CostScale);

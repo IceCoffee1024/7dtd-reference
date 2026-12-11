@@ -1,23 +1,23 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Token: 0x02001431 RID: 5169
+// Token: 0x02001436 RID: 5174
 public class FastEnumIntEqualityComparer<TEnum> : IEqualityComparer<TEnum> where TEnum : struct, IConvertible
 {
-	// Token: 0x0600A1D1 RID: 41425 RVA: 0x003CCFAA File Offset: 0x003CB1AA
+	// Token: 0x0600A20A RID: 41482 RVA: 0x003CF5DE File Offset: 0x003CD7DE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int ToInt(TEnum _enum)
 	{
 		return EnumInt32ToInt.Convert<TEnum>(_enum);
 	}
 
-	// Token: 0x0600A1D2 RID: 41426 RVA: 0x003CCFB2 File Offset: 0x003CB1B2
+	// Token: 0x0600A20B RID: 41483 RVA: 0x003CF5E6 File Offset: 0x003CD7E6
 	public bool Equals(TEnum firstEnum, TEnum secondEnum)
 	{
 		return this.ToInt(firstEnum) == this.ToInt(secondEnum);
 	}
 
-	// Token: 0x0600A1D3 RID: 41427 RVA: 0x003CCFC4 File Offset: 0x003CB1C4
+	// Token: 0x0600A20C RID: 41484 RVA: 0x003CF5F8 File Offset: 0x003CD7F8
 	public int GetHashCode(TEnum firstEnum)
 	{
 		return this.ToInt(firstEnum);

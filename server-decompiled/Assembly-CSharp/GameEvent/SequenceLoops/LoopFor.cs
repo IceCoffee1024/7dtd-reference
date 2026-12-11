@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceLoops
 {
-	// Token: 0x020019A8 RID: 6568
+	// Token: 0x020019BA RID: 6586
 	[Preserve]
 	public class LoopFor : BaseLoop
 	{
-		// Token: 0x0600C9F5 RID: 51701 RVA: 0x0049A43C File Offset: 0x0049863C
+		// Token: 0x0600CA65 RID: 51813 RVA: 0x0049D718 File Offset: 0x0049B918
 		public override BaseAction.ActionCompleteStates OnPerformAction()
 		{
 			if (this.loopCount == -1)
@@ -32,7 +32,7 @@ namespace GameEvent.SequenceLoops
 			return BaseAction.ActionCompleteStates.InComplete;
 		}
 
-		// Token: 0x0600C9F6 RID: 51702 RVA: 0x0049A4D1 File Offset: 0x004986D1
+		// Token: 0x0600CA66 RID: 51814 RVA: 0x0049D7AD File Offset: 0x0049B9AD
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void OnReset()
 		{
@@ -41,14 +41,14 @@ namespace GameEvent.SequenceLoops
 			this.currentLoop = 0;
 		}
 
-		// Token: 0x0600C9F7 RID: 51703 RVA: 0x0049A4E7 File Offset: 0x004986E7
+		// Token: 0x0600CA67 RID: 51815 RVA: 0x0049D7C3 File Offset: 0x0049B9C3
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
 			properties.ParseString(LoopFor.PropLoopCount, ref this.loopCountText);
 		}
 
-		// Token: 0x0600C9F8 RID: 51704 RVA: 0x0049A501 File Offset: 0x00498701
+		// Token: 0x0600CA68 RID: 51816 RVA: 0x0049D7DD File Offset: 0x0049B9DD
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -58,18 +58,18 @@ namespace GameEvent.SequenceLoops
 			};
 		}
 
-		// Token: 0x040097DC RID: 38876
+		// Token: 0x04009847 RID: 38983
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int loopCount = -1;
 
-		// Token: 0x040097DD RID: 38877
+		// Token: 0x04009848 RID: 38984
 		[PublicizedFrom(EAccessModifier.Private)]
 		public int currentLoop;
 
-		// Token: 0x040097DE RID: 38878
+		// Token: 0x04009849 RID: 38985
 		public string loopCountText;
 
-		// Token: 0x040097DF RID: 38879
+		// Token: 0x0400984A RID: 38986
 		public static string PropLoopCount = "loop_count";
 	}
 }

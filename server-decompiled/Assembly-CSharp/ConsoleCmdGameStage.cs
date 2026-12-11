@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x0200021D RID: 541
+// Token: 0x0200021C RID: 540
 [Preserve]
 public class ConsoleCmdGameStage : ConsoleCmdAbstract
 {
-	// Token: 0x1700017B RID: 379
-	// (get) Token: 0x0600104A RID: 4170 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x1700017A RID: 378
+	// (get) Token: 0x06001054 RID: 4180 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -17,8 +17,8 @@ public class ConsoleCmdGameStage : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x1700017C RID: 380
-	// (get) Token: 0x0600104B RID: 4171 RVA: 0x0006064B File Offset: 0x0005E84B
+	// Token: 0x1700017B RID: 379
+	// (get) Token: 0x06001055 RID: 4181 RVA: 0x00060627 File Offset: 0x0005E827
 	public override DeviceFlag AllowedDeviceTypes
 	{
 		get
@@ -27,8 +27,8 @@ public class ConsoleCmdGameStage : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x1700017D RID: 381
-	// (get) Token: 0x0600104C RID: 4172 RVA: 0x0006064B File Offset: 0x0005E84B
+	// Token: 0x1700017C RID: 380
+	// (get) Token: 0x06001056 RID: 4182 RVA: 0x00060627 File Offset: 0x0005E827
 	public override DeviceFlag AllowedDeviceTypesClient
 	{
 		get
@@ -37,21 +37,21 @@ public class ConsoleCmdGameStage : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x0600104D RID: 4173 RVA: 0x00067741 File Offset: 0x00065941
+	// Token: 0x06001057 RID: 4183 RVA: 0x0006771D File Offset: 0x0006591D
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "gamestage" };
 	}
 
-	// Token: 0x0600104E RID: 4174 RVA: 0x00067751 File Offset: 0x00065951
+	// Token: 0x06001058 RID: 4184 RVA: 0x0006772D File Offset: 0x0006592D
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Shows the gamestage of the local player";
 	}
 
-	// Token: 0x0600104F RID: 4175 RVA: 0x00067758 File Offset: 0x00065958
+	// Token: 0x06001059 RID: 4185 RVA: 0x00067734 File Offset: 0x00065934
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		EntityPlayer primaryPlayer = GameManager.Instance.World.GetPrimaryPlayer();

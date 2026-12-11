@@ -2,26 +2,26 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020009BD RID: 2493
+// Token: 0x020009BE RID: 2494
 [Preserve]
 public class ObjectiveReturnToNPC : ObjectiveRandomGoto
 {
-	// Token: 0x060048E7 RID: 18663 RVA: 0x001CA59F File Offset: 0x001C879F
+	// Token: 0x06004906 RID: 18694 RVA: 0x001CAFC7 File Offset: 0x001C91C7
 	public override void SetupObjective()
 	{
 		this.keyword = Localization.Get("ObjectiveReturnToTrader_keyword", false, null) + ((base.OwnerQuest.CurrentState == Quest.QuestState.NotStarted) ? "" : ":");
 		this.completeWithinRange = false;
 	}
 
-	// Token: 0x060048E8 RID: 18664 RVA: 0x001CA5D8 File Offset: 0x001C87D8
+	// Token: 0x06004907 RID: 18695 RVA: 0x001CB000 File Offset: 0x001C9200
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void SetupIcon()
 	{
 		this.icon = "ui_game_symbol_quest";
 	}
 
-	// Token: 0x170007E5 RID: 2021
-	// (get) Token: 0x060048E9 RID: 18665 RVA: 0x00010E62 File Offset: 0x0000F062
+	// Token: 0x170007E4 RID: 2020
+	// (get) Token: 0x06004908 RID: 18696 RVA: 0x00010C96 File Offset: 0x0000EE96
 	public override bool PlayObjectiveComplete
 	{
 		get
@@ -30,7 +30,7 @@ public class ObjectiveReturnToNPC : ObjectiveRandomGoto
 		}
 	}
 
-	// Token: 0x060048EA RID: 18666 RVA: 0x001CA5E8 File Offset: 0x001C87E8
+	// Token: 0x06004909 RID: 18697 RVA: 0x001CB010 File Offset: 0x001C9210
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override Vector3 GetPosition()
 	{
@@ -52,7 +52,7 @@ public class ObjectiveReturnToNPC : ObjectiveRandomGoto
 		return Vector3.zero;
 	}
 
-	// Token: 0x060048EB RID: 18667 RVA: 0x001CA688 File Offset: 0x001C8888
+	// Token: 0x0600490A RID: 18698 RVA: 0x001CB0B0 File Offset: 0x001C92B0
 	public override void OnStart()
 	{
 		base.OnStart();
@@ -62,7 +62,7 @@ public class ObjectiveReturnToNPC : ObjectiveRandomGoto
 		}
 	}
 
-	// Token: 0x060048EC RID: 18668 RVA: 0x001CA6B8 File Offset: 0x001C88B8
+	// Token: 0x0600490B RID: 18699 RVA: 0x001CB0E0 File Offset: 0x001C92E0
 	public override BaseObjective Clone()
 	{
 		ObjectiveReturnToNPC objectiveReturnToNPC = new ObjectiveReturnToNPC();

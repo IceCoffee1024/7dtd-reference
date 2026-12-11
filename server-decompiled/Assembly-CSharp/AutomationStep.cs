@@ -7,7 +7,7 @@ using UnityEngine;
 [Serializable]
 public class AutomationStep
 {
-	// Token: 0x06000276 RID: 630 RVA: 0x00013FD8 File Offset: 0x000121D8
+	// Token: 0x06000275 RID: 629 RVA: 0x00013E0C File Offset: 0x0001200C
 	public static AutomationStep LoadGame(string world, string gameName)
 	{
 		return new AutomationStep
@@ -18,7 +18,7 @@ public class AutomationStep
 		};
 	}
 
-	// Token: 0x06000277 RID: 631 RVA: 0x00013FF4 File Offset: 0x000121F4
+	// Token: 0x06000276 RID: 630 RVA: 0x00013E28 File Offset: 0x00012028
 	public static AutomationStep PreparePlayer()
 	{
 		return new AutomationStep
@@ -27,7 +27,7 @@ public class AutomationStep
 		};
 	}
 
-	// Token: 0x06000278 RID: 632 RVA: 0x00014002 File Offset: 0x00012202
+	// Token: 0x06000277 RID: 631 RVA: 0x00013E36 File Offset: 0x00012036
 	public static AutomationStep Teleport(Vector3 pos, Vector3 look)
 	{
 		return new AutomationStep
@@ -38,7 +38,7 @@ public class AutomationStep
 		};
 	}
 
-	// Token: 0x06000279 RID: 633 RVA: 0x0001401E File Offset: 0x0001221E
+	// Token: 0x06000278 RID: 632 RVA: 0x00013E52 File Offset: 0x00012052
 	public static AutomationStep Wait(float secs)
 	{
 		return new AutomationStep
@@ -48,7 +48,7 @@ public class AutomationStep
 		};
 	}
 
-	// Token: 0x0600027A RID: 634 RVA: 0x00014033 File Offset: 0x00012233
+	// Token: 0x06000279 RID: 633 RVA: 0x00013E67 File Offset: 0x00012067
 	public static AutomationStep MoveLine(Vector3 dest, float dur)
 	{
 		return new AutomationStep
@@ -59,7 +59,7 @@ public class AutomationStep
 		};
 	}
 
-	// Token: 0x0600027B RID: 635 RVA: 0x0001404F File Offset: 0x0001224F
+	// Token: 0x0600027A RID: 634 RVA: 0x00013E83 File Offset: 0x00012083
 	public static AutomationStep MoveLine(Vector3 start, Vector3 dest, float dur)
 	{
 		return new AutomationStep
@@ -72,7 +72,7 @@ public class AutomationStep
 		};
 	}
 
-	// Token: 0x0600027C RID: 636 RVA: 0x00014079 File Offset: 0x00012279
+	// Token: 0x0600027B RID: 635 RVA: 0x00013EAD File Offset: 0x000120AD
 	public static AutomationStep MovePingPong(Vector3 a, Vector3 b, int count, float legDuration)
 	{
 		return new AutomationStep
@@ -85,7 +85,7 @@ public class AutomationStep
 		};
 	}
 
-	// Token: 0x0600027D RID: 637 RVA: 0x000140AA File Offset: 0x000122AA
+	// Token: 0x0600027C RID: 636 RVA: 0x00013EDE File Offset: 0x000120DE
 	public static AutomationStep Orbit(Vector3 center, float dur, bool lookForward = true, bool isFlipped = false)
 	{
 		return new AutomationStep
@@ -98,7 +98,7 @@ public class AutomationStep
 		};
 	}
 
-	// Token: 0x0600027E RID: 638 RVA: 0x000140D4 File Offset: 0x000122D4
+	// Token: 0x0600027D RID: 637 RVA: 0x00013F08 File Offset: 0x00012108
 	public static AutomationStep WaitForChunksLoaded()
 	{
 		return new AutomationStep
@@ -107,7 +107,7 @@ public class AutomationStep
 		};
 	}
 
-	// Token: 0x0600027F RID: 639 RVA: 0x000140E2 File Offset: 0x000122E2
+	// Token: 0x0600027E RID: 638 RVA: 0x00013F16 File Offset: 0x00012116
 	public static AutomationStep StartPerfSession(int runs)
 	{
 		return new AutomationStep
@@ -117,7 +117,7 @@ public class AutomationStep
 		};
 	}
 
-	// Token: 0x06000280 RID: 640 RVA: 0x000140F7 File Offset: 0x000122F7
+	// Token: 0x0600027F RID: 639 RVA: 0x00013F2B File Offset: 0x0001212B
 	public static AutomationStep StopPerfSession()
 	{
 		return new AutomationStep
@@ -126,7 +126,7 @@ public class AutomationStep
 		};
 	}
 
-	// Token: 0x06000281 RID: 641 RVA: 0x00014105 File Offset: 0x00012305
+	// Token: 0x06000280 RID: 640 RVA: 0x00013F39 File Offset: 0x00012139
 	public static AutomationStep StartPerfCapture(int fps = 30, string prefix = "")
 	{
 		return new AutomationStep
@@ -137,7 +137,7 @@ public class AutomationStep
 		};
 	}
 
-	// Token: 0x06000282 RID: 642 RVA: 0x00014122 File Offset: 0x00012322
+	// Token: 0x06000281 RID: 641 RVA: 0x00013F56 File Offset: 0x00012156
 	public static AutomationStep StopPerfCapture()
 	{
 		return new AutomationStep
@@ -146,7 +146,7 @@ public class AutomationStep
 		};
 	}
 
-	// Token: 0x06000283 RID: 643 RVA: 0x00014131 File Offset: 0x00012331
+	// Token: 0x06000282 RID: 642 RVA: 0x00013F65 File Offset: 0x00012165
 	public static AutomationStep ExitToMenu()
 	{
 		return new AutomationStep
@@ -155,7 +155,7 @@ public class AutomationStep
 		};
 	}
 
-	// Token: 0x06000284 RID: 644 RVA: 0x00014140 File Offset: 0x00012340
+	// Token: 0x06000283 RID: 643 RVA: 0x00013F74 File Offset: 0x00012174
 	public static AutomationStep Cleanup()
 	{
 		return new AutomationStep
@@ -164,7 +164,7 @@ public class AutomationStep
 		};
 	}
 
-	// Token: 0x06000285 RID: 645 RVA: 0x0001414F File Offset: 0x0001234F
+	// Token: 0x06000284 RID: 644 RVA: 0x00013F83 File Offset: 0x00012183
 	public static AutomationStep AutomationComplete(string url = "")
 	{
 		return new AutomationStep
@@ -174,7 +174,7 @@ public class AutomationStep
 		};
 	}
 
-	// Token: 0x06000286 RID: 646 RVA: 0x00014165 File Offset: 0x00012365
+	// Token: 0x06000285 RID: 645 RVA: 0x00013F99 File Offset: 0x00012199
 	public static AutomationStep LogError(string text = "")
 	{
 		return new AutomationStep
@@ -184,7 +184,7 @@ public class AutomationStep
 		};
 	}
 
-	// Token: 0x06000287 RID: 647 RVA: 0x0001417B File Offset: 0x0001237B
+	// Token: 0x06000286 RID: 646 RVA: 0x00013FAF File Offset: 0x000121AF
 	public static AutomationStep DeleteSave(string world, string gameName)
 	{
 		return new AutomationStep
@@ -195,7 +195,7 @@ public class AutomationStep
 		};
 	}
 
-	// Token: 0x06000288 RID: 648 RVA: 0x00014198 File Offset: 0x00012398
+	// Token: 0x06000287 RID: 647 RVA: 0x00013FCC File Offset: 0x000121CC
 	public static AutomationStep ConsoleCmd(string command)
 	{
 		return new AutomationStep
@@ -205,7 +205,7 @@ public class AutomationStep
 		};
 	}
 
-	// Token: 0x06000289 RID: 649 RVA: 0x000141B0 File Offset: 0x000123B0
+	// Token: 0x06000288 RID: 648 RVA: 0x00013FE4 File Offset: 0x000121E4
 	public string Describe(int index)
 	{
 		string text;
@@ -285,7 +285,7 @@ public class AutomationStep
 		return string.Format("  [{0:D2}] {1}", index, text2);
 	}
 
-	// Token: 0x0600028A RID: 650 RVA: 0x000144B6 File Offset: 0x000126B6
+	// Token: 0x06000289 RID: 649 RVA: 0x000142EA File Offset: 0x000124EA
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string Fmt(Vector3 v)
 	{

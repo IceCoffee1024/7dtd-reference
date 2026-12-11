@@ -2,24 +2,24 @@
 
 namespace SharpEXR.AttributeTypes
 {
-	// Token: 0x02001734 RID: 5940
+	// Token: 0x02001744 RID: 5956
 	public struct V2F
 	{
-		// Token: 0x0600B959 RID: 47449 RVA: 0x004460F3 File Offset: 0x004442F3
+		// Token: 0x0600B9BF RID: 47551 RVA: 0x0044917B File Offset: 0x0044737B
 		public V2F(float v0, float v1)
 		{
 			this.V0 = v0;
 			this.V1 = v1;
 		}
 
-		// Token: 0x0600B95A RID: 47450 RVA: 0x00446103 File Offset: 0x00444303
+		// Token: 0x0600B9C0 RID: 47552 RVA: 0x0044918B File Offset: 0x0044738B
 		public override string ToString()
 		{
 			return string.Format("{0}: {1}, {2}", base.GetType().Name, this.V0, this.V1);
 		}
 
-		// Token: 0x17001743 RID: 5955
-		// (get) Token: 0x0600B95B RID: 47451 RVA: 0x0044613A File Offset: 0x0044433A
+		// Token: 0x17001759 RID: 5977
+		// (get) Token: 0x0600B9C1 RID: 47553 RVA: 0x004491C2 File Offset: 0x004473C2
 		public float X
 		{
 			get
@@ -28,8 +28,8 @@ namespace SharpEXR.AttributeTypes
 			}
 		}
 
-		// Token: 0x17001744 RID: 5956
-		// (get) Token: 0x0600B95C RID: 47452 RVA: 0x00446142 File Offset: 0x00444342
+		// Token: 0x1700175A RID: 5978
+		// (get) Token: 0x0600B9C2 RID: 47554 RVA: 0x004491CA File Offset: 0x004473CA
 		public float Y
 		{
 			get
@@ -38,10 +38,10 @@ namespace SharpEXR.AttributeTypes
 			}
 		}
 
-		// Token: 0x04008A5D RID: 35421
+		// Token: 0x04008ABF RID: 35519
 		public float V0;
 
-		// Token: 0x04008A5E RID: 35422
+		// Token: 0x04008AC0 RID: 35520
 		public float V1;
 	}
 }

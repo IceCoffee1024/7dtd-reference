@@ -4,11 +4,11 @@ using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
-// Token: 0x02001439 RID: 5177
+// Token: 0x0200143E RID: 5182
 public class GameObjectPool
 {
-	// Token: 0x1700133A RID: 4922
-	// (get) Token: 0x0600A22C RID: 41516 RVA: 0x003CE6A8 File Offset: 0x003CC8A8
+	// Token: 0x17001340 RID: 4928
+	// (get) Token: 0x0600A265 RID: 41573 RVA: 0x003D0D2C File Offset: 0x003CEF2C
 	public static GameObjectPool Instance
 	{
 		get
@@ -21,9 +21,9 @@ public class GameObjectPool
 		}
 	}
 
-	// Token: 0x1700133B RID: 4923
-	// (get) Token: 0x0600A22D RID: 41517 RVA: 0x003CE6BB File Offset: 0x003CC8BB
-	// (set) Token: 0x0600A22E RID: 41518 RVA: 0x003CE6C3 File Offset: 0x003CC8C3
+	// Token: 0x17001341 RID: 4929
+	// (get) Token: 0x0600A266 RID: 41574 RVA: 0x003D0D3F File Offset: 0x003CEF3F
+	// (set) Token: 0x0600A267 RID: 41575 RVA: 0x003D0D47 File Offset: 0x003CEF47
 	public int MaxPooledInstancesPerItem
 	{
 		get
@@ -37,9 +37,9 @@ public class GameObjectPool
 		}
 	}
 
-	// Token: 0x1700133C RID: 4924
-	// (get) Token: 0x0600A22F RID: 41519 RVA: 0x003CE6EB File Offset: 0x003CC8EB
-	// (set) Token: 0x0600A230 RID: 41520 RVA: 0x003CE6F3 File Offset: 0x003CC8F3
+	// Token: 0x17001342 RID: 4930
+	// (get) Token: 0x0600A268 RID: 41576 RVA: 0x003D0D6F File Offset: 0x003CEF6F
+	// (set) Token: 0x0600A269 RID: 41577 RVA: 0x003D0D77 File Offset: 0x003CEF77
 	public int MaxDestroysPerUpdate
 	{
 		get
@@ -53,9 +53,9 @@ public class GameObjectPool
 		}
 	}
 
-	// Token: 0x1700133D RID: 4925
-	// (get) Token: 0x0600A231 RID: 41521 RVA: 0x003CE71B File Offset: 0x003CC91B
-	// (set) Token: 0x0600A232 RID: 41522 RVA: 0x003CE723 File Offset: 0x003CC923
+	// Token: 0x17001343 RID: 4931
+	// (get) Token: 0x0600A26A RID: 41578 RVA: 0x003D0D9F File Offset: 0x003CEF9F
+	// (set) Token: 0x0600A26B RID: 41579 RVA: 0x003D0DA7 File Offset: 0x003CEFA7
 	public GameObjectPool.ShrinkThreshold ShrinkThresholdHigh
 	{
 		get
@@ -69,9 +69,9 @@ public class GameObjectPool
 		}
 	}
 
-	// Token: 0x1700133E RID: 4926
-	// (get) Token: 0x0600A233 RID: 41523 RVA: 0x003CE74B File Offset: 0x003CC94B
-	// (set) Token: 0x0600A234 RID: 41524 RVA: 0x003CE753 File Offset: 0x003CC953
+	// Token: 0x17001344 RID: 4932
+	// (get) Token: 0x0600A26C RID: 41580 RVA: 0x003D0DCF File Offset: 0x003CEFCF
+	// (set) Token: 0x0600A26D RID: 41581 RVA: 0x003D0DD7 File Offset: 0x003CEFD7
 	public GameObjectPool.ShrinkThreshold ShrinkThresholdMedium
 	{
 		get
@@ -85,9 +85,9 @@ public class GameObjectPool
 		}
 	}
 
-	// Token: 0x1700133F RID: 4927
-	// (get) Token: 0x0600A235 RID: 41525 RVA: 0x003CE77B File Offset: 0x003CC97B
-	// (set) Token: 0x0600A236 RID: 41526 RVA: 0x003CE783 File Offset: 0x003CC983
+	// Token: 0x17001345 RID: 4933
+	// (get) Token: 0x0600A26E RID: 41582 RVA: 0x003D0DFF File Offset: 0x003CEFFF
+	// (set) Token: 0x0600A26F RID: 41583 RVA: 0x003D0E07 File Offset: 0x003CF007
 	public GameObjectPool.ShrinkThreshold ShrinkThresholdLow
 	{
 		get
@@ -101,21 +101,21 @@ public class GameObjectPool
 		}
 	}
 
-	// Token: 0x0600A237 RID: 41527 RVA: 0x003CE7AB File Offset: 0x003CC9AB
+	// Token: 0x0600A270 RID: 41584 RVA: 0x003D0E2F File Offset: 0x003CF02F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void Instantiate()
 	{
 		GameObjectPool.instance = new GameObjectPool();
 	}
 
-	// Token: 0x0600A238 RID: 41528 RVA: 0x003CE7B7 File Offset: 0x003CC9B7
+	// Token: 0x0600A271 RID: 41585 RVA: 0x003D0E3B File Offset: 0x003CF03B
 	public void Init()
 	{
 		PlatformOptimizations.ConfigureGameObjectPoolForPlatform(this);
 		this.tintMaskShader = GlobalAssets.FindShader("Game/Entity Tint Mask");
 	}
 
-	// Token: 0x0600A239 RID: 41529 RVA: 0x003CE7D0 File Offset: 0x003CC9D0
+	// Token: 0x0600A272 RID: 41586 RVA: 0x003D0E54 File Offset: 0x003CF054
 	public void Cleanup()
 	{
 		foreach (KeyValuePair<string, GameObjectPool.PoolItem> keyValuePair in this.pool)
@@ -139,7 +139,7 @@ public class GameObjectPool
 		this.asyncItems.Clear();
 	}
 
-	// Token: 0x0600A23A RID: 41530 RVA: 0x003CE8AC File Offset: 0x003CCAAC
+	// Token: 0x0600A273 RID: 41587 RVA: 0x003D0F30 File Offset: 0x003CF130
 	public void FrameUpdate()
 	{
 		float time = Time.time;
@@ -209,7 +209,7 @@ public class GameObjectPool
 		}
 	}
 
-	// Token: 0x0600A23B RID: 41531 RVA: 0x003CEAAC File Offset: 0x003CCCAC
+	// Token: 0x0600A274 RID: 41588 RVA: 0x003D1130 File Offset: 0x003CF330
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameObjectPool.ShrinkThreshold GetShrinkThreshold(int count)
 	{
@@ -228,7 +228,7 @@ public class GameObjectPool
 		return this.shrinkThresholdMin;
 	}
 
-	// Token: 0x0600A23C RID: 41532 RVA: 0x003CEB00 File Offset: 0x003CCD00
+	// Token: 0x0600A275 RID: 41589 RVA: 0x003D1184 File Offset: 0x003CF384
 	public void AddPooledObject(string name, GameObjectPool.LoadCallback _loadCallback, GameObjectPool.CreateCallback _createOnceToAllCallback, GameObjectPool.CreateCallback _createCallback)
 	{
 		GameObjectPool.PoolItem poolItem;
@@ -254,7 +254,7 @@ public class GameObjectPool
 		}
 	}
 
-	// Token: 0x0600A23D RID: 41533 RVA: 0x003CEB92 File Offset: 0x003CCD92
+	// Token: 0x0600A276 RID: 41590 RVA: 0x003D1216 File Offset: 0x003CF416
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setItemPrefab(GameObjectPool.PoolItem item, GameObject go)
 	{
@@ -262,7 +262,7 @@ public class GameObjectPool
 		this.getOriginalTint(item, go);
 	}
 
-	// Token: 0x0600A23E RID: 41534 RVA: 0x003CEBA4 File Offset: 0x003CCDA4
+	// Token: 0x0600A277 RID: 41591 RVA: 0x003D1228 File Offset: 0x003CF428
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void getOriginalTint(GameObjectPool.PoolItem item, GameObject go)
 	{
@@ -296,20 +296,20 @@ public class GameObjectPool
 		}
 	}
 
-	// Token: 0x0600A23F RID: 41535 RVA: 0x003CEC7C File Offset: 0x003CCE7C
+	// Token: 0x0600A278 RID: 41592 RVA: 0x003D1300 File Offset: 0x003CF500
 	public GameObject GetObjectForType(string objectType)
 	{
 		Color color;
 		return this.GetObjectForType(objectType, out color);
 	}
 
-	// Token: 0x0600A240 RID: 41536 RVA: 0x003CEC94 File Offset: 0x003CCE94
+	// Token: 0x0600A279 RID: 41593 RVA: 0x003D1318 File Offset: 0x003CF518
 	public GameObject GetObjectForType(string objectType, out Color originalTint)
 	{
 		GameObjectPool.PoolItem poolItem;
 		if (!this.pool.TryGetValue(objectType, out poolItem))
 		{
-			Log.Error("GameObjectPool GetObjectForType {0} unknown", new object[] { objectType });
+			Log.Error("GameObjectPool GetObjectForType " + objectType + " unknown");
 			originalTint = Color.white;
 			return null;
 		}
@@ -340,13 +340,13 @@ public class GameObjectPool
 		return poolItem.Instantiate();
 	}
 
-	// Token: 0x0600A241 RID: 41537 RVA: 0x003CED60 File Offset: 0x003CCF60
+	// Token: 0x0600A27A RID: 41594 RVA: 0x003D13E4 File Offset: 0x003CF5E4
 	public GameObjectPool.AsyncItem GetObjectsForTypeAsync(string objectType, int _count, GameObjectPool.CreateAsyncCallback _callback, object _userData)
 	{
 		GameObjectPool.PoolItem poolItem;
 		if (!this.pool.TryGetValue(objectType, out poolItem))
 		{
-			Log.Error("GameObjectPool GetObjectForType {0} unknown", new object[] { objectType });
+			Log.Error("GameObjectPool GetObjectForType " + objectType + " unknown");
 			return null;
 		}
 		GameObject gameObject = poolItem.prefab;
@@ -399,7 +399,7 @@ public class GameObjectPool
 		return asyncItem;
 	}
 
-	// Token: 0x0600A242 RID: 41538 RVA: 0x003CEEC8 File Offset: 0x003CD0C8
+	// Token: 0x0600A27B RID: 41595 RVA: 0x003D154C File Offset: 0x003CF74C
 	public void CancelAsync(GameObjectPool.AsyncItem _ai)
 	{
 		if (this.asyncItems.Remove(_ai))
@@ -417,13 +417,13 @@ public class GameObjectPool
 		}
 	}
 
-	// Token: 0x0600A243 RID: 41539 RVA: 0x003CEF1E File Offset: 0x003CD11E
+	// Token: 0x0600A27C RID: 41596 RVA: 0x003D15A2 File Offset: 0x003CF7A2
 	public void PoolObjectAsync(GameObject obj)
 	{
 		this.PoolObject(obj);
 	}
 
-	// Token: 0x0600A244 RID: 41540 RVA: 0x003CEF28 File Offset: 0x003CD128
+	// Token: 0x0600A27D RID: 41597 RVA: 0x003D15AC File Offset: 0x003CF7AC
 	public void PoolObject(GameObject obj)
 	{
 		if (!obj)
@@ -456,7 +456,7 @@ public class GameObjectPool
 		}
 	}
 
-	// Token: 0x0600A245 RID: 41541 RVA: 0x003CEFC6 File Offset: 0x003CD1C6
+	// Token: 0x0600A27E RID: 41598 RVA: 0x003D164A File Offset: 0x003CF84A
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void DestroyObject(GameObject obj)
 	{
@@ -466,7 +466,7 @@ public class GameObjectPool
 		global::UnityEngine.Object.Destroy(obj);
 	}
 
-	// Token: 0x0600A246 RID: 41542 RVA: 0x003CEFF0 File Offset: 0x003CD1F0
+	// Token: 0x0600A27F RID: 41599 RVA: 0x003D1674 File Offset: 0x003CF874
 	public void CmdList(string _mode)
 	{
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("Pool objects:");
@@ -526,7 +526,7 @@ public class GameObjectPool
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output(text);
 	}
 
-	// Token: 0x0600A247 RID: 41543 RVA: 0x003CF228 File Offset: 0x003CD428
+	// Token: 0x0600A280 RID: 41600 RVA: 0x003D18AC File Offset: 0x003CFAAC
 	public void CmdShrink()
 	{
 		bool flag;
@@ -548,7 +548,7 @@ public class GameObjectPool
 		while (flag);
 	}
 
-	// Token: 0x0600A248 RID: 41544 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600A281 RID: 41601 RVA: 0x000027FC File Offset: 0x000009FC
 	[Conditional("DEBUG_GOPOOL_PROFILE")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -556,7 +556,7 @@ public class GameObjectPool
 	{
 	}
 
-	// Token: 0x0600A249 RID: 41545 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600A282 RID: 41602 RVA: 0x000027FC File Offset: 0x000009FC
 	[Conditional("DEBUG_GOPOOL_PROFILE")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -564,90 +564,90 @@ public class GameObjectPool
 	{
 	}
 
-	// Token: 0x04007A0B RID: 31243
+	// Token: 0x04007A2F RID: 31279
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cActivePoolAddAtCount = 1;
 
-	// Token: 0x04007A0C RID: 31244
+	// Token: 0x04007A30 RID: 31280
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cActivePoolMinCount = 0;
 
-	// Token: 0x04007A0D RID: 31245
+	// Token: 0x04007A31 RID: 31281
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cActivePoolRemoveDelay = 10f;
 
-	// Token: 0x04007A0E RID: 31246
+	// Token: 0x04007A32 RID: 31282
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static GameObjectPool instance;
 
-	// Token: 0x04007A0F RID: 31247
+	// Token: 0x04007A33 RID: 31283
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Shader tintMaskShader;
 
-	// Token: 0x04007A10 RID: 31248
+	// Token: 0x04007A34 RID: 31284
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Dictionary<string, GameObjectPool.PoolItem> pool = new Dictionary<string, GameObjectPool.PoolItem>();
 
-	// Token: 0x04007A11 RID: 31249
+	// Token: 0x04007A35 RID: 31285
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<GameObjectPool.PoolItem> activePool = new List<GameObjectPool.PoolItem>();
 
-	// Token: 0x04007A12 RID: 31250
+	// Token: 0x04007A36 RID: 31286
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<GameObjectPool.AsyncItem> asyncItems = new List<GameObjectPool.AsyncItem>();
 
-	// Token: 0x04007A13 RID: 31251
+	// Token: 0x04007A37 RID: 31287
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cAsyncPoolObjsCount = 128;
 
-	// Token: 0x04007A14 RID: 31252
+	// Token: 0x04007A38 RID: 31288
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameObject[] asyncPoolObjs = new GameObject[128];
 
-	// Token: 0x04007A15 RID: 31253
+	// Token: 0x04007A39 RID: 31289
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<Renderer> tempRenderers = new List<Renderer>();
 
-	// Token: 0x04007A16 RID: 31254
+	// Token: 0x04007A3A RID: 31290
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int maxPooledInstancesPerItem = 200;
 
-	// Token: 0x04007A17 RID: 31255
+	// Token: 0x04007A3B RID: 31291
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int maxDestroysPerUpdate = 1;
 
-	// Token: 0x04007A18 RID: 31256
+	// Token: 0x04007A3C RID: 31292
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameObjectPool.ShrinkThreshold shrinkThresholdHigh = new GameObjectPool.ShrinkThreshold(100, 1, 0.1f);
 
-	// Token: 0x04007A19 RID: 31257
+	// Token: 0x04007A3D RID: 31293
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameObjectPool.ShrinkThreshold shrinkThresholdMedium = new GameObjectPool.ShrinkThreshold(40, 1, 0.5f);
 
-	// Token: 0x04007A1A RID: 31258
+	// Token: 0x04007A3E RID: 31294
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameObjectPool.ShrinkThreshold shrinkThresholdLow = new GameObjectPool.ShrinkThreshold(12, 1, 3f);
 
-	// Token: 0x04007A1B RID: 31259
+	// Token: 0x04007A3F RID: 31295
 	[PublicizedFrom(EAccessModifier.Private)]
 	public GameObjectPool.ShrinkThreshold shrinkThresholdMin = new GameObjectPool.ShrinkThreshold(0, 1, 10f);
 
-	// Token: 0x0200143A RID: 5178
-	// (Invoke) Token: 0x0600A24C RID: 41548
+	// Token: 0x0200143F RID: 5183
+	// (Invoke) Token: 0x0600A285 RID: 41605
 	public delegate Transform LoadCallback();
 
-	// Token: 0x0200143B RID: 5179
-	// (Invoke) Token: 0x0600A250 RID: 41552
+	// Token: 0x02001440 RID: 5184
+	// (Invoke) Token: 0x0600A289 RID: 41609
 	public delegate void CreateCallback(GameObject obj);
 
-	// Token: 0x0200143C RID: 5180
-	// (Invoke) Token: 0x0600A254 RID: 41556
+	// Token: 0x02001441 RID: 5185
+	// (Invoke) Token: 0x0600A28D RID: 41613
 	public delegate void CreateAsyncCallback(object _userData, global::UnityEngine.Object[] _objs, int _objsCount, bool _isAsync);
 
-	// Token: 0x0200143D RID: 5181
+	// Token: 0x02001442 RID: 5186
 	public class PoolItem
 	{
-		// Token: 0x0600A257 RID: 41559 RVA: 0x003CF330 File Offset: 0x003CD530
+		// Token: 0x0600A290 RID: 41616 RVA: 0x003D19B4 File Offset: 0x003CFBB4
 		public GameObject Instantiate()
 		{
 			this.activeCount++;
@@ -665,54 +665,54 @@ public class GameObjectPool
 			return gameObject;
 		}
 
-		// Token: 0x04007A1C RID: 31260
+		// Token: 0x04007A40 RID: 31296
 		public string name;
 
-		// Token: 0x04007A1D RID: 31261
+		// Token: 0x04007A41 RID: 31297
 		public GameObject prefab;
 
-		// Token: 0x04007A1E RID: 31262
+		// Token: 0x04007A42 RID: 31298
 		public GameObjectPool.LoadCallback loadCallback;
 
-		// Token: 0x04007A1F RID: 31263
+		// Token: 0x04007A43 RID: 31299
 		public GameObjectPool.CreateCallback createOnceToAllCallback;
 
-		// Token: 0x04007A20 RID: 31264
+		// Token: 0x04007A44 RID: 31300
 		public GameObjectPool.CreateCallback createCallback;
 
-		// Token: 0x04007A21 RID: 31265
+		// Token: 0x04007A45 RID: 31301
 		public List<GameObject> objs;
 
-		// Token: 0x04007A22 RID: 31266
+		// Token: 0x04007A46 RID: 31302
 		public float updateTime;
 
-		// Token: 0x04007A23 RID: 31267
+		// Token: 0x04007A47 RID: 31303
 		public int activeCount;
 
-		// Token: 0x04007A24 RID: 31268
+		// Token: 0x04007A48 RID: 31304
 		public Color originalTint;
 	}
 
-	// Token: 0x0200143E RID: 5182
+	// Token: 0x02001443 RID: 5187
 	public class AsyncItem
 	{
-		// Token: 0x04007A25 RID: 31269
+		// Token: 0x04007A49 RID: 31305
 		public GameObjectPool.PoolItem item;
 
-		// Token: 0x04007A26 RID: 31270
+		// Token: 0x04007A4A RID: 31306
 		public GameObjectPool.CreateAsyncCallback callback;
 
-		// Token: 0x04007A27 RID: 31271
+		// Token: 0x04007A4B RID: 31307
 		public AsyncInstantiateOperation async;
 
-		// Token: 0x04007A28 RID: 31272
+		// Token: 0x04007A4C RID: 31308
 		public object userData;
 	}
 
-	// Token: 0x0200143F RID: 5183
+	// Token: 0x02001444 RID: 5188
 	public struct ShrinkThreshold
 	{
-		// Token: 0x0600A25A RID: 41562 RVA: 0x003CF393 File Offset: 0x003CD593
+		// Token: 0x0600A293 RID: 41619 RVA: 0x003D1A17 File Offset: 0x003CFC17
 		public ShrinkThreshold(int count, int destroyCount, float delay)
 		{
 			this.Count = count;
@@ -720,19 +720,19 @@ public class GameObjectPool
 			this.Delay = delay;
 		}
 
-		// Token: 0x0600A25B RID: 41563 RVA: 0x003CF3AC File Offset: 0x003CD5AC
+		// Token: 0x0600A294 RID: 41620 RVA: 0x003D1A30 File Offset: 0x003CFC30
 		public override string ToString()
 		{
 			return string.Format("({0} = {1}, {2} = {3}, {4} = {5:F2}s)", new object[] { "Count", this.Count, "DestroyCount", this.DestroyCount, "Delay", this.Delay });
 		}
 
-		// Token: 0x04007A29 RID: 31273
+		// Token: 0x04007A4D RID: 31309
 		public int Count;
 
-		// Token: 0x04007A2A RID: 31274
+		// Token: 0x04007A4E RID: 31310
 		public int DestroyCount;
 
-		// Token: 0x04007A2B RID: 31275
+		// Token: 0x04007A4F RID: 31311
 		public float Delay;
 	}
 }

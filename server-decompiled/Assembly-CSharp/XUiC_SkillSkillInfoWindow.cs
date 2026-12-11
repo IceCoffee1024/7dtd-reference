@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02001089 RID: 4233
+// Token: 0x0200108B RID: 4235
 [Preserve]
 public class XUiC_SkillSkillInfoWindow : XUiC_InfoWindow
 {
-	// Token: 0x17000FD9 RID: 4057
-	// (get) Token: 0x0600862B RID: 34347 RVA: 0x003348E6 File Offset: 0x00332AE6
+	// Token: 0x17000FDC RID: 4060
+	// (get) Token: 0x06008651 RID: 34385 RVA: 0x00336226 File Offset: 0x00334426
 	public ProgressionValue CurrentSkill
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -22,14 +22,14 @@ public class XUiC_SkillSkillInfoWindow : XUiC_InfoWindow
 		}
 	}
 
-	// Token: 0x0600862C RID: 34348 RVA: 0x00334919 File Offset: 0x00332B19
+	// Token: 0x06008652 RID: 34386 RVA: 0x00336259 File Offset: 0x00334459
 	public override void Init()
 	{
 		base.Init();
 		base.GetChildrenByType<XUiC_SkillSkillMilestone>(this.levelEntries);
 	}
 
-	// Token: 0x0600862D RID: 34349 RVA: 0x00334930 File Offset: 0x00332B30
+	// Token: 0x06008653 RID: 34387 RVA: 0x00336270 File Offset: 0x00334470
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateSkill()
 	{
@@ -110,14 +110,14 @@ public class XUiC_SkillSkillInfoWindow : XUiC_InfoWindow
 		}
 	}
 
-	// Token: 0x0600862E RID: 34350 RVA: 0x0029A895 File Offset: 0x00298A95
+	// Token: 0x06008654 RID: 34388 RVA: 0x0029BD05 File Offset: 0x00299F05
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.IsDirty = true;
 	}
 
-	// Token: 0x0600862F RID: 34351 RVA: 0x00334CD4 File Offset: 0x00332ED4
+	// Token: 0x06008655 RID: 34389 RVA: 0x00336614 File Offset: 0x00334814
 	public override void Update(float _dt)
 	{
 		if (this.IsDirty)
@@ -129,7 +129,7 @@ public class XUiC_SkillSkillInfoWindow : XUiC_InfoWindow
 		base.Update(_dt);
 	}
 
-	// Token: 0x06008630 RID: 34352 RVA: 0x00334CF8 File Offset: 0x00332EF8
+	// Token: 0x06008656 RID: 34390 RVA: 0x00336638 File Offset: 0x00334838
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override bool GetBindingValueInternal(ref string _value, string _bindingName)
 	{
@@ -288,47 +288,47 @@ public class XUiC_SkillSkillInfoWindow : XUiC_InfoWindow
 		return base.GetBindingValueInternal(ref _value, _bindingName);
 	}
 
-	// Token: 0x040063C3 RID: 25539
+	// Token: 0x040063D8 RID: 25560
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<XUiC_SkillSkillMilestone> levelEntries = new List<XUiC_SkillSkillMilestone>();
 
-	// Token: 0x040063C4 RID: 25540
+	// Token: 0x040063D9 RID: 25561
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<string> effectLines = new List<string>();
 
-	// Token: 0x040063C5 RID: 25541
+	// Token: 0x040063DA RID: 25562
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<string, float, bool> attributeSubtractionFormatter = new CachedStringFormatter<string, float, bool>((string _s, float _f, bool _b) => _s + ": " + _f.ToCultureInvariantString("0.#") + (_b ? "%" : ""));
 
-	// Token: 0x040063C6 RID: 25542
+	// Token: 0x040063DB RID: 25563
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<string, float> attributeSetValueFormatter = new CachedStringFormatter<string, float>((string _s, float _f) => _s + ": " + _f.ToCultureInvariantString("0.#"));
 
-	// Token: 0x040063C7 RID: 25543
+	// Token: 0x040063DC RID: 25564
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<float, float> groupLevelFormatter = new CachedStringFormatter<float, float>((float _i1, float _i2) => _i1.ToCultureInvariantString() + "/" + _i2.ToCultureInvariantString());
 
-	// Token: 0x040063C8 RID: 25544
+	// Token: 0x040063DD RID: 25565
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<int> groupPointCostFormatter = new CachedStringFormatter<int>((int _i) => string.Format("{0} {1}", _i, (_i != 1) ? Localization.Get("xuiSkillPoints", false, null) : Localization.Get("xuiSkillPoint", false, null)));
 
-	// Token: 0x040063C9 RID: 25545
+	// Token: 0x040063DE RID: 25566
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterFloat skillPercentThisLevelFormatter = new CachedStringFormatterFloat(null);
 
-	// Token: 0x040063CA RID: 25546
+	// Token: 0x040063DF RID: 25567
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterFloat skillLevelFormatter = new CachedStringFormatterFloat(null);
 
-	// Token: 0x040063CB RID: 25547
+	// Token: 0x040063E0 RID: 25568
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatterFloat maxSkillLevelFormatter = new CachedStringFormatterFloat(null);
 
-	// Token: 0x040063CC RID: 25548
+	// Token: 0x040063E1 RID: 25569
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<int> buyCostFormatter = new CachedStringFormatter<int>((int _i) => _i.ToString() + " " + Localization.Get("xuiSkillPoints", false, null));
 
-	// Token: 0x040063CD RID: 25549
+	// Token: 0x040063E2 RID: 25570
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly CachedStringFormatter<int> expCostFormatter = new CachedStringFormatter<int>((int _i) => _i.ToString() + " " + Localization.Get("RewardExp_keyword", false, null));
 }

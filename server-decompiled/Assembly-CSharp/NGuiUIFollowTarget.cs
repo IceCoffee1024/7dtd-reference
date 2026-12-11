@@ -1,18 +1,18 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020012C6 RID: 4806
+// Token: 0x020012CB RID: 4811
 [AddComponentMenu("NGUI/Examples/Follow Target")]
 public class NGuiUIFollowTarget : MonoBehaviour
 {
-	// Token: 0x0600981B RID: 38939 RVA: 0x00393F52 File Offset: 0x00392152
+	// Token: 0x06009850 RID: 38992 RVA: 0x003961F6 File Offset: 0x003943F6
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Awake()
 	{
 		this.mTrans = base.transform;
 	}
 
-	// Token: 0x0600981C RID: 38940 RVA: 0x00393F60 File Offset: 0x00392160
+	// Token: 0x06009851 RID: 38993 RVA: 0x00396204 File Offset: 0x00394404
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Start()
 	{
@@ -29,11 +29,11 @@ public class NGuiUIFollowTarget : MonoBehaviour
 			this.SetVisible(false);
 			return;
 		}
-		Log.Error("Expected to have 'target' set to a valid transform", new object[] { this });
+		Log.Error(string.Format("Expected to have 'target' set to a valid transform {0}", this));
 		base.enabled = false;
 	}
 
-	// Token: 0x0600981D RID: 38941 RVA: 0x00393FEC File Offset: 0x003921EC
+	// Token: 0x06009852 RID: 38994 RVA: 0x0039628C File Offset: 0x0039448C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void SetVisible(bool val)
 	{
@@ -47,7 +47,7 @@ public class NGuiUIFollowTarget : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600981E RID: 38942 RVA: 0x00394030 File Offset: 0x00392230
+	// Token: 0x06009853 RID: 38995 RVA: 0x003962D0 File Offset: 0x003944D0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void LateUpdate()
 	{
@@ -73,34 +73,34 @@ public class NGuiUIFollowTarget : MonoBehaviour
 		this.OnUpdate(flag);
 	}
 
-	// Token: 0x0600981F RID: 38943 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x06009854 RID: 38996 RVA: 0x000027FC File Offset: 0x000009FC
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnUpdate(bool isVisible)
 	{
 	}
 
-	// Token: 0x040071DE RID: 29150
+	// Token: 0x04007200 RID: 29184
 	public Transform target;
 
-	// Token: 0x040071DF RID: 29151
+	// Token: 0x04007201 RID: 29185
 	public Camera gameCamera;
 
-	// Token: 0x040071E0 RID: 29152
+	// Token: 0x04007202 RID: 29186
 	public Camera uiCamera;
 
-	// Token: 0x040071E1 RID: 29153
+	// Token: 0x04007203 RID: 29187
 	public bool disableIfInvisible = true;
 
-	// Token: 0x040071E2 RID: 29154
+	// Token: 0x04007204 RID: 29188
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public Transform mTrans;
 
-	// Token: 0x040071E3 RID: 29155
+	// Token: 0x04007205 RID: 29189
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public bool mIsVisible;
 
-	// Token: 0x040071E4 RID: 29156
+	// Token: 0x04007206 RID: 29190
 	public Vector3 offset = Vector3.zero;
 }

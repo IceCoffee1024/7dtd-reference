@@ -5,11 +5,11 @@ using Unity.Collections.LowLevel.Unsafe;
 using Unity.Jobs;
 using Unity.Mathematics;
 
-// Token: 0x02000CE8 RID: 3304
+// Token: 0x02000CE9 RID: 3305
 [BurstCompile(CompileSynchronously = true)]
 public struct WaterSimulationCalcFlows : IJobParallelFor
 {
-	// Token: 0x060064C7 RID: 25799 RVA: 0x0027A4A8 File Offset: 0x002786A8
+	// Token: 0x060064E8 RID: 25832 RVA: 0x0027B820 File Offset: 0x00279A20
 	public void Execute(int chunkIndex)
 	{
 		ChunkKey chunkKey = this.processingChunks[chunkIndex];
@@ -19,7 +19,7 @@ public struct WaterSimulationCalcFlows : IJobParallelFor
 		this.waterStats[chunkIndex] = this.stats;
 	}
 
-	// Token: 0x060064C8 RID: 25800 RVA: 0x0027A500 File Offset: 0x00278700
+	// Token: 0x060064E9 RID: 25833 RVA: 0x0027B878 File Offset: 0x00279A78
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ProcessFlows(ChunkKey chunkKey)
 	{
@@ -92,7 +92,7 @@ public struct WaterSimulationCalcFlows : IJobParallelFor
 		}
 	}
 
-	// Token: 0x060064C9 RID: 25801 RVA: 0x0027A7B0 File Offset: 0x002789B0
+	// Token: 0x060064EA RID: 25834 RVA: 0x0027BB28 File Offset: 0x00279D28
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int ProcessFlowBelow(WaterDataHandle _chunkData, int _voxelIndex, int _x, int _y, int _z, int _mass)
 	{
@@ -129,7 +129,7 @@ public struct WaterSimulationCalcFlows : IJobParallelFor
 		return 0;
 	}
 
-	// Token: 0x060064CA RID: 25802 RVA: 0x0027A888 File Offset: 0x00278A88
+	// Token: 0x060064EB RID: 25835 RVA: 0x0027BC00 File Offset: 0x00279E00
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int ProcessOverfull(WaterDataHandle _chunkData, int _voxelIndex, int _x, int _y, int _z, int _mass)
 	{
@@ -163,7 +163,7 @@ public struct WaterSimulationCalcFlows : IJobParallelFor
 		return 0;
 	}
 
-	// Token: 0x060064CB RID: 25803 RVA: 0x0027A948 File Offset: 0x00278B48
+	// Token: 0x060064EC RID: 25836 RVA: 0x0027BCC0 File Offset: 0x00279EC0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int ProcessFlowSide(ChunkKey _chunkKey, WaterDataHandle _chunkData, int _voxelIndex, int _mass, int2 _xzOffset)
 	{
@@ -231,7 +231,7 @@ public struct WaterSimulationCalcFlows : IJobParallelFor
 		return 0;
 	}
 
-	// Token: 0x060064CC RID: 25804 RVA: 0x0027AAE0 File Offset: 0x00278CE0
+	// Token: 0x060064ED RID: 25837 RVA: 0x0027BE58 File Offset: 0x0027A058
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int ProcessGroundWaterFlowSide(ChunkKey _chunkKey, WaterVoxelState _fromVoxelState, int _mass, int2 _xzOffset)
 	{
@@ -276,7 +276,7 @@ public struct WaterSimulationCalcFlows : IJobParallelFor
 		return 0;
 	}
 
-	// Token: 0x060064CD RID: 25805 RVA: 0x0027ABCC File Offset: 0x00278DCC
+	// Token: 0x060064EE RID: 25838 RVA: 0x0027BF44 File Offset: 0x0027A144
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool TryGetMass(WaterDataHandle _chunkData, int _x, int _y, int _z, out int _mass)
 	{
@@ -295,20 +295,20 @@ public struct WaterSimulationCalcFlows : IJobParallelFor
 		return !_chunkData.voxelState.Get(_x, _y, _z).IsSolid();
 	}
 
-	// Token: 0x04004EA7 RID: 20135
+	// Token: 0x04004EBA RID: 20154
 	public NativeArray<ChunkKey> processingChunks;
 
-	// Token: 0x04004EA8 RID: 20136
+	// Token: 0x04004EBB RID: 20155
 	public NativeArray<WaterStats> waterStats;
 
-	// Token: 0x04004EA9 RID: 20137
+	// Token: 0x04004EBC RID: 20156
 	public UnsafeParallelHashMap<ChunkKey, WaterDataHandle> waterDataHandles;
 
-	// Token: 0x04004EAA RID: 20138
+	// Token: 0x04004EBD RID: 20157
 	[PublicizedFrom(EAccessModifier.Private)]
 	public WaterStats stats;
 
-	// Token: 0x04004EAB RID: 20139
+	// Token: 0x04004EBE RID: 20158
 	[PublicizedFrom(EAccessModifier.Private)]
 	public WaterNeighborCacheNative neighborCache;
 }

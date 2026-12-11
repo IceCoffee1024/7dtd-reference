@@ -4,10 +4,10 @@ using System.IO;
 
 namespace SDF
 {
-	// Token: 0x020016DD RID: 5853
+	// Token: 0x020016ED RID: 5869
 	public static class SdfReader
 	{
-		// Token: 0x0600B790 RID: 46992 RVA: 0x0043F580 File Offset: 0x0043D780
+		// Token: 0x0600B7F6 RID: 47094 RVA: 0x00442608 File Offset: 0x00440808
 		public static Dictionary<string, SdfTag> Read(Stream fs)
 		{
 			Dictionary<string, SdfTag> dictionary = new Dictionary<string, SdfTag>();

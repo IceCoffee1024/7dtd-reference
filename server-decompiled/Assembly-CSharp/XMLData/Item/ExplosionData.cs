@@ -8,13 +8,13 @@ using XMLData.Parsers;
 
 namespace XMLData.Item
 {
-	// Token: 0x02001672 RID: 5746
+	// Token: 0x02001677 RID: 5751
 	[Preserve]
 	public class ExplosionData : IXMLData
 	{
-		// Token: 0x1700156A RID: 5482
-		// (get) Token: 0x0600B3B2 RID: 46002 RVA: 0x00430593 File Offset: 0x0042E793
-		// (set) Token: 0x0600B3B3 RID: 46003 RVA: 0x0043059B File Offset: 0x0042E79B
+		// Token: 0x17001570 RID: 5488
+		// (get) Token: 0x0600B3EB RID: 46059 RVA: 0x00432D73 File Offset: 0x00430F73
+		// (set) Token: 0x0600B3EC RID: 46060 RVA: 0x00432D7B File Offset: 0x00430F7B
 		public DataItem<int> BlockDamage
 		{
 			get
@@ -27,9 +27,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x1700156B RID: 5483
-		// (get) Token: 0x0600B3B4 RID: 46004 RVA: 0x004305A4 File Offset: 0x0042E7A4
-		// (set) Token: 0x0600B3B5 RID: 46005 RVA: 0x004305AC File Offset: 0x0042E7AC
+		// Token: 0x17001571 RID: 5489
+		// (get) Token: 0x0600B3ED RID: 46061 RVA: 0x00432D84 File Offset: 0x00430F84
+		// (set) Token: 0x0600B3EE RID: 46062 RVA: 0x00432D8C File Offset: 0x00430F8C
 		public DataItem<int> EntityDamage
 		{
 			get
@@ -42,9 +42,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x1700156C RID: 5484
-		// (get) Token: 0x0600B3B6 RID: 46006 RVA: 0x004305B5 File Offset: 0x0042E7B5
-		// (set) Token: 0x0600B3B7 RID: 46007 RVA: 0x004305BD File Offset: 0x0042E7BD
+		// Token: 0x17001572 RID: 5490
+		// (get) Token: 0x0600B3EF RID: 46063 RVA: 0x00432D95 File Offset: 0x00430F95
+		// (set) Token: 0x0600B3F0 RID: 46064 RVA: 0x00432D9D File Offset: 0x00430F9D
 		public DataItem<int> ParticleIndex
 		{
 			get
@@ -57,9 +57,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x1700156D RID: 5485
-		// (get) Token: 0x0600B3B8 RID: 46008 RVA: 0x004305C6 File Offset: 0x0042E7C6
-		// (set) Token: 0x0600B3B9 RID: 46009 RVA: 0x004305CE File Offset: 0x0042E7CE
+		// Token: 0x17001573 RID: 5491
+		// (get) Token: 0x0600B3F1 RID: 46065 RVA: 0x00432DA6 File Offset: 0x00430FA6
+		// (set) Token: 0x0600B3F2 RID: 46066 RVA: 0x00432DAE File Offset: 0x00430FAE
 		public DataItem<int> RadiusBlocks
 		{
 			get
@@ -72,9 +72,9 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x1700156E RID: 5486
-		// (get) Token: 0x0600B3BA RID: 46010 RVA: 0x004305D7 File Offset: 0x0042E7D7
-		// (set) Token: 0x0600B3BB RID: 46011 RVA: 0x004305DF File Offset: 0x0042E7DF
+		// Token: 0x17001574 RID: 5492
+		// (get) Token: 0x0600B3F3 RID: 46067 RVA: 0x00432DB7 File Offset: 0x00430FB7
+		// (set) Token: 0x0600B3F4 RID: 46068 RVA: 0x00432DBF File Offset: 0x00430FBF
 		public DataItem<int> RadiusEntities
 		{
 			get
@@ -87,36 +87,36 @@ namespace XMLData.Item
 			}
 		}
 
-		// Token: 0x0600B3BC RID: 46012 RVA: 0x0042E73B File Offset: 0x0042C93B
+		// Token: 0x0600B3F5 RID: 46069 RVA: 0x00430F1B File Offset: 0x0042F11B
 		public List<IDataItem> GetDisplayValues(bool _recursive = true)
 		{
 			return new List<IDataItem>();
 		}
 
-		// Token: 0x040086E2 RID: 34530
+		// Token: 0x04008706 RID: 34566
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<int> pBlockDamage;
 
-		// Token: 0x040086E3 RID: 34531
+		// Token: 0x04008707 RID: 34567
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<int> pEntityDamage;
 
-		// Token: 0x040086E4 RID: 34532
+		// Token: 0x04008708 RID: 34568
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<int> pParticleIndex;
 
-		// Token: 0x040086E5 RID: 34533
+		// Token: 0x04008709 RID: 34569
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<int> pRadiusBlocks;
 
-		// Token: 0x040086E6 RID: 34534
+		// Token: 0x0400870A RID: 34570
 		[PublicizedFrom(EAccessModifier.Private)]
 		public DataItem<int> pRadiusEntities;
 
-		// Token: 0x02001673 RID: 5747
+		// Token: 0x02001678 RID: 5752
 		public static class Parser
 		{
-			// Token: 0x0600B3BE RID: 46014 RVA: 0x004305E8 File Offset: 0x0042E7E8
+			// Token: 0x0600B3F7 RID: 46071 RVA: 0x00432DC8 File Offset: 0x00430FC8
 			public static ExplosionData Parse(PositionXmlElement _elem, Dictionary<PositionXmlElement, DataItem<ItemClass>> _updateLater)
 			{
 				string text = (_elem.HasAttribute("class") ? _elem.GetAttribute("class") : "ExplosionData");
@@ -296,7 +296,7 @@ namespace XMLData.Item
 				return explosionData;
 			}
 
-			// Token: 0x040086E7 RID: 34535
+			// Token: 0x0400870B RID: 34571
 			[PublicizedFrom(EAccessModifier.Private)]
 			public static Dictionary<string, Range<int>> knownAttributesMultiplicity = new Dictionary<string, Range<int>>
 			{

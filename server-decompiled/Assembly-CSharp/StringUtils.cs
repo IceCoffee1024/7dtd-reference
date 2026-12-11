@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Globalization;
 
-// Token: 0x020014F5 RID: 5365
+// Token: 0x020014FA RID: 5370
 public static class StringUtils
 {
-	// Token: 0x0600A7FF RID: 43007 RVA: 0x003E84BE File Offset: 0x003E66BE
+	// Token: 0x0600A838 RID: 43064 RVA: 0x003EAC3A File Offset: 0x003E8E3A
 	[PublicizedFrom(EAccessModifier.Private)]
 	static StringUtils()
 	{
@@ -12,7 +12,7 @@ public static class StringUtils
 		StringUtils.OnLanguageSelected(Localization.RequestedLanguage);
 	}
 
-	// Token: 0x0600A800 RID: 43008 RVA: 0x003E84EC File Offset: 0x003E66EC
+	// Token: 0x0600A839 RID: 43065 RVA: 0x003EAC68 File Offset: 0x003E8E68
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void OnLanguageSelected(string _lang)
 	{
@@ -39,19 +39,19 @@ public static class StringUtils
 		}
 	}
 
-	// Token: 0x0600A801 RID: 43009 RVA: 0x003E8598 File Offset: 0x003E6798
+	// Token: 0x0600A83A RID: 43066 RVA: 0x003EAD14 File Offset: 0x003E8F14
 	public static string ToLowerWithUserLocale(this string _value)
 	{
 		return StringUtils.textInfo.ToLower(_value);
 	}
 
-	// Token: 0x0600A802 RID: 43010 RVA: 0x003E85A5 File Offset: 0x003E67A5
+	// Token: 0x0600A83B RID: 43067 RVA: 0x003EAD21 File Offset: 0x003E8F21
 	public static string ToUpperWithUserLocale(this string _value)
 	{
 		return StringUtils.textInfo.ToUpper(_value);
 	}
 
-	// Token: 0x04007CA0 RID: 31904
+	// Token: 0x04007CC4 RID: 31940
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static TextInfo textInfo = Utils.StandardCulture.TextInfo;
 }

@@ -4,11 +4,11 @@ using System.Text;
 
 namespace SandboxOptions
 {
-	// Token: 0x020018F9 RID: 6393
+	// Token: 0x0200190B RID: 6411
 	public class SandboxOptionPreset
 	{
-		// Token: 0x170018CF RID: 6351
-		// (get) Token: 0x0600C4EB RID: 50411 RVA: 0x00487FAD File Offset: 0x004861AD
+		// Token: 0x170018E5 RID: 6373
+		// (get) Token: 0x0600C55B RID: 50523 RVA: 0x0048B291 File Offset: 0x00489491
 		public string DisplayName
 		{
 			get
@@ -21,8 +21,8 @@ namespace SandboxOptions
 			}
 		}
 
-		// Token: 0x170018D0 RID: 6352
-		// (get) Token: 0x0600C4EC RID: 50412 RVA: 0x00487FD0 File Offset: 0x004861D0
+		// Token: 0x170018E6 RID: 6374
+		// (get) Token: 0x0600C55C RID: 50524 RVA: 0x0048B2B4 File Offset: 0x004894B4
 		public string DisplayDescription
 		{
 			get
@@ -35,8 +35,8 @@ namespace SandboxOptions
 			}
 		}
 
-		// Token: 0x170018D1 RID: 6353
-		// (get) Token: 0x0600C4ED RID: 50413 RVA: 0x00487FF3 File Offset: 0x004861F3
+		// Token: 0x170018E7 RID: 6375
+		// (get) Token: 0x0600C55D RID: 50525 RVA: 0x0048B2D7 File Offset: 0x004894D7
 		public string SandboxCode
 		{
 			get
@@ -45,13 +45,13 @@ namespace SandboxOptions
 			}
 		}
 
-		// Token: 0x0600C4EE RID: 50414 RVA: 0x00487FFB File Offset: 0x004861FB
+		// Token: 0x0600C55E RID: 50526 RVA: 0x0048B2DF File Offset: 0x004894DF
 		public bool ForceShowOption(SandboxOptions option)
 		{
 			return this.AlwaysShow != null && this.AlwaysShow.Contains(option);
 		}
 
-		// Token: 0x0600C4EF RID: 50415 RVA: 0x00488014 File Offset: 0x00486214
+		// Token: 0x0600C55F RID: 50527 RVA: 0x0048B2F8 File Offset: 0x004894F8
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string saveOptionsToCode()
 		{
@@ -64,43 +64,43 @@ namespace SandboxOptions
 			return stringBuilder.ToString();
 		}
 
-		// Token: 0x0400954B RID: 38219
+		// Token: 0x040095B6 RID: 38326
 		public string Name;
 
-		// Token: 0x0400954C RID: 38220
+		// Token: 0x040095B7 RID: 38327
 		public string LocalizedName;
 
-		// Token: 0x0400954D RID: 38221
+		// Token: 0x040095B8 RID: 38328
 		public string Description = "";
 
-		// Token: 0x0400954E RID: 38222
+		// Token: 0x040095B9 RID: 38329
 		public string DescriptionKey = "";
 
-		// Token: 0x0400954F RID: 38223
+		// Token: 0x040095BA RID: 38330
 		public string Icon = "";
 
-		// Token: 0x04009550 RID: 38224
+		// Token: 0x040095BB RID: 38331
 		public string Group = "";
 
-		// Token: 0x04009551 RID: 38225
+		// Token: 0x040095BC RID: 38332
 		public List<SandboxOptions> AlwaysShow;
 
-		// Token: 0x04009552 RID: 38226
+		// Token: 0x040095BD RID: 38333
 		public bool IsDefault;
 
-		// Token: 0x04009553 RID: 38227
+		// Token: 0x040095BE RID: 38334
 		public bool IsUserPreset;
 
-		// Token: 0x04009554 RID: 38228
+		// Token: 0x040095BF RID: 38335
 		public bool IsModded;
 
-		// Token: 0x04009555 RID: 38229
+		// Token: 0x040095C0 RID: 38336
 		public bool IsCustomPreset;
 
-		// Token: 0x04009556 RID: 38230
+		// Token: 0x040095C1 RID: 38337
 		public short DifficultyRating;
 
-		// Token: 0x04009557 RID: 38231
+		// Token: 0x040095C2 RID: 38338
 		public readonly Dictionary<SandboxOptions, int> PresetValues = new Dictionary<SandboxOptions, int>();
 	}
 }

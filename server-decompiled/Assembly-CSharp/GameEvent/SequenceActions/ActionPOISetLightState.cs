@@ -6,11 +6,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A54 RID: 6740
+	// Token: 0x02001A66 RID: 6758
 	[Preserve]
 	public class ActionPOISetLightState : BaseAction
 	{
-		// Token: 0x0600CD0C RID: 52492 RVA: 0x004AC138 File Offset: 0x004AA338
+		// Token: 0x0600CD7C RID: 52604 RVA: 0x004AF470 File Offset: 0x004AD670
 		public override BaseAction.ActionCompleteStates OnPerformAction()
 		{
 			Vector3i poiposition = base.Owner.POIPosition;
@@ -68,7 +68,7 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CD0D RID: 52493 RVA: 0x004AC337 File Offset: 0x004AA537
+		// Token: 0x0600CD7D RID: 52605 RVA: 0x004AF66F File Offset: 0x004AD86F
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public IEnumerator UpdateBlocks(List<BlockChangeInfo> blockChanges)
 		{
@@ -77,7 +77,7 @@ namespace GameEvent.SequenceActions
 			yield break;
 		}
 
-		// Token: 0x0600CD0E RID: 52494 RVA: 0x004AC348 File Offset: 0x004AA548
+		// Token: 0x0600CD7E RID: 52606 RVA: 0x004AF680 File Offset: 0x004AD880
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -87,7 +87,7 @@ namespace GameEvent.SequenceActions
 			this.indexBlockNames = text.Split(',', StringSplitOptions.None);
 		}
 
-		// Token: 0x0600CD0F RID: 52495 RVA: 0x004AC38F File Offset: 0x004AA58F
+		// Token: 0x0600CD7F RID: 52607 RVA: 0x004AF6C7 File Offset: 0x004AD8C7
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -98,19 +98,19 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009B87 RID: 39815
+		// Token: 0x04009BF2 RID: 39922
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool enableLights;
 
-		// Token: 0x04009B88 RID: 39816
+		// Token: 0x04009BF3 RID: 39923
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string[] indexBlockNames;
 
-		// Token: 0x04009B89 RID: 39817
+		// Token: 0x04009BF4 RID: 39924
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropEnabled = "enable_lights";
 
-		// Token: 0x04009B8A RID: 39818
+		// Token: 0x04009BF5 RID: 39925
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropIndexBlockName = "index_block_name";
 	}

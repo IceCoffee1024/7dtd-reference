@@ -6,11 +6,11 @@ using PrefabVolumes;
 using UnityEngine;
 using WorldGenerationEngineFinal;
 
-// Token: 0x0200138B RID: 5003
+// Token: 0x02001390 RID: 5008
 public static class POIMarkerToolManager
 {
-	// Token: 0x170012DA RID: 4826
-	// (get) Token: 0x06009D31 RID: 40241 RVA: 0x003B66D4 File Offset: 0x003B48D4
+	// Token: 0x170012E0 RID: 4832
+	// (get) Token: 0x06009D6A RID: 40298 RVA: 0x003B8C30 File Offset: 0x003B6E30
 	public static PrefabManagerData PrefabManagerData
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -31,8 +31,8 @@ public static class POIMarkerToolManager
 		}
 	}
 
-	// Token: 0x170012DB RID: 4827
-	// (get) Token: 0x06009D32 RID: 40242 RVA: 0x003B6732 File Offset: 0x003B4932
+	// Token: 0x170012E1 RID: 4833
+	// (get) Token: 0x06009D6B RID: 40299 RVA: 0x003B8C8E File Offset: 0x003B6E8E
 	public static Dictionary<string, PrefabData> AllPrefabData
 	{
 		get
@@ -45,7 +45,7 @@ public static class POIMarkerToolManager
 		}
 	}
 
-	// Token: 0x06009D33 RID: 40243 RVA: 0x003B674F File Offset: 0x003B494F
+	// Token: 0x06009D6C RID: 40300 RVA: 0x003B8CAB File Offset: 0x003B6EAB
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator loadPrefabDatas()
 	{
@@ -71,7 +71,7 @@ public static class POIMarkerToolManager
 		yield break;
 	}
 
-	// Token: 0x06009D34 RID: 40244 RVA: 0x003B6757 File Offset: 0x003B4957
+	// Token: 0x06009D6D RID: 40301 RVA: 0x003B8CB3 File Offset: 0x003B6EB3
 	public static void CleanUp()
 	{
 		POIMarkerToolManager.allPrefabData.Clear();
@@ -85,7 +85,7 @@ public static class POIMarkerToolManager
 		POIMarkerToolManager.lastSelectedBoxInGroup.Clear();
 	}
 
-	// Token: 0x06009D35 RID: 40245 RVA: 0x003B6790 File Offset: 0x003B4990
+	// Token: 0x06009D6E RID: 40302 RVA: 0x003B8CEC File Offset: 0x003B6EEC
 	public static void RegisterPoiMarker(SelectionBox _selBox)
 	{
 		if (_selBox == null)
@@ -121,13 +121,13 @@ public static class POIMarkerToolManager
 		}
 	}
 
-	// Token: 0x06009D36 RID: 40246 RVA: 0x003B6834 File Offset: 0x003B4A34
+	// Token: 0x06009D6F RID: 40303 RVA: 0x003B8D90 File Offset: 0x003B6F90
 	public static void UnRegisterPoiMarker(SelectionBox _selBox)
 	{
 		POIMarkerToolManager.registeredPoiMarkers.Remove(_selBox);
 	}
 
-	// Token: 0x06009D37 RID: 40247 RVA: 0x003B6844 File Offset: 0x003B4A44
+	// Token: 0x06009D70 RID: 40304 RVA: 0x003B8DA0 File Offset: 0x003B6FA0
 	public static void SelectionChanged(SelectionBox _selBox)
 	{
 		if (_selBox)
@@ -141,7 +141,7 @@ public static class POIMarkerToolManager
 		POIMarkerToolManager.UpdateAllColors();
 	}
 
-	// Token: 0x06009D38 RID: 40248 RVA: 0x003B6884 File Offset: 0x003B4A84
+	// Token: 0x06009D71 RID: 40305 RVA: 0x003B8DE0 File Offset: 0x003B6FE0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static bool isFirstMarkerInGroup(Marker _currentMarker)
 	{
@@ -157,7 +157,7 @@ public static class POIMarkerToolManager
 		return false;
 	}
 
-	// Token: 0x06009D39 RID: 40249 RVA: 0x003B68FC File Offset: 0x003B4AFC
+	// Token: 0x06009D72 RID: 40306 RVA: 0x003B8E58 File Offset: 0x003B7058
 	public static void UpdateAllColors()
 	{
 		SelectionBox selection = SelectionBoxManager.Instance.Selection;
@@ -206,7 +206,7 @@ public static class POIMarkerToolManager
 		}
 	}
 
-	// Token: 0x06009D3A RID: 40250 RVA: 0x003B6A8C File Offset: 0x003B4C8C
+	// Token: 0x06009D73 RID: 40307 RVA: 0x003B8FE8 File Offset: 0x003B71E8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static IEnumerator createPartSpawnPreview(Marker _currentMarker, SelectionBox _selBox, bool _makeVisible)
 	{
@@ -220,7 +220,7 @@ public static class POIMarkerToolManager
 		yield break;
 	}
 
-	// Token: 0x06009D3B RID: 40251 RVA: 0x003B6AAC File Offset: 0x003B4CAC
+	// Token: 0x06009D74 RID: 40308 RVA: 0x003B9008 File Offset: 0x003B7208
 	public static void DisplayPrefabPreviewForMarker(SelectionBox _selBox)
 	{
 		Marker marker = _selBox.UserData as Marker;
@@ -246,7 +246,7 @@ public static class POIMarkerToolManager
 		GameManager.Instance.StartCoroutine(previewPrefabWithAnyTags.ToTransform(true, true, true, false, POIMarkerToolManager.createPreviewTransform(_selBox), previewPrefabWithAnyTags.PrefabName, new Vector3(-((float)previewPrefabWithAnyTags.size.x / 2f), (float)previewPrefabWithAnyTags.yOffset + 0.15f, -((float)previewPrefabWithAnyTags.size.z / 2f)), 0));
 	}
 
-	// Token: 0x06009D3C RID: 40252 RVA: 0x003B6BDC File Offset: 0x003B4DDC
+	// Token: 0x06009D75 RID: 40309 RVA: 0x003B9138 File Offset: 0x003B7338
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static string getCurrentPreviewName(SelectionBox _selBox)
 	{
@@ -262,7 +262,7 @@ public static class POIMarkerToolManager
 		return previewTransform.GetChild(0).name;
 	}
 
-	// Token: 0x06009D3D RID: 40253 RVA: 0x003B6C14 File Offset: 0x003B4E14
+	// Token: 0x06009D76 RID: 40310 RVA: 0x003B9170 File Offset: 0x003B7370
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void makePreviewVisible(SelectionBox _selBox, bool _visible)
 	{
@@ -273,7 +273,7 @@ public static class POIMarkerToolManager
 		}
 	}
 
-	// Token: 0x06009D3E RID: 40254 RVA: 0x003B6C3D File Offset: 0x003B4E3D
+	// Token: 0x06009D77 RID: 40311 RVA: 0x003B9199 File Offset: 0x003B7399
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Transform createPreviewTransform(SelectionBox _selBox)
 	{
@@ -283,7 +283,7 @@ public static class POIMarkerToolManager
 		return transform;
 	}
 
-	// Token: 0x06009D3F RID: 40255 RVA: 0x003B6C68 File Offset: 0x003B4E68
+	// Token: 0x06009D78 RID: 40312 RVA: 0x003B91C4 File Offset: 0x003B73C4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void destroyPreview(SelectionBox _selBox)
 	{
@@ -294,40 +294,40 @@ public static class POIMarkerToolManager
 		}
 	}
 
-	// Token: 0x06009D40 RID: 40256 RVA: 0x003B6C90 File Offset: 0x003B4E90
+	// Token: 0x06009D79 RID: 40313 RVA: 0x003B91EC File Offset: 0x003B73EC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static Transform getPreviewTransform(SelectionBox _selBox)
 	{
 		return _selBox.transform.Find("PrefabPreview");
 	}
 
-	// Token: 0x06009D41 RID: 40257 RVA: 0x003B6CA2 File Offset: 0x003B4EA2
+	// Token: 0x06009D7A RID: 40314 RVA: 0x003B91FE File Offset: 0x003B73FE
 	public static ReadOnlyCollection<SelectionBox> GetRegisteredBoxes()
 	{
 		return POIMarkerToolManager.registeredPoiMarkersReadOnly;
 	}
 
-	// Token: 0x040076B3 RID: 30387
+	// Token: 0x040076D7 RID: 30423
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const string PrefabPreviewTransformName = "PrefabPreview";
 
-	// Token: 0x040076B4 RID: 30388
+	// Token: 0x040076D8 RID: 30424
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static PrefabManagerData prefabManagerData;
 
-	// Token: 0x040076B5 RID: 30389
+	// Token: 0x040076D9 RID: 30425
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Dictionary<string, PrefabData> allPrefabData = new CaseInsensitiveStringDictionary<PrefabData>();
 
-	// Token: 0x040076B6 RID: 30390
+	// Token: 0x040076DA RID: 30426
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly List<SelectionBox> registeredPoiMarkers = new List<SelectionBox>();
 
-	// Token: 0x040076B7 RID: 30391
+	// Token: 0x040076DB RID: 30427
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly ReadOnlyCollection<SelectionBox> registeredPoiMarkersReadOnly = POIMarkerToolManager.registeredPoiMarkers.AsReadOnly();
 
-	// Token: 0x040076B8 RID: 30392
+	// Token: 0x040076DC RID: 30428
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Dictionary<string, string> lastSelectedBoxInGroup = new Dictionary<string, string>();
 }

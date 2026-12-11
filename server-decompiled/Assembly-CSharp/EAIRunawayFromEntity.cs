@@ -3,18 +3,18 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000455 RID: 1109
+// Token: 0x02000454 RID: 1108
 [Preserve]
 public class EAIRunawayFromEntity : EAIRunAway
 {
-	// Token: 0x060021AE RID: 8622 RVA: 0x000C7564 File Offset: 0x000C5764
+	// Token: 0x060021B8 RID: 8632 RVA: 0x000C7658 File Offset: 0x000C5858
 	public override void Init(EntityAlive _theEntity)
 	{
 		base.Init(_theEntity);
 		this.MutexBits = 1;
 	}
 
-	// Token: 0x060021AF RID: 8623 RVA: 0x000CC168 File Offset: 0x000CA368
+	// Token: 0x060021B9 RID: 8633 RVA: 0x000CC244 File Offset: 0x000CA444
 	public override void SetData(Dictionary<string, string> data)
 	{
 		base.SetData(data);
@@ -31,14 +31,14 @@ public class EAIRunawayFromEntity : EAIRunAway
 		base.GetData(data, "dangerDistance", ref this.dangerDistance);
 	}
 
-	// Token: 0x060021B0 RID: 8624 RVA: 0x000CC1D6 File Offset: 0x000CA3D6
+	// Token: 0x060021BA RID: 8634 RVA: 0x000CC2B2 File Offset: 0x000CA4B2
 	public override bool CanExecute()
 	{
 		this.FindEnemy();
 		return this.enemy && base.CanExecute();
 	}
 
-	// Token: 0x060021B1 RID: 8625 RVA: 0x000CC1F4 File Offset: 0x000CA3F4
+	// Token: 0x060021BB RID: 8635 RVA: 0x000CC2D0 File Offset: 0x000CA4D0
 	public void FindEnemy()
 	{
 		this.enemy = null;
@@ -83,47 +83,47 @@ public class EAIRunawayFromEntity : EAIRunAway
 		}
 	}
 
-	// Token: 0x060021B2 RID: 8626 RVA: 0x000CC383 File Offset: 0x000CA583
+	// Token: 0x060021BC RID: 8636 RVA: 0x000CC45F File Offset: 0x000CA65F
 	public override bool Continue()
 	{
 		return this.theEntity.GetDistanceSq(this.enemy) < this.safeDistance * this.safeDistance && base.Continue();
 	}
 
-	// Token: 0x060021B3 RID: 8627 RVA: 0x000CC3AD File Offset: 0x000CA5AD
+	// Token: 0x060021BD RID: 8637 RVA: 0x000CC489 File Offset: 0x000CA689
 	public override void Update()
 	{
 		base.Update();
 		this.theEntity.navigator.setMoveSpeed(this.theEntity.IsSwimming() ? this.theEntity.GetMoveSpeed() : this.theEntity.GetMoveSpeedPanic());
 	}
 
-	// Token: 0x060021B4 RID: 8628 RVA: 0x000CC3EA File Offset: 0x000CA5EA
+	// Token: 0x060021BE RID: 8638 RVA: 0x000CC4C6 File Offset: 0x000CA6C6
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override Vector3 GetFleeFromPos()
 	{
 		return this.enemy.position;
 	}
 
-	// Token: 0x04001756 RID: 5974
+	// Token: 0x04001759 RID: 5977
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cRunNoiseVolume = 8;
 
-	// Token: 0x04001757 RID: 5975
+	// Token: 0x0400175A RID: 5978
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityFlags flags;
 
-	// Token: 0x04001758 RID: 5976
+	// Token: 0x0400175B RID: 5979
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EntityFlags safeFlags;
 
-	// Token: 0x04001759 RID: 5977
+	// Token: 0x0400175C RID: 5980
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float safeDistance = 38f;
 
-	// Token: 0x0400175A RID: 5978
+	// Token: 0x0400175D RID: 5981
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float dangerDistance = 4.5f;
 
-	// Token: 0x0400175B RID: 5979
+	// Token: 0x0400175E RID: 5982
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly List<Entity> entityList = new List<Entity>();
 }

@@ -2,11 +2,11 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000864 RID: 2148
+// Token: 0x02000865 RID: 2149
 [Preserve]
 public class NetPackageSoundAtPosition : NetPackage
 {
-	// Token: 0x06003E39 RID: 15929 RVA: 0x0018B3E3 File Offset: 0x001895E3
+	// Token: 0x06003E58 RID: 15960 RVA: 0x0018BCAB File Offset: 0x00189EAB
 	public NetPackageSoundAtPosition Setup(Vector3 _pos, string _audioClipName, AudioRolloffMode _mode, int _distance, int _entityId, float _volumeScale)
 	{
 		this.pos = _pos;
@@ -18,7 +18,7 @@ public class NetPackageSoundAtPosition : NetPackage
 		return this;
 	}
 
-	// Token: 0x06003E3A RID: 15930 RVA: 0x0018B413 File Offset: 0x00189613
+	// Token: 0x06003E59 RID: 15961 RVA: 0x0018BCDB File Offset: 0x00189EDB
 	public override void read(PooledBinaryReader _br)
 	{
 		this.pos = StreamUtils.ReadVector3(_br);
@@ -28,7 +28,7 @@ public class NetPackageSoundAtPosition : NetPackage
 		this.entityId = _br.ReadInt32();
 	}
 
-	// Token: 0x06003E3B RID: 15931 RVA: 0x0018B454 File Offset: 0x00189654
+	// Token: 0x06003E5A RID: 15962 RVA: 0x0018BD1C File Offset: 0x00189F1C
 	public override void write(PooledBinaryWriter _bw)
 	{
 		base.write(_bw);
@@ -39,7 +39,7 @@ public class NetPackageSoundAtPosition : NetPackage
 		_bw.Write(this.entityId);
 	}
 
-	// Token: 0x06003E3C RID: 15932 RVA: 0x0018B4A8 File Offset: 0x001896A8
+	// Token: 0x06003E5B RID: 15963 RVA: 0x0018BD70 File Offset: 0x00189F70
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (_world == null)
@@ -54,27 +54,27 @@ public class NetPackageSoundAtPosition : NetPackage
 		_world.gameManager.PlaySoundAtPositionClient(this.pos, this.audioClipName, this.mode, this.distance, this.volumeScale);
 	}
 
-	// Token: 0x04003297 RID: 12951
+	// Token: 0x040032A9 RID: 12969
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 pos;
 
-	// Token: 0x04003298 RID: 12952
+	// Token: 0x040032AA RID: 12970
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string audioClipName;
 
-	// Token: 0x04003299 RID: 12953
+	// Token: 0x040032AB RID: 12971
 	[PublicizedFrom(EAccessModifier.Private)]
 	public AudioRolloffMode mode;
 
-	// Token: 0x0400329A RID: 12954
+	// Token: 0x040032AC RID: 12972
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int distance;
 
-	// Token: 0x0400329B RID: 12955
+	// Token: 0x040032AD RID: 12973
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int entityId;
 
-	// Token: 0x0400329C RID: 12956
+	// Token: 0x040032AE RID: 12974
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float volumeScale;
 }

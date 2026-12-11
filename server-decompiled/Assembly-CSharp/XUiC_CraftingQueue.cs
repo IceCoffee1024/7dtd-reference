@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x0200101E RID: 4126
+// Token: 0x02001020 RID: 4128
 [Preserve]
 public class XUiC_CraftingQueue : XUiController
 {
-	// Token: 0x060081A0 RID: 33184 RVA: 0x003150C8 File Offset: 0x003132C8
+	// Token: 0x060081C6 RID: 33222 RVA: 0x0031694C File Offset: 0x00314B4C
 	public override void Init()
 	{
 		base.Init();
@@ -17,7 +17,7 @@ public class XUiC_CraftingQueue : XUiController
 		}
 	}
 
-	// Token: 0x060081A1 RID: 33185 RVA: 0x00315110 File Offset: 0x00313310
+	// Token: 0x060081C7 RID: 33223 RVA: 0x00316994 File Offset: 0x00314B94
 	public void ClearQueue()
 	{
 		for (int i = this.queueItems.Length - 1; i >= 0; i--)
@@ -29,25 +29,25 @@ public class XUiC_CraftingQueue : XUiController
 		}
 	}
 
-	// Token: 0x060081A2 RID: 33186 RVA: 0x00315162 File Offset: 0x00313362
+	// Token: 0x060081C8 RID: 33224 RVA: 0x003169E6 File Offset: 0x00314BE6
 	public void HaltCrafting()
 	{
 		((XUiC_RecipeStack)this.queueItems[this.queueItems.Length - 1]).IsCrafting = false;
 	}
 
-	// Token: 0x060081A3 RID: 33187 RVA: 0x00315180 File Offset: 0x00313380
+	// Token: 0x060081C9 RID: 33225 RVA: 0x00316A04 File Offset: 0x00314C04
 	public void ResumeCrafting()
 	{
 		((XUiC_RecipeStack)this.queueItems[this.queueItems.Length - 1]).IsCrafting = true;
 	}
 
-	// Token: 0x060081A4 RID: 33188 RVA: 0x0031519E File Offset: 0x0031339E
+	// Token: 0x060081CA RID: 33226 RVA: 0x00316A22 File Offset: 0x00314C22
 	public bool IsCrafting()
 	{
 		return ((XUiC_RecipeStack)this.queueItems[this.queueItems.Length - 1]).IsCrafting;
 	}
 
-	// Token: 0x060081A5 RID: 33189 RVA: 0x003151BC File Offset: 0x003133BC
+	// Token: 0x060081CB RID: 33227 RVA: 0x00316A40 File Offset: 0x00314C40
 	public bool AddItemToRepair(float _repairTimeLeft, ItemValue _itemToRepair, int _amountToRepair)
 	{
 		for (int i = this.queueItems.Length - 1; i >= 0; i--)
@@ -63,7 +63,7 @@ public class XUiC_CraftingQueue : XUiController
 		return false;
 	}
 
-	// Token: 0x060081A6 RID: 33190 RVA: 0x0031521C File Offset: 0x0031341C
+	// Token: 0x060081CC RID: 33228 RVA: 0x00316AA0 File Offset: 0x00314CA0
 	public bool AddRecipeToCraft(Recipe _recipe, int _count = 1, float craftTime = -1f, bool isCrafting = true, float _oneItemCraftingTime = -1f)
 	{
 		for (int i = this.queueItems.Length - 1; i >= 0; i--)
@@ -76,7 +76,7 @@ public class XUiC_CraftingQueue : XUiController
 		return false;
 	}
 
-	// Token: 0x060081A7 RID: 33191 RVA: 0x00315254 File Offset: 0x00313454
+	// Token: 0x060081CD RID: 33229 RVA: 0x00316AD8 File Offset: 0x00314CD8
 	public bool AddRecipeToCraftAtIndex(int _index, Recipe _recipe, int _count = 1, float craftTime = -1f, bool isCrafting = true, bool recipeModification = false, int lastQuality = -1, int startingEntityId = -1, float _oneItemCraftingTime = -1f)
 	{
 		XUiC_RecipeStack xuiC_RecipeStack = (XUiC_RecipeStack)this.queueItems[_index];
@@ -97,7 +97,7 @@ public class XUiC_CraftingQueue : XUiController
 		return false;
 	}
 
-	// Token: 0x060081A8 RID: 33192 RVA: 0x003152BC File Offset: 0x003134BC
+	// Token: 0x060081CE RID: 33230 RVA: 0x00316B40 File Offset: 0x00314D40
 	public bool AddItemToRepairAtIndex(int _index, float _repairTimeLeft, ItemValue _itemToRepair, int _amountToRepair, bool isCrafting = true, int startingEntityId = -1)
 	{
 		XUiC_RecipeStack xuiC_RecipeStack = (XUiC_RecipeStack)this.queueItems[_index];
@@ -111,7 +111,7 @@ public class XUiC_CraftingQueue : XUiController
 		return false;
 	}
 
-	// Token: 0x060081A9 RID: 33193 RVA: 0x00315318 File Offset: 0x00313518
+	// Token: 0x060081CF RID: 33231 RVA: 0x00316B9C File Offset: 0x00314D9C
 	public XUiC_RecipeStack[] GetRecipesToCraft()
 	{
 		XUiC_RecipeStack[] array = new XUiC_RecipeStack[this.queueItems.Length];
@@ -122,7 +122,7 @@ public class XUiC_CraftingQueue : XUiController
 		return array;
 	}
 
-	// Token: 0x060081AA RID: 33194 RVA: 0x00315354 File Offset: 0x00313554
+	// Token: 0x060081D0 RID: 33232 RVA: 0x00316BD8 File Offset: 0x00314DD8
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
@@ -165,14 +165,14 @@ public class XUiC_CraftingQueue : XUiController
 		}
 	}
 
-	// Token: 0x060081AB RID: 33195 RVA: 0x00315446 File Offset: 0x00313646
+	// Token: 0x060081D1 RID: 33233 RVA: 0x00316CCA File Offset: 0x00314ECA
 	public override void OnOpen()
 	{
 		base.OnOpen();
 		this.toolGrid = this.windowGroup.Controller.GetChildByType<XUiC_WorkstationToolGrid>();
 	}
 
-	// Token: 0x060081AC RID: 33196 RVA: 0x00315464 File Offset: 0x00313664
+	// Token: 0x060081D2 RID: 33234 RVA: 0x00316CE8 File Offset: 0x00314EE8
 	public void RefreshQueue()
 	{
 		XUiC_RecipeStack xuiC_RecipeStack = null;
@@ -188,11 +188,11 @@ public class XUiC_CraftingQueue : XUiController
 		}
 	}
 
-	// Token: 0x0400603E RID: 24638
+	// Token: 0x04006053 RID: 24659
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_WorkstationToolGrid toolGrid;
 
-	// Token: 0x0400603F RID: 24639
+	// Token: 0x04006054 RID: 24660
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController[] queueItems;
 }

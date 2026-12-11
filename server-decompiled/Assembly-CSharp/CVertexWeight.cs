@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020012FB RID: 4859
+// Token: 0x02001300 RID: 4864
 [PublicizedFrom(EAccessModifier.Internal)]
 public class CVertexWeight
 {
-	// Token: 0x0600997E RID: 39294 RVA: 0x003A51FB File Offset: 0x003A33FB
+	// Token: 0x060099B5 RID: 39349 RVA: 0x003A75FB File Offset: 0x003A57FB
 	public CVertexWeight(int i, Vector3 p, float w)
 	{
 		this.index = i;
@@ -13,12 +13,12 @@ public class CVertexWeight
 		this.weight = w;
 	}
 
-	// Token: 0x04007369 RID: 29545
+	// Token: 0x0400738B RID: 29579
 	public int index;
 
-	// Token: 0x0400736A RID: 29546
+	// Token: 0x0400738C RID: 29580
 	public Vector3 localPosition;
 
-	// Token: 0x0400736B RID: 29547
+	// Token: 0x0400738D RID: 29581
 	public float weight;
 }

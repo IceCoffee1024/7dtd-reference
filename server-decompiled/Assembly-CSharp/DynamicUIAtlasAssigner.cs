@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-// Token: 0x020012AF RID: 4783
+// Token: 0x020012B4 RID: 4788
 public class DynamicUIAtlasAssigner : MonoBehaviour
 {
-	// Token: 0x060097A3 RID: 38819 RVA: 0x0039210C File Offset: 0x0039030C
+	// Token: 0x060097D8 RID: 38872 RVA: 0x003943D8 File Offset: 0x003925D8
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void Awake()
 	{
@@ -34,7 +34,7 @@ public class DynamicUIAtlasAssigner : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060097A4 RID: 38820 RVA: 0x003921CB File Offset: 0x003903CB
+	// Token: 0x060097D9 RID: 38873 RVA: 0x00394497 File Offset: 0x00392697
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void OnDestroy()
 	{
@@ -44,7 +44,7 @@ public class DynamicUIAtlasAssigner : MonoBehaviour
 		}
 	}
 
-	// Token: 0x060097A5 RID: 38821 RVA: 0x003921F4 File Offset: 0x003903F4
+	// Token: 0x060097DA RID: 38874 RVA: 0x003944C0 File Offset: 0x003926C0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void AtlasUpdateCallback()
 	{
@@ -58,18 +58,18 @@ public class DynamicUIAtlasAssigner : MonoBehaviour
 		}
 	}
 
-	// Token: 0x04007197 RID: 29079
+	// Token: 0x040071B9 RID: 29113
 	public string AtlasPathInScene;
 
-	// Token: 0x04007198 RID: 29080
+	// Token: 0x040071BA RID: 29114
 	public string OptionalSpriteName;
 
-	// Token: 0x04007199 RID: 29081
+	// Token: 0x040071BB RID: 29115
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public DynamicUIAtlas atlas;
 
-	// Token: 0x0400719A RID: 29082
+	// Token: 0x040071BC RID: 29116
 	[PublicizedFrom(EAccessModifier.Private)]
 	[NonSerialized]
 	public UISprite[] sprites;

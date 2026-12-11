@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x0200081C RID: 2076
+// Token: 0x0200081D RID: 2077
 [Preserve]
 public class NetPackageNetMetrics : NetPackage
 {
-	// Token: 0x06003CD4 RID: 15572 RVA: 0x00184BD0 File Offset: 0x00182DD0
+	// Token: 0x06003CF3 RID: 15603 RVA: 0x0018547C File Offset: 0x0018367C
 	public static NetPackageNetMetrics SetupClient(string content, string csv)
 	{
 		NetPackageNetMetrics package = NetPackageManager.GetPackage<NetPackageNetMetrics>();
@@ -14,7 +14,7 @@ public class NetPackageNetMetrics : NetPackage
 		return package;
 	}
 
-	// Token: 0x06003CD5 RID: 15573 RVA: 0x00184BE5 File Offset: 0x00182DE5
+	// Token: 0x06003CF4 RID: 15604 RVA: 0x00185491 File Offset: 0x00183691
 	public static NetPackageNetMetrics SetupServer(bool enable, float duration, bool loop)
 	{
 		NetPackageNetMetrics package = NetPackageManager.GetPackage<NetPackageNetMetrics>();
@@ -24,7 +24,7 @@ public class NetPackageNetMetrics : NetPackage
 		return package;
 	}
 
-	// Token: 0x06003CD6 RID: 15574 RVA: 0x00184C04 File Offset: 0x00182E04
+	// Token: 0x06003CF5 RID: 15605 RVA: 0x001854B0 File Offset: 0x001836B0
 	public override void read(PooledBinaryReader _reader)
 	{
 		if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -38,7 +38,7 @@ public class NetPackageNetMetrics : NetPackage
 		this.loop = _reader.ReadBoolean();
 	}
 
-	// Token: 0x06003CD7 RID: 15575 RVA: 0x00184C5C File Offset: 0x00182E5C
+	// Token: 0x06003CF6 RID: 15606 RVA: 0x00185508 File Offset: 0x00183708
 	public override void write(PooledBinaryWriter _writer)
 	{
 		base.write(_writer);
@@ -53,7 +53,7 @@ public class NetPackageNetMetrics : NetPackage
 		_writer.Write(this.csv);
 	}
 
-	// Token: 0x06003CD8 RID: 15576 RVA: 0x00184CBC File Offset: 0x00182EBC
+	// Token: 0x06003CF7 RID: 15607 RVA: 0x00185568 File Offset: 0x00183768
 	public override void ProcessPackage(World _world, GameManager _callbacks)
 	{
 		if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer)
@@ -71,18 +71,18 @@ public class NetPackageNetMetrics : NetPackage
 		}
 	}
 
-	// Token: 0x0400316B RID: 12651
+	// Token: 0x0400317D RID: 12669
 	public bool enable;
 
-	// Token: 0x0400316C RID: 12652
+	// Token: 0x0400317E RID: 12670
 	public float duration;
 
-	// Token: 0x0400316D RID: 12653
+	// Token: 0x0400317F RID: 12671
 	public bool loop;
 
-	// Token: 0x0400316E RID: 12654
+	// Token: 0x04003180 RID: 12672
 	public string content;
 
-	// Token: 0x0400316F RID: 12655
+	// Token: 0x04003181 RID: 12673
 	public string csv;
 }

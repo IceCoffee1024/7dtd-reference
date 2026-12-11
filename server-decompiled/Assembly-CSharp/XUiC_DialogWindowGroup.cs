@@ -1,20 +1,20 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x02000F44 RID: 3908
+// Token: 0x02000F46 RID: 3910
 [Preserve]
 public class XUiC_DialogWindowGroup : XUiController
 {
-	// Token: 0x17000E60 RID: 3680
-	// (get) Token: 0x060079F4 RID: 31220 RVA: 0x002E2866 File Offset: 0x002E0A66
-	// (set) Token: 0x060079F5 RID: 31221 RVA: 0x002E286E File Offset: 0x002E0A6E
+	// Token: 0x17000E62 RID: 3682
+	// (get) Token: 0x06007A19 RID: 31257 RVA: 0x002E3F5A File Offset: 0x002E215A
+	// (set) Token: 0x06007A1A RID: 31258 RVA: 0x002E3F62 File Offset: 0x002E2162
 	public Dialog CurrentDialog
 	{
 		get; [PublicizedFrom(EAccessModifier.Private)]
 		set;
 	}
 
-	// Token: 0x060079F6 RID: 31222 RVA: 0x002E2878 File Offset: 0x002E0A78
+	// Token: 0x06007A1B RID: 31259 RVA: 0x002E3F6C File Offset: 0x002E216C
 	public static void Open(XUi _xui, Action _onDialogClosed = null)
 	{
 		_xui.playerUI.windowManager.Open("dialog", true);
@@ -25,20 +25,20 @@ public class XUiC_DialogWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x060079F7 RID: 31223 RVA: 0x002E28C9 File Offset: 0x002E0AC9
+	// Token: 0x06007A1C RID: 31260 RVA: 0x002E3FBD File Offset: 0x002E21BD
 	public override void Init()
 	{
 		base.Init();
 		this.responseWindow = base.GetChildByType<XUiC_DialogResponseList>();
 	}
 
-	// Token: 0x060079F8 RID: 31224 RVA: 0x002D7387 File Offset: 0x002D5587
+	// Token: 0x06007A1D RID: 31261 RVA: 0x002D8A63 File Offset: 0x002D6C63
 	public override void Update(float _dt)
 	{
 		base.Update(_dt);
 	}
 
-	// Token: 0x060079F9 RID: 31225 RVA: 0x002E28E0 File Offset: 0x002E0AE0
+	// Token: 0x06007A1E RID: 31262 RVA: 0x002E3FD4 File Offset: 0x002E21D4
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -63,7 +63,7 @@ public class XUiC_DialogWindowGroup : XUiController
 		GameManager.Instance.SetToolTipPause(this.xui.playerUI.nguiWindowManager, true);
 	}
 
-	// Token: 0x060079FA RID: 31226 RVA: 0x002E2A98 File Offset: 0x002E0C98
+	// Token: 0x06007A1F RID: 31263 RVA: 0x002E418C File Offset: 0x002E238C
 	public override void OnClose()
 	{
 		base.OnClose();
@@ -77,7 +77,7 @@ public class XUiC_DialogWindowGroup : XUiController
 		}
 	}
 
-	// Token: 0x060079FB RID: 31227 RVA: 0x002E2B38 File Offset: 0x002E0D38
+	// Token: 0x06007A20 RID: 31264 RVA: 0x002E422C File Offset: 0x002E242C
 	public void RefreshDialog()
 	{
 		if (this.CurrentDialog.CurrentStatement != null)
@@ -88,13 +88,13 @@ public class XUiC_DialogWindowGroup : XUiController
 		this.xui.playerUI.windowManager.Close("dialog");
 	}
 
-	// Token: 0x060079FC RID: 31228 RVA: 0x002E2B6D File Offset: 0x002E0D6D
+	// Token: 0x06007A21 RID: 31265 RVA: 0x002E4261 File Offset: 0x002E2461
 	public void ShowResponseWindow(bool isVisible)
 	{
 		this.responseWindow.ViewComponent.IsVisible = isVisible;
 	}
 
-	// Token: 0x04005A69 RID: 23145
+	// Token: 0x04005A7E RID: 23166
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_DialogResponseList responseWindow;
 }

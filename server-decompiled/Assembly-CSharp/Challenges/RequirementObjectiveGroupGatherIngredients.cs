@@ -4,18 +4,18 @@ using UnityEngine.Scripting;
 
 namespace Challenges
 {
-	// Token: 0x02001977 RID: 6519
+	// Token: 0x02001989 RID: 6537
 	[Preserve]
 	public class RequirementObjectiveGroupGatherIngredients : BaseRequirementObjectiveGroup
 	{
-		// Token: 0x0600C8F4 RID: 51444 RVA: 0x00497848 File Offset: 0x00495A48
+		// Token: 0x0600C964 RID: 51556 RVA: 0x0049AB24 File Offset: 0x00498D24
 		public RequirementObjectiveGroupGatherIngredients(string itemID)
 		{
 			this.ItemID = itemID;
 			this.itemRecipe = CraftingManager.GetRecipe(itemID);
 		}
 
-		// Token: 0x0600C8F5 RID: 51445 RVA: 0x00497870 File Offset: 0x00495A70
+		// Token: 0x0600C965 RID: 51557 RVA: 0x0049AB4C File Offset: 0x00498D4C
 		public override void CreateRequirements()
 		{
 			if (this.PhaseList == null)
@@ -57,26 +57,26 @@ namespace Challenges
 			this.PhaseList.Add(requirementGroupPhase);
 		}
 
-		// Token: 0x0600C8F6 RID: 51446 RVA: 0x00020119 File Offset: 0x0001E319
+		// Token: 0x0600C966 RID: 51558 RVA: 0x0001FF61 File Offset: 0x0001E161
 		public override bool HasPrerequisiteCondition()
 		{
 			return true;
 		}
 
-		// Token: 0x0600C8F7 RID: 51447 RVA: 0x004979F8 File Offset: 0x00495BF8
+		// Token: 0x0600C967 RID: 51559 RVA: 0x0049ACD4 File Offset: 0x00498ED4
 		public override BaseRequirementObjectiveGroup Clone()
 		{
 			return new RequirementObjectiveGroupGatherIngredients(this.ItemID);
 		}
 
-		// Token: 0x04009749 RID: 38729
+		// Token: 0x040097B4 RID: 38836
 		public string ItemID = "";
 
-		// Token: 0x0400974A RID: 38730
+		// Token: 0x040097B5 RID: 38837
 		[PublicizedFrom(EAccessModifier.Private)]
 		public Recipe itemRecipe;
 
-		// Token: 0x0400974B RID: 38731
+		// Token: 0x040097B6 RID: 38838
 		public ChallengeObjectiveCraft CraftObj;
 	}
 }

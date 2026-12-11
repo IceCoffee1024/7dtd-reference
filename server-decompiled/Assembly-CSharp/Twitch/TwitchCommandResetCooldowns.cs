@@ -3,11 +3,11 @@ using System.Collections.Generic;
 
 namespace Twitch
 {
-	// Token: 0x0200187E RID: 6270
+	// Token: 0x0200188E RID: 6286
 	public class TwitchCommandResetCooldowns : BaseTwitchCommand
 	{
-		// Token: 0x17001845 RID: 6213
-		// (get) Token: 0x0600C151 RID: 49489 RVA: 0x00047076 File Offset: 0x00045276
+		// Token: 0x1700185B RID: 6235
+		// (get) Token: 0x0600C1B7 RID: 49591 RVA: 0x0004700E File Offset: 0x0004520E
 		public override BaseTwitchCommand.PermissionLevels RequiredPermission
 		{
 			get
@@ -16,8 +16,8 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x17001846 RID: 6214
-		// (get) Token: 0x0600C152 RID: 49490 RVA: 0x004703BF File Offset: 0x0046E5BF
+		// Token: 0x1700185C RID: 6236
+		// (get) Token: 0x0600C1B8 RID: 49592 RVA: 0x004734CF File Offset: 0x004716CF
 		public override string[] CommandText
 		{
 			get
@@ -26,8 +26,8 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x17001847 RID: 6215
-		// (get) Token: 0x0600C153 RID: 49491 RVA: 0x004703CF File Offset: 0x0046E5CF
+		// Token: 0x1700185D RID: 6237
+		// (get) Token: 0x0600C1B9 RID: 49593 RVA: 0x004734DF File Offset: 0x004716DF
 		public override string[] LocalizedCommandNames
 		{
 			get
@@ -36,7 +36,7 @@ namespace Twitch
 			}
 		}
 
-		// Token: 0x0600C154 RID: 49492 RVA: 0x004703E8 File Offset: 0x0046E5E8
+		// Token: 0x0600C1BA RID: 49594 RVA: 0x004734F8 File Offset: 0x004716F8
 		public override void Execute(ViewerEntry entry, TwitchIRCClient.TwitchChatMessage message)
 		{
 			TwitchManager twitchManager = TwitchManager.Current;
@@ -49,7 +49,7 @@ namespace Twitch
 			twitchManager.SendChannelMessage("Action Cooldowns have been reset!", true);
 		}
 
-		// Token: 0x0600C155 RID: 49493 RVA: 0x00470468 File Offset: 0x0046E668
+		// Token: 0x0600C1BB RID: 49595 RVA: 0x00473578 File Offset: 0x00471778
 		public override void ExecuteConsole(List<string> arguments)
 		{
 			if (arguments.Count == 1)

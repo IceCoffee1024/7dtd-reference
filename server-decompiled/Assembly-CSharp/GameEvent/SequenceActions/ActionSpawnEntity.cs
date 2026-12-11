@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A24 RID: 6692
+	// Token: 0x02001A36 RID: 6710
 	[Preserve]
 	public class ActionSpawnEntity : ActionBaseSpawn
 	{
-		// Token: 0x0600CC1F RID: 52255 RVA: 0x004A7F74 File Offset: 0x004A6174
+		// Token: 0x0600CC8F RID: 52367 RVA: 0x004AB2AC File Offset: 0x004A94AC
 		public override void AddPropertiesToSpawnedEntity(Entity entity)
 		{
 			if (this.AddBuffs != null)
@@ -20,12 +20,12 @@ namespace GameEvent.SequenceActions
 				}
 				for (int i = 0; i < this.AddBuffs.Length; i++)
 				{
-					entityAlive.Buffs.AddBuff(this.AddBuffs[i], -1, true, false, -1f);
+					entityAlive.Buffs.AddBuff(this.AddBuffs[i], -1, true, false, -1f, null);
 				}
 			}
 		}
 
-		// Token: 0x0600CC20 RID: 52256 RVA: 0x004A7FCC File Offset: 0x004A61CC
+		// Token: 0x0600CC90 RID: 52368 RVA: 0x004AB304 File Offset: 0x004A9504
 		public override void HandleTargeting(EntityAlive attacker, EntityAlive targetAlive)
 		{
 			base.HandleTargeting(attacker, targetAlive);
@@ -39,7 +39,7 @@ namespace GameEvent.SequenceActions
 			}
 		}
 
-		// Token: 0x0600CC21 RID: 52257 RVA: 0x004A8030 File Offset: 0x004A6230
+		// Token: 0x0600CC91 RID: 52369 RVA: 0x004AB368 File Offset: 0x004A9568
 		public override void ParseProperties(DynamicProperties properties)
 		{
 			base.ParseProperties(properties);
@@ -52,7 +52,7 @@ namespace GameEvent.SequenceActions
 			properties.ParseBool(ActionBaseSpawn.PropIsAggressive, ref this.isAggressive);
 		}
 
-		// Token: 0x0600CC22 RID: 52258 RVA: 0x004A8084 File Offset: 0x004A6284
+		// Token: 0x0600CC92 RID: 52370 RVA: 0x004AB3BC File Offset: 0x004A95BC
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{
@@ -84,19 +84,19 @@ namespace GameEvent.SequenceActions
 			};
 		}
 
-		// Token: 0x04009AA8 RID: 39592
+		// Token: 0x04009B13 RID: 39699
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public string[] AddBuffs;
 
-		// Token: 0x04009AA9 RID: 39593
+		// Token: 0x04009B14 RID: 39700
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public bool onlyTargetPlayers = true;
 
-		// Token: 0x04009AAA RID: 39594
+		// Token: 0x04009B15 RID: 39701
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropAddBuffs = "add_buffs";
 
-		// Token: 0x04009AAB RID: 39595
+		// Token: 0x04009B16 RID: 39702
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public static string PropOnlyTargetPlayers = "only_target_players";
 	}

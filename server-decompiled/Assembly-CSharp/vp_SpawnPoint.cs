@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Token: 0x0200160A RID: 5642
+// Token: 0x0200160F RID: 5647
 [Serializable]
 public class vp_SpawnPoint : MonoBehaviour
 {
-	// Token: 0x1700147A RID: 5242
-	// (get) Token: 0x0600AF9F RID: 44959 RVA: 0x00417EC4 File Offset: 0x004160C4
+	// Token: 0x17001480 RID: 5248
+	// (get) Token: 0x0600AFD8 RID: 45016 RVA: 0x0041A6A4 File Offset: 0x004188A4
 	public static List<vp_SpawnPoint> SpawnPoints
 	{
 		get
@@ -21,25 +21,25 @@ public class vp_SpawnPoint : MonoBehaviour
 		}
 	}
 
-	// Token: 0x0600AFA0 RID: 44960 RVA: 0x00417EE2 File Offset: 0x004160E2
+	// Token: 0x0600AFD9 RID: 45017 RVA: 0x0041A6C2 File Offset: 0x004188C2
 	public static vp_Placement GetRandomPlacement()
 	{
 		return vp_SpawnPoint.GetRandomPlacement(0f, null);
 	}
 
-	// Token: 0x0600AFA1 RID: 44961 RVA: 0x00417EEF File Offset: 0x004160EF
+	// Token: 0x0600AFDA RID: 45018 RVA: 0x0041A6CF File Offset: 0x004188CF
 	public static vp_Placement GetRandomPlacement(float physicsCheckRadius)
 	{
 		return vp_SpawnPoint.GetRandomPlacement(physicsCheckRadius, null);
 	}
 
-	// Token: 0x0600AFA2 RID: 44962 RVA: 0x00417EF8 File Offset: 0x004160F8
+	// Token: 0x0600AFDB RID: 45019 RVA: 0x0041A6D8 File Offset: 0x004188D8
 	public static vp_Placement GetRandomPlacement(string tag)
 	{
 		return vp_SpawnPoint.GetRandomPlacement(0f, tag);
 	}
 
-	// Token: 0x0600AFA3 RID: 44963 RVA: 0x00417F08 File Offset: 0x00416108
+	// Token: 0x0600AFDC RID: 45020 RVA: 0x0041A6E8 File Offset: 0x004188E8
 	public static vp_Placement GetRandomPlacement(float physicsCheckRadius, string tag)
 	{
 		if (vp_SpawnPoint.SpawnPoints == null || vp_SpawnPoint.SpawnPoints.Count < 1)
@@ -94,7 +94,7 @@ public class vp_SpawnPoint : MonoBehaviour
 		return vp_Placement;
 	}
 
-	// Token: 0x0600AFA4 RID: 44964 RVA: 0x0041806A File Offset: 0x0041626A
+	// Token: 0x0600AFDD RID: 45021 RVA: 0x0041A84A File Offset: 0x00418A4A
 	public static vp_SpawnPoint GetRandomSpawnPoint()
 	{
 		if (vp_SpawnPoint.SpawnPoints.Count < 1)
@@ -104,7 +104,7 @@ public class vp_SpawnPoint : MonoBehaviour
 		return vp_SpawnPoint.SpawnPoints[global::UnityEngine.Random.Range(0, vp_SpawnPoint.SpawnPoints.Count)];
 	}
 
-	// Token: 0x0600AFA5 RID: 44965 RVA: 0x00418098 File Offset: 0x00416298
+	// Token: 0x0600AFDE RID: 45022 RVA: 0x0041A878 File Offset: 0x00418A78
 	public static vp_SpawnPoint GetRandomSpawnPoint(string tag)
 	{
 		vp_SpawnPoint.m_MatchingSpawnPoints.Clear();
@@ -126,45 +126,45 @@ public class vp_SpawnPoint : MonoBehaviour
 		return vp_SpawnPoint.m_MatchingSpawnPoints[global::UnityEngine.Random.Range(0, vp_SpawnPoint.m_MatchingSpawnPoints.Count)];
 	}
 
-	// Token: 0x0600AFA6 RID: 44966 RVA: 0x00418133 File Offset: 0x00416333
+	// Token: 0x0600AFDF RID: 45023 RVA: 0x0041A913 File Offset: 0x00418B13
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnEnable()
 	{
 		SceneManager.sceneLoaded += this.NotifyLevelWasLoaded;
 	}
 
-	// Token: 0x0600AFA7 RID: 44967 RVA: 0x00418147 File Offset: 0x00416347
+	// Token: 0x0600AFE0 RID: 45024 RVA: 0x0041A927 File Offset: 0x00418B27
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void OnDisable()
 	{
 		SceneManager.sceneLoaded -= this.NotifyLevelWasLoaded;
 	}
 
-	// Token: 0x0600AFA8 RID: 44968 RVA: 0x0041815B File Offset: 0x0041635B
+	// Token: 0x0600AFE1 RID: 45025 RVA: 0x0041A93B File Offset: 0x00418B3B
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public virtual void NotifyLevelWasLoaded(Scene scene, LoadSceneMode mode)
 	{
 		vp_SpawnPoint.m_SpawnPoints = null;
 	}
 
-	// Token: 0x040082F9 RID: 33529
+	// Token: 0x0400831D RID: 33565
 	public bool RandomDirection;
 
-	// Token: 0x040082FA RID: 33530
+	// Token: 0x0400831E RID: 33566
 	public float Radius;
 
-	// Token: 0x040082FB RID: 33531
+	// Token: 0x0400831F RID: 33567
 	public float GroundSnapThreshold = 2.5f;
 
-	// Token: 0x040082FC RID: 33532
+	// Token: 0x04008320 RID: 33568
 	public bool LockGroundSnapToRadius = true;
 
-	// Token: 0x040082FD RID: 33533
+	// Token: 0x04008321 RID: 33569
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public static List<vp_SpawnPoint> m_MatchingSpawnPoints = new List<vp_SpawnPoint>(50);
 
-	// Token: 0x040082FE RID: 33534
+	// Token: 0x04008322 RID: 33570
 	[PublicizedFrom(EAccessModifier.Protected)]
 	[NonSerialized]
 	public static List<vp_SpawnPoint> m_SpawnPoints = null;

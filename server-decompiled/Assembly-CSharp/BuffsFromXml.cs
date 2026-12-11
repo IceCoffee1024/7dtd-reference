@@ -5,10 +5,10 @@ using System.Globalization;
 using System.Xml.Linq;
 using UnityEngine;
 
-// Token: 0x02000D15 RID: 3349
+// Token: 0x02000D16 RID: 3350
 public class BuffsFromXml
 {
-	// Token: 0x060065B8 RID: 26040 RVA: 0x00280874 File Offset: 0x0027EA74
+	// Token: 0x060065D9 RID: 26073 RVA: 0x00281BEC File Offset: 0x0027FDEC
 	public static IEnumerator CreateBuffs(XmlFile xmlFile)
 	{
 		BuffManager.Buffs = new CaseInsensitiveStringDictionary<BuffClass>();
@@ -33,7 +33,7 @@ public class BuffsFromXml
 		yield break;
 	}
 
-	// Token: 0x060065B9 RID: 26041 RVA: 0x00280884 File Offset: 0x0027EA84
+	// Token: 0x060065DA RID: 26074 RVA: 0x00281BFC File Offset: 0x0027FDFC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void clearBuffValueLinks()
 	{
@@ -57,13 +57,13 @@ public class BuffsFromXml
 		}
 	}
 
-	// Token: 0x060065BA RID: 26042 RVA: 0x00280914 File Offset: 0x0027EB14
+	// Token: 0x060065DB RID: 26075 RVA: 0x00281C8C File Offset: 0x0027FE8C
 	public static void Reload(XmlFile xmlFile)
 	{
 		ThreadManager.RunCoroutineSync(BuffsFromXml.CreateBuffs(xmlFile));
 	}
 
-	// Token: 0x060065BB RID: 26043 RVA: 0x00280924 File Offset: 0x0027EB24
+	// Token: 0x060065DC RID: 26076 RVA: 0x00281C9C File Offset: 0x0027FE9C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static void ParseBuff(XElement _element)
 	{

@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceActions
 {
-	// Token: 0x02001A58 RID: 6744
+	// Token: 0x02001A6A RID: 6762
 	[Preserve]
 	public class ActionTwitchAddEntitiesToSpawned : ActionBaseTargetAction
 	{
-		// Token: 0x0600CD1E RID: 52510 RVA: 0x004AC680 File Offset: 0x004AA880
+		// Token: 0x0600CD8E RID: 52622 RVA: 0x004AF9B8 File Offset: 0x004ADBB8
 		public override BaseAction.ActionCompleteStates PerformTargetAction(Entity target)
 		{
 			EntityPlayer entityPlayer = base.Owner.Target as EntityPlayer;
@@ -43,7 +43,7 @@ namespace GameEvent.SequenceActions
 			return BaseAction.ActionCompleteStates.Complete;
 		}
 
-		// Token: 0x0600CD1F RID: 52511 RVA: 0x004AC7DC File Offset: 0x004AA9DC
+		// Token: 0x0600CD8F RID: 52623 RVA: 0x004AFB14 File Offset: 0x004ADD14
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseAction CloneChildSettings()
 		{

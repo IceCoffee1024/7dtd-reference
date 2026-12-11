@@ -6,11 +6,11 @@ using UnityEngine;
 using UnityEngine.Rendering.PostProcessing;
 using UnityEngine.Scripting;
 
-// Token: 0x02000DD2 RID: 3538
+// Token: 0x02000DD3 RID: 3539
 [Preserve]
 public class XUiC_OptionsVideo : XUiC_OptionsVideoBase
 {
-	// Token: 0x06006B99 RID: 27545 RVA: 0x002A4EBC File Offset: 0x002A30BC
+	// Token: 0x06006BBB RID: 27579 RVA: 0x002A632C File Offset: 0x002A452C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void initResolutionOptions()
 	{
@@ -62,8 +62,8 @@ public class XUiC_OptionsVideo : XUiC_OptionsVideoBase
 		this.optionResolution.IsChangedDelegate = () => !this.comboResolution.Value.Equals(this.lastResolution);
 	}
 
-	// Token: 0x17000BE2 RID: 3042
-	// (get) Token: 0x06006B9A RID: 27546 RVA: 0x002A4FB5 File Offset: 0x002A31B5
+	// Token: 0x17000BE4 RID: 3044
+	// (get) Token: 0x06006BBC RID: 27580 RVA: 0x002A6425 File Offset: 0x002A4625
 	public static bool Fsr3Supported
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -73,8 +73,8 @@ public class XUiC_OptionsVideo : XUiC_OptionsVideoBase
 		}
 	}
 
-	// Token: 0x17000BE3 RID: 3043
-	// (get) Token: 0x06006B9B RID: 27547 RVA: 0x002A4FBC File Offset: 0x002A31BC
+	// Token: 0x17000BE5 RID: 3045
+	// (get) Token: 0x06006BBD RID: 27581 RVA: 0x002A642C File Offset: 0x002A462C
 	public static bool DlssSupported
 	{
 		[PublicizedFrom(EAccessModifier.Private)]
@@ -84,8 +84,8 @@ public class XUiC_OptionsVideo : XUiC_OptionsVideoBase
 		}
 	}
 
-	// Token: 0x17000BE4 RID: 3044
-	// (get) Token: 0x06006B9C RID: 27548 RVA: 0x002A4FCC File Offset: 0x002A31CC
+	// Token: 0x17000BE6 RID: 3046
+	// (get) Token: 0x06006BBE RID: 27582 RVA: 0x002A643C File Offset: 0x002A463C
 	[XuiXmlBinding("upscaler_mode")]
 	public XUiC_OptionsVideo.UpscalerMode SelectedUpscalerMode
 	{
@@ -100,7 +100,7 @@ public class XUiC_OptionsVideo : XUiC_OptionsVideoBase
 		}
 	}
 
-	// Token: 0x06006B9D RID: 27549 RVA: 0x002A4FE0 File Offset: 0x002A31E0
+	// Token: 0x06006BBF RID: 27583 RVA: 0x002A6450 File Offset: 0x002A4650
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void initUpscalerModeOptions()
 	{
@@ -147,7 +147,7 @@ public class XUiC_OptionsVideo : XUiC_OptionsVideoBase
 		this.optionUpscaler.IsChangedDelegate = () => this.comboUpscaler.SelectedIndex != XUiC_OptionsVideo.<initUpscalerModeOptions>g__GamePrefUpscalerModeIndex|16_4();
 	}
 
-	// Token: 0x06006B9E RID: 27550 RVA: 0x002A505C File Offset: 0x002A325C
+	// Token: 0x06006BC0 RID: 27584 RVA: 0x002A64CC File Offset: 0x002A46CC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void initQualityPresetBasedOptions()
 	{
@@ -250,7 +250,7 @@ public class XUiC_OptionsVideo : XUiC_OptionsVideoBase
 		}
 	}
 
-	// Token: 0x06006B9F RID: 27551 RVA: 0x002A51A3 File Offset: 0x002A33A3
+	// Token: 0x06006BC1 RID: 27585 RVA: 0x002A6613 File Offset: 0x002A4813
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnQualityBasedOptionChanged(XUiC_OptionEntryAbs _option)
 	{
@@ -261,7 +261,7 @@ public class XUiC_OptionsVideo : XUiC_OptionsVideoBase
 		this.comboQualityPreset.SelectedIndex = 5;
 	}
 
-	// Token: 0x06006BA0 RID: 27552 RVA: 0x002A51BC File Offset: 0x002A33BC
+	// Token: 0x06006BC2 RID: 27586 RVA: 0x002A662C File Offset: 0x002A482C
 	[XuiBindEvent("OnValueChanged", "comboQualityPreset")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnQualityPresetChanged(XUiController _sender, string _oldValue, string _newValue)
@@ -287,12 +287,12 @@ public class XUiC_OptionsVideo : XUiC_OptionsVideoBase
 	}
 
 	// Token: 0x14000096 RID: 150
-	// (add) Token: 0x06006BA1 RID: 27553 RVA: 0x002A5268 File Offset: 0x002A3468
-	// (remove) Token: 0x06006BA2 RID: 27554 RVA: 0x002A529C File Offset: 0x002A349C
+	// (add) Token: 0x06006BC3 RID: 27587 RVA: 0x002A66D8 File Offset: 0x002A48D8
+	// (remove) Token: 0x06006BC4 RID: 27588 RVA: 0x002A670C File Offset: 0x002A490C
 	public static event Action OnSettingsChanged;
 
-	// Token: 0x17000BE5 RID: 3045
-	// (get) Token: 0x06006BA3 RID: 27555 RVA: 0x002A52CF File Offset: 0x002A34CF
+	// Token: 0x17000BE7 RID: 3047
+	// (get) Token: 0x06006BC5 RID: 27589 RVA: 0x002A673F File Offset: 0x002A493F
 	public override bool SupportsDefaults
 	{
 		[PublicizedFrom(EAccessModifier.Protected)]
@@ -303,7 +303,7 @@ public class XUiC_OptionsVideo : XUiC_OptionsVideoBase
 		}
 	}
 
-	// Token: 0x06006BA4 RID: 27556 RVA: 0x002A52F0 File Offset: 0x002A34F0
+	// Token: 0x06006BC6 RID: 27590 RVA: 0x002A6760 File Offset: 0x002A4960
 	public override void Init()
 	{
 		base.Init();
@@ -325,7 +325,7 @@ public class XUiC_OptionsVideo : XUiC_OptionsVideoBase
 		};
 	}
 
-	// Token: 0x06006BA5 RID: 27557 RVA: 0x002A53AC File Offset: 0x002A35AC
+	// Token: 0x06006BC7 RID: 27591 RVA: 0x002A681C File Offset: 0x002A4A1C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void afterChangesSaved()
 	{
@@ -342,8 +342,8 @@ public class XUiC_OptionsVideo : XUiC_OptionsVideoBase
 		onSettingsChanged();
 	}
 
-	// Token: 0x17000BE6 RID: 3046
-	// (get) Token: 0x06006BA6 RID: 27558 RVA: 0x002A540B File Offset: 0x002A360B
+	// Token: 0x17000BE8 RID: 3048
+	// (get) Token: 0x06006BC8 RID: 27592 RVA: 0x002A687B File Offset: 0x002A4A7B
 	[XuiXmlBinding("texture_quality_min")]
 	public int TextureQualityMin
 	{
@@ -354,8 +354,8 @@ public class XUiC_OptionsVideo : XUiC_OptionsVideoBase
 		}
 	}
 
-	// Token: 0x17000BE7 RID: 3047
-	// (get) Token: 0x06006BA7 RID: 27559 RVA: 0x002A5412 File Offset: 0x002A3612
+	// Token: 0x17000BE9 RID: 3049
+	// (get) Token: 0x06006BC9 RID: 27593 RVA: 0x002A6882 File Offset: 0x002A4A82
 	[XuiXmlBinding("texture_quality_limited")]
 	public bool TextureQualityLimited
 	{
@@ -367,8 +367,8 @@ public class XUiC_OptionsVideo : XUiC_OptionsVideoBase
 		}
 	}
 
-	// Token: 0x17000BE8 RID: 3048
-	// (get) Token: 0x06006BA8 RID: 27560 RVA: 0x002A5428 File Offset: 0x002A3628
+	// Token: 0x17000BEA RID: 3050
+	// (get) Token: 0x06006BCA RID: 27594 RVA: 0x002A6898 File Offset: 0x002A4A98
 	[XuiXmlBinding("antialiasing_mode")]
 	public int AntiAliasingMode
 	{
@@ -384,8 +384,8 @@ public class XUiC_OptionsVideo : XUiC_OptionsVideoBase
 		}
 	}
 
-	// Token: 0x17000BE9 RID: 3049
-	// (get) Token: 0x06006BA9 RID: 27561 RVA: 0x002A543B File Offset: 0x002A363B
+	// Token: 0x17000BEB RID: 3051
+	// (get) Token: 0x06006BCB RID: 27595 RVA: 0x002A68AB File Offset: 0x002A4AAB
 	[XuiXmlBinding("vsync_mode")]
 	public int VSyncMode
 	{
@@ -401,7 +401,7 @@ public class XUiC_OptionsVideo : XUiC_OptionsVideoBase
 		}
 	}
 
-	// Token: 0x06006BB3 RID: 27571 RVA: 0x002A5604 File Offset: 0x002A3804
+	// Token: 0x06006BD5 RID: 27605 RVA: 0x002A6A74 File Offset: 0x002A4C74
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void <initResolutionOptions>g__GetCurrentResolution|6_8()
@@ -418,7 +418,7 @@ public class XUiC_OptionsVideo : XUiC_OptionsVideoBase
 		this.comboResolution.SelectedIndex = this.comboResolution.Elements.IndexOf(this.lastResolution);
 	}
 
-	// Token: 0x06006BB4 RID: 27572 RVA: 0x002A5694 File Offset: 0x002A3894
+	// Token: 0x06006BD6 RID: 27606 RVA: 0x002A6B04 File Offset: 0x002A4D04
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static int <initResolutionOptions>g__ConvertFullScreenModeToIndex|6_9(FullScreenMode _mode)
@@ -442,7 +442,7 @@ public class XUiC_OptionsVideo : XUiC_OptionsVideoBase
 		return num;
 	}
 
-	// Token: 0x06006BB5 RID: 27573 RVA: 0x002A56B4 File Offset: 0x002A38B4
+	// Token: 0x06006BD7 RID: 27607 RVA: 0x002A6B24 File Offset: 0x002A4D24
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static FullScreenMode <initResolutionOptions>g__ConvertIndexToFullScreenMode|6_10(int _index)
@@ -466,7 +466,7 @@ public class XUiC_OptionsVideo : XUiC_OptionsVideoBase
 		return fullScreenMode;
 	}
 
-	// Token: 0x06006BBA RID: 27578 RVA: 0x002A57C8 File Offset: 0x002A39C8
+	// Token: 0x06006BDC RID: 27612 RVA: 0x002A6C38 File Offset: 0x002A4E38
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public static int <initUpscalerModeOptions>g__GamePrefUpscalerModeIndex|16_4()
@@ -487,7 +487,7 @@ public class XUiC_OptionsVideo : XUiC_OptionsVideoBase
 		return -1;
 	}
 
-	// Token: 0x06006BBB RID: 27579 RVA: 0x002A582C File Offset: 0x002A3A2C
+	// Token: 0x06006BDD RID: 27613 RVA: 0x002A6C9C File Offset: 0x002A4E9C
 	[CompilerGenerated]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int <initUpscalerModeOptions>g__SelectionToUpscalerMode|16_5()
@@ -517,101 +517,101 @@ public class XUiC_OptionsVideo : XUiC_OptionsVideoBase
 		return num;
 	}
 
-	// Token: 0x04005264 RID: 21092
+	// Token: 0x04005277 RID: 21111
 	[XuiBindComponent("OptionResolution", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_OptionEntryCustom optionResolution;
 
-	// Token: 0x04005265 RID: 21093
+	// Token: 0x04005278 RID: 21112
 	[XuiBindComponent("Resolution", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxList<XUiC_OptionsVideo.ResolutionInfo> comboResolution;
 
-	// Token: 0x04005266 RID: 21094
+	// Token: 0x04005279 RID: 21113
 	[XuiBindComponent("OptionFullscreen", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_OptionEntryCustom optionFullscreen;
 
-	// Token: 0x04005267 RID: 21095
+	// Token: 0x0400527A RID: 21114
 	[XuiBindComponent("Fullscreen", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxList<string> comboFullscreen;
 
-	// Token: 0x04005268 RID: 21096
+	// Token: 0x0400527B RID: 21115
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_OptionsVideo.ResolutionInfo lastResolution;
 
-	// Token: 0x04005269 RID: 21097
+	// Token: 0x0400527C RID: 21116
 	[XuiBindComponent("OptionUpscaler", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_OptionEntryCustom optionUpscaler;
 
-	// Token: 0x0400526A RID: 21098
+	// Token: 0x0400527D RID: 21117
 	[XuiBindComponent("Upscaler", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxList<string> comboUpscaler;
 
-	// Token: 0x0400526B RID: 21099
+	// Token: 0x0400527E RID: 21118
 	[XuiBindComponent("OptionQualityPreset", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_OptionEntryGamePrefIntIndex optionQualityPreset;
 
-	// Token: 0x0400526C RID: 21100
+	// Token: 0x0400527F RID: 21119
 	[XuiBindComponent("QualityPreset", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxList<string> comboQualityPreset;
 
-	// Token: 0x0400526D RID: 21101
+	// Token: 0x04005280 RID: 21120
 	[XuiBindComponent("OptionViewDistance", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_OptionEntryGamePrefIntIndex optionViewDistance;
 
-	// Token: 0x0400526E RID: 21102
+	// Token: 0x04005281 RID: 21121
 	[XuiBindComponent("TextureQuality", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxList<string> comboTextureQuality;
 
-	// Token: 0x0400526F RID: 21103
+	// Token: 0x04005282 RID: 21122
 	[XuiBindComponent("AntiAliasing", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxList<string> comboAntiAliasing;
 
-	// Token: 0x04005270 RID: 21104
+	// Token: 0x04005283 RID: 21123
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool changingFromCode;
 
-	// Token: 0x04005271 RID: 21105
+	// Token: 0x04005284 RID: 21124
 	public static string ID = "";
 
-	// Token: 0x04005273 RID: 21107
+	// Token: 0x04005286 RID: 21126
 	[XuiBindComponent("OptionDynamicMeshDistance", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_OptionEntryGamePrefIntIndex optionDynamicMeshDistance;
 
-	// Token: 0x04005274 RID: 21108
+	// Token: 0x04005287 RID: 21127
 	[XuiBindComponent("DynamicMeshDistance", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxList<int> comboDynamicMeshDistance;
 
-	// Token: 0x04005275 RID: 21109
+	// Token: 0x04005288 RID: 21128
 	[XuiBindComponent("OptionFpsLimitInGame", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_OptionEntryGamePrefIntIndex optionFpsLimitInGame;
 
-	// Token: 0x04005276 RID: 21110
+	// Token: 0x04005289 RID: 21129
 	[XuiBindComponent("FpsLimitInGame", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxList<int> comboFpsLimitInGame;
 
-	// Token: 0x04005277 RID: 21111
+	// Token: 0x0400528A RID: 21130
 	[XuiBindComponent("VSync", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxList<string> comboVSync;
 
-	// Token: 0x02000DD3 RID: 3539
+	// Token: 0x02000DD4 RID: 3540
 	public readonly struct ResolutionInfo : IComparable<XUiC_OptionsVideo.ResolutionInfo>, IEquatable<XUiC_OptionsVideo.ResolutionInfo>
 	{
-		// Token: 0x06006BC0 RID: 27584 RVA: 0x002A58EC File Offset: 0x002A3AEC
+		// Token: 0x06006BE2 RID: 27618 RVA: 0x002A6D5C File Offset: 0x002A4F5C
 		[return: TupleElementNames(new string[] { "_aspectRatio", "_aspectRatioFactor", "_aspectRatioString" })]
 		public static ValueTuple<XUiC_OptionsVideo.ResolutionInfo.EAspectRatio, float, string> DimensionsToAspectRatio(int _width, int _height)
 		{
@@ -706,7 +706,7 @@ public class XUiC_OptionsVideo : XUiC_OptionsVideoBase
 			return new ValueTuple<XUiC_OptionsVideo.ResolutionInfo.EAspectRatio, float, string>(XUiC_OptionsVideo.ResolutionInfo.EAspectRatio.Unknown, num2, num2.ToCultureInvariantString("0.##") + ":1");
 		}
 
-		// Token: 0x06006BC1 RID: 27585 RVA: 0x002A5B18 File Offset: 0x002A3D18
+		// Token: 0x06006BE3 RID: 27619 RVA: 0x002A6F88 File Offset: 0x002A5188
 		public ResolutionInfo(int _width, int _height)
 		{
 			this.Width = _width;
@@ -729,7 +729,7 @@ public class XUiC_OptionsVideo : XUiC_OptionsVideoBase
 			});
 		}
 
-		// Token: 0x06006BC2 RID: 27586 RVA: 0x002A5B98 File Offset: 0x002A3D98
+		// Token: 0x06006BE4 RID: 27620 RVA: 0x002A7008 File Offset: 0x002A5208
 		public int CompareTo(XUiC_OptionsVideo.ResolutionInfo _other)
 		{
 			int num = this.Width.CompareTo(_other.Width);
@@ -740,98 +740,98 @@ public class XUiC_OptionsVideo : XUiC_OptionsVideoBase
 			return num;
 		}
 
-		// Token: 0x06006BC3 RID: 27587 RVA: 0x002A5BD3 File Offset: 0x002A3DD3
+		// Token: 0x06006BE5 RID: 27621 RVA: 0x002A7043 File Offset: 0x002A5243
 		public bool Equals(XUiC_OptionsVideo.ResolutionInfo _other)
 		{
 			return this.Width == _other.Width && this.Height == _other.Height;
 		}
 
-		// Token: 0x06006BC4 RID: 27588 RVA: 0x002A5BF3 File Offset: 0x002A3DF3
+		// Token: 0x06006BE6 RID: 27622 RVA: 0x002A7063 File Offset: 0x002A5263
 		public override string ToString()
 		{
 			return this.label;
 		}
 
-		// Token: 0x04005278 RID: 21112
+		// Token: 0x0400528B RID: 21131
 		public readonly int Width;
 
-		// Token: 0x04005279 RID: 21113
+		// Token: 0x0400528C RID: 21132
 		public readonly int Height;
 
-		// Token: 0x0400527A RID: 21114
+		// Token: 0x0400528D RID: 21133
 		public readonly XUiC_OptionsVideo.ResolutionInfo.EAspectRatio AspectRatio;
 
-		// Token: 0x0400527B RID: 21115
+		// Token: 0x0400528E RID: 21134
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly string label;
 
-		// Token: 0x02000DD4 RID: 3540
+		// Token: 0x02000DD5 RID: 3541
 		public enum EAspectRatio
 		{
-			// Token: 0x0400527D RID: 21117
+			// Token: 0x04005290 RID: 21136
 			Aspect_32_9,
-			// Token: 0x0400527E RID: 21118
+			// Token: 0x04005291 RID: 21137
 			Aspect_32_10,
-			// Token: 0x0400527F RID: 21119
+			// Token: 0x04005292 RID: 21138
 			Aspect_24_10,
-			// Token: 0x04005280 RID: 21120
+			// Token: 0x04005293 RID: 21139
 			Aspect_21_9,
-			// Token: 0x04005281 RID: 21121
+			// Token: 0x04005294 RID: 21140
 			Aspect_17_9,
-			// Token: 0x04005282 RID: 21122
+			// Token: 0x04005295 RID: 21141
 			Aspect_16_9,
-			// Token: 0x04005283 RID: 21123
+			// Token: 0x04005296 RID: 21142
 			Aspect_5_3,
-			// Token: 0x04005284 RID: 21124
+			// Token: 0x04005297 RID: 21143
 			Aspect_16_10,
-			// Token: 0x04005285 RID: 21125
+			// Token: 0x04005298 RID: 21144
 			Aspect_25_16,
-			// Token: 0x04005286 RID: 21126
+			// Token: 0x04005299 RID: 21145
 			Aspect_3_2,
-			// Token: 0x04005287 RID: 21127
+			// Token: 0x0400529A RID: 21146
 			Aspect_4_3,
-			// Token: 0x04005288 RID: 21128
+			// Token: 0x0400529B RID: 21147
 			Aspect_5_4,
-			// Token: 0x04005289 RID: 21129
+			// Token: 0x0400529C RID: 21148
 			Aspect_1_1,
-			// Token: 0x0400528A RID: 21130
+			// Token: 0x0400529D RID: 21149
 			Unknown
 		}
 	}
 
-	// Token: 0x02000DD5 RID: 3541
+	// Token: 0x02000DD6 RID: 3542
 	public enum UpscalerMode
 	{
-		// Token: 0x0400528C RID: 21132
+		// Token: 0x0400529F RID: 21151
 		Off,
-		// Token: 0x0400528D RID: 21133
+		// Token: 0x040052A0 RID: 21152
 		Dynamic,
-		// Token: 0x0400528E RID: 21134
+		// Token: 0x040052A1 RID: 21153
 		Scale,
-		// Token: 0x0400528F RID: 21135
+		// Token: 0x040052A2 RID: 21154
 		FSR3,
-		// Token: 0x04005290 RID: 21136
+		// Token: 0x040052A3 RID: 21155
 		DLSS
 	}
 
-	// Token: 0x02000DD6 RID: 3542
+	// Token: 0x02000DD7 RID: 3543
 	public enum GraphicsMode
 	{
-		// Token: 0x04005292 RID: 21138
+		// Token: 0x040052A5 RID: 21157
 		Lowest,
-		// Token: 0x04005293 RID: 21139
+		// Token: 0x040052A6 RID: 21158
 		Low,
-		// Token: 0x04005294 RID: 21140
+		// Token: 0x040052A7 RID: 21159
 		Medium,
-		// Token: 0x04005295 RID: 21141
+		// Token: 0x040052A8 RID: 21160
 		High,
-		// Token: 0x04005296 RID: 21142
+		// Token: 0x040052A9 RID: 21161
 		Ultra,
-		// Token: 0x04005297 RID: 21143
+		// Token: 0x040052AA RID: 21162
 		Custom,
-		// Token: 0x04005298 RID: 21144
+		// Token: 0x040052AB RID: 21163
 		ConsolePerformance,
-		// Token: 0x04005299 RID: 21145
+		// Token: 0x040052AC RID: 21164
 		ConsoleQuality
 	}
 }

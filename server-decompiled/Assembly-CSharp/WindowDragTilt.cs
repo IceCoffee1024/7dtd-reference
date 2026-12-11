@@ -5,7 +5,7 @@ using UnityEngine;
 [AddComponentMenu("NGUI/Examples/Window Drag Tilt")]
 public class WindowDragTilt : MonoBehaviour
 {
-	// Token: 0x060001D4 RID: 468 RVA: 0x00010BF8 File Offset: 0x0000EDF8
+	// Token: 0x060001D3 RID: 467 RVA: 0x00010A2C File Offset: 0x0000EC2C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void OnEnable()
 	{
@@ -13,7 +13,7 @@ public class WindowDragTilt : MonoBehaviour
 		this.mLastPos = this.mTrans.position;
 	}
 
-	// Token: 0x060001D5 RID: 469 RVA: 0x00010C18 File Offset: 0x0000EE18
+	// Token: 0x060001D4 RID: 468 RVA: 0x00010A4C File Offset: 0x0000EC4C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Update()
 	{

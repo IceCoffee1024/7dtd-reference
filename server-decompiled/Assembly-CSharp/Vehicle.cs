@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using Platform;
 using UnityEngine;
 
-// Token: 0x02000CC1 RID: 3265
+// Token: 0x02000CC2 RID: 3266
 public class Vehicle
 {
-	// Token: 0x17000A67 RID: 2663
-	// (get) Token: 0x06006364 RID: 25444 RVA: 0x00274950 File Offset: 0x00272B50
+	// Token: 0x17000A68 RID: 2664
+	// (get) Token: 0x06006385 RID: 25477 RVA: 0x00275CD0 File Offset: 0x00273ED0
 	public Vector2 CameraDistance
 	{
 		get
@@ -16,8 +16,8 @@ public class Vehicle
 		}
 	}
 
-	// Token: 0x17000A68 RID: 2664
-	// (get) Token: 0x06006365 RID: 25445 RVA: 0x00274958 File Offset: 0x00272B58
+	// Token: 0x17000A69 RID: 2665
+	// (get) Token: 0x06006386 RID: 25478 RVA: 0x00275CD8 File Offset: 0x00273ED8
 	public Vector2 CameraTurnRate
 	{
 		get
@@ -26,8 +26,8 @@ public class Vehicle
 		}
 	}
 
-	// Token: 0x17000A69 RID: 2665
-	// (get) Token: 0x06006366 RID: 25446 RVA: 0x00274960 File Offset: 0x00272B60
+	// Token: 0x17000A6A RID: 2666
+	// (get) Token: 0x06006387 RID: 25479 RVA: 0x00275CE0 File Offset: 0x00273EE0
 	public float BrakeTorque
 	{
 		get
@@ -36,8 +36,8 @@ public class Vehicle
 		}
 	}
 
-	// Token: 0x17000A6A RID: 2666
-	// (get) Token: 0x06006367 RID: 25447 RVA: 0x00274968 File Offset: 0x00272B68
+	// Token: 0x17000A6B RID: 2667
+	// (get) Token: 0x06006388 RID: 25480 RVA: 0x00275CE8 File Offset: 0x00273EE8
 	public float SteerAngleMax
 	{
 		get
@@ -46,8 +46,8 @@ public class Vehicle
 		}
 	}
 
-	// Token: 0x17000A6B RID: 2667
-	// (get) Token: 0x06006368 RID: 25448 RVA: 0x00274970 File Offset: 0x00272B70
+	// Token: 0x17000A6C RID: 2668
+	// (get) Token: 0x06006389 RID: 25481 RVA: 0x00275CF0 File Offset: 0x00273EF0
 	public float SteerRate
 	{
 		get
@@ -56,8 +56,8 @@ public class Vehicle
 		}
 	}
 
-	// Token: 0x17000A6C RID: 2668
-	// (get) Token: 0x06006369 RID: 25449 RVA: 0x00274978 File Offset: 0x00272B78
+	// Token: 0x17000A6D RID: 2669
+	// (get) Token: 0x0600638A RID: 25482 RVA: 0x00275CF8 File Offset: 0x00273EF8
 	public float SteerCenteringRate
 	{
 		get
@@ -66,8 +66,8 @@ public class Vehicle
 		}
 	}
 
-	// Token: 0x17000A6D RID: 2669
-	// (get) Token: 0x0600636A RID: 25450 RVA: 0x00274980 File Offset: 0x00272B80
+	// Token: 0x17000A6E RID: 2670
+	// (get) Token: 0x0600638B RID: 25483 RVA: 0x00275D00 File Offset: 0x00273F00
 	public float TiltAngleMax
 	{
 		get
@@ -76,8 +76,8 @@ public class Vehicle
 		}
 	}
 
-	// Token: 0x17000A6E RID: 2670
-	// (get) Token: 0x0600636B RID: 25451 RVA: 0x00274988 File Offset: 0x00272B88
+	// Token: 0x17000A6F RID: 2671
+	// (get) Token: 0x0600638C RID: 25484 RVA: 0x00275D08 File Offset: 0x00273F08
 	public float TiltThreshold
 	{
 		get
@@ -86,8 +86,8 @@ public class Vehicle
 		}
 	}
 
-	// Token: 0x17000A6F RID: 2671
-	// (get) Token: 0x0600636C RID: 25452 RVA: 0x00274990 File Offset: 0x00272B90
+	// Token: 0x17000A70 RID: 2672
+	// (get) Token: 0x0600638D RID: 25485 RVA: 0x00275D10 File Offset: 0x00273F10
 	public float TiltDampening
 	{
 		get
@@ -96,8 +96,8 @@ public class Vehicle
 		}
 	}
 
-	// Token: 0x17000A70 RID: 2672
-	// (get) Token: 0x0600636D RID: 25453 RVA: 0x00274998 File Offset: 0x00272B98
+	// Token: 0x17000A71 RID: 2673
+	// (get) Token: 0x0600638E RID: 25486 RVA: 0x00275D18 File Offset: 0x00273F18
 	public float TiltDampenThreshold
 	{
 		get
@@ -106,8 +106,8 @@ public class Vehicle
 		}
 	}
 
-	// Token: 0x17000A71 RID: 2673
-	// (get) Token: 0x0600636E RID: 25454 RVA: 0x002749A0 File Offset: 0x00272BA0
+	// Token: 0x17000A72 RID: 2674
+	// (get) Token: 0x0600638F RID: 25487 RVA: 0x00275D20 File Offset: 0x00273F20
 	public float TiltUpForce
 	{
 		get
@@ -116,8 +116,8 @@ public class Vehicle
 		}
 	}
 
-	// Token: 0x17000A72 RID: 2674
-	// (get) Token: 0x0600636F RID: 25455 RVA: 0x002749A8 File Offset: 0x00272BA8
+	// Token: 0x17000A73 RID: 2675
+	// (get) Token: 0x06006390 RID: 25488 RVA: 0x00275D28 File Offset: 0x00273F28
 	public Vector2 HopForce
 	{
 		get
@@ -126,8 +126,8 @@ public class Vehicle
 		}
 	}
 
-	// Token: 0x17000A73 RID: 2675
-	// (get) Token: 0x06006370 RID: 25456 RVA: 0x002749B0 File Offset: 0x00272BB0
+	// Token: 0x17000A74 RID: 2676
+	// (get) Token: 0x06006391 RID: 25489 RVA: 0x00275D30 File Offset: 0x00273F30
 	public float UpAngleMax
 	{
 		get
@@ -136,8 +136,8 @@ public class Vehicle
 		}
 	}
 
-	// Token: 0x17000A74 RID: 2676
-	// (get) Token: 0x06006371 RID: 25457 RVA: 0x002749B8 File Offset: 0x00272BB8
+	// Token: 0x17000A75 RID: 2677
+	// (get) Token: 0x06006392 RID: 25490 RVA: 0x00275D38 File Offset: 0x00273F38
 	public float UpForce
 	{
 		get
@@ -146,8 +146,8 @@ public class Vehicle
 		}
 	}
 
-	// Token: 0x17000A75 RID: 2677
-	// (get) Token: 0x06006372 RID: 25458 RVA: 0x002749C0 File Offset: 0x00272BC0
+	// Token: 0x17000A76 RID: 2678
+	// (get) Token: 0x06006393 RID: 25491 RVA: 0x00275D40 File Offset: 0x00273F40
 	public float UnstickForce
 	{
 		get
@@ -156,8 +156,8 @@ public class Vehicle
 		}
 	}
 
-	// Token: 0x17000A76 RID: 2678
-	// (get) Token: 0x06006373 RID: 25459 RVA: 0x002749C8 File Offset: 0x00272BC8
+	// Token: 0x17000A77 RID: 2679
+	// (get) Token: 0x06006394 RID: 25492 RVA: 0x00275D48 File Offset: 0x00273F48
 	public float MaxPossibleSpeed
 	{
 		get
@@ -166,9 +166,9 @@ public class Vehicle
 		}
 	}
 
-	// Token: 0x17000A77 RID: 2679
-	// (get) Token: 0x06006374 RID: 25460 RVA: 0x002749D0 File Offset: 0x00272BD0
-	// (set) Token: 0x06006375 RID: 25461 RVA: 0x002749D8 File Offset: 0x00272BD8
+	// Token: 0x17000A78 RID: 2680
+	// (get) Token: 0x06006395 RID: 25493 RVA: 0x00275D50 File Offset: 0x00273F50
+	// (set) Token: 0x06006396 RID: 25494 RVA: 0x00275D58 File Offset: 0x00273F58
 	public PlatformUserIdentifierAbs OwnerId
 	{
 		get
@@ -188,7 +188,7 @@ public class Vehicle
 		}
 	}
 
-	// Token: 0x06006376 RID: 25462 RVA: 0x00274A1C File Offset: 0x00272C1C
+	// Token: 0x06006397 RID: 25495 RVA: 0x00275D9C File Offset: 0x00273F9C
 	public Vehicle(string _vehicleName, EntityVehicle _entity)
 	{
 		this.vehicleName = _vehicleName.ToLower();
@@ -207,7 +207,7 @@ public class Vehicle
 		this.CreateParts();
 	}
 
-	// Token: 0x06006377 RID: 25463 RVA: 0x00274BFC File Offset: 0x00272DFC
+	// Token: 0x06006398 RID: 25496 RVA: 0x00275F7C File Offset: 0x0027417C
 	public void MakeItemValue()
 	{
 		string name = this.GetName();
@@ -221,7 +221,7 @@ public class Vehicle
 		this.SetItemValue(this.itemValue);
 	}
 
-	// Token: 0x06006378 RID: 25464 RVA: 0x00274C50 File Offset: 0x00272E50
+	// Token: 0x06006399 RID: 25497 RVA: 0x00275FD0 File Offset: 0x002741D0
 	public void SetItemValue(ItemValue _itemValue)
 	{
 		this.itemValue = _itemValue;
@@ -245,7 +245,7 @@ public class Vehicle
 		this.SetSeats();
 	}
 
-	// Token: 0x06006379 RID: 25465 RVA: 0x00274D15 File Offset: 0x00272F15
+	// Token: 0x0600639A RID: 25498 RVA: 0x00276095 File Offset: 0x00274295
 	public void OnModsChanged()
 	{
 		this.CalcEffects();
@@ -254,7 +254,7 @@ public class Vehicle
 		this.SetSeats();
 	}
 
-	// Token: 0x0600637A RID: 25466 RVA: 0x00274D30 File Offset: 0x00272F30
+	// Token: 0x0600639B RID: 25499 RVA: 0x002760B0 File Offset: 0x002742B0
 	public void SetColors()
 	{
 		Color white = Color.white;
@@ -268,7 +268,7 @@ public class Vehicle
 		}
 	}
 
-	// Token: 0x0600637B RID: 25467 RVA: 0x00274DB0 File Offset: 0x00272FB0
+	// Token: 0x0600639C RID: 25500 RVA: 0x00276130 File Offset: 0x00274330
 	public void SetSeats()
 	{
 		int num = (int)EffectManager.GetValue(PassiveEffects.VehicleSeats, this.itemValue, 0f, null, null, default(FastTags<TagGroup.Global>), true, true, true, true, true, 1, true, false);
@@ -295,7 +295,7 @@ public class Vehicle
 		this.entity.SetAttachMaxCount(num2);
 	}
 
-	// Token: 0x0600637C RID: 25468 RVA: 0x00274E54 File Offset: 0x00273054
+	// Token: 0x0600639D RID: 25501 RVA: 0x002761D4 File Offset: 0x002743D4
 	public int GetSeatPose(int _seatIndex)
 	{
 		DynamicProperties dynamicProperties;
@@ -310,7 +310,7 @@ public class Vehicle
 		return 0;
 	}
 
-	// Token: 0x0600637D RID: 25469 RVA: 0x00274EAC File Offset: 0x002730AC
+	// Token: 0x0600639E RID: 25502 RVA: 0x0027622C File Offset: 0x0027442C
 	public ItemValue GetUpdatedItemValue()
 	{
 		this.itemValue.UseTimes = (float)((int)this.entity.Stats.Health.BaseMax - this.entity.Health);
@@ -318,13 +318,13 @@ public class Vehicle
 		return this.itemValue;
 	}
 
-	// Token: 0x0600637E RID: 25470 RVA: 0x00274F05 File Offset: 0x00273105
+	// Token: 0x0600639F RID: 25503 RVA: 0x00276285 File Offset: 0x00274485
 	public void LoadItems(ItemStack[] _items)
 	{
 		this.SetItemValue(_items[0].itemValue);
 	}
 
-	// Token: 0x0600637F RID: 25471 RVA: 0x00274F15 File Offset: 0x00273115
+	// Token: 0x060063A0 RID: 25504 RVA: 0x00276295 File Offset: 0x00274495
 	public ItemStack[] GetItems()
 	{
 		return new ItemStack[]
@@ -333,7 +333,7 @@ public class Vehicle
 		};
 	}
 
-	// Token: 0x06006380 RID: 25472 RVA: 0x00274F2C File Offset: 0x0027312C
+	// Token: 0x060063A1 RID: 25505 RVA: 0x002762AC File Offset: 0x002744AC
 	public void Update(float _deltaTime)
 	{
 		this.UpdateEffects(_deltaTime);
@@ -347,13 +347,13 @@ public class Vehicle
 		}
 	}
 
-	// Token: 0x06006381 RID: 25473 RVA: 0x00274F87 File Offset: 0x00273187
+	// Token: 0x060063A2 RID: 25506 RVA: 0x00276307 File Offset: 0x00274507
 	public void UpdateSimulation()
 	{
 		this.FireEvent(Vehicle.Event.SimulationUpdate);
 	}
 
-	// Token: 0x06006382 RID: 25474 RVA: 0x00274F90 File Offset: 0x00273190
+	// Token: 0x060063A3 RID: 25507 RVA: 0x00276310 File Offset: 0x00274510
 	public void FireEvent(Vehicle.Event _event)
 	{
 		for (int i = 0; i < this.vehicleParts.Count; i++)
@@ -362,7 +362,7 @@ public class Vehicle
 		}
 	}
 
-	// Token: 0x06006383 RID: 25475 RVA: 0x00274FCC File Offset: 0x002731CC
+	// Token: 0x060063A4 RID: 25508 RVA: 0x0027634C File Offset: 0x0027454C
 	public void FireEvent(VehiclePart.Event _event, VehiclePart _fromPart, float _arg)
 	{
 		for (int i = 0; i < this.vehicleParts.Count; i++)
@@ -371,16 +371,16 @@ public class Vehicle
 		}
 	}
 
-	// Token: 0x06006384 RID: 25476 RVA: 0x00275003 File Offset: 0x00273203
+	// Token: 0x060063A5 RID: 25509 RVA: 0x00276383 File Offset: 0x00274583
 	public void SetupProperties()
 	{
 		if (!Vehicle.PropertyMap.TryGetValue(this.vehicleName, out this.Properties))
 		{
-			Log.Error("Vehicle properties for '{0}' not found!", new object[] { this.vehicleName });
+			Log.Error("Vehicle properties for '" + this.vehicleName + "' not found!");
 		}
 	}
 
-	// Token: 0x06006385 RID: 25477 RVA: 0x00275038 File Offset: 0x00273238
+	// Token: 0x060063A6 RID: 25510 RVA: 0x002763B8 File Offset: 0x002745B8
 	public DynamicProperties GetPropertiesForClass(string className)
 	{
 		if (this.Properties == null)
@@ -392,7 +392,7 @@ public class Vehicle
 		return dynamicProperties;
 	}
 
-	// Token: 0x06006386 RID: 25478 RVA: 0x00275064 File Offset: 0x00273264
+	// Token: 0x060063A7 RID: 25511 RVA: 0x002763E4 File Offset: 0x002745E4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ParseGeneralProperties(DynamicProperties properties)
 	{
@@ -421,7 +421,7 @@ public class Vehicle
 		properties.ParseString("honkEvent", ref this.onHonkEvent);
 	}
 
-	// Token: 0x06006387 RID: 25479 RVA: 0x0027523C File Offset: 0x0027343C
+	// Token: 0x060063A8 RID: 25512 RVA: 0x002765BC File Offset: 0x002747BC
 	public void OnXMLChanged()
 	{
 		this.SetupProperties();
@@ -442,13 +442,13 @@ public class Vehicle
 		}
 	}
 
-	// Token: 0x06006388 RID: 25480 RVA: 0x002752C4 File Offset: 0x002734C4
+	// Token: 0x060063A9 RID: 25513 RVA: 0x00276644 File Offset: 0x00274844
 	public void TriggerUpdateEffects()
 	{
 		this.effectUpdateDelay = 0f;
 	}
 
-	// Token: 0x06006389 RID: 25481 RVA: 0x002752D1 File Offset: 0x002734D1
+	// Token: 0x060063AA RID: 25514 RVA: 0x00276651 File Offset: 0x00274851
 	public void UpdateEffects(float _deltaTime)
 	{
 		this.effectUpdateDelay -= _deltaTime;
@@ -461,7 +461,7 @@ public class Vehicle
 		this.CalcEffects();
 	}
 
-	// Token: 0x0600638A RID: 25482 RVA: 0x00275308 File Offset: 0x00273508
+	// Token: 0x060063AB RID: 25515 RVA: 0x00276688 File Offset: 0x00274888
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CalcEffects()
 	{
@@ -478,7 +478,7 @@ public class Vehicle
 		this.EffectVelocityMaxPer = EffectManager.GetValue(PassiveEffects.VehicleVelocityMaxPer, this.itemValue, 1f, entityAlive, null, entityTags, true, true, true, true, true, 1, true, false);
 	}
 
-	// Token: 0x0600638B RID: 25483 RVA: 0x0027548C File Offset: 0x0027368C
+	// Token: 0x060063AC RID: 25516 RVA: 0x0027680C File Offset: 0x00274A0C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void CalcMods()
 	{
@@ -508,7 +508,7 @@ public class Vehicle
 		this.entity.UpdateContainerSize(false);
 	}
 
-	// Token: 0x0600638C RID: 25484 RVA: 0x0027554C File Offset: 0x0027374C
+	// Token: 0x060063AD RID: 25517 RVA: 0x002768CC File Offset: 0x00274ACC
 	public void CreateParts()
 	{
 		DynamicProperties properties = this.Properties;
@@ -545,7 +545,7 @@ public class Vehicle
 		}
 	}
 
-	// Token: 0x0600638D RID: 25485 RVA: 0x00275678 File Offset: 0x00273878
+	// Token: 0x060063AE RID: 25518 RVA: 0x002769F8 File Offset: 0x00274BF8
 	public VehiclePart FindPart(string _tag)
 	{
 		for (int i = 0; i < this.vehicleParts.Count; i++)
@@ -558,7 +558,7 @@ public class Vehicle
 		return null;
 	}
 
-	// Token: 0x0600638E RID: 25486 RVA: 0x002756C4 File Offset: 0x002738C4
+	// Token: 0x060063AF RID: 25519 RVA: 0x00276A44 File Offset: 0x00274C44
 	public string GetPartProperty(string _tag, string _propertyName)
 	{
 		VehiclePart vehiclePart = this.FindPart(_tag);
@@ -569,13 +569,13 @@ public class Vehicle
 		return vehiclePart.GetProperty(_propertyName);
 	}
 
-	// Token: 0x0600638F RID: 25487 RVA: 0x002756E9 File Offset: 0x002738E9
+	// Token: 0x060063B0 RID: 25520 RVA: 0x00276A69 File Offset: 0x00274C69
 	public List<VehiclePart> GetParts()
 	{
 		return this.vehicleParts;
 	}
 
-	// Token: 0x06006390 RID: 25488 RVA: 0x002756F4 File Offset: 0x002738F4
+	// Token: 0x060063B1 RID: 25521 RVA: 0x00276A74 File Offset: 0x00274C74
 	public static void SetupPreview(Transform rootT)
 	{
 		Transform transform = rootT.Find("Physics");
@@ -590,25 +590,25 @@ public class Vehicle
 		}
 	}
 
-	// Token: 0x06006391 RID: 25489 RVA: 0x00275743 File Offset: 0x00273943
+	// Token: 0x060063B2 RID: 25522 RVA: 0x00276AC3 File Offset: 0x00274CC3
 	public Transform GetMeshTransform()
 	{
 		return this.meshT;
 	}
 
-	// Token: 0x06006392 RID: 25490 RVA: 0x0027574B File Offset: 0x0027394B
+	// Token: 0x060063B3 RID: 25523 RVA: 0x00276ACB File Offset: 0x00274CCB
 	public string GetName()
 	{
 		return this.vehicleName;
 	}
 
-	// Token: 0x06006393 RID: 25491 RVA: 0x00275753 File Offset: 0x00273953
+	// Token: 0x060063B4 RID: 25524 RVA: 0x00276AD3 File Offset: 0x00274CD3
 	public static void Cleanup()
 	{
 		Vehicle.PropertyMap = new Dictionary<string, DynamicProperties>();
 	}
 
-	// Token: 0x06006394 RID: 25492 RVA: 0x0027575F File Offset: 0x0027395F
+	// Token: 0x060063B5 RID: 25525 RVA: 0x00276ADF File Offset: 0x00274CDF
 	public string GetFuelItem()
 	{
 		if (this.HasEnginePart())
@@ -618,7 +618,7 @@ public class Vehicle
 		return "";
 	}
 
-	// Token: 0x06006395 RID: 25493 RVA: 0x00275774 File Offset: 0x00273974
+	// Token: 0x060063B6 RID: 25526 RVA: 0x00276AF4 File Offset: 0x00274CF4
 	public float GetFuelPercent()
 	{
 		for (int i = 0; i < this.vehicleParts.Count; i++)
@@ -636,7 +636,7 @@ public class Vehicle
 		return 0f;
 	}
 
-	// Token: 0x06006396 RID: 25494 RVA: 0x002757E8 File Offset: 0x002739E8
+	// Token: 0x060063B7 RID: 25527 RVA: 0x00276B68 File Offset: 0x00274D68
 	public float GetFuelLevel()
 	{
 		for (int i = 0; i < this.vehicleParts.Count; i++)
@@ -649,7 +649,7 @@ public class Vehicle
 		return 0f;
 	}
 
-	// Token: 0x06006397 RID: 25495 RVA: 0x0027584C File Offset: 0x00273A4C
+	// Token: 0x060063B8 RID: 25528 RVA: 0x00276BCC File Offset: 0x00274DCC
 	public float GetMaxFuelLevel()
 	{
 		for (int i = 0; i < this.vehicleParts.Count; i++)
@@ -662,7 +662,7 @@ public class Vehicle
 		return 0f;
 	}
 
-	// Token: 0x06006398 RID: 25496 RVA: 0x002758B0 File Offset: 0x00273AB0
+	// Token: 0x060063B9 RID: 25529 RVA: 0x00276C30 File Offset: 0x00274E30
 	public void SetFuelLevel(float _fuelLevel)
 	{
 		for (int i = 0; i < this.vehicleParts.Count; i++)
@@ -675,18 +675,18 @@ public class Vehicle
 		}
 	}
 
-	// Token: 0x06006399 RID: 25497 RVA: 0x0003D372 File Offset: 0x0003B572
+	// Token: 0x060063BA RID: 25530 RVA: 0x0003D30A File Offset: 0x0003B50A
 	public float GetBatteryLevel()
 	{
 		return 0f;
 	}
 
-	// Token: 0x0600639A RID: 25498 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x060063BB RID: 25531 RVA: 0x000027FC File Offset: 0x000009FC
 	public void SetBatteryLevel(float _amount)
 	{
 	}
 
-	// Token: 0x0600639B RID: 25499 RVA: 0x00275910 File Offset: 0x00273B10
+	// Token: 0x060063BC RID: 25532 RVA: 0x00276C90 File Offset: 0x00274E90
 	public void AddFuel(float _fuelLevel)
 	{
 		for (int i = 0; i < this.vehicleParts.Count; i++)
@@ -699,13 +699,13 @@ public class Vehicle
 		}
 	}
 
-	// Token: 0x0600639C RID: 25500 RVA: 0x0027596D File Offset: 0x00273B6D
+	// Token: 0x060063BD RID: 25533 RVA: 0x00276CED File Offset: 0x00274EED
 	public int GetRepairAmountNeeded()
 	{
 		return this.GetMaxHealth() - this.entity.Health;
 	}
 
-	// Token: 0x0600639D RID: 25501 RVA: 0x00275984 File Offset: 0x00273B84
+	// Token: 0x060063BE RID: 25534 RVA: 0x00276D04 File Offset: 0x00274F04
 	public void RepairParts(int _add, float _percent)
 	{
 		int num = _add + (int)((float)this.GetMaxHealth() * _percent);
@@ -713,73 +713,73 @@ public class Vehicle
 		this.entity.Health += num;
 	}
 
-	// Token: 0x0600639E RID: 25502 RVA: 0x002759BE File Offset: 0x00273BBE
+	// Token: 0x060063BF RID: 25535 RVA: 0x00276D3E File Offset: 0x00274F3E
 	public bool IsDriveable()
 	{
 		return this.HasSteering();
 	}
 
-	// Token: 0x0600639F RID: 25503 RVA: 0x002759C6 File Offset: 0x00273BC6
+	// Token: 0x060063C0 RID: 25536 RVA: 0x00276D46 File Offset: 0x00274F46
 	public bool HasEnginePart()
 	{
 		return this.FindPart("engine") != null;
 	}
 
-	// Token: 0x060063A0 RID: 25504 RVA: 0x0003D372 File Offset: 0x0003B572
+	// Token: 0x060063C1 RID: 25537 RVA: 0x0003D30A File Offset: 0x0003B50A
 	public float GetEngineQualityPercent()
 	{
 		return 0f;
 	}
 
-	// Token: 0x060063A1 RID: 25505 RVA: 0x002759D6 File Offset: 0x00273BD6
+	// Token: 0x060063C2 RID: 25538 RVA: 0x00276D56 File Offset: 0x00274F56
 	public bool HasStorage()
 	{
 		return this.FindPart("storage") != null;
 	}
 
-	// Token: 0x060063A2 RID: 25506 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x060063C3 RID: 25539 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public bool HasSteering()
 	{
 		return true;
 	}
 
-	// Token: 0x060063A3 RID: 25507 RVA: 0x002759E6 File Offset: 0x00273BE6
+	// Token: 0x060063C4 RID: 25540 RVA: 0x00276D66 File Offset: 0x00274F66
 	public bool IsSteeringBroken()
 	{
 		return !this.HasSteering() || this.FindPart("handlebars").IsBroken();
 	}
 
-	// Token: 0x060063A4 RID: 25508 RVA: 0x00275A02 File Offset: 0x00273C02
+	// Token: 0x060063C5 RID: 25541 RVA: 0x00276D82 File Offset: 0x00274F82
 	public bool HasLock()
 	{
 		return this.FindPart("lock") != null;
 	}
 
-	// Token: 0x060063A5 RID: 25509 RVA: 0x00275A12 File Offset: 0x00273C12
+	// Token: 0x060063C6 RID: 25542 RVA: 0x00276D92 File Offset: 0x00274F92
 	public bool IsLockBroken()
 	{
 		return this.FindPart("lock").GetHealthPercentage() == 0f;
 	}
 
-	// Token: 0x060063A6 RID: 25510 RVA: 0x00275A2B File Offset: 0x00273C2B
+	// Token: 0x060063C7 RID: 25543 RVA: 0x00276DAB File Offset: 0x00274FAB
 	public string GetHornSoundName()
 	{
 		return this.Properties.GetString("hornSound");
 	}
 
-	// Token: 0x060063A7 RID: 25511 RVA: 0x00275A3D File Offset: 0x00273C3D
+	// Token: 0x060063C8 RID: 25544 RVA: 0x00276DBD File Offset: 0x00274FBD
 	public string GetHornEventName()
 	{
 		return this.onHonkEvent;
 	}
 
-	// Token: 0x060063A8 RID: 25512 RVA: 0x00275A45 File Offset: 0x00273C45
+	// Token: 0x060063C9 RID: 25545 RVA: 0x00276DC5 File Offset: 0x00274FC5
 	public bool HasHorn()
 	{
 		return this.GetHornSoundName().Length > 0;
 	}
 
-	// Token: 0x060063A9 RID: 25513 RVA: 0x00275A58 File Offset: 0x00273C58
+	// Token: 0x060063CA RID: 25546 RVA: 0x00276DD8 File Offset: 0x00274FD8
 	public List<IKController.Target> GetIKTargets(int slot)
 	{
 		List<IKController.Target> list = new List<IKController.Target>();
@@ -808,7 +808,7 @@ public class Vehicle
 		return list;
 	}
 
-	// Token: 0x060063AA RID: 25514 RVA: 0x00275AE0 File Offset: 0x00273CE0
+	// Token: 0x060063CB RID: 25547 RVA: 0x00276E60 File Offset: 0x00275060
 	public List<string> GetParticleTransformPaths()
 	{
 		List<string> list = new List<string>();
@@ -823,13 +823,13 @@ public class Vehicle
 		return list;
 	}
 
-	// Token: 0x060063AB RID: 25515 RVA: 0x00275B35 File Offset: 0x00273D35
+	// Token: 0x060063CC RID: 25548 RVA: 0x00276EB5 File Offset: 0x002750B5
 	public int GetVehicleQuality()
 	{
 		return (int)this.itemValue.Quality;
 	}
 
-	// Token: 0x060063AC RID: 25516 RVA: 0x00275B44 File Offset: 0x00273D44
+	// Token: 0x060063CD RID: 25549 RVA: 0x00276EC4 File Offset: 0x002750C4
 	public int GetHealth()
 	{
 		int health = this.entity.Health;
@@ -840,31 +840,31 @@ public class Vehicle
 		return health;
 	}
 
-	// Token: 0x060063AD RID: 25517 RVA: 0x00275B64 File Offset: 0x00273D64
+	// Token: 0x060063CE RID: 25550 RVA: 0x00276EE4 File Offset: 0x002750E4
 	public int GetMaxHealth()
 	{
 		return this.entity.GetMaxHealth();
 	}
 
-	// Token: 0x060063AE RID: 25518 RVA: 0x00275B71 File Offset: 0x00273D71
+	// Token: 0x060063CF RID: 25551 RVA: 0x00276EF1 File Offset: 0x002750F1
 	public float GetHealthPercent()
 	{
 		return (float)this.GetHealth() / (float)this.entity.GetMaxHealth();
 	}
 
-	// Token: 0x060063AF RID: 25519 RVA: 0x00275B87 File Offset: 0x00273D87
+	// Token: 0x060063D0 RID: 25552 RVA: 0x00276F07 File Offset: 0x00275107
 	public float GetPlayerDamagePercent()
 	{
 		return 0.1f;
 	}
 
-	// Token: 0x060063B0 RID: 25520 RVA: 0x0014DDC3 File Offset: 0x0014BFC3
+	// Token: 0x060063D1 RID: 25553 RVA: 0x0014E387 File Offset: 0x0014C587
 	public float GetNoise()
 	{
 		return 0.5f;
 	}
 
-	// Token: 0x060063B1 RID: 25521 RVA: 0x00275B90 File Offset: 0x00273D90
+	// Token: 0x060063D2 RID: 25554 RVA: 0x00276F10 File Offset: 0x00275110
 	public void SetLocked(bool isLocked, EntityPlayerLocal player)
 	{
 		if (player == null)
@@ -882,232 +882,232 @@ public class Vehicle
 		this.PasswordHash = string.Empty;
 	}
 
-	// Token: 0x04004D95 RID: 19861
+	// Token: 0x04004DA8 RID: 19880
 	public static Dictionary<string, DynamicProperties> PropertyMap;
 
-	// Token: 0x04004D96 RID: 19862
+	// Token: 0x04004DA9 RID: 19881
 	public DynamicProperties Properties;
 
-	// Token: 0x04004D97 RID: 19863
+	// Token: 0x04004DAA RID: 19882
 	public ItemValue itemValue;
 
-	// Token: 0x04004D98 RID: 19864
+	// Token: 0x04004DAB RID: 19883
 	public List<PlatformUserIdentifierAbs> AllowedUsers;
 
-	// Token: 0x04004D99 RID: 19865
+	// Token: 0x04004DAC RID: 19884
 	public string PasswordHash = string.Empty;
 
-	// Token: 0x04004D9A RID: 19866
+	// Token: 0x04004DAD RID: 19885
 	public EntityVehicle entity;
 
-	// Token: 0x04004D9B RID: 19867
+	// Token: 0x04004DAE RID: 19886
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PlatformUserIdentifierAbs m_ownerId;
 
-	// Token: 0x04004D9C RID: 19868
+	// Token: 0x04004DAF RID: 19887
 	[PublicizedFrom(EAccessModifier.Private)]
 	public string vehicleName;
 
-	// Token: 0x04004D9D RID: 19869
+	// Token: 0x04004DB0 RID: 19888
 	[PublicizedFrom(EAccessModifier.Private)]
 	public List<VehiclePart> vehicleParts;
 
-	// Token: 0x04004D9E RID: 19870
+	// Token: 0x04004DB1 RID: 19889
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Transform meshT;
 
-	// Token: 0x04004D9F RID: 19871
+	// Token: 0x04004DB2 RID: 19890
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector2 cameraDistance = new Vector2(1f, 1f);
 
-	// Token: 0x04004DA0 RID: 19872
+	// Token: 0x04004DB3 RID: 19891
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector2 cameraTurnRate = new Vector2(1f, 1f);
 
-	// Token: 0x04004DA1 RID: 19873
+	// Token: 0x04004DB4 RID: 19892
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float upAngleMax = 70f;
 
-	// Token: 0x04004DA2 RID: 19874
+	// Token: 0x04004DB5 RID: 19893
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float upForce = 5f;
 
-	// Token: 0x04004DA3 RID: 19875
+	// Token: 0x04004DB6 RID: 19894
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float steerAngleMax = 25f;
 
-	// Token: 0x04004DA4 RID: 19876
+	// Token: 0x04004DB7 RID: 19895
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float steerRate = 130f;
 
-	// Token: 0x04004DA5 RID: 19877
+	// Token: 0x04004DB8 RID: 19896
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float steerCenteringRate = 90f;
 
-	// Token: 0x04004DA6 RID: 19878
+	// Token: 0x04004DB9 RID: 19897
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float tiltAngleMax = 20f;
 
-	// Token: 0x04004DA7 RID: 19879
+	// Token: 0x04004DBA RID: 19898
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float tiltThreshold = 3f;
 
-	// Token: 0x04004DA8 RID: 19880
+	// Token: 0x04004DBB RID: 19899
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float tiltDampening = 0.22f;
 
-	// Token: 0x04004DA9 RID: 19881
+	// Token: 0x04004DBC RID: 19900
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float tiltDampenThreshold = 8f;
 
-	// Token: 0x04004DAA RID: 19882
+	// Token: 0x04004DBD RID: 19901
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float tiltUpForce = 5f;
 
-	// Token: 0x04004DAB RID: 19883
+	// Token: 0x04004DBE RID: 19902
 	public float MotorTorqueForward = 300f;
 
-	// Token: 0x04004DAC RID: 19884
+	// Token: 0x04004DBF RID: 19903
 	public float MotorTorqueBackward = 300f;
 
-	// Token: 0x04004DAD RID: 19885
+	// Token: 0x04004DC0 RID: 19904
 	public float MotorTorqueTurboForward;
 
-	// Token: 0x04004DAE RID: 19886
+	// Token: 0x04004DC1 RID: 19905
 	public float MotorTorqueTurboBackward;
 
-	// Token: 0x04004DAF RID: 19887
+	// Token: 0x04004DC2 RID: 19906
 	public float VelocityMaxForward = 10f;
 
-	// Token: 0x04004DB0 RID: 19888
+	// Token: 0x04004DC3 RID: 19907
 	public float VelocityMaxBackward = 10f;
 
-	// Token: 0x04004DB1 RID: 19889
+	// Token: 0x04004DC4 RID: 19908
 	public float VelocityMaxTurboForward = 10f;
 
-	// Token: 0x04004DB2 RID: 19890
+	// Token: 0x04004DC5 RID: 19909
 	public float VelocityMaxTurboBackward = 10f;
 
-	// Token: 0x04004DB3 RID: 19891
+	// Token: 0x04004DC6 RID: 19910
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float brakeTorque = 4000f;
 
-	// Token: 0x04004DB4 RID: 19892
+	// Token: 0x04004DC7 RID: 19911
 	public bool CanTurbo = true;
 
-	// Token: 0x04004DB5 RID: 19893
+	// Token: 0x04004DC8 RID: 19912
 	public bool IsTurbo;
 
-	// Token: 0x04004DB6 RID: 19894
+	// Token: 0x04004DC9 RID: 19913
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector2 hopForce;
 
-	// Token: 0x04004DB7 RID: 19895
+	// Token: 0x04004DCA RID: 19914
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float unstickForce = 1f;
 
-	// Token: 0x04004DB8 RID: 19896
+	// Token: 0x04004DCB RID: 19915
 	public string onHonkEvent = "";
 
-	// Token: 0x04004DB9 RID: 19897
+	// Token: 0x04004DCC RID: 19916
 	public float AirDragVelScale = 0.997f;
 
-	// Token: 0x04004DBA RID: 19898
+	// Token: 0x04004DCD RID: 19917
 	public float AirDragAngVelScale = 1f;
 
-	// Token: 0x04004DBB RID: 19899
+	// Token: 0x04004DCE RID: 19918
 	public float WaterDragY;
 
-	// Token: 0x04004DBC RID: 19900
+	// Token: 0x04004DCF RID: 19919
 	public float WaterDragVelScale = 1f;
 
-	// Token: 0x04004DBD RID: 19901
+	// Token: 0x04004DD0 RID: 19920
 	public float WaterDragVelMaxScale = 1f;
 
-	// Token: 0x04004DBE RID: 19902
+	// Token: 0x04004DD1 RID: 19921
 	public float WaterLiftY;
 
-	// Token: 0x04004DBF RID: 19903
+	// Token: 0x04004DD2 RID: 19922
 	public float WaterLiftDepth;
 
-	// Token: 0x04004DC0 RID: 19904
+	// Token: 0x04004DD3 RID: 19923
 	public float WaterLiftForce;
 
-	// Token: 0x04004DC1 RID: 19905
+	// Token: 0x04004DD4 RID: 19924
 	public float WheelPtlScale;
 
-	// Token: 0x04004DC2 RID: 19906
+	// Token: 0x04004DD5 RID: 19925
 	public float CurrentForwardVelocity;
 
-	// Token: 0x04004DC3 RID: 19907
+	// Token: 0x04004DD6 RID: 19926
 	public bool CurrentIsAccel;
 
-	// Token: 0x04004DC4 RID: 19908
+	// Token: 0x04004DD7 RID: 19927
 	public bool CurrentIsBreak;
 
-	// Token: 0x04004DC5 RID: 19909
+	// Token: 0x04004DD8 RID: 19928
 	public float CurrentMotorTorquePercent;
 
-	// Token: 0x04004DC6 RID: 19910
+	// Token: 0x04004DD9 RID: 19929
 	public float CurrentSteeringPercent;
 
-	// Token: 0x04004DC7 RID: 19911
+	// Token: 0x04004DDA RID: 19930
 	public Vector3 CurrentVelocity;
 
-	// Token: 0x04004DC8 RID: 19912
+	// Token: 0x04004DDB RID: 19931
 	public string RecipeName;
 
-	// Token: 0x04004DC9 RID: 19913
+	// Token: 0x04004DDC RID: 19932
 	public Material mainEmissiveMat;
 
-	// Token: 0x04004DCA RID: 19914
+	// Token: 0x04004DDD RID: 19933
 	public float EffectEntityDamagePer;
 
-	// Token: 0x04004DCB RID: 19915
+	// Token: 0x04004DDE RID: 19934
 	public float EffectBlockDamagePer;
 
-	// Token: 0x04004DCC RID: 19916
+	// Token: 0x04004DDF RID: 19935
 	public float EffectSelfDamagePer;
 
-	// Token: 0x04004DCD RID: 19917
+	// Token: 0x04004DE0 RID: 19936
 	public float EffectStrongSelfDamagePer;
 
-	// Token: 0x04004DCE RID: 19918
+	// Token: 0x04004DE1 RID: 19937
 	public float EffectLightIntensity;
 
-	// Token: 0x04004DCF RID: 19919
+	// Token: 0x04004DE2 RID: 19938
 	public float EffectFuelMaxPer = 1f;
 
-	// Token: 0x04004DD0 RID: 19920
+	// Token: 0x04004DE3 RID: 19939
 	public float EffectFuelUsePer;
 
-	// Token: 0x04004DD1 RID: 19921
+	// Token: 0x04004DE4 RID: 19940
 	public float EffectMotorTorquePer;
 
-	// Token: 0x04004DD2 RID: 19922
+	// Token: 0x04004DE5 RID: 19941
 	public float EffectVelocityMaxPer;
 
-	// Token: 0x04004DD3 RID: 19923
+	// Token: 0x04004DE6 RID: 19942
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float effectUpdateDelay;
 
-	// Token: 0x04004DD4 RID: 19924
+	// Token: 0x04004DE7 RID: 19943
 	public FastTags<TagGroup.Global> ModTags;
 
-	// Token: 0x02000CC2 RID: 3266
+	// Token: 0x02000CC3 RID: 3267
 	public enum Event
 	{
-		// Token: 0x04004DD6 RID: 19926
+		// Token: 0x04004DE9 RID: 19945
 		Start,
-		// Token: 0x04004DD7 RID: 19927
+		// Token: 0x04004DEA RID: 19946
 		Started,
-		// Token: 0x04004DD8 RID: 19928
+		// Token: 0x04004DEB RID: 19947
 		Stop,
-		// Token: 0x04004DD9 RID: 19929
+		// Token: 0x04004DEC RID: 19948
 		Stopped,
-		// Token: 0x04004DDA RID: 19930
+		// Token: 0x04004DED RID: 19949
 		SimulationUpdate,
-		// Token: 0x04004DDB RID: 19931
+		// Token: 0x04004DEE RID: 19950
 		HealthChanged
 	}
 }

@@ -4,12 +4,12 @@ using UnityEngine.Scripting;
 
 namespace Challenges
 {
-	// Token: 0x02001967 RID: 6503
+	// Token: 0x02001979 RID: 6521
 	[Preserve]
 	public class ChallengeObjectiveMeetTrader : BaseChallengeObjective
 	{
-		// Token: 0x17001966 RID: 6502
-		// (get) Token: 0x0600C861 RID: 51297 RVA: 0x000F6AD5 File Offset: 0x000F4CD5
+		// Token: 0x1700197C RID: 6524
+		// (get) Token: 0x0600C8D1 RID: 51409 RVA: 0x000F6BB1 File Offset: 0x000F4DB1
 		public override ChallengeObjectiveType ObjectiveType
 		{
 			get
@@ -18,8 +18,8 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x17001967 RID: 6503
-		// (get) Token: 0x0600C862 RID: 51298 RVA: 0x004956AC File Offset: 0x004938AC
+		// Token: 0x1700197D RID: 6525
+		// (get) Token: 0x0600C8D2 RID: 51410 RVA: 0x00498988 File Offset: 0x00496B88
 		public override string DescriptionText
 		{
 			get
@@ -32,24 +32,24 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C863 RID: 51299 RVA: 0x000027FC File Offset: 0x000009FC
+		// Token: 0x0600C8D3 RID: 51411 RVA: 0x000027FC File Offset: 0x000009FC
 		public override void Init()
 		{
 		}
 
-		// Token: 0x0600C864 RID: 51300 RVA: 0x004956FB File Offset: 0x004938FB
+		// Token: 0x0600C8D4 RID: 51412 RVA: 0x004989D7 File Offset: 0x00496BD7
 		public override void HandleAddHooks()
 		{
 			QuestEventManager.Current.NPCMeet += this.Current_NPCMeet;
 		}
 
-		// Token: 0x0600C865 RID: 51301 RVA: 0x00495713 File Offset: 0x00493913
+		// Token: 0x0600C8D5 RID: 51413 RVA: 0x004989EF File Offset: 0x00496BEF
 		public override void HandleRemoveHooks()
 		{
 			QuestEventManager.Current.NPCMeet -= this.Current_NPCMeet;
 		}
 
-		// Token: 0x0600C866 RID: 51302 RVA: 0x0049572C File Offset: 0x0049392C
+		// Token: 0x0600C8D6 RID: 51414 RVA: 0x00498A08 File Offset: 0x00496C08
 		[PublicizedFrom(EAccessModifier.Private)]
 		public void Current_NPCMeet(EntityNPC npc)
 		{
@@ -69,7 +69,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C867 RID: 51303 RVA: 0x00495799 File Offset: 0x00493999
+		// Token: 0x0600C8D7 RID: 51415 RVA: 0x00498A75 File Offset: 0x00496C75
 		public override void ParseElement(XElement e)
 		{
 			base.ParseElement(e);
@@ -79,7 +79,7 @@ namespace Challenges
 			}
 		}
 
-		// Token: 0x0600C868 RID: 51304 RVA: 0x004957CA File Offset: 0x004939CA
+		// Token: 0x0600C8D8 RID: 51416 RVA: 0x00498AA6 File Offset: 0x00496CA6
 		public override BaseChallengeObjective Clone()
 		{
 			return new ChallengeObjectiveMeetTrader
@@ -88,7 +88,7 @@ namespace Challenges
 			};
 		}
 
-		// Token: 0x04009714 RID: 38676
+		// Token: 0x0400977F RID: 38783
 		[PublicizedFrom(EAccessModifier.Private)]
 		public string TraderName = "";
 	}

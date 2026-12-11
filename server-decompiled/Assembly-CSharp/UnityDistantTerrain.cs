@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Token: 0x02000BF0 RID: 3056
+// Token: 0x02000BF1 RID: 3057
 public class UnityDistantTerrain
 {
-	// Token: 0x06005B73 RID: 23411 RVA: 0x00235968 File Offset: 0x00233B68
+	// Token: 0x06005B93 RID: 23443 RVA: 0x00236C5C File Offset: 0x00234E5C
 	public void Init(GameObject _parent, UnityDistantTerrain.Config _terrainConfig, int _visibleChunks, Material _terrainMaterial, Material _waterMaterial, int _waterChunks16x16Width, byte[] _waterChunks16x16, ITileArea<float[,]> _heights, TileArea<Color32[]> _splat0, TileArea<Color32[]> _splat1, TileArea<Color32[]> _splat2)
 	{
 		Transform transform = _parent.transform;
@@ -44,7 +44,7 @@ public class UnityDistantTerrain
 		transform.position = -Origin.position;
 	}
 
-	// Token: 0x06005B74 RID: 23412 RVA: 0x00235AE0 File Offset: 0x00233CE0
+	// Token: 0x06005B94 RID: 23444 RVA: 0x00236DD4 File Offset: 0x00234FD4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void AddTerrainAndWaterToCache()
 	{
@@ -79,7 +79,7 @@ public class UnityDistantTerrain
 		gameObject.SetActive(false);
 	}
 
-	// Token: 0x06005B75 RID: 23413 RVA: 0x00235C48 File Offset: 0x00233E48
+	// Token: 0x06005B95 RID: 23445 RVA: 0x00236F3C File Offset: 0x0023513C
 	public void Cleanup()
 	{
 		if (this.visibleParentT)
@@ -109,7 +109,7 @@ public class UnityDistantTerrain
 		this.terrainHeights.Cleanup();
 	}
 
-	// Token: 0x06005B76 RID: 23414 RVA: 0x00235D40 File Offset: 0x00233F40
+	// Token: 0x06005B96 RID: 23446 RVA: 0x00237034 File Offset: 0x00235234
 	public void FrameUpdate(EntityPlayerLocal _player)
 	{
 		this.BuildAroundPos(_player.position);
@@ -117,7 +117,7 @@ public class UnityDistantTerrain
 		this.UpdateTextureApply();
 	}
 
-	// Token: 0x06005B77 RID: 23415 RVA: 0x00235D5B File Offset: 0x00233F5B
+	// Token: 0x06005B97 RID: 23447 RVA: 0x0023704F File Offset: 0x0023524F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BuildAroundPos(Vector3 _position)
 	{
@@ -126,7 +126,7 @@ public class UnityDistantTerrain
 		this.BuildAroundPos(this.tempPositions);
 	}
 
-	// Token: 0x06005B78 RID: 23416 RVA: 0x00235D80 File Offset: 0x00233F80
+	// Token: 0x06005B98 RID: 23448 RVA: 0x00237074 File Offset: 0x00235274
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void BuildAroundPos(List<Vector3> _positions)
 	{
@@ -239,7 +239,7 @@ public class UnityDistantTerrain
 		}
 	}
 
-	// Token: 0x06005B79 RID: 23417 RVA: 0x002362BC File Offset: 0x002344BC
+	// Token: 0x06005B99 RID: 23449 RVA: 0x002375B0 File Offset: 0x002357B0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public UnityDistantTerrain.TerrainAndWater GetFromCacheOrCreate()
 	{
@@ -252,7 +252,7 @@ public class UnityDistantTerrain
 		return terrainAndWater;
 	}
 
-	// Token: 0x06005B7A RID: 23418 RVA: 0x0023630C File Offset: 0x0023450C
+	// Token: 0x06005B9A RID: 23450 RVA: 0x00237600 File Offset: 0x00235800
 	[PublicizedFrom(EAccessModifier.Private)]
 	public UnityDistantTerrain.TerrainAndWater CreateAndConfigureTerrain(int cx, int cz)
 	{
@@ -314,7 +314,7 @@ public class UnityDistantTerrain
 		return fromCacheOrCreate;
 	}
 
-	// Token: 0x06005B7B RID: 23419 RVA: 0x00236624 File Offset: 0x00234824
+	// Token: 0x06005B9B RID: 23451 RVA: 0x00237918 File Offset: 0x00235B18
 	public void OnChunkUpdate(int _chunkX, int _chunkZ, bool _visible)
 	{
 		int num = this.terrainConfig.DataWidth / 16;
@@ -356,7 +356,7 @@ public class UnityDistantTerrain
 		this.UpdateTerrainTextureData(_chunkX, _chunkZ, _visible);
 	}
 
-	// Token: 0x06005B7C RID: 23420 RVA: 0x00236738 File Offset: 0x00234938
+	// Token: 0x06005B9C RID: 23452 RVA: 0x00237A2C File Offset: 0x00235C2C
 	public void UpdateChunks()
 	{
 		if (!this.isAnyTerrainDirty)
@@ -394,7 +394,7 @@ public class UnityDistantTerrain
 		this.toUpdateTerrain.Clear();
 	}
 
-	// Token: 0x06005B7D RID: 23421 RVA: 0x00236890 File Offset: 0x00234A90
+	// Token: 0x06005B9D RID: 23453 RVA: 0x00237B84 File Offset: 0x00235D84
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool UpdateTerrainTextureData(int chunkX, int chunkZ, bool _bVisible)
 	{
@@ -438,7 +438,7 @@ public class UnityDistantTerrain
 		return true;
 	}
 
-	// Token: 0x06005B7E RID: 23422 RVA: 0x00236A20 File Offset: 0x00234C20
+	// Token: 0x06005B9E RID: 23454 RVA: 0x00237D14 File Offset: 0x00235F14
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool UpdateTextureApply()
 	{
@@ -452,7 +452,7 @@ public class UnityDistantTerrain
 		return true;
 	}
 
-	// Token: 0x06005B7F RID: 23423 RVA: 0x00236A50 File Offset: 0x00234C50
+	// Token: 0x06005B9F RID: 23455 RVA: 0x00237D44 File Offset: 0x00235F44
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void UpdateVoxelChunkInfo(int _chunkX, int _chunkZ, HashSet<uint> _visibleVoxelChunks)
 	{
@@ -581,7 +581,7 @@ public class UnityDistantTerrain
 		}
 	}
 
-	// Token: 0x06005B80 RID: 23424 RVA: 0x00236FD8 File Offset: 0x002351D8
+	// Token: 0x06005BA0 RID: 23456 RVA: 0x002382CC File Offset: 0x002364CC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool UpdateChunkHeights(int _chunkX, int _chunkZ, UnityDistantTerrain.VoxeChunkInfo _vciMiddle)
 	{
@@ -739,150 +739,150 @@ public class UnityDistantTerrain
 		return true;
 	}
 
-	// Token: 0x04004734 RID: 18228
-	public const int cSplatBorderSize = 1;
-
-	// Token: 0x04004735 RID: 18229
-	[PublicizedFrom(EAccessModifier.Private)]
-	public ITileArea<float[,]> terrainHeights;
-
-	// Token: 0x04004736 RID: 18230
-	[PublicizedFrom(EAccessModifier.Private)]
-	public TileArea<Color32[]> splat0Arr;
-
-	// Token: 0x04004737 RID: 18231
-	[PublicizedFrom(EAccessModifier.Private)]
-	public TileArea<Color32[]> splat1Arr;
-
-	// Token: 0x04004738 RID: 18232
-	[PublicizedFrom(EAccessModifier.Private)]
-	public TileArea<Color32[]> splat2Arr;
-
-	// Token: 0x04004739 RID: 18233
-	[PublicizedFrom(EAccessModifier.Private)]
-	public GameObject cacheParentObj;
-
-	// Token: 0x0400473A RID: 18234
-	[PublicizedFrom(EAccessModifier.Private)]
-	public Transform cacheParentT;
-
-	// Token: 0x0400473B RID: 18235
-	[PublicizedFrom(EAccessModifier.Private)]
-	public GameObject visibleParentObj;
-
-	// Token: 0x0400473C RID: 18236
-	[PublicizedFrom(EAccessModifier.Private)]
-	public Transform visibleParentT;
-
-	// Token: 0x0400473D RID: 18237
-	[PublicizedFrom(EAccessModifier.Private)]
-	public Material terrainMaterial;
-
-	// Token: 0x0400473E RID: 18238
-	[PublicizedFrom(EAccessModifier.Private)]
-	public Material waterMaterial;
-
-	// Token: 0x0400473F RID: 18239
-	[PublicizedFrom(EAccessModifier.Private)]
-	public UnityDistantTerrain.Config terrainConfig;
-
-	// Token: 0x04004740 RID: 18240
-	[PublicizedFrom(EAccessModifier.Private)]
-	public int visibleChunks;
-
-	// Token: 0x04004741 RID: 18241
-	[PublicizedFrom(EAccessModifier.Private)]
-	public TileArea<UnityDistantTerrain.TerrainAndWater> terrainTiles;
-
-	// Token: 0x04004742 RID: 18242
-	[PublicizedFrom(EAccessModifier.Private)]
-	public List<UnityDistantTerrain.TerrainAndWater> terrainCache = new List<UnityDistantTerrain.TerrainAndWater>();
-
-	// Token: 0x04004743 RID: 18243
-	[PublicizedFrom(EAccessModifier.Private)]
-	public TileArea<Texture2D>[] splatMapCache = new TileArea<Texture2D>[3];
-
-	// Token: 0x04004744 RID: 18244
-	[PublicizedFrom(EAccessModifier.Private)]
-	public List<uint> tempKeysToRemove = new List<uint>();
-
 	// Token: 0x04004745 RID: 18245
-	[PublicizedFrom(EAccessModifier.Private)]
-	public List<Vector3> tempPositions = new List<Vector3>();
+	public const int cSplatBorderSize = 1;
 
 	// Token: 0x04004746 RID: 18246
 	[PublicizedFrom(EAccessModifier.Private)]
-	public bool isAnyTerrainDirty;
+	public ITileArea<float[,]> terrainHeights;
 
 	// Token: 0x04004747 RID: 18247
 	[PublicizedFrom(EAccessModifier.Private)]
-	public bool isNeighborsDirty;
+	public TileArea<Color32[]> splat0Arr;
 
 	// Token: 0x04004748 RID: 18248
 	[PublicizedFrom(EAccessModifier.Private)]
-	public bool isClipTextureDirty;
+	public TileArea<Color32[]> splat1Arr;
 
 	// Token: 0x04004749 RID: 18249
 	[PublicizedFrom(EAccessModifier.Private)]
-	public HashSet<uint> visibleTerrainTilesOfObservers = new HashSet<uint>();
+	public TileArea<Color32[]> splat2Arr;
 
 	// Token: 0x0400474A RID: 18250
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Texture2D terrainClipTexture;
+	public GameObject cacheParentObj;
 
 	// Token: 0x0400474B RID: 18251
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Color32[] terrainClipCols;
+	public Transform cacheParentT;
 
 	// Token: 0x0400474C RID: 18252
 	[PublicizedFrom(EAccessModifier.Private)]
-	public UnityDistantTerrainWaterPlane waterPlane;
+	public GameObject visibleParentObj;
 
 	// Token: 0x0400474D RID: 18253
 	[PublicizedFrom(EAccessModifier.Private)]
-	public int waterChunks16x16Width;
+	public Transform visibleParentT;
 
 	// Token: 0x0400474E RID: 18254
 	[PublicizedFrom(EAccessModifier.Private)]
-	public byte[] waterChunks16x16;
+	public Material terrainMaterial;
 
 	// Token: 0x0400474F RID: 18255
 	[PublicizedFrom(EAccessModifier.Private)]
-	public HashSet<uint> visibleVoxelChunks = new HashSet<uint>();
+	public Material waterMaterial;
 
 	// Token: 0x04004750 RID: 18256
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static readonly float[] pixelErrorDistanceDiv = new float[] { 60f, 75f, 90f, 160f, 300f };
+	public UnityDistantTerrain.Config terrainConfig;
 
 	// Token: 0x04004751 RID: 18257
 	[PublicizedFrom(EAccessModifier.Private)]
-	public static readonly float[] basemapDistances = new float[] { 300f, 300f, 400f, 550f, 800f };
+	public int visibleChunks;
 
 	// Token: 0x04004752 RID: 18258
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Color32 colClipTerrainAndWater = new Color32(byte.MaxValue, byte.MaxValue, byte.MaxValue, byte.MaxValue);
+	public TileArea<UnityDistantTerrain.TerrainAndWater> terrainTiles;
 
 	// Token: 0x04004753 RID: 18259
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Color32 colClipWater = new Color32(0, byte.MaxValue, byte.MaxValue, byte.MaxValue);
+	public List<UnityDistantTerrain.TerrainAndWater> terrainCache = new List<UnityDistantTerrain.TerrainAndWater>();
 
 	// Token: 0x04004754 RID: 18260
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Color32 colNoClip = new Color32(0, 0, 0, 0);
+	public TileArea<Texture2D>[] splatMapCache = new TileArea<Texture2D>[3];
 
 	// Token: 0x04004755 RID: 18261
 	[PublicizedFrom(EAccessModifier.Private)]
-	public Dictionary<uint, UnityDistantTerrain.VoxeChunkInfo> dictChunkHeightsArr = new Dictionary<uint, UnityDistantTerrain.VoxeChunkInfo>();
+	public List<uint> tempKeysToRemove = new List<uint>();
 
 	// Token: 0x04004756 RID: 18262
 	[PublicizedFrom(EAccessModifier.Private)]
-	public List<uint> toRemove = new List<uint>();
+	public List<Vector3> tempPositions = new List<Vector3>();
 
 	// Token: 0x04004757 RID: 18263
 	[PublicizedFrom(EAccessModifier.Private)]
-	public HashSet<Terrain> toUpdateTerrain = new HashSet<Terrain>();
+	public bool isAnyTerrainDirty;
 
 	// Token: 0x04004758 RID: 18264
+	[PublicizedFrom(EAccessModifier.Private)]
+	public bool isNeighborsDirty;
+
+	// Token: 0x04004759 RID: 18265
+	[PublicizedFrom(EAccessModifier.Private)]
+	public bool isClipTextureDirty;
+
+	// Token: 0x0400475A RID: 18266
+	[PublicizedFrom(EAccessModifier.Private)]
+	public HashSet<uint> visibleTerrainTilesOfObservers = new HashSet<uint>();
+
+	// Token: 0x0400475B RID: 18267
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Texture2D terrainClipTexture;
+
+	// Token: 0x0400475C RID: 18268
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Color32[] terrainClipCols;
+
+	// Token: 0x0400475D RID: 18269
+	[PublicizedFrom(EAccessModifier.Private)]
+	public UnityDistantTerrainWaterPlane waterPlane;
+
+	// Token: 0x0400475E RID: 18270
+	[PublicizedFrom(EAccessModifier.Private)]
+	public int waterChunks16x16Width;
+
+	// Token: 0x0400475F RID: 18271
+	[PublicizedFrom(EAccessModifier.Private)]
+	public byte[] waterChunks16x16;
+
+	// Token: 0x04004760 RID: 18272
+	[PublicizedFrom(EAccessModifier.Private)]
+	public HashSet<uint> visibleVoxelChunks = new HashSet<uint>();
+
+	// Token: 0x04004761 RID: 18273
+	[PublicizedFrom(EAccessModifier.Private)]
+	public static readonly float[] pixelErrorDistanceDiv = new float[] { 60f, 75f, 90f, 160f, 300f };
+
+	// Token: 0x04004762 RID: 18274
+	[PublicizedFrom(EAccessModifier.Private)]
+	public static readonly float[] basemapDistances = new float[] { 300f, 300f, 400f, 550f, 800f };
+
+	// Token: 0x04004763 RID: 18275
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Color32 colClipTerrainAndWater = new Color32(byte.MaxValue, byte.MaxValue, byte.MaxValue, byte.MaxValue);
+
+	// Token: 0x04004764 RID: 18276
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Color32 colClipWater = new Color32(0, byte.MaxValue, byte.MaxValue, byte.MaxValue);
+
+	// Token: 0x04004765 RID: 18277
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Color32 colNoClip = new Color32(0, 0, 0, 0);
+
+	// Token: 0x04004766 RID: 18278
+	[PublicizedFrom(EAccessModifier.Private)]
+	public Dictionary<uint, UnityDistantTerrain.VoxeChunkInfo> dictChunkHeightsArr = new Dictionary<uint, UnityDistantTerrain.VoxeChunkInfo>();
+
+	// Token: 0x04004767 RID: 18279
+	[PublicizedFrom(EAccessModifier.Private)]
+	public List<uint> toRemove = new List<uint>();
+
+	// Token: 0x04004768 RID: 18280
+	[PublicizedFrom(EAccessModifier.Private)]
+	public HashSet<Terrain> toUpdateTerrain = new HashSet<Terrain>();
+
+	// Token: 0x04004769 RID: 18281
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i[] posAround = new Vector3i[]
 	{
@@ -897,15 +897,15 @@ public class UnityDistantTerrain
 		new Vector3i(1, 0, 1)
 	};
 
-	// Token: 0x04004759 RID: 18265
+	// Token: 0x0400476A RID: 18282
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float[,] heights8x8 = new float[9, 9];
 
-	// Token: 0x02000BF1 RID: 3057
+	// Token: 0x02000BF2 RID: 3058
 	public struct Config
 	{
 		// Token: 0x170009B3 RID: 2483
-		// (get) Token: 0x06005B82 RID: 23426 RVA: 0x0023742D File Offset: 0x0023562D
+		// (get) Token: 0x06005BA2 RID: 23458 RVA: 0x00238721 File Offset: 0x00236921
 		public int ChunkWorldSize
 		{
 			get
@@ -914,65 +914,65 @@ public class UnityDistantTerrain
 			}
 		}
 
-		// Token: 0x0400475A RID: 18266
+		// Token: 0x0400476B RID: 18283
 		public int DataWidth;
 
-		// Token: 0x0400475B RID: 18267
+		// Token: 0x0400476C RID: 18284
 		public int DataHeight;
 
-		// Token: 0x0400475C RID: 18268
+		// Token: 0x0400476D RID: 18285
 		public int DataTileSize;
 
-		// Token: 0x0400475D RID: 18269
+		// Token: 0x0400476E RID: 18286
 		public int DataSteps;
 
-		// Token: 0x0400475E RID: 18270
+		// Token: 0x0400476F RID: 18287
 		public int SplatSteps;
 
-		// Token: 0x0400475F RID: 18271
+		// Token: 0x04004770 RID: 18288
 		public int MetersPerHeightPix;
 
-		// Token: 0x04004760 RID: 18272
+		// Token: 0x04004771 RID: 18289
 		public int MaxHeight;
 
-		// Token: 0x04004761 RID: 18273
+		// Token: 0x04004772 RID: 18290
 		public int PixelError;
 	}
 
-	// Token: 0x02000BF2 RID: 3058
+	// Token: 0x02000BF3 RID: 3059
 	[PublicizedFrom(EAccessModifier.Internal)]
 	public class TerrainAndWater
 	{
-		// Token: 0x04004762 RID: 18274
+		// Token: 0x04004773 RID: 18291
 		public Terrain terrain;
 
-		// Token: 0x04004763 RID: 18275
+		// Token: 0x04004774 RID: 18292
 		public GameObject waterPlane;
 	}
 
-	// Token: 0x02000BF3 RID: 3059
+	// Token: 0x02000BF4 RID: 3060
 	[PublicizedFrom(EAccessModifier.Private)]
 	public class VoxeChunkInfo
 	{
-		// Token: 0x06005B84 RID: 23428 RVA: 0x00237435 File Offset: 0x00235635
+		// Token: 0x06005BA4 RID: 23460 RVA: 0x00238729 File Offset: 0x00236929
 		public bool IsEmpty()
 		{
 			return this.a0 == 0 && this.a1 == 0 && this.a2 == 0 && this.a3 == 0;
 		}
 
-		// Token: 0x04004764 RID: 18276
+		// Token: 0x04004775 RID: 18293
 		public bool isDirty;
 
-		// Token: 0x04004765 RID: 18277
+		// Token: 0x04004776 RID: 18294
 		public byte a0;
 
-		// Token: 0x04004766 RID: 18278
+		// Token: 0x04004777 RID: 18295
 		public byte a1;
 
-		// Token: 0x04004767 RID: 18279
+		// Token: 0x04004778 RID: 18296
 		public byte a2;
 
-		// Token: 0x04004768 RID: 18280
+		// Token: 0x04004779 RID: 18297
 		public byte a3;
 	}
 }

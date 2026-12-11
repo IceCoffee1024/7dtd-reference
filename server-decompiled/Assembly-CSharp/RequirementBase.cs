@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Xml.Linq;
 
-// Token: 0x0200066B RID: 1643
+// Token: 0x0200066A RID: 1642
 public class RequirementBase : IRequirement
 {
-	// Token: 0x06003513 RID: 13587 RVA: 0x0015FAE3 File Offset: 0x0015DCE3
+	// Token: 0x0600352A RID: 13610 RVA: 0x001600BB File Offset: 0x0015E2BB
 	public virtual bool IsValid(MinEventParams _params)
 	{
 		if (this.cvarName != null)
@@ -16,24 +16,24 @@ public class RequirementBase : IRequirement
 		return true;
 	}
 
-	// Token: 0x06003514 RID: 13588 RVA: 0x0015FB0A File Offset: 0x0015DD0A
+	// Token: 0x0600352B RID: 13611 RVA: 0x001600E2 File Offset: 0x0015E2E2
 	public string GetDescription()
 	{
 		return this.Description;
 	}
 
-	// Token: 0x06003515 RID: 13589 RVA: 0x0015FB12 File Offset: 0x0015DD12
+	// Token: 0x0600352C RID: 13612 RVA: 0x001600EA File Offset: 0x0015E2EA
 	public void SetDescription(string desc)
 	{
 		this.Description = desc;
 	}
 
-	// Token: 0x06003516 RID: 13590 RVA: 0x000027FC File Offset: 0x000009FC
+	// Token: 0x0600352D RID: 13613 RVA: 0x000027FC File Offset: 0x000009FC
 	public virtual void GetInfoStrings(ref List<string> list)
 	{
 	}
 
-	// Token: 0x06003517 RID: 13591 RVA: 0x0015FB1C File Offset: 0x0015DD1C
+	// Token: 0x0600352E RID: 13614 RVA: 0x001600F4 File Offset: 0x0015E2F4
 	public virtual bool ParseXAttribute(XAttribute _attribute)
 	{
 		string localName = _attribute.Name.LocalName;
@@ -66,7 +66,7 @@ public class RequirementBase : IRequirement
 		return true;
 	}
 
-	// Token: 0x06003518 RID: 13592 RVA: 0x0015FBC8 File Offset: 0x0015DDC8
+	// Token: 0x0600352F RID: 13615 RVA: 0x001601A0 File Offset: 0x0015E3A0
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static bool compareValues(float _valueA, RequirementBase.OperationTypes _operation, float _valueB)
 	{
@@ -101,7 +101,7 @@ public class RequirementBase : IRequirement
 		}
 	}
 
-	// Token: 0x06003519 RID: 13593 RVA: 0x0015FC50 File Offset: 0x0015DE50
+	// Token: 0x06003530 RID: 13616 RVA: 0x00160228 File Offset: 0x0015E428
 	public static IRequirement ParseRequirement(XElement _element)
 	{
 		string text = _element.GetAttribute("name");
@@ -133,7 +133,7 @@ public class RequirementBase : IRequirement
 		return requirementBase;
 	}
 
-	// Token: 0x0600351A RID: 13594 RVA: 0x0015FD28 File Offset: 0x0015DF28
+	// Token: 0x06003531 RID: 13617 RVA: 0x00160300 File Offset: 0x0015E500
 	public static RequirementGroup ParseRequirementGroup(XElement _element)
 	{
 		RequirementGroup.Op op = RequirementGroup.Op.And;
@@ -197,7 +197,7 @@ public class RequirementBase : IRequirement
 		return requirementGroup3;
 	}
 
-	// Token: 0x0600351B RID: 13595 RVA: 0x0015FED8 File Offset: 0x0015E0D8
+	// Token: 0x06003532 RID: 13618 RVA: 0x001604B0 File Offset: 0x0015E6B0
 	public string GetInfoString()
 	{
 		if (this.Description != null)
@@ -213,69 +213,69 @@ public class RequirementBase : IRequirement
 		return null;
 	}
 
-	// Token: 0x04002B09 RID: 11017
+	// Token: 0x04002B13 RID: 11027
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public static readonly char[] commaSeparator = new char[] { ',' };
 
-	// Token: 0x04002B0A RID: 11018
+	// Token: 0x04002B14 RID: 11028
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public RequirementBase.OperationTypes operation;
 
-	// Token: 0x04002B0B RID: 11019
+	// Token: 0x04002B15 RID: 11029
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public string cvarName;
 
-	// Token: 0x04002B0C RID: 11020
+	// Token: 0x04002B16 RID: 11030
 	public bool invert;
 
-	// Token: 0x04002B0D RID: 11021
+	// Token: 0x04002B17 RID: 11031
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public float value;
 
-	// Token: 0x04002B0E RID: 11022
+	// Token: 0x04002B18 RID: 11032
 	public string Description;
 
-	// Token: 0x0200066C RID: 1644
+	// Token: 0x0200066B RID: 1643
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public enum OperationTypes
 	{
-		// Token: 0x04002B10 RID: 11024
-		None,
-		// Token: 0x04002B11 RID: 11025
-		Equals,
-		// Token: 0x04002B12 RID: 11026
-		EQ,
-		// Token: 0x04002B13 RID: 11027
-		E,
-		// Token: 0x04002B14 RID: 11028
-		NotEquals,
-		// Token: 0x04002B15 RID: 11029
-		NEQ,
-		// Token: 0x04002B16 RID: 11030
-		NE,
-		// Token: 0x04002B17 RID: 11031
-		Less,
-		// Token: 0x04002B18 RID: 11032
-		LessThan,
-		// Token: 0x04002B19 RID: 11033
-		LT,
 		// Token: 0x04002B1A RID: 11034
-		Greater,
+		None,
 		// Token: 0x04002B1B RID: 11035
-		GreaterThan,
+		Equals,
 		// Token: 0x04002B1C RID: 11036
-		GT,
+		EQ,
 		// Token: 0x04002B1D RID: 11037
-		LessOrEqual,
+		E,
 		// Token: 0x04002B1E RID: 11038
-		LessThanOrEqualTo,
+		NotEquals,
 		// Token: 0x04002B1F RID: 11039
-		LTE,
+		NEQ,
 		// Token: 0x04002B20 RID: 11040
-		GreaterOrEqual,
+		NE,
 		// Token: 0x04002B21 RID: 11041
-		GreaterThanOrEqualTo,
+		Less,
 		// Token: 0x04002B22 RID: 11042
+		LessThan,
+		// Token: 0x04002B23 RID: 11043
+		LT,
+		// Token: 0x04002B24 RID: 11044
+		Greater,
+		// Token: 0x04002B25 RID: 11045
+		GreaterThan,
+		// Token: 0x04002B26 RID: 11046
+		GT,
+		// Token: 0x04002B27 RID: 11047
+		LessOrEqual,
+		// Token: 0x04002B28 RID: 11048
+		LessThanOrEqualTo,
+		// Token: 0x04002B29 RID: 11049
+		LTE,
+		// Token: 0x04002B2A RID: 11050
+		GreaterOrEqual,
+		// Token: 0x04002B2B RID: 11051
+		GreaterThanOrEqualTo,
+		// Token: 0x04002B2C RID: 11052
 		GTE
 	}
 }

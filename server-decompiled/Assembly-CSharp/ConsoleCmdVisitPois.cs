@@ -4,12 +4,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x020002C2 RID: 706
+// Token: 0x020002C1 RID: 705
 [Preserve]
 public class ConsoleCmdVisitPois : ConsoleCmdAbstract
 {
-	// Token: 0x17000231 RID: 561
-	// (get) Token: 0x06001438 RID: 5176 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000230 RID: 560
+	// (get) Token: 0x06001442 RID: 5186 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -18,28 +18,28 @@ public class ConsoleCmdVisitPois : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001439 RID: 5177 RVA: 0x0007ABDF File Offset: 0x00078DDF
+	// Token: 0x06001443 RID: 5187 RVA: 0x0007AC67 File Offset: 0x00078E67
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "vpois", "visitpois" };
 	}
 
-	// Token: 0x0600143A RID: 5178 RVA: 0x000321FF File Offset: 0x000303FF
+	// Token: 0x06001444 RID: 5188 RVA: 0x00032197 File Offset: 0x00030397
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "";
 	}
 
-	// Token: 0x0600143B RID: 5179 RVA: 0x0007ABF7 File Offset: 0x00078DF7
+	// Token: 0x06001445 RID: 5189 RVA: 0x0007AC7F File Offset: 0x00078E7F
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "<s[tart] [pois per auto-pause]|p[ause]|r[eset]>";
 	}
 
-	// Token: 0x0600143C RID: 5180 RVA: 0x0007ABFE File Offset: 0x00078DFE
+	// Token: 0x06001446 RID: 5190 RVA: 0x0007AC86 File Offset: 0x00078E86
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (!this.ExecuteInternal(_params, _senderInfo))
@@ -48,7 +48,7 @@ public class ConsoleCmdVisitPois : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x0600143D RID: 5181 RVA: 0x0007AC1C File Offset: 0x00078E1C
+	// Token: 0x06001447 RID: 5191 RVA: 0x0007ACA4 File Offset: 0x00078EA4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool ExecuteInternal(List<string> _params, CommandSenderInfo _senderInfo)
 	{
@@ -93,7 +93,7 @@ public class ConsoleCmdVisitPois : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x0600143E RID: 5182 RVA: 0x0007AD14 File Offset: 0x00078F14
+	// Token: 0x06001448 RID: 5192 RVA: 0x0007AD9C File Offset: 0x00078F9C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void MacroStart(int _poisPerAutoPause)
 	{
@@ -108,7 +108,7 @@ public class ConsoleCmdVisitPois : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x0600143F RID: 5183 RVA: 0x0007AD46 File Offset: 0x00078F46
+	// Token: 0x06001449 RID: 5193 RVA: 0x0007ADCE File Offset: 0x00078FCE
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void MacroPause()
 	{
@@ -120,7 +120,7 @@ public class ConsoleCmdVisitPois : ConsoleCmdAbstract
 		this.m_isRunning = true;
 	}
 
-	// Token: 0x06001440 RID: 5184 RVA: 0x0007AD5F File Offset: 0x00078F5F
+	// Token: 0x0600144A RID: 5194 RVA: 0x0007ADE7 File Offset: 0x00078FE7
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void MacroReset()
 	{
@@ -133,7 +133,7 @@ public class ConsoleCmdVisitPois : ConsoleCmdAbstract
 		this.m_coroutine = null;
 	}
 
-	// Token: 0x06001441 RID: 5185 RVA: 0x0007AD83 File Offset: 0x00078F83
+	// Token: 0x0600144B RID: 5195 RVA: 0x0007AE0B File Offset: 0x0007900B
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator CoroutineVisit(int _poisPerAutoPause)
 	{
@@ -189,15 +189,15 @@ public class ConsoleCmdVisitPois : ConsoleCmdAbstract
 		yield break;
 	}
 
-	// Token: 0x04000D99 RID: 3481
+	// Token: 0x04000D9C RID: 3484
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool m_isRunning;
 
-	// Token: 0x04000D9A RID: 3482
+	// Token: 0x04000D9D RID: 3485
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Coroutine m_coroutine;
 
-	// Token: 0x04000D9B RID: 3483
+	// Token: 0x04000D9E RID: 3486
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly Vector3 MinPoiSize = new Vector3i(5, 5, 5);
 }

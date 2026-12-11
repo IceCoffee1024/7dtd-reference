@@ -4,11 +4,11 @@ using UnityEngine.Scripting;
 
 namespace GameEvent.SequenceRequirements
 {
-	// Token: 0x02001992 RID: 6546
+	// Token: 0x020019A4 RID: 6564
 	[Preserve]
 	public class RequirementInQuestZone : BaseRequirement
 	{
-		// Token: 0x0600C988 RID: 51592 RVA: 0x0049938C File Offset: 0x0049758C
+		// Token: 0x0600C9F8 RID: 51704 RVA: 0x0049C668 File Offset: 0x0049A868
 		public override bool CanPerform(Entity target)
 		{
 			World world = GameManager.Instance.World;
@@ -21,7 +21,7 @@ namespace GameEvent.SequenceRequirements
 			return this.Invert;
 		}
 
-		// Token: 0x0600C989 RID: 51593 RVA: 0x004993DA File Offset: 0x004975DA
+		// Token: 0x0600C9F9 RID: 51705 RVA: 0x0049C6B6 File Offset: 0x0049A8B6
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override BaseRequirement CloneChildSettings()
 		{

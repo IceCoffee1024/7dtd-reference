@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200024C RID: 588
+// Token: 0x0200024B RID: 587
 [Preserve]
 public class ConsoleCmdMemoryProfiler : ConsoleCmdAbstract
 {
-	// Token: 0x170001B5 RID: 437
-	// (get) Token: 0x06001176 RID: 4470 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x170001B4 RID: 436
+	// (get) Token: 0x06001181 RID: 4481 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool AllowedInMainMenu
 	{
 		get
@@ -17,21 +17,21 @@ public class ConsoleCmdMemoryProfiler : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001177 RID: 4471 RVA: 0x0006EFAC File Offset: 0x0006D1AC
+	// Token: 0x06001182 RID: 4482 RVA: 0x0006F074 File Offset: 0x0006D274
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "memprofile", "mprof" };
 	}
 
-	// Token: 0x06001178 RID: 4472 RVA: 0x0006EFC4 File Offset: 0x0006D1C4
+	// Token: 0x06001183 RID: 4483 RVA: 0x0006F08C File Offset: 0x0006D28C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Toggles screen Memory Profiler UI";
 	}
 
-	// Token: 0x06001179 RID: 4473 RVA: 0x0006EFCC File Offset: 0x0006D1CC
+	// Token: 0x06001184 RID: 4484 RVA: 0x0006F094 File Offset: 0x0006D294
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		UnityMemoryProfilerLabel[] array2;
@@ -72,7 +72,7 @@ public class ConsoleCmdMemoryProfiler : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x04000CE3 RID: 3299
+	// Token: 0x04000CE8 RID: 3304
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool enabled;
 }

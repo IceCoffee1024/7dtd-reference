@@ -4,11 +4,11 @@ using GamePath;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200043B RID: 1083
+// Token: 0x0200043A RID: 1082
 [Preserve]
 public class EAIDestroyArea : EAIBase
 {
-	// Token: 0x0600210B RID: 8459 RVA: 0x000C7A9D File Offset: 0x000C5C9D
+	// Token: 0x06002115 RID: 8469 RVA: 0x000C7B91 File Offset: 0x000C5D91
 	public override void Init(EntityAlive _theEntity)
 	{
 		base.Init(_theEntity);
@@ -16,7 +16,7 @@ public class EAIDestroyArea : EAIBase
 		this.executeDelay = 0.9f + base.RandomFloat * 0.6f;
 	}
 
-	// Token: 0x0600210C RID: 8460 RVA: 0x000C7AC8 File Offset: 0x000C5CC8
+	// Token: 0x06002116 RID: 8470 RVA: 0x000C7BBC File Offset: 0x000C5DBC
 	public override bool CanExecute()
 	{
 		EntityMoveHelper moveHelper = this.theEntity.moveHelper;
@@ -81,7 +81,7 @@ public class EAIDestroyArea : EAIBase
 		return true;
 	}
 
-	// Token: 0x0600210D RID: 8461 RVA: 0x000C7D0E File Offset: 0x000C5F0E
+	// Token: 0x06002117 RID: 8471 RVA: 0x000C7E02 File Offset: 0x000C6002
 	public override void Start()
 	{
 		this.isAtPathEnd = false;
@@ -89,7 +89,7 @@ public class EAIDestroyArea : EAIBase
 		this.attackTimeout = 0;
 	}
 
-	// Token: 0x0600210E RID: 8462 RVA: 0x000C7D2C File Offset: 0x000C5F2C
+	// Token: 0x06002118 RID: 8472 RVA: 0x000C7E20 File Offset: 0x000C6020
 	public void Stop()
 	{
 		EntityMoveHelper moveHelper = this.theEntity.moveHelper;
@@ -100,7 +100,7 @@ public class EAIDestroyArea : EAIBase
 		this.delayTime = 0f;
 	}
 
-	// Token: 0x0600210F RID: 8463 RVA: 0x000C7D5C File Offset: 0x000C5F5C
+	// Token: 0x06002119 RID: 8473 RVA: 0x000C7E50 File Offset: 0x000C6050
 	public override bool Continue()
 	{
 		if (this.theEntity.bodyDamage.CurrentStun != EnumEntityStunType.None)
@@ -207,7 +207,7 @@ public class EAIDestroyArea : EAIBase
 		return this.isAtPathEnd || !this.theEntity.navigator.noPathAndNotPlanningOne();
 	}
 
-	// Token: 0x06002110 RID: 8464 RVA: 0x000C80A0 File Offset: 0x000C62A0
+	// Token: 0x0600211A RID: 8474 RVA: 0x000C8194 File Offset: 0x000C6394
 	public override void Update()
 	{
 		this.delayTime -= 0.05f;
@@ -233,7 +233,7 @@ public class EAIDestroyArea : EAIBase
 		}
 	}
 
-	// Token: 0x06002111 RID: 8465 RVA: 0x000C8158 File Offset: 0x000C6358
+	// Token: 0x0600211B RID: 8475 RVA: 0x000C824C File Offset: 0x000C644C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public WorldRayHitInfo GetHitInfo(out float damageScale)
 	{
@@ -241,7 +241,7 @@ public class EAIDestroyArea : EAIBase
 		return this.hitInfo;
 	}
 
-	// Token: 0x06002112 RID: 8466 RVA: 0x000C8167 File Offset: 0x000C6367
+	// Token: 0x0600211C RID: 8476 RVA: 0x000C825B File Offset: 0x000C645B
 	public override void Reset()
 	{
 		EntityMoveHelper moveHelper = this.theEntity.moveHelper;
@@ -250,7 +250,7 @@ public class EAIDestroyArea : EAIBase
 		moveHelper.IsDestroyArea = false;
 	}
 
-	// Token: 0x06002113 RID: 8467 RVA: 0x000C8188 File Offset: 0x000C6388
+	// Token: 0x0600211D RID: 8477 RVA: 0x000C827C File Offset: 0x000C647C
 	public override string ToString()
 	{
 		return string.Format("{0}, {1}, delayTime {2}, findC {3}", new object[]
@@ -262,7 +262,7 @@ public class EAIDestroyArea : EAIBase
 		});
 	}
 
-	// Token: 0x06002114 RID: 8468 RVA: 0x000C81E0 File Offset: 0x000C63E0
+	// Token: 0x0600211E RID: 8478 RVA: 0x000C82D4 File Offset: 0x000C64D4
 	[Conditional("DEBUG_AIDESTROY")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LogDestroy(string _format = "", params object[] _args)
@@ -277,83 +277,83 @@ public class EAIDestroyArea : EAIBase
 		Log.Warning(_format, _args);
 	}
 
-	// Token: 0x040016BA RID: 5818
+	// Token: 0x040016BD RID: 5821
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cDumbDistance = 9f;
 
-	// Token: 0x040016BB RID: 5819
+	// Token: 0x040016BE RID: 5822
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const float cTowardsMeMaxDist = 5f;
 
-	// Token: 0x040016BC RID: 5820
+	// Token: 0x040016BF RID: 5823
 	[PublicizedFrom(EAccessModifier.Private)]
 	public const int cFindDirOffset = 8;
 
-	// Token: 0x040016BD RID: 5821
+	// Token: 0x040016C0 RID: 5824
 	[PublicizedFrom(EAccessModifier.Private)]
 	public static readonly float[] quadrants = new float[] { 9f, 9f, 9f, -8f, -8f, -8f, -8f, 9f };
 
-	// Token: 0x040016BE RID: 5822
+	// Token: 0x040016C1 RID: 5825
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 targetPos;
 
-	// Token: 0x040016BF RID: 5823
+	// Token: 0x040016C2 RID: 5826
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3 seekPos;
 
-	// Token: 0x040016C0 RID: 5824
+	// Token: 0x040016C3 RID: 5827
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Vector3i seekBlockPos;
 
-	// Token: 0x040016C1 RID: 5825
+	// Token: 0x040016C4 RID: 5828
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int findDir;
 
-	// Token: 0x040016C2 RID: 5826
+	// Token: 0x040016C5 RID: 5829
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int findCount;
 
-	// Token: 0x040016C3 RID: 5827
+	// Token: 0x040016C6 RID: 5830
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isLookFar;
 
-	// Token: 0x040016C4 RID: 5828
+	// Token: 0x040016C7 RID: 5831
 	[PublicizedFrom(EAccessModifier.Private)]
 	public bool isAtPathEnd;
 
-	// Token: 0x040016C5 RID: 5829
+	// Token: 0x040016C8 RID: 5832
 	[PublicizedFrom(EAccessModifier.Private)]
 	public float delayTime;
 
-	// Token: 0x040016C6 RID: 5830
+	// Token: 0x040016C9 RID: 5833
 	[PublicizedFrom(EAccessModifier.Private)]
 	public int attackTimeout;
 
-	// Token: 0x040016C7 RID: 5831
+	// Token: 0x040016CA RID: 5834
 	[PublicizedFrom(EAccessModifier.Private)]
 	public EAIDestroyArea.eState state;
 
-	// Token: 0x040016C8 RID: 5832
+	// Token: 0x040016CB RID: 5835
 	[PublicizedFrom(EAccessModifier.Private)]
 	public WorldRayHitInfo hitInfo = new WorldRayHitInfo();
 
-	// Token: 0x0200043C RID: 1084
+	// Token: 0x0200043B RID: 1083
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum eState
 	{
-		// Token: 0x040016CA RID: 5834
-		FindExistingPos,
-		// Token: 0x040016CB RID: 5835
-		FindPos,
-		// Token: 0x040016CC RID: 5836
-		FindPath,
 		// Token: 0x040016CD RID: 5837
-		WaitForPath,
+		FindExistingPos,
 		// Token: 0x040016CE RID: 5838
-		HasPath,
+		FindPos,
 		// Token: 0x040016CF RID: 5839
-		EndPath,
+		FindPath,
 		// Token: 0x040016D0 RID: 5840
+		WaitForPath,
+		// Token: 0x040016D1 RID: 5841
+		HasPath,
+		// Token: 0x040016D2 RID: 5842
+		EndPath,
+		// Token: 0x040016D3 RID: 5843
 		Attack
 	}
 }

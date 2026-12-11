@@ -4,12 +4,12 @@ using InControl;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000DBC RID: 3516
+// Token: 0x02000DBD RID: 3517
 [UnityEngine.Scripting.Preserve]
 public class XUiC_OptionsController : XUiC_OptionsControlsBase
 {
-	// Token: 0x17000B9E RID: 2974
-	// (get) Token: 0x06006A98 RID: 27288 RVA: 0x0029F6DA File Offset: 0x0029D8DA
+	// Token: 0x17000BA0 RID: 2976
+	// (get) Token: 0x06006ABA RID: 27322 RVA: 0x002A0B4A File Offset: 0x0029ED4A
 	[XuiXmlBinding("isds4")]
 	public bool ShowDs4
 	{
@@ -20,8 +20,8 @@ public class XUiC_OptionsController : XUiC_OptionsControlsBase
 		}
 	}
 
-	// Token: 0x17000B9F RID: 2975
-	// (get) Token: 0x06006A99 RID: 27289 RVA: 0x0029F6FC File Offset: 0x0029D8FC
+	// Token: 0x17000BA1 RID: 2977
+	// (get) Token: 0x06006ABB RID: 27323 RVA: 0x002A0B6C File Offset: 0x0029ED6C
 	[XuiXmlBinding("isxb1")]
 	public bool ShowXb1
 	{
@@ -32,8 +32,8 @@ public class XUiC_OptionsController : XUiC_OptionsControlsBase
 		}
 	}
 
-	// Token: 0x17000BA0 RID: 2976
-	// (get) Token: 0x06006A9A RID: 27290 RVA: 0x0029F721 File Offset: 0x0029D921
+	// Token: 0x17000BA2 RID: 2978
+	// (get) Token: 0x06006ABC RID: 27324 RVA: 0x002A0B91 File Offset: 0x0029ED91
 	[XuiXmlBinding("controller_art")]
 	public string ControllerArtSprite
 	{
@@ -48,8 +48,8 @@ public class XUiC_OptionsController : XUiC_OptionsControlsBase
 		}
 	}
 
-	// Token: 0x17000BA1 RID: 2977
-	// (get) Token: 0x06006A9B RID: 27291 RVA: 0x0029F736 File Offset: 0x0029D936
+	// Token: 0x17000BA3 RID: 2979
+	// (get) Token: 0x06006ABD RID: 27325 RVA: 0x002A0BA6 File Offset: 0x0029EDA6
 	[XuiXmlBinding("controller_lines")]
 	public string ControllerLinesSprite
 	{
@@ -64,7 +64,7 @@ public class XUiC_OptionsController : XUiC_OptionsControlsBase
 		}
 	}
 
-	// Token: 0x06006A9C RID: 27292 RVA: 0x0029F74B File Offset: 0x0029D94B
+	// Token: 0x06006ABE RID: 27326 RVA: 0x002A0BBB File Offset: 0x0029EDBB
 	[XuiBindEvent("OnValueChanged", "comboShowDS4")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ComboShowDs4_OnOnValueChanged(XUiController _sender, bool _oldValue, bool _newValue)
@@ -73,7 +73,7 @@ public class XUiC_OptionsController : XUiC_OptionsControlsBase
 		this.updateControllerMappingLabels();
 	}
 
-	// Token: 0x06006A9D RID: 27293 RVA: 0x0029F74B File Offset: 0x0029D94B
+	// Token: 0x06006ABF RID: 27327 RVA: 0x002A0BBB File Offset: 0x0029EDBB
 	[XuiBindEvent("OnValueChanged", "comboShowBindingsFor")]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void ComboShowMenuBindings_OnOnValueChanged(XUiController _sender, string _s, string _newValue1)
@@ -82,7 +82,7 @@ public class XUiC_OptionsController : XUiC_OptionsControlsBase
 		this.updateControllerMappingLabels();
 	}
 
-	// Token: 0x06006A9E RID: 27294 RVA: 0x0029F75C File Offset: 0x0029D95C
+	// Token: 0x06006AC0 RID: 27328 RVA: 0x002A0BCC File Offset: 0x0029EDCC
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void initControllerLayout()
 	{
@@ -113,7 +113,7 @@ public class XUiC_OptionsController : XUiC_OptionsControlsBase
 		this.updateControllerMappingLabels();
 	}
 
-	// Token: 0x06006A9F RID: 27295 RVA: 0x0029F924 File Offset: 0x0029DB24
+	// Token: 0x06006AC1 RID: 27329 RVA: 0x002A0D94 File Offset: 0x0029EF94
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void addControllerLabelMappingsForButton(XUiController _layoutParent, string _uiName, string[] _controlTypeNames = null)
 	{
@@ -126,7 +126,7 @@ public class XUiC_OptionsController : XUiC_OptionsControlsBase
 		this.labelsForControllers.Add(new XUiC_OptionsController.ControllerLabelMapping(_controlTypeNames, childViews));
 	}
 
-	// Token: 0x06006AA0 RID: 27296 RVA: 0x0029F964 File Offset: 0x0029DB64
+	// Token: 0x06006AC2 RID: 27330 RVA: 0x002A0DD4 File Offset: 0x0029EFD4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void assignControllerLabelMappingsForButton(XUiController _layoutParent, string _uiName, out XUiC_OptionsController.ControllerLabelMapping _assignTo, string[] _controlTypeNames = null)
 	{
@@ -139,7 +139,7 @@ public class XUiC_OptionsController : XUiC_OptionsControlsBase
 		_assignTo = new XUiC_OptionsController.ControllerLabelMapping(_controlTypeNames, childViews);
 	}
 
-	// Token: 0x06006AA1 RID: 27297 RVA: 0x0029F99C File Offset: 0x0029DB9C
+	// Token: 0x06006AC3 RID: 27331 RVA: 0x002A0E0C File Offset: 0x0029F00C
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void updateControllerMappingLabels()
 	{
@@ -243,8 +243,8 @@ public class XUiC_OptionsController : XUiC_OptionsControlsBase
 		}
 	}
 
-	// Token: 0x17000BA2 RID: 2978
-	// (get) Token: 0x06006AA2 RID: 27298 RVA: 0x00275B87 File Offset: 0x00273D87
+	// Token: 0x17000BA4 RID: 2980
+	// (get) Token: 0x06006AC4 RID: 27332 RVA: 0x00276F07 File Offset: 0x00275107
 	[XuiXmlBinding("cursor_sensitivity_min")]
 	public float CursorSensitivityMin
 	{
@@ -254,8 +254,8 @@ public class XUiC_OptionsController : XUiC_OptionsControlsBase
 		}
 	}
 
-	// Token: 0x17000BA3 RID: 2979
-	// (get) Token: 0x06006AA3 RID: 27299 RVA: 0x00041024 File Offset: 0x0003F224
+	// Token: 0x17000BA5 RID: 2981
+	// (get) Token: 0x06006AC5 RID: 27333 RVA: 0x00040FBC File Offset: 0x0003F1BC
 	[XuiXmlBinding("cursor_sensitivity_max")]
 	public float CursorSensitivityMax
 	{
@@ -265,8 +265,8 @@ public class XUiC_OptionsController : XUiC_OptionsControlsBase
 		}
 	}
 
-	// Token: 0x17000BA4 RID: 2980
-	// (get) Token: 0x06006AA4 RID: 27300 RVA: 0x0029FCE4 File Offset: 0x0029DEE4
+	// Token: 0x17000BA6 RID: 2982
+	// (get) Token: 0x06006AC6 RID: 27334 RVA: 0x002A1154 File Offset: 0x0029F354
 	[XuiXmlBinding("controller_sensitivity_min")]
 	public float ControllerSensitivityMin
 	{
@@ -276,8 +276,8 @@ public class XUiC_OptionsController : XUiC_OptionsControlsBase
 		}
 	}
 
-	// Token: 0x17000BA5 RID: 2981
-	// (get) Token: 0x06006AA5 RID: 27301 RVA: 0x00041024 File Offset: 0x0003F224
+	// Token: 0x17000BA7 RID: 2983
+	// (get) Token: 0x06006AC7 RID: 27335 RVA: 0x00040FBC File Offset: 0x0003F1BC
 	[XuiXmlBinding("controller_sensitivity_max")]
 	public float ControllerSensitivityMax
 	{
@@ -287,8 +287,8 @@ public class XUiC_OptionsController : XUiC_OptionsControlsBase
 		}
 	}
 
-	// Token: 0x17000BA6 RID: 2982
-	// (get) Token: 0x06006AA6 RID: 27302 RVA: 0x0029FCEB File Offset: 0x0029DEEB
+	// Token: 0x17000BA8 RID: 2984
+	// (get) Token: 0x06006AC8 RID: 27336 RVA: 0x002A115B File Offset: 0x0029F35B
 	[XuiXmlBinding("controller_modifier_sensitivity_max")]
 	public float ControllerModifierSensitivityMax
 	{
@@ -298,7 +298,7 @@ public class XUiC_OptionsController : XUiC_OptionsControlsBase
 		}
 	}
 
-	// Token: 0x06006AA7 RID: 27303 RVA: 0x0029FCF2 File Offset: 0x0029DEF2
+	// Token: 0x06006AC9 RID: 27337 RVA: 0x002A1162 File Offset: 0x0029F362
 	public override void Init()
 	{
 		base.Init();
@@ -306,7 +306,7 @@ public class XUiC_OptionsController : XUiC_OptionsControlsBase
 		this.initControllerLayout();
 	}
 
-	// Token: 0x06006AA8 RID: 27304 RVA: 0x0029FD10 File Offset: 0x0029DF10
+	// Token: 0x06006ACA RID: 27338 RVA: 0x002A1180 File Offset: 0x0029F380
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void doResetToDefaultsInternal()
 	{
@@ -314,7 +314,7 @@ public class XUiC_OptionsController : XUiC_OptionsControlsBase
 		this.updateControllerMappingLabels();
 	}
 
-	// Token: 0x06006AA9 RID: 27305 RVA: 0x0029FD20 File Offset: 0x0029DF20
+	// Token: 0x06006ACB RID: 27339 RVA: 0x002A1190 File Offset: 0x0029F390
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void createControlsEntries()
 	{
@@ -365,7 +365,7 @@ public class XUiC_OptionsController : XUiC_OptionsControlsBase
 		}
 	}
 
-	// Token: 0x06006AAA RID: 27306 RVA: 0x0029FF74 File Offset: 0x0029E174
+	// Token: 0x06006ACC RID: 27340 RVA: 0x002A13E4 File Offset: 0x0029F5E4
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override void afterChangesSaved()
 	{
@@ -375,7 +375,7 @@ public class XUiC_OptionsController : XUiC_OptionsControlsBase
 		this.xui.CalloutWindow.ForceInputStyleChange(base.CurrentInputStyle, base.CurrentInputStyle);
 	}
 
-	// Token: 0x06006AAB RID: 27307 RVA: 0x0029FFB0 File Offset: 0x0029E1B0
+	// Token: 0x06006ACD RID: 27341 RVA: 0x002A1420 File Offset: 0x0029F620
 	public override void OnOpen()
 	{
 		base.OnOpen();
@@ -391,52 +391,52 @@ public class XUiC_OptionsController : XUiC_OptionsControlsBase
 		}
 	}
 
-	// Token: 0x040051A7 RID: 20903
+	// Token: 0x040051BA RID: 20922
 	[XuiBindComponent("ShowDS4", false)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxBool comboShowDS4;
 
-	// Token: 0x040051A8 RID: 20904
+	// Token: 0x040051BB RID: 20923
 	[XuiBindComponent("ShowBindingsFor", true)]
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly XUiC_ComboBoxList<string> comboShowBindingsFor;
 
-	// Token: 0x040051A9 RID: 20905
+	// Token: 0x040051BC RID: 20924
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PlayerActionsBase actionSetInGame;
 
-	// Token: 0x040051AA RID: 20906
+	// Token: 0x040051BD RID: 20925
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PlayerActionsBase actionSetVehicles;
 
-	// Token: 0x040051AB RID: 20907
+	// Token: 0x040051BE RID: 20926
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PlayerActionsBase actionSetMenu;
 
-	// Token: 0x040051AC RID: 20908
+	// Token: 0x040051BF RID: 20927
 	[PublicizedFrom(EAccessModifier.Private)]
 	public PlayerActionsBase actionSetPermanent;
 
-	// Token: 0x040051AD RID: 20909
+	// Token: 0x040051C0 RID: 20928
 	[PublicizedFrom(EAccessModifier.Private)]
 	public readonly List<XUiC_OptionsController.ControllerLabelMapping> labelsForControllers = new List<XUiC_OptionsController.ControllerLabelMapping>();
 
-	// Token: 0x040051AE RID: 20910
+	// Token: 0x040051C1 RID: 20929
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_OptionsController.ControllerLabelMapping leftStickLabel;
 
-	// Token: 0x040051AF RID: 20911
+	// Token: 0x040051C2 RID: 20930
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiC_OptionsController.ControllerLabelMapping rightStickLabel;
 
-	// Token: 0x040051B0 RID: 20912
+	// Token: 0x040051C3 RID: 20931
 	public static string ID = "";
 
-	// Token: 0x02000DBD RID: 3517
+	// Token: 0x02000DBE RID: 3518
 	[PublicizedFrom(EAccessModifier.Private)]
 	public struct ControllerLabelMapping
 	{
-		// Token: 0x06006AAE RID: 27310 RVA: 0x002A0024 File Offset: 0x0029E224
+		// Token: 0x06006AD0 RID: 27344 RVA: 0x002A1494 File Offset: 0x0029F694
 		public ControllerLabelMapping(string[] _controlTypeNames, XUiV_Label[] _labels)
 		{
 			this.ControlTypes = new InputControlType[_controlTypeNames.Length];
@@ -447,17 +447,17 @@ public class XUiC_OptionsController : XUiC_OptionsControlsBase
 			this.Labels = _labels;
 		}
 
-		// Token: 0x06006AAF RID: 27311 RVA: 0x002A0065 File Offset: 0x0029E265
+		// Token: 0x06006AD1 RID: 27345 RVA: 0x002A14D5 File Offset: 0x0029F6D5
 		public ControllerLabelMapping(string _controlTypeName, XUiV_Label[] _labels)
 		{
 			this.ControlTypes = new InputControlType[] { EnumUtils.Parse<InputControlType>(_controlTypeName, true) };
 			this.Labels = _labels;
 		}
 
-		// Token: 0x040051B1 RID: 20913
+		// Token: 0x040051C4 RID: 20932
 		public readonly InputControlType[] ControlTypes;
 
-		// Token: 0x040051B2 RID: 20914
+		// Token: 0x040051C5 RID: 20933
 		public readonly XUiV_Label[] Labels;
 	}
 }

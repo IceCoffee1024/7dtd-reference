@@ -1,11 +1,11 @@
 ﻿using System;
 using UnityEngine.Scripting;
 
-// Token: 0x020006AC RID: 1708
+// Token: 0x020006AB RID: 1707
 [Preserve]
 public class IsSecondaryAttack : TargetedCompareRequirementBase
 {
-	// Token: 0x060035CB RID: 13771 RVA: 0x00162960 File Offset: 0x00160B60
+	// Token: 0x060035E2 RID: 13794 RVA: 0x00162F38 File Offset: 0x00161138
 	public override bool IsValid(MinEventParams _params)
 	{
 		if (!base.IsValid(_params))

@@ -1,14 +1,14 @@
 ﻿using System;
 
-// Token: 0x02000D9A RID: 3482
+// Token: 0x02000D9B RID: 3483
 public abstract class XUiC_DMBaseList<T> : XUiC_List<T> where T : XUiListEntry<T>
 {
 	// Token: 0x1400008E RID: 142
-	// (add) Token: 0x06006903 RID: 26883 RVA: 0x0029B090 File Offset: 0x00299290
-	// (remove) Token: 0x06006904 RID: 26884 RVA: 0x0029B0C8 File Offset: 0x002992C8
+	// (add) Token: 0x06006925 RID: 26917 RVA: 0x0029C500 File Offset: 0x0029A700
+	// (remove) Token: 0x06006926 RID: 26918 RVA: 0x0029C538 File Offset: 0x0029A738
 	public event XUiC_DMBaseList<T>.ListEntryHoveredDelegate OnEntryHovered;
 
-	// Token: 0x06006905 RID: 26885 RVA: 0x0029B100 File Offset: 0x00299300
+	// Token: 0x06006927 RID: 26919 RVA: 0x0029C570 File Offset: 0x0029A770
 	public override void Init()
 	{
 		base.Init();
@@ -25,7 +25,7 @@ public abstract class XUiC_DMBaseList<T> : XUiC_List<T> where T : XUiListEntry<T
 		this.searchBox.OnHover += this.childElementHovered;
 	}
 
-	// Token: 0x06006906 RID: 26886 RVA: 0x0029B1BC File Offset: 0x002993BC
+	// Token: 0x06006928 RID: 26920 RVA: 0x0029C62C File Offset: 0x0029A82C
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void pageContentsChangedHandler(XUiC_List<T> _list)
 	{
@@ -43,7 +43,7 @@ public abstract class XUiC_DMBaseList<T> : XUiC_List<T> where T : XUiListEntry<T
 		this.OnEntryHovered(t, true);
 	}
 
-	// Token: 0x06006907 RID: 26887 RVA: 0x0029B214 File Offset: 0x00299414
+	// Token: 0x06006929 RID: 26921 RVA: 0x0029C684 File Offset: 0x0029A884
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public void childElementHovered(XUiController _sender, bool _isOver)
 	{
@@ -57,17 +57,17 @@ public abstract class XUiC_DMBaseList<T> : XUiC_List<T> where T : XUiListEntry<T
 		onEntryHovered((xuiC_ListEntry != null) ? xuiC_ListEntry.GetEntry() : default(T), _isOver);
 	}
 
-	// Token: 0x06006908 RID: 26888 RVA: 0x0029B25A File Offset: 0x0029945A
+	// Token: 0x0600692A RID: 26922 RVA: 0x0029C6CA File Offset: 0x0029A8CA
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public XUiC_DMBaseList()
 	{
 	}
 
-	// Token: 0x040050FF RID: 20735
+	// Token: 0x04005112 RID: 20754
 	[PublicizedFrom(EAccessModifier.Private)]
 	public XUiController hoveredElement;
 
-	// Token: 0x02000D9B RID: 3483
-	// (Invoke) Token: 0x0600690A RID: 26890
+	// Token: 0x02000D9C RID: 3484
+	// (Invoke) Token: 0x0600692C RID: 26924
 	public delegate void ListEntryHoveredDelegate(T _entry, bool _isOver);
 }

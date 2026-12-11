@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using Platform;
 using UnityEngine.Scripting;
 
-// Token: 0x02000793 RID: 1939
+// Token: 0x02000794 RID: 1940
 [Preserve]
 public class NativePlatformAuthorizer : AuthorizerAbs
 {
-	// Token: 0x17000601 RID: 1537
-	// (get) Token: 0x060039CC RID: 14796 RVA: 0x001795C3 File Offset: 0x001777C3
+	// Token: 0x17000600 RID: 1536
+	// (get) Token: 0x060039EB RID: 14827 RVA: 0x00179E6F File Offset: 0x0017806F
 	public override int Order
 	{
 		get
@@ -17,8 +17,8 @@ public class NativePlatformAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x17000602 RID: 1538
-	// (get) Token: 0x060039CD RID: 14797 RVA: 0x001795CA File Offset: 0x001777CA
+	// Token: 0x17000601 RID: 1537
+	// (get) Token: 0x060039EC RID: 14828 RVA: 0x00179E76 File Offset: 0x00178076
 	public override string AuthorizerName
 	{
 		get
@@ -27,8 +27,8 @@ public class NativePlatformAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x17000603 RID: 1539
-	// (get) Token: 0x060039CE RID: 14798 RVA: 0x001795D1 File Offset: 0x001777D1
+	// Token: 0x17000602 RID: 1538
+	// (get) Token: 0x060039ED RID: 14829 RVA: 0x00179E7D File Offset: 0x0017807D
 	public override string StateLocalizationKey
 	{
 		get
@@ -37,7 +37,7 @@ public class NativePlatformAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x060039CF RID: 14799 RVA: 0x001795D8 File Offset: 0x001777D8
+	// Token: 0x060039EE RID: 14830 RVA: 0x00179E84 File Offset: 0x00178084
 	public override void ServerStart()
 	{
 		base.ServerStart();
@@ -54,7 +54,7 @@ public class NativePlatformAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x060039D0 RID: 14800 RVA: 0x00179660 File Offset: 0x00177860
+	// Token: 0x060039EF RID: 14831 RVA: 0x00179F0C File Offset: 0x0017810C
 	public override void ServerStop()
 	{
 		base.ServerStop();
@@ -71,7 +71,7 @@ public class NativePlatformAuthorizer : AuthorizerAbs
 		}
 	}
 
-	// Token: 0x060039D1 RID: 14801 RVA: 0x001796D0 File Offset: 0x001778D0
+	// Token: 0x060039F0 RID: 14832 RVA: 0x00179F7C File Offset: 0x0017817C
 	public override ValueTuple<EAuthorizerSyncResult, GameUtils.KickPlayerData?> Authorize(ClientInfo _clientInfo)
 	{
 		EPlatformIdentifier platformIdentifier = _clientInfo.PlatformId.PlatformIdentifier;
@@ -96,21 +96,21 @@ public class NativePlatformAuthorizer : AuthorizerAbs
 		return new ValueTuple<EAuthorizerSyncResult, GameUtils.KickPlayerData?>(EAuthorizerSyncResult.WaitAsync, null);
 	}
 
-	// Token: 0x060039D2 RID: 14802 RVA: 0x00179774 File Offset: 0x00177974
+	// Token: 0x060039F1 RID: 14833 RVA: 0x0017A020 File Offset: 0x00178220
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void authPlayerSteamSuccessfulCallback(ClientInfo _clientInfo)
 	{
 		this.authResponsesHandler.AuthorizationAccepted(this, _clientInfo);
 	}
 
-	// Token: 0x060039D3 RID: 14803 RVA: 0x00179783 File Offset: 0x00177983
+	// Token: 0x060039F2 RID: 14834 RVA: 0x0017A02F File Offset: 0x0017822F
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void kickPlayerCallback(ClientInfo _cInfo, GameUtils.KickPlayerData _kickData)
 	{
 		this.authResponsesHandler.AuthorizationDenied(this, _cInfo, _kickData);
 	}
 
-	// Token: 0x060039D4 RID: 14804 RVA: 0x00179793 File Offset: 0x00177993
+	// Token: 0x060039F3 RID: 14835 RVA: 0x0017A03F File Offset: 0x0017823F
 	public override void Disconnect(ClientInfo _clientInfo)
 	{
 		if (_clientInfo != null)

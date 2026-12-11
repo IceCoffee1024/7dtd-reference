@@ -2,10 +2,10 @@
 
 namespace MusicUtils
 {
-	// Token: 0x02001A71 RID: 6769
+	// Token: 0x02001A83 RID: 6787
 	public class ExponentialCurve : LinearCurve
 	{
-		// Token: 0x0600CD7C RID: 52604 RVA: 0x004AD9D8 File Offset: 0x004ABBD8
+		// Token: 0x0600CDEC RID: 52716 RVA: 0x004B0D10 File Offset: 0x004AEF10
 		public ExponentialCurve(double _base, float _start, float _end, float _startX, float _endX)
 			: base((float)Math.Log((double)_start, _base), (float)Math.Log((double)_end, _base), _startX, _endX)
 		{
@@ -20,21 +20,21 @@ namespace MusicUtils
 			this.max = _start;
 		}
 
-		// Token: 0x0600CD7D RID: 52605 RVA: 0x004ADA29 File Offset: 0x004ABC29
+		// Token: 0x0600CDED RID: 52717 RVA: 0x004B0D61 File Offset: 0x004AEF61
 		public override float GetMixerValue(float _param)
 		{
 			return Utils.FastClamp((float)Math.Pow(this.b, (double)base.GetLine(_param)), this.min, this.max);
 		}
 
-		// Token: 0x04009BFB RID: 39931
+		// Token: 0x04009C66 RID: 40038
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly double b;
 
-		// Token: 0x04009BFC RID: 39932
+		// Token: 0x04009C67 RID: 40039
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly float min;
 
-		// Token: 0x04009BFD RID: 39933
+		// Token: 0x04009C68 RID: 40040
 		[PublicizedFrom(EAccessModifier.Private)]
 		public readonly float max;
 	}

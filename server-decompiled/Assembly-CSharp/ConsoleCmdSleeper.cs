@@ -4,32 +4,32 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x0200029E RID: 670
+// Token: 0x0200029D RID: 669
 [Preserve]
 public class ConsoleCmdSleeper : ConsoleCmdAbstract
 {
-	// Token: 0x06001360 RID: 4960 RVA: 0x00076A07 File Offset: 0x00074C07
+	// Token: 0x0600136B RID: 4971 RVA: 0x00076ACF File Offset: 0x00074CCF
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "sleeper" };
 	}
 
-	// Token: 0x06001361 RID: 4961 RVA: 0x00076A17 File Offset: 0x00074C17
+	// Token: 0x0600136C RID: 4972 RVA: 0x00076ADF File Offset: 0x00074CDF
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Drawn or list sleeper info";
 	}
 
-	// Token: 0x06001362 RID: 4962 RVA: 0x00076A1E File Offset: 0x00074C1E
+	// Token: 0x0600136D RID: 4973 RVA: 0x00076AE6 File Offset: 0x00074CE6
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "draw - toggle drawing for current player prefab\nlist - list for current player prefab\nlistall - list all\nr - reset all";
 	}
 
-	// Token: 0x06001363 RID: 4963 RVA: 0x00076A28 File Offset: 0x00074C28
+	// Token: 0x0600136E RID: 4974 RVA: 0x00076AF0 File Offset: 0x00074CF0
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count == 0)
@@ -71,7 +71,7 @@ public class ConsoleCmdSleeper : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001364 RID: 4964 RVA: 0x00076AF0 File Offset: 0x00074CF0
+	// Token: 0x0600136F RID: 4975 RVA: 0x00076BB8 File Offset: 0x00074DB8
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void LogInfo(bool onlyPlayer)
 	{
@@ -115,7 +115,7 @@ public class ConsoleCmdSleeper : ConsoleCmdAbstract
 		this.Print("Sleeper volumes {0} of {1}", new object[] { num, count });
 	}
 
-	// Token: 0x06001365 RID: 4965 RVA: 0x00076BC9 File Offset: 0x00074DC9
+	// Token: 0x06001370 RID: 4976 RVA: 0x00076C91 File Offset: 0x00074E91
 	[PublicizedFrom(EAccessModifier.Private)]
 	public IEnumerator DrawVolumes()
 	{
@@ -147,7 +147,7 @@ public class ConsoleCmdSleeper : ConsoleCmdAbstract
 		yield break;
 	}
 
-	// Token: 0x06001366 RID: 4966 RVA: 0x00076BD8 File Offset: 0x00074DD8
+	// Token: 0x06001371 RID: 4977 RVA: 0x00076CA0 File Offset: 0x00074EA0
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Reset()
 	{
@@ -160,7 +160,7 @@ public class ConsoleCmdSleeper : ConsoleCmdAbstract
 		this.Print("Reset all sleeper volumes", Array.Empty<object>());
 	}
 
-	// Token: 0x06001367 RID: 4967 RVA: 0x00076C0C File Offset: 0x00074E0C
+	// Token: 0x06001372 RID: 4978 RVA: 0x00076CD4 File Offset: 0x00074ED4
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void Print(string _s, params object[] _values)
 	{
@@ -168,7 +168,7 @@ public class ConsoleCmdSleeper : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output(text);
 	}
 
-	// Token: 0x04000D69 RID: 3433
+	// Token: 0x04000D6E RID: 3438
 	[PublicizedFrom(EAccessModifier.Private)]
 	public Coroutine drawVolumesCo;
 }

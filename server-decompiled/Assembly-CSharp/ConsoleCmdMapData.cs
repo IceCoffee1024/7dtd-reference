@@ -3,32 +3,32 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-// Token: 0x02000246 RID: 582
+// Token: 0x02000245 RID: 581
 [Preserve]
 public class ConsoleCmdMapData : ConsoleCmdAbstract
 {
-	// Token: 0x0600115B RID: 4443 RVA: 0x0006E27A File Offset: 0x0006C47A
+	// Token: 0x06001166 RID: 4454 RVA: 0x0006E342 File Offset: 0x0006C542
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "mapdata" };
 	}
 
-	// Token: 0x0600115C RID: 4444 RVA: 0x0006E28A File Offset: 0x0006C48A
+	// Token: 0x06001167 RID: 4455 RVA: 0x0006E352 File Offset: 0x0006C552
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getHelp()
 	{
 		return "Usage:\nclear - reset player map data\nprefab - save prefabs to mapdata.png\nstart - save start points to mapdata.png";
 	}
 
-	// Token: 0x0600115D RID: 4445 RVA: 0x0006E291 File Offset: 0x0006C491
+	// Token: 0x06001168 RID: 4456 RVA: 0x0006E359 File Offset: 0x0006C559
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "Writes some map data to an image";
 	}
 
-	// Token: 0x0600115E RID: 4446 RVA: 0x0006E298 File Offset: 0x0006C498
+	// Token: 0x06001169 RID: 4457 RVA: 0x0006E360 File Offset: 0x0006C560
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count == 0)
@@ -93,7 +93,7 @@ public class ConsoleCmdMapData : ConsoleCmdAbstract
 		SingletonMonoBehaviour<SdtdConsole>.Instance.Output("Saved mapdata.png and put " + emode.ToStringCached<ConsoleCmdMapData.EMode>() + " into it");
 	}
 
-	// Token: 0x0600115F RID: 4447 RVA: 0x0006E4BC File Offset: 0x0006C6BC
+	// Token: 0x0600116A RID: 4458 RVA: 0x0006E584 File Offset: 0x0006C784
 	[PublicizedFrom(EAccessModifier.Private)]
 	public void setRect(Vector2i _worldSize, Vector3i _pos, Vector3i _size, Color[] _cols, ConsoleCmdMapData.EColorChannel _channel)
 	{
@@ -128,25 +128,25 @@ public class ConsoleCmdMapData : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x02000247 RID: 583
+	// Token: 0x02000246 RID: 582
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum EMode
 	{
-		// Token: 0x04000CD4 RID: 3284
+		// Token: 0x04000CD9 RID: 3289
 		Prefabs,
-		// Token: 0x04000CD5 RID: 3285
+		// Token: 0x04000CDA RID: 3290
 		StartPoints
 	}
 
-	// Token: 0x02000248 RID: 584
+	// Token: 0x02000247 RID: 583
 	[PublicizedFrom(EAccessModifier.Private)]
 	public enum EColorChannel
 	{
-		// Token: 0x04000CD7 RID: 3287
+		// Token: 0x04000CDC RID: 3292
 		Red,
-		// Token: 0x04000CD8 RID: 3288
+		// Token: 0x04000CDD RID: 3293
 		Green,
-		// Token: 0x04000CD9 RID: 3289
+		// Token: 0x04000CDE RID: 3294
 		Blue
 	}
 }

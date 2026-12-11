@@ -3,26 +3,26 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine.Scripting;
 
-// Token: 0x02000211 RID: 529
+// Token: 0x02000210 RID: 528
 [Preserve]
 public class ConsoleCmdDecoMgr : ConsoleCmdAbstract
 {
-	// Token: 0x06000FFD RID: 4093 RVA: 0x00066A03 File Offset: 0x00064C03
+	// Token: 0x06001007 RID: 4103 RVA: 0x000669DF File Offset: 0x00064BDF
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string[] getCommands()
 	{
 		return new string[] { "decomgr" };
 	}
 
-	// Token: 0x06000FFE RID: 4094 RVA: 0x00066A13 File Offset: 0x00064C13
+	// Token: 0x06001008 RID: 4104 RVA: 0x000669EF File Offset: 0x00064BEF
 	[PublicizedFrom(EAccessModifier.Protected)]
 	public override string getDescription()
 	{
 		return "\"decomgr\": Saves a debug texture visualising the DecoOccupiedMap.\n\"decomgr state\": Saves a debug texture visualising the location/state of all of the DecoObjects saved in decorations.7dtd.";
 	}
 
-	// Token: 0x17000165 RID: 357
-	// (get) Token: 0x06000FFF RID: 4095 RVA: 0x00020119 File Offset: 0x0001E319
+	// Token: 0x17000164 RID: 356
+	// (get) Token: 0x06001009 RID: 4105 RVA: 0x0001FF61 File Offset: 0x0001E161
 	public override bool IsExecuteOnClient
 	{
 		get
@@ -31,8 +31,8 @@ public class ConsoleCmdDecoMgr : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x17000166 RID: 358
-	// (get) Token: 0x06001000 RID: 4096 RVA: 0x00061906 File Offset: 0x0005FB06
+	// Token: 0x17000165 RID: 357
+	// (get) Token: 0x0600100A RID: 4106 RVA: 0x000618E2 File Offset: 0x0005FAE2
 	public override int DefaultPermissionLevel
 	{
 		get
@@ -41,7 +41,7 @@ public class ConsoleCmdDecoMgr : ConsoleCmdAbstract
 		}
 	}
 
-	// Token: 0x06001001 RID: 4097 RVA: 0x00066A1C File Offset: 0x00064C1C
+	// Token: 0x0600100B RID: 4107 RVA: 0x000669F8 File Offset: 0x00064BF8
 	public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
 	{
 		if (_params.Count > 0 && _params[0] == "state")

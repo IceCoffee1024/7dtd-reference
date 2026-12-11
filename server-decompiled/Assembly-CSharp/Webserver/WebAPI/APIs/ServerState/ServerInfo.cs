@@ -5,17 +5,17 @@ using Utf8Json;
 
 namespace Webserver.WebAPI.APIs.ServerState
 {
-	// Token: 0x02001B3C RID: 6972
+	// Token: 0x02001B4E RID: 6990
 	[Preserve]
 	public class ServerInfo : KeyValueListAbs
 	{
-		// Token: 0x0600D173 RID: 53619 RVA: 0x004BE0E1 File Offset: 0x004BC2E1
+		// Token: 0x0600D1E3 RID: 53731 RVA: 0x004C1441 File Offset: 0x004BF641
 		public ServerInfo()
 			: base("ServerInfo")
 		{
 		}
 
-		// Token: 0x0600D174 RID: 53620 RVA: 0x004BE0F0 File Offset: 0x004BC2F0
+		// Token: 0x0600D1E4 RID: 53732 RVA: 0x004C1450 File Offset: 0x004BF650
 		[PublicizedFrom(EAccessModifier.Protected)]
 		public override void iterateList(ref JsonWriter _writer, ref bool _first)
 		{
@@ -40,7 +40,7 @@ namespace Webserver.WebAPI.APIs.ServerState
 			}
 		}
 
-		// Token: 0x0600D175 RID: 53621 RVA: 0x004BCF21 File Offset: 0x004BB121
+		// Token: 0x0600D1E5 RID: 53733 RVA: 0x004C0281 File Offset: 0x004BE481
 		public override int DefaultPermissionLevel()
 		{
 			return 2000;
